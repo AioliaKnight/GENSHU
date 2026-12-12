@@ -5,6 +5,12 @@
 ## [Unreleased]
 
 ### Upgraded & Redesigned
+- **全十脈 GitHub 2026 開源專案深度研究與演算法整合升級**：
+  - **人類圖四箭頭生活變數系統（`humanDesignEngine.ts`, `HumanDesignPanel.tsx`）**：參考 `artvitu/human-design-mcp` 與 `dturkuler/humandesign_api`，實算 64 閘門 → 6 爻 → 6 色（Color）→ 6 音（Tone）幾何精度，完整輸出四箭頭變數碼（如 `PRL DRR`）與 PHS 消化吸收、最旺環境、天生視角、核心動機四大白話指南。
+  - **印度吠陀 Vimshottari 大運 × 流年次運（`fengShuiAndCyclesEngine.ts`, `NatalChartPanel.tsx`）**：參考 `northtara/jyotishganit`、`prisriorg/jyotish` 與 `RoxyAPI/jyotish-vedic-astrology-app`，依恆星月亮宿度餘數實算 120 年大運（Mahadasha）與流年次運（Antardasha / Bhukti）雙星區間與白話聯動建議。
+  - **畢達哥拉斯生命靈數四大高峰與業力債（`fengShuiAndCyclesEngine.ts`, `RunesPanel.tsx`）**：參考 `gr8monk3ys/numerology`，補齊人生四大高峰期（Four Pinnacles）、四大挑戰課題（Four Challenges）、當前階段自動標記、個人流月數與業力債數（13/14/16/19）偵測。
+  - **希臘古典歲運年度主星實盤定位（`fengShuiAndCyclesEngine.ts`, `NatalChartPanel.tsx`）**：參考 `sa3952/Armillary` 與 `g-battaglia/kerykeion`，自動回查年度主星（Lord of the Year）在本命盤的實際落宮、落座與順逆狀態，輸出個人化流年主戰場解讀。
+  - **GitHub 十脈開源研究目錄擴充至 79 個專案**：新增 8 個 2026 指標專案至 `githubResearchCatalog.generated.ts`，同步更新快取 Schema 驗證與第 20 項回歸測試（`20/20` 通過）。
 - **東西十脈交叉驗證 v2.0 演算法與頁面輸出全面重構 (`multiSystemEngine.ts`, `CrossVerificationPanel.tsx`, `types.ts`)**：
   - 升級核心演算法至 `v2.0-dim-aligned`：修正過往全局均分相抵失真，改以六大維度逐維對齊計算真實「六維東西同頻率（`eastWestDimSyncScore`）」；新增每維度加權標準差「離散度（`dispersion`）」、最強背書／最嚴警示來源、十脈各自的「共識對齊度（`consensusAlignment`）」與 3 條結合人類圖權威／即時水逆／土星週期的白話行動鐵律（`actionDirectives`）。
   - 獨立模組化並重新設計 `src/components/panels/CrossVerificationPanel.tsx`：導入新東方藝廊視覺與三頁籤 Framer Motion 分段工作台（六維全景剖析／6×10 互動熱力矩陣／十脈權重與零矛盾稽核）；各維度預設收合 10 系統投票明細以大幅降低閱讀壓迫感，並於 `page.tsx` 快取驗證與 `test-engines.mjs` 新增第 19 項回歸測試（`19/19` 通過）。

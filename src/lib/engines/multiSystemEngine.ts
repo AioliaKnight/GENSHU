@@ -1265,8 +1265,8 @@ export function runUnifiedAnalysis(input: BirthInput): UnifiedAnalysisResponse {
   const [birthY, birthM, birthD] = normalizedInput.date.split("-").map(Number);
   const fengShui = calculateFengShui(birthY, birthM, birthD, normalizedInput.gender, targetYear);
   const numerology = calculateNumerology(normalizedInput.date, targetYear);
-  const annualProfection = calculateAnnualProfection(birthY, targetYear, natalChart.ascendantSign);
-  const vedicNakshatra = calculateVedicNakshatra(natalChart, birthY);
+  const annualProfection = calculateAnnualProfection(birthY, targetYear, natalChart.ascendantSign, natalChart);
+  const vedicNakshatra = calculateVedicNakshatra(natalChart, birthY, targetYear);
   const birthRune = calculateBirthRune(normalizedInput.date);
   const crossVerification = buildCrossVerification(
     bazi,

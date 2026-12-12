@@ -1674,6 +1674,21 @@ export function NatalChartPanel({
                         <p className="text-xs sm:text-sm leading-relaxed surface-elevated rounded-xl p-3 text-[var(--text-main)]/92">
                           {annualProfection.plainGuide}
                         </p>
+                        {annualProfection.lordActivationAdvice && (
+                          <div className="rounded-xl p-3 surface-elevated border-l-2 border-[var(--accent-gold)] space-y-1">
+                            <div className="flex items-center justify-between gap-2 flex-wrap text-[11px]">
+                              <span className="font-bold tone-gold">年度主星實盤定位（Armillary / Kerykeion 法）</span>
+                              {annualProfection.lordNatalHouse && annualProfection.lordNatalSign && (
+                                <span className="font-mono text-[10.5px] px-2 py-0.5 rounded-full pill-gold font-semibold">
+                                  本命第 {annualProfection.lordNatalHouse} 宮 · {annualProfection.lordNatalSign}
+                                </span>
+                              )}
+                            </div>
+                            <p className="text-xs leading-relaxed text-[var(--text-main)]">
+                              {annualProfection.lordActivationAdvice}
+                            </p>
+                          </div>
+                        )}
                       </div>
                     )}
 
@@ -1751,6 +1766,31 @@ export function NatalChartPanel({
                                 </p>
                               </div>
                             )}
+                          </div>
+                        )}
+                        {vedicNakshatra.vimshottari && (
+                          <div className="rounded-xl p-3.5 surface-elevated border-l-2 border-[var(--accent-indigo)] space-y-2 mt-2">
+                            <div className="flex items-center justify-between gap-2 flex-wrap">
+                              <span className="text-xs font-bold tone-indigo">
+                                Vimshottari 大運 × 流年次運（Mahadasha × Antardasha）
+                              </span>
+                              <span className="text-[10.5px] font-mono px-2 py-0.5 rounded-full pill-indigo font-semibold">
+                                {vedicNakshatra.vimshottari.mahadashaRuler} × {vedicNakshatra.vimshottari.antardashaRuler}
+                              </span>
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11.5px]">
+                              <div className="rounded-lg px-2.5 py-1.5 surface-card">
+                                <span className="text-[var(--text-muted)]">大運區間：</span>
+                                <strong className="font-mono">{vedicNakshatra.vimshottari.mahadashaPeriod}</strong>
+                              </div>
+                              <div className="rounded-lg px-2.5 py-1.5 surface-card">
+                                <span className="text-[var(--text-muted)]">流年次運：</span>
+                                <strong className="font-mono">{vedicNakshatra.vimshottari.antardashaPeriod}</strong>
+                              </div>
+                            </div>
+                            <p className="text-xs leading-relaxed text-[var(--text-main)]">
+                              {vedicNakshatra.vimshottari.combinedAdvice}
+                            </p>
                           </div>
                         )}
                       </div>

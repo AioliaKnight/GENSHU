@@ -264,7 +264,11 @@ export default function HomePage() {
           Boolean(cached?.ziwei?.flyingSiHua?.mingPalace) &&
           cached?.crossVerification?.consistencyAudit &&
           Boolean(cached?.crossVerification?.smartArbitration?.actionDirectives?.length) &&
-          cached?.crossVerification?.algorithmVersion === "v2.0-dim-aligned"
+          cached?.crossVerification?.algorithmVersion === "v2.0-dim-aligned" &&
+          Boolean(cached?.humanDesign?.variables?.code) &&
+          Boolean(cached?.numerology?.pinnacles?.length) &&
+          Boolean(cached?.vedicNakshatra?.vimshottari?.antardashaRuler) &&
+          Boolean(cached?.annualProfection?.lordActivationAdvice)
       );
       if (cached && isFreshSchema) {
         setAnalysis(cached);
@@ -1116,6 +1120,7 @@ export default function HomePage() {
                   {westernOracleMode === "runes" ? (
                     <RunesPanel
                       birthRune={analysis?.birthRune}
+                      numerology={analysis?.numerology}
                       baziXiYong={analysis?.bazi.dayMaster.xiYong}
                       baziWeakElements={
                         analysis?.bazi.elements

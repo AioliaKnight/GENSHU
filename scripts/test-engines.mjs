@@ -689,6 +689,38 @@ await test("19. Ten-System Cross-Verification v2.0: 6D East-West Dim Sync, Dispe
   assert.ok(Boolean(cv.smartArbitration?.divergenceSummary && cv.smartArbitration.divergenceSummary.length >= 12), "smartArbitration must include divergenceSummary");
 });
 
+await test("20. GitHub Ten-System Deep Upgrades: HD 4-Arrow Variables, Numerology 4 Pinnacles/Karmic Debt, Profection Lord & Vedic Antardasha", async () => {
+  const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
+  const { calculateNumerology } = await import("@/lib/engines/fengShuiAndCyclesEngine");
+
+  const res = runUnifiedAnalysis(sampleInput);
+
+  // 1. Human Design 4-Arrow Variables (PHS Digestion, Environment, Perspective, Motivation)
+  const vars = res.humanDesign.variables;
+  assert.ok(Boolean(vars && /^P[LR]{2} D[LR]{2}$/.test(vars.code)), `HD Variables code must match P[LR][LR] D[LR][LR], got ${vars?.code}`);
+  assert.ok(vars.digestion.color >= 1 && vars.digestion.color <= 6, "Digestion color must be 1..6");
+  assert.ok(vars.environment.tone >= 1 && vars.environment.tone <= 6, "Environment tone must be 1..6");
+  assert.ok(vars.perspective.plainGuide.length >= 10 && vars.motivation.plainGuide.length >= 10, "Perspective & Motivation must include plain guides");
+
+  // 2. Numerology Four Pinnacles, Four Challenges & Karmic Debt
+  assert.equal(res.numerology?.pinnacles?.length, 4, "Numerology must compute 4 Pinnacles");
+  assert.equal(res.numerology?.challenges?.length, 4, "Numerology must compute 4 Challenges");
+  assert.equal(res.numerology?.pinnacles?.filter((p) => p.isCurrent).length, 1, "Exactly 1 Pinnacle must be marked isCurrent");
+  assert.ok((res.numerology?.personalMonthNumber ?? 0) >= 1 && (res.numerology?.personalMonthNumber ?? 0) <= 9, "Personal month must be 1..9");
+
+  const kdCheck = calculateNumerology("1992-08-19", 2026);
+  assert.ok(kdCheck.karmicDebtNumbers?.some((k) => k.number === 19), "Birth day 19 must trigger Karmic Debt 19/1");
+
+  // 3. Hellenistic Annual Profection with Natal Lord of the Year tracking
+  assert.ok(Boolean(res.annualProfection?.lordNatalHouse && res.annualProfection.lordNatalHouse >= 1 && res.annualProfection.lordNatalHouse <= 12), "Profection must resolve natal house of Lord of the Year");
+  assert.ok(Boolean(res.annualProfection?.lordActivationAdvice?.includes("本命盤落於第")), "Profection must provide chart-specific Lord activation advice");
+
+  // 4. Vedic Vimshottari Mahadasha x Antardasha (Bhukti)
+  const vim = res.vedicNakshatra?.vimshottari;
+  assert.ok(Boolean(vim?.mahadashaRuler && vim?.antardashaRuler), "Vedic Nakshatra must compute both Mahadasha and Antardasha rulers");
+  assert.ok(Boolean(vim?.combinedAdvice?.includes("大運 ×")), "Vimshottari must synthesize combined Mahadasha x Antardasha advice");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

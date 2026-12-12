@@ -697,6 +697,14 @@ export interface HumanDesignResult {
   personality: HDActivation[];
   design: HDActivation[];
   typePlainGuide: string;
+  variables?: {
+    code: string; // e.g. "PRL DRR"
+    digestion: { arrow: "L" | "R"; color: number; tone: number; name: string; plainGuide: string };
+    environment: { arrow: "L" | "R"; color: number; tone: number; name: string; plainGuide: string };
+    perspective: { arrow: "L" | "R"; color: number; tone: number; name: string; plainGuide: string };
+    motivation: { arrow: "L" | "R"; color: number; tone: number; name: string; plainGuide: string };
+    summary: string;
+  };
 }
 
 export interface WesternAstroSnapshot {
@@ -1351,6 +1359,26 @@ export interface NumerologyProfile {
   personalYearNumber: number;
   personalYearTheme: string;
   personalYearGuide: string;
+  personalMonthNumber?: number;
+  karmicDebtNumbers?: {
+    number: 13 | 14 | 16 | 19;
+    title: string;
+    lesson: string;
+  }[];
+  pinnacles?: {
+    stage: number;
+    number: number;
+    ageRange: string;
+    theme: string;
+    isCurrent: boolean;
+  }[];
+  challenges?: {
+    stage: number;
+    number: number;
+    ageRange: string;
+    lesson: string;
+    isCurrent: boolean;
+  }[];
 }
 
 export interface HellenisticProfection {
@@ -1360,6 +1388,10 @@ export interface HellenisticProfection {
   timeLord: string;
   theme: string;
   plainGuide: string;
+  lordPlanetKey?: string;
+  lordNatalHouse?: number;
+  lordNatalSign?: string;
+  lordActivationAdvice?: string;
 }
 
 export interface VedicNakshatraInfo {
@@ -1396,6 +1428,15 @@ export interface VedicNakshatraInfo {
     severity: "高壓淬鍊" | "轉折調整" | "順行無壓";
     summary: string;
     strategy: string;
+  };
+  vimshottari?: {
+    mahadashaRuler: string;
+    mahadashaPeriod: string;
+    mahadashaTheme: string;
+    antardashaRuler: string;
+    antardashaPeriod: string;
+    antardashaTheme: string;
+    combinedAdvice: string;
   };
 }
 

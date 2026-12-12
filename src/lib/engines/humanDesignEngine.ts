@@ -40,12 +40,100 @@ const GATE_ICHING_NAME: Record<number, string> = {
   61: "風澤中孚・神秘", 62: "雷山小過・細節", 63: "水火既濟・懷疑", 64: "火水未濟・困惑",
 };
 
-export function longitudeToGateLine(lon: number): { gate: number; line: number } {
+export function longitudeToGateLineColorTone(lon: number): {
+  gate: number;
+  line: number;
+  color: number;
+  tone: number;
+  arrow: "L" | "R";
+} {
   const offset = normalizeDeg(lon - RAVE_START_DEG);
   const gateIdx = Math.floor(offset / 5.625) % 64;
   const withinGate = offset - gateIdx * 5.625;
-  const line = Math.min(6, Math.max(1, Math.floor(withinGate / 0.9375) + 1));
-  return { gate: RAVE_WHEEL_GATES[gateIdx], line };
+  const lineIdx = Math.min(5, Math.max(0, Math.floor(withinGate / 0.9375)));
+  const withinLine = withinGate - lineIdx * 0.9375;
+  const colorIdx = Math.min(5, Math.max(0, Math.floor(withinLine / 0.15625)));
+  const withinColor = withinLine - colorIdx * 0.15625;
+  const toneIdx = Math.min(5, Math.max(0, Math.floor(withinColor / (0.15625 / 6))));
+  const tone = toneIdx + 1;
+  return {
+    gate: RAVE_WHEEL_GATES[gateIdx],
+    line: lineIdx + 1,
+    color: colorIdx + 1,
+    tone,
+    arrow: tone <= 3 ? "L" : "R",
+  };
+}
+
+export function longitudeToGateLine(lon: number): { gate: number; line: number } {
+  const { gate, line } = longitudeToGateLineColorTone(lon);
+  return { gate, line };
+}
+
+const HD_DIGESTION_COLOR: Record<number, { name: string; L: string; R: string }> = {
+  1: { name: "食慾型（Appetite）", L: "單純逐項進食，一次吃一種原型食物最利吸收與腦袋清明。", R: "輪流交替品嚐不同單純食物，避免過度混雜重口味。" },
+  2: { name: "品味型（Taste）", L: "忠於固定少數愛吃的習慣菜單，不需勉強自己常換花樣。", R: "隨季節與當下味蕾開放嘗試，吃到不對味就果斷放下。" },
+  3: { name: "口渴型（Thirst）", L: "偏溫熱食物與熱飲更能啟動消化與專注力，少碰冰飲。", R: "偏清爽涼溫飲食，避免過燙過燥，保持身體微涼最舒適。" },
+  4: { name: "觸覺型（Touch）", L: "需要在平靜無壓、不被打擾的空間進食與吸收資訊。", R: "適合在有輕微互動、適度節奏感的氣氛下進食與思考。" },
+  5: { name: "聲音型（Sound）", L: "高頻熱鬧的背景聲或節奏音樂能幫你維持專注與消化。", R: "安靜、低頻柔和的聲音環境能讓你大腦吸收效率翻倍。" },
+  6: { name: "光線型（Light）", L: "白天陽光充足時是你的黃金吸收期，盡量別太晚吃大餐。", R: "傍晚與夜間微光環境反而更能放鬆神經、深度吸收資訊。" },
+};
+
+const HD_ENV_COLOR: Record<number, { name: string; L: string; R: string }> = {
+  1: { name: "洞穴（Caves）", L: "需要有安全邊界、可掌控出入口的獨立空間才能發揮全力。", R: "保有隱私與包覆感的小窩或靠牆座位，能讓你迅速回血。" },
+  2: { name: "市集（Markets）", L: "資訊流通、交易頻繁、能直接交換價值的熱鬧場域最旺你。", R: "在多元選擇與商機交匯的環境裡，最容易遇見關鍵合作。" },
+  3: { name: "廚房（Kitchens）", L: "喜歡身處「正在把原料做成成品」的實作工坊與創意現場。", R: "在溫暖、有人味、持續共創與轉化點子的團隊裡最有靈感。" },
+  4: { name: "高山（Mountains）", L: "高樓層、視野開闊或能拉高格局俯瞰全局的位置最助決策。", R: "保持適度距離與清淨空氣，遠離雜訊才能看清長線局勢。" },
+  5: { name: "山谷（Valleys）", L: "身處資訊匯流的一線平地與核心圈層，第一手消息最值錢。", R: "在溝通無阻、平視交流的社群中心，容易自然凝聚影響力。" },
+  6: { name: "河岸（Shores）", L: "擅長站在跨界交會點（例如技術×商業）觀察趨勢轉折。", R: "接觸不同文化、城市或邊界風景，能不斷刷新你的直覺。" },
+};
+
+const HD_PERSP_COLOR: Record<number, { name: string; L: string; R: string }> = {
+  1: { name: "生存（Survival）", L: "天生先看底線、風險與資源安全，適合把關關鍵防線。", R: "對環境微幅變化極為敏感，能提前嗅到安全與危機訊號。" },
+  2: { name: "可能性（Possibility）", L: "一眼看到未來延伸路線與商機，擅長規劃多套可行方案。", R: "對萬事保持開放視角，總能在別人卡關處看見新出口。" },
+  3: { name: "權力（Power）", L: "直覺看懂誰握有真正決策權與資源槓桿，精準抓核心。", R: "能自然分辨真正有實力的人與虛張聲勢者，識人極準。" },
+  4: { name: "渴望（Wanting）", L: "鎖定明確目標與市場真實需求，擅長把願望變成專案。", R: "敏銳察覺眾人心裡真正想要什麼，具備天然產品洞察力。" },
+  5: { name: "機率（Probability）", L: "用勝率與規律推演局勢，擅長在關鍵節點做出高期望值選擇。", R: "對時機點與趨勢脈動有驚人盤感，能順勢借力打力。" },
+  6: { name: "個人（Personal）", L: "透過自己的真實立場與經驗看世界，立場鮮明具說服力。", R: "以真誠主觀體驗連結他人，活出自己就是最好的影響力。" },
+};
+
+const HD_MOTIV_COLOR: Record<number, { name: string; L: string; R: string }> = {
+  1: { name: "求知探索（Fear）", L: "核心動力來自「把未知弄懂」，越深入研究越有底氣。", R: "透過好奇心與系統探索化解焦慮，避免因急於求成而失焦。" },
+  2: { name: "遠景希望（Hope）", L: "相信長期正向趨勢，在不過度強求下反而最容易吸引好結果。", R: "保持信任與鬆弛感，當你不再緊繃控制時，機會自然靠攏。" },
+  3: { name: "領導渴望（Desire）", L: "天生具備開創與引領變革的企圖心，適合站上主導位。", R: "誠實面對自己的野心與想推動的改變，用願景帶動團隊。" },
+  4: { name: "務實需求（Need）", L: "專注解決具體且迫切的真實痛點，務實交付最能贏得信任。", R: "一眼看出系統缺了哪塊拼圖，提供剛剛好最需要的解方。" },
+  5: { name: "修復優化（Guilt）", L: "天生帶有「把不對勁的事修好」的責任感，是頂級問題解決者。", R: "挑選真正值得你出手的問題去優化，不必為所有人的課題背鍋。" },
+  6: { name: "純粹本心（Innocence）", L: "不帶功利算計、純粹做對的事時，磁場與貴人運最強。", R: "放下過度策略算計，回到單純初心反而能走出最寬的路。" },
+};
+
+function computeHDVariables(birthUtc: Date, designUtc: Date): HumanDesignResult["variables"] {
+  const dSun = longitudeToGateLineColorTone(getGeocentricLongitude("Sun", designUtc));
+  const dNode = longitudeToGateLineColorTone(getGeocentricLongitude("NorthNode", designUtc));
+  const pNode = longitudeToGateLineColorTone(getGeocentricLongitude("NorthNode", birthUtc));
+  const pSun = longitudeToGateLineColorTone(getGeocentricLongitude("Sun", birthUtc));
+
+  const dig = HD_DIGESTION_COLOR[dSun.color] || HD_DIGESTION_COLOR[1];
+  const env = HD_ENV_COLOR[dNode.color] || HD_ENV_COLOR[1];
+  const per = HD_PERSP_COLOR[pNode.color] || HD_PERSP_COLOR[1];
+  const mot = HD_MOTIV_COLOR[pSun.color] || HD_MOTIV_COLOR[1];
+
+  const code = `P${pSun.arrow}${pNode.arrow} D${dSun.arrow}${dNode.arrow}`;
+  const leftCount = [pSun.arrow, pNode.arrow, dSun.arrow, dNode.arrow].filter((a) => a === "L").length;
+  const summary =
+    leftCount >= 3
+      ? `你的四箭頭組合為 ${code}（偏左箭頭主動策略型）：天生擅長拆解目標、建立固定流程與刻意精進，用清晰結構掌控節奏會讓你事半功倍。`
+      : leftCount <= 1
+      ? `你的四箭頭組合為 ${code}（偏右箭頭全景感受型）：你的大腦像高解析度廣角海綿，越放鬆、越不硬逼自己死背硬規劃，越能在關鍵時刻湧現神來一筆的洞察。`
+      : `你的四箭頭組合為 ${code}（左右平衡雙軌型）：兼具左腦策略執行與右腦全景感知，可依任務性質在「聚焦攻堅」與「彈性感受」之間自由切換。`;
+
+  return {
+    code,
+    digestion: { arrow: dSun.arrow, color: dSun.color, tone: dSun.tone, name: dig.name, plainGuide: dig[dSun.arrow] },
+    environment: { arrow: dNode.arrow, color: dNode.color, tone: dNode.tone, name: env.name, plainGuide: env[dNode.arrow] },
+    perspective: { arrow: pNode.arrow, color: pNode.color, tone: pNode.tone, name: per.name, plainGuide: per[pNode.arrow] },
+    motivation: { arrow: pSun.arrow, color: pSun.color, tone: pSun.tone, name: mot.name, plainGuide: mot[pSun.arrow] },
+    summary,
+  };
 }
 
 /**
@@ -370,5 +458,6 @@ export function calculateHumanDesign(input: BirthInput): HumanDesignResult {
     personality,
     design,
     typePlainGuide: enrichedTypeGuide,
+    variables: computeHDVariables(birthUtc, designUtc),
   };
 }

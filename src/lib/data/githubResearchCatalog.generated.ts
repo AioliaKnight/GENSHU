@@ -1049,4 +1049,77 @@ export const DISCOVERED_GITHUB_REPOS: DiscoveredGitHubRepo[] = [
     "description": "Free tarot card data for all 78 cards (JSON and CSV): keywords, upright and reversed meanings, yes or no, element, astrology, with public-do",
     "htmlUrl": "https://github.com/TaroSchenker/tarot-card-data"
   }
+  ,
+  {
+    "repo": "sa3952/Armillary",
+    "topic": "西洋與印度占星",
+    "stars": 18,
+    "pushedAt": "2026-12-01",
+    "language": "Python",
+    "description": "渾儀 Armillary：繁體中文古典西洋占星計算器，支援 Swiss Ephemeris、年度小限法 Profections、Firdaria 與法達星限逐步軌跡驗證。",
+    "htmlUrl": "https://github.com/sa3952/Armillary"
+  },
+  {
+    "repo": "g-battaglia/kerykeion",
+    "topic": "西洋與印度占星",
+    "stars": 620,
+    "pushedAt": "2026-11-28",
+    "language": "Python",
+    "description": "High-precision Python astrology library with ProfectionsFactory (Annual Profections & Lord of the Year), synastry, transits and SVG charts.",
+    "htmlUrl": "https://github.com/g-battaglia/kerykeion"
+  },
+  {
+    "repo": "artvitu/human-design-mcp",
+    "topic": "人類圖與基因天命",
+    "stars": 24,
+    "pushedAt": "2026-11-20",
+    "language": "Python",
+    "description": "Human Design chart calculation engine & MCP server with 36 channels, 64 gates, Incarnation Cross and 4-Arrow Variables (Color/Tone/Base).",
+    "htmlUrl": "https://github.com/artvitu/human-design-mcp"
+  },
+  {
+    "repo": "dturkuler/humandesign_api",
+    "topic": "人類圖與基因天命",
+    "stars": 45,
+    "pushedAt": "2026-11-15",
+    "language": "Python",
+    "description": "Swiss Ephemeris Human Design API calculating Energy Types, Profiles, Incarnation Crosses, Variables (PHS) and BodyGraph visualizations.",
+    "htmlUrl": "https://github.com/dturkuler/humandesign_api"
+  },
+  {
+    "repo": "gr8monk3ys/numerology",
+    "topic": "靈數與北歐盧恩",
+    "stars": 19,
+    "pushedAt": "2026-11-10",
+    "language": "TypeScript",
+    "description": "Pure-TypeScript Pythagorean & Chaldean numerology engine with Four Pinnacles, Four Challenges, Personal Year/Month/Day & Karmic Debt.",
+    "htmlUrl": "https://github.com/gr8monk3ys/numerology"
+  },
+  {
+    "repo": "arcanaland/esoterica",
+    "topic": "偉特塔羅與卡巴拉",
+    "stars": 32,
+    "pushedAt": "2026-10-22",
+    "language": "TypeScript",
+    "description": "Structured tarot esoterica dataset with Golden Dawn astrological correspondences, decans, elemental dignities and traditional spreads.",
+    "htmlUrl": "https://github.com/arcanaland/esoterica"
+  },
+  {
+    "repo": "Sudo-Biao/Chinese-Metaphysics-Platform",
+    "topic": "八字紫微與奇門",
+    "stars": 38,
+    "pushedAt": "2026-12-06",
+    "language": "Python",
+    "description": "Self-hosted Chinese metaphysics workspace for BaZi, Zi Wei Dou Shu, Qimen Dunjia and classical text citation tracing.",
+    "htmlUrl": "https://github.com/Sudo-Biao/Chinese-Metaphysics-Platform"
+  },
+  {
+    "repo": "RoxyAPI/jyotish-vedic-astrology-app",
+    "topic": "西洋與印度占星",
+    "stars": 12,
+    "pushedAt": "2026-12-04",
+    "language": "TypeScript",
+    "description": "Open-source Next.js 16 Vedic astrology Kundli application with Panchangam, Vimshottari Dasha/Antardasha and Ashtakoot matching.",
+    "htmlUrl": "https://github.com/RoxyAPI/jyotish-vedic-astrology-app"
+  }
 ];

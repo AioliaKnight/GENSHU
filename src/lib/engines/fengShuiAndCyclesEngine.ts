@@ -145,6 +145,39 @@ function reduceMasterNumber(n: number): number {
   return c;
 }
 
+const PINNACLE_THEMES: Record<number, string> = {
+  1: "獨立開創期：靠自己打下招牌與主導權，越敢獨當一面收穫越大。",
+  2: "協作結盟期：靠耐心、人脈整合與細膩溝通放大成果，切忌硬碰硬。",
+  3: "表達綻放期：創意、口才、品牌曝光與社交魅力全面上揚的黃金段。",
+  4: "紮根築基期：靠紀律、專業系統與穩定累積打造長線護城河。",
+  5: "變動拓展期：跨界、遷移、換賽道與自由探索帶來意外突破。",
+  6: "責任豐收期：家庭、團隊照顧與品質口碑帶來穩定回報與信任。",
+  7: "深耕修煉期：專精研究、升級底層認知與內在定力的沉澱高光期。",
+  8: "格局掌權期：商業槓桿、資源調度與財務成果顯化的收割階段。",
+  9: "昇華影響期：整合過往經驗回饋眾人，格局與公眾影響力再上一階。",
+  11: "靈感啟迪大師期：高頻直覺與思想影響力開啟，適合做引路人角色。",
+  22: "宏圖建構大師期：將遠大願景落地為具體大型系統或長期事業的罕見週期。",
+};
+
+const CHALLENGE_LESSONS: Record<number, string> = {
+  0: "全維度自由考題：沒有單一死穴，但需防止目標太散、什麼都能做反而欠聚焦。",
+  1: "獨立與自信課題：練習勇敢表態與自己作主，別為了迎合他人壓抑立場。",
+  2: "情緒敏感與界線課題：學習區分自己的感受與他人的情緒，避免過度內耗。",
+  3: "自我表達與專注課題：別怕被看見，同時把靈感收斂成作品而非半途而廢。",
+  4: "秩序與執行課題：克服拖延與厭煩細節，把好點子變成可重複的穩定流程。",
+  5: "自由與自律課題：擁抱變化但守住核心底線，避免三分鐘熱度或衝動跳槽。",
+  6: "完美主義與過度承擔課題：學會健康拒絕，不必把所有人的責任都攬在身上。",
+  7: "信任與敞開課題：在深度思考之餘也練習信任夥伴，避免孤軍奮戰。",
+  8: "權力與金錢觀課題：建立健康的資源邊界與定價自信，不卑不亢掌握主導權。",
+};
+
+const KARMIC_DEBT_META: Record<13 | 14 | 16 | 19, { title: string; lesson: string }> = {
+  13: { title: "13/4 紀律重塑債", lesson: "這輩子走捷徑反而容易返工，唯有腳踏實地把基本功打透，成果才會極度穩固。" },
+  14: { title: "14/5 節制自由債", lesson: "天生渴望新鮮感與自由，但關鍵考驗在於「有紀律的自由」，忌衝動過度透支。" },
+  16: { title: "16/7 覺醒重構債", lesson: "人生偶有打破舊殼的轉折點，每一次放下執念與虛榮，都會換來更深厚的智慧與新生。" },
+  19: { title: "19/1 獨立共贏債", lesson: "能力極強但不能只靠單打獨鬥，學會「既獨立又懂得接受幫助與分享光環」就會大成。" },
+};
+
 export function calculateNumerology(
   birthDate: string,
   targetYear: number
@@ -154,9 +187,10 @@ export function calculateNumerology(
     .split("")
     .reduce((s, ch) => s + (Number(ch) || 0), 0);
   const lifePathNumber = reduceMasterNumber(rawLife);
+  const lpSingle = reduceToSingleDigit(lifePathNumber) || 1;
   const lpMeta =
     LIFE_PATH_12_DB[lifePathNumber] ||
-    LIFE_PATH_12_DB[reduceToSingleDigit(lifePathNumber)] ||
+    LIFE_PATH_12_DB[lpSingle] ||
     LIFE_PATH_12_DB[1];
 
   const rawPY = `${targetYear}${m}${d}`
@@ -164,6 +198,66 @@ export function calculateNumerology(
     .reduce((s, ch) => s + (Number(ch) || 0), 0);
   const personalYearNumber = reduceToSingleDigit(rawPY) || 9;
   const pyMeta = PERSONAL_YEAR_9_DB[personalYearNumber] || PERSONAL_YEAR_9_DB[1];
+
+  const curMonth = new Date().getMonth() + 1;
+  const personalMonthNumber = reduceToSingleDigit(personalYearNumber + curMonth) || 9;
+
+  // Authentic Pythagorean Four Pinnacles & Four Challenges (ref: gr8monk3ys/numerology)
+  const mRed = reduceToSingleDigit(m);
+  const dRed = reduceToSingleDigit(d);
+  const yRed = reduceToSingleDigit(y);
+
+  const p1End = 36 - lpSingle;
+  const p2End = p1End + 9;
+  const p3End = p2End + 9;
+  const age = Math.max(0, targetYear - y);
+
+  const p1Num = reduceMasterNumber(mRed + dRed);
+  const p2Num = reduceMasterNumber(dRed + yRed);
+  const p3Num = reduceMasterNumber(reduceToSingleDigit(p1Num) + reduceToSingleDigit(p2Num));
+  const p4Num = reduceMasterNumber(mRed + yRed);
+
+  const stages = [
+    { stage: 1, range: `0–${p1End} 歲`, active: age <= p1End },
+    { stage: 2, range: `${p1End + 1}–${p2End} 歲`, active: age > p1End && age <= p2End },
+    { stage: 3, range: `${p2End + 1}–${p3End} 歲`, active: age > p2End && age <= p3End },
+    { stage: 4, range: `${p3End + 1} 歲以後`, active: age > p3End },
+  ];
+
+  const pNums = [p1Num, p2Num, p3Num, p4Num];
+  const pinnacles = stages.map((st, i) => ({
+    stage: st.stage,
+    number: pNums[i],
+    ageRange: st.range,
+    theme: PINNACLE_THEMES[pNums[i]] || PINNACLE_THEMES[reduceToSingleDigit(pNums[i])] || PINNACLE_THEMES[1],
+    isCurrent: st.active,
+  }));
+
+  const c1 = Math.abs(mRed - dRed);
+  const c2 = Math.abs(dRed - yRed);
+  const c3 = Math.abs(c1 - c2);
+  const c4 = Math.abs(mRed - yRed);
+  const cNums = [c1, c2, c3, c4];
+  const challenges = stages.map((st, i) => ({
+    stage: st.stage,
+    number: cNums[i],
+    ageRange: st.range,
+    lesson: CHALLENGE_LESSONS[cNums[i]] || CHALLENGE_LESSONS[0],
+    isCurrent: st.active,
+  }));
+
+  // Karmic Debt detection (13, 14, 16, 19 in birth day or unreduced life path sum)
+  const debtSet = new Set<13 | 14 | 16 | 19>();
+  for (const val of [d, rawLife]) {
+    if (val === 13 || val === 14 || val === 16 || val === 19) {
+      debtSet.add(val);
+    }
+  }
+  const karmicDebtNumbers = Array.from(debtSet).map((n) => ({
+    number: n,
+    title: KARMIC_DEBT_META[n].title,
+    lesson: KARMIC_DEBT_META[n].lesson,
+  }));
 
   return {
     lifePathNumber,
@@ -173,6 +267,10 @@ export function calculateNumerology(
     personalYearNumber,
     personalYearTheme: pyMeta.theme,
     personalYearGuide: pyMeta.guide,
+    personalMonthNumber,
+    karmicDebtNumbers,
+    pinnacles,
+    challenges,
   };
 }
 
@@ -201,17 +299,39 @@ const CLASSICAL_RULER: Record<string, string> = {
   雙魚座: "木星（靈感慈悲）",
 };
 
+const CLASSICAL_RULER_KEY: Record<string, string> = {
+  牡羊座: "mars", 金牛座: "venus", 雙子座: "mercury", 巨蟹座: "moon",
+  獅子座: "sun", 處女座: "mercury", 天秤座: "venus", 天蠍座: "mars",
+  射手座: "jupiter", 摩羯座: "saturn", 水瓶座: "saturn", 雙魚座: "jupiter",
+};
+
+const HOUSE_ARENA_LABEL: Record<number, string> = {
+  1: "個人形象與主動開創", 2: "現金流、收入與定價權", 3: "溝通寫作、學習與短程合作",
+  4: "居家房產、內在安全感與根基", 5: "創意作品、戀愛與自我表現", 6: "日常工作流程、團隊執行與健康",
+  7: "一對一合夥、伴侶與關鍵客戶", 8: "共同資源、深度合作與風險重整", 9: "跨界進修、海外遠景與出版傳播",
+  10: "事業地位、名聲頭銜與對外成果", 11: "社群人脈、圈層槓桿與長遠願景", 12: "幕後籌備、身心修復與隱形貴人",
+};
+
 export function calculateAnnualProfection(
   birthYear: number,
   targetYear: number,
-  ascendantSign: string
+  ascendantSign: string,
+  natalChart?: NatalChartResult
 ): HellenisticProfection {
   const age = Math.max(0, targetYear - birthYear);
   const activatedHouse = (age % 12) + 1;
   const ascIdx = Math.max(0, ZODIAC_ORDER.indexOf(ascendantSign));
   const profectedSign = ZODIAC_ORDER[(ascIdx + activatedHouse - 1) % 12];
   const timeLord = CLASSICAL_RULER[profectedSign] || "太陽";
+  const lordPlanetKey = CLASSICAL_RULER_KEY[profectedSign] || "sun";
   const info = HELLENISTIC_PROFECTIONS_12_DB[activatedHouse] || HELLENISTIC_PROFECTIONS_12_DB[1];
+
+  const lordPlanet = natalChart?.planets?.find((p) => p.key.toLowerCase() === lordPlanetKey);
+  const lordNatalHouse = lordPlanet?.house;
+  const lordNatalSign = lordPlanet?.sign;
+  const lordActivationAdvice = lordPlanet
+    ? `你的年度主星「${lordPlanet.name}」在本命盤落於第 ${lordPlanet.house} 宮（${lordPlanet.sign}，${lordPlanet.degreeInSign.toFixed(1)}°），代表今年第 ${activatedHouse} 宮的主軸，實際上會透過「第 ${lordPlanet.house} 宮・${HOUSE_ARENA_LABEL[lordPlanet.house] || "核心場域"}」具體兌現。`
+    : undefined;
 
   return {
     age,
@@ -220,15 +340,93 @@ export function calculateAnnualProfection(
     timeLord,
     theme: info.theme,
     plainGuide: info.plain,
+    lordPlanetKey,
+    lordNatalHouse,
+    lordNatalSign,
+    lordActivationAdvice,
+  };
+}
+
+const VIMSHOTTARI_SEQ: { ruler: string; years: number; theme: string }[] = [
+  { ruler: "計都 (Ketu)", years: 7, theme: "斷捨離舊殼、精煉內在專業與直覺覺醒" },
+  { ruler: "金星 (Venus)", years: 20, theme: "美感變現、人際貴人、感情與物質豐盛" },
+  { ruler: "太陽 (Sun)", years: 6, theme: "個人權威確立、站上主舞台與領導擔當" },
+  { ruler: "月亮 (Moon)", years: 10, theme: "情緒滋養、居家根基、大眾共鳴與口碑累積" },
+  { ruler: "火星 (Mars)", years: 7, theme: "強勢破局、行動力爆發與開疆闢土" },
+  { ruler: "羅睺 (Rahu)", years: 18, theme: "跨界放大、非典型機會與世俗野心衝刺" },
+  { ruler: "木星 (Jupiter)", years: 16, theme: "格局擴張、財智雙收、貴人提攜與長線複利" },
+  { ruler: "土星 (Saturn)", years: 19, theme: "結構考驗、紀律築基與厚積薄發的長跑" },
+  { ruler: "水星 (Mercury)", years: 17, theme: "商業思維、溝通談判、學習升級與多元變現" },
+];
+
+function computeVimshottariDasha(
+  nakIdx: number,
+  offsetInNak: number,
+  nakSpan: number,
+  birthYear: number,
+  targetYear: number
+): VedicNakshatraInfo["vimshottari"] {
+  const startSeqIdx = nakIdx % 9;
+  const remainingFrac = Math.max(0.01, Math.min(0.999, 1 - offsetInNak / nakSpan));
+  const targetAge = Math.max(0, targetYear - birthYear + 0.5);
+
+  let cursorAge = 0;
+  let mahaIdx = startSeqIdx;
+  let mahaStart = 0;
+  let mahaEnd = VIMSHOTTARI_SEQ[startSeqIdx].years * remainingFrac;
+
+  for (let step = 0; step < 18; step++) {
+    const seqIdx = (startSeqIdx + step) % 9;
+    const dur = step === 0 ? VIMSHOTTARI_SEQ[seqIdx].years * remainingFrac : VIMSHOTTARI_SEQ[seqIdx].years;
+    if (targetAge <= cursorAge + dur || step === 17) {
+      mahaIdx = seqIdx;
+      mahaStart = cursorAge;
+      mahaEnd = cursorAge + dur;
+      break;
+    }
+    cursorAge += dur;
+  }
+
+  const maha = VIMSHOTTARI_SEQ[mahaIdx];
+  // Compute Antardasha (Bhukti) inside the full Mahadasha window
+  const fullMahaStart = mahaEnd - maha.years;
+  let antarCursor = fullMahaStart;
+  let antar = maha;
+  let antarStart = fullMahaStart;
+  let antarEnd = mahaEnd;
+
+  for (let aStep = 0; aStep < 9; aStep++) {
+    const aIdx = (mahaIdx + aStep) % 9;
+    const aObj = VIMSHOTTARI_SEQ[aIdx];
+    const aDur = (maha.years * aObj.years) / 120;
+    if (targetAge <= antarCursor + aDur || aStep === 8) {
+      antar = aObj;
+      antarStart = antarCursor;
+      antarEnd = antarCursor + aDur;
+      break;
+    }
+    antarCursor += aDur;
+  }
+
+  const fmtYr = (a: number) => `${Math.round(birthYear + a)}年`;
+  return {
+    mahadashaRuler: maha.ruler,
+    mahadashaPeriod: `${fmtYr(Math.max(0, mahaStart))}–${fmtYr(mahaEnd)}`,
+    mahadashaTheme: maha.theme,
+    antardashaRuler: antar.ruler,
+    antardashaPeriod: `${fmtYr(Math.max(0, antarStart))}–${fmtYr(antarEnd)}`,
+    antardashaTheme: antar.theme,
+    combinedAdvice: `${targetYear} 年正處「${maha.ruler}大運 × ${antar.ruler}次運」：大背景聚焦「${maha.theme}」，今年具體引爆點則落在「${antar.theme}」，順著這兩股星曜節奏排兵布陣最省力。`,
   };
 }
 
 export function calculateVedicNakshatra(
   natalChart: NatalChartResult,
-  birthYear: number
+  birthYear: number,
+  targetYear: number = new Date().getFullYear()
 ): VedicNakshatraInfo {
-  const sunPos = natalChart.planets.find((p) => p.key === "sun");
-  const moonPos = natalChart.planets.find((p) => p.key === "moon");
+  const sunPos = natalChart.planets.find((p) => p.key.toLowerCase() === "sun");
+  const moonPos = natalChart.planets.find((p) => p.key.toLowerCase() === "moon");
   const tropicalSunLon = sunPos?.longitude ?? 0;
   const tropicalMoonLon = moonPos?.longitude ?? 0;
   // Authentic Lahiri (Chitrapaksha) Ayanamsa approximation (~23.85° at J2000 + 50.29"/yr)
@@ -242,7 +440,7 @@ export function calculateVedicNakshatra(
   const meta = VEDIC_NAKSHATRAS_27_DB[idx] || VEDIC_NAKSHATRAS_27_DB[0];
 
   // Derive live tropical Saturn longitude from liveTransits when available for Sade Sati check
-  const liveSaturn = natalChart.liveTransits?.skyPositions?.find((p) => p.key === "saturn");
+  const liveSaturn = natalChart.liveTransits?.skyPositions?.find((p) => p.key.toLowerCase() === "saturn");
   const liveSaturnSignIdx = liveSaturn ? ZODIAC_ORDER.indexOf(liveSaturn.sign) : -1;
   const transitTropicalSaturnDeg =
     liveSaturn && liveSaturnSignIdx >= 0 ? liveSaturnSignIdx * 30 + liveSaturn.degree : undefined;
@@ -283,5 +481,6 @@ export function calculateVedicNakshatra(
       relationshipStyle: deep.navamshaMoon.relationshipStyle,
     },
     sadeSati: deep.sadeSati,
+    vimshottari: computeVimshottariDasha(idx, offsetInNak, span, birthYear, targetYear),
   };
 }

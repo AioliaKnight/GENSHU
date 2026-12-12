@@ -6,6 +6,7 @@ import type {
   BirthRuneProfile,
   DrawnRuneItem,
   ElementName,
+  NumerologyProfile,
   RuneAett,
   RuneDefinition,
   RuneSpreadId,
@@ -139,11 +140,13 @@ function CarvedRuneStone({
 
 export function RunesPanel({
   birthRune,
+  numerology,
   baziXiYong,
   baziWeakElements,
   userName,
 }: {
   birthRune?: BirthRuneProfile;
+  numerology?: NumerologyProfile;
   baziXiYong?: ElementName[];
   baziWeakElements?: ElementName[];
   userName?: string;
@@ -252,6 +255,100 @@ export function RunesPanel({
               {birthRune.plainSummary}
             </p>
           </div>
+        </section>
+      )}
+
+      {/* Pythagorean Numerology: Life Path, Four Pinnacles, Challenges & Karmic Debt */}
+      {numerology && (
+        <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-gold font-bold">
+                畢達哥拉斯生命靈數 · Numerology
+              </span>
+              <h3 className="font-serif-editorial font-bold text-sm sm:text-base">
+                主命數 {numerology.lifePathNumber} · {numerology.lifePathTitle}
+              </h3>
+            </div>
+            <div className="flex items-center gap-1.5 text-[11px] font-mono">
+              <span className="px-2 py-0.5 rounded-full pill-jade font-bold">
+                流年數 {numerology.personalYearNumber}（{numerology.personalYearTheme}）
+              </span>
+              {numerology.personalMonthNumber && (
+                <span className="px-2 py-0.5 rounded-full surface-elevated text-[var(--text-muted)]">
+                  本月流月 {numerology.personalMonthNumber}
+                </span>
+              )}
+            </div>
+          </div>
+
+          <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-main)]">
+            {numerology.lifePathTrait} {numerology.personalYearGuide}
+          </p>
+
+          {numerology.pinnacles && numerology.pinnacles.length > 0 && (
+            <div className="space-y-2">
+              <div className="text-xs font-bold text-[var(--text-muted)]">
+                人生四大高峰期 × 四大挑戰課題（Pythagorean Pinnacles &amp; Challenges）
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                {numerology.pinnacles.map((pin, idx) => {
+                  const chal = numerology.challenges?.[idx];
+                  return (
+                    <div
+                      key={pin.stage}
+                      className={`rounded-xl p-3 space-y-1.5 border ${
+                        pin.isCurrent
+                          ? "surface-elevated border-[var(--accent-gold)] shadow-xs"
+                          : "surface-elevated border-[var(--border-subtle)] opacity-85"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-1 text-[11px]">
+                        <span className="font-mono font-bold text-[var(--text-muted)]">
+                          第 {pin.stage} 高峰 · {pin.ageRange}
+                        </span>
+                        {pin.isCurrent && (
+                          <span className="px-1.5 py-0.5 rounded-full pill-gold text-[10px] font-bold">
+                            當前
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-lg font-mono font-extrabold tone-gold">
+                          高峰 {pin.number}
+                        </span>
+                        {chal && (
+                          <span className="text-[11px] font-mono tone-cinnabar font-semibold">
+                            挑戰 {chal.number}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]">
+                        {pin.theme}
+                      </p>
+                      {chal && (
+                        <p className="text-[11px] leading-relaxed text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]">
+                          課題：{chal.lesson}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {numerology.karmicDebtNumbers && numerology.karmicDebtNumbers.length > 0 && (
+            <div className="rounded-xl p-3 pill-cinnabar space-y-1 text-xs">
+              <div className="font-bold">偵測到業力債數提醒（Karmic Debt）</div>
+              {numerology.karmicDebtNumbers.map((kd) => (
+                <p key={kd.number} className="leading-relaxed">
+                  <strong>{kd.title}：</strong>
+                  {kd.lesson}
+                </p>
+              ))}
+            </div>
+          )}
         </section>
       )}
 

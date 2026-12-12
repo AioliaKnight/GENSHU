@@ -1291,6 +1291,46 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
               </div>
             </div>
 
+            {hd.variables && (
+              <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2.5">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div className="font-serif-editorial font-bold text-xs sm:text-sm tone-indigo">
+                    四箭頭生活變數 · PHS 消化 / 環境 / 視角 / 動機
+                  </div>
+                  <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full pill-indigo font-bold">
+                    變數碼 {hd.variables.code}
+                  </span>
+                </div>
+                <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                  {hd.variables.summary}
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {[
+                    { label: "消化吸收（PHS）", data: hd.variables.digestion, tone: "tone-gold" },
+                    { label: "最旺環境（Env）", data: hd.variables.environment, tone: "tone-jade" },
+                    { label: "天生視角（View）", data: hd.variables.perspective, tone: "tone-indigo" },
+                    { label: "核心動機（Motiv）", data: hd.variables.motivation, tone: "tone-cinnabar" },
+                  ].map((v) => (
+                    <div
+                      key={v.label}
+                      className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1"
+                    >
+                      <div className="flex items-center justify-between gap-1.5 text-[11px]">
+                        <span className={`font-bold ${v.tone}`}>{v.label}</span>
+                        <span className="font-mono text-[10px] px-1.5 py-0.5 rounded surface-card text-[var(--text-muted)]">
+                          {v.data.arrow === "L" ? "← 左箭頭" : "右箭頭 →"} · C{v.data.color}/T{v.data.tone}
+                        </span>
+                      </div>
+                      <div className="text-xs font-bold text-[var(--text-main)]">{v.data.name}</div>
+                      <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
+                        {v.data.plainGuide}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Split-Definition Structure & Deterministic Bridging Gates Calculator (Clickable to highlight on 2D BodyGraph) */}
             {(() => {
               const hdStruct = hdStructure;
