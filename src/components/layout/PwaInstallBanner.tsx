@@ -19,6 +19,7 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 const DISMISS_UNTIL_KEY = "mingli_pwa_dismiss_until_v2";
+const CHUNK_RELOAD_GUARD_KEY = "mingli_chunk_reload_at";
 const SNOOZE_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 
 export function PwaInstallBanner() {
@@ -47,29 +48,64 @@ export function PwaInstallBanner() {
     window.addEventListener("offline", onOffline);
     window.addEventListener("online", onOnline);
 
-    // Register Service Worker & listen for graceful updates
+    // Self-heal stale cross-deployment JS chunk mismatches (e.g. old cached HTML referencing rotated chunks)
+    const recoverFromChunkError = (msg: string) => {
+      if (!/ChunkLoadError|Loading chunk|Failed to fetch dynamically imported module/i.test(msg)) {
+        return;
+      }
+      try {
+        const lastReload = Number(sessionStorage.getItem(CHUNK_RELOAD_GUARD_KEY) || "0");
+        if (Date.now() - lastReload < 15000) return;
+        sessionStorage.setItem(CHUNK_RELOAD_GUARD_KEY, String(Date.now()));
+      } catch {
+        // ignore storage errors
+      }
+      if (typeof caches !== "undefined") {
+        caches
+          .keys()
+          .then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+          .catch(() => {})
+          .finally(() => window.location.reload());
+      } else {
+        window.location.reload();
+      }
+    };
+    const onWindowError = (event: ErrorEvent) => {
+      recoverFromChunkError(event.message || event.error?.message || "");
+    };
+    const onUnhandledRejection = (event: PromiseRejectionEvent) => {
+      const reason = event.reason;
+      const msg = typeof reason === "string" ? reason : reason?.message || "";
+      recoverFromChunkError(msg);
+    };
+    window.addEventListener("error", onWindowError);
+    window.addEventListener("unhandledrejection", onUnhandledRejection);
+
+    // Register Service Worker & listen for seamless updates
     let swReg: ServiceWorkerRegistration | null = null;
     const onVisibilityChange = () => {
       if (document.visibilityState === "visible" && swReg) {
         swReg.update().catch(() => {});
       }
     };
+    let reloading = false;
+    const hadController = "serviceWorker" in navigator && Boolean(navigator.serviceWorker.controller);
+    const onControllerChange = () => {
+      if (hadController && !reloading) {
+        reloading = true;
+        window.location.reload();
+      }
+    };
+
     if ("serviceWorker" in navigator) {
       document.addEventListener("visibilitychange", onVisibilityChange);
-      let reloading = false;
-      navigator.serviceWorker.addEventListener("controllerchange", () => {
-        if (!reloading) {
-          reloading = true;
-          window.location.reload();
-        }
-      });
-
-
+      navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
 
       navigator.serviceWorker
-        .register("/sw.js")
+        .register("/sw.js", { updateViaCache: "none" })
         .then((reg) => {
           swReg = reg;
+          reg.update().catch(() => {});
           if (reg.waiting) {
             waitingWorkerRef.current = reg.waiting;
             setUpdateWaiting(true);
@@ -131,6 +167,11 @@ export function PwaInstallBanner() {
 
     return () => {
       document.removeEventListener("visibilitychange", onVisibilityChange);
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
+      }
+      window.removeEventListener("error", onWindowError);
+      window.removeEventListener("unhandledrejection", onUnhandledRejection);
       mqDesktop.removeEventListener?.("change", updateDeviceType);
       window.removeEventListener("offline", onOffline);
       window.removeEventListener("online", onOnline);
@@ -262,7 +303,7 @@ export function PwaInstallBanner() {
         open={showIosGuide}
         onOpenChange={setShowIosGuide}
         title="iPhone / iPad 安裝「天機玄樞」全螢幕 App"
-        description="三步驟加入主畫面，離線也能隨時查閱本機命盤與 16 座古籍百科"
+        description="三步驟加入主畫面，離線也能隨時查閱本機命盤與 42 座古籍百科"
         icon={<Smartphone className="w-4 h-4" />}
         maxWidthClass="sm:max-w-md"
       >

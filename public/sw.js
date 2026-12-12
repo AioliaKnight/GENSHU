@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v3";
+const CACHE_VERSION = "v4";
 const SHELL_CACHE = `mingli-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `mingli-static-${CACHE_VERSION}`;
 const MEDIA_CACHE = `mingli-media-${CACHE_VERSION}`;
@@ -29,6 +29,7 @@ self.addEventListener("install", (event) => {
       .open(SHELL_CACHE)
       .then((cache) => cache.addAll(SHELL_ASSETS))
       .catch(() => {})
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -70,7 +71,7 @@ self.addEventListener("fetch", (event) => {
             if (fresh.ok) cache.put(request, fresh.clone()).catch(() => {});
             return fresh;
           })
-          .catch(() => cached);
+          .catch(() => cached || new Response("", { status: 504 }));
         return cached || networkPromise;
       })
     );
@@ -99,6 +100,15 @@ self.addEventListener("fetch", (event) => {
 
   if (url.origin !== self.location.origin) return;
 
+  // Never intercept SW script itself or Next.js App Router RSC Flight requests
+  if (
+    url.pathname === "/sw.js" ||
+    url.searchParams.has("_rsc") ||
+    request.headers.get("RSC") === "1"
+  ) {
+    return;
+  }
+
   // 0.5 Read-only Knowledge Base API (/api/kb) -> Stale-While-Revalidate for offline lookup
   if (url.pathname === "/api/kb") {
     event.respondWith(
@@ -112,7 +122,7 @@ self.addEventListener("fetch", (event) => {
             }
             return fresh;
           })
-          .catch(() => cached);
+          .catch(() => cached || new Response("{}", { status: 503, headers: { "Content-Type": "application/json" } }));
         return cached || networkPromise;
       })
     );
@@ -122,18 +132,22 @@ self.addEventListener("fetch", (event) => {
   // Never intercept mutable/personal API routes
   if (url.pathname.startsWith("/api/")) return;
 
-  // 1. Immutable Next.js build chunks -> Cache-First (instant app boot!)
+  // 1. Immutable Next.js build chunks -> Cache-First with safe fallback
   if (url.pathname.startsWith("/_next/static/")) {
     event.respondWith(
       caches.open(STATIC_CACHE).then(async (cache) => {
         const cached = await cache.match(request);
         if (cached) return cached;
-        const fresh = await fetch(request);
-        if (fresh.ok) {
-          cache.put(request, fresh.clone()).catch(() => {});
-          trimCache(STATIC_CACHE, 140).catch(() => {});
+        try {
+          const fresh = await fetch(request);
+          if (fresh.ok) {
+            cache.put(request, fresh.clone()).catch(() => {});
+            trimCache(STATIC_CACHE, 140).catch(() => {});
+          }
+          return fresh;
+        } catch {
+          return new Response("", { status: 503 });
         }
-        return fresh;
       })
     );
     return;
@@ -155,7 +169,7 @@ self.addEventListener("fetch", (event) => {
             }
             return fresh;
           })
-          .catch(() => cached);
+          .catch(() => cached || new Response("", { status: 504 }));
         return cached || networkPromise;
       })
     );
@@ -185,7 +199,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 4. Other same-origin GET requests -> Network-First with cache fallback
+  // 4. Other same-origin GET requests -> Network-First with safe cache fallback
   event.respondWith(
     fetch(request)
       .then((fresh) => {
@@ -195,6 +209,9 @@ self.addEventListener("fetch", (event) => {
         }
         return fresh;
       })
-      .catch(() => caches.match(request))
+      .catch(async () => {
+        const cached = await caches.match(request);
+        return cached || new Response("", { status: 503 });
+      })
   );
 });

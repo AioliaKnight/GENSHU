@@ -235,8 +235,9 @@ export default function HomePage() {
     // Also validate schema completeness so upgraded paipan fields (pillarShenSha / annualTransit / daoistProfile) always populate!
     if (!showToast) {
       const cached = await getCachedChartAnalysis<UnifiedAnalysisResponse>(cacheKey);
+      const todayIso = new Date().toISOString().slice(0, 10);
       const isFreshSchema = Boolean(
-        cached?.bazi?.pillars?.every((p) => Array.isArray(p.pillarShenSha)) &&
+        cached?.bazi?.pillars?.every((p) => Array.isArray(p.pillarShenSha) && Boolean(p.selfLifeStage)) &&
           cached?.bazi?.annualTransit &&
           cached?.bazi?.daoistProfile?.boneWeight?.components &&
           cached?.bazi?.monthCommander &&
@@ -255,6 +256,11 @@ export default function HomePage() {
           Boolean(cached?.bazi?.facetCommentaries?.[0]?.verdict) &&
           Boolean(cached?.masterSynthesis?.actionPlaybook?.[0]?.weeklyHabit) &&
           Boolean(cached?.natalChart?.liveTransits?.skyPositions?.length) &&
+          Boolean(cached?.natalChart?.liveTransits?.retrogradeRadar?.planets?.length) &&
+          cached?.natalChart?.liveTransits?.retrogradeRadar?.computedDate === todayIso &&
+          Boolean(cached?.vedicNakshatra?.panchang) &&
+          Boolean(cached?.vedicNakshatra?.navamshaMoon) &&
+          Boolean(cached?.vedicNakshatra?.sadeSati) &&
           Boolean(cached?.ziwei?.flyingSiHua?.mingPalace) &&
           cached?.crossVerification?.consistencyAudit
       );
@@ -651,7 +657,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setShowConsult(true)}
-                className="min-h-[40px] sm:min-h-[40px] sm:min-h-[36px] text-xs px-2.5 sm:px-3.5 py-1.5 rounded-xl btn-imperial font-bold flex items-center gap-1.5 cursor-pointer active:scale-95"
+                className="min-h-[40px] sm:min-h-[36px] text-xs px-2.5 sm:px-3.5 py-1.5 rounded-xl btn-imperial font-bold flex items-center gap-1.5 cursor-pointer active:scale-95"
                 title="一對一命盤問事顧問"
               >
                 <MessageSquareText className="w-3.5 h-3.5" />
@@ -1077,7 +1083,7 @@ export default function HomePage() {
               )}
 
               {/* Active Module Content with Framer Motion Spring Choreography */}
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <MotionTabStage tabKey={activeTab}>
               {activeTab === "liuyao" ? (
                 <LiuYaoPanel />

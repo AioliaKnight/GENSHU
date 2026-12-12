@@ -3,6 +3,13 @@
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
 ## [Unreleased]
+
+### Fixed
+- **更新後內容無法正確顯示（IndexedDB 舊快取與 Service Worker 跨部署衝突修復）**：
+  - 補齊 `src/app/page.tsx` 的 `isFreshSchema` 驗證：新增檢驗即時水逆雷達（`retrogradeRadar` 及其當日 `computedDate`）、吠陀五曆／D9 九分盤／土星七年半（`panchang` / `navamshaMoon` / `sadeSati`）與八字十二長生（`selfLifeStage`），確保舊用戶更新後自動重算並顯示最新功能與當日水逆狀態。
+  - 升級 `public/sw.js` 至 `v4`：安裝階段立即 `self.skipWaiting()` 接管並清除 `v2`/`v3` 舊快取；明確排除 `/sw.js` 與 Next.js App Router RSC Flight 請求（`?_rsc=` / `RSC: 1`），並修復網路與快取皆未命中時回傳 `undefined` 觸發 `TypeError` 的漏洞。
+  - 強化 `src/components/layout/PwaInstallBanner.tsx`：僅於舊版 SW 升級時自動重載（避免首訪重整）、以 `updateViaCache: "none"` 註冊 SW，並新增跨部署 `ChunkLoadError` 自動清快取重載保護。
+  - 於 `src/app/page.tsx` 為 `AnimatePresence` 加上 `initial={false}`，防止 SSR 首屏在 JS 慢載入或水合異常時停留在 `opacity: 0`，並清理重複樣式 class。
 ### Added
 - **PWA v3 與行動端原生體驗升級 (`public/sw.js`, `manifest.webmanifest`, `offline.html`, `PwaInstallBanner.tsx`, `MobileBottomNav.tsx`, `page.tsx`, `globals.css`)**：
   - 升級 Service Worker 至 `v3`，新增 Google Fonts 離線快取、`/api/kb` 離線百科 SWR 快取與返回前景自動檢查更新。
