@@ -91,7 +91,7 @@ export function MobileBottomNav({
   return (
     <nav
       aria-label="手機底部導覽列"
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--border-strong)] bg-[var(--bg-page)]/94 backdrop-blur-xl shadow-[0_-8px_28px_-12px_rgba(36,27,19,0.28)] pb-[max(0.4rem,env(safe-area-inset-bottom))] no-print"
+      className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/92 backdrop-blur-2xl shadow-[0_-6px_24px_-12px_rgba(24,18,12,0.16)] pb-[max(0.4rem,env(safe-area-inset-bottom))] no-print"
     >
       <div className="grid grid-cols-6 gap-0.5 px-1.5 pt-1.5 pb-1">
         {MOBILE_PRIMARY_TABS.map(({ key, shortLabel, matchKeys, icon: Icon }) => {

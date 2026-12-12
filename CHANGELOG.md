@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+### Upgraded & Redesigned
+- **技術棧與核心依賴全面升級（Next.js 16 + Turbopack + Tailwind CSS 4.3）**：
+  - 升級核心框架與依賴：`next` `15.5.29` → `16.5.1`（啟用 Turbopack 正式建置）、`tailwindcss` / `@tailwindcss/postcss` `4.1.8` → `4.3.5`、`lucide-react` `0.511.0` → `1.91.0`、`framer-motion` `15.0.1` → `15.0.2`、`@radix-ui/react-dialog` & `react-popover` `1.3.2` → `1.3.4`、`lunar-typescript` `1.8.7` → `1.8.8`。
+  - 移除 `src/app/opengraph-image.tsx` 已棄用的 `edge` runtime，全面對齊 Next.js 16 Node.js runtime 與 `tsconfig.json` React 19 `react-jsx` 自動轉換，並擴充 `next.config.ts` 的 `optimizePackageImports`。
+- **全新視覺設計系統與 UI/UX 重塑（「新東方當代策展美學 · Neo-Oriental Editorial Gallery」）**：
+  - 重寫 `src/app/globals.css` 日間「月白宣紙（`#f7f4ee`）」與夜間「玄玉夜覽（`#0f0e0d`）」雙主題色彩與陰影系統，移除老舊橫紋底噪與厚重雙層暗框，改以極細髮絲邊框、純淨白卡片與館藏級礦物色系（硃砂／霧金／青瓷／黛藍）建立高對比留白閱讀感。
+  - 重設 `src/app/page.tsx` 與 `src/components/layout/MobileBottomNav.tsx`：採用極簡霧面玻璃頂欄、現代無框感側欄導覽列（柔和硃砂淡底＋左側細指示條）、策展式章節眉標標題與手機版毛玻璃底部浮動列，同步更新 PWA `manifest.webmanifest` 與動態 `theme-color`。
+
 ### Changed & Improved
 - **反套版白話敘事資料庫與全引擎輸出多樣化升級**：
   - 新增 `src/lib/data/vernacularNarrativeDB.ts`（涵蓋十日主日常行為側寫、事業談判實戰劇本、身強／身弱差異化現金流策略、感情降溫對話句型、五行體質養生節律、人脈篩選法與十脈交叉驗證白話總結），全站典籍資料庫擴充至 43 座。

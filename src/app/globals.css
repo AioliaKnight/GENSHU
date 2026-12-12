@@ -1,83 +1,82 @@
 @import "tailwindcss";
 
 /* =========================================================================
-   THEME 1 (DEFAULT): 宣紙墨韻 · Song/Ming Classical Xuan-Paper & Cinnabar
-   High-contrast traditional Chinese mineral pigments on warm silk parchment
+   THEME 1 (DEFAULT): 月白宣紙 · Neo-Oriental Editorial Gallery (Day Mode)
+   Airy warm alabaster canvas, crisp ink typography & refined mineral accents
    ========================================================================= */
 :root {
   --font-sans-tc: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
-  --bg-page: #f4ecdc;
+  --bg-page: #f7f4ee;
   --bg-glow:
-    radial-gradient(ellipse 90% 55% at 12% 0%, rgba(182, 134, 62, 0.14), transparent 62%),
-    radial-gradient(ellipse 75% 45% at 90% 4%, rgba(168, 50, 38, 0.08), transparent 58%),
-    repeating-linear-gradient(0deg, rgba(96, 72, 42, 0.018) 0px, rgba(96, 72, 42, 0.018) 1px, transparent 1px, transparent 32px);
-  --bg-card: #fcf8ef;
-  --bg-card-elevated: #f1e6d2;
-  --bg-track: rgba(92, 68, 38, 0.14);
-  --border-subtle: rgba(133, 96, 48, 0.28);
-  --border-strong: rgba(133, 96, 48, 0.56);
+    radial-gradient(ellipse 80% 45% at 15% -5%, rgba(186, 144, 78, 0.08), transparent 62%),
+    radial-gradient(ellipse 70% 40% at 88% 0%, rgba(181, 51, 42, 0.045), transparent 58%);
+  --bg-card: #ffffff;
+  --bg-card-elevated: #f2eee7;
+  --bg-track: rgba(28, 25, 23, 0.09);
+  --border-subtle: rgba(28, 25, 23, 0.09);
+  --border-strong: rgba(28, 25, 23, 0.18);
 
-  /* Crisp Ink Typography (WCAG AAA contrast on Xuan-Paper) */
-  --text-main: #241b13;
-  --text-muted: #655340;
-  --tag-gloss: rgba(255, 252, 244, 0.72);
-  --tag-shadow: 0 1px 2px rgba(72, 48, 20, 0.08);
+  /* Crisp Warm Charcoal Ink (WCAG AAA contrast) */
+  --text-main: #1c1917;
+  --text-muted: #6b6257;
+  --tag-gloss: rgba(255, 255, 255, 0.78);
+  --tag-shadow: 0 1px 2px rgba(24, 18, 12, 0.04);
 
-  /* Traditional Mineral Pigments (Dark & Vivid for Paper Readability) */
-  --accent-gold: #8c5a14;        /* 泥金古銅 */
-  --accent-gold-bg: rgba(154, 102, 26, 0.13);
-  --accent-cinnabar: #a62c22;    /* 硃砂印泥 */
-  --accent-cinnabar-bg: rgba(166, 44, 34, 0.11);
-  --accent-jade: #1b664f;        /* 松煙石綠 */
-  --accent-jade-bg: rgba(27, 102, 79, 0.12);
-  --accent-cyan: #254f7a;        /* 花青黛藍 */
-  --accent-cyan-bg: rgba(37, 79, 122, 0.12);
-  --accent-ochre: #8a4b16;       /* 赭石檀棕 */
-  --accent-ochre-bg: rgba(138, 75, 22, 0.12);
+  /* Refined Mineral Pigments (Gallery-grade saturation) */
+  --accent-gold: #996920;        /* 霧面鎏金 */
+  --accent-gold-bg: rgba(153, 105, 32, 0.095);
+  --accent-cinnabar: #b5332a;    /* 館藏硃砂 */
+  --accent-cinnabar-bg: rgba(181, 51, 42, 0.085);
+  --accent-jade: #1a6b52;        /* 青瓷松綠 */
+  --accent-jade-bg: rgba(26, 107, 82, 0.09);
+  --accent-cyan: #29527a;        /* 礦物黛藍 */
+  --accent-cyan-bg: rgba(41, 82, 122, 0.09);
+  --accent-ochre: #8c4d19;       /* 暖檀赭石 */
+  --accent-ochre-bg: rgba(140, 77, 25, 0.09);
 
-  /* Primary Button (Cinnabar Vermilion Seal / Imperial Ink) */
-  --btn-primary-bg: #9b2c23;
-  --btn-primary-text: #fdf8ee;
+  /* Primary Button (Gallery Vermilion Seal) */
+  --btn-primary-bg: #a82f26;
+  --btn-primary-text: #fdfbf7;
 
-  --shadow-card: 0 8px 26px -12px rgba(72, 48, 20, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --shadow-card: 0 1px 2px rgba(24, 18, 12, 0.035), 0 10px 28px -16px rgba(24, 18, 12, 0.09);
 }
 
 /* =========================================================================
-   THEME 2: 墨玉金箋 · Antique Ink-Stone & Leaf-Gold (Classical Night Mode)
+   THEME 2: 玄玉夜覽 · Obsidian Slate & Brushed Champagne Gold (Night Mode)
    ========================================================================= */
 .theme-ink {
-  --bg-page: #13110e;
+  --bg-page: #0f0e0d;
   --bg-glow:
-    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(204, 160, 86, 0.11), transparent 60%),
-    radial-gradient(ellipse 65% 45% at 88% 5%, rgba(166, 58, 46, 0.1), transparent 55%);
-  --bg-card: #1b1814;
-  --bg-card-elevated: #24201a;
-  --bg-track: rgba(235, 214, 178, 0.12);
-  --border-subtle: rgba(214, 176, 108, 0.22);
-  --border-strong: rgba(214, 176, 108, 0.5);
+    radial-gradient(ellipse 75% 45% at 15% -5%, rgba(212, 174, 102, 0.09), transparent 60%),
+    radial-gradient(ellipse 65% 40% at 88% 0%, rgba(196, 76, 64, 0.065), transparent 56%);
+  --bg-card: #171614;
+  --bg-card-elevated: #201e1b;
+  --bg-track: rgba(242, 237, 228, 0.1);
+  --border-subtle: rgba(232, 212, 176, 0.095);
+  --border-strong: rgba(232, 212, 176, 0.22);
 
-  --text-main: #f3ead8;
-  --text-muted: #b5a68e;
-  --tag-gloss: rgba(255, 232, 185, 0.09);
-  --tag-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
+  --text-main: #f2ede4;
+  --text-muted: #a39887;
+  --tag-gloss: rgba(255, 240, 205, 0.06);
+  --tag-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
 
-  /* Luminous Mineral Pigments for Ink-Stone Night Readability */
-  --accent-gold: #e0bb73;
-  --accent-gold-bg: rgba(224, 187, 115, 0.14);
-  --accent-cinnabar: #e57c6c;
-  --accent-cinnabar-bg: rgba(229, 124, 108, 0.15);
-  --accent-jade: #66bfa0;
-  --accent-jade-bg: rgba(102, 191, 160, 0.14);
-  --accent-cyan: #7fb4dc;
-  --accent-cyan-bg: rgba(127, 180, 220, 0.15);
-  --accent-ochre: #dfa05c;
-  --accent-ochre-bg: rgba(223, 160, 92, 0.15);
+  /* Luminous Brushed Mineral Pigments */
+  --accent-gold: #dfc07c;
+  --accent-gold-bg: rgba(223, 192, 124, 0.12);
+  --accent-cinnabar: #e88474;
+  --accent-cinnabar-bg: rgba(232, 132, 116, 0.13);
+  --accent-jade: #6bc4a6;
+  --accent-jade-bg: rgba(107, 196, 166, 0.12);
+  --accent-cyan: #85b8e0;
+  --accent-cyan-bg: rgba(133, 184, 224, 0.12);
+  --accent-ochre: #e2a765;
+  --accent-ochre-bg: rgba(226, 167, 101, 0.12);
 
-  --btn-primary-bg: #c99a49;
-  --btn-primary-text: #15120d;
+  --btn-primary-bg: #cfa04e;
+  --btn-primary-text: #14120f;
 
-  --shadow-card: 0 12px 32px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(224, 187, 115, 0.08);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 36px -18px rgba(0, 0, 0, 0.72);
 }
 
 html,
@@ -93,24 +92,24 @@ html {
   touch-action: manipulation;
 }
 
-/* Subtle Xuan-Paper / Ink-Stone Tactile Fiber Grain */
+/* Ultra-Subtle Fine Paper Grain */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.024;
+  opacity: 0.015;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .theme-ink body::before,
 .theme-ink::before {
-  opacity: 0.032;
+  opacity: 0.022;
 }
 
 /* Crisp Editorial Keyboard Focus Ring */
 :where(button, a, input, select, textarea, [role="button"], [tabindex]):focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--accent-gold) 74%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--accent-gold) 70%, transparent);
   outline-offset: 2px;
 }
 
@@ -120,8 +119,8 @@ body {
   background-attachment: fixed;
   color: var(--text-main);
   font-family: var(--font-sans-tc), var(--font-sans), "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
-  letter-spacing: 0.015em;
-  line-height: 1.72;
+  letter-spacing: 0.012em;
+  line-height: 1.75;
   text-rendering: optimizeLegibility;
   font-feature-settings: "kern" 1, "liga" 1;
   -webkit-font-smoothing: antialiased;
@@ -134,7 +133,7 @@ h2,
 h3,
 h4 {
   text-wrap: balance;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
 }
 
 p {
@@ -145,57 +144,53 @@ p {
   font-variant-numeric: tabular-nums;
 }
 
-/* Warm Cinnabar-Gold Text Selection Highlight */
 ::selection {
-  background-color: color-mix(in srgb, var(--accent-gold) 26%, transparent);
+  background-color: color-mix(in srgb, var(--accent-gold) 22%, transparent);
   color: var(--text-main);
 }
 .theme-ink ::selection {
-  background-color: color-mix(in srgb, var(--accent-gold) 34%, transparent);
-  color: #fdf8ee;
+  background-color: color-mix(in srgb, var(--accent-gold) 30%, transparent);
+  color: #fdfbf7;
 }
 
-/* Authentic Upright Classical Chinese Verse Typography (Never slanted fake-italic!) */
+/* Authentic Upright Classical Chinese Verse Typography */
 blockquote {
   font-style: normal !important;
   font-family: var(--font-serif), "Noto Serif TC", "Songti TC", Georgia, serif;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   line-height: 1.92;
-  padding: 0.7rem 1rem;
-  border-left: 3px solid color-mix(in srgb, var(--accent-cinnabar) 62%, var(--accent-gold));
-  border-radius: 0 0.65rem 0.65rem 0;
+  padding: 0.75rem 1.1rem;
+  border-left: 2.5px solid color-mix(in srgb, var(--accent-cinnabar) 55%, var(--accent-gold));
+  border-radius: 0 0.75rem 0.75rem 0;
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--accent-gold) 8%, transparent),
+    color-mix(in srgb, var(--accent-gold) 6%, transparent),
     transparent 88%
   );
 }
 
-/* Tabular Numbers & Clean Hairline Tables */
 table {
   font-variant-numeric: tabular-nums;
 }
 th {
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
 }
 
-/* Refined Thin Warm-Gold Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--accent-gold) 32%, transparent);
+  background: color-mix(in srgb, var(--text-muted) 25%, transparent);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--accent-gold) 56%, transparent);
+  background: color-mix(in srgb, var(--text-muted) 45%, transparent);
 }
 
-/* Prevent iOS Safari scroll jank with fixed backgrounds */
 @media (max-width: 768px) {
   body {
     background-attachment: scroll;
@@ -212,16 +207,16 @@ a,
   font-family: var(--font-serif), "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
 }
 
-/* Classical Xuan-Paper / Ink-Stone Scroll Card */
+/* Contemporary Gallery Card */
 .surface-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 250, 240, 0.45);
-  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.2s ease;
 }
 
 .theme-ink .surface-card {
-  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(236, 200, 128, 0.08);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 245, 224, 0.045);
 }
 
 .surface-elevated {
@@ -229,35 +224,39 @@ a,
   border: 1px solid var(--border-subtle);
 }
 
+/* Redesigned Sleek Editorial Feature Frame (Replaces Heavy Double-Box) */
 .antique-frame {
   position: relative;
   background-color: var(--bg-card);
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 250, 240, 0.65);
-  background-image:
-    radial-gradient(circle at 0% 0%, rgba(196, 150, 74, 0.12), transparent 36%),
-    radial-gradient(circle at 100% 100%, rgba(166, 44, 34, 0.07), transparent 34%);
-  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 24%, var(--border-subtle));
+  box-shadow: var(--shadow-card);
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent-gold) 3.5%, transparent) 0%,
+    transparent 42%
+  );
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .antique-frame::before {
   content: "";
   position: absolute;
   top: 0;
-  left: 12%;
-  right: 12%;
-  height: 1px;
+  left: 16%;
+  right: 16%;
+  height: 1.5px;
+  border-radius: 999px;
   background: linear-gradient(
     90deg,
     transparent,
-    color-mix(in srgb, var(--accent-gold) 65%, transparent),
+    color-mix(in srgb, var(--accent-gold) 55%, transparent),
     transparent
   );
   pointer-events: none;
 }
 
 .theme-ink .antique-frame {
-  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(236, 200, 128, 0.14);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(236, 200, 128, 0.09);
 }
 
 /* Classical Palace / Pillar Active Radiance */

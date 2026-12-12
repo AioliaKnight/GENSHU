@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 
-export const runtime = "edge";
 export const alt = "天機玄樞 · MingLi Studio｜東西十脈全能命理排盤與專業工作台";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

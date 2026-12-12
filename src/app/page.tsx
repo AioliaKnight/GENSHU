@@ -395,7 +395,7 @@ export default function HomePage() {
 
   // Sync browser/PWA status bar theme-color dynamically with Day/Night toggle
   useEffect(() => {
-    const color = inkNightMode ? "#13110e" : "#f4ecdc";
+    const color = inkNightMode ? "#0f0e0d" : "#f7f4ee";
     document.documentElement.style.backgroundColor = color;
     const metas = document.querySelectorAll('meta[name="theme-color"]');
     if (metas.length > 0) {
@@ -609,7 +609,7 @@ export default function HomePage() {
         </div>
 
         {/* Minimalist Luxury Editorial Header */}
-        <header className="sticky top-0 z-30 pt-[env(safe-area-inset-top)] backdrop-blur-xl border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/90 shadow-[0_1px_0_var(--border-subtle),0_8px_24px_-16px_rgba(36,27,19,0.16)] no-print">
+        <header className="sticky top-0 z-30 pt-[env(safe-area-inset-top)] backdrop-blur-2xl border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/82 no-print">
           <div className="max-w-[1380px] mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-3">
             <button
               type="button"
@@ -695,11 +695,11 @@ export default function HomePage() {
           </div>
 
           {/* Serene 2-Column Editorial Layout on Desktop (lg+) */}
-          <div className="lg:grid lg:grid-cols-[248px_minmax(0,1fr)] lg:gap-8 items-start">
+          <div className="lg:grid lg:grid-cols-[252px_minmax(0,1fr)] lg:gap-9 items-start">
             {/* Minimalist Left Sticky Sidebar */}
             <aside className="hidden lg:block sticky top-[72px] space-y-4 no-print">
               {/* Clean Profile Pill Card */}
-              <div className="antique-frame rounded-2xl p-4 space-y-3">
+              <div className="surface-card rounded-2xl p-3.5 space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
                     <div className="w-8 h-8 rounded-full glass-pill flex items-center justify-center shrink-0">
@@ -785,25 +785,32 @@ export default function HomePage() {
                           type="button"
                           aria-current={active ? "page" : undefined}
                           onClick={() => handleNavigate(key)}
-                          className={`relative w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-2.5 transition-all duration-200 cursor-pointer ${
+                          className={`relative w-full text-left px-3 py-2 rounded-xl flex items-center gap-2.5 transition-colors duration-150 cursor-pointer ${
                             active
-                              ? "text-[var(--btn-primary-text)]"
-                              : "hover:bg-[var(--bg-card-elevated)] hover:translate-x-0.5 text-[var(--text-main)]"
+                              ? "tone-cinnabar font-bold"
+                              : "hover:bg-[var(--bg-card-elevated)] text-[var(--text-main)]/85 hover:text-[var(--text-main)]"
                           }`}
                         >
                           {active && (
-                            <motion.span
-                              layoutId="sidebar-active-pill"
-                              transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                              className="absolute inset-0 rounded-xl btn-imperial shadow-xs"
-                            />
+                            <>
+                              <motion.span
+                                layoutId="sidebar-active-pill"
+                                transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                                className="absolute inset-0 rounded-xl bg-[var(--accent-cinnabar-bg)] border border-[var(--accent-cinnabar)]/20"
+                              />
+                              <motion.span
+                                layoutId="sidebar-active-bar"
+                                transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                                className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-[var(--accent-cinnabar)]"
+                              />
+                            </>
                           )}
                           <Icon
                             className={`relative z-10 w-4 h-4 shrink-0 ${
-                              active ? "text-[var(--btn-primary-text)]" : "tone-gold"
+                              active ? "tone-cinnabar" : "text-[var(--text-muted)]"
                             }`}
                           />
-                          <span className="relative z-10 font-serif-editorial text-[13px] font-bold tracking-wide truncate">
+                          <span className="relative z-10 font-serif-editorial text-[13.5px] font-semibold tracking-wide truncate">
                             {label}
                           </span>
                         </button>
@@ -997,23 +1004,20 @@ export default function HomePage() {
                   transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                   className="space-y-2.5 no-print"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-3">
-                      <span className="w-9 h-9 rounded-xl pill-gold border border-[var(--border-strong)]/60 flex items-center justify-center shrink-0 shadow-2xs">
-                        <activeTabMeta.icon className="w-4 h-4 tone-cinnabar" />
-                      </span>
-                      <div>
-                        <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold tracking-[0.08em] leading-tight">
-                          {activeTabMeta.label}
-                        </h2>
-                        <p className="text-xs text-[var(--text-muted)] tracking-wide mt-0.5">
-                          {activeTabMeta.desc}
-                        </p>
+                  <div className="flex flex-wrap items-end justify-between gap-2 pb-1">
+                    <div>
+                      <div className="text-[11px] font-semibold tracking-[0.18em] text-[var(--text-muted)] mb-1 flex items-center gap-1.5">
+                        <activeTabMeta.icon className="w-3.5 h-3.5 tone-gold" />
+                        <span>{NAV_GROUPS.find((g) => g.items.some((i) => i.key === activeTab))?.group || "命盤專論"}</span>
                       </div>
+                      <h2 className="font-serif-editorial text-2xl sm:text-[26px] font-bold tracking-[0.04em] leading-tight text-[var(--text-main)]">
+                        {activeTabMeta.label}
+                      </h2>
+                      <p className="text-xs sm:text-[13px] text-[var(--text-muted)] mt-1">
+                        {activeTabMeta.desc}
+                      </p>
                     </div>
-
                   </div>
-                  <div className="editorial-divider" />
                 </motion.div>
               )}
 
