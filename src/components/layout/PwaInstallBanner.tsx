@@ -48,7 +48,14 @@ export function PwaInstallBanner() {
     window.addEventListener("online", onOnline);
 
     // Register Service Worker & listen for graceful updates
+    let swReg: ServiceWorkerRegistration | null = null;
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible" && swReg) {
+        swReg.update().catch(() => {});
+      }
+    };
     if ("serviceWorker" in navigator) {
+      document.addEventListener("visibilitychange", onVisibilityChange);
       let reloading = false;
       navigator.serviceWorker.addEventListener("controllerchange", () => {
         if (!reloading) {
@@ -57,9 +64,12 @@ export function PwaInstallBanner() {
         }
       });
 
+
+
       navigator.serviceWorker
         .register("/sw.js")
         .then((reg) => {
+          swReg = reg;
           if (reg.waiting) {
             waitingWorkerRef.current = reg.waiting;
             setUpdateWaiting(true);
@@ -82,6 +92,9 @@ export function PwaInstallBanner() {
       window.matchMedia("(display-mode: standalone)").matches ||
       Boolean((window.navigator as Navigator & { standalone?: boolean }).standalone);
     setIsStandalone(standalone);
+    if (standalone && navigator.storage?.persist) {
+      navigator.storage.persist().catch(() => {});
+    }
 
     const ua = window.navigator.userAgent.toLowerCase();
     const iosDetected = /iphone|ipad|ipod/.test(ua);
@@ -117,6 +130,7 @@ export function PwaInstallBanner() {
     window.addEventListener("appinstalled", onAppInstalled);
 
     return () => {
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       mqDesktop.removeEventListener?.("change", updateDeviceType);
       window.removeEventListener("offline", onOffline);
       window.removeEventListener("online", onOnline);
@@ -171,7 +185,7 @@ export function PwaInstallBanner() {
             <div className="min-w-0">
               <span className="font-bold tone-gold">離線閱讀模式</span>
               <span className="text-[var(--text-muted)] ml-1.5">
-                本機命盤快取、16 座典籍百科與刺青／水晶工坊皆可離線運作
+                本機命盤快取、42 座典籍百科與刺青／水晶工坊皆可離線運作
               </span>
             </div>
           </div>

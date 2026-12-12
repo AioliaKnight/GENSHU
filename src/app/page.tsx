@@ -127,6 +127,7 @@ import {
   type TabKey,
 } from "@/components/layout/MobileBottomNav";
 import {
+  ArrowUp,
   BookMarked,
   Briefcase,
   Coins,
@@ -386,6 +387,21 @@ export default function HomePage() {
     };
   }, []);
 
+  // Sync browser/PWA status bar theme-color dynamically with Day/Night toggle
+  useEffect(() => {
+    const color = inkNightMode ? "#13110e" : "#f4ecdc";
+    document.documentElement.style.backgroundColor = color;
+    const metas = document.querySelectorAll('meta[name="theme-color"]');
+    if (metas.length > 0) {
+      metas.forEach((m) => m.setAttribute("content", color));
+    } else {
+      const meta = document.createElement("meta");
+      meta.name = "theme-color";
+      meta.content = color;
+      document.head.appendChild(meta);
+    }
+  }, [inkNightMode]);
+
   const handleToggleTheme = () => {
     setInkNightMode((v) => {
       const next = !v;
@@ -579,7 +595,7 @@ export default function HomePage() {
 
   return (
     <div className={inkNightMode ? "theme-ink min-h-screen" : "min-h-screen"}>
-      <div className="relative min-h-screen bg-[var(--bg-page)] text-[var(--text-main)] pb-24 md:pb-12">
+      <div className="relative min-h-screen bg-[var(--bg-page)] text-[var(--text-main)] pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-12">
         {/* Ultra-Subtle Living Ambient Celestial Mist Orbs (GPU-composited, zero distraction) */}
         <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 no-print" aria-hidden="true">
           <div className="ambient-orb-gold absolute -top-32 -left-24 w-[520px] h-[520px] rounded-full" />
@@ -587,7 +603,7 @@ export default function HomePage() {
         </div>
 
         {/* Minimalist Luxury Editorial Header */}
-        <header className="sticky top-0 z-30 backdrop-blur-xl border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/88 shadow-[0_1px_0_var(--border-subtle),0_8px_24px_-16px_rgba(36,27,19,0.16)] no-print">
+        <header className="sticky top-0 z-30 pt-[env(safe-area-inset-top)] backdrop-blur-xl border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/90 shadow-[0_1px_0_var(--border-subtle),0_8px_24px_-16px_rgba(36,27,19,0.16)] no-print">
           <div className="max-w-[1380px] mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-3">
             <button
               type="button"
@@ -612,7 +628,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setFormExpanded(true)}
-                className="min-h-[36px] text-xs px-2.5 sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center gap-1.5 cursor-pointer font-semibold active:scale-95"
+                className="min-h-[40px] sm:min-h-[36px] text-xs px-2.5 sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center gap-1.5 cursor-pointer font-semibold active:scale-95"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5 tone-gold" />
                 <span className="hidden sm:inline">{form.name || "修改生辰"}</span>
@@ -622,7 +638,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setShowGlossary(true)}
-                className="min-h-[36px] text-xs px-2.5 sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center gap-1.5 cursor-pointer font-semibold active:scale-95"
+                className="min-h-[40px] sm:min-h-[36px] text-xs px-2.5 sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center gap-1.5 cursor-pointer font-semibold active:scale-95"
                 title="十脈典籍百科與資料庫管理（快捷鍵 ⌘K / Ctrl+K）"
               >
                 <BookMarked className="w-3.5 h-3.5 tone-gold" />
@@ -635,7 +651,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setShowConsult(true)}
-                className="min-h-[36px] text-xs px-2.5 sm:px-3.5 py-1.5 rounded-xl btn-imperial font-bold flex items-center gap-1.5 cursor-pointer active:scale-95"
+                className="min-h-[40px] sm:min-h-[40px] sm:min-h-[36px] text-xs px-2.5 sm:px-3.5 py-1.5 rounded-xl btn-imperial font-bold flex items-center gap-1.5 cursor-pointer active:scale-95"
                 title="一對一命盤問事顧問"
               >
                 <MessageSquareText className="w-3.5 h-3.5" />
@@ -645,7 +661,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={handleToggleTheme}
-                className="min-h-[36px] w-9 rounded-xl surface-card flex items-center justify-center cursor-pointer hover:border-[var(--border-strong)] active:scale-95"
+                className="min-h-[40px] w-10 sm:min-h-[36px] sm:w-9 rounded-xl surface-card flex items-center justify-center cursor-pointer hover:border-[var(--border-strong)] active:scale-95"
                 aria-label="切換日間宣紙與夜間墨玉主題"
                 title={inkNightMode ? "切換日間宣紙模式" : "切換夜間墨玉模式"}
               >
@@ -1287,6 +1303,18 @@ export default function HomePage() {
         </div>
 
         {/* Mobile Native-Style Fixed Bottom App Bar */}
+        {/* Floating Mobile Back-to-Top Pill */}
+        {scrollPct > 18 && (
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label="回到頂部"
+            className="md:hidden fixed right-3.5 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 w-10 h-10 rounded-full surface-card border border-[var(--border-strong)] shadow-lg flex items-center justify-center tone-cinnabar cursor-pointer touch-manipulation active:scale-95 no-print"
+          >
+            <ArrowUp className="w-4 h-4" />
+          </button>
+        )}
+
         <MobileBottomNav activeTab={activeTab} onChange={handleNavigate} />
 
         {/* Modals (Radix UI Dialog + Unified Popups) */}

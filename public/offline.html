@@ -10,11 +10,12 @@
     }
     body {
       margin: 0;
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      box-sizing: border-box;
       background: #f4ecdc;
       color: #241b13;
       font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -38,7 +39,7 @@
       background: #fcf8ef;
       border: 1px solid rgba(133, 96, 48, 0.45);
       border-radius: 22px;
-      padding: 32px 26px;
+      padding: 32px 24px;
       text-align: center;
       box-shadow: 0 16px 36px -14px rgba(72, 48, 20, 0.22);
     }
@@ -67,7 +68,7 @@
     .muted {
       margin: 0 0 22px;
       font-size: 13.5px;
-      line-height: 1.78;
+      line-height: 1.8;
       color: #655340;
     }
     button {
@@ -75,10 +76,12 @@
       color: #fdf8ee;
       border: 0;
       border-radius: 12px;
-      padding: 11px 22px;
-      font-size: 13.5px;
+      min-height: 44px;
+      padding: 11px 24px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
     }
   </style>
 </head>
@@ -87,9 +90,14 @@
     <div class="seal">玄樞</div>
     <h1>目前處於離線狀態</h1>
     <p class="muted">
-      網路連線暫時中斷。您先前排過盤的命造資料與占卜紀錄皆已安全儲存在本機 Vault 資料庫中，待恢復網路後點擊下方按鈕即可無縫續讀。
+      網路連線暫時中斷。您先前排過盤的命造資料與占卜紀錄皆已安全儲存在本機 Vault 資料庫中，網路恢復時將自動重新載入。
     </p>
     <button type="button" onclick="window.location.reload()">重新連線載入命盤</button>
   </main>
+  <script>
+    window.addEventListener("online", function () {
+      window.location.reload();
+    });
+  </script>
 </body>
 </html>

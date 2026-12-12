@@ -102,10 +102,13 @@ export function MobileBottomNav({
               type="button"
               aria-current={active ? "page" : undefined}
               onClick={() => {
+                if (typeof navigator !== "undefined" && "vibrate" in navigator) {
+                  try { navigator.vibrate(8); } catch {}
+                }
                 onChange(key);
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className={`relative flex flex-col items-center justify-center min-h-[46px] py-1 rounded-xl gap-1 transition-colors cursor-pointer active:scale-95 ${
+              className={`relative flex flex-col items-center justify-center min-h-[48px] py-1 rounded-xl gap-1 transition-colors cursor-pointer touch-manipulation active:scale-95 ${
                 active ? "tone-cinnabar font-extrabold" : "text-[var(--text-muted)]"
               }`}
             >

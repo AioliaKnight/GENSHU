@@ -1,8 +1,10 @@
-const CACHE_VERSION = "v2";
+const CACHE_VERSION = "v3";
 const SHELL_CACHE = `mingli-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `mingli-static-${CACHE_VERSION}`;
 const MEDIA_CACHE = `mingli-media-${CACHE_VERSION}`;
-const ACTIVE_CACHES = [SHELL_CACHE, STATIC_CACHE, MEDIA_CACHE];
+const FONTS_CACHE = `mingli-fonts-${CACHE_VERSION}`;
+const KB_API_CACHE = `mingli-kb-${CACHE_VERSION}`;
+const ACTIVE_CACHES = [SHELL_CACHE, STATIC_CACHE, MEDIA_CACHE, FONTS_CACHE, KB_API_CACHE];
 
 const SHELL_ASSETS = [
   "/",
@@ -42,8 +44,13 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("message", (event) => {
-  if (event.data && event.data.type === "SKIP_WAITING") {
+  if (!event.data) return;
+  if (event.data.type === "SKIP_WAITING") {
     self.skipWaiting();
+  } else if (event.data.type === "CLEAR_CACHES") {
+    event.waitUntil(
+      caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+    );
   }
 });
 
@@ -52,8 +59,67 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
+
+  // 0. Google Fonts (CSS2 & WOFF2) -> Offline-ready typography for mobile & PWA
+  if (url.origin === "https://fonts.googleapis.com") {
+    event.respondWith(
+      caches.open(FONTS_CACHE).then(async (cache) => {
+        const cached = await cache.match(request);
+        const networkPromise = fetch(request)
+          .then((fresh) => {
+            if (fresh.ok) cache.put(request, fresh.clone()).catch(() => {});
+            return fresh;
+          })
+          .catch(() => cached);
+        return cached || networkPromise;
+      })
+    );
+    return;
+  }
+
+  if (url.origin === "https://fonts.gstatic.com") {
+    event.respondWith(
+      caches.open(FONTS_CACHE).then(async (cache) => {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        try {
+          const fresh = await fetch(request);
+          if (fresh.ok) {
+            cache.put(request, fresh.clone()).catch(() => {});
+            trimCache(FONTS_CACHE, 40).catch(() => {});
+          }
+          return fresh;
+        } catch {
+          return new Response("", { status: 504 });
+        }
+      })
+    );
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
-  // Never intercept live API routes
+
+  // 0.5 Read-only Knowledge Base API (/api/kb) -> Stale-While-Revalidate for offline lookup
+  if (url.pathname === "/api/kb") {
+    event.respondWith(
+      caches.open(KB_API_CACHE).then(async (cache) => {
+        const cached = await cache.match(request);
+        const networkPromise = fetch(request)
+          .then((fresh) => {
+            if (fresh.ok) {
+              cache.put(request, fresh.clone()).catch(() => {});
+              trimCache(KB_API_CACHE, 40).catch(() => {});
+            }
+            return fresh;
+          })
+          .catch(() => cached);
+        return cached || networkPromise;
+      })
+    );
+    return;
+  }
+
+  // Never intercept mutable/personal API routes
   if (url.pathname.startsWith("/api/")) return;
 
   // 1. Immutable Next.js build chunks -> Cache-First (instant app boot!)
@@ -65,7 +131,7 @@ self.addEventListener("fetch", (event) => {
         const fresh = await fetch(request);
         if (fresh.ok) {
           cache.put(request, fresh.clone()).catch(() => {});
-          trimCache(STATIC_CACHE, 120).catch(() => {});
+          trimCache(STATIC_CACHE, 140).catch(() => {});
         }
         return fresh;
       })
@@ -76,7 +142,7 @@ self.addEventListener("fetch", (event) => {
   // 2. Tarot / Static Images & Icons -> Stale-While-Revalidate (fast + bounded)
   if (
     url.pathname.startsWith("/tarot/") ||
-    /\.(?:png|jpg|jpeg|webp|svg|ico|woff2)$/i.test(url.pathname)
+    /\.(?:png|jpg|jpeg|webp|avif|svg|ico|woff2)$/i.test(url.pathname)
   ) {
     event.respondWith(
       caches.open(MEDIA_CACHE).then(async (cache) => {
@@ -85,7 +151,7 @@ self.addEventListener("fetch", (event) => {
           .then((fresh) => {
             if (fresh.ok) {
               cache.put(request, fresh.clone()).catch(() => {});
-              trimCache(MEDIA_CACHE, 140).catch(() => {});
+              trimCache(MEDIA_CACHE, 160).catch(() => {});
             }
             return fresh;
           })

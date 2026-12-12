@@ -2,14 +2,14 @@
   "id": "/?source=pwa",
   "name": "天機玄樞 · MingLi Studio｜東西十脈命理典籍平台",
   "short_name": "天機玄樞",
-  "description": "東西十脈命理交叉驗證與 16 座古典典籍庫｜窮通寶鑑、三命通會、滴天髓、紫微骨髓賦、3D卡巴拉、奇門81格、大六壬、盧恩刺青與五行水晶工坊",
+  "description": "東西十脈命理交叉驗證與 42 座古典典籍庫｜窮通寶鑑、三命通會、滴天髓、紫微骨髓賦、NASA 西洋星盤與即時水逆雷達、印度吠陀 D9、3D卡巴拉、奇門81格與盧恩水晶工坊",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "background_color": "#f4ecdc",
-  "theme_color": "#9b2c23",
+  "theme_color": "#f4ecdc",
   "lang": "zh-Hant",
   "dir": "ltr",
   "categories": ["lifestyle", "utilities", "education", "reference"],
@@ -41,9 +41,16 @@
   ],
   "shortcuts": [
     {
+      "name": "西洋星盤・即時水逆雷達",
+      "short_name": "水逆星盤",
+      "description": "即時檢視水星逆行狀態、八大行星順逆與本命星盤",
+      "url": "/?tab=natal",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
       "name": "八字原局・三大古籍",
       "short_name": "八字原局",
-      "description": "檢視四柱原局、窮通寶鑑 120 調候與三命通會",
+      "description": "檢視四柱原局、十二長生、窮通寶鑑與三命通會",
       "url": "/?tab=bazi",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
