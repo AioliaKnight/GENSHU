@@ -863,14 +863,7 @@ export default function HomePage() {
                   </div>
                 )}
 
-                <button
-                  type="button"
-                  onClick={() => setShowOnboardingTour(true)}
-                  className="w-full py-1.5 px-2.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[10.5px] font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
-                >
-                  <Compass className="w-3.5 h-3.5 tone-indigo" />
-                  新手 1 分鐘互動導引
-                </button>
+
               </div>
             </aside>
 
@@ -1018,10 +1011,7 @@ export default function HomePage() {
                         </p>
                       </div>
                     </div>
-                    <span className="tag-slip font-mono text-[11px] text-[var(--text-muted)] hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-jade)]" />
-                      {form.name || "緣主"} · {form.targetYear} 流年
-                    </span>
+
                   </div>
                   <div className="editorial-divider" />
                 </motion.div>

@@ -252,7 +252,7 @@ export function computeZiWeiFlyingSiHua(
     ? `化忌【${ji.star}】在本宮引發離心自化忌並沖對宮【${jiClashPal}】`
     : `化忌【${ji.star}】飛入【${jiPal}】並沖對宮【${jiClashPal}】`;
 
-  const summary = `${sourceLabel}天干為【${stem}】（${row.formula}）：${luClause}；${jiClause}——宜順勢借「${luPal}」之助，先守穩「${lu.targetPalaceShort === ji.targetPalaceShort ? jiPal : `${ji.targetPalaceShort}↔${ji.clashPalace}`}」軸線。`;
+  const summary = `【${luPal}】得${sourceLabel}（${stem}干）${lu.star}化祿挹注，是這段期間最順手的資源與加分入口；同時留意${ji.star}化忌落【${jiPal}】${jiClashPal ? `並沖【${jiClashPal}】` : ""}，先守住這條軸線別衝動拍板，就能穩拿「${luPal}」的紅利。`;
 
   return {
     sourceLabel,

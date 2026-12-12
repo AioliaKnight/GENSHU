@@ -1,0 +1,459 @@
+/**
+ * Vernacular Narrative & Anti-Template Synthesis Database (白話敘事與反套版語境庫)
+ * Provides chart-specific, human, plain-language prose across all 10 Day Masters,
+ * 5 Watch Elements, Annual Postures, and East-West Cross-Verification Tiers.
+ * Zero fill-in-the-blank boilerplate across distinct birth charts.
+ */
+
+import type { ElementName } from "../types";
+
+export interface DayMasterVernacularProfile {
+  stem: string;
+  element: ElementName;
+  nickname: string;
+  /** Distinct, vivid plain-language personality opener */
+  buildPersonalitySummary: (userName: string, ascSign: string, mingStar: string, archetype: string) => string;
+  /** Everyday relatable behavioral portrait */
+  everydayPortrait: string;
+  /** Distinct career framing */
+  buildCareerSummary: (patternName: string, mcSign: string) => string;
+  /** Distinct, realistic career action playbook */
+  buildCareerScenario: (topMonthsText: string, primaryIndustry: string) => string;
+  /** Distinct cashflow & risk playbook */
+  buildWealthScenario: (isStrong: boolean, topMonthsText: string, lowMonthsText: string) => string;
+  /** Distinct love & intimacy opening */
+  buildLoveSummary: (spouseStars: string, primaryXi: ElementName) => string;
+  /** Distinct conflict de-escalation script */
+  buildLoveScenario: (moonSign: string) => string;
+  /** Distinct social & networking opening */
+  buildSocialSummary: (travelStars: string, friendsStars: string, primaryXi: ElementName) => string;
+  /** Distinct networking & partner vetting habit */
+  buildSocialScenario: (primaryXi: ElementName) => string;
+  /** Distinct blind-spot chapter opener for Master Overview */
+  blindSpotLead: string;
+  /** Distinct breakthrough strategy opener for Master Overview */
+  strategyLead: string;
+}
+
+export const DAY_MASTER_VERNACULAR_DB: Record<string, DayMasterVernacularProfile> = {
+  甲: {
+    stem: "甲",
+    element: "木",
+    nickname: "參天大樹型",
+    buildPersonalitySummary: (u, asc, ming, arch) =>
+      `${u}給人的第一印象帶著【上升${asc}】的節奏，紫微【${ming}】坐命更添骨氣，骨子裡是標準的【甲木・${arch}】——你習慣自己扛起大樑、把事情從零拉拔成型，最受不了在沒方向感的環境裡原地打轉。`,
+    everydayPortrait:
+      "平常做事講求「師出有名」，一旦認定目標就會默默把最硬的骨頭啃下來；但若旁人只給模糊指令或反覆推翻原則，你的耐心會斷得很快。",
+    buildCareerSummary: (pat, mc) =>
+      `你的職涯爆發點在於「從頭帶出一條新線」——把【${pat}】的決斷力放進【天頂${mc}】的專業舞台，最適合當開荒主管、產品負責人或獨立顧問，而不是只幫別人補洞的救火隊。`,
+    buildCareerScenario: (topM, ind) =>
+      `想拉高薪資或拿下主導權，別只寫「我做了哪些事」，而是把你在「${ind}」裡從 0 到 1 建起來的制度、客戶或專案寫成案例簡報，挑【${topM}】直接向決策者提案，要求對應的職權與分潤。`,
+    buildWealthScenario: (strong, topM, lowM) =>
+      strong
+        ? `你賺錢靠的是「大局眼光＋主動開局」，最怕順風時把所有現金都壓進同一個新計畫。建議把核心資產與創業／投資預算切開：固定留 40% 放高流動安全墊，波段加碼集中在【${topM}】，【${lowM}】只收帳不開新坑。`
+        : `你適合「靠專業名聲換穩定溢價」而非孤注一擲。先把每月固定結餘自動轉入長期指數或收息底倉，把週轉金與生活費完全分帳；【${lowM}】絕不替人作保或提前墊款。`,
+    buildLoveSummary: (sp, xi) =>
+      `在親密關係裡，你其實很護短、也很願意為另一半遮風擋雨，只是嘴上不太會撒嬌——【甲木】配夫妻宮【${sp}】代表你需要的是能並肩成長、懂你扛壓辛苦的伴侶，命局帶【${xi}】氣場的人最能接住你。`,
+    buildLoveScenario: (moon) =>
+      `起爭執時，你容易直覺進入「講道理、下結論」模式，反而讓對方覺得不被理解。下次卡住時先停一句：「我先聽你說完真正的感受，我們不急著現在判對錯」（照顧月亮${moon}的節奏），衝突往往五分鐘就降溫。`,
+    buildSocialSummary: (tr, fr, xi) =>
+      `你的人脈不是靠應酬喝酒換來的，而是靠「說話算話、關鍵時刻扛得住」累積口碑——遷移宮【${tr}】配交友宮【${fr}】，真正會拉你一把的是欣賞你格局的前輩與【${xi}】行實力派夥伴。`,
+    buildSocialScenario: (xi) =>
+      `拓展人脈時把力氣省下來：每季只需主動約 3 位在【${xi}】領域深耕的前輩或同行喝咖啡，先分享一個你最近踩過的實戰坑與解法，這種真誠交換比參加十場名片交換會都管用。`,
+    blindSpotLead:
+      "甲木最常吃虧的地方不是能力不夠，而是「太習慣一個人硬扛、寧折不彎」，等到筋疲力盡才發現早就該分工或止損。",
+    strategyLead:
+      "甲木要放大勝率，關鍵在於「借勢而不蠻幹」——把力氣集中在真正長得出大樹的主幹道，多餘的枝節該剪就剪。",
+  },
+  乙: {
+    stem: "乙",
+    element: "木",
+    nickname: "藤蔓巧勢型",
+    buildPersonalitySummary: (u, asc, ming, arch) =>
+      `${u}表面看起來溫和好相處（【上升${asc}】配【${ming}】），內心其實極有韌性與盤算，屬於典型的【乙木・${arch}】——你懂得看風向、借力使力，很少跟人硬碰硬，卻能在不知不覺中把局勢盤活。`,
+    everydayPortrait:
+      "你在群體裡很會讀空氣，能快速察覺別人的真實需求；但也因為太在意氣氛與和諧，常把委屈吞進肚子裡，直到忍無可忍才突然抽身。",
+    buildCareerSummary: (pat, mc) =>
+      `你最強的職場武器是「整合資源與精準切入」——把【${pat}】的靈活度結合【天頂${mc}】的能見度，極適合做策略合作、品牌策展、高客單顧問或跨部門樞紐，靠巧勁贏過死拚工時的人。`,
+    buildCareerScenario: (topM, ind) =>
+      `準備談條件或轉型前，先盤點你手邊「別人沒有的跨界資源或客戶信任」，把自己在「${ind}」串聯上下游的價值量化，選在【${topM}】提出合作或晉升方案，順水推舟拿下主場。`,
+    buildWealthScenario: (strong, topM, lowM) =>
+      strong
+        ? `你很擅長嗅到市場縫隙與副業機會，但也容易因為點子太多讓資金分散。把資金收斂成「主力複利盤＋最多兩條靈活衛星線」，【${topM}】順勢收割，【${lowM}】把零散小項目收攏成現金。`
+        : `對你來說，財務安全感來自「多點穩健現金流＋絕不跟風追高」。設定每月自動扣款累積底倉，大筆開銷或親友借貸一律先睡一晚再答覆，【${lowM}】守住本金就是贏。`,
+    buildLoveSummary: (sp, xi) =>
+      `你談感情很細膩，會記得對方隨口提過的小細節，但同時也非常需要情緒回應——【乙木】配夫妻宮【${sp}】說明你最怕冷暴力與敷衍，遇上能給穩定依靠、帶【${xi}】氣場的伴侶會越處越甜。`,
+    buildLoveScenario: (moon) =>
+      `當你覺得委屈時，別用「沒事啦、都可以」帶過，因為月亮【${moon}】其實會在心裡默默扣分。試著直接說出一個具體請求：「我今天有點累，希望你先抱我一下／幫我處理這件事，不用馬上給建議。」`,
+    buildSocialSummary: (tr, fr, xi) =>
+      `你天生自帶親和力與橋樑體質，遷移宮【${tr}】加上交友宮【${fr}】，讓你很容易結識不同圈層的貴人；真正能幫你放大格局的是做事俐落、補你【${xi}】行氣場的實戰派搭檔。`,
+    buildSocialScenario: (xi) =>
+      `你人緣好，最怕的反而是一堆「只來傾倒情緒或白嫖建議」的消耗型社交。把時間留給願意雙向互助、在【${xi}】領域有實際產出的核心圈，該說「最近排程滿了」時就微笑婉拒。`,
+    blindSpotLead:
+      "乙木最大的隱患不是不夠聰明，而是「顧慮太多人情與面子」，明明早就覺得不對勁，卻拖到最後一刻才肯劃清界線。",
+    strategyLead:
+      "乙木的致勝之道在於「柔中帶剛、先選對大樹再向上攀」——挑對平台與合夥人，你的每一分努力都會被放大數倍。",
+  },
+  丙: {
+    stem: "丙",
+    element: "火",
+    nickname: "烈陽開創型",
+    buildPersonalitySummary: (u, asc, ming, arch) =>
+      `${u}一出場就很有存在感，【上升${asc}】加上【${ming}】坐命，內核是熱血直率的【丙火・${arch}】——你藏不住話、討厭拐彎抹角，只要燃起熱情就能帶動整個團隊，但沒電時也會突然想躲起來安靜。`,
+    everydayPortrait:
+      "你對待朋友大方、看事情抓大放小，願意第一個跳出來扛場面；只是急性子一上來，容易在細節還沒驗收完前就先把承諾喊滿。",
+    buildCareerSummary: (pat, mc) =>
+      `你天生需要「能被看見、能點燃別人的舞台」——把【${pat}】的爆發力對準【天頂${mc}】的專業定位，靠公開影響力、業務開拓、教學領導或品牌曝光賺高溢價，遠勝待在封閉角落當螺絲釘。`,
+    buildCareerScenario: (topM, ind) =>
+      `在【${topM}】這幾個能量高峰月，主動爭取上台簡報、新品發表或關鍵客戶提案的機會；把「${ind}」裡最拿手的成果做成看得見的案例作品，同時找一位細心搭檔幫你把關合約與收尾細節。`,
+    buildWealthScenario: (strong, topM, lowM) =>
+      strong
+        ? `你賺錢有爆發力，但花錢與投資也容易憑一時豪氣或 FOMO 加碼。每次進帳大筆獎金或獲利，當天就先抽 30% 轉進「看不到、領不出」的長期帳戶，【${lowM}】嚴禁衝動下單或為面子買單。`
+        : `你的財運走「名氣帶財、專業換單」路線，不適合天天盯盤殺進殺出。把錢留在主業升級與穩健資產上，建立「大額支出 72 小時冷靜期」，就能把賺到的錢真正留下來。`,
+    buildLoveSummary: (sp, xi) =>
+      `愛上一個人時你會毫不保留地給出熱度與偏愛，但你同樣期待對方真誠回應——【丙火】配夫妻宮【${sp}】代表你最受不了猜心遊戲與冷嘲熱諷，能懂你赤子之心、又帶【${xi}】氣場穩住節奏的伴侶最長久。`,
+    buildLoveScenario: (moon) =>
+      `吵架時你的語氣容易一下子衝太快，說出其實不忍心的重話。感覺火氣上來（月亮${moon}開始躁動）時，直接先喊暫停：「我現在語氣太急怕傷到你，我去喝杯水十分鐘後再好好講」，能救回九成不必要的裂痕。`,
+    buildSocialSummary: (tr, fr, xi) =>
+      `你的感染力讓你走到哪都不缺朋友，遷移宮【${tr}】配交友宮【${fr}】顯示你越往外走、越常公開分享，越容易吸來關鍵貴人；重點是篩選出做事沉穩、帶【${xi}】氣場能幫你踩煞車的長期戰友。`,
+    buildSocialScenario: (xi) =>
+      `別把每個聊得來的酒肉朋友都當成合夥人。真正值得深交的對象，先從一個小專案合作測試對方履約度；多把時間留給【${xi}】行務實圈層，你會少踩一半人情坑。`,
+    blindSpotLead:
+      "丙火最容易翻船的不是沒機會，而是「熱度上頭時答應太快、細節還沒看清就先衝」，導致後期替自己收拾爛攤子。",
+    strategyLead:
+      "丙火要從一時耀眼變成常青贏家，秘訣是「熱血開局、冷靜收尾」——把衝勁留給旺月主戰場，平常靠制度替你守住戰果。",
+  },
+  丁: {
+    stem: "丁",
+    element: "火",
+    nickname: "燭光洞察型",
+    buildPersonalitySummary: (u, asc, ming, arch) =>
+      `${u}外在帶著【上升${asc}】與【${ming}】的氣韻，內裡卻是極度敏銳細緻的【丁火・${arch}】——你不靠大聲喧嘩刷存在感，但看人看事往往一針見血，腦中總有一盞不熄的小燈在反覆推演細節。`,
+    everydayPortrait:
+      "你對美感、語氣和人心變化特別有感，擅長在混亂裡找到唯一關鍵線索；只是深夜容易想太多，把別人的無心之言在腦海裡重播好幾遍。",
+    buildCareerSummary: (pat, mc) =>
+      `你的職涯護城河是「深度專精與精準洞察」——把【${pat}】的鑽研力結合【天頂${mc}】的專業招牌，非常適合走高門檻技術、內容策劃、顧問診斷、設計美學或小而美的精品商業模式。`,
+    buildCareerScenario: (topM, ind) =>
+      `與其跟人比拼誰聲音大，不如在【${topM}】前打磨出一份讓同行也服氣的深度作品或解決方案；在「${ind}」裡用精準診斷取代泛泛推銷，客戶自然會為你的稀缺眼光付高價。`,
+    buildWealthScenario: (strong, topM, lowM) =>
+      strong
+        ? `你對趨勢轉折很敏感，研究透徹的領域往往能抓到漂亮波段；唯一要防的是「想太多錯失賣點」或情緒焦慮時亂換標的。設定好停利停損數字，【${topM}】按計畫執行，【${lowM}】減少看盤頻率。`
+        : `你適合「精選少數高勝率標的＋穩定專業收入」的安靜致富法。把自動儲蓄比例拉高，遠離吵雜的短線明牌群組，把心力放在提升單小時專業報價上最划算。`,
+    buildLoveSummary: (sp, xi) =>
+      `你對感情極重「靈魂默契與情緒安全感」，表面淡定、內心其實愛得很深——【丁火】配夫妻宮【${sp}】提醒你，找一個情緒穩定、願意傾聽你內心世界、且補【${xi}】氣場的伴侶，比外在條件更重要。`,
+    buildLoveScenario: (moon) =>
+      `心裡有疙瘩時，你容易選擇沉默觀察、等對方自己猜到，結果讓月亮【${moon}】越憋越委屈。練習用不帶指責的開場白：「剛才那句話讓我有點在意，我可以確認一下你的意思嗎？」把心結當天解開。`,
+    buildSocialSummary: (tr, fr, xi) =>
+      `你偏好「小圈子深交」，遷移宮【${tr}】配交友宮【${fr}】顯示你的貴人幾乎都在深度對話與專業交流中出現——只要遇上三觀契合、帶【${xi}】行務實氣場的知音，往往一拍即合、合作多年。`,
+    buildSocialScenario: (xi) =>
+      `不用勉強自己去當派對焦點。每個月挑選 1–2 位你真心佩服的【${xi}】領域行家做一對一深聊，或持續發表你的深度觀點，對的人會順著你的光找上門。`,
+    blindSpotLead:
+      "丁火最耗能的不是外界阻礙，而是「還沒發生就先在腦內演完十種最壞劇本」，讓內耗吃掉了原本該拿去行動的火力。",
+    strategyLead:
+      "丁火的破局關鍵在於「把專注聚焦成雷射」——同一時間只打透一個高價值目標，其餘雜訊全部靜音。",
+  },
+  戊: {
+    stem: "戊",
+    element: "土",
+    nickname: "厚山承載型",
+    buildPersonalitySummary: (u, asc, ming, arch) =>
+      `${u}自帶一種讓人安心的穩重氣場（【上升${asc}】配【${ming}】），核心本質是重信用、扛得住大事的【戊土・${arch}】——你不會輕易承諾，但只要點頭答應就會咬牙做到位，身邊的人遇到亂局總第一個想到你。`,
+    everydayPortrait:
+      "你做事講求紮實有根據，討厭華而不實的畫大餅；只是有時太求穩、習慣照既有節奏走，面對突然轉向的市場或人際變局，反應會慢半拍。",
+    buildCareerSummary: (pat, mc) =>
+      `你的職場含金量在於「能管大事、能守大盤」——把【${pat}】的結構力放進【天頂${mc}】的定位，最適合掌握核心營運、資產管理、大型專案統籌或建立長青品牌，時間越久你的不可替代性越高。`,
+    buildCareerScenario: (topM, ind) =>
+      `你常默默做了最重的底層工作卻不愛邀功。趁【${topM}】前把你替團隊守住的底線、穩定下來的「${ind}」業績或 SOP 系統具象化，主動爭取更高層級的管理權與長期分紅。`,
+    buildWealthScenario: (strong, topM, lowM) =>
+      strong
+        ? `你天生有守大財、累積實體與核心資產的體質，最怕的卻是「太講義氣替親友背書」或把錢卡死在動不了的沉沒項目裡。保留至少 25% 高流動現金，【${lowM}】絕不接手別人的財務爛攤。`
+        : `你的財富靠「時間複利＋信用變現」滾出來，完全不需要追逐高風險暴利。專注把主業現金流做厚，固定配置穩健收息與長線資產，每逢【${topM}】再適度加碼即可。`,
+    buildLoveSummary: (sp, xi) =>
+      `你的愛都藏在實際行動裡——接送、扛家計、解決問題，樣樣不落人後，只是偶爾太木訥。對【戊土】配夫妻宮【${sp}】來說，能懂得欣賞你的踏實、又帶【${xi}】氣場替生活添點靈活溫度的伴侶最合拍。`,
+    buildLoveScenario: (moon) =>
+      `意見不同時，你容易固守立場或直接沉默硬扛，讓氣氛整個僵住。試著先鬆開防線（也安撫月亮${moon}的緊繃）：「我知道你也是為了我們好，給我一點時間消化，我們把彼此最在意的兩點列出來調整。」`,
+    buildSocialSummary: (tr, fr, xi) =>
+      `你的招牌就是「靠譜」兩個字，遷移宮【${tr}】配交友宮【${fr}】意味著你的好資源多半來自老朋友轉介紹與長期合作夥伴；多靠近思路敏捷、帶【${xi}】氣場的夥伴，能幫你打開新視野。`,
+    buildSocialScenario: (xi) =>
+      `你太容易當朋友圈裡的「免費救火員」。合作前先把權責與報價講清楚，優先把心力投資在能跟你互通資源、深耕【${xi}】領域的長期盟友身上。`,
+    blindSpotLead:
+      "戊土最容易卡關的地方在於「太能忍、太慢轉彎」，明明某件事或某段關係早已失去效益，卻因為重情重舊而遲遲不肯放手。",
+    strategyLead:
+      "戊土要突破天花板，靠的是「穩中求變」——守住核心基本盤的同時，每季刻意給自己留一個小額試錯窗口，讓大船也能靈活轉舵。",
+  },
+  己: {
+    stem: "己",
+    element: "土",
+    nickname: "沃土育成型",
+    buildPersonalitySummary: (u, asc, ming, arch) =>
+      `${u}給人親切好溝通的印象（【上升${asc}】配【${ming}】），內在則是心思細密、極具包容與實務手腕的【己土・${arch}】——你很懂得把零散的人與資源揉合成型，低調做事卻往往掌握著真正關鍵的細節。`,
+    everydayPortrait:
+      "你觀察力很細，常比別人早一步想到流程哪裡會卡關；但有時太想面面俱到、幫大家都顧好，反而把自己累得喘不過氣，還容易在心裡默默生悶氣。",
+    buildCareerSummary: (pat, mc) =>
+      `你在職場上最強的不是硬搶風頭，而是「把複雜系統理順、把別人做不細的事做到極致」——結合【${pat}】與【天頂${mc}】，走幕僚核心、精細營運、顧問服務、教學育成或高回購品牌最能長久變現。`,
+    buildCareerScenario: (topM, ind) =>
+      `別再當默默善後的隱形功臣。把你在「${ind}」裡建立的高效流程、客戶留存率或成本節省整理成具體成果，趁【${topM}】主動對外發聲或提案，讓專業細膩度直接轉成更高報價。`,
+    buildWealthScenario: (strong, topM, lowM) =>
+      strong
+        ? `你對生活帳目與現金流其實很有感，適合「穩健底倉＋熟悉領域的精細套利」。切忌因為貪小便宜或人情請託買進看不懂的標的；【${topM}】可適度擴大勝率最高的配置，【${lowM}】以守現為主。`
+        : `你的財富屬於「細水長流、越養越肥」的沃土型。先把日常開支與儲蓄帳戶自動切分，避免零碎情緒消費吃掉結餘，把資金慢慢累積在可產生穩定現金流的資產上。`,
+    buildLoveSummary: (sp, xi) =>
+      `你愛一個人會用最貼心的日常照顧去表現，但也極度需要對方把你的付出看在眼裡——【己土】配夫妻宮【${sp}】說明你最怕「理所當然的冷漠」，找一個懂感恩、氣場開朗且帶【${xi}】行互補的對象最幸福。`,
+    buildLoveScenario: (moon) =>
+      `別把不滿全藏在「算了，我自己做比較快」裡，那只會讓月亮【${moon}】累積怨氣。試著溫和而明確地分工：「這件事我一個人扛有點吃力，這禮拜這部分交給你負責好嗎？」讓對方也有機會照顧你。`,
+    buildSocialSummary: (tr, fr, xi) =>
+      `你很會經營細水長流的人情網，遷移宮【${tr}】配交友宮【${fr}】代表你往往透過熟人推薦與專業口碑獲得好機會；多結識格局開闊、行動力強且帶【${xi}】行氣場的夥伴，能帶動你跳級。`,
+    buildSocialScenario: (xi) =>
+      `學會替自己的好心設一道「邊界門檻」：遇到只索取不回饋的關係果斷降頻，把寶貴的耐心留給同樣重視長期信用、深耕【${xi}】圈層的真朋友。`,
+    blindSpotLead:
+      "己土最常陷入的盲區是「事事親力親為、太怕得罪人」，結果被瑣事綁死，真正能拉開層級的大決定反而一拖再拖。",
+    strategyLead:
+      "己土要升級格局，關鍵在於「先顧好自己的核心田地，再談照顧別人」——把 80% 精力收回到最有複利的主軸上。",
+  },
+  庚: {
+    stem: "庚",
+    element: "金",
+    nickname: "鍛鋼決斷型",
+    buildPersonalitySummary: (u, asc, ming, arch) =>
+      `${u}自帶俐落分明的氣場，【上升${asc}】配【${ming}】坐命，骨子裡是說一不二、講求效率與公平的【庚金・${arch}】——你討厭拖泥帶水與裝模作樣，遇到問題習慣直切要害，越是高壓硬仗越能激出你的真本事。`,
+    everydayPortrait:
+      "你重義氣、守底線，對認定的朋友兩肋插刀；但因為標準高、講話太直白，有時明明是好意提醒，落進別人耳裡卻像一把沒收鞘的刀。",
+    buildCareerSummary: (pat, mc) =>
+      `你天生適合「解決高難度硬問題、靠專業威信拿定價權」——把【${pat}】的鋒芒對準【天頂${mc}】的舞台，無論是改革管理、談判商務、技術攻堅或專業執業，只要規則透明、論功行賞，你都能殺出重圍。`,
+    buildCareerScenario: (topM, ind) =>
+      `與其在講究表面和諧的環境裡憋屈，不如在【${topM}】直接瞄準「${ind}」裡最需要破局或重整的關鍵位置；提案時直接拿出數據、時程與預期效益，你的果斷本身就是最強議價籌碼。`,
+    buildWealthScenario: (strong, topM, lowM) =>
+      strong
+        ? `你敢衝敢斷，遇到大行情能果斷出手，但最怕判斷失準時不肯認輸、硬扛到底。投資與做生意務必事先寫死「最大虧損紅線」，獲利達標先抽三成落袋，【${lowM}】收刀觀望就是最高紀律。`
+        : `你適合「專業高單價變現＋冷靜紀律配置」，不靠賭運氣而靠制度贏錢。建立固定比例的現金防線與自動化投資，避免在壓力大時用衝動消費或高槓桿發洩情緒。`,
+    buildLoveSummary: (sp, xi) =>
+      `你在感情裡愛恨分明、極度重視忠誠與對等——【庚金】配夫妻宮【${sp}】代表你無法忍受敷衍與欺瞞，你需要的不是處處順從你的人，而是頭腦清楚、有自己骨氣、又能用【${xi}】氣場柔化你稜角的靈魂戰友。`,
+    buildLoveScenario: (moon) =>
+      `發生摩擦時，你容易瞬間開啟「法庭辯論模式」，贏了道理卻輸了感情。提醒自己先幫月亮【${moon}】降溫三秒，改說：「我不是要怪你，我是真的很在乎這件事，我們換個方式說好嗎？」`,
+    buildSocialSummary: (tr, fr, xi) =>
+      `你的朋友重質不重量，遷移宮【${tr}】配交友宮【${fr}】顯示你最吸引欣賞你爽快與實力的同頻強者；遠離愛在背後搞小動作的圈子，多連結氣場溫潤、帶【${xi}】行互補的實幹派貴人。`,
+    buildSocialScenario: (xi) =>
+      `對事保持精準、對人多留三分台階。合作前先把合約與分工寫得清清楚楚，重點經營 4–5 位同樣守信用、在【${xi}】領域能互通戰力的核心盟友。`,
+    blindSpotLead:
+      "庚金最容易栽跟頭的不是對手太強，而是「鋒芒太露、話說太滿」，在無意間樹立了本來可以避免的阻力。",
+    strategyLead:
+      "庚金要成大器，講究「剛刀入鞘、該出鞘時一擊必中」——平常收斂稜角蓄勢，等到旺月與關鍵局點再全力出手。",
+  },
+  辛: {
+    stem: "辛",
+    element: "金",
+    nickname: "琢玉精準型",
+    buildPersonalitySummary: (u, asc, ming, arch) =>
+      `${u}舉手投足帶著【上升${asc}】與【${ming}】的精緻感，內在則是極度講究品味、細節與尊嚴的【辛金・${arch}】——你外表看來冷靜克制，內心卻有一套絕不妥協的高標準，對粗糙與將就幾乎零容忍。`,
+    everydayPortrait:
+      "你對品質、邏輯與審美有天然雷達，很會一眼挑出問題所在；但也因為自尊心強、太在意表現夠不夠完美，有時會在心裡給自己施加過重的無形壓力。",
+    buildCareerSummary: (pat, mc) =>
+      `你的職涯價值在於「高質感、高精準度的稀缺專業」——把【${pat}】的洞察力放進【天頂${mc}】的定位，極適合走精品品牌、專業顧問、財務法務、精密設計或高單價個人 IP，寧做小眾頂級也不打低價肉搏戰。`,
+    buildCareerScenario: (topM, ind) =>
+      `想拉高身價，重點不是接更多低價案子，而是趁【${topM}】把你在「${ind}」的代表作包裝成高辨識度的旗艦服務；面對客戶時先亮出專業標準與篩選條件，反而更讓人敬重你的報價。`,
+    buildWealthScenario: (strong, topM, lowM) =>
+      strong
+        ? `你對好東西與優質資產很有眼光，容易靠精挑細選累積高含金量財富；唯一要留意別為維持體面或追求完美體驗過度超支。設定好「享樂預算上限」，【${topM}】精準佈局，【${lowM}】守住現金流。`
+        : `你最適合「精品專業現金流＋低雜訊穩健資產」的優雅理財法。把固定比例收入先鎖進安全底倉，拒絕任何催促你立刻掏錢的高壓推銷，【${lowM}】以保本為最高原則。`,
+    buildLoveSummary: (sp, xi) =>
+      `你談感情很看重「氣質契合、尊重與分寸感」，寧缺勿濫——【辛金】配夫妻宮【${sp}】說明你心軟卻嘴硬，遇上懂得細細讀懂你、又帶【${xi}】氣場給你溫暖包容的伴侶，才會真正卸下心防。`,
+    buildLoveScenario: (moon) =>
+      `心裡受傷時，你習慣用「冷冷的禮貌」把對方推遠，反而讓彼此誤會更深。試著替月亮【${moon}】誠實說一句：「我剛剛其實有點難過，不是在生氣，只是需要你先安撫我一下。」`,
+    buildSocialSummary: (tr, fr, xi) =>
+      `你自帶高辨識度的質感磁場，遷移宮【${tr}】配交友宮【${fr}】意味著你的貴人往往來自重視專業與品味的精緻圈層；多與氣度大方、帶【${xi}】氣場能替你開拓舞台的伯樂交流。`,
+    buildSocialScenario: (xi) =>
+      `不必為了合群去擠不適合你的場合。定期在【${xi}】領域的專業聚會或線上發表中展現你的獨到見解，真正懂你價值的高段位夥伴自然會靠過來。`,
+    blindSpotLead:
+      "辛金最容易卡住自己的，往往不是外界不夠好，而是「對自己與他人都太苛求完美」，一有瑕疵就想推倒重來或陷入冷戰。",
+    strategyLead:
+      "辛金的進階心法是「先完成再精修、用質感換槓桿」——把挑剔的眼光用在挑對賽道與夥伴，別拿來反覆折磨自己。",
+  },
+  壬: {
+    stem: "壬",
+    element: "水",
+    nickname: "江海縱橫型",
+    buildPersonalitySummary: (u, asc, ming, arch) =>
+      `${u}身上帶著【上升${asc}】與【${ming}】的流動感，骨子裡是視野開闊、腦筋轉得飛快的【壬水・${arch}】——你天生討厭被死板規矩框住，越大的平台、越有變化的局勢越能激發你的靈感與野心。`,
+    everydayPortrait:
+      "你學東西快、適應力強，聊起趨勢與點子總能舉一反三；只是興趣廣、腦子動太快，如果沒有清楚的河道與里程碑，很容易同時開太多坑卻沒把最值錢的那條挖深。",
+    buildCareerSummary: (pat, mc) =>
+      `你的職場優勢是「跨界整合、抓大趨勢與快節奏破局」——把【${pat}】的機動性結合【天頂${mc}】的舞台，最適合做商業開發、跨區市場、數位產品、策略顧問或內容流量變現，格局越大越如魚得水。`,
+    buildCareerScenario: (topM, ind) =>
+      `別把自己困在一成不變的例行庶務裡。趁【${topM}】前鎖定「${ind}」裡最有成長曲線的 1–2 條主線，先砍掉分散注意力的副線，集中火力把其中一條做成能複製擴張的成果，談條件時直接談股權、抽成或專案主導權。`,
+    buildWealthScenario: (strong, topM, lowM) =>
+      strong
+        ? `你的財富格局偏「大水大流」，抓對風口時進帳極快，但沒築好堤防也容易花得快或被高波動行情反噬。務必把「流動交易資金」與「長期不可動底倉」物理隔離，【${topM}】順勢放大，【${lowM}】嚴格控倉。`
+        : `你很會找新機會，但最怕資金被太多小投資攤薄。集中資源做「高現金流專業＋少數高流動核心資產」，設好每季結算機制，【${lowM}】先保流動性再談擴張。`,
+    buildLoveSummary: (sp, xi) =>
+      `在感情裡你需要「思想能同頻、生活有新鮮感，同時彼此保有呼吸空間」——【壬水】配夫妻宮【${sp}】代表控制欲太強或一成不變的關係會讓你窒息，能陪你一起看世界、又帶【${xi}】氣場穩住港灣的伴侶最懂你。`,
+    buildLoveScenario: (moon) =>
+      `吵架時你容易下意識「轉移話題或先逃離現場」，讓對方覺得你在敷衍。下次感覺快要抽離（月亮${moon}想躲開）時，先給對方一個明確時間點：「我現在腦袋太亂，先出去走 20 分鐘，回來我一定跟你把這件事談完。」`,
+    buildSocialSummary: (tr, fr, xi) =>
+      `你天生是跨圈連結者，遷移宮【${tr}】配交友宮【${fr}】顯示你越往外跑、越接觸不同產業，貴人運就越旺；關鍵是身邊要有能幫你落地的【${xi}】行執行派搭檔，把你的好點子變成真金白銀。`,
+    buildSocialScenario: (xi) =>
+      `認識很多人對你來說不難，難的是「把泛泛之交沉澱成深度同盟」。每季挑出 5 位最互補的【${xi}】領域夥伴做具體合作，比一直換新圈子更有複利。`,
+    blindSpotLead:
+      "壬水最大的破口是「戰線開太廣、定性被新奇點子分散」，導致每個方向都只做到七十分，錯失原本能拿九十五分的主場。",
+    strategyLead:
+      "壬水要化江海為大財，核心只有四個字「築堤收束」——先用紀律畫出主河道，讓你的聰明才智全數往同一個出口衝刺。",
+  },
+  癸: {
+    stem: "癸",
+    element: "水",
+    nickname: "雨露靈感型",
+    buildPersonalitySummary: (u, asc, ming, arch) =>
+      `${u}有著【上升${asc}】與【${ming}】交織出的獨特氣質，內裡是直覺極準、思維深沉又充滿想像力的【癸水・${arch}】——你表面安靜柔和，其實什麼都看在眼裡，常常能繞過正面硬撞，用最輕巧的方式滲透核心。`,
+    everydayPortrait:
+      "你共情力強、很有創意與靈感，總能察覺別人忽略的細微氣氛；但也因為吸收太多環境情緒，若沒有固定的獨處排毒時間，很容易莫名疲憊或猶豫不決。",
+    buildCareerSummary: (pat, mc) =>
+      `你的職涯天賦在於「深度洞察、創意轉譯與精準切中人心」——把【${pat}】的靈巧結合【天頂${mc}】的專業位置，極適合做研究分析、心理／顧問服務、創意企劃、精準行銷或小眾高黏著度的專業品牌。`,
+    buildCareerScenario: (topM, ind) =>
+      `你的好點子常敗在「想得很完美卻遲遲沒端出來」。趁【${topM}】前在「${ind}」推出一個最小可行版本（MVP）先讓市場回饋，用真實成果取代腦內猜測，你的專業溢價會跳升得非常快。`,
+    buildWealthScenario: (strong, topM, lowM) =>
+      strong
+        ? `你對暗流與潛在機會有天生的直覺，往往能比大眾早一步看到趨勢；要防的是情緒波動時改變主意或輕信包裝華麗的故事。用白紙黑字的進出場規則約束直覺，【${topM}】穩步加碼，【${lowM}】落袋為安。`
+        : `你適合「低壓力、自動化、細水長流」的財富累積法。把每月儲蓄與定投交給系統自動執行，避免把寶貴的腦力耗在每天盯盤焦慮上，把靈感留給能持續變現的專業作品。`,
+    buildLoveSummary: (sp, xi) =>
+      `你渴望的是「不用解釋太多就能懂彼此」的深層連結，表面隨和、心門其實設得很深——【癸水】配夫妻宮【${sp}】提醒你，找一個情緒明朗、說話坦白且帶【${xi}】氣場的伴侶，能把你從過度猜測裡溫柔拉出來。`,
+    buildLoveScenario: (moon) =>
+      `當你開始在腦中腦補「他是不是不在乎我了」，先別急著築起心牆。直接向對方核對事實（安撫月亮${moon}的敏感）：「我最近比較敏感，剛才有點擔心你是不是生氣了，可以聽你親口說一下嗎？」`,
+    buildSocialSummary: (tr, fr, xi) =>
+      `你很懂得在安靜中觀察人心，遷移宮【${tr}】配交友宮【${fr}】顯示你不需要靠人海戰術，只要遇上真誠不敷衍、能給你實際推進力的【${xi}】行貴人，就能建立極高信任度的長期合作。`,
+    buildSocialScenario: (xi) =>
+      `保護好自己的情緒能量場：遠離愛抱怨、界線模糊的人，把有限的社交電力優先留給思維清晰、做事踏實的【${xi}】領域夥伴。`,
+    blindSpotLead:
+      "癸水最容易吃虧的地方在於「過度吸收外界情緒、在腦中反覆糾結」，把寶貴的執行窗口耗在猶豫與自我懷疑裡。",
+    strategyLead:
+      "癸水要讓天賦落地變現，秘訣是「小步快跑、用行動驗證直覺」——別等百分之百確定才出發，先跨出第一步就能看見清晰的局。",
+  },
+};
+
+export interface ElementWellnessVernacular {
+  element: ElementName;
+  buildSummary: (watchOrgan: string, weakEl: ElementName, weakOrgan: string) => string;
+  practicalRoutine: string;
+}
+
+export const ELEMENT_WELLNESS_VERNACULAR_DB: Record<ElementName, ElementWellnessVernacular> = {
+  木: {
+    element: "木",
+    buildSummary: (watchOrg, weakEl, weakOrg) =>
+      `你的身體就像拉太緊的弓弦，平常撐得住，一忙起來就容易卡在【木行（${watchOrg}）】的緊繃與氣鬱，同時別忘了溫養偏弱的【${weakEl}行（${weakOrg}）】。`,
+    practicalRoutine:
+      "每天下午安排 5 分鐘伸展肩頸與側腰（疏通肝膽經），晚餐盡量在睡前三小時完成；只要連續兩天覺得眼壓高或莫名煩躁，當晚直接取消非必要行程提早關燈睡覺。",
+  },
+  火: {
+    element: "火",
+    buildSummary: (watchOrg, weakEl, weakOrg) =>
+      `你的大腦轉速快、神經容易處在微亢奮狀態，體質首要降溫防護的是【火行（${watchOrg}）】，並同步補足偏弱的【${weakEl}行（${weakOrg}）】底氣。`,
+    practicalRoutine:
+      "下午兩點後把濃茶與咖啡換成溫開水或麥茶，睡前 40 分鐘把手機放到臥室門外充電，改做 5 分鐘慢呼氣或溫水泡腳——只要睡眠穩住，你的判斷力就會立刻回來。",
+  },
+  土: {
+    element: "土",
+    buildSummary: (watchOrg, weakEl, weakOrg) =>
+      `你一進入高壓模式，最先抗議的往往不是情緒而是消化與代謝系統——優先照顧好【土行（${watchOrg}）】，同時替偏弱的【${weakEl}行（${weakOrg}）】留出修復空檔。`,
+    practicalRoutine:
+      "三餐盡量定時定量、七分飽就好，別邊滑手機邊狼吞虎嚥；飯後散步 10 分鐘比久坐喝冰飲更能拉高下午的專注續航力。",
+  },
+  金: {
+    element: "金",
+    buildSummary: (watchOrg, weakEl, weakOrg) =>
+      `你對環境乾燥、換季與長期緊繃特別敏感，體質保養重點放在【金行（${watchOrg}）】的潤澤與呼吸節律，並溫補偏弱的【${weakEl}行（${weakOrg}）】。`,
+    practicalRoutine:
+      "保持室內適度濕度、少吃過燥油炸，每週安排至少兩次 30 分鐘有氧快走或慢跑讓心肺徹底換氣；感到胸悶壓力大時，做三組「吸四秒、吐六秒」長呼氣特別見效。",
+  },
+  水: {
+    element: "水",
+    buildSummary: (watchOrg, weakEl, weakOrg) =>
+      `你的精力像蓄電池，平常很耐操，但一旦長期熬夜透支就會直接掉電——優先守住【水行（${watchOrg}）】的修復底盤，並補足偏弱的【${weakEl}行（${weakOrg}）】。`,
+    practicalRoutine:
+      "守住「晚上 11 點半前上床」這條黃金底線，平常多注意腰腹與雙腳保暖、少喝冰飲；只要連續兩晚睡不滿 6 小時，隔天嚴禁做重大財務或合約拍板。",
+  },
+};
+
+/**
+ * Distinct annual takeaway phrasing driven by actual yearly posture & pressure
+ */
+export function buildAnnualTakeawayVernacular(params: {
+  targetYear: number;
+  isXiYear: boolean;
+  isJiYear: boolean;
+  highPressure: boolean;
+  topMonthName: string;
+  cautionMonthName: string;
+}): string {
+  const { targetYear, isXiYear, isJiYear, highPressure, topMonthName, cautionMonthName } = params;
+  if (isXiYear && !highPressure) {
+    return `白話一句：${targetYear} 是難得的順風放大年，把最關鍵的出手排在【${topMonthName}】，贏面大時別客氣，拿到成果記得先鎖三成落袋。`;
+  }
+  if (isXiYear && highPressure) {
+    return `白話一句：${targetYear} 屬於「有機會但考驗重」的升級關卡——【${topMonthName}】全力搶佔高地，【${cautionMonthName}】先顧好體力與合約底線，熬過壓力就是大躍進。`;
+  }
+  if (isJiYear && highPressure) {
+    return `白話一句：${targetYear} 的贏法不是拚命衝，而是「少犯致命大錯」——【${cautionMonthName}】嚴守現金與睡眠，等【${topMonthName}】再精準反擊。`;
+  }
+  if (isJiYear) {
+    return `白話一句：${targetYear} 適合內功打底與汰弱留強，別急著四處開新戰線，把資源集中在【${topMonthName}】做小步驗證最穩當。`;
+  }
+  return `白話一句：${targetYear} 屬於節奏決勝的平穩盤——【${topMonthName}】主動推進代表作，【${cautionMonthName}】放慢步調檢查細節，全年淨值自然穩步墊高。`;
+}
+
+/**
+ * Distinct defense floor phrasing based on BaZi strength + posture
+ */
+export function buildDefenseFloorVernacular(params: {
+  strengthScore: number;
+  authorityShort: string;
+  auspiciousDir: string;
+  isJiYear: boolean;
+}): string {
+  const { strengthScore, authorityShort, auspiciousDir, isJiYear } = params;
+  if (isJiYear) {
+    return `今年先守「保本不踩雷」：保留 6–9 個月現金安全墊，絕不替人作保或高槓桿追價；簽約前必過人類圖【${authorityShort}】檢核，重要會談優先朝向奇門利方【${auspiciousDir}】。`;
+  }
+  if (strengthScore >= 52) {
+    return `身強不怕機會少，只怕順風押太滿：單一高波動標的控制在可支配資產 20% 以內，每賺一筆先抽三成進底倉；重大簽約前核對【${authorityShort}】並借勢【${auspiciousDir}】。`;
+  }
+  return `穩健借力勝過單打硬扛：保留至少 6 個月緊急預備金，大額支出或合夥出資執行 72 小時冷靜期，並以【${authorityShort}】與利方【${auspiciousDir}】作為最終把關。`;
+}
+
+/**
+ * Plain-language Cross-Verification Executive Summary (replaces robotic boilerplate)
+ */
+export function buildCrossVerificationSummaryVernacular(params: {
+  eastAvgScore: number;
+  westAvgScore: number;
+  eastWestSyncScore: number;
+  overallActionPosture: string;
+  overallResonanceScore: number;
+  strongestDimLabel: string;
+  weakestDimLabel: string;
+}): string {
+  const {
+    eastAvgScore,
+    westAvgScore,
+    eastWestSyncScore,
+    overallActionPosture,
+    overallResonanceScore,
+    strongestDimLabel,
+    weakestDimLabel,
+  } = params;
+
+  const syncTone =
+    eastWestSyncScore >= 85
+      ? `東西方十套系統難得高度同頻（同步率 ${eastWestSyncScore}%，東方 ${eastAvgScore} / 西方 ${westAvgScore}），代表你今年的運勢訊號非常清晰、幾乎沒有自相矛盾的雜訊。`
+      : eastWestSyncScore >= 72
+      ? `東方五脈（均分 ${eastAvgScore}）與西方五脈（均分 ${westAvgScore}）大方向一致（同步率 ${eastWestSyncScore}%），僅在局部執行節奏略有溫差，正好用來互相補盲。`
+      : `東方五脈（均分 ${eastAvgScore}）與西方五脈（均分 ${westAvgScore}）出現明顯張力（同步率 ${eastWestSyncScore}%），代表今年外在環境與內心步調容易拉扯，更需要分清主次、別盲目硬衝。`;
+
+  return `${syncTone} 整體共振度 ${overallResonanceScore}/100，建議把今年定調為「${overallActionPosture}」：順風紅利最強落在【${strongestDimLabel}】，最需要先補防線的則是【${weakestDimLabel}】。`;
+}
+
+export function getDayMasterVernacular(stem: string): DayMasterVernacularProfile {
+  return DAY_MASTER_VERNACULAR_DB[stem] || DAY_MASTER_VERNACULAR_DB["甲"];
+}
+
+export function getElementWellnessVernacular(el: ElementName): ElementWellnessVernacular {
+  return ELEMENT_WELLNESS_VERNACULAR_DB[el] || ELEMENT_WELLNESS_VERNACULAR_DB["土"];
+}

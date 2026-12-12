@@ -100,3 +100,12 @@ export {
   computeVedicPanchangAndD9,
 } from "./vedicPanchangDB";
 export { TWELVE_LIFE_STAGES_DB, lookupLifeStageCanon } from "./baziTwelveStagesDB";
+export {
+  DAY_MASTER_VERNACULAR_DB,
+  ELEMENT_WELLNESS_VERNACULAR_DB,
+  getDayMasterVernacular,
+  getElementWellnessVernacular,
+  buildAnnualTakeawayVernacular,
+  buildDefenseFloorVernacular,
+  buildCrossVerificationSummaryVernacular,
+} from "./vernacularNarrativeDB";

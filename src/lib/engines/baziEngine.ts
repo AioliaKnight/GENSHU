@@ -1398,8 +1398,8 @@ export function calculateBazi(input: BirthInput): BaziResult {
       plainTranslation: isTrueFollow
         ? `你天生具備極高的環境適應與「借大勢起飛」天賦，關鍵是選對賽道與平台順勢而行，不必硬碰硬跟大趨勢對作。`
         : isStrong
-        ? `你的內在電池與抗壓度非常充沛！人生加分法是「主動輸出作品、帶團隊、扛大責任」，愈敢把能量往【${xiYong.join("、")}】方向釋放，成就愈高。`
-        : `你屬於「高敏銳度、善借力型」命格，千萬別自己一個人悶頭扛所有壓力——找對貴人導師、好平台與互補夥伴（補【${xiYong.join("、")}】），反而能四兩撥千斤。`,
+        ? `【${dayGan}${GAN_ELEMENT[dayGan]}】本元蓄電量足（身強指數 ${strengthScore}%），抗壓與執行底氣夠厚；別把能量悶在心裡空轉，越敢主動輸出作品、扛關鍵專案並往【${xiYong.join("、")}】賽道釋放，回報放大越明顯。`
+        : `【${dayGan}${GAN_ELEMENT[dayGan]}】屬於反應細膩、擅長順勢借力的體質（身強指數 ${strengthScore}%），單打硬扛最容易耗乾電力；挑對能撐腰的平台、導師或補【${xiYong.join("、")}】氣場的夥伴，反而能四兩撥千斤。`,
       basis: `藏干加權五行：木${elements.木.pct}% 火${elements.火.pct}% 土${elements.土.pct}% 金${elements.金.pct}% 水${elements.水.pct}%`,
     },
     {
@@ -1419,7 +1419,7 @@ export function calculateBazi(input: BirthInput): BaziResult {
       topic: `三垣歸宿（命宮${mingGongGZ}・胎元${taiYuanGZ}）× ${mangPaiWork.primaryType}`,
       excerpt: "「神無廟無所歸，人無室無所棲，命無宮無所主；凡推命者，既看四柱，必參胎元、命宮、身宮以驗終身歸宿。」",
       interpretation: `命宮【${mingGongGZ}（${threePillarsExtra[2].naYin}）】、身宮【${shenGongGZ}（${threePillarsExtra[3].naYin}）】、胎元【${taiYuanGZ}（${threePillarsExtra[0].naYin}）】。${mangPaiWork.mechanism}${mangPaiWork.chuanAlerts.length > 0 ? ` 盲派穿害提醒：${mangPaiWork.chuanAlerts.join("；")}。` : ""}`,
-      plainTranslation: `四柱看「你有什麼牌」，三垣與盲派做功看「你怎麼把牌打成業績」：你的核心做功屬於【${mangPaiWork.primaryType}】，中晚年落腳重心參考身宮【${shenGongGZ}】的能量走向。`,
+      plainTranslation: `白話講，這張【${dayGan}${GAN_ELEMENT[dayGan]}】盤最拿手的變現路徑是【${mangPaiWork.primaryType}】——把天生本事轉成實際成果靠這條主線；中晚年心境與生活重心則會逐步靠向身宮【${shenGongGZ}】的節奏。`,
       basis: `胎元${taiYuanGZ}｜胎息${taiXiGZ}｜命宮${mingGongGZ}｜身宮${shenGongGZ}`,
     },
   ];

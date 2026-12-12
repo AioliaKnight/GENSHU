@@ -1,3 +1,4 @@
+import { buildCrossVerificationSummaryVernacular } from "../data/vernacularNarrativeDB";
 import { Lunar, Solar } from "lunar-typescript";
 import { findZiWeiPalace } from "../data/ziweiSynthesisDB";
 import type {
@@ -1142,7 +1143,15 @@ export function buildCrossVerification(
     precisionNote,
     systemSummaries,
     smartArbitration,
-    executiveSummary: `跨【東方五脈（八字・紫微・姓名・奇門・玄空風水）× 西方／全球五脈（星盤希臘歲運・人類圖・塔羅・印度27月宿・靈數北歐盧恩）】完成十脈加權六維交叉驗證：東方均分 ${eastAvgScore}、西方全球均分 ${westAvgScore}（同步率 ${eastWestSyncScore}%），智能定調年度行動姿態為「${overallActionPosture}」，整體共振度 ${overallResonanceScore}/100。`,
+    executiveSummary: buildCrossVerificationSummaryVernacular({
+      eastAvgScore,
+      westAvgScore,
+      eastWestSyncScore,
+      overallActionPosture,
+      overallResonanceScore,
+      strongestDimLabel: [...dimensions].sort((a, b) => (b.weightedScore ?? 0) - (a.weightedScore ?? 0))[0]?.dimension || "事業推進",
+      weakestDimLabel: [...dimensions].sort((a, b) => (a.weightedScore ?? 0) - (b.weightedScore ?? 0))[0]?.dimension || "健康精力",
+    }),
     dimensions,
   };
 }

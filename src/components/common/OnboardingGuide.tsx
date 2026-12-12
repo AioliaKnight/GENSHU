@@ -33,134 +33,75 @@ interface OnboardingBannerProps {
 
 export function OnboardingWelcomeBanner({
   isDefaultDemo,
-  hasSavedMemory,
   profileCount,
-  workspaceMode,
   onOpenBirthForm,
   onOpenTour,
   onJumpTab,
-  onSetWorkspaceMode,
   onDismiss,
 }: OnboardingBannerProps) {
   return (
-    <section className="antique-frame rounded-2xl p-4 sm:p-5 space-y-3.5 no-print animate-scroll-reveal">
-      <div className="flex items-start justify-between gap-3">
-        <div className="space-y-1.5 min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="tag-verdict pill-cinnabar">
-              <Sparkles className="w-3.5 h-3.5" />
-              新手 30 秒快速上手
-            </span>
-            {isDefaultDemo ? (
-              <span className="tag-slip pill-gold text-[10.5px]">
-                目前為範例命造【陳宇軒】・輸入你的生辰即自動記憶本機
+    <section
+      aria-label="快速開始導覽"
+      className="surface-card rounded-2xl px-3.5 py-2.5 sm:px-4 sm:py-3 border border-[var(--accent-gold)]/35 flex flex-wrap items-center justify-between gap-2.5 no-print"
+    >
+      <div className="flex items-center gap-2.5 min-w-0 flex-1">
+        <span className="w-7 h-7 rounded-lg pill-cinnabar flex items-center justify-center shrink-0">
+          <Sparkles className="w-3.5 h-3.5" />
+        </span>
+        <p className="text-xs sm:text-[13px] text-[var(--text-main)] leading-snug min-w-0">
+          {isDefaultDemo ? (
+            <>
+              <strong className="font-bold">目前為範例命盤</strong>
+              <span className="text-[var(--text-muted)] ml-1.5">
+                輸入你的生辰立即自動記憶本機（免註冊、資料不離裝置）
               </span>
-            ) : (
-              <span className="tag-slip pill-jade text-[10.5px]">
-                <CheckCircle2 className="w-3 h-3" />
-                已本機記憶 {Math.max(1, profileCount)} 組命造（資料不離裝置）
+            </>
+          ) : (
+            <>
+              <strong className="font-bold tone-jade">已記憶 {Math.max(1, profileCount)} 組命盤</strong>
+              <span className="text-[var(--text-muted)] ml-1.5">
+                所有生辰與占卜紀錄皆安全存於你的本機瀏覽器
               </span>
-            )}
-          </div>
-          <h2 className="font-serif-editorial text-base sm:text-lg font-bold tracking-wide text-[var(--text-main)]">
-            歡迎來到「天機玄樞」—— 東西十脈全能命理排盤與專業工作台
-          </h2>
-          <p className="text-xs leading-[1.8] text-[var(--text-muted)] max-w-3xl">
-            {hasSavedMemory
-              ? "你的生辰、主題偏好與占卜紀錄皆已自動存於本機瀏覽器，下次開啟免重填；也可以隨時備份 JSON 跨裝置帶著走。"
-              : "不用註冊帳號、所有生辰與占卜紀錄 100% 存於你的本機瀏覽器。不知道確切出生時辰也能排盤，想單純抽塔羅或問事也能立刻開始。"}
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={onDismiss}
-          className="p-1.5 rounded-lg surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer shrink-0"
-          aria-label="暫時收合新手導引"
-          title="收合導引（之後可從側欄「新手導引」隨時重開）"
-        >
-          <X className="w-4 h-4" />
-        </button>
+            </>
+          )}
+        </p>
       </div>
 
-      {/* 3 Clear Starter Actions + Role Selector */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+      <div className="flex items-center gap-1.5 shrink-0 ml-auto">
         <button
           type="button"
           onClick={onOpenBirthForm}
-          className="text-left rounded-xl p-3 btn-imperial shadow-sm cursor-pointer flex items-center justify-between gap-2 group"
+          className="min-h-[34px] px-3 py-1 rounded-xl btn-imperial text-xs font-bold inline-flex items-center gap-1 cursor-pointer active:scale-95"
         >
-          <div className="space-y-0.5 min-w-0">
-            <div className="font-bold flex items-center gap-1.5">
-              <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
-              ① 輸入我的生辰排盤
-            </div>
-            <div className="text-[10.5px] opacity-90 truncate">支援國曆／農曆・填一次自動記憶</div>
-          </div>
-          <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+          <SlidersHorizontal className="w-3.5 h-3.5" />
+          輸入生辰
         </button>
-
         <button
           type="button"
           onClick={() => onJumpTab("tarot")}
-          className="text-left rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] cursor-pointer flex items-center justify-between gap-2 group"
+          className="hidden sm:inline-flex min-h-[34px] px-2.5 py-1 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-semibold items-center gap-1 cursor-pointer"
         >
-          <div className="space-y-0.5 min-w-0">
-            <div className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
-              <Wand2 className="w-3.5 h-3.5 tone-cinnabar shrink-0" />
-              ② 免填生辰・先抽塔羅
-            </div>
-            <div className="text-[10.5px] text-[var(--text-muted)] truncate">78 張實圖三軸互動・即問即解</div>
-          </div>
-          <ArrowRight className="w-4 h-4 tone-gold shrink-0 group-hover:translate-x-0.5 transition-transform" />
+          <Wand2 className="w-3.5 h-3.5 tone-cinnabar" />
+          抽塔羅
         </button>
-
         <button
           type="button"
           onClick={onOpenTour}
-          className="text-left rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-cyan)] cursor-pointer flex items-center justify-between gap-2 group"
+          className="min-h-[34px] px-2.5 py-1 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer"
+          title="1 分鐘看懂全站用法"
         >
-          <div className="space-y-0.5 min-w-0">
-            <div className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
-              <Compass className="w-3.5 h-3.5 tone-indigo shrink-0" />
-              ③ 1 分鐘看懂全站用法
-            </div>
-            <div className="text-[10.5px] text-[var(--text-muted)] truncate">4 步圖解十脈、記憶庫與雙模式</div>
-          </div>
-          <ArrowRight className="w-4 h-4 tone-indigo shrink-0 group-hover:translate-x-0.5 transition-transform" />
+          <Compass className="w-3.5 h-3.5 tone-indigo" />
+          <span className="hidden sm:inline">導引</span>
         </button>
-      </div>
-
-      {/* Quick Role Fit Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)]/75 text-[11px]">
-        <span className="text-[var(--text-muted)]">
-          選擇適合你的閱讀視角（隨時可切換）：
-        </span>
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => onSetWorkspaceMode("explorer")}
-            className={`px-2.5 py-1 rounded-lg font-bold inline-flex items-center gap-1 cursor-pointer transition-all ${
-              workspaceMode === "explorer"
-                ? "pill-gold"
-                : "surface-card border border-[var(--border-subtle)] text-[var(--text-muted)]"
-            }`}
-          >
-            <UserCheck className="w-3 h-3" />
-            我是大眾（白話直觀）
-          </button>
-          <button
-            type="button"
-            onClick={() => onSetWorkspaceMode("pro")}
-            className={`px-2.5 py-1 rounded-lg font-bold inline-flex items-center gap-1 cursor-pointer transition-all ${
-              workspaceMode === "pro"
-                ? "pill-indigo"
-                : "surface-card border border-[var(--border-subtle)] text-[var(--text-muted)]"
-            }`}
-          >
-            <Briefcase className="w-3 h-3" />
-            我是命理專業人士（工作台與匯出）
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={onDismiss}
+          className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] cursor-pointer"
+          aria-label="關閉快速提示"
+          title="關閉提示"
+        >
+          <X className="w-4 h-4" />
+        </button>
       </div>
     </section>
   );

@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+### Changed & Improved
+- **反套版白話敘事資料庫與全引擎輸出多樣化升級**：
+  - 新增 `src/lib/data/vernacularNarrativeDB.ts`（涵蓋十日主日常行為側寫、事業談判實戰劇本、身強／身弱差異化現金流策略、感情降溫對話句型、五行體質養生節律、人脈篩選法與十脈交叉驗證白話總結），全站典籍資料庫擴充至 43 座。
+  - 重構 `personalProfileEngine.ts`、`overallSynthesisEngine.ts`、`multiSystemEngine.ts`、`baziEngine.ts` 與 `ziweiSiHuaFeiXingDB.ts`，大幅消除不同命盤間重複開頭與固定套版句型，讓每張命盤皆以更自然、貼近生活的白話直斷呈現。
+- **介面精簡與閱讀排版優化（降噪留白）**：
+  - 精簡 `OnboardingWelcomeBanner` 為單行輕量快速列（釋放首屏 260px+ 閱讀空間），移除側欄與章節標頭重複按鈕／標籤。
+  - 精簡全站 11 個分頁頂部的 `InfoExplainer` 為極簡行內「看不懂術語？點看白話導覽」按鈕，去除冗餘外框干擾。
+  - 升級 `globals.css` 的 `.editorial-prose` 字級（15px 桌機 / 14px 手機）與 1.88 寬舒行距，提升長文閱讀舒適度。
+
 ### Fixed
 - **更新後內容無法正確顯示（IndexedDB 舊快取與 Service Worker 跨部署衝突修復）**：
   - 補齊 `src/app/page.tsx` 的 `isFreshSchema` 驗證：新增檢驗即時水逆雷達（`retrogradeRadar` 及其當日 `computedDate`）、吠陀五曆／D9 九分盤／土星七年半（`panchang` / `navamshaMoon` / `sadeSati`）與八字十二長生（`selfLifeStage`），確保舊用戶更新後自動重算並顯示最新功能與當日水逆狀態。

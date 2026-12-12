@@ -1325,3 +1325,16 @@ a,
     overscroll-behavior-y: contain;
   }
 }
+
+/* Editorial Reading Comfort & Visual Calm Polish */
+.editorial-prose {
+  font-size: 0.9375rem;
+  line-height: 1.88;
+  letter-spacing: 0.015em;
+}
+@media (max-width: 640px) {
+  .editorial-prose {
+    font-size: 0.875rem;
+    line-height: 1.82;
+  }
+}

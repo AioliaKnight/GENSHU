@@ -1,4 +1,9 @@
 import { SIXTY_JIAZI_DB } from "../data/baziSixtyJiazi";
+import {
+  buildAnnualTakeawayVernacular,
+  buildDefenseFloorVernacular,
+  getDayMasterVernacular,
+} from "../data/vernacularNarrativeDB";
 import { ZIWEI_STARS_DB } from "../data/ziweiStarsDB";
 import { findZiWeiPalace } from "../data/ziweiSynthesisDB";
 import { buildZiWeiSixDomainsV2 } from "../data/ziweiSixDomainsDB";
@@ -393,6 +398,7 @@ export function buildMasterSynthesis(params: {
 
   // --- 2. Four Master Editorial Commentary Chapters (Rich, Balanced, Candid Pros & Cons + Clear Conclusions!) ---
   const dmEd = getDayMasterEditorial(dm.gan);
+  const dmVern = getDayMasterVernacular(dm.gan);
   const patEd = getPatternEditorial(dm.patternName);
   const moonEd = getZodiacEditorial(natalChart.moonSign);
   const dmStrong = dm.strengthScore >= 52;
@@ -468,7 +474,14 @@ export function buildMasterSynthesis(params: {
       }`,
       brightSide: `流年天干【${annualGanTenGod}】推動「${ganTgProfile.careerFocus}」，且旺月（${peakMonths[0]?.monthName || "喜用月"}）轉化率明顯高於平日。`,
       hardTruth: `${isJiYear ? "流年忌神干擾實質存在，容易付出多、短期回報慢；" : ""}${highPressure ? `紫微流年壓力達 ${pressureScore}/100，心理負荷與突發瑣事偏重，` : ""}守月（${cautionMonths[0]?.monthName || "忌神月"}）若硬衝極易白忙一場。`,
-      keyTakeaway: `總斷結論：${targetYear} 不是盲目努力就會贏的一年——旺月打主力戰、守月鎖風險，才拿得到淨利。`,
+      keyTakeaway: buildAnnualTakeawayVernacular({
+        targetYear,
+        isXiYear: !isJiYear && (annualTransit?.favorability === "喜用順風" || annualComposite >= 68),
+        isJiYear,
+        highPressure,
+        topMonthName: peakMonths[0]?.monthName || "喜用旺月",
+        cautionMonthName: cautionMonths[0]?.monthName || "忌神守月",
+      }),
       sources: ["十年大運交會", "五虎遁月十二流月", "道教太歲檔案", "紫微流年壓力"],
     },
     {
@@ -476,7 +489,7 @@ export function buildMasterSynthesis(params: {
       title: "核心盲點與風險防線",
       subtitle: "不說客套話・最容易讓你翻船的三個真實破口",
       headline: `直指暗傷：忌神【${dm.jiShen.join("、")}】＋【${dm.patternName}】代價 ＋「${humanDesign.notSelf}」失控陷阱`,
-      body: `命盤沒有完美無缺，提早認清自己的破口比求十張開運符更有用。第一層硬傷在八字與流年：${patEd.downside} 加上今年【${annualGZ}】走【${annualGanTenGod}】，${ganTgProfile.cautionPlay} 第二層在紫微與太歲：${
+      body: `${dmVern.blindSpotLead} 第一層硬傷在八字與流年：${patEd.downside} 加上今年【${annualGZ}】走【${annualGanTenGod}】，${ganTgProfile.cautionPlay} 第二層在紫微與太歲：${
         ziwei.huaJiAlerts[0]?.description || "流年四化交會處最怕執念過重，在已經沒有邊際回報的人事上繼續投入沉沒成本"
       }（太歲狀態：${taiSuiStatus}）。第三層在心理與決策盲區：${
         primaryTension
@@ -497,7 +510,7 @@ export function buildMasterSynthesis(params: {
       title: "十脈合參破局心法",
       subtitle: "拿掉玄學空話・真正能把運勢變現的四條鐵律",
       headline: `以【${dm.xiYong.join("・")}】為實戰槓桿，結合「${humanDesign.strategy}」× 旺方【${fengShui?.annualHighlights.topProsperityDir.split("（")[0] || qimen.auspiciousDirection}】`,
-      body: `客觀來說，命理只能算出風向與地形，真正拉開人生差距的是「順風時敢加碼、逆風時會踩煞車」。對外佈局上，把 80% 資源押在【${dm.xiYong.join("、")}】五行產業與互補夥伴，用「${ELEMENT_COLORS[dm.xiYong[0]]}」建立穩定日常視覺錨點；空間環境上，${
+      body: `${dmVern.strategyLead} 對外佈局上，把 80% 資源押在【${dm.xiYong.join("、")}】五行產業與互補夥伴，用「${ELEMENT_COLORS[dm.xiYong[0]]}」建立穩定日常視覺錨點；空間環境上，${
         fengShui
           ? `今年九宮飛星（${annualCenterStar.theme}）最強當旺方在【${fengShui.annualHighlights.topProsperityDir}】、偏財方在【${fengShui.annualHighlights.topWealthDir}】，核心工位盡量避開五黃煞方【${fengShui.annualHighlights.avoidFiveYellowDir}】，`
           : ""
@@ -755,7 +768,12 @@ export function buildMasterSynthesis(params: {
     incomeEngine: `以八字【${dm.patternName}】× 紫微財帛【${wealthStarsText}】× 星盤天頂【${natalChart.midheavenSign}】為本命引擎，並在 ${targetYear}（${annualGZ}）借【${annualGanTenGod}】落實「${ganTgProfile.careerFocus}」。`,
     leakageRisk: `忌神【${dm.jiShen.join("、")}】旺月（${cautionMonths.map((m) => m.monthName).join("、") || "低潮月"}）與紫微流年壓力（${pressureScore}/100）重疊處，最易因情緒加倉、人情包袱或合約疏漏損耗。`,
     leveragePoint: `姓名總格【${nameology.fiveGrids.zongGe.num}畫・${nameology.fiveGrids.zongGe.luck.split("（")[0]}】配人類圖【${humanDesign.type}（${humanDesign.channels.length}條通道）】，在【${quarterlyCalendar.reduce((a, b) => (b.score > a.score ? b : a)).quarter}】放大槓桿勝率最高。`,
-    defenseFloor: `單筆高風險投入不超過可支配資產 15%，保留 6 個月現金安全墊；簽約前必核對人類圖【${humanDesign.authority.split("（")[0]}】與奇門利方【${qimen.auspiciousDirection}】。`,
+    defenseFloor: buildDefenseFloorVernacular({
+      strengthScore: dm.strengthScore,
+      authorityShort: humanDesign.authority.split("（")[0],
+      auspiciousDir: qimen.auspiciousDirection,
+      isJiYear,
+    }),
   };
 
   const topQuarter = [...quarterlyCalendar].sort((a, b) => b.score - a.score)[0];
