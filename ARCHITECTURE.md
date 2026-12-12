@@ -1,59 +1,93 @@
-# ARCHITECTURE.md — 天機玄樞 · MingLi Studio 系統架構總覽
+# ARCHITECTURE.md — 天機玄樞 · MingLi Studio 系統架構白皮書
 
-本文件提供 `mingli-studio` 的完整模組地圖、資料流與效能邊界說明，協助人類開發者與 AI 協作代理快速定位程式碼並維持長期可維護性。
+本文件為 `mingli-studio` 的權威技術架構參考，涵蓋系統資料流、目錄地圖、API 契約、42 座典籍資料庫分域、本機隱私金庫、效能邊界與演進路線。
 
-## 1. 系統高階資料流
+## 1. 高階系統架構與資料流
 
 ```mermaid
-flowchart LR
-  UI["Client UI (src/app/page.tsx + Panels)"]
-  Vault["Hybrid Local Vault (storage.ts + vaultDB.ts)\nIndexedDB + localStorage + BroadcastChannel"]
-  Analyze["POST /api/analyze\n(multiSystemEngine.ts)"]
-  Consult["POST /api/consult\n(Nine-System Engine + Optional OpenAI)"]
-  KB["GET /api/kb\n(unifiedKnowledgeRegistry.ts)"]
-  Engines["21 Deterministic Engines\n(src/lib/engines/*)"]
-  Data["42 Classical Canon DBs\n(src/lib/data/*, ~1.26 MB)"]
+flowchart TB
+  subgraph Client["Browser / PWA Client (React 19 + Framer Motion)"]
+    Shell["src/app/page.tsx\n輕量殼層 + 生辰表單 + 導覽狀態"]
+    Panels["28 Panels (next/dynamic 懶載入)\n總論 / 八字 / 紫微 / 星盤 / 人類圖 / 塔羅盧恩 / 六爻 / 風水"]
+    Vault["Hybrid Local Vault\nstorage.ts + vaultDB.ts\n(IndexedDB + localStorage + BroadcastChannel)"]
+    SW["PWA Service Worker (public/sw.js)\nCache-First chunks + SWR media + offline.html"]
+  end
 
-  UI <--> Vault
-  UI --> Analyze --> Engines --> Data
-  UI --> Consult --> Data
-  UI --> KB --> Data
+  subgraph Server["Next.js 15 App Router API (Vercel Serverless, hkg1)"]
+    API_Analyze["POST /api/analyze\n十脈統合排盤 + 6×10 交叉驗證"]
+    API_Consult["POST /api/consult\n九脈問事引擎 + 選填 OpenAI (12s Timeout)"]
+    API_KB["GET /api/kb\n典籍全文檢索 + Manifest (CDN Cache)"]
+    API_Div["POST /api/tarot · /api/liuyao · /api/compat-timing"]
+    API_Pay["POST /api/checkout\nFree / Pro / Master 商業閘門"]
+  end
+
+  subgraph Core["Deterministic Core (Zero External DB)"]
+    Engines["21 Deterministic Engines\nsrc/lib/engines/*.ts"]
+    Data["42 Classical Canon DBs\nsrc/lib/data/*.ts (~1.27 MB)"]
+  end
+
+  Shell --> Panels
+  Shell <--> Vault
+  Shell --> API_Analyze --> Engines --> Data
+  Panels --> API_Div --> Engines
+  Shell --> API_Consult --> Data
+  Shell --> API_KB --> Data
+  Shell --> API_Pay
 ```
 
-## 2. 目錄結構與職責劃分
+## 2. REST API 契約總覽（`src/app/api/`）
 
-| 路徑 | 職責 | 關鍵檔案 |
-| :--- | :--- | :--- |
-| `src/app/` | App Router 頁面、全域樣式、Metadata、SEO 與 PWA | `page.tsx`、`layout.tsx`、`globals.css`、`opengraph-image.tsx` |
-| `src/app/api/` | 無狀態計算與檢索端點（Vercel Serverless, `maxDuration: 30`） | `analyze/`、`consult/`、`kb/`、`tarot/`、`liuyao/`、`compat-timing/`、`checkout/` |
-| `src/components/panels/` | 十脈主功能面板（由 `page.tsx` 透過 `next/dynamic` 按需載入） | `MasterOverviewPanel`、`BaziPanel`、`ZiWeiGrid`、`NatalChartPanel`、`HumanDesignPanel`、`TarotPanel`、`RunesPanel`、`FengShuiLuopan`、`LiuYaoPanel` |
-| `src/components/common/` | 跨面板共用元件、對話框、動態原語與商業授權閘門 | `AppDialog`、`BirthProfileForm`、`GlossaryModal`、`MotionPrimitives`、`ProWorkbenchBar`、`PaywallGate` |
-| `src/components/layout/` | 行動端底部導覽與 PWA 安裝提示 | `MobileBottomNav.tsx`、`PwaInstallBanner.tsx` |
-| `src/lib/engines/` | 21 個純確定性命理與天文計算引擎 | `multiSystemEngine.ts`、`baziEngine.ts`、`ziweiEngine.ts`、`natalChartEngine.ts`、`humanDesignEngine.ts`、`tarotEngine.ts`、`qimenLiveEngine.ts` |
-| `src/lib/data/` | 42 座結構化典籍資料庫與統一知識登錄表 | `unifiedKnowledgeRegistry.ts`、`kbManifest.generated.ts`、`githubResearchCatalog.generated.ts` |
-| `scripts/` | 離線典籍稽核、GitHub 研究目錄同步與 16 項引擎回歸測試 | `sync-knowledge-db.mjs`、`test-engines.mjs` |
-| `public/` | PWA Service Worker、離線頁與 79 張偉特塔羅原畫 | `sw.js`、`manifest.webmanifest`、`tarot/*.jpg` |
+| 端點 | 方法 | 職責 | 驗證與防護 |
+| :--- | :---: | :--- | :--- |
+| `/api/analyze` | `POST` | 執行東西十脈完整排盤、6×10 交叉驗證、6 大人生專論與全盤總論 | `YYYY-MM-DD` / `HH:mm` 格式與年份區間驗證（無效回傳 `400`） |
+| `/api/consult` | `POST` | 依命盤結果回答事業／財富／感情／時機／風水／塔羅／壓力等問事 | 零金鑰本地九脈推演；設定 `OPENAI_API_KEY` 時附 `AbortSignal.timeout(12000)` 優雅降級 |
+| `/api/kb` | `GET` | 伺服器端典籍檢索（`?q=關鍵字&limit=20`）與資料庫 Manifest／統計 | `limit` 限制 `1–50`，附 `Cache-Control: public, s-maxage=3600` |
+| `/api/tarot` | `POST` | 78 張偉特塔羅真隨機洗牌、10 大牌陣、四層無衝突流派與實圖三軸互動 | 嚴格零金融術語與權重護欄（主陣 `>= 85%`） |
+| `/api/liuyao` | `POST` | 京房八宮納甲六爻起卦（銅錢／報數／時間） | 確定性納甲、伏神飛神與 64 卦大象傳對照 |
+| `/api/compat-timing` | `POST` | 雙人八字合盤互補評估與未來 7 日個人化擇吉 | 雙人生辰校驗與喜用五行共振精算 |
+| `/api/checkout` | `POST` | Free / Pro / Master 方案升級（Stripe / ECPay / Binance Pay 骨架） | 依 `NEXT_PUBLIC_PAYWALL_MODE` 區分沙盒與正式模式 |
 
-## 3. 典籍資料庫分域地圖（`src/lib/data/`）
+## 3. 目錄職責與核心模組地圖
 
-| 領域 | 模組數 | 體積 | 核心檔案 |
-| :--- | :---: | :---: | :--- |
-| **子平八字與道統** | 7 | ~214 KB | `baziQiongtongDitiansuiDB`、`sanmingRishi120DB`、`baziShenShaCanonDB`、`baziClassicalDeepDB`、`baziSixtyJiazi`、`daoistMetaphysicsDB`、`wuxingDeepDB` |
-| **紫微斗數** | 6 | ~213 KB | `ziweiStarsDB`、`ziweiSynthesisDB`、`ziweiSixDomainsDB`、`ziweiTwelvePalacesDB`、`ziweiClassicsCanonDB`、`ziweiSiHuaFeiXingDB` |
-| **偉特塔羅** | 5 | ~267 KB | `tarot78DB`、`tarotVisualJungDB`、`tarotPictorialInteractionDB`、`tarotAdvancedMeta`、`tarotDeepSystemsDB` |
-| **風水・奇門・周易・六壬** | 8 | ~194 KB | `fengShuiXuanKongDB`、`fengShuiAndCyclesDB`、`qimen81PatternsDB`、`qimenCanonDeepDB`、`iching64Hexagrams`、`ichingClassicsCanonDB`、`ichingTransformDB`、`daliurenCanonDB` |
-| **卡巴拉生命之樹** | 1 | ~88 KB | `kabbalahTreeDB` |
-| **西洋占星・人類圖・吠陀** | 7 | ~86 KB | `astroAndHumanDesignDB`、`astroClassicsCanonDB`、`astroDignitySectDB`、`astroLotsAndHousesDB`、`humanDesignBridgingDB`、`geneKeys64DB`、`vedicDasha9DB` |
-| **康熙五格姓名學** | 2 | ~73 KB | `kangxiAnd81DB`、`nameologyDeepDB` |
-| **跨系統索引與清單** | 6 | ~124 KB | `unifiedKnowledgeRegistry`、`annualNarrativeDB`、`editorialCommentaryDB`、`kbManifest.generated`、`githubResearchCatalog.generated`、`index` |
+| 目錄 | 檔案數 | 職責說明 |
+| :--- | :---: | :--- |
+| `src/app/` | 6 + 7 API | App Router 殼層、`layout.tsx`（SEO/JSON-LD/Google Fonts CSS2）、`globals.css`（宣紙／墨玉設計系統） |
+| `src/components/panels/` | 28 | 十脈主面板與次級視覺化／工坊（3D 卡巴拉、玄空羅盤 HUD、Bindrune、水晶手串、運勢 K 線） |
+| `src/components/common/` | 13 | 共用對話框（`AppDialog`）、生辰表單、典籍百科、問事顧問、商業權限牆、動態原語（`MotionPrimitives`） |
+| `src/components/layout/` | 2 | 行動端彈簧底部導覽（`MobileBottomNav`）與 PWA 安裝橫幅 |
+| `src/lib/engines/` | 21 | 純確定性推演核心（真太陽時、八字、紫微、NASA VSOP87 星盤、人類圖、姓名學、奇門、六爻、梅花、塔羅、盧恩、合體符、水晶、十脈統合） |
+| `src/lib/data/` | 42 | 40 座離線稽核古典原典庫 + 統一知識登錄表 + 自動同步清單 |
+| `src/lib/`（根層工具） | 7 | `types.ts`、`storage.ts`、`vaultDB.ts`、`entitlements.ts`、`glossary.ts`、`plainGuides.ts`、`reportExporter.ts` |
+| `scripts/` | 2 | `sync-knowledge-db.mjs`（離線稽核＋每週 GitHub 研究同步）與 `test-engines.mjs`（16 項確定性回歸測試） |
+| `public/` | 85 | `sw.js`、`manifest.webmanifest`、`offline.html`、PWA 圖示與 79 張塔羅牌 `.jpg`（19.40 MB） |
 
-## 4. 效能與程式碼分割原則
-1. **首頁輕量化**：`src/app/page.tsx` 僅靜態載入殼層與表單，`MasterOverviewPanel`、`ProWorkbenchBar` 與所有其他主面板皆透過 `next/dynamic` 懶載入。
-2. **次級工坊懶載入**：`TarotPanel`（卡巴拉 3D 樹、牌面互動、牌組圖鑑）、`BaziPanel`（五行通關羅盤、姓名學、道統大運、神煞探索）與 `RunesPanel`（Bindrune 刺青工坊、水晶手串工坊）均透過 `next/dynamic` 拆分，避免非作用中頁籤拉高初始 JS 體積。
-3. **API 防護**：`/api/analyze` 具備日期時間格式與區間驗證；`/api/consult` 對外部 OpenAI 請求設定 `AbortSignal.timeout(12000)` 並優雅降級為本地九脈推演；`/api/kb` 提供伺服器端典籍檢索並加上 CDN 快取標頭。
+## 4. 典籍資料庫八大分域地圖（`src/lib/data/`，約 1,270 KB）
 
-## 5. 持續優化路線圖
-- [ ] 將 `GlossaryModal.tsx` 改為呼叫 `GET /api/kb?q=...`，徹底從前端 bundle 移除 `unifiedKnowledgeRegistry.ts`（預估可再省下 ~490 KB 客戶端 JS）。
-- [ ] 將 `public/tarot/*.jpg`（19.4 MB）批次轉檔為 WebP/AVIF 並提供牌陣用縮圖版本。
-- [ ] 將 `MasterOverviewPanel` 與 `ZiWeiGrid` 內剩餘的前端典籍查詢收斂至 `/api/analyze` 回傳結果。
-- [ ] 補齊 ESLint 9 Flat Config 並納入 `.github/workflows/ci.yml`。
+| 分域 | 模組數 | 核心檔案與覆蓋原典 |
+| :--- | :---: | :--- |
+| **子平八字與道統** | 7 | `baziQiongtongDitiansuiDB`（120 調候 + 10 干滴天髓）、`sanmingRishi120DB`（120 日時）、`baziShenShaCanonDB`（40 神煞）、`baziClassicalDeepDB`、`baziSixtyJiazi`（60 甲子）、`daoistMetaphysicsDB`（稱骨／太歲／北斗）、`wuxingDeepDB` |
+| **紫微斗數** | 6 | `ziweiStarsDB`、`ziweiTwelvePalacesDB`（14×12=168 星落宮）、`ziweiSixDomainsDB`（84 領域專論）、`ziweiSynthesisDB`（雙星協同）、`ziweiClassicsCanonDB`（36 古賦）、`ziweiSiHuaFeiXingDB`（48 飛星四化） |
+| **偉特塔羅** | 5 | `tarot78DB`（78 張 1910 原典）、`tarotVisualJungDB`（榮格光明／陰影）、`tarotPictorialInteractionDB`（實圖三軸互動）、`tarotAdvancedMeta`、`tarotDeepSystemsDB` |
+| **風水・奇門・周易・六壬** | 8 | `fengShuiXuanKongDB`（九運 24 山 + 45 雙星）、`fengShuiAndCyclesDB`、`qimen81PatternsDB`（81 格）、`qimenCanonDeepDB`、`iching64Hexagrams`、`ichingClassicsCanonDB`（64 大象 + 增刪 16 律）、`ichingTransformDB`、`daliurenCanonDB`（12 天將 + 9 宗門） |
+| **卡巴拉生命之樹** | 1 | `kabbalahTreeDB`（10 質點 + 22 路徑 + Liber 777 四界 132 色階） |
+| **西洋占星・人類圖・吠陀** | 7 | `astroAndHumanDesignDB`、`astroClassicsCanonDB`（36 旬度 + 15 貝赫尼亞恆星）、`astroDignitySectDB`、`astroLotsAndHousesDB`（48 阿拉伯點）、`humanDesignBridgingDB`、`geneKeys64DB`（64 基因天命）、`vedicDasha9DB`（9 大行星大運） |
+| **康熙五格姓名學** | 2 | `kangxiAnd81DB`（1,185 實查字 + 542 簡轉繁）、`nameologyDeepDB`（125 三才 + 12 生肖字根） |
+| **跨系統敘事與清單** | 6 | `unifiedKnowledgeRegistry`、`annualNarrativeDB`（確定性語境輪換）、`editorialCommentaryDB`（日主／格局／星座／人類圖／12 支夫妻宮／五行調候）、`kbManifest.generated`、`githubResearchCatalog.generated`、`index` |
+
+## 5. 本機隱私金庫（Hybrid Local Vault）
+- **雙層同步架構**：`storage.ts` 提供 `localStorage` 零延遲同步讀取，並非同步鏡像寫入 `vaultDB.ts`（IndexedDB：`kv_mirror`、`divination_logs`、`analysis_cache`）。
+- **跨分頁即時同步**：透過 `BroadcastChannel` 同步親友命造檔案與偏好設定。
+- **資料完整性**：備份還原機制內建 FNV-1a 雜湊校驗碼與版本向下相容。
+
+## 6. 效能、安全與 CI 邊界
+- **程式碼分割**：首頁 `/` 僅保留殼層（**55.8 kB** 路由體積 / **222 kB** First Load JS），所有十脈面板與重型工坊（3D 卡巴拉、牌面互動、五行羅盤、Bindrune、水晶工坊等）皆透過 `next/dynamic` 懶載入。
+- **安全性標頭（`next.config.ts`）**：關閉 `X-Powered-By`，全站注入 `X-Content-Type-Options: nosniff`、`X-Frame-Options: DENY`、`Referrer-Policy: strict-origin-when-cross-origin`、`Permissions-Policy: camera=(), microphone=()`。
+- **自動化 CI（`.github/workflows/`）**：
+  - `ci.yml`：每次 push/PR 至 `main` 於 Node 22 自動執行 `npm ci → npm run verify → npm run build`。
+  - `kb-weekly-sync.yml`：每週一 03:00 UTC 自動同步 GitHub 研究目錄並更新 `*.generated.ts`。
+
+## 7. 演進路線圖（Architecture Backlog）
+- [ ] **P1 — 典籍百科瘦身**：將 `GlossaryModal.tsx` 改為呼叫 `GET /api/kb?q=...`，從客戶端移除 ~490 KB 靜態資料庫 chunk。
+- [ ] **P1 — 塔羅圖檔現代化**：將 `public/tarot/*.jpg`（19.40 MB）批次轉為 WebP/AVIF 並提供縮圖版，縮減 ~70% 圖片流量。
+- [ ] **P2 — 前後端資料庫去重**：將 `ZiWeiGrid` 與 `MasterOverviewPanel` 的前端典籍查詢收斂進 `/api/analyze` 回傳結果。
+- [ ] **P2 — 靜態程式碼檢查**：導入 ESLint 9 Flat Config 並納入 `ci.yml`。

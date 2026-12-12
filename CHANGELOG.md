@@ -1,0 +1,47 @@
+# Changelog — 天機玄樞 · MingLi Studio
+
+本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
+
+## [Unreleased]
+### Planned
+- 將 `GlossaryModal.tsx` 檢索改接 `GET /api/kb` 徹底移除前端靜態全庫打包（預估再省 ~490 KB JS）。
+- 將 `public/tarot/*.jpg`（19.40 MB）批次轉檔為 WebP/AVIF 並提供牌陣用縮圖。
+- 補齊 ESLint 9 Flat Config 並納入 GitHub Actions CI。
+
+---
+
+## [1.4.0] — 2026-12-12
+### Added
+- **伺服器端典籍檢索 API (`src/app/api/kb/route.ts`)**：新增 `GET /api/kb`（回傳知識庫 Manifest 與統計）與 `GET /api/kb?q=關鍵字&limit=20`（伺服器端全文檢索 40+ 座古典資料庫並附帶 CDN 快取標頭）。
+- **確定性敘事多樣性引擎 (`src/lib/data/annualNarrativeDB.ts`, `src/lib/data/editorialCommentaryDB.ts`)**：
+  - 新增 FNV-1a 確定性語境輪換器 `pickNarrativeVariant`、五行氣勢詞庫 `ELEMENT_SEASON_FLAVOR` 與四組流年／流月節奏開篇，消除 45 年 K 線與 12 流月同十神重複語句。
+  - 新增 **人類圖五大類型直斷評語庫**（`HUMAN_DESIGN_TYPE_EDITORIAL`）、**十二地支夫妻宮氣質庫**（`BRANCH_SPOUSE_EDITORIAL`）與 **五行偏旺／偏弱調候處方庫**（`ELEMENT_BALANCE_EDITORIAL`）。
+- **白話導讀與典籍百科擴充 (`src/lib/plainGuides.ts`, `src/lib/glossary.ts`)**：累計新增 19 組跨體系高頻白話詞條與 9 篇深度典籍專條（北派 48 條飛星四化、下元九運 24 山 45 雙星、卡巴拉 Liber 777、合體盧恩與水晶配珠、基因天命、十脈交叉驗證、生命靈數、希臘歲運、印度吠陀 27 月宿與 120 年大運）。
+- **自動化 CI 與工程文件體系**：新增 `.github/workflows/ci.yml`（自動執行 `npm run verify` + `npm run build`）、`ARCHITECTURE.md`、`AGENTS.md`、`CONTRIBUTING.md`、`CHANGELOG.md`、`.env.example` 與 PR 範本。
+
+### Changed
+- **首頁與重型工坊程式碼分割 (`src/app/page.tsx`, `TarotPanel.tsx`, `BaziPanel.tsx`, `RunesPanel.tsx`)**：將 `MasterOverviewPanel`、`ProWorkbenchBar`、`OnboardingTourDialog` 與塔羅／八字／盧恩次級工坊改為 `next/dynamic` 按需載入，首頁路由體積自 **296 kB 降至 55.8 kB（-81.1%）**，First Load JS 自 **461 kB 降至 222 kB（-51.8%）**。
+- **古風 UI/UX 與編輯排版升級 (`src/app/globals.css`, `src/app/page.tsx`, `MotionPrimitives.tsx`, `MobileBottomNav.tsx`)**：
+  - 加入極微細 SVG 宣紙／墨玉纖維紋理、暖金硃砂文字選取反白、`:focus-visible` 鍵盤焦點環與減動保護。
+  - 重構桌面版左側欄視覺層級（248px），將次級工具卡移至導覽列下方；手機版子分頁加入 Framer Motion 彈簧滑動膠囊。
+  - 分頁轉場改為純 GPU 合成動畫（`opacity + translateY + scale`），精修古典引文 `blockquote`、`.editorial-prose`（`1.96` 行高與標點懸掛）與總論古籍核帳卡兩行顯示。
+- **Next.js 安全標頭與編譯優化 (`next.config.ts`)**：啟用 `optimizePackageImports`、`avif/webp` 圖片格式、隱藏 `X-Powered-By`，並加上 `X-Content-Type-Options`、`X-Frame-Options`、`Referrer-Policy`、`Permissions-Policy`。
+- **API 邊界強化 (`src/app/api/analyze/route.ts`, `src/app/api/consult/route.ts`)**：補上日期時間格式與區間驗證（無效輸入回傳 `400`），並為 `/api/consult` 外部 LLM 請求加上 `12s` 逾時降級與前端 `AbortController` 防競態。
+
+### Fixed
+- **CI 繁中字型建置崩潰 (`src/app/layout.tsx`, `src/app/globals.css`)**：改以標準 Google Fonts CSS2 `<link>` 載入 `Noto Sans TC` 與 `Noto Serif TC`，根除 `next/font/google` 建置期解析 `Noto_Serif_TC` 偶發崩潰並確保完整繁中字形載入。
+- **Node 22 LTS 測試相容 (`package.json`)**：為 `test:engines` 補上 `--experimental-strip-types` 與 `"engines": { "node": ">=22.0.0" }`。
+
+---
+
+## [1.3.0] — 2026-12-07
+### Added
+- **風水羅盤 Live HUD 與下元九運 45 雙星原典 (`FengShuiLuopan.tsx`, `fengShuiXuanKongDB.ts`)**：新增零捲動即時羅盤 HUD、自動鎖定詳解彈窗、Portal 懸浮迷你羅盤、手機羅盤感測預設啟用與 iOS 一鍵授權橫幅。
+- **紫微斗數 168 星落宮零污染庫與六大領域專論 (`ziweiTwelvePalacesDB.ts`, `ziweiSixDomainsDB.ts`, `ziweiSynthesisDB.ts`)**：完成 14×12 完整星落宮、84 組領域星曜專論、24 組雙星協同與北派飛星四化修正。
+- **奇門遁甲拆補轉盤與九宮工坊 (`qimenLiveEngine.ts`, `QimenStudioPanel.tsx`)**：完整實作天禽寄宮、擊刑／門迫／入墓／九遁與主客論斷。
+- **八字 40 神煞原典與互動探索器 (`baziShenShaCanonDB.ts`, `BaziShenShaExplorer.tsx`)**：校正紅豔、福星、德秀、將星與華蓋古法規則並新增立春與大運測試。
+- **跨系統去模板化稽核**：全面強化西洋占星 48 阿拉伯點、個人剖析 6 大主題、交叉驗證與全盤總論差異化文案，並納入 `scripts/test-engines.mjs` 自動回歸檢查。
+
+### Changed
+- **單色古風圖示統一**：將全站休閒彩色 Emoji 全面替換為單色 Lucide 圖示、古風印章與文字呈現字形。
+- **人類圖 2D SVG BodyGraph 強化**：移除過重 3D 畫布，專注升級 2D SVG 光子流動、圖層篩選與橋接閘門動畫。

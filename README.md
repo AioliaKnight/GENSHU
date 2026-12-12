@@ -2,7 +2,7 @@
 
 一個結合 **宋明宣紙泥金古風美學**、**東西方十脈精算引擎**、**40+ 座典籍原典資料庫**與 **PWA 手機 App 化安裝**的商業級全端命理平台（Next.js 15 + React 19 + TypeScript + Tailwind CSS v4），開箱即支援一鍵部署至 **Vercel**。
 
-> **開發者與 AI 協作文件**：[系統架構總覽 (`ARCHITECTURE.md`)](./ARCHITECTURE.md) ｜ [AI 與工程協作規範 (`AGENTS.md`)](./AGENTS.md) ｜ [專案核心 Skill (`skills/mingli-unified/SKILL.md`)](./skills/mingli-unified/SKILL.md)
+> **文件與工程規範中心**：[系統架構白皮書 (`ARCHITECTURE.md`)](./ARCHITECTURE.md) ｜ [工程協作規範 (`CONTRIBUTING.md`)](./CONTRIBUTING.md) ｜ [AI 代理契約 (`AGENTS.md`)](./AGENTS.md) ｜ [版本更新日誌 (`CHANGELOG.md`)](./CHANGELOG.md) ｜ [環境變數範本 (`.env.example`)](./.env.example) ｜ [核心 Skill (`SKILL.md`)](./skills/mingli-unified/SKILL.md)
 
 ---
 
