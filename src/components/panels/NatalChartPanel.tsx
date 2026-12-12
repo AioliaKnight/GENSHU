@@ -20,6 +20,7 @@ import {
   PLANET_ZH_NAME,
 } from "@/lib/engines/astroDeepAnalysisEngine";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
+import { RetrogradeRadarCard } from "@/components/panels/astro/RetrogradeRadarCard";
 import { MotionStaggerGrid, MotionStaggerItem } from "@/components/common/MotionPrimitives";
 import {
   Award,
@@ -108,6 +109,7 @@ export function NatalChartPanel({
   const [focusedAspectIdx, setFocusedAspectIdx] = useState<number | null>(null);
   const [deskTab, setDeskTab] = useState<AstroDeskTab>("commentary");
   const [showLotsOnWheel, setShowLotsOnWheel] = useState(true);
+  const [showTransitsOnWheel, setShowTransitsOnWheel] = useState(true);
 
   const deep = useMemo(
     () => buildAstroDeepAnalysis(chart, annualProfection?.age ?? 30),
@@ -269,18 +271,18 @@ export function NatalChartPanel({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {[
-            { label: "☉ 太陽 Sun", val: chart.sunSign, sub: "核心目標與人生意志", tone: "tone-cinnabar" },
-            { label: "☽ 月亮 Moon", val: chart.moonSign, sub: "內在情緒與安全感", tone: "tone-indigo" },
-            { label: "ASC 上升點", val: `${chart.ascendantSign} ${chart.ascendantDegree}°`, sub: "外在氣場與一宮起點", tone: "tone-gold" },
-            { label: "MC 天頂", val: `${chart.midheavenSign} ${chart.midheavenDegree}°`, sub: "事業天花板與名聲", tone: "tone-jade" },
+            { label: "☉ 太陽 Sun", val: chart.sunSign, sub: "核心目標與人生意志", tone: "tone-cinnabar", spine: "border-l-[var(--accent-cinnabar)]" },
+            { label: "☽ 月亮 Moon", val: chart.moonSign, sub: "內在情緒與安全感", tone: "tone-indigo", spine: "border-l-[var(--accent-cyan)]" },
+            { label: "ASC 上升點", val: `${chart.ascendantSign} ${chart.ascendantDegree}°`, sub: "外在氣場與一宮起點", tone: "tone-gold", spine: "border-l-[var(--accent-gold)]" },
+            { label: "MC 天頂", val: `${chart.midheavenSign} ${chart.midheavenDegree}°`, sub: "事業天花板與名聲", tone: "tone-jade", spine: "border-l-[var(--accent-jade)]" },
           ].map((b, i) => (
             <div
               key={b.label}
-              className={`surface-elevated rounded-xl p-2.5 sm:p-3 space-y-0.5 card-interactive animate-scroll-reveal stagger-${i + 1}`}
+              className={`surface-elevated rounded-xl p-3 sm:p-3.5 space-y-1 border border-[var(--border-soft)] border-l-[3px] ${b.spine} card-interactive animate-scroll-reveal stagger-${i + 1}`}
             >
-              <div className="text-[10px] text-[var(--text-muted)] tracking-wider font-semibold">{b.label}</div>
+              <div className="text-[10.5px] text-[var(--text-muted)] tracking-wider font-semibold">{b.label}</div>
               <div className={`text-sm sm:text-base font-serif-editorial font-extrabold ${b.tone}`}>{b.val}</div>
               <div className="text-[10.5px] text-[var(--text-muted)] truncate">{b.sub}</div>
             </div>
@@ -351,6 +353,9 @@ export function NatalChartPanel({
         )}
       </div>
 
+      {/* Real-Time Mercury Retrograde & 8-Planet Retrograde Radar */}
+      <RetrogradeRadarCard radar={chart.liveTransits?.retrogradeRadar} />
+
       {/* Main Astrolabe Wheel + Focused Planet & Aspect Inspector */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left: Interactive Classical Astrolabe SVG Wheel */}
@@ -398,6 +403,20 @@ export function NatalChartPanel({
               >
                 ⊗ 希臘點
               </button>
+              {chart.liveTransits?.retrogradeRadar && (
+                <button
+                  type="button"
+                  onClick={() => setShowTransitsOnWheel((v) => !v)}
+                  className={`px-2 py-1 rounded-lg font-bold transition-all cursor-pointer active:scale-95 border ${
+                    showTransitsOnWheel
+                      ? "pill-indigo border-[var(--accent-cyan)]/50"
+                      : "surface-elevated border-transparent text-[var(--text-muted)]"
+                  }`}
+                  title="於星盤外圈疊加即時天象行運（水金火木土冥），逆行以硃砂色標示"
+                >
+                  ☄ 即時行運環
+                </button>
+              )}
             </div>
           </div>
 
@@ -773,6 +792,54 @@ export function NatalChartPanel({
                   </g>
                 );
               })}
+
+            {/* Optional Live Sky Transit Ring on Outer Rim (Mercury + Social/Outer Planets) */}
+            {showTransitsOnWheel &&
+              chart.liveTransits?.retrogradeRadar?.planets
+                .filter((tp) => ["Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Pluto"].includes(tp.key))
+                .map((tp) => {
+                  const tPos = polar(rOuter + 14, tp.longitude);
+                  const tTick = polar(rOuter, tp.longitude);
+                  const isMercRetro = tp.key === "Mercury" && tp.isRetrograde;
+                  const strokeClr = tp.isRetrograde
+                    ? "var(--accent-cinnabar)"
+                    : "var(--accent-cyan)";
+                  return (
+                    <g key={`live-t-${tp.key}`} className="cursor-default">
+                      <title>
+                        即時行運 {tp.symbol}{tp.name} · {tp.sign} {tp.degree}°（第 {tp.natalHouse} 宮・{tp.statusLabel}）
+                      </title>
+                      <line
+                        x1={tTick.x}
+                        y1={tTick.y}
+                        x2={tPos.x}
+                        y2={tPos.y}
+                        stroke={strokeClr}
+                        strokeWidth={isMercRetro ? "1.4" : "0.9"}
+                        strokeDasharray="2 1.5"
+                        opacity="0.85"
+                      />
+                      <circle
+                        cx={tPos.x}
+                        cy={tPos.y}
+                        r={isMercRetro ? 9.5 : 8}
+                        fill="var(--bg-card)"
+                        stroke={strokeClr}
+                        strokeWidth={isMercRetro ? "1.7" : "1.1"}
+                      />
+                      <text
+                        x={tPos.x}
+                        y={tPos.y + 3.2}
+                        textAnchor="middle"
+                        fontSize={isMercRetro ? "10" : "9"}
+                        fontWeight="bold"
+                        fill={strokeClr}
+                      >
+                        {tp.symbol}
+                      </text>
+                    </g>
+                  );
+                })}
           </svg>
 
           {/* Compact Legend */}
@@ -996,8 +1063,12 @@ export function NatalChartPanel({
           </span>
         </div>
 
-        {/* Clean 5-Tab Switcher */}
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs">
+        {/* Clean 5-Tab Switcher with Spring Pill */}
+        <div
+          className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 p-1.5 rounded-2xl surface-elevated border border-[var(--border-subtle)] text-xs"
+          role="tablist"
+          aria-label="西洋星盤深度分析分頁"
+        >
           {(
             [
               ["commentary", "全盤深度總評", Sparkles],
@@ -1006,21 +1077,33 @@ export function NatalChartPanel({
               ["lots_firdaria", "希臘點・法達星限", Clock],
               ["timing", "歲運・印度月宿", Layers],
             ] as const
-          ).map(([k, lbl, Icon]) => (
-            <button
-              key={k}
-              type="button"
-              onClick={() => setDeskTab(k)}
-              className={`min-h-[38px] px-2.5 py-1.5 rounded-lg font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
-                deskTab === k
-                  ? "btn-imperial shadow-xs"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-              }`}
-            >
-              <Icon className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">{lbl}</span>
-            </button>
-          ))}
+          ).map(([k, lbl, Icon]) => {
+            const active = deskTab === k;
+            return (
+              <button
+                key={k}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setDeskTab(k)}
+                className={`relative min-h-[40px] px-2.5 py-1.5 rounded-xl font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+                  active
+                    ? "text-[var(--btn-primary-text)]"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="astroDeskTabPill"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-xl btn-imperial shadow-xs"
+                  />
+                )}
+                <Icon className="w-3.5 h-3.5 shrink-0 relative z-10" />
+                <span className="truncate relative z-10">{lbl}</span>
+              </button>
+            );
+          })}
         </div>
 
         <AnimatePresence mode="wait">
@@ -1039,7 +1122,7 @@ export function NatalChartPanel({
                     <div className="font-serif-editorial font-bold text-sm tone-cinnabar">
                       壹 · 命盤定調與核心人格架構
                     </div>
-                    <p className="leading-[1.85] text-[var(--text-main)]/92">
+                    <p className="editorial-prose text-[var(--text-main)]/92">
                       {deep.masterCommentary.coreIdentity}
                     </p>
                   </div>
@@ -1047,7 +1130,7 @@ export function NatalChartPanel({
                     <div className="font-serif-editorial font-bold text-sm tone-gold">
                       貳 · 事業變現與福點天賦賽道
                     </div>
-                    <p className="leading-[1.85] text-[var(--text-main)]/92">
+                    <p className="editorial-prose text-[var(--text-main)]/92">
                       {deep.masterCommentary.careerAndWealth}
                     </p>
                   </div>
@@ -1055,7 +1138,7 @@ export function NatalChartPanel({
                     <div className="font-serif-editorial font-bold text-sm tone-indigo">
                       參 · 內在張力與破局防禦開關
                     </div>
-                    <p className="leading-[1.85] text-[var(--text-main)]/92">
+                    <p className="editorial-prose text-[var(--text-main)]/92">
                       {deep.masterCommentary.tensionAndBreakthrough}
                     </p>
                   </div>
@@ -1063,7 +1146,7 @@ export function NatalChartPanel({
                     <div className="font-serif-editorial font-bold text-sm tone-jade">
                       肆 · 當前法達星限 × 流年運勢校準
                     </div>
-                    <p className="leading-[1.85] text-[var(--text-main)]/92">
+                    <p className="editorial-prose text-[var(--text-main)]/92">
                       {deep.masterCommentary.timingGuidance}
                     </p>
                   </div>

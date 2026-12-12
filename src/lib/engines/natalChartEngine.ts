@@ -2,6 +2,9 @@ import * as Astronomy from "astronomy-engine";
 import { ASTRO_HOUSES_DB } from "../data/astroAndHumanDesignDB";
 import type {
   BirthInput,
+  LiveRetrogradePlanet,
+  LiveRetrogradeRadar,
+  MercuryRetrogradeStatus,
   NatalAspect,
   NatalChartResult,
   NatalLiveTransitHit,
@@ -103,15 +106,246 @@ export function getGeocentricLongitude(bodyName: string, date: Date): number {
 /**
  * Detects apparent geocentric retrograde motion for Mercury..Pluto.
  */
-function isRetrograde(bodyName: string, date: Date): boolean {
-  if (bodyName === "Sun" || bodyName === "Moon" || bodyName === "NorthNode") return false;
-  const dtMs = 6 * 3600 * 1000; // ±6 hours
+function getDailyAngularSpeed(bodyName: string, date: Date): number {
+  if (bodyName === "Sun" || bodyName === "Moon" || bodyName === "NorthNode") return 1;
+  const dtMs = 6 * 3600 * 1000; // ±6 hours = 0.5 day total
   const lonBefore = getGeocentricLongitude(bodyName, new Date(date.getTime() - dtMs));
   const lonAfter = getGeocentricLongitude(bodyName, new Date(date.getTime() + dtMs));
   let diff = lonAfter - lonBefore;
   if (diff > 180) diff -= 360;
   if (diff < -180) diff += 360;
-  return diff < 0;
+  return Math.round(diff * 2 * 1000) / 1000; // deg/day
+}
+
+function isRetrograde(bodyName: string, date: Date): boolean {
+  if (bodyName === "Sun" || bodyName === "Moon" || bodyName === "NorthNode") return false;
+  return getDailyAngularSpeed(bodyName, date) < 0;
+}
+
+const HOUSE_SHORT_NAME: Record<number, string> = {
+  1: "命宮・自我形象",
+  2: "財帛宮・金錢帳務",
+  3: "兄弟宮・溝通交通",
+  4: "田宅宮・居家親友",
+  5: "子女宮・創意戀愛",
+  6: "奴僕宮・工作流程",
+  7: "夫妻宮・伴侶合作",
+  8: "疾厄宮・合約共享財務",
+  9: "遷移宮・遠行進修",
+  10: "官祿宮・事業名聲",
+  11: "福德宮・社群人脈",
+  12: "玄秘宮・休息潛意識",
+};
+
+const MERCURY_HOUSE_TIPS: Record<number, string[]> = {
+  1: ["對外自我介紹與重要發言先打草稿，避免衝動表態造成誤會。", "適合重新檢視個人定位、履歷與形象照，而非盲目大改人設。", "行程與預約保留 15 分鐘緩衝，降低臨場手忙腳亂。"],
+  2: ["大筆消費、轉帳與報價單務必二次核對金額與收款帳號。", "適合盤點訂閱支出、整理報帳與追回舊款，不宜衝動買單。", "重要電子設備或工作工具先做好雲端與本機雙備份。"],
+  3: ["傳送重要訊息、郵件與簡報前多檢查收件人與附件是否遺漏。", "通勤、出差與寄送文件預留彈性時間，留意班次或地址誤植。", "極適合回頭複習舊筆記、修訂文案與重啟擱置的學習計畫。"],
+  4: ["與家人溝通家務、裝修或租屋條款時講清細節，避免各自解讀。", "家電、網路路由器與居家設備若出現小異常，儘早檢查維護。", "適合整理房間與舊物斷捨離，給情緒一個安靜充電的空間。"],
+  5: ["曖昧或前任訊號容易在此時浮現，先觀察對方行動再決定投入。", "創作、提案與活動企劃留好版本紀錄，反覆打磨反而更有靈感。", "娛樂與約會訂位提前一天再確認時間地點。"],
+  6: ["工作排程、交接清單與會議紀要寫成白紙黑字，防止漏接需求。", "特別留意電腦檔案自動存檔與工作流程漏洞，先修補再衝刺。", "作息與睡眠容易受瑣事干擾，適時減量多餘雜務。"],
+  7: ["與伴侶或合作夥伴簽約、談分工時，條款與期待務必逐條對齊。", "舊客戶、舊搭檔或前任可能回頭聯繫，是重新談條件的好時機。", "遇到意見分歧先複述對方意思確認無誤，別急著下結論。"],
+  8: ["合資、借貸、保險、稅務與授權合約務必仔細審閱附註條文。", "帳號密碼、二階段驗證與雲端隱私權限趁此時做一次總檢修。", "適合深入研究與覆盤舊案，忌憑直覺進行高風險財務承諾。"],
+  9: ["跨國行程、機票簽證、證照報名與發表資料務必提前三重確認。", "很適合重讀經典、修改論文或重新梳理長遠職涯藍圖。", "跨文化或跨時區會議記得同步確認時區與連結。"],
+  10: ["向主管、客戶匯報或公開發布重要公告前，務必請人複核數據與措辭。", "適合優化既有招牌作品與修復職場溝通誤會，不急著硬推全新大案。", "重要職涯決定可先蒐集完整資訊，待順行後再拍板定案。"],
+  11: ["群組溝通與社群發文留意語氣與對象，避免錯頻或被截圖誤解。", "舊朋友、舊社群人脈容易重新接上線，不妨主動敘舊交流。", "團隊協作工具與共用文件權限先檢查同步狀態。"],
+  12: ["思緒容易在睡前反覆打轉，把待辦寫下來能大幅減少失眠內耗。", "極適合獨處覆盤、寫日記、整理靈感與放下已過期的執念。", "私密訊息與未公開草稿留意保密，避免誤傳到公開管道。"],
+};
+
+const RETROGRADE_PLANETS_META: {
+  key: string;
+  symbol: string;
+  name: string;
+  stationaryThreshold: number;
+  domainNote: string;
+}[] = [
+  { key: "Mercury", symbol: "☿", name: "水星", stationaryThreshold: 0.12, domainNote: "溝通・合約・交通・電子備份" },
+  { key: "Venus", symbol: "♀︎", name: "金星", stationaryThreshold: 0.08, domainNote: "感情・審美・價值觀・舊人回頭" },
+  { key: "Mars", symbol: "♂︎", name: "火星", stationaryThreshold: 0.06, domainNote: "行動力・脾氣節奏・專案進度" },
+  { key: "Jupiter", symbol: "♃", name: "木星", stationaryThreshold: 0.02, domainNote: "擴張步伐・信念校準・內在成長" },
+  { key: "Saturn", symbol: "♄", name: "土星", stationaryThreshold: 0.015, domainNote: "責任重整・結構檢修・長線考驗" },
+  { key: "Uranus", symbol: "♅", name: "天王星", stationaryThreshold: 0.01, domainNote: "內在突破・路線重估・獨立意識" },
+  { key: "Neptune", symbol: "♆", name: "海王星", stationaryThreshold: 0.01, domainNote: "濾鏡退散・靈感沉澱・邊界覺察" },
+  { key: "Pluto", symbol: "♇", name: "冥王星", stationaryThreshold: 0.008, domainNote: "深層轉化・權力重組・心理清理" },
+];
+
+/**
+ * Deterministically computes real-time Mercury Retrograde status (exact current/next window,
+ * pre/post shadow, personal natal house & planet hits, survival tips) plus all 8 planets'
+ * live retrograde status via astronomy-engine.
+ */
+export function calculateLiveRetrogradeRadar(
+  natalPlanets: NatalPlanetPosition[],
+  ascSignIdx: number,
+  referenceDate: Date = new Date()
+): LiveRetrogradeRadar {
+  const DAY_MS = 86400 * 1000;
+  const fmtDate = (d: Date) => d.toISOString().slice(0, 10);
+  const computedDate = fmtDate(referenceDate);
+
+  // 1. Live 8-planet retrograde snapshot
+  const planets: LiveRetrogradePlanet[] = RETROGRADE_PLANETS_META.map((meta) => {
+    const lon = getGeocentricLongitude(meta.key, referenceDate);
+    const signObj = lonToSign(lon);
+    const speed = getDailyAngularSpeed(meta.key, referenceDate);
+    const isRetro = speed < 0;
+    const isStationary = Math.abs(speed) < meta.stationaryThreshold;
+    const statusLabel: LiveRetrogradePlanet["statusLabel"] = isRetro
+      ? "逆行中 ℞"
+      : isStationary
+      ? "停滯轉折"
+      : "順行中";
+    return {
+      key: meta.key,
+      symbol: meta.symbol,
+      name: meta.name,
+      sign: signObj.name,
+      degree: signObj.degreeInSign,
+      longitude: Number(lon.toFixed(2)),
+      natalHouse: ((signObj.idx - ascSignIdx + 12) % 12) + 1,
+      isRetrograde: isRetro,
+      isStationary,
+      degPerDay: speed,
+      statusLabel,
+      domainNote: meta.domainNote,
+    };
+  });
+
+  const liveMerc = planets[0];
+  const natalMerc = natalPlanets.find((p) => p.key === "Mercury");
+  const isNatalMercuryRetrograde = Boolean(natalMerc?.name.includes("℞"));
+  const natalRetrogradePlanets = natalPlanets
+    .filter((p) => p.name.includes("℞"))
+    .map((p) => `${p.symbol}${p.name.replace("℞", "")}（${p.sign.replace("座", "")}・${p.house}宮）`);
+
+  // 2. Scan Mercury retrograde windows (±35d backward / +130d forward, 1-day step — <2ms)
+  const isMercRetroAt = (offsetDays: number) =>
+    getDailyAngularSpeed("Mercury", new Date(referenceDate.getTime() + offsetDays * DAY_MS)) < 0;
+
+  let phase: MercuryRetrogradeStatus["phase"] = "direct";
+  let statusBadge = "水星順行安全期";
+  let currentWindow: MercuryRetrogradeStatus["currentWindow"];
+  let nextWindow: MercuryRetrogradeStatus["nextWindow"];
+  let lastEndDate: string | undefined;
+  let daysSinceLastEnd: number | undefined;
+
+  if (liveMerc.isRetrograde) {
+    phase = "retrograde";
+    statusBadge = "水逆進行中 ℞";
+    let startOff = 0;
+    while (startOff > -32 && isMercRetroAt(startOff - 1)) startOff--;
+    let endOff = 0;
+    while (endOff < 32 && isMercRetroAt(endOff + 1)) endOff++;
+    const totalDays = Math.max(1, endOff - startOff + 1);
+    const elapsed = Math.max(0, -startOff);
+    currentWindow = {
+      startDate: fmtDate(new Date(referenceDate.getTime() + startOff * DAY_MS)),
+      endDate: fmtDate(new Date(referenceDate.getTime() + endOff * DAY_MS)),
+      daysRemaining: Math.max(1, endOff + 1),
+      progressPct: Math.min(99, Math.max(5, Math.round((elapsed / totalDays) * 100))),
+    };
+  } else {
+    // Check if within 14 days AFTER a recent retrograde (Post-Shadow)
+    for (let back = 1; back <= 14; back++) {
+      if (isMercRetroAt(-back)) {
+        lastEndDate = fmtDate(new Date(referenceDate.getTime() - (back - 1) * DAY_MS));
+        daysSinceLastEnd = back;
+        break;
+      }
+    }
+    // Find NEXT Mercury retrograde start & end (up to 135 days ahead)
+    let nextStartOff: number | null = null;
+    for (let fwd = 1; fwd <= 135; fwd++) {
+      if (isMercRetroAt(fwd)) {
+        nextStartOff = fwd;
+        break;
+      }
+    }
+    if (nextStartOff !== null) {
+      let nextEndOff = nextStartOff;
+      while (nextEndOff < nextStartOff + 32 && isMercRetroAt(nextEndOff + 1)) nextEndOff++;
+      const startDt = new Date(referenceDate.getTime() + nextStartOff * DAY_MS);
+      const endDt = new Date(referenceDate.getTime() + nextEndOff * DAY_MS);
+      const startSign = lonToSign(getGeocentricLongitude("Mercury", startDt)).name;
+      nextWindow = {
+        startDate: fmtDate(startDt),
+        endDate: fmtDate(endDt),
+        daysUntilStart: nextStartOff,
+        sign: startSign,
+      };
+      if (nextStartOff <= 14) {
+        phase = "pre_shadow";
+        statusBadge = "水逆前陰影期";
+      } else if (daysSinceLastEnd !== undefined && daysSinceLastEnd <= 14) {
+        phase = "post_shadow";
+        statusBadge = "水逆後陰影期";
+      }
+    } else if (daysSinceLastEnd !== undefined) {
+      phase = "post_shadow";
+      statusBadge = "水逆後陰影期";
+    }
+  }
+
+  // 3. Personal natal chart impact of current Mercury
+  const hitNatalPlanets: string[] = [];
+  for (const np of natalPlanets.slice(0, 7)) {
+    let diff = Math.abs(liveMerc.longitude - np.longitude);
+    if (diff > 180) diff = 360 - diff;
+    const cleanName = `${np.symbol}本命${np.name.replace("℞", "")}`;
+    if (diff <= 6) hitNatalPlanets.push(`合相 ${cleanName}（${diff.toFixed(1)}°）`);
+    else if (Math.abs(diff - 180) <= 5) hitNatalPlanets.push(`二分沖 ${cleanName}（${Math.abs(diff - 180).toFixed(1)}°）`);
+    else if (Math.abs(diff - 90) <= 4.5) hitNatalPlanets.push(`四分刑 ${cleanName}（${Math.abs(diff - 90).toFixed(1)}°）`);
+  }
+
+  const keyHouses = [1, 3, 7, 10];
+  const impactLevel: MercuryRetrogradeStatus["personalImpact"]["impactLevel"] =
+    phase === "retrograde" && (hitNatalPlanets.length > 0 || keyHouses.includes(liveMerc.natalHouse))
+      ? "高度有感"
+      : phase === "retrograde" || phase === "pre_shadow" || phase === "post_shadow"
+      ? "中度提醒"
+      : "平穩順流";
+
+  const houseName = HOUSE_SHORT_NAME[liveMerc.natalHouse] || `第 ${liveMerc.natalHouse} 宮`;
+  const natalMercNote = isNatalMercuryRetrograde
+    ? "你天生帶有本命水逆（☿℞），對逆行頻率適應度比一般人更高，反而適合趁機覆盤與深度思考。"
+    : "";
+
+  const headline =
+    phase === "retrograde"
+      ? `目前正值【${liveMerc.sign}水逆】，直接落入你的第 ${liveMerc.natalHouse} 宮（${houseName}），預計 ${currentWindow?.endDate} 恢復順行。${natalMercNote}`
+      : phase === "pre_shadow"
+      ? `目前進入【水逆前陰影期】（距 ${nextWindow?.startDate} ${nextWindow?.sign}水逆還有 ${nextWindow?.daysUntilStart} 天），行運水星正經過你的第 ${liveMerc.natalHouse} 宮（${houseName}），建議提前完成備份與合約定稿。`
+      : phase === "post_shadow"
+      ? `水逆已於 ${lastEndDate} 結束，目前處於【水逆後陰影期】（結束後第 ${daysSinceLastEnd} 天），行運水星在你的第 ${liveMerc.natalHouse} 宮（${houseName}）逐步恢復速度，適合收尾與確認先前擱置事項。`
+      : `目前【沒有水逆】，水星正順行於${liveMerc.sign}（你的第 ${liveMerc.natalHouse} 宮・${houseName}），溝通、簽約與推進計畫相對順暢${nextWindow ? `；下次水逆為 ${nextWindow.startDate}（${nextWindow.sign}，還有 ${nextWindow.daysUntilStart} 天）。` : "。"}`;
+
+  return {
+    computedDate,
+    retrogradeCount: planets.filter((p) => p.isRetrograde).length,
+    natalRetrogradePlanets,
+    mercury: {
+      phase,
+      statusBadge,
+      sign: liveMerc.sign,
+      degree: liveMerc.degree,
+      longitude: liveMerc.longitude,
+      degPerDay: liveMerc.degPerDay,
+      currentWindow,
+      nextWindow,
+      lastEndDate,
+      daysSinceLastEnd,
+      personalImpact: {
+        natalHouse: liveMerc.natalHouse,
+        houseName,
+        isNatalMercuryRetrograde,
+        impactLevel,
+        hitNatalPlanets: hitNatalPlanets.slice(0, 3),
+        headline,
+        survivalTips: MERCURY_HOUSE_TIPS[liveMerc.natalHouse] || MERCURY_HOUSE_TIPS[3],
+      },
+    },
+    planets,
+  };
 }
 
 /**
@@ -347,16 +581,20 @@ export function calculateNatalChart(input: BirthInput): NatalChartResult {
   }
   activeAspects.sort((a, b) => a.orb - b.orb);
 
+  const retrogradeRadar = calculateLiveRetrogradeRadar(planets, ascSignIdx, now);
+
   const liveTransits: NatalLiveTransitSnapshot = {
     computedDate,
-    skyPositions: skyPositions.map(({ key, label, sign, degree, house }) => ({
+    skyPositions: skyPositions.map(({ key, label, sign, degree, house, lon }) => ({
       key,
       label,
       sign,
       degree,
       house,
+      longitude: Number(lon.toFixed(2)),
     })),
     activeAspects: activeAspects.slice(0, 6),
+    retrogradeRadar,
   };
 
   return {

@@ -566,6 +566,61 @@ export interface NatalLiveTransitHit {
   advice: string;
 }
 
+export interface LiveRetrogradePlanet {
+  key: string;
+  symbol: string;
+  name: string;
+  sign: string;
+  degree: number;
+  longitude: number;
+  natalHouse: number;
+  isRetrograde: boolean;
+  isStationary: boolean;
+  degPerDay: number;
+  statusLabel: "逆行中 ℞" | "停滯轉折" | "順行中";
+  domainNote: string;
+}
+
+export interface MercuryRetrogradeStatus {
+  phase: "retrograde" | "pre_shadow" | "post_shadow" | "direct";
+  statusBadge: string;
+  sign: string;
+  degree: number;
+  longitude: number;
+  degPerDay: number;
+  currentWindow?: {
+    startDate: string;
+    endDate: string;
+    daysRemaining: number;
+    progressPct: number;
+  };
+  nextWindow?: {
+    startDate: string;
+    endDate: string;
+    daysUntilStart: number;
+    sign: string;
+  };
+  lastEndDate?: string;
+  daysSinceLastEnd?: number;
+  personalImpact: {
+    natalHouse: number;
+    houseName: string;
+    isNatalMercuryRetrograde: boolean;
+    impactLevel: "高度有感" | "中度提醒" | "平穩順流";
+    hitNatalPlanets: string[];
+    headline: string;
+    survivalTips: string[];
+  };
+}
+
+export interface LiveRetrogradeRadar {
+  computedDate: string;
+  retrogradeCount: number;
+  natalRetrogradePlanets: string[];
+  mercury: MercuryRetrogradeStatus;
+  planets: LiveRetrogradePlanet[];
+}
+
 export interface NatalLiveTransitSnapshot {
   computedDate: string;
   skyPositions: {
@@ -574,8 +629,10 @@ export interface NatalLiveTransitSnapshot {
     sign: string;
     degree: number;
     house: number;
+    longitude?: number;
   }[];
   activeAspects: NatalLiveTransitHit[];
+  retrogradeRadar?: LiveRetrogradeRadar;
 }
 
 export interface NatalChartResult {

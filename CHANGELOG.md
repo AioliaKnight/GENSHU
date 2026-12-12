@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 ### Added
+- **即時水逆與八大行星逆行雷達 (`natalChartEngine.ts`, `RetrogradeRadarCard.tsx`)**：以 `astronomy-engine` 即時實算水星逆行狀態（水逆進行中／前陰影期／後陰影期／順行安全期）、剩餘天數進度條或下次水逆倒數、個人本命宮位落點、本命水逆體質偵測、本命星引動提醒與 3 條宮位專屬應對指南，並同步提供水金火木土天海冥八大行星即時順逆表。
+- **星盤 UI/UX 重新設計與即時行運外環 (`NatalChartPanel.tsx`)**：重構四大軸卡片礦物色脊層次、新增星盤外圈「☄ 即時行運環」開關（逆行星以硃砂色標示）、升級五大分頁為 Framer Motion 彈簧膠囊切換器並導入 `.editorial-prose` 雜誌閱讀排版，新增第 18 項水逆回歸測試（`18/18` 通過）。
 - **印度吠陀深層原典庫 (`src/lib/data/vedicPanchangDB.ts`)**：參考 `prisriorg/jyotish`、`HariEshwar-J-A/node-jhora` 與 `fusionstrings/panchangam`，新增完整 **30 Tithi 盈虧月相日**、**27 Nitya Yoga 日月瑜伽**、**D9 九分盤（Navamsha）12 宮** 與 **Sade Sati 土星七年半即時過境偵測**，並整合至 `calculateVedicNakshatra` 與星盤面板 UI。
 - **八字《三命通會》十二長生原典庫 (`src/lib/data/baziTwelveStagesDB.ts`)**：參考 `ZHENYI-ORG/Zhenyi-bazi` 與 `gaaiyun/FOR-BAZI`，補齊十二長生原典批註與日柱實盤解讀。
 - **防幻覺「複製給 AI」結構化命盤 Prompt (`src/lib/reportExporter.ts`, `ProWorkbenchBar.tsx`)**：參考 `gaaiyun/FOR-BAZI` 與 `x-haose/x-ziwei`，於專業工作台新增一鍵複製確定性盤面事實 Prompt 按鈕。

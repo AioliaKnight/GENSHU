@@ -637,6 +637,28 @@ await test("17. GitHub-Integrated Deep DBs: Vedic Panchangam/D9/Sade Sati, BaZi 
   assert.ok(aiPrompt.includes(res.vedicNakshatra.navamshaMoon.signZh), "AI prompt must include D9 Navamsha Moon");
 });
 
+await test("18. Live Mercury Retrograde & 8-Planet Retrograde Radar (NASA Ephemeris)", async () => {
+  const { calculateNatalChart, calculateLiveRetrogradeRadar } = await import("@/lib/engines/natalChartEngine");
+  const chart = calculateNatalChart(sampleInput);
+  const liveRadar = chart.liveTransits?.retrogradeRadar;
+  assert.ok(Boolean(liveRadar), "NatalChart liveTransits must include retrogradeRadar");
+  assert.equal(liveRadar.planets.length, 8, "Retrograde radar must track all 8 planets (Mercury..Pluto)");
+  assert.ok(
+    ["retrograde", "pre_shadow", "post_shadow", "direct"].includes(liveRadar.mercury.phase),
+    "Mercury phase must be valid"
+  );
+  assert.ok(
+    liveRadar.mercury.personalImpact.natalHouse >= 1 && liveRadar.mercury.personalImpact.natalHouse <= 12,
+    "Mercury personal impact must map to a valid 1..12 natal house"
+  );
+  assert.equal(liveRadar.mercury.personalImpact.survivalTips.length, 3, "Must provide 3 house-specific survival tips");
+
+  // Deterministic check on a verified Mercury retrograde date (2025-03-20)
+  const retroCheck = calculateLiveRetrogradeRadar(chart.planets, 0, new Date("2025-03-20T12:00:00Z"));
+  assert.equal(retroCheck.mercury.phase, "retrograde", "2025-03-20 must be detected as Mercury retrograde");
+  assert.ok(Boolean(retroCheck.mercury.currentWindow?.endDate), "Retrograde window must include endDate");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);
