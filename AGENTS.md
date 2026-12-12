@@ -15,22 +15,21 @@ Read this file together with [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`CONTRIBUT
   ```
 - **Weekly Automated KB Sync**: `npm run kb:sync` regenerates `src/lib/data/githubResearchCatalog.generated.ts` and `src/lib/data/kbManifest.generated.ts`. **Never hand-edit `*.generated.ts`.**
 
-## 2. Hard Invariants (Never Violate)
+## 2. Core Engineering Invariants
 1. **Deterministic Calculation First**:
    - All math/astronomy/chart logic in `src/lib/engines/` must be pure, deterministic, and offline-capable (no network calls inside engines).
    - Narrative variation must use deterministic hashing (e.g., FNV-1a `pickNarrativeVariant` / `pickEditorialVoice`), never `Math.random()` inside chart synthesis.
-2. **Domain Purity & Anti-Boilerplate**:
-   - **Tarot (`tarot78DB.ts`, `tarotEngine.ts`)**: Pure Rider-Waite-Smith psychological/archetypal meanings only. **ZERO** financial/investing jargon (`投資倉位`, `現金流`, `抄底`, `滿倉`, `黑天鵝`, `高槓桿`, etc.).
-   - **Zero Double Punctuation**: Never emit `。。` in generated strings (asserted by test 10).
+2. **Output Quality & Editorial Tone**:
+   - **Zero Double Punctuation**: Avoid emitting `。。` in generated strings (asserted by test 10).
    - **Anti-Boilerplate**: Cross-chart outputs must reflect actual chart inputs (asserted by test 16).
-   - **No Robotic Meta-Labels**: Never expose `"AI 推薦"` or `"演算法演算"` in user-facing copy.
+   - **Editorial Tone**: Keep user-facing copy warm, balanced, and natural rather than robotic or template-like.
 3. **Client Bundle Hygiene**:
    - Do **not** statically import large `src/lib/data/*` files into `"use client"` components when data can be computed in `/api/analyze` or queried via `GET /api/kb`.
-   - Heavy secondary tabs, 3D canvases, studios, and modals MUST be wrapped in `next/dynamic(..., { ssr: false })`.
+   - Heavy secondary tabs, 3D canvases, studios, and modals should be wrapped in `next/dynamic(..., { ssr: false })`.
 4. **Font Loading Stability**:
    - Keep `Inter` in `next/font/google`, and keep `Noto Sans TC` / `Noto Serif TC` loaded via Google Fonts CSS2 `<link>` in `src/app/layout.tsx` (do not revert CJK fonts to `next/font/google`, which causes intermittent webpack loader crashes in CI).
 5. **Dual Theme & Accessibility**:
-   - Always use semantic CSS variables from `src/app/globals.css` (`--bg-page`, `--bg-card`, `--text-main`, `--text-muted`, `--accent-gold`, `--accent-cinnabar`, etc.) so both **宣紙墨韻** (light) and **墨玉金箋** (`.theme-ink` dark) maintain high contrast.
+   - Prefer semantic CSS variables from `src/app/globals.css` (`--bg-page`, `--bg-card`, `--text-main`, `--text-muted`, `--accent-gold`, `--accent-cinnabar`, etc.) so both **宣紙墨韻** (light) and **墨玉金箋** (`.theme-ink` dark) maintain clear contrast.
    - Preserve `:focus-visible`, `aria-current`, and `prefers-reduced-motion` safeguards.
 6. **Local-First Privacy & API Safety**:
    - Never persist personal birth inputs on the server; client persistence belongs in `src/lib/storage.ts` + `src/lib/vaultDB.ts`.

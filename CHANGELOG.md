@@ -3,6 +3,13 @@
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
 ## [Unreleased]
+### Removed
+- 移除誤植於 `scripts/sync-knowledge-db.mjs`、`scripts/test-engines.mjs` 與各工程文件中的「塔羅零金融／投資術語」限制條款。
+- 移除 `skills/mingli-unified/SKILL.md` 中未配置於本專案 CI/套件的「Headless Chrome 截圖強制閘門」並修正編號與數據口徑。
+
+### Changed
+- 精簡 `AGENTS.md`、`CONTRIBUTING.md`、`ARCHITECTURE.md` 與 `skills/mingli-unified/SKILL.md` 中的過嚴或未自動化規範（如硬性字串禁令、任意檔案大小門檻與絕對 hex 禁令），使工程規範與實際自動化驗證一致。
+
 ### Planned
 - 將 `GlossaryModal.tsx` 檢索改接 `GET /api/kb` 徹底移除前端靜態全庫打包（預估再省 ~490 KB JS）。
 - 將 `public/tarot/*.jpg`（19.40 MB）批次轉檔為 WebP/AVIF 並提供牌陣用縮圖。

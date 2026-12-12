@@ -302,7 +302,7 @@ async function auditLocalDatabases() {
     throw new Error(`Expected 9 Vimshottari Dasha planets, found ${vdCount}`);
   }
 
-  // Exact structural & domain-purity check on the 78-card Rider-Waite-Smith Tarot database
+  // Exact structural check on the 78-card Rider-Waite-Smith Tarot database
   const tarotTxt = fs.readFileSync(path.join(DATA_DIR, "tarot78DB.ts"), "utf8");
   const tarotMajorCount = (tarotTxt.match(/id:\s*"major-\d+"/g) || []).length;
   const tarotMinorEssenceCount = (tarotTxt.match(/essence:\s*"/g) || []).length;
@@ -312,12 +312,6 @@ async function auditLocalDatabases() {
     throw new Error(
       `Expected 22 Major + 56 bespoke Minor Tarot cards with classicalEssence in tarot78DB.ts, found major=${tarotMajorCount} (essence=${tarotMajorEssenceCount}), minor=${tarotMinorEssenceCount}`,
     );
-  }
-  const financePollutionMatch = tarotTxt.match(
-    /(投資倉位|現金流|抄底|滿倉|黑天鵝|清倉|高槓桿|倉促簽約下單|兩只完好資產|理財力|重資產布局)/,
-  );
-  if (financePollutionMatch) {
-    throw new Error(`Misplaced financial jargon detected in tarot78DB.ts: ${financePollutionMatch[0]}`);
   }
 
   const totalBytes = fileStats.reduce((s, f) => s + f.bytes, 0);

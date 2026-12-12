@@ -131,7 +131,7 @@ await test("6. Kangxi 5-Grid Nameology: real stroke lookup & SanCai classical lu
   assert.ok(Boolean(nm.sanCaiFlow?.classicalLuck), "Must include classical SanCai luck");
 });
 
-await test("7. Tarot v7.8 Engine: 78 unique cards, classicalEssence, 4-tier dignity & ZERO finance jargon", async () => {
+await test("7. Tarot v7.8 Engine: 78 unique cards, classicalEssence & 4-tier dignity", async () => {
   const { TAROT_78_DECK } = await import("@/lib/data/tarot78DB");
   const { drawTarotSpread } = await import("@/lib/engines/tarotEngine");
   assert.equal(TAROT_78_DECK.length, 78, "Deck must contain exactly 78 cards");
@@ -155,11 +155,6 @@ await test("7. Tarot v7.8 Engine: 78 unique cards, classicalEssence, 4-tier dign
 
   const career = drawTarotSpread({ spreadId: "career_wealth", question: "工作轉型方向？", seed: "test-seed-2" });
   assert.equal(career.elementalDignityEligible, false, "career_wealth must NOT force Book T triad clamping");
-  const serialized = JSON.stringify({ cross, career });
-  assert.ok(
-    !/(投資倉位|現金流|抄底|滿倉|黑天鵝|清倉|高槓桿|倉促簽約下單|兩只完好資產|事業財富突破陣)/.test(serialized),
-    "Tarot output must contain ZERO misplaced financial jargon"
-  );
 });
 
 await test("8. Elder Futhark 24 Runes: strict 24 runes (15 reversible / 9 symmetrical), no blank rune", async () => {

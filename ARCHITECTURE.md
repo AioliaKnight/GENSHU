@@ -42,7 +42,7 @@ flowchart TB
 | `/api/analyze` | `POST` | 執行東西十脈完整排盤、6×10 交叉驗證、6 大人生專論與全盤總論 | `YYYY-MM-DD` / `HH:mm` 格式與年份區間驗證（無效回傳 `400`） |
 | `/api/consult` | `POST` | 依命盤結果回答事業／財富／感情／時機／風水／塔羅／壓力等問事 | 零金鑰本地九脈推演；設定 `OPENAI_API_KEY` 時附 `AbortSignal.timeout(12000)` 優雅降級 |
 | `/api/kb` | `GET` | 伺服器端典籍檢索（`?q=關鍵字&limit=20`）與資料庫 Manifest／統計 | `limit` 限制 `1–50`，附 `Cache-Control: public, s-maxage=3600` |
-| `/api/tarot` | `POST` | 78 張偉特塔羅真隨機洗牌、10 大牌陣、四層無衝突流派與實圖三軸互動 | 嚴格零金融術語與權重護欄（主陣 `>= 85%`） |
+| `/api/tarot` | `POST` | 78 張偉特塔羅真隨機洗牌、10 大牌陣、四層無衝突流派與實圖三軸互動 | 牌陣結構校驗與主陣權重護欄（主陣 `>= 85%`、補牌 `<= 1`） |
 | `/api/liuyao` | `POST` | 京房八宮納甲六爻起卦（銅錢／報數／時間） | 確定性納甲、伏神飛神與 64 卦大象傳對照 |
 | `/api/compat-timing` | `POST` | 雙人八字合盤互補評估與未來 7 日個人化擇吉 | 雙人生辰校驗與喜用五行共振精算 |
 | `/api/checkout` | `POST` | Free / Pro / Master 方案升級（Stripe / ECPay / Binance Pay 骨架） | 依 `NEXT_PUBLIC_PAYWALL_MODE` 區分沙盒與正式模式 |
