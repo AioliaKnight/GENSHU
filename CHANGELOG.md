@@ -3,6 +3,12 @@
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
 ## [Unreleased]
+### Added
+- **印度吠陀深層原典庫 (`src/lib/data/vedicPanchangDB.ts`)**：參考 `prisriorg/jyotish`、`HariEshwar-J-A/node-jhora` 與 `fusionstrings/panchangam`，新增完整 **30 Tithi 盈虧月相日**、**27 Nitya Yoga 日月瑜伽**、**D9 九分盤（Navamsha）12 宮** 與 **Sade Sati 土星七年半即時過境偵測**，並整合至 `calculateVedicNakshatra` 與星盤面板 UI。
+- **八字《三命通會》十二長生原典庫 (`src/lib/data/baziTwelveStagesDB.ts`)**：參考 `ZHENYI-ORG/Zhenyi-bazi` 與 `gaaiyun/FOR-BAZI`，補齊十二長生原典批註與日柱實盤解讀。
+- **防幻覺「複製給 AI」結構化命盤 Prompt (`src/lib/reportExporter.ts`, `ProWorkbenchBar.tsx`)**：參考 `gaaiyun/FOR-BAZI` 與 `x-haose/x-ziwei`，於專業工作台新增一鍵複製確定性盤面事實 Prompt 按鈕。
+- **GitHub 研究目錄與百科擴充**：`CURATED_REPOS` 擴充至 69 個開源專案，新增 6 組白話詞條、2 篇百科長文與第 17 項引擎回歸測試（`17/17` 通過）。
+
 ### Removed
 - 移除誤植於 `scripts/sync-knowledge-db.mjs`、`scripts/test-engines.mjs` 與各工程文件中的「塔羅零金融／投資術語」限制條款。
 - 移除 `skills/mingli-unified/SKILL.md` 中未配置於本專案 CI/套件的「Headless Chrome 截圖強制閘門」並修正編號與數據口徑。

@@ -83,6 +83,15 @@ const CURATED_REPOS = [
   { repo: "secondwindlimited/tarovia-tarot-card-meanings", domain: "英繁雙語78張偉特塔羅牌義庫", camp: "西方占星與身心", books: ["Bilingual RWS 78 Tarot Meanings"] },
   { repo: "renanbotasse/tarot", domain: "互動式78張塔羅翻牌體驗", camp: "西方占星與身心", books: ["Interactive 78-Card Tarot Deck"] },
   { repo: "fbosch/rune-converter", domain: "北歐古弗薩克音韻轉換", camp: "北歐與印度古占", books: ["Elder Futhark 24 Runes"] },
+  { repo: "prisriorg/jyotish", domain: "印度吠陀占星 Panchangam・Sade Sati 與 D9 九分盤 TypeScript 庫", camp: "北歐與印度古占", books: ["Brihat Parashara Hora Shastra", "Panchangam", "Navamsha D9"] },
+  { repo: "HariEshwar-J-A/node-jhora", domain: "Node/TS 專業級吠陀 16 分盤與 Jaimini 引擎", camp: "北歐與印度古占", books: ["True Chitrapaksha Ayanamsa", "D1-D60 Divisional Charts"] },
+  { repo: "fusionstrings/panchangam", domain: "Rust/WASM 高精度印度吠陀 Panchangam（Tithi・Nakshatra・Yoga）", camp: "北歐與印度古占", books: ["Udaya Tithi", "27 Nitya Yogas"] },
+  { repo: "gaaiyun/FOR-BAZI", domain: "玄冥確定性八字排盤・18 邊界命例校驗與防幻覺 AI 命盤匯出", camp: "東方古法", books: ["窮通寶鑑", "十二長生", "四柱邊界對拍"] },
+  { repo: "Sudo-Biao/Chinese-Metaphysics-Platform", domain: "自託管四柱・紫微・奇門與整卷典籍引文溯源平台", camp: "跨體系演算法", books: ["四柱八字", "紫微斗數", "奇門遁甲"] },
+  { repo: "x-haose/x-ziwei", domain: "Rust/MCP 紫微斗數開放式 JSON 知識包服務", camp: "東方古法", books: ["紫微斗數", "開放知識包契約"] },
+  { repo: "lizecheng2021-maker/metaphysics-synthesis-skill", domain: "八字・梅花・六爻・風水・塔羅輸入契約與用神規則庫", camp: "跨體系演算法", books: ["納甲六爻用神", "形家優先風水"] },
+  { repo: "CReizner/SharpAstrology.HumanDesign", domain: "人類圖輪迴交叉・分定義・行運與合盤通道運算引擎", camp: "西方占星與身心", books: ["Human Design BodyGraph", "Incarnation Cross"] },
+  { repo: "john-walks-slow/open-iching", domain: "開放《周易》六十四卦與十翼（彖傳／象傳／序卦）結構化 JSON 庫", camp: "東方古法", books: ["周易", "十翼易傳"] },
 ];
 
 const DISCOVERY_TOPICS = [
@@ -302,6 +311,20 @@ async function auditLocalDatabases() {
     throw new Error(`Expected 9 Vimshottari Dasha planets, found ${vdCount}`);
   }
 
+  const vpTxt = fs.readFileSync(path.join(DATA_DIR, "vedicPanchangDB.ts"), "utf8");
+  const tithiCount = (vpTxt.match(/^\s*\{\s*index:\s*\d+,\s*paksha:\s*"/gm) || []).length;
+  const yogaCount = (vpTxt.match(/^\s*\{\s*index:\s*\d+,\s*sanskrit:\s*"[^"]+",\s*nameZh:\s*"[^"]+",\s*quality:\s*"/gm) || []).length;
+  const d9Count = (vpTxt.match(/^\s*\{\s*signIndex:\s*\d+,/gm) || []).length;
+  if (tithiCount !== 30 || yogaCount !== 27 || d9Count !== 12) {
+    throw new Error(`Expected 30 Tithis, 27 Yogas & 12 D9 Navamshas, found ${tithiCount}/${yogaCount}/${d9Count}`);
+  }
+
+  const lsTxt = fs.readFileSync(path.join(DATA_DIR, "baziTwelveStagesDB.ts"), "utf8");
+  const lsCount = (lsTxt.match(/stage:\s*"/g) || []).length;
+  if (lsCount !== 12) {
+    throw new Error(`Expected 12 BaZi Life Stages, found ${lsCount}`);
+  }
+
   // Exact structural check on the 78-card Rider-Waite-Smith Tarot database
   const tarotTxt = fs.readFileSync(path.join(DATA_DIR, "tarot78DB.ts"), "utf8");
   const tarotMajorCount = (tarotTxt.match(/id:\s*"major-\d+"/g) || []).length;
@@ -337,6 +360,10 @@ async function auditLocalDatabases() {
       zhouyiDaxiang64: daxiangCount,
       zengshanRules16: zengshanCount,
       vedicDasha9: vdCount,
+      vedicTithi30: tithiCount,
+      vedicYoga27: yogaCount,
+      vedicNavamsha12: d9Count,
+      baziLifeStages12: lsCount,
       geneKeys64: gkCount,
       tarot78Cards: tarotTotalCount,
     },

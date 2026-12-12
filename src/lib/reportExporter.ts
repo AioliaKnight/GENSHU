@@ -72,6 +72,17 @@ export function buildMarkdownDossier(
     `- **紫微斗數**：${zw.fiveElementsClass}｜主格局：${zw.patternBadges.join("、") || "正格"}｜${data.meta.targetYear} 流年壓力 ${zw.targetYearInfo.pressureScore}/100`,
     `- **西洋星盤（NASA VSOP87）**：太陽 ${nc.sunSign} ｜ 月亮 ${nc.moonSign} ｜ 上升 ${nc.ascendantSign} ｜ 天頂 ${nc.midheavenSign}`,
     `- **人類圖設計**：${hd.type} ${hd.profile}｜內在權威：${hd.authority}｜已定義中心：${hd.definedCenters.join("、") || "反映型"}`,
+    ...(data.vedicNakshatra
+      ? [
+          `- **印度吠陀占星（Lahiri）**：第 ${data.vedicNakshatra.index} 宿【${data.vedicNakshatra.nameZh}】P${data.vedicNakshatra.pada}${
+            data.vedicNakshatra.panchang
+              ? `｜Tithi【${data.vedicNakshatra.panchang.tithiNameZh}】｜Yoga【${data.vedicNakshatra.panchang.yogaNameZh}】`
+              : ""
+          }${data.vedicNakshatra.navamshaMoon ? `｜D9 九分月【${data.vedicNakshatra.navamshaMoon.signZh}】` : ""}${
+            data.vedicNakshatra.sadeSati ? `｜${data.vedicNakshatra.sadeSati.labelZh}` : ""
+          }`,
+        ]
+      : []),
     ""
   );
 
@@ -129,4 +140,41 @@ export function triggerFileDownload(filename: string, content: string, mime: str
   a.click();
   document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/**
+ * Builds a compact, anti-hallucination structured chart prompt ready to paste into any external AI
+ * (ChatGPT, Claude, Gemini, DeepSeek, etc.), inspired by `gaaiyun/FOR-BAZI` & `x-haose/x-ziwei`.
+ */
+export function buildAiReadyPrompt(data: UnifiedAnalysisResponse, userName: string): string {
+  const bz = data.bazi;
+  const zw = data.ziwei;
+  const nc = data.natalChart;
+  const hd = data.humanDesign;
+  const vn = data.vedicNakshatra;
+  const cv = data.crossVerification;
+  const lines = [
+    "【重要指令：以下為確定性天文與古法引擎排盤結果，請完全以此事實為準，切勿自行重新推算四柱、紫微、星盤或人類圖】",
+    "",
+    `## 命造基本盤（${userName}｜${data.meta.targetYear} 流年）`,
+    `- 農曆：${bz.lunarText}｜生肖：${bz.zodiac}｜真太陽時：${bz.trueSolar.trueSolarTime}${data.meta.unknownTimeNotice ? "（時辰未知・降權模式）" : ""}`,
+    `- 八字四柱：${bz.pillars.map((p) => `${p.label}${p.ganZhi}（${p.tenGod}・${p.lifeStage}・${p.naYin}）`).join("｜")}`,
+    `- 日主格局：${bz.dayMaster.gan}${bz.dayMaster.element}・${bz.dayMaster.patternName}（${bz.dayMaster.strengthLabel} ${bz.dayMaster.strengthScore}/100）｜喜用【${bz.dayMaster.xiYong.join("、")}】｜忌神【${bz.dayMaster.jiShen.join("、")}】`,
+    `- 紫微斗數：${zw.fiveElementsClass}｜格局：${zw.patternBadges.join("、") || "正格"}｜${data.meta.targetYear} 流年壓力 ${zw.targetYearInfo.pressureScore}/100`,
+    `- 西洋星盤（NASA VSOP87）：太陽 ${nc.sunSign}｜月亮 ${nc.moonSign}｜上升 ${nc.ascendantSign}｜天頂 ${nc.midheavenSign}`,
+    `- 人類圖：${hd.type} ${hd.profile}｜內在權威：${hd.authority}｜通道：${(hd.channels || []).map((c) => `${c.id}(${c.name})`).join("、") || "無完整通道"}`,
+    ...(vn
+      ? [
+          `- 印度吠陀（Lahiri）：第 ${vn.index} 宿 ${vn.nameZh}（P${vn.pada}）${
+            vn.panchang ? `｜${vn.panchang.tithiNameZh}｜${vn.panchang.yogaNameZh}` : ""
+          }${vn.navamshaMoon ? `｜D9 ${vn.navamshaMoon.signZh}` : ""}${
+            vn.sadeSati ? `｜${vn.sadeSati.labelZh}` : ""
+          }`,
+        ]
+      : []),
+    `- 東西十脈 6×10 共振度：${cv.overallResonanceScore}%（強共識 ${cv.strongSignalsCount}/${cv.dimensions.length} 維）`,
+    "",
+    "請根據以上已驗證的盤面結構，為我深度剖析（好壞並陳、給出具體可執行的 3 個月行動建議）：",
+  ];
+  return lines.join("\n");
 }

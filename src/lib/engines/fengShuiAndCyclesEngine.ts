@@ -14,6 +14,7 @@ import {
   PERSONAL_YEAR_9_DB,
   VEDIC_NAKSHATRAS_27_DB,
 } from "../data/fengShuiAndCyclesDB";
+import { computeVedicPanchangAndD9 } from "../data/vedicPanchangDB";
 
 // =============================================================================
 // 1. 玄空流年九宮飛星 × 個人本命八宅命卦 (Xuan Kong Flying Stars + BaZhai MingGua)
@@ -226,7 +227,9 @@ export function calculateVedicNakshatra(
   natalChart: NatalChartResult,
   birthYear: number
 ): VedicNakshatraInfo {
+  const sunPos = natalChart.planets.find((p) => p.key === "sun");
   const moonPos = natalChart.planets.find((p) => p.key === "moon");
+  const tropicalSunLon = sunPos?.longitude ?? 0;
   const tropicalMoonLon = moonPos?.longitude ?? 0;
   // Authentic Lahiri (Chitrapaksha) Ayanamsa approximation (~23.85° at J2000 + 50.29"/yr)
   const ayanamsa = 23.853 + (birthYear - 2000) * 0.013969;
@@ -238,6 +241,19 @@ export function calculateVedicNakshatra(
   const pada = (Math.floor(offsetInNak / (span / 4)) % 4) + 1;
   const meta = VEDIC_NAKSHATRAS_27_DB[idx] || VEDIC_NAKSHATRAS_27_DB[0];
 
+  // Derive live tropical Saturn longitude from liveTransits when available for Sade Sati check
+  const liveSaturn = natalChart.liveTransits?.skyPositions?.find((p) => p.key === "saturn");
+  const liveSaturnSignIdx = liveSaturn ? ZODIAC_ORDER.indexOf(liveSaturn.sign) : -1;
+  const transitTropicalSaturnDeg =
+    liveSaturn && liveSaturnSignIdx >= 0 ? liveSaturnSignIdx * 30 + liveSaturn.degree : undefined;
+
+  const deep = computeVedicPanchangAndD9({
+    tropicalSunDeg: tropicalSunLon,
+    tropicalMoonDeg: tropicalMoonLon,
+    ayanamsa,
+    transitTropicalSaturnDeg,
+  });
+
   return {
     index: idx + 1,
     nameZh: meta.nameZh,
@@ -246,5 +262,26 @@ export function calculateVedicNakshatra(
     siderealMoonDeg: Number(siderealLon.toFixed(1)),
     ruler: meta.ruler,
     gift: meta.gift,
+    panchang: {
+      tithiIndex: deep.tithi.index,
+      tithiNameZh: deep.tithi.nameZh,
+      tithiSanskrit: deep.tithi.sanskrit,
+      paksha: deep.tithi.paksha,
+      tithiGroup: deep.tithi.group,
+      tithiRuler: deep.tithi.ruler,
+      tithiEssence: deep.tithi.essence,
+      yogaIndex: deep.yoga.index,
+      yogaNameZh: deep.yoga.nameZh,
+      yogaSanskrit: deep.yoga.sanskrit,
+      yogaQuality: deep.yoga.quality,
+      yogaEssence: deep.yoga.essence,
+    },
+    navamshaMoon: {
+      signZh: deep.navamshaMoon.signZh,
+      sanskrit: deep.navamshaMoon.sanskrit,
+      dharmaTheme: deep.navamshaMoon.dharmaTheme,
+      relationshipStyle: deep.navamshaMoon.relationshipStyle,
+    },
+    sadeSati: deep.sadeSati,
   };
 }

@@ -613,6 +613,30 @@ await test("16. Cross-Chart Anti-Boilerplate Audit: Astro 48 Lots, Personal 6 To
   );
 });
 
+await test("17. GitHub-Integrated Deep DBs: Vedic Panchangam/D9/Sade Sati, BaZi 12 Life Stages & AI-Ready Prompt", async () => {
+  const { VEDIC_TITHI_30_DB, VEDIC_YOGA_27_DB, VEDIC_NAVAMSHA_12_DB } = await import("@/lib/data/vedicPanchangDB");
+  const { TWELVE_LIFE_STAGES_DB, lookupLifeStageCanon } = await import("@/lib/data/baziTwelveStagesDB");
+  const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
+  const { buildAiReadyPrompt } = await import("@/lib/reportExporter");
+
+  assert.equal(VEDIC_TITHI_30_DB.length, 30, "Must have all 30 Vedic Tithis");
+  assert.equal(VEDIC_YOGA_27_DB.length, 27, "Must have all 27 Vedic Nitya Yogas");
+  assert.equal(VEDIC_NAVAMSHA_12_DB.length, 12, "Must have all 12 D9 Navamsha signs");
+  assert.equal(TWELVE_LIFE_STAGES_DB.length, 12, "Must have all 12 BaZi Life Stages");
+  assert.ok(lookupLifeStageCanon("臨官")?.dayBranchInsight.length > 10, "lookupLifeStageCanon must resolve 臨官");
+
+  const res = runUnifiedAnalysis(sampleInput);
+  assert.ok(res.vedicNakshatra?.panchang?.tithiIndex >= 1 && res.vedicNakshatra.panchang.tithiIndex <= 30, "Must compute valid Tithi 1..30");
+  assert.ok(res.vedicNakshatra?.panchang?.yogaIndex >= 1 && res.vedicNakshatra.panchang.yogaIndex <= 27, "Must compute valid Yoga 1..27");
+  assert.ok(Boolean(res.vedicNakshatra?.navamshaMoon?.signZh), "Must compute D9 Navamsha Moon sign");
+  assert.ok(["rising", "peak", "setting", "clear"].includes(res.vedicNakshatra?.sadeSati?.phase || ""), "Must compute Sade Sati phase");
+
+  const aiPrompt = buildAiReadyPrompt(res, "測試命造");
+  assert.ok(aiPrompt.includes("切勿自行重新推算"), "AI prompt must include anti-hallucination header");
+  assert.ok(aiPrompt.includes(res.bazi.pillars[2].ganZhi), "AI prompt must include exact Day Pillar");
+  assert.ok(aiPrompt.includes(res.vedicNakshatra.navamshaMoon.signZh), "AI prompt must include D9 Navamsha Moon");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

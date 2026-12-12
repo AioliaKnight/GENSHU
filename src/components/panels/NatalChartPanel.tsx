@@ -1622,6 +1622,54 @@ export function NatalChartPanel({
                         <p className="text-xs sm:text-sm leading-relaxed surface-elevated rounded-xl p-3 text-[var(--text-main)]/92">
                           {vedicNakshatra.gift}（印度古占以「恆星黃道月亮落宿」觀察一個人的內心本能、潛意識情緒與人際磁場，與西洋回歸黃道星盤形成跨維度互補。）
                         </p>
+                        {(vedicNakshatra.panchang || vedicNakshatra.navamshaMoon || vedicNakshatra.sadeSati) && (
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1">
+                            {vedicNakshatra.panchang && (
+                              <div className="surface-elevated rounded-xl p-3 space-y-1.5 border border-[var(--border-soft)]">
+                                <div className="flex items-center justify-between gap-1 flex-wrap">
+                                  <span className="text-[11px] font-bold tone-gold">Panchangam 五曜曆法</span>
+                                  <span className="tag-slip text-[10px]">{vedicNakshatra.panchang.yogaQuality}</span>
+                                </div>
+                                <div className="text-xs font-bold text-[var(--text-main)]">
+                                  {vedicNakshatra.panchang.tithiNameZh} · {vedicNakshatra.panchang.yogaNameZh}
+                                </div>
+                                <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
+                                  {vedicNakshatra.panchang.tithiEssence}
+                                </p>
+                              </div>
+                            )}
+                            {vedicNakshatra.navamshaMoon && (
+                              <div className="surface-elevated rounded-xl p-3 space-y-1.5 border border-[var(--border-soft)]">
+                                <div className="flex items-center justify-between gap-1 flex-wrap">
+                                  <span className="text-[11px] font-bold tone-indigo">D9 九分盤月亮</span>
+                                  <span className="tag-slip text-[10px]">{vedicNakshatra.navamshaMoon.sanskrit}</span>
+                                </div>
+                                <div className="text-xs font-bold text-[var(--text-main)]">
+                                  {vedicNakshatra.navamshaMoon.signZh}
+                                </div>
+                                <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
+                                  {vedicNakshatra.navamshaMoon.dharmaTheme}
+                                </p>
+                              </div>
+                            )}
+                            {vedicNakshatra.sadeSati && (
+                              <div className="surface-elevated rounded-xl p-3 space-y-1.5 border border-[var(--border-soft)]">
+                                <div className="flex items-center justify-between gap-1 flex-wrap">
+                                  <span className="text-[11px] font-bold tone-jade">Sade Sati 土星七年半</span>
+                                  <span className={`tag-slip text-[10px] ${vedicNakshatra.sadeSati.phase === "peak" ? "pill-cinnabar" : vedicNakshatra.sadeSati.phase === "clear" ? "pill-jade" : "pill-gold"}`}>
+                                    {vedicNakshatra.sadeSati.severity}
+                                  </span>
+                                </div>
+                                <div className="text-xs font-bold text-[var(--text-main)]">
+                                  {vedicNakshatra.sadeSati.labelZh}
+                                </div>
+                                <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
+                                  {vedicNakshatra.sadeSati.strategy}
+                                </p>
+                              </div>
+                            )}
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>

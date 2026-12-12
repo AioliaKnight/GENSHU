@@ -91,3 +91,12 @@ export {
 export { DALIUREN_12_GENERALS_DB, DALIUREN_9_METHODS_DB } from "./daliurenCanonDB";
 export { VIMSHOTTARI_9_DASHAS_DB } from "./vedicDasha9DB";
 export { GENE_KEYS_64_DB, lookupGeneKey } from "./geneKeys64DB";
+export {
+  VEDIC_TITHI_30_DB,
+  VEDIC_YOGA_27_DB,
+  VEDIC_NAVAMSHA_12_DB,
+  VEDIC_SADE_SATI_PHASES_DB,
+  computeNavamshaSignIndex,
+  computeVedicPanchangAndD9,
+} from "./vedicPanchangDB";
+export { TWELVE_LIFE_STAGES_DB, lookupLifeStageCanon } from "./baziTwelveStagesDB";

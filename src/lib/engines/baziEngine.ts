@@ -14,6 +14,7 @@ import type {
   TenGodClusterItem,
 } from "../types";
 import { SIXTY_JIAZI_DB } from "../data/baziSixtyJiazi";
+import { lookupLifeStageCanon } from "../data/baziTwelveStagesDB";
 import {
   auditPatternIntegrity,
   detectClassicalCombinations,
@@ -1405,7 +1406,7 @@ export function calculateBazi(input: BirthInput): BaziResult {
       book: "《三命通會》",
       topic: `六十甲子日柱精批：${pillars[2].ganZhi}（${pillars[2].naYin} · ${jiaziInfo?.archetype || "本命日柱"}）`,
       excerpt: `「日干為己身，日支為配偶與根基。」${jiaziInfo ? `【${pillars[2].ganZhi}日柱】：${jiaziInfo.classicalNote}` : ""}`,
-      interpretation: `日柱【${pillars[2].ganZhi}】坐下主氣【${pillars[2].hiddenStems[0]?.tenGod || "比肩"}】，十二長生居【${pillars[2].lifeStage}】，時干【${pillars[3].tenGod}】主中晚運收成。${
+      interpretation: `日柱【${pillars[2].ganZhi}】坐下主氣【${pillars[2].hiddenStems[0]?.tenGod || "比肩"}】，十二長生居【${pillars[2].lifeStage}】（${lookupLifeStageCanon(pillars[2].lifeStage)?.dayBranchInsight || "氣機自成節奏"}），時干【${pillars[3].tenGod}】主中晚運收成。${
         interactions.length > 0
           ? `原局地支呈現【${interactions.join("、")}】，對事業節奏與關係互動具顯著牽動。`
           : "原局四支無劇烈六沖，結構相對平穩內斂。"

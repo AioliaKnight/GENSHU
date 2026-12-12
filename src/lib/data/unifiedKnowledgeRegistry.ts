@@ -52,6 +52,8 @@ import {
   DALIUREN_9_METHODS_DB,
 } from "./daliurenCanonDB";
 import { VIMSHOTTARI_9_DASHAS_DB } from "./vedicDasha9DB";
+import { VEDIC_NAVAMSHA_12_DB, VEDIC_SADE_SATI_PHASES_DB, VEDIC_TITHI_30_DB, VEDIC_YOGA_27_DB } from "./vedicPanchangDB";
+import { TWELVE_LIFE_STAGES_DB } from "./baziTwelveStagesDB";
 import { ZIWEI_CLASSICS_36_DB } from "./ziweiClassicsCanonDB";
 import { ZIWEI_SIHUA_48_DB } from "./ziweiSiHuaFeiXingDB";
 import { BAZI_SHENSHA_40_DB } from "./baziShenShaCanonDB";
@@ -87,7 +89,7 @@ export interface RegisteredSkillItem {
 }
 
 export const INTEGRATED_SKILLS_REGISTRY: RegisteredSkillItem[] = [
-  { id: "bazi-nine-classics", label: "九典八字原典（《窮通寶鑑》120調候・《三命通會》120論日時・《滴天髓》十干全篇・人元司令分野・子平格局・18十神組合・30納音・三垣盲派・32神煞・十二流月）", sourceRepo: "jinchenma94/bazi-skill (★4,369) & banderzhm/ZhouYiLab (★171) & ChesterRa/mingpan (★143) & cantian-ai/bazi-mcp & qianye-wuyu/yueyuan-bazi & ZHENYI-ORG/Zhenyi-bazi", camp: "東方古法", domain: "八字命理", engineFile: "sanmingRishi120DB.ts", version: "v12.5" },
+  { id: "bazi-nine-classics", label: "九典八字原典（《窮通寶鑑》120調候・《三命通會》120論日時・《滴天髓》十干全篇・人元司令分野・子平格局・18十神組合・30納音・三垣盲派・32神煞・十二流月）", sourceRepo: "jinchenma94/bazi-skill & gaaiyun/FOR-BAZI & Sudo-Biao/Chinese-Metaphysics-Platform & banderzhm/ZhouYiLab & ChesterRa/mingpan & qianye-wuyu/yueyuan-bazi & ZHENYI-ORG/Zhenyi-bazi", camp: "東方古法", domain: "八字命理", engineFile: "sanmingRishi120DB.ts", version: "v12.5" },
   { id: "daoist-canon-taisui", label: "道教命理正統檔案（袁天罡男女雙版102稱骨歌與八字重量計算・60甲子太歲星君・北斗七星本命・下元九運・28宿道曆）", sourceRepo: "Ficere/bonefate & Ficere/tianji & DepressionL/fortune-assistant & tianma-if/zhaoming & donma/LunarData & 6tail/lunar-typescript", camp: "東方古法", domain: "道教命理與稱骨", engineFile: "daoistMetaphysicsDB.ts", version: "v2.0" },
   { id: "bazi-kline-solar", label: "NASA 均時差真太陽時（42全球城市）・45年人生K線・合盤與擇吉", sourceRepo: "xuemian168/bazi-skill & astronomy-engine", camp: "東方古法", domain: "八字流運", engineFile: "trueSolarTime.ts", version: "v9.5" },
   { id: "wuxing-tongguan-tcm", label: "五行生克通關病藥（嚴格排除忌神橋樑）× 《黃帝內經》五臟子午流注養生 × 現代產業色票開運庫", sourceRepo: "bazi-wuxing-name-master & saibo-suanming-skill & metaphysics-classics-guide & veritasian/colorlife", camp: "東方古法", domain: "五行通關養生", engineFile: "wuxingDeepDB.ts", version: "v1.5" },
@@ -107,7 +109,7 @@ export const INTEGRATED_SKILLS_REGISTRY: RegisteredSkillItem[] = [
   { id: "pythagorean-numerology", label: "畢達哥拉斯生命靈數（含11/22/33大師數）× 9年流年數", sourceRepo: "Pythagorean Numerology", camp: "西方占星與身心", domain: "生命靈數", engineFile: "fengShuiAndCyclesDB.ts", version: "v8.5" },
   { id: "tarot-master-v78", label: "偉特塔羅 v7.8（全78張 1910《塔羅圖鑰》純粹原典牌義庫・78張實圖三軸視線/身向/物品互動解法・榮格光明/陰影雙面原型・全78張真隨機洗牌切牌與實體牌入陣・四層不衝突流派分層）", sourceRepo: "dariusk/corpora (★5,128) & ekelen/tarot-api (★416) & Tarotoo-com/tarotoo-tarot-dataset (★14) & renanbotasse/tarot (★5) & secondwindlimited/tarovia-tarot-card-meanings & daman-ovo-0404/tarot-skill", camp: "西方占星與身心", domain: "偉特塔羅", engineFile: "tarot78DB.ts", version: "v7.8" },
   { id: "kabbalah-lurianic-tree", label: "3D/2D 卡巴拉生命之樹 × Liber 777 精準 132 組四界色階 × 希伯來 Gematria 引擎（Three.js程序水晶貼圖×Malkuth四元素分割球×Empress星點放射色紋×無極三幕0/00/000×10質點＋三層紗Da'at×22路徑四界同步變色×四制Gematria與Atbash密文×逆樹陰影Qliphoth）", sourceRepo: "adamblvck/open_777 (★47) & aj07mm/liber777json (★27) & avi-perl/Hebrew (★47) & yellis/Gematria (★23) & kennethreitz/kennethreitz.org (★16) & ctrlaltjakub/Toth-Tarot-Handbook (★10) & mdnm/kaabalah (★5) & tjr214/tree-of-life (★4)", camp: "西方占星與身心", domain: "卡巴拉生命之樹", engineFile: "KabbalahTree3DCanvas.tsx", version: "v3.5" },
-  { id: "vedic-nakshatra-27", label: "印度吠陀占星 Lahiri 恆星歲差 27 月宿 Nakshatra × 《Brihat Parashara Hora Shastra》120年九大行星維姆肖塔里大運（Vimshottari Mahadasha × Antardasha）", sourceRepo: "vedika-io/xalen-ephemeris (★833) & teal33t/jyotish-api (★88) & PtPrashantTripathi/VedicJyotish (★25)", camp: "北歐與印度古占", domain: "印度占星", engineFile: "vedicDasha9DB.ts", version: "v10.0" },
+  { id: "vedic-nakshatra-27", label: "印度吠陀占星 Lahiri 27 月宿 × Panchangam（30 Tithi 月相日・27 Nitya Yoga）× D9 九分盤 × Sade Sati 土星七年半 × 120年 Vimshottari 大運", sourceRepo: "vedika-io/xalen-ephemeris & prisriorg/jyotish & HariEshwar-J-A/node-jhora & fusionstrings/panchangam & teal33t/jyotish-api", camp: "北歐與印度古占", domain: "印度占星", engineFile: "vedicDasha9DB.ts", version: "v10.0" },
   { id: "runes-elder-futhark", label: "北歐古弗薩克 24 盧恩符文（15可逆/9對稱・本命半月符）× 中西合璧 Bindrune 刺青與 9:16 朱砂印章鎖屏桌布（姓名轉古盧恩音譯・4部位黑/朱砂紅墨模擬）× 八字五行×卡巴拉 Liber 777 水晶手串工坊（15天然寶石珠徑手圍實算與水晶店配珠單匯出）", sourceRepo: "dajiaohuang/divination-skills & sapuyou45-bit/oraclebone & evoluteur/rune-reading & runafreyjasdottir/runavel & fbosch/rune-converter (★9) & ristir/erilaz-runic-font (★6) & adamblvck/open_777 (★47)", camp: "北歐與印度古占", domain: "盧恩合體符與水晶工坊", engineFile: "bindruneEngine.ts", version: "v2.5" },
   { id: "cross-verification-10", label: "東西十脈加權交叉驗證・時間精準動態配權與分歧仲裁", sourceRepo: "weizeW/mingli-skills", camp: "跨體系演算法", domain: "十脈交叉驗證", engineFile: "multiSystemEngine.ts", version: "v8.5" },
   { id: "falsification-audit", label: "假設－證據－反證檢核與抗巴納姆主權歸還框架", sourceRepo: "qianye-wuyu/yueyuan-bazi", camp: "跨體系演算法", domain: "邏輯反證", engineFile: "multiSystemEngine.ts", version: "v8.5" },
@@ -726,6 +728,100 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         subtitle: vd.coreTheme,
         snippet: vd.careerWealth,
         targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const t of VEDIC_TITHI_30_DB) {
+    if (
+      t.nameZh.includes(q) ||
+      t.sanskrit.toLowerCase().includes(q) ||
+      t.group.toLowerCase().includes(q) ||
+      t.essence.includes(q) ||
+      q.includes("tithi") ||
+      q.includes("panchang")
+    ) {
+      hits.push({
+        id: `vt-${t.index}`,
+        source: `印度吠陀 Panchangam · ${t.paksha}`,
+        title: `${t.nameZh} (${t.sanskrit})`,
+        subtitle: `${t.group} · 主星 ${t.ruler}`,
+        snippet: t.essence,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const y of VEDIC_YOGA_27_DB) {
+    if (
+      y.nameZh.includes(q) ||
+      y.sanskrit.toLowerCase().includes(q) ||
+      y.essence.includes(q) ||
+      q.includes("yoga")
+    ) {
+      hits.push({
+        id: `vy-${y.index}`,
+        source: `印度吠陀 27 Nitya Yoga · ${y.quality}`,
+        title: `${y.nameZh} (${y.sanskrit})`,
+        subtitle: `第 ${y.index} 日月瑜伽`,
+        snippet: y.essence,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const d9 of VEDIC_NAVAMSHA_12_DB) {
+    if (
+      d9.signZh.includes(q) ||
+      d9.sanskrit.toLowerCase().includes(q) ||
+      d9.dharmaTheme.includes(q) ||
+      q.includes("d9") ||
+      q.includes("九分盤") ||
+      q.includes("navamsha")
+    ) {
+      hits.push({
+        id: `vd9-${d9.signIndex}`,
+        source: "印度吠陀 D9 九分盤 (Navamsha)",
+        title: `${d9.signZh} (${d9.sanskrit})`,
+        subtitle: d9.relationshipStyle,
+        snippet: d9.dharmaTheme,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const ss of Object.values(VEDIC_SADE_SATI_PHASES_DB)) {
+    if (
+      ss.labelZh.toLowerCase().includes(q) ||
+      ss.summary.includes(q) ||
+      q.includes("sade") ||
+      q.includes("土星七年半")
+    ) {
+      hits.push({
+        id: `vss-${ss.phase}`,
+        source: `印度吠陀 Sade Sati · ${ss.severity}`,
+        title: ss.labelZh,
+        subtitle: ss.strategy,
+        snippet: ss.summary,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const ls of TWELVE_LIFE_STAGES_DB) {
+    if (
+      ls.stage.includes(q) ||
+      ls.classicalVerse.includes(q) ||
+      ls.dayBranchInsight.includes(q) ||
+      q.includes("十二長生")
+    ) {
+      hits.push({
+        id: `ls-${ls.order}`,
+        source: `《三命通會》十二長生 · ${ls.energyTier}`,
+        title: `十二長生・${ls.stage}`,
+        subtitle: ls.classicalVerse,
+        snippet: `${ls.dayBranchInsight} ▸ ${ls.actionTip}`,
+        targetTab: "jiazi",
       });
     }
   }

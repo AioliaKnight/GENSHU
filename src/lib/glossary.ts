@@ -1041,6 +1041,24 @@ export const GLOSSARY_LIST: GlossaryEntry[] = [
       "印度占星與西方回歸黃道相差約 24 度歲差，特別擅長刻劃具體事件應期與心理深層業力節奏；透過月亮精確度數推算出的主運（Mahadasha）與子運（Antardasha），與東方八字大運極具互補參照價值。",
     practicalTip: "在「西洋星盤」頁籤下方可檢視你的吠陀 27 月宿詳解與當前九星大運落點。",
   },
+  {
+    term: "印度吠陀 Panchangam 五曜曆法、D9 九分盤與 Sade Sati",
+    category: "星盤",
+    sourceBook: "《Brihat Parashara Hora Shastra》×《Muhurta Chintamani》",
+    short: "以日月距角計算 30 Tithi（盈虧月相日）、以恆星日月和計算 27 Nitya Yoga，並搭配 D9 九分盤（Navamsha）與土星七年半過境（Sade Sati）判讀深層成長與流年淬鍊。",
+    detail:
+      "Tithi 揭示內在情緒與福報節奏，Nitya Yoga 反映行動與心智合一的順暢度；D9 九分盤則是印度占星檢視 35 歲後成熟果實與親密契約的核心分盤；Sade Sati 則標示流年恆星土星行經本命月座前後三宮的 7.5 年結構鍛造期。",
+    practicalTip: "在「西洋星盤」頁籤的印度月宿卡片中，已同步整合顯示你的 Tithi、Nitya Yoga、D9 九分月與 Sade Sati 即時狀態。",
+  },
+  {
+    term: "八字十二長生（寄生十二宮）",
+    category: "八字",
+    sourceBook: "《三命通會・論十二長生》",
+    short: "依日干五行在地支中的氣機流轉，分為長生、沐浴、冠帶、臨官、帝旺、衰、病、死、墓、絕、胎、養十二階段，用以衡量各柱與大運的能量姿態。",
+    detail:
+      "十二長生切忌望文生義：臨官、帝旺主外放掌權與強勢開拓；衰、病、死主內斂細密與技術專精；墓庫主收納聚財與逢沖開庫；絕、胎、養主舊局轉化與新局孕育，須配合喜用神與格局通盤參看。",
+    practicalTip: "在「八字命理」頁籤的日柱精批卡片與專業工作台「複製給 AI」結構化提示詞中，均可直接檢視各柱十二長生狀態。",
+  },
 ];
 
 export const GLOSSARY_MAP: Record<string, GlossaryEntry> = Object.fromEntries(

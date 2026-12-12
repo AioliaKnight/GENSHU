@@ -1306,6 +1306,33 @@ export interface VedicNakshatraInfo {
   siderealMoonDeg: number;
   ruler: string;
   gift: string;
+  panchang?: {
+    tithiIndex: number;
+    tithiNameZh: string;
+    tithiSanskrit: string;
+    paksha: string;
+    tithiGroup: string;
+    tithiRuler: string;
+    tithiEssence: string;
+    yogaIndex: number;
+    yogaNameZh: string;
+    yogaSanskrit: string;
+    yogaQuality: "大吉" | "平穩" | "淬鍊";
+    yogaEssence: string;
+  };
+  navamshaMoon?: {
+    signZh: string;
+    sanskrit: string;
+    dharmaTheme: string;
+    relationshipStyle: string;
+  };
+  sadeSati?: {
+    phase: "rising" | "peak" | "setting" | "clear";
+    labelZh: string;
+    severity: "高壓淬鍊" | "轉折調整" | "順行無壓";
+    summary: string;
+    strategy: string;
+  };
 }
 
 export interface MeihuaHexInfo {
