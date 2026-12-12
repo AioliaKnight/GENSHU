@@ -14,15 +14,19 @@ import { PaywallGate } from "@/components/common/PaywallGate";
 import { AppDialog } from "@/components/common/AppDialog";
 import {
   AlertTriangle,
+  BookOpen,
+  Briefcase,
   CheckCircle2,
   ChevronDown,
   Compass,
   Download,
   Grid3X3,
+  Heart,
   Layers,
   Scale,
   ShieldCheck,
   Sparkles,
+  Sun,
   Target,
   Zap,
 } from "lucide-react";
@@ -106,12 +110,135 @@ function ResonanceDualRingGauge({
       </div>
       <div className="flex items-center gap-3 text-[10.5px] text-[var(--text-muted)]">
         <span className="inline-flex items-center gap-1">
-          <span className="w-2 h-2 rounded-full bg-[var(--accent-gold)]" />
+          <span className="w-2 h-2 rounded-full" style={{ backgroundColor: "var(--accent-gold)" }} />
           外環共振
         </span>
         <span className="inline-flex items-center gap-1">
-          <span className="w-2 h-2 rounded-full bg-[var(--accent-jade)]" />
+          <span className="w-2 h-2 rounded-full" style={{ backgroundColor: "var(--accent-jade)" }} />
           內環同頻
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Clean 6-Dimension East vs West Resonance Radar Chart (SVG)
+ * Visualizes Eastern 5 vs Western 5 scores across all 6 life arenas at a glance.
+ */
+function SixDimRadarChart({ dimensions }: { dimensions: CrossVerificationItem[] }) {
+  const cx = 115;
+  const cy = 105;
+  const maxR = 66;
+  const count = Math.min(6, dimensions.length);
+  if (count < 3) return null;
+
+  const pointAt = (idx: number, val: number) => {
+    const angle = (-Math.PI / 2) + (idx * 2 * Math.PI) / count;
+    const r = (Math.max(10, Math.min(100, val)) / 100) * maxR;
+    return {
+      x: cx + r * Math.cos(angle),
+      y: cy + r * Math.sin(angle),
+    };
+  };
+
+  const ringPolys = [35, 65, 100].map((lvl) =>
+    dimensions
+      .slice(0, count)
+      .map((_, i) => {
+        const pt = pointAt(i, lvl);
+        return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`;
+      })
+      .join(" ")
+  );
+
+  const eastPoly = dimensions
+    .slice(0, count)
+    .map((d, i) => {
+      const pt = pointAt(i, d.eastAvg ?? d.weightedScore ?? d.confidence);
+      return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`;
+    })
+    .join(" ");
+
+  const westPoly = dimensions
+    .slice(0, count)
+    .map((d, i) => {
+      const pt = pointAt(i, d.westAvg ?? d.weightedScore ?? d.confidence);
+      return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`;
+    })
+    .join(" ");
+
+  return (
+    <div className="surface-elevated rounded-2xl p-3.5 border border-[var(--border-subtle)] flex flex-col items-center justify-center shrink-0">
+      <div className="text-[11px] font-bold text-[var(--text-muted)] mb-1">
+        六維東西共振雷達
+      </div>
+      <svg
+        viewBox="0 0 230 210"
+        className="w-[205px] h-[186px] select-none"
+        role="img"
+        aria-label="六維東西方五脈共振雷達圖"
+      >
+        {ringPolys.map((pts, i) => (
+          <polygon
+            key={i}
+            points={pts}
+            fill="none"
+            stroke="var(--border-subtle)"
+            strokeWidth={i === 2 ? "1.1" : "0.75"}
+            strokeDasharray={i === 2 ? undefined : "2 2"}
+          />
+        ))}
+        {dimensions.slice(0, count).map((d, i) => {
+          const outer = pointAt(i, 100);
+          const lbl = pointAt(i, 126);
+          return (
+            <g key={d.dimension}>
+              <line
+                x1={cx}
+                y1={cy}
+                x2={outer.x}
+                y2={outer.y}
+                stroke="var(--border-subtle)"
+                strokeWidth="0.8"
+              />
+              <text
+                x={lbl.x}
+                y={lbl.y}
+                textAnchor="middle"
+                dominantBaseline="middle"
+                fill="var(--text-muted)"
+                fontSize="10"
+                fontWeight="600"
+              >
+                {d.dimension.slice(0, 2)}
+              </text>
+            </g>
+          );
+        })}
+        <polygon
+          points={eastPoly}
+          fill="var(--accent-gold)"
+          fillOpacity="0.22"
+          stroke="var(--accent-gold)"
+          strokeWidth="2"
+        />
+        <polygon
+          points={westPoly}
+          fill="var(--accent-indigo)"
+          fillOpacity="0.18"
+          stroke="var(--accent-indigo)"
+          strokeWidth="2"
+        />
+      </svg>
+      <div className="flex items-center gap-3 text-[10.5px] text-[var(--text-muted)]">
+        <span className="inline-flex items-center gap-1">
+          <span className="w-2.5 h-1.5 rounded-sm" style={{ backgroundColor: "var(--accent-gold)" }} />
+          東方五脈
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="w-2.5 h-1.5 rounded-sm" style={{ backgroundColor: "var(--accent-indigo)" }} />
+          西方五脈
         </span>
       </div>
     </div>
@@ -187,7 +314,7 @@ function DimensionCardV2({ item }: { item: CrossVerificationItem }) {
           </div>
         </div>
 
-        {/* Score Bar + East/West Micro Balance */}
+        {/* Score Bar + East/West Dual Progress */}
         <div className="space-y-2">
           <div className="h-2 rounded-full bar-track overflow-hidden">
             <div
@@ -196,16 +323,16 @@ function DimensionCardV2({ item }: { item: CrossVerificationItem }) {
             />
           </div>
           <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
-            <span className="inline-flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)]" />
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: "var(--accent-gold)" }} />
               東方五脈 <strong className="text-[var(--text-main)]">{eastAvg}</strong>
             </span>
             <span className="text-[10.5px]">
               差值 {Math.abs(eastAvg - westAvg)} 分
             </span>
-            <span className="inline-flex items-center gap-1">
+            <span className="inline-flex items-center gap-1.5">
               西方五脈 <strong className="text-[var(--text-main)]">{westAvg}</strong>
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-indigo)]" />
+              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: "var(--accent-indigo)" }} />
             </span>
           </div>
         </div>
@@ -229,7 +356,13 @@ function DimensionCardV2({ item }: { item: CrossVerificationItem }) {
         )}
 
         {/* Counter-Evidence & Voices */}
-        <div className="rounded-xl px-3.5 py-2.5 border-l-2 border-[var(--accent-cinnabar)] bg-[var(--bg-elevated)]/70 space-y-1.5">
+        <div
+          className="rounded-xl px-3.5 py-2.5 border-l-2 space-y-1.5"
+          style={{
+            borderLeftColor: "var(--accent-cinnabar)",
+            backgroundColor: "var(--bg-card-elevated)",
+          }}
+        >
           <div className="flex items-start gap-2 text-[11.5px] leading-relaxed text-[var(--text-muted)]">
             <Scale className="w-3.5 h-3.5 shrink-0 mt-0.5 tone-cinnabar" />
             <span>{item.counterEvidence}</span>
@@ -256,7 +389,7 @@ function DimensionCardV2({ item }: { item: CrossVerificationItem }) {
         <button
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
-          className="w-full flex items-center justify-between text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors py-1"
+          className="w-full flex items-center justify-between text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors py-1 cursor-pointer"
           aria-expanded={expanded}
         >
           <span>
@@ -382,7 +515,7 @@ function SystemLeaderboardColumn({
                   className="h-full rounded-full animate-bar-reveal"
                   style={{
                     width: `${sys.avgScore}%`,
-                    background:
+                    backgroundColor:
                       sys.tone === "偏吉順勢"
                         ? "var(--accent-jade)"
                         : sys.tone === "須防張力"
@@ -508,7 +641,7 @@ export function CrossVerificationPanel({
 
   return (
     <div className="space-y-6">
-      {/* 1. Executive Verdict Hero */}
+      {/* 1. Executive Verdict Hero with Dual-Ring Gauge + 6D Radar */}
       <section className="surface-card antique-frame rounded-3xl p-5 sm:p-7 space-y-5">
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <div className="space-y-1.5">
@@ -533,7 +666,7 @@ export function CrossVerificationPanel({
           <button
             type="button"
             onClick={downloadFullJson}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors inline-flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-xl text-xs font-semibold surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             {canExport ? "匯出 JSON" : "升級匯出 JSON"}
@@ -547,19 +680,21 @@ export function CrossVerificationPanel({
           </div>
         )}
 
-        {/* Dual-Ring Gauge + Executive Prose + East/West Balance */}
-        <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
-          <ResonanceDualRingGauge
-            resonance={cv.overallResonanceScore}
-            eastWestSync={dimSync}
-          />
+        {/* Dual-Ring Gauge + Executive Prose + East/West Bars + 6D Radar */}
+        <div className="flex flex-col xl:flex-row items-center xl:items-stretch gap-6">
+          <div className="flex items-center justify-center">
+            <ResonanceDualRingGauge
+              resonance={cv.overallResonanceScore}
+              eastWestSync={dimSync}
+            />
+          </div>
 
-          <div className="flex-1 min-w-0 space-y-4 w-full">
+          <div className="flex-1 min-w-0 space-y-4 w-full flex flex-col justify-between">
             <p className="editorial-prose text-sm sm:text-[15px] leading-relaxed text-[var(--text-main)]">
               {cv.executiveSummary}
             </p>
 
-            {/* East vs West Balance Bar */}
+            {/* East vs West Balance Bar (100% visible colors) */}
             <div className="surface-elevated rounded-2xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
               <div className="flex items-center justify-between text-xs flex-wrap gap-2">
                 <span className="font-semibold text-[var(--text-main)] inline-flex items-center gap-1.5">
@@ -577,10 +712,10 @@ export function CrossVerificationPanel({
                     <span className="text-[var(--text-muted)]">東方五脈（八字·紫微·姓名·奇門·風水）</span>
                     <strong className="font-mono tone-gold">{eastScore}</strong>
                   </div>
-                  <div className="h-2 rounded-full bar-track overflow-hidden">
+                  <div className="h-2.5 rounded-full bar-track overflow-hidden">
                     <div
                       className="h-full rounded-full animate-bar-reveal"
-                      style={{ width: `${eastScore}%`, background: "var(--accent-gold)" }}
+                      style={{ width: `${eastScore}%`, backgroundColor: "var(--accent-gold)" }}
                     />
                   </div>
                 </div>
@@ -589,10 +724,10 @@ export function CrossVerificationPanel({
                     <span className="text-[var(--text-muted)]">西方五脈（星盤·人類圖·塔羅·月宿·靈數）</span>
                     <strong className="font-mono tone-indigo">{westScore}</strong>
                   </div>
-                  <div className="h-2 rounded-full bar-track overflow-hidden">
+                  <div className="h-2.5 rounded-full bar-track overflow-hidden">
                     <div
                       className="h-full rounded-full animate-bar-reveal"
-                      style={{ width: `${westScore}%`, background: "var(--accent-indigo)" }}
+                      style={{ width: `${westScore}%`, backgroundColor: "var(--accent-indigo)" }}
                     />
                   </div>
                 </div>
@@ -627,10 +762,88 @@ export function CrossVerificationPanel({
               </div>
             </div>
           </div>
+
+          <SixDimRadarChart dimensions={cv.dimensions} />
         </div>
       </section>
 
-      {/* 2. Smart Arbitration & 3 Action Directives */}
+      {/* 2. User-Oriented Complete Ten-System Life Synthesis (Always visible, zero jargon) */}
+      {cv.userLifeSynthesis && (
+        <section className="surface-card rounded-3xl p-5 sm:p-6 space-y-5">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <h3 className="font-serif-editorial font-bold text-lg inline-flex items-center gap-2">
+              <BookOpen className="w-4 h-4 tone-gold" />
+              給你的十脈白話命理全書
+            </h3>
+            <span className="text-xs text-[var(--text-muted)]">
+              整合八字・紫微・星盤・人類圖・吠陀・靈數・奇門的完整生活版總解
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="surface-elevated rounded-2xl p-4 border border-[var(--border-subtle)] space-y-2">
+              <div className="text-xs font-bold tone-gold inline-flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5" />
+                一、你的核心底牌（天賦與性格底色）
+              </div>
+              <p className="editorial-prose text-[13.5px] leading-relaxed text-[var(--text-main)]">
+                {cv.userLifeSynthesis.coreEdge}
+              </p>
+            </div>
+
+            <div className="surface-elevated rounded-2xl p-4 border border-[var(--border-subtle)] space-y-2">
+              <div className="text-xs font-bold tone-jade inline-flex items-center gap-1.5">
+                <Briefcase className="w-3.5 h-3.5" />
+                二、事業與財富實戰節奏
+              </div>
+              <p className="editorial-prose text-[13.5px] leading-relaxed text-[var(--text-main)]">
+                {cv.userLifeSynthesis.wealthAndCareerPlaybook}
+              </p>
+            </div>
+
+            <div className="surface-elevated rounded-2xl p-4 border border-[var(--border-subtle)] space-y-2">
+              <div className="text-xs font-bold tone-cinnabar inline-flex items-center gap-1.5">
+                <Heart className="w-3.5 h-3.5" />
+                三、感情與核心人際邊界
+              </div>
+              <p className="editorial-prose text-[13.5px] leading-relaxed text-[var(--text-main)]">
+                {cv.userLifeSynthesis.loveAndSocialGuide}
+              </p>
+            </div>
+
+            <div className="surface-elevated rounded-2xl p-4 border border-[var(--border-subtle)] space-y-2">
+              <div className="text-xs font-bold tone-indigo inline-flex items-center gap-1.5">
+                <Sun className="w-3.5 h-3.5" />
+                四、流年時間軸與身心回血節律
+              </div>
+              <p className="editorial-prose text-[13.5px] leading-relaxed text-[var(--text-main)]">
+                {cv.userLifeSynthesis.annualRhythmAndWellness}
+              </p>
+            </div>
+          </div>
+
+          {cv.userLifeSynthesis.quickCheckpoints.length > 0 && (
+            <div className="pt-2 border-t border-[var(--border-subtle)] space-y-2">
+              <div className="text-xs font-bold text-[var(--text-muted)]">
+                看完就能直接照做的 4 個年度檢核點
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {cv.userLifeSynthesis.quickCheckpoints.map((cp, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-xl px-3.5 py-2.5 surface-elevated border border-[var(--border-subtle)] flex items-start gap-2 text-xs leading-relaxed text-[var(--text-main)]"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 tone-jade shrink-0 mt-0.5" />
+                    <span>{cp}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* 3. Smart Arbitration & 3 Action Directives */}
       {cv.smartArbitration && (
         <section className="surface-card rounded-3xl p-5 sm:p-6 space-y-5">
           <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -644,20 +857,28 @@ export function CrossVerificationPanel({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            <div className="rounded-2xl p-4 surface-elevated border-l-4 border-[var(--accent-jade)] space-y-1.5">
+            <div
+              className="rounded-2xl p-4 surface-elevated border-l-4 space-y-1.5"
+              style={{ borderLeftColor: "var(--accent-jade)" }}
+            >
               <div className="text-[11px] font-bold tone-jade tracking-wide">
                 核心共振紅利（今年最該加碼）
               </div>
               <p className="text-sm leading-relaxed text-[var(--text-main)]">
-                <strong>{cv.smartArbitration.topSynergyDimension}：</strong>{cv.smartArbitration.topSynergySummary}
+                <strong>{cv.smartArbitration.topSynergyDimension}：</strong>
+                {cv.smartArbitration.topSynergySummary}
               </p>
             </div>
-            <div className="rounded-2xl p-4 surface-elevated border-l-4 border-[var(--accent-cinnabar)] space-y-1.5">
+            <div
+              className="rounded-2xl p-4 surface-elevated border-l-4 space-y-1.5"
+              style={{ borderLeftColor: "var(--accent-cinnabar)" }}
+            >
               <div className="text-[11px] font-bold tone-cinnabar tracking-wide">
                 首要防禦盲區（今年最該設止損）
               </div>
               <p className="text-sm leading-relaxed text-[var(--text-main)]">
-                <strong>{cv.smartArbitration.topBlindSpotDimension}：</strong>{cv.smartArbitration.topBlindSpotSummary}
+                <strong>{cv.smartArbitration.topBlindSpotDimension}：</strong>
+                {cv.smartArbitration.topBlindSpotSummary}
               </p>
             </div>
           </div>
@@ -692,7 +913,7 @@ export function CrossVerificationPanel({
         </section>
       )}
 
-      {/* 3. Segmented 3-Tab Cross-Verification Desk */}
+      {/* 4. Segmented 3-Tab Cross-Verification Desk */}
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div
@@ -709,7 +930,7 @@ export function CrossVerificationPanel({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setDeskTab(t.id)}
-                  className={`relative px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors inline-flex items-center gap-1.5 ${
+                  className={`relative px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer ${
                     active ? "text-[var(--text-main)]" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                   }`}
                 >
@@ -747,7 +968,7 @@ export function CrossVerificationPanel({
                   key={f.id}
                   type="button"
                   onClick={() => setSignalFilter(f.id)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                     signalFilter === f.id
                       ? "btn-imperial"
                       : "surface-card text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -783,7 +1004,7 @@ export function CrossVerificationPanel({
                     tier={tier}
                     onUpgradeClick={onUpgradeClick}
                     title="解鎖其餘 3 大人生維度十脈交叉驗證"
-                    description="升級專業版即可檢視感情人際、壓力健康、流年轉折與天賦決策的完整十脈投票與白話行動指南。"
+                    description="升級專業版即可檢視壓力健康、流年轉折與天賦決策的完整十脈投票與白話行動指南。"
                     bullets={[
                       "十脈加權均分、離散度與東西方陣營對照",
                       "每個維度專屬白話行動建議與實盤反證",
@@ -792,7 +1013,7 @@ export function CrossVerificationPanel({
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between text-xs text-[var(--text-muted)] px-1">
-                        <span className="font-semibold">進階三維交叉剖析（情感 · 流年 · 能量）</span>
+                        <span className="font-semibold">進階三維交叉剖析（健康 · 流年 · 天賦）</span>
                         <span>展開每張卡片可檢視十脈完整投票</span>
                       </div>
                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -897,7 +1118,7 @@ export function CrossVerificationPanel({
                               <button
                                 type="button"
                                 onClick={() => setSelectedCell({ dimension: dim.dimension, vote: v })}
-                                className={`w-full py-2.5 px-1.5 rounded-xl font-mono font-bold text-xs transition-transform hover:scale-[1.04] active:scale-[0.98] ${cellClass}`}
+                                className={`w-full py-2.5 px-1.5 rounded-xl font-mono font-bold text-xs transition-transform hover:scale-[1.04] active:scale-[0.98] cursor-pointer ${cellClass}`}
                                 title={`${v.system} · ${v.polarity} ${v.score}（點擊看詳情）`}
                               >
                                 {v.score}
@@ -947,7 +1168,7 @@ export function CrossVerificationPanel({
                 <button
                   type="button"
                   onClick={() => setAuditExpanded((prev) => !prev)}
-                  className="w-full flex items-center justify-between gap-3 text-left"
+                  className="w-full flex items-center justify-between gap-3 text-left cursor-pointer"
                   aria-expanded={auditExpanded}
                 >
                   <div className="flex items-center gap-2.5 flex-wrap">

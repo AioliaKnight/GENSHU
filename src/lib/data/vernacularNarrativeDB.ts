@@ -421,6 +421,47 @@ export function buildDefenseFloorVernacular(params: {
 /**
  * Plain-language Cross-Verification Executive Summary (replaces robotic boilerplate)
  */
+export function pickVernacularVariant<T>(seed: string, variants: readonly T[]): T {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return variants[Math.abs(h) % variants.length];
+}
+
+export const ZIWEI_MING_VERNACULAR_DB: Record<string, { style: string; workEdge: string; watchout: string }> = {
+  紫微: { style: "天生自帶主場與定盤氣場，習慣站在全局制高點做決策", workEdge: "適合統籌資源、帶核心專案或打造個人權威品牌", watchout: "忌因顧面子而獨自扛下所有難題" },
+  天機: { style: "腦袋轉速極快、舉一反三，總能比別人早一步看見局勢解法", workEdge: "擅長策略規劃、顧問分析、系統設計與跨界企劃", watchout: "忌想太多反而延誤最佳出手時機" },
+  太陽: { style: "光熱外放、樂於扛責照顧身邊人，越在公開舞台越有發揮", workEdge: "靠口碑、公開演說、業務開拓與團隊凝聚力賺溢價", watchout: "忌過度燃燒自己去照亮不懂感恩的關係" },
+  武曲: { style: "務實果決、重視結果與現金流，講究把事做到位而非空談", workEdge: "極具商業執行力、財務紀律與硬核專案交付能力", watchout: "忌語氣太直硬，忽略人情潤滑的複利價值" },
+  天同: { style: "溫和好相處、重視生活質感與心理舒適度，具天然親和力", workEdge: "擅長體驗設計、內容創作、協調溝通與長期客戶維護", watchout: "忌太安逸而把關鍵決策一拖再拖" },
+  廉貞: { style: "敏銳俐落、懂規則也懂人性，既有品味又有極強勝負欲", workEdge: "在公關談判、創意商業化與高複雜度專案中極具殺傷力", watchout: "忌情緒上頭時跟人硬碰硬留下後患" },
+  天府: { style: "穩重藏鋒、擅長守成與資源配置，越到關鍵時刻越沉得住氣", workEdge: "適合掌握核心資源、穩健擴張與建立可持續現金流", watchout: "忌過度保守而錯過需要果斷卡位的新趨勢" },
+  太陰: { style: "細膩內斂、審美與洞察力俱佳，習慣在幕後把細節打磨到完美", workEdge: "適合長線資產規劃、品牌美學、研究與高信任度專業服務", watchout: "忌把委屈悶在心裡反覆內耗" },
+  貪狼: { style: "多才多藝、好奇心旺盛且極懂人情世故，天生自帶社交磁場", workEdge: "跨界整合、商業開發、行銷爆品與人脈變現能力一流", watchout: "忌同時開太多戰場導致主力分散" },
+  巨門: { style: "觀察入微、邏輯犀利，一眼就能抓出方案或話語裡的漏洞", workEdge: "適合法律合約、研究分析、教學演講與專業顧問定位", watchout: "忌說話太一針見血，把本來能談成的合作說僵" },
+  天相: { style: "注重公平體面與秩序感，是團隊裡最可靠的副手與協調樞紐", workEdge: "擅長流程治理、客戶關係維護與高標準品質把關", watchout: "忌過度替別人著想反而委屈了自己的底線" },
+  天梁: { style: "自帶長輩緣與護短俠氣，遇事冷靜沉著，天生像個解決難題的定海神針", workEdge: "適合風險控管、顧問督導、醫療教育或長期信任產業", watchout: "忌忍不住碎念說教，讓親近的人覺得有壓力" },
+  七殺: { style: "魄力十足、敢闖敢拚，越是沒人走過的新局越能激出你的戰力", workEdge: "適合開疆闢土、獨立創業、轉型攻堅與高挑戰賽道", watchout: "忌只顧往前衝而忘了留退路與現金安全墊" },
+  破軍: { style: "天生革新者，不甘於墨守成規，每一次大破大立都能換來格局躍升", workEdge: "擅長產品重構、市場破局與從舊結構裡開出新商機", watchout: "忌還沒想好新系統就先把舊底盤全部拆光" },
+};
+
+export const ZODIAC_ENERGY_VERNACULAR_DB: Record<string, string> = {
+  牡羊座: "行動直覺快、喜歡直接破冰開局，拖泥帶水最消耗你",
+  金牛座: "重視實質回報與手感安全感，穩紮穩打一旦累積就極難被撼動",
+  雙子座: "資訊敏銳、擅長跨界串聯，多線思考是你的優勢但需要定期收斂",
+  巨蟹座: "直覺護短、重視歸屬感與核心圈層，環境對了戰鬥力立刻翻倍",
+  獅子座: "自帶主舞台氣場與大方格局，獲得認可與自主權時最能創造奇蹟",
+  處女座: "細節控與流程優化高手，能把混亂系統整理成高效率精品",
+  天秤座: "擅長平衡多方利益與美感策展，選對合作搭檔勝過單打獨鬥",
+  天蠍座: "洞察力極深、耐得住長線佈局，一旦鎖定目標就有驚人穿透力",
+  射手座: "眼界開闊、重視成長空間與意義感，越接觸大格局越容易發光",
+  摩羯座: "耐力與結構感極強，擅長把長期目標拆成一步步可驗證的里程碑",
+  水瓶座: "思維前衛、不隨波逐流，最擅長用非典型解法打破僵局",
+  雙魚座: "共情力與靈感直覺極高，把感受轉化為創意或陪伴服務最具魅力",
+};
+
 export function buildCrossVerificationSummaryVernacular(params: {
   eastAvgScore: number;
   westAvgScore: number;
@@ -429,6 +470,7 @@ export function buildCrossVerificationSummaryVernacular(params: {
   overallResonanceScore: number;
   strongestDimLabel: string;
   weakestDimLabel: string;
+  seedKey?: string;
 }): string {
   const {
     eastAvgScore,
@@ -438,16 +480,115 @@ export function buildCrossVerificationSummaryVernacular(params: {
     overallResonanceScore,
     strongestDimLabel,
     weakestDimLabel,
+    seedKey = `${eastAvgScore}-${westAvgScore}-${overallResonanceScore}`,
   } = params;
 
   const syncTone =
     eastWestSyncScore >= 85
-      ? `東西方十套系統難得高度同頻（同步率 ${eastWestSyncScore}%，東方 ${eastAvgScore} / 西方 ${westAvgScore}），代表你今年的運勢訊號非常清晰、幾乎沒有自相矛盾的雜訊。`
+      ? pickVernacularVariant(seedKey + ":hi", [
+          `東西方十套系統難得高度同頻（六維同頻率 ${eastWestSyncScore}%，東方 ${eastAvgScore} / 西方 ${westAvgScore}），代表你今年的運勢訊號非常清晰、幾乎沒有自相矛盾的雜訊。`,
+          `你的命盤在東西十脈間展現出罕見的一致性（同頻率 ${eastWestSyncScore}%，東 ${eastAvgScore} vs 西 ${westAvgScore}），外在現實機會與內在心理節奏對得非常準。`,
+          `十脈交叉比對呈現高純度共振（同頻 ${eastWestSyncScore}%，東方 ${eastAvgScore} / 西方 ${westAvgScore}），這意味著你今年不必過度猜疑方向，專注把主線放大即可。`,
+        ])
       : eastWestSyncScore >= 72
-      ? `東方五脈（均分 ${eastAvgScore}）與西方五脈（均分 ${westAvgScore}）大方向一致（同步率 ${eastWestSyncScore}%），僅在局部執行節奏略有溫差，正好用來互相補盲。`
-      : `東方五脈（均分 ${eastAvgScore}）與西方五脈（均分 ${westAvgScore}）出現明顯張力（同步率 ${eastWestSyncScore}%），代表今年外在環境與內心步調容易拉扯，更需要分清主次、別盲目硬衝。`;
+      ? pickVernacularVariant(seedKey + ":mid", [
+          `東方五脈（均分 ${eastAvgScore}）與西方五脈（均分 ${westAvgScore}）大方向一致（同頻率 ${eastWestSyncScore}%），僅在局部執行節奏略有溫差，正好用來互相補盲。`,
+          `從十脈全景來看，東方現實格局（${eastAvgScore} 分）與西方星象心理（${westAvgScore} 分）保持穩健呼應（同頻 ${eastWestSyncScore}%），屬於有攻有守、進退可控的一年。`,
+          `東西十脈整體走勢相近（同頻 ${eastWestSyncScore}%，東 ${eastAvgScore} / 西 ${westAvgScore}），大局沒有劇烈衝突，只要在細節處照著各維度建議微調就能跑贏多數人。`,
+        ])
+      : pickVernacularVariant(seedKey + ":low", [
+          `東方五脈（均分 ${eastAvgScore}）與西方五脈（均分 ${westAvgScore}）出現明顯張力（同頻率 ${eastWestSyncScore}%），代表今年外在環境與內心步調容易拉扯，更需要分清主次、別盲目硬衝。`,
+          `十脈信號顯示東西陣營節奏不一（同頻 ${eastWestSyncScore}%，東 ${eastAvgScore} vs 西 ${westAvgScore}），這種盤面最忌諱「聽風就是雨」，必須先守住防線再挑高勝率單點出手。`,
+          `今年屬於外在機遇與內在感受需要重新對焦的轉折期（同頻 ${eastWestSyncScore}%，東方 ${eastAvgScore} / 西方 ${westAvgScore}），把節奏放慢半拍反而能看清真正值錢的牌。`,
+        ]);
 
   return `${syncTone} 整體共振度 ${overallResonanceScore}/100，建議把今年定調為「${overallActionPosture}」：順風紅利最強落在【${strongestDimLabel}】，最需要先補防線的則是【${weakestDimLabel}】。`;
+}
+
+export function buildUserLifeSynthesis(params: {
+  userName: string;
+  targetYear: number;
+  dayMasterStem: string;
+  isStrong: boolean;
+  primaryXi: ElementName;
+  watchElement: ElementName;
+  ziweiMingStar: string;
+  sunSign: string;
+  ascSign: string;
+  hdType: string;
+  hdAuthority: string;
+  hdVariablesCode?: string;
+  hdEnvName?: string;
+  lifePathNumber?: number;
+  currentPinnacle?: { stage: number; number: number; ageRange: string; theme: string };
+  profectionHouse?: number;
+  profectionLord?: string;
+  profectionAdvice?: string;
+  vedicMahadasha?: string;
+  vedicAntardasha?: string;
+  sadeSatiLabel?: string;
+  mercuryPhaseLabel?: string;
+  auspiciousDirection: string;
+  strongestDim: string;
+  weakestDim: string;
+  actionPosture: string;
+}): {
+  coreEdge: string;
+  wealthAndCareerPlaybook: string;
+  loveAndSocialGuide: string;
+  annualRhythmAndWellness: string;
+  quickCheckpoints: string[];
+} {
+  const dm = getDayMasterVernacular(params.dayMasterStem);
+  const zwKey = Object.keys(ZIWEI_MING_VERNACULAR_DB).find((k) => params.ziweiMingStar.includes(k));
+  const zw = zwKey ? ZIWEI_MING_VERNACULAR_DB[zwKey] : {
+    style: "彈性極高、善於吸收環境資源並依局勢調整身段",
+    workEdge: "適合跨界整合與借勢平台放大個人影響力",
+    watchout: "忌因環境雜訊過多而動搖自己的核心標準",
+  };
+  const sunDesc = ZODIAC_ENERGY_VERNACULAR_DB[params.sunSign] || "兼具理性規劃與直覺判斷";
+  const wellness = getElementWellnessVernacular(params.watchElement);
+  const seed = `${params.userName}:${params.dayMasterStem}:${params.ziweiMingStar}:${params.sunSign}:${params.targetYear}`;
+
+  const coreEdge = pickVernacularVariant(seed + ":edge", [
+    `${params.userName}的十脈底色由「${params.dayMasterStem}${dm.element}（${dm.nickname}）」搭紫微「${params.ziweiMingStar}」與太陽「${params.sunSign}」共同定調：你${zw.style}，平時處事${sunDesc}。搭配人類圖「${params.hdType}」與生命靈數 ${params.lifePathNumber ?? "核心"} 號，你最值錢的競爭力在於「${zw.workEdge}」${params.hdEnvName ? `，身處【${params.hdEnvName}】類型的場域時狀態最容易開掛` : ""}。`,
+    `綜合東西十脈來看，${params.userName}天生結合了「${params.dayMasterStem}${dm.element}」的骨幹與紫微「${params.ziweiMingStar}」的格局——${dm.everydayPortrait} 加上太陽「${params.sunSign}」與上升「${params.ascSign}」的雙重推動，${zw.workEdge}；但日常務必記得：${zw.watchout}。`,
+  ]);
+
+  const pinnacleNote = params.currentPinnacle
+    ? `目前你正走生命靈數第 ${params.currentPinnacle.stage} 高峰（${params.currentPinnacle.ageRange}・高峰數 ${params.currentPinnacle.number}），核心主題為「${params.currentPinnacle.theme}」。`
+    : "";
+  const wealthAndCareerPlaybook = `${params.targetYear} 年整體定調為「${params.actionPosture}」，十脈最強順風口落在【${params.strongestDim}】。${pinnacleNote}${
+    params.isStrong
+      ? `你的八字底盤偏身強，今年賺錢與升遷靠「主動出擊＋拿主導權」，適合把核心時間押在【${params.primaryXi}】行相關領域或高溢價代表作，並用 30% 利潤鎖定安全底倉。`
+      : `你的八字底盤偏細膩借力型，今年別硬拚純工時，最聰明的打法是「綁定強平台／強合夥人＋靠專業口碑溢價」，善用【${params.primaryXi}】行資源放大槓桿，大筆支出與合作務必先確認現金流。`
+  }`;
+
+  const loveAndSocialGuide = `在感情與核心人脈上，${params.dayMasterStem}${dm.element}配人類圖「${params.hdAuthority}」提醒你：所有重要關係與合夥決策，都別在情緒高點或為了顧面子當場答應。今年十脈最需要補防線的維度在【${params.weakestDim}】，與其花力氣討好消耗型社交，不如把時間集中留給能與你同頻成長、做事有交代、且帶【${params.primaryXi}】氣場的少數真貴人。`;
+
+  const vedicNote =
+    params.vedicMahadasha && params.vedicAntardasha
+      ? `印度吠陀大運正處「${params.vedicMahadasha} × ${params.vedicAntardasha}」`
+      : "印度月宿節律平穩推進";
+  const profNote = params.profectionHouse
+    ? `希臘歲運啟動第 ${params.profectionHouse} 宮（主星 ${params.profectionLord || "年度主星"}）`
+    : "西洋行運穩步推進";
+  const annualRhythmAndWellness = `${params.targetYear} 年的時間軸上，${profNote}、${vedicNote}${params.sadeSatiLabel ? `（土星狀態：${params.sadeSatiLabel}）` : ""}${params.mercuryPhaseLabel ? `，近期水星處於「${params.mercuryPhaseLabel}」` : ""}。身心保養方面，今年最該留意【${params.watchElement}】行過勞訊號，日常建議直接落實：${wellness.practicalRoutine}，重要辦公或談判優先借勢利方【${params.auspiciousDirection}】。`;
+
+  const quickCheckpoints = [
+    `放大主場：優先把主力投入「${params.strongestDim}」，善用【${params.primaryXi}】行資源與【${params.auspiciousDirection}】方位借勢。`,
+    `決策濾網：重大簽約、跳槽或合夥前，一律先過人類圖「${params.hdAuthority}」檢核，絕不倉促拍板。`,
+    `風險止損：針對十脈偏弱的「${params.weakestDim}」提前設好停損線與緩衝金，避開人情壓力決策。`,
+    `身心回血：每週固定落實【${params.watchElement}】行回血習慣（${wellness.practicalRoutine.slice(0, 32)}…）${params.hdVariablesCode ? `（對齊你的四箭頭生活碼 ${params.hdVariablesCode}）` : ""}，狀態穩了判斷自然準。`,
+  ];
+
+  return {
+    coreEdge,
+    wealthAndCareerPlaybook,
+    loveAndSocialGuide,
+    annualRhythmAndWellness,
+    quickCheckpoints,
+  };
 }
 
 export function getDayMasterVernacular(stem: string): DayMasterVernacularProfile {

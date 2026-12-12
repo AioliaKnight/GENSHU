@@ -32,6 +32,11 @@
   --accent-jade-bg: rgba(26, 107, 82, 0.09);
   --accent-cyan: #29527a;        /* 礦物黛藍 */
   --accent-cyan-bg: rgba(41, 82, 122, 0.09);
+  --accent-indigo: var(--accent-cyan);
+  --accent-indigo-bg: var(--accent-cyan-bg);
+  --bg-elevated: var(--bg-card-elevated);
+  --bg-muted: var(--bg-track);
+  --border-soft: var(--border-subtle);
   --accent-ochre: #8c4d19;       /* 暖檀赭石 */
   --accent-ochre-bg: rgba(140, 77, 25, 0.09);
 
@@ -70,6 +75,11 @@
   --accent-jade-bg: rgba(107, 196, 166, 0.12);
   --accent-cyan: #85b8e0;
   --accent-cyan-bg: rgba(133, 184, 224, 0.12);
+  --accent-indigo: var(--accent-cyan);
+  --accent-indigo-bg: var(--accent-cyan-bg);
+  --bg-elevated: var(--bg-card-elevated);
+  --bg-muted: var(--bg-track);
+  --border-soft: var(--border-subtle);
   --accent-ochre: #e2a765;
   --accent-ochre-bg: rgba(226, 167, 101, 0.12);
 

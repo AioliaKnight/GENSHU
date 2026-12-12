@@ -1609,6 +1609,13 @@ export interface UnifiedAnalysisResponse {
     smartArbitration?: SmartArbitrationSummary;
     consistencyAudit?: ConsistencyAuditSummary;
     executiveSummary: string;
+    userLifeSynthesis?: {
+      coreEdge: string;
+      wealthAndCareerPlaybook: string;
+      loveAndSocialGuide: string;
+      annualRhythmAndWellness: string;
+      quickCheckpoints: string[];
+    };
     dimensions: CrossVerificationItem[];
   };
 }

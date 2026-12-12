@@ -1,4 +1,4 @@
-import { buildCrossVerificationSummaryVernacular } from "../data/vernacularNarrativeDB";
+import { buildCrossVerificationSummaryVernacular, buildUserLifeSynthesis } from "../data/vernacularNarrativeDB";
 import { Lunar, Solar } from "lunar-typescript";
 import { findZiWeiPalace } from "../data/ziweiSynthesisDB";
 import type {
@@ -185,6 +185,7 @@ export function buildCrossVerification(
     annualProfection?: HellenisticProfection;
     vedicNakshatra?: VedicNakshatraInfo;
     birthRune?: BirthRuneProfile;
+    userName?: string;
   }
 ): UnifiedAnalysisResponse["crossVerification"] {
   const fengShui = extras?.fengShui;
@@ -1234,6 +1235,35 @@ export function buildCrossVerification(
       overallResonanceScore,
       strongestDimLabel: [...dimensions].sort((a, b) => (b.weightedScore ?? 0) - (a.weightedScore ?? 0))[0]?.dimension || "事業推進",
       weakestDimLabel: [...dimensions].sort((a, b) => (a.weightedScore ?? 0) - (b.weightedScore ?? 0))[0]?.dimension || "健康精力",
+      seedKey: `${bazi.dayMaster.gan}-${targetYear}-${overallResonanceScore}-${(findZiWeiPalace(ziwei.palaces, "命宮")?.majorStars || []).map((s) => s.name).join("")}`,
+    }),
+    userLifeSynthesis: buildUserLifeSynthesis({
+      userName: extras?.userName || "你",
+      targetYear,
+      dayMasterStem: bazi.dayMaster.gan,
+      isStrong: bazi.dayMaster.strengthScore >= 52,
+      primaryXi: bazi.dayMaster.xiYong[0] || "木",
+      watchElement: (["木", "火", "土", "金", "水"] as const).slice().sort((a, b) => (bazi.elements[b]?.weight || 0) - (bazi.elements[a]?.weight || 0))[0] || "火",
+      ziweiMingStar: (findZiWeiPalace(ziwei.palaces, "命宮")?.majorStars || []).map((s) => s.name).join("・") || "空宮借對宮",
+      sunSign: natalChart?.sunSign || western.sunSign,
+      ascSign: natalChart?.ascendantSign || western.ascendantApprox,
+      hdType: humanDesign?.type || "生產者",
+      hdAuthority: humanDesign?.authority || "內在直覺權威",
+      hdVariablesCode: humanDesign?.variables?.code,
+      hdEnvName: humanDesign?.variables?.environment?.name,
+      lifePathNumber: numerology?.lifePathNumber,
+      currentPinnacle: numerology?.pinnacles?.find((pin) => pin.isCurrent),
+      profectionHouse: annualProfection?.activatedHouse,
+      profectionLord: annualProfection?.timeLord,
+      profectionAdvice: annualProfection?.lordActivationAdvice,
+      vedicMahadasha: vedicNakshatra?.vimshottari?.mahadashaRuler,
+      vedicAntardasha: vedicNakshatra?.vimshottari?.antardashaRuler,
+      sadeSatiLabel: vedicNakshatra?.sadeSati?.labelZh,
+      mercuryPhaseLabel: natalChart?.liveTransits?.retrogradeRadar?.mercury?.statusBadge,
+      auspiciousDirection: qimen.auspiciousDirection,
+      strongestDim: [...dimensions].sort((a, b) => (b.weightedScore ?? 0) - (a.weightedScore ?? 0))[0]?.dimension || "事業官祿",
+      weakestDim: [...dimensions].sort((a, b) => (a.weightedScore ?? 0) - (b.weightedScore ?? 0))[0]?.dimension || "壓力健康",
+      actionPosture: overallActionPosture,
     }),
     dimensions,
   };
@@ -1285,6 +1315,7 @@ export function runUnifiedAnalysis(input: BirthInput): UnifiedAnalysisResponse {
       annualProfection,
       vedicNakshatra,
       birthRune,
+      userName: normalizedInput.name,
     }
   );
   const masterSynthesis = buildMasterSynthesis({

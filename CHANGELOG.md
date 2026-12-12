@@ -5,6 +5,10 @@
 ## [Unreleased]
 
 ### Upgraded & Redesigned
+- **十脈交叉驗證視覺修復、六維雷達圖與白話命理全書升級 (`globals.css`, `CrossVerificationPanel.tsx`, `vernacularNarrativeDB.ts`, `multiSystemEngine.ts`)**：
+  - 修復 `globals.css` 日夜間主題缺失之 `--accent-indigo`、`--accent-indigo-bg`、`--bg-elevated`、`--bg-muted`、`--border-soft` 語意變數，根治西方五脈能量條、靛藍圓點與反證框線在部分裝置無法顯示的問題。
+  - 於 `CrossVerificationPanel.tsx` 首屏新增「**六維東西共振雷達圖（SVG）**」與免付費解鎖的「**給你的十脈白話命理全書**」（涵蓋核心底牌、事業財富實戰節奏、感情人際邊界、流年時間軸與身心回血＋4 項年度必做檢核點）。
+  - 擴充 `src/lib/data/vernacularNarrativeDB.ts`：新增紫微 14 主星白話風格庫（`ZIWEI_MING_VERNACULAR_DB`）、12 星座行為能量庫（`ZODIAC_ENERGY_VERNACULAR_DB`）與確定性防重複語料輪替（`pickVernacularVariant`），同步更新快取 Schema 驗證與第 21 項多樣性回歸測試（`21/21` 通過）。
 - **全十脈 GitHub 2026 開源專案深度研究與演算法整合升級**：
   - **人類圖四箭頭生活變數系統（`humanDesignEngine.ts`, `HumanDesignPanel.tsx`）**：參考 `artvitu/human-design-mcp` 與 `dturkuler/humandesign_api`，實算 64 閘門 → 6 爻 → 6 色（Color）→ 6 音（Tone）幾何精度，完整輸出四箭頭變數碼（如 `PRL DRR`）與 PHS 消化吸收、最旺環境、天生視角、核心動機四大白話指南。
   - **印度吠陀 Vimshottari 大運 × 流年次運（`fengShuiAndCyclesEngine.ts`, `NatalChartPanel.tsx`）**：參考 `northtara/jyotishganit`、`prisriorg/jyotish` 與 `RoxyAPI/jyotish-vedic-astrology-app`，依恆星月亮宿度餘數實算 120 年大運（Mahadasha）與流年次運（Antardasha / Bhukti）雙星區間與白話聯動建議。

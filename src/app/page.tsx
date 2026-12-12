@@ -268,7 +268,8 @@ export default function HomePage() {
           Boolean(cached?.humanDesign?.variables?.code) &&
           Boolean(cached?.numerology?.pinnacles?.length) &&
           Boolean(cached?.vedicNakshatra?.vimshottari?.antardashaRuler) &&
-          Boolean(cached?.annualProfection?.lordActivationAdvice)
+          Boolean(cached?.annualProfection?.lordActivationAdvice) &&
+          Boolean(cached?.crossVerification?.userLifeSynthesis?.coreEdge)
       );
       if (cached && isFreshSchema) {
         setAnalysis(cached);

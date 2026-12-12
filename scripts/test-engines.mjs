@@ -721,6 +721,31 @@ await test("20. GitHub Ten-System Deep Upgrades: HD 4-Arrow Variables, Numerolog
   assert.ok(Boolean(vim?.combinedAdvice?.includes("大運 ×")), "Vimshottari must synthesize combined Mahadasha x Antardasha advice");
 });
 
+await test("21. User-Oriented Ten-System Life Synthesis & Vernacular Text Diversity Across Distinct Charts", async () => {
+  const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
+  const chartA = runUnifiedAnalysis(sampleInput);
+  const chartB = runUnifiedAnalysis({
+    ...sampleInput,
+    name: "林雅婷",
+    date: "1996-11-05",
+    time: "21:15",
+    gender: "female",
+  });
+
+  const synA = chartA.crossVerification.userLifeSynthesis;
+  const synB = chartB.crossVerification.userLifeSynthesis;
+  assert.ok(Boolean(synA && synB), "Both charts must generate userLifeSynthesis");
+  assert.ok(synA.coreEdge.length >= 40 && synA.wealthAndCareerPlaybook.length >= 40, "Synthesis sections must have rich plain-language prose");
+  assert.equal(synA.quickCheckpoints.length, 4, "Must provide 4 actionable quickCheckpoints");
+  assert.notEqual(synA.coreEdge, synB.coreEdge, "coreEdge must differ across distinct charts (zero boilerplate)");
+  assert.notEqual(synA.annualRhythmAndWellness, synB.annualRhythmAndWellness, "annualRhythmAndWellness must differ across distinct charts");
+  assert.notEqual(
+    chartA.crossVerification.executiveSummary,
+    chartB.crossVerification.executiveSummary,
+    "Cross-verification executiveSummary must vary across distinct charts"
+  );
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);
