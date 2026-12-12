@@ -262,7 +262,9 @@ export default function HomePage() {
           Boolean(cached?.vedicNakshatra?.navamshaMoon) &&
           Boolean(cached?.vedicNakshatra?.sadeSati) &&
           Boolean(cached?.ziwei?.flyingSiHua?.mingPalace) &&
-          cached?.crossVerification?.consistencyAudit
+          cached?.crossVerification?.consistencyAudit &&
+          Boolean(cached?.crossVerification?.smartArbitration?.actionDirectives?.length) &&
+          cached?.crossVerification?.algorithmVersion === "v2.0-dim-aligned"
       );
       if (cached && isFreshSchema) {
         setAnalysis(cached);

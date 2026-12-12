@@ -5,6 +5,9 @@
 ## [Unreleased]
 
 ### Upgraded & Redesigned
+- **東西十脈交叉驗證 v2.0 演算法與頁面輸出全面重構 (`multiSystemEngine.ts`, `CrossVerificationPanel.tsx`, `types.ts`)**：
+  - 升級核心演算法至 `v2.0-dim-aligned`：修正過往全局均分相抵失真，改以六大維度逐維對齊計算真實「六維東西同頻率（`eastWestDimSyncScore`）」；新增每維度加權標準差「離散度（`dispersion`）」、最強背書／最嚴警示來源、十脈各自的「共識對齊度（`consensusAlignment`）」與 3 條結合人類圖權威／即時水逆／土星週期的白話行動鐵律（`actionDirectives`）。
+  - 獨立模組化並重新設計 `src/components/panels/CrossVerificationPanel.tsx`：導入新東方藝廊視覺與三頁籤 Framer Motion 分段工作台（六維全景剖析／6×10 互動熱力矩陣／十脈權重與零矛盾稽核）；各維度預設收合 10 系統投票明細以大幅降低閱讀壓迫感，並於 `page.tsx` 快取驗證與 `test-engines.mjs` 新增第 19 項回歸測試（`19/19` 通過）。
 - **技術棧與核心依賴全面升級（Next.js 16 + Turbopack + Tailwind CSS 4.3）**：
   - 升級核心框架與依賴：`next` `15.5.29` → `16.5.1`（啟用 Turbopack 正式建置）、`tailwindcss` / `@tailwindcss/postcss` `4.1.8` → `4.3.5`、`lucide-react` `0.511.0` → `1.91.0`、`framer-motion` `15.0.1` → `15.0.2`、`@radix-ui/react-dialog` & `react-popover` `1.3.2` → `1.3.4`、`lunar-typescript` `1.8.7` → `1.8.8`。
   - 移除 `src/app/opengraph-image.tsx` 已棄用的 `edge` runtime，全面對齊 Next.js 16 Node.js runtime 與 `tsconfig.json` React 19 `react-jsx` 自動轉換，並擴充 `next.config.ts` 的 `optimizePackageImports`。

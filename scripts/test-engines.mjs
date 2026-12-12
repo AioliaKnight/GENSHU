@@ -659,6 +659,36 @@ await test("18. Live Mercury Retrograde & 8-Planet Retrograde Radar (NASA Epheme
   assert.ok(Boolean(retroCheck.mercury.currentWindow?.endDate), "Retrograde window must include endDate");
 });
 
+await test("19. Ten-System Cross-Verification v2.0: 6D East-West Dim Sync, Dispersion, Plain Advice, Consensus Alignment & Directives", async () => {
+  const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
+  const res = runUnifiedAnalysis(sampleInput);
+  const cv = res.crossVerification;
+
+  assert.equal(cv.algorithmVersion, "v2.0-dim-aligned", "Cross-Verification must report algorithmVersion v2.0-dim-aligned");
+  assert.ok(
+    typeof cv.eastWestDimSyncScore === "number" && cv.eastWestDimSyncScore >= 38 && cv.eastWestDimSyncScore <= 99,
+    "eastWestDimSyncScore must be computed in [38, 99]"
+  );
+
+  for (const dim of cv.dimensions) {
+    assert.ok(typeof dim.dispersion === "number" && dim.dispersion >= 0, `Dimension ${dim.dimension} must compute non-negative dispersion`);
+    assert.ok(Boolean(dim.plainActionAdvice && dim.plainActionAdvice.length >= 16), `Dimension ${dim.dimension} must include concrete plainActionAdvice`);
+    assert.ok(Boolean(dim.strongestVoice), `Dimension ${dim.dimension} must identify strongestVoice`);
+    assert.ok(Boolean(dim.sharpestDissent), `Dimension ${dim.dimension} must identify sharpestDissent`);
+  }
+
+  assert.equal(cv.systemSummaries?.length, 10, "Must provide 10 system summaries");
+  for (const sys of cv.systemSummaries || []) {
+    assert.ok(
+      typeof sys.consensusAlignment === "number" && sys.consensusAlignment >= 40 && sys.consensusAlignment <= 100,
+      `System ${sys.name} must compute consensusAlignment in [40, 100]`
+    );
+  }
+
+  assert.equal(cv.smartArbitration?.actionDirectives?.length, 3, "smartArbitration must provide exactly 3 concrete actionDirectives");
+  assert.ok(Boolean(cv.smartArbitration?.divergenceSummary && cv.smartArbitration.divergenceSummary.length >= 12), "smartArbitration must include divergenceSummary");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

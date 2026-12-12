@@ -738,6 +738,8 @@ export interface SmartArbitrationSummary {
   topBlindSpotDimension: string;
   topBlindSpotSummary: string;
   adaptiveWeightSummary: string;
+  actionDirectives?: string[];
+  divergenceSummary?: string;
 }
 
 export interface CrossSystemVote {
@@ -760,6 +762,7 @@ export interface CrossSystemSummary {
   weightPct: number;
   tone: "偏吉順勢" | "平穩中性" | "須防張力";
   headline: string;
+  consensusAlignment?: number; // 0-100: agreement with 10-system weighted consensus
 }
 
 export interface CrossVerificationItem {
@@ -771,6 +774,10 @@ export interface CrossVerificationItem {
   eastAvg?: number; // 0-100
   westAvg?: number; // 0-100
   eastWestStatus?: "東西同頻" | "東強西緩" | "西強東緩" | "東西分歧";
+  dispersion?: number; // weighted standard deviation across voting systems
+  plainActionAdvice?: string; // crisp plain-language everyday action rule
+  strongestVoice?: string;
+  sharpestDissent?: string;
   consensusVerdict: string;
   counterEvidence: string;
   votes?: CrossSystemVote[];
@@ -1553,6 +1560,8 @@ export interface UnifiedAnalysisResponse {
     eastAvgScore?: number;
     westAvgScore?: number;
     eastWestSyncScore?: number;
+    eastWestDimSyncScore?: number;
+    algorithmVersion?: string;
     precisionIndex?: number;
     precisionNote?: string;
     systemSummaries?: CrossSystemSummary[];

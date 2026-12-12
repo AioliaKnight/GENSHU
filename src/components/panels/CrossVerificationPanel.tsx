@@ -1,0 +1,1063 @@
+"use client";
+
+import React, { useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import type {
+  CrossSystemKey,
+  CrossSystemSummary,
+  CrossSystemVote,
+  CrossVerificationItem,
+  UnifiedAnalysisResponse,
+} from "@/lib/types";
+import { hasFeatureAccess, type PlanTier } from "@/lib/entitlements";
+import { PaywallGate } from "@/components/common/PaywallGate";
+import { AppDialog } from "@/components/common/AppDialog";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  ChevronDown,
+  Compass,
+  Download,
+  Grid3X3,
+  Layers,
+  Scale,
+  ShieldCheck,
+  Sparkles,
+  Target,
+  Zap,
+} from "lucide-react";
+
+const MATRIX_SYSTEMS: { key: CrossSystemKey; short: string; camp: "東" | "西" }[] = [
+  { key: "bazi", short: "八字", camp: "東" },
+  { key: "ziwei", short: "紫微", camp: "東" },
+  { key: "nameology", short: "姓名", camp: "東" },
+  { key: "qimen", short: "奇門", camp: "東" },
+  { key: "fengShui", short: "風水", camp: "東" },
+  { key: "natalChart", short: "星盤", camp: "西" },
+  { key: "humanDesign", short: "人類圖", camp: "西" },
+  { key: "natalTarot", short: "塔羅", camp: "西" },
+  { key: "vedicNakshatra", short: "月宿", camp: "西" },
+  { key: "numerologyRunes", short: "靈數盧恩", camp: "西" },
+];
+
+type CrossDeskTab = "dimensions" | "matrix" | "systems";
+
+function ResonanceDualRingGauge({
+  resonance,
+  eastWestSync,
+}: {
+  resonance: number;
+  eastWestSync: number;
+}) {
+  const outerR = 46;
+  const innerR = 34;
+  const outerC = 2 * Math.PI * outerR;
+  const innerC = 2 * Math.PI * innerR;
+  const outerOff = outerC * (1 - Math.max(0, Math.min(100, resonance)) / 100);
+  const innerOff = innerC * (1 - Math.max(0, Math.min(100, eastWestSync)) / 100);
+
+  return (
+    <div className="flex flex-col items-center gap-2 shrink-0">
+      <div className="relative w-[132px] h-[132px]">
+        <svg
+          viewBox="0 0 120 120"
+          className="w-full h-full -rotate-90 select-none"
+          role="img"
+          aria-label="十脈雙環共振羅盤"
+        >
+          <circle cx="60" cy="60" r={outerR} fill="none" stroke="var(--bg-track)" strokeWidth="7" />
+          <circle cx="60" cy="60" r={innerR} fill="none" stroke="var(--bg-track)" strokeWidth="5.5" />
+          <circle
+            cx="60"
+            cy="60"
+            r={outerR}
+            fill="none"
+            stroke="var(--accent-gold)"
+            strokeWidth="7"
+            strokeLinecap="round"
+            strokeDasharray={outerC}
+            strokeDashoffset={outerOff}
+            className="animate-gauge-draw"
+          />
+          <circle
+            cx="60"
+            cy="60"
+            r={innerR}
+            fill="none"
+            stroke="var(--accent-jade)"
+            strokeWidth="5.5"
+            strokeLinecap="round"
+            strokeDasharray={innerC}
+            strokeDashoffset={innerOff}
+            className="animate-gauge-draw"
+          />
+        </svg>
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+          <span className="text-[10px] tracking-wider text-[var(--text-muted)] font-medium">
+            綜合共振
+          </span>
+          <span className="text-2xl font-mono font-extrabold tone-gold leading-none mt-0.5">
+            {resonance}
+          </span>
+          <span className="text-[10px] tone-jade font-mono font-bold mt-1">
+            同頻 {eastWestSync}%
+          </span>
+        </div>
+      </div>
+      <div className="flex items-center gap-3 text-[10.5px] text-[var(--text-muted)]">
+        <span className="inline-flex items-center gap-1">
+          <span className="w-2 h-2 rounded-full bg-[var(--accent-gold)]" />
+          外環共振
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="w-2 h-2 rounded-full bg-[var(--accent-jade)]" />
+          內環同頻
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function DimensionCardV2({ item }: { item: CrossVerificationItem }) {
+  const [expanded, setExpanded] = useState(false);
+  const wScore = item.weightedScore ?? item.confidence;
+  const agree = item.agreementRate ?? item.confidence;
+  const dispersion = item.dispersion;
+  const eastAvg = item.eastAvg ?? wScore;
+  const westAvg = item.westAvg ?? wScore;
+  const voteCount = item.votes?.length ?? item.evidences.length;
+
+  const ewClass =
+    item.eastWestStatus === "東西同頻"
+      ? "pill-jade"
+      : item.eastWestStatus === "東西分歧"
+      ? "pill-cinnabar"
+      : "pill-indigo";
+
+  const signalClass =
+    item.signalType === "強共識信號"
+      ? "pill-jade"
+      : item.signalType === "矛盾信號"
+      ? "pill-cinnabar"
+      : "pill-gold";
+
+  const barGradient =
+    item.signalType === "強共識信號"
+      ? "linear-gradient(90deg, var(--accent-jade), var(--accent-gold))"
+      : item.signalType === "矛盾信號"
+      ? "linear-gradient(90deg, var(--accent-cinnabar), var(--accent-ochre))"
+      : "linear-gradient(90deg, var(--accent-gold), var(--accent-indigo))";
+
+  return (
+    <article className="surface-card rounded-2xl p-5 flex flex-col justify-between gap-4 card-interactive">
+      <div className="space-y-3.5">
+        {/* Top Row: Dimension Title + Pills + Score */}
+        <div className="flex items-start justify-between gap-3">
+          <div className="space-y-1.5 min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h4 className="font-serif-editorial font-bold text-lg tracking-tight">
+                {item.dimension}
+              </h4>
+              {item.eastWestStatus && (
+                <span className={`text-[10.5px] px-2 py-0.5 rounded-full font-semibold ${ewClass}`}>
+                  {item.eastWestStatus}
+                </span>
+              )}
+              <span className={`text-[10.5px] px-2 py-0.5 rounded-full font-semibold ${signalClass}`}>
+                {item.signalType}
+              </span>
+            </div>
+            <div className="flex items-center gap-2.5 text-[11.5px] text-[var(--text-muted)] flex-wrap">
+              <span>
+                共識一致率 <strong className="font-mono text-[var(--text-main)]">{agree}%</strong>
+              </span>
+              {dispersion !== undefined && (
+                <span>
+                  離散度 <strong className="font-mono text-[var(--text-main)]">±{dispersion}</strong>
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="text-right shrink-0">
+            <div className="text-2xl font-mono font-extrabold tone-gold leading-none">
+              {wScore}
+            </div>
+            <div className="text-[10px] text-[var(--text-muted)] mt-1">加權均分</div>
+          </div>
+        </div>
+
+        {/* Score Bar + East/West Micro Balance */}
+        <div className="space-y-2">
+          <div className="h-2 rounded-full bar-track overflow-hidden">
+            <div
+              className="h-full rounded-full animate-bar-reveal"
+              style={{ width: `${wScore}%`, background: barGradient }}
+            />
+          </div>
+          <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
+            <span className="inline-flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)]" />
+              東方五脈 <strong className="text-[var(--text-main)]">{eastAvg}</strong>
+            </span>
+            <span className="text-[10.5px]">
+              差值 {Math.abs(eastAvg - westAvg)} 分
+            </span>
+            <span className="inline-flex items-center gap-1">
+              西方五脈 <strong className="text-[var(--text-main)]">{westAvg}</strong>
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-indigo)]" />
+            </span>
+          </div>
+        </div>
+
+        {/* Plain-Language Consensus Verdict */}
+        <p className="editorial-prose text-[13.5px] leading-relaxed text-[var(--text-main)]">
+          {item.consensusVerdict}
+        </p>
+
+        {/* Actionable Plain Advice */}
+        {item.plainActionAdvice && (
+          <div className="rounded-xl px-3.5 py-2.5 surface-elevated border border-[var(--border-subtle)] space-y-1">
+            <div className="flex items-center gap-1.5 text-[11px] font-bold tone-jade">
+              <Target className="w-3.5 h-3.5 shrink-0" />
+              <span>白話行動指南</span>
+            </div>
+            <p className="text-xs leading-relaxed text-[var(--text-main)]">
+              {item.plainActionAdvice}
+            </p>
+          </div>
+        )}
+
+        {/* Counter-Evidence & Voices */}
+        <div className="rounded-xl px-3.5 py-2.5 border-l-2 border-[var(--accent-cinnabar)] bg-[var(--bg-elevated)]/70 space-y-1.5">
+          <div className="flex items-start gap-2 text-[11.5px] leading-relaxed text-[var(--text-muted)]">
+            <Scale className="w-3.5 h-3.5 shrink-0 mt-0.5 tone-cinnabar" />
+            <span>{item.counterEvidence}</span>
+          </div>
+          {(item.strongestVoice || item.sharpestDissent) && (
+            <div className="flex items-center gap-2 flex-wrap pt-0.5 text-[10.5px]">
+              {item.strongestVoice && (
+                <span className="px-2 py-0.5 rounded-md pill-jade font-medium">
+                  最強背書：{item.strongestVoice}
+                </span>
+              )}
+              {item.sharpestDissent && (
+                <span className="px-2 py-0.5 rounded-md pill-cinnabar font-medium">
+                  最嚴警示：{item.sharpestDissent}
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Expandable 10-System Votes Drawer (Collapsed by Default) */}
+      <div className="pt-2 border-t border-[var(--border-subtle)]">
+        <button
+          type="button"
+          onClick={() => setExpanded((prev) => !prev)}
+          className="w-full flex items-center justify-between text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors py-1"
+          aria-expanded={expanded}
+        >
+          <span>
+            {expanded ? "收合" : "展開"}十脈逐項投票明細（{voteCount} 系統）
+          </span>
+          <ChevronDown
+            className={`w-4 h-4 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
+          />
+        </button>
+
+        <AnimatePresence initial={false}>
+          {expanded && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
+              className="overflow-hidden"
+            >
+              <div className="space-y-1.5 pt-2.5">
+                {item.votes && item.votes.length > 0
+                  ? item.votes.map((v, idx) => (
+                      <div
+                        key={`${v.systemKey}-${idx}`}
+                        className="surface-elevated rounded-xl px-3 py-2 text-xs space-y-1"
+                      >
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <div className="flex items-center gap-1.5">
+                            <span className="font-bold text-[var(--text-main)]">{v.system}</span>
+                            <span className="text-[10px] px-1.5 py-0.5 rounded surface-card text-[var(--text-muted)] font-mono">
+                              權重 {v.weight}%
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                                v.polarity === "利好"
+                                  ? "pill-jade"
+                                  : v.polarity === "警示"
+                                  ? "pill-cinnabar"
+                                  : "pill-gold"
+                              }`}
+                            >
+                              {v.polarity} {v.score}
+                            </span>
+                            <span className="text-[10.5px] text-[var(--text-muted)]">
+                              {v.basis}
+                            </span>
+                          </div>
+                        </div>
+                        <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                          {v.finding}
+                        </p>
+                      </div>
+                    ))
+                  : item.evidences.map((ev, idx) => (
+                      <div
+                        key={idx}
+                        className="surface-elevated rounded-xl px-3 py-2 text-xs space-y-0.5"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-bold text-[var(--text-main)]">{ev.system}</span>
+                          <span className="text-[10.5px] text-[var(--text-muted)]">{ev.basis}</span>
+                        </div>
+                        <p className="text-[11.5px] text-[var(--text-muted)]">{ev.finding}</p>
+                      </div>
+                    ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </article>
+  );
+}
+
+function SystemLeaderboardColumn({
+  title,
+  subtitle,
+  accentClass,
+  systems,
+}: {
+  title: string;
+  subtitle: string;
+  accentClass: string;
+  systems: CrossSystemSummary[];
+}) {
+  return (
+    <div className="surface-card rounded-2xl p-5 space-y-4">
+      <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]">
+        <h4 className={`font-serif-editorial font-bold text-base ${accentClass}`}>{title}</h4>
+        <span className="text-[11px] text-[var(--text-muted)]">{subtitle}</span>
+      </div>
+      <div className="space-y-3">
+        {systems.map((sys) => {
+          const toneClass =
+            sys.tone === "偏吉順勢"
+              ? "pill-jade"
+              : sys.tone === "須防張力"
+              ? "pill-cinnabar"
+              : "pill-gold";
+
+          return (
+            <div
+              key={sys.systemKey}
+              className="surface-elevated rounded-xl p-3.5 space-y-2 border border-[var(--border-subtle)]"
+            >
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="flex items-center gap-2">
+                  <span className="font-bold text-sm text-[var(--text-main)]">{sys.name}</span>
+                  <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${toneClass}`}>
+                    {sys.tone}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 text-[11px] font-mono">
+                  <span className="text-[var(--text-muted)]">權重 {sys.weightPct}%</span>
+                  <span className="font-extrabold tone-gold">{sys.avgScore} 分</span>
+                </div>
+              </div>
+
+              <div className="h-1.5 rounded-full bar-track overflow-hidden">
+                <div
+                  className="h-full rounded-full animate-bar-reveal"
+                  style={{
+                    width: `${sys.avgScore}%`,
+                    background:
+                      sys.tone === "偏吉順勢"
+                        ? "var(--accent-jade)"
+                        : sys.tone === "須防張力"
+                        ? "var(--accent-cinnabar)"
+                        : "var(--accent-gold)",
+                  }}
+                />
+              </div>
+
+              <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--text-muted)]">
+                <span className="truncate">{sys.headline}</span>
+                {sys.consensusAlignment !== undefined && (
+                  <span className="shrink-0 font-mono text-[10.5px] px-1.5 py-0.5 rounded surface-card">
+                    對齊 {sys.consensusAlignment}%
+                  </span>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export function CrossVerificationPanel({
+  data,
+  tier,
+  onUpgradeClick,
+}: {
+  data: UnifiedAnalysisResponse;
+  tier: PlanTier;
+  onUpgradeClick: () => void;
+}) {
+  const cv = data.crossVerification;
+  const canExport = hasFeatureAccess(tier, "json_export");
+  const [deskTab, setDeskTab] = useState<CrossDeskTab>("dimensions");
+  const [signalFilter, setSignalFilter] = useState<"all" | "strong" | "divergent">("all");
+  const [auditExpanded, setAuditExpanded] = useState(false);
+  const [selectedCell, setSelectedCell] = useState<{
+    dimension: string;
+    vote: CrossSystemVote;
+  } | null>(null);
+
+  const downloadFullJson = () => {
+    if (!canExport) {
+      onUpgradeClick();
+      return;
+    }
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `mingli-cross-verification-${data.meta.targetYear}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const strongCount = cv.dimensions.filter((d) => d.signalType === "強共識信號").length;
+  const divergentCount = cv.dimensions.filter(
+    (d) => d.signalType === "矛盾信號" || d.eastWestStatus === "東西分歧"
+  ).length;
+  const dimSync = cv.eastWestDimSyncScore ?? cv.eastWestSyncScore ?? 78;
+  const eastScore = cv.eastAvgScore ?? cv.overallResonanceScore;
+  const westScore = cv.westAvgScore ?? cv.overallResonanceScore;
+  const eastWestDiff = Math.abs(eastScore - westScore);
+  const eastWestComment =
+    eastWestDiff <= 5
+      ? "東方格局與西方星象高度一致，今年方向明確，順勢推進勝率高。"
+      : eastScore > westScore
+      ? `東方五脈領先西方 ${eastWestDiff} 分：流年現實機會強於內在心理準備，建議先卡位再邊走邊調。`
+      : `西方五脈領先東方 ${eastWestDiff} 分：內在潛能與直覺走在前頭，現實外部條件需要多一點耐心鋪墊。`;
+
+  const matchesFilter = (d: CrossVerificationItem) => {
+    if (signalFilter === "strong") return d.signalType === "強共識信號";
+    if (signalFilter === "divergent") {
+      return d.signalType === "矛盾信號" || d.eastWestStatus === "東西分歧";
+    }
+    return true;
+  };
+
+  const freeDimensions = useMemo(
+    () => cv.dimensions.slice(0, 3).filter(matchesFilter),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [cv.dimensions, signalFilter]
+  );
+  const proDimensions = useMemo(
+    () => cv.dimensions.slice(3).filter(matchesFilter),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [cv.dimensions, signalFilter]
+  );
+
+  const eastSystems = useMemo(
+    () => (cv.systemSummaries || []).filter((s) => s.camp === "東方"),
+    [cv.systemSummaries]
+  );
+  const westSystems = useMemo(
+    () => (cv.systemSummaries || []).filter((s) => s.camp === "西方"),
+    [cv.systemSummaries]
+  );
+
+  const deskTabs: { id: CrossDeskTab; label: string; icon: React.ReactNode; badge?: string }[] = [
+    {
+      id: "dimensions",
+      label: "六維全景剖析",
+      icon: <Layers className="w-3.5 h-3.5" />,
+      badge: `${cv.dimensions.length}`,
+    },
+    {
+      id: "matrix",
+      label: "6×10 熱力矩陣",
+      icon: <Grid3X3 className="w-3.5 h-3.5" />,
+    },
+    {
+      id: "systems",
+      label: "十脈權重與稽核",
+      icon: <ShieldCheck className="w-3.5 h-3.5" />,
+      badge: cv.consistencyAudit
+        ? `${cv.consistencyAudit.passedCount}/${cv.consistencyAudit.totalChecks}`
+        : undefined,
+    },
+  ];
+
+  return (
+    <div className="space-y-6">
+      {/* 1. Executive Verdict Hero */}
+      <section className="surface-card antique-frame rounded-3xl p-5 sm:p-7 space-y-5">
+        <div className="flex items-start justify-between gap-3 flex-wrap">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-[11px] font-semibold tracking-wider px-2.5 py-0.5 rounded-full pill-gold inline-flex items-center gap-1">
+                <Sparkles className="w-3 h-3" />
+                東西十脈交叉驗證
+              </span>
+              {cv.algorithmVersion && (
+                <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                  六維對齊引擎 v2.0
+                </span>
+              )}
+            </div>
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-tight">
+              {cv.smartArbitration
+                ? `年度總定調：${cv.smartArbitration.overallActionPosture}`
+                : "十脈交叉驗證總覽"}
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            onClick={downloadFullJson}
+            className="px-3.5 py-2 rounded-xl text-xs font-semibold surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors inline-flex items-center gap-1.5"
+          >
+            <Download className="w-3.5 h-3.5" />
+            {canExport ? "匯出 JSON" : "升級匯出 JSON"}
+          </button>
+        </div>
+
+        {data.meta.unknownTimeNotice && (
+          <div className="rounded-xl px-4 py-3 pill-cinnabar text-xs flex items-start gap-2 leading-relaxed">
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+            <span>{data.meta.unknownTimeNotice}</span>
+          </div>
+        )}
+
+        {/* Dual-Ring Gauge + Executive Prose + East/West Balance */}
+        <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
+          <ResonanceDualRingGauge
+            resonance={cv.overallResonanceScore}
+            eastWestSync={dimSync}
+          />
+
+          <div className="flex-1 min-w-0 space-y-4 w-full">
+            <p className="editorial-prose text-sm sm:text-[15px] leading-relaxed text-[var(--text-main)]">
+              {cv.executiveSummary}
+            </p>
+
+            {/* East vs West Balance Bar */}
+            <div className="surface-elevated rounded-2xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
+              <div className="flex items-center justify-between text-xs flex-wrap gap-2">
+                <span className="font-semibold text-[var(--text-main)] inline-flex items-center gap-1.5">
+                  <Compass className="w-3.5 h-3.5 tone-gold" />
+                  東西方陣營對照
+                </span>
+                <span className="font-mono text-[11px] tone-jade font-bold">
+                  六維真實同頻 {dimSync}%
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <div className="flex justify-between text-[11.5px]">
+                    <span className="text-[var(--text-muted)]">東方五脈（八字·紫微·姓名·奇門·風水）</span>
+                    <strong className="font-mono tone-gold">{eastScore}</strong>
+                  </div>
+                  <div className="h-2 rounded-full bar-track overflow-hidden">
+                    <div
+                      className="h-full rounded-full animate-bar-reveal"
+                      style={{ width: `${eastScore}%`, background: "var(--accent-gold)" }}
+                    />
+                  </div>
+                </div>
+                <div className="space-y-1">
+                  <div className="flex justify-between text-[11.5px]">
+                    <span className="text-[var(--text-muted)]">西方五脈（星盤·人類圖·塔羅·月宿·靈數）</span>
+                    <strong className="font-mono tone-indigo">{westScore}</strong>
+                  </div>
+                  <div className="h-2 rounded-full bar-track overflow-hidden">
+                    <div
+                      className="h-full rounded-full animate-bar-reveal"
+                      style={{ width: `${westScore}%`, background: "var(--accent-indigo)" }}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-[12px] text-[var(--text-muted)] leading-relaxed">
+                {eastWestComment}
+              </p>
+            </div>
+
+            {/* 3 Clean KPI Tiles */}
+            <div className="grid grid-cols-3 gap-2.5">
+              <div className="surface-elevated rounded-xl px-3.5 py-2.5 text-center border border-[var(--border-subtle)]">
+                <div className="text-[10.5px] text-[var(--text-muted)]">強共識維度</div>
+                <div className="text-lg font-mono font-extrabold tone-jade mt-0.5">
+                  {strongCount}
+                  <span className="text-xs font-normal text-[var(--text-muted)]"> / 6</span>
+                </div>
+              </div>
+              <div className="surface-elevated rounded-xl px-3.5 py-2.5 text-center border border-[var(--border-subtle)]">
+                <div className="text-[10.5px] text-[var(--text-muted)]">六維同頻率</div>
+                <div className="text-lg font-mono font-extrabold tone-gold mt-0.5">
+                  {dimSync}%
+                </div>
+              </div>
+              <div className="surface-elevated rounded-xl px-3.5 py-2.5 text-center border border-[var(--border-subtle)]">
+                <div className="text-[10.5px] text-[var(--text-muted)]">分歧張力點</div>
+                <div className="text-lg font-mono font-extrabold tone-cinnabar mt-0.5">
+                  {divergentCount}
+                  <span className="text-xs font-normal text-[var(--text-muted)]"> 處</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Smart Arbitration & 3 Action Directives */}
+      {cv.smartArbitration && (
+        <section className="surface-card rounded-3xl p-5 sm:p-6 space-y-5">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <h3 className="font-serif-editorial font-bold text-lg inline-flex items-center gap-2">
+              <Zap className="w-4 h-4 tone-gold" />
+              智慧仲裁與年度行動鐵律
+            </h3>
+            <span className="text-xs text-[var(--text-muted)]">
+              由十脈加權分數與實盤反證自動提煉
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div className="rounded-2xl p-4 surface-elevated border-l-4 border-[var(--accent-jade)] space-y-1.5">
+              <div className="text-[11px] font-bold tone-jade tracking-wide">
+                核心共振紅利（今年最該加碼）
+              </div>
+              <p className="text-sm leading-relaxed text-[var(--text-main)]">
+                <strong>{cv.smartArbitration.topSynergyDimension}：</strong>{cv.smartArbitration.topSynergySummary}
+              </p>
+            </div>
+            <div className="rounded-2xl p-4 surface-elevated border-l-4 border-[var(--accent-cinnabar)] space-y-1.5">
+              <div className="text-[11px] font-bold tone-cinnabar tracking-wide">
+                首要防禦盲區（今年最該設止損）
+              </div>
+              <p className="text-sm leading-relaxed text-[var(--text-main)]">
+                <strong>{cv.smartArbitration.topBlindSpotDimension}：</strong>{cv.smartArbitration.topBlindSpotSummary}
+              </p>
+            </div>
+          </div>
+
+          {cv.smartArbitration.actionDirectives && cv.smartArbitration.actionDirectives.length > 0 && (
+            <div className="space-y-2.5 pt-1">
+              <div className="text-xs font-bold text-[var(--text-muted)] tracking-wide">
+                今年勝率最高的 3 條白話執行鐵律
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {cv.smartArbitration.actionDirectives.map((rule, idx) => (
+                  <div
+                    key={idx}
+                    className="surface-elevated rounded-2xl p-3.5 border border-[var(--border-subtle)] flex items-start gap-2.5"
+                  >
+                    <span className="w-6 h-6 rounded-full pill-gold font-mono font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      {idx + 1}
+                    </span>
+                    <p className="text-xs leading-relaxed text-[var(--text-main)]">{rule}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {cv.smartArbitration.divergenceSummary && (
+            <p className="text-xs text-[var(--text-muted)] leading-relaxed pt-2 border-t border-[var(--border-subtle)]">
+              <strong className="text-[var(--text-main)]">分歧裁決說明：</strong>
+              {cv.smartArbitration.divergenceSummary}
+            </p>
+          )}
+        </section>
+      )}
+
+      {/* 3. Segmented 3-Tab Cross-Verification Desk */}
+      <div className="space-y-4">
+        <div className="flex items-center justify-between gap-3 flex-wrap">
+          <div
+            className="inline-flex items-center gap-1 p-1 rounded-2xl surface-card border border-[var(--border-subtle)]"
+            role="tablist"
+            aria-label="十脈交叉驗證檢視模式"
+          >
+            {deskTabs.map((t) => {
+              const active = deskTab === t.id;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setDeskTab(t.id)}
+                  className={`relative px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors inline-flex items-center gap-1.5 ${
+                    active ? "text-[var(--text-main)]" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="crossDeskTabPill"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-xl surface-elevated shadow-sm border border-[var(--border-subtle)]"
+                    />
+                  )}
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    {t.icon}
+                    <span>{t.label}</span>
+                    {t.badge && (
+                      <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-[var(--bg-track)] text-[var(--text-muted)]">
+                        {t.badge}
+                      </span>
+                    )}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {deskTab === "dimensions" && (
+            <div className="flex items-center gap-1.5 flex-wrap">
+              {(
+                [
+                  { id: "all", label: `全部 (${cv.dimensions.length})` },
+                  { id: "strong", label: `強共識 (${strongCount})` },
+                  { id: "divergent", label: `分歧張力 (${divergentCount})` },
+                ] as const
+              ).map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setSignalFilter(f.id)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                    signalFilter === f.id
+                      ? "btn-imperial"
+                      : "surface-card text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* TAB 1: Six-Dimension Gallery */}
+        {deskTab === "dimensions" && (
+          <div className="space-y-5">
+            {freeDimensions.length === 0 && proDimensions.length === 0 ? (
+              <div className="surface-card rounded-2xl p-8 text-center text-sm text-[var(--text-muted)]">
+                目前篩選條件下沒有符合的維度，請切換回「全部」查看完整六維交叉驗證。
+              </div>
+            ) : (
+              <>
+                {freeDimensions.length > 0 && (
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    {freeDimensions.map((item) => (
+                      <DimensionCardV2 key={item.dimension} item={item} />
+                    ))}
+                  </div>
+                )}
+
+                {proDimensions.length > 0 && (
+                  <PaywallGate
+                    feature="cross_full_dimensions"
+                    tier={tier}
+                    onUpgradeClick={onUpgradeClick}
+                    title="解鎖其餘 3 大人生維度十脈交叉驗證"
+                    description="升級專業版即可檢視感情人際、壓力健康、流年轉折與天賦決策的完整十脈投票與白話行動指南。"
+                    bullets={[
+                      "十脈加權均分、離散度與東西方陣營對照",
+                      "每個維度專屬白話行動建議與實盤反證",
+                      "展開 10 大系統逐項評分與推算依據",
+                    ]}
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between text-xs text-[var(--text-muted)] px-1">
+                        <span className="font-semibold">進階三維交叉剖析（情感 · 流年 · 能量）</span>
+                        <span>展開每張卡片可檢視十脈完整投票</span>
+                      </div>
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        {proDimensions.map((item) => (
+                          <DimensionCardV2 key={item.dimension} item={item} />
+                        ))}
+                      </div>
+                    </div>
+                  </PaywallGate>
+                )}
+              </>
+            )}
+          </div>
+        )}
+
+        {/* TAB 2: 6x10 Interactive Voting Matrix */}
+        {deskTab === "matrix" && (
+          <section className="surface-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <h3 className="font-serif-editorial font-bold text-lg">
+                  6 × 10 東西十脈投票熱力矩陣
+                </h3>
+                <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                  點擊任意分數格即可檢視該系統的推算依據與白話論斷
+                </p>
+              </div>
+              <div className="flex items-center gap-2 text-[11px]">
+                <span className="px-2 py-0.5 rounded-full pill-jade font-semibold">利好 ≥ 75</span>
+                <span className="px-2 py-0.5 rounded-full pill-gold font-semibold">中性 60–74</span>
+                <span className="px-2 py-0.5 rounded-full pill-cinnabar font-semibold">警示 &lt; 60</span>
+              </div>
+            </div>
+
+            <div className="overflow-x-auto -mx-2 px-2">
+              <table className="w-full min-w-[780px] border-separate border-spacing-1.5 text-xs">
+                <thead>
+                  <tr>
+                    <th className="text-left text-[11px] font-semibold text-[var(--text-muted)] px-2 py-1">
+                      人生維度
+                    </th>
+                    <th
+                      colSpan={5}
+                      className="text-center text-[11px] font-bold tone-gold py-1 rounded-lg surface-elevated"
+                    >
+                      東方五脈
+                    </th>
+                    <th
+                      colSpan={5}
+                      className="text-center text-[11px] font-bold tone-indigo py-1 rounded-lg surface-elevated"
+                    >
+                      西方五脈
+                    </th>
+                    <th className="text-center text-[11px] font-semibold text-[var(--text-muted)] px-2 py-1">
+                      加權 / 離散
+                    </th>
+                  </tr>
+                  <tr>
+                    <th />
+                    {MATRIX_SYSTEMS.map((ms) => (
+                      <th
+                        key={ms.key}
+                        className="text-center text-[11px] font-semibold text-[var(--text-muted)] py-1"
+                      >
+                        {ms.short}
+                      </th>
+                    ))}
+                    <th />
+                  </tr>
+                </thead>
+                <tbody>
+                  {cv.dimensions.map((dim) => {
+                    const voteMap = new Map(
+                      (dim.votes || []).map((v) => [v.systemKey, v] as const)
+                    );
+                    return (
+                      <tr key={dim.dimension}>
+                        <td className="font-serif-editorial font-bold text-xs px-2 py-2 whitespace-nowrap">
+                          {dim.dimension}
+                        </td>
+                        {MATRIX_SYSTEMS.map((ms) => {
+                          const v = voteMap.get(ms.key);
+                          if (!v) {
+                            return (
+                              <td
+                                key={ms.key}
+                                className="text-center text-[11px] text-[var(--text-muted)] surface-elevated rounded-xl py-2"
+                              >
+                                —
+                              </td>
+                            );
+                          }
+                          const cellClass =
+                            v.polarity === "利好"
+                              ? "pill-jade"
+                              : v.polarity === "警示"
+                              ? "pill-cinnabar"
+                              : "pill-gold";
+
+                          return (
+                            <td key={ms.key} className="p-0">
+                              <button
+                                type="button"
+                                onClick={() => setSelectedCell({ dimension: dim.dimension, vote: v })}
+                                className={`w-full py-2.5 px-1.5 rounded-xl font-mono font-bold text-xs transition-transform hover:scale-[1.04] active:scale-[0.98] ${cellClass}`}
+                                title={`${v.system} · ${v.polarity} ${v.score}（點擊看詳情）`}
+                              >
+                                {v.score}
+                              </button>
+                            </td>
+                          );
+                        })}
+                        <td className="text-center px-2 py-2 surface-elevated rounded-xl font-mono">
+                          <div className="font-extrabold tone-gold">
+                            {dim.weightedScore ?? dim.confidence}
+                          </div>
+                          {dim.dispersion !== undefined && (
+                            <div className="text-[10px] text-[var(--text-muted)]">
+                              ±{dim.dispersion}
+                            </div>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
+        {/* TAB 3: 10-System Weights & Zero-Conflict Audit */}
+        {deskTab === "systems" && (
+          <div className="space-y-5">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <SystemLeaderboardColumn
+                title="東方五脈陣營"
+                subtitle="格局 · 節氣 · 流年 · 空間"
+                accentClass="tone-gold"
+                systems={eastSystems}
+              />
+              <SystemLeaderboardColumn
+                title="西方五脈陣營"
+                subtitle="星象 · 能量 · 原型 · 週期"
+                accentClass="tone-indigo"
+                systems={westSystems}
+              />
+            </div>
+
+            {cv.consistencyAudit && (
+              <section className="surface-card rounded-2xl p-5 space-y-3">
+                <button
+                  type="button"
+                  onClick={() => setAuditExpanded((prev) => !prev)}
+                  className="w-full flex items-center justify-between gap-3 text-left"
+                  aria-expanded={auditExpanded}
+                >
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <ShieldCheck className="w-4 h-4 tone-jade shrink-0" />
+                    <span className="font-serif-editorial font-bold text-base">
+                      零矛盾一致性稽核
+                    </span>
+                    <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-jade font-mono font-bold">
+                      {cv.consistencyAudit.passedCount} / {cv.consistencyAudit.totalChecks} 項通過
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
+                    <span>{auditExpanded ? "收合明細" : "展開明細"}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform duration-200 ${
+                        auditExpanded ? "rotate-180" : ""
+                      }`}
+                    />
+                  </div>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {auditExpanded && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-2">
+                        {cv.consistencyAudit.checks.map((chk) => (
+                          <div
+                            key={chk.key}
+                            className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1 text-xs"
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-bold text-[var(--text-main)] inline-flex items-center gap-1.5">
+                                <CheckCircle2 className="w-3.5 h-3.5 tone-jade shrink-0" />
+                                {chk.label}
+                              </span>
+                              <span
+                                className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                                  chk.passed ? "pill-jade" : "pill-cinnabar"
+                                }`}
+                              >
+                                {chk.passed ? "通過" : "校準中"}
+                              </span>
+                            </div>
+                            <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                              {chk.detail}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                <div className="pt-2 border-t border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)] flex items-center justify-between flex-wrap gap-2">
+                  <span>
+                    本次推算已同步校驗 {data.meta.integratedSkills.length} 套東西方開源曆法與命理核心模組
+                  </span>
+                  <span className="font-mono">Single Source of Truth</span>
+                </div>
+              </section>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Cell Detail Dialog for Matrix Inspection */}
+      <AppDialog
+        open={Boolean(selectedCell)}
+        onOpenChange={(open) => {
+          if (!open) setSelectedCell(null);
+        }}
+        title={
+          selectedCell
+            ? `${selectedCell.dimension} · ${selectedCell.vote.system}`
+            : "系統投票明細"
+        }
+        description={
+          selectedCell
+            ? `陣營：${selectedCell.vote.camp} ｜ 權重：${selectedCell.vote.weight}% ｜ 依據：${selectedCell.vote.basis}`
+            : undefined
+        }
+      >
+        {selectedCell && (
+          <div className="space-y-4 text-sm">
+            <div className="flex items-center justify-between surface-elevated rounded-xl px-4 py-3 border border-[var(--border-subtle)]">
+              <span className="text-xs text-[var(--text-muted)]">本維度評分與極性</span>
+              <span
+                className={`px-3 py-1 rounded-full font-mono font-bold text-xs ${
+                  selectedCell.vote.polarity === "利好"
+                    ? "pill-jade"
+                    : selectedCell.vote.polarity === "警示"
+                    ? "pill-cinnabar"
+                    : "pill-gold"
+                }`}
+              >
+                {selectedCell.vote.polarity} · {selectedCell.vote.score} 分
+              </span>
+            </div>
+            <p className="editorial-prose leading-relaxed text-[var(--text-main)]">
+              {selectedCell.vote.finding}
+            </p>
+          </div>
+        )}
+      </AppDialog>
+    </div>
+  );
+}

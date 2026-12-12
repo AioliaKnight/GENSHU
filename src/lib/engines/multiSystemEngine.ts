@@ -417,6 +417,56 @@ export function buildCrossVerification(
       bottomVote,
     });
 
+    const dispersion = Math.round(stdDev * 10) / 10;
+    const strongestVoice = `${topVote.system}（${topVote.score}分）：${topVote.finding}`;
+    const sharpestDissent = `${bottomVote.system}（${bottomVote.score}分）：${bottomVote.finding}`;
+
+    const buildPlainAction = (): string => {
+      if (dimension === "事業官祿") {
+        if (signalType === "強共識信號" && weightedScore >= 68) {
+          return `順風度高（${weightedScore}分），今年別只做執行，直接拿代表作爭取主導權、談薪或擴大客單價，並把核心提案排在喜用旺月。`;
+        }
+        if (signalType === "矛盾信號") {
+          return `機會與阻力並存（離散 ±${dispersion}），先在原職或核心項目做出可驗證成績再談跳槽／擴張，切忌一時衝動裸辭。`;
+        }
+        return `穩步打磨專業護城河，善用「${topVote.system}」的優勢項目換口碑，避開「${bottomVote.system}」提醒的耗能環節。`;
+      }
+      if (dimension === "財運累積") {
+        if (weightedScore >= 68 && signalType !== "矛盾信號") {
+          return `進帳訊號偏強，重點改放在「留住淨利」：大額入帳立刻抽 25–30% 進只進不出底倉，其餘再規劃靈活配置。`;
+        }
+        if (signalType === "矛盾信號" || weightedScore < 58) {
+          return `現金流張力明顯（${eastWestStatus}），今年先守本金與 6 個月緊急預備金，絕不融資加槓桿、替人作保或口頭合夥。`;
+        }
+        return `採「主業穩定現金流＋自動定期定額」雙軌推進，大額支出或投資一律先設 72 小時冷靜期。`;
+      }
+      if (dimension === "感情人際") {
+        if (weightedScore >= 68) {
+          return `人緣與貴人磁場順流，適合主動深化 3–5 位高頻戰友與伴侶溝通；重要合作先把權責寫進文字更能長久。`;
+        }
+        if (signalType === "矛盾信號") {
+          return `關係容易因期待落差起摩擦（離散 ±${dispersion}），遇分歧先確認事實、別冷戰猜心，把精力留給真正雙向尊重的人。`;
+        }
+        return `重質不重量，減少無效應酬消耗，在平靜時先談清金錢、時間與界線共識。`;
+      }
+      if (dimension === "壓力健康") {
+        if (weightedScore < 60 || highYearPressure) {
+          return `身心負荷偏高（壓力指數 ${ziwei.targetYearInfo.pressureScore}/100），立刻設下 23:30 睡前停機線；只要連兩晚睡不滿 6 小時，隔天嚴禁做重大決策。`;
+        }
+        return `精力底盤相對穩定，維持每週固定運動與作息節律，就能在旺月衝刺時保持清醒判斷。`;
+      }
+      if (dimension === "流年轉折") {
+        const mercRetro = natalChart?.liveTransits?.retrogradeRadar?.mercury.phase === "retrograde";
+        const retroSuffix = mercRetro ? "（目前正值水逆期，合約簽署與重要切換務必二次核對細節。）" : "";
+        if (weightedScore >= 68) {
+          return `年度轉折偏向正向放大，看準旺月果斷推進關鍵節點，同時預留備案應對局部震盪。${retroSuffix}`;
+        }
+        return `年度節奏宜「先調體質、再求變盤」，重大轉換先以小規模試點驗證，別一次把所有籌碼推上牌桌。${retroSuffix}`;
+      }
+      // 天賦決策
+      return `重大選擇先過「${humanDesign?.authority.split("（")[0] || "內在直覺"}」檢核，把 80% 心力集中在「${topVote.system}」點出的長板，別拿短板跟人硬拚。`;
+    };
+
     return {
       dimension,
       signalType,
@@ -426,6 +476,10 @@ export function buildCrossVerification(
       eastAvg,
       westAvg,
       eastWestStatus,
+      dispersion,
+      plainActionAdvice: buildPlainAction(),
+      strongestVoice,
+      sharpestDissent,
       consensusVerdict,
       counterEvidence,
       votes,
@@ -1047,10 +1101,19 @@ export function buildCrossVerification(
   };
 
   const systemSummaries: CrossSystemSummary[] = (Object.keys(sysMeta) as CrossSystemKey[]).map((key) => {
-    const sysVotes = dimensions.flatMap((d) => (d.votes || []).filter((v) => v.systemKey === key));
+    const paired = dimensions.flatMap((d) =>
+      (d.votes || [])
+        .filter((v) => v.systemKey === key)
+        .map((v) => ({ vote: v, dimWeighted: d.weightedScore ?? 65 }))
+    );
+    const sysVotes = paired.map((p) => p.vote);
     const avgScore = sysVotes.length
       ? clampScore(sysVotes.reduce((s, v) => s + v.score, 0) / sysVotes.length)
       : 65;
+    const meanAbsDiff = paired.length
+      ? paired.reduce((s, p) => s + Math.abs(p.vote.score - p.dimWeighted), 0) / paired.length
+      : 10;
+    const consensusAlignment = clampScore(100 - meanAbsDiff * 2.1, 45, 99);
     const tone: CrossSystemSummary["tone"] =
       avgScore >= 68 ? "偏吉順勢" : avgScore <= 54 ? "須防張力" : "平穩中性";
     return {
@@ -1062,6 +1125,7 @@ export function buildCrossVerification(
       weightPct: baseWeights[key],
       tone,
       headline: sysVotes[0]?.finding || "已參與十脈跨體系校驗",
+      consensusAlignment,
     };
   });
 
@@ -1075,7 +1139,13 @@ export function buildCrossVerification(
     westSystems.reduce((s, x) => s + x.avgScore * x.weightPct, 0) /
       Math.max(1, westSystems.reduce((s, x) => s + x.weightPct, 0))
   );
-  const eastWestSyncScore = clampScore(100 - Math.abs(eastAvgScore - westAvgScore) * 2.4, 42, 99);
+  // True 6-dimension aligned East-West sync (prevents opposite dimensions from cancelling out in global mean)
+  const avgDimGap =
+    dimensions.reduce((s, d) => s + Math.abs((d.eastAvg ?? eastAvgScore) - (d.westAvg ?? westAvgScore)), 0) /
+    Math.max(1, dimensions.length);
+  const eastWestDimSyncScore = clampScore(100 - avgDimGap * 2.5, 38, 99);
+  const globalMeanSync = clampScore(100 - Math.abs(eastAvgScore - westAvgScore) * 2.2, 42, 99);
+  const eastWestSyncScore = clampScore(eastWestDimSyncScore * 0.72 + globalMeanSync * 0.28, 40, 99);
 
   const strongSignalsCount = dimensions.filter((d) => d.signalType === "強共識信號").length;
   const divergentSignalsCount = dimensions.filter((d) => d.signalType === "矛盾信號").length;
@@ -1130,6 +1200,17 @@ export function buildCrossVerification(
     adaptiveWeightSummary: unknownTime
       ? "時辰待定自適應模式：已強化八字三柱、八宅風水、靈數盧恩與印度月宿權重（精度 82%）"
       : "真太陽時全精準模式：東方五脈 55% × 西方／全球五脈 45% 全量動態加權（精度 100%）",
+    divergenceSummary:
+      eastWestDimSyncScore >= 82
+        ? `六個維度逐項比對後，東西十脈真實同步率高達 ${eastWestDimSyncScore}%，代表你的外在環境節奏（東方命理）與內在心智狀態（西方占星／人類圖）高度一致，看準就能果斷執行。`
+        : eastWestDimSyncScore >= 68
+        ? `東西十脈逐維同步率 ${eastWestDimSyncScore}%，大局方向一致，但局部維度出現「外在機會 vs 內在步調」的溫差，建議優先鎖定強共識維度發力。`
+        : `東西十脈逐維同步率 ${eastWestDimSyncScore}%（平均落差 ${Math.round(avgDimGap)} 分），屬於「內外拉扯期」：遇到重大決策務必同時對照反證提醒，分批小步推進最穩妥。`,
+    actionDirectives: [
+      `主攻方向：把今年主要精力與資源聚焦在【${topSynergy.dimension}】（加權 ${topSynergy.weightedScore} 分・${topSynergy.eastWestStatus}），${topSynergy.plainActionAdvice || "順勢放大代表作與核心收益。"}`,
+      `底線防守：在【${topBlindSpot.dimension}】（${topBlindSpot.signalType}・${topBlindSpot.weightedScore} 分）預先設好停損與檢查清單，避免情緒化拍板。`,
+      `節奏校準：重大簽約或轉換前，同步核對人類圖【${humanDesign?.authority.split("（")[0] || "內在直覺"}】${natalChart?.liveTransits?.retrogradeRadar?.mercury.phase === "retrograde" ? "與即時水逆提醒（現正水逆，務必複核條款）" : ""}${vedicNakshatra?.sadeSati && vedicNakshatra.sadeSati.phase !== "clear" ? `及吠陀土星七年半（${vedicNakshatra.sadeSati.labelZh}）` : ""}，穩住節奏就不容易踩坑。`,
+    ],
   };
 
   return {
@@ -1139,6 +1220,8 @@ export function buildCrossVerification(
     eastAvgScore,
     westAvgScore,
     eastWestSyncScore,
+    eastWestDimSyncScore,
+    algorithmVersion: "v2.0-dim-aligned",
     precisionIndex,
     precisionNote,
     systemSummaries,
