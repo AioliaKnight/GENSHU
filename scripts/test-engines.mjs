@@ -206,7 +206,7 @@ await test("10. Unified 10-System Analysis (6x10 matrix, 100% zero-conflict audi
   assert.equal(timing.length, 7, "Must compute 7 auspicious timing days");
 });
 
-await test("11. ZiWei Northern-School Flying-Star SiHua (48 canons) & BaZi 40 ShenSha Canon DB (100% engine coverage)", async () => {
+await test("11. ZiWei Northern-School Flying-Star SiHua (48 canons) & BaZi 56 ShenSha Canon DB (100% engine coverage)", async () => {
   const { TEN_STEM_SIHUA_TABLE, ZIWEI_SIHUA_48_DB } = await import("@/lib/data/ziweiSiHuaFeiXingDB");
   const { BAZI_SHENSHA_40_DB, lookupBaziShenShaCanon } = await import("@/lib/data/baziShenShaCanonDB");
   const { calculateZiWei } = await import("@/lib/engines/ziweiEngine");
@@ -214,7 +214,7 @@ await test("11. ZiWei Northern-School Flying-Star SiHua (48 canons) & BaZi 40 Sh
 
   assert.equal(Object.keys(TEN_STEM_SIHUA_TABLE).length, 10, "Must cover all 10 Heavenly Stems");
   assert.equal(Object.keys(ZIWEI_SIHUA_48_DB).length, 48, "Must have all 48 SiHua x 12-palace canons");
-  assert.equal(Object.keys(BAZI_SHENSHA_40_DB).length, 40, "Must have all 40 classical BaZi ShenSha entries");
+  assert.equal(Object.keys(BAZI_SHENSHA_40_DB).length, 56, "Must have all 56 classical BaZi ShenSha entries via backwards-compatible alias");
   assert.ok(Boolean(lookupBaziShenShaCanon("天乙")), "Must resolve alias 天乙 -> 天乙貴人");
   assert.ok(Boolean(lookupBaziShenShaCanon("紅豔")), "Must resolve alias 紅豔 -> 紅豔煞");
   assert.ok(Boolean(lookupBaziShenShaCanon("天德合")), "Must resolve 天德合");
@@ -1783,7 +1783,6 @@ await test("42. I Ching & Bagua Studio v4.5: Complete 64 Hexagrams (GuaCi/Tuan/X
   assert.equal(warnings.size, 64, "All 64 blindspotWarnings must be unique");
 });
 
-const failed = results.filter((r) => !r.ok);
 await test("43. BaZi 8-Type Branch Interactions, Adjacent Shichen Comparator & Deterministic Daily Tarot Card (v7.0)", async () => {
   const { analyzeBaziBranchInteractions, buildAdjacentShichenPreviews } = await import("@/lib/engines/baziInteractionsEngine");
   const { drawDailyTarotCard } = await import("@/lib/engines/dailyTarotEngine");
@@ -1817,5 +1816,82 @@ await test("43. BaZi 8-Type Branch Interactions, Adjacent Shichen Comparator & D
   assert.ok(Boolean(d2.card.name), "Next calendar day must produce a valid card");
 });
 
+
+await test("44. BaZi 56-Star ShenSha Expansion, Pillar-Diversified Readings & Annual Dynamic Activation (v7.1)", async () => {
+  const {
+    BAZI_SHENSHA_56_DB,
+    lookupBaziShenShaCanon,
+    composeShenShaContextualReading,
+    detectAnnualDynamicShenSha,
+  } = await import("@/lib/data/baziShenShaCanonDB");
+  const { calculateBazi } = await import("@/lib/engines/baziEngine");
+
+  assert.equal(Object.keys(BAZI_SHENSHA_56_DB).length, 56, "BAZI_SHENSHA_56_DB must contain 56 classical ShenSha");
+  assert.equal(lookupBaziShenShaCanon("大耗")?.name, "元辰", "Alias 大耗 must resolve to 元辰");
+  assert.equal(lookupBaziShenShaCanon("吊客")?.name, "弔客", "Alias 吊客 must resolve to 弔客");
+  assert.equal(lookupBaziShenShaCanon("三奇")?.name, "三奇貴人", "Alias 三奇 must resolve to 三奇貴人");
+  assert.equal(lookupBaziShenShaCanon("夾祿")?.name, "拱祿", "Alias 夾祿 must resolve to 拱祿");
+
+  // Scan a spread of dates to confirm new 16-star detections fire cleanly and have 100% DB coverage
+  const probeDates = [
+    { ...sampleInput, date: "1988-03-12", time: "06:15", gender: "male" },
+    { ...sampleInput, date: "1990-07-19", time: "13:30", gender: "female" },
+    { ...sampleInput, date: "1992-05-05", time: "09:10", gender: "male" },
+    { ...sampleInput, date: "1995-11-28", time: "21:45", gender: "female" },
+    { ...sampleInput, date: "1984-04-15", time: "11:20", gender: "male" },
+    { ...sampleInput, date: "1998-09-23", time: "17:40", gender: "female" },
+  ];
+  const observedNewStars = new Set();
+  const new16 = new Set([
+    "三奇貴人", "日德", "拱祿", "六秀日", "飛刃", "血刃", "元辰", "勾絞煞",
+    "喪門", "弔客", "披麻", "八專日", "九醜日", "四廢日", "天轉日", "地轉日",
+  ]);
+  for (const inp of probeDates) {
+    const bz = calculateBazi(inp);
+    const seenPairs = new Set();
+    for (const s of bz.shenSha) {
+      const pairKey = `${s.name}:${s.pillar}`;
+      assert.ok(!seenPairs.has(pairKey), `Duplicate ShenSha ${pairKey} must not occur`);
+      seenPairs.add(pairKey);
+      assert.ok(Boolean(lookupBaziShenShaCanon(s.name)), `Every emitted ShenSha (${s.name}) must resolve in 56-star DB`);
+      if (new16.has(s.name)) observedNewStars.add(s.name);
+    }
+  }
+  assert.ok(observedNewStars.size >= 4, `Expected multiple new 16-star ShenSha detections across sample charts, got ${Array.from(observedNewStars).join(",")}`);
+
+  // Diversified pillar x XiYong readings must differ meaningfully
+  const favMonth = composeShenShaContextualReading({
+    name: "天乙貴人",
+    pillar: "月柱",
+    pillarElement: "木",
+    xiYong: ["木", "火"],
+    jiShen: ["金", "水"],
+    dayMasterStrength: "偏弱",
+  });
+  const unfavDay = composeShenShaContextualReading({
+    name: "天乙貴人",
+    pillar: "日柱",
+    pillarElement: "金",
+    xiYong: ["木", "火"],
+    jiShen: ["金", "水"],
+    dayMasterStrength: "偏弱",
+  });
+  assert.equal(favMonth.verdictTag, "喜用共振");
+  assert.equal(unfavDay.verdictTag, "忌神警醒");
+  assert.notEqual(favMonth.headline, unfavDay.headline, "Contextual headlines must diversify by pillar & XiYong");
+  assert.notEqual(favMonth.body, unfavDay.body, "Contextual bodies must diversify by pillar & XiYong");
+
+  // Annual dynamic ShenSha activation
+  const annualHits = detectAnnualDynamicShenSha({
+    yearZhi: "申",
+    dayGan: "甲",
+    dayZhi: "午",
+    targetYearZhi: "午",
+  });
+  assert.ok(annualHits.length >= 1, "Annual dynamic ShenSha detector must trigger on matching target year branch");
+  assert.ok(annualHits.some((h) => h.name === "將星" || h.name === "咸池桃花" || h.name === "紅鸞星" || h.name === "驛馬"), "Must detect classical annual ShenSha triggers");
+});
+
+const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

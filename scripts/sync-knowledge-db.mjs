@@ -286,8 +286,8 @@ async function auditLocalDatabases() {
 
   const ssTxt = fs.readFileSync(path.join(DATA_DIR, "baziShenShaCanonDB.ts"), "utf8");
   const ssCount = (ssTxt.match(/^\s*"(吉神|中性動能|煞星磨練)",/gm) || []).length;
-  if (ssCount !== 40) {
-    throw new Error(`Expected 40 BaZi classical ShenSha entries, found ${ssCount}`);
+  if (ssCount !== 56) {
+    throw new Error(`Expected 56 BaZi classical ShenSha entries, found ${ssCount}`);
   }
 
   const asTxt = fs.readFileSync(path.join(DATA_DIR, "astroClassicsCanonDB.ts"), "utf8");

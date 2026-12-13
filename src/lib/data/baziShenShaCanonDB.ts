@@ -1,3 +1,5 @@
+import type { ElementName } from "@/lib/types";
+
 /**
  * BaZi 40 Core Classical ShenSha Canon Database (《淵海子平 × 三命通會 × 星平會海》40 大完整神煞原典喜忌庫)
  *
@@ -30,7 +32,7 @@ export interface BaziShenShaCanonEntry {
   modernRemedy: string;
 }
 
-const RAW_40_SHENSHA: [
+const RAW_56_SHENSHA: [
   string, // name
   string[], // aliases
   ShenShaCategory,
@@ -529,10 +531,202 @@ const RAW_40_SHENSHA: [
     "內心偏敏感細膩，對虛偽敷衍容忍度低，容易在世俗應酬中感到消耗。",
     "保護好自己的情緒能量場，把純粹敏銳投入熱愛的創作與專業，無需過度迷信恐慌。",
   ],
+  [
+    "三奇貴人",
+    ["三奇", "天上三奇", "地下三奇", "人中三奇"],
+    "吉神",
+    "貴人福德",
+    "四柱天干順排三奇：天上三奇（甲戊庚）、地下三奇（乙丙丁）、人中三奇（壬癸辛），連見於年月日時（如年月日時順排甲戊庚）。",
+    "《三命通會・論三奇貴人》",
+    "順布三奇天上奇，襟懷卓越世間稀；博學多能心志遠，不隨流俗自清輝。",
+    "格局清奇、胸襟開闊且領悟力出眾，面對複雜變局能提出跳脫框架的高維解法，易獲跨界貴人賞識。",
+    "若三奇遭沖剋或空亡，則理想宏大但落地節奏較慢，宜防清高孤傲或過度分散精力。",
+    "把獨特視野轉化為可被驗證的代表作品或方法論，結合務實團隊把高遠藍圖一步步落地。",
+  ],
+  [
+    "日德",
+    ["日德貴人", "日德格"],
+    "吉神",
+    "貴人福德",
+    "日柱專論五日：甲寅、丙辰、戊辰、庚辰、壬戌（福德厚重、逢凶化吉）。",
+    "《三命通會・論日德》",
+    "日德五日性溫良，福厚能消百煞殃；最喜身強逢印比，忌逢刑沖破天光。",
+    "心地厚道、處事有原則且自帶溫潤貴氣，人際信任累積快，遇突發風波常能化險為夷。",
+    "若原局財官刑沖過重或過度妥協，易因顧全大局而委屈自身核心利益。",
+    "堅守長期主義與誠信口碑，把寬厚待人轉化為深厚的商業與人脈護城河。",
+  ],
+  [
+    "拱祿",
+    ["拱祿格", "夾祿"],
+    "吉神",
+    "貴人福德",
+    "日柱與時柱夾拱日主祿位：癸亥見癸丑、癸丑見癸亥（夾子祿）；丁巳見丁未、己未見己巳（夾午祿）；戊辰見戊午（夾巳祿）。",
+    "《三命通會・論拱祿》",
+    "日時夾拱暗藏祿，不見虛邀福自深；最忌填實沖破位，靜水深流蓄千金。",
+    "暗藏豐厚資源與後勁福澤，往往在關鍵時刻獲得意想不到的資源匯聚、合作機會或中晚年厚積薄發。",
+    "若拱夾之位遭原局他支沖破，則資源易來得快去得也快，須防過度樂觀透支。",
+    "低調累積隱性資產與核心專業壁壘，不急於一時曝光，順勢待時機成熟自然水到渠成。",
+  ],
+  [
+    "六秀日",
+    ["六秀", "六秀聰明"],
+    "吉神",
+    "文昌才權",
+    "日柱專論六日：丙午、丁未、戊子、戊午、己丑、己未。",
+    "《淵海子平》",
+    "六秀日生聰慧明，才華清逸氣神清；文字審美兼通達，若逢喜用更揚名。",
+    "悟性敏銳、談吐得體且具高度審美與表達天賦，在創作、策劃、教學、品牌與顧問領域極具辨識度。",
+    "若火土過燥或情緒起伏大，易因自我要求過高而陷入完美主義內耗。",
+    "善用你的表達與審美優勢建立個人專業招牌，同時為自己留白減壓，保持創作續航力。",
+  ],
+  [
+    "飛刃",
+    ["飛刃煞"],
+    "煞星磨練",
+    "煞星警醒",
+    "陽刃對沖之位（日干查地支）：甲酉、乙申、丙子、丁亥、戊子、己亥、庚卯、辛寅、壬午、癸巳。",
+    "《三命通會》",
+    "羊刃對宮名飛刃，暗藏鋒芒激盪深；有制化權成大器，無制須防意氣爭。",
+    "危機嗅覺敏銳、反應果決，在談判攻堅、轉型改革與高壓專案中具備破局爆發力。",
+    "若為忌神或逢流年沖動，易因言語犀利、情緒上頭或節奏過快引發人際摩擦與意外碰撞。",
+    "將鋒利度用在解決難題而非情緒對抗，重大決策與行車運動皆保留三秒冷靜緩衝。",
+  ],
+  [
+    "血刃",
+    ["血支", "血刃煞"],
+    "煞星磨練",
+    "煞星警醒",
+    "依月支查四柱地支：寅丑、卯未、辰寅、巳申、午卯、未酉、申辰、酉戌、戌巳、亥亥、子午、丑子。",
+    "《協紀辨方書》",
+    "月令血刃警身心，勞逸失衡易損神；若作醫護工藝用，反化精準守安寧。",
+    "對精細操作、醫療護理、外科工藝或危機應變具高專注度，能把警覺轉化為嚴謹風控。",
+    "逢忌神或流年刑沖引動時，易因過度勞累、分心或急促操作增加小磕碰與體力透支風險。",
+    "建立規律體檢、充足睡眠與運動防護習慣，高強度工作或開車時避免疲勞上陣。",
+  ],
+  [
+    "元辰",
+    ["大耗", "元辰煞"],
+    "煞星磨練",
+    "煞星警醒",
+    "依年支與性別陰陽查地支：陽男陰女見對沖後一辰（如子年見未），陰男陽女見對沖前一辰（如子年見巳）。",
+    "《三命通會・論元辰》",
+    "元辰又名大耗星，氣流轉折試心清；若得吉星同宮照，破舊立新見光明。",
+    "不甘墨守成規、具跳脫舊框架的變革意識，若為喜用或得貴人同宮，反能在環境重組中搶佔新局。",
+    "逢忌神時易出現計畫外開支、人際磨合耗神，或在選項過多時猶豫反覆造成資源流失。",
+    "採取「預算分帳＋重大消費冷靜期」機制，把變動能量導入主動升級與新賽道探索。",
+  ],
+  [
+    "勾絞煞",
+    ["勾煞", "絞煞", "勾絞"],
+    "煞星磨練",
+    "煞星警醒",
+    "依年支查前後三辰：陽男陰女命前三辰為勾、命後三辰為絞；陰男陽女命前三辰為絞、命後三辰為勾。",
+    "《三命通會・論勾絞煞》",
+    "勾牽絞纏事多端，口舌合約宜細看；若逢天月二德護，反顯細密守城關。",
+    "對細節條款、利害關係與潛在風險極具警覺性，適合法務、稽核、採購談判與專案風控。",
+    "若為忌神，容易陷入瑣碎人情拉扯、責任界線不清或口頭承諾引發的誤會糾紛。",
+    "合作與金錢往來一律「白紙黑字、權責分明」，遇事抓大放小、不捲入無謂是非。",
+  ],
+  [
+    "喪門",
+    ["喪門星"],
+    "煞星磨練",
+    "煞星警醒",
+    "依年支順數前二辰查地支：子寅、丑卯、寅辰、卯巳、辰午、巳未、午申、未酉、申戌、酉亥、戌子、亥丑。",
+    "《協紀辨方書》",
+    "歲前二辰是喪門，靜養心神護家園；主動關懷長輩健，化憂為安福自存。",
+    "內心具高度同理心與生命省思力，重視家人健康與長遠保障規劃，懂得未雨綢繆。",
+    "流年引動或為忌神時，易因過度擔憂、情緒低潮或忽略作息而放大壓力感。",
+    "把警醒化作具體行動：定期安排自己與家人健康檢查、完善保險與緊急預備金，少熬夜多接觸陽光。",
+  ],
+  [
+    "弔客",
+    ["吊客", "弔客星"],
+    "煞星磨練",
+    "煞星警醒",
+    "依年支逆數後二辰查地支：子戌、丑亥、寅子、卯丑、辰寅、巳卯、午辰、未巳、申午、酉未、戌申、亥酉。",
+    "《協紀辨方書》",
+    "歲後二辰弔客臨，居安思危莫輕心；遠行作息宜穩健，多親喜事養清音。",
+    "情緒感知細膩，善於體察他人低谷並給予支持，在助人、諮商與團隊關懷上具溫暖力量。",
+    "若情緒界線不清或長期處於高壓環境，容易承接過多他人負能量而感到疲憊。",
+    "保持清晰的情緒邊界與規律運動，遠行或變動期預留備案，多與正向圈層交流充電。",
+  ],
+  [
+    "披麻",
+    ["披麻煞"],
+    "煞星磨練",
+    "煞星警醒",
+    "依年支逆數後三辰查地支：子酉、丑戌、寅亥、卯子、辰丑、巳寅、午卯、未辰、申巳、酉午、戌未、亥申。",
+    "《三命通會》",
+    "歲後三辰為披麻，重情念舊顧身家；常懷感恩勤保養，風雨不侵歲月嘉。",
+    "對家族連結與情感承諾極為重視，責任感強，懂得在平時就為家人建立穩固後盾。",
+    "若過度承擔家族焦慮或忽略自身壓力釋放，容易累積慢性疲勞與情緒緊繃。",
+    "把掛心轉化為定期陪伴與實際健康管理，學會適度分工，照顧好自己才能長久守護重要的人。",
+  ],
+  [
+    "八專日",
+    ["八專", "八專煞"],
+    "中性動能",
+    "桃花人緣",
+    "干支同氣專旺八日（日柱）：甲寅、乙卯、丁未、戊戌、己未、庚申、辛酉、癸丑。",
+    "《淵海子平》",
+    "干支同氣號八專，主見分明意志堅；能量集中成專業，情關貴在柔中圓。",
+    "本氣專一、行動果敢且專注力極強，一旦鎖定目標往往能快速深耕成領域專家，抗壓性出色。",
+    "自我意識與情感需求鮮明，在親密關係或團隊協作中若太堅持己見，易顯強勢而拉開距離。",
+    "把專旺能量投入熱愛的事業與創作，親密互動中刻意練習傾聽與換位思考，剛柔並濟最長久。",
+  ],
+  [
+    "九醜日",
+    ["九醜", "九醜煞"],
+    "煞星磨練",
+    "桃花人緣",
+    "日柱專論十日（古稱九醜）：壬子、壬午、戊子、戊午、己酉、己卯、乙酉、乙卯、辛酉、辛卯。",
+    "《三命通會・論九醜》",
+    "九醜非關容貌妍，實警名譽與情關；若能守正清名立，反借才華得眾歡。",
+    "古典所謂「九醜」絕非指外貌，而是指個人氣場鮮明、極易成為話題焦點，若能專注專業與正向表達，反能累積高知名度。",
+    "人際互動與情感界線若不夠透明，較容易招惹流言蜚語、公關誤解或情緒化糾葛。",
+    "在情感、財務與公開發言上維持高透明度與自律原則，讓作品實力與專業口碑為你發聲。",
+  ],
+  [
+    "四廢日",
+    ["四廢", "四廢煞"],
+    "煞星磨練",
+    "煞星警醒",
+    "依出生季節查日柱：春見庚申辛酉、夏見壬子癸亥、秋見甲寅乙卯、冬見丙午丁巳（日主失令之象）。",
+    "《三命通會・論四廢》",
+    "春金夏水秋木萎，冬火無根號四廢；若得印比生扶起，慢熱蓄勢終成器。",
+    "早年較容易體會「逆風起跑」的鍛鍊，反而養成務實韌性與借力整合思維，若原局印比得力或行生扶大運，常能大器晚成。",
+    "在缺乏外部支撐時容易力不從心、半途而廢，或對自己過度懷疑而錯失時機。",
+    "拒絕單打獨鬥！優先選擇有成熟平台、良師益友或制度護航的賽道，用穩定小步快跑累積複利。",
+  ],
+  [
+    "天轉日",
+    ["天轉", "天轉煞"],
+    "煞星磨練",
+    "煞星警醒",
+    "依出生季節查日柱：春乙卯、夏丙午、秋辛酉、冬壬子（季節納音專旺極致之日）。",
+    "《協紀辨方書》",
+    "天轉氣盛如奔馬，銳氣逼人節奏快；懂得收放留餘地，反化衝勁為奇才。",
+    "天干地支同乘當令旺氣，爆發力與執行速度驚人，在需要快速啟動與開拓局面的任務中表現亮眼。",
+    "旺極易折，節奏過急時容易因疏忽細節、過度逞強或忽略安全規範而出現小失誤。",
+    "為高強度的衝刺配上「檢查清單與減速煞車」，大事放慢半拍確認細節，旺氣就能穩穩轉為成果。",
+  ],
+  [
+    "地轉日",
+    ["地轉", "地轉煞"],
+    "煞星磨練",
+    "煞星警醒",
+    "依出生季節查日柱：春辛卯、夏戊午、秋癸酉、冬丙子（地支當令專旺而天干相激之日）。",
+    "《協紀辨方書》",
+    "地轉氣沉主變局，外靜內動蓄潛能；穩住下盤循序進，轉折之處見新程。",
+    "面對環境轉折與突發變動具高度適應力，能在局勢重洗時快速調整重心、化被動為主動。",
+    "若長期壓抑情緒或急於求成，容易在壓力臨界點出現過度反應或節奏失衡。",
+    "建立穩定的日常作息與情緒出口，遇到環境變動時先穩住核心基本盤，再分段推進調整。",
+  ],
 ];
 
-export const BAZI_SHENSHA_40_DB: Record<string, BaziShenShaCanonEntry> = Object.fromEntries(
-  RAW_40_SHENSHA.map(
+export const BAZI_SHENSHA_56_DB: Record<string, BaziShenShaCanonEntry> = Object.fromEntries(
+  RAW_56_SHENSHA.map(
     ([
       name,
       aliases,
@@ -563,8 +757,9 @@ export const BAZI_SHENSHA_40_DB: Record<string, BaziShenShaCanonEntry> = Object.
   )
 );
 
-/** Backwards-compatible alias pointing to the expanded 40-star canon DB */
-export const BAZI_SHENSHA_24_DB = BAZI_SHENSHA_40_DB;
+/** Backwards-compatible aliases pointing to the expanded 56-star canon DB */
+export const BAZI_SHENSHA_40_DB = BAZI_SHENSHA_56_DB;
+export const BAZI_SHENSHA_24_DB = BAZI_SHENSHA_56_DB;
 
 const PILLAR_CONTEXT_LABEL: Record<string, string> = {
   年柱: "落於年柱（早年根基・祖蔭長輩・1–16歲底色）：主原生家庭氛圍、早年印象與長輩前輩緣分。",
@@ -580,11 +775,11 @@ export function getShenShaPillarGuidance(pillar: string): string {
 export function lookupBaziShenShaCanon(rawName: string): BaziShenShaCanonEntry | null {
   const clean = rawName.trim();
   if (!clean) return null;
-  if (BAZI_SHENSHA_40_DB[clean]) return BAZI_SHENSHA_40_DB[clean];
-  for (const entry of Object.values(BAZI_SHENSHA_40_DB)) {
+  if (BAZI_SHENSHA_56_DB[clean]) return BAZI_SHENSHA_56_DB[clean];
+  for (const entry of Object.values(BAZI_SHENSHA_56_DB)) {
     if (entry.aliases?.includes(clean)) return entry;
   }
-  for (const entry of Object.values(BAZI_SHENSHA_40_DB)) {
+  for (const entry of Object.values(BAZI_SHENSHA_56_DB)) {
     if (
       clean.includes(entry.name) ||
       entry.name.includes(clean) ||
@@ -594,4 +789,231 @@ export function lookupBaziShenShaCanon(rawName: string): BaziShenShaCanonEntry |
     }
   }
   return null;
+}
+
+export interface ShenShaContextualReading {
+  verdictTag: "喜用共振" | "忌神警醒" | "中性調頻";
+  headline: string;
+  body: string;
+  actionTip: string;
+}
+
+const PILLAR_LIFE_STAGE: Record<string, { stage: string; arena: string; actors: string }> = {
+  年柱: { stage: "早年與長線背景", arena: "原生家庭與長輩圈層", actors: "前輩、家族資源與跨界平台" },
+  月柱: { stage: "青年與事業主軸", arena: "職場賽道與核心專案", actors: "主管、合作夥伴與同儕團隊" },
+  日柱: { stage: "核心本我與伴侶宮", arena: "自我性格與親密關係", actors: "自身內在決策與伴侶默契" },
+  時柱: { stage: "中晚年與長尾成果", arena: "作品傳承與資產歸宿", actors: "晚輩、部屬與長期複利事業" },
+};
+
+const DOMAIN_FAVORABLE_ANGLE: Record<ShenShaDomain, string> = {
+  貴人福德: "屬於「高槓桿順風資源」，越主動對外連結與承接重要任務，越容易在關鍵節點獲得提攜與轉圜。",
+  文昌才權: "屬於「專業溢價放大器」，適合把知識、表達或決策權沉澱成可複製的代表作與影響力。",
+  桃花人緣: "屬於「魅力與傳播紅利」，適合經營個人品牌、客戶關係、美學內容或高品質社交圈。",
+  煞星警醒: "屬於「反轉破局的鋒利動能」，有喜用護持時反而能化壓力為果敢執行力與危機處理優勢。",
+};
+
+const DOMAIN_UNFAVORABLE_ANGLE: Record<ShenShaDomain, string> = {
+  貴人福德: "雖帶吉名，但因所坐五行偏忌，易出現「看似熱鬧卻難落地」或過度依賴外援的現象，須以實力自持。",
+  文昌才權: "才華與企圖心仍在，但容易因思慮過多、標準過高或急於證明自己而產生內耗，宜簡化聚焦。",
+  桃花人緣: "人緣與吸引力依舊旺盛，但須過濾消耗型社交與模糊的情感界線，重質不重量。",
+  煞星警醒: "能量張力較顯著，遇到大運或流年刑沖引動時，務必放慢決策節奏、落實合約與作息風控。",
+};
+
+/**
+ * Generates a non-boilerplate, pillar-specific x XiYong-calibrated modern reading
+ * so two different charts or two different pillars hitting the same ShenSha read distinctly.
+ */
+export function composeShenShaContextualReading(params: {
+  name: string;
+  pillar: string;
+  pillarElement?: ElementName;
+  xiYong?: ElementName[];
+  jiShen?: ElementName[];
+  dayMasterStrength?: string;
+}): ShenShaContextualReading {
+  const canon = lookupBaziShenShaCanon(params.name);
+  const stageInfo = PILLAR_LIFE_STAGE[params.pillar] || {
+    stage: "全盤能量場",
+    arena: "整體運勢與流年節奏",
+    actors: "關鍵合作與決策節點",
+  };
+  const el = params.pillarElement;
+  const isFavorable = Boolean(el && params.xiYong?.includes(el));
+  const isUnfavorable = Boolean(el && params.jiShen?.includes(el));
+
+  const verdictTag: ShenShaContextualReading["verdictTag"] = isFavorable
+    ? "喜用共振"
+    : isUnfavorable
+    ? "忌神警醒"
+    : "中性調頻";
+
+  const domain: ShenShaDomain = canon?.domain || "貴人福德";
+  const elTag = el ? `（${params.pillar}坐${el}行）` : `（${params.pillar}）`;
+
+  if (verdictTag === "喜用共振") {
+    return {
+      verdictTag,
+      headline: `${params.pillar}${params.name}${elTag}與本盤喜用同頻，吉力可主動放大`,
+      body: `此星落在你的「${stageInfo.arena}」，且所載${el}行正好呼應喜用神。${DOMAIN_FAVORABLE_ANGLE[domain]}${
+        canon ? `在${stageInfo.actors}的互動裡，特別容易展現「${canon.whenFavorable}」的正向效應。` : ""
+      }`,
+      actionTip: canon?.modernRemedy || `多在${stageInfo.arena}主動佈局，把握流年引動期放大成果。`,
+    };
+  }
+
+  if (verdictTag === "忌神警醒") {
+    return {
+      verdictTag,
+      headline: `${params.pillar}${params.name}${elTag}逢忌神五行，貴在「有節度地轉化」`,
+      body: `此星作用於「${stageInfo.arena}」，因${el}行偏屬本盤忌神，能量容易過旺或失衡。${DOMAIN_UNFAVORABLE_ANGLE[domain]}${
+        canon ? `在${stageInfo.actors}面向需留意：${canon.whenUnfavorable}` : ""
+      }`,
+      actionTip: canon?.modernRemedy || `涉及${stageInfo.arena}的重大決定時，預留緩衝與第二方案即可化險為夷。`,
+    };
+  }
+
+  const strengthNote = params.dayMasterStrength
+    ? `配合本盤「${params.dayMasterStrength}」格局來看，`
+    : "";
+  return {
+    verdictTag,
+    headline: `${params.pillar}${params.name}${elTag}屬中性調頻，隨大運流年消長顯化`,
+    body: `${strengthNote}此星主要映照於「${stageInfo.arena}」與${stageInfo.actors}。平常呈現溫和底色，逢流年干支與${params.pillar}形成合、沖、刑、填實時才會明顯啟動。${
+      canon ? canon.whenFavorable : ""
+    }`,
+    actionTip: canon?.modernRemedy || `順應流年節奏靈活運用，既不過度依賴，也無需預先擔憂。`,
+  };
+}
+
+export interface AnnualDynamicShenShaHit {
+  name: string;
+  category: ShenShaCategory;
+  domain: ShenShaDomain;
+  triggerBasis: string;
+  briefReading: string;
+}
+
+const ANNUAL_TIAN_YI: Record<string, string[]> = {
+  甲: ["丑", "未"], 戊: ["丑", "未"], 庚: ["丑", "未"],
+  乙: ["子", "申"], 己: ["子", "申"],
+  丙: ["亥", "酉"], 丁: ["亥", "酉"],
+  壬: ["卯", "巳"], 癸: ["卯", "巳"],
+  辛: ["午", "寅"],
+};
+const ANNUAL_LU: Record<string, string> = {
+  甲: "寅", 乙: "卯", 丙: "巳", 丁: "午", 戊: "巳",
+  己: "午", 庚: "申", 辛: "酉", 壬: "亥", 癸: "子",
+};
+const ANNUAL_WEN_CHANG: Record<string, string> = {
+  甲: "巳", 乙: "午", 丙: "申", 丁: "酉", 戊: "申",
+  己: "酉", 庚: "亥", 辛: "子", 壬: "寅", 癸: "卯",
+};
+const ANNUAL_JIN_YU: Record<string, string> = {
+  甲: "辰", 乙: "巳", 丙: "未", 丁: "申", 戊: "未",
+  己: "申", 庚: "戌", 辛: "亥", 壬: "丑", 癸: "寅",
+};
+const ANNUAL_YANG_REN: Record<string, string> = {
+  甲: "卯", 丙: "午", 戊: "午", 庚: "酉", 壬: "子",
+};
+const ANNUAL_FEI_REN: Record<string, string> = {
+  甲: "酉", 乙: "申", 丙: "子", 丁: "亥", 戊: "子",
+  己: "亥", 庚: "卯", 辛: "寅", 壬: "午", 癸: "巳",
+};
+const ANNUAL_HONG_LUAN: Record<string, string> = {
+  子: "卯", 丑: "寅", 寅: "丑", 卯: "子", 辰: "亥", 巳: "戌",
+  午: "酉", 未: "申", 申: "未", 酉: "午", 戌: "巳", 亥: "辰",
+};
+const ANNUAL_TIAN_XI: Record<string, string> = {
+  子: "酉", 丑: "申", 寅: "未", 卯: "午", 辰: "巳", 巳: "辰",
+  午: "卯", 未: "寅", 申: "丑", 酉: "子", 戌: "亥", 亥: "戌",
+};
+const ANNUAL_SANG_MEN: Record<string, string> = {
+  子: "寅", 丑: "卯", 寅: "辰", 卯: "巳", 辰: "午", 巳: "未",
+  午: "申", 未: "酉", 申: "戌", 酉: "亥", 戌: "子", 亥: "丑",
+};
+const ANNUAL_DIAO_KE: Record<string, string> = {
+  子: "戌", 丑: "亥", 寅: "子", 卯: "丑", 辰: "寅", 巳: "卯",
+  午: "辰", 未: "巳", 申: "午", 酉: "未", 戌: "申", 亥: "酉",
+};
+
+function annualTriadTarget(zhi: string, map: Record<string, string>): string {
+  if ("申子辰".includes(zhi)) return map.water;
+  if ("寅午戌".includes(zhi)) return map.fire;
+  if ("巳酉丑".includes(zhi)) return map.metal;
+  return map.wood;
+}
+
+/**
+ * Computes which key dynamic ShenSha are activated by a target year's Earthly Branch
+ * against the chart's Year Branch, Day Stem, and Day Branch.
+ */
+export function detectAnnualDynamicShenSha(params: {
+  yearZhi: string;
+  dayGan: string;
+  dayZhi: string;
+  targetYearZhi: string;
+}): AnnualDynamicShenShaHit[] {
+  const { yearZhi, dayGan, dayZhi, targetYearZhi } = params;
+  if (!targetYearZhi) return [];
+  const hits: AnnualDynamicShenShaHit[] = [];
+  const pushHit = (name: string, triggerBasis: string, briefReading: string) => {
+    if (hits.some((h) => h.name === name)) return;
+    const canon = lookupBaziShenShaCanon(name);
+    hits.push({
+      name,
+      category: canon?.category || "中性動能",
+      domain: canon?.domain || "貴人福德",
+      triggerBasis,
+      briefReading,
+    });
+  };
+
+  if (ANNUAL_TIAN_YI[dayGan]?.includes(targetYearZhi)) {
+    pushHit("天乙貴人", `日干${dayGan}逢流年${targetYearZhi}`, "年度貴人運啟動，遇卡點宜主動向外求助與提案，易得關鍵助力。");
+  }
+  if (ANNUAL_LU[dayGan] === targetYearZhi) {
+    pushHit("祿神", `日干${dayGan}建祿於${targetYearZhi}`, "年度正財與專業變現能量到位，利升遷加薪、主業收成與資源落袋。");
+  }
+  if (ANNUAL_WEN_CHANG[dayGan] === targetYearZhi) {
+    pushHit("文昌貴人", `日干${dayGan}逢文昌${targetYearZhi}`, "利考證進修、論文簡報、內容創作與腦力升級，學習轉換率高。");
+  }
+  if (ANNUAL_JIN_YU[dayGan] === targetYearZhi) {
+    pushHit("金輿", `日干${dayGan}逢金輿${targetYearZhi}`, "生活質感與資源載體升級，利置產換車、高階合作與伴侶實質支援。");
+  }
+  const yiMaMap = { water: "寅", fire: "申", metal: "亥", wood: "巳" };
+  if (annualTriadTarget(yearZhi, yiMaMap) === targetYearZhi || annualTriadTarget(dayZhi, yiMaMap) === targetYearZhi) {
+    pushHit("驛馬", `流年${targetYearZhi}引動驛馬`, "年度變動遷徙、出差拓展或跨界轉場訊號強，動中求財勝過原地觀望。");
+  }
+  const taoHuaMap = { water: "酉", fire: "卯", metal: "午", wood: "子" };
+  if (annualTriadTarget(yearZhi, taoHuaMap) === targetYearZhi || annualTriadTarget(dayZhi, taoHuaMap) === targetYearZhi) {
+    pushHit("咸池桃花", `流年${targetYearZhi}引動桃花`, "公眾能見度、社交邀約與感情互動升溫，利人脈破圈與個人品牌曝光。");
+  }
+  if (ANNUAL_HONG_LUAN[yearZhi] === targetYearZhi) {
+    pushHit("紅鸞星", `年支${yearZhi}逢紅鸞${targetYearZhi}`, "感情喜慶與美學人緣大開，單身易遇良緣，有伴者利關係升溫或定案。");
+  }
+  if (ANNUAL_TIAN_XI[yearZhi] === targetYearZhi) {
+    pushHit("天喜星", `年支${yearZhi}逢天喜${targetYearZhi}`, "喜慶添福、合作圓融與家族慶典吉兆，整體人際氛圍偏正向舒展。");
+  }
+  const jiangXingMap = { water: "子", fire: "午", metal: "酉", wood: "卯" };
+  if (annualTriadTarget(yearZhi, jiangXingMap) === targetYearZhi || annualTriadTarget(dayZhi, jiangXingMap) === targetYearZhi) {
+    pushHit("將星", `流年${targetYearZhi}引動將星`, "領導氣場與專案話語權提升，適合主動扛起核心目標或帶隊衝刺。");
+  }
+  const huaGaiMap = { water: "辰", fire: "戌", metal: "丑", wood: "未" };
+  if (annualTriadTarget(yearZhi, huaGaiMap) === targetYearZhi || annualTriadTarget(dayZhi, huaGaiMap) === targetYearZhi) {
+    pushHit("華蓋", `流年${targetYearZhi}引動華蓋`, "內在沉澱、深度研究與藝術哲思之年，適合閉關打磨高門檻代表作。");
+  }
+  if (ANNUAL_YANG_REN[dayGan] === targetYearZhi) {
+    pushHit("真羊刃", `日干${dayGan}逢羊刃${targetYearZhi}`, "年度衝勁與決斷力倍增，宜把銳氣用在攻堅專案，切忌情緒上頭與硬碰硬。");
+  }
+  if (ANNUAL_FEI_REN[dayGan] === targetYearZhi) {
+    pushHit("飛刃", `日干${dayGan}逢飛刃${targetYearZhi}`, "節奏偏快、變數較多，重大簽約、投資與交通出行務必留足安全緩衝。");
+  }
+  if (ANNUAL_SANG_MEN[yearZhi] === targetYearZhi) {
+    pushHit("喪門", `年支${yearZhi}逢喪門${targetYearZhi}`, "年度宜多關懷自己與長輩健康，落實健檢與規律作息，避免過度消耗。");
+  }
+  if (ANNUAL_DIAO_KE[yearZhi] === targetYearZhi) {
+    pushHit("弔客", `年支${yearZhi}逢弔客${targetYearZhi}`, "遠行與高壓期留意情緒邊界與行程備案，多親近正向圈層與戶外陽光。");
+  }
+
+  return hits;
 }

@@ -1631,12 +1631,15 @@ export function BaziPanel({
               </div>
             </section>
 
-            {/* 3B-2. Interactive 40-Star BaZi ShenSha Encyclopedia & Dialectical Canon Decoder */}
+            {/* 3B-2. Interactive 56-Star BaZi ShenSha Encyclopedia & Dialectical Canon Decoder */}
             <div id="bazi-shensha-encyclopedia" className="scroll-mt-20">
               <BaziShenShaExplorer
                 shenSha={bazi.shenSha}
                 xiYong={dayMaster.xiYong}
                 jiShen={dayMaster.jiShen}
+                pillars={bazi.pillars}
+                dayMasterStrength={dayMaster.strengthLabel}
+                targetYear={activeYear}
               />
             </div>
 
