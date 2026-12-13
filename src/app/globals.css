@@ -1349,3 +1349,62 @@ a,
     line-height: 1.82;
   }
 }
+
+/* Global Non-Selectable / Anti-Copy Protection & Mobile Native Browsing Ergonomics */
+html,
+body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-x: none;
+}
+
+nav,
+header,
+aside,
+button,
+[role="tab"],
+[role="tablist"],
+[role="menu"],
+[role="menuitem"],
+[role="navigation"] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+img,
+svg,
+canvas {
+  -webkit-user-drag: none;
+  user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Preserve normal text selection & editing inside form inputs */
+input,
+textarea,
+select,
+[contenteditable="true"],
+[contenteditable=""] {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+}
+
+/* Mobile smooth touch scroll & sticky header anchor offset */
+section[id],
+div[id] {
+  scroll-margin-top: 76px;
+}
+
+.mobile-scroll-x {
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+}

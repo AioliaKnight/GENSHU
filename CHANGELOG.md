@@ -26,6 +26,10 @@
   - 重設 `src/app/page.tsx` 與 `src/components/layout/MobileBottomNav.tsx`：採用極簡霧面玻璃頂欄、現代無框感側欄導覽列（柔和硃砂淡底＋左側細指示條）、策展式章節眉標標題與手機版毛玻璃底部浮動列，同步更新 PWA `manifest.webmanifest` 與動態 `theme-color`。
 
 ### Changed & Improved
+- **手機瀏覽體驗 UI/UX 升級與全站防選取複製保護 (`MobileBottomNav.tsx`, `globals.css`, `layout.tsx`, `page.tsx`)**：
+  - 重構手機底部導覽列為舒適 5 欄原生應用格局（總論／十脈／八字／星盤／全部脈絡），觸控熱區升級至 `50px` 並加入安全區留白；點按「全部脈絡」即可滑出 Framer Motion 原生底部抽屜（Bottom Sheet），完整分組收納全站 11 大模組與 `60px` 雙欄大卡片。
+  - 新增全站文字與選單防選取／防複製雙層保護（CSS `user-select: none`、`touch-callout: none`、`user-drag: none` 搭配預水合 JS 攔截 `contextmenu`／`copy`／`cut`／`selectstart`／`dragstart` 及 `Ctrl/Cmd+C/A/X/U/S`），同時精準保留 `input`、`textarea`、`select` 與 `contenteditable` 表單輸入與編輯體驗。
+  - 補齊 `overscroll-behavior-x: none` 防誤滑回彈、手機端底部安全留白與浮動回頂部按鈕間距微調。
 - **反套版白話敘事資料庫與全引擎輸出多樣化升級**：
   - 新增 `src/lib/data/vernacularNarrativeDB.ts`（涵蓋十日主日常行為側寫、事業談判實戰劇本、身強／身弱差異化現金流策略、感情降溫對話句型、五行體質養生節律、人脈篩選法與十脈交叉驗證白話總結），全站典籍資料庫擴充至 43 座。
   - 重構 `personalProfileEngine.ts`、`overallSynthesisEngine.ts`、`multiSystemEngine.ts`、`baziEngine.ts` 與 `ziweiSiHuaFeiXingDB.ts`，大幅消除不同命盤間重複開頭與固定套版句型，讓每張命盤皆以更自然、貼近生活的白話直斷呈現。

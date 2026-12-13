@@ -608,7 +608,7 @@ export default function HomePage() {
 
   return (
     <div className={inkNightMode ? "theme-ink min-h-[100dvh]" : "min-h-[100dvh]"}>
-      <div className="relative min-h-[100dvh] overflow-x-clip bg-[var(--bg-page)] text-[var(--text-main)] pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-12">
+      <div className="relative min-h-[100dvh] overflow-x-clip select-none bg-[var(--bg-page)] text-[var(--text-main)] pb-[calc(6.25rem+env(safe-area-inset-bottom))] md:pb-12">
         {/* Ultra-Subtle Living Ambient Celestial Mist Orbs (GPU-composited, zero distraction) */}
         <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 no-print" aria-hidden="true">
           <div className="ambient-orb-gold absolute -top-32 -left-24 w-[520px] h-[520px] rounded-full" />
@@ -616,7 +616,7 @@ export default function HomePage() {
         </div>
 
         {/* Minimalist Luxury Editorial Header */}
-        <header className="sticky top-0 z-30 pt-[env(safe-area-inset-top)] backdrop-blur-2xl border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/82 no-print">
+        <header className="sticky top-0 z-30 pt-[env(safe-area-inset-top)] backdrop-blur-2xl border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/82 select-none no-print">
           <div className="max-w-[1380px] mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-3">
             <button
               type="button"
@@ -1317,7 +1317,7 @@ export default function HomePage() {
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="回到頂部"
-            className="md:hidden fixed right-3.5 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 w-10 h-10 rounded-full surface-card border border-[var(--border-strong)] shadow-lg flex items-center justify-center tone-cinnabar cursor-pointer touch-manipulation active:scale-95 no-print"
+            className="md:hidden fixed right-3.5 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-30 w-10 h-10 rounded-full surface-card border border-[var(--border-strong)] shadow-lg flex items-center justify-center tone-cinnabar cursor-pointer touch-manipulation active:scale-95 no-print"
           >
             <ArrowUp className="w-4 h-4" />
           </button>

@@ -132,6 +132,8 @@ const JSON_LD = {
 
 const PWA_BOOT_GUARD = `(function(){try{var K="mingli_pwa_heal_at";function heal(){try{var last=Number(sessionStorage.getItem(K)||"0");if(Date.now()-last<15000)return;sessionStorage.setItem(K,String(Date.now()));}catch(e){}var p=[];if(typeof caches!=="undefined"){p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}).catch(function(){}));}if("serviceWorker"in navigator&&navigator.serviceWorker.getRegistrations){p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update().catch(function(){});}));}).catch(function(){}));}Promise.all(p).finally(function(){try{var u=new URL(location.href);u.searchParams.set("_r",String(Date.now()));location.replace(u.toString());}catch(e){location.reload();}});}window.addEventListener("error",function(ev){var t=ev&&ev.target;var src=t&&(t.src||t.href)||"";if(src&&src.indexOf("/_next/static/")!==-1){heal();return;}var m=ev&&ev.message||"";if(/ChunkLoadError|Loading chunk|Failed to fetch dynamically imported module/i.test(m)){heal();}},true);window.addEventListener("unhandledrejection",function(ev){var r=ev&&ev.reason;var m=typeof r==="string"?r:(r&&r.message||"");if(/ChunkLoadError|Loading chunk|Failed to fetch dynamically imported module/i.test(m)){heal();}});if("serviceWorker"in navigator){navigator.serviceWorker.addEventListener("message",function(ev){if(ev&&ev.data&&ev.data.type==="CHUNK_STALE"){heal();}});window.addEventListener("pageshow",function(ev){if(ev&&ev.persisted&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.update().catch(function(){});});}).catch(function(){});}});}}catch(e){}})();`;
 
+const ANTI_COPY_GUARD = `(function(){try{function isEditable(el){if(!el||el.nodeType!==1)return false;var tag=el.tagName;if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||el.isContentEditable)return true;return Boolean(el.closest&&el.closest("input,textarea,select,[contenteditable=\"true\"],[contenteditable=\"\"]"));}["contextmenu","copy","cut","selectstart","dragstart"].forEach(function(evt){document.addEventListener(evt,function(e){if(isEditable(e.target))return;e.preventDefault();},true);});document.addEventListener("keydown",function(e){if(isEditable(e.target))return;var k=(e.key||"").toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==="c"||k==="a"||k==="x"||k==="u"||k==="s")){e.preventDefault();}},true);}catch(e){}})();`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="zh-Hant" className={inter.variable}>
@@ -143,8 +145,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap"
         />
         <script dangerouslySetInnerHTML={{ __html: PWA_BOOT_GUARD }} />
+        <script dangerouslySetInnerHTML={{ __html: ANTI_COPY_GUARD }} />
       </head>
-      <body className="antialiased min-h-[100dvh]">
+      <body className="antialiased min-h-[100dvh] select-none">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
