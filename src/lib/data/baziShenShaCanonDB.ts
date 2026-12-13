@@ -1,7 +1,7 @@
 import type { ElementName } from "@/lib/types";
 
 /**
- * BaZi 40 Core Classical ShenSha Canon Database (《淵海子平 × 三命通會 × 星平會海》40 大完整神煞原典喜忌庫)
+ * BaZi 56 Core Classical ShenSha Canon Database (《淵海子平 × 三命通會 × 星平會海》56 大完整神煞原典喜忌庫)
  *
  * Synthesizes classical BaZi ShenSha verses (《淵海子平》《三命通會》《神峰通考》《星平會海》)
  * and live HTTP-200 verified GitHub open-source BaZi research:

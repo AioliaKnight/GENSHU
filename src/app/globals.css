@@ -1987,3 +1987,118 @@ div[id] {
     animation: none !important;
   }
 }
+
+/* === Meihua Yishu Studio (梅花易數) Song-Dynasty Wabi-Sabi Animations === */
+@keyframes meihuaBaguaSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes meihuaPetalDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) rotate(0deg) scale(0.85);
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(26px, 34px, 0) rotate(120deg) scale(1.05);
+  }
+}
+
+@keyframes meihuaYaoDraw {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.18);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes meihuaMovingPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes meihuaFlowDash {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes meihuaStageReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.meihua-bagua-spin {
+  animation: meihuaBaguaSpin 48s linear infinite;
+  transform-origin: center;
+}
+
+.meihua-bagua-cast-spin {
+  animation: meihuaBaguaSpin 1.15s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  transform-origin: center;
+}
+
+.meihua-petal {
+  animation: meihuaPetalDrift 4.8s ease-in-out infinite;
+}
+
+.meihua-yao-draw {
+  transform-origin: center;
+  animation: meihuaYaoDraw 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.meihua-moving-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: meihuaMovingPulse 1.9s ease-in-out infinite;
+}
+
+.meihua-flow-dash {
+  stroke-dasharray: 5 5;
+  animation: meihuaFlowDash 1.4s linear infinite;
+}
+
+.meihua-stage-reveal {
+  animation: meihuaStageReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meihua-bagua-spin,
+  .meihua-bagua-cast-spin,
+  .meihua-petal,
+  .meihua-yao-draw,
+  .meihua-moving-pulse,
+  .meihua-flow-dash,
+  .meihua-stage-reveal {
+    animation: none !important;
+  }
+}

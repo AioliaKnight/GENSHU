@@ -796,7 +796,7 @@ export function BaziPanel({
                           href="#bazi-shensha-encyclopedia"
                           className="px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[10.5px] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
                         >
-                          40 神煞辨證 ↓
+                          56 神煞辨證 ↓
                         </a>
                       </div>
                     </div>
@@ -1595,7 +1595,7 @@ export function BaziPanel({
                       <Sparkles className="w-3.5 h-3.5 tone-gold" />
                       四柱神煞速覽（共 {bazi.shenSha.length} 條）
                     </span>
-                    <span className="text-[10px]">下方展開 40 神煞原典辨證</span>
+                    <span className="text-[10px]">下方展開 56 神煞原典辨證</span>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     {bazi.pillars.map((p) => {

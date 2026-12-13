@@ -59,7 +59,10 @@ export {
   getPalacePureStrengthWatchout,
 } from "./ziweiTwelvePalacesDB";
 export {
+  BAZI_SHENSHA_56_DB,
   BAZI_SHENSHA_40_DB,
+  composeShenShaContextualReading,
+  detectAnnualDynamicShenSha,
   BAZI_SHENSHA_24_DB,
   lookupBaziShenShaCanon,
   getShenShaPillarGuidance,

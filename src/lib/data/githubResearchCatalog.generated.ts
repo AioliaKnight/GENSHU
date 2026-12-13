@@ -162,7 +162,7 @@ export const VERIFIED_GITHUB_REPOS: VerifiedGitHubRepo[] = [
     "camp": "東方古法",
     "books": [
       "淵海子平",
-      "三命通會40神煞",
+      "三命通會56神煞",
       "合婚演算法"
     ],
     "stars": 1634,

@@ -1380,9 +1380,9 @@ export function calculateBazi(input: BirthInput): BaziResult {
     p.pillarShenSha = allUniqueShenSha
       .filter((s) => s.pillar === p.label)
       .map((s) => s.name)
-      .slice(0, 7);
+      .slice(0, 12);
   }
-  const uniqueShenSha = allUniqueShenSha.slice(0, 28);
+  const uniqueShenSha = allUniqueShenSha;
 
   // Five Ten-God Cluster Weighted Distribution (比劫・食傷・財星・官殺・印星)
   const tgWeights: Record<TenGodClusterItem["key"], { w: number; count: number }> = {

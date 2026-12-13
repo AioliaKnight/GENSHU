@@ -26,7 +26,7 @@ const CURATED_REPOS = [
   { repo: "Renhuai123/ziwei-doushu", domain: "紫微斗數・天紀古籍", camp: "東方古法", books: ["紫微斗數全書", "骨髓賦", "倪海廈天紀", "北派飛星四化"] },
   { repo: "jangviktor-web/nihaixia", domain: "天紀紫微・易經與中醫辨證", camp: "東方古法", books: ["天紀紫微", "易經八卦", "黃帝內經"] },
   { repo: "FANzR-arch/Numerologist_skills", domain: "防幻覺確定性術數工程框架", camp: "跨體系演算法", books: ["奇門遁甲", "紫微斗數確定性排盤"] },
-  { repo: "china-testing/bazi", domain: "四柱八字刑沖合會與神煞", camp: "東方古法", books: ["淵海子平", "三命通會40神煞", "合婚演算法"] },
+  { repo: "china-testing/bazi", domain: "四柱八字刑沖合會與神煞", camp: "東方古法", books: ["淵海子平", "三命通會56神煞", "合婚演算法"] },
   { repo: "6tail/lunar-javascript", domain: "萬年曆・八字十神與神煞宜忌核心庫", camp: "東方古法", books: ["老黃曆", "協紀辨方書", "八字神煞宜忌"] },
   { repo: "6tail/tyme4ts", domain: "新一代 TypeScript 曆法干支與節氣精算", camp: "東方古法", books: ["精準節氣", "干支紀年曆法"] },
   { repo: "cantian-ai/bazi-mcp", domain: "四柱八字結構化排盤 MCP 伺服器", camp: "東方古法", books: ["四柱八字", "神煞藏干十神"] },
