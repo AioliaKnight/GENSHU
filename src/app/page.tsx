@@ -607,8 +607,8 @@ export default function HomePage() {
   const activeTabMeta = DESKTOP_TABS.find((t) => t.key === activeTab);
 
   return (
-    <div className={inkNightMode ? "theme-ink min-h-screen" : "min-h-screen"}>
-      <div className="relative min-h-screen bg-[var(--bg-page)] text-[var(--text-main)] pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-12">
+    <div className={inkNightMode ? "theme-ink min-h-[100dvh]" : "min-h-[100dvh]"}>
+      <div className="relative min-h-[100dvh] overflow-x-clip bg-[var(--bg-page)] text-[var(--text-main)] pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-12">
         {/* Ultra-Subtle Living Ambient Celestial Mist Orbs (GPU-composited, zero distraction) */}
         <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 no-print" aria-hidden="true">
           <div className="ambient-orb-gold absolute -top-32 -left-24 w-[520px] h-[520px] rounded-full" />

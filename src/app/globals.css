@@ -1331,7 +1331,9 @@ a,
 @media (display-mode: standalone) {
   html,
   body {
+    min-height: 100dvh;
     overscroll-behavior-y: contain;
+    -webkit-text-size-adjust: 100%;
   }
 }
 

@@ -35,6 +35,10 @@
   - 升級 `globals.css` 的 `.editorial-prose` 字級（15px 桌機 / 14px 手機）與 1.88 寬舒行距，提升長文閱讀舒適度。
 
 ### Fixed
+- **已安裝手機桌面 PWA 頁面無法正常顯示／白屏根治 (`public/sw.js`, `layout.tsx`, `manifest.webmanifest`, `next.config.ts`, `page.tsx`, `globals.css`, `PwaInstallBanner.tsx`)**：
+  - 升級 Service Worker 至 `v5`：移除安裝階段預快取舊版 `/` HTML、所有頁面導航（含桌面啟動網址 `/?source=pwa`）一律改採 `cache: "no-store"` 網路優先並附 8 秒超時保護，並於偵測到跨部署 `/_next/static/` chunk 404 時主動廣播 `CHUNK_STALE` 喚醒前端自癒。
+  - 於 `layout.tsx` `<head>` 注入零依賴預水合自癒腳本（`PWA_BOOT_GUARD`）：在 React 載入前即可攔截失效 chunk／樣式表錯誤並自動清除舊快取重載（附 15 秒防迴圈保護），解決主畫面 App 升級後卡死白屏問題。
+  - 修正 iOS Standalone `appleWebApp.statusBarStyle`（`black-translucent` → `default`）避免淺色宣紙頂欄與白色狀態列重疊隱形；調整 `manifest.webmanifest`（`start_url: "/"`、`display_override: ["standalone", "minimal-ui"]`）、`next.config.ts` manifest 禁用長快取，並補齊 `min-h-[100dvh]`、`overflow-x-clip` 與 iOS BFCache `pageshow` 自動檢查更新。
 - **更新後內容無法正確顯示（IndexedDB 舊快取與 Service Worker 跨部署衝突修復）**：
   - 補齊 `src/app/page.tsx` 的 `isFreshSchema` 驗證：新增檢驗即時水逆雷達（`retrogradeRadar` 及其當日 `computedDate`）、吠陀五曆／D9 九分盤／土星七年半（`panchang` / `navamshaMoon` / `sadeSati`）與八字十二長生（`selfLifeStage`），確保舊用戶更新後自動重算並顯示最新功能與當日水逆狀態。
   - 升級 `public/sw.js` 至 `v4`：安裝階段立即 `self.skipWaiting()` 接管並清除 `v2`/`v3` 舊快取；明確排除 `/sw.js` 與 Next.js App Router RSC Flight 請求（`?_rsc=` / `RSC: 1`），並修復網路與快取皆未命中時回傳 `undefined` 觸發 `TypeError` 的漏洞。

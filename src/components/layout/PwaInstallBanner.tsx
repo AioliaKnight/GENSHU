@@ -83,8 +83,24 @@ export function PwaInstallBanner() {
 
     // Register Service Worker & listen for seamless updates
     let swReg: ServiceWorkerRegistration | null = null;
+    // Clean up cache-busting _r param after PWA self-heal reload
+    try {
+      const curUrl = new URL(window.location.href);
+      if (curUrl.searchParams.has("_r")) {
+        curUrl.searchParams.delete("_r");
+        window.history.replaceState(null, "", curUrl.pathname + curUrl.search + curUrl.hash);
+      }
+    } catch {
+      // ignore URL errors
+    }
+
     const onVisibilityChange = () => {
       if (document.visibilityState === "visible" && swReg) {
+        swReg.update().catch(() => {});
+      }
+    };
+    const onPageShow = () => {
+      if (swReg) {
         swReg.update().catch(() => {});
       }
     };
@@ -99,6 +115,7 @@ export function PwaInstallBanner() {
 
     if ("serviceWorker" in navigator) {
       document.addEventListener("visibilitychange", onVisibilityChange);
+      window.addEventListener("pageshow", onPageShow);
       navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
 
       navigator.serviceWorker
@@ -167,6 +184,7 @@ export function PwaInstallBanner() {
 
     return () => {
       document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("pageshow", onPageShow);
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
       }
@@ -226,7 +244,7 @@ export function PwaInstallBanner() {
             <div className="min-w-0">
               <span className="font-bold tone-gold">離線閱讀模式</span>
               <span className="text-[var(--text-muted)] ml-1.5">
-                本機命盤快取、42 座典籍百科與刺青／水晶工坊皆可離線運作
+                本機命盤快取、43 座典籍百科與刺青／水晶工坊皆可離線運作
               </span>
             </div>
           </div>
@@ -303,7 +321,7 @@ export function PwaInstallBanner() {
         open={showIosGuide}
         onOpenChange={setShowIosGuide}
         title="iPhone / iPad 安裝「天機玄樞」全螢幕 App"
-        description="三步驟加入主畫面，離線也能隨時查閱本機命盤與 42 座古籍百科"
+        description="三步驟加入主畫面，離線也能隨時查閱本機命盤與 43 座古籍百科"
         icon={<Smartphone className="w-4 h-4" />}
         maxWidthClass="sm:max-w-md"
       >

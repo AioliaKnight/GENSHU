@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v4";
+const CACHE_VERSION = "v5";
 const SHELL_CACHE = `mingli-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `mingli-static-${CACHE_VERSION}`;
 const MEDIA_CACHE = `mingli-media-${CACHE_VERSION}`;
@@ -6,8 +6,9 @@ const FONTS_CACHE = `mingli-fonts-${CACHE_VERSION}`;
 const KB_API_CACHE = `mingli-kb-${CACHE_VERSION}`;
 const ACTIVE_CACHES = [SHELL_CACHE, STATIC_CACHE, MEDIA_CACHE, FONTS_CACHE, KB_API_CACHE];
 
+// Only precache version-independent assets — NEVER precache "/" HTML on install,
+// so installed Home Screen PWAs never hold stale Next.js chunk manifests across deploys.
 const SHELL_ASSETS = [
-  "/",
   "/offline.html",
   "/manifest.webmanifest",
   "/icon-192.png",
@@ -20,6 +21,27 @@ async function trimCache(cacheName, maxEntries) {
   const keys = await cache.keys();
   if (keys.length > maxEntries) {
     await Promise.all(keys.slice(0, keys.length - maxEntries).map((k) => cache.delete(k)));
+  }
+}
+
+async function notifyClientsChunkStale() {
+  try {
+    const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const client of clients) {
+      client.postMessage({ type: "CHUNK_STALE" });
+    }
+  } catch {
+    // ignore postMessage errors
+  }
+}
+
+async function fetchWithTimeout(request, init, timeoutMs = 8000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(request, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -100,9 +122,10 @@ self.addEventListener("fetch", (event) => {
 
   if (url.origin !== self.location.origin) return;
 
-  // Never intercept SW script itself or Next.js App Router RSC Flight requests
+  // Never intercept SW script, manifest, or Next.js App Router RSC Flight requests
   if (
     url.pathname === "/sw.js" ||
+    url.pathname === "/manifest.webmanifest" ||
     url.searchParams.has("_rsc") ||
     request.headers.get("RSC") === "1"
   ) {
@@ -132,7 +155,7 @@ self.addEventListener("fetch", (event) => {
   // Never intercept mutable/personal API routes
   if (url.pathname.startsWith("/api/")) return;
 
-  // 1. Immutable Next.js build chunks -> Cache-First with safe fallback
+  // 1. Immutable Next.js build chunks -> Cache-First; if 404 (rotated deploy), notify clients to self-heal!
   if (url.pathname.startsWith("/_next/static/")) {
     event.respondWith(
       caches.open(STATIC_CACHE).then(async (cache) => {
@@ -142,7 +165,10 @@ self.addEventListener("fetch", (event) => {
           const fresh = await fetch(request);
           if (fresh.ok) {
             cache.put(request, fresh.clone()).catch(() => {});
-            trimCache(STATIC_CACHE, 140).catch(() => {});
+            trimCache(STATIC_CACHE, 160).catch(() => {});
+          } else if (fresh.status === 404) {
+            // Rotated build chunk after new Vercel deployment -> wake client self-heal
+            void notifyClientsChunkStale();
           }
           return fresh;
         } catch {
@@ -176,20 +202,24 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 3. Page Navigation -> Network-First with cached app shell & offline.html fallback
+  // 3. Page Navigation (including Home Screen PWA start_url /?source=pwa) ->
+  //    ALWAYS Network-First with cache: "no-store" so iOS/Android standalone never serves stale HTML!
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
+      fetchWithTimeout(request, { cache: "no-store" }, 8000)
         .then((fresh) => {
           if (fresh.ok) {
             const clone = fresh.clone();
-            caches.open(SHELL_CACHE).then((c) => c.put(request, clone)).catch(() => {});
+            // Store under normalized pathname ("/") so /?source=pwa and / share a single fresh offline shell
+            const normUrl = new URL(url.pathname, self.location.origin).toString();
+            caches.open(SHELL_CACHE).then((c) => c.put(normUrl, clone)).catch(() => {});
           }
           return fresh;
         })
         .catch(async () => {
-          const cachedExact = await caches.match(request);
-          if (cachedExact) return cachedExact;
+          const normUrl = new URL(url.pathname, self.location.origin).toString();
+          const cachedNorm = await caches.match(normUrl);
+          if (cachedNorm) return cachedNorm;
           const cachedRoot = await caches.match("/");
           if (cachedRoot) return cachedRoot;
           const offlinePage = await caches.match("/offline.html");
