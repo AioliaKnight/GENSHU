@@ -21,6 +21,7 @@ import {
 import type { BirthInput, UnifiedAnalysisResponse } from "@/lib/types";
 import { OnboardingWelcomeBanner } from "@/components/common/OnboardingGuide";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
+import { BRAND_IDENTITY } from "@/lib/brand";
 import type { CommercialTab } from "@/components/common/CommercialInfoModal";
 import { AppDialog } from "@/components/common/AppDialog";
 
@@ -623,7 +624,7 @@ export default function HomePage() {
                 </span>
                 <span className="hidden md:inline-block h-3.5 w-px bg-[var(--border-strong)]" />
                 <span className="hidden md:inline-block text-[11px] tracking-[0.08em] text-[var(--text-muted)] font-medium truncate">
-                  東西十脈典籍排盤 · {KB_MANIFEST.dbFileCount} 座原典庫
+                  {BRAND_IDENTITY.shortSubtitle} · {KB_MANIFEST.dbFileCount} 座原典庫
                 </span>
               </div>
             </button>
@@ -1254,6 +1255,13 @@ export default function HomePage() {
                   </button>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 shrink-0 no-print">
+                  <button
+                    type="button"
+                    onClick={() => setLegalTab("brand")}
+                    className="hover:text-[var(--accent-gold)] cursor-pointer font-semibold text-[var(--text-main)]"
+                  >
+                    品牌理念
+                  </button>
                   <button
                     type="button"
                     onClick={() => setLegalTab("faq")}

@@ -33,6 +33,7 @@ import { lookupGeneKey } from "@/lib/data/geneKeys64DB";
 import { OverviewChapterModal, OverviewClassicDossierModal } from "@/components/panels/overview/OverviewModals";
 import { DestinyShareCardModal } from "@/components/common/DestinyShareCardModal";
 import { EvidenceDrawerBadge } from "@/components/common/EvidenceDrawerBadge";
+import { HumanManualCard } from "@/components/panels/overview/HumanManualCard";
 import {
   AlertTriangle,
   ArrowRight,
@@ -773,6 +774,9 @@ export function MasterOverviewPanel({
           );
         })()}
       </section>
+
+      {/* 1A. Brand Signature: Human Operating Manual (人類原廠使用說明書) */}
+      <HumanManualCard data={data} userName={userName} onJumpTab={onNavigate} />
 
       {/* 1B. Candid & Balanced Executive Verdict (好壞明講・客觀直斷) */}
       {syn.honestVerdict && (

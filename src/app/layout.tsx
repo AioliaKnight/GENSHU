@@ -12,8 +12,8 @@ const inter = Inter({
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mingli-studio.vercel.app";
-const SITE_TITLE = "天機玄樞 · MingLi Studio｜東西十脈全能命理排盤與專業工作台";
-const SITE_DESCRIPTION = `面向大眾探索與專業命理師的全能典籍精算平台：整合真太陽時子平八字（窮通／滴天髓／三命通會）、康熙五格姓名學、紫微斗數三代疊宮、NASA 星曆西洋星盤與即時行運、人類圖＋基因天命、78 張實圖三軸塔羅與 3D 卡巴拉生命之樹、大六壬／奇門 81 格／六爻梅花、印度 27 月宿與北歐盧恩，內建 ${KB_MANIFEST.dbFileCount} 座典籍庫與東西十脈 6×10 交叉驗證。`;
+const SITE_TITLE = "天機玄樞 · MingLi Studio｜人類原廠使用說明書・東西十脈科學與古典交叉論證平台";
+const SITE_DESCRIPTION = `命理不是宿命劇本，而是結合天文曆法科學與千年古典實證的「人類原廠使用說明書」：整合真太陽時子平八字、紫微斗數、NASA 星曆西洋星盤、人類圖、78 張實圖塔羅、卡巴拉、奇門六爻與 ${KB_MANIFEST.dbFileCount} 座原典資料庫，透過東西十脈 6×10 共通與矛盾交叉論證，帶你看懂出生時的原廠設定並提升自我覺察與心靈層次。`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -102,19 +102,19 @@ const JSON_LD = {
   offers: [
     {
       "@type": "Offer",
-      name: "免費探索版",
+      name: "探索入門版",
       price: "0",
       priceCurrency: "TWD",
     },
     {
       "@type": "Offer",
-      name: "專業推演版 Pro",
+      name: "深度覺察版 Pro",
       price: "299",
       priceCurrency: "TWD",
     },
     {
       "@type": "Offer",
-      name: "命理師工作台 Master",
+      name: "顧問旗艦版 Master",
       price: "699",
       priceCurrency: "TWD",
     },

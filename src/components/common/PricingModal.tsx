@@ -119,10 +119,10 @@ export function PricingModal({
               <span className="w-7 h-7 rounded-lg seal-stamp inline-flex items-center justify-center shrink-0">
                 <Crown className="w-4 h-4" />
               </span>
-              天機玄樞・尊榮會員方案
+              天機玄樞・商業會員與顧問方案
             </h3>
             <p className="text-xs text-[var(--text-muted)]">
-              兼顧大眾自我探索與專業命理師實務工作台：解鎖東西十脈 6×10 深析、45 年運勢 K 線與顧問級命書匯出
+              以天文科學與古典實證解碼你的人類原廠使用說明書：從個人自我覺察到專業顧問商業工作台
             </p>
           </div>
           <button
@@ -141,7 +141,7 @@ export function PricingModal({
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[var(--text-muted)]">
               <span className="inline-flex items-center gap-1 font-semibold text-[var(--text-main)]">
                 <Sparkles className="w-3.5 h-3.5 tone-gold" />
-                東西十脈天文精算
+                天文曆法科學實算・44 座原典庫
               </span>
               <span className="inline-flex items-center gap-1">
                 <Lock className="w-3 h-3 tone-jade" />

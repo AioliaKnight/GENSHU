@@ -5,6 +5,10 @@
 ## [Unreleased]
 
 ### Upgraded & Redesigned
+- **品牌化、商業化與專業化全面升級：「人類原廠使用說明書」核心架構落地 (`brand.ts`, `HumanManualCard.tsx`, `CommercialInfoModal.tsx`, `entitlements.ts`, `layout.tsx`, `README.md`)**：
+  - 建立 `src/lib/brand.ts` 單一品牌真相來源：完整確立「天文曆法科學實算 × 44 座古典原典考證 × 東西共通與矛盾交叉論證 × 人類原廠使用說明書」四大品牌支柱與反宿命論專業承諾。
+  - 於全盤總論首屏實作 **`HumanManualCard.tsx`（「人類原廠使用說明書」出廠規格卡）**：將用戶實算十脈命盤轉譯為「01 出廠硬體規格（核心天賦）」、「02 最佳運行環境（省力設定）」、「03 過熱警訊與排錯（盲點覺察）」與「04 東西共通 × 矛盾修煉題」，直覺呈現高確信度共通天賦與可提升心靈層次的東西方張力修煉場。
+  - 升級 `CommercialInfoModal.tsx` 新增「**品牌宗旨與方法論**」首分頁並於頁尾增設「品牌理念」入口；同步重塑 `entitlements.ts` 與 `PricingModal.tsx` 三階商業方案（探索入門版／深度覺察版 Pro／顧問旗艦版 Master），徹底清除過時「七脈／29 座」文案，並更新 `layout.tsx` SEO／JSON-LD、`README.md` 與第 25 項品牌與商業文案零過時回歸測試（`25/25` 通過）。
 - **東西三脈雙人深度合盤去套版資料庫擴充與 UI/UX 全面重塑 (`compatibilityNarrativeDB.ts`, `multiSystemEngine.ts`, `CompatibilityStudioPanel.tsx`, `CrossAndToolsPanel.tsx`)**：
   - 新增 `src/lib/data/compatibilityNarrativeDB.ts` 專屬白話合盤敘事庫：完整收錄 **15 組五行兩兩配對原型**（含感情互動、事業合夥、財務觀念、吵架降溫 4 大實戰劇本）、**紫微四化 × 12 宮共 48 組宮位專屬白話解析**，以及 **10 組西洋比較盤行星配對（日／月／金／火 × 和諧／張力）**，徹底根治過去說明文字高度重複、像套版的問題。
   - 升級 `calculateCompatibility` 引擎：新增五維相處雷達指標（吸引力默契、情緒安全感、事業合夥力、財務同步度、長線續航力）、結構化紫微飛化條目、雙向八字喜忌流向診斷與 3 條專屬相處鐵律，並新增第 24 項反套版多樣性回歸測試（`24/24` 通過）。

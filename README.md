@@ -1,31 +1,50 @@
-# 天機玄樞 · MingLi Studio（東西十脈合參・商業化 PWA 命理平台）
+# 天機玄樞 · MingLi Studio
 
-一個結合 **宋明宣紙泥金古風美學**、**東西方十脈精算引擎**、**40+ 座典籍原典資料庫**與 **PWA 手機 App 化安裝**的商業級全端命理平台（Next.js 15 + React 19 + TypeScript + Tailwind CSS v4），開箱即支援一鍵部署至 **Vercel**。
+**人類原廠使用說明書｜東西十脈科學與古典交叉論證商業平台**  
+*The Human Operating Manual — East-West Scientific & Classical Synthesis*
+
+> **品牌核心宗旨**：命理不是宿命論的劇本，而是一本結合**天文曆法科學**與**千年古典實證**的「人類出廠使用說明書」。天機玄樞將東方五脈與西方五脈置於同一套確定性運算座標中——透過比較東西方體系的**共通之處（原廠核心天賦）**與**矛盾張力（內在成長與心靈修煉題）**，幫助使用者更客觀地認識出廠設定、提升自我覺察與心靈層次。
 
 > **文件與工程規範中心**：[系統架構白皮書 (`ARCHITECTURE.md`)](./ARCHITECTURE.md) ｜ [工程協作規範 (`CONTRIBUTING.md`)](./CONTRIBUTING.md) ｜ [AI 代理契約 (`AGENTS.md`)](./AGENTS.md) ｜ [版本更新日誌 (`CHANGELOG.md`)](./CHANGELOG.md) ｜ [環境變數範本 (`.env.example`)](./.env.example) ｜ [核心 Skill (`SKILL.md`)](./skills/mingli-unified/SKILL.md)
 
 ---
 
-## 核心特色（東西十脈合參旗艦版）
+## 品牌四大支柱（Brand Pillars）
 
-### 1. 東西方十脈命理引擎與精準典籍資料庫
+1. **天文曆法與確定性演算法（Astronomical Precision）**：採用秒級天文真太陽時（均時差 EoT）、台灣／中國大陸歷史夏令時自動校準、NASA VSOP87 星曆與牛頓迭代 88° 太陽弧，相同生辰 100% 重現一致盤面，零隨機話術。
+2. **44 座歷代典籍原義考證（Classical Dialectics）**：結構化收錄《窮通寶鑑》《滴天髓》《三命通會》《紫微斗數全書》《周易》《增刪卜易》《Liber 777》等 44 座原典與白話敘事庫，每條判斷皆可追溯盤面證據鏈。
+3. **東西十脈共通 × 矛盾交叉論證（East-West Comparison）**：東方五脈（八字、紫微、姓名、奇門、風水）與西方五脈（星盤、人類圖、塔羅、印度月宿、靈數盧恩）於六大人生維度同台計分，同步揭露「高共識天賦」與「跨派別分歧修煉場」。
+4. **人類原廠使用說明書（Human Operating Manual）**：將專業命理轉譯為「出廠硬體規格、最佳運行環境、過熱警訊排錯、東西共通與矛盾修煉題」，堅持反宿命論、反恐嚇語彙稽核。
+
+---
+
+## 東西十脈引擎與核心模組總覽
+
 | 命理體系 | 核心演算法與典籍資料庫 | 模組路徑 |
 | :--- | :--- | :--- |
-| **子平八字（九典精批）** | 秒級天文真太陽時（`astronomy-engine` EoT）、《子平真詮》透干取格、《窮通寶典》120 調候、《三命通會》120 日時、《滴天髓》原文、40 神煞原典、袁天罡男女稱骨、太歲北斗、45 年運勢 K 線 | `src/lib/engines/baziEngine.ts`<br>`src/lib/data/baziSixtyJiazi.ts` |
-| **紫微斗數（南北合參）** | `iztro` 十二宮三方四正高亮、空宮借星 70% 標記、北派 48 條飛星四化因果鏈、本命×大限×流年化忌疊沖壓力監測、36 條古賦與十四主星資料庫 | `src/lib/engines/ziweiEngine.ts`<br>`src/lib/data/ziweiStarsDB.ts` |
-| **西洋占星與印度吠陀** | NASA 級真黃道星曆（True Equinox of Date）、36 黃道十度 Decans、15 顆貝赫尼亞恆星、希臘歲運、印度 Lahiri 27 月宿與 120 年 Vimshottari 大運 | `src/lib/engines/natalChartEngine.ts`<br>`src/lib/data/astroClassicsCanonDB.ts` |
-| **人類圖 × 基因天命** | 官方 `302.25°` Rave I-Ching 輪盤、牛頓迭代 88° 設計日、36 條通道、九大能量中心 SVG、完整 64 閘門 × Gene Keys 三階頻率光譜 | `src/lib/engines/humanDesignEngine.ts`<br>`src/lib/data/geneKeys64DB.ts` |
-| **偉特塔羅 × 3D 卡巴拉** | 78 張 1910 原典正逆位全庫、實圖三軸互動、榮格光明／陰影雙面原型、10 大牌陣，以及 3D 卡巴拉生命之樹（Liber 777 四界色階 × 希伯來 Gematria） | `src/lib/engines/tarotEngine.ts`<br>`src/components/panels/KabbalahTreeVisualizer.tsx` |
-| **北歐盧恩 × 手串刺青工坊** | 嚴格 24 枚古弗薩克符文（15 可逆／9 對稱）、Bindrune 合體符刺青與 9:16 朱砂印章鎖屏桌布、五行 × Liber 777 水晶手串配珠計算 | `src/lib/engines/runesEngine.ts`<br>`src/lib/engines/bindruneEngine.ts` |
-| **京房六爻・梅花・大六壬** | 銅錢／報數／時間起卦、納甲六親六神、伏神飛神、《周易》64 卦大象傳、《增刪卜易》16 鐵律、邵康節梅花易數與《大六壬指南》三傳 | `src/lib/engines/liuyaoEngine.ts`<br>`src/lib/data/daliurenCanonDB.ts` |
-| **奇門遁甲與玄空羅盤** | 拆補定局時家轉盤奇門（81 剋應格局）、下元九運 24 山玄空 45 雙星合參、手機羅盤感測 Live HUD 與六室空間佈局 | `src/lib/engines/qimenLiveEngine.ts`<br>`src/lib/data/fengShuiXuanKongDB.ts` |
-| **康熙五格姓名學** | 康熙實查字庫＋簡轉繁正字還原、125 組三才吉凶原典、12 生肖字根實查與八字喜用補益度評測 | `src/lib/engines/nameologyEngine.ts`<br>`src/lib/data/kangxiAnd81DB.ts` |
-| **全盤總論・問事・典籍 API** | 六維雷達圖、十脈 6×10 交叉驗證與邏輯反證、天機問事顧問（`/api/consult`）與伺服器端全庫檢索（`/api/kb`） | `src/lib/engines/overallSynthesisEngine.ts`<br>`src/app/api/kb/route.ts` |
+| **子平八字（九典精批）** | 秒級真太陽時＋歷史 DST 校正、《子平真詮》透干取格、《窮通寶鑑》120 調候、《三命通會》120 日時、《滴天髓》、40 神煞原典、袁天罡男女稱骨、45 年運勢 K 線 | `src/lib/engines/baziEngine.ts`<br>`src/lib/data/baziSixtyJiazi.ts` |
+| **紫微斗數（南北合參）** | `iztro` 十二宮三方四正、空宮借星標記、北派 48 條飛星四化因果鏈、本命×大限×流年化忌疊沖、36 條古賦與 70 條宮星白話庫 | `src/lib/engines/ziweiEngine.ts`<br>`src/lib/data/ziweiSynthesisDB.ts` |
+| **西洋占星・七政四餘・ACG** | NASA VSOP87 星曆、36 黃道十度、15 貝赫尼亞恆星、希臘歲運、七政四餘二十八宿、全球 23 城地理占星（ACG）與印度 27 月宿／Vimshottari 大運 | `src/lib/engines/natalChartEngine.ts`<br>`src/lib/engines/qizhengAndAcgEngine.ts` |
+| **人類圖 × 基因天命** | 官方 `302.25°` Rave I-Ching 輪盤、牛頓迭代 88° 設計日、四箭頭生活變數（PHS／環境／視角／動機）、36 通道與 64 閘門三階頻率光譜 | `src/lib/engines/humanDesignEngine.ts`<br>`src/lib/data/geneKeys64DB.ts` |
+| **偉特塔羅 × 3D 卡巴拉** | 78 張 1910 原典正逆位全庫、實圖三軸牌面互動、榮格光明／陰影雙面原型、10 大牌陣與 3D 卡巴拉生命之樹（Liber 777 × Gematria） | `src/lib/engines/tarotEngine.ts`<br>`src/components/panels/KabbalahTreeVisualizer.tsx` |
+| **北歐盧恩 × 手串刺青工坊** | 24 枚古弗薩克符文（15 可逆／9 對稱）、Bindrune 合體符、生命靈數四大高峰與業力債、五行 × Liber 777 水晶手串配珠計算 | `src/lib/engines/runesEngine.ts`<br>`src/lib/engines/bindruneEngine.ts` |
+| **京房六爻・梅花・大六壬** | 銅錢／報數／時間起卦、納甲六親六神、《周易》64 卦大象傳、《增刪卜易》16 鐵律、邵康節梅花易數與《大六壬指南》三傳 | `src/lib/engines/liuyaoEngine.ts`<br>`src/lib/data/daliurenCanonDB.ts` |
+| **奇門遁甲與玄空陽宅羅盤** | 拆補定局時家轉盤奇門（81 剋應格局）、下元九運 24 山玄空 45 雙星、易經陽宅 64 卦名位診斷與手機羅盤 Live HUD | `src/lib/engines/qimenLiveEngine.ts`<br>`src/lib/engines/yangzhaiGuaEngine.ts` |
+| **東西三脈深度合盤工作台** | 八字喜用互補 × 紫微 48 宮四化互飛 × 西洋比較盤 10 星配對、15 組五行原型實戰劇本與五維相處雷達 | `src/lib/data/compatibilityNarrativeDB.ts`<br>`src/components/panels/CompatibilityStudioPanel.tsx` |
+| **人類原廠手冊・十脈驗證・問事** | 人類原廠使用說明書（`HumanManualCard`）、6×10 交叉驗證熱力矩陣、盤面證據鏈、命格分享卡 PNG、天機問事（`/api/consult`）與典籍 API（`/api/kb`） | `src/lib/brand.ts`<br>`src/lib/engines/multiSystemEngine.ts` |
 
-### 2. 古風視覺系統、本機隱私金庫與商業化架構
-- **宣紙墨韻 ⇄ 墨玉金箋雙主題**：搭配極微細宣紙纖維紋理、高對比礦物色籤、直立古典引文排版與一鍵列印／存為 PDF 典籍報告。
-- **混合式本機金庫（IndexedDB + localStorage + BroadcastChannel）**：自動記憶生辰、親友多檔快切、問事與占卜紀錄，並支援 FNV-1a 校驗碼備份還原（零伺服器留存，完全隱私）。
-- **商業收費與自動化 CI**：內建 Free / Pro / Master 三階權限牆、Stripe／綠界 ECPay／Binance Pay 結帳端點、GitHub Actions 自動驗證建置（`ci.yml`）與每週典籍研究同步（`kb-weekly-sync.yml`）。
+---
+
+## 商業化產品矩陣與技術架構
+
+| 方案分級 | 目標受眾 | 核心商業價值 |
+| :--- | :--- | :--- |
+| **探索入門版（Free）** | 大眾自我探索者 | 人類原廠出廠規格卡、全盤總論、東西十脈排盤、前 3 維交叉驗證、44 座原典速查（⌘K） |
+| **深度覺察版（Pro）** | 面對職涯／財務／關係轉折的個人用戶 | 完整 6 維東西共通與矛盾論證、三年戰略藍圖、45 年運勢 K 線、三脈深度合盤、7 日擇吉與無限問事 |
+| **顧問旗艦版（Master）** | 命理師、諮詢師、心靈教練與工作室 | 專業工作台模式、客戶命造 CRM、自訂工作室署名 PDF、Markdown／JSON 命書匯出與商業 API 擴充 |
+
+- **技術棧**：Next.js `16.5.1`（Turbopack）+ React `19` + TypeScript + Tailwind CSS `4.3` + Framer Motion `15`。
+- **隱私與合規**：本機 `IndexedDB + localStorage` 雙軌加密留存，免註冊不外流；內建 Stripe／綠界 ECPay／Binance Pay 結帳端點與反宿命論免責條款。
 
 ---
 
@@ -36,7 +55,7 @@
 npm ci
 npm run dev
 
-# 2. 必跑驗證閘門（典籍稽核 + 16 項引擎回歸測試 + TypeScript 嚴格檢查）
+# 2. 必跑驗證閘門（44 座典籍稽核 + 25 項確定性回歸測試 + TypeScript 嚴格檢查）
 npm run verify
 
 # 3. 正式環境建置
@@ -44,9 +63,9 @@ npm run build
 ```
 
 ### 一鍵部署至 Vercel
-前往 [vercel.com/new](https://vercel.com/new) 匯入 `AioliaKnight/mingli-studio` 儲存庫即可完成自動部署（Vercel Build Node.js 版本建議設為 `22.x`）。
+前往 [vercel.com/new](https://vercel.com/new) 匯入 `AioliaKnight/mingli-studio` 儲存庫即可完成自動部署（Vercel Node.js 版本建議設為 `22.x`）。
 
-#### 選填商業環境變數（Vercel Project Settings → Environment Variables）
+#### 商業環境變數（Vercel Project Settings → Environment Variables）
 - `NEXT_PUBLIC_PAYWALL_MODE=enforced`（啟用正式收費攔截；未設定時為商業演示沙盒模式）
-- `OPENAI_API_KEY`（選填：自動啟用「天機問事顧問」LLM 增強回答）
+- `OPENAI_API_KEY`（選填：啟用「天機問事顧問」LLM 增強回答）
 - `STRIPE_SECRET_KEY` / `ECPAY_MERCHANT_ID` / `BINANCE_PAY_API_KEY`（接入正式金流）

@@ -53,7 +53,7 @@ export function OnboardingWelcomeBanner({
             <>
               <strong className="font-bold">目前為範例命盤</strong>
               <span className="text-[var(--text-muted)] ml-1.5">
-                輸入你的生辰立即自動記憶本機（免註冊、資料不離裝置）
+                輸入生辰即刻生成你的「人類原廠使用說明書」與東西十脈共通／矛盾論證（免註冊、資料不離裝置）
               </span>
             </>
           ) : (
