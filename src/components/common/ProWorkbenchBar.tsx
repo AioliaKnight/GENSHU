@@ -69,6 +69,32 @@ export function ProWorkbenchBar({
     }
   };
 
+  const handleCopyMcpSpec = async () => {
+    const origin = typeof window !== "undefined" ? window.location.origin : "https://mingli-studio.vercel.app";
+    const snippet = JSON.stringify(
+      {
+        mcpEndpoint: `${origin}/api/mcp`,
+        protocol: "2026-07-28",
+        tools: [
+          "mingli_analyze_full",
+          "mingli_bazi_sihe",
+          "mingli_compatibility",
+          "mingli_auspicious_days",
+          "mingli_kb_search",
+          "mingli_conventions",
+        ],
+      },
+      null,
+      2
+    );
+    try {
+      await navigator.clipboard.writeText(snippet);
+      toast.success("已複製 MCP 2026 / 商業 API 端點規格至剪貼簿");
+    } catch {
+      toast.info(`MCP 端點：${origin}/api/mcp`);
+    }
+  };
+
   const handleExportJson = () => {
     if (!canExportPro) {
       onUpgradeClick();
@@ -125,6 +151,11 @@ export function ProWorkbenchBar({
                 {audit.passedCount}/{audit.totalChecks} 一致
               </span>
             )}
+            {data.bazi.siheAudit && (
+              <span className="tag-slip pill-gold text-[10.5px]">
+                四參合 {data.bazi.siheAudit.consensusScore}%
+              </span>
+            )}
             <span className="tag-slip text-[10.5px] hidden xl:inline-flex text-[var(--text-muted)]">
               {KB_MANIFEST.dbFileCount} 座原典庫
             </span>
@@ -160,6 +191,16 @@ export function ProWorkbenchBar({
               <FileCode2 className="w-3.5 h-3.5" />
               JSON
               {!canExportPro && <span className="text-[9px] opacity-80">Master</span>}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleCopyMcpSpec}
+              className="px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-indigo)] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer active:scale-95"
+              title="複製 2026 MCP / 商業開發者端點規格（/api/mcp）"
+            >
+              <FileCode2 className="w-3.5 h-3.5 tone-indigo" />
+              MCP API
             </button>
 
             <button

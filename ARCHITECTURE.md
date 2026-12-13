@@ -13,7 +13,7 @@ flowchart TB
     SW["PWA Service Worker (public/sw.js)\nCache-First chunks + SWR media + offline.html"]
   end
 
-  subgraph Server["Next.js 15 App Router API (Vercel Serverless, hkg1)"]
+  subgraph Server["Next.js 16 (Turbopack) App Router API (Vercel Serverless, hkg1)"]
     API_Analyze["POST /api/analyze\n十脈統合排盤 + 6×10 交叉驗證"]
     API_Consult["POST /api/consult\n九脈問事引擎 + 選填 OpenAI (12s Timeout)"]
     API_KB["GET /api/kb\n典籍全文檢索 + Manifest (CDN Cache)"]
@@ -58,7 +58,7 @@ flowchart TB
 | `src/lib/engines/` | 21 | 純確定性推演核心（真太陽時、八字、紫微、NASA VSOP87 星盤、人類圖、姓名學、奇門、六爻、梅花、塔羅、盧恩、合體符、水晶、十脈統合） |
 | `src/lib/data/` | 42 | 40 座離線稽核古典原典庫 + 統一知識登錄表 + 自動同步清單 |
 | `src/lib/`（根層工具） | 7 | `types.ts`、`storage.ts`、`vaultDB.ts`、`entitlements.ts`、`glossary.ts`、`plainGuides.ts`、`reportExporter.ts` |
-| `scripts/` | 2 | `sync-knowledge-db.mjs`（離線稽核＋每週 GitHub 研究同步）與 `test-engines.mjs`（16 項確定性回歸測試） |
+| `scripts/` | 2 | `sync-knowledge-db.mjs`（離線稽核＋每週 GitHub 研究同步）與 `test-engines.mjs`（27 項確定性回歸測試） |
 | `public/` | 85 | `sw.js`、`manifest.webmanifest`、`offline.html`、PWA 圖示與 79 張塔羅牌 `.jpg`（19.40 MB） |
 
 ## 4. 典籍資料庫八大分域地圖（`src/lib/data/`，約 1,270 KB）
@@ -91,3 +91,13 @@ flowchart TB
 - [ ] **P1 — 塔羅圖檔現代化**：將 `public/tarot/*.jpg`（19.40 MB）批次轉為 WebP/AVIF 並提供縮圖版，縮減 ~70% 圖片流量。
 - [ ] **P2 — 前後端資料庫去重**：將 `ZiWeiGrid` 與 `MasterOverviewPanel` 的前端典籍查詢收斂進 `/api/analyze` 回傳結果。
 - [ ] **P2 — 靜態程式碼檢查**：導入 ESLint 9 Flat Config 並納入 `ci.yml`。
+
+
+---
+
+## 2026 品牌化、商業化與 MCP 協議架構補充
+
+- **`src/lib/brand.ts`**：品牌核心宗旨（「人類原廠使用說明書」）、四大支柱與商業服務承諾的單一真相來源。
+- **`src/lib/conventions.ts`**：公開可查核的天文與流派排盤慣例白皮書（真太陽時歷史 DST、立春換年、八字四參合、NASA VSOP87、人類圖 88° 設計日）。
+- **`src/lib/engines/baziSiheEngine.ts`**：八字四參合定用複核引擎（旺衰 × 格局 × 調候 × 流通），自動揭露學派分歧並產出反宿命論正向轉化路徑。
+- **`src/lib/mcp/manifest.ts` & `src/app/api/mcp/route.ts`**：MCP 2026-07-28 統一探索與 JSON-RPC 2.0 商業開發者端點，與 Web UI 零重複邏輯共用同一套確定性引擎。

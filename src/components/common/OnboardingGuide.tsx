@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { AppDialog } from "@/components/common/AppDialog";
 import type { TabKey } from "@/components/layout/MobileBottomNav";
+import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import {
   ArrowRight,
   BookMarked,
@@ -168,7 +169,7 @@ const TOUR_STEPS = [
     icon: BookMarked,
     tone: "callout-indigo",
     summary:
-      "側欄可隨時切換「白話探索」與「專業工作台」；任何頁面按下快捷鍵 ⌘K（Windows 為 Ctrl+K）都能瞬間打開 29 座古典典籍百科搜尋。",
+      `側欄可隨時切換「白話探索」與「專業工作台」；任何頁面按下快捷鍵 ⌘K（Windows 為 Ctrl+K）都能瞬間打開 ${KB_MANIFEST.dbFileCount} 座東西方原典百科搜尋。`,
     bullets: [
       "專業命理師切換「專業工作台」後，可即時檢視真太陽時／一致度摘要、記錄每個客戶的專屬論命筆記，並一鍵匯出 Markdown 命書、結構化 JSON 或自訂工作室署名 PDF。",
       "夜間閱讀可點右上角月亮按鈕切換「墨玉金箋」深色護眼模式，並支援手機／電腦安裝為獨立 PWA App。",

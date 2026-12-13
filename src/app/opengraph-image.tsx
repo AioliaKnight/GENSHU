@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 
-export const alt = "天機玄樞 · MingLi Studio｜東西十脈全能命理排盤與專業工作台";
+export const alt = "天機玄樞 · MingLi Studio｜人類原廠使用說明書・東西十脈科學與古典交叉論證平台";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -77,7 +77,7 @@ export default function OpenGraphImage() {
                 天機玄樞 · MINGLI STUDIO
               </span>
               <span style={{ fontSize: "17px", color: "#655340", letterSpacing: "2px", marginTop: "4px" }}>
-                東西十脈典籍精算 × 大眾探索 × 專業命理師工作台
+                人類原廠使用說明書 · 東西十脈科學與古典交叉論證平台
               </span>
             </div>
           </div>
@@ -109,11 +109,11 @@ export default function OpenGraphImage() {
               color: "#241b13",
             }}
           >
-            不報喜不報憂的「東西十脈」交叉驗證命理儀
+            讀懂你出生時的原廠設定：東西十脈交叉論證
           </div>
           <div style={{ fontSize: "21px", color: "#5c4a38", lineHeight: 1.6 }}>
-            從八字窮通滴天髓、紫微三代疊宮、NASA 星曆星盤到 78 張實圖三軸塔羅與 3D 卡巴拉——
-            以工程化典籍精算取代空泛話術，好壞明講、附 48 小時落地行動。
+            結合天文曆法科學與 44 座古典原典，對照東西方十脈的共通天賦與矛盾修煉場——
+            以反宿命論的現代視角解碼人類原廠手冊，提升自我覺察與心靈層次。
           </div>
         </div>
 

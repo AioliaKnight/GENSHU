@@ -27,7 +27,7 @@ export function buildMarkdownDossier(
   const nowStr = new Date().toISOString().slice(0, 16).replace("T", " ");
 
   const lines: string[] = [
-    `# ${studioSignature?.trim() ? `${studioSignature.trim()} · ` : "天機玄樞 MingLi Studio · "}東西十脈深度命書`,
+    `# ${studioSignature?.trim() ? `${studioSignature.trim()} · ` : "天機玄樞 MingLi Studio · "}人類原廠使用說明書（東西十脈深度命書）`,
     "",
     `- **命造對象**：${userName}（農曆：${bz.lunarText}｜生肖：${bz.zodiac}）`,
     `- **排盤資料**：真太陽時 ${bz.trueSolar.trueSolarTime}${data.meta.unknownTimeNotice ? "（時辰未知・自動降權模式）" : ""}｜${data.meta.targetYear} 流年卷`,
@@ -63,6 +63,13 @@ export function buildMarkdownDossier(
     `- **四柱八字**：${bz.pillars.map((p) => `${p.label}【${p.ganZhi}·${p.tenGod}】`).join(" ｜ ")}`,
     `- **日主強弱**：${bz.dayMaster.gan}${bz.dayMaster.element}・${bz.dayMaster.patternName}（${bz.dayMaster.strengthLabel} ${bz.dayMaster.strengthScore}/100）`,
     `- **喜用 / 忌神**：喜用【${bz.dayMaster.xiYong.join("、")}】｜忌神【${bz.dayMaster.jiShen.join("、")}】`,
+    ...(bz.siheAudit
+      ? [
+          `- **四參合定用複核（旺衰×格局×調候×流通）**：綜合用神【${bz.siheAudit.finalYongShen.join("、")}】（共識 ${bz.siheAudit.consensusScore}% · 置信度${bz.siheAudit.confidence}）`,
+          ...(bz.siheAudit.disagreementNote ? [`- **學派分歧透明提示**：${bz.siheAudit.disagreementNote}`] : []),
+          `- **壓力五行【${bz.siheAudit.constructiveReframing.challengeElement}】正向轉化**：${bz.siheAudit.constructiveReframing.modernReframing} → ${bz.siheAudit.constructiveReframing.actionableShift}`,
+        ]
+      : []),
     ...(bz.daoistProfile?.boneWeight
       ? [`- **袁天罡稱骨**：${bz.daoistProfile.boneWeight.label}（${bz.daoistProfile.boneWeight.tier}）`]
       : []),

@@ -5,6 +5,10 @@
 ## [Unreleased]
 
 ### Upgraded & Redesigned
+- **全站品牌一致化、商業交付件升級與技術文件同步 (`opengraph-image.tsx`, `manifest.webmanifest`, `reportExporter.ts`, `ProWorkbenchBar.tsx`, `CommercialInfoModal.tsx`, `ARCHITECTURE.md`)**：
+  - 升級 OpenGraph 社群分享主圖與 PWA `manifest.webmanifest` 為「人類原廠使用說明書 · 東西十脈科學與古典交叉論證平台」品牌識別，確保 LINE／Threads／X 分享與手機桌面安裝視覺一致。
+  - 升級商業交付命書匯出器（`reportExporter.ts`）與專業工作台（`ProWorkbenchBar.tsx`）：匯出的 Markdown 命書正式納入「人類原廠使用說明書」標題、八字四參合定用複核與正向轉化路徑；工作台新增「四參合共識徽章」與一鍵複製「MCP 2026 / 商業 API 端點規格」按鈕。
+  - 於「品牌理念」彈窗內嵌「透明排盤演算慣例白皮書（`CALCULATION_CONVENTIONS`）」，並徹底清除 `OnboardingGuide.tsx` 與 `ARCHITECTURE.md` 中殘留的舊版數字，新增第 27 項商業交付件與零過時文案回歸測試（`27/27` 通過）。
 - **GitHub 2026 熱門命理與 MCP 開源架構升級 (`baziSiheEngine.ts`, `BaziSiheAuditCard.tsx`, `mcp/manifest.ts`, `api/mcp/route.ts`, `conventions.ts`)**：
   - **八字「四參合定用複核（`BAZI_SIHE`）」引擎與正向轉化卡**（參考 `Johnson-Jia/ziwei-bazi-reading`）：獨立評估「旺衰平衡 × 格局成敗 × 窮通調候 × 五行流通」四大古典維度，自動偵測並透明揭示「旺衰派 vs 調候派」學派分歧，並為壓力五行提供反宿命論的現代轉化路徑。
   - **2026 MCP 協議與商業開發者統一端點（`/api/mcp`）**（參考 `hhszzzz/taibu`、`openfate-ai/openfate-mcp`）：實作單一真相來源工具清單（`mingli_analyze_full`、`mingli_bazi_sihe`、`mingli_compatibility`、`mingli_auspicious_days`、`mingli_kb_search`、`mingli_conventions`），同時支援 `GET` 探索清單與 `POST` JSON-RPC 2.0（`initialize` / `tools/list` / `tools/call`），讓 Web UI、商業 B2B 與 Claude／Cursor AI Agent 共用同一套確定性引擎。

@@ -893,6 +893,29 @@ await test("26. GitHub 2026 Architecture Upgrade: BaZi 4-Factor SiHe Audit, MCP 
   assert.ok(kbRes.totalDbModules >= 44, "MCP KB search must report 44+ DB modules");
 });
 
+await test("27. Commercial Dossier Exporter (Human Manual + SiHe) & Zero Stale Manifest/Onboarding Copy", async () => {
+  const fs = await import("node:fs");
+  const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
+  const { buildMarkdownDossier } = await import("@/lib/reportExporter");
+
+  const full = runUnifiedAnalysis(sampleInput);
+  const md = buildMarkdownDossier(full, {
+    userName: "測試緣主",
+    studioSignature: "天機玄樞商業測試",
+    practitionerNote: "專業覆盤測試備註",
+  });
+  assert.ok(md.includes("人類原廠使用說明書"), "Exported Markdown dossier must carry Human Operating Manual branding");
+  assert.ok(md.includes("四參合定用複核"), "Exported Markdown dossier must include Bazi 4-factor SiHe verification");
+  assert.ok(md.includes("正向轉化"), "Exported Markdown dossier must include constructive reframing");
+
+  const manifestRaw = fs.readFileSync("public/manifest.webmanifest", "utf-8");
+  assert.equal(manifestRaw.includes("43 座"), false, "PWA manifest must not contain stale 43-DB copy");
+  assert.ok(manifestRaw.includes("人類原廠使用說明書"), "PWA manifest must carry Human Operating Manual title");
+
+  const onboardingRaw = fs.readFileSync("src/components/common/OnboardingGuide.tsx", "utf-8");
+  assert.equal(onboardingRaw.includes("29 座"), false, "OnboardingGuide must not contain stale 29-DB copy");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { BRAND_IDENTITY } from "@/lib/brand";
+import { CALCULATION_CONVENTIONS } from "@/lib/conventions";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { Compass, FileText, HelpCircle, ShieldCheck, Sparkles, X } from "lucide-react";
 
@@ -169,6 +170,28 @@ export function CommercialInfoModal({
                     </div>
                   </div>
                 ))}
+              </div>
+
+              <div className="surface-elevated rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
+                <div className="font-bold text-xs text-[var(--text-main)]">
+                  透明排盤演算慣例白皮書（可重現・可查核）
+                </div>
+                <div className="space-y-2">
+                  {CALCULATION_CONVENTIONS.map((c, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-lg bg-[var(--bg-card)] p-2.5 border border-[var(--border-subtle)] space-y-0.5"
+                    >
+                      <div className="font-bold text-[11.5px] text-[var(--text-main)]">
+                        {c.system} · <span className="tone-gold">{c.parameter}</span>
+                      </div>
+                      <div className="text-[11px] text-[var(--text-muted)]">
+                        標準：{c.adoptedStandard}
+                      </div>
+                      <div className="text-[10.5px] tone-jade">科學依據：{c.scientificBasis}</div>
+                    </div>
+                  ))}
+                </div>
               </div>
 
               <div className="surface-elevated rounded-xl p-4 space-y-2 border border-[var(--border-subtle)]">
