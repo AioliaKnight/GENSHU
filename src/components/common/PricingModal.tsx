@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AppDialog } from "@/components/common/AppDialog";
 import { PRICING_PLANS, isPaywallEnforced, type PlanTier } from "@/lib/entitlements";
+import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import {
   Check,
   ChevronDown,
@@ -24,15 +25,15 @@ interface PricingModalProps {
 }
 
 const COMPARE_ROWS: { label: string; free: string; pro: string; master: string }[] = [
-  { label: "全盤總論・六維雷達・古風命格印卡", free: "完整開放", pro: "完整開放", master: "完整開放" },
-  { label: "東西十脈 6×10 交叉驗證熱力矩陣", free: "前 3 維", pro: "全部 6 維＋分歧調停", master: "全部 6 維＋原典權重明細" },
-  { label: "78 張實圖三軸塔羅・3D 卡巴拉・24 盧恩", free: "完整開放", pro: "完整開放", master: "完整開放＋命理師解析模式" },
-  { label: "未來三年戰略藍圖 × 四季攻守曆 × 財官矩陣", free: "—", pro: "完整專卷", master: "完整專卷" },
-  { label: "個人剖析六大人生專論（含財富／伴侶）", free: "性格・事業・健康・貴人", pro: "六大專論全開", master: "六大專論全開" },
-  { label: "八字古籍原典詳批・45年運勢 K 線", free: "近 7 年預覽", pro: "45 年完整全圖", master: "45 年完整全圖" },
-  { label: "紫微三代疊宮・雙人合盤・7日個人擇吉", free: "基礎命盤", pro: "完整解鎖", master: "完整解鎖" },
-  { label: "天機一對一問事顧問", free: "體驗 3 次", pro: "無限次深度問答", master: "無限次＋自訂 LLM" },
-  { label: "客戶檔案管理・Markdown/JSON・自訂署名報告", free: "2 組命造", pro: "無限親友命造", master: "完整命理師工作台開放" },
+  { label: "原廠總論・六維雷達・宋版命格分享卡", free: "完整開放", pro: "完整開放", master: "完整開放" },
+  { label: "東西十脈交叉印證矩陣", free: "前 3 大維度", pro: "全部 6 維＋分歧解析", master: "全部 6 維＋原典權重明細" },
+  { label: "偉特塔羅・卡巴拉生命之樹・北歐 24 盧恩", free: "完整開放", pro: "完整開放", master: "完整開放＋顧問解析模式" },
+  { label: "五行開運水晶・符印鎖屏・康熙命名工坊", free: "完整開放", pro: "完整開放", master: "完整開放＋高解析交付" },
+  { label: "未來三年年度藍圖 × 四季攻守曆 × 財官節奏", free: "—", pro: "完整專卷", master: "完整專卷" },
+  { label: "六大人生專論（含財富風控與理想伴侶畫像）", free: "性格・事業・健康・貴人", pro: "六大專論全開", master: "六大專論全開" },
+  { label: "八字經典原典詳批・45 年人生運勢曲線", free: "近 7 年預覽", pro: "45 年完整全圖", master: "45 年完整全圖" },
+  { label: "紫微三代疊宮・雙人三脈合盤・7 日專屬擇吉", free: "基礎命盤", pro: "完整解鎖", master: "完整解鎖" },
+  { label: "親友與客戶檔案庫・自訂署名命書匯出", free: "2 組檔案", pro: "無限親友檔案", master: "完整顧問工作台與署名命書" },
 ];
 
 export function PricingModal({
@@ -56,7 +57,7 @@ export function PricingModal({
   const handleCheckout = async (tier: PlanTier) => {
     if (tier === "free") {
       onSelectTier("free");
-      setNotice("已切換回免費體驗版。");
+      setNotice("已切換回探索入門版。");
       return;
     }
 
@@ -82,10 +83,10 @@ export function PricingModal({
         return;
       }
       onSelectTier(data.activatedTier || tier);
-      setNotice(data.message || `已成功啟用 ${tier === "master" ? "Master 尊榮顧問版" : "Pro 專業推演版"}！`);
+      setNotice(data.message || `已成功啟用 ${tier === "master" ? "Master 顧問旗艦版" : "Pro 深度覺察版"}！`);
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") return;
-      setNotice("結帳連線異常，請稍後再試。");
+      setNotice("連線異常，請稍後再試。");
     } finally {
       if (checkoutAbortRef.current === controller) setProcessingTier(null);
     }
@@ -97,8 +98,8 @@ export function PricingModal({
       onOpenChange={(next) => {
         if (!next) onClose();
       }}
-      title="GENSHU · 天機玄樞｜商業會員與顧問方案"
-      description="以天文科學與古典實證解碼你的人類原廠使用說明書：從個人自我覺察到專業顧問商業工作台"
+      title="GENSHU · 天機玄樞｜會員與顧問方案"
+      description="解鎖屬於你的完整人生說明書——從個人深度覺察，到專業命理顧問工作台"
       icon={<Crown className="w-4 h-4" />}
       maxWidthClass="sm:max-w-4xl"
       contentClassName="max-h-[92dvh]"
@@ -109,15 +110,15 @@ export function PricingModal({
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[var(--text-muted)]">
               <span className="inline-flex items-center gap-1 font-semibold text-[var(--text-main)]">
                 <Sparkles className="w-3.5 h-3.5 tone-gold" />
-                天文曆法科學實算・44 座原典庫
+                天文曆法校準・{KB_MANIFEST.dbFileCount} 部東西方經典
               </span>
               <span className="inline-flex items-center gap-1">
                 <Lock className="w-3 h-3 tone-jade" />
-                生辰檔案本機加密
+                生辰檔案本機私密保存
               </span>
               <span className="inline-flex items-center gap-1">
                 <ShieldCheck className="w-3 h-3 tone-indigo" />
-                無綁約・隨時取消
+                無綁約・隨時可取消
               </span>
             </div>
 
@@ -128,14 +129,14 @@ export function PricingModal({
                 className="text-[10.5px] tone-gold font-bold inline-flex items-center gap-1 cursor-pointer"
               >
                 <Info className="w-3 h-3" />
-                體驗切換說明
+                開放體驗說明
               </button>
             )}
           </div>
 
           {showSandboxHint && !enforced && (
             <div className="text-[11px] text-[var(--text-muted)] surface-elevated rounded-xl p-3 leading-relaxed border border-[var(--border-strong)]/60">
-              目前為免扣款商業體驗模式：點擊任一方案按鈕即可立即切換 Free / Pro / Master 體驗完整深度專卷。上線正式收款時僅需設定環境變數 <code className="px-1 rounded surface-card">NEXT_PUBLIC_PAYWALL_MODE=enforced</code> 並綁定金流金鑰。
+              目前為開放體驗期間：點擊任一方案即可即時預覽 Pro／Master 完整深度專卷與顧問功能，不會產生任何扣款。
             </div>
           )}
 
@@ -232,7 +233,7 @@ export function PricingModal({
                             {plan.badge}
                           </span>
                         ) : (
-                          <span className="tag-slip text-[10px] text-[var(--text-muted)]">入門免費</span>
+                          <span className="tag-slip text-[10px] text-[var(--text-muted)]">免費體驗</span>
                         )}
                       </div>
                       <h4 className="font-serif-editorial font-bold text-base leading-snug">{plan.name}</h4>
@@ -288,7 +289,7 @@ export function PricingModal({
             })}
           </div>
 
-          {/* Collapsible Feature Comparison Matrix (keeps modal clean by default!) */}
+          {/* Collapsible Feature Comparison Matrix */}
           <div className="border-t border-[var(--border-subtle)] pt-3">
             <button
               type="button"
@@ -305,9 +306,9 @@ export function PricingModal({
                   <thead>
                     <tr className="border-b border-[var(--border-strong)] text-left">
                       <th className="py-2 pr-2 text-[var(--text-muted)]">解析項目</th>
-                      <th className="py-2 px-2 text-center">免費版</th>
-                      <th className="py-2 px-2 text-center tone-cinnabar font-bold">Pro 專業版</th>
-                      <th className="py-2 pl-2 text-center tone-gold font-bold">Master 尊榮版</th>
+                      <th className="py-2 px-2 text-center">探索入門</th>
+                      <th className="py-2 px-2 text-center tone-cinnabar font-bold">Pro 深度覺察</th>
+                      <th className="py-2 pl-2 text-center tone-gold font-bold">Master 顧問旗艦</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--border-subtle)]/60">

@@ -66,12 +66,12 @@ export function FortuneKLineChart({
       <PaywallGate
         tier={tier}
         feature="fortune_kline_full"
-        title="解鎖 45 年人生運勢 K 線圖與 JSON 匯出"
+        title="解鎖 45 年人生運勢曲線與長線大運詳解"
         description="像看金融走勢一樣掌握未來 45 年大運與流年波段，提前標記順風擴張年與高波動防禦年。"
         bullets={[
           "完整 45 年逐年 OHLC 蠟燭圖（支援紅漲綠跌／綠漲紅跌切換）",
           "逐年標記「喜用大運」「沖日支波動」與十神關鍵標籤",
-          "一鍵複製／下載標準 JSON，方便個人覆盤與長期數位典藏",
+          "一鍵匯出完整運勢數據，方便個人年度覆盤與長期典藏",
         ]}
         onUpgradeClick={onUpgradeClick}
       >

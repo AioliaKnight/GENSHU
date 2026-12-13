@@ -1832,7 +1832,7 @@ export function BirthProfileForm({
               <div>
                 <h4 className="font-serif-editorial font-bold text-sm flex items-center gap-1.5 tone-jade">
                   <ShieldCheck className="w-4 h-4" />
-                  本機零雲端隱私金庫（IndexedDB + 校驗碼保護）
+                  本機私密保存（資料僅留存於你的裝置，絕不上傳雲端）
                 </h4>
                 <p className="text-[11px] text-[var(--text-muted)] mt-0.5 leading-relaxed">
                   所有生辰命造、論命筆記與占卜紀錄均 100% 留存於你的瀏覽器裝置，絕不上傳伺服器。
@@ -1921,7 +1921,7 @@ export function BirthProfileForm({
               <div>
                 <div className="font-bold tone-cinnabar text-xs">重設並清除本機所有記憶</div>
                 <p className="text-[10.5px] text-[var(--text-muted)] mt-0.5">
-                  將清空此瀏覽器內的收藏命造與歷史紀錄（建議先匯出 JSON 備份）。
+                  將清空此瀏覽器內的收藏命造與歷史紀錄（建議先下載備份檔）。
                 </p>
               </div>
               {confirmClearAll ? (

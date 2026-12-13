@@ -6,7 +6,6 @@ import { BRAND_IDENTITY } from "@/lib/brand";
 import { CALCULATION_CONVENTIONS } from "@/lib/conventions";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import {
-  Briefcase,
   Compass,
   FileText,
   HelpCircle,
@@ -20,28 +19,28 @@ export type CommercialTab = "brand" | "faq" | "privacy" | "terms";
 
 const FAQ_ITEMS = [
   {
-    q: "天機玄樞與一般算命網站有什麼本質差異？",
-    a: `本平台以「人類原廠使用說明書」為核心理念，堅持「天文曆法科學實算 × ${KB_MANIFEST.dbFileCount} 座古典原典考證 × 東西十脈 6×10 交叉論證」三大準則。結合秒級天文真太陽時、歷史夏令時校準、NASA VSOP87 星曆、302.25° Rave 人類圖、紫微四化飛星、奇門拆補定局與 78 張偉特塔羅，拒絕隨機亂數與恐嚇話術，每條判斷皆可追溯盤面證據。`,
+    q: "天機玄樞和一般算命網站有什麼不一樣？",
+    a: `我們不以宿命恐嚇，也不用模糊套話敷衍。天機玄樞結合天文真太陽時、歷史夏令時校準、天文星曆與 ${KB_MANIFEST.dbFileCount} 部東西方經典，讓八字、紫微、占星、人類圖與塔羅等十大體系同台交叉印證，幫你把晦澀命盤讀成一本真正好懂的「人類原廠使用說明書」。`,
   },
   {
-    q: "為什麼要同時比較東方與西方命理的「共通處」與「矛盾處」？",
-    a: "單一門派容易產生盲點或確認偏誤。當東方五脈（八字／紫微／姓名／奇門／風水）與西方五脈（星盤／人類圖／塔羅／吠陀／靈數盧恩）在某個維度高度一致，代表那是高確信度的原廠天賦；而當東西方觀點出現分歧或張力時，往往對應你「外在社會結構」與「內在心理需求」的拉扯——正是自由意志介入與心靈成長的關鍵切入點。",
+    q: "為什麼要同時看東方與西方命理的「共通」和「分歧」？",
+    a: "單一門派難免有視角盲區。當東方五脈與西方五脈在某個面向上高度一致，代表那是你可以放心發揮的天生強項；而當彼此出現張力或矛盾時，往往正好映照出「外在期待」與「內在渴望」的拉扯——看懂這份張力，才是改變慣性、真正成長的起點。",
   },
   {
-    q: "看不懂八字十神、紫微化忌、三方四正等專有名詞怎麼辦？",
-    a: "全站內建「典籍原義 × 現代白話解碼」系統！所有帶虛線底線的術語皆可一鍵點擊查看「典籍原義 → 白話翻譯 → 實戰運用建議」，並提供快捷鍵 ⌘K 隨時開啟「典籍百科」檢索全站原典。",
+    q: "看不懂十神、化忌、三方四正或占星術語怎麼辦？",
+    a: "完全不用擔心。全站只要帶有虛線底線的名詞，點一下就能看到「典籍原義 → 白話翻譯 → 日常怎麼用」，也可以隨時按 ⌘K 打開原典百科查詢。",
   },
   {
-    q: "如果不確定確切出生時間（時辰），分析還準確嗎？",
-    a: "可以安心使用。勾選「不確定時辰」後，十脈交叉驗證引擎會自動調降時辰敏感度高的紫微／奇門權重，並動態提升八字年／月／日三柱、星盤太陽月亮、人類圖、姓名學與本命靈魂牌權重，同時明確標示排盤精準係數。",
+    q: "如果不確定自己的出生時間（時辰），還能算嗎？",
+    a: "可以安心使用。只要勾選「不確定時辰」，系統會自動降低對時辰高度敏感的項目權重，改以八字年／月／日三柱、星盤太陽月亮、人類圖、姓名與本命牌為主軸分析，並清楚標示目前的參考精準度。",
   },
   {
-    q: "我的姓名與生辰隱私安全嗎？",
-    a: "100% 尊重隱私。本平台不強制註冊登入，所有已儲存的命盤檔案、排盤快取、占卜覺察日誌與客戶備註皆採用本機 IndexedDB ＋ localStorage 雙軌儲存於您的裝置，可隨時一鍵備份或清除，絕不寫入第三方廣告追蹤庫。",
+    q: "我的姓名與生辰資料會被外流嗎？",
+    a: "不會。天機玄樞無須註冊即可使用，你儲存的命盤檔案、親友清單與占卜筆記都只留存在你自己的裝置上，隨時可以一鍵備份或刪除，絕不提供給第三方或廣告追蹤。",
   },
   {
-    q: "升級 Pro / Master 商業會員包含哪些進階價值？",
-    a: "Pro「完整原廠說明書」解鎖未來三年戰略藍圖、全部 6 維十脈交叉論證與分歧調停、六大人生專論全開、45 年人生運勢 K 線、雙人深度合盤與 7 日擇吉；Master「專業顧問工作台」進一步提供客戶檔案管理、工作室自訂署名 PDF、Markdown／JSON 命書匯出，並銜接認證命理導師媒合生態與商業擴充權限。",
+    q: "升級 Pro / Master 會員會獲得哪些進階內容？",
+    a: "Pro 方案解鎖未來三年流年藍圖、完整六大維度十脈交叉解讀、六大人生專論、45 年人生運勢曲線、雙人深度合盤與 7 日擇吉；Master 方案則專為專業諮詢師打造，提供客戶檔案管理、工作室自訂署名 PDF 與完整命書匯出。",
   },
 ];
 
@@ -66,7 +65,7 @@ export function CommercialInfoModal({
       onOpenChange={(next) => {
         if (!next) onClose();
       }}
-      title={`${BRAND_IDENTITY.fullName}・品牌故事與專業合規中心`}
+      title={`${BRAND_IDENTITY.fullName}・關於我們與使用指南`}
       description={BRAND_IDENTITY.englishTagline}
       icon={<ShieldCheck className="w-4 h-4" />}
       maxWidthClass="sm:max-w-3xl"
@@ -77,7 +76,7 @@ export function CommercialInfoModal({
         <div className="inline-flex flex-wrap gap-1 p-1 rounded-2xl segmented-track text-xs">
           {(
             [
-              ["brand", "品牌故事與理念", Compass],
+              ["brand", "關於天機玄樞", Compass],
               ["faq", "常見問題 FAQ", HelpCircle],
               ["privacy", "隱私權政策", ShieldCheck],
               ["terms", "服務條款與免責", FileText],
@@ -101,7 +100,7 @@ export function CommercialInfoModal({
       <div className="p-5 overflow-y-auto flex-1 overscroll-contain space-y-4 text-xs leading-relaxed pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           {tab === "brand" && (
             <div className="space-y-4">
-              {/* 1. Brand Story & Manifesto */}
+              {/* 1. Brand Story */}
               <div className="rounded-xl bg-[var(--accent-gold-bg)]/45 border border-[var(--accent-gold)]/30 p-4 sm:p-5 space-y-2.5">
                 <div className="text-[11px] font-bold tracking-[0.14em] tone-gold flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
@@ -115,17 +114,17 @@ export function CommercialInfoModal({
                     <p key={idx}>{para}</p>
                   ))}
                 </div>
-                <div className="pt-1.5 border-t border-[var(--accent-gold)]/25 flex flex-wrap items-center justify-between gap-2">
+                <div className="pt-2 border-t border-[var(--accent-gold)]/25 flex flex-wrap items-center justify-between gap-2">
                   <span className="font-serif-editorial font-bold text-xs tone-brand tracking-wider">
                     「{BRAND_IDENTITY.cisMotto}」
                   </span>
-                  <span className="font-display-latin text-[10px] tracking-[0.16em] uppercase text-[var(--text-muted)]">
-                    CIS {BRAND_IDENTITY.cisVersion} · {BRAND_IDENTITY.themeNames.yang} / {BRAND_IDENTITY.themeNames.yin}
+                  <span className="text-[10.5px] text-[var(--text-muted)] tracking-wider">
+                    {BRAND_IDENTITY.themeNames.yang} ／ {BRAND_IDENTITY.themeNames.yin}
                   </span>
                 </div>
               </div>
 
-              {/* 2. Core Product Metaphor */}
+              {/* 2. Why "Human Operating Manual" */}
               <div className="surface-elevated rounded-xl p-4 space-y-1.5 border border-[var(--border-subtle)]">
                 <div className="text-[11px] font-bold tone-cinnabar">
                   {BRAND_IDENTITY.coreMetaphor.label}
@@ -138,11 +137,11 @@ export function CommercialInfoModal({
                 </p>
               </div>
 
-              {/* 3. Three Target Audiences */}
+              {/* 3. For Every Journey */}
               <div className="space-y-2">
                 <div className="text-[11px] font-bold tracking-[0.12em] tone-brand flex items-center gap-1.5">
                   <Users className="w-3.5 h-3.5" />
-                  TARGET AUDIENCES · 三大核心受眾定位
+                  FOR EVERY JOURNEY · 無論你此刻帶著什麼問題而來
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {BRAND_IDENTITY.targetAudiences.map((ta, idx) => (
@@ -172,28 +171,33 @@ export function CommercialInfoModal({
                 </div>
               </div>
 
-              {/* 4. Five Core Usage Scenarios */}
-              <div className="surface-elevated rounded-xl p-4 space-y-2 border border-[var(--border-subtle)]">
+              {/* 4. Lifestyle Moments */}
+              <div className="surface-elevated rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
                 <div className="text-[11px] font-bold tracking-[0.12em] tone-gold flex items-center gap-1.5">
                   <Layers className="w-3.5 h-3.5" />
-                  USAGE SCENARIOS · 五大核心使用場景
+                  MOMENTS OF CLARITY · 在生活的這些時刻，打開天機玄樞
                 </div>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[var(--text-secondary)]">
-                  {BRAND_IDENTITY.usageScenarios.map((scenario, idx) => (
-                    <li
-                      key={idx}
-                      className="rounded-lg bg-[var(--bg-card)] p-2.5 border border-[var(--border-subtle)] leading-relaxed"
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {BRAND_IDENTITY.lifestyleMoments.map((m, idx) => (
+                    <div
+                      key={m.id}
+                      className="rounded-lg bg-[var(--bg-card)] p-3 border border-[var(--border-subtle)] space-y-1"
                     >
-                      <span className="font-mono text-[10px] tone-brand font-bold mr-1.5">
-                        0{idx + 1}
-                      </span>
-                      {scenario}
-                    </li>
+                      <div className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
+                        <span className="font-mono text-[10px] tone-brand mr-1.5">
+                          0{idx + 1}
+                        </span>
+                        {m.title}
+                      </div>
+                      <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+                        {m.description}
+                      </p>
+                    </div>
                   ))}
-                </ul>
+                </div>
               </div>
 
-              {/* 5. Four Scientific & Classical Pillars */}
+              {/* 5. Four Craft Pillars */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {BRAND_IDENTITY.pillars.map((p) => (
                   <div
@@ -214,34 +218,10 @@ export function CommercialInfoModal({
                 ))}
               </div>
 
-              {/* 6. Commercial Ecosystem & Roadmap */}
-              <div className="space-y-2">
-                <div className="text-[11px] font-bold tracking-[0.12em] tone-brand flex items-center gap-1.5">
-                  <Briefcase className="w-3.5 h-3.5" />
-                  COMMERCIAL ECOSYSTEM · 平台服務生態與演進藍圖
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {BRAND_IDENTITY.commercialEcosystem.map((stream) => (
-                    <div
-                      key={stream.id}
-                      className="surface-elevated rounded-xl p-3.5 space-y-1 border border-[var(--border-subtle)]"
-                    >
-                      <div className="font-display-latin text-[10px] tracking-[0.14em] uppercase tone-gold">
-                        {stream.english}
-                      </div>
-                      <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
-                        {stream.title}
-                      </div>
-                      <p className="text-[var(--text-muted)] leading-relaxed">{stream.summary}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* 7. Transparent Calculation Conventions */}
+              {/* 6. Transparent Calculation Craft */}
               <div className="surface-elevated rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
                 <div className="font-bold text-xs text-[var(--text-main)]">
-                  透明排盤演算慣例白皮書（可重現・可查核）
+                  我們如何計算你的命盤（公開曆法與排盤基準）
                 </div>
                 <div className="space-y-2">
                   {CALCULATION_CONVENTIONS.map((c, idx) => (
@@ -255,16 +235,16 @@ export function CommercialInfoModal({
                       <div className="text-[11px] text-[var(--text-muted)]">
                         標準：{c.adoptedStandard}
                       </div>
-                      <div className="text-[10.5px] tone-jade">科學依據：{c.scientificBasis}</div>
+                      <div className="text-[10.5px] tone-jade">依據：{c.scientificBasis}</div>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* 8. Commercial Standards */}
+              {/* 7. Our Promise */}
               <div className="surface-elevated rounded-xl p-4 space-y-2 border border-[var(--border-subtle)]">
                 <div className="font-bold text-xs text-[var(--text-main)]">
-                  專業化與商業服務承諾
+                  我們的堅持
                 </div>
                 <ul className="space-y-1 text-[var(--text-muted)]">
                   {BRAND_IDENTITY.commercialStandards.map((item, i) => (
@@ -297,7 +277,7 @@ export function CommercialInfoModal({
               </p>
               <p>
                 2. <strong>最小化資料傳輸</strong>
-                ：生辰參數僅於排盤瞬間送入確定性運算引擎，不寫入外部追蹤資料庫、不植入廣告像素，亦絕不向任何第三方出售資訊。
+                ：生辰參數僅於排盤瞬間送入運算引擎，不寫入外部追蹤資料庫、不植入廣告像素，亦絕不向任何第三方出售資訊。
               </p>
               <p>
                 3. <strong>金流加密合規</strong>：所有付費交易皆交由符合 PCI-DSS
@@ -325,7 +305,7 @@ export function CommercialInfoModal({
               <p>
                 3. <strong>著作權說明</strong>
                 ：本站十脈推演架構、原典白話譯文與介面設計受智慧財產權保護；個人會員可自由列印 PDF
-                或下載命格分享卡作個人典藏與社群分享，Master 商業會員可於客戶諮詢情境合法使用署名報告。
+                或下載命格分享卡作個人典藏與社群分享，Master 會員可於客戶諮詢情境合法使用署名報告。
               </p>
             </div>
           )}

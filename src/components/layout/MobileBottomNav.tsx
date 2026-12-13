@@ -84,7 +84,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     id: "manual",
     code: "01",
     group: "原廠總覽・十脈論證",
-    subtitle: "先看原廠規格書與東西方共通／矛盾",
+    subtitle: "讀懂你的天賦底牌、順流節奏與內在張力",
     items: [
       {
         key: "overview",
@@ -97,14 +97,14 @@ export const NAV_GROUPS: NavGroupConfig[] = [
         key: "cross",
         label: "東西論證",
         shortLabel: "論證",
-        desc: "6×10 共通與矛盾交叉驗證・十脈白話全書",
+        desc: "東西十脈交叉印證・看見共識天賦與內在拉扯",
         icon: Scale,
       },
       {
         key: "personal",
         label: "人生專論",
         shortLabel: "專論",
-        desc: "六大生活實戰剖析・行動紅綠燈・黃金十年",
+        desc: "性格、事業、財富與關係六大白話專論",
         icon: UserCheck,
       },
     ],
@@ -113,7 +113,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     id: "east",
     code: "02",
     group: "東方五脈・原典精算",
-    subtitle: "真太陽時曆法 × 中華古籍實證",
+    subtitle: "天文真太陽時 × 歷代中華經典原義",
     items: [
       {
         key: "bazi",
@@ -142,13 +142,13 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     id: "west",
     code: "03",
     group: "西方五脈・星曆覺察",
-    subtitle: "NASA 星曆 × 現代心理與能量圖譜",
+    subtitle: "天文星曆實算 × 現代心理與能量覺察",
     items: [
       {
         key: "natal",
         label: "西洋星盤",
         shortLabel: "星盤",
-        desc: "NASA 星曆・七政四餘・ACG 地理占星・印度吠陀",
+        desc: "西洋本命星盤・即時水逆・地理占星與印度吠陀",
         icon: Orbit,
       },
       {
@@ -171,7 +171,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     id: "oracle",
     code: "04",
     group: "即時占決・東西卜筮",
-    subtitle: "獨立占卜工具・塔羅 × 盧恩 × 易卦互參",
+    subtitle: "面對當下抉擇・塔羅 × 盧恩 × 六爻即時啟示",
     items: [
       {
         key: "tarot",
@@ -200,13 +200,13 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     id: "practice",
     code: "05",
     group: "行運合盤・奇門風水",
-    subtitle: "大運時間軸・專屬擇吉・雙人合盤・空間局勢",
+    subtitle: "鳥瞰長線運勢・個人擇吉・雙人合盤與空間氣場",
     items: [
       {
         key: "kline",
         label: "運勢 K 線",
         shortLabel: "K線",
-        desc: "45 年人生大運流年 OHLC 趨勢曲線",
+        desc: "45 年人生大運與流年高低起伏趨勢曲線",
         icon: TrendingUp,
       },
       {
@@ -236,7 +236,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     id: "atelier",
     code: "06",
     group: "命理小工具・開運造物",
-    subtitle: "日常開運工具・五行水晶・東西符印鎖屏・命名評測",
+    subtitle: "日常開運美學・五行水晶・專屬符印鎖屏與命名評測",
     items: [
       {
         key: "crystal",
@@ -249,7 +249,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
         key: "bindrune",
         label: "符印鎖屏",
         shortLabel: "符印",
-        desc: "東西合璧符印鎖屏・八卦星盤外框・刺青線稿與 9:16 桌布",
+        desc: "六大構圖與立體材質符印・單行箴言・刺青線稿與手機鎖屏",
         icon: Wand2,
       },
       {

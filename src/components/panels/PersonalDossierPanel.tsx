@@ -330,7 +330,7 @@ export function PersonalDossierPanel({
             bullets={[
               "紫微三財宮（財帛／兄弟／田宅）× 八字財星投資風控深度解析",
               "理想伴侶／商業合夥人五行互補畫像與情感盲區排雷",
-              "解鎖無限次「天機問事顧問」一對一命盤問答",
+              "解鎖未來 12 個月逐月節奏詳解與個人年度行動指南",
             ]}
             onUpgradeClick={onUpgradeClick}
           >

@@ -1546,7 +1546,7 @@ export default function HomePage() {
                     onClick={() => setLegalTab("brand")}
                     className="hover:text-[var(--accent-gold)] cursor-pointer font-semibold text-[var(--text-main)]"
                   >
-                    品牌故事與理念
+                    關於我們
                   </button>
                   <button
                     type="button"
@@ -1581,7 +1581,7 @@ export default function HomePage() {
                     onClick={() => setShowPricing(true)}
                     className="hover:underline cursor-pointer font-bold tone-cinnabar"
                   >
-                    商業會員方案
+                    會員方案
                   </button>
                 </div>
               </footer>

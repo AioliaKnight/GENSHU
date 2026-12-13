@@ -1686,7 +1686,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                         vaultHealth?.idbAvailable ? "pill-jade" : "pill-gold"
                       }`}
                     >
-                      {vaultHealth?.idbAvailable ? "IndexedDB 雙軌啟用" : "本機鏡像模式"}
+                      {vaultHealth?.idbAvailable ? "本機私密金庫已啟用" : "本機安全模式"}
                     </span>
                     <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full pill-gold font-bold">
                       鏡像 {vaultStats?.totalKB || "0.0"} KB
@@ -1746,7 +1746,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                     className="px-3 py-1.5 rounded-xl btn-imperial font-bold flex items-center gap-1.5 cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
-                    匯出 v3 完整備份 (JSON)
+                    匯出完整本機備份
                   </button>
                   <button
                     type="button"
@@ -1810,7 +1810,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
               <div className="surface-elevated rounded-xl p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="font-serif-editorial font-bold text-sm tone-indigo">
-                    跨系統占卜與問事統一檢索庫（IndexedDB 即時索引）
+                    跨系統占卜與覺察紀錄檢索庫
                   </div>
                   <div className="flex items-center gap-1 flex-wrap">
                     {(

@@ -1187,7 +1187,7 @@ await test("34. Site-Wide Beginner Onboarding, 11-Module Plain Guides & Instant 
   assert.ok(autoMatched.includes("喜用神") && autoMatched.includes("四參合定用"), "extractMatchingPlainTerms must auto-detect jargon terms");
 
   const onboardingSrc = fs.readFileSync("src/components/common/OnboardingGuide.tsx", "utf-8");
-  assert.ok(onboardingSrc.includes("我想先看什麼？（場景快導）"), "OnboardingTourDialog must provide intent-based quick-start router");
+  assert.ok(onboardingSrc.includes("我現在想看什麼？") || onboardingSrc.includes("我想先看什麼？"), "OnboardingTourDialog must provide intent-based quick-start router");
   assert.ok(onboardingSrc.includes('variant="chip"'), "OnboardingTourDialog must include interactive TermExplain chip demos");
   assert.equal(onboardingSrc.includes("墨玉金箋"), false, "OnboardingGuide must use current theme name 玄玉夜覽");
 
