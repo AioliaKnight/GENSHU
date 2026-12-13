@@ -523,7 +523,7 @@ export function CompatibilityStudioPanel({
                 <h5 className="text-lg sm:text-xl font-bold text-[var(--text-main)] tracking-tight">
                   {activeLens.headline}
                 </h5>
-                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                <p className="text-[13.5px] sm:text-[14.5px] text-[var(--text-secondary)] leading-[1.88] editorial-measure">
                   {activeLens.narrative}
                 </p>
               </div>
@@ -570,7 +570,7 @@ export function CompatibilityStudioPanel({
             </div>
 
             {/* Lens-Specific Role Split Strip */}
-            <div className="rounded-xl bg-[var(--bg-card)] p-3.5 border border-[var(--border-subtle)] space-y-2">
+            <div className="reading-well p-4 space-y-2.5">
               <div className="text-[11px] font-bold tone-gold">
                 {lens === "romance"
                   ? "伴侶情感角色定位 × 安全感密碼"
@@ -581,14 +581,14 @@ export function CompatibilityStudioPanel({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
                 <div className="rounded-lg surface-elevated px-3 py-2 border border-[var(--border-subtle)]">
                   <span className="font-bold text-[var(--text-main)]">甲方（{primaryLabel}）：</span>
-                  <span className="text-[var(--text-muted)]">{activeLens.roleSplit.aRole}</span>
+                  <span className="text-[var(--text-secondary)]">{activeLens.roleSplit.aRole}</span>
                 </div>
                 <div className="rounded-lg surface-elevated px-3 py-2 border border-[var(--border-subtle)]">
                   <span className="font-bold text-[var(--text-main)]">乙方（{selectedPartnerName}）：</span>
-                  <span className="text-[var(--text-muted)]">{activeLens.roleSplit.bRole}</span>
+                  <span className="text-[var(--text-secondary)]">{activeLens.roleSplit.bRole}</span>
                 </div>
               </div>
-              <p className="text-[11px] sm:text-xs text-[var(--text-muted)] leading-relaxed">
+              <p className="text-[13px] text-[var(--text-secondary)] leading-[1.82]">
                 <span className="font-semibold text-[var(--text-main)]">協同公式：</span>
                 {activeLens.roleSplit.synergyFormula}
               </p>
@@ -610,7 +610,7 @@ export function CompatibilityStudioPanel({
                     return (
                       <div
                         key={dim.id}
-                        className={`rounded-xl bg-[var(--bg-card)] p-3 space-y-1.5 border ${
+                        className={`rounded-xl reading-well p-3.5 space-y-2 border ${
                           isCoreForLens
                             ? "border-[var(--accent-gold)]/55"
                             : "border-[var(--border-subtle)]"
@@ -637,7 +637,7 @@ export function CompatibilityStudioPanel({
                             style={{ width: `${dim.score}%` }}
                           />
                         </div>
-                        <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                        <p className="text-[12.5px] text-[var(--text-secondary)] leading-[1.78]">
                           {dim.summary}
                         </p>
                       </div>
@@ -703,7 +703,7 @@ export function CompatibilityStudioPanel({
                             <Flame className="w-3.5 h-3.5 shrink-0" />
                             {card.title}
                           </div>
-                          <p className="text-xs sm:text-[13px] leading-relaxed text-[var(--text-muted)]">
+                          <p className="text-[13.5px] leading-[1.88] text-[var(--text-secondary)]">
                             {card.body}
                           </p>
                         </div>
@@ -717,7 +717,7 @@ export function CompatibilityStudioPanel({
                     <div className="text-xs font-bold tone-gold">
                       給你們的 3 條「{activeLens.label}」專屬鐵律
                     </div>
-                    <ol className="space-y-1.5 text-xs sm:text-[13px] text-[var(--text-main)] leading-relaxed">
+                    <ol className="space-y-2 text-[13.5px] text-[var(--text-main)] leading-[1.85]">
                       {activeLens.actionRules.map((rule, idx) => (
                         <li key={idx} className="flex items-start gap-2">
                           <span className="font-bold tone-gold shrink-0">0{idx + 1}.</span>
@@ -749,15 +749,15 @@ export function CompatibilityStudioPanel({
                       </div>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-                      <div className="rounded-lg bg-[var(--bg-card)] p-3 border border-[var(--border-subtle)] space-y-1">
-                        <div className="font-bold tone-jade">東西共通高信心共鳴</div>
-                        <p className="text-[var(--text-muted)] leading-relaxed">
+                      <div className="reading-well p-3.5 space-y-1.5">
+                        <div className="text-[13px] font-bold tone-jade">東西共通高信心共鳴</div>
+                        <p className="text-[13px] text-[var(--text-secondary)] leading-[1.84]">
                           {compat.eastWestSynthesis.convergence}
                         </p>
                       </div>
-                      <div className="rounded-lg bg-[var(--bg-card)] p-3 border border-[var(--border-subtle)] space-y-1">
-                        <div className="font-bold tone-ochre">差異張力與心靈成長課題</div>
-                        <p className="text-[var(--text-muted)] leading-relaxed">
+                      <div className="reading-well p-3.5 space-y-1.5">
+                        <div className="text-[13px] font-bold tone-ochre">差異張力與心靈成長課題</div>
+                        <p className="text-[13px] text-[var(--text-secondary)] leading-[1.84]">
                           {compat.eastWestSynthesis.contradictionGrowth}
                         </p>
                       </div>

@@ -1,7 +1,7 @@
 import type { ElementName } from "./types";
 
 /**
- * GENSHU · 天機玄樞 — Song Dynasty Five-Kiln Distinct & Soft Five-Element Palette (CIS v2.3)
+ * GENSHU · 天機玄樞 — Song Dynasty Five-Kiln Distinct & Soft Five-Element Palette (CIS v3.1)
  *
  * Authentic 《黃帝內經》 Five-Direction Color Separation + Song Ceramic Softness:
  * - 木 (Wood):  若竹松綠 Bamboo Green (Hue 139°) — unmistakably Green, 70° apart from Water
@@ -12,15 +12,17 @@ import type { ElementName } from "./types";
  */
 export const GENSHU_PALETTE = {
   yang: {
-    canvas: "#f6f3ec",        // 清潤素宣 Airy Silk Xuan Paper
-    card: "#fdfcf9",          // 柔白玉箋 Fine Alabaster Silk
-    elevated: "#f0ebe2",      // 溫潤淺宣 Gentle Oat-Washi
-    ink: "#292623",           // 松煙柔墨 Soft Warm Pine-Soot Charcoal
-    muted: "#726c64",         // 遠山煙灰 Misty Distant Mountain Grey
-    borderSubtle: "rgba(62, 54, 44, 0.082)",
-    borderStrong: "rgba(62, 54, 44, 0.165)",
+    canvas: "#e8e1d5",        // 溫潤古宣 Warm Unbleached Archival Xuan Paper (Anti-Glare)
+    card: "#f3ede2",          // 暖素宣箋 Warm Handmade Xuan-Paper Card
+    elevated: "#e8e0d2",      // 淺麻書函 Recessed Warm Linen Reading Well
+    readingWell: "#eae2d4",   // 專注閱讀紙井 Dedicated Reading Surface
+    ink: "#211e1b",           // 松煙濃墨 Rich Pine-Soot Editorial Ink
+    secondaryInk: "#3c362f",  // 墨韻正楷 High-Legibility Body Ink
+    muted: "#595249",         // 遠山深灰 Crisp Archival Caption Ink
+    borderSubtle: "rgba(52, 44, 34, 0.135)",
+    borderStrong: "rgba(52, 44, 34, 0.25)",
     primaryBg: "#3c6e67",     // 天青軟玉 Soft Song Ru-Ware Celadon
-    primaryText: "#fdfcf9",
+    primaryText: "#f7f3eb",
     gold: "#94723d",          // 溫潤茶金 Warm Editorial Tea-Gold
     cinnabar: "#c24c44",      // 鈞窯淡朱 Soft Coral Cinnabar
     jade: "#3b7a4f",          // 若竹松綠 Bamboo & Moss Green
@@ -29,13 +31,15 @@ export const GENSHU_PALETTE = {
     silver: "#626773",        // 定窯月銀 Cool Platinum-Silver
   },
   yin: {
-    canvas: "#161513",        // 柔潤松煙墨 Velvety Pine-Soot
-    card: "#1f1d1a",          // 暖玉墨硯 Warm Matte Inkstone
-    elevated: "#282521",      // 溫岩淺硯 Gentle Warm Basalt
-    ink: "#ede8df",           // 月華柔白 Moonlit Silk Ivory
-    muted: "#a0998e",         // 煙嵐銀灰 Silver-Ash Mist
-    borderSubtle: "rgba(237, 232, 223, 0.085)",
-    borderStrong: "rgba(237, 232, 223, 0.175)",
+    canvas: "#131210",        // 深潤松煙墨 Deep Velvety Pine-Soot
+    card: "#1c1a17",          // 暖玉墨硯 Warm Matte Inkstone
+    elevated: "#26231f",      // 溫岩淺硯 Distinct Warm Basalt Well
+    readingWell: "#23201c",   // 夜讀墨井 Nocturnal Reading Surface
+    ink: "#f0ebe2",           // 月華柔白 Moonlit Silk Ivory
+    secondaryInk: "#d6cfc3",  // 素箋銀白 High-Readability Nocturnal Body
+    muted: "#aba397",         // 煙嵐銀灰 Crisp Silver-Ash Mist
+    borderSubtle: "rgba(237, 232, 223, 0.115)",
+    borderStrong: "rgba(237, 232, 223, 0.22)",
     primaryBg: "#447971",     // 深窯柔青 Soft Deep Kiln Celadon
     primaryText: "#f7f4ec",
     gold: "#d1b582",          // 月華茶金 Pale Champagne Tea-Gold

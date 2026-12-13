@@ -2,6 +2,16 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [2026-12-13] — 護眼降白紙階與專注閱讀 UI/UX 全面優化（CIS v3.1：溫潤古宣 × 巢狀降白 × 高對比長文排版）
+- **重校日夜雙主題四階宣紙底色與高對比墨色系統（`globals.css` + `palette.ts` + `BRAND_CIS.md`）**：
+  - **消除刺眼大面積白底**：將陽態底紙由近白 `#f6f3ec` 沉澱為溫潤古宣 `#e8e1d5`、主卡面由刺眼 `#fdfcf9` 調潤為手作暖素宣箋 `#f3ede2`、次級與內嵌紙面沉降為淺麻閱讀紙井 `#e8e0d2`／`#eae2d4`，同時將細線框不透明度由 `0.082` 提升至 `0.135`（強框 `0.25`），維持純平面宋式侘寂（`--shadow-card: none`）卻讓每個區塊層次一目了然。
+  - **強化閱讀墨色對比**：新增 `--text-secondary`（陽 `#3c362f`／陰 `#d6cfc3`）專供長文內文使用，並將 `--text-muted` 加深至陽 `#595249`／陰 `#aba397`，徹底改善小字註解泛灰難讀問題；同步微調宋瓷五行底染濃度以完美貼合暖宣紙面。
+- **全站巢狀卡片自動降階與專注閱讀紙井（`globals.css`）**：
+  - 新增全域巢狀紙階規則（`.surface-card .surface-card`、`.antique-frame .surface-card` 自動切為 `--bg-reading-well`；`.surface-elevated .surface-elevated` 自動微調層次），一次根治全站 11 大模組「白卡包白卡」的平板化問題。
+  - 新增 `.reading-well` 與 `.reading-well-accent` 閱讀紙井原語，並為 `.antique-frame` 卷宗 Hero 注入極淡暖金宣紙漸層，強化主副標題與長文區塊的視覺重心。
+- **高密度閱讀面板文字與卡片實質精修（`EditorialPrimitives.tsx` + `HumanManualCard.tsx` + `CompatibilityStudioPanel.tsx` + `CrossVerificationPanel.tsx` + `MasterOverviewPanel.tsx` + `PersonalDossierPanel.tsx` + `opengraph-image.tsx`）**：
+  - 將 `SongFolioHero`、`EditorialSectionHeader`、合盤工作室劇本／東西交叉論證、總論與十脈交叉驗證的長段解讀文字，全面由 `11–12px` 淡灰字升級為 `13–14.5px`、`leading-[1.84–1.88]` 的高對比墨色，並將「人類原廠使用說明書」四象限規格表與合盤角色定位卡納入 `.reading-well` 專注紙井；同步對齊個人分享印卡與 OpenGraph 圖檔至 CIS v3.1 色票。
+
 ## [2026-12-13] — 宋式極簡・一頁一焦點資訊架構重設計（CIS v3.0：零重複導覽 × 殼層減噪 × 總論拆板呼吸）
 - **重設計殼層與頁首資訊架構（`page.tsx`）**：
   - **桌機頂欄減噪**：桌機端（`lg+`）將生辰編輯、收藏庫與新手導覽交由左側常駐側欄專責管理，頂欄徹底精簡為 3 顆純淨全域操作鈕（`典籍百科 ⌘K`、`問事`、`太極陽/陰切換`），展現美術館級留白呼吸感；行動與平板端完整保留快速生辰與導覽入口。

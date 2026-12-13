@@ -7,43 +7,45 @@
 :root {
   --font-sans-tc: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
-  --bg-page: #f6f3ec;             /* 清潤素宣 Airy Silk Xuan Paper */
+  --bg-page: #e8e1d5;             /* 溫潤古宣 Warm Unbleached Archival Xuan Paper (Anti-Glare Canvas) */
   --bg-glow: none;
-  --bg-card: #fdfcf9;             /* 柔白玉箋 Fine Alabaster Silk */
-  --bg-card-elevated: #f0ebe2;    /* 溫潤淺宣 Gentle Oat-Washi */
-  --bg-track: rgba(62, 54, 44, 0.075);
-  --border-subtle: rgba(62, 54, 44, 0.082);
-  --border-strong: rgba(62, 54, 44, 0.165);
+  --bg-card: #f3ede2;             /* 暖素宣箋 Warm Handmade Xuan-Paper Card (Zero Harsh White Glare) */
+  --bg-card-elevated: #e8e0d2;    /* 淺麻書函 Recessed Warm Linen Reading Well */
+  --bg-reading-well: #eae2d4;     /* 專注閱讀紙井 Dedicated Anti-Glare Reading Surface */
+  --bg-track: rgba(54, 46, 36, 0.095);
+  --border-subtle: rgba(52, 44, 34, 0.135);
+  --border-strong: rgba(52, 44, 34, 0.25);
 
-  /* Soft Warm Pine-Soot Ink (松煙柔墨 — gentle on eyes during long reading) */
-  --text-main: #292623;
-  --text-muted: #726c64;
+  /* Rich Pine-Soot Editorial Ink (松煙濃墨 — high legibility without harsh pure black) */
+  --text-main: #211e1b;
+  --text-secondary: #3c362f;
+  --text-muted: #595249;
   --tag-gloss: transparent;
   --tag-shadow: none;
 
   /* Single Dominant Brand Signature: Soft Song Ru-Ware Celadon (天青軟玉) */
   --accent-brand: #3c6e67;
-  --accent-brand-bg: rgba(60, 110, 103, 0.068);
+  --accent-brand-bg: rgba(60, 110, 103, 0.092);
 
   /* Song Dynasty Five-Kiln Distinct & Soft Five-Element Glazes (五方正色・宋瓷五行 — Yang)
      Every element is separated cleanly in both hue & temperature:
      Wood=Moss Green (139°) | Fire=Coral Red (4°) | Earth=Warm Ochre (35°) | Metal=Cool Silver-Platinum | Water=Indigo Blue (208°) */
   --wuxing-wood: #3b7a4f;         /* 木：若竹松綠 Bamboo & Moss Green */
-  --wuxing-wood-bg: rgba(59, 122, 79, 0.068);
+  --wuxing-wood-bg: rgba(59, 122, 79, 0.09);
   --wuxing-fire: #c24c44;         /* 火：鈞窯淡朱 Soft Coral Cinnabar */
-  --wuxing-fire-bg: rgba(194, 76, 68, 0.065);
+  --wuxing-fire-bg: rgba(194, 76, 68, 0.088);
   --wuxing-earth: #9d6a24;        /* 土：哥窯暖赭 Warm Golden Ochre */
-  --wuxing-earth-bg: rgba(157, 106, 36, 0.072);
+  --wuxing-earth-bg: rgba(157, 106, 36, 0.095);
   --wuxing-metal: #626773;        /* 金：定窯月銀 Cool Platinum-Silver (五方正色「西方金白銀」) */
-  --wuxing-metal-bg: rgba(98, 103, 115, 0.08);
+  --wuxing-metal-bg: rgba(98, 103, 115, 0.105);
   --wuxing-water: #2e618d;        /* 水：官窯花青 Clear Mineral Indigo-Blue */
-  --wuxing-water-bg: rgba(46, 97, 141, 0.068);
+  --wuxing-water-bg: rgba(46, 97, 141, 0.09);
 
   /* Harmonized Muted Song Ceramic Glazes */
   --accent-jade: var(--wuxing-wood);
   --accent-jade-bg: var(--wuxing-wood-bg);
   --accent-gold: #94723d;         /* 溫潤茶金 Warm Editorial Tea-Gold */
-  --accent-gold-bg: rgba(148, 114, 61, 0.068);
+  --accent-gold-bg: rgba(148, 114, 61, 0.092);
   --accent-cinnabar: var(--wuxing-fire);
   --accent-cinnabar-bg: var(--wuxing-fire-bg);
   --accent-cyan: var(--wuxing-water);
@@ -58,9 +60,9 @@
 
   /* Yang Primary Action: Soft Song Ru-Ware Celadon */
   --btn-primary-bg: #3c6e67;
-  --btn-primary-text: #fdfcf9;
+  --btn-primary-text: #f7f3eb;
 
-  /* Pure Flat Architecture: Zero Drop Shadows */
+  /* Pure Flat Wabi-Sabi Architecture: Zero Drop Shadows (Depth via Paper Tone & Hairlines) */
   --shadow-card: none;
   --shadow-card-hover: none;
 }
@@ -70,16 +72,18 @@
    Soft nocturnal contrast — silky, calm, deeply restful
    ========================================================================= */
 .theme-ink {
-  --bg-page: #161513;             /* 柔潤松煙墨 Velvety Pine-Soot */
+  --bg-page: #131210;             /* 深潤松煙墨 Deep Velvety Pine-Soot */
   --bg-glow: none;
-  --bg-card: #1f1d1a;             /* 暖玉墨硯 Warm Matte Inkstone */
-  --bg-card-elevated: #282521;    /* 溫岩淺硯 Gentle Warm Basalt */
-  --bg-track: rgba(237, 232, 223, 0.09);
-  --border-subtle: rgba(237, 232, 223, 0.085);
-  --border-strong: rgba(237, 232, 223, 0.175);
+  --bg-card: #1c1a17;             /* 暖玉墨硯 Warm Matte Inkstone */
+  --bg-card-elevated: #26231f;    /* 溫岩淺硯 Distinct Warm Basalt Well */
+  --bg-reading-well: #23201c;     /* 夜讀墨井 Nocturnal Reading Surface */
+  --bg-track: rgba(237, 232, 223, 0.105);
+  --border-subtle: rgba(237, 232, 223, 0.115);
+  --border-strong: rgba(237, 232, 223, 0.22);
 
-  --text-main: #ede8df;           /* 月華柔白 Moonlit Silk Ivory */
-  --text-muted: #a0998e;          /* 煙嵐銀灰 Silver-Ash Mist */
+  --text-main: #f0ebe2;           /* 月華柔白 Moonlit Silk Ivory */
+  --text-secondary: #d6cfc3;      /* 素箋銀白 High-Readability Nocturnal Body */
+  --text-muted: #aba397;          /* 煙嵐銀灰 Crisp Silver-Ash Mist */
   --tag-gloss: transparent;
   --tag-shadow: none;
 
@@ -250,21 +254,54 @@ a,
   font-family: var(--font-serif), "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
 }
 
-/* Flat Wabi-Sabi Archival Card (Zero Drop Shadow, Crisp 1px Hairline) */
+/* Tactile Wabi-Sabi Archival Card (Warm Xuan Paper + Subtle Depth, Zero Harsh White) */
 .surface-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  box-shadow: none;
-  transition: border-color 0.2s ease;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .theme-ink .surface-card {
-  box-shadow: none;
+  box-shadow: var(--shadow-card);
 }
 
 .surface-elevated {
   background-color: var(--bg-card-elevated);
   border: 1px solid var(--border-subtle);
+}
+
+/* Automatic Nested Surface Stepping — Eliminates White-on-White Slabs Globally */
+.surface-card .surface-card,
+.antique-frame .surface-card,
+.surface-elevated .surface-card {
+  background-color: var(--bg-reading-well);
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+
+.surface-elevated .surface-elevated,
+.reading-well .surface-elevated {
+  background-color: color-mix(in srgb, var(--bg-card) 52%, var(--bg-card-elevated));
+  border-color: var(--border-subtle);
+}
+
+/* Dedicated Anti-Glare Reading Well for Long-Form Chinese Prose */
+.reading-well {
+  background-color: var(--bg-reading-well);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.625rem;
+  color: var(--text-secondary);
+  line-height: 1.88;
+}
+
+.reading-well-accent {
+  background-color: color-mix(in srgb, var(--accent-brand) 5.5%, var(--bg-reading-well));
+  border: 1px solid color-mix(in srgb, var(--accent-brand) 20%, var(--border-subtle));
+  border-left: 3px solid var(--accent-brand);
+  border-radius: 0.625rem;
+  color: var(--text-secondary);
+  line-height: 1.88;
 }
 
 /* Flat Editorial Header Hairline (Zero Drop Shadow) */
@@ -361,8 +398,13 @@ a,
 .antique-frame {
   position: relative;
   background-color: var(--bg-card);
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 26%, var(--border-subtle));
-  box-shadow: none;
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent-gold) 5%, var(--bg-card)) 0%,
+    var(--bg-card) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 30%, var(--border-subtle));
+  box-shadow: var(--shadow-card);
   transition: border-color 0.22s ease;
 }
 
@@ -732,11 +774,11 @@ a,
 /* Song-Edition Woodblock Poetic Calligraphy Plate (宋版刻本詩批字藝框) */
 .song-couplet-plate {
   position: relative;
-  border-radius: 0.5rem;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--border-subtle);
-  border-left: 2.5px solid var(--accent-brand);
-  background-color: color-mix(in srgb, var(--bg-card-elevated) 72%, var(--bg-card));
+  border-radius: 0.625rem;
+  padding: 1.05rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--accent-brand) 18%, var(--border-subtle));
+  border-left: 3px solid var(--accent-brand);
+  background-color: color-mix(in srgb, var(--accent-brand) 5%, var(--bg-reading-well));
 }
 
 /* =========================================================================
@@ -759,24 +801,24 @@ a,
   color: var(--text-main);
 }
 .type-body {
-  font-size: 0.90625rem;
+  font-size: 0.925rem;
   font-weight: 400;
-  line-height: 1.88;
-  letter-spacing: 0.02em;
-  color: color-mix(in srgb, var(--text-main) 92%, transparent);
+  line-height: 1.9;
+  letter-spacing: 0.022em;
+  color: var(--text-secondary);
 }
 .type-label {
-  font-size: 0.8125rem;
+  font-size: 0.825rem;
   font-weight: 600;
   line-height: 1.48;
   letter-spacing: 0.025em;
   color: var(--text-main);
 }
 .type-meta {
-  font-size: 0.71875rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  line-height: 1.45;
-  letter-spacing: 0.05em;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
   color: var(--text-muted);
 }
 
@@ -794,26 +836,26 @@ a,
 }
 
 .editorial-prose {
-  font-size: 0.925rem;
-  line-height: 1.9;
-  letter-spacing: 0.02em;
-  color: color-mix(in srgb, var(--text-main) 93%, transparent);
+  font-size: 0.9375rem;
+  line-height: 1.92;
+  letter-spacing: 0.022em;
+  color: var(--text-secondary);
   hanging-punctuation: first allow-end last;
 }
 @media (max-width: 640px) {
   .editorial-prose {
-    font-size: 0.875rem;
-    line-height: 1.84;
+    font-size: 0.895rem;
+    line-height: 1.86;
   }
 }
 .editorial-prose > p + p {
-  margin-top: 0.9rem;
+  margin-top: 0.95rem;
 }
 .editorial-prose-compact {
-  font-size: 0.855rem;
-  line-height: 1.84;
+  font-size: 0.875rem;
+  line-height: 1.85;
   letter-spacing: 0.02em;
-  color: color-mix(in srgb, var(--text-main) 93%, transparent);
+  color: var(--text-secondary);
 }
 .editorial-measure {
   max-width: 68ch;
@@ -845,24 +887,24 @@ a,
   box-shadow: none;
 }
 .callout-jade {
-  border-left: 2.5px solid var(--accent-jade);
-  background-color: color-mix(in srgb, var(--accent-jade) 5%, var(--bg-card));
+  border-left: 3px solid var(--accent-jade);
+  background-color: color-mix(in srgb, var(--accent-jade) 7%, var(--bg-reading-well));
 }
 .callout-cinnabar {
-  border-left: 2.5px solid var(--accent-cinnabar);
-  background-color: color-mix(in srgb, var(--accent-cinnabar) 5%, var(--bg-card));
+  border-left: 3px solid var(--accent-cinnabar);
+  background-color: color-mix(in srgb, var(--accent-cinnabar) 7%, var(--bg-reading-well));
 }
 .callout-gold {
-  border-left: 2.5px solid var(--accent-gold);
-  background-color: color-mix(in srgb, var(--accent-gold) 5%, var(--bg-card));
+  border-left: 3px solid var(--accent-gold);
+  background-color: color-mix(in srgb, var(--accent-gold) 7.5%, var(--bg-reading-well));
 }
 .callout-indigo {
-  border-left: 2.5px solid var(--accent-cyan);
-  background-color: color-mix(in srgb, var(--accent-cyan) 5%, var(--bg-card));
+  border-left: 3px solid var(--accent-cyan);
+  background-color: color-mix(in srgb, var(--accent-cyan) 7%, var(--bg-reading-well));
 }
 .callout-brand {
-  border-left: 2.5px solid var(--accent-brand);
-  background-color: color-mix(in srgb, var(--accent-brand) 5%, var(--bg-card));
+  border-left: 3px solid var(--accent-brand);
+  background-color: color-mix(in srgb, var(--accent-brand) 7%, var(--bg-reading-well));
 }
 
 .bar-track {

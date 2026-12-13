@@ -38,7 +38,7 @@ export function EditorialSectionHeader({
             {title}
           </h3>
           {subtitle && (
-            <p className="text-xs text-[var(--text-muted)] leading-relaxed">{subtitle}</p>
+            <p className="text-[13px] sm:text-[13.5px] text-[var(--text-secondary)] leading-[1.78] max-w-3xl">{subtitle}</p>
           )}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-1.5 shrink-0">{actions}</div>}
@@ -192,7 +192,7 @@ export function SongFolioHero({
               <span>{title}</span>
             </h3>
             {subtitle && (
-              <div className="text-xs sm:text-[13px] text-[var(--text-muted)] leading-relaxed max-w-2xl">
+              <div className="text-[13px] sm:text-[13.5px] text-[var(--text-secondary)] leading-[1.78] max-w-2xl">
                 {subtitle}
               </div>
             )}

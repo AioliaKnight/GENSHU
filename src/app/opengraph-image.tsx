@@ -25,8 +25,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "56px 68px",
-          background: "#f6f3ec",
-          color: "#292623",
+          background: "#e8e1d5",
+          color: "#211e1b",
           fontFamily: "serif",
           position: "relative",
         }}
@@ -61,7 +61,7 @@ export default function OpenGraphImage() {
                 height: "66px",
                 borderRadius: "12px",
                 background: "#3c6e67",
-                color: "#fdfcf9",
+                color: "#f7f3eb",
                 border: "1.5px solid rgba(60, 110, 103, 0.45)",
                 display: "flex",
                 alignItems: "center",
@@ -86,7 +86,7 @@ export default function OpenGraphImage() {
               />
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: "34px", fontWeight: 900, letterSpacing: "6px", color: "#292623" }}>
+              <span style={{ fontSize: "34px", fontWeight: 900, letterSpacing: "6px", color: "#211e1b" }}>
                 GENSHU · 天機玄樞
               </span>
               <span style={{ fontSize: "17px", color: "#3c6e67", fontWeight: 700, letterSpacing: "2px", marginTop: "4px" }}>
@@ -100,9 +100,9 @@ export default function OpenGraphImage() {
               display: "flex",
               padding: "9px 16px",
               borderRadius: "8px",
-              background: "#fbf9f4",
+              background: "#f3ede2",
               border: "1px solid rgba(31, 30, 28, 0.16)",
-              color: "#66625b",
+              color: "#595249",
               fontSize: "17px",
               fontWeight: 700,
             }}
@@ -121,12 +121,12 @@ export default function OpenGraphImage() {
               fontWeight: 900,
               lineHeight: 1.28,
               letterSpacing: "3px",
-              color: "#1f1e1c",
+              color: "#211e1b",
             }}
           >
             讀懂你出生時的原廠設定：東西十脈交叉論證
           </div>
-          <div style={{ display: "flex", fontSize: "20px", color: "#66625b", lineHeight: 1.6 }}>
+          <div style={{ display: "flex", fontSize: "20px", color: "#595249", lineHeight: 1.6 }}>
             {`結合天文曆法科學與 ${KB_MANIFEST.dbFileCount} 座古典原典，以宋代汝窯天青與日式侘寂留白解碼人類原廠手冊。`}
           </div>
         </div>
@@ -146,7 +146,7 @@ export default function OpenGraphImage() {
                 borderLeft: "2.5px solid #3c6e67",
                 fontSize: "17px",
                 fontWeight: 700,
-                color: "#292623",
+                color: "#211e1b",
               }}
             >
               {label}

@@ -94,7 +94,7 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
       </div>
 
       {/* 4 Factory Spec Modules — Kyoto Editorial 2x2 Hairline Grid (Zero Box-in-Box Clutter) */}
-      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 border-b border-[var(--border-subtle)] divide-y md:divide-y-0">
+      <div className="relative z-10 reading-well p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0">
         {/* 1. Core Hardware */}
         <div className="py-3.5 md:pr-5 md:pb-4 md:border-b md:border-r border-[var(--border-subtle)] space-y-1.5">
           <div className="flex items-center justify-between gap-2">
@@ -106,7 +106,7 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
               {bazi.dayMaster.strengthLabel}
             </span>
           </div>
-          <p className="type-body text-[13.5px] leading-[1.82]">
+          <p className="type-body text-[13.5px] sm:text-[14px] leading-[1.88] text-[var(--text-secondary)]">
             你的底層架構是「{masterSynthesis.archetypeTitle}」。日主{bazi.dayMaster.gan}
             {bazi.dayMaster.element}結合紫微「{mingStars}」與太陽{natalChart.sunSign}
             ，天生最順手的啟動方式是「{humanDesign.strategy}」，以{humanDesign.authority}做最終校準。
@@ -124,7 +124,7 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
               喜用 {bazi.dayMaster.xiYong.join("・")}
             </span>
           </div>
-          <p className="type-body text-[13.5px] leading-[1.82]">
+          <p className="type-body text-[13.5px] sm:text-[14px] leading-[1.88] text-[var(--text-secondary)]">
             {optimalEnvSummary}
           </p>
         </div>
@@ -142,7 +142,7 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
               </span>
             )}
           </div>
-          <p className="type-body text-[13.5px] leading-[1.82]">
+          <p className="type-body text-[13.5px] sm:text-[14px] leading-[1.88] text-[var(--text-secondary)]">
             當偏離原廠節奏時，容易落入「{humanDesign.notSelf}」訊號
             {lowestDim ? `，特別在「${lowestDim.dimension}（${Math.round(getScore(lowestDim))}分）」維度需設停損邊界` : ""}
             。感到卡關時先回到忌神避雷（少碰過度{bazi.dayMaster.jiShen.join("、")}的消耗場景），再做決策。
@@ -160,7 +160,7 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
               同頻 {crossVerification.eastWestDimSyncScore ?? crossVerification.overallResonanceScore}%
             </span>
           </div>
-          <div className="type-body text-[13.5px] leading-[1.82] space-y-1">
+          <div className="type-body text-[13.5px] sm:text-[14px] leading-[1.88] text-[var(--text-secondary)] space-y-1">
             {mostAligned && (
               <p>
                 <strong className="tone-jade font-semibold">共通確信：</strong>「{mostAligned.dimension}」東西五脈高度一致（東{" "}

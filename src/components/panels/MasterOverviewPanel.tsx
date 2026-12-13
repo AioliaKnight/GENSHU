@@ -1357,7 +1357,7 @@ export function MasterOverviewPanel({
                           {st.source}
                         </span>
                       </div>
-                      <p className="text-xs text-[var(--text-muted)] leading-relaxed">{st.detail}</p>
+                      <p className="text-[13px] sm:text-[13.5px] text-[var(--text-secondary)] leading-[1.84]">{st.detail}</p>
                     </div>
                   ))}
                 </div>
@@ -1384,7 +1384,7 @@ export function MasterOverviewPanel({
                           {rk.source}
                         </span>
                       </div>
-                      <p className="text-xs text-[var(--text-muted)] leading-relaxed">{rk.detail}</p>
+                      <p className="text-[13px] sm:text-[13.5px] text-[var(--text-secondary)] leading-[1.84]">{rk.detail}</p>
                     </div>
                   ))}
                 </div>
