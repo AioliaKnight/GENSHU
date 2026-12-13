@@ -2,6 +2,10 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [2026-12-13] — `GENSHU · 天機玄樞` 礦物古色扁平 CIS v1.1（《素絹青墨》×《玄青黛夜》）
+- **高質感礦物古色體系升級（`globals.css` + `BRAND_CIS.md` + `brand.ts`）**：回應純黑白過於單調之視覺反饋，在維持「100% 扁平、零厚重陰影、侘寂留白」前提下，導入京都藍染與宋代名窯礦物色系——**陽・素絹青墨**（溫潤和紙 `#f2ece1` × 青松墨 `#1e242b` × 京都藍染勝色主鈕 `#233b4d` × 汝窯天青 `#2a685c` × 赤銅古金 `#946b2d` × 柿渋赤朱 `#a63a2b`）與 **陰・玄青黛夜**（深靛夜墨 `#0e1318` × 深靛硯台 `#141b22` × 霧面月光枯金主鈕 `#c89d54` × 秘色天青 `#5eb8a2` × 珊瑚赤朱 `#de7360`）。
+- **扁平古風細節精雕（`BrandEmblem.tsx` + `TaijiThemeToggle.tsx` + `AppDialog.tsx` + `MasterOverviewPanel.tsx` + `opengraph-image.tsx`）**：升級圓相太極標誌為藍染勝色／霧面枯金太極雙態印章；以京都線裝「三段扁平礦物色帶」（赤朱／赤銅金／天青）取代彈窗與章節單色細線；為飛白水墨底圖加入青松墨（日間）與暖枯金（夜間）微染濾鏡；將總論豎排卷次章改為柿渋赤朱藏書落款，並同步翻新 OpenGraph 圖卡、PWA 主題色與 `layout.tsx`。
+
 ## [2026-12-13] — `GENSHU · 天機玄樞` 品牌企業識別系統（《太極・侘寂墨韻》扁平水墨 CIS v1.0）
 - **正式確立英文品牌名 `GENSHU` 與完整 CIS 規範書（`BRAND_CIS.md` + `brand.ts` + `layout.tsx` + `manifest.webmanifest` + `opengraph-image.tsx`）**：確立 `GENSHU · 天機玄樞` 雙語品牌識別（取「玄樞」日語音讀 *Genshu* 之空靈禪意與「本源中樞」意象），建立完整品牌色彩比例（90% 紙墨留白 / 8% 淡墨細線 / 2% 古印硃砂點睛）、宋版排版規範與社群分享圖卡。
 - **純扁平單色圓相太極標誌 × 水墨飛白自然融紙（`BrandEmblem.tsx` + `public/brand/sumi-ink-day.jpg` + `public/brand/sumi-ink-night.jpg`）**：徹底移除立體 3D 紅金圖檔，改以純扁平單色「圓相（Enso）× 太極玄樞」向量標誌（自動隨陽／陰主題反轉黑白，零漸層零陰影），並導入純黑白水墨飛白底圖，以 CSS `mix-blend-mode: multiply`（陽・素白宣紙）與 `mix-blend-mode: screen`（陰・玄墨夜覽）無縫融紙，零色塊割裂。

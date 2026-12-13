@@ -1,90 +1,90 @@
 @import "tailwindcss";
 
 /* =========================================================================
-   THEME 1 (DEFAULT · 陽 YANG): 素白宣紙 · Flat Wabi-Sabi Sumi Paper
-   Strict 90 / 8 / 2 monochrome-first palette — zero gradients, zero shadows
+   THEME 1 (DEFAULT · 陽 YANG): 素絹青墨 · Kyoto Aizome Indigo, Celadon & Cinnabar
+   Flat Wabi-Sabi Mineral-Ink Palette — rich cultural pigment depth, zero 3D clutter
    ========================================================================= */
 :root {
   --font-sans-tc: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
-  --bg-page: #f3efe6;
+  --bg-page: #f2ece1;             /* 溫潤古絹和紙 Warm Hinoki Washi */
   --bg-glow: none;
-  --bg-card: #faf8f3;
-  --bg-card-elevated: #ebe6db;
-  --bg-track: rgba(25, 24, 22, 0.08);
-  --border-subtle: rgba(25, 24, 22, 0.11);
-  --border-strong: rgba(25, 24, 22, 0.24);
+  --bg-card: #faf7f0;             /* 象牙素箋 Ivory Silk Paper */
+  --bg-card-elevated: #e9e2d4;    /* 檜木淺箋 Recessed Sandstone Washi */
+  --bg-track: rgba(30, 36, 43, 0.09);
+  --border-subtle: rgba(35, 59, 77, 0.12);
+  --border-strong: rgba(35, 59, 77, 0.26);
 
-  /* Sumi Ink Black (WCAG AAA contrast) */
-  --text-main: #191816;
-  --text-muted: #656058;
+  /* Song-Dynasty Pine-Soot Blue-Black Ink (青松墨 — richer than dead black) */
+  --text-main: #1e242b;
+  --text-muted: #5c6066;
   --tag-gloss: transparent;
   --tag-shadow: none;
 
-  /* Muted Mineral Pigments (<= 8% structural accent) */
-  --accent-gold: #856b3d;        /* 古銅茶金 */
-  --accent-gold-bg: rgba(133, 107, 61, 0.075);
-  --accent-cinnabar: #9b3429;    /* 古印硃砂 (<= 2% focal dot) */
-  --accent-cinnabar-bg: rgba(155, 52, 41, 0.07);
-  --accent-jade: #2f5d50;        /* 松煙青黛 */
-  --accent-jade-bg: rgba(47, 93, 80, 0.075);
-  --accent-cyan: #2b4964;        /* 藍染花青 */
-  --accent-cyan-bg: rgba(43, 73, 100, 0.075);
+  /* Curated Kyoto & Song-Dynasty Flat Mineral Pigments */
+  --accent-gold: #946b2d;         /* 赤銅古金 Antique Brushed Bronze */
+  --accent-gold-bg: rgba(148, 107, 45, 0.09);
+  --accent-cinnabar: #a63a2b;     /* 柿渋赤朱 Matte Persimmon Cinnabar */
+  --accent-cinnabar-bg: rgba(166, 58, 43, 0.085);
+  --accent-jade: #2a685c;         /* 汝窯天青 Song Ru-Ware Celadon */
+  --accent-jade-bg: rgba(42, 104, 92, 0.09);
+  --accent-cyan: #264e73;         /* 京都花青 Kyoto Aizome Indigo */
+  --accent-cyan-bg: rgba(38, 78, 115, 0.09);
   --accent-indigo: var(--accent-cyan);
   --accent-indigo-bg: var(--accent-cyan-bg);
   --bg-elevated: var(--bg-card-elevated);
   --bg-muted: var(--bg-track);
   --border-soft: var(--border-subtle);
-  --accent-ochre: #7d522d;       /* 枯茶赭石 */
-  --accent-ochre-bg: rgba(125, 82, 45, 0.075);
+  --accent-ochre: #8d5524;        /* 茶道琥珀 Roasted Ochre */
+  --accent-ochre-bg: rgba(141, 85, 36, 0.09);
 
-  /* Taiji Yang Primary Action: Flat Sumi Ink Block on Paper */
-  --btn-primary-bg: #191816;
-  --btn-primary-text: #faf8f3;
+  /* Yang Signature Primary Action: Kyoto Aizome Deep Indigo (勝色藍染) */
+  --btn-primary-bg: #233b4d;
+  --btn-primary-text: #faf7f0;
 
-  /* Pure Flat Architecture: Zero Drop Shadows */
+  /* Pure Flat Architecture: Zero Heavy Drop Shadows */
   --shadow-card: none;
   --shadow-card-hover: none;
 }
 
 /* =========================================================================
-   THEME 2 (陰 YIN): 玄墨夜覽 · Matte Sumi Obsidian & Chalk Flying-White
-   Exact Taiji Polarity Mirror of Yang Mode
+   THEME 2 (陰 YIN): 玄青黛夜 · Deep Indigo-Obsidian Lacquer & Antique Gold
+   Rich nocturnal polarity with glowing Song celadon & warm champagne bronze
    ========================================================================= */
 .theme-ink {
-  --bg-page: #11110f;
+  --bg-page: #0e1318;             /* 玄青夜墨 Deep Indigo-Obsidian */
   --bg-glow: none;
-  --bg-card: #171715;
-  --bg-card-elevated: #1f1e1b;
-  --bg-track: rgba(236, 232, 223, 0.1);
-  --border-subtle: rgba(236, 232, 223, 0.11);
-  --border-strong: rgba(236, 232, 223, 0.25);
+  --bg-card: #141b22;             /* 深靛硯台 Kachi-iro Slate */
+  --bg-card-elevated: #1c252f;    /* 黛青石面 Elevated Mineral Indigo */
+  --bg-track: rgba(237, 231, 220, 0.11);
+  --border-subtle: rgba(214, 178, 110, 0.14);
+  --border-strong: rgba(214, 178, 110, 0.30);
 
-  --text-main: #ece8df;
-  --text-muted: #938e84;
+  --text-main: #ede7dc;           /* 素月宣白 Moonlit Washi */
+  --text-muted: #94a0ad;          /* 銀青霧灰 Celadon Mist Grey */
   --tag-gloss: transparent;
   --tag-shadow: none;
 
-  /* Quiet Yin Mineral Pigments */
-  --accent-gold: #b9a072;
-  --accent-gold-bg: rgba(185, 160, 114, 0.1);
-  --accent-cinnabar: #c9685b;
-  --accent-cinnabar-bg: rgba(201, 104, 91, 0.1);
-  --accent-jade: #7ba696;
-  --accent-jade-bg: rgba(123, 166, 150, 0.1);
-  --accent-cyan: #7fa6c7;
-  --accent-cyan-bg: rgba(127, 166, 199, 0.1);
+  /* Luminous Flat Nocturnal Mineral Pigments */
+  --accent-gold: #d6b26e;         /* 月光枯金 Brushed Champagne Gold */
+  --accent-gold-bg: rgba(214, 178, 110, 0.12);
+  --accent-cinnabar: #de7360;     /* 珊瑚赤朱 Warm Coral Cinnabar */
+  --accent-cinnabar-bg: rgba(222, 115, 96, 0.12);
+  --accent-jade: #5eb8a2;         /* 秘色天青 Luminous Celadon */
+  --accent-jade-bg: rgba(94, 184, 162, 0.12);
+  --accent-cyan: #74aed6;         /* 星漢縹藍 Astral Indigo */
+  --accent-cyan-bg: rgba(116, 174, 214, 0.12);
   --accent-indigo: var(--accent-cyan);
   --accent-indigo-bg: var(--accent-cyan-bg);
   --bg-elevated: var(--bg-card-elevated);
   --bg-muted: var(--bg-track);
   --border-soft: var(--border-subtle);
-  --accent-ochre: #c29568;
-  --accent-ochre-bg: rgba(194, 149, 104, 0.1);
+  --accent-ochre: #d49a62;        /* 暖珀茶金 Warm Amber */
+  --accent-ochre-bg: rgba(212, 154, 98, 0.12);
 
-  /* Taiji Yin Primary Action: Flat Chalk Ivory Block on Obsidian */
-  --btn-primary-bg: #ece8df;
-  --btn-primary-text: #11110f;
+  /* Yin Signature Primary Action: Matte Antique Gold on Midnight Indigo */
+  --btn-primary-bg: #c89d54;
+  --btn-primary-text: #11161c;
 
   --shadow-card: none;
   --shadow-card-hover: none;
@@ -164,16 +164,16 @@ p {
   color: #fdfbf7;
 }
 
-/* Authentic Upright Classical Chinese Verse Typography (Flat Bookplate Rule) */
+/* Authentic Upright Classical Chinese Verse Typography (Celadon-Bronze Bookplate Rule) */
 blockquote {
   font-style: normal !important;
   font-family: var(--font-serif), "Noto Serif TC", "Songti TC", Georgia, serif;
   letter-spacing: 0.04em;
   line-height: 1.92;
-  padding: 0.7rem 1.05rem;
-  border-left: 2px solid var(--border-strong);
+  padding: 0.72rem 1.05rem;
+  border-left: 2.5px solid var(--accent-jade);
   border-radius: 0 0.5rem 0.5rem 0;
-  background-color: var(--bg-card-elevated);
+  background-color: color-mix(in srgb, var(--accent-jade) 6%, var(--bg-card-elevated));
 }
 
 table {
@@ -293,32 +293,45 @@ a,
   box-shadow: none;
 }
 .profile-vault-card-active {
-  border-color: var(--text-main);
-  background-color: var(--bg-card-elevated);
-  box-shadow: inset 2px 0 0 var(--accent-cinnabar);
+  border-color: var(--accent-cyan);
+  background-color: color-mix(in srgb, var(--accent-cyan) 6%, var(--bg-card));
+  box-shadow: inset 2.5px 0 0 var(--accent-cinnabar);
 }
 
 .monogram-seal-male {
   background-color: var(--accent-cyan-bg);
-  border: 1px solid color-mix(in srgb, var(--accent-cyan) 34%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-cyan) 36%, transparent);
   color: var(--accent-cyan);
 }
 .monogram-seal-female {
   background-color: var(--accent-cinnabar-bg);
-  border: 1px solid color-mix(in srgb, var(--accent-cinnabar) 34%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-cinnabar) 36%, transparent);
   color: var(--accent-cinnabar);
 }
 
+/* Flat Kyoto Bookbinding 3-Segment Mineral Stitch Ornament (Zero Blur Gradient) */
 .masthead-ornament {
-  height: 1px;
-  background-color: var(--border-subtle);
+  height: 1.5px;
+  background-image: linear-gradient(
+    90deg,
+    var(--accent-cinnabar) 0px,
+    var(--accent-cinnabar) 32px,
+    transparent 32px,
+    transparent 38px,
+    var(--accent-gold) 38px,
+    var(--accent-gold) 116px,
+    transparent 116px,
+    transparent 122px,
+    var(--border-subtle) 122px,
+    var(--border-subtle) 100%
+  );
 }
 
-/* Song-Edition Woodblock Double-Rule Archival Frame (宋版古籍雙線欄框) */
+/* Song-Edition Woodblock Double-Rule Archival Frame (宋版古籍青金雙線欄框) */
 .antique-frame {
   position: relative;
   background-color: var(--bg-card);
-  border: 1px solid var(--border-strong);
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 32%, var(--border-strong));
   box-shadow: none;
   transition: border-color 0.2s ease;
 }
@@ -327,7 +340,7 @@ a,
   content: "";
   position: absolute;
   inset: 3px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 18%, var(--border-subtle));
   border-radius: inherit;
   pointer-events: none;
 }
@@ -368,17 +381,17 @@ a,
   font-family: var(--font-serif), "Noto Serif TC", "Songti TC", Georgia, serif;
 }
 
-/* Archival Editorial Eyebrow (Monospace Instrument Index) */
+/* Archival Editorial Eyebrow (Warm Antique Bronze Instrument Index) */
 .editorial-eyebrow {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--accent-gold);
 }
 
-/* Archival Micro-Corner Ticks on Hero & Manual Plates (Flat Ink Hairlines) */
+/* Archival Micro-Corner Ticks on Hero & Manual Plates (Antique Bronze Hairlines) */
 .archival-corner-frame {
   position: relative;
 }
@@ -389,36 +402,37 @@ a,
   pointer-events: none;
   border-radius: calc(0.75rem - 4px);
   background:
-    linear-gradient(to right, var(--border-strong) 9px, transparent 9px) 0 0 / 100% 1px no-repeat,
-    linear-gradient(to bottom, var(--border-strong) 9px, transparent 9px) 0 0 / 1px 100% no-repeat,
-    linear-gradient(to left, var(--border-strong) 9px, transparent 9px) 100% 0 / 100% 1px no-repeat,
-    linear-gradient(to bottom, var(--border-strong) 9px, transparent 9px) 100% 0 / 1px 100% no-repeat,
-    linear-gradient(to right, var(--border-strong) 9px, transparent 9px) 0 100% / 100% 1px no-repeat,
-    linear-gradient(to top, var(--border-strong) 9px, transparent 9px) 0 100% / 1px 100% no-repeat,
-    linear-gradient(to left, var(--border-strong) 9px, transparent 9px) 100% 100% / 100% 1px no-repeat,
-    linear-gradient(to top, var(--border-strong) 9px, transparent 9px) 100% 100% / 1px 100% no-repeat;
-  opacity: 0.55;
+    linear-gradient(to right, var(--accent-gold) 10px, transparent 10px) 0 0 / 100% 1px no-repeat,
+    linear-gradient(to bottom, var(--accent-gold) 10px, transparent 10px) 0 0 / 1px 100% no-repeat,
+    linear-gradient(to left, var(--accent-gold) 10px, transparent 10px) 100% 0 / 100% 1px no-repeat,
+    linear-gradient(to bottom, var(--accent-gold) 10px, transparent 10px) 100% 0 / 1px 100% no-repeat,
+    linear-gradient(to right, var(--accent-gold) 10px, transparent 10px) 0 100% / 100% 1px no-repeat,
+    linear-gradient(to top, var(--accent-gold) 10px, transparent 10px) 0 100% / 1px 100% no-repeat,
+    linear-gradient(to left, var(--accent-gold) 10px, transparent 10px) 100% 100% / 100% 1px no-repeat,
+    linear-gradient(to top, var(--accent-gold) 10px, transparent 10px) 100% 100% / 1px 100% no-repeat;
+  opacity: 0.58;
 }
 
-/* Flat Matte Obsidian Stage for 3D Kabbalah, Bindrune & Astral Studios */
+/* Flat Deep Indigo-Obsidian Lacquer Stage for 3D Kabbalah, Bindrune & Astral Studios */
 .gallery-stage-dark {
   position: relative;
-  background-color: #131311;
-  color: #ece8df;
-  border: 1px solid rgba(236, 232, 223, 0.18);
-  box-shadow: inset 0 0 0 3px rgba(236, 232, 223, 0.04);
+  background-color: #111820;
+  color: #ede7dc;
+  border: 1px solid rgba(214, 178, 110, 0.30);
+  box-shadow: inset 0 0 0 3px rgba(94, 184, 162, 0.06);
 }
 .theme-ink .gallery-stage-dark {
-  background-color: #131311;
-  border-color: rgba(236, 232, 223, 0.16);
-  box-shadow: inset 0 0 0 3px rgba(236, 232, 223, 0.03);
+  background-color: #0f151c;
+  border-color: rgba(214, 178, 110, 0.28);
+  box-shadow: inset 0 0 0 3px rgba(94, 184, 162, 0.05);
 }
 
-/* Dual-Theme Pure Monochrome Sumi-e Ink Blending (Multiply in Yang / Screen in Yin) */
+/* Dual-Theme Mineral-Tinted Sumi-e Ink Blending (Blue-Pine Ink in Yang / Warm Gold-Mist in Yin) */
 .brand-backdrop-day {
   display: block;
   mix-blend-mode: multiply;
-  opacity: 0.46;
+  opacity: 0.44;
+  filter: sepia(22%) hue-rotate(172deg) saturate(145%);
 }
 .brand-backdrop-night {
   display: none;
@@ -429,7 +443,8 @@ a,
 .theme-ink .brand-backdrop-night {
   display: block;
   mix-blend-mode: screen;
-  opacity: 0.34;
+  opacity: 0.36;
+  filter: sepia(38%) hue-rotate(6deg) saturate(145%);
 }
 .brand-backdrop-mask-right {
   -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.65) 36%, rgba(0, 0, 0, 0.12) 64%, transparent 86%);
@@ -470,13 +485,18 @@ a,
 
 .editorial-divider {
   height: 1px;
-  background-color: var(--border-subtle);
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent-gold) 45%, transparent),
+    var(--border-subtle) 58%,
+    transparent
+  );
 }
 
 .glass-pill {
-  background-color: var(--bg-card-elevated);
-  border: 1px solid var(--border-strong);
-  color: var(--text-main);
+  background-color: var(--accent-gold-bg);
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 40%, transparent);
+  color: var(--accent-gold);
   box-shadow: none;
 }
 

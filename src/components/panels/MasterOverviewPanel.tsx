@@ -329,10 +329,10 @@ export function MasterOverviewPanel({
       {/* 1. Grand Imperial Command Hero: Dual-Core Verdict + 6D Radar + 10-System Quick Dock */}
       <section className="relative antique-frame archival-corner-frame rounded-xl p-5 sm:p-7 space-y-5 overflow-hidden">
         <CelestialArchivalBackdrop />
-        {/* Song-Edition Vertical Folio Tag (Desktop only, quiet monochrome) */}
+        {/* Song-Edition Vertical Cinnabar Folio Seal (Desktop only) */}
         <div
           aria-hidden="true"
-          className="hidden xl:flex vertical-seal-tag absolute right-4 top-20 z-10 text-[10px] text-[var(--text-muted)]/60 border border-[var(--border-subtle)] bg-[var(--bg-card)]/85 px-1 py-2 rounded select-none pointer-events-none"
+          className="hidden xl:flex vertical-seal-tag absolute right-4 top-20 z-10 text-[10px] font-bold text-[var(--accent-cinnabar)] border border-[var(--accent-cinnabar)]/45 bg-[var(--accent-cinnabar-bg)] px-1.5 py-2.5 rounded select-none pointer-events-none"
         >
           卷一・玄樞總論
         </div>

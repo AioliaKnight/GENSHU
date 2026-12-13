@@ -3,7 +3,7 @@
 import React from "react";
 
 interface TaijiThemeToggleProps {
-  /** false = 陽・宣紙松煙 (Yang / Light), true = 陰・玄墨飛白 (Yin / Dark) */
+  /** false = 陽・素絹青墨 (Yang / Warm Washi & Aizome Indigo), true = 陰・玄青黛夜 (Yin / Midnight Indigo & Antique Gold) */
   isYin: boolean;
   onToggle: () => void;
   /** Compact icon-only on narrow mobile, or full 陽/陰 pill */
@@ -12,10 +12,10 @@ interface TaijiThemeToggleProps {
 }
 
 /**
- * GENSHU Signature Flat Taiji Yin-Yang Polarity Switcher.
- * Replaces generic sun/moon icons with a pure flat monochrome Taiji symbol
- * that rotates 180° smoothly as the entire interface mirrors between
- * 陽・宣紙松煙 (Washi & Sumi) and 陰・玄墨飛白 (Obsidian & Chalk).
+ * GENSHU Signature Flat Mineral-Ink Taiji Polarity Switcher.
+ * Rotates 180° cleanly as the interface mirrors between
+ * 陽・素絹青墨 (Warm Hinoki Washi + Kyoto Aizome Indigo)
+ * and 陰・玄青黛夜 (Deep Indigo-Obsidian + Brushed Antique Gold).
  */
 export function TaijiThemeToggle({
   isYin,
@@ -29,11 +29,13 @@ export function TaijiThemeToggle({
       onClick={onToggle}
       role="switch"
       aria-checked={isYin}
-      aria-label={isYin ? "切換至陽・宣紙松煙主題" : "切換至陰・玄墨飛白主題"}
-      title={isYin ? "目前：陰・玄墨飛白（點擊反轉至陽・宣紙松煙）" : "目前：陽・宣紙松煙（點擊反轉至陰・玄墨飛白）"}
+      aria-label={isYin ? "切換至陽・素絹青墨主題" : "切換至陰・玄青黛夜主題"}
+      title={isYin ? "目前：陰・玄青黛夜（點擊切換至陽・素絹青墨）" : "目前：陽・素絹青墨（點擊切換至陰・玄青黛夜）"}
       className={`min-h-[38px] sm:min-h-[36px] ${
         compact ? "px-2.5" : "px-2.5 sm:px-3"
-      } rounded-lg surface-card hover:border-[var(--border-strong)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors active:scale-95 ${className}`}
+      } rounded-lg surface-card border border-[var(--accent-gold)]/35 hover:border-[var(--accent-gold)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors active:scale-95 ${
+        isYin ? "tone-gold" : "tone-indigo"
+      } ${className}`}
     >
       <svg
         width="17"
@@ -45,15 +47,15 @@ export function TaijiThemeToggle({
         style={{ transform: isYin ? "rotate(180deg)" : "rotate(0deg)" }}
         aria-hidden="true"
       >
-        {/* Pure Flat Monochrome Taiji Circle */}
+        {/* Pure Flat Mineral Taiji Circle */}
         <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5" />
         {/* Filled Yin Half with S-curve */}
         <path
           d="M12 2 A10 10 0 0 1 12 22 A5 5 0 0 1 12 12 A5 5 0 0 0 12 2 Z"
           fill="currentColor"
         />
-        {/* Upper Pivot Dot (solid ink inside open Yang lobe) */}
-        <circle cx="12" cy="7" r="1.55" fill="currentColor" />
+        {/* Upper Pivot Dot (cinnabar focal drop inside open Yang lobe) */}
+        <circle cx="12" cy="7" r="1.6" fill="var(--accent-cinnabar)" />
         {/* Lower Pivot Dot (paper cutout inside solid Yin lobe) */}
         <circle cx="12" cy="17" r="1.55" fill="var(--bg-card)" />
       </svg>

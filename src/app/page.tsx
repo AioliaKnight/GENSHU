@@ -407,7 +407,7 @@ export default function HomePage() {
 
   // Sync browser/PWA status bar theme-color dynamically with Taiji Yang/Yin toggle
   useEffect(() => {
-    const color = inkNightMode ? "#11110f" : "#f3efe6";
+    const color = inkNightMode ? "#0e1318" : "#f2ece1";
     document.documentElement.style.backgroundColor = color;
     const metas = document.querySelectorAll('meta[name="theme-color"]');
     if (metas.length > 0) {
@@ -424,7 +424,7 @@ export default function HomePage() {
     setInkNightMode((v) => {
       const next = !v;
       writeStorage(STORAGE_KEYS.THEME, next ? "ink" : "paper");
-      toast.info(next ? "已切換至 陰・玄墨夜覽（深色護眼）" : "已切換至 陽・素白宣紙（日間閱讀）");
+      toast.info(next ? "已切換至 陰・玄青黛夜（靛墨枯金護眼）" : "已切換至 陽・素絹青墨（和紙藍染日間）");
       return next;
     });
   };
@@ -671,7 +671,7 @@ export default function HomePage() {
                   <div className="font-serif-editorial text-base sm:text-[17px] font-bold tracking-[0.16em] leading-none truncate">
                     天機玄樞
                   </div>
-                  <div className="hidden sm:block text-[9px] font-mono tracking-[0.26em] uppercase text-[var(--text-muted)] mt-1 leading-none">
+                  <div className="hidden sm:block text-[9px] font-mono tracking-[0.26em] uppercase tone-gold font-bold mt-1 leading-none">
                     GENSHU
                   </div>
                 </div>
@@ -1364,8 +1364,8 @@ export default function HomePage() {
               {/* Archival Colophon & Commercial Trust Footer */}
               <footer className="pt-5 border-t border-[var(--border-subtle)] mt-8 text-[11.5px] text-[var(--text-muted)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <BrandEmblem size={22} variant="outline" className="rounded-md" />
-                  <span className="font-mono text-[10.5px] font-bold tracking-[0.2em] text-[var(--text-main)]">
+                  <BrandEmblem size={22} variant="seal" className="rounded-md" />
+                  <span className="font-mono text-[10.5px] font-bold tracking-[0.2em] tone-gold">
                     GENSHU
                   </span>
                   <span className="opacity-40">·</span>

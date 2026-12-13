@@ -44,8 +44,12 @@ export function AppDialog({
             onOpenAutoFocus={(e) => e.preventDefault()}
             className={`pointer-events-auto relative w-full ${maxWidthClass} ${contentClassName} bg-[var(--bg-card)] text-[var(--text-main)] rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] overflow-hidden flex flex-col focus:outline-none animate-modal-fade`}
           >
-            {/* Flat Wabi-Sabi Ink Top Hairline + Mobile Handle */}
-            <div className="h-[2px] w-full bg-[var(--text-main)] shrink-0" />
+            {/* Flat Kyoto 3-Segment Mineral Bookbinding Strip (Zero Blur Gradient) */}
+            <div className="h-[2.5px] w-full flex shrink-0">
+              <span className="w-16 bg-[var(--accent-cinnabar)]" />
+              <span className="w-24 bg-[var(--accent-gold)]" />
+              <span className="flex-1 bg-[var(--accent-jade)]" />
+            </div>
             <div className="sm:hidden flex justify-center pt-2 pb-0.5 shrink-0">
               <span className="w-10 h-1 rounded-full bg-[var(--border-strong)]/70" />
             </div>
