@@ -863,6 +863,23 @@ await test("25. Brand Identity, Human Manual Positioning & Zero Stale Commercial
   assert.equal(pricingCorpus.includes("29 座"), false, "Pricing plans must not contain stale 29-DB copy");
   assert.equal(pricingCorpus.includes("七脈"), false, "Pricing plans must not contain stale 7-system copy");
   assert.ok(KB_MANIFEST.dbFileCount >= 40, "KB manifest must track 40+ classical DB modules");
+
+  // Commercial Formalization Guard: zero open-source repo names / GitHub links leaked into user-facing UI
+  const ossLeakRe = /github\.com|GitHub|開源驗證|開源專案|開源演算法|open_777|liber777json|avi-perl|dajiaohuang|fbosch|astronomy-engine|紫微·iztro/;
+  for (const uiFile of [
+    "src/app/opengraph-image.tsx",
+    "src/components/common/GlossaryModal.tsx",
+    "src/components/panels/CrossVerificationPanel.tsx",
+    "src/components/panels/KabbalahTreeVisualizer.tsx",
+    "src/components/panels/NatalChartPanel.tsx",
+    "src/components/panels/RunesPanel.tsx",
+    "src/components/panels/tarot/TarotLineageDialog.tsx",
+    "src/lib/conventions.ts",
+  ]) {
+    const raw = fs.readFileSync(uiFile, "utf-8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const nonComment = raw.split("\n").filter((l) => !l.trim().startsWith("//") && !l.trim().startsWith("import ")).join("\n");
+    assert.equal(ossLeakRe.test(nonComment), false, `${uiFile} must not expose open-source repo names or GitHub references in user-facing copy`);
+  }
 });
 
 await test("26. GitHub 2026 Architecture Upgrade: BaZi 4-Factor SiHe Audit, MCP 2026 Executor & Transparent Conventions", async () => {

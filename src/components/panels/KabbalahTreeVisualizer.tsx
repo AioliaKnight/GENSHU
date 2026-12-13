@@ -1243,7 +1243,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
             )}
 
             <div className="text-[10.5px] text-[var(--text-muted)] pt-0.5">
-              典籍對照：嚴格依循 Liber 777（open_777 / liber777json）132 組四界色階，包含王國 Malkuth 四元素分割與皇后界星點／放射色紋。
+              典籍對照：嚴格依循《Liber 777》黃金黎明 132 組四界古典色階，包含王國 Malkuth 四元素分割與皇后界星點／放射色紋。
             </div>
           </div>
 
@@ -1787,7 +1787,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
           )}
 
           <div className="text-[10.5px] text-[var(--text-muted)] pt-2 border-t border-[var(--border-subtle)]">
-            內建 {SACRED_GEMATRIA_LEXICON.length} 組經程式數學核對的卡巴拉聖典詞條（涵蓋無極三幕 0/00/000、十質點與盧里亞核心詞彙），演算法對齊 GitHub 開源庫 avi-perl/Hebrew 與 yellis/Gematria。
+            內建 {SACRED_GEMATRIA_LEXICON.length} 組經程式數學核對的卡巴拉聖典詞條（涵蓋無極三幕 0/00/000、十質點與盧里亞核心詞彙），演算法嚴格遵循希伯來標準數值（Mispar Hechrachi）與序數法古典體系。
           </div>
         </div>
       </AppDialog>

@@ -108,7 +108,7 @@ export default function OpenGraphImage() {
               fontWeight: 700,
             }}
           >
-            {`${KB_MANIFEST.dbFileCount} 座原典庫 · ${KB_MANIFEST.curatedLiveRepoCount} 開源驗證`}
+            {`${KB_MANIFEST.dbFileCount} 座古典原典庫 · 東西十脈確定性實算`}
           </div>
         </div>
 

@@ -18,7 +18,7 @@ export const CALCULATION_CONVENTIONS: CalculationConvention[] = [
   {
     system: "天文時間校準 (True Solar Time)",
     parameter: "經度平太陽時＋均時差 (EoT)＋歷史夏令時",
-    adoptedStandard: "astronomy-engine 均時差 + 台灣 (1945–1979) / 中國大陸 (1986–1991) 歷史 DST 自動回撥 -60 分鐘",
+    adoptedStandard: "NASA VSOP87 天文均時差（EoT）+ 台灣 (1945–1979) / 中國大陸 (1986–1991) 歷史夏令時自動校正",
     scientificBasis: "太陽視黃經即時計算與標準經度 (15°/hr) 偏移校正，並標示時辰/午夜 ±5 分鐘交界預警",
   },
   {
@@ -36,14 +36,14 @@ export const CALCULATION_CONVENTIONS: CalculationConvention[] = [
   {
     system: "紫微斗數 (Zi Wei Dou Shu)",
     parameter: "安星流派與飛星四化",
-    adoptedStandard: "iztro 中州／三合標準盤＋北派宮干四化飛星（48 宮位白話庫）＋空宮借星 70% 標記",
+    adoptedStandard: "中州／三合紫微標準排盤＋北派宮干四化飛星（48 宮位白話庫）＋空宮借星 70% 標記",
     scientificBasis: "確定性安星訣與三代疊宮（本命／大限／流年）化忌壓力量化",
   },
   {
     system: "西洋占星與印度吠陀 (Astrology & Vedic)",
     parameter: "黃道制與宮位制",
     adoptedStandard: "西洋採回歸黃道（Tropical / NASA VSOP87）；印度吠陀採 Lahiri Ayanamsa 恆星黃道（27 月宿＋120 年 Vimshottari 大運）",
-    scientificBasis: "astronomy-engine 真黃道星曆與恆星歲差即時換算",
+    scientificBasis: "NASA VSOP87 真黃道星曆與恆星歲差即時換算",
   },
   {
     system: "人類圖與基因天命 (Human Design & Gene Keys)",

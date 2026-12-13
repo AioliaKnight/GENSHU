@@ -497,7 +497,7 @@ export function buildCrossVerification(
       },
       {
         systemKey: "ziwei",
-        system: "紫微·iztro",
+        system: "紫微斗數",
         camp: "東方",
         score:
           56 +

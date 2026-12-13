@@ -263,7 +263,7 @@ export function NamingStudioPage({
         eyebrow="06 · KANGXI NAMING & BABY NAME ATELIER"
         sealLabel="卷十九・命名工坊"
         title="康熙五格命名工坊・新生兒取名與改名評測"
-        subtitle="整合八字四參合喜用神、康熙字典正字筆畫、熊崎氏五格 81 數理、125 格三才配置與 12 生肖字根，支援替新生兒／小孩取名配字、個人改名／藝名測試與多組候選名即時 PK 排行。"
+        subtitle="整合八字四參合喜用神、康熙字典正字筆畫、熊崎氏五格 81 數理、125 格三才配置與 12 生肖字根，支援替新生兒／小孩取名配字、個人改名／藝名測試與多組候選名即時綜合評比。"
         icon={<PenTool className="w-4 h-4 tone-brand" />}
         actions={
           <InfoExplainer
@@ -274,7 +274,7 @@ export function NamingStudioPage({
             details={[
               "替新生兒取名時，輸入寶寶的出生日期與時間後，系統會即時精算寶寶專屬八字四柱、喜用五行與生肖，並自動濾除犯生肖沖害的字根。",
               "若在測試成人改名、藝名或筆名，切換至「改名／藝名評測」模式即可直接承接你的本命八字喜忌，並顯示與原名的分數增減對照。",
-              "將心儀的候選名字加入下方「候選名單 PK 榜」，即可一覽綜合分排名、三才古評與五格吉數，方便與家人討論定案。",
+              "將心儀的候選名字加入下方「候選姓名評比榜」，即可一覽綜合分排名、三才古評與五格吉數，方便與家人討論定案。",
             ]}
           />
         }
@@ -525,7 +525,7 @@ export function NamingStudioPage({
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg btn-imperial text-xs font-bold cursor-pointer shrink-0"
           >
             {justSavedId ? <Check className="w-3.5 h-3.5" /> : <BookmarkPlus className="w-3.5 h-3.5" />}
-            {justSavedId ? "已加入候選榜" : "加入候選名單 PK"}
+            {justSavedId ? "已加入評比榜" : "加入候選評比"}
           </button>
         </div>
 
@@ -631,7 +631,7 @@ export function NamingStudioPage({
           <div>
             <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
               <Award className="w-4 h-4 tone-gold" />
-              候選姓名 PK 排行榜（本機自動保存）
+              候選姓名綜合評比榜（本機自動保存）
             </h4>
             <p className="text-xs text-[var(--text-muted)] mt-0.5">
               將多個備選名字加入清單即可自動依綜合契合分高低排序，方便與家人對照決策。
@@ -650,7 +650,7 @@ export function NamingStudioPage({
 
         {rankedCandidates.length === 0 ? (
           <div className="reading-well rounded-xl p-5 text-center text-xs text-[var(--text-muted)]">
-            目前尚未加入候選姓名。請在上方調整測試名字後，點擊「加入候選名單 PK」開始建立比對清單。
+            目前尚未加入候選姓名。請在上方調整測試名字後，點擊「加入候選評比」開始建立比對清單。
           </div>
         ) : (
           <div className="overflow-x-auto">

@@ -653,7 +653,7 @@ export function CrossVerificationPanel({
         }
         subtitle={
           cv.algorithmVersion
-            ? "東西十脈交叉驗證 · 六維真實對齊引擎 v2.0"
+            ? "東西十脈交叉驗證 · 六維真實對齊引擎"
             : "東西十脈交叉驗證 · 六維同頻共識分析"
         }
         actions={
@@ -1228,7 +1228,7 @@ export function CrossVerificationPanel({
 
                 <div className="pt-2 border-t border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)] flex items-center justify-between flex-wrap gap-2">
                   <span>
-                    本次推算已同步校驗 {data.meta.integratedSkills.length} 套東西方開源曆法與命理核心模組
+                    本次推算已同步校驗 {data.meta.integratedSkills.length} 套東西方天文曆法與古典命理核心模組
                   </span>
                   <span className="font-mono">Single Source of Truth</span>
                 </div>

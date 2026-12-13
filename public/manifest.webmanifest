@@ -71,7 +71,7 @@
     {
       "name": "命名工坊・新生兒取名",
       "short_name": "命名工坊",
-      "description": "新生兒八字取名分析、康熙五格三才與候選名 PK 排行",
+      "description": "新生兒八字取名分析、康熙五格三才與候選名綜合評比",
       "url": "/?tab=naming",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },

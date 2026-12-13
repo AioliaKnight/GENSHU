@@ -256,7 +256,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
         key: "naming",
         label: "命名工坊",
         shortLabel: "命名",
-        desc: "新生兒與個人命名分析・康熙五格三才・候選名 PK 排行",
+        desc: "新生兒與個人命名分析・康熙五格三才・候選名綜合評比",
         icon: PenTool,
       },
     ],

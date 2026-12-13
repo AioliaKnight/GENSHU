@@ -219,7 +219,7 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
   },
   naming: {
     eyebrow: "命名與命理互參・新生兒取名 × 八字喜用 × 專屬擇吉",
-    comparisonTitle: "命名工坊 vs 八字姓名：八字頁看「本人先天格局與現名合參」，命名工坊專精「新生兒取名、改名測試與多組候選 PK」",
+    comparisonTitle: "命名工坊 vs 八字姓名：八字頁看「本人先天格局與現名合參」，命名工坊專精「新生兒取名、改名測試與多組候選評比」",
     comparisonNote:
       "選定寶寶或改名候選名單後，若準備辦理戶政登記、報戶口或正式啟用新名／藝名，可前往「專屬擇吉」挑出最佳良辰吉日。",
     links: [

@@ -1674,7 +1674,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                   <div>
                     <div className="font-serif-editorial font-bold text-sm flex items-center gap-1.5 tone-cinnabar">
                       <Database className="w-4 h-4" />
-                      本機雙軌資料庫管理中心（Vault v3.0 · IndexedDB ＋ 本機鏡像）
+                      本機隱私命造金庫管理中心（雙軌離線儲存與完整性校驗）
                     </div>
                     <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
                       所有命造檔案、塔羅覺察筆記、盧恩、六爻、問事紀錄與十脈排盤快取皆 100% 離線儲存於您的裝置，支援跨分頁同步與完整性校驗備份。
@@ -1944,72 +1944,37 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 )}
               </div>
 
-              {/* Automated GitHub Metaphysics Research Catalog (Synced via npm run kb:sync) */}
-              {metaData && (
-                <div className="surface-elevated rounded-xl p-4 space-y-3">
-                  <div className="flex items-center justify-between flex-wrap gap-2">
-                    <div className="font-serif-editorial font-bold text-sm tone-jade">
-                      自動化 GitHub 命理開源專案研究庫（{metaData.verifiedRepos.length} 個實測核心專案 · 累計 ★{metaData.curatedTotalStars.toLocaleString()}）
-                    </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full pill-jade font-bold">
-                      npm run kb:sync 自動同步
-                    </span>
+              {/* Formal Astronomical & Classical Editorial Standards */}
+              <div className="surface-elevated rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
+                <div className="flex items-center justify-between flex-wrap gap-2">
+                  <div className="font-serif-editorial font-bold text-sm tone-jade">
+                    GENSHU · 天機玄樞 典籍編纂與天文曆法校驗準則
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {metaData.verifiedRepos.map((r) => (
-                      <a
-                        key={r.repo}
-                        href={r.htmlUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="surface-card rounded-xl p-2.5 space-y-1 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors block"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-[11px] font-bold text-[var(--text-main)] truncate">
-                            {r.repo}
-                          </span>
-                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded pill-gold font-bold shrink-0">
-                            ★{r.stars.toLocaleString()}
-                          </span>
-                        </div>
-                        <div className="text-[10.5px] font-semibold tone-indigo">
-                          {r.domain} · 典籍：{r.books.join("／")}
-                        </div>
-                        {r.description && (
-                          <div className="text-[10.5px] text-[var(--text-muted)] line-clamp-1">
-                            {r.description}
-                          </div>
-                        )}
-                        <div className="text-[10.5px] font-mono text-[var(--text-muted)]">
-                          {r.language} · {r.license} · 更新 {r.pushedAt}
-                        </div>
-                      </a>
-                    ))}
-                  </div>
-
-                  {metaData.discoveredRepos.length > 0 && (
-                    <div className="pt-2 border-t border-[var(--border-subtle)] space-y-1.5">
-                      <div className="text-[11px] font-bold text-[var(--text-muted)]">
-                        ✦ 自動探索最新高星候選專案（待持續研讀擴充，共 {metaData.discoveredRepos.length} 個）：
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {metaData.discoveredRepos.map((d) => (
-                          <a
-                            key={d.repo}
-                            href={d.htmlUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="text-[10.5px] font-mono px-2 py-1 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-main)]"
-                            title={d.description}
-                          >
-                            {d.repo} <span className="tone-gold font-bold">★{d.stars}</span>
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-md pill-jade font-bold">
+                    確定性原典核對
+                  </span>
                 </div>
-              )}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+                  <div className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
+                    <div className="font-bold text-[var(--text-main)]">天文曆法實算底層</div>
+                    <p className="text-[var(--text-muted)] leading-relaxed">
+                      採用秒級真太陽時（均時差 EoT）、歷史夏令時校正與 NASA VSOP87 行星星曆，確保相同生辰 100% 重現一致盤面。
+                    </p>
+                  </div>
+                  <div className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
+                    <div className="font-bold text-[var(--text-main)]">歷代古籍原義溯源</div>
+                    <p className="text-[var(--text-muted)] leading-relaxed">
+                      系統化收錄《窮通寶鑑》《滴天髓》《三命通會》《紫微全書》《周易》《Liber 777》等 {KB_MANIFEST.dbFileCount} 座原典與現代白話轉譯。
+                    </p>
+                  </div>
+                  <div className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
+                    <div className="font-bold text-[var(--text-main)]">理性探索與隱私承諾</div>
+                    <p className="text-[var(--text-muted)] leading-relaxed">
+                      堅持反宿命論、零恐嚇話術與東西方共通／矛盾並陳；所有命造檔案採本機雙軌隱私保存，免註冊不外流。
+                    </p>
+                  </div>
+                </div>
+              </div>
 
               {/* Integrated Skills Registry */}
               {metaData && (
@@ -2030,9 +1995,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                           </span>
                         </div>
                         <div className="text-[11px] text-[var(--text-main)]/92 leading-snug">{sk.label}</div>
-                        <div className="text-[10px] font-mono text-[var(--text-muted)] truncate">
-                          來源：{sk.sourceRepo} ({sk.engineFile})
-                        </div>
+
                       </div>
                     ))}
                   </div>
