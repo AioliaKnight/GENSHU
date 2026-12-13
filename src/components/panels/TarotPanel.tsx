@@ -2382,7 +2382,7 @@ export function TarotPanel({
                             onClick={onOpenKabbalah}
                             className="px-3 py-1.5 rounded-md btn-secondary text-xs font-semibold cursor-pointer"
                           >
-                            前往獨立「生命之樹」對照本命與 Liber 777 →
+                            在「生命之樹」對照本命與 Liber 777 →
                           </button>
                         )}
                       </div>

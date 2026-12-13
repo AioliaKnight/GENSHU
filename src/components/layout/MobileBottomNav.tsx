@@ -122,7 +122,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
         key: "iching",
         label: "易經八卦",
         shortLabel: "易經",
-        desc: "先後天八卦羅盤・64卦全典籍・六爻搜尋變爻・梅花體用",
+        desc: "先後天八卦羅盤・64卦全典籍・梅花易數體用",
         icon: Compass,
       },
     ],
@@ -166,7 +166,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
         key: "tarot",
         label: "偉特塔羅",
         shortLabel: "塔羅",
-        desc: "78 張實圖塔羅・榮格原型・3D 卡巴拉生命之樹",
+        desc: "78 張實圖塔羅・榮格原型・星盤呼應與牌陣解讀",
         icon: Wand2,
       },
       {
@@ -301,7 +301,7 @@ export function MobileBottomNav({
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="天機玄樞四層全站導覽"
+            aria-label="天機玄樞五層全站導覽"
             className="relative z-10 max-h-[85dvh] rounded-t-2xl bg-[var(--bg-card)] border-t border-[var(--border-strong)] flex flex-col overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))]"
           >
             {/* Signature Celadon-Gold Top Hairline */}
@@ -323,7 +323,7 @@ export function MobileBottomNav({
                       </span>
                     </div>
                     <p className="text-[11px] text-[var(--text-muted)] mt-1 truncate">
-                      四層十脈典籍卷目・快速切換模組
+                      五層十五卷典籍工坊・快速切換模組
                     </p>
                   </div>
                 </div>

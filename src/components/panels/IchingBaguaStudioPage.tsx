@@ -186,21 +186,15 @@ const MEIHUA_HISTORY_STORAGE_KEY = "mingli_meihua_history_v1";
 export interface IchingBaguaStudioPageProps {
   onOpenLiuyao?: () => void;
   onSendToLiuyao?: (coinSums: (6 | 7 | 8 | 9)[], question?: string) => void;
-  onOpenFengShui?: () => void;
   pendingInspect?: IchingHandoffPayload | null;
   onConsumeInspect?: () => void;
-  pendingSubTab?: IchingStudioTab | null;
-  onConsumeSubTab?: () => void;
 }
 
 export function IchingBaguaStudioPage({
   onOpenLiuyao,
   onSendToLiuyao,
-  onOpenFengShui,
   pendingInspect,
   onConsumeInspect,
-  pendingSubTab,
-  onConsumeSubTab,
 }: IchingBaguaStudioPageProps) {
   const [activeTab, setActiveTabState] = useState<IchingStudioTab>(() =>
     readUrlSubTab(["bagua", "hexagrams", "meihua"] as const, "bagua")
@@ -260,13 +254,6 @@ export function IchingBaguaStudioPage({
       // Ignore storage errors
     }
   }, []);
-
-  useEffect(() => {
-    if (!pendingSubTab) return;
-    setActiveTab(pendingSubTab);
-    onConsumeSubTab?.();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pendingSubTab]);
 
   const selectedTrigramEntry = TRIGRAM_BY_KEY[selectedTrigram];
   const combinedHex = useMemo(
@@ -488,26 +475,6 @@ export function IchingBaguaStudioPage({
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
-            {onOpenLiuyao && (
-              <button
-                type="button"
-                onClick={onOpenLiuyao}
-                className="surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)]/60 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
-              >
-                <Coins className="w-3.5 h-3.5 tone-gold" />
-                六爻納甲占卜
-              </button>
-            )}
-            {onOpenFengShui && (
-              <button
-                type="button"
-                onClick={onOpenFengShui}
-                className="surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)]/60 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
-              >
-                <Compass className="w-3.5 h-3.5 tone-gold" />
-                八宅風水方位
-              </button>
-            )}
             <InfoExplainer
               compact
               label="讀易要訣"

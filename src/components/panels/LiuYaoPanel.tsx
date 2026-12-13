@@ -35,12 +35,10 @@ export function LiuYaoPanel({
   pendingCast,
   onConsumePendingCast,
   onOpenIching,
-  onOpenMeihua,
 }: {
   pendingCast?: LiuYaoHandoffPayload | null;
   onConsumePendingCast?: () => void;
   onOpenIching?: (binary: string, movingLines: number[], openModal?: boolean) => void;
-  onOpenMeihua?: () => void;
 } = {}) {
   const [oracleMode, setOracleModeState] = useState<"liuyao" | "daliuren">(() =>
     readUrlSubTab(["liuyao", "daliuren"] as const, "liuyao")
@@ -49,14 +47,6 @@ export function LiuYaoPanel({
     setOracleModeState(next);
     syncUrlSubTab(next === "liuyao" ? null : next);
   };
-  // Gracefully redirect legacy ?tab=liuyao&sub=meihua links to the unified Meihua Yishu Studio
-  useEffect(() => {
-    if (typeof window === "undefined" || !onOpenMeihua) return;
-    const sub = new URLSearchParams(window.location.search).get("sub");
-    if (sub === "meihua") {
-      onOpenMeihua();
-    }
-  }, [onOpenMeihua]);
   const castAbortRef = useRef<AbortController | null>(null);
   useEffect(() => () => castAbortRef.current?.abort(), []);
   const [question, setQuestion] = useState(SAMPLE_QUESTIONS[0]);
@@ -135,57 +125,44 @@ export function LiuYaoPanel({
 
   return (
     <div className="space-y-5">
-      {/* Dual Eastern Oracle Switcher: LiuYao | DaLiuRen + Direct Bridge to Unified Meihua Studio */}
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="segmented-track rounded-lg p-1 grid grid-cols-2 gap-1 flex-1 min-w-[260px]">
-          <button
-            type="button"
-            onClick={() => setOracleMode("liuyao")}
-            className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
-              oracleMode === "liuyao"
-                ? "btn-imperial"
-                : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-            }`}
-          >
-            <Coins className="w-4 h-4 shrink-0" />
-            京房八宮六爻
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setOracleMode("daliuren");
-              if (!daliurenResult) runDaLiuRen();
-            }}
-            className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
+      {/* Dual Eastern Oracle Switcher: LiuYao | DaLiuRen */}
+      <div className="segmented-track rounded-lg p-1 grid grid-cols-2 gap-1">
+        <button
+          type="button"
+          onClick={() => setOracleMode("liuyao")}
+          className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
+            oracleMode === "liuyao"
+              ? "btn-imperial"
+              : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+          }`}
+        >
+          <Coins className="w-4 h-4 shrink-0" />
+          京房八宮六爻
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setOracleMode("daliuren");
+            if (!daliurenResult) runDaLiuRen();
+          }}
+          className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
+            oracleMode === "daliuren"
+              ? "btn-imperial"
+              : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+          }`}
+        >
+          <Shield className="w-4 h-4 shrink-0" />
+          大六壬三傳十二將
+          <span
+            className={`text-[10.5px] px-1.5 py-0.5 rounded border hidden lg:inline ${
               oracleMode === "daliuren"
-                ? "btn-imperial"
-                : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                ? "bg-white/20 text-[var(--btn-primary-text)] border-white/30"
+                : "tag-neutral"
             }`}
           >
-            <Shield className="w-4 h-4 shrink-0" />
-            大六壬三傳十二將
-            <span
-              className={`text-[10.5px] px-1.5 py-0.5 rounded border hidden lg:inline ${
-                oracleMode === "daliuren"
-                  ? "bg-white/20 text-[var(--btn-primary-text)] border-white/30"
-                  : "tag-neutral"
-              }`}
-            >
-              三式之首
-            </span>
-          </button>
-        </div>
-        {onOpenMeihua && (
-          <button
-            type="button"
-            onClick={onOpenMeihua}
-            className="px-3.5 py-2 rounded-lg surface-card border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
-            title="已整合至易經八卦工坊（含正統農曆起卦、體卦月令旺衰與測字起卦）"
-          >
-            <Compass className="w-3.5 h-3.5 tone-gold" />
-            梅花易數（已整合至易經工坊）→
-          </button>
-        )}
+            三式之首
+          </span>
+        </button>
       </div>
 
       {oracleMode === "daliuren" ? (

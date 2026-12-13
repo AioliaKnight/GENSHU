@@ -122,7 +122,7 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
     eyebrow: "三大占決互參・盧恩 × 塔羅 × 五行能量",
     comparisonTitle: "盧恩符文 vs 偉特塔羅：盧恩直指「行動核心與能量符印」，塔羅展開「完整情節與心理層次」",
     comparisonNote:
-      "北歐古弗薩克 24 符文、生命靈數與合體盧恩／水晶手鍊已獨立成專屬工坊，並自動同步你的八字喜用五行；若需深入剖析人物心境細節，可前往偉特塔羅互參。",
+      "整合北歐古弗薩克 24 符文、生命靈數與合體盧恩／水晶手鍊，並自動同步八字喜用五行；若需深入剖析人物心境細節，可前往偉特塔羅互參。",
     links: [
       { target: "tarot", title: "偉特塔羅", badge: "細節脈絡", reason: "以 78 張牌陣與榮格原型展開更細膩的局勢分析" },
       { target: "bazi", title: "八字姓名", badge: "五行同步", reason: "檢視系統已自動帶入水晶手鍊與符文的喜用五行" },
@@ -164,9 +164,9 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
   },
   compat: {
     eyebrow: "關係與空間互參・三脈合盤 × 陽宅共居",
-    comparisonTitle: "雙人合盤獨立工坊：融合「八字五行互補 × 紫微四化互飛 × 西洋比較盤」三脈交叉評分",
+    comparisonTitle: "三脈雙人合盤：融合「八字五行互補 × 紫微四化互飛 × 西洋比較盤」交叉評分",
     comparisonNote:
-      "合盤已獨立為專屬頁面（含伴侶／事業／全維度三視角與未來 7 日擇吉）；若雙方準備同居或合資設辦公室，可接著至「奇門風水」核對空間方位。",
+      "涵蓋伴侶、事業與全維度三視角比對及未來 7 日個人化擇吉；若雙方準備同居或合資設辦公室，可接著至「奇門風水」核對空間方位。",
     links: [
       { target: "personal", title: "人生專論", badge: "關係原型", reason: "回看個人「親密關係與長期相處協議」專論" },
       { target: "tools", title: "奇門風水", badge: "共居方位", reason: "檢視居家九宮飛星、陽宅卦象與辦公室吉方" },
@@ -175,11 +175,11 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
   },
   tools: {
     eyebrow: "空間與局勢互參・風水羅盤 × 奇門 81 格",
-    comparisonTitle: "奇門風水專注「空間方位與時局策略」：雙人合盤已拆分至獨立頁面",
+    comparisonTitle: "奇門風水：玄空九宮飛星羅盤 × 易經陽宅卦象 × 奇門遁甲 81 格",
     comparisonNote:
-      "本頁整合玄空九宮飛星 24 山實景羅盤、易經陽宅卦象與奇門遁甲拆補轉盤 81 格；若需評估伴侶／合夥人適配度或未來 7 日擇吉，請直接點下方前往獨立「雙人合盤」。",
+      "聚焦空間方位與時局策略；若需評估伴侶或合夥人適配度及未來 7 日擇吉，可搭配「雙人合盤」交叉參照。",
     links: [
-      { target: "compat", title: "雙人合盤", badge: "獨立工坊", reason: "前往獨立三脈雙人合盤與未來 7 日個人化擇吉表" },
+      { target: "compat", title: "雙人合盤", badge: "三脈合盤", reason: "八字、紫微飛星與西洋比較盤交叉評分及 7 日擇吉" },
       { target: "liuyao", title: "六爻占決", badge: "一事一占", reason: "針對搬家、裝修或談判成敗起京房六爻納甲或大六壬課" },
       { target: "bazi", title: "八字姓名", badge: "喜用校準", reason: "核對羅盤所採用的個人本命喜用五行與忌神" },
     ],
