@@ -919,7 +919,7 @@ await test("27. Commercial Dossier Exporter (Human Manual + SiHe) & Zero Stale M
 await test("28. Four-Layer Information Architecture & Navigation Hierarchy Integrity Audit", async () => {
   const fs = await import("node:fs");
   const navSrc = fs.readFileSync("src/components/layout/MobileBottomNav.tsx", "utf-8");
-  const expectedLayers = ["原廠總覽・十脈論證", "東方五脈・原典精算", "西方五脈・星曆覺察", "即時占決・東西卜筮", "行運合盤・奇門風水", "開運造物・命名工坊"];
+  const expectedLayers = ["原廠總覽・十脈論證", "東方五脈・原典精算", "西方五脈・星曆覺察", "即時占決・東西卜筮", "行運合盤・奇門風水", "命理小工具・開運造物"];
   for (const layer of expectedLayers) {
     assert.ok(navSrc.includes(layer), `Navigation hierarchy must include layer: ${layer}`);
   }

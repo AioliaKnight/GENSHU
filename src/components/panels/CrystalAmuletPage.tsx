@@ -21,7 +21,7 @@ const CrystalBraceletStudio = dynamic(
 
 /**
  * Dedicated Standalone Page: 五行開運水晶手串工坊 (?tab=crystal)
- * Decoupled from RunesPanel into Layer 06 (開運造物・命名工坊).
+ * Decoupled from RunesPanel into Layer 06 (命理小工具・開運造物).
  */
 export function CrystalAmuletPage({
   userName,

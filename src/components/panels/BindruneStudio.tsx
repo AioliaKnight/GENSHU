@@ -50,21 +50,29 @@ const LAYOUT_OPTIONS: Array<{ id: BindruneLayout; label: string; desc: string }>
 ];
 
 const STYLE_OPTIONS: Array<{ id: BindruneStyle; label: string }> = [
+  { id: "nordic_gold", label: "曜石燙金護符" },
+  { id: "imperial_vermilion", label: "故宮硃砂鎏金" },
+  { id: "celadon_jade", label: "汝窯天青玉釉" },
+  { id: "midnight_indigo", label: "青花靛藍星銀" },
   { id: "tattoo_black", label: "極簡黑墨刺青" },
   { id: "tattoo_cinnabar", label: "朱砂紅墨微刺青" },
-  { id: "nordic_gold", label: "曜石燙金護符" },
   { id: "carved_stone", label: "手刻古石羊皮" },
   { id: "astral_glow", label: "五行靈光漸層" },
 ];
 
 const FRAME_OPTIONS: Array<{ id: BindruneFrame; label: string }> = [
+  { id: "east_west_mandala", label: "東西八卦×黃道" },
+  { id: "bagua_taiji", label: "先天八卦地支盤" },
+  { id: "zodiac_astrolabe", label: "西洋黃道星盤" },
+  { id: "wuxing_seal", label: "東方五行八角印" },
+  { id: "futhark_ring", label: "北歐24符文圈" },
+  { id: "sacred_circle", label: "神聖幾何雙環" },
   { id: "none", label: "無框純線稿" },
-  { id: "sacred_circle", label: "神聖雙環" },
-  { id: "futhark_ring", label: "24符文外圈" },
-  { id: "wuxing_seal", label: "東西五行印" },
 ];
 
-type PreviewBackdrop = "canvas" | "skin_forearm" | "skin_wrist" | "skin_collar" | "skin_nape";
+const SEAL_PRESETS = ["天官賜福", "諸事皆宜", "心定光生", "財祿豐盈"] as const;
+
+type PreviewBackdrop = "lockscreen" | "canvas" | "skin_forearm" | "skin_wrist" | "skin_collar" | "skin_nape";
 
 export function BindruneStudio({
   userName,
@@ -103,12 +111,13 @@ export function BindruneStudio({
 
   const [layout, setLayout] = useState<BindruneLayout>("mirrored");
   const [style, setStyle] = useState<BindruneStyle>("nordic_gold");
-  const [frame, setFrame] = useState<BindruneFrame>("futhark_ring");
+  const [frame, setFrame] = useState<BindruneFrame>("east_west_mandala");
   const [strokeWidth, setStrokeWidth] = useState<number>(4.2);
-  const [previewBackdrop, setPreviewBackdrop] = useState<PreviewBackdrop>("canvas");
+  const [previewBackdrop, setPreviewBackdrop] = useState<PreviewBackdrop>("lockscreen");
   const [skinInkMode, setSkinInkMode] = useState<"tattoo_black" | "tattoo_cinnabar">("tattoo_black");
   const [skinScale, setSkinScale] = useState<"sm" | "md" | "lg">("md");
   const [latinNameInput, setLatinNameInput] = useState<string>("Leo");
+  const [customSealText, setCustomSealText] = useState<string>("");
   const [pickerFilter, setPickerFilter] = useState<ElementName | "全部">("全部");
   const [downloadToast, setDownloadToast] = useState<string | null>(null);
 
@@ -120,18 +129,52 @@ export function BindruneStudio({
     return WUXING_THEME_COLORS[el]?.primary || "#f59e0b";
   }, [targetElements, customEval.elements]);
 
+  const isSkinPreview = previewBackdrop.startsWith("skin_");
+
   const svgMarkup = useMemo(
     () =>
       buildBindruneSvgString({
         runeIds: selectedRuneIds,
         layout,
-        style: previewBackdrop !== "canvas" ? skinInkMode : style,
+        style: isSkinPreview ? skinInkMode : style,
         frame,
         strokeWidth,
         accentHex: primaryAccentHex,
-        transparentBg: previewBackdrop !== "canvas",
+        transparentBg: isSkinPreview,
       }),
-    [selectedRuneIds, layout, style, skinInkMode, frame, strokeWidth, primaryAccentHex, previewBackdrop],
+    [selectedRuneIds, layout, style, skinInkMode, frame, strokeWidth, primaryAccentHex, isSkinPreview],
+  );
+
+  const lockscreenSvgMarkup = useMemo(
+    () =>
+      buildLockscreenWallpaperSvgString({
+        runeIds: selectedRuneIds,
+        layout,
+        style,
+        frame,
+        strokeWidth,
+        accentHex: primaryAccentHex,
+        title: activeTitle,
+        mantra: activeMantra,
+        targetElements,
+        nameRunesText: nameTranslit.runicText || undefined,
+        latinName: latinNameInput.trim() || undefined,
+        customSealText: customSealText.trim() || undefined,
+      }),
+    [
+      selectedRuneIds,
+      layout,
+      style,
+      frame,
+      strokeWidth,
+      primaryAccentHex,
+      activeTitle,
+      activeMantra,
+      targetElements,
+      nameTranslit.runicText,
+      latinNameInput,
+      customSealText,
+    ],
   );
 
   const applyElementsRecommendation = (
@@ -259,6 +302,7 @@ export function BindruneStudio({
       targetElements,
       nameRunesText: nameTranslit.runicText || undefined,
       latinName: latinNameInput.trim() || undefined,
+      customSealText: customSealText.trim() || undefined,
     });
     const img = new Image();
     const svgBlob = new Blob([wpSvg], { type: "image/svg+xml;charset=utf-8" });
@@ -312,10 +356,10 @@ export function BindruneStudio({
           <div className="space-y-0.5">
             <div className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2">
               <Wand2 className="w-4 h-4 tone-gold shrink-0" />
-              中西合璧・盧恩組合祝福印記 × 刺青圖騰工坊（Bindrune Atelier）
+              東西合璧・符印鎖屏 × 刺青圖騰工坊（East × West Sigil Atelier）
             </div>
             <p className="text-xs text-[var(--text-muted)]">
-              結合東方八字缺補五行（喜用神）與北歐古弗薩克合體符文（Bandrúnir），將 2–4 個祝福符文融鑄為單一幾何刺青／護符圖騰。
+              融匯東方八字五行、先天八卦地支、宋版汝窯／故宮硃砂美學與西方北歐古符文、黃道十二宮星盤，打造專屬高解析手機鎖屏與微刺青圖騰。
             </p>
           </div>
           {baziXiYong && baziXiYong.length > 0 && (
@@ -399,6 +443,7 @@ export function BindruneStudio({
               <div className="flex flex-wrap items-center gap-1 p-0.5 rounded-lg surface-elevated text-[10.5px]">
                 {(
                   [
+                    ["lockscreen", "鎖屏實景"],
                     ["canvas", "畫布"],
                     ["skin_forearm", "前臂"],
                     ["skin_wrist", "手腕"],
@@ -416,7 +461,11 @@ export function BindruneStudio({
                         : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                     }`}
                   >
-                    {mode !== "canvas" && <Eye className="w-3 h-3" />}
+                    {mode === "lockscreen" ? (
+                      <Smartphone className="w-3 h-3" />
+                    ) : mode !== "canvas" ? (
+                      <Eye className="w-3 h-3" />
+                    ) : null}
                     {lbl}
                   </button>
                 ))}
@@ -425,19 +474,60 @@ export function BindruneStudio({
 
             {/* Live Vector Stage */}
             <div
-              className={`relative rounded-2xl overflow-hidden border border-[var(--border-subtle)] flex items-center justify-center min-h-[360px] sm:min-h-[420px] transition-colors ${
-                previewBackdrop !== "canvas"
+              className={`relative rounded-2xl overflow-hidden border border-[var(--border-subtle)] flex items-center justify-center min-h-[380px] sm:min-h-[440px] transition-colors ${
+                previewBackdrop === "lockscreen"
+                  ? "surface-elevated py-5 px-4"
+                  : isSkinPreview
                   ? "bg-[#181414]"
                   : style === "nordic_gold"
                   ? "bg-[#08080e]"
+                  : style === "imperial_vermilion"
+                  ? "bg-[#260808]"
+                  : style === "midnight_indigo"
+                  ? "bg-[#050b18]"
                   : style === "astral_glow"
                   ? "bg-[#060713]"
+                  : style === "celadon_jade"
+                  ? "bg-[#d2e0da]"
                   : style === "carved_stone"
                   ? "bg-[#e1d4be]"
                   : "bg-[#f3ece0]"
               }`}
             >
-              {previewBackdrop === "canvas" ? (
+              {previewBackdrop === "lockscreen" ? (
+                /* Realistic 9:16 Phone Lockscreen Live Mockup */
+                <div className="relative mx-auto w-[228px] sm:w-[248px] aspect-[9/16] rounded-[34px] p-[7px] bg-[#1a1816] border-[2px] border-[#c4aa80]/45 shadow-xl">
+                  <div className="relative w-full h-full rounded-[27px] overflow-hidden bg-[#0a0a10]">
+                    {/* Dynamic Island */}
+                    <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-20 w-16 h-4 rounded-full bg-black/90" />
+                    {/* Live 9:16 SVG Wallpaper */}
+                    <div
+                      className="w-full h-full [&_svg]:w-full [&_svg]:h-full [&_svg]:block"
+                      dangerouslySetInnerHTML={{ __html: lockscreenSvgMarkup }}
+                    />
+                    {/* iOS/Android Lockscreen Clock Overlay (Safe Top Zone) */}
+                    <div
+                      className={`pointer-events-none absolute top-8 inset-x-0 z-10 text-center select-none ${
+                        style === "tattoo_black" ||
+                        style === "tattoo_cinnabar" ||
+                        style === "carved_stone" ||
+                        style === "celadon_jade"
+                          ? "text-[#1d1915]"
+                          : "text-[#f8f3e8]"
+                      }`}
+                    >
+                      <div className="text-[9.5px] font-medium tracking-widest opacity-80">
+                        GENSHU · 專屬開運鎖屏
+                      </div>
+                      <div className="text-[40px] leading-none font-serif-editorial font-semibold tracking-tight mt-0.5 opacity-92">
+                        09:41
+                      </div>
+                    </div>
+                    {/* Bottom Home Indicator */}
+                    <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 z-20 w-20 h-1 rounded-full bg-white/45" />
+                  </div>
+                </div>
+              ) : previewBackdrop === "canvas" ? (
                 <div
                   className="w-full max-w-[440px] aspect-square mx-auto [&_svg]:w-full [&_svg]:h-full [&_svg]:block"
                   dangerouslySetInnerHTML={{ __html: svgMarkup }}
@@ -763,11 +853,11 @@ export function BindruneStudio({
                         key={st.id}
                         type="button"
                         onClick={() => {
-                          setPreviewBackdrop("canvas");
+                          if (isSkinPreview) setPreviewBackdrop("canvas");
                           setStyle(st.id);
                         }}
                         className={`px-2 py-1.5 rounded-lg text-[10.5px] font-bold cursor-pointer border transition-colors ${
-                          previewBackdrop === "canvas" && style === st.id
+                          !isSkinPreview && style === st.id
                             ? "pill-indigo border-[var(--accent-indigo)]"
                             : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)]"
                         }`}
@@ -949,10 +1039,56 @@ export function BindruneStudio({
                 <strong className="tone-gold">中西合璧原理：</strong>
                 <span className="text-[var(--text-main)]/90">{activeRationale}</span>
               </div>
-              <div className="text-[var(--text-muted)]">
-                <strong className="text-[var(--text-main)]">✦ 祝禱心咒：</strong>「{activeMantra}」
-              </div>
               <div className="text-[11px] tone-jade font-medium">{activePlacement}</div>
+            </div>
+
+            {/* Custom Lockscreen Mantra & 4-Char Cinnabar Seal Stamp */}
+            <div className="surface-elevated rounded-xl p-3 space-y-2 border border-[var(--border-subtle)]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11px] font-bold text-[var(--text-main)]">
+                  ✦ 鎖屏題字與古法朱砂落款印（即時顯示於鎖屏）
+                </span>
+                <div className="flex flex-wrap items-center gap-1">
+                  {SEAL_PRESETS.map((sp) => (
+                    <button
+                      key={sp}
+                      type="button"
+                      onClick={() => setCustomSealText(sp)}
+                      className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold cursor-pointer transition-colors ${
+                        customSealText === sp
+                          ? "pill-cinnabar"
+                          : "surface-card text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      {sp}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <input
+                  type="text"
+                  value={activeMantra}
+                  onChange={(e) => setActiveMantra(e.target.value)}
+                  maxLength={56}
+                  placeholder="自訂鎖屏中文祝福語／心咒…"
+                  aria-label="自訂鎖屏祈願題字"
+                  className="sm:col-span-2 rounded-lg px-2.5 py-1.5 text-xs mingli-field"
+                />
+                <input
+                  type="text"
+                  value={customSealText}
+                  onChange={(e) => setCustomSealText(e.target.value.slice(0, 4))}
+                  maxLength={4}
+                  placeholder={
+                    targetElements.length >= 2
+                      ? `印章：補${targetElements[0]}補${targetElements[1]}`
+                      : `印章：補${targetElements[0] || "火"}開運`
+                  }
+                  aria-label="自訂四字朱砂印章"
+                  className="rounded-lg px-2.5 py-1.5 text-xs font-serif-editorial font-bold mingli-field"
+                />
+              </div>
             </div>
           </div>
 

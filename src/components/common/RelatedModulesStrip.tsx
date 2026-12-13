@@ -119,7 +119,7 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
     ],
   },
   runes: {
-    eyebrow: "三大占決與開運造物互參・盧恩 × 符印鎖屏 × 開運水晶",
+    eyebrow: "三大占決與命理小工具互參・盧恩 × 符印鎖屏 × 開運水晶",
     comparisonTitle: "盧恩符文 vs 符印鎖屏：盧恩專精「24 古符占卜與生命靈數」，符印鎖屏專精「合體盧恩刺青與手機桌布」",
     comparisonNote:
       "抽完古弗薩克符文確認行動方向後，可前往「符印鎖屏」將守護符文製成專屬刺青線稿或手機鎖屏，或到「開運水晶」客製五行礦石手串。",
@@ -196,7 +196,7 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
     ],
   },
   crystal: {
-    eyebrow: "開運造物互參・五行水晶 × 符印鎖屏 × 八字喜用",
+    eyebrow: "命理小工具互參・五行水晶 × 符印鎖屏 × 八字喜用",
     comparisonTitle: "開運水晶工坊：將八字喜用五行化為日常隨身配戴的礦石能量配置",
     comparisonNote:
       "配珠方案自動對齊你的八字四參合喜用神與偏弱五行；可搭配「符印鎖屏」生成與吊墜呼應的專屬手機開運桌布，或至「奇門風水」佈局居家方位。",
@@ -207,7 +207,7 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
     ],
   },
   bindrune: {
-    eyebrow: "開運造物互參・合體盧恩 × 開運水晶 × 盧恩占卜",
+    eyebrow: "命理小工具互參・合體盧恩 × 開運水晶 × 盧恩占卜",
     comparisonTitle: "符印鎖屏工坊：融合北歐 Bandrúnir 共柱符文與東方八字喜用的隨身視覺護符",
     comparisonNote:
       "製作完成專屬合體盧恩刺青線稿或手機鎖屏後，可搭配「開運水晶」客製同主題五行礦石手串，或回到「盧恩符文」查閱 24 枚古符原典。",

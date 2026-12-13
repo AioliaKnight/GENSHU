@@ -77,7 +77,7 @@ export interface NavGroupConfig {
  * Layer 03: 西方五脈・星曆覺察
  * Layer 04: 即時占決・東西卜筮
  * Layer 05: 行運合盤・奇門風水
- * Layer 06: 開運造物・命名工坊
+ * Layer 06: 命理小工具・開運造物
  */
 export const NAV_GROUPS: NavGroupConfig[] = [
   {
@@ -235,28 +235,28 @@ export const NAV_GROUPS: NavGroupConfig[] = [
   {
     id: "atelier",
     code: "06",
-    group: "開運造物・命名工坊",
-    subtitle: "五行水晶手串・合體盧恩刺青鎖屏・新生兒取名",
+    group: "命理小工具・開運造物",
+    subtitle: "日常開運工具・五行水晶・東西符印鎖屏・命名評測",
     items: [
       {
         key: "crystal",
         label: "開運水晶",
         shortLabel: "水晶",
-        desc: "依喜用五行客製 15 種天然礦石手串・符文吊墜規格卡",
+        desc: "依喜用五行客製 15 種天然礦石手串・能量配比與配戴指引",
         icon: Gem,
       },
       {
         key: "bindrune",
         label: "符印鎖屏",
         shortLabel: "符印",
-        desc: "北歐合體盧恩刺青線稿・燙金護符與手機開運鎖屏",
+        desc: "東西合璧符印鎖屏・八卦星盤外框・刺青線稿與 9:16 桌布",
         icon: Wand2,
       },
       {
         key: "naming",
         label: "命名工坊",
         shortLabel: "命名",
-        desc: "新生兒／小孩取名分析・康熙五格三才・候選名 PK 排行",
+        desc: "新生兒與個人命名分析・康熙五格三才・候選名 PK 排行",
         icon: PenTool,
       },
     ],

@@ -123,6 +123,89 @@ function formatShortCity(cityIdx: number): string {
   return preset.name.split(" ")[0];
 }
 
+function parseManualBirthDate(
+  raw: string,
+  calendarType: "solar" | "lunar",
+): { year: number; month: number; day: number; normalized: string } | null {
+  const trimmed = raw.trim().replace(/[年]/g, "-").replace(/[月]/g, "-").replace(/[日號]/g, "");
+  if (!trimmed) return null;
+
+  const isExplicitRoc = /^民國|^民/.test(trimmed);
+  const cleaned = trimmed.replace(/^民國|^民/, "").trim();
+
+  let year = NaN;
+  let month = NaN;
+  let day = NaN;
+
+  const sepMatch = cleaned.match(/^(\d{2,4})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(\d{1,2})$/);
+  if (sepMatch) {
+    year = Number(sepMatch[1]);
+    month = Number(sepMatch[2]);
+    day = Number(sepMatch[3]);
+  } else if (/^\d{8}$/.test(cleaned)) {
+    year = Number(cleaned.slice(0, 4));
+    month = Number(cleaned.slice(4, 6));
+    day = Number(cleaned.slice(6, 8));
+  } else if (/^\d{7}$/.test(cleaned)) {
+    // 7-digit ROC format e.g. 0810818 -> 1992-08-18
+    year = Number(cleaned.slice(0, 3)) + 1911;
+    month = Number(cleaned.slice(3, 5));
+    day = Number(cleaned.slice(5, 7));
+  } else {
+    return null;
+  }
+
+  if (isExplicitRoc || (year >= 1 && year <= 150)) {
+    year += 1911;
+  }
+
+  if (!Number.isInteger(year) || year < 1926 || year > 2026) return null;
+  if (!Number.isInteger(month) || month < 1 || month > 12) return null;
+  const maxD = daysInMonth(year, month, calendarType);
+  if (!Number.isInteger(day) || day < 1 || day > maxD) return null;
+
+  return {
+    year,
+    month,
+    day,
+    normalized: `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`,
+  };
+}
+
+function parseManualBirthTime(raw: string): { hour: number; minute: number; normalized: string } | null {
+  const cleaned = raw.trim().replace(/[：點時]/g, ":").replace(/[分]/g, "");
+  if (!cleaned) return null;
+
+  let hour = NaN;
+  let minute = NaN;
+
+  const colonMatch = cleaned.match(/^(\d{1,2}):(\d{1,2})$/);
+  if (colonMatch) {
+    hour = Number(colonMatch[1]);
+    minute = Number(colonMatch[2]);
+  } else if (/^\d{4}$/.test(cleaned)) {
+    hour = Number(cleaned.slice(0, 2));
+    minute = Number(cleaned.slice(2, 4));
+  } else if (/^\d{3}$/.test(cleaned)) {
+    hour = Number(cleaned.slice(0, 1));
+    minute = Number(cleaned.slice(1, 3));
+  } else if (/^\d{1,2}$/.test(cleaned)) {
+    hour = Number(cleaned);
+    minute = 0;
+  } else {
+    return null;
+  }
+
+  if (!Number.isInteger(hour) || hour < 0 || hour > 23) return null;
+  if (!Number.isInteger(minute) || minute < 0 || minute > 59) return null;
+
+  return {
+    hour,
+    minute,
+    normalized: `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`,
+  };
+}
+
 export function BirthProfileForm({
   state,
   onChange,
@@ -169,6 +252,16 @@ export function BirthProfileForm({
   const [profileQuery, setProfileQuery] = useState("");
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [confirmClearAll, setConfirmClearAll] = useState(false);
+  const [manualDateInput, setManualDateInput] = useState("");
+  const [manualDateError, setManualDateError] = useState<string | null>(null);
+  const [manualTimeInput, setManualTimeInput] = useState("");
+  const [manualTimeError, setManualTimeError] = useState<string | null>(null);
+  const [quickEditId, setQuickEditId] = useState<string | null>(null);
+  const [quickEditName, setQuickEditName] = useState("");
+  const [quickEditDate, setQuickEditDate] = useState("");
+  const [quickEditTime, setQuickEditTime] = useState("");
+  const [quickEditUnknownTime, setQuickEditUnknownTime] = useState(false);
+  const [quickEditError, setQuickEditError] = useState<string | null>(null);
   const importInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -193,6 +286,86 @@ export function BirthProfileForm({
   const activeShichenIdx = getShichenIndex(state.hour);
   const currentDateStr = `${state.year}-${String(state.month).padStart(2, "0")}-${String(safeDay).padStart(2, "0")}`;
   const currentTimeStr = `${String(state.hour).padStart(2, "0")}:${String(state.minute).padStart(2, "0")}`;
+
+  useEffect(() => {
+    setManualDateInput(currentDateStr);
+    setManualDateError(null);
+  }, [currentDateStr]);
+
+  useEffect(() => {
+    setManualTimeInput(currentTimeStr);
+    setManualTimeError(null);
+  }, [currentTimeStr]);
+
+  const applyManualDateText = (raw: string) => {
+    const parsed = parseManualBirthDate(raw, state.calendarType);
+    if (!parsed) {
+      setManualDateError("請輸入 1926–2026 有效日期（例：1992-08-18、19920818 或 民81/8/18）");
+      return;
+    }
+    setManualDateError(null);
+    setManualDateInput(parsed.normalized);
+    onChange({ year: parsed.year, month: parsed.month, day: parsed.day });
+  };
+
+  const applyManualTimeText = (raw: string) => {
+    const parsed = parseManualBirthTime(raw);
+    if (!parsed) {
+      setManualTimeError("請輸入有效時間（例：09:30、0930 或 21:45）");
+      return;
+    }
+    setManualTimeError(null);
+    setManualTimeInput(parsed.normalized);
+    onChange({ hour: parsed.hour, minute: parsed.minute, unknownTime: false });
+  };
+
+  const startQuickEditProfile = (p: SavedProfileItem) => {
+    setQuickEditId(p.id);
+    setQuickEditName(p.name);
+    setQuickEditDate(p.date);
+    setQuickEditTime(p.time || "12:00");
+    setQuickEditUnknownTime(Boolean(p.unknownTime));
+    setQuickEditError(null);
+  };
+
+  const saveQuickEditProfile = (p: SavedProfileItem, isCurrent: boolean) => {
+    if (!onUpdateProfile) return;
+    const cal = p.calendarType || "solar";
+    const parsedDate = parseManualBirthDate(quickEditDate, cal);
+    if (!parsedDate) {
+      setQuickEditError("生日格式有誤（支援 1992-08-18、19920818、民81/8/18）");
+      return;
+    }
+    let nextTime = p.time || "12:00";
+    let parsedTime: { hour: number; minute: number; normalized: string } | null = null;
+    if (!quickEditUnknownTime) {
+      parsedTime = parseManualBirthTime(quickEditTime);
+      if (!parsedTime) {
+        setQuickEditError("時間格式有誤（支援 09:30 或 0930）");
+        return;
+      }
+      nextTime = parsedTime.normalized;
+    }
+    const nextName = quickEditName.trim() || p.name;
+    onUpdateProfile(p.id, {
+      name: nextName,
+      date: parsedDate.normalized,
+      time: nextTime,
+      unknownTime: quickEditUnknownTime,
+    });
+    if (isCurrent) {
+      onChange({
+        name: nextName,
+        year: parsedDate.year,
+        month: parsedDate.month,
+        day: parsedDate.day,
+        ...(parsedTime ? { hour: parsedTime.hour, minute: parsedTime.minute } : {}),
+        unknownTime: quickEditUnknownTime,
+      });
+    }
+    setQuickEditId(null);
+    setQuickEditError(null);
+  };
 
   const matchingSavedProfile = useMemo(() => {
     const trimmed = state.name.trim() || "緣主";
@@ -687,6 +860,65 @@ export function BirthProfileForm({
                 ))}
               </div>
 
+              {/* Manual Keyboard Date Input + Native Calendar Quick-Picker */}
+              <div className="surface-elevated rounded-xl p-2.5 space-y-1.5 border border-[var(--border-subtle)]/80">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                  <div className="flex-1 flex items-center gap-1.5">
+                    <input
+                      type="text"
+                      inputMode="text"
+                      value={manualDateInput}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setManualDateInput(val);
+                        setManualDateError(null);
+                        const parsed = parseManualBirthDate(val, state.calendarType);
+                        if (parsed && (val.length >= 8 || /[-/.]/.test(val))) {
+                          onChange({ year: parsed.year, month: parsed.month, day: parsed.day });
+                        }
+                      }}
+                      onBlur={() => applyManualDateText(manualDateInput)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          applyManualDateText(manualDateInput);
+                        }
+                      }}
+                      placeholder="手動輸入生日：1992-08-18、19920818 或 民81/8/18"
+                      aria-label="手動輸入出生日期"
+                      className="flex-1 min-w-0 rounded-lg px-2.5 py-1.5 text-xs font-mono font-semibold mingli-field"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => applyManualDateText(manualDateInput)}
+                      className="px-2.5 py-1.5 rounded-lg pill-gold text-[11px] font-bold cursor-pointer shrink-0"
+                    >
+                      套用
+                    </button>
+                  </div>
+                  {state.calendarType === "solar" && (
+                    <input
+                      type="date"
+                      min="1926-01-01"
+                      max="2026-12-31"
+                      value={currentDateStr}
+                      onChange={(e) => {
+                        if (e.target.value) applyManualDateText(e.target.value);
+                      }}
+                      aria-label="日曆快選出生日期"
+                      className="sm:w-36 rounded-lg px-2 py-1.5 text-xs font-mono mingli-field cursor-pointer"
+                    />
+                  )}
+                </div>
+                {manualDateError ? (
+                  <p className="text-[10.5px] tone-cinnabar font-medium">{manualDateError}</p>
+                ) : (
+                  <p className="text-[10.5px] text-[var(--text-muted)]">
+                    支援直接鍵盤輸入（西元 <span className="font-mono">1992-08-18</span> / <span className="font-mono">19920818</span> 或民國 <span className="font-mono">民81/8/18</span>），與下方選單即時連動。
+                  </p>
+                )}
+              </div>
+
               <div className="grid grid-cols-3 gap-2.5">
                 <div className="space-y-1">
                   <label className="text-[11px] font-semibold text-[var(--text-muted)]">
@@ -809,7 +1041,59 @@ export function BirthProfileForm({
                   不確定確切出生時辰也沒關係！系統將以午時 (12:00) 推演並自動降權時辰敏感項目，重點呈現<strong>八字三柱、日主強弱、五行喜用與姓名補益</strong>。
                 </div>
               ) : timeMode === "exact" ? (
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div className="space-y-2.5">
+                  {/* Manual Keyboard Time Input + Native Time Picker */}
+                  <div className="surface-elevated rounded-xl p-2.5 space-y-1.5 border border-[var(--border-subtle)]/80">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                      <div className="flex-1 flex items-center gap-1.5">
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          value={manualTimeInput}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setManualTimeInput(val);
+                            setManualTimeError(null);
+                            const parsed = parseManualBirthTime(val);
+                            if (parsed && (val.includes(":") || val.length === 4)) {
+                              onChange({ hour: parsed.hour, minute: parsed.minute, unknownTime: false });
+                            }
+                          }}
+                          onBlur={() => applyManualTimeText(manualTimeInput)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter") {
+                              e.preventDefault();
+                              applyManualTimeText(manualTimeInput);
+                            }
+                          }}
+                          placeholder="手動輸入時間：09:30、0930 或 21:45"
+                          aria-label="手動輸入出生時間"
+                          className="flex-1 min-w-0 rounded-lg px-2.5 py-1.5 text-xs font-mono font-semibold mingli-field"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => applyManualTimeText(manualTimeInput)}
+                          className="px-2.5 py-1.5 rounded-lg pill-gold text-[11px] font-bold cursor-pointer shrink-0"
+                        >
+                          套用
+                        </button>
+                      </div>
+                      <input
+                        type="time"
+                        value={currentTimeStr}
+                        onChange={(e) => {
+                          if (e.target.value) applyManualTimeText(e.target.value);
+                        }}
+                        aria-label="快速選取出生時間"
+                        className="sm:w-32 rounded-lg px-2 py-1.5 text-xs font-mono mingli-field cursor-pointer"
+                      />
+                    </div>
+                    {manualTimeError && (
+                      <p className="text-[10.5px] tone-cinnabar font-medium">{manualTimeError}</p>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   <div className="space-y-1">
                     <label className="text-[11px] font-semibold text-[var(--text-muted)]">出生小時</label>
                     <select
@@ -843,6 +1127,7 @@ export function BirthProfileForm({
                     <span className="font-bold tone-gold mt-0.5">
                       {SHICHEN_BUTTONS[activeShichenIdx]?.label}（{SHICHEN_BUTTONS[activeShichenIdx]?.range}:00）
                     </span>
+                  </div>
                   </div>
                 </div>
               ) : (
@@ -1237,20 +1522,108 @@ export function BirthProfileForm({
                       )}
                     </div>
 
-                    {/* Birth Details Strip */}
-                    <div className="surface-elevated rounded-xl px-2.5 py-2 space-y-1 text-[11px]">
-                      <div className="font-mono flex items-center justify-between gap-2">
-                        <span className="font-semibold text-[var(--text-main)]">
-                          {p.calendarType === "lunar" ? `農曆${p.isLeapMonth ? "(閏)" : ""}` : "陽曆"} {p.date}
-                        </span>
-                        <span className="text-[var(--text-muted)]">
-                          {p.unknownTime ? "時辰待定" : `${p.time} ${scLabel}`}
-                        </span>
+                    {/* Birth Details Strip (with Inline Manual Quick-Edit!) */}
+                    {quickEditId === p.id ? (
+                      <div className="surface-elevated rounded-xl p-2.5 space-y-2 border border-[var(--accent-gold)]/55 text-[11px]">
+                        <div className="flex items-center justify-between">
+                          <span className="font-bold tone-gold">手動快改生辰</span>
+                          <span className="text-[10px] text-[var(--text-muted)]">
+                            {p.calendarType === "lunar" ? "農曆" : "陽曆"}
+                          </span>
+                        </div>
+                        <input
+                          type="text"
+                          value={quickEditName}
+                          onChange={(e) => setQuickEditName(e.target.value)}
+                          placeholder="姓名或稱謂"
+                          className="w-full rounded-lg px-2 py-1.5 text-xs font-semibold mingli-field"
+                        />
+                        <div className="grid grid-cols-2 gap-1.5">
+                          <input
+                            type="text"
+                            value={quickEditDate}
+                            onChange={(e) => {
+                              setQuickEditDate(e.target.value);
+                              setQuickEditError(null);
+                            }}
+                            placeholder="1992-08-18 / 民81/8/18"
+                            aria-label="快改生日"
+                            className="w-full rounded-lg px-2 py-1.5 text-xs font-mono mingli-field"
+                          />
+                          <input
+                            type="text"
+                            disabled={quickEditUnknownTime}
+                            value={quickEditTime}
+                            onChange={(e) => {
+                              setQuickEditTime(e.target.value);
+                              setQuickEditError(null);
+                            }}
+                            placeholder="09:30 或 0930"
+                            aria-label="快改出生時間"
+                            className="w-full rounded-lg px-2 py-1.5 text-xs font-mono mingli-field disabled:opacity-45"
+                          />
+                        </div>
+                        <div className="flex items-center justify-between gap-2">
+                          <label className="inline-flex items-center gap-1.5 text-[10.5px] text-[var(--text-muted)] cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={quickEditUnknownTime}
+                              onChange={(e) => setQuickEditUnknownTime(e.target.checked)}
+                              className="accent-[var(--accent-gold)]"
+                            />
+                            時辰待定
+                          </label>
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setQuickEditId(null);
+                                setQuickEditError(null);
+                              }}
+                              className="px-2 py-1 rounded-lg surface-card text-[10.5px] font-semibold text-[var(--text-muted)] cursor-pointer"
+                            >
+                              取消
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => saveQuickEditProfile(p, isCurrent)}
+                              className="px-2.5 py-1 rounded-lg btn-imperial text-[10.5px] font-bold cursor-pointer"
+                            >
+                              儲存
+                            </button>
+                          </div>
+                        </div>
+                        {quickEditError && (
+                          <p className="text-[10px] tone-cinnabar font-medium">{quickEditError}</p>
+                        )}
                       </div>
-                      {p.note && (
-                        <div className="text-[10.5px] tone-gold truncate">✎ {p.note}</div>
-                      )}
-                    </div>
+                    ) : (
+                      <div className="surface-elevated rounded-xl px-2.5 py-2 space-y-1 text-[11px]">
+                        <div className="font-mono flex items-center justify-between gap-2">
+                          <span className="font-semibold text-[var(--text-main)]">
+                            {p.calendarType === "lunar" ? `農曆${p.isLeapMonth ? "(閏)" : ""}` : "陽曆"} {p.date}
+                          </span>
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-[var(--text-muted)]">
+                              {p.unknownTime ? "時辰待定" : `${p.time} ${scLabel}`}
+                            </span>
+                            {onUpdateProfile && (
+                              <button
+                                type="button"
+                                onClick={() => startQuickEditProfile(p)}
+                                className="px-1.5 py-0.5 rounded-md surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[10px] font-sans font-semibold tone-gold cursor-pointer"
+                                title="直接在卡片手動修改生日與出生時間"
+                              >
+                                快改
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                        {p.note && (
+                          <div className="text-[10.5px] tone-gold truncate">✎ {p.note}</div>
+                        )}
+                      </div>
+                    )}
 
                     {/* Card Actions */}
                     <div className="flex items-center gap-1.5 pt-0.5">

@@ -24,8 +24,18 @@ export type BindruneStyle =
   | "tattoo_cinnabar"
   | "nordic_gold"
   | "carved_stone"
-  | "astral_glow";
-export type BindruneFrame = "none" | "sacred_circle" | "futhark_ring" | "wuxing_seal";
+  | "astral_glow"
+  | "celadon_jade"
+  | "imperial_vermilion"
+  | "midnight_indigo";
+export type BindruneFrame =
+  | "none"
+  | "sacred_circle"
+  | "futhark_ring"
+  | "wuxing_seal"
+  | "bagua_taiji"
+  | "zodiac_astrolabe"
+  | "east_west_mandala";
 
 /** Normalized line segment [x1, y1, x2, y2] in [-1, 1] space with shared central stave x=0 */
 export type RuneSegment = [number, number, number, number];
@@ -490,6 +500,46 @@ export const BINDRUNE_PRESETS: BindrunePreset[] = [
     tattooSpot: "腳踝內側、手腕或脊椎",
     blessingMantra: "如清泉洗去疲憊，如世界樹深扎大地，元氣日日充盈。",
   },
+  {
+    id: "ziwei_wealth_flow",
+    title: "紫微財祿・豐盛流轉",
+    subtitle: "東方化祿聚財 × 北歐財富雙符（補土補金）",
+    targetElements: ["土", "金", "火"],
+    runeIds: ["fehu", "othala", "jera"],
+    recommendedLayout: "shield",
+    tattooSpot: "手機鎖屏首選，或前臂內側、鎖骨下緣",
+    blessingMantra: "化祿歸庫、勤耕豐收，讓每一份專業皆化為長流財富。",
+  },
+  {
+    id: "taiji_calm_mind",
+    title: "太極定心・去躁生慧",
+    subtitle: "道家守靜歸元 × 北歐清泉守護（補水補木）",
+    targetElements: ["水", "木"],
+    runeIds: ["laguz", "ansuz", "algiz"],
+    recommendedLayout: "mirrored",
+    tattooSpot: "手腕內側、後頸或高解析靜心鎖屏",
+    blessingMantra: "靜水深流、神清氣定，於紛擾之中仍見清晰方向。",
+  },
+  {
+    id: "astral_harmony_bond",
+    title: "星辰正緣・雙贏契合",
+    subtitle: "西洋金星和諧 × 北歐盟約喜悅（補火補土）",
+    targetElements: ["火", "土", "木"],
+    runeIds: ["gebo", "wunjo", "berkano"],
+    recommendedLayout: "mirrored",
+    tattooSpot: "鎖骨下緣、手腕內側或雙人開運鎖屏",
+    blessingMantra: "以誠相待、星辰同頻，迎來彼此滋養的良緣與合作。",
+  },
+  {
+    id: "azure_dragon_rise",
+    title: "青龍破局・事業升遷",
+    subtitle: "東方青龍生發 × 戰神勝利突圍（補木補火）",
+    targetElements: ["木", "火", "金"],
+    runeIds: ["tiwaz", "sowilo", "ehwaz"],
+    recommendedLayout: "stave",
+    tattooSpot: "前臂中線、脊椎長柱或職場破局鎖屏",
+    blessingMantra: "青龍乘勢、目標如箭，突破瓶頸、步步穩健高升。",
+  },
 ];
 
 const ELEMENT_SYNERGY_TITLES: Record<string, string> = {
@@ -781,6 +831,48 @@ export function buildBindruneSvgString(options: {
           dark: false,
           grainOpacity: 0.065,
           sealBg: "#ece1cd",
+        }
+      : style === "celadon_jade"
+      ? {
+          bgOuter: "#d2e0da",
+          bgInner: "#ebf2ef",
+          stroke: "#1b3f3a",
+          secondaryStroke: "#4d746d",
+          frameStroke: "#8f733f",
+          ringText: "#234a44",
+          hairlineOpacity: 0.26,
+          glow: false,
+          dark: false,
+          grainOpacity: 0.045,
+          sealBg: "#e5eee9",
+        }
+      : style === "imperial_vermilion"
+      ? {
+          bgOuter: "#260808",
+          bgInner: "#4e1414",
+          stroke: "url(#bindruneGoldGrad)",
+          secondaryStroke: "#e4be73",
+          frameStroke: "#d8ae5d",
+          ringText: "#f3d89b",
+          hairlineOpacity: 0.32,
+          glow: true,
+          dark: true,
+          grainOpacity: 0.06,
+          sealBg: "#3b0e0e",
+        }
+      : style === "midnight_indigo"
+      ? {
+          bgOuter: "#050b18",
+          bgInner: "#10213e",
+          stroke: "url(#bindruneSilverGrad)",
+          secondaryStroke: "#8db0d9",
+          frameStroke: "#9dbce0",
+          ringText: "#d9e7f7",
+          hairlineOpacity: 0.32,
+          glow: true,
+          dark: true,
+          grainOpacity: 0.055,
+          sealBg: "#0a162b",
         }
       : {
           bgOuter: "#050611",
@@ -1091,6 +1183,127 @@ export function buildBindruneSvgString(options: {
         `<text x="${px.toFixed(1)}" y="${(py + 0.5).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="'Noto Serif TC', 'Songti TC', Georgia, serif" font-size="11.5" font-weight="700" fill="${theme.ringText}">${el}</text>`,
       );
     });
+  } else if (frame === "bagua_taiji") {
+    // Eastern Fu Xi Bagua (先天八卦) + 12 Earthly Branches Compass (十二地支盤)
+    const makeOct = (radius: number) =>
+      Array.from({ length: 8 }, (_, i) => {
+        const a = ((i * 45 + 22.5) * Math.PI) / 180;
+        return `${(cx + Math.cos(a) * radius).toFixed(1)},${(cy + Math.sin(a) * radius).toFixed(1)}`;
+      }).join(" ");
+
+    frameParts.push(
+      `<polygon points="${makeOct(270)}" fill="none" stroke="${theme.frameStroke}" stroke-width="1.5" opacity="0.88" />`,
+      `<polygon points="${makeOct(261)}" fill="none" stroke="${theme.frameStroke}" stroke-width="0.65" opacity="0.52" />`,
+      `<circle cx="${cx}" cy="${cy}" r="228" fill="none" stroke="${theme.frameStroke}" stroke-width="1.0" opacity="0.72" />`,
+      `<circle cx="${cx}" cy="${cy}" r="196" fill="none" stroke="${theme.frameStroke}" stroke-width="0.6" stroke-dasharray="2 4" opacity="0.55" />`,
+    );
+
+    // 8 Fu Xi Trigrams (南乾北坤東離西坎)
+    const baguaGlyphs = ["☰", "☱", "☲", "☳", "☴", "☵", "☶", "☷"];
+    baguaGlyphs.forEach((g, i) => {
+      const deg = i * 45 - 90;
+      const rad = (deg * Math.PI) / 180;
+      const tx = cx + Math.cos(rad) * 246;
+      const ty = cy + Math.sin(rad) * 246;
+      frameParts.push(
+        `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Noto Serif TC', serif" font-size="18" font-weight="700" fill="${theme.ringText}" opacity="0.92" transform="rotate(${(deg + 90).toFixed(1)}, ${tx.toFixed(1)}, ${ty.toFixed(1)})">${g}</text>`,
+      );
+    });
+
+    // 12 Earthly Branches (子丑寅卯辰巳午未申酉戌亥)
+    const branches = ["午", "未", "申", "酉", "戌", "亥", "子", "丑", "寅", "卯", "辰", "巳"];
+    branches.forEach((b, i) => {
+      const deg = i * 30 - 90;
+      const rad = (deg * Math.PI) / 180;
+      const tx = cx + Math.cos(rad) * 212;
+      const ty = cy + Math.sin(rad) * 212;
+      const t1x = cx + Math.cos(rad) * 224;
+      const t1y = cy + Math.sin(rad) * 224;
+      const t2x = cx + Math.cos(rad) * 228;
+      const t2y = cy + Math.sin(rad) * 228;
+      frameParts.push(
+        `<line x1="${t1x.toFixed(1)}" y1="${t1y.toFixed(1)}" x2="${t2x.toFixed(1)}" y2="${t2y.toFixed(1)}" stroke="${theme.frameStroke}" stroke-width="0.9" opacity="0.65" />`,
+        `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="'Noto Serif TC', 'Songti TC', serif" font-size="11.5" font-weight="700" fill="${theme.ringText}" opacity="0.82">${b}</text>`,
+      );
+    });
+  } else if (frame === "zodiac_astrolabe") {
+    // Western Zodiac Astrolabe (西洋黃道十二宮星盤)
+    frameParts.push(
+      `<circle cx="${cx}" cy="${cy}" r="268" fill="none" stroke="${theme.frameStroke}" stroke-width="1.4" opacity="0.88" />`,
+      `<circle cx="${cx}" cy="${cy}" r="261" fill="none" stroke="${theme.frameStroke}" stroke-width="0.55" opacity="0.48" />`,
+      `<circle cx="${cx}" cy="${cy}" r="224" fill="none" stroke="${theme.frameStroke}" stroke-width="1.05" opacity="0.76" />`,
+      `<circle cx="${cx}" cy="${cy}" r="212" fill="none" stroke="${theme.frameStroke}" stroke-width="0.5" stroke-dasharray="1.5 4.5" opacity="0.5" />`,
+    );
+    // 36 Decan degree ticks
+    for (let i = 0; i < 36; i++) {
+      const a = ((i * 10 - 90) * Math.PI) / 180;
+      const isHouse = i % 3 === 0;
+      const rIn = isHouse ? 224 : 254;
+      const rOut = 261;
+      frameParts.push(
+        `<line x1="${(cx + Math.cos(a) * rIn).toFixed(1)}" y1="${(cy + Math.sin(a) * rIn).toFixed(1)}" x2="${(cx + Math.cos(a) * rOut).toFixed(1)}" y2="${(cy + Math.sin(a) * rOut).toFixed(1)}" stroke="${theme.frameStroke}" stroke-width="${isHouse ? "0.95" : "0.55"}" opacity="${isHouse ? "0.65" : "0.42"}" />`,
+      );
+    }
+    const zodiacGlyphs = ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒", "♓"];
+    zodiacGlyphs.forEach((z, i) => {
+      const deg = i * 30 - 75;
+      const rad = (deg * Math.PI) / 180;
+      const tx = cx + Math.cos(rad) * 243;
+      const ty = cy + Math.sin(rad) * 243;
+      frameParts.push(
+        `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="600" fill="${theme.ringText}" opacity="0.92" transform="rotate(${(deg + 90).toFixed(1)}, ${tx.toFixed(1)}, ${ty.toFixed(1)})">${z}</text>`,
+      );
+    });
+    // 4 Cardinal Astrolabe Stars
+    for (let i = 0; i < 4; i++) {
+      const a = ((i * 90 - 90) * Math.PI) / 180;
+      frameParts.push(
+        buildStarSparkle(cx + Math.cos(a) * 276, cy + Math.sin(a) * 276, 6.2, 1.7, theme.frameStroke, 0.88),
+      );
+    }
+  } else if (frame === "east_west_mandala") {
+    // Grand East × West Mandala: Outer Western Zodiac Astrolabe × Inner Eastern Bagua Octagon
+    const makeOct = (radius: number) =>
+      Array.from({ length: 8 }, (_, i) => {
+        const a = ((i * 45 + 22.5) * Math.PI) / 180;
+        return `${(cx + Math.cos(a) * radius).toFixed(1)},${(cy + Math.sin(a) * radius).toFixed(1)}`;
+      }).join(" ");
+
+    frameParts.push(
+      `<circle cx="${cx}" cy="${cy}" r="272" fill="none" stroke="${theme.frameStroke}" stroke-width="1.45" opacity="0.88" />`,
+      `<circle cx="${cx}" cy="${cy}" r="238" fill="none" stroke="${theme.frameStroke}" stroke-width="0.9" opacity="0.7" />`,
+      `<polygon points="${makeOct(234)}" fill="none" stroke="${theme.frameStroke}" stroke-width="0.95" opacity="0.76" />`,
+      `<circle cx="${cx}" cy="${cy}" r="196" fill="none" stroke="${theme.frameStroke}" stroke-width="0.65" stroke-dasharray="2.5 4" opacity="0.58" />`,
+    );
+
+    const zodiacGlyphs = ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒", "♓"];
+    zodiacGlyphs.forEach((z, i) => {
+      const deg = i * 30 - 90;
+      const rad = (deg * Math.PI) / 180;
+      const tx = cx + Math.cos(rad) * 255;
+      const ty = cy + Math.sin(rad) * 255;
+      frameParts.push(
+        `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="Georgia, serif" font-size="14.5" font-weight="600" fill="${theme.ringText}" opacity="0.9" transform="rotate(${(deg + 90).toFixed(1)}, ${tx.toFixed(1)}, ${ty.toFixed(1)})">${z}</text>`,
+      );
+    });
+
+    const baguaGlyphs = ["☰", "☱", "☲", "☳", "☴", "☵", "☶", "☷"];
+    baguaGlyphs.forEach((g, i) => {
+      const deg = i * 45 - 90;
+      const rad = (deg * Math.PI) / 180;
+      const tx = cx + Math.cos(rad) * 212;
+      const ty = cy + Math.sin(rad) * 212;
+      frameParts.push(
+        `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Noto Serif TC', serif" font-size="15.5" font-weight="700" fill="${theme.ringText}" opacity="0.88" transform="rotate(${(deg + 90).toFixed(1)}, ${tx.toFixed(1)}, ${ty.toFixed(1)})">${g}</text>`,
+      );
+    });
+
+    for (let i = 0; i < 4; i++) {
+      const a = ((i * 90 - 90) * Math.PI) / 180;
+      frameParts.push(
+        buildStarSparkle(cx + Math.cos(a) * 280, cy + Math.sin(a) * 280, 6.5, 1.8, theme.frameStroke, 0.9),
+      );
+    }
   }
 
   // Subtle editorial border & studio grain background when not transparent
@@ -1111,6 +1324,12 @@ export function buildBindruneSvgString(options: {
       <stop offset="32%" stop-color="#e7bf6e" />
       <stop offset="68%" stop-color="#c9933c" />
       <stop offset="100%" stop-color="#9c6821" />
+    </linearGradient>
+    <linearGradient id="bindruneSilverGrad" gradientUnits="userSpaceOnUse" x1="120" y1="80" x2="480" y2="520">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="36%" stop-color="#d7e6f7" />
+      <stop offset="72%" stop-color="#9cb8d8" />
+      <stop offset="100%" stop-color="#6986ab" />
     </linearGradient>
     <linearGradient id="bindruneCinnabarGrad" gradientUnits="userSpaceOnUse" x1="140" y1="90" x2="460" y2="510">
       <stop offset="0%" stop-color="#c9352f" />
@@ -1292,6 +1511,7 @@ export function buildLockscreenWallpaperSvgString(options: {
   targetElements: ElementName[];
   nameRunesText?: string;
   latinName?: string;
+  customSealText?: string;
 }): string {
   const {
     runeIds,
@@ -1305,17 +1525,29 @@ export function buildLockscreenWallpaperSvgString(options: {
     targetElements,
     nameRunesText,
     latinName,
+    customSealText,
   } = options;
 
   const isLightTheme =
-    style === "tattoo_black" || style === "tattoo_cinnabar" || style === "carved_stone";
-  const bgTop = isLightTheme ? "#f8f1e4" : "#070712";
-  const bgMid = isLightTheme ? "#efe3ce" : "#111026";
-  const bgBot = isLightTheme ? "#e4d2b4" : "#06060d";
-  const textMain = isLightTheme ? "#221a12" : "#f8e8c8";
-  const textSub = isLightTheme ? "#6b5742" : "#a8a2c4";
+    style === "tattoo_black" ||
+    style === "tattoo_cinnabar" ||
+    style === "carved_stone" ||
+    style === "celadon_jade";
 
-  // Extract inner elements from a transparent 600x600 bindrune SVG to nest cleanly at (140, 520, scale 1.333 -> 800x800)
+  const wpPalette =
+    style === "celadon_jade"
+      ? { bgTop: "#eef4f1", bgMid: "#dfeae5", bgBot: "#cddcd6", textMain: "#1a3b36", textSub: "#52706b", borderHex: "#8f733f" }
+      : style === "imperial_vermilion"
+      ? { bgTop: "#441010", bgMid: "#2f0a0a", bgBot: "#1c0505", textMain: "#f8e3b2", textSub: "#d3a982", borderHex: "#d8ae5d" }
+      : style === "midnight_indigo"
+      ? { bgTop: "#0c1830", bgMid: "#091326", bgBot: "#040914", textMain: "#e4effc", textSub: "#8faad0", borderHex: "#9dbce0" }
+      : isLightTheme
+      ? { bgTop: "#f8f1e4", bgMid: "#efe3ce", bgBot: "#e4d2b4", textMain: "#221a12", textSub: "#6b5742", borderHex: accentHex }
+      : { bgTop: "#070712", bgMid: "#111026", bgBot: "#06060d", textMain: "#f8e8c8", textSub: "#a8a2c4", borderHex: accentHex };
+
+  const { bgTop, bgMid, bgBot, textMain, textSub, borderHex } = wpPalette;
+
+  // Extract inner elements from a transparent 600x600 bindrune SVG to nest cleanly at (140, 492, scale 1.3333 -> 800x800)
   const innerSvg = buildBindruneSvgString({
     runeIds,
     layout,
@@ -1326,10 +1558,12 @@ export function buildLockscreenWallpaperSvgString(options: {
     transparentBg: true,
   });
 
+  const cleanSeal = (customSealText || "").trim().slice(0, 4);
   const sealText =
-    targetElements.length >= 2
+    cleanSeal ||
+    (targetElements.length >= 2
       ? `補${targetElements[0]}補${targetElements[1]}`
-      : `補${targetElements[0] || "火"}開運`;
+      : `補${targetElements[0] || "火"}開運`);
 
   // Subtle decorative stars for dark wallpapers
   const starDots = !isLightTheme
@@ -1363,8 +1597,8 @@ export function buildLockscreenWallpaperSvgString(options: {
   <rect width="1080" height="1920" fill="url(#wpAura)" />
   ${starDots}
   <!-- Luxury Editorial Double Hairline Border & Corner Filigree -->
-  <rect x="44" y="44" width="992" height="1832" rx="40" fill="none" stroke="${accentHex}" stroke-opacity="0.32" stroke-width="1.4" />
-  <rect x="58" y="58" width="964" height="1804" rx="32" fill="none" stroke="${accentHex}" stroke-opacity="0.16" stroke-width="0.9" />
+  <rect x="44" y="44" width="992" height="1832" rx="40" fill="none" stroke="${borderHex}" stroke-opacity="0.36" stroke-width="1.4" />
+  <rect x="58" y="58" width="964" height="1804" rx="32" fill="none" stroke="${borderHex}" stroke-opacity="0.2" stroke-width="0.9" />
   <line x1="540" y1="90" x2="540" y2="440" stroke="${accentHex}" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="3 6" />
   <line x1="540" y1="1335" x2="540" y2="1388" stroke="${accentHex}" stroke-opacity="0.28" stroke-width="1" />
 
@@ -1395,6 +1629,6 @@ export function buildLockscreenWallpaperSvgString(options: {
     <rect x="4.5" y="4.5" width="127" height="39" rx="3.5" fill="none" stroke="#fce8d5" stroke-width="1.3" opacity="0.85" />
     <text x="68" y="31" text-anchor="middle" font-family="'Noto Serif TC', 'Songti TC', serif" font-size="21" font-weight="800" letter-spacing="4" fill="#fff7ed">${escapeXml(sealText)}</text>
   </g>
-  <text x="540" y="1822" text-anchor="middle" font-family="Georgia, serif" font-size="16" letter-spacing="7" fill="${textSub}" opacity="0.58">MINGLI ATELIER · EAST × NORDIC EDITION</text>
+  <text x="540" y="1822" text-anchor="middle" font-family="Georgia, serif" font-size="16" letter-spacing="7" fill="${textSub}" opacity="0.58">GENSHU · 天機玄樞｜EAST × WEST ATELIER</text>
 </svg>`;
 }
