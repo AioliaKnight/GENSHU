@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AppDialog } from "@/components/common/AppDialog";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import type { PlanTier } from "@/lib/entitlements";
@@ -62,6 +62,9 @@ export function MasterConsultantModal({
 }) {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const consultAbortRef = useRef<AbortController | null>(null);
+  useEffect(() => { if (!open) consultAbortRef.current?.abort(); }, [open]);
+  useEffect(() => () => consultAbortRef.current?.abort(), []);
   const [usedCount, setUsedCount] = useState(0);
   const [turns, setTurns] = useState<ChatTurn[]>([WELCOME_TURN]);
 
@@ -107,12 +110,16 @@ export function MasterConsultantModal({
     const userMsg: ChatTurn = { id: `u-${Date.now()}`, role: "user", text: clean };
     setTurns((prev) => [...prev, userMsg]);
     setInput("");
+    consultAbortRef.current?.abort();
+    const controller = new AbortController();
+    consultAbortRef.current = controller;
     setLoading(true);
 
     try {
       const res = await fetch("/api/consult", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({ question: clean, userName, analysis }),
       });
       const data = await res.json();
@@ -140,6 +147,7 @@ export function MasterConsultantModal({
         return nextTurns;
       });
     } catch (e) {
+      if (e instanceof DOMException && e.name === "AbortError") return;
       setTurns((prev) => [
         ...prev,
         {
@@ -149,7 +157,7 @@ export function MasterConsultantModal({
         },
       ]);
     } finally {
-      setLoading(false);
+      if (consultAbortRef.current === controller) setLoading(false);
     }
   };
 

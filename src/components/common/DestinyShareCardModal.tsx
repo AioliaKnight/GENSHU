@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import {
@@ -24,6 +24,8 @@ export function DestinyShareCardModal({
   const [theme, setTheme] = useState<ShareCardTheme>("obsidian");
   const [anonymous, setAnonymous] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string>("");
+  const shareAbortRef = useRef<AbortController | null>(null);
+  useEffect(() => () => shareAbortRef.current?.abort(), []);
 
   useEffect(() => {
     if (!open) return;
@@ -50,8 +52,11 @@ export function DestinyShareCardModal({
 
   const handleNativeShare = async () => {
     if (!previewUrl) return;
+    shareAbortRef.current?.abort();
+    const controller = new AbortController();
+    shareAbortRef.current = controller;
     try {
-      const res = await fetch(previewUrl);
+      const res = await fetch(previewUrl, { signal: controller.signal });
       const blob = await res.blob();
       const file = new File([blob], `genshu-card-${analysis.meta.targetYear}.png`, {
         type: "image/png",

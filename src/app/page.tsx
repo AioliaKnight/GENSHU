@@ -19,7 +19,8 @@ import {
   writeStorage,
 } from "@/lib/storage";
 import type { BirthInput, UnifiedAnalysisResponse } from "@/lib/types";
-import { OnboardingWelcomeBanner } from "@/components/common/OnboardingGuide";
+import { OnboardingWelcomeBanner } from "@/components/common/OnboardingWelcomeBanner";
+import { PanelErrorBoundary } from "@/components/common/PanelErrorBoundary";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
@@ -613,7 +614,7 @@ export default function HomePage() {
     setFormExpanded(false);
   };
 
-  const handleNavigate = (tab: TabKey) => {
+  const handleNavigate = (tab: TabKey, options?: { replaceHistory?: boolean }) => {
     setActiveTab(tab);
     writeStorage(STORAGE_KEYS.ACTIVE_TAB, tab);
     if (typeof window !== "undefined") {
@@ -623,10 +624,40 @@ export default function HomePage() {
       } else {
         nextUrl.searchParams.set("tab", tab);
       }
-      window.history.replaceState({}, "", nextUrl.pathname + nextUrl.search + nextUrl.hash);
+      nextUrl.searchParams.delete("sub");
+      if (tab !== "tarot") {
+        nextUrl.searchParams.delete("oracle");
+      }
+      const target = nextUrl.pathname + nextUrl.search + nextUrl.hash;
+      const current = window.location.pathname + window.location.search + window.location.hash;
+      if (target !== current) {
+        if (options?.replaceHistory) {
+          window.history.replaceState({ tab }, "", target);
+        } else {
+          window.history.pushState({ tab }, "", target);
+        }
+      }
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const handlePopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      const rawUrlTab = params.get("tab");
+      const normalized = (rawUrlTab === "hd" ? "humandesign" : rawUrlTab || "overview") as TabKey;
+      if (DESKTOP_TABS.some((t) => t.key === normalized)) {
+        setActiveTab(normalized);
+        writeStorage(STORAGE_KEYS.ACTIVE_TAB, normalized);
+      }
+      const urlOracle = params.get("oracle");
+      if (urlOracle === "runes") setWesternOracleMode("runes");
+      else if (normalized === "tarot") setWesternOracleMode("tarot");
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
 
   const isDefaultDemo =
     !hasSavedMemory &&
@@ -1198,6 +1229,11 @@ export default function HomePage() {
               {/* Active Module Content with Framer Motion Spring Choreography */}
               
                 <MotionTabStage tabKey={activeTab}>
+                <PanelErrorBoundary
+                  panelName={activeTabMeta?.label || "命盤模組"}
+                  resetKey={`${activeTab}:${analysis?.meta?.targetYear ?? ""}:${form.name}`}
+                  onFallbackAction={activeTab !== "overview" ? () => handleNavigate("overview") : undefined}
+                >
               {activeTab === "liuyao" ? (
                 <LiuYaoPanel />
               ) : activeTab === "tarot" ? (
@@ -1381,6 +1417,7 @@ export default function HomePage() {
                   </div>
                 </div>
               )}
+                </PanelErrorBoundary>
                 </MotionTabStage>
 
               {/* Archival Colophon & Commercial Trust Footer */}

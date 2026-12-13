@@ -1366,6 +1366,80 @@ await test("36. Engine Architecture v3.4: Deterministic LRU Cache & 12-Chart Nar
   }
 });
 
+
+await test("37. System Architecture v3.5: PanelErrorBoundary, Code-Split Guard, History Sync, AbortController & Compat/Timing Cache", async () => {
+  const {
+    sharedCompatCache,
+    sharedTimingCache,
+    buildCompatCacheKey,
+    buildTimingCacheKey,
+  } = await import("../src/lib/engines/analysisCache.ts");
+  const { calculateCompatibility, calculateAuspiciousDays } = await import("../src/lib/engines/multiSystemEngine.ts");
+
+  // 1) PanelErrorBoundary exists & is wired in page.tsx + KabbalahTreeVisualizer.tsx
+  const ebSrc = fs.readFileSync(path.join(process.cwd(), "src/components/common/PanelErrorBoundary.tsx"), "utf8");
+  assert.ok(ebSrc.includes("getDerivedStateFromError"), "PanelErrorBoundary must implement React error boundary");
+  const pageSrc = fs.readFileSync(path.join(process.cwd(), "src/app/page.tsx"), "utf8");
+  assert.ok(pageSrc.includes("PanelErrorBoundary"), "page.tsx must wrap active panels with PanelErrorBoundary");
+  const kabSrc = fs.readFileSync(path.join(process.cwd(), "src/components/panels/KabbalahTreeVisualizer.tsx"), "utf8");
+  assert.ok(kabSrc.includes("PanelErrorBoundary"), "KabbalahTreeVisualizer must isolate 3D WebGL inside PanelErrorBoundary");
+
+  // 2) OnboardingWelcomeBanner code-split guard: page.tsx must NOT statically import OnboardingGuide.tsx
+  assert.ok(
+    !pageSrc.includes('import { OnboardingWelcomeBanner } from "@/components/common/OnboardingGuide"'),
+    "page.tsx must import OnboardingWelcomeBanner from its lightweight standalone module"
+  );
+  assert.ok(
+    pageSrc.includes('from "@/components/common/OnboardingWelcomeBanner"'),
+    "page.tsx must use standalone OnboardingWelcomeBanner module"
+  );
+
+  // 3) Browser history pushState + popstate navigation sync
+  assert.ok(pageSrc.includes("window.history.pushState"), "page.tsx must push tab transitions to browser history");
+  assert.ok(pageSrc.includes('"popstate"'), "page.tsx must listen to popstate for Back/Forward tab navigation");
+
+  // 4) All client fetch() call sites must include AbortController / signal protection
+  const clientFetchFiles = [
+    "src/app/page.tsx",
+    "src/components/common/GlossaryModal.tsx",
+    "src/components/panels/CrossAndToolsPanel.tsx",
+    "src/components/panels/TarotPanel.tsx",
+    "src/components/panels/LiuYaoPanel.tsx",
+    "src/components/common/MasterConsultantModal.tsx",
+    "src/components/common/DestinyShareCardModal.tsx",
+    "src/components/common/PricingModal.tsx",
+  ];
+  for (const rel of clientFetchFiles) {
+    const src = fs.readFileSync(path.join(process.cwd(), rel), "utf8");
+    assert.ok(src.includes("AbortController") && src.includes("signal"), `${rel} must guard fetch() with AbortController`);
+  }
+
+  // 5) Compat & Timing LRU caches MISS -> HIT determinism
+  sharedCompatCache.clear();
+  sharedTimingCache.clear();
+  const a = { name: "甲", date: "1990-05-15", time: "10:30", gender: "male", longitude: 121.56, latitude: 25.03, timezoneOffset: 8 };
+  const b = { name: "乙", date: "1992-08-22", time: "14:15", gender: "female", longitude: 121.56, latitude: 25.03, timezoneOffset: 8 };
+  const ck = buildCompatCacheKey(a, b);
+  const c1 = sharedCompatCache.getOrComputeByKey(ck, () => calculateCompatibility(a, b));
+  const c2 = sharedCompatCache.getOrComputeByKey(ck, () => calculateCompatibility(a, b));
+  assert.equal(c1.cacheStatus, "MISS", "First compat compute must MISS");
+  assert.equal(c2.cacheStatus, "HIT", "Second compat compute must HIT");
+  assert.equal(c1.result.overallScore, c2.result.overallScore, "Cached compat score must match");
+
+  const tk = buildTimingCacheKey("2026-12-14", ["木", "火"], ["金", "水"], 7);
+  const t1 = sharedTimingCache.getOrComputeByKey(tk, () => calculateAuspiciousDays("2026-12-14", ["木", "火"], ["金", "水"], 7));
+  const t2 = sharedTimingCache.getOrComputeByKey(tk, () => calculateAuspiciousDays("2026-12-14", ["木", "火"], ["金", "水"], 7));
+  assert.equal(t1.cacheStatus, "MISS", "First timing compute must MISS");
+  assert.equal(t2.cacheStatus, "HIT", "Second timing compute must HIT");
+  assert.equal(t1.result.length, 7, "Timing result must return 7 days");
+
+  // 6) /api/consult uses ten_system_engine & zero unsafe .find(...)! assertions
+  const consultSrc = fs.readFileSync(path.join(process.cwd(), "src/app/api/consult/route.ts"), "utf8");
+  assert.ok(consultSrc.includes('"ten_system_engine"'), "/api/consult must use ten_system_engine mode");
+  assert.ok(!consultSrc.includes('"nine_system_engine"'), "/api/consult must not retain legacy nine_system_engine mode");
+  assert.ok(!consultSrc.includes(")!;"), "/api/consult must not contain unsafe non-null topic assertions");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

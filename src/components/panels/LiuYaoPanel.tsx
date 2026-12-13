@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { readUrlSubTab, syncUrlSubTab } from "@/lib/urlSync";
+
+import React, { useEffect, useRef, useState } from "react";
 import type { LiuYaoResult, MeihuaHexInfo, MeihuaResult } from "@/lib/types";
 import { castMeihua } from "@/lib/engines/meihuaEngine";
 import {
@@ -112,7 +114,15 @@ const SAMPLE_QUESTIONS = [
 ];
 
 export function LiuYaoPanel() {
-  const [oracleMode, setOracleMode] = useState<"liuyao" | "meihua" | "daliuren">("liuyao");
+  const [oracleMode, setOracleModeState] = useState<"liuyao" | "meihua" | "daliuren">(() =>
+    readUrlSubTab(["liuyao", "meihua", "daliuren"] as const, "liuyao")
+  );
+  const setOracleMode = (next: "liuyao" | "meihua" | "daliuren") => {
+    setOracleModeState(next);
+    syncUrlSubTab(next === "liuyao" ? null : next);
+  };
+  const castAbortRef = useRef<AbortController | null>(null);
+  useEffect(() => () => castAbortRef.current?.abort(), []);
   const [question, setQuestion] = useState(SAMPLE_QUESTIONS[0]);
   const [method, setMethod] = useState<"coins" | "numbers" | "time">("coins");
   const [meihuaMethod, setMeihuaMethod] = useState<"time" | "numbers" | "text">("time");
@@ -151,6 +161,9 @@ export function LiuYaoPanel() {
 
   const castHexagram = async (overrideMethod?: "coins" | "numbers" | "time") => {
     const activeMethod = overrideMethod || method;
+    castAbortRef.current?.abort();
+    const controller = new AbortController();
+    castAbortRef.current = controller;
     setLoading(true);
     try {
       let coinSums: (6 | 7 | 8 | 9)[] | undefined;
@@ -163,6 +176,7 @@ export function LiuYaoPanel() {
       const res = await fetch("/api/liuyao", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({
           question,
           method: activeMethod,
@@ -179,8 +193,10 @@ export function LiuYaoPanel() {
           return next;
         });
       }
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
     } finally {
-      setLoading(false);
+      if (castAbortRef.current === controller) setLoading(false);
     }
   };
 

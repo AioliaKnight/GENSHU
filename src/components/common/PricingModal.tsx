@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AppDialog } from "@/components/common/AppDialog";
 import { PRICING_PLANS, isPaywallEnforced, type PlanTier } from "@/lib/entitlements";
 import {
@@ -44,6 +44,9 @@ export function PricingModal({
   const [billing, setBilling] = useState<"monthly" | "yearly">("yearly");
   const [provider, setProvider] = useState<"stripe" | "ecpay" | "binance_pay">("stripe");
   const [processingTier, setProcessingTier] = useState<PlanTier | null>(null);
+  const checkoutAbortRef = useRef<AbortController | null>(null);
+  useEffect(() => { if (!open) checkoutAbortRef.current?.abort(); }, [open]);
+  useEffect(() => () => checkoutAbortRef.current?.abort(), []);
   const [notice, setNotice] = useState<string | null>(null);
   const [showCompare, setShowCompare] = useState(false);
   const [showSandboxHint, setShowSandboxHint] = useState(false);
@@ -57,12 +60,16 @@ export function PricingModal({
       return;
     }
 
+    checkoutAbortRef.current?.abort();
+    const controller = new AbortController();
+    checkoutAbortRef.current = controller;
     setProcessingTier(tier);
     setNotice(null);
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({ tier, billingCycle: billing, provider }),
       });
       const data = await res.json();
@@ -76,8 +83,11 @@ export function PricingModal({
       }
       onSelectTier(data.activatedTier || tier);
       setNotice(data.message || `已成功啟用 ${tier === "master" ? "Master 尊榮顧問版" : "Pro 專業推演版"}！`);
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      setNotice("結帳連線異常，請稍後再試。");
     } finally {
-      setProcessingTier(null);
+      if (checkoutAbortRef.current === controller) setProcessingTier(null);
     }
   };
 

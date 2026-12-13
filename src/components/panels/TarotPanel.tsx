@@ -300,6 +300,8 @@ export function TarotPanel({
   const [showPhysicalModal, setShowPhysicalModal] = useState(false);
   const [manualSlots, setManualSlots] = useState<{ cardId: string; isReversed: boolean }[]>([]);
   const [submittingManual, setSubmittingManual] = useState(false);
+  const tarotAbortRef = useRef<AbortController | null>(null);
+  useEffect(() => () => tarotAbortRef.current?.abort(), []);
   const [showDeckAtlasModal, setShowDeckAtlasModal] = useState(false);
   const [journalNote, setJournalNote] = useState("");
   const [mounted, setMounted] = useState(false);
@@ -357,11 +359,15 @@ export function TarotPanel({
       toast.error("同一副實體牌陣中不可重複選擇相同的牌，請調整重複牌位");
       return;
     }
+    tarotAbortRef.current?.abort();
+    const controller = new AbortController();
+    tarotAbortRef.current = controller;
     setSubmittingManual(true);
     try {
       const res = await fetch("/api/tarot", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({
           spreadId,
           question: question.trim() || SAMPLE_TAROT_QUESTIONS[0],
@@ -380,10 +386,11 @@ export function TarotPanel({
       } else {
         toast.error("實體牌解讀失敗，請稍後再試");
       }
-    } catch {
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
       toast.error("實體牌解讀連線異常");
     } finally {
-      setSubmittingManual(false);
+      if (tarotAbortRef.current === controller) setSubmittingManual(false);
     }
   };
 
@@ -417,6 +424,9 @@ export function TarotPanel({
   };
 
   const finalizePickedSlots = async (slotIndices: number[], deckSnapshot: ShuffledDeckSlot[]) => {
+    tarotAbortRef.current?.abort();
+    const controller = new AbortController();
+    tarotAbortRef.current = controller;
     setCommittingPick(true);
     try {
       const manualCards = slotIndices.map((slotIdx) => {
@@ -429,6 +439,7 @@ export function TarotPanel({
       const res = await fetch("/api/tarot", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({
           spreadId,
           question: question.trim() || SAMPLE_TAROT_QUESTIONS[0],
@@ -447,11 +458,12 @@ export function TarotPanel({
         toast.error("牌陣推演失敗，請稍後重試");
         setStage("setup");
       }
-    } catch {
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
       toast.error("網路連線異常，請重試");
       setStage("setup");
     } finally {
-      setCommittingPick(false);
+      if (tarotAbortRef.current === controller) setCommittingPick(false);
     }
   };
 

@@ -2,6 +2,18 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [2026-12-14] — 全站容錯隔離、歷史路由與子頁深層連結、非同步防競態與 API 快取齊一化（System Architecture v3.5）
+- **分頁級容錯隔離（`PanelErrorBoundary.tsx` + `page.tsx` + `KabbalahTreeVisualizer.tsx`）**：
+  - 新增符合 GENSHU CIS 規範的 `PanelErrorBoundary`，包覆首頁主分頁渲染區與卡巴拉 3D WebGL 畫布；單一面板或行動裝置 WebGL 異常時僅隔離該區塊並提供一鍵重載或降級至 2D 星圖，不再打爆全站。
+- **修復首頁靜態打包破口（`OnboardingWelcomeBanner.tsx` + `OnboardingGuide.tsx` + `page.tsx`）**：
+  - 將輕量迎賓橫幅 `OnboardingWelcomeBanner` 自 546 行的 `OnboardingGuide.tsx` 拆出，避免 `page.tsx` 靜態匯入連帶把 `OnboardingTourDialog` 提前打進首頁主 bundle，恢復完整動態懶載入效益。
+- **瀏覽器上一頁歷史同步與子頁籤深層連結（`page.tsx` + `urlSync.ts` + `CrossAndToolsPanel.tsx` + `LiuYaoPanel.tsx`）**：
+  - `page.tsx` 頁籤切換升級為 `window.history.pushState` 並監聽 `popstate`，支援瀏覽器上一頁／下一頁無縫回溯已訪命盤分頁；新增 `urlSync.ts` 同步 `?sub=` 參數，分享連結或重整可直接落回指定子工具（合盤擇吉、奇門、梅花、大六壬）。
+- **全站 8 處前端 `fetch()` 全面補齊 `AbortController` 防競態**：
+  - 為 `CrossAndToolsPanel`、`TarotPanel`、`LiuYaoPanel`、`MasterConsultantModal`、`DestinyShareCardModal` 與 `PricingModal` 全面加入 `AbortController` 請求取消與卸載清理，消除快速連點或切換對象時的舊回應覆蓋風險。
+- **API 層確定性快取、輸入防禦與效能觀測齊一化（`analysisCache.ts` + `/api/compat-timing` + `/api/consult` + `/api/tarot` + `/api/liuyao` + `/api/health`）**：
+  - 抽象通用 `DeterministicLruCache<T>`，將 `/api/compat-timing`（合盤與擇吉）納入 96 筆 LRU / 15 分鐘 TTL 快取與 ISO 日期驗證，並於 `/api/health` 同步回報三組快取監控；`/api/tarot`、`/api/liuyao`、`/api/consult` 全面補上 `Server-Timing` 與輸入長度防禦，`/api/consult` 升級為 `ten_system_engine` 並移除所有非空斷言；新增 **Test #37** 納入自動化回歸護欄。
+
 ## [2026-12-14] — 演算法架構升級、第 45 座十天干六域劇本庫與解析多樣性大躍進（Engine v3.4）
 - **系統架構升級：伺服器端確定性 LRU 排盤快取與效能遙測（`analysisCache.ts` + `/api/analyze` + `/api/health`）**：
   - 新增 `DeterministicAnalysisCache`（128 筆有界 LRU 淘汰、15 分鐘 TTL、正規化生辰快取鍵），重複切換分頁或命造時排盤耗時由 `~55ms` 降至 `< 0.1ms`（500× 加速），並於 `/api/analyze` 回傳 `X-Genshu-Cache`、`X-Genshu-Engine-Ms` 與標準 `Server-Timing` 標頭，同時將快取命中率與佔用量納入 `/api/health` 監控。

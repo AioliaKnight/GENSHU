@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { readUrlSubTab, syncUrlSubTab } from "@/lib/urlSync";
+
+import React, { useEffect, useRef, useState } from "react";
 import type {
   AuspiciousDayItem,
   BirthInput,
@@ -42,7 +44,21 @@ export function CompatAndTimingPanel({
   const [timingDays, setTimingDays] = useState<AuspiciousDayItem[] | null>(null);
   const [loadingCompat, setLoadingCompat] = useState(false);
   const [loadingTiming, setLoadingTiming] = useState(false);
-  const [toolsSubTab, setToolsSubTab] = useState<"luopan" | "qimen_studio" | "compat_timing">("luopan");
+  const [toolsSubTab, setToolsSubTabState] = useState<"luopan" | "qimen_studio" | "compat_timing">(() =>
+    readUrlSubTab(["luopan", "qimen_studio", "compat_timing"] as const, "luopan")
+  );
+  const setToolsSubTab = (next: "luopan" | "qimen_studio" | "compat_timing") => {
+    setToolsSubTabState(next);
+    syncUrlSubTab(next === "luopan" ? null : next);
+  };
+  const compatAbortRef = useRef<AbortController | null>(null);
+  const timingAbortRef = useRef<AbortController | null>(null);
+  useEffect(() => {
+    return () => {
+      compatAbortRef.current?.abort();
+      timingAbortRef.current?.abort();
+    };
+  }, []);
   const fengShui = data.fengShui;
   const defaultProsperityDir: FengShuiAnnualPalace["direction"] =
     fengShui?.palaces.find((p) => p.starNumber === 9)?.direction || "東南";
@@ -73,11 +89,15 @@ export function CompatAndTimingPanel({
   };
 
   const runCompat = async () => {
+    compatAbortRef.current?.abort();
+    const controller = new AbortController();
+    compatAbortRef.current = controller;
     setLoadingCompat(true);
     try {
       const res = await fetch("/api/compat-timing", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({
           action: "compatibility",
           personA: primaryInput,
@@ -91,17 +111,23 @@ export function CompatAndTimingPanel({
         }),
       });
       if (res.ok) setCompat(await res.json());
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
     } finally {
-      setLoadingCompat(false);
+      if (compatAbortRef.current === controller) setLoadingCompat(false);
     }
   };
 
   const runTiming = async () => {
+    timingAbortRef.current?.abort();
+    const controller = new AbortController();
+    timingAbortRef.current = controller;
     setLoadingTiming(true);
     try {
       const res = await fetch("/api/compat-timing", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({
           action: "timing",
           startDate: new Date().toISOString().slice(0, 10),
@@ -114,8 +140,10 @@ export function CompatAndTimingPanel({
         const j = await res.json();
         setTimingDays(j.days);
       }
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
     } finally {
-      setLoadingTiming(false);
+      if (timingAbortRef.current === controller) setLoadingTiming(false);
     }
   };
 

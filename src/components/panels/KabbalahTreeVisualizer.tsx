@@ -1,5 +1,7 @@
 "use client";
 
+import { PanelErrorBoundary } from "@/components/common/PanelErrorBoundary";
+
 import React, { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
@@ -446,19 +448,26 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
         {/* Left: 3D WebGL Canvas OR 2D Authentic Liber 777 Precision SVG */}
         <div className="lg:col-span-7 space-y-3">
           {renderMode === "3d" ? (
-            <KabbalahTree3DCanvas
-              report={report}
-              flowMode={flowMode}
-              colorScale={colorScale}
-              showThreeVeils={showThreeVeils}
-              qliphothMode={qliphothMode}
-              pathLabelMode={pathLabelMode}
-              selectedSphereId={selectedSphereId}
-              selectedPathNumber={selectedPathNumber}
-              onSelectSphere={(id) => setModalTarget({ kind: "sphere", id })}
-              onSelectPath={(pathNumber) => setModalTarget({ kind: "path", pathNumber })}
-              onFallbackTo2D={() => setRenderMode("2d")}
-            />
+            <PanelErrorBoundary
+              panelName="卡巴拉 3D 生命之樹（WebGL）"
+              resetKey={`${renderMode}:${qliphothMode}:${colorScale}`}
+              onFallbackAction={() => setRenderMode("2d")}
+              fallbackActionLabel="切換至 2D 典藏星圖"
+            >
+              <KabbalahTree3DCanvas
+                report={report}
+                flowMode={flowMode}
+                colorScale={colorScale}
+                showThreeVeils={showThreeVeils}
+                qliphothMode={qliphothMode}
+                pathLabelMode={pathLabelMode}
+                selectedSphereId={selectedSphereId}
+                selectedPathNumber={selectedPathNumber}
+                onSelectSphere={(id) => setModalTarget({ kind: "sphere", id })}
+                onSelectPath={(pathNumber) => setModalTarget({ kind: "path", pathNumber })}
+                onFallbackTo2D={() => setRenderMode("2d")}
+              />
+            </PanelErrorBoundary>
           ) : (
             <div
               className={`relative rounded-2xl border p-3 sm:p-4 overflow-hidden transition-colors ${

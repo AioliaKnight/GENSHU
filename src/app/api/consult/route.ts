@@ -9,7 +9,7 @@ interface ConsultRequest {
 }
 
 interface ConsultResponse {
-  mode: "llm_enhanced" | "nine_system_engine";
+  mode: "llm_enhanced" | "ten_system_engine";
   topicLabel: string;
   verdictHeadline: string;
   answer: string;
@@ -44,12 +44,12 @@ function buildDeterministicConsult(req: ConsultRequest): ConsultResponse {
   const peakDecade = [...prof.goldenDecades].sort((a, b) => b.score - a.score)[0];
 
   if (intent === "career") {
-    const careerTopic = prof.topics.find((t) => t.key === "career")!;
+    const careerTopic = prof.topics.find((t) => t.key === "career") ?? prof.topics[0];
     return {
-      mode: "nine_system_engine",
+      mode: "ten_system_engine",
       topicLabel: "事業轉型與賽道決策",
       verdictHeadline: `${year} 年屬【${syn.currentPhaseTag}】，事業策略宜「${syn.currentPhaseTag === "順風擴張期" || syn.currentPhaseTag === "結構突破期" ? "聚焦主戰場主動突破" : "先固本盤、小步驗證再跳槽"}」`,
-      answer: `${name}你好，針對你的問題「${question}」，交叉比對十脈原局與 ${year} 流年：\n\n1. 原局定位：你的八字為【${dm.patternName}】（喜用 ${dm.xiYong.join("、")}），搭配紫微官祿宮與星盤天頂【${analysis.natalChart.midheavenSign}】，核心優勢在於「${careerTopic.idealMatchOrTrack}」。\n2. 流年節奏：${syn.currentPhaseSummary}\n3. 決策把關：執行前務必對照人類圖【${analysis.humanDesign.authority.split("（")[0]}】與策略「${analysis.humanDesign.strategy}」——凡讓你內在立刻感到「${analysis.humanDesign.notSelf}」的邀約，即便條件看似優渥也應果斷婉拒。`,
+      answer: `${name}你好，針對你的問題「${question}」，交叉比對十脈原局與 ${year} 流年：\n\n1. 原局定位：你的八字為【${dm.patternName}】（喜用 ${dm.xiYong.join("、")}），搭配紫微官祿宮與星盤天頂【${analysis.natalChart.midheavenSign}】，核心優勢在於「${careerTopic?.idealMatchOrTrack || '專業護城河與策略輸出'}」。\n2. 流年節奏：${syn.currentPhaseSummary}\n3. 決策把關：執行前務必對照人類圖【${analysis.humanDesign.authority.split("（")[0]}】與策略「${analysis.humanDesign.strategy}」——凡讓你內在立刻感到「${analysis.humanDesign.notSelf}」的邀約，即便條件看似優渥也應果斷婉拒。`,
       evidences: [
         `八字：${dm.gan}${dm.element}（${dm.strengthLabel}）· ${dm.patternName}`,
         `紫微：${analysis.ziwei.patternBadges[0]} · 流年壓力 ${analysis.ziwei.targetYearInfo.pressureScore}/100`,
@@ -60,15 +60,15 @@ function buildDeterministicConsult(req: ConsultRequest): ConsultResponse {
   }
 
   if (intent === "wealth") {
-    const wealthTopic = prof.topics.find((t) => t.key === "wealth")!;
+    const wealthTopic = prof.topics.find((t) => t.key === "wealth") ?? prof.topics[0];
     return {
-      mode: "nine_system_engine",
+      mode: "ten_system_engine",
       topicLabel: "財富格局與投資風控",
-      verdictHeadline: `財富評分 ${wealthTopic.score}/100｜核心紀律：順【${dm.xiYong.join("、")}】放大籌碼，防【${dm.jiShen[0]}】月回撤`,
-      answer: `${name}你好，關於「${question}」，從八字財星、紫微三財宮（財帛／兄弟／田宅）與 ${year} 流年 K 線綜合解讀：\n\n1. 生財基因：${wealthTopic.summary}\n2. 風險預警：目前紫微年度壓力為 ${analysis.ziwei.targetYearInfo.pressureScore}/100，${analysis.ziwei.huaJiAlerts[0]?.description || "逢忌神流月須防帳面獲利回吐"}。\n3. 資金節奏：${year} 年最適合主動布局與收割現金流的月份是【${top2.map((m) => `${m.monthLabel}(${m.score}分)`).join("、")}】，而【${low2.map((m) => `${m.monthLabel}(${m.score}分)`).join("、")}】則務必嚴格控倉、忌融資加槓桿。`,
+      verdictHeadline: `財富評分 ${wealthTopic?.score ?? syn.overallScore}/100｜核心紀律：順【${dm.xiYong.join("、")}】放大籌碼，防【${dm.jiShen[0]}】月回撤`,
+      answer: `${name}你好，關於「${question}」，從八字財星、紫微三財宮（財帛／兄弟／田宅）與 ${year} 流年 K 線綜合解讀：\n\n1. 生財基因：${wealthTopic?.summary || syn.currentPhaseSummary}\n2. 風險預警：目前紫微年度壓力為 ${analysis.ziwei.targetYearInfo.pressureScore}/100，${analysis.ziwei.huaJiAlerts[0]?.description || "逢忌神流月須防帳面獲利回吐"}。\n3. 資金節奏：${year} 年最適合主動布局與收割現金流的月份是【${top2.map((m) => `${m.monthLabel}(${m.score}分)`).join("、")}】，而【${low2.map((m) => `${m.monthLabel}(${m.score}分)`).join("、")}】則務必嚴格控倉、忌融資加槓桿。`,
       evidences: [
         `八字喜用：${dm.xiYong.join("、")}｜忌神：${dm.jiShen.join("、")}`,
-        `紫微三財：${wealthTopic.archetypeBadge}`,
+        `紫微三財：${wealthTopic?.archetypeBadge || dm.patternName}`,
         `人類圖決策：${analysis.humanDesign.authority.split("（")[0]}`,
       ],
       actionStep: `落實「核心定投底倉＋小比例波段」雙軌制，忌神承壓月（${low2.map((m) => m.monthLabel).join("、")}）只做防守收息與覆盤，不追高殺低。`,
@@ -76,15 +76,15 @@ function buildDeterministicConsult(req: ConsultRequest): ConsultResponse {
   }
 
   if (intent === "love") {
-    const loveTopic = prof.topics.find((t) => t.key === "love")!;
+    const loveTopic = prof.topics.find((t) => t.key === "love") ?? prof.topics[0];
     return {
-      mode: "nine_system_engine",
+      mode: "ten_system_engine",
       topicLabel: "親密關係與伴侶合拍度",
       verdictHeadline: `關係契合關鍵：滿足【月亮${analysis.natalChart.moonSign}】安全感 × 找對補益【${dm.xiYong[0]}】氣場的對象`,
-      answer: `${name}你好，關於「${question}」，合參八字日支夫妻宮【${analysis.bazi.pillars[2].zhi}】、紫微夫妻宮與金星／月亮配置：\n\n1. 關係本質：${loveTopic.summary}\n2. 互動盲區：${loveTopic.deepParagraphs[0]}\n3. 破局解方：真正能與你走得長遠的伴侶或重要合夥人，重點在於「價值觀同頻＋五行互補（對方帶【${dm.xiYong.join("／")}】氣場）」，且願意在金錢與生活邊界上透明溝通。`,
+      answer: `${name}你好，關於「${question}」，合參八字日支夫妻宮【${analysis.bazi.pillars[2].zhi}】、紫微夫妻宮與金星／月亮配置：\n\n1. 關係本質：${loveTopic?.summary || syn.currentPhaseSummary}\n2. 互動盲區：${loveTopic?.deepParagraphs?.[0] || '重價值同頻與透明溝通。'}\n3. 破局解方：真正能與你走得長遠的伴侶或重要合夥人，重點在於「價值觀同頻＋五行互補（對方帶【${dm.xiYong.join("／")}】氣場）」，且願意在金錢與生活邊界上透明溝通。`,
       evidences: [
         `八字日柱：${analysis.bazi.pillars[2].ganZhi}（日支夫妻宮 ${analysis.bazi.pillars[2].zhi}）`,
-        `紫微與星盤：${loveTopic.archetypeBadge} · 月亮${analysis.natalChart.moonSign}`,
+        `紫微與星盤：${loveTopic?.archetypeBadge || dm.patternName} · 月亮${analysis.natalChart.moonSign}`,
         `人類圖非我警示：${analysis.humanDesign.notSelf}`,
       ],
       actionStep: `若有特定對象，建議立即前往「合盤擇吉」輸入雙方生辰跑一次雙人五行互補與日柱合沖驗證；單身者則可在【${top2.map((m) => m.monthLabel).join("、")}】多參與高品質同頻社群。`,
@@ -93,7 +93,7 @@ function buildDeterministicConsult(req: ConsultRequest): ConsultResponse {
 
   if (intent === "decade") {
     return {
-      mode: "nine_system_engine",
+      mode: "ten_system_engine",
       topicLabel: "人生大運與黃金十年路線",
       verdictHeadline: `現行【${syn.currentDaYunBrief.split("（")[0]}】｜人生最高爆發運落在【${peakDecade?.ageRange || "中壯年"}・${peakDecade?.ganZhi || ""}大運】`,
       answer: `${name}你好，拉高至人生十年大運維度回答「${question}」：\n\n1. 當前所處位置：${syn.currentDaYunBrief}。\n2. 黃金爆發窗口：縱觀你八步大運，能量最順應喜用【${dm.xiYong.join("、")}】的黃金十年落在【${peakDecade?.ageRange}（${peakDecade?.yearRange}，${peakDecade?.ganZhi}大運，評分 ${peakDecade?.score} 分）】——${peakDecade?.focus || "極利擴大事業與資產規模"}。\n3. 跨期策略：在喜用大運要敢於建立資產與個人品牌規模；在忌神或過渡大運則專注修煉系統、累積口碑與守住本金，絕不因一時逆風否定整盤格局。`,
@@ -108,7 +108,7 @@ function buildDeterministicConsult(req: ConsultRequest): ConsultResponse {
 
   if (intent === "timing") {
     return {
-      mode: "nine_system_engine",
+      mode: "ten_system_engine",
       topicLabel: `${year} 流月時機與行動擇吉`,
       verdictHeadline: `${year} 年三大衝刺月【${top2.map((m) => m.monthLabel).join("、")}】｜今日小六壬【${analysis.dailyFortune.palace}・${analysis.dailyFortune.score}分】`,
       answer: `${name}你好，關於「${question}」，為你直接對齊宏觀流年、中觀流月與微觀當日節奏：\n\n1. 年度定調：${syn.currentPhaseSummary}\n2. 流月晴雨：${prof.bestMonthsSummary}；反之 ${prof.cautionMonthsSummary}。\n3. 當下氣運：今日小六壬落【${analysis.dailyFortune.palace}（${analysis.dailyFortune.luckLevel}）】——${analysis.dailyFortune.meaning} 奇門遁甲亦提示有利方位在【${analysis.qimen.auspiciousDirection}】。`,
@@ -128,7 +128,7 @@ function buildDeterministicConsult(req: ConsultRequest): ConsultResponse {
     const ap = analysis.annualProfection;
     const nm = analysis.numerology;
     return {
-      mode: "nine_system_engine",
+      mode: "ten_system_engine",
       topicLabel: `${year} 風水方位・本命盧恩與跨文化天賦`,
       verdictHeadline: fs
         ? `本命【${fs.kuaName}·${fs.lifeGroup}】｜${year} 大旺方在【${fs.annualHighlights.topProsperityDir.split("（")[0]}】｜本命盧恩【${br ? `${br.rune.glyph} ${br.rune.nameZh.split("（")[0]}` : "古弗薩克"}】`
@@ -151,7 +151,7 @@ function buildDeterministicConsult(req: ConsultRequest): ConsultResponse {
     const soulVJ = TAROT_78_VISUAL_JUNG_DB[`major-${soul.number}`];
     const yrVJ = TAROT_78_VISUAL_JUNG_DB[`major-${yr.number}`];
     return {
-      mode: "nine_system_engine",
+      mode: "ten_system_engine",
       topicLabel: `${year} 本命靈魂牌 × 榮格心理原型解碼`,
       verdictHeadline: `本命【${soul.roman}. ${soul.name}（${soulVJ?.jungianArchetype || soul.element + "象"}）】× 流年【${yr.roman}. ${yr.name}】`,
       answer: `${name}你好，結合你的本命塔羅靈魂牌、${year} 流年年度牌與榮格心理原型雙面鏡來回應「${question}」：\n\n1. 本命靈魂原型：你的靈魂牌為【${soul.roman}. ${soul.name}（${soulVJ?.jungianFamily || "核心原型"}）】。光明顯化在於「${soulVJ?.lightExpression || soul.meaning}」；但當壓力升高時最容易滑入陰影盲點：「${soulVJ?.shadowExpression || "留意失衡消耗"}」。\n2. ${year} 年度主旋律：流年牌走入【${yr.roman}. ${yr.name}（${yrVJ?.jungianArchetype || yr.element + "象"}）】——畫面核心意象提醒你留意「${yrVJ?.symbolicElements.map((s) => s.symbol).join("、") || yr.name}」，成熟做法是「${yrVJ?.lightExpression || yr.meaning}」。\n3. 東西氣場呼應：${analysis.natalTarot.tarotElementAdvice}`,
@@ -166,7 +166,7 @@ function buildDeterministicConsult(req: ConsultRequest): ConsultResponse {
 
   if (intent === "stress") {
     return {
-      mode: "nine_system_engine",
+      mode: "ten_system_engine",
       topicLabel: "卡關解套與身心調候",
       verdictHeadline: `目前流年壓力值 ${analysis.ziwei.targetYearInfo.pressureScore}/100｜破局鑰匙在於退出「${analysis.humanDesign.notSelf}」循環`,
       answer: `${name}你好，當你感到卡關、緊繃或內耗時，十脈命盤其實已經指明真正的能量漏口：\n\n1. 壓力來源：紫微流年壓力為 ${analysis.ziwei.targetYearInfo.pressureScore}/100，加上八字忌神【${dm.jiShen.join("、")}】引動時，最容易讓人陷入過度用力卻事倍功半。\n2. 調候藥引：依《窮通寶典》建議：${dm.tiaoHou}。\n3. 立刻止血法：人類圖顯示你此刻只要回歸【${analysis.humanDesign.authority}】並做減法（砍掉 2 件最消耗你情緒卻沒回報的支線），能量會在兩週內顯著回升。`,
@@ -181,7 +181,7 @@ function buildDeterministicConsult(req: ConsultRequest): ConsultResponse {
 
   // General holistic question
   return {
-    mode: "nine_system_engine",
+    mode: "ten_system_engine",
     topicLabel: "十脈合參綜合問事",
     verdictHeadline: `【${syn.archetypeTitle}】· 綜合氣場 ${syn.overallScore}/100（${syn.currentPhaseTag}）`,
     answer: `${name}你好，針對「${question}」，整合你的十脈命理體系核心判讀如下：\n\n1. 全盤定調：${syn.poeticCouplet[0]}，${syn.poeticCouplet[1]}。你正處於「${syn.currentPhaseTag}」，${syn.currentPhaseSummary}\n2. 優勢放大：你的最強長板在於【${syn.coreStrengths[0]?.title}】與【${syn.coreStrengths[1]?.title}】。\n3. 避雷底線：牢記防線「${syn.riskGuardrails[0]?.title}」，並把年度關鍵衝刺押在【${top2.map((m) => m.monthLabel).join("、")}】。`,
@@ -196,12 +196,20 @@ function buildDeterministicConsult(req: ConsultRequest): ConsultResponse {
 
 export async function POST(request: Request) {
   try {
+    const t0 = performance.now();
     const body = (await request.json()) as ConsultRequest;
-    if (!body.question?.trim() || !body.analysis) {
-      return NextResponse.json({ error: "請輸入想諮詢的問題並先完成命盤推演" }, { status: 400 });
+    const cleanQuestion = typeof body.question === "string" ? body.question.trim().slice(0, 600) : "";
+    if (
+      !cleanQuestion ||
+      !body.analysis ||
+      !body.analysis.bazi?.dayMaster ||
+      !body.analysis.personalProfile ||
+      !body.analysis.masterSynthesis
+    ) {
+      return NextResponse.json({ error: "請輸入想諮詢的問題並先完成完整命盤推演" }, { status: 400 });
     }
 
-    const baseReply = buildDeterministicConsult(body);
+    const baseReply = buildDeterministicConsult({ ...body, question: cleanQuestion });
 
     // Optional Automatic Upgrade: If OPENAI_API_KEY is configured in Vercel env,
     // enrich the deterministic structured chart context with live LLM reasoning.
@@ -244,11 +252,17 @@ export async function POST(request: Request) {
           }
         }
       } catch {
-        // Gracefully fall back to deterministic nine-system engine
+        // Gracefully fall back to deterministic ten-system engine
       }
     }
 
-    return NextResponse.json(baseReply);
+    const dur = Math.round((performance.now() - t0) * 100) / 100;
+    return NextResponse.json(baseReply, {
+      headers: {
+        "X-Genshu-Engine-Ms": String(dur),
+        "Server-Timing": `consult;dur=${dur}`,
+      },
+    });
   } catch (err) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : "問事推演異常" },
