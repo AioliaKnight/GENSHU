@@ -1559,11 +1559,126 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
     cautions.push("核心結構無明顯硬傷，日常留意情緒節奏與雙方獨立空間即可。");
   }
 
+  // 3. ZiWei Mutual SiHua Flying (紫微四化互飛：甲命宮干飛入乙盤 & 乙命宮干飛入甲盤)
+  const resolvedA = resolveSolarBirthInput(personA).resolved;
+  const resolvedB = resolveSolarBirthInput(personB).resolved;
+  const zwA = calculateZiWei(resolvedA);
+  const zwB = calculateZiWei(resolvedB);
+
+  const SIHUA_TABLE: Record<string, [string, string, string, string]> = {
+    甲: ["廉貞", "破軍", "武曲", "太陽"],
+    乙: ["天機", "天梁", "紫微", "太陰"],
+    丙: ["天同", "天機", "文昌", "廉貞"],
+    丁: ["太陰", "天同", "天機", "巨門"],
+    戊: ["貪狼", "太陰", "右弼", "天機"],
+    己: ["武曲", "貪狼", "天梁", "文曲"],
+    庚: ["太陽", "武曲", "太陰", "天同"],
+    辛: ["巨門", "太陽", "文曲", "文昌"],
+    壬: ["天梁", "紫微", "左輔", "武曲"],
+    癸: ["破軍", "巨門", "太陰", "貪狼"],
+  };
+
+  const mingA = zwA.palaces.find((p) => p.name.includes("命"));
+  const mingB = zwB.palaces.find((p) => p.name.includes("命"));
+  const aMingStars = mingA?.majorStars.map((s) => s.name).join("・") || "空宮借星";
+  const bMingStars = mingB?.majorStars.map((s) => s.name).join("・") || "空宮借星";
+
+  const traceFly = (fromStem: string, targetPalaces: typeof zwB.palaces, label: string) => {
+    const sh = SIHUA_TABLE[fromStem];
+    if (!sh) return { notes: [`${label}命干資訊保留，互動以平和溝通為主。`], delta: 0 };
+    const [lu, quan, ke, ji] = sh;
+    const findPalace = (star: string) =>
+      targetPalaces.find(
+        (p) => p.majorStars.some((s) => s.name === star) || p.minorStars.some((s) => s.name === star)
+      )?.name;
+    const notes: string[] = [];
+    let delta = 0;
+    const pLu = findPalace(lu);
+    if (pLu) {
+      notes.push(`化祿（${lu}）飛入對方【${pLu}】：帶來好感、資源滋養與輕鬆愉快的互動氛圍。`);
+      delta += ["命宮", "夫妻宮", "福德宮", "財帛宮"].some((k) => pLu.includes(k)) ? 10 : 5;
+    }
+    const pKe = findPalace(ke);
+    if (pKe) {
+      notes.push(`化科（${ke}）飛入對方【${pKe}】：彼此欣賞才華，遇事能理性講道理、互相給台階。`);
+      delta += 5;
+    }
+    const pQuan = findPalace(quan);
+    if (pQuan) {
+      notes.push(`化權（${quan}）飛入對方【${pQuan}】：在該領域容易有主導欲與責任感，分工清楚最加分。`);
+      delta += 2;
+    }
+    const pJi = findPalace(ji);
+    if (pJi) {
+      notes.push(`化忌（${ji}）飛入對方【${pJi}】：執念與在意度集中在此，記得多溝通少猜忌。`);
+      delta -= ["命宮", "夫妻宮", "福德宮"].some((k) => pJi.includes(k)) ? 6 : 3;
+    }
+    return { notes, delta };
+  };
+
+  const flyAB = traceFly(mingA?.heavenlyStem || a.dayMaster.gan, zwB.palaces, "甲方");
+  const flyBA = traceFly(mingB?.heavenlyStem || b.dayMaster.gan, zwA.palaces, "乙方");
+  const ziweiScore = Math.min(96, Math.max(48, 72 + flyAB.delta + flyBA.delta));
+
+  // 4. Western Synastry (西洋比較盤核心相位：太陽／月亮／金星／火星)
+  const ncA = calculateNatalChart(resolvedA);
+  const ncB = calculateNatalChart(resolvedB);
+  const coreKeys = ["Sun", "Moon", "Venus", "Mars"];
+  const synAspects: NonNullable<CompatibilityResult["westernSynastry"]>["aspects"] = [];
+  let synScore = 70;
+  const aspectDefs: { name: string; angle: number; orb: number; nature: "和諧" | "張力" | "融合"; delta: number; note: string }[] = [
+    { name: "合相", angle: 0, orb: 7, nature: "融合", delta: 9, note: "能量直接共振，默契與吸引力強烈" },
+    { name: "三分拱", angle: 120, orb: 6, nature: "和諧", delta: 8, note: "相處自然流暢，不費力就能理解彼此" },
+    { name: "六分相", angle: 60, orb: 5, nature: "和諧", delta: 5, note: "互動有火花且具成長互補空間" },
+    { name: "四分刑", angle: 90, orb: 5.5, nature: "張力", delta: -5, note: "節奏與期待不同，需要刻意協調邊界" },
+    { name: "二分沖", angle: 180, orb: 6, nature: "張力", delta: -4, note: "強烈的互補拉扯，磨合得當反能成為最佳拍檔" },
+  ];
+
+  for (const kA of coreKeys) {
+    const pA = ncA.planets.find((p) => p.key.toLowerCase() === kA.toLowerCase());
+    if (!pA) continue;
+    for (const kB of coreKeys) {
+      const pB = ncB.planets.find((p) => p.key.toLowerCase() === kB.toLowerCase());
+      if (!pB) continue;
+      let diff = Math.abs(pA.longitude - pB.longitude) % 360;
+      if (diff > 180) diff = 360 - diff;
+      for (const ad of aspectDefs) {
+        const orb = Math.abs(diff - ad.angle);
+        if (orb <= ad.orb) {
+          synScore += ad.delta;
+          synAspects.push({
+            planetA: pA.name,
+            planetB: pB.name,
+            type: ad.name,
+            orb: Math.round(orb * 10) / 10,
+            nature: ad.nature,
+            meaning: `甲${pA.name} × 乙${pB.name}成${ad.name}：${ad.note}。`,
+          });
+          break;
+        }
+      }
+    }
+  }
+  synAspects.sort((x, y) => x.orb - y.orb);
+  const clampedSynScore = Math.min(96, Math.max(46, synScore));
+
   const elementComplementScore = Math.min(98, Math.max(35, compScore));
   const pillarHarmonyScore = Math.min(98, Math.max(35, harmonyScore));
-  const score = Math.round(elementComplementScore * 0.55 + pillarHarmonyScore * 0.45);
+  const score = Math.round(
+    elementComplementScore * 0.35 +
+      pillarHarmonyScore * 0.25 +
+      ziweiScore * 0.2 +
+      clampedSynScore * 0.2
+  );
   const grade: CompatibilityResult["grade"] =
     score >= 85 ? "天作共振" : score >= 72 ? "互補佳緣" : score >= 58 ? "磨合可期" : "需多體諒";
+
+  const overallAdvice =
+    score >= 82
+      ? "三脈（八字喜用 × 紫微四化互飛 × 西洋比較盤）整體共振度高，適合建立長期合作、伴侶共識或共同財務目標，只需保留各自適度獨處空間即可長久升溫。"
+      : score >= 68
+      ? "雙方具備明顯互補價值，強項與盲點正好交錯；相處關鍵在於「分工明確、情緒當下先降溫再談事」，越懂得尊重彼此節奏越能發揮 1+1>2。"
+      : "雙方原生節奏與處理壓力的方式差異較大，這並不代表不能走得長久，而是需要把金錢、時間與界線規則講在前面，避免用猜測取代溝通。";
 
   return {
     score,
@@ -1574,6 +1689,24 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
     cautions,
     elementComplementScore,
     pillarHarmonyScore,
+    ziweiMutualSiHua: {
+      aMingStars,
+      bMingStars,
+      aToB: flyAB.notes,
+      bToA: flyBA.notes,
+      score: ziweiScore,
+    },
+    westernSynastry: {
+      aSunMoon: `太陽${ncA.sunSign}・月亮${ncA.moonSign}`,
+      bSunMoon: `太陽${ncB.sunSign}・月亮${ncB.moonSign}`,
+      aspects: synAspects.slice(0, 6),
+      score: clampedSynScore,
+      summary:
+        synAspects.length > 0
+          ? `偵測到 ${synAspects.length} 組核心星體互動相位，以「${synAspects[0].planetA}×${synAspects[0].planetB} ${synAspects[0].type}」影響最深。`
+          : "雙方核心行星呈獨立流暢分布，較少劇烈情緒拉扯，適合以共同生活節奏培養默契。",
+    },
+    overallAdvice,
   };
 }
 

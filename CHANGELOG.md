@@ -5,6 +5,10 @@
 ## [Unreleased]
 
 ### Upgraded & Redesigned
+- **2026 GitHub 8 大命理開源架構全量整合與專案整理 (`trueSolarTime.ts`, `qizhengAndAcgEngine.ts`, `yangzhaiGuaEngine.ts`, `shareCardRenderer.ts`, `multiSystemEngine.ts`, `engines/index.ts`)**：
+  - **P0 精度防護與可追溯證據鏈**：新增台灣（1945–1979）／中國大陸（1986–1991）歷史夏令時自動回撥校正、時辰／午夜交界 ±5 分鐘邊界提醒，並於總覽頁新增可展開式「查看全盤定調依據」盤面證據鏈元件（`EvidenceDrawerBadge.tsx`）。
+  - **P1 七政四餘 × 地理占星 ACG × 三脈合盤**：於西洋星盤新增「地理占星・七政四餘」分頁（`QizhengAcgSection.tsx`），實算日月五星＋羅計孛炁二十八宿與全球 23 座城市行星線共振；升級雙人合盤支援本機命造庫一鍵帶入、紫微四化互飛（甲飛乙／乙飛甲）與西洋比較盤相位（Synastry）。
+  - **P2 命格金句分享卡 × 易經陽宅卦象 × 專案架構整理**：新增純前端 Canvas 高解析「命格金句分享卡 PNG」匯出（支援玄玉黑金箔／月白宣紙與匿名保護，兼顧全站防複製與社群分享）；於風水羅盤整合「易經陽宅九宮名位卦象診斷」（`YangzhaiGuaCard.tsx`）；建立 `src/lib/engines/index.ts` 統一引擎匯出層、擴充 GitHub 開源研究目錄至 87 座專案，並新增第 22、23 項自動化與防宿命／防變數洩漏回歸測試（`23/23` 通過）。
 - **十脈交叉驗證視覺修復、六維雷達圖與白話命理全書升級 (`globals.css`, `CrossVerificationPanel.tsx`, `vernacularNarrativeDB.ts`, `multiSystemEngine.ts`)**：
   - 修復 `globals.css` 日夜間主題缺失之 `--accent-indigo`、`--accent-indigo-bg`、`--bg-elevated`、`--bg-muted`、`--border-soft` 語意變數，根治西方五脈能量條、靛藍圓點與反證框線在部分裝置無法顯示的問題。
   - 於 `CrossVerificationPanel.tsx` 首屏新增「**六維東西共振雷達圖（SVG）**」與免付費解鎖的「**給你的十脈白話命理全書**」（涵蓋核心底牌、事業財富實戰節奏、感情人際邊界、流年時間軸與身心回血＋4 項年度必做檢核點）。

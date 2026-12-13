@@ -1,3 +1,4 @@
+import { calculateAstrocartography, calculateQizhengSiyu } from "./qizhengAndAcgEngine";
 import * as Astronomy from "astronomy-engine";
 import { ASTRO_HOUSES_DB } from "../data/astroAndHumanDesignDB";
 import type {
@@ -597,7 +598,7 @@ export function calculateNatalChart(input: BirthInput): NatalChartResult {
     retrogradeRadar,
   };
 
-  return {
+  const baseChart: NatalChartResult = {
     sunSign: sun.sign,
     moonSign: moon.sign,
     ascendantSign: ascSignObj.name,
@@ -610,5 +611,11 @@ export function calculateNatalChart(input: BirthInput): NatalChartResult {
     bigThreeSummary: `太陽【${sun.sign} ${sun.degreeInSign}°】（核心自我）× 月亮【${moon.sign} ${moon.degreeInSign}°】（內在情緒）× 上升【${ascSignObj.name} ${ascSignObj.degreeInSign}°】（外顯氣場與人生起點）。`,
     dominantElementNote: `${elDesc[dominantEl]}；相對較弱的元素為【${weakestEl}象】，可透過團隊互補或刻意練習補強。`,
     liveTransits,
+  };
+
+  return {
+    ...baseChart,
+    qizhengSiyu: calculateQizhengSiyu(input, baseChart),
+    astrocartography: calculateAstrocartography(input),
   };
 }

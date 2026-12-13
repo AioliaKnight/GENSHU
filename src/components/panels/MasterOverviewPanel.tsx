@@ -31,6 +31,8 @@ import { matchZiWeiClassicalVerses } from "@/lib/data/ziweiClassicsCanonDB";
 import { analyzeAstroClassics } from "@/lib/data/astroClassicsCanonDB";
 import { lookupGeneKey } from "@/lib/data/geneKeys64DB";
 import { OverviewChapterModal, OverviewClassicDossierModal } from "@/components/panels/overview/OverviewModals";
+import { DestinyShareCardModal } from "@/components/common/DestinyShareCardModal";
+import { EvidenceDrawerBadge } from "@/components/common/EvidenceDrawerBadge";
 import {
   AlertTriangle,
   ArrowRight,
@@ -186,6 +188,7 @@ export function MasterOverviewPanel({
   const [classicDossierOpen, setClassicDossierOpen] = useState(false);
   const [strategySubTab, setStrategySubTab] = useState<"roadmap" | "quarters" | "wealth" | "protocol">("roadmap");
   const [copied, setCopied] = useState(false);
+  const [shareCardOpen, setShareCardOpen] = useState(false);
 
   const activeAxis =
     syn.radarAxes.find((a) => a.key === selectedAxisKey) || syn.radarAxes[0];
@@ -378,6 +381,15 @@ export function MasterOverviewPanel({
             </button>
             <button
               type="button"
+              onClick={() => setShareCardOpen(true)}
+              className="text-xs px-2.5 py-1.5 rounded-lg pill-indigo font-semibold flex items-center gap-1 cursor-pointer"
+              title="生成高解析命格金句分享卡 PNG"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>金句卡</span>
+            </button>
+            <button
+              type="button"
               onClick={() => window.print()}
               className="text-xs px-2.5 py-1.5 rounded-lg pill-gold font-semibold flex items-center gap-1 cursor-pointer"
             >
@@ -420,6 +432,63 @@ export function MasterOverviewPanel({
               <h2 className="font-serif-editorial text-2xl sm:text-[30px] font-bold tracking-[0.06em] leading-snug text-[var(--text-main)]">
                 {syn.archetypeTitle}
               </h2>
+              {(data.bazi.trueSolar.dstApplied?.active ||
+                data.bazi.trueSolar.boundaryGuard?.nearShichenBoundary) && (
+                <div className="rounded-xl surface-elevated border border-[var(--accent-gold)]/40 px-3.5 py-2.5 text-xs space-y-1">
+                  {data.bazi.trueSolar.dstApplied?.active && (
+                    <div className="flex items-start gap-1.5 text-[var(--text-main)]">
+                      <ShieldAlert className="w-3.5 h-3.5 tone-gold shrink-0 mt-0.5" />
+                      <span>
+                        <strong>{data.bazi.trueSolar.dstApplied.region}：</strong>
+                        {data.bazi.trueSolar.dstApplied.note}
+                      </span>
+                    </div>
+                  )}
+                  {data.bazi.trueSolar.boundaryGuard?.warning && (
+                    <div className="flex items-start gap-1.5 text-[var(--text-main)]">
+                      <AlertTriangle className="w-3.5 h-3.5 tone-cinnabar shrink-0 mt-0.5" />
+                      <span>{data.bazi.trueSolar.boundaryGuard.warning}</span>
+                    </div>
+                  )}
+                </div>
+              )}
+              <EvidenceDrawerBadge
+                label="查看全盤定調依據"
+                nodes={[
+                  {
+                    id: "ev-bazi",
+                    system: "子平八字",
+                    factor: `${data.bazi.dayMaster.gan}${data.bazi.dayMaster.element}・${data.bazi.dayMaster.strengthLabel}`,
+                    ruleCode: "BZ-DM-01",
+                    basis: `真太陽時 ${data.bazi.trueSolar.trueSolarTime}（${data.bazi.trueSolar.shichenName}），喜用：${data.bazi.dayMaster.xiYong.join("、")}。`,
+                    polarity: "support",
+                  },
+                  {
+                    id: "ev-ziwei",
+                    system: "紫微斗數",
+                    factor: `${data.ziwei.fiveElementsClass}・${data.ziwei.palaces.find((p) => p.name.includes("命"))?.majorStars.map((s) => s.name).join("／") || "命宮借星"}`,
+                    ruleCode: "ZW-MG-02",
+                    basis: `${data.ziwei.fiveElementsClass}，${data.meta.targetYear}年流年四化聯動全盤十二宮。`,
+                    polarity: "neutral",
+                  },
+                  {
+                    id: "ev-astro",
+                    system: "西洋星盤",
+                    factor: `太陽${data.natalChart.sunSign}・月亮${data.natalChart.moonSign}・上升${data.natalChart.ascendantSign}`,
+                    ruleCode: "AS-B3-03",
+                    basis: `NASA VSOP87 星曆實算；七政四餘星氣：${data.natalChart.qizhengSiyu?.regime || "中和守成"}。`,
+                    polarity: "support",
+                  },
+                  {
+                    id: "ev-hd",
+                    system: "人類圖",
+                    factor: `${data.humanDesign.type}・${data.humanDesign.profile}・${data.humanDesign.authority}`,
+                    ruleCode: "HD-AU-04",
+                    basis: `策略「${data.humanDesign.strategy}」${data.humanDesign.variables?.code ? `，四箭頭變數 ${data.humanDesign.variables.code}` : ""}。`,
+                    polarity: "support",
+                  },
+                ]}
+              />
 
               {/* Classical Poetic Couplet */}
               <div className="editorial-callout callout-cinnabar space-y-1.5">
@@ -1817,6 +1886,12 @@ export function MasterOverviewPanel({
         onOpenChange={setClassicDossierOpen}
         userName={userName}
         data={data}
+      />
+      <DestinyShareCardModal
+        open={shareCardOpen}
+        onOpenChange={setShareCardOpen}
+        analysis={data}
+        userName={userName || "緣主"}
       />
     </div>
   );

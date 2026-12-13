@@ -746,6 +746,63 @@ await test("21. User-Oriented Ten-System Life Synthesis & Vernacular Text Divers
   );
 });
 
+await test("22. GitHub 2026 Expansion: Qizheng Siyu, Astrocartography ACG, Historical DST/Boundary Guard, Yangzhai Gua & 3-System Compatibility", async () => {
+  const { computeTrueSolarTime } = await import("@/lib/engines/trueSolarTime");
+  const { runUnifiedAnalysis, calculateCompatibility } = await import("@/lib/engines/multiSystemEngine");
+  const { evaluateYangzhaiGua } = await import("@/lib/engines/yangzhaiGuaEngine");
+
+  // 1. Historical Taiwan DST (1979-08-15 in Taipei -> -60 min) + Shichen boundary guard
+  const dstTest = computeTrueSolarTime("1979-08-15", "14:00", 121.56, 8);
+  assert.equal(dstTest.dstApplied?.active, true, "Taiwan 1979 summer must trigger historical DST -60 min");
+  assert.equal(dstTest.dstApplied?.offsetMin, -60, "Historical DST offset must be -60 min");
+
+  const boundaryTest = computeTrueSolarTime("1992-08-15", "22:55", 120.0, 8);
+  assert.equal(typeof boundaryTest.boundaryGuard?.minutesToEdge, "number", "Boundary guard must compute minutesToEdge");
+
+  // 2. Qizheng Siyu (11 bodies: 7 luminaries + 4 shadow points) & Astrocartography ACG
+  const res = runUnifiedAnalysis(sampleInput);
+  assert.equal(res.natalChart.qizhengSiyu?.bodies.length, 11, "Qizheng Siyu must compute 7 luminaries + 4 shadow points");
+  assert.ok(Boolean(res.natalChart.qizhengSiyu?.mingDuMansion), "Qizheng Siyu must compute MingDu 28-mansion");
+  assert.equal(res.natalChart.astrocartography?.lines.length, 6, "Astrocartography must compute 6 planetary MC/IC lines");
+
+  // 3. Yijing Yangzhai 64-Gua Role x Direction
+  const yzExact = evaluateYangzhaiGua("qian", "qian");
+  assert.equal(yzExact.hexagramName, "乾為天", "Father in NW must yield 乾為天");
+  assert.equal(yzExact.status, "名位得正", "Matched role & direction must be 名位得正");
+
+  // 4. 3-System Compatibility (BaZi + ZiWei Mutual SiHua + Western Synastry)
+  const compat = calculateCompatibility(sampleInput, {
+    ...sampleInput,
+    name: "林雅婷",
+    date: "1996-11-05",
+    time: "21:15",
+    gender: "female",
+  });
+  assert.ok((compat.ziweiMutualSiHua?.aToB.length ?? 0) >= 1, "Compatibility must compute ZiWei mutual SiHua A->B");
+  assert.ok(Boolean(compat.westernSynastry?.summary), "Compatibility must compute Western Synastry summary");
+  assert.ok(Boolean(compat.overallAdvice), "Compatibility must provide 3-system overallAdvice");
+});
+
+await test("23. Tone & Anti-Determinism / Zero Dev-Leak Regression Audit", async () => {
+  const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
+  const res = runUnifiedAnalysis(sampleInput);
+  const proseCorpus = [
+    res.masterSynthesis.archetypeTitle,
+    res.masterSynthesis.honestVerdict?.decisiveConclusion || "",
+    res.crossVerification.executiveSummary,
+    res.crossVerification.userLifeSynthesis?.coreEdge || "",
+    res.crossVerification.userLifeSynthesis?.wealthAndCareerPlaybook || "",
+    res.crossVerification.userLifeSynthesis?.loveAndSocialGuide || "",
+    res.natalChart.qizhengSiyu?.plainSummary || "",
+    res.natalChart.astrocartography?.headline || "",
+  ].join("\n");
+
+  const forbiddenFatalism = ["必然破產", "注定離婚", "必死無疑", "命中注定失敗", "undefined", "NaN", "[object Object]"];
+  for (const bad of forbiddenFatalism) {
+    assert.equal(proseCorpus.includes(bad), false, `Output prose must not contain forbidden token: ${bad}`);
+  }
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

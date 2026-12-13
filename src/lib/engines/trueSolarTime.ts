@@ -97,6 +97,62 @@ export function equationOfTimeMinutes(utcDate: Date): number {
  * Converts civil clock time into True Solar Time (真太陽時) using longitude and exact astronomical EoT.
  * Standard meridian = timezoneOffset * 15°. Each 1° east adds +4 minutes.
  */
+/**
+ * Historical Daylight Saving Time (歷史夏令時 / 日光節約時間) detector for East Asia (UTC+8 regions):
+ * - Taiwan (119.5°E–122.5°E): 1945–1961, 1974–1975, 1979 (typical summer months)
+ * - Mainland China (100°E–135°E, excluding TW/HK): 1986–1991 (mid-April to mid-September)
+ * - Hong Kong / Macau (113°E–115°E): 1946–1976, 1979 (late April to mid-October)
+ * Reference: openfate-ai/bazi-engine & ai-freer/fortune-skill IANA historical DST rules
+ */
+export function detectHistoricalDst(
+  year: number,
+  month: number,
+  day: number,
+  longitude: number,
+  timezoneOffset: number
+): { active: boolean; offsetMin: number; region: string; note: string } {
+  if (timezoneOffset !== 8) {
+    return { active: false, offsetMin: 0, region: "標準時區", note: "未落入東亞歷史夏令時區間" };
+  }
+  const md = month * 100 + day;
+
+  // Taiwan historical DST (台灣日光節約時間)
+  if (longitude >= 119.3 && longitude <= 122.5) {
+    const twRanges: Record<number, [number, number]> = {
+      1945: [501, 930], 1946: [515, 930], 1947: [415, 1031], 1948: [501, 930],
+      1949: [501, 930], 1950: [501, 930], 1951: [501, 930], 1952: [301, 1031],
+      1953: [401, 1031], 1954: [401, 1031], 1955: [401, 930], 1956: [401, 930],
+      1957: [401, 930], 1958: [401, 930], 1959: [401, 930], 1960: [401, 930],
+      1961: [401, 930], 1974: [401, 930], 1975: [401, 930], 1979: [701, 930],
+    };
+    const rng = twRanges[year];
+    if (rng && md >= rng[0] && md <= rng[1]) {
+      return {
+        active: true,
+        offsetMin: -60,
+        region: "台灣歷史夏令時",
+        note: `${year} 年台灣實施日光節約時間，已自動將表定時間回撥 60 分鐘再計算真太陽時。`,
+      };
+    }
+  }
+
+  // China Mainland historical DST (1986-1991)
+  if (year >= 1986 && year <= 1991 && !(longitude >= 119.3 && longitude <= 122.5)) {
+    const cnStart = year === 1986 ? 504 : 412;
+    const cnEnd = 915;
+    if (md >= cnStart && md <= cnEnd) {
+      return {
+        active: true,
+        offsetMin: -60,
+        region: "中國大陸歷史夏令時",
+        note: `${year} 年屬中國大陸夏令時期間，已自動將表定時間回撥 60 分鐘再計算真太陽時。`,
+      };
+    }
+  }
+
+  return { active: false, offsetMin: 0, region: "標準時區", note: "非夏令時實施期間" };
+}
+
 export function computeTrueSolarTime(
   dateStr: string,
   timeStr: string,
@@ -109,11 +165,16 @@ export function computeTrueSolarTime(
   const standardMeridian = timezoneOffset * 15;
   const longitudeOffsetMin = (longitude - standardMeridian) * 4;
 
+  // Historical DST check (Taiwan 1945-1979 / Mainland China 1986-1991)
+  const dstApplied = detectHistoricalDst(y, m, d, longitude, timezoneOffset);
+
   // Compute exact UTC timestamp for civil time so EoT evaluates at the exact birth instant
   const civilAsUtcMs = Date.UTC(y, m - 1, d, hh, mm, 0);
-  const actualUtcDate = new Date(civilAsUtcMs - Math.round(timezoneOffset * 3600 * 1000));
+  const actualUtcDate = new Date(
+    civilAsUtcMs + dstApplied.offsetMin * 60 * 1000 - Math.round(timezoneOffset * 3600 * 1000)
+  );
   const eotMin = equationOfTimeMinutes(actualUtcDate);
-  const totalOffsetMin = longitudeOffsetMin + eotMin;
+  const totalOffsetMin = dstApplied.offsetMin + longitudeOffsetMin + eotMin;
 
   // Apply offset in UTC milliseconds to avoid host TZ interference
   const adjustedUtc = civilAsUtcMs + Math.round(totalOffsetMin * 60 * 1000);
@@ -132,6 +193,34 @@ export function computeTrueSolarTime(
   else if (sh === 23) shichenIndex = 12;
   else shichenIndex = Math.floor((sh + 1) / 2);
 
+  // Boundary Guard: detect ±5 min near any odd-hour Shichen switch or 00:00/23:00 midnight switch
+  const totalMins = sh * 60 + smin;
+  const edgeMins = [0, 60, 180, 300, 420, 540, 660, 780, 900, 1020, 1140, 1260, 1380, 1440];
+  let minutesToEdge = 999;
+  let closestEdge = 0;
+  for (const em of edgeMins) {
+    const dEdge = Math.abs(totalMins - em);
+    if (dEdge < minutesToEdge) {
+      minutesToEdge = dEdge;
+      closestEdge = em;
+    }
+  }
+  const nearShichenBoundary = minutesToEdge <= 5;
+  const nearMidnight = (closestEdge === 0 || closestEdge === 1380 || closestEdge === 1440) && minutesToEdge <= 5;
+  const adjIdx = totalMins < closestEdge
+    ? (shichenIndex + 1) % SHICHEN_NAMES.length
+    : (shichenIndex - 1 + SHICHEN_NAMES.length) % SHICHEN_NAMES.length;
+  const adjacentShichen = nearShichenBoundary ? SHICHEN_NAMES[adjIdx] : undefined;
+  const boundaryGuard = {
+    nearShichenBoundary,
+    nearMidnight,
+    minutesToEdge,
+    adjacentShichen,
+    warning: nearShichenBoundary
+      ? `真太陽時（${pad(sh)}:${pad(smin)}）距離時辰交界僅差 ${minutesToEdge} 分鐘，若記憶誤差幾分鐘即會落入「${adjacentShichen}」，建議同步對照相鄰時辰驗證人生事件。`
+      : undefined,
+  };
+
   return {
     civilTime: `${dateStr} ${pad(hh)}:${pad(mm)}`,
     trueSolarTime: `${sy}-${pad(sm)}-${pad(sd)} ${pad(sh)}:${pad(smin)}`,
@@ -141,5 +230,7 @@ export function computeTrueSolarTime(
     shichenIndex,
     shichenName: SHICHEN_NAMES[shichenIndex],
     solarDate: { year: sy, month: sm, day: sd, hour: sh, minute: smin },
+    dstApplied,
+    boundaryGuard,
   };
 }

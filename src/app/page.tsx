@@ -269,7 +269,9 @@ export default function HomePage() {
           Boolean(cached?.numerology?.pinnacles?.length) &&
           Boolean(cached?.vedicNakshatra?.vimshottari?.antardashaRuler) &&
           Boolean(cached?.annualProfection?.lordActivationAdvice) &&
-          Boolean(cached?.crossVerification?.userLifeSynthesis?.coreEdge)
+          Boolean(cached?.crossVerification?.userLifeSynthesis?.coreEdge) &&
+          Boolean(cached?.natalChart?.qizhengSiyu?.mingDuMansion) &&
+          Boolean(cached?.natalChart?.astrocartography?.lines?.length)
       );
       if (cached && isFreshSchema) {
         setAnalysis(cached);
@@ -1220,6 +1222,7 @@ export default function HomePage() {
                       data={analysis}
                       tier={tier}
                       onUpgradeClick={() => setShowPricing(true)}
+                      savedProfiles={savedProfiles}
                     />
                   )}
                 </>

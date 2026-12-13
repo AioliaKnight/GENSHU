@@ -1,0 +1,161 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { toast } from "sonner";
+import type { UnifiedAnalysisResponse } from "@/lib/types";
+import {
+  renderDestinyShareCardDataUrl,
+  type ShareCardTheme,
+} from "@/lib/engines/shareCardRenderer";
+import { AppDialog } from "@/components/common/AppDialog";
+import { Download, EyeOff, Moon, Share2, Sparkles, Sun } from "lucide-react";
+
+export function DestinyShareCardModal({
+  open,
+  onOpenChange,
+  analysis,
+  userName,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  analysis: UnifiedAnalysisResponse;
+  userName?: string;
+}) {
+  const [theme, setTheme] = useState<ShareCardTheme>("obsidian");
+  const [anonymous, setAnonymous] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState<string>("");
+
+  useEffect(() => {
+    if (!open) return;
+    try {
+      const url = renderDestinyShareCardDataUrl(analysis, {
+        theme,
+        anonymous,
+        userName,
+      });
+      setPreviewUrl(url);
+    } catch {
+      toast.error("生成分享卡失敗，請稍後重試");
+    }
+  }, [open, analysis, theme, anonymous, userName]);
+
+  const handleDownload = () => {
+    if (!previewUrl) return;
+    const link = document.createElement("a");
+    link.href = previewUrl;
+    link.download = `天機玄樞-命格金句卡-${analysis.meta.targetYear}.png`;
+    link.click();
+    toast.success("已下載高解析命格金句分享卡 PNG");
+  };
+
+  const handleNativeShare = async () => {
+    if (!previewUrl) return;
+    try {
+      const res = await fetch(previewUrl);
+      const blob = await res.blob();
+      const file = new File([blob], `mingli-card-${analysis.meta.targetYear}.png`, {
+        type: "image/png",
+      });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          title: "天機玄樞 · 東西十脈命格金句卡",
+          text: "我的十脈命格金句卡（天機玄樞 MingLi Studio）",
+          files: [file],
+        });
+        return;
+      }
+      handleDownload();
+    } catch {
+      // User cancelled share sheet
+    }
+  };
+
+  return (
+    <AppDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title="生成命格金句分享卡"
+      description="僅輸出精華金句與核心標籤（保護完整報告隱私），支援一鍵存圖或分享至社群限動"
+      icon={<Sparkles className="w-4 h-4" />}
+      maxWidthClass="sm:max-w-lg"
+    >
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="inline-flex p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] gap-1">
+            <button
+              type="button"
+              onClick={() => setTheme("obsidian")}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer ${
+                theme === "obsidian"
+                  ? "surface-card text-[var(--text-main)] border border-[var(--border-strong)]/60"
+                  : "text-[var(--text-muted)]"
+              }`}
+            >
+              <Moon className="w-3.5 h-3.5 tone-gold" />
+              玄玉黑金箔
+            </button>
+            <button
+              type="button"
+              onClick={() => setTheme("parchment")}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer ${
+                theme === "parchment"
+                  ? "surface-card text-[var(--text-main)] border border-[var(--border-strong)]/60"
+                  : "text-[var(--text-muted)]"
+              }`}
+            >
+              <Sun className="w-3.5 h-3.5 tone-gold" />
+              月白宣紙
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setAnonymous((v) => !v)}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer border transition-colors ${
+              anonymous
+                ? "pill-jade border-transparent"
+                : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)]"
+            }`}
+          >
+            <EyeOff className="w-3.5 h-3.5" />
+            {anonymous ? "已隱藏姓名" : "匿名保護"}
+          </button>
+        </div>
+
+        <div className="rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-elevated)] flex items-center justify-center p-2">
+          {previewUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={previewUrl}
+              alt="天機玄樞命格金句分享卡預覽"
+              className="w-full max-w-[340px] rounded-xl shadow-md"
+            />
+          ) : (
+            <div className="h-[360px] flex items-center justify-center text-xs text-[var(--text-muted)]">
+              正在繪製高解析卡片…
+            </div>
+          )}
+        </div>
+
+        <div className="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onClick={handleDownload}
+            className="min-h-[44px] rounded-xl surface-card border border-[var(--border-strong)] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+          >
+            <Download className="w-4 h-4 tone-gold" />
+            下載 PNG 圖檔
+          </button>
+          <button
+            type="button"
+            onClick={handleNativeShare}
+            className="min-h-[44px] rounded-xl btn-imperial text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+          >
+            <Share2 className="w-4 h-4" />
+            立即分享卡片
+          </button>
+        </div>
+      </div>
+    </AppDialog>
+  );
+}

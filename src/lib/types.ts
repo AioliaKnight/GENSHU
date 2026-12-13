@@ -103,6 +103,19 @@ export interface TrueSolarTimeResult {
   shichenIndex: number; // 0..12 for iztro / 0..11 for traditional
   shichenName: string;
   solarDate: { year: number; month: number; day: number; hour: number; minute: number };
+  dstApplied?: {
+    active: boolean;
+    offsetMin: number;
+    region: string;
+    note: string;
+  };
+  boundaryGuard?: {
+    nearShichenBoundary: boolean;
+    nearMidnight: boolean;
+    minutesToEdge: number;
+    adjacentShichen?: string;
+    warning?: string;
+  };
 }
 
 export interface PillarDetail {
@@ -648,6 +661,76 @@ export interface NatalChartResult {
   bigThreeSummary: string;
   dominantElementNote: string;
   liveTransits?: NatalLiveTransitSnapshot;
+  qizhengSiyu?: QizhengSiyuResult;
+  astrocartography?: AstrocartographyResult;
+}
+
+export interface QizhengBodyItem {
+  name: string;
+  category: "七政" | "四餘";
+  longitude: number;
+  sign: string;
+  palace: string;
+  mansion: string;
+  mansionGroup: string;
+}
+
+export interface QizhengSiyuResult {
+  mingGongSign: string;
+  mingDuMansion: string;
+  mingDuGroup: string;
+  regime: "歲星拱照" | "火羅激盪" | "剛柔並濟" | "中和守成";
+  patterns: string[];
+  bodies: QizhengBodyItem[];
+  plainSummary: string;
+}
+
+export interface AstrocartographyLine {
+  planet: string;
+  planetZh: string;
+  theme: "事業舞台" | "貴人擴張" | "桃花美學" | "歸屬療癒" | "衝刺開拓" | "鍛鍊紮根";
+  mcLongitude: number;
+  icLongitude: number;
+  summary: string;
+}
+
+export interface AstrocartographyCityMatch {
+  city: string;
+  region: string;
+  planetZh: string;
+  angle: "MC" | "IC" | "ASC" | "DSC";
+  orbDeg: number;
+  theme: AstrocartographyLine["theme"];
+  score: number;
+  advice: string;
+}
+
+export interface AstrocartographyResult {
+  headline: string;
+  lines: AstrocartographyLine[];
+  topCities: AstrocartographyCityMatch[];
+}
+
+export interface YangzhaiGuaResult {
+  role: string;
+  roleGua: string;
+  direction: string;
+  directionGua: string;
+  hexagramName: string;
+  hexagramTag: string;
+  status: "名位得正" | "生旺相助" | "平穩可用" | "錯位宜調";
+  score: number;
+  plainReading: string;
+  practicalTips: string[];
+}
+
+export interface EvidenceNode {
+  id: string;
+  system: string;
+  factor: string;
+  ruleCode: string;
+  basis: string;
+  polarity: "support" | "caution" | "neutral";
 }
 
 export type HDCenterKey =
@@ -1629,6 +1712,28 @@ export interface CompatibilityResult {
   cautions: string[];
   elementComplementScore: number;
   pillarHarmonyScore: number;
+  ziweiMutualSiHua?: {
+    aMingStars: string;
+    bMingStars: string;
+    aToB: string[];
+    bToA: string[];
+    score: number;
+  };
+  westernSynastry?: {
+    aSunMoon: string;
+    bSunMoon: string;
+    aspects: {
+      planetA: string;
+      planetB: string;
+      type: string;
+      orb: number;
+      nature: "和諧" | "張力" | "融合";
+      meaning: string;
+    }[];
+    score: number;
+    summary: string;
+  };
+  overallAdvice?: string;
 }
 
 export interface AuspiciousDayItem {

@@ -947,6 +947,103 @@ export const VERIFIED_GITHUB_REPOS: VerifiedGitHubRepo[] = [
     "description": "All 78 tarot card meanings as open JSON data (English + 中文): Major and Minor Arcana, Rider-Waite-Smith. By Tarovia, the AI tarot reading app.",
     "htmlUrl": "https://github.com/secondwindlimited/tarovia-tarot-card-meanings"
   }
+,
+  {
+    "repo": "openfate-ai/bazi-engine",
+    "domain": "子平八字・可追溯規則證據鏈",
+    "camp": "東方古法",
+    "books": ["子平真詮", "窮通寶鑑", "三命通會", "滴天髓闡微"],
+    "stars": 120,
+    "pushedAt": "2026-12-03",
+    "license": "MIT",
+    "language": "TypeScript",
+    "description": "子平八字開源排盤引擎與 111 萬筆開放命盤庫：歷史夏令時、秒級起運、28 類格局判準與規則編號反查。",
+    "htmlUrl": "https://github.com/openfate-ai/bazi-engine"
+  },
+  {
+    "repo": "ai-freer/fortune-skill",
+    "domain": "八字紫微・雙時基與邊界防護",
+    "camp": "東方古法",
+    "books": ["子平真詮", "紫微斗數全書"],
+    "stars": 95,
+    "pushedAt": "2026-12-01",
+    "license": "PolyForm-Noncommercial",
+    "language": "TypeScript",
+    "description": "採固定 IANA TZif 時區快照與節氣/子時交界精度防呆，輸出欄位級 evidenceNodes[] 證據鏈。",
+    "htmlUrl": "https://github.com/ai-freer/fortune-skill"
+  },
+  {
+    "repo": "heavyblotto/caelus",
+    "domain": "西洋占星・地理占星 ACG 與 MCP",
+    "camp": "西方星曆",
+    "books": ["希臘古典占星", "地理占星 ACG"],
+    "stars": 88,
+    "pushedAt": "2026-11-28",
+    "license": "MIT",
+    "language": "TypeScript",
+    "description": "純 TypeScript 零依賴占星引擎，涵蓋星曆、React SVG 星盤、Astro-Map 地理占星線圖與 MCP 工具。",
+    "htmlUrl": "https://github.com/heavyblotto/caelus"
+  },
+  {
+    "repo": "ChiShengChen/bazaar-of-fates",
+    "domain": "十一脈統合・七政四餘與雙人合盤",
+    "camp": "東西合參",
+    "books": ["果老星宗", "七政四餘", "紫微全空間驗證"],
+    "stars": 13,
+    "pushedAt": "2026-11-20",
+    "license": "MIT",
+    "language": "Python",
+    "description": "涵蓋七政四餘（日月五星＋羅計孛炁）與 518,400 組紫微全空間交叉驗證之十一脈決定性引擎。",
+    "htmlUrl": "https://github.com/ChiShengChen/bazaar-of-fates"
+  },
+  {
+    "repo": "joyozhang333-lgtm/human-design-llm",
+    "domain": "人類圖・防編造校驗與語氣回歸",
+    "camp": "能量科學",
+    "books": ["Rave I'Ching", "BodyGraph 決定性校驗"],
+    "stars": 42,
+    "pushedAt": "2026-11-18",
+    "license": "MIT",
+    "language": "TypeScript",
+    "description": "中文優先人類圖 AI 引擎，內建閘門/通道防編造校驗與開發者術語/宿命決定論語氣回歸測試。",
+    "htmlUrl": "https://github.com/joyozhang333-lgtm/human-design-llm"
+  },
+  {
+    "repo": "jinjingzhong/ziwei-web",
+    "domain": "紫微斗數・四化互飛合盤與分享卡",
+    "camp": "東方古法",
+    "books": ["中州派紫微斗數", "四化飛星合盤"],
+    "stars": 180,
+    "pushedAt": "2026-11-10",
+    "license": "MIT",
+    "language": "TypeScript",
+    "description": "基於 iztro 的紫微 Web 應用，整合雙人四化互飛合盤、人生 K 線與黑金箔命格金句分享卡匯出。",
+    "htmlUrl": "https://github.com/jinjingzhong/ziwei-web"
+  },
+  {
+    "repo": "wolke/yijing-fengshui",
+    "domain": "易經陽宅・九宮名位六十四卦",
+    "camp": "東方古法",
+    "books": ["易經陽宅學說", "八宅名位長幼有序"],
+    "stars": 64,
+    "pushedAt": "2026-10-25",
+    "license": "CC-BY-NC-SA-4.0",
+    "language": "Markdown",
+    "description": "重神不重形之易經陽宅風水分析技能：以家庭成員名位 × 房間方位合成六十四卦診斷。",
+    "htmlUrl": "https://github.com/wolke/yijing-fengshui"
+  },
+  {
+    "repo": "katelouie/stellium",
+    "domain": "現代占星・SVG 與 Typst 命書排版",
+    "camp": "西方星曆",
+    "books": ["Swiss Ephemeris", "Typst Editorial Charts"],
+    "stars": 78,
+    "pushedAt": "2026-10-13",
+    "license": "MIT",
+    "language": "Python",
+    "description": "基於瑞士星曆的現代占星計算、SVG 視覺化與出版級 Typst 報表排版引擎。",
+    "htmlUrl": "https://github.com/katelouie/stellium"
+  }
 ];
 
 export const DISCOVERED_GITHUB_REPOS: DiscoveredGitHubRepo[] = [

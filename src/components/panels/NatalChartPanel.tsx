@@ -21,6 +21,7 @@ import {
 } from "@/lib/engines/astroDeepAnalysisEngine";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { RetrogradeRadarCard } from "@/components/panels/astro/RetrogradeRadarCard";
+import { QizhengAcgSection } from "@/components/panels/astro/QizhengAcgSection";
 import { MotionStaggerGrid, MotionStaggerItem } from "@/components/common/MotionPrimitives";
 import {
   Award,
@@ -66,7 +67,7 @@ const EL_PILL: Record<"火" | "土" | "風" | "水", string> = {
 };
 
 type AspectFilter = "all" | "focused" | "harmony" | "tension";
-type AstroDeskTab = "commentary" | "dignities" | "patterns" | "lots_firdaria" | "timing";
+type AstroDeskTab = "commentary" | "dignities" | "patterns" | "lots_firdaria" | "timing" | "qizheng_acg";
 
 const ASPECT_SHORT_GLYPH: Record<NatalAspect["type"], { glyph: string; tone: string }> = {
   合相: { glyph: "☌", tone: "tone-gold" },
@@ -1076,6 +1077,7 @@ export function NatalChartPanel({
               ["patterns", "相位格局・矩陣", Grid3X3],
               ["lots_firdaria", "希臘點・法達星限", Clock],
               ["timing", "歲運・印度月宿", Layers],
+              ["qizheng_acg", "地理占星・七政四餘", Compass],
             ] as const
           ).map(([k, lbl, Icon]) => {
             const active = deskTab === k;
@@ -1804,6 +1806,20 @@ export function NatalChartPanel({
               </div>
             )}
           </motion.div>
+            {deskTab === "qizheng_acg" && (
+              <motion.div
+                key="qizheng_acg"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22 }}
+              >
+                <QizhengAcgSection
+                  qizhengSiyu={chart.qizhengSiyu}
+                  astrocartography={chart.astrocartography}
+                />
+              </motion.div>
+            )}
         </AnimatePresence>
       </section>
 

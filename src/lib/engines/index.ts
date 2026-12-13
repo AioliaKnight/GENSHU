@@ -1,0 +1,36 @@
+/**
+ * MingLi Studio — Unified Engine Barrel Export
+ * Organized by domain boundary for clean architecture & discoverability.
+ */
+
+// 1. Time & Astronomical Normalization
+export * from "./trueSolarTime";
+
+// 2. Eastern Classical Metaphysics
+export * from "./baziEngine";
+export * from "./ziweiEngine";
+export * from "./nameologyEngine";
+export * from "./liuyaoEngine";
+export * from "./meihuaEngine";
+export * from "./qimenLiveEngine";
+export * from "./fengShuiAndCyclesEngine";
+export * from "./yangzhaiGuaEngine";
+
+// 3. Western & Cross-Tradition Astral / Energetic Systems
+export * from "./natalChartEngine";
+export * from "./astroDeepAnalysisEngine";
+export * from "./qizhengAndAcgEngine";
+export * from "./humanDesignEngine";
+export * from "./tarotEngine";
+export * from "./runesEngine";
+export * from "./bindruneEngine";
+export * from "./kabbalahGematriaEngine";
+
+// 4. Multi-System Synthesis, Transits & Visual Renderers
+export * from "./multiSystemEngine";
+export * from "./overallSynthesisEngine";
+export * from "./personalProfileEngine";
+export * from "./monthlyTransitEngine";
+export * from "./crystalBraceletEngine";
+export * from "./crystalBraceletRenderer";
+export * from "./shareCardRenderer";
