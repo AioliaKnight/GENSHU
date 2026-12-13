@@ -11,6 +11,7 @@ import {
   type SephirahId,
   type SephirahNode,
 } from "@/lib/data/kabbalahTreeDB";
+import { SEPHIROTH_PLAIN_DECODER } from "@/lib/data/kabbalahPlainGuideDB";
 import { TAROT_78_DECK } from "@/lib/data/tarot78DB";
 
 export interface NatalSephirahActivation {
@@ -18,8 +19,12 @@ export interface NatalSephirahActivation {
   planetLabel: string;
   planetSign: string;
   planetHouse: number | null;
+  dignityLabel: "入廟／旺相" | "中和運作" | "落陷磨練";
+  aspectCount: number;
   activationScore: number; // 0-100
   statusTag: "核心顯化" | "穩定支撐" | "潛能待啟";
+  plainRole: string;
+  oneLineQuestion: string;
   natalInsight: string;
 }
 
@@ -49,6 +54,7 @@ export interface NatalPartzufArchetype {
 }
 
 export interface NatalKabbalahProfile {
+  timeKnown: boolean;
   dominantSephirah: NatalSephirahActivation;
   quietestSephirah: NatalSephirahActivation;
   activations: NatalSephirahActivation[];
@@ -78,17 +84,42 @@ const SEPHIRAH_PLANET_MAP: Record<
   Exclude<SephirahId, "daath">,
   { planetKey: string; labelZh: string; baseWeight: number }
 > = {
-  kether: { planetKey: "海王星", labelZh: "海王／冥王（原初星雲）", baseWeight: 62 },
-  chokhmah: { planetKey: "天王星", labelZh: "天王星（黃道恆星）", baseWeight: 66 },
-  binah: { planetKey: "土星", labelZh: "土星（邊界結構）", baseWeight: 72 },
-  chesed: { planetKey: "木星", labelZh: "木星（慈悲擴張）", baseWeight: 74 },
-  geburah: { planetKey: "火星", labelZh: "火星（嚴厲決斷）", baseWeight: 72 },
-  tiphareth: { planetKey: "太陽", labelZh: "太陽（靈魂核心）", baseWeight: 82 },
-  netzach: { planetKey: "金星", labelZh: "金星（情感藝術）", baseWeight: 74 },
-  hod: { planetKey: "水星", labelZh: "水星（邏輯思辨）", baseWeight: 74 },
-  yesod: { planetKey: "月亮", labelZh: "月亮（潛意識根基）", baseWeight: 78 },
-  malkuth: { planetKey: "上升", labelZh: "上升／四元素落地", baseWeight: 76 },
+  kether: { planetKey: "海王星", labelZh: "海王／冥王（原初星雲）", baseWeight: 60 },
+  chokhmah: { planetKey: "天王星", labelZh: "天王星（黃道恆星）", baseWeight: 64 },
+  binah: { planetKey: "土星", labelZh: "土星（邊界結構）", baseWeight: 70 },
+  chesed: { planetKey: "木星", labelZh: "木星（慈悲擴張）", baseWeight: 72 },
+  geburah: { planetKey: "火星", labelZh: "火星（嚴厲決斷）", baseWeight: 70 },
+  tiphareth: { planetKey: "太陽", labelZh: "太陽（靈魂核心）", baseWeight: 78 },
+  netzach: { planetKey: "金星", labelZh: "金星（情感藝術）", baseWeight: 72 },
+  hod: { planetKey: "水星", labelZh: "水星（邏輯思辨）", baseWeight: 72 },
+  yesod: { planetKey: "月亮", labelZh: "月亮（潛意識根基）", baseWeight: 75 },
+  malkuth: { planetKey: "上升", labelZh: "上升／四元素落地", baseWeight: 73 },
 };
+
+/** Classical Hellenistic / Golden Dawn Essential Dignities (Domicile + Exaltation vs Detriment + Fall) */
+const PLANET_DIGNITIES: Record<string, { strong: string[]; challenged: string[] }> = {
+  太陽: { strong: ["獅子座", "牡羊座"], challenged: ["水瓶座", "天秤座"] },
+  月亮: { strong: ["巨蟹座", "金牛座"], challenged: ["摩羯座", "天蠍座"] },
+  水星: { strong: ["雙子座", "處女座"], challenged: ["射手座", "雙魚座"] },
+  金星: { strong: ["金牛座", "天秤座", "雙魚座"], challenged: ["天蠍座", "牡羊座", "處女座"] },
+  火星: { strong: ["牡羊座", "天蠍座", "摩羯座"], challenged: ["天秤座", "金牛座", "巨蟹座"] },
+  木星: { strong: ["射手座", "雙魚座", "巨蟹座"], challenged: ["雙子座", "處女座", "摩羯座"] },
+  土星: { strong: ["摩羯座", "水瓶座", "天秤座"], challenged: ["巨蟹座", "獅子座", "牡羊座"] },
+  天王星: { strong: ["水瓶座", "天蠍座"], challenged: ["獅子座", "金牛座"] },
+  海王星: { strong: ["雙魚座", "巨蟹座"], challenged: ["處女座", "摩羯座"] },
+  冥王星: { strong: ["天蠍座", "牡羊座"], challenged: ["金牛座", "天秤座"] },
+};
+
+function evaluatePlanetDignity(
+  planetName: string,
+  sign: string
+): { label: NatalSephirahActivation["dignityLabel"]; delta: number } {
+  const spec = PLANET_DIGNITIES[planetName];
+  if (!spec) return { label: "中和運作", delta: 0 };
+  if (spec.strong.includes(sign)) return { label: "入廟／旺相", delta: 7 };
+  if (spec.challenged.includes(sign)) return { label: "落陷磨練", delta: -5 };
+  return { label: "中和運作", delta: 0 };
+}
 
 const SIGN_ELEMENT_TO_WORLD: Record<string, KabbalahWorldKey> = {
   牡羊座: "atziluth",
@@ -110,14 +141,14 @@ const PARTZUFIM_DB: Record<NatalPartzufArchetype["id"], NatalPartzufArchetype> =
     id: "arich_anpin",
     nameEn: "Arich Anpin",
     nameZh: "長面聖容（原初意志）",
-    sephirotRange: "Keter 王冠",
+    sephirotRange: "Kether 王冠",
     meaning: "自帶高維度宏觀直覺與長遠願景，善於在混亂局勢中看見終局方向。",
   },
   abba: {
     id: "abba",
     nameEn: "Abba",
     nameZh: "聖父原型（創發智慧）",
-    sephirotRange: "Chokmah 智慧・慈悲柱",
+    sephirotRange: "Chokhmah 智慧・慈悲柱",
     meaning: "強於靈感破局、開創新賽道與無中生有的策略火花，需搭配結構化落地夥伴。",
   },
   imma: {
@@ -153,12 +184,15 @@ function resolvePathForMajorNumber(num: number): KabbalahPathDef {
 }
 
 /**
- * Deterministic Natal Kabbalah Tree of Life Engine (GENSHU IA v4.1)
- * Maps NASA VSOP87 natal planets, Soul/Year Tarot Major Arcana & BaZi elements
- * onto the 10 Sephiroth, 22 Paths, Three Pillars, Four Worlds & Lurianic Tikkun.
+ * Deterministic Natal Kabbalah Tree of Life Engine (GENSHU Kabbalah v4.2)
+ * Maps NASA VSOP87 natal planets, Essential Dignities, Natal Aspect Activity,
+ * Soul/Year Tarot Major Arcana & BaZi elements onto the 10 Sephiroth, 22 Paths,
+ * Three Pillars, Four Worlds & Lurianic Tikkun (with unknown birth-time guard).
  */
 export function buildNatalKabbalahProfile(analysis: UnifiedAnalysisResponse): NatalKabbalahProfile {
+  const timeKnown = !analysis.meta?.unknownTimeNotice;
   const planets = analysis.natalChart.planets || [];
+  const aspects = analysis.natalChart.aspects || [];
   const soulCard = analysis.natalTarot.soulCard;
   const yearCard = analysis.natalTarot.yearCard;
   const soulPath = resolvePathForMajorNumber(soulCard.number);
@@ -179,34 +213,59 @@ export function buildNatalKabbalahProfile(analysis: UnifiedAnalysisResponse): Na
               (sid === "kether" && (p.name === "海王星" || p.name === "冥王星"))
           );
 
-    const house = matched?.house ?? (sid === "malkuth" ? 1 : null);
-    const sign = matched?.sign || (sid === "malkuth" ? analysis.natalChart.ascendantSign : analysis.natalChart.sunSign);
+    const house = timeKnown ? (matched?.house ?? (sid === "malkuth" ? 1 : null)) : null;
+    const sign =
+      matched?.sign ||
+      (sid === "malkuth"
+        ? timeKnown
+          ? analysis.natalChart.ascendantSign
+          : analysis.natalChart.sunSign
+        : analysis.natalChart.sunSign);
 
-    let bonus = 0;
-    if (house && angularHouses.has(house)) bonus += 13;
-    else if (house && succedentHouses.has(house)) bonus += 6;
-    if (soulPath.from === sid || soulPath.to === sid) bonus += 10;
-    if (yearPath.from === sid || yearPath.to === sid) bonus += 6;
+    const dignity = evaluatePlanetDignity(matched?.name || spec.planetKey, sign);
+    const aspectCount = matched
+      ? aspects.filter((a) => a.planetA === matched.name || a.planetB === matched.name).length
+      : 0;
+
+    let bonus = dignity.delta + Math.min(8, aspectCount * 2);
+    if (timeKnown && house) {
+      if (angularHouses.has(house)) bonus += 9;
+      else if (succedentHouses.has(house)) bonus += 4;
+    }
+    if (soulPath.from === sid || soulPath.to === sid) bonus += 9;
+    if (yearPath.from === sid || yearPath.to === sid) bonus += 5;
 
     const score = clamp(spec.baseWeight + bonus, 44, 98);
     const statusTag: NatalSephirahActivation["statusTag"] =
       score >= 82 ? "核心顯化" : score >= 68 ? "穩定支撐" : "潛能待啟";
 
-    const houseTxt = house ? `第 ${house} 宮` : "原局軸線";
+    const plain = SEPHIROTH_PLAIN_DECODER[sid];
+    const houseTxt = house ? `第 ${house} 宮` : timeKnown ? "原局軸線" : "時辰未明・以原局原型計";
+    const dignityTagTxt =
+      dignity.label === "入廟／旺相"
+        ? "（行星入廟旺相，顯化流暢）"
+        : dignity.label === "落陷磨練"
+        ? "（行星落陷磨練，越修越見功力）"
+        : "";
+
     const natalInsight =
       statusTag === "核心顯化"
-        ? `${spec.labelZh}落【${sign}・${houseTxt}】高度點亮「${node.zhName}」，為你最自然的能量輸出樞紐（美德：${node.virtue}）。`
+        ? `${spec.labelZh}落【${sign}・${houseTxt}】${dignityTagTxt}，高度點亮「${node.zhName}（${plain.plainRole.split("（")[0]}）」，是你最自然的能量強項。`
         : statusTag === "穩定支撐"
-        ? `${spec.labelZh}於【${sign}・${houseTxt}】穩定運作，平時維持「${node.zhName}」節奏，遇壓力時留意避開「${node.vice}」。`
-        : `${spec.labelZh}於【${sign}・${houseTxt}】偏向內斂蓄能，刻意練習「${node.virtue}」能打開此質點的隱藏槓桿。`;
+        ? `${spec.labelZh}於【${sign}・${houseTxt}】${dignityTagTxt}穩定運作，平時支撐「${plain.plainRole.split("（")[0]}」節奏，壓力時留意避開「${node.vice}」。`
+        : `${spec.labelZh}於【${sign}・${houseTxt}】${dignityTagTxt}偏向內斂蓄能，刻意練習「${node.virtue}」能打開此質點的隱藏槓桿。`;
 
     return {
       sephirah: node,
       planetLabel: spec.labelZh,
       planetSign: sign,
       planetHouse: house,
+      dignityLabel: dignity.label,
+      aspectCount,
       activationScore: score,
       statusTag,
+      plainRole: plain.plainRole,
+      oneLineQuestion: plain.oneLineQuestion,
       natalInsight,
     };
   });
@@ -233,24 +292,24 @@ export function buildNatalKabbalahProfile(analysis: UnifiedAnalysisResponse): Na
   const pillars: NatalKabbalahPillarMetric[] = [
     {
       key: "mercy",
-      labelZh: "慈悲之柱（右柱・擴張）",
+      labelZh: "慈悲之柱（右柱・油門與擴張）",
       labelEn: "Pillar of Mercy (Jachin)",
       pct: Math.round((rawMercy / rawSum) * 100),
-      summary: "主導創發力、慈悲擴張、感性驅動與機會開拓（Chokmah・Chesed・Netzach）。",
+      summary: "主導創發力、慈悲擴張、熱情驅動與機會開拓（智慧・慈悲・勝利）。",
     },
     {
       key: "equilibrium",
-      labelZh: "溫和之柱（中柱・平衡）",
+      labelZh: "溫和之柱（中柱・方向盤與平衡）",
       labelEn: "Pillar of Equilibrium",
       pct: Math.round((rawEq / rawSum) * 100),
-      summary: "主導覺察統合、自我核心、潛意識轉譯與現實落地（Keter・Tiphareth・Yesod・Malkuth）。",
+      summary: "主導覺察統合、自我核心、潛意識轉譯與現實落地（王冠・美麗・基礎・王國）。",
     },
     {
       key: "severity",
-      labelZh: "嚴厲之柱（左柱・結構）",
+      labelZh: "嚴厲之柱（左柱・煞車與結構）",
       labelEn: "Pillar of Severity (Boaz)",
       pct: 100 - Math.round((rawMercy / rawSum) * 100) - Math.round((rawEq / rawSum) * 100),
-      summary: "主導邊界紀律、風險辨識、邏輯建構與果斷取捨（Binah・Gevurah・Hod）。",
+      summary: "主導邊界紀律、風險辨識、邏輯建構與果斷取捨（理解・嚴厲・榮耀）。",
     },
   ];
   const dominantPillar = [...pillars].sort((a, b) => b.pct - a.pct)[0];
@@ -266,8 +325,10 @@ export function buildNatalKabbalahProfile(analysis: UnifiedAnalysisResponse): Na
     const w = SIGN_ELEMENT_TO_WORLD[p.sign];
     if (w) worldCounts[w] += p.name === "太陽" || p.name === "月亮" ? 2 : 1;
   }
-  const ascWorld = SIGN_ELEMENT_TO_WORLD[analysis.natalChart.ascendantSign];
-  if (ascWorld) worldCounts[ascWorld] += 1.5;
+  if (timeKnown) {
+    const ascWorld = SIGN_ELEMENT_TO_WORLD[analysis.natalChart.ascendantSign];
+    if (ascWorld) worldCounts[ascWorld] += 1.5;
+  }
   const worldTotal = Object.values(worldCounts).reduce((s, v) => s + v, 0) || 1;
 
   const worlds: NatalKabbalahWorldMetric[] = FOUR_WORLDS.map((w) => {
@@ -299,13 +360,13 @@ export function buildNatalKabbalahProfile(analysis: UnifiedAnalysisResponse): Na
   const domS = dominantSephirah.sephirah;
   const lowS = quietestSephirah.sephirah;
   const tikkunTitle = `由「${domS.zhName}」引光，補益「${lowS.zhName}」器皿`;
-  const tikkunDiagnosis = `你的本命生命之樹以【${domS.zhName}（${domS.name}，${dominantSephirah.activationScore} 分）】與【${dominantPillar.labelZh.split("（")[0]}】最為明亮，但在【${lowS.zhName}（${lowS.name}，${quietestSephirah.activationScore} 分）】著力較輕。依盧里亞卡巴拉「器皿修復（Tikkun）」觀點，過度單押優勢質點容易陷入「${domS.vice}」失衡；刻意鍛鍊「${lowS.virtue}」能讓整棵生命之樹的能量迴路閉合。`;
+  const tikkunDiagnosis = `你的本命生命之樹以【${domS.zhName}（${domS.name}，${dominantSephirah.activationScore} 分）】與【${dominantPillar.labelZh.split("（")[0]}】最為明亮，但在【${lowS.zhName}（${lowS.name}，${quietestSephirah.activationScore} 分）】著力較輕。白話來說，你最擅長「${dominantSephirah.plainRole.split("（")[0]}」，但若過度單押容易陷入「${domS.vice}」失衡；刻意鍛鍊「${quietestSephirah.plainRole.split("（")[0]}（美德：${lowS.virtue}）」能讓整棵生命之樹的能量迴路閉合。`;
   const tikkunPractice = `今年流年路徑行經【第 ${yearPath.pathNumber} 路徑・${yearPath.tarotZhName}（${SEPHIROTH_MAP[yearPath.from].zhName} ↔ ${SEPHIROTH_MAP[yearPath.to].zhName}）】：先以【${dominantWorld.labelZh.split("（")[0]}】的原生強項開局，每週保留一次檢視「${lowS.zhName}」課題的固定覆盤，把靈感確實轉化為現實成果。`;
 
   const contemplationSteps = [
     {
       stage: "01 · 接地顯化（Malkuth 王國）",
-      sephirahLabel: `上升 ${analysis.natalChart.ascendantSign}`,
+      sephirahLabel: timeKnown ? `上升 ${analysis.natalChart.ascendantSign}` : "現實交付現場",
       prompt: `先檢查眼前生活與工作裡最具體的一件未完成交付，用「${SEPHIROTH_MAP.malkuth.virtue}」把飄浮焦慮落回實體步驟。`,
     },
     {
@@ -315,7 +376,7 @@ export function buildNatalKabbalahProfile(analysis: UnifiedAnalysisResponse): Na
     },
     {
       stage: "03 · 器皿修復（Tikkun 提昇）",
-      sephirahLabel: `補益 ${lowS.zhName}（${lowS.name}）`,
+      sephirahLabel: `補益 ${lowS.zhName}（${quietestSephirah.plainRole.split("（")[0]}）`,
       prompt: `在「${domS.zhName}」全速推進時，刻意引入一分「${lowS.virtue}」平衡節奏，避開「${domS.vice}」過度消耗。`,
     },
   ];
@@ -324,6 +385,7 @@ export function buildNatalKabbalahProfile(analysis: UnifiedAnalysisResponse): Na
   const eastWestBridgeNote = `東西互參：你八字日主【${dm.gan}${dm.element}（喜用 ${dm.xiYong.join("、")}）】與本命卡巴拉主導界域【${dominantWorld.labelZh.split("（")[0]}（${dominantWorld.elementZh}元素）】、靈魂路徑【${soulPath.tarotZhName}】相互呼應——東方看五行調候氣候，卡巴拉看十質點意識演化，兩者指向同一份原廠成長節奏。`;
 
   return {
+    timeKnown,
     dominantSephirah,
     quietestSephirah,
     activations,

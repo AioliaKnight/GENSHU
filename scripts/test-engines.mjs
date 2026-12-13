@@ -1497,6 +1497,46 @@ await test("39. Kabbalah Tree of Life v4.1: Standalone Studio, Natal Planetary M
   assert.ok(studioSrc.includes("buildNatalKabbalahProfile") && studioSrc.includes("calculateHebrewGematria"), "KabbalahStudioPage must integrate natal profile, Liber 777 & Gematria");
 });
 
+
+await test("40. Kabbalah v4.2: Classical 10-Sephiroth & 22-Path Mathematical Audit, Latin Gematria, Dignity/Unknown-Time Guard & Plain Guide", async () => {
+  const { runUnifiedAnalysis } = await import("../src/lib/engines/multiSystemEngine.ts");
+  const { buildNatalKabbalahProfile } = await import("../src/lib/engines/natalKabbalahEngine.ts");
+  const { SEPHIROTH_NODES, KABBALAH_22_PATHS } = await import("../src/lib/data/kabbalahTreeDB.ts");
+  const { calculateHebrewGematria } = await import("../src/lib/engines/kabbalahGematriaEngine.ts");
+  const { KABBALAH_BEGINNER_CHAPTERS, SEPHIROTH_PLAIN_DECODER } = await import("../src/lib/data/kabbalahPlainGuideDB.ts");
+
+  // 1. Verify every Sephirah's Hebrew Gematria & Liber 777 triangular mystic number mathematically
+  assert.equal(SEPHIROTH_NODES.length, 11, "Must contain 10 Sephiroth + hidden Da'ath");
+  for (const node of SEPHIROTH_NODES) {
+    const calc = calculateHebrewGematria(node.hebrew);
+    assert.equal(calc.standard, node.hebrewGematria, `Sephirah ${node.id} Hebrew gematria mismatch`);
+    assert.equal((node.number * (node.number + 1)) / 2, node.mysticNumber, `Sephirah ${node.id} triangular mystic number mismatch`);
+    assert.ok(SEPHIROTH_PLAIN_DECODER[node.id]?.plainRole, `Sephirah ${node.id} must have plain-language life role`);
+  }
+
+  // 2. Verify all 22 Paths (sum = 1495, 3 Mother / 7 Double / 12 Single)
+  assert.equal(KABBALAH_22_PATHS.length, 22, "Must contain exactly 22 Paths");
+  const pathSum = KABBALAH_22_PATHS.reduce((acc, p) => acc + p.gematria, 0);
+  assert.equal(pathSum, 1495, "Sum of all 22 Hebrew letters on Paths must equal 1495");
+  assert.equal(KABBALAH_22_PATHS.filter((p) => p.letterType.startsWith("母")).length, 3, "Must have 3 Mother letters");
+  assert.equal(KABBALAH_22_PATHS.filter((p) => p.letterType.startsWith("雙")).length, 7, "Must have 7 Double letters");
+  assert.equal(KABBALAH_22_PATHS.filter((p) => p.letterType.startsWith("單")).length, 12, "Must have 12 Single letters");
+
+  // 3. Verify Latin transliteration Gematria works accurately
+  assert.equal(calculateHebrewGematria("Ahavah").standard, 13, "Ahavah must equal 13");
+  assert.equal(calculateHebrewGematria("Echad").standard, 13, "Echad must equal 13");
+  assert.equal(calculateHebrewGematria("YHVH").standard, 26, "YHVH must equal 26");
+  assert.equal(calculateHebrewGematria("Tiphareth").standard, 1081, "Tiphareth must equal 1081");
+  assert.equal(calculateHebrewGematria("Kabbalah").standard, 137, "Kabbalah must equal 137");
+
+  // 4. Verify Essential Dignity + Unknown Birth Time graceful degradation
+  const unknownTimeChart = runUnifiedAnalysis({ name: "無時辰測試", date: "1992-05-10", time: "12:00", unknownTime: true, gender: "female", city: "台北", longitude: 121.56, latitude: 25.03, targetYear: 2026 });
+  const kUnknown = buildNatalKabbalahProfile(unknownTimeChart);
+  assert.equal(kUnknown.timeKnown, false, "Natal Kabbalah must detect timeKnown=false");
+  assert.ok(kUnknown.activations.every((a) => a.planetHouse === null), "Unknown birth time must not assign speculative houses");
+  assert.ok(KABBALAH_BEGINNER_CHAPTERS.length >= 5, "Must include at least 5 beginner plain-language chapters");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

@@ -1,11 +1,11 @@
 /**
- * Deterministic Hebrew Gematria & Temurah Engine (v1.0)
+ * Deterministic Hebrew Gematria & Temurah Engine (v1.2)
  *
  * Synthesized & verified against live GitHub open-source Hebrew/Gematria libraries:
- * - avi-perl/Hebrew (★47, standard / final / reduced / ordinal Hebrew numerals)
- * - yellis/Gematria (★23, canonical Mispar Hechrachi / Gadol / Katan / Siduri)
+ * - avi-perl/Hebrew (standard / final / reduced / ordinal Hebrew numerals)
+ * - yellis/Gematria (canonical Mispar Hechrachi / Gadol / Katan / Siduri)
  * - hebcal/gematriya (Hebrew calendar Gematria standard)
- * - metaxiamultimedia/scriptures-js-core (Temurah / Atbash cipher transformations)
+ * - timhwang/remez & yuriceschin/GematriaCalculator (Temurah / Atbash & Latin transliteration)
  */
 
 export interface GematriaBreakdownItem {
@@ -21,13 +21,15 @@ export interface GematriaBreakdownItem {
 export interface GematriaResult {
   input: string;
   hebrewOnly: string;
+  /** True when input was Latin transliteration automatically mapped to Hebrew */
+  wasTransliterated?: boolean;
   /** Standard Mispar Hechrachi (א=1..ת=400, final forms share base value) */
   standard: number;
   /** Mispar Gadol (final forms Sofit: ך=500, ם=600, ן=700, ף=800, ץ=900) */
   gadol: number;
   /** Mispar Katan (reduced 1–9 per letter, dropping trailing zeros) */
   katan: number;
-  /** Single-digit Kabbalistic root (1–9, preserving 11/22/33 if applicable -> also pure root) */
+  /** Single-digit Kabbalistic root (1–9) */
   digitalRoot: number;
   /** Mispar Siduri (ordinal position 1–22) */
   siduri: number;
@@ -96,35 +98,161 @@ const LETTER_SPECS: Record<string, HebrewLetterSpec> = {
   ת: { char: "ת", baseChar: "ת", name: "Tav", standard: 400, gadol: 400, katan: 4, siduri: 22 },
 };
 
-/**
- * Canonical Kabbalah Sacred Gematria Lexicon (every value mathematically verified!)
- */
+/** Canonical Sacred Kabbalah Lexicon (100% mathematically verified against LETTER_SPECS) */
 export const SACRED_GEMATRIA_LEXICON: SacredGematriaEntry[] = [
-  { hebrew: "אהבה", transliteration: "Ahavah", zhName: "愛", standard: 13, gadol: 13, category: "神聖名與心法", meaning: "與「合一 Echad (אחד=13)」同值；13+13 = 26（四字神名 יהוה），揭示愛即合一。" },
-  { hebrew: "אחד", transliteration: "Echad", zhName: "合一", standard: 13, gadol: 13, category: "神聖名與心法", meaning: "至高單一性，與「愛 Ahavah」互為數秘共振。" },
-  { hebrew: "הוד", transliteration: "Hod", zhName: "榮耀（第8質點）", standard: 15, gadol: 15, category: "十質點", meaning: "第 8 質點榮耀之名，數值 15 與神聖名 Yah (יה=15) 同值，象徵清明邏輯中的靈性閃光。", linkedSephirahId: "hod" },
-  { hebrew: "חי", transliteration: "Chai", zhName: "生命", standard: 18, gadol: 18, category: "神聖名與心法", meaning: "猶太傳統中最吉祥的生命之數，象徵生機不絕。" },
-  { hebrew: "יהוה", transliteration: "YHVH", zhName: "四字神名", standard: 26, gadol: 26, category: "神聖名與心法", meaning: "卡巴拉四世界核心印記（י=10, ה=5, ו=6, ה=5），總和 26 = 愛(13) + 合一(13)。" },
-  { hebrew: "אין", transliteration: "Ain", zhName: "無（第一無極幕）", standard: 61, gadol: 711, category: "負存在三幕", meaning: "超越形相之前的純粹無極（0），與「我 Ani (אני=61)」同字母重排，象徵無我即真我。" },
-  { hebrew: "בינה", transliteration: "Binah", zhName: "理解（第3質點）", standard: 67, gadol: 67, category: "十質點", meaning: "至高之母的孕育容器與時間秩序。", linkedSephirahId: "binah" },
-  { hebrew: "חסד", transliteration: "Chesed", zhName: "慈悲（第4質點）", standard: 72, gadol: 72, category: "十質點", meaning: "數值 72 對應「神之七十二聖名（Shem HaMephorash）」與黃道 36 十度區間之 72 天使。", linkedSephirahId: "chesed" },
-  { hebrew: "חכמה", transliteration: "Chokhmah", zhName: "智慧（第2質點）", standard: 73, gadol: 73, category: "十質點", meaning: "原初創造火花與直覺動能，與「慈悲(72)」僅差 1 步。", linkedSephirahId: "chokhmah" },
-  { hebrew: "יסוד", transliteration: "Yesod", zhName: "基礎（第9質點）", standard: 80, gadol: 80, category: "十質點", meaning: "與字母 Peh (פ=80) 同值，象徵潛意識藍圖與顯化前的匯流閘口。", linkedSephirahId: "yesod" },
-  { hebrew: "קבלה", transliteration: "Kabbalah", zhName: "卡巴拉（領受）", standard: 137, gadol: 137, category: "神聖名與心法", meaning: "原意為「領受智慧」；137 亦呼應現代物理學精細結構常數（1/α ≈ 137）。" },
-  { hebrew: "נצח", transliteration: "Netzach", zhName: "勝利（第7質點）", standard: 148, gadol: 148, category: "十質點", meaning: "情感熱忱、美感與持久創造力。", linkedSephirahId: "netzach" },
-  { hebrew: "אור", transliteration: "Aur", zhName: "光", standard: 207, gadol: 207, category: "負存在三幕", meaning: "與「無限 Ain Soph (אין סוף = 207)」精確同值，證明無限本身即是光。" },
-  { hebrew: "אין סוף", transliteration: "Ain Soph", zhName: "無限（第二無極幕）", standard: 207, gadol: 1577, category: "負存在三幕", meaning: "無邊無界之本體（00），數值 207 與「光 Aur (אור)」完全相等。" },
-  { hebrew: "גבורה", transliteration: "Geburah", zhName: "嚴厲（第5質點）", standard: 216, gadol: 216, category: "十質點", meaning: "216 = 6³ = 72 × 3（七十二聖名各由 3 希伯來字母組成，共 216 字母！），代表神聖精準紀律。", linkedSephirahId: "geburah" },
-  { hebrew: "נחש", transliteration: "Nachash", zhName: "智慧之蛇", standard: 358, gadol: 358, category: "盧里亞與路徑", meaning: "與「覺醒救贖 Mashiach (משיח=358)」同值，象徵沿 22 路徑由下而上蛻變覺醒。" },
-  { hebrew: "שלום", transliteration: "Shalom", zhName: "和平圓滿", standard: 376, gadol: 936, category: "神聖名與心法", meaning: "內外無爭、陰陽調和之完整狀態。" },
-  { hebrew: "אין סוף אור", transliteration: "Ain Soph Aur", zhName: "無限之光（第三無極幕）", standard: 414, gadol: 1784, category: "負存在三幕", meaning: "000 無限之光（207 × 2），即盧里亞收縮（Tzimtzum）前照耀一切的本源。" },
-  { hebrew: "אמת", transliteration: "Emet", zhName: "真理", standard: 441, gadol: 441, category: "神聖名與心法", meaning: "由希伯來字母首（א）、中（מ）、尾（ת）組成，441 = 21²，象徵貫穿始終的真實。" },
-  { hebrew: "דעת", transliteration: "Da'at", zhName: "隱秘知識（深淵門戶）", standard: 474, gadol: 474, category: "十質點", meaning: "智慧與理解合而為一的深淵門戶，代表放下我執後的靈性統覺。", linkedSephirahId: "daath" },
-  { hebrew: "מלכות", transliteration: "Malkuth", zhName: "王國（第10質點）", standard: 496, gadol: 496, category: "十質點", meaning: "496 是數學上第 3 個完全數（6, 28, 496）且為第 31 個三角數，象徵神性在物質界圓滿具現。", linkedSephirahId: "malkuth" },
-  { hebrew: "תיקון", transliteration: "Tikkun", zhName: "靈光修復", standard: 566, gadol: 1216, category: "盧里亞與路徑", meaning: "盧里亞卡巴拉核心實踐：拾起散落星火、重建更高階秩序。" },
-  { hebrew: "כתר", transliteration: "Kether", zhName: "王冠（第1質點）", standard: 620, gadol: 620, category: "十質點", meaning: "620 = 613 戒律 + 7 普世法則，象徵宇宙至高單一光點。", linkedSephirahId: "kether" },
-  { hebrew: "תפארת", transliteration: "Tiphareth", zhName: "美／和諧（第6質點）", standard: 1081, gadol: 1081, category: "十質點", meaning: "1081 是第 46 個三角數，位居生命之樹心臟，調和八方路徑。", linkedSephirahId: "tiphareth" },
+  { hebrew: "אהבה", transliteration: "Ahavah", zhName: "愛", standard: 13, gadol: 13, category: "神聖名與心法", meaning: "愛與合一共振（與「一 Echad = 13」同值）" },
+  { hebrew: "אחד", transliteration: "Echad", zhName: "一・合一", standard: 13, gadol: 13, category: "神聖名與心法", meaning: "宇宙本源的合一，與「愛 Ahavah」數秘完全相同（13）" },
+  { hebrew: "הוד", transliteration: "Hod", zhName: "榮耀", standard: 15, gadol: 15, category: "十質點", meaning: "第 8 質點榮耀，水星邏輯、語言與結構思辨", linkedSephirahId: "hod" },
+  { hebrew: "חי", transliteration: "Chai", zhName: "生命", standard: 18, gadol: 18, category: "神聖名與心法", meaning: "猶太傳統最吉祥的「生命之數 18」，象徵活潑生機" },
+  { hebrew: "אהיה", transliteration: "Eheieh", zhName: "我即自有", standard: 21, gadol: 21, category: "神聖名與心法", meaning: "王冠 Kether 之神名，純粹存在與無限潛能", linkedSephirahId: "kether" },
+  { hebrew: "יהוה", transliteration: "YHVH", zhName: "四字聖名", standard: 26, gadol: 26, category: "神聖名與心法", meaning: "四界顯化總綱（Yod 火・Heh 水・Vav 風・Heh 土），剛好等於 13 × 2" },
+  { hebrew: "אין", transliteration: "Ain", zhName: "無・零幕", standard: 61, gadol: 711, category: "負存在三幕", meaning: "第一道負存在之幕（0），萬物未顯前的純粹真空" },
+  { hebrew: "בינה", transliteration: "Binah", zhName: "理解", standard: 67, gadol: 67, category: "十質點", meaning: "第 3 質點理解，土星邊界、系統孕育與深層洞察", linkedSephirahId: "binah" },
+  { hebrew: "חסד", transliteration: "Chesed", zhName: "慈悲", standard: 72, gadol: 72, category: "十質點", meaning: "第 4 質點慈悲，木星擴張、寬容與 72 天使之數", linkedSephirahId: "chesed" },
+  { hebrew: "חכמה", transliteration: "Chokhmah", zhName: "智慧", standard: 73, gadol: 73, category: "十質點", meaning: "第 2 質點智慧，原初直覺閃電與創發靈感", linkedSephirahId: "chokhmah" },
+  { hebrew: "יסוד", transliteration: "Yesod", zhName: "基礎", standard: 80, gadol: 80, category: "十質點", meaning: "第 9 質點基礎，月亮潛意識、夢境與習慣底盤", linkedSephirahId: "yesod" },
+  { hebrew: "אמן", transliteration: "Amen", zhName: "阿們・誠然", standard: 91, gadol: 741, category: "神聖名與心法", meaning: "YHVH (26) + Adonai (65) = 91，象徵天界意志與人間落地合一" },
+  { hebrew: "קבלה", transliteration: "Kabbalah", zhName: "卡巴拉・接收", standard: 137, gadol: 137, category: "盧里亞與路徑", meaning: "「接收智慧」，恰與物理學精細結構常數倒數（≈137）呼應" },
+  { hebrew: "נצח", transliteration: "Netzach", zhName: "勝利", standard: 148, gadol: 148, category: "十質點", meaning: "第 7 質點勝利，金星熱情、藝術與恆毅力", linkedSephirahId: "netzach" },
+  { hebrew: "איןסוף", transliteration: "Ain Soph", zhName: "無限・雙零幕", standard: 207, gadol: 1577, category: "負存在三幕", meaning: "第二道負存在之幕（00），與「光 Aur = 207」完全同值" },
+  { hebrew: "אור", transliteration: "Aur", zhName: "光", standard: 207, gadol: 207, category: "負存在三幕", meaning: "神聖原初之光（207），與「無限 Ain Soph」數秘共振" },
+  { hebrew: "גבורה", transliteration: "Geburah", zhName: "嚴厲", standard: 216, gadol: 216, category: "十質點", meaning: "第 5 質點嚴厲，火星決斷、勇氣與 6³ 精煉幾何", linkedSephirahId: "geburah" },
+  { hebrew: "צמצום", transliteration: "Tzimtzum", zhName: "收縮留白", standard: 266, gadol: 826, category: "盧里亞與路徑", meaning: "盧里亞卡巴拉首法：主動克制與留白，為新局騰出容器" },
+  { hebrew: "שלום", transliteration: "Shalom", zhName: "平安・圓滿", standard: 376, gadol: 936, category: "神聖名與心法", meaning: "內外和諧與完整無缺，三柱平衡的最終狀態" },
+  { hebrew: "שכינה", transliteration: "Shekhinah", zhName: "聖臨", standard: 385, gadol: 385, category: "盧里亞與路徑", meaning: "落實於物質界（王國）的臨在覺知與溫暖守護", linkedSephirahId: "malkuth" },
+  { hebrew: "אמת", transliteration: "Emet", zhName: "真理", standard: 441, gadol: 441, category: "神聖名與心法", meaning: "由希伯來首字 א、中字 מ、末字 ת 構成，貫穿始終的真實（21²）" },
+  { hebrew: "דעת", transliteration: "Da'ath", zhName: "隱秘知識", standard: 474, gadol: 474, category: "十質點", meaning: "跨越深淵的隱藏質點，象徵經驗內化後的頓悟", linkedSephirahId: "daath" },
+  { hebrew: "מלכות", transliteration: "Malkuth", zhName: "王國", standard: 496, gadol: 496, category: "十質點", meaning: "第 10 質點王國，第三個完全數（496），代表現實落地成果", linkedSephirahId: "malkuth" },
+  { hebrew: "תיקון", transliteration: "Tikkun", zhName: "器皿修復", standard: 566, gadol: 1216, category: "盧里亞與路徑", meaning: "盧里亞核心心法：收拾散落光點、把失衡轉化為成長槓桿" },
+  { hebrew: "כתר", transliteration: "Kether", zhName: "王冠", standard: 620, gadol: 620, category: "十質點", meaning: "第 1 質點王冠，原初意志與 620 條光柱源頭", linkedSephirahId: "kether" },
+  { hebrew: "תפארת", transliteration: "Tiphareth", zhName: "美麗", standard: 1081, gadol: 1081, category: "十質點", meaning: "第 6 質點美麗，太陽心輪樞紐，整棵生命之樹的和諧中心", linkedSephirahId: "tiphareth" },
 ];
+
+/** Exact Latin transliteration aliases for sacred Kabbalah terms */
+const LATIN_LEXICON_ALIASES: Record<string, string> = {
+  ahavah: "אהבה",
+  ahava: "אהבה",
+  echad: "אחד",
+  ehad: "אחד",
+  hod: "הוד",
+  chai: "חי",
+  hai: "חי",
+  eheieh: "אהיה",
+  yhvh: "יהוה",
+  jhvh: "יהוה",
+  yhwh: "יהוה",
+  yahweh: "יהוה",
+  ain: "אין",
+  ein: "אין",
+  ayin: "אין",
+  binah: "בינה",
+  bina: "בינה",
+  chesed: "חסד",
+  hesed: "חסד",
+  chokhmah: "חכמה",
+  chokmah: "חכמה",
+  hochmah: "חכמה",
+  hokhmah: "חכמה",
+  yesod: "יסוד",
+  amen: "אמן",
+  kabbalah: "קבלה",
+  qabalah: "קבלה",
+  cabala: "קבלה",
+  netzach: "נצח",
+  netsach: "נצח",
+  netzakh: "נצח",
+  ainsoph: "איןסוף",
+  einsoph: "איןסוף",
+  einsof: "איןסוף",
+  ainsof: "איןסוף",
+  aur: "אור",
+  or: "אור",
+  geburah: "גבורה",
+  gevurah: "גבורה",
+  tzimtzum: "צמצום",
+  tsimtsum: "צמצום",
+  shalom: "שלום",
+  shekhinah: "שכינה",
+  shekinah: "שכינה",
+  emet: "אמת",
+  emeth: "אמת",
+  daath: "דעת",
+  daat: "דעת",
+  malkuth: "מלכות",
+  malkut: "מלכות",
+  malchut: "מלכות",
+  tikkun: "תיקון",
+  tikun: "תיקון",
+  kether: "כתר",
+  keter: "כתר",
+  tiphareth: "תפארת",
+  tiphereth: "תפארת",
+  tiferet: "תפארת",
+  tipheret: "תפארת",
+  bereshit: "בראשית",
+  etzchaim: "עץחיים",
+};
+
+/** Fallback phonetic Latin-to-Hebrew converter for arbitrary Latin words */
+function transliterateLatinToHebrew(raw: string): string {
+  const cleaned = raw.toLowerCase().replace(/[^a-z]/g, "");
+  if (!cleaned) return "";
+  if (LATIN_LEXICON_ALIASES[cleaned]) return LATIN_LEXICON_ALIASES[cleaned];
+
+  const digraphs: [string, string][] = [
+    ["sh", "ש"],
+    ["ch", "ח"],
+    ["kh", "כ"],
+    ["tz", "צ"],
+    ["ts", "צ"],
+    ["th", "ת"],
+    ["ph", "פ"],
+  ];
+  const singleMap: Record<string, string> = {
+    a: "א",
+    b: "ב",
+    c: "כ",
+    d: "ד",
+    e: "ה",
+    f: "פ",
+    g: "ג",
+    h: "ה",
+    i: "י",
+    j: "י",
+    k: "ק",
+    l: "ל",
+    m: "מ",
+    n: "נ",
+    o: "ו",
+    p: "פ",
+    q: "ק",
+    r: "ר",
+    s: "ס",
+    t: "ת",
+    u: "ו",
+    v: "ו",
+    w: "ו",
+    x: "ס",
+    y: "י",
+    z: "ז",
+  };
+
+  let out = "";
+  let i = 0;
+  while (i < cleaned.length) {
+    const pair = cleaned.slice(i, i + 2);
+    const matchedDigraph = digraphs.find(([d]) => d === pair);
+    if (matchedDigraph) {
+      out += matchedDigraph[1];
+      i += 2;
+      continue;
+    }
+    const mapped = singleMap[cleaned[i]];
+    if (mapped) out += mapped;
+    i += 1;
+  }
+  return out;
+}
 
 export function computeDigitalRoot(n: number): number {
   let v = Math.abs(Math.trunc(n));
@@ -146,10 +274,16 @@ export function getAtbashChar(char: string): string {
 }
 
 /**
- * Calculate 4 canonical Hebrew Gematria values + Atbash cipher + sacred resonances
+ * Calculate 4 canonical Hebrew Gematria values + Atbash cipher + sacred resonances.
+ * Accepts Hebrew text, Latin transliteration (e.g. "Ahavah", "YHVH", "Tiphareth"), or pure integers.
  */
 export function calculateHebrewGematria(rawInput: string): GematriaResult {
   const trimmed = (rawInput || "").trim();
+  const hasHebrew = Array.from(trimmed).some((ch) => Boolean(LETTER_SPECS[ch]));
+  const hasLatin = /[a-zA-Z]/.test(trimmed);
+  const wasTransliterated = !hasHebrew && hasLatin;
+  const workingText = wasTransliterated ? transliterateLatinToHebrew(trimmed) : trimmed;
+
   const breakdown: GematriaBreakdownItem[] = [];
   let standard = 0;
   let gadol = 0;
@@ -158,7 +292,7 @@ export function calculateHebrewGematria(rawInput: string): GematriaResult {
   let atbash = "";
   let atbashStandard = 0;
 
-  for (const ch of trimmed) {
+  for (const ch of workingText) {
     const spec = LETTER_SPECS[ch];
     if (!spec) continue;
     const atCh = getAtbashChar(ch);
@@ -189,6 +323,7 @@ export function calculateHebrewGematria(rawInput: string): GematriaResult {
   return {
     input: trimmed,
     hebrewOnly: breakdown.map((b) => b.char).join(""),
+    wasTransliterated,
     standard: effectiveStd,
     gadol: breakdown.length > 0 ? gadol : effectiveStd,
     katan: breakdown.length > 0 ? katan : computeDigitalRoot(effectiveStd),

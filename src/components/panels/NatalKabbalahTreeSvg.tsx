@@ -196,9 +196,9 @@ export function NatalKabbalahTreeSvg({
 
           {/* Three Vertical Pillar Hairlines & Editorial Labels */}
           {[
-            { x: 100, label: "嚴厲柱 · 結構" },
+            { x: 102, label: "嚴厲柱 · 結構" },
             { x: 230, label: "溫和柱 · 平衡" },
-            { x: 360, label: "慈悲柱 · 擴張" },
+            { x: 358, label: "慈悲柱 · 擴張" },
           ].map((col) => (
             <g key={col.label}>
               <line
