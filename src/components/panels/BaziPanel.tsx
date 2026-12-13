@@ -30,6 +30,10 @@ const BaziShenShaExplorer = dynamic(
 );
 import { lookupBaziShenShaCanon } from "@/lib/data/baziShenShaCanonDB";
 import { BaziSiheAuditCard } from "@/components/panels/bazi/BaziSiheAuditCard";
+const BaziInteractionsCard = dynamic(
+  () => import("@/components/panels/bazi/BaziInteractionsCard").then((m) => m.BaziInteractionsCard),
+  { ssr: false }
+);
 import {
   ArrowRight,
   BookOpen,
@@ -703,6 +707,7 @@ export function BaziPanel({
             className="space-y-6"
           >
             {bazi.siheAudit && <BaziSiheAuditCard sihe={bazi.siheAudit} />}
+            <BaziInteractionsCard bazi={bazi} />
             {/* 3A. Master Classical Four-Pillar Table (Default) ↔ Detailed Cards Toggle */}
             <section className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">

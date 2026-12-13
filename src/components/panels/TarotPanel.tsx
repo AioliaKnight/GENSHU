@@ -38,6 +38,10 @@ const TarotAstroResonanceTab = dynamic(
   () => import("./tarot/TarotAstroResonanceTab").then((m) => m.TarotAstroResonanceTab),
   { ssr: false }
 );
+const DailyTarotCard = dynamic(
+  () => import("./tarot/DailyTarotCard").then((m) => m.DailyTarotCard),
+  { ssr: false }
+);
 import {
   recommendTarotSpread,
   reframeTarotQuestion,
@@ -896,6 +900,12 @@ export function TarotPanel({
       </div>
 
       {/* 3. PHASE 1: SETUP (Spread Visual Selector + Question + Deck Settings) */}
+      {stage === "setup" && (
+        <DailyTarotCard
+          userSeed={`${natalTarot?.soulCard?.number ?? "0"}|${natalTarot?.yearCard?.number ?? "0"}|${natalChart?.sunSign ?? ""}`}
+        />
+      )}
+
       {stage === "setup" && (
         <section className="antique-frame archival-corner-frame tarot-altar-glow rounded-xl p-4 sm:p-6 space-y-5 animate-scroll-reveal">
           <div className="flex flex-wrap items-center justify-between gap-3">

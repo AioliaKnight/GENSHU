@@ -9,6 +9,7 @@ export * from "./trueSolarTime";
 // 2. Eastern Classical Metaphysics
 export * from "./baziEngine";
 export * from "./baziSiheEngine";
+export * from "./baziInteractionsEngine";
 export * from "./ziweiEngine";
 export * from "./nameologyEngine";
 export * from "./liuyaoEngine";
@@ -25,6 +26,7 @@ export * from "./astroDeepAnalysisEngine";
 export * from "./qizhengAndAcgEngine";
 export * from "./humanDesignEngine";
 export * from "./tarotEngine";
+export * from "./dailyTarotEngine";
 export * from "./runesEngine";
 export * from "./bindruneEngine";
 export * from "./kabbalahGematriaEngine";

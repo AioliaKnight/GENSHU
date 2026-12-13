@@ -1784,5 +1784,38 @@ await test("42. I Ching & Bagua Studio v4.5: Complete 64 Hexagrams (GuaCi/Tuan/X
 });
 
 const failed = results.filter((r) => !r.ok);
+await test("43. BaZi 8-Type Branch Interactions, Adjacent Shichen Comparator & Deterministic Daily Tarot Card (v7.0)", async () => {
+  const { analyzeBaziBranchInteractions, buildAdjacentShichenPreviews } = await import("@/lib/engines/baziInteractionsEngine");
+  const { drawDailyTarotCard } = await import("@/lib/engines/dailyTarotEngine");
+  const { calculateBazi } = await import("@/lib/engines/baziEngine");
+
+  // Same-pillar convergence + clash test (1991-10-18 卯時: 未, 戌, 酉, 卯 -> 卯戌六合 + 卯酉六沖)
+  const dualReport = analyzeBaziBranchInteractions(["未", "戌", "酉", "卯"]);
+  assert.ok(dualReport.harmonies.some((h) => h.kind === "六合"), "Must detect 卯戌六合");
+  assert.ok(dualReport.tensions.some((t) => t.kind === "六沖"), "Must detect 卯酉六沖");
+  assert.ok(dualReport.samePillarDuals.length >= 1, "Must detect same-pillar 合沖並見 per 子平真詮");
+
+  // SanHui + SanHe detection
+  const sanHuiReport = analyzeBaziBranchInteractions(["寅", "卯", "辰", "亥"]);
+  assert.ok(sanHuiReport.harmonies.some((h) => h.kind === "三會方局" && h.element === "木"), "Must detect 寅卯辰三會木局");
+
+  // Adjacent shichen comparator
+  const bazi = calculateBazi(sampleInput);
+  const previews = buildAdjacentShichenPreviews(bazi);
+  assert.equal(previews.length, 3, "Must return previous, current, and next shichen");
+  assert.equal(previews[1].offset, 0, "Middle item must be current shichen");
+  assert.notEqual(previews[0].hourZhi, previews[1].hourZhi, "Previous shichen must differ from current");
+  assert.notEqual(previews[2].hourZhi, previews[1].hourZhi, "Next shichen must differ from current");
+
+  // Deterministic Daily Tarot Card
+  const d1a = drawDailyTarotCard("2026-12-14", "user-seed-A");
+  const d1b = drawDailyTarotCard("2026-12-14", "user-seed-A");
+  const d2 = drawDailyTarotCard("2026-12-15", "user-seed-A");
+  assert.equal(d1a.card.id, d1b.card.id, "Daily tarot must be 100% deterministic for same date+seed");
+  assert.equal(d1a.orientation, d1b.orientation, "Daily tarot orientation must be deterministic");
+  assert.ok(d1a.shareQuote.includes(d1a.card.name), "Daily tarot must include ready-to-share quote");
+  assert.ok(Boolean(d2.card.name), "Next calendar day must produce a valid card");
+});
+
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);
