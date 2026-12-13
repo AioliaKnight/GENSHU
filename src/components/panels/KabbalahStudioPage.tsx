@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import { readUrlSubTab, syncUrlSubTab } from "@/lib/urlSync";
+import { readUrlSubTab, scrollPageToTop, syncUrlSubTab } from "@/lib/urlSync";
 import { readStorage, STORAGE_KEYS } from "@/lib/storage";
 import type { DrawnTarotCard, TarotSpreadResult, UnifiedAnalysisResponse } from "@/lib/types";
 import {
@@ -79,6 +79,9 @@ export function KabbalahStudioPage({
     )
   );
   const setSubTab = (next: KabbalahSubTab) => {
+    if (next !== subTab) {
+      scrollPageToTop();
+    }
     setSubTabState(next);
     syncUrlSubTab(next === "natal_tree" ? null : next);
   };

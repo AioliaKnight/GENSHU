@@ -137,6 +137,7 @@ body {
 
 html {
   -webkit-tap-highlight-color: transparent;
+  overflow-anchor: none;
   scroll-behavior: smooth;
   touch-action: manipulation;
 }
@@ -175,7 +176,7 @@ body {
   text-rendering: optimizeLegibility;
   font-feature-settings: "kern" 1, "liga" 1;
   -webkit-font-smoothing: antialiased;
-  overflow-anchor: auto;
+  overflow-anchor: none;
 }
 
 /* Balanced Editorial Headings & Tabular Metrics */

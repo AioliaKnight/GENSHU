@@ -1,5 +1,7 @@
 "use client";
 
+import { scrollPageToTop } from "@/lib/urlSync";
+
 import React, { useEffect, useState } from "react";
 import { BrandEmblem } from "@/components/common/BrandEmblem";
 import {
@@ -270,7 +272,7 @@ export function MobileBottomNav({
     }
     setSheetOpen(false);
     onChange(tab);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollPageToTop();
   };
 
   const runQuickAction = (fn?: () => void) => {

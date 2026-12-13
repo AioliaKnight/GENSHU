@@ -1,7 +1,29 @@
 /**
- * Lightweight client-side URL query sync helper for secondary sub-tabs (?sub=...)
- * Keeps deep-links shareable without disturbing primary ?tab= or hash anchors.
+ * Lightweight client-side URL query sync & reliable scroll-to-top helpers
+ * for primary tabs (?tab=...) and secondary sub-tabs (?sub=...).
  */
+
+/**
+ * Reliably resets viewport scroll to the top on tab/sub-tab transitions.
+ * Uses instant scrolling (immune to CSS `scroll-behavior: smooth` cancellation
+ * during React commits or `next/dynamic` chunk mounts) plus a next-frame guard.
+ */
+export function scrollPageToTop(): void {
+  if (typeof window === "undefined") return;
+  const reset = () => {
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    } catch {
+      window.scrollTo(0, 0);
+    }
+    if (document.documentElement) document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+  };
+  reset();
+  if (typeof window.requestAnimationFrame === "function") {
+    window.requestAnimationFrame(reset);
+  }
+}
 
 export function readUrlSubTab<T extends string>(allowed: readonly T[], fallback: T): T {
   if (typeof window === "undefined") return fallback;
@@ -25,7 +47,8 @@ export function syncUrlSubTab(sub: string | null): void {
     } else {
       nextUrl.searchParams.set("sub", sub);
     }
-    const target = nextUrl.pathname + nextUrl.search + nextUrl.hash;
+    nextUrl.hash = "";
+    const target = nextUrl.pathname + nextUrl.search;
     if (target !== window.location.pathname + window.location.search + window.location.hash) {
       window.history.replaceState({ ...(window.history.state || {}), sub }, "", target);
     }

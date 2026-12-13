@@ -29,6 +29,7 @@ export function MotionTabStage({
   return (
     <motion.div
       key={tabKey}
+      className="min-h-[68vh] [overflow-anchor:none]"
       initial={{ opacity: 0.92 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.14, ease: LUXURY_EASE }}

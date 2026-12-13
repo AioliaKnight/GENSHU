@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { MotionTabStage } from "@/components/common/MotionPrimitives";
+import { scrollPageToTop } from "@/lib/urlSync";
 import { CITY_PRESETS } from "@/lib/engines/trueSolarTime";
 import { hasFeatureAccess, type PlanTier } from "@/lib/entitlements";
 import {
@@ -638,7 +639,8 @@ export default function HomePage() {
       }
       nextUrl.searchParams.delete("sub");
       nextUrl.searchParams.delete("oracle");
-      const target = nextUrl.pathname + nextUrl.search + nextUrl.hash;
+      nextUrl.hash = "";
+      const target = nextUrl.pathname + nextUrl.search;
       const current = window.location.pathname + window.location.search + window.location.hash;
       if (target !== current) {
         if (options?.replaceHistory) {
@@ -648,11 +650,23 @@ export default function HomePage() {
         }
       }
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollPageToTop();
   };
+
+  const isInitialTabMount = useRef(true);
+  useEffect(() => {
+    if (isInitialTabMount.current) {
+      isInitialTabMount.current = false;
+      return;
+    }
+    scrollPageToTop();
+  }, [activeTab]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
     const handlePopState = () => {
       const params = new URLSearchParams(window.location.search);
       const rawUrlTab = params.get("tab");
