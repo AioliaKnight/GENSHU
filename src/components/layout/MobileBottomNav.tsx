@@ -1,16 +1,22 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { BrandEmblem } from "@/components/common/BrandEmblem";
 import {
+  BookMarked,
   BookOpen,
   Coins,
   Compass,
   Fingerprint,
+  HelpCircle,
   LayoutGrid,
   Layers,
+  MessageSquareText,
+  Moon,
   Orbit,
   Scale,
   ScrollText,
+  Sun,
   TrendingUp,
   UserCheck,
   Wand2,
@@ -47,7 +53,7 @@ export interface NavGroupConfig {
 }
 
 /**
- * Four-Layer Information Architecture aligned with MingLi Studio's Brand Philosophy:
+ * Four-Layer Information Architecture aligned with GENSHU Brand Philosophy:
  * Layer 1: Human Operating Manual & East-West Verification (原廠總覽・十脈論證)
  * Layer 2: Eastern Classical 5-System Core (東方五脈・原典精算)
  * Layer 3: Western Ephemeris & Energetic Blueprint (西方五脈・星曆覺察)
@@ -188,9 +194,19 @@ const DRAWER_MATCH_KEYS: TabKey[] = ["kline", "tarot", "liuyao", "tools"];
 export function MobileBottomNav({
   activeTab,
   onChange,
+  onOpenTour,
+  onOpenGlossary,
+  onOpenConsult,
+  onToggleTheme,
+  isYin = false,
 }: {
   activeTab: TabKey;
   onChange: (tab: TabKey) => void;
+  onOpenTour?: () => void;
+  onOpenGlossary?: () => void;
+  onOpenConsult?: () => void;
+  onToggleTheme?: () => void;
+  isYin?: boolean;
 }) {
   const [sheetOpen, setSheetOpen] = useState(false);
   const isMoreActive = sheetOpen || DRAWER_MATCH_KEYS.includes(activeTab);
@@ -222,38 +238,54 @@ export function MobileBottomNav({
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const runQuickAction = (fn?: () => void) => {
+    setSheetOpen(false);
+    fn?.();
+  };
+
   return (
     <>
-      {/* Native App-Style 4-Layer Bottom Sheet Drawer */}
+      {/* Native App-Style GENSHU Branded 4-Layer Bottom Sheet Drawer */}
       {sheetOpen && (
         <div className="md:hidden fixed inset-0 z-50 flex flex-col justify-end no-print select-none animate-modal-fade">
           <div
             onClick={() => setSheetOpen(false)}
-            className="absolute inset-0 bg-black/50"
+            className="absolute inset-0 bg-black/52 backdrop-blur-[2px]"
             aria-hidden="true"
           />
           <div
             role="dialog"
             aria-modal="true"
             aria-label="天機玄樞四層全站導覽"
-            className="relative z-10 max-h-[82dvh] rounded-t-xl bg-[var(--bg-card)] border-t border-[var(--border-strong)] flex flex-col overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))]"
+            className="relative z-10 max-h-[85dvh] rounded-t-2xl bg-[var(--bg-card)] border-t border-[var(--border-strong)] flex flex-col overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))]"
           >
-            {/* Drag Handle & Header */}
-            <div className="pt-2.5 pb-2.5 px-5 border-b border-[var(--border-subtle)] flex flex-col items-center">
-              <span className="w-10 h-1 rounded-full bg-[var(--border-strong)] mb-2.5" />
-              <div className="w-full flex items-center justify-between">
-                <div>
-                  <h3 className="font-serif-editorial font-bold text-base tracking-wide">
-                    天機玄樞 · 四層全站導覽
-                  </h3>
-                  <p className="text-[11px] text-[var(--text-muted)]">
-                    原廠總覽 → 東方五脈 → 西方五脈 → 行運占決與合盤
-                  </p>
+            {/* Signature Celadon-Gold Top Hairline */}
+            <div className="header-brand-hairline w-full shrink-0" />
+
+            {/* Drag Handle & Branded Archival Masthead */}
+            <div className="pt-2.5 pb-3 px-4 border-b border-[var(--border-subtle)] flex flex-col items-center">
+              <span className="w-9 h-1 rounded-full bg-[var(--border-strong)] mb-3" />
+              <div className="w-full flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <BrandEmblem size={30} variant="seal" />
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <h3 className="font-serif-editorial font-bold text-[15px] tracking-[0.14em] text-[var(--text-main)] leading-none">
+                        天機玄樞
+                      </h3>
+                      <span className="text-[9.5px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
+                        GENSHU
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-[var(--text-muted)] mt-1 truncate">
+                      四層十脈典籍卷目・快速切換模組
+                    </p>
+                  </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSheetOpen(false)}
-                  className="w-9 h-9 rounded-xl surface-elevated flex items-center justify-center cursor-pointer active:scale-95"
+                  className="w-9 h-9 rounded-xl reading-well flex items-center justify-center cursor-pointer active:scale-95 text-[var(--text-main)]"
                   aria-label="關閉導覽選單"
                 >
                   <X className="w-4 h-4" />
@@ -261,18 +293,68 @@ export function MobileBottomNav({
               </div>
             </div>
 
-            {/* Scrollable 4-Layer Grid */}
+            {/* Scrollable Quick Utilities + 4-Layer Archival Index */}
             <div className="overflow-y-auto px-4 py-3.5 space-y-4">
+              {/* Quick Utility Bar (keeps top mobile header serene & uncluttered) */}
+              {(onOpenTour || onOpenGlossary || onOpenConsult || onToggleTheme) && (
+                <div className="grid grid-cols-4 gap-1.5">
+                  {onOpenTour && (
+                    <button
+                      type="button"
+                      onClick={() => runQuickAction(onOpenTour)}
+                      className="reading-well py-2.5 px-1.5 flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-[var(--text-main)] cursor-pointer active:scale-95"
+                    >
+                      <HelpCircle className="w-4 h-4 tone-brand" />
+                      <span>新手導覽</span>
+                    </button>
+                  )}
+                  {onOpenGlossary && (
+                    <button
+                      type="button"
+                      onClick={() => runQuickAction(onOpenGlossary)}
+                      className="reading-well py-2.5 px-1.5 flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-[var(--text-main)] cursor-pointer active:scale-95"
+                    >
+                      <BookMarked className="w-4 h-4 tone-gold" />
+                      <span>典籍百科</span>
+                    </button>
+                  )}
+                  {onOpenConsult && (
+                    <button
+                      type="button"
+                      onClick={() => runQuickAction(onOpenConsult)}
+                      className="reading-well py-2.5 px-1.5 flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-[var(--text-main)] cursor-pointer active:scale-95"
+                    >
+                      <MessageSquareText className="w-4 h-4 tone-cinnabar" />
+                      <span>線上問事</span>
+                    </button>
+                  )}
+                  {onToggleTheme && (
+                    <button
+                      type="button"
+                      onClick={() => runQuickAction(onToggleTheme)}
+                      className="reading-well py-2.5 px-1.5 flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-[var(--text-main)] cursor-pointer active:scale-95"
+                    >
+                      {isYin ? (
+                        <Sun className="w-4 h-4 tone-gold" />
+                      ) : (
+                        <Moon className="w-4 h-4 tone-indigo" />
+                      )}
+                      <span>{isYin ? "日間宣紙" : "夜間墨硯"}</span>
+                    </button>
+                  )}
+                </div>
+              )}
+
               {NAV_GROUPS.map((grp) => (
                 <div key={grp.id} className="space-y-2">
-                  <div className="flex items-baseline justify-between gap-2 px-1">
+                  <div className="flex items-baseline justify-between gap-2 px-0.5">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[10px] font-mono font-bold tone-gold">{grp.code}</span>
-                      <span className="text-[11.5px] font-bold tracking-wider text-[var(--text-main)]">
+                      <span className="text-[10.5px] font-mono font-bold tone-gold">{grp.code}</span>
+                      <span className="font-serif-editorial text-xs font-bold tracking-[0.08em] text-[var(--text-main)]">
                         {grp.group}
                       </span>
                     </div>
-                    <span className="text-[10px] text-[var(--text-muted)] truncate">
+                    <span className="text-[10.5px] text-[var(--text-muted)] truncate">
                       {grp.subtitle}
                     </span>
                   </div>
@@ -285,28 +367,30 @@ export function MobileBottomNav({
                           key={item.key}
                           type="button"
                           onClick={() => navigateTo(item.key)}
-                          className={`text-left rounded-lg p-3 border transition-colors cursor-pointer touch-manipulation active:scale-[0.97] flex items-start gap-2.5 min-h-[60px] ${
+                          className={`text-left rounded-xl p-3 border transition-colors cursor-pointer touch-manipulation active:scale-[0.97] flex items-start gap-2.5 min-h-[64px] ${
                             active
-                              ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)]/40"
-                              : "surface-elevated border-[var(--border-subtle)]"
+                              ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)]/45"
+                              : "reading-well"
                           }`}
                         >
                           <span
-                            className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 mt-0.5 ${
-                              active ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]" : "surface-card text-[var(--text-muted)]"
+                            className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
+                              active
+                                ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]"
+                                : "bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)]"
                             }`}
                           >
                             <Icon className="w-4 h-4" />
                           </span>
                           <div className="min-w-0 flex-1">
                             <div
-                              className={`text-xs font-bold leading-snug ${
+                              className={`font-serif-editorial text-[12.5px] font-bold leading-snug tracking-wide ${
                                 active ? "tone-brand" : "text-[var(--text-main)]"
                               }`}
                             >
                               {item.label}
                             </div>
-                            <div className="text-[10.5px] text-[var(--text-muted)] leading-snug line-clamp-2 mt-0.5">
+                            <div className="text-[11px] text-[var(--text-muted)] leading-snug line-clamp-2 mt-0.5">
                               {item.desc}
                             </div>
                           </div>
@@ -321,10 +405,10 @@ export function MobileBottomNav({
         </div>
       )}
 
-      {/* Comfortable 5-Column Native Bottom Tab Bar (Flat Song Wabi-Sabi) */}
+      {/* Bespoke 5-Column Song Archival Bottom Dock */}
       <nav
         aria-label="手機底部導覽列"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/96 backdrop-blur-md [transform:translate3d(0,0,0)] pb-[max(0.45rem,env(safe-area-inset-bottom))] no-print select-none"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 mobile-dock-glass backdrop-blur-xl [transform:translate3d(0,0,0)] pb-[max(0.45rem,env(safe-area-inset-bottom))] no-print select-none"
       >
         <div className="grid grid-cols-5 gap-1 px-2 pt-1.5 pb-1">
           {MOBILE_PRIMARY_TABS.map(({ key, shortLabel, matchKeys, icon: Icon }) => {
@@ -335,59 +419,59 @@ export function MobileBottomNav({
                 type="button"
                 aria-current={active ? "page" : undefined}
                 onClick={() => navigateTo(key)}
-                className={`relative flex flex-col items-center justify-center min-h-[50px] py-1 rounded-lg gap-1 transition-colors cursor-pointer touch-manipulation active:scale-95 ${
+                className={`relative flex flex-col items-center justify-center min-h-[52px] py-1 rounded-xl gap-1 transition-colors cursor-pointer touch-manipulation active:scale-95 ${
                   active ? "tone-brand font-bold" : "text-[var(--text-muted)]"
                 }`}
               >
                 {active && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 rounded-lg bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/25"
-                  />
-                )}
-                {active && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-0.5 w-6 h-[2px] rounded-full bg-[var(--accent-brand)]"
-                  />
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0.5 rounded-xl bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/25"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-0.5 w-6 h-[2.5px] rounded-full bg-[var(--accent-brand)]"
+                    />
+                  </>
                 )}
                 <Icon
                   className={`relative z-10 w-[19px] h-[19px] transition-transform ${
                     active ? "scale-105" : ""
                   }`}
                 />
-                <span className="relative z-10 text-[11px] leading-none tracking-tight">
+                <span className="relative z-10 font-serif-editorial text-[11px] leading-none tracking-[0.06em]">
                   {shortLabel}
                 </span>
               </button>
             );
           })}
 
-          {/* 5th Slot: Full 4-Layer Drawer Trigger */}
+          {/* 5th Slot: Full 4-Layer Archival Drawer Trigger */}
           <button
             type="button"
             aria-expanded={sheetOpen}
             aria-haspopup="dialog"
             onClick={() => setSheetOpen((v) => !v)}
-            className={`relative flex flex-col items-center justify-center min-h-[50px] py-1 rounded-lg gap-1 transition-colors cursor-pointer touch-manipulation active:scale-95 ${
+            className={`relative flex flex-col items-center justify-center min-h-[52px] py-1 rounded-xl gap-1 transition-colors cursor-pointer touch-manipulation active:scale-95 ${
               isMoreActive ? "tone-brand font-bold" : "text-[var(--text-muted)]"
             }`}
           >
             {isMoreActive && (
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 rounded-lg bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/25"
-              />
-            )}
-            {isMoreActive && (
-              <span
-                aria-hidden="true"
-                className="absolute top-0.5 w-6 h-[2px] rounded-full bg-[var(--accent-brand)]"
-              />
+              <>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0.5 rounded-xl bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/25"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0.5 w-6 h-[2.5px] rounded-full bg-[var(--accent-brand)]"
+                />
+              </>
             )}
             <LayoutGrid className="relative z-10 w-[19px] h-[19px]" />
-            <span className="relative z-10 text-[11px] leading-none tracking-tight">
-              工坊全部
+            <span className="relative z-10 font-serif-editorial text-[11px] leading-none tracking-[0.06em]">
+              全卷工坊
             </span>
           </button>
         </div>

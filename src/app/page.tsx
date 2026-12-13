@@ -407,7 +407,7 @@ export default function HomePage() {
 
   // Sync browser/PWA status bar theme-color dynamically with Taiji Yang/Yin toggle
   useEffect(() => {
-    const color = inkNightMode ? "#161513" : "#f6f3ec";
+    const color = inkNightMode ? "#131210" : "#e8e1d5";
     document.documentElement.style.backgroundColor = color;
     const metas = document.querySelectorAll('meta[name="theme-color"]');
     if (metas.length > 0) {
@@ -653,42 +653,58 @@ export default function HomePage() {
           <div className="ambient-orb-cinnabar absolute top-[22%] -right-32 w-[460px] h-[460px] rounded-full" />
         </div>
 
-        {/* Minimalist Song Editorial Header */}
-        <header className="header-gallery sticky top-0 z-30 pt-[env(safe-area-inset-top)] backdrop-blur-md [transform:translate3d(0,0,0)] border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/88 select-none no-print">
-          <div className="max-w-[1380px] mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+        {/* Bespoke Song-Edition Brand Masthead Header (Mobile-First Luxury Breathing Room) */}
+        <header className="header-gallery sticky top-0 z-30 pt-[env(safe-area-inset-top)] backdrop-blur-xl [transform:translate3d(0,0,0)] border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/90 select-none no-print">
+          <div className="header-brand-hairline w-full" aria-hidden="true" />
+          <div className="max-w-[1380px] mx-auto px-3.5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-4">
             <button
               type="button"
               onClick={() => handleNavigate("overview")}
-              className="flex items-center gap-2.5 min-w-0 cursor-pointer group text-left"
+              className="flex items-center gap-2.5 sm:gap-3 min-w-0 cursor-pointer group text-left"
             >
               <BrandEmblem
-                size={34}
+                size={36}
                 variant="seal"
-                className="group-hover:scale-[1.04] group-active:scale-95 transition-transform"
+                className="ring-1 ring-[var(--accent-gold)]/22 group-hover:scale-[1.04] group-active:scale-95 transition-transform"
               />
-              <div className="flex items-center gap-2.5 min-w-0">
+              <div className="flex items-center gap-3 min-w-0">
                 <div className="min-w-0">
-                  <div className="font-serif-editorial text-base sm:text-[17px] font-bold tracking-[0.16em] leading-none truncate">
-                    天機玄樞
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-serif-editorial text-[16.5px] sm:text-[18px] font-bold tracking-[0.18em] text-[var(--text-main)] leading-none truncate">
+                      天機玄樞
+                    </span>
+                    <span className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded text-[9.5px] font-serif-editorial tracking-[0.12em] bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/25 leading-none">
+                      十脈典藏
+                    </span>
                   </div>
-                  <div className="hidden sm:block text-[10.5px] font-mono tracking-[0.26em] uppercase tone-gold font-bold mt-1 leading-none">
-                    GENSHU
+                  <div className="flex items-center gap-1.5 mt-1 leading-none">
+                    <span className="text-[9.5px] sm:text-[10.5px] font-mono tracking-[0.26em] uppercase tone-gold font-bold">
+                      GENSHU
+                    </span>
+                    <span className="sm:hidden text-[9.5px] text-[var(--text-muted)] tracking-[0.06em] truncate">
+                      · 原廠說明書
+                    </span>
                   </div>
                 </div>
-                <span className="hidden md:inline-block h-4 w-px bg-[var(--border-strong)]" />
-                <span className="hidden md:inline-block text-[11px] tracking-[0.08em] text-[var(--text-muted)] font-medium truncate">
-                  {BRAND_IDENTITY.shortSubtitle} · {KB_MANIFEST.dbFileCount} 座原典庫
-                </span>
+                <span className="hidden md:inline-block h-5 w-px bg-[var(--border-strong)]/80" />
+                <div className="hidden md:flex flex-col justify-center min-w-0">
+                  <span className="text-[11.5px] tracking-[0.09em] text-[var(--text-secondary)] font-medium truncate leading-snug">
+                    {BRAND_IDENTITY.shortSubtitle}
+                  </span>
+                  <span className="text-[10px] font-mono tracking-[0.08em] text-[var(--text-muted)] truncate leading-snug">
+                    {KB_MANIFEST.dbFileCount} 座古典原典庫 · NASA 星曆雙重校準
+                  </span>
+                </div>
               </div>
             </button>
 
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              {/* Mobile/Tablet Birth & Tour Controls (Desktop delegates these to the sticky Left Sidebar for serene header breathing room) */}
-              <div className="inline-flex lg:hidden items-center rounded-lg surface-card overflow-hidden">
+              {/* Tablet-only Quick Birth/Tour (Mobile uses the sleek Archival Profile Ribbon & Bottom Sheet Drawer to keep Header serene!) */}
+              <div className="hidden md:inline-flex lg:hidden items-center rounded-xl surface-card overflow-hidden">
                 <button
                   type="button"
                   onClick={() => openBirthStudio("create")}
-                  className="min-h-[40px] sm:min-h-[36px] text-xs px-2.5 sm:px-3 py-1.5 hover:bg-[var(--bg-card-elevated)] flex items-center gap-1.5 cursor-pointer font-semibold transition-colors"
+                  className="min-h-[36px] text-xs px-3 py-1.5 hover:bg-[var(--bg-card-elevated)] flex items-center gap-1.5 cursor-pointer font-semibold transition-colors"
                   title="生成或編輯目前生辰命造"
                 >
                   <span
@@ -698,13 +714,12 @@ export default function HomePage() {
                   >
                     {(form.name.trim() || "緣").slice(0, 1)}
                   </span>
-                  <span className="hidden sm:inline max-w-[78px] truncate">{form.name || "設定生辰"}</span>
-                  <span className="sm:hidden">生辰</span>
+                  <span className="max-w-[78px] truncate">{form.name || "設定生辰"}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => openBirthStudio("saved")}
-                  className="min-h-[40px] sm:min-h-[36px] px-2 sm:px-2.5 py-1.5 border-l border-[var(--border-subtle)] hover:bg-[var(--bg-card-elevated)] flex items-center gap-1 text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+                  className="min-h-[36px] px-2.5 py-1.5 border-l border-[var(--border-subtle)] hover:bg-[var(--bg-card-elevated)] flex items-center gap-1 text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
                   title="開啟命造收藏庫快速切換"
                   aria-label="開啟命造收藏庫"
                 >
@@ -716,7 +731,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setShowOnboardingTour(true)}
-                className="lg:hidden min-h-[40px] w-10 sm:min-h-[36px] text-xs rounded-lg surface-card hover:border-[var(--border-strong)] flex items-center justify-center gap-1.5 cursor-pointer font-semibold active:scale-95"
+                className="hidden md:flex lg:hidden min-h-[36px] w-9 text-xs rounded-xl surface-card hover:border-[var(--border-strong)] items-center justify-center cursor-pointer font-semibold active:scale-95"
                 aria-label="開啟新手互動導覽與場景快導"
                 title="新手 1 分鐘互動導覽與場景快導"
               >
@@ -726,10 +741,11 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setShowGlossary(true)}
-                className="min-h-[40px] sm:min-h-[36px] text-xs px-2.5 sm:px-3 py-1.5 rounded-lg surface-card hover:border-[var(--border-strong)] flex items-center gap-1.5 cursor-pointer font-semibold active:scale-95"
+                className="min-h-[38px] sm:min-h-[36px] w-[38px] sm:w-auto text-xs sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center justify-center gap-1.5 cursor-pointer font-semibold active:scale-95"
+                aria-label="開啟十脈典籍百科"
                 title="十脈典籍百科與資料庫管理（快捷鍵 ⌘K / Ctrl+K）"
               >
-                <BookMarked className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+                <BookMarked className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[var(--text-secondary)]" />
                 <span className="hidden sm:inline">典籍百科</span>
                 <kbd className="hidden lg:inline-block text-[10.5px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
                   ⌘K
@@ -739,7 +755,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setShowConsult(true)}
-                className="min-h-[40px] sm:min-h-[36px] text-xs px-2.5 sm:px-3.5 py-1.5 rounded-lg btn-imperial font-semibold flex items-center gap-1.5 cursor-pointer active:scale-95"
+                className="min-h-[38px] sm:min-h-[36px] text-xs px-3 sm:px-3.5 py-1.5 rounded-xl btn-imperial font-semibold flex items-center gap-1.5 cursor-pointer active:scale-95"
                 title="一對一命盤問事顧問"
               >
                 <MessageSquareText className="w-3.5 h-3.5" />
@@ -752,7 +768,7 @@ export default function HomePage() {
           <ScrollProgressBar loading={loading} />
         </header>
 
-        <div className="relative z-10 max-w-[1380px] mx-auto px-3.5 sm:px-6 py-6 sm:py-8">
+        <div className="relative z-10 max-w-[1380px] mx-auto px-3.5 sm:px-6 py-3.5 sm:py-7">
           {/* PWA Mobile Install Prompt Banner */}
           <div className="mb-3 no-print">
             <PwaInstallBanner />
@@ -954,27 +970,32 @@ export default function HomePage() {
             </aside>
 
             {/* Main Reading & Analysis Column */}
-            <main className="min-w-0 space-y-5">
-              {/* Mobile Compact Profile & Collection Action Card */}
-              <div className="lg:hidden w-full antique-frame rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 no-print">
+            <main className="min-w-0 space-y-3.5 sm:space-y-5">
+              {/* Bespoke Mobile/Tablet Archival Identity Ribbon */}
+              <div className="lg:hidden w-full mobile-dossier-ribbon rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 no-print">
                 <button
                   type="button"
                   onClick={() => openBirthStudio("create")}
-                  className="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer"
+                  className="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer group"
                 >
                   <div
-                    className={`w-9 h-9 rounded-xl flex items-center justify-center font-serif-editorial font-bold text-sm shrink-0 ${
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center font-serif-editorial font-bold text-[15px] shrink-0 ${
                       form.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
                     }`}
                   >
                     {(form.name.trim() || "緣").slice(0, 1)}
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-bold truncate">
-                      {form.name || "緣主"} · {form.gender === "male" ? "乾造" : "坤造"} · {form.year}/{pad2(form.month)}/{pad2(form.day)}
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className="font-serif-editorial text-[13.5px] font-bold text-[var(--text-main)] truncate">
+                        {form.name || "緣主"}
+                      </span>
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] text-[var(--text-secondary)] shrink-0">
+                        {form.gender === "male" ? "乾造" : "坤造"} · {form.targetYear}
+                      </span>
                     </div>
-                    <div className="text-[10.5px] text-[var(--text-muted)] truncate">
-                      {form.unknownTime ? "時辰待定" : `${pad2(form.hour)}:${pad2(form.minute)}`} · {selectedCity.name.split(" ")[0]} · {form.targetYear}流年
+                    <div className="text-[11px] font-mono text-[var(--text-muted)] truncate mt-0.5">
+                      {form.year}/{pad2(form.month)}/{pad2(form.day)} · {form.unknownTime ? "時辰待定" : `${pad2(form.hour)}:${pad2(form.minute)}`} · {selectedCity.name.split(" ")[0]}
                     </div>
                   </div>
                 </button>
@@ -982,18 +1003,19 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={() => openBirthStudio("saved")}
-                    className="text-[11px] px-2 py-1.5 rounded-lg btn-secondary font-semibold inline-flex items-center gap-1 cursor-pointer"
+                    className="min-h-[36px] text-[11px] px-2.5 py-1.5 rounded-xl reading-well font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95 text-[var(--text-main)]"
                     aria-label="開啟命造收藏庫"
                   >
-                    <Star className="w-3 h-3 text-[var(--text-muted)]" />
+                    <Star className="w-3.5 h-3.5 tone-gold" />
                     <span className="font-mono">{savedProfiles.length}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => openBirthStudio("create")}
-                    className="text-[11px] px-2.5 py-1.5 rounded-lg btn-imperial font-semibold cursor-pointer"
+                    className="min-h-[36px] text-[11.5px] px-3 py-1.5 rounded-xl btn-secondary font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95"
                   >
-                    設定
+                    <SlidersHorizontal className="w-3 h-3 tone-brand" />
+                    <span>{isDefaultDemo ? "輸生辰" : "換命盤"}</span>
                   </button>
                 </div>
               </div>
@@ -1030,7 +1052,7 @@ export default function HomePage() {
                     ? "grid-cols-3"
                     : "grid-cols-4";
                 return (
-                  <div className={`md:hidden grid ${colsClass} gap-1 p-1 rounded-xl surface-card text-[11px] no-print`}>
+                  <div className={`md:hidden grid ${colsClass} gap-1 p-1 rounded-xl segmented-track text-[11.5px] no-print`}>
                     {activeGroup.items.map((item) => {
                       const Icon = item.icon;
                       const isActive = activeTab === item.key;
@@ -1444,7 +1466,15 @@ export default function HomePage() {
         {/* Mobile Native-Style Fixed Bottom App Bar */}
         <MobileBackToTopButton />
 
-        <MobileBottomNav activeTab={activeTab} onChange={handleNavigate} />
+        <MobileBottomNav
+          activeTab={activeTab}
+          onChange={handleNavigate}
+          onOpenTour={() => setShowOnboardingTour(true)}
+          onOpenGlossary={() => setShowGlossary(true)}
+          onOpenConsult={() => setShowConsult(true)}
+          onToggleTheme={handleToggleTheme}
+          isYin={inkNightMode}
+        />
 
         {/* Modals (Radix UI Dialog + Unified Popups) */}
         <AppDialog
