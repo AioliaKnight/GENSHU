@@ -1237,7 +1237,7 @@ export function MasterOverviewPanel({
                   className="text-[11px] px-2.5 py-1.5 rounded-lg surface-elevated font-semibold hover:border-[var(--border-strong)] cursor-pointer flex items-center gap-1"
                 >
                   <Fingerprint className="w-3 h-3 tone-jade" />
-                  六爻梅花
+                  六爻六壬
                 </button>
               </div>
             </section>

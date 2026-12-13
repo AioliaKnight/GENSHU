@@ -183,7 +183,7 @@ export function LiuYaoPanel({
             title="已整合至易經八卦工坊（含正統農曆起卦、體卦月令旺衰與測字起卦）"
           >
             <Compass className="w-3.5 h-3.5 tone-gold" />
-            梅花易數體用工坊 →
+            梅花易數（已整合至易經工坊）→
           </button>
         )}
       </div>
@@ -449,7 +449,7 @@ export function LiuYaoPanel({
               type="text"
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
-              className="w-full rounded-xl px-3.5 py-2.5 text-sm surface-elevated focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
+              className="w-full rounded-xl px-3.5 py-2.5 text-sm mingli-field"
             />
           </div>
 
@@ -467,7 +467,7 @@ export function LiuYaoPanel({
                     min={1}
                     value={val as number}
                     onChange={(e) => (setter as React.Dispatch<React.SetStateAction<number>>)(Number(e.target.value))}
-                    className="w-full rounded-lg px-2 py-2 text-sm surface-elevated font-mono"
+                    className="w-full rounded-lg px-2 py-2 text-sm mingli-field font-mono"
                   />
                 </div>
               ))}

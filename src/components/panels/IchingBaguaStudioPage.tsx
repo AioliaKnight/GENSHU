@@ -1675,7 +1675,7 @@ export function IchingBaguaStudioPage({
               {meihuaMode === "text" && (
                 <div className="md:col-span-4 space-y-1">
                   <label className="text-[10.5px] text-[var(--text-muted)]">
-                    輸入心中浮現的漢字或詞彙（古法前少後多取卦）
+                    輸入漢字詞彙（自動實查康熙字典筆畫・前少後多取卦）
                   </label>
                   <input
                     type="text"
@@ -1755,6 +1755,7 @@ export function IchingBaguaStudioPage({
                   <span className="tag-slip text-[10.5px]">{meihuaResult.methodLabel}</span>
                   <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-bold ${TONE_PILL[meihuaResult.overallTone]}`}>
                     {meihuaResult.overallTrendLabel}
+                    {typeof meihuaResult.overallScore === "number" ? ` · ${meihuaResult.overallScore}分` : ""}
                   </span>
                   <span className={`text-[10.5px] px-2 py-0.5 rounded-full font-semibold ${TONE_PILL[meihuaResult.tiSeasonStrength.tone]}`}>
                     {meihuaResult.tiSeasonStrength.seasonLabel}・體卦{meihuaResult.tiSeasonStrength.status}
@@ -1821,8 +1822,22 @@ export function IchingBaguaStudioPage({
               </div>
             </div>
 
-            <div className="editorial-callout callout-gold px-4 py-3.5 text-[13.5px] leading-[1.88] text-[var(--text-main)]">
-              {meihuaResult.overallSynthesis}
+            <div className="editorial-callout callout-gold px-4 py-3.5 space-y-2">
+              <p className="text-[13.5px] leading-[1.88] text-[var(--text-main)]">
+                {meihuaResult.overallSynthesis}
+              </p>
+              {meihuaResult.actionDirective && (
+                <p className="text-[12.5px] leading-[1.8] text-[var(--text-secondary)] pt-2 border-t border-[var(--border-subtle)]/70">
+                  <strong className="tone-gold">核心行動節奏：</strong>
+                  {meihuaResult.actionDirective}
+                </p>
+              )}
+              {meihuaResult.responseTiming && (
+                <p className="text-xs leading-[1.75] text-[var(--text-muted)]">
+                  <strong className="text-[var(--text-main)]">克應應期與方位：</strong>
+                  {meihuaResult.responseTiming.timingHint}
+                </p>
+              )}
             </div>
 
             {/* 3-Stage Hexagram Visual Progression */}

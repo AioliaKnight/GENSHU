@@ -920,6 +920,7 @@ export function MeihuaReportModal({
               className={`text-[11.5px] px-2.5 py-0.5 rounded-full font-bold ${TONE_PILL[result.overallTone]}`}
             >
               總體走勢：{result.overallTrendLabel}
+              {typeof result.overallScore === "number" ? `（綜合勢能 ${result.overallScore} 分）` : ""}
             </span>
             <span
               className={`text-[11.5px] px-2.5 py-0.5 rounded-full font-bold ${TONE_PILL[result.tiSeasonStrength.tone]}`}
@@ -932,8 +933,22 @@ export function MeihuaReportModal({
           </p>
         </div>
 
-        <div className="editorial-callout callout-gold px-4 py-3.5 text-[13.5px] leading-[1.88]">
-          {result.overallSynthesis}
+        <div className="editorial-callout callout-gold px-4 py-3.5 space-y-2">
+          <p className="text-[13.5px] leading-[1.88] text-[var(--text-main)]">
+            {result.overallSynthesis}
+          </p>
+          {result.actionDirective && (
+            <p className="text-[12.5px] leading-[1.8] text-[var(--text-secondary)] pt-2 border-t border-[var(--border-subtle)]/70">
+              <strong className="tone-gold">核心行動節奏：</strong>
+              {result.actionDirective}
+            </p>
+          )}
+          {result.responseTiming && (
+            <p className="text-xs leading-[1.75] text-[var(--text-muted)]">
+              <strong className="text-[var(--text-main)]">克應應期參考：</strong>
+              {result.responseTiming.timingHint}
+            </p>
+          )}
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

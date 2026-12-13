@@ -114,7 +114,7 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
       "偉特塔羅（78 張實圖＋3D 卡巴拉）擅長拆解關係心理、潛意識阻礙與多層次局勢；若想用更精煉的北歐直覺符文或東方易理吉凶交叉印證同一題，可直接切換下方獨立工具。",
     links: [
       { target: "runes", title: "盧恩符文", badge: "北歐直覺", reason: "獨立 24 古弗薩克符文占卜、合體盧恩與水晶手鍊" },
-      { target: "liuyao", title: "六爻梅花", badge: "東方吉凶", reason: "用京房六爻／梅花易數檢驗明確成敗與應期時間" },
+      { target: "liuyao", title: "六爻占決", badge: "東方吉凶", reason: "用京房六爻納甲與大六壬三傳檢驗明確成敗與應期時間" },
       { target: "kabbalah", title: "生命之樹", badge: "卡巴拉投影", reason: "把抽出的牌陣投影到獨立 3D 生命之樹並查 Liber 777 原典" },
     ],
   },
@@ -126,7 +126,7 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
     links: [
       { target: "tarot", title: "偉特塔羅", badge: "細節脈絡", reason: "以 78 張牌陣與榮格原型展開更細膩的局勢分析" },
       { target: "bazi", title: "八字姓名", badge: "五行同步", reason: "檢視系統已自動帶入水晶手鍊與符文的喜用五行" },
-      { target: "liuyao", title: "六爻梅花", badge: "東方印證", reason: "以東方易卦交叉確認重大決策的吉凶與時機" },
+      { target: "liuyao", title: "六爻占決", badge: "東方印證", reason: "以京房六爻納甲與大六壬交叉確認重大決策的吉凶與時機" },
     ],
   },
   iching: {
@@ -180,7 +180,7 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
       "本頁整合玄空九宮飛星 24 山實景羅盤、易經陽宅卦象與奇門遁甲拆補轉盤 81 格；若需評估伴侶／合夥人適配度或未來 7 日擇吉，請直接點下方前往獨立「雙人合盤」。",
     links: [
       { target: "compat", title: "雙人合盤", badge: "獨立工坊", reason: "前往獨立三脈雙人合盤與未來 7 日個人化擇吉表" },
-      { target: "liuyao", title: "六爻梅花", badge: "一事一占", reason: "針對搬家、裝修或談判成敗起六爻／梅花卦" },
+      { target: "liuyao", title: "六爻占決", badge: "一事一占", reason: "針對搬家、裝修或談判成敗起京房六爻納甲或大六壬課" },
       { target: "bazi", title: "八字姓名", badge: "喜用校準", reason: "核對羅盤所採用的個人本命喜用五行與忌神" },
     ],
   },

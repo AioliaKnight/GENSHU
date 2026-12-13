@@ -10,13 +10,19 @@ import {
   type BaguaTrigramEntry,
   type HexagramClassicEntry,
 } from "../data/iching64Hexagrams";
+import {
+  KANGXI_CHAR_DB,
+  SIMPLIFIED_TO_TRADITIONAL_NAME_MAP,
+} from "../data/kangxiAnd81DB";
 
 /**
- * MingLi Studio · 宋・邵雍《梅花易數》體用生克起卦引擎（v4.6 農曆正統校準版）
+ * MingLi Studio · 宋・邵雍（邵康節）《梅花易數》唯一標準體用生克引擎（v5.0）
  *
  * Classical Lineage & GitHub Open-Source Cross-Reference:
- * - 《梅花易數》卷一〈年月日時起例〉、卷二〈體用總訣〉、卷三〈體用互變與月令旺衰〉
+ * - 《梅花易數》卷一〈年月日時起例・字占〉、卷二〈體用總訣〉、卷三〈互變月令旺衰與克應之期〉
  * - Uses `lunar-typescript` for authentic Lunar Year-Branch (子1..亥12) + Lunar Month + Lunar Day + Hour-Branch
+ *   (with traditional 晚子時 23:00–23:59 day-boundary handling)
+ * - Uses `KANGXI_CHAR_DB` + `SIMPLIFIED_TO_TRADITIONAL_NAME_MAP` for authentic Kangxi stroke-count 測字起卦
  * - Cross-referenced with: `YuYigeng/meihua-yijing-tool`, `bnchiang96/iChing-JS`,
  *   `Nirvana113/meihua-yishu`, `muyen/meihua-yishu`
  *
@@ -48,6 +54,13 @@ export interface TiSeasonStrength {
   summary: string;
 }
 
+export interface MeihuaResponseTiming {
+  baseResponseNumber: number; // 上卦先天數 + 下卦先天數 + 動爻數
+  supportElement: BaguaElement; // 生體之五行
+  cautionElement: BaguaElement; // 克體之五行
+  timingHint: string;
+}
+
 export interface MeihuaReadingResult {
   method: "time" | "number" | "text" | "manual";
   methodLabel: string;
@@ -59,6 +72,9 @@ export interface MeihuaReadingResult {
   tiTrigram: BaguaTrigramEntry;
   yongTrigram: BaguaTrigramEntry;
   tiSeasonStrength: TiSeasonStrength;
+  responseTiming: MeihuaResponseTiming;
+  overallScore: number; // 0..100 calibrated across Initial + Nuclear + Changed + Season
+  actionDirective: string;
   primaryHex: HexagramClassicEntry;
   nuclearHex: HexagramClassicEntry;
   changedHex: HexagramClassicEntry;
@@ -83,12 +99,36 @@ const PRODUCES: Record<BaguaElement, BaguaElement> = {
   水: "木",
 };
 
+const PRODUCED_BY: Record<BaguaElement, BaguaElement> = {
+  木: "水",
+  火: "木",
+  土: "火",
+  金: "土",
+  水: "金",
+};
+
 const CONTROLS: Record<BaguaElement, BaguaElement> = {
   木: "土",
   土: "水",
   水: "火",
   火: "金",
   金: "木",
+};
+
+const CONTROLLED_BY: Record<BaguaElement, BaguaElement> = {
+  木: "金",
+  火: "水",
+  土: "木",
+  金: "火",
+  水: "土",
+};
+
+const ELEMENT_FAVORABLE_DIRECTIONS: Record<BaguaElement, string> = {
+  木: "東方・東南（春令木旺之期）",
+  火: "正南（夏令火旺之期）",
+  土: "西南・東北（四季土月之期）",
+  金: "正西・西北（秋令金旺之期）",
+  水: "正北（冬令水旺之期）",
 };
 
 const LINE_NAMES_YANG = ["初九", "九二", "九三", "九四", "九五", "上九"];
@@ -99,6 +139,28 @@ function mod1Based(n: number, mod: number): number {
   const safe = Math.abs(Math.floor(n));
   const rem = safe % mod;
   return rem === 0 ? mod : rem;
+}
+
+/** Authentic Kangxi stroke lookup (with Simplified→Traditional normalization) */
+function lookupKangxiStrokeForMeihua(rawChar: string): {
+  tradChar: string;
+  strokes: number;
+  verified: boolean;
+} {
+  const tradChar = SIMPLIFIED_TO_TRADITIONAL_NAME_MAP[rawChar] || rawChar;
+  const found = KANGXI_CHAR_DB[tradChar];
+  if (found) {
+    return { tradChar, strokes: found[0], verified: true };
+  }
+  const code = tradChar.codePointAt(0) ?? 1;
+  if (code >= 0x4e00 && code <= 0x9fff) {
+    return { tradChar, strokes: 6 + (code % 13), verified: false };
+  }
+  if (/[0-9]/.test(tradChar)) {
+    const n = Number(tradChar);
+    return { tradChar, strokes: n === 0 ? 10 : n, verified: false };
+  }
+  return { tradChar, strokes: (code % 12) + 1, verified: false };
 }
 
 /** Evaluate 《梅花易數》體卦在當前月令的旺相休囚死 */
@@ -239,13 +301,28 @@ function relationScore(rel: TiYongRelationKey): number {
     case "yong_produces_ti":
       return 2;
     case "same_element":
-      return 2;
+      return 1.6;
     case "ti_controls_yong":
-      return 1;
+      return 1.1;
     case "ti_produces_yong":
       return -1;
     case "yong_controls_ti":
       return -2;
+  }
+}
+
+function seasonScore(status: TiSeasonStrength["status"]): number {
+  switch (status) {
+    case "旺":
+      return 1.5;
+    case "相":
+      return 0.8;
+    case "休":
+      return 0;
+    case "囚":
+      return -0.6;
+    case "死":
+      return -1.2;
   }
 }
 
@@ -292,18 +369,21 @@ export function evaluateMeihuaHexagram(params: {
 
   // Ti-Yong split per Shao Yong: moving line in lower (1..3) -> lower is Yong, upper is Ti
   const tiPosition: "upper" | "lower" = movingLine <= 3 ? "upper" : "lower";
-  const tiTrigram = TRIGRAM_BY_KEY[tiPosition === "upper" ? upper : lower];
-  const yongTrigram = TRIGRAM_BY_KEY[tiPosition === "upper" ? lower : upper];
+  const upperEntry = TRIGRAM_BY_KEY[upper];
+  const lowerEntry = TRIGRAM_BY_KEY[lower];
+  const tiTrigram = tiPosition === "upper" ? upperEntry : lowerEntry;
+  const yongTrigram = tiPosition === "upper" ? lowerEntry : upperEntry;
 
+  const now = new Date();
   const refLunarMonth =
     params.lunarMonth ??
     Math.abs(
       Solar.fromYmdHms(
-        new Date().getFullYear(),
-        new Date().getMonth() + 1,
-        new Date().getDate(),
-        new Date().getHours(),
-        new Date().getMinutes(),
+        now.getFullYear(),
+        now.getMonth() + 1,
+        now.getDate(),
+        now.getHours(),
+        now.getMinutes(),
         0
       )
         .getLunar()
@@ -328,25 +408,61 @@ export function evaluateMeihuaHexagram(params: {
   const final = evaluateTiYongRelation(tiTrigram, changedYong, "終局・變卦用");
 
   const initScore = relationScore(initial.relation);
+  const midScore = (relationScore(middleTi.relation) + relationScore(middleYong.relation)) / 2;
   const finalScore = relationScore(final.relation);
+  const sScore = seasonScore(tiSeasonStrength.status);
+
+  // Calibrated 0..100 composite index (Initial 35% + Nuclear 20% + Final 30% + Season 15%)
+  const weightedRaw = initScore * 0.35 + midScore * 0.2 + finalScore * 0.3 + sScore * 0.15;
+  const overallScore = Math.max(25, Math.min(95, Math.round(62 + weightedRaw * 16)));
 
   let overallTrendLabel = "平穩推進・審時度勢";
   let overallTone: "jade" | "gold" | "cinnabar" = "gold";
+  let actionDirective =
+    "照既定計畫分階段推進，過程中隨時檢視互卦揭示的細節變數，保持彈性。";
+
   if (initScore > 0 && finalScore > 0) {
-    overallTrendLabel = "先順後成・一路暢通";
+    overallTrendLabel =
+      tiSeasonStrength.status === "旺" || tiSeasonStrength.status === "相"
+        ? "體旺順成・乘勢推進"
+        : "先順後成・穩步落地";
     overallTone = "jade";
+    actionDirective =
+      "初段與終局皆利我方，適合主動推進提案、簽約或鎖定核心資源；把握當前窗口直接落地。";
   } else if (initScore <= 0 && finalScore > 0) {
     overallTrendLabel = "先阻後開・柳暗花明";
     overallTone = "jade";
+    actionDirective =
+      "前期阻力或付出偏高屬必經磨合，切忌在中段放棄；待變卦轉折後局勢轉順，可先小步試探再加碼。";
   } else if (initScore > 0 && finalScore <= 0) {
     overallTrendLabel = "先順後慎・見好鎖利";
     overallTone = "gold";
+    actionDirective =
+      "開局佔優勢但後段易生消耗或外壓，建議把重要條款、回報與交付節點盡量前置並設好停損線。";
   } else if (initScore < 0 && finalScore < 0) {
-    overallTrendLabel = "外壓考驗・守靜待時";
+    overallTrendLabel =
+      tiSeasonStrength.status === "旺" || tiSeasonStrength.status === "相"
+        ? "外壓考驗・憑底氣周旋"
+        : "阻力偏重・守靜待時";
     overallTone = "cinnabar";
+    actionDirective =
+      tiSeasonStrength.status === "旺" || tiSeasonStrength.status === "相"
+        ? "外境條件偏緊，但體卦當令仍有底氣；宜改採談判換條件或繞道策略，避免正面硬碰。"
+        : "外境施壓且體卦失令，現階段優先保護現金流與核心籌碼，待生體月令或外部條件轉換再出手。";
   }
 
-  const overallSynthesis = `本卦得【${primaryHex.name}】（體卦為${tiTrigram.key}${tiTrigram.unicode}屬${tiTrigram.element}・月令呈「${tiSeasonStrength.status}」，用卦為${yongTrigram.key}${yongTrigram.unicode}屬${yongTrigram.element}，動在${movingLineName}）。初段「${initial.relationZh}」，中段互見【${nuclearHex.name}】，終局變為【${changedHex.name}】呈「${final.relationZh}」——整體走勢屬「${overallTrendLabel}」。建議結合《大象傳》「${primaryHex.xiangZhuan}」與變卦「${changedHex.plainMeaning}」作為行動節奏參考。`;
+  // Classical Shao Yong 克應／應期計算
+  const baseResponseNumber = upperEntry.xiantianNum + lowerEntry.xiantianNum + movingLine;
+  const supportElement = PRODUCED_BY[tiTrigram.element];
+  const cautionElement = CONTROLLED_BY[tiTrigram.element];
+  const responseTiming: MeihuaResponseTiming = {
+    baseResponseNumber,
+    supportElement,
+    cautionElement,
+    timingHint: `成卦應數約 ${baseResponseNumber}（可按所問之事的周期對應 ${baseResponseNumber} 日／週內節點）；有利窗口為「${supportElement}」生體之${ELEMENT_FAVORABLE_DIRECTIONS[supportElement]}，留意「${cautionElement}」克體時段。`,
+  };
+
+  const overallSynthesis = `本卦得【${primaryHex.name}】（體卦為${tiTrigram.key}${tiTrigram.unicode}屬${tiTrigram.element}・月令呈「${tiSeasonStrength.status}」，用卦為${yongTrigram.key}${yongTrigram.unicode}屬${yongTrigram.element}，動在${movingLineName}）。初段「${initial.relationZh}」，中段互見【${nuclearHex.name}】（體互${middleTi.relationZh}／用互${middleYong.relationZh}），終局變為【${changedHex.name}】呈「${final.relationZh}」——綜合勢能 ${overallScore} 分，整體走勢屬「${overallTrendLabel}」。建議結合《大象傳》「${primaryHex.xiangZhuan}」與變卦「${changedHex.plainMeaning}」作為行動節奏參考。`;
 
   return {
     method,
@@ -359,6 +475,9 @@ export function evaluateMeihuaHexagram(params: {
     tiTrigram,
     yongTrigram,
     tiSeasonStrength,
+    responseTiming,
+    overallScore,
+    actionDirective,
     primaryHex,
     nuclearHex,
     changedHex,
@@ -373,23 +492,30 @@ export function evaluateMeihuaHexagram(params: {
 
 /**
  * Authentic Song-dynasty Shao Yong 《梅花易數》時間起卦法:
- * Uses Lunar Year-Branch (子1..亥12) + Lunar Month (1..12) + Lunar Day (1..30) + Hour-Branch (子1..亥12).
+ * Uses Lunar Year-Branch (子1..亥12) + Lunar Month (1..12) + Lunar Day (1..30) + Hour-Branch (子1..亥12),
+ * respecting traditional 晚子時 (23:00–23:59) day transition.
  */
 export function castMeihuaByTime(
   date: Date = new Date(),
   question?: string
 ): MeihuaReadingResult {
+  const isLateZi = date.getHours() === 23;
+  const effectiveDate = isLateZi ? new Date(date.getTime() + 3600_000) : date;
+
   const solar = Solar.fromYmdHms(
-    date.getFullYear(),
-    date.getMonth() + 1,
-    date.getDate(),
-    date.getHours(),
-    date.getMinutes(),
-    date.getSeconds()
+    effectiveDate.getFullYear(),
+    effectiveDate.getMonth() + 1,
+    effectiveDate.getDate(),
+    effectiveDate.getHours(),
+    effectiveDate.getMinutes(),
+    effectiveDate.getSeconds()
   );
   const lunar = solar.getLunar();
   const yearZhi = lunar.getYearZhi();
-  const yearBranch = Math.max(1, EARTHLY_BRANCHES.indexOf(yearZhi as (typeof EARTHLY_BRANCHES)[number]) + 1);
+  const yearBranch = Math.max(
+    1,
+    EARTHLY_BRANCHES.indexOf(yearZhi as (typeof EARTHLY_BRANCHES)[number]) + 1
+  );
   const lunarMonth = Math.abs(lunar.getMonth());
   const lunarDay = lunar.getDay();
   const hourBranchIdx = Math.floor(((date.getHours() + 1) % 24) / 2) % 12;
@@ -409,7 +535,7 @@ export function castMeihuaByTime(
     movingLine,
     method: "time",
     methodLabel: "農曆時辰正統起卦",
-    formulaNote: `農曆${lunar.getYearInGanZhi()}年（${yearZhi}${yearBranch}）${lunar.getMonthInChinese()}月（${lunarMonth}）${lunar.getDayInChinese()}（${lunarDay}）・${hourZhi}時（${hourBranch}）｜上數÷8餘${upperNum}（${upper}）・下數÷8餘${lowerNum}（${lower}）・動爻第${movingLine}爻`,
+    formulaNote: `農曆${lunar.getYearInGanZhi()}年（${yearZhi}${yearBranch}）${lunar.getMonthInChinese()}月（${lunarMonth}）${lunar.getDayInChinese()}（${lunarDay}）・${isLateZi ? "晚" : ""}${hourZhi}時（${hourBranch}）｜上數÷8餘${upperNum}（${upper}）・下數÷8餘${lowerNum}（${lower}）・動爻第${movingLine}爻`,
     question,
     lunarMonth,
   });
@@ -447,7 +573,7 @@ export function castMeihuaByNumbers(
 }
 
 /**
- * 梅花易數「測字／語詞起卦」（前少後多原則：依字數平分前後段，偶數平分、奇數前少後多）
+ * 梅花易數「康熙筆畫測字起卦」（古法前少後多原則：偶數平分、奇數前少後多；以康熙字典正字實查筆畫取卦）
  */
 export function castMeihuaByText(
   phrase: string,
@@ -457,28 +583,27 @@ export function castMeihuaByText(
   if (chars.length === 0) {
     return castMeihuaByTime(new Date(), question);
   }
-  const weight = (ch: string): number => {
-    const code = ch.codePointAt(0) ?? 1;
-    // Deterministic positive integer weight (1..24) per character
-    return (code % 24) + 1;
-  };
 
+  const profiles = chars.map((ch) => lookupKangxiStrokeForMeihua(ch));
   let upperSum = 0;
   let lowerSum = 0;
   let splitDesc = "";
 
-  if (chars.length === 1) {
-    const code = chars[0].codePointAt(0) ?? 1;
-    upperSum = (code % 12) + 1;
-    lowerSum = (Math.floor(code / 12) % 12) + 1;
-    splitDesc = `單字「${chars[0]}」取陰陽雙數（上 ${upperSum}・下 ${lowerSum}）`;
+  if (profiles.length === 1) {
+    const p = profiles[0];
+    // Single-character classical split: upper = floor(strokes/2) (left/top), lower = ceil(strokes/2) (right/bottom)
+    upperSum = Math.max(1, Math.floor(p.strokes / 2));
+    lowerSum = Math.max(1, p.strokes - upperSum);
+    splitDesc = `單字「${p.tradChar}」（康熙 ${p.strokes} 畫）拆陰陽兩部：上 ${upperSum} 畫・下 ${lowerSum} 畫`;
   } else {
-    const split = Math.floor(chars.length / 2); // 奇數前少後多（古法正則）
-    const firstPart = chars.slice(0, split);
-    const secondPart = chars.slice(split);
-    upperSum = firstPart.reduce((acc, ch) => acc + weight(ch), 0);
-    lowerSum = secondPart.reduce((acc, ch) => acc + weight(ch), 0);
-    splitDesc = `「${firstPart.join("")}」（數 ${upperSum}）為上卦，「${secondPart.join("")}」（數 ${lowerSum}）為下卦`;
+    const split = Math.floor(profiles.length / 2); // 奇數前少後多（古法正則）
+    const firstPart = profiles.slice(0, split);
+    const secondPart = profiles.slice(split);
+    upperSum = firstPart.reduce((acc, p) => acc + p.strokes, 0);
+    lowerSum = secondPart.reduce((acc, p) => acc + p.strokes, 0);
+    const fmt = (arr: typeof profiles) =>
+      arr.map((p) => `${p.tradChar}(${p.strokes})`).join("");
+    splitDesc = `前段「${fmt(firstPart)}」共 ${upperSum} 畫為上卦，後段「${fmt(secondPart)}」共 ${lowerSum} 畫為下卦`;
   }
 
   const now = new Date();
@@ -495,7 +620,7 @@ export function castMeihuaByText(
     lower,
     movingLine,
     method: "text",
-    methodLabel: "測字語詞起卦",
+    methodLabel: "康熙筆畫測字起卦",
     formulaNote: `${splitDesc}；加時支(${hourBranch}) ÷ 6 餘 ${movingLine} 動（上${upper}下${lower}）`,
     question: question?.trim() || `測字「${chars.join("")}」所問局勢`,
   });

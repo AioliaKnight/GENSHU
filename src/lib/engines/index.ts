@@ -12,6 +12,8 @@ export * from "./baziSiheEngine";
 export * from "./ziweiEngine";
 export * from "./nameologyEngine";
 export * from "./liuyaoEngine";
+export * from "./meihuaTiYongEngine";
+export * from "./ichingStructureEngine";
 export * from "./meihuaEngine";
 export * from "./qimenLiveEngine";
 export * from "./fengShuiAndCyclesEngine";
