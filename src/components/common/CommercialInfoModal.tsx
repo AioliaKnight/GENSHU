@@ -5,7 +5,16 @@ import { AppDialog } from "@/components/common/AppDialog";
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { CALCULATION_CONVENTIONS } from "@/lib/conventions";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
-import { Compass, FileText, HelpCircle, ShieldCheck, Sparkles } from "lucide-react";
+import {
+  Briefcase,
+  Compass,
+  FileText,
+  HelpCircle,
+  Layers,
+  ShieldCheck,
+  Sparkles,
+  Users,
+} from "lucide-react";
 
 export type CommercialTab = "brand" | "faq" | "privacy" | "terms";
 
@@ -32,7 +41,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "升級 Pro / Master 商業會員包含哪些進階價值？",
-    a: "Pro「完整原廠說明書」解鎖未來三年戰略藍圖、全部 6 維十脈交叉論證與分歧調停、六大人生專論全開、45 年人生運勢 K 線、雙人深度合盤、7 日擇吉與無限次天機問事；Master「專業顧問工作台」進一步提供客戶檔案 CRM、工作室自訂署名 PDF、Markdown／JSON 命書匯出與商業 API 擴充權限。",
+    a: "Pro「完整原廠說明書」解鎖未來三年戰略藍圖、全部 6 維十脈交叉論證與分歧調停、六大人生專論全開、45 年人生運勢 K 線、雙人深度合盤與 7 日擇吉；Master「專業顧問工作台」進一步提供客戶檔案管理、工作室自訂署名 PDF、Markdown／JSON 命書匯出，並銜接認證命理導師媒合生態與商業擴充權限。",
   },
 ];
 
@@ -57,10 +66,10 @@ export function CommercialInfoModal({
       onOpenChange={(next) => {
         if (!next) onClose();
       }}
-      title={`${BRAND_IDENTITY.fullName}・品牌理念與專業合規中心`}
+      title={`${BRAND_IDENTITY.fullName}・品牌故事與專業合規中心`}
       description={BRAND_IDENTITY.englishTagline}
       icon={<ShieldCheck className="w-4 h-4" />}
-      maxWidthClass="sm:max-w-2xl"
+      maxWidthClass="sm:max-w-3xl"
       contentClassName="max-h-[88dvh]"
       bodyClassName="flex-1 flex flex-col overflow-hidden !pb-0"
     >
@@ -68,7 +77,7 @@ export function CommercialInfoModal({
         <div className="inline-flex flex-wrap gap-1 p-1 rounded-2xl segmented-track text-xs">
           {(
             [
-              ["brand", "品牌宗旨與方法論", Compass],
+              ["brand", "品牌故事與理念", Compass],
               ["faq", "常見問題 FAQ", HelpCircle],
               ["privacy", "隱私權政策", ShieldCheck],
               ["terms", "服務條款與免責", FileText],
@@ -89,22 +98,34 @@ export function CommercialInfoModal({
         </div>
       </div>
 
-      <div className="p-5 overflow-y-auto flex-1 overscroll-contain space-y-3.5 text-xs leading-relaxed pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+      <div className="p-5 overflow-y-auto flex-1 overscroll-contain space-y-4 text-xs leading-relaxed pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           {tab === "brand" && (
             <div className="space-y-4">
-              <div className="rounded-xl bg-[var(--accent-gold-bg)]/45 border border-[var(--accent-gold)]/30 p-4 space-y-2">
+              {/* 1. Brand Story & Manifesto */}
+              <div className="rounded-xl bg-[var(--accent-gold-bg)]/45 border border-[var(--accent-gold)]/30 p-4 sm:p-5 space-y-2.5">
                 <div className="text-[11px] font-bold tracking-[0.14em] tone-gold flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
-                  BRAND MANIFESTO · 品牌核心宗旨
+                  {BRAND_IDENTITY.brandStory.eyebrow}
                 </div>
-                <h4 className="font-serif-editorial text-sm sm:text-base font-bold text-[var(--text-main)] leading-snug">
-                  {BRAND_IDENTITY.manifestoLead}
+                <h4 className="font-serif-editorial text-base sm:text-lg font-bold text-[var(--text-main)] leading-snug">
+                  {BRAND_IDENTITY.brandStory.headline}
                 </h4>
-                <p className="text-[var(--text-main)]/90 leading-[1.8]">
-                  {BRAND_IDENTITY.manifestoBody}
-                </p>
+                <div className="space-y-2 text-[var(--text-main)]/90 leading-[1.85]">
+                  {BRAND_IDENTITY.brandStory.paragraphs.map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))}
+                </div>
+                <div className="pt-1.5 border-t border-[var(--accent-gold)]/25 flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-serif-editorial font-bold text-xs tone-brand tracking-wider">
+                    「{BRAND_IDENTITY.cisMotto}」
+                  </span>
+                  <span className="font-display-latin text-[10px] tracking-[0.16em] uppercase text-[var(--text-muted)]">
+                    CIS {BRAND_IDENTITY.cisVersion} · {BRAND_IDENTITY.themeNames.yang} / {BRAND_IDENTITY.themeNames.yin}
+                  </span>
+                </div>
               </div>
 
+              {/* 2. Core Product Metaphor */}
               <div className="surface-elevated rounded-xl p-4 space-y-1.5 border border-[var(--border-subtle)]">
                 <div className="text-[11px] font-bold tone-cinnabar">
                   {BRAND_IDENTITY.coreMetaphor.label}
@@ -117,6 +138,62 @@ export function CommercialInfoModal({
                 </p>
               </div>
 
+              {/* 3. Three Target Audiences */}
+              <div className="space-y-2">
+                <div className="text-[11px] font-bold tracking-[0.12em] tone-brand flex items-center gap-1.5">
+                  <Users className="w-3.5 h-3.5" />
+                  TARGET AUDIENCES · 三大核心受眾定位
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {BRAND_IDENTITY.targetAudiences.map((ta, idx) => (
+                    <div
+                      key={ta.id}
+                      className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]"
+                    >
+                      <div className="font-display-latin text-[10px] tracking-[0.14em] uppercase tone-gold">
+                        0{idx + 1} · {ta.english}
+                      </div>
+                      <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                        {ta.label}
+                      </div>
+                      <p className="text-[var(--text-muted)] leading-relaxed">{ta.promise}</p>
+                      <div className="flex flex-wrap gap-1 pt-1">
+                        {ta.primaryModules.map((mod) => (
+                          <span
+                            key={mod}
+                            className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
+                          >
+                            {mod}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 4. Five Core Usage Scenarios */}
+              <div className="surface-elevated rounded-xl p-4 space-y-2 border border-[var(--border-subtle)]">
+                <div className="text-[11px] font-bold tracking-[0.12em] tone-gold flex items-center gap-1.5">
+                  <Layers className="w-3.5 h-3.5" />
+                  USAGE SCENARIOS · 五大核心使用場景
+                </div>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[var(--text-secondary)]">
+                  {BRAND_IDENTITY.usageScenarios.map((scenario, idx) => (
+                    <li
+                      key={idx}
+                      className="rounded-lg bg-[var(--bg-card)] p-2.5 border border-[var(--border-subtle)] leading-relaxed"
+                    >
+                      <span className="font-mono text-[10px] tone-brand font-bold mr-1.5">
+                        0{idx + 1}
+                      </span>
+                      {scenario}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* 5. Four Scientific & Classical Pillars */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {BRAND_IDENTITY.pillars.map((p) => (
                   <div
@@ -137,6 +214,31 @@ export function CommercialInfoModal({
                 ))}
               </div>
 
+              {/* 6. Commercial Ecosystem & Roadmap */}
+              <div className="space-y-2">
+                <div className="text-[11px] font-bold tracking-[0.12em] tone-brand flex items-center gap-1.5">
+                  <Briefcase className="w-3.5 h-3.5" />
+                  COMMERCIAL ECOSYSTEM · 平台服務生態與演進藍圖
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {BRAND_IDENTITY.commercialEcosystem.map((stream) => (
+                    <div
+                      key={stream.id}
+                      className="surface-elevated rounded-xl p-3.5 space-y-1 border border-[var(--border-subtle)]"
+                    >
+                      <div className="font-display-latin text-[10px] tracking-[0.14em] uppercase tone-gold">
+                        {stream.english}
+                      </div>
+                      <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                        {stream.title}
+                      </div>
+                      <p className="text-[var(--text-muted)] leading-relaxed">{stream.summary}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 7. Transparent Calculation Conventions */}
               <div className="surface-elevated rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
                 <div className="font-bold text-xs text-[var(--text-main)]">
                   透明排盤演算慣例白皮書（可重現・可查核）
@@ -159,6 +261,7 @@ export function CommercialInfoModal({
                 </div>
               </div>
 
+              {/* 8. Commercial Standards */}
               <div className="surface-elevated rounded-xl p-4 space-y-2 border border-[var(--border-subtle)]">
                 <div className="font-bold text-xs text-[var(--text-main)]">
                   專業化與商業服務承諾
@@ -215,7 +318,7 @@ export function CommercialInfoModal({
               </p>
               <p>
                 2. <strong>理性決策與反宿命論聲明</strong>
-                ：本站反對任何形式之宿命恐嚇；一切命盤解讀與問事建議均
+                ：本站反對任何形式之宿命恐嚇；一切命盤解讀、原典分析與參考建議均
                 <strong>不構成醫療診斷、心理治療、法律意見或金融投資建議</strong>
                 。重大人生與財務決策請獨立審慎評估並諮詢合格專業人士。
               </p>

@@ -34,6 +34,13 @@ export interface CommercialStream {
   summary: string;
 }
 
+export interface BrandStory {
+  eyebrow: string;
+  headline: string;
+  paragraphs: string[];
+  closingMotto: string;
+}
+
 export const BRAND_IDENTITY = {
   cisVersion: "v4.0",
   zhName: "天機玄樞",
@@ -48,6 +55,16 @@ export const BRAND_IDENTITY = {
     yang: "陽 · 汝窯素宣",
     yin: "陰 · 松煙墨硯",
   },
+  brandStory: {
+    eyebrow: "BRAND STORY · 品牌起源與故事",
+    headline: "每個人來到世界時，都帶著一套精密的原廠設定。",
+    paragraphs: [
+      "我們活在一個資訊過載、卻最缺乏「自我使用說明」的時代。市面上的命理工具往往走向兩個極端：一邊是晦澀難懂、動輒以宿命恐嚇的傳統口訣；另一邊則是流於娛樂、缺乏脈絡的碎片化測驗。",
+      `GENSHU · 天機玄樞由此誕生。我們將東方五脈（八字、紫微、姓名、奇門、風水）與西方五脈（占星、人類圖、塔羅、吠陀月宿、靈數盧恩）置於同一套天文曆法座標與 ${KB_MANIFEST.dbFileCount} 座歷代原典資料庫中，以純確定性演算法交叉比對。`,
+      "我們不只找出十脈共振的「原廠天賦底牌」，更刻意呈現東西方體系之間的「張力與分歧」——因為唯有看清外在結構與內在心理的拉扯，人才能從被慣性推著走，進階到以自由意志清醒掌舵。",
+    ],
+    closingMotto: "一陰一陽之謂道，去繁存真謂之樞。",
+  } as BrandStory,
   manifestoLead:
     "命理不是宿命論的劇本，而是一本結合天文曆法科學與千年古典實證的「人類出廠使用說明書」。",
   manifestoBody:
@@ -101,7 +118,7 @@ export const BRAND_IDENTITY = {
       id: "subscription",
       title: "分級內容訂閱制",
       english: "Freemium × Subscription",
-      summary: "總論、基礎排盤與趣味小工具免費引流；深層原典解讀、流年 K 線與專業工作台採 Pro／Master 訂閱制解鎖（純確定性引擎，暫停 LLM 問事）。",
+      summary: "總論、基礎排盤與趣味小工具免費引流；深層原典解讀、流年 K 線與專業工作台採 Pro／Master 訂閱制解鎖（純確定性引擎，無隨機話術）。",
     },
     {
       id: "mentor_marketplace",

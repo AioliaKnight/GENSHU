@@ -25,6 +25,7 @@ import { PanelErrorBoundary } from "@/components/common/PanelErrorBoundary";
 import { RelatedModulesStrip } from "@/components/common/RelatedModulesStrip";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import { BrandShowcaseSection } from "@/components/common/BrandShowcaseSection";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { SECTION_PLAIN_GUIDES } from "@/lib/plainGuides";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
@@ -1501,6 +1502,13 @@ export default function HomePage() {
                 </PanelErrorBoundary>
                 </MotionTabStage>
 
+              {/* On-Page Brand Story & Three-Audience Showcase */}
+              <BrandShowcaseSection
+                onOpenBrandModal={() => setLegalTab("brand")}
+                onOpenGlossary={() => setShowGlossary(true)}
+                onOpenPricing={() => setShowPricing(true)}
+              />
+
               {/* Archival Colophon & Commercial Trust Footer */}
               <footer className="pt-5 border-t border-[var(--border-subtle)] mt-8 text-[11.5px] text-[var(--text-muted)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2 flex-wrap">
@@ -1538,7 +1546,7 @@ export default function HomePage() {
                     onClick={() => setLegalTab("brand")}
                     className="hover:text-[var(--accent-gold)] cursor-pointer font-semibold text-[var(--text-main)]"
                   >
-                    品牌理念
+                    品牌故事與理念
                   </button>
                   <button
                     type="button"
