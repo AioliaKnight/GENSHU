@@ -1164,9 +1164,19 @@ await test("35. Brand Art Direction, Unified AppDialog Modals & Semantic Pigment
   for (const requiredArtFile of [
     "src/components/common/BrandEmblem.tsx",
     "src/components/common/EditorialPrimitives.tsx",
+    "public/brand/emblem-seal.png",
+    "public/brand/hero-art-day.jpg",
+    "public/brand/hero-art-night.jpg",
   ]) {
-    assert.ok(fs.existsSync(requiredArtFile), `Art direction primitive must exist: ${requiredArtFile}`);
+    assert.ok(fs.existsSync(requiredArtFile), `Art direction asset must exist: ${requiredArtFile}`);
   }
+  const emblemSrc = fs.readFileSync("src/components/common/BrandEmblem.tsx", "utf-8");
+  assert.ok(
+    emblemSrc.includes("/brand/emblem-seal.png") &&
+      emblemSrc.includes("/brand/hero-art-day.jpg") &&
+      emblemSrc.includes("/brand/hero-art-night.jpg"),
+    "BrandEmblem.tsx must render generated high-resolution brand artwork assets"
+  );
 
   // All 4 primary common modals must be unified onto AppDialog (zero hand-rolled createPortal drift)
   for (const modalFile of [
