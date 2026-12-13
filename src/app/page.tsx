@@ -247,6 +247,7 @@ export default function HomePage() {
   } | null>(null);
   const [showConsult, setShowConsult] = useState(false);
   const [showOnboardingTour, setShowOnboardingTour] = useState(false);
+  const [brandShowcaseDismissed, setBrandShowcaseDismissed] = useState(false);
   const [onboardingDismissed, setOnboardingDismissed] = useState(true);
   const [legalTab, setLegalTab] = useState<CommercialTab | null>(null);
   const [formExpanded, setFormExpanded] = useState(false);
@@ -368,6 +369,9 @@ export default function HomePage() {
     });
     let initialForm = DEFAULT_FORM;
     try {
+      if (localStorage.getItem("genshu_brand_showcase_dismissed_v1") === "1") {
+        setBrandShowcaseDismissed(true);
+      }
       const savedTier = localStorage.getItem(STORAGE_KEYS.TIER) as PlanTier | null;
       if (savedTier && ["free", "pro", "master"].includes(savedTier)) {
         setTier(savedTier);
@@ -1502,12 +1506,22 @@ export default function HomePage() {
                 </PanelErrorBoundary>
                 </MotionTabStage>
 
-              {/* On-Page Brand Story & Three-Audience Showcase */}
-              <BrandShowcaseSection
-                onOpenBrandModal={() => setLegalTab("brand")}
-                onOpenGlossary={() => setShowGlossary(true)}
-                onOpenPricing={() => setShowPricing(true)}
-              />
+              {/* Low-Intrusion Brand Story Showcase: Free/Unsubscribed Users on Overview Only */}
+              {tier === "free" && activeTab === "overview" && !brandShowcaseDismissed && (
+                <BrandShowcaseSection
+                  onOpenBrandModal={() => setLegalTab("brand")}
+                  onOpenGlossary={() => setShowGlossary(true)}
+                  onOpenPricing={() => setShowPricing(true)}
+                  onDismiss={() => {
+                    setBrandShowcaseDismissed(true);
+                    try {
+                      localStorage.setItem("genshu_brand_showcase_dismissed_v1", "1");
+                    } catch {
+                      // ignore storage quota errors
+                    }
+                  }}
+                />
+              )}
 
               {/* Archival Colophon & Commercial Trust Footer */}
               <footer className="pt-5 border-t border-[var(--border-subtle)] mt-8 text-[11.5px] text-[var(--text-muted)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">

@@ -4,27 +4,42 @@ import React from "react";
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { BrandEmblem } from "@/components/common/BrandEmblem";
-import { ArrowRight, BookOpen, Compass, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Compass, ShieldCheck, Sparkles, X } from "lucide-react";
 
 interface BrandShowcaseSectionProps {
   onOpenBrandModal: () => void;
   onOpenGlossary: () => void;
   onOpenPricing: () => void;
+  onDismiss?: () => void;
 }
 
 export function BrandShowcaseSection({
   onOpenBrandModal,
   onOpenGlossary,
   onOpenPricing,
+  onDismiss,
 }: BrandShowcaseSectionProps) {
   return (
     <section
       aria-label="GENSHU 天機玄樞 品牌介紹"
-      className="no-print mt-10 surface-card rounded-xl p-5 sm:p-7 space-y-6"
+      className="no-print relative mt-10 surface-card rounded-xl p-5 sm:p-7 space-y-6"
     >
+      {onDismiss && (
+        <button
+          type="button"
+          onClick={onDismiss}
+          className="absolute top-3.5 right-3.5 inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] cursor-pointer transition-colors"
+          aria-label="暫時收起品牌介紹"
+          title="暫時收起（隨時可由頁尾「關於我們」再次查看）"
+        >
+          <span className="hidden sm:inline">暫時收起</span>
+          <X className="w-3.5 h-3.5" />
+        </button>
+      )}
+
       {/* 1. Editorial Hero Statement */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-5 space-y-3.5">
+        <div className="lg:col-span-5 space-y-3.5 pr-6 lg:pr-0">
           <div className="flex items-center gap-2.5">
             <BrandEmblem size={30} variant="seal" className="rounded-lg shrink-0" />
             <div className="min-w-0">
