@@ -2,6 +2,11 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [2026-12-13] — 全站新手互動導覽、11 模組白話指引與點詞秒懂系統升級
+- **全站 11 模組白話導覽與 2026 新術語辭典（`plainGuides.ts`）**：新增覆蓋四層 11 大功能模組的 `SECTION_PLAIN_GUIDES`（每模組含一句話總覽、生活白話比喻、新手三步看盤法、防踩雷誤區提醒與專屬關鍵詞），擴充 10 組 2026 核心白話詞條（四參合定用、人類原廠使用說明書、水星逆行、七政四餘、地理占星 ACG、人類圖四箭頭、紫微四化互飛、西洋比較盤、生命靈數高峰期、易經陽宅卦象），並實作 `extractMatchingPlainTerms` 自動詞彙偵測。
+- **點詞秒懂與白話導覽元件全面重塑（`TermExplain.tsx` + `InfoExplainer.tsx` + `BaziSiheAuditCard.tsx`）**：`TermExplain` 新增 `variant="chip"` 金箔詞條模式、提升彈層層級至 `z-[120]`（可於任何彈窗內正常展開）與 01–03 三層卡片排版；`InfoExplainer` 升級為單行白話導覽預覽條與精簡標頭鈕（`compact`），彈窗內自動呈現生活比喻、三步重點、防踩雷提示與可點擊即時翻譯術語群組。
+- **雙模式新手互動導覽與全站常駐入口（`OnboardingGuide.tsx` + `page.tsx`）**：升級 `OnboardingWelcomeBanner` 納入三步微進度列；將 `OnboardingTourDialog` 重塑為 **「我想先看什麼？（5 大需求場景快導）」×「1 分鐘完整 4 步驟導覽」** 雙模式工作台（內嵌可點擊術語體驗）；於頂欄、桌機側欄與頁尾補齊常駐「新手導覽」重啟入口，並於原廠總論及全站 10 大章節標頭串接對應白話導覽，新增 Test #34 回歸驗證（`34/34` 全數通過）。
+
 ## [2026-12-13] — 整體視覺質感精修與「生辰命造工坊 × 收藏管理」三頁籤 UI/UX 全面重塑
 - **全站新東方藝廊視覺精修（`globals.css` + `page.tsx`）**：升級日夜間卡片微光層次與懸浮光影（`--shadow-card-hover`）、新增 `.header-gallery` 頂欄微線、`.masthead-ornament` 硃砂鎏金章節底飾、`.mingli-field` 觸感表單欄位（附行動端 16px 防自動縮放）、`.segmented-track` 分段軌道與乾坤雙色篆印頭像（`.monogram-seal-male` / `.monogram-seal-female`）。
 - **生辰命造工坊三頁籤重構（`BirthProfileForm.tsx`）**：將原長條表單重整為 **「生成 / 編輯」×「收藏命造庫 (N)」×「備份與金庫」** 三段式吸頂工作台：

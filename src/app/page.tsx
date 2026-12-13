@@ -20,6 +20,8 @@ import {
 } from "@/lib/storage";
 import type { BirthInput, UnifiedAnalysisResponse } from "@/lib/types";
 import { OnboardingWelcomeBanner } from "@/components/common/OnboardingGuide";
+import { InfoExplainer } from "@/components/common/InfoExplainer";
+import { SECTION_PLAIN_GUIDES } from "@/lib/plainGuides";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { BRAND_IDENTITY } from "@/lib/brand";
 import type { CommercialTab } from "@/components/common/CommercialInfoModal";
@@ -138,6 +140,7 @@ import {
   Coins,
   Compass,
   Crown,
+  HelpCircle,
   MessageSquareText,
   Moon,
   Scale,
@@ -704,6 +707,17 @@ export default function HomePage() {
 
               <button
                 type="button"
+                onClick={() => setShowOnboardingTour(true)}
+                className="min-h-[40px] w-10 xl:w-auto sm:min-h-[36px] xl:px-2.5 text-xs rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center justify-center gap-1.5 cursor-pointer font-semibold active:scale-95"
+                aria-label="開啟新手互動導覽與場景快導"
+                title="新手 1 分鐘互動導覽與場景快導"
+              >
+                <HelpCircle className="w-4 h-4 tone-indigo shrink-0" />
+                <span className="hidden xl:inline">導覽</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setShowGlossary(true)}
                 className="min-h-[40px] sm:min-h-[36px] text-xs px-2.5 sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center gap-1.5 cursor-pointer font-semibold active:scale-95"
                 title="十脈典籍百科與資料庫管理（快捷鍵 ⌘K / Ctrl+K）"
@@ -916,6 +930,15 @@ export default function HomePage() {
                   </button>
                 </div>
 
+                <button
+                  type="button"
+                  onClick={() => setShowOnboardingTour(true)}
+                  className="w-full py-1.5 px-2.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11px] font-bold text-[var(--text-main)] flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                >
+                  <Compass className="w-3.5 h-3.5 tone-indigo" />
+                  <span>新手導覽・場景快導</span>
+                </button>
+
                 {tier === "free" ? (
                   <button
                     type="button"
@@ -1037,9 +1060,10 @@ export default function HomePage() {
                 );
               })()}
 
-              {/* Zero-Jump Editorial Chapter Masthead with Layer Breadcrumb & Sibling Quick-Jump */}
+              {/* Zero-Jump Editorial Chapter Masthead with Layer Breadcrumb, Plain Guide & Sibling Quick-Jump */}
               {activeTab !== "overview" && activeTabMeta && (() => {
                 const activeGroup = findNavGroupByTab(activeTab);
+                const sectionGuide = SECTION_PLAIN_GUIDES[activeTab];
                 return (
                   <div className="space-y-2.5 no-print">
                     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-2.5">
@@ -1049,9 +1073,23 @@ export default function HomePage() {
                           <span>·</span>
                           <span>{activeGroup.group}</span>
                         </div>
-                        <h2 className="font-serif-editorial text-2xl sm:text-[26px] font-bold tracking-[0.04em] leading-tight text-[var(--text-main)]">
-                          {activeTabMeta.label}
-                        </h2>
+                        <div className="flex items-center gap-2.5 flex-wrap">
+                          <h2 className="font-serif-editorial text-2xl sm:text-[26px] font-bold tracking-[0.04em] leading-tight text-[var(--text-main)]">
+                            {activeTabMeta.label}
+                          </h2>
+                          {sectionGuide && (
+                            <InfoExplainer
+                              compact
+                              title={sectionGuide.title}
+                              summary={sectionGuide.oneLiner}
+                              analogy={sectionGuide.analogy}
+                              details={sectionGuide.readingSteps}
+                              avoidPitfall={sectionGuide.avoidPitfall}
+                              keyTerms={sectionGuide.keyTerms}
+                              onOpenGlossary={() => setShowGlossary(true)}
+                            />
+                          )}
+                        </div>
                         <p className="text-xs sm:text-[13px] text-[var(--text-muted)] mt-1">
                           {activeTabMeta.desc}
                         </p>
@@ -1087,6 +1125,19 @@ export default function HomePage() {
                 );
               })()}
 
+              {/* Serene 1-Line Plain-Language Guide Strip on Overview (other 10 tabs have masthead button) */}
+              {activeTab === "overview" && SECTION_PLAIN_GUIDES.overview && (
+                <InfoExplainer
+                  title={SECTION_PLAIN_GUIDES.overview.title}
+                  summary={SECTION_PLAIN_GUIDES.overview.oneLiner}
+                  analogy={SECTION_PLAIN_GUIDES.overview.analogy}
+                  details={SECTION_PLAIN_GUIDES.overview.readingSteps}
+                  avoidPitfall={SECTION_PLAIN_GUIDES.overview.avoidPitfall}
+                  keyTerms={SECTION_PLAIN_GUIDES.overview.keyTerms}
+                  onOpenGlossary={() => setShowGlossary(true)}
+                />
+              )}
+
               {error && (
                 <div className="rounded-xl p-4 pill-cinnabar text-sm font-medium">
                   {error}
@@ -1100,7 +1151,7 @@ export default function HomePage() {
                   hasSavedMemory={hasSavedMemory}
                   profileCount={savedProfiles.length}
                   workspaceMode={workspaceMode}
-                  onOpenBirthForm={() => setFormExpanded(true)}
+                  onOpenBirthForm={() => openBirthStudio("create")}
                   onOpenTour={() => setShowOnboardingTour(true)}
                   onJumpTab={(t) => {
                     handleDismissOnboarding(true);
@@ -1330,6 +1381,13 @@ export default function HomePage() {
                 <div className="flex flex-wrap items-center gap-3 shrink-0 no-print">
                   <button
                     type="button"
+                    onClick={() => setShowOnboardingTour(true)}
+                    className="hover:text-[var(--accent-gold)] cursor-pointer font-semibold tone-indigo"
+                  >
+                    新手導覽
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setLegalTab("brand")}
                     className="hover:text-[var(--accent-gold)] cursor-pointer font-semibold text-[var(--text-main)]"
                   >
@@ -1419,8 +1477,9 @@ export default function HomePage() {
         <OnboardingTourDialog
           open={showOnboardingTour}
           onOpenChange={setShowOnboardingTour}
-          onOpenBirthForm={() => setFormExpanded(true)}
+          onOpenBirthForm={() => openBirthStudio("create")}
           onJumpTab={handleNavigate}
+          onOpenGlossary={() => setShowGlossary(true)}
           onComplete={() => handleDismissOnboarding(true)}
         />
         {showGlossary && (

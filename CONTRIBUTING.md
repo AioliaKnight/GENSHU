@@ -12,7 +12,7 @@
 
 ```bash
 npm run verify   # 1) kb:audit（44 座典籍與敘事庫完整性稽核）
-                 # 2) test:engines（33/33 確定性引擎回歸測試）
+                 # 2) test:engines（34/34 確定性引擎回歸測試）
                  # 3) tsc --noEmit（嚴格型別檢查）
 npm run build    # Next.js 正式環境編譯與路由打包驗證
 ```

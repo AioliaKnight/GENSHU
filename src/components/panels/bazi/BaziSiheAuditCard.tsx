@@ -2,6 +2,7 @@
 
 import React from "react";
 import type { BaziSiheAudit } from "@/lib/engines/baziSiheEngine";
+import { TermExplain } from "@/components/common/TermExplain";
 import { AlertTriangle, CheckCircle2, Compass, Scale, Sparkles } from "lucide-react";
 
 interface BaziSiheAuditCardProps {
@@ -26,7 +27,10 @@ export function BaziSiheAuditCard({ sihe }: BaziSiheAuditCardProps) {
           <div className="flex flex-wrap items-center gap-2">
             <Scale className="w-4 h-4 tone-gold shrink-0" />
             <h4 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
-              四參合定用複核（旺衰 × 格局 × 調候 × 流通）
+              <TermExplain term="四參合定用" label="四參合定用複核" className="font-bold" />
+              <span className="text-[var(--text-muted)] font-normal text-xs sm:text-sm ml-1">
+                （旺衰 × 格局 × 調候 × 流通）
+              </span>
             </h4>
             <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-bold ${confStyle}`}>
               共識 {sihe.consensusScore}% · 置信度{sihe.confidence}

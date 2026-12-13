@@ -1100,6 +1100,64 @@ await test("33. Birth Profile Studio 3-Tab UX, Safe 2-Step Deletion & Gallery Vi
   assert.ok(pageSrc.includes("handleUpdateProfile"), "page.tsx must support inline saved profile metadata updates");
 });
 
+await test("34. Site-Wide Beginner Onboarding, 11-Module Plain Guides & Instant Jargon Translation Audit", async () => {
+  const fs = await import("node:fs");
+  const {
+    PLAIN_TERM_DICTIONARY,
+    SECTION_PLAIN_GUIDES,
+    extractMatchingPlainTerms,
+  } = await import("@/lib/plainGuides");
+
+  const expectedTabs = [
+    "overview",
+    "cross",
+    "personal",
+    "bazi",
+    "ziwei",
+    "natal",
+    "humandesign",
+    "kline",
+    "tarot",
+    "liuyao",
+    "tools",
+  ];
+  for (const key of expectedTabs) {
+    const g = SECTION_PLAIN_GUIDES[key];
+    assert.ok(Boolean(g), `SECTION_PLAIN_GUIDES must define plain-language guide for tab: ${key}`);
+    assert.ok(g.oneLiner.length >= 16 && g.analogy.length >= 16, `Guide ${key} must include rich oneLiner and analogy`);
+    assert.equal(g.readingSteps.length, 3, `Guide ${key} must provide 3 concrete beginner reading steps`);
+    assert.ok(g.avoidPitfall.length >= 16, `Guide ${key} must include anti-fatalism avoidPitfall note`);
+    for (const tk of g.keyTerms) {
+      assert.ok(Boolean(PLAIN_TERM_DICTIONARY[tk]), `Guide ${key} references unknown PLAIN_TERM_DICTIONARY key: ${tk}`);
+    }
+  }
+
+  for (const modernTerm of [
+    "四參合定用",
+    "人類原廠使用說明書",
+    "水星逆行",
+    "七政四餘",
+    "地理占星ACG",
+    "人類圖四箭頭",
+    "紫微四化互飛",
+    "西洋比較盤",
+  ]) {
+    assert.ok(Boolean(PLAIN_TERM_DICTIONARY[modernTerm]), `PLAIN_TERM_DICTIONARY must cover 2026 term: ${modernTerm}`);
+  }
+
+  const autoMatched = extractMatchingPlainTerms("先看喜用神與三方四正，再對照四參合定用與水星逆行");
+  assert.ok(autoMatched.includes("喜用神") && autoMatched.includes("四參合定用"), "extractMatchingPlainTerms must auto-detect jargon terms");
+
+  const onboardingSrc = fs.readFileSync("src/components/common/OnboardingGuide.tsx", "utf-8");
+  assert.ok(onboardingSrc.includes("我想先看什麼？（場景快導）"), "OnboardingTourDialog must provide intent-based quick-start router");
+  assert.ok(onboardingSrc.includes('variant="chip"'), "OnboardingTourDialog must include interactive TermExplain chip demos");
+  assert.equal(onboardingSrc.includes("墨玉金箋"), false, "OnboardingGuide must use current theme name 玄玉夜覽");
+
+  const pageSrc = fs.readFileSync("src/app/page.tsx", "utf-8");
+  assert.ok(pageSrc.includes("SECTION_PLAIN_GUIDES"), "page.tsx must wire contextual 11-module plain-language guides");
+  assert.ok(pageSrc.includes("新手導覽・場景快導"), "page.tsx sidebar must provide permanent re-entry to beginner onboarding tour");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);
