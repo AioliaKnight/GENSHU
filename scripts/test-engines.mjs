@@ -1065,6 +1065,41 @@ await test("32. KB Catalog Hygiene & Client Bundle Decoupling (GlossaryModal -> 
   assert.ok(kbRouteSrc.includes("status: 400"), "/api/kb must reject invalid parameters with HTTP 400");
 });
 
+await test("33. Birth Profile Studio 3-Tab UX, Safe 2-Step Deletion & Gallery Visual Primitives Audit", async () => {
+  const fs = await import("node:fs");
+  const formSrc = fs.readFileSync("src/components/common/BirthProfileForm.tsx", "utf-8");
+  const cssSrc = fs.readFileSync("src/app/globals.css", "utf-8");
+  const pageSrc = fs.readFileSync("src/app/page.tsx", "utf-8");
+
+  for (const token of [
+    'role="tablist"',
+    "生成 / 編輯",
+    "收藏命造庫",
+    "備份與金庫",
+    "新增空白",
+    "確認刪除",
+    "sticky bottom-0",
+    "HOT_CITY_NAMES",
+  ]) {
+    assert.ok(formSrc.includes(token), `BirthProfileForm.tsx must include UX primitive: ${token}`);
+  }
+
+  for (const cssToken of [
+    ".mingli-field",
+    ".segmented-track",
+    ".studio-step-card",
+    ".profile-vault-card",
+    ".monogram-seal-male",
+    ".monogram-seal-female",
+    ".masthead-ornament",
+  ]) {
+    assert.ok(cssSrc.includes(cssToken), `globals.css must define visual token: ${cssToken}`);
+  }
+
+  assert.ok(pageSrc.includes("openBirthStudio"), "page.tsx must support direct tab opening for birth studio & saved collection");
+  assert.ok(pageSrc.includes("handleUpdateProfile"), "page.tsx must support inline saved profile metadata updates");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

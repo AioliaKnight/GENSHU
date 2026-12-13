@@ -117,7 +117,9 @@ const CommercialInfoModal = dynamic(
 );
 import {
   BirthProfileForm,
+  PROFILE_TAG_PILL,
   type BirthFormState,
+  type BirthStudioTab,
   type SavedProfileItem,
 } from "@/components/common/BirthProfileForm";
 import { PwaInstallBanner } from "@/components/layout/PwaInstallBanner";
@@ -143,9 +145,9 @@ import {
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
+  Star,
   Sun,
   TrendingUp,
-  User,
   UserCheck,
   Wand2,
 } from "lucide-react";
@@ -204,6 +206,12 @@ export default function HomePage() {
   const [onboardingDismissed, setOnboardingDismissed] = useState(true);
   const [legalTab, setLegalTab] = useState<CommercialTab | null>(null);
   const [formExpanded, setFormExpanded] = useState(false);
+  const [birthStudioTab, setBirthStudioTab] = useState<BirthStudioTab>("create");
+
+  const openBirthStudio = (tab: BirthStudioTab = "create") => {
+    setBirthStudioTab(tab);
+    setFormExpanded(true);
+  };
 
   const [form, setForm] = useState<BirthFormState>(DEFAULT_FORM);
   const [memoryHydrated, setMemoryHydrated] = useState(false);
@@ -462,7 +470,7 @@ export default function HomePage() {
     });
   };
 
-  const upsertSavedProfile = (srcForm: BirthFormState, enforceLimit: boolean) => {
+  const upsertSavedProfile = (srcForm: BirthFormState, enforceLimit: boolean): boolean => {
     const unlimited = hasFeatureAccess(tier, "unlimited_profiles");
     const targetName = srcForm.name.trim() || "緣主";
     const targetDate = `${srcForm.year}-${pad2(srcForm.month)}-${pad2(srcForm.day)}`;
@@ -472,6 +480,7 @@ export default function HomePage() {
       name: targetName,
       formerName: srcForm.formerName.trim() || undefined,
       tag: srcForm.profileTag || existing?.tag || "本人",
+      note: srcForm.note?.trim() || existing?.note || undefined,
       pinned: existing?.pinned ?? false,
       updatedAt: new Date().toISOString().slice(0, 10),
       calendarType: srcForm.calendarType,
@@ -485,16 +494,25 @@ export default function HomePage() {
     const deduped = savedProfiles.filter((p) => !(p.name === item.name && p.date === item.date));
     if (enforceLimit && !unlimited && deduped.length >= 2) {
       setShowPricing(true);
-      return;
+      return false;
     }
     const maxCap = unlimited ? 30 : 2;
     const next = [item, ...deduped].slice(0, maxCap);
     setSavedProfiles(next);
     writeStorage(STORAGE_KEYS.SAVED_PROFILES, next);
+    return true;
   };
 
   const handleTogglePinProfile = (id: string) => {
     const next = savedProfiles.map((p) => (p.id === id ? { ...p, pinned: !p.pinned } : p));
+    setSavedProfiles(next);
+    writeStorage(STORAGE_KEYS.SAVED_PROFILES, next);
+  };
+
+  const handleUpdateProfile = (id: string, patch: Partial<SavedProfileItem>) => {
+    const next = savedProfiles.map((p) =>
+      p.id === id ? { ...p, ...patch, updatedAt: new Date().toISOString().slice(0, 10) } : p
+    );
     setSavedProfiles(next);
     writeStorage(STORAGE_KEYS.SAVED_PROFILES, next);
   };
@@ -521,17 +539,20 @@ export default function HomePage() {
   };
 
   const handleSaveProfile = () => {
-    upsertSavedProfile(form, true);
-    toast.success(`已收藏「${form.name.trim() || "緣主"}」至本機命造庫`);
+    const ok = upsertSavedProfile(form, true);
+    if (ok) {
+      toast.success(`已收藏「${form.name.trim() || "緣主"}」至本機命造庫`);
+    }
   };
 
-  const handleLoadProfile = (p: SavedProfileItem) => {
+  const profileToFormState = (p: SavedProfileItem): BirthFormState => {
     const [y, m, d] = p.date.split("-").map(Number);
     const [hh, mm] = p.time.split(":").map(Number);
-    const nextForm: BirthFormState = {
+    return {
       name: p.name,
       formerName: p.formerName || "",
       profileTag: p.tag || "本人",
+      note: p.note || "",
       calendarType: p.calendarType || "solar",
       isLeapMonth: Boolean(p.isLeapMonth),
       year: y || 1992,
@@ -544,6 +565,17 @@ export default function HomePage() {
       cityIdx: p.cityIdx < CITY_PRESETS.length ? p.cityIdx : 0,
       targetYear: form.targetYear,
     };
+  };
+
+  const handleEditProfileInForm = (p: SavedProfileItem) => {
+    const nextForm = profileToFormState(p);
+    setForm(nextForm);
+    writeStorage(STORAGE_KEYS.LAST_FORM, nextForm);
+    setHasSavedMemory(true);
+  };
+
+  const handleLoadProfile = (p: SavedProfileItem) => {
+    const nextForm = profileToFormState(p);
     setForm(nextForm);
     writeStorage(STORAGE_KEYS.LAST_FORM, nextForm);
     setHasSavedMemory(true);
@@ -619,7 +651,7 @@ export default function HomePage() {
         </div>
 
         {/* Minimalist Luxury Editorial Header */}
-        <header className="sticky top-0 z-30 pt-[env(safe-area-inset-top)] backdrop-blur-md [transform:translate3d(0,0,0)] border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/92 select-none no-print">
+        <header className="header-gallery sticky top-0 z-30 pt-[env(safe-area-inset-top)] backdrop-blur-md [transform:translate3d(0,0,0)] border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/92 select-none no-print">
           <div className="max-w-[1380px] mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-3">
             <button
               type="button"
@@ -641,15 +673,34 @@ export default function HomePage() {
             </button>
 
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => setFormExpanded(true)}
-                className="min-h-[40px] sm:min-h-[36px] text-xs px-2.5 sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center gap-1.5 cursor-pointer font-semibold active:scale-95"
-              >
-                <SlidersHorizontal className="w-3.5 h-3.5 tone-gold" />
-                <span className="hidden sm:inline">{form.name || "修改生辰"}</span>
-                <span className="sm:hidden">生辰</span>
-              </button>
+              <div className="inline-flex items-center rounded-xl surface-card overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => openBirthStudio("create")}
+                  className="min-h-[40px] sm:min-h-[36px] text-xs px-2.5 sm:px-3 py-1.5 hover:bg-[var(--bg-card-elevated)] flex items-center gap-1.5 cursor-pointer font-semibold transition-colors"
+                  title="生成或編輯目前生辰命造"
+                >
+                  <span
+                    className={`w-5 h-5 rounded-md flex items-center justify-center font-serif-editorial text-[10px] font-extrabold shrink-0 ${
+                      form.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
+                    }`}
+                  >
+                    {(form.name.trim() || "緣").slice(0, 1)}
+                  </span>
+                  <span className="hidden sm:inline max-w-[78px] truncate">{form.name || "設定生辰"}</span>
+                  <span className="sm:hidden">生辰</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openBirthStudio("saved")}
+                  className="min-h-[40px] sm:min-h-[36px] px-2 sm:px-2.5 py-1.5 border-l border-[var(--border-subtle)] hover:bg-[var(--bg-card-elevated)] flex items-center gap-1 text-[11px] font-bold tone-gold cursor-pointer transition-colors"
+                  title="開啟命造收藏庫快速切換"
+                  aria-label="開啟命造收藏庫"
+                >
+                  <Star className="w-3.5 h-3.5" />
+                  <span className="font-mono">{savedProfiles.length}</span>
+                </button>
+              </div>
 
               <button
                 type="button"
@@ -702,73 +753,79 @@ export default function HomePage() {
           <div className="lg:grid lg:grid-cols-[252px_minmax(0,1fr)] lg:gap-9 items-start">
             {/* Minimalist Left Sticky Sidebar */}
             <aside className="hidden lg:block sticky top-[72px] space-y-4 no-print">
-              {/* Clean Profile Pill Card */}
-              <div className="surface-card rounded-2xl p-3.5 space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <div className="w-8 h-8 rounded-full glass-pill flex items-center justify-center shrink-0">
-                      <User className="w-3.5 h-3.5 tone-gold" />
+              {/* Upgraded Editorial Profile & Collection Switcher Card */}
+              <div className="antique-frame rounded-2xl p-3.5 space-y-2.5">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center font-serif-editorial font-extrabold text-sm shrink-0 ${
+                      form.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
+                    }`}
+                  >
+                    {(form.name.trim() || "緣").slice(0, 1)}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-serif-editorial font-bold text-sm truncate">
+                        {form.name || "緣主"}
+                      </span>
+                      <span className={`text-[9.5px] px-1.5 py-0 rounded font-bold shrink-0 ${PROFILE_TAG_PILL[form.profileTag || "本人"]}`}>
+                        {form.profileTag || "本人"}
+                      </span>
                     </div>
-                    <div className="min-w-0">
-                      <div className="font-serif-editorial font-bold text-sm truncate">
-                        {form.name || "緣主"} · {form.gender === "male" ? "乾" : "坤"}
-                      </div>
-                      <div className="text-[10.5px] text-[var(--text-muted)] truncate">
-                        {form.year}-{pad2(form.month)}-{pad2(form.day)} · {form.targetYear}年
-                      </div>
+                    <div className="text-[10.5px] font-mono text-[var(--text-muted)] truncate mt-0.5">
+                      {form.gender === "male" ? "乾造" : "坤造"} · {form.year}-{pad2(form.month)}-{pad2(form.day)} · {form.targetYear}
                     </div>
                   </div>
+                </div>
+
+                {/* Dual Quick Actions: Edit Birth + Saved Collection */}
+                <div className="grid grid-cols-2 gap-1.5 text-[11px]">
                   <button
                     type="button"
-                    onClick={() => setFormExpanded(true)}
-                    className="p-1.5 rounded-lg surface-elevated hover:border-[var(--border-strong)] cursor-pointer shrink-0"
-                    title="修改生辰資料與本機記憶庫"
+                    onClick={() => openBirthStudio("create")}
+                    className="py-1.5 px-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center justify-center gap-1 cursor-pointer transition-colors"
                   >
-                    <SlidersHorizontal className="w-3.5 h-3.5 tone-gold" />
+                    <SlidersHorizontal className="w-3 h-3 tone-gold" />
+                    <span>{isDefaultDemo ? "輸入生辰" : "編輯生辰"}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openBirthStudio("saved")}
+                    className="py-1.5 px-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                  >
+                    <Star className="w-3 h-3 tone-cinnabar" />
+                    <span>收藏 ({savedProfiles.length})</span>
                   </button>
                 </div>
 
-                {/* Memory Status Indicator + Quick Saved Profile Switcher */}
-                <div className="flex items-center justify-between gap-1 text-[10px]">
-                  {isDefaultDemo ? (
-                    <button
-                      type="button"
-                      onClick={() => setFormExpanded(true)}
-                      className="tag-slip pill-gold text-[10px] w-full justify-center cursor-pointer hover:opacity-90"
-                    >
-                      範例命造 · 點此輸入你的生辰
-                    </button>
-                  ) : (
-                    <span className="tag-slip pill-jade text-[10px] w-full justify-center">
-                      ✓ 已記憶本機（{Math.max(1, savedProfiles.length)} 組命造）
-                    </span>
-                  )}
-                </div>
-
                 {sidebarQuickProfiles.length >= 2 && (
-                  <div className="flex flex-wrap gap-1 pt-0.5">
-                    {sidebarQuickProfiles.map((p) => {
-                      const activeP = p.name === form.name && p.date === `${form.year}-${pad2(form.month)}-${pad2(form.day)}`;
-                      return (
-                        <button
-                          key={p.id}
-                          type="button"
-                          onClick={() => handleLoadProfile(p)}
-                          className={`text-[10px] px-2 py-0.5 rounded-md font-bold truncate max-w-[96px] cursor-pointer transition-all ${
-                            activeP
-                              ? "pill-cinnabar"
-                              : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                          }`}
-                          title={`快速切換至 ${p.name}（${p.tag || "本人"} · ${p.date}）`}
-                        >
-                          {p.pinned ? "★ " : ""}
-                          {p.name}
-                        </button>
-                      );
-                    })}
+                  <div className="pt-1.5 border-t border-[var(--border-subtle)]/70 space-y-1">
+                    <div className="text-[9.5px] font-bold tracking-[0.08em] text-[var(--text-muted)]">
+                      快速切換命造
+                    </div>
+                    <div className="flex flex-wrap gap-1">
+                      {sidebarQuickProfiles.map((p) => {
+                        const activeP = p.name === form.name && p.date === `${form.year}-${pad2(form.month)}-${pad2(form.day)}`;
+                        return (
+                          <button
+                            key={p.id}
+                            type="button"
+                            onClick={() => handleLoadProfile(p)}
+                            className={`text-[10px] px-2 py-0.5 rounded-lg font-bold truncate max-w-[104px] cursor-pointer transition-colors ${
+                              activeP
+                                ? "pill-cinnabar"
+                                : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                            }`}
+                            title={`快速切換至 ${p.name}（${p.tag || "本人"} · ${p.date}）`}
+                          >
+                            {p.pinned ? "★ " : ""}
+                            {p.name}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 )}
-
               </div>
 
               {/* Clean 1-Line Navigation Index */}
@@ -880,15 +937,19 @@ export default function HomePage() {
 
             {/* Main Reading & Analysis Column */}
             <main className="min-w-0 space-y-5">
-              {/* Mobile Compact Profile Pill (Opens Clean Birth Dialog!) */}
-              <button
-                type="button"
-                onClick={() => setFormExpanded(true)}
-                className="lg:hidden w-full surface-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-left no-print cursor-pointer active:scale-[0.99]"
-              >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8 h-8 rounded-full glass-pill flex items-center justify-center shrink-0">
-                    <User className="w-3.5 h-3.5 tone-gold" />
+              {/* Mobile Compact Profile & Collection Action Card */}
+              <div className="lg:hidden w-full antique-frame rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 no-print">
+                <button
+                  type="button"
+                  onClick={() => openBirthStudio("create")}
+                  className="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer"
+                >
+                  <div
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center font-serif-editorial font-extrabold text-sm shrink-0 ${
+                      form.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
+                    }`}
+                  >
+                    {(form.name.trim() || "緣").slice(0, 1)}
                   </div>
                   <div className="min-w-0">
                     <div className="text-xs font-bold truncate">
@@ -898,11 +959,26 @@ export default function HomePage() {
                       {form.unknownTime ? "時辰待定" : `${pad2(form.hour)}:${pad2(form.minute)}`} · {selectedCity.name.split(" ")[0]} · {form.targetYear}流年
                     </div>
                   </div>
+                </button>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => openBirthStudio("saved")}
+                    className="text-[11px] px-2 py-1.5 rounded-xl surface-elevated font-bold tone-cinnabar inline-flex items-center gap-1 cursor-pointer"
+                    aria-label="開啟命造收藏庫"
+                  >
+                    <Star className="w-3 h-3" />
+                    <span className="font-mono">{savedProfiles.length}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openBirthStudio("create")}
+                    className="text-[11px] px-2.5 py-1.5 rounded-xl pill-gold font-bold cursor-pointer"
+                  >
+                    設定
+                  </button>
                 </div>
-                <span className="text-[11px] px-2.5 py-1 rounded-lg surface-elevated font-semibold tone-gold shrink-0">
-                  修改
-                </span>
-              </button>
+              </div>
 
               {/* Tablet (md to lg) Horizontal Tab Strip */}
               <nav className="hidden md:flex lg:hidden flex-wrap gap-2 no-print" aria-label="平板功能分頁">
@@ -966,7 +1042,7 @@ export default function HomePage() {
                 const activeGroup = findNavGroupByTab(activeTab);
                 return (
                   <div className="space-y-2.5 no-print">
-                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-2 border-b border-[var(--border-subtle)]/70">
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-2.5">
                       <div>
                         <div className="text-[11px] font-semibold tracking-[0.14em] text-[var(--text-muted)] mb-1 flex items-center gap-1.5">
                           <span className="font-mono font-bold tone-gold">{activeGroup.code}</span>
@@ -1006,6 +1082,7 @@ export default function HomePage() {
                         </div>
                       )}
                     </div>
+                    <div className="masthead-ornament" />
                   </div>
                 );
               })()}
@@ -1308,10 +1385,12 @@ export default function HomePage() {
         <AppDialog
           open={formExpanded}
           onOpenChange={setFormExpanded}
-          title="生辰命造設定與收藏管理"
-          description="支援陽曆／農曆、真太陽時經度校正與多組命造快速切換"
+          title="生辰命造工坊與收藏管理"
+          description="支援陽曆／農曆自動換算、真太陽時校正、親友分類收藏與一鍵換盤"
           icon={<SlidersHorizontal className="w-4 h-4" />}
-          maxWidthClass="sm:max-w-2xl"
+          maxWidthClass="sm:max-w-3xl"
+          contentClassName="max-h-[90dvh]"
+          bodyClassName="overflow-y-auto flex-1 overscroll-contain !pb-0"
         >
           <BirthProfileForm
             state={form}
@@ -1320,12 +1399,21 @@ export default function HomePage() {
             onSaveProfile={handleSaveProfile}
             savedProfiles={savedProfiles}
             onLoadProfile={handleLoadProfile}
+            onEditProfile={handleEditProfileInForm}
+            onUpdateProfile={handleUpdateProfile}
             onDeleteProfile={handleDeleteProfile}
             onTogglePinProfile={handleTogglePinProfile}
             onClearMemory={handleClearMemory}
             onVaultImported={handleVaultImported}
             hasSavedMemory={hasSavedMemory}
             loading={loading}
+            initialTab={birthStudioTab}
+            isUnlimitedProfiles={hasFeatureAccess(tier, "unlimited_profiles")}
+            maxProfilesCap={hasFeatureAccess(tier, "unlimited_profiles") ? 30 : 2}
+            onUpgradeClick={() => {
+              setFormExpanded(false);
+              setShowPricing(true);
+            }}
           />
         </AppDialog>
         <OnboardingTourDialog

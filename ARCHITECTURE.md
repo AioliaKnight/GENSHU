@@ -65,7 +65,7 @@ flowchart TB
 | `src/lib/data/` | 46 | 44 座離線稽核古典原典與白話敘事庫（`~1,387 KB` / `21,542` 行）+ 2 份自動生成檔（`kbManifest.generated.ts`、`githubResearchCatalog.generated.ts`） |
 | `src/lib/`（根層工具） | 10 | `brand.ts`、`conventions.ts`、`entitlements.ts`、`glossary.ts`、`kbApiTypes.ts`、`plainGuides.ts`、`reportExporter.ts`、`storage.ts`、`types.ts`、`vaultDB.ts` |
 | `src/lib/mcp/` | 1 | `manifest.ts`（MCP 2026 工具註冊表與確定性執行器） |
-| `scripts/` | 2 | `sync-knowledge-db.mjs`（離線稽核＋每週 GitHub 研究同步，88 實測核心專案）與 `test-engines.mjs`（32 項確定性與反套版回歸測試） |
+| `scripts/` | 2 | `sync-knowledge-db.mjs`（離線稽核＋每週 GitHub 研究同步，88 實測核心專案）與 `test-engines.mjs`（33 項確定性與反套版回歸測試） |
 | `public/` | 86 | `sw.js`（v5）、`manifest.webmanifest`、`offline.html`、PWA 圖示與 79 張塔羅牌 `.jpg`（19.40 MB） |
 
 ## 4. 典籍資料庫八大分域地圖（`src/lib/data/`，44 座離線稽核模組 + 2 份自動生成檔，約 1,387 KB）

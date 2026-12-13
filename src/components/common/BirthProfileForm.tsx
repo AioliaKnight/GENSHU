@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { CITY_PRESETS } from "@/lib/engines/trueSolarTime";
 import {
@@ -12,30 +12,38 @@ import {
 import { triggerFileDownload } from "@/lib/reportExporter";
 import type { Gender } from "@/lib/types";
 import {
+  BookmarkCheck,
   BookmarkPlus,
   Calendar,
-  ChevronDown,
-  ChevronUp,
+  Check,
   Clock,
+  Copy,
+  Crown,
   Download,
   FileText,
   HardDrive,
   HelpCircle,
   MapPin,
+  Pencil,
   Pin,
+  Plus,
   RefreshCw,
   Search,
+  ShieldCheck,
   Sparkles,
+  Star,
   Trash2,
   Upload,
   User,
+  X,
 } from "lucide-react";
 
 export type ProfileCategoryTag = "本人" | "家人" | "伴侶" | "客戶" | "夥伴";
+export type BirthStudioTab = "create" | "saved" | "vault";
 
 export const PROFILE_CATEGORY_TAGS: ProfileCategoryTag[] = ["本人", "家人", "伴侶", "客戶", "夥伴"];
 
-const PROFILE_TAG_PILL: Record<ProfileCategoryTag, string> = {
+export const PROFILE_TAG_PILL: Record<ProfileCategoryTag, string> = {
   本人: "pill-cinnabar",
   家人: "pill-jade",
   伴侶: "pill-ochre",
@@ -47,6 +55,7 @@ export interface BirthFormState {
   name: string;
   formerName: string;
   profileTag?: ProfileCategoryTag;
+  note?: string;
   calendarType: "solar" | "lunar";
   isLeapMonth: boolean;
   year: number;
@@ -65,6 +74,7 @@ export interface SavedProfileItem {
   name: string;
   formerName?: string;
   tag?: ProfileCategoryTag;
+  note?: string;
   pinned?: boolean;
   updatedAt?: string;
   calendarType: "solar" | "lunar";
@@ -92,12 +102,25 @@ const SHICHEN_BUTTONS: { label: string; range: string; hour: number; minute: num
   { label: "晚子", range: "23-24", hour: 23, minute: 30 },
 ];
 
+const HOT_CITY_NAMES = ["台北", "台中", "高雄", "香港", "上海", "北京", "新加坡", "東京", "紐約"];
+
 const YEARS = Array.from({ length: 101 }, (_, i) => 2026 - i); // 2026 down to 1926
 const LUNAR_MONTH_NAMES = ["正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "冬月", "臘月"];
 
 function daysInMonth(year: number, month: number, calendarType: "solar" | "lunar"): number {
   if (calendarType === "lunar") return 30;
   return new Date(year, month, 0).getDate();
+}
+
+function getShichenIndex(hour: number): number {
+  if (hour === 0) return 0;
+  if (hour === 23) return 12;
+  return Math.floor((hour + 1) / 2);
+}
+
+function formatShortCity(cityIdx: number): string {
+  const preset = CITY_PRESETS[cityIdx] || CITY_PRESETS[0];
+  return preset.name.split(" ")[0];
 }
 
 export function BirthProfileForm({
@@ -107,12 +130,18 @@ export function BirthProfileForm({
   onSaveProfile,
   savedProfiles,
   onLoadProfile,
+  onEditProfile,
+  onUpdateProfile,
   onDeleteProfile,
   onTogglePinProfile,
   onClearMemory,
   onVaultImported,
   hasSavedMemory,
   loading,
+  initialTab = "create",
+  isUnlimitedProfiles = false,
+  maxProfilesCap = 2,
+  onUpgradeClick,
 }: {
   state: BirthFormState;
   onChange: (patch: Partial<BirthFormState>) => void;
@@ -120,21 +149,77 @@ export function BirthProfileForm({
   onSaveProfile: () => void;
   savedProfiles: SavedProfileItem[];
   onLoadProfile: (p: SavedProfileItem) => void;
+  onEditProfile?: (p: SavedProfileItem) => void;
+  onUpdateProfile?: (id: string, patch: Partial<SavedProfileItem>) => void;
   onDeleteProfile: (id: string) => void;
   onTogglePinProfile?: (id: string) => void;
   onClearMemory?: () => void;
   onVaultImported?: () => void;
   hasSavedMemory?: boolean;
   loading: boolean;
+  initialTab?: BirthStudioTab;
+  isUnlimitedProfiles?: boolean;
+  maxProfilesCap?: number;
+  onUpgradeClick?: () => void;
 }) {
+  const [studioTab, setStudioTab] = useState<BirthStudioTab>(initialTab);
   const [timeMode, setTimeMode] = useState<"exact" | "shichen">("exact");
   const [profileFilterTag, setProfileFilterTag] = useState<ProfileCategoryTag | "全部">("全部");
+  const [profileSort, setProfileSort] = useState<"pinned" | "recent" | "name">("pinned");
   const [profileQuery, setProfileQuery] = useState("");
-  const [showVaultPanel, setShowVaultPanel] = useState(false);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [confirmClearAll, setConfirmClearAll] = useState(false);
   const importInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    setStudioTab(initialTab);
+  }, [initialTab]);
+
+  useEffect(() => {
+    if (!confirmDeleteId) return;
+    const t = window.setTimeout(() => setConfirmDeleteId(null), 4000);
+    return () => window.clearTimeout(t);
+  }, [confirmDeleteId]);
+
+  useEffect(() => {
+    if (!confirmClearAll) return;
+    const t = window.setTimeout(() => setConfirmClearAll(false), 5000);
+    return () => window.clearTimeout(t);
+  }, [confirmClearAll]);
+
   const maxDay = daysInMonth(state.year, state.month, state.calendarType);
   const safeDay = Math.min(state.day, maxDay);
   const selectedCity = CITY_PRESETS[state.cityIdx] || CITY_PRESETS[0];
+  const activeShichenIdx = getShichenIndex(state.hour);
+  const currentDateStr = `${state.year}-${String(state.month).padStart(2, "0")}-${String(safeDay).padStart(2, "0")}`;
+  const currentTimeStr = `${String(state.hour).padStart(2, "0")}:${String(state.minute).padStart(2, "0")}`;
+
+  const matchingSavedProfile = useMemo(() => {
+    const trimmed = state.name.trim() || "緣主";
+    return savedProfiles.find((p) => p.name === trimmed && p.date === currentDateStr) || null;
+  }, [savedProfiles, state.name, currentDateStr]);
+
+  const hotCityItems = useMemo(() => {
+    return HOT_CITY_NAMES.map((shortName) => {
+      const idx = CITY_PRESETS.findIndex((c) => c.name.startsWith(shortName));
+      return idx >= 0 ? { idx, label: shortName } : null;
+    }).filter((x): x is { idx: number; label: string } => x !== null);
+  }, []);
+
+  const tagCounts = useMemo(() => {
+    const counts: Record<ProfileCategoryTag, number> = {
+      本人: 0,
+      家人: 0,
+      伴侶: 0,
+      客戶: 0,
+      夥伴: 0,
+    };
+    for (const p of savedProfiles) {
+      const t = p.tag || "本人";
+      counts[t] = (counts[t] || 0) + 1;
+    }
+    return counts;
+  }, [savedProfiles]);
 
   const sortedFilteredProfiles = useMemo(() => {
     const q = profileQuery.trim().toLowerCase();
@@ -142,12 +227,100 @@ export function BirthProfileForm({
       .filter((p) => {
         if (profileFilterTag !== "全部" && (p.tag || "本人") !== profileFilterTag) return false;
         if (!q) return true;
-        return p.name.toLowerCase().includes(q) || p.date.includes(q) || (p.tag || "").includes(q);
+        const cityShort = formatShortCity(p.cityIdx).toLowerCase();
+        return (
+          p.name.toLowerCase().includes(q) ||
+          (p.formerName || "").toLowerCase().includes(q) ||
+          p.date.includes(q) ||
+          (p.tag || "").toLowerCase().includes(q) ||
+          (p.note || "").toLowerCase().includes(q) ||
+          cityShort.includes(q)
+        );
       })
-      .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
-  }, [savedProfiles, profileFilterTag, profileQuery]);
+      .sort((a, b) => {
+        if (profileSort === "name") return a.name.localeCompare(b.name, "zh-Hant");
+        if (profileSort === "recent") {
+          return (b.updatedAt || "").localeCompare(a.updatedAt || "");
+        }
+        const pinDiff = Number(Boolean(b.pinned)) - Number(Boolean(a.pinned));
+        if (pinDiff !== 0) return pinDiff;
+        return (b.updatedAt || "").localeCompare(a.updatedAt || "");
+      });
+  }, [savedProfiles, profileFilterTag, profileQuery, profileSort]);
 
-  const vaultStats = showVaultPanel ? getVaultStats() : null;
+  const vaultStats = studioTab === "vault" ? getVaultStats() : null;
+
+  const handleStartBlankDraft = () => {
+    onChange({
+      name: "",
+      formerName: "",
+      note: "",
+      profileTag: savedProfiles.length > 0 ? "家人" : "本人",
+      calendarType: "solar",
+      isLeapMonth: false,
+      unknownTime: false,
+    });
+    setStudioTab("create");
+    toast.info("已切換為新命造草稿，填寫完成後點擊排盤或收藏");
+  };
+
+  const handleEditInStudio = (p: SavedProfileItem) => {
+    if (onEditProfile) {
+      onEditProfile(p);
+    } else {
+      const [y, m, d] = p.date.split("-").map(Number);
+      const [hh, mm] = p.time.split(":").map(Number);
+      onChange({
+        name: p.name,
+        formerName: p.formerName || "",
+        profileTag: p.tag || "本人",
+        note: p.note || "",
+        calendarType: p.calendarType || "solar",
+        isLeapMonth: Boolean(p.isLeapMonth),
+        year: y || 1992,
+        month: m || 8,
+        day: d || 18,
+        hour: Number.isFinite(hh) ? hh : 9,
+        minute: Number.isFinite(mm) ? mm : 30,
+        unknownTime: Boolean(p.unknownTime),
+        gender: p.gender,
+        cityIdx: p.cityIdx < CITY_PRESETS.length ? p.cityIdx : 0,
+      });
+    }
+    setStudioTab("create");
+  };
+
+  const handleDuplicateToDraft = (p: SavedProfileItem) => {
+    const [y, m, d] = p.date.split("-").map(Number);
+    const [hh, mm] = p.time.split(":").map(Number);
+    onChange({
+      name: `${p.name} (副本)`,
+      formerName: p.formerName || "",
+      profileTag: p.tag || "夥伴",
+      note: p.note || "",
+      calendarType: p.calendarType || "solar",
+      isLeapMonth: Boolean(p.isLeapMonth),
+      year: y || 1992,
+      month: m || 8,
+      day: d || 18,
+      hour: Number.isFinite(hh) ? hh : 9,
+      minute: Number.isFinite(mm) ? mm : 30,
+      unknownTime: Boolean(p.unknownTime),
+      gender: p.gender,
+      cityIdx: p.cityIdx < CITY_PRESETS.length ? p.cityIdx : 0,
+    });
+    setStudioTab("create");
+    toast.info(`已複製「${p.name}」為新草稿，可微調時辰或姓名比較`);
+  };
+
+  const handleCycleTag = (p: SavedProfileItem) => {
+    if (!onUpdateProfile) return;
+    const cur = p.tag || "本人";
+    const nextIdx = (PROFILE_CATEGORY_TAGS.indexOf(cur) + 1) % PROFILE_CATEGORY_TAGS.length;
+    const nextTag = PROFILE_CATEGORY_TAGS[nextIdx];
+    onUpdateProfile(p.id, { tag: nextTag });
+    toast.success(`已將「${p.name}」分類改為【${nextTag}】`);
+  };
 
   const handleExportVault = () => {
     const snap = exportMingliVault();
@@ -193,594 +366,1084 @@ export function BirthProfileForm({
     });
   };
 
-  const activeShichenIdx =
-    state.hour === 0 ? 0 : state.hour === 23 ? 12 : Math.floor((state.hour + 1) / 2);
-
-  const currentDateStr = `${state.year}-${String(state.month).padStart(2, "0")}-${String(safeDay).padStart(2, "0")}`;
+  const monogramChar = (state.name.trim() || "緣").slice(0, 1);
+  const currentYearNow = new Date().getFullYear();
 
   return (
-    <form
-      onSubmit={onSubmit}
-      className="px-4 pb-5 pt-3 border-t border-[var(--border-subtle)] space-y-5"
-    >
-      {/* Upgraded Saved Profiles Memory Vault Switcher (Tag Filter + Pin + Search) */}
-      {savedProfiles.length > 0 && (
-        <div className="surface-elevated rounded-xl p-3 space-y-2 border border-[var(--border-subtle)] text-xs">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-bold tone-gold inline-flex items-center gap-1.5">
-              <HardDrive className="w-3.5 h-3.5" />
-              本機記憶命造庫（{savedProfiles.length} 組）
+    <div className="flex flex-col">
+      {/* Top 3-Segment Studio Navigation Bar (Sticky inside dialog body) */}
+      <div className="sticky top-0 z-20 px-4 sm:px-5 pt-3 pb-2.5 bg-[var(--bg-card)]/96 backdrop-blur-md border-b border-[var(--border-subtle)]">
+        <div
+          className="grid grid-cols-3 gap-1 p-1 rounded-2xl segmented-track text-xs"
+          role="tablist"
+          aria-label="命造設定與收藏分頁"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={studioTab === "create"}
+            onClick={() => setStudioTab("create")}
+            className={`py-2 px-2 rounded-xl font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+              studioTab === "create"
+                ? "btn-imperial shadow-xs"
+                : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+            }`}
+          >
+            <Sparkles className="w-3.5 h-3.5 shrink-0" />
+            <span>生成 / 編輯</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={studioTab === "saved"}
+            onClick={() => setStudioTab("saved")}
+            className={`py-2 px-2 rounded-xl font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+              studioTab === "saved"
+                ? "btn-imperial shadow-xs"
+                : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+            }`}
+          >
+            <Star className="w-3.5 h-3.5 shrink-0" />
+            <span>收藏命造庫</span>
+            <span
+              className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
+                studioTab === "saved"
+                  ? "bg-white/20 text-[var(--btn-primary-text)]"
+                  : "pill-gold"
+              }`}
+            >
+              {savedProfiles.length}
             </span>
-            <div className="flex flex-wrap items-center gap-1">
-              {(["全部", ...PROFILE_CATEGORY_TAGS] as const).map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setProfileFilterTag(cat)}
-                  className={`px-2 py-0.5 rounded-md text-[10px] font-bold cursor-pointer transition-colors ${
-                    profileFilterTag === cat
-                      ? "btn-imperial"
-                      : "surface-card text-[var(--text-muted)] hover:text-[var(--text-main)]"
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={studioTab === "vault"}
+            onClick={() => setStudioTab("vault")}
+            className={`py-2 px-2 rounded-xl font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+              studioTab === "vault"
+                ? "btn-imperial shadow-xs"
+                : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+            }`}
+          >
+            <HardDrive className="w-3.5 h-3.5 shrink-0" />
+            <span>備份與金庫</span>
+          </button>
+        </div>
+      </div>
+
+      {/* =================================================================
+          TAB 1: CREATE / EDIT BIRTH PROFILE STUDIO
+         ================================================================= */}
+      {studioTab === "create" && (
+        <form onSubmit={onSubmit} className="flex flex-col">
+          <div className="px-4 sm:px-5 pt-4 pb-5 space-y-4">
+            {/* Live Birth Chart Preview Card */}
+            <div className="antique-frame rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div
+                  className={`w-11 h-11 rounded-2xl flex items-center justify-center font-serif-editorial font-extrabold text-lg shrink-0 ${
+                    state.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
                   }`}
                 >
-                  {cat}
+                  {monogramChar}
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="font-serif-editorial font-extrabold text-base truncate">
+                      {state.name.trim() || "未命名緣主"}
+                    </span>
+                    <span className="tag-slip text-[10px]">
+                      {state.gender === "male" ? "乾造・男" : "坤造・女"}
+                    </span>
+                    <span className={`tag-slip text-[10px] ${PROFILE_TAG_PILL[state.profileTag || "本人"]}`}>
+                      {state.profileTag || "本人"}
+                    </span>
+                    {matchingSavedProfile ? (
+                      <span className="tag-slip pill-jade text-[10px]">
+                        <BookmarkCheck className="w-3 h-3" />
+                        已收錄
+                      </span>
+                    ) : (
+                      <span className="tag-slip pill-gold text-[10px]">新命造草稿</span>
+                    )}
+                  </div>
+                  <div className="text-[11px] font-mono text-[var(--text-muted)] mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    <span>
+                      {state.calendarType === "lunar" ? `農曆${state.isLeapMonth ? "(閏)" : ""}` : "陽曆"}{" "}
+                      {currentDateStr}
+                    </span>
+                    <span>·</span>
+                    <span>
+                      {state.unknownTime
+                        ? "時辰待定（三柱模式）"
+                        : `${currentTimeStr}（${SHICHEN_BUTTONS[activeShichenIdx]?.label}）`}
+                    </span>
+                    <span>·</span>
+                    <span>{formatShortCity(state.cityIdx)}</span>
+                    <span>·</span>
+                    <span className="tone-gold font-bold">{state.targetYear} 流年</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleStartBlankDraft}
+                  className="px-2.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                  title="清空姓名與備註，快速建立新親友或客戶命造"
+                >
+                  <Plus className="w-3.5 h-3.5 tone-gold" />
+                  新增空白
                 </button>
-              ))}
+              </div>
             </div>
+
+            {/* Step 01: Identity, Gender & Relationship Tag */}
+            <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="flex items-center gap-2">
+                  <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-extrabold flex items-center justify-center">
+                    01
+                  </span>
+                  <h4 className="text-xs sm:text-[13px] font-bold flex items-center gap-1.5">
+                    <User className="w-3.5 h-3.5 tone-gold" />
+                    基本身份與關係分類
+                  </h4>
+                </div>
+                {hasSavedMemory && (
+                  <span className="text-[10.5px] px-2 py-0.5 rounded-full pill-jade font-semibold inline-flex items-center gap-1">
+                    <ShieldCheck className="w-3 h-3" />
+                    100% 本機自動記憶
+                  </span>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <div className="sm:col-span-4 space-y-1">
+                  <label className="text-[11px] font-semibold text-[var(--text-muted)] flex items-center justify-between">
+                    <span>姓名 / 常用本名</span>
+                    <span className="text-[10px]">五格姓名學連動</span>
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="例如：陳宇軒、林雅婷"
+                    value={state.name}
+                    onChange={(e) => onChange({ name: e.target.value })}
+                    className="w-full rounded-xl px-3.5 py-2.5 text-sm mingli-field"
+                  />
+                </div>
+
+                <div className="sm:col-span-4 space-y-1">
+                  <label className="text-[11px] font-semibold text-[var(--text-muted)] flex items-center justify-between">
+                    <span>曾用名 / 英文名（選填）</span>
+                    <span className="text-[10px]">稱呼氣場參考</span>
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="選填（例：Leo、小軒）"
+                    value={state.formerName}
+                    onChange={(e) => onChange({ formerName: e.target.value })}
+                    className="w-full rounded-xl px-3.5 py-2.5 text-sm mingli-field"
+                  />
+                </div>
+
+                <div className="sm:col-span-4 space-y-1">
+                  <label className="text-[11px] font-semibold text-[var(--text-muted)] block">
+                    性別（決定大運順逆）
+                  </label>
+                  <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl segmented-track">
+                    {(
+                      [
+                        ["male", "男命 · 乾造"],
+                        ["female", "女命 · 坤造"],
+                      ] as const
+                    ).map(([g, label]) => (
+                      <button
+                        key={g}
+                        type="button"
+                        onClick={() => onChange({ gender: g })}
+                        className={`py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                          state.gender === g
+                            ? g === "male"
+                              ? "pill-indigo shadow-2xs"
+                              : "pill-cinnabar shadow-2xs"
+                            : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center pt-0.5">
+                <div className="sm:col-span-7 flex flex-wrap items-center gap-1.5 text-[11px]">
+                  <span className="text-[var(--text-muted)] font-semibold mr-0.5">關係標籤：</span>
+                  {PROFILE_CATEGORY_TAGS.map((tag) => {
+                    const active = (state.profileTag || "本人") === tag;
+                    return (
+                      <button
+                        key={tag}
+                        type="button"
+                        onClick={() => onChange({ profileTag: tag })}
+                        className={`px-2.5 py-1 rounded-lg font-bold cursor-pointer transition-all ${
+                          active
+                            ? PROFILE_TAG_PILL[tag]
+                            : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                        }`}
+                      >
+                        {tag}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="sm:col-span-5">
+                  <input
+                    type="text"
+                    maxLength={40}
+                    placeholder="簡短備註（選填，例：2026 轉職諮詢）"
+                    value={state.note || ""}
+                    onChange={(e) => onChange({ note: e.target.value })}
+                    className="w-full rounded-xl px-3 py-1.5 text-xs mingli-field"
+                  />
+                </div>
+              </div>
+            </section>
+
+            {/* Step 02: Birth Date & Calendar */}
+            <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-extrabold flex items-center justify-center">
+                    02
+                  </span>
+                  <h4 className="text-xs sm:text-[13px] font-bold flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 tone-gold" />
+                    出生日期與曆法（自動民國對照）
+                  </h4>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <div className="inline-flex rounded-xl p-0.5 segmented-track text-xs">
+                    <button
+                      type="button"
+                      onClick={() => handleYearOrMonthChange(state.year, state.month, "solar")}
+                      className={`px-3 py-1 rounded-lg font-bold cursor-pointer transition-all ${
+                        state.calendarType === "solar"
+                          ? "btn-imperial"
+                          : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      陽曆（國曆）
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleYearOrMonthChange(state.year, state.month, "lunar")}
+                      className={`px-3 py-1 rounded-lg font-bold cursor-pointer transition-all ${
+                        state.calendarType === "lunar"
+                          ? "btn-imperial"
+                          : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      農曆（陰曆）
+                    </button>
+                  </div>
+
+                  {state.calendarType === "lunar" && (
+                    <label className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg surface-elevated cursor-pointer font-semibold">
+                      <input
+                        type="checkbox"
+                        checked={state.isLeapMonth}
+                        onChange={(e) => onChange({ isLeapMonth: e.target.checked })}
+                        className="accent-[var(--accent-gold)]"
+                      />
+                      <span>閏月</span>
+                    </label>
+                  )}
+                </div>
+              </div>
+
+              {/* Decade Quick Jump Chips */}
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar text-[11px]">
+                <span className="text-[var(--text-muted)] shrink-0 font-semibold">年代快跳：</span>
+                {[1965, 1975, 1985, 1990, 1995, 2000, 2005].map((y) => (
+                  <button
+                    key={y}
+                    type="button"
+                    onClick={() => handleYearOrMonthChange(y, state.month)}
+                    className={`px-2.5 py-1 rounded-full shrink-0 cursor-pointer transition-colors ${
+                      Math.abs(state.year - y) <= 2
+                        ? "pill-gold font-bold"
+                        : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    {y}（民{y - 1911}）
+                  </button>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-3 gap-2.5">
+                <div className="space-y-1">
+                  <label className="text-[11px] font-semibold text-[var(--text-muted)]">
+                    {state.calendarType === "lunar" ? "農曆年份" : "西元 / 民國年"}
+                  </label>
+                  <select
+                    value={state.year}
+                    onChange={(e) => handleYearOrMonthChange(Number(e.target.value), state.month)}
+                    className="w-full rounded-xl px-2.5 py-2.5 text-sm font-semibold mingli-field"
+                  >
+                    {YEARS.map((y) => (
+                      <option key={y} value={y}>
+                        {y}年 {y >= 1912 ? `(民${y - 1911})` : ""}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-[11px] font-semibold text-[var(--text-muted)]">
+                    {state.calendarType === "lunar" ? "農曆月份" : "月份"}
+                  </label>
+                  <select
+                    value={state.month}
+                    onChange={(e) => handleYearOrMonthChange(state.year, Number(e.target.value))}
+                    className="w-full rounded-xl px-2.5 py-2.5 text-sm font-semibold mingli-field"
+                  >
+                    {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
+                      <option key={m} value={m}>
+                        {state.calendarType === "lunar"
+                          ? `${state.isLeapMonth ? "閏" : ""}${LUNAR_MONTH_NAMES[m - 1]}`
+                          : `${m} 月`}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-[11px] font-semibold text-[var(--text-muted)]">
+                    {state.calendarType === "lunar" ? "農曆日" : "日期"}
+                  </label>
+                  <select
+                    value={safeDay}
+                    onChange={(e) => onChange({ day: Number(e.target.value) })}
+                    className="w-full rounded-xl px-2.5 py-2.5 text-sm font-semibold mingli-field"
+                  >
+                    {Array.from({ length: maxDay }, (_, i) => i + 1).map((d) => (
+                      <option key={d} value={d}>
+                        {state.calendarType === "lunar"
+                          ? `初${d <= 10 ? ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"][d - 1] : d}`
+                          : `${d} 日`}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            {/* Step 03: Birth Time & Birth City (True Solar Time) */}
+            <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 space-y-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-extrabold flex items-center justify-center">
+                    03
+                  </span>
+                  <h4 className="text-xs sm:text-[13px] font-bold flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 tone-gold" />
+                    出生時辰與出生地（真太陽時精算）
+                  </h4>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <div className="inline-flex rounded-xl p-0.5 segmented-track text-xs">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onChange({ unknownTime: false });
+                        setTimeMode("exact");
+                      }}
+                      className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-all ${
+                        !state.unknownTime && timeMode === "exact"
+                          ? "btn-imperial"
+                          : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      精確時分
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onChange({ unknownTime: false });
+                        setTimeMode("shichen");
+                      }}
+                      className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-all ${
+                        !state.unknownTime && timeMode === "shichen"
+                          ? "btn-imperial"
+                          : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      十二時辰
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onChange({ unknownTime: !state.unknownTime })}
+                      className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-all ${
+                        state.unknownTime
+                          ? "pill-ochre font-bold"
+                          : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      不確定
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {state.unknownTime ? (
+                <div className="editorial-callout callout-gold text-xs leading-relaxed">
+                  <HelpCircle className="w-3.5 h-3.5 inline mr-1 -mt-0.5 tone-gold" />
+                  不確定確切出生時辰也沒關係！系統將以午時 (12:00) 推演並自動降權時辰敏感項目，重點呈現<strong>八字三柱、日主強弱、五行喜用與姓名補益</strong>。
+                </div>
+              ) : timeMode === "exact" ? (
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div className="space-y-1">
+                    <label className="text-[11px] font-semibold text-[var(--text-muted)]">出生小時</label>
+                    <select
+                      value={state.hour}
+                      onChange={(e) => onChange({ hour: Number(e.target.value) })}
+                      className="w-full rounded-xl px-3 py-2.5 text-sm font-mono font-semibold mingli-field"
+                    >
+                      {Array.from({ length: 24 }, (_, h) => (
+                        <option key={h} value={h}>
+                          {String(h).padStart(2, "0")} 時
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-[11px] font-semibold text-[var(--text-muted)]">出生分鐘</label>
+                    <select
+                      value={state.minute}
+                      onChange={(e) => onChange({ minute: Number(e.target.value) })}
+                      className="w-full rounded-xl px-3 py-2.5 text-sm font-mono font-semibold mingli-field"
+                    >
+                      {Array.from({ length: 60 }, (_, m) => (
+                        <option key={m} value={m}>
+                          {String(m).padStart(2, "0")} 分
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="col-span-2 surface-elevated rounded-xl px-3.5 py-2 flex flex-col justify-center text-xs">
+                    <span className="text-[10.5px] text-[var(--text-muted)]">對應傳統時辰（經度校正前）</span>
+                    <span className="font-bold tone-gold mt-0.5">
+                      {SHICHEN_BUTTONS[activeShichenIdx]?.label}（{SHICHEN_BUTTONS[activeShichenIdx]?.range}:00）
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <div className="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
+                  {SHICHEN_BUTTONS.map((sc, idx) => (
+                    <button
+                      key={sc.label}
+                      type="button"
+                      onClick={() => onChange({ hour: sc.hour, minute: sc.minute })}
+                      className={`py-2 px-1.5 rounded-xl text-center border transition-all cursor-pointer ${
+                        activeShichenIdx === idx
+                          ? "pill-gold font-bold"
+                          : "surface-elevated border-transparent text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      <div className="text-xs font-bold">{sc.label}</div>
+                      <div className="text-[10px] font-mono opacity-80">{sc.range}</div>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {/* Birth City with 1-Tap Hot Cities + Full 42-City Selector */}
+              <div className="pt-2 border-t border-[var(--border-subtle)]/70 space-y-2">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <label className="text-[11px] font-semibold text-[var(--text-muted)] flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5 tone-gold" />
+                    出生地（自動校準經度真太陽時與歷史夏令時）
+                  </label>
+                  <span className="text-[10px] font-mono text-[var(--text-muted)]">
+                    UTC{selectedCity.timezoneOffset >= 0 ? `+${selectedCity.timezoneOffset}` : selectedCity.timezoneOffset} · {selectedCity.longitude}°
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar text-[11px]">
+                  {hotCityItems.map((hc) => (
+                    <button
+                      key={hc.label}
+                      type="button"
+                      onClick={() => onChange({ cityIdx: hc.idx })}
+                      className={`px-2.5 py-1 rounded-full shrink-0 cursor-pointer transition-colors ${
+                        state.cityIdx === hc.idx
+                          ? "pill-indigo font-bold"
+                          : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      {hc.label}
+                    </button>
+                  ))}
+                </div>
+
+                <select
+                  value={state.cityIdx}
+                  onChange={(e) => onChange({ cityIdx: Number(e.target.value) })}
+                  className="w-full rounded-xl px-3 py-2.5 text-sm font-medium mingli-field"
+                >
+                  {CITY_PRESETS.map((c, idx) => (
+                    <option key={c.name} value={idx}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </section>
+
+            {/* Step 04: Target Annual Luck Focus */}
+            <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-extrabold flex items-center justify-center">
+                  04
+                </span>
+                <div>
+                  <h4 className="text-xs sm:text-[13px] font-bold">推算流年焦點</h4>
+                  <p className="text-[10.5px] text-[var(--text-muted)]">決定流年八字、紫微流年與十脈年度重點</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 flex-wrap">
+                <div className="flex items-center gap-1 text-[11px]">
+                  {[currentYearNow - 1, currentYearNow, currentYearNow + 1].map((yr) => (
+                    <button
+                      key={yr}
+                      type="button"
+                      onClick={() => onChange({ targetYear: yr })}
+                      className={`px-2.5 py-1 rounded-lg font-mono font-bold cursor-pointer ${
+                        state.targetYear === yr
+                          ? "pill-cinnabar"
+                          : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      {yr}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => onChange({ targetYear: Math.max(1950, state.targetYear - 1) })}
+                    className="w-9 h-9 rounded-xl surface-elevated hover:border-[var(--border-strong)] font-bold cursor-pointer"
+                    aria-label="減少流年"
+                  >
+                    −
+                  </button>
+                  <input
+                    type="number"
+                    min={1950}
+                    max={2080}
+                    value={state.targetYear}
+                    onChange={(e) => onChange({ targetYear: Number(e.target.value) || currentYearNow })}
+                    className="w-20 text-center rounded-xl px-2 py-1.5 text-sm mingli-field font-mono font-bold"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => onChange({ targetYear: Math.min(2080, state.targetYear + 1) })}
+                    className="w-9 h-9 rounded-xl surface-elevated hover:border-[var(--border-strong)] font-bold cursor-pointer"
+                    aria-label="增加流年"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            </section>
           </div>
 
-          {savedProfiles.length >= 4 && (
-            <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-2.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={profileQuery}
-                onChange={(e) => setProfileQuery(e.target.value)}
-                placeholder="搜尋已存姓名、年份或分類（例：客戶、1992）…"
-                className="w-full rounded-lg pl-8 pr-3 py-1.5 text-xs surface-card border border-[var(--border-subtle)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
-              />
+          {/* Sticky Bottom Action Bar (Always reachable on Mobile & Desktop!) */}
+          <div className="sticky bottom-0 z-20 px-4 sm:px-5 py-3 bg-[var(--bg-card)]/96 backdrop-blur-md border-t border-[var(--border-subtle)] flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={onSaveProfile}
+              className="px-3.5 py-2.5 rounded-xl surface-elevated border border-[var(--border-strong)]/60 hover:border-[var(--accent-gold)] flex items-center gap-1.5 text-xs font-bold cursor-pointer transition-colors shrink-0"
+              title={matchingSavedProfile ? "更新此已收藏命造的資料" : "收藏此命造至本機命造庫"}
+            >
+              {matchingSavedProfile ? (
+                <>
+                  <BookmarkCheck className="w-4 h-4 tone-jade" />
+                  <span>更新收藏</span>
+                </>
+              ) : (
+                <>
+                  <BookmarkPlus className="w-4 h-4 tone-gold" />
+                  <span>收藏命造</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="flex-1 py-2.5 px-4 rounded-xl btn-imperial font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            >
+              {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+              <span>{loading ? "十脈精算中…" : "立即排盤分析"}</span>
+            </button>
+          </div>
+        </form>
+      )}
+
+      {/* =================================================================
+          TAB 2: SAVED PROFILES COLLECTION MANAGER
+         ================================================================= */}
+      {studioTab === "saved" && (
+        <div className="px-4 sm:px-5 py-4 space-y-3.5 text-xs">
+          {/* Collection Header Bar: Quota + New Chart CTA */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="font-serif-editorial font-bold text-sm">我的命造收藏庫</span>
+              {isUnlimitedProfiles ? (
+                <span className="tag-slip pill-jade text-[10.5px]">
+                  <Crown className="w-3 h-3" />
+                  尊榮無限收藏（{savedProfiles.length} 組）
+                </span>
+              ) : (
+                <span className="tag-slip pill-gold text-[10.5px]">
+                  免費額度 {savedProfiles.length} / {maxProfilesCap} 組
+                </span>
+              )}
+              {!isUnlimitedProfiles && onUpgradeClick && savedProfiles.length >= maxProfilesCap && (
+                <button
+                  type="button"
+                  onClick={onUpgradeClick}
+                  className="text-[10.5px] font-bold tone-cinnabar hover:underline cursor-pointer"
+                >
+                  解鎖 30 組親友／客戶庫 →
+                </button>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleStartBlankDraft}
+              className="px-3 py-1.5 rounded-xl btn-imperial font-bold inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              新增命造
+            </button>
+          </div>
+
+          {/* Search + Sort + Category Filter Pills */}
+          {savedProfiles.length > 0 && (
+            <div className="space-y-2.5">
+              <div className="flex flex-col sm:flex-row gap-2">
+                <div className="relative flex-1">
+                  <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={profileQuery}
+                    onChange={(e) => setProfileQuery(e.target.value)}
+                    placeholder="搜尋姓名、曾用名、年份、城市或備註…"
+                    className="w-full rounded-xl pl-8 pr-8 py-2 text-xs mingli-field"
+                  />
+                  {profileQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setProfileQuery("")}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                      aria-label="清除搜尋"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+
+                <div className="inline-flex rounded-xl p-0.5 segmented-track text-[11px] shrink-0 self-start">
+                  {(
+                    [
+                      ["pinned", "置頂優先"],
+                      ["recent", "最近更新"],
+                      ["name", "姓名"],
+                    ] as const
+                  ).map(([sKey, sLbl]) => (
+                    <button
+                      key={sKey}
+                      type="button"
+                      onClick={() => setProfileSort(sKey)}
+                      className={`px-2.5 py-1.5 rounded-lg font-bold cursor-pointer transition-all ${
+                        profileSort === sKey
+                          ? "surface-card text-[var(--text-main)] shadow-2xs"
+                          : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      {sLbl}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+                <button
+                  type="button"
+                  onClick={() => setProfileFilterTag("全部")}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 cursor-pointer transition-colors ${
+                    profileFilterTag === "全部"
+                      ? "btn-imperial"
+                      : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                  }`}
+                >
+                  全部 ({savedProfiles.length})
+                </button>
+                {PROFILE_CATEGORY_TAGS.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setProfileFilterTag(cat)}
+                    className={`px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 cursor-pointer transition-colors ${
+                      profileFilterTag === cat
+                        ? PROFILE_TAG_PILL[cat]
+                        : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    {cat} ({tagCounts[cat] || 0})
+                  </button>
+                ))}
+              </div>
             </div>
           )}
 
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
-            {sortedFilteredProfiles.map((p) => {
-              const isCurrent = p.name === state.name.trim() && p.date === currentDateStr;
-              const pTag = p.tag || "本人";
-              return (
-                <div
-                  key={p.id}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 shrink-0 border transition-colors ${
-                    isCurrent
-                      ? "surface-card border-[var(--accent-cinnabar)] shadow-2xs"
-                      : "surface-card border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
-                  }`}
-                >
-                  {onTogglePinProfile && (
-                    <button
-                      type="button"
-                      onClick={() => onTogglePinProfile(p.id)}
-                      className={`p-0.5 cursor-pointer transition-colors ${
-                        p.pinned ? "tone-cinnabar" : "text-[var(--text-muted)]/60 hover:text-[var(--accent-gold)]"
-                      }`}
-                      title={p.pinned ? "取消釘選置頂" : "釘選置頂"}
-                      aria-label="釘選檔案"
-                    >
-                      <Pin className="w-3 h-3" />
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => onLoadProfile(p)}
-                    className="inline-flex items-center gap-1.5 cursor-pointer"
+          {/* Profile Cards Grid */}
+          {savedProfiles.length === 0 ? (
+            <div className="antique-frame rounded-2xl p-7 text-center space-y-3">
+              <div className="w-12 h-12 rounded-2xl glass-pill mx-auto flex items-center justify-center">
+                <Star className="w-5 h-5 tone-gold" />
+              </div>
+              <div className="space-y-1">
+                <div className="font-serif-editorial font-bold text-sm">尚未收藏任何命造檔案</div>
+                <p className="text-[11.5px] text-[var(--text-muted)] max-w-sm mx-auto leading-relaxed">
+                  建立自己、伴侶、家人或事業夥伴的生辰檔案後，即可在此一鍵切換十脈盤面，並直接帶入東西三脈雙人合盤。
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setStudioTab("create")}
+                className="px-4 py-2 rounded-xl btn-imperial font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Plus className="w-4 h-4" />
+                建立第一組命造
+              </button>
+            </div>
+          ) : sortedFilteredProfiles.length === 0 ? (
+            <div className="surface-elevated rounded-2xl p-6 text-center text-[var(--text-muted)] space-y-2">
+              <p>查無符合「{profileQuery || profileFilterTag}」的收藏命造。</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setProfileQuery("");
+                  setProfileFilterTag("全部");
+                }}
+                className="text-[11px] font-bold tone-gold hover:underline cursor-pointer"
+              >
+                重設篩選條件
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {sortedFilteredProfiles.map((p) => {
+                const isCurrent = p.name === (state.name.trim() || "緣主") && p.date === currentDateStr;
+                const pTag = p.tag || "本人";
+                const [hh] = (p.time || "12:00").split(":").map(Number);
+                const scLabel = SHICHEN_BUTTONS[getShichenIndex(Number.isFinite(hh) ? hh : 12)]?.label || "";
+                const isConfirmingDel = confirmDeleteId === p.id;
+
+                return (
+                  <div
+                    key={p.id}
+                    className={`rounded-2xl p-3.5 flex flex-col justify-between gap-3 ${
+                      isCurrent ? "profile-vault-card profile-vault-card-active" : "profile-vault-card"
+                    }`}
                   >
-                    <span className={`text-[9.5px] px-1.5 py-0 rounded font-bold ${PROFILE_TAG_PILL[pTag]}`}>
-                      {pTag}
-                    </span>
-                    <span className="font-bold hover:text-[var(--accent-gold)]">
-                      {p.name}
-                    </span>
-                    <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
-                      {p.calendarType === "lunar" ? "農" : "陽"}
-                      {p.date.slice(0, 4)}
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onDeleteProfile(p.id)}
-                    className="p-0.5 text-[var(--text-muted)] hover:text-[var(--accent-cinnabar)] cursor-pointer"
-                    aria-label="刪除檔案"
-                  >
-                    <Trash2 className="w-3 h-3" />
-                  </button>
-                </div>
-              );
-            })}
-            {sortedFilteredProfiles.length === 0 && (
-              <span className="text-[11px] text-[var(--text-muted)] py-1">此分類暫無命造檔案</span>
-            )}
-          </div>
+                    {/* Top Row: Monogram + Identity + Pin */}
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center font-serif-editorial font-extrabold text-base shrink-0 ${
+                            p.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
+                          }`}
+                        >
+                          {p.name.slice(0, 1) || "緣"}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className="font-serif-editorial font-extrabold text-sm truncate">
+                              {p.name}
+                            </span>
+                            <span className="text-[10px] text-[var(--text-muted)] font-semibold">
+                              {p.gender === "male" ? "乾造" : "坤造"}
+                            </span>
+                            {isCurrent && (
+                              <span className="text-[9.5px] px-1.5 py-0.2 rounded-full pill-cinnabar font-bold inline-flex items-center gap-0.5">
+                                <Check className="w-2.5 h-2.5" />
+                                檢視中
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="flex items-center gap-1.5 mt-1 flex-wrap">
+                            <button
+                              type="button"
+                              onClick={() => handleCycleTag(p)}
+                              title={onUpdateProfile ? "點擊快速切換關係分類" : undefined}
+                              className={`text-[10px] px-2 py-0.2 rounded-md font-bold ${PROFILE_TAG_PILL[pTag]} ${
+                                onUpdateProfile ? "cursor-pointer hover:opacity-85" : ""
+                              }`}
+                            >
+                              {pTag}
+                            </button>
+                            <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                              {formatShortCity(p.cityIdx)}
+                            </span>
+                            {p.updatedAt && (
+                              <span className="text-[10px] font-mono text-[var(--text-muted)]/75">
+                                · {p.updatedAt}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+
+                      {onTogglePinProfile && (
+                        <button
+                          type="button"
+                          onClick={() => onTogglePinProfile(p.id)}
+                          className={`p-1.5 rounded-lg cursor-pointer transition-colors shrink-0 ${
+                            p.pinned
+                              ? "pill-cinnabar"
+                              : "surface-elevated text-[var(--text-muted)] hover:text-[var(--accent-gold)]"
+                          }`}
+                          title={p.pinned ? "取消釘選置頂" : "釘選至側欄與列表頂端"}
+                          aria-label={p.pinned ? "取消釘選" : "釘選命造"}
+                        >
+                          <Pin className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Birth Details Strip */}
+                    <div className="surface-elevated rounded-xl px-2.5 py-2 space-y-1 text-[11px]">
+                      <div className="font-mono flex items-center justify-between gap-2">
+                        <span className="font-semibold text-[var(--text-main)]">
+                          {p.calendarType === "lunar" ? `農曆${p.isLeapMonth ? "(閏)" : ""}` : "陽曆"} {p.date}
+                        </span>
+                        <span className="text-[var(--text-muted)]">
+                          {p.unknownTime ? "時辰待定" : `${p.time} ${scLabel}`}
+                        </span>
+                      </div>
+                      {p.note && (
+                        <div className="text-[10.5px] tone-gold truncate">✎ {p.note}</div>
+                      )}
+                    </div>
+
+                    {/* Card Actions */}
+                    <div className="flex items-center gap-1.5 pt-0.5">
+                      <button
+                        type="button"
+                        onClick={() => onLoadProfile(p)}
+                        className={`flex-1 py-1.5 px-2.5 rounded-xl text-[11.5px] font-bold cursor-pointer transition-all ${
+                          isCurrent
+                            ? "pill-jade"
+                            : "btn-imperial"
+                        }`}
+                      >
+                        {isCurrent ? "重新載入盤面" : "切換並排盤"}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleEditInStudio(p)}
+                        className="p-1.5 px-2 rounded-xl surface-elevated hover:border-[var(--accent-gold)] text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
+                        title="在表單中編輯此命造"
+                      >
+                        <Pencil className="w-3.5 h-3.5" />
+                        <span className="text-[11px] font-semibold">編輯</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleDuplicateToDraft(p)}
+                        className="p-1.5 rounded-xl surface-elevated hover:border-[var(--accent-gold)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+                        title="複製建立副本"
+                        aria-label="複製命造"
+                      >
+                        <Copy className="w-3.5 h-3.5" />
+                      </button>
+
+                      {isConfirmingDel ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onDeleteProfile(p.id);
+                            setConfirmDeleteId(null);
+                          }}
+                          className="px-2 py-1.5 rounded-xl pill-cinnabar text-[10.5px] font-extrabold cursor-pointer shrink-0"
+                        >
+                          確認刪除
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteId(p.id)}
+                          className="p-1.5 rounded-xl surface-elevated hover:text-[var(--accent-cinnabar)] text-[var(--text-muted)] cursor-pointer transition-colors"
+                          title="刪除此命造"
+                          aria-label="刪除檔案"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       )}
 
-      {/* Block 1: Name, Former Name & Gender */}
-      <div className="space-y-2.5">
-        <div className="flex items-center justify-between flex-wrap gap-1">
-          <div className="text-xs font-bold text-[var(--accent-gold)] flex items-center gap-1.5">
-            <User className="w-3.5 h-3.5" />
-            1. 姓名與性別（同步啟動「五格姓名學 × 八字喜用」補益評測）
-          </div>
-          <span className="text-[11px] flex items-center gap-2">
-            {hasSavedMemory ? (
-              <span className="px-2 py-0.5 rounded-full pill-jade font-semibold">
-                ✓ 已自動記憶本機，下次免重填
-              </span>
-            ) : (
-              <span className="text-[var(--text-muted)]">輸入後自動記憶於本機瀏覽器，絕不外流</span>
+      {/* =================================================================
+          TAB 3: LOCAL PRIVACY VAULT & CROSS-DEVICE BACKUP
+         ================================================================= */}
+      {studioTab === "vault" && (
+        <div className="px-4 sm:px-5 py-4 space-y-4 text-xs">
+          <div className="antique-frame rounded-2xl p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <h4 className="font-serif-editorial font-bold text-sm flex items-center gap-1.5 tone-jade">
+                  <ShieldCheck className="w-4 h-4" />
+                  本機零雲端隱私金庫（IndexedDB + 校驗碼保護）
+                </h4>
+                <p className="text-[11px] text-[var(--text-muted)] mt-0.5 leading-relaxed">
+                  所有生辰命造、論命筆記與占卜紀錄均 100% 留存於你的瀏覽器裝置，絕不上傳伺服器。
+                </p>
+              </div>
+              {vaultStats && (
+                <span className="tag-metric pill-gold">{vaultStats.totalKB} KB</span>
+              )}
+            </div>
+
+            {vaultStats && (
+              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
+                {[
+                  ["命造檔案", `${vaultStats.savedProfiles} 組`],
+                  ["塔羅紀錄", `${vaultStats.tarotRecords} 筆`],
+                  ["盧恩紀錄", `${vaultStats.runesRecords} 筆`],
+                  ["六爻紀錄", `${vaultStats.liuyaoRecords} 筆`],
+                  ["問事對話", `${vaultStats.consultRecords} 則`],
+                  ["本機容量", `${vaultStats.totalKB} KB`],
+                ].map(([lbl, val]) => (
+                  <div key={lbl} className="surface-elevated rounded-xl px-2 py-2 border border-[var(--border-subtle)]/70">
+                    <div className="text-[10px] text-[var(--text-muted)]">{lbl}</div>
+                    <div className="font-mono font-extrabold text-[12px] tone-gold mt-0.5">{val}</div>
+                  </div>
+                ))}
+              </div>
             )}
-            {hasSavedMemory && onClearMemory && (
-              <button
-                type="button"
-                onClick={onClearMemory}
-                className="text-[10.5px] tone-cinnabar hover:underline cursor-pointer"
-              >
-                清除記憶
-              </button>
-            )}
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-          <div className="sm:col-span-4 space-y-1">
-            <label className="text-xs font-semibold flex items-center justify-between">
-              <span>姓名 / 常用本名</span>
-              <span className="text-[10px] text-[var(--text-muted)] font-normal">用於五格數理與五行比對</span>
-            </label>
-            <input
-              type="text"
-              placeholder="例如：陳宇軒、林雅婷"
-              value={state.name}
-              onChange={(e) => onChange({ name: e.target.value })}
-              className="w-full rounded-xl px-3.5 py-2.5 text-sm surface-elevated focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
-            />
           </div>
 
-          <div className="sm:col-span-4 space-y-1">
-            <label className="text-xs font-semibold flex items-center justify-between">
-              <span>曾用名 / 藝名 / 英文名（選填）</span>
-              <span className="text-[10px] text-[var(--text-muted)] font-normal">高頻稱呼皆影響氣場</span>
-            </label>
-            <input
-              type="text"
-              placeholder="無則留空（例：Leo、小軒）"
-              value={state.formerName}
-              onChange={(e) => onChange({ formerName: e.target.value })}
-              className="w-full rounded-xl px-3.5 py-2.5 text-sm surface-elevated focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
-            />
+          {/* Transfer & Export Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button
+              type="button"
+              onClick={handleExportVault}
+              className="studio-step-card rounded-2xl p-3.5 text-left space-y-1.5 hover:border-[var(--accent-jade)] cursor-pointer transition-colors"
+            >
+              <div className="w-8 h-8 rounded-xl pill-jade flex items-center justify-center">
+                <Download className="w-4 h-4" />
+              </div>
+              <div className="font-bold text-xs">匯出完整備份 (.json)</div>
+              <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed">
+                打包所有收藏命造、備註與占卜紀錄，附 FNV-1a 完整性校驗碼。
+              </p>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => importInputRef.current?.click()}
+              className="studio-step-card rounded-2xl p-3.5 text-left space-y-1.5 hover:border-[var(--accent-cyan)] cursor-pointer transition-colors"
+            >
+              <div className="w-8 h-8 rounded-xl pill-indigo flex items-center justify-center">
+                <Upload className="w-4 h-4" />
+              </div>
+              <div className="font-bold text-xs">跨裝置合併匯入</div>
+              <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed">
+                選擇先前匯出的 `.json` 備份檔，安全合併還原至本機。
+              </p>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleExportJournal}
+              className="studio-step-card rounded-2xl p-3.5 text-left space-y-1.5 hover:border-[var(--accent-gold)] cursor-pointer transition-colors"
+            >
+              <div className="w-8 h-8 rounded-xl pill-gold flex items-center justify-center">
+                <FileText className="w-4 h-4" />
+              </div>
+              <div className="font-bold text-xs">匯出覺察日誌 (.md)</div>
+              <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed">
+                將塔羅、盧恩、六爻與問事紀錄整理為 Markdown 收藏於 Notion。
+              </p>
+            </button>
           </div>
 
-          <div className="sm:col-span-4 space-y-1">
-            <label className="text-xs font-semibold flex items-center justify-between">
-              <span>性別（決定大運順逆排）</span>
-            </label>
-            <div className="grid grid-cols-2 gap-2">
-              {(
-                [
-                  ["male", "男命 · 乾造"],
-                  ["female", "女命 · 坤造"],
-                ] as const
-              ).map(([g, label]) => (
+          <input
+            ref={importInputRef}
+            type="file"
+            accept="application/json,.json"
+            onChange={handleImportFile}
+            className="hidden"
+          />
+
+          {/* Safe 2-Step Danger Zone */}
+          {hasSavedMemory && onClearMemory && (
+            <div className="rounded-2xl p-3.5 border border-[var(--accent-cinnabar)]/28 bg-[var(--accent-cinnabar-bg)] flex flex-wrap items-center justify-between gap-2.5">
+              <div>
+                <div className="font-bold tone-cinnabar text-xs">重設並清除本機所有記憶</div>
+                <p className="text-[10.5px] text-[var(--text-muted)] mt-0.5">
+                  將清空此瀏覽器內的收藏命造與歷史紀錄（建議先匯出 JSON 備份）。
+                </p>
+              </div>
+              {confirmClearAll ? (
                 <button
-                  key={g}
                   type="button"
-                  onClick={() => onChange({ gender: g })}
-                  className={`py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                    state.gender === g
-                      ? "bg-[var(--accent-gold)]/15 border-[var(--accent-gold)] text-[var(--accent-gold)]"
-                      : "surface-elevated border-transparent text-[var(--text-muted)]"
-                  }`}
+                  onClick={() => {
+                    onClearMemory();
+                    setConfirmClearAll(false);
+                    setStudioTab("create");
+                  }}
+                  className="px-3 py-1.5 rounded-xl bg-[var(--accent-cinnabar)] text-white font-bold cursor-pointer"
                 >
-                  {label}
+                  確認全部清除
                 </button>
-              ))}
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setConfirmClearAll(true)}
+                  className="px-3 py-1.5 rounded-xl surface-card border border-[var(--accent-cinnabar)]/40 tone-cinnabar font-bold cursor-pointer hover:opacity-90"
+                >
+                  清除本機記憶
+                </button>
+              )}
             </div>
-          </div>
+          )}
         </div>
-
-        {/* Profile Category Tag Picker for Clean CRM / Family Memory Organization */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px]">
-          <span className="text-[var(--text-muted)] font-semibold">檔案關係標籤：</span>
-          {PROFILE_CATEGORY_TAGS.map((tag) => {
-            const active = (state.profileTag || "本人") === tag;
-            return (
-              <button
-                key={tag}
-                type="button"
-                onClick={() => onChange({ profileTag: tag })}
-                className={`px-2.5 py-1 rounded-lg font-bold cursor-pointer transition-all ${
-                  active
-                    ? PROFILE_TAG_PILL[tag]
-                    : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                }`}
-              >
-                {tag}
-              </button>
-            );
-          })}
-          <span className="text-[10px] text-[var(--text-muted)] ml-auto hidden sm:inline">
-            存檔與換機備份皆會保留此分類標籤
-          </span>
-        </div>
-      </div>
-
-      {/* Block 2: Birthday Picker (Solar / Lunar + Easy Mobile Year/Month/Day) */}
-      <div className="space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="text-xs font-bold text-[var(--accent-gold)] flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5" />
-            2. 出生日期（支援國曆／農曆自動換算，附民國年對照）
-          </div>
-
-          <div className="flex items-center gap-2">
-            <div className="inline-flex rounded-lg p-0.5 surface-elevated text-xs">
-              <button
-                type="button"
-                onClick={() => handleYearOrMonthChange(state.year, state.month, "solar")}
-                className={`px-3 py-1 rounded-md font-bold cursor-pointer ${
-                  state.calendarType === "solar"
-                    ? "btn-imperial"
-                    : "text-[var(--text-muted)]"
-                }`}
-              >
-                陽曆（國曆）
-              </button>
-              <button
-                type="button"
-                onClick={() => handleYearOrMonthChange(state.year, state.month, "lunar")}
-                className={`px-3 py-1 rounded-md font-bold cursor-pointer ${
-                  state.calendarType === "lunar"
-                    ? "btn-imperial"
-                    : "text-[var(--text-muted)]"
-                }`}
-              >
-                農曆（陰曆）
-              </button>
-            </div>
-
-            {state.calendarType === "lunar" && (
-              <label className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg surface-elevated cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={state.isLeapMonth}
-                  onChange={(e) => onChange({ isLeapMonth: e.target.checked })}
-                  className="accent-[var(--accent-gold)]"
-                />
-                <span>閏月</span>
-              </label>
-            )}
-          </div>
-        </div>
-
-        {/* Decade Quick Jump Chips (makes mobile selection 1-tap!) */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar text-[11px]">
-          <span className="text-[var(--text-muted)] shrink-0">快速跳年代：</span>
-          {[1965, 1975, 1985, 1990, 1995, 2000, 2005].map((y) => (
-            <button
-              key={y}
-              type="button"
-              onClick={() => handleYearOrMonthChange(y, state.month)}
-              className={`px-2.5 py-1 rounded-full shrink-0 cursor-pointer ${
-                Math.abs(state.year - y) <= 2
-                  ? "bg-[var(--accent-gold)]/20 text-[var(--accent-gold)] font-bold"
-                  : "surface-elevated text-[var(--text-muted)]"
-              }`}
-            >
-              {y}（民{y - 1911}）
-            </button>
-          ))}
-        </div>
-
-        {/* Clean Large-Tap Year / Month / Day Selectors */}
-        <div className="grid grid-cols-3 gap-2.5">
-          <div className="space-y-1">
-            <label className="text-[11px] text-[var(--text-muted)]">
-              {state.calendarType === "lunar" ? "農曆年份" : "西元 / 民國年"}
-            </label>
-            <select
-              value={state.year}
-              onChange={(e) => handleYearOrMonthChange(Number(e.target.value), state.month)}
-              className="w-full rounded-xl px-2.5 py-2.5 text-sm font-semibold surface-elevated"
-            >
-              {YEARS.map((y) => (
-                <option key={y} value={y}>
-                  {y}年 {y >= 1912 ? `(民${y - 1911})` : ""}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-[11px] text-[var(--text-muted)]">
-              {state.calendarType === "lunar" ? "農曆月份" : "月份"}
-            </label>
-            <select
-              value={state.month}
-              onChange={(e) => handleYearOrMonthChange(state.year, Number(e.target.value))}
-              className="w-full rounded-xl px-2.5 py-2.5 text-sm font-semibold surface-elevated"
-            >
-              {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
-                <option key={m} value={m}>
-                  {state.calendarType === "lunar" ? `${state.isLeapMonth ? "閏" : ""}${LUNAR_MONTH_NAMES[m - 1]}` : `${m} 月`}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-[11px] text-[var(--text-muted)]">
-              {state.calendarType === "lunar" ? "農曆日" : "日期"}
-            </label>
-            <select
-              value={safeDay}
-              onChange={(e) => onChange({ day: Number(e.target.value) })}
-              className="w-full rounded-xl px-2.5 py-2.5 text-sm font-semibold surface-elevated"
-            >
-              {Array.from({ length: maxDay }, (_, i) => i + 1).map((d) => (
-                <option key={d} value={d}>
-                  {state.calendarType === "lunar" ? `初${d <= 10 ? ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"][d - 1] : d}` : `${d} 日`}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-      </div>
-
-      {/* Block 3: Birth Time (Exact HH:mm OR 12 Shichen Buttons OR Unknown Time) */}
-      <div className="space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="text-xs font-bold text-[var(--accent-gold)] flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5" />
-            3. 出生時間（支援精確時分／傳統十二時辰快選）
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="inline-flex rounded-lg p-0.5 surface-elevated text-xs">
-              <button
-                type="button"
-                onClick={() => setTimeMode("exact")}
-                className={`px-2.5 py-1 rounded-md font-semibold cursor-pointer ${
-                  timeMode === "exact" ? "btn-imperial" : "text-[var(--text-muted)]"
-                }`}
-              >
-                精確時分
-              </button>
-              <button
-                type="button"
-                onClick={() => setTimeMode("shichen")}
-                className={`px-2.5 py-1 rounded-md font-semibold cursor-pointer ${
-                  timeMode === "shichen" ? "btn-imperial" : "text-[var(--text-muted)]"
-                }`}
-              >
-                十二時辰
-              </button>
-            </div>
-            <label className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg surface-elevated cursor-pointer">
-              <input
-                type="checkbox"
-                checked={state.unknownTime}
-                onChange={(e) => onChange({ unknownTime: e.target.checked })}
-                className="accent-[var(--accent-gold)]"
-              />
-              <span>不確定時辰</span>
-            </label>
-          </div>
-        </div>
-
-        {state.unknownTime ? (
-          <div className="text-xs p-3 rounded-xl pill-ochre leading-relaxed">
-            <HelpCircle className="w-3.5 h-3.5 inline mr-1 -mt-0.5" />
-            不知道確切出生時間也沒關係！系統會暫以午時 (12:00) 推演，請重點參考<strong>八字年／月／日三柱、日主強弱、五行喜用神與姓名補益</strong>（時柱與紫微命宮僅供參考）。
-          </div>
-        ) : timeMode === "exact" ? (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div className="space-y-1">
-              <label className="text-[11px] text-[var(--text-muted)]">出生小時（00–23）</label>
-              <select
-                value={state.hour}
-                onChange={(e) => onChange({ hour: Number(e.target.value) })}
-                className="w-full rounded-xl px-3 py-2.5 text-sm font-mono font-semibold surface-elevated"
-              >
-                {Array.from({ length: 24 }, (_, h) => (
-                  <option key={h} value={h}>
-                    {String(h).padStart(2, "0")} 時
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="space-y-1">
-              <label className="text-[11px] text-[var(--text-muted)]">出生分鐘（00–59）</label>
-              <select
-                value={state.minute}
-                onChange={(e) => onChange({ minute: Number(e.target.value) })}
-                className="w-full rounded-xl px-3 py-2.5 text-sm font-mono font-semibold surface-elevated"
-              >
-                {Array.from({ length: 60 }, (_, m) => (
-                  <option key={m} value={m}>
-                    {String(m).padStart(2, "0")} 分
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="col-span-2 surface-elevated rounded-xl px-3 py-2 flex flex-col justify-center text-xs">
-              <span className="text-[var(--text-muted)]">對應傳統時辰（校正前）</span>
-              <span className="font-bold text-[var(--accent-gold)] mt-0.5">
-                {SHICHEN_BUTTONS[activeShichenIdx]?.label}（{SHICHEN_BUTTONS[activeShichenIdx]?.range}:00）
-              </span>
-            </div>
-          </div>
-        ) : (
-          <div className="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
-            {SHICHEN_BUTTONS.map((sc, idx) => (
-              <button
-                key={sc.label}
-                type="button"
-                onClick={() => onChange({ hour: sc.hour, minute: sc.minute })}
-                className={`py-2 px-1.5 rounded-xl text-center border transition-all cursor-pointer ${
-                  activeShichenIdx === idx
-                    ? "bg-[var(--accent-gold)]/20 border-[var(--accent-gold)] text-[var(--accent-gold)]"
-                    : "surface-elevated border-transparent text-[var(--text-muted)]"
-                }`}
-              >
-                <div className="text-xs font-bold">{sc.label}</div>
-                <div className="text-[10px] font-mono opacity-80">{sc.range}</div>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Block 4: Birth City (True Solar Time) + Target Year + Actions */}
-      <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end pt-1">
-        <div className="sm:col-span-5 space-y-1">
-          <label className="text-xs font-semibold flex items-center gap-1">
-            <MapPin className="w-3.5 h-3.5 text-[var(--accent-gold)]" />
-            出生地（用於天文真太陽時校正）
-          </label>
-          <select
-            value={state.cityIdx}
-            onChange={(e) => onChange({ cityIdx: Number(e.target.value) })}
-            className="w-full rounded-xl px-3 py-2.5 text-sm surface-elevated"
-          >
-            {CITY_PRESETS.map((c, idx) => (
-              <option key={c.name} value={idx}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-          <p className="text-[10px] text-[var(--text-muted)]">
-            系統會自動以 {selectedCity.name} 經度校正太陽時差，確保時柱與紫微命宮精準。
-          </p>
-        </div>
-
-        <div className="sm:col-span-3 space-y-1">
-          <label className="text-xs font-semibold">推算流年（年度運勢焦點）</label>
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => onChange({ targetYear: Math.max(1950, state.targetYear - 1) })}
-              className="px-3 py-2.5 rounded-xl surface-elevated font-bold cursor-pointer"
-            >
-              −
-            </button>
-            <input
-              type="number"
-              min={1950}
-              max={2080}
-              value={state.targetYear}
-              onChange={(e) => onChange({ targetYear: Number(e.target.value) || new Date().getFullYear() })}
-              className="w-full text-center rounded-xl px-2 py-2.5 text-sm surface-elevated font-mono font-bold"
-            />
-            <button
-              type="button"
-              onClick={() => onChange({ targetYear: Math.min(2080, state.targetYear + 1) })}
-              className="px-3 py-2.5 rounded-xl surface-elevated font-bold cursor-pointer"
-            >
-              +
-            </button>
-          </div>
-        </div>
-
-        <div className="sm:col-span-4 flex gap-2">
-          <button
-            type="submit"
-            disabled={loading}
-            className="flex-1 py-2.5 px-4 rounded-xl btn-imperial font-extrabold text-sm flex items-center justify-center gap-1.5 hover:opacity-90 cursor-pointer disabled:opacity-50"
-          >
-            {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-            立即排盤分析
-          </button>
-          <button
-            type="button"
-            onClick={onSaveProfile}
-            title="儲存此命盤檔案至本機"
-            className="px-3.5 py-2.5 rounded-xl surface-elevated hover:border-[var(--accent-gold)] flex items-center gap-1 text-xs font-semibold cursor-pointer"
-          >
-            <BookmarkPlus className="w-4 h-4 text-[var(--accent-gold)]" />
-            <span className="hidden xs:inline">存檔</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Block 5: Collapsible Local Memory Vault Health & Cross-Device Backup/Restore */}
-      <div className="pt-2 border-t border-[var(--border-subtle)]/80">
-        <button
-          type="button"
-          onClick={() => setShowVaultPanel((v) => !v)}
-          className="w-full flex items-center justify-between gap-2 text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer py-1"
-        >
-          <span className="inline-flex items-center gap-1.5">
-            <HardDrive className="w-3.5 h-3.5 tone-jade" />
-            本機記憶庫狀態與跨裝置備份／還原（IndexedDB + 校驗碼防遺失）
-          </span>
-          {showVaultPanel ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-        </button>
-
-        {showVaultPanel && vaultStats && (
-          <div className="mt-2.5 surface-elevated rounded-xl p-3.5 space-y-3 border border-[var(--border-subtle)] text-xs animate-scroll-reveal">
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
-              {[
-                ["命造檔案", `${vaultStats.savedProfiles} 組`],
-                ["塔羅紀錄", `${vaultStats.tarotRecords} 筆`],
-                ["盧恩紀錄", `${vaultStats.runesRecords} 筆`],
-                ["六爻紀錄", `${vaultStats.liuyaoRecords} 筆`],
-                ["問事對話", `${vaultStats.consultRecords} 則`],
-                ["本機容量", `${vaultStats.totalKB} KB`],
-              ].map(([lbl, val]) => (
-                <div key={lbl} className="surface-card rounded-lg px-2 py-1.5 border border-[var(--border-subtle)]/70">
-                  <div className="text-[10px] text-[var(--text-muted)]">{lbl}</div>
-                  <div className="font-mono font-bold text-[12px] tone-gold mt-0.5">{val}</div>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={handleExportVault}
-                className="px-3 py-1.5 rounded-lg pill-jade font-bold inline-flex items-center gap-1.5 cursor-pointer hover:opacity-90"
-              >
-                <Download className="w-3.5 h-3.5" />
-                匯出全部記憶備份 (.json)
-              </button>
-              <button
-                type="button"
-                onClick={() => importInputRef.current?.click()}
-                className="px-3 py-1.5 rounded-lg pill-indigo font-bold inline-flex items-center gap-1.5 cursor-pointer hover:opacity-90"
-              >
-                <Upload className="w-3.5 h-3.5" />
-                合併匯入備份檔
-              </button>
-              <button
-                type="button"
-                onClick={handleExportJournal}
-                className="px-3 py-1.5 rounded-lg pill-gold font-bold inline-flex items-center gap-1.5 cursor-pointer hover:opacity-90"
-              >
-                <FileText className="w-3.5 h-3.5" />
-                匯出占卜日誌 (.md)
-              </button>
-              <input
-                ref={importInputRef}
-                type="file"
-                accept="application/json,.json"
-                onChange={handleImportFile}
-                className="hidden"
-              />
-            </div>
-
-            <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed">
-              所有資料 100% 存放於你的本機瀏覽器。換手機、換電腦或清除快取前，建議點「匯出全部記憶備份」，在新裝置選擇「合併匯入備份檔」即可無痛接續所有命造、論命備註與占卜紀錄。
-            </p>
-          </div>
-        )}
-      </div>
-    </form>
+      )}
+    </div>
   );
 }
