@@ -2,7 +2,7 @@
   "id": "/?source=pwa",
   "name": "GENSHU · 天機玄樞｜人類原廠使用說明書",
   "short_name": "GENSHU 玄樞",
-  "description": "人類原廠使用說明書｜結合天文曆法科學與 44 座古典原典庫的東西十脈交叉論證平台，涵蓋八字四參合、紫微四化互飛、NASA 西洋星盤、人類圖、78 張實圖塔羅、奇門六爻與商業顧問工作台",
+  "description": "人類原廠使用說明書｜結合天文曆法科學與 47 座古典原典庫的東西十脈交叉論證平台，涵蓋八字四參合、紫微四化互飛、易經八卦梅花、NASA 西洋星盤、人類圖、78 張實圖塔羅、專屬擇吉、開運水晶與康熙命名工坊",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -41,38 +41,45 @@
   ],
   "shortcuts": [
     {
-      "name": "西洋星盤・即時水逆雷達",
-      "short_name": "水逆星盤",
-      "description": "即時檢視水星逆行狀態、八大行星順逆與本命星盤",
-      "url": "/?tab=natal",
-      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
-    },
-    {
       "name": "八字原局・三大古籍",
       "short_name": "八字原局",
-      "description": "檢視四柱原局、十二長生、窮通寶鑑與三命通會",
+      "description": "檢視四柱原局、四參合喜用、窮通寶鑑與三命通會",
       "url": "/?tab=bazi",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "紫微斗數・骨髓賦",
       "short_name": "紫微斗數",
-      "description": "十二宮三方四正與古籍實盤命中",
+      "description": "十二宮三方四正、四化飛星與古籍實盤命中",
       "url": "/?tab=ziwei",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "塔羅・盧恩刺青與水晶",
-      "short_name": "塔羅盧恩",
-      "description": "78張偉特塔羅、3D卡巴拉、刺青與水晶手串工坊",
-      "url": "/?tab=tarot&oracle=runes",
+      "name": "易經八卦・梅花易數",
+      "short_name": "易經八卦",
+      "description": "64 卦十翼原典、六爻變爻搜尋與梅花體用起卦",
+      "url": "/?tab=iching",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "六爻・梅花・大六壬",
-      "short_name": "三式占決",
-      "description": "京房六爻、梅花易數與大六壬三傳十二將",
-      "url": "/?tab=liuyao",
+      "name": "專屬擇吉・黃曆吉時",
+      "short_name": "專屬擇吉",
+      "description": "依八字喜用神加權精選未來 7～14 日行動黃金日與吉時",
+      "url": "/?tab=timing",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "命名工坊・新生兒取名",
+      "short_name": "命名工坊",
+      "description": "新生兒八字取名分析、康熙五格三才與候選名 PK 排行",
+      "url": "/?tab=naming",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "開運水晶手串工坊",
+      "short_name": "開運水晶",
+      "description": "依八字喜用五行客製 15 種天然礦石手串與規格卡",
+      "url": "/?tab=crystal",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]

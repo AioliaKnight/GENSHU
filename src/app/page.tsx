@@ -153,6 +153,7 @@ import {
   type BirthStudioTab,
   type SavedProfileItem,
 } from "@/components/common/BirthProfileForm";
+import { ArchivalBreadcrumb } from "@/components/layout/ArchivalBreadcrumb";
 import { PwaInstallBanner } from "@/components/layout/PwaInstallBanner";
 import { MobileBackToTopButton, ScrollProgressBar } from "@/components/layout/ScrollProgressChrome";
 import {
@@ -1125,17 +1126,20 @@ export default function HomePage() {
                 })}
               </nav>
 
-              {/* Unified Data-Driven Mobile Layer Sub-Switcher (Works across all 4 layers!) */}
+              {/* Unified Data-Driven Mobile Layer Sub-Switcher (Touch-First, Scroll-Snap Safe for 2-4 Items) */}
               {(() => {
                 const activeGroup = findNavGroupByTab(activeTab);
-                const colsClass =
-                  activeGroup.items.length === 2
-                    ? "grid-cols-2"
-                    : activeGroup.items.length === 3
-                    ? "grid-cols-3"
-                    : "grid-cols-4";
+                const isWideGroup = activeGroup.items.length >= 4;
                 return (
-                  <div className={`md:hidden grid ${colsClass} gap-1 p-1 rounded-xl segmented-track text-[11.5px] no-print`}>
+                  <div
+                    className={`md:hidden p-1 rounded-xl segmented-track text-[11.5px] no-print ${
+                      isWideGroup
+                        ? "flex items-center gap-1 overflow-x-auto scrollbar-none mobile-scroll-x"
+                        : activeGroup.items.length === 2
+                        ? "grid grid-cols-2 gap-1"
+                        : "grid grid-cols-3 gap-1"
+                    }`}
+                  >
                     {activeGroup.items.map((item) => {
                       const Icon = item.icon;
                       const isActive = activeTab === item.key;
@@ -1145,7 +1149,9 @@ export default function HomePage() {
                           type="button"
                           aria-current={isActive ? "page" : undefined}
                           onClick={() => handleNavigate(item.key)}
-                          className={`py-2 px-1 rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors ${
+                          className={`min-h-[40px] py-2 px-2.5 rounded-lg font-bold flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.97] transition-colors ${
+                            isWideGroup ? "shrink-0 flex-1 min-w-[84px] snap-start" : ""
+                          } ${
                             isActive
                               ? "btn-imperial text-[var(--btn-primary-text)]"
                               : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1160,68 +1166,12 @@ export default function HomePage() {
                 );
               })()}
 
-              {/* Sleek 1-Row Song Archival Folio Rail (Eliminates duplicate H2 stacking so SongFolioHero owns the stage!) */}
-              {activeTab !== "overview" && activeTabMeta && (() => {
-                const activeGroup = findNavGroupByTab(activeTab);
-                const sectionGuide = SECTION_PLAIN_GUIDES[activeTab];
-                return (
-                  <div className="space-y-2 no-print">
-                    <div className="flex flex-wrap items-center justify-between gap-2.5">
-                      <div className="flex items-center gap-2 min-w-0 flex-wrap text-xs">
-                        <span className="font-mono font-bold tone-gold">{activeGroup.code}</span>
-                        <span className="hidden sm:inline text-[var(--text-muted)]/60">/</span>
-                        <span className="hidden sm:inline text-[var(--text-muted)] font-medium">{activeGroup.group}</span>
-                        <span className="text-[var(--text-muted)]/60">·</span>
-                        <h2 className="font-serif-editorial font-bold text-sm text-[var(--text-main)] tracking-[0.06em]">
-                          {activeTabMeta.label}
-                        </h2>
-                      </div>
-
-                      <div className="flex items-center gap-2 flex-wrap shrink-0">
-                        {/* Desktop Sibling Segmented Quick-Jump within the Same Layer */}
-                        {activeGroup.items.length > 1 && (
-                          <div className="hidden md:inline-flex items-center gap-0.5 p-0.5 rounded-lg segmented-track">
-                            {activeGroup.items.map((sib) => {
-                              const SibIcon = sib.icon;
-                              const isCurrent = sib.key === activeTab;
-                              return (
-                                <button
-                                  key={sib.key}
-                                  type="button"
-                                  onClick={() => handleNavigate(sib.key)}
-                                  className={`px-2.5 py-1 rounded-md text-[11.5px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
-                                    isCurrent
-                                      ? "bg-[var(--bg-card)] tone-brand border border-[var(--accent-brand)]/30"
-                                      : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                                  }`}
-                                >
-                                  <SibIcon className="w-3.5 h-3.5" />
-                                  {sib.label}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        )}
-
-                        {sectionGuide && (
-                          <InfoExplainer
-                            compact
-                            label="白話導覽"
-                            title={sectionGuide.title}
-                            summary={sectionGuide.oneLiner}
-                            analogy={sectionGuide.analogy}
-                            details={sectionGuide.readingSteps}
-                            avoidPitfall={sectionGuide.avoidPitfall}
-                            keyTerms={sectionGuide.keyTerms}
-                            onOpenGlossary={() => setShowGlossary(true)}
-                          />
-                        )}
-                      </div>
-                    </div>
-                    <div className="masthead-ornament" />
-                  </div>
-                );
-              })()}
+              {/* Interactive Song-Edition Archival Breadcrumb & Folio Stepper */}
+              <ArchivalBreadcrumb
+                activeTab={activeTab}
+                onNavigate={handleNavigate}
+                onOpenGlossary={() => setShowGlossary(true)}
+              />
 
               {error && (
                 <div className="rounded-xl p-4 pill-cinnabar text-sm font-medium">
