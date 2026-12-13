@@ -153,35 +153,46 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
   },
   kline: {
     eyebrow: "時間軸與決策互參・長線十年 × 短期擇吉",
-    comparisonTitle: "運勢 K 線 vs 擇吉占決：K 線看「45 年宏觀主升段與築底期」，擇吉看「未來 7 天精準落點」",
+    comparisonTitle: "運勢 K 線 vs 專屬擇吉：K 線看「45 年宏觀主升段與築底期」，擇吉看「7～14 日精準行動日」",
     comparisonNote:
-      "先從 45 年 K 線確認目前處於擴張年還是蓄勢年，再回到「八字姓名」看大運細節，或前往「雙人合盤」生成未來 7 日專屬吉日吉時表。",
+      "先從 45 年 K 線確認目前處於擴張年還是蓄勢年，再前往「專屬擇吉」鎖定本週最佳簽約或發表吉日吉時，或回到「八字姓名」核對大運干支。",
     links: [
+      { target: "timing", title: "專屬擇吉", badge: "7～14 日擇吉", reason: "依個人喜用神加權挑出期間黃金日與每日三個行動吉時" },
       { target: "bazi", title: "八字姓名", badge: "大運原典", reason: "深入檢視各步大運干支與四參合喜忌交互作用" },
-      { target: "compat", title: "雙人合盤", badge: "7 日擇吉", reason: "結合個人喜用神算出未來 7 天簽約／行動吉日吉時" },
       { target: "personal", title: "人生專論", badge: "流月節奏", reason: "對照今年 12 流月進攻月與風控守成月清單" },
     ],
   },
+  timing: {
+    eyebrow: "天時與空間互參・個人擇吉 × 大運趨勢 × 方位佈局",
+    comparisonTitle: "專屬擇吉 vs 運勢 K 線與奇門風水：K 線定「年度大勢」、擇吉選「日課吉時」、奇門定「有利方位」",
+    comparisonNote:
+      "挑出最適合簽約、開業或出行的黃金日與吉時後，可搭配「奇門風水」確認當日談判方位，或結合「雙人合盤」檢視合作對象的適配度。",
+    links: [
+      { target: "kline", title: "運勢 K 線", badge: "45 年大勢", reason: "確認所選日期所處的年度流年與十年大運格局" },
+      { target: "tools", title: "奇門風水", badge: "方位配合", reason: "以奇門遁甲 81 格與九宮飛星搭配吉時選定行動方位" },
+      { target: "compat", title: "雙人合盤", badge: "合夥適配", reason: "簽約或重要合作前先核對雙方三脈五行與四化互補" },
+    ],
+  },
   compat: {
-    eyebrow: "關係與空間互參・三脈合盤 × 陽宅共居",
+    eyebrow: "關係與空間互參・三脈合盤 × 擇吉簽約 × 陽宅共居",
     comparisonTitle: "三脈雙人合盤：融合「八字五行互補 × 紫微四化互飛 × 西洋比較盤」交叉評分",
     comparisonNote:
-      "涵蓋伴侶、事業與全維度三視角比對及未來 7 日個人化擇吉；若雙方準備同居或合資設辦公室，可接著至「奇門風水」核對空間方位。",
+      "涵蓋伴侶、事業與全維度三視角比對；若雙方準備簽約合夥、求婚或同居設辦公室，可接著至「專屬擇吉」挑好日子，或至「奇門風水」核對空間方位。",
     links: [
-      { target: "personal", title: "人生專論", badge: "關係原型", reason: "回看個人「親密關係與長期相處協議」專論" },
+      { target: "timing", title: "專屬擇吉", badge: "簽約約會日", reason: "為雙方簽約、見面或重要推進挑出個人化吉日吉時" },
       { target: "tools", title: "奇門風水", badge: "共居方位", reason: "檢視居家九宮飛星、陽宅卦象與辦公室吉方" },
-      { target: "tarot", title: "偉特塔羅", badge: "關係占卜", reason: "針對雙方當下具體互動卡點抽牌釐清盲點" },
+      { target: "personal", title: "人生專論", badge: "關係原型", reason: "回看個人「親密關係與長期相處協議」專論" },
     ],
   },
   tools: {
-    eyebrow: "空間與局勢互參・風水羅盤 × 奇門 81 格",
+    eyebrow: "空間與局勢互參・風水羅盤 × 專屬擇吉 × 奇門 81 格",
     comparisonTitle: "奇門風水：玄空九宮飛星羅盤 × 易經陽宅卦象 × 奇門遁甲 81 格",
     comparisonNote:
-      "聚焦空間方位與時局策略；若需評估伴侶或合夥人適配度及未來 7 日擇吉，可搭配「雙人合盤」交叉參照。",
+      "聚焦空間方位與時局策略；若需挑選搬家、簽約或入宅的個人化吉日吉時，可搭配「專屬擇吉」交叉參照。",
     links: [
-      { target: "compat", title: "雙人合盤", badge: "三脈合盤", reason: "八字、紫微飛星與西洋比較盤交叉評分及 7 日擇吉" },
+      { target: "timing", title: "專屬擇吉", badge: "日課吉時", reason: "以喜用神加權黃曆篩選出最適合入宅、出行與開市的吉日" },
+      { target: "compat", title: "雙人合盤", badge: "三脈合盤", reason: "八字、紫微飛星與西洋比較盤交叉評分" },
       { target: "liuyao", title: "六爻占決", badge: "一事一占", reason: "針對搬家、裝修或談判成敗起京房六爻納甲或大六壬課" },
-      { target: "bazi", title: "八字姓名", badge: "喜用校準", reason: "核對羅盤所採用的個人本命喜用五行與忌神" },
     ],
   },
 };

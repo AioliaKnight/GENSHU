@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "?tab=runes",
     "?tab=liuyao",
     "?tab=kline",
+    "?tab=timing",
     "?tab=compat",
     "?tab=tools",
   ];

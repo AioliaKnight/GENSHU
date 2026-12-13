@@ -106,6 +106,10 @@ const IchingBaguaStudioPage = dynamic(
   () => import("@/components/panels/IchingBaguaStudioPage").then((m) => m.IchingBaguaStudioPage),
   { loading: () => <PanelLoadingSkeleton /> }
 );
+const AuspiciousTimingPage = dynamic(
+  () => import("@/components/panels/AuspiciousTimingPage").then((m) => m.AuspiciousTimingPage),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
 const CompatTimingPage = dynamic(
   () => import("@/components/panels/CompatTimingPage").then((m) => m.CompatTimingPage),
   { loading: () => <PanelLoadingSkeleton /> }
@@ -712,7 +716,7 @@ export default function HomePage() {
 
   const tierLabel = tier === "master" ? "Master" : tier === "pro" ? "Pro" : "免費版";
   const inOverviewGroup = activeTab === "overview" || activeTab === "personal" || activeTab === "cross";
-  const inUtilityGroup = activeTab === "kline" || activeTab === "tarot" || activeTab === "runes" || activeTab === "liuyao" || activeTab === "compat" || activeTab === "tools";
+  const inUtilityGroup = activeTab === "kline" || activeTab === "timing" || activeTab === "tarot" || activeTab === "runes" || activeTab === "liuyao" || activeTab === "compat" || activeTab === "tools";
   const activeTabMeta = DESKTOP_TABS.find((t) => t.key === activeTab);
 
   return (
@@ -1414,6 +1418,13 @@ export default function HomePage() {
                     <FortuneKLineChart
                       data={analysis.bazi.fortuneKLine}
                       targetYear={analysis.meta.targetYear}
+                      tier={tier}
+                      onUpgradeClick={() => setShowPricing(true)}
+                    />
+                  )}
+                  {activeTab === "timing" && (
+                    <AuspiciousTimingPage
+                      data={analysis}
                       tier={tier}
                       onUpgradeClick={() => setShowPricing(true)}
                     />

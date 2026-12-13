@@ -7,6 +7,7 @@ import { BrandEmblem } from "@/components/common/BrandEmblem";
 import {
   BookMarked,
   BookOpen,
+  CalendarDays,
   Coins,
   Compass,
   Fingerprint,
@@ -42,6 +43,7 @@ export type TabKey =
   | "runes"
   | "liuyao"
   | "kline"
+  | "timing"
   | "compat"
   | "tools";
 
@@ -189,7 +191,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     id: "practice",
     code: "05",
     group: "行運合盤・奇門風水",
-    subtitle: "大運時間軸・雙人三脈合盤・空間局勢",
+    subtitle: "大運時間軸・專屬擇吉・雙人合盤・空間局勢",
     items: [
       {
         key: "kline",
@@ -199,10 +201,17 @@ export const NAV_GROUPS: NavGroupConfig[] = [
         icon: TrendingUp,
       },
       {
+        key: "timing",
+        label: "專屬擇吉",
+        shortLabel: "擇吉",
+        desc: "喜用神加權黃曆・7～14 日行動吉日與吉時",
+        icon: CalendarDays,
+      },
+      {
         key: "compat",
         label: "雙人合盤",
         shortLabel: "合盤",
-        desc: "八字 × 紫微飛星 × 西洋比較盤・未來 7 日擇吉",
+        desc: "八字五行 × 紫微四化互飛 × 西洋比較盤三視角",
         icon: HeartHandshake,
       },
       {
@@ -234,7 +243,7 @@ const MOBILE_PRIMARY_TABS: {
   { key: "natal", shortLabel: "西方", matchKeys: ["natal", "humandesign", "kabbalah"], icon: Orbit },
 ];
 
-const DRAWER_MATCH_KEYS: TabKey[] = ["tarot", "runes", "liuyao", "kline", "compat", "tools"];
+const DRAWER_MATCH_KEYS: TabKey[] = ["tarot", "runes", "liuyao", "kline", "timing", "compat", "tools"];
 
 export function MobileBottomNav({
   activeTab,
