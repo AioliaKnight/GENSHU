@@ -24,10 +24,7 @@ const BindruneStudio = dynamic(
   () => import("./BindruneStudio").then((m) => m.BindruneStudio),
   { ssr: false }
 );
-const CrystalBraceletStudio = dynamic(
-  () => import("./CrystalBraceletStudio").then((m) => m.CrystalBraceletStudio),
-  { ssr: false }
-);
+
 import {
   BookOpen,
   Check,
@@ -36,7 +33,6 @@ import {
   Compass,
   Copy,
   Dices,
-  Gem,
   History,
   Scale,
   ShieldCheck,
@@ -152,7 +148,7 @@ export function RunesPanel({
   baziWeakElements?: ElementName[];
   userName?: string;
 }) {
-  const [runeViewMode, setRuneViewMode] = useState<"divination" | "bindrune" | "bracelet">("divination");
+  const [runeViewMode, setRuneViewMode] = useState<"divination" | "bindrune">("divination");
   const [spreadId, setSpreadId] = useState<RuneSpreadId>("norns");
   const [question, setQuestion] = useState(SAMPLE_RUNE_QUESTIONS[0]);
   const [allowMerkstave, setAllowMerkstave] = useState(true);
@@ -350,8 +346,8 @@ export function RunesPanel({
         </section>
       )}
 
-      {/* Runes Feature Switcher: Divination vs Bindrune Tattoo Atelier vs Crystal Bracelet Atelier */}
-      <div className="segmented-track rounded-lg p-1 grid grid-cols-1 sm:grid-cols-3 gap-1">
+      {/* Runes Feature Switcher: Divination vs Bindrune Tattoo Atelier */}
+      <div className="segmented-track rounded-lg p-1 grid grid-cols-1 sm:grid-cols-2 gap-1">
         <button
           type="button"
           onClick={() => setRuneViewMode("divination")}
@@ -385,39 +381,12 @@ export function RunesPanel({
             Bindrune
           </span>
         </button>
-        <button
-          type="button"
-          onClick={() => setRuneViewMode("bracelet")}
-          className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
-            runeViewMode === "bracelet"
-              ? "btn-imperial"
-              : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-          }`}
-        >
-          <Gem className="w-4 h-4 shrink-0" />
-          五行水晶手串工坊
-          <span
-            className={`text-[10.5px] px-1.5 py-0.5 rounded border hidden lg:inline ${
-              runeViewMode === "bracelet"
-                ? "bg-white/20 text-[var(--btn-primary-text)] border-white/30"
-                : "tag-neutral"
-            }`}
-          >
-            NEW
-          </span>
-        </button>
       </div>
 
       {runeViewMode === "bindrune" ? (
         <BindruneStudio
           userName={userName}
           birthRune={birthRune}
-          baziXiYong={baziXiYong}
-          baziWeakElements={baziWeakElements}
-        />
-      ) : runeViewMode === "bracelet" ? (
-        <CrystalBraceletStudio
-          userName={userName}
           baziXiYong={baziXiYong}
           baziWeakElements={baziWeakElements}
         />

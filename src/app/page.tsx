@@ -114,6 +114,14 @@ const CompatTimingPage = dynamic(
   () => import("@/components/panels/CompatTimingPage").then((m) => m.CompatTimingPage),
   { loading: () => <PanelLoadingSkeleton /> }
 );
+const CrystalAmuletPage = dynamic(
+  () => import("@/components/panels/CrystalAmuletPage").then((m) => m.CrystalAmuletPage),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
+const NamingStudioPage = dynamic(
+  () => import("@/components/panels/NamingStudioPage").then((m) => m.NamingStudioPage),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
 const CompatAndTimingPanel = dynamic(
   () => import("@/components/panels/CrossAndToolsPanel").then((m) => m.CompatAndTimingPanel),
   { loading: () => <PanelLoadingSkeleton /> }
@@ -716,7 +724,7 @@ export default function HomePage() {
 
   const tierLabel = tier === "master" ? "Master" : tier === "pro" ? "Pro" : "免費版";
   const inOverviewGroup = activeTab === "overview" || activeTab === "personal" || activeTab === "cross";
-  const inUtilityGroup = activeTab === "kline" || activeTab === "timing" || activeTab === "tarot" || activeTab === "runes" || activeTab === "liuyao" || activeTab === "compat" || activeTab === "tools";
+  const inUtilityGroup = activeTab === "kline" || activeTab === "timing" || activeTab === "tarot" || activeTab === "runes" || activeTab === "liuyao" || activeTab === "compat" || activeTab === "tools" || activeTab === "crystal" || activeTab === "naming";
   const activeTabMeta = DESKTOP_TABS.find((t) => t.key === activeTab);
 
   return (
@@ -1445,6 +1453,18 @@ export default function HomePage() {
                       tier={tier}
                       onUpgradeClick={() => setShowPricing(true)}
                       savedProfiles={savedProfiles}
+                    />
+                  )}
+                  {activeTab === "crystal" && (
+                    <CrystalAmuletPage
+                      userName={currentInput.name}
+                      data={analysis}
+                    />
+                  )}
+                  {activeTab === "naming" && (
+                    <NamingStudioPage
+                      primaryInput={currentInput}
+                      data={analysis}
                     />
                   )}
                 </>

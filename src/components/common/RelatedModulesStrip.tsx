@@ -60,7 +60,7 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
     links: [
       { target: "ziwei", title: "紫微斗數", badge: "宮位互參", reason: "對照八字格局與紫微命遷財官四化飛星" },
       { target: "kline", title: "運勢 K 線", badge: "大運走勢", reason: "將八字大運流年化為 45 年視覺化趨勢曲線" },
-      { target: "tools", title: "奇門風水", badge: "喜用落地", reason: "將八字喜用五行直接對應到居家與辦公九宮方位" },
+      { target: "naming", title: "命名工坊", badge: "取名改名", reason: "替新生兒取名或測試個人改名／藝名的康熙五格與喜用契合" },
     ],
   },
   ziwei: {
@@ -119,13 +119,13 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
     ],
   },
   runes: {
-    eyebrow: "三大占決互參・盧恩 × 塔羅 × 五行能量",
-    comparisonTitle: "盧恩符文 vs 偉特塔羅：盧恩直指「行動核心與能量符印」，塔羅展開「完整情節與心理層次」",
+    eyebrow: "三大占決與開運造物互參・盧恩 × 開運水晶 × 塔羅",
+    comparisonTitle: "盧恩符文 vs 偉特塔羅：盧恩直指「行動核心與合體符印」，塔羅展開「完整情節與心理層次」",
     comparisonNote:
-      "整合北歐古弗薩克 24 符文、生命靈數與合體盧恩／水晶手鍊，並自動同步八字喜用五行；若需深入剖析人物心境細節，可前往偉特塔羅互參。",
+      "聚焦北歐古弗薩克 24 符文占卜、生命靈數與合體盧恩刺青／鎖屏；若想依八字喜用客製實體配戴的五行水晶手串，可直接前往「開運水晶」工坊。",
     links: [
+      { target: "crystal", title: "開運水晶", badge: "五行手串", reason: "依八字喜用神與符文吊墜客製 15 種天然礦石開運手串" },
       { target: "tarot", title: "偉特塔羅", badge: "細節脈絡", reason: "以 78 張牌陣與榮格原型展開更細膩的局勢分析" },
-      { target: "bazi", title: "八字姓名", badge: "五行同步", reason: "檢視系統已自動帶入水晶手鍊與符文的喜用五行" },
       { target: "liuyao", title: "六爻占決", badge: "東方印證", reason: "以京房六爻納甲與大六壬交叉確認重大決策的吉凶與時機" },
     ],
   },
@@ -193,6 +193,28 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
       { target: "timing", title: "專屬擇吉", badge: "日課吉時", reason: "以喜用神加權黃曆篩選出最適合入宅、出行與開市的吉日" },
       { target: "compat", title: "雙人合盤", badge: "三脈合盤", reason: "八字、紫微飛星與西洋比較盤交叉評分" },
       { target: "liuyao", title: "六爻占決", badge: "一事一占", reason: "針對搬家、裝修或談判成敗起京房六爻納甲或大六壬課" },
+    ],
+  },
+  crystal: {
+    eyebrow: "開運造物互參・五行水晶 × 八字喜用 × 合體盧恩",
+    comparisonTitle: "開運水晶工坊：將八字喜用五行化為日常隨身配戴的礦石能量配置",
+    comparisonNote:
+      "配珠方案自動對齊你的八字四參合喜用神與偏弱五行；可搭配「盧恩符文」生成專屬合體盧恩鎖屏，或至「奇門風水」同步佈局居家方位。",
+    links: [
+      { target: "bazi", title: "八字姓名", badge: "喜用依據", reason: "核對水晶手串所採用的四參合喜用五行與調候建議" },
+      { target: "runes", title: "盧恩符文", badge: "合體符印", reason: "設計與水晶吊墜呼應的個人化合體盧恩刺青與手機鎖屏" },
+      { target: "tools", title: "奇門風水", badge: "空間補運", reason: "將同一套喜用五行延伸至居家與辦公桌九宮方位" },
+    ],
+  },
+  naming: {
+    eyebrow: "命名與命理互參・新生兒取名 × 八字喜用 × 專屬擇吉",
+    comparisonTitle: "命名工坊 vs 八字姓名：八字頁看「本人先天格局與現名合參」，命名工坊專精「新生兒取名、改名測試與多組候選 PK」",
+    comparisonNote:
+      "選定寶寶或改名候選名單後，若準備辦理戶政登記、報戶口或正式啟用新名／藝名，可前往「專屬擇吉」挑出最佳良辰吉日。",
+    links: [
+      { target: "bazi", title: "八字姓名", badge: "本命合參", reason: "檢視本人四柱原局、五行通關與現有本命姓名對照" },
+      { target: "timing", title: "專屬擇吉", badge: "報戶口擇日", reason: "挑出最適合新生兒報戶口或正式更名啟用的吉日吉時" },
+      { target: "crystal", title: "開運水晶", badge: "五行補運", reason: "搭配八字喜用挑選對應五行的隨身開運水晶手串" },
     ],
   },
 };

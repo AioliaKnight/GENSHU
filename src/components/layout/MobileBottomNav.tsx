@@ -11,6 +11,7 @@ import {
   Coins,
   Compass,
   Fingerprint,
+  Gem,
   GitBranch,
   HeartHandshake,
   HelpCircle,
@@ -19,6 +20,7 @@ import {
   MessageSquareText,
   Moon,
   Orbit,
+  PenTool,
   Scale,
   ScrollText,
   Sparkles,
@@ -45,7 +47,9 @@ export type TabKey =
   | "kline"
   | "timing"
   | "compat"
-  | "tools";
+  | "tools"
+  | "crystal"
+  | "naming";
 
 export interface NavItemConfig {
   key: TabKey;
@@ -56,7 +60,7 @@ export interface NavItemConfig {
 }
 
 export interface NavGroupConfig {
-  id: "manual" | "east" | "west" | "oracle" | "practice";
+  id: "manual" | "east" | "west" | "oracle" | "practice" | "atelier";
   code: string;
   group: string;
   subtitle: string;
@@ -175,7 +179,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
         key: "runes",
         label: "盧恩符文",
         shortLabel: "盧恩",
-        desc: "北歐古弗薩克 24 符文・合體盧恩・水晶手鍊工坊",
+        desc: "北歐古弗薩克 24 符文・生命靈數・合體盧恩刺青與鎖屏",
         icon: Sparkles,
       },
       {
@@ -223,6 +227,28 @@ export const NAV_GROUPS: NavGroupConfig[] = [
       },
     ],
   },
+  {
+    id: "atelier",
+    code: "06",
+    group: "開運造物・命名工坊",
+    subtitle: "五行水晶手串客製・新生兒取名與改名評測",
+    items: [
+      {
+        key: "crystal",
+        label: "開運水晶",
+        shortLabel: "水晶",
+        desc: "依喜用五行客製 15 種天然礦石手串・符文吊墜規格卡",
+        icon: Gem,
+      },
+      {
+        key: "naming",
+        label: "命名工坊",
+        shortLabel: "命名",
+        desc: "新生兒／小孩取名分析・康熙五格三才・候選名 PK 排行",
+        icon: PenTool,
+      },
+    ],
+  },
 ];
 
 export const DESKTOP_TABS: NavItemConfig[] = NAV_GROUPS.flatMap((g) => g.items);
@@ -243,7 +269,7 @@ const MOBILE_PRIMARY_TABS: {
   { key: "natal", shortLabel: "西方", matchKeys: ["natal", "humandesign", "kabbalah"], icon: Orbit },
 ];
 
-const DRAWER_MATCH_KEYS: TabKey[] = ["tarot", "runes", "liuyao", "kline", "timing", "compat", "tools"];
+const DRAWER_MATCH_KEYS: TabKey[] = ["tarot", "runes", "liuyao", "kline", "timing", "compat", "tools", "crystal", "naming"];
 
 export function MobileBottomNav({
   activeTab,
@@ -310,7 +336,7 @@ export function MobileBottomNav({
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="天機玄樞五層全站導覽"
+            aria-label="天機玄樞六層全站導覽"
             className="relative z-10 max-h-[85dvh] rounded-t-2xl bg-[var(--bg-card)] border-t border-[var(--border-strong)] flex flex-col overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))]"
           >
             {/* Signature Celadon-Gold Top Hairline */}
@@ -332,7 +358,7 @@ export function MobileBottomNav({
                       </span>
                     </div>
                     <p className="text-[11px] text-[var(--text-muted)] mt-1 truncate">
-                      五層十五卷典籍工坊・快速切換模組
+                      六層十八卷典籍工坊・快速切換模組
                     </p>
                   </div>
                 </div>

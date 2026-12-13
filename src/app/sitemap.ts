@@ -21,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "?tab=timing",
     "?tab=compat",
     "?tab=tools",
+    "?tab=crystal",
+    "?tab=naming",
   ];
   return tabs.map((suffix, idx) => ({
     url: `${SITE_URL}/${suffix}`,

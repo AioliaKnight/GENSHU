@@ -1,0 +1,720 @@
+"use client";
+
+import React, { useEffect, useMemo, useState } from "react";
+import type {
+  BirthInput,
+  ElementName,
+  Gender,
+  NameologyResult,
+  UnifiedAnalysisResponse,
+} from "@/lib/types";
+import { calculateBazi } from "@/lib/engines/baziEngine";
+import { analyzeNameology } from "@/lib/engines/nameologyEngine";
+import {
+  VERIFIED_ELEMENT_SAMPLES,
+  ZODIAC_RADICAL_RULES,
+} from "@/lib/data/nameologyDeepDB";
+import { SongFolioHero } from "@/components/common/EditorialPrimitives";
+import { InfoExplainer } from "@/components/common/InfoExplainer";
+import {
+  Award,
+  Baby,
+  BookmarkPlus,
+  Check,
+  PenTool,
+  RotateCcw,
+  Sparkles,
+  Trash2,
+  UserCheck,
+} from "lucide-react";
+
+type NamingMode = "baby" | "self";
+
+interface SavedCandidate {
+  id: string;
+  fullName: string;
+  mode: NamingMode;
+  zodiac: string;
+  xiYong: ElementName[];
+  score: number;
+  sanCai: string;
+  sanCaiLuck: string;
+  goodGridCount: number;
+  zodiacGrade: string;
+  createdAt: string;
+}
+
+const CANDIDATES_STORAGE_KEY = "mingli_naming_candidates_v1";
+
+function getTodayIso(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function getScoreBadgeClass(score: number): string {
+  if (score >= 82) return "pill-jade";
+  if (score >= 70) return "pill-gold";
+  if (score >= 58) return "pill-indigo";
+  return "pill-cinnabar";
+}
+
+function getLuckPillClass(luck: string): string {
+  if (luck.startsWith("大吉")) return "pill-jade";
+  if (luck.startsWith("半吉") || luck.startsWith("中吉") || luck === "吉") return "pill-gold";
+  return "pill-cinnabar";
+}
+
+function countGoodGrids(res: NameologyResult): number {
+  const grids = Object.values(res.fiveGrids);
+  return grids.filter((g) => g.luck.startsWith("大吉") || g.luck.startsWith("半吉")).length;
+}
+
+/**
+ * Dedicated Standalone Page: 康熙五格命名工坊・新生兒取名與改名評測 (?tab=naming)
+ * Supports live Baby BaZi calculation + Kangxi 5-Grid + 125 SanCai + Zodiac + Candidate Shortlist PK.
+ */
+export function NamingStudioPage({
+  primaryInput,
+  data,
+}: {
+  primaryInput: BirthInput;
+  data: UnifiedAnalysisResponse;
+}) {
+  const [mode, setMode] = useState<NamingMode>("baby");
+
+  // Baby Naming State
+  const [babyDate, setBabyDate] = useState<string>(() => getTodayIso());
+  const [babyTime, setBabyTime] = useState<string>("10:30");
+  const [babyGender, setBabyGender] = useState<Gender>("male");
+  const [babySurname, setBabySurname] = useState<string>(() => {
+    const n = (primaryInput.name || "").trim();
+    return n.length >= 1 ? Array.from(n)[0] : "林";
+  });
+  const [babyGiven, setBabyGiven] = useState<string>("宇宸");
+
+  // Self Rename / Alias State
+  const [selfTestName, setSelfTestName] = useState<string>(() => primaryInput.name || "林明宇");
+
+  // Candidate Shortlist State
+  const [candidates, setCandidates] = useState<SavedCandidate[]>([]);
+  const [justSavedId, setJustSavedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(CANDIDATES_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) setCandidates(parsed);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const persistCandidates = (next: SavedCandidate[]) => {
+    setCandidates(next);
+    try {
+      window.localStorage.setItem(CANDIDATES_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  // Live Baby BaZi Engine Calculation
+  const babyBazi = useMemo(() => {
+    try {
+      return calculateBazi({
+        date: babyDate,
+        time: babyTime,
+        gender: babyGender,
+        longitude: primaryInput.longitude ?? 121.56,
+        timezoneOffset: primaryInput.timezoneOffset ?? 8,
+      });
+    } catch {
+      return data.bazi;
+    }
+  }, [babyDate, babyTime, babyGender, primaryInput.longitude, primaryInput.timezoneOffset, data.bazi]);
+
+  const activeBazi = mode === "baby" ? babyBazi : data.bazi;
+  const activeXiYong = activeBazi.dayMaster.xiYong;
+  const activeJiShen = activeBazi.dayMaster.jiShen;
+  const activeZodiac = activeBazi.zodiac;
+
+  const activeFullName = useMemo(() => {
+    if (mode === "baby") {
+      const s = babySurname.trim();
+      const g = babyGiven.trim();
+      return (s + g).trim() || "林宇宸";
+    }
+    return selfTestName.trim() || primaryInput.name || "緣主";
+  }, [mode, babySurname, babyGiven, selfTestName, primaryInput.name]);
+
+  const analysis = useMemo(() => {
+    return analyzeNameology(
+      activeFullName,
+      mode === "self" ? primaryInput.name : undefined,
+      activeXiYong,
+      activeJiShen,
+      activeZodiac
+    );
+  }, [activeFullName, mode, primaryInput.name, activeXiYong, activeJiShen, activeZodiac]);
+
+  const selfOriginalScore = useMemo(() => {
+    if (mode !== "self" || !primaryInput.name) return null;
+    return data.nameology.baziMatchScore;
+  }, [mode, primaryInput.name, data.nameology.baziMatchScore]);
+
+  // Curated Auspicious Characters matching XiYong + Zodiac Audit
+  const recommendedCharGroups = useMemo(() => {
+    const zodiacRule = ZODIAC_RADICAL_RULES[activeZodiac];
+    const goodSet = new Set(Array.from(zodiacRule?.goodChars || ""));
+    const badSet = new Set(Array.from(zodiacRule?.badChars || ""));
+
+    return activeXiYong.map((el) => {
+      const sample = VERIFIED_ELEMENT_SAMPLES[el];
+      const chars = sample.sampleChars.map((ch) => ({
+        char: ch,
+        zodiacGood: goodSet.has(ch),
+        zodiacBad: badSet.has(ch),
+      }));
+      return {
+        element: el,
+        radicals: sample.radicals,
+        chars: chars.filter((c) => !c.zodiacBad),
+      };
+    });
+  }, [activeXiYong, activeZodiac]);
+
+  const handlePickChar = (ch: string) => {
+    if (mode === "baby") {
+      const arr = Array.from(babyGiven.trim());
+      if (arr.length < 2) {
+        setBabyGiven(arr.join("") + ch);
+      } else {
+        setBabyGiven(arr[1] + ch);
+      }
+    } else {
+      const arr = Array.from(selfTestName.trim());
+      if (arr.length <= 1) {
+        setSelfTestName((arr[0] || "林") + ch);
+      } else if (arr.length === 2) {
+        setSelfTestName(arr.join("") + ch);
+      } else {
+        setSelfTestName(arr[0] + arr[2] + ch);
+      }
+    }
+  };
+
+  const handleSaveCandidate = () => {
+    const id = `${mode}:${activeFullName}:${activeZodiac}`;
+    const entry: SavedCandidate = {
+      id,
+      fullName: analysis.normalizedTraditionalName || activeFullName,
+      mode,
+      zodiac: activeZodiac,
+      xiYong: activeXiYong,
+      score: analysis.baziMatchScore,
+      sanCai: analysis.sanCai,
+      sanCaiLuck: analysis.sanCaiFlow?.classicalLuck || analysis.sanCaiFlow?.grade || "平",
+      goodGridCount: countGoodGrids(analysis),
+      zodiacGrade: analysis.zodiacAudit?.grade || "生肖中和",
+      createdAt: new Date().toISOString().slice(0, 10),
+    };
+    const filtered = candidates.filter((c) => c.id !== id);
+    const next = [entry, ...filtered].slice(0, 12);
+    persistCandidates(next);
+    setJustSavedId(id);
+    window.setTimeout(() => setJustSavedId(null), 1800);
+  };
+
+  const handleRemoveCandidate = (id: string) => {
+    persistCandidates(candidates.filter((c) => c.id !== id));
+  };
+
+  const handleLoadCandidate = (c: SavedCandidate) => {
+    setMode(c.mode);
+    if (c.mode === "baby") {
+      const arr = Array.from(c.fullName);
+      if (arr.length >= 2) {
+        setBabySurname(arr[0]);
+        setBabyGiven(arr.slice(1).join(""));
+      }
+    } else {
+      setSelfTestName(c.fullName);
+    }
+  };
+
+  const rankedCandidates = useMemo(
+    () => [...candidates].sort((a, b) => b.score - a.score),
+    [candidates]
+  );
+
+  const deltaFromOriginal =
+    selfOriginalScore !== null && activeFullName !== (primaryInput.name || "").trim()
+      ? analysis.baziMatchScore - selfOriginalScore
+      : null;
+
+  return (
+    <div className="space-y-5 animate-tab-enter">
+      <SongFolioHero
+        eyebrow="06 · KANGXI NAMING & BABY NAME ATELIER"
+        sealLabel="卷十八・命名工坊"
+        title="康熙五格命名工坊・新生兒取名與改名評測"
+        subtitle="整合八字四參合喜用神、康熙字典正字筆畫、熊崎氏五格 81 數理、125 格三才配置與 12 生肖字根，支援替新生兒／小孩取名配字、個人改名／藝名測試與多組候選名即時 PK 排行。"
+        icon={<PenTool className="w-4 h-4 tone-brand" />}
+        actions={
+          <InfoExplainer
+            compact
+            label="命名要訣"
+            title="新生兒取名與成人改名評測四維標準"
+            summary="本工坊同時校驗「八字喜用補益（40%）」、「康熙五格 81 數理（25%）」、「125 格三才相生（20%）」與「12 生肖喜忌字根（15%）」，替你排除單一派別盲點。"
+            details={[
+              "替新生兒取名時，輸入寶寶的出生日期與時間後，系統會即時精算寶寶專屬八字四柱、喜用五行與生肖，並自動濾除犯生肖沖害的字根。",
+              "若在測試成人改名、藝名或筆名，切換至「改名／藝名評測」模式即可直接承接你的本命八字喜忌，並顯示與原名的分數增減對照。",
+              "將心儀的候選名字加入下方「候選名單 PK 榜」，即可一覽綜合分排名、三才古評與五格吉數，方便與家人討論定案。",
+            ]}
+          />
+        }
+      >
+        <div className="segmented-track rounded-lg p-1 grid grid-cols-1 sm:grid-cols-2 gap-1">
+          <button
+            type="button"
+            onClick={() => setMode("baby")}
+            className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
+              mode === "baby"
+                ? "btn-imperial"
+                : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+            }`}
+          >
+            <Baby className="w-4 h-4 shrink-0" />
+            新生兒／小孩取名分析
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode("self")}
+            className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
+              mode === "self"
+                ? "btn-imperial"
+                : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+            }`}
+          >
+            <UserCheck className="w-4 h-4 shrink-0" />
+            本人改名／藝名／別名評測
+          </button>
+        </div>
+      </SongFolioHero>
+
+      {/* Input & Live BaZi Calibration Card */}
+      <section className="surface-card rounded-xl p-4 sm:p-5 space-y-4">
+        {mode === "baby" ? (
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
+                <Baby className="w-4 h-4 tone-gold" />
+                寶寶生辰與候選姓名設定
+              </h4>
+              <span className="text-[11px] text-[var(--text-muted)]">
+                系統即時精算寶寶八字四柱與生肖喜忌
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <label className="space-y-1">
+                <span className="block text-[11px] font-semibold text-[var(--text-muted)]">寶寶出生日期</span>
+                <input
+                  type="date"
+                  value={babyDate}
+                  onChange={(e) => e.target.value && setBabyDate(e.target.value)}
+                  className="mingli-field w-full px-3 py-2 rounded-lg text-xs font-medium"
+                />
+              </label>
+
+              <label className="space-y-1">
+                <span className="block text-[11px] font-semibold text-[var(--text-muted)]">出生時間</span>
+                <input
+                  type="time"
+                  value={babyTime}
+                  onChange={(e) => e.target.value && setBabyTime(e.target.value)}
+                  className="mingli-field w-full px-3 py-2 rounded-lg text-xs font-medium"
+                />
+              </label>
+
+              <div className="space-y-1">
+                <span className="block text-[11px] font-semibold text-[var(--text-muted)]">寶寶性別</span>
+                <div className="segmented-track grid grid-cols-2 rounded-lg p-0.5 text-xs">
+                  {(["male", "female"] as const).map((g) => (
+                    <button
+                      key={g}
+                      type="button"
+                      onClick={() => setBabyGender(g)}
+                      className={`py-1.5 rounded-md font-semibold cursor-pointer transition-colors ${
+                        babyGender === g
+                          ? "surface-card text-[var(--text-main)]"
+                          : "text-[var(--text-muted)]"
+                      }`}
+                    >
+                      {g === "male" ? "男寶" : "女寶"}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <label className="space-y-1">
+                <span className="block text-[11px] font-semibold text-[var(--text-muted)]">姓氏（支援複姓）</span>
+                <input
+                  type="text"
+                  maxLength={2}
+                  value={babySurname}
+                  onChange={(e) => setBabySurname(e.target.value)}
+                  placeholder="例：林、歐陽"
+                  className="mingli-field w-full px-3 py-2 rounded-lg text-xs font-semibold"
+                />
+              </label>
+
+              <label className="space-y-1">
+                <span className="block text-[11px] font-semibold text-[var(--text-muted)]">測試名字（1～2 字）</span>
+                <input
+                  type="text"
+                  maxLength={2}
+                  value={babyGiven}
+                  onChange={(e) => setBabyGiven(e.target.value)}
+                  placeholder="例：宇宸"
+                  className="mingli-field w-full px-3 py-2 rounded-lg text-xs font-semibold"
+                />
+              </label>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
+                <UserCheck className="w-4 h-4 tone-brand" />
+                本人改名／藝名／工作別名即時評測
+              </h4>
+              {primaryInput.name && (
+                <button
+                  type="button"
+                  onClick={() => setSelfTestName(primaryInput.name || "")}
+                  className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  還原為本名（{primaryInput.name}）
+                </button>
+              )}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+              <label className="sm:col-span-6 space-y-1">
+                <span className="block text-[11px] font-semibold text-[var(--text-muted)]">
+                  輸入欲測算之全名（2～4 字，簡體自動轉康熙正字）
+                </span>
+                <input
+                  type="text"
+                  maxLength={4}
+                  value={selfTestName}
+                  onChange={(e) => setSelfTestName(e.target.value)}
+                  placeholder="請輸入測試姓名或藝名"
+                  className="mingli-field w-full px-3.5 py-2 rounded-lg text-sm font-semibold"
+                />
+              </label>
+              <div className="sm:col-span-6 text-xs text-[var(--text-muted)] leading-relaxed">
+                已自動套用當前命盤的八字喜用（<strong className="tone-jade">{activeXiYong.join("、")}</strong>）與生肖（<strong className="text-[var(--text-main)]">{activeZodiac}</strong>）進行對照評分。
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Active BaZi Calibration Bar */}
+        <div className="pt-3 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-2 text-xs">
+          <span className="px-2.5 py-1 rounded-md surface-elevated font-semibold text-[var(--text-main)]">
+            四柱：{activeBazi.pillars.map((p) => p.ganZhi).join(" · ")}
+          </span>
+          <span className="px-2.5 py-1 rounded-md pill-gold font-semibold">
+            生肖屬{activeZodiac} ｜ 日主 {activeBazi.dayMaster.gan}（{activeBazi.dayMaster.element}·{activeBazi.dayMaster.strengthLabel}）
+          </span>
+          <span className="px-2.5 py-1 rounded-md pill-jade font-semibold">
+            喜用補益：{activeXiYong.join("、")}
+          </span>
+          <span className="px-2.5 py-1 rounded-md pill-cinnabar font-semibold">
+            宜避忌神：{activeJiShen.join("、")}
+          </span>
+        </div>
+
+        {/* Interactive Kangxi Auspicious Character Picker */}
+        <div className="reading-well rounded-xl p-3.5 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="text-xs font-bold flex items-center gap-1.5 text-[var(--text-main)]">
+              <Sparkles className="w-3.5 h-3.5 tone-gold" />
+              康熙喜用吉字快選（已自動排除犯生肖「{activeZodiac}」忌根之字）
+            </div>
+            <span className="text-[11px] text-[var(--text-muted)]">點擊單字即可直接代入測試名字</span>
+          </div>
+          <div className="space-y-2">
+            {recommendedCharGroups.map((grp) => (
+              <div key={grp.element} className="flex flex-wrap items-center gap-1.5 text-xs">
+                <span className="px-2 py-0.5 rounded-md pill-gold font-bold text-[11px] shrink-0">
+                  補{grp.element}（{grp.radicals}）
+                </span>
+                {grp.chars.map((item) => (
+                  <button
+                    key={item.char}
+                    type="button"
+                    onClick={() => handlePickChar(item.char)}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                      item.zodiacGood
+                        ? "pill-jade hover:opacity-85"
+                        : "surface-card hover:border-[var(--accent-gold)] text-[var(--text-main)]"
+                    }`}
+                    title={item.zodiacGood ? `補${grp.element}且生肖屬${activeZodiac}亦大吉` : `補${grp.element}康熙實查吉字`}
+                  >
+                    {item.char}
+                    {item.zodiacGood && <span className="ml-0.5 text-[10px]">★</span>}
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Real-Time Comprehensive Nameology Diagnosis */}
+      <section className="antique-frame archival-corner-frame rounded-xl p-4 sm:p-5 space-y-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="space-y-1">
+            <div className="editorial-eyebrow">LIVE KANGXI 5-GRID & BAZI EVALUATION</div>
+            <h4 className="font-serif-editorial text-lg sm:text-xl font-bold tracking-[0.06em] flex items-center gap-2 flex-wrap">
+              <span>{analysis.normalizedTraditionalName || analysis.analyzedName}</span>
+              <span className={`px-2.5 py-0.5 rounded-md text-xs font-bold ${getScoreBadgeClass(analysis.baziMatchScore)}`}>
+                綜合契合 {analysis.baziMatchScore} 分
+              </span>
+              {deltaFromOriginal !== null && (
+                <span
+                  className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${
+                    deltaFromOriginal > 0
+                      ? "pill-jade"
+                      : deltaFromOriginal < 0
+                      ? "pill-cinnabar"
+                      : "tag-neutral"
+                  }`}
+                >
+                  較原名 {deltaFromOriginal >= 0 ? `+${deltaFromOriginal}` : deltaFromOriginal} 分
+                </span>
+              )}
+            </h4>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
+              <span>{analysis.isCompoundSurname ? "複姓剖象" : "單姓剖象"}</span>
+              <span>·</span>
+              <span>
+                三才【{analysis.sanCai}】
+                {analysis.sanCaiFlow?.classicalLuck ? `（${analysis.sanCaiFlow.classicalLuck} · ${analysis.sanCaiFlow.grade}）` : ""}
+              </span>
+              {analysis.zodiacAudit && (
+                <>
+                  <span>·</span>
+                  <span className="tone-gold font-semibold">{analysis.zodiacAudit.grade}</span>
+                </>
+              )}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleSaveCandidate}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg btn-imperial text-xs font-bold cursor-pointer shrink-0"
+          >
+            {justSavedId ? <Check className="w-3.5 h-3.5" /> : <BookmarkPlus className="w-3.5 h-3.5" />}
+            {justSavedId ? "已加入候選榜" : "加入候選名單 PK"}
+          </button>
+        </div>
+
+        {/* Character-by-character Kangxi Breakdown */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          {analysis.charBreakdown.map((c, idx) => (
+            <div key={`${c.char}-${idx}`} className="surface-card rounded-xl p-3 space-y-1">
+              <div className="flex items-center justify-between">
+                <span className="font-serif-editorial text-xl font-bold text-[var(--text-main)]">
+                  {c.char}
+                </span>
+                <span className="px-2 py-0.5 rounded-md pill-gold text-[10.5px] font-bold">
+                  {c.strokes} 畫 · 屬{c.element}
+                </span>
+              </div>
+              <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">{c.note}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* 4-Pillar Score Breakdown */}
+        {analysis.scoreBreakdown && analysis.scoreBreakdown.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            {analysis.scoreBreakdown.map((pillar) => {
+              const pct = Math.round((pillar.score / Math.max(1, pillar.maxScore)) * 100);
+              return (
+                <div key={pillar.key} className="surface-elevated rounded-xl p-3 space-y-1.5 text-xs">
+                  <div className="flex items-center justify-between font-semibold">
+                    <span className="text-[var(--text-main)]">{pillar.label}</span>
+                    <span className="font-mono tone-gold">
+                      {pillar.score}/{pillar.maxScore}
+                    </span>
+                  </div>
+                  <div className="h-1.5 w-full rounded-full bg-[var(--bg-card)] overflow-hidden">
+                    <div
+                      className={`h-full rounded-full ${
+                        pct >= 78
+                          ? "bg-[var(--accent-jade)]"
+                          : pct >= 55
+                          ? "bg-[var(--accent-gold)]"
+                          : "bg-[var(--accent-cinnabar)]"
+                      }`}
+                      style={{ width: `${Math.max(8, Math.min(100, pct))}%` }}
+                    />
+                  </div>
+                  <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{pillar.detail}</p>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Five Grids 81 Numerology */}
+        {analysis.fiveGridsDetailed && analysis.fiveGridsDetailed.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            {analysis.fiveGridsDetailed.map((g) => (
+              <div key={g.label} className="surface-card rounded-xl p-3 space-y-1.5 text-xs">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="font-bold text-[var(--text-main)]">
+                    {g.label} {g.num}
+                  </span>
+                  <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${getLuckPillClass(g.luck)}`}>
+                    {g.luck.split("·")[0]}
+                  </span>
+                </div>
+                <div className="text-[11px] text-[var(--text-muted)]">
+                  五行屬{g.element} · {g.domain}
+                </div>
+                <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                  {g.commentary}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Synthesis & Zodiac Summary */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div className="reading-well rounded-xl p-3.5 space-y-1.5">
+            <div className="font-bold tone-jade">八字喜用 × 三才綜合總評</div>
+            <p className="leading-relaxed text-[var(--text-secondary)]">{analysis.baziMatchSummary}</p>
+            <p className="leading-relaxed text-[var(--text-muted)]">{analysis.namingAdvice}</p>
+          </div>
+          <div className="reading-well rounded-xl p-3.5 space-y-1.5">
+            <div className="font-bold tone-gold">
+              生肖「{activeZodiac}」姓名學字根稽核
+            </div>
+            <p className="leading-relaxed text-[var(--text-secondary)]">
+              {analysis.zodiacAudit?.summary || analysis.zodiacHint || "生肖字根平穩中和，無顯著沖害。"}
+            </p>
+            {analysis.zodiacAudit?.tip && (
+              <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">
+                {analysis.zodiacAudit.tip}
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Candidate Shortlist PK Table */}
+      <section className="surface-card rounded-xl p-4 sm:p-5 space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
+              <Award className="w-4 h-4 tone-gold" />
+              候選姓名 PK 排行榜（本機自動保存）
+            </h4>
+            <p className="text-xs text-[var(--text-muted)] mt-0.5">
+              將多個備選名字加入清單即可自動依綜合契合分高低排序，方便與家人對照決策。
+            </p>
+          </div>
+          {candidates.length > 0 && (
+            <button
+              type="button"
+              onClick={() => persistCandidates([])}
+              className="text-[11px] text-[var(--text-muted)] hover:text-[var(--accent-cinnabar)] cursor-pointer"
+            >
+              清空候選榜
+            </button>
+          )}
+        </div>
+
+        {rankedCandidates.length === 0 ? (
+          <div className="reading-well rounded-xl p-5 text-center text-xs text-[var(--text-muted)]">
+            目前尚未加入候選姓名。請在上方調整測試名字後，點擊「加入候選名單 PK」開始建立比對清單。
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr className="border-b border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)]">
+                  <th className="py-2 pr-3 font-semibold">排名</th>
+                  <th className="py-2 px-3 font-semibold">候選姓名</th>
+                  <th className="py-2 px-3 font-semibold">類型／生肖</th>
+                  <th className="py-2 px-3 font-semibold">綜合分</th>
+                  <th className="py-2 px-3 font-semibold">三才配置</th>
+                  <th className="py-2 px-3 font-semibold">五格吉數</th>
+                  <th className="py-2 px-3 font-semibold">生肖評定</th>
+                  <th className="py-2 pl-3 text-right font-semibold">操作</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border-subtle)]/70">
+                {rankedCandidates.map((c, idx) => (
+                  <tr key={c.id} className="hover:bg-[var(--bg-elevated)]/60 transition-colors">
+                    <td className="py-2.5 pr-3 font-mono font-bold tone-gold">#{idx + 1}</td>
+                    <td className="py-2.5 px-3 font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                      {c.fullName}
+                    </td>
+                    <td className="py-2.5 px-3 text-[var(--text-muted)]">
+                      {c.mode === "baby" ? "新生兒取名" : "改名／藝名"} · 屬{c.zodiac}
+                    </td>
+                    <td className="py-2.5 px-3">
+                      <span className={`px-2 py-0.5 rounded-md font-bold text-[11px] ${getScoreBadgeClass(c.score)}`}>
+                        {c.score} 分
+                      </span>
+                    </td>
+                    <td className="py-2.5 px-3 text-[var(--text-secondary)]">
+                      {c.sanCai}（{c.sanCaiLuck}）
+                    </td>
+                    <td className="py-2.5 px-3 font-mono text-[var(--text-secondary)]">
+                      {c.goodGridCount} / 5 格吉
+                    </td>
+                    <td className="py-2.5 px-3 text-[var(--text-secondary)]">{c.zodiacGrade}</td>
+                    <td className="py-2.5 pl-3 text-right">
+                      <div className="inline-flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleLoadCandidate(c)}
+                          className="px-2 py-1 rounded-md surface-elevated text-[11px] font-semibold hover:text-[var(--text-main)] cursor-pointer"
+                        >
+                          檢視
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveCandidate(c.id)}
+                          aria-label={`移除 ${c.fullName}`}
+                          className="p-1 rounded-md text-[var(--text-muted)] hover:text-[var(--accent-cinnabar)] cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}

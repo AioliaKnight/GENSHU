@@ -919,7 +919,7 @@ await test("27. Commercial Dossier Exporter (Human Manual + SiHe) & Zero Stale M
 await test("28. Four-Layer Information Architecture & Navigation Hierarchy Integrity Audit", async () => {
   const fs = await import("node:fs");
   const navSrc = fs.readFileSync("src/components/layout/MobileBottomNav.tsx", "utf-8");
-  const expectedLayers = ["原廠總覽・十脈論證", "東方五脈・原典精算", "西方五脈・星曆覺察", "即時占決・東西卜筮", "行運合盤・奇門風水"];
+  const expectedLayers = ["原廠總覽・十脈論證", "東方五脈・原典精算", "西方五脈・星曆覺察", "即時占決・東西卜筮", "行運合盤・奇門風水", "開運造物・命名工坊"];
   for (const layer of expectedLayers) {
     assert.ok(navSrc.includes(layer), `Navigation hierarchy must include layer: ${layer}`);
   }
@@ -927,7 +927,7 @@ await test("28. Four-Layer Information Architecture & Navigation Hierarchy Integ
     "overview", "cross", "personal",
     "bazi", "ziwei", "iching",
     "natal", "humandesign", "kabbalah",
-    "tarot", "runes", "liuyao", "kline", "timing", "compat", "tools",
+    "tarot", "runes", "liuyao", "kline", "timing", "compat", "tools", "crystal", "naming",
   ];
   for (const k of expectedKeys) {
     assert.ok(navSrc.includes(`key: "${k}"`), `Navigation hierarchy must include module key: ${k}`);
@@ -1451,7 +1451,7 @@ await test("38. Information Architecture v4.0: Independent Tarot/Runes & Compat/
     "bazi", "ziwei", "iching",
     "natal", "humandesign", "kabbalah",
     "tarot", "runes", "liuyao",
-    "kline", "timing", "compat", "tools",
+    "kline", "timing", "compat", "tools", "crystal", "naming",
   ];
   for (const tab of expectedTabs) {
     assert.ok(relSrc.includes(`  ${tab}: {`), `RelatedModulesStrip must define cross-navigation for tab: ${tab}`);
@@ -1462,11 +1462,13 @@ await test("38. Information Architecture v4.0: Independent Tarot/Runes & Compat/
   assert.ok(pageSrc.includes('activeTab === "runes"'), "page.tsx must render independent runes page");
   assert.ok(pageSrc.includes('activeTab === "timing"'), "page.tsx must render independent timing page");
   assert.ok(pageSrc.includes('activeTab === "compat"'), "page.tsx must render independent compat page");
+  assert.ok(pageSrc.includes('activeTab === "crystal"'), "page.tsx must render independent crystal page");
+  assert.ok(pageSrc.includes('activeTab === "naming"'), "page.tsx must render independent naming page");
   assert.ok(pageSrc.includes('urlOracle === "runes"') && pageSrc.includes('urlSub === "compat_timing"'), "page.tsx must preserve legacy deep-link compatibility");
   assert.ok(pageSrc.includes("<RelatedModulesStrip"), "page.tsx must render RelatedModulesStrip");
 
   const sitemapSrc = fs.readFileSync(path.join(process.cwd(), "src/app/sitemap.ts"), "utf8");
-  assert.ok(sitemapSrc.includes("?tab=runes") && sitemapSrc.includes("?tab=timing") && sitemapSrc.includes("?tab=compat"), "sitemap.ts must expose canonical ?tab=runes, ?tab=timing and ?tab=compat");
+  assert.ok(sitemapSrc.includes("?tab=runes") && sitemapSrc.includes("?tab=timing") && sitemapSrc.includes("?tab=compat") && sitemapSrc.includes("?tab=crystal") && sitemapSrc.includes("?tab=naming"), "sitemap.ts must expose canonical ?tab=runes, ?tab=timing, ?tab=compat, ?tab=crystal and ?tab=naming");
   assert.ok(!sitemapSrc.includes("oracle=runes"), "sitemap.ts must not contain legacy oracle=runes query");
 });
 
