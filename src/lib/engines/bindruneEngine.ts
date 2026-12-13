@@ -18,7 +18,14 @@
 import type { ElementName, RuneDefinition } from "../types";
 import { ELDER_FUTHARK_24 } from "./runesEngine";
 
-export type BindruneLayout = "stave" | "mirrored" | "stacked" | "shield";
+export type BindruneLayout =
+  | "stave"
+  | "mirrored"
+  | "stacked"
+  | "shield"
+  | "celestial_diamond"
+  | "taiji_axis";
+export type BindruneMaterialRelief = "flat" | "embossed" | "engraved";
 export type BindruneStyle =
   | "tattoo_black"
   | "tattoo_cinnabar"
@@ -760,6 +767,7 @@ export function buildBindruneSvgString(options: {
   strokeWidth: number;
   accentHex?: string;
   transparentBg?: boolean;
+  materialRelief?: BindruneMaterialRelief;
 }): string {
   const {
     runeIds,
@@ -769,6 +777,7 @@ export function buildBindruneSvgString(options: {
     strokeWidth,
     accentHex = "#d99b43",
     transparentBg = false,
+    materialRelief = transparentBg ? "flat" : "embossed",
   } = options;
 
   const activeIds = runeIds.filter((id) => Boolean(BINDRUNE_RUNE_META[id]));
@@ -916,9 +925,10 @@ export function buildBindruneSvgString(options: {
   };
 
   if (layout === "stave" || layout === "mirrored") {
-    // Graceful elongated architectural proportions (elegant vertical silhouette!)
-    const scaleX = frame === "none" ? 104 : 86;
-    const scaleY = frame === "none" ? 186 : 148;
+    // Graceful elongated architectural proportions with calibrated clearance inside frames
+    const hasInnerRing = frame === "bagua_taiji" || frame === "east_west_mandala";
+    const scaleX = frame === "none" ? 106 : hasInnerRing ? 78 : 86;
+    const scaleY = frame === "none" ? 184 : hasInnerRing ? 132 : 144;
 
     // Subtle sacred geometry under-grid diamond & vertical axis hairlines
     underLayer.push(
@@ -1056,11 +1066,129 @@ export function buildBindruneSvgString(options: {
         );
       }
     });
+  } else if (layout === "celestial_diamond") {
+    // Celestial Rhombic Sanctuary (星辰菱鏡・結界陣):
+    // Inscribed sacred double diamond prism cradling mirrored/layered runes with 4 cardinal starlight nodes
+    const hasInnerRing = frame === "bagua_taiji" || frame === "east_west_mandala";
+    const dRx = frame === "none" ? 178 : hasInnerRing ? 138 : 154;
+    const dRy = frame === "none" ? 218 : hasInnerRing ? 166 : 186;
+    const innerScaleX = dRx * 0.5;
+    const innerScaleY = dRy * 0.62;
+
+    // Outer & inner sacred rhombic geometry + orbital rings
+    underLayer.push(
+      buildDiamondNode(cx, cy, dRx, dRy, theme.secondaryStroke, "none", 1.25),
+      buildDiamondNode(cx, cy, dRx * 0.88, dRy * 0.88, theme.secondaryStroke, "none", 0.65),
+      `<circle cx="${cx}" cy="${cy}" r="${(dRx * 0.64).toFixed(1)}" fill="none" stroke="${theme.secondaryStroke}" stroke-width="0.65" stroke-dasharray="2.5 5" opacity="0.7" />`,
+      `<line x1="${(cx - dRx * 1.06).toFixed(1)}" y1="${cy}" x2="${(cx + dRx * 1.06).toFixed(1)}" y2="${cy}" stroke="${theme.secondaryStroke}" stroke-width="0.65" opacity="0.52" />`,
+      `<line x1="${cx}" y1="${(cy - dRy * 1.04).toFixed(1)}" x2="${cx}" y2="${(cy + dRy * 1.04).toFixed(1)}" stroke="${theme.secondaryStroke}" stroke-width="0.65" opacity="0.52" />`,
+    );
+
+    // 4 Cardinal Astrolabe Starlight Nodes & Diamond Corner Jewels
+    ornamentParts.push(
+      buildStarSparkle(cx, cy - dRy, 9.5, 2.4, theme.stroke, 0.96),
+      buildStarSparkle(cx, cy + dRy, 8.2, 2.1, theme.stroke, 0.9),
+      buildStarSparkle(cx - dRx, cy, 7.6, 2.0, theme.stroke, 0.88),
+      buildStarSparkle(cx + dRx, cy, 7.6, 2.0, theme.stroke, 0.88),
+      // Mid-edge micro-pearls along the four diamond facets
+      `<circle cx="${(cx - dRx * 0.5).toFixed(1)}" cy="${(cy - dRy * 0.5).toFixed(1)}" r="2.0" fill="${theme.stroke}" opacity="0.78" />`,
+      `<circle cx="${(cx + dRx * 0.5).toFixed(1)}" cy="${(cy - dRy * 0.5).toFixed(1)}" r="2.0" fill="${theme.stroke}" opacity="0.78" />`,
+      `<circle cx="${(cx - dRx * 0.5).toFixed(1)}" cy="${(cy + dRy * 0.5).toFixed(1)}" r="2.0" fill="${theme.stroke}" opacity="0.78" />`,
+      `<circle cx="${(cx + dRx * 0.5).toFixed(1)}" cy="${(cy + dRy * 0.5).toFixed(1)}" r="2.0" fill="${theme.stroke}" opacity="0.78" />`,
+    );
+
+    // Central luminous spine inside the rhombic sanctuary
+    addCalligraphicStroke(cx, cy - dRy * 0.82, cx, cy + dRy * 0.82, refinedW * 1.05, true, true);
+
+    activeIds.forEach((id, idx) => {
+      const meta = BINDRUNE_RUNE_META[id];
+      const tierScaleX = innerScaleX * (1 - idx * 0.07);
+      const tierScaleY = innerScaleY * (1 - idx * 0.04);
+      const branchW = refinedW * (idx === 0 ? 0.92 : 0.8);
+
+      for (const [x1, y1, x2, y2] of meta.segments) {
+        if (x1 === 0 && x2 === 0 && Math.abs(y1 - y2) > 1.5) continue;
+        const px1 = cx + x1 * tierScaleX;
+        const py1 = cy + y1 * tierScaleY;
+        const px2 = cx + x2 * tierScaleX;
+        const py2 = cy + y2 * tierScaleY;
+        addCalligraphicStroke(px1, py1, px2, py2, branchW, x1 !== 0, x2 !== 0);
+        if (x1 !== 0 || x2 !== 0) {
+          addCalligraphicStroke(cx - x1 * tierScaleX, py1, cx - x2 * tierScaleX, py2, branchW, x1 !== 0, x2 !== 0);
+        }
+      }
+    });
+
+    ornamentParts.push(
+      buildDiamondNode(cx, cy, 6.2, 9.6, theme.secondaryStroke, theme.sealBg, 1.3),
+      `<circle cx="${cx}" cy="${cy}" r="2.1" fill="${theme.stroke}" />`,
+    );
+  } else if (layout === "taiji_axis") {
+    // Taiji Polar Axis (太極雙儀・陰陽對印):
+    // East × West sacred fusion: Yin-Yang polar crescent arcs cradling the central rune meridian
+    const hasInnerRing = frame === "bagua_taiji" || frame === "east_west_mandala";
+    const orbitR = frame === "none" ? 186 : hasInnerRing ? 142 : 158;
+    const scaleX = orbitR * 0.52;
+    const scaleY = orbitR * 0.78;
+
+    // Polar Yin-Yang crescent halos & subtle equatorial meridian
+    underLayer.push(
+      `<circle cx="${cx}" cy="${cy}" r="${orbitR.toFixed(1)}" fill="none" stroke="${theme.secondaryStroke}" stroke-width="0.9" opacity="0.62" />`,
+      `<circle cx="${cx}" cy="${cy}" r="${(orbitR * 0.88).toFixed(1)}" fill="none" stroke="${theme.secondaryStroke}" stroke-width="0.6" stroke-dasharray="3 5" opacity="0.52" />`,
+      // Ethereal S-curve Taiji meridian wave threading behind the central stave
+      `<path d="M ${cx},${(cy - orbitR).toFixed(1)} A ${(orbitR * 0.5).toFixed(1)},${(orbitR * 0.5).toFixed(1)} 0 0,1 ${cx},${cy} A ${(orbitR * 0.5).toFixed(1)},${(orbitR * 0.5).toFixed(1)} 0 0,0 ${cx},${(cy + orbitR).toFixed(1)}" fill="none" stroke="${theme.secondaryStroke}" stroke-width="1.15" opacity="0.72" />`,
+      `<path d="M ${cx},${(cy - orbitR).toFixed(1)} A ${(orbitR * 0.5).toFixed(1)},${(orbitR * 0.5).toFixed(1)} 0 0,0 ${cx},${cy} A ${(orbitR * 0.5).toFixed(1)},${(orbitR * 0.5).toFixed(1)} 0 0,1 ${cx},${(cy + orbitR).toFixed(1)}" fill="none" stroke="${theme.secondaryStroke}" stroke-width="0.65" stroke-dasharray="2 4" opacity="0.45" />`,
+    );
+
+    // Upper Yang Sun-Ring & Lower Yin Crescent Counterweight
+    const yangY = cy - orbitR * 0.52;
+    const yinY = cy + orbitR * 0.52;
+    ornamentParts.push(
+      // Left & Right Polar Guard Arcs
+      `<path d="M ${(cx - orbitR * 0.82).toFixed(1)},${(cy - orbitR * 0.44).toFixed(1)} A ${(orbitR * 0.94).toFixed(1)},${(orbitR * 0.94).toFixed(1)} 0 0,0 ${(cx - orbitR * 0.82).toFixed(1)},${(cy + orbitR * 0.44).toFixed(1)}" fill="none" stroke="${theme.stroke}" stroke-width="1.4" stroke-linecap="round" opacity="0.78" />`,
+      `<path d="M ${(cx + orbitR * 0.82).toFixed(1)},${(cy - orbitR * 0.44).toFixed(1)} A ${(orbitR * 0.94).toFixed(1)},${(orbitR * 0.94).toFixed(1)} 0 0,1 ${(cx + orbitR * 0.82).toFixed(1)},${(cy + orbitR * 0.44).toFixed(1)}" fill="none" stroke="${theme.stroke}" stroke-width="1.4" stroke-linecap="round" opacity="0.78" />`,
+      // Yang Solar Disc (top pole) & Yin Lunar Crescent (bottom pole)
+      `<circle cx="${cx}" cy="${(cy - orbitR).toFixed(1)}" r="7.5" fill="${theme.sealBg}" stroke="${theme.stroke}" stroke-width="1.35" />`,
+      `<circle cx="${cx}" cy="${(cy - orbitR).toFixed(1)}" r="2.6" fill="${theme.stroke}" />`,
+      `<path d="M ${(cx - 9).toFixed(1)},${(cy + orbitR - 2).toFixed(1)} A 9.5,9.5 0 1,0 ${(cx + 9).toFixed(1)},${(cy + orbitR - 2).toFixed(1)} A 7.2,7.2 0 1,1 ${(cx - 9).toFixed(1)},${(cy + orbitR - 2).toFixed(1)} Z" fill="${theme.stroke}" opacity="0.92" />`,
+      // Flanking Yin-Yang eye micro-stars
+      buildStarSparkle(cx - orbitR * 0.92, cy, 6.2, 1.7, theme.stroke, 0.85),
+      buildStarSparkle(cx + orbitR * 0.92, cy, 6.2, 1.7, theme.stroke, 0.85),
+      `<circle cx="${(cx + orbitR * 0.24).toFixed(1)}" cy="${yangY.toFixed(1)}" r="2.3" fill="none" stroke="${theme.secondaryStroke}" stroke-width="1.1" opacity="0.75" />`,
+      `<circle cx="${(cx - orbitR * 0.24).toFixed(1)}" cy="${yinY.toFixed(1)}" r="2.3" fill="${theme.stroke}" opacity="0.78" />`,
+    );
+
+    // Central Meridian Spear
+    addCalligraphicStroke(cx, cy - scaleY * 1.06, cx, cy + scaleY * 1.06, refinedW * 1.08, true, true);
+
+    activeIds.forEach((id, idx) => {
+      const meta = BINDRUNE_RUNE_META[id];
+      const polarDir = idx % 2 === 0 ? 1 : -1;
+      const yShift = activeIds.length >= 2 ? (idx - (activeIds.length - 1) / 2) * (orbitR * 0.14) : 0;
+      const localX = scaleX * (1 - idx * 0.05);
+      const localY = scaleY * 0.72;
+      const branchW = refinedW * (idx === 0 ? 0.92 : 0.82);
+
+      for (const [x1, y1, x2, y2] of meta.segments) {
+        if (x1 === 0 && x2 === 0 && Math.abs(y1 - y2) > 1.5) continue;
+        const px1 = cx + x1 * localX * polarDir;
+        const py1 = cy + yShift + y1 * localY;
+        const px2 = cx + x2 * localX * polarDir;
+        const py2 = cy + yShift + y2 * localY;
+        addCalligraphicStroke(px1, py1, px2, py2, branchW, x1 !== 0, x2 !== 0);
+      }
+    });
+
+    ornamentParts.push(
+      `<circle cx="${cx}" cy="${cy}" r="5.5" fill="${theme.sealBg}" stroke="${theme.stroke}" stroke-width="1.3" />`,
+      `<circle cx="${cx}" cy="${cy}" r="2.0" fill="${theme.stroke}" />`,
+    );
   } else {
     // Vegvísir-inspired Fine-Line Sacred Compass / Aegishjalmur Shield
+    const hasInnerRing = frame === "bagua_taiji" || frame === "east_west_mandala";
     const spokes = activeIds.length <= 2 ? 4 : activeIds.length * 2;
-    const innerR = 30;
-    const outerR = frame === "none" ? 212 : 168;
+    const innerR = 28;
+    const outerR = frame === "none" ? 204 : hasInnerRing ? 154 : 164;
 
     // Fine concentric astrolabe inner geometry
     underLayer.push(
@@ -1309,35 +1437,95 @@ export function buildBindruneSvgString(options: {
     }
   }
 
+  // Material-specific physical surface layer (Ru-ware crackle glaze, Imperial gold-dust lacquer, Obsidian sheen)
+  let surfaceTextureMarkup = "";
+  if (!transparentBg) {
+    if (style === "celadon_jade") {
+      // Song Dynasty Ru-ware crackle glaze hairline veins (汝窯開片冰裂紋)
+      surfaceTextureMarkup = `<g stroke="#7c968d" stroke-width="0.65" fill="none" opacity="0.22">
+    <path d="M 30,115 L 135,168 L 198,112 L 296,154 L 385,96 L 510,148 L 575,92" />
+    <path d="M 135,168 L 118,288 L 186,366 L 148,492 L 222,570" />
+    <path d="M 385,96 L 442,216 L 548,274 L 486,394 L 568,488" />
+    <path d="M 186,366 L 292,418 L 412,374 L 486,394" />
+    <path d="M 292,418 L 328,546" />
+    <path d="M 48,328 L 118,288" />
+  </g>
+  <ellipse cx="220" cy="170" rx="220" ry="150" fill="#ffffff" opacity="0.22" />`;
+    } else if (style === "imperial_vermilion") {
+      // Palace Museum cinnabar lacquer silk sheen + gold-dust flecks (宮廷剔紅灑金)
+      const flecks = Array.from({ length: 28 }, (_, idx) => {
+        const fx = ((idx * 137 + 41) % 536) + 32;
+        const fy = ((idx * 223 + 29) % 536) + 32;
+        const fr = (0.7 + (idx % 3) * 0.45).toFixed(1);
+        const op = (0.14 + (idx % 4) * 0.08).toFixed(2);
+        return `<circle cx="${fx}" cy="${fy}" r="${fr}" fill="#f5d58c" opacity="${op}" />`;
+      }).join("");
+      surfaceTextureMarkup = `<ellipse cx="210" cy="160" rx="250" ry="180" fill="#a82a24" opacity="0.18" />
+  <g>${flecks}</g>`;
+    } else if (style === "nordic_gold" || style === "midnight_indigo") {
+      // Subtle diagonal museum spotlight sheen across obsidian / indigo ceramic
+      surfaceTextureMarkup = `<rect width="${size}" height="${size}" rx="28" fill="url(#bindruneDiagonalSheen)" opacity="0.24" />`;
+    } else if (style === "carved_stone") {
+      // Aged limestone mineral patina & corner registration marks
+      surfaceTextureMarkup = `<ellipse cx="190" cy="150" rx="240" ry="170" fill="#fffaf0" opacity="0.26" />
+  <path d="M 34,54 L 34,34 L 54,34 M 546,34 L 566,34 L 566,54 M 34,546 L 34,566 L 54,566 M 546,566 L 566,566 L 566,546" fill="none" stroke="${theme.frameStroke}" stroke-width="1.1" opacity="0.32" />`;
+    }
+  }
+
+  // Physical material relief filter selection
+  const activeFilterAttr =
+    materialRelief === "flat"
+      ? theme.glow && style === "astral_glow"
+        ? 'filter="url(#bindruneGlow)"'
+        : ""
+      : materialRelief === "engraved"
+      ? theme.dark
+        ? 'filter="url(#bindruneEngraveDark)"'
+        : 'filter="url(#bindruneEngraveLight)"'
+      : style === "astral_glow"
+      ? 'filter="url(#bindruneAstralGlow)"'
+      : theme.dark
+      ? 'filter="url(#bindruneEmbossDark)"'
+      : 'filter="url(#bindruneEmbossLight)"';
+
   // Subtle editorial border & studio grain background when not transparent
   const bgMarkup = transparentBg
     ? ""
     : `<rect width="${size}" height="${size}" rx="28" fill="url(#bindruneStageBg)" />
+  ${surfaceTextureMarkup}
   <rect width="${size}" height="${size}" rx="28" fill="url(#bindrunePaperGrain)" opacity="${theme.grainOpacity}" />
-  <rect x="16" y="16" width="${size - 32}" height="${size - 32}" rx="20" fill="none" stroke="${theme.frameStroke}" stroke-width="0.75" opacity="0.22" />`;
+  <rect x="16" y="16" width="${size - 32}" height="${size - 32}" rx="20" fill="none" stroke="${theme.frameStroke}" stroke-width="0.75" opacity="0.24" />`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" preserveAspectRatio="xMidYMid meet">
   <defs>
-    <radialGradient id="bindruneStageBg" cx="50%" cy="46%" r="68%">
+    <radialGradient id="bindruneStageBg" cx="48%" cy="42%" r="70%">
       <stop offset="0%" stop-color="${theme.bgInner}" />
       <stop offset="100%" stop-color="${theme.bgOuter}" />
     </radialGradient>
-    <linearGradient id="bindruneGoldGrad" gradientUnits="userSpaceOnUse" x1="120" y1="80" x2="480" y2="520">
-      <stop offset="0%" stop-color="#fff4c4" />
-      <stop offset="32%" stop-color="#e7bf6e" />
-      <stop offset="68%" stop-color="#c9933c" />
-      <stop offset="100%" stop-color="#9c6821" />
+    <linearGradient id="bindruneDiagonalSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+      <stop offset="38%" stop-color="#ffffff" stop-opacity="0.03" />
+      <stop offset="72%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.34" />
     </linearGradient>
-    <linearGradient id="bindruneSilverGrad" gradientUnits="userSpaceOnUse" x1="120" y1="80" x2="480" y2="520">
+    <linearGradient id="bindruneGoldGrad" gradientUnits="userSpaceOnUse" x1="110" y1="70" x2="490" y2="530">
+      <stop offset="0%" stop-color="#fff8d8" />
+      <stop offset="24%" stop-color="#ecc777" />
+      <stop offset="52%" stop-color="#c99139" />
+      <stop offset="76%" stop-color="#f2d288" />
+      <stop offset="100%" stop-color="#8c5a1a" />
+    </linearGradient>
+    <linearGradient id="bindruneSilverGrad" gradientUnits="userSpaceOnUse" x1="110" y1="70" x2="490" y2="530">
       <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="36%" stop-color="#d7e6f7" />
-      <stop offset="72%" stop-color="#9cb8d8" />
-      <stop offset="100%" stop-color="#6986ab" />
+      <stop offset="28%" stop-color="#dbe9f8" />
+      <stop offset="54%" stop-color="#9ab7d8" />
+      <stop offset="78%" stop-color="#e5f0fc" />
+      <stop offset="100%" stop-color="#5d799e" />
     </linearGradient>
     <linearGradient id="bindruneCinnabarGrad" gradientUnits="userSpaceOnUse" x1="140" y1="90" x2="460" y2="510">
-      <stop offset="0%" stop-color="#c9352f" />
-      <stop offset="50%" stop-color="#a8221e" />
-      <stop offset="100%" stop-color="#7c1614" />
+      <stop offset="0%" stop-color="#cf3a33" />
+      <stop offset="48%" stop-color="#a8221e" />
+      <stop offset="100%" stop-color="#761412" />
     </linearGradient>
     <linearGradient id="bindruneAstralGrad" gradientUnits="userSpaceOnUse" x1="100" y1="70" x2="500" y2="530">
       <stop offset="0%" stop-color="#ffffff" />
@@ -1358,11 +1546,67 @@ export function buildBindruneSvgString(options: {
         <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
+    <!-- Physical Metallic / Lacquer Embossed Relief Shader (Dark Surfaces) -->
+    <filter id="bindruneEmbossDark" x="-22%" y="-22%" width="144%" height="144%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="blurAlpha" />
+      <feSpecularLighting in="blurAlpha" surfaceScale="2.6" specularConstant="0.85" specularExponent="22" lighting-color="#fff4d6" result="specOut">
+        <fePointLight x="180" y="120" z="190" />
+      </feSpecularLighting>
+      <feComposite in="specOut" in2="SourceAlpha" operator="in" result="specClipped" />
+      <feDropShadow dx="0" dy="2.2" stdDeviation="2.4" flood-color="#000000" flood-opacity="0.58" result="dropShadow" />
+      <feMerge>
+        <feMergeNode in="dropShadow" />
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="specClipped" />
+      </feMerge>
+    </filter>
+    <!-- Physical Tactile Relief Shader (Light Porcelain / Parchment Surfaces) -->
+    <filter id="bindruneEmbossLight" x="-16%" y="-16%" width="132%" height="132%">
+      <feDropShadow dx="0.8" dy="1.4" stdDeviation="1.1" flood-color="#2a1f16" flood-opacity="0.22" />
+    </filter>
+    <!-- Chiseled Intaglio Engraved Shader (Dark Obsidian / Lacquer) -->
+    <filter id="bindruneEngraveDark" x="-18%" y="-18%" width="136%" height="136%">
+      <feOffset dx="-0.9" dy="-0.9" in="SourceAlpha" result="topOff" />
+      <feFlood flood-color="#000000" flood-opacity="0.72" result="darkFlood" />
+      <feComposite in="darkFlood" in2="topOff" operator="in" result="darkEdge" />
+      <feOffset dx="0.9" dy="1.0" in="SourceAlpha" result="botOff" />
+      <feFlood flood-color="#fff4d6" flood-opacity="0.34" result="lightFlood" />
+      <feComposite in="lightFlood" in2="botOff" operator="in" result="lightEdge" />
+      <feMerge>
+        <feMergeNode in="lightEdge" />
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="darkEdge" />
+      </feMerge>
+    </filter>
+    <!-- Chiseled Intaglio Engraved Shader (Light Stone / Celadon) -->
+    <filter id="bindruneEngraveLight" x="-18%" y="-18%" width="136%" height="136%">
+      <feOffset dx="1.0" dy="1.1" in="SourceAlpha" result="botOff" />
+      <feFlood flood-color="#ffffff" flood-opacity="0.68" result="lightFlood" />
+      <feComposite in="lightFlood" in2="botOff" operator="in" result="lightEdge" />
+      <feOffset dx="-0.7" dy="-0.7" in="SourceAlpha" result="topOff" />
+      <feFlood flood-color="#1e150e" flood-opacity="0.35" result="darkFlood" />
+      <feComposite in="darkFlood" in2="topOff" operator="in" result="darkEdge" />
+      <feMerge>
+        <feMergeNode in="lightEdge" />
+        <feMergeNode in="darkEdge" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <!-- Layered Luminous Astral Aura Shader -->
+    <filter id="bindruneAstralGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5.2" result="outerGlow" />
+      <feGaussianBlur stdDeviation="1.6" result="innerGlow" />
+      <feMerge>
+        <feMergeNode in="outerGlow" />
+        <feMergeNode in="innerGlow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
   </defs>
   ${bgMarkup}
   <g opacity="${theme.hairlineOpacity}">${underLayer.join("\n  ")}</g>
-  <g>${frameParts.join("\n  ")}</g>
-  <g ${theme.glow ? 'filter="url(#bindruneGlow)"' : ""}>
+  <g ${materialRelief !== "flat" ? activeFilterAttr : ""}>${frameParts.join("\n  ")}</g>
+  <g ${activeFilterAttr}>
     ${mainParts.join("\n    ")}
     ${ornamentParts.join("\n    ")}
   </g>
@@ -1520,6 +1764,7 @@ export function buildLockscreenWallpaperSvgString(options: {
   ambientMode?: BindruneAmbientMode;
   sigilScale?: BindruneSigilScale;
   showBorderFiligree?: boolean;
+  materialRelief?: BindruneMaterialRelief;
 }): string {
   const {
     runeIds,
@@ -1539,6 +1784,7 @@ export function buildLockscreenWallpaperSvgString(options: {
     ambientMode = "starlight",
     sigilScale = "md",
     showBorderFiligree = true,
+    materialRelief = "embossed",
   } = options;
 
   const isLightTheme =
@@ -1568,6 +1814,7 @@ export function buildLockscreenWallpaperSvgString(options: {
     strokeWidth,
     accentHex,
     transparentBg: true,
+    materialRelief,
   });
 
   const cleanSeal = (customSealText || "").trim().slice(0, 4);
@@ -1697,6 +1944,18 @@ export function buildLockscreenWallpaperSvgString(options: {
   </defs>
   <rect width="1080" height="1920" fill="url(#wpBg)" />
   <rect width="1080" height="1920" fill="url(#wpAura)" />
+  ${
+    style === "celadon_jade"
+      ? `<g stroke="#7c968d" stroke-width="1.0" fill="none" opacity="0.16">
+    <path d="M 40,280 L 260,390 L 410,270 L 660,360 L 890,240 L 1050,340" />
+    <path d="M 260,390 L 180,760 L 310,1120 L 210,1520 L 340,1840" />
+    <path d="M 890,240 L 960,680 L 810,1180 L 940,1620" />
+    <path d="M 310,1120 L 580,1240 L 810,1180" />
+  </g>`
+      : style === "imperial_vermilion"
+      ? `<ellipse cx="320" cy="420" rx="420" ry="320" fill="#a82a24" opacity="0.16" />`
+      : ""
+  }
   ${ambientMarkup}
   ${borderMarkup}
   <line x1="540" y1="90" x2="540" y2="432" stroke="${borderHex}" stroke-opacity="${ambientMode === "minimal" ? "0.1" : "0.18"}" stroke-width="1" stroke-dasharray="3 6" />
