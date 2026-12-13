@@ -1,16 +1,19 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   EIGHT_TRIGRAMS_DB,
   getHexagramByBinary,
   getHexagramByKingWen,
   getHexagramByTrigrams,
   ICHING_64_LIST,
+  matchHexagramBySixLinePattern,
+  parseSixLineQuery,
   TRIGRAM_BY_KEY,
   type BaguaElement,
   type BaguaKey,
   type HexagramClassicEntry,
+  type SixLineSlot,
 } from "@/lib/data/iching64Hexagrams";
 import { computeIChingFourTransforms } from "@/lib/data/ichingTransformDB";
 import {
@@ -130,11 +133,13 @@ export function IchingBaguaStudioPage({
   const [upperTrigram, setUpperTrigram] = useState<BaguaKey>("乾");
   const [lowerTrigram, setLowerTrigram] = useState<BaguaKey>("坤");
 
-  // Tab 2: 64-Hexagram Complete Classic Explorer
+  // Tab 2: 64-Hexagram Complete Classic Explorer + Interactive 6-Line Search
   const [selectedKingWen, setSelectedKingWen] = useState<number>(1);
   const [searchQuery, setSearchQuery] = useState("");
   const [sectionFilter, setSectionFilter] = useState<"all" | "上經" | "下經">("all");
   const [palaceFilter, setPalaceFilter] = useState<"all" | BaguaKey>("all");
+  const [sixLineSlots, setSixLineSlots] = useState<SixLineSlot[]>(["*", "*", "*", "*", "*", "*"]);
+  const [sixLineInputOrder, setSixLineInputOrder] = useState<"bottom-to-top" | "top-to-bottom">("bottom-to-top");
 
   // Tab 3: Meihua Yishu Casting Lab
   const [meihuaMode, setMeihuaMode] = useState<"time" | "number" | "manual">("time");
@@ -164,16 +169,40 @@ export function IchingBaguaStudioPage({
     [activeHex.binary]
   );
 
+  const parsedTextSixLines = useMemo(
+    () => parseSixLineQuery(searchQuery, sixLineInputOrder),
+    [searchQuery, sixLineInputOrder]
+  );
+
+  const hasVisualSixLineFilter = sixLineSlots.some((slot) => slot !== "*");
+
+  const effectiveSixLinePattern: SixLineSlot[] | null = useMemo(() => {
+    if (parsedTextSixLines) return parsedTextSixLines;
+    if (hasVisualSixLineFilter) return sixLineSlots;
+    return null;
+  }, [parsedTextSixLines, hasVisualSixLineFilter, sixLineSlots]);
+
   const filteredHexagrams = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return ICHING_64_LIST.filter((h) => {
       if (sectionFilter !== "all" && h.section !== sectionFilter) return false;
       if (palaceFilter !== "all" && h.palace !== palaceFilter) return false;
+      if (effectiveSixLinePattern) {
+        if (!matchHexagramBySixLinePattern(h.binary, effectiveSixLinePattern)) return false;
+        if (parsedTextSixLines) return true;
+      }
       if (!q) return true;
-      const hay = `${h.kingWen} ${h.name} ${h.shortName} ${h.pinyin} ${h.guaCi} ${h.xiangZhuan} ${h.plainMeaning} ${h.keywords.join(" ")}`.toLowerCase();
+      const hay = `${h.kingWen} ${h.name} ${h.shortName} ${h.pinyin} ${h.binary} ${h.guaCi} ${h.xiangZhuan} ${h.plainMeaning} ${h.keywords.join(" ")}`.toLowerCase();
       return hay.includes(q);
     });
-  }, [searchQuery, sectionFilter, palaceFilter]);
+  }, [searchQuery, sectionFilter, palaceFilter, effectiveSixLinePattern, parsedTextSixLines]);
+
+  // Auto-select exact hexagram when 6-line search pinpoints a unique match
+  useEffect(() => {
+    if (effectiveSixLinePattern && filteredHexagrams.length === 1) {
+      setSelectedKingWen(filteredHexagrams[0].kingWen);
+    }
+  }, [effectiveSixLinePattern, filteredHexagrams]);
 
   const handleRunMeihua = () => {
     if (meihuaMode === "time") {
@@ -529,7 +558,7 @@ export function IchingBaguaStudioPage({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="搜尋卦名、卦辭、大象傳或關鍵詞（如：謙、泰、轉型、貴人）..."
+                  placeholder="搜尋卦名／卦辭，或直接輸入六爻（如：111000、陽陽陽陰陰陰、797686、11*00*）..."
                   className="w-full pl-8 pr-3 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] text-xs text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-gold)]"
                 />
               </div>
@@ -578,6 +607,164 @@ export function IchingBaguaStudioPage({
                   {t.unicode} {t.key}宮（{t.element}）
                 </button>
               ))}
+            </div>
+
+            {/* Interactive 6-Line Visual & Text Hexagram Finder */}
+            <div className="pt-2.5 border-t border-[var(--border-subtle)]/80 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="font-bold tone-gold">六爻輸入速查</span>
+                  <span className="text-[var(--text-muted)]">
+                    （點擊各爻切換「不限／陽／陰」，或於上方輸入 6 位碼）
+                  </span>
+                  {parsedTextSixLines && (
+                    <span className="pill-jade text-[10px] px-2 py-0.5 font-mono font-bold">
+                      已辨識輸入：{parsedTextSixLines.join("")}（初→上）
+                    </span>
+                  )}
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <div className="inline-flex p-0.5 rounded-md segmented-track text-[10px]">
+                    <button
+                      type="button"
+                      onClick={() => setSixLineInputOrder("bottom-to-top")}
+                      className={`px-2 py-0.5 rounded font-semibold cursor-pointer ${
+                        sixLineInputOrder === "bottom-to-top"
+                          ? "btn-imperial"
+                          : "text-[var(--text-muted)]"
+                      }`}
+                      title="傳統周易順序：第 1 字為初爻（最底）、第 6 字為上爻（最頂）"
+                    >
+                      輸入：初→上
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSixLineInputOrder("top-to-bottom")}
+                      className={`px-2 py-0.5 rounded font-semibold cursor-pointer ${
+                        sixLineInputOrder === "top-to-bottom"
+                          ? "btn-imperial"
+                          : "text-[var(--text-muted)]"
+                      }`}
+                      title="視覺由上而下順序：第 1 字為上爻（最頂）、第 6 字為初爻（最底）"
+                    >
+                      輸入：上→初
+                    </button>
+                  </div>
+                  {hasVisualSixLineFilter && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSixLineSlots((prev) =>
+                            prev.map((v) => (v === "1" ? "0" : v === "0" ? "1" : "*"))
+                          )
+                        }
+                        className="px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-[10.5px] font-semibold cursor-pointer"
+                        title="將已選六爻陰陽全反（查錯卦）"
+                      >
+                        反轉陰陽
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSixLineSlots((prev) => [...prev].reverse())}
+                        className="px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-[10.5px] font-semibold cursor-pointer"
+                        title="將已選六爻上下顛倒（查綜卦）"
+                      >
+                        上下顛倒
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSixLineSlots(["*", "*", "*", "*", "*", "*"])}
+                        className="px-2 py-0.5 rounded-md pill-cinnabar text-[10.5px] font-semibold cursor-pointer"
+                      >
+                        重設六爻
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+                {[
+                  { idx: 0, label: "初爻（一）", group: "下卦" },
+                  { idx: 1, label: "二爻", group: "下卦" },
+                  { idx: 2, label: "三爻", group: "下卦" },
+                  { idx: 3, label: "四爻", group: "上卦" },
+                  { idx: 4, label: "五爻", group: "上卦" },
+                  { idx: 5, label: "上爻（六）", group: "上卦" },
+                ].map(({ idx, label, group }) => {
+                  const val = sixLineSlots[idx];
+                  const nextVal: SixLineSlot = val === "*" ? "1" : val === "1" ? "0" : "*";
+                  return (
+                    <div
+                      key={idx}
+                      className={`rounded-lg p-1.5 border transition-colors ${
+                        val !== "*"
+                          ? "surface-card border-[var(--accent-gold)]"
+                          : "surface-elevated border-[var(--border-subtle)]"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between text-[9.5px] text-[var(--text-muted)] mb-1">
+                        <span className="font-semibold text-[var(--text-main)]">{label}</span>
+                        <span>{group}</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSixLineSlots((prev) =>
+                            prev.map((v, i) => (i === idx ? nextVal : v))
+                          )
+                        }
+                        className="w-full h-5 flex items-center justify-center gap-1.5 rounded cursor-pointer mb-1 hover:opacity-85"
+                        title="點擊循環切換：不限 → 陽爻 → 陰爻"
+                      >
+                        {val === "1" ? (
+                          <span className="w-full h-2 rounded-sm bg-[var(--accent-gold)]" />
+                        ) : val === "0" ? (
+                          <>
+                            <span className="w-[42%] h-2 rounded-sm bg-[var(--accent-cinnabar)]" />
+                            <span className="w-[42%] h-2 rounded-sm bg-[var(--accent-cinnabar)]" />
+                          </>
+                        ) : (
+                          <span className="text-[10px] text-[var(--text-muted)] font-mono">
+                            不限 (*)
+                          </span>
+                        )}
+                      </button>
+                      <div className="grid grid-cols-3 gap-0.5 text-[9.5px]">
+                        {(
+                          [
+                            ["1", "陽"],
+                            ["0", "陰"],
+                            ["*", "略"],
+                          ] as const
+                        ).map(([v, txt]) => (
+                          <button
+                            key={v}
+                            type="button"
+                            onClick={() =>
+                              setSixLineSlots((prev) =>
+                                prev.map((cur, i) => (i === idx ? v : cur))
+                              )
+                            }
+                            className={`py-0.5 rounded font-semibold cursor-pointer ${
+                              val === v
+                                ? v === "1"
+                                  ? "pill-gold"
+                                  : v === "0"
+                                  ? "pill-cinnabar"
+                                  : "surface-card text-[var(--text-main)] border border-[var(--border-soft)]"
+                                : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                            }`}
+                          >
+                            {txt}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
 

@@ -176,3 +176,45 @@ export function getHexagramByTrigrams(
   const bin = `${TRIGRAM_BY_KEY[lower].binary}${TRIGRAM_BY_KEY[upper].binary}`;
   return getHexagramByBinary(bin);
 }
+
+export type SixLineSlot = "1" | "0" | "*";
+
+/**
+ * Parse a 6-line hexagram query string (e.g. "111000", "陽陽陽陰陰陰", "797686", "⚊⚊⚊⚋⚋⚋", "11*00*")
+ * into canonical bottom-to-top 6 slots ([初爻..上爻]).
+ * Returns null if the input is not a 6-line pattern (so normal keyword search works unaffected).
+ */
+export function parseSixLineQuery(
+  raw: string,
+  order: "bottom-to-top" | "top-to-bottom" = "bottom-to-top"
+): SixLineSlot[] | null {
+  const cleaned = raw.replace(/[\s,，、/|]+/g, "");
+  if (!cleaned) return null;
+  const chars = Array.from(cleaned);
+  if (chars.length !== 6) return null;
+
+  const slots: SixLineSlot[] = [];
+  for (const ch of chars) {
+    if ("179陽阳—⚊+".includes(ch)) {
+      slots.push("1");
+    } else if ("068陰阴-⚋_".includes(ch)) {
+      slots.push("0");
+    } else if ("*?.".includes(ch)) {
+      slots.push("*");
+    } else {
+      return null;
+    }
+  }
+  return order === "top-to-bottom" ? slots.reverse() : slots;
+}
+
+export function matchHexagramBySixLinePattern(
+  binary: string,
+  pattern: SixLineSlot[]
+): boolean {
+  if (pattern.length !== 6 || binary.length !== 6) return false;
+  for (let i = 0; i < 6; i++) {
+    if (pattern[i] !== "*" && binary[i] !== pattern[i]) return false;
+  }
+  return true;
+}

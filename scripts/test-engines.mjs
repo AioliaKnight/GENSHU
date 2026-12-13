@@ -1604,6 +1604,8 @@ await test("42. I Ching & Bagua Studio v4.5: Complete 64 Hexagrams (GuaCi/Tuan/X
     EIGHT_TRIGRAMS_DB,
     getHexagramByKingWen,
     getHexagramByTrigrams,
+    parseSixLineQuery,
+    matchHexagramBySixLinePattern,
   } = await import("../src/lib/data/iching64Hexagrams.ts");
   const {
     castMeihuaByTime,
@@ -1641,6 +1643,16 @@ await test("42. I Ching & Bagua Studio v4.5: Complete 64 Hexagrams (GuaCi/Tuan/X
   assert.equal(mManual.tiPosition, "lower", "Moving line 5 (in upper) means lower is Ti");
   assert.ok(fs.existsSync(path.join(process.cwd(), "src/components/panels/IchingBaguaStudioPage.tsx")));
   assert.ok(fs.existsSync(path.join(process.cwd(), "src/components/panels/iching/BaguaCompassSvg.tsx")));
+
+  // Verify 6-line hexagram search parser (binary, Chinese Yin/Yang, coin/yarrow 6/7/8/9, Unicode, wildcard, top-to-bottom)
+  assert.deepEqual(parseSixLineQuery("111000"), ["1", "1", "1", "0", "0", "0"]);
+  assert.deepEqual(parseSixLineQuery("陽陽陽陰陰陰"), ["1", "1", "1", "0", "0", "0"]);
+  assert.deepEqual(parseSixLineQuery("797686"), ["1", "1", "1", "0", "0", "0"]);
+  assert.deepEqual(parseSixLineQuery("⚊⚊⚊⚋⚋⚋"), ["1", "1", "1", "0", "0", "0"]);
+  assert.deepEqual(parseSixLineQuery("111000", "top-to-bottom"), ["0", "0", "0", "1", "1", "1"]);
+  assert.equal(parseSixLineQuery("地天泰"), null, "Normal Chinese keyword must not trigger 6-line parser");
+  const wild = parseSixLineQuery("111***");
+  assert.ok(wild && ICHING_64_LIST.filter((h) => matchHexagramBySixLinePattern(h.binary, wild)).length === 8, "111*** must match exactly 8 hexagrams with lower Qian");
 });
 
 const failed = results.filter((r) => !r.ok);
