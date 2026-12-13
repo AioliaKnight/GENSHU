@@ -1613,8 +1613,16 @@ await test("42. I Ching & Bagua Studio v4.5: Complete 64 Hexagrams (GuaCi/Tuan/X
   const {
     castMeihuaByTime,
     castMeihuaByNumbers,
+    castMeihuaByText,
     evaluateMeihuaHexagram,
   } = await import("../src/lib/engines/meihuaTiYongEngine.ts");
+  const {
+    analyzeHexagramStructure,
+    computeJingFangPalaceMeta,
+    tossFullSixLines,
+    ZHUXI_MOVING_RULES_TABLE,
+  } = await import("../src/lib/engines/ichingStructureEngine.ts");
+  const { computeIChingFourTransforms } = await import("../src/lib/data/ichingTransformDB.ts");
 
   assert.equal(EIGHT_TRIGRAMS_DB.length, 8, "Must define all 8 Bagua trigrams");
   assert.equal(ICHING_64_LIST.length, 64, "Must define all 64 King Wen hexagrams");
@@ -1674,6 +1682,36 @@ await test("42. I Ching & Bagua Studio v4.5: Complete 64 Hexagrams (GuaCi/Tuan/X
   assert.ok(tr6.zhuxiRuleGuidance.includes("用九"));
   assert.equal(formatZhouyiLineTitle(0, "1"), "初九");
   assert.equal(formatZhouyiLineTitle(5, "0"), "上六");
+
+  // Verify v4.6 algorithm audit: zero drift in ichingTransformDB (#33 天山遁 included) + Jing Fang 64/64 exact palace match
+  for (const h of ICHING_64_LIST) {
+    const tf = computeIChingFourTransforms(h.binary);
+    assert.equal(tf[0].kingWen, h.kingWen, `TransformDB self KingWen drift on #${h.kingWen} ${h.name}`);
+    assert.equal(tf[0].name, h.name, `TransformDB self name drift on #${h.kingWen} ${h.name}`);
+    const jf = computeJingFangPalaceMeta(h.binary);
+    assert.equal(jf.palace, h.palace, `JingFang palace mismatch on #${h.kingWen} ${h.name}: ${jf.palace} vs ${h.palace}`);
+  }
+  const jiji = analyzeHexagramStructure(63); // 水火既濟 101010: all 6 DangWei, 3/3 ZhengYing
+  assert.equal(jiji.dangWeiCount, 6, "水火既濟 must have 6/6 當位");
+  assert.equal(jiji.zhengYingPairCount, 3, "水火既濟 must have 3/3 正應");
+  const weiji = analyzeHexagramStructure(64); // 火水未濟 010101: 0/6 DangWei, 3/3 ZhengYing
+  assert.equal(weiji.dangWeiCount, 0, "火水未濟 must have 0/6 當位");
+  assert.equal(weiji.zhengYingPairCount, 3, "火水未濟 must have 3/3 正應");
+  const qianStruct = analyzeHexagramStructure(1);
+  assert.equal(qianStruct.kingWenPartner.name, "坤為地");
+  assert.equal(qianStruct.jingFang.shiLine, 6);
+  assert.equal(qianStruct.jingFang.yingLine, 3);
+  assert.equal(ZHUXI_MOVING_RULES_TABLE.length, 7);
+  const tossed = tossFullSixLines();
+  assert.equal(tossed.length, 6);
+  assert.ok(tossed.every((t) => [6, 7, 8, 9].includes(t.sum)));
+
+  // Verify v4.6 Meihua Lunar Time Casting, Ti Season Strength & Text Casting
+  assert.ok(mTime.formulaNote.includes("農曆"), "Meihua time casting must use authentic Lunar date");
+  assert.ok(["旺", "相", "休", "囚", "死"].includes(mTime.tiSeasonStrength.status));
+  const mText = castMeihuaByText("天機玄樞", "專案方向");
+  assert.ok(mText.primaryHex.kingWen >= 1 && mText.changedHex.kingWen >= 1);
+  assert.ok(fs.existsSync(path.join(process.cwd(), "src/components/panels/iching/IchingReadingModals.tsx")));
 });
 
 const failed = results.filter((r) => !r.ok);

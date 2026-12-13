@@ -20,10 +20,18 @@ import {
 import { computeIChingFourTransforms } from "@/lib/data/ichingTransformDB";
 import {
   castMeihuaByNumbers,
+  castMeihuaByText,
   castMeihuaByTime,
   evaluateMeihuaHexagram,
   type MeihuaReadingResult,
 } from "@/lib/engines/meihuaTiYongEngine";
+import { analyzeHexagramStructure } from "@/lib/engines/ichingStructureEngine";
+import {
+  CoinCastAndZhuxiModal,
+  HexagramDeepReadModal,
+  MeihuaReportModal,
+  TrigramEncyclopediaModal,
+} from "@/components/panels/iching/IchingReadingModals";
 import {
   BaguaCompassSvg,
   type BaguaArrangement,
@@ -40,6 +48,8 @@ import {
   Layers,
   RefreshCw,
   Search,
+  HelpCircle,
+  Maximize2,
   Sparkles,
   Trash2,
 } from "lucide-react";
@@ -185,9 +195,17 @@ export function IchingBaguaStudioPage({
   const [recordNote, setRecordNote] = useState("");
   const [savedRecords, setSavedRecords] = useState<SavedIchingRecord[]>([]);
 
+  // Modals (Unified AppDialog popups for focused reading & coin casting)
+  const [hexModalOpen, setHexModalOpen] = useState(false);
+  const [trigramModalOpen, setTrigramModalOpen] = useState(false);
+  const [coinModalOpen, setCoinModalOpen] = useState(false);
+  const [coinModalTab, setCoinModalTab] = useState<"coins" | "zhuxi">("coins");
+  const [meihuaModalOpen, setMeihuaModalOpen] = useState(false);
+
   // Tab 3: Meihua Yishu Casting Lab
-  const [meihuaMode, setMeihuaMode] = useState<"time" | "number" | "manual">("time");
+  const [meihuaMode, setMeihuaMode] = useState<"time" | "number" | "text" | "manual">("time");
   const [meihuaQuestion, setMeihuaQuestion] = useState("");
+  const [meihuaTextPhrase, setMeihuaTextPhrase] = useState("天機玄樞");
   const [numA, setNumA] = useState("18");
   const [numB, setNumB] = useState("27");
   const [numC, setNumC] = useState("");
@@ -211,6 +229,10 @@ export function IchingBaguaStudioPage({
   const activeTransforms = useMemo(
     () => computeIChingFourTransforms(activeHex.binary),
     [activeHex.binary]
+  );
+  const activeStructure = useMemo(
+    () => analyzeHexagramStructure(activeHex.kingWen),
+    [activeHex.kingWen]
   );
 
   // Load saved 6-line moving-line records safely on client
@@ -333,6 +355,8 @@ export function IchingBaguaStudioPage({
       const b = Number(numB) || 1;
       const c = numC.trim() ? Number(numC) : undefined;
       setMeihuaResult(castMeihuaByNumbers(a, b, c, meihuaQuestion));
+    } else if (meihuaMode === "text") {
+      setMeihuaResult(castMeihuaByText(meihuaTextPhrase, meihuaQuestion));
     } else {
       setMeihuaResult(
         evaluateMeihuaHexagram({
@@ -491,6 +515,17 @@ export function IchingBaguaStudioPage({
             {/* Right: Selected Trigram ShuoGua Deep Inspector */}
             <div className="lg:col-span-6 space-y-4">
               <div className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5">
+                <div className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]/70">
+                  <span className="text-[11px] font-bold tone-gold">單卦原典與象意速查</span>
+                  <button
+                    type="button"
+                    onClick={() => setTrigramModalOpen(true)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-[10.5px] font-semibold cursor-pointer"
+                  >
+                    <Maximize2 className="w-3 h-3 tone-gold" />
+                    彈出八卦全書與本宮八卦
+                  </button>
+                </div>
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <span className="w-12 h-12 rounded-xl surface-elevated border border-[var(--border-strong)] flex items-center justify-center text-3xl tone-gold shrink-0">
@@ -750,6 +785,30 @@ export function IchingBaguaStudioPage({
                   )}
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCoinModalTab("coins");
+                      setCoinModalOpen(true);
+                    }}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md pill-gold text-[10.5px] font-bold cursor-pointer hover:opacity-90"
+                    title="使用三枚銅錢模擬起出完整六爻與變爻"
+                  >
+                    <Coins className="w-3 h-3" />
+                    三錢起卦
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCoinModalTab("zhuxi");
+                      setCoinModalOpen(true);
+                    }}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-[10.5px] font-semibold cursor-pointer"
+                    title="檢視南宋朱熹《易學啟蒙》0～6 爻變占斷法速查表"
+                  >
+                    <HelpCircle className="w-3 h-3 tone-gold" />
+                    變爻斷法
+                  </button>
                   <div className="inline-flex p-0.5 rounded-md segmented-track text-[10px]">
                     <button
                       type="button"
@@ -985,6 +1044,9 @@ export function IchingBaguaStudioPage({
                       <span className={`text-[10.5px] px-2 py-0.5 rounded-full font-bold ${TENDENCY_PILL[activeHex.fortuneTendency]}`}>
                         {activeHex.fortuneTendency}
                       </span>
+                      <span className="pill-indigo text-[10px] px-2 py-0.5 font-semibold">
+                        {activeStructure.jingFang.rankName} · 世{activeStructure.jingFang.shiLine}應{activeStructure.jingFang.yingLine}
+                      </span>
                     </div>
                     <h3 className="font-serif-editorial font-bold text-xl text-[var(--text-main)]">
                       {activeHex.unicode} {activeHex.name}（{activeHex.pinyin}）
@@ -995,12 +1057,20 @@ export function IchingBaguaStudioPage({
                       {TRIGRAM_BY_KEY[activeHex.lowerTrigram].unicode}
                       {activeHex.lowerTrigram}（{TRIGRAM_BY_KEY[activeHex.lowerTrigram].nature}）
                     </div>
-                    <div className="flex flex-wrap gap-1 pt-0.5">
+                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
                       {activeHex.keywords.map((kw) => (
                         <span key={kw} className="tag-neutral text-[10.5px] px-2 py-0.5 rounded">
                           {kw}
                         </span>
                       ))}
+                      <button
+                        type="button"
+                        onClick={() => setHexModalOpen(true)}
+                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg btn-imperial text-[10.5px] font-bold cursor-pointer"
+                      >
+                        <Maximize2 className="w-3 h-3" />
+                        彈出沉浸詳讀・六爻象數
+                      </button>
                     </div>
                   </div>
                   <div className="surface-elevated rounded-xl p-3 pr-6 border border-[var(--border-subtle)] shrink-0 text-center space-y-1.5">
@@ -1289,8 +1359,9 @@ export function IchingBaguaStudioPage({
               <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-[11px]">
                 {(
                   [
-                    ["time", "此刻時間起卦"],
+                    ["time", "農曆時辰起卦"],
                     ["number", "靈動數字起卦"],
+                    ["text", "測字語詞起卦"],
                     ["manual", "自選上下卦"],
                   ] as const
                 ).map(([m, lbl]) => (
@@ -1357,6 +1428,21 @@ export function IchingBaguaStudioPage({
                       className="w-full px-2.5 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] text-xs font-mono"
                     />
                   </div>
+                </div>
+              )}
+
+              {meihuaMode === "text" && (
+                <div className="md:col-span-4 space-y-1">
+                  <label className="text-[10.5px] text-[var(--text-muted)]">
+                    輸入心中浮現的漢字或詞彙（古法前少後多取卦）
+                  </label>
+                  <input
+                    type="text"
+                    value={meihuaTextPhrase}
+                    onChange={(e) => setMeihuaTextPhrase(e.target.value)}
+                    placeholder="例如：天機玄樞、春風得意、轉職..."
+                    className="w-full px-3 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] text-xs text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-gold)]"
+                  />
                 </div>
               )}
 
@@ -1429,22 +1515,35 @@ export function IchingBaguaStudioPage({
                   <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-bold ${TONE_PILL[meihuaResult.overallTone]}`}>
                     {meihuaResult.overallTrendLabel}
                   </span>
+                  <span className={`text-[10.5px] px-2 py-0.5 rounded-full font-semibold ${TONE_PILL[meihuaResult.tiSeasonStrength.tone]}`}>
+                    {meihuaResult.tiSeasonStrength.seasonLabel}・體卦{meihuaResult.tiSeasonStrength.status}
+                  </span>
                 </div>
                 <div className="text-[11px] text-[var(--text-muted)] font-mono">
                   {meihuaResult.formulaNote}
                 </div>
               </div>
-              {onOpenLiuyao && (
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
-                  onClick={onOpenLiuyao}
-                  className="surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)]/60 px-3 py-1.5 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                  onClick={() => setMeihuaModalOpen(true)}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg btn-imperial text-[11px] font-bold cursor-pointer"
                 >
-                  <Coins className="w-3.5 h-3.5 tone-gold" />
-                  前往六爻納甲再驗世應
-                  <ArrowRight className="w-3 h-3" />
+                  <Maximize2 className="w-3.5 h-3.5" />
+                  彈出完整體用報告
                 </button>
-              )}
+                {onOpenLiuyao && (
+                  <button
+                    type="button"
+                    onClick={onOpenLiuyao}
+                    className="surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)]/60 px-3 py-1.5 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <Coins className="w-3.5 h-3.5 tone-gold" />
+                    前往六爻納甲再驗世應
+                    <ArrowRight className="w-3 h-3" />
+                  </button>
+                )}
+              </div>
             </div>
 
             <div className="editorial-callout callout-gold text-xs sm:text-[13px] leading-[1.82]">
@@ -1527,6 +1626,50 @@ export function IchingBaguaStudioPage({
           </div>
         </div>
       )}
+
+      {/* Unified AppDialog Modals for Spacious Reading & Interactive Coin Casting */}
+      <HexagramDeepReadModal
+        open={hexModalOpen}
+        onOpenChange={setHexModalOpen}
+        kingWen={activeHex.kingWen}
+        onSelectKingWen={(kw) => setSelectedKingWen(kw)}
+        movingMask={effectiveMovingMask}
+        onToggleMovingAt={toggleMovingAt}
+      />
+
+      <TrigramEncyclopediaModal
+        open={trigramModalOpen}
+        onOpenChange={setTrigramModalOpen}
+        trigram={selectedTrigramEntry}
+        onOpenHexagram={(kw) => {
+          setSelectedKingWen(kw);
+          setActiveTab("hexagrams");
+          setHexModalOpen(true);
+        }}
+      />
+
+      <CoinCastAndZhuxiModal
+        open={coinModalOpen}
+        onOpenChange={setCoinModalOpen}
+        initialTab={coinModalTab}
+        onApplySixLines={(slots, mask, baseHex) => {
+          setSearchQuery("");
+          setSixLineSlots(slots);
+          setMovingMask(mask);
+          setSelectedKingWen(baseHex.kingWen);
+        }}
+      />
+
+      <MeihuaReportModal
+        open={meihuaModalOpen}
+        onOpenChange={setMeihuaModalOpen}
+        result={meihuaResult}
+        onOpenHexagram={(kw) => {
+          setSelectedKingWen(kw);
+          setActiveTab("hexagrams");
+          setHexModalOpen(true);
+        }}
+      />
     </div>
   );
 }
