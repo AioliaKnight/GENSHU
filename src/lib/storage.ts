@@ -48,7 +48,6 @@ export const STORAGE_KEYS = {
   LIUYAO_HISTORY: "mingli_liuyao_history_v1",
   TAROT_HISTORY: "mingli_tarot_history_v1",
   RUNES_HISTORY: "mingli_runes_history_v1",
-  CONSULT_HISTORY: "mingli_consult_history_v1",
 } as const;
 
 export type StorageKeyValue = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];
@@ -131,52 +130,6 @@ function extractLogsFromKey(key: string, value: unknown): { kind: DivinationKind
       };
     });
     return { kind: "liuyao", logs };
-  }
-
-  if (key === STORAGE_KEYS.CONSULT_HISTORY && value && typeof value === "object") {
-    const obj = value as {
-      turns?: { role?: string; text?: string; verdictHeadline?: string }[];
-      messages?: { role?: string; content?: string }[];
-      updatedAt?: string;
-    };
-    const tsStr = obj.updatedAt || "";
-    const logs: UnifiedDivinationLog[] = [];
-
-    if (Array.isArray(obj.turns)) {
-      for (let i = 0; i < obj.turns.length; i++) {
-        const t = obj.turns[i];
-        if (t.role === "user" && t.text) {
-          const reply = obj.turns[i + 1]?.role === "master" ? obj.turns[i + 1] : undefined;
-          const summaryTxt = reply?.verdictHeadline || reply?.text || "";
-          logs.push({
-            id: `consult:${i}:${t.text.slice(0, 16)}`,
-            kind: "consult",
-            title: "天機問事閣・十脈聯動",
-            question: t.text,
-            summary: summaryTxt.replace(/\s+/g, " ").slice(0, 96),
-            createdAt: tsStr ? tsStr.slice(0, 16).replace("T", " ") : "近期",
-            sortTs: parseTimestamp(tsStr) - i,
-          });
-        }
-      }
-    } else if (Array.isArray(obj.messages)) {
-      for (let i = 0; i < obj.messages.length; i++) {
-        const m = obj.messages[i];
-        if (m.role === "user" && m.content) {
-          const reply = obj.messages[i + 1]?.role === "assistant" ? String(obj.messages[i + 1].content || "") : "";
-          logs.push({
-            id: `consult:${i}:${m.content.slice(0, 16)}`,
-            kind: "consult",
-            title: "天機問事閣・十脈聯動",
-            question: m.content,
-            summary: reply.replace(/\s+/g, " ").slice(0, 96),
-            createdAt: tsStr ? tsStr.slice(0, 16).replace("T", " ") : "近期",
-            sortTs: parseTimestamp(tsStr) - i,
-          });
-        }
-      }
-    }
-    return { kind: "consult", logs };
   }
 
   return null;
@@ -357,7 +310,6 @@ export interface MingliVaultStats {
   tarotRecords: number;
   runesRecords: number;
   liuyaoRecords: number;
-  consultRecords: number;
   totalBytes: number;
   totalKB: string;
 }
@@ -369,7 +321,6 @@ export function getVaultStats(): MingliVaultStats {
       tarotRecords: 0,
       runesRecords: 0,
       liuyaoRecords: 0,
-      consultRecords: 0,
       totalBytes: 0,
       totalKB: "0.0",
     };
@@ -386,26 +337,11 @@ export function getVaultStats(): MingliVaultStats {
     return Array.isArray(v) ? v.length : 0;
   };
 
-  // Accurate count for CONSULT_HISTORY (supports turns[], messages[], and legacy array)
-  const consultRaw = readStorage<unknown>(STORAGE_KEYS.CONSULT_HISTORY, null);
-  let consultRecords = 0;
-  if (Array.isArray(consultRaw)) {
-    consultRecords = consultRaw.length;
-  } else if (consultRaw && typeof consultRaw === "object") {
-    const obj = consultRaw as { turns?: { role?: string }[]; messages?: { role?: string }[] };
-    if (Array.isArray(obj.turns)) {
-      consultRecords = obj.turns.filter((t) => t.role === "user").length;
-    } else if (Array.isArray(obj.messages)) {
-      consultRecords = obj.messages.filter((m) => m.role === "user").length;
-    }
-  }
-
   return {
     savedProfiles: countArr(STORAGE_KEYS.SAVED_PROFILES),
     tarotRecords: countArr(STORAGE_KEYS.TAROT_HISTORY),
     runesRecords: countArr(STORAGE_KEYS.RUNES_HISTORY),
     liuyaoRecords: countArr(STORAGE_KEYS.LIUYAO_HISTORY),
-    consultRecords,
     totalBytes,
     totalKB: (totalBytes / 1024).toFixed(1),
   };
@@ -455,7 +391,6 @@ export async function exportDivinationJournalMarkdown(): Promise<string> {
     tarot: "偉特塔羅",
     runes: "北歐盧恩",
     liuyao: "京房六爻",
-    consult: "十脈問事",
   };
   const lines: string[] = [
     `# 天機玄樞 · 個人占卜覺察日誌彙編`,

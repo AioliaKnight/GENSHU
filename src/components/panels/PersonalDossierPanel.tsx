@@ -20,7 +20,6 @@ import {
   Compass,
   Download,
   Heart,
-  MessageSquareText,
   Milestone,
   ShieldAlert,
   Sparkles,
@@ -198,14 +197,12 @@ export function PersonalDossierPanel({
   userName,
   tier,
   onUpgradeClick,
-  onOpenConsult,
   onNavigate,
 }: {
   data: UnifiedAnalysisResponse;
   userName: string;
   tier: PlanTier;
   onUpgradeClick: () => void;
-  onOpenConsult: () => void;
   onNavigate?: (tab: TabKey) => void;
 }) {
   const prof = data.personalProfile;
@@ -240,14 +237,6 @@ export function PersonalDossierPanel({
         }
         actions={
           <div className="flex flex-wrap items-center gap-2 no-print">
-            <button
-              type="button"
-              onClick={onOpenConsult}
-              className="text-xs px-3.5 py-2 rounded-lg btn-imperial font-semibold flex items-center gap-1.5 cursor-pointer"
-            >
-              <MessageSquareText className="w-3.5 h-3.5" />
-              一對一命盤問事
-            </button>
             <button
               type="button"
               onClick={() => generateAntiqueShareCardPng(data, userName)}
@@ -334,10 +323,10 @@ export function PersonalDossierPanel({
             ]}
             onUpgradeClick={onUpgradeClick}
           >
-            <TopicReadingCard topic={activeTopic} onOpenConsult={onOpenConsult} />
+            <TopicReadingCard topic={activeTopic} />
           </PaywallGate>
         ) : (
-          <TopicReadingCard topic={activeTopic} onOpenConsult={onOpenConsult} />
+          <TopicReadingCard topic={activeTopic} />
         )}
       </section>
 
@@ -792,10 +781,8 @@ export function PersonalDossierPanel({
 
 function TopicReadingCard({
   topic,
-  onOpenConsult,
 }: {
   topic: PersonalTopicReading;
-  onOpenConsult: () => void;
 }) {
   return (
     <article className="surface-card rounded-xl p-5 sm:p-6 space-y-5">
@@ -919,14 +906,6 @@ function TopicReadingCard({
             </span>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={onOpenConsult}
-          className="text-xs font-bold tone-cinnabar hover:underline flex items-center gap-1 cursor-pointer no-print"
-        >
-          <MessageSquareText className="w-3.5 h-3.5" />
-          針對此主題向天機顧問深入提問 →
-        </button>
       </div>
     </article>
   );

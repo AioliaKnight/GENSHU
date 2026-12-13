@@ -54,7 +54,6 @@ import {
   Fingerprint,
   Flame,
   Layers,
-  MessageSquareText,
   Orbit,
   Printer,
   Scale,
@@ -164,7 +163,6 @@ export function MasterOverviewPanel({
   tier,
   onNavigate,
   onOpenRunes,
-  onOpenConsult,
   onUpgradeClick,
   overviewGuide,
 }: {
@@ -173,7 +171,6 @@ export function MasterOverviewPanel({
   tier: PlanTier;
   onNavigate: (tab: TabKey) => void;
   onOpenRunes?: () => void;
-  onOpenConsult: () => void;
   onUpgradeClick: () => void;
   overviewGuide?: React.ReactNode;
 }) {
@@ -370,14 +367,6 @@ export function MasterOverviewPanel({
 
           <div className="flex flex-wrap items-center gap-1.5 no-print">
             {overviewGuide}
-            <button
-              type="button"
-              onClick={onOpenConsult}
-              className="text-xs px-3 py-1.5 rounded-md btn-imperial font-semibold flex items-center gap-1.5 cursor-pointer"
-            >
-              <MessageSquareText className="w-3.5 h-3.5" />
-              一對一問事
-            </button>
             <button
               type="button"
               onClick={() => onNavigate("personal")}

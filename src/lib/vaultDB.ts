@@ -2,7 +2,7 @@
  * MingLi Studio Local IndexedDB Engine (v3.0)
  * Zero-dependency, browser-native persistent database with:
  * - Object store `kv_mirror`: high-capacity mirror of all app vault keys
- * - Object store `divination_logs`: unified searchable cross-system journal (Tarot / Runes / LiuYao / Consult)
+ * - Object store `divination_logs`: unified searchable cross-system journal (Tarot / Runes / LiuYao)
  * - Object store `analysis_cache`: fast LRU cache for 10-system chart calculations (instant profile switch)
  * - Object store `meta`: schema version, last backup timestamp & integrity metadata
  * - BroadcastChannel cross-tab live sync
@@ -13,7 +13,7 @@ const DB_VERSION = 1;
 const ANALYSIS_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 const ANALYSIS_CACHE_MAX_ITEMS = 16;
 
-export type DivinationKind = "tarot" | "runes" | "liuyao" | "consult";
+export type DivinationKind = "tarot" | "runes" | "liuyao";
 
 export interface UnifiedDivinationLog {
   id: string;

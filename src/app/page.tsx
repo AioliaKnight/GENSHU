@@ -143,10 +143,6 @@ const PricingModal = dynamic(
   () => import("@/components/common/PricingModal").then((m) => m.PricingModal),
   { ssr: false }
 );
-const MasterConsultantModal = dynamic(
-  () => import("@/components/common/MasterConsultantModal").then((m) => m.MasterConsultantModal),
-  { ssr: false }
-);
 const CommercialInfoModal = dynamic(
   () => import("@/components/common/CommercialInfoModal").then((m) => m.CommercialInfoModal),
   { ssr: false }
@@ -176,7 +172,6 @@ import {
   Compass,
   Crown,
   HelpCircle,
-  MessageSquareText,
   Scale,
   ScrollText,
   ShieldCheck,
@@ -245,7 +240,6 @@ export default function HomePage() {
     movingLines: number[];
     openModal?: boolean;
   } | null>(null);
-  const [showConsult, setShowConsult] = useState(false);
   const [showOnboardingTour, setShowOnboardingTour] = useState(false);
   const [brandShowcaseDismissed, setBrandShowcaseDismissed] = useState(false);
   const [onboardingDismissed, setOnboardingDismissed] = useState(true);
@@ -845,16 +839,6 @@ export default function HomePage() {
                 </kbd>
               </button>
 
-              <button
-                type="button"
-                onClick={() => setShowConsult(true)}
-                className="min-h-[38px] sm:min-h-[36px] text-xs px-3 sm:px-3.5 py-1.5 rounded-xl btn-imperial font-semibold flex items-center gap-1.5 cursor-pointer active:scale-95"
-                title="一對一命盤問事顧問"
-              >
-                <MessageSquareText className="w-3.5 h-3.5" />
-                <span>問事</span>
-              </button>
-
               <TaijiThemeToggle isYin={inkNightMode} onToggle={handleToggleTheme} />
             </div>
           </div>
@@ -1349,7 +1333,6 @@ export default function HomePage() {
                       tier={tier}
                       onNavigate={handleNavigate}
                       onOpenRunes={() => handleNavigate("runes")}
-                      onOpenConsult={() => setShowConsult(true)}
                       onUpgradeClick={() => setShowPricing(true)}
                       overviewGuide={
                         SECTION_PLAIN_GUIDES.overview ? (
@@ -1374,7 +1357,6 @@ export default function HomePage() {
                       userName={form.name.trim() || "緣主"}
                       tier={tier}
                       onUpgradeClick={() => setShowPricing(true)}
-                      onOpenConsult={() => setShowConsult(true)}
                       onNavigate={handleNavigate}
                     />
                   )}
@@ -1611,7 +1593,6 @@ export default function HomePage() {
           onChange={handleNavigate}
           onOpenTour={() => setShowOnboardingTour(true)}
           onOpenGlossary={() => setShowGlossary(true)}
-          onOpenConsult={() => setShowConsult(true)}
           onToggleTheme={handleToggleTheme}
           isYin={inkNightMode}
         />
@@ -1668,19 +1649,6 @@ export default function HomePage() {
             currentTier={tier}
             onSelectTier={handleSelectTier}
             onClose={() => setShowPricing(false)}
-          />
-        )}
-        {showConsult && (
-          <MasterConsultantModal
-            open={showConsult}
-            onClose={() => setShowConsult(false)}
-            analysis={analysis}
-            userName={form.name.trim() || "緣主"}
-            tier={tier}
-            onUpgradeClick={() => {
-              setShowConsult(false);
-              setShowPricing(true);
-            }}
           />
         )}
         {legalTab !== null && (

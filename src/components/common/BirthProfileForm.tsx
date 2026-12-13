@@ -1844,13 +1844,12 @@ export function BirthProfileForm({
             </div>
 
             {vaultStats && (
-              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
+              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 text-center">
                 {[
                   ["命造檔案", `${vaultStats.savedProfiles} 組`],
                   ["塔羅紀錄", `${vaultStats.tarotRecords} 筆`],
                   ["盧恩紀錄", `${vaultStats.runesRecords} 筆`],
                   ["六爻紀錄", `${vaultStats.liuyaoRecords} 筆`],
-                  ["問事對話", `${vaultStats.consultRecords} 則`],
                   ["本機容量", `${vaultStats.totalKB} KB`],
                 ].map(([lbl, val]) => (
                   <div key={lbl} className="surface-elevated rounded-xl px-2 py-2 border border-[var(--border-subtle)]/70">

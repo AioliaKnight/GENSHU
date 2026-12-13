@@ -19,7 +19,6 @@ import {
   HelpCircle,
   LayoutGrid,
   Layers,
-  MessageSquareText,
   Moon,
   Orbit,
   PenTool,
@@ -385,7 +384,6 @@ export function MobileBottomNav({
   onChange,
   onOpenTour,
   onOpenGlossary,
-  onOpenConsult,
   onToggleTheme,
   isYin = false,
 }: {
@@ -393,7 +391,6 @@ export function MobileBottomNav({
   onChange: (tab: TabKey) => void;
   onOpenTour?: () => void;
   onOpenGlossary?: () => void;
-  onOpenConsult?: () => void;
   onToggleTheme?: () => void;
   isYin?: boolean;
 }) {
@@ -589,8 +586,8 @@ export function MobileBottomNav({
               ) : (
                 <>
                   {/* Quick Utility Bar */}
-                  {(onOpenTour || onOpenGlossary || onOpenConsult || onToggleTheme) && (
-                    <div className="grid grid-cols-4 gap-1.5">
+                  {(onOpenTour || onOpenGlossary || onToggleTheme) && (
+                    <div className="grid grid-cols-3 gap-1.5">
                       {onOpenTour && (
                         <button
                           type="button"
@@ -609,16 +606,6 @@ export function MobileBottomNav({
                         >
                           <BookMarked className="w-4 h-4 tone-gold" />
                           <span>典籍百科</span>
-                        </button>
-                      )}
-                      {onOpenConsult && (
-                        <button
-                          type="button"
-                          onClick={() => runQuickAction(onOpenConsult)}
-                          className="reading-well py-2.5 px-1.5 flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-[var(--text-main)] cursor-pointer active:scale-95"
-                        >
-                          <MessageSquareText className="w-4 h-4 tone-cinnabar" />
-                          <span>線上問事</span>
                         </button>
                       )}
                       {onToggleTheme && (

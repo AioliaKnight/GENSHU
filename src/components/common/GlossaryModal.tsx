@@ -1926,13 +1926,12 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                   </button>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
                   {[
                     ["已存命造", vaultStats?.savedProfiles ?? 0],
                     ["塔羅紀錄", vaultStats?.tarotRecords ?? 0],
                     ["盧恩紀錄", vaultStats?.runesRecords ?? 0],
                     ["六爻紀錄", vaultStats?.liuyaoRecords ?? 0],
-                    ["問事提問", vaultStats?.consultRecords ?? 0],
                   ].map(([lbl, cnt]) => (
                     <div key={lbl as string} className="surface-elevated rounded-xl p-2.5">
                       <div className="text-[10px] text-[var(--text-muted)]">{lbl}</div>
@@ -2021,7 +2020,6 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                         ["tarot", "塔羅"],
                         ["runes", "盧恩"],
                         ["liuyao", "六爻"],
-                        ["consult", "問事"],
                       ] as const
                     ).map(([k, lbl]) => (
                       <button
@@ -2051,7 +2049,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
 
                 {divinationLogs.length === 0 ? (
                   <div className="surface-card rounded-xl py-5 px-4 text-center text-[11px] text-[var(--text-muted)]">
-                    目前尚無符合條件的占卜紀錄；每次進行塔羅、盧恩、六爻或一對一問事後皆會自動歸檔於此（最多保留各 24 筆）。
+                    目前尚無符合條件的占卜紀錄；每次進行塔羅、盧恩或六爻起卦後皆會自動歸檔於此（最多保留各 24 筆）。
                   </div>
                 ) : (
                   <div className="space-y-2 max-h-[260px] overflow-y-auto pr-1">
@@ -2086,16 +2084,14 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                             </div>
                             <div className="flex items-center gap-2 shrink-0">
                               <span className="text-[10px] font-mono text-[var(--text-muted)]">{item.createdAt}</span>
-                              {item.kind !== "consult" && (
-                                <button
-                                  type="button"
-                                  onClick={() => handleDeleteLogItem(item)}
-                                  className="text-[var(--text-muted)] hover:text-[var(--accent-cinnabar)] cursor-pointer"
-                                  title="刪除此筆紀錄"
-                                >
-                                  <Trash2 className="w-3.5 h-3.5" />
-                                </button>
-                              )}
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteLogItem(item)}
+                                className="text-[var(--text-muted)] hover:text-[var(--accent-cinnabar)] cursor-pointer"
+                                title="刪除此筆紀錄"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
                             </div>
                           </div>
                           <div className="text-[11px] text-[var(--text-main)]/92 font-medium">

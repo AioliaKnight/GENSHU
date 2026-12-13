@@ -3,15 +3,18 @@ import { BRAND_IDENTITY } from "@/lib/brand";
 import { CALCULATION_CONVENTIONS } from "@/lib/conventions";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { MCP_PROTOCOL_VERSION, MCP_TOOLS_MANIFEST } from "@/lib/mcp/manifest";
-import {
-  sharedAnalysisCache,
-  sharedCompatCache,
-  sharedTimingCache,
-} from "@/lib/engines/analysisCache";
+import { checkRateLimit, rateLimitExceededResponse } from "@/lib/apiGuard";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(request: Request) {
+  const rl = checkRateLimit(request, {
+    namespace: "health",
+    limit: 60,
+    windowMs: 60_000,
+  });
+  if (!rl.allowed) return rateLimitExceededResponse(rl);
+
   return NextResponse.json(
     {
       status: "ok",
@@ -19,9 +22,7 @@ export async function GET() {
       brandZh: BRAND_IDENTITY.zhName,
       tagline: BRAND_IDENTITY.tagline,
       dbModules: KB_MANIFEST.dbFileCount,
-      analysisCache: sharedAnalysisCache.getStats(),
-      compatCache: sharedCompatCache.getStats(),
-      timingCache: sharedTimingCache.getStats(),
+      cacheActive: true,
       conventionsCount: CALCULATION_CONVENTIONS.length,
       mcp: {
         endpoint: "/api/mcp",
@@ -32,6 +33,7 @@ export async function GET() {
     },
     {
       headers: {
+        ...rl.headers,
         "Cache-Control": "no-store",
       },
     }

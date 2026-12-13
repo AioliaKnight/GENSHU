@@ -1241,7 +1241,6 @@ await test("35. GENSHU Flat Wabi-Sabi CIS, Taiji Polarity, Unified AppDialog & P
     "src/components/common/PricingModal.tsx",
     "src/components/common/CommercialInfoModal.tsx",
     "src/components/common/GlossaryModal.tsx",
-    "src/components/common/MasterConsultantModal.tsx",
   ]) {
     const src = fs.readFileSync(modalFile, "utf-8");
     assert.ok(src.includes("AppDialog"), `${modalFile} must use unified AppDialog primitive`);
@@ -1456,7 +1455,6 @@ await test("37. System Architecture v3.5: PanelErrorBoundary, Code-Split Guard, 
     "src/components/panels/CompatTimingPage.tsx",
     "src/components/panels/TarotPanel.tsx",
     "src/components/panels/LiuYaoPanel.tsx",
-    "src/components/common/MasterConsultantModal.tsx",
     "src/components/common/DestinyShareCardModal.tsx",
     "src/components/common/PricingModal.tsx",
   ];
@@ -1484,11 +1482,9 @@ await test("37. System Architecture v3.5: PanelErrorBoundary, Code-Split Guard, 
   assert.equal(t2.cacheStatus, "HIT", "Second timing compute must HIT");
   assert.equal(t1.result.length, 7, "Timing result must return 7 days");
 
-  // 6) /api/consult uses ten_system_engine & zero unsafe .find(...)! assertions
-  const consultSrc = fs.readFileSync(path.join(process.cwd(), "src/app/api/consult/route.ts"), "utf8");
-  assert.ok(consultSrc.includes('"ten_system_engine"'), "/api/consult must use ten_system_engine mode");
-  assert.ok(!consultSrc.includes('"nine_system_engine"'), "/api/consult must not retain legacy nine_system_engine mode");
-  assert.ok(!consultSrc.includes(")!;"), "/api/consult must not contain unsafe non-null topic assertions");
+  // 6) Verify legacy /api/consult & external LLM integration are fully removed
+  assert.equal(fs.existsSync(path.join(process.cwd(), "src/app/api/consult/route.ts")), false, "/api/consult must be removed");
+  assert.equal(fs.existsSync(path.join(process.cwd(), "src/components/common/MasterConsultantModal.tsx")), false, "MasterConsultantModal must be removed");
 });
 
 
@@ -1921,6 +1917,97 @@ await test("45. Expanded Glossary (+18 entries), Unified Full-Text Search & 14-B
   assert.ok(kabHits.some((h) => h.id.startsWith("kab-s-")), "Unified search must index Kabbalah Sephiroth DB");
   const p9Hits = searchUnifiedKnowledge("九運", 15);
   assert.ok(p9Hits.some((h) => h.id.startsWith("xk-p9-")), "Unified search must index Period-9 Xuan Kong 24 Mountains DB");
+});
+
+await test("46. API Hardening v7.6: Shared apiGuard Rate Limiter, Validators & Removal of External LLM / Consult", async () => {
+  const {
+    checkRateLimit,
+    __resetRateLimitStoreForTests,
+    parseJsonBody,
+    isValidIsoDate,
+    isValidTime24,
+    validateBirthInput,
+  } = await import("../src/lib/apiGuard.ts");
+
+  // 1) Rate limiter sliding window enforcement
+  __resetRateLimitStoreForTests();
+  const makeReq = (ip = "203.0.113.42") =>
+    new Request("https://mingli-studio.local/api/analyze", {
+      method: "POST",
+      headers: { "x-forwarded-for": ip },
+    });
+  const baseNow = 1_700_000_000_000;
+  const r1 = checkRateLimit(makeReq(), { namespace: "unit-test", limit: 2, windowMs: 10_000 }, baseNow);
+  const r2 = checkRateLimit(makeReq(), { namespace: "unit-test", limit: 2, windowMs: 10_000 }, baseNow + 1_000);
+  const r3 = checkRateLimit(makeReq(), { namespace: "unit-test", limit: 2, windowMs: 10_000 }, baseNow + 2_000);
+  assert.equal(r1.allowed, true);
+  assert.equal(r1.remaining, 1);
+  assert.equal(r2.allowed, true);
+  assert.equal(r2.remaining, 0);
+  assert.equal(r3.allowed, false);
+  assert.ok(Number(r3.headers["Retry-After"]) >= 1, "429 must include Retry-After header");
+  const r4 = checkRateLimit(makeReq(), { namespace: "unit-test", limit: 2, windowMs: 10_000 }, baseNow + 10_500);
+  assert.equal(r4.allowed, true, "Request after sliding window must be allowed");
+  __resetRateLimitStoreForTests();
+
+  // 2) Calendar date & time validators reject impossible dates
+  assert.equal(isValidIsoDate("2024-02-29"), true, "Leap day 2024-02-29 must be valid");
+  assert.equal(isValidIsoDate("2025-02-29"), false, "Non-leap 2025-02-29 must be rejected");
+  assert.equal(isValidIsoDate("2025-02-31"), false, "Impossible 2025-02-31 must be rejected");
+  assert.equal(isValidIsoDate("1899-01-01"), false, "Year < 1900 must be rejected");
+  assert.equal(isValidTime24("23:59"), true);
+  assert.equal(isValidTime24("24:00"), false);
+
+  // 3) Unified BirthInput validator
+  const okBirth = validateBirthInput({
+    date: "1990-05-15",
+    time: "10:30",
+    gender: "male",
+    longitude: 999,
+    latitude: -999,
+  });
+  assert.equal(okBirth.ok, true);
+  if (okBirth.ok) {
+    assert.equal(okBirth.value.longitude, 180, "Longitude must clamp to [-180, 180]");
+    assert.equal(okBirth.value.latitude, -90, "Latitude must clamp to [-90, 90]");
+  }
+  const badBirth = validateBirthInput({ date: "2025-02-31", time: "10:30" });
+  assert.equal(badBirth.ok, false, "Impossible solar date must fail validation");
+
+  // 4) Safe JSON parser returns 400 on malformed JSON and 413 on oversized body
+  const badJsonReq = new Request("https://mingli-studio.local/api/analyze", {
+    method: "POST",
+    body: "{not-json",
+  });
+  const badRes = await parseJsonBody(badJsonReq, { maxBytes: 1024 });
+  assert.equal(badRes.ok, false);
+  if (!badRes.ok) assert.equal(badRes.status, 400);
+
+  const bigReq = new Request("https://mingli-studio.local/api/analyze", {
+    method: "POST",
+    body: JSON.stringify({ pad: "x".repeat(2000) }),
+  });
+  const bigRes = await parseJsonBody(bigReq, { maxBytes: 512 });
+  assert.equal(bigRes.ok, false);
+  if (!bigRes.ok) assert.equal(bigRes.status, 413);
+
+  // 5) All 8 remaining API routes wire apiGuard & zero OPENAI / consult remnants
+  const expectedRoutes = [
+    "src/app/api/analyze/route.ts",
+    "src/app/api/checkout/route.ts",
+    "src/app/api/compat-timing/route.ts",
+    "src/app/api/health/route.ts",
+    "src/app/api/kb/route.ts",
+    "src/app/api/liuyao/route.ts",
+    "src/app/api/mcp/route.ts",
+    "src/app/api/tarot/route.ts",
+  ];
+  for (const rel of expectedRoutes) {
+    const src = fs.readFileSync(path.join(process.cwd(), rel), "utf8");
+    assert.ok(src.includes("@/lib/apiGuard"), `${rel} must import @/lib/apiGuard`);
+    assert.ok(src.includes("checkRateLimit"), `${rel} must enforce checkRateLimit`);
+    assert.ok(!src.includes("OPENAI_API_KEY"), `${rel} must not reference OPENAI_API_KEY`);
+  }
 });
 
 const failed = results.filter((r) => !r.ok);

@@ -10,7 +10,6 @@ export type PremiumFeatureKey =
   | "fortune_kline_full"
   | "ziwei_huaji_alerts"
   | "compat_and_timing"
-  | "unlimited_consult"
   | "json_export"
   | "unlimited_profiles"
   | "master_api_playbook";
@@ -89,7 +88,6 @@ export const FEATURE_MIN_TIER: Record<PremiumFeatureKey, PlanTier> = {
   fortune_kline_full: "pro",
   ziwei_huaji_alerts: "pro",
   compat_and_timing: "pro",
-  unlimited_consult: "pro",
   json_export: "master",
   unlimited_profiles: "pro",
   master_api_playbook: "master",

@@ -1,5 +1,13 @@
 import { NextResponse } from "next/server";
 import type { PlanTier } from "@/lib/entitlements";
+import {
+  apiErrorResponse,
+  checkRateLimit,
+  parseJsonBody,
+  rateLimitExceededResponse,
+} from "@/lib/apiGuard";
+
+const VALID_PROVIDERS = new Set(["stripe", "ecpay", "binance_pay"]);
 
 /**
  * Commercial Checkout Endpoint (Ready-to-Wire Payment Gateway Architecture)
@@ -13,45 +21,53 @@ import type { PlanTier } from "@/lib/entitlements";
  * owner can test the full Free -> Pro -> Master commercial upgrade flow immediately.
  */
 export async function POST(request: Request) {
-  try {
-    const body = (await request.json()) as {
-      tier?: PlanTier;
-      billingCycle?: "monthly" | "yearly";
-      provider?: "stripe" | "ecpay" | "binance_pay";
-    };
+  const rl = checkRateLimit(request, {
+    namespace: "checkout",
+    limit: 15,
+    windowMs: 60_000,
+  });
+  if (!rl.allowed) return rateLimitExceededResponse(rl);
 
-    const tier: PlanTier = body.tier === "master" ? "master" : "pro";
-    const billingCycle = body.billingCycle === "yearly" ? "yearly" : "monthly";
-    const provider = body.provider || "stripe";
+  const parsed = await parseJsonBody<{
+    tier?: PlanTier;
+    billingCycle?: "monthly" | "yearly";
+    provider?: "stripe" | "ecpay" | "binance_pay";
+  }>(request, { maxBytes: 4_096 });
+  if (!parsed.ok) {
+    return apiErrorResponse(parsed.status, parsed.error, rl.headers);
+  }
 
-    const hasLiveGateway =
-      Boolean(process.env.STRIPE_SECRET_KEY) ||
-      Boolean(process.env.ECPAY_MERCHANT_ID) ||
-      Boolean(process.env.BINANCE_PAY_API_KEY);
+  const body = parsed.data;
+  const tier: PlanTier = body.tier === "master" ? "master" : "pro";
+  const billingCycle = body.billingCycle === "yearly" ? "yearly" : "monthly";
+  const provider =
+    typeof body.provider === "string" && VALID_PROVIDERS.has(body.provider)
+      ? body.provider
+      : "stripe";
 
-    if (process.env.NEXT_PUBLIC_PAYWALL_MODE === "enforced" && !hasLiveGateway) {
-      return NextResponse.json(
-        {
-          error:
-            "尚未在環境變數中設定金流密鑰（STRIPE_SECRET_KEY / ECPAY_MERCHANT_ID / BINANCE_PAY_API_KEY）。",
-        },
-        { status: 503 }
-      );
-    }
+  const hasLiveGateway =
+    Boolean(process.env.STRIPE_SECRET_KEY) ||
+    Boolean(process.env.ECPAY_MERCHANT_ID) ||
+    Boolean(process.env.BINANCE_PAY_API_KEY);
 
-    // Demo / Sandbox instant activation response (replace with real gateway checkoutUrl when live)
-    return NextResponse.json({
+  if (process.env.NEXT_PUBLIC_PAYWALL_MODE === "enforced" && !hasLiveGateway) {
+    return apiErrorResponse(
+      503,
+      "尚未在環境變數中設定金流密鑰（STRIPE_SECRET_KEY / ECPAY_MERCHANT_ID / BINANCE_PAY_API_KEY）。",
+      rl.headers
+    );
+  }
+
+  // Demo / Sandbox instant activation response (replace with real gateway checkoutUrl when live)
+  return NextResponse.json(
+    {
       mode: hasLiveGateway ? "live_gateway_ready" : "commercial_sandbox",
       activatedTier: tier,
       billingCycle,
       provider,
       checkoutUrl: null,
       message: `已透過商業演示模式啟用「${tier === "master" ? "尊榮顧問版 Master" : "專業推演版 Pro"}」，正式上線時可直接串接 ${provider} 跳轉結帳頁。`,
-    });
-  } catch (err) {
-    return NextResponse.json(
-      { error: err instanceof Error ? err.message : "結帳初始化失敗" },
-      { status: 400 }
-    );
-  }
+    },
+    { headers: rl.headers }
+  );
 }

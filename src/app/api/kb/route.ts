@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { apiErrorResponse, checkRateLimit, rateLimitExceededResponse } from "@/lib/apiGuard";
 import { GLOSSARY_LIST } from "@/lib/glossary";
 import {
   getKnowledgeBaseStats,
@@ -166,6 +167,14 @@ function buildCanonBookPayload(book: KbCanonBookKey): KbCanonBookPayloads[KbCano
  * - GET /api/kb?section=canons&book=qiongtong|sanming|...
  */
 export async function GET(request: Request) {
+  const rl = checkRateLimit(request, {
+    namespace: "kb",
+    limit: 90,
+    windowMs: 60_000,
+  });
+  if (!rl.allowed) return rateLimitExceededResponse(rl);
+  const headers = { ...CACHE_HEADERS, ...rl.headers };
+
   try {
     const { searchParams } = new URL(request.url);
     const query = (searchParams.get("q") || "").trim();
@@ -176,15 +185,15 @@ export async function GET(request: Request) {
 
     if (query) {
       if (query.length > 80) {
-        return NextResponse.json({ error: "搜尋關鍵字過長（上限 80 字）" }, { status: 400 });
+        return NextResponse.json({ error: "搜尋關鍵字過長（上限 80 字）" }, { status: 400, headers: rl.headers });
       }
       const hits = searchUnifiedKnowledge(query, limit);
-      return NextResponse.json({ query, count: hits.length, hits }, { headers: CACHE_HEADERS });
+      return NextResponse.json({ query, count: hits.length, hits }, { headers });
     }
 
     if (rawSection) {
       if (!VALID_SECTIONS.has(rawSection as KbSectionKey)) {
-        return NextResponse.json({ error: `無效的典籍分區參數：${rawSection}` }, { status: 400 });
+        return apiErrorResponse(400, "無效的典籍分區參數", rl.headers);
       }
       const section = rawSection as KbSectionKey;
 
@@ -199,40 +208,40 @@ export async function GET(request: Request) {
             curatedTotalStars: GITHUB_CURATED_TOTAL_STARS,
             glossaryCount: GLOSSARY_LIST.length,
           };
-          return NextResponse.json(payload, { headers: CACHE_HEADERS });
+          return NextResponse.json(payload, { headers });
         }
         case "glossary": {
           const payload: KbGlossaryPayload = { items: GLOSSARY_LIST };
-          return NextResponse.json(payload, { headers: CACHE_HEADERS });
+          return NextResponse.json(payload, { headers });
         }
         case "ziwei": {
           const payload: KbZiweiPayload = {
             stars: Object.values(ZIWEI_STARS_DB),
             patterns: ZIWEI_PATTERNS_DB,
           };
-          return NextResponse.json(payload, { headers: CACHE_HEADERS });
+          return NextResponse.json(payload, { headers });
         }
         case "iching": {
           const payload: KbIchingPayload = {
             hexagrams: Object.values(ICHING_64_DB).sort((a, b) => a.kingWen - b.kingWen),
             gates: HD_GATES_DB,
           };
-          return NextResponse.json(payload, { headers: CACHE_HEADERS });
+          return NextResponse.json(payload, { headers });
         }
         case "jiazi": {
           const payload: KbJiaziPayload = { items: Object.values(SIXTY_JIAZI_DB) };
-          return NextResponse.json(payload, { headers: CACHE_HEADERS });
+          return NextResponse.json(payload, { headers });
         }
         case "tarot78": {
           const payload: KbTarot78Payload = {
             deck: TAROT_78_DECK,
             visualJung: TAROT_78_VISUAL_JUNG_DB,
           };
-          return NextResponse.json(payload, { headers: CACHE_HEADERS });
+          return NextResponse.json(payload, { headers });
         }
         case "runes24": {
           const payload: KbRunes24Payload = { runes: ELDER_FUTHARK_24 };
-          return NextResponse.json(payload, { headers: CACHE_HEADERS });
+          return NextResponse.json(payload, { headers });
         }
         case "cycles": {
           const payload: KbCyclesPayload = {
@@ -244,7 +253,7 @@ export async function GET(request: Request) {
             personalYears: Object.values(PERSONAL_YEAR_9_DB),
             profections: Object.values(HELLENISTIC_PROFECTIONS_12_DB),
           };
-          return NextResponse.json(payload, { headers: CACHE_HEADERS });
+          return NextResponse.json(payload, { headers });
         }
         case "numhd": {
           const payload: KbNumHdPayload = {
@@ -253,14 +262,14 @@ export async function GET(request: Request) {
             signs: Object.values(ASTRO_SIGNS_DB),
             houses: Object.values(ASTRO_HOUSES_DB),
           };
-          return NextResponse.json(payload, { headers: CACHE_HEADERS });
+          return NextResponse.json(payload, { headers });
         }
         case "canons": {
           const book = (rawBook || "qiongtong") as KbCanonBookKey;
           if (!VALID_CANON_BOOKS.has(book)) {
-            return NextResponse.json({ error: `無效的古籍書目參數：${rawBook}` }, { status: 400 });
+            return apiErrorResponse(400, "無效的古籍書目參數", rl.headers);
           }
-          return NextResponse.json(buildCanonBookPayload(book), { headers: CACHE_HEADERS });
+          return NextResponse.json(buildCanonBookPayload(book), { headers });
         }
       }
     }
@@ -272,12 +281,9 @@ export async function GET(request: Request) {
         stats,
         skillsCount: INTEGRATED_SKILLS_REGISTRY.length,
       },
-      { headers: CACHE_HEADERS }
+      { headers }
     );
-  } catch (err) {
-    return NextResponse.json(
-      { error: err instanceof Error ? err.message : "典籍資料庫查詢異常" },
-      { status: 500 }
-    );
+  } catch {
+    return apiErrorResponse(500, "典籍資料庫查詢異常，請稍後再試", rl.headers);
   }
 }
