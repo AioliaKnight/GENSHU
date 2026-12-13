@@ -1214,6 +1214,12 @@ await test("35. GENSHU Flat Wabi-Sabi CIS, Taiji Polarity, Unified AppDialog & P
   const cssSrc = fs.readFileSync("src/app/globals.css", "utf-8");
   for (const token of [
     "--accent-brand",
+    "--wuxing-wood",
+    "--wuxing-fire",
+    "--wuxing-earth",
+    "--wuxing-metal",
+    "--wuxing-water",
+    ".wuxing-wood",
     "--shadow-card: none",
     ".song-couplet-plate",
     ".vertical-seal-tag",
@@ -1230,6 +1236,13 @@ await test("35. GENSHU Flat Wabi-Sabi CIS, Taiji Polarity, Unified AppDialog & P
   ]) {
     assert.ok(cssSrc.includes(token), `globals.css must define GENSHU Song-Wabi-Sabi token: ${token}`);
   }
+  assert.ok(fs.existsSync("src/components/common/WuXingGlazePrimitives.tsx"), "WuXingGlazePrimitives.tsx must exist");
+  const bindruneEngineSrc = fs.readFileSync("src/lib/engines/bindruneEngine.ts", "utf-8");
+  assert.equal(
+    bindruneEngineSrc.includes("#10b981") || bindruneEngineSrc.includes("#0ea5e9"),
+    false,
+    "bindruneEngine.ts WUXING_THEME_COLORS must use Song five-kiln ceramic tones instead of neon Tailwind hexes"
+  );
   assert.equal(
     cssSrc.includes("hue-rotate(172deg)"),
     false,

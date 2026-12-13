@@ -18,11 +18,11 @@ import {
 } from "lucide-react";
 
 const EL_COLOR: Record<ElementName, string> = {
-  木: "pill-jade",
-  火: "pill-cinnabar",
-  土: "pill-ochre",
-  金: "pill-gold",
-  水: "pill-indigo",
+  木: "wuxing-wood",
+  火: "wuxing-fire",
+  土: "wuxing-earth",
+  金: "wuxing-metal",
+  水: "wuxing-water",
 };
 
 function getSanCaiBadgeClass(grade?: string, classicalLuck?: string): string {

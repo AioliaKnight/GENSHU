@@ -2,6 +2,11 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [2026-12-13] — 宋代五瓷・侘寂五行色典整合（CIS v2.1：`木・火・土・金・水` 全系統美學統一）
+- **建立《宋代五瓷・五行色典》單一真源（`palette.ts` + `globals.css` + `BRAND_CIS.md`）**：以宋代五大名窯釉色重新調和五行元素——**木・汝窯松青（`#366357` / `#7eb4a4`）**、**火・鈞窯赤陶（`#9f4438` / `#d4786b`）**、**土・哥窯赭陶（`#8c6844` / `#c5a17b`）**、**金・定窯素金（`#7d7054` / `#c9be9e`，與暖赭土自然區分且兼顧白紙／墨紙高辨識度）**、**水・官窯玄靛（`#3b5568` / `#83a4ba`）**；於 `globals.css` 新增 `--wuxing-wood/fire/earth/metal/water` 專屬變數與 `.wuxing-*` 器物釉色書簽類別，並使全站語意色直接對齊五行色典。
+- **可複用宋瓷五行視覺元件（`WuXingGlazePrimitives.tsx`）與總論／八字／生克輪深度整合**：打造 `WuXingBadge`（附釉色點與窯名提示）與 `WuXingBalanceRibbon`（五色宋瓷比例氣場條＋喜用高亮標記）；全面整合至 `MasterOverviewPanel`（個人宋瓷五行開運色票卡）、`BaziPanel`、`BaziNameologyTab`、`BaziDaoistLuckTab` 與 `WuXingSynergyWheel`。
+- **徹底清除引擎與工坊刺眼螢光五行色**：將 `bindruneEngine.ts`（`WUXING_THEME_COLORS`）原 `#10b981 / #f97316 / #d97706 / #e2e8f0 / #0ea5e9` 全面替換為宋代五瓷釉色，移除 `CrystalBraceletStudio` 與 `BindruneStudio` 舊版 `#64748b` 金色補丁，並對齊 `ganZhiCore.ts` 與 `NatalChartPanel` 四元素色票；升級 Test #35 鎖定五行色典與零螢光回歸（`35/35` 全數通過）。
+
 ## [2026-12-13] — `GENSHU · 天機玄樞` 宋代美學 × 日式侘寂 CIS v2.0 全面重構（《汝窯素宣》×《松煙墨硯》）
 - **根除冷暖色溫對沖與五色互打（`globals.css` + `palette.ts` + `BRAND_CIS.md`）**：建立統一溫潤色溫雙主題——**陽・汝窯素宣**（澄心堂宣紙 `#f5f1e8` × 松煙墨 `#1f1e1c` × 汝窯天青 `#2e5b55`）與 **陰・松煙墨硯**（暖松煙玄墨 `#141311` × 玄硯 `#1c1b18` × 深窯秘色天青 `#3a6e66`／`#7cb2a8`），徹底消除夜間冷藍黑與暖色面板打架，以及夜間主按鈕過亮刺眼的問題。
 - **全站收斂為「宋代汝窯天青」單一品牌主軸（`page.tsx` + `MobileBottomNav.tsx` + `BrandEmblem.tsx` + `TaijiThemeToggle.tsx` + `AppDialog.tsx`）**：頂欄主按鈕、圓相太極標誌、桌機側欄選中、手機底欄選中、彈窗單色頂線與章節綴線全面統一為 `--accent-brand` 汝窯天青，移除三色條紋與五色互搶圖示；同步修復水墨底圖因 `sepia/hue-rotate` 濾鏡導致白底泛藍灰塊的缺陷，改回純淨 `multiply` / `screen` 融紙，並強化手作宣紙與石硯 4 階有機紙肌紋理。

@@ -36,7 +36,7 @@ import { EvidenceDrawerBadge } from "@/components/common/EvidenceDrawerBadge";
 import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import { ArchivalSpecStamp } from "@/components/common/EditorialPrimitives";
 import { HumanManualCard } from "@/components/panels/overview/HumanManualCard";
-import { MINERAL_ELEMENT_SWATCH } from "@/lib/palette";
+import { WuXingBadge, WuXingBalanceRibbon } from "@/components/common/WuXingGlazePrimitives";
 import {
   AlertTriangle,
   ArrowRight,
@@ -76,8 +76,6 @@ const OVERVIEW_TABS: { key: OverviewTabKey; label: string; sub: string; icon: st
   { key: "strategy", label: "三年藍圖・四季財官", sub: "36個月演進・決策協議", icon: "crown" },
   { key: "playbook", label: "實戰清單・開運對比", sub: "四域宜忌・東西十脈圖", icon: "compass" },
 ];
-
-const EL_SWATCH = MINERAL_ELEMENT_SWATCH;
 
 function SixDimRadarChart({
   axes,
@@ -1700,29 +1698,25 @@ export function MasterOverviewPanel({
 
             {/* Lucky Elements Visual Swatch + Inline East-vs-West 6D Comparison Chart */}
             <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-              <div className="lg:col-span-6 surface-card rounded-xl p-5 space-y-3 text-xs">
-                <div className="font-serif-editorial font-bold text-base flex items-center gap-1.5 tone-gold">
-                  <Compass className="w-4 h-4" />
-                  個人五行開運色票與決策心法
+              <div className="lg:col-span-6 surface-card rounded-xl p-5 space-y-3.5 text-xs">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div className="font-serif-editorial font-bold text-base flex items-center gap-1.5 text-[var(--text-main)]">
+                    <Compass className="w-4 h-4 tone-brand" />
+                    宋瓷五行開運色票與決策心法
+                  </div>
+                  <span className="type-meta">忌神：{syn.luckyElementsGuide.jiShen.join("、")}</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   {syn.luckyElementsGuide.xiYong.map((el) => (
-                    <span
-                      key={el}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-bold ${EL_SWATCH[el].pill}`}
-                    >
-                      <span
-                        className="w-2.5 h-2.5 rounded-full border border-white/60"
-                        style={{ backgroundColor: EL_SWATCH[el].hex }}
-                      />
-                      補【{el}】· {EL_SWATCH[el].label}
-                    </span>
+                    <WuXingBadge key={el} element={el} prefix="喜用補 " showGlazeName />
                   ))}
-                  <span className="text-[11px] text-[var(--text-muted)]">
-                    忌神：{syn.luckyElementsGuide.jiShen.join("、")}
-                  </span>
                 </div>
-                <div className="space-y-1.5 leading-relaxed">
+                <WuXingBalanceRibbon
+                  elements={data.bazi.elements}
+                  xiYong={data.bazi.dayMaster.xiYong}
+                  onSelectElement={() => onNavigate("bazi")}
+                />
+                <div className="space-y-1.5 leading-relaxed pt-1">
                   <div>
                     <strong className="tone-jade">開運色系：</strong>
                     {syn.luckyElementsGuide.colors}

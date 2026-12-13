@@ -53,11 +53,11 @@ export const ZHI_ELEMENT: Record<string, ElementName> = {
 };
 
 export const ELEMENT_COLORS: Record<ElementName, string> = {
-  木: "青綠、松石、森系原木色",
-  火: "硃砂紅、暖橘、赤金與暖紫",
-  土: "米黃、赭石、卡其與大地棕",
-  金: "象牙白、月銀、香檳古金色",
-  水: "墨黑、靛藍、藏青與玄石色",
+  木: "汝窯松青（青瓷綠、苔墨、原木色）",
+  火: "鈞窯赤陶（柿渋朱紅、赤陶、暖磚色）",
+  土: "哥窯赭陶（枯茶褐、米杏、砂岩原陶色）",
+  金: "定窯素金（象牙素白、霧面香檳銀、茶金色）",
+  水: "官窯玄靛（煙嵐青、藏青藍染、松煙墨色）",
 };
 
 export const ELEMENT_DIRS: Record<ElementName, string> = {

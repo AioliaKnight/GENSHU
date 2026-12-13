@@ -421,11 +421,11 @@ export const WUXING_BLESSING_RUNES: Record<ElementName, string[]> = {
 };
 
 export const WUXING_THEME_COLORS: Record<ElementName, { primary: string; glow: string; zhDesc: string }> = {
-  木: { primary: "#10b981", glow: "#34d399", zhDesc: "生發成長・創意與貴人滋養" },
-  火: { primary: "#f97316", glow: "#fbbf24", zhDesc: "光芒動能・熱情執行與名聲曝光" },
-  土: { primary: "#d97706", glow: "#fcd34d", zhDesc: "穩健根基・資產累積與安定承載" },
-  金: { primary: "#e2e8f0", glow: "#93c5fd", zhDesc: "果斷秩序・邊界紀律與精準決策" },
-  水: { primary: "#0ea5e9", glow: "#67e8f9", zhDesc: "直覺智慧・靈活溝通與順勢財流" },
+  木: { primary: "#366357", glow: "#7eb4a4", zhDesc: "汝窯松青・生發舒展、創意與貴人調和" },
+  火: { primary: "#9f4438", glow: "#d4786b", zhDesc: "鈞窯赤陶・溫潤明曜、執行熱忱與名聲顯化" },
+  土: { primary: "#8c6844", glow: "#c5a17b", zhDesc: "哥窯赭陶・厚德承載、資產沉澱與根基安定" },
+  金: { primary: "#7d7054", glow: "#c9be9e", zhDesc: "定窯素金・清朗決斷、邊界秩序與精準收斂" },
+  水: { primary: "#3b5568", glow: "#83a4ba", zhDesc: "官窯玄靛・靜水深流、直覺洞察與靈活通變" },
 };
 
 /** 6 Curated Popular Tattoo & Blessing Bindrune Presets */

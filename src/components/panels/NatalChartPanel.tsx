@@ -38,32 +38,32 @@ import {
 } from "lucide-react";
 
 const ZODIAC_RING = [
-  { name: "牡羊座", short: "牡羊", symbol: "♈\uFE0E", element: "火" as const, modality: "開創" as const, color: "var(--accent-cinnabar)", tint: "rgba(166, 44, 34, 0.08)" },
-  { name: "金牛座", short: "金牛", symbol: "♉\uFE0E", element: "土" as const, modality: "固定" as const, color: "var(--accent-ochre)", tint: "rgba(138, 75, 22, 0.08)" },
-  { name: "雙子座", short: "雙子", symbol: "♊\uFE0E", element: "風" as const, modality: "變動" as const, color: "var(--accent-cyan)", tint: "rgba(37, 79, 122, 0.08)" },
-  { name: "巨蟹座", short: "巨蟹", symbol: "♋\uFE0E", element: "水" as const, modality: "開創" as const, color: "var(--accent-jade)", tint: "rgba(27, 102, 79, 0.08)" },
-  { name: "獅子座", short: "獅子", symbol: "♌\uFE0E", element: "火" as const, modality: "固定" as const, color: "var(--accent-cinnabar)", tint: "rgba(166, 44, 34, 0.08)" },
-  { name: "處女座", short: "處女", symbol: "♍\uFE0E", element: "土" as const, modality: "變動" as const, color: "var(--accent-ochre)", tint: "rgba(138, 75, 22, 0.08)" },
-  { name: "天秤座", short: "天秤", symbol: "♎\uFE0E", element: "風" as const, modality: "開創" as const, color: "var(--accent-cyan)", tint: "rgba(37, 79, 122, 0.08)" },
-  { name: "天蠍座", short: "天蠍", symbol: "♏\uFE0E", element: "水" as const, modality: "固定" as const, color: "var(--accent-jade)", tint: "rgba(27, 102, 79, 0.08)" },
-  { name: "射手座", short: "射手", symbol: "♐\uFE0E", element: "火" as const, modality: "變動" as const, color: "var(--accent-cinnabar)", tint: "rgba(166, 44, 34, 0.08)" },
-  { name: "摩羯座", short: "摩羯", symbol: "♑\uFE0E", element: "土" as const, modality: "開創" as const, color: "var(--accent-ochre)", tint: "rgba(138, 75, 22, 0.08)" },
-  { name: "水瓶座", short: "水瓶", symbol: "♒\uFE0E", element: "風" as const, modality: "固定" as const, color: "var(--accent-cyan)", tint: "rgba(37, 79, 122, 0.08)" },
-  { name: "雙魚座", short: "雙魚", symbol: "♓\uFE0E", element: "水" as const, modality: "變動" as const, color: "var(--accent-jade)", tint: "rgba(27, 102, 79, 0.08)" },
+  { name: "牡羊座", short: "牡羊", symbol: "♈\uFE0E", element: "火" as const, modality: "開創" as const, color: "var(--wuxing-fire)", tint: "var(--wuxing-fire-bg)" },
+  { name: "金牛座", short: "金牛", symbol: "♉\uFE0E", element: "土" as const, modality: "固定" as const, color: "var(--wuxing-earth)", tint: "var(--wuxing-earth-bg)" },
+  { name: "雙子座", short: "雙子", symbol: "♊\uFE0E", element: "風" as const, modality: "變動" as const, color: "var(--wuxing-water)", tint: "var(--wuxing-water-bg)" },
+  { name: "巨蟹座", short: "巨蟹", symbol: "♋\uFE0E", element: "水" as const, modality: "開創" as const, color: "var(--wuxing-wood)", tint: "var(--wuxing-wood-bg)" },
+  { name: "獅子座", short: "獅子", symbol: "♌\uFE0E", element: "火" as const, modality: "固定" as const, color: "var(--wuxing-fire)", tint: "var(--wuxing-fire-bg)" },
+  { name: "處女座", short: "處女", symbol: "♍\uFE0E", element: "土" as const, modality: "變動" as const, color: "var(--wuxing-earth)", tint: "var(--wuxing-earth-bg)" },
+  { name: "天秤座", short: "天秤", symbol: "♎\uFE0E", element: "風" as const, modality: "開創" as const, color: "var(--wuxing-water)", tint: "var(--wuxing-water-bg)" },
+  { name: "天蠍座", short: "天蠍", symbol: "♏\uFE0E", element: "水" as const, modality: "固定" as const, color: "var(--wuxing-wood)", tint: "var(--wuxing-wood-bg)" },
+  { name: "射手座", short: "射手", symbol: "♐\uFE0E", element: "火" as const, modality: "變動" as const, color: "var(--wuxing-fire)", tint: "var(--wuxing-fire-bg)" },
+  { name: "摩羯座", short: "摩羯", symbol: "♑\uFE0E", element: "土" as const, modality: "開創" as const, color: "var(--wuxing-earth)", tint: "var(--wuxing-earth-bg)" },
+  { name: "水瓶座", short: "水瓶", symbol: "♒\uFE0E", element: "風" as const, modality: "固定" as const, color: "var(--wuxing-water)", tint: "var(--wuxing-water-bg)" },
+  { name: "雙魚座", short: "雙魚", symbol: "♓\uFE0E", element: "水" as const, modality: "變動" as const, color: "var(--wuxing-wood)", tint: "var(--wuxing-wood-bg)" },
 ];
 
 const EL_BAR: Record<"火" | "土" | "風" | "水", string> = {
-  火: "bg-[var(--accent-cinnabar)]",
-  土: "bg-[#8a4b16]",
-  風: "bg-[var(--accent-cyan)]",
-  水: "bg-[var(--accent-jade)]",
+  火: "bg-[var(--wuxing-fire)]",
+  土: "bg-[var(--wuxing-earth)]",
+  風: "bg-[var(--wuxing-water)]",
+  水: "bg-[var(--wuxing-wood)]",
 };
 
 const EL_PILL: Record<"火" | "土" | "風" | "水", string> = {
-  火: "pill-cinnabar",
-  土: "pill-ochre",
-  風: "pill-indigo",
-  水: "pill-jade",
+  火: "wuxing-fire",
+  土: "wuxing-earth",
+  風: "wuxing-water",
+  水: "wuxing-wood",
 };
 
 type AspectFilter = "all" | "focused" | "harmony" | "tension";

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import type { ElementName } from "@/lib/types";
 import { WUXING_THEME_COLORS } from "@/lib/engines/bindruneEngine";
+import { WUXING_SONG_GLAZE } from "@/lib/palette";
 import {
   computeBraceletBeadCount,
   CRYSTAL_BY_ID,
@@ -532,13 +533,7 @@ export function CrystalBraceletStudio({
                           {crystal.nameZh}
                         </span>
                         <span
-                          className="text-[10.5px] px-1.5 py-0.5 rounded-full font-bold text-white"
-                          style={{
-                            backgroundColor:
-                              crystal.wuxing === "金"
-                                ? "#64748b"
-                                : WUXING_THEME_COLORS[crystal.wuxing].primary,
-                          }}
+                          className={`text-[10.5px] px-1.5 py-0.5 rounded-md font-semibold ${WUXING_SONG_GLAZE[crystal.wuxing].pillClass}`}
                         >
                           補{crystal.wuxing}
                         </span>
@@ -607,13 +602,8 @@ export function CrystalBraceletStudio({
                         {c.nameZh}
                       </div>
                       <div
-                        className="text-[10.5px] font-bold"
-                        style={{
-                          color:
-                            c.wuxing === "金"
-                              ? "#64748b"
-                              : WUXING_THEME_COLORS[c.wuxing].primary,
-                        }}
+                        className="text-[10.5px] font-semibold"
+                        style={{ color: WUXING_SONG_GLAZE[c.wuxing].cssVar }}
                       >
                         補{c.wuxing} · {c.blessing.split("、")[0]}
                       </div>

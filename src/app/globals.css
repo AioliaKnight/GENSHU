@@ -25,22 +25,34 @@
   --accent-brand: #2e5b55;
   --accent-brand-bg: rgba(46, 91, 85, 0.08);
 
-  /* Harmonized Muted Song Ceramic Glazes (All same calm saturation family) */
-  --accent-jade: #2e5b55;         /* 汝窯天青 Song Ru-Ware Celadon */
-  --accent-jade-bg: rgba(46, 91, 85, 0.075);
-  --accent-gold: #8b6f47;         /* 枯茶古銅 Quiet Tea-Bronze */
-  --accent-gold-bg: rgba(139, 111, 71, 0.075);
-  --accent-cinnabar: #9c3d32;     /* 泥金古朱 Isolated Antique Seal (<= 5%) */
-  --accent-cinnabar-bg: rgba(156, 61, 50, 0.07);
-  --accent-cyan: #465d6e;         /* 煙嵐黛灰青 Muted Misty Slate-Blue */
-  --accent-cyan-bg: rgba(70, 93, 110, 0.075);
-  --accent-indigo: var(--accent-cyan);
-  --accent-indigo-bg: var(--accent-cyan-bg);
+  /* Song Dynasty Five-Kiln Five-Element Glazes (宋代五瓷・五行色典 — Yang) */
+  --wuxing-wood: #366357;         /* 木：汝窯松青 Ru-Celadon Pine */
+  --wuxing-wood-bg: rgba(54, 99, 87, 0.075);
+  --wuxing-fire: #9f4438;         /* 火：鈞窯赤陶 Jun-Kiln Terracotta */
+  --wuxing-fire-bg: rgba(159, 68, 56, 0.072);
+  --wuxing-earth: #8c6844;        /* 土：哥窯赭陶 Ge-Kiln Warm Ochre */
+  --wuxing-earth-bg: rgba(140, 104, 68, 0.078);
+  --wuxing-metal: #7d7054;        /* 金：定窯素金 Ding-Kiln Pale Brass (cool pewter-gold, distinct from Earth) */
+  --wuxing-metal-bg: rgba(125, 112, 84, 0.08);
+  --wuxing-water: #3b5568;        /* 水：官窯玄靛 Guan-Kiln Misty Ink-Blue */
+  --wuxing-water-bg: rgba(59, 85, 104, 0.075);
+
+  /* Harmonized Muted Song Ceramic Glazes (Unified with Five-Element System) */
+  --accent-jade: var(--wuxing-wood);
+  --accent-jade-bg: var(--wuxing-wood-bg);
+  --accent-gold: var(--wuxing-metal);
+  --accent-gold-bg: var(--wuxing-metal-bg);
+  --accent-cinnabar: var(--wuxing-fire);
+  --accent-cinnabar-bg: var(--wuxing-fire-bg);
+  --accent-cyan: var(--wuxing-water);
+  --accent-cyan-bg: var(--wuxing-water-bg);
+  --accent-indigo: var(--wuxing-water);
+  --accent-indigo-bg: var(--wuxing-water-bg);
   --bg-elevated: var(--bg-card-elevated);
   --bg-muted: var(--bg-track);
   --border-soft: var(--border-subtle);
-  --accent-ochre: #8c623e;        /* 粗陶茶褐 Raw Ceramic Ochre */
-  --accent-ochre-bg: rgba(140, 98, 62, 0.075);
+  --accent-ochre: var(--wuxing-earth);
+  --accent-ochre-bg: var(--wuxing-earth-bg);
 
   /* Yang Primary Action: Song Ru-Ware Celadon */
   --btn-primary-bg: #2e5b55;
@@ -73,22 +85,34 @@
   --accent-brand: #7cb2a8;
   --accent-brand-bg: rgba(124, 178, 168, 0.11);
 
-  /* Quiet Luminous Song Glazes on Warm Obsidian */
-  --accent-jade: #7cb2a8;         /* 秘色青瓷 Luminous Ru-Celadon */
-  --accent-jade-bg: rgba(124, 178, 168, 0.10);
-  --accent-gold: #c4aa80;         /* 淡月茶金 Pale Tea Gold */
-  --accent-gold-bg: rgba(196, 170, 128, 0.10);
-  --accent-cinnabar: #cf6f62;     /* 暗陶朱 Muted Clay Vermilion */
-  --accent-cinnabar-bg: rgba(207, 111, 98, 0.10);
-  --accent-cyan: #8aa4b5;         /* 煙青灰藍 Misty Slate Blue */
-  --accent-cyan-bg: rgba(138, 164, 181, 0.10);
-  --accent-indigo: var(--accent-cyan);
-  --accent-indigo-bg: var(--accent-cyan-bg);
+  /* Song Dynasty Five-Kiln Five-Element Glazes (宋代五瓷・五行色典 — Yin) */
+  --wuxing-wood: #7eb4a4;         /* 木：秘色松青 Luminous Ru-Celadon */
+  --wuxing-wood-bg: rgba(126, 180, 164, 0.10);
+  --wuxing-fire: #d4786b;         /* 火：暗陶朱 Muted Clay Vermilion */
+  --wuxing-fire-bg: rgba(212, 120, 107, 0.10);
+  --wuxing-earth: #c5a17b;        /* 土：暖陶土 Warm Clay Ochre */
+  --wuxing-earth-bg: rgba(197, 161, 123, 0.10);
+  --wuxing-metal: #c9be9e;        /* 金：月白素金 Moonlit Silver Brass */
+  --wuxing-metal-bg: rgba(201, 190, 158, 0.10);
+  --wuxing-water: #83a4ba;        /* 水：煙嵐寒青 Misty Mountain Ink-Blue */
+  --wuxing-water-bg: rgba(131, 164, 186, 0.10);
+
+  /* Quiet Luminous Song Glazes on Warm Obsidian (Unified with Five-Element System) */
+  --accent-jade: var(--wuxing-wood);
+  --accent-jade-bg: var(--wuxing-wood-bg);
+  --accent-gold: var(--wuxing-metal);
+  --accent-gold-bg: var(--wuxing-metal-bg);
+  --accent-cinnabar: var(--wuxing-fire);
+  --accent-cinnabar-bg: var(--wuxing-fire-bg);
+  --accent-cyan: var(--wuxing-water);
+  --accent-cyan-bg: var(--wuxing-water-bg);
+  --accent-indigo: var(--wuxing-water);
+  --accent-indigo-bg: var(--wuxing-water-bg);
   --bg-elevated: var(--bg-card-elevated);
   --bg-muted: var(--bg-track);
   --border-soft: var(--border-subtle);
-  --accent-ochre: #c29b78;        /* 暖陶土 Warm Clay Ochre */
-  --accent-ochre-bg: rgba(194, 155, 120, 0.10);
+  --accent-ochre: var(--wuxing-earth);
+  --accent-ochre-bg: var(--wuxing-earth-bg);
 
   /* Yin Primary Action: Deep Kiln Celadon (Calm, dignified — never glaring yellow!) */
   --btn-primary-bg: #3a6e66;
@@ -551,6 +575,46 @@ a,
   background-color: var(--accent-ochre-bg);
   color: var(--accent-ochre);
   border: 1px solid color-mix(in srgb, var(--accent-ochre) 24%, transparent);
+}
+
+/* =========================================================================
+   SONG FIVE-KILN WUXING GLAZE CLASSES (宋代五瓷・五行專屬器物色標)
+   First-class semantic chips & glyph seals for 木・火・土・金・水
+   ========================================================================= */
+.wuxing-wood,
+.wuxing-fire,
+.wuxing-earth,
+.wuxing-metal,
+.wuxing-water {
+  letter-spacing: 0.03em;
+  box-shadow: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.wuxing-wood {
+  background-color: var(--wuxing-wood-bg);
+  color: var(--wuxing-wood);
+  border: 1px solid color-mix(in srgb, var(--wuxing-wood) 28%, transparent);
+}
+.wuxing-fire {
+  background-color: var(--wuxing-fire-bg);
+  color: var(--wuxing-fire);
+  border: 1px solid color-mix(in srgb, var(--wuxing-fire) 28%, transparent);
+}
+.wuxing-earth {
+  background-color: var(--wuxing-earth-bg);
+  color: var(--wuxing-earth);
+  border: 1px solid color-mix(in srgb, var(--wuxing-earth) 28%, transparent);
+}
+.wuxing-metal {
+  background-color: var(--wuxing-metal-bg);
+  color: var(--wuxing-metal);
+  border: 1px solid color-mix(in srgb, var(--wuxing-metal) 30%, transparent);
+}
+.wuxing-water {
+  background-color: var(--wuxing-water-bg);
+  color: var(--wuxing-water);
+  border: 1px solid color-mix(in srgb, var(--wuxing-water) 28%, transparent);
 }
 
 /* Tier 0: Quiet Neutral Washi Slip (素箋中性書簽 — default for 60%+ info labels) */

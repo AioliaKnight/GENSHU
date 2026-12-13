@@ -31,6 +31,7 @@ import {
   type BindruneLayout,
   type BindruneStyle,
 } from "@/lib/engines/bindruneEngine";
+import { WUXING_SONG_GLAZE } from "@/lib/palette";
 
 interface BindruneStudioProps {
   userName?: string;
@@ -901,13 +902,7 @@ export function BindruneStudio({
                           {rune.nameEn} · {rune.nameZh.split("（")[0]}
                         </span>
                         <span
-                          className="text-[10.5px] px-1.5 py-0.5 rounded-full font-bold text-white"
-                          style={{
-                            backgroundColor:
-                              meta.wuxing === "金"
-                                ? "#64748b"
-                                : WUXING_THEME_COLORS[meta.wuxing].primary,
-                          }}
+                          className={`text-[10.5px] px-1.5 py-0.5 rounded-md font-semibold ${WUXING_SONG_GLAZE[meta.wuxing].pillClass}`}
                         >
                           補{meta.wuxing}
                         </span>
@@ -1079,13 +1074,8 @@ export function BindruneStudio({
                     <div className="text-lg font-bold leading-none">{r.glyph}</div>
                     <div className="text-[10.5px] font-bold truncate mt-1">{r.nameEn}</div>
                     <div
-                      className="text-[8.5px] font-bold"
-                      style={{
-                        color:
-                          meta.wuxing === "金"
-                            ? "#64748b"
-                            : WUXING_THEME_COLORS[meta.wuxing].primary,
-                      }}
+                      className="text-[10px] font-semibold"
+                      style={{ color: WUXING_SONG_GLAZE[meta.wuxing].cssVar }}
                     >
                       補{meta.wuxing}
                     </div>
