@@ -118,6 +118,10 @@ const CrystalAmuletPage = dynamic(
   () => import("@/components/panels/CrystalAmuletPage").then((m) => m.CrystalAmuletPage),
   { loading: () => <PanelLoadingSkeleton /> }
 );
+const BindruneAtelierPage = dynamic(
+  () => import("@/components/panels/BindruneAtelierPage").then((m) => m.BindruneAtelierPage),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
 const NamingStudioPage = dynamic(
   () => import("@/components/panels/NamingStudioPage").then((m) => m.NamingStudioPage),
   { loading: () => <PanelLoadingSkeleton /> }
@@ -725,7 +729,7 @@ export default function HomePage() {
 
   const tierLabel = tier === "master" ? "Master" : tier === "pro" ? "Pro" : "免費版";
   const inOverviewGroup = activeTab === "overview" || activeTab === "personal" || activeTab === "cross";
-  const inUtilityGroup = activeTab === "kline" || activeTab === "timing" || activeTab === "tarot" || activeTab === "runes" || activeTab === "liuyao" || activeTab === "compat" || activeTab === "tools" || activeTab === "crystal" || activeTab === "naming";
+  const inUtilityGroup = activeTab === "kline" || activeTab === "timing" || activeTab === "tarot" || activeTab === "runes" || activeTab === "liuyao" || activeTab === "compat" || activeTab === "tools" || activeTab === "crystal" || activeTab === "bindrune" || activeTab === "naming";
   const activeTabMeta = DESKTOP_TABS.find((t) => t.key === activeTab);
 
   return (
@@ -1407,6 +1411,12 @@ export default function HomePage() {
                   )}
                   {activeTab === "crystal" && (
                     <CrystalAmuletPage
+                      userName={currentInput.name}
+                      data={analysis}
+                    />
+                  )}
+                  {activeTab === "bindrune" && (
+                    <BindruneAtelierPage
                       userName={currentInput.name}
                       data={analysis}
                     />

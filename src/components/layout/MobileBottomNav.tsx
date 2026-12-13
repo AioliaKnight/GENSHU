@@ -51,6 +51,7 @@ export type TabKey =
   | "compat"
   | "tools"
   | "crystal"
+  | "bindrune"
   | "naming";
 
 export interface NavItemConfig {
@@ -183,7 +184,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
         key: "runes",
         label: "盧恩符文",
         shortLabel: "盧恩",
-        desc: "北歐古弗薩克 24 符文・生命靈數・合體盧恩刺青與鎖屏",
+        desc: "北歐古弗薩克 24 符文神諭占卜・本命半月符・生命靈數",
         icon: Sparkles,
       },
       {
@@ -235,7 +236,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     id: "atelier",
     code: "06",
     group: "開運造物・命名工坊",
-    subtitle: "五行水晶手串客製・新生兒取名與改名評測",
+    subtitle: "五行水晶手串・合體盧恩刺青鎖屏・新生兒取名",
     items: [
       {
         key: "crystal",
@@ -243,6 +244,13 @@ export const NAV_GROUPS: NavGroupConfig[] = [
         shortLabel: "水晶",
         desc: "依喜用五行客製 15 種天然礦石手串・符文吊墜規格卡",
         icon: Gem,
+      },
+      {
+        key: "bindrune",
+        label: "符印鎖屏",
+        shortLabel: "符印",
+        desc: "北歐合體盧恩刺青線稿・燙金護符與手機開運鎖屏",
+        icon: Wand2,
       },
       {
         key: "naming",
@@ -350,7 +358,7 @@ const MOBILE_PRIMARY_TABS: MobileDockSlot[] = [
     shortLabel: "西方",
     title: "西方五脈・星曆與能量",
     subtitle: "NASA 星曆、人類圖、卡巴拉、塔羅盧恩與水晶",
-    matchKeys: ["natal", "humandesign", "kabbalah", "tarot", "runes", "crystal"],
+    matchKeys: ["natal", "humandesign", "kabbalah", "tarot", "runes", "crystal", "bindrune"],
     icon: Orbit,
     sections: [
       {
@@ -362,8 +370,8 @@ const MOBILE_PRIMARY_TABS: MobileDockSlot[] = [
       {
         code: "04–06",
         title: "西方占決・符印與水晶",
-        subtitle: "偉特塔羅 × 北歐盧恩 × 開運水晶手串",
-        keys: ["tarot", "runes", "crystal"],
+        subtitle: "偉特塔羅 × 北歐盧恩 × 水晶與符印鎖屏",
+        keys: ["tarot", "runes", "crystal", "bindrune"],
       },
     ],
   },
@@ -378,6 +386,7 @@ const DRAWER_MATCH_KEYS: TabKey[] = [
   "compat",
   "tools",
   "crystal",
+  "bindrune",
   "naming",
 ];
 
@@ -531,7 +540,7 @@ export function MobileBottomNav({
                       )}
                     </div>
                     <p className="text-[11px] text-[var(--text-muted)] mt-1 truncate">
-                      {activeSlot ? activeSlot.subtitle : "六層十八卷典籍工坊・快速切換模組"}
+                      {activeSlot ? activeSlot.subtitle : "六層十九卷典籍工坊・快速切換模組"}
                     </p>
                   </div>
                 </div>
@@ -578,7 +587,7 @@ export function MobileBottomNav({
                   >
                     <span className="inline-flex items-center gap-2">
                       <LayoutGrid className="w-3.5 h-3.5 tone-gold" />
-                      瀏覽全站六層十八卷完整索引
+                      瀏覽全站六層十九卷完整索引
                     </span>
                     <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                   </button>

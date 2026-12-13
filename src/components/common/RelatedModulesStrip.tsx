@@ -119,14 +119,14 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
     ],
   },
   runes: {
-    eyebrow: "三大占決與開運造物互參・盧恩 × 開運水晶 × 塔羅",
-    comparisonTitle: "盧恩符文 vs 偉特塔羅：盧恩直指「行動核心與合體符印」，塔羅展開「完整情節與心理層次」",
+    eyebrow: "三大占決與開運造物互參・盧恩 × 符印鎖屏 × 開運水晶",
+    comparisonTitle: "盧恩符文 vs 符印鎖屏：盧恩專精「24 古符占卜與生命靈數」，符印鎖屏專精「合體盧恩刺青與手機桌布」",
     comparisonNote:
-      "聚焦北歐古弗薩克 24 符文占卜、生命靈數與合體盧恩刺青／鎖屏；若想依八字喜用客製實體配戴的五行水晶手串，可直接前往「開運水晶」工坊。",
+      "抽完古弗薩克符文確認行動方向後，可前往「符印鎖屏」將守護符文製成專屬刺青線稿或手機鎖屏，或到「開運水晶」客製五行礦石手串。",
     links: [
+      { target: "bindrune", title: "符印鎖屏", badge: "合體盧恩", reason: "將本命半月符與守護符文合成刺青線稿與高解析手機鎖屏" },
       { target: "crystal", title: "開運水晶", badge: "五行手串", reason: "依八字喜用神與符文吊墜客製 15 種天然礦石開運手串" },
       { target: "tarot", title: "偉特塔羅", badge: "細節脈絡", reason: "以 78 張牌陣與榮格原型展開更細膩的局勢分析" },
-      { target: "liuyao", title: "六爻占決", badge: "東方印證", reason: "以京房六爻納甲與大六壬交叉確認重大決策的吉凶與時機" },
     ],
   },
   iching: {
@@ -196,14 +196,25 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
     ],
   },
   crystal: {
-    eyebrow: "開運造物互參・五行水晶 × 八字喜用 × 合體盧恩",
+    eyebrow: "開運造物互參・五行水晶 × 符印鎖屏 × 八字喜用",
     comparisonTitle: "開運水晶工坊：將八字喜用五行化為日常隨身配戴的礦石能量配置",
     comparisonNote:
-      "配珠方案自動對齊你的八字四參合喜用神與偏弱五行；可搭配「盧恩符文」生成專屬合體盧恩鎖屏，或至「奇門風水」同步佈局居家方位。",
+      "配珠方案自動對齊你的八字四參合喜用神與偏弱五行；可搭配「符印鎖屏」生成與吊墜呼應的專屬手機開運桌布，或至「奇門風水」佈局居家方位。",
     links: [
+      { target: "bindrune", title: "符印鎖屏", badge: "同頻符印", reason: "設計與水晶吊墜呼應的個人化合體盧恩刺青與手機鎖屏" },
       { target: "bazi", title: "八字姓名", badge: "喜用依據", reason: "核對水晶手串所採用的四參合喜用五行與調候建議" },
-      { target: "runes", title: "盧恩符文", badge: "合體符印", reason: "設計與水晶吊墜呼應的個人化合體盧恩刺青與手機鎖屏" },
       { target: "tools", title: "奇門風水", badge: "空間補運", reason: "將同一套喜用五行延伸至居家與辦公桌九宮方位" },
+    ],
+  },
+  bindrune: {
+    eyebrow: "開運造物互參・合體盧恩 × 開運水晶 × 盧恩占卜",
+    comparisonTitle: "符印鎖屏工坊：融合北歐 Bandrúnir 共柱符文與東方八字喜用的隨身視覺護符",
+    comparisonNote:
+      "製作完成專屬合體盧恩刺青線稿或手機鎖屏後，可搭配「開運水晶」客製同主題五行礦石手串，或回到「盧恩符文」查閱 24 枚古符原典。",
+    links: [
+      { target: "crystal", title: "開運水晶", badge: "五行手串", reason: "搭配同一套喜用五行與符文吊墜客製實體礦石手串" },
+      { target: "runes", title: "盧恩符文", badge: "符文原典", reason: "查閱 24 枚古弗薩克符文古詩原意或進行三石神諭占卜" },
+      { target: "bazi", title: "八字姓名", badge: "喜用校準", reason: "檢視符印五行配色所對齊的四參合喜用神" },
     ],
   },
   naming: {

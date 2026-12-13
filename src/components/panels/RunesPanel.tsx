@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import dynamic from "next/dynamic";
 import type {
   BirthRuneProfile,
   DrawnRuneItem,
@@ -20,11 +19,6 @@ import {
 import { readStorage, STORAGE_KEYS, writeStorage } from "@/lib/storage";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
-const BindruneStudio = dynamic(
-  () => import("./BindruneStudio").then((m) => m.BindruneStudio),
-  { ssr: false }
-);
-
 import {
   BookOpen,
   Check,
@@ -37,7 +31,6 @@ import {
   Scale,
   ShieldCheck,
   Sparkles,
-  Wand2,
 } from "lucide-react";
 
 const SAMPLE_RUNE_QUESTIONS = [
@@ -148,7 +141,6 @@ export function RunesPanel({
   baziWeakElements?: ElementName[];
   userName?: string;
 }) {
-  const [runeViewMode, setRuneViewMode] = useState<"divination" | "bindrune">("divination");
   const [spreadId, setSpreadId] = useState<RuneSpreadId>("norns");
   const [question, setQuestion] = useState(SAMPLE_RUNE_QUESTIONS[0]);
   const [allowMerkstave, setAllowMerkstave] = useState(true);
@@ -346,52 +338,7 @@ export function RunesPanel({
         </section>
       )}
 
-      {/* Runes Feature Switcher: Divination vs Bindrune Tattoo Atelier */}
-      <div className="segmented-track rounded-lg p-1 grid grid-cols-1 sm:grid-cols-2 gap-1">
-        <button
-          type="button"
-          onClick={() => setRuneViewMode("divination")}
-          className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
-            runeViewMode === "divination"
-              ? "btn-imperial"
-              : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-          }`}
-        >
-          <Dices className="w-4 h-4 shrink-0" />
-          盧恩神諭占卜
-        </button>
-        <button
-          type="button"
-          onClick={() => setRuneViewMode("bindrune")}
-          className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
-            runeViewMode === "bindrune"
-              ? "btn-imperial"
-              : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-          }`}
-        >
-          <Wand2 className="w-4 h-4 shrink-0" />
-          組合刺青＆開運鎖屏
-          <span
-            className={`text-[10.5px] px-1.5 py-0.5 rounded border hidden lg:inline ${
-              runeViewMode === "bindrune"
-                ? "bg-white/20 text-[var(--btn-primary-text)] border-white/30"
-                : "tag-neutral"
-            }`}
-          >
-            Bindrune
-          </span>
-        </button>
-      </div>
 
-      {runeViewMode === "bindrune" ? (
-        <BindruneStudio
-          userName={userName}
-          birthRune={birthRune}
-          baziXiYong={baziXiYong}
-          baziWeakElements={baziWeakElements}
-        />
-      ) : (
-      <>
       {/* Spread Controls */}
       <section className="surface-card rounded-xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -870,8 +817,6 @@ export function RunesPanel({
           </div>
         )}
       </section>
-      </>
-      )}
     </div>
   );
 }

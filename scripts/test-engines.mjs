@@ -927,7 +927,7 @@ await test("28. Four-Layer Information Architecture & Navigation Hierarchy Integ
     "overview", "cross", "personal",
     "bazi", "ziwei", "iching",
     "natal", "humandesign", "kabbalah",
-    "tarot", "runes", "liuyao", "kline", "timing", "compat", "tools", "crystal", "naming",
+    "tarot", "runes", "liuyao", "kline", "timing", "compat", "tools", "crystal", "bindrune", "naming",
   ];
   for (const k of expectedKeys) {
     assert.ok(navSrc.includes(`key: "${k}"`), `Navigation hierarchy must include module key: ${k}`);
@@ -1451,7 +1451,7 @@ await test("38. Information Architecture v4.0: Independent Tarot/Runes & Compat/
     "bazi", "ziwei", "iching",
     "natal", "humandesign", "kabbalah",
     "tarot", "runes", "liuyao",
-    "kline", "timing", "compat", "tools", "crystal", "naming",
+    "kline", "timing", "compat", "tools", "crystal", "bindrune", "naming",
   ];
   for (const tab of expectedTabs) {
     assert.ok(relSrc.includes(`  ${tab}: {`), `RelatedModulesStrip must define cross-navigation for tab: ${tab}`);
@@ -1463,12 +1463,13 @@ await test("38. Information Architecture v4.0: Independent Tarot/Runes & Compat/
   assert.ok(pageSrc.includes('activeTab === "timing"'), "page.tsx must render independent timing page");
   assert.ok(pageSrc.includes('activeTab === "compat"'), "page.tsx must render independent compat page");
   assert.ok(pageSrc.includes('activeTab === "crystal"'), "page.tsx must render independent crystal page");
+  assert.ok(pageSrc.includes('activeTab === "bindrune"'), "page.tsx must render independent bindrune page");
   assert.ok(pageSrc.includes('activeTab === "naming"'), "page.tsx must render independent naming page");
   assert.ok(pageSrc.includes('urlOracle === "runes"') && pageSrc.includes('urlSub === "compat_timing"'), "page.tsx must preserve legacy deep-link compatibility");
   assert.ok(pageSrc.includes("<RelatedModulesStrip"), "page.tsx must render RelatedModulesStrip");
 
   const sitemapSrc = fs.readFileSync(path.join(process.cwd(), "src/app/sitemap.ts"), "utf8");
-  assert.ok(sitemapSrc.includes("?tab=runes") && sitemapSrc.includes("?tab=timing") && sitemapSrc.includes("?tab=compat") && sitemapSrc.includes("?tab=crystal") && sitemapSrc.includes("?tab=naming"), "sitemap.ts must expose canonical ?tab=runes, ?tab=timing, ?tab=compat, ?tab=crystal and ?tab=naming");
+  assert.ok(sitemapSrc.includes("?tab=runes") && sitemapSrc.includes("?tab=timing") && sitemapSrc.includes("?tab=compat") && sitemapSrc.includes("?tab=crystal") && sitemapSrc.includes("?tab=bindrune") && sitemapSrc.includes("?tab=naming"), "sitemap.ts must expose canonical ?tab=runes, ?tab=timing, ?tab=compat, ?tab=crystal and ?tab=naming");
   assert.ok(!sitemapSrc.includes("oracle=runes"), "sitemap.ts must not contain legacy oracle=runes query");
 });
 

@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "?tab=compat",
     "?tab=tools",
     "?tab=crystal",
+    "?tab=bindrune",
     "?tab=naming",
   ];
   return tabs.map((suffix, idx) => ({
