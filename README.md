@@ -1,11 +1,11 @@
-# 天機玄樞 · MingLi Studio
+# GENSHU · 天機玄樞
 
 **人類原廠使用說明書｜東西十脈科學與古典交叉論證商業平台**  
 *The Human Operating Manual — East-West Scientific & Classical Synthesis*
 
-> **品牌核心宗旨**：命理不是宿命論的劇本，而是一本結合**天文曆法科學**與**千年古典實證**的「人類出廠使用說明書」。天機玄樞將東方五脈與西方五脈置於同一套確定性運算座標中——透過比較東西方體系的**共通之處（原廠核心天賦）**與**矛盾張力（內在成長與心靈修煉題）**，幫助使用者更客觀地認識出廠設定、提升自我覺察與心靈層次。
+> **品牌核心宗旨**：命理不是宿命論的劇本，而是一本結合**天文曆法科學**與**千年古典實證**的「人類出廠使用說明書」。天機玄樞（**GENSHU**）將東方五脈與西方五脈置於同一套確定性運算座標中——透過比較東西方體系的**共通之處（原廠核心天賦）**與**矛盾張力（內在成長與心靈修煉題）**，幫助使用者更客觀地認識出廠設定、提升自我覺察與心靈層次。
 
-> **文件與工程規範中心**：[系統架構白皮書 (`ARCHITECTURE.md`)](./ARCHITECTURE.md) ｜ [工程協作規範 (`CONTRIBUTING.md`)](./CONTRIBUTING.md) ｜ [AI 代理契約 (`AGENTS.md`)](./AGENTS.md) ｜ [版本更新日誌 (`CHANGELOG.md`)](./CHANGELOG.md) ｜ [環境變數範本 (`.env.example`)](./.env.example) ｜ [核心 Skill (`SKILL.md`)](./skills/mingli-unified/SKILL.md)
+> **文件與工程規範中心**：[品牌企業識別系統 (`BRAND_CIS.md`)](./BRAND_CIS.md) ｜ [系統架構白皮書 (`ARCHITECTURE.md`)](./ARCHITECTURE.md) ｜ [工程協作規範 (`CONTRIBUTING.md`)](./CONTRIBUTING.md) ｜ [AI 代理契約 (`AGENTS.md`)](./AGENTS.md) ｜ [版本更新日誌 (`CHANGELOG.md`)](./CHANGELOG.md) ｜ [環境變數範本 (`.env.example`)](./.env.example) ｜ [核心 Skill (`SKILL.md`)](./skills/mingli-unified/SKILL.md)
 
 ---
 

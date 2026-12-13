@@ -1,94 +1,93 @@
 @import "tailwindcss";
 
 /* =========================================================================
-   THEME 1 (DEFAULT): 月白宣紙 · Neo-Oriental Editorial Gallery (Day Mode)
-   Airy warm alabaster canvas, crisp ink typography & refined mineral accents
+   THEME 1 (DEFAULT · 陽 YANG): 素白宣紙 · Flat Wabi-Sabi Sumi Paper
+   Strict 90 / 8 / 2 monochrome-first palette — zero gradients, zero shadows
    ========================================================================= */
 :root {
   --font-sans-tc: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
-  --bg-page: #f7f4ee;
-  --bg-glow:
-    radial-gradient(ellipse 80% 45% at 15% -5%, rgba(186, 144, 78, 0.08), transparent 62%),
-    radial-gradient(ellipse 70% 40% at 88% 0%, rgba(181, 51, 42, 0.045), transparent 58%);
-  --bg-card: #ffffff;
-  --bg-card-elevated: #f2eee7;
-  --bg-track: rgba(28, 25, 23, 0.09);
-  --border-subtle: rgba(28, 25, 23, 0.09);
-  --border-strong: rgba(28, 25, 23, 0.18);
+  --bg-page: #f3efe6;
+  --bg-glow: none;
+  --bg-card: #faf8f3;
+  --bg-card-elevated: #ebe6db;
+  --bg-track: rgba(25, 24, 22, 0.08);
+  --border-subtle: rgba(25, 24, 22, 0.11);
+  --border-strong: rgba(25, 24, 22, 0.24);
 
-  /* Crisp Warm Charcoal Ink (WCAG AAA contrast) */
-  --text-main: #1c1917;
-  --text-muted: #6b6257;
-  --tag-gloss: rgba(255, 255, 255, 0.78);
-  --tag-shadow: 0 1px 2px rgba(24, 18, 12, 0.04);
+  /* Sumi Ink Black (WCAG AAA contrast) */
+  --text-main: #191816;
+  --text-muted: #656058;
+  --tag-gloss: transparent;
+  --tag-shadow: none;
 
-  /* Refined Mineral Pigments (Gallery-grade saturation) */
-  --accent-gold: #996920;        /* 霧面鎏金 */
-  --accent-gold-bg: rgba(153, 105, 32, 0.095);
-  --accent-cinnabar: #b5332a;    /* 館藏硃砂 */
-  --accent-cinnabar-bg: rgba(181, 51, 42, 0.085);
-  --accent-jade: #1a6b52;        /* 青瓷松綠 */
-  --accent-jade-bg: rgba(26, 107, 82, 0.09);
-  --accent-cyan: #29527a;        /* 礦物黛藍 */
-  --accent-cyan-bg: rgba(41, 82, 122, 0.09);
+  /* Muted Mineral Pigments (<= 8% structural accent) */
+  --accent-gold: #856b3d;        /* 古銅茶金 */
+  --accent-gold-bg: rgba(133, 107, 61, 0.075);
+  --accent-cinnabar: #9b3429;    /* 古印硃砂 (<= 2% focal dot) */
+  --accent-cinnabar-bg: rgba(155, 52, 41, 0.07);
+  --accent-jade: #2f5d50;        /* 松煙青黛 */
+  --accent-jade-bg: rgba(47, 93, 80, 0.075);
+  --accent-cyan: #2b4964;        /* 藍染花青 */
+  --accent-cyan-bg: rgba(43, 73, 100, 0.075);
   --accent-indigo: var(--accent-cyan);
   --accent-indigo-bg: var(--accent-cyan-bg);
   --bg-elevated: var(--bg-card-elevated);
   --bg-muted: var(--bg-track);
   --border-soft: var(--border-subtle);
-  --accent-ochre: #8c4d19;       /* 暖檀赭石 */
-  --accent-ochre-bg: rgba(140, 77, 25, 0.09);
+  --accent-ochre: #7d522d;       /* 枯茶赭石 */
+  --accent-ochre-bg: rgba(125, 82, 45, 0.075);
 
-  /* Primary Button (Gallery Vermilion Seal) */
-  --btn-primary-bg: #a82f26;
-  --btn-primary-text: #fdfbf7;
+  /* Taiji Yang Primary Action: Flat Sumi Ink Block on Paper */
+  --btn-primary-bg: #191816;
+  --btn-primary-text: #faf8f3;
 
-  --shadow-card: 0 1px 2px rgba(24, 18, 12, 0.04), 0 12px 30px -16px rgba(28, 22, 14, 0.11);
-  --shadow-card-hover: 0 2px 6px rgba(24, 18, 12, 0.06), 0 18px 38px -18px rgba(153, 105, 32, 0.16);
+  /* Pure Flat Architecture: Zero Drop Shadows */
+  --shadow-card: none;
+  --shadow-card-hover: none;
 }
 
 /* =========================================================================
-   THEME 2: 玄玉夜覽 · Obsidian Slate & Brushed Champagne Gold (Night Mode)
+   THEME 2 (陰 YIN): 玄墨夜覽 · Matte Sumi Obsidian & Chalk Flying-White
+   Exact Taiji Polarity Mirror of Yang Mode
    ========================================================================= */
 .theme-ink {
-  --bg-page: #0f0e0d;
-  --bg-glow:
-    radial-gradient(ellipse 75% 45% at 15% -5%, rgba(212, 174, 102, 0.09), transparent 60%),
-    radial-gradient(ellipse 65% 40% at 88% 0%, rgba(196, 76, 64, 0.065), transparent 56%);
-  --bg-card: #171614;
-  --bg-card-elevated: #201e1b;
-  --bg-track: rgba(242, 237, 228, 0.1);
-  --border-subtle: rgba(232, 212, 176, 0.095);
-  --border-strong: rgba(232, 212, 176, 0.22);
+  --bg-page: #11110f;
+  --bg-glow: none;
+  --bg-card: #171715;
+  --bg-card-elevated: #1f1e1b;
+  --bg-track: rgba(236, 232, 223, 0.1);
+  --border-subtle: rgba(236, 232, 223, 0.11);
+  --border-strong: rgba(236, 232, 223, 0.25);
 
-  --text-main: #f2ede4;
-  --text-muted: #a39887;
-  --tag-gloss: rgba(255, 240, 205, 0.06);
-  --tag-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  --text-main: #ece8df;
+  --text-muted: #938e84;
+  --tag-gloss: transparent;
+  --tag-shadow: none;
 
-  /* Luminous Brushed Mineral Pigments */
-  --accent-gold: #dfc07c;
-  --accent-gold-bg: rgba(223, 192, 124, 0.12);
-  --accent-cinnabar: #e88474;
-  --accent-cinnabar-bg: rgba(232, 132, 116, 0.13);
-  --accent-jade: #6bc4a6;
-  --accent-jade-bg: rgba(107, 196, 166, 0.12);
-  --accent-cyan: #85b8e0;
-  --accent-cyan-bg: rgba(133, 184, 224, 0.12);
+  /* Quiet Yin Mineral Pigments */
+  --accent-gold: #b9a072;
+  --accent-gold-bg: rgba(185, 160, 114, 0.1);
+  --accent-cinnabar: #c9685b;
+  --accent-cinnabar-bg: rgba(201, 104, 91, 0.1);
+  --accent-jade: #7ba696;
+  --accent-jade-bg: rgba(123, 166, 150, 0.1);
+  --accent-cyan: #7fa6c7;
+  --accent-cyan-bg: rgba(127, 166, 199, 0.1);
   --accent-indigo: var(--accent-cyan);
   --accent-indigo-bg: var(--accent-cyan-bg);
   --bg-elevated: var(--bg-card-elevated);
   --bg-muted: var(--bg-track);
   --border-soft: var(--border-subtle);
-  --accent-ochre: #e2a765;
-  --accent-ochre-bg: rgba(226, 167, 101, 0.12);
+  --accent-ochre: #c29568;
+  --accent-ochre-bg: rgba(194, 149, 104, 0.1);
 
-  --btn-primary-bg: #cfa04e;
-  --btn-primary-text: #14120f;
+  /* Taiji Yin Primary Action: Flat Chalk Ivory Block on Obsidian */
+  --btn-primary-bg: #ece8df;
+  --btn-primary-text: #11110f;
 
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.48), 0 16px 40px -18px rgba(0, 0, 0, 0.78);
-  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.56), 0 20px 44px -18px rgba(223, 192, 124, 0.14);
+  --shadow-card: none;
+  --shadow-card-hover: none;
 }
 
 html,
@@ -165,20 +164,16 @@ p {
   color: #fdfbf7;
 }
 
-/* Authentic Upright Classical Chinese Verse Typography */
+/* Authentic Upright Classical Chinese Verse Typography (Flat Bookplate Rule) */
 blockquote {
   font-style: normal !important;
   font-family: var(--font-serif), "Noto Serif TC", "Songti TC", Georgia, serif;
   letter-spacing: 0.04em;
   line-height: 1.92;
-  padding: 0.75rem 1.1rem;
-  border-left: 2.5px solid color-mix(in srgb, var(--accent-cinnabar) 55%, var(--accent-gold));
-  border-radius: 0 0.75rem 0.75rem 0;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--accent-gold) 6%, transparent),
-    transparent 88%
-  );
+  padding: 0.7rem 1.05rem;
+  border-left: 2px solid var(--border-strong);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background-color: var(--bg-card-elevated);
 }
 
 table {
@@ -219,16 +214,16 @@ a,
   font-family: var(--font-serif), "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
 }
 
-/* Contemporary Gallery Card */
+/* Flat Wabi-Sabi Archival Card (Zero Drop Shadow, Crisp 1px Hairline) */
 .surface-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card), inset 0 1px 0 var(--tag-gloss);
-  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: none;
+  transition: border-color 0.2s ease;
 }
 
 .theme-ink .surface-card {
-  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 245, 224, 0.055);
+  box-shadow: none;
 }
 
 .surface-elevated {
@@ -236,30 +231,30 @@ a,
   border: 1px solid var(--border-subtle);
 }
 
-/* Editorial Gallery Header Hairline */
+/* Flat Editorial Header Hairline (Zero Drop Shadow) */
 .header-gallery {
   position: sticky;
-  box-shadow: 0 1px 0 var(--border-subtle), 0 8px 24px -18px rgba(24, 18, 12, 0.14);
+  box-shadow: none;
 }
 .theme-ink .header-gallery {
-  box-shadow: 0 1px 0 var(--border-subtle), 0 10px 28px -18px rgba(0, 0, 0, 0.75);
+  box-shadow: none;
 }
 
-/* Tactile Form Fields & Segmented Controls (Day & Night Safe, Anti-iOS Zoom) */
+/* Tactile Form Fields & Segmented Controls (Flat, Anti-iOS Zoom) */
 .mingli-field {
   background-color: var(--bg-card-elevated);
-  border: 1px solid color-mix(in srgb, var(--border-strong) 55%, var(--border-subtle));
+  border: 1px solid var(--border-subtle);
   color: var(--text-main);
-  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.2s ease;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 .mingli-field:hover {
-  border-color: color-mix(in srgb, var(--accent-gold) 45%, var(--border-strong));
+  border-color: var(--border-strong);
 }
 .mingli-field:focus {
   outline: none;
   background-color: var(--bg-card);
-  border-color: var(--accent-gold);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-gold) 16%, transparent);
+  border-color: var(--text-main);
+  box-shadow: 0 0 0 1px var(--text-main);
 }
 @media (max-width: 640px) {
   .mingli-field {
@@ -270,98 +265,75 @@ a,
 .segmented-track {
   background-color: var(--bg-card-elevated);
   border: 1px solid var(--border-subtle);
-  box-shadow: inset 0 1px 2px rgba(24, 18, 12, 0.05);
+  box-shadow: none;
 }
 .theme-ink .segmented-track {
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+  box-shadow: none;
 }
 
 .studio-step-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 1px 2px rgba(24, 18, 12, 0.03), inset 0 1px 0 var(--tag-gloss);
+  box-shadow: none;
 }
 .theme-ink .studio-step-card {
-  background-color: color-mix(in srgb, var(--bg-card-elevated) 55%, var(--bg-card));
-  box-shadow: inset 0 1px 0 rgba(255, 245, 224, 0.04);
+  background-color: var(--bg-card);
+  box-shadow: none;
 }
 
 .profile-vault-card {
   position: relative;
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 1px 2px rgba(24, 18, 12, 0.03);
-  transition: border-color 0.18s ease, box-shadow 0.2s ease, background-color 0.18s ease;
+  box-shadow: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 .profile-vault-card:hover {
-  border-color: color-mix(in srgb, var(--accent-gold) 48%, var(--border-strong));
-  box-shadow: var(--shadow-card-hover);
+  border-color: var(--border-strong);
+  box-shadow: none;
 }
 .profile-vault-card-active {
-  border-color: color-mix(in srgb, var(--accent-cinnabar) 55%, var(--accent-gold));
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--accent-cinnabar) 5.5%, var(--bg-card)),
-    var(--bg-card) 75%
-  );
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-cinnabar) 22%, transparent), var(--shadow-card);
+  border-color: var(--text-main);
+  background-color: var(--bg-card-elevated);
+  box-shadow: inset 2px 0 0 var(--accent-cinnabar);
 }
 
 .monogram-seal-male {
-  background: linear-gradient(145deg, color-mix(in srgb, var(--accent-cyan) 18%, var(--bg-card)), color-mix(in srgb, var(--accent-cyan) 8%, var(--bg-card-elevated)));
-  border: 1px solid color-mix(in srgb, var(--accent-cyan) 38%, transparent);
+  background-color: var(--accent-cyan-bg);
+  border: 1px solid color-mix(in srgb, var(--accent-cyan) 34%, transparent);
   color: var(--accent-cyan);
 }
 .monogram-seal-female {
-  background: linear-gradient(145deg, color-mix(in srgb, var(--accent-cinnabar) 16%, var(--bg-card)), color-mix(in srgb, var(--accent-gold) 10%, var(--bg-card-elevated)));
-  border: 1px solid color-mix(in srgb, var(--accent-cinnabar) 36%, transparent);
+  background-color: var(--accent-cinnabar-bg);
+  border: 1px solid color-mix(in srgb, var(--accent-cinnabar) 34%, transparent);
   color: var(--accent-cinnabar);
 }
 
 .masthead-ornament {
-  height: 1.5px;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--accent-cinnabar) 62%, transparent) 0%,
-    color-mix(in srgb, var(--accent-gold) 52%, transparent) 38%,
-    color-mix(in srgb, var(--border-subtle) 65%, transparent) 72%,
-    transparent 100%
-  );
+  height: 1px;
+  background-color: var(--border-subtle);
 }
 
-/* Redesigned Sleek Editorial Feature Frame (Replaces Heavy Double-Box) */
+/* Song-Edition Woodblock Double-Rule Archival Frame (宋版古籍雙線欄框) */
 .antique-frame {
   position: relative;
   background-color: var(--bg-card);
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 24%, var(--border-subtle));
-  box-shadow: var(--shadow-card);
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--accent-gold) 3.5%, transparent) 0%,
-    transparent 42%
-  );
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid var(--border-strong);
+  box-shadow: none;
+  transition: border-color 0.2s ease;
 }
 
 .antique-frame::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 16%;
-  right: 16%;
-  height: 1.5px;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in srgb, var(--accent-gold) 55%, transparent),
-    transparent
-  );
+  inset: 3px;
+  border: 1px solid var(--border-subtle);
+  border-radius: inherit;
   pointer-events: none;
 }
 
 .theme-ink .antique-frame {
-  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(236, 200, 128, 0.09);
+  box-shadow: none;
 }
 
 /* Classical Palace / Pillar Active Radiance */
@@ -380,12 +352,20 @@ a,
   animation: palaceBreath 2.8s ease-in-out infinite;
 }
 
-/* Traditional Cinnabar Lacquer Seal Stamp */
+/* Flat Antique Cinnabar Stone Seal Stamp (Zero Gradient, Zero Drop Shadow) */
 .seal-stamp {
-  background: linear-gradient(160deg, #b5332a 0%, #98251d 100%);
-  color: #fdf6e8;
-  border: 1.25px solid #c94b3f;
-  box-shadow: inset 0 0 0 1.25px rgba(253, 246, 232, 0.34), 0 4px 12px -4px rgba(166, 44, 34, 0.42);
+  background-color: var(--accent-cinnabar);
+  color: #faf8f3;
+  border: 1px solid var(--accent-cinnabar);
+  box-shadow: inset 0 0 0 1px rgba(250, 248, 243, 0.28);
+}
+
+/* Classical Vertical Seal Tag (宋版豎排卷次章) */
+.vertical-seal-tag {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.24em;
+  font-family: var(--font-serif), "Noto Serif TC", "Songti TC", Georgia, serif;
 }
 
 /* Archival Editorial Eyebrow (Monospace Instrument Index) */
@@ -395,10 +375,10 @@ a,
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent-gold);
+  color: var(--text-muted);
 }
 
-/* Archival Micro-Corner Ticks on Hero & Manual Plates (Zero Extra DOM) */
+/* Archival Micro-Corner Ticks on Hero & Manual Plates (Flat Ink Hairlines) */
 .archival-corner-frame {
   position: relative;
 }
@@ -407,41 +387,38 @@ a,
   position: absolute;
   inset: 7px;
   pointer-events: none;
-  border-radius: calc(1rem - 4px);
+  border-radius: calc(0.75rem - 4px);
   background:
-    linear-gradient(to right, color-mix(in srgb, var(--accent-gold) 45%, transparent) 10px, transparent 10px) 0 0 / 100% 1px no-repeat,
-    linear-gradient(to bottom, color-mix(in srgb, var(--accent-gold) 45%, transparent) 10px, transparent 10px) 0 0 / 1px 100% no-repeat,
-    linear-gradient(to left, color-mix(in srgb, var(--accent-gold) 45%, transparent) 10px, transparent 10px) 100% 0 / 100% 1px no-repeat,
-    linear-gradient(to bottom, color-mix(in srgb, var(--accent-gold) 45%, transparent) 10px, transparent 10px) 100% 0 / 1px 100% no-repeat,
-    linear-gradient(to right, color-mix(in srgb, var(--accent-gold) 45%, transparent) 10px, transparent 10px) 0 100% / 100% 1px no-repeat,
-    linear-gradient(to top, color-mix(in srgb, var(--accent-gold) 45%, transparent) 10px, transparent 10px) 0 100% / 1px 100% no-repeat,
-    linear-gradient(to left, color-mix(in srgb, var(--accent-gold) 45%, transparent) 10px, transparent 10px) 100% 100% / 100% 1px no-repeat,
-    linear-gradient(to top, color-mix(in srgb, var(--accent-gold) 45%, transparent) 10px, transparent 10px) 100% 100% / 1px 100% no-repeat;
-  opacity: 0.72;
+    linear-gradient(to right, var(--border-strong) 9px, transparent 9px) 0 0 / 100% 1px no-repeat,
+    linear-gradient(to bottom, var(--border-strong) 9px, transparent 9px) 0 0 / 1px 100% no-repeat,
+    linear-gradient(to left, var(--border-strong) 9px, transparent 9px) 100% 0 / 100% 1px no-repeat,
+    linear-gradient(to bottom, var(--border-strong) 9px, transparent 9px) 100% 0 / 1px 100% no-repeat,
+    linear-gradient(to right, var(--border-strong) 9px, transparent 9px) 0 100% / 100% 1px no-repeat,
+    linear-gradient(to top, var(--border-strong) 9px, transparent 9px) 0 100% / 1px 100% no-repeat,
+    linear-gradient(to left, var(--border-strong) 9px, transparent 9px) 100% 100% / 100% 1px no-repeat,
+    linear-gradient(to top, var(--border-strong) 9px, transparent 9px) 100% 100% / 1px 100% no-repeat;
+  opacity: 0.55;
 }
 
-/* Museum Lacquer Stage for Deep-Space 3D Kabbalah, Bindrune & Astral Studios */
+/* Flat Matte Obsidian Stage for 3D Kabbalah, Bindrune & Astral Studios */
 .gallery-stage-dark {
   position: relative;
-  background: radial-gradient(ellipse 90% 70% at 50% 0%, #1d182b 0%, #110f1a 58%, #0a0910 100%);
-  color: #f3ece0;
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 42%, rgba(223, 192, 124, 0.25));
-  box-shadow:
-    inset 0 0 0 1px rgba(223, 192, 124, 0.14),
-    inset 0 1px 0 rgba(255, 245, 224, 0.12),
-    0 18px 42px -20px rgba(15, 12, 20, 0.65);
+  background-color: #131311;
+  color: #ece8df;
+  border: 1px solid rgba(236, 232, 223, 0.18);
+  box-shadow: inset 0 0 0 3px rgba(236, 232, 223, 0.04);
 }
 .theme-ink .gallery-stage-dark {
-  border-color: color-mix(in srgb, var(--accent-gold) 36%, rgba(232, 212, 176, 0.18));
-  box-shadow:
-    inset 0 0 0 1px rgba(223, 192, 124, 0.12),
-    0 20px 48px -20px rgba(0, 0, 0, 0.85);
+  background-color: #131311;
+  border-color: rgba(236, 232, 223, 0.16);
+  box-shadow: inset 0 0 0 3px rgba(236, 232, 223, 0.03);
 }
 
-/* Dual-Theme Bespoke Brand Backdrop Artwork Switching (Zero Hydration Flash) */
+/* Dual-Theme Pure Monochrome Sumi-e Ink Blending (Multiply in Yang / Screen in Yin) */
 .brand-backdrop-day {
   display: block;
-  opacity: 0.78;
+  mix-blend-mode: multiply;
+  opacity: 0.46;
 }
 .brand-backdrop-night {
   display: none;
@@ -451,100 +428,56 @@ a,
 }
 .theme-ink .brand-backdrop-night {
   display: block;
-  opacity: 0.42;
+  mix-blend-mode: screen;
+  opacity: 0.34;
 }
 .brand-backdrop-mask-right {
-  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 38%, rgba(0, 0, 0, 0.08) 68%, transparent 88%);
-  mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 38%, rgba(0, 0, 0, 0.08) 68%, transparent 88%);
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.65) 36%, rgba(0, 0, 0, 0.12) 64%, transparent 86%);
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.65) 36%, rgba(0, 0, 0, 0.12) 64%, transparent 86%);
 }
 .brand-backdrop-mask-center {
-  opacity: 0.42;
-  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 65% 45%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 90%);
-  mask-image: radial-gradient(ellipse 85% 80% at 65% 45%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 90%);
+  opacity: 0.36;
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 72% 45%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 90%);
+  mask-image: radial-gradient(ellipse 85% 80% at 72% 45%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 90%);
 }
 .theme-ink .brand-backdrop-mask-center {
-  opacity: 0.32;
+  opacity: 0.28;
 }
 
+/* Pure Flat Taiji Polarity Primary Button (Zero Glare Sweep, Zero Drop Shadow) */
 .btn-imperial {
-  overflow: hidden;
   background-color: var(--btn-primary-bg);
   color: var(--btn-primary-text);
-  box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--btn-primary-bg) 70%, transparent);
-  transition: opacity 0.22s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  border: 1px solid var(--btn-primary-bg);
+  box-shadow: none;
+  transition: opacity 0.18s ease, background-color 0.18s ease, transform 0.15s ease;
 }
 .btn-imperial:not(.absolute) {
   position: relative;
 }
-.btn-imperial::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(255, 244, 214, 0.24) 48%,
-    transparent 76%
-  );
-  transform: translateX(-125%);
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
 .btn-imperial:hover {
-  opacity: 0.96;
-  box-shadow: 0 10px 22px -8px color-mix(in srgb, var(--btn-primary-bg) 82%, transparent);
-}
-.btn-imperial:hover::after {
-  transform: translateX(125%);
+  opacity: 0.88;
 }
 .btn-imperial:active {
-  transform: scale(0.982);
+  transform: scale(0.985);
 }
 
-/* Ambient Celestial Mist Orbs (Ultra-Subtle Living Gallery Backdrop) */
-@keyframes ambientOrbDriftA {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(3.5%, 2.5%, 0) scale(1.06);
-  }
-}
-
-@keyframes ambientOrbDriftB {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-3%, -2%, 0) scale(1.05);
-  }
-}
-
-.ambient-orb-gold {
-  background: radial-gradient(circle, rgba(204, 156, 76, 0.15) 0%, rgba(204, 156, 76, 0.04) 48%, transparent 72%);
-  transform: translate3d(0, 0, 0);
-}
-
+/* Ambient Orbs disabled under Flat Wabi-Sabi CIS (Zero Blurry Color Blobs) */
+.ambient-orb-gold,
 .ambient-orb-cinnabar {
-  background: radial-gradient(circle, rgba(168, 52, 40, 0.1) 0%, rgba(168, 52, 40, 0.025) 50%, transparent 74%);
-  transform: translate3d(0, 0, 0);
+  display: none;
 }
 
 .editorial-divider {
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--accent-gold) 48%, transparent),
-    color-mix(in srgb, var(--border-subtle) 65%, transparent) 60%,
-    transparent
-  );
+  background-color: var(--border-subtle);
 }
 
 .glass-pill {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-gold) 15%, var(--bg-card)), color-mix(in srgb, var(--accent-gold) 8%, var(--bg-card)));
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 45%, transparent);
-  color: var(--accent-gold);
-  box-shadow: inset 0 1px 0 var(--tag-gloss), var(--tag-shadow);
+  background-color: var(--bg-card-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--text-main);
+  box-shadow: none;
 }
 
 /* High-Contrast Semantic Pigment Utilities (Day & Night Safe!) */
@@ -555,12 +488,8 @@ a,
 .tone-ochre { color: var(--accent-ochre); }
 
 /* =========================================================================
-   REDESIGNED EDITORIAL TAG & BADGE SYSTEM (宣紙礦物箋簽體系)
-   3 Clear Visual Tiers:
-   1. .pill-*        : Refined mineral pigment badge with paper sheen & crisp ink border
-   2. .tag-verdict   : Structured bookmark pill with 2.5px left pigment spine (headline status)
-   3. .tag-slip      : Crisp Song/Ming book-slip chip (keywords, shensha, citations)
-   4. .tag-metric    : Tabular-nums precision score badge (71/100, 92分, 78%)
+   FLAT WABI-SABI TAG & BOOK-SLIP SYSTEM (素箋單色礦物書簽體系)
+   Pure flat 1px hairlines + quiet 7% mineral washes, zero gradients/shadows
    ========================================================================= */
 .pill-gold,
 .pill-cinnabar,
@@ -568,68 +497,68 @@ a,
 .pill-indigo,
 .pill-ochre {
   letter-spacing: 0.025em;
-  box-shadow: inset 0 1px 0 var(--tag-gloss), var(--tag-shadow);
-  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.2s ease, transform 0.16s ease;
+  box-shadow: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
 .pill-gold {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-gold) 14%, var(--bg-card)), color-mix(in srgb, var(--accent-gold) 9%, var(--bg-card-elevated)));
+  background-color: var(--accent-gold-bg);
   color: var(--accent-gold);
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 36%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 32%, transparent);
 }
 .pill-cinnabar {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-cinnabar) 12%, var(--bg-card)), color-mix(in srgb, var(--accent-cinnabar) 7%, var(--bg-card-elevated)));
+  background-color: var(--accent-cinnabar-bg);
   color: var(--accent-cinnabar);
-  border: 1px solid color-mix(in srgb, var(--accent-cinnabar) 36%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-cinnabar) 32%, transparent);
 }
 .pill-jade {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-jade) 13%, var(--bg-card)), color-mix(in srgb, var(--accent-jade) 7%, var(--bg-card-elevated)));
+  background-color: var(--accent-jade-bg);
   color: var(--accent-jade);
-  border: 1px solid color-mix(in srgb, var(--accent-jade) 36%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-jade) 32%, transparent);
 }
 .pill-indigo {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-cyan) 13%, var(--bg-card)), color-mix(in srgb, var(--accent-cyan) 7%, var(--bg-card-elevated)));
+  background-color: var(--accent-cyan-bg);
   color: var(--accent-cyan);
-  border: 1px solid color-mix(in srgb, var(--accent-cyan) 36%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-cyan) 32%, transparent);
 }
 .pill-ochre {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-ochre) 13%, var(--bg-card)), color-mix(in srgb, var(--accent-ochre) 7%, var(--bg-card-elevated)));
+  background-color: var(--accent-ochre-bg);
   color: var(--accent-ochre);
-  border: 1px solid color-mix(in srgb, var(--accent-ochre) 36%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-ochre) 32%, transparent);
 }
 
-/* Tier A: Editorial Bookmark Verdict Tag (定調主籤 — 2.5px 左礦物書脊) */
+/* Tier A: Editorial Bookmark Verdict Tag (定調主籤 — 2px 左書脊) */
 .tag-verdict {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  border-radius: 7px;
-  padding: 0.2rem 0.625rem;
+  border-radius: 5px;
+  padding: 0.18rem 0.6rem;
   font-size: 0.725rem;
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: 0.04em;
-  border-left-width: 2.5px !important;
-  box-shadow: inset 0 1px 0 var(--tag-gloss), 0 1px 3px rgba(72, 48, 20, 0.08);
+  border-left-width: 2px !important;
+  box-shadow: none;
 }
 
-/* Tier B: Classical Book-Slip Chip (古籍書簽 — 俐落微方角，不膨脹不搶戲) */
+/* Tier B: Classical Book-Slip Chip (古籍書簽) */
 .tag-slip {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  border-radius: 6px;
-  padding: 0.16rem 0.52rem;
+  border-radius: 5px;
+  padding: 0.15rem 0.5rem;
   font-size: 0.6875rem;
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: 0.03em;
-  box-shadow: inset 0 1px 0 var(--tag-gloss);
-  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.16s ease;
+  box-shadow: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 .tag-slip:not(.pill-gold):not(.pill-cinnabar):not(.pill-jade):not(.pill-indigo):not(.pill-ochre) {
-  background-color: color-mix(in srgb, var(--bg-card) 82%, var(--bg-card-elevated));
-  border: 1px solid color-mix(in srgb, var(--border-strong) 48%, transparent);
+  background-color: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
   color: var(--text-main);
 }
 .tag-slip:hover {
@@ -641,14 +570,14 @@ a,
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  border-radius: 7px;
-  padding: 0.18rem 0.58rem;
+  border-radius: 5px;
+  padding: 0.16rem 0.54rem;
   font-size: 0.72rem;
   font-weight: 800;
   line-height: 1.35;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
-  box-shadow: inset 0 1px 0 var(--tag-gloss), var(--tag-shadow);
+  box-shadow: none;
 }
 
 /* =========================================================================
@@ -697,38 +626,33 @@ a,
 }
 @media (hover: hover) {
   .surface-card:hover {
-    border-color: color-mix(in srgb, var(--border-strong) 78%, var(--border-subtle));
-    box-shadow: var(--shadow-card-hover), inset 0 1px 0 var(--tag-gloss);
+    border-color: var(--border-strong);
   }
 }
 
 .editorial-callout {
   position: relative;
-  border-radius: 0.875rem;
-  padding: 1rem 1.15rem;
+  border-radius: 0.625rem;
+  padding: 0.95rem 1.1rem;
   border: 1px solid var(--border-subtle);
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--bg-card) 72%, var(--bg-card-elevated)),
-    var(--bg-card-elevated)
-  );
-  box-shadow: inset 0 1px 0 var(--tag-gloss);
+  background-color: var(--bg-card-elevated);
+  box-shadow: none;
 }
 .callout-jade {
-  border-left: 3.5px solid var(--accent-jade);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-jade) 6%, var(--bg-card)), color-mix(in srgb, var(--accent-jade) 3%, var(--bg-card-elevated)));
+  border-left: 2.5px solid var(--accent-jade);
+  background-color: color-mix(in srgb, var(--accent-jade) 5%, var(--bg-card));
 }
 .callout-cinnabar {
-  border-left: 3.5px solid var(--accent-cinnabar);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-cinnabar) 6%, var(--bg-card)), color-mix(in srgb, var(--accent-cinnabar) 3%, var(--bg-card-elevated)));
+  border-left: 2.5px solid var(--accent-cinnabar);
+  background-color: color-mix(in srgb, var(--accent-cinnabar) 5%, var(--bg-card));
 }
 .callout-gold {
-  border-left: 3.5px solid var(--accent-gold);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-gold) 7%, var(--bg-card)), color-mix(in srgb, var(--accent-gold) 3%, var(--bg-card-elevated)));
+  border-left: 2.5px solid var(--accent-gold);
+  background-color: color-mix(in srgb, var(--accent-gold) 5%, var(--bg-card));
 }
 .callout-indigo {
-  border-left: 3.5px solid var(--accent-cyan);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-cyan) 6%, var(--bg-card)), color-mix(in srgb, var(--accent-cyan) 3%, var(--bg-card-elevated)));
+  border-left: 2.5px solid var(--accent-cyan);
+  background-color: color-mix(in srgb, var(--accent-cyan) 5%, var(--bg-card));
 }
 
 .bar-track {
@@ -786,17 +710,15 @@ a,
 }
 
 .card-interactive {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.25s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 .card-interactive:hover {
-  transform: translateY(-2.5px);
-  border-color: color-mix(in srgb, var(--accent-gold) 52%, var(--border-subtle));
-  box-shadow: 0 14px 30px -14px rgba(96, 62, 22, 0.26), 0 0 0 1px color-mix(in srgb, var(--accent-gold) 14%, transparent);
+  border-color: var(--border-strong);
+  background-color: var(--bg-card-elevated);
 }
 .theme-ink .card-interactive:hover {
-  box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.85), 0 0 0 1px color-mix(in srgb, var(--accent-gold) 28%, transparent);
+  border-color: var(--border-strong);
+  background-color: var(--bg-card-elevated);
 }
 
 /* 3D Perspective Tarot Card Flip (Tactile Spring Lift + Specular Gold Sheen) */

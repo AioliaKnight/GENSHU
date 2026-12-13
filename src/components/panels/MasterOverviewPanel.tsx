@@ -327,15 +327,22 @@ export function MasterOverviewPanel({
   return (
     <div className="space-y-6">
       {/* 1. Grand Imperial Command Hero: Dual-Core Verdict + 6D Radar + 10-System Quick Dock */}
-      <section className="relative antique-frame archival-corner-frame rounded-2xl p-5 sm:p-7 space-y-5 overflow-hidden">
+      <section className="relative antique-frame archival-corner-frame rounded-xl p-5 sm:p-7 space-y-5 overflow-hidden">
         <CelestialArchivalBackdrop />
+        {/* Song-Edition Vertical Folio Tag (Desktop only, quiet monochrome) */}
+        <div
+          aria-hidden="true"
+          className="hidden xl:flex vertical-seal-tag absolute right-4 top-20 z-10 text-[10px] text-[var(--text-muted)]/60 border border-[var(--border-subtle)] bg-[var(--bg-card)]/85 px-1 py-2 rounded select-none pointer-events-none"
+        >
+          卷一・玄樞總論
+        </div>
         {/* Top Utility & Zero-Conflict Audit Strip */}
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border-subtle)]">
           <div className="flex items-center gap-3 flex-wrap">
             <BrandEmblem size={36} variant="seal" />
             <div>
               <div className="editorial-eyebrow mb-0.5">
-                01 · ARCHIVAL SYNTHESIS FOLIO
+                01 · GENSHU ARCHIVAL FOLIO
               </div>
               <div className="text-[11.5px] font-bold tracking-wider text-[var(--text-muted)] flex items-center gap-2 flex-wrap">
                 <span>
@@ -370,7 +377,7 @@ export function MasterOverviewPanel({
             <button
               type="button"
               onClick={onOpenConsult}
-              className="text-xs px-3 py-1.5 rounded-lg btn-imperial font-bold flex items-center gap-1.5 cursor-pointer shadow-sm"
+              className="text-xs px-3 py-1.5 rounded-lg btn-imperial font-bold flex items-center gap-1.5 cursor-pointer"
             >
               <MessageSquareText className="w-3.5 h-3.5" />
               一對一問事

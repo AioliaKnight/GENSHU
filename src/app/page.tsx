@@ -22,6 +22,7 @@ import type { BirthInput, UnifiedAnalysisResponse } from "@/lib/types";
 import { OnboardingWelcomeBanner } from "@/components/common/OnboardingGuide";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { SECTION_PLAIN_GUIDES } from "@/lib/plainGuides";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { BRAND_IDENTITY } from "@/lib/brand";
@@ -143,14 +144,12 @@ import {
   Crown,
   HelpCircle,
   MessageSquareText,
-  Moon,
   Scale,
   ScrollText,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   Star,
-  Sun,
   TrendingUp,
   UserCheck,
   Wand2,
@@ -406,9 +405,9 @@ export default function HomePage() {
     };
   }, []);
 
-  // Sync browser/PWA status bar theme-color dynamically with Day/Night toggle
+  // Sync browser/PWA status bar theme-color dynamically with Taiji Yang/Yin toggle
   useEffect(() => {
-    const color = inkNightMode ? "#0f0e0d" : "#f7f4ee";
+    const color = inkNightMode ? "#11110f" : "#f3efe6";
     document.documentElement.style.backgroundColor = color;
     const metas = document.querySelectorAll('meta[name="theme-color"]');
     if (metas.length > 0) {
@@ -425,7 +424,7 @@ export default function HomePage() {
     setInkNightMode((v) => {
       const next = !v;
       writeStorage(STORAGE_KEYS.THEME, next ? "ink" : "paper");
-      toast.info(next ? "已切換為墨玉金箋（深色護眼）" : "已切換為宣紙墨韻（日間模式）");
+      toast.info(next ? "已切換至 陰・玄墨夜覽（深色護眼）" : "已切換至 陽・素白宣紙（日間閱讀）");
       return next;
     });
   };
@@ -672,8 +671,8 @@ export default function HomePage() {
                   <div className="font-serif-editorial text-base sm:text-[17px] font-bold tracking-[0.16em] leading-none truncate">
                     天機玄樞
                   </div>
-                  <div className="hidden sm:block text-[9px] font-mono tracking-[0.2em] uppercase text-[var(--text-muted)] mt-1 leading-none">
-                    MINGLI STUDIO
+                  <div className="hidden sm:block text-[9px] font-mono tracking-[0.26em] uppercase text-[var(--text-muted)] mt-1 leading-none">
+                    GENSHU
                   </div>
                 </div>
                 <span className="hidden md:inline-block h-4 w-px bg-[var(--border-strong)]" />
@@ -747,19 +746,7 @@ export default function HomePage() {
                 <span>問事</span>
               </button>
 
-              <button
-                type="button"
-                onClick={handleToggleTheme}
-                className="min-h-[40px] w-10 sm:min-h-[36px] sm:w-9 rounded-xl surface-card flex items-center justify-center cursor-pointer hover:border-[var(--border-strong)] active:scale-95"
-                aria-label="切換日間宣紙與夜間墨玉主題"
-                title={inkNightMode ? "切換日間宣紙模式" : "切換夜間墨玉模式"}
-              >
-                {inkNightMode ? (
-                  <Sun className="w-4 h-4 tone-gold" />
-                ) : (
-                  <Moon className="w-4 h-4 tone-gold" />
-                )}
-              </button>
+              <TaijiThemeToggle isYin={inkNightMode} onToggle={handleToggleTheme} />
             </div>
           </div>
           <ScrollProgressBar loading={loading} />
@@ -1377,7 +1364,11 @@ export default function HomePage() {
               {/* Archival Colophon & Commercial Trust Footer */}
               <footer className="pt-5 border-t border-[var(--border-subtle)] mt-8 text-[11.5px] text-[var(--text-muted)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <BrandEmblem size={22} variant="gold" className="rounded-md" />
+                  <BrandEmblem size={22} variant="outline" className="rounded-md" />
+                  <span className="font-mono text-[10.5px] font-bold tracking-[0.2em] text-[var(--text-main)]">
+                    GENSHU
+                  </span>
+                  <span className="opacity-40">·</span>
                   <span className="font-serif-editorial font-bold text-[var(--text-main)] tracking-wider">
                     天機玄樞
                   </span>

@@ -1158,24 +1158,43 @@ await test("34. Site-Wide Beginner Onboarding, 11-Module Plain Guides & Instant 
   assert.ok(pageSrc.includes("新手導覽・場景快導"), "page.tsx sidebar must provide permanent re-entry to beginner onboarding tour");
 });
 
-await test("35. Brand Art Direction, Unified AppDialog Modals & Semantic Pigment Purity Audit", async () => {
+await test("35. GENSHU Flat Wabi-Sabi CIS, Taiji Polarity, Unified AppDialog & Pigment Purity Audit", async () => {
   const fs = await import("node:fs");
 
   for (const requiredArtFile of [
+    "BRAND_CIS.md",
     "src/components/common/BrandEmblem.tsx",
+    "src/components/common/TaijiThemeToggle.tsx",
     "src/components/common/EditorialPrimitives.tsx",
+    "public/brand/sumi-ink-day.jpg",
+    "public/brand/sumi-ink-night.jpg",
+  ]) {
+    assert.ok(fs.existsSync(requiredArtFile), `GENSHU CIS asset must exist: ${requiredArtFile}`);
+  }
+
+  // Ensure deprecated 3D red-gold assets remain purged
+  for (const deprecatedAsset of [
     "public/brand/emblem-seal.png",
     "public/brand/hero-art-day.jpg",
     "public/brand/hero-art-night.jpg",
   ]) {
-    assert.ok(fs.existsSync(requiredArtFile), `Art direction asset must exist: ${requiredArtFile}`);
+    assert.equal(fs.existsSync(deprecatedAsset), false, `Deprecated 3D artwork must stay removed: ${deprecatedAsset}`);
   }
+
   const emblemSrc = fs.readFileSync("src/components/common/BrandEmblem.tsx", "utf-8");
   assert.ok(
-    emblemSrc.includes("/brand/emblem-seal.png") &&
-      emblemSrc.includes("/brand/hero-art-day.jpg") &&
-      emblemSrc.includes("/brand/hero-art-night.jpg"),
-    "BrandEmblem.tsx must render generated high-resolution brand artwork assets"
+    emblemSrc.includes("<svg") &&
+      emblemSrc.includes("/brand/sumi-ink-day.jpg") &&
+      emblemSrc.includes("/brand/sumi-ink-night.jpg"),
+    "BrandEmblem.tsx must render pure flat monochrome Enso-Taiji SVG & monochrome sumi-ink backdrops"
+  );
+
+  const brandSrc = fs.readFileSync("src/lib/brand.ts", "utf-8");
+  assert.ok(brandSrc.includes('enName: "GENSHU"'), "brand.ts must define official English brand name GENSHU");
+  const pageSrc = fs.readFileSync("src/app/page.tsx", "utf-8");
+  assert.ok(
+    pageSrc.includes("GENSHU") && pageSrc.includes("TaijiThemeToggle"),
+    "page.tsx must integrate GENSHU wordmark and TaijiThemeToggle"
   );
 
   // All 4 primary common modals must be unified onto AppDialog (zero hand-rolled createPortal drift)
@@ -1190,10 +1209,18 @@ await test("35. Brand Art Direction, Unified AppDialog Modals & Semantic Pigment
     assert.equal(src.includes("createPortal"), false, `${modalFile} must not hand-roll createPortal overlays`);
   }
 
-  // Verify gallery art-direction CSS tokens exist
+  // Verify Flat Wabi-Sabi & Taiji Polarity CSS tokens exist
   const cssSrc = fs.readFileSync("src/app/globals.css", "utf-8");
-  for (const token of [".gallery-stage-dark", ".archival-corner-frame", ".editorial-eyebrow"]) {
-    assert.ok(cssSrc.includes(token), `globals.css must define art direction class: ${token}`);
+  for (const token of [
+    "--shadow-card: none",
+    ".vertical-seal-tag",
+    "mix-blend-mode: multiply",
+    "mix-blend-mode: screen",
+    ".gallery-stage-dark",
+    ".archival-corner-frame",
+    ".editorial-eyebrow",
+  ]) {
+    assert.ok(cssSrc.includes(token), `globals.css must define GENSHU flat CIS token: ${token}`);
   }
 
   // Verify BrandEmblem & CelestialArchivalBackdrop are anchored across Shell, Hero & 404

@@ -12,17 +12,17 @@ const inter = Inter({
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mingli-studio.vercel.app";
-const SITE_TITLE = "天機玄樞 · MingLi Studio｜人類原廠使用說明書・東西十脈科學與古典交叉論證平台";
+const SITE_TITLE = "GENSHU · 天機玄樞｜人類原廠使用說明書・東西十脈科學與古典交叉論證平台";
 const SITE_DESCRIPTION = `命理不是宿命劇本，而是結合天文曆法科學與千年古典實證的「人類原廠使用說明書」：整合真太陽時子平八字、紫微斗數、NASA 星曆西洋星盤、人類圖、78 張實圖塔羅、卡巴拉、奇門六爻與 ${KB_MANIFEST.dbFileCount} 座原典資料庫，透過東西十脈 6×10 共通與矛盾交叉論證，帶你看懂出生時的原廠設定並提升自我覺察與心靈層次。`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    template: "%s｜天機玄樞 MingLi Studio",
+    template: "%s｜GENSHU · 天機玄樞",
   },
   description: SITE_DESCRIPTION,
-  applicationName: "天機玄樞 MingLi Studio",
+  applicationName: "GENSHU · 天機玄樞",
   keywords: [
     "八字排盤",
     "紫微斗數",
@@ -44,9 +44,10 @@ export const metadata: Metadata = {
     "命理師工具",
     "十脈交叉驗證",
     "天機玄樞",
+    "GENSHU",
   ],
-  authors: [{ name: "天機玄樞 MingLi Studio" }],
-  creator: "天機玄樞 MingLi Studio",
+  authors: [{ name: "GENSHU · 天機玄樞" }],
+  creator: "GENSHU · 天機玄樞",
   alternates: {
     canonical: "/",
   },
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "zh_TW",
     url: SITE_URL,
-    siteName: "天機玄樞 · MingLi Studio",
+    siteName: "GENSHU · 天機玄樞",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
@@ -84,16 +85,16 @@ export const viewport: Viewport = {
   maximumScale: 5,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f4ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f0e0d" },
+    { media: "(prefers-color-scheme: light)", color: "#f3efe6" },
+    { media: "(prefers-color-scheme: dark)", color: "#11110f" },
   ],
 };
 
 const JSON_LD = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "天機玄樞 · MingLi Studio",
-  alternateName: "MingLi Studio",
+  name: "GENSHU · 天機玄樞",
+  alternateName: "GENSHU",
   applicationCategory: "LifestyleApplication",
   operatingSystem: "Web, iOS, Android (PWA)",
   inLanguage: "zh-Hant",

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 
-export const alt = "天機玄樞 · MingLi Studio｜人類原廠使用說明書・東西十脈科學與古典交叉論證平台";
+export const alt = "GENSHU · 天機玄樞｜人類原廠使用說明書・東西十脈科學與古典交叉論證平台";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -25,28 +25,28 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "56px 68px",
-          background: "linear-gradient(135deg, #f4ecdc 0%, #fcf8ef 52%, #efe2c9 100%)",
-          color: "#241b13",
+          background: "#f3efe6",
+          color: "#191816",
           fontFamily: "serif",
           position: "relative",
         }}
       >
-        {/* Decorative Outer Classical Double Frame */}
+        {/* Flat Song-Edition Double-Rule Frame */}
         <div
           style={{
             position: "absolute",
             inset: "22px",
-            border: "2px solid rgba(140, 90, 20, 0.42)",
-            borderRadius: "24px",
+            border: "1.5px solid rgba(25, 24, 22, 0.28)",
+            borderRadius: "14px",
             display: "flex",
           }}
         />
         <div
           style={{
             position: "absolute",
-            inset: "30px",
-            border: "1px solid rgba(166, 44, 34, 0.22)",
-            borderRadius: "18px",
+            inset: "28px",
+            border: "1px solid rgba(25, 24, 22, 0.12)",
+            borderRadius: "10px",
             display: "flex",
           }}
         />
@@ -56,27 +56,39 @@ export default function OpenGraphImage() {
           <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
             <div
               style={{
-                width: "66px",
-                height: "66px",
-                borderRadius: "14px",
-                background: "#a62c22",
-                color: "#fdf6e8",
-                border: "2px solid #d45b4f",
+                width: "64px",
+                height: "64px",
+                borderRadius: "12px",
+                background: "#faf8f3",
+                color: "#191816",
+                border: "1.5px solid rgba(25, 24, 22, 0.35)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 fontSize: "24px",
                 fontWeight: 900,
                 letterSpacing: "2px",
+                position: "relative",
               }}
             >
-              玄樞
+              <span>玄</span>
+              <div
+                style={{
+                  position: "absolute",
+                  top: "10px",
+                  right: "10px",
+                  width: "8px",
+                  height: "8px",
+                  borderRadius: "999px",
+                  background: "#9b3429",
+                }}
+              />
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <span style={{ fontSize: "34px", fontWeight: 900, letterSpacing: "6px" }}>
-                天機玄樞 · MINGLI STUDIO
+                GENSHU · 天機玄樞
               </span>
-              <span style={{ fontSize: "17px", color: "#655340", letterSpacing: "2px", marginTop: "4px" }}>
+              <span style={{ fontSize: "17px", color: "#656058", letterSpacing: "2px", marginTop: "4px" }}>
                 人類原廠使用說明書 · 東西十脈科學與古典交叉論證平台
               </span>
             </div>
@@ -85,12 +97,12 @@ export default function OpenGraphImage() {
           <div
             style={{
               display: "flex",
-              padding: "10px 18px",
-              borderRadius: "10px",
-              background: "rgba(140, 90, 20, 0.12)",
-              border: "1px solid rgba(140, 90, 20, 0.4)",
-              color: "#8c5a14",
-              fontSize: "18px",
+              padding: "9px 16px",
+              borderRadius: "8px",
+              background: "#faf8f3",
+              border: "1px solid rgba(25, 24, 22, 0.22)",
+              color: "#191816",
+              fontSize: "17px",
               fontWeight: 700,
             }}
           >
@@ -102,22 +114,21 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: "18px", marginTop: "6px" }}>
           <div
             style={{
-              fontSize: "45px",
+              fontSize: "44px",
               fontWeight: 900,
               lineHeight: 1.26,
               letterSpacing: "2px",
-              color: "#241b13",
+              color: "#191816",
             }}
           >
             讀懂你出生時的原廠設定：東西十脈交叉論證
           </div>
-          <div style={{ fontSize: "21px", color: "#5c4a38", lineHeight: 1.6 }}>
-            結合天文曆法科學與 44 座古典原典，對照東西方十脈的共通天賦與矛盾修煉場——
-            以反宿命論的現代視角解碼人類原廠手冊，提升自我覺察與心靈層次。
+          <div style={{ display: "flex", fontSize: "20px", color: "#656058", lineHeight: 1.6 }}>
+            {`結合天文曆法科學與 ${KB_MANIFEST.dbFileCount} 座古典原典，對照東西方十脈的共通天賦與矛盾修煉場——以太極平衡與反宿命論視角解碼人類原廠手冊，提升自我覺察與心靈層次。`}
           </div>
         </div>
 
-        {/* Bottom Pillar Chips (Balanced 3x2 Editorial Grid) */}
+        {/* Bottom Pillar Chips (Flat Hairline Book-Slip Grid) */}
         <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
           {pillars.map((item) => (
             <div
@@ -127,12 +138,12 @@ export default function OpenGraphImage() {
                 width: "340px",
                 padding: "10px 16px",
                 borderRadius: "8px",
-                background: "#fcf8ef",
-                border: "1px solid rgba(140, 90, 20, 0.38)",
-                borderLeft: "4px solid #a62c22",
+                background: "#faf8f3",
+                border: "1px solid rgba(25, 24, 22, 0.16)",
+                borderLeft: "3px solid #9b3429",
                 fontSize: "17px",
                 fontWeight: 700,
-                color: "#241b13",
+                color: "#191816",
               }}
             >
               {item}

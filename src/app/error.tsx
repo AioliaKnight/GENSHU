@@ -13,7 +13,7 @@ export default function GlobalError({
 }) {
   useEffect(() => {
     // Keep client error diagnostics concise for production debugging
-    console.error("[MingLi Studio Runtime Error]", error?.message || error);
+    console.error("[GENSHU Runtime Error]", error?.message || error);
   }, [error]);
 
   const handleHardReload = () => {

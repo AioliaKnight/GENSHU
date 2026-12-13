@@ -42,10 +42,10 @@ export function AppDialog({
         <div className="fixed inset-0 z-[96] flex items-end sm:items-center justify-center sm:p-4 pointer-events-none">
           <Dialog.Content
             onOpenAutoFocus={(e) => e.preventDefault()}
-            className={`pointer-events-auto relative w-full ${maxWidthClass} ${contentClassName} bg-[var(--bg-card)] text-[var(--text-main)] rounded-t-3xl sm:rounded-3xl border border-[var(--border-strong)] shadow-2xl overflow-hidden flex flex-col focus:outline-none animate-modal-fade`}
+            className={`pointer-events-auto relative w-full ${maxWidthClass} ${contentClassName} bg-[var(--bg-card)] text-[var(--text-main)] rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] overflow-hidden flex flex-col focus:outline-none animate-modal-fade`}
           >
-            {/* Imperial Top Accent Hairline + Mobile Handle */}
-            <div className="h-[3px] w-full bg-gradient-to-r from-[var(--accent-cinnabar)] via-[var(--accent-gold)] to-[var(--accent-jade)] shrink-0" />
+            {/* Flat Wabi-Sabi Ink Top Hairline + Mobile Handle */}
+            <div className="h-[2px] w-full bg-[var(--text-main)] shrink-0" />
             <div className="sm:hidden flex justify-center pt-2 pb-0.5 shrink-0">
               <span className="w-10 h-1 rounded-full bg-[var(--border-strong)]/70" />
             </div>

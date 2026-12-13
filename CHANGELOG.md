@@ -1,8 +1,14 @@
-# Changelog — 天機玄樞 · MingLi Studio
+# Changelog — GENSHU · 天機玄樞
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
-## [2026-12-13] — 全站品牌藝術指導與視覺系統統一（天文朱印徽章 × 策展畫框 × 彈窗全面收斂）
+## [2026-12-13] — `GENSHU · 天機玄樞` 品牌企業識別系統（《太極・侘寂墨韻》扁平水墨 CIS v1.0）
+- **正式確立英文品牌名 `GENSHU` 與完整 CIS 規範書（`BRAND_CIS.md` + `brand.ts` + `layout.tsx` + `manifest.webmanifest` + `opengraph-image.tsx`）**：確立 `GENSHU · 天機玄樞` 雙語品牌識別（取「玄樞」日語音讀 *Genshu* 之空靈禪意與「本源中樞」意象），建立完整品牌色彩比例（90% 紙墨留白 / 8% 淡墨細線 / 2% 古印硃砂點睛）、宋版排版規範與社群分享圖卡。
+- **純扁平單色圓相太極標誌 × 水墨飛白自然融紙（`BrandEmblem.tsx` + `public/brand/sumi-ink-day.jpg` + `public/brand/sumi-ink-night.jpg`）**：徹底移除立體 3D 紅金圖檔，改以純扁平單色「圓相（Enso）× 太極玄樞」向量標誌（自動隨陽／陰主題反轉黑白，零漸層零陰影），並導入純黑白水墨飛白底圖，以 CSS `mix-blend-mode: multiply`（陽・素白宣紙）與 `mix-blend-mode: screen`（陰・玄墨夜覽）無縫融紙，零色塊割裂。
+- **標誌性太極黑白雙色主題切換（`TaijiThemeToggle.tsx` + `page.tsx`）**：以 180° 旋轉純扁平單色太極（`陽` / `陰`）開關取代傳統日／月圖示，點擊即整站執行太極鏡像反轉（陽 `#f3efe6` 宣紙 × `#191816` 松煙墨按鈕 ↔ 陰 `#11110f` 玄墨 × `#ece8df` 飛白按鈕）。
+- **全面扁平侘寂視覺架構翻新（`globals.css` + `AppDialog.tsx` + `MasterOverviewPanel.tsx`）**：全站去陰影化（`--shadow-card: none`）、取消背景模糊光球與按鍵反光掃光、重塑 `.antique-frame` 為宋版古籍雙線細框、新增 `.vertical-seal-tag` 豎排卷次章、收斂 `AppDialog` 為單色細頂線與俐落圓角，並升級 Test #35 驗證 CIS 資產與單色扁平不變量（`35/35` 全數通過）。
+
+## [2026-12-13] — 全站品牌藝術指導與視覺系統統一（策展原語 × 彈窗全面收斂 × 色票純淨化）
 - **專屬品牌徽章與策展級視覺原語（`BrandEmblem.tsx` + `public/brand/*` + `EditorialPrimitives.tsx` + `globals.css`）**：全面替換粗略線條 SVG，改以專業生成之「朱砂漆印 × 鎏金渾天星盤羅盤」品牌徽章（`emblem-seal.png`）與日夜雙版專屬館藏底圖（日間宣紙水墨星軌 `hero-art-day.jpg` × 夜間玄玉鎏金渾天儀 `hero-art-night.jpg`，附漸層遮罩與 CSS 零閃爍切換）；同步建立 `EditorialSectionHeader`、`SegmentedTabs`、`ArchivalSpecStamp`、`EmptyGalleryState` 四大原語，並於 `globals.css` 新增 `.archival-corner-frame`、`.editorial-eyebrow` 與 `.gallery-stage-dark`。
 - **全站四大核心彈窗統一收斂至 `AppDialog`**：將 `PricingModal.tsx`、`CommercialInfoModal.tsx`、`GlossaryModal.tsx` 與 `MasterConsultantModal.tsx` 全面移除手寫 `createPortal`／手動捲動鎖定，統一收斂為 `AppDialog`（共享礦物漸層頂線、Flexbox 零跳動置中與無障礙焦點管理）。
 - **色票純淨化與深色工坊畫框融合**：清除 `RunesPanel.tsx`、`LiuYaoPanel.tsx`、`FengShuiLuopan.tsx`、`KabbalahTreeVisualizer.tsx` 與 `KabbalahTree3DCanvas.tsx` 內硬編碼 Tailwind 色票（改接語意礦物變數），為 3D/2D 卡巴拉星際舞台套用 `.gallery-stage-dark` 漆器鎏金畫框，並節制 `.seal-stamp` 使用焦點。

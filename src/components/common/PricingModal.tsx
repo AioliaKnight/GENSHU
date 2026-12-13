@@ -87,7 +87,7 @@ export function PricingModal({
       onOpenChange={(next) => {
         if (!next) onClose();
       }}
-      title="天機玄樞・商業會員與顧問方案"
+      title="GENSHU · 天機玄樞｜商業會員與顧問方案"
       description="以天文科學與古典實證解碼你的人類原廠使用說明書：從個人自我覺察到專業顧問商業工作台"
       icon={<Crown className="w-4 h-4" />}
       maxWidthClass="sm:max-w-4xl"

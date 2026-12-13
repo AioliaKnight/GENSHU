@@ -1,6 +1,6 @@
-# ARCHITECTURE.md — 天機玄樞 · MingLi Studio 系統架構白皮書
+# ARCHITECTURE.md — GENSHU · 天機玄樞 系統架構白皮書
 
-本文件為 `mingli-studio` 的權威技術架構參考，涵蓋系統資料流、目錄地圖、API / MCP 契約、44 座典籍資料庫分域（共 46 檔）、本機隱私金庫、效能邊界與演進路線。
+本文件為 `mingli-studio`（品牌名 **GENSHU · 天機玄樞**，視覺規範見 [`BRAND_CIS.md`](./BRAND_CIS.md)）的權威技術架構參考，涵蓋系統資料流、目錄地圖、API / MCP 契約、44 座典籍資料庫分域（共 46 檔）、本機隱私金庫、效能邊界與演進路線。
 
 ## 1. 高階系統架構與資料流
 

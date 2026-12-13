@@ -21,11 +21,17 @@ export interface BrandPillar {
 
 export const BRAND_IDENTITY = {
   zhName: "天機玄樞",
-  enName: "MingLi Studio",
-  fullName: "天機玄樞 · MingLi Studio",
+  enName: "GENSHU",
+  legacyEnName: "MingLi Studio",
+  fullName: "GENSHU · 天機玄樞",
   tagline: "人類原廠使用說明書｜東西十脈科學與古典交叉論證平台",
   shortSubtitle: "人類原廠使用說明書 · 東西十脈論證",
-  englishTagline: "The Human Operating Manual — East-West Scientific & Classical Synthesis",
+  englishTagline: "GENSHU — The Human Operating Manual · East-West Scientific & Classical Synthesis",
+  cisMotto: "一陰一陽之謂道，去繁存真謂之樞。",
+  themeNames: {
+    yang: "陽 · 宣紙松煙",
+    yin: "陰 · 玄墨飛白",
+  },
   manifestoLead:
     "命理不是宿命論的劇本，而是一本結合天文曆法科學與千年古典實證的「人類出廠使用說明書」。",
   manifestoBody:
