@@ -57,6 +57,7 @@ import { TWELVE_LIFE_STAGES_DB } from "./baziTwelveStagesDB";
 import { ZIWEI_CLASSICS_36_DB } from "./ziweiClassicsCanonDB";
 import { ZIWEI_SIHUA_48_DB } from "./ziweiSiHuaFeiXingDB";
 import { BAZI_SHENSHA_56_DB } from "./baziShenShaCanonDB";
+import { SEPHIROTH_10_NODES } from "./kabbalahTreeDB";
 import {
   BEHENIAN_FIXED_STARS_15_DB,
   ZODIAC_DECANS_36_DB,
@@ -822,6 +823,108 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         subtitle: ls.classicalVerse,
         snippet: `${ls.dayBranchInsight} ▸ ${ls.actionTip}`,
         targetTab: "jiazi",
+      });
+    }
+  }
+
+
+  for (const ss of Object.values(BAZI_SHENSHA_56_DB)) {
+    if (
+      ss.name.includes(q) ||
+      ss.aliases?.some((a) => a.includes(q)) ||
+      ss.domain.includes(q) ||
+      ss.checkRule.includes(q) ||
+      ss.classicalVerse.includes(q) ||
+      ss.whenFavorable.includes(q) ||
+      q.includes("神煞")
+    ) {
+      hits.push({
+        id: `ss56-${ss.id}`,
+        source: `《三命通會》56 神煞 · ${ss.category}`,
+        title: `${ss.name}（${ss.domain}）`,
+        subtitle: ss.classicalSource,
+        snippet: `${ss.classicalVerse} ▸ ${ss.whenFavorable}`,
+        targetTab: "jiazi",
+      });
+    }
+  }
+
+  for (const sh of Object.values(ZIWEI_SIHUA_48_DB)) {
+    if (
+      sh.sihua.includes(q) ||
+      sh.palace.includes(q) ||
+      sh.classicalCue.includes(q) ||
+      sh.plainMeaning.includes(q) ||
+      q.includes("飛星") ||
+      q.includes("四化")
+    ) {
+      hits.push({
+        id: `zwsh-${sh.id}`,
+        source: "紫微北派飛星四化 48 象",
+        title: `${sh.sihua}入${sh.palace}`,
+        subtitle: sh.classicalCue,
+        snippet: `${sh.plainMeaning} ▸ ${sh.actionTip}`,
+        targetTab: "ziwei",
+      });
+    }
+  }
+
+  for (const s of SEPHIROTH_10_NODES) {
+    if (
+      s.zhName.includes(q) ||
+      s.name.toLowerCase().includes(q) ||
+      s.planetOrElement.includes(q) ||
+      s.essence.includes(q) ||
+      q.includes("卡巴拉") ||
+      q.includes("生命之樹") ||
+      q.includes("質點")
+    ) {
+      hits.push({
+        id: `kab-s-${s.id}`,
+        source: `卡巴拉生命之樹 · 第 ${s.number} 質點`,
+        title: `${s.zhName} ${s.name} (${s.hebrew})`,
+        subtitle: `${s.pillarLabel} · ${s.planetOrElement}`,
+        snippet: `${s.essence}（美德：${s.virtue}）`,
+        targetTab: "tarot78",
+      });
+    }
+  }
+
+  for (const p of KABBALAH_22_PATHS) {
+    if (
+      p.tarotZhName.includes(q) ||
+      p.letterName.toLowerCase().includes(q) ||
+      p.astroAttribution.includes(q) ||
+      p.keyPhrase.includes(q) ||
+      q.includes("智慧路徑")
+    ) {
+      hits.push({
+        id: `kab-p-${p.pathNumber}`,
+        source: `卡巴拉 22 路徑 · 第 ${p.pathNumber} 徑`,
+        title: `${p.tarotRoman} ${p.tarotZhName} · ${p.hebrewLetter} ${p.letterName}`,
+        subtitle: `${p.astroAttribution} · ${p.wisdomTitle}`,
+        snippet: `${p.keyPhrase} ▸ ${p.affirmation}`,
+        targetTab: "tarot78",
+      });
+    }
+  }
+
+  for (const m of Object.values(PERIOD9_24_MOUNTAIN_DB)) {
+    if (
+      m.mountain.includes(q) ||
+      m.dir.includes(q) ||
+      m.period9Pattern.includes(q) ||
+      m.classicalQuote.includes(q) ||
+      q.includes("九運") ||
+      q.includes("玄空")
+    ) {
+      hits.push({
+        id: `xk-p9-${m.mountain}`,
+        source: `九運玄空飛星 24 山 · ${m.verdictTier}`,
+        title: `${m.mountain}山${m.opposite}向（${m.dir}・${m.yuanLong}）`,
+        subtitle: m.period9Pattern,
+        snippet: `${m.spatialFocus} ▸ ${m.wealthActivation}`,
+        targetTab: "cycles",
       });
     }
   }

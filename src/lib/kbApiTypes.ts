@@ -52,6 +52,10 @@ import type {
 import type { VIMSHOTTARI_9_DASHAS_DB } from "@/lib/data/vedicDasha9DB";
 import type { GENE_KEYS_64_DB } from "@/lib/data/geneKeys64DB";
 import type { ZENGSHAN_BUYI_16_RULES } from "@/lib/data/ichingClassicsCanonDB";
+import type { BAZI_SHENSHA_56_DB } from "@/lib/data/baziShenShaCanonDB";
+import type { TEN_STEM_SIHUA_TABLE, ZIWEI_SIHUA_48_DB } from "@/lib/data/ziweiSiHuaFeiXingDB";
+import type { KABBALAH_22_PATHS, SEPHIROTH_10_NODES } from "@/lib/data/kabbalahTreeDB";
+import type { PERIOD9_24_MOUNTAIN_DB, StarComboVerdict } from "@/lib/data/fengShuiXuanKongDB";
 
 export type KbCanonBookKey =
   | "qiongtong"
@@ -63,7 +67,11 @@ export type KbCanonBookKey =
   | "zengshan"
   | "decans_stars"
   | "vedic9"
-  | "genekeys";
+  | "genekeys"
+  | "shensha56"
+  | "ziwei_sihua48"
+  | "kabbalah32"
+  | "xuankong_p9";
 
 export type KbSectionKey =
   | "meta"
@@ -156,4 +164,20 @@ export type KbCanonBookPayloads = {
   };
   vedic9: { book: "vedic9"; rows: typeof VIMSHOTTARI_9_DASHAS_DB };
   genekeys: { book: "genekeys"; rows: (typeof GENE_KEYS_64_DB)[keyof typeof GENE_KEYS_64_DB][] };
+  shensha56: { book: "shensha56"; rows: (typeof BAZI_SHENSHA_56_DB)[keyof typeof BAZI_SHENSHA_56_DB][] };
+  ziwei_sihua48: {
+    book: "ziwei_sihua48";
+    stems: (typeof TEN_STEM_SIHUA_TABLE)[keyof typeof TEN_STEM_SIHUA_TABLE][];
+    rows: (typeof ZIWEI_SIHUA_48_DB)[keyof typeof ZIWEI_SIHUA_48_DB][];
+  };
+  kabbalah32: {
+    book: "kabbalah32";
+    sephiroth: typeof SEPHIROTH_10_NODES;
+    paths: typeof KABBALAH_22_PATHS;
+  };
+  xuankong_p9: {
+    book: "xuankong_p9";
+    mountains: (typeof PERIOD9_24_MOUNTAIN_DB)[keyof typeof PERIOD9_24_MOUNTAIN_DB][];
+    combos: StarComboVerdict[];
+  };
 };

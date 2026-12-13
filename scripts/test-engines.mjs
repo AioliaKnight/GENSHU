@@ -1892,6 +1892,27 @@ await test("44. BaZi 56-Star ShenSha Expansion, Pillar-Diversified Readings & An
   assert.ok(annualHits.some((h) => h.name === "將星" || h.name === "咸池桃花" || h.name === "紅鸞星" || h.name === "驛馬"), "Must detect classical annual ShenSha triggers");
 });
 
+await test("45. Expanded Glossary (+18 entries), Unified Full-Text Search & 14-Book Classical Encyclopedia (v7.3)", async () => {
+  const { GLOSSARY_LIST } = await import("@/lib/glossary");
+  const { searchUnifiedKnowledge } = await import("@/lib/data/unifiedKnowledgeRegistry");
+
+  assert.ok(GLOSSARY_LIST.length >= 90, `Glossary must have >= 90 rich entries, found ${GLOSSARY_LIST.length}`);
+  const termSet = new Set(GLOSSARY_LIST.map((g) => g.term));
+  assert.equal(termSet.size, GLOSSARY_LIST.length, "All glossary terms must be unique");
+  assert.ok(termSet.has("三奇貴人（天上・地下・人中三奇）"), "Glossary must include 三奇貴人");
+  assert.ok(termSet.has("同柱合沖並見（《子平真詮》貪合忘沖辨證）"), "Glossary must include 同柱合沖並見");
+  assert.ok(termSet.has("卡巴拉生命之樹（10 質點 × 22 路徑 × 32 智慧之道）"), "Glossary must include 卡巴拉生命之樹");
+
+  const sanQiHits = searchUnifiedKnowledge("三奇貴人", 10);
+  assert.ok(sanQiHits.some((h) => h.id.startsWith("ss56-")), "Unified search must index 56-star BaZi ShenSha DB");
+  const siHuaHits = searchUnifiedKnowledge("化忌", 15);
+  assert.ok(siHuaHits.some((h) => h.id.startsWith("zwsh-")), "Unified search must index ZiWei 48 Flying SiHua DB");
+  const kabHits = searchUnifiedKnowledge("生命之樹", 15);
+  assert.ok(kabHits.some((h) => h.id.startsWith("kab-s-")), "Unified search must index Kabbalah Sephiroth DB");
+  const p9Hits = searchUnifiedKnowledge("九運", 15);
+  assert.ok(p9Hits.some((h) => h.id.startsWith("xk-p9-")), "Unified search must index Period-9 Xuan Kong 24 Mountains DB");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

@@ -52,6 +52,10 @@ import {
 import { VIMSHOTTARI_9_DASHAS_DB } from "@/lib/data/vedicDasha9DB";
 import { GENE_KEYS_64_DB } from "@/lib/data/geneKeys64DB";
 import { ZENGSHAN_BUYI_16_RULES } from "@/lib/data/ichingClassicsCanonDB";
+import { BAZI_SHENSHA_56_DB } from "@/lib/data/baziShenShaCanonDB";
+import { TEN_STEM_SIHUA_TABLE, ZIWEI_SIHUA_48_DB } from "@/lib/data/ziweiSiHuaFeiXingDB";
+import { KABBALAH_22_PATHS, SEPHIROTH_10_NODES } from "@/lib/data/kabbalahTreeDB";
+import { PERIOD9_24_MOUNTAIN_DB, SPECIAL_STAR_COMBOS } from "@/lib/data/fengShuiXuanKongDB";
 import type {
   KbCanonBookKey,
   KbCanonBookPayloads,
@@ -95,6 +99,10 @@ const VALID_CANON_BOOKS = new Set<KbCanonBookKey>([
   "decans_stars",
   "vedic9",
   "genekeys",
+  "shensha56",
+  "ziwei_sihua48",
+  "kabbalah32",
+  "xuankong_p9",
 ]);
 
 function buildCanonBookPayload(book: KbCanonBookKey): KbCanonBookPayloads[KbCanonBookKey] {
@@ -127,6 +135,26 @@ function buildCanonBookPayload(book: KbCanonBookKey): KbCanonBookPayloads[KbCano
       return { book, rows: VIMSHOTTARI_9_DASHAS_DB };
     case "genekeys":
       return { book, rows: Object.values(GENE_KEYS_64_DB) };
+    case "shensha56":
+      return { book, rows: Object.values(BAZI_SHENSHA_56_DB) };
+    case "ziwei_sihua48":
+      return {
+        book,
+        stems: Object.values(TEN_STEM_SIHUA_TABLE),
+        rows: Object.values(ZIWEI_SIHUA_48_DB),
+      };
+    case "kabbalah32":
+      return {
+        book,
+        sephiroth: SEPHIROTH_10_NODES,
+        paths: KABBALAH_22_PATHS,
+      };
+    case "xuankong_p9":
+      return {
+        book,
+        mountains: Object.values(PERIOD9_24_MOUNTAIN_DB),
+        combos: Object.entries(SPECIAL_STAR_COMBOS).map(([pairKey, v]) => ({ pairKey, ...v })),
+      };
   }
 }
 
