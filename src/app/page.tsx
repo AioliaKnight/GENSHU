@@ -1266,8 +1266,10 @@ export default function HomePage() {
               ) : activeTab === "tarot" ? (
                 <TarotPanel
                   natalTarot={analysis?.natalTarot}
+                  natalChart={analysis?.natalChart}
                   targetYear={analysis?.meta.targetYear}
                   userXiYong={analysis?.bazi.dayMaster.xiYong}
+                  onOpenNatal={() => handleNavigate("natal")}
                   onOpenKabbalah={() => {
                     handleNavigate("kabbalah");
                     if (typeof window !== "undefined") {
@@ -1366,6 +1368,8 @@ export default function HomePage() {
                       chart={analysis.natalChart}
                       annualProfection={analysis.annualProfection}
                       vedicNakshatra={analysis.vedicNakshatra}
+                      onOpenTarot={() => handleNavigate("tarot")}
+                      onOpenKabbalah={() => handleNavigate("kabbalah")}
                     />
                   )}
                   {activeTab === "humandesign" && <HumanDesignPanel hd={analysis.humanDesign} />}

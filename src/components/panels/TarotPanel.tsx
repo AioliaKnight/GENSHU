@@ -34,6 +34,10 @@ const TarotPhysicalDeckModal = dynamic(
   () => import("./tarot/TarotPhysicalDeckModal").then((m) => m.TarotPhysicalDeckModal),
   { ssr: false }
 );
+const TarotAstroResonanceTab = dynamic(
+  () => import("./tarot/TarotAstroResonanceTab").then((m) => m.TarotAstroResonanceTab),
+  { ssr: false }
+);
 import {
   recommendTarotSpread,
   reframeTarotQuestion,
@@ -48,6 +52,7 @@ import { readStorage, STORAGE_KEYS, writeStorage } from "@/lib/storage";
 import type {
   DrawnTarotCard,
   ElementName,
+  NatalChartResult,
   NatalTarotSummary,
   TarotClarifierCard,
   TarotSpreadId,
@@ -71,6 +76,7 @@ import {
   History,
   KeyRound,
   Layers,
+  Orbit,
   PenLine,
   Plus,
   RefreshCw,
@@ -237,14 +243,18 @@ function SpreadMiniDiagram({ count, id, active }: { count: number; id: TarotSpre
 
 export function TarotPanel({
   natalTarot,
+  natalChart,
   targetYear,
   userXiYong,
   onOpenKabbalah,
+  onOpenNatal,
 }: {
   natalTarot?: NatalTarotSummary;
+  natalChart?: NatalChartResult;
   targetYear?: number;
   userXiYong?: ElementName[];
   onOpenKabbalah?: () => void;
+  onOpenNatal?: () => void;
 }) {
   const [stage, setStage] = useState<RitualStage>("setup");
   const [spreadId, setSpreadId] = useState<TarotSpreadId>("three_time");
@@ -295,7 +305,7 @@ export function TarotPanel({
   const [clarifierTargetIdx, setClarifierTargetIdx] = useState<number>(0);
   const [history, setHistory] = useState<TarotSpreadResult[]>([]);
   const [readingTab, setReadingTab] = useState<
-    "summary" | "pictorial" | "kabbalah" | "elements" | "narrative" | "hidden"
+    "summary" | "pictorial" | "astro" | "kabbalah" | "elements" | "narrative" | "hidden"
   >("summary");
   const [cardInspectorTab, setCardInspectorTab] = useState<"meaning" | "pictorial" | "esoteric">("meaning");
   const [showLineageDialog, setShowLineageDialog] = useState(false);
@@ -2254,11 +2264,12 @@ export function TarotPanel({
               </div>
 
               {/* Clean 6-Tab Reading Switcher (includes Pictorial Interaction Storyboard & Kabbalah Tree of Life!) */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs">
                 {(
                   [
                     ["summary", "總評與直斷", Sparkles],
                     ["pictorial", "牌面互動解法", Film],
+                    ["astro", "星盤共振投影", Orbit],
                     ["kabbalah", "生命之樹・卡巴拉", Compass],
                     ["elements", "黃金黎明與元素", Layers],
                     ["narrative", "敘事與牌關係", Scale],
@@ -2286,6 +2297,16 @@ export function TarotPanel({
                 <TarotPictorialInteractionDeck
                   cards={result.cards}
                   report={livePictorialReport}
+                  onSelectCard={(idx) => focusAndScrollCard(idx)}
+                />
+              )}
+
+              {/* READING TAB: Astrology × Tarot Natal Chart Resonance Projection */}
+              {readingTab === "astro" && (
+                <TarotAstroResonanceTab
+                  cards={result.cards}
+                  natalChart={natalChart}
+                  onOpenNatal={onOpenNatal}
                   onSelectCard={(idx) => focusAndScrollCard(idx)}
                 />
               )}

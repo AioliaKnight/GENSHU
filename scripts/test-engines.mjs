@@ -1537,6 +1537,66 @@ await test("40. Kabbalah v4.2: Classical 10-Sephiroth & 22-Path Mathematical Aud
   assert.ok(KABBALAH_BEGINNER_CHAPTERS.length >= 5, "Must include at least 5 beginner plain-language chapters");
 });
 
+
+await test("41. Astro × Tarot Bidirectional Bridge v4.4: 12 Signs, 10 Planets, 36 Decans, Spread Projection & Refactored Astrolabe", async () => {
+  const {
+    ZODIAC_TO_MAJOR_ID,
+    PLANET_TO_MAJOR_ID,
+    DECAN_INDEX_TO_MINOR_ID,
+    getCardAstroAttribution,
+    getDecanTarotCardByLongitude,
+    buildNatalToTarotBridge,
+    analyzeTarotSpreadOnNatalChart,
+  } = await import("../src/lib/engines/astroTarotBridgeEngine.ts");
+  const { TAROT_78_DECK } = await import("../src/lib/data/tarot78DB.ts");
+  const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
+
+  assert.equal(Object.keys(ZODIAC_TO_MAJOR_ID).length, 12, "Must map all 12 zodiac signs to Major Arcana");
+  assert.equal(DECAN_INDEX_TO_MINOR_ID.length, 36, "Must map all 36 Golden Dawn decans to Minor Arcana 2-10");
+  assert.equal(new Set(DECAN_INDEX_TO_MINOR_ID).size, 36, "All 36 decan Minor Arcana IDs must be unique");
+
+  // Verify every single one of 78 Tarot cards resolves cleanly
+  for (const card of TAROT_78_DECK) {
+    const attr = getCardAstroAttribution(card.id);
+    assert.ok(attr.astroLabel.length > 0, `Card ${card.id} must have astroLabel`);
+    assert.ok(attr.artworkPath.startsWith("/tarot/"), `Card ${card.id} must have valid artworkPath`);
+  }
+
+  // Verify decan boundary math across 360 degrees
+  assert.equal(getDecanTarotCardByLongitude(5).card.id, "wands-2", "Aries 5° must map to 2 of Wands");
+  assert.equal(getDecanTarotCardByLongitude(135).card.id, "wands-6", "Leo 15° must map to 6 of Wands");
+  assert.equal(getDecanTarotCardByLongitude(355).card.id, "cups-10", "Pisces 25° must map to 10 of Cups");
+
+  // Verify Natal -> Tarot bridge & Tarot Spread -> Natal projection
+  const sample = runUnifiedAnalysis({
+    name: "星盤塔羅測試",
+    date: "1990-08-08",
+    time: "14:30",
+    gender: "male",
+    city: "台北",
+    longitude: 121.56,
+    latitude: 25.03,
+    targetYear: 2026,
+  });
+  const bridge = buildNatalToTarotBridge(sample.natalChart);
+  assert.ok(bridge.planets.length >= 10, "Bridge must cover all natal planets");
+  assert.ok(bridge.ascBridge.decanCard.id.length > 0 && bridge.mcBridge.decanCard.id.length > 0);
+  assert.equal(bridge.elementSuits.length, 4, "Must compute 4-element suit affinity");
+
+  const sampleSpread = [
+    { positionIndex: 0, positionLabel: "核心現況", positionRole: "核心", cardId: "major-8", roman: "VIII", name: "力量", nameEn: "Strength", suitLabel: "大阿爾克那", element: "火", astro: "獅子座", symbol: "♌", isMajor: true, isReversed: false, keywords: [], interpretation: "", loveAdvice: "", careerWealthAdvice: "" },
+    { positionIndex: 1, positionLabel: "挑戰阻力", positionRole: "挑戰", cardId: "wands-6", roman: "VI", name: "權杖六", nameEn: "Six of Wands", suitLabel: "權杖", element: "火", astro: "木星在獅子座", symbol: "🜂", isMajor: false, isReversed: false, keywords: [], interpretation: "", loveAdvice: "", careerWealthAdvice: "" },
+    { positionIndex: 2, positionLabel: "未來指引", positionRole: "指引", cardId: "major-19", roman: "XIX", name: "太陽", nameEn: "The Sun", suitLabel: "大阿爾克那", element: "火", astro: "太陽", symbol: "☉", isMajor: true, isReversed: true, keywords: [], interpretation: "", loveAdvice: "", careerWealthAdvice: "" },
+  ];
+  const proj = analyzeTarotSpreadOnNatalChart(sampleSpread, sample.natalChart);
+  assert.ok(proj.resonanceScore >= 50 && proj.resonanceScore <= 100, "Resonance score must be 50..100");
+  assert.ok(proj.activatedHouses.length >= 1, "Spread must activate at least 1 natal house");
+  assert.ok(proj.wheelOverlays.length >= 3, "Spread must produce wheel overlays for Astrolabe SVG");
+  assert.ok(fs.existsSync(path.join(process.cwd(), "src/components/panels/astro/NatalAstrolabeWheelSvg.tsx")));
+  assert.ok(fs.existsSync(path.join(process.cwd(), "src/components/panels/astro/AstroTarotBridgeSection.tsx")));
+  assert.ok(fs.existsSync(path.join(process.cwd(), "src/components/panels/tarot/TarotAstroResonanceTab.tsx")));
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

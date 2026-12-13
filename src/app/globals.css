@@ -1936,3 +1936,41 @@ div[id] {
     padding-right: 0 !important;
   }
 }
+
+/* === Celestial Astrolabe × Tarot Resonance Living Animations (v4.4) === */
+@keyframes astroOrbitBreathe {
+  0%, 100% {
+    opacity: 0.22;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(1.07);
+  }
+}
+
+@keyframes astroDecanPulse {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.astro-orbit-breathe {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: astroOrbitBreathe 3.6s ease-in-out infinite;
+}
+
+.astro-decan-pulse {
+  animation: astroDecanPulse 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astro-orbit-breathe,
+  .astro-decan-pulse {
+    animation: none !important;
+  }
+}
