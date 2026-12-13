@@ -671,7 +671,7 @@ export function RunesPanel({
                     </p>
                   </div>
                 </div>
-                <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                <p className="text-[13px] text-[var(--text-secondary)] leading-[1.82]">
                   <strong className="tone-gold">定調建議：</strong>
                   {result.choiceComparison.tieBreakAdvice}
                 </p>

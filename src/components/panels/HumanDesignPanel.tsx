@@ -1301,7 +1301,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                     變數碼 {hd.variables.code}
                   </span>
                 </div>
-                <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                <p className="text-[13px] text-[var(--text-secondary)] leading-[1.82]">
                   {hd.variables.summary}
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">

@@ -93,18 +93,18 @@ export function BaziSiheAuditCard({ sihe }: BaziSiheAuditCardProps) {
           壓力五行【{sihe.constructiveReframing.challengeElement}】正向轉化路徑（反宿命論指南）
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-[11.5px] leading-relaxed">
-          <div className="rounded-lg bg-[var(--bg-card)] p-2.5 border border-[var(--border-subtle)]">
+          <div className="reading-well p-3">
             <div className="font-bold text-[var(--text-muted)] mb-0.5">舊派宿命誤區</div>
             <p className="text-[var(--text-muted)]">{sihe.constructiveReframing.oldFatalisticTrap}</p>
           </div>
-          <div className="rounded-lg bg-[var(--bg-card)] p-2.5 border border-[var(--border-subtle)]">
+          <div className="reading-well p-3">
             <div className="font-bold tone-indigo mb-0.5 flex items-center gap-1">
               <Compass className="w-3 h-3" />
               原廠潛能重譯
             </div>
             <p className="text-[var(--text-main)]/90">{sihe.constructiveReframing.modernReframing}</p>
           </div>
-          <div className="rounded-lg bg-[var(--bg-card)] p-2.5 border border-[var(--border-subtle)]">
+          <div className="reading-well p-3">
             <div className="font-bold tone-jade mb-0.5 flex items-center gap-1">
               <CheckCircle2 className="w-3 h-3" />
               落地轉化行動

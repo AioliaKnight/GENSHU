@@ -87,7 +87,7 @@ export function QizhengAcgSection({
                       容許度 {c.orbDeg}°
                     </span>
                   </div>
-                  <p className="text-xs leading-relaxed text-[var(--text-muted)]">{c.advice}</p>
+                  <p className="text-[13px] text-[var(--text-secondary)] leading-[1.82]">{c.advice}</p>
                 </div>
               ))}
             </div>

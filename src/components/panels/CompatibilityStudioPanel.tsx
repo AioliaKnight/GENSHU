@@ -307,7 +307,7 @@ export function CompatibilityStudioPanel({
                     </span>
                   )}
                 </div>
-                <p className="text-xs leading-relaxed text-[var(--text-muted)]">{item.reading}</p>
+                <p className="text-[13px] text-[var(--text-secondary)] leading-[1.82]">{item.reading}</p>
                 {lensSpecificTip && (
                   <p className="text-[11px] leading-relaxed text-[var(--text-main)] pt-1 border-t border-[var(--border-subtle)]/70">
                     <span className="font-bold">
@@ -458,7 +458,7 @@ export function CompatibilityStudioPanel({
                 setSelectedPartnerName("自訂對象");
                 onUpdatePartner({ date: e.target.value });
               }}
-              className="w-full rounded-xl px-3 py-2 text-sm bg-[var(--bg-card)] border border-[var(--border-subtle)]"
+              className="w-full rounded-xl px-3 py-2 text-sm mingli-field"
             />
           </div>
           <div className="space-y-1">
@@ -467,7 +467,7 @@ export function CompatibilityStudioPanel({
               type="time"
               value={partnerTime}
               onChange={(e) => onUpdatePartner({ time: e.target.value })}
-              className="w-full rounded-xl px-3 py-2 text-sm bg-[var(--bg-card)] border border-[var(--border-subtle)]"
+              className="w-full rounded-xl px-3 py-2 text-sm mingli-field"
             />
           </div>
           <div className="space-y-1">
@@ -475,7 +475,7 @@ export function CompatibilityStudioPanel({
             <select
               value={partnerGender}
               onChange={(e) => onUpdatePartner({ gender: e.target.value as "male" | "female" })}
-              className="w-full rounded-xl px-3 py-2 text-sm bg-[var(--bg-card)] border border-[var(--border-subtle)]"
+              className="w-full rounded-xl px-3 py-2 text-sm mingli-field"
             >
               <option value="female">女命（坤造）</option>
               <option value="male">男命（乾造）</option>
@@ -814,7 +814,7 @@ export function CompatibilityStudioPanel({
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                    <div className="rounded-xl bg-[var(--bg-card)] p-3.5 border border-[var(--border-subtle)] space-y-1.5">
+                    <div className="reading-well p-3.5 space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-bold text-[var(--text-main)]">
                           甲方：{compat.personA.dayMaster}
@@ -838,7 +838,7 @@ export function CompatibilityStudioPanel({
                       </div>
                     </div>
 
-                    <div className="rounded-xl bg-[var(--bg-card)] p-3.5 border border-[var(--border-subtle)] space-y-1.5">
+                    <div className="reading-well p-3.5 space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-bold text-[var(--text-main)]">
                           乙方：{compat.personB.dayMaster}
@@ -866,13 +866,13 @@ export function CompatibilityStudioPanel({
                   {compat.baziDetails && (
                     <div className="space-y-2 text-xs">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <div className="rounded-lg bg-[var(--bg-card)] px-3 py-2 border border-[var(--border-subtle)]">
+                        <div className="reading-well px-3 py-2">
                           <span className="text-[var(--text-muted)]">日干互動：</span>
                           <span className="font-semibold text-[var(--text-main)]">
                             {compat.baziDetails.dayGanRelation}
                           </span>
                         </div>
-                        <div className="rounded-lg bg-[var(--bg-card)] px-3 py-2 border border-[var(--border-subtle)]">
+                        <div className="reading-well px-3 py-2">
                           <span className="text-[var(--text-muted)]">日支（夫妻宮）：</span>
                           <span className="font-semibold text-[var(--text-main)]">
                             {compat.baziDetails.dayZhiRelation}
@@ -985,7 +985,7 @@ export function CompatibilityStudioPanel({
                               </span>
                             </div>
                           </div>
-                          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                          <p className="text-[13px] text-[var(--text-secondary)] leading-[1.82]">
                             {asp.meaning}
                           </p>
                         </div>

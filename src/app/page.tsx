@@ -1086,8 +1086,8 @@ export default function HomePage() {
                     <div className="flex flex-wrap items-center justify-between gap-2.5">
                       <div className="flex items-center gap-2 min-w-0 flex-wrap text-xs">
                         <span className="font-mono font-bold tone-gold">{activeGroup.code}</span>
-                        <span className="text-[var(--text-muted)]/60">/</span>
-                        <span className="text-[var(--text-muted)] font-medium">{activeGroup.group}</span>
+                        <span className="hidden sm:inline text-[var(--text-muted)]/60">/</span>
+                        <span className="hidden sm:inline text-[var(--text-muted)] font-medium">{activeGroup.group}</span>
                         <span className="text-[var(--text-muted)]/60">·</span>
                         <h2 className="font-serif-editorial font-bold text-sm text-[var(--text-main)] tracking-[0.06em]">
                           {activeTabMeta.label}

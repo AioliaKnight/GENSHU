@@ -2,6 +2,11 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [2026-12-13] — 全站 11 大頁面 UI/UX 體檢與細節收口（CIS v3.3.1）
+- **補齊合盤與八字四參合內嵌表單與閱讀紙井（`CompatibilityStudioPanel.tsx` + `BaziSiheAuditCard.tsx`）**：將合盤 3 處乙方輸入框統一改接 `.mingli-field`（補上 iOS 防自動放大與天青聚焦環），並將合盤與八字四參合殘留的 7 處 `bg-[var(--bg-card)]` 內嵌解讀卡收斂為 `.reading-well` 專注紙井。
+- **全站 11 大模組長文段落可讀性收口**：批次升級各面板殘留的 `12px` 淡灰說明段落為 `13px`、`leading-[1.82]` 與 `--text-secondary` 高對比墨色，使 11 個分頁閱讀體驗 100% 齊一。
+- **手機端卷次麵包屑防換行精修（`page.tsx`）**：於 `< sm` 小螢幕隱藏冗長群組副標，保留 `卷碼 · 當前分頁` 與 `白話導覽` 單行對齊，杜絕 375px 螢幕折行。
+
 ## [2026-12-13] — 宋版書簽與官窯釉標全面統一（CIS v3.3：6px 書簽輪廓 × 融紙礦物釉色 × 等寬字藝）
 - **統一全站 960+ 標籤、膠囊與五行釉標（`globals.css` + `WuXingGlazePrimitives.tsx` + `CompatibilityStudioPanel.tsx` + `BRAND_CIS.md`）**：
   - **收斂 `6px` 宋版書簽輪廓**：全域將原本散落各面板的 130+ 處 `rounded-full` 塑膠圓角膠囊統一收斂為 `6px` 宋版古籍書簽輪廓（完整保留 `w-4` 序號圓點），讓全站 11 大模組的標籤幾何語言高度一致。
