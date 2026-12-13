@@ -21,17 +21,17 @@
 ### 2.1 標誌系統（Song Ru-Celadon Enso-Taiji Pivot Mark）
 - **圓相太極印（`BrandEmblem.tsx`）**：純平面宋代汝窯天青底（陽 `#2e5b55` / 陰深窯天青 `#3a6e66`）＋ 素白圓相太極 ＋ 一點淡陶朱樞點（`#d88a7d`）。夜間依然沉靜雅緻，絕不翻轉為刺眼黃塊。
 
-### 2.2 《宋代五瓷・柔美侘寂五行色典》（CIS v2.2 核心色系）
+### 2.2 《五方正色・宋瓷五行色典》（CIS v2.3 高辨識柔美版）
 
-將命理核心的「**金、木、水、火、土**」以 **宋代五大名窯柔光釉色（汝、鈞、哥、定、官）** 統一全站語意色，五色鎖定於溫潤低彩度水彩礦物色階（5.8% 淡彩輕染 ＋ 20% 細絲邊框），即使五色並排呈現也宛如宋代絹本設色，零刺眼、零生硬：
+依循《黃帝內經》五方五色正統（**木青綠、火赤朱、土暖赭黃、金月銀白、水花青藍**），徹底拉開土、金、木、水、火的色相角與冷暖對比，同時維持宋代絹本設色的柔美低刺眼度與日夜 WCAG AA/AAA 辨識度：
 
-| 五行 | 宋代名窯釉色雅名 | CSS 專屬變數 / 類別 | 陽・汝窯素宣（Yang） | 陰・松煙墨硯（Yin） | 文化意象與辨識度 |
-| :--- | :--- | :--- | :---: | :---: | :--- |
-| **木** | **汝窯松青** *Ru-Celadon Pine* | `--wuxing-wood` / `.wuxing-wood` | `#407063` | `#87bcb0` | 苔石松影、生發調和，與天青軟玉主軸呼應 |
-| **火** | **鈞窯淡朱** *Jun-Kiln Soft Terracotta* | `--wuxing-fire` / `.wuxing-fire` | `#ae5549` | `#da897c` | 霧面玫瑰赤陶朱，柔美溫潤不刺眼 |
-| **土** | **哥窯溫赭** *Ge-Kiln Warm Ochre* | `--wuxing-earth` / `.wuxing-earth` | `#9a7652` | `#cca985` | 金絲粗陶、溫潤砂岩大地色 |
-| **金** | **定窯素金** *Ding-Kiln Pale Brass* | `--wuxing-metal` / `.wuxing-metal` | `#86795e` | `#cfc5a8` | 帶霧銀骨力的月華茶金，自然區別於暖赭土 |
-| **水** | **官窯煙青** *Guan-Kiln Misty Indigo* | `--wuxing-water` / `.wuxing-water` | `#4a677a` | `#8fb0c4` | 煙雨遠山青灰，取代現代科技藍 |
+| 五行 | 宋代和色雅名 | 色相與冷暖辨識 | CSS 專屬變數 / 類別 | 陽・汝窯素宣 | 陰・松煙墨硯 |
+| :--- | :--- | :--- | :--- | :---: | :---: |
+| **木** | **若竹松綠** *Bamboo Moss Green* | 純正草木綠（139°，與水相距 70°） | `--wuxing-wood` / `.wuxing-wood` | `#3b7a4f` | `#7bc490` |
+| **火** | **鈞窯淡朱** *Jun-Kiln Coral Cinnabar* | 柔美珊瑚朱紅（4°） | `--wuxing-fire` / `.wuxing-fire` | `#c24c44` | `#e8847a` |
+| **土** | **哥窯暖赭** *Ge-Kiln Golden Ochre* | 溫暖大地赭黃（35°） | `--wuxing-earth` / `.wuxing-earth` | `#9d6a24` | `#dfb26b` |
+| **金** | **定窯月銀** *Ding-Kiln Moonlit Silver* | 冷調無彩鉑銀白（徹底區隔暖赭土） | `--wuxing-metal` / `.wuxing-metal` | `#626773` | `#d2d7e0` |
+| **水** | **官窯花青** *Guan-Kiln Mineral Indigo* | 清澄山水靛藍（208°） | `--wuxing-water` / `.wuxing-water` | `#2e618d` | `#76b3e2` |
 
 ### 2.3 《汝窯素宣 × 松煙墨硯》雙主題底紙與柔美天青主軸
 

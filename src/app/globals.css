@@ -25,23 +25,25 @@
   --accent-brand: #3c6e67;
   --accent-brand-bg: rgba(60, 110, 103, 0.068);
 
-  /* Song Dynasty Five-Kiln Soft Five-Element Glazes (柔美宋瓷五行色典 — Yang) */
-  --wuxing-wood: #407063;         /* 木：汝窯松青 Soft Ru-Celadon Pine */
-  --wuxing-wood-bg: rgba(64, 112, 99, 0.058);
-  --wuxing-fire: #ae5549;         /* 火：鈞窯淡朱 Soft Rose-Terracotta */
-  --wuxing-fire-bg: rgba(174, 85, 73, 0.058);
-  --wuxing-earth: #9a7652;        /* 土：哥窯溫赭 Warm Sandy Ochre */
-  --wuxing-earth-bg: rgba(154, 118, 82, 0.062);
-  --wuxing-metal: #86795e;        /* 金：定窯素金 Silky Tea-Brass */
-  --wuxing-metal-bg: rgba(134, 121, 94, 0.065);
-  --wuxing-water: #4a677a;        /* 水：官窯煙青 Misty Ink-Celadon */
-  --wuxing-water-bg: rgba(74, 103, 122, 0.06);
+  /* Song Dynasty Five-Kiln Distinct & Soft Five-Element Glazes (五方正色・宋瓷五行 — Yang)
+     Every element is separated cleanly in both hue & temperature:
+     Wood=Moss Green (139°) | Fire=Coral Red (4°) | Earth=Warm Ochre (35°) | Metal=Cool Silver-Platinum | Water=Indigo Blue (208°) */
+  --wuxing-wood: #3b7a4f;         /* 木：若竹松綠 Bamboo & Moss Green */
+  --wuxing-wood-bg: rgba(59, 122, 79, 0.068);
+  --wuxing-fire: #c24c44;         /* 火：鈞窯淡朱 Soft Coral Cinnabar */
+  --wuxing-fire-bg: rgba(194, 76, 68, 0.065);
+  --wuxing-earth: #9d6a24;        /* 土：哥窯暖赭 Warm Golden Ochre */
+  --wuxing-earth-bg: rgba(157, 106, 36, 0.072);
+  --wuxing-metal: #626773;        /* 金：定窯月銀 Cool Platinum-Silver (五方正色「西方金白銀」) */
+  --wuxing-metal-bg: rgba(98, 103, 115, 0.08);
+  --wuxing-water: #2e618d;        /* 水：官窯花青 Clear Mineral Indigo-Blue */
+  --wuxing-water-bg: rgba(46, 97, 141, 0.068);
 
-  /* Harmonized Muted Song Ceramic Glazes (Unified with Five-Element System) */
+  /* Harmonized Muted Song Ceramic Glazes */
   --accent-jade: var(--wuxing-wood);
   --accent-jade-bg: var(--wuxing-wood-bg);
-  --accent-gold: var(--wuxing-metal);
-  --accent-gold-bg: var(--wuxing-metal-bg);
+  --accent-gold: #94723d;         /* 溫潤茶金 Warm Editorial Tea-Gold */
+  --accent-gold-bg: rgba(148, 114, 61, 0.068);
   --accent-cinnabar: var(--wuxing-fire);
   --accent-cinnabar-bg: var(--wuxing-fire-bg);
   --accent-cyan: var(--wuxing-water);
@@ -85,23 +87,23 @@
   --accent-brand: #87bcb2;
   --accent-brand-bg: rgba(135, 188, 178, 0.095);
 
-  /* Song Dynasty Five-Kiln Soft Five-Element Glazes (柔美宋瓷五行色典 — Yin) */
-  --wuxing-wood: #87bcb0;         /* 木：秘色松青 Soft Luminous Celadon */
-  --wuxing-wood-bg: rgba(135, 188, 176, 0.088);
-  --wuxing-fire: #da897c;         /* 火：柔陶珊瑚朱 Soft Coral Terracotta */
-  --wuxing-fire-bg: rgba(218, 137, 124, 0.088);
-  --wuxing-earth: #cca985;        /* 土：溫潤暖陶 Warm Soft Clay */
-  --wuxing-earth-bg: rgba(204, 169, 133, 0.088);
-  --wuxing-metal: #cfc5a8;        /* 金：月華素金 Moonlit Silver-Brass */
-  --wuxing-metal-bg: rgba(207, 197, 168, 0.09);
-  --wuxing-water: #8fb0c4;        /* 水：煙雨縹青 Soft Misty Slate */
-  --wuxing-water-bg: rgba(143, 176, 196, 0.088);
+  /* Song Dynasty Five-Kiln Distinct & Soft Five-Element Glazes (五方正色・宋瓷五行 — Yin) */
+  --wuxing-wood: #7bc490;         /* 木：翠竹柔綠 Luminous Bamboo Green */
+  --wuxing-wood-bg: rgba(123, 196, 144, 0.095);
+  --wuxing-fire: #e8847a;         /* 火：珊瑚柔朱 Soft Coral Vermilion */
+  --wuxing-fire-bg: rgba(232, 132, 122, 0.095);
+  --wuxing-earth: #dfb26b;        /* 土：暖珀陶黃 Warm Golden Earth */
+  --wuxing-earth-bg: rgba(223, 178, 107, 0.095);
+  --wuxing-metal: #d2d7e0;        /* 金：素雪鉑銀 Luminous Moonlit Platinum */
+  --wuxing-metal-bg: rgba(210, 215, 224, 0.11);
+  --wuxing-water: #76b3e2;        /* 水：煙雨縹藍 Clear Misty Sky-Indigo */
+  --wuxing-water-bg: rgba(118, 179, 226, 0.095);
 
-  /* Quiet Luminous Song Glazes on Warm Obsidian (Unified with Five-Element System) */
+  /* Quiet Luminous Song Glazes on Warm Obsidian */
   --accent-jade: var(--wuxing-wood);
   --accent-jade-bg: var(--wuxing-wood-bg);
-  --accent-gold: var(--wuxing-metal);
-  --accent-gold-bg: var(--wuxing-metal-bg);
+  --accent-gold: #d1b582;         /* 月華茶金 Pale Champagne Tea-Gold */
+  --accent-gold-bg: rgba(209, 181, 130, 0.095);
   --accent-cinnabar: var(--wuxing-fire);
   --accent-cinnabar-bg: var(--wuxing-fire-bg);
   --accent-cyan: var(--wuxing-water);
@@ -359,7 +361,7 @@ a,
 .antique-frame {
   position: relative;
   background-color: var(--bg-card);
-  border: 1px solid color-mix(in srgb, var(--wuxing-metal) 26%, var(--border-subtle));
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 26%, var(--border-subtle));
   box-shadow: none;
   transition: border-color 0.22s ease;
 }
@@ -368,7 +370,7 @@ a,
   content: "";
   position: absolute;
   inset: 4px;
-  border: 1px solid color-mix(in srgb, var(--wuxing-metal) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 13%, transparent);
   border-radius: inherit;
   pointer-events: none;
 }
@@ -609,7 +611,7 @@ a,
 .wuxing-metal {
   background-color: var(--wuxing-metal-bg);
   color: var(--wuxing-metal);
-  border: 1px solid color-mix(in srgb, var(--wuxing-metal) 24%, transparent);
+  border: 1px solid color-mix(in srgb, var(--wuxing-metal) 30%, transparent);
 }
 .wuxing-water {
   background-color: var(--wuxing-water-bg);

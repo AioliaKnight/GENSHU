@@ -1,12 +1,14 @@
 import type { ElementName } from "./types";
 
 /**
- * GENSHU · 天機玄樞 — Song Dynasty Five-Kiln Ceramic Glaze & Wabi-Sabi Palette (CIS v2.1)
+ * GENSHU · 天機玄樞 — Song Dynasty Five-Kiln Distinct & Soft Five-Element Palette (CIS v2.3)
  *
- * Perceptual Color Harmony:
- * All Five Elements (木・火・土・金・水) share the exact same muted Song-ceramic chroma band
- * and WCAG-AA lightness range across both Yang (汝窯素宣) and Yin (松煙墨硯),
- * inspired by the Song Dynasty Five Great Kilns (汝、鈞、哥、定、官) and Japanese Wabi-Sabi.
+ * Authentic 《黃帝內經》 Five-Direction Color Separation + Song Ceramic Softness:
+ * - 木 (Wood):  若竹松綠 Bamboo Green (Hue 139°) — unmistakably Green, 70° apart from Water
+ * - 火 (Fire):  鈞窯淡朱 Coral Cinnabar (Hue 4°) — unmistakably Red
+ * - 土 (Earth): 哥窯暖赭 Golden Ochre (Hue 35°) — unmistakably Warm Earth Yellow-Brown
+ * - 金 (Metal): 定窯月銀 Platinum Silver (Cool Achromatic Silver) — unmistakably Silver-White, zero clash with Earth!
+ * - 水 (Water): 官窯花青 Mineral Indigo-Blue (Hue 208°) — unmistakably Blue
  */
 export const GENSHU_PALETTE = {
   yang: {
@@ -19,11 +21,12 @@ export const GENSHU_PALETTE = {
     borderStrong: "rgba(62, 54, 44, 0.165)",
     primaryBg: "#3c6e67",     // 天青軟玉 Soft Song Ru-Ware Celadon
     primaryText: "#fdfcf9",
-    gold: "#86795e",          // 定窯素金 Silky Tea-Brass
-    cinnabar: "#ae5549",      // 鈞窯淡朱 Soft Rose-Terracotta
-    jade: "#407063",          // 汝窯松青 Soft Ru-Celadon Pine
-    indigo: "#4a677a",        // 官窯煙青 Misty Ink-Celadon
-    ochre: "#9a7652",         // 哥窯溫赭 Warm Sandy Ochre
+    gold: "#94723d",          // 溫潤茶金 Warm Editorial Tea-Gold
+    cinnabar: "#c24c44",      // 鈞窯淡朱 Soft Coral Cinnabar
+    jade: "#3b7a4f",          // 若竹松綠 Bamboo & Moss Green
+    indigo: "#2e618d",        // 官窯花青 Clear Mineral Indigo-Blue
+    ochre: "#9d6a24",         // 哥窯暖赭 Warm Golden Ochre
+    silver: "#626773",        // 定窯月銀 Cool Platinum-Silver
   },
   yin: {
     canvas: "#161513",        // 柔潤松煙墨 Velvety Pine-Soot
@@ -35,17 +38,18 @@ export const GENSHU_PALETTE = {
     borderStrong: "rgba(237, 232, 223, 0.175)",
     primaryBg: "#447971",     // 深窯柔青 Soft Deep Kiln Celadon
     primaryText: "#f7f4ec",
-    gold: "#cfc5a8",          // 月華素金 Moonlit Silver-Brass
-    cinnabar: "#da897c",      // 柔陶珊瑚朱 Soft Coral Terracotta
-    jade: "#87bcb0",          // 秘色松青 Soft Luminous Celadon
-    indigo: "#8fb0c4",        // 煙雨縹青 Soft Misty Slate
-    ochre: "#cca985",         // 溫潤暖陶 Warm Soft Clay
+    gold: "#d1b582",          // 月華茶金 Pale Champagne Tea-Gold
+    cinnabar: "#e8847a",      // 珊瑚柔朱 Soft Coral Vermilion
+    jade: "#7bc490",          // 翠竹柔綠 Luminous Bamboo Green
+    indigo: "#76b3e2",        // 煙雨縹藍 Clear Misty Sky-Indigo
+    ochre: "#dfb26b",         // 暖珀陶黃 Warm Golden Earth
+    silver: "#d2d7e0",        // 素雪鉑銀 Luminous Moonlit Platinum
   },
 } as const;
 
 export interface WuXingGlazeSpec {
   element: ElementName;
-  /** Classical Song-Kiln Ceramic Glaze Name (e.g., 汝窯松青) */
+  /** Classical Song-Kiln Ceramic Glaze Name */
   glazeName: string;
   /** Kiln / Wabi-Sabi Cultural Inspiration */
   kilnOrigin: string;
@@ -76,16 +80,16 @@ export interface WuXingGlazeSpec {
 export const WUXING_ORDER: ElementName[] = ["木", "火", "土", "金", "水"];
 
 /**
- * Authoritative Song Dynasty Five-Kiln Five-Element Glaze System (宋代五瓷・五行色典)
+ * Authoritative Song Dynasty Five-Kiln Five-Element Glaze System (五方正色・宋瓷五行色典)
  */
 export const WUXING_SONG_GLAZE: Record<ElementName, WuXingGlazeSpec> = {
   木: {
     element: "木",
-    glazeName: "汝窯松青",
-    kilnOrigin: "宋・汝窯青瓷 × 苔石松影",
-    enName: "Ru-Celadon Pine",
-    yangHex: "#407063",
-    yinHex: "#87bcb0",
+    glazeName: "若竹松綠",
+    kilnOrigin: "宋畫青綠 × 京都若竹苔綠（東方青）",
+    enName: "Bamboo Moss Green",
+    yangHex: "#3b7a4f",
+    yinHex: "#7bc490",
     cssVar: "var(--wuxing-wood)",
     cssBgVar: "var(--wuxing-wood-bg)",
     pillClass: "wuxing-wood",
@@ -93,15 +97,15 @@ export const WUXING_SONG_GLAZE: Record<ElementName, WuXingGlazeSpec> = {
     barClass: "bg-[var(--wuxing-wood)]",
     toneClass: "text-[var(--wuxing-wood)]",
     essence: "生發舒展・創意滋養與貴人調和",
-    lifestyleColors: "松青、青瓷綠、苔墨與原木亞麻",
+    lifestyleColors: "若竹綠、苔松綠、青碧與原木亞麻",
   },
   火: {
     element: "火",
-    glazeName: "鈞窯赤陶",
-    kilnOrigin: "宋・鈞窯窯變 × 柿渋古朱",
-    enName: "Jun-Kiln Terracotta",
-    yangHex: "#ae5549",
-    yinHex: "#da897c",
+    glazeName: "鈞窯淡朱",
+    kilnOrigin: "宋・鈞窯海棠紅 × 柿渋珊瑚朱（南方赤）",
+    enName: "Jun-Kiln Coral Cinnabar",
+    yangHex: "#c24c44",
+    yinHex: "#e8847a",
     cssVar: "var(--wuxing-fire)",
     cssBgVar: "var(--wuxing-fire-bg)",
     pillClass: "wuxing-fire",
@@ -109,15 +113,15 @@ export const WUXING_SONG_GLAZE: Record<ElementName, WuXingGlazeSpec> = {
     barClass: "bg-[var(--wuxing-fire)]",
     toneClass: "text-[var(--wuxing-fire)]",
     essence: "溫潤明曜・執行熱忱與名聲顯化",
-    lifestyleColors: "赤陶紅、柿渋朱、暖磚紅與淡紫陶",
+    lifestyleColors: "淡朱砂、珊瑚陶紅、暖紅與海棠紫",
   },
   土: {
     element: "土",
-    glazeName: "哥窯赭陶",
-    kilnOrigin: "宋・哥窯金絲 × 粗陶大地",
-    enName: "Ge-Kiln Warm Ochre",
-    yangHex: "#9a7652",
-    yinHex: "#cca985",
+    glazeName: "哥窯暖赭",
+    kilnOrigin: "宋・哥窯米黃 × 暖琥珀原陶（中央黃）",
+    enName: "Ge-Kiln Golden Ochre",
+    yangHex: "#9d6a24",
+    yinHex: "#dfb26b",
     cssVar: "var(--wuxing-earth)",
     cssBgVar: "var(--wuxing-earth-bg)",
     pillClass: "wuxing-earth",
@@ -125,15 +129,15 @@ export const WUXING_SONG_GLAZE: Record<ElementName, WuXingGlazeSpec> = {
     barClass: "bg-[var(--wuxing-earth)]",
     toneClass: "text-[var(--wuxing-earth)]",
     essence: "厚德承載・資源沉澱與根基安定",
-    lifestyleColors: "枯茶褐、米杏、砂岩卡其與原陶土",
+    lifestyleColors: "暖赭黃、琥珀棕、米杏卡其與大地原陶",
   },
   金: {
     element: "金",
-    glazeName: "定窯素金",
-    kilnOrigin: "宋・定窯白瓷 × 霧銀古銅",
-    enName: "Ding-Kiln Pale Brass",
-    yangHex: "#86795e",
-    yinHex: "#cfc5a8",
+    glazeName: "定窯月銀",
+    kilnOrigin: "宋・定窯牙白 × 冷調鉑銀白玉（西方白）",
+    enName: "Ding-Kiln Moonlit Silver",
+    yangHex: "#626773",
+    yinHex: "#d2d7e0",
     cssVar: "var(--wuxing-metal)",
     cssBgVar: "var(--wuxing-metal-bg)",
     pillClass: "wuxing-metal",
@@ -141,15 +145,15 @@ export const WUXING_SONG_GLAZE: Record<ElementName, WuXingGlazeSpec> = {
     barClass: "bg-[var(--wuxing-metal)]",
     toneClass: "text-[var(--wuxing-metal)]",
     essence: "清朗決斷・邊界秩序與精準收斂",
-    lifestyleColors: "象牙素白、霧面香檳銀、茶金與白玉",
+    lifestyleColors: "象牙白、月華銀、冷鉑灰銀與羊脂白玉",
   },
   水: {
     element: "水",
-    glazeName: "官窯玄靛",
-    kilnOrigin: "宋・官窯青灰 × 遠山寒水",
-    enName: "Guan-Kiln Misty Indigo",
-    yangHex: "#4a677a",
-    yinHex: "#8fb0c4",
+    glazeName: "官窯花青",
+    kilnOrigin: "宋・山水花青 × 藍染寒水靛（北方玄）",
+    enName: "Guan-Kiln Mineral Indigo",
+    yangHex: "#2e618d",
+    yinHex: "#76b3e2",
     cssVar: "var(--wuxing-water)",
     cssBgVar: "var(--wuxing-water-bg)",
     pillClass: "wuxing-water",
@@ -157,7 +161,7 @@ export const WUXING_SONG_GLAZE: Record<ElementName, WuXingGlazeSpec> = {
     barClass: "bg-[var(--wuxing-water)]",
     toneClass: "text-[var(--wuxing-water)]",
     essence: "靜水深流・直覺洞察與靈活通變",
-    lifestyleColors: "煙嵐青、藏青藍染、松煙墨與霧灰藍",
+    lifestyleColors: "花青藍、煙雨縹藍、京都藍染與松煙玄墨",
   },
 };
 
