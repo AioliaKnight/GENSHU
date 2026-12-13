@@ -501,14 +501,14 @@ export function CompatibilityStudioPanel({
               <div className="space-y-2 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${activeLensMeta.badgeClass}`}
+                    className={`tag-verdict ${activeLensMeta.badgeClass}`}
                   >
                     {activeLens.label}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[var(--accent-gold-bg)] tone-gold border border-[var(--accent-gold)]/30">
+                  <span className="tag-slip pill-gold">
                     {activeLens.grade}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--bg-card)] text-[var(--text-main)] border border-[var(--border-subtle)]">
+                  <span className="tag-neutral">
                     {activeLens.roleTag}
                   </span>
                   <span className="text-[11px] text-[var(--text-muted)]">

@@ -1,4 +1,4 @@
-# BRAND_CIS.md — GENSHU · 天機玄樞 品牌識別系統規範書（CIS v3.1）
+# BRAND_CIS.md — GENSHU · 天機玄樞 品牌識別系統規範書（CIS v3.3）
 
 > **「雨過天青雲破處，去繁存真謂之樞。」**
 > **GENSHU · 天機玄樞** — *Song Dynasty Ru-Ware Celadon × Japanese Wabi-Sabi Ink*
@@ -50,3 +50,8 @@
 - **專注閱讀紙井（`.reading-well` / `.reading-well-accent`）**：搭配 `1.85–1.92` 舒適行距與 `--text-secondary` 高對比墨色，讓長文論斷、合盤劇本與古籍白話解讀一目了然。
 - **手作宣紙與石硯微粒（`body::before`）**：4 階有機噪點紙纖維（陽 `multiply 0.032` / 陰 `soft-light 0.038`），呈現溫潤紙感與粗陶肌理。
 - **全站零硬編碼色值漂移**：全站 14 大核心面板的圖表、進度條、紫微四化與八字量表皆接軌 CSS 語意變數，確保日夜切換處處和諧。
+
+### 2.5 《宋版書簽與官窯釉標統一規範》（CIS v3.3）
+- **統一 `6px` 古籍書簽輪廓**：全站 `.pill-brand/gold/cinnabar/jade/indigo/ochre`、`.wuxing-*` 與 `.tag-neutral/verdict/slip/metric` 全面收斂為 `6px` 宋版書簽圓角（自動接管舊版 `rounded-full` 膠囊），消除塑膠圓丸與方簽混用感。
+- **同源宣紙底染 × 礦物細框**：所有彩色書簽改以 `color-mix(in srgb, var(--accent-*) 8.5–9.5%, var(--bg-card))`（陽）／`14% + --bg-card-elevated`（陰）融紙調色，使五色礦物釉標共享一致的宣紙底韻與 `tabular-nums` 精準數字排版。
+- **四階視覺權重分明**：`tag-neutral`（素箋中性書簽，承載 60%+ 輔助資訊）、`tag-slip`（古籍書簽）、`tag-verdict`（`2.5px` 左書脊定調主籤）、`tag-metric`（等寬數值精算籤）與 `.seal-stamp`（宋體細線朱印）。

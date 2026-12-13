@@ -470,10 +470,12 @@ a,
 
 /* Soft Song Pale-Cinnabar Silk Hanko Seal (淡朱砂細線雅印 — graceful, never heavy red plastic!) */
 .seal-stamp {
-  background-color: color-mix(in srgb, var(--wuxing-fire) 11%, var(--bg-card));
+  font-family: var(--font-serif), "Noto Serif TC", "Songti TC", Georgia, serif;
+  letter-spacing: 0.08em;
+  background-color: color-mix(in srgb, var(--wuxing-fire) 10%, var(--bg-card));
   color: var(--wuxing-fire);
-  border: 1px solid color-mix(in srgb, var(--wuxing-fire) 38%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wuxing-fire) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--wuxing-fire) 38%, var(--border-subtle));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wuxing-fire) 13%, transparent);
 }
 
 /* Classical Vertical Seal Tag (宋版豎排卷次章) */
@@ -487,9 +489,9 @@ a,
 /* Archival Editorial Eyebrow (Calm Song Tea-Bronze / Ink Index) */
 .editorial-eyebrow {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent-gold);
 }
@@ -613,43 +615,92 @@ a,
 .tone-ochre { color: var(--accent-ochre); }
 
 /* =========================================================================
-   FLAT WABI-SABI 4-TIER TAG & BOOK-SLIP SYSTEM (素箋四階礦物書簽體系)
-   Whisper-quiet 6% mineral washes + 22% hairline borders (zero loud sticky notes)
+   CIS v3.3 UNIFIED SONG BOOK-SLIP & CERAMIC GLAZE TAG SYSTEM (宋版書簽與官窯釉標體系)
+   All semantic pills & five-element chips share one warm Xuan-paper ground,
+   harmonized 1px mineral-ink hairlines, tabular-nums, and 6px book-slip silhouette.
    ========================================================================= */
+.pill-brand,
 .pill-gold,
 .pill-cinnabar,
 .pill-jade,
 .pill-indigo,
 .pill-ochre {
-  letter-spacing: 0.025em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  line-height: 1.38;
   box-shadow: none;
   transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
 }
 
+.pill-brand {
+  background-color: color-mix(in srgb, var(--accent-brand) 9%, var(--bg-card));
+  color: var(--accent-brand);
+  border: 1px solid color-mix(in srgb, var(--accent-brand) 28%, var(--border-subtle));
+}
 .pill-gold {
-  background-color: var(--accent-gold-bg);
+  background-color: color-mix(in srgb, var(--accent-gold) 9%, var(--bg-card));
   color: var(--accent-gold);
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 28%, var(--border-subtle));
 }
 .pill-cinnabar {
-  background-color: var(--accent-cinnabar-bg);
+  background-color: color-mix(in srgb, var(--accent-cinnabar) 8.5%, var(--bg-card));
   color: var(--accent-cinnabar);
-  border: 1px solid color-mix(in srgb, var(--accent-cinnabar) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-cinnabar) 26%, var(--border-subtle));
 }
 .pill-jade {
-  background-color: var(--accent-jade-bg);
+  background-color: color-mix(in srgb, var(--accent-jade) 8.5%, var(--bg-card));
   color: var(--accent-jade);
-  border: 1px solid color-mix(in srgb, var(--accent-jade) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-jade) 26%, var(--border-subtle));
 }
 .pill-indigo {
-  background-color: var(--accent-cyan-bg);
+  background-color: color-mix(in srgb, var(--accent-cyan) 8.5%, var(--bg-card));
   color: var(--accent-cyan);
-  border: 1px solid color-mix(in srgb, var(--accent-cyan) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-cyan) 26%, var(--border-subtle));
 }
 .pill-ochre {
-  background-color: var(--accent-ochre-bg);
+  background-color: color-mix(in srgb, var(--accent-ochre) 9%, var(--bg-card));
   color: var(--accent-ochre);
-  border: 1px solid color-mix(in srgb, var(--accent-ochre) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-ochre) 28%, var(--border-subtle));
+}
+
+.theme-ink .pill-brand {
+  background-color: color-mix(in srgb, var(--accent-brand) 14%, var(--bg-card-elevated));
+}
+.theme-ink .pill-gold {
+  background-color: color-mix(in srgb, var(--accent-gold) 14%, var(--bg-card-elevated));
+}
+.theme-ink .pill-cinnabar {
+  background-color: color-mix(in srgb, var(--accent-cinnabar) 14%, var(--bg-card-elevated));
+}
+.theme-ink .pill-jade {
+  background-color: color-mix(in srgb, var(--accent-jade) 14%, var(--bg-card-elevated));
+}
+.theme-ink .pill-indigo {
+  background-color: color-mix(in srgb, var(--accent-cyan) 14%, var(--bg-card-elevated));
+}
+.theme-ink .pill-ochre {
+  background-color: color-mix(in srgb, var(--accent-ochre) 14%, var(--bg-card-elevated));
+}
+
+/* Unify legacy rounded-full SaaS pills onto GENSHU's 6px Song Archival Book-Slip silhouette */
+:is(
+  .pill-brand,
+  .pill-gold,
+  .pill-cinnabar,
+  .pill-jade,
+  .pill-indigo,
+  .pill-ochre,
+  .wuxing-wood,
+  .wuxing-fire,
+  .wuxing-earth,
+  .wuxing-metal,
+  .wuxing-water,
+  .tag-neutral,
+  .tag-verdict,
+  .tag-slip,
+  .tag-metric
+).rounded-full:not(.w-4) {
+  border-radius: 6px;
 }
 
 /* =========================================================================
@@ -661,65 +712,75 @@ a,
 .wuxing-earth,
 .wuxing-metal,
 .wuxing-water {
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.03em;
+  line-height: 1.38;
   box-shadow: none;
   transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
 .wuxing-wood {
-  background-color: var(--wuxing-wood-bg);
+  background-color: color-mix(in srgb, var(--wuxing-wood) 9%, var(--bg-card));
   color: var(--wuxing-wood);
-  border: 1px solid color-mix(in srgb, var(--wuxing-wood) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--wuxing-wood) 28%, var(--border-subtle));
 }
 .wuxing-fire {
-  background-color: var(--wuxing-fire-bg);
+  background-color: color-mix(in srgb, var(--wuxing-fire) 8.5%, var(--bg-card));
   color: var(--wuxing-fire);
-  border: 1px solid color-mix(in srgb, var(--wuxing-fire) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--wuxing-fire) 28%, var(--border-subtle));
 }
 .wuxing-earth {
-  background-color: var(--wuxing-earth-bg);
+  background-color: color-mix(in srgb, var(--wuxing-earth) 9.5%, var(--bg-card));
   color: var(--wuxing-earth);
-  border: 1px solid color-mix(in srgb, var(--wuxing-earth) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--wuxing-earth) 28%, var(--border-subtle));
 }
 .wuxing-metal {
-  background-color: var(--wuxing-metal-bg);
+  background-color: color-mix(in srgb, var(--wuxing-metal) 10%, var(--bg-card));
   color: var(--wuxing-metal);
-  border: 1px solid color-mix(in srgb, var(--wuxing-metal) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--wuxing-metal) 32%, var(--border-subtle));
 }
 .wuxing-water {
-  background-color: var(--wuxing-water-bg);
+  background-color: color-mix(in srgb, var(--wuxing-water) 9%, var(--bg-card));
   color: var(--wuxing-water);
-  border: 1px solid color-mix(in srgb, var(--wuxing-water) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--wuxing-water) 28%, var(--border-subtle));
 }
+
+.theme-ink .wuxing-wood { background-color: color-mix(in srgb, var(--wuxing-wood) 14%, var(--bg-card-elevated)); }
+.theme-ink .wuxing-fire { background-color: color-mix(in srgb, var(--wuxing-fire) 14%, var(--bg-card-elevated)); }
+.theme-ink .wuxing-earth { background-color: color-mix(in srgb, var(--wuxing-earth) 14%, var(--bg-card-elevated)); }
+.theme-ink .wuxing-metal { background-color: color-mix(in srgb, var(--wuxing-metal) 15%, var(--bg-card-elevated)); }
+.theme-ink .wuxing-water { background-color: color-mix(in srgb, var(--wuxing-water) 14%, var(--bg-card-elevated)); }
 
 /* Tier 0: Quiet Neutral Washi Slip (素箋中性書簽 — default for 60%+ info labels) */
 .tag-neutral {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  border-radius: 5px;
-  padding: 0.16rem 0.52rem;
-  font-size: 0.72rem;
+  border-radius: 6px;
+  padding: 0.18rem 0.56rem;
+  font-size: 0.735rem;
   font-weight: 500;
-  line-height: 1.38;
-  letter-spacing: 0.025em;
-  background-color: var(--bg-card-elevated);
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  background-color: var(--bg-reading-well);
   border: 1px solid var(--border-subtle);
-  color: var(--text-main);
+  color: var(--text-secondary);
   box-shadow: none;
 }
 
-/* Tier 1: Editorial Bookmark Verdict Tag (定調主籤 — 素白紙底 + 2.5px 左礦物書脊) */
+/* Tier 1: Editorial Bookmark Verdict Tag (定調主籤 — 素宣紙底 + 2.5px 左礦物書脊) */
 .tag-verdict {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  border-radius: 5px;
-  padding: 0.2rem 0.62rem;
-  font-size: 0.75rem;
+  border-radius: 6px;
+  padding: 0.22rem 0.66rem;
+  font-size: 0.765rem;
   font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: 0.04em;
+  line-height: 1.38;
+  letter-spacing: 0.045em;
+  font-variant-numeric: tabular-nums;
   border-left-width: 2.5px !important;
   box-shadow: none;
 }
@@ -729,17 +790,18 @@ a,
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  border-radius: 5px;
-  padding: 0.16rem 0.52rem;
-  font-size: 0.72rem;
+  border-radius: 6px;
+  padding: 0.18rem 0.56rem;
+  font-size: 0.735rem;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.38;
   letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
   box-shadow: none;
   transition: border-color 0.18s ease, background-color 0.18s ease;
 }
-.tag-slip:not(.pill-gold):not(.pill-cinnabar):not(.pill-jade):not(.pill-indigo):not(.pill-ochre) {
-  background-color: var(--bg-card-elevated);
+.tag-slip:not(.pill-brand):not(.pill-gold):not(.pill-cinnabar):not(.pill-jade):not(.pill-indigo):not(.pill-ochre) {
+  background-color: var(--bg-reading-well);
   border: 1px solid var(--border-subtle);
   color: var(--text-main);
 }
@@ -752,13 +814,13 @@ a,
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  border-radius: 5px;
-  padding: 0.16rem 0.56rem;
-  font-size: 0.74rem;
+  border-radius: 6px;
+  padding: 0.18rem 0.6rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.38;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.025em;
   box-shadow: none;
 }
 

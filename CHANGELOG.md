@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [2026-12-13] — 宋版書簽與官窯釉標全面統一（CIS v3.3：6px 書簽輪廓 × 融紙礦物釉色 × 等寬字藝）
+- **統一全站 960+ 標籤、膠囊與五行釉標（`globals.css` + `WuXingGlazePrimitives.tsx` + `CompatibilityStudioPanel.tsx` + `BRAND_CIS.md`）**：
+  - **收斂 `6px` 宋版書簽輪廓**：全域將原本散落各面板的 130+ 處 `rounded-full` 塑膠圓角膠囊統一收斂為 `6px` 宋版古籍書簽輪廓（完整保留 `w-4` 序號圓點），讓全站 11 大模組的標籤幾何語言高度一致。
+  - **同源宣紙融紙調色與新增 `.pill-brand`**：將 `.pill-gold/cinnabar/jade/indigo/ochre` 與 `.wuxing-wood/fire/earth/metal/water` 由半透明疊色改為與 `--bg-card`／`--bg-card-elevated` 融合的 `color-mix` 礦物釉染與 `26–32%` 細框，消除彩紙貼紙感；同步新增天青品牌主色書簽 `.pill-brand`。
+  - **升級標籤字體細節與可讀性**：全系列標籤統一啟用 `tabular-nums`、`letter-spacing: 0.03–0.045em` 與舒適行高（`1.38–1.4`），`.tag-neutral` 改採 `--bg-reading-well` 柔和紙井底色，`.seal-stamp` 鎖定宋體字族與雅印字距，並將合盤工作室主狀態膠囊與宋瓷五行色標全面對齊 CIS v3.3 規範。
+
 ## [2026-12-13] — 品牌首頁標頭與手機版 UI/UX 典藏重設計（CIS v3.2：天青金頂線 × 手機極簡首屏 × 品牌化全卷抽屜）
 - **重設計品牌首頁標頭（`page.tsx` + `globals.css`）**：
   - 新增 `2px` 宋代天青×茶金品牌簽名頂線（`.header-brand-hairline`）與 `BrandEmblem` 細金外環鎖定；**手機端完整保留 `GENSHU · 原廠說明書` 雙語品牌標記**，桌機端補齊「十脈典藏」徽章與 `44 座古典原典庫 · NASA 星曆雙重校準` 副行，大幅強化品牌辨識與精品出版質感。

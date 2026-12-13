@@ -29,7 +29,7 @@ export function WuXingBadge({
   const spec = WUXING_SONG_GLAZE[element];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-semibold leading-tight ${spec.pillClass} ${className}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[6px] text-[11.5px] font-semibold leading-snug tracking-[0.03em] ${spec.pillClass} ${className}`}
       title={`${element}行 · ${spec.glazeName}（${spec.kilnOrigin}）— ${spec.essence}`}
     >
       <span
@@ -113,7 +113,7 @@ export function WuXingBalanceRibbon({
               className={`rounded-md px-1.5 py-1.5 text-center border transition-colors ${
                 isXi
                   ? `${spec.pillClass}`
-                  : "bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-main)]"
+                  : "bg-[var(--bg-reading-well)] border-[var(--border-subtle)] text-[var(--text-main)]"
               } ${onSelectElement ? "cursor-pointer hover:border-[var(--border-strong)]" : ""}`}
               title={`${el}行 · ${spec.glazeName}（${spec.kilnOrigin}）`}
             >
