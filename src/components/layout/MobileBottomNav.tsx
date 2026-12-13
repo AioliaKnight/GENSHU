@@ -143,7 +143,7 @@ export function MobileBottomNav({
               role="dialog"
               aria-modal="true"
               aria-label="全部十一脈功能導覽"
-              className="relative z-10 max-h-[82dvh] rounded-t-3xl surface-card border-t border-[var(--border-strong)] shadow-2xl flex flex-col overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))]"
+              className="relative z-10 max-h-[80dvh] rounded-t-3xl surface-card border-t border-[var(--border-strong)] shadow-2xl flex flex-col overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))]"
             >
               {/* Drag Handle & Header */}
               <div className="pt-2.5 pb-2 px-5 border-b border-[var(--border-subtle)] flex flex-col items-center">

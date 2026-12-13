@@ -805,18 +805,17 @@ a,
 .stagger-6 { animation-delay: 290ms; }
 
 /* Mobile Bottom Sheet & ZiWei SanFang Line Animations */
-@keyframes sheetSlideUp {
+@keyframes modalCleanFade {
   0% {
     opacity: 0;
-    transform: translateY(28px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
   }
 }
-.animate-sheet-up {
-  animation: sheetSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+.animate-sheet-up,
+.animate-modal-fade {
+  animation: modalCleanFade 0.16s ease-out both;
 }
 
 @keyframes sanFangDash {
@@ -1417,4 +1416,11 @@ div[id] {
 .surface-card,
 .surface-elevated {
   backface-visibility: hidden;
+}
+
+@media (min-width: 768px) {
+  body[data-scroll-locked] {
+    margin-right: 0 !important;
+    padding-right: 0 !important;
+  }
 }

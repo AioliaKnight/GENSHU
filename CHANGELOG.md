@@ -43,6 +43,9 @@
   - 升級 `globals.css` 的 `.editorial-prose` 字級（15px 桌機 / 14px 手機）與 1.88 寬舒行距，提升長文閱讀舒適度。
 
 ### Fixed
+- **根治彈出視窗與抽屜開啟時跳動兩次 (`AppDialog.tsx`, `globals.css`, `MobileBottomNav.tsx`)**：
+  - 重構 `AppDialog` 改採 Flexbox 視口置中容器（取代原本 `left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2` 與 `transform: translateY` 動畫相衝造成的二次定位回彈），改用 `dvh` 高度並透過 `onOpenAutoFocus` 阻止行動端開啟彈窗時因自動聚焦觸發第二次捲動位移。
+  - 將全站 `.animate-sheet-up` 與 `.animate-modal-fade` 統一改為零位移純淡入（`0.16s`），並修正桌機 `scrollbar-gutter: stable` 與 Radix `data-scroll-locked` 同時補邊距造成的畫面雙重橫移；手機底部「全部脈絡」抽屜改採單段阻尼過渡消除彈簧回彈。
 - **根治瀏覽捲動與切換分頁時的畫面閃爍與跳動 (`ScrollProgressChrome.tsx`, `page.tsx`, `MotionPrimitives.tsx`, `MobileBottomNav.tsx`, `globals.css` 及各主面板)**：
   - 將頂部閱讀進度條與手機回頂部按鈕抽離為獨立零重繪元件（`ScrollProgressChrome.tsx`，改以 `rAF` 直接操作 GPU `scaleX`），徹底消除原先捲動時每秒觸發數十次整頁 React 重繪造成的圖表閃爍與卡頓。
   - 移除 `MotionCard`／`MotionStaggerGrid` 的 `whileInView` 捲動突現位移與 `AnimatedNumber` 從 0 重跑閃爍，並將全站主分頁與子頁籤的 `<AnimatePresence mode="wait">` 改為零塌陷切換，根治切換頁籤時頁面高度瞬間歸零跳動。
