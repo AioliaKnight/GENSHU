@@ -66,7 +66,7 @@ export const MCP_TOOLS_MANIFEST: McpToolDefinition[] = [
   {
     name: "mingli_compatibility",
     description:
-      "Compute 3-System Dual-Chart Compatibility (BaZi 5-Element Complement + ZiWei 48-Palace Mutual Flying SiHua + Western 10-Pair Synastry) with 5 relationship dimensions and practical playbooks.",
+      "Compute 3-System Dual-Chart Compatibility (BaZi 10-Stem & 12-Branch Complement + ZiWei 48-Palace Mutual Flying SiHua + Western 7-Planet 28-Pair Synastry) with 3 distinct relationship lenses (all/romance/business) and East-West cross-verification.",
     inputSchema: {
       type: "object",
       required: ["personA", "personB"],

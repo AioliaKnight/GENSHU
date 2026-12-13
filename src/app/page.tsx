@@ -339,7 +339,8 @@ export default function HomePage() {
       setOnboardingDismissed(Boolean(onboardingState?.dismissed || onboardingState?.completed));
 
       const params = new URLSearchParams(window.location.search);
-      const urlTab = params.get("tab") as TabKey | null;
+      const rawUrlTab = params.get("tab");
+      const urlTab = (rawUrlTab === "hd" ? "humandesign" : rawUrlTab) as TabKey | null;
       const urlOracle = params.get("oracle");
       if (urlOracle === "runes") setWesternOracleMode("runes");
       const savedTab = readStorage<TabKey | null>(STORAGE_KEYS.ACTIVE_TAB, null);
@@ -580,6 +581,15 @@ export default function HomePage() {
   const handleNavigate = (tab: TabKey) => {
     setActiveTab(tab);
     writeStorage(STORAGE_KEYS.ACTIVE_TAB, tab);
+    if (typeof window !== "undefined") {
+      const nextUrl = new URL(window.location.href);
+      if (tab === "overview") {
+        nextUrl.searchParams.delete("tab");
+      } else {
+        nextUrl.searchParams.set("tab", tab);
+      }
+      window.history.replaceState({}, "", nextUrl.pathname + nextUrl.search + nextUrl.hash);
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 

@@ -969,6 +969,30 @@ await test("29. Compatibility 3-Lens Differentiation (All vs Romance vs Business
   assert.ok(Boolean(res.eastWestSynthesis?.convergence && res.eastWestSynthesis?.contradictionGrowth), "Must emit East-West convergence and contradiction growth synthesis");
 });
 
+
+await test("30. Production Readiness Audit: Error/404 Boundaries, /api/health, Valid Sitemap Deep-Links & Zero Stale PWA Copy", async () => {
+  const fs = await import("node:fs");
+  const { MCP_TOOLS_MANIFEST } = await import("@/lib/mcp/manifest");
+
+  for (const requiredFile of [
+    "src/app/error.tsx",
+    "src/app/not-found.tsx",
+    "src/app/api/health/route.ts",
+  ]) {
+    assert.ok(fs.existsSync(requiredFile), `Production file must exist: ${requiredFile}`);
+  }
+
+  const sitemapSrc = fs.readFileSync("src/app/sitemap.ts", "utf-8");
+  assert.equal(sitemapSrc.includes("?tab=hd"), false, "sitemap.ts must not contain broken ?tab=hd link");
+  assert.ok(sitemapSrc.includes("?tab=humandesign"), "sitemap.ts must link to canonical ?tab=humandesign");
+
+  const pwaSrc = fs.readFileSync("src/components/layout/PwaInstallBanner.tsx", "utf-8");
+  assert.equal(pwaSrc.includes("43 座"), false, "PwaInstallBanner.tsx must not contain stale 43-DB copy");
+
+  const compatTool = MCP_TOOLS_MANIFEST.find((t) => t.name === "mingli_compatibility");
+  assert.ok(Boolean(compatTool?.description.includes("28-Pair")), "MCP compatibility tool description must reflect 7-planet 28-pair upgrade");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);
