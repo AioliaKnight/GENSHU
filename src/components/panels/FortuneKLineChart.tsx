@@ -6,6 +6,7 @@ import type { PlanTier } from "@/lib/entitlements";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { PaywallGate } from "@/components/common/PaywallGate";
 import { AppDialog } from "@/components/common/AppDialog";
+import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import { Check, ChevronLeft, ChevronRight, Copy, Download, TrendingUp } from "lucide-react";
 
 export function FortuneKLineChart({
@@ -62,16 +63,6 @@ export function FortuneKLineChart({
 
   return (
     <div className="space-y-5">
-      <InfoExplainer
-        title="怎麼看懂「人生運勢 K 線圖」？"
-        summary="把大運與每年流年的喜忌互動轉成金融蠟燭圖：陽線順風擴張、陰線重防禦、長影線代表該年波動劇烈。"
-        details={[
-          "K 棒實體（開盤 → 收盤）：收盤高於開盤代表該年干支五行順應你的喜用神，資源與推進阻力較小。",
-          "上下影線長度：當流年地支與你的「日支」發生沖動時，影線會明顯拉長，象徵該年容易出現轉職、搬遷、合作重組或市場劇烈波動。",
-          "手機上可以直接左右滑動圖表，點擊任一根年份 K 棒即可在下方的解讀卡片查看該年詳情。",
-        ]}
-      />
-
       <PaywallGate
         tier={tier}
         feature="fortune_kline_full"
@@ -84,43 +75,50 @@ export function FortuneKLineChart({
         ]}
         onUpgradeClick={onUpgradeClick}
       >
-        <div className="surface-card rounded-xl p-4 sm:p-5 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 className="font-bold flex items-center gap-2 text-sm sm:text-base">
-                <TrendingUp className="w-4 h-4 text-[var(--accent-gold)]" />
-                人生運勢 K 線圖（OHLC 45 年走勢）
-              </h3>
-              <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                金框標註為當前設定的「{targetYear} 推算流年」；手機可左右滑動點選年份。
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
+        <SongFolioHero
+          eyebrow="04 · 45-YEAR FORTUNE K-LINE"
+          sealLabel="卷八・運勢Ｋ線"
+          title="人生運勢 K 線圖（OHLC 45 年走勢）"
+          icon={<TrendingUp className="w-4 h-4" />}
+          subtitle={`金框標註為當前設定的「${targetYear} 推算流年」；點擊任一根年份 K 棒展開流年深度解析。`}
+          actions={
+            <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setAsiaColors((v) => !v)}
-                className="text-xs px-3 py-1.5 rounded-lg surface-elevated hover:opacity-90 cursor-pointer"
+                className="text-xs px-3 py-1.5 rounded-md btn-secondary font-semibold cursor-pointer"
               >
                 {asiaColors ? "紅漲綠跌" : "綠漲紅跌"}
               </button>
               <button
                 type="button"
                 onClick={copyJson}
-                className="text-xs px-3 py-1.5 rounded-lg surface-elevated flex items-center gap-1.5 cursor-pointer"
+                className="text-xs px-3 py-1.5 rounded-md btn-secondary font-semibold flex items-center gap-1.5 cursor-pointer"
               >
-                {copied ? <Check className="w-3.5 h-3.5 tone-jade" /> : <Copy className="w-3.5 h-3.5" />}
+                {copied ? <Check className="w-3.5 h-3.5 tone-jade" /> : <Copy className="w-3.5 h-3.5 tone-brand" />}
                 {copied ? "已複製" : "複製 JSON"}
               </button>
               <button
                 type="button"
                 onClick={downloadJson}
-                className="text-xs px-3 py-1.5 rounded-lg pill-gold font-semibold flex items-center gap-1.5 cursor-pointer"
+                className="text-xs px-3 py-1.5 rounded-md btn-secondary font-semibold flex items-center gap-1.5 cursor-pointer"
               >
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-3.5 h-3.5 tone-brand" />
                 下載 JSON
               </button>
+              <InfoExplainer
+                compact
+                title="怎麼看懂「人生運勢 K 線圖」？"
+                summary="把大運與每年流年的喜忌互動轉成金融蠟燭圖：陽線順風擴張、陰線重防禦、長影線代表該年波動劇烈。"
+                details={[
+                  "K 棒實體（開盤 → 收盤）：收盤高於開盤代表該年干支五行順應你的喜用神，資源與推進阻力較小。",
+                  "上下影線長度：當流年地支與你的「日支」發生沖動時，影線會明顯拉長，象徵該年容易出現轉職、搬遷、合作重組或市場劇烈波動。",
+                  "手機上可以直接左右滑動圖表，點擊任一根年份 K 棒即可在下方的解讀卡片查看該年詳情。",
+                ]}
+              />
             </div>
-          </div>
+          }
+        >
 
           <div className="w-full overflow-x-auto pb-2 -mx-1 px-1">
             <svg
@@ -247,7 +245,7 @@ export function FortuneKLineChart({
               </div>
             </button>
           )}
-        </div>
+        </SongFolioHero>
       </PaywallGate>
 
       {/* K-Line Year Detail Popup Modal (Prev/Next Year Navigation) */}

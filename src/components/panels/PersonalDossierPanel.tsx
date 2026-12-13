@@ -6,6 +6,7 @@ import type { PlanTier } from "@/lib/entitlements";
 import { PaywallGate } from "@/components/common/PaywallGate";
 import { AppDialog } from "@/components/common/AppDialog";
 import { MonthlyDetailModalBody } from "@/components/common/MonthlyDetailModalBody";
+import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import {
   Activity,
   AlertTriangle,
@@ -223,38 +224,26 @@ export function PersonalDossierPanel({
   return (
     <div className="space-y-6">
       {/* 1. Personal Identity Header + One-Click Shareable Fortune Card */}
-      <section className="antique-frame rounded-xl p-5 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-2 max-w-2xl">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="w-7 h-7 rounded-md seal-stamp inline-flex items-center justify-center font-serif-editorial text-xs font-bold">
-                私密
-              </span>
-              <span className="text-xs font-bold tracking-wider tone-gold">
-                {userName} 的專屬個人命運深度卷宗
-              </span>
-              <span className="tag-verdict pill-indigo text-[11px]">
-                {prof.mbtiStyleMapping}
-              </span>
-            </div>
-            <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold tracking-[0.04em] text-[var(--text-main)]">
-              {prof.personaTagline}
-            </h2>
-            <div className="flex flex-wrap gap-1.5 pt-0.5">
-              {prof.coreKeywords.map((kw) => (
-                <span key={kw} className="tag-slip">
-                  <span className="tone-gold font-bold">#</span>
-                  {kw}
-                </span>
-              ))}
-            </div>
-          </div>
-
+      <SongFolioHero
+        eyebrow="01 · PERSONAL LIFE DOSSIER"
+        sealLabel="卷三・人生專論"
+        title={prof.personaTagline}
+        subtitle={
+          <span className="inline-flex items-center gap-2 flex-wrap">
+            <span className="font-semibold text-[var(--text-main)]">
+              {userName} 的專屬個人命運深度卷宗
+            </span>
+            <span className="tag-neutral text-[10.5px] font-medium px-2 py-0.5 rounded">
+              {prof.mbtiStyleMapping}
+            </span>
+          </span>
+        }
+        actions={
           <div className="flex flex-wrap items-center gap-2 no-print">
             <button
               type="button"
               onClick={onOpenConsult}
-              className="text-xs px-3.5 py-2 rounded-xl btn-imperial font-bold flex items-center gap-1.5 cursor-pointer "
+              className="text-xs px-3.5 py-2 rounded-lg btn-imperial font-semibold flex items-center gap-1.5 cursor-pointer"
             >
               <MessageSquareText className="w-3.5 h-3.5" />
               一對一命盤問事
@@ -262,14 +251,23 @@ export function PersonalDossierPanel({
             <button
               type="button"
               onClick={() => generateAntiqueShareCardPng(data, userName)}
-              className="text-xs px-3.5 py-2 rounded-xl pill-gold font-bold flex items-center gap-1.5 cursor-pointer"
+              className="text-xs px-3.5 py-2 rounded-lg btn-secondary font-semibold flex items-center gap-1.5 cursor-pointer"
             >
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-3.5 h-3.5 tone-brand" />
               下載古風命格印卡 (PNG)
             </button>
           </div>
+        }
+      >
+        <div className="flex flex-wrap gap-1.5 pt-1 border-t border-[var(--border-subtle)]/75">
+          {prof.coreKeywords.map((kw) => (
+            <span key={kw} className="tag-slip">
+              <span className="tone-brand font-bold">#</span>
+              {kw}
+            </span>
+          ))}
         </div>
-      </section>
+      </SongFolioHero>
 
       {/* 2. Six Comprehensive Personal Life Topics (Personality / Career / Wealth / Love / Health / Social) */}
       <section className="space-y-4">
@@ -295,17 +293,17 @@ export function PersonalDossierPanel({
                 key={topic.key}
                 type="button"
                 onClick={() => setActiveTopicKey(topic.key)}
-                className={`rounded-2xl p-3 text-left transition-all cursor-pointer border ${
+                className={`rounded-lg p-3 text-left transition-colors cursor-pointer border ${
                   active
-                    ? "btn-imperial border-transparent "
-                    : "surface-card border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+                    ? "btn-imperial border-transparent"
+                    : "surface-card border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45"
                 }`}
               >
                 <div className="flex items-center justify-between gap-1">
-                  <Icon className={`w-4 h-4 ${active ? "text-[var(--btn-primary-text)]" : "tone-cinnabar"}`} />
+                  <Icon className={`w-4 h-4 ${active ? "text-[var(--btn-primary-text)]" : "tone-brand"}`} />
                   <span
                     className={`tag-metric px-2 py-0.5 text-[10.5px] font-mono ${
-                      active ? "bg-black/22 text-[var(--btn-primary-text)] border border-white/15" : "pill-gold"
+                      active ? "bg-black/22 text-[var(--btn-primary-text)] border border-white/15" : "tag-neutral"
                     }`}
                   >
                     {lockedHint ? "Pro" : `${topic.score}分`}
@@ -314,7 +312,7 @@ export function PersonalDossierPanel({
                 <div className="font-serif-editorial font-bold text-[13px] mt-2 truncate">
                   {shortTitle}
                 </div>
-                <div className={`text-[10px] truncate mt-0.5 ${active ? "opacity-85" : "text-[var(--text-muted)]"}`}>
+                <div className={`text-[10.5px] truncate mt-0.5 ${active ? "opacity-85" : "text-[var(--text-muted)]"}`}>
                   {topic.subtitle.split("×")[0].split("・")[0]}
                 </div>
               </button>
@@ -493,9 +491,9 @@ export function PersonalDossierPanel({
                 const pi = prof.goldenDecades.findIndex((g) => g.ganZhi === peakDecade.ganZhi && g.ageRange === peakDecade.ageRange);
                 if (pi >= 0) setModalDecadeIdx(pi);
               }}
-              className="text-xs px-3 py-1.5 rounded-xl pill-jade font-bold flex items-center gap-1.5 shrink-0 cursor-pointer hover:opacity-90 active:scale-95"
+              className="text-xs px-3 py-1.5 rounded-lg btn-secondary font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer active:scale-95"
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <Sparkles className="w-3.5 h-3.5 tone-brand" />
               一生最強十年：{peakDecade.ganZhi}（{peakDecade.ageRange} · {peakDecade.score}分）
             </button>
           )}
@@ -519,10 +517,10 @@ export function PersonalDossierPanel({
                 key={gd.ganZhi + gd.ageRange}
                 type="button"
                 onClick={() => setModalDecadeIdx(idx)}
-                className={`text-left rounded-xl p-3.5 space-y-2 border transition-all cursor-pointer active:scale-[0.98] flex flex-col justify-between group hover: ${
+                className={`text-left rounded-xl p-3.5 space-y-2 border transition-colors cursor-pointer active:scale-[0.98] flex flex-col justify-between group ${
                   isCurrent
-                    ? "antique-frame border-[var(--accent-cinnabar)]/80"
-                    : "surface-elevated border-transparent hover:border-[var(--accent-gold)]"
+                    ? "antique-frame border-[var(--accent-brand)]/65"
+                    : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45"
                 }`}
               >
                 <div className="space-y-2 w-full">

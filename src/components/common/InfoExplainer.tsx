@@ -129,7 +129,7 @@ export function InfoExplainer({
                   key={i}
                   className="studio-step-card flex items-start gap-2.5 rounded-xl px-3.5 py-2.5"
                 >
-                  <span className="w-6 h-6 rounded-lg pill-cinnabar font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-6 h-6 rounded-md bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/25 font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                     0{i + 1}
                   </span>
                   <p className="text-[var(--text-main)]/92 leading-relaxed">{line}</p>
@@ -173,9 +173,9 @@ export function InfoExplainer({
                   setOpen(false);
                   onOpenGlossary();
                 }}
-                className="px-3.5 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="px-3.5 py-2 rounded-lg btn-secondary text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
-                <BookMarked className="w-3.5 h-3.5 tone-gold" />
+                <BookMarked className="w-3.5 h-3.5 tone-brand" />
                 打開完整典籍百科 (⌘K)
               </button>
             ) : (
@@ -186,7 +186,7 @@ export function InfoExplainer({
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="min-h-[38px] px-5 py-1.5 rounded-xl btn-imperial text-xs font-bold cursor-pointer active:scale-95 ml-auto"
+              className="min-h-[38px] px-5 py-1.5 rounded-lg btn-imperial text-xs font-semibold cursor-pointer active:scale-95 ml-auto"
             >
               了解，繼續看盤
             </button>

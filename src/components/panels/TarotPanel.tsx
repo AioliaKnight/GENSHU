@@ -694,17 +694,6 @@ export function TarotPanel({
 
   return (
     <div className="space-y-5">
-      <InfoExplainer
-        title="偉特塔羅親手抽牌 × 四層不衝突流派分層指南"
-        summary="釐清古典與現代四層解牌架構、彼此互補不衝突：以 1910 偉特原典與黃金黎明單牌底色為根基，搭配 78 張實圖三軸牌面互動、《Book T》限定三元尊貴與現代心理統計；主牌陣佔 ≥85% 定調權重，隱藏暗牌 ≤15%，同局嚴格限補 1 張。"
-        details={[
-          "層次一（全 10 牌陣通用）｜1910 偉特原典 × 黃金黎明單牌底色：融合 A.E. Waite《塔羅圖鑰》純粹生活與心理牌義，以及黃金黎明占星、36 旬度（Decans）與卡巴拉生命之樹路徑。",
-          "層次二（多牌陣適用）｜1909 實圖三軸牌面互動解法：依 78 張原畫逐一校準視線方向、身體面向與關鍵物品延伸，辨識相鄰牌的相望共鳴、背道拉扯、身眼分離與逆位鏡像。",
-          "層次三（3 類幾何牌陣專用）｜黃金黎明《Book T》元素尊貴：僅於具備左右護衛結構的「聖三角（3張）、五張小十字雙路徑、二選一雙路徑」計算鄰牌友善／敵對夾擊，其餘獨立牌位不硬套。",
-          "層次四（整體心理平衡）｜現代全陣缺失元素 × 榮格原型 × 東西五行延伸：統計整副牌陣四元素盲點與榮格光明／陰影原型；東方八字五行僅作跨文化補充，絕不改寫主牌陣結論。",
-        ]}
-      />
-
       {/* 1. Compact Natal Tarot Soul Card & Annual Year Card Banner */}
       {natalTarot && (
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
@@ -838,7 +827,7 @@ export function TarotPanel({
                   <span
                     className={
                       active
-                        ? "font-bold tone-cinnabar"
+                        ? "font-bold tone-brand"
                         : done
                         ? "font-semibold text-[var(--text-main)]"
                         : "text-[var(--text-muted)]"
@@ -853,24 +842,38 @@ export function TarotPanel({
           })}
         </div>
 
-        {stage !== "setup" && (
-          <button
-            type="button"
-            onClick={() => setStage("setup")}
-            className="text-[11px] px-2.5 py-1 rounded-lg surface-elevated hover:border-[var(--border-strong)] font-semibold tone-gold shrink-0 cursor-pointer active:scale-95"
-          >
-            重新定題換陣
-          </button>
-        )}
+        <div className="flex items-center gap-1.5 shrink-0">
+          {stage !== "setup" && (
+            <button
+              type="button"
+              onClick={() => setStage("setup")}
+              className="text-[11px] px-2.5 py-1.5 rounded-md btn-secondary font-semibold shrink-0 cursor-pointer active:scale-95"
+            >
+              重新定題換陣
+            </button>
+          )}
+          <InfoExplainer
+            compact
+            title="偉特塔羅親手抽牌 × 四層不衝突流派分層指南"
+            summary="釐清古典與現代四層解牌架構、彼此互補不衝突：以 1910 偉特原典與黃金黎明單牌底色為根基，搭配 78 張實圖三軸牌面互動、《Book T》限定三元尊貴與現代心理統計；主牌陣佔 ≥85% 定調權重，隱藏暗牌 ≤15%，同局嚴格限補 1 張。"
+            details={[
+              "層次一（全 10 牌陣通用）｜1910 偉特原典 × 黃金黎明單牌底色：融合 A.E. Waite《塔羅圖鑰》純粹生活與心理牌義，以及黃金黎明占星、36 旬度（Decans）與卡巴拉生命之樹路徑。",
+              "層次二（多牌陣適用）｜1909 實圖三軸牌面互動解法：依 78 張原畫逐一校準視線方向、身體面向與關鍵物品延伸，辨識相鄰牌的相望共鳴、背道拉扯、身眼分離與逆位鏡像。",
+              "層次三（3 類幾何牌陣專用）｜黃金黎明《Book T》元素尊貴：僅於具備左右護衛結構的「聖三角（3張）、五張小十字雙路徑、二選一雙路徑」計算鄰牌友善／敵對夾擊，其餘獨立牌位不硬套。",
+              "層次四（整體心理平衡）｜現代全陣缺失元素 × 榮格原型 × 東西五行延伸：統計整副牌陣四元素盲點與榮格光明／陰影原型；東方八字五行僅作跨文化補充，絕不改寫主牌陣結論。",
+            ]}
+          />
+        </div>
       </div>
 
       {/* 3. PHASE 1: SETUP (Spread Visual Selector + Question + Deck Settings) */}
       {stage === "setup" && (
-        <section className="antique-frame tarot-altar-glow rounded-xl p-4 sm:p-6 space-y-5 animate-scroll-reveal">
+        <section className="antique-frame archival-corner-frame tarot-altar-glow rounded-xl p-4 sm:p-6 space-y-5 animate-scroll-reveal">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
+            <div className="space-y-1">
+              <div className="editorial-eyebrow">04 · RIDER-WAITE TAROT ALTAR</div>
               <h3 className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2">
-                <Wand2 className="w-4 h-4 tone-cinnabar" />
+                <Wand2 className="w-4 h-4 tone-brand" />
                 第一步：選擇牌陣並寫下你的問事題目
               </h3>
               <p className="text-xs text-[var(--text-muted)] mt-0.5">

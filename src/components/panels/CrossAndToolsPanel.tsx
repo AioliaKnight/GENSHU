@@ -122,13 +122,13 @@ export function CompatAndTimingPanel({
   return (
     <div className="space-y-5">
       {/* Clean 3-Tab Pill Switcher: Luopan × Qimen Nine-Palace Studio × Compat/Timing */}
-      <div className="inline-flex flex-wrap p-1 rounded-xl surface-card border border-[var(--border-subtle)] gap-1 w-full sm:w-auto">
+      <div className="inline-flex flex-wrap p-1 rounded-lg segmented-track gap-1 w-full sm:w-auto">
         <button
           type="button"
           onClick={() => setToolsSubTab("luopan")}
-          className={`flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+          className={`flex-1 sm:flex-none px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
             toolsSubTab === "luopan"
-              ? "btn-imperial "
+              ? "btn-imperial"
               : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
@@ -138,9 +138,9 @@ export function CompatAndTimingPanel({
         <button
           type="button"
           onClick={() => setToolsSubTab("qimen_studio")}
-          className={`flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+          className={`flex-1 sm:flex-none px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
             toolsSubTab === "qimen_studio"
-              ? "btn-imperial "
+              ? "btn-imperial"
               : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
@@ -150,9 +150,9 @@ export function CompatAndTimingPanel({
         <button
           type="button"
           onClick={() => setToolsSubTab("compat_timing")}
-          className={`flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+          className={`flex-1 sm:flex-none px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
             toolsSubTab === "compat_timing"
-              ? "btn-imperial "
+              ? "btn-imperial"
               : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
@@ -165,7 +165,18 @@ export function CompatAndTimingPanel({
         <div className="space-y-4 animate-tab-enter">
           {/* Unified Minimalist Luopan × Qimen × 12-Shichen Command Card */}
           {fengShui && (
-            <section className="surface-card rounded-xl p-4 sm:p-6">
+            <section className="antique-frame archival-corner-frame rounded-xl p-4 sm:p-6 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]/75">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="editorial-eyebrow">04 · FENGSHUI 24-MOUNTAIN LUOPAN</span>
+                  <span className="hidden sm:inline-block tag-neutral font-serif-editorial text-[10.5px] tracking-[0.14em] px-2 py-0.5 rounded">
+                    卷十一・實景羅盤
+                  </span>
+                </div>
+                <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                  {fengShui.kuaName} · 旺 {fengShui.annualHighlights.topProsperityDir.split("（")[0]}
+                </span>
+              </div>
               <FengShuiLuopan
                 fengShui={fengShui}
                 selectedDirection={selectedPalaceDir}
@@ -195,7 +206,7 @@ export function CompatAndTimingPanel({
               <button
                 type="button"
                 onClick={() => setToolsSubTab("qimen_studio")}
-                className="px-3 py-1.5 rounded-lg pill-indigo text-[11px] font-bold cursor-pointer hover:opacity-90"
+                className="px-3 py-1.5 rounded-md btn-secondary text-[11px] font-semibold cursor-pointer"
               >
                 開啟完整奇門遁甲九宮占決盤（主客生剋・擊刑門迫・81剋應）→
               </button>
@@ -209,21 +220,26 @@ export function CompatAndTimingPanel({
         </div>
       ) : (
         <div className="space-y-5 animate-tab-enter">
-          <InfoExplainer
-            title="雙人八字合盤配對與未來 7 日個人化擇吉指南"
-            summary="將你的八字喜用神用來評估伴侶／商業合夥人的五行互補度，並挑出未來 7 天最適合簽約、發表與行動的專屬吉日吉時。"
-            details={[
-              "雙人合盤不只看感情，也非常適合檢視創業合夥人：若對方最旺五行正好補益你的喜用神，合作往往事半功倍。",
-              "個人化擇日擇時會把你的八字喜用神權重疊加在建除十二神與黃曆宜忌上，算出專屬於你的每日吉凶分與吉時。",
-            ]}
-          />
-
           {/* Western Astro Snapshot */}
-          <div className="surface-card rounded-xl p-4 sm:p-5 space-y-2.5">
-            <h4 className="font-bold text-sm sm:text-base flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[var(--accent-gold)]" />
-              西洋占星流年速覽
-            </h4>
+          <div className="antique-frame archival-corner-frame rounded-xl p-4 sm:p-5 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="space-y-0.5">
+                <div className="editorial-eyebrow">04 · COMPATIBILITY & TIMING</div>
+                <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 tone-brand" />
+                  西洋占星流年速覽與雙人合盤工坊
+                </h4>
+              </div>
+              <InfoExplainer
+                compact
+                title="雙人八字合盤配對與未來 7 日個人化擇吉指南"
+                summary="將你的八字喜用神用來評估伴侶／商業合夥人的五行互補度，並挑出未來 7 天最適合簽約、發表與行動的專屬吉日吉時。"
+                details={[
+                  "雙人合盤不只看感情，也非常適合檢視創業合夥人：若對方最旺五行正好補益你的喜用神，合作往往事半功倍。",
+                  "個人化擇日擇時會把你的八字喜用神權重疊加在建除十二神與黃曆宜忌上，算出專屬於你的每日吉凶分與吉時。",
+                ]}
+              />
+            </div>
             <div className="flex flex-wrap gap-2 text-xs">
               <span className="px-2.5 py-1 rounded-lg pill-gold font-bold">
                 太陽 {data.western.sunSign}（{data.western.sunElement}·{data.western.modality}）

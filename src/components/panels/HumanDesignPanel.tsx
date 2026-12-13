@@ -7,6 +7,7 @@ import { HD_CHANNELS_DB, HD_GATES_DB } from "@/lib/data/astroAndHumanDesignDB";
 import { analyzeHumanDesignStructure } from "@/lib/data/humanDesignBridgingDB";
 import { lookupGeneKey } from "@/lib/data/geneKeys64DB";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
+import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import { MotionStaggerGrid, MotionStaggerItem } from "@/components/common/MotionPrimitives";
 import { Activity, Compass, Fingerprint, Layers, Pause, Play, Sparkles, X, Zap } from "lucide-react";
 
@@ -579,48 +580,46 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
 
   return (
     <div className="space-y-5">
-      <InfoExplainer
-        title="雙色解剖級「人類圖（Human Design BodyGraph）」互動說明書"
-        summary="人體圖已實裝官方 36 條平行通道與紅／黑雙色標記：紅線＝出生前 88° 潛意識設計、墨線＝出生當下意識個性、紅黑斑馬紋＝意識與潛意識雙重接通！"
-        details={[
-          "僅亮半段的線條稱為「懸掛閘門（Hanging Gate）」——代表該潛力會透過對的人或流日過境接通產生火花；雙端接通並帶流動金光者為你的「穩定天賦通道」。",
-          "點擊九大能量中心可檢視有色／空白指南與該中心所有啟動閘門；點擊下方「已接通天賦通道」可即時在人體圖上高亮能量迴路。",
-          "紅黑雙側 26 顆行星閘門皆可點擊，即時展開對應《周易》六十四卦、高頻天賦與低頻提醒。",
-        ]}
-      />
-
-      {/* Core Human Design Archetype Strip */}
-      <div className="antique-frame rounded-xl p-4 sm:p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2">
-            <Fingerprint className="w-5 h-5 tone-cinnabar" />
-            人類圖原廠能量藍圖 · Human Design
-          </h3>
-          <span className="text-[11px] px-2.5 py-1 rounded-full glass-pill font-semibold">
-            302.25° 官方輪盤 · 64 閘門 × 36 通道
-          </span>
-        </div>
-
+      {/* Core Human Design Archetype Song Folio Hero */}
+      <SongFolioHero
+        eyebrow="03 · HUMAN DESIGN BODYGRAPH"
+        sealLabel="卷七・人類圖譜"
+        title="人類圖原廠能量藍圖 · Human Design"
+        icon={<Fingerprint className="w-4 h-4" />}
+        subtitle={`302.25° 官方輪盤 · 64 閘門 × 36 通道 · 已定義 ${hd.definedCenters.length}/9 能量中心`}
+        actions={
+          <InfoExplainer
+            compact
+            title="雙色解剖級「人類圖（Human Design BodyGraph）」互動說明書"
+            summary="人體圖已實裝官方 36 條平行通道與紅／黑雙色標記：紅線＝出生前 88° 潛意識設計、墨線＝出生當下意識個性、紅黑斑馬紋＝意識與潛意識雙重接通！"
+            details={[
+              "僅亮半段的線條稱為「懸掛閘門（Hanging Gate）」——代表該潛力會透過對的人或流日過境接通產生火花；雙端接通並帶流動金光者為你的「穩定天賦通道」。",
+              "點擊九大能量中心可檢視有色／空白指南與該中心所有啟動閘門；點擊下方「已接通天賦通道」可即時在人體圖上高亮能量迴路。",
+              "紅黑雙側 26 顆行星閘門皆可點擊，即時展開對應《周易》六十四卦、高頻天賦與低頻提醒。",
+            ]}
+          />
+        }
+      >
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5">
-          <div className="surface-elevated rounded-xl p-3 space-y-0.5 card-interactive animate-scroll-reveal stagger-1">
-            <div className="text-[10px] text-[var(--text-muted)]">能量類型 Type</div>
-            <div className="text-base font-serif-editorial font-bold tone-cinnabar">{hd.type}</div>
+          <div className="surface-elevated rounded-xl p-3 space-y-0.5 border border-[var(--border-subtle)] card-interactive animate-scroll-reveal stagger-1">
+            <div className="text-[10.5px] text-[var(--text-muted)]">能量類型 Type</div>
+            <div className="text-base font-serif-editorial font-bold tone-brand">{hd.type}</div>
             <div className="text-[11px] text-[var(--text-muted)] truncate">
               {hd.typeEn} · {hd.definition}
             </div>
           </div>
-          <div className="surface-elevated rounded-xl p-3 space-y-0.5 card-interactive animate-scroll-reveal stagger-2">
-            <div className="text-[10px] text-[var(--text-muted)]">人生策略 Strategy</div>
+          <div className="surface-elevated rounded-xl p-3 space-y-0.5 border border-[var(--border-subtle)] card-interactive animate-scroll-reveal stagger-2">
+            <div className="text-[10.5px] text-[var(--text-muted)]">人生策略 Strategy</div>
             <div className="text-sm font-bold">{hd.strategy}</div>
             <div className="text-[11px] tone-jade font-semibold">滿足訊號：{hd.signature}</div>
           </div>
-          <div className="surface-elevated rounded-xl p-3 space-y-0.5 card-interactive animate-scroll-reveal stagger-3">
-            <div className="text-[10px] text-[var(--text-muted)]">內在權威 Authority</div>
+          <div className="surface-elevated rounded-xl p-3 space-y-0.5 border border-[var(--border-subtle)] card-interactive animate-scroll-reveal stagger-3">
+            <div className="text-[10.5px] text-[var(--text-muted)]">內在權威 Authority</div>
             <div className="text-sm font-bold tone-indigo">{hd.authority}</div>
             <div className="text-[11px] tone-cinnabar font-semibold">非我警示：{hd.notSelf}</div>
           </div>
-          <div className="surface-elevated rounded-xl p-3 space-y-0.5 card-interactive animate-scroll-reveal stagger-4">
-            <div className="text-[10px] text-[var(--text-muted)]">人生角色 Profile</div>
+          <div className="surface-elevated rounded-xl p-3 space-y-0.5 border border-[var(--border-subtle)] card-interactive animate-scroll-reveal stagger-4">
+            <div className="text-[10.5px] text-[var(--text-muted)]">人生角色 Profile</div>
             <div className="text-base font-serif-editorial font-bold tone-gold">
               {hd.profile} {hd.profileName}
             </div>
@@ -631,16 +630,16 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-          <div className="surface-elevated rounded-xl p-3.5 leading-relaxed border-l-3 border-[var(--accent-gold)]">
+          <div className="surface-elevated rounded-xl p-3.5 leading-relaxed border border-[var(--border-subtle)] border-l-2 border-l-[var(--accent-gold)]">
             <strong className="tone-gold">你的類型白話指南：</strong>
             {hd.typePlainGuide}
           </div>
-          <div className="surface-elevated rounded-xl p-3.5 leading-relaxed border-l-3 border-[var(--accent-cyan)]">
-            <strong className="tone-indigo">最佳決策權威用法：</strong>
+          <div className="surface-elevated rounded-xl p-3.5 leading-relaxed border border-[var(--border-subtle)] border-l-2 border-l-[var(--accent-brand)]">
+            <strong className="tone-brand">最佳決策權威用法：</strong>
             {hd.authorityExplain}
           </div>
         </div>
-      </div>
+      </SongFolioHero>
 
       {/* Main Interactive BodyGraph + Center & Channel Inspector */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -652,7 +651,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
         >
           {/* 2D Energy Layer Filter & Motion Control Toolbar */}
           <div className="w-full flex items-center justify-between gap-2 flex-wrap">
-            <div className="inline-flex p-0.5 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[10.5px]">
+            <div className="inline-flex p-0.5 rounded-lg segmented-track text-[10.5px]">
               {(
                 [
                   ["all", "全部回路"],
@@ -665,9 +664,9 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                   key={key}
                   type="button"
                   onClick={() => setLayerFilter(key)}
-                  className={`px-2.5 py-1 rounded-lg font-bold cursor-pointer transition-all ${
+                  className={`px-2.5 py-1 rounded-md font-semibold cursor-pointer transition-colors ${
                     layerFilter === key
-                      ? "btn-imperial "
+                      ? "btn-imperial"
                       : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                   }`}
                 >
@@ -678,10 +677,10 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
             <button
               type="button"
               onClick={() => setIsAnimPlaying((v) => !v)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[10.5px] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-all"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md btn-secondary text-[10.5px] font-semibold cursor-pointer transition-colors"
               title={isAnimPlaying ? "暫停能量流動畫" : "播放能量流動畫"}
             >
-              {isAnimPlaying ? <Pause className="w-3 h-3 tone-gold" /> : <Play className="w-3 h-3 tone-jade" />}
+              {isAnimPlaying ? <Pause className="w-3 h-3 tone-brand" /> : <Play className="w-3 h-3 tone-jade" />}
               {isAnimPlaying ? "流動中" : "已暫停"}
             </button>
           </div>

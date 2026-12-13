@@ -135,6 +135,80 @@ export function ArchivalSpecStamp({ code, label, className = "" }: ArchivalSpecS
   );
 }
 
+export interface SongFolioHeroProps {
+  /** Monospace archival code eyebrow (e.g., "02 · BAZI & NAMEOLOGY FOLIO") */
+  eyebrow: string;
+  /** Primary Song serif heading */
+  title: string;
+  /** Optional concise editorial subtitle */
+  subtitle?: React.ReactNode;
+  /** Optional leading icon element */
+  icon?: React.ReactNode;
+  /** Optional vertical archival colophon stamp on desktop (e.g., "卷四・子平八字") */
+  sealLabel?: string;
+  /** Optional right-aligned toolbar actions (buttons, compact InfoExplainer, etc.) */
+  actions?: React.ReactNode;
+  /** Sumi-ink wash backdrop alignment */
+  backdropAlign?: "right" | "center";
+  /** Optional inner content rendered below the header inside the same Song Folio plate */
+  children?: React.ReactNode;
+  className?: string;
+}
+
+/**
+ * Unified GENSHU Song-Edition Folio Hero Plate.
+ * Anchors every major module with archival corner brackets, monochrome sumi-ink wash,
+ * hairline editorial eyebrow, optional vertical seal colophon, and calm Ru-Celadon hierarchy.
+ */
+export function SongFolioHero({
+  eyebrow,
+  title,
+  subtitle,
+  icon,
+  sealLabel,
+  actions,
+  backdropAlign = "right",
+  children,
+  className = "",
+}: SongFolioHeroProps) {
+  return (
+    <section
+      className={`relative antique-frame archival-corner-frame rounded-xl p-5 sm:p-6 overflow-hidden ${className}`}
+    >
+      <CelestialArchivalBackdrop align={backdropAlign} />
+      <div className="relative z-10 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div className="space-y-1.5 min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="editorial-eyebrow">{eyebrow}</span>
+              {sealLabel && (
+                <span className="hidden sm:inline-block tag-neutral font-serif-editorial text-[10.5px] tracking-[0.14em] px-2 py-0.5 rounded">
+                  {sealLabel}
+                </span>
+              )}
+            </div>
+            <h3 className="font-serif-editorial text-lg sm:text-[21px] font-bold tracking-[0.06em] text-[var(--text-main)] leading-snug flex items-center gap-2 flex-wrap">
+              {icon && <span className="tone-brand shrink-0 inline-flex items-center">{icon}</span>}
+              <span>{title}</span>
+            </h3>
+            {subtitle && (
+              <div className="text-xs sm:text-[13px] text-[var(--text-muted)] leading-relaxed max-w-2xl">
+                {subtitle}
+              </div>
+            )}
+          </div>
+          {actions && (
+            <div className="flex flex-wrap items-center gap-1.5 sm:justify-end shrink-0">
+              {actions}
+            </div>
+          )}
+        </div>
+        {children}
+      </div>
+    </section>
+  );
+}
+
 interface EmptyGalleryStateProps {
   title: string;
   description: string;

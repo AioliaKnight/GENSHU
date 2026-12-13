@@ -14,6 +14,7 @@ import {
   type DaLiuRenOracleResult,
 } from "@/lib/data/daliurenCanonDB";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
+import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import { LIUYAO_GODS_GUIDE, LIUYAO_RELATIVES_GUIDE } from "@/lib/plainGuides";
 import { readStorage, STORAGE_KEYS, writeStorage } from "@/lib/storage";
 import { Coins, Compass, Dices, History, RefreshCw, Shield, Sparkles } from "lucide-react";
@@ -186,14 +187,14 @@ export function LiuYaoPanel() {
   return (
     <div className="space-y-5">
       {/* Triple Eastern Oracle Mode Switcher: LiuYao | Meihua | DaLiuRen */}
-      <div className="surface-card rounded-xl p-2 grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+      <div className="segmented-track rounded-lg p-1 grid grid-cols-1 sm:grid-cols-3 gap-1">
         <button
           type="button"
           onClick={() => setOracleMode("liuyao")}
-          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-all ${
+          className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
             oracleMode === "liuyao"
-              ? "btn-imperial "
-              : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+              ? "btn-imperial"
+              : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
           <Coins className="w-4 h-4 shrink-0" />
@@ -205,10 +206,10 @@ export function LiuYaoPanel() {
             setOracleMode("meihua");
             if (!meihuaResult) runMeihua();
           }}
-          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-all ${
+          className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
             oracleMode === "meihua"
-              ? "btn-imperial "
-              : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+              ? "btn-imperial"
+              : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
           <Compass className="w-4 h-4 shrink-0" />
@@ -220,19 +221,19 @@ export function LiuYaoPanel() {
             setOracleMode("daliuren");
             if (!daliurenResult) runDaLiuRen();
           }}
-          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-all ${
+          className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
             oracleMode === "daliuren"
-              ? "btn-imperial "
-              : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+              ? "btn-imperial"
+              : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
           <Shield className="w-4 h-4 shrink-0" />
           大六壬三傳十二將
           <span
-            className={`text-[10.5px] px-1.5 py-0.5 rounded-full border hidden lg:inline ${
+            className={`text-[10.5px] px-1.5 py-0.5 rounded border hidden lg:inline ${
               oracleMode === "daliuren"
                 ? "bg-white/20 text-[var(--btn-primary-text)] border-white/30"
-                : "pill-gold"
+                : "tag-neutral"
             }`}
           >
             三式之首
@@ -242,41 +243,38 @@ export function LiuYaoPanel() {
 
       {oracleMode === "daliuren" ? (
         <div className="space-y-5 animate-tab-enter">
-          <InfoExplainer
-            title="新手看懂「三式之首：《大六壬指南》三傳十二天將」"
-            summary="與太乙、奇門並稱中國古代「三式絕學」：以節氣月將加臨占時，演化出「初傳（起因）→ 中傳（過程）→ 末傳（終局）」並配十二天將（貴人、青龍、六合、白虎、玄武等），專長精準剖析人事互動與事件演進。"
-            details={[
-              "三傳看脈絡：初傳看眼下發動的引信，中傳看中途轉折與關鍵變數，末傳看最終收束結果。",
-              "十二天將：貴人、青龍、六合、太常、太陰、天后為六吉將；騰蛇、勾陳、白虎、玄武為風險警戒將，能精準點出隱患來源。",
-            ]}
-          />
-
-          <div className="surface-card rounded-xl p-4 sm:p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 className="font-bold text-sm sm:text-base flex items-center gap-2">
-                  <Shield className="w-4 h-4 tone-gold" />
-                  《大六壬指南》即時月將三傳起課
-                </h3>
-                <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                  結合當下節氣月將、占時與問事活時起課，自動定出九宗門課體與三傳十二將斷語。
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {SAMPLE_QUESTIONS.map((q) => (
-                  <button
-                    key={q}
-                    type="button"
-                    onClick={() => {
-                      setQuestion(q);
-                      runDaLiuRen(q);
-                    }}
-                    className="text-[11px] px-2.5 py-1 rounded-full surface-elevated hover:border-[var(--accent-gold)] border border-[var(--border-subtle)] cursor-pointer"
-                  >
-                    {q.slice(0, 12)}…
-                  </button>
-                ))}
-              </div>
+          <SongFolioHero
+            eyebrow="04 · DA LIU REN ORACLE"
+            sealLabel="卷十・大六壬課"
+            title="《大六壬指南》即時月將三傳起課"
+            icon={<Shield className="w-4 h-4" />}
+            subtitle="結合當下節氣月將、占時與問事活時起課，自動定出九宗門課體與三傳十二將斷語。"
+            actions={
+              <InfoExplainer
+                compact
+                title="新手看懂「三式之首：《大六壬指南》三傳十二天將」"
+                summary="與太乙、奇門並稱中國古代「三式絕學」：以節氣月將加臨占時，演化出「初傳（起因）→ 中傳（過程）→ 末傳（終局）」並配十二天將（貴人、青龍、六合、白虎、玄武等），專長精準剖析人事互動與事件演進。"
+                details={[
+                  "三傳看脈絡：初傳看眼下發動的引信，中傳看中途轉折與關鍵變數，末傳看最終收束結果。",
+                  "十二天將：貴人、青龍、六合、太常、太陰、天后為六吉將；騰蛇、勾陳、白虎、玄武為風險警戒將，能精準點出隱患來源。",
+                ]}
+              />
+            }
+          >
+            <div className="flex flex-wrap gap-1.5">
+              {SAMPLE_QUESTIONS.map((q) => (
+                <button
+                  key={q}
+                  type="button"
+                  onClick={() => {
+                    setQuestion(q);
+                    runDaLiuRen(q);
+                  }}
+                  className="text-[11px] px-2.5 py-1 rounded-md btn-secondary cursor-pointer"
+                >
+                  {q.slice(0, 12)}…
+                </button>
+              ))}
             </div>
 
             <div className="flex flex-col sm:flex-row gap-2.5">
@@ -285,18 +283,18 @@ export function LiuYaoPanel() {
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 placeholder="輸入想占測的人事合作、事業走向或談判決策..."
-                className="flex-1 px-3.5 py-2.5 rounded-xl surface-elevated border border-[var(--border-subtle)] text-sm focus:outline-none focus:border-[var(--accent-gold)]"
+                className="flex-1 px-3.5 py-2.5 rounded-lg mingli-field text-sm"
               />
               <button
                 type="button"
                 onClick={() => runDaLiuRen()}
-                className="px-5 py-2.5 rounded-xl btn-imperial font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
+                className="px-5 py-2.5 rounded-lg btn-imperial font-semibold text-sm inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
               >
                 <Sparkles className="w-4 h-4" />
                 立即起大六壬課
               </button>
             </div>
-          </div>
+          </SongFolioHero>
 
           {daliurenResult && (
             <div className="space-y-4">
@@ -409,51 +407,50 @@ export function LiuYaoPanel() {
         </div>
       ) : oracleMode === "meihua" ? (
         <div className="space-y-5 animate-tab-enter">
-          <InfoExplainer
-            title="新手看懂「邵康節《梅花易數》體用生克速占」"
-            summary="北宋易學宗師邵康節心易秘法：不需搖銅錢，依時間、報數或心中念頭瞬間排出「本卦→互卦→變卦」，用五行生克一眼斷吉凶。"
-            details={[
-              "「體卦（靜卦）」代表你自己，「用卦（動卦）」代表所問之事、對方或外境條件。",
-              "斷卦黃金五則：用生體（大吉最省力）＞ 體用比和（順遂同頻）＞ 體克用（我方主導可成）＞ 體生用（耗神須控成本）＞ 用克體（外境施壓宜守）。",
-              "三卦看全程：本卦＝起點現狀、互卦＝中段暗藏演變、變卦＝最終落點走向。",
-            ]}
-          />
-
           {/* Meihua Controls */}
-          <div className="surface-card rounded-xl p-4 sm:p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 className="font-bold text-sm sm:text-base flex items-center gap-2">
-                  <Compass className="w-4 h-4 text-[var(--accent-gold)]" />
-                  邵康節《梅花易數》先天體用速占
-                </h3>
-                <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                  依先天八卦數（乾1兌2離3震4巽5坎6艮7坤8）自動排定體用五行、本互變三卦與白話決斷。
-                </p>
+          <SongFolioHero
+            eyebrow="04 · MEIHUA YISHU ORACLE"
+            sealLabel="卷十・梅花易數"
+            title="邵康節《梅花易數》先天體用速占"
+            icon={<Compass className="w-4 h-4" />}
+            subtitle="依先天八卦數（乾1兌2離3震4巽5坎6艮7坤8）自動排定體用五行、本互變三卦與白話決斷。"
+            actions={
+              <div className="flex flex-wrap items-center gap-1.5">
+                <div className="inline-flex rounded-lg p-0.5 segmented-track text-xs">
+                  {(
+                    [
+                      ["time", "時間起卦"],
+                      ["numbers", "報數起卦"],
+                      ["text", "測字心念"],
+                    ] as const
+                  ).map(([m, label]) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => setMeihuaMethod(m)}
+                      className={`px-2.5 py-1 rounded-md cursor-pointer font-semibold transition-colors ${
+                        meihuaMethod === m
+                          ? "btn-imperial"
+                          : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <InfoExplainer
+                  compact
+                  title="新手看懂「邵康節《梅花易數》體用生克速占」"
+                  summary="北宋易學宗師邵康節心易秘法：不需搖銅錢，依時間、報數或心中念頭瞬間排出「本卦→互卦→變卦」，用五行生克一眼斷吉凶。"
+                  details={[
+                    "「體卦（靜卦）」代表你自己，「用卦（動卦）」代表所問之事、對方或外境條件。",
+                    "斷卦黃金五則：用生體（大吉最省力）＞ 體用比和（順遂同頻）＞ 體克用（我方主導可成）＞ 體生用（耗神須控成本）＞ 用克體（外境施壓宜守）。",
+                    "三卦看全程：本卦＝起點現狀、互卦＝中段暗藏演變、變卦＝最終落點走向。",
+                  ]}
+                />
               </div>
-              <div className="flex gap-1.5 text-xs">
-                {(
-                  [
-                    ["time", "時間起卦"],
-                    ["numbers", "報數起卦"],
-                    ["text", "測字心念"],
-                  ] as const
-                ).map(([m, label]) => (
-                  <button
-                    key={m}
-                    type="button"
-                    onClick={() => setMeihuaMethod(m)}
-                    className={`px-3 py-1.5 rounded-lg cursor-pointer font-semibold ${
-                      meihuaMethod === m
-                        ? "btn-imperial"
-                        : "surface-elevated text-[var(--text-muted)]"
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
+            }
+          >
 
             <div className="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
               {SAMPLE_QUESTIONS.map((q) => (
@@ -504,14 +501,14 @@ export function LiuYaoPanel() {
                 <button
                   type="button"
                   onClick={runMeihua}
-                  className="w-full py-2.5 px-4 rounded-xl btn-imperial font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-2.5 px-4 rounded-lg btn-imperial font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4" />
                   立即梅花速占
                 </button>
               </div>
             </div>
-          </div>
+          </SongFolioHero>
 
           {meihuaResult && (
             <div className="space-y-4">
@@ -591,51 +588,50 @@ export function LiuYaoPanel() {
         </div>
       ) : (
         <div className="space-y-5 animate-tab-enter">
-      <InfoExplainer
-        title="新手看懂「京房六爻納甲起卦」（一事一占怎麼用？）"
-        summary="八字與紫微看「長期大運」，六爻專看「眼前具體一件事」的短期成敗、阻力與最佳行動時機。"
-        details={[
-          "起卦原則「一事一占、不重複硬搖」：心中專注想著一個明確問題（例如某專案、某次談判），再按下起卦。",
-          "「世爻」代表你自己、「應爻」代表對方或大環境；應生世為外部助力，應克世則代表對手盤或大環境阻力偏大。",
-          "標記 ○（老陽）或 ×（老陰）的亮金列稱為「動爻」，代表整件事正在發生轉折的核心點；標記 [空] 的「旬空」代表該條件目前還未落地。",
-        ]}
-      />
-
       {/* Casting Controls */}
-      <div className="surface-card rounded-xl p-4 sm:p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 className="font-bold text-sm sm:text-base flex items-center gap-2">
-              <Coins className="w-4 h-4 text-[var(--accent-gold)]" />
-              京房八宮傳統六爻（納甲筮法）
-            </h3>
-            <p className="text-xs text-[var(--text-muted)] mt-0.5">
-              自動完成京房八宮定世應、納甲地支、六親、六神、旬空與動變推算。
-            </p>
+      <SongFolioHero
+        eyebrow="04 · LIU YAO HEXAGRAM ORACLE"
+        sealLabel="卷十・京房六爻"
+        title="京房八宮傳統六爻（納甲筮法）"
+        icon={<Coins className="w-4 h-4" />}
+        subtitle="自動完成京房八宮定世應、納甲地支、六親、六神、旬空與動變推算。"
+        actions={
+          <div className="flex flex-wrap items-center gap-1.5">
+            <div className="inline-flex rounded-lg p-0.5 segmented-track text-xs">
+              {(
+                [
+                  ["coins", "三枚銅錢"],
+                  ["numbers", "報數起卦"],
+                  ["time", "時間起卦"],
+                ] as const
+              ).map(([m, label]) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => setMethod(m)}
+                  className={`px-2.5 py-1 rounded-md cursor-pointer font-semibold transition-colors ${
+                    method === m
+                      ? "btn-imperial"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <InfoExplainer
+              compact
+              title="新手看懂「京房六爻納甲起卦」（一事一占怎麼用？）"
+              summary="八字與紫微看「長期大運」，六爻專看「眼前具體一件事」的短期成敗、阻力與最佳行動時機。"
+              details={[
+                "起卦原則「一事一占、不重複硬搖」：心中專注想著一個明確問題（例如某專案、某次談判），再按下起卦。",
+                "「世爻」代表你自己、「應爻」代表對方或大環境；應生世為外部助力，應克世則代表對手盤或大環境阻力偏大。",
+                "標記 ○（老陽）或 ×（老陰）的亮金列稱為「動爻」，代表整件事正在發生轉折的核心點；標記 [空] 的「旬空」代表該條件目前還未落地。",
+              ]}
+            />
           </div>
-          <div className="flex gap-1.5 text-xs">
-            {(
-              [
-                ["coins", "三枚銅錢"],
-                ["numbers", "報數起卦"],
-                ["time", "時間起卦"],
-              ] as const
-            ).map(([m, label]) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => setMethod(m)}
-                className={`px-3 py-1.5 rounded-lg cursor-pointer font-semibold ${
-                  method === m
-                    ? "btn-imperial"
-                    : "surface-elevated text-[var(--text-muted)]"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
+        }
+      >
 
         {/* Recent Saved Divination History */}
         {history.length > 0 && (
@@ -715,14 +711,14 @@ export function LiuYaoPanel() {
               type="button"
               disabled={loading}
               onClick={() => castHexagram()}
-              className="w-full py-2.5 px-4 rounded-xl btn-imperial font-bold text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full py-2.5 px-4 rounded-lg btn-imperial font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Dices className="w-4 h-4" />}
               立即起卦排盤
             </button>
           </div>
         </div>
-      </div>
+      </SongFolioHero>
 
       {/* Hexagram Display */}
       {result ? (

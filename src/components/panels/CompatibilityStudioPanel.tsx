@@ -394,7 +394,7 @@ export function CompatibilityStudioPanel({
                   </div>
                 </div>
                 {typeof previewScore === "number" && (
-                  <span className="text-sm font-black tabular-nums shrink-0 px-2 py-0.5 rounded-lg bg-[var(--bg-card)]/80 border border-[var(--border-subtle)]">
+                  <span className="text-sm font-bold tabular-nums shrink-0 px-2 py-0.5 rounded-md bg-[var(--bg-card)]/80 border border-[var(--border-subtle)]">
                     {previewScore}
                   </span>
                 )}
@@ -536,7 +536,7 @@ export function CompatibilityStudioPanel({
                   </div>
                   <div className="flex items-baseline gap-1 lg:justify-end">
                     <span
-                      className={`text-4xl font-black tabular-nums ${getScoreTone(activeLens.score).text}`}
+                      className={`text-4xl font-bold tabular-nums ${getScoreTone(activeLens.score).text}`}
                     >
                       {activeLens.score}
                     </span>

@@ -20,6 +20,7 @@ import {
   PLANET_ZH_NAME,
 } from "@/lib/engines/astroDeepAnalysisEngine";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
+import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import { RetrogradeRadarCard } from "@/components/panels/astro/RetrogradeRadarCard";
 import { QizhengAcgSection } from "@/components/panels/astro/QizhengAcgSection";
 import { MotionStaggerGrid, MotionStaggerItem } from "@/components/common/MotionPrimitives";
@@ -241,37 +242,32 @@ export function NatalChartPanel({
 
   return (
     <div className="space-y-5">
-      <InfoExplainer
-        title="天文儀級「西洋本命星盤（NASA 真黃道星曆實算）」導覽"
-        summary="點擊圓盤上任一行星，中央相位線會即時高亮與該行星相連的流光幾何相位（松綠＝和諧順流、硃砂＝突破張力、泥金＝合相強化）。"
-        details={[
-          "星盤採用 astronomy-engine 實算出生瞬間十大行星、真北交點（☊）與逆行狀態（℞），並精準錨定上升點（ASC，9 點鐘地平線）與天頂（MC，事業最高點）。",
-          "外圈為 360° 黃道十二星座刻度環、中圈為古典整宮制 1–12 宮位環、內圈為行星與相位幾何弦線；可用濾鏡切換「僅看聚焦行星／和諧／張力」相位。",
-          "四元素（火土風水）代表你的驅動力，三模式（開創／固定／變動）代表你推動事情與面對變化的節奏。",
-        ]}
-      />
-
-      {/* Big Four Angles Summary Banner */}
-      <div className="antique-frame rounded-xl p-4 sm:p-5 space-y-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2">
-            <Orbit className="w-5 h-5 tone-indigo" />
-            西洋本命星盤 · Celestial Astrolabe
-          </h3>
+      {/* Big Four Angles Song Folio Hero */}
+      <SongFolioHero
+        eyebrow="03 · CELESTIAL ASTROLABE FOLIO"
+        sealLabel="卷六・西洋星盤"
+        title="西洋本命星盤 · Celestial Astrolabe"
+        icon={<Orbit className="w-4 h-4" />}
+        subtitle={`命主 ${deep.chartRuler.planetName}（${deep.chartRuler.house}宮・${deep.chartRuler.dignityTag}）｜${deep.lunarPhase.name.split("（")[0]} · ${deep.lunarPhase.archetype}`}
+        actions={
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-gold font-bold inline-flex items-center gap-1">
-              {deep.sect.type === "diurnal" ? <Sun className="w-3 h-3" /> : <Moon className="w-3 h-3" />}
+            <span className="tag-neutral text-[11px] px-2.5 py-1 rounded-md font-semibold inline-flex items-center gap-1">
+              {deep.sect.type === "diurnal" ? <Sun className="w-3 h-3 tone-gold" /> : <Moon className="w-3 h-3 tone-indigo" />}
               {deep.sect.type === "diurnal" ? "日生盤 Diurnal" : "夜生盤 Nocturnal"}
             </span>
-            <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-indigo font-semibold">
-              {deep.lunarPhase.name.split("（")[0]} · {deep.lunarPhase.archetype}
-            </span>
-            <span className="text-[11px] px-2.5 py-0.5 rounded-full glass-pill font-semibold">
-              命主 {deep.chartRuler.planetName}（{deep.chartRuler.house}宮・{deep.chartRuler.dignityTag}）
-            </span>
+            <InfoExplainer
+              compact
+              title="天文儀級「西洋本命星盤（NASA 真黃道星曆實算）」導覽"
+              summary="點擊圓盤上任一行星，中央相位線會即時高亮與該行星相連的流光幾何相位（松綠＝和諧順流、硃砂＝突破張力、泥金＝合相強化）。"
+              details={[
+                "星盤採用 astronomy-engine 實算出生瞬間十大行星、真北交點（☊）與逆行狀態（℞），並精準錨定上升點（ASC，9 點鐘地平線）與天頂（MC，事業最高點）。",
+                "外圈為 360° 黃道十二星座刻度環、中圈為古典整宮制 1–12 宮位環、內圈為行星與相位幾何弦線；可用濾鏡切換「僅看聚焦行星／和諧／張力」相位。",
+                "四元素（火土風水）代表你的驅動力，三模式（開創／固定／變動）代表你推動事情與面對變化的節奏。",
+              ]}
+            />
           </div>
-        </div>
-
+        }
+      >
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {[
             { label: "☉ 太陽 Sun", val: chart.sunSign, sub: "核心目標與人生意志", tone: "tone-cinnabar", spine: "border-l-[var(--accent-cinnabar)]" },
@@ -281,7 +277,7 @@ export function NatalChartPanel({
           ].map((b, i) => (
             <div
               key={b.label}
-              className={`surface-elevated rounded-xl p-3 sm:p-3.5 space-y-1 border border-[var(--border-soft)] border-l-[3px] ${b.spine} card-interactive animate-scroll-reveal stagger-${i + 1}`}
+              className={`surface-elevated rounded-xl p-3 sm:p-3.5 space-y-1 border border-[var(--border-soft)] border-l-2 ${b.spine} card-interactive animate-scroll-reveal stagger-${i + 1}`}
             >
               <div className="text-[10.5px] text-[var(--text-muted)] tracking-wider font-semibold">{b.label}</div>
               <div className={`text-sm sm:text-base font-serif-editorial font-bold ${b.tone}`}>{b.val}</div>
@@ -352,7 +348,7 @@ export function NatalChartPanel({
             )}
           </div>
         )}
-      </div>
+      </SongFolioHero>
 
       {/* Real-Time Mercury Retrograde & 8-Planet Retrograde Radar */}
       <RetrogradeRadarCard radar={chart.liveTransits?.retrogradeRadar} />

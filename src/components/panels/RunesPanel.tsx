@@ -19,6 +19,7 @@ import {
 } from "@/lib/engines/runesEngine";
 import { readStorage, STORAGE_KEYS, writeStorage } from "@/lib/storage";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
+import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 const BindruneStudio = dynamic(
   () => import("./BindruneStudio").then((m) => m.BindruneStudio),
   { ssr: false }
@@ -225,37 +226,33 @@ export function RunesPanel({
 
   return (
     <div className="space-y-5 animate-tab-enter">
-      <InfoExplainer
-        title="新手看懂「北歐古弗薩克 24 盧恩符文（Elder Futhark）」"
-        summary="嚴格遵循 GitHub 學術開源標準（dajiaohuang/divination-skills × oraclebone）：僅用正宗 24 古符、禁用 1982 年現代空符，並精準區分「15 可逆符」與「9 對稱不可逆符」。"
-        details={[
-          "24 枚古弗薩克符文分為三大群組（Aettir）：弗雷亞之組（物質財富與啟動）、海姆達爾之組（變局洗牌與守護）、提爾之組（策略行動與基業傳承）。",
-          "正統符文禮制中，有 9 枚幾何對稱符文（蓋博ᚷ、哈格拉茲ᚺ、諾蒂茲ᚾ、伊薩ᛁ、耶拉ᛃ、艾瓦茲ᛇ、索維羅ᛊ、英格瓦茲ᛜ、達格茲ᛞ）永遠不會翻成真正逆位，僅其餘 15 枚具 Merkstave 逆位。",
-          "每次抽石皆以無放回隨機洗石並附可重現符石編號，並自動與你的「本命半月盧恩」及「八字喜用神」進行東西跨體系參照。",
-        ]}
-      />
-
-      {/* Personal Birth Rune Banner */}
+      {/* Personal Birth Rune Song Folio Hero */}
       {birthRune && (
-        <section className="antique-frame rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-          <CarvedRuneStone rune={birthRune.rune} size="sm" selected />
-          <div className="flex-1 min-w-0 space-y-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-cinnabar font-bold">
-                個人本命盧恩 · Birth Rune
-              </span>
-              <span className="text-xs font-serif-editorial font-bold tone-gold">
-                {birthRune.rune.glyph} {birthRune.rune.nameEn} · {birthRune.rune.nameZh}
-              </span>
-              <span className="text-[11px] px-2 py-0.5 rounded-full surface-elevated text-[var(--text-muted)]">
-                當令半月 {birthRune.solarWindow} · {birthRune.rune.aett} · {birthRune.rune.element}象
-              </span>
-            </div>
-            <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-main)]/92">
+        <SongFolioHero
+          eyebrow="04 · ELDER FUTHARK BIRTH RUNE"
+          sealLabel="卷九・盧恩靈數"
+          title={`${birthRune.rune.glyph} ${birthRune.rune.nameEn} · ${birthRune.rune.nameZh}`}
+          subtitle={`當令半月 ${birthRune.solarWindow} · ${birthRune.rune.aett} · ${birthRune.rune.element}象`}
+          actions={
+            <InfoExplainer
+              compact
+              title="新手看懂「北歐古弗薩克 24 盧恩符文（Elder Futhark）」"
+              summary="嚴格遵循 GitHub 學術開源標準（dajiaohuang/divination-skills × oraclebone）：僅用正宗 24 古符、禁用 1982 年現代空符，並精準區分「15 可逆符」與「9 對稱不可逆符」。"
+              details={[
+                "24 枚古弗薩克符文分為三大群組（Aettir）：弗雷亞之組（物質財富與啟動）、海姆達爾之組（變局洗牌與守護）、提爾之組（策略行動與基業傳承）。",
+                "正統符文禮制中，有 9 枚幾何對稱符文（蓋博ᚷ、哈格拉茲ᚺ、諾蒂茲ᚾ、伊薩ᛁ、耶拉ᛃ、艾瓦茲ᛇ、索維羅ᛊ、英格瓦茲ᛜ、達格茲ᛞ）永遠不會翻成真正逆位，僅其餘 15 枚具 Merkstave 逆位。",
+                "每次抽石皆以無放回隨機洗石並附可重現符石編號，並自動與你的「本命半月盧恩」及「八字喜用神」進行東西跨體系參照。",
+              ]}
+            />
+          }
+        >
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-1 border-t border-[var(--border-subtle)]/75">
+            <CarvedRuneStone rune={birthRune.rune} size="sm" selected />
+            <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-main)]/92 flex-1 min-w-0">
               {birthRune.plainSummary}
             </p>
           </div>
-        </section>
+        </SongFolioHero>
       )}
 
       {/* Pythagorean Numerology: Life Path, Four Pinnacles, Challenges & Karmic Debt */}
@@ -353,14 +350,14 @@ export function RunesPanel({
       )}
 
       {/* Runes Feature Switcher: Divination vs Bindrune Tattoo Atelier vs Crystal Bracelet Atelier */}
-      <div className="surface-card rounded-xl p-1.5 border border-[var(--border-subtle)] grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+      <div className="segmented-track rounded-lg p-1 grid grid-cols-1 sm:grid-cols-3 gap-1">
         <button
           type="button"
           onClick={() => setRuneViewMode("divination")}
-          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-all ${
+          className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
             runeViewMode === "divination"
-              ? "btn-imperial "
-              : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+              ? "btn-imperial"
+              : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
           <Dices className="w-4 h-4 shrink-0" />
@@ -369,19 +366,19 @@ export function RunesPanel({
         <button
           type="button"
           onClick={() => setRuneViewMode("bindrune")}
-          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-all ${
+          className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
             runeViewMode === "bindrune"
-              ? "btn-imperial "
-              : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+              ? "btn-imperial"
+              : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
           <Wand2 className="w-4 h-4 shrink-0" />
           組合刺青＆開運鎖屏
           <span
-            className={`text-[10.5px] px-1.5 py-0.5 rounded-full border hidden lg:inline ${
+            className={`text-[10.5px] px-1.5 py-0.5 rounded border hidden lg:inline ${
               runeViewMode === "bindrune"
                 ? "bg-white/20 text-[var(--btn-primary-text)] border-white/30"
-                : "pill-gold"
+                : "tag-neutral"
             }`}
           >
             Bindrune
@@ -390,19 +387,19 @@ export function RunesPanel({
         <button
           type="button"
           onClick={() => setRuneViewMode("bracelet")}
-          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-all ${
+          className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
             runeViewMode === "bracelet"
-              ? "btn-imperial "
-              : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+              ? "btn-imperial"
+              : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
           <Gem className="w-4 h-4 shrink-0" />
           五行水晶手串工坊
           <span
-            className={`text-[10.5px] px-1.5 py-0.5 rounded-full border hidden lg:inline ${
+            className={`text-[10.5px] px-1.5 py-0.5 rounded border hidden lg:inline ${
               runeViewMode === "bracelet"
                 ? "bg-white/20 text-[var(--btn-primary-text)] border-white/30"
-                : "pill-jade"
+                : "tag-neutral"
             }`}
           >
             NEW

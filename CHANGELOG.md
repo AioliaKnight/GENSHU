@@ -2,6 +2,11 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [2026-12-13] — 全站 11 分頁區塊深度盤點與宋版卷宗 CIS v2.4 全面整合
+- **建立統一宋版卷宗原語 `SongFolioHero`（`EditorialPrimitives.tsx`）並橫貫全站 11 大模組**：為 `PersonalDossierPanel`（卷三・人生專論）、`CrossVerificationPanel`（卷二・十脈論證）、`BaziPanel`（卷四・子平八字）、`ZiWeiGrid`（卷五・紫微斗數）、`NatalChartPanel`（卷六・西洋星盤）、`HumanDesignPanel`（卷七・人類圖譜）、`FortuneKLineChart`（卷八・運勢Ｋ線）、`TarotPanel`、`RunesPanel`（卷九・盧恩靈數）、`LiuYaoPanel`（卷十・六爻／梅花／大六壬）、`QimenStudioPanel`（卷十一・奇門九宮）與 `CrossAndToolsPanel`（卷十一・實景羅盤／合盤工坊）全面導入統一的古籍切角細框、飛白水墨底紋、英文等寬卷碼（`.editorial-eyebrow`）與卷次書簽。
+- **消除全站 10 處重複全寬白話導覽條，釋放首屏留白呼吸感**：將各子頁原本疊在頁首標題下方造成重複視覺干擾的 10 處全寬 `<InfoExplainer>`，全數收斂為 `compact` 精簡白話按鈕並內嵌至各面板 `SongFolioHero` 工具列，既保留 100% 專家解讀入口又讓核心盤面立即浮現。
+- **全站分頁切換條、按鈕語意與東西方色碼一致性收斂**：將 `page.tsx`（行動端工具列、側欄快速切換與塔羅／盧恩切換）、`CrossVerificationPanel`（東西陣營進度條與總論完全對齊：東方＝天青玉、西方＝茶金）、`BaziPanel`（四柱焦點框由刺眼紅光轉為沉靜天青細框、四分頁與通關／骨重鈕改採 `segmented-track` 與 `btn-secondary`）、`ZiWeiGrid`、`HumanDesignPanel`、`FortuneKLineChart`、`RunesPanel`、`LiuYaoPanel`、`QimenStudioPanel`、`CrossAndToolsPanel` 與 `CompatibilityStudioPanel`（清除最後殘留 `font-black`）全面收斂為一致的 `segmented-track` 與 `btn-secondary` 互動語法；擴充 Test #35 自動稽核 `SongFolioHero` 覆蓋率與零重複導覽條。
+
 ## [2026-12-13] — 五行色典高辨識度重校（CIS v2.3：徹底拉開木／火／土／金／水色相與冷暖）
 - **依循《黃帝內經》五方正色重新分離五行色相（`globals.css` + `palette.ts` + `bindruneEngine.ts` + `ganZhiCore.ts` + `WuXingSynergyWheel.tsx`）**：解決舊版土、金同屬棕褐與木偏灰青不易辨識的問題——**木・若竹松綠**（`#3b7a4f` / `#7bc490`，純正草木綠 139°）、**火・鈞窯淡朱**（`#c24c44` / `#e8847a`，柔美珊瑚朱 4°）、**土・哥窯暖赭**（`#9d6a24` / `#dfb26b`，溫暖大地赭黃 35°）、**金・定窯月銀**（`#626773` / `#d2d7e0`，冷調鉑銀白，徹底區隔於暖赭土）、**水・官窯花青**（`#2e618d` / `#76b3e2`，清澄山水靛藍 208°），同時將編輯裝飾金 `--accent-gold`（`#94723d` / `#d1b582`）獨立維持溫潤茶金。
 

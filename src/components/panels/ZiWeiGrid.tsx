@@ -7,6 +7,7 @@ import type { PlanTier } from "@/lib/entitlements";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { PaywallGate } from "@/components/common/PaywallGate";
 import { TermExplain } from "@/components/common/TermExplain";
+import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import { ZIWEI_STAR_PLAIN } from "@/lib/plainGuides";
 import { ZIWEI_PALACES_DB, ZIWEI_PATTERNS_DB, ZIWEI_STARS_DB } from "@/lib/data/ziweiStarsDB";
 import { matchZiWeiClassicalVerses } from "@/lib/data/ziweiClassicsCanonDB";
@@ -1070,59 +1071,57 @@ export function ZiWeiGrid({
 
   return (
     <div className="space-y-4">
-      <InfoExplainer
-        title="「三代疊宮 × 分宮星曜語境 × 飛星四化」紫微看盤導覽"
-        summary="點擊十二宮任一格，右側即時展開該宮專屬的「分宮星曜解讀 × 雙星化學反應 × 三方夾宮平衡 × 本宮飛星落宮」；不再千篇一律重複文字！"
-        details={[
-          "頂部可一鍵切換「本命原局 / 大限疊宮 / 流年疊宮」，星盤即時疊加限命、流命與流年四化標記。",
-          "點擊「格局金章」展開《紫微斗數全書》成格條件與實戰策論；點擊「生年四化」或「流年四化」直接跳轉落宮。",
-          "星盤下方整合「六大人生專論」、「三代飛星四化與化忌風險閥」、「《全書》古賦原典」三大深研工作台，分類清晰零重複。",
-        ]}
-      />
-
-      {/* COMPACT ZERO-DUPLICATION MASTHEAD: Core Identity + 3-Layer Switcher + Patterns + Natal SiHua */}
-      <div className="antique-frame rounded-xl p-3.5 sm:p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
+      {/* COMPACT ZERO-DUPLICATION SONG FOLIO MASTHEAD: Core Identity + 3-Layer Switcher + Patterns + Natal SiHua */}
+      <SongFolioHero
+        eyebrow="02 · ZIWEI ASTROLABE FOLIO"
+        sealLabel="卷五・紫微斗數"
+        title={`紫微十二宮星儀（${ziwei.fiveElementsClass}）`}
+        icon={<Layers className="w-4 h-4" />}
+        subtitle={`命主${ziwei.soulMaster} · 身主${ziwei.bodyMaster} · 身宮${ziwei.shenPalaceName}`}
+        className="!p-4 sm:!p-5"
+        actions={
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1.5 text-sm font-serif-editorial font-bold tone-cinnabar">
-              <Layers className="w-4 h-4 tone-gold" />
-              紫微十二宮星儀（{ziwei.fiveElementsClass}）
+            {/* 3-Generation Layer Switcher */}
+            <div className="inline-flex rounded-lg p-0.5 segmented-track text-[11px]">
+              {(
+                [
+                  ["natal", "本命原局"],
+                  ["decadal", "大限疊宮"],
+                  ["yearly", `${ziwei.targetYearInfo.year}流年疊宮`],
+                ] as const
+              ).map(([k, lbl]) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => {
+                    setLayerMode(k);
+                    if (k === "decadal") setActiveIdx(decadalMingIdx);
+                    else if (k === "yearly") setActiveIdx(yearlyMingIdx);
+                    else setActiveIdx(mingIdx);
+                  }}
+                  className={`px-2.5 py-1 rounded-md font-semibold transition-colors cursor-pointer active:scale-95 ${
+                    layerMode === k ? "btn-imperial" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                  }`}
+                >
+                  {lbl}
+                </button>
+              ))}
             </div>
-            <span className="tag-metric text-[10.5px]">
-              命主{ziwei.soulMaster} · 身主{ziwei.bodyMaster} · 身宮{ziwei.shenPalaceName}
-            </span>
+            <InfoExplainer
+              compact
+              title="「三代疊宮 × 分宮星曜語境 × 飛星四化」紫微看盤導覽"
+              summary="點擊十二宮任一格，右側即時展開該宮專屬的「分宮星曜解讀 × 雙星化學反應 × 三方夾宮平衡 × 本宮飛星落宮」；不再千篇一律重複文字！"
+              details={[
+                "頂部可一鍵切換「本命原局 / 大限疊宮 / 流年疊宮」，星盤即時疊加限命、流命與流年四化標記。",
+                "點擊「格局金章」展開《紫微斗數全書》成格條件與實戰策論；點擊「生年四化」或「流年四化」直接跳轉落宮。",
+                "星盤下方整合「六大人生專論」、「三代飛星四化與化忌風險閥」、「《全書》古賦原典」三大深研工作台，分類清晰零重複。",
+              ]}
+            />
           </div>
-
-          {/* 3-Generation Layer Switcher */}
-          <div className="inline-flex rounded-xl p-0.5 surface-elevated border border-[var(--border-strong)]/55 text-[11px]">
-            {(
-              [
-                ["natal", "本命原局"],
-                ["decadal", "大限疊宮"],
-                ["yearly", `${ziwei.targetYearInfo.year}流年疊宮`],
-              ] as const
-            ).map(([k, lbl]) => (
-              <button
-                key={k}
-                type="button"
-                onClick={() => {
-                  setLayerMode(k);
-                  if (k === "decadal") setActiveIdx(decadalMingIdx);
-                  else if (k === "yearly") setActiveIdx(yearlyMingIdx);
-                  else setActiveIdx(mingIdx);
-                }}
-                className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer active:scale-95 ${
-                  layerMode === k ? "btn-imperial " : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                }`}
-              >
-                {lbl}
-              </button>
-            ))}
-          </div>
-        </div>
-
+        }
+      >
         {/* Unified Row: Pattern Badges + Natal SiHua 4-Chip Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)]/75">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[var(--border-subtle)]/75">
           <div className="flex flex-wrap items-center gap-1.5">
             {ziwei.patternBadges.map((b) => {
               const isOpen = selectedPatternName === b;
@@ -1131,11 +1130,11 @@ export function ZiWeiGrid({
                   key={b}
                   type="button"
                   onClick={() => setSelectedPatternName(isOpen ? null : b)}
-                  className={`text-[10.5px] px-2.5 py-1 rounded-full font-bold transition-all cursor-pointer active:scale-95 flex items-center gap-1 ${
-                    isOpen ? "btn-imperial " : "pill-gold hover:border-[var(--border-strong)]"
+                  className={`text-[10.5px] px-2.5 py-1 rounded-md font-semibold transition-colors cursor-pointer active:scale-95 flex items-center gap-1 ${
+                    isOpen ? "btn-imperial" : "btn-secondary"
                   }`}
                 >
-                  <Sparkles className="w-3 h-3" />
+                  <Sparkles className={`w-3 h-3 ${isOpen ? "" : "tone-brand"}`} />
                   {b}
                 </button>
               );
@@ -1152,7 +1151,7 @@ export function ZiWeiGrid({
                   const target = ziwei.palaces.find((p) => p.name === s.palace);
                   if (target) setActiveIdx(target.index);
                 }}
-                className="px-2 py-0.5 rounded-lg surface-elevated hover:border-[var(--border-strong)] flex items-center gap-1 cursor-pointer active:scale-95 border border-[var(--border-subtle)]"
+                className="px-2 py-0.5 rounded-md surface-elevated hover:border-[var(--accent-brand)]/45 flex items-center gap-1 cursor-pointer active:scale-95 border border-[var(--border-subtle)] transition-colors"
                 title={`點擊跳至${normalizePalaceKey(s.palace)}`}
               >
                 <span
@@ -1171,9 +1170,9 @@ export function ZiWeiGrid({
 
         {/* Expandable Classical Pattern Drawer */}
         {selectedPatternName && (
-          <div className="surface-elevated rounded-xl p-3 border-l-3 border-[var(--accent-cinnabar)] text-xs space-y-1 animate-scroll-reveal">
+          <div className="surface-elevated rounded-xl p-3 border-l-2 border-[var(--accent-brand)] text-xs space-y-1 animate-scroll-reveal">
             <div className="flex items-center justify-between gap-2">
-              <strong className="font-serif-editorial text-sm tone-cinnabar">
+              <strong className="font-serif-editorial text-sm tone-brand">
                 格局詳解：{selectedPatternName}
               </strong>
               <button
@@ -1203,7 +1202,7 @@ export function ZiWeiGrid({
             )}
           </div>
         )}
-      </div>
+      </SongFolioHero>
 
       {/* PRIMARY MASTER-DETAIL SPLIT WORKBENCH: 4x4 Chart (Left 7 cols) + Live Sticky Palace Decoder (Right 5 cols) */}
       <div id="ziwei-chart-stage" className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">

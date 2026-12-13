@@ -26,6 +26,7 @@ import {
   QIMEN_STARS_CANON,
 } from "@/lib/data/qimenCanonDeepDB";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
+import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 
 type QimenTimeMode = "live" | "birth" | "custom";
 type QimenTopicKey = "career" | "wealth" | "love" | "negotiation";
@@ -129,68 +130,65 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
 
   return (
     <div className="space-y-4">
-      <InfoExplainer
-        title="正宗「時家轉盤奇門遁甲（拆補定局）」看盤三步驟"
-        summary="奇門遁甲號稱帝王之學，核心在「時空擇機與主客對比」：以【日干落宮】看自己、以【時干落宮】看所問之事，再合參八門、九星、八神、81 剋應與擊刑門迫。"
-        details={[
-          "第一步看【主客生剋】：事體宮生我方宮（事生人）最順；同宮或比和次之；若事克人則先避鋒芒、改借開／休／生三吉門方位切入。",
-          "第二步看【宮內格局】：天盤＋地盤構成《奇門遁甲統宗》81 剋應；若見「擊刑・門迫・入墓・空亡」代表吉門減力或隱藏卡點，須照下方化解提醒處置。",
-          "第三步選【起局視角】：日常問事用「當下即時起局」、預約談判用「自訂日時起局」、看天生運籌底盤用「原局出生奇門」。",
-        ]}
-      />
-
-      {/* Top Mode & Time Command Header */}
-      <div className="antique-frame rounded-xl p-4 sm:p-5 space-y-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="space-y-0.5">
-            <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-1.5">
-                <Compass className="w-4.5 h-4.5 tone-cinnabar" />
-                時家轉盤奇門遁甲（拆補法）
-              </h3>
-              <span className="tag-verdict pill-cinnabar">
-                {board.jieQi} {board.yuanName} · {board.dunType}{board.juNumber}局
-              </span>
-              {board.boardFormation !== "常規活局" && (
-                <span className="tag-slip pill-gold font-bold">{board.boardFormation}</span>
-              )}
+      {/* Top Mode & Time Command Song Folio Hero */}
+      <SongFolioHero
+        eyebrow="04 · QIMEN DUNJIA NINE-PALACE"
+        sealLabel="卷十一・奇門九宮"
+        title={`時家轉盤奇門遁甲（${board.dunType}${board.juNumber}局）`}
+        icon={<Compass className="w-4 h-4" />}
+        subtitle={
+          <span className="inline-flex items-center gap-1.5 flex-wrap font-mono text-xs">
+            <span>{board.jieQi} {board.yuanName}</span>
+            <span>·</span>
+            <span>{board.dateLabel} {board.timeLabel}</span>
+            <span>·</span>
+            <span>四柱：{board.fourPillars.year} {board.fourPillars.month} {board.fourPillars.day} {board.fourPillars.time}</span>
+            <span>·</span>
+            <span>旬首：{board.xunHead}</span>
+            {board.boardFormation !== "常規活局" && (
+              <span className="tag-slip pill-gold font-sans font-bold">{board.boardFormation}</span>
+            )}
+          </span>
+        }
+        actions={
+          <div className="flex flex-wrap items-center gap-1.5">
+            {/* 3-Mode Perspective Switcher */}
+            <div className="inline-flex p-0.5 rounded-lg segmented-track text-xs">
+              {(
+                [
+                  ["live", "當下即時"],
+                  ["birth", "出生原局"],
+                  ["custom", "自訂日時"],
+                ] as const
+              ).map(([k, lbl]) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => {
+                    setTimeMode(k);
+                    setSelectedPalaceNum(null);
+                  }}
+                  className={`px-2.5 py-1 rounded-md font-semibold cursor-pointer transition-colors ${
+                    timeMode === k ? "btn-imperial" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                  }`}
+                >
+                  {lbl}
+                </button>
+              ))}
             </div>
-            <div className="text-xs text-[var(--text-muted)] flex items-center gap-1.5 flex-wrap font-mono">
-              <span>{board.dateLabel} {board.timeLabel}</span>
-              <span>·</span>
-              <span>
-                四柱：{board.fourPillars.year} {board.fourPillars.month} {board.fourPillars.day} {board.fourPillars.time}
-              </span>
-              <span>·</span>
-              <span>旬首：{board.xunHead}</span>
-            </div>
+            <InfoExplainer
+              compact
+              title="正宗「時家轉盤奇門遁甲（拆補定局）」看盤三步驟"
+              summary="奇門遁甲號稱帝王之學，核心在「時空擇機與主客對比」：以【日干落宮】看自己、以【時干落宮】看所問之事，再合參八門、九星、八神、81 剋應與擊刑門迫。"
+              details={[
+                "第一步看【主客生剋】：事體宮生我方宮（事生人）最順；同宮或比和次之；若事克人則先避鋒芒、改借開／休／生三吉門方位切入。",
+                "第二步看【宮內格局】：天盤＋地盤構成《奇門遁甲統宗》81 剋應；若見「擊刑・門迫・入墓・空亡」代表吉門減力或隱藏卡點，須照下方化解提醒處置。",
+                "第三步選【起局視角】：日常問事用「當下即時起局」、預約談判用「自訂日時起局」、看天生運籌底盤用「原局出生奇門」。",
+              ]}
+            />
           </div>
-
-          {/* 3-Mode Perspective Switcher */}
-          <div className="inline-flex p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs">
-            {(
-              [
-                ["live", "當下即時"],
-                ["birth", "出生原局"],
-                ["custom", "自訂日時"],
-              ] as const
-            ).map(([k, lbl]) => (
-              <button
-                key={k}
-                type="button"
-                onClick={() => {
-                  setTimeMode(k);
-                  setSelectedPalaceNum(null);
-                }}
-                className={`px-3 py-1.5 rounded-lg font-bold cursor-pointer transition-all ${
-                  timeMode === k ? "btn-imperial " : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                }`}
-              >
-                {lbl}
-              </button>
-            ))}
-          </div>
-        </div>
+        }
+      >
 
         {/* Custom Date & Shichen Controls */}
         {timeMode === "custom" && (
@@ -273,7 +271,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
             </p>
           </div>
         </div>
-      </div>
+      </SongFolioHero>
 
       {/* Main 12-Col Master Workbench: 3x3 Lo Shu Nine-Palace Board + Selected Palace Deep Reader */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">

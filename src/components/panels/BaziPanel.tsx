@@ -11,6 +11,7 @@ import { auditQiongtongAndDitiansui } from "@/lib/data/baziQiongtongDitiansuiDB"
 import { lookupSanmingRishi } from "@/lib/data/sanmingRishi120DB";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { TermExplain } from "@/components/common/TermExplain";
+import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 const WuXingSynergyWheel = dynamic(
   () => import("@/components/panels/WuXingSynergyWheel").then((m) => m.WuXingSynergyWheel),
   { ssr: false }
@@ -192,41 +193,34 @@ export function BaziPanel({
 
   return (
     <div className="space-y-6">
-      <InfoExplainer
-        title="如何同頁合參「子平八字 × 五行通關 × 康熙五格姓名」？"
-        summary="八字定先天格局（扶抑喜用 × 調候寒暖 × 通關橋樑 × 柱內神煞），五行羅盤對應身體養生與現代產業，姓名五格檢驗後天三才與字義五行是否精準補益你的喜用神。"
-        details={[
-          "卷首雙核儀表板同步呈現四柱原局、各柱核心神煞、通關藥引與姓名契合評分，全頁已統一扶抑、調候、通關與五格計分口徑，前後零矛盾。",
-          "第一分頁預設展示「古法專業排盤總表（含四柱 × 胎命身三垣 × 柱內神煞）」，可一鍵切換為「精批卡片」檢視逐柱白話詳解。",
-          "點擊柱內任一神煞徽章即可展開原典白話釋義（松石＝吉神護佑、青藍＝動能魅力、硃砂＝張力提醒）。",
-        ]}
-      />
-
-      {/* 1. Unified BaZi × Nameology Dual-Core Hero Banner */}
-      <section className="antique-frame rounded-xl p-5 sm:p-6 space-y-5">
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
+      {/* 1. Unified BaZi × Nameology Dual-Core Song Folio Hero */}
+      <SongFolioHero
+        eyebrow="02 · BAZI & NAMEOLOGY FOLIO"
+        sealLabel="卷四・子平八字"
+        title={`子平四柱原局 · ${dayMaster.patternName}`}
+        subtitle={`${bazi.lunarText}（生肖：${bazi.zodiac}）｜${bazi.jieQiContext}`}
+        actions={
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="tag-metric pill-brand font-mono">
+              {dayMaster.strengthLabel} · {dayMaster.strengthScore}分
+            </span>
+            <InfoExplainer
+              compact
+              title="如何同頁合參「子平八字 × 五行通關 × 康熙五格姓名」？"
+              summary="八字定先天格局（扶抑喜用 × 調候寒暖 × 通關橋樑 × 柱內神煞），五行羅盤對應身體養生與現代產業，姓名五格檢驗後天三才與字義五行是否精準補益你的喜用神。"
+              details={[
+                "卷首雙核儀表板同步呈現四柱原局、各柱核心神煞、通關藥引與姓名契合評分，全頁已統一扶抑、調候、通關與五格計分口徑，前後零矛盾。",
+                "第一分頁預設展示「古法專業排盤總表（含四柱 × 胎命身三垣 × 柱內神煞）」，可一鍵切換為「精批卡片」檢視逐柱白話詳解。",
+                "點擊柱內任一神煞徽章即可展開原典白話釋義（松石＝吉神護佑、青藍＝動能魅力、硃砂＝張力提醒）。",
+              ]}
+            />
+          </div>
+        }
+      >
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch pt-1">
           {/* Left Core: BaZi Natal Summary + True Solar Time */}
           <div className="xl:col-span-7 flex flex-col justify-between gap-4">
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="w-7 h-7 rounded-md seal-stamp inline-flex items-center justify-center font-serif-editorial text-xs font-bold shrink-0">
-                    八字
-                  </span>
-                  <div>
-                    <div className="text-[11px] font-bold tracking-wider tone-gold">
-                      子平四柱原局 · 先天命造核心
-                    </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
-                      {bazi.lunarText}（生肖：{bazi.zodiac}）｜{bazi.jieQiContext}
-                    </div>
-                  </div>
-                </div>
-                <span className="tag-verdict pill-cinnabar font-mono">
-                  {dayMaster.patternName} · {dayMaster.strengthLabel} ({dayMaster.strengthScore}分)
-                </span>
-              </div>
-
               {/* Four Pillars Compact Classical Ribbon (Clickable + Per-Pillar ShenSha Chips + Architectural Arcs) */}
               <div className="space-y-1.5">
                 <div className="grid grid-cols-4 gap-1.5 sm:gap-2 text-center">
@@ -239,11 +233,11 @@ export function BaziPanel({
                         key={p.label}
                         type="button"
                         onClick={() => setFocusedPillarIdx(idx)}
-                        className={`rounded-xl py-2 sm:py-2.5 px-1 sm:px-2 border flex flex-col items-center justify-between gap-1 transition-all cursor-pointer active:scale-[0.98] ${
+                        className={`rounded-xl py-2 sm:py-2.5 px-1 sm:px-2 border flex flex-col items-center justify-between gap-1 transition-colors cursor-pointer active:scale-[0.98] ${
                           isFocused
-                            ? "surface-elevated border-[var(--accent-cinnabar)] palace-active-glow"
+                            ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)]"
                             : isDay
-                            ? "surface-elevated border-[var(--accent-cinnabar)]/60"
+                            ? "surface-elevated border-[var(--accent-brand)]/45"
                             : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                         }`}
                       >
@@ -511,7 +505,7 @@ export function BaziPanel({
                 <button
                   type="button"
                   onClick={() => setStudioTab("wuxing")}
-                  className="ml-1 px-2 py-0.5 rounded-md pill-gold font-bold inline-flex items-center gap-1 cursor-pointer hover:opacity-90 transition-opacity"
+                  className="ml-1 px-2.5 py-0.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
                   title="點擊切換至五行通關與養生羅盤"
                 >
                   通關：{activeBridgeEl}
@@ -525,10 +519,10 @@ export function BaziPanel({
                         document.getElementById("bazi-bone-weight")?.scrollIntoView({ behavior: "smooth", block: "start" });
                       }, 80);
                     }}
-                    className="px-2 py-0.5 rounded-md pill-cinnabar font-bold inline-flex items-center gap-1 cursor-pointer hover:opacity-90 transition-opacity"
+                    className="px-2.5 py-0.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
                     title="點擊查看八字稱骨重量精算詳解"
                   >
-                    <Scale className="w-3 h-3" />
+                    <Scale className="w-3 h-3 tone-brand" />
                     骨重：{bazi.daoistProfile.boneWeight.label}
                   </button>
                 )}
@@ -640,21 +634,21 @@ export function BaziPanel({
               <button
                 type="button"
                 onClick={() => setStudioTab("nameology")}
-                className="w-full text-xs py-2 px-3 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                className="w-full text-xs py-2 px-3 rounded-lg btn-secondary font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
-                <Type className="w-3.5 h-3.5 tone-indigo" />
+                <Type className="w-3.5 h-3.5 tone-brand" />
                 <span>展開五格三才詳解與補運選字</span>
-                <ArrowRight className="w-3.5 h-3.5 tone-gold" />
+                <ArrowRight className="w-3.5 h-3.5 tone-brand" />
               </button>
             </div>
           </div>
         </div>
-      </section>
+      </SongFolioHero>
 
       {/* 2. Master Studio 4-Tab Bar with Framer Motion Sliding Pill */}
       <nav
         aria-label="八字五行姓名總覽分頁"
-        className="surface-card rounded-xl p-1.5 border border-[var(--border-subtle)] grid grid-cols-2 lg:grid-cols-4 gap-1.5"
+        className="segmented-track rounded-lg p-1 grid grid-cols-2 lg:grid-cols-4 gap-1"
       >
         {STUDIO_TABS.map((t) => {
           const isActive = studioTab === t.key;
@@ -671,19 +665,19 @@ export function BaziPanel({
               key={t.key}
               type="button"
               onClick={() => setStudioTab(t.key)}
-              className={`relative rounded-xl px-3 py-2.5 text-left transition-colors cursor-pointer ${
-                isActive ? "text-[var(--text-main)]" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+              className={`relative rounded-md px-3 py-2 text-left transition-colors cursor-pointer ${
+                isActive ? "tone-brand" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
               {isActive && (
                 <motion.span
                   layoutId="baziStudioTabIndicator"
                   transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                  className="absolute inset-0 rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--accent-cinnabar)]/65 ring-1 ring-[var(--accent-gold)]/25"
+                  className="absolute inset-0 rounded-md bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/35"
                 />
               )}
               <span className="relative z-10 flex items-center gap-2">
-                <IconComp className={`w-4 h-4 shrink-0 ${isActive ? "tone-cinnabar" : "opacity-75"}`} />
+                <IconComp className={`w-4 h-4 shrink-0 ${isActive ? "tone-brand" : "opacity-75"}`} />
                 <span className="min-w-0">
                   <span className="block font-serif-editorial text-xs sm:text-sm font-bold leading-tight truncate">
                     {t.label}

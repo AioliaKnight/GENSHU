@@ -1285,6 +1285,31 @@ await test("35. GENSHU Flat Wabi-Sabi CIS, Taiji Polarity, Unified AppDialog & P
     const src = fs.readFileSync(cleanPanel, "utf-8");
     assert.equal(driftRe.test(src), false, `${cleanPanel} must use semantic mineral pigment tokens instead of hardcoded Tailwind hues`);
   }
+
+  // Verify unified SongFolioHero CIS framing & zero duplicate full-width InfoExplainer banners across sub-page panels
+  const editorialPrimSrc = fs.readFileSync("src/components/common/EditorialPrimitives.tsx", "utf-8");
+  assert.ok(editorialPrimSrc.includes("export function SongFolioHero"), "EditorialPrimitives.tsx must export unified SongFolioHero");
+  const nonCompactInfoRe = /<InfoExplainer(?![^>]*compact)/;
+  for (const folioPanel of [
+    "src/components/panels/PersonalDossierPanel.tsx",
+    "src/components/panels/CrossVerificationPanel.tsx",
+    "src/components/panels/BaziPanel.tsx",
+    "src/components/panels/ZiWeiGrid.tsx",
+    "src/components/panels/NatalChartPanel.tsx",
+    "src/components/panels/HumanDesignPanel.tsx",
+    "src/components/panels/FortuneKLineChart.tsx",
+    "src/components/panels/RunesPanel.tsx",
+    "src/components/panels/LiuYaoPanel.tsx",
+    "src/components/panels/QimenStudioPanel.tsx",
+  ]) {
+    const src = fs.readFileSync(folioPanel, "utf-8");
+    assert.ok(src.includes("SongFolioHero"), `${folioPanel} must adopt unified SongFolioHero CIS framing`);
+    assert.equal(
+      nonCompactInfoRe.test(src),
+      false,
+      `${folioPanel} must embed compact InfoExplainer inside its Folio header instead of duplicating full-width banners`
+    );
+  }
 });
 
 const failed = results.filter((r) => !r.ok);

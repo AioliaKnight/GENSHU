@@ -820,10 +820,10 @@ export default function HomePage() {
                             key={p.id}
                             type="button"
                             onClick={() => handleLoadProfile(p)}
-                            className={`text-[10px] px-2 py-0.5 rounded-lg font-bold truncate max-w-[104px] cursor-pointer transition-colors ${
+                            className={`text-[10.5px] px-2 py-0.5 rounded-md font-semibold truncate max-w-[104px] cursor-pointer border transition-colors ${
                               activeP
-                                ? "pill-cinnabar"
-                                : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                                ? "bg-[var(--accent-brand-bg)] tone-brand border-[var(--accent-brand)]/35"
+                                : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
                             }`}
                             title={`快速切換至 ${p.name}（${p.tag || "本人"} · ${p.date}）`}
                           >
@@ -982,16 +982,16 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={() => openBirthStudio("saved")}
-                    className="text-[11px] px-2 py-1.5 rounded-xl surface-elevated font-bold tone-cinnabar inline-flex items-center gap-1 cursor-pointer"
+                    className="text-[11px] px-2 py-1.5 rounded-lg btn-secondary font-semibold inline-flex items-center gap-1 cursor-pointer"
                     aria-label="開啟命造收藏庫"
                   >
-                    <Star className="w-3 h-3" />
+                    <Star className="w-3 h-3 text-[var(--text-muted)]" />
                     <span className="font-mono">{savedProfiles.length}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => openBirthStudio("create")}
-                    className="text-[11px] px-2.5 py-1.5 rounded-xl pill-gold font-bold cursor-pointer"
+                    className="text-[11px] px-2.5 py-1.5 rounded-lg btn-imperial font-semibold cursor-pointer"
                   >
                     設定
                   </button>
@@ -1196,14 +1196,14 @@ export default function HomePage() {
               ) : activeTab === "tarot" ? (
                 <div className="space-y-5">
                   {/* Twin Western Oracle Mode Switcher */}
-                  <div className="surface-card rounded-xl p-1.5 flex flex-wrap sm:flex-nowrap items-center gap-1.5">
+                  <div className="segmented-track rounded-lg p-1 flex flex-wrap sm:flex-nowrap items-center gap-1">
                     <button
                       type="button"
                       onClick={() => setWesternOracleMode("tarot")}
-                      className={`flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
+                      className={`flex-1 py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
                         westernOracleMode === "tarot"
                           ? "btn-imperial"
-                          : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                          : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                       }`}
                     >
                       <Wand2 className="w-4 h-4 shrink-0" />
@@ -1212,10 +1212,10 @@ export default function HomePage() {
                     <button
                       type="button"
                       onClick={() => setWesternOracleMode("runes")}
-                      className={`flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
+                      className={`flex-1 py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
                         westernOracleMode === "runes"
                           ? "btn-imperial"
-                          : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                          : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                       }`}
                     >
                       <Compass className="w-4 h-4 shrink-0" />
