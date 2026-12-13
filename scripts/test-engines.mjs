@@ -1282,6 +1282,19 @@ await test("35. GENSHU Flat Wabi-Sabi CIS, Taiji Polarity, Unified AppDialog & P
     assert.equal(src.includes("MingLi Studio"), false, `${touchpoint} must not contain stale MingLi Studio label`);
   }
 
+  // CIS v4.0 Cross-Touchpoint Token Synchronization Guard (zero surface hex drift)
+  const paletteSrc = fs.readFileSync("src/lib/palette.ts", "utf-8");
+  const layoutSrc = fs.readFileSync("src/app/layout.tsx", "utf-8");
+  const manifestSrc = fs.readFileSync("public/manifest.webmanifest", "utf-8");
+  const offlineSrc = fs.readFileSync("public/offline.html", "utf-8");
+  const ogSrc = fs.readFileSync("src/app/opengraph-image.tsx", "utf-8");
+  assert.ok(cssSrc.includes("--bg-page: #e3dcd0") && paletteSrc.includes('canvas: "#e3dcd0"'), "CIS v4.0 Yang canvas (#e3dcd0) must match between globals.css and palette.ts");
+  assert.ok(cssSrc.includes("--bg-page: #11100e") && paletteSrc.includes('canvas: "#11100e"'), "CIS v4.0 Yin canvas (#11100e) must match between globals.css and palette.ts");
+  assert.ok(layoutSrc.includes("#e3dcd0") && layoutSrc.includes("#11100e"), "layout.tsx viewport themeColor must match CIS v4.0 Yang/Yin canvas");
+  assert.ok(manifestSrc.includes("#e3dcd0") && manifestSrc.includes("#3c6e67"), "manifest.webmanifest must match CIS v4.0 Yang canvas & Ru-Ware Celadon");
+  assert.ok(offlineSrc.includes("#e3dcd0") && offlineSrc.includes("#11100e"), "offline.html must match CIS v4.0 Yang/Yin canvas");
+  assert.ok(ogSrc.includes("GENSHU_PALETTE"), "opengraph-image.tsx must bind directly to GENSHU_PALETTE");
+
   // Verify BrandEmblem & CelestialArchivalBackdrop are anchored across Shell, Hero & 404
   for (const brandHost of [
     "src/app/page.tsx",

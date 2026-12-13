@@ -1,7 +1,7 @@
 import type { ElementName } from "./types";
 
 /**
- * GENSHU · 天機玄樞 — Song Dynasty Five-Kiln Distinct & Soft Five-Element Palette (CIS v3.1)
+ * GENSHU · 天機玄樞 — Song Dynasty Five-Kiln Distinct & Soft Five-Element Palette & Typography Single Source of Truth (CIS v4.0)
  *
  * Authentic 《黃帝內經》 Five-Direction Color Separation + Song Ceramic Softness:
  * - 木 (Wood):  若竹松綠 Bamboo Green (Hue 139°) — unmistakably Green, 70° apart from Water
@@ -10,45 +10,56 @@ import type { ElementName } from "./types";
  * - 金 (Metal): 定窯月銀 Platinum Silver (Cool Achromatic Silver) — unmistakably Silver-White, zero clash with Earth!
  * - 水 (Water): 官窯花青 Mineral Indigo-Blue (Hue 208°) — unmistakably Blue
  */
+export const GENSHU_CIS_VERSION = "v4.0" as const;
+
 export const GENSHU_PALETTE = {
   yang: {
-    canvas: "#e8e1d5",        // 溫潤古宣 Warm Unbleached Archival Xuan Paper (Anti-Glare)
-    card: "#f3ede2",          // 暖素宣箋 Warm Handmade Xuan-Paper Card
-    elevated: "#e8e0d2",      // 淺麻書函 Recessed Warm Linen Reading Well
-    readingWell: "#eae2d4",   // 專注閱讀紙井 Dedicated Reading Surface
+    canvas: "#e3dcd0",        // 溫潤古宣 Warm Unbleached Archival Xuan Paper (Tier 0 Canvas)
+    card: "#f7f2e8",          // 暖素宣箋 Crisp Handmade Xuan-Paper Folio (Tier 1 Primary Card)
+    elevated: "#ece5d8",      // 淺麻書函 Recessed Warm Linen Well (Tier 2 Sub-Card)
+    readingWell: "#f0eadf",   // 專注閱讀紙井 Anti-Glare Reading Surface (Tier 3 Inset)
     ink: "#211e1b",           // 松煙濃墨 Rich Pine-Soot Editorial Ink
     secondaryInk: "#3c362f",  // 墨韻正楷 High-Legibility Body Ink
     muted: "#595249",         // 遠山深灰 Crisp Archival Caption Ink
-    borderSubtle: "rgba(52, 44, 34, 0.135)",
-    borderStrong: "rgba(52, 44, 34, 0.25)",
-    primaryBg: "#3c6e67",     // 天青軟玉 Soft Song Ru-Ware Celadon
+    borderSubtle: "rgba(46, 38, 29, 0.16)",
+    borderStrong: "rgba(46, 38, 29, 0.29)",
+    brand: "#3c6e67",         // 天青軟玉 Single Dominant Brand Signature (Song Ru-Ware Celadon)
+    primaryBg: "#3c6e67",
     primaryText: "#f7f3eb",
     gold: "#94723d",          // 溫潤茶金 Warm Editorial Tea-Gold
-    cinnabar: "#c24c44",      // 鈞窯淡朱 Soft Coral Cinnabar
-    jade: "#3b7a4f",          // 若竹松綠 Bamboo & Moss Green
-    indigo: "#2e618d",        // 官窯花青 Clear Mineral Indigo-Blue
-    ochre: "#9d6a24",         // 哥窯暖赭 Warm Golden Ochre
-    silver: "#626773",        // 定窯月銀 Cool Platinum-Silver
+    cinnabar: "#c24c44",      // 鈞窯淡朱 Soft Coral Cinnabar (火)
+    jade: "#3b7a4f",          // 若竹松綠 Bamboo & Moss Green (木)
+    indigo: "#2e618d",        // 官窯花青 Clear Mineral Indigo-Blue (水)
+    ochre: "#9d6a24",         // 哥窯暖赭 Warm Golden Ochre (土)
+    silver: "#626773",        // 定窯月銀 Cool Platinum-Silver (金)
   },
   yin: {
-    canvas: "#131210",        // 深潤松煙墨 Deep Velvety Pine-Soot
-    card: "#1c1a17",          // 暖玉墨硯 Warm Matte Inkstone
-    elevated: "#26231f",      // 溫岩淺硯 Distinct Warm Basalt Well
-    readingWell: "#23201c",   // 夜讀墨井 Nocturnal Reading Surface
+    canvas: "#11100e",        // 深潤松煙墨 Deep Velvety Pine-Soot (Tier 0 Canvas)
+    card: "#1b1916",          // 暖玉墨硯 Warm Matte Inkstone Folio (Tier 1 Primary Card)
+    elevated: "#25221d",      // 溫岩淺硯 Distinct Warm Basalt Well (Tier 2 Sub-Card)
+    readingWell: "#201d19",   // 夜讀墨井 Nocturnal Reading Surface (Tier 3 Inset)
     ink: "#f0ebe2",           // 月華柔白 Moonlit Silk Ivory
     secondaryInk: "#d6cfc3",  // 素箋銀白 High-Readability Nocturnal Body
     muted: "#aba397",         // 煙嵐銀灰 Crisp Silver-Ash Mist
-    borderSubtle: "rgba(237, 232, 223, 0.115)",
-    borderStrong: "rgba(237, 232, 223, 0.22)",
+    borderSubtle: "rgba(237, 232, 223, 0.14)",
+    borderStrong: "rgba(237, 232, 223, 0.26)",
+    brand: "#87bcb2",         // 秘色柔青 Soft Secret Celadon (Yin Brand Signature)
     primaryBg: "#447971",     // 深窯柔青 Soft Deep Kiln Celadon
     primaryText: "#f7f4ec",
     gold: "#d1b582",          // 月華茶金 Pale Champagne Tea-Gold
-    cinnabar: "#e8847a",      // 珊瑚柔朱 Soft Coral Vermilion
-    jade: "#7bc490",          // 翠竹柔綠 Luminous Bamboo Green
-    indigo: "#76b3e2",        // 煙雨縹藍 Clear Misty Sky-Indigo
-    ochre: "#dfb26b",         // 暖珀陶黃 Warm Golden Earth
-    silver: "#d2d7e0",        // 素雪鉑銀 Luminous Moonlit Platinum
+    cinnabar: "#e8847a",      // 珊瑚柔朱 Soft Coral Vermilion (火)
+    jade: "#7bc490",          // 翠竹柔綠 Luminous Bamboo Green (木)
+    indigo: "#76b3e2",        // 煙雨縹藍 Clear Misty Sky-Indigo (水)
+    ochre: "#dfb26b",         // 暖珀陶黃 Warm Golden Earth (土)
+    silver: "#d2d7e0",        // 素雪鉑銀 Luminous Moonlit Platinum (金)
   },
+} as const;
+
+export const GENSHU_TYPOGRAPHY = {
+  latinDisplay: "Cinzel",              // 古典碑銘西文展示體（品牌名、眉標、羅馬章節號）
+  latinEditorial: "Cormorant Garamond",// 歐陸典藏襯線體（西文標題、星盤／塔羅／卡巴拉引文）
+  cjkEditorial: "Noto Serif TC",       // 宋體典藏明朝（中文主標、古籍原典、金句）
+  uiSans: "Inter, Noto Sans TC",       // 現代清晰無襯線（正文、表單、數據控制項）
 } as const;
 
 export interface WuXingGlazeSpec {

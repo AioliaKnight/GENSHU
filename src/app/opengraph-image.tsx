@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
+import { GENSHU_PALETTE } from "@/lib/palette";
 
 export const alt = "GENSHU · 天機玄樞｜人類原廠使用說明書・東西十脈科學與古典交叉論證平台";
 export const size = { width: 1200, height: 630 };
@@ -25,7 +26,7 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "56px 68px",
-          background: "#e8e1d5",
+          background: GENSHU_PALETTE.yang.canvas,
           color: "#211e1b",
           fontFamily: "serif",
           position: "relative",
@@ -81,7 +82,7 @@ export default function OpenGraphImage() {
                   width: "8px",
                   height: "8px",
                   borderRadius: "999px",
-                  background: "#d88a7d",
+                  background: GENSHU_PALETTE.yang.cinnabar,
                 }}
               />
             </div>
@@ -100,7 +101,7 @@ export default function OpenGraphImage() {
               display: "flex",
               padding: "9px 16px",
               borderRadius: "8px",
-              background: "#f3ede2",
+              background: GENSHU_PALETTE.yang.elevated,
               border: "1px solid rgba(31, 30, 28, 0.16)",
               color: "#595249",
               fontSize: "17px",
@@ -141,7 +142,7 @@ export default function OpenGraphImage() {
                 width: "340px",
                 padding: "10px 16px",
                 borderRadius: "6px",
-                background: "#fdfcf9",
+                background: GENSHU_PALETTE.yang.card,
                 border: "1px solid rgba(62, 54, 44, 0.10)",
                 borderLeft: "2.5px solid #3c6e67",
                 fontSize: "17px",

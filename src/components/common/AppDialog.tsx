@@ -18,7 +18,7 @@ interface AppDialogProps {
 }
 
 /**
- * Accessible Radix UI Dialog primitive styled for MingLi Studio
+ * Accessible Radix UI Dialog primitive styled for GENSHU · 天機玄樞
  * - Flexbox viewport wrapper (eliminates translate-x/y + transform animation double-jump)
  * - Prevents auto-focus viewport jump on mobile Safari/Chrome
  * - Uses dvh units & pure opacity entrance for zero-flicker opening

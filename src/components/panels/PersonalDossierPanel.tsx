@@ -49,11 +49,11 @@ function generateAntiqueShareCardPng(data: UnifiedAnalysisResponse, userName: st
   const prof = data.personalProfile;
 
   // 1. Flat Warm Xuan Paper Background (GENSHU Song Ru-Celadon CIS v3.1)
-  ctx.fillStyle = "#e8e1d5";
+  ctx.fillStyle = "#e3dcd0";
   ctx.fillRect(0, 0, 1080, 1350);
 
   // Song-Edition Woodblock Double-Rule Frame
-  ctx.fillStyle = "#f3ede2";
+  ctx.fillStyle = "#f7f2e8";
   ctx.fillRect(42, 42, 996, 1266);
   ctx.strokeStyle = "rgba(31, 30, 28, 0.24)";
   ctx.lineWidth = 2.5;
@@ -74,7 +74,7 @@ function generateAntiqueShareCardPng(data: UnifiedAnalysisResponse, userName: st
   ctx.strokeStyle = "rgba(251, 249, 244, 0.35)";
   ctx.lineWidth = 1.5;
   ctx.strokeRect(98, 102, 74, 74);
-  ctx.fillStyle = "#f3ede2";
+  ctx.fillStyle = "#f7f2e8";
   ctx.font = "bold 30px serif";
   ctx.textAlign = "center";
   ctx.fillText("玄樞", 135, 150);
