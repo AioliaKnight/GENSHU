@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { AppDialog } from "@/components/common/AppDialog";
+import { BrandEmblem } from "@/components/common/BrandEmblem";
 import { TermExplain } from "@/components/common/TermExplain";
 import type { TabKey } from "@/components/layout/MobileBottomNav";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
@@ -56,9 +57,7 @@ export function OnboardingWelcomeBanner({
     >
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
-          <span className="w-8 h-8 rounded-xl seal-stamp flex items-center justify-center shrink-0">
-            <Sparkles className="w-3.5 h-3.5" />
-          </span>
+          <BrandEmblem size={32} variant="gold" />
           <div className="min-w-0">
             <div className="text-xs sm:text-[13px] font-bold text-[var(--text-main)] flex items-center gap-1.5 flex-wrap">
               {isDefaultDemo ? (

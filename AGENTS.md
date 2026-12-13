@@ -10,7 +10,7 @@ Read this file together with [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`CONTRIBUT
 - **Required Runtime**: **Node.js >= 22.0.0** (required for `node --experimental-strip-types` in `scripts/test-engines.mjs` and `@tailwindcss/oxide`).
 - **Mandatory Gate Before Finishing Any Code Change**:
   ```bash
-  npm run verify   # Runs: kb:audit (44 DBs) -> test:engines (34/34) -> tsc --noEmit
+  npm run verify   # Runs: kb:audit (44 DBs) -> test:engines (35/35) -> tsc --noEmit
   npm run build    # Full Next.js production build & route bundle verification
   ```
 - **Weekly Automated KB Sync**: `npm run kb:sync` regenerates `src/lib/data/githubResearchCatalog.generated.ts` and `src/lib/data/kbManifest.generated.ts` from live GitHub API metadata (88 curated repos + filtered discovery). **Never hand-edit `*.generated.ts`** — add new curated repos to `CURATED_REPOS` in `scripts/sync-knowledge-db.mjs` instead.

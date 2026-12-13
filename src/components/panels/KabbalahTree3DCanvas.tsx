@@ -1163,11 +1163,11 @@ export function KabbalahTree3DCanvas({
 
   if (webglError) {
     return (
-      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[#0c0a1a] text-amber-100 p-8 text-center space-y-3">
+      <div className="gallery-stage-dark rounded-2xl p-8 text-center space-y-3">
         <div className="font-serif-editorial font-bold text-base">
           偵測到此裝置未開啟 WebGL 3D 加速
         </div>
-        <p className="text-xs text-amber-200/75">
+        <p className="text-xs text-[#e8d5a8]/80">
           可一鍵切換為 2D 聖典精密圖譜（SVG），完整保留 Liber 777 四界色階與 22 條希伯來路徑互動功能。
         </p>
         {onFallbackTo2D && (
@@ -1191,7 +1191,7 @@ export function KabbalahTree3DCanvas({
 
   return (
     <div
-      className="relative w-full h-[560px] sm:h-[640px] rounded-2xl overflow-hidden border border-[var(--accent-gold)]/35 shadow-xl select-none"
+      className="gallery-stage-dark relative w-full h-[560px] sm:h-[640px] rounded-2xl overflow-hidden select-none"
       style={{
         background: qliphothMode
           ? "radial-gradient(ellipse at 50% 42%, #2b0d17 0%, #12060b 60%, #070307 100%)"

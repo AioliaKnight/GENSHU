@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
+import { AppDialog } from "@/components/common/AppDialog";
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { CALCULATION_CONVENTIONS } from "@/lib/conventions";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
-import { Compass, FileText, HelpCircle, ShieldCheck, Sparkles, X } from "lucide-react";
+import { Compass, FileText, HelpCircle, ShieldCheck, Sparkles } from "lucide-react";
 
 export type CommercialTab = "brand" | "faq" | "privacy" | "terms";
 
@@ -46,62 +46,26 @@ export function CommercialInfoModal({
   onClose: () => void;
 }) {
   const [tab, setTab] = useState<CommercialTab>(initialTab);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     setTab(initialTab);
   }, [initialTab, open]);
 
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open, onClose]);
-
-  if (!open || !mounted) return null;
-
-  return createPortal(
-    <div
-      className="fixed inset-0 z-[9999] bg-black/72 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
-      onClick={onClose}
+  return (
+    <AppDialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onClose();
+      }}
+      title={`${BRAND_IDENTITY.fullName}・品牌理念與專業合規中心`}
+      description={BRAND_IDENTITY.englishTagline}
+      icon={<ShieldCheck className="w-4 h-4" />}
+      maxWidthClass="sm:max-w-2xl"
+      contentClassName="max-h-[88dvh]"
+      bodyClassName="flex-1 flex flex-col overflow-hidden !pb-0"
     >
-      <div
-        className="surface-card antique-frame w-full sm:max-w-2xl max-h-[88vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl animate-sheet-up"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="px-5 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3">
-          <div className="space-y-0.5">
-            <h3 className="font-serif-editorial font-extrabold text-base flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 tone-jade" />
-              {BRAND_IDENTITY.fullName}・品牌理念與專業合規中心
-            </h3>
-            <p className="text-[11px] text-[var(--text-muted)]">
-              {BRAND_IDENTITY.englishTagline}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-2 rounded-xl surface-elevated cursor-pointer"
-            aria-label="關閉品牌與條款視窗"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-
-        <div className="px-5 pt-3 pb-2 border-b border-[var(--border-subtle)] flex flex-wrap gap-2 text-xs">
+      <div className="px-5 pt-3 pb-2.5 border-b border-[var(--border-subtle)] bg-[var(--bg-card)] shrink-0">
+        <div className="inline-flex flex-wrap gap-1 p-1 rounded-2xl segmented-track text-xs">
           {(
             [
               ["brand", "品牌宗旨與方法論", Compass],
@@ -114,8 +78,8 @@ export function CommercialInfoModal({
               key={k}
               type="button"
               onClick={() => setTab(k)}
-              className={`px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 cursor-pointer ${
-                tab === k ? "btn-imperial" : "surface-elevated text-[var(--text-muted)]"
+              className={`px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
+                tab === k ? "btn-imperial shadow-xs" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -123,8 +87,9 @@ export function CommercialInfoModal({
             </button>
           ))}
         </div>
+      </div>
 
-        <div className="p-5 overflow-y-auto space-y-3.5 text-xs leading-relaxed">
+      <div className="p-5 overflow-y-auto flex-1 overscroll-contain space-y-3.5 text-xs leading-relaxed pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           {tab === "brand" && (
             <div className="space-y-4">
               <div className="rounded-xl bg-[var(--accent-gold-bg)]/45 border border-[var(--accent-gold)]/30 p-4 space-y-2">
@@ -261,9 +226,7 @@ export function CommercialInfoModal({
               </p>
             </div>
           )}
-        </div>
       </div>
-    </div>,
-    document.body
+    </AppDialog>
   );
 }

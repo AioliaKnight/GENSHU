@@ -1158,6 +1158,57 @@ await test("34. Site-Wide Beginner Onboarding, 11-Module Plain Guides & Instant 
   assert.ok(pageSrc.includes("新手導覽・場景快導"), "page.tsx sidebar must provide permanent re-entry to beginner onboarding tour");
 });
 
+await test("35. Brand Art Direction, Unified AppDialog Modals & Semantic Pigment Purity Audit", async () => {
+  const fs = await import("node:fs");
+
+  for (const requiredArtFile of [
+    "src/components/common/BrandEmblem.tsx",
+    "src/components/common/EditorialPrimitives.tsx",
+  ]) {
+    assert.ok(fs.existsSync(requiredArtFile), `Art direction primitive must exist: ${requiredArtFile}`);
+  }
+
+  // All 4 primary common modals must be unified onto AppDialog (zero hand-rolled createPortal drift)
+  for (const modalFile of [
+    "src/components/common/PricingModal.tsx",
+    "src/components/common/CommercialInfoModal.tsx",
+    "src/components/common/GlossaryModal.tsx",
+    "src/components/common/MasterConsultantModal.tsx",
+  ]) {
+    const src = fs.readFileSync(modalFile, "utf-8");
+    assert.ok(src.includes("AppDialog"), `${modalFile} must use unified AppDialog primitive`);
+    assert.equal(src.includes("createPortal"), false, `${modalFile} must not hand-roll createPortal overlays`);
+  }
+
+  // Verify gallery art-direction CSS tokens exist
+  const cssSrc = fs.readFileSync("src/app/globals.css", "utf-8");
+  for (const token of [".gallery-stage-dark", ".archival-corner-frame", ".editorial-eyebrow"]) {
+    assert.ok(cssSrc.includes(token), `globals.css must define art direction class: ${token}`);
+  }
+
+  // Verify BrandEmblem & CelestialArchivalBackdrop are anchored across Shell, Hero & 404
+  for (const brandHost of [
+    "src/app/page.tsx",
+    "src/components/panels/MasterOverviewPanel.tsx",
+    "src/app/not-found.tsx",
+    "src/app/error.tsx",
+  ]) {
+    const src = fs.readFileSync(brandHost, "utf-8");
+    assert.ok(src.includes("BrandEmblem"), `${brandHost} must render unified BrandEmblem`);
+  }
+
+  // Verify purged panels contain zero hardcoded emerald/amber/rose color drift
+  const driftRe = /\b(bg|text|border)-(emerald|amber|rose)-[0-9]{2,3}\b/;
+  for (const cleanPanel of [
+    "src/components/panels/RunesPanel.tsx",
+    "src/components/panels/LiuYaoPanel.tsx",
+    "src/components/panels/FengShuiLuopan.tsx",
+  ]) {
+    const src = fs.readFileSync(cleanPanel, "utf-8");
+    assert.equal(driftRe.test(src), false, `${cleanPanel} must use semantic mineral pigment tokens instead of hardcoded Tailwind hues`);
+  }
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

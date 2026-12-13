@@ -380,8 +380,8 @@ export function RunesPanel({
           <span
             className={`text-[9.5px] px-1.5 py-0.5 rounded-full border hidden lg:inline ${
               runeViewMode === "bindrune"
-                ? "bg-white/20 text-amber-100 border-white/30"
-                : "bg-[var(--accent-gold)]/15 tone-gold border-[var(--accent-gold)]/35"
+                ? "bg-white/20 text-[var(--btn-primary-text)] border-white/30"
+                : "pill-gold"
             }`}
           >
             Bindrune
@@ -401,8 +401,8 @@ export function RunesPanel({
           <span
             className={`text-[9.5px] px-1.5 py-0.5 rounded-full border hidden lg:inline ${
               runeViewMode === "bracelet"
-                ? "bg-white/20 text-amber-100 border-white/30"
-                : "bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 border-emerald-600/35"
+                ? "bg-white/20 text-[var(--btn-primary-text)] border-white/30"
+                : "pill-jade"
             }`}
           >
             NEW

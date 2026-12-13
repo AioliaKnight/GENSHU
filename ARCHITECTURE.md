@@ -59,13 +59,13 @@ flowchart TB
 | :--- | :---: | :--- |
 | `src/app/` | 8 + 9 API | App Router 殼層、`layout.tsx`（SEO/JSON-LD/Google Fonts CSS2/PWA 自癒腳本）、`globals.css`（新東方藝廊日夜雙主題）、`error.tsx`、`not-found.tsx`、`opengraph-image.tsx`、`robots.ts`、`sitemap.ts` |
 | `src/components/panels/` | 35 | 十脈主面板、人類原廠手冊卡、八字四參合稽核卡、三脈合盤工作台、地理占星／七政四餘、易經陽宅卦象與 3D 卡巴拉／玄空羅盤／Bindrune／水晶／K 線工坊 |
-| `src/components/common/` | 15 | 共用對話框（`AppDialog`）、生辰表單、伺服器驅動典籍百科（`GlossaryModal`）、問事顧問、商業權限牆、專業工作台、盤面證據鏈與動態原語 |
+| `src/components/common/` | 17 | 共用對話框（`AppDialog`）、專屬品牌徽章與策展原語（`BrandEmblem` / `EditorialPrimitives`）、生辰表單、伺服器驅動典籍百科（`GlossaryModal`）、問事顧問、商業權限牆、專業工作台、盤面證據鏈與動態原語 |
 | `src/components/layout/` | 3 | 四層導覽行動端底部列（`MobileBottomNav`）、PWA 安裝橫幅（`PwaInstallBanner`）與零重繪閱讀進度條（`ScrollProgressChrome`） |
 | `src/lib/engines/` | 26 | 純確定性推演核心（25 座引擎 + `index.ts` 統一匯出層：真太陽時與歷史 DST、八字與四參合、紫微、NASA VSOP87 星盤與水逆雷達、七政四餘／ACG、人類圖四箭頭、姓名學、奇門、六爻、梅花、陽宅卦象、塔羅、盧恩、合體符、水晶、十脈統合） |
 | `src/lib/data/` | 46 | 44 座離線稽核古典原典與白話敘事庫（`~1,387 KB` / `21,542` 行）+ 2 份自動生成檔（`kbManifest.generated.ts`、`githubResearchCatalog.generated.ts`） |
 | `src/lib/`（根層工具） | 10 | `brand.ts`、`conventions.ts`、`entitlements.ts`、`glossary.ts`、`kbApiTypes.ts`、`plainGuides.ts`、`reportExporter.ts`、`storage.ts`、`types.ts`、`vaultDB.ts` |
 | `src/lib/mcp/` | 1 | `manifest.ts`（MCP 2026 工具註冊表與確定性執行器） |
-| `scripts/` | 2 | `sync-knowledge-db.mjs`（離線稽核＋每週 GitHub 研究同步，88 實測核心專案）與 `test-engines.mjs`（34 項確定性與反套版回歸測試） |
+| `scripts/` | 2 | `sync-knowledge-db.mjs`（離線稽核＋每週 GitHub 研究同步，88 實測核心專案）與 `test-engines.mjs`（35 項確定性與反套版回歸測試） |
 | `public/` | 86 | `sw.js`（v5）、`manifest.webmanifest`、`offline.html`、PWA 圖示與 79 張塔羅牌 `.jpg`（19.40 MB） |
 
 ## 4. 典籍資料庫八大分域地圖（`src/lib/data/`，44 座離線稽核模組 + 2 份自動生成檔，約 1,387 KB）

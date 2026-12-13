@@ -957,8 +957,8 @@ export function FengShuiLuopan({
             {mounted && isLiveNow && (
               <span className="inline-flex items-center gap-1.5 text-[10.5px] px-2 py-0.5 rounded-full pill-jade font-bold">
                 <span className="relative flex h-2 w-2">
-                  <span className="live-beacon-ring absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
+                  <span className="live-beacon-ring absolute inline-flex h-full w-full rounded-full bg-[var(--accent-jade)] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--accent-jade)]" />
                 </span>
                 即時連動
               </span>
@@ -1227,14 +1227,14 @@ export function FengShuiLuopan({
               <div
                 className={`relative w-3.5 h-3.5 rounded-full border flex items-center justify-center ${
                   tiltState.isLevel
-                    ? "border-emerald-600/60 bg-emerald-500/10"
-                    : "border-amber-600/70 bg-amber-500/15"
+                    ? "border-[var(--accent-jade)]/60 bg-[var(--accent-jade-bg)]"
+                    : "border-[var(--accent-gold)]/70 bg-[var(--accent-gold-bg)]"
                 }`}
                 title="手機水平儀氣泡"
               >
                 <span
                   className={`w-1.5 h-1.5 rounded-full transition-transform duration-100 ${
-                    tiltState.isLevel ? "bg-emerald-600" : "bg-amber-600"
+                    tiltState.isLevel ? "bg-[var(--accent-jade)]" : "bg-[var(--accent-gold)]"
                   }`}
                   style={{ transform: `translate(${tiltState.x * 0.4}px, ${tiltState.y * 0.4}px)` }}
                 />
@@ -2317,7 +2317,7 @@ export function FengShuiLuopan({
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span className="font-serif-editorial font-extrabold text-xs flex items-center gap-1">
-                          {slot.isCurrent && <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />}
+                          {slot.isCurrent && <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-jade)]" />}
                           {slot.label}
                         </span>
                         <span

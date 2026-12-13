@@ -4,6 +4,9 @@ import React from "react";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import type { TabKey } from "@/components/layout/MobileBottomNav";
 import { BRAND_IDENTITY } from "@/lib/brand";
+import { CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import { ArchivalSpecStamp } from "@/components/common/EditorialPrimitives";
+import { TermExplain } from "@/components/common/TermExplain";
 import {
   ArrowRight,
   Compass,
@@ -57,25 +60,24 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
   return (
     <section
       aria-label="人類原廠使用說明書"
-      className="surface-card rounded-2xl p-4 sm:p-6 space-y-4 border border-[var(--accent-gold)]/30"
+      className="relative antique-frame archival-corner-frame rounded-2xl p-4 sm:p-6 space-y-4 overflow-hidden"
     >
+      <CelestialArchivalBackdrop />
       {/* Editorial Manual Header */}
-      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-3.5 border-b border-[var(--border-subtle)]">
-        <div className="space-y-1">
+      <div className="relative z-10 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-3.5 border-b border-[var(--border-subtle)]">
+        <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold tracking-[0.14em] bg-[var(--accent-gold-bg)] tone-gold border border-[var(--accent-gold)]/30">
-              HUMAN OPERATING MANUAL
+            <span className="editorial-eyebrow">
+              01 · HUMAN OPERATING MANUAL
             </span>
             <span className="text-[11px] text-[var(--text-muted)] font-medium">
               {BRAND_IDENTITY.zhName}・科學曆法 × 古典原典出廠規格書
             </span>
           </div>
-          <h3 className="font-serif-editorial text-base sm:text-lg font-extrabold text-[var(--text-main)]">
-            {displayName} 的「人類原廠使用說明書」
+          <h3 className="font-serif-editorial text-base sm:text-xl font-extrabold tracking-[0.04em] text-[var(--text-main)]">
+            {displayName} 的「<TermExplain term="人類原廠使用說明書" className="font-extrabold" />」
           </h3>
-          <p className="text-[11.5px] sm:text-xs font-mono text-[var(--text-muted)]">
-            出廠型號：{modelCode}
-          </p>
+          <ArchivalSpecStamp code="MODEL" label={modelCode} />
         </div>
 
         {onJumpTab && (
@@ -92,7 +94,7 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
       </div>
 
       {/* 4 Factory Spec Modules */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-3">
         {/* 1. Core Hardware */}
         <div className="surface-elevated rounded-xl p-3.5 sm:p-4 space-y-1.5 border border-[var(--border-subtle)]">
           <div className="flex items-center justify-between gap-2">

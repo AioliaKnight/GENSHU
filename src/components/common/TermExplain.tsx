@@ -71,7 +71,7 @@ export function TermExplain({
 
           <div className="px-4 py-3 border-b border-[var(--border-subtle)] flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="px-2 py-0.5 rounded seal-stamp text-[10px] font-bold shrink-0">
+              <span className="tag-slip pill-cinnabar text-[10px] font-bold shrink-0">
                 {entry.category}
               </span>
               <h4 className="font-serif-editorial font-extrabold text-sm truncate">{entry.term}</h4>

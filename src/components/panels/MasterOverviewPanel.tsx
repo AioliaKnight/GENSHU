@@ -33,6 +33,8 @@ import { lookupGeneKey } from "@/lib/data/geneKeys64DB";
 import { OverviewChapterModal, OverviewClassicDossierModal } from "@/components/panels/overview/OverviewModals";
 import { DestinyShareCardModal } from "@/components/common/DestinyShareCardModal";
 import { EvidenceDrawerBadge } from "@/components/common/EvidenceDrawerBadge";
+import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import { ArchivalSpecStamp } from "@/components/common/EditorialPrimitives";
 import { HumanManualCard } from "@/components/panels/overview/HumanManualCard";
 import {
   AlertTriangle,
@@ -325,15 +327,17 @@ export function MasterOverviewPanel({
   return (
     <div className="space-y-6">
       {/* 1. Grand Imperial Command Hero: Dual-Core Verdict + 6D Radar + 10-System Quick Dock */}
-      <section className="antique-frame rounded-2xl p-5 sm:p-6 space-y-5">
+      <section className="relative antique-frame archival-corner-frame rounded-2xl p-5 sm:p-7 space-y-5 overflow-hidden">
+        <CelestialArchivalBackdrop />
         {/* Top Utility & Zero-Conflict Audit Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border-subtle)]">
-          <div className="flex items-center gap-2.5 flex-wrap">
-            <span className="w-8 h-8 rounded-lg seal-stamp inline-flex items-center justify-center font-serif-editorial text-xs font-bold shrink-0">
-              總論
-            </span>
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border-subtle)]">
+          <div className="flex items-center gap-3 flex-wrap">
+            <BrandEmblem size={36} variant="seal" />
             <div>
-              <div className="text-[11px] font-bold tracking-widest text-[var(--text-muted)] flex items-center gap-2 flex-wrap">
+              <div className="editorial-eyebrow mb-0.5">
+                01 · ARCHIVAL SYNTHESIS FOLIO
+              </div>
+              <div className="text-[11.5px] font-bold tracking-wider text-[var(--text-muted)] flex items-center gap-2 flex-wrap">
                 <span>
                   十脈合參 · 整體盤勢批示（{data.meta.targetYear} {ap?.ganZhi || ""} 流年卷）
                 </span>
@@ -349,8 +353,15 @@ export function MasterOverviewPanel({
                   </button>
                 )}
               </div>
-              <div className="text-xs text-[var(--text-muted)] mt-0.5">
-                命造：<strong className="text-[var(--text-main)]">{userName}</strong> ｜ {syn.currentDaYunBrief}
+              <div className="text-xs text-[var(--text-muted)] mt-1 flex flex-wrap items-center gap-2">
+                <span>
+                  命造：<strong className="text-[var(--text-main)]">{userName}</strong> ｜ {syn.currentDaYunBrief}
+                </span>
+                <ArchivalSpecStamp
+                  code="EoT"
+                  label={`真太陽時 ${data.bazi.trueSolar.trueSolarTime}`}
+                  className="hidden sm:inline-flex !py-0.5 !text-[10px]"
+                />
               </div>
             </div>
           </div>
@@ -401,7 +412,7 @@ export function MasterOverviewPanel({
         </div>
 
         {/* Hero 2-Column Core */}
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+        <div className="relative z-10 grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
           {/* Left: Archetype + Poetic Couplet + Live Annual Pulse */}
           <div className="xl:col-span-7 flex flex-col justify-between gap-4">
             <div className="space-y-4">

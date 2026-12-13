@@ -10,7 +10,7 @@ description: >-
   78-Card Rider-Waite-Smith Tarot v7.8 with 3-Axis Pictorial Interaction & 3D Kabbalah Tree of Life,
   24 Elder Futhark Runes + Bindrune & Crystal Studio, and Calibrated 3-Lens East-West Compatibility).
   Enforces deterministic engine-first calculation, Human Operating Manual positioning, 6x10 cross-system verification,
-  MCP 2026-07-28 unified tool execution, server-backed /api/kb delivery, and automated 34-test regression + KB integrity checks.
+  MCP 2026-07-28 unified tool execution, server-backed /api/kb delivery, and automated 35-test regression + KB integrity checks.
 metadata:
   version: "3.2.0"
 ---
@@ -65,6 +65,6 @@ metadata:
   - `GET /api/health` — Production health check (brand, DB module count, conventions count, MCP readiness).
   - `POST /api/checkout` — Commercial tier activation (`free` / `pro` / `master`) for Stripe / ECPay / Binance Pay.
 - **Required Verification Pipeline Before Every Release (Node.js >= 22.0.0)**:
-  1. `npm run verify` — Runs `kb:audit` (44 classical & narrative DBs) + `test:engines` (34/34 deterministic regression tests) + `tsc --noEmit`.
+  1. `npm run verify` — Runs `kb:audit` (44 classical & narrative DBs) + `test:engines` (35/35 deterministic regression tests) + `tsc --noEmit`.
   2. `npm run build` — Next.js 16 Turbopack production build & route bundle verification (automated via `.github/workflows/ci.yml`).
   3. *(Recommended for UI changes)* Visually check Day & Night themes and mobile responsive layout in the browser.

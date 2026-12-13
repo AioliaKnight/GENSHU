@@ -55,7 +55,7 @@
 npm ci
 npm run dev
 
-# 2. 必跑驗證閘門（44 座典籍稽核 + 34 項確定性回歸測試 + TypeScript 嚴格檢查）
+# 2. 必跑驗證閘門（44 座典籍稽核 + 35 項確定性回歸測試 + TypeScript 嚴格檢查）
 npm run verify
 
 # 3. 正式環境建置

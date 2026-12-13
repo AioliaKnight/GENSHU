@@ -21,6 +21,7 @@ import {
 import type { BirthInput, UnifiedAnalysisResponse } from "@/lib/types";
 import { OnboardingWelcomeBanner } from "@/components/common/OnboardingGuide";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
+import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import { SECTION_PLAIN_GUIDES } from "@/lib/plainGuides";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { BRAND_IDENTITY } from "@/lib/brand";
@@ -661,14 +662,21 @@ export default function HomePage() {
               onClick={() => handleNavigate("overview")}
               className="flex items-center gap-2.5 min-w-0 cursor-pointer group text-left"
             >
-              <span className="w-8 h-8 rounded-lg seal-stamp flex items-center justify-center shrink-0 font-serif-editorial font-bold text-[11px] leading-none tracking-tighter group-hover:scale-[1.04] group-active:scale-95 transition-transform">
-                玄樞
-              </span>
+              <BrandEmblem
+                size={34}
+                variant="seal"
+                className="group-hover:scale-[1.04] group-active:scale-95 transition-transform"
+              />
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="font-serif-editorial text-base sm:text-lg font-bold tracking-[0.16em] truncate">
-                  天機玄樞
-                </span>
-                <span className="hidden md:inline-block h-3.5 w-px bg-[var(--border-strong)]" />
+                <div className="min-w-0">
+                  <div className="font-serif-editorial text-base sm:text-[17px] font-bold tracking-[0.16em] leading-none truncate">
+                    天機玄樞
+                  </div>
+                  <div className="hidden sm:block text-[9px] font-mono tracking-[0.2em] uppercase text-[var(--text-muted)] mt-1 leading-none">
+                    MINGLI STUDIO
+                  </div>
+                </div>
+                <span className="hidden md:inline-block h-4 w-px bg-[var(--border-strong)]" />
                 <span className="hidden md:inline-block text-[11px] tracking-[0.08em] text-[var(--text-muted)] font-medium truncate">
                   {BRAND_IDENTITY.shortSubtitle} · {KB_MANIFEST.dbFileCount} 座原典庫
                 </span>
@@ -1336,9 +1344,10 @@ export default function HomePage() {
                 </>
               ) : (
                 <div className="space-y-4">
-                  <div className="antique-frame rounded-2xl p-6 space-y-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-lg skeleton-shimmer shrink-0" />
+                  <div className="relative antique-frame archival-corner-frame rounded-2xl p-6 space-y-4 overflow-hidden">
+                    <CelestialArchivalBackdrop />
+                    <div className="relative z-10 flex items-center gap-3">
+                      <BrandEmblem size={36} variant="gold" />
                       <div className="space-y-2 flex-1">
                         <div className="h-4 w-48 rounded skeleton-shimmer" />
                         <div className="h-3 w-72 max-w-full rounded skeleton-shimmer" />
@@ -1365,11 +1374,18 @@ export default function HomePage() {
               )}
                 </MotionTabStage>
 
-              {/* Compact Commercial Trust & Privacy Footer (Detailed Legal in Modal) */}
-              <footer className="pt-4 border-t border-[var(--border-subtle)] mt-6 text-[11.5px] text-[var(--text-muted)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
-                <div className="flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 tone-jade shrink-0" />
-                  <span>本機隱私排盤・不構成醫療法律投資建議</span>
+              {/* Archival Colophon & Commercial Trust Footer */}
+              <footer className="pt-5 border-t border-[var(--border-subtle)] mt-8 text-[11.5px] text-[var(--text-muted)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <BrandEmblem size={22} variant="gold" className="rounded-md" />
+                  <span className="font-serif-editorial font-bold text-[var(--text-main)] tracking-wider">
+                    天機玄樞
+                  </span>
+                  <span className="opacity-40">·</span>
+                  <span className="inline-flex items-center gap-1">
+                    <ShieldCheck className="w-3.5 h-3.5 tone-jade shrink-0" />
+                    本機隱私排盤・不構成醫療法律投資建議
+                  </span>
                   <button
                     type="button"
                     onClick={() => setLegalTab("privacy")}

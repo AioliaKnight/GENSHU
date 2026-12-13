@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [2026-12-13] — 全站品牌藝術指導與視覺系統統一（天文朱印徽章 × 策展畫框 × 彈窗全面收斂）
+- **專屬品牌徽章與策展級視覺原語（`BrandEmblem.tsx` + `EditorialPrimitives.tsx` + `globals.css`）**：打造「天圓地方 × 天文星軌 × 朱砂方印」幾何 SVG 專屬品牌標誌（`BrandEmblem`）與極淡 28 宿星軌／洛書細線水印（`CelestialArchivalBackdrop`）；建立 `EditorialSectionHeader`、`SegmentedTabs`、`ArchivalSpecStamp`、`EmptyGalleryState` 四大策展原語，並於 `globals.css` 新增 `.archival-corner-frame` 精裝書角微線、`.editorial-eyebrow` 儀器編號眉標與 `.gallery-stage-dark` 漆器星盤畫框。
+- **全站四大核心彈窗統一收斂至 `AppDialog`**：將 `PricingModal.tsx`、`CommercialInfoModal.tsx`、`GlossaryModal.tsx` 與 `MasterConsultantModal.tsx` 全面移除手寫 `createPortal`／手動捲動鎖定，統一收斂為 `AppDialog`（共享礦物漸層頂線、Flexbox 零跳動置中與無障礙焦點管理）。
+- **色票純淨化與深色工坊畫框融合**：清除 `RunesPanel.tsx`、`LiuYaoPanel.tsx`、`FengShuiLuopan.tsx`、`KabbalahTreeVisualizer.tsx` 與 `KabbalahTree3DCanvas.tsx` 內硬編碼 Tailwind 色票（改接語意礦物變數），為 3D/2D 卡巴拉星際舞台套用 `.gallery-stage-dark` 漆器鎏金畫框，並節制 `.seal-stamp` 使用焦點。
+- **首屏、頁首、頁尾與容錯頁全面品牌化**：於 `page.tsx`（頁首雙行 Wordmark、載入骨架、頁尾版權印記）、`MasterOverviewPanel.tsx`（英雄主卡星軌水印與真太陽時規格戳）、`HumanManualCard.tsx`（出廠型號規格戳與點詞秒懂）、`not-found.tsx` 與 `error.tsx` 全面貫穿 `BrandEmblem`；新增 Test #35 品牌藝術指導與零色票漂移回歸驗證（`35/35` 全數通過）。
+
 ## [2026-12-13] — 全站新手互動導覽、11 模組白話指引與點詞秒懂系統升級
 - **全站 11 模組白話導覽與 2026 新術語辭典（`plainGuides.ts`）**：新增覆蓋四層 11 大功能模組的 `SECTION_PLAIN_GUIDES`（每模組含一句話總覽、生活白話比喻、新手三步看盤法、防踩雷誤區提醒與專屬關鍵詞），擴充 10 組 2026 核心白話詞條（四參合定用、人類原廠使用說明書、水星逆行、七政四餘、地理占星 ACG、人類圖四箭頭、紫微四化互飛、西洋比較盤、生命靈數高峰期、易經陽宅卦象），並實作 `extractMatchingPlainTerms` 自動詞彙偵測。
 - **點詞秒懂與白話導覽元件全面重塑（`TermExplain.tsx` + `InfoExplainer.tsx` + `BaziSiheAuditCard.tsx`）**：`TermExplain` 新增 `variant="chip"` 金箔詞條模式、提升彈層層級至 `z-[120]`（可於任何彈窗內正常展開）與 01–03 三層卡片排版；`InfoExplainer` 升級為單行白話導覽預覽條與精簡標頭鈕（`compact`），彈窗內自動呈現生活比喻、三步重點、防踩雷提示與可點擊即時翻譯術語群組。

@@ -56,8 +56,8 @@ const KabbalahTree3DCanvas = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full h-[560px] sm:h-[640px] rounded-2xl border border-[var(--accent-gold)]/35 bg-[#0c0a1e] flex flex-col items-center justify-center gap-2 text-amber-200/85">
-        <div className="w-8 h-8 rounded-full border-2 border-amber-300/30 border-t-amber-300 animate-spin" />
+      <div className="gallery-stage-dark w-full h-[560px] sm:h-[640px] rounded-2xl flex flex-col items-center justify-center gap-2 text-[#e8d5a8]">
+        <div className="w-8 h-8 rounded-full border-2 border-[var(--accent-gold)]/30 border-t-[var(--accent-gold)] animate-spin" />
         <div className="text-xs font-bold">正在啟動 3D WebGL 卡巴拉星際光柱⋯</div>
       </div>
     ),
@@ -463,7 +463,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
             <div
               className={`relative rounded-2xl border p-3 sm:p-4 overflow-hidden transition-colors ${
                 qliphothMode
-                  ? "bg-gradient-to-b from-[#1a0810] via-[#13060c] to-[#0a0408] border-rose-500/40"
+                  ? "gallery-stage-dark border-[var(--accent-cinnabar)]/45"
                   : "surface-card border-[var(--border-subtle)]"
               }`}
             >
@@ -1602,8 +1602,8 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
               </p>
             </div>
 
-            <div className="surface-elevated rounded-2xl p-3.5 border-l-3 border-rose-500/80 space-y-1">
-              <div className="text-xs font-extrabold text-rose-500 flex items-center gap-1.5">
+            <div className="editorial-callout callout-cinnabar !p-3.5 space-y-1">
+              <div className="text-xs font-extrabold tone-cinnabar flex items-center gap-1.5">
                 <ShieldAlert className="w-3.5 h-3.5" />
                 逆樹殼層陰影（Qliphoth · Col VIII）：{inspectedSphere.qliphothName}
               </div>

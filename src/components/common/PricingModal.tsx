@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
+import React, { useState } from "react";
+import { AppDialog } from "@/components/common/AppDialog";
 import { PRICING_PLANS, isPaywallEnforced, type PlanTier } from "@/lib/entitlements";
 import {
   Check,
@@ -14,7 +14,6 @@ import {
   ShieldCheck,
   Sparkles,
   Wallet,
-  X,
 } from "lucide-react";
 
 interface PricingModalProps {
@@ -48,27 +47,6 @@ export function PricingModal({
   const [notice, setNotice] = useState<string | null>(null);
   const [showCompare, setShowCompare] = useState(false);
   const [showSandboxHint, setShowSandboxHint] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open, onClose]);
-
-  if (!open || !mounted) return null;
 
   const enforced = isPaywallEnforced();
 
@@ -103,39 +81,19 @@ export function PricingModal({
     }
   };
 
-  return createPortal(
-    <div
-      className="fixed inset-0 z-[9999] bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
-      onClick={onClose}
+  return (
+    <AppDialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onClose();
+      }}
+      title="天機玄樞・商業會員與顧問方案"
+      description="以天文科學與古典實證解碼你的人類原廠使用說明書：從個人自我覺察到專業顧問商業工作台"
+      icon={<Crown className="w-4 h-4" />}
+      maxWidthClass="sm:max-w-4xl"
+      contentClassName="max-h-[92dvh]"
     >
-      <div
-        className="surface-card antique-frame w-full sm:max-w-4xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl animate-sheet-up"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Luxury Editorial Header */}
-        <div className="px-5 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3">
-          <div className="space-y-0.5">
-            <h3 className="font-serif-editorial font-extrabold text-base sm:text-xl flex items-center gap-2 tracking-wide">
-              <span className="w-7 h-7 rounded-lg seal-stamp inline-flex items-center justify-center shrink-0">
-                <Crown className="w-4 h-4" />
-              </span>
-              天機玄樞・商業會員與顧問方案
-            </h3>
-            <p className="text-xs text-[var(--text-muted)]">
-              以天文科學與古典實證解碼你的人類原廠使用說明書：從個人自我覺察到專業顧問商業工作台
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-2 rounded-xl surface-elevated cursor-pointer hover:border-[var(--border-strong)]"
-            aria-label="關閉方案頁"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-
-        <div className="p-4 sm:p-5 overflow-y-auto space-y-5">
+      <div className="p-4 sm:p-5 space-y-5">
           {/* Trust Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] px-3.5 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)]">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[var(--text-muted)]">
@@ -356,9 +314,7 @@ export function PricingModal({
               </div>
             )}
           </div>
-        </div>
       </div>
-    </div>,
-    document.body
+    </AppDialog>
   );
 }

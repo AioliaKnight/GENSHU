@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { AppDialog } from "@/components/common/AppDialog";
 import type { GlossaryEntry } from "@/lib/glossary";
 import type { ZiWeiStarClassic } from "@/lib/data/ziweiStarsDB";
 import type { TarotSuit } from "@/lib/data/tarot78DB";
@@ -128,7 +128,6 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
   const [cyclesSub, setCyclesSub] = useState<"fengshui" | "mountains24" | "nakshatra27" | "numprof">("fengshui");
   const [numHdSub, setNumHdSub] = useState<"81num" | "hd36" | "astro12" | "houses12">("81num");
   const [query, setQuery] = useState("");
-  const [mounted, setMounted] = useState(false);
   const [vaultStats, setVaultStats] = useState<MingliVaultStats | null>(null);
   const [vaultHealth, setVaultHealth] = useState<VaultStorageHealth | null>(null);
   const [divinationLogs, setDivinationLogs] = useState<UnifiedDivinationLog[]>([]);
@@ -186,10 +185,6 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
     },
     [logKindFilter, logSearch]
   );
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     if (open) {
@@ -332,15 +327,10 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         searchInputRef.current?.focus();
       }
     }, 60);
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
     return () => {
       window.clearTimeout(focusTimer);
-      window.removeEventListener("keydown", onKey);
     };
-  }, [open, onClose]);
+  }, [open]);
 
   const kbStats = metaData?.stats ?? null;
   const tableCount = kbStats?.tables.length ?? 16;
@@ -632,46 +622,21 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
     });
   }, [numHdData, q]);
 
-  if (!open || !mounted) return null;
-
-  return createPortal(
-    <div
-      className="fixed inset-0 z-[90] bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
-      onClick={onClose}
+  return (
+    <AppDialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onClose();
+      }}
+      title={`十脈典籍百科與資料庫管理（${totalRecordCount.toLocaleString()}+ 條目）`}
+      description={`跨 ${tableCount} 座典籍庫伺服器按需檢索（${KB_MANIFEST.dbFileCount} 模組 · ${kangxiCharCount.toLocaleString()}+ 康熙字 · ${skillCount} Skills）`}
+      icon={<BookMarked className="w-4 h-4" />}
+      maxWidthClass="sm:max-w-4xl"
+      contentClassName="max-h-[90dvh]"
+      bodyClassName="flex-1 flex flex-col overflow-hidden !pb-0"
     >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="十脈典籍百科與資料庫管理中心"
-        className="surface-card w-full sm:max-w-4xl max-h-[88dvh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl animate-sheet-up"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Header */}
-        <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3">
-          <div>
-            <h3 className="font-serif-editorial font-extrabold text-base sm:text-lg flex items-center gap-2 flex-wrap">
-              <BookMarked className="w-4 h-4 tone-cinnabar" />
-              十脈典籍百科與資料庫管理中心
-              <span className="text-[11px] font-sans px-2 py-0.5 rounded-full pill-gold font-bold">
-                收錄 {totalRecordCount.toLocaleString()}+ 條目 · {kangxiCharCount.toLocaleString()}+ 康熙字 · {skillCount} Skills
-              </span>
-            </h3>
-            <p className="text-[11px] sm:text-xs text-[var(--text-muted)] mt-0.5">
-              跨 {tableCount} 座權威典籍資料庫伺服器即時檢索（{KB_MANIFEST.dbFileCount} 模組按需載入）：窮通寶鑑、三命通會、滴天髓、紫微骨髓賦、奇門 81 格、大六壬、周易大象、占星恆星與吠陀大運、基因天命
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-2 rounded-xl surface-elevated cursor-pointer shrink-0 active:scale-95"
-            aria-label="關閉典籍百科"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-
         {/* Top 10 Unified Library & Vault Tabs */}
-        <div className="px-4 sm:px-5 pt-2.5 pb-2 border-b border-[var(--border-subtle)] space-y-2.5 bg-[var(--bg-card)]">
+        <div className="px-4 sm:px-5 pt-2.5 pb-2 border-b border-[var(--border-subtle)] space-y-2.5 bg-[var(--bg-card)] shrink-0">
           <div className="flex sm:flex-wrap gap-1.5 overflow-x-auto sm:overflow-visible pb-0.5 no-scrollbar">
             {(
               [
@@ -2076,8 +2041,6 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
             </div>
           )}
         </div>
-      </div>
-    </div>,
-    document.body
+    </AppDialog>
   );
 }
