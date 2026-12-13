@@ -2,6 +2,15 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [2026-12-14] — 五層十三頁資訊架構重整：獨立盧恩符文／雙人合盤與全站跨脈關聯導覽（IA v4.0）
+- **五層十三頁清晰分層（`MobileBottomNav.tsx` + `page.tsx` + `sitemap.ts` + `plainGuides.ts`）**：
+  - 將原本擠在第四層的混合工具依本質拆分，升級為 **五層十三頁** 架構：`01 原廠總覽・十脈論證`（原廠總論／東西論證／人生專論）、`02 東方五脈・原典精算`（八字姓名／紫微斗數）、`03 西方五脈・星曆覺察`（西洋星盤／人類圖）、`04 即時占決・東西卜筮`（**偉特塔羅**／獨立 **盧恩符文**／六爻梅花）、`05 行運合盤・奇門風水`（運勢 K 線／獨立 **雙人合盤**／奇門風水）。
+- **獨立「盧恩符文」與「雙人合盤」專屬頁面（`CompatTimingPage.tsx` + `CrossAndToolsPanel.tsx` + `page.tsx`）**：
+  - 徹底拆離「偉特塔羅（78 張實圖＋3D 卡巴拉）」與「北歐盧恩符文（24 古弗薩克＋合體盧恩＋水晶手鍊）」，移除舊有隱藏切換列。
+  - 將「三脈雙人合盤 × 未來 7 日擇吉」獨立成 `CompatTimingPage.tsx`（`?tab=compat`），讓 `CrossAndToolsPanel.tsx`（`?tab=tools`）專注於玄空九宮飛星羅盤、陽宅卦象與奇門遁甲 81 格，同時減少兩頁各自的客戶端打包體積；舊連結 `?tab=tarot&oracle=runes` 與 `?tab=tools&sub=compat_timing` 全自動相容導向。
+- **全站 13 頁跨模組關聯導覽與系統比較列（`RelatedModulesStrip.tsx` + Test #38）**：
+  - 於每一頁底部新增同源互參與比較指引卡（如塔羅 vs 盧恩 vs 六爻選用指南、八字 vs 紫微、星盤 vs 人類圖、雙人合盤 vs 奇門風水），提供一鍵跨頁互參；補齊 `runes` 與 `compat` 完整白話導覽並新增 **Test #38** 鎖定 13 頁結構完整性。
+
 ## [2026-12-14] — 全站容錯隔離、歷史路由與子頁深層連結、非同步防競態與 API 快取齊一化（System Architecture v3.5）
 - **分頁級容錯隔離（`PanelErrorBoundary.tsx` + `page.tsx` + `KabbalahTreeVisualizer.tsx`）**：
   - 新增符合 GENSHU CIS 規範的 `PanelErrorBoundary`，包覆首頁主分頁渲染區與卡巴拉 3D WebGL 畫布；單一面板或行動裝置 WebGL 異常時僅隔離該區塊並提供一鍵重載或降級至 2D 星圖，不再打爆全站。

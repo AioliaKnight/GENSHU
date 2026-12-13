@@ -6,16 +6,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const tabs = [
     "",
-    "?tab=personal",
     "?tab=cross",
+    "?tab=personal",
     "?tab=bazi",
     "?tab=ziwei",
     "?tab=natal",
     "?tab=humandesign",
-    "?tab=kline",
     "?tab=tarot",
-    "?tab=tarot&oracle=runes",
+    "?tab=runes",
     "?tab=liuyao",
+    "?tab=kline",
+    "?tab=compat",
     "?tab=tools",
   ];
   return tabs.map((suffix, idx) => ({

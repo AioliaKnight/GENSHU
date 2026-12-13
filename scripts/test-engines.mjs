@@ -919,7 +919,7 @@ await test("27. Commercial Dossier Exporter (Human Manual + SiHe) & Zero Stale M
 await test("28. Four-Layer Information Architecture & Navigation Hierarchy Integrity Audit", async () => {
   const fs = await import("node:fs");
   const navSrc = fs.readFileSync("src/components/layout/MobileBottomNav.tsx", "utf-8");
-  const expectedLayers = ["原廠總覽・十脈論證", "東方五脈・原典精算", "西方五脈・星曆覺察", "行運占決・合盤工坊"];
+  const expectedLayers = ["原廠總覽・十脈論證", "東方五脈・原典精算", "西方五脈・星曆覺察", "即時占決・東西卜筮", "行運合盤・奇門風水"];
   for (const layer of expectedLayers) {
     assert.ok(navSrc.includes(layer), `Navigation hierarchy must include layer: ${layer}`);
   }
@@ -927,7 +927,7 @@ await test("28. Four-Layer Information Architecture & Navigation Hierarchy Integ
     "overview", "cross", "personal",
     "bazi", "ziwei",
     "natal", "humandesign",
-    "kline", "tarot", "liuyao", "tools",
+    "tarot", "runes", "liuyao", "kline", "compat", "tools",
   ];
   for (const k of expectedKeys) {
     assert.ok(navSrc.includes(`key: "${k}"`), `Navigation hierarchy must include module key: ${k}`);
@@ -1116,9 +1116,11 @@ await test("34. Site-Wide Beginner Onboarding, 11-Module Plain Guides & Instant 
     "ziwei",
     "natal",
     "humandesign",
-    "kline",
     "tarot",
+    "runes",
     "liuyao",
+    "kline",
+    "compat",
     "tools",
   ];
   for (const key of expectedTabs) {
@@ -1402,7 +1404,7 @@ await test("37. System Architecture v3.5: PanelErrorBoundary, Code-Split Guard, 
   const clientFetchFiles = [
     "src/app/page.tsx",
     "src/components/common/GlossaryModal.tsx",
-    "src/components/panels/CrossAndToolsPanel.tsx",
+    "src/components/panels/CompatTimingPage.tsx",
     "src/components/panels/TarotPanel.tsx",
     "src/components/panels/LiuYaoPanel.tsx",
     "src/components/common/MasterConsultantModal.tsx",
@@ -1438,6 +1440,32 @@ await test("37. System Architecture v3.5: PanelErrorBoundary, Code-Split Guard, 
   assert.ok(consultSrc.includes('"ten_system_engine"'), "/api/consult must use ten_system_engine mode");
   assert.ok(!consultSrc.includes('"nine_system_engine"'), "/api/consult must not retain legacy nine_system_engine mode");
   assert.ok(!consultSrc.includes(")!;"), "/api/consult must not contain unsafe non-null topic assertions");
+});
+
+
+await test("38. Information Architecture v4.0: Independent Tarot/Runes & Compat/FengShui Pages, Legacy Redirects & 13-Page Related Strip", async () => {
+  const relSrc = fs.readFileSync(path.join(process.cwd(), "src/components/common/RelatedModulesStrip.tsx"), "utf8");
+  const expectedTabs = [
+    "overview", "cross", "personal",
+    "bazi", "ziwei",
+    "natal", "humandesign",
+    "tarot", "runes", "liuyao",
+    "kline", "compat", "tools",
+  ];
+  for (const tab of expectedTabs) {
+    assert.ok(relSrc.includes(`  ${tab}: {`), `RelatedModulesStrip must define cross-navigation for tab: ${tab}`);
+  }
+
+  const pageSrc = fs.readFileSync(path.join(process.cwd(), "src/app/page.tsx"), "utf8");
+  assert.ok(!pageSrc.includes("westernOracleMode"), "page.tsx must no longer bundle Tarot & Runes behind westernOracleMode");
+  assert.ok(pageSrc.includes('activeTab === "runes"'), "page.tsx must render independent runes page");
+  assert.ok(pageSrc.includes('activeTab === "compat"'), "page.tsx must render independent compat page");
+  assert.ok(pageSrc.includes('urlOracle === "runes"') && pageSrc.includes('urlSub === "compat_timing"'), "page.tsx must preserve legacy deep-link compatibility");
+  assert.ok(pageSrc.includes("<RelatedModulesStrip"), "page.tsx must render RelatedModulesStrip");
+
+  const sitemapSrc = fs.readFileSync(path.join(process.cwd(), "src/app/sitemap.ts"), "utf8");
+  assert.ok(sitemapSrc.includes("?tab=runes") && sitemapSrc.includes("?tab=compat"), "sitemap.ts must expose canonical ?tab=runes and ?tab=compat");
+  assert.ok(!sitemapSrc.includes("oracle=runes"), "sitemap.ts must not contain legacy oracle=runes query");
 });
 
 const failed = results.filter((r) => !r.ok);

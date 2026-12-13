@@ -21,6 +21,7 @@ import {
 import type { BirthInput, UnifiedAnalysisResponse } from "@/lib/types";
 import { OnboardingWelcomeBanner } from "@/components/common/OnboardingWelcomeBanner";
 import { PanelErrorBoundary } from "@/components/common/PanelErrorBoundary";
+import { RelatedModulesStrip } from "@/components/common/RelatedModulesStrip";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
@@ -94,6 +95,10 @@ const RunesPanel = dynamic(
 );
 const LiuYaoPanel = dynamic(
   () => import("@/components/panels/LiuYaoPanel").then((m) => m.LiuYaoPanel),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
+const CompatTimingPage = dynamic(
+  () => import("@/components/panels/CompatTimingPage").then((m) => m.CompatTimingPage),
   { loading: () => <PanelLoadingSkeleton /> }
 );
 const CompatAndTimingPanel = dynamic(
@@ -201,7 +206,6 @@ export default function HomePage() {
   const [studioSignature, setStudioSignature] = useState("");
   const [clientNotesMap, setClientNotesMap] = useState<Record<string, string>>({});
   const [activeTab, setActiveTab] = useState<TabKey>("overview");
-  const [westernOracleMode, setWesternOracleMode] = useState<"tarot" | "runes">("tarot");
   const [tier, setTier] = useState<PlanTier>("free");
   const [showGlossary, setShowGlossary] = useState(false);
   const [showPricing, setShowPricing] = useState(false);
@@ -352,9 +356,13 @@ export default function HomePage() {
 
       const params = new URLSearchParams(window.location.search);
       const rawUrlTab = params.get("tab");
-      const urlTab = (rawUrlTab === "hd" ? "humandesign" : rawUrlTab) as TabKey | null;
       const urlOracle = params.get("oracle");
-      if (urlOracle === "runes") setWesternOracleMode("runes");
+      const urlSub = params.get("sub");
+      let urlTab: TabKey | null = null;
+      if (rawUrlTab === "hd") urlTab = "humandesign";
+      else if (rawUrlTab === "tarot" && urlOracle === "runes") urlTab = "runes";
+      else if (rawUrlTab === "tools" && urlSub === "compat_timing") urlTab = "compat";
+      else if (rawUrlTab) urlTab = rawUrlTab as TabKey;
       const savedTab = readStorage<TabKey | null>(STORAGE_KEYS.ACTIVE_TAB, null);
       const preferredTab = urlTab || savedTab;
       if (preferredTab && DESKTOP_TABS.some((t) => t.key === preferredTab)) {
@@ -625,9 +633,7 @@ export default function HomePage() {
         nextUrl.searchParams.set("tab", tab);
       }
       nextUrl.searchParams.delete("sub");
-      if (tab !== "tarot") {
-        nextUrl.searchParams.delete("oracle");
-      }
+      nextUrl.searchParams.delete("oracle");
       const target = nextUrl.pathname + nextUrl.search + nextUrl.hash;
       const current = window.location.pathname + window.location.search + window.location.hash;
       if (target !== current) {
@@ -646,14 +652,17 @@ export default function HomePage() {
     const handlePopState = () => {
       const params = new URLSearchParams(window.location.search);
       const rawUrlTab = params.get("tab");
-      const normalized = (rawUrlTab === "hd" ? "humandesign" : rawUrlTab || "overview") as TabKey;
+      const urlOracle = params.get("oracle");
+      const urlSub = params.get("sub");
+      let normalized: TabKey = "overview";
+      if (rawUrlTab === "hd") normalized = "humandesign";
+      else if (rawUrlTab === "tarot" && urlOracle === "runes") normalized = "runes";
+      else if (rawUrlTab === "tools" && urlSub === "compat_timing") normalized = "compat";
+      else if (rawUrlTab) normalized = rawUrlTab as TabKey;
       if (DESKTOP_TABS.some((t) => t.key === normalized)) {
         setActiveTab(normalized);
         writeStorage(STORAGE_KEYS.ACTIVE_TAB, normalized);
       }
-      const urlOracle = params.get("oracle");
-      if (urlOracle === "runes") setWesternOracleMode("runes");
-      else if (normalized === "tarot") setWesternOracleMode("tarot");
     };
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
@@ -672,7 +681,7 @@ export default function HomePage() {
 
   const tierLabel = tier === "master" ? "Master" : tier === "pro" ? "Pro" : "免費版";
   const inOverviewGroup = activeTab === "overview" || activeTab === "personal" || activeTab === "cross";
-  const inUtilityGroup = activeTab === "kline" || activeTab === "tarot" || activeTab === "liuyao" || activeTab === "tools";
+  const inUtilityGroup = activeTab === "kline" || activeTab === "tarot" || activeTab === "runes" || activeTab === "liuyao" || activeTab === "compat" || activeTab === "tools";
   const activeTabMeta = DESKTOP_TABS.find((t) => t.key === activeTab);
 
   return (
@@ -1237,66 +1246,34 @@ export default function HomePage() {
               {activeTab === "liuyao" ? (
                 <LiuYaoPanel />
               ) : activeTab === "tarot" ? (
-                <div className="space-y-5">
-                  {/* Twin Western Oracle Mode Switcher */}
-                  <div className="segmented-track rounded-lg p-1 flex flex-wrap sm:flex-nowrap items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => setWesternOracleMode("tarot")}
-                      className={`flex-1 py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
-                        westernOracleMode === "tarot"
-                          ? "btn-imperial"
-                          : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                      }`}
-                    >
-                      <Wand2 className="w-4 h-4 shrink-0" />
-                      偉特塔羅（78 張全牌組・十大牌陣）
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setWesternOracleMode("runes")}
-                      className={`flex-1 py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
-                        westernOracleMode === "runes"
-                          ? "btn-imperial"
-                          : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                      }`}
-                    >
-                      <Compass className="w-4 h-4 shrink-0" />
-                      北歐盧恩符文（24 古弗薩克神諭石）
-                    </button>
-                  </div>
-
-                  {westernOracleMode === "runes" ? (
-                    <RunesPanel
-                      birthRune={analysis?.birthRune}
-                      numerology={analysis?.numerology}
-                      baziXiYong={analysis?.bazi.dayMaster.xiYong}
-                      baziWeakElements={
-                        analysis?.bazi.elements
-                          ? (["木", "火", "土", "金", "水"] as const)
-                              .filter(
-                                (el) =>
-                                  (analysis.bazi.elements[el]?.count ?? 0) === 0 ||
-                                  (analysis.bazi.elements[el]?.pct ?? 100) <= 12,
-                              )
-                              .sort(
-                                (a, b) =>
-                                  (analysis.bazi.elements[a]?.pct ?? 0) -
-                                  (analysis.bazi.elements[b]?.pct ?? 0),
-                              )
-                              .slice(0, 2)
-                          : undefined
-                      }
-                      userName={form.name.trim() || undefined}
-                    />
-                  ) : (
-                    <TarotPanel
-                      natalTarot={analysis?.natalTarot}
-                      targetYear={analysis?.meta.targetYear}
-                      userXiYong={analysis?.bazi.dayMaster.xiYong}
-                    />
-                  )}
-                </div>
+                <TarotPanel
+                  natalTarot={analysis?.natalTarot}
+                  targetYear={analysis?.meta.targetYear}
+                  userXiYong={analysis?.bazi.dayMaster.xiYong}
+                />
+              ) : activeTab === "runes" ? (
+                <RunesPanel
+                  birthRune={analysis?.birthRune}
+                  numerology={analysis?.numerology}
+                  baziXiYong={analysis?.bazi.dayMaster.xiYong}
+                  baziWeakElements={
+                    analysis?.bazi.elements
+                      ? (["木", "火", "土", "金", "水"] as const)
+                          .filter(
+                            (el) =>
+                              (analysis.bazi.elements[el]?.count ?? 0) === 0 ||
+                              (analysis.bazi.elements[el]?.pct ?? 100) <= 12,
+                          )
+                          .sort(
+                            (a, b) =>
+                              (analysis.bazi.elements[a]?.pct ?? 0) -
+                              (analysis.bazi.elements[b]?.pct ?? 0),
+                          )
+                          .slice(0, 2)
+                      : undefined
+                  }
+                  userName={form.name.trim() || undefined}
+                />
               ) : analysis ? (
                 <>
                   {activeTab === "overview" && (
@@ -1305,10 +1282,7 @@ export default function HomePage() {
                       userName={form.name.trim() || "緣主"}
                       tier={tier}
                       onNavigate={handleNavigate}
-                      onOpenRunes={() => {
-                        setWesternOracleMode("runes");
-                        handleNavigate("tarot");
-                      }}
+                      onOpenRunes={() => handleNavigate("runes")}
                       onOpenConsult={() => setShowConsult(true)}
                       onUpgradeClick={() => setShowPricing(true)}
                       overviewGuide={
@@ -1377,6 +1351,15 @@ export default function HomePage() {
                       onUpgradeClick={() => setShowPricing(true)}
                     />
                   )}
+                  {activeTab === "compat" && (
+                    <CompatTimingPage
+                      primaryInput={currentInput}
+                      data={analysis}
+                      tier={tier}
+                      onUpgradeClick={() => setShowPricing(true)}
+                      savedProfiles={savedProfiles}
+                    />
+                  )}
                   {activeTab === "tools" && (
                     <CompatAndTimingPanel
                       primaryInput={currentInput}
@@ -1417,6 +1400,7 @@ export default function HomePage() {
                   </div>
                 </div>
               )}
+                <RelatedModulesStrip activeTab={activeTab} onNavigate={handleNavigate} />
                 </PanelErrorBoundary>
                 </MotionTabStage>
 

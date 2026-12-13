@@ -1,0 +1,233 @@
+"use client";
+
+import React from "react";
+import { ArrowUpRight, Compass, Layers, Scale } from "lucide-react";
+import type { TabKey } from "@/components/layout/MobileBottomNav";
+
+interface RelatedLinkItem {
+  target: TabKey;
+  title: string;
+  badge: string;
+  reason: string;
+}
+
+interface ModuleRelationSpec {
+  eyebrow: string;
+  comparisonTitle: string;
+  comparisonNote: string;
+  links: RelatedLinkItem[];
+}
+
+export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
+  overview: {
+    eyebrow: "同源互參・由總論切入深層檢驗",
+    comparisonTitle: "總覽決策路徑：先看原廠總論，再驗證東西異同與人生六大領域",
+    comparisonNote:
+      "原廠總論整合十脈核心結論；若想看東方（八字／紫微）與西方（星盤／人類圖）在哪些維度一致或互相拉扯，建議接著看「東西論證」與「人生專論」。",
+    links: [
+      { target: "cross", title: "東西論證", badge: "6×10 矩陣", reason: "檢視東西十脈的共識高分區與矛盾修煉題" },
+      { target: "personal", title: "人生專論", badge: "六大領域", reason: "展開性格、事業、財富、感情、健康、人脈行動清單" },
+      { target: "kline", title: "運勢 K 線", badge: "45 年趨勢", reason: "把今年定位放進整個人生十年大運座標裡看" },
+    ],
+  },
+  cross: {
+    eyebrow: "交叉核對・深入單一命理原典",
+    comparisonTitle: "東西十脈互補邏輯：東方重「氣候與人事事件」，西方重「心理動機與能量機制」",
+    comparisonNote:
+      "若矩陣中出現東強西弱或西強東弱，代表你的外在環境節奏與內在心理需求存在落差，可點擊下方對應系統查看細部原典依據。",
+    links: [
+      { target: "bazi", title: "八字姓名", badge: "東方氣候", reason: "核對四參合喜用神與原局五行流通結構" },
+      { target: "ziwei", title: "紫微斗數", badge: "東方人事", reason: "查十二宮三方四正與流年四化飛星觸發點" },
+      { target: "natal", title: "西洋星盤", badge: "西方心理", reason: "檢視本命行星相位、水逆雷達與吠陀大運" },
+    ],
+  },
+  personal: {
+    eyebrow: "專論落地・從本命延伸至關係與決策",
+    comparisonTitle: "靜態本命 × 動態實戰：看懂個人規格後，直接對照時間軸與人際互動",
+    comparisonNote:
+      "人生專論聚焦你自己的六大領域操作手冊；若涉及特定伴侶／合夥人或當下單一難題，建議搭配「雙人合盤」與「即時占決」雙重驗證。",
+    links: [
+      { target: "compat", title: "雙人合盤", badge: "三脈配對", reason: "把本命喜用神與夫妻宮實際帶入雙人五行與比較盤" },
+      { target: "kline", title: "運勢 K 線", badge: "時間窗口", reason: "對齊黃金十年大運與年度高低起伏波段" },
+      { target: "tarot", title: "偉特塔羅", badge: "當下覺察", reason: "針對眼前的單一事業或感情抉擇抽牌深探" },
+    ],
+  },
+  bazi: {
+    eyebrow: "東方雙核互參・氣候結構 × 宮位人事",
+    comparisonTitle: "八字 vs 紫微：八字看「五行強弱與大運氣候」，紫微看「十二宮人事細節」",
+    comparisonNote:
+      "八字四參合定出你的喜用五行與人生大運節奏，紫微斗數則補齊具體事件發生的宮位（官祿、財帛、夫妻、田宅），兩者交叉比對準確度最高。",
+    links: [
+      { target: "ziwei", title: "紫微斗數", badge: "宮位互參", reason: "對照八字格局與紫微命遷財官四化飛星" },
+      { target: "kline", title: "運勢 K 線", badge: "大運走勢", reason: "將八字大運流年化為 45 年視覺化趨勢曲線" },
+      { target: "tools", title: "奇門風水", badge: "喜用落地", reason: "將八字喜用五行直接對應到居家與辦公九宮方位" },
+    ],
+  },
+  ziwei: {
+    eyebrow: "東方雙核互參・十二宮星曜 × 五行調候",
+    comparisonTitle: "紫微 vs 八字：紫微精於「人際宮位與四化引動」，八字精於「五行平衡與體質」",
+    comparisonNote:
+      "紫微流年化忌或疊沖宮位能精準點出壓力來源；回到八字確認喜用調候，或前往雙人合盤檢視紫微四化互飛，可快速找到化解路徑。",
+    links: [
+      { target: "bazi", title: "八字姓名", badge: "五行底盤", reason: "從四參合喜用神與窮通調候確認整體承載力" },
+      { target: "compat", title: "雙人合盤", badge: "四化互飛", reason: "檢視你與伴侶／合夥人的紫微四化互飛影響" },
+      { target: "cross", title: "東西論證", badge: "跨脈對照", reason: "比對紫微宮位訊號與西洋星盤是否同頻共振" },
+    ],
+  },
+  natal: {
+    eyebrow: "西方星曆互參・心理原型 × 身體決策機制",
+    comparisonTitle: "西洋星盤 vs 人類圖：星盤看「行星性格與流年行運」，人類圖看「身體決策開關」",
+    comparisonNote:
+      "西洋星盤（含七政四餘、ACG 地理占星與印度吠陀）描繪你的心理動機與天時行運；人類圖則以同一套 NASA 星曆精算你的類型、策略與內在權威。",
+    links: [
+      { target: "humandesign", title: "人類圖", badge: "同源星曆", reason: "用同一出生星曆解碼 64 閘門與身體決策權威" },
+      { target: "tarot", title: "偉特塔羅", badge: "原型共鳴", reason: "對照本命太陽／月亮與塔羅靈魂牌、卡巴拉路徑" },
+      { target: "cross", title: "東西論證", badge: "東西對照", reason: "看星盤天頂與八字官祿格局是否指向同一賽道" },
+    ],
+  },
+  humandesign: {
+    eyebrow: "西方星曆互參・能量藍圖 × 原型覺察",
+    comparisonTitle: "人類圖 vs 西洋星盤：人類圖給出「何時該回應／等待」，星盤指出「舞台與領域」",
+    comparisonNote:
+      "人類圖強調去制約與回歸內在權威；若想了解這套能量在具體流年、地理方位或人際相處上如何顯化，可搭配西洋星盤與人生專論交叉閱讀。",
+    links: [
+      { target: "natal", title: "西洋星盤", badge: "星盤全貌", reason: "檢視行星相位、水星逆行雷達與 ACG 地理優勢區" },
+      { target: "personal", title: "人生專論", badge: "日常實踐", reason: "看內在權威與非我警訊如何落地於事業與感情" },
+      { target: "cross", title: "東西論證", badge: "十脈合參", reason: "比對人類圖通道天賦與東方八字紫微的共通強項" },
+    ],
+  },
+  tarot: {
+    eyebrow: "三大占決互參・塔羅 × 盧恩 × 六爻比較",
+    comparisonTitle: "該用塔羅、盧恩還是六爻？心理脈絡選塔羅、直覺核心選盧恩、是非應期選六爻",
+    comparisonNote:
+      "偉特塔羅（78 張實圖＋3D 卡巴拉）擅長拆解關係心理、潛意識阻礙與多層次局勢；若想用更精煉的北歐直覺符文或東方易理吉凶交叉印證同一題，可直接切換下方獨立工具。",
+    links: [
+      { target: "runes", title: "盧恩符文", badge: "北歐直覺", reason: "獨立 24 古弗薩克符文占卜、合體盧恩與水晶手鍊" },
+      { target: "liuyao", title: "六爻梅花", badge: "東方吉凶", reason: "用京房六爻／梅花易數檢驗明確成敗與應期時間" },
+      { target: "natal", title: "西洋星盤", badge: "元素同源", reason: "對照塔羅火土風水元素與個人星盤本命配置" },
+    ],
+  },
+  runes: {
+    eyebrow: "三大占決互參・盧恩 × 塔羅 × 五行能量",
+    comparisonTitle: "盧恩符文 vs 偉特塔羅：盧恩直指「行動核心與能量符印」，塔羅展開「完整情節與心理層次」",
+    comparisonNote:
+      "北歐古弗薩克 24 符文、生命靈數與合體盧恩／水晶手鍊已獨立成專屬工坊，並自動同步你的八字喜用五行；若需深入剖析人物心境細節，可前往偉特塔羅互參。",
+    links: [
+      { target: "tarot", title: "偉特塔羅", badge: "細節脈絡", reason: "以 78 張牌陣與榮格原型展開更細膩的局勢分析" },
+      { target: "bazi", title: "八字姓名", badge: "五行同步", reason: "檢視系統已自動帶入水晶手鍊與符文的喜用五行" },
+      { target: "liuyao", title: "六爻梅花", badge: "東方印證", reason: "以東方易卦交叉確認重大決策的吉凶與時機" },
+    ],
+  },
+  liuyao: {
+    eyebrow: "東方占決與空間互參・易理起卦 × 奇門局勢",
+    comparisonTitle: "六爻梅花 vs 奇門風水：六爻擅長「單一事件成敗與應期」，奇門擅長「方位策略與主客博弈」",
+    comparisonNote:
+      "京房六爻、梅花易數與大六壬專注於「這件事會不會成、何時有結果」；若已確定要行動，可接著前往「奇門風水」挑選有利方位，或以「偉特塔羅」補充對方的心理動機。",
+    links: [
+      { target: "tools", title: "奇門風水", badge: "時空策略", reason: "排奇門遁甲 81 格與九宮飛星，找最佳談判與行動方位" },
+      { target: "tarot", title: "偉特塔羅", badge: "心理互參", reason: "補充事件背後的雙方心理狀態與潛在盲點" },
+      { target: "runes", title: "盧恩符文", badge: "直覺能量", reason: "抽取北歐神諭石取得精煉的行動心法" },
+    ],
+  },
+  kline: {
+    eyebrow: "時間軸與決策互參・長線十年 × 短期擇吉",
+    comparisonTitle: "運勢 K 線 vs 擇吉占決：K 線看「45 年宏觀主升段與築底期」，擇吉看「未來 7 天精準落點」",
+    comparisonNote:
+      "先從 45 年 K 線確認目前處於擴張年還是蓄勢年，再回到「八字姓名」看大運細節，或前往「雙人合盤」生成未來 7 日專屬吉日吉時表。",
+    links: [
+      { target: "bazi", title: "八字姓名", badge: "大運原典", reason: "深入檢視各步大運干支與四參合喜忌交互作用" },
+      { target: "compat", title: "雙人合盤", badge: "7 日擇吉", reason: "結合個人喜用神算出未來 7 天簽約／行動吉日吉時" },
+      { target: "personal", title: "人生專論", badge: "流月節奏", reason: "對照今年 12 流月進攻月與風控守成月清單" },
+    ],
+  },
+  compat: {
+    eyebrow: "關係與空間互參・三脈合盤 × 陽宅共居",
+    comparisonTitle: "雙人合盤獨立工坊：融合「八字五行互補 × 紫微四化互飛 × 西洋比較盤」三脈交叉評分",
+    comparisonNote:
+      "合盤已獨立為專屬頁面（含伴侶／事業／全維度三視角與未來 7 日擇吉）；若雙方準備同居或合資設辦公室，可接著至「奇門風水」核對空間方位。",
+    links: [
+      { target: "personal", title: "人生專論", badge: "關係原型", reason: "回看個人「親密關係與長期相處協議」專論" },
+      { target: "tools", title: "奇門風水", badge: "共居方位", reason: "檢視居家九宮飛星、陽宅卦象與辦公室吉方" },
+      { target: "tarot", title: "偉特塔羅", badge: "關係占卜", reason: "針對雙方當下具體互動卡點抽牌釐清盲點" },
+    ],
+  },
+  tools: {
+    eyebrow: "空間與局勢互參・風水羅盤 × 奇門 81 格",
+    comparisonTitle: "奇門風水專注「空間方位與時局策略」：雙人合盤已拆分至獨立頁面",
+    comparisonNote:
+      "本頁整合玄空九宮飛星 24 山實景羅盤、易經陽宅卦象與奇門遁甲拆補轉盤 81 格；若需評估伴侶／合夥人適配度或未來 7 日擇吉，請直接點下方前往獨立「雙人合盤」。",
+    links: [
+      { target: "compat", title: "雙人合盤", badge: "獨立工坊", reason: "前往獨立三脈雙人合盤與未來 7 日個人化擇吉表" },
+      { target: "liuyao", title: "六爻梅花", badge: "一事一占", reason: "針對搬家、裝修或談判成敗起六爻／梅花卦" },
+      { target: "bazi", title: "八字姓名", badge: "喜用校準", reason: "核對羅盤所採用的個人本命喜用五行與忌神" },
+    ],
+  },
+};
+
+interface RelatedModulesStripProps {
+  activeTab: TabKey;
+  onNavigate: (tab: TabKey) => void;
+}
+
+/**
+ * GENSHU Cross-Module Related Navigation & Comparison Strip
+ * Provides contextual comparison cues and 1-click cross-links between related systems
+ * after separating independent tools (e.g. Tarot vs Runes, Compat vs FengShui/Qimen).
+ */
+export function RelatedModulesStrip({ activeTab, onNavigate }: RelatedModulesStripProps) {
+  const spec = MODULE_RELATIONS[activeTab];
+  if (!spec) return null;
+
+  return (
+    <section
+      aria-label="相關系統導覽與比較"
+      className="surface-card rounded-xl border border-[var(--border-subtle)] p-4 sm:p-5 space-y-3.5 mt-6 no-print"
+    >
+      <div className="flex flex-wrap items-start justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)]/75">
+        <div className="space-y-1 min-w-0">
+          <div className="flex items-center gap-1.5 text-[10.5px] font-mono tracking-[0.14em] text-[var(--text-muted)] uppercase">
+            <Scale className="w-3.5 h-3.5 tone-brand shrink-0" />
+            <span>{spec.eyebrow}</span>
+          </div>
+          <h3 className="font-serif-editorial font-bold text-sm sm:text-[15px] text-[var(--text-main)] leading-snug">
+            {spec.comparisonTitle}
+          </h3>
+        </div>
+        <span className="pill-brand text-[10.5px] shrink-0">跨脈互參導覽</span>
+      </div>
+
+      <p className="reading-well rounded-lg px-3.5 py-2.5 text-[12.5px] sm:text-[13px] leading-[1.78] text-[var(--text-secondary)]">
+        {spec.comparisonNote}
+      </p>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        {spec.links.map((item) => (
+          <button
+            key={item.target}
+            type="button"
+            onClick={() => onNavigate(item.target)}
+            className="group text-left surface-elevated hover:border-[var(--accent-brand)]/55 rounded-xl p-3 border border-[var(--border-subtle)] transition-colors cursor-pointer flex flex-col justify-between gap-2"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-serif-editorial font-bold text-[13px] text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors inline-flex items-center gap-1.5">
+                {item.target === "tools" || item.target === "runes" ? (
+                  <Compass className="w-3.5 h-3.5 tone-gold shrink-0" />
+                ) : (
+                  <Layers className="w-3.5 h-3.5 tone-brand shrink-0" />
+                )}
+                {item.title}
+              </span>
+              <span className="inline-flex items-center gap-1 shrink-0">
+                <span className="tag-neutral text-[10px] px-1.5 py-0.5 rounded">{item.badge}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-brand)] transition-colors" />
+              </span>
+            </div>
+            <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)] group-hover:text-[var(--text-secondary)] transition-colors">
+              {item.reason}
+            </p>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}

@@ -8,6 +8,7 @@ import {
   Coins,
   Compass,
   Fingerprint,
+  HeartHandshake,
   HelpCircle,
   LayoutGrid,
   Layers,
@@ -16,6 +17,7 @@ import {
   Orbit,
   Scale,
   ScrollText,
+  Sparkles,
   Sun,
   TrendingUp,
   UserCheck,
@@ -31,9 +33,11 @@ export type TabKey =
   | "ziwei"
   | "natal"
   | "humandesign"
-  | "kline"
   | "tarot"
+  | "runes"
   | "liuyao"
+  | "kline"
+  | "compat"
   | "tools";
 
 export interface NavItemConfig {
@@ -45,7 +49,7 @@ export interface NavItemConfig {
 }
 
 export interface NavGroupConfig {
-  id: "manual" | "east" | "west" | "practice";
+  id: "manual" | "east" | "west" | "oracle" | "practice";
   code: string;
   group: string;
   subtitle: string;
@@ -134,10 +138,39 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     ],
   },
   {
-    id: "practice",
+    id: "oracle",
     code: "04",
-    group: "行運占決・合盤工坊",
-    subtitle: "時間軸推演・一事一占・雙人與空間",
+    group: "即時占決・東西卜筮",
+    subtitle: "獨立占卜工具・塔羅 × 盧恩 × 易卦互參",
+    items: [
+      {
+        key: "tarot",
+        label: "偉特塔羅",
+        shortLabel: "塔羅",
+        desc: "78 張實圖塔羅・榮格原型・3D 卡巴拉生命之樹",
+        icon: Wand2,
+      },
+      {
+        key: "runes",
+        label: "盧恩符文",
+        shortLabel: "盧恩",
+        desc: "北歐古弗薩克 24 符文・合體盧恩・水晶手鍊工坊",
+        icon: Sparkles,
+      },
+      {
+        key: "liuyao",
+        label: "六爻梅花",
+        shortLabel: "六爻",
+        desc: "京房六爻・梅花易數・大六壬三傳十二將",
+        icon: Coins,
+      },
+    ],
+  },
+  {
+    id: "practice",
+    code: "05",
+    group: "行運合盤・奇門風水",
+    subtitle: "大運時間軸・雙人三脈合盤・空間局勢",
     items: [
       {
         key: "kline",
@@ -147,24 +180,17 @@ export const NAV_GROUPS: NavGroupConfig[] = [
         icon: TrendingUp,
       },
       {
-        key: "tarot",
-        label: "塔羅盧恩",
-        shortLabel: "塔羅",
-        desc: "78 張實圖塔羅・3D 卡巴拉・靈數盧恩工坊",
-        icon: Wand2,
-      },
-      {
-        key: "liuyao",
-        label: "六爻梅花",
-        shortLabel: "六爻",
-        desc: "京房六爻・梅花易數・大六壬三傳十二將",
-        icon: Coins,
+        key: "compat",
+        label: "雙人合盤",
+        shortLabel: "合盤",
+        desc: "八字 × 紫微飛星 × 西洋比較盤・未來 7 日擇吉",
+        icon: HeartHandshake,
       },
       {
         key: "tools",
-        label: "合盤・奇門風水",
-        shortLabel: "合盤風水",
-        desc: "三脈雙人深度合盤・奇門 81 格・玄空陽宅羅盤",
+        label: "奇門風水",
+        shortLabel: "奇門風水",
+        desc: "玄空九宮飛星羅盤・陽宅卦象・奇門遁甲 81 格",
         icon: Compass,
       },
     ],
@@ -189,7 +215,7 @@ const MOBILE_PRIMARY_TABS: {
   { key: "natal", shortLabel: "西方", matchKeys: ["natal", "humandesign"], icon: Orbit },
 ];
 
-const DRAWER_MATCH_KEYS: TabKey[] = ["kline", "tarot", "liuyao", "tools"];
+const DRAWER_MATCH_KEYS: TabKey[] = ["tarot", "runes", "liuyao", "kline", "compat", "tools"];
 
 export function MobileBottomNav({
   activeTab,
