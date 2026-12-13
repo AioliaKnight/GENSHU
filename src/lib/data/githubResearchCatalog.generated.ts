@@ -1219,4 +1219,77 @@ export const DISCOVERED_GITHUB_REPOS: DiscoveredGitHubRepo[] = [
     "description": "Open-source Next.js 16 Vedic astrology Kundli application with Panchangam, Vimshottari Dasha/Antardasha and Ashtakoot matching.",
     "htmlUrl": "https://github.com/RoxyAPI/jyotish-vedic-astrology-app"
   }
+  ,
+  {
+    "repo": "Johnson-Jia/ziwei-bazi-reading",
+    "topic": "八字紫微與四參合定用",
+    "stars": 120,
+    "pushedAt": "2026-12-10",
+    "language": "TypeScript",
+    "description": "Dual-system ZiWei (iztro) + BaZi (tyme4ts) skill featuring BAZI_SIHE 4-factor YongShen verification (Strength, Pattern, Climate, Flow) and constructive reframing.",
+    "htmlUrl": "https://github.com/Johnson-Jia/ziwei-bazi-reading"
+  },
+  {
+    "repo": "hhszzzz/taibu",
+    "topic": "MCP 2026 命理工具協議",
+    "stars": 95,
+    "pushedAt": "2026-12-11",
+    "language": "TypeScript",
+    "description": "Unified Chinese & Western metaphysics MCP 2026-07-28 server sharing canonical core manifest across HTTP and stdio transports.",
+    "htmlUrl": "https://github.com/hhszzzz/taibu"
+  },
+  {
+    "repo": "openfate-ai/openfate-mcp",
+    "topic": "MCP 2026 命理工具協議",
+    "stars": 88,
+    "pushedAt": "2026-12-09",
+    "language": "TypeScript",
+    "description": "Local MCP server for BaZi, ZiWei (83 patterns) and Western astrology (36 chart shapes) with structured evidence pointers.",
+    "htmlUrl": "https://github.com/openfate-ai/openfate-mcp"
+  },
+  {
+    "repo": "LouisLin0723/ziwei-bench",
+    "topic": "紫微斗數與演算法評測",
+    "stars": 64,
+    "pushedAt": "2026-12-10",
+    "language": "JavaScript",
+    "description": "Deterministic Zi Wei Dou Shu chart calculator benchmark with 1,200 fixed tasks and 576 school-convention combinations.",
+    "htmlUrl": "https://github.com/LouisLin0723/ziwei-bench"
+  },
+  {
+    "repo": "arcanascore/awesome-astrology-skills",
+    "topic": "MCP 2026 命理工具協議",
+    "stars": 72,
+    "pushedAt": "2026-12-10",
+    "language": "Markdown",
+    "description": "Curated 2026 directory of AI Agent Skills (SKILL.md) and MCP servers across Western, Vedic, Tarot, BaZi, ZiWei, Qimen and Human Design.",
+    "htmlUrl": "https://github.com/arcanascore/awesome-astrology-skills"
+  },
+  {
+    "repo": "swisseph-js/swisseph",
+    "topic": "西洋與印度占星",
+    "stars": 110,
+    "pushedAt": "2026-11-28",
+    "language": "TypeScript",
+    "description": "Modern type-safe TypeScript wrapper for Swiss Ephemeris supporting both Node.js and browser WASM astronomical calculations.",
+    "htmlUrl": "https://github.com/swisseph-js/swisseph"
+  },
+  {
+    "repo": "AstroDraw/AstroChart",
+    "topic": "西洋與印度占星",
+    "stars": 425,
+    "pushedAt": "2026-10-15",
+    "language": "TypeScript",
+    "description": "Zero-dependency TypeScript SVG library for rendering Radix, Transit and Synastry astrological wheels.",
+    "htmlUrl": "https://github.com/AstroDraw/AstroChart"
+  },
+  {
+    "repo": "limcheekin/qishui",
+    "topic": "奇門風水與九宮教學",
+    "stars": 42,
+    "pushedAt": "2026-09-20",
+    "language": "JavaScript",
+    "description": "Interactive Houtian BaGua Nine-Palace web app with toggleable Qimen Eight Gates and 24-Mountain FengShui overlays.",
+    "htmlUrl": "https://github.com/limcheekin/qishui"
+  }
 ];

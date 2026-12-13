@@ -411,6 +411,7 @@ export interface BaziResult {
   citations: ClassicalCitation[];
   daYun: DaYunItem[];
   fortuneKLine: FortuneKLinePoint[];
+  siheAudit?: import("./engines/baziSiheEngine").BaziSiheAudit;
 }
 
 export interface ZiWeiPalaceView {

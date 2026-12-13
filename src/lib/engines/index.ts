@@ -8,6 +8,7 @@ export * from "./trueSolarTime";
 
 // 2. Eastern Classical Metaphysics
 export * from "./baziEngine";
+export * from "./baziSiheEngine";
 export * from "./ziweiEngine";
 export * from "./nameologyEngine";
 export * from "./liuyaoEngine";

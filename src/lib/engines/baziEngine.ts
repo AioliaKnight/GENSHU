@@ -1,3 +1,4 @@
+import { evaluateBaziSihe } from "./baziSiheEngine";
 import { Solar } from "lunar-typescript";
 import type {
   AnnualTransitProfile,
@@ -1885,5 +1886,15 @@ export function calculateBazi(input: BirthInput): BaziResult {
     citations,
     daYun,
     fortuneKLine,
+    siheAudit: evaluateBaziSihe({
+      dayElement: dmEl,
+      monthBranch: pillars[1]?.zhi || "寅",
+      strengthLabel,
+      strengthScore,
+      patternName: pattern.name,
+      xiYong,
+      jiShen,
+      elements,
+    }),
   };
 }

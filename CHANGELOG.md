@@ -5,6 +5,10 @@
 ## [Unreleased]
 
 ### Upgraded & Redesigned
+- **GitHub 2026 熱門命理與 MCP 開源架構升級 (`baziSiheEngine.ts`, `BaziSiheAuditCard.tsx`, `mcp/manifest.ts`, `api/mcp/route.ts`, `conventions.ts`)**：
+  - **八字「四參合定用複核（`BAZI_SIHE`）」引擎與正向轉化卡**（參考 `Johnson-Jia/ziwei-bazi-reading`）：獨立評估「旺衰平衡 × 格局成敗 × 窮通調候 × 五行流通」四大古典維度，自動偵測並透明揭示「旺衰派 vs 調候派」學派分歧，並為壓力五行提供反宿命論的現代轉化路徑。
+  - **2026 MCP 協議與商業開發者統一端點（`/api/mcp`）**（參考 `hhszzzz/taibu`、`openfate-ai/openfate-mcp`）：實作單一真相來源工具清單（`mingli_analyze_full`、`mingli_bazi_sihe`、`mingli_compatibility`、`mingli_auspicious_days`、`mingli_kb_search`、`mingli_conventions`），同時支援 `GET` 探索清單與 `POST` JSON-RPC 2.0（`initialize` / `tools/list` / `tools/call`），讓 Web UI、商業 B2B 與 Claude／Cursor AI Agent 共用同一套確定性引擎。
+  - **科學排盤慣例白皮書註冊表（`conventions.ts`）**（參考 `LouisLin0723/ziwei-bench`）：公開真太陽時歷史 DST、立春換年、四參合定用、紫微飛星、西洋回歸／印度恆星黃道與人類圖 88° 設計日演算慣例；同步擴充 GitHub 開源研究目錄至 95 座專案，新增第 26 項自動化回歸測試（`26/26` 通過）。
 - **品牌化、商業化與專業化全面升級：「人類原廠使用說明書」核心架構落地 (`brand.ts`, `HumanManualCard.tsx`, `CommercialInfoModal.tsx`, `entitlements.ts`, `layout.tsx`, `README.md`)**：
   - 建立 `src/lib/brand.ts` 單一品牌真相來源：完整確立「天文曆法科學實算 × 44 座古典原典考證 × 東西共通與矛盾交叉論證 × 人類原廠使用說明書」四大品牌支柱與反宿命論專業承諾。
   - 於全盤總論首屏實作 **`HumanManualCard.tsx`（「人類原廠使用說明書」出廠規格卡）**：將用戶實算十脈命盤轉譯為「01 出廠硬體規格（核心天賦）」、「02 最佳運行環境（省力設定）」、「03 過熱警訊與排錯（盲點覺察）」與「04 東西共通 × 矛盾修煉題」，直覺呈現高確信度共通天賦與可提升心靈層次的東西方張力修煉場。

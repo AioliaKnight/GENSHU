@@ -865,6 +865,34 @@ await test("25. Brand Identity, Human Manual Positioning & Zero Stale Commercial
   assert.ok(KB_MANIFEST.dbFileCount >= 40, "KB manifest must track 40+ classical DB modules");
 });
 
+await test("26. GitHub 2026 Architecture Upgrade: BaZi 4-Factor SiHe Audit, MCP 2026 Executor & Transparent Conventions", async () => {
+  const { calculateBazi } = await import("@/lib/engines/baziEngine");
+  const { MCP_TOOLS_MANIFEST, executeMcpTool } = await import("@/lib/mcp/manifest");
+  const { CALCULATION_CONVENTIONS } = await import("@/lib/conventions");
+
+  const bz = calculateBazi(sampleInput);
+  assert.ok(Boolean(bz.siheAudit), "BaZi engine must compute BAZI_SIHE 4-factor audit");
+  assert.equal(bz.siheAudit.fourFactors.length, 4, "BAZI_SIHE must evaluate all 4 classical factors");
+  assert.equal(bz.siheAudit.finalYongShen.length, 2, "BAZI_SIHE must output 2 ranked YongShen elements");
+  assert.ok(
+    bz.siheAudit.constructiveReframing.actionableShift.length > 10,
+    "BAZI_SIHE must provide constructive reframing guidance"
+  );
+
+  // Verify MCP 2026 unified manifest & live deterministic tool execution
+  assert.equal(MCP_TOOLS_MANIFEST.length, 6, "MCP manifest must expose all 6 canonical tools");
+  const convRes = executeMcpTool("mingli_conventions", {});
+  assert.equal(convRes.conventions.length, CALCULATION_CONVENTIONS.length);
+  const siheRes = executeMcpTool("mingli_bazi_sihe", {
+    date: "1992-08-18",
+    time: "09:30",
+    gender: "male",
+  });
+  assert.ok(Boolean(siheRes.siheAudit && siheRes.pillars.length === 4), "MCP mingli_bazi_sihe must return 4 pillars + siheAudit");
+  const kbRes = executeMcpTool("mingli_kb_search", { query: "紫微", limit: 5 });
+  assert.ok(kbRes.totalDbModules >= 44, "MCP KB search must report 44+ DB modules");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);
