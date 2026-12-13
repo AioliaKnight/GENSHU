@@ -16,6 +16,7 @@ import {
   BookmarkPlus,
   Calendar,
   Check,
+  ChevronDown,
   Clock,
   Copy,
   Crown,
@@ -256,6 +257,10 @@ export function BirthProfileForm({
   const [manualDateError, setManualDateError] = useState<string | null>(null);
   const [manualTimeInput, setManualTimeInput] = useState("");
   const [manualTimeError, setManualTimeError] = useState<string | null>(null);
+  const [showDateDropdowns, setShowDateDropdowns] = useState(false);
+  const [showTimeDropdowns, setShowTimeDropdowns] = useState(false);
+  const nativeDateRef = useRef<HTMLInputElement | null>(null);
+  const nativeTimeRef = useRef<HTMLInputElement | null>(null);
   const [quickEditId, setQuickEditId] = useState<string | null>(null);
   const [quickEditName, setQuickEditName] = useState("");
   const [quickEditDate, setQuickEditDate] = useState("");
@@ -841,138 +846,184 @@ export function BirthProfileForm({
                 </div>
               </div>
 
-              {/* Decade Quick Jump Chips */}
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar text-[11px]">
-                <span className="text-[var(--text-muted)] shrink-0 font-semibold">年代快跳：</span>
-                {[1965, 1975, 1985, 1990, 1995, 2000, 2005].map((y) => (
-                  <button
-                    key={y}
-                    type="button"
-                    onClick={() => handleYearOrMonthChange(y, state.month)}
-                    className={`px-2.5 py-1 rounded-full shrink-0 cursor-pointer transition-colors ${
-                      Math.abs(state.year - y) <= 2
-                        ? "pill-gold font-bold"
-                        : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                    }`}
-                  >
-                    {y}（民{y - 1911}）
-                  </button>
-                ))}
-              </div>
+              {/* Unified Birth Date Combo Field: Direct Keyboard Typing + Integrated Picker in ONE Field */}
+              <div className="space-y-2">
+                <div
+                  className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 mingli-field transition-all ${
+                    manualDateError ? "border-[var(--accent-cinnabar)]" : ""
+                  }`}
+                >
+                  <input
+                    type="text"
+                    inputMode="text"
+                    value={manualDateInput}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setManualDateInput(val);
+                      setManualDateError(null);
+                      const parsed = parseManualBirthDate(val, state.calendarType);
+                      if (parsed && (val.length >= 8 || /[-/.]/.test(val))) {
+                        onChange({ year: parsed.year, month: parsed.month, day: parsed.day });
+                      }
+                    }}
+                    onBlur={() => applyManualDateText(manualDateInput)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        applyManualDateText(manualDateInput);
+                      }
+                    }}
+                    placeholder="輸入 1992-08-18、19920818 或 民81/8/18"
+                    aria-label="出生日期（可手動輸入或點右側日曆選取）"
+                    className="flex-1 min-w-0 bg-transparent py-1 text-sm font-mono font-bold text-[var(--text-main)] focus:outline-none"
+                  />
 
-              {/* Manual Keyboard Date Input + Native Calendar Quick-Picker */}
-              <div className="surface-elevated rounded-xl p-2.5 space-y-1.5 border border-[var(--border-subtle)]/80">
-                <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                  <div className="flex-1 flex items-center gap-1.5">
-                    <input
-                      type="text"
-                      inputMode="text"
-                      value={manualDateInput}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        setManualDateInput(val);
-                        setManualDateError(null);
-                        const parsed = parseManualBirthDate(val, state.calendarType);
-                        if (parsed && (val.length >= 8 || /[-/.]/.test(val))) {
-                          onChange({ year: parsed.year, month: parsed.month, day: parsed.day });
-                        }
-                      }}
-                      onBlur={() => applyManualDateText(manualDateInput)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") {
-                          e.preventDefault();
-                          applyManualDateText(manualDateInput);
-                        }
-                      }}
-                      placeholder="手動輸入生日：1992-08-18、19920818 或 民81/8/18"
-                      aria-label="手動輸入出生日期"
-                      className="flex-1 min-w-0 rounded-lg px-2.5 py-1.5 text-xs font-mono font-semibold mingli-field"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => applyManualDateText(manualDateInput)}
-                      className="px-2.5 py-1.5 rounded-lg pill-gold text-[11px] font-bold cursor-pointer shrink-0"
-                    >
-                      套用
-                    </button>
-                  </div>
+                  {/* Live ROC / Lunar Reference Tag */}
+                  <span className="hidden xs:inline-flex items-center px-2 py-0.5 rounded-md surface-card border border-[var(--border-subtle)] text-[10.5px] font-semibold tone-gold shrink-0">
+                    {state.calendarType === "lunar"
+                      ? `${state.isLeapMonth ? "閏" : ""}${LUNAR_MONTH_NAMES[state.month - 1]}${safeDay}日`
+                      : `民${state.year - 1911}年`}
+                  </span>
+
+                  {/* Integrated Native Calendar Picker Icon (Solar Mode) */}
                   {state.calendarType === "solar" && (
-                    <input
-                      type="date"
-                      min="1926-01-01"
-                      max="2026-12-31"
-                      value={currentDateStr}
-                      onChange={(e) => {
-                        if (e.target.value) applyManualDateText(e.target.value);
-                      }}
-                      aria-label="日曆快選出生日期"
-                      className="sm:w-36 rounded-lg px-2 py-1.5 text-xs font-mono mingli-field cursor-pointer"
-                    />
+                    <div className="relative shrink-0">
+                      <input
+                        ref={nativeDateRef}
+                        type="date"
+                        min="1926-01-01"
+                        max="2026-12-31"
+                        value={currentDateStr}
+                        onChange={(e) => {
+                          if (e.target.value) applyManualDateText(e.target.value);
+                        }}
+                        aria-label="開啟日曆選取出生日期"
+                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                      />
+                      <button
+                        type="button"
+                        tabIndex={-1}
+                        onClick={() => {
+                          try {
+                            nativeDateRef.current?.showPicker?.();
+                          } catch {
+                            nativeDateRef.current?.focus();
+                          }
+                        }}
+                        className="w-8 h-8 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] flex items-center justify-center text-[var(--text-secondary)] hover:tone-brand transition-colors cursor-pointer"
+                        title="點選日曆快速挑選"
+                      >
+                        <Calendar className="w-4 h-4" />
+                      </button>
+                    </div>
                   )}
+
+                  {/* Optional Year/Month/Day Fine-Selector Toggle */}
+                  <button
+                    type="button"
+                    onClick={() => setShowDateDropdowns((v) => !v)}
+                    aria-expanded={showDateDropdowns || state.calendarType === "lunar"}
+                    className={`h-8 px-2 rounded-lg border text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0 ${
+                      showDateDropdowns || state.calendarType === "lunar"
+                        ? "pill-brand border-[var(--accent-brand)]/40"
+                        : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                    title="展開／收合年月日選單"
+                  >
+                    <span>細選</span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform ${
+                        showDateDropdowns || state.calendarType === "lunar" ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
                 </div>
+
                 {manualDateError ? (
-                  <p className="text-[10.5px] tone-cinnabar font-medium">{manualDateError}</p>
+                  <p className="text-[11px] tone-cinnabar font-medium px-0.5">{manualDateError}</p>
                 ) : (
-                  <p className="text-[10.5px] text-[var(--text-muted)]">
-                    支援直接鍵盤輸入（西元 <span className="font-mono">1992-08-18</span> / <span className="font-mono">19920818</span> 或民國 <span className="font-mono">民81/8/18</span>），與下方選單即時連動。
+                  <p className="text-[10.5px] text-[var(--text-muted)] px-0.5">
+                    同欄支援鍵盤直打（如 <span className="font-mono">19920818</span>、<span className="font-mono">民81/8/18</span>）或點右側日曆／細選挑日。
                   </p>
                 )}
-              </div>
 
-              <div className="grid grid-cols-3 gap-2.5">
-                <div className="space-y-1">
-                  <label className="text-[11px] font-semibold text-[var(--text-muted)]">
-                    {state.calendarType === "lunar" ? "農曆年份" : "西元 / 民國年"}
-                  </label>
-                  <select
-                    value={state.year}
-                    onChange={(e) => handleYearOrMonthChange(Number(e.target.value), state.month)}
-                    className="w-full rounded-xl px-2.5 py-2.5 text-sm font-semibold mingli-field"
-                  >
-                    {YEARS.map((y) => (
-                      <option key={y} value={y}>
-                        {y}年 {y >= 1912 ? `(民${y - 1911})` : ""}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                {/* Collapsible Year / Month / Day Selectors (Auto-open for Lunar, On-Demand for Solar) */}
+                {(showDateDropdowns || state.calendarType === "lunar") && (
+                  <div className="grid grid-cols-3 gap-2 pt-1 animate-modal-fade">
+                    <div className="space-y-1">
+                      <label className="text-[10.5px] font-semibold text-[var(--text-muted)]">
+                        {state.calendarType === "lunar" ? "農曆年份" : "西元 / 民國年"}
+                      </label>
+                      <select
+                        value={state.year}
+                        onChange={(e) => handleYearOrMonthChange(Number(e.target.value), state.month)}
+                        className="w-full rounded-xl px-2.5 py-2 text-xs sm:text-sm font-semibold mingli-field"
+                      >
+                        {YEARS.map((y) => (
+                          <option key={y} value={y}>
+                            {y}年 {y >= 1912 ? `(民${y - 1911})` : ""}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
 
-                <div className="space-y-1">
-                  <label className="text-[11px] font-semibold text-[var(--text-muted)]">
-                    {state.calendarType === "lunar" ? "農曆月份" : "月份"}
-                  </label>
-                  <select
-                    value={state.month}
-                    onChange={(e) => handleYearOrMonthChange(state.year, Number(e.target.value))}
-                    className="w-full rounded-xl px-2.5 py-2.5 text-sm font-semibold mingli-field"
-                  >
-                    {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
-                      <option key={m} value={m}>
-                        {state.calendarType === "lunar"
-                          ? `${state.isLeapMonth ? "閏" : ""}${LUNAR_MONTH_NAMES[m - 1]}`
-                          : `${m} 月`}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                    <div className="space-y-1">
+                      <label className="text-[10.5px] font-semibold text-[var(--text-muted)]">
+                        {state.calendarType === "lunar" ? "農曆月份" : "月份"}
+                      </label>
+                      <select
+                        value={state.month}
+                        onChange={(e) => handleYearOrMonthChange(state.year, Number(e.target.value))}
+                        className="w-full rounded-xl px-2.5 py-2 text-xs sm:text-sm font-semibold mingli-field"
+                      >
+                        {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
+                          <option key={m} value={m}>
+                            {state.calendarType === "lunar"
+                              ? `${state.isLeapMonth ? "閏" : ""}${LUNAR_MONTH_NAMES[m - 1]}`
+                              : `${m} 月`}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
 
-                <div className="space-y-1">
-                  <label className="text-[11px] font-semibold text-[var(--text-muted)]">
-                    {state.calendarType === "lunar" ? "農曆日" : "日期"}
-                  </label>
-                  <select
-                    value={safeDay}
-                    onChange={(e) => onChange({ day: Number(e.target.value) })}
-                    className="w-full rounded-xl px-2.5 py-2.5 text-sm font-semibold mingli-field"
-                  >
-                    {Array.from({ length: maxDay }, (_, i) => i + 1).map((d) => (
-                      <option key={d} value={d}>
-                        {state.calendarType === "lunar"
-                          ? `初${d <= 10 ? ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"][d - 1] : d}`
-                          : `${d} 日`}
-                      </option>
-                    ))}
-                  </select>
+                    <div className="space-y-1">
+                      <label className="text-[10.5px] font-semibold text-[var(--text-muted)]">
+                        {state.calendarType === "lunar" ? "農曆日" : "日期"}
+                      </label>
+                      <select
+                        value={safeDay}
+                        onChange={(e) => onChange({ day: Number(e.target.value) })}
+                        className="w-full rounded-xl px-2.5 py-2 text-xs sm:text-sm font-semibold mingli-field"
+                      >
+                        {Array.from({ length: maxDay }, (_, i) => i + 1).map((d) => (
+                          <option key={d} value={d}>
+                            {state.calendarType === "lunar"
+                              ? `初${d <= 10 ? ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"][d - 1] : d}`
+                              : `${d} 日`}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                )}
+
+                {/* Decade Quick Jump Chips */}
+                <div className="flex items-center gap-1.5 overflow-x-auto pt-0.5 pb-0.5 no-scrollbar text-[11px]">
+                  <span className="text-[var(--text-muted)] shrink-0 font-semibold">年代快跳：</span>
+                  {[1965, 1975, 1985, 1990, 1995, 2000, 2005].map((y) => (
+                    <button
+                      key={y}
+                      type="button"
+                      onClick={() => handleYearOrMonthChange(y, state.month)}
+                      className={`px-2.5 py-0.5 rounded-full shrink-0 cursor-pointer transition-colors ${
+                        Math.abs(state.year - y) <= 2
+                          ? "pill-gold font-bold"
+                          : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      {y}（民{y - 1911}）
+                    </button>
+                  ))}
                 </div>
               </div>
             </section>
@@ -1041,11 +1092,15 @@ export function BirthProfileForm({
                   不確定確切出生時辰也沒關係！系統將以午時 (12:00) 推演並自動降權時辰敏感項目，重點呈現<strong>八字三柱、日主強弱、五行喜用與姓名補益</strong>。
                 </div>
               ) : timeMode === "exact" ? (
-                <div className="space-y-2.5">
-                  {/* Manual Keyboard Time Input + Native Time Picker */}
-                  <div className="surface-elevated rounded-xl p-2.5 space-y-1.5 border border-[var(--border-subtle)]/80">
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                      <div className="flex-1 flex items-center gap-1.5">
+                <div className="space-y-2">
+                  {/* Unified Birth Time Combo Field + Live Shichen Conversion */}
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-stretch">
+                    <div className="sm:col-span-7 space-y-1">
+                      <div
+                        className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 mingli-field transition-all ${
+                          manualTimeError ? "border-[var(--accent-cinnabar)]" : ""
+                        }`}
+                      >
                         <input
                           type="text"
                           inputMode="numeric"
@@ -1066,69 +1121,106 @@ export function BirthProfileForm({
                               applyManualTimeText(manualTimeInput);
                             }
                           }}
-                          placeholder="手動輸入時間：09:30、0930 或 21:45"
-                          aria-label="手動輸入出生時間"
-                          className="flex-1 min-w-0 rounded-lg px-2.5 py-1.5 text-xs font-mono font-semibold mingli-field"
+                          placeholder="輸入 09:30 或 0930"
+                          aria-label="出生時間（可手動輸入或點右側時鐘選取）"
+                          className="flex-1 min-w-0 bg-transparent py-1 text-sm font-mono font-bold text-[var(--text-main)] focus:outline-none"
                         />
+
+                        {/* Integrated Native Time Picker Icon */}
+                        <div className="relative shrink-0">
+                          <input
+                            ref={nativeTimeRef}
+                            type="time"
+                            value={currentTimeStr}
+                            onChange={(e) => {
+                              if (e.target.value) applyManualTimeText(e.target.value);
+                            }}
+                            aria-label="開啟時間選取器"
+                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                          />
+                          <button
+                            type="button"
+                            tabIndex={-1}
+                            onClick={() => {
+                              try {
+                                nativeTimeRef.current?.showPicker?.();
+                              } catch {
+                                nativeTimeRef.current?.focus();
+                              }
+                            }}
+                            className="w-8 h-8 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] flex items-center justify-center text-[var(--text-secondary)] hover:tone-brand transition-colors cursor-pointer"
+                            title="點選時間轉盤快速挑選"
+                          >
+                            <Clock className="w-4 h-4" />
+                          </button>
+                        </div>
+
+                        {/* Optional Hour/Minute Fine-Selector Toggle */}
                         <button
                           type="button"
-                          onClick={() => applyManualTimeText(manualTimeInput)}
-                          className="px-2.5 py-1.5 rounded-lg pill-gold text-[11px] font-bold cursor-pointer shrink-0"
+                          onClick={() => setShowTimeDropdowns((v) => !v)}
+                          aria-expanded={showTimeDropdowns}
+                          className={`h-8 px-2 rounded-lg border text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0 ${
+                            showTimeDropdowns
+                              ? "pill-brand border-[var(--accent-brand)]/40"
+                              : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                          }`}
+                          title="展開／收合時分選單"
                         >
-                          套用
+                          <span>細選</span>
+                          <ChevronDown
+                            className={`w-3.5 h-3.5 transition-transform ${
+                              showTimeDropdowns ? "rotate-180" : ""
+                            }`}
+                          />
                         </button>
                       </div>
-                      <input
-                        type="time"
-                        value={currentTimeStr}
-                        onChange={(e) => {
-                          if (e.target.value) applyManualTimeText(e.target.value);
-                        }}
-                        aria-label="快速選取出生時間"
-                        className="sm:w-32 rounded-lg px-2 py-1.5 text-xs font-mono mingli-field cursor-pointer"
-                      />
+                      {manualTimeError && (
+                        <p className="text-[11px] tone-cinnabar font-medium px-0.5">{manualTimeError}</p>
+                      )}
                     </div>
-                    {manualTimeError && (
-                      <p className="text-[10.5px] tone-cinnabar font-medium">{manualTimeError}</p>
-                    )}
+
+                    <div className="sm:col-span-5 surface-elevated rounded-xl px-3.5 py-2 flex flex-col justify-center text-xs">
+                      <span className="text-[10.5px] text-[var(--text-muted)]">對應傳統時辰（經度校正前）</span>
+                      <span className="font-bold tone-gold mt-0.5">
+                        {SHICHEN_BUTTONS[activeShichenIdx]?.label}（{SHICHEN_BUTTONS[activeShichenIdx]?.range}:00）
+                      </span>
+                    </div>
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  <div className="space-y-1">
-                    <label className="text-[11px] font-semibold text-[var(--text-muted)]">出生小時</label>
-                    <select
-                      value={state.hour}
-                      onChange={(e) => onChange({ hour: Number(e.target.value) })}
-                      className="w-full rounded-xl px-3 py-2.5 text-sm font-mono font-semibold mingli-field"
-                    >
-                      {Array.from({ length: 24 }, (_, h) => (
-                        <option key={h} value={h}>
-                          {String(h).padStart(2, "0")} 時
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="space-y-1">
-                    <label className="text-[11px] font-semibold text-[var(--text-muted)]">出生分鐘</label>
-                    <select
-                      value={state.minute}
-                      onChange={(e) => onChange({ minute: Number(e.target.value) })}
-                      className="w-full rounded-xl px-3 py-2.5 text-sm font-mono font-semibold mingli-field"
-                    >
-                      {Array.from({ length: 60 }, (_, m) => (
-                        <option key={m} value={m}>
-                          {String(m).padStart(2, "0")} 分
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="col-span-2 surface-elevated rounded-xl px-3.5 py-2 flex flex-col justify-center text-xs">
-                    <span className="text-[10.5px] text-[var(--text-muted)]">對應傳統時辰（經度校正前）</span>
-                    <span className="font-bold tone-gold mt-0.5">
-                      {SHICHEN_BUTTONS[activeShichenIdx]?.label}（{SHICHEN_BUTTONS[activeShichenIdx]?.range}:00）
-                    </span>
-                  </div>
-                  </div>
+                  {/* Optional Collapsible Hour & Minute Dropdowns */}
+                  {showTimeDropdowns && (
+                    <div className="grid grid-cols-2 gap-2 pt-0.5 animate-modal-fade">
+                      <div className="space-y-1">
+                        <label className="text-[10.5px] font-semibold text-[var(--text-muted)]">出生小時</label>
+                        <select
+                          value={state.hour}
+                          onChange={(e) => onChange({ hour: Number(e.target.value) })}
+                          className="w-full rounded-xl px-3 py-2 text-xs sm:text-sm font-mono font-semibold mingli-field"
+                        >
+                          {Array.from({ length: 24 }, (_, h) => (
+                            <option key={h} value={h}>
+                              {String(h).padStart(2, "0")} 時
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="space-y-1">
+                        <label className="text-[10.5px] font-semibold text-[var(--text-muted)]">出生分鐘</label>
+                        <select
+                          value={state.minute}
+                          onChange={(e) => onChange({ minute: Number(e.target.value) })}
+                          className="w-full rounded-xl px-3 py-2 text-xs sm:text-sm font-mono font-semibold mingli-field"
+                        >
+                          {Array.from({ length: 60 }, (_, m) => (
+                            <option key={m} value={m}>
+                              {String(m).padStart(2, "0")} 分
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
@@ -1539,29 +1631,69 @@ export function BirthProfileForm({
                           className="w-full rounded-lg px-2 py-1.5 text-xs font-semibold mingli-field"
                         />
                         <div className="grid grid-cols-2 gap-1.5">
-                          <input
-                            type="text"
-                            value={quickEditDate}
-                            onChange={(e) => {
-                              setQuickEditDate(e.target.value);
-                              setQuickEditError(null);
-                            }}
-                            placeholder="1992-08-18 / 民81/8/18"
-                            aria-label="快改生日"
-                            className="w-full rounded-lg px-2 py-1.5 text-xs font-mono mingli-field"
-                          />
-                          <input
-                            type="text"
-                            disabled={quickEditUnknownTime}
-                            value={quickEditTime}
-                            onChange={(e) => {
-                              setQuickEditTime(e.target.value);
-                              setQuickEditError(null);
-                            }}
-                            placeholder="09:30 或 0930"
-                            aria-label="快改出生時間"
-                            className="w-full rounded-lg px-2 py-1.5 text-xs font-mono mingli-field disabled:opacity-45"
-                          />
+                          <div className="relative flex items-center rounded-lg mingli-field pr-1">
+                            <input
+                              type="text"
+                              value={quickEditDate}
+                              onChange={(e) => {
+                                setQuickEditDate(e.target.value);
+                                setQuickEditError(null);
+                              }}
+                              placeholder="1992-08-18 / 民81/8/18"
+                              aria-label="快改生日"
+                              className="w-full min-w-0 bg-transparent px-2 py-1.5 text-xs font-mono focus:outline-none"
+                            />
+                            {(p.calendarType || "solar") === "solar" && (
+                              <div className="relative w-6 h-6 shrink-0 flex items-center justify-center text-[var(--text-muted)] hover:tone-brand">
+                                <input
+                                  type="date"
+                                  min="1926-01-01"
+                                  max="2026-12-31"
+                                  value={parseManualBirthDate(quickEditDate, "solar")?.normalized || p.date}
+                                  onChange={(e) => {
+                                    if (e.target.value) {
+                                      setQuickEditDate(e.target.value);
+                                      setQuickEditError(null);
+                                    }
+                                  }}
+                                  aria-label="日曆快選生日"
+                                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                                />
+                                <Calendar className="w-3.5 h-3.5" />
+                              </div>
+                            )}
+                          </div>
+                          <div className={`relative flex items-center rounded-lg mingli-field pr-1 ${quickEditUnknownTime ? "opacity-45" : ""}`}>
+                            <input
+                              type="text"
+                              disabled={quickEditUnknownTime}
+                              value={quickEditTime}
+                              onChange={(e) => {
+                                setQuickEditTime(e.target.value);
+                                setQuickEditError(null);
+                              }}
+                              placeholder="09:30 或 0930"
+                              aria-label="快改出生時間"
+                              className="w-full min-w-0 bg-transparent px-2 py-1.5 text-xs font-mono focus:outline-none"
+                            />
+                            {!quickEditUnknownTime && (
+                              <div className="relative w-6 h-6 shrink-0 flex items-center justify-center text-[var(--text-muted)] hover:tone-brand">
+                                <input
+                                  type="time"
+                                  value={parseManualBirthTime(quickEditTime)?.normalized || p.time || "12:00"}
+                                  onChange={(e) => {
+                                    if (e.target.value) {
+                                      setQuickEditTime(e.target.value);
+                                      setQuickEditError(null);
+                                    }
+                                  }}
+                                  aria-label="時鐘快選出生時間"
+                                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                                />
+                                <Clock className="w-3.5 h-3.5" />
+                              </div>
+                            )}
+                          </div>
                         </div>
                         <div className="flex items-center justify-between gap-2">
                           <label className="inline-flex items-center gap-1.5 text-[10.5px] text-[var(--text-muted)] cursor-pointer">
