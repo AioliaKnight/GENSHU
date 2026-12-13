@@ -179,33 +179,72 @@ export function getHexagramByTrigrams(
 
 export type SixLineSlot = "1" | "0" | "*";
 
+export interface ParsedSixLineResult {
+  slots: SixLineSlot[];
+  movingMask: boolean[]; // Canonical bottom-to-top ([初爻..上爻]), true = 變爻 (老陽9/○ or 老陰6/×)
+  hasMovingFromInput: boolean;
+}
+
 /**
- * Parse a 6-line hexagram query string (e.g. "111000", "陽陽陽陰陰陰", "797686", "⚊⚊⚊⚋⚋⚋", "11*00*")
- * into canonical bottom-to-top 6 slots ([初爻..上爻]).
- * Returns null if the input is not a 6-line pattern (so normal keyword search works unaffected).
+ * Parse a 6-line hexagram query string into canonical bottom-to-top 6 slots + moving-line mask.
+ * Supports:
+ * - Binary / Yang-Yin: "111000", "陽陽陽陰陰陰", "⚊⚊⚊⚋⚋⚋"
+ * - Da Yan 4-numbers: "797686" (7=少陽, 8=少陰, 9=老陽變○, 6=老陰變×)
+ * - Moving symbols: "○"/"O" (老陽變), "×"/"X" (老陰變)
+ * - Wildcards: "*", "?", "."
  */
-export function parseSixLineQuery(
+export function parseSixLineDetailed(
   raw: string,
   order: "bottom-to-top" | "top-to-bottom" = "bottom-to-top"
-): SixLineSlot[] | null {
+): ParsedSixLineResult | null {
   const cleaned = raw.replace(/[\s,，、/|]+/g, "");
   if (!cleaned) return null;
   const chars = Array.from(cleaned);
   if (chars.length !== 6) return null;
 
   const slots: SixLineSlot[] = [];
+  const movingMask: boolean[] = [];
+  let hasMovingFromInput = false;
+
   for (const ch of chars) {
-    if ("179陽阳—⚊+".includes(ch)) {
+    if ("9○O".includes(ch)) {
       slots.push("1");
-    } else if ("068陰阴-⚋_".includes(ch)) {
+      movingMask.push(true);
+      hasMovingFromInput = true;
+    } else if ("6×X".includes(ch)) {
       slots.push("0");
+      movingMask.push(true);
+      hasMovingFromInput = true;
+    } else if ("17陽阳—⚊+".includes(ch)) {
+      slots.push("1");
+      movingMask.push(false);
+    } else if ("08陰阴-⚋_".includes(ch)) {
+      slots.push("0");
+      movingMask.push(false);
     } else if ("*?.".includes(ch)) {
       slots.push("*");
+      movingMask.push(false);
     } else {
       return null;
     }
   }
-  return order === "top-to-bottom" ? slots.reverse() : slots;
+
+  if (order === "top-to-bottom") {
+    slots.reverse();
+    movingMask.reverse();
+  }
+  return { slots, movingMask, hasMovingFromInput };
+}
+
+/**
+ * Backwards-compatible wrapper returning only the 6 canonical bottom-to-top slots.
+ */
+export function parseSixLineQuery(
+  raw: string,
+  order: "bottom-to-top" | "top-to-bottom" = "bottom-to-top"
+): SixLineSlot[] | null {
+  const parsed = parseSixLineDetailed(raw, order);
+  return parsed ? parsed.slots : null;
 }
 
 export function matchHexagramBySixLinePattern(
@@ -217,4 +256,116 @@ export function matchHexagramBySixLinePattern(
     if (pattern[i] !== "*" && binary[i] !== pattern[i]) return false;
   }
   return true;
+}
+
+const LINE_POS_NAMES = ["初", "二", "三", "四", "五", "上"] as const;
+
+/** Traditional Zhouyi line title, e.g. 初九, 六二, 九五, 上六 */
+export function formatZhouyiLineTitle(idx: number, bit: "1" | "0"): string {
+  const numChar = bit === "1" ? "九" : "六";
+  if (idx === 0) return `初${numChar}`;
+  if (idx === 5) return `上${numChar}`;
+  return `${numChar}${LINE_POS_NAMES[idx]}`;
+}
+
+export interface MovingLineTransformation {
+  baseHex: HexagramClassicEntry;
+  transformedHex: HexagramClassicEntry;
+  movingLines: number[]; // 1-indexed [1..6]
+  staticLines: number[]; // 1-indexed [1..6]
+  movingDetails: Array<{
+    line: number;
+    idx: number;
+    title: string;
+    nature: "老陽（陽變陰）" | "老陰（陰變陽）";
+    symbol: "○" | "×";
+  }>;
+  zhuxiRuleTitle: string;
+  zhuxiRuleGuidance: string;
+}
+
+/**
+ * Compute 本卦 → 之卦 transformation from any 6-bit canonical binary and 6-boolean movingMask,
+ * together with Zhu Xi (宋・朱熹《易學啟蒙》) 0..6 moving-line interpretation rules.
+ */
+export function computeMovingLineTransformation(
+  binary: string,
+  movingMask: boolean[]
+): MovingLineTransformation {
+  const baseHex = getHexagramByBinary(binary);
+  const chars = binary.split("");
+  const movingLines: number[] = [];
+  const staticLines: number[] = [];
+  const movingDetails: MovingLineTransformation["movingDetails"] = [];
+
+  for (let i = 0; i < 6; i++) {
+    const bit = (chars[i] === "1" ? "1" : "0") as "1" | "0";
+    if (movingMask[i]) {
+      movingLines.push(i + 1);
+      chars[i] = bit === "1" ? "0" : "1";
+      movingDetails.push({
+        line: i + 1,
+        idx: i,
+        title: formatZhouyiLineTitle(i, bit),
+        nature: bit === "1" ? "老陽（陽變陰）" : "老陰（陰變陽）",
+        symbol: bit === "1" ? "○" : "×",
+      });
+    } else {
+      staticLines.push(i + 1);
+    }
+  }
+
+  const transformedHex = getHexagramByBinary(chars.join(""));
+  const count = movingLines.length;
+  let zhuxiRuleTitle = "";
+  let zhuxiRuleGuidance = "";
+
+  if (count === 0) {
+    zhuxiRuleTitle = "六爻皆靜（無變爻）";
+    zhuxiRuleGuidance = `以本卦【${baseHex.name}】卦辭與大象傳為主體研判。`;
+  } else if (count === 1) {
+    const d = movingDetails[0];
+    zhuxiRuleTitle = `一爻變（${d.title}${d.symbol}）`;
+    zhuxiRuleGuidance = `朱熹變占法：專注本卦【${d.title}】變爻動向，並以之卦【${transformedHex.name}】作為趨勢演變參考。`;
+  } else if (count === 2) {
+    const lower = movingDetails[0];
+    const upper = movingDetails[1];
+    zhuxiRuleTitle = `二爻變（${lower.title}${lower.symbol}、${upper.title}${upper.symbol}）`;
+    zhuxiRuleGuidance = `朱熹變占法：合參本卦兩條變爻，並以上位變爻【${upper.title}】為主導方向，兼看之卦【${transformedHex.name}】。`;
+  } else if (count === 3) {
+    zhuxiRuleTitle = `三爻變（第 ${movingLines.join("、")} 爻動）`;
+    zhuxiRuleGuidance = `朱熹變占法：貞悔並參——以本卦【${baseHex.name}】卦辭為現況（貞）、之卦【${transformedHex.name}】卦辭為演變（悔）。`;
+  } else if (count === 4) {
+    const lowerStaticIdx = staticLines[0] - 1;
+    const lowerStaticTitle = formatZhouyiLineTitle(
+      lowerStaticIdx,
+      (transformedHex.binary[lowerStaticIdx] === "1" ? "1" : "0") as "1" | "0"
+    );
+    zhuxiRuleTitle = `四爻變（剩第 ${staticLines.join("、")} 爻不變）`;
+    zhuxiRuleGuidance = `朱熹變占法：轉看之卦【${transformedHex.name}】兩條靜爻，並以下位靜爻【${lowerStaticTitle}】為核心錨點。`;
+  } else if (count === 5) {
+    const staticIdx = staticLines[0] - 1;
+    const staticTitle = formatZhouyiLineTitle(
+      staticIdx,
+      (transformedHex.binary[staticIdx] === "1" ? "1" : "0") as "1" | "0"
+    );
+    zhuxiRuleTitle = `五爻變（僅第 ${staticLines[0]} 爻不變）`;
+    zhuxiRuleGuidance = `朱熹變占法：局勢幾近全面轉化，專以之卦【${transformedHex.name}】唯一靜爻【${staticTitle}】為斷卦重心。`;
+  } else {
+    const isQianKun = baseHex.kingWen === 1 || baseHex.kingWen === 2;
+    zhuxiRuleTitle = "六爻全變（乾坤用九用六／餘卦看之卦）";
+    zhuxiRuleGuidance = isQianKun
+      ? `朱熹變占法：${baseHex.name}六爻全變，以「${baseHex.kingWen === 1 ? "用九：見群龍無首，吉" : "用六：利永貞"}」為斷，兼參之卦【${transformedHex.name}】。`
+      : `朱熹變占法：六爻全變即成錯卦，直接以之卦【${transformedHex.name}】卦辭為主要指引。`;
+  }
+
+  return {
+    baseHex,
+    transformedHex,
+    movingLines,
+    staticLines,
+    movingDetails,
+    zhuxiRuleTitle,
+    zhuxiRuleGuidance,
+  };
 }

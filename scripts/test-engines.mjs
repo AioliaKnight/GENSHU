@@ -1605,7 +1605,10 @@ await test("42. I Ching & Bagua Studio v4.5: Complete 64 Hexagrams (GuaCi/Tuan/X
     getHexagramByKingWen,
     getHexagramByTrigrams,
     parseSixLineQuery,
+    parseSixLineDetailed,
     matchHexagramBySixLinePattern,
+    computeMovingLineTransformation,
+    formatZhouyiLineTitle,
   } = await import("../src/lib/data/iching64Hexagrams.ts");
   const {
     castMeihuaByTime,
@@ -1653,6 +1656,24 @@ await test("42. I Ching & Bagua Studio v4.5: Complete 64 Hexagrams (GuaCi/Tuan/X
   assert.equal(parseSixLineQuery("地天泰"), null, "Normal Chinese keyword must not trigger 6-line parser");
   const wild = parseSixLineQuery("111***");
   assert.ok(wild && ICHING_64_LIST.filter((h) => matchHexagramBySixLinePattern(h.binary, wild)).length === 8, "111*** must match exactly 8 hexagrams with lower Qian");
+
+  // Verify moving-line detection (9/○ 老陽, 6/× 老陰) & 本卦 → 之卦 + Zhu Xi moving-line rules
+  const det = parseSixLineDetailed("797686");
+  assert.ok(det && det.hasMovingFromInput, "797686 must detect moving lines");
+  assert.deepEqual(det.movingMask, [false, true, false, true, false, true], "797686 has moving lines at 2, 4, 6");
+  const tr3 = computeMovingLineTransformation("111000", det.movingMask);
+  assert.equal(tr3.baseHex.name, "地天泰");
+  assert.deepEqual(tr3.movingLines, [2, 4, 6]);
+  assert.equal(tr3.transformedHex.binary, "101101", "Flipping lines 2,4,6 of 111000 yields 101101 (離為火)");
+  assert.equal(tr3.transformedHex.name, "離為火");
+  assert.ok(tr3.zhuxiRuleGuidance.includes("貞") && tr3.zhuxiRuleGuidance.includes("悔"));
+
+  // Verify 乾為天 6 moving lines -> 坤為地 & 用九
+  const tr6 = computeMovingLineTransformation("111111", [true, true, true, true, true, true]);
+  assert.equal(tr6.transformedHex.name, "坤為地");
+  assert.ok(tr6.zhuxiRuleGuidance.includes("用九"));
+  assert.equal(formatZhouyiLineTitle(0, "1"), "初九");
+  assert.equal(formatZhouyiLineTitle(5, "0"), "上六");
 });
 
 const failed = results.filter((r) => !r.ok);
