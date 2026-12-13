@@ -79,10 +79,10 @@ const SHORT_PALACE_NAME: Record<string, string> = {
 const CLOCKWISE_SINGLE = ["命", "父", "福", "田", "官", "僕", "遷", "疾", "財", "子", "夫", "兄"];
 
 const SIHUA_BADGE: Record<string, string> = {
-  祿: "bg-[#1b664f] text-[#fdf6e8]",
-  權: "bg-[#8c5a14] text-[#fdf6e8]",
-  科: "bg-[#254f7a] text-[#fdf6e8]",
-  忌: "bg-[#a62c22] text-[#fdf6e8]",
+  祿: "pill-jade",
+  權: "pill-gold",
+  科: "pill-indigo",
+  忌: "pill-cinnabar",
 };
 
 /**
@@ -311,7 +311,7 @@ export function ZiWeiGrid({
       const role = CLOCKWISE_SINGLE[offset];
       return {
         label: `限${role}`,
-        tone: offset === 0 ? "bg-[#8c5a14] text-[#fdf6e8]" : "pill-gold",
+        tone: offset === 0 ? "pill-gold" : "pill-gold",
       };
     }
     if (layerMode === "yearly") {
@@ -319,7 +319,7 @@ export function ZiWeiGrid({
       const role = CLOCKWISE_SINGLE[offset];
       return {
         label: `流${role}`,
-        tone: offset === 0 ? "bg-[#1b664f] text-[#fdf6e8]" : "pill-jade",
+        tone: offset === 0 ? "pill-jade" : "pill-jade",
       };
     }
     return null;
@@ -382,7 +382,7 @@ export function ZiWeiGrid({
                   {st.mutagen && (
                     <span
                       className={`ml-[1.5px] sm:ml-0.5 px-[2.5px] sm:px-1 rounded text-[7.5px] sm:text-[10.5px] leading-tight font-bold shrink-0 ${
-                        SIHUA_BADGE[st.mutagen] || "bg-[#a62c22] text-[#fdf6e8]"
+                        SIHUA_BADGE[st.mutagen] || "pill-cinnabar"
                       }`}
                     >
                       {st.mutagen}
@@ -390,7 +390,7 @@ export function ZiWeiGrid({
                   )}
                   {yMut && (
                     <span
-                      className={`ml-[1.5px] px-[2.5px] rounded text-[7.5px] sm:text-[8.5px] leading-tight font-bold shrink-0 ring-1 ring-white/60 ${
+                      className={`ml-[1.5px] px-[2.5px] rounded text-[7.5px] sm:text-[10px] leading-tight font-bold shrink-0 ring-1 ring-white/60 ${
                         SIHUA_BADGE[yMut]
                       }`}
                       title={`流年化${yMut}`}
@@ -399,7 +399,7 @@ export function ZiWeiGrid({
                     </span>
                   )}
                   {st.borrowed && (
-                    <span className="text-[7.5px] sm:text-[8.5px] ml-[1px] opacity-80 shrink-0">借</span>
+                    <span className="text-[7.5px] sm:text-[10px] ml-[1px] opacity-80 shrink-0">借</span>
                   )}
                 </span>
               );
@@ -421,17 +421,17 @@ export function ZiWeiGrid({
                 return (
                   <span
                     key={st.name}
-                    className={`text-[8.5px] sm:text-[10.5px] ${starTone} ${
+                    className={`text-[10px] sm:text-[10.5px] ${starTone} ${
                       i >= 3 && !yMut && !isMal ? "hidden sm:inline" : "inline"
                     }`}
                   >
                     {st.name}
                     {st.brightness && (
-                      <span className="text-[7.5px] sm:text-[8.5px] opacity-80">{st.brightness}</span>
+                      <span className="text-[7.5px] sm:text-[10px] opacity-80">{st.brightness}</span>
                     )}
                     {st.mutagen && (
                       <strong
-                        className={`ml-[1px] px-[2px] rounded text-[8px] ${
+                        className={`ml-[1px] px-[2px] rounded text-[10px] ${
                           SIHUA_BADGE[st.mutagen] || "tone-gold"
                         }`}
                       >
@@ -455,12 +455,12 @@ export function ZiWeiGrid({
           {showAdjectivesOnGrid && p.adjectiveStars.length > 0 && (
             <div className="hidden sm:flex flex-wrap gap-x-1 gap-y-0 leading-tight pt-0.5 border-t border-[var(--border-subtle)]/45">
               {p.adjectiveStars.slice(0, 4).map((adj) => (
-                <span key={adj} className="text-[8.5px] text-[var(--text-muted)] opacity-85">
+                <span key={adj} className="text-[10px] text-[var(--text-muted)] opacity-85">
                   {adj}
                 </span>
               ))}
               {p.adjectiveStars.length > 4 && (
-                <span className="text-[8px] text-[var(--text-muted)] opacity-65">
+                <span className="text-[10px] text-[var(--text-muted)] opacity-65">
                   +{p.adjectiveStars.length - 4}
                 </span>
               )}
@@ -470,37 +470,37 @@ export function ZiWeiGrid({
 
         {/* Bottom Section: Age Range, Overlay Badge, Palace Name & Stem-Branch */}
         <div className="pt-1 sm:pt-1.5 mt-1 sm:mt-1.5 border-t border-[var(--border-subtle)]/80 space-y-0.5">
-          <div className="flex items-center justify-between gap-0.5 text-[8.5px] sm:text-[10.5px] font-mono text-[var(--text-muted)] leading-none">
+          <div className="flex items-center justify-between gap-0.5 text-[10px] sm:text-[10.5px] font-mono text-[var(--text-muted)] leading-none">
             <span>
               {p.decadalRange[0]}–{p.decadalRange[1]}
               <span className="hidden sm:inline">歲</span>
             </span>
             <div className="flex items-center gap-0.5">
               {overlay ? (
-                <span className={`px-1 py-[0.5px] rounded font-sans font-bold text-[8px] sm:text-[10.5px] ${overlay.tone}`}>
+                <span className={`px-1 py-[0.5px] rounded font-sans font-bold text-[10px] sm:text-[10.5px] ${overlay.tone}`}>
                   {overlay.label}
                 </span>
               ) : (
                 <>
                   {isYearly && (
-                    <span className="px-1 rounded bg-[#1b664f]/20 tone-jade font-sans font-bold text-[8px] sm:text-[8.5px]">
+                    <span className="px-1 rounded bg-[var(--accent-jade)]/20 tone-jade font-sans font-bold text-[10px] sm:text-[10px]">
                       流
                     </span>
                   )}
                   {isDecadal && (
-                    <span className="px-1 rounded bg-[#8c5a14]/20 tone-gold font-sans font-bold text-[8px] sm:text-[8.5px]">
+                    <span className="px-1 rounded bg-[var(--accent-gold)]/20 tone-gold font-sans font-bold text-[10px] sm:text-[10px]">
                       限
                     </span>
                   )}
                 </>
               )}
               {isOpp && (
-                <span className="px-1 rounded pill-gold font-sans font-bold text-[8px] sm:text-[8.5px]">
+                <span className="px-1 rounded pill-gold font-sans font-bold text-[10px] sm:text-[10px]">
                   對
                 </span>
               )}
               {isTrine && (
-                <span className="px-1 rounded pill-indigo font-sans font-bold text-[8px] sm:text-[8.5px]">
+                <span className="px-1 rounded pill-indigo font-sans font-bold text-[10px] sm:text-[10px]">
                   合
                 </span>
               )}
@@ -514,12 +514,12 @@ export function ZiWeiGrid({
                 <span className="hidden sm:inline">{normalizePalaceKey(p.name)}</span>
               </span>
               {p.isBodyPalace && (
-                <span className="text-[8px] sm:text-[8.5px] px-1 py-[0.5px] rounded seal-stamp font-bold shrink-0">
+                <span className="text-[10px] sm:text-[10px] px-1 py-[0.5px] rounded seal-stamp font-bold shrink-0">
                   身
                 </span>
               )}
               {p.isEmptyPalace && (
-                <span className="hidden sm:inline text-[8.5px] px-1 rounded pill-indigo shrink-0">
+                <span className="hidden sm:inline text-[10px] px-1 rounded pill-indigo shrink-0">
                   空
                 </span>
               )}
@@ -592,7 +592,7 @@ export function ZiWeiGrid({
                 {st.mutagen && (
                   <span
                     className={`ml-0.5 px-1 rounded text-[10.5px] font-bold ${
-                      SIHUA_BADGE[st.mutagen] || "bg-[#a62c22] text-[#fdf6e8]"
+                      SIHUA_BADGE[st.mutagen] || "pill-cinnabar"
                     }`}
                   >
                     {st.mutagen}
@@ -786,7 +786,7 @@ export function ZiWeiGrid({
                       {st.mutagen && (
                         <span
                           className={`px-1.5 py-0.5 rounded text-[10.5px] font-bold ${
-                            SIHUA_BADGE[st.mutagen] || "bg-[#a62c22] text-[#fdf6e8]"
+                            SIHUA_BADGE[st.mutagen] || "pill-cinnabar"
                           }`}
                         >
                           生年化{st.mutagen}
@@ -1049,7 +1049,7 @@ export function ZiWeiGrid({
   const gaugeRadius = 38;
   const gaugeCirc = Math.PI * gaugeRadius;
   const gaugeOffset = gaugeCirc * (1 - pressure / 100);
-  const gaugeColor = pressure >= 68 ? "#a62c22" : pressure >= 45 ? "#b07d24" : "#1b664f";
+  const gaugeColor = pressure >= 68 ? "var(--accent-cinnabar)" : pressure >= 45 ? "var(--accent-gold)" : "var(--accent-jade)";
 
   const activeFlyingData =
     flyingScope === "decadal"
@@ -1157,7 +1157,7 @@ export function ZiWeiGrid({
               >
                 <span
                   className={`px-1 rounded text-[10.5px] font-bold ${
-                    SIHUA_BADGE[s.mutagen] || "bg-[#a62c22] text-[#fdf6e8]"
+                    SIHUA_BADGE[s.mutagen] || "pill-cinnabar"
                   }`}
                 >
                   {s.mutagen}
@@ -1230,7 +1230,7 @@ export function ZiWeiGrid({
                   >
                     <span>{shortPalaceLabel(p.name)}</span>
                     {p.isBodyPalace && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#e57c6c] inline-block" title="身宮" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-cinnabar)] inline-block" title="身宮" />
                     )}
                   </button>
                 );
@@ -1442,13 +1442,13 @@ export function ZiWeiGrid({
                             key={raw}
                             type="button"
                             onClick={() => jumpToStar(star)}
-                            className="text-[8.5px] sm:text-[10px] px-1.5 py-0.5 rounded surface-elevated hover:border-[var(--border-strong)] font-semibold flex items-center gap-0.5 cursor-pointer active:scale-95"
+                            className="text-[10px] sm:text-[10px] px-1.5 py-0.5 rounded surface-elevated hover:border-[var(--border-strong)] font-semibold flex items-center gap-0.5 cursor-pointer active:scale-95"
                           >
                             <span>{star}</span>
                             {mut && (
                               <span
-                                className={`px-1 rounded text-[8px] sm:text-[8.5px] font-bold ${
-                                  SIHUA_BADGE[mut] || "bg-[#a62c22] text-[#fdf6e8]"
+                                className={`px-1 rounded text-[10px] sm:text-[10px] font-bold ${
+                                  SIHUA_BADGE[mut] || "pill-cinnabar"
                                 }`}
                               >
                                 {mut}
@@ -1513,10 +1513,10 @@ export function ZiWeiGrid({
                   三合
                 </span>
                 <span className="flex items-center gap-1">
-                  <span className="px-1 rounded bg-[#1b664f] text-[#fdf6e8] font-bold">祿</span>
-                  <span className="px-1 rounded bg-[#8c5a14] text-[#fdf6e8] font-bold">權</span>
-                  <span className="px-1 rounded bg-[#254f7a] text-[#fdf6e8] font-bold">科</span>
-                  <span className="px-1 rounded bg-[#a62c22] text-[#fdf6e8] font-bold">忌</span>
+                  <span className="px-1 rounded pill-jade font-bold">祿</span>
+                  <span className="px-1 rounded pill-gold font-bold">權</span>
+                  <span className="px-1 rounded pill-indigo font-bold">科</span>
+                  <span className="px-1 rounded pill-cinnabar font-bold">忌</span>
                 </span>
                 <span className="flex items-center gap-1.5 pl-1 border-l border-[var(--border-subtle)]">
                   <span className="tone-jade font-bold">■ 吉輔</span>

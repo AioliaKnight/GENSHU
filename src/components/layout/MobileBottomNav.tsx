@@ -236,7 +236,7 @@ export function MobileBottomNav({
             role="dialog"
             aria-modal="true"
             aria-label="天機玄樞四層全站導覽"
-            className="relative z-10 max-h-[82dvh] rounded-t-3xl bg-[var(--bg-card)] border-t border-[var(--border-strong)] flex flex-col overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))]"
+            className="relative z-10 max-h-[82dvh] rounded-t-xl bg-[var(--bg-card)] border-t border-[var(--border-strong)] flex flex-col overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))]"
           >
             {/* Drag Handle & Header */}
             <div className="pt-2.5 pb-2.5 px-5 border-b border-[var(--border-subtle)] flex flex-col items-center">
@@ -285,15 +285,15 @@ export function MobileBottomNav({
                           key={item.key}
                           type="button"
                           onClick={() => navigateTo(item.key)}
-                          className={`text-left rounded-2xl p-3 border transition-colors cursor-pointer touch-manipulation active:scale-[0.97] flex items-start gap-2.5 min-h-[60px] ${
+                          className={`text-left rounded-lg p-3 border transition-colors cursor-pointer touch-manipulation active:scale-[0.97] flex items-start gap-2.5 min-h-[60px] ${
                             active
-                              ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)]/45 "
+                              ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)]/40"
                               : "surface-elevated border-[var(--border-subtle)]"
                           }`}
                         >
                           <span
-                            className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
-                              active ? "pill-cinnabar" : "surface-card tone-gold"
+                            className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 mt-0.5 ${
+                              active ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]" : "surface-card text-[var(--text-muted)]"
                             }`}
                           >
                             <Icon className="w-4 h-4" />
@@ -301,7 +301,7 @@ export function MobileBottomNav({
                           <div className="min-w-0 flex-1">
                             <div
                               className={`text-xs font-bold leading-snug ${
-                                active ? "tone-cinnabar" : "text-[var(--text-main)]"
+                                active ? "tone-brand" : "text-[var(--text-main)]"
                               }`}
                             >
                               {item.label}
@@ -321,10 +321,10 @@ export function MobileBottomNav({
         </div>
       )}
 
-      {/* Comfortable 5-Column Native Bottom Tab Bar */}
+      {/* Comfortable 5-Column Native Bottom Tab Bar (Flat Song Wabi-Sabi) */}
       <nav
         aria-label="手機底部導覽列"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/96 backdrop-blur-md [transform:translate3d(0,0,0)] shadow-[0_-6px_24px_-12px_rgba(24,18,12,0.16)] pb-[max(0.45rem,env(safe-area-inset-bottom))] no-print select-none"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/96 backdrop-blur-md [transform:translate3d(0,0,0)] pb-[max(0.45rem,env(safe-area-inset-bottom))] no-print select-none"
       >
         <div className="grid grid-cols-5 gap-1 px-2 pt-1.5 pb-1">
           {MOBILE_PRIMARY_TABS.map(({ key, shortLabel, matchKeys, icon: Icon }) => {
@@ -335,20 +335,20 @@ export function MobileBottomNav({
                 type="button"
                 aria-current={active ? "page" : undefined}
                 onClick={() => navigateTo(key)}
-                className={`relative flex flex-col items-center justify-center min-h-[50px] py-1 rounded-2xl gap-1 transition-colors cursor-pointer touch-manipulation active:scale-95 ${
-                  active ? "tone-cinnabar font-bold" : "text-[var(--text-muted)]"
+                className={`relative flex flex-col items-center justify-center min-h-[50px] py-1 rounded-lg gap-1 transition-colors cursor-pointer touch-manipulation active:scale-95 ${
+                  active ? "tone-brand font-bold" : "text-[var(--text-muted)]"
                 }`}
               >
                 {active && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-2xl bg-[var(--accent-cinnabar-bg)] border border-[var(--accent-cinnabar)]/25"
+                    className="absolute inset-0 rounded-lg bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/25"
                   />
                 )}
                 {active && (
                   <span
                     aria-hidden="true"
-                    className="absolute top-0.5 w-6 h-[2.5px] rounded-full bg-[var(--accent-cinnabar)]"
+                    className="absolute top-0.5 w-6 h-[2px] rounded-full bg-[var(--accent-brand)]"
                   />
                 )}
                 <Icon
@@ -369,20 +369,20 @@ export function MobileBottomNav({
             aria-expanded={sheetOpen}
             aria-haspopup="dialog"
             onClick={() => setSheetOpen((v) => !v)}
-            className={`relative flex flex-col items-center justify-center min-h-[50px] py-1 rounded-2xl gap-1 transition-colors cursor-pointer touch-manipulation active:scale-95 ${
-              isMoreActive ? "tone-cinnabar font-bold" : "text-[var(--text-muted)]"
+            className={`relative flex flex-col items-center justify-center min-h-[50px] py-1 rounded-lg gap-1 transition-colors cursor-pointer touch-manipulation active:scale-95 ${
+              isMoreActive ? "tone-brand font-bold" : "text-[var(--text-muted)]"
             }`}
           >
             {isMoreActive && (
               <span
                 aria-hidden="true"
-                className="absolute inset-0 rounded-2xl bg-[var(--accent-cinnabar-bg)] border border-[var(--accent-cinnabar)]/25"
+                className="absolute inset-0 rounded-lg bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/25"
               />
             )}
             {isMoreActive && (
               <span
                 aria-hidden="true"
-                className="absolute top-0.5 w-6 h-[2.5px] rounded-full bg-[var(--accent-cinnabar)]"
+                className="absolute top-0.5 w-6 h-[2px] rounded-full bg-[var(--accent-brand)]"
               />
             )}
             <LayoutGrid className="relative z-10 w-[19px] h-[19px]" />

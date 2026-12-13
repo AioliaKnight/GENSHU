@@ -1,47 +1,51 @@
 import type { ElementName } from "./types";
 
 /**
- * GENSHU · 天機玄樞 — Single Source of Truth Mineral Pigment Palette (CIS v1.2)
+ * GENSHU · 天機玄樞 — Song Dynasty Ru-Ware Celadon × Wabi-Sabi Ink Palette (CIS v2.0)
  *
- * Harmonizes CSS design tokens (`globals.css`), Recharts/SVG visualizations,
- * HTML5 Canvas Share Cards (`shareCardRenderer.ts`), and Offline/OG plates.
+ * Design Philosophy:
+ * - Unified Warm Color Temperature across BOTH Yang (Xuan Paper) and Yin (Pine-Soot Ink)
+ *   so cards, tarot, luopan, and sumi-ink backdrops NEVER clash cold-vs-warm.
+ * - Single Dominant Brand Signature: Song Ru-Ware Celadon (宋代汝窯天青 #2E5B55 / #7CB2A8)
+ *   governs emblem, primary CTA, active navigation, and section hairlines.
+ * - Muted Song Mineral Glazes for semantic meaning (<= 5% isolated cinnabar seal accent).
  */
 export const GENSHU_PALETTE = {
   yang: {
-    canvas: "#f2ece1",        // 古絹和紙 Warm Hinoki Washi
-    card: "#faf7f0",          // 象牙素箋 Ivory Silk Paper
-    elevated: "#ece5d8",      // 檜木淺箋 Recessed Sandstone Washi
-    ink: "#1f262e",           // 青松墨 Song Pine-Soot Blue-Black
-    muted: "#60666d",         // 遠山黛灰 Mist Slate
-    borderSubtle: "rgba(35, 60, 79, 0.11)",
-    borderStrong: "rgba(35, 60, 79, 0.25)",
-    primaryBg: "#233c4f",     // 京都藍染勝色 Kyoto Aizome Indigo
-    primaryText: "#faf7f0",
-    gold: "#916a2e",          // 赤銅古金 Antique Brushed Bronze
-    cinnabar: "#a63c2e",      // 柿渋赤朱 Matte Persimmon Cinnabar
-    jade: "#2c6a5e",          // 汝窯天青 Song Ru-Ware Celadon
-    indigo: "#274e70",        // 花青深藍 Mineral Aizome Blue
-    ochre: "#8c582b",         // 茶道琥珀 Roasted Ochre
+    canvas: "#f5f1e8",        // 澄心堂宣紙 Warm Xuan Paper
+    card: "#fbf9f4",          // 素白紙箋 Fine Alabaster Silk
+    elevated: "#ebe5d9",      // 粗陶淺宣 Recessed Stone-Washi
+    ink: "#1f1e1c",           // 松煙墨 Warm Pine-Soot Charcoal
+    muted: "#66625b",         // 遠山淡墨 Diluted Ink Stone
+    borderSubtle: "rgba(31, 30, 28, 0.10)",
+    borderStrong: "rgba(31, 30, 28, 0.22)",
+    primaryBg: "#2e5b55",     // 宋代汝窯天青 Song Ru-Ware Celadon
+    primaryText: "#fbf9f4",
+    gold: "#8b6f47",          // 枯茶古銅 Tea-Bronze Glaze
+    cinnabar: "#9c3d32",      // 泥金古朱印 Isolated Antique Seal
+    jade: "#2e5b55",          // 汝窯天青 Song Celadon
+    indigo: "#465d6e",        // 煙嵐黛灰青 Muted Misty Slate-Blue
+    ochre: "#8c623e",         // 粗陶茶褐 Raw Ceramic Ochre
   },
   yin: {
-    canvas: "#0d1218",        // 玄青夜墨 Deep Indigo-Obsidian
-    card: "#131a22",          // 深靛硯台 Kachi-iro Slate
-    elevated: "#1b242f",      // 黛青石面 Elevated Mineral Slate
-    ink: "#efe9de",           // 素月宣白 Moonlit Washi
-    muted: "#95a1ae",         // 銀青霧灰 Silver-Blue Mist
-    borderSubtle: "rgba(215, 180, 114, 0.14)",
-    borderStrong: "rgba(215, 180, 114, 0.30)",
-    primaryBg: "#c9a058",     // 霧面月光枯金 Matte Champagne Gold
-    primaryText: "#10161d",
-    gold: "#d7b472",          // 月光枯金 Luminous Champagne Gold
-    cinnabar: "#df7663",      // 珊瑚赤朱 Warm Coral Cinnabar
-    jade: "#60bba5",          // 秘色天青 Luminous Song Celadon
-    indigo: "#77b1d9",        // 星漢縹藍 Astral Indigo
-    ochre: "#d59d66",         // 暖珀茶金 Warm Amber
+    canvas: "#141311",        // 松煙玄墨 Warm Pine-Soot Obsidian (Zero cold blue clash!)
+    card: "#1c1b18",          // 玄硯素面 Matte Inkstone Slab
+    elevated: "#25231f",      // 暖岩灰墨 Warm Basalt Ink
+    ink: "#ece7de",           // 宣月素白 Moonlit Xuan Paper
+    muted: "#9a9489",         // 淡炭灰 Ash Ink Mist
+    borderSubtle: "rgba(236, 231, 222, 0.10)",
+    borderStrong: "rgba(236, 231, 222, 0.22)",
+    primaryBg: "#3a6e66",     // 深窯秘色天青 Deep Kiln Celadon (Calm, never blinding!)
+    primaryText: "#f7f4ec",
+    gold: "#c4aa80",          // 淡月茶金 Pale Tea Gold
+    cinnabar: "#cf6f62",      // 暗陶朱 Muted Clay Vermilion
+    jade: "#7cb2a8",          // 秘色青瓷 Luminous Ru-Celadon
+    indigo: "#8aa4b5",        // 煙青灰藍 Misty Slate Blue
+    ochre: "#c29b78",         // 暖陶土 Warm Clay Ochre
   },
 } as const;
 
-/** Unified Five-Element Mineral Swatches (aligned 100% with GENSHU CSS variables) */
+/** Unified Five-Element Song Ceramic Glaze Swatches */
 export const MINERAL_ELEMENT_SWATCH: Record<
   ElementName,
   { hex: string; darkHex: string; pill: string; label: string }
@@ -50,30 +54,30 @@ export const MINERAL_ELEMENT_SWATCH: Record<
     hex: GENSHU_PALETTE.yang.jade,
     darkHex: GENSHU_PALETTE.yin.jade,
     pill: "pill-jade",
-    label: "汝窯青翠",
+    label: "汝窯天青",
   },
   火: {
     hex: GENSHU_PALETTE.yang.cinnabar,
     darkHex: GENSHU_PALETTE.yin.cinnabar,
     pill: "pill-cinnabar",
-    label: "柿渋赤朱",
+    label: "泥金古朱",
   },
   土: {
     hex: GENSHU_PALETTE.yang.ochre,
     darkHex: GENSHU_PALETTE.yin.ochre,
     pill: "pill-ochre",
-    label: "茶道琥珀",
+    label: "粗陶茶褐",
   },
   金: {
     hex: GENSHU_PALETTE.yang.gold,
     darkHex: GENSHU_PALETTE.yin.gold,
     pill: "pill-gold",
-    label: "赤銅古金",
+    label: "枯茶古銅",
   },
   水: {
     hex: GENSHU_PALETTE.yang.indigo,
     darkHex: GENSHU_PALETTE.yin.indigo,
     pill: "pill-indigo",
-    label: "京都藍染",
+    label: "煙嵐黛青",
   },
 };

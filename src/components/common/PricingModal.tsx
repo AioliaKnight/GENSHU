@@ -149,7 +149,7 @@ export function PricingModal({
                 }`}
               >
                 年繳方案
-                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-[#1b664f] text-[#fcf8ef] font-bold">
+                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-[var(--accent-jade)] text-[#fcf8ef] font-bold">
                   省30%
                 </span>
               </button>

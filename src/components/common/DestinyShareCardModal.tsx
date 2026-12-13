@@ -91,8 +91,8 @@ export function DestinyShareCardModal({
                   : "text-[var(--text-muted)]"
               }`}
             >
-              <Moon className="w-3.5 h-3.5 tone-gold" />
-              陰・玄青黛夜
+              <Moon className="w-3.5 h-3.5 tone-brand" />
+              陰・松煙墨硯
             </button>
             <button
               type="button"
@@ -103,8 +103,8 @@ export function DestinyShareCardModal({
                   : "text-[var(--text-muted)]"
               }`}
             >
-              <Sun className="w-3.5 h-3.5 tone-indigo" />
-              陽・素絹青墨
+              <Sun className="w-3.5 h-3.5 tone-brand" />
+              陽・汝窯素宣
             </button>
           </div>
 

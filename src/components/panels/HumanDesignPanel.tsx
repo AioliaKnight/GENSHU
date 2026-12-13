@@ -36,7 +36,7 @@ const CENTERS_META: CenterMeta[] = [
     shape: "tri-up",
     x: 180,
     y: 52,
-    definedColor: "#d9a94e",
+    definedColor: "#b09464",
     definedLight: "#f4d98c",
     definedDeep: "#b9842c",
     definedText: "擁有穩定固定的思考與提問方式，不易被外界雜訊牽著鼻子走。",
@@ -64,7 +64,7 @@ const CENTERS_META: CenterMeta[] = [
     shape: "square",
     x: 180,
     y: 206,
-    definedColor: "#b8742a",
+    definedColor: "#8b6f47",
     definedLight: "#df9e54",
     definedDeep: "#8d5218",
     definedText: "擁有穩定且具個人辨識度的表達、發聲與將想法顯化為行動的能量。",
@@ -712,17 +712,17 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                   <stop offset="100%" stopColor="var(--bg-card)" stopOpacity="0" />
                 </radialGradient>
                 <radialGradient id="hdCoreGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#f5d580" stopOpacity="0.24" />
-                  <stop offset="100%" stopColor="#f5d580" stopOpacity="0" />
+                  <stop offset="0%" stopColor="#c4aa80" stopOpacity="0.24" />
+                  <stop offset="100%" stopColor="#c4aa80" stopOpacity="0" />
                 </radialGradient>
                 <linearGradient id="hdRedStroke" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#d44235" />
                   <stop offset="100%" stopColor="#9e241b" />
                 </linearGradient>
                 <linearGradient id="hdMeridianGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-                  <stop offset="0%" stopColor="#b8742a" stopOpacity="0.15" />
-                  <stop offset="50%" stopColor="#f0c75e" stopOpacity="0.65" />
-                  <stop offset="100%" stopColor="#d9a94e" stopOpacity="0.18" />
+                  <stop offset="0%" stopColor="#8b6f47" stopOpacity="0.15" />
+                  <stop offset="50%" stopColor="var(--accent-gold)" stopOpacity="0.65" />
+                  <stop offset="100%" stopColor="#b09464" stopOpacity="0.18" />
                 </linearGradient>
                 {CENTERS_META.map((c) => (
                   <linearGradient key={`grad-${c.key}`} id={`hdGrad-${c.key}`} x1="15%" y1="10%" x2="88%" y2="92%">
@@ -898,7 +898,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                         y1={y1}
                         x2={x2}
                         y2={y2}
-                        stroke={isBridgingChan && !isComplete ? "#3b82f6" : "var(--accent-gold)"}
+                        stroke={isBridgingChan && !isComplete ? "var(--accent-cyan)" : "var(--accent-gold)"}
                         strokeWidth={10.5}
                         strokeOpacity={0.34}
                         strokeLinecap="round"
@@ -913,7 +913,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                           y1={y1}
                           x2={x2}
                           y2={y2}
-                          stroke="#3b82f6"
+                          stroke="var(--accent-cyan)"
                           strokeWidth={isActiveInspect ? 4.4 : 2.8}
                           strokeOpacity={isDimmed ? 0.25 : 0.92}
                           strokeLinecap="round"
@@ -952,7 +952,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                         cy={(y1 + my) / 2}
                         r={4.2}
                         fill="none"
-                        stroke="#f0c75e"
+                        stroke="var(--accent-gold)"
                         strokeWidth="1.6"
                         className="hd-gate-beacon"
                       />
@@ -963,7 +963,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                         cy={(y2 + my) / 2}
                         r={4.2}
                         fill="none"
-                        stroke="#f0c75e"
+                        stroke="var(--accent-gold)"
                         strokeWidth="1.6"
                         className="hd-gate-beacon"
                       />
@@ -1103,12 +1103,12 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
               墨線・意識個性
             </span>
             <span className="flex items-center gap-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#d9a94e] inline-block" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-gold)] inline-block" />
               有色＝穩定定義
             </span>
             {bridgingChannelIds.length > 0 && (
               <span className="flex items-center gap-1">
-                <span className="w-3 h-1 rounded-full bg-[#3b82f6] inline-block" />
+                <span className="w-3 h-1 rounded-full bg-[var(--accent-cyan)] inline-block" />
                 藍光＝橋接通道
               </span>
             )}
@@ -1368,7 +1368,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                               setSelectedGate(bg.gate);
                             }}
                             className={`editorial-callout callout-indigo text-left space-y-1 cursor-pointer transition-all active:scale-[0.99] ${
-                              isFocus ? "ring-2 ring-[#3b82f6]/55 " : "hover:border-[var(--border-strong)]"
+                              isFocus ? "ring-2 ring-[var(--accent-cyan)]/55 " : "hover:border-[var(--border-strong)]"
                             }`}
                           >
                             <div className="flex items-center justify-between gap-1.5 flex-wrap">

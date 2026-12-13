@@ -1432,7 +1432,7 @@ export function FengShuiLuopan({
               {/* Sculpted Outer Bezel & Cardinal Orientation Ring */}
               <circle cx={cx} cy={cy} r={198} fill="url(#luopanBrassBezelV11)" />
               <circle cx={cx} cy={cy} r={193} fill="#18110c" stroke="#ecd189" strokeWidth="1" strokeOpacity="0.85" />
-              <circle cx={cx} cy={cy} r={178} fill="url(#luopanObsidianV11)" stroke="#c89e52" strokeWidth="1.1" />
+              <circle cx={cx} cy={cy} r={178} fill="url(#luopanObsidianV11)" stroke="#b3976c" strokeWidth="1.1" />
 
               {/* Outer Engraved Cardinal Labels (北 0° / 東 90° / 南 180° / 西 270°) */}
               {CARDINAL_BEZEL_MARKS.map((cm) => {
@@ -1470,7 +1470,7 @@ export function FengShuiLuopan({
                     y1={cy + r1 * Math.sin(rad)}
                     x2={cx + 192 * Math.cos(rad)}
                     y2={cy + 192 * Math.sin(rad)}
-                    stroke={isMajor ? "#f2d694" : "#c49c54"}
+                    stroke={isMajor ? "#cfba91" : "#c49c54"}
                     strokeWidth={isMajor ? 1.6 : isMed ? 1.0 : 0.65}
                     strokeOpacity={isMajor ? 0.92 : 0.55}
                   />
@@ -1616,12 +1616,12 @@ export function FengShuiLuopan({
                       transform={`rotate(${sec.centerDeg}, ${innerInfoX}, ${innerInfoY})`}
                       fill={
                         layerMode === "fengshui"
-                          ? "#f6d78a"
+                          ? "#d6c096"
                           : isQimenBest || isQimenGood
                           ? "#8be0ba"
                           : isQimenBad
                           ? "#f6b2a6"
-                          : "#f6d78a"
+                          : "#d6c096"
                       }
                       fontSize="10"
                       fontWeight="800"
@@ -1633,8 +1633,8 @@ export function FengShuiLuopan({
               })}
 
               {/* Concentric Engraved Gold Rings */}
-              <circle cx={cx} cy={cy} r={152} fill="none" stroke="#c89e52" strokeWidth="1.15" strokeOpacity="0.88" />
-              <circle cx={cx} cy={cy} r={97} fill="none" stroke="#c89e52" strokeWidth="0.65" strokeOpacity="0.52" strokeDasharray="2 3" />
+              <circle cx={cx} cy={cy} r={152} fill="none" stroke="#b3976c" strokeWidth="1.15" strokeOpacity="0.88" />
+              <circle cx={cx} cy={cy} r={97} fill="none" stroke="#b3976c" strokeWidth="0.65" strokeOpacity="0.52" strokeDasharray="2 3" />
 
               {/* 24-Mountain Outer Ring */}
               {TWENTY_FOUR_MOUNTAINS.map((m) => {
@@ -1672,7 +1672,7 @@ export function FengShuiLuopan({
 
               {/* Tianchi Center Basin */}
               <circle cx={cx} cy={cy} r={62} fill="url(#tianChiPoolV11)" stroke="url(#luopanBrassBezelV11)" strokeWidth="2.5" />
-              <circle cx={cx} cy={cy} r={56} fill="none" stroke="#d9b263" strokeWidth="0.7" strokeOpacity="0.52" />
+              <circle cx={cx} cy={cy} r={56} fill="none" stroke="#c4aa80" strokeWidth="0.7" strokeOpacity="0.52" />
             </svg>
 
             {/* Layer 2: Spring-Damped Sculpted Magnetic Needle & Tracking Rim Beacon */}
@@ -1689,7 +1689,7 @@ export function FengShuiLuopan({
               <defs>
                 <linearGradient id="needleCinnabarTipV11" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stopColor="#f36958" />
-                  <stop offset="50%" stopColor="#c83a2b" />
+                  <stop offset="50%" stopColor="#a84438" />
                   <stop offset="100%" stopColor="#831b12" />
                 </linearGradient>
                 <linearGradient id="needleGoldTailV11" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -1714,7 +1714,7 @@ export function FengShuiLuopan({
                       cy={16}
                       r={6.5}
                       fill="none"
-                      stroke="#f6d78a"
+                      stroke="#d6c096"
                       strokeWidth="1.2"
                       strokeOpacity="0.7"
                     />
@@ -1722,8 +1722,8 @@ export function FengShuiLuopan({
 
                   {/* Full Crosshair Axis (Facing ↔ Sitting) */}
                   <line x1={cx} y1={18} x2={cx} y2={382} stroke="#df5444" strokeWidth="1.2" strokeOpacity="0.62" strokeDasharray="3 3" />
-                  <line x1={52} y1={cy} x2={138} y2={cy} stroke="#d9b263" strokeWidth="0.85" strokeOpacity="0.4" strokeDasharray="2 3" />
-                  <line x1={262} y1={cy} x2={348} y2={cy} stroke="#d9b263" strokeWidth="0.85" strokeOpacity="0.4" strokeDasharray="2 3" />
+                  <line x1={52} y1={cy} x2={138} y2={cy} stroke="#c4aa80" strokeWidth="0.85" strokeOpacity="0.4" strokeDasharray="2 3" />
+                  <line x1={262} y1={cy} x2={348} y2={cy} stroke="#c4aa80" strokeWidth="0.85" strokeOpacity="0.4" strokeDasharray="2 3" />
 
                   {/* Facing Cinnabar Magnetic Blade */}
                   <polygon points="200,15 192.5,155 200,143 207.5,155" fill="url(#needleCinnabarTipV11)" stroke="#fff0cf" strokeWidth="0.85" />
@@ -1732,8 +1732,8 @@ export function FengShuiLuopan({
 
                   {/* Sitting Antique Gold Counterweight Tail */}
                   <polygon points="200,384 194.5,246 200,256 205.5,246" fill="url(#needleGoldTailV11)" stroke="#2c2015" strokeWidth="0.8" />
-                  <circle cx={cx} cy={366} r={5.2} fill="none" stroke="#f2d694" strokeWidth="1.5" />
-                  <circle cx={cx} cy={366} r={1.8} fill="#f2d694" />
+                  <circle cx={cx} cy={366} r={5.2} fill="none" stroke="#cfba91" strokeWidth="1.5" />
+                  <circle cx={cx} cy={366} r={1.8} fill="#cfba91" />
                 </g>
               ) : (
                 <g filter="drop-shadow(0 2px 5px rgba(0,0,0,0.72))">
@@ -1741,7 +1741,7 @@ export function FengShuiLuopan({
                   <circle cx={cx} cy={136} r={3.1} fill="#ef5b4a" stroke="#fff3d2" strokeWidth="0.9" />
                   <polygon points="200,122 192.5,196 200,188 207.5,196" fill="url(#needleCinnabarTipV11)" stroke="#fff0cf" strokeWidth="0.95" />
                   <polygon points="200,278 193.5,204 200,212 206.5,204" fill="url(#needleGoldTailV11)" stroke="#241a10" strokeWidth="0.9" />
-                  <circle cx={cx} cy={266} r={3.4} fill="none" stroke="#f2d694" strokeWidth="1.25" />
+                  <circle cx={cx} cy={266} r={3.4} fill="none" stroke="#cfba91" strokeWidth="1.25" />
                   <circle cx={cx} cy={cy} r={6.2} fill="url(#needleRubyCapV11)" stroke="#241a10" strokeWidth="1.15" />
                   <circle cx={cx} cy={cy} r={2.1} fill="#fff7dd" />
                 </g>
@@ -1760,10 +1760,10 @@ export function FengShuiLuopan({
 
               {rotationMode === "dial" && (
                 <>
-                  <line x1={cx} y1={14} x2={cx} y2={138} stroke="#c83a2b" strokeWidth="1.65" strokeDasharray="4 3" />
-                  <line x1={cx} y1={262} x2={cx} y2={386} stroke="#c83a2b" strokeWidth="1.1" strokeOpacity="0.52" strokeDasharray="3 4" />
-                  <line x1={14} y1={cy} x2={138} y2={cy} stroke="#c83a2b" strokeWidth="1.1" strokeOpacity="0.42" strokeDasharray="3 4" />
-                  <line x1={262} y1={cy} x2={386} y2={cy} stroke="#c83a2b" strokeWidth="1.1" strokeOpacity="0.42" strokeDasharray="3 4" />
+                  <line x1={cx} y1={14} x2={cx} y2={138} stroke="#a84438" strokeWidth="1.65" strokeDasharray="4 3" />
+                  <line x1={cx} y1={262} x2={cx} y2={386} stroke="#a84438" strokeWidth="1.1" strokeOpacity="0.52" strokeDasharray="3 4" />
+                  <line x1={14} y1={cy} x2={138} y2={cy} stroke="#a84438" strokeWidth="1.1" strokeOpacity="0.42" strokeDasharray="3 4" />
+                  <line x1={262} y1={cy} x2={386} y2={cy} stroke="#a84438" strokeWidth="1.1" strokeOpacity="0.42" strokeDasharray="3 4" />
                 </>
               )}
 
@@ -2586,11 +2586,11 @@ export function FengShuiLuopan({
             <button
               type="button"
               onClick={() => stageSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })}
-              className="relative w-11 h-11 rounded-full shrink-0 bg-[#1b140e] border-2 border-[#d9b263] flex items-center justify-center cursor-pointer shadow-inner"
+              className="relative w-11 h-11 rounded-full shrink-0 bg-[#1b140e] border-2 border-[#c4aa80] flex items-center justify-center cursor-pointer shadow-inner"
               title="點擊平滑捲回完整羅盤"
             >
               <svg viewBox="0 0 40 40" className="w-9 h-9">
-                <circle cx="20" cy="20" r="18" fill="none" stroke="#c89e52" strokeWidth="0.7" strokeOpacity="0.55" />
+                <circle cx="20" cy="20" r="18" fill="none" stroke="#b3976c" strokeWidth="0.7" strokeOpacity="0.55" />
                 <text x="20" y="7" textAnchor="middle" fill="#f48a7a" fontSize="5.5" fontWeight="900">北</text>
                 <g style={{ transform: `rotate(${Math.round(heading)}deg)`, transformOrigin: "20px 20px", transition: "transform 280ms ease-out" }}>
                   <polygon points="20,5 17.5,20 22.5,20" fill="#d94938" />

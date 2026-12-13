@@ -37,7 +37,7 @@ const EL_META: Record<
   }
 > = {
   木: {
-    color: "#1b664f",
+    color: "var(--accent-jade)",
     bgPill: "pill-jade",
     produces: "火",
     controls: "土",
@@ -49,7 +49,7 @@ const EL_META: Record<
     radicals: "木、艹、竹、禾",
   },
   火: {
-    color: "#a62c22",
+    color: "var(--accent-cinnabar)",
     bgPill: "pill-cinnabar",
     produces: "土",
     controls: "金",
@@ -61,7 +61,7 @@ const EL_META: Record<
     radicals: "日、火、光、心",
   },
   土: {
-    color: "#8a4b16",
+    color: "var(--accent-ochre)",
     bgPill: "pill-ochre",
     produces: "金",
     controls: "水",
@@ -73,7 +73,7 @@ const EL_META: Record<
     radicals: "土、山、玉、宀",
   },
   金: {
-    color: "#9a6c16",
+    color: "var(--accent-gold)",
     bgPill: "pill-gold",
     produces: "水",
     controls: "木",
@@ -85,7 +85,7 @@ const EL_META: Record<
     radicals: "金、釒、玉、刂",
   },
   水: {
-    color: "#254f7a",
+    color: "var(--accent-cyan)",
     bgPill: "pill-indigo",
     produces: "木",
     controls: "火",
@@ -322,7 +322,7 @@ export function WuXingSynergyWheel({
                   y1={from.y}
                   x2={to.x}
                   y2={to.y}
-                  stroke={isBridgeEdge ? "#1b664f" : isHighlighted ? "#1b664f" : "var(--accent-gold)"}
+                  stroke={isBridgeEdge ? "var(--accent-jade)" : isHighlighted ? "var(--accent-jade)" : "var(--accent-gold)"}
                   strokeOpacity={isBridgeEdge ? 0.98 : isHighlighted ? 0.9 : 0.45}
                   strokeWidth={isBridgeEdge ? 3.2 : isHighlighted ? 2.6 : 1.6}
                   initial={{ pathLength: 0, opacity: 0.25 }}
@@ -418,7 +418,7 @@ export function WuXingSynergyWheel({
                     textAnchor="middle"
                     fontSize={isSelected ? "16" : "14"}
                     fontWeight="bold"
-                    fill={isSelected ? "#fcf8ef" : meta.color}
+                    fill={isSelected ? "var(--bg-card)" : meta.color}
                   >
                     {el}
                   </text>
@@ -465,15 +465,15 @@ export function WuXingSynergyWheel({
 
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-[10.5px] text-[var(--text-muted)]">
             <span className="flex items-center gap-1">
-              <span className="w-3 h-0.5 bg-[#1b664f] inline-block" />
+              <span className="w-3 h-0.5 bg-[var(--accent-jade)] inline-block" />
               外環順行相生
             </span>
             <span className="flex items-center gap-1">
-              <span className="w-3 h-0.5 bg-[#a62c22] inline-block" />
+              <span className="w-3 h-0.5 bg-[var(--accent-cinnabar)] inline-block" />
               內星相克制約
             </span>
             <span className="flex items-center gap-1">
-              <span className="w-2.5 h-2.5 rounded-full border-2 border-[#8c5a14] inline-block" />
+              <span className="w-2.5 h-2.5 rounded-full border-2 border-[var(--accent-gold)] inline-block" />
               姓名能量環
             </span>
           </div>

@@ -77,7 +77,7 @@ export function BaziBoneWeightCard({
                     initial={{ width: 0 }}
                     animate={{ width: `${Math.max(10, sharePct)}%` }}
                     transition={{ duration: 0.5, delay: idx * 0.06 }}
-                    style={{ backgroundColor: idx === 2 || idx === 3 ? "#a62c22" : "#8c5a14" }}
+                    style={{ backgroundColor: idx === 2 || idx === 3 ? "var(--accent-cinnabar)" : "var(--accent-gold)" }}
                   />
                 </div>
                 <div className="text-[10px] text-[var(--text-muted)] text-right font-mono">
@@ -107,7 +107,7 @@ export function BaziBoneWeightCard({
             title="全人群平均骨重約 3.9 兩"
           />
           <motion.div
-            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[var(--accent-cinnabar)] border-2 border-[#fdf8ee] "
+            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[var(--accent-cinnabar)] border-2 border-[var(--bg-card)] "
             initial={{ left: "35%" }}
             animate={{ left: `${rulerPct}%` }}
             transition={{ type: "spring", stiffness: 120, damping: 18 }}

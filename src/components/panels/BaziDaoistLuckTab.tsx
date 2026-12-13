@@ -248,10 +248,10 @@ export function BaziDaoistLuckTab({
               {monthlyList.map((m, idx) => {
                 const barColor =
                   m.favorability === "旺運"
-                    ? "#1b664f"
+                    ? "var(--accent-jade)"
                     : m.favorability === "宜守"
-                    ? "#a62c22"
-                    : "#b07d24";
+                    ? "var(--accent-cinnabar)"
+                    : "var(--accent-gold)";
                 const barH = Math.max(20, Math.round(((m.score - 35) / 65) * 62));
                 return (
                   <button

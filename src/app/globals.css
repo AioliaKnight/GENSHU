@@ -1,90 +1,98 @@
 @import "tailwindcss";
 
 /* =========================================================================
-   THEME 1 (DEFAULT · 陽 YANG): 素絹青墨 · Kyoto Aizome Indigo, Celadon & Cinnabar
-   Flat Wabi-Sabi Mineral-Ink Palette — rich cultural pigment depth, zero 3D clutter
+   THEME 1 (DEFAULT · 陽 YANG): 汝窯素宣 · Song Dynasty Ru-Ware Celadon & Xuan Paper
+   Unified warm color temperature + single dominant celadon accent + Wabi-Sabi paper texture
    ========================================================================= */
 :root {
   --font-sans-tc: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
-  --bg-page: #f2ece1;             /* 溫潤古絹和紙 Warm Hinoki Washi */
+  --bg-page: #f5f1e8;             /* 澄心堂宣紙 Warm Xuan Paper */
   --bg-glow: none;
-  --bg-card: #faf7f0;             /* 象牙素箋 Ivory Silk Paper */
-  --bg-card-elevated: #ece5d8;    /* 檜木淺箋 Recessed Sandstone Washi */
-  --bg-track: rgba(31, 38, 46, 0.085);
-  --border-subtle: rgba(35, 60, 79, 0.11);
-  --border-strong: rgba(35, 60, 79, 0.25);
+  --bg-card: #fbf9f4;             /* 素白紙箋 Fine Alabaster Silk */
+  --bg-card-elevated: #ebe5d9;    /* 粗陶淺宣 Recessed Stone-Washi */
+  --bg-track: rgba(31, 30, 28, 0.08);
+  --border-subtle: rgba(31, 30, 28, 0.10);
+  --border-strong: rgba(31, 30, 28, 0.22);
 
-  /* Song-Dynasty Pine-Soot Blue-Black Ink (青松墨) */
-  --text-main: #1f262e;
-  --text-muted: #60666d;
+  /* Warm Pine-Soot Charcoal Ink (松煙墨 — harmonizes effortlessly with every mineral glaze) */
+  --text-main: #1f1e1c;
+  --text-muted: #66625b;
   --tag-gloss: transparent;
   --tag-shadow: none;
 
-  /* Curated Kyoto & Song-Dynasty Flat Mineral Pigments (Harmonized Wash) */
-  --accent-gold: #916a2e;         /* 赤銅古金 Antique Brushed Bronze */
-  --accent-gold-bg: rgba(145, 106, 46, 0.065);
-  --accent-cinnabar: #a63c2e;     /* 柿渋赤朱 Matte Persimmon Cinnabar */
-  --accent-cinnabar-bg: rgba(166, 60, 46, 0.06);
-  --accent-jade: #2c6a5e;         /* 汝窯天青 Song Ru-Ware Celadon */
-  --accent-jade-bg: rgba(44, 106, 94, 0.065);
-  --accent-cyan: #274e70;         /* 京都花青 Kyoto Aizome Indigo */
-  --accent-cyan-bg: rgba(39, 78, 112, 0.065);
+  /* Single Dominant Brand Signature: Song Ru-Ware Celadon (宋代汝窯天青) */
+  --accent-brand: #2e5b55;
+  --accent-brand-bg: rgba(46, 91, 85, 0.08);
+
+  /* Harmonized Muted Song Ceramic Glazes (All same calm saturation family) */
+  --accent-jade: #2e5b55;         /* 汝窯天青 Song Ru-Ware Celadon */
+  --accent-jade-bg: rgba(46, 91, 85, 0.075);
+  --accent-gold: #8b6f47;         /* 枯茶古銅 Quiet Tea-Bronze */
+  --accent-gold-bg: rgba(139, 111, 71, 0.075);
+  --accent-cinnabar: #9c3d32;     /* 泥金古朱 Isolated Antique Seal (<= 5%) */
+  --accent-cinnabar-bg: rgba(156, 61, 50, 0.07);
+  --accent-cyan: #465d6e;         /* 煙嵐黛灰青 Muted Misty Slate-Blue */
+  --accent-cyan-bg: rgba(70, 93, 110, 0.075);
   --accent-indigo: var(--accent-cyan);
   --accent-indigo-bg: var(--accent-cyan-bg);
   --bg-elevated: var(--bg-card-elevated);
   --bg-muted: var(--bg-track);
   --border-soft: var(--border-subtle);
-  --accent-ochre: #8c582b;        /* 茶道琥珀 Roasted Ochre */
-  --accent-ochre-bg: rgba(140, 88, 43, 0.065);
+  --accent-ochre: #8c623e;        /* 粗陶茶褐 Raw Ceramic Ochre */
+  --accent-ochre-bg: rgba(140, 98, 62, 0.075);
 
-  /* Yang Signature Primary Action: Kyoto Aizome Deep Indigo (勝色藍染) */
-  --btn-primary-bg: #233c4f;
-  --btn-primary-text: #faf7f0;
+  /* Yang Primary Action: Song Ru-Ware Celadon */
+  --btn-primary-bg: #2e5b55;
+  --btn-primary-text: #fbf9f4;
 
-  /* Pure Flat Architecture: Zero Heavy Drop Shadows */
+  /* Pure Flat Architecture: Zero Drop Shadows */
   --shadow-card: none;
   --shadow-card-hover: none;
 }
 
 /* =========================================================================
-   THEME 2 (陰 YIN): 玄青黛夜 · Deep Indigo-Obsidian Lacquer & Antique Gold
-   Rich nocturnal polarity with glowing Song celadon & warm champagne bronze
+   THEME 2 (陰 YIN): 松煙墨硯 · Warm Pine-Soot Obsidian & Secret Celadon (秘色青瓷)
+   Same warm mineral temperature as Yang — zero cold-blue vs warm-brown clash!
    ========================================================================= */
 .theme-ink {
-  --bg-page: #0d1218;             /* 玄青夜墨 Deep Indigo-Obsidian */
+  --bg-page: #141311;             /* 松煙玄墨 Warm Pine-Soot Obsidian */
   --bg-glow: none;
-  --bg-card: #131a22;             /* 深靛硯台 Kachi-iro Slate */
-  --bg-card-elevated: #1b242f;    /* 黛青石面 Elevated Mineral Indigo */
-  --bg-track: rgba(239, 233, 222, 0.11);
-  --border-subtle: rgba(215, 180, 114, 0.14);
-  --border-strong: rgba(215, 180, 114, 0.30);
+  --bg-card: #1c1b18;             /* 玄硯素面 Matte Inkstone Slab */
+  --bg-card-elevated: #25231f;    /* 暖岩灰墨 Warm Basalt Ink */
+  --bg-track: rgba(236, 231, 222, 0.10);
+  --border-subtle: rgba(236, 231, 222, 0.10);
+  --border-strong: rgba(236, 231, 222, 0.22);
 
-  --text-main: #efe9de;           /* 素月宣白 Moonlit Washi */
-  --text-muted: #95a1ae;          /* 銀青霧灰 Celadon Mist Grey */
+  --text-main: #ece7de;           /* 宣月素白 Moonlit Xuan Paper */
+  --text-muted: #9a9489;          /* 淡炭灰 Ash Ink Mist */
   --tag-gloss: transparent;
   --tag-shadow: none;
 
-  /* Luminous Flat Nocturnal Mineral Pigments */
-  --accent-gold: #d7b472;         /* 月光枯金 Brushed Champagne Gold */
-  --accent-gold-bg: rgba(215, 180, 114, 0.095);
-  --accent-cinnabar: #df7663;     /* 珊瑚赤朱 Warm Coral Cinnabar */
-  --accent-cinnabar-bg: rgba(223, 118, 99, 0.095);
-  --accent-jade: #60bba5;         /* 秘色天青 Luminous Celadon */
-  --accent-jade-bg: rgba(96, 187, 165, 0.095);
-  --accent-cyan: #77b1d9;         /* 星漢縹藍 Astral Indigo */
-  --accent-cyan-bg: rgba(119, 177, 217, 0.095);
+  /* Single Dominant Brand Signature in Yin: Luminous Secret Celadon */
+  --accent-brand: #7cb2a8;
+  --accent-brand-bg: rgba(124, 178, 168, 0.11);
+
+  /* Quiet Luminous Song Glazes on Warm Obsidian */
+  --accent-jade: #7cb2a8;         /* 秘色青瓷 Luminous Ru-Celadon */
+  --accent-jade-bg: rgba(124, 178, 168, 0.10);
+  --accent-gold: #c4aa80;         /* 淡月茶金 Pale Tea Gold */
+  --accent-gold-bg: rgba(196, 170, 128, 0.10);
+  --accent-cinnabar: #cf6f62;     /* 暗陶朱 Muted Clay Vermilion */
+  --accent-cinnabar-bg: rgba(207, 111, 98, 0.10);
+  --accent-cyan: #8aa4b5;         /* 煙青灰藍 Misty Slate Blue */
+  --accent-cyan-bg: rgba(138, 164, 181, 0.10);
   --accent-indigo: var(--accent-cyan);
   --accent-indigo-bg: var(--accent-cyan-bg);
   --bg-elevated: var(--bg-card-elevated);
   --bg-muted: var(--bg-track);
   --border-soft: var(--border-subtle);
-  --accent-ochre: #d59d66;        /* 暖珀茶金 Warm Amber */
-  --accent-ochre-bg: rgba(213, 157, 102, 0.095);
+  --accent-ochre: #c29b78;        /* 暖陶土 Warm Clay Ochre */
+  --accent-ochre-bg: rgba(194, 155, 120, 0.10);
 
-  /* Yin Signature Primary Action: Matte Antique Gold on Midnight Indigo */
-  --btn-primary-bg: #c9a058;
-  --btn-primary-text: #10161d;
+  /* Yin Primary Action: Deep Kiln Celadon (Calm, dignified — never glaring yellow!) */
+  --btn-primary-bg: #3a6e66;
+  --btn-primary-text: #f7f4ec;
 
   --shadow-card: none;
   --shadow-card-hover: none;
@@ -103,24 +111,26 @@ html {
   touch-action: manipulation;
 }
 
-/* Ultra-Subtle Fine Paper Grain */
+/* Tactile Handmade Xuan Paper & Stoneware Fiber Texture (Organic Wabi-Sabi Grain) */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.015;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.032;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .theme-ink body::before,
 .theme-ink::before {
-  opacity: 0.022;
+  opacity: 0.038;
+  mix-blend-mode: soft-light;
 }
 
-/* Crisp Editorial Keyboard Focus Ring */
+/* Crisp Editorial Keyboard Focus Ring (Unified Song Celadon) */
 :where(button, a, input, select, textarea, [role="button"], [tabindex]):focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--accent-gold) 70%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--accent-brand) 75%, transparent);
   outline-offset: 2px;
 }
 
@@ -309,29 +319,23 @@ a,
   color: var(--accent-cinnabar);
 }
 
-/* Flat Kyoto Bookbinding 3-Segment Mineral Stitch Ornament (Zero Blur Gradient) */
+/* Single-Tone Song Edition Chapter Hairline (Celadon Stitch + Subtle Ink Rule) */
 .masthead-ornament {
-  height: 1.5px;
+  height: 1px;
   background-image: linear-gradient(
     90deg,
-    var(--accent-cinnabar) 0px,
-    var(--accent-cinnabar) 32px,
-    transparent 32px,
-    transparent 38px,
-    var(--accent-gold) 38px,
-    var(--accent-gold) 116px,
-    transparent 116px,
-    transparent 122px,
-    var(--border-subtle) 122px,
+    var(--accent-brand) 0px,
+    var(--accent-brand) 48px,
+    var(--border-subtle) 48px,
     var(--border-subtle) 100%
   );
 }
 
-/* Song-Edition Woodblock Double-Rule Archival Frame (宋版古籍青金雙線欄框) */
+/* Song-Edition Woodblock Double-Rule Archival Frame (宋版古籍雙線界欄) */
 .antique-frame {
   position: relative;
   background-color: var(--bg-card);
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 32%, var(--border-strong));
+  border: 1px solid var(--border-strong);
   box-shadow: none;
   transition: border-color 0.2s ease;
 }
@@ -339,8 +343,8 @@ a,
 .antique-frame::before {
   content: "";
   position: absolute;
-  inset: 3px;
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 18%, var(--border-subtle));
+  inset: 4px;
+  border: 1px solid var(--border-subtle);
   border-radius: inherit;
   pointer-events: none;
 }
@@ -381,58 +385,57 @@ a,
   font-family: var(--font-serif), "Noto Serif TC", "Songti TC", Georgia, serif;
 }
 
-/* Archival Editorial Eyebrow (Warm Antique Bronze Instrument Index) */
+/* Archival Editorial Eyebrow (Calm Song Tea-Bronze / Ink Index) */
 .editorial-eyebrow {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--accent-gold);
 }
 
-/* Archival Micro-Corner Ticks on Hero & Manual Plates (Antique Bronze Hairlines) */
+/* Archival Micro-Corner Ticks on Hero & Manual Plates (Song Hairlines) */
 .archival-corner-frame {
   position: relative;
 }
 .archival-corner-frame::after {
   content: "";
   position: absolute;
-  inset: 7px;
+  inset: 8px;
   pointer-events: none;
   border-radius: calc(0.75rem - 4px);
   background:
-    linear-gradient(to right, var(--accent-gold) 10px, transparent 10px) 0 0 / 100% 1px no-repeat,
-    linear-gradient(to bottom, var(--accent-gold) 10px, transparent 10px) 0 0 / 1px 100% no-repeat,
-    linear-gradient(to left, var(--accent-gold) 10px, transparent 10px) 100% 0 / 100% 1px no-repeat,
-    linear-gradient(to bottom, var(--accent-gold) 10px, transparent 10px) 100% 0 / 1px 100% no-repeat,
-    linear-gradient(to right, var(--accent-gold) 10px, transparent 10px) 0 100% / 100% 1px no-repeat,
-    linear-gradient(to top, var(--accent-gold) 10px, transparent 10px) 0 100% / 1px 100% no-repeat,
-    linear-gradient(to left, var(--accent-gold) 10px, transparent 10px) 100% 100% / 100% 1px no-repeat,
-    linear-gradient(to top, var(--accent-gold) 10px, transparent 10px) 100% 100% / 1px 100% no-repeat;
-  opacity: 0.58;
+    linear-gradient(to right, var(--accent-brand) 9px, transparent 9px) 0 0 / 100% 1px no-repeat,
+    linear-gradient(to bottom, var(--accent-brand) 9px, transparent 9px) 0 0 / 1px 100% no-repeat,
+    linear-gradient(to left, var(--accent-brand) 9px, transparent 9px) 100% 0 / 100% 1px no-repeat,
+    linear-gradient(to bottom, var(--accent-brand) 9px, transparent 9px) 100% 0 / 1px 100% no-repeat,
+    linear-gradient(to right, var(--accent-brand) 9px, transparent 9px) 0 100% / 100% 1px no-repeat,
+    linear-gradient(to top, var(--accent-brand) 9px, transparent 9px) 0 100% / 1px 100% no-repeat,
+    linear-gradient(to left, var(--accent-brand) 9px, transparent 9px) 100% 100% / 100% 1px no-repeat,
+    linear-gradient(to top, var(--accent-brand) 9px, transparent 9px) 100% 100% / 1px 100% no-repeat;
+  opacity: 0.45;
 }
 
-/* Flat Deep Indigo-Obsidian Lacquer Stage for 3D Kabbalah, Bindrune & Astral Studios */
+/* Warm Pine-Soot Obsidian Stage for 3D Kabbalah, Bindrune & Astral Studios (Harmonized with Yin Theme) */
 .gallery-stage-dark {
   position: relative;
-  background-color: #111820;
-  color: #ede7dc;
-  border: 1px solid rgba(214, 178, 110, 0.30);
-  box-shadow: inset 0 0 0 3px rgba(94, 184, 162, 0.06);
+  background-color: #161513;
+  color: #ece7de;
+  border: 1px solid rgba(196, 170, 128, 0.24);
+  box-shadow: inset 0 0 0 3px rgba(124, 178, 168, 0.05);
 }
 .theme-ink .gallery-stage-dark {
-  background-color: #0f151c;
-  border-color: rgba(214, 178, 110, 0.28);
-  box-shadow: inset 0 0 0 3px rgba(94, 184, 162, 0.05);
+  background-color: #141311;
+  border-color: rgba(196, 170, 128, 0.22);
+  box-shadow: inset 0 0 0 3px rgba(124, 178, 168, 0.04);
 }
 
-/* Dual-Theme Mineral-Tinted Sumi-e Ink Blending (Blue-Pine Ink in Yang / Warm Gold-Mist in Yin) */
+/* Pure Clean Sumi-e Ink Blending (ZERO color-cast filter: pure #FFF vanishes cleanly in Yang, #000 in Yin!) */
 .brand-backdrop-day {
   display: block;
   mix-blend-mode: multiply;
-  opacity: 0.44;
-  filter: sepia(22%) hue-rotate(172deg) saturate(145%);
+  opacity: 0.34;
 }
 .brand-backdrop-night {
   display: none;
@@ -443,8 +446,7 @@ a,
 .theme-ink .brand-backdrop-night {
   display: block;
   mix-blend-mode: screen;
-  opacity: 0.36;
-  filter: sepia(38%) hue-rotate(6deg) saturate(145%);
+  opacity: 0.24;
 }
 .brand-backdrop-mask-right {
   -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.65) 36%, rgba(0, 0, 0, 0.12) 64%, transparent 86%);
@@ -499,6 +501,10 @@ a,
   color: var(--accent-gold);
   box-shadow: none;
 }
+
+/* Unified Song Celadon Active Accent Utilities */
+.tone-brand { color: var(--accent-brand); }
+.bg-brand-soft { background-color: var(--accent-brand-bg); }
 
 /* High-Contrast Semantic Pigment Utilities (Day & Night Safe!) */
 .tone-gold { color: var(--accent-gold); }
@@ -659,23 +665,33 @@ a,
   border-bottom-color: var(--accent-cinnabar);
 }
 
+/* Song-Edition Woodblock Poetic Calligraphy Plate (宋版刻本詩批字藝框) */
+.song-couplet-plate {
+  position: relative;
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border-subtle);
+  border-left: 2.5px solid var(--accent-brand);
+  background-color: color-mix(in srgb, var(--bg-card-elevated) 72%, var(--bg-card));
+}
+
 /* =========================================================================
    5-TIER EDITORIAL TYPOGRAPHY SCALE (出版級五階字體系統)
    ========================================================================= */
 .type-display {
   font-family: var(--font-serif), "Noto Serif TC", "Songti TC", Georgia, serif;
-  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-size: clamp(1.425rem, 2.3vw, 1.825rem);
   font-weight: 700;
-  line-height: 1.32;
-  letter-spacing: 0.055em;
+  line-height: 1.36;
+  letter-spacing: 0.08em;
   color: var(--text-main);
 }
 .type-heading {
   font-family: var(--font-serif), "Noto Serif TC", "Songti TC", Georgia, serif;
   font-size: 1.0625rem;
   font-weight: 700;
-  line-height: 1.42;
-  letter-spacing: 0.04em;
+  line-height: 1.44;
+  letter-spacing: 0.06em;
   color: var(--text-main);
 }
 .type-body {

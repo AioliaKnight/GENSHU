@@ -112,7 +112,7 @@ export function BaziNameologyTab({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
             {nameology.scoreBreakdown.map((pillar, idx) => {
               const pct = Math.round((pillar.score / pillar.maxScore) * 100);
-              const barColor = pct >= 76 ? "#1b664f" : pct >= 55 ? "#8c5a14" : "#a62c22";
+              const barColor = pct >= 76 ? "var(--accent-jade)" : pct >= 55 ? "var(--accent-gold)" : "var(--accent-cinnabar)";
               return (
                 <div
                   key={pillar.key}
@@ -149,9 +149,9 @@ export function BaziNameologyTab({
         <div
           className={`surface-elevated rounded-xl p-4 space-y-3.5 border-l-4 ${
             nameology.sanCaiFlow.grade === "上吉連生"
-              ? "border-[#1b664f]"
+              ? "border-[var(--accent-jade)]"
               : nameology.sanCaiFlow.grade === "磨練相克"
-              ? "border-[#a62c22]"
+              ? "border-[var(--accent-cinnabar)]"
               : "border-[var(--accent-gold)]"
           }`}
         >
@@ -348,7 +348,7 @@ export function BaziNameologyTab({
                   animate={{ width: `${Math.min(100, Math.max(15, nf.score))}%` }}
                   transition={{ duration: 0.55, delay: 0.08 * idx }}
                   style={{
-                    backgroundColor: nf.score >= 80 ? "#1b664f" : nf.score >= 65 ? "#8c5a14" : "#a62c22",
+                    backgroundColor: nf.score >= 80 ? "var(--accent-jade)" : nf.score >= 65 ? "var(--accent-gold)" : "var(--accent-cinnabar)",
                   }}
                 />
               </div>

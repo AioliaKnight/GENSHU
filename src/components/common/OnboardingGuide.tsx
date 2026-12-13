@@ -269,7 +269,7 @@ const TOUR_STEPS = [
       `面對具體問題隨時可用 78 張偉特塔羅、京房六爻、奇門遁甲與三脈合盤；側欄更可一鍵切換「白話探索」與「專業工作台」，並隨時以 ⌘K 檢索 ${KB_MANIFEST.dbFileCount} 座原典庫。`,
     bullets: [
       "「專業工作台」提供客戶命造 CRM、四參合共識徽章、Markdown／JSON 商業命書、AI 防幻覺 Prompt 與 MCP 2026 規格複製。",
-      "右上角太極開關可隨時切換「陽・素絹青墨」與「陰・玄青黛夜」雙色主題，也支援手機／電腦安裝為獨立 PWA App。",
+      "右上角太極開關可隨時切換「陽・汝窯素宣」與「陰・松煙墨硯」雙色主題，也支援手機／電腦安裝為獨立 PWA App。",
     ],
     showInteractiveDemo: false,
     actionLabel: "完成導覽，開始探索",

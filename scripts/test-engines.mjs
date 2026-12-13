@@ -1210,10 +1210,12 @@ await test("35. GENSHU Flat Wabi-Sabi CIS, Taiji Polarity, Unified AppDialog & P
     assert.equal(src.includes("createPortal"), false, `${modalFile} must not hand-roll createPortal overlays`);
   }
 
-  // Verify Flat Wabi-Sabi, 4-Tier Tag & 5-Tier Typography CSS tokens exist
+  // Verify Flat Song-Wabi-Sabi, Unified Brand Accent, 4-Tier Tag & 5-Tier Typography CSS tokens exist
   const cssSrc = fs.readFileSync("src/app/globals.css", "utf-8");
   for (const token of [
+    "--accent-brand",
     "--shadow-card: none",
+    ".song-couplet-plate",
     ".vertical-seal-tag",
     ".tag-neutral",
     ".btn-secondary",
@@ -1226,8 +1228,13 @@ await test("35. GENSHU Flat Wabi-Sabi CIS, Taiji Polarity, Unified AppDialog & P
     ".archival-corner-frame",
     ".editorial-eyebrow",
   ]) {
-    assert.ok(cssSrc.includes(token), `globals.css must define GENSHU flat CIS token: ${token}`);
+    assert.ok(cssSrc.includes(token), `globals.css must define GENSHU Song-Wabi-Sabi token: ${token}`);
   }
+  assert.equal(
+    cssSrc.includes("hue-rotate(172deg)"),
+    false,
+    "globals.css must not tint pure-white sumi-ink backdrop with hue-rotate (causes grey-blue rectangle artifact)"
+  );
 
   // Verify external brand touchpoints carry GENSHU (no stale MingLi Studio brand drift)
   for (const touchpoint of [

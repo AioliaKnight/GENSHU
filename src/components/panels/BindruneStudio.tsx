@@ -604,8 +604,8 @@ export function BindruneStudio({
                           onClick={() => setSkinScale(sz)}
                           className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer ${
                             skinScale === sz
-                              ? "bg-[#c9a058] text-[#10161d]"
-                              : "text-[#efe9de]/85 hover:bg-white/10"
+                              ? "bg-[#c4aa80] text-[#141311]"
+                              : "text-[#ece7de]/85 hover:bg-white/10"
                           }`}
                         >
                           {lbl}
@@ -619,8 +619,8 @@ export function BindruneStudio({
                         onClick={() => setSkinInkMode("tattoo_black")}
                         className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer ${
                           skinInkMode === "tattoo_black"
-                            ? "bg-[#faf7f0] text-[#10161d]"
-                            : "text-[#efe9de]/85 hover:bg-white/10"
+                            ? "bg-[#fbf9f4] text-[#141311]"
+                            : "text-[#ece7de]/85 hover:bg-white/10"
                         }`}
                       >
                         純黑墨
@@ -630,8 +630,8 @@ export function BindruneStudio({
                         onClick={() => setSkinInkMode("tattoo_cinnabar")}
                         className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer ${
                           skinInkMode === "tattoo_cinnabar"
-                            ? "bg-[#a63c2e] text-[#faf7f0]"
-                            : "text-[#df7663] hover:bg-white/10"
+                            ? "bg-[#9c3d32] text-[#fbf9f4]"
+                            : "text-[#cf6f62] hover:bg-white/10"
                         }`}
                       >
                         朱砂紅墨
@@ -706,7 +706,7 @@ export function BindruneStudio({
                     dangerouslySetInnerHTML={{ __html: svgMarkup }}
                   />
 
-                  <div className="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between text-[11px] px-3 py-1.5 rounded-lg bg-[#0d1218]/78 backdrop-blur-md text-[#efe9de] border border-[#d7b472]/25">
+                  <div className="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between text-[11px] px-3 py-1.5 rounded-lg bg-[#141311]/78 backdrop-blur-md text-[#ece7de] border border-[#c4aa80]/25">
                     <span>
                       {previewBackdrop === "skin_wrist"
                         ? "手腕內側細線微刺青比例（建議 3.5–4.5 cm）"
@@ -716,7 +716,7 @@ export function BindruneStudio({
                         ? "後頸／脊椎中線直柱比例（建議 6–9 cm）"
                         : "前臂內側中軸刺青比例（建議 7–10 cm）"}
                     </span>
-                    <span className="font-mono font-bold text-[#d7b472]">
+                    <span className="font-mono font-bold text-[#c4aa80]">
                       {selectedRuneIds.map((id) => ELDER_FUTHARK_24.find((r) => r.id === id)?.glyph).join(" ")}
                     </span>
                   </div>
@@ -892,7 +892,7 @@ export function BindruneStudio({
                   className="surface-elevated rounded-xl px-3 py-2 border border-[var(--border-subtle)] flex items-center justify-between gap-2"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="w-8 h-8 rounded-md bg-[#131a22] text-[#d7b472] border border-[#d7b472]/40 flex items-center justify-center text-lg font-bold shrink-0">
+                    <span className="w-8 h-8 rounded-md bg-[#1c1b18] text-[#c4aa80] border border-[#c4aa80]/40 flex items-center justify-center text-lg font-bold shrink-0">
                       {rune.glyph}
                     </span>
                     <div className="min-w-0">
@@ -985,7 +985,7 @@ export function BindruneStudio({
                 placeholder="輸入英文名、漢語拼音或祝福詞（如 Leo, YuXuan, LOVE）"
                 className="flex-1 rounded-xl px-3 py-2 text-xs font-mono surface-elevated border border-[var(--border-strong)]/50 focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]/50"
               />
-              <div className="px-3 py-2 rounded-lg bg-[#131a22] border border-[#d7b472]/35 text-[#d7b472] font-mono text-base font-bold tracking-[0.22em] text-center min-w-[120px]">
+              <div className="px-3 py-2 rounded-lg bg-[#1c1b18] border border-[#c4aa80]/35 text-[#c4aa80] font-mono text-base font-bold tracking-[0.22em] text-center min-w-[120px]">
                 {nameTranslit.runicText || "—"}
               </div>
             </div>

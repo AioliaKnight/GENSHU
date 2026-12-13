@@ -124,13 +124,13 @@ function SixDimRadarChart({
             <Radar
               name="能量評分"
               dataKey="score"
-              stroke="var(--accent-cinnabar)"
-              strokeWidth={2.2}
-              fill="var(--accent-cinnabar)"
-              fillOpacity={0.22}
+              stroke="var(--accent-brand)"
+              strokeWidth={2}
+              fill="var(--accent-brand)"
+              fillOpacity={0.18}
               animationDuration={620}
-              dot={{ r: 3.5, fill: "var(--accent-gold)", stroke: "var(--bg-card)", strokeWidth: 1.5 }}
-              activeDot={{ r: 5.5, fill: "var(--accent-cinnabar)", stroke: "var(--bg-card)", strokeWidth: 2 }}
+              dot={{ r: 3.5, fill: "var(--accent-brand)", stroke: "var(--bg-card)", strokeWidth: 1.5 }}
+              activeDot={{ r: 5, fill: "var(--accent-brand)", stroke: "var(--bg-card)", strokeWidth: 2 }}
             />
           </RadarChart>
         </ResponsiveContainer>
@@ -499,13 +499,13 @@ export function MasterOverviewPanel({
                 ]}
               />
 
-              {/* Classical Poetic Couplet */}
-              <div className="editorial-callout callout-cinnabar space-y-1.5">
-                <div className="text-[10.5px] tracking-[0.2em] tone-cinnabar font-bold flex items-center justify-between gap-2">
-                  <span>✦ 典籍判詞 · 命格詩批</span>
-                  {ap && <span className="tag-slip pill-gold tracking-normal font-sans text-[10.5px]">{ap.ganTenGod} × {ap.zhiTenGod}</span>}
+              {/* Song-Edition Poetic Couplet Calligraphy Plate */}
+              <div className="song-couplet-plate space-y-2">
+                <div className="text-[11px] tracking-[0.22em] tone-gold font-semibold flex items-center justify-between gap-2">
+                  <span>典籍判詞 · 命格詩批</span>
+                  {ap && <span className="tag-neutral tracking-normal font-sans text-[10.5px]">{ap.ganTenGod} × {ap.zhiTenGod}</span>}
                 </div>
-                <p className="font-serif-editorial text-base sm:text-[18.5px] font-bold tracking-[0.12em] leading-[1.75] text-[var(--text-main)]">
+                <p className="font-serif-editorial text-base sm:text-[19px] font-bold tracking-[0.14em] leading-[1.85] text-[var(--text-main)]">
                   {syn.poeticCouplet[0]}，{syn.poeticCouplet[1]}。
                 </p>
               </div>
@@ -548,13 +548,13 @@ export function MasterOverviewPanel({
                 <div className="surface-card rounded-lg px-2.5 py-2 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="text-[var(--text-muted)]">東方五脈均分</span>
-                    <span className="font-mono font-bold tone-cinnabar">
+                    <span className="font-mono font-bold tone-jade">
                       {data.crossVerification.eastAvgScore ?? data.crossVerification.overallResonanceScore}
                     </span>
                   </div>
                   <div className="h-1.5 rounded-full bar-track overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#9e2a22]"
+                      className="h-full rounded-full bg-[var(--accent-jade)]"
                       style={{
                         width: `${data.crossVerification.eastAvgScore ?? data.crossVerification.overallResonanceScore}%`,
                       }}
@@ -564,13 +564,13 @@ export function MasterOverviewPanel({
                 <div className="surface-card rounded-lg px-2.5 py-2 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="text-[var(--text-muted)]">西方全球五脈均分</span>
-                    <span className="font-mono font-bold tone-indigo">
+                    <span className="font-mono font-bold tone-gold">
                       {data.crossVerification.westAvgScore ?? data.crossVerification.overallResonanceScore}
                     </span>
                   </div>
                   <div className="h-1.5 rounded-full bar-track overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#3a5c8f]"
+                      className="h-full rounded-full bg-[var(--accent-gold)]"
                       style={{
                         width: `${data.crossVerification.westAvgScore ?? data.crossVerification.overallResonanceScore}%`,
                       }}
@@ -633,7 +633,7 @@ export function MasterOverviewPanel({
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)]" />
               十脈全息快覽矩陣（點擊任一體系直達專頁詳盤）
             </span>
-            <span className="hidden sm:inline text-[10.5px]">東方五脈（硃砂標）× 西方全球五脈（靛藍標）</span>
+            <span className="hidden sm:inline text-[10.5px]">東方五脈（天青標）× 西方全球五脈（茶金標）</span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
             {tenSystemCards.map((sys) => (
@@ -641,20 +641,20 @@ export function MasterOverviewPanel({
                 key={sys.key}
                 type="button"
                 onClick={() => (sys.isRune && onOpenRunes ? onOpenRunes() : onNavigate(sys.tab))}
-                className="surface-elevated card-interactive rounded-xl px-3 py-2.5 text-left border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] cursor-pointer group active:scale-[0.98] space-y-1"
+                className="surface-elevated card-interactive rounded-lg px-3 py-2.5 text-left border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] cursor-pointer group active:scale-[0.98] space-y-1"
               >
                 <div className="flex items-center justify-between gap-1 text-[10.5px]">
-                  <span className="flex items-center gap-1.5 font-bold text-[var(--text-muted)]">
+                  <span className="flex items-center gap-1.5 font-semibold text-[var(--text-muted)]">
                     <span
                       className={`w-1.5 h-1.5 rounded-full ${
-                        sys.camp === "東" ? "bg-[#a62c22]" : "bg-[#254f7a]"
+                        sys.camp === "東" ? "bg-[var(--accent-jade)]" : "bg-[var(--accent-gold)]"
                       }`}
                     />
                     {sys.label}
                   </span>
-                  <span className="tag-metric pill-gold px-1.5 py-0 text-[10px] font-mono">{sys.score}</span>
+                  <span className="tag-neutral px-1.5 py-0 text-[10.5px] font-mono">{sys.score}</span>
                 </div>
-                <div className="font-serif-editorial text-[12.5px] font-bold text-[var(--text-main)] truncate group-hover:tone-cinnabar">
+                <div className="font-serif-editorial text-[12.5px] font-bold text-[var(--text-main)] truncate group-hover:tone-brand">
                   {sys.value}
                 </div>
               </button>
@@ -1116,7 +1116,7 @@ export function MasterOverviewPanel({
                           >
                             {monthlyRhythm.map((m, idx) => {
                               const fill =
-                                m.score >= 78 ? "#1b664f" : m.score <= 58 ? "#a62c22" : "#9a6c16";
+                                m.score >= 78 ? "var(--accent-jade)" : m.score <= 58 ? "var(--accent-cinnabar)" : "var(--accent-gold)";
                               return (
                                 <Cell
                                   key={m.monthName}
@@ -1136,7 +1136,7 @@ export function MasterOverviewPanel({
 
                 {/* Peak Windows vs Caution Windows */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
-                  <div className="surface-elevated rounded-xl p-4 space-y-2 border-l-4 border-[#1b664f]">
+                  <div className="surface-elevated rounded-lg p-4 space-y-2 border-l-2 border-[var(--accent-jade)]">
                     <div className="font-serif-editorial font-bold text-sm tone-jade flex items-center gap-1.5">
                       <CheckCircle2 className="w-4 h-4" />
                       {ap.year} 三大黃金衝刺月（高勝率出手窗）
@@ -1156,7 +1156,7 @@ export function MasterOverviewPanel({
                     </div>
                   </div>
 
-                  <div className="surface-elevated rounded-xl p-4 space-y-2 border-l-4 border-[#a62c22]">
+                  <div className="surface-elevated rounded-lg p-4 space-y-2 border-l-2 border-[var(--accent-cinnabar)]">
                     <div className="font-serif-editorial font-bold text-sm tone-cinnabar flex items-center gap-1.5">
                       <AlertTriangle className="w-4 h-4" />
                       {ap.year} 須守成控險月（嚴防衝動與波動）
@@ -1484,7 +1484,7 @@ export function MasterOverviewPanel({
                               style={{
                                 width: `${yr.kClose}%`,
                                 backgroundColor:
-                                  yr.kClose >= 74 ? "#1b664f" : yr.kClose >= 58 ? "#9a6c16" : "#a62c22",
+                                  yr.kClose >= 74 ? "var(--accent-jade)" : yr.kClose >= 58 ? "var(--accent-gold)" : "var(--accent-cinnabar)",
                               }}
                             />
                           </div>
@@ -1568,25 +1568,25 @@ export function MasterOverviewPanel({
 
                 {strategySubTab === "wealth" && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                    <div className="surface-elevated rounded-xl p-3.5 space-y-1 border-l-4 border-[#1b664f]">
+                    <div className="surface-elevated rounded-lg p-3.5 space-y-1 border-l-2 border-[var(--accent-jade)]">
                       <div className="font-bold tone-jade">① 主財源變現引擎</div>
                       <p className="leading-relaxed text-[var(--text-main)]/92">
                         {syn.proStrategicDossier.wealthRiskMatrix.incomeEngine}
                       </p>
                     </div>
-                    <div className="surface-elevated rounded-xl p-3.5 space-y-1 border-l-4 border-[#9a6c16]">
+                    <div className="surface-elevated rounded-lg p-3.5 space-y-1 border-l-2 border-[var(--accent-gold)]">
                       <div className="font-bold tone-gold">② 最高勝率倍增槓桿</div>
                       <p className="leading-relaxed text-[var(--text-main)]/92">
                         {syn.proStrategicDossier.wealthRiskMatrix.leveragePoint}
                       </p>
                     </div>
-                    <div className="surface-elevated rounded-xl p-3.5 space-y-1 border-l-4 border-[#a62c22]">
+                    <div className="surface-elevated rounded-lg p-3.5 space-y-1 border-l-2 border-[var(--accent-cinnabar)]">
                       <div className="font-bold tone-cinnabar">③ 潛在漏財與盲點破口</div>
                       <p className="leading-relaxed text-[var(--text-main)]/92">
                         {syn.proStrategicDossier.wealthRiskMatrix.leakageRisk}
                       </p>
                     </div>
-                    <div className="surface-elevated rounded-xl p-3.5 space-y-1 border-l-4 border-[#254f7a]">
+                    <div className="surface-elevated rounded-lg p-3.5 space-y-1 border-l-2 border-[var(--accent-cyan)]">
                       <div className="font-bold tone-indigo">④ 忌神與高壓防禦底線</div>
                       <p className="leading-relaxed text-[var(--text-main)]/92">
                         {syn.proStrategicDossier.wealthRiskMatrix.defenseFloor}
@@ -1786,18 +1786,18 @@ export function MasterOverviewPanel({
                           );
                         }}
                       />
-                      <Bar dataKey="東方五脈" fill="#9e2a22" radius={[5, 5, 0, 0]} animationDuration={600} />
-                      <Bar dataKey="西方五脈" fill="#3a5c8f" radius={[5, 5, 0, 0]} animationDuration={680} />
+                      <Bar dataKey="東方五脈" fill="var(--accent-jade)" radius={[4, 4, 0, 0]} animationDuration={600} />
+                      <Bar dataKey="西方五脈" fill="var(--accent-gold)" radius={[4, 4, 0, 0]} animationDuration={680} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-4 text-[10.5px] font-semibold">
                   <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                    <span className="w-2.5 h-2.5 rounded-sm bg-[#9e2a22]" />
+                    <span className="w-2.5 h-2.5 rounded-sm bg-[var(--accent-jade)]" />
                     東方五脈（八字・紫微・姓名・奇門・風水）
                   </span>
                   <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                    <span className="w-2.5 h-2.5 rounded-sm bg-[#3a5c8f]" />
+                    <span className="w-2.5 h-2.5 rounded-sm bg-[var(--accent-gold)]" />
                     西方五脈（星盤・人類圖・塔羅・月宿・盧恩）
                   </span>
                 </div>

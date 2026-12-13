@@ -201,7 +201,7 @@ export function BaziShenShaExplorer({
                         : "surface-elevated/55 border-[var(--border-subtle)]/70 opacity-80 hover:opacity-100"
                     }`}
                   >
-                    <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${catPill === "pill-jade" ? "bg-[#1b664f]" : catPill === "pill-cinnabar" ? "bg-[#a62c22]" : "bg-[#254f7a]"}`} />
+                    <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${catPill === "pill-jade" ? "bg-[var(--accent-jade)]" : catPill === "pill-cinnabar" ? "bg-[var(--accent-cinnabar)]" : "bg-[var(--accent-cyan)]"}`} />
                     <span className="text-[var(--text-main)]">{item.name}</span>
                     {item.pillars.length > 0 ? (
                       <span className="text-[10px] font-mono px-1 py-0.2 rounded bg-[var(--bg-muted)] text-[var(--text-muted)]">
@@ -223,15 +223,15 @@ export function BaziShenShaExplorer({
           {/* Legend Strip */}
           <div className="flex items-center gap-3 flex-wrap pt-1 text-[10.5px] text-[var(--text-muted)]">
             <span className="inline-flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-[#1b664f]" />
+              <span className="w-2 h-2 rounded-full bg-[var(--accent-jade)]" />
               吉神護佑
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-[#254f7a]" />
+              <span className="w-2 h-2 rounded-full bg-[var(--accent-cyan)]" />
               中性動能（才權／桃花）
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-[#a62c22]" />
+              <span className="w-2 h-2 rounded-full bg-[var(--accent-cinnabar)]" />
               煞星磨練（重風控轉化）
             </span>
           </div>

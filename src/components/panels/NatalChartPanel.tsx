@@ -38,25 +38,25 @@ import {
 } from "lucide-react";
 
 const ZODIAC_RING = [
-  { name: "牡羊座", short: "牡羊", symbol: "♈\uFE0E", element: "火" as const, modality: "開創" as const, color: "#a62c22", tint: "rgba(166, 44, 34, 0.08)" },
-  { name: "金牛座", short: "金牛", symbol: "♉\uFE0E", element: "土" as const, modality: "固定" as const, color: "#8a4b16", tint: "rgba(138, 75, 22, 0.08)" },
-  { name: "雙子座", short: "雙子", symbol: "♊\uFE0E", element: "風" as const, modality: "變動" as const, color: "#254f7a", tint: "rgba(37, 79, 122, 0.08)" },
-  { name: "巨蟹座", short: "巨蟹", symbol: "♋\uFE0E", element: "水" as const, modality: "開創" as const, color: "#1b664f", tint: "rgba(27, 102, 79, 0.08)" },
-  { name: "獅子座", short: "獅子", symbol: "♌\uFE0E", element: "火" as const, modality: "固定" as const, color: "#a62c22", tint: "rgba(166, 44, 34, 0.08)" },
-  { name: "處女座", short: "處女", symbol: "♍\uFE0E", element: "土" as const, modality: "變動" as const, color: "#8a4b16", tint: "rgba(138, 75, 22, 0.08)" },
-  { name: "天秤座", short: "天秤", symbol: "♎\uFE0E", element: "風" as const, modality: "開創" as const, color: "#254f7a", tint: "rgba(37, 79, 122, 0.08)" },
-  { name: "天蠍座", short: "天蠍", symbol: "♏\uFE0E", element: "水" as const, modality: "固定" as const, color: "#1b664f", tint: "rgba(27, 102, 79, 0.08)" },
-  { name: "射手座", short: "射手", symbol: "♐\uFE0E", element: "火" as const, modality: "變動" as const, color: "#a62c22", tint: "rgba(166, 44, 34, 0.08)" },
-  { name: "摩羯座", short: "摩羯", symbol: "♑\uFE0E", element: "土" as const, modality: "開創" as const, color: "#8a4b16", tint: "rgba(138, 75, 22, 0.08)" },
-  { name: "水瓶座", short: "水瓶", symbol: "♒\uFE0E", element: "風" as const, modality: "固定" as const, color: "#254f7a", tint: "rgba(37, 79, 122, 0.08)" },
-  { name: "雙魚座", short: "雙魚", symbol: "♓\uFE0E", element: "水" as const, modality: "變動" as const, color: "#1b664f", tint: "rgba(27, 102, 79, 0.08)" },
+  { name: "牡羊座", short: "牡羊", symbol: "♈\uFE0E", element: "火" as const, modality: "開創" as const, color: "var(--accent-cinnabar)", tint: "rgba(166, 44, 34, 0.08)" },
+  { name: "金牛座", short: "金牛", symbol: "♉\uFE0E", element: "土" as const, modality: "固定" as const, color: "var(--accent-ochre)", tint: "rgba(138, 75, 22, 0.08)" },
+  { name: "雙子座", short: "雙子", symbol: "♊\uFE0E", element: "風" as const, modality: "變動" as const, color: "var(--accent-cyan)", tint: "rgba(37, 79, 122, 0.08)" },
+  { name: "巨蟹座", short: "巨蟹", symbol: "♋\uFE0E", element: "水" as const, modality: "開創" as const, color: "var(--accent-jade)", tint: "rgba(27, 102, 79, 0.08)" },
+  { name: "獅子座", short: "獅子", symbol: "♌\uFE0E", element: "火" as const, modality: "固定" as const, color: "var(--accent-cinnabar)", tint: "rgba(166, 44, 34, 0.08)" },
+  { name: "處女座", short: "處女", symbol: "♍\uFE0E", element: "土" as const, modality: "變動" as const, color: "var(--accent-ochre)", tint: "rgba(138, 75, 22, 0.08)" },
+  { name: "天秤座", short: "天秤", symbol: "♎\uFE0E", element: "風" as const, modality: "開創" as const, color: "var(--accent-cyan)", tint: "rgba(37, 79, 122, 0.08)" },
+  { name: "天蠍座", short: "天蠍", symbol: "♏\uFE0E", element: "水" as const, modality: "固定" as const, color: "var(--accent-jade)", tint: "rgba(27, 102, 79, 0.08)" },
+  { name: "射手座", short: "射手", symbol: "♐\uFE0E", element: "火" as const, modality: "變動" as const, color: "var(--accent-cinnabar)", tint: "rgba(166, 44, 34, 0.08)" },
+  { name: "摩羯座", short: "摩羯", symbol: "♑\uFE0E", element: "土" as const, modality: "開創" as const, color: "var(--accent-ochre)", tint: "rgba(138, 75, 22, 0.08)" },
+  { name: "水瓶座", short: "水瓶", symbol: "♒\uFE0E", element: "風" as const, modality: "固定" as const, color: "var(--accent-cyan)", tint: "rgba(37, 79, 122, 0.08)" },
+  { name: "雙魚座", short: "雙魚", symbol: "♓\uFE0E", element: "水" as const, modality: "變動" as const, color: "var(--accent-jade)", tint: "rgba(27, 102, 79, 0.08)" },
 ];
 
 const EL_BAR: Record<"火" | "土" | "風" | "水", string> = {
-  火: "bg-[#a62c22]",
+  火: "bg-[var(--accent-cinnabar)]",
   土: "bg-[#8a4b16]",
-  風: "bg-[#254f7a]",
-  水: "bg-[#1b664f]",
+  風: "bg-[var(--accent-cyan)]",
+  水: "bg-[var(--accent-jade)]",
 };
 
 const EL_PILL: Record<"火" | "土" | "風" | "水", string> = {
@@ -573,7 +573,7 @@ export function NatalChartPanel({
               opacity={0.7}
             />
             <rect x={4} y={cy - 9} width={28} height={17} rx={4} fill="var(--accent-cinnabar)" />
-            <text x={18} y={cy + 3} textAnchor="middle" fontSize="8.5" fontWeight="bold" fill="#fdf8ee">
+            <text x={18} y={cy + 3} textAnchor="middle" fontSize="8.5" fontWeight="bold" fill="var(--bg-card)">
               ASC
             </text>
             <rect x={size - 32} y={cy - 9} width={28} height={17} rx={4} fill="var(--bg-card)" stroke="var(--border-strong)" strokeWidth="1" />
@@ -625,7 +625,7 @@ export function NatalChartPanel({
               const isEmphasized = isExplicitAspect || involvesSelected;
 
               const stroke =
-                asp.nature === "和諧" ? "#1b664f" : asp.nature === "張力" ? "#a62c22" : "#8c5a14";
+                asp.nature === "和諧" ? "var(--accent-jade)" : asp.nature === "張力" ? "var(--accent-cinnabar)" : "var(--accent-gold)";
 
               return (
                 <line
@@ -846,15 +846,15 @@ export function NatalChartPanel({
           {/* Compact Legend */}
           <div className="flex flex-wrap items-center justify-center gap-3 text-[10.5px] text-[var(--text-muted)]">
             <span className="flex items-center gap-1">
-              <span className="w-3 h-0.5 bg-[#1b664f] inline-block" />
+              <span className="w-3 h-0.5 bg-[var(--accent-jade)] inline-block" />
               和諧拱／六分
             </span>
             <span className="flex items-center gap-1">
-              <span className="w-3 h-0.5 bg-[#a62c22] inline-block" />
+              <span className="w-3 h-0.5 bg-[var(--accent-cinnabar)] inline-block" />
               張力刑／沖
             </span>
             <span className="flex items-center gap-1">
-              <span className="w-3 h-0.5 bg-[#8c5a14] inline-block" />
+              <span className="w-3 h-0.5 bg-[var(--accent-gold)] inline-block" />
               合相融合
             </span>
             <span className="tone-cinnabar font-bold">℞ 本命逆行</span>
@@ -1220,8 +1220,8 @@ export function NatalChartPanel({
                           <span className="tone-indigo">西半球 {deep.hemispheres.westPct}%</span>
                         </div>
                         <div className="h-2 rounded-full bar-track overflow-hidden flex">
-                          <div className="bg-[#a62c22] h-full" style={{ width: `${deep.hemispheres.eastPct}%` }} />
-                          <div className="bg-[#254f7a] h-full" style={{ width: `${deep.hemispheres.westPct}%` }} />
+                          <div className="bg-[var(--accent-cinnabar)] h-full" style={{ width: `${deep.hemispheres.eastPct}%` }} />
+                          <div className="bg-[var(--accent-cyan)] h-full" style={{ width: `${deep.hemispheres.westPct}%` }} />
                         </div>
                         <div className="text-[10px] text-[var(--text-muted)]">自主掌舵 vs 合作借力</div>
                       </div>
@@ -1231,8 +1231,8 @@ export function NatalChartPanel({
                           <span className="tone-jade">北半球 {deep.hemispheres.northPct}%</span>
                         </div>
                         <div className="h-2 rounded-full bar-track overflow-hidden flex">
-                          <div className="bg-[#8c5a14] h-full" style={{ width: `${deep.hemispheres.southPct}%` }} />
-                          <div className="bg-[#1b664f] h-full" style={{ width: `${deep.hemispheres.northPct}%` }} />
+                          <div className="bg-[var(--accent-gold)] h-full" style={{ width: `${deep.hemispheres.southPct}%` }} />
+                          <div className="bg-[var(--accent-jade)] h-full" style={{ width: `${deep.hemispheres.northPct}%` }} />
                         </div>
                         <div className="text-[10px] text-[var(--text-muted)]">公眾舞台 vs 底層深耕</div>
                       </div>
@@ -1499,7 +1499,7 @@ export function NatalChartPanel({
                                       }`}
                                     >
                                       <span className={isActive ? "" : meta.tone}>{meta.glyph}</span>
-                                      <span className="block text-[8.5px] opacity-75 leading-none">{asp.orb}°</span>
+                                      <span className="block text-[10px] opacity-75 leading-none">{asp.orb}°</span>
                                     </button>
                                   ) : (
                                     <div className="h-7 rounded-md bg-[var(--bg-card)]/40 border border-[var(--border-subtle)]/35" />

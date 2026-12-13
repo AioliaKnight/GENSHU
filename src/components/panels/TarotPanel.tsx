@@ -126,10 +126,10 @@ const EL_PILL: Record<"火" | "水" | "風" | "土", string> = {
 };
 
 const EL_BAR: Record<"火" | "水" | "風" | "土", string> = {
-  火: "bg-[#a62c22]",
-  水: "bg-[#254f7a]",
-  風: "bg-[#1b664f]",
-  土: "bg-[#8a4b16]",
+  火: "bg-[var(--accent-cinnabar)]",
+  水: "bg-[var(--accent-cyan)]",
+  風: "bg-[var(--accent-jade)]",
+  土: "bg-[var(--accent-ochre)]",
 };
 
 const EL_ROLE: Record<"火" | "水" | "風" | "土", string> = {
@@ -142,7 +142,7 @@ const EL_ROLE: Record<"火" | "水" | "風" | "土", string> = {
 function SpreadMiniDiagram({ count, id, active }: { count: number; id: TarotSpreadId; active: boolean }) {
   const cardCls = `rounded-[2px] border ${
     active
-      ? "bg-[#fcf8ef]/90 border-[#fcf8ef]"
+      ? "bg-[#fbf9f4]/90 border-[#fbf9f4]"
       : "bg-[var(--accent-gold)]/20 border-[var(--accent-gold)]/70"
   }`;
 
@@ -726,7 +726,7 @@ export function TarotPanel({
                 alt={natalTarot.soulCard.name}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
-              <div className="absolute top-1 right-1 p-1 rounded-full bg-black/55 text-[#fcf4e3] opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="absolute top-1 right-1 p-1 rounded-full bg-black/55 text-[#ece7de] opacity-0 group-hover:opacity-100 transition-opacity">
                 <ZoomIn className="w-3 h-3" />
               </div>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-1 py-1 text-center">
@@ -775,7 +775,7 @@ export function TarotPanel({
                 alt={natalTarot.yearCard.name}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
-              <div className="absolute top-1 right-1 p-1 rounded-full bg-black/55 text-[#fcf4e3] opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="absolute top-1 right-1 p-1 rounded-full bg-black/55 text-[#ece7de] opacity-0 group-hover:opacity-100 transition-opacity">
                 <ZoomIn className="w-3 h-3" />
               </div>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-1 py-1 text-center">
@@ -998,7 +998,7 @@ export function TarotPanel({
                     <SpreadMiniDiagram count={sp.cardCount} id={sp.id} active={active} />
                     <span
                       className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${
-                        active ? "bg-black/25 text-[#fcf8ef]" : "pill-gold"
+                        active ? "bg-black/25 text-[#fbf9f4]" : "pill-gold"
                       }`}
                     >
                       {sp.cardCount} 張
@@ -1374,14 +1374,14 @@ export function TarotPanel({
                                   className="w-full h-full object-cover"
                                 />
                                 <div className="absolute inset-x-0 bottom-2.5 flex justify-center px-1">
-                                  <span className="text-[10px] sm:text-[11px] font-serif-editorial font-bold px-2.5 py-0.5 sm:py-1 rounded-full bg-[#1a120c]/88 text-[#f6e3ba] border border-[#d6ae60]/60 shadow">
+                                  <span className="text-[10px] sm:text-[11px] font-serif-editorial font-bold px-2.5 py-0.5 sm:py-1 rounded-full bg-[#181714]/88 text-[#dfd5c3] border border-[#c4aa80]/60 shadow">
                                     輕點翻牌 ✦
                                   </span>
                                 </div>
                               </div>
 
                               {/* FRONT FACE */}
-                              <div className="tarot-face tarot-face-front border-2 border-[var(--border-strong)] bg-[#fcf8ef] ">
+                              <div className="tarot-face tarot-face-front border-2 border-[var(--border-strong)] bg-[#fbf9f4] ">
                                 <img
                                   src={artSrc}
                                   alt={c.name}
@@ -1391,22 +1391,22 @@ export function TarotPanel({
                                 />
 
                                 <div className="absolute top-1.5 sm:top-2 inset-x-1.5 sm:inset-x-2 flex items-center justify-between gap-1">
-                                  <span className="text-[10.5px] sm:text-[10px] font-serif-editorial font-bold px-1.5 py-0.5 rounded-md bg-[#1a130d]/84 text-[#f6e3ba] border border-[#d6ae60]/50">
+                                  <span className="text-[10.5px] sm:text-[10px] font-serif-editorial font-bold px-1.5 py-0.5 rounded-md bg-[#181714]/84 text-[#dfd5c3] border border-[#c4aa80]/50">
                                     {c.roman}
                                   </span>
                                   <span
                                     className={`text-[10.5px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow ${
                                       c.isReversed
-                                        ? "bg-[#a62c22]/92 text-[#fcf8ef]"
-                                        : "bg-[#1b664f]/92 text-[#fcf8ef]"
+                                        ? "bg-[var(--accent-cinnabar)]/92 text-[#fbf9f4]"
+                                        : "bg-[var(--accent-jade)]/92 text-[#fbf9f4]"
                                     }`}
                                   >
                                     {c.isReversed ? "逆↻" : "正位"}
                                   </span>
                                 </div>
 
-                                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#19120c]/96 via-[#19120c]/78 to-transparent pt-7 pb-2 px-1.5 text-center">
-                                  <div className="font-serif-editorial font-bold text-xs sm:text-sm text-[#fcf4e3] tracking-wider leading-tight truncate">
+                                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#181714]/96 via-[#181714]/78 to-transparent pt-7 pb-2 px-1.5 text-center">
+                                  <div className="font-serif-editorial font-bold text-xs sm:text-sm text-[#ece7de] tracking-wider leading-tight truncate">
                                     {c.name}
                                   </div>
                                   <div className="text-[10.5px] sm:text-[10px] text-[#e8d5b3] truncate mt-0.5">
@@ -1467,7 +1467,7 @@ export function TarotPanel({
                                   : "ring-1 ring-[var(--accent-cinnabar)]/55 rounded-[1rem]"
                               }`}
                             >
-                              <div className="tarot-face tarot-face-front border-2 border-[var(--accent-cinnabar)]/80 bg-[#fcf8ef] ">
+                              <div className="tarot-face tarot-face-front border-2 border-[var(--accent-cinnabar)]/80 bg-[#fbf9f4] ">
                                 <img
                                   src={artSrc}
                                   alt={cl.name}
@@ -1476,21 +1476,21 @@ export function TarotPanel({
                                   }`}
                                 />
                                 <div className="absolute top-1.5 sm:top-2 inset-x-1.5 sm:inset-x-2 flex items-center justify-between gap-1">
-                                  <span className="text-[8.5px] sm:text-[10.5px] font-bold px-1.5 py-0.5 rounded-md bg-[#8e241b]/92 text-[#fcf4e3] border border-[#f2d08b]/60">
+                                  <span className="text-[8.5px] sm:text-[10.5px] font-bold px-1.5 py-0.5 rounded-md bg-[#8e241b]/92 text-[#ece7de] border border-[#f2d08b]/60">
                                     補牌 · {cl.roman}
                                   </span>
                                   <span
                                     className={`text-[10.5px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow ${
                                       cl.isReversed
-                                        ? "bg-[#a62c22]/92 text-[#fcf8ef]"
-                                        : "bg-[#1b664f]/92 text-[#fcf8ef]"
+                                        ? "bg-[var(--accent-cinnabar)]/92 text-[#fbf9f4]"
+                                        : "bg-[var(--accent-jade)]/92 text-[#fbf9f4]"
                                     }`}
                                   >
                                     {cl.isReversed ? "逆↻" : "正位"}
                                   </span>
                                 </div>
-                                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#19120c]/96 via-[#19120c]/78 to-transparent pt-7 pb-2 px-1.5 text-center">
-                                  <div className="font-serif-editorial font-bold text-xs sm:text-sm text-[#fcf4e3] tracking-wider leading-tight truncate">
+                                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#181714]/96 via-[#181714]/78 to-transparent pt-7 pb-2 px-1.5 text-center">
+                                  <div className="font-serif-editorial font-bold text-xs sm:text-sm text-[#ece7de] tracking-wider leading-tight truncate">
                                     {cl.name}
                                   </div>
                                   <div className="text-[10.5px] sm:text-[10px] text-[#e8d5b3] truncate mt-0.5">
@@ -1798,11 +1798,11 @@ export function TarotPanel({
                         activeCard.isReversed ? "rotate-180" : ""
                       }`}
                     />
-                    <div className="absolute top-2 right-2 p-1.5 rounded-full bg-black/60 text-[#fcf4e3] opacity-85 group-hover:opacity-100">
+                    <div className="absolute top-2 right-2 p-1.5 rounded-full bg-black/60 text-[#ece7de] opacity-85 group-hover:opacity-100">
                       <ZoomIn className="w-3.5 h-3.5" />
                     </div>
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#19120c]/95 via-[#19120c]/70 to-transparent pt-6 pb-2.5 px-2 text-center">
-                      <div className="font-serif-editorial font-bold text-sm sm:text-base text-[#fcf4e3]">
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#181714]/95 via-[#181714]/70 to-transparent pt-6 pb-2.5 px-2 text-center">
+                      <div className="font-serif-editorial font-bold text-sm sm:text-base text-[#ece7de]">
                         {activeCard.roman}. {activeCard.name}
                       </div>
                       <div className="text-[10px] text-[#e8d5b3]">
@@ -2961,12 +2961,12 @@ export function TarotPanel({
               <button
                 type="button"
                 onClick={() => setLightboxCard(null)}
-                className="absolute -top-11 right-0 p-2 rounded-full bg-white/15 text-[#fcf8ef] hover:bg-white/25 cursor-pointer"
+                className="absolute -top-11 right-0 p-2 rounded-full bg-white/15 text-[#fbf9f4] hover:bg-white/25 cursor-pointer"
                 aria-label="關閉大圖鑑賞"
               >
                 <X className="w-5 h-5" />
               </button>
-              <div className="rounded-2xl overflow-hidden border-2 border-[#d6ae60] bg-[#1a130d]">
+              <div className="rounded-2xl overflow-hidden border-2 border-[#c4aa80] bg-[#181714]">
                 <img
                   src={lightboxCard.src}
                   alt={lightboxCard.title}
@@ -2974,7 +2974,7 @@ export function TarotPanel({
                 />
               </div>
               <div className="space-y-0.5">
-                <div className="font-serif-editorial font-bold text-lg text-[#fcf4e3] tracking-wider">
+                <div className="font-serif-editorial font-bold text-lg text-[#ece7de] tracking-wider">
                   {lightboxCard.title}
                 </div>
                 <div className="text-xs text-[#e5cfa4]">{lightboxCard.subtitle}</div>

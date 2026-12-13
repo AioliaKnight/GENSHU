@@ -2,6 +2,11 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [2026-12-13] — `GENSHU · 天機玄樞` 宋代美學 × 日式侘寂 CIS v2.0 全面重構（《汝窯素宣》×《松煙墨硯》）
+- **根除冷暖色溫對沖與五色互打（`globals.css` + `palette.ts` + `BRAND_CIS.md`）**：建立統一溫潤色溫雙主題——**陽・汝窯素宣**（澄心堂宣紙 `#f5f1e8` × 松煙墨 `#1f1e1c` × 汝窯天青 `#2e5b55`）與 **陰・松煙墨硯**（暖松煙玄墨 `#141311` × 玄硯 `#1c1b18` × 深窯秘色天青 `#3a6e66`／`#7cb2a8`），徹底消除夜間冷藍黑與暖色面板打架，以及夜間主按鈕過亮刺眼的問題。
+- **全站收斂為「宋代汝窯天青」單一品牌主軸（`page.tsx` + `MobileBottomNav.tsx` + `BrandEmblem.tsx` + `TaijiThemeToggle.tsx` + `AppDialog.tsx`）**：頂欄主按鈕、圓相太極標誌、桌機側欄選中、手機底欄選中、彈窗單色頂線與章節綴線全面統一為 `--accent-brand` 汝窯天青，移除三色條紋與五色互搶圖示；同步修復水墨底圖因 `sepia/hue-rotate` 濾鏡導致白底泛藍灰塊的缺陷，改回純淨 `multiply` / `screen` 融紙，並強化手作宣紙與石硯 4 階有機紙肌紋理。
+- **宋版刻本文字藝術與全站 20+ 面板硬編碼色值清零**：新增 `.song-couplet-plate` 宋版詩批刻本框並優化寬字距宋體字藝；將 `MasterOverviewPanel`、`ZiWeiGrid`（四化改採青瓷細框書簽並消除 `8px` 微字）、`BaziPanel`、`NatalChartPanel`、`FortuneKLineChart`、`HumanDesignPanel`、`TarotPanel`、`KabbalahTree*`、`BindruneStudio` 與 `FengShuiLuopan` 超過 120 處硬編碼舊色與現代亮藍／螢光粉紅全面改接語意 CSS 變數與宋瓷釉色；重繪汝窯天青圓相太極 PWA 圖示並更新 OpenGraph 與離線頁。
+
 ## [2026-12-13] — 全站品牌 CIS v1.2 深度精修（四階素箋標籤 × 五階字級 × 零色票殘影 × 延伸載體全面閉環）
 - **單一礦物色源與五階字體／四階標籤系統（`src/lib/palette.ts` + `globals.css` + `EditorialPrimitives.tsx`）**：建立 `GENSHU_PALETTE` 與 `MINERAL_ELEMENT_SWATCH` 單一色票真源；將全站 `pill-*` 柔化為 6% 礦物輕染與 24% 極細邊框，新增 Tier 0 素箋中性書簽 `.tag-neutral`、清晰獨立的扁平次要按鈕 `.btn-secondary`、底線頁籤 `.tab-underline-bar`，以及五階出版級字體（`.type-display` / `.type-heading` / `.type-body` / `.type-label` / `.type-meta`），並移除重複之 `.editorial-prose` 宣告。
 - **對外品牌載體與 PWA 圖示 100% 閉環**：以 `GENSHU` 礦物古色與扁平圓相太極向量重繪 [shareCardRenderer.ts](src/lib/engines/shareCardRenderer.ts)、[DestinyShareCardModal.tsx](src/components/common/DestinyShareCardModal.tsx)、[PersonalDossierPanel.tsx](src/components/panels/PersonalDossierPanel.tsx) 命格印卡、[reportExporter.ts](src/lib/reportExporter.ts)、[ProWorkbenchBar.tsx](src/components/common/ProWorkbenchBar.tsx)、[OnboardingGuide.tsx](src/components/common/OnboardingGuide.tsx)、[offline.html](public/offline.html) 與全新京都藍染圓相太極 PWA 圖示（`icon-512.png` / `icon-192.png` / `apple-touch-icon.png`）。

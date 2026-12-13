@@ -40,9 +40,9 @@ export function FortuneKLineChart({
   const stepX = chartW / Math.max(1, data.length);
   const candleW = Math.max(6, Math.min(13, stepX * 0.62));
 
-  const bullColor = asiaColors ? "#a62c22" : "#1b664f";
-  const bearColor = asiaColors ? "#1b664f" : "#a62c22";
-  const flatColor = "#7d7061";
+  const bullColor = asiaColors ? "var(--accent-cinnabar)" : "var(--accent-jade)";
+  const bearColor = asiaColors ? "var(--accent-jade)" : "var(--accent-cinnabar)";
+  const flatColor = "var(--text-muted)";
 
   const copyJson = async () => {
     await navigator.clipboard.writeText(JSON.stringify(data, null, 2));

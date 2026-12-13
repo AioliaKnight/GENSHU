@@ -77,9 +77,9 @@ function getShenShaToneClass(name: string): string {
 
 function getShenShaDotColor(name: string): string {
   const canon = lookupBaziShenShaCanon(name);
-  if (canon?.category === "煞星磨練") return "bg-[#a62c22]";
-  if (canon?.category === "中性動能") return "bg-[#254f7a]";
-  return "bg-[#1b664f]";
+  if (canon?.category === "煞星磨練") return "bg-[var(--accent-cinnabar)]";
+  if (canon?.category === "中性動能") return "bg-[var(--accent-cyan)]";
+  return "bg-[var(--accent-jade)]";
 }
 
 function getShenShaSortRank(name: string): number {
@@ -279,16 +279,16 @@ export function BaziPanel({
                             pStars.slice(0, 2).map((ss) => (
                               <span
                                 key={ss}
-                                className={`text-[8.5px] sm:text-[10.5px] px-1 py-[0.5px] rounded font-bold leading-tight truncate max-w-full ${getShenShaToneClass(ss)}`}
+                                className={`text-[10px] sm:text-[10.5px] px-1 py-[0.5px] rounded font-bold leading-tight truncate max-w-full ${getShenShaToneClass(ss)}`}
                               >
                                 {ss.replace("貴人", "")}
                               </span>
                             ))
                           ) : (
-                            <span className="text-[8.5px] text-[var(--text-muted)]/75">清純</span>
+                            <span className="text-[10px] text-[var(--text-muted)]/75">清純</span>
                           )}
                           {pStars.length > 2 && (
-                            <span className="text-[8.5px] font-mono tone-gold font-bold">
+                            <span className="text-[10px] font-mono tone-gold font-bold">
                               +{pStars.length - 2}
                             </span>
                           )}
@@ -314,7 +314,7 @@ export function BaziPanel({
                           const x2 = arc.j * 100 + 50;
                           const mx = (x1 + x2) / 2;
                           const laneY = 14 + k * 21;
-                          const stroke = arc.kind === "clash" ? "#a62c22" : "#1b664f";
+                          const stroke = arc.kind === "clash" ? "var(--accent-cinnabar)" : "var(--accent-jade)";
                           const r = 6;
                           const pathD = `M ${x1} 2 L ${x1} ${laneY - r} Q ${x1} ${laneY} ${x1 + r} ${laneY} L ${x2 - r} ${laneY} Q ${x2} ${laneY} ${x2} ${laneY - r} L ${x2} 2`;
                           return (
@@ -457,10 +457,10 @@ export function BaziPanel({
                   </span>
                   <span className="font-mono font-bold tone-cinnabar">{strengthScore} / 100</span>
                 </div>
-                <div className="relative h-2.5 rounded-full overflow-hidden bg-gradient-to-r from-[#254f7a]/35 via-[#1b664f]/40 to-[#a62c22]/45 border border-[var(--border-subtle)]">
-                  <div className="absolute inset-y-0 left-[44%] right-[42%] bg-[#1b664f]/25 border-x border-[#1b664f]/40" />
+                <div className="relative h-2.5 rounded-full overflow-hidden bg-gradient-to-r from-[var(--accent-cyan)]/25 via-[var(--accent-jade)]/30 to-[var(--accent-cinnabar)]/30 border border-[var(--border-subtle)]">
+                  <div className="absolute inset-y-0 left-[44%] right-[42%] bg-[var(--accent-jade)]/25 border-x border-[var(--accent-jade)]/40" />
                   <motion.div
-                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[var(--accent-cinnabar)] border-2 border-[#fdf8ee] "
+                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[var(--accent-cinnabar)] border-2 border-[var(--bg-card)] "
                     initial={{ left: "50%" }}
                     animate={{ left: `${Math.min(96, Math.max(4, strengthScore))}%` }}
                     transition={{ type: "spring", stiffness: 120, damping: 18 }}
@@ -616,10 +616,10 @@ export function BaziPanel({
                     style={{
                       backgroundColor:
                         nameology.baziMatchScore >= 80
-                          ? "#1b664f"
+                          ? "var(--accent-jade)"
                           : nameology.baziMatchScore >= 68
-                          ? "#8c5a14"
-                          : "#a62c22",
+                          ? "var(--accent-gold)"
+                          : "var(--accent-cinnabar)",
                     }}
                   />
                 </div>
@@ -766,15 +766,15 @@ export function BaziPanel({
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                       <div className="flex items-center gap-2 flex-wrap text-[var(--text-muted)]">
                         <span className="inline-flex items-center gap-1">
-                          <span className="w-2 h-2 rounded-full bg-[#1b664f]" />
+                          <span className="w-2 h-2 rounded-full bg-[var(--accent-jade)]" />
                           吉神護佑
                         </span>
                         <span className="inline-flex items-center gap-1">
-                          <span className="w-2 h-2 rounded-full bg-[#254f7a]" />
+                          <span className="w-2 h-2 rounded-full bg-[var(--accent-cyan)]" />
                           動能魅力
                         </span>
                         <span className="inline-flex items-center gap-1">
-                          <span className="w-2 h-2 rounded-full bg-[#a62c22]" />
+                          <span className="w-2 h-2 rounded-full bg-[var(--accent-cinnabar)]" />
                           張力提醒
                         </span>
                       </div>
@@ -1694,10 +1694,10 @@ export function BaziPanel({
                               style={{
                                 backgroundColor:
                                   cluster.status === "旺相主導"
-                                    ? "#a62c22"
+                                    ? "var(--accent-cinnabar)"
                                     : cluster.status === "中和適度"
-                                    ? "#1b664f"
-                                    : "#8c5a14",
+                                    ? "var(--accent-jade)"
+                                    : "var(--accent-gold)",
                               }}
                             />
                           </div>
@@ -1865,7 +1865,7 @@ export function BaziPanel({
                             animate={{ width: `${Math.min(100, Math.max(15, f.score))}%` }}
                             transition={{ duration: 0.6, delay: 0.1 + idx * 0.04 }}
                             style={{
-                              backgroundColor: f.score >= 82 ? "#1b664f" : f.score >= 70 ? "#8c5a14" : "#a62c22",
+                              backgroundColor: f.score >= 82 ? "var(--accent-jade)" : f.score >= 70 ? "var(--accent-gold)" : "var(--accent-cinnabar)",
                             }}
                           />
                         </div>
@@ -1879,13 +1879,13 @@ export function BaziPanel({
                         {(f.pros || f.cons) && (
                           <div className="space-y-1.5 pt-1 text-xs leading-relaxed">
                             {f.pros && (
-                              <div className="surface-elevated rounded-lg px-3 py-2 border-l-3 border-[#1b664f]">
+                              <div className="surface-elevated rounded-lg px-3 py-2 border-l-3 border-[var(--accent-jade)]">
                                 <span className="font-bold tone-jade mr-1.5">【好】優勢明牌：</span>
                                 <span className="text-[var(--text-main)]/92">{f.pros}</span>
                               </div>
                             )}
                             {f.cons && (
-                              <div className="surface-elevated rounded-lg px-3 py-2 border-l-3 border-[#a62c22]">
+                              <div className="surface-elevated rounded-lg px-3 py-2 border-l-3 border-[var(--accent-cinnabar)]">
                                 <span className="font-bold tone-cinnabar mr-1.5">【壞】結構硬傷：</span>
                                 <span className="text-[var(--text-main)]/92">{f.cons}</span>
                               </div>

@@ -148,13 +148,11 @@ export function renderDestinyShareCardDataUrl(
   ctx.strokeStyle = pal.borderSubtle;
   ctx.stroke();
 
-  // Flat Kyoto 3-Segment Mineral Bookbinding Strip along top of card
-  ctx.fillStyle = pal.cinnabar;
-  ctx.fillRect(108, 92, 92, 4);
-  ctx.fillStyle = pal.gold;
-  ctx.fillRect(212, 92, 168, 4);
+  // Single-Tone Song Ru-Celadon Top Hairline (Zero Traffic-Light Stripes)
   ctx.fillStyle = pal.jade;
-  ctx.fillRect(392, 92, W - 500, 4);
+  ctx.fillRect(108, 92, 96, 3);
+  ctx.fillStyle = pal.borderSubtle;
+  ctx.fillRect(204, 93, W - 312, 1.5);
 
   // 3. Top Header: GENSHU Enso-Taiji Seal + Bilingual Lockup
   drawGenshuEmblem(

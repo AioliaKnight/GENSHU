@@ -4,24 +4,20 @@ interface BrandEmblemProps {
   /** Emblem size in pixels (default 34) */
   size?: number;
   /**
-   * Visual finish (all pure flat, curated mineral-ink palette):
-   * - "seal": Flat Aizome Indigo (Yang) / Antique Gold (Yin) seal tile with warm ivory/obsidian Enso-Taiji & cinnabar pivot dot
-   * - "outline": Flat paper tile with Aizome Indigo Enso-Taiji & 1px bronze hairline
-   * - "gold": Flat paper tile with Antique Bronze Enso-Taiji & Song Celadon pivot
+   * Visual finish (all pure flat, Song Ru-Ware Celadon × Wabi-Sabi Ink):
+   * - "seal": Flat Song Ru-Celadon tile (#2E5B55 Yang / #3A6E66 Yin) + Ivory Enso-Taiji + single antique cinnabar pivot dot
+   * - "outline": Flat paper tile with Song Ru-Celadon Enso-Taiji & 1px hairline border
+   * - "gold": Flat paper tile with Tea-Bronze Enso-Taiji & Ru-Celadon pivot dot
    */
   variant?: "seal" | "outline" | "gold";
   className?: string;
 }
 
 /**
- * GENSHU · 天機玄樞 — Flat Mineral-Ink Enso-Taiji Pivot Mark
+ * GENSHU · 天機玄樞 — Song Ru-Ware Celadon Enso-Taiji Pivot Mark (CIS v2.0)
  *
- * Designed under 《玄青・天青・赤朱・枯金》 Flat Wabi-Sabi Mineral CIS:
- * - Zero 3D bevels, zero glossy gradients, zero heavy drop shadows
- * - Mirrors seamlessly between Yang (Kyoto Aizome Indigo #233B4D + Ivory #FAF7F0)
- *   and Yin (Brushed Antique Gold #C89D54 + Deep Indigo-Obsidian #11161C)
- * - Outer open Enso (圓相) leaves breathing space (間 / Ma);
- *   inner balanced Taiji S-curve anchors the East-West cosmic pivot (玄樞).
+ * Pure flat calligraphy geometry with zero 3D bevels, zero gradients, zero glare.
+ * Unified calm Song Celadon across both Yang (Xuan Paper) and Yin (Pine-Soot Ink).
  */
 export function BrandEmblem({
   size = 34,
@@ -31,14 +27,16 @@ export function BrandEmblem({
   const isSolidSeal = variant === "seal";
 
   const frameClass = isSolidSeal
-    ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] border-[var(--accent-gold)]/55"
+    ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] border-[var(--accent-brand)]/40"
     : variant === "gold"
-    ? "bg-[var(--bg-card)] text-[var(--accent-gold)] border-[var(--accent-gold)]/50"
-    : "bg-[var(--bg-card)] text-[var(--accent-cyan)] border-[var(--border-strong)]";
+    ? "bg-[var(--bg-card)] text-[var(--accent-gold)] border-[var(--border-strong)]"
+    : "bg-[var(--bg-card)] text-[var(--accent-brand)] border-[var(--border-strong)]";
 
   const yangEyeFill =
     variant === "gold"
-      ? "var(--accent-jade)"
+      ? "var(--accent-brand)"
+      : isSolidSeal
+      ? "#d88a7d"
       : "var(--accent-cinnabar)";
 
   const cutoutFill = isSolidSeal ? "var(--btn-primary-bg)" : "var(--bg-card)";
@@ -61,7 +59,7 @@ export function BrandEmblem({
         <path
           d="M 35.69 14.90 A 16.5 16.5 0 1 1 30.16 7.00"
           stroke="currentColor"
-          strokeWidth="2.15"
+          strokeWidth="2.1"
           strokeLinecap="round"
         />
         {/* Inner Taiji bounding hairline */}
@@ -70,7 +68,7 @@ export function BrandEmblem({
           cy="20"
           r="10.2"
           stroke="currentColor"
-          strokeWidth="1.2"
+          strokeWidth="1.15"
           strokeOpacity="0.9"
         />
         {/* Yin half-body */}
@@ -78,9 +76,9 @@ export function BrandEmblem({
           d="M 20 9.8 A 10.2 10.2 0 0 1 20 30.2 A 5.1 5.1 0 0 1 20 20 A 5.1 5.1 0 0 0 20 9.8 Z"
           fill="currentColor"
         />
-        {/* Upper Yang Pivot Eye (matte persimmon cinnabar / Song celadon accent) */}
-        <circle cx="20" cy="14.9" r="2.0" fill={yangEyeFill} />
-        {/* Lower Yin Pivot Eye (punched out cleanly to tile background) */}
+        {/* Upper Yang Pivot Eye */}
+        <circle cx="20" cy="14.9" r="1.95" fill={yangEyeFill} />
+        {/* Lower Yin Pivot Eye (punched out cleanly to tile ground) */}
         <circle cx="20" cy="25.1" r="1.85" fill={cutoutFill} />
       </svg>
     </span>
@@ -88,11 +86,9 @@ export function BrandEmblem({
 }
 
 /**
- * Flat Mineral-Tinted Sumi-e Ink & Flying-White (飛白) Backdrop
- * - Yang (陽・素絹青墨): `/brand/sumi-ink-day.jpg` blended via `mix-blend-mode: multiply`
- *   with blue-pine indigo ink tint so pure white vanishes into warm Hinoki paper.
- * - Yin (陰・玄青黛夜): `/brand/sumi-ink-night.jpg` blended via `mix-blend-mode: screen`
- *   with warm antique gold tint so pure black vanishes into deep indigo-obsidian.
+ * Pure Clean Sumi-e Ink & Flying-White (飛白) Backdrop
+ * - Yang (陽・汝窯素宣): `/brand/sumi-ink-day.jpg` via pure `mix-blend-mode: multiply` (ZERO color-cast filter)
+ * - Yin (陰・松煙墨硯): `/brand/sumi-ink-night.jpg` via pure `mix-blend-mode: screen` (ZERO yellow tint)
  */
 export function CelestialArchivalBackdrop({
   className = "",

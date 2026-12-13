@@ -75,13 +75,13 @@ export function OverviewChapterModal({
           {(modalChapter.brightSide || modalChapter.hardTruth) && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs leading-relaxed">
               {modalChapter.brightSide && (
-                <div className="surface-elevated rounded-xl p-3 border-l-4 border-[#1b664f] space-y-1">
+                <div className="surface-elevated rounded-xl p-3 border-l-4 border-[var(--accent-jade)] space-y-1">
                   <div className="font-bold tone-jade">✦ 優勢明牌（好）</div>
                   <p className="text-[var(--text-main)]/92">{modalChapter.brightSide}</p>
                 </div>
               )}
               {modalChapter.hardTruth && (
-                <div className="surface-elevated rounded-xl p-3 border-l-4 border-[#a62c22] space-y-1">
+                <div className="surface-elevated rounded-xl p-3 border-l-4 border-[var(--accent-cinnabar)] space-y-1">
                   <div className="font-bold tone-cinnabar">▸ 結構硬傷（壞）</div>
                   <p className="text-[var(--text-main)]/92">{modalChapter.hardTruth}</p>
                 </div>

@@ -29,8 +29,8 @@ export const BRAND_IDENTITY = {
   englishTagline: "GENSHU — The Human Operating Manual · East-West Scientific & Classical Synthesis",
   cisMotto: "一陰一陽之謂道，去繁存真謂之樞。",
   themeNames: {
-    yang: "陽 · 素絹青墨",
-    yin: "陰 · 玄青黛夜",
+    yang: "陽 · 汝窯素宣",
+    yin: "陰 · 松煙墨硯",
   },
   manifestoLead:
     "命理不是宿命論的劇本，而是一本結合天文曆法科學與千年古典實證的「人類出廠使用說明書」。",

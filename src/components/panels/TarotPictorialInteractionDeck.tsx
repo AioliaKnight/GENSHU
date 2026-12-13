@@ -150,7 +150,7 @@ export function TarotPictorialInteractionDeck({
                       className={`w-full h-full object-cover ${card.isReversed ? "rotate-180" : ""}`}
                     />
                     {meta.isSplitVector && (
-                      <span className="absolute top-1 left-1 bg-[#a62c22]/90 text-[#fff6e4] text-[10.5px] font-bold px-1.5 py-0.2 rounded inline-flex items-center gap-0.5">
+                      <span className="absolute top-1 left-1 bg-[#9c3d32]/90 text-[#fff6e4] text-[10.5px] font-bold px-1.5 py-0.2 rounded inline-flex items-center gap-0.5">
                         <Zap className="w-2.5 h-2.5" />
                         身眼分離
                       </span>
@@ -367,14 +367,14 @@ export function TarotPictorialInteractionDeck({
 
             <div className="space-y-2.5">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                <div className="surface-elevated rounded-xl p-3.5 border-l-4 border-[#1b664f] space-y-1">
+                <div className="surface-elevated rounded-xl p-3.5 border-l-4 border-[#2e5b55] space-y-1">
                   <div className="font-bold tone-jade flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     牌面互動利好訊號（好）
                   </div>
                   <p className="leading-[1.75] text-[var(--text-main)]/92">{report.honestGood}</p>
                 </div>
-                <div className="surface-elevated rounded-xl p-3.5 border-l-4 border-[#a62c22] space-y-1">
+                <div className="surface-elevated rounded-xl p-3.5 border-l-4 border-[#9c3d32] space-y-1">
                   <div className="font-bold tone-cinnabar flex items-center gap-1.5">
                     <AlertTriangle className="w-3.5 h-3.5" />
                     牌面互動張力警訊（壞）

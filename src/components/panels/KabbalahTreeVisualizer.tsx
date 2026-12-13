@@ -508,14 +508,14 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                       <stop offset="100%" stopColor="#000000" stopOpacity="0.28" />
                     </radialGradient>
                     <linearGradient id="lightningGrad2d" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor={qliphothMode ? "#fb7185" : "#f5d78e"} />
-                      <stop offset="50%" stopColor={qliphothMode ? "#e11d48" : "#d9922c"} />
+                      <stop offset="0%" stopColor={qliphothMode ? "#cf6f62" : "#d4bf96"} />
+                      <stop offset="50%" stopColor={qliphothMode ? "#9c3d32" : "#8b6f47"} />
                       <stop offset="100%" stopColor={qliphothMode ? "#9f1239" : "#b8453a"} />
                     </linearGradient>
                     <linearGradient id="serpentGrad2d" x1="0" y1="1" x2="0" y2="0">
                       <stop offset="0%" stopColor="#10b981" />
                       <stop offset="50%" stopColor="#34d399" />
-                      <stop offset="100%" stopColor="#f5d78e" />
+                      <stop offset="100%" stopColor="#d4bf96" />
                     </linearGradient>
                     {/* ClipPaths for Quartered Malkuth & Flecked/Rayed Empress Spheres */}
                     {visibleSpheres.map((node) => {
@@ -569,7 +569,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                       y1="26"
                       x2={SEPHIROTH_MAP.hod.x}
                       y2={SEPHIROTH_MAP.hod.y + 44}
-                      stroke={qliphothMode ? "#f43f5e" : "var(--accent-cinnabar)"}
+                      stroke={qliphothMode ? "#b85447" : "var(--accent-cinnabar)"}
                       strokeDasharray="3 6"
                       strokeWidth="1"
                     />
@@ -578,7 +578,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                       y1="26"
                       x2={SEPHIROTH_MAP.malkuth.x}
                       y2={SEPHIROTH_MAP.malkuth.y + 38}
-                      stroke={qliphothMode ? "#fb7185" : "var(--accent-gold)"}
+                      stroke={qliphothMode ? "#cf6f62" : "var(--accent-gold)"}
                       strokeDasharray="3 6"
                       strokeWidth="1"
                     />
@@ -716,10 +716,10 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                           y2={b.y}
                           stroke={
                             isSelected
-                              ? "#fbbf24"
+                              ? "#c4aa80"
                               : qliphothMode
                               ? isActive
-                                ? "#f43f5e"
+                                ? "#b85447"
                                 : "#7f1d1d"
                               : pSwatch.hex
                           }
@@ -768,10 +768,10 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                           rx="9"
                           fill={
                             isSelected
-                              ? "#fbbf24"
+                              ? "#c4aa80"
                               : isActive
                               ? qliphothMode
-                                ? "#e11d48"
+                                ? "#9c3d32"
                                 : "var(--accent-cinnabar)"
                               : qliphothMode
                               ? "#220a14"
@@ -855,7 +855,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                               node.isHidden
                                 ? "#8b5cf6"
                                 : qliphothMode
-                                ? "#fb7185"
+                                ? "#cf6f62"
                                 : isSelected
                                 ? "#f59e0b"
                                 : "var(--accent-cinnabar)"
@@ -957,10 +957,10 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                             node.isHidden
                               ? "#c4b5fd"
                               : isSelected
-                              ? "#fbbf24"
+                              ? "#c4aa80"
                               : isActive
                               ? qliphothMode
-                                ? "#fb7185"
+                                ? "#cf6f62"
                                 : "#f59e0b"
                               : qliphothMode
                               ? "#9f1239"
@@ -1012,7 +1012,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                           <g transform={`translate(${radius - 3}, ${-radius + 3})`}>
                             <circle
                               r="8.5"
-                              fill={qliphothMode ? "#f43f5e" : "var(--accent-cinnabar)"}
+                              fill={qliphothMode ? "#b85447" : "var(--accent-cinnabar)"}
                               stroke="#fcf8ef"
                               strokeWidth="1.4"
                             />
@@ -1176,7 +1176,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                         <LiberSwatchDot
                           swatch={swatch}
                           sizeClass="w-3.5 h-3.5"
-                          overrideHex={qliphothMode ? "#e11d48" : undefined}
+                          overrideHex={qliphothMode ? "#9c3d32" : undefined}
                         />
                         <div className="min-w-0">
                           <div className="text-[11px] font-bold text-[var(--text-main)] truncate">

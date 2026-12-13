@@ -338,12 +338,12 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                     <span className="font-bold tone-indigo truncate">{p.deity}</span>
                     <div className="flex items-center gap-0.5 shrink-0">
                       {p.isDayStemPalace && (
-                        <span className="px-1 rounded bg-[#254f7a] text-[#fdf6e8] font-bold text-[10.5px]" title="日干落宮（自己）">
+                        <span className="px-1 rounded pill-indigo font-bold text-[10.5px]" title="日干落宮（自己）">
                           日
                         </span>
                       )}
                       {p.isTimeStemPalace && (
-                        <span className="px-1 rounded bg-[#a62c22] text-[#fdf6e8] font-bold text-[10.5px]" title="時干落宮（所問事）">
+                        <span className="px-1 rounded pill-cinnabar font-bold text-[10.5px]" title="時干落宮（所問事）">
                           時
                         </span>
                       )}
@@ -406,22 +406,22 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                       {(p.jiuDun?.length || p.jiXing || p.menPo || p.ruMu) && (
                         <div className="flex items-center gap-0.5 shrink-0">
                           {p.jiuDun?.slice(0, 2).map((d) => (
-                            <span key={d} className="text-[8.5px] px-1 py-[0.5px] rounded pill-jade font-bold leading-tight">
+                            <span key={d} className="text-[10px] px-1 py-[0.5px] rounded pill-jade font-bold leading-tight">
                               {d}
                             </span>
                           ))}
                           {p.jiXing && (
-                            <span className="text-[8.5px] px-1 py-[0.5px] rounded pill-cinnabar font-bold leading-tight">
+                            <span className="text-[10px] px-1 py-[0.5px] rounded pill-cinnabar font-bold leading-tight">
                               擊刑
                             </span>
                           )}
                           {p.menPo && (
-                            <span className="text-[8.5px] px-1 py-[0.5px] rounded pill-cinnabar font-bold leading-tight">
+                            <span className="text-[10px] px-1 py-[0.5px] rounded pill-cinnabar font-bold leading-tight">
                               門迫
                             </span>
                           )}
                           {p.ruMu && (
-                            <span className="text-[8.5px] px-1 py-[0.5px] rounded pill-gold font-bold leading-tight">
+                            <span className="text-[10px] px-1 py-[0.5px] rounded pill-gold font-bold leading-tight">
                               入墓
                             </span>
                           )}

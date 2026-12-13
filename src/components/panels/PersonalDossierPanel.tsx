@@ -47,50 +47,48 @@ function generateAntiqueShareCardPng(data: UnifiedAnalysisResponse, userName: st
   const syn = data.masterSynthesis;
   const prof = data.personalProfile;
 
-  // 1. Flat Warm Hinoki Washi Background (GENSHU CIS v1.2)
-  ctx.fillStyle = "#f2ece1";
+  // 1. Flat Warm Xuan Paper Background (GENSHU Song Ru-Celadon CIS v2.0)
+  ctx.fillStyle = "#f5f1e8";
   ctx.fillRect(0, 0, 1080, 1350);
 
-  // Song-Edition Double Bronze-Indigo Frame
-  ctx.fillStyle = "#faf7f0";
+  // Song-Edition Woodblock Double-Rule Frame
+  ctx.fillStyle = "#fbf9f4";
   ctx.fillRect(42, 42, 996, 1266);
-  ctx.strokeStyle = "rgba(145, 106, 46, 0.48)";
-  ctx.lineWidth = 3;
+  ctx.strokeStyle = "rgba(31, 30, 28, 0.24)";
+  ctx.lineWidth = 2.5;
   ctx.strokeRect(42, 42, 996, 1266);
-  ctx.strokeStyle = "rgba(35, 60, 79, 0.14)";
+  ctx.strokeStyle = "rgba(31, 30, 28, 0.10)";
   ctx.lineWidth = 1.5;
   ctx.strokeRect(54, 54, 972, 1242);
 
-  // Flat Kyoto 3-Segment Mineral Bookbinding Strip
-  ctx.fillStyle = "#a63c2e";
-  ctx.fillRect(92, 74, 88, 4);
-  ctx.fillStyle = "#916a2e";
-  ctx.fillRect(190, 74, 156, 4);
-  ctx.fillStyle = "#2c6a5e";
-  ctx.fillRect(356, 74, 632, 4);
+  // Single-Tone Song Ru-Celadon Top Hairline
+  ctx.fillStyle = "#2e5b55";
+  ctx.fillRect(92, 74, 96, 3);
+  ctx.fillStyle = "rgba(31, 30, 28, 0.12)";
+  ctx.fillRect(188, 75, 800, 1.5);
 
-  // Kyoto Aizome Indigo Seal Tile top-left
-  ctx.fillStyle = "#233c4f";
+  // Song Ru-Ware Celadon Seal Tile top-left
+  ctx.fillStyle = "#2e5b55";
   ctx.fillRect(92, 96, 86, 86);
-  ctx.strokeStyle = "#916a2e";
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = "rgba(251, 249, 244, 0.35)";
+  ctx.lineWidth = 1.5;
   ctx.strokeRect(98, 102, 74, 74);
-  ctx.fillStyle = "#faf7f0";
+  ctx.fillStyle = "#fbf9f4";
   ctx.font = "bold 30px serif";
   ctx.textAlign = "center";
   ctx.fillText("玄樞", 135, 150);
 
   // Brand Header
   ctx.textAlign = "left";
-  ctx.fillStyle = "#1f262e";
+  ctx.fillStyle = "#1f1e1c";
   ctx.font = "bold 44px serif";
   ctx.fillText("GENSHU · 天機玄樞命格印卡", 204, 140);
-  ctx.fillStyle = "#60666d";
+  ctx.fillStyle = "#66625b";
   ctx.font = "24px sans-serif";
   ctx.fillText(`命造：${userName} ｜ ${data.meta.targetYear} 流年卷 ｜ ${syn.overallGrade}`, 204, 178);
 
   // Divider
-  ctx.strokeStyle = "rgba(35, 60, 79, 0.14)";
+  ctx.strokeStyle = "rgba(31, 30, 28, 0.12)";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(92, 222);
@@ -98,32 +96,32 @@ function generateAntiqueShareCardPng(data: UnifiedAnalysisResponse, userName: st
   ctx.stroke();
 
   // Overall Score Pill & Archetype Title
-  ctx.fillStyle = "#a63c2e";
+  ctx.fillStyle = "#2e5b55";
   ctx.font = "bold 28px sans-serif";
   ctx.fillText(`全盤綜合氣場 ${syn.overallScore} / 100 · ${syn.currentPhaseTag}`, 92, 278);
 
-  ctx.fillStyle = "#1f262e";
+  ctx.fillStyle = "#1f1e1c";
   ctx.font = "bold 54px serif";
   ctx.fillText(syn.archetypeTitle, 92, 355);
 
   // Classical Poetic Couplet Box
-  ctx.fillStyle = "#ece5d8";
+  ctx.fillStyle = "#ebe5d9";
   ctx.fillRect(92, 392, 896, 134);
-  ctx.fillStyle = "#2c6a5e";
-  ctx.fillRect(92, 392, 8, 134);
-  ctx.fillStyle = "#916a2e";
+  ctx.fillStyle = "#2e5b55";
+  ctx.fillRect(92, 392, 6, 134);
+  ctx.fillStyle = "#8b6f47";
   ctx.font = "bold 22px sans-serif";
   ctx.fillText("典籍判詞 · 命格詩批", 126, 434);
-  ctx.fillStyle = "#1f262e";
+  ctx.fillStyle = "#1f1e1c";
   ctx.font = "bold 35px serif";
   ctx.fillText(`${syn.poeticCouplet[0]}，${syn.poeticCouplet[1]}。`, 126, 492);
 
   // 4-System Identity Cards (2x2)
   const badges = [
-    { k: "子平八字", v: `${data.bazi.pillars[2].ganZhi}日柱 · ${data.bazi.dayMaster.patternName}`, sub: `${data.bazi.dayMaster.strengthLabel} · 喜用${data.bazi.dayMaster.xiYong.join("、")}`, col: "#916a2e" },
-    { k: "紫微斗數", v: data.ziwei.patternBadges[0], sub: `${data.ziwei.fiveElementsClass} · 流年壓力 ${data.ziwei.targetYearInfo.pressureScore}/100`, col: "#a63c2e" },
-    { k: "西洋星盤", v: `☉${data.natalChart.sunSign} · ☽${data.natalChart.moonSign}`, sub: `上升${data.natalChart.ascendantSign} · 天頂${data.natalChart.midheavenSign}`, col: "#274e70" },
-    { k: "人類圖設計", v: `${data.humanDesign.type} ${data.humanDesign.profile}`, sub: `${data.humanDesign.authority.split("（")[0]} · ${data.humanDesign.channels.length}條通道`, col: "#2c6a5e" },
+    { k: "子平八字", v: `${data.bazi.pillars[2].ganZhi}日柱 · ${data.bazi.dayMaster.patternName}`, sub: `${data.bazi.dayMaster.strengthLabel} · 喜用${data.bazi.dayMaster.xiYong.join("、")}`, col: "#8b6f47" },
+    { k: "紫微斗數", v: data.ziwei.patternBadges[0], sub: `${data.ziwei.fiveElementsClass} · 流年壓力 ${data.ziwei.targetYearInfo.pressureScore}/100`, col: "#9c3d32" },
+    { k: "西洋星盤", v: `☉${data.natalChart.sunSign} · ☽${data.natalChart.moonSign}`, sub: `上升${data.natalChart.ascendantSign} · 天頂${data.natalChart.midheavenSign}`, col: "#465d6e" },
+    { k: "人類圖設計", v: `${data.humanDesign.type} ${data.humanDesign.profile}`, sub: `${data.humanDesign.authority.split("（")[0]} · ${data.humanDesign.channels.length}條通道`, col: "#2e5b55" },
   ];
 
   badges.forEach((b, idx) => {
@@ -131,25 +129,25 @@ function generateAntiqueShareCardPng(data: UnifiedAnalysisResponse, userName: st
     const row = Math.floor(idx / 2);
     const x = 92 + col * 462;
     const y = 562 + row * 158;
-    ctx.fillStyle = "#ece5d8";
+    ctx.fillStyle = "#ebe5d9";
     ctx.fillRect(x, y, 434, 136);
-    ctx.strokeStyle = "rgba(35, 60, 79, 0.14)";
+    ctx.strokeStyle = "rgba(31, 30, 28, 0.12)";
     ctx.lineWidth = 1.5;
     ctx.strokeRect(x, y, 434, 136);
 
-    ctx.fillStyle = "#60666d";
+    ctx.fillStyle = "#66625b";
     ctx.font = "bold 20px sans-serif";
     ctx.fillText(b.k, x + 24, y + 38);
     ctx.fillStyle = b.col;
     ctx.font = "bold 30px serif";
     ctx.fillText(b.v.slice(0, 14), x + 24, y + 82);
-    ctx.fillStyle = "#60666d";
+    ctx.fillStyle = "#66625b";
     ctx.font = "20px sans-serif";
     ctx.fillText(b.sub.slice(0, 22), x + 24, y + 116);
   });
 
   // 6-Dimension Bar Summary
-  ctx.fillStyle = "#1f262e";
+  ctx.fillStyle = "#1f1e1c";
   ctx.font = "bold 28px serif";
   ctx.fillText("六維盤勢能量指數", 92, 922);
 
@@ -158,32 +156,32 @@ function generateAntiqueShareCardPng(data: UnifiedAnalysisResponse, userName: st
     const row = Math.floor(i / 2);
     const x = 92 + col * 462;
     const y = 955 + row * 68;
-    ctx.fillStyle = "#1f262e";
+    ctx.fillStyle = "#1f1e1c";
     ctx.font = "bold 22px sans-serif";
     ctx.fillText(`${ax.label}`, x, y + 22);
-    ctx.fillStyle = "#a63c2e";
+    ctx.fillStyle = "#2e5b55";
     ctx.textAlign = "right";
     ctx.fillText(`${ax.score} 分`, x + 434, y + 22);
     ctx.textAlign = "left";
 
-    ctx.fillStyle = "#e0d7c7";
+    ctx.fillStyle = "#dfd8ca";
     ctx.fillRect(x, y + 34, 434, 12);
-    ctx.fillStyle = ax.score >= 80 ? "#2c6a5e" : ax.score >= 65 ? "#916a2e" : "#a63c2e";
+    ctx.fillStyle = ax.score >= 80 ? "#2e5b55" : ax.score >= 65 ? "#8b6f47" : "#9c3d32";
     ctx.fillRect(x, y + 34, (434 * ax.score) / 100, 12);
   });
 
   // Best Months & Lucky Guide Footer
-  ctx.fillStyle = "#ece5d8";
+  ctx.fillStyle = "#ebe5d9";
   ctx.fillRect(92, 1168, 896, 86);
-  ctx.fillStyle = "#2c6a5e";
+  ctx.fillStyle = "#2e5b55";
   ctx.font = "bold 22px sans-serif";
   ctx.fillText(`★ ${prof.bestMonthsSummary}`, 118, 1204);
-  ctx.fillStyle = "#916a2e";
+  ctx.fillStyle = "#8b6f47";
   ctx.font = "20px sans-serif";
   ctx.fillText(`開運喜用：${syn.luckyElementsGuide.xiYong.join("、")} ｜ 奇門利方：${data.qimen.auspiciousDirection}`, 118, 1238);
 
   // Watermark
-  ctx.fillStyle = "#60666d";
+  ctx.fillStyle = "#66625b";
   ctx.font = "19px sans-serif";
   ctx.textAlign = "center";
   ctx.fillText("GENSHU · 天機玄樞 ｜ 人類原廠使用說明書（僅供自我探索參考）", 540, 1292);

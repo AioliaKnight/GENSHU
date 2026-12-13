@@ -99,7 +99,7 @@ export function MonthlyDetailModalBody({ item }: { item: MonthlyDetailData }) {
       {domainEntries.length > 0 && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {domainEntries.map(([lbl, val]) => {
-            const barColor = val >= 76 ? "#1b664f" : val <= 58 ? "#a62c22" : "#9a6c16";
+            const barColor = val >= 76 ? "var(--accent-jade)" : val <= 58 ? "var(--accent-cinnabar)" : "var(--accent-gold)";
             return (
               <div
                 key={lbl}
@@ -169,7 +169,7 @@ export function MonthlyDetailModalBody({ item }: { item: MonthlyDetailData }) {
         (item.avoidActions && item.avoidActions.length > 0)) && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           {item.doActions && item.doActions.length > 0 && (
-            <div className="surface-elevated rounded-xl p-3.5 border-l-4 border-[#1b664f] space-y-1.5">
+            <div className="surface-elevated rounded-xl p-3.5 border-l-4 border-[var(--accent-jade)] space-y-1.5">
               <div className="font-bold tone-jade flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 本月宜做（高勝率抓手）
@@ -185,7 +185,7 @@ export function MonthlyDetailModalBody({ item }: { item: MonthlyDetailData }) {
             </div>
           )}
           {item.avoidActions && item.avoidActions.length > 0 && (
-            <div className="surface-elevated rounded-xl p-3.5 border-l-4 border-[#a62c22] space-y-1.5">
+            <div className="surface-elevated rounded-xl p-3.5 border-l-4 border-[var(--accent-cinnabar)] space-y-1.5">
               <div className="font-bold tone-cinnabar flex items-center gap-1.5">
                 <AlertTriangle className="w-3.5 h-3.5" />
                 本月忌做（風險停損線）
