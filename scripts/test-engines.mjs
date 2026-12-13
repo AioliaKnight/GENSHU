@@ -926,7 +926,7 @@ await test("28. Four-Layer Information Architecture & Navigation Hierarchy Integ
   const expectedKeys = [
     "overview", "cross", "personal",
     "bazi", "ziwei",
-    "natal", "humandesign",
+    "natal", "humandesign", "kabbalah",
     "tarot", "runes", "liuyao", "kline", "compat", "tools",
   ];
   for (const k of expectedKeys) {
@@ -1116,6 +1116,7 @@ await test("34. Site-Wide Beginner Onboarding, 11-Module Plain Guides & Instant 
     "ziwei",
     "natal",
     "humandesign",
+    "kabbalah",
     "tarot",
     "runes",
     "liuyao",
@@ -1448,7 +1449,7 @@ await test("38. Information Architecture v4.0: Independent Tarot/Runes & Compat/
   const expectedTabs = [
     "overview", "cross", "personal",
     "bazi", "ziwei",
-    "natal", "humandesign",
+    "natal", "humandesign", "kabbalah",
     "tarot", "runes", "liuyao",
     "kline", "compat", "tools",
   ];
@@ -1466,6 +1467,34 @@ await test("38. Information Architecture v4.0: Independent Tarot/Runes & Compat/
   const sitemapSrc = fs.readFileSync(path.join(process.cwd(), "src/app/sitemap.ts"), "utf8");
   assert.ok(sitemapSrc.includes("?tab=runes") && sitemapSrc.includes("?tab=compat"), "sitemap.ts must expose canonical ?tab=runes and ?tab=compat");
   assert.ok(!sitemapSrc.includes("oracle=runes"), "sitemap.ts must not contain legacy oracle=runes query");
+});
+
+
+await test("39. Kabbalah Tree of Life v4.1: Standalone Studio, Natal Planetary Mapping Engine & Tarot-Kabbalah Spread Decoder", async () => {
+  const { runUnifiedAnalysis } = await import("../src/lib/engines/multiSystemEngine.ts");
+  const { buildNatalKabbalahProfile, buildNatalProjectionCards } = await import("../src/lib/engines/natalKabbalahEngine.ts");
+
+  const a1 = runUnifiedAnalysis({ name: "甲子男", date: "1984-02-14", time: "08:30", gender: "male", city: "台北", longitude: 121.56, latitude: 25.03, targetYear: 2026 });
+  const a2 = runUnifiedAnalysis({ name: "庚午女", date: "1990-07-22", time: "21:15", gender: "female", city: "台北", longitude: 121.56, latitude: 25.03, targetYear: 2026 });
+
+  const k1 = buildNatalKabbalahProfile(a1);
+  const k2 = buildNatalKabbalahProfile(a2);
+
+  assert.equal(k1.activations.length, 10, "Natal Kabbalah must map all 10 Sephiroth");
+  assert.equal(k1.pillars.length, 3, "Natal Kabbalah must compute 3 Pillars");
+  assert.equal(k1.worlds.length, 4, "Natal Kabbalah must compute 4 Worlds");
+  assert.equal(k1.contemplationSteps.length, 3, "Natal Kabbalah must provide 3 contemplation steps");
+  assert.ok(k1.soulPath.pathNumber >= 11 && k1.soulPath.pathNumber <= 32, "Soul path must be a valid 11-32 path");
+  assert.ok(k1.tikkunDiagnosis.length >= 40, "Tikkun diagnosis must be substantive");
+  assert.notEqual(k1.tikkunDiagnosis, k2.tikkunDiagnosis, "Distinct birth charts must yield distinct Natal Kabbalah Tikkun readings");
+
+  const proj = buildNatalProjectionCards(a1);
+  assert.equal(proj.length, 3, "Natal projection must produce 3 DrawnTarotCard entries");
+
+  const tarotSrc = fs.readFileSync(path.join(process.cwd(), "src/components/panels/TarotPanel.tsx"), "utf8");
+  assert.ok(tarotSrc.includes("analyzeKabbalahSpread") && tarotSrc.includes("卡巴拉生命之樹・本陣能量解碼"), "TarotPanel summary must render inline Kabbalah spread decoder");
+  const studioSrc = fs.readFileSync(path.join(process.cwd(), "src/components/panels/KabbalahStudioPage.tsx"), "utf8");
+  assert.ok(studioSrc.includes("buildNatalKabbalahProfile") && studioSrc.includes("calculateHebrewGematria"), "KabbalahStudioPage must integrate natal profile, Liber 777 & Gematria");
 });
 
 const failed = results.filter((r) => !r.ok);

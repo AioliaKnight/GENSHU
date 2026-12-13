@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [2026-12-14] — 卡巴拉生命之樹獨立工坊、本命行星映射引擎與塔羅即時卡巴拉解碼（Kabbalah v4.1）
+- **研究開源生態並實裝本命卡巴拉引擎（`natalKabbalahEngine.ts`）**：
+  - 吸收開源專案（`adamblvck/open_777`、`mdnm/kaabalah`、`kennethreitz/tree-of-life`、`timhwang/remez`、`EveryOneIsGross/Sefirot`）結構，新增 `buildNatalKabbalahProfile()` 與 `buildNatalProjectionCards()`：將 NASA 星曆十大本命行星精準映射至 **10 質點**、本命靈魂牌／流年牌映射至 **22 路徑**，並自動計算 **三柱平衡、四界顯化分布、五重聖面原型（Partzufim）、盧里亞器皿修復（Tikkun）與三步內觀指引**。
+- **獨立「生命之樹」專屬頁面（`KabbalahStudioPage.tsx` + `?tab=kabbalah`，五層十四頁）**：
+  - 於「03 西方五脈・星曆覺察」新增獨立頁面 `生命之樹（kabbalah）`，內建三段式工坊：`本命生命之樹解碼`、`3D／2D 星圖 × 塔羅投影`（支援一鍵切換投影本命星盤或最近一次塔羅抽牌）與 `Liber 777 原典檢索 × 希伯來數秘（Gematria / Atbash）工坊`。
+- **強化塔羅抽牌 × 卡巴拉即時聯動（`TarotPanel.tsx` + `RelatedModulesStrip.tsx` + Test #39）**：
+  - 抽完塔羅牌後於主「總評與直斷」分頁直接呈現 **「卡巴拉生命之樹・本陣能量解碼」** 卡片（主導四界、三柱流向、閃電／智慧之蛇路徑、盧里亞修復建議、牌陣數秘總和與點亮質點路徑標籤），並可一鍵展開本頁 3D 星圖或跳轉獨立「生命之樹」對照本命與 Liber 777；新增 **Test #39** 鎖定本命映射多樣性與聯動完整性。
+
 ## [2026-12-14] — 五層十三頁資訊架構重整：獨立盧恩符文／雙人合盤與全站跨脈關聯導覽（IA v4.0）
 - **五層十三頁清晰分層（`MobileBottomNav.tsx` + `page.tsx` + `sitemap.ts` + `plainGuides.ts`）**：
   - 將原本擠在第四層的混合工具依本質拆分，升級為 **五層十三頁** 架構：`01 原廠總覽・十脈論證`（原廠總論／東西論證／人生專論）、`02 東方五脈・原典精算`（八字姓名／紫微斗數）、`03 西方五脈・星曆覺察`（西洋星盤／人類圖）、`04 即時占決・東西卜筮`（**偉特塔羅**／獨立 **盧恩符文**／六爻梅花）、`05 行運合盤・奇門風水`（運勢 K 線／獨立 **雙人合盤**／奇門風水）。

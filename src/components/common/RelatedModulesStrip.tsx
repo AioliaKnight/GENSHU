@@ -96,6 +96,17 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
       { target: "cross", title: "東西論證", badge: "十脈合參", reason: "比對人類圖通道天賦與東方八字紫微的共通強項" },
     ],
   },
+  kabbalah: {
+    eyebrow: "卡巴拉與東西星曆互參・十質點 × 塔羅 22 路徑",
+    comparisonTitle: "生命之樹 vs 塔羅與星盤：星盤定「行星座標」、生命之樹顯「意識進化地圖」、塔羅映「當下路徑」",
+    comparisonNote:
+      "卡巴拉生命之樹（Etz Chaim）以 10 質點與 22 條希伯來路徑貫通西洋星盤行星與 78 張偉特塔羅；可隨時切換至偉特塔羅抽新牌陣並即時投影回本頁 3D 星圖。",
+    links: [
+      { target: "tarot", title: "偉特塔羅", badge: "即時投影", reason: "抽出新塔羅牌陣並直接於生命之樹展開三柱四界解碼" },
+      { target: "natal", title: "西洋星盤", badge: "行星同源", reason: "檢視映射至十質點的 NASA 本命行星相位與宮位" },
+      { target: "humandesign", title: "人類圖", badge: "能量藍圖", reason: "將生命之樹三柱結構與人類圖能量中心交叉對照" },
+    ],
+  },
   tarot: {
     eyebrow: "三大占決互參・塔羅 × 盧恩 × 六爻比較",
     comparisonTitle: "該用塔羅、盧恩還是六爻？心理脈絡選塔羅、直覺核心選盧恩、是非應期選六爻",
@@ -104,7 +115,7 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
     links: [
       { target: "runes", title: "盧恩符文", badge: "北歐直覺", reason: "獨立 24 古弗薩克符文占卜、合體盧恩與水晶手鍊" },
       { target: "liuyao", title: "六爻梅花", badge: "東方吉凶", reason: "用京房六爻／梅花易數檢驗明確成敗與應期時間" },
-      { target: "natal", title: "西洋星盤", badge: "元素同源", reason: "對照塔羅火土風水元素與個人星盤本命配置" },
+      { target: "kabbalah", title: "生命之樹", badge: "卡巴拉投影", reason: "把抽出的牌陣投影到獨立 3D 生命之樹並查 Liber 777 原典" },
     ],
   },
   runes: {

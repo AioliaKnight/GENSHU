@@ -8,6 +8,7 @@ import {
   Coins,
   Compass,
   Fingerprint,
+  GitBranch,
   HeartHandshake,
   HelpCircle,
   LayoutGrid,
@@ -33,6 +34,7 @@ export type TabKey =
   | "ziwei"
   | "natal"
   | "humandesign"
+  | "kabbalah"
   | "tarot"
   | "runes"
   | "liuyao"
@@ -135,6 +137,13 @@ export const NAV_GROUPS: NavGroupConfig[] = [
         desc: "64 閘門・四箭頭生活變數・基因天命光譜",
         icon: Fingerprint,
       },
+      {
+        key: "kabbalah",
+        label: "生命之樹",
+        shortLabel: "卡巴拉",
+        desc: "本命十質點・Liber 777 原典・3D 星圖與塔羅投影",
+        icon: GitBranch,
+      },
     ],
   },
   {
@@ -212,7 +221,7 @@ const MOBILE_PRIMARY_TABS: {
   { key: "overview", shortLabel: "總論", matchKeys: ["overview", "personal"], icon: ScrollText },
   { key: "cross", shortLabel: "論證", matchKeys: ["cross"], icon: Scale },
   { key: "bazi", shortLabel: "東方", matchKeys: ["bazi", "ziwei"], icon: BookOpen },
-  { key: "natal", shortLabel: "西方", matchKeys: ["natal", "humandesign"], icon: Orbit },
+  { key: "natal", shortLabel: "西方", matchKeys: ["natal", "humandesign", "kabbalah"], icon: Orbit },
 ];
 
 const DRAWER_MATCH_KEYS: TabKey[] = ["tarot", "runes", "liuyao", "kline", "compat", "tools"];

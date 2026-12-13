@@ -85,6 +85,10 @@ const HumanDesignPanel = dynamic(
   () => import("@/components/panels/HumanDesignPanel").then((m) => m.HumanDesignPanel),
   { loading: () => <PanelLoadingSkeleton /> }
 );
+const KabbalahStudioPage = dynamic(
+  () => import("@/components/panels/KabbalahStudioPage").then((m) => m.KabbalahStudioPage),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
 const TarotPanel = dynamic(
   () => import("@/components/panels/TarotPanel").then((m) => m.TarotPanel),
   { loading: () => <PanelLoadingSkeleton /> }
@@ -1250,6 +1254,14 @@ export default function HomePage() {
                   natalTarot={analysis?.natalTarot}
                   targetYear={analysis?.meta.targetYear}
                   userXiYong={analysis?.bazi.dayMaster.xiYong}
+                  onOpenKabbalah={() => {
+                    handleNavigate("kabbalah");
+                    if (typeof window !== "undefined") {
+                      const u = new URL(window.location.href);
+                      u.searchParams.set("sub", "interactive_tree");
+                      window.history.replaceState({ tab: "kabbalah", sub: "interactive_tree" }, "", u.pathname + u.search + u.hash);
+                    }
+                  }}
                 />
               ) : activeTab === "runes" ? (
                 <RunesPanel
@@ -1343,6 +1355,13 @@ export default function HomePage() {
                     />
                   )}
                   {activeTab === "humandesign" && <HumanDesignPanel hd={analysis.humanDesign} />}
+                  {activeTab === "kabbalah" && (
+                    <KabbalahStudioPage
+                      analysis={analysis}
+                      userName={form.name.trim() || "緣主"}
+                      onJumpTarot={() => handleNavigate("tarot")}
+                    />
+                  )}
                   {activeTab === "kline" && (
                     <FortuneKLineChart
                       data={analysis.bazi.fortuneKLine}
