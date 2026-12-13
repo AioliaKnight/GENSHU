@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import { readUrlSubTab, scrollPageToTop, syncUrlSubTab } from "@/lib/urlSync";
+import { scrollPageToTop, syncUrlSubTab } from "@/lib/urlSync";
 import { readStorage, STORAGE_KEYS } from "@/lib/storage";
 import type { DrawnTarotCard, TarotSpreadResult, UnifiedAnalysisResponse } from "@/lib/types";
 import {
@@ -10,11 +10,15 @@ import {
   buildNatalProjectionCards,
 } from "@/lib/engines/natalKabbalahEngine";
 import {
+  analyzeKabbalahSpread,
+  COLOR_SCALES_META,
   FOUR_WORLDS,
   KABBALAH_22_PATHS,
   LURIANIC_CORE_CONCEPTS,
+  PATH_BY_NUMBER,
   SEPHIROTH_MAP,
   SEPHIROTH_NODES,
+  type ColorScaleKey,
   type KabbalahPathDef,
   type SephirahId,
 } from "@/lib/data/kabbalahTreeDB";
@@ -29,31 +33,49 @@ import {
   SACRED_GEMATRIA_LEXICON,
 } from "@/lib/engines/kabbalahGematriaEngine";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
-import { NatalKabbalahTreeSvg } from "@/components/panels/NatalKabbalahTreeSvg";
+import { PanelErrorBoundary } from "@/components/common/PanelErrorBoundary";
+import {
+  NatalKabbalahTreeSvg,
+  type TreeFlowOverlayMode,
+} from "@/components/panels/NatalKabbalahTreeSvg";
 import {
   BookOpen,
+  Box,
   Compass,
+  Flame,
   GraduationCap,
+  Grid,
   Hash,
   Layers,
+  Palette,
   Search,
   Sparkles,
   Wand2,
+  Zap,
 } from "lucide-react";
 
-const KabbalahTreeVisualizer = dynamic(
-  () => import("@/components/panels/KabbalahTreeVisualizer").then((m) => m.KabbalahTreeVisualizer),
+const KabbalahTree3DCanvas = dynamic(
+  () => import("@/components/panels/KabbalahTree3DCanvas").then((m) => m.KabbalahTree3DCanvas),
   {
     ssr: false,
     loading: () => (
-      <div className="surface-card rounded-xl p-6 text-center text-xs text-[var(--text-muted)]">
-        正在載入卡巴拉生命之樹互動 3D／2D 星圖...
+      <div className="gallery-stage-dark w-full h-[520px] sm:h-[600px] flex flex-col items-center justify-center gap-2 text-[#e8d5a8]">
+        <div className="w-7 h-7 rounded-full border-2 border-[var(--accent-gold)]/30 border-t-[var(--accent-gold)] animate-spin" />
+        <div className="text-xs font-semibold">正在啟動 3D WebGL 卡巴拉生命之樹星際光柱⋯</div>
       </div>
     ),
   }
 );
 
-type KabbalahSubTab = "natal_tree" | "interactive_tree" | "beginner_guide" | "liber777_gematria";
+type KabbalahSubTab = "tree" | "liber777" | "guide";
+
+function readInitialKabbalahTab(): KabbalahSubTab {
+  if (typeof window === "undefined") return "tree";
+  const sub = new URLSearchParams(window.location.search).get("sub");
+  if (sub === "liber777" || sub === "liber777_gematria") return "liber777";
+  if (sub === "guide" || sub === "beginner_guide") return "guide";
+  return "tree";
+}
 
 interface KabbalahStudioPageProps {
   analysis: UnifiedAnalysisResponse;
@@ -62,33 +84,31 @@ interface KabbalahStudioPageProps {
 }
 
 /**
- * Standalone Kabbalah Tree of Life Studio (?tab=kabbalah)
- * Displays the interactive CIS-native Natal Tree of Life directly on the landing view,
- * paired with a live Sephirah/Path inspector, beginner plain-language guide,
- * 3D/Tarot projection switcher, Liber 777 browser & Hebrew Gematria lab.
+ * Standalone Kabbalah Tree of Life Studio (?tab=kabbalah) — Consolidated v4.3
+ * - Eliminates duplicate 2D Trees & duplicate Gematria panels into ONE unified Tree stage
+ * - Supports 2D Archival SVG / 3D WebGL toggle, Natal / Live Tarot Spread projection toggle,
+ *   authentic Liber 777 Four Color Scales (King/Queen/Emperor/Empress), and 3 zero-overlap tabs.
  */
 export function KabbalahStudioPage({
   analysis,
   userName = "緣主",
   onJumpTarot,
 }: KabbalahStudioPageProps) {
-  const [subTab, setSubTabState] = useState<KabbalahSubTab>(() =>
-    readUrlSubTab(
-      ["natal_tree", "interactive_tree", "beginner_guide", "liber777_gematria"] as const,
-      "natal_tree"
-    )
-  );
+  const [subTab, setSubTabState] = useState<KabbalahSubTab>(() => readInitialKabbalahTab());
   const setSubTab = (next: KabbalahSubTab) => {
     if (next !== subTab) {
       scrollPageToTop();
     }
     setSubTabState(next);
-    syncUrlSubTab(next === "natal_tree" ? null : next);
+    syncUrlSubTab(next === "tree" ? null : next);
   };
 
-  // Load latest drawn Tarot spread from localStorage so users can project it directly on the Tree!
+  // Unified Tree Stage Controls
+  const [projectionSource, setProjectionSource] = useState<"natal" | "tarot">("natal");
+  const [renderMode, setRenderMode] = useState<"2d" | "3d">("2d");
+  const [flowMode, setFlowMode] = useState<TreeFlowOverlayMode>("core_paths");
+  const [colorScale, setColorScale] = useState<ColorScaleKey>("queen");
   const [latestTarot, setLatestTarot] = useState<TarotSpreadResult | null>(null);
-  const [projectionSource, setProjectionSource] = useState<"natal" | "latest_tarot">("natal");
 
   useEffect(() => {
     const history = readStorage<TarotSpreadResult[]>(STORAGE_KEYS.TAROT_HISTORY, []);
@@ -96,8 +116,8 @@ export function KabbalahStudioPage({
       setLatestTarot(history[0]);
       if (typeof window !== "undefined") {
         const sub = new URLSearchParams(window.location.search).get("sub");
-        if (sub === "interactive_tree") {
-          setProjectionSource("latest_tarot");
+        if (sub === "interactive_tree" || sub === "tarot") {
+          setProjectionSource("tarot");
         }
       }
     }
@@ -106,7 +126,17 @@ export function KabbalahStudioPage({
   const natalProfile = useMemo(() => buildNatalKabbalahProfile(analysis), [analysis]);
   const natalCards = useMemo(() => buildNatalProjectionCards(analysis), [analysis]);
 
-  // Interactive selection state for the landing Natal Tree of Life
+  const activeProjectionCards: DrawnTarotCard[] =
+    projectionSource === "tarot" && latestTarot?.cards?.length
+      ? latestTarot.cards
+      : natalCards;
+
+  const spreadReport = useMemo(
+    () => analyzeKabbalahSpread(activeProjectionCards),
+    [activeProjectionCards]
+  );
+
+  // Unified Interactive Selection (synced across 2D SVG, 3D WebGL & 10-Sephiroth Matrix)
   const [selectedSephirahId, setSelectedSephirahId] = useState<SephirahId | null>(
     () => natalProfile.dominantSephirah.sephirah.id
   );
@@ -127,6 +157,11 @@ export function KabbalahStudioPage({
     setSelectedSephirahId(null);
   };
 
+  const handleSelectPathByNumber = (pathNum: number) => {
+    const p = PATH_BY_NUMBER[pathNum];
+    if (p) handleSelectPath(p);
+  };
+
   const selectedActivation = useMemo(() => {
     if (!selectedSephirahId) return null;
     return natalProfile.activations.find((a) => a.sephirah.id === selectedSephirahId) || null;
@@ -135,12 +170,7 @@ export function KabbalahStudioPage({
   const selectedSephirahNode = selectedSephirahId ? SEPHIROTH_MAP[selectedSephirahId] : null;
   const selectedPlain = selectedSephirahId ? SEPHIROTH_PLAIN_DECODER[selectedSephirahId] : null;
 
-  const activeProjectionCards: DrawnTarotCard[] =
-    projectionSource === "latest_tarot" && latestTarot?.cards?.length
-      ? latestTarot.cards
-      : natalCards;
-
-  // Liber 777 browser & Gematria state
+  // Liber 777 & Gematria Lab State (Tab 2)
   const [libFilter, setLibFilter] = useState<"spheres" | "paths" | "worlds">("spheres");
   const [libQuery, setLibQuery] = useState("");
   const [gematriaInput, setGematriaInput] = useState("אהבה");
@@ -171,43 +201,46 @@ export function KabbalahStudioPage({
     );
   }, [libQuery]);
 
+  const activeScaleMeta = COLOR_SCALES_META.find((m) => m.key === colorScale) ?? COLOR_SCALES_META[0];
+
   return (
     <div className="space-y-5 animate-tab-enter">
-      {/* Studio Masthead Card */}
+      {/* Compact Song-Edition Studio Masthead */}
       <section className="antique-frame archival-corner-frame rounded-xl p-4 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]/75">
           <div className="space-y-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="editorial-eyebrow">03 · ETZ CHAIM · KABBALAH TREE OF LIFE</span>
               <span className="tag-neutral font-serif-editorial text-[10.5px] tracking-[0.14em] px-2 py-0.5 rounded">
-                卡巴拉生命之樹・獨立工坊
+                卡巴拉生命之樹・典籍工坊
               </span>
             </div>
             <h2 className="font-serif-editorial font-bold text-lg sm:text-xl text-[var(--text-main)]">
-              {userName} 的本命生命之樹 × Liber 777 原典對照
+              {userName} 的卡巴拉生命之樹 × Liber 777 四界光譜
             </h2>
             <p className="text-[12.5px] sm:text-[13px] leading-[1.82] text-[var(--text-secondary)]">
-              結合猶太原典《創造之書》十質點結構、黃金黎明《Liber 777》星曆映射與盧里亞「器皿修復（Tikkun）」哲學——點擊下方星圖任一質點或路徑，即可看懂白話解說。
+              一座星圖整合本命星盤與塔羅牌陣投影，支援 2D 典籍星圖與 3D 星際光柱無縫切換，依《Liber 777》四色階與盧里亞器皿修復即時解碼。
             </p>
           </div>
           <InfoExplainer
             compact
             label="卡巴拉要訣"
-            title="卡巴拉生命之樹（Etz Chaim）與塔羅占卜如何結合？"
-            summary="生命之樹由 10 個質點（Sephiroth）與 22 條路徑構成：把「想法變成現實」拆成十個能量站，小牌 1–10 對應十質點，22 張大牌對應連接質點的 22 條轉換路徑。"
+            title="如何運用這座整合式卡巴拉生命之樹？"
+            summary="上方可直接切換「本命星盤／最近塔羅牌陣」、「2D／3D 視圖」與「Liber 777 四色階」；點擊星圖上的任一質點或路徑，右側解碼卡會立即同步顯示白話解析與四界對應。"
             details={[
-              "本命模式：首頁直接呈現你的本命生命之樹互動星圖，依出生星盤行星廟旺、相位活躍度與靈魂／流年路徑計算十質點顯化度。",
-              "新手友善：第一次接觸可先點上方「新手入門・白話導覽」分頁，用 3 分鐘看懂三柱、四世界與十質點生活角色。",
+              "本命星盤模式：以 NASA VSOP87 行星廟旺、相位活躍度與靈魂／流年路徑繪製你的十質點顯化度。",
+              "塔羅牌陣模式：自動讀取最近一次偉特塔羅抽牌結果，呈現該牌陣點亮的質點、路徑與數秘共振。",
             ]}
           />
         </div>
 
-        {/* 4 Key Telemetry KPIs with Staggered Reveal */}
+        {/* 4 Clickable Telemetry KPIs */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
           <button
             type="button"
             onClick={() => {
-              setSubTab("natal_tree");
+              setSubTab("tree");
+              setProjectionSource("natal");
               handleSelectSephirah(natalProfile.dominantSephirah.sephirah.id);
             }}
             className="text-left surface-elevated card-interactive rounded-xl p-3 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] space-y-1 cursor-pointer animate-scroll-reveal stagger-1"
@@ -224,7 +257,8 @@ export function KabbalahStudioPage({
           <button
             type="button"
             onClick={() => {
-              setSubTab("natal_tree");
+              setSubTab("tree");
+              setProjectionSource("natal");
               handleSelectPath(natalProfile.soulPath);
             }}
             className="text-left surface-elevated card-interactive rounded-xl p-3 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] space-y-1 cursor-pointer animate-scroll-reveal stagger-2"
@@ -239,7 +273,7 @@ export function KabbalahStudioPage({
           </button>
 
           <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1 animate-scroll-reveal stagger-3">
-            <div className="text-[10.5px] font-mono text-[var(--text-muted)]">主導支柱 × 界域</div>
+            <div className="text-[10.5px] font-mono text-[var(--text-muted)]">主導支柱 × 四界</div>
             <div className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
               {natalProfile.dominantPillar.labelZh.split("（")[0]}
             </div>
@@ -259,21 +293,20 @@ export function KabbalahStudioPage({
           </div>
         </div>
 
-        {/* Clean 4-SubTab Switcher */}
+        {/* Clean Zero-Overlap 3-Tab Switcher */}
         <div className="inline-flex flex-wrap p-1 rounded-lg segmented-track gap-1 w-full sm:w-auto">
           {(
             [
-              ["natal_tree", "本命生命之樹", Sparkles],
-              ["beginner_guide", "新手入門・白話導覽", GraduationCap],
-              ["interactive_tree", "3D 星圖 × 塔羅投影", Compass],
-              ["liber777_gematria", "Liber 777 × 希伯來數秘", BookOpen],
+              ["tree", "生命之樹主星圖（2D／3D）", Sparkles],
+              ["liber777", "Liber 777 原典 × 希伯來數秘", BookOpen],
+              ["guide", "新手入門・白話導覽", GraduationCap],
             ] as const
           ).map(([key, label, Icon]) => (
             <button
               key={key}
               type="button"
               onClick={() => setSubTab(key)}
-              className={`flex-1 sm:flex-none px-3 py-2 rounded-md text-xs sm:text-[13px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+              className={`flex-1 sm:flex-none px-3.5 py-2 rounded-md text-xs sm:text-[13px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
                 subTab === key
                   ? "btn-imperial"
                   : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -286,44 +319,193 @@ export function KabbalahStudioPage({
         </div>
       </section>
 
-      {/* SUB-TAB 1: Natal Kabbalah Tree of Life Hero + Live Inspector + Tikkun */}
-      {subTab === "natal_tree" && (
+      {/* TAB 1: UNIFIED TREE OF LIFE STAGE (Single 2D/3D × Natal/Tarot Stage + Live Inspector) */}
+      {subTab === "tree" && (
         <div className="space-y-5 animate-tab-enter">
-          {/* Quick 30-Second Beginner Strip */}
-          <div className="reading-well rounded-xl px-4 py-3 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2.5 text-xs">
+          {/* 30-Second Quick Orientation Bar */}
+          <div className="reading-well rounded-xl px-4 py-2.5 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[var(--text-secondary)]">
               <span className="font-serif-editorial font-bold text-[var(--text-main)] flex items-center gap-1.5">
                 <GraduationCap className="w-3.5 h-3.5 tone-gold shrink-0" />
-                30 秒讀懂星圖：
+                讀圖口訣：
               </span>
-              <span>越上方越偏「願景靈感」、越下方越偏「現實落地」</span>
+              <span>由上而下＝願景落地（四界色帶）</span>
               <span className="hidden sm:inline text-[var(--border-strong)]">|</span>
-              <span>右柱＝油門擴張 · 左柱＝煞車結構 · 中柱＝平衡核心</span>
+              <span>右柱油門 · 左柱煞車 · 中柱平衡</span>
             </div>
             <button
               type="button"
-              onClick={() => setSubTab("beginner_guide")}
+              onClick={() => setSubTab("guide")}
               className="font-semibold tone-brand hover:underline cursor-pointer shrink-0"
             >
-              閱讀完整卡巴拉白話入門 →
+              看完整新手白話入門 →
             </button>
           </div>
 
-          {/* HERO 2-COLUMN STAGE: Left = Interactive Natal Tree of Life, Right = Live Inspector & Tikkun */}
+          {/* 12-COLUMN UNIFIED HERO: Left = Unified 2D/3D Tree, Right = Live Inspector & Tikkun */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-            <div className="lg:col-span-5">
-              <NatalKabbalahTreeSvg
-                profile={natalProfile}
-                selectedSephirahId={selectedSephirahId}
-                selectedPathNumber={selectedPath?.pathNumber ?? null}
-                onSelectSephirah={handleSelectSephirah}
-                onSelectPath={handleSelectPath}
-                onOpen3D={() => setSubTab("interactive_tree")}
-              />
+            {/* LEFT: Single Unified Tree of Life Stage */}
+            <div className="lg:col-span-6 surface-card rounded-xl border border-[var(--border-subtle)] overflow-hidden flex flex-col">
+              {/* Row 1: Projection Source (Natal vs Latest Tarot) + Render Mode (2D vs 3D) */}
+              <div className="px-3.5 py-2.5 border-b border-[var(--border-subtle)]/75 bg-[var(--bg-card)] flex flex-wrap items-center justify-between gap-2">
+                <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5">
+                  <button
+                    type="button"
+                    onClick={() => setProjectionSource("natal")}
+                    className={`px-2.5 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors ${
+                      projectionSource === "natal"
+                        ? "btn-imperial"
+                        : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    <Sparkles className="w-3 h-3" />
+                    <span>本命星盤</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setProjectionSource("tarot")}
+                    disabled={!latestTarot}
+                    className={`px-2.5 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors disabled:opacity-45 ${
+                      projectionSource === "tarot"
+                        ? "btn-imperial"
+                        : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    <Wand2 className="w-3 h-3" />
+                    <span>{latestTarot ? `塔羅牌陣 (${latestTarot.cards.length}張)` : "尚無塔羅紀錄"}</span>
+                  </button>
+                </div>
+
+                <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5">
+                  <button
+                    type="button"
+                    onClick={() => setRenderMode("2d")}
+                    className={`px-2.5 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors ${
+                      renderMode === "2d"
+                        ? "btn-imperial"
+                        : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    <Grid className="w-3 h-3" />
+                    <span>2D 典籍</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRenderMode("3d")}
+                    className={`px-2.5 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors ${
+                      renderMode === "3d"
+                        ? "btn-imperial"
+                        : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    <Box className="w-3 h-3" />
+                    <span>3D 光柱</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Row 2: Classical Flow Overlay + Authentic Liber 777 Four Color Scale Switcher */}
+              <div className="px-3.5 py-2 border-b border-[var(--border-subtle)]/65 bg-[var(--bg-card-elevated)]/65 flex flex-wrap items-center justify-between gap-2 text-[10.5px]">
+                <div className="inline-flex items-center gap-1 flex-wrap">
+                  {(
+                    [
+                      ["core_paths", "核心路徑", Compass],
+                      ["lightning", "閃電降世", Zap],
+                      ["serpent", "智慧歸返", Flame],
+                    ] as const
+                  ).map(([m, lbl, Icon]) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => setFlowMode(m)}
+                      className={`px-2 py-1 rounded-md font-semibold flex items-center gap-1 cursor-pointer transition-colors ${
+                        flowMode === m
+                          ? "pill-brand"
+                          : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      <Icon className="w-3 h-3" />
+                      <span>{lbl}</span>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="inline-flex items-center gap-1 flex-wrap">
+                  <Palette className="w-3 h-3 tone-gold shrink-0" />
+                  {(
+                    [
+                      ["king", "原型 King"],
+                      ["queen", "創造 Queen"],
+                      ["emperor", "形成 Emperor"],
+                      ["empress", "物質 Empress"],
+                    ] as const
+                  ).map(([scale, lbl]) => (
+                    <button
+                      key={scale}
+                      type="button"
+                      onClick={() => setColorScale(scale)}
+                      className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer transition-colors ${
+                        colorScale === scale
+                          ? "pill-gold"
+                          : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      {lbl}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Active 2D or 3D Stage */}
+              {renderMode === "2d" ? (
+                <NatalKabbalahTreeSvg
+                  mode={projectionSource}
+                  profile={natalProfile}
+                  spreadReport={spreadReport}
+                  colorScale={colorScale}
+                  flowMode={flowMode}
+                  selectedSephirahId={selectedSephirahId}
+                  selectedPathNumber={selectedPath?.pathNumber ?? null}
+                  onSelectSephirah={handleSelectSephirah}
+                  onSelectPath={handleSelectPath}
+                />
+              ) : (
+                <PanelErrorBoundary panelName="3D 卡巴拉生命之樹">
+                  <KabbalahTree3DCanvas
+                    report={spreadReport}
+                    flowMode={flowMode === "serpent" ? "serpent" : "lightning"}
+                    colorScale={colorScale}
+                    showThreeVeils
+                    qliphothMode={false}
+                    pathLabelMode="tarot"
+                    selectedSphereId={selectedSephirahId}
+                    selectedPathNumber={selectedPath?.pathNumber ?? null}
+                    onSelectSphere={handleSelectSephirah}
+                    onSelectPath={handleSelectPathByNumber}
+                    onFallbackTo2D={() => setRenderMode("2d")}
+                  />
+                </PanelErrorBoundary>
+              )}
+
+              {/* Stage Legend & Current Color Scale Caption */}
+              <div className="px-3.5 py-2.5 border-t border-[var(--border-subtle)]/75 bg-[var(--bg-card)] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--text-muted)]">
+                <span>
+                  目前色階：<strong className="text-[var(--text-main)]">{activeScaleMeta.zhLabel}</strong>（{activeScaleMeta.worldLabel}）
+                </span>
+                {onJumpTarot && (
+                  <button
+                    type="button"
+                    onClick={onJumpTarot}
+                    className="font-semibold tone-brand hover:underline cursor-pointer"
+                  >
+                    前往偉特塔羅抽新牌陣 →
+                  </button>
+                )}
+              </div>
             </div>
 
-            <div className="lg:col-span-7 space-y-4">
-              {/* Live Selected Sephirah or Path Inspector */}
+            {/* RIGHT: Live Synchronized Node/Path Inspector + Tikkun / Tarot Spread Diagnosis */}
+            <div className="lg:col-span-6 space-y-4">
               {selectedPath ? (
                 <section
                   key={`path-${selectedPath.pathNumber}`}
@@ -331,7 +513,13 @@ export function KabbalahStudioPage({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)]/75">
                     <div className="flex items-center gap-2.5">
-                      <span className="w-9 h-9 rounded-lg surface-elevated border border-[var(--accent-gold)]/50 flex items-center justify-center font-serif-editorial text-lg font-bold tone-gold">
+                      <span
+                        className="w-9 h-9 rounded-lg border border-[var(--border-strong)] flex items-center justify-center font-serif-editorial text-lg font-bold"
+                        style={{
+                          backgroundColor: selectedPath.fourScales[colorScale]?.hex || selectedPath.kingScaleHex,
+                          color: "#ffffff",
+                        }}
+                      >
                         {selectedPath.hebrewLetter}
                       </span>
                       <div>
@@ -384,7 +572,7 @@ export function KabbalahStudioPage({
                 </section>
               ) : selectedSephirahNode ? (
                 <section
-                  key={`seph-${selectedSephirahNode.id}`}
+                  key={`seph-${selectedSephirahNode.id}-${projectionSource}`}
                   className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3 animate-tab-enter"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)]/75">
@@ -392,9 +580,9 @@ export function KabbalahStudioPage({
                       <span
                         className="w-9 h-9 rounded-lg flex items-center justify-center font-mono font-bold text-sm border border-[var(--border-strong)] shrink-0"
                         style={{
-                          backgroundColor: selectedSephirahNode.fourScales.queen.hex,
-                          color: ["#FFFFFF", "#F8FAFC", "#FACC15", "#FDE047", "#EAB308"].includes(
-                            selectedSephirahNode.fourScales.queen.hex.toUpperCase()
+                          backgroundColor: selectedSephirahNode.fourScales[colorScale].hex,
+                          color: ["#FFFFFF", "#F8FAFC", "#FACC15", "#FDE047", "#EAB308", "#FDE68A", "#FEF08A"].includes(
+                            selectedSephirahNode.fourScales[colorScale].hex.toUpperCase()
                           )
                             ? "#1E293B"
                             : "#FFFFFF",
@@ -423,13 +611,12 @@ export function KabbalahStudioPage({
                         </div>
                         <div className="text-[11.5px] text-[var(--text-muted)]">
                           {selectedActivation
-                            ? `${selectedActivation.planetLabel} · ${selectedActivation.planetSign}${selectedActivation.planetHouse ? `・第${selectedActivation.planetHouse}宮` : "・原局原型"} · ${selectedActivation.dignityLabel}${selectedActivation.aspectCount > 0 ? `・${selectedActivation.aspectCount} 組本命相位` : ""}`
+                            ? `${selectedActivation.planetLabel} · ${selectedActivation.planetSign}${selectedActivation.planetHouse ? `・第${selectedActivation.planetHouse}宮` : "・原局原型"} · ${selectedActivation.dignityLabel}${selectedActivation.aspectCount > 0 ? `・${selectedActivation.aspectCount} 組相位` : ""}`
                             : `${selectedSephirahNode.planetOrElement} · ${selectedSephirahNode.pillarLabel}`}
                         </div>
                       </div>
                     </div>
 
-                    {/* Quick Jump to Soul / Year Path */}
                     <div className="flex items-center gap-1.5">
                       <button
                         type="button"
@@ -459,13 +646,20 @@ export function KabbalahStudioPage({
                     </div>
                   )}
 
+                  {/* Tarot Hit Callout when in Tarot Projection mode */}
+                  {projectionSource === "tarot" &&
+                    (spreadReport.sphereCardMap[selectedSephirahNode.id]?.length ?? 0) > 0 && (
+                      <div className="px-3 py-2 rounded-lg bg-[var(--accent-gold-bg)] border border-[var(--accent-gold)]/35 text-xs text-[var(--text-main)]">
+                        <strong className="tone-gold">本組塔羅命中此質點：</strong>
+                        {spreadReport.sphereCardMap[selectedSephirahNode.id]?.join("、")}
+                      </div>
+                    )}
+
                   {/* Animated Activation Score Bar */}
                   {selectedActivation && (
                     <div className="space-y-1">
                       <div className="flex items-center justify-between text-[11px]">
-                        <span className="text-[var(--text-muted)]">
-                          本命質點顯化度（廟旺尊貴 × 相位活躍 × 路徑加成）
-                        </span>
+                        <span className="text-[var(--text-muted)]">本命質點顯化度（廟旺尊貴 × 相位 × 路徑）</span>
                         <span className="font-mono font-bold tone-brand">{selectedActivation.activationScore} / 100</span>
                       </div>
                       <div className="h-2 rounded-full bg-[var(--bg-reading-well)] overflow-hidden">
@@ -500,19 +694,25 @@ export function KabbalahStudioPage({
                     )}
                   </div>
 
-                  {/* Liber 777 Four Color Scales & Correspondences */}
+                  {/* Liber 777 Four Color Scales (Interactive click switches Tree scale!) */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
                     {(
                       [
-                        ["原型界 King", selectedSephirahNode.fourScales.king],
-                        ["創造界 Queen", selectedSephirahNode.fourScales.queen],
-                        ["形成界 Emperor", selectedSephirahNode.fourScales.emperor],
-                        ["物質界 Empress", selectedSephirahNode.fourScales.empress],
+                        ["king", "原型 King", selectedSephirahNode.fourScales.king],
+                        ["queen", "創造 Queen", selectedSephirahNode.fourScales.queen],
+                        ["emperor", "形成 Emperor", selectedSephirahNode.fourScales.emperor],
+                        ["empress", "物質 Empress", selectedSephirahNode.fourScales.empress],
                       ] as const
-                    ).map(([label, sw]) => (
-                      <div
-                        key={label}
-                        className="surface-elevated rounded-lg px-2.5 py-2 border border-[var(--border-subtle)] flex items-center gap-2 min-w-0"
+                    ).map(([scKey, label, sw]) => (
+                      <button
+                        key={scKey}
+                        type="button"
+                        onClick={() => setColorScale(scKey)}
+                        className={`text-left surface-elevated rounded-lg px-2.5 py-2 border flex items-center gap-2 min-w-0 cursor-pointer transition-colors ${
+                          colorScale === scKey
+                            ? "border-[var(--accent-gold)]"
+                            : "border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+                        }`}
                       >
                         <span
                           className="w-3.5 h-3.5 rounded-full border border-[var(--border-strong)] shrink-0"
@@ -522,7 +722,7 @@ export function KabbalahStudioPage({
                           <div className="text-[9.5px] font-mono text-[var(--text-muted)] truncate">{label}</div>
                           <div className="font-semibold text-[var(--text-main)] truncate">{sw.label}</div>
                         </div>
-                      </div>
+                      </button>
                     ))}
                   </div>
 
@@ -534,49 +734,90 @@ export function KabbalahStudioPage({
                     <span>大天使：{selectedSephirahNode.archangel}</span>
                     <span>·</span>
                     <span>塔羅：{selectedSephirahNode.tarotGroup}</span>
-                    <span>·</span>
-                    <span>易經互參：{selectedSephirahNode.ichingBridge}</span>
                   </div>
                 </section>
               ) : null}
 
-              {/* Lurianic Tikkun & 3-Step Contemplation Card */}
-              <section className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)] flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 tone-brand" />
-                    盧里亞器皿修復（Tikkun）：{natalProfile.tikkunTitle}
-                  </h3>
-                  <button
-                    type="button"
-                    onClick={() => handleSelectSephirah(natalProfile.quietestSephirah.sephirah.id)}
-                    className="pill-gold text-[10.5px] cursor-pointer hover:opacity-85 transition-opacity"
-                  >
-                    點看修復焦點：{natalProfile.quietestSephirah.sephirah.zhName}
-                  </button>
-                </div>
-                <div className="reading-well rounded-xl p-3.5 space-y-2 text-[13px] leading-[1.82] text-[var(--text-secondary)]">
-                  <p>{natalProfile.tikkunDiagnosis}</p>
-                  <p className="text-[var(--text-main)] font-medium">{natalProfile.tikkunPractice}</p>
-                  <p className="text-xs text-[var(--text-muted)] pt-2 border-t border-[var(--border-subtle)]/70">
-                    {natalProfile.eastWestBridgeNote}
+              {/* Context-Aware Diagnosis Card: Natal Lurianic Tikkun OR Live Tarot Spread Kabbalah Decode */}
+              {projectionSource === "tarot" && latestTarot ? (
+                <section className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)] flex items-center gap-2">
+                      <Wand2 className="w-4 h-4 tone-gold" />
+                      塔羅牌陣投影解碼（{latestTarot.cards.length} 張牌）
+                    </h3>
+                    <span className="pill-gold text-[10.5px]">
+                      {spreadReport.dominantWorld.zhName} · {spreadReport.flowRoute.label}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[var(--text-muted)]">
+                    提問：「{latestTarot.question}」
                   </p>
-                </div>
-
-                {/* 3-Step Etz Chaim Contemplation Path */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                  {natalProfile.contemplationSteps.map((step, idx) => (
-                    <div
-                      key={step.stage}
-                      className={`surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1 animate-scroll-reveal stagger-${idx + 1}`}
+                  <div className="reading-well rounded-xl p-3.5 space-y-2 text-[13px] leading-[1.82] text-[var(--text-secondary)]">
+                    <p>
+                      <strong className="text-[var(--text-main)]">三柱與能量流向：</strong>
+                      {spreadReport.dominantPillarVerdict}；{spreadReport.flowRoute.summary}
+                    </p>
+                    <p>
+                      <strong className="text-[var(--text-main)]">
+                        盧里亞階段（{spreadReport.lurianic.phaseTitle}）：
+                      </strong>
+                      {spreadReport.lurianic.actionGuide}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 text-[11px]">
+                    {spreadReport.activePaths.map((pNum) => {
+                      const pDef = PATH_BY_NUMBER[pNum];
+                      return pDef ? (
+                        <button
+                          key={pNum}
+                          type="button"
+                          onClick={() => handleSelectPath(pDef)}
+                          className="pill-gold text-[10.5px] cursor-pointer hover:opacity-85"
+                        >
+                          路徑 {pNum}・{pDef.hebrewLetter} {pDef.tarotZhName}
+                        </button>
+                      ) : null;
+                    })}
+                  </div>
+                </section>
+              ) : (
+                <section className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)] flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 tone-brand" />
+                      盧里亞器皿修復（Tikkun）：{natalProfile.tikkunTitle}
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectSephirah(natalProfile.quietestSephirah.sephirah.id)}
+                      className="pill-gold text-[10.5px] cursor-pointer hover:opacity-85 transition-opacity"
                     >
-                      <div className="text-[10.5px] font-mono font-bold tone-gold">{step.stage}</div>
-                      <div className="text-xs font-bold text-[var(--text-main)]">{step.sephirahLabel}</div>
-                      <p className="text-[12px] leading-[1.75] text-[var(--text-secondary)]">{step.prompt}</p>
-                    </div>
-                  ))}
-                </div>
-              </section>
+                      點看修復焦點：{natalProfile.quietestSephirah.sephirah.zhName}
+                    </button>
+                  </div>
+                  <div className="reading-well rounded-xl p-3.5 space-y-2 text-[13px] leading-[1.82] text-[var(--text-secondary)]">
+                    <p>{natalProfile.tikkunDiagnosis}</p>
+                    <p className="text-[var(--text-main)] font-medium">{natalProfile.tikkunPractice}</p>
+                    <p className="text-xs text-[var(--text-muted)] pt-2 border-t border-[var(--border-subtle)]/70">
+                      {natalProfile.eastWestBridgeNote}
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                    {natalProfile.contemplationSteps.map((step, idx) => (
+                      <div
+                        key={step.stage}
+                        className={`surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1 animate-scroll-reveal stagger-${idx + 1}`}
+                      >
+                        <div className="text-[10.5px] font-mono font-bold tone-gold">{step.stage}</div>
+                        <div className="text-xs font-bold text-[var(--text-main)]">{step.sephirahLabel}</div>
+                        <p className="text-[12px] leading-[1.75] text-[var(--text-secondary)]">{step.prompt}</p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
             </div>
           </div>
 
@@ -633,28 +874,20 @@ export function KabbalahStudioPage({
             </section>
           </div>
 
-          {/* 10 Sephiroth Natal Planetary Activation Matrix */}
+          {/* 10 Sephiroth Interactive Matrix */}
           <section className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
-                  十質點本命行星活躍矩陣（NASA 星曆 × Liber 777）
-                </h3>
-                <p className="text-[11.5px] text-[var(--text-muted)]">
-                  點選任一質點卡片，即可同步標亮上方本命生命之樹與白話生活解析。
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSubTab("interactive_tree")}
-                className="px-3 py-1.5 rounded-md btn-secondary text-xs font-semibold cursor-pointer"
-              >
-                切換 3D 星圖與塔羅投影 →
-              </button>
+            <div>
+              <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
+                十質點本命行星活躍矩陣（NASA 星曆 × Liber 777）
+              </h3>
+              <p className="text-[11.5px] text-[var(--text-muted)]">
+                點選任一質點卡片，立即同步聚焦上方生命之樹並檢視該質點四色階與白話解說。
+              </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {natalProfile.activations.map((act) => {
                 const isFocused = selectedSephirahId === act.sephirah.id;
+                const swHex = act.sephirah.fourScales[colorScale].hex;
                 return (
                   <button
                     key={act.sephirah.id}
@@ -671,9 +904,9 @@ export function KabbalahStudioPage({
                         <span
                           className="w-6 h-6 rounded-md flex items-center justify-center text-[11px] font-mono font-bold shrink-0 border border-[var(--border-strong)]"
                           style={{
-                            backgroundColor: act.sephirah.fourScales.queen.hex,
-                            color: ["#FFFFFF", "#F8FAFC", "#FACC15", "#FDE047"].includes(
-                              act.sephirah.fourScales.queen.hex.toUpperCase()
+                            backgroundColor: swHex,
+                            color: ["#FFFFFF", "#F8FAFC", "#FACC15", "#FDE047", "#EAB308", "#FDE68A", "#FEF08A"].includes(
+                              swHex.toUpperCase()
                             )
                               ? "#1E293B"
                               : "#FFFFFF",
@@ -706,13 +939,6 @@ export function KabbalahStudioPage({
                     <p className="text-[12.5px] leading-[1.78] text-[var(--text-secondary)]">
                       {act.natalInsight}
                     </p>
-                    <div className="flex flex-wrap gap-1.5 text-[10.5px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]/65">
-                      <span>數秘：{act.sephirah.hebrewGematria}</span>
-                      <span>·</span>
-                      <span>神名：{act.sephirah.divineName}</span>
-                      <span>·</span>
-                      <span>塔羅：{act.sephirah.tarotGroup}</span>
-                    </div>
                   </button>
                 );
               })}
@@ -721,183 +947,9 @@ export function KabbalahStudioPage({
         </div>
       )}
 
-      {/* SUB-TAB 2: Beginner Plain-Language Guide & 10-Sephiroth Life Decoder */}
-      {subTab === "beginner_guide" && (
+      {/* TAB 2: LIBER 777 REFERENCE EXPLORER & HEBREW/LATIN GEMATRIA LAB */}
+      {subTab === "liber777" && (
         <div className="space-y-5 animate-tab-enter">
-          {/* 5 Plain-Language Chapters */}
-          <section className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)]/75">
-              <div>
-                <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)] flex items-center gap-2">
-                  <GraduationCap className="w-4 h-4 tone-brand" />
-                  卡巴拉生命之樹・新手白話入門五堂課
-                </h3>
-                <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                  不用背希伯來字母，用現代生活比喻一次弄懂生命之樹、猶太原典與黃金黎明塔羅對照。
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSubTab("natal_tree")}
-                className="px-3 py-1.5 rounded-md btn-secondary text-xs font-semibold cursor-pointer"
-              >
-                回到我的本命生命之樹 →
-              </button>
-            </div>
-
-            <div className="space-y-3.5">
-              {KABBALAH_BEGINNER_CHAPTERS.map((ch, idx) => (
-                <article
-                  key={ch.id}
-                  className={`surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5 animate-scroll-reveal stagger-${Math.min(4, idx + 1)}`}
-                >
-                  <div className="flex flex-wrap items-baseline gap-2">
-                    <span className="font-mono text-xs font-bold tone-gold">{ch.order}</span>
-                    <h4 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
-                      {ch.title}
-                    </h4>
-                  </div>
-                  <p className="text-xs font-medium text-[var(--text-muted)]">{ch.subtitle}</p>
-                  <div className="reading-well rounded-lg px-3.5 py-2.5 text-[12.5px] leading-[1.78] text-[var(--text-main)]">
-                    <strong className="tone-gold">生活比喻：</strong>
-                    {ch.metaphor}
-                  </div>
-                  <div className="space-y-1.5 text-[13px] leading-[1.82] text-[var(--text-secondary)]">
-                    {ch.body.map((para, pIdx) => (
-                      <p key={pIdx}>{para}</p>
-                    ))}
-                  </div>
-                  <div className="text-xs font-semibold tone-brand pt-1.5 border-t border-[var(--border-subtle)]/65">
-                    ✦ 一句話重點：{ch.takeaway}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          {/* 10 Sephiroth + Da'ath Plain-Language Life Translation Cards */}
-          <section className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5">
-            <div>
-              <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
-                十質點＋隱秘知識（Da&apos;ath）白話生活翻譯卡
-              </h3>
-              <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                點擊任一卡片即可直接跳回「本命生命之樹」查看該質點在你的星盤位置與分數。
-              </p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {SEPHIROTH_NODES.map((node) => {
-                const dec = SEPHIROTH_PLAIN_DECODER[node.id];
-                return (
-                  <button
-                    key={node.id}
-                    type="button"
-                    onClick={() => {
-                      handleSelectSephirah(node.id);
-                      setSubTab("natal_tree");
-                    }}
-                    className="text-left surface-elevated card-interactive rounded-xl p-3.5 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] space-y-2 cursor-pointer"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
-                        {node.isHidden ? "✦" : `${node.number}.`} {node.zhName}（{node.name}）
-                      </span>
-                      <span className="pill-gold text-[10.5px]">{dec.plainRole.split("（")[0]}</span>
-                    </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
-                      掌管領域：{dec.lifeDomain} · 數秘 {node.hebrewGematria}
-                    </div>
-                    <div className="text-[12px] leading-[1.75] text-[var(--text-secondary)] space-y-1">
-                      <p>
-                        <strong className="tone-jade">平衡表現：</strong>
-                        {dec.balancedSign}
-                      </p>
-                      <p>
-                        <strong className="tone-cinnabar">失衡紅燈：</strong>
-                        {dec.imbalancedSign}
-                      </p>
-                    </div>
-                    <div className="text-[11.5px] tone-brand font-medium pt-1 border-t border-[var(--border-subtle)]/65">
-                      提問：「{dec.oneLineQuestion}」
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* Methodology & Classical Verification Transparency */}
-          <section className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3">
-            <h3 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
-              演算法與典籍校驗透明說明（Verifiable Kabbalah Engine）
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              {KABBALAH_METHODOLOGY_NOTES.map((m) => (
-                <div key={m.title} className="reading-well rounded-xl p-3.5 space-y-1">
-                  <div className="text-xs font-bold text-[var(--text-main)]">{m.title}</div>
-                  <p className="text-[12px] leading-[1.75] text-[var(--text-secondary)]">{m.detail}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-        </div>
-      )}
-
-      {/* SUB-TAB 3: Interactive 3D / 2D Tree of Life with Live Tarot Spread Projection */}
-      {subTab === "interactive_tree" && (
-        <div className="space-y-4 animate-tab-enter">
-          <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
-            <div className="space-y-0.5">
-              <div className="text-xs font-bold text-[var(--text-main)] flex items-center gap-1.5">
-                <Wand2 className="w-3.5 h-3.5 tone-brand" />
-                生命之樹投影資料來源
-              </div>
-              <p className="text-[11.5px] text-[var(--text-muted)]">
-                {projectionSource === "latest_tarot" && latestTarot
-                  ? `目前投影你最近一次塔羅占卜「${latestTarot.question.slice(0, 28)}${latestTarot.question.length > 28 ? "…" : ""}」（${latestTarot.cards.length} 張牌）`
-                  : "目前投影你的本命靈魂路徑、流年路徑與主導質點"}
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setProjectionSource("natal")}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer transition-colors ${
-                  projectionSource === "natal" ? "btn-imperial" : "btn-secondary"
-                }`}
-              >
-                本命星盤投影
-              </button>
-              <button
-                type="button"
-                onClick={() => setProjectionSource("latest_tarot")}
-                disabled={!latestTarot}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer transition-colors disabled:opacity-45 ${
-                  projectionSource === "latest_tarot" ? "btn-imperial" : "btn-secondary"
-                }`}
-              >
-                {latestTarot ? `最近塔羅牌陣（${latestTarot.cards.length}張）` : "尚無塔羅抽牌紀錄"}
-              </button>
-              {onJumpTarot && (
-                <button
-                  type="button"
-                  onClick={onJumpTarot}
-                  className="px-3 py-1.5 rounded-md surface-elevated border border-[var(--border-strong)] text-xs font-semibold text-[var(--text-main)] hover:border-[var(--accent-brand)] cursor-pointer transition-colors"
-                >
-                  前往偉特塔羅抽新牌陣 →
-                </button>
-              )}
-            </div>
-          </div>
-
-          <KabbalahTreeVisualizer cards={activeProjectionCards} />
-        </div>
-      )}
-
-      {/* SUB-TAB 4: Liber 777 Reference Browser & Hebrew Gematria Lab */}
-      {subTab === "liber777_gematria" && (
-        <div className="space-y-5 animate-tab-enter">
-          {/* Interactive Hebrew / English Gematria & Atbash Calculator */}
           <section className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -982,7 +1034,6 @@ export function KabbalahStudioPage({
             )}
           </section>
 
-          {/* Liber 777 Reference Explorer */}
           <section className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -1037,7 +1088,11 @@ export function KabbalahStudioPage({
                     className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5 text-xs"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                      <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)] flex items-center gap-2">
+                        <span
+                          className="w-3 h-3 rounded-full border border-[var(--border-strong)] shrink-0"
+                          style={{ backgroundColor: s.fourScales[colorScale].hex }}
+                        />
                         {s.isHidden ? "✦" : `${s.number}.`} {s.zhName} · {s.name}（{s.hebrew} · {s.hebrewGematria}）
                       </span>
                       <span className="tag-neutral text-[10.5px] px-2 py-0.5 rounded">{s.planetOrElement}</span>
@@ -1098,10 +1153,7 @@ export function KabbalahStudioPage({
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {LURIANIC_CORE_CONCEPTS.map((c) => (
-                    <div
-                      key={c.key}
-                      className="reading-well rounded-xl p-3.5 space-y-1"
-                    >
+                    <div key={c.key} className="reading-well rounded-xl p-3.5 space-y-1">
                       <div className="font-serif-editorial font-bold text-xs sm:text-sm text-[var(--text-main)]">
                         {c.zhTitle} · {c.hebrew}（{c.term}）
                       </div>
@@ -1111,6 +1163,129 @@ export function KabbalahStudioPage({
                 </div>
               </div>
             )}
+          </section>
+        </div>
+      )}
+
+      {/* TAB 3: BEGINNER PLAIN-LANGUAGE GUIDE & 10-SEPHIROTH LIFE DECODER */}
+      {subTab === "guide" && (
+        <div className="space-y-5 animate-tab-enter">
+          <section className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)]/75">
+              <div>
+                <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)] flex items-center gap-2">
+                  <GraduationCap className="w-4 h-4 tone-brand" />
+                  卡巴拉生命之樹・新手白話入門五堂課
+                </h3>
+                <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                  不用背希伯來字母，用現代生活比喻一次弄懂生命之樹、猶太原典與黃金黎明塔羅對照。
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSubTab("tree")}
+                className="px-3 py-1.5 rounded-md btn-secondary text-xs font-semibold cursor-pointer"
+              >
+                回到生命之樹主星圖 →
+              </button>
+            </div>
+
+            <div className="space-y-3.5">
+              {KABBALAH_BEGINNER_CHAPTERS.map((ch, idx) => (
+                <article
+                  key={ch.id}
+                  className={`surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5 animate-scroll-reveal stagger-${Math.min(4, idx + 1)}`}
+                >
+                  <div className="flex flex-wrap items-baseline gap-2">
+                    <span className="font-mono text-xs font-bold tone-gold">{ch.order}</span>
+                    <h4 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
+                      {ch.title}
+                    </h4>
+                  </div>
+                  <p className="text-xs font-medium text-[var(--text-muted)]">{ch.subtitle}</p>
+                  <div className="reading-well rounded-lg px-3.5 py-2.5 text-[12.5px] leading-[1.78] text-[var(--text-main)]">
+                    <strong className="tone-gold">生活比喻：</strong>
+                    {ch.metaphor}
+                  </div>
+                  <div className="space-y-1.5 text-[13px] leading-[1.82] text-[var(--text-secondary)]">
+                    {ch.body.map((para, pIdx) => (
+                      <p key={pIdx}>{para}</p>
+                    ))}
+                  </div>
+                  <div className="text-xs font-semibold tone-brand pt-1.5 border-t border-[var(--border-subtle)]/65">
+                    ✦ 一句話重點：{ch.takeaway}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5">
+            <div>
+              <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
+                十質點＋隱秘知識（Da&apos;ath）白話生活翻譯卡
+              </h3>
+              <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                點擊任一卡片即可直接跳回「生命之樹主星圖」聚焦該質點並查看你的星盤分數。
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {SEPHIROTH_NODES.map((node) => {
+                const dec = SEPHIROTH_PLAIN_DECODER[node.id];
+                return (
+                  <button
+                    key={node.id}
+                    type="button"
+                    onClick={() => {
+                      handleSelectSephirah(node.id);
+                      setSubTab("tree");
+                    }}
+                    className="text-left surface-elevated card-interactive rounded-xl p-3.5 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] space-y-2 cursor-pointer"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)] flex items-center gap-2">
+                        <span
+                          className="w-3 h-3 rounded-full border border-[var(--border-strong)] shrink-0"
+                          style={{ backgroundColor: node.fourScales[colorScale].hex }}
+                        />
+                        {node.isHidden ? "✦" : `${node.number}.`} {node.zhName}（{node.name}）
+                      </span>
+                      <span className="pill-gold text-[10.5px]">{dec.plainRole.split("（")[0]}</span>
+                    </div>
+                    <div className="text-[11px] text-[var(--text-muted)]">
+                      掌管領域：{dec.lifeDomain} · 數秘 {node.hebrewGematria}
+                    </div>
+                    <div className="text-[12px] leading-[1.75] text-[var(--text-secondary)] space-y-1">
+                      <p>
+                        <strong className="tone-jade">平衡表現：</strong>
+                        {dec.balancedSign}
+                      </p>
+                      <p>
+                        <strong className="tone-cinnabar">失衡紅燈：</strong>
+                        {dec.imbalancedSign}
+                      </p>
+                    </div>
+                    <div className="text-[11.5px] tone-brand font-medium pt-1 border-t border-[var(--border-subtle)]/65">
+                      提問：「{dec.oneLineQuestion}」
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3">
+            <h3 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
+              演算法與典籍校驗透明說明（Verifiable Kabbalah Engine）
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {KABBALAH_METHODOLOGY_NOTES.map((m) => (
+                <div key={m.title} className="reading-well rounded-xl p-3.5 space-y-1">
+                  <div className="text-xs font-bold text-[var(--text-main)]">{m.title}</div>
+                  <p className="text-[12px] leading-[1.75] text-[var(--text-secondary)]">{m.detail}</p>
+                </div>
+              ))}
+            </div>
           </section>
         </div>
       )}
