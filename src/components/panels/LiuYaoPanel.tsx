@@ -3,8 +3,7 @@
 import { readUrlSubTab, syncUrlSubTab } from "@/lib/urlSync";
 
 import React, { useEffect, useRef, useState } from "react";
-import type { LiuYaoResult, MeihuaHexInfo, MeihuaResult } from "@/lib/types";
-import { castMeihua } from "@/lib/engines/meihuaEngine";
+import type { LiuYaoResult } from "@/lib/types";
 import {
   analyzeHexagramStructure,
   ZENGSHAN_BUYI_16_RULES,
@@ -21,92 +20,6 @@ import { LIUYAO_GODS_GUIDE, LIUYAO_RELATIVES_GUIDE } from "@/lib/plainGuides";
 import { readStorage, STORAGE_KEYS, writeStorage } from "@/lib/storage";
 import { Coins, Compass, Dices, History, RefreshCw, Shield, Sparkles } from "lucide-react";
 
-function MeihuaHexCard({
-  stageLabel,
-  stageRole,
-  hex,
-  movingLine,
-}: {
-  stageLabel: string;
-  stageRole: string;
-  hex: MeihuaHexInfo;
-  movingLine?: number;
-}) {
-  // binary is bottom-to-top index 0..5 -> render top-to-bottom (5 down to 0)
-  const bitsTopDown = [5, 4, 3, 2, 1, 0].map((idx) => ({
-    lineNum: idx + 1,
-    isYang: hex.binary[idx] === "1",
-    isMoving: movingLine === idx + 1,
-  }));
-
-  return (
-    <div className="surface-card rounded-xl p-4 space-y-3 border border-[var(--border-subtle)] flex flex-col justify-between">
-      <div className="space-y-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full pill-gold">
-            {stageLabel}
-          </span>
-          <span className="text-[11px] text-[var(--text-muted)]">{stageRole}</span>
-        </div>
-
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <div className="font-serif-editorial font-bold text-base tone-cinnabar">
-              {hex.name}
-            </div>
-            <div className="text-[11px] text-[var(--text-muted)]">{hex.fullTitle}</div>
-          </div>
-          <div className="text-right text-[11px] text-[var(--text-muted)]">
-            <div>上：{hex.upperTrigram}</div>
-            <div>下：{hex.lowerTrigram}</div>
-          </div>
-        </div>
-
-        {/* 6 Hexagram Bars */}
-        <div className="surface-elevated rounded-xl p-3 space-y-1.5">
-          {bitsTopDown.map((bar) => (
-            <div key={bar.lineNum} className="flex items-center justify-between gap-2">
-              <span className="text-[10px] font-mono text-[var(--text-muted)] w-5">
-                {bar.lineNum}爻
-              </span>
-              <div className="flex-1 flex items-center justify-center">
-                {bar.isYang ? (
-                  <div
-                    className={`w-full max-w-[120px] h-2 rounded-sm ${
-                      bar.isMoving ? "bg-[var(--accent-cinnabar)]" : "bg-[var(--accent-gold)]"
-                    }`}
-                  />
-                ) : (
-                  <div className="w-full max-w-[120px] flex justify-between gap-2">
-                    <div
-                      className={`w-[45%] h-2 rounded-sm ${
-                        bar.isMoving ? "bg-[var(--accent-cinnabar)]" : "bg-[var(--accent-gold)]"
-                      }`}
-                    />
-                    <div
-                      className={`w-[45%] h-2 rounded-sm ${
-                        bar.isMoving ? "bg-[var(--accent-cinnabar)]" : "bg-[var(--accent-gold)]"
-                      }`}
-                    />
-                  </div>
-                )}
-              </div>
-              <span className="text-[10px] font-bold w-6 text-right tone-cinnabar">
-                {bar.isMoving ? "動" : ""}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="space-y-1.5 pt-1 text-xs">
-        <p className="text-[var(--text-muted)] italic leading-relaxed">「{hex.judgement}」</p>
-        <p className="leading-relaxed text-[var(--text-main)]/92">{hex.plainAdvice}</p>
-      </div>
-    </div>
-  );
-}
-
 const SAMPLE_QUESTIONS = [
   "這筆投資或合作案近期適合進場嗎？",
   "未來三個月換跑道／轉職的發展如何？",
@@ -122,45 +35,42 @@ export function LiuYaoPanel({
   pendingCast,
   onConsumePendingCast,
   onOpenIching,
+  onOpenMeihua,
 }: {
   pendingCast?: LiuYaoHandoffPayload | null;
   onConsumePendingCast?: () => void;
   onOpenIching?: (binary: string, movingLines: number[], openModal?: boolean) => void;
+  onOpenMeihua?: () => void;
 } = {}) {
-  const [oracleMode, setOracleModeState] = useState<"liuyao" | "meihua" | "daliuren">(() =>
-    readUrlSubTab(["liuyao", "meihua", "daliuren"] as const, "liuyao")
+  const [oracleMode, setOracleModeState] = useState<"liuyao" | "daliuren">(() =>
+    readUrlSubTab(["liuyao", "daliuren"] as const, "liuyao")
   );
-  const setOracleMode = (next: "liuyao" | "meihua" | "daliuren") => {
+  const setOracleMode = (next: "liuyao" | "daliuren") => {
     setOracleModeState(next);
     syncUrlSubTab(next === "liuyao" ? null : next);
   };
+  // Gracefully redirect legacy ?tab=liuyao&sub=meihua links to the unified Meihua Yishu Studio
+  useEffect(() => {
+    if (typeof window === "undefined" || !onOpenMeihua) return;
+    const sub = new URLSearchParams(window.location.search).get("sub");
+    if (sub === "meihua") {
+      onOpenMeihua();
+    }
+  }, [onOpenMeihua]);
   const castAbortRef = useRef<AbortController | null>(null);
   useEffect(() => () => castAbortRef.current?.abort(), []);
   const [question, setQuestion] = useState(SAMPLE_QUESTIONS[0]);
   const [method, setMethod] = useState<"coins" | "numbers" | "time">("coins");
-  const [meihuaMethod, setMeihuaMethod] = useState<"time" | "numbers" | "text">("time");
   const [num1, setNum1] = useState(3);
   const [num2, setNum2] = useState(7);
   const [num3, setNum3] = useState(5);
   const [result, setResult] = useState<LiuYaoResult | null>(null);
-  const [meihuaResult, setMeihuaResult] = useState<MeihuaResult | null>(null);
   const [daliurenResult, setDaliurenResult] = useState<DaLiuRenOracleResult | null>(null);
   const [history, setHistory] = useState<LiuYaoResult[]>([]);
   const [loading, setLoading] = useState(false);
 
   const runDaLiuRen = (overrideQ?: string) => {
     setDaliurenResult(castDaLiuRenOracle(overrideQ ?? question));
-  };
-
-  const runMeihua = () => {
-    const res = castMeihua({
-      question,
-      method: meihuaMethod,
-      num1,
-      num2,
-      num3,
-    });
-    setMeihuaResult(res);
   };
 
   useEffect(() => {
@@ -225,59 +135,57 @@ export function LiuYaoPanel({
 
   return (
     <div className="space-y-5">
-      {/* Triple Eastern Oracle Mode Switcher: LiuYao | Meihua | DaLiuRen */}
-      <div className="segmented-track rounded-lg p-1 grid grid-cols-1 sm:grid-cols-3 gap-1">
-        <button
-          type="button"
-          onClick={() => setOracleMode("liuyao")}
-          className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
-            oracleMode === "liuyao"
-              ? "btn-imperial"
-              : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-          }`}
-        >
-          <Coins className="w-4 h-4 shrink-0" />
-          京房八宮六爻
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setOracleMode("meihua");
-            if (!meihuaResult) runMeihua();
-          }}
-          className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
-            oracleMode === "meihua"
-              ? "btn-imperial"
-              : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-          }`}
-        >
-          <Compass className="w-4 h-4 shrink-0" />
-          邵康節梅花易數
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setOracleMode("daliuren");
-            if (!daliurenResult) runDaLiuRen();
-          }}
-          className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
-            oracleMode === "daliuren"
-              ? "btn-imperial"
-              : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-          }`}
-        >
-          <Shield className="w-4 h-4 shrink-0" />
-          大六壬三傳十二將
-          <span
-            className={`text-[10.5px] px-1.5 py-0.5 rounded border hidden lg:inline ${
-              oracleMode === "daliuren"
-                ? "bg-white/20 text-[var(--btn-primary-text)] border-white/30"
-                : "tag-neutral"
+      {/* Dual Eastern Oracle Switcher: LiuYao | DaLiuRen + Direct Bridge to Unified Meihua Studio */}
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="segmented-track rounded-lg p-1 grid grid-cols-2 gap-1 flex-1 min-w-[260px]">
+          <button
+            type="button"
+            onClick={() => setOracleMode("liuyao")}
+            className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
+              oracleMode === "liuyao"
+                ? "btn-imperial"
+                : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
-            三式之首
-          </span>
-        </button>
+            <Coins className="w-4 h-4 shrink-0" />
+            京房八宮六爻
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setOracleMode("daliuren");
+              if (!daliurenResult) runDaLiuRen();
+            }}
+            className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
+              oracleMode === "daliuren"
+                ? "btn-imperial"
+                : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+            }`}
+          >
+            <Shield className="w-4 h-4 shrink-0" />
+            大六壬三傳十二將
+            <span
+              className={`text-[10.5px] px-1.5 py-0.5 rounded border hidden lg:inline ${
+                oracleMode === "daliuren"
+                  ? "bg-white/20 text-[var(--btn-primary-text)] border-white/30"
+                  : "tag-neutral"
+              }`}
+            >
+              三式之首
+            </span>
+          </button>
+        </div>
+        {onOpenMeihua && (
+          <button
+            type="button"
+            onClick={onOpenMeihua}
+            className="px-3.5 py-2 rounded-lg surface-card border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+            title="已整合至易經八卦工坊（含正統農曆起卦、體卦月令旺衰與測字起卦）"
+          >
+            <Compass className="w-3.5 h-3.5 tone-gold" />
+            梅花易數體用工坊 →
+          </button>
+        )}
       </div>
 
       {oracleMode === "daliuren" ? (
@@ -442,188 +350,6 @@ export function LiuYaoPanel({
                   ))}
                 </div>
               </section>
-            </div>
-          )}
-        </div>
-      ) : oracleMode === "meihua" ? (
-        <div className="space-y-5 animate-tab-enter">
-          {/* Meihua Controls */}
-          <SongFolioHero
-            eyebrow="04 · MEIHUA YISHU ORACLE"
-            sealLabel="卷十・梅花易數"
-            title="邵康節《梅花易數》先天體用速占"
-            icon={<Compass className="w-4 h-4" />}
-            subtitle="依先天八卦數（乾1兌2離3震4巽5坎6艮7坤8）自動排定體用五行、本互變三卦與白話決斷。"
-            actions={
-              <div className="flex flex-wrap items-center gap-1.5">
-                <div className="inline-flex rounded-lg p-0.5 segmented-track text-xs">
-                  {(
-                    [
-                      ["time", "時間起卦"],
-                      ["numbers", "報數起卦"],
-                      ["text", "測字心念"],
-                    ] as const
-                  ).map(([m, label]) => (
-                    <button
-                      key={m}
-                      type="button"
-                      onClick={() => setMeihuaMethod(m)}
-                      className={`px-2.5 py-1 rounded-md cursor-pointer font-semibold transition-colors ${
-                        meihuaMethod === m
-                          ? "btn-imperial"
-                          : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-                <InfoExplainer
-                  compact
-                  label="斷卦要訣"
-                  title="新手看懂「邵康節《梅花易數》體用生克速占」"
-                  summary="北宋易學宗師邵康節心易秘法：不需搖銅錢，依時間、報數或心中念頭瞬間排出「本卦→互卦→變卦」，用五行生克一眼斷吉凶。"
-                  details={[
-                    "「體卦（靜卦）」代表你自己，「用卦（動卦）」代表所問之事、對方或外境條件。",
-                    "斷卦黃金五則：用生體（大吉最省力）＞ 體用比和（順遂同頻）＞ 體克用（我方主導可成）＞ 體生用（耗神須控成本）＞ 用克體（外境施壓宜守）。",
-                    "三卦看全程：本卦＝起點現狀、互卦＝中段暗藏演變、變卦＝最終落點走向。",
-                  ]}
-                />
-              </div>
-            }
-          >
-
-            <div className="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-              {SAMPLE_QUESTIONS.map((q) => (
-                <button
-                  key={`mh-${q}`}
-                  type="button"
-                  onClick={() => setQuestion(q)}
-                  className="text-[11px] px-2.5 py-1 rounded-full surface-elevated text-[var(--text-muted)] hover:text-[var(--accent-gold)] shrink-0 cursor-pointer"
-                >
-                  範例：{q}
-                </button>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-              <div className="md:col-span-7 space-y-1">
-                <label className="text-xs text-[var(--text-muted)]">速占問題（測字模式將直接依題面文字起卦）</label>
-                <input
-                  type="text"
-                  value={question}
-                  onChange={(e) => setQuestion(e.target.value)}
-                  className="w-full rounded-xl px-3.5 py-2.5 text-sm surface-elevated focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
-                />
-              </div>
-
-              {meihuaMethod === "numbers" && (
-                <div className="md:col-span-3 grid grid-cols-3 gap-2">
-                  {[
-                    ["上卦數", num1, setNum1],
-                    ["下卦數", num2, setNum2],
-                    ["動爻數", num3, setNum3],
-                  ].map(([lbl, val, setter]) => (
-                    <div key={`mh-${lbl as string}`} className="space-y-1">
-                      <label className="text-[11px] text-[var(--text-muted)]">{lbl as string}</label>
-                      <input
-                        type="number"
-                        min={1}
-                        value={val as number}
-                        onChange={(e) => (setter as React.Dispatch<React.SetStateAction<number>>)(Number(e.target.value))}
-                        className="w-full rounded-lg px-2 py-2 text-sm surface-elevated font-mono"
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <div className={meihuaMethod === "numbers" ? "md:col-span-2" : "md:col-span-5"}>
-                <button
-                  type="button"
-                  onClick={runMeihua}
-                  className="w-full py-2.5 px-4 rounded-lg btn-imperial font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <Sparkles className="w-4 h-4" />
-                  立即梅花速占
-                </button>
-              </div>
-            </div>
-          </SongFolioHero>
-
-          {meihuaResult && (
-            <div className="space-y-4">
-              {/* Top Ti-Yong Verdict Banner */}
-              <div className="antique-frame rounded-xl p-4 sm:p-5 space-y-3.5">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
-                  <div>
-                    <div className="text-xs text-[var(--text-muted)]">
-                      {meihuaResult.methodLabel} · 動第 {meihuaResult.movingLine} 爻 · {meihuaResult.castTime}
-                    </div>
-                    <h4 className="font-serif-editorial font-bold text-base sm:text-lg tone-cinnabar mt-0.5">
-                      {meihuaResult.tiYongRelation}
-                    </h4>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-xl tone-gold">
-                      {meihuaResult.score} 分
-                    </span>
-                    <span
-                      className={`text-xs px-3 py-1 rounded-full font-bold ${
-                        meihuaResult.tendency === "大吉順遂"
-                          ? "pill-jade"
-                          : meihuaResult.tendency === "主動可成"
-                          ? "pill-gold"
-                          : meihuaResult.tendency === "耗神須控"
-                          ? "pill-indigo"
-                          : "pill-cinnabar"
-                      }`}
-                    >
-                      {meihuaResult.tendency}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                  <div className="surface-elevated rounded-xl p-3 border-l-3 border-[var(--accent-jade)]">
-                    <div className="font-bold tone-jade">體卦（代表自己）：{meihuaResult.tiTrigram}</div>
-                    <div className="text-[var(--text-muted)] mt-0.5">象意：{meihuaResult.tiImage}</div>
-                  </div>
-                  <div className="surface-elevated rounded-xl p-3 border-l-3 border-[var(--accent-gold)]">
-                    <div className="font-bold tone-gold">用卦（代表事體外境）：{meihuaResult.yongTrigram}</div>
-                    <div className="text-[var(--text-muted)] mt-0.5">象意：{meihuaResult.yongImage}</div>
-                  </div>
-                </div>
-
-                <p className="text-sm leading-relaxed surface-elevated rounded-xl p-3.5">
-                  {meihuaResult.plainVerdict}
-                </p>
-
-                <div className="text-xs p-3.5 rounded-xl border border-[var(--accent-gold)]/40 bg-[var(--accent-gold)]/8 leading-relaxed">
-                  <strong className="tone-gold">梅花行動心法：</strong>
-                  {meihuaResult.actionTip}
-                </div>
-              </div>
-
-              {/* 3-Stage Progression: 本卦 → 互卦 → 變卦 */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <MeihuaHexCard
-                  stageLabel="① 本卦"
-                  stageRole="起點與當下現狀"
-                  hex={meihuaResult.baseHex}
-                  movingLine={meihuaResult.movingLine}
-                />
-                <MeihuaHexCard
-                  stageLabel="② 互卦"
-                  stageRole="中段演變與暗藏轉折"
-                  hex={meihuaResult.mutualHex}
-                />
-                <MeihuaHexCard
-                  stageLabel="③ 變卦"
-                  stageRole="終局結果與最終走向"
-                  hex={meihuaResult.changedHex}
-                />
-              </div>
             </div>
           )}
         </div>

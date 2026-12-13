@@ -227,6 +227,9 @@ export default function HomePage() {
     movingLines: number[];
     openModal?: boolean;
   } | null>(null);
+  const [pendingIchingSubTab, setPendingIchingSubTab] = useState<
+    "bagua" | "hexagrams" | "meihua" | null
+  >(null);
   const [showConsult, setShowConsult] = useState(false);
   const [showOnboardingTour, setShowOnboardingTour] = useState(false);
   const [onboardingDismissed, setOnboardingDismissed] = useState(true);
@@ -1284,6 +1287,8 @@ export default function HomePage() {
                   onOpenFengShui={() => handleNavigate("tools")}
                   pendingInspect={pendingIchingInspect}
                   onConsumeInspect={() => setPendingIchingInspect(null)}
+                  pendingSubTab={pendingIchingSubTab}
+                  onConsumeSubTab={() => setPendingIchingSubTab(null)}
                 />
               ) : activeTab === "liuyao" ? (
                 <LiuYaoPanel
@@ -1291,6 +1296,10 @@ export default function HomePage() {
                   onConsumePendingCast={() => setPendingLiuyaoCast(null)}
                   onOpenIching={(binary, movingLines, openModal) => {
                     setPendingIchingInspect({ binary, movingLines, openModal });
+                    handleNavigate("iching");
+                  }}
+                  onOpenMeihua={() => {
+                    setPendingIchingSubTab("meihua");
                     handleNavigate("iching");
                   }}
                 />
