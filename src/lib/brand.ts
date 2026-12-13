@@ -1,5 +1,5 @@
 /**
- * MingLi Studio (天機玄樞) — Brand Identity, Philosophy & Commercial Positioning Single Source of Truth
+ * GENSHU · 天機玄樞 — Brand Identity, Philosophy, Target Audiences & Commercial Ecosystem Single Source of Truth (CIS v4.0)
  *
  * Core Philosophy:
  * Metaphysics is grounded in astronomical science and classical textual dialectics.
@@ -19,7 +19,23 @@ export interface BrandPillar {
   evidence: string;
 }
 
+export interface TargetAudienceProfile {
+  id: "explorers" | "learners" | "practitioners";
+  label: string;
+  english: string;
+  promise: string;
+  primaryModules: string[];
+}
+
+export interface CommercialStream {
+  id: "subscription" | "mentor_marketplace" | "craft_commerce" | "ip_cobranding";
+  title: string;
+  english: string;
+  summary: string;
+}
+
 export const BRAND_IDENTITY = {
+  cisVersion: "v4.0",
   zhName: "天機玄樞",
   enName: "GENSHU",
   legacyEnName: "MingLi Studio",
@@ -42,6 +58,70 @@ export const BRAND_IDENTITY = {
     description:
       "就像精密儀器附帶原廠手冊：了解自己的硬體特性（天賦強項）、最佳運行環境（喜用與節奏）、過熱警訊（壓力盲點）與升級路徑（心靈修煉），你才能用最省力、最清醒的方式駕馭人生。",
   },
+  targetAudiences: [
+    {
+      id: "explorers",
+      label: "大眾自我探索者",
+      english: "Everyday Explorers",
+      promise: "透過總論一頁讀懂原廠設定，輕鬆成為朋友聚會與 Threads 社群交流的深度談資。",
+      primaryModules: ["全盤總覽", "雙人合盤", "社群金句卡", "開運小工具"],
+    },
+    {
+      id: "learners",
+      label: "命理愛好者與自學者",
+      english: "Enthusiasts & Learners",
+      promise: "作為互動式東西命理百科全書，以白話對照古籍原義，建立理性且具教育意義的命理素養。",
+      primaryModules: ["東西十脈專館", "47 座原典百科", "白話導覽卡", "十脈交叉驗證"],
+    },
+    {
+      id: "practitioners",
+      label: "專業命理師與諮詢顧問",
+      english: "Practitioners & Mentors",
+      promise: "以確定性天文排盤、原典證據鏈與署名命書匯出放大專業價值，並銜接認證導師媒合生態。",
+      primaryModules: ["專業工作台", "客戶命造金庫", "顧問報告匯出", "認證導師專區"],
+    },
+  ] as TargetAudienceProfile[],
+  usageScenarios: [
+    "朋友聚會交流：即時互查八字、紫微、星盤與人類圖異同，自然開啟高品質對話",
+    "Threads／IG 社群話題：一鍵匯出宋版命格金句卡與開運鎖屏，切入命理流行討論串",
+    "古典自學百科：白話轉譯搭配 47 座古籍原典，系統化理解東西方命理邏輯",
+    "高流量命理小工具：水晶手串配珠、符印鎖屏與微刺青、新生兒命名與專屬擇吉",
+    "命理師實務工具：高效率排盤、三脈合盤與專業顧問報告交付",
+  ],
+  voiceGuidelines: {
+    persona: "當代策展人 × 溫潤學者 × 專業顧問",
+    principles: [
+      "白話精準：每個專業術語皆附現代生活轉譯",
+      "客觀理性：使用傾向、節奏、張力與建議配置，絕不使用宿命恐嚇語彙",
+      "證據透明：所有論斷可追溯至星曆度數、五行四參合或古籍出處",
+    ],
+  },
+  commercialEcosystem: [
+    {
+      id: "subscription",
+      title: "分級內容訂閱制",
+      english: "Freemium × Subscription",
+      summary: "總論、基礎排盤與趣味小工具免費引流；深層原典解讀、流年 K 線與專業工作台採 Pro／Master 訂閱制解鎖（純確定性引擎，暫停 LLM 問事）。",
+    },
+    {
+      id: "mentor_marketplace",
+      title: "認證命理導師媒合網",
+      english: "Verified Mentor Marketplace",
+      summary: "類似家教網的分門別類專家媒合模式，將有深度決策需求的使用者精準導流至各流派付費認證導師。",
+    },
+    {
+      id: "craft_commerce",
+      title: "造物小工具 × 實體電商",
+      english: "Tool-to-Commerce",
+      summary: "由水晶手串、符印鎖屏與康熙命名工坊自然延伸至天然礦石客製手串、開運印章與精裝實體命書販售。",
+    },
+    {
+      id: "ip_cobranding",
+      title: "IP 名人聯名與原生策展廣告",
+      english: "Native IP Co-Branding",
+      summary: "遵循 CIS v4.0 畫廊書腰規範，於章節分隔與小工具結果頁置入聯名橫幅與限定主題企劃，維持高質感品牌調性。",
+    },
+  ] as CommercialStream[],
   pillars: [
     {
       id: "science",
@@ -81,7 +161,7 @@ export const BRAND_IDENTITY = {
   ] as BrandPillar[],
   commercialStandards: [
     "隱私優先：生辰與客戶檔案 100% 採本機 IndexedDB 雙軌加密留存，免註冊不外流",
-    "雙軌定位：同時滿足「大眾自我探索（白話模式）」與「專業命理／諮詢師（專業工作台）」",
+    "三層受眾：同步服務大眾自我探索、命理百科自學者與專業命理顧問工作台",
     "透明合規：明確標示天文演算法邊界、未知時辰降權機制與理性決策免責聲明",
   ],
 } as const;

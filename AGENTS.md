@@ -1,8 +1,8 @@
-# AGENTS.md — AI Coding Agent & Automation Contract
+# AGENTS.md — AI Coding Agent & Brand Consistency Contract (CIS v4.0)
 
-This repository (**MingLi Studio / 天機玄樞**) is a deterministic, zero-external-database East-West metaphysics platform built with **Next.js 16 (App Router + Turbopack)**, **React 19**, **TypeScript 5.8 (`strict: true`)**, and **Tailwind CSS v4.3**.
+This repository (**GENSHU · 天機玄樞**, repo `mingli-studio`) is a **zero-LLM, deterministic** East-West metaphysics, classical encyclopedia, and lifestyle studio platform built with **Next.js 16 (App Router + Turbopack)**, **React 19**, **TypeScript 5.8 (`strict: true`)**, and **Tailwind CSS v4.3**.
 
-Read this file together with [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`CONTRIBUTING.md`](./CONTRIBUTING.md), and [`skills/mingli-unified/SKILL.md`](./skills/mingli-unified/SKILL.md) before modifying code.
+Read this contract together with [`BRAND_CIS.md`](./BRAND_CIS.md), [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`CONTRIBUTING.md`](./CONTRIBUTING.md), and [`skills/mingli-unified/SKILL.md`](./skills/mingli-unified/SKILL.md) before modifying code.
 
 ---
 
@@ -10,39 +10,56 @@ Read this file together with [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`CONTRIBUT
 - **Required Runtime**: **Node.js >= 22.0.0** (required for `node --experimental-strip-types` in `scripts/test-engines.mjs` and `@tailwindcss/oxide`).
 - **Mandatory Gate Before Finishing Any Code Change**:
   ```bash
-  npm run verify   # Runs: kb:audit (44 DBs) -> test:engines (35/35) -> tsc --noEmit
+  npm run verify   # Runs: kb:audit (47 DBs) -> test:engines (42/42) -> tsc --noEmit
   npm run build    # Full Next.js production build & route bundle verification
   ```
-- **Weekly Automated KB Sync**: `npm run kb:sync` regenerates `src/lib/data/githubResearchCatalog.generated.ts` and `src/lib/data/kbManifest.generated.ts` from live GitHub API metadata (88 curated repos + filtered discovery). **Never hand-edit `*.generated.ts`** — add new curated repos to `CURATED_REPOS` in `scripts/sync-knowledge-db.mjs` instead.
+- **Weekly Automated KB Sync**: `npm run kb:sync` regenerates `src/lib/data/githubResearchCatalog.generated.ts` and `src/lib/data/kbManifest.generated.ts`. **Never hand-edit `*.generated.ts`** — add new curated repos to `CURATED_REPOS` in `scripts/sync-knowledge-db.mjs` instead.
 
-## 2. Core Engineering Invariants
-1. **Deterministic Calculation First**:
-   - All math/astronomy/chart logic in `src/lib/engines/` must be pure, deterministic, and offline-capable (no network calls inside engines).
-   - Narrative variation must use deterministic hashing (e.g., FNV-1a `pickNarrativeVariant` / `pickEditorialVoice` / `pickVernacularVariant`), never `Math.random()` inside chart synthesis.
-2. **Output Quality & Editorial Tone**:
-   - **Zero Double Punctuation**: Avoid emitting `。。` in generated strings (asserted by test 10).
-   - **Anti-Boilerplate & Anti-Determinism**: Cross-chart outputs must reflect actual chart inputs (asserted by tests 16, 21, 23, 24, 29, 31).
-   - **Editorial Tone**: Keep user-facing copy warm, balanced, and natural rather than robotic or template-like.
-3. **Client Bundle Hygiene**:
-   - Do **not** statically import large `src/lib/data/*` files into `"use client"` components when data can be computed in `/api/analyze` or queried via `GET /api/kb` (enforced for `GlossaryModal.tsx` by test 32). Use `import type` for shared payload types (`src/lib/kbApiTypes.ts`).
-   - Heavy secondary tabs, 3D canvases, studios, and modals should be wrapped in `next/dynamic(..., { ssr: false })`.
-4. **Font Loading Stability**:
-   - Keep `Inter` in `next/font/google`, and keep `Noto Sans TC` / `Noto Serif TC` loaded via Google Fonts CSS2 `<link>` in `src/app/layout.tsx` (do not revert CJK fonts to `next/font/google`, which causes intermittent webpack loader crashes in CI).
-5. **Dual Theme & Accessibility**:
-   - Prefer semantic CSS variables from `src/app/globals.css` (`--bg-page`, `--bg-card`, `--text-main`, `--text-muted`, `--accent-gold`, `--accent-cinnabar`, `--accent-indigo`, etc.) so both **月白宣紙** (light) and **玄玉夜覽** (`.theme-ink` dark) maintain clear contrast.
-   - Preserve `:focus-visible`, `aria-current`, and `prefers-reduced-motion` safeguards.
-6. **Local-First Privacy & API Safety**:
-   - Never persist personal birth inputs on the server; client persistence belongs in `src/lib/storage.ts` + `src/lib/vaultDB.ts`.
-   - Every API route must validate inputs (HTTP `400` on bad payloads) and wrap any outbound `fetch` with `AbortSignal.timeout(...)`.
+---
 
-## 3. Change Routing Map
+## 2. Product Direction & Commercialization Invariants
+1. **Pure Deterministic Core — No New LLM / AI Chat Wrappers**:
+   - The product strategy explicitly **sunsets 「天機問事」 and external LLM API integration (`OPENAI_API_KEY`)** in favor of 100% deterministic astronomical calculations, 47 classical canon DBs, and future human mentor handoffs.
+   - Do **not** introduce new LLM/chatbot dependencies or unverified generative copy into core reading flows.
+2. **Three-TA & Six-Scenario Product Fit**:
+   - Every UI change must serve at least one of the 3 official TAs defined in `src/lib/brand.ts` & `BRAND_CIS.md`:
+     1. **Everyday Explorers** (clear `overview`, social/Threads shareability, fun mini-tools).
+     2. **Enthusiasts & Learners** (plain-language + classical-text side-by-side encyclopedia education).
+     3. **Practitioners & Mentors** (multi-profile vault, cross-verification evidence, professional export, future Mentor Marketplace).
+3. **6-Layer × 19-Page Information Architecture**:
+   - Preserve the strictly disjoint 5-slot mobile bottom dock + drawer partition covering all 19 canonical pages (enforced by Test #28).
+4. **Commercialization & Co-Branding Readiness**:
+   - Keep subscription paywall gating cleanly centralized in `src/lib/entitlements.ts`.
+   - Any future IP/celebrity co-branding banner or mentor/commerce card must strictly follow the **Gallery Exhibition Belly-Band** rules in `BRAND_CIS.md` §3.2 (no intrusive popups, no rainbow hues, no drop shadows).
+
+---
+
+## 3. Core Engineering & CIS v4.0 Invariants
+1. **CIS v4.0 Single-Source-of-Truth Visual Purity**:
+   - Always use semantic CSS variables from `src/app/globals.css` and `src/lib/palette.ts` (`#e3dcd0` Yang canvas / `#11100e` Yin canvas, `#3c6e67` Ru-Ware Celadon brand accent, Song Five-Kiln `WUXING_SONG_GLAZE`).
+   - **Never** hardcode Tailwind rainbow palette classes (`bg-amber-*`, `text-emerald-*`, `border-rose-*`, etc.) or introduce heavy drop shadows (`--shadow-card: none`). Enforced by Test #35.
+   - **Never** reintroduce stale brand strings (`MingLi Studio`, `AI 命理`, fatalistic/fear-mongering copy, or internal changelog/version wording inside user-facing UI). Enforced by Tests #23, #25, #35.
+2. **East × West Balanced Typography Stability**:
+   - Keep `Inter`, `Cormorant Garamond` (`--font-latin-serif`), and `Cinzel` (`--font-latin-display`) in `next/font/google`, and keep `Noto Sans TC` / `Noto Serif TC` loaded via Google Fonts CSS2 `<link>` in `src/app/layout.tsx` (do not move CJK fonts into `next/font/google`).
+3. **Deterministic Calculation & Anti-Boilerplate**:
+   - All logic in `src/lib/engines/` must be pure, deterministic, and offline-capable (no network calls or `Math.random()` inside chart synthesis).
+   - Avoid emitting `。。` (Test #10) and ensure cross-chart outputs vary genuinely with birth inputs (Tests #16, #21, #23, #24, #29, #31, #36).
+4. **Client Bundle Hygiene**:
+   - Do **not** statically import large `src/lib/data/*` files into `"use client"` components when data can be served via `/api/analyze` or `GET /api/kb` (Test #32).
+   - Wrap heavy secondary tabs, 3D canvases, studios, and modals in `next/dynamic(..., { ssr: false })`.
+5. **Local-First Privacy & API Safety**:
+   - Never persist personal birth inputs on the server without explicit future account auth; client persistence belongs in `src/lib/storage.ts` + `src/lib/vaultDB.ts`.
+   - Every API route must validate inputs (`400` on invalid payloads) and wrap outbound `fetch` with `AbortSignal.timeout(...)`.
+
+---
+
+## 4. Change Routing Map
 | Task | Primary Files | Required Follow-Up |
 | :--- | :--- | :--- |
 | Add/modify metaphysics engine rule | `src/lib/engines/<system>Engine.ts` | Add/update assertion in `scripts/test-engines.mjs` |
-| Expand classical canon / narrative DB | `src/lib/data/<domain>DB.ts` | Register in `unifiedKnowledgeRegistry.ts` + verify `npm run kb:audit` |
-| Add GitHub research repos | `scripts/sync-knowledge-db.mjs` (`CURATED_REPOS`) | Run `npm run kb:sync` (never hand-edit `*.generated.ts`) |
-| Expand plain-language / glossary terms | `src/lib/plainGuides.ts`, `src/lib/glossary.ts` | Check for duplicate object keys via `npm run typecheck` |
-| Add/modify UI panel or sub-studio | `src/components/panels/` | Lazy-load heavy sub-views with `next/dynamic`; verify Day & Night CSS vars |
-| Modify brand / conventions / MCP tools | `src/lib/brand.ts`, `src/lib/conventions.ts`, `src/lib/mcp/manifest.ts` | Verify tests 25–27, 30 & sync `/api/mcp` / `/api/health` |
-| Add/modify API endpoint | `src/app/api/<route>/route.ts` | Validate payload (`400` on bad input) + update `ARCHITECTURE.md` API table |
-| Update project architecture or release | `CHANGELOG.md`, `ARCHITECTURE.md`, `README.md`, `skills/mingli-unified/SKILL.md` | Keep counts aligned with `kbManifest.generated.ts` |
+| Expand classical canon / narrative DB | `src/lib/data/<domain>DB.ts` | Register in `unifiedKnowledgeRegistry.ts` + run `npm run kb:audit` |
+| Update brand, TA, CIS tokens or palette | `src/lib/brand.ts`, `src/lib/palette.ts`, `src/app/globals.css`, `BRAND_CIS.md` | Sync `layout.tsx`, `manifest.webmanifest`, `offline.html`, `opengraph-image.tsx` + verify Test #35 |
+| Add/modify UI panel or Layer 06 studio | `src/components/panels/` | Lazy-load via `next/dynamic`; use `SongFolioHero` + semantic tokens; verify Yang & Yin |
+| Update navigation / 6-layer IA | `src/components/layout/MobileBottomNav.tsx`, `src/app/page.tsx` | Keep 5-slot dock strictly disjoint across all 19 pages (Test #28) |
+| Update entitlements / commercialization | `src/lib/entitlements.ts`, `src/app/api/checkout/route.ts` | Keep Free vs Pro vs Master boundaries clear and testable |
+| Update docs or release notes | `README.md`, `BRAND_CIS.md`, `ARCHITECTURE.md`, `AGENTS.md`, `CHANGELOG.md` | Keep counts aligned with `kbManifest.generated.ts` (47 DBs, 42 tests) |

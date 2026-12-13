@@ -1,50 +1,59 @@
 # GENSHU · 天機玄樞
 
-**人類原廠使用說明書｜東西十脈科學與古典交叉論證商業平台**  
+**人類原廠使用說明書｜東西十脈科學與古典交叉論證平台**  
 *The Human Operating Manual — East-West Scientific & Classical Synthesis*
 
-> **品牌核心宗旨**：命理不是宿命論的劇本，而是一本結合**天文曆法科學**與**千年古典實證**的「人類出廠使用說明書」。天機玄樞（**GENSHU**）將東方五脈與西方五脈置於同一套確定性運算座標中——透過比較東西方體系的**共通之處（原廠核心天賦）**與**矛盾張力（內在成長與心靈修煉題）**，幫助使用者更客觀地認識出廠設定、提升自我覺察與心靈層次。
+> **品牌核心宗旨**：命理不是宿命論的劇本，而是一本結合**天文曆法科學**與**千年古典實證**的「人類出廠使用說明書」。**GENSHU · 天機玄樞**將東方五脈與西方五脈置於同一套確定性運算座標中——透過比較東西方體系的**共通之處（原廠核心天賦）**與**矛盾張力（內在成長與心靈修煉題）**，兼顧大眾自我探索、命理百科教育與專業命理師實務價值。
 
-> **文件與工程規範中心**：[品牌企業識別系統 (`BRAND_CIS.md`)](./BRAND_CIS.md) ｜ [系統架構白皮書 (`ARCHITECTURE.md`)](./ARCHITECTURE.md) ｜ [工程協作規範 (`CONTRIBUTING.md`)](./CONTRIBUTING.md) ｜ [AI 代理契約 (`AGENTS.md`)](./AGENTS.md) ｜ [版本更新日誌 (`CHANGELOG.md`)](./CHANGELOG.md) ｜ [環境變數範本 (`.env.example`)](./.env.example) ｜ [核心 Skill (`SKILL.md`)](./skills/mingli-unified/SKILL.md)
-
----
-
-## 品牌四大支柱（Brand Pillars）
-
-1. **天文曆法與確定性演算法（Astronomical Precision）**：採用秒級天文真太陽時（均時差 EoT）、台灣／中國大陸歷史夏令時自動校準、NASA VSOP87 星曆與牛頓迭代 88° 太陽弧，相同生辰 100% 重現一致盤面，零隨機話術。
-2. **44 座歷代典籍原義考證（Classical Dialectics）**：結構化收錄《窮通寶鑑》《滴天髓》《三命通會》《紫微斗數全書》《周易》《增刪卜易》《Liber 777》等 44 座原典與白話敘事庫，每條判斷皆可追溯盤面證據鏈。
-3. **東西十脈共通 × 矛盾交叉論證（East-West Comparison）**：東方五脈（八字、紫微、姓名、奇門、風水）與西方五脈（星盤、人類圖、塔羅、印度月宿、靈數盧恩）於六大人生維度同台計分，同步揭露「高共識天賦」與「跨派別分歧修煉場」。
-4. **人類原廠使用說明書（Human Operating Manual）**：將專業命理轉譯為「出廠硬體規格、最佳運行環境、過熱警訊排錯、東西共通與矛盾修煉題」，堅持反宿命論、反恐嚇語彙稽核。
+> **文件與規範中心**：[品牌識別系統 (`BRAND_CIS.md`)](./BRAND_CIS.md) ｜ [系統與商業架構白皮書 (`ARCHITECTURE.md`)](./ARCHITECTURE.md) ｜ [工程協作規範 (`CONTRIBUTING.md`)](./CONTRIBUTING.md) ｜ [AI 代理契約 (`AGENTS.md`)](./AGENTS.md) ｜ [版本更新日誌 (`CHANGELOG.md`)](./CHANGELOG.md) ｜ [環境變數範本 (`.env.example`)](./.env.example) ｜ [核心 Skill (`SKILL.md`)](./skills/mingli-unified/SKILL.md)
 
 ---
 
-## 東西十脈引擎與核心模組總覽
+## 目標受眾與核心使用場景（TA & Use Cases）
 
-| 命理體系 | 核心演算法與典籍資料庫 | 模組路徑 |
+| 目標受眾（TA） | 核心價值定位 | 代表使用場景 |
 | :--- | :--- | :--- |
-| **子平八字（九典精批）** | 秒級真太陽時＋歷史 DST 校正、《子平真詮》透干取格、《窮通寶鑑》120 調候、《三命通會》120 日時、《滴天髓》、40 神煞原典、袁天罡男女稱骨、45 年運勢 K 線 | `src/lib/engines/baziEngine.ts`<br>`src/lib/data/baziSixtyJiazi.ts` |
-| **紫微斗數（南北合參）** | `iztro` 十二宮三方四正、空宮借星標記、北派 48 條飛星四化因果鏈、本命×大限×流年化忌疊沖、36 條古賦與 70 條宮星白話庫 | `src/lib/engines/ziweiEngine.ts`<br>`src/lib/data/ziweiSynthesisDB.ts` |
-| **西洋占星・七政四餘・ACG** | NASA VSOP87 星曆、36 黃道十度、15 貝赫尼亞恆星、希臘歲運、七政四餘二十八宿、全球 23 城地理占星（ACG）與印度 27 月宿／Vimshottari 大運 | `src/lib/engines/natalChartEngine.ts`<br>`src/lib/engines/qizhengAndAcgEngine.ts` |
-| **人類圖 × 基因天命** | 官方 `302.25°` Rave I-Ching 輪盤、牛頓迭代 88° 設計日、四箭頭生活變數（PHS／環境／視角／動機）、36 通道與 64 閘門三階頻率光譜 | `src/lib/engines/humanDesignEngine.ts`<br>`src/lib/data/geneKeys64DB.ts` |
-| **偉特塔羅 × 3D 卡巴拉** | 78 張 1910 原典正逆位全庫、實圖三軸牌面互動、榮格光明／陰影雙面原型、10 大牌陣與 3D 卡巴拉生命之樹（Liber 777 × Gematria） | `src/lib/engines/tarotEngine.ts`<br>`src/components/panels/KabbalahTreeVisualizer.tsx` |
-| **北歐盧恩 × 手串刺青工坊** | 24 枚古弗薩克符文（15 可逆／9 對稱）、Bindrune 合體符、生命靈數四大高峰與業力債、五行 × Liber 777 水晶手串配珠計算 | `src/lib/engines/runesEngine.ts`<br>`src/lib/engines/bindruneEngine.ts` |
-| **京房六爻・梅花・大六壬** | 銅錢／報數／時間起卦、納甲六親六神、《周易》64 卦大象傳、《增刪卜易》16 鐵律、邵康節梅花易數與《大六壬指南》三傳 | `src/lib/engines/liuyaoEngine.ts`<br>`src/lib/data/daliurenCanonDB.ts` |
-| **奇門遁甲與玄空陽宅羅盤** | 拆補定局時家轉盤奇門（81 剋應格局）、下元九運 24 山玄空 45 雙星、易經陽宅 64 卦名位診斷與手機羅盤 Live HUD | `src/lib/engines/qimenLiveEngine.ts`<br>`src/lib/engines/yangzhaiGuaEngine.ts` |
-| **東西三脈深度合盤工作台** | 八字喜用互補 × 10 天干 × 12 地支夫妻宮 × 紫微 48 宮四化互飛 × 西洋七星 28 組比較盤、全維度／伴侶／事業三視角獨立計分與常態校準模型 | `src/lib/data/compatibilityNarrativeDB.ts`<br>`src/components/panels/CompatibilityStudioPanel.tsx` |
-| **人類原廠手冊・十脈驗證・MCP** | 人類原廠使用說明書（`HumanManualCard`）、八字四參合定用（`BAZI_SIHE`）、6×10 交叉驗證熱力矩陣、盤面證據鏈、MCP 2026 統一端點（`/api/mcp`）、健康檢查（`/api/health`）與伺服器典籍 API（`/api/kb`） | `src/lib/brand.ts`<br>`src/lib/mcp/manifest.ts` |
+| **一般大眾自我探索者** | 看「總論」即刻讀懂原廠設定，零門檻了解自身性格與運勢節奏 | 朋友聚會互相交流東西方命理、Threads／IG 命理金句卡分享、趣味開運小工具 |
+| **命理愛好者與學習者** | 互動式「東西十脈百科全書」，透過白話轉譯理解古典原義與流派差異 | 47 座古籍原典速查（⌘K）、白話導覽自學、東西方共通與分歧對照研究 |
+| **專業命理師與諮詢顧問** | 零誤差天文確定性排盤、跨派交叉證據鏈與高附加價值客戶服務工具 | 多檔案命造金庫、顧問級命書報告匯出、未來「認證命理導師媒合網」入駐接案 |
 
 ---
 
-## 商業化產品矩陣與技術架構
+## 六層十九卷產品架構（6 Layers × 19 Pages）
 
-| 方案分級 | 目標受眾 | 核心商業價值 |
+| 層級 | 模組定位 | 包含頁面與核心功能 |
 | :--- | :--- | :--- |
-| **探索入門版（Free）** | 大眾自我探索者 | 人類原廠出廠規格卡、全盤總論、東西十脈排盤、前 3 維交叉驗證、44 座原典速查（⌘K） |
-| **深度覺察版（Pro）** | 面對職涯／財務／關係轉折的個人用戶 | 完整 6 維東西共通與矛盾論證、三年戰略藍圖、45 年運勢 K 線、三脈深度合盤、7 日擇吉與無限問事 |
-| **顧問旗艦版（Master）** | 命理師、諮詢師、心靈教練與工作室 | 專業工作台模式、客戶命造 CRM、自訂工作室署名 PDF、Markdown／JSON 命書匯出與商業 API 擴充 |
+| **01 · 總論層** | 大眾入門與原廠說明書 | 全盤總覽（`overview`）、個人六大專論檔案（`personal`） |
+| **02 · 論證層** | 跨派交叉驗證與決策時機 | 東西十脈 6×10 交叉驗證（`cross`）、45 年運勢 K 線（`kline`）、東西三脈雙人合盤（`compat`）、專屬黃曆擇吉（`timing`） |
+| **03 · 東方五脈** | 華夏古典實證與術數專館 | 子平八字（`bazi`）、紫微斗數（`ziwei`）、易經八卦×梅花易數（`iching`）、奇門遁甲×大六壬（`qimen`）、京房六爻（`liuyao`）、玄空飛星風水（`fengshui`） |
+| **04 · 西方五脈** | 西洋星曆、原型與神秘學 | NASA 西洋星盤×七政四餘×ACG（`astro`）、人類圖×基因天命（`hd`）、78 張實圖偉特塔羅（`tarot`）、3D 卡巴拉生命之樹（`kabbalah`）、北歐盧恩×畢達哥拉斯靈數（`runes`） |
+| **05 · 典籍檢索** | 百科教育與工具總覽 | 全站 47 座古籍原典百科速查（⌘K）、全卷工坊總覽（`tools`） |
+| **06 · 命理小工具** | 高流量造物工坊與電商入口 | 開運水晶手串工坊（`crystal`）、東西合璧符印鎖屏與微刺青工坊（`bindrune`）、康熙五格與新生兒命名工坊（`naming`） |
 
-- **技術棧**：Next.js `16.5.1`（Turbopack）+ React `19` + TypeScript + Tailwind CSS `4.3` + Framer Motion `15`。
-- **隱私與合規**：本機 `IndexedDB + localStorage` 雙軌加密留存，免註冊不外流；內建 Stripe／綠界 ECPay／Binance Pay 結帳端點與反宿命論免責條款。
+---
+
+## 商業模式與平台演進藍圖（Commercial Ecosystem）
+
+平台已確立**「純確定性引擎優先、暫時移除 AI 天機問事／LLM 串接」**之產品策略，聚焦於高信任度的古典原典運算與多元變現閉環：
+
+1. **分級內容訂閱制（Freemium × Subscription）**
+   - **免費探索層（Free）**：開放「全盤總論、基礎十脈排盤、朋友合盤基礎摘要、Threads 社群分享卡、基礎小工具預覽」，最大化自然流量與口碑傳播。
+   - **進階訂閱層（Pro / Master）**：解鎖全 19 卷深層原典解讀、完整 6×10 交叉論證、45 年 K 線與流年細批、高解析鎖屏／命名 PK 完整匯出，以及命理師專用客戶金庫與署名報告。
+2. **認證命理導師媒合網（Mentor Marketplace，家教網模式）**
+   - 當使用者閱讀總論或遭遇重大人生決策需要真人深度對談時，自然導流至站內「認證導師專區」——依專長流派（八字、紫微、西洋占星、塔羅、人類圖、姓名擇日等）分類媒合付費諮詢，平台提供預約分潤與標準化排盤底稿。
+3. **命理小工具 × 實體電商（Tool-to-Commerce）**
+   - 將高流量工坊直接串聯實體選物與客製化商品：開運水晶手串實物訂製、符印雕刻飾品／手機殼、新生兒精裝命名冊與實體典藏命書。
+4. **IP 名人聯名與原生策展廣告（Native IP Co-Branding）**
+   - 依循 `BRAND_CIS.md` 畫廊書腰規範，於章節分隔與小工具結果頁提供不破壞宋代侘寂美學的原生 IP 聯名橫幅與限定主題（如名人聯名符印、聯名水晶配色、專欄合作）。
+
+---
+
+## 技術規格與品質稽核（CIS v4.0）
+
+- **技術棧**：Next.js `16.5.1`（Turbopack）+ React `19` + TypeScript `5.8`（`strict: true`）+ Tailwind CSS `4.3` + Framer Motion `15`。
+- **確定性引擎核心**：零外部資料庫依賴、零 LLM 幻覺風險；內建 **47 座古典原典與敘事資料庫（1,517 KB / 23,071 行）** 與 **42 項確定性回歸與品牌 CIS 自動化測試**。
+- **視覺規範**：**CIS v4.0** 宋代汝窯天青 × 日式侘寂四階古宣／松煙雙極系統（`Cinzel` + `Cormorant Garamond` + `Noto Serif TC` 東西平衡字體）。
+- **隱私優先**：生辰與客戶檔案採本機 `IndexedDB + localStorage` 雙軌留存，免註冊即可完整體驗。
 
 ---
 
@@ -55,17 +64,17 @@
 npm ci
 npm run dev
 
-# 2. 必跑驗證閘門（44 座典籍稽核 + 35 項確定性回歸測試 + TypeScript 嚴格檢查）
+# 2. 必跑驗證閘門（47 座典籍稽核 + 42 項確定性與 CIS 回歸測試 + TypeScript 嚴格檢查）
 npm run verify
 
 # 3. 正式環境建置
 npm run build
 ```
 
-### 一鍵部署至 Vercel
-前往 [vercel.com/new](https://vercel.com/new) 匯入 `AioliaKnight/mingli-studio` 儲存庫即可完成自動部署（Vercel Node.js 版本建議設為 `22.x`）。
+### 部署至 Vercel
+前往 [vercel.com/new](https://vercel.com/new) 匯入 `AioliaKnight/mingli-studio` 即可自動部署（Node.js 版本請設為 `22.x`）。
 
-#### 商業環境變數（Vercel Project Settings → Environment Variables）
-- `NEXT_PUBLIC_PAYWALL_MODE=enforced`（啟用正式收費攔截；未設定時為商業演示沙盒模式）
-- `OPENAI_API_KEY`（選填：啟用「天機問事顧問」LLM 增強回答）
-- `STRIPE_SECRET_KEY` / `ECPAY_MERCHANT_ID` / `BINANCE_PAY_API_KEY`（接入正式金流）
+#### 商業環境變數
+- `NEXT_PUBLIC_PAYWALL_MODE=enforced`（啟用正式訂閱制分級攔截；未設定時為完整體驗／商業演示模式）
+- `STRIPE_SECRET_KEY` / `ECPAY_MERCHANT_ID` / `BINANCE_PAY_API_KEY`（接入正式訂閱與電商金流）
+- *(註：`OPENAI_API_KEY` 與「天機問事」LLM 串接已列為暫時停用／下線項目，核心產品全面回歸純確定性天文與古典原典推演。)*

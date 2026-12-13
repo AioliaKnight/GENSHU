@@ -1,106 +1,125 @@
-# ARCHITECTURE.md — GENSHU · 天機玄樞 系統架構白皮書
+# ARCHITECTURE.md — GENSHU · 天機玄樞 系統與商業生態架構白皮書
 
-本文件為 `mingli-studio`（品牌名 **GENSHU · 天機玄樞**，視覺規範見 [`BRAND_CIS.md`](./BRAND_CIS.md)）的權威技術架構參考，涵蓋系統資料流、目錄地圖、API / MCP 契約、44 座典籍資料庫分域（共 46 檔）、本機隱私金庫、效能邊界與演進路線。
+本文件為 **GENSHU · 天機玄樞**（視覺與品牌規範見 [`BRAND_CIS.md`](./BRAND_CIS.md)）之權威技術與產品架構白皮書，涵蓋現行 **6 層 19 頁確定性核心**、**47 座典籍資料庫（1,517 KB）**、本機隱私金庫、以及走向正式商業化之 **訂閱分級、認證導師媒合網、小工具電商與 IP 聯名原生廣告架構**。
 
-## 1. 高階系統架構與資料流
+---
+
+## 1. 高階系統與商業生態架構圖
 
 ```mermaid
 flowchart TB
-  subgraph Client["Browser / PWA Client (React 19 + Framer Motion)"]
-    Shell["src/app/page.tsx\n輕量殼層 + 四層導覽 + 生辰表單"]
-    Panels["35 Panel Files (next/dynamic 懶載入)\n總論 / 十脈驗證 / 八字 / 紫微 / 星盤 / 人類圖 / 塔羅盧恩 / 六爻 / 合盤風水"]
-    Glossary["GlossaryModal (按需請求 /api/kb)\n零靜態典籍打包 + 10 百科分頁 + 金庫管理"]
+  subgraph Client["Browser / PWA Client (Next.js 16 + React 19 + CIS v4.0)"]
+    Shell["src/app/page.tsx\n6 層 19 頁導覽 · 雙層子目錄 · 統一日期時間生辰表單"]
+    Layer12["Layer 01–02 總論與論證\n全盤總論 / 個人專論 / 十脈 6×10 驗證 / 45 年 K 線 / 三脈合盤 / 專屬擇吉"]
+    Layer34["Layer 03–04 東西十脈專館\n八字 / 紫微 / 易經梅花 / 奇門六壬 / 六爻 / 風水 / 星盤ACG / 人類圖 / 塔羅 / 卡巴拉 / 盧恩靈數"]
+    Layer6["Layer 06 命理小工具（高流量與電商漏斗）\n開運水晶手串 / 符印鎖屏×微刺青 / 康熙五格命名工坊"]
+    Glossary["GlossaryModal (按需請求 /api/kb)\n47 座典籍互動百科 · 白話教育轉譯 · 命造金庫"]
     Vault["Hybrid Local Vault\nstorage.ts + vaultDB.ts\n(IndexedDB + localStorage + BroadcastChannel)"]
-    SW["PWA Service Worker v5 (public/sw.js)\nNo-Store Nav + Chunk 自癒 + /api/kb SWR + offline.html"]
   end
 
-  subgraph Server["Next.js 16 (Turbopack) App Router API (Vercel Serverless, hkg1)"]
-    API_Analyze["POST /api/analyze\n十脈統合排盤 + 6×10 交叉驗證 + 四參合定用"]
-    API_Consult["POST /api/consult\n九脈問事引擎 + 選填 OpenAI (12s Timeout)"]
-    API_KB["GET /api/kb\n典籍全文檢索 + 分區／書目按需讀取 (CDN Cache)"]
+  subgraph CoreAPI["Deterministic Core API (Zero-LLM · Vercel Serverless)"]
+    API_Analyze["POST /api/analyze\n東西十脈確定性排盤 + 四參合定用 + 6×10 論證"]
+    API_KB["GET /api/kb\n47 座典籍檢索與百科分區快取 (SWR)"]
     API_Div["POST /api/tarot · /api/liuyao · /api/compat-timing"]
-    API_MCP["GET/POST /api/mcp\nMCP 2026-07-28 JSON-RPC 2.0 商業與 Agent 端點"]
-    API_Health["GET /api/health & POST /api/checkout\n系統健康檢查與 Free / Pro / Master 商業閘門"]
+    API_MCP["GET/POST /api/mcp\nMCP 2026 JSON-RPC 2.0 開發者與生態端點"]
+    API_Health["GET /api/health & POST /api/checkout\n系統健康監控與訂閱權限閘門"]
   end
 
-  subgraph Core["Deterministic Core (Zero External DB)"]
-    Engines["26 Engine Modules\nsrc/lib/engines/*.ts"]
-    Data["44 Classical & Narrative DBs (+2 Generated)\nsrc/lib/data/*.ts (~1,387 KB)"]
+  subgraph Commercial["Phase 2–4 Commercial Ecosystem (Planned Extensions)"]
+    Paywall["Entitlement & Paywall Engine\nFree 總論引流 → Pro 訂閱解鎖 → Master 專業工作台"]
+    Mentors["認證命理導師媒合網 (Mentor Marketplace)\n流派分類名錄 · 預約時段 · 命盤底稿授權 · 平台分潤"]
+    Commerce["Craft-to-Commerce 實體電商\n客製水晶手串 · 符印飾品 · 精裝命名冊／命書"]
+    IPBanner["Native IP Co-Branding Slot\nCIS v4.0 畫廊書腰聯名橫幅 · 名人限定主題包"]
   end
 
-  Shell --> Panels
+  subgraph Deterministic["Deterministic Engine & Canon Layer (Zero External DB)"]
+    Engines["28+ Engine Modules (src/lib/engines/*.ts)\n純數學／天文／古籍確定性運算（無 LLM 幻覺）"]
+    Data["47 Classical & Narrative DBs (+2 Generated)\nsrc/lib/data/*.ts (1,517.2 KB · 23,071 行)"]
+  end
+
+  Shell --> Layer12 & Layer34 & Layer6
   Shell --> Glossary --> API_KB
   Shell <--> Vault
   Shell --> API_Analyze --> Engines --> Data
-  Panels --> API_Div --> Engines
-  Shell --> API_Consult --> Data
+  Layer34 --> API_Div --> Engines
   API_KB --> Data
   API_MCP --> Engines
-  Shell --> API_Health
+  Layer12 & Layer34 -.-> Paywall
+  Layer12 -.-> Mentors
+  Layer6 -.-> Commerce
+  Shell -.-> IPBanner
 ```
 
-## 2. REST & MCP API 契約總覽（`src/app/api/`）
+---
 
-| 端點 | 方法 | 職責 | 驗證與防護 |
-| :--- | :---: | :--- | :--- |
-| `/api/analyze` | `POST` | 執行東西十脈完整排盤、八字四參合定用、6×10 交叉驗證、6 大人生專論與全盤總論 | `YYYY-MM-DD` / `HH:mm` 格式與年份區間驗證（無效回傳 `400`） |
-| `/api/consult` | `POST` | 依命盤結果回答事業／財富／感情／時機／風水／塔羅／壓力等問事 | 零金鑰本地九脈推演；設定 `OPENAI_API_KEY` 時附 `AbortSignal.timeout(12000)` 優雅降級 |
-| `/api/kb` | `GET` | 伺服器端典籍全文檢索（`?q=...&limit=...`）、百科分區按需載入（`?section=meta\|glossary\|ziwei\|iching\|jiazi\|tarot78\|runes24\|cycles\|numhd`）與古籍書目（`?section=canons&book=...`） | `limit` 限制 `1–50`、`q` 上限 80 字、無效 `section`/`book` 回傳 `400`，附 `Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400` |
-| `/api/tarot` | `POST` | 78 張偉特塔羅真隨機洗牌、10 大牌陣、四層無衝突流派與實圖三軸互動 | 牌陣結構校驗與主陣權重護欄（主陣 `>= 85%`、補牌 `<= 1`） |
-| `/api/liuyao` | `POST` | 京房八宮納甲六爻起卦（銅錢／報數／時間） | 確定性納甲、伏神飛神與 64 卦大象傳對照 |
-| `/api/compat-timing` | `POST` | 東西三脈雙人合盤（八字 × 紫微四化互飛 × 西洋七星 28 組比較盤 × 三視角常態校準計分）與未來 7 日個人化擇吉 | 雙人生辰校驗與喜用五行共振精算 |
-| `/api/mcp` | `GET` / `POST` | MCP `2026-07-28` 統一探索清單與 JSON-RPC 2.0 執行器（6 大工具：`mingli_analyze_full`、`mingli_bazi_sihe`、`mingli_compatibility`、`mingli_auspicious_days`、`mingli_kb_search`、`mingli_conventions`） | 單一真相來源 `src/lib/mcp/manifest.ts`，支援 `initialize` / `tools/list` / `tools/call`，參數無效回傳 JSON-RPC 錯誤 |
-| `/api/health` | `GET` | 正式環境健康檢查端點，即時回報品牌識別、典籍模組數、演算慣例數與 MCP 就緒狀態 | `dynamic = "force-dynamic"` + `Cache-Control: no-store` |
-| `/api/checkout` | `POST` | Free / Pro / Master 方案升級（Stripe / ECPay / Binance Pay 骨架） | 依 `NEXT_PUBLIC_PAYWALL_MODE` 區分沙盒與正式模式 |
+## 2. 產品策略調整：暫時移除「天機問事」與 LLM 串接
 
-## 3. 目錄職責與核心模組地圖
+為強化品牌的**古典實證權威性、零幻覺確定性與清晰變現路徑**，專案確立以下策略：
+- **現階段停用與下線規劃**：暫時移除前端「天機問事」抽屜入口與外部 LLM（`OPENAI_API_KEY`）串接流程；現行 `/api/consult` 端點標記為 **Deprecated（待 Phase 1 商業化清理 PR 正式下線）**。
+- **替代承接路徑**：
+  1. **自助深度解答** → 由 47 座確定性古典原典庫與白話轉譯引擎直接呈現（穩定、零 API 成本、100% 可重現）。
+  2. **高階客製疑問** → 導流至「認證命理導師媒合網」，由具備實務經驗的真人命理師承接高單價一對一諮詢。
 
-| 目錄 | 檔案數 | 職責說明 |
-| :--- | :---: | :--- |
-| `src/app/` | 8 + 9 API | App Router 殼層、`layout.tsx`（SEO/JSON-LD/Google Fonts CSS2/PWA 自癒腳本）、`globals.css`（新東方藝廊日夜雙主題）、`error.tsx`、`not-found.tsx`、`opengraph-image.tsx`、`robots.ts`、`sitemap.ts` |
-| `src/components/panels/` | 35 | 十脈主面板、人類原廠手冊卡、八字四參合稽核卡、三脈合盤工作台、地理占星／七政四餘、易經陽宅卦象與 3D 卡巴拉／玄空羅盤／Bindrune／水晶／K 線工坊 |
-| `src/components/common/` | 17 | 共用對話框（`AppDialog`）、專屬品牌徽章與策展原語（`BrandEmblem` / `EditorialPrimitives`）、生辰表單、伺服器驅動典籍百科（`GlossaryModal`）、問事顧問、商業權限牆、專業工作台、盤面證據鏈與動態原語 |
-| `src/components/layout/` | 3 | 四層導覽行動端底部列（`MobileBottomNav`）、PWA 安裝橫幅（`PwaInstallBanner`）與零重繪閱讀進度條（`ScrollProgressChrome`） |
-| `src/lib/engines/` | 26 | 純確定性推演核心（25 座引擎 + `index.ts` 統一匯出層：真太陽時與歷史 DST、八字與四參合、紫微、NASA VSOP87 星盤與水逆雷達、七政四餘／ACG、人類圖四箭頭、姓名學、奇門、六爻、梅花、陽宅卦象、塔羅、盧恩、合體符、水晶、十脈統合） |
-| `src/lib/data/` | 46 | 44 座離線稽核古典原典與白話敘事庫（`~1,387 KB` / `21,542` 行）+ 2 份自動生成檔（`kbManifest.generated.ts`、`githubResearchCatalog.generated.ts`） |
-| `src/lib/`（根層工具） | 10 | `brand.ts`、`conventions.ts`、`entitlements.ts`、`glossary.ts`、`kbApiTypes.ts`、`plainGuides.ts`、`reportExporter.ts`、`storage.ts`、`types.ts`、`vaultDB.ts` |
-| `src/lib/mcp/` | 1 | `manifest.ts`（MCP 2026 工具註冊表與確定性執行器） |
-| `scripts/` | 2 | `sync-knowledge-db.mjs`（離線稽核＋每週 GitHub 研究同步，88 實測核心專案）與 `test-engines.mjs`（35 項確定性與反套版回歸測試） |
-| `public/` | 86 | `sw.js`（v5）、`manifest.webmanifest`、`offline.html`、PWA 圖示與 79 張塔羅牌 `.jpg`（19.40 MB） |
+---
 
-## 4. 典籍資料庫八大分域地圖（`src/lib/data/`，44 座離線稽核模組 + 2 份自動生成檔，約 1,387 KB）
+## 3. 商業化四大引擎架構設計
 
-| 分域 | 模組數 | 核心檔案與覆蓋原典 |
-| :--- | :---: | :--- |
-| **子平八字與道統** | 8 | `baziQiongtongDitiansuiDB`（120 調候 + 10 干滴天髓）、`sanmingRishi120DB`（120 日時）、`baziShenShaCanonDB`（40 神煞）、`baziTwelveStagesDB`（12 長生）、`baziClassicalDeepDB`、`baziSixtyJiazi`（60 甲子）、`daoistMetaphysicsDB`（稱骨／太歲／北斗）、`wuxingDeepDB` |
-| **紫微斗數** | 6 | `ziweiStarsDB`、`ziweiTwelvePalacesDB`（14×12=168 星落宮）、`ziweiSixDomainsDB`（84 領域專論）、`ziweiSynthesisDB`（雙星協同）、`ziweiClassicsCanonDB`（36 古賦）、`ziweiSiHuaFeiXingDB`（48 飛星四化） |
-| **偉特塔羅** | 5 | `tarot78DB`（78 張 1910 原典）、`tarotVisualJungDB`（榮格光明／陰影）、`tarotPictorialInteractionDB`（實圖三軸互動）、`tarotAdvancedMeta`、`tarotDeepSystemsDB` |
-| **風水・奇門・周易・六壬** | 8 | `fengShuiXuanKongDB`（九運 24 山 + 45 雙星）、`fengShuiAndCyclesDB`、`qimen81PatternsDB`（81 格）、`qimenCanonDeepDB`、`iching64Hexagrams`、`ichingClassicsCanonDB`（64 大象 + 增刪 16 律）、`ichingTransformDB`、`daliurenCanonDB`（12 天將 + 9 宗門） |
-| **卡巴拉生命之樹** | 1 | `kabbalahTreeDB`（10 質點 + 22 路徑 + Liber 777 四界 132 色階） |
-| **西洋占星・人類圖・吠陀** | 8 | `astroAndHumanDesignDB`、`astroClassicsCanonDB`（36 旬度 + 15 貝赫尼亞恆星）、`astroDignitySectDB`、`astroLotsAndHousesDB`（48 阿拉伯點）、`humanDesignBridgingDB`、`geneKeys64DB`（64 基因天命）、`vedicDasha9DB`（9 大行星大運）、`vedicPanchangDB`（30 Tithi + 27 Yoga + D9 九分盤 + Sade Sati） |
-| **康熙五格姓名學** | 2 | `kangxiAnd81DB`（1,185 實查字 + 542 簡轉繁）、`nameologyDeepDB`（125 三才 + 12 生肖字根） |
-| **跨系統白話敘事、合盤與清單** | 8 | `unifiedKnowledgeRegistry`、`annualNarrativeDB`（確定性語境輪換）、`editorialCommentaryDB`、`vernacularNarrativeDB`（反套版白話全書庫）、`compatibilityNarrativeDB`（10 天干 × 12 地支 × 15 五行雙線劇本 × 48 紫微四化 × 28 七星比較盤）、`kbManifest.generated`、`githubResearchCatalog.generated`、`index` |
+### 3.1 分級權限與訂閱制（`src/lib/entitlements.ts`）
+以「**免費體驗建立信任 → 訂閱解鎖深度內容 → 專業版放大命理師產值**」為核心漏斗：
 
-## 5. 本機隱私金庫（Hybrid Local Vault）
-- **雙層同步架構**：`storage.ts` 提供 `localStorage` 零延遲同步讀取，並非同步鏡像寫入 `vaultDB.ts`（IndexedDB：`kv_mirror`、`divination_logs`、`analysis_cache`）。
-- **跨分頁即時同步**：透過 `BroadcastChannel` 同步親友命造檔案與偏好設定。
-- **資料完整性**：備份還原機制內建 FNV-1a 雜湊校驗碼與版本向下相容。
+| 方案層級 | 開放區塊與權限 | 商業目的 |
+| :--- | :--- | :--- |
+| **Free（探索入門版）** | 全盤總論（`overview`）、基礎十脈排盤、Threads 社群金句卡、合盤基礎共識摘要、小工具即時預覽、基礎詞彙百科 | 最大化社群擴散、朋友聚會破冰與自然搜尋流量 |
+| **Pro（深度訂閱版）** | 全 19 卷完整白話＋原典深度解讀、完整 6×10 交叉論證與矛盾修煉題、45 年運勢 K 線、雙人三脈深度合盤、專屬 14 日擇吉、無浮水印高解析符印鎖屏與命名 PK 匯出 | 個人長期學習、自我覺察與年度流年追蹤之穩定 MRR |
+| **Master（專業命理師版）** | Pro 全功能 ＋ 專業工作台模式、無上限客戶命造 CRM 金庫、自訂工作室署名 PDF／Markdown 命書匯出、認證導師媒合優先入駐資格 | 賦能專業命理老師提升交付品質並導入 B2B2C 生態 |
 
-## 6. 效能、安全與 CI 邊界
-- **程式碼分割與伺服器按需載入**：所有十脈面板與重型工坊皆透過 `next/dynamic` 懶載入；`GlossaryModal` 改由 `GET /api/kb` 分區按需載入與檢索，徹底移除前端 20 座靜態典籍資料庫打包，並結合 Service Worker v5 的 `/api/kb` SWR 快取兼顧離線瀏覽體驗。
-- **安全性標頭（`next.config.ts`）**：關閉 `X-Powered-By`，全站注入 `X-Content-Type-Options: nosniff`、`X-Frame-Options: DENY`、`Referrer-Policy: strict-origin-when-cross-origin`、`Permissions-Policy: camera=(), microphone=()`。
-- **自動化 CI（`.github/workflows/`）**：
-  - `ci.yml`：每次 push/PR 至 `main` 於 Node 22 自動執行 `npm ci → npm run verify → npm run build`。
-  - `kb-weekly-sync.yml`：每週一 03:00 UTC 自動同步 88 座精選 + 自動探索 GitHub 命理專案（內建雜訊過濾），並更新 `*.generated.ts`。
+### 3.2 認證命理導師媒合網（Mentor Marketplace — 家教網模式）
+- **資料模型規劃（Phase 2 引入 Supabase / Postgres）**：
+  - `mentors`：導師檔案、認證徽章、專攻流派標籤（八字／紫微／占星／塔羅／人類圖／命名／風水）、經歷年資、服務定價、語言、評價分數。
+  - `consult_bookings`：預約時段、議題分類、單次授權之去識別化命盤摘要快照（讓導師開會前即可取得標準化十脈底稿）、金流託管與平台抽成結算。
+- **站內自然導流點**：在「十脈矛盾張力區」、「雙人合盤低分預警區」、「流年大限轉折點」與「新生兒命名決策頁」嵌入上下文相關的導師推薦卡（Contextual Mentor Card），大幅提升轉化率。
 
-## 7. 品牌化、商業化與 MCP 協議架構
-- **`src/lib/brand.ts`**：品牌核心宗旨（「人類原廠使用說明書」）、四大支柱與商業服務承諾的單一真相來源。
-- **`src/lib/conventions.ts`**：公開可查核的天文與流派排盤慣例白皮書（真太陽時歷史 DST、立春換年、八字四參合、NASA VSOP87、人類圖 88° 設計日）。
-- **`src/lib/engines/baziSiheEngine.ts`**：八字四參合定用複核引擎（旺衰 × 格局 × 調候 × 流通），自動揭露學派分歧並產出反宿命論正向轉化路徑。
-- **`src/lib/mcp/manifest.ts` & `src/app/api/mcp/route.ts`**：MCP 2026-07-28 統一探索與 JSON-RPC 2.0 商業開發者端點，與 Web UI 零重複邏輯共用同一套確定性引擎。
+### 3.3 高流量小工具 × 實體電商漏斗（Tool-to-Commerce）
+- **開運水晶手串工坊（`?tab=crystal`）** → 直接將計算完成的手圍、珠徑與 15 種天然礦石配珠清單轉為「一鍵訂製實物手串」SKU 購物車。
+- **符印鎖屏與微刺青工坊（`?tab=bindrune`）** → 免費／訂閱提供數位鎖屏與 SVG 刺青稿，延伸販售雷雕金屬護符吊墜、客製手機殼與手刻朱砂印章。
+- **康熙五格與新生兒命名工坊（`?tab=naming`）** → 延伸販售「精裝宋版新生兒命名書」與專家覆核加購服務。
 
-## 8. 演進路線圖（Architecture Backlog）
-- [x] **P1 — 典籍百科瘦身**：已將 `GlossaryModal.tsx` 全面改接 `GET /api/kb`（`?section=...` / `?q=...`），清除前端所有靜態典籍庫執行期匯入並以 Test #32 鎖定防回歸。
-- [ ] **P1 — 塔羅圖檔現代化**：將 `public/tarot/*.jpg`（19.40 MB）批次轉為 WebP/AVIF 並提供縮圖版，縮減 ~70% 圖片流量。
-- [ ] **P2 — 前後端資料庫去重**：將 `ZiWeiGrid` 與 `MasterOverviewPanel` 的前端典籍查詢收斂進 `/api/analyze` 回傳結果。
-- [ ] **P2 — 靜態程式碼檢查**：導入 ESLint 9 Flat Config 並納入 `ci.yml`。
+### 3.4 IP 名人聯名與原生廣告位架構（Native IP Co-Branding）
+- 建立輕量設定驅動元件 `CuratedPartnerSlot`（支援 `placement: "section_divider" | "tool_footer" | "share_card_theme"`）。
+- 嚴格遵守 `BRAND_CIS.md` 3.2 節「畫廊特展書腰」規範：不干擾排盤、不破壞宣紙色階，支援名人限定符印範本、聯名水晶配色與主題策展導流。
+
+---
+
+## 4. REST & MCP API 契約總覽（`src/app/api/`）
+
+| 端點 | 方法 | 現行狀態 | 職責與防護 |
+| :--- | :---: | :---: | :--- |
+| `/api/analyze` | `POST` | **核心啟用** | 東西十脈完整確定性排盤、八字四參合、6×10 交叉驗證、6 大人生專論與全盤總論（格式嚴格驗證） |
+| `/api/kb` | `GET` | **核心啟用** | 47 座典籍全文檢索與百科分區按需載入（`s-maxage=3600, stale-while-revalidate=86400`） |
+| `/api/tarot` | `POST` | **核心啟用** | 78 張偉特塔羅真隨機洗牌、10 大牌陣、四層無衝突流派與實圖三軸互動 |
+| `/api/liuyao` | `POST` | **核心啟用** | 京房八宮納甲六爻起卦與 64 卦大象傳對照 |
+| `/api/compat-timing` | `POST` | **核心啟用** | 東西三脈雙人合盤（八字 × 紫微四化互飛 × 西洋比較盤）與個人化擇吉 |
+| `/api/mcp` | `GET/POST` | **核心啟用** | MCP `2026-07-28` JSON-RPC 2.0 開發者與生態端點（6 大工具） |
+| `/api/health` | `GET` | **核心啟用** | 系統健康檢查，回報品牌識別、47 座典籍數與引擎狀態 |
+| `/api/checkout` | `POST` | **商業擴充** | Free / Pro / Master 訂閱結帳骨架（Stripe / ECPay / Binance Pay） |
+| `/api/consult` | `POST` | **計畫下線** | 原天機問事／LLM 端點，列為商業 Phase 1 暫時移除項目 |
+
+---
+
+## 5. 本機隱私金庫、效能與 CI 品質邊界
+
+- **本機隱私金庫**：`storage.ts` + `vaultDB.ts`（`IndexedDB` + `localStorage` + `BroadcastChannel` 跨分頁同步），生辰資料預設留存於用戶裝置。
+- **程式碼分割與零靜態典籍打包**：所有 19 頁面板與重型 3D／Canvas 工坊皆採 `next/dynamic(..., { ssr: false })`；`GlossaryModal` 全面按需請求 `/api/kb`。
+- **品質驗證閘門（`npm run verify`）**：
+  1. `npm run kb:audit`：驗證 **47 座離線古典資料庫（1,517.2 KB / 23,071 行）** 完整度。
+  2. `npm run test:engines`：執行 **42 項確定性回歸測試**（含反宿命論 #23、6 層 19 頁互斥導覽 #28、CIS v4.0 跨檔色票同步 #35）。
+  3. `npm run typecheck` + `npm run build`：TypeScript 嚴格檢查與全 14 路由 Next.js 正式建置。
+
+---
+
+## 6. 商業化工程路線圖（Engineering Roadmap）
+
+- [x] **Milestone 1（已完成）**：6 層 19 頁架構、47 座原典庫、42 項自動化測試、CIS v4.0 全站視覺統一與雙欄符印物理材質工坊。
+- [ ] **Milestone 2（商業 Phase 1）**：正式移除前端「天機問事」入口與 `/api/consult` LLM 依賴；完善 `entitlements.ts` 的 Free / Pro / Master 精準區塊解鎖牆與 Threads 分享卡優化。
+- [ ] **Milestone 3（商業 Phase 2）**：導入認證會員系統與「認證命理導師媒合網」（導師名錄、分類篩選、預約與命盤底稿授權）。
+- [ ] **Milestone 4（商業 Phase 3）**：串接小工具電商結帳（水晶手串／開運符印／精裝命名冊）與 `CuratedPartnerSlot` IP 名人聯名原生橫幅管理系統。
