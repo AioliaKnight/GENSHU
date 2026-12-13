@@ -916,6 +916,24 @@ await test("27. Commercial Dossier Exporter (Human Manual + SiHe) & Zero Stale M
   assert.equal(onboardingRaw.includes("29 座"), false, "OnboardingGuide must not contain stale 29-DB copy");
 });
 
+await test("28. Four-Layer Information Architecture & Navigation Hierarchy Integrity Audit", async () => {
+  const fs = await import("node:fs");
+  const navSrc = fs.readFileSync("src/components/layout/MobileBottomNav.tsx", "utf-8");
+  const expectedLayers = ["原廠總覽・十脈論證", "東方五脈・原典精算", "西方五脈・星曆覺察", "行運占決・合盤工坊"];
+  for (const layer of expectedLayers) {
+    assert.ok(navSrc.includes(layer), `Navigation hierarchy must include layer: ${layer}`);
+  }
+  const expectedKeys = [
+    "overview", "cross", "personal",
+    "bazi", "ziwei",
+    "natal", "humandesign",
+    "kline", "tarot", "liuyao", "tools",
+  ];
+  for (const k of expectedKeys) {
+    assert.ok(navSrc.includes(`key: "${k}"`), `Navigation hierarchy must include module key: ${k}`);
+  }
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

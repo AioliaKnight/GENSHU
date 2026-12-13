@@ -5,6 +5,9 @@
 ## [Unreleased]
 
 ### Upgraded & Redesigned
+- **全站頁面、功能與四層導覽資訊架構全面重整 (`MobileBottomNav.tsx`, `page.tsx`, `CrossAndToolsPanel.tsx`)**：
+  - 將全站 11 大功能模組重組為呼應品牌宗旨的**四層專業導覽架構**：`01 原廠總覽・十脈論證`（原廠總論／東西論證／人生專論）、`02 東方五脈・原典精算`（八字姓名／紫微斗數）、`03 西方五脈・星曆覺察`（西洋星盤／人類圖）、`04 行運占決・合盤工坊`（運勢 K 線／塔羅盧恩／六爻梅花／合盤・奇門風水）。
+  - 統一手機與桌機的層內快切體驗：移除舊版僅涵蓋兩組的硬編碼手機副選單，改為資料驅動的全四層通用子導覽條；桌機章節標頭導入零位移靜態切換、階層編號麵包屑與同層兄弟模組一鍵快切，手機底部 5 欄同步對齊「總論／論證／東方／西方／工坊全部」，並新增第 28 項資訊架構完整性回歸測試（`28/28` 通過）。
 - **全站品牌一致化、商業交付件升級與技術文件同步 (`opengraph-image.tsx`, `manifest.webmanifest`, `reportExporter.ts`, `ProWorkbenchBar.tsx`, `CommercialInfoModal.tsx`, `ARCHITECTURE.md`)**：
   - 升級 OpenGraph 社群分享主圖與 PWA `manifest.webmanifest` 為「人類原廠使用說明書 · 東西十脈科學與古典交叉論證平台」品牌識別，確保 LINE／Threads／X 分享與手機桌面安裝視覺一致。
   - 升級商業交付命書匯出器（`reportExporter.ts`）與專業工作台（`ProWorkbenchBar.tsx`）：匯出的 Markdown 命書正式納入「人類原廠使用說明書」標題、八字四參合定用複核與正向轉化路徑；工作台新增「四參合共識徽章」與一鍵複製「MCP 2026 / 商業 API 端點規格」按鈕。

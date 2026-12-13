@@ -124,6 +124,7 @@ import { PwaInstallBanner } from "@/components/layout/PwaInstallBanner";
 import { MobileBackToTopButton, ScrollProgressBar } from "@/components/layout/ScrollProgressChrome";
 import {
   DESKTOP_TABS,
+  findNavGroupByTab,
   MobileBottomNav,
   NAV_GROUPS,
   type TabKey,
@@ -764,9 +765,9 @@ export default function HomePage() {
               <nav className="surface-card rounded-2xl p-2.5 space-y-3.5" aria-label="典籍卷目側欄導覽">
                 {NAV_GROUPS.map((grp, gIdx) => (
                   <div key={grp.group} className={`space-y-0.5 ${gIdx > 0 ? "pt-2.5 border-t border-[var(--border-subtle)]/65" : ""}`}>
-                    <div className="px-2.5 pb-1 flex items-center gap-2">
-                      <span className="w-1 h-2.5 rounded-full bg-[var(--accent-gold)]/75" />
-                      <span className="text-[10px] font-bold tracking-[0.2em] text-[var(--text-muted)]">
+                    <div className="px-2.5 pb-1 flex items-center gap-1.5">
+                      <span className="text-[9.5px] font-mono font-bold tone-gold">{grp.code}</span>
+                      <span className="text-[10.5px] font-bold tracking-[0.12em] text-[var(--text-muted)] truncate">
                         {grp.group}
                       </span>
                     </div>
@@ -915,104 +916,89 @@ export default function HomePage() {
                 })}
               </nav>
 
-              {/* Mobile Sub-Switcher for 全盤總論 / 個人剖析 / 交叉驗證 */}
-              {inOverviewGroup && (
-                <div className="md:hidden grid grid-cols-3 gap-1.5 p-1 rounded-xl surface-card text-xs no-print">
-                  {(
-                    [
-                      ["overview", "全盤總論", ScrollText],
-                      ["personal", "個人剖析", UserCheck],
-                      ["cross", "交叉驗證", Scale],
-                    ] as const
-                  ).map(([k, lbl, Icon]) => {
-                    const isActive = activeTab === k;
-                    return (
-                      <button
-                        key={k}
-                        type="button"
-                        aria-current={isActive ? "page" : undefined}
-                        onClick={() => handleNavigate(k)}
-                        className={`relative py-2 rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors ${
-                          isActive ? "text-[var(--btn-primary-text)]" : "text-[var(--text-muted)]"
-                        }`}
-                      >
-                        {isActive && (
-                          <motion.span
-                            
-                            transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                            className="absolute inset-0 rounded-lg btn-imperial"
-                          />
-                        )}
-                        <Icon className="relative z-10 w-3.5 h-3.5" />
-                        <span className="relative z-10">{lbl}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
+              {/* Unified Data-Driven Mobile Layer Sub-Switcher (Works across all 4 layers!) */}
+              {(() => {
+                const activeGroup = findNavGroupByTab(activeTab);
+                const colsClass =
+                  activeGroup.items.length === 2
+                    ? "grid-cols-2"
+                    : activeGroup.items.length === 3
+                    ? "grid-cols-3"
+                    : "grid-cols-4";
+                return (
+                  <div className={`md:hidden grid ${colsClass} gap-1 p-1 rounded-xl surface-card text-[11px] no-print`}>
+                    {activeGroup.items.map((item) => {
+                      const Icon = item.icon;
+                      const isActive = activeTab === item.key;
+                      return (
+                        <button
+                          key={item.key}
+                          type="button"
+                          aria-current={isActive ? "page" : undefined}
+                          onClick={() => handleNavigate(item.key)}
+                          className={`py-2 px-1 rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors ${
+                            isActive
+                              ? "btn-imperial text-[var(--btn-primary-text)]"
+                              : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                          }`}
+                        >
+                          <Icon className="w-3.5 h-3.5 shrink-0" />
+                          <span className="truncate">{item.shortLabel || item.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                );
+              })()}
 
-              {/* Mobile Sub-Switcher for K線 / 塔羅 / 六爻 / 合盤擇吉 */}
-              {inUtilityGroup && (
-                <div className="md:hidden grid grid-cols-4 gap-1 p-1 rounded-xl surface-card text-[11px] no-print">
-                  {(
-                    [
-                      ["kline", "運勢K線", TrendingUp],
-                      ["tarot", "塔羅盧恩", Wand2],
-                      ["liuyao", "六爻梅花", Coins],
-                      ["tools", "風水擇吉", Compass],
-                    ] as const
-                  ).map(([k, lbl, Icon]) => {
-                    const isActive = activeTab === k;
-                    return (
-                      <button
-                        key={k}
-                        type="button"
-                        aria-current={isActive ? "page" : undefined}
-                        onClick={() => handleNavigate(k)}
-                        className={`relative py-2 rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors ${
-                          isActive ? "text-[var(--btn-primary-text)]" : "text-[var(--text-muted)]"
-                        }`}
-                      >
-                        {isActive && (
-                          <motion.span
-                            
-                            transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                            className="absolute inset-0 rounded-lg btn-imperial"
-                          />
-                        )}
-                        <Icon className="relative z-10 w-3 h-3 shrink-0" />
-                        <span className="relative z-10 truncate">{lbl}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-              {/* Luxury Editorial Chapter Masthead */}
-              {activeTab !== "overview" && activeTabMeta && (
-                <motion.div
-                  key={`chapter-${activeTab}`}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                  className="space-y-2.5 no-print"
-                >
-                  <div className="flex flex-wrap items-end justify-between gap-2 pb-1">
-                    <div>
-                      <div className="text-[11px] font-semibold tracking-[0.18em] text-[var(--text-muted)] mb-1 flex items-center gap-1.5">
-                        <activeTabMeta.icon className="w-3.5 h-3.5 tone-gold" />
-                        <span>{NAV_GROUPS.find((g) => g.items.some((i) => i.key === activeTab))?.group || "命盤專論"}</span>
+              {/* Zero-Jump Editorial Chapter Masthead with Layer Breadcrumb & Sibling Quick-Jump */}
+              {activeTab !== "overview" && activeTabMeta && (() => {
+                const activeGroup = findNavGroupByTab(activeTab);
+                return (
+                  <div className="space-y-2.5 no-print">
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-2 border-b border-[var(--border-subtle)]/70">
+                      <div>
+                        <div className="text-[11px] font-semibold tracking-[0.14em] text-[var(--text-muted)] mb-1 flex items-center gap-1.5">
+                          <span className="font-mono font-bold tone-gold">{activeGroup.code}</span>
+                          <span>·</span>
+                          <span>{activeGroup.group}</span>
+                        </div>
+                        <h2 className="font-serif-editorial text-2xl sm:text-[26px] font-bold tracking-[0.04em] leading-tight text-[var(--text-main)]">
+                          {activeTabMeta.label}
+                        </h2>
+                        <p className="text-xs sm:text-[13px] text-[var(--text-muted)] mt-1">
+                          {activeTabMeta.desc}
+                        </p>
                       </div>
-                      <h2 className="font-serif-editorial text-2xl sm:text-[26px] font-bold tracking-[0.04em] leading-tight text-[var(--text-main)]">
-                        {activeTabMeta.label}
-                      </h2>
-                      <p className="text-xs sm:text-[13px] text-[var(--text-muted)] mt-1">
-                        {activeTabMeta.desc}
-                      </p>
+
+                      {/* Desktop Sibling Quick-Jump Pills within the Same Layer */}
+                      {activeGroup.items.length > 1 && (
+                        <div className="hidden md:flex flex-wrap items-center gap-1.5 shrink-0">
+                          {activeGroup.items.map((sib) => {
+                            const SibIcon = sib.icon;
+                            const isCurrent = sib.key === activeTab;
+                            return (
+                              <button
+                                key={sib.key}
+                                type="button"
+                                onClick={() => handleNavigate(sib.key)}
+                                className={`px-2.5 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer border transition-colors ${
+                                  isCurrent
+                                    ? "bg-[var(--accent-cinnabar-bg)] tone-cinnabar border-[var(--accent-cinnabar)]/30"
+                                    : "surface-elevated text-[var(--text-muted)] border-[var(--border-subtle)] hover:text-[var(--text-main)]"
+                                }`}
+                              >
+                                <SibIcon className="w-3.5 h-3.5" />
+                                {sib.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
                   </div>
-                </motion.div>
-              )}
+                );
+              })()}
 
               {error && (
                 <div className="rounded-xl p-4 pill-cinnabar text-sm font-medium">

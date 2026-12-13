@@ -157,7 +157,7 @@ export function CompatAndTimingPanel({
           }`}
         >
           <HeartHandshake className="w-3.5 h-3.5 shrink-0" />
-          八字合盤 × 7日擇吉
+          三脈雙人合盤 × 7日擇吉
         </button>
       </div>
 
