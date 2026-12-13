@@ -30,8 +30,8 @@
 | **北歐盧恩 × 手串刺青工坊** | 24 枚古弗薩克符文（15 可逆／9 對稱）、Bindrune 合體符、生命靈數四大高峰與業力債、五行 × Liber 777 水晶手串配珠計算 | `src/lib/engines/runesEngine.ts`<br>`src/lib/engines/bindruneEngine.ts` |
 | **京房六爻・梅花・大六壬** | 銅錢／報數／時間起卦、納甲六親六神、《周易》64 卦大象傳、《增刪卜易》16 鐵律、邵康節梅花易數與《大六壬指南》三傳 | `src/lib/engines/liuyaoEngine.ts`<br>`src/lib/data/daliurenCanonDB.ts` |
 | **奇門遁甲與玄空陽宅羅盤** | 拆補定局時家轉盤奇門（81 剋應格局）、下元九運 24 山玄空 45 雙星、易經陽宅 64 卦名位診斷與手機羅盤 Live HUD | `src/lib/engines/qimenLiveEngine.ts`<br>`src/lib/engines/yangzhaiGuaEngine.ts` |
-| **東西三脈深度合盤工作台** | 八字喜用互補 × 紫微 48 宮四化互飛 × 西洋比較盤 10 星配對、15 組五行原型實戰劇本與五維相處雷達 | `src/lib/data/compatibilityNarrativeDB.ts`<br>`src/components/panels/CompatibilityStudioPanel.tsx` |
-| **人類原廠手冊・十脈驗證・問事** | 人類原廠使用說明書（`HumanManualCard`）、6×10 交叉驗證熱力矩陣、盤面證據鏈、命格分享卡 PNG、天機問事（`/api/consult`）與典籍 API（`/api/kb`） | `src/lib/brand.ts`<br>`src/lib/engines/multiSystemEngine.ts` |
+| **東西三脈深度合盤工作台** | 八字喜用互補 × 10 天干 × 12 地支夫妻宮 × 紫微 48 宮四化互飛 × 西洋七星 28 組比較盤、全維度／伴侶／事業三視角獨立計分與常態校準模型 | `src/lib/data/compatibilityNarrativeDB.ts`<br>`src/components/panels/CompatibilityStudioPanel.tsx` |
+| **人類原廠手冊・十脈驗證・MCP** | 人類原廠使用說明書（`HumanManualCard`）、八字四參合定用（`BAZI_SIHE`）、6×10 交叉驗證熱力矩陣、盤面證據鏈、MCP 2026 統一端點（`/api/mcp`）、健康檢查（`/api/health`）與伺服器典籍 API（`/api/kb`） | `src/lib/brand.ts`<br>`src/lib/mcp/manifest.ts` |
 
 ---
 
@@ -55,7 +55,7 @@
 npm ci
 npm run dev
 
-# 2. 必跑驗證閘門（44 座典籍稽核 + 25 項確定性回歸測試 + TypeScript 嚴格檢查）
+# 2. 必跑驗證閘門（44 座典籍稽核 + 32 項確定性回歸測試 + TypeScript 嚴格檢查）
 npm run verify
 
 # 3. 正式環境建置

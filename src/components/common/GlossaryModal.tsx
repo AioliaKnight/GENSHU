@@ -1,61 +1,26 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { GLOSSARY_LIST, type GlossaryEntry } from "@/lib/glossary";
-import { ZIWEI_PATTERNS_DB, ZIWEI_STARS_DB, type ZiWeiStarClassic } from "@/lib/data/ziweiStarsDB";
-import { ICHING_64_DB } from "@/lib/data/iching64Hexagrams";
-import { SIXTY_JIAZI_DB } from "@/lib/data/baziSixtyJiazi";
-import {
-  ASTRO_HOUSES_DB,
-  ASTRO_SIGNS_DB,
-  HD_CHANNELS_DB,
-  HD_GATES_DB,
-} from "@/lib/data/astroAndHumanDesignDB";
-import {
-  BAZHAI_KUA_8_DB,
-  FLYING_STARS_9_DB,
-  HELLENISTIC_PROFECTIONS_12_DB,
-  LIFE_PATH_12_DB,
-  PERSONAL_YEAR_9_DB,
-  TWENTY_FOUR_MOUNTAINS_DB,
-  VEDIC_NAKSHATRAS_27_DB,
-} from "@/lib/data/fengShuiAndCyclesDB";
-import { NUMEROLOGY_81_DB } from "@/lib/data/kangxiAnd81DB";
-import { TAROT_78_DECK, type TarotSuit } from "@/lib/data/tarot78DB";
-import { TAROT_78_VISUAL_JUNG_DB } from "@/lib/data/tarotVisualJungDB";
-import { ELDER_FUTHARK_24 } from "@/lib/engines/runesEngine";
-import {
-  getKnowledgeBaseStats,
-  INTEGRATED_SKILLS_REGISTRY,
-  searchUnifiedKnowledge,
-  type UnifiedTargetTab,
-} from "@/lib/data/unifiedKnowledgeRegistry";
-import {
-  DISCOVERED_GITHUB_REPOS,
-  GITHUB_CATALOG_SYNCED_AT,
-  GITHUB_CURATED_TOTAL_STARS,
-  VERIFIED_GITHUB_REPOS,
-} from "@/lib/data/githubResearchCatalog.generated";
+import type { GlossaryEntry } from "@/lib/glossary";
+import type { ZiWeiStarClassic } from "@/lib/data/ziweiStarsDB";
+import type { TarotSuit } from "@/lib/data/tarot78DB";
+import type { UnifiedSearchHit, UnifiedTargetTab } from "@/lib/data/unifiedKnowledgeRegistry";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
-import {
-  DITIANSUI_10_STEMS_DB,
-  QIONGTONG_120_DB,
-} from "@/lib/data/baziQiongtongDitiansuiDB";
-import { SANMING_RISHI_120_DB } from "@/lib/data/sanmingRishi120DB";
-import { ZIWEI_CLASSICS_36_DB } from "@/lib/data/ziweiClassicsCanonDB";
-import { QIMEN_81_PATTERNS_DB } from "@/lib/data/qimen81PatternsDB";
-import {
-  DALIUREN_12_GENERALS_DB,
-  DALIUREN_9_METHODS_DB,
-} from "@/lib/data/daliurenCanonDB";
-import {
-  BEHENIAN_FIXED_STARS_15_DB,
-  ZODIAC_DECANS_36_DB,
-} from "@/lib/data/astroClassicsCanonDB";
-import { VIMSHOTTARI_9_DASHAS_DB } from "@/lib/data/vedicDasha9DB";
-import { GENE_KEYS_64_DB } from "@/lib/data/geneKeys64DB";
-import { ZENGSHAN_BUYI_16_RULES } from "@/lib/data/ichingClassicsCanonDB";
+import type {
+  KbCanonBookKey,
+  KbCanonBookPayloads,
+  KbCyclesPayload,
+  KbGlossaryPayload,
+  KbIchingPayload,
+  KbJiaziPayload,
+  KbMetaPayload,
+  KbNumHdPayload,
+  KbRunes24Payload,
+  KbSearchResponse,
+  KbTarot78Payload,
+  KbZiweiPayload,
+} from "@/lib/kbApiTypes";
 import {
   clearAllMingliMemory,
   deleteUnifiedDivinationRecord,
@@ -82,6 +47,7 @@ import {
   FileText,
   HardDrive,
   Layers,
+  Loader2,
   Orbit,
   RefreshCw,
   ScrollText,
@@ -94,17 +60,22 @@ import {
 } from "lucide-react";
 
 type EncyclopediaTab = UnifiedTargetTab | "canons" | "vault";
-type CanonBookKey =
-  | "qiongtong"
-  | "sanming"
-  | "ditiansui"
-  | "ziwei36"
-  | "qimen81"
-  | "daliuren"
-  | "zengshan"
-  | "decans_stars"
-  | "vedic9"
-  | "genekeys";
+type CanonBookKey = KbCanonBookKey;
+
+const kbResponseCache = new Map<string, unknown>();
+
+async function fetchKbCached<T>(key: string, url: string, signal?: AbortSignal): Promise<T> {
+  if (kbResponseCache.has(key)) {
+    return kbResponseCache.get(key) as T;
+  }
+  const res = await fetch(url, { signal });
+  if (!res.ok) {
+    throw new Error(`典籍載入失敗 (HTTP ${res.status})`);
+  }
+  const data = (await res.json()) as T;
+  kbResponseCache.set(key, data);
+  return data;
+}
 
 const CATEGORIES: ("全部" | GlossaryEntry["category"])[] = [
   "全部",
@@ -168,15 +139,53 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
-  const refreshVaultPanel = async (kind: DivinationKind | "all" = logKindFilter, search = logSearch) => {
-    setVaultStats(getVaultStats());
-    const [health, logs] = await Promise.all([
-      getVaultStorageHealth(),
-      idbListDivinationLogs(kind, search),
-    ]);
-    setVaultHealth(health);
-    setDivinationLogs(logs);
-  };
+  // Server-backed on-demand Knowledge Base state (eliminates ~500KB+ static client bundle)
+  const [metaData, setMetaData] = useState<KbMetaPayload | null>(
+    () => (kbResponseCache.get("meta") as KbMetaPayload | undefined) ?? null
+  );
+  const [glossaryData, setGlossaryData] = useState<KbGlossaryPayload | null>(
+    () => (kbResponseCache.get("glossary") as KbGlossaryPayload | undefined) ?? null
+  );
+  const [ziweiData, setZiweiData] = useState<KbZiweiPayload | null>(
+    () => (kbResponseCache.get("ziwei") as KbZiweiPayload | undefined) ?? null
+  );
+  const [ichingData, setIchingData] = useState<KbIchingPayload | null>(
+    () => (kbResponseCache.get("iching") as KbIchingPayload | undefined) ?? null
+  );
+  const [jiaziData, setJiaziData] = useState<KbJiaziPayload | null>(
+    () => (kbResponseCache.get("jiazi") as KbJiaziPayload | undefined) ?? null
+  );
+  const [tarotData, setTarotData] = useState<KbTarot78Payload | null>(
+    () => (kbResponseCache.get("tarot78") as KbTarot78Payload | undefined) ?? null
+  );
+  const [runesData, setRunesData] = useState<KbRunes24Payload | null>(
+    () => (kbResponseCache.get("runes24") as KbRunes24Payload | undefined) ?? null
+  );
+  const [cyclesData, setCyclesData] = useState<KbCyclesPayload | null>(
+    () => (kbResponseCache.get("cycles") as KbCyclesPayload | undefined) ?? null
+  );
+  const [numHdData, setNumHdData] = useState<KbNumHdPayload | null>(
+    () => (kbResponseCache.get("numhd") as KbNumHdPayload | undefined) ?? null
+  );
+  const [canonBooksData, setCanonBooksData] = useState<Partial<KbCanonBookPayloads>>({});
+  const [sectionLoading, setSectionLoading] = useState(false);
+  const [sectionError, setSectionError] = useState<string | null>(null);
+  const [retryTick, setRetryTick] = useState(0);
+  const [globalHits, setGlobalHits] = useState<UnifiedSearchHit[]>([]);
+  const [searchingGlobal, setSearchingGlobal] = useState(false);
+
+  const refreshVaultPanel = useCallback(
+    async (kind: DivinationKind | "all" = logKindFilter, search = logSearch) => {
+      setVaultStats(getVaultStats());
+      const [health, logs] = await Promise.all([
+        getVaultStorageHealth(),
+        idbListDivinationLogs(kind, search),
+      ]);
+      setVaultHealth(health);
+      setDivinationLogs(logs);
+    },
+    [logKindFilter, logSearch]
+  );
 
   useEffect(() => {
     setMounted(true);
@@ -187,14 +196,134 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
       void refreshVaultPanel();
       setVaultFeedback(null);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, libTab]);
+  }, [open, libTab, refreshVaultPanel]);
 
   useEffect(() => {
     if (open && libTab === "vault") {
       void idbListDivinationLogs(logKindFilter, logSearch).then(setDivinationLogs);
     }
   }, [open, libTab, logKindFilter, logSearch]);
+
+  // Load KB metadata once modal opens
+  useEffect(() => {
+    if (!open || metaData) return;
+    const ctrl = new AbortController();
+    fetchKbCached<KbMetaPayload>("meta", "/api/kb?section=meta", ctrl.signal)
+      .then(setMetaData)
+      .catch(() => {
+        // graceful fallback: header uses KB_MANIFEST
+      });
+    return () => ctrl.abort();
+  }, [open, metaData, retryTick]);
+
+  // Lazy-fetch only the active encyclopedia tab (or canon book) via GET /api/kb
+  useEffect(() => {
+    if (!open || libTab === "vault") {
+      setSectionLoading(false);
+      setSectionError(null);
+      return;
+    }
+
+    const cacheKey = libTab === "canons" ? `canons:${canonBook}` : libTab;
+    const url =
+      libTab === "canons"
+        ? `/api/kb?section=canons&book=${encodeURIComponent(canonBook)}`
+        : `/api/kb?section=${encodeURIComponent(libTab)}`;
+
+    const applyPayload = (data: unknown) => {
+      switch (libTab) {
+        case "glossary":
+          setGlossaryData(data as KbGlossaryPayload);
+          break;
+        case "ziwei":
+          setZiweiData(data as KbZiweiPayload);
+          break;
+        case "iching":
+          setIchingData(data as KbIchingPayload);
+          break;
+        case "jiazi":
+          setJiaziData(data as KbJiaziPayload);
+          break;
+        case "tarot78":
+          setTarotData(data as KbTarot78Payload);
+          break;
+        case "runes24":
+          setRunesData(data as KbRunes24Payload);
+          break;
+        case "cycles":
+          setCyclesData(data as KbCyclesPayload);
+          break;
+        case "numhd":
+          setNumHdData(data as KbNumHdPayload);
+          break;
+        case "canons":
+          setCanonBooksData((prev) => ({
+            ...prev,
+            [canonBook]: data as KbCanonBookPayloads[typeof canonBook],
+          }));
+          break;
+      }
+    };
+
+    if (kbResponseCache.has(cacheKey)) {
+      applyPayload(kbResponseCache.get(cacheKey));
+      setSectionLoading(false);
+      setSectionError(null);
+      return;
+    }
+
+    const ctrl = new AbortController();
+    setSectionLoading(true);
+    setSectionError(null);
+
+    fetchKbCached(cacheKey, url, ctrl.signal)
+      .then((data) => {
+        if (!ctrl.signal.aborted) {
+          applyPayload(data);
+          setSectionLoading(false);
+        }
+      })
+      .catch((err) => {
+        if (!ctrl.signal.aborted) {
+          setSectionError(err instanceof Error ? err.message : "無法連線典籍伺服器");
+          setSectionLoading(false);
+        }
+      });
+
+    return () => ctrl.abort();
+  }, [open, libTab, canonBook, retryTick]);
+
+  // Debounced server-side global search via GET /api/kb?q=...&limit=14
+  const q = query.trim().toLowerCase();
+  useEffect(() => {
+    if (!open || q.length < 2) {
+      setGlobalHits([]);
+      setSearchingGlobal(false);
+      return;
+    }
+    const ctrl = new AbortController();
+    setSearchingGlobal(true);
+    const timer = window.setTimeout(() => {
+      fetch(`/api/kb?q=${encodeURIComponent(query.trim())}&limit=14`, { signal: ctrl.signal })
+        .then((res) => (res.ok ? (res.json() as Promise<KbSearchResponse>) : Promise.reject(new Error("search failed"))))
+        .then((data) => {
+          if (!ctrl.signal.aborted) {
+            setGlobalHits(data.hits || []);
+            setSearchingGlobal(false);
+          }
+        })
+        .catch(() => {
+          if (!ctrl.signal.aborted) {
+            setSearchingGlobal(false);
+          }
+        });
+    }, 180);
+
+    return () => {
+      window.clearTimeout(timer);
+      ctrl.abort();
+    };
+  }, [open, q, query]);
 
   useEffect(() => {
     if (!open) return;
@@ -213,13 +342,16 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
     };
   }, [open, onClose]);
 
-  const q = query.trim().toLowerCase();
-  const kbStats = useMemo(() => getKnowledgeBaseStats(), []);
-  const totalRecordCount = kbStats.totalRecords;
-  const globalHits = useMemo(() => (q.length >= 2 ? searchUnifiedKnowledge(q, 14) : []), [q]);
+  const kbStats = metaData?.stats ?? null;
+  const tableCount = kbStats?.tables.length ?? 16;
+  const totalRecordCount = kbStats?.totalRecords ?? 1400;
+  const kangxiCharCount = kbStats?.kangxiCharCount ?? 1185;
+  const skillCount = kbStats?.skillCount ?? 25;
+  const glossaryList = useMemo(() => glossaryData?.items ?? [], [glossaryData]);
+  const glossaryCount = metaData?.glossaryCount ?? glossaryList.length;
 
   const filteredTarot = useMemo(() => {
-    return TAROT_78_DECK.filter((t) => {
+    return (tarotData?.deck ?? []).filter((t) => {
       const matchSuit = tarotSuit === "all" || t.suit === tarotSuit;
       const matchQ =
         !q ||
@@ -231,10 +363,10 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         t.reversedKeywords.some((k) => k.toLowerCase().includes(q));
       return matchSuit && matchQ;
     });
-  }, [q, tarotSuit]);
+  }, [tarotData, q, tarotSuit]);
 
   const filteredRunes = useMemo(() => {
-    return ELDER_FUTHARK_24.filter((r) => {
+    return (runesData?.runes ?? []).filter((r) => {
       const matchAett = runeAett === "全部" || r.aett === runeAett;
       const matchQ =
         !q ||
@@ -246,10 +378,10 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         r.uprightPlain.toLowerCase().includes(q);
       return matchAett && matchQ;
     });
-  }, [q, runeAett]);
+  }, [runesData, q, runeAett]);
 
   const filteredFlyingStars = useMemo(() => {
-    return Object.values(FLYING_STARS_9_DB).filter((st) => {
+    return (cyclesData?.flyingStars ?? []).filter((st) => {
       return (
         !q ||
         st.name.toLowerCase().includes(q) ||
@@ -258,10 +390,10 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         st.nature.includes(q)
       );
     });
-  }, [q]);
+  }, [cyclesData, q]);
 
   const filteredKua = useMemo(() => {
-    return Object.values(BAZHAI_KUA_8_DB).filter((k) => {
+    return (cyclesData?.kua ?? []).filter((k) => {
       return (
         !q ||
         k.gua.includes(q) ||
@@ -269,10 +401,10 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         k.trait.toLowerCase().includes(q)
       );
     });
-  }, [q]);
+  }, [cyclesData, q]);
 
   const filteredMountains = useMemo(() => {
-    return TWENTY_FOUR_MOUNTAINS_DB.filter((m) => {
+    return (cyclesData?.mountains ?? []).filter((m) => {
       return (
         !q ||
         `${m.name}山`.includes(q) ||
@@ -283,10 +415,10 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         m.plainNote.toLowerCase().includes(q)
       );
     });
-  }, [q]);
+  }, [cyclesData, q]);
 
   const filteredNakshatras = useMemo(() => {
-    return VEDIC_NAKSHATRAS_27_DB.filter((nk) => {
+    return (cyclesData?.nakshatras ?? []).filter((nk) => {
       return (
         !q ||
         nk.nameZh.toLowerCase().includes(q) ||
@@ -296,10 +428,10 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         nk.shadow.toLowerCase().includes(q)
       );
     });
-  }, [q]);
+  }, [cyclesData, q]);
 
   const filteredLifePaths = useMemo(() => {
-    return Object.values(LIFE_PATH_12_DB).filter((lp) => {
+    return (cyclesData?.lifePaths ?? []).filter((lp) => {
       return (
         !q ||
         String(lp.num) === q ||
@@ -307,10 +439,10 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         lp.trait.toLowerCase().includes(q)
       );
     });
-  }, [q]);
+  }, [cyclesData, q]);
 
   const filteredProfections = useMemo(() => {
-    return Object.values(HELLENISTIC_PROFECTIONS_12_DB).filter((pf) => {
+    return (cyclesData?.profections ?? []).filter((pf) => {
       return (
         !q ||
         `${pf.house}宮`.includes(q) ||
@@ -318,7 +450,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         pf.plain.toLowerCase().includes(q)
       );
     });
-  }, [q]);
+  }, [cyclesData, q]);
 
   const handleExportVault = () => {
     const snap = exportMingliVault();
@@ -384,7 +516,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
   };
 
   const filteredGlossary = useMemo(() => {
-    return GLOSSARY_LIST.filter((item) => {
+    return glossaryList.filter((item) => {
       const matchCat = cat === "全部" || item.category === cat;
       const matchQ =
         !q ||
@@ -394,11 +526,11 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         item.detail.toLowerCase().includes(q);
       return matchCat && matchQ;
     });
-  }, [cat, q]);
+  }, [glossaryList, cat, q]);
 
   const filteredZiweiStars = useMemo(() => {
     if (ziweiTier === "經典格局") return [];
-    return Object.values(ZIWEI_STARS_DB).filter((st) => {
+    return (ziweiData?.stars ?? []).filter((st) => {
       const matchTier = ziweiTier === "全部" || st.tier === ziweiTier;
       const matchQ =
         !q ||
@@ -408,11 +540,11 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         st.careerWealth.toLowerCase().includes(q);
       return matchTier && matchQ;
     });
-  }, [ziweiTier, q]);
+  }, [ziweiData, ziweiTier, q]);
 
   const filteredZiweiPatterns = useMemo(() => {
     if (ziweiTier !== "全部" && ziweiTier !== "經典格局") return [];
-    return ZIWEI_PATTERNS_DB.filter((pt) => {
+    return (ziweiData?.patterns ?? []).filter((pt) => {
       return (
         !q ||
         pt.name.toLowerCase().includes(q) ||
@@ -420,26 +552,25 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         pt.meaning.toLowerCase().includes(q)
       );
     });
-  }, [ziweiTier, q]);
+  }, [ziweiData, ziweiTier, q]);
 
   const filteredIching = useMemo(() => {
-    return Object.values(ICHING_64_DB)
-      .sort((a, b) => a.kingWen - b.kingWen)
-      .filter((hx) => {
-        const gate = HD_GATES_DB[hx.kingWen];
-        return (
-          !q ||
-          String(hx.kingWen) === q ||
-          hx.name.toLowerCase().includes(q) ||
-          hx.guaCi.toLowerCase().includes(q) ||
-          hx.plainMeaning.toLowerCase().includes(q) ||
-          (gate && (gate.theme.toLowerCase().includes(q) || gate.gift.toLowerCase().includes(q)))
-        );
-      });
-  }, [q]);
+    const gates = ichingData?.gates;
+    return (ichingData?.hexagrams ?? []).filter((hx) => {
+      const gate = gates?.[hx.kingWen];
+      return (
+        !q ||
+        String(hx.kingWen) === q ||
+        hx.name.toLowerCase().includes(q) ||
+        hx.guaCi.toLowerCase().includes(q) ||
+        hx.plainMeaning.toLowerCase().includes(q) ||
+        (gate && (gate.theme.toLowerCase().includes(q) || gate.gift.toLowerCase().includes(q)))
+      );
+    });
+  }, [ichingData, q]);
 
   const filteredJiazi = useMemo(() => {
-    return Object.values(SIXTY_JIAZI_DB).filter((jz) => {
+    return (jiaziData?.items ?? []).filter((jz) => {
       return (
         !q ||
         jz.ganZhi.toLowerCase().includes(q) ||
@@ -449,10 +580,10 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         jz.specialTags.some((t) => t.toLowerCase().includes(q))
       );
     });
-  }, [q]);
+  }, [jiaziData, q]);
 
   const filtered81 = useMemo(() => {
-    return Object.values(NUMEROLOGY_81_DB).filter((item) => {
+    return (numHdData?.num81 ?? []).filter((item) => {
       return (
         !q ||
         String(item.num) === q ||
@@ -461,10 +592,10 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         item.meaning.toLowerCase().includes(q)
       );
     });
-  }, [q]);
+  }, [numHdData, q]);
 
   const filteredChannels = useMemo(() => {
-    return HD_CHANNELS_DB.filter((ch) => {
+    return (numHdData?.channels ?? []).filter((ch) => {
       return (
         !q ||
         ch.id.includes(q) ||
@@ -474,10 +605,10 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         ch.theme.toLowerCase().includes(q)
       );
     });
-  }, [q]);
+  }, [numHdData, q]);
 
   const filteredSigns = useMemo(() => {
-    return Object.values(ASTRO_SIGNS_DB).filter((s) => {
+    return (numHdData?.signs ?? []).filter((s) => {
       return (
         !q ||
         s.sign.toLowerCase().includes(q) ||
@@ -487,10 +618,10 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         s.strength.toLowerCase().includes(q)
       );
     });
-  }, [q]);
+  }, [numHdData, q]);
 
   const filteredHouses = useMemo(() => {
-    return Object.values(ASTRO_HOUSES_DB).filter((h) => {
+    return (numHdData?.houses ?? []).filter((h) => {
       return (
         !q ||
         h.name.toLowerCase().includes(q) ||
@@ -499,7 +630,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         h.practicalNote.toLowerCase().includes(q)
       );
     });
-  }, [q]);
+  }, [numHdData, q]);
 
   if (!open || !mounted) return null;
 
@@ -522,11 +653,11 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
               <BookMarked className="w-4 h-4 tone-cinnabar" />
               十脈典籍百科與資料庫管理中心
               <span className="text-[11px] font-sans px-2 py-0.5 rounded-full pill-gold font-bold">
-                收錄 {totalRecordCount}+ 條目 · {kbStats.kangxiCharCount}+ 康熙字 · {kbStats.skillCount} Skills
+                收錄 {totalRecordCount.toLocaleString()}+ 條目 · {kangxiCharCount.toLocaleString()}+ 康熙字 · {skillCount} Skills
               </span>
             </h3>
             <p className="text-[11px] sm:text-xs text-[var(--text-muted)] mt-0.5">
-              跨 {kbStats.tables.length} 座權威典籍資料庫全域檢索：窮通寶鑑、三命通會、滴天髓、紫微骨髓賦、奇門 81 格、大六壬、周易大象、占星恆星與吠陀大運、基因天命
+              跨 {tableCount} 座權威典籍資料庫伺服器即時檢索（{KB_MANIFEST.dbFileCount} 模組按需載入）：窮通寶鑑、三命通會、滴天髓、紫微骨髓賦、奇門 81 格、大六壬、周易大象、占星恆星與吠陀大運、基因天命
             </p>
           </div>
           <button
@@ -544,7 +675,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
           <div className="flex sm:flex-wrap gap-1.5 overflow-x-auto sm:overflow-visible pb-0.5 no-scrollbar">
             {(
               [
-                ["glossary", `術語百科 (${GLOSSARY_LIST.length})`, ScrollText],
+                ["glossary", glossaryCount > 0 ? `術語百科 (${glossaryCount})` : "術語百科", ScrollText],
                 ["canons", "古籍書庫 (590+)", BookOpen],
                 ["cycles", "風水・星宿・靈數", Orbit],
                 ["tarot78", "偉特塔羅 (78)", Wand2],
@@ -553,7 +684,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 ["iching", "64卦與閘門", Sparkles],
                 ["jiazi", "六十甲子 (60)", Compass],
                 ["numhd", "81數理・通道・星盤", BookMarked],
-                ["vault", `資料庫管理・${kbStats.skillCount} Skills`, Database],
+                ["vault", `資料庫管理・${skillCount} Skills`, Database],
               ] as const
             ).map(([k, lbl, Icon]) => (
               <button
@@ -578,7 +709,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
             <input
               ref={searchInputRef}
               type="text"
-              placeholder={`跨 ${kbStats.tables.length} 座典籍庫全域搜尋：窮通、滴天髓、三命通會、大六壬、青龍返首、軒轅十四、骨髓賦、喜用神...`}
+              placeholder={`跨 ${tableCount} 座典籍庫全域搜尋：窮通、滴天髓、三命通會、大六壬、青龍返首、軒轅十四、骨髓賦、喜用神...`}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               className="w-full pl-9 pr-14 py-2 text-xs sm:text-sm rounded-xl surface-elevated focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
@@ -600,27 +731,34 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
           </div>
 
           {/* Cross-Database Clickable Quick Hits Strip when typing >= 2 chars */}
-          {globalHits.length > 0 && libTab !== "vault" && (
+          {(globalHits.length > 0 || searchingGlobal) && libTab !== "vault" && (
             <div className="rounded-xl p-2.5 surface-elevated border border-[var(--accent-gold)]/45 space-y-1.5">
               <div className="text-[10.5px] font-bold tone-gold flex items-center justify-between">
-                <span>✦ 跨 {kbStats.tables.length} 座資料庫即時檢索命中（{globalHits.length} 筆，點擊卡片直達分類）</span>
+                <span>
+                  {searchingGlobal
+                    ? `✦ 正在透過 /api/kb 檢索 ${tableCount} 座典籍資料庫…`
+                    : `✦ 跨 ${tableCount} 座資料庫即時檢索命中（${globalHits.length} 筆，點擊卡片直達分類）`}
+                </span>
+                {searchingGlobal && <Loader2 className="w-3 h-3 animate-spin" />}
               </div>
-              <div className="flex gap-2 overflow-x-auto pb-0.5 no-scrollbar">
-                {globalHits.slice(0, 8).map((hit) => (
-                  <button
-                    key={hit.id}
-                    type="button"
-                    onClick={() => setLibTab(hit.targetTab)}
-                    className="w-[225px] shrink-0 text-left surface-card rounded-lg p-2 text-[11px] space-y-0.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors cursor-pointer"
-                  >
-                    <div className="text-[9.5px] font-bold tone-indigo truncate">{hit.source}</div>
-                    <div className="font-bold truncate">{hit.title}</div>
-                    <p className="text-[10.5px] text-[var(--text-muted)] line-clamp-2 leading-snug">
-                      {hit.snippet}
-                    </p>
-                  </button>
-                ))}
-              </div>
+              {globalHits.length > 0 && (
+                <div className="flex gap-2 overflow-x-auto pb-0.5 no-scrollbar">
+                  {globalHits.slice(0, 8).map((hit) => (
+                    <button
+                      key={hit.id}
+                      type="button"
+                      onClick={() => setLibTab(hit.targetTab)}
+                      className="w-[225px] shrink-0 text-left surface-card rounded-lg p-2 text-[11px] space-y-0.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors cursor-pointer"
+                    >
+                      <div className="text-[9.5px] font-bold tone-indigo truncate">{hit.source}</div>
+                      <div className="font-bold truncate">{hit.title}</div>
+                      <p className="text-[10.5px] text-[var(--text-muted)] line-clamp-2 leading-snug">
+                        {hit.snippet}
+                      </p>
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
@@ -630,8 +768,8 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
               {CATEGORIES.map((c) => {
                 const cnt =
                   c === "全部"
-                    ? GLOSSARY_LIST.length
-                    : GLOSSARY_LIST.filter((x) => x.category === c).length;
+                    ? glossaryList.length
+                    : glossaryList.filter((x) => x.category === c).length;
                 return (
                   <button
                     key={c}
@@ -676,7 +814,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
             </div>
           )}
 
-          {libTab === "tarot78" && (
+          {!sectionLoading && !sectionError && libTab === "tarot78" && (
             <div className="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
               {TAROT_SUIT_FILTERS.map((s) => (
                 <button
@@ -695,7 +833,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
             </div>
           )}
 
-          {libTab === "runes24" && (
+          {!sectionLoading && !sectionError && libTab === "runes24" && (
             <div className="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
               {RUNE_AETT_FILTERS.map((a) => (
                 <button
@@ -714,7 +852,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
             </div>
           )}
 
-          {libTab === "ziwei" && (
+          {!sectionLoading && !sectionError && libTab === "ziwei" && (
             <div className="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
               {ZIWEI_TIERS.map((t) => (
                 <button
@@ -762,8 +900,29 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
 
         {/* Scrollable Content Area */}
         <div className="p-4 sm:p-5 overflow-y-auto space-y-3 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+          {libTab !== "vault" && sectionError && (
+            <div className="surface-elevated rounded-2xl p-5 text-center space-y-2.5 border border-[var(--accent-cinnabar)]/40">
+              <p className="text-xs font-semibold tone-cinnabar">{sectionError}</p>
+              <button
+                type="button"
+                onClick={() => setRetryTick((n) => n + 1)}
+                className="px-3 py-1.5 rounded-xl pill-gold text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+                重新載入典籍資料
+              </button>
+            </div>
+          )}
+
+          {libTab !== "vault" && sectionLoading && !sectionError && (
+            <div className="surface-elevated rounded-2xl py-10 px-4 flex flex-col items-center justify-center gap-2.5 text-xs text-[var(--text-muted)]">
+              <Loader2 className="w-5 h-5 animate-spin tone-gold" />
+              <span>正由伺服器按需載入典籍資料庫（支援離線快取）…</span>
+            </div>
+          )}
+
           {/* TAB 1: Glossary */}
-          {libTab === "glossary" &&
+          {!sectionLoading && !sectionError && libTab === "glossary" &&
             (filteredGlossary.length > 0 ? (
               filteredGlossary.map((item) => (
                 <div key={item.term} className="surface-elevated rounded-2xl p-3.5 sm:p-4 space-y-2">
@@ -796,7 +955,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
             ))}
 
           {/* NEW TAB: Feng Shui / 24 Mountains / 27 Vedic Nakshatras / Numerology & Profections */}
-          {libTab === "cycles" && cyclesSub === "fengshui" && (
+          {!sectionLoading && !sectionError && libTab === "cycles" && cyclesSub === "fengshui" && (
             <div className="space-y-4">
               <div className="space-y-2">
                 <div className="text-xs font-bold tone-gold">玄空九宮飛星完整圖鑑（下元九運 2024–2043 實戰判準）</div>
@@ -863,7 +1022,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
             </div>
           )}
 
-          {libTab === "cycles" && cyclesSub === "mountains24" && (
+          {!sectionLoading && !sectionError && libTab === "cycles" && cyclesSub === "mountains24" && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {filteredMountains.map((m) => (
                 <div key={m.name} className="surface-elevated rounded-xl p-3 space-y-1 text-xs">
@@ -885,7 +1044,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
             </div>
           )}
 
-          {libTab === "cycles" && cyclesSub === "nakshatra27" && (
+          {!sectionLoading && !sectionError && libTab === "cycles" && cyclesSub === "nakshatra27" && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {filteredNakshatras.map((nk) => (
                 <div key={nk.index} className="surface-elevated rounded-xl p-3 space-y-1 text-xs">
@@ -913,7 +1072,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
             </div>
           )}
 
-          {libTab === "cycles" && cyclesSub === "numprof" && (
+          {!sectionLoading && !sectionError && libTab === "cycles" && cyclesSub === "numprof" && (
             <div className="space-y-4">
               <div className="space-y-2">
                 <div className="text-xs font-bold tone-gold">畢達哥拉斯生命靈數（1–9 ＋ 11/22/33 大師數）</div>
@@ -943,7 +1102,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
               <div className="space-y-2">
                 <div className="text-xs font-bold tone-gold">九年流年數週期（Personal Year 1–9）</div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  {Object.values(PERSONAL_YEAR_9_DB).map((py) => (
+                  {(cyclesData?.personalYears ?? []).map((py) => (
                     <div key={py.yearNum} className="surface-elevated rounded-xl p-2.5 space-y-1 text-xs">
                       <div className="font-bold tone-cinnabar">
                         流年 {py.yearNum} · {py.theme}
@@ -976,7 +1135,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
           )}
 
           {/* TAB 2: ZiWei 32 Stars + 12 Classical Patterns */}
-          {libTab === "ziwei" && (
+          {!sectionLoading && !sectionError && libTab === "ziwei" && (
             <div className="space-y-3">
               {filteredZiweiStars.length > 0 && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1046,10 +1205,10 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
           )}
 
           {/* TAB 3: I-Ching 64 Hexagrams & 64 HD Gates */}
-          {libTab === "iching" && (
+          {!sectionLoading && !sectionError && libTab === "iching" && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {filteredIching.map((hx) => {
-                const gate = HD_GATES_DB[hx.kingWen];
+                const gate = ichingData?.gates?.[hx.kingWen];
                 return (
                   <div key={hx.kingWen} className="surface-elevated rounded-2xl p-3.5 space-y-1.5 text-xs">
                     <div className="flex items-center justify-between gap-2">
@@ -1083,7 +1242,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
           )}
 
           {/* TAB 4: 60 Jiazi Day Pillars & NaYin */}
-          {libTab === "jiazi" && (
+          {!sectionLoading && !sectionError && libTab === "jiazi" && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {filteredJiazi.map((jz) => (
                 <div key={jz.ganZhi} className="surface-elevated rounded-2xl p-3.5 space-y-1.5 text-xs">
@@ -1109,7 +1268,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
           )}
 
           {/* TAB 5: 81 Numerology / 36 HD Channels / 12 Zodiac Signs / 12 Astro Houses */}
-          {libTab === "numhd" && numHdSub === "81num" && (
+          {!sectionLoading && !sectionError && libTab === "numhd" && numHdSub === "81num" && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {filtered81.map((item) => (
                 <div key={item.num} className="surface-elevated rounded-xl p-3 flex items-start gap-2.5 text-xs">
@@ -1138,7 +1297,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
             </div>
           )}
 
-          {libTab === "numhd" && numHdSub === "hd36" && (
+          {!sectionLoading && !sectionError && libTab === "numhd" && numHdSub === "hd36" && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {filteredChannels.map((ch) => (
                 <div key={ch.id} className="surface-elevated rounded-xl p-3 space-y-1 text-xs">
@@ -1157,7 +1316,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
             </div>
           )}
 
-          {libTab === "numhd" && numHdSub === "astro12" && (
+          {!sectionLoading && !sectionError && libTab === "numhd" && numHdSub === "astro12" && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {filteredSigns.map((s) => (
                 <div key={s.sign} className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
@@ -1182,7 +1341,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
             </div>
           )}
 
-          {libTab === "numhd" && numHdSub === "houses12" && (
+          {!sectionLoading && !sectionError && libTab === "numhd" && numHdSub === "houses12" && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {filteredHouses.map((h) => (
                 <div key={h.house} className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
@@ -1202,10 +1361,10 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
           )}
 
           {/* TAB: 78 Rider-Waite-Smith Tarot Cards (Enriched with Reversed + RWS Visual Iconography + Jungian Archetypes) */}
-          {libTab === "tarot78" && (
+          {!sectionLoading && !sectionError && libTab === "tarot78" && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {filteredTarot.map((t) => {
-                const vj = TAROT_78_VISUAL_JUNG_DB[t.id];
+                const vj = tarotData?.visualJung?.[t.id];
                 return (
                   <div key={t.id} className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
                     <div className="flex items-center justify-between gap-2">
@@ -1254,7 +1413,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
           )}
 
           {/* TAB: 24 Elder Futhark Runes (Enriched with Rune Poem + Merkstave + Action) */}
-          {libTab === "runes24" && (
+          {!sectionLoading && !sectionError && libTab === "runes24" && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {filteredRunes.map((r) => (
                 <div key={r.id} className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
@@ -1318,10 +1477,12 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 ))}
               </div>
 
-              {(() => {
+              {!sectionLoading && !sectionError && (() => {
                 const q = query.trim().toLowerCase();
                 if (canonBook === "qiongtong") {
-                  const rows = Object.values(QIONGTONG_120_DB).filter(
+                  const bookData = canonBooksData.qiongtong;
+                  if (!bookData) return null;
+                  const rows = bookData.rows.filter(
                     (r) => !q || r.key.includes(q) || r.classicalQuote.includes(q) || r.priorityStems.join("").includes(q),
                   );
                   return (
@@ -1344,7 +1505,9 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                   );
                 }
                 if (canonBook === "sanming") {
-                  const rows = Object.values(SANMING_RISHI_120_DB).filter(
+                  const bookData = canonBooksData.sanming;
+                  if (!bookData) return null;
+                  const rows = bookData.rows.filter(
                     (r) => !q || r.key.includes(q) || r.classicalPattern.includes(q) || r.classicalQuote.includes(q),
                   );
                   return (
@@ -1365,9 +1528,11 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                   );
                 }
                 if (canonBook === "ditiansui") {
+                  const bookData = canonBooksData.ditiansui;
+                  if (!bookData) return null;
                   return (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      {Object.values(DITIANSUI_10_STEMS_DB).map((d) => (
+                      {bookData.rows.map((d) => (
                         <div key={d.stem} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1.5">
                           <div className="font-serif-editorial font-extrabold tone-indigo">
                             {d.stem}{d.element}（{d.yinYang}）· {d.title}
@@ -1380,7 +1545,9 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                   );
                 }
                 if (canonBook === "ziwei36") {
-                  const rows = ZIWEI_CLASSICS_36_DB.filter(
+                  const bookData = canonBooksData.ziwei36;
+                  if (!bookData) return null;
+                  const rows = bookData.rows.filter(
                     (r) => !q || r.name.includes(q) || r.originalVerse.includes(q) || r.category.includes(q),
                   );
                   return (
@@ -1399,7 +1566,9 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                   );
                 }
                 if (canonBook === "qimen81") {
-                  const rows = Object.values(QIMEN_81_PATTERNS_DB).filter(
+                  const bookData = canonBooksData.qimen81;
+                  if (!bookData) return null;
+                  const rows = bookData.rows.filter(
                     (r) => !q || r.key.includes(q) || r.patternName.includes(q) || r.classicalVerse.includes(q),
                   );
                   return (
@@ -1420,10 +1589,12 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                   );
                 }
                 if (canonBook === "daliuren") {
+                  const bookData = canonBooksData.daliuren;
+                  if (!bookData) return null;
                   return (
                     <div className="space-y-3">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {DALIUREN_12_GENERALS_DB.map((g) => (
+                        {bookData.generals.map((g) => (
                           <div key={g.name} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                             <div className="flex items-center justify-between">
                               <span className="font-serif-editorial font-extrabold tone-gold">{g.name}（{g.element}）</span>
@@ -1435,7 +1606,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                         ))}
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                        {DALIUREN_9_METHODS_DB.map((m) => (
+                        {bookData.methods.map((m) => (
                           <div key={m.id} className="surface-elevated rounded-xl p-2.5 space-y-0.5">
                             <div className="font-bold tone-cinnabar">{m.name}</div>
                             <div className="text-[10.5px] text-[var(--text-muted)]">{m.modernMeaning}</div>
@@ -1446,9 +1617,11 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                   );
                 }
                 if (canonBook === "zengshan") {
+                  const bookData = canonBooksData.zengshan;
+                  if (!bookData) return null;
                   return (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {ZENGSHAN_BUYI_16_RULES.map((r) => (
+                      {bookData.rows.map((r) => (
                         <div key={r.id} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                           <div className="font-bold tone-cinnabar">{r.sourceBook} · {r.title}</div>
                           <p className="italic text-[var(--text-main)]">「{r.quote}」</p>
@@ -1459,11 +1632,13 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                   );
                 }
                 if (canonBook === "decans_stars") {
+                  const bookData = canonBooksData.decans_stars;
+                  if (!bookData) return null;
                   return (
                     <div className="space-y-3">
                       <div className="font-bold tone-gold">✦ 15 顆中世紀《Picatrix》貝赫尼亞皇家恆星</div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {BEHENIAN_FIXED_STARS_15_DB.map((s) => (
+                        {bookData.fixedStars.map((s) => (
                           <div key={s.id} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                             <div className="flex items-center justify-between gap-2">
                               <span className="font-bold text-[var(--text-main)]">{s.nameZh} ({s.nameEn})</span>
@@ -1476,7 +1651,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                       </div>
                       <div className="font-bold tone-indigo pt-1">✦ 36 黃道十度區間（Decans × 塔羅共振）</div>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                        {ZODIAC_DECANS_36_DB.map((d) => (
+                        {bookData.decans.map((d) => (
                           <div key={d.index} className="surface-elevated rounded-xl p-2.5 space-y-0.5">
                             <div className="font-bold">{d.signZh}第{d.decanNum}旬 · {d.titleZh}</div>
                             <div className="text-[10px] tone-cinnabar font-semibold">{d.chaldeanRulerZh} · {d.tarotCardZh}</div>
@@ -1488,9 +1663,11 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                   );
                 }
                 if (canonBook === "vedic9") {
+                  const bookData = canonBooksData.vedic9;
+                  if (!bookData) return null;
                   return (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      {VIMSHOTTARI_9_DASHAS_DB.map((v) => (
+                      {bookData.rows.map((v) => (
                         <div key={v.id} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                           <div className="flex items-center justify-between">
                             <span className="font-serif-editorial font-extrabold tone-indigo">{v.nameZh} ({v.sanskrit})</span>
@@ -1503,7 +1680,9 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                     </div>
                   );
                 }
-                const gks = Object.values(GENE_KEYS_64_DB).filter(
+                const gkBook = canonBooksData.genekeys;
+                if (!gkBook) return null;
+                const gks = gkBook.rows.filter(
                   (g) => !q || String(g.gate) === q || g.hexagramZh.includes(q) || g.giftZh.toLowerCase().includes(q) || g.shadowZh.toLowerCase().includes(q),
                 );
                 return (
@@ -1776,113 +1955,124 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
               <div className="surface-elevated rounded-2xl p-4 space-y-2.5">
                 <div className="font-serif-editorial font-bold text-sm tone-gold flex items-center justify-between flex-wrap gap-2">
                   <span>
-                    內建 {kbStats.tables.length} 座結構化典籍資料庫總覽（{kbStats.totalRecords.toLocaleString()} 筆條目 ＋ {kbStats.kangxiCharCount.toLocaleString()}+ 康熙實查字）
+                    內建 {tableCount} 座結構化典籍資料庫總覽（{totalRecordCount.toLocaleString()} 筆條目 ＋ {kangxiCharCount.toLocaleString()}+ 康熙實查字）
                   </span>
                   <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
-                    {KB_MANIFEST.dbFileCount} 模組 · {KB_MANIFEST.totalKb} KB · 同步 {GITHUB_CATALOG_SYNCED_AT.slice(0, 10)}
+                    {KB_MANIFEST.dbFileCount} 模組 · {KB_MANIFEST.totalKb} KB · 同步 {(metaData?.catalogSyncedAt ?? KB_MANIFEST.syncedAt).slice(0, 10)}
                   </span>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {kbStats.tables.map((tb) => (
-                    <div key={tb.key} className="surface-card rounded-xl p-2.5 space-y-0.5">
-                      <div className="text-[10px] text-[var(--text-muted)]">{tb.domain}</div>
-                      <div className="font-bold truncate" title={tb.label}>{tb.label}</div>
-                      <div className="font-mono text-xs font-extrabold tone-cinnabar">{tb.count} 筆</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Automated GitHub Metaphysics Research Catalog (Synced via npm run kb:sync) */}
-              <div className="surface-elevated rounded-2xl p-4 space-y-3">
-                <div className="flex items-center justify-between flex-wrap gap-2">
-                  <div className="font-serif-editorial font-bold text-sm tone-jade">
-                    自動化 GitHub 命理開源專案研究庫（{VERIFIED_GITHUB_REPOS.length} 個實測核心專案 · 累計 ★{GITHUB_CURATED_TOTAL_STARS.toLocaleString()}）
+                {kbStats ? (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    {kbStats.tables.map((tb) => (
+                      <div key={tb.key} className="surface-card rounded-xl p-2.5 space-y-0.5">
+                        <div className="text-[10px] text-[var(--text-muted)]">{tb.domain}</div>
+                        <div className="font-bold truncate" title={tb.label}>{tb.label}</div>
+                        <div className="font-mono text-xs font-extrabold tone-cinnabar">{tb.count} 筆</div>
+                      </div>
+                    ))}
                   </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full pill-jade font-bold">
-                    npm run kb:sync 自動同步
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {VERIFIED_GITHUB_REPOS.map((r) => (
-                    <a
-                      key={r.repo}
-                      href={r.htmlUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="surface-card rounded-xl p-2.5 space-y-1 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors block"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] font-extrabold text-[var(--text-main)] truncate">
-                          {r.repo}
-                        </span>
-                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded pill-gold font-bold shrink-0">
-                          ★{r.stars.toLocaleString()}
-                        </span>
-                      </div>
-                      <div className="text-[10.5px] font-semibold tone-indigo">
-                        {r.domain} · 典籍：{r.books.join("／")}
-                      </div>
-                      {r.description && (
-                        <div className="text-[10.5px] text-[var(--text-muted)] line-clamp-1">
-                          {r.description}
-                        </div>
-                      )}
-                      <div className="text-[9.5px] font-mono text-[var(--text-muted)]">
-                        {r.language} · {r.license} · 更新 {r.pushedAt}
-                      </div>
-                    </a>
-                  ))}
-                </div>
-
-                {DISCOVERED_GITHUB_REPOS.length > 0 && (
-                  <div className="pt-2 border-t border-[var(--border-subtle)] space-y-1.5">
-                    <div className="text-[11px] font-bold text-[var(--text-muted)]">
-                      ✦ 自動探索最新高星候選專案（待持續研讀擴充，共 {DISCOVERED_GITHUB_REPOS.length} 個）：
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {DISCOVERED_GITHUB_REPOS.map((d) => (
-                        <a
-                          key={d.repo}
-                          href={d.htmlUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-[10.5px] font-mono px-2 py-1 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-main)]"
-                          title={d.description}
-                        >
-                          {d.repo} <span className="tone-gold font-bold">★{d.stars}</span>
-                        </a>
-                      ))}
-                    </div>
+                ) : (
+                  <div className="text-[11px] text-[var(--text-muted)] py-3 flex items-center gap-1.5">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin tone-gold" />
+                    正在從 `/api/kb` 載入典籍統計與研究目錄…
                   </div>
                 )}
               </div>
 
-              {/* 20 Integrated Skills Registry */}
-              <div className="surface-elevated rounded-2xl p-4 space-y-2.5">
-                <div className="font-serif-editorial font-bold text-sm tone-indigo">
-                  已收錄 {kbStats.skillCount} 套東西方命理典籍與推演脈絡總覽
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {INTEGRATED_SKILLS_REGISTRY.map((sk) => (
-                    <div key={sk.id} className="surface-card rounded-xl p-2.5 space-y-0.5 border border-[var(--border-subtle)]">
-                      <div className="flex items-center justify-between gap-1.5">
-                        <span className="font-bold flex items-center gap-1 truncate">
-                          <CheckCircle2 className="w-3 h-3 tone-jade shrink-0" />
-                          {sk.domain} · {sk.version}
-                        </span>
-                        <span className="text-[9.5px] px-1.5 py-0.5 rounded surface-elevated text-[var(--text-muted)] shrink-0">
-                          {sk.camp}
-                        </span>
+              {/* Automated GitHub Metaphysics Research Catalog (Synced via npm run kb:sync) */}
+              {metaData && (
+                <div className="surface-elevated rounded-2xl p-4 space-y-3">
+                  <div className="flex items-center justify-between flex-wrap gap-2">
+                    <div className="font-serif-editorial font-bold text-sm tone-jade">
+                      自動化 GitHub 命理開源專案研究庫（{metaData.verifiedRepos.length} 個實測核心專案 · 累計 ★{metaData.curatedTotalStars.toLocaleString()}）
+                    </div>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full pill-jade font-bold">
+                      npm run kb:sync 自動同步
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {metaData.verifiedRepos.map((r) => (
+                      <a
+                        key={r.repo}
+                        href={r.htmlUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="surface-card rounded-xl p-2.5 space-y-1 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors block"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-[11px] font-extrabold text-[var(--text-main)] truncate">
+                            {r.repo}
+                          </span>
+                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded pill-gold font-bold shrink-0">
+                            ★{r.stars.toLocaleString()}
+                          </span>
+                        </div>
+                        <div className="text-[10.5px] font-semibold tone-indigo">
+                          {r.domain} · 典籍：{r.books.join("／")}
+                        </div>
+                        {r.description && (
+                          <div className="text-[10.5px] text-[var(--text-muted)] line-clamp-1">
+                            {r.description}
+                          </div>
+                        )}
+                        <div className="text-[9.5px] font-mono text-[var(--text-muted)]">
+                          {r.language} · {r.license} · 更新 {r.pushedAt}
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+
+                  {metaData.discoveredRepos.length > 0 && (
+                    <div className="pt-2 border-t border-[var(--border-subtle)] space-y-1.5">
+                      <div className="text-[11px] font-bold text-[var(--text-muted)]">
+                        ✦ 自動探索最新高星候選專案（待持續研讀擴充，共 {metaData.discoveredRepos.length} 個）：
                       </div>
-                      <div className="text-[11px] text-[var(--text-main)]/92 leading-snug">{sk.label}</div>
-                      <div className="text-[10px] font-mono text-[var(--text-muted)] truncate">
-                        來源：{sk.sourceRepo} ({sk.engineFile})
+                      <div className="flex flex-wrap gap-1.5">
+                        {metaData.discoveredRepos.map((d) => (
+                          <a
+                            key={d.repo}
+                            href={d.htmlUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-[10.5px] font-mono px-2 py-1 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-main)]"
+                            title={d.description}
+                          >
+                            {d.repo} <span className="tone-gold font-bold">★{d.stars}</span>
+                          </a>
+                        ))}
                       </div>
                     </div>
-                  ))}
+                  )}
                 </div>
-              </div>
+              )}
+
+              {/* Integrated Skills Registry */}
+              {metaData && (
+                <div className="surface-elevated rounded-2xl p-4 space-y-2.5">
+                  <div className="font-serif-editorial font-bold text-sm tone-indigo">
+                    已收錄 {skillCount} 套東西方命理典籍與推演脈絡總覽
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {metaData.skills.map((sk) => (
+                      <div key={sk.id} className="surface-card rounded-xl p-2.5 space-y-0.5 border border-[var(--border-subtle)]">
+                        <div className="flex items-center justify-between gap-1.5">
+                          <span className="font-bold flex items-center gap-1 truncate">
+                            <CheckCircle2 className="w-3 h-3 tone-jade shrink-0" />
+                            {sk.domain} · {sk.version}
+                          </span>
+                          <span className="text-[9.5px] px-1.5 py-0.5 rounded surface-elevated text-[var(--text-muted)] shrink-0">
+                            {sk.camp}
+                          </span>
+                        </div>
+                        <div className="text-[11px] text-[var(--text-main)]/92 leading-snug">{sk.label}</div>
+                        <div className="text-[10px] font-mono text-[var(--text-muted)] truncate">
+                          來源：{sk.sourceRepo} ({sk.engineFile})
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>

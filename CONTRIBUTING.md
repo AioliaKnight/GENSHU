@@ -11,8 +11,8 @@
 每次提交或開啟 PR 前，必須在本機確認以下指令 **零錯誤通過**：
 
 ```bash
-npm run verify   # 1) kb:audit（40 座典籍完整性稽核）
-                 # 2) test:engines（16/16 確定性引擎回歸測試）
+npm run verify   # 1) kb:audit（44 座典籍與敘事庫完整性稽核）
+                 # 2) test:engines（32/32 確定性引擎回歸測試）
                  # 3) tsc --noEmit（嚴格型別檢查）
 npm run build    # Next.js 正式環境編譯與路由打包驗證
 ```
@@ -35,7 +35,7 @@ npm run build    # Next.js 正式環境編譯與路由打包驗證
    - `src/lib/engines/` 內所有排盤引擎必須為純確定性計算，不可呼叫外部網路或產生不可重現漂移。
    - 新增或修改規則時，請在 `scripts/test-engines.mjs` 補上對應斷言。
 2. **典籍資料庫治理**：
-   - 切勿手動編輯 `*.generated.ts`（由 `npm run kb:sync` 自動生成）。
+   - 切勿手動編輯 `*.generated.ts`（由 `npm run kb:sync` 自動生成；新增開源專案請加入 `scripts/sync-knowledge-db.mjs` 的 `CURATED_REPOS`）。
    - 輸出文案應避免出現雙句號（`。。`）或跨盤一致的空殼樣板語句（由 `test:engines` 檢核）。
 3. **前端效能邊界**：
    - 避免在 `"use client"` 元件新增大型典籍資料庫的靜態匯入，優先改由 `/api/analyze` 或 `/api/kb` 伺服器端提供。

@@ -1026,6 +1026,45 @@ await test("31. Compatibility Score Calibration Audit: Honest Low-Score Spread (
   assert.ok(highSample.score - lowSample.score >= 35, "Score spread between low and high pairs must be >=35 points");
 });
 
+await test("32. KB Catalog Hygiene & Client Bundle Decoupling (GlossaryModal -> /api/kb)", async () => {
+  const fs = await import("node:fs");
+  const { KB_MANIFEST } = await import("@/lib/data/kbManifest.generated");
+  const { VERIFIED_GITHUB_REPOS, DISCOVERED_GITHUB_REPOS } = await import(
+    "@/lib/data/githubResearchCatalog.generated"
+  );
+
+  assert.ok(KB_MANIFEST.dbFileCount >= 44, "KB_MANIFEST must reflect >=44 audited classical DB modules");
+  assert.ok(VERIFIED_GITHUB_REPOS.length >= 80, `Expected >=80 live curated GitHub repos, got ${VERIFIED_GITHUB_REPOS.length}`);
+  assert.equal(KB_MANIFEST.curatedLiveRepoCount, VERIFIED_GITHUB_REPOS.length, "KB_MANIFEST curatedLiveRepoCount must match VERIFIED_GITHUB_REPOS.length");
+
+  const noiseRe = /(dictatorship|censorship|firewall|\bgfw\b)/i;
+  for (const d of DISCOVERED_GITHUB_REPOS) {
+    assert.equal(
+      noiseRe.test(`${d.repo} ${d.description}`),
+      false,
+      `DISCOVERED_GITHUB_REPOS must not contain off-topic noise repo: ${d.repo}`
+    );
+  }
+
+  const modalSrc = fs.readFileSync("src/components/common/GlossaryModal.tsx", "utf-8");
+  assert.ok(modalSrc.includes("/api/kb?section="), "GlossaryModal must lazy-load encyclopedia sections via /api/kb");
+  assert.ok(modalSrc.includes("/api/kb?q="), "GlossaryModal must run global search via /api/kb?q=");
+
+  // Ensure zero runtime imports of heavy DB modules in GlossaryModal.tsx (import type only)
+  const runtimeDataImports = modalSrc
+    .split("\n")
+    .filter((line) => /^\s*import\s+(?!type\b)/.test(line) && /@\/lib\/(data\/(?!kbManifest\.generated)|glossary)/.test(line));
+  assert.equal(
+    runtimeDataImports.length,
+    0,
+    `GlossaryModal.tsx must not statically import heavy DBs at runtime: ${runtimeDataImports.join("; ")}`
+  );
+
+  const kbRouteSrc = fs.readFileSync("src/app/api/kb/route.ts", "utf-8");
+  assert.ok(kbRouteSrc.includes("VALID_SECTIONS") && kbRouteSrc.includes("VALID_CANON_BOOKS"), "/api/kb must validate section & book query params");
+  assert.ok(kbRouteSrc.includes("status: 400"), "/api/kb must reject invalid parameters with HTTP 400");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

@@ -2,6 +2,11 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [2026-12-13] — 典籍百科伺服器按需架構（`/api/kb`）、GitHub 研究庫防雜訊硬化與全專案文件同步
+- **P1 典籍百科前端瘦身（`GlossaryModal.tsx` + `api/kb/route.ts` + `kbApiTypes.ts`）**：擴充 `GET /api/kb` 支援分區按需載入（`?section=meta|glossary|ziwei|iching|jiazi|tarot78|runes24|cycles|numhd`）與古籍書目按需讀取（`?section=canons&book=...`）並加入嚴格 `400` 參數校驗；重構 `GlossaryModal.tsx` 全面改採 `import type` 與記憶體快取＋`/api/kb` 即時搜尋／按需載入，徹底移除前端 20 座靜態典籍資料庫打包。
+- **GitHub 研究目錄治理與自動同步硬化（`sync-knowledge-db.mjs`）**：將先前手動補入的 19 座 2026 實測有效開源專案正式收編進 `CURATED_REPOS`（共 88 座實測 100% 存活、累計 ★62,351），避免週排程同步覆寫遺失；於自動探索流程加入政治／非命理雜訊過濾黑名單（根除 `china-dictatorship` 等誤收條目），並重新執行 `npm run kb:sync` 對齊 `kbManifest.generated.ts`（44 模組、`1,387.2 KB`、`21,542` 行）。
+- **全專案工程文件同步與第 32 項回歸測試**：同步更新 `ARCHITECTURE.md`（補齊 `/api/mcp`、`/api/health`、46 檔八大分域與正確模組數）、`AGENTS.md`（Next.js 16 / 32 項測試）、`CONTRIBUTING.md`、`README.md` 與 `skills/mingli-unified/SKILL.md`（v3.2.0），並新增 Test #32 鎖定研究目錄零雜訊與 `GlossaryModal` 零靜態重庫匯入（`32/32` 全數通過）。
+
 ## [2026-12-13] — 合盤計分模型常態校準（消除高分通膨、真實反映沖克低分）
 - **計分校準 (`multiSystemEngine.ts`)**：修正紫微四化互飛（原必加分導致全樣本 84–96 分）與西洋 7 星比較盤（原無緊密相位懲罰導致均分 91.3 分）的結構性高分通膨，改以「核心宮位化忌扣分、硬合相（火/土）區分、緊密刑沖加權扣分與雙向偏忌神減分」建立真實常態分佈（198 組實測區間 37–85 分，均分 64.3，自然涵蓋需多體諒～天作共振四階）。
 - **自動化驗證**：新增 Test #31，驗證張力沖克盤確實落入 `<58`（需多體諒）區間且與高契合盤拉開 ≥35 分鑑別度（`31/31` 全數通過）。
@@ -117,7 +122,8 @@
 - 精簡 `AGENTS.md`、`CONTRIBUTING.md`、`ARCHITECTURE.md` 與 `skills/mingli-unified/SKILL.md` 中的過嚴或未自動化規範（如硬性字串禁令、任意檔案大小門檻與絕對 hex 禁令），使工程規範與實際自動化驗證一致。
 
 ### Planned
-- 將 `GlossaryModal.tsx` 檢索改接 `GET /api/kb` 徹底移除前端靜態全庫打包（預估再省 ~490 KB JS）。
+- 將 `public/tarot/*.jpg`（19.40 MB）批次轉為 WebP/AVIF 並提供縮圖版，縮減圖片流量。
+- 將 `ZiWeiGrid` 與 `MasterOverviewPanel` 的前端典籍查詢收斂進 `/api/analyze` 回傳結果。
 - 將 `public/tarot/*.jpg`（19.40 MB）批次轉檔為 WebP/AVIF 並提供牌陣用縮圖。
 - 補齊 ESLint 9 Flat Config 並納入 GitHub Actions CI。
 

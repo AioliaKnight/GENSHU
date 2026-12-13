@@ -92,6 +92,26 @@ const CURATED_REPOS = [
   { repo: "lizecheng2021-maker/metaphysics-synthesis-skill", domain: "八字・梅花・六爻・風水・塔羅輸入契約與用神規則庫", camp: "跨體系演算法", books: ["納甲六爻用神", "形家優先風水"] },
   { repo: "CReizner/SharpAstrology.HumanDesign", domain: "人類圖輪迴交叉・分定義・行運與合盤通道運算引擎", camp: "西方占星與身心", books: ["Human Design BodyGraph", "Incarnation Cross"] },
   { repo: "john-walks-slow/open-iching", domain: "開放《周易》六十四卦與十翼（彖傳／象傳／序卦）結構化 JSON 庫", camp: "東方古法", books: ["周易", "十翼易傳"] },
+  // 2026 Live-Verified East-West Metaphysics & MCP Architecture Repositories
+  { repo: "openfate-ai/bazi-engine", domain: "子平八字・可追溯規則證據鏈與歷史 DST", camp: "東方古法", books: ["子平真詮", "窮通寶鑑", "三命通會", "滴天髓闡微"] },
+  { repo: "ai-freer/fortune-skill", domain: "八字紫微・雙時基與節氣／子時交界防護", camp: "東方古法", books: ["子平真詮", "紫微斗數全書"] },
+  { repo: "Johnson-Jia/ziwei-bazi-reading", domain: "八字四參合定用（旺衰×格局×調候×流通）與正向轉化", camp: "跨體系演算法", books: ["子平真詮", "窮通寶鑑", "紫微斗數"] },
+  { repo: "LouisLin0723/ziwei-bench", domain: "紫微斗數確定性排盤評測與流派慣例基準", camp: "東方古法", books: ["紫微斗數流派慣例"] },
+  { repo: "jinjingzhong/ziwei-web", domain: "紫微斗數・四化互飛合盤與命格分享卡", camp: "東方古法", books: ["中州派紫微斗數", "四化飛星合盤"] },
+  { repo: "ChiShengChen/bazaar-of-fates", domain: "十一脈統合・七政四餘與雙人合盤", camp: "跨體系演算法", books: ["果老星宗", "七政四餘", "紫微全空間驗證"] },
+  { repo: "wolke/yijing-fengshui", domain: "易經陽宅・九宮名位六十四卦診斷", camp: "東方古法", books: ["易經陽宅學說", "八宅名位長幼有序"] },
+  { repo: "limcheekin/qishui", domain: "後天八卦九宮・奇門八門與二十四山互動羅盤", camp: "東方古法", books: ["奇門遁甲", "玄空二十四山"] },
+  { repo: "heavyblotto/caelus", domain: "西洋占星・地理占星 ACG 與 MCP 工具", camp: "西方占星與身心", books: ["希臘古典占星", "地理占星 ACG"] },
+  { repo: "katelouie/stellium", domain: "現代占星・SVG 與出版級命書排版引擎", camp: "西方占星與身心", books: ["Swiss Ephemeris", "Natal & Transit Charts"] },
+  { repo: "swisseph-js/swisseph", domain: "Swiss Ephemeris 現代 TypeScript／WASM 天文星曆封裝", camp: "西方占星與身心", books: ["Swiss Ephemeris"] },
+  { repo: "sa3952/Armillary", domain: "希臘古典占星・歲運推進（Annual Profections）與主星定位", camp: "西方占星與身心", books: ["Hellenistic Astrology", "Annual Profections"] },
+  { repo: "joyozhang333-lgtm/human-design-llm", domain: "人類圖・防編造校驗與反宿命語氣回歸框架", camp: "西方占星與身心", books: ["Rave I'Ching", "BodyGraph 決定性校驗"] },
+  { repo: "artvitu/human-design-mcp", domain: "人類圖四箭頭生活變數（PHS／環境／視角／動機）MCP", camp: "西方占星與身心", books: ["Human Design Variables", "PHS"] },
+  { repo: "northtara/jyotishganit", domain: "印度吠陀占星・Vimshottari 大運與恆星曆精算", camp: "北歐與印度古占", books: ["Brihat Parashara Hora Shastra", "Vimshottari Dasha"] },
+  { repo: "RoxyAPI/jyotish-vedic-astrology-app", domain: "Next.js 印度吠陀占星 Panchangam 與流年次運應用", camp: "北歐與印度古占", books: ["Panchangam", "Antardasha / Bhukti"] },
+  { repo: "gr8monk3ys/numerology", domain: "畢達哥拉斯生命靈數・四大高峰・挑戰與業力債引擎", camp: "西方占星與身心", books: ["Pythagorean Numerology", "Four Pinnacles"] },
+  { repo: "arcanaland/esoterica", domain: "偉特塔羅黃金黎明占星對應・旬度與元素尊貴資料集", camp: "西方占星與身心", books: ["Golden Dawn Book T", "Rider-Waite-Smith"] },
+  { repo: "arcanascore/awesome-astrology-skills", domain: "2026 東西方命理 AI Agent Skill 與 MCP 協議精選目錄", camp: "跨體系演算法", books: ["MCP 2026", "Astrology & Metaphysics Skills"] },
 ];
 
 const DISCOVERY_TOPICS = [
@@ -145,22 +165,28 @@ async function fetchRepoMetadata(entry) {
   }
 }
 
+const NOISE_REPO_RE =
+  /(dictatorship|censorship|politics|political|firewall|\bgfw\b|antifa|propaganda|vpn|proxy|leetcode|crack|keygen|awesome-china|china-dictatorship)/i;
+
 async function discoverFreshRepos(curatedSet) {
   const discovered = [];
-  const seen = new Set(curatedSet);
+  const seen = new Set(Array.from(curatedSet, (r) => r.toLowerCase()));
   for (const t of DISCOVERY_TOPICS) {
     try {
-      const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(t.query)}&sort=stars&order=desc&per_page=8`;
+      const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(t.query)}&sort=stars&order=desc&per_page=10`;
       const res = await fetch(url, { headers: ghHeaders() });
       if (!res.ok) continue;
       const json = await res.json();
       for (const r of json.items || []) {
-        if (!r.full_name || seen.has(r.full_name)) continue;
-        // Filter out non-metaphysics noise repos
+        if (!r.full_name) continue;
+        const normalizedName = r.full_name.toLowerCase();
+        if (seen.has(normalizedName)) continue;
+        // Filter out non-metaphysics & political/off-topic noise repos
         const hay = `${r.full_name} ${r.description || ""}`.toLowerCase();
-        const relevant = /(bazi|ziwei|iztro|iching|liuyao|qimen|astro|jyotish|vedic|tarot|rune|kabbalah|mingli|八字|紫微|易經|易经|奇門|奇门|六爻|占星|命理|玄學|玄学)/.test(hay);
+        if (NOISE_REPO_RE.test(hay)) continue;
+        const relevant = /(bazi|ziwei|iztro|iching|i-ching|liuyao|qimen|daliuren|astrolog|ephemeris|jyotish|vedic|tarot|futhark|runes|kabbalah|mingli|human.?design|八字|紫微|易經|易经|奇門|奇门|六爻|六壬|占星|命理|玄學|玄学|塔羅|塔罗|風水|风水)/.test(hay);
         if (!relevant) continue;
-        seen.add(r.full_name);
+        seen.add(normalizedName);
         discovered.push({
           repo: r.full_name,
           topic: t.topic,
@@ -228,6 +254,10 @@ async function auditLocalDatabases() {
     "nameologyDeepDB.ts",
     "fengShuiAndCyclesDB.ts",
     "wuxingDeepDB.ts",
+    "baziTwelveStagesDB.ts",
+    "vedicPanchangDB.ts",
+    "vernacularNarrativeDB.ts",
+    "compatibilityNarrativeDB.ts",
   ];
 
   const missing = requiredCanons.filter((f) => !fs.existsSync(path.join(DATA_DIR, f)));

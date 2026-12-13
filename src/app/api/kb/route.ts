@@ -1,37 +1,240 @@
 import { NextResponse } from "next/server";
+import { GLOSSARY_LIST } from "@/lib/glossary";
 import {
   getKnowledgeBaseStats,
   INTEGRATED_SKILLS_REGISTRY,
   searchUnifiedKnowledge,
 } from "@/lib/data/unifiedKnowledgeRegistry";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
+import {
+  DISCOVERED_GITHUB_REPOS,
+  GITHUB_CATALOG_SYNCED_AT,
+  GITHUB_CURATED_TOTAL_STARS,
+  VERIFIED_GITHUB_REPOS,
+} from "@/lib/data/githubResearchCatalog.generated";
+import { ZIWEI_PATTERNS_DB, ZIWEI_STARS_DB } from "@/lib/data/ziweiStarsDB";
+import { ICHING_64_DB } from "@/lib/data/iching64Hexagrams";
+import { SIXTY_JIAZI_DB } from "@/lib/data/baziSixtyJiazi";
+import {
+  ASTRO_HOUSES_DB,
+  ASTRO_SIGNS_DB,
+  HD_CHANNELS_DB,
+  HD_GATES_DB,
+} from "@/lib/data/astroAndHumanDesignDB";
+import {
+  BAZHAI_KUA_8_DB,
+  FLYING_STARS_9_DB,
+  HELLENISTIC_PROFECTIONS_12_DB,
+  LIFE_PATH_12_DB,
+  PERSONAL_YEAR_9_DB,
+  TWENTY_FOUR_MOUNTAINS_DB,
+  VEDIC_NAKSHATRAS_27_DB,
+} from "@/lib/data/fengShuiAndCyclesDB";
+import { NUMEROLOGY_81_DB } from "@/lib/data/kangxiAnd81DB";
+import { TAROT_78_DECK } from "@/lib/data/tarot78DB";
+import { TAROT_78_VISUAL_JUNG_DB } from "@/lib/data/tarotVisualJungDB";
+import { ELDER_FUTHARK_24 } from "@/lib/engines/runesEngine";
+import {
+  DITIANSUI_10_STEMS_DB,
+  QIONGTONG_120_DB,
+} from "@/lib/data/baziQiongtongDitiansuiDB";
+import { SANMING_RISHI_120_DB } from "@/lib/data/sanmingRishi120DB";
+import { ZIWEI_CLASSICS_36_DB } from "@/lib/data/ziweiClassicsCanonDB";
+import { QIMEN_81_PATTERNS_DB } from "@/lib/data/qimen81PatternsDB";
+import {
+  DALIUREN_12_GENERALS_DB,
+  DALIUREN_9_METHODS_DB,
+} from "@/lib/data/daliurenCanonDB";
+import {
+  BEHENIAN_FIXED_STARS_15_DB,
+  ZODIAC_DECANS_36_DB,
+} from "@/lib/data/astroClassicsCanonDB";
+import { VIMSHOTTARI_9_DASHAS_DB } from "@/lib/data/vedicDasha9DB";
+import { GENE_KEYS_64_DB } from "@/lib/data/geneKeys64DB";
+import { ZENGSHAN_BUYI_16_RULES } from "@/lib/data/ichingClassicsCanonDB";
+import type {
+  KbCanonBookKey,
+  KbCanonBookPayloads,
+  KbCyclesPayload,
+  KbGlossaryPayload,
+  KbIchingPayload,
+  KbJiaziPayload,
+  KbMetaPayload,
+  KbNumHdPayload,
+  KbRunes24Payload,
+  KbSectionKey,
+  KbTarot78Payload,
+  KbZiweiPayload,
+} from "@/lib/kbApiTypes";
+
+const CACHE_HEADERS = {
+  "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+};
+
+const VALID_SECTIONS = new Set<KbSectionKey>([
+  "meta",
+  "glossary",
+  "ziwei",
+  "iching",
+  "jiazi",
+  "tarot78",
+  "runes24",
+  "cycles",
+  "numhd",
+  "canons",
+]);
+
+const VALID_CANON_BOOKS = new Set<KbCanonBookKey>([
+  "qiongtong",
+  "sanming",
+  "ditiansui",
+  "ziwei36",
+  "qimen81",
+  "daliuren",
+  "zengshan",
+  "decans_stars",
+  "vedic9",
+  "genekeys",
+]);
+
+function buildCanonBookPayload(book: KbCanonBookKey): KbCanonBookPayloads[KbCanonBookKey] {
+  switch (book) {
+    case "qiongtong":
+      return { book, rows: Object.values(QIONGTONG_120_DB) };
+    case "sanming":
+      return { book, rows: Object.values(SANMING_RISHI_120_DB) };
+    case "ditiansui":
+      return { book, rows: Object.values(DITIANSUI_10_STEMS_DB) };
+    case "ziwei36":
+      return { book, rows: ZIWEI_CLASSICS_36_DB };
+    case "qimen81":
+      return { book, rows: Object.values(QIMEN_81_PATTERNS_DB) };
+    case "daliuren":
+      return {
+        book,
+        generals: DALIUREN_12_GENERALS_DB,
+        methods: DALIUREN_9_METHODS_DB,
+      };
+    case "zengshan":
+      return { book, rows: ZENGSHAN_BUYI_16_RULES };
+    case "decans_stars":
+      return {
+        book,
+        fixedStars: BEHENIAN_FIXED_STARS_15_DB,
+        decans: ZODIAC_DECANS_36_DB,
+      };
+    case "vedic9":
+      return { book, rows: VIMSHOTTARI_9_DASHAS_DB };
+    case "genekeys":
+      return { book, rows: Object.values(GENE_KEYS_64_DB) };
+  }
+}
 
 /**
  * Server-Side Unified Knowledge Base API
- * - GET /api/kb            -> Returns KB manifest, domain statistics, and registered skill lineages
- * - GET /api/kb?q=紫微&limit=20 -> Full-text search across all classical DBs without shipping 1MB+ DBs to clients
+ * - GET /api/kb                         -> KB manifest, domain statistics, and skill count
+ * - GET /api/kb?q=紫微&limit=20          -> Full-text search across all classical DBs without shipping 1MB+ DBs to clients
+ * - GET /api/kb?section=meta|glossary|ziwei|iching|jiazi|tarot78|runes24|cycles|numhd
+ * - GET /api/kb?section=canons&book=qiongtong|sanming|...
  */
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const query = (searchParams.get("q") || "").trim();
+    const rawSection = (searchParams.get("section") || "").trim();
+    const rawBook = (searchParams.get("book") || "").trim();
     const rawLimit = Number(searchParams.get("limit") || "20");
     const limit = Number.isFinite(rawLimit) ? Math.min(50, Math.max(1, Math.floor(rawLimit))) : 20;
 
     if (query) {
+      if (query.length > 80) {
+        return NextResponse.json({ error: "搜尋關鍵字過長（上限 80 字）" }, { status: 400 });
+      }
       const hits = searchUnifiedKnowledge(query, limit);
-      return NextResponse.json(
-        {
-          query,
-          count: hits.length,
-          hits,
-        },
-        {
-          headers: {
-            "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
-          },
+      return NextResponse.json({ query, count: hits.length, hits }, { headers: CACHE_HEADERS });
+    }
+
+    if (rawSection) {
+      if (!VALID_SECTIONS.has(rawSection as KbSectionKey)) {
+        return NextResponse.json({ error: `無效的典籍分區參數：${rawSection}` }, { status: 400 });
+      }
+      const section = rawSection as KbSectionKey;
+
+      switch (section) {
+        case "meta": {
+          const payload: KbMetaPayload = {
+            stats: getKnowledgeBaseStats(),
+            skills: INTEGRATED_SKILLS_REGISTRY,
+            verifiedRepos: VERIFIED_GITHUB_REPOS,
+            discoveredRepos: DISCOVERED_GITHUB_REPOS,
+            catalogSyncedAt: GITHUB_CATALOG_SYNCED_AT,
+            curatedTotalStars: GITHUB_CURATED_TOTAL_STARS,
+            glossaryCount: GLOSSARY_LIST.length,
+          };
+          return NextResponse.json(payload, { headers: CACHE_HEADERS });
         }
-      );
+        case "glossary": {
+          const payload: KbGlossaryPayload = { items: GLOSSARY_LIST };
+          return NextResponse.json(payload, { headers: CACHE_HEADERS });
+        }
+        case "ziwei": {
+          const payload: KbZiweiPayload = {
+            stars: Object.values(ZIWEI_STARS_DB),
+            patterns: ZIWEI_PATTERNS_DB,
+          };
+          return NextResponse.json(payload, { headers: CACHE_HEADERS });
+        }
+        case "iching": {
+          const payload: KbIchingPayload = {
+            hexagrams: Object.values(ICHING_64_DB).sort((a, b) => a.kingWen - b.kingWen),
+            gates: HD_GATES_DB,
+          };
+          return NextResponse.json(payload, { headers: CACHE_HEADERS });
+        }
+        case "jiazi": {
+          const payload: KbJiaziPayload = { items: Object.values(SIXTY_JIAZI_DB) };
+          return NextResponse.json(payload, { headers: CACHE_HEADERS });
+        }
+        case "tarot78": {
+          const payload: KbTarot78Payload = {
+            deck: TAROT_78_DECK,
+            visualJung: TAROT_78_VISUAL_JUNG_DB,
+          };
+          return NextResponse.json(payload, { headers: CACHE_HEADERS });
+        }
+        case "runes24": {
+          const payload: KbRunes24Payload = { runes: ELDER_FUTHARK_24 };
+          return NextResponse.json(payload, { headers: CACHE_HEADERS });
+        }
+        case "cycles": {
+          const payload: KbCyclesPayload = {
+            flyingStars: Object.values(FLYING_STARS_9_DB),
+            kua: Object.values(BAZHAI_KUA_8_DB),
+            mountains: TWENTY_FOUR_MOUNTAINS_DB,
+            nakshatras: VEDIC_NAKSHATRAS_27_DB,
+            lifePaths: Object.values(LIFE_PATH_12_DB),
+            personalYears: Object.values(PERSONAL_YEAR_9_DB),
+            profections: Object.values(HELLENISTIC_PROFECTIONS_12_DB),
+          };
+          return NextResponse.json(payload, { headers: CACHE_HEADERS });
+        }
+        case "numhd": {
+          const payload: KbNumHdPayload = {
+            num81: Object.values(NUMEROLOGY_81_DB),
+            channels: HD_CHANNELS_DB,
+            signs: Object.values(ASTRO_SIGNS_DB),
+            houses: Object.values(ASTRO_HOUSES_DB),
+          };
+          return NextResponse.json(payload, { headers: CACHE_HEADERS });
+        }
+        case "canons": {
+          const book = (rawBook || "qiongtong") as KbCanonBookKey;
+          if (!VALID_CANON_BOOKS.has(book)) {
+            return NextResponse.json({ error: `無效的古籍書目參數：${rawBook}` }, { status: 400 });
+          }
+          return NextResponse.json(buildCanonBookPayload(book), { headers: CACHE_HEADERS });
+        }
+      }
     }
 
     const stats = getKnowledgeBaseStats();
@@ -41,11 +244,7 @@ export async function GET(request: Request) {
         stats,
         skillsCount: INTEGRATED_SKILLS_REGISTRY.length,
       },
-      {
-        headers: {
-          "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
-        },
-      }
+      { headers: CACHE_HEADERS }
     );
   } catch (err) {
     return NextResponse.json(
