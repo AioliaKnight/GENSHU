@@ -414,6 +414,15 @@ export function IchingBaguaStudioPage({
     onConsumeInspect?.();
   }, [pendingInspect, onConsumeInspect]);
 
+  const openHexagramModal = (kingWen: number, options?: { resetMoving?: boolean }) => {
+    setSelectedKingWen(kingWen);
+    if (options?.resetMoving) {
+      setMovingMask([false, false, false, false, false, false]);
+      setSearchQuery("");
+    }
+    setHexModalOpen(true);
+  };
+
   const handleBridgeToLiuyao = (binary: string, mask: boolean[]) => {
     if (onSendToLiuyao) {
       const coinSums = [0, 1, 2, 3, 4, 5].map((i) =>
@@ -637,12 +646,16 @@ export function IchingBaguaStudioPage({
                   </div>
                 </div>
 
-                <div className="editorial-callout callout-gold text-xs leading-[1.8]">
-                  <strong className="tone-gold mr-1.5">《說卦傳》原典：</strong>
-                  {selectedTrigramEntry.shuoGuaQuote}
+                <div className="editorial-callout callout-gold px-4 py-3 space-y-1">
+                  <div className="text-[10.5px] font-bold tracking-[0.1em] tone-gold">
+                    《周易・說卦傳》原典
+                  </div>
+                  <p className="font-serif-editorial text-[14px] text-[var(--text-main)] leading-[1.9] tracking-[0.03em]">
+                    {selectedTrigramEntry.shuoGuaQuote}
+                  </p>
                 </div>
 
-                <p className="text-xs sm:text-[13px] leading-[1.8] text-[var(--text-secondary)]">
+                <p className="text-[13px] leading-[1.84] text-[var(--text-secondary)]">
                   {selectedTrigramEntry.plainGuide}
                 </p>
 
@@ -707,17 +720,27 @@ export function IchingBaguaStudioPage({
                     <Layers className="w-3.5 h-3.5" />
                     八卦相重・即時合成六十四卦
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedKingWen(combinedHex.kingWen);
-                      setActiveTab("hexagrams");
-                    }}
-                    className="text-[11px] font-semibold tone-cinnabar hover:underline inline-flex items-center gap-1 cursor-pointer"
-                  >
-                    前往典籍詳讀此卦
-                    <ArrowRight className="w-3 h-3" />
-                  </button>
+                  <div className="flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => openHexagramModal(combinedHex.kingWen)}
+                      className="text-[11px] font-bold tone-cinnabar hover:underline inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <Maximize2 className="w-3 h-3" />
+                      彈出詳讀此卦
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedKingWen(combinedHex.kingWen);
+                        setActiveTab("hexagrams");
+                      }}
+                      className="text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-0.5 cursor-pointer"
+                    >
+                      典籍矩陣
+                      <ArrowRight className="w-3 h-3" />
+                    </button>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px]">
@@ -761,28 +784,38 @@ export function IchingBaguaStudioPage({
                   </div>
                 </div>
 
-                <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] flex items-center gap-4">
-                  <div className="flex flex-col items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => openHexagramModal(combinedHex.kingWen)}
+                  className="w-full text-left surface-elevated hover:border-[var(--accent-gold)] rounded-xl p-4 border border-[var(--border-subtle)] flex items-center gap-4 cursor-pointer transition-colors group"
+                >
+                  <div className="flex flex-col items-center gap-1.5 shrink-0">
                     <span className="text-3xl leading-none tone-gold">{combinedHex.unicode}</span>
                     <HexagramLinesVisual binary={combinedHex.binary} compact />
                   </div>
-                  <div className="min-w-0 space-y-1 flex-1">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
-                        第 {combinedHex.kingWen} 卦・{combinedHex.name}
-                      </span>
-                      <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${TENDENCY_PILL[combinedHex.fortuneTendency]}`}>
-                        {combinedHex.fortuneTendency}
+                  <div className="min-w-0 space-y-1.5 flex-1">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
+                          第 {combinedHex.kingWen} 卦・{combinedHex.name}
+                        </span>
+                        <span className={`text-[10.5px] px-2 py-0.5 rounded-full font-bold ${TENDENCY_PILL[combinedHex.fortuneTendency]}`}>
+                          {combinedHex.fortuneTendency}
+                        </span>
+                      </div>
+                      <span className="text-[11px] font-semibold tone-gold inline-flex items-center gap-1 opacity-75 group-hover:opacity-100 transition-opacity">
+                        點擊詳讀
+                        <Maximize2 className="w-3 h-3" />
                       </span>
                     </div>
-                    <div className="text-xs tone-gold font-semibold">
+                    <div className="font-serif-editorial text-[13.5px] tone-gold font-semibold tracking-[0.02em]">
                       卦辭：{combinedHex.guaCi}
                     </div>
-                    <div className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+                    <div className="text-[12.5px] text-[var(--text-secondary)] leading-[1.78]">
                       {combinedHex.plainMeaning}
                     </div>
                   </div>
-                </div>
+                </button>
               </div>
             </div>
           </div>
@@ -802,7 +835,7 @@ export function IchingBaguaStudioPage({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="搜尋卦名／卦辭，或輸入六爻（111000、797686 含9老陽/6老陰變爻、11*00*）..."
-                  className="w-full pl-8 pr-3 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] text-xs text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-gold)]"
+                  className="w-full pl-8 pr-3 py-2 rounded-lg mingli-field text-xs"
                 />
               </div>
               <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-[11px]">
@@ -1077,113 +1110,265 @@ export function IchingBaguaStudioPage({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             {/* Left: 64-Hexagram Archival Matrix */}
-            <div className="lg:col-span-6 surface-card rounded-xl p-3.5 sm:p-4 border border-[var(--border-subtle)] space-y-2.5">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
-                  <Grid3X3 className="w-3.5 h-3.5 tone-gold" />
-                  文王六十四卦矩陣（符合 {filteredHexagrams.length} 卦）
+            <div className="lg:col-span-6 surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3">
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]/75">
+                <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)] flex items-center gap-1.5">
+                  <Grid3X3 className="w-4 h-4 tone-gold" />
+                  文王六十四卦矩陣
+                  <span className="text-xs font-sans font-normal text-[var(--text-muted)]">
+                    （符合 {filteredHexagrams.length} 卦）
+                  </span>
                 </span>
-                <span className="text-[10.5px] text-[var(--text-muted)]">點擊卦卡詳讀原典</span>
+                <span className="text-[11px] tone-gold font-semibold">點擊任一卦卡開啟詳讀視窗</span>
               </div>
-              <div className="grid grid-cols-4 sm:grid-cols-4 gap-1.5 max-h-[560px] overflow-y-auto pr-1">
-                {filteredHexagrams.map((h) => {
-                  const isSel = h.kingWen === activeHex.kingWen;
-                  return (
-                    <button
-                      key={h.kingWen}
-                      type="button"
-                      onClick={() => setSelectedKingWen(h.kingWen)}
-                      className={`p-2 rounded-xl border text-center transition-all cursor-pointer active:scale-95 ${
-                        isSel
-                          ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)]"
-                          : "surface-elevated border-transparent hover:border-[var(--border-strong)]"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between text-[9.5px] font-mono text-[var(--text-muted)]">
-                        <span>#{h.kingWen}</span>
-                        <span>{h.palace}宮</span>
-                      </div>
-                      <div className="text-2xl leading-tight tone-gold my-0.5">{h.unicode}</div>
-                      <div className="text-xs font-serif-editorial font-bold text-[var(--text-main)] truncate">
-                        {h.name}
-                      </div>
-                      <div className="text-[9.5px] text-[var(--text-muted)] truncate">
-                        {h.upperTrigram}上{h.lowerTrigram}下
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+
+              {filteredHexagrams.length === 0 ? (
+                <div className="reading-well p-6 text-center space-y-2.5">
+                  <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                    目前篩選條件下無符合卦象
+                  </div>
+                  <p className="text-xs text-[var(--text-muted)]">
+                    請檢查搜尋關鍵字、八宮篩選或六爻陰陽組合是否衝突。
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery("");
+                      setSectionFilter("all");
+                      setPalaceFilter("all");
+                      setSixLineSlots(["*", "*", "*", "*", "*", "*"]);
+                      setMovingMask([false, false, false, false, false, false]);
+                    }}
+                    className="px-3.5 py-1.5 rounded-lg btn-imperial text-xs font-semibold cursor-pointer"
+                  >
+                    重設全部篩選條件
+                  </button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-[640px] overflow-y-auto pr-1">
+                  {filteredHexagrams.map((h) => {
+                    const isSel = h.kingWen === activeHex.kingWen;
+                    return (
+                      <button
+                        key={h.kingWen}
+                        type="button"
+                        onClick={() => openHexagramModal(h.kingWen)}
+                        className={`group p-2.5 rounded-xl border text-center transition-colors cursor-pointer active:scale-[0.98] ${
+                          isSel
+                            ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)]"
+                            : "surface-elevated border-transparent hover:border-[var(--accent-gold)]"
+                        }`}
+                        title={`點擊彈出詳讀：第 ${h.kingWen} 卦 ${h.name}`}
+                      >
+                        <div className="flex items-center justify-between text-[10px] font-mono text-[var(--text-muted)]">
+                          <span>#{String(h.kingWen).padStart(2, "0")}</span>
+                          <span>{h.palace}宮</span>
+                        </div>
+                        <div className="text-[26px] leading-tight tone-gold my-1">{h.unicode}</div>
+                        <div className="text-[13px] font-serif-editorial font-bold text-[var(--text-main)] truncate">
+                          {h.name}
+                        </div>
+                        <div className="text-[10px] text-[var(--text-muted)] truncate mt-0.5 flex items-center justify-center gap-1">
+                          <span>{h.upperTrigram}上{h.lowerTrigram}下</span>
+                          <Maximize2 className="w-2.5 h-2.5 tone-gold opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
-            {/* Right: Selected Hexagram Complete Classical Dossier */}
+            {/* Right: Selected Hexagram Complete Classical Dossier (Song-Edition Folio) */}
             <div className="lg:col-span-6 space-y-4">
-              <div className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
-                <div className="flex items-start justify-between gap-4 pb-3 border-b border-[var(--border-subtle)]">
-                  <div className="space-y-1.5 min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="tag-slip text-[10.5px] font-mono">
-                        周易第 {activeHex.kingWen} 卦 · {activeHex.section}
+              <div className="surface-card rounded-xl p-4 sm:p-6 border border-[var(--border-subtle)] space-y-5">
+                {/* 1. Song-Edition Folio Header */}
+                <div className="flex items-start justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
+                  <div className="space-y-2 min-w-0 flex-1">
+                    <div className="flex items-center gap-2 flex-wrap text-[11px]">
+                      <span className="font-mono font-semibold text-[var(--text-muted)] tracking-wider">
+                        周易第 {String(activeHex.kingWen).padStart(2, "0")} 卦 · {activeHex.section}
                       </span>
-                      <span className={`text-[10.5px] px-2 py-0.5 rounded-full font-bold ${EL_PILL[activeHex.palaceElement]}`}>
-                        {activeHex.palace}宮屬{activeHex.palaceElement}
+                      <span className={`px-2 py-0.5 rounded-full font-bold text-[10.5px] ${EL_PILL[activeHex.palaceElement]}`}>
+                        {activeHex.palace}宮（{activeStructure.jingFang.rankName}・世{activeStructure.jingFang.shiLine}應{activeStructure.jingFang.yingLine}）
                       </span>
-                      <span className={`text-[10.5px] px-2 py-0.5 rounded-full font-bold ${TENDENCY_PILL[activeHex.fortuneTendency]}`}>
+                      <span className={`px-2 py-0.5 rounded-full font-bold text-[10.5px] ${TENDENCY_PILL[activeHex.fortuneTendency]}`}>
                         {activeHex.fortuneTendency}
                       </span>
-                      <span className="pill-indigo text-[10px] px-2 py-0.5 font-semibold">
-                        {activeStructure.jingFang.rankName} · 世{activeStructure.jingFang.shiLine}應{activeStructure.jingFang.yingLine}
+                    </div>
+
+                    <div className="flex items-baseline gap-2.5 flex-wrap">
+                      <h3 className="font-serif-editorial font-bold text-2xl text-[var(--text-main)] tracking-[0.03em]">
+                        {activeHex.unicode} {activeHex.name}
+                      </h3>
+                      <span className="text-xs font-mono text-[var(--text-muted)]">
+                        {activeHex.pinyin}
                       </span>
                     </div>
-                    <h3 className="font-serif-editorial font-bold text-xl text-[var(--text-main)]">
-                      {activeHex.unicode} {activeHex.name}（{activeHex.pinyin}）
-                    </h3>
-                    <div className="text-xs text-[var(--text-muted)]">
-                      上卦：{TRIGRAM_BY_KEY[activeHex.upperTrigram].unicode}
-                      {activeHex.upperTrigram}（{TRIGRAM_BY_KEY[activeHex.upperTrigram].nature}） ／ 下卦：
+
+                    <div className="text-xs text-[var(--text-secondary)]">
+                      上卦 {TRIGRAM_BY_KEY[activeHex.upperTrigram].unicode}
+                      {activeHex.upperTrigram}（{TRIGRAM_BY_KEY[activeHex.upperTrigram].nature}） ／ 下卦{" "}
                       {TRIGRAM_BY_KEY[activeHex.lowerTrigram].unicode}
-                      {activeHex.lowerTrigram}（{TRIGRAM_BY_KEY[activeHex.lowerTrigram].nature}）
+                      {activeHex.lowerTrigram}（{TRIGRAM_BY_KEY[activeHex.lowerTrigram].nature}） · 原型：
+                      <strong className="tone-gold font-semibold">
+                        {activeStructure.extended.archetypeTag}
+                      </strong>
                     </div>
-                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
+
+                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                       {activeHex.keywords.map((kw) => (
-                        <span key={kw} className="tag-neutral text-[10.5px] px-2 py-0.5 rounded">
+                        <span key={kw} className="tag-slip text-[10.5px]">
                           {kw}
                         </span>
                       ))}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 pt-1.5">
                       <button
                         type="button"
                         onClick={() => setHexModalOpen(true)}
-                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg btn-imperial text-[10.5px] font-bold cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg btn-imperial text-xs font-bold cursor-pointer"
                       >
-                        <Maximize2 className="w-3 h-3" />
-                        彈出沉浸詳讀・六爻象數
+                        <Maximize2 className="w-3.5 h-3.5" />
+                        開啟沉浸詳讀・六爻象數
                       </button>
+                      {(onSendToLiuyao || onOpenLiuyao) && (
+                        <button
+                          type="button"
+                          onClick={() => handleBridgeToLiuyao(activeHex.binary, effectiveMovingMask)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-xs font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
+                          title="將目前本卦六爻與已標記變爻直接帶入京房六爻納甲排盤"
+                        >
+                          <Coins className="w-3.5 h-3.5 tone-gold" />
+                          帶入六爻納甲
+                        </button>
+                      )}
                     </div>
                   </div>
-                  <div className="surface-elevated rounded-xl p-3 pr-6 border border-[var(--border-subtle)] shrink-0 text-center space-y-1.5">
+
+                  <div className="surface-elevated rounded-xl p-3.5 pr-6 border border-[var(--border-subtle)] shrink-0 text-center space-y-2">
                     <HexagramLinesVisual
                       binary={activeHex.binary}
                       movingLines={activeMovingTransform.movingLines}
                       onToggleLine={toggleMovingAt}
                     />
-                    <div className="text-[9.5px] text-[var(--text-muted)]">點擊爻線標記變爻</div>
+                    <div className="text-[10px] text-[var(--text-muted)]">點擊爻線標記變爻</div>
                   </div>
                 </div>
 
-                {/* Moving-Line Recorder & Resulting Hexagram (本卦 → 之卦) */}
-                <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-3">
+                {/* 2. Classical Canon Quartet (Song-Edition Typography) */}
+                <div className="space-y-3.5">
+                  <div className="editorial-callout callout-gold px-4 py-3.5 space-y-1">
+                    <div className="text-[10.5px] font-bold tracking-[0.12em] tone-gold">
+                      周易經文・卦辭
+                    </div>
+                    <p className="font-serif-editorial text-[15px] text-[var(--text-main)] leading-[1.95] tracking-[0.04em]">
+                      {activeHex.guaCi}
+                    </p>
+                  </div>
+
+                  <div className="reading-well px-4 py-1 divide-y divide-[var(--border-subtle)]/75">
+                    {[
+                      { label: "《彖傳》", tone: "tone-cinnabar", text: activeHex.tuanZhuan, serif: true },
+                      { label: "《大象傳》", tone: "tone-gold", text: activeHex.xiangZhuan, serif: true },
+                      { label: "《雜卦傳》", tone: "tone-indigo", text: activeHex.zaGua, serif: true },
+                      { label: "《序卦傳》", tone: "tone-jade", text: activeStructure.extended.xuGuaZhuan, serif: false },
+                    ].map((row) => (
+                      <div
+                        key={row.label}
+                        className="py-2.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3"
+                      >
+                        <span className={`font-serif-editorial font-bold text-xs shrink-0 sm:w-[4.75rem] ${row.tone}`}>
+                          {row.label}
+                        </span>
+                        <p
+                          className={`text-[13px] leading-[1.85] ${
+                            row.serif
+                              ? "font-serif-editorial text-[var(--text-main)] tracking-[0.02em]"
+                              : "text-[var(--text-secondary)]"
+                          }`}
+                        >
+                          {row.text}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="reading-well-accent p-4 space-y-1.5">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <span className="text-[11px] font-bold tracking-[0.08em] tone-brand">
+                        代表名爻原典
+                      </span>
+                      <span className="pill-gold text-[10.5px] px-2 py-0.5 font-semibold">
+                        {activeStructure.extended.archetypeTag}
+                      </span>
+                    </div>
+                    <div className="font-serif-editorial font-bold text-[14.5px] text-[var(--text-main)] leading-[1.8]">
+                      「{activeStructure.extended.iconicYaoQuote}」
+                    </div>
+                    <p className="text-[12.5px] text-[var(--text-secondary)] leading-[1.82]">
+                      {activeStructure.extended.iconicYaoInsight}
+                    </p>
+                    <p className="text-[12px] tone-cinnabar leading-[1.75] pt-1.5 border-t border-[var(--border-subtle)]/70">
+                      <strong>盲區提醒：</strong>
+                      {activeStructure.extended.blindspotWarning}
+                    </p>
+                  </div>
+                </div>
+
+                {/* 3. Plain Meaning + 3-Dimension Practical Guidance */}
+                <div className="space-y-3">
+                  <div className="surface-elevated rounded-xl p-4 border-l-2 border-[var(--accent-gold)] space-y-1">
+                    <div className="font-serif-editorial font-bold text-[13px] tone-gold">
+                      白話卦義精解
+                    </div>
+                    <p className="text-[13px] leading-[1.85] text-[var(--text-main)]">
+                      {activeHex.plainMeaning}
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div className="surface-elevated rounded-xl p-3.5 space-y-1.5">
+                      <div className="font-serif-editorial font-bold tone-cinnabar text-xs">
+                        總體決策
+                      </div>
+                      <p className="text-[12.5px] leading-[1.78] text-[var(--text-secondary)]">
+                        {activeHex.decisionAdvice}
+                      </p>
+                    </div>
+                    <div className="surface-elevated rounded-xl p-3.5 space-y-1.5">
+                      <div className="font-serif-editorial font-bold tone-gold text-xs">
+                        事業職場
+                      </div>
+                      <p className="text-[12.5px] leading-[1.78] text-[var(--text-secondary)]">
+                        {activeHex.careerGuidance}
+                      </p>
+                    </div>
+                    <div className="surface-elevated rounded-xl p-3.5 space-y-1.5">
+                      <div className="font-serif-editorial font-bold tone-jade text-xs">
+                        感情人際
+                      </div>
+                      <p className="text-[12.5px] leading-[1.78] text-[var(--text-secondary)]">
+                        {activeHex.relationshipGuidance}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 4. Moving-Line Recorder & Resulting Hexagram (本卦 → 之卦) */}
+                <div className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--text-main)]">
                       <Sparkles className="w-3.5 h-3.5 tone-cinnabar" />
                       <span>變爻標記與之卦推演</span>
                     </div>
-                    <span className="text-[10.5px] font-semibold tone-cinnabar">
+                    <span className="text-[11px] font-semibold tone-cinnabar">
                       {activeMovingTransform.zhuxiRuleTitle}
                     </span>
                   </div>
 
                   {/* Quick 6-line moving selector for the active hexagram */}
-                  <div className="grid grid-cols-6 gap-1">
+                  <div className="grid grid-cols-6 gap-1.5">
                     {[0, 1, 2, 3, 4, 5].map((idx) => {
                       const bit = (activeHex.binary[idx] === "1" ? "1" : "0") as "1" | "0";
                       const title = formatZhouyiLineTitle(idx, bit);
@@ -1194,7 +1379,7 @@ export function IchingBaguaStudioPage({
                           key={`active-mov-${idx}`}
                           type="button"
                           onClick={() => toggleMovingAt(idx)}
-                          className={`py-1 px-1 rounded-lg border text-[10.5px] font-bold transition-colors cursor-pointer ${
+                          className={`py-1.5 px-1 rounded-lg border text-[11px] font-bold transition-colors cursor-pointer ${
                             isMov
                               ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)] tone-cinnabar"
                               : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[var(--accent-gold)] hover:text-[var(--text-main)]"
@@ -1210,7 +1395,7 @@ export function IchingBaguaStudioPage({
 
                   {activeMovingTransform.movingLines.length > 0 ? (
                     <div className="space-y-2.5 pt-1">
-                      <div className="flex flex-wrap gap-1.5 text-[10.5px]">
+                      <div className="flex flex-wrap gap-1.5 text-[11px]">
                         {activeMovingTransform.movingDetails.map((d) => (
                           <span
                             key={d.line}
@@ -1221,23 +1406,23 @@ export function IchingBaguaStudioPage({
                         ))}
                       </div>
 
-                      <div className="surface-card rounded-xl p-3 border border-[var(--accent-gold)]/55 flex flex-wrap items-center justify-between gap-3">
-                        <div className="space-y-1 min-w-0 flex-1">
+                      <div className="surface-card rounded-xl p-3.5 border border-[var(--accent-gold)]/55 flex flex-wrap items-center justify-between gap-3">
+                        <div className="space-y-1.5 min-w-0 flex-1">
                           <div className="flex items-center gap-2 flex-wrap text-xs">
-                            <span className="font-bold text-[var(--text-main)]">
+                            <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                               本卦：{activeHex.unicode} {activeHex.name}
                             </span>
                             <ArrowRight className="w-3.5 h-3.5 tone-cinnabar shrink-0" />
-                            <span className="font-bold tone-gold">
+                            <span className="font-serif-editorial font-bold text-sm tone-gold">
                               之卦：{activeMovingTransform.transformedHex.unicode}{" "}
                               {activeMovingTransform.transformedHex.name}（第{" "}
                               {activeMovingTransform.transformedHex.kingWen} 卦）
                             </span>
                           </div>
-                          <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+                          <p className="text-[12.5px] text-[var(--text-secondary)] leading-[1.78]">
                             {activeMovingTransform.zhuxiRuleGuidance}
                           </p>
-                          <div className="text-[11px] text-[var(--text-muted)]">
+                          <div className="text-xs text-[var(--text-muted)] leading-relaxed">
                             <strong className="tone-gold">之卦卦辭：</strong>
                             {activeMovingTransform.transformedHex.guaCi}（
                             {activeMovingTransform.transformedHex.plainMeaning}）
@@ -1245,71 +1430,60 @@ export function IchingBaguaStudioPage({
                         </div>
                         <button
                           type="button"
-                          onClick={() => {
-                            setSelectedKingWen(activeMovingTransform.transformedHex.kingWen);
-                            setMovingMask([false, false, false, false, false, false]);
-                            setSearchQuery("");
-                          }}
-                          className="px-2.5 py-1.5 rounded-lg btn-imperial text-[11px] font-semibold cursor-pointer shrink-0"
+                          onClick={() =>
+                            openHexagramModal(activeMovingTransform.transformedHex.kingWen, {
+                              resetMoving: true,
+                            })
+                          }
+                          className="px-3 py-1.5 rounded-lg btn-imperial text-xs font-semibold cursor-pointer shrink-0"
                         >
-                          切換詳讀之卦
+                          詳讀之卦
                         </button>
                       </div>
                     </div>
                   ) : (
-                    <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
-                      目前為靜卦（無變爻）。點擊上方「初～上」任一爻位即可紀錄變爻，系統將即時推演【之卦】並顯示朱熹《易學啟蒙》變占法則。
+                    <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                      目前為靜卦（無變爻）。點擊上方「初～上」任一爻位即可標記變爻，系統將即時推演【之卦】並套用朱熹《易學啟蒙》變占法則。
                     </p>
                   )}
 
                   {/* Save Current 6-Line + Moving Lines Record */}
-                  <div className="pt-2 border-t border-[var(--border-subtle)]/75 flex flex-wrap items-center gap-2">
+                  <div className="pt-2.5 border-t border-[var(--border-subtle)]/75 flex flex-wrap items-center gap-2">
                     <input
                       type="text"
                       value={recordNote}
                       onChange={(e) => setRecordNote(e.target.value)}
                       placeholder="選填問事備註（如：Q3 轉職評估）..."
-                      className="flex-1 min-w-[160px] px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-[11.5px] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-gold)]"
+                      className="flex-1 min-w-[160px] px-3 py-1.5 rounded-lg mingli-field text-xs"
                     />
                     <button
                       type="button"
                       onClick={handleSaveCurrentRecord}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg pill-gold text-[11px] font-bold cursor-pointer hover:opacity-90"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg pill-gold text-xs font-bold cursor-pointer hover:opacity-90"
                     >
                       <BookmarkPlus className="w-3.5 h-3.5" />
                       紀錄此卦與變爻
                     </button>
-                    {(onSendToLiuyao || onOpenLiuyao) && (
-                      <button
-                        type="button"
-                        onClick={() => handleBridgeToLiuyao(activeHex.binary, effectiveMovingMask)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-[11px] font-semibold cursor-pointer"
-                        title="將目前本卦六爻與已標記變爻直接帶入京房六爻納甲排盤"
-                      >
-                        <Coins className="w-3.5 h-3.5 tone-gold" />
-                        帶入六爻納甲
-                      </button>
-                    )}
                   </div>
 
                   {/* Saved 6-Line Moving-Line History List */}
                   {savedRecords.length > 0 && (
-                    <div className="pt-2 border-t border-[var(--border-subtle)]/75 space-y-1.5">
-                      <div className="flex items-center justify-between text-[11px]">
+                    <div className="pt-2.5 border-t border-[var(--border-subtle)]/75 space-y-2">
+                      <div className="flex items-center justify-between text-xs">
                         <span className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
                           <History className="w-3.5 h-3.5 tone-gold" />
                           已紀錄的六爻變卦（{savedRecords.length} 筆）
                         </span>
-                        <span className="text-[10px] text-[var(--text-muted)]">點擊即可還原六爻與變爻</span>
+                        <span className="text-[10.5px] text-[var(--text-muted)]">點擊即可還原六爻與變爻</span>
                       </div>
-                      <div className="space-y-1.5 max-h-[168px] overflow-y-auto pr-1">
+                      <div className="space-y-1.5 max-h-[180px] overflow-y-auto pr-1">
                         {savedRecords.map((rec) => {
                           const bHex = getHexagramByKingWen(rec.baseKingWen);
                           const tHex = getHexagramByKingWen(rec.transformedKingWen);
                           return (
                             <div
                               key={rec.id}
-                              className="surface-card rounded-lg px-2.5 py-1.5 border border-[var(--border-subtle)] flex items-center justify-between gap-2 text-[11px]"
+                              className="surface-card rounded-lg px-3 py-2 border border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs"
                             >
                               <button
                                 type="button"
@@ -1317,27 +1491,27 @@ export function IchingBaguaStudioPage({
                                 className="min-w-0 flex-1 text-left cursor-pointer hover:opacity-85"
                               >
                                 <div className="flex items-center gap-1.5 flex-wrap">
-                                  <span className="font-bold text-[var(--text-main)]">
+                                  <span className="font-serif-editorial font-bold text-[var(--text-main)]">
                                     {bHex.unicode} {bHex.name}
                                   </span>
                                   {rec.movingLines.length > 0 ? (
                                     <>
-                                      <span className="pill-cinnabar text-[9.5px] px-1.5 py-0 font-semibold">
+                                      <span className="pill-cinnabar text-[10px] px-1.5 py-0 font-semibold">
                                         第 {rec.movingLines.join("、")} 爻變
                                       </span>
                                       <ArrowRight className="w-3 h-3 text-[var(--text-muted)]" />
-                                      <span className="font-semibold tone-gold">
+                                      <span className="font-serif-editorial font-semibold tone-gold">
                                         {tHex.unicode} {tHex.name}
                                       </span>
                                     </>
                                   ) : (
-                                    <span className="tag-neutral text-[9.5px] px-1.5 py-0">靜卦</span>
+                                    <span className="tag-neutral text-[10px] px-1.5 py-0">靜卦</span>
                                   )}
-                                  <span className="text-[10px] text-[var(--text-muted)] font-mono ml-auto">
+                                  <span className="text-[10.5px] text-[var(--text-muted)] font-mono ml-auto">
                                     {rec.createdAt}
                                   </span>
                                 </div>
-                                <div className="text-[10.5px] text-[var(--text-muted)] truncate mt-0.5">
+                                <div className="text-[11px] text-[var(--text-muted)] truncate mt-0.5">
                                   {rec.note}
                                 </div>
                               </button>
@@ -1357,76 +1531,15 @@ export function IchingBaguaStudioPage({
                   )}
                 </div>
 
-                {/* Four Classical Texts Quartet */}
-                <div className="space-y-2 text-xs sm:text-[13px]">
-                  <div className="editorial-callout callout-gold">
-                    <strong className="tone-gold mr-1.5">【經文卦辭】</strong>
-                    {activeHex.guaCi}
-                  </div>
-                  <div className="surface-elevated rounded-xl p-3 border border-[var(--accent-gold)]/45 space-y-1">
-                    <div className="flex items-center justify-between gap-2 flex-wrap text-[11px]">
-                      <span className="font-bold tone-gold">
-                        代表名爻：{activeStructure.extended.iconicYaoQuote}
-                      </span>
-                      <span className="pill-gold text-[10px] px-2 py-0 font-semibold">
-                        {activeStructure.extended.archetypeTag}
-                      </span>
-                    </div>
-                    <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
-                      {activeStructure.extended.iconicYaoInsight}
-                    </p>
-                    <p className="text-[11px] tone-cinnabar leading-relaxed">
-                      <strong>盲區提醒：</strong>{activeStructure.extended.blindspotWarning}
-                    </p>
-                  </div>
-                  <div className="surface-elevated rounded-xl p-3 space-y-1.5 leading-[1.78]">
-                    <div>
-                      <strong className="tone-cinnabar mr-1">《彖傳》：</strong>
-                      <span className="text-[var(--text-secondary)]">{activeHex.tuanZhuan}</span>
-                    </div>
-                    <div>
-                      <strong className="tone-gold mr-1">《大象傳》：</strong>
-                      <span className="text-[var(--text-secondary)]">{activeHex.xiangZhuan}</span>
-                    </div>
-                    <div>
-                      <strong className="tone-indigo mr-1">《雜卦傳》：</strong>
-                      <span className="text-[var(--text-secondary)]">{activeHex.zaGua}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Plain Meaning + 3-Dimension Practical Guidance */}
-                <div className="space-y-2.5 text-xs">
-                  <div className="surface-elevated rounded-xl p-3 border-l-2 border-[var(--accent-gold)] leading-[1.78]">
-                    <strong className="tone-gold block mb-0.5">白話卦義精解</strong>
-                    <p className="text-[var(--text-secondary)]">{activeHex.plainMeaning}</p>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    <div className="surface-elevated rounded-xl p-2.5 space-y-1">
-                      <div className="font-bold tone-cinnabar text-[11px]">總體決策</div>
-                      <p className="text-[11px] leading-[1.68] text-[var(--text-secondary)]">
-                        {activeHex.decisionAdvice}
-                      </p>
-                    </div>
-                    <div className="surface-elevated rounded-xl p-2.5 space-y-1">
-                      <div className="font-bold tone-gold text-[11px]">事業職場</div>
-                      <p className="text-[11px] leading-[1.68] text-[var(--text-secondary)]">
-                        {activeHex.careerGuidance}
-                      </p>
-                    </div>
-                    <div className="surface-elevated rounded-xl p-2.5 space-y-1">
-                      <div className="font-bold tone-jade text-[11px]">感情人際</div>
-                      <p className="text-[11px] leading-[1.68] text-[var(--text-secondary)]">
-                        {activeHex.relationshipGuidance}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Interactive 4-View Transformations (本卦・互卦・錯卦・綜卦) */}
-                <div className="pt-2 border-t border-[var(--border-subtle)] space-y-2">
-                  <div className="text-[11.5px] font-bold tone-gold">
-                    錯綜互卦四維視角（點擊變換卦立即跳轉研讀）
+                {/* 5. Interactive 4-View Transformations (本卦・互卦・錯卦・綜卦) */}
+                <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-serif-editorial font-bold text-sm tone-gold">
+                      錯綜互卦四維視角
+                    </span>
+                    <span className="text-[11px] text-[var(--text-muted)]">
+                      點擊任一卦立即開啟詳讀視窗
+                    </span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {activeTransforms.map((tv) => {
@@ -1436,18 +1549,18 @@ export function IchingBaguaStudioPage({
                         <button
                           key={tv.role}
                           type="button"
-                          onClick={() => setSelectedKingWen(targetHex.kingWen)}
-                          className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                          onClick={() => openHexagramModal(targetHex.kingWen)}
+                          className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
                             isCurrent
                               ? "surface-card border-[var(--accent-gold)]"
-                              : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/60"
+                              : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
                           }`}
                         >
-                          <div className="text-[10px] font-bold tone-cinnabar">{tv.role}</div>
-                          <div className="text-sm font-serif-editorial font-bold text-[var(--text-main)] mt-0.5">
+                          <div className="text-[10.5px] font-bold tone-cinnabar">{tv.role}</div>
+                          <div className="text-[15px] font-serif-editorial font-bold text-[var(--text-main)] mt-1">
                             {targetHex.unicode} {targetHex.name}
                           </div>
-                          <div className="text-[10px] text-[var(--text-muted)] truncate mt-0.5">
+                          <div className="text-[10.5px] text-[var(--text-muted)] truncate mt-0.5">
                             {tv.roleTag}
                           </div>
                         </button>
@@ -1519,7 +1632,7 @@ export function IchingBaguaStudioPage({
                   value={meihuaQuestion}
                   onChange={(e) => setMeihuaQuestion(e.target.value)}
                   placeholder="例如：近期合作提案節奏、轉職評估..."
-                  className="w-full px-3 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] text-xs text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-gold)]"
+                  className="w-full px-3 py-2 rounded-lg mingli-field text-xs"
                 />
               </div>
 
@@ -1532,7 +1645,7 @@ export function IchingBaguaStudioPage({
                       min={1}
                       value={numA}
                       onChange={(e) => setNumA(e.target.value)}
-                      className="w-full px-2.5 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] text-xs font-mono"
+                      className="w-full px-2.5 py-2 rounded-lg mingli-field text-xs font-mono"
                     />
                   </div>
                   <div className="space-y-1">
@@ -1542,7 +1655,7 @@ export function IchingBaguaStudioPage({
                       min={1}
                       value={numB}
                       onChange={(e) => setNumB(e.target.value)}
-                      className="w-full px-2.5 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] text-xs font-mono"
+                      className="w-full px-2.5 py-2 rounded-lg mingli-field text-xs font-mono"
                     />
                   </div>
                   <div className="space-y-1">
@@ -1553,7 +1666,7 @@ export function IchingBaguaStudioPage({
                       value={numC}
                       onChange={(e) => setNumC(e.target.value)}
                       placeholder="自動"
-                      className="w-full px-2.5 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] text-xs font-mono"
+                      className="w-full px-2.5 py-2 rounded-lg mingli-field text-xs font-mono"
                     />
                   </div>
                 </div>
@@ -1569,7 +1682,7 @@ export function IchingBaguaStudioPage({
                     value={meihuaTextPhrase}
                     onChange={(e) => setMeihuaTextPhrase(e.target.value)}
                     placeholder="例如：天機玄樞、春風得意、轉職..."
-                    className="w-full px-3 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] text-xs text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-gold)]"
+                    className="w-full px-3 py-2 rounded-lg mingli-field text-xs"
                   />
                 </div>
               )}
@@ -1581,7 +1694,7 @@ export function IchingBaguaStudioPage({
                     <select
                       value={manualUpper}
                       onChange={(e) => setManualUpper(e.target.value as BaguaKey)}
-                      className="w-full px-2 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] text-xs"
+                      className="w-full px-2 py-2 rounded-lg mingli-field text-xs"
                     >
                       {EIGHT_TRIGRAMS_DB.map((t) => (
                         <option key={t.key} value={t.key}>
@@ -1595,7 +1708,7 @@ export function IchingBaguaStudioPage({
                     <select
                       value={manualLower}
                       onChange={(e) => setManualLower(e.target.value as BaguaKey)}
-                      className="w-full px-2 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] text-xs"
+                      className="w-full px-2 py-2 rounded-lg mingli-field text-xs"
                     >
                       {EIGHT_TRIGRAMS_DB.map((t) => (
                         <option key={t.key} value={t.key}>
@@ -1609,7 +1722,7 @@ export function IchingBaguaStudioPage({
                     <select
                       value={manualMoving}
                       onChange={(e) => setManualMoving(Number(e.target.value))}
-                      className="w-full px-2 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] text-xs"
+                      className="w-full px-2 py-2 rounded-lg mingli-field text-xs"
                     >
                       {[1, 2, 3, 4, 5, 6].map((l) => (
                         <option key={l} value={l}>
@@ -1708,7 +1821,7 @@ export function IchingBaguaStudioPage({
               </div>
             </div>
 
-            <div className="editorial-callout callout-gold text-xs sm:text-[13px] leading-[1.82]">
+            <div className="editorial-callout callout-gold px-4 py-3.5 text-[13.5px] leading-[1.88] text-[var(--text-main)]">
               {meihuaResult.overallSynthesis}
             </div>
 
@@ -1763,10 +1876,10 @@ export function IchingBaguaStudioPage({
                       </div>
                     </div>
 
-                    <p className="text-[11.5px] leading-[1.7] text-[var(--text-secondary)]">
+                    <p className="text-[12.5px] leading-[1.8] text-[var(--text-secondary)]">
                       {card.evalItem.plainExplain}
                     </p>
-                    <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                    <p className="font-serif-editorial text-xs text-[var(--text-muted)] leading-[1.75] pt-1.5 border-t border-[var(--border-subtle)]/70">
                       <strong className="text-[var(--text-main)]">卦辭：</strong>
                       {card.hex.guaCi}
                     </p>
@@ -1842,6 +1955,10 @@ export function IchingBaguaStudioPage({
         onSelectKingWen={(kw) => setSelectedKingWen(kw)}
         movingMask={effectiveMovingMask}
         onToggleMovingAt={toggleMovingAt}
+        onClearMoving={() => {
+          setMovingMask([false, false, false, false, false, false]);
+          setSearchQuery("");
+        }}
         onSendToLiuyao={(bin, mask) => handleBridgeToLiuyao(bin, mask)}
       />
 
