@@ -77,7 +77,7 @@ export function ArchivalBreadcrumb({
     <nav
       ref={containerRef}
       aria-label="麵包屑導覽"
-      className="relative z-20 space-y-2 no-print"
+      className="relative z-20 surface-card rounded-xl px-3 py-2 space-y-2 no-print"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         {/* Left: Interactive Breadcrumb Trail */}
@@ -114,7 +114,7 @@ export function ArchivalBreadcrumb({
                   : "text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-elevated)]"
               }`}
             >
-              <span className="font-mono font-bold tone-gold">{activeGroup.code}</span>
+              <span className="font-display-latin font-bold tracking-[0.08em] tone-gold">{activeGroup.code}</span>
               <span className="font-medium max-w-[108px] sm:max-w-none truncate">
                 {activeGroup.group}
               </span>
@@ -148,7 +148,7 @@ export function ArchivalBreadcrumb({
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 text-xs font-bold">
-                          <span className="font-mono text-[10.5px] tone-gold">{grp.code}</span>
+                          <span className="font-display-latin text-[11px] font-bold tracking-[0.08em] tone-gold">{grp.code}</span>
                           <span className={isCurrentGroup ? "tone-brand" : "text-[var(--text-main)]"}>
                             {grp.group}
                           </span>

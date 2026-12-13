@@ -335,8 +335,8 @@ const MOBILE_PRIMARY_TABS: MobileDockSlot[] = [
     id: "east",
     shortLabel: "東方",
     title: "東方五脈・原典與占決",
-    subtitle: "中華古籍精算、六爻奇門風水與康熙命名",
-    matchKeys: ["bazi", "ziwei", "iching", "liuyao", "tools", "naming"],
+    subtitle: "中華古籍精算、六爻納甲與奇門風水",
+    matchKeys: ["bazi", "ziwei", "iching", "liuyao", "tools"],
     icon: BookOpen,
     sections: [
       {
@@ -357,8 +357,8 @@ const MOBILE_PRIMARY_TABS: MobileDockSlot[] = [
     id: "west",
     shortLabel: "西方",
     title: "西方五脈・星曆與能量",
-    subtitle: "NASA 星曆、人類圖、卡巴拉、塔羅盧恩與水晶",
-    matchKeys: ["natal", "humandesign", "kabbalah", "tarot", "runes", "crystal", "bindrune"],
+    subtitle: "NASA 星曆、人類圖、卡巴拉、偉特塔羅與北歐盧恩",
+    matchKeys: ["natal", "humandesign", "kabbalah", "tarot", "runes"],
     icon: Orbit,
     sections: [
       {
@@ -377,18 +377,8 @@ const MOBILE_PRIMARY_TABS: MobileDockSlot[] = [
   },
 ];
 
-const DRAWER_MATCH_KEYS: TabKey[] = [
-  "tarot",
-  "runes",
-  "liuyao",
-  "kline",
-  "timing",
-  "compat",
-  "tools",
-  "crystal",
-  "bindrune",
-  "naming",
-];
+/** Strictly disjoint ownership for the 5th dock slot (Layer 06: 命理小工具・開運造物) so ONLY ONE dock tab ever lights up */
+const DRAWER_MATCH_KEYS: TabKey[] = ["crystal", "bindrune", "naming"];
 
 export function MobileBottomNav({
   activeTab,
@@ -409,7 +399,11 @@ export function MobileBottomNav({
 }) {
   const [openDrawer, setOpenDrawer] = useState<MobileDrawerId | null>(null);
   const isAllDrawerOpen = openDrawer === "all";
-  const isMoreActive = isAllDrawerOpen || (!openDrawer && DRAWER_MATCH_KEYS.includes(activeTab));
+  const activeDockId: MobileDrawerId =
+    openDrawer ??
+    MOBILE_PRIMARY_TABS.find((t) => t.matchKeys.includes(activeTab))?.id ??
+    (DRAWER_MATCH_KEYS.includes(activeTab) ? "all" : "all");
+  const isMoreActive = activeDockId === "all";
 
   useEffect(() => {
     if (!openDrawer) return;
@@ -465,10 +459,10 @@ export function MobileBottomNav({
         key={item.key}
         type="button"
         onClick={() => navigateTo(item.key)}
-        className={`text-left rounded-xl p-3 border transition-colors cursor-pointer touch-manipulation active:scale-[0.97] flex items-start gap-2.5 min-h-[64px] ${
+        className={`relative text-left rounded-xl p-3 border transition-colors cursor-pointer touch-manipulation active:scale-[0.97] flex items-start gap-2.5 min-h-[64px] ${
           active
-            ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)]/45"
-            : "reading-well"
+            ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)]/50 shadow-[inset_3px_0_0_var(--accent-brand)]"
+            : "surface-elevated hover:border-[var(--border-strong)]"
         }`}
       >
         <span
@@ -491,7 +485,7 @@ export function MobileBottomNav({
             </span>
             {active && (
               <span className="text-[9.5px] px-1.5 py-0.5 rounded pill-brand font-bold shrink-0">
-                目前
+                閱覽中
               </span>
             )}
           </div>
@@ -534,7 +528,7 @@ export function MobileBottomNav({
                         {activeSlot ? activeSlot.title : "天機玄樞"}
                       </h3>
                       {!activeSlot && (
-                        <span className="text-[9.5px] font-mono tracking-[0.2em] uppercase tone-gold font-bold shrink-0">
+                        <span className="text-[10.5px] font-display-latin tracking-[0.24em] uppercase tone-gold font-semibold shrink-0">
                           GENSHU
                         </span>
                       )}
@@ -563,7 +557,7 @@ export function MobileBottomNav({
                     <div key={sec.title} className="space-y-2">
                       <div className="flex items-baseline justify-between gap-2 px-0.5">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-[10.5px] font-mono font-bold tone-gold">
+                          <span className="text-[11px] font-display-latin font-bold tracking-[0.12em] tone-gold">
                             {sec.code}
                           </span>
                           <span className="font-serif-editorial text-xs font-bold tracking-[0.08em] text-[var(--text-main)]">
@@ -648,7 +642,7 @@ export function MobileBottomNav({
                     <div key={grp.id} className="space-y-2">
                       <div className="flex items-baseline justify-between gap-2 px-0.5">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-[10.5px] font-mono font-bold tone-gold">
+                          <span className="text-[11px] font-display-latin font-bold tracking-[0.12em] tone-gold">
                             {grp.code}
                           </span>
                           <span className="font-serif-editorial text-xs font-bold tracking-[0.08em] text-[var(--text-main)]">
@@ -677,9 +671,9 @@ export function MobileBottomNav({
         className="md:hidden fixed bottom-0 inset-x-0 z-40 mobile-dock-glass backdrop-blur-xl [transform:translate3d(0,0,0)] pb-[max(0.45rem,env(safe-area-inset-bottom))] no-print select-none"
       >
         <div className="grid grid-cols-5 gap-1 px-2 pt-1.5 pb-1">
-          {MOBILE_PRIMARY_TABS.map(({ id, shortLabel, matchKeys, icon: Icon }) => {
+          {MOBILE_PRIMARY_TABS.map(({ id, shortLabel, icon: Icon }) => {
             const isThisDrawerOpen = openDrawer === id;
-            const active = isThisDrawerOpen || (!openDrawer && matchKeys.includes(activeTab));
+            const active = activeDockId === id;
             return (
               <button
                 key={id}

@@ -128,7 +128,7 @@ export function ArchivalSpecStamp({ code, label, className = "" }: ArchivalSpecS
     <span
       className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[10.5px] font-mono text-[var(--text-muted)] ${className}`}
     >
-      <span className="font-bold tone-gold">{code}</span>
+      <span className="font-display-latin font-bold tracking-[0.12em] tone-gold">{code}</span>
       <span className="opacity-40">|</span>
       <span className="font-sans font-medium text-[var(--text-main)]/85">{label}</span>
     </span>
@@ -203,7 +203,12 @@ export function SongFolioHero({
             </div>
           )}
         </div>
-        {children}
+        {children && (
+          <>
+            <div className="masthead-ornament opacity-85" aria-hidden="true" />
+            <div>{children}</div>
+          </>
+        )}
       </div>
     </section>
   );

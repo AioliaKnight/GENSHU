@@ -766,7 +766,7 @@ export default function HomePage() {
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5 mt-1 leading-none">
-                    <span className="text-[9.5px] sm:text-[10.5px] font-mono tracking-[0.26em] uppercase tone-gold font-bold">
+                    <span className="text-[10.5px] sm:text-[11.5px] font-display-latin tracking-[0.28em] uppercase tone-gold font-semibold">
                       GENSHU
                     </span>
                     <span className="sm:hidden text-[9.5px] text-[var(--text-muted)] tracking-[0.06em] truncate">
@@ -941,57 +941,94 @@ export default function HomePage() {
                 )}
               </div>
 
-              {/* Clean 1-Line Navigation Index */}
-              <nav className="surface-card rounded-xl p-2.5 space-y-3.5" aria-label="典籍卷目側欄導覽">
-                {NAV_GROUPS.map((grp, gIdx) => (
-                  <div key={grp.group} className={`space-y-0.5 ${gIdx > 0 ? "pt-2.5 border-t border-[var(--border-subtle)]/65" : ""}`}>
-                    <div className="px-2.5 pb-1 flex items-center gap-1.5">
-                      <span className="text-[10.5px] font-mono font-bold tone-gold">{grp.code}</span>
-                      <span className="text-[10.5px] font-bold tracking-[0.12em] text-[var(--text-muted)] truncate">
-                        {grp.group}
-                      </span>
-                    </div>
-                    {grp.items.map(({ key, label, icon: Icon }) => {
-                      const active = activeTab === key;
-                      return (
-                        <button
-                          key={key}
-                          type="button"
-                          aria-current={active ? "page" : undefined}
-                          onClick={() => handleNavigate(key)}
-                          className={`relative w-full text-left px-3 py-2 rounded-lg flex items-center gap-2.5 transition-colors duration-150 cursor-pointer ${
-                            active
-                              ? "tone-brand font-bold"
-                              : "hover:bg-[var(--bg-card-elevated)] text-[var(--text-main)]/85 hover:text-[var(--text-main)]"
-                          }`}
-                        >
-                          {active && (
-                            <>
-                              <motion.span
-                                layoutId="sidebar-active-pill"
-                                transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                                className="absolute inset-0 rounded-lg bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/25"
-                              />
-                              <motion.span
-                                layoutId="sidebar-active-bar"
-                                transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                                className="absolute left-0 top-2 bottom-2 w-[2.5px] rounded-full bg-[var(--accent-brand)]"
-                              />
-                            </>
-                          )}
-                          <Icon
-                            className={`relative z-10 w-4 h-4 shrink-0 ${
-                              active ? "tone-brand" : "text-[var(--text-muted)]"
+              {/* Song-Edition Archival Folio Directory (Clear 6-Layer Zoning & Active Bookmark) */}
+              <nav className="surface-card rounded-xl p-3 space-y-3" aria-label="典籍卷目側欄導覽">
+                <div className="flex items-center justify-between px-2 pb-1.5 border-b border-[var(--border-subtle)]">
+                  <span className="font-display-latin text-[10.5px] font-semibold tracking-[0.22em] uppercase tone-gold">
+                    FOLIO INDEX
+                  </span>
+                  <span className="text-[10.5px] font-serif-editorial tracking-[0.12em] text-[var(--text-muted)]">
+                    六層十九卷
+                  </span>
+                </div>
+                {NAV_GROUPS.map((grp, gIdx) => {
+                  const isGroupActive = grp.items.some((i) => i.key === activeTab);
+                  return (
+                    <div
+                      key={grp.group}
+                      className={`space-y-1 ${gIdx > 0 ? "pt-2.5 border-t border-[var(--border-subtle)]/75" : ""}`}
+                    >
+                      <div className="px-2 pb-1 flex items-center justify-between gap-1.5">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <span
+                            className={`text-[11px] font-display-latin font-bold tracking-[0.1em] shrink-0 ${
+                              isGroupActive ? "tone-brand" : "tone-gold"
                             }`}
-                          />
-                          <span className="relative z-10 font-serif-editorial text-[13.5px] font-semibold tracking-wide truncate">
-                            {label}
+                          >
+                            {grp.code}
                           </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                ))}
+                          <span
+                            className={`text-[11px] font-serif-editorial font-bold tracking-[0.1em] truncate ${
+                              isGroupActive ? "text-[var(--text-main)]" : "text-[var(--text-muted)]"
+                            }`}
+                          >
+                            {grp.group}
+                          </span>
+                        </div>
+                        <span className="text-[10px] font-mono text-[var(--text-muted)]/75 shrink-0">
+                          {grp.items.length}
+                        </span>
+                      </div>
+                      <div className="space-y-0.5">
+                        {grp.items.map(({ key, label, icon: Icon }) => {
+                          const active = activeTab === key;
+                          return (
+                            <button
+                              key={key}
+                              type="button"
+                              aria-current={active ? "page" : undefined}
+                              onClick={() => handleNavigate(key)}
+                              className={`relative w-full text-left px-3 py-2 rounded-lg flex items-center gap-2.5 transition-colors duration-150 cursor-pointer ${
+                                active
+                                  ? "tone-brand font-bold"
+                                  : "hover:bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+                              }`}
+                            >
+                              {active && (
+                                <>
+                                  <motion.span
+                                    layoutId="sidebar-active-pill"
+                                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                                    className="absolute inset-0 rounded-lg bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/30"
+                                  />
+                                  <motion.span
+                                    layoutId="sidebar-active-bar"
+                                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                                    className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-[var(--accent-brand)]"
+                                  />
+                                </>
+                              )}
+                              <Icon
+                                className={`relative z-10 w-4 h-4 shrink-0 ${
+                                  active ? "tone-brand" : "text-[var(--text-muted)]"
+                                }`}
+                              />
+                              <span className="relative z-10 font-serif-editorial text-[13.5px] font-semibold tracking-[0.04em] truncate flex-1">
+                                {label}
+                              </span>
+                              {active && (
+                                <span
+                                  aria-hidden="true"
+                                  className="relative z-10 w-1.5 h-1.5 rounded-full bg-[var(--accent-brand)] shrink-0"
+                                />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
               </nav>
 
               {/* Secondary Workspace Mode & Membership Utility Card */}

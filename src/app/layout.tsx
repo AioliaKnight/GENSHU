@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Cinzel, Cormorant_Garamond, Inter } from "next/font/google";
 import { Toaster } from "sonner";
 import { AppMotionProvider } from "@/components/common/MotionPrimitives";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
@@ -8,6 +8,21 @@ import "./globals.css";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-latin-serif",
+  display: "swap",
+});
+
+const cinzel = Cinzel({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-latin-display",
   display: "swap",
 });
 
@@ -137,7 +152,7 @@ const ANTI_COPY_GUARD = `(function(){try{function isEditable(el){if(!el||el.node
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="zh-Hant" className={inter.variable}>
+    <html lang="zh-Hant" className={`${inter.variable} ${cormorant.variable} ${cinzel.variable}`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

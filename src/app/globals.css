@@ -6,15 +6,17 @@
    ========================================================================= */
 :root {
   --font-sans-tc: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-  --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
-  --bg-page: #e8e1d5;             /* 溫潤古宣 Warm Unbleached Archival Xuan Paper (Anti-Glare Canvas) */
-  --bg-glow: none;
-  --bg-card: #f3ede2;             /* 暖素宣箋 Warm Handmade Xuan-Paper Card (Zero Harsh White Glare) */
-  --bg-card-elevated: #e8e0d2;    /* 淺麻書函 Recessed Warm Linen Reading Well */
-  --bg-reading-well: #eae2d4;     /* 專注閱讀紙井 Dedicated Anti-Glare Reading Surface */
-  --bg-track: rgba(54, 46, 36, 0.095);
-  --border-subtle: rgba(52, 44, 34, 0.135);
-  --border-strong: rgba(52, 44, 34, 0.25);
+  --font-serif: var(--font-latin-serif), "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --font-display-latin: var(--font-latin-display), var(--font-latin-serif), Georgia, serif;
+  --bg-page: #e3dcd0;             /* 溫潤古宣 Warm Unbleached Archival Xuan Paper (Tier 0 Canvas) */
+  --bg-glow: radial-gradient(ellipse 68% 46% at 92% 4%, rgba(52, 46, 38, 0.055) 0%, transparent 62%),
+             radial-gradient(ellipse 56% 42% at 6% 96%, rgba(60, 110, 103, 0.045) 0%, transparent 64%);
+  --bg-card: #f7f2e8;             /* 暖素宣箋 Crisp Handmade Xuan-Paper Folio (Tier 1 Primary Card) */
+  --bg-card-elevated: #ece5d8;    /* 淺麻書函 Distinct Recessed Warm Linen Well (Tier 2 Sub-Card) */
+  --bg-reading-well: #f0eadf;     /* 專注閱讀紙井 Dedicated Anti-Glare Reading Surface (Tier 3 Inset) */
+  --bg-track: rgba(48, 40, 31, 0.095);
+  --border-subtle: rgba(46, 38, 29, 0.16);
+  --border-strong: rgba(46, 38, 29, 0.29);
 
   /* Rich Pine-Soot Editorial Ink (松煙濃墨 — high legibility without harsh pure black) */
   --text-main: #211e1b;
@@ -72,14 +74,15 @@
    Soft nocturnal contrast — silky, calm, deeply restful
    ========================================================================= */
 .theme-ink {
-  --bg-page: #131210;             /* 深潤松煙墨 Deep Velvety Pine-Soot */
-  --bg-glow: none;
-  --bg-card: #1c1a17;             /* 暖玉墨硯 Warm Matte Inkstone */
-  --bg-card-elevated: #26231f;    /* 溫岩淺硯 Distinct Warm Basalt Well */
-  --bg-reading-well: #23201c;     /* 夜讀墨井 Nocturnal Reading Surface */
-  --bg-track: rgba(237, 232, 223, 0.105);
-  --border-subtle: rgba(237, 232, 223, 0.115);
-  --border-strong: rgba(237, 232, 223, 0.22);
+  --bg-page: #11100e;             /* 深潤松煙墨 Deep Velvety Pine-Soot (Tier 0 Canvas) */
+  --bg-glow: radial-gradient(ellipse 68% 46% at 92% 4%, rgba(135, 188, 178, 0.05) 0%, transparent 60%),
+             radial-gradient(ellipse 56% 42% at 6% 96%, rgba(209, 181, 130, 0.04) 0%, transparent 62%);
+  --bg-card: #1b1916;             /* 暖玉墨硯 Warm Matte Inkstone Folio (Tier 1 Primary Card) */
+  --bg-card-elevated: #25221d;    /* 溫岩淺硯 Distinct Warm Basalt Well (Tier 2 Sub-Card) */
+  --bg-reading-well: #201d19;     /* 夜讀墨井 Nocturnal Reading Surface (Tier 3 Inset) */
+  --bg-track: rgba(237, 232, 223, 0.11);
+  --border-subtle: rgba(237, 232, 223, 0.14);
+  --border-strong: rgba(237, 232, 223, 0.26);
 
   --text-main: #f0ebe2;           /* 月華柔白 Moonlit Silk Ivory */
   --text-secondary: #d6cfc3;      /* 素箋銀白 High-Readability Nocturnal Body */
@@ -252,24 +255,29 @@ a,
 }
 
 .font-serif-editorial {
-  font-family: var(--font-serif), "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  font-family: var(--font-serif);
 }
 
-/* Tactile Wabi-Sabi Archival Card (Warm Xuan Paper + Subtle Depth, Zero Harsh White) */
+.font-display-latin {
+  font-family: var(--font-display-latin);
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+/* Tactile Wabi-Sabi Archival Card (Crisp Xuan Folio + Silk Top Hairline, Zero Drop Shadow) */
 .surface-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
+  box-shadow: inset 0 1px 0 rgba(255, 253, 248, 0.68);
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .theme-ink .surface-card {
-  box-shadow: var(--shadow-card);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.045);
 }
 
 .surface-elevated {
   background-color: var(--bg-card-elevated);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid color-mix(in srgb, var(--border-subtle) 115%, transparent);
 }
 
 /* Automatic Nested Surface Stepping — Eliminates White-on-White Slabs Globally */
@@ -422,9 +430,11 @@ a,
   background-image: linear-gradient(
     90deg,
     var(--accent-brand) 0px,
-    var(--accent-brand) 48px,
-    var(--border-subtle) 48px,
-    var(--border-subtle) 100%
+    var(--accent-brand) 44px,
+    color-mix(in srgb, var(--accent-gold) 55%, transparent) 44px,
+    color-mix(in srgb, var(--accent-gold) 55%, transparent) 96px,
+    var(--border-subtle) 96px,
+    transparent 100%
   );
 }
 
@@ -432,13 +442,15 @@ a,
 .antique-frame {
   position: relative;
   background-color: var(--bg-card);
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--accent-gold) 5%, var(--bg-card)) 0%,
-    var(--bg-card) 100%
-  );
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 30%, var(--border-subtle));
-  box-shadow: var(--shadow-card);
+  background-image:
+    radial-gradient(ellipse 58% 65% at 100% 0%, color-mix(in srgb, var(--accent-brand) 6%, transparent) 0%, transparent 70%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--accent-gold) 5.5%, var(--bg-card)) 0%,
+      var(--bg-card) 100%
+    );
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 34%, var(--border-subtle));
+  box-shadow: inset 0 1px 0 rgba(255, 253, 248, 0.72);
   transition: border-color 0.22s ease;
 }
 
@@ -487,14 +499,15 @@ a,
   font-family: var(--font-serif), "Noto Serif TC", "Songti TC", Georgia, serif;
 }
 
-/* Archival Editorial Eyebrow (Calm Song Tea-Bronze / Ink Index) */
+/* Archival Editorial Eyebrow (East × West Classical Cinzel Display Serif + Tea-Bronze) */
 .editorial-eyebrow {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.6875rem;
+  font-family: var(--font-display-latin);
+  font-size: 0.7125rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--accent-gold);
+  line-height: 1.35;
 }
 
 /* Archival Micro-Corner Ticks on Hero & Manual Plates (Song Hairlines) */

@@ -932,6 +932,24 @@ await test("28. Four-Layer Information Architecture & Navigation Hierarchy Integ
   for (const k of expectedKeys) {
     assert.ok(navSrc.includes(`key: "${k}"`), `Navigation hierarchy must include module key: ${k}`);
   }
+  // Regression guard: ensure all 5 mobile bottom dock slots have strictly disjoint matchKeys (zero dual-highlight!)
+  const matchBlocks = [...navSrc.matchAll(/matchKeys:\s*\[([^\]]+)\]/g)].map((m) =>
+    [...m[1].matchAll(/"([a-z]+)"/g)].map((x) => x[1])
+  );
+  const drawerMatch = navSrc.match(/const DRAWER_MATCH_KEYS:\s*TabKey\[\]\s*=\s*\[([^\]]+)\]/);
+  assert.ok(drawerMatch, "DRAWER_MATCH_KEYS must be defined in MobileBottomNav.tsx");
+  const drawerKeys = [...drawerMatch[1].matchAll(/"([a-z]+)"/g)].map((x) => x[1]);
+  const allDockKeys = [...matchBlocks.flat(), ...drawerKeys];
+  assert.equal(
+    new Set(allDockKeys).size,
+    allDockKeys.length,
+    `Mobile dock matchKeys must be strictly disjoint (no dual-highlight), found duplicates in: ${allDockKeys.join(",")}`
+  );
+  assert.equal(
+    allDockKeys.length,
+    expectedKeys.length,
+    "Mobile dock slots must partition all 19 canonical pages with zero gaps"
+  );
 });
 
 
