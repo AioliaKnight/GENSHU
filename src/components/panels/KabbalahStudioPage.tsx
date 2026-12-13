@@ -13,7 +13,10 @@ import {
   FOUR_WORLDS,
   KABBALAH_22_PATHS,
   LURIANIC_CORE_CONCEPTS,
+  SEPHIROTH_MAP,
   SEPHIROTH_NODES,
+  type KabbalahPathDef,
+  type SephirahId,
 } from "@/lib/data/kabbalahTreeDB";
 import {
   calculateHebrewGematria,
@@ -21,6 +24,7 @@ import {
   SACRED_GEMATRIA_LEXICON,
 } from "@/lib/engines/kabbalahGematriaEngine";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
+import { NatalKabbalahTreeSvg } from "@/components/panels/NatalKabbalahTreeSvg";
 import {
   BookOpen,
   Compass,
@@ -53,8 +57,9 @@ interface KabbalahStudioPageProps {
 
 /**
  * Standalone Kabbalah Tree of Life Studio (?tab=kabbalah)
- * Synthesizes open-source research from adamblvck/open_777, mdnm/kaabalah,
- * kennethreitz/tree-of-life, timhwang/remez & Lurianic Kabbalah.
+ * Displays the interactive CIS-native Natal Tree of Life directly on the landing view,
+ * paired with a live Sephirah/Path inspector, Lurianic Tikkun diagnosis,
+ * 3D/Tarot projection switcher, Liber 777 browser & Hebrew Gematria lab.
  */
 export function KabbalahStudioPage({
   analysis,
@@ -77,7 +82,6 @@ export function KabbalahStudioPage({
     const history = readStorage<TarotSpreadResult[]>(STORAGE_KEYS.TAROT_HISTORY, []);
     if (Array.isArray(history) && history.length > 0 && history[0]?.cards?.length) {
       setLatestTarot(history[0]);
-      // If user jumped in with ?sub=interactive_tree right after drawing Tarot, default to latest_tarot!
       if (typeof window !== "undefined") {
         const sub = new URLSearchParams(window.location.search).get("sub");
         if (sub === "interactive_tree") {
@@ -89,6 +93,35 @@ export function KabbalahStudioPage({
 
   const natalProfile = useMemo(() => buildNatalKabbalahProfile(analysis), [analysis]);
   const natalCards = useMemo(() => buildNatalProjectionCards(analysis), [analysis]);
+
+  // Interactive selection state for the landing Natal Tree of Life
+  const [selectedSephirahId, setSelectedSephirahId] = useState<SephirahId | null>(
+    () => natalProfile.dominantSephirah.sephirah.id
+  );
+  const [selectedPath, setSelectedPath] = useState<KabbalahPathDef | null>(null);
+
+  // Sync default selected node if profile changes
+  useEffect(() => {
+    setSelectedSephirahId(natalProfile.dominantSephirah.sephirah.id);
+    setSelectedPath(null);
+  }, [natalProfile.dominantSephirah.sephirah.id]);
+
+  const handleSelectSephirah = (id: SephirahId) => {
+    setSelectedSephirahId(id);
+    setSelectedPath(null);
+  };
+
+  const handleSelectPath = (path: KabbalahPathDef) => {
+    setSelectedPath(path);
+    setSelectedSephirahId(null);
+  };
+
+  const selectedActivation = useMemo(() => {
+    if (!selectedSephirahId) return null;
+    return natalProfile.activations.find((a) => a.sephirah.id === selectedSephirahId) || null;
+  }, [natalProfile.activations, selectedSephirahId]);
+
+  const selectedSephirahNode = selectedSephirahId ? SEPHIROTH_MAP[selectedSephirahId] : null;
 
   const activeProjectionCards: DrawnTarotCard[] =
     projectionSource === "latest_tarot" && latestTarot?.cards?.length
@@ -142,7 +175,7 @@ export function KabbalahStudioPage({
               {userName} 的本命生命之樹 × Liber 777 原典對照
             </h2>
             <p className="text-[12.5px] sm:text-[13px] leading-[1.82] text-[var(--text-secondary)]">
-              結合黃金黎明《Liber 777》十質點二十二路徑對應、NASA 星曆行星映射與盧里亞「器皿修復（Tikkun）」哲學，並可即時投影塔羅牌陣進行跨維度解讀。
+              結合黃金黎明《Liber 777》十質點二十二路徑對應、NASA 星曆行星映射與盧里亞「器皿修復（Tikkun）」哲學，點擊下方星圖質點或路徑即可即時解碼。
             </p>
           </div>
           <InfoExplainer
@@ -151,15 +184,22 @@ export function KabbalahStudioPage({
             title="卡巴拉生命之樹（Etz Chaim）與塔羅占卜如何結合？"
             summary="生命之樹由 10 個質點（Sephiroth）與 22 條路徑構成：小阿爾克那 1–10 號牌對應十質點，22 張大阿爾克那對應連接質點的 22 條希伯來字母路徑。"
             details={[
-              "本命模式：依你的出生星盤行星位置與靈魂牌，算出十質點活躍度、三柱平衡與四界分布。",
-              "塔羅聯動：在「偉特塔羅」抽完牌後，系統會自動記住最近一組牌陣，讓你直接投影到 3D／2D 生命之樹上檢視能量流向與數秘共振。",
+              "本命模式：首頁直接呈現你的本命生命之樹互動星圖，依出生星盤行星與靈魂／流年路徑計算十質點活躍度、三柱平衡與四界分布。",
+              "塔羅聯動：在「偉特塔羅」抽完牌後，系統會自動記住最近一組牌陣，可切換至 3D／2D 投影分頁檢視能量流向與數秘共振。",
             ]}
           />
         </div>
 
-        {/* 4 Key Telemetry KPIs */}
+        {/* 4 Key Telemetry KPIs with Staggered Reveal */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-          <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
+          <button
+            type="button"
+            onClick={() => {
+              setSubTab("natal_tree");
+              handleSelectSephirah(natalProfile.dominantSephirah.sephirah.id);
+            }}
+            className="text-left surface-elevated card-interactive rounded-xl p-3 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] space-y-1 cursor-pointer animate-scroll-reveal stagger-1"
+          >
             <div className="text-[10.5px] font-mono text-[var(--text-muted)]">本命主導質點</div>
             <div className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
               {natalProfile.dominantSephirah.sephirah.number}. {natalProfile.dominantSephirah.sephirah.zhName}
@@ -167,9 +207,16 @@ export function KabbalahStudioPage({
             <div className="text-[11px] tone-brand font-semibold">
               {natalProfile.dominantSephirah.sephirah.name} · 活躍 {natalProfile.dominantSephirah.activationScore}
             </div>
-          </div>
+          </button>
 
-          <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
+          <button
+            type="button"
+            onClick={() => {
+              setSubTab("natal_tree");
+              handleSelectPath(natalProfile.soulPath);
+            }}
+            className="text-left surface-elevated card-interactive rounded-xl p-3 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] space-y-1 cursor-pointer animate-scroll-reveal stagger-2"
+          >
             <div className="text-[10.5px] font-mono text-[var(--text-muted)]">本命靈魂路徑</div>
             <div className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
               第 {natalProfile.soulPath.pathNumber} 路徑 · {natalProfile.soulPath.tarotZhName}
@@ -177,9 +224,9 @@ export function KabbalahStudioPage({
             <div className="text-[11px] tone-gold font-semibold">
               {natalProfile.soulPath.hebrewLetter} {natalProfile.soulPath.letterName}（值 {natalProfile.soulPath.gematria}）
             </div>
-          </div>
+          </button>
 
-          <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
+          <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1 animate-scroll-reveal stagger-3">
             <div className="text-[10.5px] font-mono text-[var(--text-muted)]">主導支柱 × 界域</div>
             <div className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
               {natalProfile.dominantPillar.labelZh.split("（")[0]}
@@ -189,7 +236,7 @@ export function KabbalahStudioPage({
             </div>
           </div>
 
-          <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
+          <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1 animate-scroll-reveal stagger-4">
             <div className="text-[10.5px] font-mono text-[var(--text-muted)]">五重聖面原型</div>
             <div className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
               {natalProfile.partzuf.nameZh.split("（")[0]}
@@ -204,9 +251,9 @@ export function KabbalahStudioPage({
         <div className="inline-flex flex-wrap p-1 rounded-lg segmented-track gap-1 w-full sm:w-auto">
           {(
             [
-              ["natal_tree", "本命生命之樹解碼", Sparkles],
-              ["interactive_tree", "3D／2D 星圖 × 塔羅投影", Compass],
-              ["liber777_gematria", "Liber 777 原典 × 希伯來數秘", BookOpen],
+              ["natal_tree", "本命生命之樹", Sparkles],
+              ["interactive_tree", "3D 星圖 × 塔羅投影", Compass],
+              ["liber777_gematria", "Liber 777 × 希伯來數秘", BookOpen],
             ] as const
           ).map(([key, label, Icon]) => (
             <button
@@ -226,40 +273,256 @@ export function KabbalahStudioPage({
         </div>
       </section>
 
-      {/* SUB-TAB 1: Natal Kabbalah Tree of Life Blueprint */}
+      {/* SUB-TAB 1: Natal Kabbalah Tree of Life Hero + Live Inspector + Tikkun */}
       {subTab === "natal_tree" && (
         <div className="space-y-5 animate-tab-enter">
-          {/* Lurianic Tikkun & East-West Bridge */}
-          <section className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)] flex items-center gap-2">
-                <Sparkles className="w-4 h-4 tone-brand" />
-                盧里亞器皿修復（Tikkun）：{natalProfile.tikkunTitle}
-              </h3>
-              <span className="pill-brand text-[10.5px]">本命核心修煉題</span>
-            </div>
-            <div className="reading-well rounded-xl p-4 space-y-2.5 text-[13px] leading-[1.82] text-[var(--text-secondary)]">
-              <p>{natalProfile.tikkunDiagnosis}</p>
-              <p className="text-[var(--text-main)] font-medium">{natalProfile.tikkunPractice}</p>
-              <p className="text-xs text-[var(--text-muted)] pt-2 border-t border-[var(--border-subtle)]/70">
-                {natalProfile.eastWestBridgeNote}
-              </p>
+          {/* HERO 2-COLUMN STAGE: Left = Interactive Natal Tree of Life, Right = Live Inspector & Tikkun */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <div className="lg:col-span-5">
+              <NatalKabbalahTreeSvg
+                profile={natalProfile}
+                selectedSephirahId={selectedSephirahId}
+                selectedPathNumber={selectedPath?.pathNumber ?? null}
+                onSelectSephirah={handleSelectSephirah}
+                onSelectPath={handleSelectPath}
+                onOpen3D={() => setSubTab("interactive_tree")}
+              />
             </div>
 
-            {/* 3-Step Etz Chaim Contemplation Path */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
-              {natalProfile.contemplationSteps.map((step) => (
-                <div
-                  key={step.stage}
-                  className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5"
+            <div className="lg:col-span-7 space-y-4">
+              {/* Live Selected Sephirah or Path Inspector */}
+              {selectedPath ? (
+                <section
+                  key={`path-${selectedPath.pathNumber}`}
+                  className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3 animate-tab-enter"
                 >
-                  <div className="text-[11px] font-mono font-bold tone-gold">{step.stage}</div>
-                  <div className="text-xs font-bold text-[var(--text-main)]">{step.sephirahLabel}</div>
-                  <p className="text-[12.5px] leading-[1.75] text-[var(--text-secondary)]">{step.prompt}</p>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)]/75">
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-9 h-9 rounded-lg surface-elevated border border-[var(--accent-gold)]/50 flex items-center justify-center font-serif-editorial text-lg font-bold tone-gold">
+                        {selectedPath.hebrewLetter}
+                      </span>
+                      <div>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
+                            第 {selectedPath.pathNumber} 路徑 · {selectedPath.tarotZhName}
+                          </h3>
+                          {selectedPath.pathNumber === natalProfile.soulPath.pathNumber && (
+                            <span className="pill-gold text-[10.5px]">本命靈魂路徑</span>
+                          )}
+                          {selectedPath.pathNumber === natalProfile.yearPath.pathNumber && (
+                            <span className="pill-brand text-[10.5px]">今年流年路徑</span>
+                          )}
+                        </div>
+                        <div className="text-[11.5px] text-[var(--text-muted)]">
+                          {selectedPath.letterName}（數值 {selectedPath.gematria}）· 連結{" "}
+                          {SEPHIROTH_MAP[selectedPath.from]?.zhName} ↔ {SEPHIROTH_MAP[selectedPath.to]?.zhName} ·{" "}
+                          {selectedPath.astroAttribution}
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectSephirah(natalProfile.dominantSephirah.sephirah.id)}
+                      className="text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                    >
+                      返回主導質點
+                    </button>
+                  </div>
+
+                  <div className="reading-well rounded-xl p-3.5 space-y-2 text-[13px] leading-[1.82] text-[var(--text-secondary)]">
+                    <p>
+                      <strong className="text-[var(--text-main)]">路徑啟示：</strong>
+                      {selectedPath.keyPhrase}
+                    </p>
+                    <p>
+                      <strong className="text-[var(--text-main)]">盧里亞修復（Tikkun）：</strong>
+                      {selectedPath.lurianicTikkun}
+                    </p>
+                    <p className="text-xs tone-brand font-medium pt-1 border-t border-[var(--border-subtle)]/65">
+                      心法祝禱：「{selectedPath.affirmation}」
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--text-muted)]">
+                    <span className="tag-neutral px-2 py-0.5 rounded">智慧稱號：{selectedPath.wisdomTitle}</span>
+                    <span className="tag-neutral px-2 py-0.5 rounded">寶石：{selectedPath.preciousStone}</span>
+                    <span className="tag-neutral px-2 py-0.5 rounded">薰香：{selectedPath.perfume}</span>
+                  </div>
+                </section>
+              ) : selectedSephirahNode ? (
+                <section
+                  key={`seph-${selectedSephirahNode.id}`}
+                  className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3 animate-tab-enter"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)]/75">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        className="w-9 h-9 rounded-lg flex items-center justify-center font-mono font-bold text-sm border border-[var(--border-strong)] shrink-0"
+                        style={{
+                          backgroundColor: selectedSephirahNode.fourScales.queen.hex,
+                          color: ["#FFFFFF", "#F8FAFC", "#FACC15", "#FDE047", "#EAB308"].includes(
+                            selectedSephirahNode.fourScales.queen.hex.toUpperCase()
+                          )
+                            ? "#1E293B"
+                            : "#FFFFFF",
+                        }}
+                      >
+                        {selectedSephirahNode.isHidden ? "✦" : selectedSephirahNode.number}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
+                            {selectedSephirahNode.zhName} · {selectedSephirahNode.name}（{selectedSephirahNode.hebrew}）
+                          </h3>
+                          {selectedActivation && (
+                            <span
+                              className={`text-[10.5px] font-bold px-2 py-0.5 rounded-md ${
+                                selectedActivation.statusTag === "核心顯化"
+                                  ? "pill-brand"
+                                  : selectedActivation.statusTag === "穩定支撐"
+                                  ? "pill-gold"
+                                  : "tag-neutral"
+                              }`}
+                            >
+                              {selectedActivation.statusTag} {selectedActivation.activationScore}
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-[11.5px] text-[var(--text-muted)]">
+                          {selectedActivation
+                            ? `${selectedActivation.planetLabel} · 落【${selectedActivation.planetSign}${selectedActivation.planetHouse ? `・第${selectedActivation.planetHouse}宮` : ""}】`
+                            : `${selectedSephirahNode.planetOrElement} · ${selectedSephirahNode.pillarLabel}`}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Quick Jump to Soul / Year Path */}
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleSelectPath(natalProfile.soulPath)}
+                        className="px-2.5 py-1 rounded-md btn-secondary text-[11px] font-semibold cursor-pointer"
+                      >
+                        靈魂路徑
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleSelectPath(natalProfile.yearPath)}
+                        className="px-2.5 py-1 rounded-md btn-secondary text-[11px] font-semibold cursor-pointer"
+                      >
+                        流年路徑
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Animated Activation Score Bar */}
+                  {selectedActivation && (
+                    <div className="space-y-1">
+                      <div className="flex items-center justify-between text-[11px]">
+                        <span className="text-[var(--text-muted)]">本命質點顯化度（NASA 星曆 × 路徑加成）</span>
+                        <span className="font-mono font-bold tone-brand">{selectedActivation.activationScore} / 100</span>
+                      </div>
+                      <div className="h-2 rounded-full bg-[var(--bg-reading-well)] overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-[var(--accent-brand)] animate-bar-reveal"
+                          style={{ width: `${selectedActivation.activationScore}%` }}
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="reading-well rounded-xl p-3.5 space-y-2 text-[13px] leading-[1.82] text-[var(--text-secondary)]">
+                    <p className="text-[var(--text-main)] font-medium">
+                      {selectedActivation ? selectedActivation.natalInsight : selectedSephirahNode.essence}
+                    </p>
+                    <p className="text-xs text-[var(--text-secondary)]">
+                      <strong className="text-[var(--text-main)]">原典本質：</strong>
+                      {selectedSephirahNode.essence}
+                    </p>
+                    <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11.5px] pt-1.5 border-t border-[var(--border-subtle)]/65">
+                      <span className="tone-jade font-semibold">美德：{selectedSephirahNode.virtue}</span>
+                      <span className="tone-cinnabar font-semibold">失衡提醒：{selectedSephirahNode.vice}</span>
+                      <span className="text-[var(--text-muted)]">逆殼：{selectedSephirahNode.qliphothName}</span>
+                    </div>
+                  </div>
+
+                  {/* Liber 777 Four Color Scales & Correspondences */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                    {(
+                      [
+                        ["原型界 King", selectedSephirahNode.fourScales.king],
+                        ["創造界 Queen", selectedSephirahNode.fourScales.queen],
+                        ["形成界 Emperor", selectedSephirahNode.fourScales.emperor],
+                        ["物質界 Empress", selectedSephirahNode.fourScales.empress],
+                      ] as const
+                    ).map(([label, sw]) => (
+                      <div
+                        key={label}
+                        className="surface-elevated rounded-lg px-2.5 py-2 border border-[var(--border-subtle)] flex items-center gap-2 min-w-0"
+                      >
+                        <span
+                          className="w-3.5 h-3.5 rounded-full border border-[var(--border-strong)] shrink-0"
+                          style={{ backgroundColor: sw.hex }}
+                        />
+                        <div className="min-w-0">
+                          <div className="text-[9.5px] font-mono text-[var(--text-muted)] truncate">{label}</div>
+                          <div className="font-semibold text-[var(--text-main)] truncate">{sw.label}</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[var(--text-muted)]">
+                    <span>神名：{selectedSephirahNode.divineName}</span>
+                    <span>·</span>
+                    <span>大天使：{selectedSephirahNode.archangel}</span>
+                    <span>·</span>
+                    <span>塔羅：{selectedSephirahNode.tarotGroup}</span>
+                    <span>·</span>
+                    <span>易經互參：{selectedSephirahNode.ichingBridge}</span>
+                  </div>
+                </section>
+              ) : null}
+
+              {/* Lurianic Tikkun & 3-Step Contemplation Card */}
+              <section className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)] flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 tone-brand" />
+                    盧里亞器皿修復（Tikkun）：{natalProfile.tikkunTitle}
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectSephirah(natalProfile.quietestSephirah.sephirah.id)}
+                    className="pill-gold text-[10.5px] cursor-pointer hover:opacity-85 transition-opacity"
+                  >
+                    點看修復焦點：{natalProfile.quietestSephirah.sephirah.zhName}
+                  </button>
                 </div>
-              ))}
+                <div className="reading-well rounded-xl p-3.5 space-y-2 text-[13px] leading-[1.82] text-[var(--text-secondary)]">
+                  <p>{natalProfile.tikkunDiagnosis}</p>
+                  <p className="text-[var(--text-main)] font-medium">{natalProfile.tikkunPractice}</p>
+                  <p className="text-xs text-[var(--text-muted)] pt-2 border-t border-[var(--border-subtle)]/70">
+                    {natalProfile.eastWestBridgeNote}
+                  </p>
+                </div>
+
+                {/* 3-Step Etz Chaim Contemplation Path */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                  {natalProfile.contemplationSteps.map((step, idx) => (
+                    <div
+                      key={step.stage}
+                      className={`surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1 animate-scroll-reveal stagger-${idx + 1}`}
+                    >
+                      <div className="text-[10.5px] font-mono font-bold tone-gold">{step.stage}</div>
+                      <div className="text-xs font-bold text-[var(--text-main)]">{step.sephirahLabel}</div>
+                      <p className="text-[12px] leading-[1.75] text-[var(--text-secondary)]">{step.prompt}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
             </div>
-          </section>
+          </div>
 
           {/* Three Pillars + Four Worlds Distribution */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -269,7 +532,7 @@ export function KabbalahStudioPage({
                 三柱能量平衡（Three Pillars）
               </h3>
               <div className="space-y-3">
-                {natalProfile.pillars.map((pil) => (
+                {natalProfile.pillars.map((pil, idx) => (
                   <div key={pil.key} className="space-y-1">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-bold text-[var(--text-main)]">{pil.labelZh}</span>
@@ -277,7 +540,7 @@ export function KabbalahStudioPage({
                     </div>
                     <div className="h-2 rounded-full bg-[var(--bg-reading-well)] overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-[var(--accent-brand)] transition-all"
+                        className={`h-full rounded-full bg-[var(--accent-brand)] animate-bar-reveal stagger-${idx + 1}`}
                         style={{ width: `${Math.min(100, Math.max(8, pil.pct))}%` }}
                       />
                     </div>
@@ -293,7 +556,7 @@ export function KabbalahStudioPage({
                 卡巴拉四界顯化分布（Four Worlds）
               </h3>
               <div className="space-y-3">
-                {natalProfile.worlds.map((w) => (
+                {natalProfile.worlds.map((w, idx) => (
                   <div key={w.key} className="space-y-1">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-bold text-[var(--text-main)]">
@@ -303,7 +566,7 @@ export function KabbalahStudioPage({
                     </div>
                     <div className="h-2 rounded-full bg-[var(--bg-reading-well)] overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-[var(--accent-gold)] transition-all"
+                        className={`h-full rounded-full bg-[var(--accent-gold)] animate-bar-reveal stagger-${idx + 1}`}
                         style={{ width: `${Math.min(100, Math.max(8, w.pct))}%` }}
                       />
                     </div>
@@ -317,72 +580,86 @@ export function KabbalahStudioPage({
           {/* 10 Sephiroth Natal Planetary Activation Matrix */}
           <section className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
-                十質點本命行星活躍矩陣（NASA 星曆 × Liber 777）
-              </h3>
+              <div>
+                <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
+                  十質點本命行星活躍矩陣（NASA 星曆 × Liber 777）
+                </h3>
+                <p className="text-[11.5px] text-[var(--text-muted)]">
+                  點選任一質點卡片，即可同步標亮上方本命生命之樹與詳細四色階解說。
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={() => setSubTab("interactive_tree")}
                 className="px-3 py-1.5 rounded-md btn-secondary text-xs font-semibold cursor-pointer"
               >
-                開啟 3D／2D 生命之樹檢視投影 →
+                切換 3D 星圖與塔羅投影 →
               </button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {natalProfile.activations.map((act) => (
-                <div
-                  key={act.sephirah.id}
-                  className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span
-                        className="w-6 h-6 rounded-md flex items-center justify-center text-[11px] font-mono font-bold shrink-0 border border-[var(--border-strong)]"
-                        style={{
-                          backgroundColor: act.sephirah.fourScales.queen.hex,
-                          color: ["#FFFFFF", "#F8FAFC", "#FACC15", "#FDE047"].includes(
-                            act.sephirah.fourScales.queen.hex.toUpperCase()
-                          )
-                            ? "#1E293B"
-                            : "#FFFFFF",
-                        }}
-                      >
-                        {act.sephirah.number}
-                      </span>
-                      <div className="min-w-0">
-                        <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)] truncate">
-                          {act.sephirah.zhName} · {act.sephirah.name}
-                        </div>
-                        <div className="text-[11px] text-[var(--text-muted)]">
-                          {act.sephirah.hebrew} · {act.planetLabel}（{act.planetSign}
-                          {act.planetHouse ? `・第${act.planetHouse}宮` : ""}）
+              {natalProfile.activations.map((act) => {
+                const isFocused = selectedSephirahId === act.sephirah.id;
+                return (
+                  <button
+                    key={act.sephirah.id}
+                    type="button"
+                    onClick={() => handleSelectSephirah(act.sephirah.id)}
+                    className={`text-left surface-elevated card-interactive rounded-xl p-3.5 border space-y-2 cursor-pointer ${
+                      isFocused
+                        ? "border-[var(--accent-brand)] palace-active-glow"
+                        : "border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span
+                          className="w-6 h-6 rounded-md flex items-center justify-center text-[11px] font-mono font-bold shrink-0 border border-[var(--border-strong)]"
+                          style={{
+                            backgroundColor: act.sephirah.fourScales.queen.hex,
+                            color: ["#FFFFFF", "#F8FAFC", "#FACC15", "#FDE047"].includes(
+                              act.sephirah.fourScales.queen.hex.toUpperCase()
+                            )
+                              ? "#1E293B"
+                              : "#FFFFFF",
+                          }}
+                        >
+                          {act.sephirah.number}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)] truncate">
+                            {act.sephirah.zhName} · {act.sephirah.name}
+                          </div>
+                          <div className="text-[11px] text-[var(--text-muted)]">
+                            {act.sephirah.hebrew} · {act.planetLabel}（{act.planetSign}
+                            {act.planetHouse ? `・第${act.planetHouse}宮` : ""}）
+                          </div>
                         </div>
                       </div>
+                      <span
+                        className={`text-[10.5px] font-bold px-2 py-0.5 rounded-md shrink-0 ${
+                          act.statusTag === "核心顯化"
+                            ? "pill-brand"
+                            : act.statusTag === "穩定支撐"
+                            ? "pill-gold"
+                            : "tag-neutral"
+                        }`}
+                      >
+                        {act.statusTag} {act.activationScore}
+                      </span>
                     </div>
-                    <span
-                      className={`text-[10.5px] font-bold px-2 py-0.5 rounded-md shrink-0 ${
-                        act.statusTag === "核心顯化"
-                          ? "pill-brand"
-                          : act.statusTag === "穩定支撐"
-                          ? "pill-gold"
-                          : "tag-neutral"
-                      }`}
-                    >
-                      {act.statusTag} {act.activationScore}
-                    </span>
-                  </div>
-                  <p className="text-[12.5px] leading-[1.78] text-[var(--text-secondary)]">
-                    {act.natalInsight}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 text-[10.5px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]/65">
-                    <span>神名：{act.sephirah.divineName}</span>
-                    <span>·</span>
-                    <span>大天使：{act.sephirah.archangel}</span>
-                    <span>·</span>
-                    <span>塔羅：{act.sephirah.tarotGroup}</span>
-                  </div>
-                </div>
-              ))}
+                    <p className="text-[12.5px] leading-[1.78] text-[var(--text-secondary)]">
+                      {act.natalInsight}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5 text-[10.5px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]/65">
+                      <span>神名：{act.sephirah.divineName}</span>
+                      <span>·</span>
+                      <span>大天使：{act.sephirah.archangel}</span>
+                      <span>·</span>
+                      <span>塔羅：{act.sephirah.tarotGroup}</span>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </section>
         </div>
@@ -610,7 +887,7 @@ export function KabbalahStudioPage({
                       <span className="pill-gold text-[10.5px]">{p.tarotZhName}</span>
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
-                      連結：{p.from} ↔ {p.to} ｜ 占星：{p.astroAttribution}（{p.letterType}）
+                      連結：{SEPHIROTH_MAP[p.from]?.zhName} ↔ {SEPHIROTH_MAP[p.to]?.zhName} ｜ 占星：{p.astroAttribution}（{p.letterType}）
                     </div>
                     <p className="text-[12.5px] leading-[1.75] text-[var(--text-secondary)]">{p.keyPhrase}</p>
                   </div>
@@ -630,7 +907,7 @@ export function KabbalahStudioPage({
                         {w.zhName} · {w.name}（{w.hebrewLetter}）
                       </div>
                       <div className="text-[11px] tone-gold font-semibold">
-                        元素：{w.element} ｜ 塔羅牌組：{w.suitLabel} ｜ 靈魂層級：{w.practicalLens}
+                        元素：{w.element} ｜ 塔羅牌組：{w.suitLabel} ｜ 應用視角：{w.practicalLens}
                       </div>
                       <p className="text-[12.5px] leading-[1.75] text-[var(--text-secondary)]">{w.meaning}</p>
                     </div>

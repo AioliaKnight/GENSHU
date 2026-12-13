@@ -1670,6 +1670,78 @@ a,
   animation: liveBeaconPing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
+
+/* Kabbalah Natal Tree of Life Living Wabi-Sabi Animations (CIS v3.3.1 / Kabbalah v4.1) */
+@keyframes kabbalahPathFlow {
+  0% { stroke-dashoffset: 32; }
+  100% { stroke-dashoffset: 0; }
+}
+.kabbalah-path-flow-gold {
+  stroke-dasharray: 5 11;
+  animation: kabbalahPathFlow 2.2s linear infinite;
+}
+.kabbalah-path-flow-brand {
+  stroke-dasharray: 4 12;
+  animation: kabbalahPathFlow 2.8s linear infinite;
+}
+@keyframes kabbalahLightningFlow {
+  0% { stroke-dashoffset: 180; }
+  100% { stroke-dashoffset: 0; }
+}
+.kabbalah-lightning-flow {
+  stroke-dasharray: 14 16;
+  animation: kabbalahLightningFlow 3.4s linear infinite;
+}
+.kabbalah-serpent-flow {
+  stroke-dasharray: 12 18;
+  animation: kabbalahLightningFlow 3.8s linear infinite reverse;
+}
+@keyframes kabbalahNodeBreathe {
+  0%, 100% { opacity: 0.12; transform: scale(0.96); }
+  50% { opacity: 0.28; transform: scale(1.09); }
+}
+.kabbalah-node-breathe {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kabbalahNodeBreathe 3.6s ease-in-out infinite;
+}
+@keyframes kabbalahNodeRipple {
+  0% { opacity: 0.56; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.42); }
+}
+.kabbalah-node-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kabbalahNodeRipple 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+@keyframes kabbalahRingDraw {
+  0% { stroke-dashoffset: 220; opacity: 0.35; }
+  100% { opacity: 1; }
+}
+.kabbalah-ring-draw {
+  animation: kabbalahRingDraw 0.95s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@keyframes kabbalahVeilShimmer {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+.kabbalah-veil-shimmer {
+  animation: kabbalahVeilShimmer 5.2s ease-in-out infinite;
+}
+@keyframes kabbalahBeaconPulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+.kabbalah-beacon-dot {
+  animation: kabbalahBeaconPulse 2.6s ease-in-out infinite;
+}
+.kabbalah-sephirah-node {
+  transition: opacity 220ms ease;
+}
+.kabbalah-sephirah-node:hover {
+  opacity: 0.94;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ambient-orb-gold,
   .ambient-orb-cinnabar,
@@ -1715,6 +1787,15 @@ a,
   .ambient-orb-gold,
   .ambient-orb-cinnabar,
   .skeleton-shimmer,
+  .kabbalah-path-flow-gold,
+  .kabbalah-path-flow-brand,
+  .kabbalah-lightning-flow,
+  .kabbalah-serpent-flow,
+  .kabbalah-node-breathe,
+  .kabbalah-node-ripple,
+  .kabbalah-ring-draw,
+  .kabbalah-veil-shimmer,
+  .kabbalah-beacon-dot,
   .animate-tarot-deal {
     animation: none !important;
   }
