@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   BookOpen,
   Coins,
@@ -123,28 +122,19 @@ export function MobileBottomNav({
   return (
     <>
       {/* Native App-Style Full 11-Module Bottom Sheet Drawer */}
-      <AnimatePresence>
-        {sheetOpen && (
-          <div className="md:hidden fixed inset-0 z-50 flex flex-col justify-end no-print select-none">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.18 }}
-              onClick={() => setSheetOpen(false)}
-              className="absolute inset-0 bg-black/45 backdrop-blur-[2px]"
-              aria-hidden="true"
-            />
-            <motion.div
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              exit={{ y: "100%" }}
-              transition={{ type: "spring", stiffness: 380, damping: 36 }}
-              role="dialog"
-              aria-modal="true"
-              aria-label="全部十一脈功能導覽"
-              className="relative z-10 max-h-[80dvh] rounded-t-3xl surface-card border-t border-[var(--border-strong)] shadow-2xl flex flex-col overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))]"
-            >
+      {sheetOpen && (
+        <div className="md:hidden fixed inset-0 z-50 flex flex-col justify-end no-print select-none animate-modal-fade">
+          <div
+            onClick={() => setSheetOpen(false)}
+            className="absolute inset-0 bg-black/50"
+            aria-hidden="true"
+          />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="全部十一脈功能導覽"
+            className="relative z-10 max-h-[80dvh] rounded-t-3xl bg-[var(--bg-card)] border-t border-[var(--border-strong)] shadow-2xl flex flex-col overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))]"
+          >
               {/* Drag Handle & Header */}
               <div className="pt-2.5 pb-2 px-5 border-b border-[var(--border-subtle)] flex flex-col items-center">
                 <span className="w-10 h-1 rounded-full bg-[var(--border-strong)] mb-2.5" />
@@ -216,10 +206,9 @@ export function MobileBottomNav({
                   </div>
                 ))}
               </div>
-            </motion.div>
           </div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
 
       {/* Comfortable 5-Column Native Bottom Tab Bar */}
       <nav

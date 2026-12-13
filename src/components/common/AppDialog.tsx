@@ -38,11 +38,11 @@ export function AppDialog({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[95] bg-black/55 backdrop-blur-[3px] animate-modal-fade" />
+        <Dialog.Overlay className="fixed inset-0 z-[95] bg-black/55 animate-modal-fade" />
         <div className="fixed inset-0 z-[96] flex items-end sm:items-center justify-center sm:p-4 pointer-events-none">
           <Dialog.Content
             onOpenAutoFocus={(e) => e.preventDefault()}
-            className={`pointer-events-auto relative w-full ${maxWidthClass} ${contentClassName} surface-card rounded-t-3xl sm:rounded-3xl border border-[var(--border-strong)] shadow-2xl overflow-hidden flex flex-col focus:outline-none animate-modal-fade [transform:translate3d(0,0,0)]`}
+            className={`pointer-events-auto relative w-full ${maxWidthClass} ${contentClassName} bg-[var(--bg-card)] text-[var(--text-main)] rounded-t-3xl sm:rounded-3xl border border-[var(--border-strong)] shadow-2xl overflow-hidden flex flex-col focus:outline-none animate-modal-fade`}
           >
             {/* Imperial Top Accent Hairline + Mobile Handle */}
             <div className="h-[3px] w-full bg-gradient-to-r from-[var(--accent-cinnabar)] via-[var(--accent-gold)] to-[var(--accent-jade)] shrink-0" />

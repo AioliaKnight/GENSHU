@@ -222,7 +222,7 @@ a,
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
-  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.2s ease;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .theme-ink .surface-card {

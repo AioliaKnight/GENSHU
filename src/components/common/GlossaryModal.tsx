@@ -199,7 +199,9 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
   useEffect(() => {
     if (!open) return;
     const focusTimer = window.setTimeout(() => {
-      searchInputRef.current?.focus();
+      if (typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches) {
+        searchInputRef.current?.focus();
+      }
     }, 60);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -510,7 +512,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         role="dialog"
         aria-modal="true"
         aria-label="十脈典籍百科與資料庫管理中心"
-        className="surface-card w-full sm:max-w-4xl max-h-[90vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl animate-sheet-up"
+        className="surface-card w-full sm:max-w-4xl max-h-[88dvh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl animate-sheet-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

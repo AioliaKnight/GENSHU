@@ -43,6 +43,9 @@
   - 升級 `globals.css` 的 `.editorial-prose` 字級（15px 桌機 / 14px 手機）與 1.88 寬舒行距，提升長文閱讀舒適度。
 
 ### Fixed
+- **徹底消除彈窗與底部抽屜 CSS/JS 雙重變形衝突 (`globals.css`, `MobileBottomNav.tsx`, `AppDialog.tsx`, `GlossaryModal.tsx`)**：
+  - 移除 `.surface-card` 的 `transition: transform 0.2s ease`，根治全站彈窗與抽屜在開啟瞬間因 CSS `transform` 過渡與動畫／定位互相拉扯導致的「跳動兩次」。
+  - 將手機底部「全部脈絡」抽屜改為零位移單段淡入（移除 Framer Motion 彈簧位移），並移除 `GlossaryModal` 在手機端自動聚焦輸入框觸發的鍵盤二次跳動。
 - **根治彈出視窗與抽屜開啟時跳動兩次 (`AppDialog.tsx`, `globals.css`, `MobileBottomNav.tsx`)**：
   - 重構 `AppDialog` 改採 Flexbox 視口置中容器（取代原本 `left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2` 與 `transform: translateY` 動畫相衝造成的二次定位回彈），改用 `dvh` 高度並透過 `onOpenAutoFocus` 阻止行動端開啟彈窗時因自動聚焦觸發第二次捲動位移。
   - 將全站 `.animate-sheet-up` 與 `.animate-modal-fade` 統一改為零位移純淡入（`0.16s`），並修正桌機 `scrollbar-gutter: stable` 與 Radix `data-scroll-locked` 同時補邊距造成的畫面雙重橫移；手機底部「全部脈絡」抽屜改採單段阻尼過渡消除彈簧回彈。
