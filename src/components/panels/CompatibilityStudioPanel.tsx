@@ -333,7 +333,7 @@ export function CompatibilityStudioPanel({
   );
 
   return (
-    <div className="surface-card rounded-2xl p-4 sm:p-6 space-y-5">
+    <div className="surface-card rounded-xl p-4 sm:p-6 space-y-5">
       {/* Header & Interactive 3-Lens Mode Switcher */}
       <div className="flex flex-col gap-3">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
@@ -485,7 +485,7 @@ export function CompatibilityStudioPanel({
             type="button"
             onClick={onRunCompat}
             disabled={loadingCompat}
-            className="py-2.5 px-4 rounded-xl btn-imperial font-extrabold text-sm cursor-pointer disabled:opacity-50"
+            className="py-2.5 px-4 rounded-xl btn-imperial font-bold text-sm cursor-pointer disabled:opacity-50"
           >
             {loadingCompat ? "三脈合盤推演中..." : "開始三脈深度合盤"}
           </button>
@@ -496,7 +496,7 @@ export function CompatibilityStudioPanel({
       {compat && activeLens && (
         <div className="space-y-5">
           {/* Lens-Driven Hero Banner */}
-          <div className="rounded-2xl surface-elevated p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
+          <div className="rounded-xl surface-elevated p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
             <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
               <div className="space-y-2 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
@@ -520,7 +520,7 @@ export function CompatibilityStudioPanel({
                     {compat.personB.stemPersona ? `(${compat.personB.stemPersona})` : ""}
                   </span>
                 </div>
-                <h5 className="text-lg sm:text-xl font-extrabold text-[var(--text-main)] tracking-tight">
+                <h5 className="text-lg sm:text-xl font-bold text-[var(--text-main)] tracking-tight">
                   {activeLens.headline}
                 </h5>
                 <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
@@ -627,7 +627,7 @@ export function CompatibilityStudioPanel({
                               </span>
                             )}
                           </div>
-                          <span className={`font-extrabold tabular-nums ${tone.text}`}>
+                          <span className={`font-bold tabular-nums ${tone.text}`}>
                             {dim.score} 分
                           </span>
                         </div>
@@ -720,7 +720,7 @@ export function CompatibilityStudioPanel({
                     <ol className="space-y-1.5 text-xs sm:text-[13px] text-[var(--text-main)] leading-relaxed">
                       {activeLens.actionRules.map((rule, idx) => (
                         <li key={idx} className="flex items-start gap-2">
-                          <span className="font-extrabold tone-gold shrink-0">0{idx + 1}.</span>
+                          <span className="font-bold tone-gold shrink-0">0{idx + 1}.</span>
                           <span>{rule}</span>
                         </li>
                       ))}

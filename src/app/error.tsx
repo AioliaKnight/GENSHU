@@ -24,7 +24,7 @@ export default function GlobalError({
 
   return (
     <div className="min-h-[75dvh] flex items-center justify-center p-4 sm:p-6">
-      <div className="relative antique-frame archival-corner-frame rounded-2xl max-w-md w-full p-6 sm:p-8 space-y-4 text-center overflow-hidden">
+      <div className="relative antique-frame archival-corner-frame rounded-xl max-w-md w-full p-6 sm:p-8 space-y-4 text-center overflow-hidden">
         <CelestialArchivalBackdrop align="center" />
         <div className="relative z-10 space-y-4">
           <div className="flex justify-center">

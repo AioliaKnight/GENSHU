@@ -47,76 +47,83 @@ function generateAntiqueShareCardPng(data: UnifiedAnalysisResponse, userName: st
   const syn = data.masterSynthesis;
   const prof = data.personalProfile;
 
-  // 1. Xuan-Paper warm parchment background
-  const grad = ctx.createLinearGradient(0, 0, 1080, 1350);
-  grad.addColorStop(0, "#f7f0e0");
-  grad.addColorStop(1, "#ede1c9");
-  ctx.fillStyle = grad;
+  // 1. Flat Warm Hinoki Washi Background (GENSHU CIS v1.2)
+  ctx.fillStyle = "#f2ece1";
   ctx.fillRect(0, 0, 1080, 1350);
 
-  // Double antique border
-  ctx.strokeStyle = "#b99c72";
-  ctx.lineWidth = 4;
+  // Song-Edition Double Bronze-Indigo Frame
+  ctx.fillStyle = "#faf7f0";
+  ctx.fillRect(42, 42, 996, 1266);
+  ctx.strokeStyle = "rgba(145, 106, 46, 0.48)";
+  ctx.lineWidth = 3;
   ctx.strokeRect(42, 42, 996, 1266);
-  ctx.strokeStyle = "rgba(185, 156, 114, 0.45)";
+  ctx.strokeStyle = "rgba(35, 60, 79, 0.14)";
   ctx.lineWidth = 1.5;
-  ctx.strokeRect(56, 56, 968, 1238);
+  ctx.strokeRect(54, 54, 972, 1242);
 
-  // Cinnabar Seal Stamp top-left
-  ctx.fillStyle = "#a62c22";
+  // Flat Kyoto 3-Segment Mineral Bookbinding Strip
+  ctx.fillStyle = "#a63c2e";
+  ctx.fillRect(92, 74, 88, 4);
+  ctx.fillStyle = "#916a2e";
+  ctx.fillRect(190, 74, 156, 4);
+  ctx.fillStyle = "#2c6a5e";
+  ctx.fillRect(356, 74, 632, 4);
+
+  // Kyoto Aizome Indigo Seal Tile top-left
+  ctx.fillStyle = "#233c4f";
   ctx.fillRect(92, 96, 86, 86);
-  ctx.strokeStyle = "#f9f1e1";
+  ctx.strokeStyle = "#916a2e";
   ctx.lineWidth = 2;
   ctx.strokeRect(98, 102, 74, 74);
-  ctx.fillStyle = "#fcf8ef";
+  ctx.fillStyle = "#faf7f0";
   ctx.font = "bold 30px serif";
   ctx.textAlign = "center";
   ctx.fillText("玄樞", 135, 150);
 
   // Brand Header
   ctx.textAlign = "left";
-  ctx.fillStyle = "#241b13";
-  ctx.font = "bold 46px serif";
-  ctx.fillText("天機玄樞 · 十脈合參命格印卡", 204, 140);
-  ctx.fillStyle = "#6e5c49";
+  ctx.fillStyle = "#1f262e";
+  ctx.font = "bold 44px serif";
+  ctx.fillText("GENSHU · 天機玄樞命格印卡", 204, 140);
+  ctx.fillStyle = "#60666d";
   ctx.font = "24px sans-serif";
   ctx.fillText(`命造：${userName} ｜ ${data.meta.targetYear} 流年卷 ｜ ${syn.overallGrade}`, 204, 178);
 
   // Divider
-  ctx.strokeStyle = "rgba(140, 90, 20, 0.3)";
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = "rgba(35, 60, 79, 0.14)";
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(92, 222);
   ctx.lineTo(988, 222);
   ctx.stroke();
 
   // Overall Score Pill & Archetype Title
-  ctx.fillStyle = "#a62c22";
+  ctx.fillStyle = "#a63c2e";
   ctx.font = "bold 28px sans-serif";
   ctx.fillText(`全盤綜合氣場 ${syn.overallScore} / 100 · ${syn.currentPhaseTag}`, 92, 278);
 
-  ctx.fillStyle = "#241b13";
-  ctx.font = "bold 56px serif";
+  ctx.fillStyle = "#1f262e";
+  ctx.font = "bold 54px serif";
   ctx.fillText(syn.archetypeTitle, 92, 355);
 
   // Classical Poetic Couplet Box
-  ctx.fillStyle = "#fcf8ef";
+  ctx.fillStyle = "#ece5d8";
   ctx.fillRect(92, 392, 896, 134);
-  ctx.fillStyle = "#a62c22";
-  ctx.fillRect(92, 392, 10, 134);
-  ctx.fillStyle = "#8c5a14";
+  ctx.fillStyle = "#2c6a5e";
+  ctx.fillRect(92, 392, 8, 134);
+  ctx.fillStyle = "#916a2e";
   ctx.font = "bold 22px sans-serif";
   ctx.fillText("典籍判詞 · 命格詩批", 126, 434);
-  ctx.fillStyle = "#241b13";
-  ctx.font = "bold 36px serif";
+  ctx.fillStyle = "#1f262e";
+  ctx.font = "bold 35px serif";
   ctx.fillText(`${syn.poeticCouplet[0]}，${syn.poeticCouplet[1]}。`, 126, 492);
 
   // 4-System Identity Cards (2x2)
   const badges = [
-    { k: "子平八字", v: `${data.bazi.pillars[2].ganZhi}日柱 · ${data.bazi.dayMaster.patternName}`, sub: `${data.bazi.dayMaster.strengthLabel} · 喜用${data.bazi.dayMaster.xiYong.join("、")}`, col: "#8c5a14" },
-    { k: "紫微斗數", v: data.ziwei.patternBadges[0], sub: `${data.ziwei.fiveElementsClass} · 流年壓力 ${data.ziwei.targetYearInfo.pressureScore}/100`, col: "#a62c22" },
-    { k: "西洋星盤", v: `☉${data.natalChart.sunSign} · ☽${data.natalChart.moonSign}`, sub: `上升${data.natalChart.ascendantSign} · 天頂${data.natalChart.midheavenSign}`, col: "#254f7a" },
-    { k: "人類圖設計", v: `${data.humanDesign.type} ${data.humanDesign.profile}`, sub: `${data.humanDesign.authority.split("（")[0]} · ${data.humanDesign.channels.length}條通道`, col: "#1b664f" },
+    { k: "子平八字", v: `${data.bazi.pillars[2].ganZhi}日柱 · ${data.bazi.dayMaster.patternName}`, sub: `${data.bazi.dayMaster.strengthLabel} · 喜用${data.bazi.dayMaster.xiYong.join("、")}`, col: "#916a2e" },
+    { k: "紫微斗數", v: data.ziwei.patternBadges[0], sub: `${data.ziwei.fiveElementsClass} · 流年壓力 ${data.ziwei.targetYearInfo.pressureScore}/100`, col: "#a63c2e" },
+    { k: "西洋星盤", v: `☉${data.natalChart.sunSign} · ☽${data.natalChart.moonSign}`, sub: `上升${data.natalChart.ascendantSign} · 天頂${data.natalChart.midheavenSign}`, col: "#274e70" },
+    { k: "人類圖設計", v: `${data.humanDesign.type} ${data.humanDesign.profile}`, sub: `${data.humanDesign.authority.split("（")[0]} · ${data.humanDesign.channels.length}條通道`, col: "#2c6a5e" },
   ];
 
   badges.forEach((b, idx) => {
@@ -124,25 +131,25 @@ function generateAntiqueShareCardPng(data: UnifiedAnalysisResponse, userName: st
     const row = Math.floor(idx / 2);
     const x = 92 + col * 462;
     const y = 562 + row * 158;
-    ctx.fillStyle = "#fcf8ef";
+    ctx.fillStyle = "#ece5d8";
     ctx.fillRect(x, y, 434, 136);
-    ctx.strokeStyle = "rgba(185, 156, 114, 0.55)";
+    ctx.strokeStyle = "rgba(35, 60, 79, 0.14)";
     ctx.lineWidth = 1.5;
     ctx.strokeRect(x, y, 434, 136);
 
-    ctx.fillStyle = "#6e5c49";
+    ctx.fillStyle = "#60666d";
     ctx.font = "bold 20px sans-serif";
     ctx.fillText(b.k, x + 24, y + 38);
     ctx.fillStyle = b.col;
     ctx.font = "bold 30px serif";
     ctx.fillText(b.v.slice(0, 14), x + 24, y + 82);
-    ctx.fillStyle = "#5a4938";
+    ctx.fillStyle = "#60666d";
     ctx.font = "20px sans-serif";
     ctx.fillText(b.sub.slice(0, 22), x + 24, y + 116);
   });
 
   // 6-Dimension Bar Summary
-  ctx.fillStyle = "#241b13";
+  ctx.fillStyle = "#1f262e";
   ctx.font = "bold 28px serif";
   ctx.fillText("六維盤勢能量指數", 92, 922);
 
@@ -151,38 +158,38 @@ function generateAntiqueShareCardPng(data: UnifiedAnalysisResponse, userName: st
     const row = Math.floor(i / 2);
     const x = 92 + col * 462;
     const y = 955 + row * 68;
-    ctx.fillStyle = "#241b13";
+    ctx.fillStyle = "#1f262e";
     ctx.font = "bold 22px sans-serif";
     ctx.fillText(`${ax.label}`, x, y + 22);
-    ctx.fillStyle = "#a62c22";
+    ctx.fillStyle = "#a63c2e";
     ctx.textAlign = "right";
     ctx.fillText(`${ax.score} 分`, x + 434, y + 22);
     ctx.textAlign = "left";
 
-    ctx.fillStyle = "#e0d2b8";
+    ctx.fillStyle = "#e0d7c7";
     ctx.fillRect(x, y + 34, 434, 12);
-    ctx.fillStyle = ax.score >= 80 ? "#1b664f" : ax.score >= 65 ? "#8c5a14" : "#a62c22";
+    ctx.fillStyle = ax.score >= 80 ? "#2c6a5e" : ax.score >= 65 ? "#916a2e" : "#a63c2e";
     ctx.fillRect(x, y + 34, (434 * ax.score) / 100, 12);
   });
 
   // Best Months & Lucky Guide Footer
-  ctx.fillStyle = "#fcf8ef";
+  ctx.fillStyle = "#ece5d8";
   ctx.fillRect(92, 1168, 896, 86);
-  ctx.fillStyle = "#1b664f";
+  ctx.fillStyle = "#2c6a5e";
   ctx.font = "bold 22px sans-serif";
   ctx.fillText(`★ ${prof.bestMonthsSummary}`, 118, 1204);
-  ctx.fillStyle = "#8c5a14";
+  ctx.fillStyle = "#916a2e";
   ctx.font = "20px sans-serif";
   ctx.fillText(`開運喜用：${syn.luckyElementsGuide.xiYong.join("、")} ｜ 奇門利方：${data.qimen.auspiciousDirection}`, 118, 1238);
 
   // Watermark
-  ctx.fillStyle = "#6e5c49";
+  ctx.fillStyle = "#60666d";
   ctx.font = "19px sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText("天機玄樞 · MingLi Studio ｜ 東西十脈命理精算平台（僅供自我探索參考）", 540, 1292);
+  ctx.fillText("GENSHU · 天機玄樞 ｜ 人類原廠使用說明書（僅供自我探索參考）", 540, 1292);
 
   const link = document.createElement("a");
-  link.download = `mingli-card-${userName}-${data.meta.targetYear}.png`;
+  link.download = `genshu-card-${userName}-${data.meta.targetYear}.png`;
   link.href = canvas.toDataURL("image/png");
   link.click();
 }
@@ -218,7 +225,7 @@ export function PersonalDossierPanel({
   return (
     <div className="space-y-6">
       {/* 1. Personal Identity Header + One-Click Shareable Fortune Card */}
-      <section className="antique-frame rounded-2xl p-5 sm:p-6 space-y-4">
+      <section className="antique-frame rounded-xl p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
             <div className="flex items-center gap-2 flex-wrap">
@@ -249,7 +256,7 @@ export function PersonalDossierPanel({
             <button
               type="button"
               onClick={onOpenConsult}
-              className="text-xs px-3.5 py-2 rounded-xl btn-imperial font-extrabold flex items-center gap-1.5 cursor-pointer shadow-sm"
+              className="text-xs px-3.5 py-2 rounded-xl btn-imperial font-bold flex items-center gap-1.5 cursor-pointer "
             >
               <MessageSquareText className="w-3.5 h-3.5" />
               一對一命盤問事
@@ -292,7 +299,7 @@ export function PersonalDossierPanel({
                 onClick={() => setActiveTopicKey(topic.key)}
                 className={`rounded-2xl p-3 text-left transition-all cursor-pointer border ${
                   active
-                    ? "btn-imperial border-transparent shadow-md"
+                    ? "btn-imperial border-transparent "
                     : "surface-card border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                 }`}
               >
@@ -341,7 +348,7 @@ export function PersonalDossierPanel({
       {/* 2B. Annual Executive Traffic-Light Playbook: Top 3 High-ROI Moves vs Top 3 Stop-Doing Traps */}
       {(prof.practicalTopDo?.length || prof.practicalTopDont?.length) && (
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="surface-card rounded-2xl p-5 space-y-3 border-l-4 border-[#1b664f]">
+          <div className="surface-card rounded-xl p-5 space-y-3 border-l-4 border-[#1b664f]">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-serif-editorial text-sm sm:text-base font-bold tone-jade flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4" />
@@ -355,7 +362,7 @@ export function PersonalDossierPanel({
                   key={idx}
                   className="surface-elevated rounded-xl px-3.5 py-2.5 text-xs leading-relaxed flex items-start gap-2.5"
                 >
-                  <span className="font-mono text-[11px] font-extrabold px-1.5 py-0.5 rounded-md pill-jade shrink-0">
+                  <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-md pill-jade shrink-0">
                     0{idx + 1}
                   </span>
                   <span className="text-[var(--text-main)]/93">{item}</span>
@@ -364,7 +371,7 @@ export function PersonalDossierPanel({
             </div>
           </div>
 
-          <div className="surface-card rounded-2xl p-5 space-y-3 border-l-4 border-[#a62c22]">
+          <div className="surface-card rounded-xl p-5 space-y-3 border-l-4 border-[#a62c22]">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-serif-editorial text-sm sm:text-base font-bold tone-cinnabar flex items-center gap-1.5">
                 <ShieldAlert className="w-4 h-4" />
@@ -378,7 +385,7 @@ export function PersonalDossierPanel({
                   key={idx}
                   className="surface-elevated rounded-xl px-3.5 py-2.5 text-xs leading-relaxed flex items-start gap-2.5"
                 >
-                  <span className="font-mono text-[11px] font-extrabold px-1.5 py-0.5 rounded-md pill-cinnabar shrink-0">
+                  <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-md pill-cinnabar shrink-0">
                     忌{idx + 1}
                   </span>
                   <span className="text-[var(--text-main)]/93">{item}</span>
@@ -390,7 +397,7 @@ export function PersonalDossierPanel({
       )}
 
       {/* 3. Compact High-Signal Key Months Strip (Zero Duplication with Overview 12-Month Bar Chart!) */}
-      <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+      <section className="surface-card rounded-xl p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="font-serif-editorial text-sm sm:text-base font-bold flex items-center gap-2">
@@ -430,7 +437,7 @@ export function PersonalDossierPanel({
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-serif-editorial font-bold text-xs">{m.monthLabel}</span>
-                        <span className="font-mono text-xs font-extrabold tone-jade">{m.score}</span>
+                        <span className="font-mono text-xs font-bold tone-jade">{m.score}</span>
                       </div>
                       <div className="text-[10px] text-[var(--text-muted)] truncate mt-0.5">
                         {m.ganZhi} · {m.tenGod}
@@ -455,7 +462,7 @@ export function PersonalDossierPanel({
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-serif-editorial font-bold text-xs">{m.monthLabel}</span>
-                        <span className="font-mono text-xs font-extrabold tone-cinnabar">{m.score}</span>
+                        <span className="font-mono text-xs font-bold tone-cinnabar">{m.score}</span>
                       </div>
                       <div className="text-[10px] text-[var(--text-muted)] truncate mt-0.5">
                         {m.ganZhi} · {m.tenGod}
@@ -470,7 +477,7 @@ export function PersonalDossierPanel({
       </section>
 
       {/* 4. Golden Decades Roadmap (人生黃金十年大運圖譜 — 點擊任一張即開彈窗詳解，免向下滑動!) */}
-      <section className="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <section className="surface-card rounded-xl p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h3 className="font-serif-editorial text-base sm:text-lg font-bold flex items-center gap-2">
@@ -514,7 +521,7 @@ export function PersonalDossierPanel({
                 key={gd.ganZhi + gd.ageRange}
                 type="button"
                 onClick={() => setModalDecadeIdx(idx)}
-                className={`text-left rounded-xl p-3.5 space-y-2 border transition-all cursor-pointer active:scale-[0.98] flex flex-col justify-between group hover:shadow-sm ${
+                className={`text-left rounded-xl p-3.5 space-y-2 border transition-all cursor-pointer active:scale-[0.98] flex flex-col justify-between group hover: ${
                   isCurrent
                     ? "antique-frame border-[var(--accent-cinnabar)]/80"
                     : "surface-elevated border-transparent hover:border-[var(--accent-gold)]"
@@ -709,7 +716,7 @@ export function PersonalDossierPanel({
       >
         {modalDecade && (
           <div className="p-5 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 surface-elevated rounded-2xl p-4 border border-[var(--border-subtle)]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 surface-elevated rounded-xl p-4 border border-[var(--border-subtle)]">
               <div className="space-y-1.5 min-w-0">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   {modalDecade.stageLabel && (
@@ -736,7 +743,7 @@ export function PersonalDossierPanel({
               </div>
               <div className="surface-card rounded-xl px-3.5 py-2 border border-[var(--border-subtle)] text-left sm:text-right shrink-0">
                 <div className="text-[10px] text-[var(--text-muted)]">大運評級</div>
-                <div className="font-mono font-extrabold text-base tone-cinnabar leading-none mt-0.5 whitespace-nowrap">
+                <div className="font-mono font-bold text-base tone-cinnabar leading-none mt-0.5 whitespace-nowrap">
                   {modalDecade.score} 分 · {modalDecade.rating}
                 </div>
               </div>
@@ -795,7 +802,7 @@ function TopicReadingCard({
   onOpenConsult: () => void;
 }) {
   return (
-    <article className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+    <article className="surface-card rounded-xl p-5 sm:p-6 space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b border-[var(--border-subtle)]">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2.5 flex-wrap">

@@ -10,36 +10,36 @@
   --bg-page: #f2ece1;             /* 溫潤古絹和紙 Warm Hinoki Washi */
   --bg-glow: none;
   --bg-card: #faf7f0;             /* 象牙素箋 Ivory Silk Paper */
-  --bg-card-elevated: #e9e2d4;    /* 檜木淺箋 Recessed Sandstone Washi */
-  --bg-track: rgba(30, 36, 43, 0.09);
-  --border-subtle: rgba(35, 59, 77, 0.12);
-  --border-strong: rgba(35, 59, 77, 0.26);
+  --bg-card-elevated: #ece5d8;    /* 檜木淺箋 Recessed Sandstone Washi */
+  --bg-track: rgba(31, 38, 46, 0.085);
+  --border-subtle: rgba(35, 60, 79, 0.11);
+  --border-strong: rgba(35, 60, 79, 0.25);
 
-  /* Song-Dynasty Pine-Soot Blue-Black Ink (青松墨 — richer than dead black) */
-  --text-main: #1e242b;
-  --text-muted: #5c6066;
+  /* Song-Dynasty Pine-Soot Blue-Black Ink (青松墨) */
+  --text-main: #1f262e;
+  --text-muted: #60666d;
   --tag-gloss: transparent;
   --tag-shadow: none;
 
-  /* Curated Kyoto & Song-Dynasty Flat Mineral Pigments */
-  --accent-gold: #946b2d;         /* 赤銅古金 Antique Brushed Bronze */
-  --accent-gold-bg: rgba(148, 107, 45, 0.09);
-  --accent-cinnabar: #a63a2b;     /* 柿渋赤朱 Matte Persimmon Cinnabar */
-  --accent-cinnabar-bg: rgba(166, 58, 43, 0.085);
-  --accent-jade: #2a685c;         /* 汝窯天青 Song Ru-Ware Celadon */
-  --accent-jade-bg: rgba(42, 104, 92, 0.09);
-  --accent-cyan: #264e73;         /* 京都花青 Kyoto Aizome Indigo */
-  --accent-cyan-bg: rgba(38, 78, 115, 0.09);
+  /* Curated Kyoto & Song-Dynasty Flat Mineral Pigments (Harmonized Wash) */
+  --accent-gold: #916a2e;         /* 赤銅古金 Antique Brushed Bronze */
+  --accent-gold-bg: rgba(145, 106, 46, 0.065);
+  --accent-cinnabar: #a63c2e;     /* 柿渋赤朱 Matte Persimmon Cinnabar */
+  --accent-cinnabar-bg: rgba(166, 60, 46, 0.06);
+  --accent-jade: #2c6a5e;         /* 汝窯天青 Song Ru-Ware Celadon */
+  --accent-jade-bg: rgba(44, 106, 94, 0.065);
+  --accent-cyan: #274e70;         /* 京都花青 Kyoto Aizome Indigo */
+  --accent-cyan-bg: rgba(39, 78, 112, 0.065);
   --accent-indigo: var(--accent-cyan);
   --accent-indigo-bg: var(--accent-cyan-bg);
   --bg-elevated: var(--bg-card-elevated);
   --bg-muted: var(--bg-track);
   --border-soft: var(--border-subtle);
-  --accent-ochre: #8d5524;        /* 茶道琥珀 Roasted Ochre */
-  --accent-ochre-bg: rgba(141, 85, 36, 0.09);
+  --accent-ochre: #8c582b;        /* 茶道琥珀 Roasted Ochre */
+  --accent-ochre-bg: rgba(140, 88, 43, 0.065);
 
   /* Yang Signature Primary Action: Kyoto Aizome Deep Indigo (勝色藍染) */
-  --btn-primary-bg: #233b4d;
+  --btn-primary-bg: #233c4f;
   --btn-primary-text: #faf7f0;
 
   /* Pure Flat Architecture: Zero Heavy Drop Shadows */
@@ -52,39 +52,39 @@
    Rich nocturnal polarity with glowing Song celadon & warm champagne bronze
    ========================================================================= */
 .theme-ink {
-  --bg-page: #0e1318;             /* 玄青夜墨 Deep Indigo-Obsidian */
+  --bg-page: #0d1218;             /* 玄青夜墨 Deep Indigo-Obsidian */
   --bg-glow: none;
-  --bg-card: #141b22;             /* 深靛硯台 Kachi-iro Slate */
-  --bg-card-elevated: #1c252f;    /* 黛青石面 Elevated Mineral Indigo */
-  --bg-track: rgba(237, 231, 220, 0.11);
-  --border-subtle: rgba(214, 178, 110, 0.14);
-  --border-strong: rgba(214, 178, 110, 0.30);
+  --bg-card: #131a22;             /* 深靛硯台 Kachi-iro Slate */
+  --bg-card-elevated: #1b242f;    /* 黛青石面 Elevated Mineral Indigo */
+  --bg-track: rgba(239, 233, 222, 0.11);
+  --border-subtle: rgba(215, 180, 114, 0.14);
+  --border-strong: rgba(215, 180, 114, 0.30);
 
-  --text-main: #ede7dc;           /* 素月宣白 Moonlit Washi */
-  --text-muted: #94a0ad;          /* 銀青霧灰 Celadon Mist Grey */
+  --text-main: #efe9de;           /* 素月宣白 Moonlit Washi */
+  --text-muted: #95a1ae;          /* 銀青霧灰 Celadon Mist Grey */
   --tag-gloss: transparent;
   --tag-shadow: none;
 
   /* Luminous Flat Nocturnal Mineral Pigments */
-  --accent-gold: #d6b26e;         /* 月光枯金 Brushed Champagne Gold */
-  --accent-gold-bg: rgba(214, 178, 110, 0.12);
-  --accent-cinnabar: #de7360;     /* 珊瑚赤朱 Warm Coral Cinnabar */
-  --accent-cinnabar-bg: rgba(222, 115, 96, 0.12);
-  --accent-jade: #5eb8a2;         /* 秘色天青 Luminous Celadon */
-  --accent-jade-bg: rgba(94, 184, 162, 0.12);
-  --accent-cyan: #74aed6;         /* 星漢縹藍 Astral Indigo */
-  --accent-cyan-bg: rgba(116, 174, 214, 0.12);
+  --accent-gold: #d7b472;         /* 月光枯金 Brushed Champagne Gold */
+  --accent-gold-bg: rgba(215, 180, 114, 0.095);
+  --accent-cinnabar: #df7663;     /* 珊瑚赤朱 Warm Coral Cinnabar */
+  --accent-cinnabar-bg: rgba(223, 118, 99, 0.095);
+  --accent-jade: #60bba5;         /* 秘色天青 Luminous Celadon */
+  --accent-jade-bg: rgba(96, 187, 165, 0.095);
+  --accent-cyan: #77b1d9;         /* 星漢縹藍 Astral Indigo */
+  --accent-cyan-bg: rgba(119, 177, 217, 0.095);
   --accent-indigo: var(--accent-cyan);
   --accent-indigo-bg: var(--accent-cyan-bg);
   --bg-elevated: var(--bg-card-elevated);
   --bg-muted: var(--bg-track);
   --border-soft: var(--border-subtle);
-  --accent-ochre: #d49a62;        /* 暖珀茶金 Warm Amber */
-  --accent-ochre-bg: rgba(212, 154, 98, 0.12);
+  --accent-ochre: #d59d66;        /* 暖珀茶金 Warm Amber */
+  --accent-ochre-bg: rgba(213, 157, 102, 0.095);
 
   /* Yin Signature Primary Action: Matte Antique Gold on Midnight Indigo */
-  --btn-primary-bg: #c89d54;
-  --btn-primary-text: #11161c;
+  --btn-primary-bg: #c9a058;
+  --btn-primary-text: #10161d;
 
   --shadow-card: none;
   --shadow-card-hover: none;
@@ -508,8 +508,8 @@ a,
 .tone-ochre { color: var(--accent-ochre); }
 
 /* =========================================================================
-   FLAT WABI-SABI TAG & BOOK-SLIP SYSTEM (素箋單色礦物書簽體系)
-   Pure flat 1px hairlines + quiet 7% mineral washes, zero gradients/shadows
+   FLAT WABI-SABI 4-TIER TAG & BOOK-SLIP SYSTEM (素箋四階礦物書簽體系)
+   Whisper-quiet 6% mineral washes + 22% hairline borders (zero loud sticky notes)
    ========================================================================= */
 .pill-gold,
 .pill-cinnabar,
@@ -518,58 +518,75 @@ a,
 .pill-ochre {
   letter-spacing: 0.025em;
   box-shadow: none;
-  transition: border-color 0.18s ease, background-color 0.18s ease;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
 }
 
 .pill-gold {
   background-color: var(--accent-gold-bg);
   color: var(--accent-gold);
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 32%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 24%, transparent);
 }
 .pill-cinnabar {
   background-color: var(--accent-cinnabar-bg);
   color: var(--accent-cinnabar);
-  border: 1px solid color-mix(in srgb, var(--accent-cinnabar) 32%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-cinnabar) 24%, transparent);
 }
 .pill-jade {
   background-color: var(--accent-jade-bg);
   color: var(--accent-jade);
-  border: 1px solid color-mix(in srgb, var(--accent-jade) 32%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-jade) 24%, transparent);
 }
 .pill-indigo {
   background-color: var(--accent-cyan-bg);
   color: var(--accent-cyan);
-  border: 1px solid color-mix(in srgb, var(--accent-cyan) 32%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-cyan) 24%, transparent);
 }
 .pill-ochre {
   background-color: var(--accent-ochre-bg);
   color: var(--accent-ochre);
-  border: 1px solid color-mix(in srgb, var(--accent-ochre) 32%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-ochre) 24%, transparent);
 }
 
-/* Tier A: Editorial Bookmark Verdict Tag (定調主籤 — 2px 左書脊) */
+/* Tier 0: Quiet Neutral Washi Slip (素箋中性書簽 — default for 60%+ info labels) */
+.tag-neutral {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 5px;
+  padding: 0.16rem 0.52rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: 0.025em;
+  background-color: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  box-shadow: none;
+}
+
+/* Tier 1: Editorial Bookmark Verdict Tag (定調主籤 — 素白紙底 + 2.5px 左礦物書脊) */
 .tag-verdict {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
   border-radius: 5px;
-  padding: 0.18rem 0.6rem;
-  font-size: 0.725rem;
-  font-weight: 700;
+  padding: 0.2rem 0.62rem;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1.35;
   letter-spacing: 0.04em;
-  border-left-width: 2px !important;
+  border-left-width: 2.5px !important;
   box-shadow: none;
 }
 
-/* Tier B: Classical Book-Slip Chip (古籍書簽) */
+/* Tier 2: Classical Book-Slip Chip (古籍書簽) */
 .tag-slip {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
   border-radius: 5px;
-  padding: 0.15rem 0.5rem;
-  font-size: 0.6875rem;
+  padding: 0.16rem 0.52rem;
+  font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: 0.03em;
@@ -585,19 +602,102 @@ a,
   border-color: var(--border-strong);
 }
 
-/* Tier C: Precision Tabular Metric Badge (數值／評分精算籤) */
+/* Tier 3: Precision Tabular Metric Badge (數值／評分精算籤) */
 .tag-metric {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
   border-radius: 5px;
-  padding: 0.16rem 0.54rem;
-  font-size: 0.72rem;
-  font-weight: 800;
+  padding: 0.16rem 0.56rem;
+  font-size: 0.74rem;
+  font-weight: 700;
   line-height: 1.35;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
   box-shadow: none;
+}
+
+/* Distinct Flat Secondary Action Button (clearly separated from static status tags) */
+.btn-secondary {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  box-shadow: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+.btn-secondary:hover {
+  background-color: var(--bg-card-elevated);
+  border-color: var(--accent-gold);
+}
+
+/* Editorial Underline Tab Bar (Sub-Panel Unified Navigation) */
+.tab-underline-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-x: auto;
+}
+.tab-underline-item {
+  position: relative;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+.tab-underline-item:hover {
+  color: var(--text-main);
+}
+.tab-underline-item[aria-selected="true"],
+.tab-underline-item.is-active {
+  color: var(--text-main);
+  border-bottom-color: var(--accent-cinnabar);
+}
+
+/* =========================================================================
+   5-TIER EDITORIAL TYPOGRAPHY SCALE (出版級五階字體系統)
+   ========================================================================= */
+.type-display {
+  font-family: var(--font-serif), "Noto Serif TC", "Songti TC", Georgia, serif;
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: 0.055em;
+  color: var(--text-main);
+}
+.type-heading {
+  font-family: var(--font-serif), "Noto Serif TC", "Songti TC", Georgia, serif;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+}
+.type-body {
+  font-size: 0.90625rem;
+  font-weight: 400;
+  line-height: 1.88;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--text-main) 92%, transparent);
+}
+.type-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.48;
+  letter-spacing: 0.025em;
+  color: var(--text-main);
+}
+.type-meta {
+  font-size: 0.71875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
 }
 
 /* =========================================================================
@@ -607,18 +707,24 @@ a,
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.6875rem;
-  font-weight: 700;
+  font-size: 0.71875rem;
+  font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--text-muted);
 }
 
 .editorial-prose {
-  font-size: 0.91rem;
-  line-height: 1.96;
-  letter-spacing: 0.025em;
-  color: color-mix(in srgb, var(--text-main) 94%, transparent);
+  font-size: 0.925rem;
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--text-main) 93%, transparent);
   hanging-punctuation: first allow-end last;
+}
+@media (max-width: 640px) {
+  .editorial-prose {
+    font-size: 0.875rem;
+    line-height: 1.84;
+  }
 }
 .editorial-prose > p + p {
   margin-top: 0.9rem;
@@ -1447,19 +1553,6 @@ a,
     min-height: 100dvh;
     overscroll-behavior-y: contain;
     -webkit-text-size-adjust: 100%;
-  }
-}
-
-/* Editorial Reading Comfort & Visual Calm Polish */
-.editorial-prose {
-  font-size: 0.9375rem;
-  line-height: 1.88;
-  letter-spacing: 0.015em;
-}
-@media (max-width: 640px) {
-  .editorial-prose {
-    font-size: 0.875rem;
-    line-height: 1.82;
   }
 }
 

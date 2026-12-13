@@ -77,7 +77,7 @@ export function SegmentedTabs<T extends string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className={`inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl segmented-track text-xs ${className}`}
+      className={`inline-flex flex-wrap items-center gap-1 p-1 rounded-lg segmented-track text-xs ${className}`}
     >
       {items.map((item) => {
         const Icon = item.icon;
@@ -89,9 +89,9 @@ export function SegmentedTabs<T extends string>({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(item.key)}
-            className={`px-3 py-1.5 rounded-xl font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
+            className={`px-3 py-1.5 rounded-md font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
               active
-                ? "btn-imperial shadow-xs"
+                ? "btn-imperial"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
@@ -99,8 +99,8 @@ export function SegmentedTabs<T extends string>({
             <span>{item.label}</span>
             {item.badge !== undefined && (
               <span
-                className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
-                  active ? "bg-white/20 text-[var(--btn-primary-text)]" : "pill-gold"
+                className={`text-[10.5px] font-mono px-1.5 py-0.2 rounded ${
+                  active ? "bg-white/20 text-[var(--btn-primary-text)]" : "tag-neutral"
                 }`}
               >
                 {item.badge}
@@ -155,7 +155,7 @@ export function EmptyGalleryState({
 }: EmptyGalleryStateProps) {
   return (
     <div
-      className={`relative antique-frame archival-corner-frame rounded-2xl p-7 sm:p-8 text-center space-y-3 overflow-hidden ${className}`}
+      className={`relative antique-frame archival-corner-frame rounded-xl p-7 sm:p-8 text-center space-y-3 overflow-hidden ${className}`}
     >
       <CelestialArchivalBackdrop align="center" />
       <div className="relative z-10 space-y-3">

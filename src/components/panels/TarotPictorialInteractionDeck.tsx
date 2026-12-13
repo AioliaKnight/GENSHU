@@ -70,7 +70,7 @@ export function TarotPictorialInteractionDeck({
   return (
     <div className="space-y-4 animate-tab-enter">
       {/* Top Header + Storyboard Summary */}
-      <div className="surface-elevated rounded-2xl p-4 border-l-4 border-[var(--accent-gold)] space-y-2">
+      <div className="surface-elevated rounded-xl p-4 border-l-4 border-[var(--accent-gold)] space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-1.5 tone-gold">
             <Film className="w-4 h-4" />
@@ -86,7 +86,7 @@ export function TarotPictorialInteractionDeck({
       </div>
 
       {/* Interactive Visual Storyboard Stage: Cards + Clickable Gaze & Item Flow Connectors */}
-      <div className="surface-card rounded-2xl p-4 space-y-3.5 border border-[var(--border-subtle)]">
+      <div className="surface-card rounded-xl p-4 space-y-3.5 border border-[var(--border-subtle)]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="text-xs font-bold text-[var(--text-main)]">
             ✦ 實圖分鏡舞台（點擊鄰牌間的「互動箭頭」切換該組視線與物品對話）
@@ -133,7 +133,7 @@ export function TarotPictorialInteractionDeck({
                   onClick={() => onSelectCard?.(idx)}
                   className={`w-[138px] sm:w-[148px] shrink-0 surface-elevated rounded-xl p-2 space-y-1.5 text-left transition-all cursor-pointer border ${
                     isHighlightedByLink
-                      ? "border-[var(--accent-cinnabar)] shadow-md ring-1 ring-[var(--accent-gold)]/55"
+                      ? "border-[var(--accent-cinnabar)] ring-1 ring-[var(--accent-gold)]/55"
                       : "border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
                   }`}
                 >
@@ -150,7 +150,7 @@ export function TarotPictorialInteractionDeck({
                       className={`w-full h-full object-cover ${card.isReversed ? "rotate-180" : ""}`}
                     />
                     {meta.isSplitVector && (
-                      <span className="absolute top-1 left-1 bg-[#a62c22]/90 text-[#fff6e4] text-[9px] font-bold px-1.5 py-0.2 rounded inline-flex items-center gap-0.5">
+                      <span className="absolute top-1 left-1 bg-[#a62c22]/90 text-[#fff6e4] text-[10.5px] font-bold px-1.5 py-0.2 rounded inline-flex items-center gap-0.5">
                         <Zap className="w-2.5 h-2.5" />
                         身眼分離
                       </span>
@@ -166,7 +166,7 @@ export function TarotPictorialInteractionDeck({
                       gaze={meta.effectiveGaze}
                       reversedFlipped={card.isReversed && meta.gaze !== meta.effectiveGaze}
                     />
-                    <span className="text-[9.5px] font-semibold text-[var(--text-muted)] truncate max-w-full">
+                    <span className="text-[10.5px] font-semibold text-[var(--text-muted)] truncate max-w-full">
                       {meta.itemSideLabel.replace("（逆轉）", "↻")}
                     </span>
                   </div>
@@ -182,7 +182,7 @@ export function TarotPictorialInteractionDeck({
                     }}
                     className={`shrink-0 px-2.5 py-2 rounded-xl border text-center space-y-1 cursor-pointer transition-all active:scale-95 max-w-[104px] ${
                       subView === "pairs" && activeLinkIdx === idx
-                        ? "btn-imperial border-transparent shadow-md scale-105"
+                        ? "btn-imperial border-transparent scale-105"
                         : linkAfter.tone === "synergy"
                         ? "pill-jade border-[var(--accent-jade)]/40 hover:opacity-90"
                         : linkAfter.tone === "tension"
@@ -191,10 +191,10 @@ export function TarotPictorialInteractionDeck({
                     }`}
                     title="點擊查看此組鄰牌視線與物品互動解析"
                   >
-                    <div className="font-mono text-sm font-extrabold tracking-widest leading-none">
+                    <div className="font-mono text-sm font-bold tracking-widest leading-none">
                       {linkAfter.arrowGlyph}
                     </div>
-                    <div className="text-[9.5px] font-bold whitespace-nowrap">
+                    <div className="text-[10.5px] font-bold whitespace-nowrap">
                       {linkAfter.badge.split("・")[0]}
                     </div>
                     {linkAfter.itemInteractionBadge && (

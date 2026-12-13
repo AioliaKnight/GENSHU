@@ -160,7 +160,7 @@ export function OverviewClassicDossierModal({
           {qt && (
             <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--accent-gold)]/30">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-serif-editorial font-extrabold tone-cinnabar">
+                <span className="font-serif-editorial font-bold tone-cinnabar">
                   1. 《窮通寶鑑》120 調候 · {qt.entry.dayMaster}生{qt.entry.monthBranch}月
                 </span>
                 <span className="tag-slip pill-gold font-bold">{qt.grade.split("・")[0]}</span>
@@ -173,7 +173,7 @@ export function OverviewClassicDossierModal({
           {sm && (
             <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-serif-editorial font-extrabold tone-gold">
+                <span className="font-serif-editorial font-bold tone-gold">
                   2. 《三命通會》論日時 · {sm.classicalPattern}
                 </span>
                 <span className="tag-slip pill-jade font-bold">{sm.tier}</span>
@@ -185,7 +185,7 @@ export function OverviewClassicDossierModal({
 
           {qt && (
             <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
-              <span className="font-serif-editorial font-extrabold tone-indigo block">
+              <span className="font-serif-editorial font-bold tone-indigo block">
                 3. 《滴天髓・天干》· {qt.ditiansui.stem}{qt.ditiansui.element}「{qt.ditiansui.title}」
               </span>
               <p className="italic text-[var(--text-main)]">「{qt.ditiansui.originalVerse}」</p>
@@ -196,7 +196,7 @@ export function OverviewClassicDossierModal({
           {zw.matched[0] && (
             <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-serif-editorial font-extrabold tone-cinnabar">
+                <span className="font-serif-editorial font-bold tone-cinnabar">
                   4. 《紫微全書・骨髓賦》· {zw.matched[0].name}
                 </span>
                 <span className="tag-slip pill-gold font-bold">共命中 {zw.matched.length} 條</span>
@@ -208,7 +208,7 @@ export function OverviewClassicDossierModal({
 
           {astroC.sunDecan && (
             <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
-              <span className="font-serif-editorial font-extrabold tone-indigo block">
+              <span className="font-serif-editorial font-bold tone-indigo block">
                 5. 古典 36 旬度 × 《Picatrix》恆星 · {astroC.sunDecan.signZh}第{astroC.sunDecan.decanNum}旬
               </span>
               <p className="text-[var(--text-main)] font-semibold">
@@ -223,7 +223,7 @@ export function OverviewClassicDossierModal({
 
           {dasha && (
             <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
-              <span className="font-serif-editorial font-extrabold tone-jade block">
+              <span className="font-serif-editorial font-bold tone-jade block">
                 6. 印度吠陀《BPHS》120 年大運 · {dasha.currentMahadasha.planet.nameZh}大運
               </span>
               <p className="text-[var(--text-main)] font-semibold">
@@ -236,7 +236,7 @@ export function OverviewClassicDossierModal({
 
         {gk && (
           <div className="surface-card rounded-xl p-3.5 border border-[var(--accent-jade)]/40 space-y-1">
-            <div className="font-serif-editorial font-extrabold tone-jade">
+            <div className="font-serif-editorial font-bold tone-jade">
               7. 人類圖 × 基因天命（第 {gk.gate} 閘門 · {gk.hexagramZh}卦）：{gk.shadowZh.split("（")[0]} → {gk.giftZh.split("（")[0]} → {gk.siddhiZh.split("（")[0]}
             </div>
             <p className="text-[var(--text-muted)] leading-relaxed">{gk.upgradePractice}</p>

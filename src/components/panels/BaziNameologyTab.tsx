@@ -68,7 +68,7 @@ export function BaziNameologyTab({
   );
 
   return (
-    <section className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+    <section className="surface-card rounded-xl p-5 sm:p-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
         <div>
           <h3 className="font-serif-editorial text-lg font-bold flex items-center gap-2 flex-wrap">
@@ -120,7 +120,7 @@ export function BaziNameologyTab({
                 >
                   <div className="flex items-center justify-between gap-1 text-xs">
                     <span className="font-bold text-[var(--text-main)]">{pillar.label}</span>
-                    <span className="font-mono font-extrabold" style={{ color: barColor }}>
+                    <span className="font-mono font-bold" style={{ color: barColor }}>
                       {pillar.score}
                       <span className="text-[10px] font-normal text-[var(--text-muted)]">
                         /{pillar.maxScore}
@@ -178,18 +178,18 @@ export function BaziNameologyTab({
                     initial={{ opacity: 0, scale: 0.92 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.25, delay: i * 0.08 }}
-                    className="flex-1 rounded-xl px-2.5 py-2.5 text-center border transition-all cursor-pointer surface-card border-[var(--border-subtle)] hover:border-[var(--accent-gold)] hover:shadow-sm active:scale-95"
+                    className="flex-1 rounded-xl px-2.5 py-2.5 text-center border transition-all cursor-pointer surface-card border-[var(--border-subtle)] hover:border-[var(--accent-gold)] hover: active:scale-95"
                   >
                     <div className="text-[10px] text-[var(--text-muted)] font-bold">{node.label}</div>
                     <div className="flex items-center justify-center gap-1.5 mt-1">
-                      <span className="font-mono font-extrabold text-base sm:text-lg leading-none">
+                      <span className="font-mono font-bold text-base sm:text-lg leading-none">
                         {node.num}
                       </span>
                       <span className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${EL_COLOR[node.element]}`}>
                         {node.element}
                       </span>
                     </div>
-                    <div className="text-[9.5px] text-[var(--text-muted)] mt-1 truncate">
+                    <div className="text-[10.5px] text-[var(--text-muted)] mt-1 truncate">
                       {node.baziFit}
                     </div>
                   </motion.button>
@@ -291,23 +291,23 @@ export function BaziNameologyTab({
                   key={g.label}
                   type="button"
                   onClick={() => setModalGridIdx(idx)}
-                  className="relative rounded-xl py-2.5 px-1 sm:p-3 text-center transition-all cursor-pointer border active:scale-95 surface-elevated border-transparent hover:border-[var(--accent-gold)] hover:shadow-sm group"
+                  className="relative rounded-xl py-2.5 px-1 sm:p-3 text-center transition-all cursor-pointer border active:scale-95 surface-elevated border-transparent hover:border-[var(--accent-gold)] hover: group"
                 >
                   <div className="text-[10px] sm:text-[11px] font-bold text-[var(--text-muted)] group-hover:tone-cinnabar">
                     {g.label}
                   </div>
-                  <div className="text-base sm:text-xl font-mono font-extrabold text-[var(--text-main)] mt-0.5 leading-none">
+                  <div className="text-base sm:text-xl font-mono font-bold text-[var(--text-main)] mt-0.5 leading-none">
                     {g.num}
                   </div>
                   <div className="flex items-center justify-center gap-0.5 sm:gap-1 mt-1.5 flex-wrap">
-                    <span className={`text-[9.5px] sm:text-[10px] px-1.5 py-0.2 sm:py-0.5 rounded font-bold ${EL_COLOR[g.element]}`}>
+                    <span className={`text-[10.5px] sm:text-[10px] px-1.5 py-0.2 sm:py-0.5 rounded font-bold ${EL_COLOR[g.element]}`}>
                       {g.element}
                     </span>
-                    <span className={`hidden sm:inline text-[9.5px] px-1.5 py-0.5 rounded font-bold ${fitClass}`}>
+                    <span className={`hidden sm:inline text-[10.5px] px-1.5 py-0.5 rounded font-bold ${fitClass}`}>
                       {g.baziFit}
                     </span>
                   </div>
-                  <div className="text-[9px] sm:text-[10px] text-[var(--text-muted)] mt-1 truncate">
+                  <div className="text-[10.5px] sm:text-[10px] text-[var(--text-muted)] mt-1 truncate">
                     {g.luck.split("（")[0]}
                   </div>
                 </button>
@@ -452,7 +452,7 @@ export function BaziNameologyTab({
       >
         {modalGridObj && (
           <div className="p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 surface-elevated rounded-2xl p-4 border border-[var(--border-subtle)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 surface-elevated rounded-xl p-4 border border-[var(--border-subtle)]">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${EL_COLOR[modalGridObj.element]}`}>
                   五行屬{modalGridObj.element}

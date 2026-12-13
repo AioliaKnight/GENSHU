@@ -44,9 +44,9 @@ export function PaywallGate({
 
       {/* Luxury Classical Unlock Overlay */}
       <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-page)] via-[var(--bg-page)]/92 to-[var(--bg-page)]/55 flex items-center justify-center p-4 sm:p-6">
-        <div className="antique-frame max-w-lg w-full rounded-2xl p-5 sm:p-6 text-center space-y-3.5 shadow-2xl">
+        <div className="antique-frame max-w-lg w-full rounded-xl p-5 sm:p-6 text-center space-y-3.5 ">
           <div className="flex items-center justify-center gap-2">
-            <span className="w-9 h-9 rounded-xl seal-stamp inline-flex items-center justify-center shadow-md">
+            <span className="w-9 h-9 rounded-xl seal-stamp inline-flex items-center justify-center ">
               {isMasterOnly ? <Crown className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
             </span>
             <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isMasterOnly ? "pill-cinnabar" : "pill-gold"}`}>
@@ -55,7 +55,7 @@ export function PaywallGate({
           </div>
 
           <div className="space-y-1">
-            <h4 className="font-serif-editorial text-base sm:text-lg font-extrabold tracking-wide">
+            <h4 className="font-serif-editorial text-base sm:text-lg font-bold tracking-wide">
               {title}
             </h4>
             <p className="text-xs text-[var(--text-muted)] leading-relaxed">{description}</p>
@@ -74,7 +74,7 @@ export function PaywallGate({
             <button
               type="button"
               onClick={onUpgradeClick}
-              className="w-full py-2.5 px-4 rounded-xl btn-imperial font-extrabold text-sm cursor-pointer shadow-lg active:scale-[0.98]"
+              className="w-full py-2.5 px-4 rounded-xl btn-imperial font-bold text-sm cursor-pointer active:scale-[0.98]"
             >
               {isMasterOnly ? "升級 Master 解鎖尊榮專卷 ✦" : "升級 Pro 解鎖深度全卷（NT$ 208/月起）✦"}
             </button>

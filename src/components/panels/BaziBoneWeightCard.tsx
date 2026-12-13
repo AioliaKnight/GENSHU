@@ -28,7 +28,7 @@ export function BaziBoneWeightCard({
   return (
     <section
       id="bazi-bone-weight"
-      className="surface-card rounded-2xl p-4 sm:p-5 space-y-4 border border-[var(--border-strong)]/60 scroll-mt-20"
+      className="surface-card rounded-xl p-4 sm:p-5 space-y-4 border border-[var(--border-strong)]/60 scroll-mt-20"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
         <div>
@@ -41,7 +41,7 @@ export function BaziBoneWeightCard({
           </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="font-serif-editorial text-lg sm:text-xl font-extrabold px-3 py-0.5 rounded-xl pill-cinnabar">
+          <span className="font-serif-editorial text-lg sm:text-xl font-bold px-3 py-0.5 rounded-xl pill-cinnabar">
             {boneWeight.label}
             <span className="ml-1.5 font-mono text-xs font-bold opacity-85">({weightDecimal} 兩)</span>
           </span>
@@ -107,13 +107,13 @@ export function BaziBoneWeightCard({
             title="全人群平均骨重約 3.9 兩"
           />
           <motion.div
-            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[var(--accent-cinnabar)] border-2 border-[#fdf8ee] shadow-sm"
+            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[var(--accent-cinnabar)] border-2 border-[#fdf8ee] "
             initial={{ left: "35%" }}
             animate={{ left: `${rulerPct}%` }}
             transition={{ type: "spring", stiffness: 120, damping: 18 }}
           />
         </div>
-        <div className="flex justify-between text-[9.5px] text-[var(--text-muted)]">
+        <div className="flex justify-between text-[10.5px] text-[var(--text-muted)]">
           <span>2.1 兩（白手起步）</span>
           <span>3.9 兩（均值中線）</span>
           <span>5.0 兩（厚福分水嶺）</span>

@@ -658,7 +658,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 onClick={() => setLibTab(k)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 flex items-center gap-1.5 cursor-pointer transition-all active:scale-95 ${
                   libTab === k
-                    ? "btn-imperial shadow-xs"
+                    ? "btn-imperial "
                     : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
                 }`}
               >
@@ -715,7 +715,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                       onClick={() => setLibTab(hit.targetTab)}
                       className="w-[225px] shrink-0 text-left surface-card rounded-lg p-2 text-[11px] space-y-0.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors cursor-pointer"
                     >
-                      <div className="text-[9.5px] font-bold tone-indigo truncate">{hit.source}</div>
+                      <div className="text-[10.5px] font-bold tone-indigo truncate">{hit.source}</div>
                       <div className="font-bold truncate">{hit.title}</div>
                       <p className="text-[10.5px] text-[var(--text-muted)] line-clamp-2 leading-snug">
                         {hit.snippet}
@@ -866,7 +866,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         {/* Scrollable Content Area */}
         <div className="p-4 sm:p-5 overflow-y-auto space-y-3 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
           {libTab !== "vault" && sectionError && (
-            <div className="surface-elevated rounded-2xl p-5 text-center space-y-2.5 border border-[var(--accent-cinnabar)]/40">
+            <div className="surface-elevated rounded-xl p-5 text-center space-y-2.5 border border-[var(--accent-cinnabar)]/40">
               <p className="text-xs font-semibold tone-cinnabar">{sectionError}</p>
               <button
                 type="button"
@@ -880,7 +880,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
           )}
 
           {libTab !== "vault" && sectionLoading && !sectionError && (
-            <div className="surface-elevated rounded-2xl py-10 px-4 flex flex-col items-center justify-center gap-2.5 text-xs text-[var(--text-muted)]">
+            <div className="surface-elevated rounded-xl py-10 px-4 flex flex-col items-center justify-center gap-2.5 text-xs text-[var(--text-muted)]">
               <Loader2 className="w-5 h-5 animate-spin tone-gold" />
               <span>正由伺服器按需載入典籍資料庫（支援離線快取）…</span>
             </div>
@@ -890,7 +890,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
           {!sectionLoading && !sectionError && libTab === "glossary" &&
             (filteredGlossary.length > 0 ? (
               filteredGlossary.map((item) => (
-                <div key={item.term} className="surface-elevated rounded-2xl p-3.5 sm:p-4 space-y-2">
+                <div key={item.term} className="surface-elevated rounded-xl p-3.5 sm:p-4 space-y-2">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <h4 className="font-serif-editorial font-bold text-sm tone-cinnabar">
                       {item.term}
@@ -926,7 +926,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 <div className="text-xs font-bold tone-gold">玄空九宮飛星完整圖鑑（下元九運 2024–2043 實戰判準）</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {filteredFlyingStars.map((st) => (
-                    <div key={st.num} className="surface-elevated rounded-2xl p-3.5 space-y-1.5 text-xs">
+                    <div key={st.num} className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
                       <div className="flex items-center justify-between gap-2">
                         <strong className="font-serif-editorial text-sm tone-cinnabar">
                           {st.name}（{st.element}行）
@@ -958,7 +958,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 <div className="text-xs font-bold tone-gold">《八宅明鏡》八命卦（東四命／西四命）四吉四凶總表</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {filteredKua.map((k) => (
-                    <div key={k.kua} className="surface-elevated rounded-2xl p-3.5 space-y-1.5 text-xs">
+                    <div key={k.kua} className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
                       <div className="flex items-center justify-between gap-2">
                         <strong className="font-serif-editorial text-sm tone-cinnabar">
                           {k.kua} 數 · {k.gua}（{k.element}行）
@@ -1105,7 +1105,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
               {filteredZiweiStars.length > 0 && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {filteredZiweiStars.map((st) => (
-                    <div key={st.name} className="surface-elevated rounded-2xl p-3.5 space-y-1.5 text-xs">
+                    <div key={st.name} className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
                       <div className="flex items-center justify-between gap-2">
                         <strong className="font-serif-editorial text-sm tone-cinnabar">
                           ★ {st.name}
@@ -1145,7 +1145,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                   <div className="text-xs font-bold tone-gold">經典紫微格局典籍總覽（{filteredZiweiPatterns.length} 格）</div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {filteredZiweiPatterns.map((pt) => (
-                      <div key={pt.name} className="surface-elevated rounded-2xl p-3.5 space-y-1.5 text-xs">
+                      <div key={pt.name} className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
                         <div className="flex items-center justify-between gap-2">
                           <strong className="font-serif-editorial text-sm tone-cinnabar">{pt.name}</strong>
                           <span className="text-[10px] px-2 py-0.5 rounded-full pill-gold font-bold">
@@ -1175,7 +1175,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
               {filteredIching.map((hx) => {
                 const gate = ichingData?.gates?.[hx.kingWen];
                 return (
-                  <div key={hx.kingWen} className="surface-elevated rounded-2xl p-3.5 space-y-1.5 text-xs">
+                  <div key={hx.kingWen} className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
                     <div className="flex items-center justify-between gap-2">
                       <strong className="font-serif-editorial text-sm tone-cinnabar">
                         第 {hx.kingWen} 卦 · {hx.name}
@@ -1210,7 +1210,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
           {!sectionLoading && !sectionError && libTab === "jiazi" && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {filteredJiazi.map((jz) => (
-                <div key={jz.ganZhi} className="surface-elevated rounded-2xl p-3.5 space-y-1.5 text-xs">
+                <div key={jz.ganZhi} className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
                   <div className="flex items-center justify-between gap-2">
                     <strong className="font-serif-editorial text-sm tone-cinnabar">
                       {jz.ganZhi}日 · {jz.archetype}
@@ -1237,7 +1237,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {filtered81.map((item) => (
                 <div key={item.num} className="surface-elevated rounded-xl p-3 flex items-start gap-2.5 text-xs">
-                  <span className="w-8 h-8 rounded-lg surface-card font-mono font-extrabold text-sm flex items-center justify-center shrink-0 tone-cinnabar">
+                  <span className="w-8 h-8 rounded-lg surface-card font-mono font-bold text-sm flex items-center justify-center shrink-0 tone-cinnabar">
                     {item.num}
                   </span>
                   <div className="min-w-0 space-y-0.5">
@@ -1433,7 +1433,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                     onClick={() => setCanonBook(bk)}
                     className={`px-2.5 py-1.5 rounded-xl font-bold cursor-pointer transition-all border ${
                       canonBook === bk
-                        ? "pill-gold border-[var(--accent-gold)] shadow-2xs"
+                        ? "pill-gold border-[var(--accent-gold)] "
                         : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
                     }`}
                   >
@@ -1455,7 +1455,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                       {rows.map((r) => (
                         <div key={r.key} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-serif-editorial font-extrabold tone-cinnabar">
+                            <span className="font-serif-editorial font-bold tone-cinnabar">
                               {r.dayMaster}生{r.monthBranch}月（{r.season}令）
                             </span>
                             <span className="text-[10px] px-2 py-0.5 rounded pill-gold font-bold">
@@ -1480,7 +1480,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                       {rows.map((r) => (
                         <div key={r.key} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-serif-editorial font-extrabold tone-gold">
+                            <span className="font-serif-editorial font-bold tone-gold">
                               {r.dayStem}日{r.hourBranch}時 · {r.classicalPattern}
                             </span>
                             <span className="text-[10px] px-2 py-0.5 rounded pill-jade font-bold">{r.tier}</span>
@@ -1499,7 +1499,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {bookData.rows.map((d) => (
                         <div key={d.stem} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1.5">
-                          <div className="font-serif-editorial font-extrabold tone-indigo">
+                          <div className="font-serif-editorial font-bold tone-indigo">
                             {d.stem}{d.element}（{d.yinYang}）· {d.title}
                           </div>
                           <p className="italic text-[var(--text-main)]">「{d.originalVerse}」</p>
@@ -1520,7 +1520,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                       {rows.map((r) => (
                         <div key={r.id} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-serif-editorial font-extrabold text-[var(--text-main)]">{r.name}</span>
+                            <span className="font-serif-editorial font-bold text-[var(--text-main)]">{r.name}</span>
                             <span className="text-[10px] px-2 py-0.5 rounded pill-gold font-bold">{r.category}</span>
                           </div>
                           <p className="italic text-[var(--text-main)]">「{r.originalVerse}」</p>
@@ -1541,7 +1541,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                       {rows.map((r) => (
                         <div key={r.key} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-serif-editorial font-extrabold tone-cinnabar">
+                            <span className="font-serif-editorial font-bold tone-cinnabar">
                               天{r.heavenStem}＋地{r.earthStem} · {r.patternName}
                             </span>
                             <span className="text-[10px] px-2 py-0.5 rounded pill-indigo font-bold">{r.tier}</span>
@@ -1562,7 +1562,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                         {bookData.generals.map((g) => (
                           <div key={g.name} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                             <div className="flex items-center justify-between">
-                              <span className="font-serif-editorial font-extrabold tone-gold">{g.name}（{g.element}）</span>
+                              <span className="font-serif-editorial font-bold tone-gold">{g.name}（{g.element}）</span>
                               <span className="text-[10px] px-2 py-0.5 rounded pill-jade font-bold">{g.auspiciousness}</span>
                             </div>
                             <div className="text-[10.5px] tone-indigo font-semibold">{g.domain}</div>
@@ -1635,7 +1635,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                       {bookData.rows.map((v) => (
                         <div key={v.id} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
                           <div className="flex items-center justify-between">
-                            <span className="font-serif-editorial font-extrabold tone-indigo">{v.nameZh} ({v.sanskrit})</span>
+                            <span className="font-serif-editorial font-bold tone-indigo">{v.nameZh} ({v.sanskrit})</span>
                             <span className="text-[10px] px-2 py-0.5 rounded pill-gold font-bold">{v.years} 年週期</span>
                           </div>
                           <div className="font-semibold text-[var(--text-main)]">{v.coreTheme}</div>
@@ -1669,7 +1669,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
           {/* TAB: Hybrid IndexedDB Local Vault Manager & 22-Skill Registry */}
           {libTab === "vault" && (
             <div className="space-y-4 text-xs">
-              <div className="antique-frame rounded-2xl p-4 space-y-3.5">
+              <div className="antique-frame rounded-xl p-4 space-y-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="font-serif-editorial font-bold text-sm flex items-center gap-1.5 tone-cinnabar">
@@ -1734,7 +1734,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                   ].map(([lbl, cnt]) => (
                     <div key={lbl as string} className="surface-elevated rounded-xl p-2.5">
                       <div className="text-[10px] text-[var(--text-muted)]">{lbl}</div>
-                      <div className="font-mono text-base font-extrabold tone-gold mt-0.5">{cnt}</div>
+                      <div className="font-mono text-base font-bold tone-gold mt-0.5">{cnt}</div>
                     </div>
                   ))}
                 </div>
@@ -1807,7 +1807,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
               </div>
 
               {/* Unified Cross-System Divination Journal Browser (Powered by IndexedDB) */}
-              <div className="surface-elevated rounded-2xl p-4 space-y-3">
+              <div className="surface-elevated rounded-xl p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="font-serif-editorial font-bold text-sm tone-indigo">
                     跨系統占卜與問事統一檢索庫（IndexedDB 即時索引）
@@ -1917,7 +1917,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
               </div>
 
               {/* Curated Knowledge Tables Summary (All Classical Databases) */}
-              <div className="surface-elevated rounded-2xl p-4 space-y-2.5">
+              <div className="surface-elevated rounded-xl p-4 space-y-2.5">
                 <div className="font-serif-editorial font-bold text-sm tone-gold flex items-center justify-between flex-wrap gap-2">
                   <span>
                     內建 {tableCount} 座結構化典籍資料庫總覽（{totalRecordCount.toLocaleString()} 筆條目 ＋ {kangxiCharCount.toLocaleString()}+ 康熙實查字）
@@ -1932,7 +1932,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                       <div key={tb.key} className="surface-card rounded-xl p-2.5 space-y-0.5">
                         <div className="text-[10px] text-[var(--text-muted)]">{tb.domain}</div>
                         <div className="font-bold truncate" title={tb.label}>{tb.label}</div>
-                        <div className="font-mono text-xs font-extrabold tone-cinnabar">{tb.count} 筆</div>
+                        <div className="font-mono text-xs font-bold tone-cinnabar">{tb.count} 筆</div>
                       </div>
                     ))}
                   </div>
@@ -1946,7 +1946,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
 
               {/* Automated GitHub Metaphysics Research Catalog (Synced via npm run kb:sync) */}
               {metaData && (
-                <div className="surface-elevated rounded-2xl p-4 space-y-3">
+                <div className="surface-elevated rounded-xl p-4 space-y-3">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <div className="font-serif-editorial font-bold text-sm tone-jade">
                       自動化 GitHub 命理開源專案研究庫（{metaData.verifiedRepos.length} 個實測核心專案 · 累計 ★{metaData.curatedTotalStars.toLocaleString()}）
@@ -1965,7 +1965,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                         className="surface-card rounded-xl p-2.5 space-y-1 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors block"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-[11px] font-extrabold text-[var(--text-main)] truncate">
+                          <span className="font-mono text-[11px] font-bold text-[var(--text-main)] truncate">
                             {r.repo}
                           </span>
                           <span className="text-[10px] font-mono px-1.5 py-0.5 rounded pill-gold font-bold shrink-0">
@@ -1980,7 +1980,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                             {r.description}
                           </div>
                         )}
-                        <div className="text-[9.5px] font-mono text-[var(--text-muted)]">
+                        <div className="text-[10.5px] font-mono text-[var(--text-muted)]">
                           {r.language} · {r.license} · 更新 {r.pushedAt}
                         </div>
                       </a>
@@ -2013,7 +2013,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
 
               {/* Integrated Skills Registry */}
               {metaData && (
-                <div className="surface-elevated rounded-2xl p-4 space-y-2.5">
+                <div className="surface-elevated rounded-xl p-4 space-y-2.5">
                   <div className="font-serif-editorial font-bold text-sm tone-indigo">
                     已收錄 {skillCount} 套東西方命理典籍與推演脈絡總覽
                   </div>
@@ -2025,7 +2025,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                             <CheckCircle2 className="w-3 h-3 tone-jade shrink-0" />
                             {sk.domain} · {sk.version}
                           </span>
-                          <span className="text-[9.5px] px-1.5 py-0.5 rounded surface-elevated text-[var(--text-muted)] shrink-0">
+                          <span className="text-[10.5px] px-1.5 py-0.5 rounded surface-elevated text-[var(--text-muted)] shrink-0">
                             {sk.camp}
                           </span>
                         </div>

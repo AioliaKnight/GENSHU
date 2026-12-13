@@ -3,10 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>離線模式｜天機玄樞 MingLi Studio · 人類原廠使用說明書</title>
+  <title>離線模式｜GENSHU · 天機玄樞｜人類原廠使用說明書</title>
   <style>
     :root {
       color-scheme: light dark;
+      --bg: #f2ece1;
+      --card: #faf7f0;
+      --ink: #1f262e;
+      --muted: #60666d;
+      --border: rgba(35, 60, 79, 0.22);
+      --border-soft: rgba(35, 60, 79, 0.11);
+      --primary: #233c4f;
+      --primary-text: #faf7f0;
+      --gold: #916a2e;
+      --cinnabar: #a63c2e;
+      --jade: #2c6a5e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1218;
+        --card: #131a22;
+        --ink: #efe9de;
+        --muted: #95a1ae;
+        --border: rgba(215, 180, 114, 0.30);
+        --border-soft: rgba(215, 180, 114, 0.14);
+        --primary: #c9a058;
+        --primary-text: #10161d;
+        --gold: #d7b472;
+        --cinnabar: #df7663;
+        --jade: #60bba5;
+      }
     }
     body {
       margin: 0;
@@ -16,70 +42,81 @@
       justify-content: center;
       padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
       box-sizing: border-box;
-      background: #f4ecdc;
-      color: #241b13;
+      background: var(--bg);
+      color: var(--ink);
       font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
     }
-    @media (prefers-color-scheme: dark) {
-      body {
-        background: #13110e;
-        color: #f3ead8;
-      }
-      .card {
-        background: #1b1814 !important;
-        border-color: rgba(214, 176, 108, 0.35) !important;
-      }
-      .muted {
-        color: #b5a68e !important;
-      }
-    }
     .card {
+      position: relative;
       max-width: 440px;
       width: 100%;
-      background: #fcf8ef;
-      border: 1px solid rgba(133, 96, 48, 0.45);
-      border-radius: 22px;
-      padding: 32px 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
       text-align: center;
-      box-shadow: 0 16px 36px -14px rgba(72, 48, 20, 0.22);
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      pointer-events: none;
+    }
+    .ribbon {
+      display: flex;
+      height: 3px;
+      width: 100%;
+    }
+    .ribbon span:nth-child(1) { width: 64px; background: var(--cinnabar); }
+    .ribbon span:nth-child(2) { width: 108px; background: var(--gold); }
+    .ribbon span:nth-child(3) { flex: 1; background: var(--jade); }
+    .inner {
+      padding: 32px 26px 28px;
     }
     .seal {
       width: 52px;
       height: 52px;
-      margin: 0 auto 16px;
-      border-radius: 14px;
-      background: #a62c22;
-      color: #fdf6e8;
+      margin: 0 auto 14px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--primary-text);
+      border: 1px solid var(--gold);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: "Noto Serif TC", "Songti TC", Georgia, serif;
+    }
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
       font-weight: 700;
-      font-size: 16px;
-      letter-spacing: 2px;
-      box-shadow: inset 0 0 0 2px rgba(253, 246, 232, 0.35);
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 6px;
     }
     h1 {
       margin: 0 0 10px;
       font-family: "Noto Serif TC", "Songti TC", Georgia, serif;
       font-size: 20px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
     }
     .muted {
       margin: 0 0 22px;
       font-size: 13.5px;
-      line-height: 1.8;
-      color: #655340;
+      line-height: 1.85;
+      color: var(--muted);
     }
     button {
-      background: #9b2c23;
-      color: #fdf8ee;
-      border: 0;
-      border-radius: 12px;
+      background: var(--primary);
+      color: var(--primary-text);
+      border: 1px solid var(--primary);
+      border-radius: 8px;
       min-height: 44px;
-      padding: 11px 24px;
-      font-size: 14px;
-      font-weight: 700;
+      padding: 10px 24px;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       cursor: pointer;
       touch-action: manipulation;
     }
@@ -87,12 +124,24 @@
 </head>
 <body>
   <main class="card">
-    <div class="seal">玄樞</div>
-    <h1>目前處於離線閱讀模式</h1>
-    <p class="muted">
-      網路連線暫時中斷。您先前排過盤的命造資料與占卜紀錄皆已安全儲存在本機 Vault 資料庫中，網路恢復時將自動重新載入。
-    </p>
-    <button type="button" onclick="window.location.reload()">重新連線載入命盤</button>
+    <div class="ribbon"><span></span><span></span><span></span></div>
+    <div class="inner">
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 35.69 14.90 A 16.5 16.5 0 1 1 30.16 7.00" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"/>
+          <circle cx="20" cy="20" r="10.2" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.9"/>
+          <path d="M 20 9.8 A 10.2 10.2 0 0 1 20 30.2 A 5.1 5.1 0 0 1 20 20 A 5.1 5.1 0 0 0 20 9.8 Z" fill="currentColor"/>
+          <circle cx="20" cy="14.9" r="2.0" fill="var(--cinnabar)"/>
+          <circle cx="20" cy="25.1" r="1.85" fill="var(--primary)"/>
+        </svg>
+      </div>
+      <div class="eyebrow">GENSHU · 天機玄樞</div>
+      <h1>目前處於離線閱讀模式</h1>
+      <p class="muted">
+        網路連線暫時中斷。您先前排過盤的命造資料與占卜紀錄皆安全儲存在本機金庫，網路恢復時將自動重新載入。
+      </p>
+      <button type="button" onclick="window.location.reload()">重新連線載入命盤</button>
+    </div>
   </main>
   <script>
     window.addEventListener("online", function () {

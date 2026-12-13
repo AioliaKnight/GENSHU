@@ -948,7 +948,7 @@ export function FengShuiLuopan({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-[var(--border-subtle)]">
         <div className="space-y-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <h3 className="font-serif-editorial font-extrabold text-base sm:text-lg tracking-tight">
+            <h3 className="font-serif-editorial font-bold text-base sm:text-lg tracking-tight">
               {fengShui.targetYear} 實景八卦奇門羅盤
             </h3>
             <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-indigo font-bold">
@@ -1110,7 +1110,7 @@ export function FengShuiLuopan({
                 }`}
               >
                 <div className="flex items-center justify-between gap-1.5">
-                  <span className="inline-flex items-center gap-1.5 font-serif-editorial font-extrabold text-xs sm:text-[13px] text-[var(--text-main)]">
+                  <span className="inline-flex items-center gap-1.5 font-serif-editorial font-bold text-xs sm:text-[13px] text-[var(--text-main)]">
                     <Icon className="w-3.5 h-3.5 shrink-0 opacity-80" />
                     {sc.title}
                   </span>
@@ -1212,10 +1212,10 @@ export function FengShuiLuopan({
                   isWarning ? "bg-[#a62c22]" : isTopAuspicious ? "bg-[#1b664f]" : "bg-[#8c5a14]"
                 }`}
               />
-              <span className="font-mono font-extrabold text-sm text-[var(--text-main)]">
+              <span className="font-mono font-bold text-sm text-[var(--text-main)]">
                 {String(Math.round(heading)).padStart(3, "0")}°
               </span>
-              <span className="font-serif-editorial font-extrabold text-[var(--text-main)] truncate">
+              <span className="font-serif-editorial font-bold text-[var(--text-main)] truncate">
                 {facingMountain.dir}・{facingMountain.name}山
               </span>
               <span className="text-[11px] text-[var(--text-muted)] hidden sm:inline">
@@ -1353,7 +1353,7 @@ export function FengShuiLuopan({
                   openLockedDetailModal();
                 }}
                 onPointerDown={(ev) => ev.stopPropagation()}
-                className="absolute top-2.5 left-1/2 -translate-x-1/2 z-40 max-w-[92%] px-3 py-1.5 rounded-full shadow-lg border border-[var(--border-strong)] backdrop-blur-md flex items-center gap-1.5 text-[11px] font-bold cursor-pointer animate-sheet-up hover:scale-[1.02] active:scale-[0.98]"
+                className="absolute top-2.5 left-1/2 -translate-x-1/2 z-40 max-w-[92%] px-3 py-1.5 rounded-full border border-[var(--border-strong)] backdrop-blur-md flex items-center gap-1.5 text-[11px] font-bold cursor-pointer animate-sheet-up hover:scale-[1.02] active:scale-[0.98]"
                 style={{ backgroundColor: "color-mix(in srgb, var(--bg-card) 94%, transparent)" }}
               >
                 <span
@@ -1390,7 +1390,7 @@ export function FengShuiLuopan({
             {/* Top Sighting Caret ONLY in 定針動盤 (Dial) mode where 12 o'clock IS the active reading */}
             {rotationMode === "dial" && (
               <div className="absolute -top-1 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center pointer-events-none">
-                <div className="w-0 h-0 border-l-[7px] border-r-[7px] border-t-[10px] border-l-transparent border-r-transparent border-t-[var(--accent-cinnabar)] drop-shadow-sm" />
+                <div className="w-0 h-0 border-l-[7px] border-r-[7px] border-t-[10px] border-l-transparent border-r-transparent border-t-[var(--accent-cinnabar)] drop-" />
               </div>
             )}
 
@@ -1821,7 +1821,7 @@ export function FengShuiLuopan({
                   onClick={() => aimAtDirection(sec.dir)}
                   className={`min-h-[34px] rounded-lg text-[10.5px] font-bold cursor-pointer transition-all active:scale-95 ${
                     isAimed
-                      ? "btn-imperial shadow-xs"
+                      ? "btn-imperial "
                       : "surface-card/90 text-[var(--text-muted)] border border-[var(--border-subtle)] hover:text-[var(--text-main)]"
                   }`}
                 >
@@ -1849,7 +1849,7 @@ export function FengShuiLuopan({
                 aria-label="精調羅盤方位角度"
                 className="luopan-slider disabled:opacity-45 cursor-pointer"
               />
-              <div className="flex justify-between text-[9.5px] font-mono text-[var(--text-muted)] px-0.5">
+              <div className="flex justify-between text-[10.5px] font-mono text-[var(--text-muted)] px-0.5">
                 <span>0° 北</span>
                 <span>90° 東</span>
                 <span>180° 南</span>
@@ -1942,7 +1942,7 @@ export function FengShuiLuopan({
               type="button"
               onClick={() => setInsightTab("detail")}
               className={`min-h-[38px] rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer transition-all ${
-                insightTab === "detail" ? "btn-imperial shadow-xs" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                insightTab === "detail" ? "btn-imperial " : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
               <Compass className="w-3.5 h-3.5 shrink-0" />
@@ -1952,7 +1952,7 @@ export function FengShuiLuopan({
               type="button"
               onClick={() => setInsightTab("rooms")}
               className={`min-h-[38px] rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer transition-all ${
-                insightTab === "rooms" ? "btn-imperial shadow-xs" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                insightTab === "rooms" ? "btn-imperial " : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
               <Home className="w-3.5 h-3.5 shrink-0" />
@@ -1962,7 +1962,7 @@ export function FengShuiLuopan({
               type="button"
               onClick={() => setInsightTab("schedule")}
               className={`min-h-[38px] rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer transition-all ${
-                insightTab === "schedule" ? "btn-imperial shadow-xs" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                insightTab === "schedule" ? "btn-imperial " : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
               <CalendarClock className="w-3.5 h-3.5 shrink-0" />
@@ -1972,7 +1972,7 @@ export function FengShuiLuopan({
               type="button"
               onClick={() => setInsightTab("grid")}
               className={`min-h-[38px] rounded-lg font-bold flex items-center justify-center gap-1 cursor-pointer transition-all ${
-                insightTab === "grid" ? "btn-imperial shadow-xs" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                insightTab === "grid" ? "btn-imperial " : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
               <Grid3X3 className="w-3.5 h-3.5 shrink-0" />
@@ -2004,7 +2004,7 @@ export function FengShuiLuopan({
                       <span className="tag-metric">{facingMountain.yuanLong}</span>
                     </div>
                     <h4
-                      className={`font-serif-editorial font-extrabold text-base sm:text-lg ${
+                      className={`font-serif-editorial font-bold text-base sm:text-lg ${
                         plainVerdict.tone === "cinnabar"
                           ? "tone-cinnabar"
                           : plainVerdict.tone === "jade"
@@ -2019,9 +2019,9 @@ export function FengShuiLuopan({
                   {/* Dual Meter: Long-Term Space vs Immediate Qimen Hour */}
                   <div className="flex items-center gap-2 shrink-0">
                     <div className="surface-card rounded-xl px-2.5 py-1.5 border border-[var(--border-subtle)] text-center min-w-[70px]">
-                      <div className="text-[9.5px] text-[var(--text-muted)] font-semibold">長期空間</div>
+                      <div className="text-[10.5px] text-[var(--text-muted)] font-semibold">長期空間</div>
                       <div
-                        className={`font-mono font-extrabold text-sm ${
+                        className={`font-mono font-bold text-sm ${
                           spatialScore >= 72 ? "tone-jade" : spatialScore <= 52 ? "tone-cinnabar" : "tone-gold"
                         }`}
                       >
@@ -2029,9 +2029,9 @@ export function FengShuiLuopan({
                       </div>
                     </div>
                     <div className="surface-card rounded-xl px-2.5 py-1.5 border border-[var(--border-subtle)] text-center min-w-[70px]">
-                      <div className="text-[9.5px] text-[var(--text-muted)] font-semibold">此刻奇門</div>
+                      <div className="text-[10.5px] text-[var(--text-muted)] font-semibold">此刻奇門</div>
                       <div
-                        className={`font-mono font-extrabold text-sm ${
+                        className={`font-mono font-bold text-sm ${
                           qimenScore >= 72 ? "tone-jade" : qimenScore <= 52 ? "tone-cinnabar" : "tone-gold"
                         }`}
                       >
@@ -2203,7 +2203,7 @@ export function FengShuiLuopan({
                     >
                       <div className="flex items-center justify-between gap-1.5">
                         <div className="flex items-center gap-1.5 min-w-0">
-                          <span className="font-serif-editorial font-extrabold text-sm text-[var(--text-main)] whitespace-nowrap">
+                          <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)] whitespace-nowrap">
                             {room.roomName}
                           </span>
                           <span className={`tag-slip whitespace-nowrap shrink-0 ${statusTone}`}>{room.status}</span>
@@ -2316,12 +2316,12 @@ export function FengShuiLuopan({
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1">
-                        <span className="font-serif-editorial font-extrabold text-xs flex items-center gap-1">
+                        <span className="font-serif-editorial font-bold text-xs flex items-center gap-1">
                           {slot.isCurrent && <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-jade)]" />}
                           {slot.label}
                         </span>
                         <span
-                          className={`text-[9.5px] font-mono font-bold px-1.5 rounded ${
+                          className={`text-[10.5px] font-mono font-bold px-1.5 rounded ${
                             slot.score >= 82 ? "pill-jade" : slot.score >= 68 ? "pill-gold" : "text-[var(--text-muted)]"
                           }`}
                         >
@@ -2331,7 +2331,7 @@ export function FengShuiLuopan({
                       <div className="text-[10px] font-mono text-[var(--text-muted)]">{slot.range}</div>
                       <div className="text-[10.5px] font-bold tone-cinnabar flex items-center justify-between">
                         <span>{slot.bestDoor}·{slot.bestDirection}</span>
-                        <span className={`text-[9.5px] font-normal ${slot.isYellowRoad ? "tone-jade" : "text-[var(--text-muted)]"}`}>
+                        <span className={`text-[10.5px] font-normal ${slot.isYellowRoad ? "tone-jade" : "text-[var(--text-muted)]"}`}>
                           {slot.yellowBlackGod}
                         </span>
                       </div>
@@ -2412,7 +2412,7 @@ export function FengShuiLuopan({
                             </span>
                           </div>
                           <div className="flex items-center justify-between">
-                            <span className="font-serif-editorial font-extrabold text-xs sm:text-sm tone-cinnabar">
+                            <span className="font-serif-editorial font-bold text-xs sm:text-sm tone-cinnabar">
                               {qp.door}
                             </span>
                             <span className="font-mono text-[10px] font-bold">
@@ -2421,13 +2421,13 @@ export function FengShuiLuopan({
                           </div>
                           <div className="flex items-center justify-between gap-1">
                             <span className="text-[10px] text-[var(--text-muted)] truncate">{qp.star}</span>
-                            <span className={`text-[9.5px] px-1.5 rounded-full font-bold shrink-0 ${badgeClass}`}>
+                            <span className={`text-[10.5px] px-1.5 rounded-full font-bold shrink-0 ${badgeClass}`}>
                               {qp.isZhiShi ? "值使" : qp.rating.slice(0, 2)}
                             </span>
                           </div>
                           {pat81 && (
                             <div
-                              className={`text-[9.5px] font-bold truncate pt-0.5 border-t border-[var(--border-subtle)]/60 ${
+                              className={`text-[10.5px] font-bold truncate pt-0.5 border-t border-[var(--border-subtle)]/60 ${
                                 pat81.tier === "大吉格"
                                   ? "tone-jade"
                                   : pat81.tier === "中吉格"
@@ -2457,7 +2457,7 @@ export function FengShuiLuopan({
                     return (
                       <div className="antique-frame rounded-xl p-3.5 space-y-2 text-xs">
                         <div className="flex items-center justify-between gap-2 flex-wrap">
-                          <span className="font-serif-editorial font-extrabold tone-gold">
+                          <span className="font-serif-editorial font-bold tone-gold">
                             《奇門遁甲統宗》81 剋應格 · {activeQp.direction}宮（天盤{activeQp.heavenStem}＋地盤{activeQp.earthStem}）
                           </span>
                           <span
@@ -2509,8 +2509,8 @@ export function FengShuiLuopan({
                         }`}
                       >
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-serif-editorial font-extrabold">{p.direction}</span>
-                          <span className={`text-[9.5px] px-1.5 rounded-full font-bold ${naturePill}`}>
+                          <span className="font-serif-editorial font-bold">{p.direction}</span>
+                          <span className={`text-[10.5px] px-1.5 rounded-full font-bold ${naturePill}`}>
                             {p.starNumber}星
                           </span>
                         </div>
@@ -2550,8 +2550,8 @@ export function FengShuiLuopan({
                         }`}
                       >
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-serif-editorial font-extrabold">{p.direction}</span>
-                          <span className={`text-[9.5px] px-1.5 rounded-full font-bold ${comboPill}`}>
+                          <span className="font-serif-editorial font-bold">{p.direction}</span>
+                          <span className={`text-[10.5px] px-1.5 rounded-full font-bold ${comboPill}`}>
                             {p.starNumber}×{mp.starNum}
                           </span>
                         </div>
@@ -2602,11 +2602,11 @@ export function FengShuiLuopan({
 
             <div className="min-w-0 flex-1 space-y-0.5">
               <div className="flex items-center gap-1.5 text-[11px]">
-                <span className="font-mono font-extrabold text-[var(--text-main)]">
+                <span className="font-mono font-bold text-[var(--text-main)]">
                   {String(Math.round(heading)).padStart(3, "0")}° {facingMountain.dir}·{facingMountain.name}山
                 </span>
                 <span
-                  className={`text-[9.5px] px-1.5 py-0.2 rounded-full font-bold shrink-0 ${
+                  className={`text-[10.5px] px-1.5 py-0.2 rounded-full font-bold shrink-0 ${
                     plainVerdict.tone === "cinnabar"
                       ? "pill-cinnabar"
                       : plainVerdict.tone === "jade"
@@ -2677,18 +2677,18 @@ export function FengShuiLuopan({
                 >
                   {plainVerdict.badgeLabel} · 建議定位：{plainVerdict.roomHint}
                 </span>
-                <h4 className="font-serif-editorial font-extrabold text-base text-[var(--text-main)]">
+                <h4 className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
                   {plainVerdict.headline}
                 </h4>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <div className="surface-card rounded-xl px-2.5 py-1.5 border border-[var(--border-subtle)] text-center min-w-[66px]">
-                  <div className="text-[9.5px] text-[var(--text-muted)]">長期空間</div>
-                  <div className="font-mono font-extrabold text-sm tone-jade">{spatialScore}分</div>
+                  <div className="text-[10.5px] text-[var(--text-muted)]">長期空間</div>
+                  <div className="font-mono font-bold text-sm tone-jade">{spatialScore}分</div>
                 </div>
                 <div className="surface-card rounded-xl px-2.5 py-1.5 border border-[var(--border-subtle)] text-center min-w-[66px]">
-                  <div className="text-[9.5px] text-[var(--text-muted)]">此刻奇門</div>
-                  <div className="font-mono font-extrabold text-sm tone-indigo">{qimenScore}分</div>
+                  <div className="text-[10.5px] text-[var(--text-muted)]">此刻奇門</div>
+                  <div className="font-mono font-bold text-sm tone-indigo">{qimenScore}分</div>
                 </div>
               </div>
             </div>
@@ -2841,7 +2841,7 @@ export function FengShuiLuopan({
                   key={item.step}
                   className="surface-elevated rounded-xl p-3 flex items-start gap-2.5 border border-[var(--border-subtle)]"
                 >
-                  <span className="font-serif-editorial font-extrabold text-sm tone-cinnabar shrink-0">
+                  <span className="font-serif-editorial font-bold text-sm tone-cinnabar shrink-0">
                     {item.step}
                   </span>
                   <div className="space-y-0.5">

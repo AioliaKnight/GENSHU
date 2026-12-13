@@ -31,7 +31,7 @@ import { AppDialog } from "@/components/common/AppDialog";
 
 function PanelLoadingSkeleton() {
   return (
-    <div className="antique-frame rounded-2xl p-6 space-y-4">
+    <div className="antique-frame rounded-xl p-6 space-y-4">
       <div className="flex items-center gap-3">
         <div className="w-8 h-8 rounded-lg skeleton-shimmer shrink-0" />
         <div className="space-y-2 flex-1">
@@ -671,7 +671,7 @@ export default function HomePage() {
                   <div className="font-serif-editorial text-base sm:text-[17px] font-bold tracking-[0.16em] leading-none truncate">
                     天機玄樞
                   </div>
-                  <div className="hidden sm:block text-[9px] font-mono tracking-[0.26em] uppercase tone-gold font-bold mt-1 leading-none">
+                  <div className="hidden sm:block text-[10.5px] font-mono tracking-[0.26em] uppercase tone-gold font-bold mt-1 leading-none">
                     GENSHU
                   </div>
                 </div>
@@ -691,7 +691,7 @@ export default function HomePage() {
                   title="生成或編輯目前生辰命造"
                 >
                   <span
-                    className={`w-5 h-5 rounded-md flex items-center justify-center font-serif-editorial text-[10px] font-extrabold shrink-0 ${
+                    className={`w-5 h-5 rounded-md flex items-center justify-center font-serif-editorial text-[10px] font-bold shrink-0 ${
                       form.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
                     }`}
                   >
@@ -731,7 +731,7 @@ export default function HomePage() {
               >
                 <BookMarked className="w-3.5 h-3.5 tone-gold" />
                 <span className="hidden sm:inline">典籍百科</span>
-                <kbd className="hidden lg:inline-block text-[9.5px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
+                <kbd className="hidden lg:inline-block text-[10.5px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
                   ⌘K
                 </kbd>
               </button>
@@ -763,10 +763,10 @@ export default function HomePage() {
             {/* Minimalist Left Sticky Sidebar */}
             <aside className="hidden lg:block sticky top-[72px] space-y-4 no-print">
               {/* Upgraded Editorial Profile & Collection Switcher Card */}
-              <div className="antique-frame rounded-2xl p-3.5 space-y-2.5">
+              <div className="antique-frame rounded-xl p-3.5 space-y-2.5">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div
-                    className={`w-9 h-9 rounded-xl flex items-center justify-center font-serif-editorial font-extrabold text-sm shrink-0 ${
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center font-serif-editorial font-bold text-sm shrink-0 ${
                       form.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
                     }`}
                   >
@@ -777,7 +777,7 @@ export default function HomePage() {
                       <span className="font-serif-editorial font-bold text-sm truncate">
                         {form.name || "緣主"}
                       </span>
-                      <span className={`text-[9.5px] px-1.5 py-0 rounded font-bold shrink-0 ${PROFILE_TAG_PILL[form.profileTag || "本人"]}`}>
+                      <span className={`text-[10.5px] px-1.5 py-0 rounded font-bold shrink-0 ${PROFILE_TAG_PILL[form.profileTag || "本人"]}`}>
                         {form.profileTag || "本人"}
                       </span>
                     </div>
@@ -809,7 +809,7 @@ export default function HomePage() {
 
                 {sidebarQuickProfiles.length >= 2 && (
                   <div className="pt-1.5 border-t border-[var(--border-subtle)]/70 space-y-1">
-                    <div className="text-[9.5px] font-bold tracking-[0.08em] text-[var(--text-muted)]">
+                    <div className="text-[10.5px] font-bold tracking-[0.08em] text-[var(--text-muted)]">
                       快速切換命造
                     </div>
                     <div className="flex flex-wrap gap-1">
@@ -838,11 +838,11 @@ export default function HomePage() {
               </div>
 
               {/* Clean 1-Line Navigation Index */}
-              <nav className="surface-card rounded-2xl p-2.5 space-y-3.5" aria-label="典籍卷目側欄導覽">
+              <nav className="surface-card rounded-xl p-2.5 space-y-3.5" aria-label="典籍卷目側欄導覽">
                 {NAV_GROUPS.map((grp, gIdx) => (
                   <div key={grp.group} className={`space-y-0.5 ${gIdx > 0 ? "pt-2.5 border-t border-[var(--border-subtle)]/65" : ""}`}>
                     <div className="px-2.5 pb-1 flex items-center gap-1.5">
-                      <span className="text-[9.5px] font-mono font-bold tone-gold">{grp.code}</span>
+                      <span className="text-[10.5px] font-mono font-bold tone-gold">{grp.code}</span>
                       <span className="text-[10.5px] font-bold tracking-[0.12em] text-[var(--text-muted)] truncate">
                         {grp.group}
                       </span>
@@ -891,18 +891,18 @@ export default function HomePage() {
               </nav>
 
               {/* Secondary Workspace Mode & Membership Utility Card */}
-              <div className="surface-card rounded-2xl p-3 space-y-2.5">
+              <div className="surface-card rounded-xl p-3 space-y-2.5">
                 <div
-                  className="grid grid-cols-2 gap-1 p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[10.5px]"
+                  className="grid grid-cols-2 gap-1 p-1 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[11px]"
                   role="group"
                   aria-label="介面視角切換"
                 >
                   <button
                     type="button"
                     onClick={() => handleSetWorkspaceMode("explorer")}
-                    className={`py-1.5 px-1.5 rounded-lg font-bold inline-flex items-center justify-center gap-1 cursor-pointer transition-all ${
+                    className={`py-1.5 px-1.5 rounded-md font-semibold inline-flex items-center justify-center gap-1 cursor-pointer transition-colors ${
                       workspaceMode === "explorer"
-                        ? "surface-card text-[var(--text-main)] shadow-2xs border border-[var(--border-strong)]/60"
+                        ? "surface-card text-[var(--text-main)] border border-[var(--border-strong)]/70"
                         : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                     }`}
                     title="大眾白話探索模式：直覺簡明閱讀"
@@ -913,9 +913,9 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={() => handleSetWorkspaceMode("pro")}
-                    className={`py-1.5 px-1.5 rounded-lg font-bold inline-flex items-center justify-center gap-1 cursor-pointer transition-all ${
+                    className={`py-1.5 px-1.5 rounded-md font-semibold inline-flex items-center justify-center gap-1 cursor-pointer transition-colors ${
                       workspaceMode === "pro"
-                        ? "pill-indigo shadow-2xs"
+                        ? "pill-indigo"
                         : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                     }`}
                     title="專業命理師工作台：開啟報告匯出、工作室署名與論命備註"
@@ -956,14 +956,14 @@ export default function HomePage() {
             {/* Main Reading & Analysis Column */}
             <main className="min-w-0 space-y-5">
               {/* Mobile Compact Profile & Collection Action Card */}
-              <div className="lg:hidden w-full antique-frame rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 no-print">
+              <div className="lg:hidden w-full antique-frame rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 no-print">
                 <button
                   type="button"
                   onClick={() => openBirthStudio("create")}
                   className="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer"
                 >
                   <div
-                    className={`w-9 h-9 rounded-xl flex items-center justify-center font-serif-editorial font-extrabold text-sm shrink-0 ${
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center font-serif-editorial font-bold text-sm shrink-0 ${
                       form.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
                     }`}
                   >
@@ -1007,9 +1007,9 @@ export default function HomePage() {
                       key={key}
                       type="button"
                       onClick={() => handleNavigate(key)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-serif-editorial font-bold tracking-wider flex items-center gap-1.5 transition-all cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-md text-xs font-serif-editorial font-semibold tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer ${
                         active
-                          ? "btn-imperial shadow-sm"
+                          ? "btn-imperial"
                           : "surface-card text-[var(--text-muted)] hover:text-[var(--text-main)]"
                       }`}
                     >
@@ -1196,13 +1196,13 @@ export default function HomePage() {
               ) : activeTab === "tarot" ? (
                 <div className="space-y-5">
                   {/* Twin Western Oracle Mode Switcher */}
-                  <div className="surface-card rounded-2xl p-2 flex flex-wrap sm:flex-nowrap items-center gap-2">
+                  <div className="surface-card rounded-xl p-1.5 flex flex-wrap sm:flex-nowrap items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => setWesternOracleMode("tarot")}
-                      className={`flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-all ${
+                      className={`flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
                         westernOracleMode === "tarot"
-                          ? "btn-imperial shadow-sm"
+                          ? "btn-imperial"
                           : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
                       }`}
                     >
@@ -1212,9 +1212,9 @@ export default function HomePage() {
                     <button
                       type="button"
                       onClick={() => setWesternOracleMode("runes")}
-                      className={`flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-all ${
+                      className={`flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
                         westernOracleMode === "runes"
-                          ? "btn-imperial shadow-sm"
+                          ? "btn-imperial"
                           : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
                       }`}
                     >
@@ -1331,7 +1331,7 @@ export default function HomePage() {
                 </>
               ) : (
                 <div className="space-y-4">
-                  <div className="relative antique-frame archival-corner-frame rounded-2xl p-6 space-y-4 overflow-hidden">
+                  <div className="relative antique-frame archival-corner-frame rounded-xl p-6 space-y-4 overflow-hidden">
                     <CelestialArchivalBackdrop />
                     <div className="relative z-10 flex items-center gap-3">
                       <BrandEmblem size={36} variant="gold" />

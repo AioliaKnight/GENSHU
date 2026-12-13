@@ -244,10 +244,10 @@ export function CrystalBraceletStudio({
   return (
     <div className="space-y-4">
       {/* Top Banner */}
-      <div className="surface-elevated rounded-2xl p-4 sm:p-5 border border-[var(--accent-gold)]/45 space-y-3">
+      <div className="surface-elevated rounded-xl p-4 sm:p-5 border border-[var(--accent-gold)]/45 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="space-y-0.5">
-            <div className="font-serif-editorial font-extrabold text-base sm:text-lg flex items-center gap-2">
+            <div className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2">
               <Gem className="w-4 h-4 tone-gold shrink-0" />
               中西合璧・五行能量水晶手串工坊（BaZi × Liber 777 聖石 × 盧恩銀飾）
             </div>
@@ -286,7 +286,7 @@ export function CrystalBraceletStudio({
                 onClick={() => handleToggleElement(el)}
                 className={`px-2.5 py-1 rounded-xl text-xs font-bold cursor-pointer transition-all inline-flex items-center gap-1 border ${
                   active
-                    ? "pill-gold border-[var(--accent-gold)] shadow-2xs"
+                    ? "pill-gold border-[var(--accent-gold)] "
                     : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)]"
                 }`}
               >
@@ -296,7 +296,7 @@ export function CrystalBraceletStudio({
                 />
                 補{el}
                 {isBaZiNeed && (
-                  <span className="text-[9px] px-1 rounded bg-[var(--accent-cinnabar)]/15 tone-cinnabar">
+                  <span className="text-[10.5px] px-1 rounded bg-[var(--accent-cinnabar)]/15 tone-cinnabar">
                     命盤喜補
                   </span>
                 )}
@@ -309,7 +309,7 @@ export function CrystalBraceletStudio({
       {/* Main Split Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Left: Interactive 3D-Shaded Circular Crystal Bracelet Preview */}
-        <div className="lg:col-span-6 surface-card rounded-2xl p-4 border border-[var(--border-subtle)] space-y-3">
+        <div className="lg:col-span-6 surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-serif-editorial font-bold text-sm tone-gold">
               ✦ 點選任一水晶珠即時微調（{beads.length} 顆 · {beadMm}mm）
@@ -514,7 +514,7 @@ export function CrystalBraceletStudio({
         {/* Right: Focused Bead Detail + Boutique Shopping Recipe + 15-Crystal Picker */}
         <div className="lg:col-span-6 space-y-3">
           {/* Current Recipe Breakdown */}
-          <div className="surface-card rounded-2xl p-4 border border-[var(--accent-gold)]/40 space-y-2.5">
+          <div className="surface-card rounded-xl p-4 border border-[var(--accent-gold)]/40 space-y-2.5">
             <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
               本串能量配珠清單（淨手圍 {wristCm} cm · {beadMm}mm × {beads.length} 顆）
             </div>
@@ -528,11 +528,11 @@ export function CrystalBraceletStudio({
                     <MineralBeadSwatch crystal={crystal} size={30} />
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-xs font-extrabold text-[var(--text-main)]">
+                        <span className="text-xs font-bold text-[var(--text-main)]">
                           {crystal.nameZh}
                         </span>
                         <span
-                          className="text-[9.5px] px-1.5 py-0.5 rounded-full font-bold text-white"
+                          className="text-[10.5px] px-1.5 py-0.5 rounded-full font-bold text-white"
                           style={{
                             backgroundColor:
                               crystal.wuxing === "金"
@@ -551,7 +551,7 @@ export function CrystalBraceletStudio({
                       </p>
                     </div>
                   </div>
-                  <span className="font-mono text-xs font-extrabold tone-gold shrink-0">
+                  <span className="font-mono text-xs font-bold tone-gold shrink-0">
                     × {count} 顆
                   </span>
                 </div>
@@ -564,7 +564,7 @@ export function CrystalBraceletStudio({
           </div>
 
           {/* 15 Verified Crystals Interactive Picker */}
-          <div className="surface-card rounded-2xl p-4 border border-[var(--border-subtle)] space-y-2.5">
+          <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="font-serif-editorial font-bold text-xs sm:text-sm">
                 點擊替換第 #{selectedBeadIdx + 1} 顆水晶（15 種五行 × Liber 777 聖石）
@@ -597,7 +597,7 @@ export function CrystalBraceletStudio({
                     onClick={() => handleSwapSelectedBead(c.id)}
                     className={`text-left p-2 rounded-xl border cursor-pointer transition-all flex items-center gap-2 ${
                       isActive
-                        ? "pill-gold border-[var(--accent-gold)] shadow-xs"
+                        ? "pill-gold border-[var(--accent-gold)] "
                         : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/60"
                     }`}
                   >
@@ -607,7 +607,7 @@ export function CrystalBraceletStudio({
                         {c.nameZh}
                       </div>
                       <div
-                        className="text-[9px] font-bold"
+                        className="text-[10.5px] font-bold"
                         style={{
                           color:
                             c.wuxing === "金"

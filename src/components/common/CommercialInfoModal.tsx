@@ -79,7 +79,7 @@ export function CommercialInfoModal({
               type="button"
               onClick={() => setTab(k)}
               className={`px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
-                tab === k ? "btn-imperial shadow-xs" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                tab === k ? "btn-imperial " : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -97,7 +97,7 @@ export function CommercialInfoModal({
                   <Sparkles className="w-3.5 h-3.5" />
                   BRAND MANIFESTO · 品牌核心宗旨
                 </div>
-                <h4 className="font-serif-editorial text-sm sm:text-base font-extrabold text-[var(--text-main)] leading-snug">
+                <h4 className="font-serif-editorial text-sm sm:text-base font-bold text-[var(--text-main)] leading-snug">
                   {BRAND_IDENTITY.manifestoLead}
                 </h4>
                 <p className="text-[var(--text-main)]/90 leading-[1.8]">

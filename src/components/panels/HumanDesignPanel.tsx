@@ -590,7 +590,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
       />
 
       {/* Core Human Design Archetype Strip */}
-      <div className="antique-frame rounded-2xl p-4 sm:p-5 space-y-4">
+      <div className="antique-frame rounded-xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2">
             <Fingerprint className="w-5 h-5 tone-cinnabar" />
@@ -604,24 +604,24 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5">
           <div className="surface-elevated rounded-xl p-3 space-y-0.5 card-interactive animate-scroll-reveal stagger-1">
             <div className="text-[10px] text-[var(--text-muted)]">能量類型 Type</div>
-            <div className="text-base font-serif-editorial font-extrabold tone-cinnabar">{hd.type}</div>
+            <div className="text-base font-serif-editorial font-bold tone-cinnabar">{hd.type}</div>
             <div className="text-[11px] text-[var(--text-muted)] truncate">
               {hd.typeEn} · {hd.definition}
             </div>
           </div>
           <div className="surface-elevated rounded-xl p-3 space-y-0.5 card-interactive animate-scroll-reveal stagger-2">
             <div className="text-[10px] text-[var(--text-muted)]">人生策略 Strategy</div>
-            <div className="text-sm font-extrabold">{hd.strategy}</div>
+            <div className="text-sm font-bold">{hd.strategy}</div>
             <div className="text-[11px] tone-jade font-semibold">滿足訊號：{hd.signature}</div>
           </div>
           <div className="surface-elevated rounded-xl p-3 space-y-0.5 card-interactive animate-scroll-reveal stagger-3">
             <div className="text-[10px] text-[var(--text-muted)]">內在權威 Authority</div>
-            <div className="text-sm font-extrabold tone-indigo">{hd.authority}</div>
+            <div className="text-sm font-bold tone-indigo">{hd.authority}</div>
             <div className="text-[11px] tone-cinnabar font-semibold">非我警示：{hd.notSelf}</div>
           </div>
           <div className="surface-elevated rounded-xl p-3 space-y-0.5 card-interactive animate-scroll-reveal stagger-4">
             <div className="text-[10px] text-[var(--text-muted)]">人生角色 Profile</div>
-            <div className="text-base font-serif-editorial font-extrabold tone-gold">
+            <div className="text-base font-serif-editorial font-bold tone-gold">
               {hd.profile} {hd.profileName}
             </div>
             <div className="text-[11px] text-[var(--text-muted)]">
@@ -646,7 +646,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left: Museum-Grade 2D Living Anatomical SVG BodyGraph */}
         <div
-          className={`lg:col-span-5 surface-card rounded-2xl p-3.5 sm:p-4 flex flex-col items-center space-y-3 ${
+          className={`lg:col-span-5 surface-card rounded-xl p-3.5 sm:p-4 flex flex-col items-center space-y-3 ${
             !isAnimPlaying ? "hd-anim-paused" : ""
           }`}
         >
@@ -667,7 +667,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                   onClick={() => setLayerFilter(key)}
                   className={`px-2.5 py-1 rounded-lg font-bold cursor-pointer transition-all ${
                     layerFilter === key
-                      ? "btn-imperial shadow-xs"
+                      ? "btn-imperial "
                       : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                   }`}
                 >
@@ -691,7 +691,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full rounded-2xl p-2 sm:p-2.5 surface-elevated/70 border border-[var(--accent-gold)]/28 flex justify-center relative overflow-hidden"
+            className="w-full rounded-xl p-2 sm:p-2.5 surface-elevated/70 border border-[var(--accent-gold)]/28 flex justify-center relative overflow-hidden"
           >
             {/* Subtle Corner Drafting Hairlines */}
             <span className="pointer-events-none absolute top-2 left-2 w-3 h-3 border-t border-l border-[var(--accent-gold)]/45 rounded-tl-xs" />
@@ -1152,7 +1152,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
           {/* Selected Center Plain Explainer + Active Gates in this Center */}
           <div
             key={focusedCenter.key}
-            className="surface-card rounded-2xl p-4 sm:p-5 border border-[var(--accent-gold)]/55 space-y-3 animate-scroll-reveal"
+            className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--accent-gold)]/55 space-y-3 animate-scroll-reveal"
           >
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2">
@@ -1218,7 +1218,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
           </div>
 
           {/* Connected Channels (Clickable to highlight on BodyGraph + Circuit Tag!) */}
-          <div className="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div className="surface-card rounded-xl p-4 sm:p-5 space-y-3">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
                 <Activity className="w-4 h-4 tone-cinnabar" />
@@ -1243,7 +1243,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                       }}
                       className={`text-left rounded-xl p-3 text-xs space-y-1.5 transition-all cursor-pointer border active:scale-[0.99] ${
                         isFocus
-                          ? "antique-frame border-[var(--accent-cinnabar)] shadow-sm"
+                          ? "antique-frame border-[var(--accent-cinnabar)] "
                           : "surface-elevated border-transparent hover:border-[var(--border-strong)]"
                       }`}
                     >
@@ -1277,7 +1277,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
           </div>
 
           {/* Profile & Incarnation Cross */}
-          <div className="surface-card rounded-2xl p-4 sm:p-5 space-y-2.5">
+          <div className="surface-card rounded-xl p-4 sm:p-5 space-y-2.5">
             <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
               <Compass className="w-4 h-4 tone-gold" />
               人生角色 {hd.profile}（{hd.profileName}）與輪迴交叉
@@ -1368,7 +1368,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                               setSelectedGate(bg.gate);
                             }}
                             className={`editorial-callout callout-indigo text-left space-y-1 cursor-pointer transition-all active:scale-[0.99] ${
-                              isFocus ? "ring-2 ring-[#3b82f6]/55 shadow-sm" : "hover:border-[var(--border-strong)]"
+                              isFocus ? "ring-2 ring-[#3b82f6]/55 " : "hover:border-[var(--border-strong)]"
                             }`}
                           >
                             <div className="flex items-center justify-between gap-1.5 flex-wrap">
@@ -1445,7 +1445,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
       </div>
 
       {/* Design (Red) vs Personality (Black) 13-Planet Gate.Line Columns + Live Gate Inspector */}
-      <div className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+      <div className="surface-card rounded-xl p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
             <Sparkles className="w-4 h-4 tone-gold" />

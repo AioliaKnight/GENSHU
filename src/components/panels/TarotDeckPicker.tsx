@@ -80,7 +80,7 @@ export function TarotDeckPicker({
   // === PHASE 2A: RIFFLE SHUFFLE RITUAL ALTAR ===
   if (stage === "shuffling") {
     return (
-      <section className="antique-frame tarot-altar-glow rounded-2xl py-12 px-4 flex flex-col items-center justify-center gap-6 overflow-hidden">
+      <section className="antique-frame tarot-altar-glow rounded-xl py-12 px-4 flex flex-col items-center justify-center gap-6 overflow-hidden">
         <div className="relative w-64 h-48 flex items-center justify-center">
           <motion.div
             animate={{ scale: [0.92, 1.12, 0.96], opacity: [0.22, 0.45, 0.22] }}
@@ -101,7 +101,7 @@ export function TarotDeckPicker({
                 ease: [0.22, 1, 0.36, 1],
                 delay: Math.abs(offset) * 0.04,
               }}
-              className="absolute w-24 aspect-[2/3] rounded-xl overflow-hidden border-2 border-[var(--accent-gold)]/85 shadow-xl"
+              className="absolute w-24 aspect-[2/3] rounded-xl overflow-hidden border-2 border-[var(--accent-gold)]/85 "
               style={{ zIndex: 10 - Math.abs(offset) }}
             >
               <img src={TAROT_CARD_BACK_IMG} alt="洗牌中" className="w-full h-full object-cover" />
@@ -134,7 +134,7 @@ export function TarotDeckPicker({
     ];
 
     return (
-      <section className="antique-frame tarot-altar-glow rounded-2xl p-5 sm:p-7 space-y-6">
+      <section className="antique-frame tarot-altar-glow rounded-xl p-5 sm:p-7 space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <div className="flex items-center gap-2 flex-wrap">
@@ -181,13 +181,13 @@ export function TarotDeckPicker({
                     : { opacity: 0.35, scale: 0.95 }
                 }
                 transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                className="surface-card rounded-2xl p-4 border border-[var(--border-strong)]/60 hover:border-[var(--accent-cinnabar)] flex flex-col items-center gap-3 cursor-pointer shadow-sm group"
+                className="surface-card rounded-xl p-4 border border-[var(--border-strong)]/60 hover:border-[var(--accent-cinnabar)] flex flex-col items-center gap-3 cursor-pointer group"
               >
                 <div className="relative w-24 h-36 flex items-center justify-center my-1">
                   {/* Stacked 3D deck illusion */}
-                  <div className="absolute w-22 aspect-[2/3] rounded-xl bg-[#2c2119] border border-[var(--accent-gold)]/50 translate-x-2 translate-y-2 shadow-sm" />
-                  <div className="absolute w-22 aspect-[2/3] rounded-xl bg-[#3a2b20] border border-[var(--accent-gold)]/65 translate-x-1 translate-y-1 shadow-md" />
-                  <div className="relative w-22 aspect-[2/3] rounded-xl overflow-hidden border-2 border-[var(--accent-gold)] group-hover:border-[var(--accent-cinnabar)] shadow-lg">
+                  <div className="absolute w-22 aspect-[2/3] rounded-xl bg-[#2c2119] border border-[var(--accent-gold)]/50 translate-x-2 translate-y-2 " />
+                  <div className="absolute w-22 aspect-[2/3] rounded-xl bg-[#3a2b20] border border-[var(--accent-gold)]/65 translate-x-1 translate-y-1 " />
+                  <div className="relative w-22 aspect-[2/3] rounded-xl overflow-hidden border-2 border-[var(--accent-gold)] group-hover:border-[var(--accent-cinnabar)] ">
                     <img src={TAROT_CARD_BACK_IMG} alt={pile.title} className="w-full h-full object-cover" />
                     <span className="absolute inset-x-0 bottom-0 bg-black/70 text-[#f8e7c2] text-[10px] font-mono py-0.5 text-center">
                       {pile.range}
@@ -266,7 +266,7 @@ export function TarotDeckPicker({
                       ? "opacity-0 pointer-events-none border-transparent"
                       : isHovered
                       ? "border-2 border-[var(--accent-cinnabar)] shadow-[0_14px_30px_rgba(166,44,34,0.38)] cursor-pointer ring-2 ring-[var(--accent-gold)]/70"
-                      : "border-[var(--accent-gold)]/75 shadow-md cursor-pointer"
+                      : "border-[var(--accent-gold)]/75 cursor-pointer"
                   }`}
                 >
                   <img
@@ -276,7 +276,7 @@ export function TarotDeckPicker({
                     loading="lazy"
                   />
                   {isHovered && !isPicked && (
-                    <span className="absolute inset-x-0 bottom-0 bg-[#1a110b]/90 text-[#f9e5ba] text-[9.5px] font-mono font-bold py-0.5 text-center">
+                    <span className="absolute inset-x-0 bottom-0 bg-[#1a110b]/90 text-[#f9e5ba] text-[10.5px] font-mono font-bold py-0.5 text-center">
                       #{String(slot.slotIndex + 1).padStart(2, "0")}
                     </span>
                   )}
@@ -290,7 +290,7 @@ export function TarotDeckPicker({
   };
 
   return (
-    <section className="antique-frame tarot-altar-glow rounded-2xl p-4 sm:p-6 space-y-5">
+    <section className="antique-frame tarot-altar-glow rounded-xl p-4 sm:p-6 space-y-5">
       {/* Top Ritual Command Header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1.5 min-w-0">
@@ -437,7 +437,7 @@ export function TarotDeckPicker({
                 className={`relative w-[68px] sm:w-[76px] shrink-0 snap-center aspect-[2/3] rounded-xl overflow-hidden border-2 transition-all duration-200 focus:outline-none ${
                   isPicked
                     ? "opacity-0 pointer-events-none border-transparent -translate-y-8 scale-75"
-                    : "border-[var(--accent-gold)]/85 shadow-md cursor-pointer hover:z-40 hover:-translate-y-6 hover:scale-110 hover:border-[var(--accent-cinnabar)] active:-translate-y-5 active:scale-105"
+                    : "border-[var(--accent-gold)]/85 cursor-pointer hover:z-40 hover:-translate-y-6 hover:scale-110 hover:border-[var(--accent-cinnabar)] active:-translate-y-5 active:scale-105"
                 }`}
               >
                 <img
@@ -485,7 +485,7 @@ export function TarotDeckPicker({
                     transition={{ type: "spring", stiffness: 360, damping: 24 }}
                     className={`relative aspect-[2/3] rounded-xl flex items-center justify-center overflow-hidden transition-all ${
                       filled
-                        ? "border-2 border-[var(--accent-cinnabar)] shadow-md"
+                        ? "border-2 border-[var(--accent-cinnabar)] "
                         : isNext
                         ? "border-2 border-dashed border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] animate-pulse"
                         : "border border-dashed border-[var(--border-strong)]/60 surface-elevated/50"
@@ -498,7 +498,7 @@ export function TarotDeckPicker({
                           alt="已選牌"
                           className="w-full h-full object-cover"
                         />
-                        <span className="absolute top-1 right-1 text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-black/75 text-[#fae7bd]">
+                        <span className="absolute top-1 right-1 text-[10.5px] font-mono font-bold px-1.5 py-0.2 rounded bg-black/75 text-[#fae7bd]">
                           #{String(pickedSlotNum).padStart(2, "0")}
                         </span>
                       </>

@@ -708,7 +708,7 @@ export function TarotPanel({
       {/* 1. Compact Natal Tarot Soul Card & Annual Year Card Banner */}
       {natalTarot && (
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
-          <div className="lg:col-span-6 antique-frame rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 card-interactive">
+          <div className="lg:col-span-6 antique-frame rounded-xl p-3.5 sm:p-4 flex items-center gap-3.5 card-interactive">
             <button
               type="button"
               onClick={() =>
@@ -718,7 +718,7 @@ export function TarotPanel({
                   subtitle: `本命靈魂牌 · ${natalTarot.soulCard.element}象 · ${natalTarot.soulCard.astro}`,
                 })
               }
-              className="w-18 sm:w-22 aspect-[2/3] rounded-xl overflow-hidden border border-[var(--border-strong)] shadow-md shrink-0 relative group cursor-pointer focus:outline-none"
+              className="w-18 sm:w-22 aspect-[2/3] rounded-xl overflow-hidden border border-[var(--border-strong)] shrink-0 relative group cursor-pointer focus:outline-none"
               title="點擊放大鑑賞原畫"
             >
               <img
@@ -730,7 +730,7 @@ export function TarotPanel({
                 <ZoomIn className="w-3 h-3" />
               </div>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-1 py-1 text-center">
-                <div className="text-[9px] font-serif-editorial text-[#f8ecd4] font-bold">
+                <div className="text-[10.5px] font-serif-editorial text-[#f8ecd4] font-bold">
                   {natalTarot.soulCard.roman}. {natalTarot.soulCard.name}
                 </div>
               </div>
@@ -757,7 +757,7 @@ export function TarotPanel({
             </div>
           </div>
 
-          <div className="lg:col-span-6 surface-card rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 card-interactive">
+          <div className="lg:col-span-6 surface-card rounded-xl p-3.5 sm:p-4 flex items-center gap-3.5 card-interactive">
             <button
               type="button"
               onClick={() =>
@@ -767,7 +767,7 @@ export function TarotPanel({
                   subtitle: `${targetYear || new Date().getFullYear()} 流年年度牌 · ${natalTarot.yearCard.element}象 · ${natalTarot.yearCard.astro}`,
                 })
               }
-              className="w-18 sm:w-22 aspect-[2/3] rounded-xl overflow-hidden border border-[var(--border-strong)] shadow-md shrink-0 relative group cursor-pointer focus:outline-none"
+              className="w-18 sm:w-22 aspect-[2/3] rounded-xl overflow-hidden border border-[var(--border-strong)] shrink-0 relative group cursor-pointer focus:outline-none"
               title="點擊放大鑑賞原畫"
             >
               <img
@@ -779,7 +779,7 @@ export function TarotPanel({
                 <ZoomIn className="w-3 h-3" />
               </div>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-1 py-1 text-center">
-                <div className="text-[9px] font-serif-editorial text-[#f8ecd4] font-bold">
+                <div className="text-[10.5px] font-serif-editorial text-[#f8ecd4] font-bold">
                   {natalTarot.yearCard.roman}. {natalTarot.yearCard.name}
                 </div>
               </div>
@@ -809,7 +809,7 @@ export function TarotPanel({
       )}
 
       {/* 2. Sacred 4-Step Ritual Progress Bar */}
-      <div className="surface-card rounded-2xl px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+      <div className="surface-card rounded-xl px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
         <div className="flex items-center gap-1.5 sm:gap-3 text-[11px] shrink-0">
           {(
             [
@@ -866,7 +866,7 @@ export function TarotPanel({
 
       {/* 3. PHASE 1: SETUP (Spread Visual Selector + Question + Deck Settings) */}
       {stage === "setup" && (
-        <section className="antique-frame tarot-altar-glow rounded-2xl p-4 sm:p-6 space-y-5 animate-scroll-reveal">
+        <section className="antique-frame tarot-altar-glow rounded-xl p-4 sm:p-6 space-y-5 animate-scroll-reveal">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2">
@@ -990,7 +990,7 @@ export function TarotPanel({
                   onClick={() => setSpreadId(sp.id)}
                   className={`rounded-xl p-3 text-left transition-all cursor-pointer border space-y-2 focus:outline-none active:scale-[0.98] ${
                     active
-                      ? "btn-imperial border-transparent shadow-md"
+                      ? "btn-imperial border-transparent "
                       : "surface-card border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                   }`}
                 >
@@ -1010,7 +1010,7 @@ export function TarotPanel({
                     </div>
                     {hasGD && (
                       <div
-                        className={`text-[9.5px] font-bold mt-0.5 ${
+                        className={`text-[10.5px] font-bold mt-0.5 ${
                           active ? "text-[#f8e1a8]" : "tone-indigo"
                         }`}
                       >
@@ -1060,7 +1060,7 @@ export function TarotPanel({
               <button
                 type="button"
                 onClick={startShuffleRitual}
-                className="px-6 py-3 rounded-xl btn-imperial font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer shrink-0 shadow-md active:scale-[0.98]"
+                className="px-6 py-3 rounded-xl btn-imperial font-bold text-sm flex items-center justify-center gap-2 cursor-pointer shrink-0 active:scale-[0.98]"
               >
                 <Shuffle className="w-4 h-4" />
                 洗牌・展開扇形牌陣
@@ -1163,7 +1163,7 @@ export function TarotPanel({
       {stage === "reading" && result && (
         <div className="space-y-5 animate-scroll-reveal">
           {/* Sacred Tarot Table */}
-          <section className="antique-frame tarot-altar-glow rounded-2xl p-4 sm:p-5 space-y-4">
+          <section className="antique-frame tarot-altar-glow rounded-xl p-4 sm:p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2.5">
               <div className="min-w-0">
                 <h4 className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2 flex-wrap">
@@ -1210,7 +1210,7 @@ export function TarotPanel({
                   <button
                     type="button"
                     onClick={() => revealAllSequentially(result.cards.length)}
-                    className="text-xs px-3.5 py-2 rounded-xl btn-imperial font-bold flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95"
+                    className="text-xs px-3.5 py-2 rounded-xl btn-imperial font-bold flex items-center gap-1.5 cursor-pointer active:scale-95"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     一鍵逐張翻開 ({flippedIndices.length}/{result.cards.length})
@@ -1242,7 +1242,7 @@ export function TarotPanel({
                         onClick={() => focusAndScrollCard(idx)}
                         className={`shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer border active:scale-95 ${
                           isSel
-                            ? "btn-imperial border-transparent shadow-xs"
+                            ? "btn-imperial border-transparent "
                             : flipped
                             ? "pill-gold"
                             : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)]"
@@ -1263,7 +1263,7 @@ export function TarotPanel({
                         onClick={() => focusAndScrollClarifier(cIdx)}
                         className={`shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer border active:scale-95 ${
                           isSel
-                            ? "btn-imperial border-transparent shadow-xs"
+                            ? "btn-imperial border-transparent "
                             : "pill-cinnabar"
                         }`}
                       >
@@ -1348,7 +1348,7 @@ export function TarotPanel({
                             <div className="text-[11px] sm:text-xs font-bold tone-gold tracking-wider truncate">
                               {c.positionIndex}. {c.positionLabel}
                             </div>
-                            <div className="text-[9.5px] text-[var(--text-muted)] truncate">
+                            <div className="text-[10.5px] text-[var(--text-muted)] truncate">
                               {c.readingLens || "牌位"}
                             </div>
                           </div>
@@ -1362,12 +1362,12 @@ export function TarotPanel({
                             <div
                               className={`tarot-flip-inner ${isFlipped ? "is-flipped" : ""} ${
                                 selected
-                                  ? "ring-2 ring-[var(--accent-cinnabar)] rounded-[1rem] shadow-xl tarot-selected-aura"
+                                  ? "ring-2 ring-[var(--accent-cinnabar)] rounded-[1rem] tarot-selected-aura"
                                   : ""
                               }`}
                             >
                               {/* BACK FACE */}
-                              <div className="tarot-face tarot-shimmer border-2 border-[var(--accent-gold)]/75 shadow-lg group-hover:scale-[1.02] transition-transform">
+                              <div className="tarot-face tarot-shimmer border-2 border-[var(--accent-gold)]/75 group-hover:scale-[1.02] transition-transform">
                                 <img
                                   src={TAROT_CARD_BACK_IMG}
                                   alt="塔羅牌背"
@@ -1381,7 +1381,7 @@ export function TarotPanel({
                               </div>
 
                               {/* FRONT FACE */}
-                              <div className="tarot-face tarot-face-front border-2 border-[var(--border-strong)] bg-[#fcf8ef] shadow-lg">
+                              <div className="tarot-face tarot-face-front border-2 border-[var(--border-strong)] bg-[#fcf8ef] ">
                                 <img
                                   src={artSrc}
                                   alt={c.name}
@@ -1391,11 +1391,11 @@ export function TarotPanel({
                                 />
 
                                 <div className="absolute top-1.5 sm:top-2 inset-x-1.5 sm:inset-x-2 flex items-center justify-between gap-1">
-                                  <span className="text-[9px] sm:text-[10px] font-serif-editorial font-bold px-1.5 py-0.5 rounded-md bg-[#1a130d]/84 text-[#f6e3ba] border border-[#d6ae60]/50">
+                                  <span className="text-[10.5px] sm:text-[10px] font-serif-editorial font-bold px-1.5 py-0.5 rounded-md bg-[#1a130d]/84 text-[#f6e3ba] border border-[#d6ae60]/50">
                                     {c.roman}
                                   </span>
                                   <span
-                                    className={`text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow ${
+                                    className={`text-[10.5px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow ${
                                       c.isReversed
                                         ? "bg-[#a62c22]/92 text-[#fcf8ef]"
                                         : "bg-[#1b664f]/92 text-[#fcf8ef]"
@@ -1409,7 +1409,7 @@ export function TarotPanel({
                                   <div className="font-serif-editorial font-bold text-xs sm:text-sm text-[#fcf4e3] tracking-wider leading-tight truncate">
                                     {c.name}
                                   </div>
-                                  <div className="text-[9px] sm:text-[10px] text-[#e8d5b3] truncate mt-0.5">
+                                  <div className="text-[10.5px] sm:text-[10px] text-[#e8d5b3] truncate mt-0.5">
                                     {c.element}象 · {c.astro}
                                   </div>
                                 </div>
@@ -1420,7 +1420,7 @@ export function TarotPanel({
                           {isFlipped ? (
                             <div className="flex flex-wrap justify-center gap-1">
                               {c.keywords.slice(0, 2).map((kw) => (
-                                <span key={kw} className="text-[9.5px] sm:text-[10px] px-1.5 py-0.5 rounded pill-gold font-medium">
+                                <span key={kw} className="text-[10.5px] sm:text-[10px] px-1.5 py-0.5 rounded pill-gold font-medium">
                                   {kw}
                                 </span>
                               ))}
@@ -1449,7 +1449,7 @@ export function TarotPanel({
                             <div className="text-[11px] sm:text-xs font-bold tone-cinnabar tracking-wider truncate">
                               ✦ 補牌 #{cl.clarifierIndex}
                             </div>
-                            <div className="text-[9.5px] text-[var(--text-muted)] truncate">
+                            <div className="text-[10.5px] text-[var(--text-muted)] truncate">
                               針對：{cl.positionLabel.split(" · ")[1] || "破局建議"}
                             </div>
                           </div>
@@ -1463,11 +1463,11 @@ export function TarotPanel({
                             <div
                               className={`tarot-flip-inner is-flipped ${
                                 selected
-                                  ? "ring-2 ring-[var(--accent-cinnabar)] rounded-[1rem] shadow-xl palace-active-glow"
+                                  ? "ring-2 ring-[var(--accent-cinnabar)] rounded-[1rem] palace-active-glow"
                                   : "ring-1 ring-[var(--accent-cinnabar)]/55 rounded-[1rem]"
                               }`}
                             >
-                              <div className="tarot-face tarot-face-front border-2 border-[var(--accent-cinnabar)]/80 bg-[#fcf8ef] shadow-lg">
+                              <div className="tarot-face tarot-face-front border-2 border-[var(--accent-cinnabar)]/80 bg-[#fcf8ef] ">
                                 <img
                                   src={artSrc}
                                   alt={cl.name}
@@ -1476,11 +1476,11 @@ export function TarotPanel({
                                   }`}
                                 />
                                 <div className="absolute top-1.5 sm:top-2 inset-x-1.5 sm:inset-x-2 flex items-center justify-between gap-1">
-                                  <span className="text-[8.5px] sm:text-[9.5px] font-bold px-1.5 py-0.5 rounded-md bg-[#8e241b]/92 text-[#fcf4e3] border border-[#f2d08b]/60">
+                                  <span className="text-[8.5px] sm:text-[10.5px] font-bold px-1.5 py-0.5 rounded-md bg-[#8e241b]/92 text-[#fcf4e3] border border-[#f2d08b]/60">
                                     補牌 · {cl.roman}
                                   </span>
                                   <span
-                                    className={`text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow ${
+                                    className={`text-[10.5px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow ${
                                       cl.isReversed
                                         ? "bg-[#a62c22]/92 text-[#fcf8ef]"
                                         : "bg-[#1b664f]/92 text-[#fcf8ef]"
@@ -1493,7 +1493,7 @@ export function TarotPanel({
                                   <div className="font-serif-editorial font-bold text-xs sm:text-sm text-[#fcf4e3] tracking-wider leading-tight truncate">
                                     {cl.name}
                                   </div>
-                                  <div className="text-[9px] sm:text-[10px] text-[#e8d5b3] truncate mt-0.5">
+                                  <div className="text-[10.5px] sm:text-[10px] text-[#e8d5b3] truncate mt-0.5">
                                     {cl.element}象 · {cl.astro}
                                   </div>
                                 </div>
@@ -1503,7 +1503,7 @@ export function TarotPanel({
 
                           <div className="flex flex-wrap justify-center gap-1">
                             {cl.keywords.slice(0, 2).map((kw) => (
-                              <span key={kw} className="text-[9.5px] sm:text-[10px] px-1.5 py-0.5 rounded pill-cinnabar font-medium">
+                              <span key={kw} className="text-[10.5px] sm:text-[10px] px-1.5 py-0.5 rounded pill-cinnabar font-medium">
                                 {kw}
                               </span>
                             ))}
@@ -1521,7 +1521,7 @@ export function TarotPanel({
                           <div className="text-[11px] sm:text-xs font-bold tone-cinnabar tracking-wider truncate">
                             ＋ 補牌建議位
                           </div>
-                          <div className="text-[9.5px] text-[var(--text-muted)] truncate">
+                          <div className="text-[10.5px] text-[var(--text-muted)] truncate">
                             剩餘 {remainingClarifiers} 張可補
                           </div>
                         </div>
@@ -1532,7 +1532,7 @@ export function TarotPanel({
                           aria-label="從剩餘牌堆抽補牌"
                           className="w-full aspect-[2/3] rounded-2xl border-2 border-dashed border-[var(--accent-gold)]/85 hover:border-[var(--accent-cinnabar)] bg-[var(--accent-gold-bg)]/45 hover:bg-[var(--accent-gold-bg)]/80 transition-all flex flex-col items-center justify-center gap-2 px-2.5 py-4 cursor-pointer group active:scale-[0.97] shadow-inner"
                         >
-                          <div className="w-10 h-10 rounded-full seal-stamp flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                          <div className="w-10 h-10 rounded-full seal-stamp flex items-center justify-center group-hover:scale-110 transition-transform">
                             <Plus className="w-5 h-5" />
                           </div>
                           <div className="space-y-1">
@@ -1543,12 +1543,12 @@ export function TarotPanel({
                               目標：{currentTargetName}
                             </div>
                           </div>
-                          <span className="text-[9.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
+                          <span className="text-[10.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
                             剩餘牌堆直抽 ✦
                           </span>
                         </button>
 
-                        <div className="text-[9.5px] text-[var(--text-muted)] truncate">
+                        <div className="text-[10.5px] text-[var(--text-muted)] truncate">
                           {result.clarifierRecommendation?.recommended ? "建議抽牌破僵局" : "可選細探指引"}
                         </div>
                       </div>
@@ -1623,7 +1623,7 @@ export function TarotPanel({
                           <button
                             type="button"
                             onClick={() => handleDrawClarifier()}
-                            className="shrink-0 text-xs px-3 py-1.5 rounded-xl btn-imperial font-bold flex items-center gap-1.5 cursor-pointer shadow-xs active:scale-95"
+                            className="shrink-0 text-xs px-3 py-1.5 rounded-xl btn-imperial font-bold flex items-center gap-1.5 cursor-pointer active:scale-95"
                           >
                             <Plus className="w-3.5 h-3.5" />
                             抽補牌（{currentTargetName}）
@@ -1639,7 +1639,7 @@ export function TarotPanel({
 
           {/* Exclusive Two-Choice A vs B Decision Comparison Dashboard */}
           {allFlipped && liveChoiceComparison && (
-            <section className="antique-frame rounded-2xl p-4 sm:p-5 space-y-4 animate-scroll-reveal">
+            <section className="antique-frame rounded-xl p-4 sm:p-5 space-y-4 animate-scroll-reveal">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 flex-wrap">
                   <Scale className="w-4 h-4 tone-cinnabar" />
@@ -1663,11 +1663,11 @@ export function TarotPanel({
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs font-bold">
                   <span className="tone-cinnabar inline-flex items-center gap-1.5">
-                    <span className="inline-flex items-center justify-center w-4 h-4 rounded-full pill-cinnabar text-[10px] font-mono font-extrabold">A</span>
+                    <span className="inline-flex items-center justify-center w-4 h-4 rounded-full pill-cinnabar text-[10px] font-mono font-bold">A</span>
                     {liveChoiceComparison.optionALabel} · {liveChoiceComparison.optionAScore} 分
                   </span>
                   <span className="tone-indigo inline-flex items-center gap-1.5">
-                    <span className="inline-flex items-center justify-center w-4 h-4 rounded-full pill-indigo text-[10px] font-mono font-extrabold">B</span>
+                    <span className="inline-flex items-center justify-center w-4 h-4 rounded-full pill-indigo text-[10px] font-mono font-bold">B</span>
                     {liveChoiceComparison.optionBLabel} · {liveChoiceComparison.optionBScore} 分
                   </span>
                 </div>
@@ -1693,7 +1693,7 @@ export function TarotPanel({
                 <div className="surface-elevated rounded-xl p-3.5 border border-[var(--accent-cinnabar)]/30 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <div className="font-serif-editorial font-bold text-sm tone-cinnabar inline-flex items-center gap-1.5">
-                      <span className="inline-flex items-center justify-center w-5 h-5 rounded-full pill-cinnabar text-[11px] font-mono font-extrabold">A</span>
+                      <span className="inline-flex items-center justify-center w-5 h-5 rounded-full pill-cinnabar text-[11px] font-mono font-bold">A</span>
                       {liveChoiceComparison.optionALabel}
                     </div>
                     {remainingClarifiers > 0 && (
@@ -1721,7 +1721,7 @@ export function TarotPanel({
                 <div className="surface-elevated rounded-xl p-3.5 border border-[var(--accent-indigo)]/30 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <div className="font-serif-editorial font-bold text-sm tone-indigo inline-flex items-center gap-1.5">
-                      <span className="inline-flex items-center justify-center w-5 h-5 rounded-full pill-indigo text-[11px] font-mono font-extrabold">B</span>
+                      <span className="inline-flex items-center justify-center w-5 h-5 rounded-full pill-indigo text-[11px] font-mono font-bold">B</span>
                       {liveChoiceComparison.optionBLabel}
                     </div>
                     {remainingClarifiers > 0 && (
@@ -1767,7 +1767,7 @@ export function TarotPanel({
 
           {/* Active Card Deep Interpretation with Art Showcase & Motion Crossfade */}
           {activeCard && (
-            <section className="antique-frame rounded-2xl p-4 sm:p-5 overflow-hidden">
+            <section className="antique-frame rounded-xl p-4 sm:p-5 overflow-hidden">
               <AnimatePresence initial={false}>
                 <motion.div
                   key={`active-card-${activeCard.cardId}-${activeCard.positionIndex}`}
@@ -1788,7 +1788,7 @@ export function TarotPanel({
                         isReversed: activeCard.isReversed,
                       })
                     }
-                    className="w-36 md:w-full max-w-[186px] aspect-[2/3] rounded-2xl overflow-hidden border-2 border-[var(--accent-gold)]/75 shadow-xl relative group cursor-pointer focus:outline-none"
+                    className="w-36 md:w-full max-w-[186px] aspect-[2/3] rounded-2xl overflow-hidden border-2 border-[var(--accent-gold)]/75 relative group cursor-pointer focus:outline-none"
                     title="點擊放大鑑賞原畫"
                   >
                     <img
@@ -1894,7 +1894,7 @@ export function TarotPanel({
                               onClick={() => setCardInspectorTab(tk)}
                               className={`py-1.5 px-2 rounded-lg font-bold cursor-pointer transition-all truncate ${
                                 cardInspectorTab === tk
-                                  ? "btn-imperial shadow-xs"
+                                  ? "btn-imperial "
                                   : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                               }`}
                             >
@@ -2185,7 +2185,7 @@ export function TarotPanel({
 
           {/* Clean 4-Tab Master Reading Synthesis Desk (Zero Clutter, Zero Lineage Conflict!) */}
           {allFlipped && (
-            <section className="surface-card rounded-2xl p-4 sm:p-6 space-y-5 animate-scroll-reveal">
+            <section className="surface-card rounded-xl p-4 sm:p-6 space-y-5 animate-scroll-reveal">
               {/* Top Synthesis Header */}
               <div className="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b border-[var(--border-subtle)]">
                 <div>
@@ -2249,7 +2249,7 @@ export function TarotPanel({
                     onClick={() => setReadingTab(k)}
                     className={`min-h-[38px] px-2.5 py-1.5 rounded-lg font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
                       readingTab === k
-                        ? "btn-imperial shadow-xs"
+                        ? "btn-imperial "
                         : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                     }`}
                   >
@@ -2366,7 +2366,7 @@ export function TarotPanel({
                   )}
 
                   {/* 48-Hour Action Checklist */}
-                  <div className="rounded-2xl p-4 surface-elevated border border-[var(--border-subtle)] space-y-2.5">
+                  <div className="rounded-xl p-4 surface-elevated border border-[var(--border-subtle)] space-y-2.5">
                     <div className="text-xs font-bold tone-jade">
                       實戰行動指引（48 小時可驗證步驟・依主牌陣定調）
                     </div>
@@ -2381,7 +2381,7 @@ export function TarotPanel({
                   </div>
 
                   {/* Personal Tarot Reflection Journal (Auto-Saved per Reading) */}
-                  <div className="rounded-2xl p-4 surface-card border border-[var(--border-strong)]/60 text-xs leading-relaxed space-y-2.5">
+                  <div className="rounded-xl p-4 surface-card border border-[var(--border-strong)]/60 text-xs leading-relaxed space-y-2.5">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <div className="font-serif-editorial font-bold tone-cinnabar flex items-center gap-1.5">
                         <PenLine className="w-3.5 h-3.5" />
@@ -2446,7 +2446,7 @@ export function TarotPanel({
                   </div>
 
                   {/* Tier 1: Waite Original + Golden Dawn Single-Card Correspondences (Applies to ALL 10 Spreads!) */}
-                  <div className="rounded-2xl p-4 surface-elevated border border-[var(--border-subtle)] space-y-2.5">
+                  <div className="rounded-xl p-4 surface-elevated border border-[var(--border-subtle)] space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="font-serif-editorial font-bold text-sm tone-gold flex items-center gap-1.5">
                         <BookOpen className="w-4 h-4" />
@@ -2484,7 +2484,7 @@ export function TarotPanel({
                   </div>
 
                   {/* Tier 3: Book T Elemental Dignities (Strictly 3-card / Simple Cross / Two-Choice; calm explanation on others!) */}
-                  <div className="rounded-2xl p-4 antique-frame space-y-3">
+                  <div className="rounded-xl p-4 antique-frame space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <div className="font-serif-editorial font-bold text-sm tone-indigo flex items-center gap-1.5">
@@ -2561,7 +2561,7 @@ export function TarotPanel({
                   </div>
 
                   {/* Tier 4: Modern Whole-Spread Element Stats + Missing Elements + East-West Extension */}
-                  <div className="rounded-2xl p-4 surface-elevated border border-[var(--border-subtle)] space-y-3">
+                  <div className="rounded-xl p-4 surface-elevated border border-[var(--border-subtle)] space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="font-serif-editorial font-bold text-sm tone-gold">
                         層次四｜現代心理全陣元素統計 × 缺失平衡 × 東西五行延伸
@@ -2581,7 +2581,7 @@ export function TarotPanel({
                               <span className="font-bold">
                                 {el}象 · <span className="text-[10px] font-normal text-[var(--text-muted)]">{EL_ROLE[el]}</span>
                               </span>
-                              <span className="font-mono font-extrabold tone-gold">{count} 張</span>
+                              <span className="font-mono font-bold tone-gold">{count} 張</span>
                             </div>
                             <div className="h-1.5 rounded-full bar-track overflow-hidden">
                               <div
@@ -2719,7 +2719,7 @@ export function TarotPanel({
 
                   {/* Spread-Wide Visual Motif Echoes & Carl Jung Psychological Axis */}
                   {result.visualArchetypeSynthesis && (
-                    <div className="surface-elevated rounded-2xl p-4 space-y-3 border border-[var(--border-subtle)]">
+                    <div className="surface-elevated rounded-xl p-4 space-y-3 border border-[var(--border-subtle)]">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="font-bold tone-indigo flex items-center gap-1.5">
                           <Compass className="w-3.5 h-3.5" />
@@ -2779,7 +2779,7 @@ export function TarotPanel({
 
                   {/* 1-10 Minor Arcana Numerological Lifecycle Progression (King7D / julianduque inspired) */}
                   {result.numerologyProgression && (
-                    <div className="surface-elevated rounded-2xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
+                    <div className="surface-elevated rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="font-bold tone-gold">小牌 1–10 數字生命週期進程</div>
                         <span className="text-[10.5px] px-2.5 py-0.5 rounded-full pill-gold font-bold">
@@ -2837,7 +2837,7 @@ export function TarotPanel({
 
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
                     {result.shadowCard && (
-                      <div className="surface-elevated rounded-2xl p-3.5 border border-[var(--border-subtle)] flex items-start gap-3.5">
+                      <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] flex items-start gap-3.5">
                         <button
                           type="button"
                           onClick={() =>
@@ -2847,7 +2847,7 @@ export function TarotPanel({
                               subtitle: `牌底隱藏暗牌（低權重輔助背景）· ${result.shadowCard!.element}象`,
                             })
                           }
-                          className="w-16 sm:w-18 aspect-[2/3] rounded-xl overflow-hidden border border-[var(--border-strong)] shadow-sm shrink-0 cursor-pointer"
+                          className="w-16 sm:w-18 aspect-[2/3] rounded-xl overflow-hidden border border-[var(--border-strong)] shrink-0 cursor-pointer"
                         >
                           <img
                             src={getTarotArtworkPath(result.shadowCard.cardId)}
@@ -2858,7 +2858,7 @@ export function TarotPanel({
                         <div className="space-y-1 min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <span className="text-[10px] font-bold tone-indigo">牌底隱藏暗牌（Shadow Card）</span>
-                            <span className="text-[9.5px] px-1.5 py-0.5 rounded surface-card text-[var(--text-muted)]">
+                            <span className="text-[10.5px] px-1.5 py-0.5 rounded surface-card text-[var(--text-muted)]">
                               低權重 ≤15%
                             </span>
                           </div>
@@ -2874,7 +2874,7 @@ export function TarotPanel({
                     )}
 
                     {result.quintessenceCard && (
-                      <div className="surface-elevated rounded-2xl p-3.5 border border-[var(--border-subtle)] flex items-start gap-3.5">
+                      <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] flex items-start gap-3.5">
                         <button
                           type="button"
                           onClick={() =>
@@ -2884,7 +2884,7 @@ export function TarotPanel({
                               subtitle: `靈數精髓心法牌（Mary K. Greer 1984 縮算法 · 總數 ${result.quintessenceCard!.sumTotal}）`,
                             })
                           }
-                          className="w-16 sm:w-18 aspect-[2/3] rounded-xl overflow-hidden border border-[var(--border-strong)] shadow-sm shrink-0 cursor-pointer"
+                          className="w-16 sm:w-18 aspect-[2/3] rounded-xl overflow-hidden border border-[var(--border-strong)] shrink-0 cursor-pointer"
                         >
                           <img
                             src={getTarotArtworkPath(result.quintessenceCard.cardId)}
@@ -2895,7 +2895,7 @@ export function TarotPanel({
                         <div className="space-y-1 min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <span className="text-[10px] font-bold tone-gold">靈數精髓心法（Quintessence）</span>
-                            <span className="text-[9.5px] px-1.5 py-0.5 rounded surface-card text-[var(--text-muted)]">
+                            <span className="text-[10.5px] px-1.5 py-0.5 rounded surface-card text-[var(--text-muted)]">
                               Mary K. Greer・輔助心法
                             </span>
                           </div>
@@ -2966,7 +2966,7 @@ export function TarotPanel({
               >
                 <X className="w-5 h-5" />
               </button>
-              <div className="rounded-2xl overflow-hidden border-2 border-[#d6ae60] shadow-2xl bg-[#1a130d]">
+              <div className="rounded-2xl overflow-hidden border-2 border-[#d6ae60] bg-[#1a130d]">
                 <img
                   src={lightboxCard.src}
                   alt={lightboxCard.title}

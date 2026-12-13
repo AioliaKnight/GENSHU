@@ -24,7 +24,7 @@ export function QizhengAcgSection({
             onClick={() => setView("acg")}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
               view === "acg"
-                ? "surface-card text-[var(--text-main)] shadow-2xs border border-[var(--border-strong)]/60"
+                ? "surface-card text-[var(--text-main)] border border-[var(--border-strong)]/60"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
@@ -36,7 +36,7 @@ export function QizhengAcgSection({
             onClick={() => setView("qizheng")}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
               view === "qizheng"
-                ? "surface-card text-[var(--text-main)] shadow-2xs border border-[var(--border-strong)]/60"
+                ? "surface-card text-[var(--text-main)] border border-[var(--border-strong)]/60"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
@@ -51,7 +51,7 @@ export function QizhengAcgSection({
 
       {view === "acg" && astrocartography && (
         <div className="space-y-3.5">
-          <div className="surface-elevated rounded-2xl p-4 border border-[var(--border-subtle)] space-y-1.5">
+          <div className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-1.5">
             <div className="flex items-center gap-1.5 text-xs font-bold tone-indigo">
               <Compass className="w-3.5 h-3.5" />
               全球城市能量共振總覽
@@ -64,7 +64,7 @@ export function QizhengAcgSection({
               {astrocartography.topCities.map((c) => (
                 <div
                   key={`${c.city}-${c.planetZh}-${c.angle}`}
-                  className="surface-card rounded-2xl p-3.5 border border-[var(--border-subtle)] space-y-2"
+                  className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 min-w-0">
@@ -93,7 +93,7 @@ export function QizhengAcgSection({
             </div>
           )}
 
-          <div className="surface-card rounded-2xl p-3.5 border border-[var(--border-subtle)] space-y-2">
+          <div className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2">
             <div className="text-xs font-bold text-[var(--text-main)]">六大行星本命天頂線（MC）經度速查</div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {astrocartography.lines.map((ln) => (
@@ -113,7 +113,7 @@ export function QizhengAcgSection({
 
       {view === "qizheng" && qizhengSiyu && (
         <div className="space-y-3.5">
-          <div className="surface-elevated rounded-2xl p-4 border border-[var(--border-subtle)] space-y-2">
+          <div className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 tone-gold" />

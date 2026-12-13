@@ -236,7 +236,7 @@ export function MobileBottomNav({
             role="dialog"
             aria-modal="true"
             aria-label="天機玄樞四層全站導覽"
-            className="relative z-10 max-h-[82dvh] rounded-t-3xl bg-[var(--bg-card)] border-t border-[var(--border-strong)] shadow-2xl flex flex-col overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))]"
+            className="relative z-10 max-h-[82dvh] rounded-t-3xl bg-[var(--bg-card)] border-t border-[var(--border-strong)] flex flex-col overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))]"
           >
             {/* Drag Handle & Header */}
             <div className="pt-2.5 pb-2.5 px-5 border-b border-[var(--border-subtle)] flex flex-col items-center">
@@ -287,7 +287,7 @@ export function MobileBottomNav({
                           onClick={() => navigateTo(item.key)}
                           className={`text-left rounded-2xl p-3 border transition-colors cursor-pointer touch-manipulation active:scale-[0.97] flex items-start gap-2.5 min-h-[60px] ${
                             active
-                              ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)]/45 shadow-xs"
+                              ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)]/45 "
                               : "surface-elevated border-[var(--border-subtle)]"
                           }`}
                         >
@@ -336,7 +336,7 @@ export function MobileBottomNav({
                 aria-current={active ? "page" : undefined}
                 onClick={() => navigateTo(key)}
                 className={`relative flex flex-col items-center justify-center min-h-[50px] py-1 rounded-2xl gap-1 transition-colors cursor-pointer touch-manipulation active:scale-95 ${
-                  active ? "tone-cinnabar font-extrabold" : "text-[var(--text-muted)]"
+                  active ? "tone-cinnabar font-bold" : "text-[var(--text-muted)]"
                 }`}
               >
                 {active && (
@@ -370,7 +370,7 @@ export function MobileBottomNav({
             aria-haspopup="dialog"
             onClick={() => setSheetOpen((v) => !v)}
             className={`relative flex flex-col items-center justify-center min-h-[50px] py-1 rounded-2xl gap-1 transition-colors cursor-pointer touch-manipulation active:scale-95 ${
-              isMoreActive ? "tone-cinnabar font-extrabold" : "text-[var(--text-muted)]"
+              isMoreActive ? "tone-cinnabar font-bold" : "text-[var(--text-muted)]"
             }`}
           >
             {isMoreActive && (

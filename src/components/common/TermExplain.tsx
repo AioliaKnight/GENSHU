@@ -74,7 +74,7 @@ export function TermExplain({
               <span className="tag-slip pill-cinnabar text-[10px] font-bold shrink-0">
                 {entry.category}
               </span>
-              <h4 className="font-serif-editorial font-extrabold text-sm truncate">{entry.term}</h4>
+              <h4 className="font-serif-editorial font-bold text-sm truncate">{entry.term}</h4>
             </div>
             <Popover.Close asChild>
               <button

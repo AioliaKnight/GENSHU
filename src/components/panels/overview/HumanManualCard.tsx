@@ -60,7 +60,7 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
   return (
     <section
       aria-label="人類原廠使用說明書"
-      className="relative antique-frame archival-corner-frame rounded-2xl p-4 sm:p-6 space-y-4 overflow-hidden"
+      className="relative antique-frame archival-corner-frame rounded-xl p-5 sm:p-6 space-y-4 overflow-hidden"
     >
       <CelestialArchivalBackdrop />
       {/* Editorial Manual Header */}
@@ -70,12 +70,12 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
             <span className="editorial-eyebrow">
               01 · HUMAN OPERATING MANUAL
             </span>
-            <span className="text-[11px] text-[var(--text-muted)] font-medium">
+            <span className="type-meta">
               {BRAND_IDENTITY.zhName}・科學曆法 × 古典原典出廠規格書
             </span>
           </div>
-          <h3 className="font-serif-editorial text-base sm:text-xl font-extrabold tracking-[0.04em] text-[var(--text-main)]">
-            {displayName} 的「<TermExplain term="人類原廠使用說明書" className="font-extrabold" />」
+          <h3 className="type-heading text-lg sm:text-xl">
+            {displayName} 的「<TermExplain term="人類原廠使用說明書" className="font-bold" />」
           </h3>
           <ArchivalSpecStamp code="MODEL" label={modelCode} />
         </div>
@@ -84,7 +84,7 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
           <button
             type="button"
             onClick={() => onJumpTab("cross")}
-            className="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-bold text-[var(--text-main)] cursor-pointer shrink-0 active:scale-95"
+            className="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md btn-secondary text-xs font-semibold cursor-pointer shrink-0 active:scale-95"
           >
             <GitCompare className="w-3.5 h-3.5 tone-indigo" />
             深入東西十脈論證
@@ -93,20 +93,20 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
         )}
       </div>
 
-      {/* 4 Factory Spec Modules */}
-      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-3">
+      {/* 4 Factory Spec Modules — Kyoto Editorial 2x2 Hairline Grid (Zero Box-in-Box Clutter) */}
+      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 border-b border-[var(--border-subtle)] divide-y md:divide-y-0">
         {/* 1. Core Hardware */}
-        <div className="surface-elevated rounded-xl p-3.5 sm:p-4 space-y-1.5 border border-[var(--border-subtle)]">
+        <div className="py-3.5 md:pr-5 md:pb-4 md:border-b md:border-r border-[var(--border-subtle)] space-y-1.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-bold tone-gold flex items-center gap-1.5">
+            <span className="type-label tone-gold flex items-center gap-1.5">
               <Cpu className="w-3.5 h-3.5" />
               01 · 出廠硬體規格（核心天賦）
             </span>
-            <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+            <span className="tag-neutral font-mono">
               {bazi.dayMaster.strengthLabel}
             </span>
           </div>
-          <p className="text-xs sm:text-[13px] text-[var(--text-main)]/90 leading-relaxed">
+          <p className="type-body text-[13.5px] leading-[1.82]">
             你的底層架構是「{masterSynthesis.archetypeTitle}」。日主{bazi.dayMaster.gan}
             {bazi.dayMaster.element}結合紫微「{mingStars}」與太陽{natalChart.sunSign}
             ，天生最順手的啟動方式是「{humanDesign.strategy}」，以{humanDesign.authority}做最終校準。
@@ -114,35 +114,35 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
         </div>
 
         {/* 2. Optimal Operating Environment */}
-        <div className="surface-elevated rounded-xl p-3.5 sm:p-4 space-y-1.5 border border-[var(--border-subtle)]">
+        <div className="py-3.5 md:pl-5 md:pb-4 md:border-b border-[var(--border-subtle)] space-y-1.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-bold tone-jade flex items-center gap-1.5">
+            <span className="type-label tone-jade flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5" />
               02 · 最佳運行環境（省力設定）
             </span>
-            <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+            <span className="tag-neutral font-mono">
               喜用 {bazi.dayMaster.xiYong.join("・")}
             </span>
           </div>
-          <p className="text-xs sm:text-[13px] text-[var(--text-main)]/90 leading-relaxed">
+          <p className="type-body text-[13.5px] leading-[1.82]">
             {optimalEnvSummary}
           </p>
         </div>
 
         {/* 3. Troubleshooting / Overheat Warning */}
-        <div className="surface-elevated rounded-xl p-3.5 sm:p-4 space-y-1.5 border border-[var(--border-subtle)]">
+        <div className="py-3.5 md:pr-5 md:pt-4 md:border-r border-[var(--border-subtle)] space-y-1.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-bold tone-cinnabar flex items-center gap-1.5">
+            <span className="type-label tone-cinnabar flex items-center gap-1.5">
               <ShieldAlert className="w-3.5 h-3.5" />
               03 · 過熱警訊與排錯（盲點覺察）
             </span>
             {lowestDim && (
-              <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+              <span className="tag-neutral font-mono">
                 留意：{lowestDim.dimension}
               </span>
             )}
           </div>
-          <p className="text-xs sm:text-[13px] text-[var(--text-main)]/90 leading-relaxed">
+          <p className="type-body text-[13.5px] leading-[1.82]">
             當偏離原廠節奏時，容易落入「{humanDesign.notSelf}」訊號
             {lowestDim ? `，特別在「${lowestDim.dimension}（${Math.round(getScore(lowestDim))}分）」維度需設停損邊界` : ""}
             。感到卡關時先回到忌神避雷（少碰過度{bazi.dayMaster.jiShen.join("、")}的消耗場景），再做決策。
@@ -150,26 +150,26 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
         </div>
 
         {/* 4. East-West Convergence & Contradiction Dialectics */}
-        <div className="surface-elevated rounded-xl p-3.5 sm:p-4 space-y-1.5 border border-[var(--border-subtle)]">
+        <div className="py-3.5 md:pl-5 md:pt-4 space-y-1.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-bold tone-indigo flex items-center gap-1.5">
+            <span className="type-label tone-indigo flex items-center gap-1.5">
               <Layers className="w-3.5 h-3.5" />
               04 · 東西共通 × 矛盾修煉題
             </span>
-            <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+            <span className="tag-neutral font-mono">
               同頻 {crossVerification.eastWestDimSyncScore ?? crossVerification.overallResonanceScore}%
             </span>
           </div>
-          <div className="text-xs sm:text-[13px] text-[var(--text-main)]/90 leading-relaxed space-y-1">
+          <div className="type-body text-[13.5px] leading-[1.82] space-y-1">
             {mostAligned && (
               <p>
-                <strong className="tone-jade">共通確信：</strong>「{mostAligned.dimension}」東西五脈高度一致（東{" "}
+                <strong className="tone-jade font-semibold">共通確信：</strong>「{mostAligned.dimension}」東西五脈高度一致（東{" "}
                 {Math.round(getEast(mostAligned))} vs 西 {Math.round(getWest(mostAligned))}，差僅 {alignedGap} 分），是可放心押注的原廠強項。
               </p>
             )}
             {mostDivergent && (
               <p>
-                <strong className="tone-ochre">矛盾辯證：</strong>「{mostDivergent.dimension}」東西視角張力最大（東{" "}
+                <strong className="tone-ochre font-semibold">矛盾辯證：</strong>「{mostDivergent.dimension}」東西視角張力最大（東{" "}
                 {Math.round(getEast(mostDivergent))} vs 西 {Math.round(getWest(mostDivergent))}，差 {divergentGap} 分）——外在結構與內在心理需求並存，正是你運用自由意志提升心靈層次的修煉場。
               </p>
             )}
@@ -178,10 +178,10 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
       </div>
 
       {/* Subtle Philosophy Footer Note */}
-      <div className="flex items-start gap-2 text-[11.5px] text-[var(--text-muted)] bg-[var(--bg-card-elevated)]/65 rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)]">
+      <div className="relative z-10 flex items-start gap-2 type-meta leading-relaxed pt-0.5">
         <Sparkles className="w-3.5 h-3.5 tone-gold shrink-0 mt-0.5" />
-        <p className="leading-relaxed">
-          <strong className="text-[var(--text-main)]">閱讀心法：</strong>
+        <p>
+          <strong className="text-[var(--text-main)] font-semibold">閱讀心法：</strong>
           命盤標示的是出廠時的傾向與摩擦力，而非無法改變的結局；看懂東西方體系的共鳴與矛盾，你就能從「被慣性推著走」進階到「有意識地使用自己」。
         </p>
       </div>

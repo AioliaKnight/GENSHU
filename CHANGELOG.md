@@ -2,6 +2,11 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [2026-12-13] — 全站品牌 CIS v1.2 深度精修（四階素箋標籤 × 五階字級 × 零色票殘影 × 延伸載體全面閉環）
+- **單一礦物色源與五階字體／四階標籤系統（`src/lib/palette.ts` + `globals.css` + `EditorialPrimitives.tsx`）**：建立 `GENSHU_PALETTE` 與 `MINERAL_ELEMENT_SWATCH` 單一色票真源；將全站 `pill-*` 柔化為 6% 礦物輕染與 24% 極細邊框，新增 Tier 0 素箋中性書簽 `.tag-neutral`、清晰獨立的扁平次要按鈕 `.btn-secondary`、底線頁籤 `.tab-underline-bar`，以及五階出版級字體（`.type-display` / `.type-heading` / `.type-body` / `.type-label` / `.type-meta`），並移除重複之 `.editorial-prose` 宣告。
+- **對外品牌載體與 PWA 圖示 100% 閉環**：以 `GENSHU` 礦物古色與扁平圓相太極向量重繪 [shareCardRenderer.ts](src/lib/engines/shareCardRenderer.ts)、[DestinyShareCardModal.tsx](src/components/common/DestinyShareCardModal.tsx)、[PersonalDossierPanel.tsx](src/components/panels/PersonalDossierPanel.tsx) 命格印卡、[reportExporter.ts](src/lib/reportExporter.ts)、[ProWorkbenchBar.tsx](src/components/common/ProWorkbenchBar.tsx)、[OnboardingGuide.tsx](src/components/common/OnboardingGuide.tsx)、[offline.html](public/offline.html) 與全新京都藍染圓相太極 PWA 圖示（`icon-512.png` / `icon-192.png` / `apple-touch-icon.png`）。
+- **全站 50 檔去陰影、降字重、去盒中盒與零彩虹色票漂移**：首屏 `MasterOverviewPanel` 徹底分離按鈕與狀態標籤、`HumanManualCard` 改採京都 2×2 細線格線消滅盒中盒；全站清除最後 39 處硬編碼 Tailwind 彩虹色票（`BindruneStudio` / `KabbalahTree*`）、移除 133 處殘留 `shadow-*`、收斂 188 處 `font-extrabold` 至清雅 `font-bold`、消除 141 處 `<10px` 微字與 219 處浮腫大圓角；同步擴充 Test #35 鎖定全站 CIS 不變量（`35/35` 全數通過）。
+
 ## [2026-12-13] — `GENSHU · 天機玄樞` 礦物古色扁平 CIS v1.1（《素絹青墨》×《玄青黛夜》）
 - **高質感礦物古色體系升級（`globals.css` + `BRAND_CIS.md` + `brand.ts`）**：回應純黑白過於單調之視覺反饋，在維持「100% 扁平、零厚重陰影、侘寂留白」前提下，導入京都藍染與宋代名窯礦物色系——**陽・素絹青墨**（溫潤和紙 `#f2ece1` × 青松墨 `#1e242b` × 京都藍染勝色主鈕 `#233b4d` × 汝窯天青 `#2a685c` × 赤銅古金 `#946b2d` × 柿渋赤朱 `#a63a2b`）與 **陰・玄青黛夜**（深靛夜墨 `#0e1318` × 深靛硯台 `#141b22` × 霧面月光枯金主鈕 `#c89d54` × 秘色天青 `#5eb8a2` × 珊瑚赤朱 `#de7360`）。
 - **扁平古風細節精雕（`BrandEmblem.tsx` + `TaijiThemeToggle.tsx` + `AppDialog.tsx` + `MasterOverviewPanel.tsx` + `opengraph-image.tsx`）**：升級圓相太極標誌為藍染勝色／霧面枯金太極雙態印章；以京都線裝「三段扁平礦物色帶」（赤朱／赤銅金／天青）取代彈窗與章節單色細線；為飛白水墨底圖加入青松墨（日間）與暖枯金（夜間）微染濾鏡；將總論豎排卷次章改為柿渋赤朱藏書落款，並同步翻新 OpenGraph 圖卡、PWA 主題色與 `layout.tsx`。

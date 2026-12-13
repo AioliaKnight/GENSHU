@@ -55,7 +55,7 @@ export function MonthlyDetailModalBody({ item }: { item: MonthlyDetailData }) {
   return (
     <div className="p-5 space-y-4">
       {/* Top Telemetry Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 surface-elevated rounded-2xl p-4 border border-[var(--border-subtle)]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 surface-elevated rounded-xl p-4 border border-[var(--border-subtle)]">
         <div className="space-y-1.5 min-w-0">
           <div className="flex items-center gap-1.5 flex-wrap">
             <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${tonePill}`}>
@@ -88,7 +88,7 @@ export function MonthlyDetailModalBody({ item }: { item: MonthlyDetailData }) {
         </div>
         <div className="surface-card rounded-xl px-4 py-2 text-left sm:text-center shrink-0 border border-[var(--border-subtle)]">
           <div className="text-[10px] text-[var(--text-muted)]">月度綜合指數</div>
-          <div className="text-2xl font-mono font-extrabold tone-cinnabar leading-none mt-0.5">
+          <div className="text-2xl font-mono font-bold tone-cinnabar leading-none mt-0.5">
             {item.score}
             <span className="text-xs font-normal text-[var(--text-muted)]">/100</span>
           </div>
@@ -107,7 +107,7 @@ export function MonthlyDetailModalBody({ item }: { item: MonthlyDetailData }) {
               >
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="font-bold text-[var(--text-muted)]">{lbl}</span>
-                  <span className="font-mono font-extrabold" style={{ color: barColor }}>
+                  <span className="font-mono font-bold" style={{ color: barColor }}>
                     {val}
                   </span>
                 </div>

@@ -237,7 +237,7 @@ export function PwaInstallBanner() {
     <div className="space-y-2 no-print">
       {/* Live Offline Status Pill */}
       {isOffline && (
-        <div className="surface-card rounded-2xl px-3.5 py-2.5 border border-[var(--accent-gold)]/55 flex items-center justify-between gap-2 text-xs">
+        <div className="surface-card rounded-xl px-3.5 py-2.5 border border-[var(--accent-gold)]/55 flex items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2 min-w-0">
             <span className="w-7 h-7 rounded-lg pill-gold flex items-center justify-center shrink-0">
               <WifiOff className="w-3.5 h-3.5" />
@@ -254,7 +254,7 @@ export function PwaInstallBanner() {
 
       {/* Live Service Worker Update Ready Bar */}
       {updateWaiting && (
-        <div className="antique-frame rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+        <div className="antique-frame rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2 min-w-0">
             <span className="w-7 h-7 rounded-lg pill-jade flex items-center justify-center shrink-0">
               <RefreshCw className="w-3.5 h-3.5" />
@@ -275,7 +275,7 @@ export function PwaInstallBanner() {
 
       {/* Smart Device-Aware Install Prompt */}
       {showInstallCard && (
-        <div className="surface-card rounded-2xl px-3.5 py-2.5 border border-[var(--accent-gold)]/40 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 min-w-0">
+        <div className="surface-card rounded-xl px-3.5 py-2.5 border border-[var(--accent-gold)]/40 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 min-w-0">
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
             <div className="w-8 h-8 rounded-xl pill-gold flex items-center justify-center shrink-0">
               {isDesktop ? (
@@ -348,7 +348,7 @@ export function PwaInstallBanner() {
               key={item.step}
               className="flex items-start gap-3 surface-elevated rounded-xl p-3 border border-[var(--border-subtle)]"
             >
-              <span className="font-mono text-xs font-extrabold px-2 py-0.5 rounded-lg pill-cinnabar shrink-0">
+              <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-lg pill-cinnabar shrink-0">
                 {item.step}
               </span>
               <div>

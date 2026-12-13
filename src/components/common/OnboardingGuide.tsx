@@ -53,7 +53,7 @@ export function OnboardingWelcomeBanner({
   return (
     <section
       aria-label="快速開始導覽"
-      className="antique-frame rounded-2xl px-3.5 py-3 sm:px-4 sm:py-3.5 space-y-2.5 no-print"
+      className="antique-frame rounded-xl px-3.5 py-3 sm:px-4 sm:py-3.5 space-y-2.5 no-print"
     >
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
@@ -269,7 +269,7 @@ const TOUR_STEPS = [
       `面對具體問題隨時可用 78 張偉特塔羅、京房六爻、奇門遁甲與三脈合盤；側欄更可一鍵切換「白話探索」與「專業工作台」，並隨時以 ⌘K 檢索 ${KB_MANIFEST.dbFileCount} 座原典庫。`,
     bullets: [
       "「專業工作台」提供客戶命造 CRM、四參合共識徽章、Markdown／JSON 商業命書、AI 防幻覺 Prompt 與 MCP 2026 規格複製。",
-      "右上角可隨時切換「月白宣紙（日）」與「玄玉夜覽（夜）」護眼模式，也支援手機／電腦安裝為獨立 PWA App。",
+      "右上角太極開關可隨時切換「陽・素絹青墨」與「陰・玄青黛夜」雙色主題，也支援手機／電腦安裝為獨立 PWA App。",
     ],
     showInteractiveDemo: false,
     actionLabel: "完成導覽，開始探索",
@@ -332,7 +332,7 @@ export function OnboardingTourDialog({
             onClick={() => setMode("intent")}
             className={`py-2 px-3 rounded-xl font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
               mode === "intent"
-                ? "btn-imperial shadow-xs"
+                ? "btn-imperial "
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
@@ -346,7 +346,7 @@ export function OnboardingTourDialog({
             onClick={() => setMode("tour")}
             className={`py-2 px-3 rounded-xl font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
               mode === "tour"
-                ? "btn-imperial shadow-xs"
+                ? "btn-imperial "
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
@@ -409,7 +409,7 @@ export function OnboardingTourDialog({
             </div>
 
             {/* Interactive Jargon Teaser Strip */}
-            <div className="surface-elevated rounded-2xl p-3.5 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2">
+            <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2">
               <div className="space-y-1.5">
                 <div className="text-[11px] font-bold tone-indigo flex items-center gap-1.5">
                   <HelpCircle className="w-3.5 h-3.5" />
@@ -529,7 +529,7 @@ export function OnboardingTourDialog({
               <button
                 type="button"
                 onClick={handleAction}
-                className="px-4 py-2 rounded-xl btn-imperial font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
+                className="px-4 py-2 rounded-xl btn-imperial font-bold inline-flex items-center gap-1.5 cursor-pointer "
               >
                 {current.actionLabel}
                 <ArrowRight className="w-3.5 h-3.5" />

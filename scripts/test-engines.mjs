@@ -1163,6 +1163,7 @@ await test("35. GENSHU Flat Wabi-Sabi CIS, Taiji Polarity, Unified AppDialog & P
 
   for (const requiredArtFile of [
     "BRAND_CIS.md",
+    "src/lib/palette.ts",
     "src/components/common/BrandEmblem.tsx",
     "src/components/common/TaijiThemeToggle.tsx",
     "src/components/common/EditorialPrimitives.tsx",
@@ -1209,11 +1210,16 @@ await test("35. GENSHU Flat Wabi-Sabi CIS, Taiji Polarity, Unified AppDialog & P
     assert.equal(src.includes("createPortal"), false, `${modalFile} must not hand-roll createPortal overlays`);
   }
 
-  // Verify Flat Wabi-Sabi & Taiji Polarity CSS tokens exist
+  // Verify Flat Wabi-Sabi, 4-Tier Tag & 5-Tier Typography CSS tokens exist
   const cssSrc = fs.readFileSync("src/app/globals.css", "utf-8");
   for (const token of [
     "--shadow-card: none",
     ".vertical-seal-tag",
+    ".tag-neutral",
+    ".btn-secondary",
+    ".type-display",
+    ".type-heading",
+    ".type-body",
     "mix-blend-mode: multiply",
     "mix-blend-mode: screen",
     ".gallery-stage-dark",
@@ -1221,6 +1227,18 @@ await test("35. GENSHU Flat Wabi-Sabi CIS, Taiji Polarity, Unified AppDialog & P
     ".editorial-eyebrow",
   ]) {
     assert.ok(cssSrc.includes(token), `globals.css must define GENSHU flat CIS token: ${token}`);
+  }
+
+  // Verify external brand touchpoints carry GENSHU (no stale MingLi Studio brand drift)
+  for (const touchpoint of [
+    "src/lib/engines/shareCardRenderer.ts",
+    "src/components/common/DestinyShareCardModal.tsx",
+    "src/lib/reportExporter.ts",
+    "public/offline.html",
+  ]) {
+    const src = fs.readFileSync(touchpoint, "utf-8");
+    assert.ok(src.includes("GENSHU"), `${touchpoint} must carry official GENSHU brand identity`);
+    assert.equal(src.includes("MingLi Studio"), false, `${touchpoint} must not contain stale MingLi Studio label`);
   }
 
   // Verify BrandEmblem & CelestialArchivalBackdrop are anchored across Shell, Hero & 404
@@ -1234,12 +1252,15 @@ await test("35. GENSHU Flat Wabi-Sabi CIS, Taiji Polarity, Unified AppDialog & P
     assert.ok(src.includes("BrandEmblem"), `${brandHost} must render unified BrandEmblem`);
   }
 
-  // Verify purged panels contain zero hardcoded emerald/amber/rose color drift
-  const driftRe = /\b(bg|text|border)-(emerald|amber|rose)-[0-9]{2,3}\b/;
+  // Verify purged panels contain zero hardcoded Tailwind rainbow hue drift
+  const driftRe = /\b(bg|text|border)-(emerald|amber|rose|violet|sky|slate)-[0-9]{2,3}\b/;
   for (const cleanPanel of [
     "src/components/panels/RunesPanel.tsx",
     "src/components/panels/LiuYaoPanel.tsx",
     "src/components/panels/FengShuiLuopan.tsx",
+    "src/components/panels/BindruneStudio.tsx",
+    "src/components/panels/KabbalahTreeVisualizer.tsx",
+    "src/components/panels/KabbalahTree3DCanvas.tsx",
   ]) {
     const src = fs.readFileSync(cleanPanel, "utf-8");
     assert.equal(driftRe.test(src), false, `${cleanPanel} must use semantic mineral pigment tokens instead of hardcoded Tailwind hues`);

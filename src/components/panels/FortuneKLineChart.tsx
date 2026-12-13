@@ -84,7 +84,7 @@ export function FortuneKLineChart({
         ]}
         onUpgradeClick={onUpgradeClick}
       >
-        <div className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div className="surface-card rounded-xl p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="font-bold flex items-center gap-2 text-sm sm:text-base">
@@ -309,7 +309,7 @@ export function FortuneKLineChart({
               ].map(([lbl, val, isClose]) => (
                 <div key={lbl as string} className="surface-elevated rounded-xl py-2.5 px-2 border border-[var(--border-subtle)]">
                   <div className="text-[10px] text-[var(--text-muted)]">{lbl as string}</div>
-                  <div className={`text-lg font-extrabold mt-0.5 ${isClose ? "tone-cinnabar" : ""}`}>
+                  <div className={`text-lg font-bold mt-0.5 ${isClose ? "tone-cinnabar" : ""}`}>
                     {val as number}
                   </div>
                 </div>

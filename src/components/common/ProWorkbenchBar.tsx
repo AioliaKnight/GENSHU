@@ -102,7 +102,7 @@ export function ProWorkbenchBar({
     }
     const payload = {
       exportedAt: new Date().toISOString(),
-      studioSignature: studioSignature || "天機玄樞 MingLi Studio",
+      studioSignature: studioSignature || "GENSHU · 天機玄樞",
       practitionerNote: clientNote || "",
       analysis: data,
     };
@@ -129,7 +129,7 @@ export function ProWorkbenchBar({
         </div>
       )}
 
-      <section className="antique-frame rounded-2xl p-3.5 sm:p-4 space-y-3 no-print border-[var(--accent-cyan)]/45">
+      <section className="antique-frame rounded-xl p-3.5 sm:p-4 space-y-3 no-print border-[var(--accent-cyan)]/45">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2 flex-wrap min-w-0">
             <span className="tag-verdict pill-indigo">
@@ -190,7 +190,7 @@ export function ProWorkbenchBar({
             >
               <FileCode2 className="w-3.5 h-3.5" />
               JSON
-              {!canExportPro && <span className="text-[9px] opacity-80">Master</span>}
+              {!canExportPro && <span className="text-[10.5px] opacity-80">Master</span>}
             </button>
 
             <button

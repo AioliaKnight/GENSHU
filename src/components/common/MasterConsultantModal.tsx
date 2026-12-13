@@ -197,7 +197,7 @@ export function MasterConsultantModal({
                   {t.text}
                 </div>
               ) : (
-                <div className="max-w-[95%] surface-elevated rounded-2xl rounded-tl-sm p-4 space-y-2.5 border border-[var(--border-subtle)]">
+                <div className="max-w-[95%] surface-elevated rounded-xl rounded-tl-sm p-4 space-y-2.5 border border-[var(--border-subtle)]">
                   {t.topicLabel && (
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-[10.5px] px-2 py-0.5 rounded-full pill-cinnabar font-bold">
@@ -268,7 +268,7 @@ export function MasterConsultantModal({
             <button
               type="button"
               onClick={onUpgradeClick}
-              className="w-full py-2.5 px-4 rounded-xl btn-imperial text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-xl btn-imperial text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Crown className="w-4 h-4" />
               免費 3 次額度已用完，升級 Pro 解鎖無限一對一命盤問事
@@ -288,7 +288,7 @@ export function MasterConsultantModal({
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
-                className="px-4 py-2.5 rounded-xl btn-imperial text-xs font-extrabold flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                className="px-4 py-2.5 rounded-xl btn-imperial text-xs font-bold flex items-center gap-1 cursor-pointer disabled:opacity-50"
               >
                 <Send className="w-3.5 h-3.5" />
                 提問

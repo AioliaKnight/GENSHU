@@ -216,7 +216,7 @@ export function WuXingSynergyWheel({
   const missingXi = xiYong.filter((el) => nameUnits[el] === 0);
 
   return (
-    <section className="antique-frame rounded-2xl p-5 sm:p-6 space-y-5">
+    <section className="antique-frame rounded-xl p-5 sm:p-6 space-y-5">
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]">
         <div>
@@ -264,7 +264,7 @@ export function WuXingSynergyWheel({
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-center">
         {/* Left: Interactive Animated SVG WuXing Pentagram Wheel */}
-        <div className="xl:col-span-5 surface-elevated rounded-2xl p-4 flex flex-col items-center justify-center space-y-2 border border-[var(--border-subtle)]">
+        <div className="xl:col-span-5 surface-elevated rounded-xl p-4 flex flex-col items-center justify-center space-y-2 border border-[var(--border-subtle)]">
           <svg
             viewBox={`0 0 ${size} ${size}`}
             className="w-full max-w-[300px] h-auto select-none"
@@ -450,12 +450,12 @@ export function WuXingSynergyWheel({
                   onClick={() => setActiveEl(el)}
                   className={`py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer active:scale-95 flex flex-col items-center leading-tight ${
                     isSel
-                      ? "btn-imperial border-transparent shadow-xs"
+                      ? "btn-imperial border-transparent "
                       : "surface-card border-[var(--border-subtle)] text-[var(--text-main)]"
                   }`}
                 >
                   <span>{el}</span>
-                  <span className={`text-[9px] font-mono ${isSel ? "opacity-90" : isXi ? "tone-jade" : "text-[var(--text-muted)]"}`}>
+                  <span className={`text-[10.5px] font-mono ${isSel ? "opacity-90" : isXi ? "tone-jade" : "text-[var(--text-muted)]"}`}>
                     {bazi.elements[el].pct}%{isXi ? "★" : ""}
                   </span>
                 </button>
@@ -497,7 +497,7 @@ export function WuXingSynergyWheel({
                 onClick={() => setSubTab(k)}
                 className={`min-h-[36px] px-2.5 py-1.5 rounded-lg font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
                   subTab === k
-                    ? "btn-imperial shadow-xs"
+                    ? "btn-imperial "
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                 }`}
               >
@@ -519,7 +519,7 @@ export function WuXingSynergyWheel({
               {/* SUB-TAB 1: BaZi × Nameology Synergy & Before/After Bars */}
               {subTab === "synergy" && (
                 <>
-                  <div className="surface-card rounded-2xl p-4 space-y-2.5 border border-[var(--border-strong)]/70">
+                  <div className="surface-card rounded-xl p-4 space-y-2.5 border border-[var(--border-strong)]/70">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span className={`px-2.5 py-0.5 rounded-lg font-serif-editorial font-bold text-base ${activeMeta.bgPill}`}>
@@ -559,7 +559,7 @@ export function WuXingSynergyWheel({
                   </div>
 
                   {/* 5-Element Before (BaZi) -> After (BaZi + Nameology) Comparison Bars */}
-                  <div className="surface-elevated rounded-2xl p-4 space-y-2.5">
+                  <div className="surface-elevated rounded-xl p-4 space-y-2.5">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-serif-editorial font-bold flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5 tone-gold" />
@@ -584,16 +584,16 @@ export function WuXingSynergyWheel({
                             onClick={() => setActiveEl(el)}
                             className={`w-full text-left rounded-xl px-3 py-2 transition-all cursor-pointer border ${
                               isSelected
-                                ? "surface-card border-[var(--accent-gold)] shadow-sm"
+                                ? "surface-card border-[var(--accent-gold)] "
                                 : "border-transparent hover:bg-[var(--bg-card)]/60"
                             }`}
                           >
                             <div className="flex items-center justify-between gap-2 text-xs mb-1">
                               <div className="flex items-center gap-1.5 flex-wrap">
                                 <span className="font-bold">{el}</span>
-                                {isXi && <span className="text-[9.5px] px-1.5 py-0.2 rounded pill-jade font-bold">喜用</span>}
+                                {isXi && <span className="text-[10.5px] px-1.5 py-0.2 rounded pill-jade font-bold">喜用</span>}
                                 {jiShen.includes(el) && (
-                                  <span className="text-[9.5px] px-1.5 py-0.2 rounded pill-cinnabar font-bold">忌神</span>
+                                  <span className="text-[10.5px] px-1.5 py-0.2 rounded pill-cinnabar font-bold">忌神</span>
                                 )}
                                 <span className="text-[10.5px] text-[var(--text-muted)]">
                                   {units > 0
@@ -640,7 +640,7 @@ export function WuXingSynergyWheel({
               {/* SUB-TAB 2: TongGuan (通關) & One-Pot Balance Diagnosis */}
               {subTab === "tongguan" && (
                 <div className="space-y-3 text-xs">
-                  <div className="surface-card rounded-2xl p-4 border border-[var(--accent-gold)]/45 space-y-2.5">
+                  <div className="surface-card rounded-xl p-4 border border-[var(--accent-gold)]/45 space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-serif-editorial font-bold text-sm tone-cinnabar">
                         ✦ {tongGuan.headline}
@@ -666,7 +666,7 @@ export function WuXingSynergyWheel({
                   </div>
 
                   {/* Four Pillars NaYin Five Elements Ribbon */}
-                  <div className="surface-elevated rounded-2xl p-3.5 space-y-2">
+                  <div className="surface-elevated rounded-xl p-3.5 space-y-2">
                     <div className="font-bold text-[11.5px] text-[var(--text-muted)]">四柱納音五行共振（年／月／日／時）</div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                       {bazi.pillars.map((p) => (
@@ -683,7 +683,7 @@ export function WuXingSynergyWheel({
               {/* SUB-TAB 3: 《黃帝內經》TCM Five-Organ & Meridian Wellness */}
               {subTab === "tcm" && (
                 <div className="space-y-3 text-xs">
-                  <div className="surface-card rounded-2xl p-4 border border-[var(--border-strong)]/60 space-y-3">
+                  <div className="surface-card rounded-xl p-4 border border-[var(--border-strong)]/60 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span className={`px-2.5 py-0.5 rounded-lg font-serif-editorial font-bold text-sm ${activeMeta.bgPill}`}>
@@ -748,7 +748,7 @@ export function WuXingSynergyWheel({
               {/* SUB-TAB 4: Modern Career Tracks, Color Swatches & Environmental Remediation */}
               {subTab === "career" && (
                 <div className="space-y-3 text-xs">
-                  <div className="surface-card rounded-2xl p-4 border border-[var(--border-strong)]/60 space-y-3">
+                  <div className="surface-card rounded-xl p-4 border border-[var(--border-strong)]/60 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span className={`px-2.5 py-0.5 rounded-lg font-serif-editorial font-bold text-sm ${activeMeta.bgPill}`}>

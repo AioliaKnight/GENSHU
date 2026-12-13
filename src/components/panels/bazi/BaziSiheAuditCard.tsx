@@ -20,7 +20,7 @@ export function BaziSiheAuditCard({ sihe }: BaziSiheAuditCardProps) {
   return (
     <section
       aria-label="八字四參合定用複核"
-      className="surface-card rounded-2xl p-4 sm:p-5 space-y-4 border border-[var(--border-subtle)]"
+      className="surface-card rounded-xl p-4 sm:p-5 space-y-4 border border-[var(--border-subtle)]"
     >
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pb-3 border-b border-[var(--border-subtle)]">
         <div className="space-y-0.5">
@@ -46,7 +46,7 @@ export function BaziSiheAuditCard({ sihe }: BaziSiheAuditCardProps) {
           {sihe.finalYongShen.map((el) => (
             <span
               key={el}
-              className="px-2.5 py-0.5 rounded-lg bg-[var(--accent-gold-bg)] tone-gold font-extrabold border border-[var(--accent-gold)]/30"
+              className="px-2.5 py-0.5 rounded-lg bg-[var(--accent-gold-bg)] tone-gold font-bold border border-[var(--accent-gold)]/30"
             >
               {el}
             </span>

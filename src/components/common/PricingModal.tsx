@@ -149,7 +149,7 @@ export function PricingModal({
                 }`}
               >
                 年繳方案
-                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-[#1b664f] text-[#fcf8ef] font-extrabold">
+                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-[#1b664f] text-[#fcf8ef] font-bold">
                   省30%
                 </span>
               </button>
@@ -204,9 +204,9 @@ export function PricingModal({
                   key={plan.tier}
                   className={`rounded-2xl p-5 flex flex-col justify-between gap-4 border transition-all ${
                     isPro
-                      ? "border-2 border-[var(--accent-cinnabar)]/75 bg-[var(--accent-gold-bg)]/45 shadow-lg relative"
+                      ? "border-2 border-[var(--accent-cinnabar)]/75 bg-[var(--accent-gold-bg)]/45 relative"
                       : isMaster
-                      ? "border-[var(--border-strong)] surface-card shadow-md"
+                      ? "border-[var(--border-strong)] surface-card "
                       : "surface-elevated border-[var(--border-subtle)]"
                   }`}
                 >
@@ -225,13 +225,13 @@ export function PricingModal({
                           <span className="tag-slip text-[10px] text-[var(--text-muted)]">入門免費</span>
                         )}
                       </div>
-                      <h4 className="font-serif-editorial font-extrabold text-base leading-snug">{plan.name}</h4>
+                      <h4 className="font-serif-editorial font-bold text-base leading-snug">{plan.name}</h4>
                     </div>
                     <p className="text-xs text-[var(--text-muted)] leading-snug">{plan.tagline}</p>
 
                     <div className="pt-1">
                       <div className="flex items-baseline gap-1">
-                        <span className="text-2xl font-mono font-extrabold">{displayPrice}</span>
+                        <span className="text-2xl font-mono font-bold">{displayPrice}</span>
                         {plan.monthlyPriceTwd > 0 && (
                           <span className="text-xs text-[var(--text-muted)]">/ 月</span>
                         )}
@@ -259,11 +259,11 @@ export function PricingModal({
                     type="button"
                     disabled={processingTier !== null}
                     onClick={() => handleCheckout(plan.tier)}
-                    className={`w-full py-2.5 px-4 rounded-xl text-xs font-extrabold cursor-pointer transition-all active:scale-[0.98] ${
+                    className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold cursor-pointer transition-all active:scale-[0.98] ${
                       isCurrent
                         ? "surface-card pill-jade"
                         : isPro
-                        ? "btn-imperial shadow-md"
+                        ? "btn-imperial "
                         : "surface-card border border-[var(--border-strong)] hover:border-[var(--accent-cinnabar)]"
                     }`}
                   >
@@ -296,8 +296,8 @@ export function PricingModal({
                     <tr className="border-b border-[var(--border-strong)] text-left">
                       <th className="py-2 pr-2 text-[var(--text-muted)]">解析項目</th>
                       <th className="py-2 px-2 text-center">免費版</th>
-                      <th className="py-2 px-2 text-center tone-cinnabar font-extrabold">Pro 專業版</th>
-                      <th className="py-2 pl-2 text-center tone-gold font-extrabold">Master 尊榮版</th>
+                      <th className="py-2 px-2 text-center tone-cinnabar font-bold">Pro 專業版</th>
+                      <th className="py-2 pl-2 text-center tone-gold font-bold">Master 尊榮版</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--border-subtle)]/60">

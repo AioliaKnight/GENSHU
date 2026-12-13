@@ -5,7 +5,7 @@ import { Compass, HeartHandshake, Home, Layers } from "lucide-react";
 export default function NotFound() {
   return (
     <div className="min-h-[75dvh] flex items-center justify-center p-4 sm:p-6">
-      <div className="relative antique-frame archival-corner-frame rounded-2xl max-w-lg w-full p-6 sm:p-8 space-y-5 text-center overflow-hidden">
+      <div className="relative antique-frame archival-corner-frame rounded-xl max-w-lg w-full p-6 sm:p-8 space-y-5 text-center overflow-hidden">
         <CelestialArchivalBackdrop align="center" />
         <div className="relative z-10 space-y-5">
           <div className="flex justify-center">

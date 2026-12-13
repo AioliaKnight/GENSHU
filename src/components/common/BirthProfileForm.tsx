@@ -385,7 +385,7 @@ export function BirthProfileForm({
             onClick={() => setStudioTab("create")}
             className={`py-2 px-2 rounded-xl font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
               studioTab === "create"
-                ? "btn-imperial shadow-xs"
+                ? "btn-imperial "
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
@@ -400,7 +400,7 @@ export function BirthProfileForm({
             onClick={() => setStudioTab("saved")}
             className={`py-2 px-2 rounded-xl font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
               studioTab === "saved"
-                ? "btn-imperial shadow-xs"
+                ? "btn-imperial "
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
@@ -424,7 +424,7 @@ export function BirthProfileForm({
             onClick={() => setStudioTab("vault")}
             className={`py-2 px-2 rounded-xl font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
               studioTab === "vault"
-                ? "btn-imperial shadow-xs"
+                ? "btn-imperial "
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
@@ -441,10 +441,10 @@ export function BirthProfileForm({
         <form onSubmit={onSubmit} className="flex flex-col">
           <div className="px-4 sm:px-5 pt-4 pb-5 space-y-4">
             {/* Live Birth Chart Preview Card */}
-            <div className="antique-frame rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="antique-frame rounded-xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <div
-                  className={`w-11 h-11 rounded-2xl flex items-center justify-center font-serif-editorial font-extrabold text-lg shrink-0 ${
+                  className={`w-11 h-11 rounded-2xl flex items-center justify-center font-serif-editorial font-bold text-lg shrink-0 ${
                     state.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
                   }`}
                 >
@@ -452,7 +452,7 @@ export function BirthProfileForm({
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="font-serif-editorial font-extrabold text-base truncate">
+                    <span className="font-serif-editorial font-bold text-base truncate">
                       {state.name.trim() || "未命名緣主"}
                     </span>
                     <span className="tag-slip text-[10px]">
@@ -506,7 +506,7 @@ export function BirthProfileForm({
             <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 space-y-3">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <div className="flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-extrabold flex items-center justify-center">
+                  <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold flex items-center justify-center">
                     01
                   </span>
                   <h4 className="text-xs sm:text-[13px] font-bold flex items-center gap-1.5">
@@ -569,8 +569,8 @@ export function BirthProfileForm({
                         className={`py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                           state.gender === g
                             ? g === "male"
-                              ? "pill-indigo shadow-2xs"
-                              : "pill-cinnabar shadow-2xs"
+                              ? "pill-indigo "
+                              : "pill-cinnabar "
                             : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                         }`}
                       >
@@ -619,7 +619,7 @@ export function BirthProfileForm({
             <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-extrabold flex items-center justify-center">
+                  <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold flex items-center justify-center">
                     02
                   </span>
                   <h4 className="text-xs sm:text-[13px] font-bold flex items-center gap-1.5">
@@ -749,7 +749,7 @@ export function BirthProfileForm({
             <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 space-y-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-extrabold flex items-center justify-center">
+                  <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold flex items-center justify-center">
                     03
                   </span>
                   <h4 className="text-xs sm:text-[13px] font-bold flex items-center gap-1.5">
@@ -911,7 +911,7 @@ export function BirthProfileForm({
             {/* Step 04: Target Annual Luck Focus */}
             <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-extrabold flex items-center justify-center">
+                <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold flex items-center justify-center">
                   04
                 </span>
                 <div>
@@ -992,7 +992,7 @@ export function BirthProfileForm({
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 py-2.5 px-4 rounded-xl btn-imperial font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="flex-1 py-2.5 px-4 rounded-xl btn-imperial font-bold text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
               <span>{loading ? "十脈精算中…" : "立即排盤分析"}</span>
@@ -1080,7 +1080,7 @@ export function BirthProfileForm({
                       onClick={() => setProfileSort(sKey)}
                       className={`px-2.5 py-1.5 rounded-lg font-bold cursor-pointer transition-all ${
                         profileSort === sKey
-                          ? "surface-card text-[var(--text-main)] shadow-2xs"
+                          ? "surface-card text-[var(--text-main)] "
                           : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                       }`}
                     >
@@ -1122,7 +1122,7 @@ export function BirthProfileForm({
 
           {/* Profile Cards Grid */}
           {savedProfiles.length === 0 ? (
-            <div className="antique-frame rounded-2xl p-7 text-center space-y-3">
+            <div className="antique-frame rounded-xl p-7 text-center space-y-3">
               <div className="w-12 h-12 rounded-2xl glass-pill mx-auto flex items-center justify-center">
                 <Star className="w-5 h-5 tone-gold" />
               </div>
@@ -1142,7 +1142,7 @@ export function BirthProfileForm({
               </button>
             </div>
           ) : sortedFilteredProfiles.length === 0 ? (
-            <div className="surface-elevated rounded-2xl p-6 text-center text-[var(--text-muted)] space-y-2">
+            <div className="surface-elevated rounded-xl p-6 text-center text-[var(--text-muted)] space-y-2">
               <p>查無符合「{profileQuery || profileFilterTag}」的收藏命造。</p>
               <button
                 type="button"
@@ -1175,7 +1175,7 @@ export function BirthProfileForm({
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <div
-                          className={`w-10 h-10 rounded-xl flex items-center justify-center font-serif-editorial font-extrabold text-base shrink-0 ${
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center font-serif-editorial font-bold text-base shrink-0 ${
                             p.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
                           }`}
                         >
@@ -1183,14 +1183,14 @@ export function BirthProfileForm({
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="font-serif-editorial font-extrabold text-sm truncate">
+                            <span className="font-serif-editorial font-bold text-sm truncate">
                               {p.name}
                             </span>
                             <span className="text-[10px] text-[var(--text-muted)] font-semibold">
                               {p.gender === "male" ? "乾造" : "坤造"}
                             </span>
                             {isCurrent && (
-                              <span className="text-[9.5px] px-1.5 py-0.2 rounded-full pill-cinnabar font-bold inline-flex items-center gap-0.5">
+                              <span className="text-[10.5px] px-1.5 py-0.2 rounded-full pill-cinnabar font-bold inline-flex items-center gap-0.5">
                                 <Check className="w-2.5 h-2.5" />
                                 檢視中
                               </span>
@@ -1293,7 +1293,7 @@ export function BirthProfileForm({
                             onDeleteProfile(p.id);
                             setConfirmDeleteId(null);
                           }}
-                          className="px-2 py-1.5 rounded-xl pill-cinnabar text-[10.5px] font-extrabold cursor-pointer shrink-0"
+                          className="px-2 py-1.5 rounded-xl pill-cinnabar text-[10.5px] font-bold cursor-pointer shrink-0"
                         >
                           確認刪除
                         </button>
@@ -1322,7 +1322,7 @@ export function BirthProfileForm({
          ================================================================= */}
       {studioTab === "vault" && (
         <div className="px-4 sm:px-5 py-4 space-y-4 text-xs">
-          <div className="antique-frame rounded-2xl p-4 space-y-3">
+          <div className="antique-frame rounded-xl p-4 space-y-3">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div>
                 <h4 className="font-serif-editorial font-bold text-sm flex items-center gap-1.5 tone-jade">
@@ -1350,7 +1350,7 @@ export function BirthProfileForm({
                 ].map(([lbl, val]) => (
                   <div key={lbl} className="surface-elevated rounded-xl px-2 py-2 border border-[var(--border-subtle)]/70">
                     <div className="text-[10px] text-[var(--text-muted)]">{lbl}</div>
-                    <div className="font-mono font-extrabold text-[12px] tone-gold mt-0.5">{val}</div>
+                    <div className="font-mono font-bold text-[12px] tone-gold mt-0.5">{val}</div>
                   </div>
                 ))}
               </div>

@@ -237,14 +237,14 @@ export function RunesPanel({
 
       {/* Personal Birth Rune Banner */}
       {birthRune && (
-        <section className="antique-frame rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <section className="antique-frame rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <CarvedRuneStone rune={birthRune.rune} size="sm" selected />
           <div className="flex-1 min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-cinnabar font-bold">
                 個人本命盧恩 · Birth Rune
               </span>
-              <span className="text-xs font-serif-editorial font-extrabold tone-gold">
+              <span className="text-xs font-serif-editorial font-bold tone-gold">
                 {birthRune.rune.glyph} {birthRune.rune.nameEn} · {birthRune.rune.nameZh}
               </span>
               <span className="text-[11px] px-2 py-0.5 rounded-full surface-elevated text-[var(--text-muted)]">
@@ -260,7 +260,7 @@ export function RunesPanel({
 
       {/* Pythagorean Numerology: Life Path, Four Pinnacles, Challenges & Karmic Debt */}
       {numerology && (
-        <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <section className="surface-card rounded-xl p-4 sm:p-5 space-y-4">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-gold font-bold">
@@ -299,7 +299,7 @@ export function RunesPanel({
                       key={pin.stage}
                       className={`rounded-xl p-3 space-y-1.5 border ${
                         pin.isCurrent
-                          ? "surface-elevated border-[var(--accent-gold)] shadow-xs"
+                          ? "surface-elevated border-[var(--accent-gold)] "
                           : "surface-elevated border-[var(--border-subtle)] opacity-85"
                       }`}
                     >
@@ -314,7 +314,7 @@ export function RunesPanel({
                         )}
                       </div>
                       <div className="flex items-baseline gap-2">
-                        <span className="text-lg font-mono font-extrabold tone-gold">
+                        <span className="text-lg font-mono font-bold tone-gold">
                           高峰 {pin.number}
                         </span>
                         {chal && (
@@ -353,13 +353,13 @@ export function RunesPanel({
       )}
 
       {/* Runes Feature Switcher: Divination vs Bindrune Tattoo Atelier vs Crystal Bracelet Atelier */}
-      <div className="surface-card rounded-2xl p-1.5 border border-[var(--border-subtle)] grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+      <div className="surface-card rounded-xl p-1.5 border border-[var(--border-subtle)] grid grid-cols-1 sm:grid-cols-3 gap-1.5">
         <button
           type="button"
           onClick={() => setRuneViewMode("divination")}
           className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-all ${
             runeViewMode === "divination"
-              ? "btn-imperial shadow-xs"
+              ? "btn-imperial "
               : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
@@ -371,14 +371,14 @@ export function RunesPanel({
           onClick={() => setRuneViewMode("bindrune")}
           className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-all ${
             runeViewMode === "bindrune"
-              ? "btn-imperial shadow-xs"
+              ? "btn-imperial "
               : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
           <Wand2 className="w-4 h-4 shrink-0" />
           組合刺青＆開運鎖屏
           <span
-            className={`text-[9.5px] px-1.5 py-0.5 rounded-full border hidden lg:inline ${
+            className={`text-[10.5px] px-1.5 py-0.5 rounded-full border hidden lg:inline ${
               runeViewMode === "bindrune"
                 ? "bg-white/20 text-[var(--btn-primary-text)] border-white/30"
                 : "pill-gold"
@@ -392,14 +392,14 @@ export function RunesPanel({
           onClick={() => setRuneViewMode("bracelet")}
           className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-all ${
             runeViewMode === "bracelet"
-              ? "btn-imperial shadow-xs"
+              ? "btn-imperial "
               : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
           <Gem className="w-4 h-4 shrink-0" />
           五行水晶手串工坊
           <span
-            className={`text-[9.5px] px-1.5 py-0.5 rounded-full border hidden lg:inline ${
+            className={`text-[10.5px] px-1.5 py-0.5 rounded-full border hidden lg:inline ${
               runeViewMode === "bracelet"
                 ? "bg-white/20 text-[var(--btn-primary-text)] border-white/30"
                 : "pill-jade"
@@ -426,7 +426,7 @@ export function RunesPanel({
       ) : (
       <>
       {/* Spread Controls */}
-      <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <section className="surface-card rounded-xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
@@ -459,7 +459,7 @@ export function RunesPanel({
                 onClick={() => handleCast(id)}
                 className={`text-left rounded-xl p-2.5 sm:p-3 transition-all cursor-pointer border active:scale-[0.98] ${
                   spreadId === id
-                    ? "btn-imperial border-transparent shadow-sm"
+                    ? "btn-imperial border-transparent "
                     : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                 }`}
               >
@@ -534,7 +534,7 @@ export function RunesPanel({
             <button
               type="button"
               onClick={() => handleCast()}
-              className="w-full py-2.5 px-4 rounded-xl btn-imperial font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+              className="w-full py-2.5 px-4 rounded-xl btn-imperial font-bold text-sm flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
             >
               <Dices className="w-4 h-4" />
               立即抽取北歐盧恩石
@@ -547,10 +547,10 @@ export function RunesPanel({
       {result && (
         <div className="space-y-4">
           {/* Strictly Single-Row Horizontal Carved Stone Spread */}
-          <section className="antique-frame rounded-2xl p-4 sm:p-5 space-y-4">
+          <section className="antique-frame rounded-xl p-4 sm:p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
               <div>
-                <h4 className="font-serif-editorial font-extrabold text-base sm:text-lg flex items-center gap-2">
+                <h4 className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2">
                   <Sparkles className="w-4 h-4 tone-gold" />
                   {result.spreadName}
                 </h4>
@@ -567,7 +567,7 @@ export function RunesPanel({
                   {copiedBrief ? <Check className="w-3.5 h-3.5 tone-jade" /> : <Copy className="w-3.5 h-3.5 tone-gold" />}
                   {copiedBrief ? "已複製神諭" : "複製摘錄"}
                 </button>
-                <span className="font-mono font-extrabold text-lg tone-gold">
+                <span className="font-mono font-bold text-lg tone-gold">
                   {result.overallScore} 分
                 </span>
                 <span
@@ -603,7 +603,7 @@ export function RunesPanel({
                     onClick={() => setSelectedIdx(idx)}
                     className={`w-[128px] sm:w-[146px] shrink-0 rounded-2xl p-3 flex flex-col items-center gap-2 transition-all cursor-pointer border text-center ${
                       isSelected
-                        ? "surface-card border-[var(--accent-cinnabar)] ring-2 ring-[var(--accent-cinnabar)]/25 shadow-sm"
+                        ? "surface-card border-[var(--accent-cinnabar)] ring-2 ring-[var(--accent-cinnabar)]/25 "
                         : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                     }`}
                   >
@@ -620,7 +620,7 @@ export function RunesPanel({
                       <div className="font-serif-editorial font-bold text-xs truncate">
                         {item.rune.nameZh.split("（")[0]}
                       </div>
-                      <span className={`inline-block text-[9.5px] px-2 py-0.5 rounded-full font-bold ${oriClass}`}>
+                      <span className={`inline-block text-[10.5px] px-2 py-0.5 rounded-full font-bold ${oriClass}`}>
                         {item.orientation}
                       </span>
                     </div>
@@ -631,7 +631,7 @@ export function RunesPanel({
 
             {/* Two-Choice A vs B Live Showdown Bar */}
             {result.choiceComparison && (
-              <div className="surface-card rounded-2xl p-4 space-y-3 border border-[var(--accent-gold)]/50">
+              <div className="surface-card rounded-xl p-4 space-y-3 border border-[var(--accent-gold)]/50">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="font-serif-editorial font-bold text-sm flex items-center gap-1.5">
                     <Scale className="w-4 h-4 tone-cinnabar" />
@@ -682,7 +682,7 @@ export function RunesPanel({
 
             {/* Focused Rune Deep Scholarly-to-Vernacular Inspector */}
             {focusedItem && (
-              <div className="surface-card rounded-2xl p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center border border-[var(--border-strong)]/60">
+              <div className="surface-card rounded-xl p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center border border-[var(--border-strong)]/60">
                 <div className="md:col-span-3 flex flex-col items-center gap-2 text-center">
                   <CarvedRuneStone
                     rune={focusedItem.rune}
@@ -697,7 +697,7 @@ export function RunesPanel({
                 <div className="md:col-span-9 space-y-3 text-xs sm:text-sm">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h5 className="font-serif-editorial font-extrabold text-base sm:text-lg">
+                      <h5 className="font-serif-editorial font-bold text-base sm:text-lg">
                         {focusedItem.rune.glyph} {focusedItem.rune.nameEn} · {focusedItem.rune.nameZh}
                       </h5>
                       <div className="text-xs text-[var(--text-muted)]">
@@ -756,7 +756,7 @@ export function RunesPanel({
 
           {/* Synthesis, Pair Synergies, Aettir Balance & East-West Cross-Link */}
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            <div className="lg:col-span-7 surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <div className="lg:col-span-7 surface-card rounded-xl p-4 sm:p-5 space-y-3">
               <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 tone-jade" />
                 全陣總論・雙符組合神諭與行動清單
@@ -790,13 +790,13 @@ export function RunesPanel({
               )}
             </div>
 
-            <div className="lg:col-span-5 surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <div className="lg:col-span-5 surface-card rounded-xl p-4 sm:p-5 space-y-3">
               <div className="text-xs font-bold tone-gold">三大符文群組（Aettir）能量分布</div>
               <div className="grid grid-cols-3 gap-2 text-center text-xs">
                 {(["弗雷亞之組", "海姆達爾之組", "提爾之組"] as RuneAett[]).map((aett) => (
                   <div key={aett} className="surface-elevated rounded-xl p-2.5 space-y-0.5">
                     <div className="text-[10.5px] font-bold">{aett.replace("之組", "組")}</div>
-                    <div className="text-lg font-mono font-extrabold tone-gold">
+                    <div className="text-lg font-mono font-bold tone-gold">
                       {result.aettCounts[aett]}
                     </div>
                     <div className="text-[10px] text-[var(--text-muted)]">
@@ -831,7 +831,7 @@ export function RunesPanel({
       )}
 
       {/* Collapsible Full 24 Elder Futhark Lexicon (3 Aettir) */}
-      <section className="surface-card rounded-2xl overflow-hidden">
+      <section className="surface-card rounded-xl overflow-hidden">
         <button
           type="button"
           onClick={() => setShowLexicon((v) => !v)}
@@ -871,7 +871,7 @@ export function RunesPanel({
                           <span className="text-[10px] font-bold truncate w-full text-center">
                             {r.nameZh.split("（")[0]}
                           </span>
-                          <span className="text-[9px] text-[var(--text-muted)]">
+                          <span className="text-[10.5px] text-[var(--text-muted)]">
                             {r.reversible ? "可逆" : "對稱"}
                           </span>
                         </button>

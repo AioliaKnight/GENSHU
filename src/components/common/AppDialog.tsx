@@ -58,12 +58,12 @@ export function AppDialog({
             <div className="px-5 py-3.5 sm:py-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
                 {icon && (
-                  <div className="w-9 h-9 rounded-xl btn-imperial flex items-center justify-center shrink-0 shadow-xs">
+                  <div className="w-9 h-9 rounded-xl btn-imperial flex items-center justify-center shrink-0 ">
                     {icon}
                   </div>
                 )}
                 <div className="min-w-0">
-                  <Dialog.Title className="font-serif-editorial font-extrabold text-base truncate">
+                  <Dialog.Title className="font-serif-editorial font-bold text-base truncate">
                     {title}
                   </Dialog.Title>
                   {description && (

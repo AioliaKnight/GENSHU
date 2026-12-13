@@ -359,11 +359,11 @@ export function ZiWeiGrid({
               return (
                 <span
                   key={st.name}
-                  className={`inline-flex items-center max-w-full text-[9.5px] sm:text-[11px] leading-tight px-1 sm:px-1.5 py-[1px] sm:py-0.5 rounded ${
+                  className={`inline-flex items-center max-w-full text-[10.5px] sm:text-[11px] leading-tight px-1 sm:px-1.5 py-[1px] sm:py-0.5 rounded ${
                     st.borrowed
                       ? "border border-dashed border-[var(--accent-cyan)] tone-indigo bg-transparent font-bold"
                       : isBright
-                      ? "pill-cinnabar font-extrabold"
+                      ? "pill-cinnabar font-bold"
                       : isDim
                       ? "pill-cinnabar font-semibold opacity-80"
                       : "pill-cinnabar font-bold"
@@ -372,8 +372,8 @@ export function ZiWeiGrid({
                   <span className="truncate">{st.name}</span>
                   {st.brightness && (
                     <span
-                      className={`text-[7.5px] sm:text-[9.5px] ml-[1px] sm:ml-0.5 shrink-0 ${
-                        isBright ? "tone-gold font-extrabold" : "opacity-75"
+                      className={`text-[7.5px] sm:text-[10.5px] ml-[1px] sm:ml-0.5 shrink-0 ${
+                        isBright ? "tone-gold font-bold" : "opacity-75"
                       }`}
                     >
                       {st.brightness}
@@ -381,7 +381,7 @@ export function ZiWeiGrid({
                   )}
                   {st.mutagen && (
                     <span
-                      className={`ml-[1.5px] sm:ml-0.5 px-[2.5px] sm:px-1 rounded text-[7.5px] sm:text-[9.5px] leading-tight font-extrabold shrink-0 ${
+                      className={`ml-[1.5px] sm:ml-0.5 px-[2.5px] sm:px-1 rounded text-[7.5px] sm:text-[10.5px] leading-tight font-bold shrink-0 ${
                         SIHUA_BADGE[st.mutagen] || "bg-[#a62c22] text-[#fdf6e8]"
                       }`}
                     >
@@ -390,7 +390,7 @@ export function ZiWeiGrid({
                   )}
                   {yMut && (
                     <span
-                      className={`ml-[1.5px] px-[2.5px] rounded text-[7.5px] sm:text-[8.5px] leading-tight font-extrabold shrink-0 ring-1 ring-white/60 ${
+                      className={`ml-[1.5px] px-[2.5px] rounded text-[7.5px] sm:text-[8.5px] leading-tight font-bold shrink-0 ring-1 ring-white/60 ${
                         SIHUA_BADGE[yMut]
                       }`}
                       title={`流年化${yMut}`}
@@ -421,7 +421,7 @@ export function ZiWeiGrid({
                 return (
                   <span
                     key={st.name}
-                    className={`text-[8.5px] sm:text-[9.5px] ${starTone} ${
+                    className={`text-[8.5px] sm:text-[10.5px] ${starTone} ${
                       i >= 3 && !yMut && !isMal ? "hidden sm:inline" : "inline"
                     }`}
                   >
@@ -470,14 +470,14 @@ export function ZiWeiGrid({
 
         {/* Bottom Section: Age Range, Overlay Badge, Palace Name & Stem-Branch */}
         <div className="pt-1 sm:pt-1.5 mt-1 sm:mt-1.5 border-t border-[var(--border-subtle)]/80 space-y-0.5">
-          <div className="flex items-center justify-between gap-0.5 text-[8.5px] sm:text-[9.5px] font-mono text-[var(--text-muted)] leading-none">
+          <div className="flex items-center justify-between gap-0.5 text-[8.5px] sm:text-[10.5px] font-mono text-[var(--text-muted)] leading-none">
             <span>
               {p.decadalRange[0]}–{p.decadalRange[1]}
               <span className="hidden sm:inline">歲</span>
             </span>
             <div className="flex items-center gap-0.5">
               {overlay ? (
-                <span className={`px-1 py-[0.5px] rounded font-sans font-extrabold text-[8px] sm:text-[9px] ${overlay.tone}`}>
+                <span className={`px-1 py-[0.5px] rounded font-sans font-bold text-[8px] sm:text-[10.5px] ${overlay.tone}`}>
                   {overlay.label}
                 </span>
               ) : (
@@ -509,7 +509,7 @@ export function ZiWeiGrid({
 
           <div className="flex items-end justify-between gap-0.5 leading-none">
             <div className="flex items-center gap-0.5 sm:gap-1 min-w-0">
-              <span className="text-[10.5px] sm:text-[11.5px] font-extrabold truncate">
+              <span className="text-[10.5px] sm:text-[11.5px] font-bold truncate">
                 <span className="sm:hidden">{shortPalaceLabel(p.name)}</span>
                 <span className="hidden sm:inline">{normalizePalaceKey(p.name)}</span>
               </span>
@@ -524,7 +524,7 @@ export function ZiWeiGrid({
                 </span>
               )}
             </div>
-            <span className="text-[9.5px] sm:text-[10.5px] font-mono font-bold tone-gold shrink-0">
+            <span className="text-[10.5px] sm:text-[10.5px] font-mono font-bold tone-gold shrink-0">
               {p.heavenlyStem}
               {p.earthlyBranch}
             </span>
@@ -563,10 +563,10 @@ export function ZiWeiGrid({
             <span className="font-serif-editorial text-sm font-bold flex items-center gap-1">
               {normalizePalaceKey(p.name)}
               {p.isBodyPalace && (
-                <span className="text-[9px] px-1 rounded seal-stamp font-bold">身</span>
+                <span className="text-[10.5px] px-1 rounded seal-stamp font-bold">身</span>
               )}
               {overlay && (
-                <span className={`text-[9px] px-1.5 py-0.2 rounded font-sans font-bold ${overlay.tone}`}>
+                <span className={`text-[10.5px] px-1.5 py-0.2 rounded font-sans font-bold ${overlay.tone}`}>
                   {overlay.label}
                 </span>
               )}
@@ -588,17 +588,17 @@ export function ZiWeiGrid({
                 }`}
               >
                 {st.name}
-                {st.brightness && <span className="text-[9.5px] opacity-80 ml-0.5">{st.brightness}</span>}
+                {st.brightness && <span className="text-[10.5px] opacity-80 ml-0.5">{st.brightness}</span>}
                 {st.mutagen && (
                   <span
-                    className={`ml-0.5 px-1 rounded text-[9.5px] font-extrabold ${
+                    className={`ml-0.5 px-1 rounded text-[10.5px] font-bold ${
                       SIHUA_BADGE[st.mutagen] || "bg-[#a62c22] text-[#fdf6e8]"
                     }`}
                   >
                     {st.mutagen}
                   </span>
                 )}
-                {st.borrowed && <span className="text-[9px] ml-0.5 opacity-80">借</span>}
+                {st.borrowed && <span className="text-[10.5px] ml-0.5 opacity-80">借</span>}
               </span>
             ))}
           </div>
@@ -659,7 +659,7 @@ export function ZiWeiGrid({
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="font-serif-editorial text-base sm:text-lg font-extrabold tone-cinnabar">
+              <span className="font-serif-editorial text-base sm:text-lg font-bold tone-cinnabar">
                 {normalizePalaceKey(activePalace.name)}（{activePalace.heavenlyStem}
                 {activePalace.earthlyBranch}）
               </span>
@@ -777,7 +777,7 @@ export function ZiWeiGrid({
                       </strong>
                       {brightInfo && (
                         <span
-                          className={`text-[9.5px] px-1.5 py-0.2 rounded-full font-bold ${brightCls}`}
+                          className={`text-[10.5px] px-1.5 py-0.2 rounded-full font-bold ${brightCls}`}
                           title={brightInfo.plain}
                         >
                           {brightInfo.short}
@@ -785,7 +785,7 @@ export function ZiWeiGrid({
                       )}
                       {st.mutagen && (
                         <span
-                          className={`px-1.5 py-0.5 rounded text-[9.5px] font-extrabold ${
+                          className={`px-1.5 py-0.5 rounded text-[10.5px] font-bold ${
                             SIHUA_BADGE[st.mutagen] || "bg-[#a62c22] text-[#fdf6e8]"
                           }`}
                         >
@@ -794,7 +794,7 @@ export function ZiWeiGrid({
                       )}
                     </div>
                     {starClassic && (
-                      <span className="text-[9.5px] text-[var(--text-muted)]">
+                      <span className="text-[10.5px] text-[var(--text-muted)]">
                         {starClassic.huaQi.split("（")[0]}
                       </span>
                     )}
@@ -937,7 +937,7 @@ export function ZiWeiGrid({
                         >
                           <div className="font-bold text-[var(--text-main)]">
                             {info.name}
-                            <span className="text-[9.5px] font-normal text-[var(--text-muted)] ml-1">
+                            <span className="text-[10.5px] font-normal text-[var(--text-muted)] ml-1">
                               {info.huaQi.split("・")[0]}
                             </span>
                           </div>
@@ -964,7 +964,7 @@ export function ZiWeiGrid({
                 {activeSynthesis.clamps.map((cl) => (
                   <span
                     key={cl.label}
-                    className={`text-[9.5px] px-1.5 py-0.2 rounded font-bold ${
+                    className={`text-[10.5px] px-1.5 py-0.2 rounded font-bold ${
                       cl.isPositive ? "pill-jade" : "pill-cinnabar"
                     }`}
                   >
@@ -1000,7 +1000,7 @@ export function ZiWeiGrid({
                 <TermExplain term="飛星四化" className="font-bold tone-cinnabar" />
                 <span className="font-normal text-[var(--text-muted)]">（{activePalaceFly.formula}）</span>
               </strong>
-              <span className="text-[9.5px] text-[var(--text-muted)]">點擊跳宮</span>
+              <span className="text-[10.5px] text-[var(--text-muted)]">點擊跳宮</span>
             </div>
             <div className="grid grid-cols-2 gap-1.5">
               {activePalaceFly.traces.map((tr) => {
@@ -1024,14 +1024,14 @@ export function ZiWeiGrid({
                     title={`${tr.classicalCue} — ${tr.actionTip}`}
                   >
                     <div className="flex items-center justify-between gap-1">
-                      <span className={`tag-slip ${badgeCls} text-[9.5px] font-bold`}>
+                      <span className={`tag-slip ${badgeCls} text-[10.5px] font-bold`}>
                         {tr.sihua.slice(1)}·{tr.star}
                       </span>
                       <span className="font-mono text-[10px] font-bold text-[var(--text-main)]">
                         →{tr.targetPalaceShort}
                       </span>
                     </div>
-                    <div className="text-[9.5px] text-[var(--text-muted)] truncate">
+                    <div className="text-[10.5px] text-[var(--text-muted)] truncate">
                       {tr.isSelfTransform ? "本宮自化" : tr.clashPalace ? `沖${tr.clashPalace}` : tr.classicalCue}
                     </div>
                   </button>
@@ -1081,10 +1081,10 @@ export function ZiWeiGrid({
       />
 
       {/* COMPACT ZERO-DUPLICATION MASTHEAD: Core Identity + 3-Layer Switcher + Patterns + Natal SiHua */}
-      <div className="antique-frame rounded-2xl p-3.5 sm:p-4 space-y-3">
+      <div className="antique-frame rounded-xl p-3.5 sm:p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1.5 text-sm font-serif-editorial font-extrabold tone-cinnabar">
+            <div className="flex items-center gap-1.5 text-sm font-serif-editorial font-bold tone-cinnabar">
               <Layers className="w-4 h-4 tone-gold" />
               紫微十二宮星儀（{ziwei.fiveElementsClass}）
             </div>
@@ -1112,7 +1112,7 @@ export function ZiWeiGrid({
                   else setActiveIdx(mingIdx);
                 }}
                 className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer active:scale-95 ${
-                  layerMode === k ? "btn-imperial shadow-xs" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                  layerMode === k ? "btn-imperial " : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                 }`}
               >
                 {lbl}
@@ -1132,7 +1132,7 @@ export function ZiWeiGrid({
                   type="button"
                   onClick={() => setSelectedPatternName(isOpen ? null : b)}
                   className={`text-[10.5px] px-2.5 py-1 rounded-full font-bold transition-all cursor-pointer active:scale-95 flex items-center gap-1 ${
-                    isOpen ? "btn-imperial shadow-xs" : "pill-gold hover:border-[var(--border-strong)]"
+                    isOpen ? "btn-imperial " : "pill-gold hover:border-[var(--border-strong)]"
                   }`}
                 >
                   <Sparkles className="w-3 h-3" />
@@ -1156,14 +1156,14 @@ export function ZiWeiGrid({
                 title={`點擊跳至${normalizePalaceKey(s.palace)}`}
               >
                 <span
-                  className={`px-1 rounded text-[9.5px] font-extrabold ${
+                  className={`px-1 rounded text-[10.5px] font-bold ${
                     SIHUA_BADGE[s.mutagen] || "bg-[#a62c22] text-[#fdf6e8]"
                   }`}
                 >
                   {s.mutagen}
                 </span>
                 <span className="font-bold">{s.star}</span>
-                <span className="text-[9.5px] text-[var(--text-muted)]">{shortPalaceLabel(s.palace)}</span>
+                <span className="text-[10.5px] text-[var(--text-muted)]">{shortPalaceLabel(s.palace)}</span>
               </button>
             ))}
           </div>
@@ -1222,7 +1222,7 @@ export function ZiWeiGrid({
                     onClick={() => setActiveIdx(p.index)}
                     className={`snap-start shrink-0 px-2.5 py-1 rounded-full text-[10.5px] font-bold transition-all cursor-pointer flex items-center gap-1 border active:scale-95 ${
                       isSel
-                        ? "btn-imperial border-transparent shadow-xs"
+                        ? "btn-imperial border-transparent "
                         : isSF
                         ? "pill-indigo"
                         : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1290,7 +1290,7 @@ export function ZiWeiGrid({
           <div
             className={`${
               mobileView === "cards" ? "hidden md:block" : "block"
-            } antique-frame rounded-2xl p-1.5 sm:p-3`}
+            } antique-frame rounded-xl p-1.5 sm:p-3`}
           >
             <div className="relative">
               {/* Animated SanFang SiZheng Vector Overlay strictly inside Center 2x2 Palace */}
@@ -1365,13 +1365,13 @@ export function ZiWeiGrid({
                           中宮 · {layerMode === "natal" ? "本命原局" : layerMode === "decadal" ? "大限疊宮" : `${ziwei.targetYearInfo.year}流年`}
                         </span>
                       </div>
-                      <div className="text-[9px] sm:text-[11px] text-[var(--text-muted)] truncate">
+                      <div className="text-[10.5px] sm:text-[11px] text-[var(--text-muted)] truncate">
                         {ziwei.lunarDate}
                       </div>
                       <div className="hidden sm:block text-[10.5px] text-[var(--text-muted)] truncate">
                         干支：{ziwei.chineseDate}
                       </div>
-                      <div className="text-[9.5px] sm:text-[11px] leading-snug pt-0.5 flex flex-wrap gap-x-2 gap-y-0.5">
+                      <div className="text-[10.5px] sm:text-[11px] leading-snug pt-0.5 flex flex-wrap gap-x-2 gap-y-0.5">
                         <span>
                           大限：<strong className="tone-gold">{ziwei.targetYearInfo.decadalPalace}</strong>
                         </span>
@@ -1413,9 +1413,9 @@ export function ZiWeiGrid({
 
                   {/* Mobile Compact Pressure Bar */}
                   <div className="sm:hidden space-y-1">
-                    <div className="flex justify-between items-center text-[9px]">
+                    <div className="flex justify-between items-center text-[10.5px]">
                       <span className="text-[var(--text-muted)]">{ziwei.targetYearInfo.year}壓力</span>
-                      <span className={`font-mono font-extrabold ${pressure >= 65 ? "tone-cinnabar" : "tone-jade"}`}>
+                      <span className={`font-mono font-bold ${pressure >= 65 ? "tone-cinnabar" : "tone-jade"}`}>
                         {pressure}/100
                       </span>
                     </div>
@@ -1429,7 +1429,7 @@ export function ZiWeiGrid({
 
                   {/* Clickable Yearly Mutagens Pills */}
                   <div className="space-y-1">
-                    <div className="text-[9px] sm:text-[10px] text-[var(--text-muted)] font-semibold">
+                    <div className="text-[10.5px] sm:text-[10px] text-[var(--text-muted)] font-semibold">
                       {ziwei.targetYearInfo.year} 流年四化（點擊跳宮）：
                     </div>
                     <div className="flex flex-wrap gap-1">
@@ -1447,7 +1447,7 @@ export function ZiWeiGrid({
                             <span>{star}</span>
                             {mut && (
                               <span
-                                className={`px-1 rounded text-[8px] sm:text-[8.5px] font-extrabold ${
+                                className={`px-1 rounded text-[8px] sm:text-[8.5px] font-bold ${
                                   SIHUA_BADGE[mut] || "bg-[#a62c22] text-[#fdf6e8]"
                                 }`}
                               >
@@ -1536,7 +1536,7 @@ export function ZiWeiGrid({
         </div>
 
         {/* RIGHT COLUMN (5 cols): Sticky Live Contextual Palace Inspector */}
-        <div className="xl:col-span-5 xl:sticky xl:top-20 surface-card rounded-2xl p-4 sm:p-5 border border-[var(--accent-gold)]/55 transition-colors duration-200 min-w-0">
+        <div className="xl:col-span-5 xl:sticky xl:top-20 surface-card rounded-xl p-4 sm:p-5 border border-[var(--accent-gold)]/55 transition-colors duration-200 min-w-0">
           <div key={`inline-inner-${activePalace.index}`} className="animate-scroll-reveal">
             {renderPalaceInspectorContent(false)}
           </div>
@@ -1544,10 +1544,10 @@ export function ZiWeiGrid({
       </div>
 
       {/* UNIFIED 3-TAB DEEP ZIWEI RESEARCH WORKBENCH (Zero Redundancy, Clean IA) */}
-      <section className="antique-frame rounded-2xl p-4 sm:p-5 space-y-4">
+      <section className="antique-frame rounded-xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h4 className="font-serif-editorial font-extrabold text-base sm:text-lg flex items-center gap-2">
+            <h4 className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2">
               <Orbit className="w-4 h-4 tone-cinnabar" />
               紫微深研工作台
             </h4>
@@ -1562,7 +1562,7 @@ export function ZiWeiGrid({
               onClick={() => setStudioTab("six_domains")}
               className={`px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
                 studioTab === "six_domains"
-                  ? "btn-imperial shadow-xs"
+                  ? "btn-imperial "
                   : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
@@ -1574,7 +1574,7 @@ export function ZiWeiGrid({
               onClick={() => setStudioTab("flying_timing")}
               className={`px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
                 studioTab === "flying_timing"
-                  ? "btn-imperial shadow-xs"
+                  ? "btn-imperial "
                   : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
@@ -1591,7 +1591,7 @@ export function ZiWeiGrid({
               onClick={() => setStudioTab("classics")}
               className={`px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
                 studioTab === "classics"
-                  ? "btn-imperial shadow-xs"
+                  ? "btn-imperial "
                   : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
@@ -1622,7 +1622,7 @@ export function ZiWeiGrid({
                     <div className="space-y-2">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="font-serif-editorial font-extrabold text-sm text-[var(--text-main)]">
+                          <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                             {d.label}
                             <span className="ml-1.5 text-[11px] font-normal text-[var(--text-muted)]">
                               · {d.palaceName}
@@ -1632,7 +1632,7 @@ export function ZiWeiGrid({
                             {d.starsLabel}
                           </div>
                         </div>
-                        <span className={`tag-slip text-[9.5px] font-bold shrink-0 ${badgeTone}`}>
+                        <span className={`tag-slip text-[10.5px] font-bold shrink-0 ${badgeTone}`}>
                           {d.headline}
                         </span>
                       </div>
@@ -1642,7 +1642,7 @@ export function ZiWeiGrid({
                           {d.signalBadges.map((sig) => (
                             <span
                               key={sig}
-                              className="text-[9.5px] px-1.5 py-0.5 rounded-md surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)] font-semibold"
+                              className="text-[10.5px] px-1.5 py-0.5 rounded-md surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)] font-semibold"
                             >
                               {sig}
                             </span>
@@ -1711,7 +1711,7 @@ export function ZiWeiGrid({
                       onClick={() => setFlyingScope(k)}
                       className={`px-2.5 py-1 rounded-md font-bold cursor-pointer transition-all ${
                         flyingScope === k
-                          ? "btn-imperial shadow-xs"
+                          ? "btn-imperial "
                           : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                       }`}
                     >
@@ -1880,7 +1880,7 @@ export function ZiWeiGrid({
                     <article className="surface-card card-interactive rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5 h-full flex flex-col justify-between">
                       <div className="space-y-2">
                         <div className="flex items-center justify-between gap-2 flex-wrap">
-                          <span className="font-serif-editorial font-extrabold text-sm sm:text-[15px] text-[var(--text-main)] tracking-wide">
+                          <span className="font-serif-editorial font-bold text-sm sm:text-[15px] text-[var(--text-main)] tracking-wide">
                             {v.name}
                           </span>
                           <span
@@ -1942,7 +1942,7 @@ export function ZiWeiGrid({
             aria-label="紫微宮位詳解抽屜"
           >
             <div
-              className="w-full sm:max-w-xl max-h-[84vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl surface-card text-[var(--text-main)] p-4 sm:p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] border-t-2 sm:border-2 border-[var(--accent-gold)] shadow-2xl animate-sheet-up"
+              className="w-full sm:max-w-xl max-h-[84vh] overflow-y-auto rounded-t-3xl sm:rounded-xl surface-card text-[var(--text-main)] p-4 sm:p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] border-t-2 sm:border-2 border-[var(--accent-gold)] animate-sheet-up"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="w-10 h-1 rounded-full bg-[var(--border-strong)] mx-auto mb-3 sm:hidden" />

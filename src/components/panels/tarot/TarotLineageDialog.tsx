@@ -23,7 +23,7 @@ export function TarotLineageDialog({ open, onOpenChange }: TarotLineageDialogPro
     >
       <div className="p-4 sm:p-5 space-y-4 text-xs leading-relaxed">
         {/* 1. Decision Weight Bar (Visual Hierarchy at a Glance) */}
-        <div className="rounded-2xl p-3.5 antique-frame space-y-2.5">
+        <div className="rounded-xl p-3.5 antique-frame space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="font-serif-editorial font-bold text-sm tone-cinnabar flex items-center gap-1.5">
               <Scale className="w-4 h-4" />

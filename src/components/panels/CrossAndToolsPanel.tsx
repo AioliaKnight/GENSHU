@@ -128,7 +128,7 @@ export function CompatAndTimingPanel({
           onClick={() => setToolsSubTab("luopan")}
           className={`flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
             toolsSubTab === "luopan"
-              ? "btn-imperial shadow-xs"
+              ? "btn-imperial "
               : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
@@ -140,7 +140,7 @@ export function CompatAndTimingPanel({
           onClick={() => setToolsSubTab("qimen_studio")}
           className={`flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
             toolsSubTab === "qimen_studio"
-              ? "btn-imperial shadow-xs"
+              ? "btn-imperial "
               : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
@@ -152,7 +152,7 @@ export function CompatAndTimingPanel({
           onClick={() => setToolsSubTab("compat_timing")}
           className={`flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
             toolsSubTab === "compat_timing"
-              ? "btn-imperial shadow-xs"
+              ? "btn-imperial "
               : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
           }`}
         >
@@ -165,7 +165,7 @@ export function CompatAndTimingPanel({
         <div className="space-y-4 animate-tab-enter">
           {/* Unified Minimalist Luopan × Qimen × 12-Shichen Command Card */}
           {fengShui && (
-            <section className="surface-card rounded-3xl p-4 sm:p-6">
+            <section className="surface-card rounded-xl p-4 sm:p-6">
               <FengShuiLuopan
                 fengShui={fengShui}
                 selectedDirection={selectedPalaceDir}
@@ -177,7 +177,7 @@ export function CompatAndTimingPanel({
           )}
 
           {/* Quiet Collapsible Birth-Hour Qimen Reference Strip with Quick Link to Full 9-Palace Workbench */}
-          <details className="surface-card rounded-2xl px-4 py-3 text-xs group">
+          <details className="surface-card rounded-xl px-4 py-3 text-xs group">
             <summary className="cursor-pointer list-none flex items-center justify-between gap-2 font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)]">
               <span className="flex items-center gap-2 min-w-0">
                 <Compass className="w-3.5 h-3.5 tone-gold shrink-0" />
@@ -219,7 +219,7 @@ export function CompatAndTimingPanel({
           />
 
           {/* Western Astro Snapshot */}
-          <div className="surface-card rounded-2xl p-4 sm:p-5 space-y-2.5">
+          <div className="surface-card rounded-xl p-4 sm:p-5 space-y-2.5">
             <h4 className="font-bold text-sm sm:text-base flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[var(--accent-gold)]" />
               西洋占星流年速覽
@@ -261,7 +261,7 @@ export function CompatAndTimingPanel({
             onRunCompat={runCompat}
           />
 
-          <div className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div className="surface-card rounded-xl p-4 sm:p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h4 className="font-bold text-sm sm:text-base flex items-center gap-2">
@@ -276,7 +276,7 @@ export function CompatAndTimingPanel({
                 type="button"
                 onClick={runTiming}
                 disabled={loadingTiming}
-                className="py-2 px-4 rounded-xl btn-imperial font-extrabold text-xs cursor-pointer disabled:opacity-50"
+                className="py-2 px-4 rounded-xl btn-imperial font-bold text-xs cursor-pointer disabled:opacity-50"
               >
                 {loadingTiming ? "排算中..." : "生成未來 7 日擇吉表"}
               </button>

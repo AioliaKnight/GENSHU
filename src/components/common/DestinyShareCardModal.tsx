@@ -53,13 +53,13 @@ export function DestinyShareCardModal({
     try {
       const res = await fetch(previewUrl);
       const blob = await res.blob();
-      const file = new File([blob], `mingli-card-${analysis.meta.targetYear}.png`, {
+      const file = new File([blob], `genshu-card-${analysis.meta.targetYear}.png`, {
         type: "image/png",
       });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({
-          title: "天機玄樞 · 東西十脈命格金句卡",
-          text: "我的十脈命格金句卡（天機玄樞 MingLi Studio）",
+          title: "GENSHU · 天機玄樞｜東西十脈命格金句卡",
+          text: "我的十脈命格金句卡（GENSHU · 天機玄樞）",
           files: [file],
         });
         return;
@@ -85,26 +85,26 @@ export function DestinyShareCardModal({
             <button
               type="button"
               onClick={() => setTheme("obsidian")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${
                 theme === "obsidian"
-                  ? "surface-card text-[var(--text-main)] border border-[var(--border-strong)]/60"
+                  ? "surface-card text-[var(--text-main)] border border-[var(--border-strong)]"
                   : "text-[var(--text-muted)]"
               }`}
             >
               <Moon className="w-3.5 h-3.5 tone-gold" />
-              玄玉黑金箔
+              陰・玄青黛夜
             </button>
             <button
               type="button"
               onClick={() => setTheme("parchment")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${
                 theme === "parchment"
-                  ? "surface-card text-[var(--text-main)] border border-[var(--border-strong)]/60"
+                  ? "surface-card text-[var(--text-main)] border border-[var(--border-strong)]"
                   : "text-[var(--text-muted)]"
               }`}
             >
-              <Sun className="w-3.5 h-3.5 tone-gold" />
-              月白宣紙
+              <Sun className="w-3.5 h-3.5 tone-indigo" />
+              陽・素絹青墨
             </button>
           </div>
 
@@ -122,13 +122,13 @@ export function DestinyShareCardModal({
           </button>
         </div>
 
-        <div className="rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-elevated)] flex items-center justify-center p-2">
+        <div className="rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-elevated)] flex items-center justify-center p-2">
           {previewUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={previewUrl}
-              alt="天機玄樞命格金句分享卡預覽"
-              className="w-full max-w-[340px] rounded-xl shadow-md"
+              alt="GENSHU 天機玄樞命格金句分享卡預覽"
+              className="w-full max-w-[340px] rounded-lg border border-[var(--border-subtle)]"
             />
           ) : (
             <div className="h-[360px] flex items-center justify-center text-xs text-[var(--text-muted)]">

@@ -57,7 +57,7 @@ export function RetrogradeRadarCard({
 
   return (
     <section
-      className={`antique-frame rounded-2xl p-4 sm:p-5 space-y-4 ${statusTone.border}`}
+      className={`antique-frame rounded-xl p-4 sm:p-5 space-y-4 ${statusTone.border}`}
       aria-label="水星逆行與即時行星順逆雷達"
     >
       {/* Top Status Header */}
@@ -220,7 +220,7 @@ export function RetrogradeRadarCard({
                     {p.name}
                   </span>
                   <span
-                    className={`text-[9.5px] px-1.5 py-0.5 rounded-full font-bold ${
+                    className={`text-[10.5px] px-1.5 py-0.5 rounded-full font-bold ${
                       p.isRetrograde
                         ? "pill-cinnabar"
                         : p.isStationary

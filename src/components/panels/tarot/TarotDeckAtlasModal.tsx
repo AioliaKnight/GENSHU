@@ -197,7 +197,7 @@ export function TarotDeckAtlasModal({
                     }}
                     className={`w-full text-left px-2.5 py-2 rounded-xl flex items-center gap-2.5 cursor-pointer transition-all ${
                       active
-                        ? "btn-imperial shadow-sm"
+                        ? "btn-imperial "
                         : "surface-card hover:border-[var(--accent-gold)] border border-transparent"
                     }`}
                   >
@@ -295,7 +295,7 @@ export function TarotDeckAtlasModal({
                           subtitle: `${selectedAtlasCard.suitLabel} · ${selectedAtlasCard.astro} · ${eso.goldenDawnTitle}`,
                         })
                       }
-                      className="w-24 sm:w-28 aspect-[2/3] rounded-xl overflow-hidden border-2 border-[var(--accent-gold)]/75 shrink-0 shadow-md relative group cursor-pointer focus:outline-none"
+                      className="w-24 sm:w-28 aspect-[2/3] rounded-xl overflow-hidden border-2 border-[var(--accent-gold)]/75 shrink-0 relative group cursor-pointer focus:outline-none"
                       title="點擊放大鑑賞原畫"
                     >
                       <img

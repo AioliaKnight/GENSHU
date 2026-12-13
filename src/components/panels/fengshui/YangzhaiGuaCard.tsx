@@ -24,7 +24,7 @@ export function YangzhaiGuaCard() {
       : "pill-cinnabar";
 
   return (
-    <div className="surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
+    <div className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-xl glass-pill flex items-center justify-center">

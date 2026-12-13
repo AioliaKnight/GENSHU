@@ -71,7 +71,7 @@ export function InfoExplainer({
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="w-full text-left surface-elevated/85 hover:bg-[var(--bg-card)] rounded-2xl px-3.5 py-2.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/55 flex items-center justify-between gap-3 cursor-pointer transition-colors group"
+            className="w-full text-left surface-elevated/85 hover:bg-[var(--bg-card)] rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/55 flex items-center justify-between gap-3 cursor-pointer transition-colors group"
             title={title}
           >
             <div className="flex items-center gap-2.5 min-w-0">
@@ -129,7 +129,7 @@ export function InfoExplainer({
                   key={i}
                   className="studio-step-card flex items-start gap-2.5 rounded-xl px-3.5 py-2.5"
                 >
-                  <span className="w-6 h-6 rounded-lg pill-cinnabar font-mono text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-6 h-6 rounded-lg pill-cinnabar font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                     0{i + 1}
                   </span>
                   <p className="text-[var(--text-main)]/92 leading-relaxed">{line}</p>
@@ -151,7 +151,7 @@ export function InfoExplainer({
 
           {/* Clickable Interactive Jargon Chips */}
           {resolvedTerms.length > 0 && (
-            <div className="surface-elevated rounded-2xl p-3.5 space-y-2 border border-[var(--border-subtle)]">
+            <div className="surface-elevated rounded-xl p-3.5 space-y-2 border border-[var(--border-subtle)]">
               <div className="text-[11px] font-bold tone-indigo flex items-center gap-1.5">
                 <HelpCircle className="w-3.5 h-3.5" />
                 本頁關鍵術語（點擊任一詞彙立即白話翻譯）

@@ -1209,7 +1209,7 @@ export function KabbalahTree3DCanvas({
               ref={(el) => {
                 veilLabelRefs.current[v.id] = el;
               }}
-              className="absolute top-0 left-0 px-2 py-0.5 rounded-full text-[9.5px] font-bold backdrop-blur-md border whitespace-nowrap transition-opacity"
+              className="absolute top-0 left-0 px-2 py-0.5 rounded-full text-[10.5px] font-bold backdrop-blur-md border whitespace-nowrap transition-opacity"
               style={{
                 backgroundColor: "rgba(10, 8, 24, 0.75)",
                 borderColor: `${v.strokeColor}88`,
@@ -1242,14 +1242,14 @@ export function KabbalahTree3DCanvas({
               }}
               onClick={() => onSelectPath(p.pathNumber)}
               title={`路徑 ${p.pathNumber} · ${p.hebrewLetter} ${p.letterName} ↔ #${p.majorNumber} ${p.tarotZhName}`}
-              className={`absolute top-0 left-0 px-1.5 py-[1px] rounded-full text-[9.5px] font-bold font-mono leading-tight border cursor-pointer transition-colors hover:scale-110 ${
+              className={`absolute top-0 left-0 px-1.5 py-[1px] rounded-full text-[10px] font-semibold font-mono leading-tight border cursor-pointer transition-colors hover:scale-110 ${
                 isSelected
-                  ? "bg-amber-300 text-slate-950 border-white shadow-[0_0_12px_rgba(253,224,71,0.85)]"
+                  ? "bg-[#d7b472] text-[#10161d] border-[#faf7f0]"
                   : isActive
                   ? qliphothMode
-                    ? "bg-rose-600/95 text-white border-rose-200 shadow-[0_0_10px_rgba(244,63,94,0.8)]"
-                    : "bg-amber-500/95 text-slate-950 border-amber-100 shadow-[0_0_10px_rgba(245,158,11,0.75)]"
-                  : "bg-[#110e28]/82 text-amber-100/90 border-amber-300/35 hover:border-amber-200 hover:bg-amber-400/25"
+                    ? "bg-[#a63c2e] text-[#faf7f0] border-[#df7663]"
+                    : "bg-[#c9a058] text-[#10161d] border-[#efe9de]"
+                  : "bg-[#131a22]/85 text-[#efe9de]/90 border-[#d7b472]/35 hover:border-[#d7b472] hover:bg-[#c9a058]/25"
               }`}
               style={{ opacity: 0 }}
             >
@@ -1271,28 +1271,28 @@ export function KabbalahTree3DCanvas({
                 sphereLabelRefs.current[node.id] = el;
               }}
               onClick={() => onSelectSphere(node.id)}
-              className={`pointer-events-auto absolute top-0 left-0 px-2 py-0.5 rounded-xl border backdrop-blur-md cursor-pointer transition-colors whitespace-nowrap flex items-center gap-1 ${
+              className={`pointer-events-auto absolute top-0 left-0 px-2 py-0.5 rounded-lg border backdrop-blur-md cursor-pointer transition-colors whitespace-nowrap flex items-center gap-1 ${
                 isSelected
-                  ? "bg-amber-400/95 text-slate-950 border-white shadow-[0_0_14px_rgba(251,191,36,0.85)]"
+                  ? "bg-[#c9a058] text-[#10161d] border-[#faf7f0]"
                   : isActive
                   ? qliphothMode
-                    ? "bg-rose-950/90 text-rose-100 border-rose-400/80 shadow-[0_0_10px_rgba(244,63,94,0.65)]"
-                    : "bg-[#1c1638]/90 text-amber-100 border-amber-300/80 shadow-[0_0_10px_rgba(245,158,11,0.55)]"
+                    ? "bg-[#381816]/92 text-[#f6d6cf] border-[#df7663]"
+                    : "bg-[#1b242f]/92 text-[#efe9de] border-[#d7b472]"
                   : node.isHidden
-                  ? "bg-violet-950/85 text-violet-200 border-violet-400/70 border-dashed"
-                  : "bg-[#0d0a20]/80 text-slate-200/92 border-white/15 hover:border-amber-300/60"
+                  ? "bg-[#1b242f]/85 text-[#77b1d9] border-[#77b1d9]/65 border-dashed"
+                  : "bg-[#0d1218]/85 text-[#efe9de]/90 border-white/15 hover:border-[#d7b472]/60"
               }`}
               style={{ opacity: 0 }}
             >
-              <span className="text-[9.5px] font-mono font-bold opacity-80">
+              <span className="text-[10px] font-mono font-semibold opacity-80">
                 {node.isHidden ? "✦" : node.number}
               </span>
-              <span className="text-[10.5px] font-serif-editorial font-extrabold">
+              <span className="text-[11px] font-serif-editorial font-bold">
                 {node.zhName}
               </span>
-              <span className="text-[9.5px] font-semibold opacity-85">{node.name}</span>
+              <span className="text-[10px] font-medium opacity-85">{node.name}</span>
               {hitCount > 0 && (
-                <span className="ml-0.5 inline-flex items-center justify-center min-w-[15px] h-[15px] px-1 rounded-full bg-rose-500 text-white text-[9px] font-extrabold">
+                <span className="ml-0.5 inline-flex items-center justify-center min-w-[15px] h-[15px] px-1 rounded-full bg-[#a63c2e] text-[#faf7f0] text-[10.5px] font-bold">
                   {hitCount}
                 </span>
               )}
@@ -1303,8 +1303,8 @@ export function KabbalahTree3DCanvas({
 
       {/* Top-Left Live HUD Badge */}
       <div className="absolute top-3 left-3 z-20 flex flex-wrap items-center gap-1.5 pointer-events-none">
-        <span className="px-2.5 py-1 rounded-full bg-black/58 backdrop-blur-md border border-amber-300/35 text-[10.5px] font-bold text-amber-200 flex items-center gap-1.5">
-          <Compass className="w-3 h-3 text-amber-300" />
+        <span className="px-2.5 py-1 rounded-md bg-[#0d1218]/78 backdrop-blur-md border border-[#d7b472]/35 text-[11px] font-semibold text-[#d7b472] flex items-center gap-1.5">
+          <Compass className="w-3 h-3 text-[#d7b472]" />
           {qliphothMode
             ? "逆樹陰影 Qliphoth 3D 透視"
             : `Liber 777 · ${activeScaleMeta.zhLabel}（${activeScaleMeta.worldLabel}）`}
@@ -1312,15 +1312,15 @@ export function KabbalahTree3DCanvas({
       </div>
 
       {/* Top-Right 3D Camera Controls */}
-      <div className="absolute top-3 right-3 z-20 flex items-center gap-1 bg-black/58 backdrop-blur-md p-1 rounded-xl border border-white/15">
+      <div className="absolute top-3 right-3 z-20 flex items-center gap-1 bg-[#0d1218]/78 backdrop-blur-md p-1 rounded-lg border border-white/15">
         <button
           type="button"
           onClick={() => setAutoRotate((v) => !v)}
           title={autoRotate ? "暫停自動旋轉" : "開啟自動旋轉"}
-          className={`p-1.5 rounded-lg text-xs cursor-pointer transition-colors ${
+          className={`p-1.5 rounded-md text-xs cursor-pointer transition-colors ${
             autoRotate
-              ? "bg-amber-400/25 text-amber-200"
-              : "text-slate-300 hover:bg-white/10"
+              ? "bg-[#c9a058]/25 text-[#d7b472]"
+              : "text-[#efe9de]/80 hover:bg-white/10"
           }`}
         >
           {autoRotate ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
@@ -1329,7 +1329,7 @@ export function KabbalahTree3DCanvas({
           type="button"
           onClick={() => handleZoom(-1.8)}
           title="放大（或按住 Ctrl + 滾輪）"
-          className="p-1.5 rounded-lg text-slate-200 hover:bg-white/10 cursor-pointer"
+          className="p-1.5 rounded-md text-[#efe9de]/85 hover:bg-white/10 cursor-pointer"
         >
           <ZoomIn className="w-3.5 h-3.5" />
         </button>
@@ -1337,7 +1337,7 @@ export function KabbalahTree3DCanvas({
           type="button"
           onClick={() => handleZoom(1.8)}
           title="縮小（或按住 Ctrl + 滾輪）"
-          className="p-1.5 rounded-lg text-slate-200 hover:bg-white/10 cursor-pointer"
+          className="p-1.5 rounded-md text-[#efe9de]/85 hover:bg-white/10 cursor-pointer"
         >
           <ZoomOut className="w-3.5 h-3.5" />
         </button>
@@ -1345,7 +1345,7 @@ export function KabbalahTree3DCanvas({
           type="button"
           onClick={handleResetView}
           title="重置 3D 聖殿正面視角"
-          className="p-1.5 rounded-lg text-slate-200 hover:bg-white/10 cursor-pointer"
+          className="p-1.5 rounded-md text-[#efe9de]/85 hover:bg-white/10 cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" />
         </button>
@@ -1353,21 +1353,21 @@ export function KabbalahTree3DCanvas({
 
       {/* Bottom Interactive Hover Telemetry Bar */}
       <div className="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between gap-2 pointer-events-none">
-        <div className="px-3 py-1.5 rounded-xl bg-black/65 backdrop-blur-md border border-white/15 text-[11px] text-amber-100/95 truncate max-w-[78%]">
+        <div className="px-3 py-1.5 rounded-lg bg-[#0d1218]/80 backdrop-blur-md border border-white/15 text-[11px] text-[#efe9de]/95 truncate max-w-[78%]">
           {hoveredInfo ||
             (flowMode === "lightning"
               ? "閃電之徑（1→10）：拖曳旋轉 3D 聖殿，點擊任一質點／路徑展開 Liber 777 詳解"
               : "智慧之蛇（32→30→27→24→22→19→16→14→12）：沿真實希伯來路徑蜿蜒覺醒")}
         </div>
-        <div className="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-black/58 backdrop-blur-md border border-white/12 text-[10px] text-slate-300 shrink-0">
+        <div className="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#0d1218]/78 backdrop-blur-md border border-white/12 text-[10.5px] text-[#95a1ae] shrink-0">
           <span className="flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-rose-400" /> 嚴厲左柱
+            <span className="w-2 h-2 rounded-full bg-[#df7663]" /> 嚴厲左柱
           </span>
           <span className="flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-amber-300" /> 平衡中柱
+            <span className="w-2 h-2 rounded-full bg-[#d7b472]" /> 平衡中柱
           </span>
           <span className="flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-sky-400" /> 慈悲右柱
+            <span className="w-2 h-2 rounded-full bg-[#77b1d9]" /> 慈悲右柱
           </span>
         </div>
       </div>

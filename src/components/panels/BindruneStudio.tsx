@@ -306,10 +306,10 @@ export function BindruneStudio({
   return (
     <div className="space-y-4">
       {/* Top East × West BaZi-to-Bindrune Banner */}
-      <div className="surface-elevated rounded-2xl p-4 sm:p-5 border border-[var(--accent-gold)]/45 space-y-3">
+      <div className="surface-elevated rounded-xl p-4 sm:p-5 border border-[var(--accent-gold)]/45 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="space-y-0.5">
-            <div className="font-serif-editorial font-extrabold text-base sm:text-lg flex items-center gap-2">
+            <div className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2">
               <Wand2 className="w-4 h-4 tone-gold shrink-0" />
               中西合璧・盧恩組合祝福印記 × 刺青圖騰工坊（Bindrune Atelier）
             </div>
@@ -346,7 +346,7 @@ export function BindruneStudio({
                   onClick={() => handleToggleTargetElement(el)}
                   className={`px-2.5 py-1 rounded-xl text-xs font-bold cursor-pointer transition-all inline-flex items-center gap-1 border ${
                     active
-                      ? "pill-gold border-[var(--accent-gold)] shadow-2xs"
+                      ? "pill-gold border-[var(--accent-gold)] "
                       : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
                   }`}
                 >
@@ -356,7 +356,7 @@ export function BindruneStudio({
                   />
                   補{el}
                   {isBaZiNeed && (
-                    <span className="text-[9px] px-1 rounded bg-[var(--accent-cinnabar)]/15 tone-cinnabar">
+                    <span className="text-[10.5px] px-1 rounded bg-[var(--accent-cinnabar)]/15 tone-cinnabar">
                       命盤喜補
                     </span>
                   )}
@@ -389,7 +389,7 @@ export function BindruneStudio({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Left: Live Bindrune Canvas + Style / Layout / Export */}
         <div className="lg:col-span-6 space-y-3">
-          <div className="surface-card rounded-2xl p-4 border border-[var(--border-subtle)] space-y-3">
+          <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-3">
             {/* Preview Mode Header */}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="font-serif-editorial font-bold text-sm tone-gold truncate">
@@ -602,10 +602,10 @@ export function BindruneStudio({
                           key={sz}
                           type="button"
                           onClick={() => setSkinScale(sz)}
-                          className={`px-2 py-0.5 rounded-lg font-bold cursor-pointer ${
+                          className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer ${
                             skinScale === sz
-                              ? "bg-amber-200/90 text-slate-950"
-                              : "text-slate-200 hover:bg-white/10"
+                              ? "bg-[#c9a058] text-[#10161d]"
+                              : "text-[#efe9de]/85 hover:bg-white/10"
                           }`}
                         >
                           {lbl}
@@ -617,10 +617,10 @@ export function BindruneStudio({
                       <button
                         type="button"
                         onClick={() => setSkinInkMode("tattoo_black")}
-                        className={`px-2 py-0.5 rounded-lg font-bold cursor-pointer ${
+                        className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer ${
                           skinInkMode === "tattoo_black"
-                            ? "bg-white text-slate-950"
-                            : "text-slate-200 hover:bg-white/10"
+                            ? "bg-[#faf7f0] text-[#10161d]"
+                            : "text-[#efe9de]/85 hover:bg-white/10"
                         }`}
                       >
                         純黑墨
@@ -628,10 +628,10 @@ export function BindruneStudio({
                       <button
                         type="button"
                         onClick={() => setSkinInkMode("tattoo_cinnabar")}
-                        className={`px-2 py-0.5 rounded-lg font-bold cursor-pointer ${
+                        className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer ${
                           skinInkMode === "tattoo_cinnabar"
-                            ? "bg-rose-700 text-white"
-                            : "text-rose-200 hover:bg-white/10"
+                            ? "bg-[#a63c2e] text-[#faf7f0]"
+                            : "text-[#df7663] hover:bg-white/10"
                         }`}
                       >
                         朱砂紅墨
@@ -706,7 +706,7 @@ export function BindruneStudio({
                     dangerouslySetInnerHTML={{ __html: svgMarkup }}
                   />
 
-                  <div className="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between text-[10.5px] px-3 py-1.5 rounded-xl bg-black/60 backdrop-blur-md text-amber-100 border border-white/10">
+                  <div className="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between text-[11px] px-3 py-1.5 rounded-lg bg-[#0d1218]/78 backdrop-blur-md text-[#efe9de] border border-[#d7b472]/25">
                     <span>
                       {previewBackdrop === "skin_wrist"
                         ? "手腕內側細線微刺青比例（建議 3.5–4.5 cm）"
@@ -716,7 +716,7 @@ export function BindruneStudio({
                         ? "後頸／脊椎中線直柱比例（建議 6–9 cm）"
                         : "前臂內側中軸刺青比例（建議 7–10 cm）"}
                     </span>
-                    <span className="font-mono font-bold text-amber-300">
+                    <span className="font-mono font-bold text-[#d7b472]">
                       {selectedRuneIds.map((id) => ELDER_FUTHARK_24.find((r) => r.id === id)?.glyph).join(" ")}
                     </span>
                   </div>
@@ -744,7 +744,7 @@ export function BindruneStudio({
                       }`}
                     >
                       <div className="text-[11px] font-bold">{opt.label}</div>
-                      <div className="text-[9.5px] opacity-80">{opt.desc}</div>
+                      <div className="text-[10.5px] opacity-80">{opt.desc}</div>
                     </button>
                   ))}
                 </div>
@@ -869,7 +869,7 @@ export function BindruneStudio({
         {/* Right: Active Composition Interpretation + 6 Presets + 24 Rune Customizer */}
         <div className="lg:col-span-6 space-y-3">
           {/* Active Formula & East-West Explanation */}
-          <div className="surface-card rounded-2xl p-4 border border-[var(--accent-gold)]/40 space-y-3">
+          <div className="surface-card rounded-xl p-4 border border-[var(--accent-gold)]/40 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                 目前合體符文配方（{selectedRuneIds.length} / 4 符）
@@ -892,16 +892,16 @@ export function BindruneStudio({
                   className="surface-elevated rounded-xl px-3 py-2 border border-[var(--border-subtle)] flex items-center justify-between gap-2"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="w-8 h-8 rounded-lg bg-[#161224] text-amber-200 border border-amber-300/40 flex items-center justify-center text-lg font-bold shrink-0">
+                    <span className="w-8 h-8 rounded-md bg-[#131a22] text-[#d7b472] border border-[#d7b472]/40 flex items-center justify-center text-lg font-bold shrink-0">
                       {rune.glyph}
                     </span>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-xs font-extrabold text-[var(--text-main)]">
+                        <span className="text-xs font-bold text-[var(--text-main)]">
                           {rune.nameEn} · {rune.nameZh.split("（")[0]}
                         </span>
                         <span
-                          className="text-[9.5px] px-1.5 py-0.5 rounded-full font-bold text-white"
+                          className="text-[10.5px] px-1.5 py-0.5 rounded-full font-bold text-white"
                           style={{
                             backgroundColor:
                               meta.wuxing === "金"
@@ -936,7 +936,7 @@ export function BindruneStudio({
 
             {/* Tattoo Safety Caution if any high-tension rune was manually added */}
             {customEval.cautions.length > 0 && (
-              <div className="rounded-xl p-3 border border-rose-500/50 bg-rose-500/10 space-y-1 text-[11px] text-rose-700 dark:text-rose-200">
+              <div className="editorial-callout callout-cinnabar space-y-1 text-xs tone-cinnabar">
                 <div className="font-bold flex items-center gap-1.5">
                   <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
                   刺青祝福安全提醒
@@ -962,7 +962,7 @@ export function BindruneStudio({
           </div>
 
           {/* Name-to-Elder-Futhark Transliterator (fbosch/rune-converter) */}
-          <div className="surface-card rounded-2xl p-4 border border-[var(--border-subtle)] space-y-2.5">
+          <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="font-serif-editorial font-bold text-xs sm:text-sm flex items-center gap-1.5">
                 <Type className="w-4 h-4 tone-indigo" />
@@ -985,7 +985,7 @@ export function BindruneStudio({
                 placeholder="輸入英文名、漢語拼音或祝福詞（如 Leo, YuXuan, LOVE）"
                 className="flex-1 rounded-xl px-3 py-2 text-xs font-mono surface-elevated border border-[var(--border-strong)]/50 focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]/50"
               />
-              <div className="px-3 py-2 rounded-xl bg-[#131024] border border-amber-300/35 text-amber-200 font-mono text-base font-bold tracking-[0.22em] text-center min-w-[120px]">
+              <div className="px-3 py-2 rounded-lg bg-[#131a22] border border-[#d7b472]/35 text-[#d7b472] font-mono text-base font-bold tracking-[0.22em] text-center min-w-[120px]">
                 {nameTranslit.runicText || "—"}
               </div>
             </div>
@@ -1005,7 +1005,7 @@ export function BindruneStudio({
           </div>
 
           {/* 6 Curated Popular Tattoo & Blessing Presets */}
-          <div className="surface-card rounded-2xl p-4 border border-[var(--border-subtle)] space-y-2.5">
+          <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5">
             <div className="font-serif-editorial font-bold text-xs sm:text-sm flex items-center gap-1.5">
               <Sparkles className="w-4 h-4 tone-gold" />
               熱門祝福刺青配方一鍵套用
@@ -1031,7 +1031,7 @@ export function BindruneStudio({
           </div>
 
           {/* 24 Elder Futhark Custom Rune Picker */}
-          <div className="surface-card rounded-2xl p-4 border border-[var(--border-subtle)] space-y-2.5">
+          <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="font-serif-editorial font-bold text-xs sm:text-sm">
                 自由疊加 24 古弗薩克符文（最多 4 符）
@@ -1066,18 +1066,18 @@ export function BindruneStudio({
                     title={`${r.glyph} ${r.nameEn}（補${meta.wuxing}・${meta.blessingDomain}）`}
                     className={`p-1.5 rounded-xl border text-center cursor-pointer transition-all relative ${
                       isSelected
-                        ? "pill-gold border-[var(--accent-gold)] shadow-xs"
+                        ? "pill-gold border-[var(--accent-gold)] "
                         : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/60"
                     }`}
                   >
                     {!meta.isAuspiciousForTattoo && (
                       <span
-                        className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-rose-500"
+                        className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-[var(--accent-cinnabar)]"
                         title="高張力符文（刺青慎選）"
                       />
                     )}
                     <div className="text-lg font-bold leading-none">{r.glyph}</div>
-                    <div className="text-[9.5px] font-bold truncate mt-1">{r.nameEn}</div>
+                    <div className="text-[10.5px] font-bold truncate mt-1">{r.nameEn}</div>
                     <div
                       className="text-[8.5px] font-bold"
                       style={{
