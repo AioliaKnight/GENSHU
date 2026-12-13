@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [2026-12-14] — 演算法架構升級、第 45 座十天干六域劇本庫與解析多樣性大躍進（Engine v3.4）
+- **系統架構升級：伺服器端確定性 LRU 排盤快取與效能遙測（`analysisCache.ts` + `/api/analyze` + `/api/health`）**：
+  - 新增 `DeterministicAnalysisCache`（128 筆有界 LRU 淘汰、15 分鐘 TTL、正規化生辰快取鍵），重複切換分頁或命造時排盤耗時由 `~55ms` 降至 `< 0.1ms`（500× 加速），並於 `/api/analyze` 回傳 `X-Genshu-Cache`、`X-Genshu-Engine-Ms` 與標準 `Server-Timing` 標頭，同時將快取命中率與佔用量納入 `/api/health` 監控。
+- **擴充第 45 座核心資料庫：十天干六大生活領域實戰劇本庫（`personalPlaybookDB.ts` + `kbManifest.generated.ts`）**：
+  - 建立涵蓋 **甲～癸十天干 × 性格／事業／財富／感情／健康／社交六大領域（60 組現代白話劇本）** 與 **六維交叉驗證 × 四種東西共振姿態（24 組動態白話行動合成器）** 的結構化資料庫，全站古典與現代原典庫正式擴增至 **45 座模組（1,416.8 KB、22,027 行）**。
+- **根除重複罐頭句，大幅拉升個人專論與十脈論證解析多樣性（`personalProfileEngine.ts` + `multiSystemEngine.ts` + Test #36）**：
+  - 將原本 12 組不同命盤實測僅 `8%–44%` 唯一度的靜態行動建議、避雷紅燈、直斷結論（`career.redFlags`、`wealth/love/social.actionTips`、`social.verdict`）與東西六維 `plainActionAdvice`（原 `17%–67%`），全面改由十天干原廠氣質、紫微宮星、月亮／金星、人類圖內在權威與東西強弱姿態動態合成；新增 **Test #36** 鎖定 12 盤實測全維度唯一度 `>= 10/12 (83–100%)` 與 LRU 快取正確性。
+
 ## [2026-12-13] — 全站 11 大頁面 UI/UX 體檢與細節收口（CIS v3.3.1）
 - **補齊合盤與八字四參合內嵌表單與閱讀紙井（`CompatibilityStudioPanel.tsx` + `BaziSiheAuditCard.tsx`）**：將合盤 3 處乙方輸入框統一改接 `.mingli-field`（補上 iOS 防自動放大與天青聚焦環），並將合盤與八字四參合殘留的 7 處 `bg-[var(--bg-card)]` 內嵌解讀卡收斂為 `.reading-well` 專注紙井。
 - **全站 11 大模組長文段落可讀性收口**：批次升級各面板殘留的 `12px` 淡灰說明段落為 `13px`、`leading-[1.82]` 與 `--text-secondary` 高對比墨色，使 11 個分頁閱讀體驗 100% 齊一。

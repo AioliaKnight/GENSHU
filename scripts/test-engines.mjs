@@ -1312,6 +1312,60 @@ await test("35. GENSHU Flat Wabi-Sabi CIS, Taiji Polarity, Unified AppDialog & P
   }
 });
 
+
+await test("36. Engine Architecture v3.4: Deterministic LRU Cache & 12-Chart Narrative Diversity Audit", async () => {
+  const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
+  const { DeterministicAnalysisCache } = await import("@/lib/engines/analysisCache");
+  const { STEM_DOMAIN_PLAYBOOK_DB } = await import("@/lib/data/personalPlaybookDB");
+
+  assert.equal(Object.keys(STEM_DOMAIN_PLAYBOOK_DB).length, 10, "personalPlaybookDB must cover all 10 Heavenly Stems");
+
+  const charts = [
+    { name: "甲子男", date: "1984-02-15", time: "06:30", gender: "male", city: "台北", longitude: 121.56, latitude: 25.03 },
+    { name: "乙丑女", date: "1985-05-22", time: "14:15", gender: "female", city: "台北", longitude: 121.56, latitude: 25.03 },
+    { name: "丙寅男", date: "1986-08-09", time: "11:45", gender: "male", city: "高雄", longitude: 120.30, latitude: 22.62 },
+    { name: "丁卯女", date: "1987-11-03", time: "21:20", gender: "female", city: "台中", longitude: 120.67, latitude: 24.14 },
+    { name: "戊辰男", date: "1988-03-28", time: "08:05", gender: "male", city: "香港", longitude: 114.17, latitude: 22.32 },
+    { name: "己巳女", date: "1989-07-14", time: "16:40", gender: "female", city: "東京", longitude: 139.69, latitude: 35.69 },
+    { name: "庚午男", date: "1990-01-19", time: "03:10", gender: "male", city: "台北", longitude: 121.56, latitude: 25.03 },
+    { name: "辛未女", date: "1991-09-25", time: "19:50", gender: "female", city: "台北", longitude: 121.56, latitude: 25.03 },
+    { name: "壬申男", date: "1992-12-07", time: "00:45", gender: "male", city: "新加坡", longitude: 103.82, latitude: 1.35 },
+    { name: "癸酉女", date: "1993-04-11", time: "12:30", gender: "female", city: "台北", longitude: 121.56, latitude: 25.03 },
+    { name: "甲戌男", date: "1994-06-30", time: "09:15", gender: "male", city: "台北", longitude: 121.56, latitude: 25.03 },
+    { name: "乙亥女", date: "1995-10-18", time: "23:15", gender: "female", city: "台北", longitude: 121.56, latitude: 25.03 },
+  ];
+
+  // Verify LRU cache MISS -> HIT determinism & bounded eviction
+  const cache = new DeterministicAnalysisCache(8, 60_000);
+  const first = cache.getOrCompute({ ...charts[0], targetYear: 2026 }, runUnifiedAnalysis);
+  const second = cache.getOrCompute({ ...charts[0], targetYear: 2026 }, runUnifiedAnalysis);
+  assert.equal(first.cacheStatus, "MISS", "First compute must be a cache MISS");
+  assert.equal(second.cacheStatus, "HIT", "Second identical compute must be a cache HIT");
+  assert.equal(first.result.masterSynthesis.overallScore, second.result.masterSynthesis.overallScore, "Cached output must match computed output");
+
+  const results = charts.map((c) => cache.getOrCompute({ ...c, targetYear: 2026 }, runUnifiedAnalysis).result);
+  assert.ok(cache.getStats().size <= 8, "LRU cache must enforce maxEntries bound");
+
+  // Verify dramatic diversity upgrade across all 6 personalProfile topics
+  for (const key of ["personality", "career", "wealth", "love", "health", "social"]) {
+    const verdicts = new Set(results.map((r) => r.personalProfile.topics.find((t) => t.key === key)?.verdict));
+    const tips = new Set(results.map((r) => r.personalProfile.topics.find((t) => t.key === key)?.actionTips?.[0]));
+    const flags = new Set(results.map((r) => r.personalProfile.topics.find((t) => t.key === key)?.redFlags?.[0]));
+    assert.ok(verdicts.size >= 10, `personal.${key}.verdict diversity must be >= 10/12 (got ${verdicts.size})`);
+    assert.ok(tips.size >= 10, `personal.${key}.actionTips[0] diversity must be >= 10/12 (got ${tips.size})`);
+    assert.ok(flags.size >= 10, `personal.${key}.redFlags[0] diversity must be >= 10/12 (got ${flags.size})`);
+  }
+
+  // Verify cross-verification plainActionAdvice diversity across all 6 dimensions
+  for (let i = 0; i < 6; i++) {
+    const advices = new Set(results.map((r) => r.crossVerification.dimensions[i]?.plainActionAdvice));
+    assert.ok(
+      advices.size >= 10,
+      `crossVerification.dimensions[${i}].plainActionAdvice diversity must be >= 10/12 (got ${advices.size})`
+    );
+  }
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

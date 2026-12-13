@@ -1,3 +1,4 @@
+import { composeCrossDimPlainAction } from "../data/personalPlaybookDB";
 import { buildCrossVerificationSummaryVernacular, buildUserLifeSynthesis } from "../data/vernacularNarrativeDB";
 import {
   canonicalElementPairKey,
@@ -435,51 +436,23 @@ export function buildCrossVerification(
     const strongestVoice = `${topVote.system}（${topVote.score}分）：${topVote.finding}`;
     const sharpestDissent = `${bottomVote.system}（${bottomVote.score}分）：${bottomVote.finding}`;
 
-    const buildPlainAction = (): string => {
-      if (dimension === "事業官祿") {
-        if (signalType === "強共識信號" && weightedScore >= 68) {
-          return `順風度高（${weightedScore}分），今年別只做執行，直接拿代表作爭取主導權、談薪或擴大客單價，並把核心提案排在喜用旺月。`;
-        }
-        if (signalType === "矛盾信號") {
-          return `機會與阻力並存（離散 ±${dispersion}），先在原職或核心項目做出可驗證成績再談跳槽／擴張，切忌一時衝動裸辭。`;
-        }
-        return `穩步打磨專業護城河，善用「${topVote.system}」的優勢項目換口碑，避開「${bottomVote.system}」提醒的耗能環節。`;
-      }
-      if (dimension === "財運累積") {
-        if (weightedScore >= 68 && signalType !== "矛盾信號") {
-          return `進帳訊號偏強，重點改放在「留住淨利」：大額入帳立刻抽 25–30% 進只進不出底倉，其餘再規劃靈活配置。`;
-        }
-        if (signalType === "矛盾信號" || weightedScore < 58) {
-          return `現金流張力明顯（${eastWestStatus}），今年先守本金與 6 個月緊急預備金，絕不融資加槓桿、替人作保或口頭合夥。`;
-        }
-        return `採「主業穩定現金流＋自動定期定額」雙軌推進，大額支出或投資一律先設 72 小時冷靜期。`;
-      }
-      if (dimension === "感情人際") {
-        if (weightedScore >= 68) {
-          return `人緣與貴人磁場順流，適合主動深化 3–5 位高頻戰友與伴侶溝通；重要合作先把權責寫進文字更能長久。`;
-        }
-        if (signalType === "矛盾信號") {
-          return `關係容易因期待落差起摩擦（離散 ±${dispersion}），遇分歧先確認事實、別冷戰猜心，把精力留給真正雙向尊重的人。`;
-        }
-        return `重質不重量，減少無效應酬消耗，在平靜時先談清金錢、時間與界線共識。`;
-      }
-      if (dimension === "壓力健康") {
-        if (weightedScore < 60 || highYearPressure) {
-          return `身心負荷偏高（壓力指數 ${ziwei.targetYearInfo.pressureScore}/100），立刻設下 23:30 睡前停機線；只要連兩晚睡不滿 6 小時，隔天嚴禁做重大決策。`;
-        }
-        return `精力底盤相對穩定，維持每週固定運動與作息節律，就能在旺月衝刺時保持清醒判斷。`;
-      }
-      if (dimension === "流年轉折") {
-        const mercRetro = natalChart?.liveTransits?.retrogradeRadar?.mercury.phase === "retrograde";
-        const retroSuffix = mercRetro ? "（目前正值水逆期，合約簽署與重要切換務必二次核對細節。）" : "";
-        if (weightedScore >= 68) {
-          return `年度轉折偏向正向放大，看準旺月果斷推進關鍵節點，同時預留備案應對局部震盪。${retroSuffix}`;
-        }
-        return `年度節奏宜「先調體質、再求變盤」，重大轉換先以小規模試點驗證，別一次把所有籌碼推上牌桌。${retroSuffix}`;
-      }
-      // 天賦決策
-      return `重大選擇先過「${humanDesign?.authority.split("（")[0] || "內在直覺"}」檢核，把 80% 心力集中在「${topVote.system}」點出的長板，別拿短板跟人硬拚。`;
-    };
+    const buildPlainAction = (): string =>
+      composeCrossDimPlainAction({
+        dimension,
+        signalType,
+        weightedScore,
+        eastAvg,
+        westAvg,
+        eastWestStatus,
+        dispersion,
+        topSystem: topVote.system,
+        bottomSystem: bottomVote.system,
+        dmGan: bazi.dayMaster.gan,
+        xiYong: bazi.dayMaster.xiYong,
+        hdAuthority: humanDesign?.authority.split("（")[0] || "內在直覺",
+        yearPressure: ziwei.targetYearInfo.pressureScore,
+        mercRetro: natalChart?.liveTransits?.retrogradeRadar?.mercury.phase === "retrograde",
+      });
 
     return {
       dimension,

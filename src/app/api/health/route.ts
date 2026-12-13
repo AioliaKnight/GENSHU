@@ -3,6 +3,7 @@ import { BRAND_IDENTITY } from "@/lib/brand";
 import { CALCULATION_CONVENTIONS } from "@/lib/conventions";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { MCP_PROTOCOL_VERSION, MCP_TOOLS_MANIFEST } from "@/lib/mcp/manifest";
+import { sharedAnalysisCache } from "@/lib/engines/analysisCache";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +15,7 @@ export async function GET() {
       brandZh: BRAND_IDENTITY.zhName,
       tagline: BRAND_IDENTITY.tagline,
       dbModules: KB_MANIFEST.dbFileCount,
+      analysisCache: sharedAnalysisCache.getStats(),
       conventionsCount: CALCULATION_CONVENTIONS.length,
       mcp: {
         endpoint: "/api/mcp",

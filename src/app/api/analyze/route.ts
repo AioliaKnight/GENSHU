@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { runUnifiedAnalysis } from "@/lib/engines/multiSystemEngine";
+import { sharedAnalysisCache } from "@/lib/engines/analysisCache";
 import type { BirthInput } from "@/lib/types";
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -29,7 +30,7 @@ export async function POST(request: Request) {
         ? Math.floor(body.targetYear)
         : new Date().getFullYear();
 
-    const result = runUnifiedAnalysis({
+    const normalizedInput: BirthInput = {
       name: body.name || "緣主",
       formerName: body.formerName || "",
       calendarType: body.calendarType === "lunar" ? "lunar" : "solar",
@@ -43,9 +44,20 @@ export async function POST(request: Request) {
       latitude: typeof body.latitude === "number" ? body.latitude : 25.03,
       timezoneOffset: typeof body.timezoneOffset === "number" ? body.timezoneOffset : 8,
       targetYear,
-    });
+    };
 
-    return NextResponse.json(result);
+    const { result, cacheStatus, computeMs } = sharedAnalysisCache.getOrCompute(
+      normalizedInput,
+      runUnifiedAnalysis
+    );
+
+    return NextResponse.json(result, {
+      headers: {
+        "X-Genshu-Cache": cacheStatus,
+        "X-Genshu-Engine-Ms": String(computeMs),
+        "Server-Timing": `genshu-engine;dur=${computeMs};desc="${cacheStatus}"`,
+      },
+    });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "排盤計算失敗";
     return NextResponse.json({ error: msg }, { status: 500 });
