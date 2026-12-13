@@ -1,4 +1,10 @@
 import { buildCrossVerificationSummaryVernacular, buildUserLifeSynthesis } from "../data/vernacularNarrativeDB";
+import {
+  canonicalElementPairKey,
+  ELEMENT_PAIR_ARCHETYPES_DB,
+  lookupSynastryPairMeaning,
+  lookupZiWeiFlyingNote,
+} from "../data/compatibilityNarrativeDB";
 import { Lunar, Solar } from "lunar-typescript";
 import { findZiWeiPalace } from "../data/ziweiSynthesisDB";
 import type {
@@ -6,7 +12,9 @@ import type {
   BaziResult,
   BirthInput,
   BirthRuneProfile,
+  CompatibilityDimensionScore,
   CompatibilityResult,
+  ZiWeiFlyingSiHuaEntry,
   CrossSystemKey,
   CrossSystemSummary,
   CrossSystemVote,
@@ -1495,10 +1503,12 @@ export function runUnifiedAnalysis(input: BirthInput): UnifiedAnalysisResponse {
   };
 }
 
-// Compatibility Synastry (xuemian168/bazi-skill)
+// Compatibility Synastry (Three-System Deep Engine: BaZi + ZiWei 48-Palace Flying SiHua + Western Synastry)
 export function calculateCompatibility(personA: BirthInput, personB: BirthInput): CompatibilityResult {
-  const a = calculateBazi(resolveSolarBirthInput(personA).resolved);
-  const b = calculateBazi(resolveSolarBirthInput(personB).resolved);
+  const resolvedA = resolveSolarBirthInput(personA).resolved;
+  const resolvedB = resolveSolarBirthInput(personB).resolved;
+  const a = calculateBazi(resolvedA);
+  const b = calculateBazi(resolvedB);
 
   const highlights: string[] = [];
   const cautions: string[] = [];
@@ -1508,60 +1518,119 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
   const aTopEl = (Object.entries(a.elements).sort((x, y) => y[1].weight - x[1].weight)[0]?.[0]) as BaziResult["dayMaster"]["element"];
   const bTopEl = (Object.entries(b.elements).sort((x, y) => y[1].weight - x[1].weight)[0]?.[0]) as BaziResult["dayMaster"]["element"];
 
+  let aFeedsB: "補喜用" | "偏忌神" | "中性平穩" = "中性平穩";
+  let bFeedsA: "補喜用" | "偏忌神" | "中性平穩" = "中性平穩";
+
   if (b.dayMaster.xiYong.includes(aTopEl)) {
     compScore += 18;
-    highlights.push(`甲方最旺五行【${aTopEl}】正好補益乙方喜用神（${b.dayMaster.xiYong.join("、")}），相處自然帶旺對方。`);
+    aFeedsB = "補喜用";
+    highlights.push(
+      `甲方最旺的【${aTopEl}】氣正好接住乙方喜用神（${b.dayMaster.xiYong.join("、")}），日常相處就能自然幫對方補氣與帶旺決策。`
+    );
   } else if (b.dayMaster.jiShen.includes(aTopEl)) {
     compScore -= 8;
-    cautions.push(`甲方最旺五行【${aTopEl}】偏近乙方忌神方向，日常互動宜多留獨立緩衝空間與明確分工。`);
+    aFeedsB = "偏忌神";
+    cautions.push(
+      `甲方最強的【${aTopEl}】氣接近乙方忌神方向，相處久了容易讓乙方感到壓力偏重，保留各自獨處與決策空間很關鍵。`
+    );
   }
+
   if (a.dayMaster.xiYong.includes(bTopEl)) {
     compScore += 18;
-    highlights.push(`乙方最旺五行【${bTopEl}】正好補益甲方喜用神（${a.dayMaster.xiYong.join("、")}），形成雙向五行互補。`);
+    bFeedsA = "補喜用";
+    highlights.push(
+      `乙方最旺的【${bTopEl}】氣精準補益甲方喜用神（${a.dayMaster.xiYong.join("、")}），對方在關鍵節點能成為你的實質加分器。`
+    );
   } else if (a.dayMaster.jiShen.includes(bTopEl)) {
     compScore -= 8;
-    cautions.push(`乙方最旺五行【${bTopEl}】偏近甲方忌神方向，重大財務與生活決策宜先達書面共識。`);
+    bFeedsA = "偏忌神";
+    cautions.push(
+      `乙方最旺的【${bTopEl}】氣偏向甲方忌神區間，牽涉大額開銷或長期承諾前建議先用條列共識對齊，別靠臨場默契。`
+    );
   }
 
   // 2. Day Pillar Harmony
   let harmonyScore = 62;
-  const ganCombos = ["甲己", "乙庚", "丙辛", "丁壬", "戊癸"];
+  const ganCombos: Record<string, string> = {
+    甲己: "中正之合（重承諾、講實務，適合一起打地基）",
+    己甲: "中正之合（重承諾、講實務，適合一起打地基）",
+    乙庚: "仁義之合（一柔一剛，外柔內決、很會替彼此撐腰）",
+    庚乙: "仁義之合（一柔一剛，外柔內決、很會替彼此撐腰）",
+    丙辛: "威制之合（吸引力強且有氣場火花，互補張力迷人）",
+    辛丙: "威制之合（吸引力強且有氣場火花，互補張力迷人）",
+    丁壬: "淫慝之合（情感濃烈細膩，很容易一見投緣、心有靈犀）",
+    壬丁: "淫慝之合（情感濃烈細膩，很容易一見投緣、心有靈犀）",
+    戊癸: "無情之合（跨界互補力極強，一個務實守成、一個靈活破局）",
+    癸戊: "無情之合（跨界互補力極強，一個務實守成、一個靈活破局）",
+  };
   const zhiSixCombos = ["子丑", "寅亥", "卯戌", "辰酉", "巳申", "午未"];
   const zhiClashes = ["子午", "丑未", "寅申", "卯酉", "辰戌", "巳亥"];
 
   const dayGanPair = a.dayMaster.gan + b.dayMaster.gan;
   const dayZhiA = a.pillars[2].zhi;
   const dayZhiB = b.pillars[2].zhi;
+  const dayZhiPair = `${dayZhiA}${dayZhiB}`;
 
-  if (ganCombos.some((c) => c.includes(a.dayMaster.gan) && c.includes(b.dayMaster.gan) && a.dayMaster.gan !== b.dayMaster.gan)) {
+  let dayGanRelation = `日主【${a.dayMaster.gan}${a.dayMaster.element} × ${b.dayMaster.gan}${b.dayMaster.element}】平勢並行`;
+  let dayZhiRelation = `夫妻宮【${dayZhiPair}】平穩無硬沖`;
+  let hasGanCombo = false;
+  let hasZhiCombo = false;
+  let hasZhiClash = false;
+
+  if (ganCombos[dayGanPair]) {
     harmonyScore += 22;
-    highlights.push(`雙方日干【${dayGanPair}】成天干五合，天生吸引力與默契度高。`);
-  } else if (ELEMENT_PRODUCES[a.dayMaster.element] === b.dayMaster.element || ELEMENT_PRODUCES[b.dayMaster.element] === a.dayMaster.element) {
+    hasGanCombo = true;
+    dayGanRelation = `天干五合【${dayGanPair}】・${ganCombos[dayGanPair]}`;
+    highlights.push(`雙方日干【${dayGanPair}】成${ganCombos[dayGanPair]}，天生磁場貼合、溝通切入點特別順。`);
+  } else if (ELEMENT_PRODUCES[a.dayMaster.element] === b.dayMaster.element) {
     harmonyScore += 14;
-    highlights.push(`雙方日主五行【${a.dayMaster.element}↔${b.dayMaster.element}】相生，溝通與情感流動順暢。`);
+    dayGanRelation = `日主相生（甲${a.dayMaster.element}生乙${b.dayMaster.element}・甲方主動滋養乙方）`;
+    highlights.push(
+      `甲方日主【${a.dayMaster.gan}${a.dayMaster.element}】生助乙方【${b.dayMaster.gan}${b.dayMaster.element}】，甲方容易在無形中照顧與點燃乙方，付出感強。`
+    );
+  } else if (ELEMENT_PRODUCES[b.dayMaster.element] === a.dayMaster.element) {
+    harmonyScore += 14;
+    dayGanRelation = `日主相生（乙${b.dayMaster.element}生甲${a.dayMaster.element}・乙方主動滋養甲方）`;
+    highlights.push(
+      `乙方日主【${b.dayMaster.gan}${b.dayMaster.element}】生助甲方【${a.dayMaster.gan}${a.dayMaster.element}】，乙方天然懂得接住你的想法並給予情緒與實質支撐。`
+    );
+  } else if (a.dayMaster.element === b.dayMaster.element) {
+    harmonyScore += 8;
+    dayGanRelation = `日主同氣（雙${a.dayMaster.element}並肩・三觀節奏貼近）`;
+    highlights.push(
+      `雙方同屬【${a.dayMaster.element}】氣日主，看待世界與處理問題的底層邏輯接近，不需要太多解釋就能對頻。`
+    );
   } else if (ELEMENT_CONTROLS[a.dayMaster.element] === b.dayMaster.element || ELEMENT_CONTROLS[b.dayMaster.element] === a.dayMaster.element) {
     harmonyScore -= 8;
-    cautions.push(`雙方日主五行【${a.dayMaster.element}↔${b.dayMaster.element}】存在相克張力，重大決策宜明確分工。`);
+    const controller = ELEMENT_CONTROLS[a.dayMaster.element] === b.dayMaster.element ? "甲方" : "乙方";
+    dayGanRelation = `日主相克（${a.dayMaster.element}↔${b.dayMaster.element}・${controller}主導性偏強）`;
+    cautions.push(
+      `雙方日主【${a.dayMaster.element}↔${b.dayMaster.element}】帶有相克砥礪張力，${controller}說話與決策容易偏直，提前劃清主導權能大幅減少摩擦。`
+    );
   }
 
   if (zhiSixCombos.some((c) => c.includes(dayZhiA) && c.includes(dayZhiB) && dayZhiA !== dayZhiB)) {
     harmonyScore += 16;
-    highlights.push(`雙方日支（夫妻宮）【${dayZhiA}${dayZhiB}】六合，生活節奏與居家相處融洽。`);
+    hasZhiCombo = true;
+    dayZhiRelation = `夫妻宮【${dayZhiPair}】六合（居家默契高、越住越順）`;
+    highlights.push(`雙方日支（夫妻宮）【${dayZhiPair}】成六合，生活作息、居家習慣與私下相處氛圍特別鬆弛融洽。`);
   } else if (zhiClashes.some((c) => c.includes(dayZhiA) && c.includes(dayZhiB) && dayZhiA !== dayZhiB)) {
     harmonyScore -= 14;
-    cautions.push(`日支【${dayZhiA}${dayZhiB}】逢六沖，容易在生活習慣或金錢觀念上爆發急躁爭執，宜留冷靜緩衝期。`);
+    hasZhiClash = true;
+    dayZhiRelation = `夫妻宮【${dayZhiPair}】六沖（生活節奏拉扯、宜留冷靜期）`;
+    cautions.push(
+      `雙方日支【${dayZhiPair}】逢六沖，私下相處容易因作息、整潔標準或金錢節奏突然擦槍走火，約定「氣頭上先暫停 20 分鐘」最管用。`
+    );
+  } else if (dayZhiA === dayZhiB) {
+    harmonyScore += 6;
+    dayZhiRelation = `夫妻宮同支【${dayZhiPair}】（習慣相似、需防同時固執）`;
   }
 
-  if (highlights.length === 0) {
-    highlights.push("雙方八字結構平穩對等，無劇烈衝克，適合靠共同目標逐步深化信任。");
-  }
-  if (cautions.length === 0) {
-    cautions.push("核心結構無明顯硬傷，日常留意情緒節奏與雙方獨立空間即可。");
-  }
+  // 3. Archetype from 15 Five-Element Pair DB
+  const pairKey = canonicalElementPairKey(a.dayMaster.element, b.dayMaster.element);
+  const archetypeEntry = ELEMENT_PAIR_ARCHETYPES_DB[pairKey] || ELEMENT_PAIR_ARCHETYPES_DB["木_火"];
 
-  // 3. ZiWei Mutual SiHua Flying (紫微四化互飛：甲命宮干飛入乙盤 & 乙命宮干飛入甲盤)
-  const resolvedA = resolveSolarBirthInput(personA).resolved;
-  const resolvedB = resolveSolarBirthInput(personB).resolved;
+  // 4. ZiWei Mutual SiHua Flying (紫微四化互飛 × 48宮位專屬白話庫)
   const zwA = calculateZiWei(resolvedA);
   const zwB = calculateZiWei(resolvedB);
 
@@ -1585,53 +1654,96 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
 
   const traceFly = (fromStem: string, targetPalaces: typeof zwB.palaces, label: string) => {
     const sh = SIHUA_TABLE[fromStem];
-    if (!sh) return { notes: [`${label}命干資訊保留，互動以平和溝通為主。`], delta: 0 };
+    if (!sh) {
+      return {
+        notes: [`${label}命干資訊保留，互動以平和溝通為主。`],
+        entries: [] as ZiWeiFlyingSiHuaEntry[],
+        delta: 0,
+        hits: { love: 0, wealth: 0, career: 0, emotion: 0 },
+      };
+    }
     const [lu, quan, ke, ji] = sh;
     const findPalace = (star: string) =>
       targetPalaces.find(
         (p) => p.majorStars.some((s) => s.name === star) || p.minorStars.some((s) => s.name === star)
       )?.name;
+
     const notes: string[] = [];
+    const entries: ZiWeiFlyingSiHuaEntry[] = [];
     let delta = 0;
-    const pLu = findPalace(lu);
-    if (pLu) {
-      notes.push(`化祿（${lu}）飛入對方【${pLu}】：帶來好感、資源滋養與輕鬆愉快的互動氛圍。`);
-      delta += ["命宮", "夫妻宮", "福德宮", "財帛宮"].some((k) => pLu.includes(k)) ? 10 : 5;
-    }
-    const pKe = findPalace(ke);
-    if (pKe) {
-      notes.push(`化科（${ke}）飛入對方【${pKe}】：彼此欣賞才華，遇事能理性講道理、互相給台階。`);
-      delta += 5;
-    }
-    const pQuan = findPalace(quan);
-    if (pQuan) {
-      notes.push(`化權（${quan}）飛入對方【${pQuan}】：在該領域容易有主導欲與責任感，分工清楚最加分。`);
-      delta += 2;
-    }
-    const pJi = findPalace(ji);
-    if (pJi) {
-      notes.push(`化忌（${ji}）飛入對方【${pJi}】：執念與在意度集中在此，記得多溝通少猜忌。`);
-      delta -= ["命宮", "夫妻宮", "福德宮"].some((k) => pJi.includes(k)) ? 6 : 3;
-    }
-    return { notes, delta };
+    const hits = { love: 0, wealth: 0, career: 0, emotion: 0 };
+
+    const record = (siHua: "化祿" | "化權" | "化科" | "化忌", star: string, palace: string | undefined) => {
+      if (!palace) return;
+      const reading = lookupZiWeiFlyingNote(siHua, palace);
+      entries.push({ siHua, star, palace, reading });
+      notes.push(`${siHua}（${star}）飛入對方【${palace}】：${reading}`);
+      if (siHua === "化祿") {
+        delta += ["命宮", "夫妻", "福德", "財帛"].some((k) => palace.includes(k)) ? 10 : 5;
+        if (palace.includes("夫妻") || palace.includes("子女") || palace.includes("命")) hits.love += 10;
+        if (palace.includes("財帛") || palace.includes("田宅")) hits.wealth += 10;
+        if (palace.includes("官祿") || palace.includes("遷移")) hits.career += 10;
+        if (palace.includes("福德") || palace.includes("疾厄")) hits.emotion += 10;
+      } else if (siHua === "化科") {
+        delta += 5;
+        hits.emotion += 5;
+        if (palace.includes("官祿") || palace.includes("遷移")) hits.career += 6;
+      } else if (siHua === "化權") {
+        delta += 2;
+        if (palace.includes("官祿") || palace.includes("財帛")) hits.career += 6;
+        if (palace.includes("財帛")) hits.wealth += 4;
+      } else {
+        delta -= ["命宮", "夫妻", "福德"].some((k) => palace.includes(k)) ? 6 : 3;
+        if (palace.includes("夫妻") || palace.includes("福德")) hits.emotion -= 7;
+        if (palace.includes("財帛") || palace.includes("兄弟")) hits.wealth -= 6;
+      }
+    };
+
+    record("化祿", lu, findPalace(lu));
+    record("化科", ke, findPalace(ke));
+    record("化權", quan, findPalace(quan));
+    record("化忌", ji, findPalace(ji));
+
+    return { notes, entries, delta, hits };
   };
 
   const flyAB = traceFly(mingA?.heavenlyStem || a.dayMaster.gan, zwB.palaces, "甲方");
   const flyBA = traceFly(mingB?.heavenlyStem || b.dayMaster.gan, zwA.palaces, "乙方");
   const ziweiScore = Math.min(96, Math.max(48, 72 + flyAB.delta + flyBA.delta));
 
-  // 4. Western Synastry (西洋比較盤核心相位：太陽／月亮／金星／火星)
+  const abLu = flyAB.entries.find((e) => e.siHua === "化祿");
+  const baLu = flyBA.entries.find((e) => e.siHua === "化祿");
+  const abJi = flyAB.entries.find((e) => e.siHua === "化忌");
+  const baJi = flyBA.entries.find((e) => e.siHua === "化忌");
+
+  if (abLu && ["夫妻", "命宮", "福德", "財帛", "官祿"].some((k) => abLu.palace.includes(k))) {
+    highlights.push(`紫微甲飛乙化祿（${abLu.star}）落入對方【${abLu.palace}】：${abLu.reading}`);
+  } else if (baLu && ["夫妻", "命宮", "福德", "財帛", "官祿"].some((k) => baLu.palace.includes(k))) {
+    highlights.push(`紫微乙飛甲化祿（${baLu.star}）落入你的【${baLu.palace}】：${baLu.reading}`);
+  }
+
+  if (abJi && ["夫妻", "財帛", "福德", "田宅"].some((k) => abJi.palace.includes(k))) {
+    cautions.push(`紫微甲飛乙化忌（${abJi.star}）觸動對方【${abJi.palace}】：${abJi.reading}`);
+  } else if (baJi && ["夫妻", "財帛", "福德", "田宅"].some((k) => baJi.palace.includes(k))) {
+    cautions.push(`紫微乙飛甲化忌（${baJi.star}）落入你的【${baJi.palace}】：${baJi.reading}`);
+  }
+
+  // 5. Western Synastry (西洋比較盤 10 組行星配對專屬資料庫)
   const ncA = calculateNatalChart(resolvedA);
   const ncB = calculateNatalChart(resolvedB);
   const coreKeys = ["Sun", "Moon", "Venus", "Mars"];
   const synAspects: NonNullable<CompatibilityResult["westernSynastry"]>["aspects"] = [];
   let synScore = 70;
-  const aspectDefs: { name: string; angle: number; orb: number; nature: "和諧" | "張力" | "融合"; delta: number; note: string }[] = [
-    { name: "合相", angle: 0, orb: 7, nature: "融合", delta: 9, note: "能量直接共振，默契與吸引力強烈" },
-    { name: "三分拱", angle: 120, orb: 6, nature: "和諧", delta: 8, note: "相處自然流暢，不費力就能理解彼此" },
-    { name: "六分相", angle: 60, orb: 5, nature: "和諧", delta: 5, note: "互動有火花且具成長互補空間" },
-    { name: "四分刑", angle: 90, orb: 5.5, nature: "張力", delta: -5, note: "節奏與期待不同，需要刻意協調邊界" },
-    { name: "二分沖", angle: 180, orb: 6, nature: "張力", delta: -4, note: "強烈的互補拉扯，磨合得當反能成為最佳拍檔" },
+  let venusMarsBonus = 0;
+  let moonEmotionBonus = 0;
+  let sunCareerBonus = 0;
+
+  const aspectDefs: { name: string; angle: number; orb: number; nature: "和諧" | "張力" | "融合"; delta: number }[] = [
+    { name: "合相", angle: 0, orb: 7, nature: "融合", delta: 9 },
+    { name: "三分拱", angle: 120, orb: 6, nature: "和諧", delta: 8 },
+    { name: "六分相", angle: 60, orb: 5, nature: "和諧", delta: 5 },
+    { name: "四分刑", angle: 90, orb: 5.5, nature: "張力", delta: -5 },
+    { name: "二分沖", angle: 180, orb: 6, nature: "張力", delta: -4 },
   ];
 
   for (const kA of coreKeys) {
@@ -1646,14 +1758,28 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
         const orb = Math.abs(diff - ad.angle);
         if (orb <= ad.orb) {
           synScore += ad.delta;
+          const pairMeaning = lookupSynastryPairMeaning(kA, kB, ad.nature);
           synAspects.push({
             planetA: pA.name,
             planetB: pB.name,
             type: ad.name,
             orb: Math.round(orb * 10) / 10,
             nature: ad.nature,
-            meaning: `甲${pA.name} × 乙${pB.name}成${ad.name}：${ad.note}。`,
+            meaning: pairMeaning,
           });
+          if (
+            (kA === "Venus" && kB === "Mars") ||
+            (kA === "Mars" && kB === "Venus") ||
+            (kA === "Venus" && kB === "Venus")
+          ) {
+            venusMarsBonus += ad.nature === "張力" ? 4 : 10;
+          }
+          if (kA === "Moon" || kB === "Moon") {
+            moonEmotionBonus += ad.nature === "張力" ? -6 : 8;
+          }
+          if (kA === "Sun" && (kB === "Sun" || kB === "Mars")) {
+            sunCareerBonus += ad.nature === "張力" ? -3 : 8;
+          }
           break;
         }
       }
@@ -1661,6 +1787,26 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
   }
   synAspects.sort((x, y) => x.orb - y.orb);
   const clampedSynScore = Math.min(96, Math.max(46, synScore));
+
+  if (synAspects.length > 0) {
+    const topAsp = synAspects[0];
+    if (topAsp.nature !== "張力") {
+      highlights.push(`比較盤最緊密相位【甲${topAsp.planetA}×乙${topAsp.planetB} ${topAsp.type}（${topAsp.orb}°）】：${topAsp.meaning}`);
+    } else {
+      cautions.push(`比較盤核心張力【甲${topAsp.planetA}×乙${topAsp.planetB} ${topAsp.type}（${topAsp.orb}°）】：${topAsp.meaning}`);
+    }
+  }
+
+  if (highlights.length === 0) {
+    highlights.push(
+      `雙方八字呈【${archetypeEntry.title}】平穩結構，無劇烈衝克，適合透過共同目標與生活節奏慢慢養出深厚默契。`
+    );
+  }
+  if (cautions.length === 0) {
+    cautions.push(
+      `三脈盤面無明顯硬傷，日常留意【${a.dayMaster.element}×${b.dayMaster.element}】的節奏落差與各自獨處回血空間即可。`
+    );
+  }
 
   const elementComplementScore = Math.min(98, Math.max(35, compScore));
   const pillarHarmonyScore = Math.min(98, Math.max(35, harmonyScore));
@@ -1673,38 +1819,173 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
   const grade: CompatibilityResult["grade"] =
     score >= 85 ? "天作共振" : score >= 72 ? "互補佳緣" : score >= 58 ? "磨合可期" : "需多體諒";
 
-  const overallAdvice =
+  // 6. Five-Dimension Breakdown (吸引力默契 / 情緒安全感 / 事業合夥力 / 財務同步度 / 長線續航力)
+  const clampDim = (v: number) => Math.min(98, Math.max(42, Math.round(v)));
+  const attractionScore = clampDim(
+    62 + (hasGanCombo ? 18 : 0) + venusMarsBonus + (flyAB.hits.love + flyBA.hits.love) * 0.7 + (a.dayMaster.element !== b.dayMaster.element ? 6 : 2)
+  );
+  const emotionScore = clampDim(
+    64 + (hasZhiCombo ? 14 : hasZhiClash ? -14 : 4) + moonEmotionBonus + (flyAB.hits.emotion + flyBA.hits.emotion) * 0.8
+  );
+  const careerScore = clampDim(
+    60 + (aFeedsB === "補喜用" ? 11 : 0) + (bFeedsA === "補喜用" ? 11 : 0) + sunCareerBonus + (flyAB.hits.career + flyBA.hits.career) * 0.8
+  );
+  const wealthScore = clampDim(
+    62 +
+      (aFeedsB === "補喜用" ? 12 : aFeedsB === "偏忌神" ? -6 : 2) +
+      (bFeedsA === "補喜用" ? 12 : bFeedsA === "偏忌神" ? -6 : 2) +
+      (flyAB.hits.wealth + flyBA.hits.wealth) * 0.8
+  );
+  const longevityScore = clampDim(
+    elementComplementScore * 0.4 + pillarHarmonyScore * 0.35 + ziweiScore * 0.25 + (hasZhiClash ? -5 : 4)
+  );
+
+  const fiveDimensions: CompatibilityDimensionScore[] = [
+    {
+      id: "attraction",
+      label: "吸引力與心動默契",
+      score: attractionScore,
+      summary: hasGanCombo
+        ? `日干【${dayGanPair}】五合帶動天然磁場，彼此很容易被對方的氣質與談吐吸引。`
+        : venusMarsBonus >= 8
+        ? "比較盤金星／火星互動活躍，相處不缺火花與新鮮感，很適合多創造共同體驗。"
+        : `屬於「${archetypeEntry.relationTag}」型吸引，越深聊共同興趣與目標越有化學反應。`,
+    },
+    {
+      id: "emotion",
+      label: "情緒安全與居家節奏",
+      score: emotionScore,
+      summary: hasZhiCombo
+        ? `夫妻宮【${dayZhiPair}】六合加分，私下相處鬆弛自在、彼此容易給到情緒承接。`
+        : hasZhiClash
+        ? `夫妻宮【${dayZhiPair}】帶六沖張力，作息與情緒表達節奏不同，先講規則比猜心更省力。`
+        : `月亮落在${ncA.moonSign}與${ncB.moonSign}，留意雙方壓力大時一個需要傾訴、一個需要安靜的差異。`,
+    },
+    {
+      id: "career",
+      label: "事業合夥與執行效率",
+      score: careerScore,
+      summary:
+        careerScore >= 78
+          ? `五行與命盤結構具高度互補，適合明確切分前端開拓與後端把關，能打出 1+1>2 戰力。`
+          : `兩人工作節奏與風險偏好不同，合作前把決策權限、交付標準與停損點寫清楚最穩妥。`,
+    },
+    {
+      id: "wealth",
+      label: "財務觀念與資源帶旺",
+      score: wealthScore,
+      summary:
+        aFeedsB === "補喜用" && bFeedsA === "補喜用"
+          ? `雙向五行互補喜用神（${aTopEl}↔${bTopEl}），屬於少見的雙向帶財配置，共同理財容易滾大資產。`
+          : aFeedsB === "補喜用" || bFeedsA === "補喜用"
+          ? `${aFeedsB === "補喜用" ? "甲方" : "乙方"}的優勢氣場能實質帶旺對方財路，但日常消費與儲蓄帳戶仍建議分層管理。`
+          : `雙方消費偏好與安全感門檻有別，採「共同基金池＋各自零用金」最能避免為錢起心結。`,
+    },
+    {
+      id: "longevity",
+      label: "長線續航與抗壓韌性",
+      score: longevityScore,
+      summary:
+        longevityScore >= 78
+          ? `底層五行與紫微四化支撐度穩健，熬過初期磨合後越往後走越有默契與信任複利。`
+          : `長跑關鍵不在於完全不吵架，而在於建立固定覆盤與降溫機制，把每次摩擦轉成升級契機。`,
+    },
+  ];
+
+  // 7. Concrete 3 Action Rules tailored to this specific pair
+  const actionRules: string[] = [
+    aFeedsB === "補喜用" || bFeedsA === "補喜用"
+      ? `善用五行帶旺流向：重大決定前多聽${aFeedsB === "補喜用" ? `甲方（旺${aTopEl}）` : `乙方（旺${bTopEl}）`}的直覺與建議，能幫另一方補齊盲點。`
+      : `尊重【${a.dayMaster.element}×${b.dayMaster.element}】各自的主場：重要決定採「一方提案、另一方做風險把關」的分工模式。`,
+    abJi
+      ? `留意紫微化忌觸發點（對方【${abJi.palace}】）：在此領域少用猜測與試探，直接把底線與期待講白反而最安心。`
+      : `每週保留一次不談帳單與工作進度的純粹相處時光，維持兩人最初的輕鬆默契。`,
+    hasZhiClash
+      ? `日支【${dayZhiPair}】逢沖必設「情緒冷卻暗號」：起爭執時先各自離場 20 分鐘，等語氣降溫再只針對單一事件找解法。`
+      : synAspects.some((s) => s.nature === "張力")
+      ? `面對比較盤張力相位（${synAspects.find((s) => s.nature === "張力")?.planetA}×${synAspects.find((s) => s.nature === "張力")?.planetB}），記得先接住對方情緒再討論對錯。`
+      : `維持「7 成共同目標＋3 成各自獨處空間」的黃金比例，讓這段「${archetypeEntry.relationTag}」關係長久保鮮。`,
+  ];
+
+  // 8. Rich, Dynamic Non-Boilerplate Overall Advice
+  const topSynNote =
+    synAspects.length > 0
+      ? `西洋比較盤以「甲${synAspects[0].planetA}×乙${synAspects[0].planetB} ${synAspects[0].type}」最為醒目，`
+      : `西洋比較盤星體分布各自獨立流暢，`;
+  const ziweiAnchor = abLu
+    ? `紫微甲飛乙化祿落入【${abLu.palace}】替關係注入天然好感，`
+    : baLu
+    ? `紫微乙飛甲化祿落入【${baLu.palace}】帶來溫暖支撐，`
+    : "";
+  const overallAdvice = `你們屬於「${archetypeEntry.title}（${a.dayMaster.gan}${a.dayMaster.element} × ${b.dayMaster.gan}${b.dayMaster.element}）」組合。${ziweiAnchor}${topSynNote}${
     score >= 82
-      ? "三脈（八字喜用 × 紫微四化互飛 × 西洋比較盤）整體共振度高，適合建立長期合作、伴侶共識或共同財務目標，只需保留各自適度獨處空間即可長久升溫。"
+      ? "三脈底層共振度極高，只要把各自強項放進明確分工裡，無論感情長跑或事業合夥都很容易走出 1+1>2 的複利。"
       : score >= 68
-      ? "雙方具備明顯互補價值，強項與盲點正好交錯；相處關鍵在於「分工明確、情緒當下先降溫再談事」，越懂得尊重彼此節奏越能發揮 1+1>2。"
-      : "雙方原生節奏與處理壓力的方式差異較大，這並不代表不能走得長久，而是需要把金錢、時間與界線規則講在前面，避免用猜測取代溝通。";
+      ? "彼此的長處與盲點正好交錯互補，相處的核心不在於改變對方，而是把金錢、時間與情緒降溫規則講在前面。"
+      : "兩人原生節奏與抗壓反應截然不同，這反而是跨界互補的契機——越早建立清楚的界線與溝通暗號，越能把張力轉成成長動力。"
+  }`;
+
+  const westernSummary =
+    synAspects.length > 0
+      ? `偵測到 ${synAspects.length} 組核心星體互動相位，其中「甲${synAspects[0].planetA}×乙${synAspects[0].planetB} ${synAspects[0].type}（容許度 ${synAspects[0].orb}°）」影響力最深——${synAspects[0].meaning}`
+      : `雙方太陽與月亮落在 ${ncA.sunSign}/${ncA.moonSign} 與 ${ncB.sunSign}/${ncB.moonSign}，核心行星呈獨立流暢分布、較少劇烈情緒拉扯，適合靠共同生活目標累積深層信任。`;
 
   return {
     score,
     grade,
-    personA: { dayMaster: a.dayMaster.gan, element: a.dayMaster.element, xiYong: a.dayMaster.xiYong },
-    personB: { dayMaster: b.dayMaster.gan, element: b.dayMaster.element, xiYong: b.dayMaster.xiYong },
+    personA: {
+      dayMaster: a.dayMaster.gan,
+      element: a.dayMaster.element,
+      xiYong: a.dayMaster.xiYong,
+      topElement: aTopEl,
+      dayBranch: dayZhiA,
+    },
+    personB: {
+      dayMaster: b.dayMaster.gan,
+      element: b.dayMaster.element,
+      xiYong: b.dayMaster.xiYong,
+      topElement: bTopEl,
+      dayBranch: dayZhiB,
+    },
     highlights,
     cautions,
     elementComplementScore,
     pillarHarmonyScore,
+    archetype: {
+      title: archetypeEntry.title,
+      subtitle: archetypeEntry.subtitle,
+      relationTag: archetypeEntry.relationTag,
+      chemistryStory: archetypeEntry.chemistryStory,
+    },
+    fiveDimensions,
+    deepPlaybook: {
+      romance: archetypeEntry.romanceScript,
+      business: archetypeEntry.businessScript,
+      money: archetypeEntry.moneyScript,
+      conflictReset: archetypeEntry.conflictResetScript,
+      actionRules,
+    },
+    baziDetails: {
+      dayGanRelation,
+      dayZhiRelation,
+      aFeedsB,
+      bFeedsA,
+    },
     ziweiMutualSiHua: {
       aMingStars,
       bMingStars,
       aToB: flyAB.notes,
       bToA: flyBA.notes,
+      aToBEntries: flyAB.entries,
+      bToAEntries: flyBA.entries,
       score: ziweiScore,
     },
     westernSynastry: {
       aSunMoon: `太陽${ncA.sunSign}・月亮${ncA.moonSign}`,
       bSunMoon: `太陽${ncB.sunSign}・月亮${ncB.moonSign}`,
-      aspects: synAspects.slice(0, 6),
+      aspects: synAspects.slice(0, 8),
       score: clampedSynScore,
-      summary:
-        synAspects.length > 0
-          ? `偵測到 ${synAspects.length} 組核心星體互動相位，以「${synAspects[0].planetA}×${synAspects[0].planetB} ${synAspects[0].type}」影響最深。`
-          : "雙方核心行星呈獨立流暢分布，較少劇烈情緒拉扯，適合以共同生活節奏培養默契。",
+      summary: westernSummary,
     },
     overallAdvice,
   };

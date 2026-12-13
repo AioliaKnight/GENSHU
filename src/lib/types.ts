@@ -1703,20 +1703,68 @@ export interface UnifiedAnalysisResponse {
   };
 }
 
+export interface CompatibilityDimensionScore {
+  id: "attraction" | "emotion" | "career" | "wealth" | "longevity";
+  label: string;
+  score: number;
+  summary: string;
+}
+
+export interface ZiWeiFlyingSiHuaEntry {
+  siHua: "化祿" | "化權" | "化科" | "化忌";
+  star: string;
+  palace: string;
+  reading: string;
+}
+
 export interface CompatibilityResult {
   score: number;
   grade: "天作共振" | "互補佳緣" | "磨合可期" | "需多體諒";
-  personA: { dayMaster: string; element: ElementName; xiYong: ElementName[] };
-  personB: { dayMaster: string; element: ElementName; xiYong: ElementName[] };
+  personA: {
+    dayMaster: string;
+    element: ElementName;
+    xiYong: ElementName[];
+    topElement?: ElementName;
+    dayBranch?: string;
+  };
+  personB: {
+    dayMaster: string;
+    element: ElementName;
+    xiYong: ElementName[];
+    topElement?: ElementName;
+    dayBranch?: string;
+  };
   highlights: string[];
   cautions: string[];
   elementComplementScore: number;
   pillarHarmonyScore: number;
+  archetype?: {
+    title: string;
+    subtitle: string;
+    relationTag: string;
+    chemistryStory: string;
+  };
+  fiveDimensions?: CompatibilityDimensionScore[];
+  deepPlaybook?: {
+    romance: string;
+    business: string;
+    money: string;
+    conflictReset: string;
+    actionRules: string[];
+  };
+  baziDetails?: {
+    dayGanRelation: string;
+    dayZhiRelation: string;
+    aFeedsB: "補喜用" | "偏忌神" | "中性平穩";
+    bFeedsA: "補喜用" | "偏忌神" | "中性平穩";
+  };
   ziweiMutualSiHua?: {
     aMingStars: string;
     bMingStars: string;
     aToB: string[];
     bToA: string[];
+    aToBEntries?: ZiWeiFlyingSiHuaEntry[];
+    bToAEntries?: ZiWeiFlyingSiHuaEntry[];
     score: number;
   };
   westernSynastry?: {

@@ -15,6 +15,7 @@ import { PaywallGate } from "@/components/common/PaywallGate";
 import { FengShuiLuopan } from "@/components/panels/FengShuiLuopan";
 import { QimenStudioPanel } from "@/components/panels/QimenStudioPanel";
 import { YangzhaiGuaCard } from "@/components/panels/fengshui/YangzhaiGuaCard";
+import { CompatibilityStudioPanel } from "@/components/panels/CompatibilityStudioPanel";
 import { Calendar, Compass, Grid3X3, HeartHandshake, Sparkles } from "lucide-react";
 
 export { CrossVerificationPanel } from "./CrossVerificationPanel";
@@ -247,158 +248,18 @@ export function CompatAndTimingPanel({
         onUpgradeClick={onUpgradeClick}
       >
         <div className="space-y-5">
-          <div className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
-            <h4 className="font-bold text-sm sm:text-base flex items-center gap-2">
-              <HeartHandshake className="w-4 h-4 text-[var(--accent-gold)]" />
-              東西三脈雙人合盤（八字喜用 × 紫微四化互飛 × 西洋比較盤）
-            </h4>
-            {savedProfiles.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                <span className="text-[var(--text-muted)] font-semibold">從本機命造庫快速帶入對象：</span>
-                {savedProfiles.slice(0, 6).map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() =>
-                      updatePartner({
-                        date: p.date,
-                        time: p.time || "12:00",
-                        gender: p.gender,
-                      })
-                    }
-                    className="px-2.5 py-1 rounded-lg surface-elevated hover:border-[var(--border-strong)] border border-[var(--border-subtle)] font-semibold cursor-pointer active:scale-95"
-                  >
-                    {p.name}（{p.date}）
-                  </button>
-                ))}
-              </div>
-            )}
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
-              <div className="space-y-1">
-                <label className="text-xs text-[var(--text-muted)]">對象出生日期（陽曆）</label>
-                <input
-                  type="date"
-                  value={partnerDate}
-                  onChange={(e) => updatePartner({ date: e.target.value })}
-                  className="w-full rounded-xl px-3 py-2 text-sm surface-elevated"
-                />
-              </div>
-              <div className="space-y-1">
-                <label className="text-xs text-[var(--text-muted)]">出生時間</label>
-                <input
-                  type="time"
-                  value={partnerTime}
-                  onChange={(e) => updatePartner({ time: e.target.value })}
-                  className="w-full rounded-xl px-3 py-2 text-sm surface-elevated"
-                />
-              </div>
-              <div className="space-y-1">
-                <label className="text-xs text-[var(--text-muted)]">對象性別</label>
-                <select
-                  value={partnerGender}
-                  onChange={(e) => updatePartner({ gender: e.target.value as "male" | "female" })}
-                  className="w-full rounded-xl px-3 py-2 text-sm surface-elevated"
-                >
-                  <option value="female">女命（坤造）</option>
-                  <option value="male">男命（乾造）</option>
-                </select>
-              </div>
-              <button
-                type="button"
-                onClick={runCompat}
-                disabled={loadingCompat}
-                className="py-2.5 px-4 rounded-xl btn-imperial font-extrabold text-sm cursor-pointer disabled:opacity-50"
-              >
-                {loadingCompat ? "合盤運算中..." : "計算雙人合盤"}
-              </button>
-            </div>
-
-            {compat && (
-              <div className="surface-elevated rounded-xl p-4 space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="text-base font-bold">
-                    合盤總評：<span className="text-2xl tone-gold">{compat.score}</span> 分 ·{" "}
-                    <span className="tone-jade">{compat.grade}</span>
-                  </div>
-                  <div className="text-xs text-[var(--text-muted)]">
-                    五行互補 {compat.elementComplementScore} 分｜日柱契合 {compat.pillarHarmonyScore} 分
-                  </div>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                  <div className="surface-card rounded-lg p-3 space-y-1">
-                    <div className="font-bold tone-jade">共振亮點</div>
-                    {compat.highlights.map((h, i) => (
-                      <p key={i}>• {h}</p>
-                    ))}
-                  </div>
-                  <div className="surface-card rounded-lg p-3 space-y-1">
-                    <div className="font-bold tone-ochre">磨合提醒</div>
-                    {compat.cautions.map((c, i) => (
-                      <p key={i}>• {c}</p>
-                    ))}
-                  </div>
-                </div>
-                {compat.overallAdvice && (
-                  <div className="surface-card rounded-lg p-3 text-xs leading-relaxed border border-[var(--border-subtle)]">
-                    <span className="font-bold tone-gold">三脈總評建議：</span>
-                    {compat.overallAdvice}
-                  </div>
-                )}
-                {compat.ziweiMutualSiHua && (
-                  <div className="surface-card rounded-lg p-3 space-y-2 text-xs border border-[var(--border-subtle)]">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-bold tone-cinnabar">
-                        紫微雙盤四化互飛（{compat.ziweiMutualSiHua.score}分）
-                      </span>
-                      <span className="text-[11px] text-[var(--text-muted)]">
-                        甲命宮：{compat.ziweiMutualSiHua.aMingStars} ｜ 乙命宮：{compat.ziweiMutualSiHua.bMingStars}
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                      <div className="space-y-1">
-                        <div className="font-semibold text-[var(--text-main)]">甲盤飛化 → 乙盤</div>
-                        {compat.ziweiMutualSiHua.aToB.map((n, i) => (
-                          <p key={i} className="text-[var(--text-muted)] leading-relaxed">• {n}</p>
-                        ))}
-                      </div>
-                      <div className="space-y-1">
-                        <div className="font-semibold text-[var(--text-main)]">乙盤飛化 → 甲盤</div>
-                        {compat.ziweiMutualSiHua.bToA.map((n, i) => (
-                          <p key={i} className="text-[var(--text-muted)] leading-relaxed">• {n}</p>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                )}
-                {compat.westernSynastry && (
-                  <div className="surface-card rounded-lg p-3 space-y-2 text-xs border border-[var(--border-subtle)]">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-bold tone-indigo">
-                        西洋比較盤 Synastry（{compat.westernSynastry.score}分）
-                      </span>
-                      <span className="text-[11px] text-[var(--text-muted)]">
-                        甲：{compat.westernSynastry.aSunMoon} ｜ 乙：{compat.westernSynastry.bSunMoon}
-                      </span>
-                    </div>
-                    <p className="text-[var(--text-muted)]">{compat.westernSynastry.summary}</p>
-                    {compat.westernSynastry.aspects.length > 0 && (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                        {compat.westernSynastry.aspects.map((asp, i) => (
-                          <div key={i} className="rounded-lg surface-elevated px-2.5 py-1.5 text-[11px]">
-                            <span className="font-bold text-[var(--text-main)]">
-                              甲{asp.planetA}×乙{asp.planetB} {asp.type}
-                            </span>
-                            <span className="text-[var(--text-muted)]">（{asp.orb}°）</span>
-                            <div className="text-[var(--text-muted)] mt-0.5">{asp.meaning}</div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
+          <CompatibilityStudioPanel
+            primaryInput={primaryInput}
+            data={data}
+            savedProfiles={savedProfiles}
+            partnerDate={partnerDate}
+            partnerTime={partnerTime}
+            partnerGender={partnerGender}
+            onUpdatePartner={updatePartner}
+            compat={compat}
+            loadingCompat={loadingCompat}
+            onRunCompat={runCompat}
+          />
 
           <div className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">

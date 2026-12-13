@@ -803,6 +803,53 @@ await test("23. Tone & Anti-Determinism / Zero Dev-Leak Regression Audit", async
   }
 });
 
+await test("24. Compatibility Anti-Boilerplate Diversity & 15-Pair / 48-Palace / 10-Synastry DB Coverage", async () => {
+  const { calculateCompatibility } = await import("@/lib/engines/multiSystemEngine");
+  const {
+    ELEMENT_PAIR_ARCHETYPES_DB,
+    ZIWEI_FLYING_PALACE_DB,
+    SYNASTRY_PAIR_DB,
+  } = await import("@/lib/data/compatibilityNarrativeDB");
+
+  assert.equal(Object.keys(ELEMENT_PAIR_ARCHETYPES_DB).length, 15, "Must cover all 15 unordered Five-Element pairs");
+  const totalZiWeiEntries = Object.values(ZIWEI_FLYING_PALACE_DB).reduce(
+    (sum, m) => sum + Object.keys(m).length,
+    0
+  );
+  assert.equal(totalZiWeiEntries, 48, "Must cover all 4 SiHua x 12 palaces = 48 unique ZiWei flying readings");
+  assert.equal(Object.keys(SYNASTRY_PAIR_DB).length, 10, "Must cover all 10 Sun/Moon/Venus/Mars Synastry pairs");
+
+  const c1 = calculateCompatibility(sampleInput, {
+    ...sampleInput,
+    name: "對象一",
+    date: "1994-05-18",
+    time: "10:30",
+    gender: "female",
+  });
+  const c2 = calculateCompatibility(sampleInput, {
+    ...sampleInput,
+    name: "對象二",
+    date: "1989-12-03",
+    time: "22:15",
+    gender: "female",
+  });
+
+  assert.equal(c1.fiveDimensions?.length, 5, "Compatibility must compute 5 relationship dimensions");
+  assert.equal(c1.deepPlaybook?.actionRules.length, 3, "Compatibility must generate 3 concrete action rules");
+  assert.ok(Boolean(c1.archetype?.title && c1.archetype?.chemistryStory), "Compatibility must include archetype story");
+  assert.ok((c1.ziweiMutualSiHua?.aToBEntries?.length ?? 0) >= 1, "Compatibility must emit structured ZiWei flying entries");
+  assert.notEqual(
+    c1.overallAdvice,
+    c2.overallAdvice,
+    "Different partner charts must produce distinct non-boilerplate overallAdvice"
+  );
+  assert.notEqual(
+    c1.archetype?.title + "|" + (c1.ziweiMutualSiHua?.aToB[0] || ""),
+    c2.archetype?.title + "|" + (c2.ziweiMutualSiHua?.aToB[0] || ""),
+    "Different partner charts must not emit identical archetype + ZiWei flying prose"
+  );
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

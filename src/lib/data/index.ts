@@ -109,3 +109,12 @@ export {
   buildDefenseFloorVernacular,
   buildCrossVerificationSummaryVernacular,
 } from "./vernacularNarrativeDB";
+export {
+  ELEMENT_PAIR_ARCHETYPES_DB,
+  ZIWEI_FLYING_PALACE_DB,
+  SYNASTRY_PAIR_DB,
+  canonicalElementPairKey,
+  lookupZiWeiFlyingNote,
+  lookupSynastryPairMeaning,
+  type ElementPairArchetype,
+} from "./compatibilityNarrativeDB";
