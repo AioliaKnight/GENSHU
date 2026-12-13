@@ -147,7 +147,7 @@ export function BaziNameologyTab({
       {/* Animated Visual SanCai Flow Diagram (天格 → 人格 → 地格) */}
       {nameology.sanCaiFlow && (
         <div
-          className={`surface-elevated rounded-xl p-4 space-y-3.5 border-l-4 ${
+          className={`surface-elevated rounded-xl p-4 space-y-3.5 border-l-2 ${
             nameology.sanCaiFlow.grade === "上吉連生"
               ? "border-[var(--accent-jade)]"
               : nameology.sanCaiFlow.grade === "磨練相克"
@@ -477,7 +477,7 @@ export function BaziNameologyTab({
                 81 數理：{modalGridObj.luck}
               </span>
             </div>
-            <div className="surface-elevated rounded-xl p-4 border-l-4 border-[var(--accent-gold)] space-y-1.5">
+            <div className="surface-elevated rounded-xl p-4 border-l-2 border-[var(--accent-gold)] space-y-1.5">
               <div className="text-xs font-bold tone-gold">格位深度釋義</div>
               <p className="text-sm leading-[1.85] text-[var(--text-main)]/94">{modalGridObj.commentary}</p>
             </div>

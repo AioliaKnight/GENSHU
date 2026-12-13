@@ -185,11 +185,11 @@ export function TarotDeckPicker({
               >
                 <div className="relative w-24 h-36 flex items-center justify-center my-1">
                   {/* Stacked 3D deck illusion */}
-                  <div className="absolute w-22 aspect-[2/3] rounded-xl bg-[#2c2119] border border-[var(--accent-gold)]/50 translate-x-2 translate-y-2 " />
-                  <div className="absolute w-22 aspect-[2/3] rounded-xl bg-[#3a2b20] border border-[var(--accent-gold)]/65 translate-x-1 translate-y-1 " />
+                  <div className="absolute w-22 aspect-[2/3] rounded-xl bg-[#1f1d1a] border border-[var(--accent-gold)]/50 translate-x-2 translate-y-2 " />
+                  <div className="absolute w-22 aspect-[2/3] rounded-xl bg-[#282521] border border-[var(--accent-gold)]/65 translate-x-1 translate-y-1 " />
                   <div className="relative w-22 aspect-[2/3] rounded-xl overflow-hidden border-2 border-[var(--accent-gold)] group-hover:border-[var(--accent-cinnabar)] ">
                     <img src={TAROT_CARD_BACK_IMG} alt={pile.title} className="w-full h-full object-cover" />
-                    <span className="absolute inset-x-0 bottom-0 bg-black/70 text-[#f8e7c2] text-[10px] font-mono py-0.5 text-center">
+                    <span className="absolute inset-x-0 bottom-0 bg-black/70 text-[#ede8df] text-[10px] font-mono py-0.5 text-center">
                       {pile.range}
                     </span>
                   </div>
@@ -276,7 +276,7 @@ export function TarotDeckPicker({
                     loading="lazy"
                   />
                   {isHovered && !isPicked && (
-                    <span className="absolute inset-x-0 bottom-0 bg-[#1a110b]/90 text-[#f9e5ba] text-[10.5px] font-mono font-bold py-0.5 text-center">
+                    <span className="absolute inset-x-0 bottom-0 bg-[#181714]/90 text-[#ede8df] text-[10.5px] font-mono font-bold py-0.5 text-center">
                       #{String(slot.slotIndex + 1).padStart(2, "0")}
                     </span>
                   )}
@@ -446,7 +446,7 @@ export function TarotDeckPicker({
                   className="w-full h-full object-cover"
                   loading="lazy"
                 />
-                <span className="absolute bottom-1 right-1 text-[8.5px] font-mono font-bold px-1 rounded bg-black/70 text-[#f5e3be]">
+                <span className="absolute bottom-1 right-1 text-[10px] font-mono font-bold px-1 rounded bg-black/70 text-[#ede8df]">
                   {slot.slotIndex + 1}
                 </span>
               </button>
@@ -498,7 +498,7 @@ export function TarotDeckPicker({
                           alt="已選牌"
                           className="w-full h-full object-cover"
                         />
-                        <span className="absolute top-1 right-1 text-[10.5px] font-mono font-bold px-1.5 py-0.2 rounded bg-black/75 text-[#fae7bd]">
+                        <span className="absolute top-1 right-1 text-[10.5px] font-mono font-bold px-1.5 py-0.2 rounded bg-black/75 text-[#ede8df]">
                           #{String(pickedSlotNum).padStart(2, "0")}
                         </span>
                       </>

@@ -1347,7 +1347,7 @@ export function BaziPanel({
                   )}
 
                   {bazi.mangPaiWork && (
-                    <div className="rounded-xl px-3.5 py-2.5 surface-elevated text-xs leading-relaxed space-y-1.5 border-l-4 border-[var(--accent-cinnabar)]">
+                    <div className="rounded-xl px-3.5 py-2.5 surface-elevated text-xs leading-relaxed space-y-1.5 border-l-2 border-[var(--accent-cinnabar)]">
                       <p className="text-[var(--text-main)]/92">
                         <strong className="tone-cinnabar">盲派做功判讀：</strong>
                         {bazi.mangPaiWork.mechanism}
@@ -1403,7 +1403,7 @@ export function BaziPanel({
                   )}
 
                   {bazi.dayNaYinDetail && (
-                    <div className="surface-elevated rounded-xl p-3 space-y-1 border-l-4 border-[var(--accent-gold)] text-xs">
+                    <div className="surface-elevated rounded-xl p-3 space-y-1 border-l-2 border-[var(--accent-gold)] text-xs">
                       <div className="flex items-center justify-between gap-2">
                         <strong className="font-serif-editorial text-sm tone-gold">
                           日柱納音精義：{bazi.dayNaYinDetail.name}
@@ -1535,7 +1535,7 @@ export function BaziPanel({
                     </div>
                   </div>
 
-                  <div className="text-xs p-3.5 rounded-xl surface-elevated border-l-4 border-[var(--accent-gold)] leading-relaxed">
+                  <div className="text-xs p-3.5 rounded-xl surface-elevated border-l-2 border-[var(--accent-gold)] leading-relaxed">
                     <strong className="tone-gold">《窮通寶典》寒暖調候與扶抑合參：</strong>
                     {dayMaster.tiaoHou}
                   </div>
@@ -1715,7 +1715,7 @@ export function BaziPanel({
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -4 }}
                           transition={{ duration: 0.18 }}
-                          className="surface-elevated rounded-xl p-4 space-y-2.5 border-l-4 border-[var(--accent-cinnabar)] text-xs"
+                          className="surface-elevated rounded-xl p-4 space-y-2.5 border-l-2 border-[var(--accent-cinnabar)] text-xs"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="font-serif-editorial font-bold text-sm tone-cinnabar">
@@ -1806,7 +1806,7 @@ export function BaziPanel({
                           主導十神：{bazi.wealthMonetization.primaryTenGod}
                         </span>
                       </div>
-                      <div className="surface-elevated rounded-xl p-3.5 space-y-2 border-l-4 border-[var(--accent-gold)] text-xs">
+                      <div className="surface-elevated rounded-xl p-3.5 space-y-2 border-l-2 border-[var(--accent-gold)] text-xs">
                         <div className="font-serif-editorial font-bold text-sm tone-cinnabar">
                           {bazi.wealthMonetization.modeTitle}
                         </div>

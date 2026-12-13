@@ -942,7 +942,7 @@ export function MasterOverviewPanel({
                 </div>
 
                 {/* Annual Verdict Highlight */}
-                <div className="surface-elevated rounded-xl p-4 border-l-4 border-[var(--accent-gold)] text-xs sm:text-[13.5px] leading-[1.85] text-[var(--text-main)]/94">
+                <div className="surface-elevated rounded-xl p-4 border-l-2 border-[var(--accent-gold)] text-xs sm:text-[13.5px] leading-[1.85] text-[var(--text-main)]/94">
                   {ap.annualVerdict}
                 </div>
 

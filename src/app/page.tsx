@@ -407,7 +407,7 @@ export default function HomePage() {
 
   // Sync browser/PWA status bar theme-color dynamically with Taiji Yang/Yin toggle
   useEffect(() => {
-    const color = inkNightMode ? "#141311" : "#f5f1e8";
+    const color = inkNightMode ? "#161513" : "#f6f3ec";
     document.documentElement.style.backgroundColor = color;
     const metas = document.querySelectorAll('meta[name="theme-color"]');
     if (metas.length > 0) {
@@ -653,8 +653,8 @@ export default function HomePage() {
           <div className="ambient-orb-cinnabar absolute top-[22%] -right-32 w-[460px] h-[460px] rounded-full" />
         </div>
 
-        {/* Minimalist Luxury Editorial Header */}
-        <header className="header-gallery sticky top-0 z-30 pt-[env(safe-area-inset-top)] backdrop-blur-md [transform:translate3d(0,0,0)] border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/92 select-none no-print">
+        {/* Minimalist Song Editorial Header */}
+        <header className="header-gallery sticky top-0 z-30 pt-[env(safe-area-inset-top)] backdrop-blur-md [transform:translate3d(0,0,0)] border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/88 select-none no-print">
           <div className="max-w-[1380px] mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-3">
             <button
               type="button"
@@ -752,7 +752,7 @@ export default function HomePage() {
           <ScrollProgressBar loading={loading} />
         </header>
 
-        <div className="relative z-10 max-w-[1380px] mx-auto px-3.5 sm:px-6 py-5 sm:py-7">
+        <div className="relative z-10 max-w-[1380px] mx-auto px-3.5 sm:px-6 py-6 sm:py-8">
           {/* PWA Mobile Install Prompt Banner */}
           <div className="mb-3 no-print">
             <PwaInstallBanner />
@@ -1069,7 +1069,7 @@ export default function HomePage() {
                           <span>{activeGroup.group}</span>
                         </div>
                         <div className="flex items-center gap-2.5 flex-wrap">
-                          <h2 className="font-serif-editorial text-2xl sm:text-[26px] font-bold tracking-[0.04em] leading-tight text-[var(--text-main)]">
+                          <h2 className="font-serif-editorial text-2xl sm:text-[26px] font-bold tracking-[0.07em] leading-tight text-[var(--text-main)]">
                             {activeTabMeta.label}
                           </h2>
                           {sectionGuide && (

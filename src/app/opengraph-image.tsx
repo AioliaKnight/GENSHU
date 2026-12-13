@@ -25,8 +25,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "56px 68px",
-          background: "#f5f1e8",
-          color: "#1f1e1c",
+          background: "#f6f3ec",
+          color: "#292623",
           fontFamily: "serif",
           position: "relative",
         }}
@@ -60,9 +60,9 @@ export default function OpenGraphImage() {
                 width: "66px",
                 height: "66px",
                 borderRadius: "12px",
-                background: "#2e5b55",
-                color: "#fbf9f4",
-                border: "1.5px solid rgba(46, 91, 85, 0.6)",
+                background: "#3c6e67",
+                color: "#fdfcf9",
+                border: "1.5px solid rgba(60, 110, 103, 0.45)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -86,10 +86,10 @@ export default function OpenGraphImage() {
               />
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: "34px", fontWeight: 900, letterSpacing: "6px", color: "#1f1e1c" }}>
+              <span style={{ fontSize: "34px", fontWeight: 900, letterSpacing: "6px", color: "#292623" }}>
                 GENSHU · 天機玄樞
               </span>
-              <span style={{ fontSize: "17px", color: "#2e5b55", fontWeight: 700, letterSpacing: "2px", marginTop: "4px" }}>
+              <span style={{ fontSize: "17px", color: "#3c6e67", fontWeight: 700, letterSpacing: "2px", marginTop: "4px" }}>
                 人類原廠使用說明書 · 東西十脈科學與古典交叉論證平台
               </span>
             </div>
@@ -113,7 +113,7 @@ export default function OpenGraphImage() {
 
         {/* Center Headline */}
         <div style={{ display: "flex", flexDirection: "column", gap: "16px", marginTop: "6px" }}>
-          <div style={{ display: "flex", width: "68px", height: "2.5px", background: "#2e5b55" }} />
+          <div style={{ display: "flex", width: "68px", height: "2.5px", background: "#3c6e67" }} />
           <div
             style={{
               display: "flex",
@@ -141,12 +141,12 @@ export default function OpenGraphImage() {
                 width: "340px",
                 padding: "10px 16px",
                 borderRadius: "6px",
-                background: "#fbf9f4",
-                border: "1px solid rgba(31, 30, 28, 0.12)",
-                borderLeft: "3px solid #2e5b55",
+                background: "#fdfcf9",
+                border: "1px solid rgba(62, 54, 44, 0.10)",
+                borderLeft: "2.5px solid #3c6e67",
                 fontSize: "17px",
                 fontWeight: 700,
-                color: "#1f1e1c",
+                color: "#292623",
               }}
             >
               {label}

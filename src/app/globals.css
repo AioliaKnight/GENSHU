@@ -1,41 +1,41 @@
 @import "tailwindcss";
 
 /* =========================================================================
-   THEME 1 (DEFAULT · 陽 YANG): 汝窯素宣 · Song Dynasty Ru-Ware Celadon & Xuan Paper
-   Unified warm color temperature + single dominant celadon accent + Wabi-Sabi paper texture
+   THEME 1 (DEFAULT · 陽 YANG): 汝窯素宣 · Soft Song Ru-Ware Celadon & Silk Xuan Paper
+   Graceful, airy, low-contrast silk borders + poetic Song ceramic watercolor washes
    ========================================================================= */
 :root {
   --font-sans-tc: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
-  --bg-page: #f5f1e8;             /* 澄心堂宣紙 Warm Xuan Paper */
+  --bg-page: #f6f3ec;             /* 清潤素宣 Airy Silk Xuan Paper */
   --bg-glow: none;
-  --bg-card: #fbf9f4;             /* 素白紙箋 Fine Alabaster Silk */
-  --bg-card-elevated: #ebe5d9;    /* 粗陶淺宣 Recessed Stone-Washi */
-  --bg-track: rgba(31, 30, 28, 0.08);
-  --border-subtle: rgba(31, 30, 28, 0.10);
-  --border-strong: rgba(31, 30, 28, 0.22);
+  --bg-card: #fdfcf9;             /* 柔白玉箋 Fine Alabaster Silk */
+  --bg-card-elevated: #f0ebe2;    /* 溫潤淺宣 Gentle Oat-Washi */
+  --bg-track: rgba(62, 54, 44, 0.075);
+  --border-subtle: rgba(62, 54, 44, 0.082);
+  --border-strong: rgba(62, 54, 44, 0.165);
 
-  /* Warm Pine-Soot Charcoal Ink (松煙墨 — harmonizes effortlessly with every mineral glaze) */
-  --text-main: #1f1e1c;
-  --text-muted: #66625b;
+  /* Soft Warm Pine-Soot Ink (松煙柔墨 — gentle on eyes during long reading) */
+  --text-main: #292623;
+  --text-muted: #726c64;
   --tag-gloss: transparent;
   --tag-shadow: none;
 
-  /* Single Dominant Brand Signature: Song Ru-Ware Celadon (宋代汝窯天青) */
-  --accent-brand: #2e5b55;
-  --accent-brand-bg: rgba(46, 91, 85, 0.08);
+  /* Single Dominant Brand Signature: Soft Song Ru-Ware Celadon (天青軟玉) */
+  --accent-brand: #3c6e67;
+  --accent-brand-bg: rgba(60, 110, 103, 0.068);
 
-  /* Song Dynasty Five-Kiln Five-Element Glazes (宋代五瓷・五行色典 — Yang) */
-  --wuxing-wood: #366357;         /* 木：汝窯松青 Ru-Celadon Pine */
-  --wuxing-wood-bg: rgba(54, 99, 87, 0.075);
-  --wuxing-fire: #9f4438;         /* 火：鈞窯赤陶 Jun-Kiln Terracotta */
-  --wuxing-fire-bg: rgba(159, 68, 56, 0.072);
-  --wuxing-earth: #8c6844;        /* 土：哥窯赭陶 Ge-Kiln Warm Ochre */
-  --wuxing-earth-bg: rgba(140, 104, 68, 0.078);
-  --wuxing-metal: #7d7054;        /* 金：定窯素金 Ding-Kiln Pale Brass (cool pewter-gold, distinct from Earth) */
-  --wuxing-metal-bg: rgba(125, 112, 84, 0.08);
-  --wuxing-water: #3b5568;        /* 水：官窯玄靛 Guan-Kiln Misty Ink-Blue */
-  --wuxing-water-bg: rgba(59, 85, 104, 0.075);
+  /* Song Dynasty Five-Kiln Soft Five-Element Glazes (柔美宋瓷五行色典 — Yang) */
+  --wuxing-wood: #407063;         /* 木：汝窯松青 Soft Ru-Celadon Pine */
+  --wuxing-wood-bg: rgba(64, 112, 99, 0.058);
+  --wuxing-fire: #ae5549;         /* 火：鈞窯淡朱 Soft Rose-Terracotta */
+  --wuxing-fire-bg: rgba(174, 85, 73, 0.058);
+  --wuxing-earth: #9a7652;        /* 土：哥窯溫赭 Warm Sandy Ochre */
+  --wuxing-earth-bg: rgba(154, 118, 82, 0.062);
+  --wuxing-metal: #86795e;        /* 金：定窯素金 Silky Tea-Brass */
+  --wuxing-metal-bg: rgba(134, 121, 94, 0.065);
+  --wuxing-water: #4a677a;        /* 水：官窯煙青 Misty Ink-Celadon */
+  --wuxing-water-bg: rgba(74, 103, 122, 0.06);
 
   /* Harmonized Muted Song Ceramic Glazes (Unified with Five-Element System) */
   --accent-jade: var(--wuxing-wood);
@@ -54,9 +54,9 @@
   --accent-ochre: var(--wuxing-earth);
   --accent-ochre-bg: var(--wuxing-earth-bg);
 
-  /* Yang Primary Action: Song Ru-Ware Celadon */
-  --btn-primary-bg: #2e5b55;
-  --btn-primary-text: #fbf9f4;
+  /* Yang Primary Action: Soft Song Ru-Ware Celadon */
+  --btn-primary-bg: #3c6e67;
+  --btn-primary-text: #fdfcf9;
 
   /* Pure Flat Architecture: Zero Drop Shadows */
   --shadow-card: none;
@@ -64,38 +64,38 @@
 }
 
 /* =========================================================================
-   THEME 2 (陰 YIN): 松煙墨硯 · Warm Pine-Soot Obsidian & Secret Celadon (秘色青瓷)
-   Same warm mineral temperature as Yang — zero cold-blue vs warm-brown clash!
+   THEME 2 (陰 YIN): 松煙墨硯 · Velvety Pine-Soot Stoneware & Mist Celadon
+   Soft nocturnal contrast — silky, calm, deeply restful
    ========================================================================= */
 .theme-ink {
-  --bg-page: #141311;             /* 松煙玄墨 Warm Pine-Soot Obsidian */
+  --bg-page: #161513;             /* 柔潤松煙墨 Velvety Pine-Soot */
   --bg-glow: none;
-  --bg-card: #1c1b18;             /* 玄硯素面 Matte Inkstone Slab */
-  --bg-card-elevated: #25231f;    /* 暖岩灰墨 Warm Basalt Ink */
-  --bg-track: rgba(236, 231, 222, 0.10);
-  --border-subtle: rgba(236, 231, 222, 0.10);
-  --border-strong: rgba(236, 231, 222, 0.22);
+  --bg-card: #1f1d1a;             /* 暖玉墨硯 Warm Matte Inkstone */
+  --bg-card-elevated: #282521;    /* 溫岩淺硯 Gentle Warm Basalt */
+  --bg-track: rgba(237, 232, 223, 0.09);
+  --border-subtle: rgba(237, 232, 223, 0.085);
+  --border-strong: rgba(237, 232, 223, 0.175);
 
-  --text-main: #ece7de;           /* 宣月素白 Moonlit Xuan Paper */
-  --text-muted: #9a9489;          /* 淡炭灰 Ash Ink Mist */
+  --text-main: #ede8df;           /* 月華柔白 Moonlit Silk Ivory */
+  --text-muted: #a0998e;          /* 煙嵐銀灰 Silver-Ash Mist */
   --tag-gloss: transparent;
   --tag-shadow: none;
 
-  /* Single Dominant Brand Signature in Yin: Luminous Secret Celadon */
-  --accent-brand: #7cb2a8;
-  --accent-brand-bg: rgba(124, 178, 168, 0.11);
+  /* Single Dominant Brand Signature in Yin: Soft Secret Celadon */
+  --accent-brand: #87bcb2;
+  --accent-brand-bg: rgba(135, 188, 178, 0.095);
 
-  /* Song Dynasty Five-Kiln Five-Element Glazes (宋代五瓷・五行色典 — Yin) */
-  --wuxing-wood: #7eb4a4;         /* 木：秘色松青 Luminous Ru-Celadon */
-  --wuxing-wood-bg: rgba(126, 180, 164, 0.10);
-  --wuxing-fire: #d4786b;         /* 火：暗陶朱 Muted Clay Vermilion */
-  --wuxing-fire-bg: rgba(212, 120, 107, 0.10);
-  --wuxing-earth: #c5a17b;        /* 土：暖陶土 Warm Clay Ochre */
-  --wuxing-earth-bg: rgba(197, 161, 123, 0.10);
-  --wuxing-metal: #c9be9e;        /* 金：月白素金 Moonlit Silver Brass */
-  --wuxing-metal-bg: rgba(201, 190, 158, 0.10);
-  --wuxing-water: #83a4ba;        /* 水：煙嵐寒青 Misty Mountain Ink-Blue */
-  --wuxing-water-bg: rgba(131, 164, 186, 0.10);
+  /* Song Dynasty Five-Kiln Soft Five-Element Glazes (柔美宋瓷五行色典 — Yin) */
+  --wuxing-wood: #87bcb0;         /* 木：秘色松青 Soft Luminous Celadon */
+  --wuxing-wood-bg: rgba(135, 188, 176, 0.088);
+  --wuxing-fire: #da897c;         /* 火：柔陶珊瑚朱 Soft Coral Terracotta */
+  --wuxing-fire-bg: rgba(218, 137, 124, 0.088);
+  --wuxing-earth: #cca985;        /* 土：溫潤暖陶 Warm Soft Clay */
+  --wuxing-earth-bg: rgba(204, 169, 133, 0.088);
+  --wuxing-metal: #cfc5a8;        /* 金：月華素金 Moonlit Silver-Brass */
+  --wuxing-metal-bg: rgba(207, 197, 168, 0.09);
+  --wuxing-water: #8fb0c4;        /* 水：煙雨縹青 Soft Misty Slate */
+  --wuxing-water-bg: rgba(143, 176, 196, 0.088);
 
   /* Quiet Luminous Song Glazes on Warm Obsidian (Unified with Five-Element System) */
   --accent-jade: var(--wuxing-wood);
@@ -114,8 +114,8 @@
   --accent-ochre: var(--wuxing-earth);
   --accent-ochre-bg: var(--wuxing-earth-bg);
 
-  /* Yin Primary Action: Deep Kiln Celadon (Calm, dignified — never glaring yellow!) */
-  --btn-primary-bg: #3a6e66;
+  /* Yin Primary Action: Soft Deep Kiln Celadon */
+  --btn-primary-bg: #447971;
   --btn-primary-text: #f7f4ec;
 
   --shadow-card: none;
@@ -355,20 +355,20 @@ a,
   );
 }
 
-/* Song-Edition Woodblock Double-Rule Archival Frame (宋版古籍雙線界欄) */
+/* Song-Edition Woodblock Double-Rule Archival Frame (宋版古籍絲絨雙線界欄) */
 .antique-frame {
   position: relative;
   background-color: var(--bg-card);
-  border: 1px solid var(--border-strong);
+  border: 1px solid color-mix(in srgb, var(--wuxing-metal) 26%, var(--border-subtle));
   box-shadow: none;
-  transition: border-color 0.2s ease;
+  transition: border-color 0.22s ease;
 }
 
 .antique-frame::before {
   content: "";
   position: absolute;
   inset: 4px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid color-mix(in srgb, var(--wuxing-metal) 13%, transparent);
   border-radius: inherit;
   pointer-events: none;
 }
@@ -393,12 +393,12 @@ a,
   animation: palaceBreath 2.8s ease-in-out infinite;
 }
 
-/* Flat Antique Cinnabar Stone Seal Stamp (Zero Gradient, Zero Drop Shadow) */
+/* Soft Song Pale-Cinnabar Silk Hanko Seal (淡朱砂細線雅印 — graceful, never heavy red plastic!) */
 .seal-stamp {
-  background-color: var(--accent-cinnabar);
-  color: #faf8f3;
-  border: 1px solid var(--accent-cinnabar);
-  box-shadow: inset 0 0 0 1px rgba(250, 248, 243, 0.28);
+  background-color: color-mix(in srgb, var(--wuxing-fire) 11%, var(--bg-card));
+  color: var(--wuxing-fire);
+  border: 1px solid color-mix(in srgb, var(--wuxing-fire) 38%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wuxing-fire) 12%, transparent);
 }
 
 /* Classical Vertical Seal Tag (宋版豎排卷次章) */
@@ -554,27 +554,27 @@ a,
 .pill-gold {
   background-color: var(--accent-gold-bg);
   color: var(--accent-gold);
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 24%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 20%, transparent);
 }
 .pill-cinnabar {
   background-color: var(--accent-cinnabar-bg);
   color: var(--accent-cinnabar);
-  border: 1px solid color-mix(in srgb, var(--accent-cinnabar) 24%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-cinnabar) 20%, transparent);
 }
 .pill-jade {
   background-color: var(--accent-jade-bg);
   color: var(--accent-jade);
-  border: 1px solid color-mix(in srgb, var(--accent-jade) 24%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-jade) 20%, transparent);
 }
 .pill-indigo {
   background-color: var(--accent-cyan-bg);
   color: var(--accent-cyan);
-  border: 1px solid color-mix(in srgb, var(--accent-cyan) 24%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-cyan) 20%, transparent);
 }
 .pill-ochre {
   background-color: var(--accent-ochre-bg);
   color: var(--accent-ochre);
-  border: 1px solid color-mix(in srgb, var(--accent-ochre) 24%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-ochre) 20%, transparent);
 }
 
 /* =========================================================================
@@ -594,27 +594,27 @@ a,
 .wuxing-wood {
   background-color: var(--wuxing-wood-bg);
   color: var(--wuxing-wood);
-  border: 1px solid color-mix(in srgb, var(--wuxing-wood) 28%, transparent);
+  border: 1px solid color-mix(in srgb, var(--wuxing-wood) 22%, transparent);
 }
 .wuxing-fire {
   background-color: var(--wuxing-fire-bg);
   color: var(--wuxing-fire);
-  border: 1px solid color-mix(in srgb, var(--wuxing-fire) 28%, transparent);
+  border: 1px solid color-mix(in srgb, var(--wuxing-fire) 22%, transparent);
 }
 .wuxing-earth {
   background-color: var(--wuxing-earth-bg);
   color: var(--wuxing-earth);
-  border: 1px solid color-mix(in srgb, var(--wuxing-earth) 28%, transparent);
+  border: 1px solid color-mix(in srgb, var(--wuxing-earth) 22%, transparent);
 }
 .wuxing-metal {
   background-color: var(--wuxing-metal-bg);
   color: var(--wuxing-metal);
-  border: 1px solid color-mix(in srgb, var(--wuxing-metal) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--wuxing-metal) 24%, transparent);
 }
 .wuxing-water {
   background-color: var(--wuxing-water-bg);
   color: var(--wuxing-water);
-  border: 1px solid color-mix(in srgb, var(--wuxing-water) 28%, transparent);
+  border: 1px solid color-mix(in srgb, var(--wuxing-water) 22%, transparent);
 }
 
 /* Tier 0: Quiet Neutral Washi Slip (素箋中性書簽 — default for 60%+ info labels) */

@@ -79,7 +79,7 @@ function CarvedRuneStone({
       ? "w-[104px] h-[138px]"
       : "w-[86px] h-[116px]";
 
-  const strokeColor = isReversed ? "#d97757" : "#e6c37a";
+  const strokeColor = isReversed ? "#d97757" : "#cfc5a8";
 
   return (
     <div
@@ -127,11 +127,11 @@ function CarvedRuneStone({
       </svg>
 
       {/* Top corner index number */}
-      <span className="absolute top-1.5 left-2 text-[8.5px] font-mono text-[#e6c37a]/65">
+      <span className="absolute top-1.5 left-2 text-[10px] font-mono text-[#cfc5a8]/65">
         {String(rune.index).padStart(2, "0")}
       </span>
       {/* Bottom micro-name */}
-      <span className="absolute bottom-1.5 inset-x-1 text-center text-[8.5px] tracking-widest uppercase font-semibold text-[#e6c37a]/85 truncate">
+      <span className="absolute bottom-1.5 inset-x-1 text-center text-[10px] tracking-widest uppercase font-semibold text-[#cfc5a8]/85 truncate">
         {rune.nameEn}
       </span>
     </div>

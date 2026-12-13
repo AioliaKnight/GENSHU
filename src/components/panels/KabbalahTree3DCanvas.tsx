@@ -1163,7 +1163,7 @@ export function KabbalahTree3DCanvas({
 
   if (webglError) {
     return (
-      <div className="gallery-stage-dark rounded-2xl p-8 text-center space-y-3">
+      <div className="gallery-stage-dark rounded-xl p-8 text-center space-y-3">
         <div className="font-serif-editorial font-bold text-base">
           偵測到此裝置未開啟 WebGL 3D 加速
         </div>
@@ -1191,7 +1191,7 @@ export function KabbalahTree3DCanvas({
 
   return (
     <div
-      className="gallery-stage-dark relative w-full h-[560px] sm:h-[640px] rounded-2xl overflow-hidden select-none"
+      className="gallery-stage-dark relative w-full h-[560px] sm:h-[640px] rounded-xl overflow-hidden select-none"
       style={{
         background: qliphothMode
           ? "radial-gradient(ellipse at 50% 42%, #2b0d17 0%, #12060b 60%, #070307 100%)"

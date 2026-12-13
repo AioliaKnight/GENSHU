@@ -122,7 +122,7 @@ export function BaziBoneWeightCard({
       </div>
 
       {/* Classical Verse & Modern Editorial Translation with Gender Edition Switch */}
-      <div className="surface-elevated rounded-xl p-4 space-y-2.5 border-l-4 border-[var(--accent-gold)]">
+      <div className="surface-elevated rounded-xl p-4 space-y-2.5 border-l-2 border-[var(--accent-gold)]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs font-bold tone-gold flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5" />

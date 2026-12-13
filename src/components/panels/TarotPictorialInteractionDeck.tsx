@@ -70,7 +70,7 @@ export function TarotPictorialInteractionDeck({
   return (
     <div className="space-y-4 animate-tab-enter">
       {/* Top Header + Storyboard Summary */}
-      <div className="surface-elevated rounded-xl p-4 border-l-4 border-[var(--accent-gold)] space-y-2">
+      <div className="surface-elevated rounded-xl p-4 border-l-2 border-[var(--accent-gold)] space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-1.5 tone-gold">
             <Film className="w-4 h-4" />
@@ -198,7 +198,7 @@ export function TarotPictorialInteractionDeck({
                       {linkAfter.badge.split("・")[0]}
                     </div>
                     {linkAfter.itemInteractionBadge && (
-                      <div className="text-[8.5px] opacity-90 truncate border-t border-current/20 pt-0.5">
+                      <div className="text-[10px] opacity-90 truncate border-t border-current/20 pt-0.5">
                         {linkAfter.itemInteractionBadge.replace(/^[^\u4e00-\u9fff]+/, "").slice(0, 6)}
                       </div>
                     )}
@@ -250,7 +250,7 @@ export function TarotPictorialInteractionDeck({
 
             {/* Item Cross-Card Handoff Callout */}
             {activeLink.itemInteractionNote && (
-              <div className="surface-elevated rounded-xl px-3.5 py-2.5 border-l-4 border-[var(--accent-gold)] space-y-1 text-xs">
+              <div className="surface-elevated rounded-xl px-3.5 py-2.5 border-l-2 border-[var(--accent-gold)] space-y-1 text-xs">
                 <div className="font-bold tone-gold">
                   {activeLink.itemInteractionBadge || "✦ 跨牌物品聯動"}
                 </div>
@@ -262,7 +262,7 @@ export function TarotPictorialInteractionDeck({
 
             {/* Split-Vector Alert (when Body & Eyes point opposite ways!) */}
             {activeLink.splitVectorAlert && (
-              <div className="surface-elevated rounded-xl px-3.5 py-2.5 border-l-4 border-[var(--accent-cinnabar)] text-xs leading-relaxed text-[var(--text-main)]/93">
+              <div className="surface-elevated rounded-xl px-3.5 py-2.5 border-l-2 border-[var(--accent-cinnabar)] text-xs leading-relaxed text-[var(--text-main)]/93">
                 <strong className="tone-cinnabar">身眼異向警訊：</strong>
                 {activeLink.splitVectorAlert}
               </div>
@@ -367,14 +367,14 @@ export function TarotPictorialInteractionDeck({
 
             <div className="space-y-2.5">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                <div className="surface-elevated rounded-xl p-3.5 border-l-4 border-[#2e5b55] space-y-1">
+                <div className="surface-elevated rounded-xl p-3.5 border-l-2 border-[#2e5b55] space-y-1">
                   <div className="font-bold tone-jade flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     牌面互動利好訊號（好）
                   </div>
                   <p className="leading-[1.75] text-[var(--text-main)]/92">{report.honestGood}</p>
                 </div>
-                <div className="surface-elevated rounded-xl p-3.5 border-l-4 border-[#9c3d32] space-y-1">
+                <div className="surface-elevated rounded-xl p-3.5 border-l-2 border-[#9c3d32] space-y-1">
                   <div className="font-bold tone-cinnabar flex items-center gap-1.5">
                     <AlertTriangle className="w-3.5 h-3.5" />
                     牌面互動張力警訊（壞）

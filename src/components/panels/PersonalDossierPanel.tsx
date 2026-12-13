@@ -346,7 +346,7 @@ export function PersonalDossierPanel({
       {/* 2B. Annual Executive Traffic-Light Playbook: Top 3 High-ROI Moves vs Top 3 Stop-Doing Traps */}
       {(prof.practicalTopDo?.length || prof.practicalTopDont?.length) && (
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="surface-card rounded-xl p-5 space-y-3 border-l-4 border-[#1b664f]">
+          <div className="surface-card rounded-xl p-5 space-y-3 border-l-2 border-[#1b664f]">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-serif-editorial text-sm sm:text-base font-bold tone-jade flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4" />
@@ -369,7 +369,7 @@ export function PersonalDossierPanel({
             </div>
           </div>
 
-          <div className="surface-card rounded-xl p-5 space-y-3 border-l-4 border-[#a62c22]">
+          <div className="surface-card rounded-xl p-5 space-y-3 border-l-2 border-[#a62c22]">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-serif-editorial text-sm sm:text-base font-bold tone-cinnabar flex items-center gap-1.5">
                 <ShieldAlert className="w-4 h-4" />
@@ -752,13 +752,13 @@ export function PersonalDossierPanel({
             {(modalDecade.firstFiveYears || modalDecade.lastFiveYears) && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 {modalDecade.firstFiveYears && (
-                  <div className="surface-elevated rounded-xl p-3.5 border-l-4 border-[var(--accent-gold)] space-y-1">
+                  <div className="surface-elevated rounded-xl p-3.5 border-l-2 border-[var(--accent-gold)] space-y-1">
                     <div className="font-bold tone-gold">① 前五年節奏（天干外顯）</div>
                     <p className="leading-relaxed text-[var(--text-main)]/92">{modalDecade.firstFiveYears}</p>
                   </div>
                 )}
                 {modalDecade.lastFiveYears && (
-                  <div className="surface-elevated rounded-xl p-3.5 border-l-4 border-[#1b664f] space-y-1">
+                  <div className="surface-elevated rounded-xl p-3.5 border-l-2 border-[#1b664f] space-y-1">
                     <div className="font-bold tone-jade">② 後五年落實（地支收成）</div>
                     <p className="leading-relaxed text-[var(--text-main)]/92">{modalDecade.lastFiveYears}</p>
                   </div>

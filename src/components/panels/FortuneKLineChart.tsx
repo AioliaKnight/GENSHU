@@ -325,7 +325,7 @@ export function FortuneKLineChart({
                 </span>
               ))}
             </div>
-            <div className="surface-elevated rounded-xl p-4 border-l-4 border-[var(--accent-gold)] space-y-1">
+            <div className="surface-elevated rounded-xl p-4 border-l-2 border-[var(--accent-gold)] space-y-1">
               <div className="text-xs font-bold tone-gold">流年波段深度解析</div>
               <p className="text-sm leading-[1.85] text-[var(--text-main)]/94">{modalPoint.highlight}</p>
             </div>

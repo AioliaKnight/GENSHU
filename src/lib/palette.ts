@@ -10,36 +10,36 @@ import type { ElementName } from "./types";
  */
 export const GENSHU_PALETTE = {
   yang: {
-    canvas: "#f5f1e8",        // 澄心堂宣紙 Warm Xuan Paper
-    card: "#fbf9f4",          // 素白紙箋 Fine Alabaster Silk
-    elevated: "#ebe5d9",      // 粗陶淺宣 Recessed Stone-Washi
-    ink: "#1f1e1c",           // 松煙墨 Warm Pine-Soot Charcoal
-    muted: "#66625b",         // 遠山淡墨 Diluted Ink Stone
-    borderSubtle: "rgba(31, 30, 28, 0.10)",
-    borderStrong: "rgba(31, 30, 28, 0.22)",
-    primaryBg: "#2e5b55",     // 宋代汝窯天青 Song Ru-Ware Celadon
-    primaryText: "#fbf9f4",
-    gold: "#7d7054",          // 定窯素金 Ding-Kiln Pale Brass
-    cinnabar: "#9f4438",      // 鈞窯赤陶 Jun-Kiln Terracotta
-    jade: "#366357",          // 汝窯松青 Ru-Celadon Pine
-    indigo: "#3b5568",        // 官窯玄靛 Guan-Kiln Misty Ink-Blue
-    ochre: "#8c6844",         // 哥窯赭陶 Ge-Kiln Warm Ochre
+    canvas: "#f6f3ec",        // 清潤素宣 Airy Silk Xuan Paper
+    card: "#fdfcf9",          // 柔白玉箋 Fine Alabaster Silk
+    elevated: "#f0ebe2",      // 溫潤淺宣 Gentle Oat-Washi
+    ink: "#292623",           // 松煙柔墨 Soft Warm Pine-Soot Charcoal
+    muted: "#726c64",         // 遠山煙灰 Misty Distant Mountain Grey
+    borderSubtle: "rgba(62, 54, 44, 0.082)",
+    borderStrong: "rgba(62, 54, 44, 0.165)",
+    primaryBg: "#3c6e67",     // 天青軟玉 Soft Song Ru-Ware Celadon
+    primaryText: "#fdfcf9",
+    gold: "#86795e",          // 定窯素金 Silky Tea-Brass
+    cinnabar: "#ae5549",      // 鈞窯淡朱 Soft Rose-Terracotta
+    jade: "#407063",          // 汝窯松青 Soft Ru-Celadon Pine
+    indigo: "#4a677a",        // 官窯煙青 Misty Ink-Celadon
+    ochre: "#9a7652",         // 哥窯溫赭 Warm Sandy Ochre
   },
   yin: {
-    canvas: "#141311",        // 松煙玄墨 Warm Pine-Soot Obsidian
-    card: "#1c1b18",          // 玄硯素面 Matte Inkstone Slab
-    elevated: "#25231f",      // 暖岩灰墨 Warm Basalt Ink
-    ink: "#ece7de",           // 宣月素白 Moonlit Xuan Paper
-    muted: "#9a9489",         // 淡炭灰 Ash Ink Mist
-    borderSubtle: "rgba(236, 231, 222, 0.10)",
-    borderStrong: "rgba(236, 231, 222, 0.22)",
-    primaryBg: "#3a6e66",     // 深窯秘色天青 Deep Kiln Celadon
+    canvas: "#161513",        // 柔潤松煙墨 Velvety Pine-Soot
+    card: "#1f1d1a",          // 暖玉墨硯 Warm Matte Inkstone
+    elevated: "#282521",      // 溫岩淺硯 Gentle Warm Basalt
+    ink: "#ede8df",           // 月華柔白 Moonlit Silk Ivory
+    muted: "#a0998e",         // 煙嵐銀灰 Silver-Ash Mist
+    borderSubtle: "rgba(237, 232, 223, 0.085)",
+    borderStrong: "rgba(237, 232, 223, 0.175)",
+    primaryBg: "#447971",     // 深窯柔青 Soft Deep Kiln Celadon
     primaryText: "#f7f4ec",
-    gold: "#c9be9e",          // 月白素金 Moonlit Silver Brass
-    cinnabar: "#d4786b",      // 暗陶朱 Muted Clay Vermilion
-    jade: "#7eb4a4",          // 秘色松青 Luminous Ru-Celadon
-    indigo: "#83a4ba",        // 煙嵐寒青 Misty Mountain Ink-Blue
-    ochre: "#c5a17b",         // 暖陶土 Warm Clay Ochre
+    gold: "#cfc5a8",          // 月華素金 Moonlit Silver-Brass
+    cinnabar: "#da897c",      // 柔陶珊瑚朱 Soft Coral Terracotta
+    jade: "#87bcb0",          // 秘色松青 Soft Luminous Celadon
+    indigo: "#8fb0c4",        // 煙雨縹青 Soft Misty Slate
+    ochre: "#cca985",         // 溫潤暖陶 Warm Soft Clay
   },
 } as const;
 
@@ -84,8 +84,8 @@ export const WUXING_SONG_GLAZE: Record<ElementName, WuXingGlazeSpec> = {
     glazeName: "汝窯松青",
     kilnOrigin: "宋・汝窯青瓷 × 苔石松影",
     enName: "Ru-Celadon Pine",
-    yangHex: "#366357",
-    yinHex: "#7eb4a4",
+    yangHex: "#407063",
+    yinHex: "#87bcb0",
     cssVar: "var(--wuxing-wood)",
     cssBgVar: "var(--wuxing-wood-bg)",
     pillClass: "wuxing-wood",
@@ -100,8 +100,8 @@ export const WUXING_SONG_GLAZE: Record<ElementName, WuXingGlazeSpec> = {
     glazeName: "鈞窯赤陶",
     kilnOrigin: "宋・鈞窯窯變 × 柿渋古朱",
     enName: "Jun-Kiln Terracotta",
-    yangHex: "#9f4438",
-    yinHex: "#d4786b",
+    yangHex: "#ae5549",
+    yinHex: "#da897c",
     cssVar: "var(--wuxing-fire)",
     cssBgVar: "var(--wuxing-fire-bg)",
     pillClass: "wuxing-fire",
@@ -116,8 +116,8 @@ export const WUXING_SONG_GLAZE: Record<ElementName, WuXingGlazeSpec> = {
     glazeName: "哥窯赭陶",
     kilnOrigin: "宋・哥窯金絲 × 粗陶大地",
     enName: "Ge-Kiln Warm Ochre",
-    yangHex: "#8c6844",
-    yinHex: "#c5a17b",
+    yangHex: "#9a7652",
+    yinHex: "#cca985",
     cssVar: "var(--wuxing-earth)",
     cssBgVar: "var(--wuxing-earth-bg)",
     pillClass: "wuxing-earth",
@@ -132,8 +132,8 @@ export const WUXING_SONG_GLAZE: Record<ElementName, WuXingGlazeSpec> = {
     glazeName: "定窯素金",
     kilnOrigin: "宋・定窯白瓷 × 霧銀古銅",
     enName: "Ding-Kiln Pale Brass",
-    yangHex: "#7d7054",
-    yinHex: "#c9be9e",
+    yangHex: "#86795e",
+    yinHex: "#cfc5a8",
     cssVar: "var(--wuxing-metal)",
     cssBgVar: "var(--wuxing-metal-bg)",
     pillClass: "wuxing-metal",
@@ -148,8 +148,8 @@ export const WUXING_SONG_GLAZE: Record<ElementName, WuXingGlazeSpec> = {
     glazeName: "官窯玄靛",
     kilnOrigin: "宋・官窯青灰 × 遠山寒水",
     enName: "Guan-Kiln Misty Indigo",
-    yangHex: "#3b5568",
-    yinHex: "#83a4ba",
+    yangHex: "#4a677a",
+    yinHex: "#8fb0c4",
     cssVar: "var(--wuxing-water)",
     cssBgVar: "var(--wuxing-water-bg)",
     pillClass: "wuxing-water",

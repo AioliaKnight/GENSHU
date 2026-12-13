@@ -1476,7 +1476,7 @@ export function TarotPanel({
                                   }`}
                                 />
                                 <div className="absolute top-1.5 sm:top-2 inset-x-1.5 sm:inset-x-2 flex items-center justify-between gap-1">
-                                  <span className="text-[8.5px] sm:text-[10.5px] font-bold px-1.5 py-0.5 rounded-md bg-[#8e241b]/92 text-[#ece7de] border border-[#f2d08b]/60">
+                                  <span className="text-[10px] sm:text-[10.5px] font-bold px-1.5 py-0.5 rounded-md bg-[#8e241b]/92 text-[#ece7de] border border-[#f2d08b]/60">
                                     補牌 · {cl.roman}
                                   </span>
                                   <span
@@ -1911,7 +1911,7 @@ export function TarotPanel({
                               {activeCard.positionRole}
                             </div>
 
-                            <div className="rounded-xl px-3.5 py-3 surface-elevated border-l-4 border-[var(--accent-cinnabar)] space-y-1.5">
+                            <div className="rounded-xl px-3.5 py-3 surface-elevated border-l-2 border-[var(--accent-cinnabar)] space-y-1.5">
                               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                                 <span className="font-bold tone-cinnabar">
                                   ▸ {activeCard.isReversed ? "逆位直斷解讀" : "正位直斷解讀"}

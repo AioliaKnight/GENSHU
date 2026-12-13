@@ -2,6 +2,10 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [2026-12-13] — CIS v2.2 柔美宋瓷色階與全站細節打磨（淡朱雅印 × 絲絨紙邊 × 全頁柔化）
+- **柔美宋代絹本色階升級（`globals.css` + `palette.ts` + `bindruneEngine.ts`）**：整體提亮並柔化陽陰雙態——陽態採用清潤素宣 `#f6f3ec` × 柔白玉箋 `#fdfcf9` × 松煙柔墨 `#292623` × **天青軟玉 `#3c6e67`**，陰態採用柔潤松煙 `#161513` × 暖玉墨硯 `#1f1d1a` × **深窯柔青 `#447971`／`#87bcb2`**；五行釉色同步柔化為水彩輕染（5.8% 底染 ＋ 20% 細絲邊），並將 `.antique-frame` 與全站框線柔化為絲絨溫潤細線。
+- **淡朱砂細線雅印與全站 16 面板柔化精修**：將全站 20 處 `.seal-stamp` 由厚重實心深紅塊重塑為溫潤「淡朱砂細線雅印」；優化首屏 `InfoExplainer` 白話導覽條與 `page.tsx` 頁首留白呼吸感；批次將全站 29 處粗重 `border-l-4` 收斂為優雅 `border-l-2` 書脊細線、拉升 `RunesPanel` 殘留 `8.5px` 微字、調和 `TarotDeckPicker` 深棕底色為暖玉松煙，並同步更新 OpenGraph、離線頁與柔美天青 PWA 圖示。
+
 ## [2026-12-13] — 宋代五瓷・侘寂五行色典整合（CIS v2.1：`木・火・土・金・水` 全系統美學統一）
 - **建立《宋代五瓷・五行色典》單一真源（`palette.ts` + `globals.css` + `BRAND_CIS.md`）**：以宋代五大名窯釉色重新調和五行元素——**木・汝窯松青（`#366357` / `#7eb4a4`）**、**火・鈞窯赤陶（`#9f4438` / `#d4786b`）**、**土・哥窯赭陶（`#8c6844` / `#c5a17b`）**、**金・定窯素金（`#7d7054` / `#c9be9e`，與暖赭土自然區分且兼顧白紙／墨紙高辨識度）**、**水・官窯玄靛（`#3b5568` / `#83a4ba`）**；於 `globals.css` 新增 `--wuxing-wood/fire/earth/metal/water` 專屬變數與 `.wuxing-*` 器物釉色書簽類別，並使全站語意色直接對齊五行色典。
 - **可複用宋瓷五行視覺元件（`WuXingGlazePrimitives.tsx`）與總論／八字／生克輪深度整合**：打造 `WuXingBadge`（附釉色點與窯名提示）與 `WuXingBalanceRibbon`（五色宋瓷比例氣場條＋喜用高亮標記）；全面整合至 `MasterOverviewPanel`（個人宋瓷五行開運色票卡）、`BaziPanel`、`BaziNameologyTab`、`BaziDaoistLuckTab` 與 `WuXingSynergyWheel`。

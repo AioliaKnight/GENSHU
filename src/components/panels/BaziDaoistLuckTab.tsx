@@ -205,7 +205,7 @@ export function BaziDaoistLuckTab({
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 text-xs">
-            <div className="lg:col-span-7 surface-elevated rounded-xl p-3.5 space-y-2 border-l-4 border-[var(--accent-gold)]">
+            <div className="lg:col-span-7 surface-elevated rounded-xl p-3.5 space-y-2 border-l-2 border-[var(--accent-gold)]">
               <p className="leading-relaxed text-[var(--text-main)]/92 font-medium">
                 {bazi.annualTransit.summary}
               </p>
@@ -558,7 +558,7 @@ export function BaziDaoistLuckTab({
                 {modalDaYun.startYear}–{modalDaYun.endYear}
               </span>
             </div>
-            <div className="surface-elevated rounded-xl p-4 border-l-4 border-[var(--accent-gold)] space-y-1.5">
+            <div className="surface-elevated rounded-xl p-4 border-l-2 border-[var(--accent-gold)] space-y-1.5">
               <div className="text-xs font-bold tone-gold">十年大運戰略總評</div>
               <p className="text-sm leading-[1.9] text-[var(--text-main)]/94">{modalDaYun.summary}</p>
             </div>

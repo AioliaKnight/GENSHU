@@ -56,7 +56,7 @@ const KabbalahTree3DCanvas = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="gallery-stage-dark w-full h-[560px] sm:h-[640px] rounded-2xl flex flex-col items-center justify-center gap-2 text-[#e8d5a8]">
+      <div className="gallery-stage-dark w-full h-[560px] sm:h-[640px] rounded-xl flex flex-col items-center justify-center gap-2 text-[#e8d5a8]">
         <div className="w-8 h-8 rounded-full border-2 border-[var(--accent-gold)]/30 border-t-[var(--accent-gold)] animate-spin" />
         <div className="text-xs font-bold">正在啟動 3D WebGL 卡巴拉星際光柱⋯</div>
       </div>

@@ -159,7 +159,7 @@ export function MonthlyDetailModalBody({ item }: { item: MonthlyDetailData }) {
       )}
 
       {/* Core Monthly Briefing */}
-      <div className="surface-elevated rounded-xl p-4 border-l-4 border-[var(--accent-gold)] space-y-1">
+      <div className="surface-elevated rounded-xl p-4 border-l-2 border-[var(--accent-gold)] space-y-1">
         <div className="text-xs font-bold tone-gold">流月核心盤勢批示</div>
         <p className="text-sm leading-[1.85] text-[var(--text-main)]/94">{item.tip}</p>
       </div>
@@ -169,7 +169,7 @@ export function MonthlyDetailModalBody({ item }: { item: MonthlyDetailData }) {
         (item.avoidActions && item.avoidActions.length > 0)) && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           {item.doActions && item.doActions.length > 0 && (
-            <div className="surface-elevated rounded-xl p-3.5 border-l-4 border-[var(--accent-jade)] space-y-1.5">
+            <div className="surface-elevated rounded-xl p-3.5 border-l-2 border-[var(--accent-jade)] space-y-1.5">
               <div className="font-bold tone-jade flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 本月宜做（高勝率抓手）
@@ -185,7 +185,7 @@ export function MonthlyDetailModalBody({ item }: { item: MonthlyDetailData }) {
             </div>
           )}
           {item.avoidActions && item.avoidActions.length > 0 && (
-            <div className="surface-elevated rounded-xl p-3.5 border-l-4 border-[var(--accent-cinnabar)] space-y-1.5">
+            <div className="surface-elevated rounded-xl p-3.5 border-l-2 border-[var(--accent-cinnabar)] space-y-1.5">
               <div className="font-bold tone-cinnabar flex items-center gap-1.5">
                 <AlertTriangle className="w-3.5 h-3.5" />
                 本月忌做（風險停損線）

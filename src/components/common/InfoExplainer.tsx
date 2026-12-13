@@ -60,10 +60,10 @@ export function InfoExplainer({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="px-2.5 py-1.5 rounded-xl surface-elevated border border-[var(--accent-gold)]/35 hover:border-[var(--accent-gold)] text-[11.5px] font-bold tone-gold inline-flex items-center gap-1.5 cursor-pointer active:scale-95 transition-colors no-print shrink-0"
+          className="px-2.5 py-1.5 rounded-md btn-secondary text-[11.5px] font-semibold inline-flex items-center gap-1.5 cursor-pointer active:scale-95 transition-colors no-print shrink-0"
           title={title}
         >
-          <BookOpen className="w-3.5 h-3.5 shrink-0" />
+          <BookOpen className="w-3.5 h-3.5 tone-brand shrink-0" />
           <span>白話導覽</span>
         </button>
       ) : (
@@ -71,11 +71,11 @@ export function InfoExplainer({
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="w-full text-left surface-elevated/85 hover:bg-[var(--bg-card)] rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/55 flex items-center justify-between gap-3 cursor-pointer transition-colors group"
+            className="w-full text-left bg-[var(--bg-card)]/80 hover:bg-[var(--bg-card)] rounded-lg px-4 py-2.5 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/40 flex items-center justify-between gap-3 cursor-pointer transition-colors group"
             title={title}
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="tag-slip pill-gold text-[10.5px] shrink-0">
+              <span className="tag-slip wuxing-wood text-[10.5px] shrink-0">
                 <BookOpen className="w-3 h-3" />
                 白話導覽
               </span>
@@ -83,7 +83,7 @@ export function InfoExplainer({
                 {summary}
               </span>
             </div>
-            <span className="text-[11px] font-bold tone-gold inline-flex items-center gap-0.5 shrink-0">
+            <span className="text-[11px] font-semibold tone-brand inline-flex items-center gap-0.5 shrink-0">
               <span className="hidden sm:inline">30 秒看懂</span>
               <span className="sm:hidden">詳解</span>
               <ChevronRight className="w-3.5 h-3.5" />

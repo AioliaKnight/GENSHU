@@ -858,7 +858,7 @@ export function CrossVerificationPanel({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             <div
-              className="rounded-xl p-4 surface-elevated border-l-4 space-y-1.5"
+              className="rounded-xl p-4 surface-elevated border-l-2 space-y-1.5"
               style={{ borderLeftColor: "var(--accent-jade)" }}
             >
               <div className="text-[11px] font-bold tone-jade tracking-wide">
@@ -870,7 +870,7 @@ export function CrossVerificationPanel({
               </p>
             </div>
             <div
-              className="rounded-xl p-4 surface-elevated border-l-4 space-y-1.5"
+              className="rounded-xl p-4 surface-elevated border-l-2 space-y-1.5"
               style={{ borderLeftColor: "var(--accent-cinnabar)" }}
             >
               <div className="text-[11px] font-bold tone-cinnabar tracking-wide">
