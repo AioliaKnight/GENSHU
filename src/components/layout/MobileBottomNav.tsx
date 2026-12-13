@@ -34,6 +34,7 @@ export type TabKey =
   | "cross"
   | "bazi"
   | "ziwei"
+  | "iching"
   | "natal"
   | "humandesign"
   | "kabbalah"
@@ -116,6 +117,13 @@ export const NAV_GROUPS: NavGroupConfig[] = [
         shortLabel: "紫微",
         desc: "十二宮三方四正・四化飛星・骨髓賦 36 古籍",
         icon: Layers,
+      },
+      {
+        key: "iching",
+        label: "易經八卦",
+        shortLabel: "易經",
+        desc: "先後天八卦羅盤・64卦全典籍・梅花易數體用",
+        icon: Compass,
       },
     ],
   },
@@ -222,7 +230,7 @@ const MOBILE_PRIMARY_TABS: {
 }[] = [
   { key: "overview", shortLabel: "總論", matchKeys: ["overview", "personal"], icon: ScrollText },
   { key: "cross", shortLabel: "論證", matchKeys: ["cross"], icon: Scale },
-  { key: "bazi", shortLabel: "東方", matchKeys: ["bazi", "ziwei"], icon: BookOpen },
+  { key: "bazi", shortLabel: "東方", matchKeys: ["bazi", "ziwei", "iching"], icon: BookOpen },
   { key: "natal", shortLabel: "西方", matchKeys: ["natal", "humandesign", "kabbalah"], icon: Orbit },
 ];
 

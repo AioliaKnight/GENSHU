@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "?tab=personal",
     "?tab=bazi",
     "?tab=ziwei",
+    "?tab=iching",
     "?tab=natal",
     "?tab=humandesign",
     "?tab=kabbalah",

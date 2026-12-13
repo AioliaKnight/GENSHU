@@ -102,6 +102,10 @@ const LiuYaoPanel = dynamic(
   () => import("@/components/panels/LiuYaoPanel").then((m) => m.LiuYaoPanel),
   { loading: () => <PanelLoadingSkeleton /> }
 );
+const IchingBaguaStudioPage = dynamic(
+  () => import("@/components/panels/IchingBaguaStudioPage").then((m) => m.IchingBaguaStudioPage),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
 const CompatTimingPage = dynamic(
   () => import("@/components/panels/CompatTimingPage").then((m) => m.CompatTimingPage),
   { loading: () => <PanelLoadingSkeleton /> }
@@ -1261,7 +1265,12 @@ export default function HomePage() {
                   resetKey={`${activeTab}:${analysis?.meta?.targetYear ?? ""}:${form.name}`}
                   onFallbackAction={activeTab !== "overview" ? () => handleNavigate("overview") : undefined}
                 >
-              {activeTab === "liuyao" ? (
+              {activeTab === "iching" ? (
+                <IchingBaguaStudioPage
+                  onOpenLiuyao={() => handleNavigate("liuyao")}
+                  onOpenFengShui={() => handleNavigate("tools")}
+                />
+              ) : activeTab === "liuyao" ? (
                 <LiuYaoPanel />
               ) : activeTab === "tarot" ? (
                 <TarotPanel

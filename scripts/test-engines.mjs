@@ -925,7 +925,7 @@ await test("28. Four-Layer Information Architecture & Navigation Hierarchy Integ
   }
   const expectedKeys = [
     "overview", "cross", "personal",
-    "bazi", "ziwei",
+    "bazi", "ziwei", "iching",
     "natal", "humandesign", "kabbalah",
     "tarot", "runes", "liuyao", "kline", "compat", "tools",
   ];
@@ -1448,7 +1448,7 @@ await test("38. Information Architecture v4.0: Independent Tarot/Runes & Compat/
   const relSrc = fs.readFileSync(path.join(process.cwd(), "src/components/common/RelatedModulesStrip.tsx"), "utf8");
   const expectedTabs = [
     "overview", "cross", "personal",
-    "bazi", "ziwei",
+    "bazi", "ziwei", "iching",
     "natal", "humandesign", "kabbalah",
     "tarot", "runes", "liuyao",
     "kline", "compat", "tools",
@@ -1595,6 +1595,52 @@ await test("41. Astro × Tarot Bidirectional Bridge v4.4: 12 Signs, 10 Planets, 
   assert.ok(fs.existsSync(path.join(process.cwd(), "src/components/panels/astro/NatalAstrolabeWheelSvg.tsx")));
   assert.ok(fs.existsSync(path.join(process.cwd(), "src/components/panels/astro/AstroTarotBridgeSection.tsx")));
   assert.ok(fs.existsSync(path.join(process.cwd(), "src/components/panels/tarot/TarotAstroResonanceTab.tsx")));
+});
+
+
+await test("42. I Ching & Bagua Studio v4.5: Complete 64 Hexagrams (GuaCi/Tuan/Xiang/ZaGua), 8 Trigrams DB & Meihua Ti-Yong Engine", async () => {
+  const {
+    ICHING_64_LIST,
+    EIGHT_TRIGRAMS_DB,
+    getHexagramByKingWen,
+    getHexagramByTrigrams,
+  } = await import("../src/lib/data/iching64Hexagrams.ts");
+  const {
+    castMeihuaByTime,
+    castMeihuaByNumbers,
+    evaluateMeihuaHexagram,
+  } = await import("../src/lib/engines/meihuaTiYongEngine.ts");
+
+  assert.equal(EIGHT_TRIGRAMS_DB.length, 8, "Must define all 8 Bagua trigrams");
+  assert.equal(ICHING_64_LIST.length, 64, "Must define all 64 King Wen hexagrams");
+  assert.equal(new Set(ICHING_64_LIST.map((h) => h.binary)).size, 64, "All 64 hexagram binaries must be unique");
+
+  for (let i = 1; i <= 64; i++) {
+    const h = getHexagramByKingWen(i);
+    assert.equal(h.kingWen, i, `Hexagram #${i} King Wen mismatch`);
+    assert.ok(h.guaCi.length > 0 && h.tuanZhuan.length > 0 && h.xiangZhuan.length > 0 && h.zaGua.length > 0, `Hexagram #${i} missing classical texts`);
+    assert.ok(h.careerGuidance.length > 0 && h.relationshipGuidance.length > 0, `Hexagram #${i} missing practical guidance`);
+    assert.equal(h.unicode, String.fromCodePoint(0x4dc0 + i - 1), `Hexagram #${i} Unicode mismatch`);
+  }
+
+  // Verify trigram combiner matches canonical bottom-to-top hexagrams
+  assert.equal(getHexagramByTrigrams("乾", "坤").name, "天地否", "Upper Qian + Lower Kun must be 天地否");
+  assert.equal(getHexagramByTrigrams("坤", "乾").name, "地天泰", "Upper Kun + Lower Qian must be 地天泰");
+  assert.equal(getHexagramByTrigrams("坎", "震").name, "水雷屯", "Upper Kan + Lower Zhen must be 水雷屯");
+
+  // Verify Meihua Yishu Ti-Yong engine
+  const mTime = castMeihuaByTime(new Date("2026-12-14T10:30:00+08:00"), "專案啟動評估");
+  assert.ok(mTime.primaryHex.kingWen >= 1 && mTime.changedHex.kingWen >= 1 && mTime.nuclearHex.kingWen >= 1);
+  const mNum = castMeihuaByNumbers(1, 8, 2, "數字測試");
+  assert.equal(mNum.primaryHex.name, "天地否", "1(乾) over 8(坤) must be 天地否");
+  assert.equal(mNum.tiPosition, "upper", "Moving line 2 (in lower) means upper is Ti");
+  assert.equal(mNum.stages.initial.relation, "yong_produces_ti", "Earth (坤) produces Metal (乾) -> 用生體");
+
+  const mManual = evaluateMeihuaHexagram({ upper: "離", lower: "坤", movingLine: 5, method: "manual", methodLabel: "test", formulaNote: "test" });
+  assert.equal(mManual.primaryHex.name, "火地晉");
+  assert.equal(mManual.tiPosition, "lower", "Moving line 5 (in upper) means lower is Ti");
+  assert.ok(fs.existsSync(path.join(process.cwd(), "src/components/panels/IchingBaguaStudioPage.tsx")));
+  assert.ok(fs.existsSync(path.join(process.cwd(), "src/components/panels/iching/BaguaCompassSvg.tsx")));
 });
 
 const failed = results.filter((r) => !r.ok);

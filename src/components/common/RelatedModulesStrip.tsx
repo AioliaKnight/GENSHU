@@ -129,6 +129,17 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
       { target: "liuyao", title: "六爻梅花", badge: "東方印證", reason: "以東方易卦交叉確認重大決策的吉凶與時機" },
     ],
   },
+  iching: {
+    eyebrow: "東方易理與實戰占決互參・八卦全典 × 六爻納甲 × 風水方位",
+    comparisonTitle: "易經八卦全典 vs 六爻梅花：八卦全典專精「先後天體用與 64 卦十翼研讀」，六爻納甲專精「六親世應與事件應期」",
+    comparisonNote:
+      "在「易經八卦」查完 64 卦卦辭、彖象傳與梅花體用後，若想對單一事件進一步驗算世應、用神與具體應期，可直連「六爻梅花」，或結合「奇門風水」落實後天八卦空間方位。",
+    links: [
+      { target: "liuyao", title: "六爻梅花", badge: "專業納甲", reason: "進階排京房六爻六親世應與大六壬三傳十二將" },
+      { target: "tools", title: "奇門風水", badge: "後天方位", reason: "把文王後天八卦落實到陽宅八宅與九宮飛星佈局" },
+      { target: "kabbalah", title: "生命之樹", badge: "東西易理", reason: "對照《Liber 777》易經 64 卦與卡巴拉十質點跨文化對應" },
+    ],
+  },
   liuyao: {
     eyebrow: "東方占決與空間互參・易理起卦 × 奇門局勢",
     comparisonTitle: "六爻梅花 vs 奇門風水：六爻擅長「單一事件成敗與應期」，奇門擅長「方位策略與主客博弈」",
