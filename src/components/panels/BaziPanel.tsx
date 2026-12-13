@@ -696,7 +696,7 @@ export function BaziPanel({
       </nav>
 
       {/* 3. Animated 4-Tab Master Studio Content */}
-      <AnimatePresence mode="wait">
+      <AnimatePresence initial={false}>
         {studioTab === "natal" && (
           <motion.div
             key="tab-natal"
@@ -750,7 +750,7 @@ export function BaziPanel({
                 </div>
               </div>
 
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false}>
                 {pillarViewMode === "classical" ? (
                   <motion.div
                     key="view-classical"
@@ -1705,7 +1705,7 @@ export function BaziPanel({
                   </div>
 
                   <div className="lg:col-span-5">
-                    <AnimatePresence mode="wait">
+                    <AnimatePresence initial={false}>
                       {activeTenGodCluster && (
                         <motion.div
                           key={activeTenGodCluster.key}
@@ -1978,7 +1978,7 @@ export function BaziPanel({
                     })}
                   </div>
 
-                  <AnimatePresence mode="wait">
+                  <AnimatePresence initial={false}>
                     <motion.div
                       key={`bazi-book-${classicalBookTab}`}
                       initial={{ opacity: 0, y: 8 }}

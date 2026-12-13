@@ -43,6 +43,10 @@
   - 升級 `globals.css` 的 `.editorial-prose` 字級（15px 桌機 / 14px 手機）與 1.88 寬舒行距，提升長文閱讀舒適度。
 
 ### Fixed
+- **根治瀏覽捲動與切換分頁時的畫面閃爍與跳動 (`ScrollProgressChrome.tsx`, `page.tsx`, `MotionPrimitives.tsx`, `MobileBottomNav.tsx`, `globals.css` 及各主面板)**：
+  - 將頂部閱讀進度條與手機回頂部按鈕抽離為獨立零重繪元件（`ScrollProgressChrome.tsx`，改以 `rAF` 直接操作 GPU `scaleX`），徹底消除原先捲動時每秒觸發數十次整頁 React 重繪造成的圖表閃爍與卡頓。
+  - 移除 `MotionCard`／`MotionStaggerGrid` 的 `whileInView` 捲動突現位移與 `AnimatedNumber` 從 0 重跑閃爍，並將全站主分頁與子頁籤的 `<AnimatePresence mode="wait">` 改為零塌陷切換，根治切換頁籤時頁面高度瞬間歸零跳動。
+  - 升級手機固定底部列與頂欄為獨立 GPU 圖層（`translate3d`＋適度 `backdrop-blur-md`）並移除重複 `layoutId` 造成的彈跳閃爍；於 `globals.css` 補齊桌機 `scrollbar-gutter: stable` 防止橫向跳動，並改為靜態背景光暈降低行動端合成重繪。
 - **已安裝手機桌面 PWA 頁面無法正常顯示／白屏根治 (`public/sw.js`, `layout.tsx`, `manifest.webmanifest`, `next.config.ts`, `page.tsx`, `globals.css`, `PwaInstallBanner.tsx`)**：
   - 升級 Service Worker 至 `v5`：移除安裝階段預快取舊版 `/` HTML、所有頁面導航（含桌面啟動網址 `/?source=pwa`）一律改採 `cache: "no-store"` 網路優先並附 8 秒超時保護，並於偵測到跨部署 `/_next/static/` chunk 404 時主動廣播 `CHUNK_STALE` 喚醒前端自癒。
   - 於 `layout.tsx` `<head>` 注入零依賴預水合自癒腳本（`PWA_BOOT_GUARD`）：在 React 載入前即可攔截失效 chunk／樣式表錯誤並自動清除舊快取重載（附 15 秒防迴圈保護），解決主畫面 App 升級後卡死白屏問題。

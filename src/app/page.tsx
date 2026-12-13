@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { MotionTabStage } from "@/components/common/MotionPrimitives";
 import { CITY_PRESETS } from "@/lib/engines/trueSolarTime";
@@ -120,6 +120,7 @@ import {
   type SavedProfileItem,
 } from "@/components/common/BirthProfileForm";
 import { PwaInstallBanner } from "@/components/layout/PwaInstallBanner";
+import { MobileBackToTopButton, ScrollProgressBar } from "@/components/layout/ScrollProgressChrome";
 import {
   DESKTOP_TABS,
   MobileBottomNav,
@@ -210,19 +211,7 @@ export default function HomePage() {
   const [analysis, setAnalysis] = useState<UnifiedAnalysisResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [scrollPct, setScrollPct] = useState(0);
   const analyzeAbortRef = useRef<AbortController | null>(null);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const doc = document.documentElement;
-      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
-      setScrollPct(Math.min(100, Math.max(0, Math.round((window.scrollY / max) * 100))));
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [activeTab]);
 
   const selectedCity = CITY_PRESETS[form.cityIdx] || CITY_PRESETS[0];
   const currentInput = formStateToBirthInput(form);
@@ -618,7 +607,7 @@ export default function HomePage() {
         </div>
 
         {/* Minimalist Luxury Editorial Header */}
-        <header className="sticky top-0 z-30 pt-[env(safe-area-inset-top)] backdrop-blur-2xl border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/82 select-none no-print">
+        <header className="sticky top-0 z-30 pt-[env(safe-area-inset-top)] backdrop-blur-md [transform:translate3d(0,0,0)] border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/92 select-none no-print">
           <div className="max-w-[1380px] mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-3">
             <button
               type="button"
@@ -688,13 +677,7 @@ export default function HomePage() {
               </button>
             </div>
           </div>
-          {/* Hairline Reading Progress */}
-          <div className="h-[2px] w-full bg-transparent overflow-hidden">
-            <div
-              className="h-full bg-gradient-to-r from-[var(--accent-gold)] via-[var(--accent-cinnabar)] to-[var(--accent-jade)] transition-[width] duration-150"
-              style={{ width: `${loading ? 100 : scrollPct}%`, opacity: loading ? 0.85 : scrollPct > 2 ? 0.85 : 0 }}
-            />
-          </div>
+          <ScrollProgressBar loading={loading} />
         </header>
 
         <div className="relative z-10 max-w-[1380px] mx-auto px-3.5 sm:px-6 py-5 sm:py-7">
@@ -954,7 +937,7 @@ export default function HomePage() {
                       >
                         {isActive && (
                           <motion.span
-                            layoutId="mobile-sub-overview-pill"
+                            
                             transition={{ type: "spring", stiffness: 420, damping: 32 }}
                             className="absolute inset-0 rounded-lg btn-imperial"
                           />
@@ -991,7 +974,7 @@ export default function HomePage() {
                       >
                         {isActive && (
                           <motion.span
-                            layoutId="mobile-sub-utility-pill"
+                            
                             transition={{ type: "spring", stiffness: 420, damping: 32 }}
                             className="absolute inset-0 rounded-lg btn-imperial"
                           />
@@ -1086,7 +1069,7 @@ export default function HomePage() {
               )}
 
               {/* Active Module Content with Framer Motion Spring Choreography */}
-              <AnimatePresence mode="wait" initial={false}>
+              
                 <MotionTabStage tabKey={activeTab}>
               {activeTab === "liuyao" ? (
                 <LiuYaoPanel />
@@ -1256,7 +1239,6 @@ export default function HomePage() {
                 </div>
               )}
                 </MotionTabStage>
-              </AnimatePresence>
 
               {/* Compact Commercial Trust & Privacy Footer (Detailed Legal in Modal) */}
               <footer className="pt-4 border-t border-[var(--border-subtle)] mt-6 text-[11.5px] text-[var(--text-muted)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
@@ -1314,17 +1296,7 @@ export default function HomePage() {
         </div>
 
         {/* Mobile Native-Style Fixed Bottom App Bar */}
-        {/* Floating Mobile Back-to-Top Pill */}
-        {scrollPct > 18 && (
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            aria-label="回到頂部"
-            className="md:hidden fixed right-3.5 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-30 w-10 h-10 rounded-full surface-card border border-[var(--border-strong)] shadow-lg flex items-center justify-center tone-cinnabar cursor-pointer touch-manipulation active:scale-95 no-print"
-          >
-            <ArrowUp className="w-4 h-4" />
-          </button>
-        )}
+        <MobileBackToTopButton />
 
         <MobileBottomNav activeTab={activeTab} onChange={handleNavigate} />
 

@@ -1768,7 +1768,7 @@ export function TarotPanel({
           {/* Active Card Deep Interpretation with Art Showcase & Motion Crossfade */}
           {activeCard && (
             <section className="antique-frame rounded-2xl p-4 sm:p-5 overflow-hidden">
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false}>
                 <motion.div
                   key={`active-card-${activeCard.cardId}-${activeCard.positionIndex}`}
                   initial={{ opacity: 0, y: 10 }}

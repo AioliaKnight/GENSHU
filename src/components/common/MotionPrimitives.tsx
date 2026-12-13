@@ -9,7 +9,7 @@ export function AppMotionProvider({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig
       reducedMotion="user"
-      transition={{ type: "spring", stiffness: 320, damping: 28, mass: 0.85 }}
+      transition={{ duration: 0.16, ease: LUXURY_EASE }}
     >
       {children}
     </MotionConfig>
@@ -17,7 +17,7 @@ export function AppMotionProvider({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * Editorial blur-to-crisp entrance wrapper for active page/tab panels
+ * Stable, zero-jump fade wrapper for active page/tab panels (no vertical shift or scale blur).
  */
 export function MotionTabStage({
   tabKey,
@@ -29,10 +29,9 @@ export function MotionTabStage({
   return (
     <motion.div
       key={tabKey}
-      initial={{ opacity: 0, y: 10, scale: 0.994 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -6, scale: 0.996 }}
-      transition={{ duration: 0.24, ease: LUXURY_EASE }}
+      initial={{ opacity: 0.92 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.14, ease: LUXURY_EASE }}
     >
       {children}
     </motion.div>
@@ -40,32 +39,21 @@ export function MotionTabStage({
 }
 
 /**
- * Tactile spring-animated card reveal for bento grids & editorial summaries
+ * Zero-flicker stable card wrapper (eliminates scroll-triggered whileInView jump/flash).
  */
 export function MotionCard({
   children,
   className = "",
-  delay = 0,
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
 }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.42, delay, ease: LUXURY_EASE }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 /**
- * Choreographed Stagger Grid Wrapper — smoothly cascades child cards into view
+ * Zero-flicker grid wrapper (renders immediately at full stability without scroll pop-in jumps).
  */
 export function MotionStaggerGrid({
   children,
@@ -74,22 +62,7 @@ export function MotionStaggerGrid({
   children: React.ReactNode;
   className?: string;
 }) {
-  return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.06 }}
-      variants={{
-        hidden: {},
-        visible: {
-          transition: { staggerChildren: 0.055, delayChildren: 0.03 },
-        },
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 export function MotionStaggerItem({
@@ -99,25 +72,11 @@ export function MotionStaggerItem({
   children: React.ReactNode;
   className?: string;
 }) {
-  return (
-    <motion.div
-      variants={{
-        hidden: { opacity: 0, y: 14 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.4, ease: LUXURY_EASE },
-        },
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 /**
- * Spring-interpolated numeric counter for hero scores & metrics
+ * Smooth numeric display initialized directly at target value (prevents 0 -> N flash on remount).
  */
 export function AnimatedNumber({
   value,
@@ -128,7 +87,7 @@ export function AnimatedNumber({
   suffix?: string;
   className?: string;
 }) {
-  const spring = useSpring(0, { stiffness: 90, damping: 18, mass: 0.8 });
+  const spring = useSpring(value, { stiffness: 120, damping: 22, mass: 0.7 });
   const rounded = useTransform(spring, (v) => `${Math.round(v)}${suffix}`);
   const [display, setDisplay] = useState(`${value}${suffix}`);
 
@@ -138,5 +97,5 @@ export function AnimatedNumber({
     return () => unsub();
   }, [value, spring, rounded]);
 
-  return <span className={className}>{display}</span>;
+  return <span className={`tabular-nums ${className}`}>{display}</span>;
 }

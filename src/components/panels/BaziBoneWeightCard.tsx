@@ -139,7 +139,7 @@ export function BaziBoneWeightCard({
           )}
         </div>
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false}>
           <motion.div
             key={activeModeLabel}
             initial={{ opacity: 0, y: 5 }}

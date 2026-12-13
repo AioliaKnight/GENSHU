@@ -477,7 +477,7 @@ export function TarotDeckPicker({
                 key={pos.label + sIdx}
                 className="w-[74px] sm:w-[88px] shrink-0 snap-center space-y-1 text-center"
               >
-                <AnimatePresence mode="wait">
+                <AnimatePresence initial={false}>
                   <motion.div
                     key={filled ? `filled-${pickedSlotNum}` : `empty-${sIdx}`}
                     initial={filled ? { y: -24, scale: 0.85, opacity: 0 } : false}

@@ -1036,7 +1036,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
           </motion.div>
 
           {/* Interactive Live Telemetry Pill (Hovered/Focused Channel or Center Status) */}
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false}>
             <motion.div
               key={
                 activeChannelInspectId

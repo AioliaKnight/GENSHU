@@ -507,7 +507,7 @@ export function WuXingSynergyWheel({
             ))}
           </div>
 
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false}>
             <motion.div
               key={`${subTab}-${activeEl}`}
               initial={{ opacity: 0, y: 6 }}

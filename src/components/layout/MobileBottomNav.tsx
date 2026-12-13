@@ -224,7 +224,7 @@ export function MobileBottomNav({
       {/* Comfortable 5-Column Native Bottom Tab Bar */}
       <nav
         aria-label="手機底部導覽列"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/94 backdrop-blur-2xl shadow-[0_-6px_24px_-12px_rgba(24,18,12,0.16)] pb-[max(0.45rem,env(safe-area-inset-bottom))] no-print select-none"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/96 backdrop-blur-md [transform:translate3d(0,0,0)] shadow-[0_-6px_24px_-12px_rgba(24,18,12,0.16)] pb-[max(0.45rem,env(safe-area-inset-bottom))] no-print select-none"
       >
         <div className="grid grid-cols-5 gap-1 px-2 pt-1.5 pb-1">
           {MOBILE_PRIMARY_TABS.map(({ key, shortLabel, matchKeys, icon: Icon }) => {
@@ -240,16 +240,14 @@ export function MobileBottomNav({
                 }`}
               >
                 {active && (
-                  <motion.span
-                    layoutId="mobile-bottom-active-pill"
-                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                  <span
+                    aria-hidden="true"
                     className="absolute inset-0 rounded-2xl bg-[var(--accent-cinnabar-bg)] border border-[var(--accent-cinnabar)]/25"
                   />
                 )}
                 {active && (
-                  <motion.span
-                    layoutId="mobile-bottom-active-bar"
-                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                  <span
+                    aria-hidden="true"
                     className="absolute top-0.5 w-6 h-[2.5px] rounded-full bg-[var(--accent-cinnabar)]"
                   />
                 )}
@@ -284,9 +282,8 @@ export function MobileBottomNav({
             }`}
           >
             {isMoreActive && (
-              <motion.span
-                layoutId="mobile-bottom-active-pill"
-                transition={{ type: "spring", stiffness: 420, damping: 32 }}
+              <span
+                aria-hidden="true"
                 className="absolute inset-0 rounded-2xl bg-[var(--accent-cinnabar-bg)] border border-[var(--accent-cinnabar)]/25"
               />
             )}

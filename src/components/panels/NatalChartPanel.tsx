@@ -887,7 +887,7 @@ export function NatalChartPanel({
 
         {/* Right: Focused Planet Deep Inspector + Planetary Placement Matrix */}
         <div className="lg:col-span-6 space-y-4">
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false}>
             <motion.div
               key={selectedPlanet.key}
               initial={{ opacity: 0, y: 8 }}
@@ -1108,7 +1108,7 @@ export function NatalChartPanel({
           })}
         </div>
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false}>
           <motion.div
             key={deskTab}
             initial={{ opacity: 0, y: 8 }}
