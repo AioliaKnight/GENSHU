@@ -1410,6 +1410,7 @@ export default function HomePage() {
                     <KabbalahStudioPage
                       analysis={analysis}
                       userName={form.name.trim() || "緣主"}
+                      englishName={form.formerName.trim() || (/[A-Za-z]{2,}/.test(form.name) ? form.name.trim() : "")}
                       onJumpTarot={() => handleNavigate("tarot")}
                     />
                   )}
@@ -1455,6 +1456,7 @@ export default function HomePage() {
                   {activeTab === "bindrune" && (
                     <BindruneAtelierPage
                       userName={currentInput.name}
+                      englishName={form.formerName.trim() || (/[A-Za-z]{2,}/.test(form.name) ? form.name.trim() : "")}
                       data={analysis}
                     />
                   )}

@@ -272,6 +272,59 @@ export function RunesPanel({
             {numerology.lifePathTrait} {numerology.personalYearGuide}
           </p>
 
+          {numerology.englishNameNumerology && (
+            <div className="reading-well-accent p-3.5 sm:p-4 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="font-display-latin text-[10.5px] font-bold tracking-[0.18em] uppercase tone-gold">
+                    PYTHAGOREAN NAME NUMEROLOGY
+                  </span>
+                  <span className="font-serif-editorial font-bold text-xs sm:text-sm text-[var(--text-main)]">
+                    英文名「{numerology.englishNameNumerology.rawName}」三軸靈數共振
+                  </span>
+                </div>
+                <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                  {numerology.englishNameNumerology.normalizedLetters}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {[
+                  {
+                    label: "表達數 · Expression",
+                    num: numerology.englishNameNumerology.expressionNumber,
+                    title: numerology.englishNameNumerology.expressionTitle,
+                    trait: numerology.englishNameNumerology.expressionTrait,
+                    pill: "pill-brand",
+                  },
+                  {
+                    label: "靈魂渴望 · Soul Urge",
+                    num: numerology.englishNameNumerology.soulUrgeNumber,
+                    title: numerology.englishNameNumerology.soulUrgeTitle,
+                    trait: numerology.englishNameNumerology.soulUrgeTrait,
+                    pill: "pill-gold",
+                  },
+                  {
+                    label: "外在人格 · Personality",
+                    num: numerology.englishNameNumerology.personalityNumber,
+                    title: numerology.englishNameNumerology.personalityTitle,
+                    trait: numerology.englishNameNumerology.personalityTrait,
+                    pill: "pill-indigo",
+                  },
+                ].map((card) => (
+                  <div key={card.label} className="surface-card rounded-xl p-2.5 space-y-1">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[10.5px] text-[var(--text-muted)] font-semibold">{card.label}</span>
+                      <span className={`px-1.5 py-0.5 rounded text-[11px] font-mono font-bold ${card.pill}`}>
+                        {card.num} · {card.title}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">{card.trait}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {numerology.pinnacles && numerology.pinnacles.length > 0 && (
             <div className="space-y-2">
               <div className="text-xs font-bold text-[var(--text-muted)]">

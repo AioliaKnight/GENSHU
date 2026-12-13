@@ -36,6 +36,9 @@ export type BindruneFrame =
   | "bagua_taiji"
   | "zodiac_astrolabe"
   | "east_west_mandala";
+export type BindruneTextLayout = "single_line" | "editorial_two_line" | "vertical_seal";
+export type BindruneAmbientMode = "starlight" | "ink_mist" | "minimal";
+export type BindruneSigilScale = "sm" | "md" | "lg";
 
 /** Normalized line segment [x1, y1, x2, y2] in [-1, 1] space with shared central stave x=0 */
 export type RuneSegment = [number, number, number, number];
@@ -1512,6 +1515,11 @@ export function buildLockscreenWallpaperSvgString(options: {
   nameRunesText?: string;
   latinName?: string;
   customSealText?: string;
+  textLayout?: BindruneTextLayout;
+  singleLineText?: string;
+  ambientMode?: BindruneAmbientMode;
+  sigilScale?: BindruneSigilScale;
+  showBorderFiligree?: boolean;
 }): string {
   const {
     runeIds,
@@ -1526,6 +1534,11 @@ export function buildLockscreenWallpaperSvgString(options: {
     nameRunesText,
     latinName,
     customSealText,
+    textLayout = "single_line",
+    singleLineText,
+    ambientMode = "starlight",
+    sigilScale = "md",
+    showBorderFiligree = true,
   } = options;
 
   const isLightTheme =
@@ -1536,18 +1549,17 @@ export function buildLockscreenWallpaperSvgString(options: {
 
   const wpPalette =
     style === "celadon_jade"
-      ? { bgTop: "#eef4f1", bgMid: "#dfeae5", bgBot: "#cddcd6", textMain: "#1a3b36", textSub: "#52706b", borderHex: "#8f733f" }
+      ? { bgTop: "#eef4f1", bgMid: "#dfeae5", bgBot: "#cddcd6", textMain: "#1a3b36", textSub: "#52706b", borderHex: "#8f733f", mistHex: "#2d524c" }
       : style === "imperial_vermilion"
-      ? { bgTop: "#441010", bgMid: "#2f0a0a", bgBot: "#1c0505", textMain: "#f8e3b2", textSub: "#d3a982", borderHex: "#d8ae5d" }
+      ? { bgTop: "#441010", bgMid: "#2f0a0a", bgBot: "#1c0505", textMain: "#f8e3b2", textSub: "#d3a982", borderHex: "#d8ae5d", mistHex: "#f5d799" }
       : style === "midnight_indigo"
-      ? { bgTop: "#0c1830", bgMid: "#091326", bgBot: "#040914", textMain: "#e4effc", textSub: "#8faad0", borderHex: "#9dbce0" }
+      ? { bgTop: "#0c1830", bgMid: "#091326", bgBot: "#040914", textMain: "#e4effc", textSub: "#8faad0", borderHex: "#9dbce0", mistHex: "#b8d2f0" }
       : isLightTheme
-      ? { bgTop: "#f8f1e4", bgMid: "#efe3ce", bgBot: "#e4d2b4", textMain: "#221a12", textSub: "#6b5742", borderHex: accentHex }
-      : { bgTop: "#070712", bgMid: "#111026", bgBot: "#06060d", textMain: "#f8e8c8", textSub: "#a8a2c4", borderHex: accentHex };
+      ? { bgTop: "#f8f1e4", bgMid: "#efe3ce", bgBot: "#e4d2b4", textMain: "#221a12", textSub: "#6b5742", borderHex: accentHex, mistHex: "#4b4034" }
+      : { bgTop: "#070712", bgMid: "#111026", bgBot: "#06060d", textMain: "#f8e8c8", textSub: "#a8a2c4", borderHex: accentHex, mistHex: "#d8c49a" };
 
-  const { bgTop, bgMid, bgBot, textMain, textSub, borderHex } = wpPalette;
+  const { bgTop, bgMid, bgBot, textMain, textSub, borderHex, mistHex } = wpPalette;
 
-  // Extract inner elements from a transparent 600x600 bindrune SVG to nest cleanly at (140, 492, scale 1.3333 -> 800x800)
   const innerSvg = buildBindruneSvgString({
     runeIds,
     layout,
@@ -1565,16 +1577,106 @@ export function buildLockscreenWallpaperSvgString(options: {
       ? `補${targetElements[0]}補${targetElements[1]}`
       : `補${targetElements[0] || "火"}開運`);
 
-  // Subtle decorative stars for dark wallpapers
-  const starDots = !isLightTheme
-    ? Array.from({ length: 42 }, (_, idx) => {
-        const sx = ((idx * 197 + 83) % 980) + 50;
-        const sy = ((idx * 311 + 61) % 1780) + 60;
-        const sr = 1.1 + (idx % 3) * 0.9;
-        const op = (0.2 + (idx % 5) * 0.12).toFixed(2);
-        return `<circle cx="${sx}" cy="${sy}" r="${sr}" fill="#fef3c7" opacity="${op}" />`;
-      }).join("\n  ")
+  // Sigil scale transform (always centered at x=540, clock-safe below y=450)
+  const sigilTransform =
+    sigilScale === "sm"
+      ? "translate(216, 568) scale(1.08)"
+      : sigilScale === "lg"
+      ? "translate(96, 448) scale(1.48)"
+      : "translate(150, 502) scale(1.30)";
+
+  // Ambient backdrop layer (Starlight / Chinese Sumi-e Ink Mist / Wabi-Sabi Minimal)
+  let ambientMarkup = "";
+  if (ambientMode === "starlight") {
+    const dotFill = isLightTheme ? borderHex : "#fef3c7";
+    const stars = Array.from({ length: 42 }, (_, idx) => {
+      const sx = ((idx * 197 + 83) % 980) + 50;
+      const sy = ((idx * 311 + 61) % 1780) + 60;
+      const sr = 1.0 + (idx % 3) * 0.85;
+      const op = (isLightTheme ? 0.14 + (idx % 4) * 0.06 : 0.2 + (idx % 5) * 0.12).toFixed(2);
+      return `<circle cx="${sx}" cy="${sy}" r="${sr}" fill="${dotFill}" opacity="${op}" />`;
+    }).join("\n  ");
+    ambientMarkup = `${stars}
+  <circle cx="540" cy="892" r="465" fill="none" stroke="${borderHex}" stroke-opacity="0.11" stroke-width="0.9" stroke-dasharray="2 8" />`;
+  } else if (ambientMode === "ink_mist") {
+    ambientMarkup = `<!-- Chinese Sumi-e Mountain Mist Silhouette (水墨山嵐留白) -->
+  <path d="M 0,1590 Q 210,1470 430,1560 T 860,1520 T 1080,1580 L 1080,1920 L 0,1920 Z" fill="${mistHex}" opacity="${isLightTheme ? "0.065" : "0.085"}" />
+  <path d="M 0,1690 Q 290,1585 560,1675 T 1080,1640 L 1080,1920 L 0,1920 Z" fill="${mistHex}" opacity="${isLightTheme ? "0.09" : "0.11"}" />
+  <ellipse cx="860" cy="300" rx="340" ry="150" fill="${mistHex}" opacity="${isLightTheme ? "0.045" : "0.055"}" />`;
+  }
+
+  // Border filigree & Song corner brackets
+  const borderMarkup = showBorderFiligree
+    ? `<!-- Luxury Editorial Double Hairline Border & Song Corner Brackets -->
+  <rect x="44" y="44" width="992" height="1832" rx="40" fill="none" stroke="${borderHex}" stroke-opacity="0.36" stroke-width="1.4" />
+  <rect x="58" y="58" width="964" height="1804" rx="32" fill="none" stroke="${borderHex}" stroke-opacity="0.2" stroke-width="0.9" />
+  <path d="M 88,108 L 88,88 L 108,88 M 972,88 L 992,88 L 992,108 M 88,1812 L 88,1832 L 108,1832 M 972,1832 L 992,1832 L 992,1812" fill="none" stroke="${borderHex}" stroke-opacity="0.48" stroke-width="1.8" stroke-linecap="round" />`
     : "";
+
+  // Typography & Seal Zone (3 Distinct Curated Layouts)
+  const singleLineCopy = (singleLineText || "").trim() || title;
+  const singleFontSize = singleLineCopy.length <= 14 ? 36 : singleLineCopy.length <= 22 ? 29 : 24;
+  const verticalCopy = ((singleLineText || "").trim() || title).replace(/[・·\s]/g, "").slice(0, 12);
+
+  let textAndSealMarkup = "";
+  if (textLayout === "single_line") {
+    textAndSealMarkup = `<!-- Single-Line Minimalist Inscription (極簡單行金句) -->
+  ${
+    nameRunesText
+      ? `<text x="540" y="1468" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="600" letter-spacing="12" fill="${borderHex}">${escapeXml(nameRunesText)}</text>
+  <text x="540" y="1508" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-size="18" font-weight="600" letter-spacing="9" fill="${textSub}">${escapeXml((latinName || "").toUpperCase())}</text>`
+      : ""
+  }
+  <line x1="120" y1="1584" x2="210" y2="1584" stroke="${borderHex}" stroke-opacity="0.42" stroke-width="1.1" />
+  <line x1="870" y1="1584" x2="960" y2="1584" stroke="${borderHex}" stroke-opacity="0.42" stroke-width="1.1" />
+  <text x="540" y="1596" text-anchor="middle" font-family="'Noto Serif TC', 'Songti TC', 'Cinzel', Georgia, serif" font-size="${singleFontSize}" font-weight="700" letter-spacing="5" fill="${textMain}">${escapeXml(singleLineCopy)}</text>
+
+  <!-- Hand-Carved Eastern Cinnabar Seal Stamp (古法朱砂篆印) -->
+  <g transform="translate(472, 1668)" filter="url(#wpSealCarve)">
+    <rect x="0" y="0" width="136" height="48" rx="6" fill="#a8221e" opacity="0.94" />
+    <rect x="4.5" y="4.5" width="127" height="39" rx="3.5" fill="none" stroke="#fce8d5" stroke-width="1.3" opacity="0.85" />
+    <text x="68" y="31" text-anchor="middle" font-family="'Noto Serif TC', 'Songti TC', serif" font-size="21" font-weight="800" letter-spacing="4" fill="#fff7ed">${escapeXml(sealText)}</text>
+  </g>`;
+  } else if (textLayout === "vertical_seal") {
+    textAndSealMarkup = `<!-- Song-Edition Vertical Scroll Colophon (宋版直排落款) -->
+  ${
+    nameRunesText
+      ? `<text x="540" y="1486" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="600" letter-spacing="12" fill="${borderHex}">${escapeXml(nameRunesText)}</text>
+  <text x="540" y="1526" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-size="18" font-weight="600" letter-spacing="8" fill="${textSub}">${escapeXml((latinName || "").toUpperCase())}</text>`
+      : ""
+  }
+  <line x1="912" y1="1120" x2="912" y2="1560" stroke="${borderHex}" stroke-opacity="0.22" stroke-width="1" />
+  <text x="944" y="1148" writing-mode="tb" glyph-orientation-vertical="0" font-family="'Noto Serif TC', 'Songti TC', serif" font-size="32" font-weight="700" letter-spacing="8" fill="${textMain}">${escapeXml(verticalCopy)}</text>
+
+  <!-- Vertical Scroll Cinnabar Hanko Seal directly beneath calligraphy -->
+  <g transform="translate(918, 1602)" filter="url(#wpSealCarve)">
+    <rect x="0" y="0" width="52" height="128" rx="6" fill="#a8221e" opacity="0.94" />
+    <rect x="4.5" y="4.5" width="43" height="119" rx="3.5" fill="none" stroke="#fce8d5" stroke-width="1.25" opacity="0.85" />
+    <text x="26" y="22" writing-mode="tb" glyph-orientation-vertical="0" font-family="'Noto Serif TC', 'Songti TC', serif" font-size="20" font-weight="800" letter-spacing="5" fill="#fff7ed">${escapeXml(sealText)}</text>
+  </g>`;
+  } else {
+    textAndSealMarkup = `<!-- Editorial Two-Line Song Inscription (典藏雙行題字) -->
+  ${
+    nameRunesText
+      ? `<text x="540" y="1434" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-weight="600" letter-spacing="14" fill="${borderHex}">${escapeXml(nameRunesText)}</text>
+  <text x="540" y="1478" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-size="19" font-weight="600" letter-spacing="8" fill="${textSub}">${escapeXml((latinName || "").toUpperCase())}</text>`
+      : ""
+  }
+  <text x="540" y="1556" text-anchor="middle" font-family="'Noto Serif TC', 'Songti TC', Georgia, serif" font-size="37" font-weight="700" letter-spacing="6" fill="${textMain}">${escapeXml(title)}</text>
+  <text x="540" y="1616" text-anchor="middle" font-family="'Noto Serif TC', 'Songti TC', Georgia, serif" font-size="22.5" font-weight="500" letter-spacing="2" fill="${textSub}">${escapeXml(mantra.slice(0, 28))}</text>
+  ${
+    mantra.length > 28
+      ? `<text x="540" y="1652" text-anchor="middle" font-family="'Noto Serif TC', 'Songti TC', Georgia, serif" font-size="22.5" font-weight="500" letter-spacing="2" fill="${textSub}">${escapeXml(mantra.slice(28, 56))}</text>`
+      : ""
+  }
+
+  <!-- Hand-Carved Eastern Cinnabar Seal Stamp (古法朱砂篆印) -->
+  <g transform="translate(472, 1700)" filter="url(#wpSealCarve)">
+    <rect x="0" y="0" width="136" height="48" rx="6" fill="#a8221e" opacity="0.94" />
+    <rect x="4.5" y="4.5" width="127" height="39" rx="3.5" fill="none" stroke="#fce8d5" stroke-width="1.3" opacity="0.85" />
+    <text x="68" y="31" text-anchor="middle" font-family="'Noto Serif TC', 'Songti TC', serif" font-size="21" font-weight="800" letter-spacing="4" fill="#fff7ed">${escapeXml(sealText)}</text>
+  </g>`;
+  }
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
   <defs>
@@ -1584,8 +1686,8 @@ export function buildLockscreenWallpaperSvgString(options: {
       <stop offset="100%" stop-color="${bgBot}" />
     </linearGradient>
     <radialGradient id="wpAura" cx="50%" cy="46%" r="46%">
-      <stop offset="0%" stop-color="${accentHex}" stop-opacity="${isLightTheme ? "0.11" : "0.22"}" />
-      <stop offset="65%" stop-color="${accentHex}" stop-opacity="${isLightTheme ? "0.03" : "0.06"}" />
+      <stop offset="0%" stop-color="${accentHex}" stop-opacity="${ambientMode === "minimal" ? "0.06" : isLightTheme ? "0.11" : "0.22"}" />
+      <stop offset="65%" stop-color="${accentHex}" stop-opacity="${ambientMode === "minimal" ? "0.015" : isLightTheme ? "0.03" : "0.06"}" />
       <stop offset="100%" stop-color="${accentHex}" stop-opacity="0" />
     </radialGradient>
     <filter id="wpSealCarve">
@@ -1595,40 +1697,17 @@ export function buildLockscreenWallpaperSvgString(options: {
   </defs>
   <rect width="1080" height="1920" fill="url(#wpBg)" />
   <rect width="1080" height="1920" fill="url(#wpAura)" />
-  ${starDots}
-  <!-- Luxury Editorial Double Hairline Border & Corner Filigree -->
-  <rect x="44" y="44" width="992" height="1832" rx="40" fill="none" stroke="${borderHex}" stroke-opacity="0.36" stroke-width="1.4" />
-  <rect x="58" y="58" width="964" height="1804" rx="32" fill="none" stroke="${borderHex}" stroke-opacity="0.2" stroke-width="0.9" />
-  <line x1="540" y1="90" x2="540" y2="440" stroke="${accentHex}" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="3 6" />
-  <line x1="540" y1="1335" x2="540" y2="1388" stroke="${accentHex}" stroke-opacity="0.28" stroke-width="1" />
+  ${ambientMarkup}
+  ${borderMarkup}
+  <line x1="540" y1="90" x2="540" y2="432" stroke="${borderHex}" stroke-opacity="${ambientMode === "minimal" ? "0.1" : "0.18"}" stroke-width="1" stroke-dasharray="3 6" />
 
-  <!-- Centered Bindrune Emblem (Clock-safe below y=480) -->
-  <g transform="translate(140, 492) scale(1.3333)">
+  <!-- Centered Bindrune Emblem (Clock-safe below y=450) -->
+  <g transform="${sigilTransform}">
     ${innerSvg}
   </g>
 
-  <!-- Inscription & East-West Seal Zone -->
-  ${
-    nameRunesText
-      ? `<text x="540" y="1434" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="600" letter-spacing="14" fill="${accentHex}">${escapeXml(nameRunesText)}</text>
-  <text x="540" y="1478" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="500" letter-spacing="8" fill="${textSub}">${escapeXml((latinName || "").toUpperCase())}</text>`
-      : ""
-  }
+  ${textAndSealMarkup}
 
-  <text x="540" y="1560" text-anchor="middle" font-family="'Noto Serif TC', 'Songti TC', Georgia, serif" font-size="38" font-weight="700" letter-spacing="6" fill="${textMain}">${escapeXml(title)}</text>
-  <text x="540" y="1620" text-anchor="middle" font-family="'Noto Serif TC', 'Songti TC', Georgia, serif" font-size="23" font-weight="500" letter-spacing="2" fill="${textSub}">${escapeXml(mantra.slice(0, 28))}</text>
-  ${
-    mantra.length > 28
-      ? `<text x="540" y="1656" text-anchor="middle" font-family="'Noto Serif TC', 'Songti TC', Georgia, serif" font-size="23" font-weight="500" letter-spacing="2" fill="${textSub}">${escapeXml(mantra.slice(28, 56))}</text>`
-      : ""
-  }
-
-  <!-- Hand-Carved Eastern Cinnabar Seal Stamp (古法朱砂篆印) -->
-  <g transform="translate(472, 1704)" filter="url(#wpSealCarve)">
-    <rect x="0" y="0" width="136" height="48" rx="6" fill="#a8221e" opacity="0.94" />
-    <rect x="4.5" y="4.5" width="127" height="39" rx="3.5" fill="none" stroke="#fce8d5" stroke-width="1.3" opacity="0.85" />
-    <text x="68" y="31" text-anchor="middle" font-family="'Noto Serif TC', 'Songti TC', serif" font-size="21" font-weight="800" letter-spacing="4" fill="#fff7ed">${escapeXml(sealText)}</text>
-  </g>
-  <text x="540" y="1822" text-anchor="middle" font-family="Georgia, serif" font-size="16" letter-spacing="7" fill="${textSub}" opacity="0.58">GENSHU · 天機玄樞｜EAST × WEST ATELIER</text>
+  <text x="540" y="1824" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-size="16" letter-spacing="7" fill="${textSub}" opacity="0.58">GENSHU · 天機玄樞｜EAST × WEST ATELIER</text>
 </svg>`;
 }

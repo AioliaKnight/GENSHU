@@ -80,6 +80,7 @@ function readInitialKabbalahTab(): KabbalahSubTab {
 interface KabbalahStudioPageProps {
   analysis: UnifiedAnalysisResponse;
   userName?: string;
+  englishName?: string;
   onJumpTarot?: () => void;
 }
 
@@ -92,6 +93,7 @@ interface KabbalahStudioPageProps {
 export function KabbalahStudioPage({
   analysis,
   userName = "緣主",
+  englishName,
   onJumpTarot,
 }: KabbalahStudioPageProps) {
   const [subTab, setSubTabState] = useState<KabbalahSubTab>(() => readInitialKabbalahTab());
@@ -173,7 +175,11 @@ export function KabbalahStudioPage({
   // Liber 777 & Gematria Lab State (Tab 2)
   const [libFilter, setLibFilter] = useState<"spheres" | "paths" | "worlds">("spheres");
   const [libQuery, setLibQuery] = useState("");
-  const [gematriaInput, setGematriaInput] = useState("אהבה");
+  const cleanEnglishName = (englishName || "").trim();
+  const [gematriaInput, setGematriaInput] = useState(() => cleanEnglishName || "אהבה");
+  useEffect(() => {
+    if (cleanEnglishName) setGematriaInput(cleanEnglishName);
+  }, [cleanEnglishName]);
 
   const gematriaResult = useMemo(() => calculateHebrewGematria(gematriaInput), [gematriaInput]);
   const gematriaResonances = useMemo(

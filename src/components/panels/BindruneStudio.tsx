@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Sparkles,
   Download,
@@ -27,14 +27,18 @@ import {
   recommendBindruneForElements,
   transliterateToElderFuthark,
   WUXING_THEME_COLORS,
+  type BindruneAmbientMode,
   type BindruneFrame,
   type BindruneLayout,
+  type BindruneSigilScale,
   type BindruneStyle,
+  type BindruneTextLayout,
 } from "@/lib/engines/bindruneEngine";
 import { WUXING_SONG_GLAZE } from "@/lib/palette";
 
 interface BindruneStudioProps {
   userName?: string;
+  englishName?: string;
   birthRune?: BirthRuneProfile;
   baziXiYong?: ElementName[];
   baziWeakElements?: ElementName[];
@@ -71,11 +75,18 @@ const FRAME_OPTIONS: Array<{ id: BindruneFrame; label: string }> = [
 ];
 
 const SEAL_PRESETS = ["天官賜福", "諸事皆宜", "心定光生", "財祿豐盈"] as const;
+const SINGLE_LINE_PRESETS = [
+  "心定光生・順勢而為",
+  "青龍破局・豐盛長流",
+  "靜水流深・諸事皆宜",
+  "STARLIGHT · 護佑平安",
+] as const;
 
 type PreviewBackdrop = "lockscreen" | "canvas" | "skin_forearm" | "skin_wrist" | "skin_collar" | "skin_nape";
 
 export function BindruneStudio({
   userName,
+  englishName,
   birthRune,
   baziXiYong,
   baziWeakElements,
@@ -116,8 +127,18 @@ export function BindruneStudio({
   const [previewBackdrop, setPreviewBackdrop] = useState<PreviewBackdrop>("lockscreen");
   const [skinInkMode, setSkinInkMode] = useState<"tattoo_black" | "tattoo_cinnabar">("tattoo_black");
   const [skinScale, setSkinScale] = useState<"sm" | "md" | "lg">("md");
-  const [latinNameInput, setLatinNameInput] = useState<string>("Leo");
+  const [latinNameInput, setLatinNameInput] = useState<string>(() => (englishName || "").trim());
   const [customSealText, setCustomSealText] = useState<string>("");
+  const [textLayout, setTextLayout] = useState<BindruneTextLayout>("single_line");
+  const [singleLineText, setSingleLineText] = useState<string>(initialRec.title);
+  const [ambientMode, setAmbientMode] = useState<BindruneAmbientMode>("ink_mist");
+  const [sigilScale, setSigilScale] = useState<BindruneSigilScale>("md");
+  const [showBorderFiligree, setShowBorderFiligree] = useState<boolean>(true);
+
+  useEffect(() => {
+    const clean = (englishName || "").trim();
+    if (clean) setLatinNameInput(clean);
+  }, [englishName]);
   const [pickerFilter, setPickerFilter] = useState<ElementName | "全部">("全部");
   const [downloadToast, setDownloadToast] = useState<string | null>(null);
 
@@ -160,6 +181,11 @@ export function BindruneStudio({
         nameRunesText: nameTranslit.runicText || undefined,
         latinName: latinNameInput.trim() || undefined,
         customSealText: customSealText.trim() || undefined,
+        textLayout,
+        singleLineText: singleLineText.trim() || activeTitle,
+        ambientMode,
+        sigilScale,
+        showBorderFiligree,
       }),
     [
       selectedRuneIds,
@@ -174,6 +200,11 @@ export function BindruneStudio({
       nameTranslit.runicText,
       latinNameInput,
       customSealText,
+      textLayout,
+      singleLineText,
+      ambientMode,
+      sigilScale,
+      showBorderFiligree,
     ],
   );
 
@@ -303,6 +334,11 @@ export function BindruneStudio({
       nameRunesText: nameTranslit.runicText || undefined,
       latinName: latinNameInput.trim() || undefined,
       customSealText: customSealText.trim() || undefined,
+      textLayout,
+      singleLineText: singleLineText.trim() || activeTitle,
+      ambientMode,
+      sigilScale,
+      showBorderFiligree,
     });
     const img = new Image();
     const svgBlob = new Blob([wpSvg], { type: "image/svg+xml;charset=utf-8" });
@@ -1042,12 +1078,183 @@ export function BindruneStudio({
               <div className="text-[11px] tone-jade font-medium">{activePlacement}</div>
             </div>
 
-            {/* Custom Lockscreen Mantra & 4-Char Cinnabar Seal Stamp */}
-            <div className="surface-elevated rounded-xl p-3 space-y-2 border border-[var(--border-subtle)]">
+            {/* Upgraded Lockscreen Typography & Aesthetic Controls */}
+            <div className="surface-elevated rounded-xl p-3.5 space-y-3 border border-[var(--border-subtle)]">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11px] font-bold text-[var(--text-main)]">
-                  ✦ 鎖屏題字與古法朱砂落款印（即時顯示於鎖屏）
+                <span className="text-[11.5px] font-serif-editorial font-bold text-[var(--text-main)]">
+                  ✦ 鎖屏排版、水墨意境與古法朱砂印
                 </span>
+                <div className="inline-flex rounded-lg p-0.5 segmented-track text-[10.5px]">
+                  {(
+                    [
+                      ["single_line", "極簡單行"],
+                      ["editorial_two_line", "典藏雙行"],
+                      ["vertical_seal", "宋版直排"],
+                    ] as const
+                  ).map(([tl, lbl]) => (
+                    <button
+                      key={tl}
+                      type="button"
+                      onClick={() => {
+                        setTextLayout(tl);
+                        setPreviewBackdrop("lockscreen");
+                      }}
+                      className={`px-2 py-1 rounded-md font-bold cursor-pointer transition-colors ${
+                        textLayout === tl
+                          ? "btn-imperial"
+                          : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      {lbl}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Ambient Atmosphere + Sigil Scale + Border Filigree */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[10.5px]">
+                <div className="space-y-1">
+                  <div className="font-semibold text-[var(--text-muted)]">背景意境</div>
+                  <div className="grid grid-cols-3 gap-1">
+                    {(
+                      [
+                        ["ink_mist", "水墨"],
+                        ["starlight", "星塵"],
+                        ["minimal", "留白"],
+                      ] as const
+                    ).map(([am, lbl]) => (
+                      <button
+                        key={am}
+                        type="button"
+                        onClick={() => {
+                          setAmbientMode(am);
+                          setPreviewBackdrop("lockscreen");
+                        }}
+                        className={`py-1 rounded-md font-bold cursor-pointer border transition-colors ${
+                          ambientMode === am
+                            ? "pill-brand border-[var(--accent-brand)]/45"
+                            : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)]"
+                        }`}
+                      >
+                        {lbl}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="font-semibold text-[var(--text-muted)]">符印比例</div>
+                  <div className="grid grid-cols-3 gap-1">
+                    {(
+                      [
+                        ["sm", "精緻"],
+                        ["md", "標準"],
+                        ["lg", "大器"],
+                      ] as const
+                    ).map(([sc, lbl]) => (
+                      <button
+                        key={sc}
+                        type="button"
+                        onClick={() => {
+                          setSigilScale(sc);
+                          setPreviewBackdrop("lockscreen");
+                        }}
+                        className={`py-1 rounded-md font-bold cursor-pointer border transition-colors ${
+                          sigilScale === sc
+                            ? "pill-gold border-[var(--accent-gold)]/45"
+                            : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)]"
+                        }`}
+                      >
+                        {lbl}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="font-semibold text-[var(--text-muted)]">邊框細節</div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowBorderFiligree((v) => !v);
+                      setPreviewBackdrop("lockscreen");
+                    }}
+                    className={`w-full py-1 rounded-md font-bold cursor-pointer border transition-colors ${
+                      showBorderFiligree
+                        ? "pill-jade border-[var(--accent-jade)]/45"
+                        : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)]"
+                    }`}
+                  >
+                    {showBorderFiligree ? "✓ 宋版雙線框" : "無邊滿版留白"}
+                  </button>
+                </div>
+              </div>
+
+              {/* Single-Line / Two-Line / Vertical Text Input + 4-Char Seal Stamp */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {textLayout === "editorial_two_line" ? (
+                  <input
+                    type="text"
+                    value={activeMantra}
+                    onChange={(e) => setActiveMantra(e.target.value)}
+                    maxLength={56}
+                    placeholder="自訂雙行鎖屏中文祝福語／心咒…"
+                    aria-label="自訂雙行鎖屏祈願題字"
+                    className="sm:col-span-2 rounded-lg px-2.5 py-1.5 text-xs mingli-field"
+                  />
+                ) : (
+                  <input
+                    type="text"
+                    value={singleLineText}
+                    onChange={(e) => setSingleLineText(e.target.value)}
+                    maxLength={28}
+                    placeholder={
+                      textLayout === "vertical_seal"
+                        ? "自訂宋版直排題字（建議 4–10 字）"
+                        : "自訂極簡單行鎖屏金句（例：心定光生・順勢而為）"
+                    }
+                    aria-label="自訂單行或直排鎖屏題字"
+                    className="sm:col-span-2 rounded-lg px-2.5 py-1.5 text-xs mingli-field"
+                  />
+                )}
+                <input
+                  type="text"
+                  value={customSealText}
+                  onChange={(e) => setCustomSealText(e.target.value.slice(0, 4))}
+                  maxLength={4}
+                  placeholder={
+                    targetElements.length >= 2
+                      ? `印章：補${targetElements[0]}補${targetElements[1]}`
+                      : `印章：補${targetElements[0] || "火"}開運`
+                  }
+                  aria-label="自訂四字朱砂印章"
+                  className="rounded-lg px-2.5 py-1.5 text-xs font-serif-editorial font-bold mingli-field"
+                />
+              </div>
+
+              {/* Quick Chips for Single-Line Motto & 4-Char Seal */}
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                {textLayout !== "editorial_two_line" && (
+                  <div className="flex flex-wrap items-center gap-1">
+                    {SINGLE_LINE_PRESETS.map((mp) => (
+                      <button
+                        key={mp}
+                        type="button"
+                        onClick={() => {
+                          setSingleLineText(mp);
+                          setPreviewBackdrop("lockscreen");
+                        }}
+                        className={`px-1.5 py-0.5 rounded-md text-[10px] font-semibold cursor-pointer transition-colors ${
+                          singleLineText === mp
+                            ? "pill-gold"
+                            : "surface-card text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                        }`}
+                      >
+                        {mp}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <div className="flex flex-wrap items-center gap-1">
                   {SEAL_PRESETS.map((sp) => (
                     <button
@@ -1064,30 +1271,6 @@ export function BindruneStudio({
                     </button>
                   ))}
                 </div>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <input
-                  type="text"
-                  value={activeMantra}
-                  onChange={(e) => setActiveMantra(e.target.value)}
-                  maxLength={56}
-                  placeholder="自訂鎖屏中文祝福語／心咒…"
-                  aria-label="自訂鎖屏祈願題字"
-                  className="sm:col-span-2 rounded-lg px-2.5 py-1.5 text-xs mingli-field"
-                />
-                <input
-                  type="text"
-                  value={customSealText}
-                  onChange={(e) => setCustomSealText(e.target.value.slice(0, 4))}
-                  maxLength={4}
-                  placeholder={
-                    targetElements.length >= 2
-                      ? `印章：補${targetElements[0]}補${targetElements[1]}`
-                      : `印章：補${targetElements[0] || "火"}開運`
-                  }
-                  aria-label="自訂四字朱砂印章"
-                  className="rounded-lg px-2.5 py-1.5 text-xs font-serif-editorial font-bold mingli-field"
-                />
               </div>
             </div>
           </div>

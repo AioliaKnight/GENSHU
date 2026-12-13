@@ -3,6 +3,7 @@ import type {
   FengShuiProfile,
   HellenisticProfection,
   NatalChartResult,
+  EnglishNameNumerologyProfile,
   NumerologyProfile,
   VedicNakshatraInfo,
 } from "../types";
@@ -178,9 +179,81 @@ const KARMIC_DEBT_META: Record<13 | 14 | 16 | 19, { title: string; lesson: strin
   19: { title: "19/1 獨立共贏債", lesson: "能力極強但不能只靠單打獨鬥，學會「既獨立又懂得接受幫助與分享光環」就會大成。" },
 };
 
+const PYTHAGOREAN_LETTER_MAP: Record<string, number> = {
+  A: 1, J: 1, S: 1,
+  B: 2, K: 2, T: 2,
+  C: 3, L: 3, U: 3,
+  D: 4, M: 4, V: 4,
+  E: 5, N: 5, W: 5,
+  F: 6, O: 6, X: 6,
+  G: 7, P: 7, Y: 7,
+  H: 8, Q: 8, Z: 8,
+  I: 9, R: 9,
+};
+
+const PYTHAGOREAN_VOWELS = new Set(["A", "E", "I", "O", "U"]);
+
+const NAME_NUMBER_ARCHETYPES: Record<number, { title: string; trait: string }> = {
+  1: { title: "開創領袖", trait: "獨立果斷、自帶主導氣場，擅長開局破冰與建立個人品牌。" },
+  2: { title: "協調共鳴", trait: "敏銳善察、重視默契與夥伴關係，適合外交整合與深度協作。" },
+  3: { title: "創意表達", trait: "感染力強、思維活潑，擅長語言表達、美學創作與人群連結。" },
+  4: { title: "結構築基", trait: "務實穩健、重視制度與交付品質，能把抽象構想落地為資產。" },
+  5: { title: "自由變革", trait: "適應力極佳、熱愛探索跨域機會，在變動與旅行中最易遇貴人。" },
+  6: { title: "守護滋養", trait: "責任感與審美力兼具，擅長凝聚團隊信任、打造有溫度的作品。" },
+  7: { title: "智識洞察", trait: "追求本質與真理、邏輯與直覺並行，適合深度研究與專業顧問。" },
+  8: { title: "掌舵豐盛", trait: "具備格局視野與資源調度力，適合商業營運、管理與價值放大。" },
+  9: { title: "大愛圓融", trait: "胸懷寬廣、具人文同理與跨文化魅力，適合影響力與公眾志業。" },
+  11: { title: "大師靈感", trait: "直覺敏銳、自帶啟發他人的高頻磁場，適合引領願景與創意策展。" },
+  22: { title: "大師建築", trait: "將宏大理想化為具體藍圖的實踐者，具長期系統化建構天賦。" },
+  33: { title: "大師療癒", trait: "高度同理與奉獻精神，能透過教學、藝術或服務安定人心。" },
+};
+
+export function calculateEnglishNameNumerology(rawName?: string): EnglishNameNumerologyProfile | undefined {
+  const cleaned = (rawName || "").trim();
+  const letters = cleaned.toUpperCase().replace(/[^A-Z]/g, "");
+  if (letters.length < 2) return undefined;
+
+  let allSum = 0;
+  let vowelSum = 0;
+  let consonantSum = 0;
+  for (const ch of letters) {
+    const val = PYTHAGOREAN_LETTER_MAP[ch] || 0;
+    allSum += val;
+    if (PYTHAGOREAN_VOWELS.has(ch)) {
+      vowelSum += val;
+    } else {
+      consonantSum += val;
+    }
+  }
+
+  const expressionNumber = reduceMasterNumber(allSum || 1);
+  const soulUrgeNumber = reduceMasterNumber(vowelSum || allSum || 1);
+  const personalityNumber = reduceMasterNumber(consonantSum || allSum || 1);
+
+  const expMeta = NAME_NUMBER_ARCHETYPES[expressionNumber] || NAME_NUMBER_ARCHETYPES[reduceToSingleDigit(expressionNumber)] || NAME_NUMBER_ARCHETYPES[1];
+  const soulMeta = NAME_NUMBER_ARCHETYPES[soulUrgeNumber] || NAME_NUMBER_ARCHETYPES[reduceToSingleDigit(soulUrgeNumber)] || NAME_NUMBER_ARCHETYPES[1];
+  const persMeta = NAME_NUMBER_ARCHETYPES[personalityNumber] || NAME_NUMBER_ARCHETYPES[reduceToSingleDigit(personalityNumber)] || NAME_NUMBER_ARCHETYPES[1];
+
+  return {
+    rawName: cleaned,
+    normalizedLetters: letters,
+    expressionNumber,
+    expressionTitle: expMeta.title,
+    expressionTrait: expMeta.trait,
+    soulUrgeNumber,
+    soulUrgeTitle: soulMeta.title,
+    soulUrgeTrait: soulMeta.trait,
+    personalityNumber,
+    personalityTitle: persMeta.title,
+    personalityTrait: persMeta.trait,
+    summary: `英文名「${cleaned}」在畢達哥拉斯靈數中呈現「表達數 ${expressionNumber}（${expMeta.title}）」外顯動能，內在靈魂渴望為「${soulUrgeNumber}（${soulMeta.title}）」，給他人的第一印象則偏「${personalityNumber}（${persMeta.title}）」。`,
+  };
+}
+
 export function calculateNumerology(
   birthDate: string,
-  targetYear: number
+  targetYear: number,
+  englishName?: string
 ): NumerologyProfile {
   const [y, m, d] = birthDate.split("-").map(Number);
   const rawLife = `${y}${m}${d}`
@@ -271,6 +344,7 @@ export function calculateNumerology(
     karmicDebtNumbers,
     pinnacles,
     challenges,
+    englishNameNumerology: calculateEnglishNameNumerology(englishName),
   };
 }
 

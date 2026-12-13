@@ -1435,6 +1435,21 @@ export interface FengShuiProfile {
   palaces: FengShuiAnnualPalace[];
 }
 
+export interface EnglishNameNumerologyProfile {
+  rawName: string;
+  normalizedLetters: string;
+  expressionNumber: number;
+  expressionTitle: string;
+  expressionTrait: string;
+  soulUrgeNumber: number;
+  soulUrgeTitle: string;
+  soulUrgeTrait: string;
+  personalityNumber: number;
+  personalityTitle: string;
+  personalityTrait: string;
+  summary: string;
+}
+
 export interface NumerologyProfile {
   lifePathNumber: number;
   lifePathTitle: string;
@@ -1463,6 +1478,7 @@ export interface NumerologyProfile {
     lesson: string;
     isCurrent: boolean;
   }[];
+  englishNameNumerology?: EnglishNameNumerologyProfile;
 }
 
 export interface HellenisticProfection {

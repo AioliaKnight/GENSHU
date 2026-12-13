@@ -25,9 +25,11 @@ const BindruneStudio = dynamic(
  */
 export function BindruneAtelierPage({
   userName,
+  englishName,
   data,
 }: {
   userName?: string;
+  englishName?: string;
   data: UnifiedAnalysisResponse;
 }) {
   const baziXiYong: ElementName[] = data.bazi.dayMaster.xiYong;
@@ -77,6 +79,7 @@ export function BindruneAtelierPage({
 
       <BindruneStudio
         userName={userName}
+        englishName={englishName}
         birthRune={birthRune}
         baziXiYong={baziXiYong}
         baziWeakElements={baziWeakElements}
