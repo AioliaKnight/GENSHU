@@ -1525,7 +1525,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
   const stemTraitB = DAY_MASTER_RELATION_TRAITS_DB[b.dayMaster.gan] || DAY_MASTER_RELATION_TRAITS_DB["丙"];
 
   // 1. Five-Element Complementarity
-  let compScore = 58;
+  let compScore = 57;
   const aTopEl = (Object.entries(a.elements).sort((x, y) => y[1].weight - x[1].weight)[0]?.[0]) as BaziResult["dayMaster"]["element"];
   const bTopEl = (Object.entries(b.elements).sort((x, y) => y[1].weight - x[1].weight)[0]?.[0]) as BaziResult["dayMaster"]["element"];
 
@@ -1533,13 +1533,13 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
   let bFeedsA: "補喜用" | "偏忌神" | "中性平穩" = "中性平穩";
 
   if (b.dayMaster.xiYong.includes(aTopEl)) {
-    compScore += 18;
+    compScore += 17;
     aFeedsB = "補喜用";
     highlights.push(
       `甲方最旺的【${aTopEl}】氣正好接住乙方喜用神（${b.dayMaster.xiYong.join("、")}），日常相處就能自然幫對方補氣與帶旺決策。`
     );
   } else if (b.dayMaster.jiShen.includes(aTopEl)) {
-    compScore -= 8;
+    compScore -= 13;
     aFeedsB = "偏忌神";
     cautions.push(
       `甲方最強的【${aTopEl}】氣接近乙方忌神方向，相處久了容易讓乙方感到壓力偏重，保留各自獨處與決策空間很關鍵。`
@@ -1547,13 +1547,13 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
   }
 
   if (a.dayMaster.xiYong.includes(bTopEl)) {
-    compScore += 18;
+    compScore += 17;
     bFeedsA = "補喜用";
     highlights.push(
       `乙方最旺的【${bTopEl}】氣精準補益甲方喜用神（${a.dayMaster.xiYong.join("、")}），對方在關鍵節點能成為你的實質加分器。`
     );
   } else if (a.dayMaster.jiShen.includes(bTopEl)) {
-    compScore -= 8;
+    compScore -= 13;
     bFeedsA = "偏忌神";
     cautions.push(
       `乙方最旺的【${bTopEl}】氣偏向甲方忌神區間，牽涉大額開銷或長期承諾前建議先用條列共識對齊，別靠臨場默契。`
@@ -1561,7 +1561,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
   }
 
   // 2. Day Pillar Harmony (10-Stem Combos + 12-Branch Specific Interactions)
-  let harmonyScore = 62;
+  let harmonyScore = 60;
   const ganCombos: Record<string, string> = {
     甲己: "中正之合（重承諾、講實務，適合一起打地基）",
     己甲: "中正之合（重承諾、講實務，適合一起打地基）",
@@ -1610,7 +1610,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       `雙方同屬【${a.dayMaster.element}】氣日主（${stemTraitA.title} × ${stemTraitB.title}），看待世界與處理問題的底層邏輯接近，不需反覆解釋就能對頻。`
     );
   } else if (ELEMENT_CONTROLS[a.dayMaster.element] === b.dayMaster.element || ELEMENT_CONTROLS[b.dayMaster.element] === a.dayMaster.element) {
-    harmonyScore -= 8;
+    harmonyScore -= 14;
     const controller = ELEMENT_CONTROLS[a.dayMaster.element] === b.dayMaster.element ? "甲方" : "乙方";
     dayGanRelation = `日主相克（${a.dayMaster.gan}${a.dayMaster.element}↔${b.dayMaster.gan}${b.dayMaster.element}・${controller}主導性偏強）`;
     cautions.push(
@@ -1626,7 +1626,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
     harmonyScore += 11;
     highlights.push(`日支【${dayZhiPair}】成${branchDetail.tag}：${branchDetail.romance}`);
   } else if (branchDetail.type === "六沖") {
-    harmonyScore -= 14;
+    harmonyScore -= 18;
     cautions.push(`日支【${dayZhiPair}】逢${branchDetail.tag}：${branchDetail.romance}`);
   } else if (branchDetail.type === "同支") {
     harmonyScore += 6;
@@ -1687,24 +1687,32 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       entries.push({ siHua, star, palace, reading, romanceTip, businessTip });
       notes.push(`${siHua}（${star}）飛入對方【${palace}】：${reading}`);
       if (siHua === "化祿") {
-        delta += ["命宮", "夫妻", "福德", "財帛"].some((k) => palace.includes(k)) ? 10 : 5;
-        if (palace.includes("夫妻") || palace.includes("子女") || palace.includes("命")) hits.love += 10;
-        if (palace.includes("財帛") || palace.includes("田宅") || palace.includes("兄弟")) hits.wealth += 10;
-        if (palace.includes("官祿") || palace.includes("遷移") || palace.includes("交友")) hits.career += 10;
-        if (palace.includes("福德") || palace.includes("疾厄")) hits.emotion += 10;
+        delta += ["命宮", "夫妻", "福德", "財帛", "官祿"].some((k) => palace.includes(k)) ? 8 : 3;
+        if (palace.includes("夫妻") || palace.includes("子女") || palace.includes("命")) hits.love += 9;
+        if (palace.includes("財帛") || palace.includes("田宅") || palace.includes("兄弟")) hits.wealth += 9;
+        if (palace.includes("官祿") || palace.includes("遷移") || palace.includes("交友")) hits.career += 9;
+        if (palace.includes("福德") || palace.includes("疾厄")) hits.emotion += 8;
       } else if (siHua === "化科") {
-        delta += 5;
-        hits.emotion += 5;
-        if (palace.includes("官祿") || palace.includes("遷移") || palace.includes("交友")) hits.career += 6;
+        delta += ["命宮", "夫妻", "福德", "官祿", "財帛"].some((k) => palace.includes(k)) ? 4 : 1;
+        hits.emotion += 4;
+        if (palace.includes("官祿") || palace.includes("遷移") || palace.includes("交友")) hits.career += 5;
         if (palace.includes("夫妻") || palace.includes("福德")) hits.love += 5;
       } else if (siHua === "化權") {
-        delta += 2;
-        if (palace.includes("官祿") || palace.includes("財帛") || palace.includes("遷移")) hits.career += 7;
-        if (palace.includes("財帛")) hits.wealth += 5;
+        delta += ["官祿", "財帛", "遷移"].some((k) => palace.includes(k))
+          ? 3
+          : ["疾厄", "福德", "父母", "夫妻"].some((k) => palace.includes(k))
+          ? -3
+          : 0;
+        if (palace.includes("官祿") || palace.includes("財帛") || palace.includes("遷移")) hits.career += 6;
+        if (palace.includes("財帛")) hits.wealth += 4;
+        if (palace.includes("夫妻") || palace.includes("福德")) hits.emotion -= 3;
       } else {
-        delta -= ["命宮", "夫妻", "福德"].some((k) => palace.includes(k)) ? 6 : 3;
-        if (palace.includes("夫妻") || palace.includes("福德") || palace.includes("田宅")) hits.emotion -= 7;
-        if (palace.includes("財帛") || palace.includes("兄弟") || palace.includes("官祿")) hits.wealth -= 6;
+        const isCoreJi = ["命宮", "夫妻", "福德", "財帛", "田宅", "官祿"].some((k) => palace.includes(k));
+        delta -= isCoreJi ? 11 : 5;
+        if (palace.includes("夫妻") || palace.includes("福德") || palace.includes("命")) hits.love -= 8;
+        if (palace.includes("夫妻") || palace.includes("福德") || palace.includes("田宅") || palace.includes("疾厄")) hits.emotion -= 10;
+        if (palace.includes("財帛") || palace.includes("兄弟") || palace.includes("官祿")) hits.wealth -= 9;
+        if (palace.includes("官祿") || palace.includes("遷移")) hits.career -= 8;
       }
     };
 
@@ -1718,7 +1726,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
 
   const flyAB = traceFly(mingA?.heavenlyStem || a.dayMaster.gan, zwB.palaces, "甲方");
   const flyBA = traceFly(mingB?.heavenlyStem || b.dayMaster.gan, zwA.palaces, "乙方");
-  const ziweiScore = Math.min(96, Math.max(48, 72 + flyAB.delta + flyBA.delta));
+  const ziweiScore = Math.min(96, Math.max(28, 68 + flyAB.delta + flyBA.delta));
 
   const abLu = flyAB.entries.find((e) => e.siHua === "化祿");
   const baLu = flyBA.entries.find((e) => e.siHua === "化祿");
@@ -1744,7 +1752,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
   const ncB = calculateNatalChart(resolvedB);
   const coreKeys = ["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn"];
   const synAspects: NonNullable<CompatibilityResult["westernSynastry"]>["aspects"] = [];
-  let synScore = 70;
+  let synScore = 65;
   let venusMarsBonus = 0;
   let moonEmotionBonus = 0;
   let sunCareerBonus = 0;
@@ -1753,11 +1761,11 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
   let saturnLongevityBonus = 0;
 
   const aspectDefs: { name: string; angle: number; orb: number; nature: "和諧" | "張力" | "融合"; delta: number }[] = [
-    { name: "合相", angle: 0, orb: 6.5, nature: "融合", delta: 7 },
-    { name: "三分拱", angle: 120, orb: 5.5, nature: "和諧", delta: 6 },
-    { name: "六分相", angle: 60, orb: 4.5, nature: "和諧", delta: 4 },
-    { name: "四分刑", angle: 90, orb: 5.0, nature: "張力", delta: -4 },
-    { name: "二分沖", angle: 180, orb: 5.5, nature: "張力", delta: -3 },
+    { name: "合相", angle: 0, orb: 6.0, nature: "融合", delta: 4 },
+    { name: "三分拱", angle: 120, orb: 5.5, nature: "和諧", delta: 4.5 },
+    { name: "六分相", angle: 60, orb: 4.5, nature: "和諧", delta: 3 },
+    { name: "四分刑", angle: 90, orb: 5.0, nature: "張力", delta: -6.5 },
+    { name: "二分沖", angle: 180, orb: 5.5, nature: "張力", delta: -5.5 },
   ];
 
   for (const kA of coreKeys) {
@@ -1771,7 +1779,12 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       for (const ad of aspectDefs) {
         const orb = Math.abs(diff - ad.angle);
         if (orb <= ad.orb) {
-          synScore += ad.delta;
+          const isHardFusion =
+            ad.name === "合相" &&
+            ((kA === "Mars" || kB === "Mars" || kA === "Saturn" || kB === "Saturn") &&
+              kA !== kB);
+          const orbTightBonus = orb <= 2.0 ? 1.25 : 1.0;
+          synScore += (isHardFusion ? -2.5 : ad.delta) * orbTightBonus;
           const pairDetail = lookupSynastryPairDetail(kA, kB, ad.nature);
           synAspects.push({
             planetA: pA.name,
@@ -1814,7 +1827,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
     }
   }
   synAspects.sort((x, y) => x.orb - y.orb);
-  const clampedSynScore = Math.min(96, Math.max(46, synScore));
+  const clampedSynScore = Math.min(96, Math.max(26, Math.round(synScore)));
 
   if (synAspects.length > 0) {
     const topAsp = synAspects[0];
@@ -1836,8 +1849,8 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
     );
   }
 
-  const elementComplementScore = Math.min(98, Math.max(35, compScore));
-  const pillarHarmonyScore = Math.min(98, Math.max(35, harmonyScore));
+  const elementComplementScore = Math.min(98, Math.max(24, compScore));
+  const pillarHarmonyScore = Math.min(98, Math.max(24, harmonyScore));
   const score = Math.round(
     elementComplementScore * 0.35 +
       pillarHarmonyScore * 0.25 +
@@ -1847,33 +1860,33 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
   const grade = gradeFromScore(score);
 
   // 6. Five-Dimension Breakdown
-  const clampDim = (v: number) => Math.min(98, Math.max(42, Math.round(v)));
+  const clampDim = (v: number) => Math.min(98, Math.max(26, Math.round(v)));
   const attractionScore = clampDim(
-    62 +
+    56 +
       (hasGanCombo ? 16 : 0) +
-      Math.min(18, venusMarsBonus) +
-      (flyAB.hits.love + flyBA.hits.love) * 0.65 +
-      (a.dayMaster.element !== b.dayMaster.element ? 5 : 2)
+      Math.max(-12, Math.min(18, venusMarsBonus)) +
+      (flyAB.hits.love + flyBA.hits.love) * 0.7 +
+      (a.dayMaster.element !== b.dayMaster.element ? 4 : 1)
   );
   const emotionScore = clampDim(
-    64 +
-      (branchDetail.type === "六合" ? 14 : branchDetail.type === "三合" ? 9 : hasZhiClash ? -14 : 3) +
-      Math.max(-14, Math.min(16, moonEmotionBonus)) +
-      (flyAB.hits.emotion + flyBA.hits.emotion) * 0.75
+    58 +
+      (branchDetail.type === "六合" ? 15 : branchDetail.type === "三合" ? 9 : hasZhiClash ? -18 : 2) +
+      Math.max(-16, Math.min(16, moonEmotionBonus)) +
+      (flyAB.hits.emotion + flyBA.hits.emotion) * 0.8
   );
   const careerScore = clampDim(
-    60 +
-      (aFeedsB === "補喜用" ? 10 : 0) +
-      (bFeedsA === "補喜用" ? 10 : 0) +
-      Math.max(-10, Math.min(14, sunCareerBonus + mercuryCommBonus * 0.6)) +
-      (flyAB.hits.career + flyBA.hits.career) * 0.75
+    54 +
+      (aFeedsB === "補喜用" ? 12 : aFeedsB === "偏忌神" ? -10 : 0) +
+      (bFeedsA === "補喜用" ? 12 : bFeedsA === "偏忌神" ? -10 : 0) +
+      Math.max(-14, Math.min(14, sunCareerBonus + mercuryCommBonus * 0.6)) +
+      (flyAB.hits.career + flyBA.hits.career) * 0.8
   );
   const wealthScore = clampDim(
-    62 +
-      (aFeedsB === "補喜用" ? 11 : aFeedsB === "偏忌神" ? -6 : 2) +
-      (bFeedsA === "補喜用" ? 11 : bFeedsA === "偏忌神" ? -6 : 2) +
-      Math.max(-8, Math.min(14, jupiterWealthBonus)) +
-      (flyAB.hits.wealth + flyBA.hits.wealth) * 0.75
+    55 +
+      (aFeedsB === "補喜用" ? 12 : aFeedsB === "偏忌神" ? -11 : 1) +
+      (bFeedsA === "補喜用" ? 12 : bFeedsA === "偏忌神" ? -11 : 1) +
+      Math.max(-12, Math.min(14, jupiterWealthBonus)) +
+      (flyAB.hits.wealth + flyBA.hits.wealth) * 0.8
   );
   const longevityScore = clampDim(
     elementComplementScore * 0.36 +
@@ -1987,10 +2000,10 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
   const romanceAspects = synAspects.filter((s) => s.domain === "romance" || s.domain === "both");
   const businessAspects = synAspects.filter((s) => s.domain === "business" || s.domain === "both");
 
-  const ziweiLoveScore = clampDim(70 + (flyAB.hits.love + flyBA.hits.love) * 1.1 + (flyAB.hits.emotion + flyBA.hits.emotion) * 0.9);
+  const ziweiLoveScore = clampDim(58 + (flyAB.hits.love + flyBA.hits.love) * 1.1 + (flyAB.hits.emotion + flyBA.hits.emotion) * 0.9);
   const westRomanceScore = clampDim(
-    68 +
-      romanceAspects.reduce((acc, s) => acc + (s.nature === "張力" ? -4 : 6), 0)
+    58 +
+      romanceAspects.reduce((acc, s) => acc + (s.nature === "張力" ? -6.5 : 4.5), 0)
   );
   const romanceScore = clampDim(
     attractionScore * 0.28 +
@@ -2000,10 +2013,10 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       westRomanceScore * 0.12
   );
 
-  const ziweiBizScore = clampDim(70 + (flyAB.hits.career + flyBA.hits.career) * 1.1 + (flyAB.hits.wealth + flyBA.hits.wealth) * 1.0);
+  const ziweiBizScore = clampDim(58 + (flyAB.hits.career + flyBA.hits.career) * 1.1 + (flyAB.hits.wealth + flyBA.hits.wealth) * 1.0);
   const westBizScore = clampDim(
-    68 +
-      businessAspects.reduce((acc, s) => acc + (s.nature === "張力" ? -4 : 6), 0)
+    58 +
+      businessAspects.reduce((acc, s) => acc + (s.nature === "張力" ? -6.5 : 4.5), 0)
   );
   const businessScore = clampDim(
     careerScore * 0.32 +

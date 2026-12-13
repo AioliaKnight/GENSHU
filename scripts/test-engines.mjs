@@ -993,6 +993,39 @@ await test("30. Production Readiness Audit: Error/404 Boundaries, /api/health, V
   assert.ok(Boolean(compatTool?.description.includes("28-Pair")), "MCP compatibility tool description must reflect 7-planet 28-pair upgrade");
 });
 
+
+await test("31. Compatibility Score Calibration Audit: Honest Low-Score Spread (<58) vs High-Score Spread (>=75)", async () => {
+  const { calculateCompatibility } = await import("@/lib/engines/multiSystemEngine");
+  const base = {
+    name: "校準甲",
+    date: "1990-06-15",
+    time: "12:00",
+    gender: "male",
+    longitude: 121.56,
+    latitude: 25.03,
+    timezoneOffset: 8,
+  };
+  const lowSample = calculateCompatibility(base, {
+    ...base,
+    name: "張力校準乙",
+    date: "1986-03-14",
+    time: "11:30",
+    gender: "female",
+  });
+  const highSample = calculateCompatibility(base, {
+    ...base,
+    name: "契合校準乙",
+    date: "2002-09-25",
+    time: "20:30",
+    gender: "female",
+  });
+
+  assert.ok(lowSample.score < 58, `Clashing/JiShen pair must score <58 (got ${lowSample.score})`);
+  assert.equal(lowSample.grade, "需多體諒", "Score <58 must classify as 需多體諒");
+  assert.ok(highSample.score >= 75, `Harmonious complementary pair must score >=75 (got ${highSample.score})`);
+  assert.ok(highSample.score - lowSample.score >= 35, "Score spread between low and high pairs must be >=35 points");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);
