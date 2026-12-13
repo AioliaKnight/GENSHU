@@ -111,10 +111,17 @@ export {
 } from "./vernacularNarrativeDB";
 export {
   ELEMENT_PAIR_ARCHETYPES_DB,
+  DAY_MASTER_RELATION_TRAITS_DB,
   ZIWEI_FLYING_PALACE_DB,
   SYNASTRY_PAIR_DB,
   canonicalElementPairKey,
+  lookupDayBranchInteraction,
   lookupZiWeiFlyingNote,
+  lookupZiWeiFlyingLensTips,
+  lookupSynastryPairDetail,
   lookupSynastryPairMeaning,
   type ElementPairArchetype,
+  type DayMasterRelationTrait,
+  type DayBranchInteractionDetail,
+  type SynastryPairEntry,
 } from "./compatibilityNarrativeDB";

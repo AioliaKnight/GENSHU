@@ -1704,6 +1704,8 @@ export interface UnifiedAnalysisResponse {
   };
 }
 
+export type CompatibilityLensId = "all" | "romance" | "business";
+
 export interface CompatibilityDimensionScore {
   id: "attraction" | "emotion" | "career" | "wealth" | "longevity";
   label: string;
@@ -1716,6 +1718,35 @@ export interface ZiWeiFlyingSiHuaEntry {
   star: string;
   palace: string;
   reading: string;
+  romanceTip?: string;
+  businessTip?: string;
+}
+
+export interface CompatibilityLensProfile {
+  id: CompatibilityLensId;
+  label: string;
+  score: number;
+  grade: "天作共振" | "互補佳緣" | "磨合可期" | "需多體諒";
+  roleTag: string;
+  headline: string;
+  narrative: string;
+  roleSplit: {
+    aRole: string;
+    bRole: string;
+    synergyFormula: string;
+  };
+  cards: {
+    title: string;
+    tone: "cinnabar" | "gold" | "jade" | "indigo";
+    body: string;
+  }[];
+  actionRules: string[];
+  highlights: string[];
+  cautions: string[];
+  summaryVerdict: string;
+  priorityDimensionIds: CompatibilityDimensionScore["id"][];
+  spotlightPalaces: string[];
+  spotlightPlanets: string[];
 }
 
 export interface CompatibilityResult {
@@ -1727,6 +1758,7 @@ export interface CompatibilityResult {
     xiYong: ElementName[];
     topElement?: ElementName;
     dayBranch?: string;
+    stemPersona?: string;
   };
   personB: {
     dayMaster: string;
@@ -1734,6 +1766,7 @@ export interface CompatibilityResult {
     xiYong: ElementName[];
     topElement?: ElementName;
     dayBranch?: string;
+    stemPersona?: string;
   };
   highlights: string[];
   cautions: string[];
@@ -1753,9 +1786,20 @@ export interface CompatibilityResult {
     conflictReset: string;
     actionRules: string[];
   };
+  lensProfiles?: Record<CompatibilityLensId, CompatibilityLensProfile>;
+  eastWestSynthesis?: {
+    alignmentLevel: "高度同頻" | "互補交錯" | "張力修煉";
+    eastScore: number;
+    westScore: number;
+    eastVerdict: string;
+    westVerdict: string;
+    convergence: string;
+    contradictionGrowth: string;
+  };
   baziDetails?: {
     dayGanRelation: string;
     dayZhiRelation: string;
+    dayZhiDetail?: string;
     aFeedsB: "補喜用" | "偏忌神" | "中性平穩";
     bFeedsA: "補喜用" | "偏忌神" | "中性平穩";
   };
@@ -1774,9 +1818,12 @@ export interface CompatibilityResult {
     aspects: {
       planetA: string;
       planetB: string;
+      planetAKey?: string;
+      planetBKey?: string;
       type: string;
       orb: number;
       nature: "和諧" | "張力" | "融合";
+      domain?: "romance" | "business" | "both";
       meaning: string;
     }[];
     score: number;

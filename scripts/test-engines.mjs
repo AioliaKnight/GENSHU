@@ -817,7 +817,7 @@ await test("24. Compatibility Anti-Boilerplate Diversity & 15-Pair / 48-Palace /
     0
   );
   assert.equal(totalZiWeiEntries, 48, "Must cover all 4 SiHua x 12 palaces = 48 unique ZiWei flying readings");
-  assert.equal(Object.keys(SYNASTRY_PAIR_DB).length, 10, "Must cover all 10 Sun/Moon/Venus/Mars Synastry pairs");
+  assert.equal(Object.keys(SYNASTRY_PAIR_DB).length, 28, "Must cover all 28 7-planet (Sun/Moon/Mercury/Venus/Mars/Jupiter/Saturn) Synastry pairs");
 
   const c1 = calculateCompatibility(sampleInput, {
     ...sampleInput,
@@ -932,6 +932,41 @@ await test("28. Four-Layer Information Architecture & Navigation Hierarchy Integ
   for (const k of expectedKeys) {
     assert.ok(navSrc.includes(`key: "${k}"`), `Navigation hierarchy must include module key: ${k}`);
   }
+});
+
+
+await test("29. Compatibility 3-Lens Differentiation (All vs Romance vs Business), 10-Stem & East-West Dialectics", async () => {
+  const { calculateCompatibility } = await import("@/lib/engines/multiSystemEngine");
+  const {
+    DAY_MASTER_RELATION_TRAITS_DB,
+    lookupDayBranchInteraction,
+  } = await import("@/lib/data/compatibilityNarrativeDB");
+
+  assert.equal(Object.keys(DAY_MASTER_RELATION_TRAITS_DB).length, 10, "Must cover all 10 Heavenly Stems");
+  assert.equal(lookupDayBranchInteraction("子", "丑").type, "六合", "子丑 must resolve to 六合");
+  assert.equal(lookupDayBranchInteraction("子", "午").type, "六沖", "子午 must resolve to 六沖");
+  assert.equal(lookupDayBranchInteraction("申", "子").type, "三合", "申子 must resolve to 三合");
+
+  const res = calculateCompatibility(sampleInput, {
+    ...sampleInput,
+    name: "合夥與伴侶測試對象",
+    date: "1994-05-18",
+    time: "10:30",
+    gender: "female",
+  });
+
+  assert.ok(Boolean(res.lensProfiles?.all && res.lensProfiles?.romance && res.lensProfiles?.business), "Must emit all 3 lens profiles");
+  const { all, romance, business } = res.lensProfiles;
+
+  assert.notEqual(romance.headline, business.headline, "Romance and Business lenses must have distinct headlines");
+  assert.notEqual(romance.narrative, business.narrative, "Romance and Business lenses must have distinct narratives");
+  assert.notEqual(romance.roleSplit.aRole, business.roleSplit.aRole, "Romance and Business lenses must have distinct role splits");
+  assert.notEqual(romance.cards[0].title, business.cards[0].title, "Romance and Business lenses must render distinct playbook cards");
+  assert.notEqual(romance.actionRules.join("|"), business.actionRules.join("|"), "Romance and Business lenses must generate distinct action rules");
+  assert.notEqual(romance.summaryVerdict, business.summaryVerdict, "Romance and Business lenses must emit distinct summary verdicts");
+  assert.notEqual(all.priorityDimensionIds.join(","), business.priorityDimensionIds.join(","), "Business lens must reprioritize career & wealth dimensions");
+
+  assert.ok(Boolean(res.eastWestSynthesis?.convergence && res.eastWestSynthesis?.contradictionGrowth), "Must emit East-West convergence and contradiction growth synthesis");
 });
 
 const failed = results.filter((r) => !r.ok);
