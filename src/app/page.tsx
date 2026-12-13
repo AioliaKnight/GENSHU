@@ -683,7 +683,8 @@ export default function HomePage() {
             </button>
 
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              <div className="inline-flex items-center rounded-xl surface-card overflow-hidden">
+              {/* Mobile/Tablet Birth & Tour Controls (Desktop delegates these to the sticky Left Sidebar for serene header breathing room) */}
+              <div className="inline-flex lg:hidden items-center rounded-lg surface-card overflow-hidden">
                 <button
                   type="button"
                   onClick={() => openBirthStudio("create")}
@@ -715,12 +716,11 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setShowOnboardingTour(true)}
-                className="min-h-[40px] w-10 xl:w-auto sm:min-h-[36px] xl:px-2.5 text-xs rounded-lg surface-card hover:border-[var(--border-strong)] flex items-center justify-center gap-1.5 cursor-pointer font-semibold active:scale-95"
+                className="lg:hidden min-h-[40px] w-10 sm:min-h-[36px] text-xs rounded-lg surface-card hover:border-[var(--border-strong)] flex items-center justify-center gap-1.5 cursor-pointer font-semibold active:scale-95"
                 aria-label="開啟新手互動導覽與場景快導"
                 title="新手 1 分鐘互動導覽與場景快導"
               >
                 <HelpCircle className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
-                <span className="hidden xl:inline">導覽</span>
               </button>
 
               <button
@@ -1055,83 +1055,68 @@ export default function HomePage() {
                 );
               })()}
 
-              {/* Zero-Jump Editorial Chapter Masthead with Layer Breadcrumb, Plain Guide & Sibling Quick-Jump */}
+              {/* Sleek 1-Row Song Archival Folio Rail (Eliminates duplicate H2 stacking so SongFolioHero owns the stage!) */}
               {activeTab !== "overview" && activeTabMeta && (() => {
                 const activeGroup = findNavGroupByTab(activeTab);
                 const sectionGuide = SECTION_PLAIN_GUIDES[activeTab];
                 return (
-                  <div className="space-y-2.5 no-print">
-                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-2.5">
-                      <div>
-                        <div className="text-[11px] font-semibold tracking-[0.14em] text-[var(--text-muted)] mb-1 flex items-center gap-1.5">
-                          <span className="font-mono font-bold tone-gold">{activeGroup.code}</span>
-                          <span>·</span>
-                          <span>{activeGroup.group}</span>
-                        </div>
-                        <div className="flex items-center gap-2.5 flex-wrap">
-                          <h2 className="font-serif-editorial text-2xl sm:text-[26px] font-bold tracking-[0.07em] leading-tight text-[var(--text-main)]">
-                            {activeTabMeta.label}
-                          </h2>
-                          {sectionGuide && (
-                            <InfoExplainer
-                              compact
-                              title={sectionGuide.title}
-                              summary={sectionGuide.oneLiner}
-                              analogy={sectionGuide.analogy}
-                              details={sectionGuide.readingSteps}
-                              avoidPitfall={sectionGuide.avoidPitfall}
-                              keyTerms={sectionGuide.keyTerms}
-                              onOpenGlossary={() => setShowGlossary(true)}
-                            />
-                          )}
-                        </div>
-                        <p className="text-xs sm:text-[13px] text-[var(--text-muted)] mt-1">
-                          {activeTabMeta.desc}
-                        </p>
+                  <div className="space-y-2 no-print">
+                    <div className="flex flex-wrap items-center justify-between gap-2.5">
+                      <div className="flex items-center gap-2 min-w-0 flex-wrap text-xs">
+                        <span className="font-mono font-bold tone-gold">{activeGroup.code}</span>
+                        <span className="text-[var(--text-muted)]/60">/</span>
+                        <span className="text-[var(--text-muted)] font-medium">{activeGroup.group}</span>
+                        <span className="text-[var(--text-muted)]/60">·</span>
+                        <h2 className="font-serif-editorial font-bold text-sm text-[var(--text-main)] tracking-[0.06em]">
+                          {activeTabMeta.label}
+                        </h2>
                       </div>
 
-                      {/* Desktop Sibling Quick-Jump Pills within the Same Layer */}
-                      {activeGroup.items.length > 1 && (
-                        <div className="hidden md:flex flex-wrap items-center gap-1.5 shrink-0">
-                          {activeGroup.items.map((sib) => {
-                            const SibIcon = sib.icon;
-                            const isCurrent = sib.key === activeTab;
-                            return (
-                              <button
-                                key={sib.key}
-                                type="button"
-                                onClick={() => handleNavigate(sib.key)}
-                                className={`px-2.5 py-1.5 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer border transition-colors ${
-                                  isCurrent
-                                    ? "bg-[var(--accent-brand-bg)] tone-brand border-[var(--accent-brand)]/35"
-                                    : "surface-elevated text-[var(--text-muted)] border-[var(--border-subtle)] hover:text-[var(--text-main)]"
-                                }`}
-                              >
-                                <SibIcon className="w-3.5 h-3.5" />
-                                {sib.label}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      )}
+                      <div className="flex items-center gap-2 flex-wrap shrink-0">
+                        {/* Desktop Sibling Segmented Quick-Jump within the Same Layer */}
+                        {activeGroup.items.length > 1 && (
+                          <div className="hidden md:inline-flex items-center gap-0.5 p-0.5 rounded-lg segmented-track">
+                            {activeGroup.items.map((sib) => {
+                              const SibIcon = sib.icon;
+                              const isCurrent = sib.key === activeTab;
+                              return (
+                                <button
+                                  key={sib.key}
+                                  type="button"
+                                  onClick={() => handleNavigate(sib.key)}
+                                  className={`px-2.5 py-1 rounded-md text-[11.5px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                                    isCurrent
+                                      ? "bg-[var(--bg-card)] tone-brand border border-[var(--accent-brand)]/30"
+                                      : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                                  }`}
+                                >
+                                  <SibIcon className="w-3.5 h-3.5" />
+                                  {sib.label}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+
+                        {sectionGuide && (
+                          <InfoExplainer
+                            compact
+                            label="白話導覽"
+                            title={sectionGuide.title}
+                            summary={sectionGuide.oneLiner}
+                            analogy={sectionGuide.analogy}
+                            details={sectionGuide.readingSteps}
+                            avoidPitfall={sectionGuide.avoidPitfall}
+                            keyTerms={sectionGuide.keyTerms}
+                            onOpenGlossary={() => setShowGlossary(true)}
+                          />
+                        )}
+                      </div>
                     </div>
                     <div className="masthead-ornament" />
                   </div>
                 );
               })()}
-
-              {/* Serene 1-Line Plain-Language Guide Strip on Overview (other 10 tabs have masthead button) */}
-              {activeTab === "overview" && SECTION_PLAIN_GUIDES.overview && (
-                <InfoExplainer
-                  title={SECTION_PLAIN_GUIDES.overview.title}
-                  summary={SECTION_PLAIN_GUIDES.overview.oneLiner}
-                  analogy={SECTION_PLAIN_GUIDES.overview.analogy}
-                  details={SECTION_PLAIN_GUIDES.overview.readingSteps}
-                  avoidPitfall={SECTION_PLAIN_GUIDES.overview.avoidPitfall}
-                  keyTerms={SECTION_PLAIN_GUIDES.overview.keyTerms}
-                  onOpenGlossary={() => setShowGlossary(true)}
-                />
-              )}
 
               {error && (
                 <div className="rounded-xl p-4 pill-cinnabar text-sm font-medium">
@@ -1268,6 +1253,21 @@ export default function HomePage() {
                       }}
                       onOpenConsult={() => setShowConsult(true)}
                       onUpgradeClick={() => setShowPricing(true)}
+                      overviewGuide={
+                        SECTION_PLAIN_GUIDES.overview ? (
+                          <InfoExplainer
+                            compact
+                            label="白話導覽"
+                            title={SECTION_PLAIN_GUIDES.overview.title}
+                            summary={SECTION_PLAIN_GUIDES.overview.oneLiner}
+                            analogy={SECTION_PLAIN_GUIDES.overview.analogy}
+                            details={SECTION_PLAIN_GUIDES.overview.readingSteps}
+                            avoidPitfall={SECTION_PLAIN_GUIDES.overview.avoidPitfall}
+                            keyTerms={SECTION_PLAIN_GUIDES.overview.keyTerms}
+                            onOpenGlossary={() => setShowGlossary(true)}
+                          />
+                        ) : undefined
+                      }
                     />
                   )}
                   {activeTab === "personal" && (

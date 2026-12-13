@@ -178,6 +178,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
             </div>
             <InfoExplainer
               compact
+              label="看局要訣"
               title="正宗「時家轉盤奇門遁甲（拆補定局）」看盤三步驟"
               summary="奇門遁甲號稱帝王之學，核心在「時空擇機與主客對比」：以【日干落宮】看自己、以【時干落宮】看所問之事，再合參八門、九星、八神、81 剋應與擊刑門迫。"
               details={[

@@ -590,6 +590,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
         actions={
           <InfoExplainer
             compact
+            label="看圖要訣"
             title="雙色解剖級「人類圖（Human Design BodyGraph）」互動說明書"
             summary="人體圖已實裝官方 36 條平行通道與紅／黑雙色標記：紅線＝出生前 88° 潛意識設計、墨線＝出生當下意識個性、紅黑斑馬紋＝意識與潛意識雙重接通！"
             details={[

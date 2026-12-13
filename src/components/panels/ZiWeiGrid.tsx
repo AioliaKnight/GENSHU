@@ -1109,6 +1109,7 @@ export function ZiWeiGrid({
             </div>
             <InfoExplainer
               compact
+              label="看盤要訣"
               title="「三代疊宮 × 分宮星曜語境 × 飛星四化」紫微看盤導覽"
               summary="點擊十二宮任一格，右側即時展開該宮專屬的「分宮星曜解讀 × 雙星化學反應 × 三方夾宮平衡 × 本宮飛星落宮」；不再千篇一律重複文字！"
               details={[

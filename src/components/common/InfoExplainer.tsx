@@ -26,6 +26,8 @@ interface InfoExplainerProps {
   keyTerms?: string[];
   /** Compact button style (for embedding directly inside headers/mastheads) */
   compact?: boolean;
+  /** Optional custom trigger button label (defaults to "白話導覽") */
+  label?: string;
   /** Optional callback to open the full ⌘K GlossaryModal */
   onOpenGlossary?: () => void;
   defaultOpen?: boolean;
@@ -44,6 +46,7 @@ export function InfoExplainer({
   avoidPitfall,
   keyTerms,
   compact = false,
+  label = "白話導覽",
   onOpenGlossary,
 }: InfoExplainerProps) {
   const [open, setOpen] = useState(false);
@@ -64,7 +67,7 @@ export function InfoExplainer({
           title={title}
         >
           <BookOpen className="w-3.5 h-3.5 tone-brand shrink-0" />
-          <span>白話導覽</span>
+          <span>{label}</span>
         </button>
       ) : (
         <div className="no-print">

@@ -252,6 +252,7 @@ export function LiuYaoPanel() {
             actions={
               <InfoExplainer
                 compact
+                label="斷課要訣"
                 title="新手看懂「三式之首：《大六壬指南》三傳十二天將」"
                 summary="與太乙、奇門並稱中國古代「三式絕學」：以節氣月將加臨占時，演化出「初傳（起因）→ 中傳（過程）→ 末傳（終局）」並配十二天將（貴人、青龍、六合、白虎、玄武等），專長精準剖析人事互動與事件演進。"
                 details={[
@@ -440,6 +441,7 @@ export function LiuYaoPanel() {
                 </div>
                 <InfoExplainer
                   compact
+                  label="斷卦要訣"
                   title="新手看懂「邵康節《梅花易數》體用生克速占」"
                   summary="北宋易學宗師邵康節心易秘法：不需搖銅錢，依時間、報數或心中念頭瞬間排出「本卦→互卦→變卦」，用五行生克一眼斷吉凶。"
                   details={[
@@ -621,6 +623,7 @@ export function LiuYaoPanel() {
             </div>
             <InfoExplainer
               compact
+              label="起卦要訣"
               title="新手看懂「京房六爻納甲起卦」（一事一占怎麼用？）"
               summary="八字與紫微看「長期大運」，六爻專看「眼前具體一件事」的短期成敗、阻力與最佳行動時機。"
               details={[

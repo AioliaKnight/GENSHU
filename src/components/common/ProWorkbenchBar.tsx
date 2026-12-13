@@ -129,20 +129,20 @@ export function ProWorkbenchBar({
         </div>
       )}
 
-      <section className="antique-frame rounded-xl p-3.5 sm:p-4 space-y-3 no-print border-[var(--accent-cyan)]/45">
+      <section className="antique-frame rounded-xl p-3.5 sm:p-4 space-y-3 no-print border-[var(--accent-brand)]/35">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2 flex-wrap min-w-0">
-            <span className="tag-verdict pill-indigo">
+            <span className="tag-verdict pill-brand">
               <Briefcase className="w-3.5 h-3.5" />
               專業命理師工作台
             </span>
-            <span className="tag-slip font-mono text-[10.5px]">
+            <span className="tag-neutral font-mono text-[10.5px] px-2 py-0.5 rounded">
               日柱 {dayPillar} · {data.bazi.dayMaster.patternName}
             </span>
-            <span className="tag-slip font-mono text-[10.5px]">
+            <span className="tag-neutral font-mono text-[10.5px] px-2 py-0.5 rounded">
               真太陽時 {data.bazi.trueSolar.trueSolarTime.slice(11)}
             </span>
-            <span className="tag-slip text-[10.5px]">
+            <span className="tag-neutral text-[10.5px] px-2 py-0.5 rounded">
               {data.ziwei.fiveElementsClass}
             </span>
             {audit && (
@@ -152,11 +152,11 @@ export function ProWorkbenchBar({
               </span>
             )}
             {data.bazi.siheAudit && (
-              <span className="tag-slip pill-gold text-[10.5px]">
+              <span className="tag-neutral font-mono text-[10.5px] px-2 py-0.5 rounded">
                 四參合 {data.bazi.siheAudit.consensusScore}%
               </span>
             )}
-            <span className="tag-slip text-[10.5px] hidden xl:inline-flex text-[var(--text-muted)]">
+            <span className="tag-neutral text-[10.5px] px-2 py-0.5 rounded hidden xl:inline-flex">
               {KB_MANIFEST.dbFileCount} 座原典庫
             </span>
           </div>
@@ -165,7 +165,7 @@ export function ProWorkbenchBar({
             <button
               type="button"
               onClick={handleCopyAiPrompt}
-              className="px-2.5 py-1.5 rounded-lg pill-indigo text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer hover:opacity-90 active:scale-95"
+              className="px-2.5 py-1.5 rounded-md btn-imperial text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95"
               title="一鍵複製確定性結構化命盤 Prompt（防幻覺標頭），可直接貼給外部 AI 追問"
             >
               <Copy className="w-3.5 h-3.5" />
@@ -175,50 +175,50 @@ export function ProWorkbenchBar({
             <button
               type="button"
               onClick={handleExportMarkdown}
-              className="px-2.5 py-1.5 rounded-lg pill-jade text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer hover:opacity-90 active:scale-95"
+              className="px-2.5 py-1.5 rounded-md btn-secondary text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95"
               title="匯出完整結構化十脈命書（Markdown 格式，可直接貼入 Notion / 交付客戶）"
             >
-              <FileText className="w-3.5 h-3.5" />
+              <FileText className="w-3.5 h-3.5 tone-brand" />
               匯出命書 (.md)
             </button>
 
             <button
               type="button"
               onClick={handleExportJson}
-              className="px-2.5 py-1.5 rounded-lg pill-gold text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer hover:opacity-90 active:scale-95"
+              className="px-2.5 py-1.5 rounded-md btn-secondary text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95"
               title="匯出完整十脈結構化 JSON（Master 旗艦版）"
             >
-              <FileCode2 className="w-3.5 h-3.5" />
+              <FileCode2 className="w-3.5 h-3.5 text-[var(--text-muted)]" />
               JSON
-              {!canExportPro && <span className="text-[10.5px] opacity-80">Master</span>}
+              {!canExportPro && <span className="text-[10px] tone-gold font-mono">Master</span>}
             </button>
 
             <button
               type="button"
               onClick={handleCopyMcpSpec}
-              className="px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-indigo)] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer active:scale-95"
+              className="px-2.5 py-1.5 rounded-md btn-secondary text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95"
               title="複製 2026 MCP / 商業開發者端點規格（/api/mcp）"
             >
-              <FileCode2 className="w-3.5 h-3.5 tone-indigo" />
+              <FileCode2 className="w-3.5 h-3.5 text-[var(--text-muted)]" />
               MCP API
             </button>
 
             <button
               type="button"
               onClick={() => window.print()}
-              className="px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer active:scale-95"
+              className="px-2.5 py-1.5 rounded-md btn-secondary text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95"
               title="列印或另存 PDF（可帶自訂工作室署名）"
             >
-              <Printer className="w-3.5 h-3.5 tone-cinnabar" />
+              <Printer className="w-3.5 h-3.5 text-[var(--text-muted)]" />
               署名 PDF
             </button>
 
             <button
               type="button"
               onClick={() => setExpanded((v) => !v)}
-              className="px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer active:scale-95"
+              className="px-2.5 py-1.5 rounded-md btn-secondary text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95"
             >
-              <NotebookPen className="w-3.5 h-3.5 tone-indigo" />
+              <NotebookPen className="w-3.5 h-3.5 tone-brand" />
               筆記／署名
               {expanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
             </button>

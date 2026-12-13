@@ -854,6 +854,7 @@ export function TarotPanel({
           )}
           <InfoExplainer
             compact
+            label="解牌要訣"
             title="偉特塔羅親手抽牌 × 四層不衝突流派分層指南"
             summary="釐清古典與現代四層解牌架構、彼此互補不衝突：以 1910 偉特原典與黃金黎明單牌底色為根基，搭配 78 張實圖三軸牌面互動、《Book T》限定三元尊貴與現代心理統計；主牌陣佔 ≥85% 定調權重，隱藏暗牌 ≤15%，同局嚴格限補 1 張。"
             details={[

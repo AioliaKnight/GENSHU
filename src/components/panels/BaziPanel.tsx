@@ -206,6 +206,7 @@ export function BaziPanel({
             </span>
             <InfoExplainer
               compact
+              label="看盤要訣"
               title="如何同頁合參「子平八字 × 五行通關 × 康熙五格姓名」？"
               summary="八字定先天格局（扶抑喜用 × 調候寒暖 × 通關橋樑 × 柱內神煞），五行羅盤對應身體養生與現代產業，姓名五格檢驗後天三才與字義五行是否精準補益你的喜用神。"
               details={[

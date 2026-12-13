@@ -232,6 +232,7 @@ export function CompatAndTimingPanel({
               </div>
               <InfoExplainer
                 compact
+                label="合盤要訣"
                 title="雙人八字合盤配對與未來 7 日個人化擇吉指南"
                 summary="將你的八字喜用神用來評估伴侶／商業合夥人的五行互補度，並挑出未來 7 天最適合簽約、發表與行動的專屬吉日吉時。"
                 details={[

@@ -166,6 +166,7 @@ export function MasterOverviewPanel({
   onOpenRunes,
   onOpenConsult,
   onUpgradeClick,
+  overviewGuide,
 }: {
   data: UnifiedAnalysisResponse;
   userName: string;
@@ -174,6 +175,7 @@ export function MasterOverviewPanel({
   onOpenRunes?: () => void;
   onOpenConsult: () => void;
   onUpgradeClick: () => void;
+  overviewGuide?: React.ReactNode;
 }) {
   const syn = data.masterSynthesis;
   const ap = syn.annualPanorama;
@@ -367,6 +369,7 @@ export function MasterOverviewPanel({
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5 no-print">
+            {overviewGuide}
             <button
               type="button"
               onClick={onOpenConsult}
@@ -380,7 +383,7 @@ export function MasterOverviewPanel({
               onClick={() => onNavigate("personal")}
               className="text-xs px-3 py-1.5 rounded-md btn-secondary font-semibold flex items-center gap-1.5 cursor-pointer"
             >
-              <UserCheck className="w-3.5 h-3.5 tone-jade" />
+              <UserCheck className="w-3.5 h-3.5 tone-brand" />
               個人剖析
             </button>
             <button
@@ -388,7 +391,7 @@ export function MasterOverviewPanel({
               onClick={handleCopyReport}
               className="text-xs px-3 py-1.5 rounded-md btn-secondary font-semibold flex items-center gap-1.5 cursor-pointer"
             >
-              {copied ? <Check className="w-3.5 h-3.5 tone-jade" /> : <Copy className="w-3.5 h-3.5 tone-gold" />}
+              {copied ? <Check className="w-3.5 h-3.5 tone-jade" /> : <Copy className="w-3.5 h-3.5 text-[var(--text-muted)]" />}
               {copied ? "已複製" : "複製總論"}
             </button>
             <button
@@ -397,7 +400,7 @@ export function MasterOverviewPanel({
               className="text-xs px-2.5 py-1.5 rounded-md btn-secondary font-semibold flex items-center gap-1 cursor-pointer"
               title="生成高解析命格金句分享卡 PNG"
             >
-              <Sparkles className="w-3.5 h-3.5 tone-indigo" />
+              <Sparkles className="w-3.5 h-3.5 tone-brand" />
               <span>金句卡</span>
             </button>
             <button
@@ -405,7 +408,7 @@ export function MasterOverviewPanel({
               onClick={() => window.print()}
               className="text-xs px-2.5 py-1.5 rounded-md btn-secondary font-semibold flex items-center gap-1 cursor-pointer"
             >
-              <Printer className="w-3.5 h-3.5 tone-gold" />
+              <Printer className="w-3.5 h-3.5 text-[var(--text-muted)]" />
               <span className="hidden sm:inline">PDF</span>
             </button>
           </div>
@@ -623,12 +626,15 @@ export function MasterOverviewPanel({
             </div>
           </div>
         </div>
+      </section>
 
+      {/* 1.5 Dedicated Ten-System Panorama Matrix & Classical Books Synthesis Plate (Breathing Space Outside Hero!) */}
+      <section className="surface-card rounded-xl p-5 sm:p-6 space-y-5">
         {/* 10-System Interactive Panorama Dock (East 5 × West 5) */}
-        <div className="pt-3.5 border-t border-[var(--border-subtle)] space-y-2.5">
-          <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+        <div className="space-y-3">
+          <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)] flex-wrap gap-2">
             <span className="section-kicker">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-brand)]" />
               十脈全息快覽矩陣（點擊任一體系直達專頁詳盤）
             </span>
             <span className="hidden sm:inline text-[10.5px]">東方五脈（天青標）× 西方全球五脈（茶金標）</span>
@@ -690,9 +696,9 @@ export function MasterOverviewPanel({
                 <button
                   type="button"
                   onClick={() => setClassicDossierOpen(true)}
-                  className="px-2.5 py-1 rounded-lg pill-gold border border-[var(--accent-gold)]/60 text-[10.5px] font-bold cursor-pointer hover:opacity-90 inline-flex items-center gap-1"
+                  className="px-2.5 py-1 rounded-md btn-secondary text-[11px] font-semibold cursor-pointer inline-flex items-center gap-1"
                 >
-                  <BookOpen className="w-3 h-3" />
+                  <BookOpen className="w-3 h-3 tone-brand" />
                   彈窗全覽七大古籍批註
                 </button>
               </div>
@@ -829,8 +835,8 @@ export function MasterOverviewPanel({
             </div>
           </div>
 
-          <div className="antique-frame rounded-xl px-4 py-3.5 text-[13.5px] leading-[1.85] font-medium text-[var(--text-main)]">
-            <strong className="font-serif-editorial font-bold tone-cinnabar mr-1.5">
+          <div className="editorial-callout callout-brand text-[13.5px] leading-[1.85] font-medium text-[var(--text-main)]">
+            <strong className="font-serif-editorial font-bold tone-brand mr-1.5">
               ▸ 最終定論：
             </strong>
             {syn.honestVerdict.decisiveConclusion.replace(/^最終總斷：/, "")}
@@ -859,7 +865,7 @@ export function MasterOverviewPanel({
       {/* 2. Overview 4-Tab Master Command Bar with Framer Motion Sliding Pill */}
       <nav
         aria-label="全盤總論四大視角切換"
-        className="surface-card rounded-xl p-1.5 border border-[var(--border-subtle)] grid grid-cols-2 lg:grid-cols-4 gap-1.5"
+        className="segmented-track rounded-lg p-1 grid grid-cols-2 lg:grid-cols-4 gap-1"
       >
         {OVERVIEW_TABS.map((t) => {
           const isActive = overviewTab === t.key;
@@ -876,19 +882,19 @@ export function MasterOverviewPanel({
               key={t.key}
               type="button"
               onClick={() => setOverviewTab(t.key)}
-              className={`relative rounded-xl px-3 py-2.5 text-left transition-colors cursor-pointer ${
-                isActive ? "text-[var(--text-main)]" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+              className={`relative rounded-md px-3 py-2 text-left transition-colors cursor-pointer ${
+                isActive ? "tone-brand" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
               {isActive && (
                 <motion.div
                   layoutId="overview-studio-tab"
                   transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                  className="absolute inset-0 rounded-xl surface-elevated border border-[var(--accent-cinnabar)]/70 "
+                  className="absolute inset-0 rounded-md bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/35"
                 />
               )}
               <div className="relative z-10 flex items-center gap-2">
-                <IconComp className={`w-4 h-4 shrink-0 ${isActive ? "tone-cinnabar" : "opacity-65"}`} />
+                <IconComp className={`w-4 h-4 shrink-0 ${isActive ? "tone-brand" : "opacity-65"}`} />
                 <div className="min-w-0">
                   <div className="font-serif-editorial text-xs sm:text-sm font-bold truncate">{t.label}</div>
                   <div className="text-[10px] text-[var(--text-muted)] truncate hidden sm:block">{t.sub}</div>

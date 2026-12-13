@@ -108,6 +108,7 @@ export function FortuneKLineChart({
               </button>
               <InfoExplainer
                 compact
+                label="K線要訣"
                 title="怎麼看懂「人生運勢 K 線圖」？"
                 summary="把大運與每年流年的喜忌互動轉成金融蠟燭圖：陽線順風擴張、陰線重防禦、長影線代表該年波動劇烈。"
                 details={[

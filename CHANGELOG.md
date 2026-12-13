@@ -2,6 +2,16 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [2026-12-13] — 宋式極簡・一頁一焦點資訊架構重設計（CIS v3.0：零重複導覽 × 殼層減噪 × 總論拆板呼吸）
+- **重設計殼層與頁首資訊架構（`page.tsx`）**：
+  - **桌機頂欄減噪**：桌機端（`lg+`）將生辰編輯、收藏庫與新手導覽交由左側常駐側欄專責管理，頂欄徹底精簡為 3 顆純淨全域操作鈕（`典籍百科 ⌘K`、`問事`、`太極陽/陰切換`），展現美術館級留白呼吸感；行動與平板端完整保留快速生辰與導覽入口。
+  - **子頁精簡單行宋版卷次列**：將原本佔據 110px、與下方 `SongFolioHero` 雙重疊題的雙行大標頭，重塑為 38px 俐落單行卷次麵包屑＋同層分頁切換條＋單一「白話導覽」入口，首屏即時釋出 100px+ 閱讀空間，讓每個分頁的 `SongFolioHero` 成為唯一視覺主角。
+  - **總論首屏零干擾**：移除總論上方獨立全寬白話橫條，改將 `SECTION_PLAIN_GUIDES.overview` 以 `compact` 精簡鈕內嵌進總論 Hero 工具列。
+- **總論版面呼吸拆板與新手橫幅／工作台純淨化（`MasterOverviewPanel.tsx` + `OnboardingGuide.tsx` + `ProWorkbenchBar.tsx` + `HumanManualCard.tsx`）**：
+  - 將原本擁擠塞入同一巨型主卡的「十脈全息矩陣 × 四大古籍原典核帳」拆分為獨立清雅的第二張館藏卡，使第一屏 Hero 聚焦於「格局主標 × 宋版對聯 × 東西方共振條 × 六維雷達」；總論四分頁切換條同步收斂至 `segmented-track` 與天青主色選中態，並將客觀總斷結論改為 `.callout-brand` 消除盒中盒。
+  - 重設計 `OnboardingWelcomeBanner` 與 `ProWorkbenchBar`，清除所有彩色膠囊按鈕（`pill-indigo` / `pill-jade` / `pill-gold` / `pill-cinnabar`）全面收斂為 `btn-imperial` ＋ `btn-secondary` ＋ `tag-neutral`。
+- **全站 10 子頁雙層導覽語意分離與互動細節精修（`InfoExplainer.tsx` + 10 面板 + `globals.css`）**：為 `InfoExplainer` 新增 `label` 參數，頁頂卷次列固定呈現「白話導覽（30 秒新手比喻）」、各面板 `SongFolioHero` 內呈現專屬「看盤要訣／星盤要訣／起卦要訣／合盤要訣」，徹底杜絕同屏出現兩顆「白話導覽」鈕；同步於 `globals.css` 將 `.mingli-field:focus`、`.profile-vault-card-active` 與 `.palace-active-glow` 統一收斂為溫潤宋代天青光暈。
+
 ## [2026-12-13] — 全站 11 分頁區塊深度盤點與宋版卷宗 CIS v2.4 全面整合
 - **建立統一宋版卷宗原語 `SongFolioHero`（`EditorialPrimitives.tsx`）並橫貫全站 11 大模組**：為 `PersonalDossierPanel`（卷三・人生專論）、`CrossVerificationPanel`（卷二・十脈論證）、`BaziPanel`（卷四・子平八字）、`ZiWeiGrid`（卷五・紫微斗數）、`NatalChartPanel`（卷六・西洋星盤）、`HumanDesignPanel`（卷七・人類圖譜）、`FortuneKLineChart`（卷八・運勢Ｋ線）、`TarotPanel`、`RunesPanel`（卷九・盧恩靈數）、`LiuYaoPanel`（卷十・六爻／梅花／大六壬）、`QimenStudioPanel`（卷十一・奇門九宮）與 `CrossAndToolsPanel`（卷十一・實景羅盤／合盤工坊）全面導入統一的古籍切角細框、飛白水墨底紋、英文等寬卷碼（`.editorial-eyebrow`）與卷次書簽。
 - **消除全站 10 處重複全寬白話導覽條，釋放首屏留白呼吸感**：將各子頁原本疊在頁首標題下方造成重複視覺干擾的 10 處全寬 `<InfoExplainer>`，全數收斂為 `compact` 精簡白話按鈕並內嵌至各面板 `SongFolioHero` 工具列，既保留 100% 專家解讀入口又讓核心盤面立即浮現。

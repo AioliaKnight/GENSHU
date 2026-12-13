@@ -257,6 +257,7 @@ export function NatalChartPanel({
             </span>
             <InfoExplainer
               compact
+              label="星盤要訣"
               title="天文儀級「西洋本命星盤（NASA 真黃道星曆實算）」導覽"
               summary="點擊圓盤上任一行星，中央相位線會即時高亮與該行星相連的流光幾何相位（松綠＝和諧順流、硃砂＝突破張力、泥金＝合相強化）。"
               details={[

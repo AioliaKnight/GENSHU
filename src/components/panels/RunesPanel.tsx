@@ -236,6 +236,7 @@ export function RunesPanel({
           actions={
             <InfoExplainer
               compact
+              label="符文要訣"
               title="新手看懂「北歐古弗薩克 24 盧恩符文（Elder Futhark）」"
               summary="嚴格遵循 GitHub 學術開源標準（dajiaohuang/divination-skills × oraclebone）：僅用正宗 24 古符、禁用 1982 年現代空符，並精準區分「15 可逆符」與「9 對稱不可逆符」。"
               details={[

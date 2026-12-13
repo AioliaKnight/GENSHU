@@ -289,8 +289,8 @@ a,
 .mingli-field:focus {
   outline: none;
   background-color: var(--bg-card);
-  border-color: var(--text-main);
-  box-shadow: 0 0 0 1px var(--text-main);
+  border-color: var(--accent-brand);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-brand) 16%, transparent);
 }
 @media (max-width: 640px) {
   .mingli-field {
@@ -329,9 +329,9 @@ a,
   box-shadow: none;
 }
 .profile-vault-card-active {
-  border-color: var(--accent-cyan);
-  background-color: color-mix(in srgb, var(--accent-cyan) 6%, var(--bg-card));
-  box-shadow: inset 2.5px 0 0 var(--accent-cinnabar);
+  border-color: color-mix(in srgb, var(--accent-brand) 48%, transparent);
+  background-color: var(--accent-brand-bg);
+  box-shadow: inset 2.5px 0 0 var(--accent-brand);
 }
 
 .monogram-seal-male {
@@ -379,15 +379,13 @@ a,
   box-shadow: none;
 }
 
-/* Classical Palace / Pillar Active Radiance */
+/* Serene Song Celadon Palace / Pillar Active Radiance */
 @keyframes palaceBreath {
   0%, 100% {
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-cinnabar) 55%, transparent),
-      0 6px 18px -8px color-mix(in srgb, var(--accent-cinnabar) 35%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-brand) 45%, transparent);
   }
   50% {
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-cinnabar) 75%, transparent),
-      0 10px 24px -8px color-mix(in srgb, var(--accent-cinnabar) 50%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-brand) 65%, transparent);
   }
 }
 
@@ -861,6 +859,10 @@ a,
 .callout-indigo {
   border-left: 2.5px solid var(--accent-cyan);
   background-color: color-mix(in srgb, var(--accent-cyan) 5%, var(--bg-card));
+}
+.callout-brand {
+  border-left: 2.5px solid var(--accent-brand);
+  background-color: color-mix(in srgb, var(--accent-brand) 5%, var(--bg-card));
 }
 
 .bar-track {
