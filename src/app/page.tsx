@@ -218,6 +218,15 @@ export default function HomePage() {
   const [tier, setTier] = useState<PlanTier>("free");
   const [showGlossary, setShowGlossary] = useState(false);
   const [showPricing, setShowPricing] = useState(false);
+  const [pendingLiuyaoCast, setPendingLiuyaoCast] = useState<{
+    coinSums: (6 | 7 | 8 | 9)[];
+    question?: string;
+  } | null>(null);
+  const [pendingIchingInspect, setPendingIchingInspect] = useState<{
+    binary: string;
+    movingLines: number[];
+    openModal?: boolean;
+  } | null>(null);
   const [showConsult, setShowConsult] = useState(false);
   const [showOnboardingTour, setShowOnboardingTour] = useState(false);
   const [onboardingDismissed, setOnboardingDismissed] = useState(true);
@@ -1268,10 +1277,23 @@ export default function HomePage() {
               {activeTab === "iching" ? (
                 <IchingBaguaStudioPage
                   onOpenLiuyao={() => handleNavigate("liuyao")}
+                  onSendToLiuyao={(coinSums, question) => {
+                    setPendingLiuyaoCast({ coinSums, question });
+                    handleNavigate("liuyao");
+                  }}
                   onOpenFengShui={() => handleNavigate("tools")}
+                  pendingInspect={pendingIchingInspect}
+                  onConsumeInspect={() => setPendingIchingInspect(null)}
                 />
               ) : activeTab === "liuyao" ? (
-                <LiuYaoPanel />
+                <LiuYaoPanel
+                  pendingCast={pendingLiuyaoCast}
+                  onConsumePendingCast={() => setPendingLiuyaoCast(null)}
+                  onOpenIching={(binary, movingLines, openModal) => {
+                    setPendingIchingInspect({ binary, movingLines, openModal });
+                    handleNavigate("iching");
+                  }}
+                />
               ) : activeTab === "tarot" ? (
                 <TarotPanel
                   natalTarot={analysis?.natalTarot}

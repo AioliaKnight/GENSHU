@@ -113,7 +113,20 @@ const SAMPLE_QUESTIONS = [
   "這段重要關係接下來的走向與建議？",
 ];
 
-export function LiuYaoPanel() {
+export interface LiuYaoHandoffPayload {
+  coinSums: (6 | 7 | 8 | 9)[];
+  question?: string;
+}
+
+export function LiuYaoPanel({
+  pendingCast,
+  onConsumePendingCast,
+  onOpenIching,
+}: {
+  pendingCast?: LiuYaoHandoffPayload | null;
+  onConsumePendingCast?: () => void;
+  onOpenIching?: (binary: string, movingLines: number[], openModal?: boolean) => void;
+} = {}) {
   const [oracleMode, setOracleModeState] = useState<"liuyao" | "meihua" | "daliuren">(() =>
     readUrlSubTab(["liuyao", "meihua", "daliuren"] as const, "liuyao")
   );
@@ -159,15 +172,25 @@ export function LiuYaoPanel() {
     }
   }, []);
 
-  const castHexagram = async (overrideMethod?: "coins" | "numbers" | "time") => {
+  useEffect(() => {
+    if (!pendingCast || pendingCast.coinSums.length !== 6) return;
+    setOracleModeState("liuyao");
+    setMethod("coins");
+    if (pendingCast.question) setQuestion(pendingCast.question);
+    void castHexagram("coins", pendingCast.coinSums, pendingCast.question);
+    onConsumePendingCast?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingCast]);
+
+  const castHexagram = async (overrideMethod?: "coins" | "numbers" | "time", overrideCoinSums?: (6 | 7 | 8 | 9)[], overrideQuestion?: string) => {
     const activeMethod = overrideMethod || method;
     castAbortRef.current?.abort();
     const controller = new AbortController();
     castAbortRef.current = controller;
     setLoading(true);
     try {
-      let coinSums: (6 | 7 | 8 | 9)[] | undefined;
-      if (activeMethod === "coins") {
+      let coinSums: (6 | 7 | 8 | 9)[] | undefined = overrideCoinSums;
+      if (!coinSums && activeMethod === "coins") {
         coinSums = Array.from({ length: 6 }, () => {
           const toss = () => (Math.random() < 0.5 ? 2 : 3);
           return (toss() + toss() + toss()) as 6 | 7 | 8 | 9;
@@ -178,7 +201,7 @@ export function LiuYaoPanel() {
         headers: { "Content-Type": "application/json" },
         signal: controller.signal,
         body: JSON.stringify({
-          question,
+          question: overrideQuestion ?? question,
           method: activeMethod,
           coinSums,
           numbers: activeMethod === "numbers" ? [num1, num2, num3] : undefined,
@@ -756,9 +779,26 @@ export function LiuYaoPanel() {
                   <strong className="tone-cinnabar">{result.xunKong.join("")}</strong>
                 </div>
               </div>
-              <span className="text-[11px] px-2.5 py-1 rounded-full surface-elevated font-mono">
-                {result.castTime}
-              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {onOpenIching && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const sorted = [...result.lines].sort((a, b) => a.position - b.position);
+                      const bin = sorted.map((l) => (l.yinYang === "陽" ? "1" : "0")).join("");
+                      const movs = sorted.filter((l) => l.isMoving).map((l) => l.position);
+                      onOpenIching(bin, movs, true);
+                    }}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg pill-gold text-[11px] font-bold cursor-pointer hover:opacity-90"
+                  >
+                    <Compass className="w-3.5 h-3.5" />
+                    至易經全典詳讀本卦與變爻
+                  </button>
+                )}
+                <span className="text-[11px] px-2.5 py-1 rounded-full surface-elevated font-mono">
+                  {result.castTime}
+                </span>
+              </div>
             </div>
 
             <div className="space-y-2">

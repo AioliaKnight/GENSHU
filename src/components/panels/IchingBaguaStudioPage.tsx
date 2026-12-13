@@ -167,14 +167,26 @@ function HexagramLinesVisual({
   );
 }
 
+export interface IchingHandoffPayload {
+  binary: string;
+  movingLines: number[]; // 1-indexed [1..6]
+  openModal?: boolean;
+}
+
 export interface IchingBaguaStudioPageProps {
   onOpenLiuyao?: () => void;
+  onSendToLiuyao?: (coinSums: (6 | 7 | 8 | 9)[], question?: string) => void;
   onOpenFengShui?: () => void;
+  pendingInspect?: IchingHandoffPayload | null;
+  onConsumeInspect?: () => void;
 }
 
 export function IchingBaguaStudioPage({
   onOpenLiuyao,
+  onSendToLiuyao,
   onOpenFengShui,
+  pendingInspect,
+  onConsumeInspect,
 }: IchingBaguaStudioPageProps) {
   const [activeTab, setActiveTab] = useState<IchingStudioTab>("bagua");
 
@@ -346,6 +358,32 @@ export function IchingBaguaStudioPage({
       setSelectedKingWen(filteredHexagrams[0].kingWen);
     }
   }, [effectiveSixLinePattern, filteredHexagrams]);
+
+  // Consume bidirectional handoff from LiuYaoPanel (restore exact 6 lines + moving lines)
+  useEffect(() => {
+    if (!pendingInspect || pendingInspect.binary.length !== 6) return;
+    const targetHex = getHexagramByBinary(pendingInspect.binary);
+    setActiveTab("hexagrams");
+    setSearchQuery("");
+    setSelectedKingWen(targetHex.kingWen);
+    setSixLineSlots(pendingInspect.binary.split("") as SixLineSlot[]);
+    setMovingMask([1, 2, 3, 4, 5, 6].map((l) => pendingInspect.movingLines.includes(l)));
+    if (pendingInspect.openModal) {
+      setHexModalOpen(true);
+    }
+    onConsumeInspect?.();
+  }, [pendingInspect, onConsumeInspect]);
+
+  const handleBridgeToLiuyao = (binary: string, mask: boolean[]) => {
+    if (onSendToLiuyao) {
+      const coinSums = [0, 1, 2, 3, 4, 5].map((i) =>
+        binary[i] === "1" ? (mask[i] ? 9 : 7) : mask[i] ? 6 : 8
+      ) as (6 | 7 | 8 | 9)[];
+      onSendToLiuyao(coinSums, recordNote.trim() || `${activeHex.name}・六爻納甲驗證`);
+    } else {
+      onOpenLiuyao?.();
+    }
+  };
 
   const handleRunMeihua = () => {
     if (meihuaMode === "time") {
@@ -1192,6 +1230,17 @@ export function IchingBaguaStudioPage({
                       <BookmarkPlus className="w-3.5 h-3.5" />
                       紀錄此卦與變爻
                     </button>
+                    {(onSendToLiuyao || onOpenLiuyao) && (
+                      <button
+                        type="button"
+                        onClick={() => handleBridgeToLiuyao(activeHex.binary, effectiveMovingMask)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-[11px] font-semibold cursor-pointer"
+                        title="將目前本卦六爻與已標記變爻直接帶入京房六爻納甲排盤"
+                      >
+                        <Coins className="w-3.5 h-3.5 tone-gold" />
+                        帶入六爻納甲
+                      </button>
+                    )}
                   </div>
 
                   {/* Saved 6-Line Moving-Line History List */}
@@ -1264,6 +1313,22 @@ export function IchingBaguaStudioPage({
                   <div className="editorial-callout callout-gold">
                     <strong className="tone-gold mr-1.5">【經文卦辭】</strong>
                     {activeHex.guaCi}
+                  </div>
+                  <div className="surface-elevated rounded-xl p-3 border border-[var(--accent-gold)]/45 space-y-1">
+                    <div className="flex items-center justify-between gap-2 flex-wrap text-[11px]">
+                      <span className="font-bold tone-gold">
+                        代表名爻：{activeStructure.extended.iconicYaoQuote}
+                      </span>
+                      <span className="pill-gold text-[10px] px-2 py-0 font-semibold">
+                        {activeStructure.extended.archetypeTag}
+                      </span>
+                    </div>
+                    <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+                      {activeStructure.extended.iconicYaoInsight}
+                    </p>
+                    <p className="text-[11px] tone-cinnabar leading-relaxed">
+                      <strong>盲區提醒：</strong>{activeStructure.extended.blindspotWarning}
+                    </p>
                   </div>
                   <div className="surface-elevated rounded-xl p-3 space-y-1.5 leading-[1.78]">
                     <div>
@@ -1635,6 +1700,7 @@ export function IchingBaguaStudioPage({
         onSelectKingWen={(kw) => setSelectedKingWen(kw)}
         movingMask={effectiveMovingMask}
         onToggleMovingAt={toggleMovingAt}
+        onSendToLiuyao={(bin, mask) => handleBridgeToLiuyao(bin, mask)}
       />
 
       <TrigramEncyclopediaModal

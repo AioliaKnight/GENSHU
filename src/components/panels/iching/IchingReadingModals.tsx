@@ -58,6 +58,7 @@ export function HexagramDeepReadModal({
   onSelectKingWen,
   movingMask,
   onToggleMovingAt,
+  onSendToLiuyao,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -65,6 +66,7 @@ export function HexagramDeepReadModal({
   onSelectKingWen: (kw: number) => void;
   movingMask: boolean[];
   onToggleMovingAt: (idx: number) => void;
+  onSendToLiuyao?: (binary: string, movingMask: boolean[]) => void;
 }) {
   const [section, setSection] = useState<"classics" | "structure" | "transforms">("classics");
   const report = useMemo(() => analyzeHexagramStructure(kingWen), [kingWen]);
@@ -89,7 +91,7 @@ export function HexagramDeepReadModal({
       onOpenChange={onOpenChange}
       maxWidthClass="sm:max-w-3xl"
       icon={<BookOpen className="w-4 h-4" />}
-      title={`第 ${hex.kingWen} 卦・${hex.unicode} ${hex.name}（${hex.pinyin}）`}
+      title={`第 ${hex.kingWen} 卦・${hex.unicode} ${hex.name}（${report.extended.archetypeTag}）`}
       description={`${hex.section} · ${report.jingFang.palace}宮${report.jingFang.rankName}（世在${report.jingFang.shiLine}爻・應在${report.jingFang.yingLine}爻）`}
       footer={
         <div className="flex items-center justify-between gap-2 text-xs">
@@ -205,10 +207,30 @@ export function HexagramDeepReadModal({
                 <strong className="tone-jade mr-1.5">《雜卦傳》：</strong>
                 <span className="text-[var(--text-secondary)]">{hex.zaGua}</span>
               </div>
+              <div>
+                <strong className="tone-gold mr-1.5">《序卦傳》脈絡：</strong>
+                <span className="text-[var(--text-secondary)]">{report.extended.xuGuaZhuan}</span>
+              </div>
               <div className="pt-2 border-t border-[var(--border-subtle)]/75 text-xs text-[var(--text-secondary)]">
                 <strong className="text-[var(--text-main)]">京房宮位心法：</strong>
                 {report.jingFang.rankPlainTip}
               </div>
+            </div>
+
+            {/* Signature Iconic Yao Quote */}
+            <div className="surface-card rounded-xl p-3.5 border border-[var(--accent-gold)]/55 space-y-1.5 text-xs sm:text-[13px]">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <span className="font-bold tone-gold">本卦代表名爻原典</span>
+                <span className="pill-gold text-[10px] px-2 py-0.5 font-semibold">
+                  原型：{report.extended.archetypeTag}
+                </span>
+              </div>
+              <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                「{report.extended.iconicYaoQuote}」
+              </div>
+              <p className="text-[var(--text-secondary)] leading-[1.78]">
+                {report.extended.iconicYaoInsight}
+              </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-[13px]">
@@ -220,14 +242,23 @@ export function HexagramDeepReadModal({
                 </p>
               </div>
               <div className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
-                <div className="font-bold tone-cinnabar">現代決策原則</div>
+                <div className="font-bold tone-cinnabar">現代決策原則與盲區提醒</div>
                 <p className="text-[var(--text-secondary)] leading-[1.8]">{hex.decisionAdvice}</p>
+                <p className="text-[11.5px] tone-cinnabar leading-[1.72] pt-1 border-t border-[var(--border-subtle)]/70">
+                  <strong>潛在盲區：</strong>{report.extended.blindspotWarning}
+                </p>
               </div>
               <div className="surface-elevated rounded-xl p-3.5 space-y-1">
                 <div className="font-bold text-[var(--text-main)]">事業・專案執行</div>
                 <p className="text-[var(--text-secondary)] leading-[1.78]">{hex.careerGuidance}</p>
               </div>
               <div className="surface-elevated rounded-xl p-3.5 space-y-1">
+                <div className="font-bold text-[var(--text-main)]">財運・資源配置節奏</div>
+                <p className="text-[var(--text-secondary)] leading-[1.78]">
+                  {report.extended.wealthTimingNote}
+                </p>
+              </div>
+              <div className="surface-elevated rounded-xl p-3.5 space-y-1 sm:col-span-2">
                 <div className="font-bold text-[var(--text-main)]">人際・情感互動</div>
                 <p className="text-[var(--text-secondary)] leading-[1.78]">
                   {hex.relationshipGuidance}
@@ -336,13 +367,27 @@ export function HexagramDeepReadModal({
                     本卦 {hex.unicode} {hex.name} → 之卦 {movingTransform.transformedHex.unicode}{" "}
                     {movingTransform.transformedHex.name}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => onSelectKingWen(movingTransform.transformedHex.kingWen)}
-                    className="px-2 py-0.5 rounded btn-imperial text-[10.5px] font-semibold cursor-pointer"
-                  >
-                    跳轉詳讀之卦
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    {onSendToLiuyao && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onOpenChange(false);
+                          onSendToLiuyao(hex.binary, movingMask);
+                        }}
+                        className="px-2 py-0.5 rounded pill-gold text-[10.5px] font-bold cursor-pointer"
+                      >
+                        帶入六爻納甲排盤
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => onSelectKingWen(movingTransform.transformedHex.kingWen)}
+                      className="px-2 py-0.5 rounded btn-imperial text-[10.5px] font-semibold cursor-pointer"
+                    >
+                      跳轉詳讀之卦
+                    </button>
+                  </div>
                 </div>
                 <p className="text-[var(--text-secondary)] leading-relaxed">
                   {movingTransform.zhuxiRuleGuidance}

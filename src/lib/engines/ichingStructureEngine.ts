@@ -8,6 +8,10 @@ import {
   type HexagramClassicEntry,
 } from "../data/iching64Hexagrams";
 import { ZHOUYI_DAXIANG_64_DB } from "../data/ichingClassicsCanonDB";
+import {
+  getHexagramExtendedCanon,
+  type HexagramExtendedCanon,
+} from "../data/iching64ExtendedCanonDB";
 
 /**
  * MingLi Studio · 《周易》象數結構 × 京房八宮世應 × 三錢模擬起卦引擎（v4.6）
@@ -121,6 +125,7 @@ const LINE_POSITION_STAGES = [
 
 export interface HexagramStructuralReport {
   hexagram: HexagramClassicEntry;
+  extended: HexagramExtendedCanon;
   leadershipLesson: string;
   jingFang: JingFangPalaceMeta;
   yangCount: number;
@@ -141,6 +146,15 @@ export function analyzeHexagramStructure(kingWenOrBinary: number | string): Hexa
   const b = hexagram.binary;
   const jingFang = computeJingFangPalaceMeta(b);
   const daxiang = ZHOUYI_DAXIANG_64_DB[hexagram.kingWen];
+  const extended = getHexagramExtendedCanon(hexagram.kingWen);
+  const posActions = [
+    "處於起步潛伏期，重在打底試探",
+    "坐鎮內卦中樞，主導實務與核心交付",
+    "立於內外交界點，須嚴守風險邊界",
+    "近鄰決策核心，考驗協調與進退分寸",
+    "居全卦尊位，宜統籌全局並定下節奏",
+    "走到週期尾聲，須防物極必反並優雅收官",
+  ];
 
   let yangCount = 0;
   let dangWeiCount = 0;
@@ -179,7 +193,7 @@ export function analyzeHexagramStructure(kingWenOrBinary: number | string): Hexa
     if (isShi) traits.push("京房「世爻」落此（代表當事人自身核心立場）");
     if (isYing) traits.push("京房「應爻」落此（代表合作方或外部大環境）");
 
-    const plainLineGuide = `${zhouyiTitle}位於「${LINE_POSITION_STAGES[idx]}」，${traits.join("，")}。`;
+    const plainLineGuide = `在【${hexagram.shortName}・${extended.archetypeTag}】格局中，${zhouyiTitle}${posActions[idx]}；${traits.join("，")}。`;
 
     return {
       line,
@@ -209,6 +223,7 @@ export function analyzeHexagramStructure(kingWenOrBinary: number | string): Hexa
 
   return {
     hexagram,
+    extended,
     leadershipLesson: daxiang?.leadershipLesson || hexagram.decisionAdvice,
     jingFang,
     yangCount,

@@ -1712,6 +1712,23 @@ await test("42. I Ching & Bagua Studio v4.5: Complete 64 Hexagrams (GuaCi/Tuan/X
   const mText = castMeihuaByText("天機玄樞", "專案方向");
   assert.ok(mText.primaryHex.kingWen >= 1 && mText.changedHex.kingWen >= 1);
   assert.ok(fs.existsSync(path.join(process.cwd(), "src/components/panels/iching/IchingReadingModals.tsx")));
+
+  // Verify v4.7 Extended 64-Hexagram Canon DB (序卦傳, 名爻, 財運, 盲區 & 100% textual diversity)
+  const { ICHING_64_EXTENDED_DB } = await import("../src/lib/data/iching64ExtendedCanonDB.ts");
+  assert.equal(Object.keys(ICHING_64_EXTENDED_DB).length, 64, "Extended DB must cover all 64 hexagrams");
+  const tags = new Set();
+  const quotes = new Set();
+  const warnings = new Set();
+  for (let i = 1; i <= 64; i++) {
+    const ext = ICHING_64_EXTENDED_DB[i];
+    assert.ok(ext && ext.xuGuaZhuan.length > 0 && ext.iconicYaoQuote.length > 0 && ext.wealthTimingNote.length > 0 && ext.blindspotWarning.length > 0, `Extended canon #${i} incomplete`);
+    tags.add(ext.archetypeTag);
+    quotes.add(ext.iconicYaoQuote);
+    warnings.add(ext.blindspotWarning);
+  }
+  assert.equal(tags.size, 64, "All 64 archetypeTags must be unique");
+  assert.equal(quotes.size, 64, "All 64 iconicYaoQuotes must be unique");
+  assert.equal(warnings.size, 64, "All 64 blindspotWarnings must be unique");
 });
 
 const failed = results.filter((r) => !r.ok);
