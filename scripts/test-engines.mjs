@@ -1890,6 +1890,16 @@ await test("44. BaZi 56-Star ShenSha Expansion, Pillar-Diversified Readings & An
   });
   assert.ok(annualHits.length >= 1, "Annual dynamic ShenSha detector must trigger on matching target year branch");
   assert.ok(annualHits.some((h) => h.name === "將星" || h.name === "咸池桃花" || h.name === "紅鸞星" || h.name === "驛馬"), "Must detect classical annual ShenSha triggers");
+
+  // 100% TermExplain popover clickability audit across all 56 ShenSha + key aliases
+  const { resolveTermExplainEntry } = await import("@/lib/resolveTermExplain");
+  for (const name of Object.keys(BAZI_SHENSHA_56_DB)) {
+    const resolved = resolveTermExplainEntry(name);
+    assert.ok(Boolean(resolved && resolved.classicalOrigin && resolved.plainTranslation && resolved.practicalTip), `TermExplain MUST resolve ShenSha '${name}' to a clickable popover entry`);
+  }
+  for (const alias of ["大耗", "吊客", "三奇", "紅豔", "天乙", "夾祿"]) {
+    assert.ok(Boolean(resolveTermExplainEntry(alias)), `TermExplain MUST resolve ShenSha alias '${alias}'`);
+  }
 });
 
 await test("45. Expanded Glossary (+18 entries), Unified Full-Text Search & 14-Book Classical Encyclopedia (v7.3)", async () => {

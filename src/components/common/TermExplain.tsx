@@ -2,11 +2,12 @@
 
 import React from "react";
 import * as Popover from "@radix-ui/react-popover";
-import { PLAIN_TERM_DICTIONARY, type PlainTermEntry } from "@/lib/plainGuides";
+import type { PlainTermEntry } from "@/lib/plainGuides";
+import { resolveTermExplainEntry } from "@/lib/resolveTermExplain";
 import { BookOpen, HelpCircle, Lightbulb, Sparkles, X } from "lucide-react";
 
 interface TermExplainProps {
-  /** Key in PLAIN_TERM_DICTIONARY, or custom display label */
+  /** Key in PLAIN_TERM_DICTIONARY or 56-star BaZi ShenSha Canon DB */
   term: string;
   /** Optional visible text override if different from dictionary key */
   label?: string;
@@ -20,6 +21,7 @@ interface TermExplainProps {
 /**
  * Accessible Radix UI Popover for instant inline "Classical Origin -> Plain Translation -> Action Tip" lookup.
  * Auto-flips away from viewport edges and layers safely above AppDialog (z-[120]).
+ * Automatically resolves PLAIN_TERM_DICTIONARY AND all 56 classical BaZi ShenSha (+ aliases).
  */
 export function TermExplain({
   term,
@@ -28,7 +30,7 @@ export function TermExplain({
   variant = "inline",
   className = "",
 }: TermExplainProps) {
-  const entry = customEntry || PLAIN_TERM_DICTIONARY[term];
+  const entry = resolveTermExplainEntry(term, customEntry);
   if (!entry) {
     return <span className={className}>{label || term}</span>;
   }
@@ -44,16 +46,16 @@ export function TermExplain({
             className={`tag-slip pill-gold hover:border-[var(--accent-cinnabar)] hover:text-[var(--accent-cinnabar)] cursor-pointer transition-colors ${className}`}
           >
             <HelpCircle className="w-3 h-3 shrink-0" />
-            <span>{label || term}</span>
+            <span className="truncate">{label || term}</span>
           </button>
         ) : (
           <button
             type="button"
             onClick={(e) => e.stopPropagation()}
             title={`點擊查看「${entry.term}」原義與白話解釋`}
-            className={`inline-flex items-center gap-0.5 border-b border-dashed border-[var(--accent-gold)]/75 hover:border-[var(--accent-cinnabar)] hover:text-[var(--accent-cinnabar)] cursor-pointer transition-colors align-baseline ${className}`}
+            className={`inline-flex items-center gap-0.5 max-w-full border-b border-dashed border-[var(--accent-gold)]/75 hover:border-[var(--accent-cinnabar)] hover:text-[var(--accent-cinnabar)] cursor-pointer transition-colors align-baseline ${className}`}
           >
-            <span>{label || term}</span>
+            <span className="truncate">{label || term}</span>
             <HelpCircle className="w-3 h-3 opacity-70 shrink-0" />
           </button>
         )}
@@ -64,7 +66,7 @@ export function TermExplain({
           sideOffset={8}
           collisionPadding={14}
           onClick={(e) => e.stopPropagation()}
-          className="z-[120] w-[min(92vw,372px)] bg-[var(--bg-card)] text-[var(--text-main)] rounded-2xl border border-[var(--border-strong)] shadow-2xl overflow-hidden focus:outline-none animate-modal-fade"
+          className="z-[120] w-[min(92vw,376px)] bg-[var(--bg-card)] text-[var(--text-main)] rounded-2xl border border-[var(--border-strong)] shadow-2xl overflow-hidden focus:outline-none animate-modal-fade"
         >
           {/* Mineral Top Accent Hairline */}
           <div className="h-[2.5px] w-full bg-gradient-to-r from-[var(--accent-cinnabar)] via-[var(--accent-gold)] to-[var(--accent-jade)]" />
@@ -93,7 +95,7 @@ export function TermExplain({
                 <BookOpen className="w-3 h-3" />
                 01 典籍原義
               </div>
-              <p className="text-[var(--text-main)]/90 font-serif-editorial leading-relaxed">
+              <p className="text-[var(--text-main)]/90 font-serif-editorial leading-relaxed whitespace-pre-line">
                 {entry.classicalOrigin}
               </p>
             </div>
@@ -103,7 +105,7 @@ export function TermExplain({
                 <Sparkles className="w-3 h-3" />
                 02 一句話白話翻譯
               </div>
-              <p className="text-[var(--text-main)] font-medium leading-relaxed">
+              <p className="text-[var(--text-main)] font-medium leading-relaxed whitespace-pre-line">
                 {entry.plainTranslation}
               </p>
             </div>
@@ -113,7 +115,9 @@ export function TermExplain({
                 <Lightbulb className="w-3 h-3" />
                 03 生活實戰怎麼用
               </div>
-              <p className="text-[var(--text-main)]/92 leading-relaxed">{entry.practicalTip}</p>
+              <p className="text-[var(--text-main)]/92 leading-relaxed whitespace-pre-line">
+                {entry.practicalTip}
+              </p>
             </div>
           </div>
 
