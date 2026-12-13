@@ -1,7 +1,17 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { BookOpen, CalendarClock, Compass, Search, ShieldAlert, Sparkles, X } from "lucide-react";
+import {
+  BookOpen,
+  CalendarClock,
+  Compass,
+  LayoutGrid,
+  ListFilter,
+  Search,
+  ShieldAlert,
+  Sparkles,
+  X,
+} from "lucide-react";
 import type { BaziResult, ElementName } from "@/lib/types";
 import {
   BAZI_SHENSHA_56_DB,
@@ -20,13 +30,22 @@ interface GroupedChartShenSha {
   canon: BaziShenShaCanonEntry | null;
 }
 
+type ExplorerViewMode = "matrix" | "domain" | "canon56";
+
 const DOMAIN_FILTERS: Array<{ key: "all" | ShenShaDomain; label: string }> = [
-  { key: "all", label: "全部命中" },
+  { key: "all", label: "全部" },
   { key: "貴人福德", label: "貴人福德" },
   { key: "文昌才權", label: "文昌才權" },
   { key: "桃花人緣", label: "桃花人緣" },
   { key: "煞星警醒", label: "煞星警醒" },
 ];
+
+const PILLAR_META: Record<string, { short: string; role: string }> = {
+  年柱: { short: "年", role: "早年・長輩根基" },
+  月柱: { short: "月", role: "青年・事業主軸" },
+  日柱: { short: "日", role: "核心・自身伴侶" },
+  時柱: { short: "時", role: "晚運・作品傳承" },
+};
 
 const GAN_10 = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
 const ZHI_12 = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
@@ -50,6 +69,18 @@ function getCategoryPill(category?: string): string {
   return "pill-indigo";
 }
 
+function getCategoryDot(category?: string): string {
+  if (category === "吉神") return "bg-[var(--accent-jade)]";
+  if (category === "煞星磨練") return "bg-[var(--accent-cinnabar)]";
+  return "bg-[var(--accent-cyan)]";
+}
+
+function getCategorySortRank(category?: string): number {
+  if (category === "吉神") return 0;
+  if (category === "中性動能") return 1;
+  return 2;
+}
+
 function shortPillar(pillar: string): string {
   return pillar.replace(/柱$/, "");
 }
@@ -71,9 +102,12 @@ export function BaziShenShaExplorer({
   dayMasterStrength?: string;
   targetYear?: number;
 }) {
+  const [viewMode, setViewMode] = useState<ExplorerViewMode>(
+    pillars && pillars.length === 4 ? "matrix" : "domain"
+  );
   const [domainFilter, setDomainFilter] = useState<"all" | ShenShaDomain>("all");
-  const [browseAllMode, setBrowseAllMode] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [focusedPillarLabel, setFocusedPillarLabel] = useState<string | null>(null);
 
   const pillarElementByLabel = useMemo(() => {
     const map: Record<string, ElementName> = {};
@@ -114,7 +148,9 @@ export function BaziShenShaExplorer({
         });
       }
     }
-    return Array.from(map.values());
+    return Array.from(map.values()).sort(
+      (a, b) => getCategorySortRank(a.canon?.category) - getCategorySortRank(b.canon?.category)
+    );
   }, [shenSha]);
 
   const hitByName = useMemo(() => {
@@ -122,6 +158,19 @@ export function BaziShenShaExplorer({
     for (const g of groupedHits) m.set(g.name, g);
     return m;
   }, [groupedHits]);
+
+  const categorySummary = useMemo(() => {
+    let auspicious = 0;
+    let neutral = 0;
+    let caution = 0;
+    for (const item of shenSha) {
+      const cat = lookupBaziShenShaCanon(item.name)?.category;
+      if (cat === "吉神") auspicious += 1;
+      else if (cat === "煞星磨練") caution += 1;
+      else neutral += 1;
+    }
+    return { auspicious, neutral, caution };
+  }, [shenSha]);
 
   const domainCounts = useMemo(() => {
     const counts: Record<ShenShaDomain, number> = {
@@ -139,11 +188,28 @@ export function BaziShenShaExplorer({
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
+  const matchesQueryAndDomain = (name: string, canon: BaziShenShaCanonEntry | null) => {
+    if (domainFilter !== "all" && canon?.domain !== domainFilter) return false;
+    if (!normalizedQuery) return true;
+    const haystack = [
+      name,
+      ...(canon?.aliases || []),
+      canon?.domain || "",
+      canon?.category || "",
+      canon?.classicalSource || "",
+      canon?.checkRule || "",
+      canon?.whenFavorable || "",
+      canon?.whenUnfavorable || "",
+    ]
+      .join(" ")
+      .toLowerCase();
+    return haystack.includes(normalizedQuery);
+  };
+
   const displayedItems = useMemo(() => {
-    const baseList = browseAllMode
-      ? Object.values(BAZI_SHENSHA_56_DB)
-          .filter((e) => domainFilter === "all" || e.domain === domainFilter)
-          .map((canon) => {
+    const baseList =
+      viewMode === "canon56"
+        ? Object.values(BAZI_SHENSHA_56_DB).map((canon) => {
             const hit = hitByName.get(canon.name);
             return {
               name: canon.name,
@@ -153,104 +219,162 @@ export function BaziShenShaExplorer({
               isHit: Boolean(hit),
             };
           })
-      : groupedHits
-          .filter((g) => domainFilter === "all" || g.canon?.domain === domainFilter)
-          .map((g) => ({ ...g, isHit: true }));
+        : groupedHits.map((g) => ({ ...g, isHit: true }));
 
-    if (!normalizedQuery) return baseList;
-    return baseList.filter((item) => {
-      const c = item.canon;
-      const haystack = [
-        item.name,
-        ...(c?.aliases || []),
-        c?.domain || "",
-        c?.category || "",
-        c?.classicalSource || "",
-        c?.checkRule || "",
-        c?.whenFavorable || "",
-        c?.whenUnfavorable || "",
-      ]
-        .join(" ")
-        .toLowerCase();
-      return haystack.includes(normalizedQuery);
+    return baseList.filter((item) => matchesQueryAndDomain(item.name, item.canon));
+  }, [viewMode, domainFilter, groupedHits, hitByName, normalizedQuery]);
+
+  // Per-pillar matrix data for the unified 4-Pillar Matrix view
+  const pillarMatrix = useMemo(() => {
+    const pillarOrder = pillars?.map((p) => ({ label: p.label, ganZhi: p.ganZhi })) || [
+      { label: "年柱", ganZhi: "" },
+      { label: "月柱", ganZhi: "" },
+      { label: "日柱", ganZhi: "" },
+      { label: "時柱", ganZhi: "" },
+    ];
+    return pillarOrder.map((p) => {
+      const stars = shenSha
+        .filter((s) => s.pillar === p.label)
+        .map((s) => ({
+          name: s.name,
+          meaning: s.meaning,
+          canon: lookupBaziShenShaCanon(s.name),
+        }))
+        .filter((s) => matchesQueryAndDomain(s.name, s.canon))
+        .sort((a, b) => getCategorySortRank(a.canon?.category) - getCategorySortRank(b.canon?.category));
+      return { ...p, stars };
     });
-  }, [browseAllMode, domainFilter, groupedHits, hitByName, normalizedQuery]);
+  }, [pillars, shenSha, domainFilter, normalizedQuery]);
 
   const [selectedName, setSelectedName] = useState<string>(() => groupedHits[0]?.name || "天乙貴人");
 
   const activeItem = useMemo(() => {
     const inList = displayedItems.find((x) => x.name === selectedName);
-    return inList || displayedItems[0] || null;
-  }, [displayedItems, selectedName]);
+    if (inList) return inList;
+    const directHit = hitByName.get(selectedName);
+    if (directHit) return { ...directHit, isHit: true };
+    const directCanon = lookupBaziShenShaCanon(selectedName);
+    if (directCanon && viewMode === "canon56") {
+      return {
+        name: directCanon.name,
+        pillars: [],
+        meanings: [],
+        canon: directCanon,
+        isHit: false,
+      };
+    }
+    return displayedItems[0] || null;
+  }, [displayedItems, selectedName, hitByName, viewMode]);
 
   const activeCanon = activeItem?.canon || (activeItem ? lookupBaziShenShaCanon(activeItem.name) : null);
 
-  const handleJumpToShenSha = (name: string) => {
+  // Order meanings so the user's clicked pillar appears first
+  const orderedMeanings = useMemo(() => {
+    if (!activeItem) return [];
+    if (!focusedPillarLabel) return activeItem.meanings;
+    return [...activeItem.meanings].sort((a, b) => {
+      if (a.pillar === focusedPillarLabel) return -1;
+      if (b.pillar === focusedPillarLabel) return 1;
+      return 0;
+    });
+  }, [activeItem, focusedPillarLabel]);
+
+  const handleSelectStar = (name: string, pillarLabel: string | null = null) => {
+    setSelectedName(name);
+    setFocusedPillarLabel(pillarLabel);
+  };
+
+  const handleJumpToAnnualStar = (name: string) => {
     setSearchQuery("");
+    setDomainFilter("all");
+    setFocusedPillarLabel(null);
     if (!hitByName.has(name)) {
-      setBrowseAllMode(true);
-      setDomainFilter("all");
-    } else {
-      setDomainFilter("all");
+      setViewMode("canon56");
     }
     setSelectedName(name);
   };
 
   return (
-    <section className="surface-card rounded-xl p-4 sm:p-5 space-y-4 border border-[var(--border-subtle)]">
-      {/* Header Row */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="space-y-1">
+    <section className="surface-card rounded-2xl p-4 sm:p-5 space-y-4 border border-[var(--border-subtle)]">
+      {/* 1. Unified Header & 3-Mode View Switcher */}
+      <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]/80">
+        <div className="space-y-1.5 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-1.5">
               <Sparkles className="w-4 h-4 tone-gold" />
-              原局 {TOTAL_SHENSHA_COUNT} 大古典神煞全覽 × 落柱喜忌辨證
+              四柱神煞矩陣 × {TOTAL_SHENSHA_COUNT} 大古典神煞喜忌辨證
             </h3>
             <span className="tag-metric">
               本盤命中 {groupedHits.length} 類（共 {shenSha.length} 柱次）
             </span>
           </div>
-          <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
-            子平正統原則：<strong className="text-[var(--text-main)]">格局與喜用神為體，神煞為用</strong>。
-            同一顆神煞逢喜用【{xiYong.join("、") || "中和"}】則助旺加分，逢忌神【{jiShen.join("、") || "失衡"}】或遭沖剋則轉為風控提醒，點擊任一神煞查看精確起例、落柱專屬判讀與化解策。
-          </p>
+          <div className="flex flex-wrap items-center gap-2 text-[11px]">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full pill-jade font-bold">
+              吉神護佑 {categorySummary.auspicious}
+            </span>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full pill-indigo font-bold">
+              中性動能 {categorySummary.neutral}
+            </span>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full pill-cinnabar font-bold">
+              煞星磨練 {categorySummary.caution}
+            </span>
+            <span className="text-[var(--text-muted)]">
+              ・喜用【{xiYong.join("、") || "中和"}】逢之助旺，忌神【{jiShen.join("、") || "失衡"}】逢之轉為風控提醒
+            </span>
+          </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setBrowseAllMode((v) => !v)}
-          className={`px-3 py-1.5 rounded-xl text-[11px] font-bold cursor-pointer transition-all inline-flex items-center gap-1.5 shrink-0 ${
-            browseAllMode ? "btn-imperial " : "surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
-          }`}
-        >
-          <BookOpen className="w-3.5 h-3.5" />
-          {browseAllMode ? "切回本盤命中神煞" : `查閱全 ${TOTAL_SHENSHA_COUNT} 神煞典籍庫`}
-        </button>
+        {/* 3-Mode Segmented Control */}
+        <div className="inline-flex p-0.5 rounded-xl segmented-track gap-0.5 text-[11px] shrink-0">
+          {(
+            [
+              ["matrix", "四柱落位", LayoutGrid],
+              ["domain", "分類檢索", ListFilter],
+              ["canon56", `全 ${TOTAL_SHENSHA_COUNT} 典籍`, BookOpen],
+            ] as const
+          ).map(([mode, lbl, Icon]) => (
+            <button
+              key={mode}
+              type="button"
+              onClick={() => {
+                setViewMode(mode);
+                if (mode !== "matrix") setFocusedPillarLabel(null);
+              }}
+              className={`px-2.5 py-1.5 rounded-lg font-bold cursor-pointer transition-all inline-flex items-center gap-1 ${
+                viewMode === mode
+                  ? "btn-imperial"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+              }`}
+            >
+              <Icon className="w-3 h-3" />
+              <span>{lbl}</span>
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* Annual Dynamic ShenSha Activation Strip */}
+      {/* 2. Annual Dynamic ShenSha Activation Strip */}
       {annualDynamicHits.length > 0 && (
         <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-2">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <div className="text-[11px] font-bold text-[var(--text-main)] flex items-center gap-1.5">
               <CalendarClock className="w-3.5 h-3.5 tone-gold" />
               <span>
-                {activeTargetYear} {annualInfo.ganZhi}年・流年動態神煞引動（點擊查看詳解）
+                {activeTargetYear} {annualInfo.ganZhi}年・流年動態神煞引動
               </span>
             </div>
             <span className="text-[10.5px] text-[var(--text-muted)]">
-              以流年地支「{annualInfo.zhi}」對照本命年支與日干支即時檢索
+              以流年支「{annualInfo.zhi}」對照本命即時檢索・點擊查看年度詳解
             </span>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {annualDynamicHits.map((hit) => {
-              const catPill = getCategoryPill(hit.category);
               const isSelected = activeItem?.name === hit.name;
               return (
                 <button
                   key={hit.name}
                   type="button"
-                  onClick={() => handleJumpToShenSha(hit.name)}
+                  onClick={() => handleJumpToAnnualStar(hit.name)}
                   title={`${hit.triggerBasis}：${hit.briefReading}`}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-all border inline-flex items-center gap-1.5 ${
                     isSelected
@@ -258,15 +382,7 @@ export function BaziShenShaExplorer({
                       : "surface-card border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
                   }`}
                 >
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                      catPill === "pill-jade"
-                        ? "bg-[var(--accent-jade)]"
-                        : catPill === "pill-cinnabar"
-                        ? "bg-[var(--accent-cinnabar)]"
-                        : "bg-[var(--accent-cyan)]"
-                    }`}
-                  />
+                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${getCategoryDot(hit.category)}`} />
                   <span className="text-[var(--text-main)]">{hit.name}</span>
                   <span className="text-[10px] font-normal text-[var(--text-muted)] hidden sm:inline">
                     · {hit.triggerBasis}
@@ -278,16 +394,16 @@ export function BaziShenShaExplorer({
         </div>
       )}
 
-      {/* Domain Filter Pills + Instant Search */}
+      {/* 3. Domain Filter Pills + Instant Search */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           {DOMAIN_FILTERS.map((f) => {
             const count =
               f.key === "all"
-                ? browseAllMode
+                ? viewMode === "canon56"
                   ? TOTAL_SHENSHA_COUNT
                   : groupedHits.length
-                : browseAllMode
+                : viewMode === "canon56"
                 ? Object.values(BAZI_SHENSHA_56_DB).filter((x) => x.domain === f.key).length
                 : domainCounts[f.key];
             const active = domainFilter === f.key;
@@ -298,18 +414,18 @@ export function BaziShenShaExplorer({
                 onClick={() => setDomainFilter(f.key)}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-all inline-flex items-center gap-1 ${
                   active
-                    ? "btn-imperial "
+                    ? "btn-imperial"
                     : "surface-elevated text-[var(--text-muted)] border border-[var(--border-subtle)] hover:text-[var(--text-main)]"
                 }`}
               >
-                <span>{f.key === "all" && browseAllMode ? `全部 ${TOTAL_SHENSHA_COUNT} 典籍` : f.label}</span>
+                <span>{f.key === "all" && viewMode === "canon56" ? `全部 ${TOTAL_SHENSHA_COUNT} 典籍` : f.label}</span>
                 <span className="font-mono text-[10px] opacity-80">({count})</span>
               </button>
             );
           })}
         </div>
 
-        <div className="relative w-full sm:w-52">
+        <div className="relative w-full sm:w-56">
           <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
@@ -332,44 +448,96 @@ export function BaziShenShaExplorer({
         </div>
       </div>
 
-      {/* Main Split Stage: Clickable ShenSha Chips + Selected Deep-Dive Card */}
+      {/* 4. Main Split Stage: Left Selector (Matrix / Domain / Full 56) + Right Deep-Dive Inspector */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        {/* Left (5 cols): Selectable ShenSha Chip Grid */}
-        <div className="lg:col-span-5 space-y-2">
-          {displayedItems.length > 0 ? (
-            <div className="flex flex-wrap gap-1.5 max-h-[360px] overflow-y-auto pr-1">
+        {/* Left (5 cols) */}
+        <div className="lg:col-span-5 space-y-2.5">
+          {viewMode === "matrix" ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {pillarMatrix.map((col) => {
+                const meta = PILLAR_META[col.label];
+                const isDay = col.label === "日柱";
+                return (
+                  <div
+                    key={col.label}
+                    className={`rounded-xl p-3 surface-elevated border space-y-2 ${
+                      isDay
+                        ? "border-[var(--accent-cinnabar)]/40 bg-[var(--accent-cinnabar)]/[0.03]"
+                        : "border-[var(--border-subtle)]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <div className="min-w-0">
+                        <span className={`text-xs font-bold ${isDay ? "tone-cinnabar" : "text-[var(--text-main)]"}`}>
+                          {col.label}
+                          {col.ganZhi ? `・${col.ganZhi}` : ""}
+                        </span>
+                        {meta && (
+                          <span className="block text-[10px] text-[var(--text-muted)]">{meta.role}</span>
+                        )}
+                      </div>
+                      <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--bg-muted)] text-[var(--text-muted)] shrink-0">
+                        {col.stars.length} 顆
+                      </span>
+                    </div>
+
+                    {col.stars.length > 0 ? (
+                      <div className="flex flex-wrap gap-1.5">
+                        {col.stars.map((s) => {
+                          const isSel =
+                            activeItem?.name === s.name &&
+                            (!focusedPillarLabel || focusedPillarLabel === col.label);
+                          return (
+                            <button
+                              key={`${col.label}-${s.name}`}
+                              type="button"
+                              onClick={() => handleSelectStar(s.name, col.label)}
+                              className={`px-2 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-all border inline-flex items-center gap-1 active:scale-[0.98] ${
+                                isSel
+                                  ? "surface-card border-[var(--accent-cinnabar)] ring-2 ring-[var(--accent-cinnabar)]/20 text-[var(--text-main)]"
+                                  : "surface-card border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-main)]"
+                              }`}
+                            >
+                              <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${getCategoryDot(s.canon?.category)}`} />
+                              <span>{s.name}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <div className="text-[10.5px] text-[var(--text-muted)] py-1">
+                        {normalizedQuery || domainFilter !== "all" ? "此篩選條件下無命中" : "清純無雜煞"}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          ) : displayedItems.length > 0 ? (
+            <div className="flex flex-wrap gap-1.5 max-h-[380px] overflow-y-auto pr-1">
               {displayedItems.map((item) => {
                 const isSel = activeItem?.name === item.name;
-                const catPill = getCategoryPill(item.canon?.category);
                 return (
                   <button
                     key={item.name}
                     type="button"
-                    onClick={() => setSelectedName(item.name)}
+                    onClick={() => handleSelectStar(item.name, null)}
                     className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border active:scale-[0.98] inline-flex items-center gap-1.5 ${
                       isSel
-                        ? "surface-card border-[var(--accent-cinnabar)] ring-2 ring-[var(--accent-cinnabar)]/20 "
+                        ? "surface-card border-[var(--accent-cinnabar)] ring-2 ring-[var(--accent-cinnabar)]/20"
                         : item.isHit
                         ? "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
                         : "surface-elevated/55 border-[var(--border-subtle)]/70 opacity-80 hover:opacity-100"
                     }`}
                   >
-                    <span
-                      className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                        catPill === "pill-jade"
-                          ? "bg-[var(--accent-jade)]"
-                          : catPill === "pill-cinnabar"
-                          ? "bg-[var(--accent-cinnabar)]"
-                          : "bg-[var(--accent-cyan)]"
-                      }`}
-                    />
+                    <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${getCategoryDot(item.canon?.category)}`} />
                     <span className="text-[var(--text-main)]">{item.name}</span>
                     {item.pillars.length > 0 ? (
                       <span className="text-[10px] font-mono px-1 py-0.2 rounded bg-[var(--bg-muted)] text-[var(--text-muted)]">
                         {item.pillars.map(shortPillar).join("·")}
                       </span>
                     ) : (
-                      <span className="text-[10.5px] text-[var(--text-muted)]">典籍</span>
+                      <span className="text-[10px] text-[var(--text-muted)]">典籍</span>
                     )}
                   </button>
                 );
@@ -378,12 +546,12 @@ export function BaziShenShaExplorer({
           ) : (
             <div className="rounded-xl p-4 surface-elevated text-xs text-[var(--text-muted)]">
               {normalizedQuery
-                ? `找不到符合「${searchQuery}」的神煞；可清除關鍵字或切換至全 ${TOTAL_SHENSHA_COUNT} 神煞典籍庫查詢。`
-                : `此分類下本盤未命中神煞；可點右上「查閱全 ${TOTAL_SHENSHA_COUNT} 神煞典籍庫」探索更多古典神煞規則。`}
+                ? `找不到符合「${searchQuery}」的神煞；可清除關鍵字或切換至「全 ${TOTAL_SHENSHA_COUNT} 典籍」查詢。`
+                : `此分類下本盤未命中神煞；可切換至「全 ${TOTAL_SHENSHA_COUNT} 典籍」探索完整規則。`}
             </div>
           )}
 
-          {/* Legend Strip */}
+          {/* Compact Legend Strip */}
           <div className="flex items-center gap-3 flex-wrap pt-1 text-[10.5px] text-[var(--text-muted)]">
             <span className="inline-flex items-center gap-1">
               <span className="w-2 h-2 rounded-full bg-[var(--accent-jade)]" />
@@ -391,19 +559,19 @@ export function BaziShenShaExplorer({
             </span>
             <span className="inline-flex items-center gap-1">
               <span className="w-2 h-2 rounded-full bg-[var(--accent-cyan)]" />
-              中性動能（才權／桃花）
+              中性動能
             </span>
             <span className="inline-flex items-center gap-1">
               <span className="w-2 h-2 rounded-full bg-[var(--accent-cinnabar)]" />
-              煞星磨練（重風控轉化）
+              煞星磨練
             </span>
           </div>
         </div>
 
-        {/* Right (7 cols): Deep Classical & Modern Action Inspector */}
+        {/* Right (7 cols): Deep Classical & Personalized Pillar x XiYong Inspector */}
         <div className="lg:col-span-7">
           {activeItem && activeCanon ? (
-            <div className="rounded-xl p-4 surface-elevated border border-[var(--border-subtle)] space-y-3 text-xs">
+            <div className="rounded-2xl p-4 surface-elevated border border-[var(--border-subtle)] space-y-3 text-xs">
               <div className="flex items-start justify-between gap-2 flex-wrap">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
@@ -431,26 +599,11 @@ export function BaziShenShaExplorer({
                 </div>
               </div>
 
-              {/* Exact Deterministic Rule */}
-              <div className="rounded-xl px-3 py-2 surface-card border border-[var(--border-subtle)]/80 space-y-1">
-                <div className="text-[10.5px] font-bold tone-indigo flex items-center gap-1">
-                  <Compass className="w-3 h-3" />
-                  正統起例查法（確定性規則）
-                </div>
-                <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
-                  {activeCanon.checkRule}
-                </p>
-              </div>
-
-              {/* Classical Verse */}
-              <blockquote className="font-serif-editorial italic text-[12px] px-3 py-2 rounded-xl surface-card border-l-3 border-[var(--accent-gold)] text-[var(--text-main)] leading-relaxed">
-                「{activeCanon.classicalVerse}」
-              </blockquote>
-
               {/* Per-Pillar Specific Readout + Personalized XiYong Calibration */}
-              {activeItem.meanings.length > 0 && (
+              {orderedMeanings.length > 0 && (
                 <div className="space-y-2">
-                  {activeItem.meanings.map((m) => {
+                  {orderedMeanings.map((m) => {
+                    const isFocusedPillar = focusedPillarLabel === m.pillar;
                     const contextual = composeShenShaContextualReading({
                       name: activeItem.name,
                       pillar: m.pillar,
@@ -468,7 +621,11 @@ export function BaziShenShaExplorer({
                     return (
                       <div
                         key={`${activeItem.name}-${m.pillar}`}
-                        className="rounded-xl px-3 py-2.5 surface-card border border-[var(--accent-gold)]/30 space-y-1.5"
+                        className={`rounded-xl px-3.5 py-2.5 surface-card border space-y-1.5 ${
+                          isFocusedPillar
+                            ? "border-[var(--accent-cinnabar)]/55 ring-1 ring-[var(--accent-cinnabar)]/15"
+                            : "border-[var(--accent-gold)]/30"
+                        }`}
                       >
                         <div className="flex items-center justify-between gap-2 flex-wrap">
                           <div className="text-[11.5px] font-bold tone-gold">
@@ -478,7 +635,7 @@ export function BaziShenShaExplorer({
                             {contextual.verdictTag}
                           </span>
                         </div>
-                        <p className="text-[11px] text-[var(--text-main)]/90 leading-relaxed">
+                        <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
                           {contextual.body}
                         </p>
                         <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed">
@@ -502,6 +659,22 @@ export function BaziShenShaExplorer({
                   </p>
                 </div>
               )}
+
+              {/* Exact Deterministic Rule & Classical Verse */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="rounded-xl px-3 py-2.5 surface-card border border-[var(--border-subtle)]/80 space-y-1">
+                  <div className="text-[10.5px] font-bold tone-indigo flex items-center gap-1">
+                    <Compass className="w-3 h-3" />
+                    正統起例查法
+                  </div>
+                  <p className="text-[11px] text-[var(--text-main)]/92 leading-relaxed">
+                    {activeCanon.checkRule}
+                  </p>
+                </div>
+                <blockquote className="font-serif-editorial italic text-[11.5px] px-3 py-2.5 rounded-xl surface-card border-l-3 border-[var(--accent-gold)] text-[var(--text-main)] leading-relaxed flex items-center">
+                  「{activeCanon.classicalVerse}」
+                </blockquote>
+              </div>
 
               {/* Favorable vs Unfavorable Dialectical Comparison */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -530,7 +703,7 @@ export function BaziShenShaExplorer({
             </div>
           ) : (
             <div className="rounded-xl p-4 surface-elevated text-xs text-[var(--text-muted)]">
-              點選左側任一神煞查看原典喜忌詳解。
+              點選左側四柱或分類任一神煞，立即查看落柱喜忌與原典詳解。
             </div>
           )}
         </div>

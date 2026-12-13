@@ -1557,77 +1557,106 @@ export function BaziPanel({
                 </button>
               </div>
 
-              <div className="surface-card rounded-xl p-4 sm:p-5 space-y-4">
-                <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
-                  <Compass className="w-4 h-4 tone-gold" />
-                  干支合沖刑害與原局神煞全覽
-                </h3>
+              <div className="surface-card rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+                <div className="space-y-4">
+                  <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
+                    <Compass className="w-4 h-4 tone-gold" />
+                    干支合沖刑害與能量氣勢摘要
+                  </h3>
 
-                <div className="space-y-1.5">
-                  <div className="text-xs font-semibold text-[var(--text-muted)]">
-                    四柱天干五合・地支三會三合六合・六沖三刑六害
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {bazi.branchInteractions && bazi.branchInteractions.length > 0 ? (
-                      bazi.branchInteractions.map((inter) => (
-                        <span
-                          key={inter}
-                          className={`text-xs px-2.5 py-1 rounded-lg font-bold ${
-                            inter.includes("沖") || inter.includes("刑") || inter.includes("害")
-                              ? "pill-cinnabar"
-                              : "pill-jade"
-                          }`}
-                        >
-                          {inter}
+                  <div className="space-y-1.5">
+                    <div className="text-xs font-semibold text-[var(--text-muted)]">
+                      四柱天干五合・地支三會三合六合・六沖三刑六害
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {bazi.branchInteractions && bazi.branchInteractions.length > 0 ? (
+                        bazi.branchInteractions.map((inter) => (
+                          <span
+                            key={inter}
+                            className={`text-xs px-2.5 py-1 rounded-lg font-bold ${
+                              inter.includes("沖") || inter.includes("刑") || inter.includes("害")
+                                ? "pill-cinnabar"
+                                : "pill-jade"
+                            }`}
+                          >
+                            {inter}
+                          </span>
+                        ))
+                      ) : (
+                        <span className="text-xs px-2.5 py-1 rounded-lg surface-elevated text-[var(--text-muted)]">
+                          四柱干支平和穩健，無劇烈沖刑相害
                         </span>
-                      ))
-                    ) : (
-                      <span className="text-xs px-2.5 py-1 rounded-lg surface-elevated text-[var(--text-muted)]">
-                        四柱干支平和穩健，無劇烈沖刑相害
-                      </span>
-                    )}
+                      )}
+                    </div>
                   </div>
-                </div>
 
-                <div className="pt-2 border-t border-[var(--border-subtle)] space-y-2">
-                  <div className="text-xs font-semibold text-[var(--text-muted)] flex items-center justify-between gap-1.5">
-                    <span className="flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 tone-gold" />
-                      四柱神煞速覽（共 {bazi.shenSha.length} 條）
-                    </span>
-                    <span className="text-[10px]">下方展開 56 神煞原典辨證</span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    {bazi.pillars.map((p) => {
-                      const pList = getPillarShenShaList(p, bazi);
-                      return (
-                        <div
-                          key={`quick-ss-${p.label}`}
-                          className="rounded-xl p-2.5 surface-elevated border border-[var(--border-subtle)]/80 space-y-1.5"
-                        >
-                          <div className="flex items-center justify-between text-[11px]">
-                            <strong className="tone-cinnabar">{p.label}（{p.ganZhi}）</strong>
-                            <span className="font-mono text-[10px] text-[var(--text-muted)]">{pList.length} 顆</span>
+                  {/* Concise Non-Redundant ShenSha Energy Balance Summary */}
+                  {(() => {
+                    let ji = 0;
+                    let mid = 0;
+                    let sha = 0;
+                    for (const s of bazi.shenSha) {
+                      const cat = lookupBaziShenShaCanon(s.name)?.category;
+                      if (cat === "吉神") ji += 1;
+                      else if (cat === "煞星磨練") sha += 1;
+                      else mid += 1;
+                    }
+                    const total = Math.max(1, ji + mid + sha);
+                    return (
+                      <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2.5">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-semibold text-[var(--text-muted)] flex items-center gap-1.5">
+                            <Sparkles className="w-3.5 h-3.5 tone-gold" />
+                            原局神煞氣場結構（共 {bazi.shenSha.length} 柱次）
+                          </span>
+                          <span className="text-[10.5px] text-[var(--text-muted)]">
+                            喜用 {dayMaster.xiYong.join("・") || "中和"}
+                          </span>
+                        </div>
+                        <div className="h-2.5 rounded-full overflow-hidden flex bg-[var(--bg-muted)]">
+                          <div
+                            className="bg-[var(--accent-jade)] transition-all"
+                            style={{ width: `${(ji / total) * 100}%` }}
+                            title={`吉神護佑 ${ji}`}
+                          />
+                          <div
+                            className="bg-[var(--accent-cyan)] transition-all"
+                            style={{ width: `${(mid / total) * 100}%` }}
+                            title={`中性動能 ${mid}`}
+                          />
+                          <div
+                            className="bg-[var(--accent-cinnabar)] transition-all"
+                            style={{ width: `${(sha / total) * 100}%` }}
+                            title={`煞星磨練 ${sha}`}
+                          />
+                        </div>
+                        <div className="grid grid-cols-3 gap-2 text-center text-[11px]">
+                          <div className="rounded-lg py-1.5 px-2 surface-elevated border border-[var(--border-subtle)]/80">
+                            <div className="font-mono font-bold tone-jade text-sm">{ji}</div>
+                            <div className="text-[10px] text-[var(--text-muted)]">吉神護佑</div>
                           </div>
-                          <div className="flex flex-wrap gap-1">
-                            {pList.length > 0 ? (
-                              pList.map((ss) => (
-                                <span
-                                  key={`${p.label}-${ss}`}
-                                  className={`tag-slip text-[10px] font-bold ${getShenShaToneClass(ss)}`}
-                                >
-                                  <TermExplain term={ss} label={ss} className="font-bold" />
-                                </span>
-                              ))
-                            ) : (
-                              <span className="text-[10px] text-[var(--text-muted)]">清純無雜</span>
-                            )}
+                          <div className="rounded-lg py-1.5 px-2 surface-elevated border border-[var(--border-subtle)]/80">
+                            <div className="font-mono font-bold tone-indigo text-sm">{mid}</div>
+                            <div className="text-[10px] text-[var(--text-muted)]">中性動能</div>
+                          </div>
+                          <div className="rounded-lg py-1.5 px-2 surface-elevated border border-[var(--border-subtle)]/80">
+                            <div className="font-mono font-bold tone-cinnabar text-sm">{sha}</div>
+                            <div className="text-[10px] text-[var(--text-muted)]">煞星磨練</div>
                           </div>
                         </div>
-                      );
-                    })}
-                  </div>
+                      </div>
+                    );
+                  })()}
                 </div>
+
+                <a
+                  href="#bazi-shensha-encyclopedia"
+                  className="w-full text-xs py-2.5 px-3 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold flex items-center justify-center gap-1.5 transition-all"
+                >
+                  <Sparkles className="w-3.5 h-3.5 tone-gold" />
+                  <span>前往下方「四柱神煞矩陣 × 56 星辨證」</span>
+                  <ArrowRight className="w-3.5 h-3.5 tone-gold" />
+                </a>
               </div>
             </section>
 
