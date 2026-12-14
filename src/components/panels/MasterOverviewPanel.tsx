@@ -338,38 +338,31 @@ export function MasterOverviewPanel({
           <EditorialTierRail
             actions={
               <>
-                {overviewGuide}
                 {audit && (
                   <button
                     type="button"
                     onClick={() => onNavigate("cross")}
-                    className="text-xs px-2.5 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="text-xs px-3 py-1.5 rounded-lg btn-imperial font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                     title="檢視跨體系演算法一致性核驗報告"
                   >
-                    <ShieldCheck className="w-3.5 h-3.5 tone-jade" />
+                    <ShieldCheck className="w-3.5 h-3.5" />
                     <span>跨脈核驗 {audit.passedCount}/{audit.totalChecks}</span>
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={() => onNavigate("personal")}
-                  className="text-xs px-3 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="text-xs px-3 py-1.5 rounded-lg btn-secondary font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <UserCheck className="w-3.5 h-3.5 tone-brand" />
                   個人剖析
                 </button>
-                <button
-                  type="button"
-                  onClick={handleCopyReport}
-                  className="text-xs px-3 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  {copied ? <Check className="w-3.5 h-3.5 tone-jade" /> : <Copy className="w-3.5 h-3.5 text-[var(--text-muted)]" />}
-                  {copied ? "已複製" : "複製總論"}
-                </button>
+                {overviewGuide}
+                <span className="hidden sm:inline-block h-4 w-px bg-[var(--border-subtle)] mx-0.5" aria-hidden="true" />
                 <button
                   type="button"
                   onClick={() => setShareCardOpen(true)}
-                  className="text-xs px-2.5 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs px-2.5 py-1.5 rounded-lg btn-ghost-utility font-medium inline-flex items-center gap-1.5 cursor-pointer"
                   title="生成高解析命格金句分享卡 PNG"
                 >
                   <Sparkles className="w-3.5 h-3.5 tone-brand" />
@@ -377,8 +370,16 @@ export function MasterOverviewPanel({
                 </button>
                 <button
                   type="button"
+                  onClick={handleCopyReport}
+                  className="text-xs px-2.5 py-1.5 rounded-lg btn-ghost-utility font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  {copied ? <Check className="w-3.5 h-3.5 tone-jade" /> : <Copy className="w-3.5 h-3.5 text-[var(--text-muted)]" />}
+                  {copied ? "已複製" : "複製總論"}
+                </button>
+                <button
+                  type="button"
                   onClick={() => window.print()}
-                  className="text-xs px-2.5 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs px-2.5 py-1.5 rounded-lg btn-ghost-utility font-medium inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                   <span className="hidden sm:inline">PDF</span>

@@ -1,33 +1,33 @@
 @import "tailwindcss";
 
 /* =========================================================================
-   THEME 1 (DEFAULT · 陽 YANG): 汝窯素宣 · Soft Song Ru-Ware Celadon & Silk Xuan Paper
-   Graceful, airy, low-contrast silk borders + poetic Song ceramic watercolor washes
+   THEME 1 (DEFAULT · 陽 YANG): 素白宣紙 × 官窯天青 (CIS v6.0 Architectural Minimalism)
+   Airy museum-grade ivory paper, whisper-quiet hairlines & authoritative celadon focus
    ========================================================================= */
 :root {
   --font-sans-tc: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --font-serif: var(--font-latin-serif), "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
   --font-display-latin: var(--font-latin-display), var(--font-latin-serif), Georgia, serif;
-  --bg-page: #e3dcd0;             /* 溫潤古宣 Warm Unbleached Archival Xuan Paper (Tier 0 Canvas) */
-  --bg-glow: radial-gradient(ellipse 68% 46% at 92% 4%, rgba(52, 46, 38, 0.055) 0%, transparent 62%),
-             radial-gradient(ellipse 56% 42% at 6% 96%, rgba(60, 110, 103, 0.045) 0%, transparent 64%);
-  --bg-card: #f7f2e8;             /* 暖素宣箋 Crisp Handmade Xuan-Paper Folio (Tier 1 Primary Card) */
-  --bg-card-elevated: #ece5d8;    /* 淺麻書函 Distinct Recessed Warm Linen Well (Tier 2 Sub-Card) */
-  --bg-reading-well: #f0eadf;     /* 專注閱讀紙井 Dedicated Anti-Glare Reading Surface (Tier 3 Inset) */
-  --bg-track: rgba(48, 40, 31, 0.095);
-  --border-subtle: rgba(46, 38, 29, 0.16);
-  --border-strong: rgba(46, 38, 29, 0.29);
+  --bg-page: #f4f1ea;             /* 素白宣紙 Refined Ivory Xuan Paper (Tier 0 Canvas · CIS v6.0) */
+  --bg-glow: radial-gradient(ellipse 68% 46% at 92% 4%, rgba(47, 93, 87, 0.04) 0%, transparent 62%),
+             radial-gradient(ellipse 56% 42% at 6% 96%, rgba(140, 106, 53, 0.035) 0%, transparent 64%);
+  --bg-card: #fdfcf9;             /* 定窯潔紙 Crisp Porcelain Paper Folio (Tier 1 Primary Card) */
+  --bg-card-elevated: #eeeadf;    /* 淺麻紙井 Quiet Linen Recessed Well (Tier 2 Sub-Card) */
+  --bg-reading-well: #f7f4ed;     /* 閱讀宣箋 Dedicated Anti-Glare Reading Surface (Tier 3 Inset) */
+  --bg-track: rgba(28, 25, 21, 0.075);
+  --border-subtle: rgba(28, 25, 21, 0.085);
+  --border-strong: rgba(28, 25, 21, 0.17);
 
-  /* Rich Pine-Soot Editorial Ink (松煙濃墨 — high legibility without harsh pure black) */
-  --text-main: #211e1b;
-  --text-secondary: #3c362f;
-  --text-muted: #595249;
+  /* Rich Pine-Soot Editorial Ink (松煙濃墨 — crisp contrast without harsh pure black) */
+  --text-main: #1c1915;
+  --text-secondary: #433d35;
+  --text-muted: #6b6358;
   --tag-gloss: transparent;
   --tag-shadow: none;
 
-  /* Single Dominant Brand Signature: Soft Song Ru-Ware Celadon (天青軟玉) */
-  --accent-brand: #3c6e67;
-  --accent-brand-bg: rgba(60, 110, 103, 0.092);
+  /* Single Dominant Brand Signature: Deep Song Ru-Ware Celadon (官窯深天青) */
+  --accent-brand: #2f5d57;
+  --accent-brand-bg: rgba(47, 93, 87, 0.082);
 
   /* Song Dynasty Five-Kiln Distinct & Soft Five-Element Glazes (五方正色・宋瓷五行 — Yang)
      Every element is separated cleanly in both hue & temperature:
@@ -46,8 +46,8 @@
   /* Harmonized Muted Song Ceramic Glazes */
   --accent-jade: var(--wuxing-wood);
   --accent-jade-bg: var(--wuxing-wood-bg);
-  --accent-gold: #94723d;         /* 溫潤茶金 Warm Editorial Tea-Gold */
-  --accent-gold-bg: rgba(148, 114, 61, 0.092);
+  --accent-gold: #8c6a35;         /* 宋瓷古銅金 Refined Editorial Tea-Gold */
+  --accent-gold-bg: rgba(140, 106, 53, 0.085);
   --accent-cinnabar: var(--wuxing-fire);
   --accent-cinnabar-bg: var(--wuxing-fire-bg);
   --accent-cyan: var(--wuxing-water);
@@ -60,9 +60,9 @@
   --accent-ochre: var(--wuxing-earth);
   --accent-ochre-bg: var(--wuxing-earth-bg);
 
-  /* Yang Primary Action: Soft Song Ru-Ware Celadon */
-  --btn-primary-bg: #3c6e67;
-  --btn-primary-text: #f7f3eb;
+  /* Yang Primary Action: Deep Song Ru-Ware Celadon */
+  --btn-primary-bg: #2f5d57;
+  --btn-primary-text: #fdfcf9;
 
   /* Pure Flat Wabi-Sabi Architecture: Zero Drop Shadows (Depth via Paper Tone & Hairlines) */
   --shadow-card: none;
@@ -70,29 +70,29 @@
 }
 
 /* =========================================================================
-   THEME 2 (陰 YIN): 松煙墨硯 · Velvety Pine-Soot Stoneware & Mist Celadon
-   Soft nocturnal contrast — silky, calm, deeply restful
+   THEME 2 (陰 YIN): 高定松煙天文儀 · Obsidian Astrolabe & Mist Celadon (CIS v6.0)
+   Quiet luxury nocturnal contrast — deep obsidian ink, whisper starlight hairlines
    ========================================================================= */
 .theme-ink {
-  --bg-page: #11100e;             /* 深潤松煙墨 Deep Velvety Pine-Soot (Tier 0 Canvas) */
-  --bg-glow: radial-gradient(ellipse 68% 46% at 92% 4%, rgba(135, 188, 178, 0.05) 0%, transparent 60%),
-             radial-gradient(ellipse 56% 42% at 6% 96%, rgba(209, 181, 130, 0.04) 0%, transparent 62%);
-  --bg-card: #1b1916;             /* 暖玉墨硯 Warm Matte Inkstone Folio (Tier 1 Primary Card) */
-  --bg-card-elevated: #25221d;    /* 溫岩淺硯 Distinct Warm Basalt Well (Tier 2 Sub-Card) */
-  --bg-reading-well: #201d19;     /* 夜讀墨井 Nocturnal Reading Surface (Tier 3 Inset) */
-  --bg-track: rgba(237, 232, 223, 0.11);
-  --border-subtle: rgba(237, 232, 223, 0.14);
-  --border-strong: rgba(237, 232, 223, 0.26);
+  --bg-page: #0e0e0d;             /* 深邃黑曜 Deep Obsidian Pine-Soot (Tier 0 Canvas · CIS v6.0) */
+  --bg-glow: radial-gradient(ellipse 68% 46% at 92% 4%, rgba(130, 190, 180, 0.045) 0%, transparent 60%),
+             radial-gradient(ellipse 56% 42% at 6% 96%, rgba(216, 183, 120, 0.035) 0%, transparent 62%);
+  --bg-card: #171614;             /* 高定墨硯 Matte Inkstone Folio (Tier 1 Primary Card) */
+  --bg-card-elevated: #201e1b;    /* 溫岩玄壇 Distinct Warm Basalt Well (Tier 2 Sub-Card) */
+  --bg-reading-well: #1b1916;     /* 夜讀墨井 Nocturnal Reading Surface (Tier 3 Inset) */
+  --bg-track: rgba(240, 235, 226, 0.09);
+  --border-subtle: rgba(240, 235, 226, 0.09);
+  --border-strong: rgba(240, 235, 226, 0.18);
 
-  --text-main: #f0ebe2;           /* 月華柔白 Moonlit Silk Ivory */
-  --text-secondary: #d6cfc3;      /* 素箋銀白 High-Readability Nocturnal Body */
-  --text-muted: #aba397;          /* 煙嵐銀灰 Crisp Silver-Ash Mist */
+  --text-main: #f3efe8;           /* 月華柔白 Moonlit Silk Ivory */
+  --text-secondary: #cdc6ba;      /* 素箋銀白 High-Readability Nocturnal Body */
+  --text-muted: #989083;          /* 煙嵐銀灰 Crisp Silver-Ash Mist */
   --tag-gloss: transparent;
   --tag-shadow: none;
 
   /* Single Dominant Brand Signature in Yin: Soft Secret Celadon */
-  --accent-brand: #87bcb2;
-  --accent-brand-bg: rgba(135, 188, 178, 0.095);
+  --accent-brand: #82beb4;
+  --accent-brand-bg: rgba(130, 190, 180, 0.1);
 
   /* Song Dynasty Five-Kiln Distinct & Soft Five-Element Glazes (五方正色・宋瓷五行 — Yin) */
   --wuxing-wood: #7bc490;         /* 木：翠竹柔綠 Luminous Bamboo Green */
@@ -109,8 +109,8 @@
   /* Quiet Luminous Song Glazes on Warm Obsidian */
   --accent-jade: var(--wuxing-wood);
   --accent-jade-bg: var(--wuxing-wood-bg);
-  --accent-gold: #d1b582;         /* 月華茶金 Pale Champagne Tea-Gold */
-  --accent-gold-bg: rgba(209, 181, 130, 0.095);
+  --accent-gold: #d8b778;         /* 月華鎏金 Pale Champagne Tea-Gold */
+  --accent-gold-bg: rgba(216, 183, 120, 0.095);
   --accent-cinnabar: var(--wuxing-fire);
   --accent-cinnabar-bg: var(--wuxing-fire-bg);
   --accent-cyan: var(--wuxing-water);
@@ -123,8 +123,8 @@
   --accent-ochre: var(--wuxing-earth);
   --accent-ochre-bg: var(--wuxing-earth-bg);
 
-  /* Yin Primary Action: Soft Deep Kiln Celadon */
-  --btn-primary-bg: #447971;
+  /* Yin Primary Action: Deep Kiln Celadon */
+  --btn-primary-bg: #3b6f68;
   --btn-primary-text: #f7f4ec;
 
   --shadow-card: none;
@@ -438,27 +438,27 @@ a,
   );
 }
 
-/* Song-Edition Woodblock Double-Rule Archival Frame (宋版古籍絲絨雙線界欄) */
+/* CIS v6.0 Architectural Archival Frame (極簡官窯紙箋主框 — 低雜訊單線呼吸感) */
 .antique-frame {
   position: relative;
   background-color: var(--bg-card);
   background-image:
-    radial-gradient(ellipse 58% 65% at 100% 0%, color-mix(in srgb, var(--accent-brand) 6%, transparent) 0%, transparent 70%),
+    radial-gradient(ellipse 52% 58% at 100% 0%, color-mix(in srgb, var(--accent-brand) 4.2%, transparent) 0%, transparent 68%),
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--accent-gold) 5.5%, var(--bg-card)) 0%,
+      color-mix(in srgb, var(--accent-gold) 2.8%, var(--bg-card)) 0%,
       var(--bg-card) 100%
     );
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 34%, var(--border-subtle));
-  box-shadow: inset 0 1px 0 rgba(255, 253, 248, 0.72);
-  transition: border-color 0.22s ease;
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 18%, var(--border-subtle));
+  box-shadow: inset 0 1px 0 rgba(255, 254, 251, 0.85);
+  transition: border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .antique-frame::before {
   content: "";
   position: absolute;
-  inset: 4px;
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 13%, transparent);
+  inset: 0;
+  border-top: 2px solid color-mix(in srgb, var(--accent-brand) 22%, transparent);
   border-radius: inherit;
   pointer-events: none;
 }
@@ -839,17 +839,32 @@ a.tag-slip:hover {
   box-shadow: none;
 }
 
-/* Distinct Flat Secondary Action Button (clearly separated from static status tags) */
+/* Distinct Flat Secondary Action Button (CIS v6.0 — crisp interactive affordance) */
 .btn-secondary {
   background-color: var(--bg-card);
   color: var(--text-main);
   border: 1px solid var(--border-strong);
   box-shadow: none;
-  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+  transition: border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, color 0.18s ease;
 }
 .btn-secondary:hover {
+  background-color: color-mix(in srgb, var(--accent-brand) 6%, var(--bg-card));
+  border-color: color-mix(in srgb, var(--accent-brand) 55%, var(--border-strong));
+  color: var(--accent-brand);
+}
+
+/* Quiet Borderless Utility Action (prevents 6-button wall clutter on Hero headers) */
+.btn-ghost-utility {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  box-shadow: none;
+  transition: background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease, border-color 0.18s ease;
+}
+.btn-ghost-utility:hover {
   background-color: var(--bg-card-elevated);
-  border-color: var(--accent-gold);
+  border-color: var(--border-subtle);
+  color: var(--text-main);
 }
 
 /* Editorial Underline Tab Bar (Sub-Panel Unified Navigation) */
@@ -899,7 +914,8 @@ a.tag-slip:hover {
   font-size: clamp(1.425rem, 2.3vw, 1.825rem);
   font-weight: 700;
   line-height: 1.36;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--text-main);
 }
 .type-heading {
@@ -907,7 +923,8 @@ a.tag-slip:hover {
   font-size: 1.0625rem;
   font-weight: 700;
   line-height: 1.44;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.055em;
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--text-main);
 }
 .type-body {
@@ -2163,15 +2180,15 @@ div[id] {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  border-radius: 5px;
-  padding: 0.16rem 0.54rem;
-  font-size: 0.72rem;
+  border-radius: 6px;
+  padding: 0.18rem 0.58rem;
+  font-size: 0.725rem;
   font-weight: 500;
   line-height: 1.4;
-  letter-spacing: 0.025em;
-  font-variant-numeric: tabular-nums;
-  background-color: var(--bg-reading-well);
-  border: 1px solid color-mix(in srgb, var(--border-subtle) 70%, transparent);
+  letter-spacing: 0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+  background-color: var(--bg-card-elevated);
+  border: 1px solid transparent;
   color: var(--text-secondary);
   cursor: default;
 }

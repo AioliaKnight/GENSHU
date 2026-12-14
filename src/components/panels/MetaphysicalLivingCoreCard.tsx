@@ -12,7 +12,7 @@ export function MetaphysicalLivingCoreCard({
   return (
     <section
       id="lab-mod-metaphysical-core"
-      className="scroll-mt-24 antique-frame rounded-2xl p-5 sm:p-6 space-y-5"
+      className="scroll-mt-24 antique-frame rounded-xl p-5 sm:p-6 space-y-5"
     >
       {/* Strict 3-Tier Header */}
       <div className="space-y-3">
@@ -20,7 +20,7 @@ export function MetaphysicalLivingCoreCard({
           <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
             00 · 命理活盤本體狀態
           </p>
-          <h2 className="text-lg sm:text-xl font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
+          <h2 className="type-heading text-lg sm:text-xl mt-0.5 flex items-center gap-2">
             <Compass className="w-4 h-4 text-[var(--accent-brand)]" />
             {core.qiConditionBadge}
           </h2>
@@ -81,7 +81,7 @@ export function MetaphysicalLivingCoreCard({
                     ? "var(--accent-gold)"
                     : isExcess
                       ? "var(--accent-brand)"
-                      : "var(--border-strong)",
+                      : "var(--border-subtle)",
                 }}
               >
                 <div className="flex items-center justify-between">
@@ -123,7 +123,7 @@ export function MetaphysicalLivingCoreCard({
       {/* 2. Ten-God Tension & 4-Layer YongShen Mode Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Left: Ten Gods */}
-        <div className="lg:col-span-7 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
+        <div className="lg:col-span-7 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
           <div className="text-xs font-bold text-[var(--text-main)]">
             十神體用張力（把外在壓力、才華輸出與修復底氣分開看）
           </div>
@@ -164,7 +164,7 @@ export function MetaphysicalLivingCoreCard({
         </div>
 
         {/* Right: Four-Layer YongShen Mode Posterior */}
-        <div className="lg:col-span-5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
+        <div className="lg:col-span-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
           <div className="text-xs font-bold text-[var(--text-main)]">
             四層用神實測優先順序
           </div>
@@ -229,7 +229,7 @@ export function MetaphysicalLivingCoreCard({
       {/* 4. v2.0 High-Dimensional Plain-Language Insights */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-1">
         {/* 4A. Phase Transition & Structural Balance */}
-        <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-3 text-xs">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-3 text-xs">
           <div className="flex items-center justify-between gap-2">
             <span className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
               <Activity className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
@@ -287,7 +287,7 @@ export function MetaphysicalLivingCoreCard({
         </div>
 
         {/* 4B. Active Classical Rules & Model Humility Audit */}
-        <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-3 text-xs">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-3 text-xs">
           <div className="flex items-center justify-between gap-2">
             <span className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
               <Scale className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
