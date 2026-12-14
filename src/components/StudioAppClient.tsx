@@ -68,6 +68,10 @@ const PersonalDossierPanel = dynamic(
   () => import("@/components/panels/PersonalDossierPanel").then((m) => m.PersonalDossierPanel),
   { loading: () => <PanelLoadingSkeleton /> }
 );
+const LivingChartLabPanel = dynamic(
+  () => import("@/components/panels/LivingChartLabPanel").then((m) => m.LivingChartLabPanel),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
 const BaziPanel = dynamic(
   () => import("@/components/panels/BaziPanel").then((m) => m.BaziPanel),
   { loading: () => <PanelLoadingSkeleton /> }
@@ -715,7 +719,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
     .slice(0, 4);
 
   const tierLabel = tier === "master" ? "Master" : tier === "pro" ? "Pro" : "免費版";
-  const inOverviewGroup = activeTab === "overview" || activeTab === "personal" || activeTab === "cross";
+  const inOverviewGroup = activeTab === "overview" || activeTab === "personal" || activeTab === "cross" || activeTab === "living-chart";
   const inUtilityGroup = activeTab === "kline" || activeTab === "timing" || activeTab === "tarot" || activeTab === "runes" || activeTab === "liuyao" || activeTab === "compat" || activeTab === "tools" || activeTab === "crystal" || activeTab === "bindrune" || activeTab === "naming";
   const activeTabMeta = DESKTOP_TABS.find((t) => t.key === activeTab);
 
@@ -1347,6 +1351,9 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                       onUpgradeClick={() => setShowPricing(true)}
                       onNavigate={handleNavigate}
                     />
+                  )}
+                  {activeTab === "living-chart" && (
+                    <LivingChartLabPanel analysis={analysis} />
                   )}
                   {activeTab === "cross" && (
                     <CrossVerificationPanel

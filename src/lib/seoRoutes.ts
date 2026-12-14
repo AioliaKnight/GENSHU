@@ -62,6 +62,18 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     changeFrequency: "weekly",
   },
   {
+    tab: "living-chart",
+    slug: "living-chart",
+    path: "/living-chart",
+    name: "計算命理・貝氏活盤",
+    title: "計算命理 × 現代心理學・貝氏活盤實驗室與 6D 行為向量校準",
+    description:
+      "結合東西十脈先天先驗與大五人格（OCEAN）現代心理計量，透過共軛貝氏更新、人生里程碑共振日誌與反事實決策沙盤，建立隨你演化的個人活盤。",
+    keywords: ["計算命理", "貝氏活盤", "大五人格校準", "十脈行為向量", "反事實決策沙盤", "天機玄樞"],
+    priority: 0.93,
+    changeFrequency: "weekly",
+  },
+  {
     tab: "bazi",
     slug: "bazi",
     path: "/bazi",

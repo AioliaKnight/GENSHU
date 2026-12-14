@@ -2024,12 +2024,12 @@ await test("47. Multi-Route SEO & Canonical Path Architecture (v7.7): 19 Static 
   } = await import("../src/lib/seoRoutes.ts");
 
   // 1) All 19 studio routes registered with unique slugs, paths, titles & descriptions
-  assert.equal(STUDIO_ROUTES.length, 19, "Must register all 19 studio routes");
-  assert.equal(MODULE_SLUGS.length, 18, "Must expose 18 non-root static module slugs");
+  assert.equal(STUDIO_ROUTES.length, 20, "Must register all 20 studio routes");
+  assert.equal(MODULE_SLUGS.length, 19, "Must expose 19 non-root static module slugs");
   const uniquePaths = new Set(STUDIO_ROUTES.map((r) => r.path));
   const uniqueTitles = new Set(STUDIO_ROUTES.map((r) => r.title));
-  assert.equal(uniquePaths.size, 19, "Every route must have a unique canonical path");
-  assert.equal(uniqueTitles.size, 19, "Every route must have a unique SEO title");
+  assert.equal(uniquePaths.size, 20, "Every route must have a unique canonical path");
+  assert.equal(uniqueTitles.size, 20, "Every route must have a unique SEO title");
   for (const r of STUDIO_ROUTES) {
     assert.ok(r.description.length >= 45 && r.description.length <= 165, `Route ${r.path} meta description length out of SEO range`);
     assert.ok(r.keywords.length >= 4, `Route ${r.path} must include >= 4 focused keywords`);
@@ -2110,6 +2110,69 @@ await test("48. GENSHU CIS v5.0: Official SVG Brand Kit, SVG Favicon, Per-Module
 
   const checkoutSrc = fs.readFileSync(path.join(process.cwd(), "src/app/api/checkout/route.ts"), "utf8");
   assert.ok(checkoutSrc.includes("深度覺察版 Pro") && checkoutSrc.includes("顧問旗艦版 Master"), "checkout API must use official CIS tier names");
+});
+
+await test("49. Next-Gen Computational Metaphysics Phase 1: 6D Prior Vector, Conjugate Bayesian Living-Chart, Softmax Weights & Anti-Barnum Audit", async () => {
+  const { runUnifiedAnalysis } = await import("../src/lib/engines/multiSystemEngine.ts");
+  const {
+    extractTenSystemPriorVector,
+    computeBayesianLivingChart,
+    computeAntiBarnumDiscriminability,
+    buildPhase1DecisionGuardrails,
+    BEHAVIOR_AXES,
+  } = await import("../src/lib/engines/computationalMetaphysicsEngine.ts");
+
+  const samples = [
+    { name: "甲子男", date: "1984-02-14", time: "08:30", gender: "male", city: "台北", longitude: 121.56, latitude: 25.03, targetYear: 2026 },
+    { name: "庚午女", date: "1990-07-22", time: "21:15", gender: "female", city: "台北", longitude: 121.56, latitude: 25.03, targetYear: 2026 },
+    { name: "丙寅男", date: "1986-11-05", time: "14:40", gender: "male", city: "高雄", longitude: 120.31, latitude: 22.62, targetYear: 2026 },
+    { name: "癸酉女", date: "1993-04-18", time: "03:20", gender: "female", city: "台中", longitude: 120.68, latitude: 24.14, targetYear: 2026 },
+    { name: "戊辰男", date: "1988-09-29", time: "18:55", gender: "male", city: "東京", longitude: 139.69, latitude: 35.68, targetYear: 2026 },
+    { name: "乙亥女", date: "1995-12-11", time: "11:05", gender: "female", city: "台北", longitude: 121.56, latitude: 25.03, targetYear: 2026 },
+  ];
+
+  const priors = samples.map((s) => extractTenSystemPriorVector(runUnifiedAnalysis(s)));
+  for (const pr of priors) {
+    assert.ok(pr.consensusScore >= 25 && pr.consensusScore <= 96, "Consensus score in valid range");
+    assert.equal(Object.keys(pr.vector).length, 6, "Must output 6D behavior vector");
+    for (const ax of BEHAVIOR_AXES) {
+      assert.ok(pr.vector[ax.id] >= 15 && pr.vector[ax.id] <= 92, `Axis ${ax.id} prior in valid range`);
+    }
+  }
+
+  // Anti-Barnum discriminability across 6 distinct birth charts
+  const audit = computeAntiBarnumDiscriminability(priors);
+  assert.equal(audit.sampleCount, 6);
+  assert.equal(audit.pairCount, 15);
+  assert.ok(audit.passed, `Anti-Barnum audit must pass (MAD=${audit.meanAbsoluteDivergence}, cosDist=${audit.meanCenteredCosineDistance})`);
+
+  // Conjugate Normal-Normal Bayesian update shrinks uncertainty & shifts posterior toward observation
+  const baseLiving = computeBayesianLivingChart(priors[0], {});
+  const calLiving = computeBayesianLivingChart(priors[0], {
+    psychometricSelfScores: { O: 88, C: 32, E: 82, A: 40, S: 75, R: 86 },
+    milestoneEvents: [
+      { id: "e1", year: 2023, title: "創業轉折", domain: "career", valence: 2, intensity: 5 },
+      { id: "e2", year: 2024, title: "財務回撤", domain: "wealth", valence: -1, intensity: 4 },
+    ],
+  });
+  assert.equal(baseLiving.calibrationStatus, "prior_only");
+  assert.equal(calLiving.calibrationStatus, "living_calibrated");
+  assert.ok(calLiving.overallConfidencePct > baseLiving.overallConfidencePct, "Calibrated posterior confidence must exceed prior-only");
+  assert.ok(calLiving.axes.O.posteriorStd < calLiving.axes.O.priorStd, "Posterior std must strictly decrease after observation");
+
+  // Softmax adapted weights must sum to ~1.0
+  const weightSum = calLiving.systemWeights.reduce((acc, s) => acc + s.adaptedWeight, 0);
+  assert.ok(Math.abs(weightSum - 1) < 0.02, `Softmax weights must sum to ~1.0 (got ${weightSum})`);
+
+  // Dual-clock counterfactual guardrail preview
+  const preview = buildPhase1DecisionGuardrails(calLiving, 35, "entrepreneurship");
+  assert.ok(preview.guardrails.length >= 3 && preview.cbtReframePrompt.includes("CBT"), "Must return CBT reframe & guardrails");
+
+  // Verify standalone /living-chart route & architecture spec doc exist
+  assert.ok(fs.existsSync(path.join(process.cwd(), "docs/COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md")), "Architecture spec doc must exist");
+  assert.ok(fs.existsSync(path.join(process.cwd(), "src/components/panels/LivingChartLabPanel.tsx")), "Standalone LivingChartLabPanel must exist");
+  const { getStudioRouteBySlug } = await import("../src/lib/seoRoutes.ts");
+  assert.equal(getStudioRouteBySlug("living-chart")?.tab, "living-chart", "/living-chart route must resolve to living-chart tab");
 });
 
 const failed = results.filter((r) => !r.ok);

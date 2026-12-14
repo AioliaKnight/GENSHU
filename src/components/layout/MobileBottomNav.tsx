@@ -5,6 +5,7 @@ import { scrollPageToTop } from "@/lib/urlSync";
 import React, { useEffect, useState } from "react";
 import { BrandEmblem } from "@/components/common/BrandEmblem";
 import {
+  Activity,
   ArrowRight,
   BookMarked,
   BookOpen,
@@ -36,6 +37,7 @@ export type TabKey =
   | "overview"
   | "personal"
   | "cross"
+  | "living-chart"
   | "bazi"
   | "ziwei"
   | "iching"
@@ -105,6 +107,13 @@ export const NAV_GROUPS: NavGroupConfig[] = [
         shortLabel: "專論",
         desc: "性格、事業、財富與關係六大白話專論",
         icon: UserCheck,
+      },
+      {
+        key: "living-chart",
+        label: "活盤實驗室",
+        shortLabel: "活盤",
+        desc: "計算命理 × 現代心理學・6D 向量與貝氏活盤校準",
+        icon: Activity,
       },
     ],
   },

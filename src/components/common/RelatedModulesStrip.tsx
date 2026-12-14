@@ -52,6 +52,17 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
       { target: "tarot", title: "偉特塔羅", badge: "當下覺察", reason: "針對眼前的單一事業或感情抉擇抽牌深探" },
     ],
   },
+  "living-chart": {
+    eyebrow: "活盤互參・由貝氏校準回到原典與時間軸",
+    comparisonTitle: "靜態先驗 × 動態活盤：校準完 6D 行為向量後，直接對照十脈原典與未來波段",
+    comparisonNote:
+      "活盤實驗室透過現代心理量表與里程碑日誌找出與你共振度最高的體系，並標記天性與後天落差；可點擊下方進入對應原典或檢視長期趨勢。",
+    links: [
+      { target: "cross", title: "東西論證", badge: "6×10 矩陣", reason: "核對十脈先天共識分數與東西體系分歧點" },
+      { target: "kline", title: "運勢 K 線", badge: "宏觀週期", reason: "對照雙軌時間場中的十年大運與流年節奏" },
+      { target: "personal", title: "人生專論", badge: "行動手冊", reason: "將活盤校準後的盲點護欄落實到六大生活領域" },
+    ],
+  },
   bazi: {
     eyebrow: "東方雙核互參・氣候結構 × 宮位人事",
     comparisonTitle: "八字 vs 紫微：八字看「五行強弱與大運氣候」，紫微看「十二宮人事細節」",
