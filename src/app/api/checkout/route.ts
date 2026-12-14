@@ -66,7 +66,7 @@ export async function POST(request: Request) {
       billingCycle,
       provider,
       checkoutUrl: null,
-      message: `已透過商業演示模式啟用「${tier === "master" ? "尊榮顧問版 Master" : "專業推演版 Pro"}」，正式上線時可直接串接 ${provider} 跳轉結帳頁。`,
+      message: `已透過商業演示模式啟用「${tier === "master" ? "顧問旗艦版 Master" : "深度覺察版 Pro"}」，正式上線時可直接串接 ${provider} 跳轉結帳頁。`,
     },
     { headers: rl.headers }
   );

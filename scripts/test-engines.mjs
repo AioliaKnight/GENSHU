@@ -2102,6 +2102,14 @@ await test("48. GENSHU CIS v5.0: Official SVG Brand Kit, SVG Favicon, Per-Module
   // Verify BRAND_CIS.md includes CIS v5.0 BI & Cross-platform sections
   const cisSrc = fs.readFileSync(path.join(process.cwd(), "BRAND_CIS.md"), "utf8");
   assert.ok(cisSrc.includes("CIS v5.0") && cisSrc.includes("BI 行為識別") && cisSrc.includes("genshu-lockup-yang.svg"), "BRAND_CIS.md must include CIS v5.0 BI & SVG asset guidelines");
+
+  // Verify PaywallGate & PricingModal CIS v5.0 alignment & zero-clipping layout
+  const paywallSrc = fs.readFileSync(path.join(process.cwd(), "src/components/common/PaywallGate.tsx"), "utf8");
+  assert.ok(paywallSrc.includes("BrandEmblem") && paywallSrc.includes("PRICING_PLANS"), "PaywallGate must use BrandEmblem & dynamic PRICING_PLANS");
+  assert.equal(paywallSrc.includes("max-h-[360px]"), false, "PaywallGate must not clip unlock card with fixed max-h-[360px]");
+
+  const checkoutSrc = fs.readFileSync(path.join(process.cwd(), "src/app/api/checkout/route.ts"), "utf8");
+  assert.ok(checkoutSrc.includes("深度覺察版 Pro") && checkoutSrc.includes("顧問旗艦版 Master"), "checkout API must use official CIS tier names");
 });
 
 const failed = results.filter((r) => !r.ok);

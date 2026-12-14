@@ -4,10 +4,13 @@ import React from "react";
 import {
   getRequiredTier,
   hasFeatureAccess,
+  isPaywallEnforced,
+  PRICING_PLANS,
   type PlanTier,
   type PremiumFeatureKey,
 } from "@/lib/entitlements";
-import { Crown, Lock, ShieldCheck, Sparkles } from "lucide-react";
+import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import { ArrowRight, CheckCircle2, Crown, Lock, ShieldCheck } from "lucide-react";
 
 interface PaywallGateProps {
   tier: PlanTier;
@@ -19,6 +22,14 @@ interface PaywallGateProps {
   children: React.ReactNode;
 }
 
+/**
+ * GENSHU CIS v5.0 — Song-Edition Archival Scroll Seal Gate
+ *
+ * Replaces cramped absolute overlays with a two-part natural flow:
+ * 1. A controlled top mist-veil peek window (never clips the unlock card regardless of content height).
+ * 2. A full-flow archival unlock folio with official BrandEmblem, dynamic PRICING_PLANS copy,
+ *    and serene Song Ru-Ware Celadon / Tea-Gold visual hierarchy.
+ */
 export function PaywallGate({
   tier,
   feature,
@@ -34,59 +45,135 @@ export function PaywallGate({
 
   const reqTier = getRequiredTier(feature);
   const isMasterOnly = reqTier === "master";
+  const targetPlan = PRICING_PLANS.find((p) => p.tier === reqTier) ?? PRICING_PLANS[1];
+  const monthlyFromYearly = Math.round(targetPlan.yearlyPriceTwd / 12);
+  const enforced = isPaywallEnforced();
 
   return (
     <div className="relative rounded-2xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-card)]">
-      {/* Blurred authentic content peek */}
-      <div className="pointer-events-none select-none blur-[5px] opacity-45 max-h-[360px] overflow-hidden">
-        {children}
+      {/* 1. Controlled Top Archival Peek Window — reveals genuine structure without muddy blur */}
+      <div
+        aria-hidden="true"
+        className="relative h-[132px] sm:h-[164px] overflow-hidden select-none pointer-events-none"
+      >
+        <div className="opacity-55 blur-[2.5px] scale-[0.995] origin-top">
+          {children}
+        </div>
+        {/* Multi-stop Xuan Paper / Pine-Soot seamless mist dissolve */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, color-mix(in srgb, var(--bg-card) 12%, transparent) 0%, color-mix(in srgb, var(--bg-card) 62%, transparent) 48%, var(--bg-card) 96%)",
+          }}
+        />
+        {/* Subtle Song-edition corner seal tag */}
+        <div className="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--bg-card)]/92 border border-[var(--border-strong)] text-[10.5px] font-semibold text-[var(--text-secondary)]">
+          {isMasterOnly ? (
+            <Crown className="w-3 h-3 tone-gold" />
+          ) : (
+            <Lock className="w-3 h-3 tone-brand" />
+          )}
+          <span>{isMasterOnly ? "封緘專卷 · Master" : "封緘專卷 · Pro"}</span>
+        </div>
       </div>
 
-      {/* Luxury Classical Unlock Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-page)] via-[var(--bg-page)]/92 to-[var(--bg-page)]/55 flex items-center justify-center p-4 sm:p-6">
-        <div className="antique-frame max-w-lg w-full rounded-xl p-5 sm:p-6 text-center space-y-3.5 ">
-          <div className="flex items-center justify-center gap-2">
-            <span className="w-9 h-9 rounded-xl seal-stamp inline-flex items-center justify-center ">
-              {isMasterOnly ? <Crown className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
-            </span>
-            <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isMasterOnly ? "pill-cinnabar" : "pill-gold"}`}>
-              {isMasterOnly ? "Master 尊榮顧問版獨家專卷" : "Pro 專業推演版深度解析"}
-            </span>
-          </div>
+      {/* 2. Natural-Flow Archival Unlock Folio (never clipped on mobile or short panels) */}
+      <div className="relative z-10 -mt-5 px-4 sm:px-6 pb-5 sm:pb-6">
+        <div className="relative antique-frame archival-corner-frame rounded-xl p-5 sm:p-6 overflow-hidden">
+          <CelestialArchivalBackdrop align="right" motif="sumi" />
 
-          <div className="space-y-1">
-            <h4 className="font-serif-editorial text-base sm:text-lg font-bold tracking-wide">
-              {title}
-            </h4>
-            <p className="text-xs text-[var(--text-muted)] leading-relaxed">{description}</p>
-          </div>
+          <div className="relative z-10 space-y-4">
+            {/* Header Row: Official Enso-Taiji BrandEmblem + Tier Identity */}
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div className="flex items-start gap-3 min-w-0">
+                <BrandEmblem
+                  size={38}
+                  variant={isMasterOnly ? "gold" : "seal"}
+                  className="mt-0.5"
+                />
+                <div className="space-y-1 min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span
+                      className={`text-[10.5px] font-bold px-2.5 py-0.5 rounded-md ${
+                        isMasterOnly ? "pill-gold" : "tag-slip"
+                      }`}
+                    >
+                      {targetPlan.name}
+                    </span>
+                    {!enforced && (
+                      <span className="text-[10.5px] font-semibold px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)]">
+                        開放體驗期・免費預覽
+                      </span>
+                    )}
+                  </div>
+                  <h4 className="font-serif-editorial text-base sm:text-lg font-bold tracking-[0.04em] text-[var(--text-main)] leading-snug">
+                    {title}
+                  </h4>
+                  <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed max-w-2xl">
+                    {description}
+                  </p>
+                </div>
+              </div>
 
-          <ul className="text-left text-xs space-y-1.5 surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)]">
-            {bullets.map((b, i) => (
-              <li key={i} className="flex items-start gap-2">
-                <Sparkles className="w-3.5 h-3.5 tone-gold shrink-0 mt-0.5" />
-                <span className="leading-relaxed">{b}</span>
-              </li>
-            ))}
-          </ul>
+              {/* Price Anchor Badge */}
+              <div className="shrink-0 sm:text-right pl-12 sm:pl-0">
+                <div className="font-mono text-base sm:text-lg font-bold text-[var(--text-main)]">
+                  NT$ {monthlyFromYearly}
+                  <span className="text-[11px] font-sans font-normal text-[var(--text-muted)]">
+                    {" "}
+                    / 月起
+                  </span>
+                </div>
+                <div className="text-[10.5px] text-[var(--text-muted)]">
+                  年繳現省 30% · 無綁約
+                </div>
+              </div>
+            </div>
 
-          <div className="space-y-2 pt-0.5">
-            <button
-              type="button"
-              onClick={onUpgradeClick}
-              className="w-full py-2.5 px-4 rounded-xl btn-imperial font-bold text-sm cursor-pointer active:scale-[0.98]"
-            >
-              {isMasterOnly ? "升級 Master 解鎖尊榮專卷 ✦" : "升級 Pro 解鎖深度全卷（NT$ 208/月起）✦"}
-            </button>
-            <div className="flex items-center justify-center gap-3 text-[10.5px] text-[var(--text-muted)]">
-              <span className="inline-flex items-center gap-1">
-                <ShieldCheck className="w-3 h-3 tone-jade" />
-                本機隱私加密
-              </span>
-              <span>·</span>
-              <span>隨時可取消</span>
-              <span>·</span>
-              <span>支援信用卡 / LINE Pay / USDT</span>
+            {/* Scannable 2-Column Unlock Highlights */}
+            {bullets.length > 0 && (
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 reading-well rounded-xl p-3.5 border border-[var(--border-subtle)] text-xs text-[var(--text-secondary)]">
+                {bullets.map((b, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <CheckCircle2
+                      className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
+                        isMasterOnly ? "tone-gold" : "tone-brand"
+                      }`}
+                    />
+                    <span className="leading-relaxed">{b}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {/* Action & Trust Footer */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-0.5">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[var(--text-muted)]">
+                <span className="inline-flex items-center gap-1">
+                  <ShieldCheck className="w-3.5 h-3.5 tone-brand" />
+                  生辰資料本機私密保存
+                </span>
+                <span>·</span>
+                <span>隨時可取消</span>
+                <span>·</span>
+                <span>支援信用卡 / LINE Pay / Apple Pay</span>
+              </div>
+
+              <button
+                type="button"
+                onClick={onUpgradeClick}
+                className="shrink-0 py-2.5 px-5 rounded-xl btn-imperial font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
+              >
+                <span>
+                  {enforced
+                    ? isMasterOnly
+                      ? `升級 ${targetPlan.name}`
+                      : `解鎖 ${targetPlan.name}`
+                    : `立即預覽 ${targetPlan.name}`}
+                </span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
         </div>
