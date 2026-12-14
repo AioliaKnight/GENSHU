@@ -211,7 +211,7 @@ export function LivingChartMarketingLanding({
           <div className="lg:col-span-7 space-y-5">
             <div className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-semibold text-[var(--accent-brand)] border-[var(--accent-brand)]/35 bg-[var(--accent-brand)]/8">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>NS-CM v7.0・可證偽、會陪你一起長大的人生導航儀</span>
+              <span>NS-CM v8.0・可證偽、有信賴區間保證的人生導航儀</span>
             </div>
 
             <h2 className="font-serif text-2xl sm:text-3xl lg:text-[34px] font-bold leading-[1.28] text-[var(--text-main)] tracking-tight">
@@ -243,7 +243,7 @@ export function LivingChartMarketingLanding({
                 }}
               >
                 <BookOpen className="h-4 w-4" />
-                <span>讀懂 NS-CM v7.0 理論白皮書</span>
+                <span>讀懂 NS-CM v8.0 理論白皮書</span>
               </button>
             </div>
 
@@ -302,7 +302,7 @@ export function LivingChartMarketingLanding({
                 <div className="rounded-xl bg-[var(--accent-brand)]/8 border border-[var(--accent-brand)]/25 p-3.5 flex items-center justify-between gap-3">
                   <div>
                     <div className="text-[11px] text-[var(--accent-brand)] font-semibold">
-                      NS-CM v7.0 主動推論行動配比
+                      NS-CM v8.0 主動推論行動配比
                     </div>
                     <div className="text-xs font-semibold text-[var(--text-main)] mt-0.5">
                       {aiCompass.postureBadge}（個人槓桿 {aiCompass.causalDecomposition.personalLeveragePct}%）
@@ -377,7 +377,7 @@ export function LivingChartMarketingLanding({
       <section className="space-y-3.5">
         <div className="space-y-1">
           <span className="text-xs font-semibold text-[var(--accent-gold)]">
-            NS-CM v7.0 六大核心能力・四大工作區一次看懂
+            NS-CM v8.0 核心能力・四大工作區 18 模組一次看懂
           </span>
           <h3 className="font-serif text-xl font-bold text-[var(--text-main)]">
             把最前沿的心理計量、主動推論與因果驗證，藏在最直覺的六個日常問題背後
@@ -1204,6 +1204,16 @@ export function LivingChartTheoryWhitepaper({
       science:
         "借鏡 pymdp 主動推論預期自由能（Epistemic vs. Pragmatic 配比）、DoWhy 反事實因果與安慰劑反駁檢驗、Graphiti 雙時序生命軌跡，以及 jyotish-engine 凍結預言驗證機制（FNV-1a 指紋 + Brier Score / BSS）。",
     },
+    {
+      badge: "理論 09・自適應保形預測 × 線上相變偵測 × 個人化多臂賭博機 × 6D 樞紐網路（v8.0）",
+      humanTitle: "給出有數學覆蓋率保證的誤差帶，並學會哪個微行動對你最有效",
+      metaphor:
+        "像高階航電儀表：不只報出預計抵達時間，還誠實畫出 90% 誤差範圍；偵測到氣流換檔就立刻提醒，同時記住每次遇到逆風時哪套操作讓你最快回穩。",
+      problem:
+        "傳統建議給單點分數卻不給誤差保證、難以分辨單日情緒雜訊與結構相變，而且對所有人都開同一套通用建議。",
+      science:
+        "吸收 scikit-learn-contrib/MAPIE 自適應保形預測（ACI）、online-ml/river Page-Hinkley 與 ADWIN 線上相變檢驗、fidelity/mabwiser Contextual UCB1 個人化微行動賭博機，以及 bootnet/easybgm 正則化 6D 心理網路預期影響力（Expected Influence）。",
+    },
   ];
 
   return (
@@ -1211,13 +1221,13 @@ export function LivingChartTheoryWhitepaper({
       <section className="rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-6 sm:p-7 space-y-3">
         <div className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--accent-brand)]">
           <Compass className="h-4 w-4" />
-          <span>NS-CM v7.0 白皮書・用白話讀懂《活盤實驗室》背後的八大理論支柱</span>
+          <span>NS-CM v8.0 白皮書・用白話讀懂《活盤實驗室》背後的九大理論支柱</span>
         </div>
         <h2 className="font-serif text-2xl font-bold text-[var(--text-main)]">
           既有千年古典的深度，也有現代科學的克制與誠實
         </h2>
         <p className="text-sm leading-relaxed text-[var(--text-muted)] max-w-3xl">
-          我們相信優秀的命理工具能讓人「越來越清醒、越有選擇權」，同時接受真實生活數據的檢驗。以下用最直白的生活比喻，帶你認識 NS-CM v7.0 五層閉環架構背後的八大理論與開源演算法基準（目前引擎版本：{LAB_ENGINE_VERSION}）。
+          我們相信優秀的命理工具能讓人「越來越清醒、越有選擇權」，同時接受真實生活數據的檢驗。以下用最直白的生活比喻，帶你認識 NS-CM v8.0 閉環決策架構背後的九大理論與開源演算法基準（目前引擎版本：{LAB_ENGINE_VERSION}）。
         </p>
       </section>
 
@@ -1258,7 +1268,7 @@ export function LivingChartTheoryWhitepaper({
           開源學術標竿與 Clean-Room 獨立研發聲明
         </h3>
         <p className="text-xs leading-relaxed text-[var(--text-muted)]">
-          本實驗室廣泛汲取國際開源社群的理論與驗證範式——包含確定性術數與差分驗證（openfate-ai/bazi-engine、yaomancy/liuyao-engine、perfhelf/bigfishmarquis-qimen、shani8dev/jyotish-engine、6tail/tyme4ts、cosinekitty/astronomy、iztro、bazi-pro）、神經符號推理（PyReason、LemmaLog）、實證心理計量與個人動態（IPIP-FFM 60.3 萬筆實證、HEXACO、Schwartz Values、bootnet、mirt/catsim、ctsem、idiographic、CircadiPy）、以及主動推論與因果記憶（pymdp、DoWhy、Graphiti）。針對具 AGPL 或 NC 限制之學術專案，我們嚴格僅參考公開數學原理並於本專案內部以 MIT TypeScript 獨立重寫（Clean-Room Implementation）。
+          本實驗室廣泛汲取國際開源社群的理論與驗證範式——包含確定性術數與差分驗證（openfate-ai/bazi-engine、yaomancy/liuyao-engine、perfhelf/bigfishmarquis-qimen、shani8dev/jyotish-engine、6tail/tyme4ts、cosinekitty/astronomy、iztro、bazi-pro）、神經符號推理（PyReason、LemmaLog）、實證心理計量與個人動態（IPIP-FFM 60.3 萬筆實證、HEXACO、Schwartz Values、bootnet、mirt/catsim、ctsem、idiographic、CircadiPy）、主動推論與因果記憶（pymdp、DoWhy、Graphiti），以及保形預測、線上相變與個人化決策（MAPIE、river、ruptures、MABWiser、easybgm）。針對具 AGPL 或 NC 限制之學術專案，我們嚴格僅參考公開數學原理並於本專案內部以 MIT TypeScript 獨立重寫（Clean-Room Implementation）。
         </p>
         <div className="pt-1">
           <button

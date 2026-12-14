@@ -198,6 +198,13 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
         title: "結構因果決策沙盤（ATE 護欄 × 翻轉門檻）",
         badge: "v8.3",
       },
+      {
+        id: "nscm-v8",
+        anchorId: "lab-mod-nscm-v8",
+        shortLabel: "v8.0 保形與樞紐",
+        title: "保形信賴區間 × 線上相變 × 個人化微行動 × 6D 樞紐網路",
+        badge: "v9.9",
+      },
     ],
   },
 ];
@@ -223,7 +230,7 @@ const PRIMARY_TABS: Array<{
   { id: "pulse", code: "01", label: "每日脈搏", shortLabel: "脈搏", count: 3, icon: HeartPulse },
   { id: "checkup", code: "02", label: "命盤與狀態", shortLabel: "體檢", count: 4, icon: Activity },
   { id: "explore", code: "03", label: "人生決策艙", shortLabel: "決策", count: 6, icon: Rocket },
-  { id: "radar", code: "04", label: "6D 活盤沙盤", shortLabel: "活盤", count: 4, icon: Radar },
+  { id: "radar", code: "04", label: "6D 活盤沙盤", shortLabel: "活盤", count: 5, icon: Radar },
 ];
 
 export function LivingChartWorkspaceNav({
@@ -327,7 +334,7 @@ export function LivingChartWorkspaceNav({
               }`}
             >
               {showDirectory ? <X className="h-3.5 w-3.5" /> : <LayoutGrid className="h-3.5 w-3.5" />}
-              <span>全站功能地圖（17）</span>
+              <span>全站功能地圖（18）</span>
             </button>
             <button
               type="button"

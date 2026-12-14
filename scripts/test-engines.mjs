@@ -2548,6 +2548,93 @@ await test("55. NS-CM v7.0 (v8.9) IRT-EMA + Active Inference + Frozen-Forecast L
   assert.ok(cal.brierScore !== null && cal.brierScore >= 0 && cal.brierScore <= 1, "Brier score must be in [0, 1]");
 });
 
+
+// Test #56: NS-CM v8.0 (v9.9) — Adaptive Conformal Prediction (MAPIE), Page-Hinkley/ADWIN Changepoint (river), Contextual Action Bandit (MABWiser) & 6D Keystone Network (bootnet)
+await test("56. NS-CM v8.0 (v9.9) Conformal ACI + Page-Hinkley CPD + Contextual UCB1 Bandit + 6D Keystone Network", async () => {
+  const { runUnifiedAnalysis } = await import("../src/lib/engines/multiSystemEngine.ts");
+  const {
+    extractTenSystemPriorVector,
+    computeBayesianLivingChart,
+  } = await import("../src/lib/engines/computationalMetaphysicsEngine.ts");
+  const {
+    computeConformalForecastBand,
+    detectLifeRegimeChangepoints,
+    createEmptyBanditState,
+    recordBanditFeedback,
+    recommendContextualBanditAction,
+    computeSixDimKeystoneNetwork,
+  } = await import("../src/lib/engines/nsCmV8DecisionEngine.ts");
+
+  const analysis = runUnifiedAnalysis({
+    date: "1988-09-29",
+    time: "18:55",
+    gender: "male",
+    city: "台北",
+    longitude: 121.56,
+    latitude: 25.03,
+    targetYear: 2026,
+  });
+  const living = computeBayesianLivingChart(extractTenSystemPriorVector(analysis), {});
+
+  // 1) Adaptive Conformal Prediction (cold-start vs empirical ACI & monotonicity)
+  const coldBand = computeConformalForecastBand(living, [], [], 0.1);
+  assert.equal(coldBand.mode, "prior_bootstrap");
+  assert.ok(coldBand.lowerBound <= coldBand.pointEstimate && coldBand.pointEstimate <= coldBand.upperBound, "Point estimate must lie inside conformal bounds");
+
+  const steadyEma = Array.from({ length: 8 }, (_, i) => ({
+    dateKey: `2026-12-${String(i + 1).padStart(2, "0")}`,
+    questionId: `ema_0${i + 1}`,
+    axis: "E",
+    score: i < 4 ? 3 : 4,
+    answeredAt: `2026-12-${String(i + 1).padStart(2, "0")}T12:00:00Z`,
+  }));
+  const emp90 = computeConformalForecastBand(living, steadyEma, [], 0.1);
+  const emp75 = computeConformalForecastBand(living, steadyEma, [], 0.25);
+  assert.equal(emp90.mode, "empirical_aci");
+  assert.equal(emp90.calibrationCount, 8);
+  assert.ok(emp90.halfWidth >= emp75.halfWidth, `90% conformal half-width (${emp90.halfWidth}) must be >= 75% half-width (${emp75.halfWidth})`);
+
+  // 2) Online Changepoint Detection (synthetic upward step shift must trigger Page-Hinkley / ADWIN)
+  const stepShiftEma = [
+    { dateKey: "2026-12-01", questionId: "ema_01", axis: "E", score: 1, answeredAt: "2026-12-01T12:00:00Z" },
+    { dateKey: "2026-12-02", questionId: "ema_02", axis: "S", score: 1, answeredAt: "2026-12-02T12:00:00Z" },
+    { dateKey: "2026-12-03", questionId: "ema_03", axis: "C", score: 1, answeredAt: "2026-12-03T12:00:00Z" },
+    { dateKey: "2026-12-04", questionId: "ema_04", axis: "O", score: 5, answeredAt: "2026-12-04T12:00:00Z" },
+    { dateKey: "2026-12-05", questionId: "ema_05", axis: "E", score: 5, answeredAt: "2026-12-05T12:00:00Z" },
+    { dateKey: "2026-12-06", questionId: "ema_06", axis: "S", score: 5, answeredAt: "2026-12-06T12:00:00Z" },
+    { dateKey: "2026-12-07", questionId: "ema_07", axis: "R", score: 5, answeredAt: "2026-12-07T12:00:00Z" },
+  ];
+  const cpdShift = detectLifeRegimeChangepoints(analysis, stepShiftEma);
+  assert.equal(cpdShift.emaShiftDetected, true, "Sharp step change (1->5) must trigger Page-Hinkley/ADWIN changepoint");
+  assert.equal(cpdShift.emaShiftDirection, "upward");
+  assert.ok(cpdShift.emaShiftDateKey !== null, "Detected changepoint must carry dateKey");
+
+  // 3) Contextual Multi-Armed Action Bandit (feedback must lift posterior success rate)
+  let store = createEmptyBanditState();
+  const initialRec = recommendContextualBanditAction(analysis, living.posteriorVector, store);
+  assert.equal(initialRec.arms.length, 5, "Bandit must evaluate 5 micro-intervention arms");
+  assert.equal(initialRec.arms.filter((a) => a.isTopPick).length, 1, "Exactly 1 arm must be marked isTopPick");
+
+  const targetArmId = initialRec.arms[initialRec.arms.length - 1].armId;
+  const beforePct = initialRec.arms.find((a) => a.armId === targetArmId).posteriorSuccessPct;
+  for (let k = 0; k < 5; k++) {
+    store = recordBanditFeedback(store, initialRec.contextRegime, targetArmId, true);
+  }
+  const afterRec = recommendContextualBanditAction(analysis, living.posteriorVector, store);
+  const afterPct = afterRec.arms.find((a) => a.armId === targetArmId).posteriorSuccessPct;
+  assert.ok(afterPct > beforePct, `5 positive feedbacks must lift posterior success rate (${beforePct}% -> ${afterPct}%)`);
+
+  // 4) 6D Psychological Network & Expected-Influence Centrality
+  const net = computeSixDimKeystoneNetwork(living);
+  assert.equal(net.nodes.length, 6, "Network must contain all 6 Living-Chart axes");
+  assert.equal(net.nodes.filter((n) => n.isKeystone).length, 1, "Exactly 1 axis must be the Keystone Leverage Axis");
+  assert.ok(net.edges.length >= 4, "Regularized 6D network must preserve >= 4 meaningful partial-correlation edges");
+  assert.equal(net.nodes[0].axisId, net.keystoneNode.axisId, "Nodes must be sorted descending by Expected Influence");
+
+  const docSrc = fs.readFileSync(path.join(process.cwd(), "docs/COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md"), "utf8");
+  assert.ok(docSrc.includes("NS-CM v8.0") && docSrc.includes("MAPIE") && docSrc.includes("mabwiser"), "Architecture doc must document NS-CM v8.0 GitHub references");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

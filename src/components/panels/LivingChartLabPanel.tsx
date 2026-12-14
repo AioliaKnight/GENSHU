@@ -39,6 +39,7 @@ import { LivingChartStartupFeaturesStage } from "@/components/panels/LivingChart
 import { DailyPulsePwaWidget } from "@/components/panels/DailyPulsePwaWidget";
 import { SolarTermPixelAndInertiaCard } from "@/components/panels/SolarTermPixelAndInertiaCard";
 import { ForecastAuditLedgerCard } from "@/components/panels/ForecastAuditLedgerCard";
+import { NsCmV8IntelligenceCard } from "@/components/panels/NsCmV8IntelligenceCard";
 import {
   LabPillarFooterNav,
   LabPillarJumpBar,
@@ -509,7 +510,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
   const statusLabel =
     living.calibrationStatus === "living_calibrated"
-      ? "NS-CM v7.0 活盤雙重校準完成"
+      ? "NS-CM v8.0 活盤雙重校準完成"
       : living.calibrationStatus === "psychometric_calibrated"
         ? "已套用真實觀測校準"
         : "先天十脈先驗模式";
@@ -543,7 +544,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         }
         meta={
           <span className="tier-meta-item">
-            NS-CM v7.0 · {LIVING_CHART_INSTRUMENT_VERSION}
+            NS-CM v8.0 · {LIVING_CHART_INSTRUMENT_VERSION}
           </span>
         }
       />
@@ -1341,6 +1342,10 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           </ul>
         </div>
       </section>
+
+      {/* Section 5: NS-CM v8.0 Conformal Prediction, Online Changepoint, Contextual Bandit & 6D Keystone Network */}
+      <NsCmV8IntelligenceCard analysis={analysis} living={living} />
+
           <LabPillarFooterNav currentTab="radar" onSelectTab={handleSelectTab} />
         </div>
       )}

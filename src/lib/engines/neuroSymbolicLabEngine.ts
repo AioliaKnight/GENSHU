@@ -24,7 +24,7 @@ import {
   type MoralFoundationArchetype,
 } from "@/lib/data/anthropologyPsychMetaphysicsDb";
 
-export const LAB_ENGINE_VERSION = "NS-CM-v7.0-active-inference-causal";
+export const LAB_ENGINE_VERSION = "NS-CM-v8.0-conformal-cpd-bandit-network";
 
 export interface ProvenanceNode {
   id: string;

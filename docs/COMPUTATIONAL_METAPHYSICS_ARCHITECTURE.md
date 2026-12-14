@@ -161,3 +161,36 @@ $$A = \sqrt{\beta^2 + \gamma^2}, \qquad \phi = \text{atan2}(\gamma, \beta) \bmod
   - **歲運（中運）**依「天干五合化氣」定運：`甲己化土、乙庚化金、丙辛化水、丁壬化木、戊癸化火`，陽干為太過、陰干為不及；故「丙」年定為 **水運太過**。
   - **六氣（司天／在泉）**依地支定氣：`子午少陰君火司天，陽明燥金在泉`。
   - 兩者合參下，**2026 丙午年呈現「司天君火在上（外熱）、歲運寒水在中（內寒）」之水火激盪節律**，上半年外顯熱度高、底層又伴隨冷靜收斂與暗流波動。
+
+
+---
+
+## 12. NS-CM v8.0 決策智能升級規格（v9.9 實驗階段）
+
+本節延續「算析分離、嚴格隔離於 `/living-chart`、零侵入經典十脈引擎」原則，整合 4 個經過社群大規模驗證之開源統計與決策框架，以 Clean-Room MIT 純 TypeScript 落地於 `src/lib/engines/nsCmV8DecisionEngine.ts` 與 `src/components/panels/NsCmV8IntelligenceCard.tsx`，將活盤實驗室由「靜態校準與回測」推進至「**有覆蓋率保證的線上自適應決策閉環**」。
+
+### 12.1 新增開源基準對照表（NS-CM v8.0）
+
+| 領域 | 參考 GitHub 專案 | 核心數學與演算法範式 | 本專案 Clean-Room MIT 落地函式 |
+| :--- | :--- | :--- | :--- |
+| **自適應保形預測（ACI）** | [`scikit-learn-contrib/MAPIE`](https://github.com/scikit-learn-contrib/MAPIE) / [`valeman/pyconformal`](https://github.com/valeman/pyconformal) | 無分佈假設之有限樣本信賴區間（Split Conformal + Gibbs & Candès ACI 動態更新 $\alpha_t$） | `computeConformalForecastBand()`（`CP-ACI-01`） |
+| **線上相變與拐點偵測** | [`online-ml/river`](https://github.com/online-ml/river) / [`centre-borelli/ruptures`](https://github.com/centre-borelli/ruptures) / [`AllanDBB/online-cpd-pipeline`](https://github.com/AllanDBB/online-cpd-pipeline) | 串流 Page-Hinkley 累積和漂移檢驗 + ADWIN 滑動視窗 Hoeffding 切分 | `detectLifeRegimeChangepoints()`（`CPD-PH-02`） |
+| **情境多臂賭博機（Bandit）** | [`fidelity/mabwiser`](https://github.com/fidelity/mabwiser) | Contextual UCB1 + Beta-Bernoulli 個人化微行動線上學習 | `recommendContextualBanditAction()` / `recordBanditFeedback()`（`MAB-UCB-03`） |
+| **貝氏心理網路中心性** | [`SachaEpskamp/bootnet`](https://github.com/SachaEpskamp/bootnet) / [`KarolineHuth/easybgm`](https://github.com/cran/easybgm) | 正則化偏相關心理網路（L1 軟門檻）與有符號預期影響力（Expected Influence） | `computeSixDimKeystoneNetwork()`（`NET-EI-04`） |
+
+### 12.2 四大核心數學規格
+
+1. **自適應保形預測區間（`CP-ACI-01`）**：
+   - 收集每日脈搏（EMA）與凍結預言帳本（Frozen-Forecast Ledger）之非一致性殘差 $r_t = |y_t - \hat{y}_t|$。
+   - 以 Split Conformal 分位數 $q_{1-\alpha_t} = \text{Quantile}\bigl(\frac{\lceil (n+1)(1-\alpha_t)\rceil}{n}, \{r_i\}\bigr)$ 建構有限樣本保證區間 $[\hat{y} - q, \hat{y} + q]$。
+   - 針對個人情緒與流年之非平穩（Non-Exchangeable）特性，依 ACI 規則迭代更新 $\alpha_{t+1} = \text{clamp}\bigl(\alpha_t + \gamma(\alpha - \mathbf{1}[r_t > q_{1-\alpha_t}]), 0.02, 0.35\bigr)$；一旦檢出節律飄移，自動展寬區間並標註「節律飄移・區間已自動加寬」。
+2. **線上相變與大運拐點對照（`CPD-PH-02`）**：
+   - 雙邊 Page-Hinkley 統計量追蹤每日脈搏累積偏移：$U_T^+ = \sum_{t=1}^T (x_t - \bar{x}_T - \delta)$，當 $U_T^+ - \min_{k \le T} U_k^+ > \lambda$ 或反向統計量突破 $\lambda$ 時觸發結構相變警示。
+   - 輔以 ADWIN 切分視窗檢驗，並同步掃描手繪人生曲線與八字十年大運斜率，標定「體感與大運同向抬升／轉折」或「體感與大運反向分化」之關鍵年齡節點。
+3. **情境多臂賭博機個人化處方（`MAB-UCB-03`）**：
+   - 依當下 Dempster-Shafer 衝突質量 $K$ 與主動推論配比，將狀態分類為三種情境 $c \in \{\text{順風推進窗}, \text{穩態深耕窗}, \text{高張力防禦窗}\}$。
+   - 在 5 項具體微行動臂（深度獨處、節律體能降載、結構化覆盤、關鍵夥伴對齊、低風險小步實驗）中，以共軛 Beta 後驗均值結合 Contextual UCB1 探索加權：
+     $$\text{UCB}_a(c) = \frac{\alpha_{0,a,c} + S_{a,c}}{\alpha_{0,a,c} + \beta_{0,a,c} + N_{a,c}} + c_{\text{exp}}\sqrt{\frac{\ln(N_c + 2)}{N_{a,c} + 1}}$$
+   - 使用者一鍵點選「有效／無感」即即時更新本機 `localStorage`（`genshu_nscm_v8_bandit_v1`），實現真正「越用越懂個人體質」的 N=1 線上學習。
+4. **六維心理網路預期影響力（`NET-EI-04`）**：
+   - 對六維活盤後驗向量（`O, C, E, A, S, R`）建構 L1 軟門檻正則化偏相關網路，計算各軸有符號預期影響力 $\text{EI}_i = \sum_{j \neq i} w_{ij}$，精準鎖定 1 個「最高槓桿樞紐軸（Keystone Axis）」與最強負向拉扯瓶頸邊（Bottleneck Edge），避免同時要求使用者一次改六件事。
