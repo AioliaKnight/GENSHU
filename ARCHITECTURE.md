@@ -102,7 +102,6 @@ flowchart TB
 | `/api/mcp` | `GET/POST` | **核心啟用** | MCP `2026-07-28` JSON-RPC 2.0 開發者與生態端點（6 大工具） |
 | `/api/health` | `GET` | **核心啟用** | 系統健康檢查，回報品牌識別、47 座典籍數與引擎狀態 |
 | `/api/checkout` | `POST` | **商業擴充** | Free / Pro / Master 訂閱結帳骨架（Stripe / ECPay / Binance Pay） |
-| `/api/consult` | `POST` | **計畫下線** | 原天機問事／LLM 端點，列為商業 Phase 1 暫時移除項目 |
 
 ---
 
@@ -111,15 +110,16 @@ flowchart TB
 - **本機隱私金庫**：`storage.ts` + `vaultDB.ts`（`IndexedDB` + `localStorage` + `BroadcastChannel` 跨分頁同步），生辰資料預設留存於用戶裝置。
 - **程式碼分割與零靜態典籍打包**：所有 19 頁面板與重型 3D／Canvas 工坊皆採 `next/dynamic(..., { ssr: false })`；`GlossaryModal` 全面按需請求 `/api/kb`。
 - **品質驗證閘門（`npm run verify`）**：
-  1. `npm run kb:audit`：驗證 **47 座離線古典資料庫（1,517.2 KB / 23,071 行）** 完整度。
-  2. `npm run test:engines`：執行 **42 項確定性回歸測試**（含反宿命論 #23、6 層 19 頁互斥導覽 #28、CIS v4.0 跨檔色票同步 #35）。
-  3. `npm run typecheck` + `npm run build`：TypeScript 嚴格檢查與全 14 路由 Next.js 正式建置。
+  1. `npm run kb:audit`：驗證 **47 座離線古典資料庫（1,543.5 KB / 23,599 行）** 完整度。
+  2. `npm run test:engines`：執行 **47 項確定性回歸測試**（含 API 防護 `apiGuard` #46、19 條靜態 SSG 多路由 SEO #47）。
+  3. `npm run typecheck` + `npm run build`：TypeScript 嚴格檢查與全 31 路由（含 19 條 SSG 標準頁面與 8 支防護 API）正式建置。
 
 ---
 
 ## 6. 商業化工程路線圖（Engineering Roadmap）
 
 - [x] **Milestone 1（已完成）**：6 層 19 頁架構、47 座原典庫、42 項自動化測試、CIS v4.0 全站視覺統一與雙欄符印物理材質工坊。
-- [ ] **Milestone 2（商業 Phase 1）**：正式移除前端「天機問事」入口與 `/api/consult` LLM 依賴；完善 `entitlements.ts` 的 Free / Pro / Master 精準區塊解鎖牆與 Threads 分享卡優化。
+- [x] **Milestone 2（已完成，v7.6–v7.7）**：已正式移除前端「天機問事」入口與 `/api/consult` 外部 LLM 依賴；全站 8 支 API 接入 `apiGuard` 限流與驗證；19 模組升級為靜態預渲染（SSG）多路由 SEO 架構。
+- [ ] **Milestone 2.5（全平台演進規劃詳見 [`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`](./docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)）**：導入 Supabase Auth（Google 登入＋Apple ID 預留插槽）、統一 `user_entitlements` 權益帳本、雙軌金流 Webhook（藍新/綠界 + RevenueCat IAP）與前端巨型面板模組化拆瘦。
 - [ ] **Milestone 3（商業 Phase 2）**：導入認證會員系統與「認證命理導師媒合網」（導師名錄、分類篩選、預約與命盤底稿授權）。
 - [ ] **Milestone 4（商業 Phase 3）**：串接小工具電商結帳（水晶手串／開運符印／精裝命名冊）與 `CuratedPartnerSlot` IP 名人聯名原生橫幅管理系統。

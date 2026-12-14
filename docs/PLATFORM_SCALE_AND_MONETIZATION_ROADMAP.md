@@ -1,0 +1,182 @@
+# GENSHU · 天機玄樞｜全平台架構演進、帳號登入、金流訂閱與台灣營運規劃書
+
+> **文件狀態**：規劃基準版（對應專案 `v7.7` 基準：`f71fa26`）  
+> **適用範圍**：Web（Next.js App Router PWA）＋ 未來雙系統 App（iOS / Android）之帳號體系、跨平台訂閱制、金流架構、前端重構與台灣營運主體決策參考。
+
+## 1. 現行系統基準（v7.7）與待解瓶頸
+
+截至 `v7.7`，專案已完成以下關鍵地基：
+
+- **零外部 AI 依賴的確定性架構**：全站 190 個 TypeScript/TSX 檔案（約 10.7 萬行），已完全移除天機顧問（`/api/consult`、`MasterConsultantModal`）與外部 LLM（`OPENAI_*`）串接；全站所有 `fetch()` 僅呼叫內部 `/api/*`，達成毫秒級確定性運算與零 Token 成本。
+- **多路由靜態 SEO 架構**：19 個核心模組全面升級為靜態預渲染（SSG）獨立路徑（`/`、`/bazi`、`/ziwei`、`/iching`、`/tarot`、`/kabbalah`、`/natal`、`/humandesign`、`/runes`、`/liuyao`、`/kline`、`/timing`、`/compat`、`/tools`、`/crystal`、`/bindrune`、`/naming`、`/cross`、`/personal`），具備獨立 Metadata、Canonical、JSON-LD（`WebPage` + `BreadcrumbList`）與舊版 `/?tab=` 自動升級相容。
+- **API 層統一安全防護（`src/lib/apiGuard.ts`）**：8 支 API 路由全面接上 IP 滑動視窗限流（`429` + `Retry-After`）、Payload 容量上限（`413`）、安全 JSON 解析（`400`）、統一 `validateBirthInput` 與錯誤遮蔽；`/api/mcp` 支援選用 `MCP_API_KEY` Bearer 認證。
+- **高純度核心資產**：`src/lib/engines/`（33 支引擎）與 `src/lib/data/`（47 座古典原典庫）皆為純 TypeScript、零瀏覽器 DOM 依賴，未來可直接抽離為跨平台共用核心；`npm run verify` 通過 47/47 回歸測試。
+
+### 邁向正式商業化與雙系統 App 的四大待解瓶頸
+
+1. **狀態與權益全留本機**：命盤檔案、占卜日誌與方案狀態目前僅存於瀏覽器 `IndexedDB / localStorage`（`vaultDB.ts` / `storage.ts`），無法跨裝置漫遊，也無法承接真實付費權限。
+2. **單實例記憶體限流與快取**：`apiGuard` 限流與 `analysisCache` 快取目前存在單一 Node.js 實例記憶體中；未來多實例高併發時需視流量導入分散式儲存（如 Upstash Redis）。
+3. **巨型互動面板過胖**：前 10 大單檔多落於 1,900–3,100 行（如 `TarotPanel.tsx` 3,108 行、`FengShuiLuopan.tsx` 2,909 行、`GlossaryModal.tsx` 2,207 行、`BaziPanel.tsx` 2,183 行、`ZiWeiGrid.tsx` 1,956 行、`BirthProfileForm.tsx` 1,953 行），影響行動端重繪效能與長期維護速度。
+4. **工具鏈小缺口**：`package.json` 內 `@types/three` 誤列於 `dependencies`（應移至 `devDependencies`）、尚缺 `eslint` 與瀏覽器層級 Playwright 核心路徑冒煙測試。
+
+## 2. 四階段全平台架構演進藍圖
+
+### Phase 1｜單一雲端帳號與跨裝置同步（個人身分即可啟動）
+
+- **認證與資料庫選型**：採用 **Supabase Auth + PostgreSQL**（免費層涵蓋 50,000 MAU，內建 Google / Apple OAuth Provider 與 Row Level Security）。避免從零自建 OAuth 簽章、JWT Refresh 與密碼重設流程。
+- **登入方式配置**：
+  - 初期即開通 **Sign in with Google**（免費、設定完即可實測上線）與 Email 驗證碼登入。
+  - 前端介面與後端身份表**同步預留 Sign in with Apple 插槽**，待取得 Apple Developer 資格並配置 `.p8` 金鑰後一鍵啟用。
+- **離線優先＋登入無縫合併**：
+  - 未登入訪客維持現有 `vaultDB.ts`（IndexedDB）秒開體驗。
+  - 首次登入後，自動將本機既有命造與占卜日誌合併上傳至雲端，並改以雲端為權威來源、本機作為離線快取。
+- **合規必備功能**：於帳號設定頁內建「**自助刪除帳號與所有雲端資料**」流程（符合 Apple App Store 審核指南 5.1.1(v)）。
+
+### Phase 2｜Web 商業閉環與後端權威權益帳本
+
+- **權益判定後端化**：
+  - 保留現有 `src/lib/entitlements.ts` 的 `PlanTier`（`free` / `pro` / `master`）與 `FEATURE_TIER_MAP` 契約。
+  - 新增 `GET /api/me/entitlements`（依據登入 Session 查詢資料庫 `user_entitlements` 回傳真實有效等級與到期日），淘汰前端 `localStorage` 信任制。
+  - 於 `src/lib/apiGuard.ts` 擴充 `requireTier("pro" | "master")` 守衛，保護高價值 API 與顧問級命書匯出。
+- **Web 金流串接（低抽成主力變現）**：
+  - 擴充 `src/app/api/checkout/route.ts`，並新增獨立 Webhook 驗簽端點（`/api/webhooks/ecpay` 或 `/api/webhooks/newebpay`，海外另接 `/api/webhooks/paddle` 或 `/api/webhooks/stripe`）。
+  - 所有金流通知一律經由後端驗證簽章、寫入冪等紀錄表 `billing_events` 後，再單向更新 `user_entitlements`。前端結帳成功頁僅負責輪詢狀態，不直接觸發解鎖。
+- **產品數據與錯誤監控**：接入隱私友善分析（PostHog / Plausible / Vercel Analytics）與 Sentry，追蹤各命理模組停留度與升級提示點擊率。
+
+### Phase 3｜前端瘦身、工程品質與跨平台核心抽離
+
+- **巨型元件模組化**：將 `TarotPanel`、`FengShuiLuopan`、`BaziPanel`、`ZiWeiGrid`、`BirthProfileForm` 依「狀態 Hook／純展示子卡／彈窗」拆檔；`src/lib/types.ts`（1,863 行）按領域拆為 `src/lib/types/{bazi,ziwei,tarot,iching,common}.ts`。
+- **前端體積優化**：全站 `framer-motion` 改用 `<LazyMotion features={domAnimation}>` ＋ `m` 元件縮減動畫執行時體積；確認 `KabbalahTree3DCanvas.tsx` 僅在切入 3D 模式時才動態載入 `three`。
+- **工程品質補齊**：將 `@types/three` 移至 `devDependencies`，安裝配置 `eslint`，補齊 10–15 支 Playwright 核心路徑 E2E 測試（排盤、切換標準路由、術語彈窗、梅花起卦、典籍檢索）。
+- **核心套件邊界整理**：將 `src/lib/engines/`、`src/lib/data/`、`src/lib/entitlements.ts` 保持零 DOM / 零 Next.js 依賴，必要時轉型 Monorepo（`packages/core`）供 Web 與行動端共用。
+
+### Phase 4｜雙系統 App（iOS / Android）與原生 IAP 匯流
+
+- **技術路線選擇**：
+  - **快速上架方案（Capacitor 混合架構）**：複用現有 Next.js 介面，搭配原生外掛串接 `@revenuecat/purchases-capacitor`、Sign in with Apple、原生推播與觸覺回饋。為符合 Apple 審核條款 4.2（拒絕純網頁套殼），上架前須加入「每日節氣／流日推播提醒」、「桌面今日吉時小工具（Widget）」等原生體驗。
+  - **中長期原生方案（Expo / React Native）**：直接引用 `packages/core`（十脈演算法與 47 座原典庫零重寫），以原生元件重製介面與手勢體驗。
+- **跨平台訂閱匯流（RevenueCat）**：
+  - iOS（Apple IAP / StoreKit 2）與 Android（Google Play Billing）統一交由 **RevenueCat** 託管收據驗簽、續訂寬限期、退款與恢復購買。
+  - 設定 RevenueCat Webhook 呼叫 `/api/webhooks/revenuecat`，寫入與 Web 金流**同一張 `user_entitlements` 表**，達成 Web / iOS / Android 三端權限即時同步。
+
+## 3. 雲端資料庫核心 Schema 草案（PostgreSQL / Supabase）
+
+> **關鍵設計原則**：Apple ID 登入允許用戶啟用「隱藏我的電子郵件（`@privaterelay.appleid.com`）」，且僅於**首次登入**提供姓名。系統**絕不可將 `email` 作為主鍵**，一律使用內部 `UUID`（`auth.users.id`）關聯所有業務資料。
+
+```sql
+-- 1. 使用者基本資料（對應 Supabase auth.users.id）
+create table public.user_accounts (
+  id uuid primary key references auth.users(id) on delete cascade,
+  display_name text not null default '緣主',
+  avatar_url text,
+  primary_email text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+-- 2. 統一會員權益帳本（Web 金流與 iOS/Android IAP 匯流於此）
+create table public.user_entitlements (
+  user_id uuid primary key references public.user_accounts(id) on delete cascade,
+  tier text not null check (tier in ('free', 'pro', 'master')) default 'free',
+  status text not null check (status in ('active', 'grace_period', 'canceled', 'expired')) default 'active',
+  provider text check (provider in ('ecpay', 'newebpay', 'stripe', 'paddle', 'apple_iap', 'google_play', 'manual')),
+  external_customer_id text,
+  external_subscription_id text,
+  current_period_end timestamptz,
+  updated_at timestamptz not null default now()
+);
+
+-- 3. 金流與 IAP Webhook 冪等事件紀錄（防重複入帳與日後對帳）
+create table public.billing_events (
+  id uuid primary key default gen_random_uuid(),
+  provider text not null,
+  external_event_id text not null,
+  user_id uuid references public.user_accounts(id) on delete set null,
+  event_type text not null,
+  payload jsonb not null,
+  processed_at timestamptz not null default now(),
+  unique (provider, external_event_id)
+);
+
+-- 4. 雲端命造檔案庫（與本機 vaultDB.ts 雙向同步）
+create table public.user_profiles (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.user_accounts(id) on delete cascade,
+  client_profile_id text not null,
+  label text not null,
+  category text not null default 'self',
+  birth_payload jsonb not null,
+  notes text default '',
+  updated_at timestamptz not null default now(),
+  unique (user_id, client_profile_id)
+);
+
+-- 5. 跨體系占卜覺察日誌（塔羅 / 盧恩 / 六爻）
+create table public.divination_logs (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.user_accounts(id) on delete cascade,
+  client_log_id text not null,
+  kind text not null check (kind in ('tarot', 'runes', 'liuyao')),
+  title text not null,
+  question text not null,
+  summary text not null,
+  note text default '',
+  created_at timestamptz not null default now(),
+  unique (user_id, client_log_id)
+);
+```
+
+- **Row Level Security（RLS）**：
+  - `user_accounts`、`user_profiles`、`divination_logs`：僅允許 `auth.uid() = user_id` 讀寫。
+  - `user_entitlements`：用戶僅有 `SELECT` 權限；所有 `INSERT / UPDATE` 僅允許後端 Service Role（經由 Webhook 驗簽後寫入）。
+  - `billing_events`：僅允許後端 Service Role 存取。
+
+## 4. Google 帳號、Apple ID 與雙商店申請檢核表
+
+| 項目 | Sign in with Google | Sign in with Apple | Google Play Console |
+| :--- | :--- | :--- | :--- |
+| **申請平台** | Google Cloud Console | Apple Developer Program | Google Play Console |
+| **費用** | **免費** | **USD $99 / 年**（免費帳號無法開通） | **USD $25（一次性）** |
+| **必備設定項目** | 建立 Project → OAuth 同意畫面（App 名稱、隱私權與條款網址、客服信箱）→ 建立 Web / iOS / Android OAuth Client ID | 加入開發者計畫 → 建立 App ID（啟用 Sign in with Apple）→ 建立 Services ID（綁定正式 HTTPS 網域與 Return URL）→ 產出 `.p8` Private Key（保留 Team ID / Key ID） | 完成開發者身分驗證、收款銀行帳戶與稅務資料 |
+| **審核與測試門檻** | 僅用 `openid / email / profile` 屬非敏感權限，設定完即可啟用 | 個人核准約 1–3 工作天（法人組織需免費 D-U-N-S 編號約 1–2 週）；**不接受 `localhost` 回呼**，須使用正式 HTTPS 網域 | 個人新帳號上架正式版須完成**至少 12 位測試人員連續 14 天封閉測試**（公司帳號免除） |
+| **上架強制連動條款** | 無額外綁定 | iOS App 內若有 Google 登入，條款 4.8 **強制要求**並列 Apple 登入；條款 5.1.1(v) 強制提供 App 內自助刪除帳號 | 須提供網頁版與 App 內帳號刪除入口 |
+
+## 5. 跨三端金流與定價策略（Web-to-App 雙軌匯流）
+
+| 管道 | 推薦金流方案 | 實質抽成 | 主力商品定位 | 專案對接端點 |
+| :--- | :--- | :---: | :--- | :--- |
+| **網站（台灣主力）** | 藍新金流 / 綠界（信用卡、定期定額、LINE Pay） | 約 2.2%–2.8% | 月/年繳訂閱、單次深度命書買斷 | `POST /api/checkout` ＋ `/api/webhooks/ecpay`（或 `newebpay`） |
+| **網站（海外收款）** | **Paddle / Lemon Squeezy**（MoR 代收代繳全球稅）或海外主體 Stripe | 約 5% + 固定費（MoR）／約 2.9%（Stripe） | 海外華人訂閱、Apple Pay | `POST /api/checkout` ＋ `/api/webhooks/paddle` |
+| **iOS / Android App** | Apple IAP ＋ Google Play Billing（統一由 **RevenueCat** 託管） | **15%**（申請中小企業計畫後，年營收 100 萬美元內適用） | App 內一鍵訂閱 Pro / Master | `/api/webhooks/revenuecat` |
+
+- **實務提醒**：
+  - Apple Small Business Program 與 Google Play 15% 費率計畫皆須於開發者後台主動申請，可將平台抽成從 30% 降至 15%。
+  - RevenueCat 在月追蹤營收 USD $2,500 以內免費（超過收 1%），可大幅降低雙平台訂閱狀態機與退款對帳維護成本。
+  - Stripe 目前未開放台灣本地個人或台灣本地公司直接開戶；若初期無海外公司，海外刷卡優先採用 Paddle 或 Lemon Squeezy（台灣個人與商號皆可申請）。
+
+## 6. 台灣營運主體與稅務起徵點參考（個人 vs 行號 vs 公司）
+
+> *免責提醒：以下整理係依據台灣財政部現行公開規定供產品與架構階段參考；實際稅負（含個人綜合所得稅級距、二代健保補充保費與免用統一發票核定條件）因個人所得結構而異，正式設立營業主體前請洽會計師或記帳士確認。*
+
+### 6.1 台灣網路銷售勞務稅務起徵點（2025 年 1 月 1 日起新制）
+
+線上命理推演與會員訂閱屬於「**銷售勞務**」，依財政部現行「小規模營業人營業稅起徵點」規定：
+
+- **每月銷售勞務未達新台幣 5 萬元**：個人以營利為目的透過網路銷售者，暫時可免向國稅局辦理稅籍登記。
+- **當月銷售勞務達新台幣 5 萬元**：依法必須立即辦理稅籍登記，並於網站銷售頁面明顯位置揭露「**統一編號**」與「**營業人名稱**」。
+- **每月銷售額 5 萬～20 萬元**：設立行號者可申請核定「小規模營業人（免用統一發票）」，按季由國稅局查定 1% 營業稅；超過 20 萬元則須開立 5% 統一發票並每兩月申報。
+
+### 6.2 營運主體比較與階段切換建議
+
+| 比較面向 | 個人身分 | 行號（獨資商號／工作室） | 一人有限公司 |
+| :--- | :--- | :--- | :--- |
+| **開辦與維護成本** | 0 元 | 登記費數千元；免發票者幾乎無記帳費 | 登記約 1–2 萬元；記帳費約 2,000–3,000 元/月 |
+| **法律責任** | 個人承擔 | 負責人負**無限清償責任** | 以出資額為限（**有限責任**） |
+| **App 商店賣家名稱** | 公開顯示**個人護照英文姓名** | 依平台規定（Apple 組織帳號僅接受法人） | 可公開顯示**公司品牌名稱**，且免除 Google Play 14 天封測門檻 |
+| **台灣金流功能** | 藍新／綠界可免費申請個人會員做基本收款，但定期定額與電子發票等進階功能受限 | 具統編，可申請企業會員、信用卡定期定額與電子發票 | 同行號，另利於申請 Apple Pay / LINE Pay 與銀行特約費率 |
+| **建議採用時機** | **現在～月營收未達 5 萬元**（低成本驗證市場與付費意願） | 僅做台灣網站收款、月營收 5 萬～20 萬元且無法人品牌需求 | **月營收突破 5 萬元，或確定長期經營 Web + iOS + Android 品牌訂閱制** |
+
+### 6.3 建議落地順序
+
+1. **個人驗證期（現在）**：先以個人名義開啟 Google Cloud OAuth（免費）與 Supabase 免費方案，完成網站帳號與雲端命盤同步；網站若先試水溫收款，可用藍新／綠界個人會員（單筆或年繳方案）。
+2. **正式商業與雙平台期（月營收逼近 5 萬元或啟動 App 上架）**：直接評估設立「一人有限公司」取得統一編號與免費 D-U-N-S 編號，一次解決台灣金流定期定額、電子發票、Apple Organization 品牌署名與 Google Play 免 14 天封測門檻，避免先開行號後又因上 App 重辦整套帳號與金流合約。
