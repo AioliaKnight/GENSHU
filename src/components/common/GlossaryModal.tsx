@@ -448,7 +448,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `mingli-studio-vault-v3-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `genshu-vault-v3-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     const msg = `已匯出 Vault v3 完整性校驗備份檔（Checksum #${snap.checksum}），可跨裝置安全還原。`;

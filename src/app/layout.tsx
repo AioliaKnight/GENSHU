@@ -28,7 +28,7 @@ const cinzel = Cinzel({
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mingli-studio.vercel.app";
 const SITE_TITLE = "GENSHU · 天機玄樞｜人類原廠使用說明書・東西十脈科學與古典交叉論證平台";
-const SITE_DESCRIPTION = `命理不是宿命劇本，而是結合天文曆法科學與千年古典實證的「人類原廠使用說明書」：整合真太陽時子平八字、紫微斗數、NASA 星曆西洋星盤、人類圖、78 張實圖塔羅、卡巴拉、奇門六爻與 ${KB_MANIFEST.dbFileCount} 座原典資料庫，透過東西十脈 6×10 共通與矛盾交叉論證，帶你看懂出生時的原廠設定並提升自我覺察與心靈層次。`;
+const SITE_DESCRIPTION = `結合天文曆法科學與千年古典實證的「人類原廠使用說明書」：整合真太陽時子平八字、紫微斗數、易經梅花、NASA 星曆西洋星盤、人類圖、78 張實圖塔羅、卡巴拉、奇門六爻與 ${KB_MANIFEST.dbFileCount} 座原典資料庫，透過東西十脈 6×10 共通與矛盾交叉論證，帶你看懂出生時的原廠設定與人生節奏。`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -87,6 +87,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
     ],

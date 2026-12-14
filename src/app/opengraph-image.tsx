@@ -8,12 +8,12 @@ export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   const pillars = [
-    "子平八字 × 康熙五格",
-    "紫微三代疊宮",
+    "子平八字 × 56 神煞 × 康熙五格",
+    "紫微三代疊宮 × 48 飛星四化",
     "NASA 西洋星盤 × 印度月宿",
-    "人類圖 × 基因天命",
+    "人類圖 × 64 基因天命",
     "78 張實圖塔羅 × 3D 卡巴拉",
-    "奇門 81 格 × 大六壬 × 六爻",
+    "易經梅花 × 奇門 81 格 × 六爻",
   ];
 
   return new ImageResponse(
@@ -55,36 +55,34 @@ export default function OpenGraphImage() {
         {/* Top Brand Row */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
-            {/* Flat Song Ru-Ware Celadon Emblem Tile */}
+            {/* Official GENSHU Song Ru-Ware Celadon Enso-Taiji Pivot Mark */}
             <div
               style={{
-                width: "66px",
-                height: "66px",
-                borderRadius: "12px",
+                width: "68px",
+                height: "68px",
+                borderRadius: "14px",
                 background: "#3c6e67",
-                color: "#f7f3eb",
-                border: "1.5px solid rgba(60, 110, 103, 0.45)",
+                border: "1.5px solid rgba(44, 83, 77, 0.7)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "26px",
-                fontWeight: 900,
-                letterSpacing: "2px",
-                position: "relative",
               }}
             >
-              <span>玄</span>
-              <div
-                style={{
-                  position: "absolute",
-                  top: "10px",
-                  right: "10px",
-                  width: "8px",
-                  height: "8px",
-                  borderRadius: "999px",
-                  background: GENSHU_PALETTE.yang.cinnabar,
-                }}
-              />
+              <svg width="54" height="54" viewBox="0 0 40 40" fill="none">
+                <path
+                  d="M 35.69 14.90 A 16.5 16.5 0 1 1 30.16 7.00"
+                  stroke="#f7f3eb"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+                <circle cx="20" cy="20" r="10.2" stroke="#f7f3eb" strokeWidth="1.2" strokeOpacity="0.92" />
+                <path
+                  d="M 20 9.8 A 10.2 10.2 0 0 1 20 30.2 A 5.1 5.1 0 0 1 20 20 A 5.1 5.1 0 0 0 20 9.8 Z"
+                  fill="#f7f3eb"
+                />
+                <circle cx="20" cy="14.9" r="2.0" fill="#d88a7d" />
+                <circle cx="20" cy="25.1" r="1.9" fill="#3c6e67" />
+              </svg>
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <span style={{ fontSize: "34px", fontWeight: 900, letterSpacing: "6px", color: "#211e1b" }}>
@@ -132,7 +130,7 @@ export default function OpenGraphImage() {
           </div>
         </div>
 
-        {/* Bottom Pillar Book-Slips (Single Harmonious Song Celadon Spine) */}
+        {/* Bottom Pillar Book-Slips */}
         <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
           {pillars.map((label) => (
             <div

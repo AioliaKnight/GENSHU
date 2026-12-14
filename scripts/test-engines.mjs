@@ -2067,6 +2067,35 @@ await test("47. Multi-Route SEO & Canonical Path Architecture (v7.7): 19 Static 
   assert.equal(notFoundSrc.includes("?tab="), false, "not-found.tsx must link to canonical paths");
 });
 
+await test("48. GENSHU CIS v5.0: Official SVG Brand Kit, SVG Favicon, Per-Module OG Images & Complete BI Guidelines", async () => {
+  const requiredBrandAssets = [
+    "public/favicon.svg",
+    "public/brand/genshu-mark-yang.svg",
+    "public/brand/genshu-mark-yin.svg",
+    "public/brand/genshu-lockup-yang.svg",
+    "public/brand/genshu-lockup-yin.svg",
+    "src/app/opengraph-image.tsx",
+    "src/app/[module]/opengraph-image.tsx",
+  ];
+  for (const rel of requiredBrandAssets) {
+    assert.ok(fs.existsSync(path.join(process.cwd(), rel)), `Missing CIS v5.0 brand asset: ${rel}`);
+  }
+
+  // Verify OG images use the authentic Enso-Taiji SVG path rather than legacy single-char box
+  const rootOg = fs.readFileSync(path.join(process.cwd(), "src/app/opengraph-image.tsx"), "utf8");
+  const modOg = fs.readFileSync(path.join(process.cwd(), "src/app/[module]/opengraph-image.tsx"), "utf8");
+  assert.ok(rootOg.includes("M 35.69 14.90"), "Root OG image must render official Enso-Taiji Pivot Mark SVG");
+  assert.ok(modOg.includes("M 35.69 14.90") && modOg.includes("generateStaticParams"), "Module OG image must statically prerender Enso-Taiji cards");
+
+  // Verify layout registers /favicon.svg
+  const layoutSrc = fs.readFileSync(path.join(process.cwd(), "src/app/layout.tsx"), "utf8");
+  assert.ok(layoutSrc.includes("/favicon.svg"), "layout.tsx must register /favicon.svg");
+
+  // Verify BRAND_CIS.md includes CIS v5.0 BI & Cross-platform sections
+  const cisSrc = fs.readFileSync(path.join(process.cwd(), "BRAND_CIS.md"), "utf8");
+  assert.ok(cisSrc.includes("CIS v5.0") && cisSrc.includes("BI 行為識別") && cisSrc.includes("genshu-lockup-yang.svg"), "BRAND_CIS.md must include CIS v5.0 BI & SVG asset guidelines");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

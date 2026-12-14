@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" fill="none">
+  <title>GENSHU · 天機玄樞 — 陰版標準橫式組合標誌</title>
+  <rect x="8" y="14" width="68" height="68" rx="16" fill="#1b1916" stroke="#87bcb2" stroke-opacity="0.45" stroke-width="1.5"/>
+  <g transform="translate(14.8,20.8) scale(1.36)">
+    <path d="M 35.69 14.90 A 16.5 16.5 0 1 1 30.16 7.00" stroke="#87bcb2" stroke-width="2.15" stroke-linecap="round"/>
+    <circle cx="20" cy="20" r="10.2" stroke="#87bcb2" stroke-width="1.15" stroke-opacity="0.9"/>
+    <path d="M 20 9.8 A 10.2 10.2 0 0 1 20 30.2 A 5.1 5.1 0 0 1 20 20 A 5.1 5.1 0 0 0 20 9.8 Z" fill="#87bcb2"/>
+    <circle cx="20" cy="14.9" r="1.95" fill="#d88a7d"/>
+    <circle cx="20" cy="25.1" r="1.85" fill="#1b1916"/>
+  </g>
+  <text x="96" y="47" fill="#f0ebe2" font-family="'Cinzel', 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif" font-size="27" font-weight="700" letter-spacing="4">GENSHU · 天機玄樞</text>
+  <text x="97" y="71" fill="#87bcb2" font-family="'Noto Sans TC', 'PingFang TC', sans-serif" font-size="13" font-weight="600" letter-spacing="2.4">人類原廠使用說明書 · 東西十脈科學論證</text>
+</svg>
