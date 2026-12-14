@@ -36,6 +36,13 @@ import {
   type SubSystemId,
 } from "@/lib/engines/computationalMetaphysicsEngine";
 import {
+  ExperimentalLabBadgeBanner,
+  LivingChartMarketingLanding,
+  LivingChartTheoryWhitepaper,
+  NeuroSymbolicLabInteractive,
+  type LivingChartViewTab,
+} from "@/components/panels/LivingChartExperimentalSections";
+import {
   ECR_R_MINI_ITEMS,
   evaluateAttachmentMini,
   evaluateCatSession,
@@ -289,6 +296,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
     return `genshu_living_chart_${LIVING_CHART_INSTRUMENT_VERSION}_${sig}`;
   }, [analysis.bazi]);
 
+  const [activeView, setActiveView] = useState<LivingChartViewTab>("landing");
   const [calMode, setCalMode] = useState<"cat" | "sliders">("cat");
   const [catResponses, setCatResponses] = useState<CatResponseRecord[]>([]);
   const [manualPsyScores, setManualPsyScores] = useState<Partial<AxisVector>>({});
@@ -471,10 +479,10 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   return (
     <div className="space-y-6">
       <SongFolioHero
-        eyebrow="COMPUTATIONAL METAPHYSICS · v2.0 ENGINE"
-        title="計算命理・貝氏活盤實驗室"
-        subtitle="整合十脈 6D 先驗向量、先驗驅動 IRT/CAT 自適應心理校準、ECR-R 成人依附、Cosinor 時間生物學節律與 DoWhy 結構因果反駁沙盤，讓命盤隨真實人生動態演化。"
-        sealLabel="卷壹・貝氏活盤"
+        eyebrow="EXPERIMENTAL LAB · NS-CM v5.0 × PSYCHOLOGY v4.0"
+        title="計算命理・貝氏活盤實驗室（實驗階段）"
+        subtitle="獨立隔離的前瞻演算法實驗室：結合白話導覽、神經符號分層推演（五行流通、飛星有向圖、生時微擾掃描、Dempster-Shafer 衝突保留融合）與現代實證心理學校準，讓命盤隨真實人生動態演化。"
+        sealLabel="實驗・活盤樞紐"
         backdropMotif="celestial"
       >
         <div className="flex flex-wrap gap-2 pt-2 text-xs">
@@ -489,6 +497,27 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           </span>
         </div>
       </SongFolioHero>
+
+      <ExperimentalLabBadgeBanner activeView={activeView} onChangeView={setActiveView} />
+
+      {activeView === "landing" && (
+        <LivingChartMarketingLanding
+          analysis={analysis}
+          onEnterLab={() => setActiveView("lab")}
+          onEnterTheory={() => setActiveView("theory")}
+        />
+      )}
+
+      {activeView === "theory" && (
+        <LivingChartTheoryWhitepaper onEnterLab={() => setActiveView("lab")} />
+      )}
+
+      {activeView === "lab" && (
+        <div className="space-y-6">
+          <NeuroSymbolicLabInteractive
+            analysis={analysis}
+            livingVector={living.posteriorVector}
+          />
 
       {/* Non-Clinical & Zero-Knowledge Local-First Notice */}
       <div className="rounded-xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-sub)]">
@@ -1172,6 +1201,8 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           </ul>
         </div>
       </section>
+        </div>
+      )}
     </div>
   );
 }

@@ -2250,6 +2250,75 @@ await test("50. Computational Metaphysics v2.0: Prior-Initialized IRT/CAT, ECR-R
   assert.ok(docSrc.includes("v2.0") && docSrc.includes("Cosinor") && docSrc.toLowerCase().includes("dowhy"), "Architecture doc must reflect v2.0 upgrades");
 });
 
+
+await test("51. NS-CM v5.0 Experimental Neuro-Symbolic & Modern Psychology Lab Engine", async () => {
+  const { runUnifiedAnalysis } = await import("../src/lib/engines/multiSystemEngine.ts");
+  const {
+    extractTenSystemPriorVector,
+    computeBayesianLivingChart,
+  } = await import("../src/lib/engines/computationalMetaphysicsEngine.ts");
+  const {
+    computeElementFlowAndYongShen,
+    computeZiWeiSihuaGraph,
+    computeBirthTimeSensitivity,
+    computeDempsterShaferFusion,
+    evaluateModernPsychologyV4,
+  } = await import("../src/lib/engines/neuroSymbolicLabEngine.ts");
+
+  const analysis = runUnifiedAnalysis({
+    date: "1988-09-29",
+    time: "18:55",
+    gender: "male",
+    city: "台北",
+    longitude: 121.56,
+    latitude: 25.03,
+    targetYear: 2026,
+  });
+
+  // 1) BaZi Coupled Element Flow & 4-Layer YongShen
+  const baziAudit = computeElementFlowAndYongShen(analysis);
+  assert.equal(baziAudit.flowRows.length, 5, "Must output 5 element flow rows");
+  const postSum = baziAudit.flowRows.reduce((acc, r) => acc + r.postFlowPct, 0);
+  assert.ok(Math.abs(postSum - 100) < 1.0, `Post-flow element percentages must sum ~100 (got ${postSum})`);
+  assert.ok(baziAudit.fourLayerYongShen.tiaoHou.elements.length >= 1, "TiaoHou layer must be populated");
+  assert.ok(baziAudit.provenance.length >= 2, "Must emit BaZi provenance nodes");
+
+  // 2) ZiWei 12-Palace Signed Directed Sihua Multigraph
+  const zwGraph = computeZiWeiSihuaGraph(analysis);
+  assert.ok(zwGraph.edges.length >= 24, `ZiWei Sihua multigraph must emit >=24 directed edges (got ${zwGraph.edges.length})`);
+  assert.ok(
+    zwGraph.topPressurePalace.pressureInterval[0] <= zwGraph.topPressurePalace.pressureInterval[1],
+    "Annotated pressure interval [l, u] must satisfy l <= u"
+  );
+
+  // 3) Birth-Time Perturbation Invariance Sweep
+  const sens = computeBirthTimeSensitivity(analysis, 60);
+  assert.equal(sens.features.length, 4, "Must evaluate 4 birth-time features");
+  assert.ok(sens.overallInvariance >= 0 && sens.overallInvariance <= 100, "Invariance must be in [0, 100]");
+
+  // 4) Dempster-Shafer Conflict-Preserving Fusion
+  const ds = computeDempsterShaferFusion(analysis);
+  assert.ok(ds.conflictMassK >= 0 && ds.conflictMassK < 1, `Conflict mass K must be in [0, 1) (got ${ds.conflictMassK})`);
+  assert.ok(Math.abs(ds.combinedBelief + ds.combinedDisbelief + ds.combinedUncertainty - 1) < 0.05, "DS masses must sum ~1");
+
+  // 5) Modern Psychology v4.0 (HEXACO + Schwartz + SDT/JD-R + Schema/ACT + Safety)
+  const prior = extractTenSystemPriorVector(analysis);
+  const living = computeBayesianLivingChart(prior, {});
+  const psych = evaluateModernPsychologyV4({
+    livingVector: living.posteriorVector,
+    honestyHumility: 75,
+    primaryValue: "autonomy",
+    exhaustion: 5,
+    cynicism: 5,
+    autonomyScore: 1,
+    topPressurePalaceName: zwGraph.topPressurePalace.palaceName,
+  });
+  assert.ok(psych.valueAlignmentPct >= 0 && psych.valueAlignmentPct <= 100, "Value alignment must be 0..100");
+  assert.equal(psych.burnoutClassification, "結構性倦怠預警（非命格問題）", "High exhaustion/cynicism + low autonomy must trigger burnout warning");
+  assert.equal(psych.safetyAlertTriggered, true, "Extreme distress state must trigger regional safety alert");
+  assert.ok(psych.regionalSafetyResources.some((r) => r.phone === "1925"), "Must include Taiwan 1925 safety hotline");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

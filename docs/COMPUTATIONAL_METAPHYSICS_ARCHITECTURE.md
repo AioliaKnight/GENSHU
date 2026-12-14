@@ -95,3 +95,24 @@ $$A = \sqrt{\beta^2 + \gamma^2}, \qquad \phi = \text{atan2}(\gamma, \beta) \bmod
 ## 5. 隱私、非臨床邊界與跨平台路線
 - **非臨床聲明**：嚴格限定於自我覺察、特質校準與決策輔助，絕不構成臨床心理診斷或醫療建議。
 - **跨平台演進**：核心引擎（`computationalMetaphysicsEngine.ts` + `adaptivePsychometricsEngine.ts`）零瀏覽器依賴，可直接共用至未來 React Native / Expo 雙系統 App；本機儲存結構預留 `instrumentVersion` 與附加事件模型，後續可直接切換至 Evolu / TinyBase 端對端加密 SQLite 同步層。
+
+
+---
+
+## 9. NS-CM v5.0 實驗階段升級規格（神經符號計算命理 × 現代實證心理學 v4.0）
+
+> **隔離原則**：所有 v5.0 實驗性演算法獨立封裝於 `src/lib/engines/neuroSymbolicLabEngine.ts` 與 `/living-chart` 活盤實驗室，列為專案內部**實驗階段（Experimental Lab）**，完全不修改既有的八字、紫微、西洋占星與十脈經典排盤引擎。
+
+### 9.1 五層總體架構（L0–L4）
+1. **L0 精密天文與生時穩健層（Birth-Time Perturbation & Invariance Sweep）**：對輸入真太陽時前後 `±Δt` 分鐘進行 21 點均勻採樣，計算八字三柱、時柱／紫微十二宮、占星上升點（ASC）與宮位軸線之不變性分數 $\rho_{\text{inv}} \in [0, 1]$，區分「完全穩健」與「邊界敏感」項目並引導貝氏定盤。
+2. **L1 確定性十脈排盤與 `ChartFacts` 白名單層**：貫徹「算析分離（Compute-First, Interpret-Second）」，所有推演結論均須綁定結構化 `ProvenanceNode`。
+3. **L2 神經符號推理核心（Stratified Datalog × Annotated Temporal Graph）**：
+   - **八字動態五行流通與四層用神裁決**：以 $5\times 5$ 生剋耦合矩陣執行 12 步阻尼收斂算出流通餘氣與樞紐五行；獨立拆解「調候、扶抑、格局、通關」四層用神並檢出五類格局之病（官殺混雜、傷官見官、財星破印、比劫奪財、梟神奪食）。
+   - **紫微十二宮飛星四化有向多重圖**：依十天干四化表展開 48 條帶符號有向邊（祿 $+1.0$、權 $+0.7$、科 $+0.5$、忌 $-1.0$），追蹤 2-hop「忌轉忌壓力鏈」與「祿轉祿資源鏈」，輸出各宮註解區間真值 $[l(v), u(v)]$。
+4. **L3 跨十脈 Dempster-Shafer 衝突保留融合 × 現代心理學 v4.0**：
+   - 以 Dempster's Rule of Combination 合成跨系統信念分配 $(b_m, d_m, u_m)$，顯式計算衝突質量 $K$，當 $K > 0.35$ 時保留為「高張力分歧期」而不做平庸平均。
+   - 整合 **HEXACO 誠實－謙遜（$H$）**、**Schwartz 基本人類價值觀失配度（$\Delta_{\text{align}}$）**、**SDT × JD-R 結構性倦怠早期預警**與**個人心理網路高槓桿樞紐節點**。
+5. **L4 治療轉譯與地區危機安全護欄**：將古典張力格局轉譯為 Jeffrey Young 早期適應不良基模與 **ACT 10 分鐘價值微行動**，並常駐台灣地區危機安全支援路由（1925 安心專線、1995 生命線、1980 張老師）。
+
+### 9.2 授權合規聲明（Clean-Room MIT）
+針對研究過程中所參考的 AGPL 授權開源專案（如 `EGAnet`、`Kerykeion`），本專案僅借鏡公開論文與數學理論，所有程式碼均以 TypeScript 在內部獨立重寫（Clean-Room Implementation），確保未來 Web 與行動端商業發行零授權衝突。
