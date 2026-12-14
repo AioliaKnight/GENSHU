@@ -587,7 +587,15 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
         sealLabel="卷七・人類圖譜"
         title="人類圖原廠能量藍圖 · Human Design"
         icon={<Fingerprint className="w-4 h-4" />}
-        subtitle={`302.25° 官方輪盤 · 64 閘門 × 36 通道 · 已定義 ${hd.definedCenters.length}/9 能量中心`}
+        subtitle="依據出生時刻與出生前 88° 太陽弧度星曆，繪製個人能量類型、人生策略與內在決策權威。"
+        tags={
+          <>
+            <span className="tier-tag-static pill-brand font-medium">{hd.type}</span>
+            <span className="tier-tag-static">已定義 {hd.definedCenters.length}/9 能量中心</span>
+            <span className="tier-tag-static">{hd.channels.length} 條天賦通道</span>
+          </>
+        }
+        meta={<span className="tier-meta-item">302.25° 官方輪盤 · 64 閘門 × 36 通道</span>}
         actions={
           <InfoExplainer
             compact

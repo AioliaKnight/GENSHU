@@ -153,24 +153,25 @@ export function NatalChartPanel({
         icon={<Orbit className="w-4 h-4" />}
         subtitle={`命主 ${deep.chartRuler.planetName}（${deep.chartRuler.house}宮・${deep.chartRuler.dignityTag}）｜${deep.lunarPhase.name.split("（")[0]} · ${deep.lunarPhase.archetype}`}
         actions={
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="tag-neutral text-[11px] px-2.5 py-1 rounded-md font-semibold inline-flex items-center gap-1">
-              {deep.sect.type === "diurnal" ? <Sun className="w-3 h-3 tone-gold" /> : <Moon className="w-3 h-3 tone-indigo" />}
-              {deep.sect.type === "diurnal" ? "日生盤 Diurnal" : "夜生盤 Nocturnal"}
-            </span>
-            <InfoExplainer
-              compact
-              label="星盤要訣"
-              title="天文儀級「西洋本命星盤（NASA 真黃道星曆實算）」導覽"
-              summary="點擊圓盤上任一行星，中央相位線會即時高亮與該行星相連的流光幾何相位（松綠＝和諧順流、硃砂＝突破張力、泥金＝合相強化）。"
-              details={[
-                "星盤採用 NASA VSOP87 天文星曆實算出生瞬間十大行星、真北交點（☊）與逆行狀態（℞），並精準錨定上升點（ASC，9 點鐘地平線）與天頂（MC，事業最高點）。",
-                "外圈為 360° 黃道十二星座刻度環、中圈為古典整宮制 1–12 宮位環、內圈為行星與相位幾何弦線；可用濾鏡切換「僅看聚焦行星／和諧／張力」相位。",
-                "四元素（火土風水）代表你的驅動力，三模式（開創／固定／變動）代表你推動事情與面對變化的節奏。",
-              ]}
-            />
-          </div>
+          <InfoExplainer
+            compact
+            label="星盤要訣"
+            title="天文儀級「西洋本命星盤（NASA 真黃道星曆實算）」導覽"
+            summary="點擊圓盤上任一行星，中央相位線會即時高亮與該行星相連的流光幾何相位（松綠＝和諧順流、硃砂＝突破張力、泥金＝合相強化）。"
+            details={[
+              "星盤採用 NASA VSOP87 天文星曆實算出生瞬間十大行星、真北交點（☊）與逆行狀態（℞），並精準錨定上升點（ASC，9 點鐘地平線）與天頂（MC，事業最高點）。",
+              "外圈為 360° 黃道十二星座刻度環、中圈為古典整宮制 1–12 宮位環、內圈為行星與相位幾何弦線；可用濾鏡切換「僅看聚焦行星／和諧／張力」相位。",
+              "四元素（火土風水）代表你的驅動力，三模式（開創／固定／變動）代表你推動事情與面對變化的節奏。",
+            ]}
+          />
         }
+        tags={
+          <span className="tier-tag-static font-medium">
+            {deep.sect.type === "diurnal" ? <Sun className="w-3 h-3 tone-gold" /> : <Moon className="w-3 h-3 tone-indigo" />}
+            {deep.sect.type === "diurnal" ? "日生盤 Diurnal" : "夜生盤 Nocturnal"}
+          </span>
+        }
+        meta={<span className="tier-meta-item">NASA VSOP87 · 整宮制</span>}
       >
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {[

@@ -137,18 +137,18 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
         sealLabel="卷十一・奇門九宮"
         title={`時家轉盤奇門遁甲（${board.dunType}${board.juNumber}局）`}
         icon={<Compass className="w-4 h-4" />}
-        subtitle={
-          <span className="inline-flex items-center gap-1.5 flex-wrap font-mono text-xs">
-            <span>{board.jieQi} {board.yuanName}</span>
-            <span>·</span>
-            <span>{board.dateLabel} {board.timeLabel}</span>
-            <span>·</span>
-            <span>四柱：{board.fourPillars.year} {board.fourPillars.month} {board.fourPillars.day} {board.fourPillars.time}</span>
-            <span>·</span>
-            <span>旬首：{board.xunHead}</span>
+        subtitle="以日干落宮看自身、時干落宮看所問之事，合參八門、九星、八神與 81 剋應。"
+        tags={
+          <>
+            <span className="tier-tag-static">{board.jieQi} {board.yuanName}</span>
             {board.boardFormation !== "常規活局" && (
-              <span className="tag-slip pill-gold font-sans font-bold">{board.boardFormation}</span>
+              <span className="tier-tag-static pill-gold font-semibold">{board.boardFormation}</span>
             )}
+          </>
+        }
+        meta={
+          <span className="tier-meta-item">
+            {board.dateLabel} {board.timeLabel} · 四柱 {board.fourPillars.year} {board.fourPillars.month} {board.fourPillars.day} {board.fourPillars.time} · 旬首 {board.xunHead}
           </span>
         }
         actions={

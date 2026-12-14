@@ -205,22 +205,25 @@ export function BaziPanel({
         title={`子平四柱原局 · ${dayMaster.patternName}`}
         subtitle={`${bazi.lunarText}（生肖：${bazi.zodiac}）｜${bazi.jieQiContext}`}
         actions={
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="tag-metric pill-brand font-mono">
+          <InfoExplainer
+            compact
+            label="看盤要訣"
+            title="如何同頁合參「子平八字 × 五行通關 × 康熙五格姓名」？"
+            summary="八字定先天格局（扶抑喜用 × 調候寒暖 × 通關橋樑 × 柱內神煞），五行羅盤對應身體養生與現代產業，姓名五格檢驗後天三才與字義五行是否精準補益你的喜用神。"
+            details={[
+              "卷首雙核儀表板同步呈現四柱原局、各柱核心神煞、通關藥引與姓名契合評分，全頁已統一扶抑、調候、通關與五格計分口徑，前後零矛盾。",
+              "第一分頁預設展示「古法專業排盤總表（含四柱 × 胎命身三垣 × 柱內神煞）」，可一鍵切換為「精批卡片」檢視逐柱白話詳解。",
+              "點擊柱內任一神煞徽章即可展開原典白話釋義（松石＝吉神護佑、青藍＝動能魅力、硃砂＝張力提醒）。",
+            ]}
+          />
+        }
+        tags={
+          <>
+            <span className="tier-tag-static pill-brand font-mono font-semibold">
               {dayMaster.strengthLabel} · {dayMaster.strengthScore}分
             </span>
-            <InfoExplainer
-              compact
-              label="看盤要訣"
-              title="如何同頁合參「子平八字 × 五行通關 × 康熙五格姓名」？"
-              summary="八字定先天格局（扶抑喜用 × 調候寒暖 × 通關橋樑 × 柱內神煞），五行羅盤對應身體養生與現代產業，姓名五格檢驗後天三才與字義五行是否精準補益你的喜用神。"
-              details={[
-                "卷首雙核儀表板同步呈現四柱原局、各柱核心神煞、通關藥引與姓名契合評分，全頁已統一扶抑、調候、通關與五格計分口徑，前後零矛盾。",
-                "第一分頁預設展示「古法專業排盤總表（含四柱 × 胎命身三垣 × 柱內神煞）」，可一鍵切換為「精批卡片」檢視逐柱白話詳解。",
-                "點擊柱內任一神煞徽章即可展開原典白話釋義（松石＝吉神護佑、青藍＝動能魅力、硃砂＝張力提醒）。",
-              ]}
-            />
-          </div>
+            <span className="tier-tag-static">生肖：{bazi.zodiac}</span>
+          </>
         }
       >
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch pt-1">

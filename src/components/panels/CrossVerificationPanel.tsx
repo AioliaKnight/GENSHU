@@ -660,11 +660,16 @@ export function CrossVerificationPanel({
           <button
             type="button"
             onClick={downloadFullJson}
-            className="px-3.5 py-2 rounded-lg text-xs font-semibold btn-secondary transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-1.5 rounded-md text-xs font-semibold btn-secondary transition-colors inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5 tone-brand" />
             {canExport ? "匯出 JSON" : "升級匯出 JSON"}
           </button>
+        }
+        meta={
+          cv.algorithmVersion ? (
+            <span className="tier-meta-item">{cv.algorithmVersion}</span>
+          ) : undefined
         }
       >
         {data.meta.unknownTimeNotice && (

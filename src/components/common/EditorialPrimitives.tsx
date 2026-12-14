@@ -10,40 +10,98 @@ interface EditorialSectionHeaderProps {
   title: string;
   /** Optional concise editorial subtitle */
   subtitle?: string;
-  /** Optional right-aligned actions or badges */
+  /** Row 1 (優先): Interactive actions, expandables, or navigation links */
   actions?: React.ReactNode;
-  /** Render the subtle cinnabar-to-gold hairline ornament underneath */
+  /** Row 2 (次要): Pure static semantic tags */
+  tags?: React.ReactNode;
+  /** Row 3 (最後): Internal provenance / version / engine metadata */
+  meta?: React.ReactNode;
+  /** Render a clean hairline rule underneath */
   ornament?: boolean;
   className?: string;
 }
 
 /**
- * Unified Neo-Oriental Editorial Section Masthead.
- * Standardizes typography rhythm, eyebrow spacing, and hairline ornamentation across panels.
+ * Unified GENSHU CIS v5.1 Editorial Section Masthead.
+ * Enforces crisp graphic typography and strict 3-tier hierarchy:
+ * Row 1: Interactive / Expandable / Links -> Row 2: Static Tags -> Row 3: Internal Provenance.
  */
 export function EditorialSectionHeader({
   eyebrow,
   title,
   subtitle,
   actions,
+  tags,
+  meta,
   ornament = false,
   className = "",
 }: EditorialSectionHeaderProps) {
   return (
-    <div className={`space-y-2.5 ${className}`}>
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
-        <div className="space-y-1 min-w-0">
-          <div className="editorial-eyebrow">{eyebrow}</div>
-          <h3 className="font-serif-editorial text-lg sm:text-xl font-bold tracking-[0.05em] text-[var(--text-main)] leading-snug">
-            {title}
-          </h3>
-          {subtitle && (
-            <p className="text-[13px] sm:text-[13.5px] text-[var(--text-secondary)] leading-[1.78] max-w-3xl">{subtitle}</p>
-          )}
-        </div>
-        {actions && <div className="flex flex-wrap items-center gap-1.5 shrink-0">{actions}</div>}
+    <div className={`space-y-3 ${className}`}>
+      <div className="space-y-1.5 min-w-0">
+        <h3 className="font-serif-editorial text-[18px] sm:text-[21px] font-bold tracking-[0.045em] text-[var(--text-main)] leading-[1.34]">
+          {title}
+        </h3>
+        {subtitle && (
+          <p className="text-[13px] sm:text-[13.5px] text-[var(--text-secondary)] leading-[1.76] max-w-3xl">
+            {subtitle}
+          </p>
+        )}
       </div>
-      {ornament && <div className="masthead-ornament" />}
+
+      <EditorialTierRail
+        actions={actions}
+        tags={tags}
+        meta={
+          <>
+            {eyebrow && <span className="tier-meta-item uppercase tracking-[0.12em]">{eyebrow}</span>}
+            {eyebrow && meta && <span className="tier-meta-sep" aria-hidden="true">·</span>}
+            {meta}
+          </>
+        }
+      />
+
+      {ornament && <div className="border-t border-[var(--border-subtle)]/80" aria-hidden="true" />}
+    </div>
+  );
+}
+
+export interface EditorialTierRailProps {
+  /** Row 1 (優先・第一排): 可展開、轉連結與互動按鈕 */
+  actions?: React.ReactNode;
+  /** Row 2 (次要・第二排): 無法展開的純標籤 */
+  tags?: React.ReactNode;
+  /** Row 3 (最後・第三排): 內部資訊來源（版本號、引擎代碼、規則編號、卷目落款） */
+  meta?: React.ReactNode;
+  className?: string;
+}
+
+/**
+ * GENSHU CIS v5.1 Strict 3-Tier Metadata & Action Rail.
+ * Guarantees unambiguous visual & spatial order across every panel and card:
+ * 1) Interactive / Expandable / Links
+ * 2) Pure Static Semantic Tags
+ * 3) Internal Reference Metadata (version, provenance, colophon)
+ */
+export function EditorialTierRail({ actions, tags, meta, className = "" }: EditorialTierRailProps) {
+  if (!actions && !tags && !meta) return null;
+  return (
+    <div className={`tier-stack ${className}`}>
+      {actions && (
+        <div className="tier-action-row no-print" data-tier="interactive">
+          {actions}
+        </div>
+      )}
+      {tags && (
+        <div className="tier-tag-row" data-tier="static-tags">
+          {tags}
+        </div>
+      )}
+      {meta && (
+        <div className="tier-meta-row" data-tier="internal-meta">
+          {meta}
+        </div>
+      )}
     </div>
   );
 }
@@ -120,23 +178,24 @@ interface ArchivalSpecStampProps {
 }
 
 /**
- * Precision "Human Operating Manual" archival specification stamp.
- * Bridges astronomical instrumentation with classical edition colophons.
+ * CIS v5.1 Quiet Internal Provenance Stamp (Row 3 Colophon).
+ * Rendered as calm typographic metadata (no button-like border chrome) so users
+ * never confuse internal calibration specs with clickable controls.
  */
 export function ArchivalSpecStamp({ code, label, className = "" }: ArchivalSpecStampProps) {
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[10.5px] font-mono text-[var(--text-muted)] ${className}`}
-    >
-      <span className="font-display-latin font-bold tracking-[0.12em] tone-gold">{code}</span>
-      <span className="opacity-40">|</span>
-      <span className="font-sans font-medium text-[var(--text-main)]/85">{label}</span>
+    <span className={`tier-meta-item ${className}`}>
+      <span className="font-display-latin font-semibold tracking-[0.1em] tone-gold uppercase">
+        {code}
+      </span>
+      <span className="tier-meta-sep" aria-hidden="true">/</span>
+      <span className="font-sans text-[var(--text-muted)]">{label}</span>
     </span>
   );
 }
 
 export interface SongFolioHeroProps {
-  /** Monospace archival code eyebrow (e.g., "02 · BAZI & NAMEOLOGY FOLIO") */
+  /** Internal archival folio code (placed quietly in Row 3 internal colophon) */
   eyebrow: string;
   /** Primary Song serif heading */
   title: string;
@@ -144,10 +203,21 @@ export interface SongFolioHeroProps {
   subtitle?: React.ReactNode;
   /** Optional leading icon element */
   icon?: React.ReactNode;
-  /** Optional vertical archival colophon stamp on desktop (e.g., "卷四・子平八字") */
+  /** Optional classical folio colophon label (e.g., "卷四・子平八字", placed in Row 3) */
   sealLabel?: string;
-  /** Optional right-aligned toolbar actions (buttons, compact InfoExplainer, etc.) */
+  /**
+   * Row 1 (優先・第一排): Interactive controls — expandable explainers (InfoExplainer),
+   * navigation links, mode switchers, export/share buttons.
+   */
   actions?: React.ReactNode;
+  /**
+   * Row 2 (次要・第二排): Pure static tags — non-clickable status, metrics, attributes, keywords.
+   */
+  tags?: React.ReactNode;
+  /**
+   * Row 3 (最後・第三排): Internal reference metadata — versions, engine IDs, astronomical specs.
+   */
+  meta?: React.ReactNode;
   /** Sumi-ink wash backdrop alignment */
   backdropAlign?: "right" | "center";
   backdropMotif?: BrandBackdropMotif;
@@ -157,9 +227,12 @@ export interface SongFolioHeroProps {
 }
 
 /**
- * Unified GENSHU Song-Edition Folio Hero Plate.
- * Anchors every major module with archival corner brackets, monochrome sumi-ink wash,
- * hairline editorial eyebrow, optional vertical seal colophon, and calm Ru-Celadon hierarchy.
+ * Unified GENSHU CIS v5.1 Song-Edition Folio Hero Plate.
+ * Disciplined subtraction: opens with pure typographic authority (Title + Subtitle),
+ * followed by strict 3-tier hierarchy:
+ *   Row 1: Interactive / Expandable / Links (`actions`)
+ *   Row 2: Pure Static Tags (`tags`)
+ *   Row 3: Internal Reference Provenance (`sealLabel` · `eyebrow` · `meta`)
  */
 export function SongFolioHero({
   eyebrow,
@@ -168,48 +241,63 @@ export function SongFolioHero({
   icon,
   sealLabel,
   actions,
+  tags,
+  meta,
   backdropAlign = "right",
   backdropMotif = "sumi",
   children,
   className = "",
 }: SongFolioHeroProps) {
+  const hasMeta = Boolean(sealLabel || eyebrow || meta);
+
   return (
     <section
-      className={`relative antique-frame archival-corner-frame rounded-xl p-5 sm:p-6 overflow-hidden ${className}`}
+      className={`relative antique-frame rounded-xl p-5 sm:p-6 overflow-hidden ${className}`}
     >
       <CelestialArchivalBackdrop align={backdropAlign} motif={backdropMotif} />
       <div className="relative z-10 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-          <div className="space-y-1.5 min-w-0">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="editorial-eyebrow">{eyebrow}</span>
-              {sealLabel && (
-                <span className="hidden sm:inline-block tag-neutral font-serif-editorial text-[10.5px] tracking-[0.14em] px-2 py-0.5 rounded">
-                  {sealLabel}
-                </span>
-              )}
-            </div>
-            <h3 className="font-serif-editorial text-lg sm:text-[21px] font-bold tracking-[0.06em] text-[var(--text-main)] leading-snug flex items-center gap-2 flex-wrap">
-              {icon && <span className="tone-brand shrink-0 inline-flex items-center">{icon}</span>}
-              <span>{title}</span>
-            </h3>
-            {subtitle && (
-              <div className="text-[13px] sm:text-[13.5px] text-[var(--text-secondary)] leading-[1.78] max-w-2xl">
-                {subtitle}
-              </div>
-            )}
-          </div>
-          {actions && (
-            <div className="flex flex-wrap items-center gap-1.5 sm:justify-end shrink-0">
-              {actions}
-            </div>
-          )}
+        {/* Graphic Typography Masthead: Pure Title + Breathable Subtitle */}
+        <div className="space-y-2 min-w-0">
+          <h2 className="folio-title flex items-center gap-2.5 flex-wrap">
+            {icon && <span className="tone-brand shrink-0 inline-flex items-center">{icon}</span>}
+            <span>{title}</span>
+          </h2>
+          {subtitle && <div className="folio-subtitle">{subtitle}</div>}
         </div>
+
+        {/* Strict 3-Tier Metadata & Action Stack */}
+        <EditorialTierRail
+          actions={actions}
+          tags={tags}
+          meta={
+            hasMeta ? (
+              <>
+                {sealLabel && (
+                  <span className="font-serif-editorial font-semibold tracking-[0.1em] text-[var(--text-secondary)]">
+                    {sealLabel}
+                  </span>
+                )}
+                {sealLabel && eyebrow && (
+                  <span className="tier-meta-sep" aria-hidden="true">·</span>
+                )}
+                {eyebrow && (
+                  <span className="tier-meta-item uppercase tracking-[0.1em]">
+                    {eyebrow}
+                  </span>
+                )}
+                {(sealLabel || eyebrow) && meta && (
+                  <span className="tier-meta-sep" aria-hidden="true">·</span>
+                )}
+                {meta}
+              </>
+            ) : undefined
+          }
+        />
+
         {children && (
-          <>
-            <div className="masthead-ornament opacity-85" aria-hidden="true" />
-            <div>{children}</div>
-          </>
+          <div className="pt-4 border-t border-[var(--border-subtle)]/75 space-y-4">
+            {children}
+          </div>
         )}
       </div>
     </section>
@@ -236,7 +324,7 @@ export function EmptyGalleryState({
 }: EmptyGalleryStateProps) {
   return (
     <div
-      className={`relative antique-frame archival-corner-frame rounded-xl p-7 sm:p-8 text-center space-y-3 overflow-hidden ${className}`}
+      className={`relative antique-frame rounded-xl p-7 sm:p-8 text-center space-y-3 overflow-hidden ${className}`}
     >
       <CelestialArchivalBackdrop align="center" />
       <div className="relative z-10 space-y-3">

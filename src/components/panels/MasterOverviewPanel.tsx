@@ -34,7 +34,7 @@ import { OverviewChapterModal, OverviewClassicDossierModal } from "@/components/
 import { DestinyShareCardModal } from "@/components/common/DestinyShareCardModal";
 import { EvidenceDrawerBadge } from "@/components/common/EvidenceDrawerBadge";
 import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
-import { ArchivalSpecStamp } from "@/components/common/EditorialPrimitives";
+import { ArchivalSpecStamp, EditorialTierRail } from "@/components/common/EditorialPrimitives";
 import { HumanManualCard } from "@/components/panels/overview/HumanManualCard";
 import { WuXingBadge, WuXingBalanceRibbon } from "@/components/common/WuXingGlazePrimitives";
 import {
@@ -318,119 +318,114 @@ export function MasterOverviewPanel({
 
   return (
     <div className="space-y-6">
-      {/* 1. Grand Imperial Command Hero: Dual-Core Verdict + 6D Radar + 10-System Quick Dock */}
-      <section className="relative antique-frame archival-corner-frame rounded-xl p-5 sm:p-7 space-y-5 overflow-hidden">
+      {/* 1. Grand Imperial Command Hero: CIS v5.1 Subtraction + Strict 3-Tier Masthead */}
+      <section className="relative antique-frame rounded-xl p-5 sm:p-7 space-y-5 overflow-hidden">
         <CelestialArchivalBackdrop />
-        {/* Song-Edition Vertical Cinnabar Folio Seal (Desktop only) */}
-        <div
-          aria-hidden="true"
-          className="hidden xl:flex vertical-seal-tag absolute right-4 top-20 z-10 text-[10px] font-bold text-[var(--accent-cinnabar)] border border-[var(--accent-cinnabar)]/45 bg-[var(--accent-cinnabar-bg)] px-1.5 py-2.5 rounded select-none pointer-events-none"
-        >
-          卷一・玄樞總論
-        </div>
-        {/* Top Utility & Zero-Conflict Audit Strip */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border-subtle)]">
-          <div className="flex items-center gap-3 flex-wrap">
-            <BrandEmblem size={36} variant="seal" />
-            <div>
-              <div className="editorial-eyebrow mb-0.5">
-                01 · GENSHU ARCHIVAL FOLIO
-              </div>
-              <div className="text-[11.5px] font-bold tracking-wider text-[var(--text-muted)] flex items-center gap-2 flex-wrap">
-                <span>
-                  十脈合參 · 整體盤勢批示（{data.meta.targetYear} {ap?.ganZhi || ""} 流年卷）
-                </span>
+        {/* Top Masthead: Crisp Graphic Title + 3-Tier Action / Tag / Provenance Rail */}
+        <div className="relative z-10 space-y-4 pb-4 border-b border-[var(--border-subtle)]">
+          <div className="flex items-start gap-3">
+            <BrandEmblem size={34} variant="seal" className="shrink-0 mt-0.5" />
+            <div className="space-y-1 min-w-0">
+              <h2 className="type-display leading-snug">
+                {syn.archetypeTitle}
+              </h2>
+              <p className="folio-subtitle">
+                命造：<strong className="text-[var(--text-main)]">{userName}</strong> ｜ {syn.currentDaYunBrief} ｜ {data.meta.targetYear} {ap?.ganZhi || ""} 流年卷
+              </p>
+            </div>
+          </div>
+
+          <EditorialTierRail
+            actions={
+              <>
+                {overviewGuide}
                 {audit && (
                   <button
                     type="button"
                     onClick={() => onNavigate("cross")}
-                    className="tag-slip pill-jade text-[10px] font-bold cursor-pointer hover:opacity-90"
+                    className="text-xs px-2.5 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                     title="檢視跨體系演算法一致性核驗報告"
                   >
-                    <ShieldCheck className="w-3 h-3" />
-                    {audit.passedCount}/{audit.totalChecks} {audit.status}
+                    <ShieldCheck className="w-3.5 h-3.5 tone-jade" />
+                    <span>跨脈核驗 {audit.passedCount}/{audit.totalChecks}</span>
                   </button>
                 )}
-              </div>
-              <div className="text-xs text-[var(--text-muted)] mt-1 flex flex-wrap items-center gap-2">
-                <span>
-                  命造：<strong className="text-[var(--text-main)]">{userName}</strong> ｜ {syn.currentDaYunBrief}
-                </span>
-                <ArchivalSpecStamp
-                  code="EoT"
-                  label={`真太陽時 ${data.bazi.trueSolar.trueSolarTime}`}
-                  className="hidden sm:inline-flex !py-0.5 !text-[10px]"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5 no-print">
-            {overviewGuide}
-            <button
-              type="button"
-              onClick={() => onNavigate("personal")}
-              className="text-xs px-3 py-1.5 rounded-md btn-secondary font-semibold flex items-center gap-1.5 cursor-pointer"
-            >
-              <UserCheck className="w-3.5 h-3.5 tone-brand" />
-              個人剖析
-            </button>
-            <button
-              type="button"
-              onClick={handleCopyReport}
-              className="text-xs px-3 py-1.5 rounded-md btn-secondary font-semibold flex items-center gap-1.5 cursor-pointer"
-            >
-              {copied ? <Check className="w-3.5 h-3.5 tone-jade" /> : <Copy className="w-3.5 h-3.5 text-[var(--text-muted)]" />}
-              {copied ? "已複製" : "複製總論"}
-            </button>
-            <button
-              type="button"
-              onClick={() => setShareCardOpen(true)}
-              className="text-xs px-2.5 py-1.5 rounded-md btn-secondary font-semibold flex items-center gap-1 cursor-pointer"
-              title="生成高解析命格金句分享卡 PNG"
-            >
-              <Sparkles className="w-3.5 h-3.5 tone-brand" />
-              <span>金句卡</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="text-xs px-2.5 py-1.5 rounded-md btn-secondary font-semibold flex items-center gap-1 cursor-pointer"
-            >
-              <Printer className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-              <span className="hidden sm:inline">PDF</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Hero 2-Column Core */}
-        <div className="relative z-10 grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
-          {/* Left: Archetype + Poetic Couplet + Live Annual Pulse */}
-          <div className="xl:col-span-7 flex flex-col justify-between gap-4">
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="tag-verdict pill-cinnabar">
-                  {syn.overallGrade}
-                </span>
+                <button
+                  type="button"
+                  onClick={() => onNavigate("personal")}
+                  className="text-xs px-3 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <UserCheck className="w-3.5 h-3.5 tone-brand" />
+                  個人剖析
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCopyReport}
+                  className="text-xs px-3 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  {copied ? <Check className="w-3.5 h-3.5 tone-jade" /> : <Copy className="w-3.5 h-3.5 text-[var(--text-muted)]" />}
+                  {copied ? "已複製" : "複製總論"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShareCardOpen(true)}
+                  className="text-xs px-2.5 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1 cursor-pointer"
+                  title="生成高解析命格金句分享卡 PNG"
+                >
+                  <Sparkles className="w-3.5 h-3.5 tone-brand" />
+                  <span>金句卡</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="text-xs px-2.5 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <Printer className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+                  <span className="hidden sm:inline">PDF</span>
+                </button>
+              </>
+            }
+            tags={
+              <>
+                <span className="tag-verdict pill-cinnabar">{syn.overallGrade}</span>
                 <span className={`tag-verdict ${phasePillClass}`}>
                   {data.meta.targetYear} 盤勢：{syn.currentPhaseTag}
                 </span>
-                <span className="tag-metric bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-main)] font-mono">
-                  <span className="text-[var(--text-muted)] font-normal">綜合</span>
-                  <AnimatedNumber value={syn.overallScore} />
-                  <span className="text-[var(--text-muted)] font-normal">/100</span>
+                <span className="tier-tag-static font-mono">
+                  <span className="text-[var(--text-muted)]">綜合</span>
+                  <strong className="text-[var(--text-main)]"><AnimatedNumber value={syn.overallScore} /></strong>
+                  <span className="text-[var(--text-muted)]">/100</span>
                 </span>
                 {ap && (
-                  <span className="tag-metric bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-main)] font-mono">
+                  <span className="tier-tag-static font-mono">
                     <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: ap.annualScore >= 76 ? "var(--accent-jade)" : ap.annualScore >= 60 ? "var(--accent-gold)" : "var(--accent-cinnabar)" }} />
                     流年 {ap.ganZhi} · {ap.annualScore}分
                   </span>
                 )}
-              </div>
+              </>
+            }
+            meta={
+              <>
+                <span className="font-serif-editorial font-semibold tracking-[0.1em] text-[var(--text-secondary)]">
+                  卷一・玄樞總論
+                </span>
+                <span className="tier-meta-sep" aria-hidden="true">·</span>
+                <span className="tier-meta-item uppercase tracking-[0.1em]">01 · GENSHU ARCHIVAL FOLIO</span>
+                <span className="tier-meta-sep" aria-hidden="true">·</span>
+                <ArchivalSpecStamp
+                  code="EoT"
+                  label={`真太陽時 ${data.bazi.trueSolar.trueSolarTime}`}
+                />
+              </>
+            }
+          />
+        </div>
 
-              <h2 className="type-display">
-                {syn.archetypeTitle}
-              </h2>
+        {/* Hero 2-Column Core */}
+        <div className="relative z-10 grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+          {/* Left: Poetic Couplet + Live Annual Pulse */}
+          <div className="xl:col-span-7 flex flex-col justify-between gap-4">
+            <div className="space-y-4">
               {(data.bazi.trueSolar.dstApplied?.active ||
                 data.bazi.trueSolar.boundaryGuard?.nearShichenBoundary) && (
                 <div className="rounded-xl surface-elevated border border-[var(--accent-gold)]/40 px-3.5 py-2.5 text-xs space-y-1">

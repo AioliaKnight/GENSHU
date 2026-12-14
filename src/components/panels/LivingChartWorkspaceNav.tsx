@@ -7,7 +7,6 @@ import {
   ArrowRight,
   BookOpen,
   Compass,
-  FlaskConical,
   HeartPulse,
   LayoutGrid,
   Radar,
@@ -269,10 +268,6 @@ export function LivingChartWorkspaceNav({
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
           {/* Primary 4 Pillars inside official segmented-track */}
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0">
-            <span className="hidden xl:inline-flex items-center gap-1 rounded-md border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] px-2 py-1 text-[11px] font-mono font-semibold shrink-0 mr-1">
-              <FlaskConical className="h-3.5 w-3.5" />
-              BETA
-            </span>
             <div className="inline-flex items-center gap-1 p-1 rounded-lg segmented-track">
               {PRIMARY_TABS.map((tab) => {
                 const Icon = tab.icon;

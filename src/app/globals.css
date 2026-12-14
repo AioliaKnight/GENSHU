@@ -819,7 +819,8 @@ a,
   border: 1px solid var(--border-subtle);
   color: var(--text-main);
 }
-.tag-slip:hover {
+button.tag-slip:hover,
+a.tag-slip:hover {
   border-color: var(--border-strong);
 }
 
@@ -2101,4 +2102,103 @@ div[id] {
   .meihua-stage-reveal {
     animation: none !important;
   }
+}
+
+/* =========================================================================
+   GENSHU CIS v5.1 — SUBTRACTION, EDITORIAL MASTHEAD & 3-TIER TAG HIERARCHY
+   Row 1 (優先): 可展開・轉連結 (Interactive controls with crisp border affordance)
+   Row 2 (次要): 純標籤 (Calm static semantic tags, zero button chrome)
+   Row 3 (最後): 內部資訊來源 (Quiet monospace archival colophon, zero pill chrome)
+   ========================================================================= */
+.breadcrumb-hairline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.folio-title {
+  font-family: var(--font-serif), "Noto Serif TC", "Songti TC", Georgia, serif;
+  font-size: clamp(1.28rem, 2.05vw, 1.58rem);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: 0.045em;
+  color: var(--text-main);
+}
+
+.folio-subtitle {
+  font-size: 0.875rem;
+  line-height: 1.74;
+  letter-spacing: 0.018em;
+  color: var(--text-secondary);
+  max-width: 46rem;
+}
+
+.tier-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+/* Row 1 — 優先（第一排）：可展開、轉連結 */
+.tier-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Row 2 — 次要（第二排）：無法展開的純靜態標籤 */
+.tier-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tier-tag-static {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 5px;
+  padding: 0.16rem 0.54rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.025em;
+  font-variant-numeric: tabular-nums;
+  background-color: var(--bg-reading-well);
+  border: 1px solid color-mix(in srgb, var(--border-subtle) 70%, transparent);
+  color: var(--text-secondary);
+  cursor: default;
+}
+
+/* Row 3 — 最後（第三排）：內部資訊來源（版本號、引擎代碼、卷目落款） */
+.tier-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid color-mix(in srgb, var(--border-subtle) 65%, transparent);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.tier-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  color: var(--text-muted);
+}
+
+.tier-meta-sep {
+  opacity: 0.45;
+  user-select: none;
 }

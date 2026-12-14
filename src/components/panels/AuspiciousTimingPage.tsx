@@ -184,20 +184,21 @@ export function AuspiciousTimingPage({
             ]}
           />
         }
+        tags={
+          <>
+            <span className="tier-tag-static pill-gold font-semibold">
+              日主：{data.bazi.dayMaster.gan}（{data.bazi.dayMaster.element} · {data.bazi.dayMaster.strengthLabel}）
+            </span>
+            <span className="tier-tag-static pill-jade font-semibold">
+              本命喜用：{xiYong.join("、")}
+            </span>
+            <span className="tier-tag-static pill-cinnabar font-semibold">
+              宜避忌神：{jiShen.join("、")}
+            </span>
+          </>
+        }
       >
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="px-2.5 py-1 rounded-md pill-gold font-semibold">
-            日主：{data.bazi.dayMaster.gan}（{data.bazi.dayMaster.element} · {data.bazi.dayMaster.strengthLabel}）
-          </span>
-          <span className="px-2.5 py-1 rounded-md pill-jade font-semibold">
-            本命喜用：{xiYong.join("、")}
-          </span>
-          <span className="px-2.5 py-1 rounded-md pill-cinnabar font-semibold">
-            宜避忌神：{jiShen.join("、")}
-          </span>
-        </div>
-
-        <div className="pt-2 border-t border-[var(--border-subtle)] flex flex-wrap items-end justify-between gap-3">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="flex flex-wrap items-end gap-3">
             <label className="space-y-1">
               <span className="block text-[11px] font-semibold text-[var(--text-muted)]">起始日期</span>

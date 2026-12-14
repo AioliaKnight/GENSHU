@@ -60,23 +60,24 @@ export function BindruneAtelierPage({
             ]}
           />
         }
-      >
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          {birthRune && (
-            <span className="px-2.5 py-1 rounded-md pill-gold font-semibold">
-              本命半月符：{birthRune.rune.glyph} {birthRune.rune.nameZh}（{birthRune.rune.element}象）
+        tags={
+          <>
+            {birthRune && (
+              <span className="tier-tag-static pill-gold font-semibold">
+                本命半月符：{birthRune.rune.glyph} {birthRune.rune.nameZh}（{birthRune.rune.element}象）
+              </span>
+            )}
+            <span className="tier-tag-static pill-jade font-semibold">
+              本命喜用：{baziXiYong.join("、")}
             </span>
-          )}
-          <span className="px-2.5 py-1 rounded-md pill-jade font-semibold">
-            本命喜用：{baziXiYong.join("、")}
-          </span>
-          {baziWeakElements.length > 0 && (
-            <span className="px-2.5 py-1 rounded-md surface-elevated font-medium text-[var(--text-secondary)]">
-              原局偏弱：{baziWeakElements.join("、")}
-            </span>
-          )}
-        </div>
-      </SongFolioHero>
+            {baziWeakElements.length > 0 && (
+              <span className="tier-tag-static">
+                原局偏弱：{baziWeakElements.join("、")}
+              </span>
+            )}
+          </>
+        }
+      />
 
       <BindruneStudio
         userName={userName}

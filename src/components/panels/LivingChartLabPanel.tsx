@@ -523,24 +523,30 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   return (
     <div className="space-y-5 pb-20 md:pb-4">
       <SongFolioHero
-        eyebrow="GENSHU EXPERIMENTAL LAB · 隔離實驗艙（不影響經典排盤）"
+        eyebrow="GENSHU EXPERIMENTAL LAB"
         title="活盤實驗室・會隨你成長的人生導航"
         subtitle="把東西十脈當作先天起點地圖，透過每日 15 秒微校準、現代心理網路與反事實因果推演，打造隨時間越用越準的個人決策儀表板。"
         sealLabel="實驗・活盤導航"
         backdropMotif="celestial"
-      >
-        <div className="flex flex-wrap gap-2 pt-2 text-xs">
-          <span className="rounded-full border border-[var(--accent-brand)]/40 bg-[var(--accent-brand)]/10 px-3 py-1 font-medium text-[var(--accent-brand)]">
-            {statusLabel}
-          </span>
-          <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-1 text-[var(--text-muted)]">
+        tags={
+          <>
+            <span className="tier-tag-static pill-brand font-medium">
+              {statusLabel}
+            </span>
+            <span className="tier-tag-static pill-gold font-medium">
+              活盤信心 {living.overallConfidencePct}%
+            </span>
+            <span className="tier-tag-static">
+              隔離實驗艙（不影響經典排盤）
+            </span>
+          </>
+        }
+        meta={
+          <span className="tier-meta-item">
             NS-CM v7.0 · {LIVING_CHART_INSTRUMENT_VERSION}
           </span>
-          <span className="rounded-full border border-[var(--accent-gold)]/40 bg-[var(--accent-gold)]/10 px-3 py-1 font-medium text-[var(--accent-gold)]">
-            活盤信心 {living.overallConfidencePct}%
-          </span>
-        </div>
-      </SongFolioHero>
+        }
+      />
 
       <div ref={workspaceTopRef} className="scroll-mt-4" />
 

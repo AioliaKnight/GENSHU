@@ -260,17 +260,14 @@ export function RelatedModulesStrip({ activeTab, onNavigate }: RelatedModulesStr
       aria-label="相關系統導覽與比較"
       className="surface-card rounded-xl border border-[var(--border-subtle)] p-4 sm:p-5 space-y-3.5 mt-6 no-print"
     >
-      <div className="flex flex-wrap items-start justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)]/75">
-        <div className="space-y-1 min-w-0">
-          <div className="flex items-center gap-1.5 text-[10.5px] font-mono tracking-[0.14em] text-[var(--text-muted)] uppercase">
-            <Scale className="w-3.5 h-3.5 tone-brand shrink-0" />
-            <span>{spec.eyebrow}</span>
-          </div>
-          <h3 className="font-serif-editorial font-bold text-sm sm:text-[15px] text-[var(--text-main)] leading-snug">
-            {spec.comparisonTitle}
-          </h3>
+      <div className="space-y-1 pb-2.5 border-b border-[var(--border-subtle)]/75">
+        <h3 className="font-serif-editorial font-bold text-[15px] sm:text-base text-[var(--text-main)] leading-snug">
+          {spec.comparisonTitle}
+        </h3>
+        <div className="flex items-center gap-1.5 text-[11px] font-mono tracking-[0.06em] text-[var(--text-muted)]">
+          <Scale className="w-3 h-3 tone-brand shrink-0" />
+          <span>{spec.eyebrow}</span>
         </div>
-        <span className="pill-brand text-[10.5px] shrink-0">跨脈互參導覽</span>
       </div>
 
       <p className="reading-well rounded-lg px-3.5 py-2.5 text-[12.5px] sm:text-[13px] leading-[1.78] text-[var(--text-secondary)]">

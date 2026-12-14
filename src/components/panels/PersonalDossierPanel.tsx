@@ -225,38 +225,31 @@ export function PersonalDossierPanel({
         eyebrow="01 · PERSONAL LIFE DOSSIER"
         sealLabel="卷三・人生專論"
         title={prof.personaTagline}
-        subtitle={
-          <span className="inline-flex items-center gap-2 flex-wrap">
-            <span className="font-semibold text-[var(--text-main)]">
-              {userName} 的專屬個人命運深度卷宗
-            </span>
-            <span className="tag-neutral text-[10.5px] font-medium px-2 py-0.5 rounded">
+        subtitle={`${userName} 的專屬個人命運深度卷宗`}
+        actions={
+          <button
+            type="button"
+            onClick={() => generateAntiqueShareCardPng(data, userName)}
+            className="text-xs px-3.5 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5 tone-brand" />
+            下載古風命格印卡 (PNG)
+          </button>
+        }
+        tags={
+          <>
+            <span className="tier-tag-static pill-brand font-medium">
               {prof.mbtiStyleMapping}
             </span>
-          </span>
+            {prof.coreKeywords.map((kw) => (
+              <span key={kw} className="tier-tag-static">
+                <span className="tone-brand font-bold">#</span>
+                {kw}
+              </span>
+            ))}
+          </>
         }
-        actions={
-          <div className="flex flex-wrap items-center gap-2 no-print">
-            <button
-              type="button"
-              onClick={() => generateAntiqueShareCardPng(data, userName)}
-              className="text-xs px-3.5 py-2 rounded-lg btn-secondary font-semibold flex items-center gap-1.5 cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5 tone-brand" />
-              下載古風命格印卡 (PNG)
-            </button>
-          </div>
-        }
-      >
-        <div className="flex flex-wrap gap-1.5 pt-1 border-t border-[var(--border-subtle)]/75">
-          {prof.coreKeywords.map((kw) => (
-            <span key={kw} className="tag-slip">
-              <span className="tone-brand font-bold">#</span>
-              {kw}
-            </span>
-          ))}
-        </div>
-      </SongFolioHero>
+      />
 
       {/* 2. Six Comprehensive Personal Life Topics (Personality / Career / Wealth / Love / Health / Social) */}
       <section className="space-y-4">

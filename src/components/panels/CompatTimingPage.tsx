@@ -119,19 +119,20 @@ export function CompatTimingPage({
             ]}
           />
         }
-      >
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="px-2.5 py-1 rounded-md pill-gold font-semibold">
-            我方日主：{data.bazi.dayMaster.gan}（{data.bazi.dayMaster.element}）
-          </span>
-          <span className="px-2.5 py-1 rounded-md pill-brand font-semibold">
-            本命喜用：{data.bazi.dayMaster.xiYong.join("、")}
-          </span>
-          <span className="px-2.5 py-1 rounded-md surface-elevated font-medium text-[var(--text-secondary)]">
-            太陽 {data.western.sunSign} · 上升 {data.western.ascendantApprox}
-          </span>
-        </div>
-      </SongFolioHero>
+        tags={
+          <>
+            <span className="tier-tag-static pill-gold font-semibold">
+              我方日主：{data.bazi.dayMaster.gan}（{data.bazi.dayMaster.element}）
+            </span>
+            <span className="tier-tag-static pill-brand font-semibold">
+              本命喜用：{data.bazi.dayMaster.xiYong.join("、")}
+            </span>
+            <span className="tier-tag-static">
+              太陽 {data.western.sunSign} · 上升 {data.western.ascendantApprox}
+            </span>
+          </>
+        }
+      />
 
       <PaywallGate
         tier={tier}
