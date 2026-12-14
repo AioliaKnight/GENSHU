@@ -199,12 +199,12 @@ export function LifeLineOverlayCard({
         <p className="text-[var(--text-main)] leading-relaxed">{overlay.verdictSummary}</p>
         <div className="flex flex-wrap gap-3 pt-1 text-[11px] text-[var(--text-muted)]">
           <span>
-            🏆 <strong>跑贏命盤高光點：</strong>
+            <strong>跑贏命盤高光點：</strong>
             {overlay.outperformChapter.label}（主觀 {overlay.outperformChapter.subjectiveScore} vs.
             大運 {overlay.outperformChapter.classicalScore}）
           </span>
           <span>
-            🎯 <strong>最貼合共振點：</strong>
+            <strong>最貼合共振點：</strong>
             {overlay.resonanceChapter.label}
           </span>
         </div>

@@ -2938,6 +2938,29 @@ await test("61. Living-Chart v2.0 Facade & JSON Backup/Restore Checksum + Allowl
   assert.equal(invalid.valid, false, "Tampered backup JSON must fail checksum verification");
 });
 
+// Test #62: Zero-Emoji Editorial Policy Regression Guard (v9.21)
+await test("62. Zero-Emoji Editorial Policy: Zero Pictorial Emojis Across src/ & Policy Documented", async () => {
+  const emojiRe = /[\u{1F300}-\u{1F6FF}\u{1F900}-\u{1FAFF}\u26A0\u26A1\u2702-\u2705\u2728\u274C\u274E\u2753-\u2755\u2757\u2764\u2B50\u2B55\u23F0-\u23F3]/u;
+  const violations = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (entry.name.endsWith(".ts") || entry.name.endsWith(".tsx")) {
+        const content = fs.readFileSync(full, "utf8");
+        const match = content.match(emojiRe);
+        if (match) violations.push(`${path.relative(process.cwd(), full)} (${match[0]})`);
+      }
+    }
+  };
+  walk(path.join(process.cwd(), "src"));
+  assert.equal(violations.length, 0, `Found forbidden pictorial emojis in src/: ${violations.join(", ")}`);
+
+  const archDoc = fs.readFileSync(path.join(process.cwd(), "docs/COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md"), "utf8");
+  assert.ok(archDoc.includes("Zero-Emoji Editorial Policy"), "Architecture doc must document Zero-Emoji Editorial Policy");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

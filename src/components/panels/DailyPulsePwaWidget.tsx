@@ -166,7 +166,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
       return;
     }
     const ok = await sendLivingChartPwaNotification({
-      title: "✨ 天機玄樞・活盤每日微校準",
+      title: "天機玄樞・活盤每日微校準",
       body: `今日一題（${activeQuestion.categoryLabel}）：${activeQuestion.prompt}`,
       tag: `genshu-test-${Date.now()}`,
     });
@@ -260,7 +260,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
           <span className="text-[var(--text-muted)]">{activeQuestion.whyItHelps}</span>
         </div>
         <div className="text-[11px] text-[var(--text-muted)] bg-[var(--bg-reading-well)] rounded-lg px-2.5 py-1.5">
-          🎯 {adaptiveSelection.selectionReason}
+          {adaptiveSelection.selectionReason}
         </div>
 
         <p className="font-serif text-base sm:text-lg font-bold text-[var(--text-main)] leading-snug">

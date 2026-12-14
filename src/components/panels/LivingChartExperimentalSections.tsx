@@ -738,7 +738,7 @@ export function NeuroSymbolicCheckupStage({
         </div>
 
         <div className="rounded-xl bg-[var(--accent-brand)]/8 border border-[var(--accent-brand)]/25 px-4 py-3 text-xs sm:text-sm text-[var(--text-main)] leading-relaxed">
-          💡 <strong>白話建議：</strong>
+          <strong>白話建議：</strong>
           {birthSens.rectificationHint}
         </div>
       </section>
@@ -828,7 +828,7 @@ export function NeuroSymbolicCheckupStage({
         {baziAudit.fourLayerYongShen.diseases.length > 0 && (
           <div className="rounded-xl border border-[#b69256]/45 bg-[#b69256]/10 p-4 space-y-2">
             <div className="text-xs font-bold text-[var(--accent-gold)]">
-              ⚠️ 系統幫你抓到的結構性盲點與解法
+              系統幫你抓到的結構性盲點與解法
             </div>
             <ul className="space-y-1.5 text-xs text-[var(--text-main)] leading-relaxed">
               {baziAudit.fourLayerYongShen.diseases.map((d) => (
@@ -869,7 +869,7 @@ export function NeuroSymbolicCheckupStage({
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl border border-[var(--accent-brand)]/35 bg-[var(--accent-brand)]/8 p-3.5 space-y-1">
               <div className="text-[11px] font-medium text-[var(--text-muted)]">
-                🌟 最容易聚財／聚資源的領域
+                最容易聚財／聚資源的領域
               </div>
               <div className="font-serif text-lg font-bold text-[var(--accent-brand)]">
                 {zwGraph.topResourcePalace.palaceName}
@@ -881,7 +881,7 @@ export function NeuroSymbolicCheckupStage({
             </div>
             <div className="rounded-xl border border-[#b94137]/35 bg-[#b94137]/8 p-3.5 space-y-1">
               <div className="text-[11px] font-medium text-[var(--text-muted)]">
-                ⚡ 最容易內耗／承壓的領域
+                最容易內耗／承壓的領域
               </div>
               <div className="font-serif text-lg font-bold text-[var(--accent-cinnabar)]">
                 {zwGraph.topPressurePalace.palaceName}
@@ -1139,7 +1139,7 @@ export function ModernPsychologyWellbeingStage({
             <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-bold text-[var(--text-main)]">
-                  🎯 你的生活與內心渴望有多對齊？
+                  你的生活與內心渴望有多對齊？
                 </span>
                 <span className="font-mono font-bold text-sm text-[var(--accent-brand)]">
                   對齊度 {psychV4.valueAlignmentPct}%
@@ -1149,14 +1149,14 @@ export function ModernPsychologyWellbeingStage({
                 {psychV4.valueDiagnosis}
               </p>
               <p className="text-xs text-[var(--text-muted)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]">
-                🤝 {psychV4.honestyHumilityNote}
+                {psychV4.honestyHumilityNote}
               </p>
             </div>
 
             <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-bold text-[var(--text-main)]">
-                  🔋 這是「太累了」還是「運勢低潮」？
+                  這是「太累了」還是「運勢低潮」？
                 </span>
                 <span
                   className="font-semibold px-2.5 py-0.5 rounded-full text-xs"
@@ -1184,7 +1184,7 @@ export function ModernPsychologyWellbeingStage({
               }}
             >
               <div className="text-sm font-bold text-[var(--accent-brand)]">
-                🌱 {psychV4.leverageNode.title}
+                {psychV4.leverageNode.title}
               </div>
               <p className="text-xs text-[var(--text-main)] leading-relaxed">
                 {psychV4.leverageNode.reason}
@@ -1195,7 +1195,7 @@ export function ModernPsychologyWellbeingStage({
                   {psychV4.schemaToAct.schemaName}（{psychV4.schemaToAct.classicalTrigger}）
                 </div>
                 <div className="font-semibold text-[var(--accent-brand)] leading-relaxed">
-                  ⚡ {psychV4.schemaToAct.actMicroAction}
+                  {psychV4.schemaToAct.actMicroAction}
                 </div>
               </div>
             </div>
@@ -1550,11 +1550,11 @@ export function LivingChartTheoryWhitepaper({
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs leading-relaxed">
               <div className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-3.5 space-y-1">
-                <div className="font-bold text-[var(--accent-brand)]">💬 生活比喻</div>
+                <div className="font-bold text-[var(--accent-brand)]">生活比喻</div>
                 <p className="text-[var(--text-main)]">{p.metaphor}</p>
               </div>
               <div className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-3.5 space-y-1">
-                <div className="font-bold text-[var(--accent-gold)]">🔍 解決什麼痛點</div>
+                <div className="font-bold text-[var(--accent-gold)]">解決什麼痛點</div>
                 <p className="text-[var(--text-muted)]">{p.problem}</p>
               </div>
               <div className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-3.5 space-y-1">

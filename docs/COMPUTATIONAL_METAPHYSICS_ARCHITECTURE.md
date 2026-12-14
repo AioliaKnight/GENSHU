@@ -256,3 +256,14 @@ $$A = \sqrt{\beta^2 + \gamma^2}, \qquad \phi = \text{atan2}(\gamma, \beta) \bmod
 | **超圖與符號結構平衡** | `pnnl/HyperNetX` + `alfonsosemeraro/sygno` | 以多體乘積閘門 $\Phi(e_h)$ 偵測八字「三合局／三刑」與紫微「三方四正」成局或待填實狀態，並求解五行交戰之最佳「通關用神」(`computeHypergraphAndBalance`) |
 | **PySINDy 稀疏規則辨識** | `dynamicslab/pysindy` | 對 6 組古典非線性交互項執行 $L_0$ 稀疏篩選，萃取出當下真正起作用的前 1–3 條法則 (`computeSindySparseRules`) |
 | **CRPS 與 KOH 盲區分離** | `TheClimateCorporation/properscoring` + `idaholab/BayCal` / `HBMIN-GP` | 以高斯連續排序機率分數（CRPS）與 Kennedy–O'Hagan 殘差分解，分離「命盤參數修正」與「現代作息生活干擾 $\delta_{\text{GP}}$」(`computeCrpsAndKohCalibration`) |
+
+
+---
+
+## 17. 編輯與介面文案規範：零 Emoji 原則（Zero-Emoji Editorial Policy — v9.21）
+
+為維持天機玄樞（GENSHU）宋版典籍美學與高信賴專業語境，全站程式碼與文案嚴格執行以下規範，並由 `scripts/test-engines.mjs` 第 62 項回歸測試強制守門：
+
+1. **禁止使用彩色圖形 Emoji**：所有 UI 元件、標題、標籤、提示語、通知、引擎輸出文字與資料敘述，一律禁止出現圖形化 Emoji（涵蓋 Unicode `U+1F300–U+1F6FF`、`U+1F900–U+1FAFF`、`⚡`、`⚠️`、`✨`、`⭐`、`✅`、`❌`、`💡`、`🎯`、`🔮` 等）。
+2. **視覺引導改用單色向量圖示**：需要視覺階層或狀態標記時，統一採用 `lucide-react` 單色線條圖示搭配 CIS v5 語意色票（`--accent-brand`、`--accent-gold`、`--accent-cinnabar`）。
+3. **專業術數符號白名單**：僅允許保留具備真實天文、鍊金、盧恩或易經卦象意義之傳統單色符號（如行星符號 `☉☽☿♀♂♃♄♅♆♇☊℞⊗`、四元素鍊金符 `🜁🜂🜃🜄`、古盧恩 `ᚠ–ᛰ` 與八卦六十四卦 `☰–☷`）。

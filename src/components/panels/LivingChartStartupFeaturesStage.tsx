@@ -177,7 +177,7 @@ export function LivingChartStartupFeaturesStage({
         </div>
 
         <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] px-4 py-3 text-xs text-[var(--text-muted)] leading-relaxed">
-          🧭 <strong>文化反差提醒：</strong>若你長期處在偏向「
+          <strong>文化反差提醒：</strong>若你長期處在偏向「
           <strong className="text-[var(--text-main)]">{culturalMatch.contrastHub.hub.cityName}</strong>
           （{culturalMatch.contrastHub.hub.tagline}）」型態的組織文化（契合度{" "}
           {culturalMatch.contrastHub.matchScore}%），較容易出現隱性內耗，這多半源於環境節奏與你的天賦頻率錯頻。
@@ -208,7 +208,7 @@ export function LivingChartStartupFeaturesStage({
             {lifeStage.stage.plainSummary}
           </p>
           <div className="rounded-xl border border-[var(--accent-brand)]/30 bg-[var(--accent-brand)]/7 p-3.5 text-xs text-[var(--text-main)] leading-relaxed">
-            <strong>🎯 此階段的關鍵成年禮行動：</strong>
+            <strong>此階段的關鍵成年禮行動：</strong>
             {lifeStage.stage.keyRiteAction}
           </div>
           <div className="space-y-1.5 pt-1">
@@ -252,18 +252,18 @@ export function LivingChartStartupFeaturesStage({
             {wuyun.yearTone}
           </p>
           <div className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-3.5 space-y-1.5 text-xs">
-            <div className="font-bold text-[var(--text-main)]">📅 上下半年節奏建議</div>
+            <div className="font-bold text-[var(--text-main)]">上下半年節奏建議</div>
             <p className="text-[var(--text-muted)] leading-relaxed">{wuyun.rhythmTip}</p>
           </div>
           <div className="rounded-xl bg-[var(--accent-brand)]/8 border border-[var(--accent-brand)]/25 p-3.5 space-y-1 text-xs">
             <div className="font-bold text-[var(--accent-brand)]">
-              ✨ 與你個人命盤的年度共振
+              與你個人命盤的年度共振
             </div>
             <p className="text-[var(--text-main)] leading-relaxed">{wuyun.personalSynergyNote}</p>
           </div>
           <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3 space-y-1 text-[11px] text-[var(--text-muted)] leading-relaxed">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold text-[var(--text-main)]">📖 五運六氣古典口訣註解</span>
+              <span className="font-semibold text-[var(--text-main)]">五運六氣古典口訣註解</span>
               <span className="font-mono text-[10px] text-[var(--accent-brand)] font-semibold">
                 {wuyun.ruleProvenanceCode}
               </span>
@@ -377,7 +377,7 @@ export function LivingChartStartupFeaturesStage({
               </div>
 
               <div className="rounded-xl bg-[var(--bg-reading-well)] px-3 py-2 text-[11px] text-[var(--text-main)] leading-relaxed">
-                🛡️ <strong>護欄提醒：</strong>
+                <strong>護欄提醒：</strong>
                 {b.guardrail}
               </div>
             </div>
@@ -521,7 +521,7 @@ export function LivingChartStartupFeaturesStage({
               </div>
             ))}
             <div className="rounded-xl bg-[var(--accent-brand)]/8 border border-[var(--accent-brand)]/25 px-3.5 py-2.5 text-xs text-[var(--text-main)] leading-relaxed">
-              💡 {rectification.confidenceNote}
+              {rectification.confidenceNote}
             </div>
           </div>
         </div>

@@ -89,7 +89,7 @@ export function ActiveInferenceCompassCard({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1 text-xs">
           <div className="rounded-xl bg-[var(--accent-brand)]/6 border border-[var(--accent-brand)]/20 p-3 space-y-1">
             <div className="font-bold text-[var(--accent-brand)]">
-              🔎 探索配額建議（降低不確定度）
+              探索配額建議（降低不確定度）
             </div>
             {compass.epistemicActions.map((a, idx) => (
               <p key={idx} className="text-[var(--text-muted)] leading-relaxed">
@@ -99,7 +99,7 @@ export function ActiveInferenceCompassCard({
           </div>
           <div className="rounded-xl bg-[var(--accent-gold)]/8 border border-[var(--accent-gold)]/25 p-3 space-y-1">
             <div className="font-bold text-[var(--text-main)]">
-              🎯 收割配額建議（放大既有優勢）
+              收割配額建議（放大既有優勢）
             </div>
             {compass.pragmaticActions.map((a, idx) => (
               <p key={idx} className="text-[var(--text-muted)] leading-relaxed">
@@ -155,7 +155,7 @@ export function ActiveInferenceCompassCard({
           {compass.causalDecomposition.honestVerdict}
         </p>
         <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
-          ⚡ <strong>翻轉臨界點：</strong>
+          <strong>翻轉臨界點：</strong>
           {compass.causalDecomposition.flipThresholdNote}
         </p>
       </div>
