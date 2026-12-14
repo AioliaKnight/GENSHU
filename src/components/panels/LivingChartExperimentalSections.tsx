@@ -23,6 +23,7 @@ import {
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import { DailyPulsePwaWidget } from "@/components/panels/DailyPulsePwaWidget";
 import { SolarTermPixelAndInertiaCard } from "@/components/panels/SolarTermPixelAndInertiaCard";
+import { ForecastAuditLedgerCard } from "@/components/panels/ForecastAuditLedgerCard";
 import type { AxisVector } from "@/lib/engines/computationalMetaphysicsEngine";
 import {
   computeBirthTimeSensitivity,
@@ -886,6 +887,7 @@ export function ModernPsychologyWellbeingStage({
     <div className="space-y-6">
       <DailyPulsePwaWidget />
       <SolarTermPixelAndInertiaCard />
+      <ForecastAuditLedgerCard analysis={analysis} livingVector={livingVector} />
       <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-5">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">

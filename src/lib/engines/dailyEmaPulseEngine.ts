@@ -338,3 +338,101 @@ export function computeDailyEmaPrecision(
     axisAverages,
   };
 }
+
+export interface AdaptiveEmaSelection {
+  question: DailyEmaQuestion;
+  ruleCode: string;
+  fisherInfo: number;
+  uncertaintyReductionPct: number;
+  selectionReason: string;
+}
+
+const AXIS_LABELS_ZH: Record<BehaviorAxisId, string> = {
+  O: "開放探索（O）",
+  C: "秩序執行（C）",
+  E: "行動推進（E）",
+  A: "關係親和（A）",
+  S: "情緒韌性（S）",
+  R: "風險槓桿（R）",
+};
+
+/**
+ * NS-CM v7.0 IRT / CAT Adaptive Daily Question Selector
+ * Computes per-axis observation count & variance, then picks the unanswered item
+ * maximizing 2PL Fisher Information * axis uncertainty so calibration converges faster.
+ */
+export function selectAdaptiveEmaQuestion(
+  dateKey: string,
+  entries: DailyEmaEntry[],
+  practiceOffset = 0,
+): AdaptiveEmaSelection {
+  const validEntries = entries.filter((e) => !e.dateKey.includes("_p"));
+  const recentIds = new Set(entries.slice(-18).map((e) => e.questionId));
+
+  const axisStats: Record<BehaviorAxisId, { count: number; mean: number; variance: number }> = {
+    O: { count: 0, mean: 3, variance: 1.4 },
+    C: { count: 0, mean: 3, variance: 1.4 },
+    E: { count: 0, mean: 3, variance: 1.4 },
+    A: { count: 0, mean: 3, variance: 1.4 },
+    S: { count: 0, mean: 3, variance: 1.4 },
+    R: { count: 0, mean: 3, variance: 1.4 },
+  };
+
+  const buckets: Record<BehaviorAxisId, number[]> = { O: [], C: [], E: [], A: [], S: [], R: [] };
+  for (const e of validEntries) {
+    if (buckets[e.axis]) buckets[e.axis].push(e.score);
+  }
+
+  for (const axis of Object.keys(buckets) as BehaviorAxisId[]) {
+    const arr = buckets[axis];
+    if (arr.length > 0) {
+      const mean = arr.reduce((a, b) => a + b, 0) / arr.length;
+      const variance =
+        arr.length > 1
+          ? arr.reduce((acc, x) => acc + Math.pow(x - mean, 2), 0) / (arr.length - 1)
+          : 1.25;
+      axisStats[axis] = { count: arr.length, mean, variance: Math.max(0.35, variance) };
+    }
+  }
+
+  const parts = dateKey.split("-").map((x) => parseInt(x, 10));
+  const daySeed = Math.abs((parts[0] || 2026) * 372 + (parts[1] || 1) * 31 + (parts[2] || 1) + practiceOffset * 7);
+
+  const scored = DAILY_EMA_QUESTION_BANK.map((q, idx) => {
+    const stat = axisStats[q.axis];
+    // 2PL discrimination (1.10 .. 1.48) & difficulty (-0.5 .. +0.5) derived deterministically
+    const a = 1.12 + ((idx * 13) % 36) * 0.01;
+    const b = (((idx * 7) % 11) - 5) * 0.1;
+    const theta = (stat.mean - 3) * 0.65;
+    const prob = 1 / (1 + Math.exp(-a * (theta - b)));
+    const fisherInfo = a * a * prob * (1 - prob);
+
+    // Higher uncertainty when axis has fewer samples or higher observed variance
+    const axisUncertainty = (1 / Math.sqrt(stat.count + 1)) * (0.7 + stat.variance * 0.3);
+    const freshnessBoost = recentIds.has(q.id) ? 0.35 : 1.0;
+    const tieBreak = (((idx + daySeed) % DAILY_EMA_QUESTION_BANK.length) / 1000);
+    const utility = fisherInfo * axisUncertainty * freshnessBoost + tieBreak;
+
+    return { q, idx, fisherInfo, axisUncertainty, utility, count: stat.count };
+  });
+
+  scored.sort((x, y) => y.utility - x.utility);
+  const picked = scored[practiceOffset % Math.min(4, scored.length)] ?? scored[0];
+  const uncertaintyReductionPct = Math.min(
+    26,
+    Math.max(5, Math.round(picked.fisherInfo * picked.axisUncertainty * 34)),
+  );
+  const axisLabel = AXIS_LABELS_ZH[picked.q.axis];
+  const selectionReason =
+    picked.count === 0
+      ? `你的「${axisLabel}」尚無日常觀測樣本，IRT 演算法優先挑出這題以快速補齊盲區。`
+      : `「${axisLabel}」目前不確定度相對較高（已測 ${picked.count} 次），這題能帶來最高的資訊增益。`;
+
+  return {
+    question: picked.q,
+    ruleCode: `EMA-IRT-${String(picked.q.daySlot).padStart(2, "0")}`,
+    fisherInfo: Number(picked.fisherInfo.toFixed(2)),
+    uncertaintyReductionPct,
+    selectionReason,
+  };
+}

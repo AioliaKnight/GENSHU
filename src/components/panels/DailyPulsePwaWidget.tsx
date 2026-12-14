@@ -14,7 +14,7 @@ import {
 import {
   computeDailyEmaPrecision,
   getLocalDateKey,
-  getTodayEmaQuestion,
+  selectAdaptiveEmaQuestion,
   type DailyEmaEntry,
 } from "@/lib/engines/dailyEmaPulseEngine";
 import {
@@ -64,15 +64,11 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
     [entries, todayKey],
   );
 
-  const activeQuestion = useMemo(() => {
-    const answeredIds = entries.map((e) => e.questionId);
-    // Allow user to preview another question in practice mode
-    const syntheticDate =
-      practiceOffset === 0
-        ? todayKey
-        : `2026-01-${String(((practiceOffset % 28) + 1)).padStart(2, "0")}`;
-    return getTodayEmaQuestion(syntheticDate, answeredIds);
-  }, [entries, todayKey, practiceOffset]);
+  const adaptiveSelection = useMemo(
+    () => selectAdaptiveEmaQuestion(todayKey, entries, practiceOffset),
+    [entries, todayKey, practiceOffset],
+  );
+  const activeQuestion = adaptiveSelection.question;
 
   const precision = useMemo(() => computeDailyEmaPrecision(entries), [entries]);
 
@@ -224,11 +220,19 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
 
       {/* Question Card */}
       <div className="rounded-2xl border border-[var(--border-ink)]/80 bg-white/85 p-4 sm:p-5 space-y-3.5">
-        <div className="flex items-center justify-between gap-2 text-xs">
-          <span className="font-semibold text-[var(--accent-brand)]">
-            今日題目 #{activeQuestion.daySlot}・{activeQuestion.categoryLabel}
-          </span>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="font-semibold text-[var(--accent-brand)]">
+              IRT 智慧挑題 #{activeQuestion.daySlot}・{activeQuestion.categoryLabel}
+            </span>
+            <span className="rounded-md bg-[var(--accent-brand)]/10 text-[var(--accent-brand)] px-1.5 py-0.5 font-mono text-[10px] font-semibold">
+              {adaptiveSelection.ruleCode} · 預估降噪 -{adaptiveSelection.uncertaintyReductionPct}%
+            </span>
+          </div>
           <span className="text-[var(--text-sub)]">{activeQuestion.whyItHelps}</span>
+        </div>
+        <div className="text-[11px] text-[var(--text-sub)] bg-black/[0.025] rounded-lg px-2.5 py-1.5">
+          🎯 {adaptiveSelection.selectionReason}
         </div>
 
         <p className="font-serif text-base sm:text-lg font-bold text-[var(--text-ink)] leading-snug">

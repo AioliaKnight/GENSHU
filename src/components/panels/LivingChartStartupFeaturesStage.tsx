@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import { LifeLineOverlayCard } from "@/components/panels/LifeLineOverlayCard";
+import { ActiveInferenceCompassCard } from "@/components/panels/ActiveInferenceCompassCard";
 import type { AxisVector } from "@/lib/engines/computationalMetaphysicsEngine";
 import {
   computeAnthropologicalLifeStage,
@@ -127,7 +128,7 @@ export function LivingChartStartupFeaturesStage({
           🧭 <strong>文化反差提醒：</strong>若你長期處在偏向「
           <strong className="text-[var(--text-ink)]">{culturalMatch.contrastHub.hub.cityName}</strong>
           （{culturalMatch.contrastHub.hub.tagline}）」型態的組織文化（契合度{" "}
-          {culturalMatch.contrastHub.matchScore}%），較容易出現隱性內耗；並非你不夠努力，而是土壤節奏與你不同。
+          {culturalMatch.contrastHub.matchScore}%），較容易出現隱性內耗，這多半源於環境節奏與你的天賦頻率錯頻。
         </div>
       </section>
 
@@ -207,6 +208,15 @@ export function LivingChartStartupFeaturesStage({
               ✨ 與你個人命盤的年度共振
             </div>
             <p className="text-[var(--text-ink)] leading-relaxed">{wuyun.personalSynergyNote}</p>
+          </div>
+          <div className="rounded-xl bg-black/[0.03] border border-[var(--border-ink)]/50 p-3 space-y-1 text-[11px] text-[var(--text-sub)] leading-relaxed">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-semibold text-[var(--text-ink)]">📖 五運六氣古典口訣註解</span>
+              <span className="font-mono text-[10px] text-[var(--accent-brand)] font-semibold">
+                {wuyun.ruleProvenanceCode}
+              </span>
+            </div>
+            <p>{wuyun.classicalFormulaNote}</p>
           </div>
         </div>
       </section>
@@ -316,6 +326,9 @@ export function LivingChartStartupFeaturesStage({
           ))}
         </div>
       </section>
+
+      {/* 4.5 Active Inference Compass & Counterfactual Causal Refutation (NS-CM v7.0) */}
+      <ActiveInferenceCompassCard analysis={analysis} livingVector={livingVector} />
 
       {/* 5. Bayesian Birth-Time Rectification */}
       <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">

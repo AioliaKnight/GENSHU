@@ -1167,6 +1167,8 @@ export interface WuYunLiuQiRhythmResult {
   yearTone: string;
   rhythmTip: string;
   personalSynergyNote: string;
+  classicalFormulaNote: string;
+  ruleProvenanceCode: string;
 }
 
 const STEMS_10 = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
@@ -1190,6 +1192,26 @@ export function computeWuYunLiuQiRhythm(
       ? `今年大環境主運五行（「${yunInfo.element}」）正好補上你命盤的流通樞紐！非常適合順著年度節奏推進長期計畫。`
       : `今年大環境主運偏「${yunInfo.element}」，而你個人流通樞紐在「${bottleneckElement}」；日常作息多保留彈性與規律運動，能讓內外節奏自然銜接。（純生活節律參考，非醫療建議）`;
 
+  const STEM_PAIR_FORMULA: Record<string, { pair: string; baziElem: string }> = {
+    甲: { pair: "甲己化土（陽干太過）", baziElem: "陽木" },
+    己: { pair: "甲己化土（陰干不及）", baziElem: "陰土" },
+    乙: { pair: "乙庚化金（陰干不及）", baziElem: "陰木" },
+    庚: { pair: "乙庚化金（陽干太過）", baziElem: "陽金" },
+    丙: { pair: "丙辛化水（陽干太過）", baziElem: "陽火" },
+    辛: { pair: "丙辛化水（陰干不及）", baziElem: "陰金" },
+    丁: { pair: "丁壬化木（陰干不及）", baziElem: "陰火" },
+    壬: { pair: "丁壬化木（陽干太過）", baziElem: "陽水" },
+    戊: { pair: "戊癸化火（陽干太過）", baziElem: "陽土" },
+    癸: { pair: "戊癸化火（陰干不及）", baziElem: "陰水" },
+  };
+  const pairMeta = STEM_PAIR_FORMULA[stem] ?? STEM_PAIR_FORMULA["丙"];
+  const clashNote =
+    stem === "丙" && branch === "午"
+      ? "因此 2026 丙午年會出現典型的「司天君火在上（外熱）、歲運寒水在中（內寒）」水火激盪節律，上半年熱度高、底層又藏著冷靜與變動暗流。"
+      : `地支「${branch}」對應「${qiInfo.siTian}」，與中運「${yunInfo.yun}」共同構成全年的氣候與生活節律。`;
+
+  const classicalFormulaNote = `常見疑問小科普：子平八字看天干「${stem}」本氣屬${pairMeta.baziElem}，而《黃帝內經・素問》五運六氣的「歲運」依「天干五合化氣」定運——「${pairMeta.pair}」，故稱「${yunInfo.yun}」。${clashNote}`;
+
   return {
     targetYear,
     ganZhiYear,
@@ -1199,6 +1221,8 @@ export function computeWuYunLiuQiRhythm(
     yearTone: yunInfo.tone,
     rhythmTip: qiInfo.rhythmTip,
     personalSynergyNote,
+    classicalFormulaNote,
+    ruleProvenanceCode: `WYLQ-SW-${stem}${branch}`,
   };
 }
 

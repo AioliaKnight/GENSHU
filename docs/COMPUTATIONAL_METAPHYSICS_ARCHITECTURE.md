@@ -127,3 +127,37 @@ $$A = \sqrt{\beta^2 + \gamma^2}, \qquad \phi = \text{atan2}(\gamma, \beta) \bmod
 3. **貝氏世界線分支模擬器（I Ching 5D Projection Concept）**：結合 Dempster-Shafer 衝突質量 $K$ 與活盤行為向量，針對職涯、副業、關係與移居四大抉擇同步推演「主動破局」、「穩健蓄勢」、「跨界小步實驗」三條平行世界線。
 4. **五運六氣 × 時間生物學生活節律**：依干支歲運、司天與在泉結合個人五行流通樞紐，產出純生活節律與專注視窗建議（非醫療診斷）。
 5. **過往大事貝氏定盤（Bayesian Birth-Time Rectification）**：結合生時微擾先驗與三項生活行為線索，即時計算相鄰三時辰（前一時辰／輸入時辰／後一時辰）的後驗機率分佈。
+
+
+## 11. NS-CM v7.0 完整五層架構與理論白皮書（v8.9 實驗階段）
+
+本節整合 2026 年最新開源術數差分驗證框架、大規模心理計量實證、主動推論（Active Inference）、反事實因果反駁與凍結預言盲測機制，將 `/living-chart` 活盤實驗室升級為可證偽、可溯源的個人化因果決策引擎（全程隔離於實驗室，零侵入核心排盤引擎）。
+
+### 11.1 新增開源基準與跨領域理論來源
+
+| 領域 | 參考專案 / 資料集 | 吸收之核心方法論 | 本專案 Clean-Room MIT 落地模組 |
+| :--- | :--- | :--- | :--- |
+| **確定性術數與規則溯源** | `openfate-ai/bazi-engine` (111 萬筆 CC BY 4.0 命盤庫)、`yaomancy/liuyao-engine` (Apache-2.0)、`perfhelf/bigfishmarquis-qimen` | 硬事實與解釋分離、雙實作差分交叉驗證、每條斷語綁定規則 ID | `ProvenanceTag`、`WYLQ-SW-*` / `AI-EFE-*` / `BZ-YS-*` 溯源標籤 |
+| **天文曆法與盲測驗證** | `6tail/tyme4ts`、`cosinekitty/astronomy`、`shani8dev/jyotish-engine` (`kundali_verify`) | 凍結預言時間戳指紋與事後真實結果對照（Proper Scoring） | `forecastAuditLedger.ts`（FNV-1a 封存指紋 + Brier Score / BSS） |
+| **連續特質與自適應測評** | `Big-Five-Personality-Analysis` (60.3 萬筆 IPIP-FFM)、`SachaEpskamp/bootnet`、CRAN `mirt` | 連續潛在維度、心理症狀網路中心節點、2PL Fisher Information 自適應選題 | `selectAdaptiveEmaQuestion()`（升級 `dailyEmaPulseEngine.ts`） |
+| **主動推論、因果與時序記憶** | `infer-actively/pymdp`、`py-why/dowhy`、`getzep/graphiti` | 預期自由能（Epistemic vs. Pragmatic）、安慰劑反駁檢驗、雙時序生命圖譜 | `activeInferenceCausalEngine.ts`（探索／收割配比 + DoWhy 因果拆解） |
+
+### 11.2 五層閉環理論模型（L1–L5）
+
+1. **L1 雙重差分確定性底座（Deterministic & Provenance Core）**：確保天文曆法、干支、紫微飛星與五運六氣之計算可完全重現，並將規則出處編號顯式暴露於 UI 卡片。
+2. **L2 連續潛在特質與 IRT 自適應每日脈搏（Dimensional IRT-EMA）**：在 21 天輪替微題庫上引入 2PL Fisher Information $I_i(	heta) = a_i^2 P_i(	heta)(1-P_i(	heta))$ 與軸線樣本不確定度加權，優先挑選資訊增益最高之題目，顯著加速個人後驗分佈收斂。
+3. **L3 雙時序個人生命軌跡（Bi-Temporal Life Graph & Idiographic Inertia）**：整合手繪人生起伏曲線（`LifeLineOverlayCard`）、近 28 天節氣能量像素牆與連續時間情緒慣性半衰期（`idiographicDynamicsEngine.ts`），區分事件真實發生區間與打卡更新時間，防止過期狀態污染當下模型。
+4. **L4 主動推論行動配比 × 反事實因果反駁（Active Inference × Causal Refutation）**：
+   - 以預期自由能（Expected Free Energy）將流年波動、跨系統衝突質量 $K$ 與個人情緒恢復半衰期轉譯為 **認知探索（Epistemic %）** 與 **務實收割（Pragmatic %）** 黃金配比。
+   - 以反事實因果框架拆分 **環境順逆風（Confounder）** 與 **個人策略槓桿（Treatment）**，附帶安慰劑反駁偏移量 $\Delta$ 與策略翻轉臨界點。
+5. **L5 凍結預言盲測驗證帳本（Frozen-Forecast Audit Loop）**：每月／節氣開始前將 3 條具體可觀察趨勢預言壓上 FNV-1a 雜湊指紋封存於本地端；月底由使用者回填實際發生結果（`1 / 0.5 / 0`），即時計算 Brier Score $= rac{1}{N}\sum(p_i - y_i)^2$ 與相較 0.25 隨機基準之預測增益（Brier Skill Score）。
+
+### 11.3 經典術數邊界註記：五運六氣「丙午年水運太過」與子平八字「丙午純火」之定義對照
+
+實務上使用者常疑問「丙午年天干丙屬火、地支午屬火，為何五運六氣稱『水運太過』？」本架構在引擎與 UI 明確標示兩套古典體系之運算定義差異：
+
+- **子平八字（本氣五行）**：天干「丙」為陽火、地支「午」為陽火，故八字論本氣屬純火旺象。
+- **《黃帝內經・素問》五運六氣（五合化氣 × 司天在泉）**：
+  - **歲運（中運）**依「天干五合化氣」定運：`甲己化土、乙庚化金、丙辛化水、丁壬化木、戊癸化火`，陽干為太過、陰干為不及；故「丙」年定為 **水運太過**。
+  - **六氣（司天／在泉）**依地支定氣：`子午少陰君火司天，陽明燥金在泉`。
+  - 兩者合參下，**2026 丙午年呈現「司天君火在上（外熱）、歲運寒水在中（內寒）」之水火激盪節律**，上半年外顯熱度高、底層又伴隨冷靜收斂與暗流波動。

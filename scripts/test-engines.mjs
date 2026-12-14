@@ -2484,6 +2484,70 @@ await test("54. Idiographic N=1 Continuous-Time Dynamics, EMA QC, Solar-Term Pix
   assert.ok(fs.existsSync(pushRoutePath), "VAPID /api/push/subscribe route must exist");
 });
 
+
+// Test #55: NS-CM v7.0 (v8.9) — WuYun LiuQi Classical Formula, IRT Adaptive EMA, Active Inference & Frozen-Forecast Brier Ledger
+await test("55. NS-CM v7.0 (v8.9) IRT-EMA + Active Inference + Frozen-Forecast Ledger + WuYun Formula", async () => {
+  const { runUnifiedAnalysis } = await import("../src/lib/engines/multiSystemEngine.ts");
+  const { computeWuYunLiuQiRhythm } = await import("../src/lib/engines/neuroSymbolicLabEngine.ts");
+  const { selectAdaptiveEmaQuestion } = await import("../src/lib/engines/dailyEmaPulseEngine.ts");
+  const { computeActiveInferenceCompass } = await import("../src/lib/engines/activeInferenceCausalEngine.ts");
+  const {
+    createFrozenForecastBatch,
+    computeBrierCalibration,
+  } = await import("../src/lib/engines/forecastAuditLedger.ts");
+
+  // 1) WuYun LiuQi 2026 Bing-Wu classical formula verification
+  const wuyun2026 = computeWuYunLiuQiRhythm(2026, "火");
+  assert.equal(wuyun2026.ganZhiYear, "丙午年");
+  assert.equal(wuyun2026.suiYun, "水運太過");
+  assert.equal(wuyun2026.siTian, "少陰君火司天");
+  assert.equal(wuyun2026.zaiQuan, "陽明燥金在泉");
+  assert.ok(wuyun2026.classicalFormulaNote.includes("丙辛化水"), "Must explain 丙辛化水 formula");
+  assert.equal(wuyun2026.ruleProvenanceCode, "WYLQ-SW-丙午");
+
+  // 2) IRT Adaptive EMA selection prioritizes unobserved axis
+  const skewedEntries = [
+    { dateKey: "2026-12-10", questionId: "ema_01", axis: "E", score: 4, answeredAt: "2026-12-10T12:00:00Z" },
+    { dateKey: "2026-12-11", questionId: "ema_09", axis: "E", score: 4, answeredAt: "2026-12-11T12:00:00Z" },
+    { dateKey: "2026-12-12", questionId: "ema_14", axis: "E", score: 4, answeredAt: "2026-12-12T12:00:00Z" },
+  ];
+  const sel = selectAdaptiveEmaQuestion("2026-12-14", skewedEntries, 0);
+  assert.notEqual(sel.question.axis, "E", "IRT selector should prioritize unobserved axis over heavily sampled E");
+  assert.ok(sel.uncertaintyReductionPct >= 5 && sel.uncertaintyReductionPct <= 26, "Uncertainty reduction % must be bounded");
+  assert.ok(sel.ruleCode.startsWith("EMA-IRT-"), "Rule code must have EMA-IRT prefix");
+
+  // 3) Active Inference & Counterfactual Causal Refutation
+  const analysis = runUnifiedAnalysis({
+    date: "1988-09-29",
+    time: "18:55",
+    gender: "male",
+    city: "台北",
+    longitude: 121.56,
+    latitude: 25.03,
+    targetYear: 2026,
+  });
+  const vec = { O: 74, C: 66, E: 62, A: 68, S: 58, R: 70 };
+  const compass = computeActiveInferenceCompass(analysis, vec, 1.8);
+  assert.equal(compass.epistemicPct + compass.pragmaticPct, 100, "Epistemic + Pragmatic must sum to 100%");
+  assert.equal(
+    compass.causalDecomposition.environmentTailwindPct + compass.causalDecomposition.personalLeveragePct,
+    100,
+    "Confounder + Treatment must sum to 100%",
+  );
+  assert.ok(compass.provenanceTags.length >= 3, "Must output at least 3 provenance tags");
+
+  // 4) Frozen-Forecast Audit Ledger & Brier Calibration
+  const batch = createFrozenForecastBatch(analysis, vec, "2026-12", "2026-12-01T00:00:00Z");
+  assert.ok(batch.fingerprint.startsWith("GS-"), "Fingerprint must start with GS-");
+  assert.equal(batch.items.length, 3, "Monthly forecast batch must contain 3 falsifiable claims");
+  batch.items[0].outcome = 1;
+  batch.items[1].outcome = 0.5;
+  batch.items[2].outcome = 1;
+  const cal = computeBrierCalibration([batch]);
+  assert.equal(cal.totalScored, 3);
+  assert.ok(cal.brierScore !== null && cal.brierScore >= 0 && cal.brierScore <= 1, "Brier score must be in [0, 1]");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);
