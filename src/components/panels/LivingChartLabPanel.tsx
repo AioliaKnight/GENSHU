@@ -493,7 +493,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
   const statusLabel =
     living.calibrationStatus === "living_calibrated"
-      ? "v2.0 活盤雙重校準完成"
+      ? "NS-CM v7.0 活盤雙重校準完成"
       : living.calibrationStatus === "psychometric_calibrated"
         ? "已套用真實觀測校準"
         : "先天十脈先驗模式";

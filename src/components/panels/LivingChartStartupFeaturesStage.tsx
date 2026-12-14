@@ -530,7 +530,7 @@ export function LivingChartStartupFeaturesStage({
           className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-[#f8f5ee] cursor-pointer"
           style={{ backgroundColor: "var(--accent-brand)" }}
         >
-          <span>下一步：進入 6D 貝氏活盤雷達與決策沙盤</span>
+          <span>前往 6D 活盤沙盤（先驗/後驗雷達・CAT・Cosinor・SCM）</span>
           <ArrowRight className="h-4 w-4" />
         </button>
       </div>
