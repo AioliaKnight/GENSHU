@@ -168,6 +168,7 @@ export function LiuYaoPanel({
       {oracleMode === "daliuren" ? (
         <div className="space-y-5 animate-tab-enter">
           <SongFolioHero
+          backdropMotif="iching"
             eyebrow="04 · DA LIU REN ORACLE"
             sealLabel="卷十・大六壬課"
             title="《大六壬指南》即時月將三傳起課"
@@ -334,6 +335,7 @@ export function LiuYaoPanel({
         <div className="space-y-5 animate-tab-enter">
       {/* Casting Controls */}
       <SongFolioHero
+          backdropMotif="iching"
         eyebrow="04 · LIU YAO HEXAGRAM ORACLE"
         sealLabel="卷十・京房六爻"
         title="京房八宮傳統六爻（納甲筮法）"

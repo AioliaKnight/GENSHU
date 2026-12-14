@@ -217,6 +217,7 @@ export function RunesPanel({
       {/* Personal Birth Rune Song Folio Hero */}
       {birthRune && (
         <SongFolioHero
+          backdropMotif="tarot"
           eyebrow="04 · ELDER FUTHARK BIRTH RUNE"
           sealLabel="卷九・盧恩靈數"
           title={`${birthRune.rune.glyph} ${birthRune.rune.nameEn} · ${birthRune.rune.nameZh}`}

@@ -101,6 +101,7 @@ export function CompatTimingPage({
   return (
     <div className="space-y-5 animate-tab-enter">
       <SongFolioHero
+          backdropMotif="fengshui"
         eyebrow="05 · THREE-SYSTEM COMPATIBILITY"
         sealLabel="卷十五・雙人合盤"
         title="三脈雙人深度合盤"

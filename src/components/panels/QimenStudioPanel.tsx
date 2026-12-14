@@ -132,6 +132,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
     <div className="space-y-4">
       {/* Top Mode & Time Command Song Folio Hero */}
       <SongFolioHero
+          backdropMotif="fengshui"
         eyebrow="04 · QIMEN DUNJIA NINE-PALACE"
         sealLabel="卷十一・奇門九宮"
         title={`時家轉盤奇門遁甲（${board.dunType}${board.juNumber}局）`}

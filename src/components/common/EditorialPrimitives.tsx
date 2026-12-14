@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import { BrandEmblem, CelestialArchivalBackdrop, type BrandBackdropMotif } from "@/components/common/BrandEmblem";
 
 interface EditorialSectionHeaderProps {
   /** Monospace archival code eyebrow (e.g., "01 · HUMAN OPERATING MANUAL") */
@@ -150,6 +150,7 @@ export interface SongFolioHeroProps {
   actions?: React.ReactNode;
   /** Sumi-ink wash backdrop alignment */
   backdropAlign?: "right" | "center";
+  backdropMotif?: BrandBackdropMotif;
   /** Optional inner content rendered below the header inside the same Song Folio plate */
   children?: React.ReactNode;
   className?: string;
@@ -168,6 +169,7 @@ export function SongFolioHero({
   sealLabel,
   actions,
   backdropAlign = "right",
+  backdropMotif = "sumi",
   children,
   className = "",
 }: SongFolioHeroProps) {
@@ -175,7 +177,7 @@ export function SongFolioHero({
     <section
       className={`relative antique-frame archival-corner-frame rounded-xl p-5 sm:p-6 overflow-hidden ${className}`}
     >
-      <CelestialArchivalBackdrop align={backdropAlign} />
+      <CelestialArchivalBackdrop align={backdropAlign} motif={backdropMotif} />
       <div className="relative z-10 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div className="space-y-1.5 min-w-0">

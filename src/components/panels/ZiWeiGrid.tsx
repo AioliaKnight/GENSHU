@@ -1073,6 +1073,7 @@ export function ZiWeiGrid({
     <div className="space-y-4">
       {/* COMPACT ZERO-DUPLICATION SONG FOLIO MASTHEAD: Core Identity + 3-Layer Switcher + Patterns + Natal SiHua */}
       <SongFolioHero
+          backdropMotif="celestial"
         eyebrow="02 · ZIWEI ASTROLABE FOLIO"
         sealLabel="卷五・紫微斗數"
         title={`紫微十二宮星儀（${ziwei.fiveElementsClass}）`}

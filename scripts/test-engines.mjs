@@ -2076,6 +2076,14 @@ await test("48. GENSHU CIS v5.0: Official SVG Brand Kit, SVG Favicon, Per-Module
     "public/brand/genshu-lockup-yin.svg",
     "src/app/opengraph-image.tsx",
     "src/app/[module]/opengraph-image.tsx",
+    "public/brand/celestial-armillary-day.jpg",
+    "public/brand/celestial-armillary-night.jpg",
+    "public/brand/iching-plum-day.jpg",
+    "public/brand/iching-plum-night.jpg",
+    "public/brand/tarot-tree-day.jpg",
+    "public/brand/tarot-tree-night.jpg",
+    "public/brand/fengshui-mountain-day.jpg",
+    "public/brand/fengshui-mountain-night.jpg",
   ];
   for (const rel of requiredBrandAssets) {
     assert.ok(fs.existsSync(path.join(process.cwd(), rel)), `Missing CIS v5.0 brand asset: ${rel}`);

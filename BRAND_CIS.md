@@ -149,6 +149,10 @@
 | `public/brand/genshu-lockup-yin.svg` | 陰版橫式組合標誌 | 深色簡報、聯名活動主視覺 |
 | `src/app/opengraph-image.tsx` | 首頁 1200×630 靜態 OG 分享卡 | LINE / Threads / X / Discord 分享預覽 |
 | `src/app/[module]/opengraph-image.tsx` | 18 個獨立模組專屬 1200×630 OG 分享卡 | `/bazi`、`/ziwei`、`/iching`、`/tarot` 等深層分享 |
+| `public/brand/celestial-armillary-{day,night}.jpg` | 宋代渾天儀×星曆星圖日夜底圖（`motif="celestial"`） | 紫微斗數、西洋星盤、人類圖、運勢 K 線 |
+| `public/brand/iching-plum-{day,night}.jpg` | 宋代墨梅×易經雲霧卦象日夜底圖（`motif="iching"`） | 子平八字、京房六爻、易經梅花專館 |
+| `public/brand/tarot-tree-{day,night}.jpg` | 卡巴拉生命之樹×月相銅版線刻日夜底圖（`motif="tarot"`） | 偉特塔羅、北歐盧恩、合成符文、卡巴拉 |
+| `public/brand/fengshui-mountain-{day,night}.jpg` | 宋代青綠雲山×羅盤細線日夜底圖（`motif="fengshui"`） | 奇門六壬羅盤、專屬擇吉、雙人合盤、開運水晶 |
 
 ### 5.2 雙系統 App 圖示與啟動畫面規範（iOS / Android）
 - **iOS App Icon（1024×1024 PNG，無透明通道）**：滿版汝窯天青底 `#3c6e67`，圓相太極居中佔比 68%，保留四角 Squircle 裁切安全邊距。

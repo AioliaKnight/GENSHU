@@ -76,6 +76,7 @@ export function FortuneKLineChart({
         onUpgradeClick={onUpgradeClick}
       >
         <SongFolioHero
+          backdropMotif="celestial"
           eyebrow="04 · 45-YEAR FORTUNE K-LINE"
           sealLabel="卷八・運勢Ｋ線"
           title="人生運勢 K 線圖（OHLC 45 年走勢）"

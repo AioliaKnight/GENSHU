@@ -146,6 +146,7 @@ export function NatalChartPanel({
     <div className="space-y-5">
       {/* Big Four Angles Song Folio Hero */}
       <SongFolioHero
+          backdropMotif="celestial"
         eyebrow="03 · CELESTIAL ASTROLABE FOLIO"
         sealLabel="卷六・西洋星盤"
         title="西洋本命星盤 · Celestial Astrolabe"

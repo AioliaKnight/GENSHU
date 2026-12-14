@@ -165,6 +165,7 @@ export function AuspiciousTimingPage({
   return (
     <div className="space-y-5 animate-tab-enter">
       <SongFolioHero
+          backdropMotif="fengshui"
         eyebrow="05 · PERSONALIZED AUSPICIOUS TIMING"
         sealLabel="卷十四・專屬擇吉"
         title="個人化專屬擇吉・黃曆喜用加權"

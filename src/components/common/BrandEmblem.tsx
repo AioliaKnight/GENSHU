@@ -90,15 +90,48 @@ export function BrandEmblem({
  * - Yang (陽・汝窯素宣): `/brand/sumi-ink-day.jpg` via pure `mix-blend-mode: multiply` (ZERO color-cast filter)
  * - Yin (陰・松煙墨硯): `/brand/sumi-ink-night.jpg` via pure `mix-blend-mode: screen` (ZERO yellow tint)
  */
+export type BrandBackdropMotif =
+  | "sumi"
+  | "celestial"
+  | "iching"
+  | "tarot"
+  | "fengshui";
+
+const BACKDROP_ASSETS: Record<BrandBackdropMotif, { day: string; night: string }> = {
+  sumi: {
+    day: "/brand/sumi-ink-day.jpg",
+    night: "/brand/sumi-ink-night.jpg",
+  },
+  celestial: {
+    day: "/brand/celestial-armillary-day.jpg",
+    night: "/brand/celestial-armillary-night.jpg",
+  },
+  iching: {
+    day: "/brand/iching-plum-day.jpg",
+    night: "/brand/iching-plum-night.jpg",
+  },
+  tarot: {
+    day: "/brand/tarot-tree-day.jpg",
+    night: "/brand/tarot-tree-night.jpg",
+  },
+  fengshui: {
+    day: "/brand/fengshui-mountain-day.jpg",
+    night: "/brand/fengshui-mountain-night.jpg",
+  },
+};
+
 export function CelestialArchivalBackdrop({
   className = "",
   align = "right",
+  motif = "sumi",
 }: {
   className?: string;
   align?: "right" | "center";
+  motif?: BrandBackdropMotif;
 }) {
   const maskClass =
     align === "center" ? "brand-backdrop-mask-center" : "brand-backdrop-mask-right";
+  const asset = BACKDROP_ASSETS[motif] ?? BACKDROP_ASSETS.sumi;
 
   return (
     <div
@@ -106,14 +139,14 @@ export function CelestialArchivalBackdrop({
       className={`pointer-events-none select-none absolute inset-0 overflow-hidden rounded-[inherit] ${className}`}
     >
       <img
-        src="/brand/sumi-ink-day.jpg"
+        src={asset.day}
         alt=""
         loading="lazy"
         decoding="async"
         className={`brand-backdrop-day ${maskClass} absolute inset-0 w-full h-full object-cover object-right`}
       />
       <img
-        src="/brand/sumi-ink-night.jpg"
+        src={asset.night}
         alt=""
         loading="lazy"
         decoding="async"

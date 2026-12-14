@@ -38,6 +38,7 @@ export function CrystalAmuletPage({
   return (
     <div className="space-y-5 animate-tab-enter">
       <SongFolioHero
+          backdropMotif="fengshui"
         eyebrow="06 · FIVE-ELEMENT CRYSTAL ATELIER"
         sealLabel="卷十七・開運水晶"
         title="五行開運水晶手串工坊"

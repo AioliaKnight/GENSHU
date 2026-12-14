@@ -199,6 +199,7 @@ export function BaziPanel({
     <div className="space-y-6">
       {/* 1. Unified BaZi × Nameology Dual-Core Song Folio Hero */}
       <SongFolioHero
+          backdropMotif="iching"
         eyebrow="02 · BAZI & NAMEOLOGY FOLIO"
         sealLabel="卷四・子平八字"
         title={`子平四柱原局 · ${dayMaster.patternName}`}

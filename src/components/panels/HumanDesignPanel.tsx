@@ -582,6 +582,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
     <div className="space-y-5">
       {/* Core Human Design Archetype Song Folio Hero */}
       <SongFolioHero
+          backdropMotif="celestial"
         eyebrow="03 · HUMAN DESIGN BODYGRAPH"
         sealLabel="卷七・人類圖譜"
         title="人類圖原廠能量藍圖 · Human Design"

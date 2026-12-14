@@ -41,6 +41,7 @@ export function BindruneAtelierPage({
   return (
     <div className="space-y-5 animate-tab-enter">
       <SongFolioHero
+          backdropMotif="tarot"
         eyebrow="06 · EAST × WEST SIGIL & LOCKSCREEN ATELIER"
         sealLabel="卷十八・符印鎖屏"
         title="東西合璧符印・刺青＆開運鎖屏工坊"
