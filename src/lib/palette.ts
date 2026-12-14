@@ -10,43 +10,43 @@ import type { ElementName } from "./types";
  * - 金 (Metal): 定窯月銀 Platinum Silver (Cool Achromatic Silver) — unmistakably Silver-White, zero clash with Earth!
  * - 水 (Water): 官窯花青 Mineral Indigo-Blue (Hue 208°) — unmistakably Blue
  */
-export const GENSHU_CIS_VERSION = "v7.0" as const;
+export const GENSHU_CIS_VERSION = "v4.0" as const;
 
 export const GENSHU_PALETTE = {
   yang: {
-    canvas: "#f4f1ea",        // 素白宣紙 Refined Ivory Archival Xuan Paper (Tier 0 Canvas · CIS v7.0)
-    card: "#fdfcf9",          // 定窯潔紙 Crisp Porcelain Xuan-Paper Folio (Tier 1 Primary Card)
-    elevated: "#edf0ef",      // 微霧淺宣 Quiet Water-Mist Recessed Well (Tier 2 Sub-Card)
-    readingWell: "#f6f6f3",   // 閱讀宣箋 Anti-Glare Reading Surface (Tier 3 Inset)
-    ink: "#182026",           // 微靛松煙墨 Cool Pine-Soot Editorial Ink
-    secondaryInk: "#3e4952",  // 墨韻正楷 High-Legibility Body Ink
-    muted: "#64707a",         // 遠山雅灰 Crisp Archival Caption Ink
-    borderSubtle: "rgba(24, 34, 42, 0.085)",
-    borderStrong: "rgba(24, 34, 42, 0.17)",
-    brand: "#1e4e68",         // 玄淵靛青 Abyssal Water Indigo-Teal (Single Brand Signature)
-    primaryBg: "#1e4e68",
-    primaryText: "#fdfcf9",
-    gold: "#8c6a35",          // 宋瓷古銅金 Refined Editorial Tea-Gold
+    canvas: "#e3dcd0",        // 溫潤古宣 Warm Unbleached Archival Xuan Paper (Tier 0 Canvas)
+    card: "#f7f2e8",          // 暖素宣箋 Crisp Handmade Xuan-Paper Folio (Tier 1 Primary Card)
+    elevated: "#ece5d8",      // 淺麻書函 Recessed Warm Linen Well (Tier 2 Sub-Card)
+    readingWell: "#f0eadf",   // 專注閱讀紙井 Anti-Glare Reading Surface (Tier 3 Inset)
+    ink: "#211e1b",           // 松煙濃墨 Rich Pine-Soot Editorial Ink
+    secondaryInk: "#3c362f",  // 墨韻正楷 High-Legibility Body Ink
+    muted: "#595249",         // 遠山深灰 Crisp Archival Caption Ink
+    borderSubtle: "rgba(46, 38, 29, 0.16)",
+    borderStrong: "rgba(46, 38, 29, 0.29)",
+    brand: "#3c6e67",         // 天青軟玉 Single Dominant Brand Signature (Song Ru-Ware Celadon)
+    primaryBg: "#3c6e67",
+    primaryText: "#f7f3eb",
+    gold: "#94723d",          // 溫潤茶金 Warm Editorial Tea-Gold
     cinnabar: "#c24c44",      // 鈞窯淡朱 Soft Coral Cinnabar (火)
     jade: "#3b7a4f",          // 若竹松綠 Bamboo & Moss Green (木)
-    indigo: "#2b649c",        // 官窯花青 Clear Mineral Indigo-Blue (水)
+    indigo: "#2e618d",        // 官窯花青 Clear Mineral Indigo-Blue (水)
     ochre: "#9d6a24",         // 哥窯暖赭 Warm Golden Ochre (土)
     silver: "#626773",        // 定窯月銀 Cool Platinum-Silver (金)
   },
   yin: {
-    canvas: "#0d1012",        // 深海黑曜 Deep Sea Obsidian (Tier 0 Canvas · CIS v7.0)
-    card: "#15191d",          // 玄石硯台 Matte Obsidian Inkstone (Tier 1 Primary Card)
-    elevated: "#1d2329",      // 深潭岩層 Deep Basalt Well (Tier 2 Sub-Card)
-    readingWell: "#181d22",   // 夜讀水井 Nocturnal Reading Surface (Tier 3 Inset)
-    ink: "#f0f3f5",           // 月華柔白 Moonlit Silk Ivory
-    secondaryInk: "#c6d0d8",  // 素箋銀白 High-Readability Nocturnal Body
-    muted: "#8f9ca8",         // 煙嵐銀灰 Crisp Silver-Ash Mist
-    borderSubtle: "rgba(224, 236, 242, 0.09)",
-    borderStrong: "rgba(224, 236, 242, 0.18)",
-    brand: "#7bb3ce",         // 月映縹藍 Moonlit Mist Indigo (Yin Brand Signature)
-    primaryBg: "#2a6380",     // 深淵水青 Deep Abyssal Water
-    primaryText: "#f0f3f5",
-    gold: "#d8b778",          // 月華鎏金 Pale Champagne Tea-Gold
+    canvas: "#11100e",        // 深潤松煙墨 Deep Velvety Pine-Soot (Tier 0 Canvas)
+    card: "#1b1916",          // 暖玉墨硯 Warm Matte Inkstone Folio (Tier 1 Primary Card)
+    elevated: "#25221d",      // 溫岩淺硯 Distinct Warm Basalt Well (Tier 2 Sub-Card)
+    readingWell: "#201d19",   // 夜讀墨井 Nocturnal Reading Surface (Tier 3 Inset)
+    ink: "#f0ebe2",           // 月華柔白 Moonlit Silk Ivory
+    secondaryInk: "#d6cfc3",  // 素箋銀白 High-Readability Nocturnal Body
+    muted: "#aba397",         // 煙嵐銀灰 Crisp Silver-Ash Mist
+    borderSubtle: "rgba(237, 232, 223, 0.14)",
+    borderStrong: "rgba(237, 232, 223, 0.26)",
+    brand: "#87bcb2",         // 秘色柔青 Soft Secret Celadon (Yin Brand Signature)
+    primaryBg: "#447971",     // 深窯柔青 Soft Deep Kiln Celadon
+    primaryText: "#f7f4ec",
+    gold: "#d1b582",          // 月華茶金 Pale Champagne Tea-Gold
     cinnabar: "#e8847a",      // 珊瑚柔朱 Soft Coral Vermilion (火)
     jade: "#7bc490",          // 翠竹柔綠 Luminous Bamboo Green (木)
     indigo: "#76b3e2",        // 煙雨縹藍 Clear Misty Sky-Indigo (水)

@@ -32,12 +32,14 @@ export function BrandEmblem({
     ? "bg-[var(--bg-card)] text-[var(--accent-gold)] border-[var(--border-strong)]"
     : "bg-[var(--bg-card)] text-[var(--accent-brand)] border-[var(--border-strong)]";
 
-  const pivotFill =
+  const yangEyeFill =
     variant === "gold"
       ? "var(--accent-brand)"
       : isSolidSeal
-      ? "#d8b778"
-      : "var(--accent-gold)";
+      ? "#d88a7d"
+      : "var(--accent-cinnabar)";
+
+  const cutoutFill = isSolidSeal ? "var(--btn-primary-bg)" : "var(--bg-card)";
 
   return (
     <span
@@ -53,30 +55,31 @@ export function BrandEmblem({
         xmlns="http://www.w3.org/2000/svg"
         className="select-none pointer-events-none"
       >
-        {/* Outer Open Enso Horizon (圓相留白 — 水流而不盈) */}
+        {/* Outer Wabi-Sabi Enso (圓相) — deliberate upper-right opening (間) */}
         <path
           d="M 35.69 14.90 A 16.5 16.5 0 1 1 30.16 7.00"
-          stroke="currentColor"
-          strokeWidth="2.0"
-          strokeLinecap="round"
-        />
-        {/* Upper Song Water Current (主波流勢) */}
-        <path
-          d="M 10.2 19.6 C 13.8 15.2, 17.6 15.2, 20.0 18.6 C 22.4 22.0, 26.2 22.0, 29.8 17.6"
           stroke="currentColor"
           strokeWidth="2.1"
           strokeLinecap="round"
         />
-        {/* Lower Deep Water Echo Current (靜水深流) */}
-        <path
-          d="M 11.8 25.2 C 15.2 22.0, 18.4 22.2, 20.8 24.4 C 23.2 26.6, 26.0 26.4, 28.6 23.6"
+        {/* Inner Taiji bounding hairline */}
+        <circle
+          cx="20"
+          cy="20"
+          r="10.2"
           stroke="currentColor"
-          strokeWidth="1.65"
-          strokeOpacity="0.82"
-          strokeLinecap="round"
+          strokeWidth="1.15"
+          strokeOpacity="0.9"
         />
-        {/* Calm Pivot Anchor Dot (波心樞點) */}
-        <circle cx="20" cy="12.6" r="2.15" fill={pivotFill} />
+        {/* Yin half-body */}
+        <path
+          d="M 20 9.8 A 10.2 10.2 0 0 1 20 30.2 A 5.1 5.1 0 0 1 20 20 A 5.1 5.1 0 0 0 20 9.8 Z"
+          fill="currentColor"
+        />
+        {/* Upper Yang Pivot Eye */}
+        <circle cx="20" cy="14.9" r="1.95" fill={yangEyeFill} />
+        {/* Lower Yin Pivot Eye (punched out cleanly to tile ground) */}
+        <circle cx="20" cy="25.1" r="1.85" fill={cutoutFill} />
       </svg>
     </span>
   );
