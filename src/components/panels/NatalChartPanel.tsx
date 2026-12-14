@@ -149,29 +149,28 @@ export function NatalChartPanel({
           backdropMotif="celestial"
         eyebrow="03 · CELESTIAL ASTROLABE FOLIO"
         sealLabel="卷六・西洋星盤"
-        title="西洋本命星盤 · Celestial Astrolabe"
+        title="西洋本命星盤"
         icon={<Orbit className="w-4 h-4" />}
         subtitle={`命主 ${deep.chartRuler.planetName}（${deep.chartRuler.house}宮・${deep.chartRuler.dignityTag}）｜${deep.lunarPhase.name.split("（")[0]} · ${deep.lunarPhase.archetype}`}
         actions={
-          <InfoExplainer
-            compact
-            label="星盤要訣"
-            title="天文儀級「西洋本命星盤（NASA 真黃道星曆實算）」導覽"
-            summary="點擊圓盤上任一行星，中央相位線會即時高亮與該行星相連的流光幾何相位（松綠＝和諧順流、硃砂＝突破張力、泥金＝合相強化）。"
-            details={[
-              "星盤採用 NASA VSOP87 天文星曆實算出生瞬間十大行星、真北交點（☊）與逆行狀態（℞），並精準錨定上升點（ASC，9 點鐘地平線）與天頂（MC，事業最高點）。",
-              "外圈為 360° 黃道十二星座刻度環、中圈為古典整宮制 1–12 宮位環、內圈為行星與相位幾何弦線；可用濾鏡切換「僅看聚焦行星／和諧／張力」相位。",
-              "四元素（火土風水）代表你的驅動力，三模式（開創／固定／變動）代表你推動事情與面對變化的節奏。",
-            ]}
-          />
+          <>
+            <InfoExplainer
+              compact
+              label="星盤要訣"
+              title="西洋本命星盤導覽"
+              summary="點擊圓盤上任一行星，中央相位線會即時高亮與該行星相連的幾何相位（松綠＝和諧順流、硃砂＝突破張力、泥金＝合相強化）。"
+              details={[
+                "星盤依真黃道星曆實算出生瞬間十大行星、真北交點（☊）與逆行狀態（℞），並錨定上升點（ASC）與天頂（MC）。",
+                "外圈為 360° 黃道十二星座刻度環、中圈為整宮制 1–12 宮位環、內圈為行星與相位幾何弦線。",
+                "四元素（火土風水）代表你的驅動力，三模式（開創／固定／變動）代表你推動事情與面對變化的節奏。",
+              ]}
+            />
+            <span className="tier-tag-static font-medium">
+              {deep.sect.type === "diurnal" ? <Sun className="w-3 h-3 tone-gold" /> : <Moon className="w-3 h-3 tone-indigo" />}
+              {deep.sect.type === "diurnal" ? "日生盤" : "夜生盤"}
+            </span>
+          </>
         }
-        tags={
-          <span className="tier-tag-static font-medium">
-            {deep.sect.type === "diurnal" ? <Sun className="w-3 h-3 tone-gold" /> : <Moon className="w-3 h-3 tone-indigo" />}
-            {deep.sect.type === "diurnal" ? "日生盤 Diurnal" : "夜生盤 Nocturnal"}
-          </span>
-        }
-        meta={<span className="tier-meta-item">NASA VSOP87 · 整宮制</span>}
       >
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {[
@@ -191,18 +190,22 @@ export function NatalChartPanel({
           ))}
         </div>
 
-        <p className="editorial-callout callout-indigo text-xs sm:text-sm leading-relaxed">
-          <strong className="tone-gold mr-1.5">【{deep.masterCommentary.archetypeHeadline}】</strong>
-          {chart.bigThreeSummary}
-        </p>
+        <div className="editorial-callout callout-indigo text-xs sm:text-sm leading-relaxed space-y-1">
+          <div className="font-semibold text-[var(--text-main)]">
+            星盤性格速讀 · {deep.lunarPhase.archetype}
+          </div>
+          <p className="text-[var(--text-secondary)]">
+            {deep.lunarPhase.insight} {deep.chartRuler.summary}
+          </p>
+        </div>
 
         {/* Live NASA VSOP87 Outer-Planet Transits vs Natal Chart */}
         {chart.liveTransits && (
           <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="section-kicker tone-indigo">
-                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-cyan)]" />
-                即時 NASA 天象行運過境（{chart.liveTransits.computedDate} 外行星 × 本命盤）
+              <div className="section-kicker tone-indigo flex items-center gap-1.5 flex-wrap">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-cyan)] shrink-0" />
+                <span>今日外行星行運 · {chart.liveTransits.computedDate}</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {chart.liveTransits.skyPositions.map((sp) => (

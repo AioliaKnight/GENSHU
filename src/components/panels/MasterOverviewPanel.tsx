@@ -406,16 +406,13 @@ export function MasterOverviewPanel({
             }
             meta={
               <>
-                <span className="font-serif-editorial font-semibold tracking-[0.1em] text-[var(--text-secondary)]">
+                <span className="font-serif-editorial font-semibold tracking-[0.08em] text-[var(--text-secondary)]">
                   卷一・玄樞總論
                 </span>
                 <span className="tier-meta-sep" aria-hidden="true">·</span>
-                <span className="tier-meta-item uppercase tracking-[0.1em]">01 · GENSHU ARCHIVAL FOLIO</span>
-                <span className="tier-meta-sep" aria-hidden="true">·</span>
-                <ArchivalSpecStamp
-                  code="EoT"
-                  label={`真太陽時 ${data.bazi.trueSolar.trueSolarTime}`}
-                />
+                <span className="tier-meta-item">
+                  真太陽時 {data.bazi.trueSolar.trueSolarTime}
+                </span>
               </>
             }
           />
@@ -470,7 +467,7 @@ export function MasterOverviewPanel({
                     system: "西洋星盤",
                     factor: `太陽${data.natalChart.sunSign}・月亮${data.natalChart.moonSign}・上升${data.natalChart.ascendantSign}`,
                     ruleCode: "AS-B3-03",
-                    basis: `NASA VSOP87 星曆實算；七政四餘星氣：${data.natalChart.qizhengSiyu?.regime || "中和守成"}。`,
+                    basis: `七政四餘星氣：${data.natalChart.qizhengSiyu?.regime || "中和守成"}。`,
                     polarity: "support",
                   },
                   {
@@ -478,7 +475,7 @@ export function MasterOverviewPanel({
                     system: "人類圖",
                     factor: `${data.humanDesign.type}・${data.humanDesign.profile}・${data.humanDesign.authority}`,
                     ruleCode: "HD-AU-04",
-                    basis: `策略「${data.humanDesign.strategy}」${data.humanDesign.variables?.code ? `，四箭頭變數 ${data.humanDesign.variables.code}` : ""}。`,
+                    basis: `核心策略為「${data.humanDesign.strategy}」。`,
                     polarity: "support",
                   },
                 ]}

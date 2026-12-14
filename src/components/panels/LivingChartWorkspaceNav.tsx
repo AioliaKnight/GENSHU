@@ -294,68 +294,57 @@ export function LivingChartWorkspaceNav({
         className="sticky top-2 z-30 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-3 py-2.5"
       >
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
-          {/* Primary 4 Pillars inside official segmented-track */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0">
-            <div className="inline-flex items-center gap-1 p-1 rounded-lg segmented-track">
-              {PRIMARY_TABS.map((tab) => {
-                const Icon = tab.icon;
-                const isActive = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => {
-                      setShowDirectory(false);
-                      onSelectTab(tab.id);
-                    }}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors shrink-0 cursor-pointer ${
-                      isActive
-                        ? "btn-imperial"
-                        : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
-                    }`}
-                  >
-                    <Icon className="h-3.5 w-3.5 shrink-0" />
-                    <span className="font-mono text-[10px] opacity-75">{tab.code}</span>
-                    <span>{tab.label}</span>
+          {/* Primary 4 Pillars: Full-width 4-col grid on mobile (zero clipping), inline track on desktop */}
+          <div className="grid grid-cols-4 lg:inline-flex items-center gap-1 p-1 rounded-lg segmented-track">
+            {PRIMARY_TABS.map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => {
+                    setShowDirectory(false);
+                    onSelectTab(tab.id);
+                  }}
+                  className={`inline-flex items-center justify-center gap-1 sm:gap-1.5 rounded-md px-1.5 sm:px-3 py-1.5 text-[11.5px] sm:text-xs font-semibold transition-colors cursor-pointer ${
+                    isActive
+                      ? "btn-imperial"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0 hidden sm:inline" />
+                  <span className="truncate sm:hidden">{tab.shortLabel}</span>
+                  <span className="hidden sm:inline">{tab.label}</span>
+                  {tab.id === "pulse" && !todayDone && (
                     <span
-                      className={`rounded px-1.5 py-0.2 text-[10px] font-mono ${
-                        isActive
-                          ? "bg-white/20 text-[var(--btn-primary-text)]"
-                          : "tag-neutral"
-                      }`}
-                    >
-                      {tab.count}
-                    </span>
-                    {tab.id === "pulse" && !todayDone && (
-                      <span
-                        className="h-1.5 w-1.5 rounded-full"
-                        style={{
-                          backgroundColor: isActive
-                            ? "var(--btn-primary-text)"
-                            : "var(--accent-gold)",
-                        }}
-                        title="今日尚未完成 15 秒打卡"
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+                      className="h-1.5 w-1.5 rounded-full shrink-0"
+                      style={{
+                        backgroundColor: isActive
+                          ? "var(--btn-primary-text)"
+                          : "var(--accent-gold)",
+                      }}
+                      title="今日尚未完成 15 秒打卡"
+                    />
+                  )}
+                </button>
+              );
+            })}
           </div>
 
-          {/* Right: 17-Module Panorama Map + Landing + Whitepaper */}
-          <div className="flex items-center gap-1.5 border-t lg:border-t-0 border-[var(--border-subtle)] pt-2 lg:pt-0 justify-end shrink-0">
+          {/* Right: Balanced utility controls (full-width 3-col on mobile, compact inline on desktop) */}
+          <div className="grid grid-cols-3 lg:flex items-center gap-1.5 border-t lg:border-t-0 border-[var(--border-subtle)] pt-2 lg:pt-0 shrink-0">
             <button
               type="button"
               onClick={() => setShowDirectory((v) => !v)}
-              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 rounded-md border px-2 py-1.5 text-[11.5px] sm:text-xs font-semibold transition-colors cursor-pointer ${
                 showDirectory
                   ? "btn-imperial border-transparent"
                   : "border-[var(--accent-brand)]/45 bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] hover:border-[var(--accent-brand)]"
               }`}
             >
-              {showDirectory ? <X className="h-3.5 w-3.5" /> : <LayoutGrid className="h-3.5 w-3.5" />}
-              <span>全站功能地圖（21）</span>
+              {showDirectory ? <X className="h-3.5 w-3.5 shrink-0" /> : <LayoutGrid className="h-3.5 w-3.5 shrink-0" />}
+              <span className="truncate">功能地圖</span>
             </button>
             <button
               type="button"
@@ -363,13 +352,13 @@ export function LivingChartWorkspaceNav({
                 setShowDirectory(false);
                 onSelectTab("landing");
               }}
-              className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1 rounded-md border px-2 py-1.5 text-[11.5px] sm:text-xs font-medium transition-colors cursor-pointer ${
                 activeTab === "landing"
                   ? "border-[var(--accent-brand)] bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] font-semibold"
                   : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
               }`}
             >
-              <Sparkles className="h-3.5 w-3.5" />
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
               <span>導覽</span>
             </button>
             <button
@@ -378,13 +367,13 @@ export function LivingChartWorkspaceNav({
                 setShowDirectory(false);
                 onSelectTab("theory");
               }}
-              className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1 rounded-md border px-2 py-1.5 text-[11.5px] sm:text-xs font-medium transition-colors cursor-pointer ${
                 activeTab === "theory"
                   ? "border-[var(--accent-brand)] bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] font-semibold"
                   : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
               }`}
             >
-              <BookOpen className="h-3.5 w-3.5" />
+              <BookOpen className="h-3.5 w-3.5 shrink-0" />
               <span>白皮書</span>
             </button>
           </div>
@@ -440,8 +429,8 @@ export function LivingChartWorkspaceNav({
         )}
       </nav>
 
-      {/* 4-Tile Live Command Dock — CIS v5.0 Flat Wabi-Sabi Cards with Explicit Action Affordance */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      {/* 4-Tile Live Command Dock (Desktop overview — hidden on mobile to avoid duplicate 4-tab switcher) */}
+      <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-3">
         {[
           {
             tab: "pulse" as PrimaryLabPillar,
@@ -543,15 +532,14 @@ export function LabPillarJumpBar({ tab }: { tab: PrimaryLabPillar }) {
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-1.5">
-        {pillar.modules.map((mod, idx) => (
+        {pillar.modules.map((mod) => (
           <button
             key={mod.id}
             type="button"
             onClick={() => scrollToAnchor(mod.anchorId)}
-            className="inline-flex items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-main)] transition-colors cursor-pointer"
+            className="inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-main)] transition-colors cursor-pointer"
           >
-            <span className="font-mono text-[10px] text-[var(--accent-gold)]">{idx + 1}.</span>
-            <span>{mod.shortLabel}</span>
+            {mod.shortLabel}
           </button>
         ))}
       </div>

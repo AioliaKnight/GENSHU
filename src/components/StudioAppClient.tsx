@@ -1188,12 +1188,14 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                 );
               })()}
 
-              {/* Interactive Song-Edition Archival Breadcrumb & Folio Stepper */}
-              <ArchivalBreadcrumb
-                activeTab={activeTab}
-                onNavigate={handleNavigate}
-                onOpenGlossary={() => setShowGlossary(true)}
-              />
+              {/* Interactive Song-Edition Archival Breadcrumb (Desktop only — mobile uses bottom bar + sub-switcher) */}
+              <div className="hidden md:block">
+                <ArchivalBreadcrumb
+                  activeTab={activeTab}
+                  onNavigate={handleNavigate}
+                  onOpenGlossary={() => setShowGlossary(true)}
+                />
+              </div>
 
               {error && (
                 <div className="rounded-xl p-4 pill-cinnabar text-sm font-medium">

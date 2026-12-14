@@ -42,9 +42,9 @@ export function EvidenceDrawerBadge({
               key={node.id}
               className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-[11px] leading-relaxed border-b border-[var(--border-subtle)]/50 last:border-b-0 pb-1.5 last:pb-0"
             >
-              <div className="flex items-center gap-1.5 min-w-0">
+              <div className="flex items-start gap-2 min-w-0 w-full">
                 <span
-                  className={`inline-block w-1.5 h-1.5 rounded-full shrink-0 ${
+                  className={`inline-block w-1.5 h-1.5 rounded-full shrink-0 mt-1.5 ${
                     node.polarity === "support"
                       ? "bg-[var(--accent-jade)]"
                       : node.polarity === "caution"
@@ -52,13 +52,14 @@ export function EvidenceDrawerBadge({
                       : "bg-[var(--accent-gold)]"
                   }`}
                 />
-                <span className="font-bold text-[var(--text-main)]">{node.system}</span>
-                <span className="text-[var(--text-muted)]">· {node.factor}</span>
+                <div className="min-w-0 space-y-0.5">
+                  <div className="flex flex-wrap items-baseline gap-x-1.5">
+                    <span className="font-bold text-[var(--text-main)]">{node.system}</span>
+                    <span className="text-[var(--text-secondary)]">{node.factor}</span>
+                  </div>
+                  <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{node.basis}</p>
+                </div>
               </div>
-              <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
-                {node.ruleCode}
-              </span>
-              <p className="w-full text-[11px] text-[var(--text-muted)] pl-3">{node.basis}</p>
             </div>
           ))}
         </div>

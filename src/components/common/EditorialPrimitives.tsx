@@ -52,13 +52,7 @@ export function EditorialSectionHeader({
       <EditorialTierRail
         actions={actions}
         tags={tags}
-        meta={
-          <>
-            {eyebrow && <span className="tier-meta-item uppercase tracking-[0.12em]">{eyebrow}</span>}
-            {eyebrow && meta && <span className="tier-meta-sep" aria-hidden="true">·</span>}
-            {meta}
-          </>
-        }
+        meta={meta}
       />
 
       {ornament && <div className="border-t border-[var(--border-subtle)]/80" aria-hidden="true" />}
@@ -248,7 +242,8 @@ export function SongFolioHero({
   children,
   className = "",
 }: SongFolioHeroProps) {
-  const hasMeta = Boolean(sealLabel || eyebrow || meta);
+  void eyebrow; // Kept for prop compatibility; noisy English archival codes are hidden from user UI
+  const hasMeta = Boolean(sealLabel || meta);
 
   return (
     <section
@@ -273,19 +268,11 @@ export function SongFolioHero({
             hasMeta ? (
               <>
                 {sealLabel && (
-                  <span className="font-serif-editorial font-semibold tracking-[0.1em] text-[var(--text-secondary)]">
+                  <span className="font-serif-editorial font-semibold tracking-[0.08em] text-[var(--text-secondary)]">
                     {sealLabel}
                   </span>
                 )}
-                {sealLabel && eyebrow && (
-                  <span className="tier-meta-sep" aria-hidden="true">·</span>
-                )}
-                {eyebrow && (
-                  <span className="tier-meta-item uppercase tracking-[0.1em]">
-                    {eyebrow}
-                  </span>
-                )}
-                {(sealLabel || eyebrow) && meta && (
+                {sealLabel && meta && (
                   <span className="tier-meta-sep" aria-hidden="true">·</span>
                 )}
                 {meta}
