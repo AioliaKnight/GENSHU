@@ -42,6 +42,7 @@ import type { UnifiedAnalysisResponse } from "@/lib/types";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { LiuYaoPanel, type LiuYaoHandoffPayload } from "@/components/panels/LiuYaoPanel";
 import { HeluoLishuStudioTab } from "@/components/panels/iching/HeluoLishuStudioTab";
+import { ZhuXiMovingFocusCard } from "@/components/panels/iching/ZhuXiMovingFocusCard";
 import {
   ArrowRight,
   BookmarkPlus,
@@ -1528,7 +1529,7 @@ export function IchingBaguaStudioPage({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--text-main)]">
                       <Sparkles className="w-3.5 h-3.5 tone-cinnabar" />
-                      <span>變爻標記與之卦推演</span>
+                      <span>變爻標記與變卦（之卦）推演</span>
                     </div>
                     <span className="text-[11px] font-semibold tone-cinnabar">
                       {activeMovingTransform.zhuxiRuleTitle}
@@ -1561,59 +1562,12 @@ export function IchingBaguaStudioPage({
                     })}
                   </div>
 
-                  {activeMovingTransform.movingLines.length > 0 ? (
-                    <div className="space-y-2.5 pt-1">
-                      <div className="flex flex-wrap gap-1.5 text-[11px]">
-                        {activeMovingTransform.movingDetails.map((d) => (
-                          <span
-                            key={d.line}
-                            className="pill-cinnabar px-2 py-0.5 font-semibold"
-                          >
-                            第 {d.line} 爻・{d.title} {d.symbol}（{d.nature}）
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="surface-card rounded-xl p-3.5 border border-[var(--accent-gold)]/55 flex flex-wrap items-center justify-between gap-3">
-                        <div className="space-y-1.5 min-w-0 flex-1">
-                          <div className="flex items-center gap-2 flex-wrap text-xs">
-                            <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
-                              本卦：{activeHex.unicode} {activeHex.name}
-                            </span>
-                            <ArrowRight className="w-3.5 h-3.5 tone-cinnabar shrink-0" />
-                            <span className="font-serif-editorial font-bold text-sm tone-gold">
-                              之卦：{activeMovingTransform.transformedHex.unicode}{" "}
-                              {activeMovingTransform.transformedHex.name}（第{" "}
-                              {activeMovingTransform.transformedHex.kingWen} 卦）
-                            </span>
-                          </div>
-                          <p className="text-[12.5px] text-[var(--text-secondary)] leading-[1.78]">
-                            {activeMovingTransform.zhuxiRuleGuidance}
-                          </p>
-                          <div className="text-xs text-[var(--text-muted)] leading-relaxed">
-                            <strong className="tone-gold">之卦卦辭：</strong>
-                            {activeMovingTransform.transformedHex.guaCi}（
-                            {activeMovingTransform.transformedHex.plainMeaning}）
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            openHexagramModal(activeMovingTransform.transformedHex.kingWen, {
-                              resetMoving: true,
-                            })
-                          }
-                          className="px-3 py-1.5 rounded-lg btn-imperial text-xs font-semibold cursor-pointer shrink-0"
-                        >
-                          詳讀之卦
-                        </button>
-                      </div>
-                    </div>
-                  ) : (
-                    <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                      目前為靜卦（無變爻）。點擊上方「初～上」任一爻位即可標記變爻，系統將即時推演【之卦】並套用朱熹《易學啟蒙》變占法則。
-                    </p>
-                  )}
+                  <ZhuXiMovingFocusCard
+                    transform={activeMovingTransform}
+                    onInspectHexagram={(kingWen) =>
+                      openHexagramModal(kingWen, { resetMoving: false })
+                    }
+                  />
 
                   {/* Save Current 6-Line + Moving Lines Record */}
                   <div className="pt-2.5 border-t border-[var(--border-subtle)]/75 flex flex-wrap items-center gap-2">

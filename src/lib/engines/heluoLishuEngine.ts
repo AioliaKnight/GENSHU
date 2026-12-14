@@ -2,13 +2,23 @@ import type { BaziResult } from "../types";
 import {
   getHexagramByBinary,
   getHexagramByTrigrams,
+  TRIGRAM_BY_KEY,
   type BaguaKey,
   type HexagramClassicEntry,
 } from "../data/iching64Hexagrams";
 import {
+  getYaoCiAt,
+  type HexagramYaoCiEntry,
+} from "../data/iching384YaoCiDB";
+import {
   HELUO_BRANCH_NUMBERS,
+  HELUO_GUAQI_GUIDES,
   HELUO_LUOSHU_TRIGRAM,
   HELUO_STEM_NUMBERS,
+  HELUO_YAO_POSITION_GUIDES,
+  HELUO_ZHI_ELEMENT,
+  type HeluoGuaQiState,
+  type HeluoYaoPositionGuide,
 } from "../data/heluoLishuCanonDB";
 
 /**
@@ -50,6 +60,44 @@ export interface HeluoDayunStep {
   endYear: number;
   isYuanTang: boolean;
   isCurrent: boolean;
+  hexagramBinary: string;
+  yaoCi: HexagramYaoCiEntry;
+}
+
+export interface HeluoGuaQiAnalysis {
+  monthBranch: string;
+  monthElement: "木" | "火" | "土" | "金" | "水";
+  upperElement: "木" | "火" | "土" | "金" | "水";
+  lowerElement: "木" | "火" | "土" | "金" | "水";
+  upperState: HeluoGuaQiState;
+  lowerState: HeluoGuaQiState;
+  dominantState: HeluoGuaQiState;
+  dominantLabel: string;
+  summary: string;
+  yi: string;
+  ji: string;
+}
+
+export interface HeluoLiuNianResult {
+  year: number;
+  nominalAge: number;
+  yearGanZhi: string;
+  isYangYear: boolean;
+  dayunStep: HeluoDayunStep;
+  yearOffsetInDayun: number; // 1..9 or 1..6
+  hexagram: HexagramClassicEntry;
+  activeLine: number; // 1..6
+  activeLineLabel: string;
+  activeYaoCi: HexagramYaoCiEntry;
+  positionGuide: HeluoYaoPositionGuide;
+}
+
+export interface HeluoSynthesisReading {
+  yi: string[];
+  ji: string[];
+  focusPoint: string;
+  guaQiNote: string;
+  narrative: string;
 }
 
 export interface HeluoLishuResult {
@@ -81,8 +129,16 @@ export interface HeluoLishuResult {
   houtianSpanYears: number;
   currentAge: number;
   targetYear: number;
+  birthYear: number;
+  monthBranch: string;
+  xiantianYuanTangYaoCi: HexagramYaoCiEntry;
+  houtianYuanTangYaoCi: HexagramYaoCiEntry;
+  yuanTangPositionGuide: HeluoYaoPositionGuide;
+  guaQi: HeluoGuaQiAnalysis;
   dayunTimeline: HeluoDayunStep[];
   currentDayun: HeluoDayunStep;
+  currentLiuNian: HeluoLiuNianResult;
+  synthesis: HeluoSynthesisReading;
   summary: string;
 }
 
@@ -245,6 +301,134 @@ function deriveHoutianHexagram(
   return { houtianHexagram, houtianYuanTangLine };
 }
 
+const WX_SHENG: Record<"木" | "火" | "土" | "金" | "水", "木" | "火" | "土" | "金" | "水"> = {
+  木: "火",
+  火: "土",
+  土: "金",
+  金: "水",
+  水: "木",
+};
+
+const WX_KE: Record<"木" | "火" | "土" | "金" | "水", "木" | "火" | "土" | "金" | "水"> = {
+  木: "土",
+  土: "水",
+  水: "火",
+  火: "金",
+  金: "木",
+};
+
+const STEMS_10 = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"] as const;
+const BRANCHES_12 = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"] as const;
+
+function getYearGanZhi(year: number): { gan: string; zhi: string; ganZhi: string; isYang: boolean } {
+  const sIdx = ((year - 4) % 10 + 10) % 10;
+  const bIdx = ((year - 4) % 12 + 12) % 12;
+  const gan = STEMS_10[sIdx];
+  const zhi = BRANCHES_12[bIdx];
+  return { gan, zhi, ganZhi: `${gan}${zhi}`, isYang: sIdx % 2 === 0 };
+}
+
+function getWxState(
+  trigramEl: "木" | "火" | "土" | "金" | "水",
+  monthEl: "木" | "火" | "土" | "金" | "水"
+): HeluoGuaQiState {
+  if (trigramEl === monthEl) return "旺";
+  if (WX_SHENG[monthEl] === trigramEl) return "相";
+  if (WX_SHENG[trigramEl] === monthEl) return "休";
+  if (WX_KE[trigramEl] === monthEl) return "囚";
+  return "死";
+}
+
+function computeGuaQi(
+  upperTrigram: BaguaKey,
+  lowerTrigram: BaguaKey,
+  monthBranch: string
+): HeluoGuaQiAnalysis {
+  const monthElement = HELUO_ZHI_ELEMENT[monthBranch] ?? "土";
+  const upperElement = TRIGRAM_BY_KEY[upperTrigram].element;
+  const lowerElement = TRIGRAM_BY_KEY[lowerTrigram].element;
+  const upperState = getWxState(upperElement, monthElement);
+  const lowerState = getWxState(lowerElement, monthElement);
+  const rank: Record<HeluoGuaQiState, number> = { 旺: 5, 相: 4, 休: 3, 囚: 2, 死: 1 };
+  const dominantState = rank[upperState] >= rank[lowerState] ? upperState : lowerState;
+  const guide = HELUO_GUAQI_GUIDES[dominantState];
+  return {
+    monthBranch,
+    monthElement,
+    upperElement,
+    lowerElement,
+    upperState,
+    lowerState,
+    dominantState,
+    dominantLabel: guide.label,
+    summary: `生於${monthBranch}月（月令屬${monthElement}）：上卦${upperTrigram}（${upperElement}）為「${upperState}」、下卦${lowerTrigram}（${lowerElement}）為「${lowerState}」，整體卦氣取「${dominantState}・${guide.label}」。`,
+    yi: guide.yi,
+    ji: guide.ji,
+  };
+}
+
+function correspondingLine(pos: number): number {
+  return pos <= 3 ? pos + 3 : pos - 3;
+}
+
+/**
+ * 計算《河洛理數》指定西元年份的「流年值年卦」與當值爻辭。
+ * 依古法：陽爻大運 9 年（初歲視該運首歲年干陰陽定動靜、次二三歲取應爻相變、餘歲順行）；
+ * 陰爻大運 6 年（自該運當值爻起逐年順行變爻）。
+ */
+export function calculateHeluoLiuNian(
+  dayunTimeline: HeluoDayunStep[],
+  birthYear: number,
+  targetYear: number
+): HeluoLiuNianResult {
+  const nominalAge = Math.max(1, targetYear - birthYear + 1);
+  const seg =
+    dayunTimeline.find((s) => nominalAge >= s.startAge && nominalAge <= s.endAge) ??
+    dayunTimeline[dayunTimeline.length - 1];
+  const yearOffsetInDayun = Math.max(1, Math.min(seg.yearsSpan, nominalAge - seg.startAge + 1));
+  const segFirstYearGz = getYearGanZhi(seg.startYear);
+  const targetGz = getYearGanZhi(targetYear);
+
+  const bits = seg.hexagramBinary.split("");
+  let prevPos = seg.linePosition;
+
+  for (let k = 1; k <= yearOffsetInDayun; k++) {
+    let p: number;
+    if (seg.isYang) {
+      if (k === 1) p = seg.linePosition;
+      else if (k === 2 || k === 3) p = correspondingLine(prevPos);
+      else p = ((seg.linePosition - 1 + (k - 3)) % 6) + 1;
+    } else {
+      if (k === 1) p = seg.linePosition;
+      else p = ((seg.linePosition - 1 + (k - 1)) % 6) + 1;
+    }
+    if (!(seg.isYang && k === 1 && segFirstYearGz.isYang)) {
+      bits[p - 1] = bits[p - 1] === "1" ? "0" : "1";
+    }
+    prevPos = p;
+  }
+
+  const hexagram = getHexagramByBinary(bits.join(""));
+  const activeIsYang = bits[prevPos - 1] === "1";
+  const activeLineLabel = formatLineLabel(prevPos, activeIsYang);
+  const activeYaoCi = getYaoCiAt(hexagram.kingWen, prevPos);
+  const positionGuide = HELUO_YAO_POSITION_GUIDES[prevPos] ?? HELUO_YAO_POSITION_GUIDES[1];
+
+  return {
+    year: targetYear,
+    nominalAge,
+    yearGanZhi: targetGz.ganZhi,
+    isYangYear: targetGz.isYang,
+    dayunStep: seg,
+    yearOffsetInDayun,
+    hexagram,
+    activeLine: prevPos,
+    activeLineLabel,
+    activeYaoCi,
+    positionGuide,
+  };
+}
+
 export function calculateHeluoLishu(
   bazi: BaziResult,
   gender: "male" | "female",
@@ -355,6 +539,8 @@ export function calculateHeluoLishu(
         endYear,
         isYuanTang: offset === 0,
         isCurrent: currentAge >= startAge && currentAge <= endAge,
+        hexagramBinary: hex.binary,
+        yaoCi: getYaoCiAt(hex.kingWen, linePos),
       });
       cursorAge = endAge + 1;
     }
@@ -367,6 +553,21 @@ export function calculateHeluoLishu(
 
   const currentDayun =
     dayunTimeline.find((s) => s.isCurrent) ?? dayunTimeline[dayunTimeline.length - 1];
+  const monthBranch = pMonth?.zhi ?? "寅";
+  const xiantianYuanTangYaoCi = getYaoCiAt(xiantianHexagram.kingWen, yt.line);
+  const houtianYuanTangYaoCi = getYaoCiAt(houtianHexagram.kingWen, houtianYuanTangLine);
+  const yuanTangPositionGuide = HELUO_YAO_POSITION_GUIDES[yt.line] ?? HELUO_YAO_POSITION_GUIDES[1];
+  const guaQi = computeGuaQi(upperTrigram, lowerTrigram, monthBranch);
+  const currentLiuNian = calculateHeluoLiuNian(dayunTimeline, birthYear, targetYear);
+  const liuNianPosGuide = currentLiuNian.positionGuide;
+
+  const synthesis: HeluoSynthesisReading = {
+    yi: [yuanTangPositionGuide.yi, liuNianPosGuide.yi, guaQi.yi],
+    ji: [yuanTangPositionGuide.ji, liuNianPosGuide.ji, guaQi.ji],
+    focusPoint: liuNianPosGuide.focusPoint,
+    guaQiNote: guaQi.summary,
+    narrative: `本命元堂落【${xiantianHexagram.name}・${yuanTangLabel}】（${yuanTangPositionGuide.positionRole}）；${targetYear} ${currentLiuNian.yearGanZhi}年正行【${currentDayun.hexagramName}・${currentDayun.lineLabel}】大運第 ${currentLiuNian.yearOffsetInDayun} 年，流年值年卦為【${currentLiuNian.hexagram.name}・${currentLiuNian.activeLineLabel}】（${currentLiuNian.activeYaoCi.text}）。`,
+  };
 
   const summary = `先天命卦為【${xiantianHexagram.name}】（統管 1–${xiantianSpanYears} 歲），元堂落【${yuanTangLabel}】${
     yuanTangIsProperPosition ? "（陰陽當位，根基穩固）" : "（陰陽交錯，宜靈活應變）"
@@ -407,8 +608,16 @@ export function calculateHeluoLishu(
     houtianSpanYears,
     currentAge,
     targetYear,
+    birthYear,
+    monthBranch,
+    xiantianYuanTangYaoCi,
+    houtianYuanTangYaoCi,
+    yuanTangPositionGuide,
+    guaQi,
     dayunTimeline,
     currentDayun,
+    currentLiuNian,
+    synthesis,
     summary,
   };
 }

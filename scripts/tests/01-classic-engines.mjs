@@ -1279,3 +1279,86 @@ export async function run(ctx) {
     assert.ok(kbHits.some((h) => h.id.startsWith("heluo-")), "⌘K search must index Heluo Lishu classical rules");
   });
 }
+
+// Test #64: 384 YaoCi DB completeness, Zhu Xi 0-6 moving-line exact clause focus, and Heluo GuaQi/LiuNian synthesis
+{
+  const { ICHING_384_YAOCI_DB, getYongJiuYongLiu } = await import("../src/lib/data/iching384YaoCiDB.ts");
+  const { computeMovingLineTransformation } = await import("../src/lib/data/iching64Hexagrams.ts");
+  const { calculateHeluoLishu, calculateHeluoLiuNian } = await import("../src/lib/engines/heluoLishuEngine.ts");
+
+  const hexKeys = Object.keys(ICHING_384_YAOCI_DB);
+  assert.equal(hexKeys.length, 64, "ICHING_384_YAOCI_DB must have all 64 hexagrams");
+  let totalLines = 0;
+  for (let kw = 1; kw <= 64; kw++) {
+    const arr = ICHING_384_YAOCI_DB[kw];
+    assert.equal(arr.length, 6, `Hexagram ${kw} must have 6 YaoCi entries`);
+    for (const y of arr) {
+      assert.ok(y.text && y.text.length >= 4, `Hexagram ${kw} line ${y.line} must have non-empty YaoCi`);
+      totalLines++;
+    }
+  }
+  assert.equal(totalLines, 384, "Total YaoCi entries must equal 384");
+  assert.ok(getYongJiuYongLiu(1)?.text.includes("用九"), "Qian must have YongJiu");
+  assert.ok(getYongJiuYongLiu(2)?.text.includes("用六"), "Kun must have YongLiu");
+
+  // Zhu Xi 0..6 moving-line rules verification
+  const tx0 = computeMovingLineTransformation("111111", [false, false, false, false, false, false]);
+  assert.equal(tx0.zhuxiFocus.protagonist, "本卦");
+  assert.equal(tx0.zhuxiFocus.primaryRefs[0].kind, "卦辭");
+  assert.equal(tx0.zhuxiFocus.auxiliaryRef, null);
+
+  const tx1 = computeMovingLineTransformation("111111", [false, true, false, false, false, false]);
+  assert.equal(tx1.zhuxiFocus.protagonist, "本卦");
+  assert.equal(tx1.zhuxiFocus.primaryRefs[0].kind, "爻辭");
+  assert.equal(tx1.zhuxiFocus.primaryRefs[0].lineNumber, 2);
+  assert.ok(tx1.zhuxiFocus.primaryRefs[0].originalText.includes("見龍在田"));
+
+  const tx2 = computeMovingLineTransformation("111111", [true, false, false, false, true, false]);
+  assert.equal(tx2.zhuxiFocus.protagonist, "本卦");
+  assert.equal(tx2.zhuxiFocus.primaryRefs.length, 2);
+  assert.equal(tx2.zhuxiFocus.primaryRefs[0].lineNumber, 5, "2 moving lines must prioritize upper line");
+  assert.equal(tx2.zhuxiFocus.primaryRefs[1].lineNumber, 1);
+
+  const tx3 = computeMovingLineTransformation("111111", [true, true, true, false, false, false]);
+  assert.equal(tx3.zhuxiFocus.protagonist, "本卦＋變卦");
+  assert.equal(tx3.zhuxiFocus.primaryRefs[0].kind, "卦辭");
+  assert.equal(tx3.zhuxiFocus.auxiliaryRef?.kind, "卦辭");
+
+  const tx4 = computeMovingLineTransformation("111111", [true, false, true, true, false, true]);
+  assert.equal(tx4.zhuxiFocus.protagonist, "變卦");
+  assert.equal(tx4.zhuxiFocus.primaryRefs.length, 2);
+  assert.equal(tx4.zhuxiFocus.primaryRefs[0].source, "變卦");
+  assert.equal(tx4.zhuxiFocus.primaryRefs[0].lineNumber, 2, "4 moving lines must prioritize lower static line");
+
+  const tx5 = computeMovingLineTransformation("111111", [true, true, false, true, true, true]);
+  assert.equal(tx5.zhuxiFocus.protagonist, "變卦");
+  assert.equal(tx5.zhuxiFocus.primaryRefs[0].source, "變卦");
+  assert.equal(tx5.zhuxiFocus.primaryRefs[0].lineNumber, 3);
+
+  const tx6Qian = computeMovingLineTransformation("111111", [true, true, true, true, true, true]);
+  assert.equal(tx6Qian.zhuxiFocus.primaryRefs[0].kind, "用九");
+  const tx6Kun = computeMovingLineTransformation("000000", [true, true, true, true, true, true]);
+  assert.equal(tx6Kun.zhuxiFocus.primaryRefs[0].kind, "用六");
+  const tx6Other = computeMovingLineTransformation("100010", [true, true, true, true, true, true]);
+  assert.equal(tx6Other.zhuxiFocus.protagonist, "變卦");
+  assert.equal(tx6Other.zhuxiFocus.primaryRefs[0].source, "變卦");
+  assert.equal(tx6Other.zhuxiFocus.primaryRefs[0].kind, "卦辭");
+
+  // Heluo GuaQi + YuanTang YaoCi + LiuNian synthesis verification
+  const mockBazi = {
+    pillars: [
+      { gan: "庚", zhi: "午" },
+      { gan: "戊", zhi: "寅" },
+      { gan: "甲", zhi: "子" },
+      { gan: "丙", zhi: "寅" },
+    ],
+  };
+  const hl = calculateHeluoLishu(mockBazi, "male", 1990, 2026);
+  assert.ok(hl.xiantianYuanTangYaoCi.text.length >= 4, "Heluo must include Xiantian YuanTang YaoCi");
+  assert.ok(["旺", "相", "休", "囚", "死"].includes(hl.guaQi.dominantState), "Heluo must compute valid GuaQi state");
+  assert.ok(hl.currentLiuNian.activeYaoCi.text.length >= 4, "Heluo must compute current LiuNian YaoCi");
+  const nextLn = calculateHeluoLiuNian(hl.dayunTimeline, 1990, 2027);
+  assert.equal(nextLn.year, 2027);
+  assert.ok(nextLn.hexagram.kingWen >= 1 && nextLn.hexagram.kingWen <= 64);
+  console.log("✓ Test #64: 384 YaoCi DB + Zhu Xi 0-6 focus + Heluo GuaQi/LiuNian synthesis passed");
+}

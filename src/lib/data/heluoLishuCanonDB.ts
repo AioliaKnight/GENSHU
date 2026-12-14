@@ -141,4 +141,130 @@ export const HELUO_CANON_RULES: HeluoCanonRule[] = [
     classicalQuote: "元堂居正位而得四時旺氣者，主根基穩厚、遇變能守；若元堂受沖失令，宜以柔克剛、徐圖轉機。",
     plainMeaning: "檢視元堂爻在卦中的陰陽得位（陽爻居奇位、陰爻居偶位為當位）與應爻呼應關係，據此評估順勢擴張或穩守蓄力的策略。",
   },
+  {
+    id: "heluo-10",
+    chapter: "卷四・卦氣元氣論",
+    title: "月令旺相休囚死與卦氣節律",
+    classicalQuote: "卦得月令旺相者為元氣充盈，宜乘勢而作；落休囚死者氣機收斂，宜守成蓄力、避鋒待時。",
+    plainMeaning: "以出生月支五行對照上下卦五行，判定命卦的旺、相、休、囚、死五態，作為進退節奏與資源配置的底層依據。",
+  },
+  {
+    id: "heluo-11",
+    chapter: "卷五・流年值年卦",
+    title: "大運九六統攝・流年逐年變爻法",
+    classicalQuote: "陽爻大運九年，初歲視年干陰陽定動靜，次二三歲取應爻相變，餘歲順行六爻；陰爻大運六年，自當值爻位逐年順變。",
+    plainMeaning: "在大運框架下，每一年會透過逐年變爻排出專屬的「流年值年卦」與「流年當值爻辭」，用來檢視該年度的具體主題與行動重心。",
+  },
 ];
+
+export type HeluoGuaQiState = "旺" | "相" | "休" | "囚" | "死";
+
+export interface HeluoYaoPositionGuide {
+  line: number;
+  positionRole: string;
+  yi: string;
+  ji: string;
+  focusPoint: string;
+}
+
+/** 元堂爻位（1..6）象義、宜忌與著力點（繁體校定） */
+export const HELUO_YAO_POSITION_GUIDES: Record<number, HeluoYaoPositionGuide> = {
+  1: {
+    line: 1,
+    positionRole: "居一卦之始，如事之端基，宜潛養蓄勢，未可驟進",
+    yi: "潛養蓄勢、打牢根基、把手上的基本功做實",
+    ji: "搶先出手、急求速成、過早與人爭鋒",
+    focusPoint: "把時間與力氣投在打基礎：補短板、累積專業籌碼，先把小局做穩。",
+  },
+  2: {
+    line: 2,
+    positionRole: "居下卦之中，得中道，進退有據，根基穩健",
+    yi: "守中穩步、深耕既有優勢、以誠建立長期信任",
+    ji: "冒進擴張、輕易推翻根本、為了面子強出頭",
+    focusPoint: "把力氣投在守成與精進：穩住現有盤面與核心關係，循序放大複利。",
+  },
+  3: {
+    line: 3,
+    positionRole: "居下卦之終、內外交界，變動多端，宜慎宜勤",
+    yi: "勤勉應變、兩頭照應、關鍵節點反覆核驗",
+    ji: "疏忽細節、硬撐不退、讓單一失誤拖累全局",
+    focusPoint: "把力氣投在銜接與風控：做好過渡期管理與備案，穩渡內外轉折點。",
+  },
+  4: {
+    line: 4,
+    positionRole: "近尊位而多懼，輔佐樞紐之位，進退須審時",
+    yi: "輔佐協調、貼近決策核心、審時度勢靈活進退",
+    ji: "擅專越位、鋒芒過露、未獲共識即驟然改向",
+    focusPoint: "把力氣投在整合與協調：成為關鍵推手與橋梁，進退皆留轉圜空間。",
+  },
+  5: {
+    line: 5,
+    positionRole: "一卦尊位，得中主事，氣數最旺之核心位",
+    yi: "主事擔綱、定錨方向、聚攏資源推進主線",
+    ji: "優柔失時、孤行獨斷、只顧位勢而忽略團隊承接",
+    focusPoint: "把力氣投在主導與拍板：站穩核心位置定方向、聚資源，把主線推向高峰。",
+  },
+  6: {
+    line: 6,
+    positionRole: "居一卦之窮極，物極則變，盛時須知止與轉化",
+    yi: "收束總結、知止而退、將成果落袋並鋪陳下一局",
+    ji: "貪進不止、戀棧舊局、在氣數高點再盲目加碼",
+    focusPoint: "把力氣投在收官與轉場：把既有成果制度化落地，為下一階段預留餘裕。",
+  },
+};
+
+export interface HeluoGuaQiGuide {
+  state: HeluoGuaQiState;
+  label: string;
+  yi: string;
+  ji: string;
+}
+
+/** 卦氣旺相休囚死（五行對月令）進退宜忌 */
+export const HELUO_GUAQI_GUIDES: Record<HeluoGuaQiState, HeluoGuaQiGuide> = {
+  旺: {
+    state: "旺",
+    label: "得令當旺（元氣最足）",
+    yi: "乘勢而作、主動爭取，把核心要事優先推進",
+    ji: "恃強輕進、用力過猛、忽略善後細節",
+  },
+  相: {
+    state: "相",
+    label: "月令生助（氣勢上升）",
+    yi: "借勢推進、尋求同盟相助、順勢拓展版圖",
+    ji: "過度依賴外力、坐等其成、失卻主導權",
+  },
+  休: {
+    state: "休",
+    label: "功成休養（氣機平緩）",
+    yi: "養精蓄銳、整理內部流程、補短修漏",
+    ji: "大舉投入、盲目向外擴張、耗散心力",
+  },
+  囚: {
+    state: "囚",
+    label: "受制收斂（宜守不宜攻）",
+    yi: "收斂守成、精簡戰線、量入為出",
+    ji: "強行開拓、爭訟對抗、貿然重起爐灶",
+  },
+  死: {
+    state: "死",
+    label: "失令伏藏（以退為進）",
+    yi: "避鋒守靜、以退為進、優先保全核心底盤",
+    ji: "逆勢強為、涉險冒進、與環境硬碰硬",
+  },
+};
+
+export const HELUO_ZHI_ELEMENT: Record<string, "木" | "火" | "土" | "金" | "水"> = {
+  子: "水",
+  丑: "土",
+  寅: "木",
+  卯: "木",
+  辰: "土",
+  巳: "火",
+  午: "火",
+  未: "土",
+  申: "金",
+  酉: "金",
+  戌: "土",
+  亥: "水",
+};

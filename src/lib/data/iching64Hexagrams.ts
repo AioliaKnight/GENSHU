@@ -8,6 +8,8 @@
  *   `muyen/decoding-iching`, `bnchiang96/iChing-JS`, `YuYigeng/meihua-yijing-tool`, `Hypocrite65/yaoguayi`
  */
 
+import { getYaoCiAt, getYongJiuYongLiu, type YaoTendencyTag } from "./iching384YaoCiDB";
+
 export type BaguaKey = "乾" | "兌" | "離" | "震" | "巽" | "坎" | "艮" | "坤";
 export type BaguaElement = "金" | "木" | "水" | "火" | "土";
 export type HexagramTendency = "大吉" | "中吉" | "平穩" | "慎行" | "轉折";
@@ -268,6 +270,39 @@ export function formatZhouyiLineTitle(idx: number, bit: "1" | "0"): string {
   return `${numChar}${LINE_POS_NAMES[idx]}`;
 }
 
+export interface ZhuXiFocusedClause {
+  /** 來源卦（本卦或變卦） */
+  source: "本卦" | "變卦";
+  /** 權重角色 */
+  role: "主看" | "次看" | "輔看";
+  /** 條文類型 */
+  kind: "卦辭" | "爻辭" | "用九" | "用六";
+  /** 所屬卦名與文王序 */
+  hexName: string;
+  hexKingWen: number;
+  /** 若為爻辭，對應 1..6 爻位 */
+  lineNumber?: number;
+  /** 顯示標題（例如：本卦・九二變爻、變卦・六三靜爻、本卦・卦辭） */
+  label: string;
+  /** 原典經文 */
+  originalText: string;
+  /** 判詞吉凶傾向（爻辭專用） */
+  tendencyTag?: YaoTendencyTag;
+  /** 白話要點（卦辭或用九用六提供） */
+  plainHint?: string;
+}
+
+export interface ZhuXiReadingFocus {
+  /** 本局主角（本卦 / 本卦＋變卦 / 變卦） */
+  protagonist: "本卦" | "本卦＋變卦" | "變卦";
+  /** 一句話速查規則 */
+  quickRule: string;
+  /** 主看與次看條文（依主次順序排列） */
+  primaryRefs: ZhuXiFocusedClause[];
+  /** 輔助參考（通常為變卦卦辭；0 變爻與非乾坤 6 變爻為 null） */
+  auxiliaryRef: ZhuXiFocusedClause | null;
+}
+
 export interface MovingLineTransformation {
   baseHex: HexagramClassicEntry;
   transformedHex: HexagramClassicEntry;
@@ -282,11 +317,12 @@ export interface MovingLineTransformation {
   }>;
   zhuxiRuleTitle: string;
   zhuxiRuleGuidance: string;
+  zhuxiFocus: ZhuXiReadingFocus;
 }
 
 /**
- * Compute 本卦 → 之卦 transformation from any 6-bit canonical binary and 6-boolean movingMask,
- * together with Zhu Xi (宋・朱熹《易學啟蒙》) 0..6 moving-line interpretation rules.
+ * Compute 本卦 → 變卦（之卦） transformation from any 6-bit canonical binary and 6-boolean movingMask,
+ * together with Zhu Xi (宋・朱熹《易學啟蒙》) 0..6 moving-line interpretation rules and exact 384 YaoCi extraction.
  */
 export function computeMovingLineTransformation(
   binary: string,
@@ -320,43 +356,236 @@ export function computeMovingLineTransformation(
   let zhuxiRuleTitle = "";
   let zhuxiRuleGuidance = "";
 
+  const makeAuxTransformedGuaCi = (): ZhuXiFocusedClause => ({
+    source: "變卦",
+    role: "輔看",
+    kind: "卦辭",
+    hexName: transformedHex.name,
+    hexKingWen: transformedHex.kingWen,
+    label: `變卦【${transformedHex.name}】卦辭`,
+    originalText: transformedHex.guaCi,
+    plainHint: transformedHex.plainMeaning,
+  });
+
+  let zhuxiFocus: ZhuXiReadingFocus;
+
   if (count === 0) {
-    zhuxiRuleTitle = "六爻皆靜（無變爻）";
-    zhuxiRuleGuidance = `以本卦【${baseHex.name}】卦辭與大象傳為主體研判。`;
+    zhuxiRuleTitle = "0 變爻・六爻皆靜";
+    zhuxiRuleGuidance = `主角為本卦【${baseHex.name}】：直接看本卦卦辭與大象傳（無變卦）。`;
+    zhuxiFocus = {
+      protagonist: "本卦",
+      quickRule: "0 個變爻：重心留在本卦，直接看本卦卦辭（無變卦）。",
+      primaryRefs: [
+        {
+          source: "本卦",
+          role: "主看",
+          kind: "卦辭",
+          hexName: baseHex.name,
+          hexKingWen: baseHex.kingWen,
+          label: `本卦【${baseHex.name}】卦辭`,
+          originalText: baseHex.guaCi,
+          plainHint: baseHex.plainMeaning,
+        },
+      ],
+      auxiliaryRef: null,
+    };
   } else if (count === 1) {
     const d = movingDetails[0];
-    zhuxiRuleTitle = `一爻變（${d.title}${d.symbol}）`;
-    zhuxiRuleGuidance = `朱熹變占法：專注本卦【${d.title}】變爻動向，並以之卦【${transformedHex.name}】作為趨勢演變參考。`;
+    const yao = getYaoCiAt(baseHex.kingWen, d.line);
+    zhuxiRuleTitle = `1 變爻（${d.title}${d.symbol}）`;
+    zhuxiRuleGuidance = `主角為本卦【${baseHex.name}】：專看本卦【${d.title}】變爻爻辭，輔看變卦【${transformedHex.name}】卦辭。`;
+    zhuxiFocus = {
+      protagonist: "本卦",
+      quickRule: `1 個變爻：主看本卦【${d.title}】變爻爻辭，輔看變卦卦辭。`,
+      primaryRefs: [
+        {
+          source: "本卦",
+          role: "主看",
+          kind: "爻辭",
+          hexName: baseHex.name,
+          hexKingWen: baseHex.kingWen,
+          lineNumber: d.line,
+          label: `本卦【${baseHex.name}】第 ${d.line} 爻・${d.title}（變爻）`,
+          originalText: yao.text,
+          tendencyTag: yao.tendency,
+        },
+      ],
+      auxiliaryRef: makeAuxTransformedGuaCi(),
+    };
   } else if (count === 2) {
     const lower = movingDetails[0];
     const upper = movingDetails[1];
-    zhuxiRuleTitle = `二爻變（${lower.title}${lower.symbol}、${upper.title}${upper.symbol}）`;
-    zhuxiRuleGuidance = `朱熹變占法：合參本卦兩條變爻，並以上位變爻【${upper.title}】為主導方向，兼看之卦【${transformedHex.name}】。`;
+    const upperYao = getYaoCiAt(baseHex.kingWen, upper.line);
+    const lowerYao = getYaoCiAt(baseHex.kingWen, lower.line);
+    zhuxiRuleTitle = `2 變爻（${lower.title}${lower.symbol}、${upper.title}${upper.symbol}）`;
+    zhuxiRuleGuidance = `主角為本卦【${baseHex.name}】：合參兩條變爻爻辭，以上位變爻【${upper.title}】為主、下位【${lower.title}】為次，輔看變卦【${transformedHex.name}】卦辭。`;
+    zhuxiFocus = {
+      protagonist: "本卦",
+      quickRule: `2 個變爻：看本卦兩條變爻爻辭，以上位【${upper.title}】為主、下位【${lower.title}】為次。`,
+      primaryRefs: [
+        {
+          source: "本卦",
+          role: "主看",
+          kind: "爻辭",
+          hexName: baseHex.name,
+          hexKingWen: baseHex.kingWen,
+          lineNumber: upper.line,
+          label: `本卦【${baseHex.name}】第 ${upper.line} 爻・${upper.title}（上位變爻・主）`,
+          originalText: upperYao.text,
+          tendencyTag: upperYao.tendency,
+        },
+        {
+          source: "本卦",
+          role: "次看",
+          kind: "爻辭",
+          hexName: baseHex.name,
+          hexKingWen: baseHex.kingWen,
+          lineNumber: lower.line,
+          label: `本卦【${baseHex.name}】第 ${lower.line} 爻・${lower.title}（下位變爻・次）`,
+          originalText: lowerYao.text,
+          tendencyTag: lowerYao.tendency,
+        },
+      ],
+      auxiliaryRef: makeAuxTransformedGuaCi(),
+    };
   } else if (count === 3) {
-    zhuxiRuleTitle = `三爻變（第 ${movingLines.join("、")} 爻動）`;
-    zhuxiRuleGuidance = `朱熹變占法：貞悔並參——以本卦【${baseHex.name}】卦辭為現況（貞）、之卦【${transformedHex.name}】卦辭為演變（悔）。`;
+    zhuxiRuleTitle = `3 變爻（第 ${movingLines.join("、")} 爻動）`;
+    zhuxiRuleGuidance = `主角為本卦＋變卦（貞悔並參）：不看爻辭，主看本卦【${baseHex.name}】卦辭（貞），輔看變卦【${transformedHex.name}】卦辭（悔）。`;
+    zhuxiFocus = {
+      protagonist: "本卦＋變卦",
+      quickRule: "3 個變爻：動靜各半，不看爻辭，直接對照本卦卦辭（主）＋變卦卦辭（輔）。",
+      primaryRefs: [
+        {
+          source: "本卦",
+          role: "主看",
+          kind: "卦辭",
+          hexName: baseHex.name,
+          hexKingWen: baseHex.kingWen,
+          label: `本卦【${baseHex.name}】卦辭（貞・主）`,
+          originalText: baseHex.guaCi,
+          plainHint: baseHex.plainMeaning,
+        },
+      ],
+      auxiliaryRef: {
+        ...makeAuxTransformedGuaCi(),
+        label: `變卦【${transformedHex.name}】卦辭（悔・輔）`,
+      },
+    };
   } else if (count === 4) {
-    const lowerStaticIdx = staticLines[0] - 1;
+    const lowerStaticLine = staticLines[0];
+    const upperStaticLine = staticLines[1];
     const lowerStaticTitle = formatZhouyiLineTitle(
-      lowerStaticIdx,
-      (transformedHex.binary[lowerStaticIdx] === "1" ? "1" : "0") as "1" | "0"
+      lowerStaticLine - 1,
+      (transformedHex.binary[lowerStaticLine - 1] === "1" ? "1" : "0") as "1" | "0"
     );
-    zhuxiRuleTitle = `四爻變（剩第 ${staticLines.join("、")} 爻不變）`;
-    zhuxiRuleGuidance = `朱熹變占法：轉看之卦【${transformedHex.name}】兩條靜爻，並以下位靜爻【${lowerStaticTitle}】為核心錨點。`;
+    const upperStaticTitle = formatZhouyiLineTitle(
+      upperStaticLine - 1,
+      (transformedHex.binary[upperStaticLine - 1] === "1" ? "1" : "0") as "1" | "0"
+    );
+    const lowerYao = getYaoCiAt(transformedHex.kingWen, lowerStaticLine);
+    const upperYao = getYaoCiAt(transformedHex.kingWen, upperStaticLine);
+    zhuxiRuleTitle = `4 變爻（剩第 ${staticLines.join("、")} 爻不變）`;
+    zhuxiRuleGuidance = `主角切到變卦【${transformedHex.name}】：反過來看變卦兩條沒變的靜爻，以下位靜爻【${lowerStaticTitle}】為主、上位【${upperStaticTitle}】為次，輔看變卦卦辭。`;
+    zhuxiFocus = {
+      protagonist: "變卦",
+      quickRule: `4 個變爻：重心切到變卦，看變卦兩條不變靜爻爻辭，以下位【${lowerStaticTitle}】為主。`,
+      primaryRefs: [
+        {
+          source: "變卦",
+          role: "主看",
+          kind: "爻辭",
+          hexName: transformedHex.name,
+          hexKingWen: transformedHex.kingWen,
+          lineNumber: lowerStaticLine,
+          label: `變卦【${transformedHex.name}】第 ${lowerStaticLine} 爻・${lowerStaticTitle}（下位靜爻・主）`,
+          originalText: lowerYao.text,
+          tendencyTag: lowerYao.tendency,
+        },
+        {
+          source: "變卦",
+          role: "次看",
+          kind: "爻辭",
+          hexName: transformedHex.name,
+          hexKingWen: transformedHex.kingWen,
+          lineNumber: upperStaticLine,
+          label: `變卦【${transformedHex.name}】第 ${upperStaticLine} 爻・${upperStaticTitle}（上位靜爻・次）`,
+          originalText: upperYao.text,
+          tendencyTag: upperYao.tendency,
+        },
+      ],
+      auxiliaryRef: makeAuxTransformedGuaCi(),
+    };
   } else if (count === 5) {
-    const staticIdx = staticLines[0] - 1;
+    const staticLine = staticLines[0];
     const staticTitle = formatZhouyiLineTitle(
-      staticIdx,
-      (transformedHex.binary[staticIdx] === "1" ? "1" : "0") as "1" | "0"
+      staticLine - 1,
+      (transformedHex.binary[staticLine - 1] === "1" ? "1" : "0") as "1" | "0"
     );
-    zhuxiRuleTitle = `五爻變（僅第 ${staticLines[0]} 爻不變）`;
-    zhuxiRuleGuidance = `朱熹變占法：局勢幾近全面轉化，專以之卦【${transformedHex.name}】唯一靜爻【${staticTitle}】為斷卦重心。`;
+    const staticYao = getYaoCiAt(transformedHex.kingWen, staticLine);
+    zhuxiRuleTitle = `5 變爻（僅第 ${staticLine} 爻不變）`;
+    zhuxiRuleGuidance = `主角切到變卦【${transformedHex.name}】：局勢近乎全面轉化，專看變卦唯一不變靜爻【${staticTitle}】爻辭，輔看變卦卦辭。`;
+    zhuxiFocus = {
+      protagonist: "變卦",
+      quickRule: `5 個變爻：重心切到變卦，專看變卦唯一不變靜爻【${staticTitle}】爻辭。`,
+      primaryRefs: [
+        {
+          source: "變卦",
+          role: "主看",
+          kind: "爻辭",
+          hexName: transformedHex.name,
+          hexKingWen: transformedHex.kingWen,
+          lineNumber: staticLine,
+          label: `變卦【${transformedHex.name}】第 ${staticLine} 爻・${staticTitle}（唯一靜爻・主）`,
+          originalText: staticYao.text,
+          tendencyTag: staticYao.tendency,
+        },
+      ],
+      auxiliaryRef: makeAuxTransformedGuaCi(),
+    };
   } else {
-    const isQianKun = baseHex.kingWen === 1 || baseHex.kingWen === 2;
-    zhuxiRuleTitle = "六爻全變（乾坤用九用六／餘卦看之卦）";
-    zhuxiRuleGuidance = isQianKun
-      ? `朱熹變占法：${baseHex.name}六爻全變，以「${baseHex.kingWen === 1 ? "用九：見群龍無首，吉" : "用六：利永貞"}」為斷，兼參之卦【${transformedHex.name}】。`
-      : `朱熹變占法：六爻全變即成錯卦，直接以之卦【${transformedHex.name}】卦辭為主要指引。`;
+    const yong = getYongJiuYongLiu(baseHex.kingWen);
+    if (yong) {
+      zhuxiRuleTitle = `6 爻全變（${baseHex.name}・${yong.title}）`;
+      zhuxiRuleGuidance = `六爻全變特例：${baseHex.name}卦直接看「${yong.text}」（${yong.plainGuide}），變卦為【${transformedHex.name}】。`;
+      zhuxiFocus = {
+        protagonist: "變卦",
+        quickRule: `6 個變爻（特例）：${baseHex.name}卦全變不看常規爻辭，直接看「${yong.title}」。`,
+        primaryRefs: [
+          {
+            source: "本卦",
+            role: "主看",
+            kind: yong.title === "用九" ? "用九" : "用六",
+            hexName: baseHex.name,
+            hexKingWen: baseHex.kingWen,
+            label: `本卦【${baseHex.name}】${yong.title}（全變特例）`,
+            originalText: yong.text,
+            tendencyTag: "吉",
+            plainHint: `${yong.xiaoXiang} ${yong.plainGuide}`,
+          },
+        ],
+        auxiliaryRef: makeAuxTransformedGuaCi(),
+      };
+    } else {
+      zhuxiRuleTitle = "6 爻全變（主看變卦卦辭）";
+      zhuxiRuleGuidance = `主角切到變卦【${transformedHex.name}】：六爻全變即成錯卦，直接以變卦【${transformedHex.name}】卦辭為主要斷辭。`;
+      zhuxiFocus = {
+        protagonist: "變卦",
+        quickRule: "6 個變爻：重心全面切到變卦，直接看變卦卦辭（乾用九、坤用六除外）。",
+        primaryRefs: [
+          {
+            source: "變卦",
+            role: "主看",
+            kind: "卦辭",
+            hexName: transformedHex.name,
+            hexKingWen: transformedHex.kingWen,
+            label: `變卦【${transformedHex.name}】卦辭（全變主斷）`,
+            originalText: transformedHex.guaCi,
+            plainHint: transformedHex.plainMeaning,
+          },
+        ],
+        auxiliaryRef: null,
+      };
+    }
   }
 
   return {
@@ -367,5 +596,6 @@ export function computeMovingLineTransformation(
     movingDetails,
     zhuxiRuleTitle,
     zhuxiRuleGuidance,
+    zhuxiFocus,
   };
 }

@@ -1,5 +1,8 @@
 "use client";
 
+import { computeMovingLineTransformation } from "@/lib/data/iching64Hexagrams";
+import { ZhuXiMovingFocusCard } from "@/components/panels/iching/ZhuXiMovingFocusCard";
+
 import { readUrlSubTab, syncUrlSubTab } from "@/lib/urlSync";
 
 import React, { useEffect, useRef, useState } from "react";
@@ -676,6 +679,29 @@ export function LiuYaoPanel({
                 </div>
               ))}
             </div>
+          </section>
+        );
+      })()}
+
+      {/* 周易本經・朱熹 0-6 變爻對應爻辭速覽（與京房五行六親同卦雙軌對照） */}
+      {result && (() => {
+        const sortedLines = [...result.lines].sort((a, b) => a.position - b.position);
+        const baseBin = sortedLines.map((l) => (l.yinYang === "陽" ? "1" : "0")).join("");
+        const movMask = sortedLines.map((l) => l.isMoving);
+        const zhouyiTx = computeMovingLineTransformation(baseBin, movMask);
+        return (
+          <section className="surface-card rounded-xl p-4 sm:p-5 space-y-3 border border-[var(--border-subtle)]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 className="text-xs sm:text-sm font-bold text-[var(--text-main)]">
+                  同卦雙軌對照：周易本經・朱熹 0～6 變爻對應爻辭
+                </h4>
+                <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                  上方為京房六爻納甲（五行六親生剋）；下方為同一組本卦與變爻對應的《周易》原典主看爻辭與本卦／變卦並列對照。
+                </p>
+              </div>
+            </div>
+            <ZhuXiMovingFocusCard transform={zhouyiTx} compact />
           </section>
         );
       })()}
