@@ -2156,7 +2156,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                   <div className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
                     <div className="font-bold text-[var(--text-main)]">天文曆法實算底層</div>
                     <p className="text-[var(--text-muted)] leading-relaxed">
-                      採用秒級真太陽時（均時差 EoT）、歷史夏令時校正與 NASA VSOP87 行星星曆，確保相同生辰 100% 重現一致盤面。
+                      採用秒級真太陽時、歷史夏令時校正與精密天文星曆，確保相同生辰 100% 重現一致盤面。
                     </p>
                   </div>
                   <div className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">

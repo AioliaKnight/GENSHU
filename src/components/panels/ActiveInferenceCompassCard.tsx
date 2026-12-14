@@ -46,7 +46,7 @@ export function ActiveInferenceCompassCard({
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <Compass className="h-4 w-4" />
-            <span>NS-CM v7.0・主動推論行動配比 × 反事實因果檢驗</span>
+            <span>當下行動配比 × 策略對照</span>
           </div>
           <h3 className="font-serif text-xl font-bold text-[var(--text-main)]">
             {compass.postureTitle}

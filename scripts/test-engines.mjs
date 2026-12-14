@@ -2910,6 +2910,34 @@ await test("60. Modern Metaphysics v2.0: Kuramoto Phase Trigger, Hypergraph Bala
   );
 });
 
+// Test #61: Living-Chart Unified Facade & Longitudinal JSON Backup/Restore Integrity
+await test("61. Living-Chart v2.0 Facade & JSON Backup/Restore Checksum + Allowlist Guard", async () => {
+  const {
+    LIVING_CHART_BACKUP_VERSION,
+    createLivingChartBackupPayload,
+    parseAndValidateLivingChartBackup,
+  } = await import("../src/lib/engines/livingChartFacade.ts");
+
+  const payload = createLivingChartBackupPayload({
+    genshu_daily_ema_entries_v1: JSON.stringify([{ dateKey: "2026-12-14", axis: "S", score: 4 }]),
+    genshu_facial_scan_latest_v1: JSON.stringify({ heartRateBpm: 72, eyeFatiguePct: 30 }),
+    genshu_living_chart_demo: JSON.stringify({ ok: true }),
+    unrelated_evil_key: "should_be_stripped",
+  });
+
+  assert.equal(payload.schemaVersion, LIVING_CHART_BACKUP_VERSION);
+  assert.equal(payload.keyCount, 3, "Must filter out non-genshu keys");
+  assert.equal("unrelated_evil_key" in payload.records, false);
+
+  const valid = parseAndValidateLivingChartBackup(JSON.stringify(payload));
+  assert.equal(valid.valid, true, "Valid backup JSON must pass checksum");
+  assert.equal(valid.payload.keyCount, 3);
+
+  const tampered = { ...payload, records: { ...payload.records, genshu_living_chart_demo: "tampered" } };
+  const invalid = parseAndValidateLivingChartBackup(JSON.stringify(tampered));
+  assert.equal(invalid.valid, false, "Tampered backup JSON must fail checksum verification");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

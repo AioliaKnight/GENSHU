@@ -40,6 +40,5 @@ export * from "./crystalBraceletEngine";
 export * from "./crystalBraceletRenderer";
 export * from "./shareCardRenderer";
 
-// 5. Living-Chart & Metaphysics-First v2.0 Core
-export * from "./metaphysicalLivingCoreEngine";
-export * from "./metaphysicalV2Modules";
+// 5. Living-Chart & Metaphysics-First v2.0 Unified Facade
+export * from "./livingChartFacade";

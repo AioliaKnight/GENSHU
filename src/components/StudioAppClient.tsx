@@ -926,7 +926,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
               <nav className="surface-card rounded-xl p-3 space-y-3" aria-label="典籍卷目側欄導覽">
                 <div className="flex items-center justify-between px-2 pb-1.5 border-b border-[var(--border-subtle)]">
                   <span className="font-display-latin text-[10.5px] font-semibold tracking-[0.22em] uppercase tone-gold">
-                    FOLIO INDEX
+                    全站卷目
                   </span>
                   <span className="text-[10.5px] font-serif-editorial tracking-[0.12em] text-[var(--text-muted)]">
                     六層十九卷

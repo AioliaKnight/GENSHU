@@ -1347,7 +1347,7 @@ export function NatalChartPanel({
                   古典占星原典：36 黃道十度區間（Decans × 塔羅共振）× 《Picatrix》15 顆貝赫尼亞恆星
                 </h4>
                 <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                  依據你 NASA VSOP87 真黃道經度精準檢索希臘化 36 旬度（每 10° 一旬，對接黃金黎明小阿爾克那 2–10）與中世紀 15 顆皇家恆星合相（容許度 ≤ 2.2°）。
+                  依據你的真黃道經度精準檢索古典 36 旬度（每 10° 一旬，對接小阿爾克那 2–10）與 15 顆皇家恆星合相（容許度 ≤ 2.2°）。
                 </p>
               </div>
               <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-indigo font-bold">

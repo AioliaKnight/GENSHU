@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
   Brain,
@@ -10,9 +10,12 @@ import {
   HeartHandshake,
   History,
   Plus,
+  ChevronDown,
+  Download,
   RotateCcw,
   ShieldAlert,
   ShieldCheck,
+  Upload,
   SlidersHorizontal,
   Sparkles,
   Trash2,
@@ -45,9 +48,11 @@ import { FacialBioScanCard } from "@/components/panels/FacialBioScanCard";
 import { MetaphysicalLivingCoreCard } from "@/components/panels/MetaphysicalLivingCoreCard";
 import {
   FACIAL_SCAN_STORAGE_KEY,
+  exportLivingChartBackupFromBrowser,
+  restoreLivingChartBackupToBrowser,
   updateMetaphysicalLivingState,
   type StoredFacialScanSnapshot,
-} from "@/lib/engines/metaphysicalLivingCoreEngine";
+} from "@/lib/engines/livingChartFacade";
 import type { DailyEmaEntry } from "@/lib/engines/dailyEmaPulseEngine";
 import {
   LabPillarFooterNav,
@@ -321,6 +326,45 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   const [activeTab, setActiveTab] = useState<UnifiedLabTab>("pulse");
   const [checkupSubTab, setCheckupSubTab] = useState<"structure" | "wellbeing" | "all">("all");
   const [radarSubView, setRadarSubView] = useState<"overview" | "decisions" | "rhythm">("overview");
+  const [showLegacyPsychLab, setShowLegacyPsychLab] = useState(false);
+  const [backupNotice, setBackupNotice] = useState<string | null>(null);
+  const backupInputRef = useRef<HTMLInputElement | null>(null);
+
+  const handleExportBackup = () => {
+    try {
+      const payload = exportLivingChartBackupFromBrowser();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `genshu-living-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      setBackupNotice(`已匯出 ${payload.keyCount} 組活盤實證紀錄（校驗碼 ${payload.checksum}）。`);
+    } catch {
+      setBackupNotice("匯出備份失敗，請稍後再試。");
+    }
+  };
+
+  const handleImportBackupFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const res = restoreLivingChartBackupToBrowser(text);
+      if (!res.ok) {
+        setBackupNotice(res.error || "還原失敗。");
+        return;
+      }
+      setBackupNotice(`已成功還原 ${res.restoredCount} 組活盤紀錄，正在重新載入最新狀態…`);
+      window.setTimeout(() => window.location.reload(), 700);
+    } catch {
+      setBackupNotice("讀取備份檔失敗，請確認檔案格式正確。");
+    }
+  };
   const [emaEntries, setEmaEntries] = useState<DailyEmaEntry[]>([]);
   const [facialScan, setFacialScan] = useState<StoredFacialScanSnapshot | null>(null);
   const workspaceTopRef = React.useRef<HTMLDivElement | null>(null);
@@ -705,23 +749,54 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
               所有作答與紀錄皆只保存在你的本機瀏覽器，僅供個人自我覺察與生活規劃參考，不構成醫療診斷。
             </span>
           </div>
-          {hasAnyCalibration && (
+          <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
-              onClick={handleResetAll}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-3 py-1 text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
+              onClick={handleExportBackup}
+              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
             >
-              <RotateCcw className="w-3 h-3" />
-              重設全部校準
+              <Download className="w-3 h-3 text-[var(--accent-brand)]" />
+              匯出備份
             </button>
-          )}
+            <button
+              type="button"
+              onClick={() => backupInputRef.current?.click()}
+              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
+            >
+              <Upload className="w-3 h-3 text-[var(--accent-gold)]" />
+              匯入還原
+            </button>
+            <input
+              ref={backupInputRef}
+              type="file"
+              accept="application/json,.json"
+              onChange={handleImportBackupFile}
+              className="hidden"
+            />
+            {hasAnyCalibration && (
+              <button
+                type="button"
+                onClick={handleResetAll}
+                className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
+              >
+                <RotateCcw className="w-3 h-3" />
+                重設
+              </button>
+            )}
+          </div>
         </div>
+
+        {backupNotice && (
+          <div className="rounded-lg border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-3 py-1.5 text-[11px] text-[var(--accent-brand)] font-medium">
+            {backupNotice}
+          </div>
+        )}
 
         <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--border-subtle)]">
           {[
-            { id: "overview" as const, label: "1. 總覽與 6D 雷達" },
-            { id: "decisions" as const, label: "2. 安全誤差與行動推薦" },
-            { id: "rhythm" as const, label: "3. 精力節律與決定模擬" },
+            { id: "overview" as const, label: "命理本體活盤" },
+            { id: "decisions" as const, label: "安全誤差與行動" },
+            { id: "rhythm" as const, label: "精力節律與模擬" },
           ].map((viewOpt) => {
             const active = radarSubView === viewOpt.id;
             return (
@@ -746,6 +821,24 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       {radarSubView === "overview" && (
       <div className="space-y-6">
       <MetaphysicalLivingCoreCard core={metaphysicalCore} />
+
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="text-xs text-[var(--text-muted)]">
+          <strong className="text-[var(--text-main)]">進階對照實驗區：</strong>
+          想看 6D 性格雙雷達與深度互動測評（輔助驗證用）可隨時展開。
+        </div>
+        <button
+          type="button"
+          onClick={() => setShowLegacyPsychLab((v) => !v)}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-3 py-1.5 text-xs font-semibold text-[var(--text-main)] transition-colors cursor-pointer"
+        >
+          <span>{showLegacyPsychLab ? "收合 6D 性格與測評" : "展開 6D 性格與測評"}</span>
+          <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showLegacyPsychLab ? "rotate-180" : ""}`} />
+        </button>
+      </div>
+
+      {showLegacyPsychLab && (
+      <div className="space-y-6">
       {/* Section 1: 6D Unified Vector & Dual Radar */}
       <section id="lab-mod-radar-6d" className="scroll-mt-24 antique-frame rounded-2xl p-5 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -1067,6 +1160,8 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         </div>
       </section>
 
+      </div>
+      )}
       </div>
       )}
 
