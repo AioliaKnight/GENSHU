@@ -218,12 +218,9 @@ export function BaziPanel({
           />
         }
         tags={
-          <>
-            <span className="tier-tag-static pill-brand font-mono font-semibold">
-              {dayMaster.strengthLabel} · {dayMaster.strengthScore}分
-            </span>
-            <span className="tier-tag-static">生肖：{bazi.zodiac}</span>
-          </>
+          <span className="tier-tag-static pill-brand font-mono font-semibold">
+            {dayMaster.strengthLabel} · {dayMaster.strengthScore}分
+          </span>
         }
       >
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch pt-1">

@@ -105,8 +105,12 @@ export function CompatTimingPage({
         eyebrow="05 · THREE-SYSTEM COMPATIBILITY"
         sealLabel="卷十五・雙人合盤"
         title="三脈雙人深度合盤"
-        subtitle="融合東方八字五行互補、紫微斗數四化互飛與西洋比較盤相位，支援「全維度／伴侶感情／事業合夥」三種鏡頭交叉檢驗雙方默契與磨合機制。"
+        subtitle="融合八字五行、紫微四化與西洋比較盤，檢驗伴侶與合夥默契。"
         icon={<HeartHandshake className="w-4 h-4 tone-brand" />}
+        illustration={{
+          src: "/brand/illustrations/compat-orbit.webp",
+          alt: "雙星交軌相生紋版畫",
+        }}
         actions={
           <InfoExplainer
             compact
@@ -121,14 +125,11 @@ export function CompatTimingPage({
         }
         tags={
           <>
-            <span className="tier-tag-static pill-gold font-semibold">
-              我方日主：{data.bazi.dayMaster.gan}（{data.bazi.dayMaster.element}）
-            </span>
             <span className="tier-tag-static pill-brand font-semibold">
               本命喜用：{data.bazi.dayMaster.xiYong.join("、")}
             </span>
-            <span className="tier-tag-static">
-              太陽 {data.western.sunSign} · 上升 {data.western.ascendantApprox}
+            <span className="inline-meta-line pl-1">
+              我方日主 {data.bazi.dayMaster.gan}（{data.bazi.dayMaster.element}）· 太陽 {data.western.sunSign} · 上升 {data.western.ascendantApprox}
             </span>
           </>
         }

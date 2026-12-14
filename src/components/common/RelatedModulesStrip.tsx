@@ -308,10 +308,6 @@ export function RelatedModulesStrip({ activeTab, onNavigate }: RelatedModulesStr
         </div>
       )}
 
-      <p className="text-[12.5px] leading-[1.72] text-[var(--text-muted)]">
-        {spec.comparisonNote}
-      </p>
-
       {/* Hick's Law: Elevate #1 Recommended Next Step for crisp Peak-End flow */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
         {spec.links.map((item, idx) => {

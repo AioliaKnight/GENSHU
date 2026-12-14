@@ -42,8 +42,12 @@ export function CrystalAmuletPage({
         eyebrow="06 · FIVE-ELEMENT CRYSTAL ATELIER"
         sealLabel="卷十七・開運水晶"
         title="五行開運水晶手串工坊"
-        subtitle="自動同步你的八字四參合喜用神與五行偏弱元素，從 15 種天然礦石原礦客製手圍珠數、串珠版型、金屬隔珠與符文銀飾吊墜，並即時匯出高解析客製規格卡。"
+        subtitle="對齊本命喜用五行，從 15 種天然礦石客製手串並匯出規格卡。"
         icon={<Gem className="w-4 h-4 tone-gold" />}
+        illustration={{
+          src: "/brand/illustrations/atelier-craft.webp",
+          alt: "天然礦石與篆刻印石工坊版畫",
+        }}
         actions={
           <InfoExplainer
             compact
@@ -59,17 +63,12 @@ export function CrystalAmuletPage({
         }
         tags={
           <>
-            <span className="tier-tag-static pill-gold font-semibold">
-              日主：{data.bazi.dayMaster.gan}（{data.bazi.dayMaster.element} · {data.bazi.dayMaster.strengthLabel}）
-            </span>
             <span className="tier-tag-static pill-jade font-semibold">
               本命喜用：{baziXiYong.join("、")}
             </span>
-            {baziWeakElements.length > 0 && (
-              <span className="tier-tag-static">
-                原局偏弱：{baziWeakElements.join("、")}
-              </span>
-            )}
+            <span className="inline-meta-line pl-1">
+              日主 {data.bazi.dayMaster.gan}（{data.bazi.dayMaster.element}）{baziWeakElements.length > 0 ? `· 原局偏弱 ${baziWeakElements.join("、")}` : ""}
+            </span>
           </>
         }
       />

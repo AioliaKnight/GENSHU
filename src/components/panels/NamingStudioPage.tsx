@@ -263,8 +263,12 @@ export function NamingStudioPage({
         eyebrow="06 · KANGXI NAMING & BABY NAME ATELIER"
         sealLabel="卷十九・命名工坊"
         title="康熙五格命名工坊・新生兒取名與改名評測"
-        subtitle="整合八字四參合喜用神、康熙字典正字筆畫、熊崎氏五格 81 數理、125 格三才配置與 12 生肖字根，支援替新生兒／小孩取名配字、個人改名／藝名測試與多組候選名即時綜合評比。"
+        subtitle="整合八字喜用、康熙筆畫、五格三才與生肖字根，支援多組候選名即時評比。"
         icon={<PenTool className="w-4 h-4 tone-brand" />}
+        illustration={{
+          src: "/brand/illustrations/atelier-craft.webp",
+          alt: "天然礦石與篆刻印石工坊版畫",
+        }}
         actions={
           <InfoExplainer
             compact
