@@ -48,9 +48,9 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
   {
     tab: "pulse",
     pillarCode: "01",
-    title: "每日脈搏與驗證館",
+    title: "每日 15 秒脈搏館",
     shortLabel: "每日脈搏",
-    subtitle: "每天 15 秒打卡・節氣像素牆與凍結預言盲測",
+    subtitle: "每天花 15 秒教系統認識真實的你，並用月底實測檢驗準度",
     modules: [
       {
         id: "daily-ema",
@@ -78,9 +78,9 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
   {
     tab: "checkup",
     pillarCode: "02",
-    title: "命盤體檢與狀態館",
-    shortLabel: "命盤與狀態",
-    subtitle: "生時穩健度・五行紫微圖與 30 秒身心快篩",
+    title: "身心體檢與氣色館",
+    shortLabel: "體檢與氣色",
+    subtitle: "先確認生時靠不靠譜，再用氣色心跳與 30 秒快篩看穿有沒有硬撐",
     modules: [
       {
         id: "birth-sens",
@@ -107,17 +107,24 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
         id: "psych-v4",
         anchorId: "lab-mod-psych-v4",
         shortLabel: "30 秒狀態快篩",
-        title: "現代心理快篩（HEXACO・價值・倦怠・ACT）",
+        title: "你是太累還是走低潮？30 秒揪出內耗根源",
         badge: "v8.5",
+      },
+      {
+        id: "facial-scan",
+        anchorId: "lab-mod-facial-scan",
+        shortLabel: "氣色神韻與心跳",
+        title: "外在氣場濾鏡 × 眉眼疲勞 × 20 秒非接觸心跳呼吸",
+        badge: "v10",
       },
     ],
   },
   {
     tab: "explore",
     pillarCode: "03",
-    title: "人生決策與新創館",
+    title: "人生沙盤與轉折館",
     shortLabel: "人生決策艙",
-    subtitle: "人生曲線・主動推論・世界線・文化與五運六氣",
+    subtitle: "往哪走最順？對照大運曲線、換城市土壤與三條平行路線",
     modules: [
       {
         id: "lifeline",
@@ -166,9 +173,9 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
   {
     tab: "radar",
     pillarCode: "04",
-    title: "6D 活盤與因果沙盤館",
-    shortLabel: "6D 活盤沙盤",
-    subtitle: "先驗／後驗雙雷達・CAT 測評・Cosinor 與 SCM",
+    title: "活盤導航總控台",
+    shortLabel: "活盤總控",
+    subtitle: "誤差範圍有多大？哪個習慣最關鍵？今天只做哪一件事？",
     modules: [
       {
         id: "radar-6d",
@@ -205,6 +212,13 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
         title: "保形信賴區間 × 線上相變 × 個人化微行動 × 6D 樞紐網路",
         badge: "v9.9",
       },
+      {
+        id: "nscm-v9",
+        anchorId: "lab-mod-nscm-v9",
+        shortLabel: "v9.0 因果與柏拉圖",
+        title: "N=1 滯後因果 × BSTS 反事實 × 異質增益 × 抗雜訊柏拉圖",
+        badge: "v9.11",
+      },
     ],
   },
 ];
@@ -228,9 +242,9 @@ const PRIMARY_TABS: Array<{
   icon: React.ComponentType<{ className?: string }>;
 }> = [
   { id: "pulse", code: "01", label: "每日脈搏", shortLabel: "脈搏", count: 3, icon: HeartPulse },
-  { id: "checkup", code: "02", label: "命盤與狀態", shortLabel: "體檢", count: 4, icon: Activity },
+  { id: "checkup", code: "02", label: "體檢與氣色", shortLabel: "體檢", count: 5, icon: Activity },
   { id: "explore", code: "03", label: "人生決策艙", shortLabel: "決策", count: 6, icon: Rocket },
-  { id: "radar", code: "04", label: "6D 活盤沙盤", shortLabel: "活盤", count: 5, icon: Radar },
+  { id: "radar", code: "04", label: "活盤總控", shortLabel: "活盤", count: 6, icon: Radar },
 ];
 
 export function LivingChartWorkspaceNav({
@@ -334,7 +348,7 @@ export function LivingChartWorkspaceNav({
               }`}
             >
               {showDirectory ? <X className="h-3.5 w-3.5" /> : <LayoutGrid className="h-3.5 w-3.5" />}
-              <span>全站功能地圖（18）</span>
+              <span>全站功能地圖（20）</span>
             </button>
             <button
               type="button"

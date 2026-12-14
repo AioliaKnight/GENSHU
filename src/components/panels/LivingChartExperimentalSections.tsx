@@ -242,9 +242,9 @@ export function LivingChartMarketingLanding({
     {
       tab: "checkup",
       code: "02",
-      title: "命盤體檢與狀態館",
-      count: 4,
-      summary: "生時誤差微擾掃描、五行流通、紫微 48 飛星與 30 秒身心快篩。",
+      title: "身心體檢與氣色館",
+      count: 5,
+      summary: "生時誤差掃描、五行紫微、30 秒身心快篩，以及端側氣色心跳與眼疲勞感測。",
     },
     {
       tab: "explore",
@@ -257,8 +257,8 @@ export function LivingChartMarketingLanding({
       tab: "radar",
       code: "04",
       title: "6D 活盤與因果沙盤館",
-      count: 5,
-      summary: "先驗/後驗雙雷達、SCM 反駁沙盤，以及 NS-CM v8.0 保形區間、相變與樞紐網路。",
+      count: 6,
+      summary: "先驗/後驗雙雷達、SCM 沙盤、v8.0 保形樞紐與 v9.0 滯後因果／多目標柏拉圖。",
     },
   ];
 
@@ -299,14 +299,14 @@ export function LivingChartMarketingLanding({
                 }}
               >
                 <BookOpen className="h-4 w-4" />
-                <span>讀懂 NS-CM v8.0 白話理論架構</span>
+                <span>讀懂 NS-CM v10.0 白話理論架構</span>
               </button>
             </div>
 
             {/* Row 2: Static Semantic Highlight Pills */}
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="tier-tag-static pill-brand font-medium">
-                四大工作區・18 個互動模組
+                四大工作區・20 個互動模組
               </span>
               <span className="tier-tag-static pill-gold font-medium">
                 90% 保形信賴帶 × 線上相變偵測
@@ -330,7 +330,7 @@ export function LivingChartMarketingLanding({
               <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5">
                 <span className="text-xs font-bold text-[var(--accent-brand)] inline-flex items-center gap-1.5">
                   <Sparkles className="h-3.5 w-3.5" />
-                  你的即時活盤速寫（v8.0）
+                  你的即時活盤速寫（v10.0）
                 </span>
                 <span className="text-[11px] font-mono text-[var(--text-muted)]">
                   Live Snapshot
@@ -402,7 +402,7 @@ export function LivingChartMarketingLanding({
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <span className="text-xs font-semibold text-[var(--accent-brand)]">
-              四大工作區導覽（共 18 個實作模組）
+              四大工作區導覽（共 20 個實作模組）
             </span>
             <h3 className="font-serif text-xl font-bold text-[var(--text-main)] mt-0.5">
               從 15 秒每日打卡到完整因果沙盤，按你的節奏逐層深入
@@ -446,7 +446,7 @@ export function LivingChartMarketingLanding({
             一眼看懂差別
           </span>
           <h3 className="font-serif text-xl font-bold text-[var(--text-main)]">
-            傳統靜態算命 vs. 天機玄樞「NS-CM v8.0 動態活盤」
+            傳統靜態算命 vs. 天機玄樞「NS-CM v10.0 多模態活盤」
           </h3>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -500,7 +500,7 @@ export function LivingChartMarketingLanding({
       <section className="space-y-3.5">
         <div className="space-y-1">
           <span className="text-xs font-semibold text-[var(--accent-gold)]">
-            NS-CM v8.0 八大日常能力・四大工作區 18 模組一次看懂
+            NS-CM v10.0 八大日常能力・四大工作區 20 模組一次看懂
           </span>
           <h3 className="font-serif text-xl font-bold text-[var(--text-main)]">
             把前沿心理計量、保形預測、線上相變與因果驗證，藏在八個最直覺的日常問題背後
@@ -1295,6 +1295,12 @@ export function LivingChartTheoryWhitepaper({
       plain: "月初封存預言指紋、月底自己打分算準度；同時從你的每次『有效／無感』回饋裡學會哪套微行動最救得了你。",
       tags: ["Contextual UCB1", "FNV-1a 封存", "Brier Score"],
     },
+    {
+      code: "L7",
+      name: "N=1 滯後因果 × BSTS 反事實 × 多目標柏拉圖（v9.0）",
+      plain: "從你的長序列學出「昨日→今日」滯後因果箭頭、用 BSTS 檢驗轉折是否真有效應，並找出抗雜訊的三目標柏拉圖膝點。",
+      tags: ["tigramite PCMCI+", "CausalImpact", "BoTorch MVaR"],
+    },
   ];
 
   const pillars: Array<{
@@ -1404,9 +1410,51 @@ export function LivingChartTheoryWhitepaper({
       science:
         "吸收 scikit-learn-contrib/MAPIE 自適應保形預測（ACI）、online-ml/river Page-Hinkley 與 ADWIN 線上相變檢驗、fidelity/mabwiser Contextual UCB1 個人化微行動賭博機，以及 bootnet/easybgm 正則化 6D 心理網路預期影響力（Expected Influence）。",
     },
+    {
+      badge: "理論 10・時間序列因果發現 × BSTS 轉折檢驗 × CATE 異質增益 × 多目標柏拉圖（v9.0）",
+      group: "decision",
+      humanTitle: "從 N=1 長序列學出你的專屬因果箭頭，在多重目標間找到抗雜訊均衡點",
+      metaphor:
+        "像頂級戰情室：不只看今天誰跟誰相關，還追出『昨天睡不好 → 今天亂冒險』的時間先後；檢驗轉職或換大運是否真的改寫了曲線，並在事業、情緒與關係三難題裡畫出互不支配的最佳均衡解。",
+      problem:
+        "相關性無法分清因果先後、單一綜合分數會掩蓋情緒與關係的隱形代價，而平均有效率也忽略了每個人體質條件不同。",
+      science:
+        "融合 jakobrunge/tigramite（PCMCI+ 滯後偏相關篩選）、google/CausalImpact（BSTS 反事實區間）、py-why/EconML × uber/causalml（正交化 DML / CATE 異質增益），以及 pytorch/botorch（多目標柏拉圖前緣 × MVaR 最壞情境底線）。",
+    },
+    {
+      badge: "理論 11・端側骨相濾鏡 × FACS 眼疲勞（EAR/PERCLOS）× 雙頻 POS rPPG（v10.0）",
+      group: "psych",
+      humanTitle: "看懂你的第一印象氣場，也從眉眼與心跳呼吸抓出「有沒有在硬撐」",
+      metaphor:
+        "像經驗老到的教練一眼看出你『嘴上說沒事、其實眼神已經累了』，所有判斷都在手機／電腦記憶體裡完成，影像拍完即丟絕不上傳。",
+      problem:
+        "問卷自評容易受面子或樂觀偏差干擾，而傳統面相學常流於沒有科學依據的宿命標籤。",
+      science:
+        "結合三停 fWHR 社會印象濾鏡（保留效應量邊界）、py-feat / OpenFace FACS 眉眼張力與杜興氏掩飾差、UTA-RLDD EAR/PERCLOS 眼部疲勞（含強光防呆），以及 rPPG-Toolbox 雙頻 POS 演算法同時抽取心率（0.83–3.0 Hz）與呼吸頻率（0.18–0.5 Hz）。",
+    },
   ];
 
   const openSourceBenchmarks = [
+    {
+      domain: "N=1 時間因果發現（v9.0）",
+      projects: "jakobrunge/tigramite · graphicalVAR",
+      role: "控制自迴歸干擾之滯後偏相關因果圖（t-1 → t），定位時間驅動源（TGM-PCMCI-01）",
+    },
+    {
+      domain: "反事實結構時間序列（v9.0）",
+      projects: "google/CausalImpact",
+      role: "BSTS 建構轉折前協變量基線，量化大運／事件淨因果效應與尾機率（BSTS-CI-02）",
+    },
+    {
+      domain: "異質處理效應（v9.0）",
+      projects: "py-why/EconML · uber/causalml",
+      role: "正交化 DML / CATE 條件增益估計，依個人衝突度與特質排序策略（DML-CATE-03）",
+    },
+    {
+      domain: "多目標抗雜訊柏拉圖（v9.0）",
+      projects: "pytorch/botorch",
+      role: "三目標非支配柏拉圖前緣與 MVaR 最壞情境底線保護（BO-PARETO-04）",
+    },
     {
       domain: "保形預測（ACI）",
       projects: "scikit-learn-contrib/MAPIE · valeman/pyconformal",
@@ -1443,10 +1491,10 @@ export function LivingChartTheoryWhitepaper({
     category === "all" ? pillars : pillars.filter((p) => p.group === category);
 
   const filterButtons: Array<{ id: "all" | "classical" | "psych" | "decision"; label: string }> = [
-    { id: "all", label: "全部 9 大支柱" },
+    { id: "all", label: "全部 11 大支柱" },
     { id: "classical", label: "古典算析（01–03）" },
     { id: "psych", label: "心理與文化（04–06）" },
-    { id: "decision", label: "因果與決策智能（07–09）" },
+    { id: "decision", label: "因果與決策智能（07–10）" },
   ];
 
   return (
@@ -1456,13 +1504,13 @@ export function LivingChartTheoryWhitepaper({
         <div className="space-y-1.5">
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--accent-brand)]">
             <Compass className="h-4 w-4" />
-            <span>NS-CM v8.0 白話理論架構・讀懂《活盤實驗室》六層閉環與九大支柱</span>
+            <span>NS-CM v10.0 白話理論架構・讀懂《活盤實驗室》端側氣色融合與十一大支柱</span>
           </div>
           <h2 className="font-serif text-2xl font-bold text-[var(--text-main)]">
             既有千年古典的深度，也有現代科學的克制與誠實
           </h2>
           <p className="text-sm leading-relaxed text-[var(--text-muted)] max-w-3xl">
-            我們相信優秀的命理工具能讓人「越來越清醒、越有選擇權」，同時大方接受真實生活數據與誤差區間的檢驗。以下用最直白的生活比喻，帶你認識 NS-CM v8.0 六層閉環架構背後的九大理論與開源基準。
+            我們相信優秀的命理工具能讓人「越來越清醒、越有選擇權」，同時大方接受真實生活數據與誤差區間的檢驗。以下用最直白的生活比喻，帶你認識 NS-CM v9.0 七層閉環架構背後的十大理論與開源基準。
           </p>
         </div>
 
@@ -1490,8 +1538,8 @@ export function LivingChartTheoryWhitepaper({
 
         {/* Row 2: Static semantic pills */}
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="tier-tag-static pill-brand font-medium">六層閉環決策架構（L1–L6）</span>
-          <span className="tier-tag-static pill-gold font-medium">18 個實驗室模組完整對應</span>
+          <span className="tier-tag-static pill-brand font-medium">七層閉環決策架構（L1–L7）</span>
+          <span className="tier-tag-static pill-gold font-medium">20 個實驗室模組完整對應</span>
           <span className="tier-tag-static">100% 純 TypeScript 確定性運算</span>
         </div>
 
@@ -1506,10 +1554,10 @@ export function LivingChartTheoryWhitepaper({
       <section className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
         <div className="space-y-1">
           <span className="text-xs font-semibold text-[var(--accent-brand)]">
-            一張圖看懂運作流程（L1 → L6）
+            一張圖看懂運作流程（L1 → L7）
           </span>
           <h3 className="font-serif text-lg font-bold text-[var(--text-main)]">
-            NS-CM v8.0 六層閉環架構：從先天命盤一路進化到個人化決策
+            NS-CM v9.0 七層閉環架構：從先天命盤一路進化到 N=1 因果決策
           </h3>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">

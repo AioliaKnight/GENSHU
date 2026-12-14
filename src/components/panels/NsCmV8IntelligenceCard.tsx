@@ -263,8 +263,11 @@ export function NsCmV8IntelligenceCard({
           </p>
           <h2 className="text-lg sm:text-xl font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
             <GitFork className="w-4 h-4 text-[var(--accent-brand)]" />
-            保形信賴帶 × 相變拐點 × 個人化微行動 × 6D 樞紐網路
+            誤差有多少？狀態換檔了嗎？今天先做哪一招最有效？
           </h2>
+          <p className="text-xs text-[var(--text-muted)] mt-1">
+            白話翻譯：幫你畫出 90% 安全誤差範圍、抓出近況是否真的換檔，並記住哪一個 15 分鐘微行動對你最有效。
+          </p>
         </div>
 
         {/* Row 1: Interactive / Expandable controls */}

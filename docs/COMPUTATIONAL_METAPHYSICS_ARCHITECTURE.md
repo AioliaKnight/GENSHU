@@ -194,3 +194,37 @@ $$A = \sqrt{\beta^2 + \gamma^2}, \qquad \phi = \text{atan2}(\gamma, \beta) \bmod
    - 使用者一鍵點選「有效／無感」即即時更新本機 `localStorage`（`genshu_nscm_v8_bandit_v1`），實現真正「越用越懂個人體質」的 N=1 線上學習。
 4. **六維心理網路預期影響力（`NET-EI-04`）**：
    - 對六維活盤後驗向量（`O, C, E, A, S, R`）建構 L1 軟門檻正則化偏相關網路，計算各軸有符號預期影響力 $\text{EI}_i = \sum_{j \neq i} w_{ij}$，精準鎖定 1 個「最高槓桿樞紐軸（Keystone Axis）」與最強負向拉扯瓶頸邊（Bottleneck Edge），避免同時要求使用者一次改六件事。
+
+
+---
+
+## 13. NS-CM v9.0 前沿因果發現與多目標決策架構（v9.11 實驗階段）
+
+本節將 `/living-chart` 活盤實驗室從 v8.0 推向真正的 **N=1 縱貫因果科學與多目標穩健決策**，以 Clean-Room MIT 純 TypeScript 落地於 `src/lib/engines/nsCmV9FrontierEngine.ts` 與 `src/components/panels/NsCmV9FrontierCard.tsx`，完全不更動既有十脈經典引擎。
+
+### 13.1 新增開源學術基準對照表（NS-CM v9.0）
+
+| 領域 | 參考 GitHub 專案 | 核心數學與演算法範式 | 本專案 Clean-Room MIT 落地函式 |
+| :--- | :--- | :--- | :--- |
+| **時間序列因果發現** | [`jakobrunge/tigramite`](https://github.com/jakobrunge/tigramite) / `graphicalVAR` | PCMCI+ 條件獨立性偏相關篩選（控制自迴歸干擾之滯後邊 $t-1 \to t$） | `discoverTemporalCausalGraph()`（`TGM-PCMCI-01`） |
+| **反事實結構時間序列** | [`google/CausalImpact`](https://github.com/google/causalimpact) | 貝氏結構時間序列（BSTS）建構轉折前協變量基線與反事實區間 | `evaluateCausalImpactEvent()`（`BSTS-CI-02`） |
+| **異質處理效應（CATE）** | [`py-why/EconML`](https://github.com/py-why/econml) / [`uber/causalml`](https://github.com/uber/causalml) | 正交化雙重機器學習（DML / R-learner）估計個人化策略淨增益 | `estimateHeterogeneousUplift()`（`DML-CATE-03`） |
+| **多目標抗雜訊柏拉圖** | [`pytorch/botorch`](https://botorch.org/docs/v0.15.1/tutorials/robust_multi_objective_bo) | 非支配柏拉圖前緣（Pareto Frontier）× 輸入雜訊下 MVaR 底線保護 | `computeRobustParetoWorldlines()`（`BO-PARETO-04`） |
+
+### 13.2 四大前沿規格
+
+1. **N=1 滯後時間因果圖（`TGM-PCMCI-01`）**：對每日脈搏序列計算控制目標自迴歸後的偏相關 $\text{ParCorr}(X_{t-1}, Y_t \mid Y_{t-1})$，區分「時間因果驅動源（Driver Axis）」與「被動承接軸（Receiver Axis）」，累積 $\ge 7$ 天實測後自動切換為全實測序列推論。
+2. **BSTS 反事實轉折檢驗（`BSTS-CI-02`）**：以人生轉折或十年大運錨點前的數據與古典大運協變量擬合局部線性基準，推算轉折後的反事實期望與 90% 狀態空間區間，輸出淨因果效應 $\Delta$ 與後驗尾機率 $p$。
+3. **正交化 DML / CATE 個人化增益（`DML-CATE-03`）**：將「生時穩健度、跨系統衝突質量 $K$、開放探索與情緒穩定軸」納入條件協變量，算出 4 種策略的個人化淨提升與 90% 信賴區間。
+4. **三目標穩健柏拉圖前緣（`BO-PARETO-04`）**：同步最佳化「事業突破 × 情緒韌性 × 關係餘裕」，依據生時誤差與衝突度量化輸入雜訊擾動下的 15% 最壞情境底線（MVaR），自動剔除劣勢支配解並標定均衡膝點（Knee Point）。
+
+
+---
+
+## 14. NS-CM v10.0 端側氣色神韻 × FACS 眼部疲勞 × 雙頻段 POS rPPG 架構（實驗階段）
+
+本節將古典面相「骨相 vs. 氣色神韻」轉譯為嚴格隔離的零上傳端側多模態引擎（`src/lib/engines/facialBioSignalEngine.ts`）：
+
+1. **靜態骨相社會濾鏡（`PHYS-LENS-01`）**：以三停比例與臉部寬高比（fWHR）量化他人第一印象與溝通阻力，嚴格不作為性格或吉凶定論。
+2. **FACS 慢性負荷與 EAR / PERCLOS 眼部疲勞（`FACS-EAR-02`）**：追蹤 AU4 皺眉、AU6/AU12 杜興氏真偽笑掩飾差，以及眨眼閉合比 PERCLOS 與 EAR 變異數（內建強光環境防呆旗標）。
+3. **雙頻段 POS 非接觸式 rPPG（`RPPG-POS-03`）**：採 Wang et al. (2016) 正交色彩平面投影（POS）於單段 RGB 序列同時抽取心率（`0.83–3.0 Hz`）、呼吸頻率（`0.18–0.50 Hz`）與 RMSSD 恢復指數，並強制執行 `SNR >= 3.0 dB` 品質防呆門檻。

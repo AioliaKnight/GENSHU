@@ -2635,6 +2635,160 @@ await test("56. NS-CM v8.0 (v9.9) Conformal ACI + Page-Hinkley CPD + Contextual 
   assert.ok(docSrc.includes("NS-CM v8.0") && docSrc.includes("MAPIE") && docSrc.includes("mabwiser"), "Architecture doc must document NS-CM v8.0 GitHub references");
 });
 
+
+// Test #57: NS-CM v9.0 (v9.11) — tigramite PCMCI+ Lagged Causal Discovery, CausalImpact BSTS, EconML CATE Uplift & BoTorch Robust Pareto MVaR
+await test("57. NS-CM v9.0 (v9.11) tigramite PCMCI+ + CausalImpact BSTS + DML CATE + BoTorch Robust Pareto MVaR", async () => {
+  const { runUnifiedAnalysis } = await import("../src/lib/engines/multiSystemEngine.ts");
+  const {
+    extractTenSystemPriorVector,
+    computeBayesianLivingChart,
+  } = await import("../src/lib/engines/computationalMetaphysicsEngine.ts");
+  const {
+    discoverTemporalCausalGraph,
+    evaluateCausalImpactEvent,
+    estimateHeterogeneousUplift,
+    computeRobustParetoWorldlines,
+  } = await import("../src/lib/engines/nsCmV9FrontierEngine.ts");
+
+  const analysis = runUnifiedAnalysis({
+    date: "1988-09-29",
+    time: "18:55",
+    gender: "male",
+    city: "台北",
+    longitude: 121.56,
+    latitude: 25.03,
+    targetYear: 2026,
+  });
+  const living = computeBayesianLivingChart(extractTenSystemPriorVector(analysis), {});
+
+  // 1) N=1 Lagged Temporal Causal Discovery (preview vs >=7-day empirical stream)
+  const previewGraph = discoverTemporalCausalGraph([], living);
+  assert.equal(previewGraph.mode, "prior_seeded_preview");
+  assert.ok(previewGraph.edges.length >= 3, "Preview causal graph must emit >= 3 lagged edges");
+
+  const tenDayEma = Array.from({ length: 10 }, (_, i) => ({
+    dateKey: `2026-12-${String(i + 1).padStart(2, "0")}`,
+    questionId: `ema_${String((i % 21) + 1).padStart(2, "0")}`,
+    axis: i % 2 === 0 ? "S" : "E",
+    score: (i % 4) + 2,
+    answeredAt: `2026-12-${String(i + 1).padStart(2, "0")}T12:00:00Z`,
+  }));
+  const empGraph = discoverTemporalCausalGraph(tenDayEma, living);
+  assert.equal(empGraph.mode, "empirical_stream");
+  assert.equal(empGraph.dayCount, 10);
+
+  // 2) CausalImpact BSTS Counterfactual Evaluation
+  const ciReport = evaluateCausalImpactEvent(analysis, { 35: 88, 45: 90 }, 3);
+  assert.equal(ciReport.series.length, 6, "CausalImpact series must cover all 6 age checkpoints");
+  assert.ok(ciReport.series.every((pt) => pt.ciLower <= pt.counterfactual && pt.counterfactual <= pt.ciUpper), "Counterfactual must lie inside [ciLower, ciUpper]");
+  assert.ok(ciReport.posteriorTailProb > 0 && ciReport.posteriorTailProb <= 0.5, "Posterior tail prob must be in (0, 0.5]");
+
+  // 3) Heterogeneous Treatment Effects (DML / CATE)
+  const cate = estimateHeterogeneousUplift(analysis, living);
+  assert.equal(cate.strategies.length, 4, "Must evaluate 4 candidate strategies");
+  assert.equal(cate.strategies.filter((s) => s.isOptimalPolicy).length, 1, "Exactly 1 strategy must be marked optimal");
+  assert.ok(cate.strategies.every((s) => s.ciLower <= s.cateUpliftPts && s.cateUpliftPts <= s.ciUpper), "CATE point estimate must lie inside CI");
+
+  // 4) Multi-Objective Robust Pareto Frontier (BoTorch MVaR)
+  const pareto = computeRobustParetoWorldlines(analysis, living);
+  assert.equal(pareto.portfolios.length, 7, "Must evaluate 7 strategy portfolios");
+  assert.ok(pareto.paretoFront.length >= 2, "Pareto frontier must contain >= 2 non-dominated solutions");
+  assert.equal(pareto.portfolios.filter((x) => x.isKneePick).length, 1, "Exactly 1 Pareto knee pick must be selected");
+  assert.ok(pareto.kneePoint.isParetoOptimal, "Knee pick must belong to the non-dominated Pareto front");
+
+  const docSrc = fs.readFileSync(path.join(process.cwd(), "docs/COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md"), "utf8");
+  assert.ok(docSrc.includes("NS-CM v9.0") && docSrc.includes("tigramite") && docSrc.includes("CausalImpact") && docSrc.includes("EconML") && docSrc.includes("botorch"), "Architecture doc must document NS-CM v9.0 GitHub benchmarks");
+});
+
+
+// Test #58: NS-CM v10.0 — Craniofacial Social Lens, FACS/EAR Fatigue & Dual-Band POS rPPG
+await test("58. NS-CM v10.0 Craniofacial Lens + FACS/EAR Glare Guard + Dual-Band POS rPPG", async () => {
+  const { runUnifiedAnalysis } = await import("../src/lib/engines/multiSystemEngine.ts");
+  const {
+    extractTenSystemPriorVector,
+    computeBayesianLivingChart,
+  } = await import("../src/lib/engines/computationalMetaphysicsEngine.ts");
+  const {
+    computeCraniofacialSocialLens,
+    computeFacsAllostaticLoad,
+    extractPosRppgVitals,
+    fuseFacialWithLivingChart,
+  } = await import("../src/lib/engines/facialBioSignalEngine.ts");
+
+  // 1) Craniofacial social lens
+  const lens = computeCraniofacialSocialLens({
+    upperZonePx: 100,
+    middleZonePx: 102,
+    lowerZonePx: 98,
+    bizygomaticWidthPx: 280,
+    upperFaceHeightPx: 140,
+    bilateralAsymmetryPct: 3.0,
+  });
+  assert.equal(lens.fwhr, 2.0);
+  assert.equal(lens.firstImpressionArchetype, "高氣場主導型濾鏡");
+
+  // 2) FACS + EAR/PERCLOS fatigue & glare guard
+  const fatigued = computeFacsAllostaticLoad({
+    au4BrowLowerer: 0.7,
+    au6CheekRaiser: 0.1,
+    au12LipCornerPuller: 0.65,
+    au15LipCornerDepressor: 0.5,
+    jawClench: 0.6,
+    earSamples: [0.18, 0.19, 0.17, 0.28, 0.18, 0.19],
+    ambientGlareFlag: false,
+  });
+  assert.equal(fatigued.eyeFatigueLevel, "high_fatigue");
+  assert.ok(fatigued.duchenneMaskingPct >= 50, "Smile without cheek raiser must flag Duchenne masking");
+
+  const glareSafe = computeFacsAllostaticLoad({
+    au4BrowLowerer: 0.1,
+    au6CheekRaiser: 0.5,
+    au12LipCornerPuller: 0.5,
+    au15LipCornerDepressor: 0.1,
+    jawClench: 0.1,
+    earSamples: [0.16, 0.17, 0.16, 0.17],
+    ambientGlareFlag: true,
+  });
+  assert.equal(glareSafe.glareGuardTriggered, true);
+  assert.equal(glareSafe.perclosPct, 0, "Glare guard must suppress false PERCLOS drop");
+
+  // 3) Dual-band POS rPPG recovery (68 BPM = 1.133 Hz, 15 breaths/min = 0.25 Hz)
+  const fps = 30;
+  const frames = Array.from({ length: fps * 10 }, (_, t) => {
+    const sec = t / fps;
+    const pulse = Math.sin(2 * Math.PI * 1.133 * sec);
+    const breath = Math.sin(2 * Math.PI * 0.25 * sec);
+    return {
+      r: 190 + 0.5 * pulse + 0.3 * breath,
+      g: 145 + 1.5 * pulse + 1.2 * breath,
+      b: 125 + 0.4 * pulse + 0.2 * breath,
+    };
+  });
+  const vitals = extractPosRppgVitals(frames, fps);
+  assert.equal(vitals.qualityStatus, "valid");
+  assert.ok(Math.abs(vitals.heartRateBpm - 68) <= 3, `Expected ~68 BPM, got ${vitals.heartRateBpm}`);
+  assert.ok(Math.abs(vitals.respiratoryRateBpm - 15) <= 2, `Expected ~15 breaths/min, got ${vitals.respiratoryRateBpm}`);
+
+  // Low-frame / noisy rejection
+  const shortVitals = extractPosRppgVitals(frames.slice(0, 60), fps);
+  assert.equal(shortVitals.qualityStatus, "low_signal_quality");
+  assert.equal(shortVitals.heartRateBpm, null);
+
+  // 4) Multimodal fusion
+  const analysis = runUnifiedAnalysis({
+    date: "1988-09-29",
+    time: "18:55",
+    gender: "male",
+    city: "台北",
+    longitude: 121.56,
+    latitude: 25.03,
+    targetYear: 2026,
+  });
+  const living = computeBayesianLivingChart(extractTenSystemPriorVector(analysis), {});
+  const fusion = fuseFacialWithLivingChart(living, lens, fatigued, vitals);
+  assert.ok(fusion.selfReportTrustWeight < 0.85, "High Duchenne masking must downweight self-report trust");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

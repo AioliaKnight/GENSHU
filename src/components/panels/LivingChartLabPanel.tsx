@@ -40,6 +40,8 @@ import { DailyPulsePwaWidget } from "@/components/panels/DailyPulsePwaWidget";
 import { SolarTermPixelAndInertiaCard } from "@/components/panels/SolarTermPixelAndInertiaCard";
 import { ForecastAuditLedgerCard } from "@/components/panels/ForecastAuditLedgerCard";
 import { NsCmV8IntelligenceCard } from "@/components/panels/NsCmV8IntelligenceCard";
+import { NsCmV9FrontierCard } from "@/components/panels/NsCmV9FrontierCard";
+import { FacialBioScanCard } from "@/components/panels/FacialBioScanCard";
 import {
   LabPillarFooterNav,
   LabPillarJumpBar,
@@ -510,7 +512,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
   const statusLabel =
     living.calibrationStatus === "living_calibrated"
-      ? "NS-CM v8.0 活盤雙重校準完成"
+      ? "NS-CM v10.0 多模態活盤校準完成"
       : living.calibrationStatus === "psychometric_calibrated"
         ? "已套用真實觀測校準"
         : "先天十脈先驗模式";
@@ -525,8 +527,8 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
     <div className="space-y-5 pb-20 md:pb-4">
       <SongFolioHero
         eyebrow="GENSHU EXPERIMENTAL LAB"
-        title="活盤實驗室・會隨你成長的人生導航"
-        subtitle="把東西十脈當作先天起點地圖，透過每日 15 秒微校準、現代心理網路與反事實因果推演，打造隨時間越用越準的個人決策儀表板。"
+        title="活盤實驗室・會隨你成長的人生導航儀"
+        subtitle="把千年命理當成出廠起點地圖，用每日 15 秒打卡、氣色疲勞感測與可驗證的因果推演，幫你看清誤差範圍、避開內耗陷阱，每天只做最有效的那一步。"
         sealLabel="實驗・活盤導航"
         backdropMotif="celestial"
         tags={
@@ -544,7 +546,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         }
         meta={
           <span className="tier-meta-item">
-            NS-CM v8.0 · {LIVING_CHART_INSTRUMENT_VERSION}
+            NS-CM v10.0 · {LIVING_CHART_INSTRUMENT_VERSION}
           </span>
         }
       />
@@ -643,6 +645,8 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
               onNextStage={() => handleSelectTab("explore")}
             />
           )}
+
+          <FacialBioScanCard living={living} />
           <LabPillarFooterNav currentTab="checkup" onSelectTab={handleSelectTab} />
         </div>
       )}
@@ -1346,6 +1350,9 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
       {/* Section 5: NS-CM v8.0 Conformal Prediction, Online Changepoint, Contextual Bandit & 6D Keystone Network */}
       <NsCmV8IntelligenceCard analysis={analysis} living={living} />
+
+      {/* Section 6: NS-CM v9.0 N=1 Temporal Causal Discovery, BSTS CausalImpact, CATE Uplift & Robust Pareto */}
+      <NsCmV9FrontierCard analysis={analysis} living={living} />
 
           <LabPillarFooterNav currentTab="radar" onSelectTab={handleSelectTab} />
         </div>
