@@ -246,6 +246,35 @@ self.addEventListener("fetch", (event) => {
   );
 });
 
+// Handle incoming Web Push (VAPID) background notifications even when PWA is closed
+self.addEventListener("push", (event) => {
+  let data = {
+    title: "天機玄樞・今日 15 秒活盤微校準",
+    body: "今天的專屬輪替小問題已準備好，花 15 秒讓活盤更懂你。",
+    url: "/living-chart",
+    tag: "genshu-daily-ema-push",
+  };
+  try {
+    if (event.data) {
+      const parsed = event.data.json();
+      data = { ...data, ...parsed };
+    }
+  } catch {
+    if (event.data) {
+      data.body = event.data.text() || data.body;
+    }
+  }
+  event.waitUntil(
+    self.registration.showNotification(data.title, {
+      body: data.body,
+      icon: "/icon-192.png",
+      badge: "/icon-192.png",
+      tag: data.tag,
+      data: { url: data.url || "/living-chart" },
+    })
+  );
+});
+
 // Handle PWA daily living-chart check-in notification clicks
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();

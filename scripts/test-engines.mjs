@@ -2423,6 +2423,67 @@ await test("53. Daily Rotating EMA Pulse (21-Day Bank), Precision Convergence & 
   assert.ok(swSrc.includes("notificationclick") && swSrc.includes("/living-chart"), "sw.js must handle notificationclick to /living-chart");
 });
 
+
+await test("54. Idiographic N=1 Continuous-Time Dynamics, EMA QC, Solar-Term Pixels, Life-Line Overlay & VAPID Web Push", async () => {
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const { runUnifiedAnalysis } = await import("../src/lib/engines/multiSystemEngine.ts");
+  const {
+    computeIdiographicDynamics,
+    buildSolarTermPixelGrid,
+    computeLifeLineOverlay,
+  } = await import("../src/lib/engines/idiographicDynamicsEngine.ts");
+
+  // 1) Continuous-time carryover & EMA quality control
+  const sampleEntries = [
+    { dateKey: "2026-12-01", questionId: "ema_01", axis: "E", score: 2, answeredAt: "2026-12-01T12:00:00Z" },
+    { dateKey: "2026-12-02", questionId: "ema_02", axis: "S", score: 3, answeredAt: "2026-12-02T12:00:00Z" },
+    { dateKey: "2026-12-04", questionId: "ema_03", axis: "O", score: 4, answeredAt: "2026-12-04T12:00:00Z" },
+    { dateKey: "2026-12-05", questionId: "ema_04", axis: "C", score: 5, answeredAt: "2026-12-05T12:00:00Z" },
+    { dateKey: "2026-12-06", questionId: "ema_05", axis: "A", score: 4, answeredAt: "2026-12-06T12:00:00Z" },
+    { dateKey: "2026-12-06_p1", questionId: "ema_06", axis: "R", score: 5, answeredAt: "2026-12-06T12:05:00Z" },
+  ];
+  const dyn = computeIdiographicDynamics(sampleEntries);
+  assert.equal(dyn.qc.validDailyCount, 5, "Must isolate 5 valid daily check-ins from practice entry");
+  assert.equal(dyn.qc.practiceCount, 1, "Must count 1 practice entry separately");
+  assert.equal(dyn.qc.lowVarianceFlag, false, "Varied entries must not trigger lowVarianceFlag");
+  assert.ok(dyn.recoveryHalfLifeDays >= 0.4 && dyn.recoveryHalfLifeDays <= 8.0, "Recovery half-life must be within valid bounds");
+
+  const flatEntries = Array.from({ length: 5 }, (_, i) => ({
+    dateKey: `2026-12-0${i + 1}`,
+    questionId: `ema_0${i + 1}`,
+    axis: "E",
+    score: 3,
+    answeredAt: `2026-12-0${i + 1}T12:00:00Z`,
+  }));
+  assert.equal(computeIdiographicDynamics(flatEntries).qc.lowVarianceFlag, true, "Identical 5-day scores must trigger lowVarianceFlag");
+
+  // 2) Solar-Term Pixel Grid
+  const pixels = buildSolarTermPixelGrid(sampleEntries, new Date("2026-12-14T00:00:00Z"), 28);
+  assert.equal(pixels.length, 28, "Must render 28-day pixel grid");
+  assert.ok(pixels.some((c) => c.solarTermTag === "大雪"), "28-day grid ending Dec 14 must include 大雪 solar term");
+
+  // 3) Life-Line x DaYun Overlay
+  const analysis = runUnifiedAnalysis({
+    date: "1988-09-29",
+    time: "18:55",
+    gender: "male",
+    city: "台北",
+    longitude: 121.56,
+    latitude: 25.03,
+    targetYear: 2026,
+  });
+  const overlay = computeLifeLineOverlay(analysis, {});
+  assert.equal(overlay.points.length, 6, "Life-Line overlay must have 6 age checkpoints");
+  assert.ok(overlay.pearsonR >= -1 && overlay.pearsonR <= 1, "Pearson r must be in [-1, 1]");
+
+  // 4) VAPID Web Push SW listener & API route existence
+  const swSrc = fs.readFileSync(path.join(process.cwd(), "public/sw.js"), "utf8");
+  assert.ok(swSrc.includes('addEventListener("push"'), "sw.js must listen for Web Push background events");
+  const pushRoutePath = path.join(process.cwd(), "src/app/api/push/subscribe/route.ts");
+  assert.ok(fs.existsSync(pushRoutePath), "VAPID /api/push/subscribe route must exist");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

@@ -23,6 +23,7 @@ import {
   requestPwaNotificationPermission,
   saveDailyReminderSettings,
   sendLivingChartPwaNotification,
+  syncBackgroundWebPushSubscription,
   type DailyReminderSettings,
   type PwaNotificationSupportStatus,
 } from "@/lib/pwaDailyReminder";
@@ -141,7 +142,8 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
       const next = { ...reminder, enabled: true };
       setReminder(next);
       saveDailyReminderSettings(next);
-      setNotifFeedback(`已開啟每日 ${next.reminderTime} PWA 活盤提醒！`);
+      const pushStatus = await syncBackgroundWebPushSubscription(next.reminderTime);
+      setNotifFeedback(`已開啟每日 ${next.reminderTime} 活盤提醒！${pushStatus.message}`);
     } else {
       const next = { ...reminder, enabled: false };
       setReminder(next);

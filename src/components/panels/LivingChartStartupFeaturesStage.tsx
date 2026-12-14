@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
+import { LifeLineOverlayCard } from "@/components/panels/LifeLineOverlayCard";
 import type { AxisVector } from "@/lib/engines/computationalMetaphysicsEngine";
 import {
   computeAnthropologicalLifeStage,
@@ -74,6 +75,9 @@ export function LivingChartStartupFeaturesStage({
 
   return (
     <div className="space-y-6">
+      {/* 0. Hand-Drawn Life-Line x Classical DaYun Overlay */}
+      <LifeLineOverlayCard analysis={analysis} />
+
       {/* 1. Cross-Cultural Ecosystem Match (Hofstede x WVS) */}
       <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
         <div className="space-y-1">
