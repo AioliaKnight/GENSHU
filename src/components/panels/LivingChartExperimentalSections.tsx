@@ -34,7 +34,7 @@ import {
 } from "@/lib/engines/neuroSymbolicLabEngine";
 
 export type LivingChartViewTab = "landing" | "lab" | "theory";
-export type LabStageTab = "checkup" | "wellbeing" | "deep";
+export type LabStageTab = "checkup" | "wellbeing" | "startup" | "deep";
 
 /** Collapsible technical detail box so everyday users stay calm while power users can inspect math & provenance */
 function TechDetailDrawer({
@@ -126,7 +126,7 @@ export function ExperimentalLabBadgeBanner({
           {
             id: "lab" as const,
             title: "開始體驗・互動活盤工具",
-            sub: "3 步驟體檢生時、壓力來源與下一步行動",
+            sub: "4 步驟體驗盤面體檢、狀態快測、跨文化世界線與深度校準",
             icon: Wand2,
           },
           {
@@ -436,8 +436,13 @@ export function LabStageSubNav({
           label: "狀態快測（價值觀・倦怠鑑別・微行動）",
         },
         {
-          id: "deep" as const,
+          id: "startup" as const,
           step: "步驟 3",
+          label: "新創探索（跨文化宜居・英雄旅程・世界線・定盤）",
+        },
+        {
+          id: "deep" as const,
+          step: "步驟 4",
           label: "深度校準（6D 活盤雷達・自適應測驗・決策沙盤）",
         },
       ].map((tab) => {
@@ -1083,7 +1088,7 @@ export function ModernPsychologyWellbeingStage({
           className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-[#f8f5ee] cursor-pointer"
           style={{ backgroundColor: "var(--accent-brand)" }}
         >
-          <span>下一步：進入 6D 貝氏活盤雷達與決策沙盤</span>
+          <span>下一步：體驗五大新創探索功能（宜居文化・世界線・定盤）</span>
           <ArrowRight className="h-4 w-4" />
         </button>
       </div>
@@ -1146,6 +1151,16 @@ export function LivingChartTheoryWhitepaper({
         "人在高壓低潮時最容易被宿命論恐嚇，或者看完長篇分析卻不知今天該做什麼。",
       science:
         "導入自我決定論（SDT）與 JD-R 職業倦怠模型區分結構性過載；將古典張力轉譯為 Jeffrey Young 基模與 ACT 10 分鐘價值微行動，並常駐台灣地區危機支持專線（1925 / 1995 / 1980）。",
+    },
+    {
+      badge: "理論 06・生理－心理－人類學跨文化計算命理（v6.0）",
+      humanTitle: "你的天賦不是不好，可能只是種在錯的文化土壤與人生章節",
+      metaphor:
+        "蘭花種在沙漠裡會枯萎，移到溫室卻能盛開；人生不同年紀也像英雄旅程的不同關卡，不能拿 20 歲的攻略硬套 35 歲的課題。",
+      problem:
+        "忽略社會文化環境與生命階段的命理分析，容易讓人陷入盲目比較，把「環境不對盤」誤判成「自己不夠好」。",
+      science:
+        "整合 Hofstede 六維文化與 World Values Survey 文化地圖、Van Gennep 生命禮儀與 Campbell 英雄旅程、Haidt 道德基礎理論、易經 5D 貝氏世界線分支模擬與五運六氣年度節律。",
     },
   ];
 

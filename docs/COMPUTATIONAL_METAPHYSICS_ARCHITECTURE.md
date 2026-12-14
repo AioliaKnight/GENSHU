@@ -116,3 +116,14 @@ $$A = \sqrt{\beta^2 + \gamma^2}, \qquad \phi = \text{atan2}(\gamma, \beta) \bmod
 
 ### 9.2 授權合規聲明（Clean-Room MIT）
 針對研究過程中所參考的 AGPL 授權開源專案（如 `EGAnet`、`Kerykeion`），本專案僅借鏡公開論文與數學理論，所有程式碼均以 TypeScript 在內部獨立重寫（Clean-Room Implementation），確保未來 Web 與行動端商業發行零授權衝突。
+
+
+## 10. NS-CM v6.0 生理－心理－人類學跨文化計算命理擴充規格（實驗階段）
+
+為回應「個體天賦與社會文化土壤、人生生命階段交互作用」的真實需求，v6.0 在獨立資料庫 `src/lib/data/anthropologyPsychMetaphysicsDb.ts` 與 `src/lib/engines/neuroSymbolicLabEngine.ts` 新增五大跨領域新創模組，完整落地於 `/living-chart` 步驟 3「新創探索」：
+
+1. **跨文化宜居與組織土壤配對（Hofstede 6D × World Values Survey Cultural Map）**：收錄 12 個全球代表性文化樞紐（台北、東京、新加坡、阿姆斯特丹、舊金山、蘇黎世、倫敦、柏林、墨爾本、首爾、溫哥華、清邁），以歐氏距離反演契合度並標示高摩擦反差文化。
+2. **人類學生命禮儀 × 英雄旅程 × 道德羅盤**：融合 Arnold van Gennep 生命過渡禮儀（啟程／閾限／回歸）、Joseph Campbell 英雄旅程、Erikson 心理社會發展階段、東方十二長生與 Jonathan Haidt 六大道德基礎理論（仁、義、忠、禮、智、自主）。
+3. **貝氏世界線分支模擬器（I Ching 5D Projection Concept）**：結合 Dempster-Shafer 衝突質量 $K$ 與活盤行為向量，針對職涯、副業、關係與移居四大抉擇同步推演「主動破局」、「穩健蓄勢」、「跨界小步實驗」三條平行世界線。
+4. **五運六氣 × 時間生物學生活節律**：依干支歲運、司天與在泉結合個人五行流通樞紐，產出純生活節律與專注視窗建議（非醫療診斷）。
+5. **過往大事貝氏定盤（Bayesian Birth-Time Rectification）**：結合生時微擾先驗與三項生活行為線索，即時計算相鄰三時辰（前一時辰／輸入時辰／後一時辰）的後驗機率分佈。

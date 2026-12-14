@@ -35,6 +35,7 @@ import {
   type MilestoneResonanceEvent,
   type SubSystemId,
 } from "@/lib/engines/computationalMetaphysicsEngine";
+import { LivingChartStartupFeaturesStage } from "@/components/panels/LivingChartStartupFeaturesStage";
 import {
   ExperimentalLabBadgeBanner,
   LabStageSubNav,
@@ -529,6 +530,14 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
           {labStage === "wellbeing" && (
             <ModernPsychologyWellbeingStage
+              analysis={analysis}
+              livingVector={living.posteriorVector}
+              onNextStage={() => setLabStage("startup")}
+            />
+          )}
+
+          {labStage === "startup" && (
+            <LivingChartStartupFeaturesStage
               analysis={analysis}
               livingVector={living.posteriorVector}
               onNextStage={() => setLabStage("deep")}

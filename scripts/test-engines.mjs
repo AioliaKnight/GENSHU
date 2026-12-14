@@ -2319,6 +2319,64 @@ await test("51. NS-CM v5.0 Experimental Neuro-Symbolic & Modern Psychology Lab E
   assert.ok(psych.regionalSafetyResources.some((r) => r.phone === "1925"), "Must include Taiwan 1925 safety hotline");
 });
 
+
+await test("52. NS-CM v6.0 Bio-Psycho-Cultural Anthropology, Worldline Simulator & Bayesian Birth Rectification", async () => {
+  const { runUnifiedAnalysis } = await import("../src/lib/engines/multiSystemEngine.ts");
+  const { extractTenSystemPriorVector, computeBayesianLivingChart } = await import(
+    "../src/lib/engines/computationalMetaphysicsEngine.ts"
+  );
+  const {
+    computeCulturalEcosystemMatch,
+    computeAnthropologicalLifeStage,
+    computeWorldlineBranches,
+    computeWuYunLiuQiRhythm,
+    computeBayesianBirthRectification,
+  } = await import("../src/lib/engines/neuroSymbolicLabEngine.ts");
+  const { CULTURAL_HUB_DB, ANTHROPOLOGICAL_LIFE_STAGES, MORAL_FOUNDATIONS_DB } = await import(
+    "../src/lib/data/anthropologyPsychMetaphysicsDb.ts"
+  );
+
+  assert.equal(CULTURAL_HUB_DB.length, 12, "Cultural Hub DB must contain 12 global ecosystems");
+  assert.ok(ANTHROPOLOGICAL_LIFE_STAGES.length >= 7, "Life-stage DB must cover full lifespan");
+  assert.equal(MORAL_FOUNDATIONS_DB.length, 6, "Moral Foundations DB must cover 6 foundations");
+
+  const analysis = runUnifiedAnalysis({
+    date: "1988-09-29",
+    time: "18:55",
+    gender: "male",
+    city: "台北",
+    longitude: 121.56,
+    latitude: 25.03,
+    targetYear: 2026,
+  });
+  const living = computeBayesianLivingChart(extractTenSystemPriorVector(analysis), {});
+
+  const cult = computeCulturalEcosystemMatch(living.posteriorVector, 75);
+  assert.equal(cult.topMatches.length, 3, "Must return top 3 cultural hub matches");
+  assert.ok(cult.topMatches[0].matchScore >= cult.contrastHub.matchScore, "Top match must outrank contrast hub");
+
+  const stage = computeAnthropologicalLifeStage(analysis, living.posteriorVector);
+  assert.equal(stage.age, 38, "1988 -> 2026 must compute age 38");
+  assert.equal(stage.topMoralFoundations.length, 2, "Must extract top 2 moral foundations");
+
+  const wl = computeWorldlineBranches(analysis, living.posteriorVector, "side_hustle");
+  assert.equal(wl.branches.length, 3, "Worldline simulator must output 3 parallel branches");
+  assert.equal(wl.branches.filter((b) => b.recommendedTag).length, 1, "Exactly 1 branch must be recommended");
+
+  const wy = computeWuYunLiuQiRhythm(2026, "木");
+  assert.equal(wy.ganZhiYear, "丙午年", "2026 must map to 丙午年");
+  assert.equal(wy.suiYun, "水運太過", "丙 year must map to 水運太過");
+
+  const rect = computeBayesianBirthRectification(analysis, {
+    majorChangeBefore30: "yes",
+    stressStyle: "outward",
+    achievementSource: "social_network",
+  });
+  assert.equal(rect.slots.length, 3, "Birth rectification must evaluate 3 adjacent Shichen slots");
+  const pctSum = rect.slots.reduce((acc, s) => acc + s.posteriorPct, 0);
+  assert.equal(pctSum, 100, `Posterior probabilities must sum to 100 (got ${pctSum})`);
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

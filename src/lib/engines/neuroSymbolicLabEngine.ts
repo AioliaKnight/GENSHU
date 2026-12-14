@@ -13,8 +13,18 @@
 
 import type { ElementName, UnifiedAnalysisResponse } from "@/lib/types";
 import type { AxisVector } from "@/lib/engines/computationalMetaphysicsEngine";
+import {
+  ANTHROPOLOGICAL_LIFE_STAGES,
+  CULTURAL_HUB_DB,
+  LIUQI_BY_BRANCH,
+  MORAL_FOUNDATIONS_DB,
+  WUYUN_BY_STEM,
+  type AnthropologicalLifeStage,
+  type CulturalHubProfile,
+  type MoralFoundationArchetype,
+} from "@/lib/data/anthropologyPsychMetaphysicsDb";
 
-export const LAB_ENGINE_VERSION = "NS-CM-v5.0-experimental";
+export const LAB_ENGINE_VERSION = "NS-CM-v6.0-bio-psycho-cultural";
 
 export interface ProvenanceNode {
   id: string;
@@ -916,5 +926,376 @@ export function evaluateModernPsychologyV4(
       { name: "台灣生命線協談專線", phone: "1995", note: "24 小時情緒陪伴與傾聽" },
       { name: "張老師輔導專線", phone: "1980", note: "專業心理輔導與壓力調適支持" },
     ],
+  };
+}
+
+
+// ---------------------------------------------------------------------------
+// Module F (v6.0): Cross-Cultural Ecosystem Match (Hofstede × WVS Cultural Map)
+// ---------------------------------------------------------------------------
+
+export interface CulturalMatchItem {
+  hub: CulturalHubProfile;
+  matchScore: number; // 0..100
+  resonanceReason: string;
+}
+
+export interface CulturalEcosystemMatchResult {
+  topMatches: CulturalMatchItem[];
+  contrastHub: CulturalMatchItem;
+  culturalSummary: string;
+}
+
+export function computeCulturalEcosystemMatch(
+  livingVector: AxisVector,
+  honestyHumility = 70,
+): CulturalEcosystemMatchResult {
+  // Project user's 6D behavior + HEXACO H into the 6 cultural ecosystem dimensions
+  const userCulture = {
+    autonomy: clamp(livingVector.O * 0.55 + livingVector.R * 0.45, 10, 98),
+    structure: clamp(livingVector.C * 0.65 + livingVector.S * 0.35, 10, 98),
+    egalitarian: clamp(honestyHumility * 0.6 + livingVector.O * 0.4, 10, 98),
+    longTerm: clamp(livingVector.C * 0.5 + livingVector.S * 0.5, 10, 98),
+    exploration: clamp(livingVector.O * 0.6 + livingVector.E * 0.4, 10, 98),
+    harmony: clamp(livingVector.A * 0.7 + honestyHumility * 0.3, 10, 98),
+  };
+
+  const keys = ["autonomy", "structure", "egalitarian", "longTerm", "exploration", "harmony"] as const;
+
+  const scored: CulturalMatchItem[] = CULTURAL_HUB_DB.map((hub) => {
+    let distSq = 0;
+    let bestDim: (typeof keys)[number] = "autonomy";
+    let smallestGap = 999;
+
+    for (const k of keys) {
+      const gap = Math.abs(userCulture[k] - hub.cultureVector[k]);
+      distSq += gap * gap;
+      if (gap < smallestGap) {
+        smallestGap = gap;
+        bestDim = k;
+      }
+    }
+    const rmse = Math.sqrt(distSq / keys.length);
+    const matchScore = Math.round(clamp(100 - rmse * 1.45, 38, 98));
+
+    const dimLabels: Record<(typeof keys)[number], string> = {
+      autonomy: "自主表現與個人空間",
+      structure: "秩序節奏與制度安全感",
+      egalitarian: "扁平公平與高信任溝通",
+      longTerm: "長期主義與複利累積",
+      exploration: "開放探索與創新容錯",
+      harmony: "人情溫度與社群歸屬",
+    };
+
+    return {
+      hub,
+      matchScore,
+      resonanceReason: `與你在「${dimLabels[bestDim]}」維度高度同頻（契合度 ${matchScore}%）。`,
+    };
+  }).sort((a, b) => b.matchScore - a.matchScore);
+
+  const topMatches = scored.slice(0, 3);
+  const contrastHub = scored[scored.length - 1];
+
+  return {
+    topMatches,
+    contrastHub,
+    culturalSummary: `你的活盤性格與「${topMatches[0].hub.cityName}」（${topMatches[0].matchScore}%）及「${topMatches[1].hub.cityName}」（${topMatches[1].matchScore}%）的文化土壤最相合；若身處偏向「${contrastHub.hub.cityName}」型態的職場文化，較容易感到隱性摩擦。`,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Module G (v6.0): Anthropological Life Stage (Rites of Passage) & Moral Foundations
+// ---------------------------------------------------------------------------
+
+export interface AnthropologicalStageResult {
+  age: number;
+  stage: AnthropologicalLifeStage;
+  topMoralFoundations: MoralFoundationArchetype[];
+  stageBridgeNote: string;
+}
+
+export function computeAnthropologicalLifeStage(
+  analysis: UnifiedAnalysisResponse,
+  livingVector: AxisVector,
+): AnthropologicalStageResult {
+  const yearMatch = (analysis.bazi?.solarText ?? "1990").match(/(19\d{2}|20\d{2})/);
+  const birthYear = yearMatch ? parseInt(yearMatch[1], 10) : 1990;
+  const targetYear = analysis.meta?.targetYear ?? new Date().getFullYear();
+  const age = clamp(targetYear - birthYear, 12, 95);
+
+  const stage =
+    ANTHROPOLOGICAL_LIFE_STAGES.find((s) => age >= s.minAge && age <= s.maxAge) ??
+    ANTHROPOLOGICAL_LIFE_STAGES[3];
+
+  const topMoralFoundations = [...MORAL_FOUNDATIONS_DB]
+    .sort((a, b) => livingVector[b.axisKey] - livingVector[a.axisKey])
+    .slice(0, 2);
+
+  return {
+    age,
+    stage,
+    topMoralFoundations,
+    stageBridgeNote: `你目前 ${age} 歲，正走入人類學「${stage.heroJourneyPhase}」與東方「${stage.easternStage}」交會的章節；內在最驅動你的兩大道德羅盤是「${topMoralFoundations[0].name}」與「${topMoralFoundations[1].name}」。`,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Module H (v6.0): Bayesian Worldline Branch Simulator (I Ching 5D Concept)
+// ---------------------------------------------------------------------------
+
+export type WorldlineDilemmaId =
+  | "career_leap"
+  | "side_hustle"
+  | "relationship_boundary"
+  | "relocation_reset";
+
+export interface WorldlineBranchItem {
+  branchId: "breakthrough" | "steady" | "experiment";
+  branchName: string;
+  hexagramTransition: string;
+  momentumScore: number; // 0..100
+  energyCostPct: number; // 0..100
+  recommendedTag: boolean;
+  plainForecast: string;
+  guardrail: string;
+}
+
+export interface WorldlineSimulationResult {
+  dilemmaTitle: string;
+  branches: WorldlineBranchItem[];
+  recommendedBranchName: string;
+}
+
+export function computeWorldlineBranches(
+  analysis: UnifiedAnalysisResponse,
+  livingVector: AxisVector,
+  dilemma: WorldlineDilemmaId,
+): WorldlineSimulationResult {
+  const ds = computeDempsterShaferFusion(analysis);
+  const conflict = ds.conflictMassK;
+  const belief = ds.combinedBelief;
+
+  const titles: Record<WorldlineDilemmaId, string> = {
+    career_leap: "職涯升遷／跳槽轉軌抉擇",
+    side_hustle: "啟動副業／獨立創業實驗",
+    relationship_boundary: "重要關係承諾／合夥界線",
+    relocation_reset: "換城市生活／遠距重啟節奏",
+  };
+
+  const breakthroughMomentum = Math.round(
+    clamp(belief * 60 + livingVector.R * 0.25 + livingVector.E * 0.2 - conflict * 18, 35, 94),
+  );
+  const breakthroughCost = Math.round(clamp(58 + conflict * 35 - livingVector.S * 0.18, 28, 92));
+
+  const steadyMomentum = Math.round(
+    clamp(55 + livingVector.C * 0.22 + livingVector.S * 0.2 - (1 - belief) * 12, 42, 90),
+  );
+  const steadyCost = Math.round(clamp(32 + (1 - belief) * 20, 18, 65));
+
+  const experimentMomentum = Math.round(
+    clamp(58 + livingVector.O * 0.24 + belief * 24 - conflict * 6, 48, 95),
+  );
+  const experimentCost = Math.round(clamp(42 + conflict * 15 - livingVector.O * 0.1, 22, 72));
+
+  const rawBranches: Omit<WorldlineBranchItem, "recommendedTag">[] = [
+    {
+      branchId: "breakthrough",
+      branchName: "世界線 A・主動破局（全力押注）",
+      hexagramTransition: "水雷屯 → 震為雷（破土而出）",
+      momentumScore: breakthroughMomentum,
+      energyCostPct: breakthroughCost,
+      plainForecast:
+        "直接切斷舊有牽絆、大步跨入新賽道。短期成長曲線最陡峭，若目前系統共識高能快速拉開差距。",
+      guardrail: "務必預留 6 個月財務與心理緩衝，避免在跨系統高衝突期孤注一擲。",
+    },
+    {
+      branchId: "steady",
+      branchName: "世界線 B・穩健蓄勢（深耕底盤）",
+      hexagramTransition: "地山謙 → 坤為地（厚德載物）",
+      momentumScore: steadyMomentum,
+      energyCostPct: steadyCost,
+      plainForecast:
+        "先守住既有資源與現金流，把重心放在累積作品集、核心人脈與身心恢復，等待更順風的時機點。",
+      guardrail: "設定明確的「檢核截止日（例如 90 天）」，避免把穩健拖延成原地踏步。",
+    },
+    {
+      branchId: "experiment",
+      branchName: "世界線 C・跨界小步實驗（雙軌驗證）",
+      hexagramTransition: "風火家人 → 火風鼎（革新鑄器）",
+      momentumScore: experimentMomentum,
+      energyCostPct: experimentCost,
+      plainForecast:
+        "保留 70% 穩定主航道，撥出 30% 時間用低成本原型（MVP）測試新方向，用真實市場回饋代替空想。",
+      guardrail: "每次只測試 1 個最小假設，切忌同時開三個副專案把精力切碎。",
+    },
+  ];
+
+  // Pick highest net utility (momentum - 0.35 * energyCost)
+  let bestIdx = 0;
+  let bestUtility = -999;
+  rawBranches.forEach((b, idx) => {
+    const u = b.momentumScore - 0.35 * b.energyCostPct;
+    if (u > bestUtility) {
+      bestUtility = u;
+      bestIdx = idx;
+    }
+  });
+
+  const branches: WorldlineBranchItem[] = rawBranches.map((b, idx) => ({
+    ...b,
+    recommendedTag: idx === bestIdx,
+  }));
+
+  return {
+    dilemmaTitle: titles[dilemma],
+    branches,
+    recommendedBranchName: branches[bestIdx].branchName,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Module I (v6.0): Classical WuYun LiuQi (五運六氣) Lifestyle Rhythm
+// ---------------------------------------------------------------------------
+
+export interface WuYunLiuQiRhythmResult {
+  targetYear: number;
+  ganZhiYear: string;
+  suiYun: string;
+  siTian: string;
+  zaiQuan: string;
+  yearTone: string;
+  rhythmTip: string;
+  personalSynergyNote: string;
+}
+
+const STEMS_10 = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+const BRANCHES_12 = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+
+export function computeWuYunLiuQiRhythm(
+  targetYear: number,
+  bottleneckElement: ElementName,
+): WuYunLiuQiRhythmResult {
+  const stemIdx = (((targetYear - 4) % 10) + 10) % 10;
+  const branchIdx = (((targetYear - 4) % 12) + 12) % 12;
+  const stem = STEMS_10[stemIdx];
+  const branch = BRANCHES_12[branchIdx];
+  const ganZhiYear = `${stem}${branch}年`;
+
+  const yunInfo = WUYUN_BY_STEM[stem] ?? WUYUN_BY_STEM["丙"];
+  const qiInfo = LIUQI_BY_BRANCH[branch] ?? LIUQI_BY_BRANCH["午"];
+
+  const personalSynergyNote =
+    yunInfo.element === bottleneckElement
+      ? `今年大環境主運五行（「${yunInfo.element}」）正好補上你命盤的流通樞紐！非常適合順著年度節奏推進長期計畫。`
+      : `今年大環境主運偏「${yunInfo.element}」，而你個人流通樞紐在「${bottleneckElement}」；日常作息多保留彈性與規律運動，能讓內外節奏自然銜接。（純生活節律參考，非醫療建議）`;
+
+  return {
+    targetYear,
+    ganZhiYear,
+    suiYun: yunInfo.yun,
+    siTian: qiInfo.siTian,
+    zaiQuan: qiInfo.zaiQuan,
+    yearTone: yunInfo.tone,
+    rhythmTip: qiInfo.rhythmTip,
+    personalSynergyNote,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Module J (v6.0): Bayesian Birth-Time Rectification (過往大事貝氏定盤)
+// ---------------------------------------------------------------------------
+
+export interface BirthRectificationCues {
+  majorChangeBefore30: "yes" | "no" | "unsure";
+  stressStyle: "outward" | "inward" | "balanced";
+  achievementSource: "solo_craft" | "social_network" | "mixed";
+}
+
+export interface BirthRectificationSlot {
+  slotId: "prev" | "current" | "next";
+  label: string;
+  posteriorPct: number;
+  rationale: string;
+}
+
+export interface BayesianBirthRectificationResult {
+  slots: BirthRectificationSlot[];
+  mostLikelyLabel: string;
+  confidenceNote: string;
+}
+
+export function computeBayesianBirthRectification(
+  analysis: UnifiedAnalysisResponse,
+  cues: BirthRectificationCues,
+): BayesianBirthRectificationResult {
+  const sens = computeBirthTimeSensitivity(analysis, 60);
+  // Base prior favors current input time, moderated by how close we are to a Shichen boundary
+  const shichenInv = sens.features[1]?.invarianceScore ?? 0.85;
+  let wPrev = (1 - shichenInv) * 0.45 + 0.14;
+  let wCurr = shichenInv * 0.72 + 0.18;
+  let wNext = (1 - shichenInv) * 0.45 + 0.14;
+
+  // Bayesian likelihood multipliers from user's real-life cues
+  if (cues.majorChangeBefore30 === "yes") {
+    wNext *= 1.38;
+    wCurr *= 1.05;
+  } else if (cues.majorChangeBefore30 === "no") {
+    wCurr *= 1.25;
+    wPrev *= 1.12;
+  }
+
+  if (cues.stressStyle === "outward") {
+    wCurr *= 1.18;
+    wNext *= 1.22;
+  } else if (cues.stressStyle === "inward") {
+    wPrev *= 1.32;
+    wCurr *= 1.08;
+  }
+
+  if (cues.achievementSource === "solo_craft") {
+    wPrev *= 1.2;
+    wCurr *= 1.15;
+  } else if (cues.achievementSource === "social_network") {
+    wNext *= 1.25;
+    wCurr *= 1.12;
+  }
+
+  const total = wPrev + wCurr + wNext || 1;
+  const pPrev = Math.round((wPrev / total) * 100);
+  const pNext = Math.round((wNext / total) * 100);
+  const pCurr = Math.max(1, 100 - pPrev - pNext);
+
+  const slots: BirthRectificationSlot[] = [
+    {
+      slotId: "prev",
+      label: "前一個時辰（提早約 2 小時）",
+      posteriorPct: pPrev,
+      rationale: "若你較偏內斂蓄勢、深耕單一專業且早年變動較小，前一時辰的吻合度會上升。",
+    },
+    {
+      slotId: "current",
+      label: `目前輸入時辰（真太陽時 ${sens.trueSolarTimeText}）`,
+      posteriorPct: pCurr,
+      rationale: "與目前輸入的出生時間與主要結構最貼合的基準時辰。",
+    },
+    {
+      slotId: "next",
+      label: "後一個時辰（延後約 2 小時）",
+      posteriorPct: pNext,
+      rationale: "若你早年轉折較大、遇壓傾向主動外衝與跨界拓展，後一時辰的可能性較高。",
+    },
+  ];
+
+  const best = [...slots].sort((a, b) => b.posteriorPct - a.posteriorPct)[0];
+  const confidenceNote =
+    best.slotId === "current"
+      ? `根據你的生活線索，目前輸入時辰維持最高後驗機率（${best.posteriorPct}%），可直接以此盤作為主參考。`
+      : `生活線索顯示「${best.label}」的後驗機率達 ${best.posteriorPct}%，建議可切換相鄰時辰對照紫微命宮與八字時柱是否更貼近你的真實人生。`;
+
+  return {
+    slots,
+    mostLikelyLabel: best.label,
+    confidenceNote,
   };
 }
