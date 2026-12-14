@@ -21,6 +21,7 @@ import {
   Wand2,
 } from "lucide-react";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
+import { DailyPulsePwaWidget } from "@/components/panels/DailyPulsePwaWidget";
 import type { AxisVector } from "@/lib/engines/computationalMetaphysicsEngine";
 import {
   computeBirthTimeSensitivity,
@@ -194,109 +195,115 @@ export function LivingChartMarketingLanding({
 
   return (
     <div className="space-y-7">
-      {/* Human-First Hero */}
+      {/* Human-First Editorial Hero — 2-Column Asymmetrical Layout */}
       <section
-        className="rounded-3xl border p-6 sm:p-8 space-y-5"
+        className="rounded-3xl border p-6 sm:p-8 lg:p-10"
         style={{
           background:
-            "linear-gradient(155deg, rgba(249, 245, 237, 0.96), rgba(232, 224, 209, 0.72))",
+            "linear-gradient(150deg, rgba(250, 246, 239, 0.98) 0%, rgba(235, 227, 213, 0.78) 100%)",
           borderColor: "var(--border-ink)",
         }}
       >
-        <div className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium text-[var(--accent-brand)] border-[var(--accent-brand)]/35 bg-[var(--accent-brand)]/8">
-          <Sparkles className="h-3.5 w-3.5" />
-          <span>不貼宿命標籤・專為真實人生設計的自我導航</span>
-        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          {/* Left: Magnetic Story & Primary Actions */}
+          <div className="lg:col-span-7 space-y-5">
+            <div className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-semibold text-[var(--accent-brand)] border-[var(--accent-brand)]/35 bg-[var(--accent-brand)]/8">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>不貼宿命標籤・會陪你一起長大的人生導航儀</span>
+            </div>
 
-        <h2 className="font-serif text-2xl sm:text-3xl font-bold leading-snug text-[var(--text-ink)]">
-          你一直在成長，
-          <span style={{ color: "var(--accent-brand)" }}>
-            為什麼還用「出廠那天的靜態命盤」定義現在的自己？
-          </span>
-        </h2>
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-[34px] font-bold leading-[1.28] text-[var(--text-ink)] tracking-tight">
+              你的命盤，不該永遠停留在
+              <span style={{ color: "var(--accent-brand)" }}>「出廠那天的靜態快照」</span>
+            </h2>
 
-        <p className="text-sm sm:text-base leading-relaxed text-[var(--text-sub)] max-w-3xl">
-          傳統算命像是一張出生時拍下的老照片，能看出你的天生底色，卻看不見你這十年歷經的轉折、學會的本事，以及此刻真正讓你疲憊的原因。《活盤實驗室》將東西方十套經典命理當作「起點地圖」，再結合現代心理學快測與你的真實生活節奏，幫你把抽象運勢翻譯成<strong>看得懂、做得到、能驗證</strong>的日常行動指南。
-        </p>
+            <p className="text-sm sm:text-base leading-relaxed text-[var(--text-sub)]">
+              十年歷練讓你變了，十年前的算命批語卻還停在原地。《活盤實驗室》把東西方十套千年命理當作<strong>天生起點地圖</strong>，再用每天 15 秒的輪替心理微測驗、跨文化人類學與因果推演持續校準——幫你分清「運勢低潮」與「單純太累」，看懂每個轉折點的機會與代價。
+            </p>
 
-        {/* Live Personalized Snapshot in Plain Language */}
-        <div className="pt-1 space-y-2.5">
-          <div className="text-xs font-semibold text-[var(--text-sub)]">
-            ✨ 根據你目前輸入的生辰，活盤實驗室先幫你抓出三個重點：
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={onEnterLab}
+                className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-[#f8f5ee] shadow-sm transition hover:opacity-95 cursor-pointer"
+                style={{ backgroundColor: "var(--accent-brand)" }}
+              >
+                <span>免費開始 4 步驟活盤體檢</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={onEnterTheory}
+                className="inline-flex items-center gap-2 rounded-xl border px-5 py-3.5 text-sm font-semibold bg-white/60 transition hover:bg-white cursor-pointer"
+                style={{
+                  borderColor: "var(--border-ink)",
+                  color: "var(--text-ink)",
+                }}
+              >
+                <BookOpen className="h-4 w-4" />
+                <span>3 分鐘讀懂背後理論</span>
+              </button>
+            </div>
+
+            <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-[var(--text-sub)] pt-1">
+              <span>✓ 純本機運算，心理資料絕不上傳</span>
+              <span>✓ 支援 PWA 每日 15 秒提醒</span>
+              <span>✓ 完全隔離於實驗室，不影響經典排盤</span>
+            </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-            <div className="rounded-2xl border border-[var(--border-ink)] bg-white/80 p-4 space-y-1.5">
-              <div className="flex items-center justify-between text-xs text-[var(--text-sub)]">
-                <span>出生時間誤差安全度</span>
-                <Timer className="h-4 w-4 text-[var(--accent-brand)]" />
-              </div>
-              <div className="text-2xl font-bold font-serif text-[var(--text-ink)]">
-                {birthSens.overallInvariance}%
-                <span className="ml-2 text-xs font-sans font-semibold px-2 py-0.5 rounded-full bg-[var(--accent-brand)]/12 text-[var(--accent-brand)]">
-                  {birthSens.grade}
+
+          {/* Right: Live Personal Chart Teaser Card */}
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl border border-[var(--border-ink)] bg-white/88 p-5 space-y-3.5 shadow-sm">
+              <div className="flex items-center justify-between border-b border-[var(--border-ink)]/50 pb-2.5">
+                <span className="text-xs font-bold text-[var(--accent-brand)]">
+                  ✨ 你的即時活盤速寫
+                </span>
+                <span className="text-[11px] font-mono text-[var(--text-sub)]">
+                  Live Snapshot
                 </span>
               </div>
-              <p className="text-xs text-[var(--text-sub)] leading-relaxed">
-                就算出生時間差了半小時，你的核心格局仍維持 {birthSens.overallInvariance}% 一致。
-              </p>
-            </div>
 
-            <div className="rounded-2xl border border-[var(--border-ink)] bg-white/80 p-4 space-y-1.5">
-              <div className="flex items-center justify-between text-xs text-[var(--text-sub)]">
-                <span>近期跨系統綜合天氣</span>
-                <Scale className="h-4 w-4 text-[var(--accent-gold)]" />
-              </div>
-              <div
-                className="text-xl font-bold font-serif"
-                style={{ color: weatherBadge.color }}
-              >
-                {weatherBadge.label}
-              </div>
-              <p className="text-xs text-[var(--text-sub)] leading-relaxed">
-                {weatherBadge.desc}
-              </p>
-            </div>
+              <div className="space-y-3">
+                <div className="rounded-xl bg-black/[0.025] p-3.5 flex items-center justify-between gap-3">
+                  <div>
+                    <div className="text-[11px] text-[var(--text-sub)]">生時誤差安全度（±30 分）</div>
+                    <div className="text-sm font-semibold text-[var(--text-ink)] mt-0.5">
+                      {birthSens.grade}・核心格局不受微小誤差動搖
+                    </div>
+                  </div>
+                  <div className="font-serif text-2xl font-bold text-[var(--accent-brand)] shrink-0">
+                    {birthSens.overallInvariance}%
+                  </div>
+                </div>
 
-            <div className="rounded-2xl border border-[var(--border-ink)] bg-white/80 p-4 space-y-1.5">
-              <div className="flex items-center justify-between text-xs text-[var(--text-sub)]">
-                <span>最值得留意的能量關鍵</span>
-                <GitBranch className="h-4 w-4 text-[var(--accent-brand)]" />
+                <div className="rounded-xl bg-black/[0.025] p-3.5 space-y-1">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] text-[var(--text-sub)]">跨十脈綜合天氣</span>
+                    <span className="text-xs font-bold" style={{ color: weatherBadge.color }}>
+                      {weatherBadge.label}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[var(--text-sub)] leading-relaxed">
+                    {weatherBadge.desc}
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-black/[0.025] p-3.5 space-y-1">
+                  <div className="text-[11px] text-[var(--text-sub)]">能量流向與關鍵五行</div>
+                  <div className="text-xs font-semibold text-[var(--text-ink)]">
+                    聚資源：{zwGraph.topResourcePalace.palaceName} ／ 易承壓：
+                    {zwGraph.topPressurePalace.palaceName} ／ 疏通關鍵：「{baziAudit.bottleneckElement}」
+                  </div>
+                </div>
               </div>
-              <div className="text-base font-bold font-serif text-[var(--text-ink)]">
-                資源聚於「{zwGraph.topResourcePalace.palaceName}」・壓力落於「
-                {zwGraph.topPressurePalace.palaceName}」
-              </div>
-              <p className="text-xs text-[var(--text-sub)] leading-relaxed">
-                八字流通關鍵五行落於「{baziAudit.bottleneckElement}」，進實驗室可看完整解法。
-              </p>
             </div>
           </div>
         </div>
-
-        <div className="flex flex-wrap items-center gap-3 pt-2">
-          <button
-            type="button"
-            onClick={onEnterLab}
-            className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-[#f8f5ee] shadow-sm transition hover:opacity-95 cursor-pointer"
-            style={{ backgroundColor: "var(--accent-brand)" }}
-          >
-            <span>立即開始 3 分鐘互動體檢</span>
-            <ArrowRight className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={onEnterTheory}
-            className="inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition hover:bg-black/5 cursor-pointer"
-            style={{
-              borderColor: "var(--border-ink)",
-              color: "var(--text-ink)",
-            }}
-          >
-            <BookOpen className="h-4 w-4" />
-            <span>先看白話理論介紹</span>
-          </button>
-        </div>
       </section>
+
+      {/* Daily 15-Second EMA Pulse + PWA Notification Showcase right on Landing */}
+      <DailyPulsePwaWidget />
 
       {/* Before vs After Comparison — Persuasive Marketing Block */}
       <section className="rounded-3xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-7 space-y-4">
@@ -876,6 +883,7 @@ export function ModernPsychologyWellbeingStage({
 
   return (
     <div className="space-y-6">
+      <DailyPulsePwaWidget />
       <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-5">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">

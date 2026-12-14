@@ -2377,6 +2377,52 @@ await test("52. NS-CM v6.0 Bio-Psycho-Cultural Anthropology, Worldline Simulator
   assert.equal(pctSum, 100, `Posterior probabilities must sum to 100 (got ${pctSum})`);
 });
 
+
+await test("53. Daily Rotating EMA Pulse (21-Day Bank), Precision Convergence & PWA Notification SW", async () => {
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const {
+    DAILY_EMA_QUESTION_BANK,
+    getTodayEmaQuestion,
+    computeDailyEmaPrecision,
+  } = await import("../src/lib/engines/dailyEmaPulseEngine.ts");
+
+  assert.equal(DAILY_EMA_QUESTION_BANK.length, 21, "Daily EMA bank must have 21 rotating questions");
+  const uniqueIds = new Set(DAILY_EMA_QUESTION_BANK.map((q) => q.id));
+  assert.equal(uniqueIds.size, 21, "All 21 daily EMA question IDs must be unique");
+
+  const q1 = getTodayEmaQuestion("2026-12-14", []);
+  const q2 = getTodayEmaQuestion("2026-12-14", [q1.id]);
+  assert.notEqual(q1.id, q2.id, "Answered question must rotate to a different unanswered question");
+
+  const p0 = computeDailyEmaPrecision([]);
+  const p7 = computeDailyEmaPrecision(
+    Array.from({ length: 7 }, (_, i) => ({
+      dateKey: `2026-12-${String(i + 1).padStart(2, "0")}`,
+      questionId: DAILY_EMA_QUESTION_BANK[i].id,
+      axis: DAILY_EMA_QUESTION_BANK[i].axis,
+      score: 4,
+      answeredAt: new Date().toISOString(),
+    }))
+  );
+  const p21 = computeDailyEmaPrecision(
+    Array.from({ length: 21 }, (_, i) => ({
+      dateKey: `2026-12-${String(i + 1).padStart(2, "0")}`,
+      questionId: DAILY_EMA_QUESTION_BANK[i].id,
+      axis: DAILY_EMA_QUESTION_BANK[i].axis,
+      score: 4,
+      answeredAt: new Date().toISOString(),
+    }))
+  );
+
+  assert.ok(p7.precisionPct > p0.precisionPct, "7-day precision must exceed Day 0 baseline");
+  assert.ok(p21.precisionPct > p7.precisionPct, "21-day precision must exceed 7-day precision");
+  assert.equal(p7.streakDays, 7, "Consecutive 7-day entries must yield streakDays = 7");
+
+  const swSrc = fs.readFileSync(path.join(process.cwd(), "public/sw.js"), "utf8");
+  assert.ok(swSrc.includes("notificationclick") && swSrc.includes("/living-chart"), "sw.js must handle notificationclick to /living-chart");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);
