@@ -1017,9 +1017,10 @@ await test("30. Production Readiness Audit: Error/404 Boundaries, /api/health, V
     assert.ok(fs.existsSync(requiredFile), `Production file must exist: ${requiredFile}`);
   }
 
+  const { STUDIO_ROUTES } = await import("../src/lib/seoRoutes.ts");
   const sitemapSrc = fs.readFileSync("src/app/sitemap.ts", "utf-8");
-  assert.equal(sitemapSrc.includes("?tab=hd"), false, "sitemap.ts must not contain broken ?tab=hd link");
-  assert.ok(sitemapSrc.includes("?tab=humandesign"), "sitemap.ts must link to canonical ?tab=humandesign");
+  assert.equal(sitemapSrc.includes("?tab="), false, "sitemap.ts must use clean canonical path URLs instead of ?tab= queries");
+  assert.ok(STUDIO_ROUTES.some((r) => r.path === "/humandesign"), "STUDIO_ROUTES must expose canonical /humandesign");
 
   const pwaSrc = fs.readFileSync("src/components/layout/PwaInstallBanner.tsx", "utf-8");
   assert.equal(pwaSrc.includes("43 座"), false, "PwaInstallBanner.tsx must not contain stale 43-DB copy");
@@ -1104,7 +1105,7 @@ await test("33. Birth Profile Studio 3-Tab UX, Safe 2-Step Deletion & Gallery Vi
   const fs = await import("node:fs");
   const formSrc = fs.readFileSync("src/components/common/BirthProfileForm.tsx", "utf-8");
   const cssSrc = fs.readFileSync("src/app/globals.css", "utf-8");
-  const pageSrc = fs.readFileSync("src/app/page.tsx", "utf-8");
+  const pageSrc = fs.readFileSync("src/components/StudioAppClient.tsx", "utf-8");
 
   for (const token of [
     'role="tablist"',
@@ -1191,7 +1192,7 @@ await test("34. Site-Wide Beginner Onboarding, 11-Module Plain Guides & Instant 
   assert.ok(onboardingSrc.includes('variant="chip"'), "OnboardingTourDialog must include interactive TermExplain chip demos");
   assert.equal(onboardingSrc.includes("墨玉金箋"), false, "OnboardingGuide must use current theme name 玄玉夜覽");
 
-  const pageSrc = fs.readFileSync("src/app/page.tsx", "utf-8");
+  const pageSrc = fs.readFileSync("src/components/StudioAppClient.tsx", "utf-8");
   assert.ok(pageSrc.includes("SECTION_PLAIN_GUIDES"), "page.tsx must wire contextual 11-module plain-language guides");
   assert.ok(pageSrc.includes("新手導覽・場景快導"), "page.tsx sidebar must provide permanent re-entry to beginner onboarding tour");
 });
@@ -1230,7 +1231,7 @@ await test("35. GENSHU Flat Wabi-Sabi CIS, Taiji Polarity, Unified AppDialog & P
 
   const brandSrc = fs.readFileSync("src/lib/brand.ts", "utf-8");
   assert.ok(brandSrc.includes('enName: "GENSHU"'), "brand.ts must define official English brand name GENSHU");
-  const pageSrc = fs.readFileSync("src/app/page.tsx", "utf-8");
+  const pageSrc = fs.readFileSync("src/components/StudioAppClient.tsx", "utf-8");
   assert.ok(
     pageSrc.includes("GENSHU") && pageSrc.includes("TaijiThemeToggle"),
     "page.tsx must integrate GENSHU wordmark and TaijiThemeToggle"
@@ -1313,7 +1314,7 @@ await test("35. GENSHU Flat Wabi-Sabi CIS, Taiji Polarity, Unified AppDialog & P
 
   // Verify BrandEmblem & CelestialArchivalBackdrop are anchored across Shell, Hero & 404
   for (const brandHost of [
-    "src/app/page.tsx",
+    "src/components/StudioAppClient.tsx",
     "src/components/panels/MasterOverviewPanel.tsx",
     "src/app/not-found.tsx",
     "src/app/error.tsx",
@@ -1429,7 +1430,7 @@ await test("37. System Architecture v3.5: PanelErrorBoundary, Code-Split Guard, 
   // 1) PanelErrorBoundary exists & is wired in page.tsx + KabbalahTreeVisualizer.tsx
   const ebSrc = fs.readFileSync(path.join(process.cwd(), "src/components/common/PanelErrorBoundary.tsx"), "utf8");
   assert.ok(ebSrc.includes("getDerivedStateFromError"), "PanelErrorBoundary must implement React error boundary");
-  const pageSrc = fs.readFileSync(path.join(process.cwd(), "src/app/page.tsx"), "utf8");
+  const pageSrc = fs.readFileSync(path.join(process.cwd(), "src/components/StudioAppClient.tsx"), "utf8");
   assert.ok(pageSrc.includes("PanelErrorBoundary"), "page.tsx must wrap active panels with PanelErrorBoundary");
   const kabSrc = fs.readFileSync(path.join(process.cwd(), "src/components/panels/KabbalahTreeVisualizer.tsx"), "utf8");
   assert.ok(kabSrc.includes("PanelErrorBoundary"), "KabbalahTreeVisualizer must isolate 3D WebGL inside PanelErrorBoundary");
@@ -1450,7 +1451,7 @@ await test("37. System Architecture v3.5: PanelErrorBoundary, Code-Split Guard, 
 
   // 4) All client fetch() call sites must include AbortController / signal protection
   const clientFetchFiles = [
-    "src/app/page.tsx",
+    "src/components/StudioAppClient.tsx",
     "src/components/common/GlossaryModal.tsx",
     "src/components/panels/CompatTimingPage.tsx",
     "src/components/panels/TarotPanel.tsx",
@@ -1501,7 +1502,7 @@ await test("38. Information Architecture v4.0: Independent Tarot/Runes & Compat/
     assert.ok(relSrc.includes(`  ${tab}: {`), `RelatedModulesStrip must define cross-navigation for tab: ${tab}`);
   }
 
-  const pageSrc = fs.readFileSync(path.join(process.cwd(), "src/app/page.tsx"), "utf8");
+  const pageSrc = fs.readFileSync(path.join(process.cwd(), "src/components/StudioAppClient.tsx"), "utf8");
   assert.ok(!pageSrc.includes("westernOracleMode"), "page.tsx must no longer bundle Tarot & Runes behind westernOracleMode");
   assert.ok(pageSrc.includes('activeTab === "runes"'), "page.tsx must render independent runes page");
   assert.ok(pageSrc.includes('activeTab === "timing"'), "page.tsx must render independent timing page");
@@ -1509,12 +1510,13 @@ await test("38. Information Architecture v4.0: Independent Tarot/Runes & Compat/
   assert.ok(pageSrc.includes('activeTab === "crystal"'), "page.tsx must render independent crystal page");
   assert.ok(pageSrc.includes('activeTab === "bindrune"'), "page.tsx must render independent bindrune page");
   assert.ok(pageSrc.includes('activeTab === "naming"'), "page.tsx must render independent naming page");
-  assert.ok(pageSrc.includes('urlOracle === "runes"') && pageSrc.includes('urlSub === "compat_timing"'), "page.tsx must preserve legacy deep-link compatibility");
+  assert.ok(pageSrc.includes("resolveTabFromLocation"), "StudioAppClient.tsx must preserve legacy deep-link compatibility via resolveTabFromLocation");
   assert.ok(pageSrc.includes("<RelatedModulesStrip"), "page.tsx must render RelatedModulesStrip");
 
-  const sitemapSrc = fs.readFileSync(path.join(process.cwd(), "src/app/sitemap.ts"), "utf8");
-  assert.ok(sitemapSrc.includes("?tab=runes") && sitemapSrc.includes("?tab=timing") && sitemapSrc.includes("?tab=compat") && sitemapSrc.includes("?tab=crystal") && sitemapSrc.includes("?tab=bindrune") && sitemapSrc.includes("?tab=naming"), "sitemap.ts must expose canonical ?tab=runes, ?tab=timing, ?tab=compat, ?tab=crystal and ?tab=naming");
-  assert.ok(!sitemapSrc.includes("oracle=runes"), "sitemap.ts must not contain legacy oracle=runes query");
+  const { MODULE_SLUGS } = await import("../src/lib/seoRoutes.ts");
+  for (const requiredSlug of ["runes", "timing", "compat", "crystal", "bindrune", "naming"]) {
+    assert.ok(MODULE_SLUGS.includes(requiredSlug), `MODULE_SLUGS must expose canonical /${requiredSlug}`);
+  }
 });
 
 
@@ -2008,6 +2010,61 @@ await test("46. API Hardening v7.6: Shared apiGuard Rate Limiter, Validators & R
     assert.ok(src.includes("checkRateLimit"), `${rel} must enforce checkRateLimit`);
     assert.ok(!src.includes("OPENAI_API_KEY"), `${rel} must not reference OPENAI_API_KEY`);
   }
+});
+
+await test("47. Multi-Route SEO & Canonical Path Architecture (v7.7): 19 Static Routes, Metadata, JSON-LD & Legacy Redirects", async () => {
+  const {
+    STUDIO_ROUTES,
+    MODULE_SLUGS,
+    getPathForTab,
+    getStudioRouteBySlug,
+    resolveTabFromLocation,
+    buildRouteMetadata,
+    buildRouteJsonLd,
+  } = await import("../src/lib/seoRoutes.ts");
+
+  // 1) All 19 studio routes registered with unique slugs, paths, titles & descriptions
+  assert.equal(STUDIO_ROUTES.length, 19, "Must register all 19 studio routes");
+  assert.equal(MODULE_SLUGS.length, 18, "Must expose 18 non-root static module slugs");
+  const uniquePaths = new Set(STUDIO_ROUTES.map((r) => r.path));
+  const uniqueTitles = new Set(STUDIO_ROUTES.map((r) => r.title));
+  assert.equal(uniquePaths.size, 19, "Every route must have a unique canonical path");
+  assert.equal(uniqueTitles.size, 19, "Every route must have a unique SEO title");
+  for (const r of STUDIO_ROUTES) {
+    assert.ok(r.description.length >= 45 && r.description.length <= 165, `Route ${r.path} meta description length out of SEO range`);
+    assert.ok(r.keywords.length >= 4, `Route ${r.path} must include >= 4 focused keywords`);
+  }
+
+  // 2) Path resolution supports canonical paths & legacy ?tab= links
+  assert.equal(getPathForTab("overview"), "/");
+  assert.equal(getPathForTab("bazi"), "/bazi");
+  assert.equal(getStudioRouteBySlug("ziwei")?.tab, "ziwei");
+  assert.equal(getStudioRouteBySlug("nonexistent"), null);
+  assert.equal(resolveTabFromLocation("/bazi"), "bazi");
+  assert.equal(resolveTabFromLocation("/hd"), "humandesign");
+  assert.equal(resolveTabFromLocation("/", "?tab=bazi"), "bazi");
+  assert.equal(resolveTabFromLocation("/", "?tab=hd"), "humandesign");
+  assert.equal(resolveTabFromLocation("/", "?tab=tarot&oracle=runes"), "runes");
+  assert.equal(resolveTabFromLocation("/", "?tab=tools&sub=compat_timing"), "compat");
+
+  // 3) Metadata & JSON-LD integrity
+  const baziMeta = buildRouteMetadata("bazi");
+  assert.equal(baziMeta.alternates?.canonical, "/bazi");
+  assert.ok(String(baziMeta.title).includes("八字"), "BaZi route title must mention 八字");
+  const baziJsonLd = buildRouteJsonLd("bazi");
+  assert.ok(Array.isArray(baziJsonLd["@graph"]) && baziJsonLd["@graph"].length === 2, "JSON-LD must include WebPage + BreadcrumbList");
+
+  // 4) Dynamic [module]/page.tsx uses generateStaticParams + dynamicParams = false
+  const modPageSrc = fs.readFileSync(path.join(process.cwd(), "src/app/[module]/page.tsx"), "utf8");
+  assert.ok(modPageSrc.includes("generateStaticParams"), "[module]/page.tsx must export generateStaticParams");
+  assert.ok(modPageSrc.includes("dynamicParams = false"), "[module]/page.tsx must set dynamicParams = false for clean 404s");
+  assert.ok(modPageSrc.includes("generateMetadata"), "[module]/page.tsx must export generateMetadata");
+
+  // 5) PWA manifest shortcuts & not-found.tsx use clean canonical paths (zero ?tab=)
+  const manifestSrc = fs.readFileSync(path.join(process.cwd(), "public/manifest.webmanifest"), "utf8");
+  assert.equal(manifestSrc.includes("?tab="), false, "manifest.webmanifest shortcuts must use canonical paths");
+  const notFoundSrc = fs.readFileSync(path.join(process.cwd(), "src/app/not-found.tsx"), "utf8");
+  assert.equal(notFoundSrc.includes("?tab="), false, "not-found.tsx must link to canonical paths");
 });
 
 const failed = results.filter((r) => !r.ok);

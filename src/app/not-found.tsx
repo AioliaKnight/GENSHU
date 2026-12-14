@@ -32,14 +32,14 @@ export default function NotFound() {
               原廠總論
             </Link>
             <Link
-              href="/?tab=cross"
+              href="/cross"
               className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold transition-colors"
             >
               <Layers className="w-3.5 h-3.5 tone-indigo" />
               東西十脈論證
             </Link>
             <Link
-              href="/?tab=tools"
+              href="/compat"
               className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold transition-colors"
             >
               <HeartHandshake className="w-3.5 h-3.5 tone-cinnabar" />

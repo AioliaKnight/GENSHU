@@ -1,0 +1,1652 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { motion } from "framer-motion";
+import { toast } from "sonner";
+import { MotionTabStage } from "@/components/common/MotionPrimitives";
+import { scrollPageToTop } from "@/lib/urlSync";
+import { CITY_PRESETS } from "@/lib/engines/trueSolarTime";
+import { hasFeatureAccess, type PlanTier } from "@/lib/entitlements";
+import {
+  bootstrapVaultDB,
+  buildAnalysisCacheKey,
+  clearAllMingliMemory,
+  getCachedChartAnalysis,
+  readStorage,
+  setCachedChartAnalysis,
+  STORAGE_KEYS,
+  subscribeVaultChanges,
+  writeStorage,
+} from "@/lib/storage";
+import type { BirthInput, UnifiedAnalysisResponse } from "@/lib/types";
+import { OnboardingWelcomeBanner } from "@/components/common/OnboardingWelcomeBanner";
+import { PanelErrorBoundary } from "@/components/common/PanelErrorBoundary";
+import { RelatedModulesStrip } from "@/components/common/RelatedModulesStrip";
+import { InfoExplainer } from "@/components/common/InfoExplainer";
+import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import { BrandShowcaseSection } from "@/components/common/BrandShowcaseSection";
+import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
+import { SECTION_PLAIN_GUIDES } from "@/lib/plainGuides";
+import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
+import { BRAND_IDENTITY } from "@/lib/brand";
+import { getPathForTab, getStudioRouteByTab, resolveTabFromLocation, SITE_BRAND } from "@/lib/seoRoutes";
+import type { CommercialTab } from "@/components/common/CommercialInfoModal";
+import { AppDialog } from "@/components/common/AppDialog";
+
+function PanelLoadingSkeleton() {
+  return (
+    <div className="antique-frame rounded-xl p-6 space-y-4">
+      <div className="flex items-center gap-3">
+        <div className="w-8 h-8 rounded-lg skeleton-shimmer shrink-0" />
+        <div className="space-y-2 flex-1">
+          <div className="h-4 w-44 rounded skeleton-shimmer" />
+          <div className="h-3 w-64 max-w-full rounded skeleton-shimmer" />
+        </div>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="h-44 rounded-xl skeleton-shimmer" />
+        <div className="h-44 rounded-xl skeleton-shimmer" />
+      </div>
+    </div>
+  );
+}
+
+const MasterOverviewPanel = dynamic(
+  () => import("@/components/panels/MasterOverviewPanel").then((m) => m.MasterOverviewPanel),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
+const ProWorkbenchBar = dynamic(
+  () => import("@/components/common/ProWorkbenchBar").then((m) => m.ProWorkbenchBar),
+  { ssr: false }
+);
+const OnboardingTourDialog = dynamic(
+  () => import("@/components/common/OnboardingGuide").then((m) => m.OnboardingTourDialog),
+  { ssr: false }
+);
+const PersonalDossierPanel = dynamic(
+  () => import("@/components/panels/PersonalDossierPanel").then((m) => m.PersonalDossierPanel),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
+const BaziPanel = dynamic(
+  () => import("@/components/panels/BaziPanel").then((m) => m.BaziPanel),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
+const FortuneKLineChart = dynamic(
+  () => import("@/components/panels/FortuneKLineChart").then((m) => m.FortuneKLineChart),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
+const ZiWeiGrid = dynamic(
+  () => import("@/components/panels/ZiWeiGrid").then((m) => m.ZiWeiGrid),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
+const NatalChartPanel = dynamic(
+  () => import("@/components/panels/NatalChartPanel").then((m) => m.NatalChartPanel),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
+const HumanDesignPanel = dynamic(
+  () => import("@/components/panels/HumanDesignPanel").then((m) => m.HumanDesignPanel),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
+const KabbalahStudioPage = dynamic(
+  () => import("@/components/panels/KabbalahStudioPage").then((m) => m.KabbalahStudioPage),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
+const TarotPanel = dynamic(
+  () => import("@/components/panels/TarotPanel").then((m) => m.TarotPanel),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
+const RunesPanel = dynamic(
+  () => import("@/components/panels/RunesPanel").then((m) => m.RunesPanel),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
+const LiuYaoPanel = dynamic(
+  () => import("@/components/panels/LiuYaoPanel").then((m) => m.LiuYaoPanel),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
+const IchingBaguaStudioPage = dynamic(
+  () => import("@/components/panels/IchingBaguaStudioPage").then((m) => m.IchingBaguaStudioPage),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
+const AuspiciousTimingPage = dynamic(
+  () => import("@/components/panels/AuspiciousTimingPage").then((m) => m.AuspiciousTimingPage),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
+const CompatTimingPage = dynamic(
+  () => import("@/components/panels/CompatTimingPage").then((m) => m.CompatTimingPage),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
+const CrystalAmuletPage = dynamic(
+  () => import("@/components/panels/CrystalAmuletPage").then((m) => m.CrystalAmuletPage),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
+const BindruneAtelierPage = dynamic(
+  () => import("@/components/panels/BindruneAtelierPage").then((m) => m.BindruneAtelierPage),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
+const NamingStudioPage = dynamic(
+  () => import("@/components/panels/NamingStudioPage").then((m) => m.NamingStudioPage),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
+const CompatAndTimingPanel = dynamic(
+  () => import("@/components/panels/CrossAndToolsPanel").then((m) => m.CompatAndTimingPanel),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
+const CrossVerificationPanel = dynamic(
+  () => import("@/components/panels/CrossAndToolsPanel").then((m) => m.CrossVerificationPanel),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
+const GlossaryModal = dynamic(
+  () => import("@/components/common/GlossaryModal").then((m) => m.GlossaryModal),
+  { ssr: false }
+);
+const PricingModal = dynamic(
+  () => import("@/components/common/PricingModal").then((m) => m.PricingModal),
+  { ssr: false }
+);
+const CommercialInfoModal = dynamic(
+  () => import("@/components/common/CommercialInfoModal").then((m) => m.CommercialInfoModal),
+  { ssr: false }
+);
+import {
+  BirthProfileForm,
+  PROFILE_TAG_PILL,
+  type BirthFormState,
+  type BirthStudioTab,
+  type SavedProfileItem,
+} from "@/components/common/BirthProfileForm";
+import { ArchivalBreadcrumb } from "@/components/layout/ArchivalBreadcrumb";
+import { PwaInstallBanner } from "@/components/layout/PwaInstallBanner";
+import { MobileBackToTopButton, ScrollProgressBar } from "@/components/layout/ScrollProgressChrome";
+import {
+  DESKTOP_TABS,
+  findNavGroupByTab,
+  MobileBottomNav,
+  NAV_GROUPS,
+  type TabKey,
+} from "@/components/layout/MobileBottomNav";
+import {
+  ArrowUp,
+  BookMarked,
+  Briefcase,
+  Coins,
+  Compass,
+  Crown,
+  HelpCircle,
+  Scale,
+  ScrollText,
+  ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
+  Star,
+  TrendingUp,
+  UserCheck,
+  Wand2,
+} from "lucide-react";
+
+const DEFAULT_FORM: BirthFormState = {
+  name: "陳宇軒",
+  formerName: "",
+  calendarType: "solar",
+  isLeapMonth: false,
+  year: 1992,
+  month: 8,
+  day: 18,
+  hour: 9,
+  minute: 30,
+  unknownTime: false,
+  gender: "male",
+  cityIdx: 0,
+  targetYear: new Date().getFullYear(),
+};
+
+function pad2(n: number) {
+  return String(n).padStart(2, "0");
+}
+
+function formStateToBirthInput(s: BirthFormState): BirthInput {
+  const city = CITY_PRESETS[s.cityIdx] || CITY_PRESETS[0];
+  return {
+    name: s.name.trim() || "緣主",
+    formerName: s.formerName.trim() || undefined,
+    calendarType: s.calendarType,
+    isLeapMonth: s.calendarType === "lunar" ? s.isLeapMonth : false,
+    unknownTime: s.unknownTime,
+    date: `${s.year}-${pad2(s.month)}-${pad2(s.day)}`,
+    time: `${pad2(s.hour)}:${pad2(s.minute)}`,
+    gender: s.gender,
+    city: city.name,
+    longitude: city.longitude,
+    latitude: city.latitude,
+    timezoneOffset: city.timezoneOffset,
+    targetYear: s.targetYear,
+  };
+}
+
+export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabKey }) {
+  const [inkNightMode, setInkNightMode] = useState(false); // default = 宣紙墨韻古風
+  const [workspaceMode, setWorkspaceMode] = useState<"explorer" | "pro">("explorer");
+  const [studioSignature, setStudioSignature] = useState("");
+  const [clientNotesMap, setClientNotesMap] = useState<Record<string, string>>({});
+  const [activeTab, setActiveTab] = useState<TabKey>(initialTab);
+  const [tier, setTier] = useState<PlanTier>("free");
+  const [showGlossary, setShowGlossary] = useState(false);
+  const [showPricing, setShowPricing] = useState(false);
+  const [pendingLiuyaoCast, setPendingLiuyaoCast] = useState<{
+    coinSums: (6 | 7 | 8 | 9)[];
+    question?: string;
+  } | null>(null);
+  const [pendingIchingInspect, setPendingIchingInspect] = useState<{
+    binary: string;
+    movingLines: number[];
+    openModal?: boolean;
+  } | null>(null);
+  const [showOnboardingTour, setShowOnboardingTour] = useState(false);
+  const [brandShowcaseDismissed, setBrandShowcaseDismissed] = useState(false);
+  const [onboardingDismissed, setOnboardingDismissed] = useState(true);
+  const [legalTab, setLegalTab] = useState<CommercialTab | null>(null);
+  const [formExpanded, setFormExpanded] = useState(false);
+  const [birthStudioTab, setBirthStudioTab] = useState<BirthStudioTab>("create");
+
+  const openBirthStudio = (tab: BirthStudioTab = "create") => {
+    setBirthStudioTab(tab);
+    setFormExpanded(true);
+  };
+
+  const [form, setForm] = useState<BirthFormState>(DEFAULT_FORM);
+  const [memoryHydrated, setMemoryHydrated] = useState(false);
+  const [hasSavedMemory, setHasSavedMemory] = useState(false);
+
+  const [savedProfiles, setSavedProfiles] = useState<SavedProfileItem[]>([]);
+  const [analysis, setAnalysis] = useState<UnifiedAnalysisResponse | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const analyzeAbortRef = useRef<AbortController | null>(null);
+
+  const selectedCity = CITY_PRESETS[form.cityIdx] || CITY_PRESETS[0];
+  const currentInput = formStateToBirthInput(form);
+
+  const runAnalysis = async (payload: BirthInput, showToast = false) => {
+    setError(null);
+    const cacheKey = buildAnalysisCacheKey(payload);
+
+    // Instant IndexedDB cache hit when not explicitly forcing recalculation
+    // Also validate schema completeness so upgraded paipan fields (pillarShenSha / annualTransit / daoistProfile) always populate!
+    if (!showToast) {
+      const cached = await getCachedChartAnalysis<UnifiedAnalysisResponse>(cacheKey);
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const isFreshSchema = Boolean(
+        cached?.bazi?.pillars?.every((p) => Array.isArray(p.pillarShenSha) && Boolean(p.selfLifeStage)) &&
+          cached?.bazi?.annualTransit &&
+          cached?.bazi?.daoistProfile?.boneWeight?.components &&
+          cached?.bazi?.monthCommander &&
+          cached?.bazi?.patternAudit &&
+          cached?.bazi?.spousePalaceInsight &&
+          cached?.bazi?.wealthMonetization &&
+          cached?.bazi?.tenGodDistribution &&
+          cached?.nameology?.scoreBreakdown &&
+          cached?.nameology?.sanCaiFlow?.classicalLuck &&
+          cached?.masterSynthesis?.annualPanorama &&
+          cached?.bazi?.annualTransit?.monthlyRhythm?.[0]?.domainScores &&
+          cached?.personalProfile?.goldenDecades?.[0]?.firstFiveYears &&
+          (cached?.personalProfile?.topics?.length ?? 0) >= 6 &&
+          Boolean(cached?.personalProfile?.topics?.[0]?.verdict) &&
+          Boolean(cached?.masterSynthesis?.honestVerdict?.decisiveConclusion) &&
+          Boolean(cached?.bazi?.facetCommentaries?.[0]?.verdict) &&
+          Boolean(cached?.masterSynthesis?.actionPlaybook?.[0]?.weeklyHabit) &&
+          Boolean(cached?.natalChart?.liveTransits?.skyPositions?.length) &&
+          Boolean(cached?.natalChart?.liveTransits?.retrogradeRadar?.planets?.length) &&
+          cached?.natalChart?.liveTransits?.retrogradeRadar?.computedDate === todayIso &&
+          Boolean(cached?.vedicNakshatra?.panchang) &&
+          Boolean(cached?.vedicNakshatra?.navamshaMoon) &&
+          Boolean(cached?.vedicNakshatra?.sadeSati) &&
+          Boolean(cached?.ziwei?.flyingSiHua?.mingPalace) &&
+          cached?.crossVerification?.consistencyAudit &&
+          Boolean(cached?.crossVerification?.smartArbitration?.actionDirectives?.length) &&
+          cached?.crossVerification?.algorithmVersion === "v2.0-dim-aligned" &&
+          Boolean(cached?.humanDesign?.variables?.code) &&
+          Boolean(cached?.numerology?.pinnacles?.length) &&
+          Boolean(cached?.vedicNakshatra?.vimshottari?.antardashaRuler) &&
+          Boolean(cached?.annualProfection?.lordActivationAdvice) &&
+          Boolean(cached?.crossVerification?.userLifeSynthesis?.coreEdge) &&
+          Boolean(cached?.natalChart?.qizhengSiyu?.mingDuMansion) &&
+          Boolean(cached?.natalChart?.astrocartography?.lines?.length)
+      );
+      if (cached && isFreshSchema) {
+        setAnalysis(cached);
+        setLoading(false);
+        return;
+      }
+    }
+
+    analyzeAbortRef.current?.abort();
+    const controller = new AbortController();
+    analyzeAbortRef.current = controller;
+
+    setLoading(true);
+    try {
+      const res = await fetch("/api/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+      const json = (await res.json()) as UnifiedAnalysisResponse & { error?: string };
+      if (!res.ok) throw new Error(json.error || "排盤失敗");
+      setAnalysis(json);
+      void setCachedChartAnalysis(
+        cacheKey,
+        `${payload.name || "未命名"} · ${payload.date} (${payload.targetYear || new Date().getFullYear()})`,
+        json
+      );
+      if (showToast) {
+        toast.success(`已更新「${payload.name}」十脈命盤並寫入本機快取`);
+      }
+    } catch (e) {
+      if (e instanceof DOMException && e.name === "AbortError") return;
+      const msg = e instanceof Error ? e.message : "排盤計算發生異常";
+      setError(msg);
+      toast.error(msg);
+    } finally {
+      if (analyzeAbortRef.current === controller) {
+        setLoading(false);
+      }
+    }
+  };
+
+  useEffect(() => {
+    void bootstrapVaultDB();
+    const unsubSync = subscribeVaultChanges((topic) => {
+      if (topic === STORAGE_KEYS.SAVED_PROFILES) {
+        const nextProfiles = readStorage<SavedProfileItem[]>(STORAGE_KEYS.SAVED_PROFILES, []);
+        setSavedProfiles(nextProfiles);
+      }
+    });
+    let initialForm = DEFAULT_FORM;
+    try {
+      if (localStorage.getItem("genshu_brand_showcase_dismissed_v1") === "1") {
+        setBrandShowcaseDismissed(true);
+      }
+      const savedTier = localStorage.getItem(STORAGE_KEYS.TIER) as PlanTier | null;
+      if (savedTier && ["free", "pro", "master"].includes(savedTier)) {
+        setTier(savedTier);
+      }
+
+      const savedTheme = readStorage<"paper" | "ink" | null>(STORAGE_KEYS.THEME, null);
+      if (savedTheme === "ink") setInkNightMode(true);
+      else if (savedTheme === "paper") setInkNightMode(false);
+
+      const savedMode = readStorage<"explorer" | "pro" | null>(STORAGE_KEYS.WORKSPACE_MODE, null);
+      if (savedMode === "pro" || savedMode === "explorer") setWorkspaceMode(savedMode);
+      const savedSig = readStorage<string>(STORAGE_KEYS.PRACTITIONER_SIG, "");
+      if (typeof savedSig === "string") setStudioSignature(savedSig);
+      const savedNotes = readStorage<Record<string, string>>(STORAGE_KEYS.CLIENT_NOTES, {});
+      if (savedNotes && typeof savedNotes === "object") setClientNotesMap(savedNotes);
+
+      const onboardingState = readStorage<{ dismissed?: boolean; completed?: boolean } | null>(
+        STORAGE_KEYS.ONBOARDING_STATE,
+        null
+      );
+      setOnboardingDismissed(Boolean(onboardingState?.dismissed || onboardingState?.completed));
+
+      const resolvedFromUrl = resolveTabFromLocation(window.location.pathname, window.location.search);
+      const hasLegacyQuery = new URLSearchParams(window.location.search).has("tab");
+      const preferredTab = resolvedFromUrl ?? initialTab;
+      if (preferredTab && DESKTOP_TABS.some((t) => t.key === preferredTab)) {
+        setActiveTab(preferredTab);
+        writeStorage(STORAGE_KEYS.ACTIVE_TAB, preferredTab);
+        if (hasLegacyQuery) {
+          const canonicalPath = getPathForTab(preferredTab);
+          window.history.replaceState({ tab: preferredTab }, "", canonicalPath);
+        }
+        const routeMeta = getStudioRouteByTab(preferredTab);
+        document.title = preferredTab === "overview" ? routeMeta.title : `${routeMeta.title}｜${SITE_BRAND}`;
+      }
+
+      const savedProfilesList = readStorage<SavedProfileItem[]>(STORAGE_KEYS.SAVED_PROFILES, []);
+      if (Array.isArray(savedProfilesList) && savedProfilesList.length > 0) {
+        setSavedProfiles(savedProfilesList);
+      }
+
+      const storedForm = readStorage<Partial<BirthFormState> | null>(STORAGE_KEYS.LAST_FORM, null);
+      if (storedForm && typeof storedForm.year === "number" && typeof storedForm.month === "number") {
+        initialForm = {
+          ...DEFAULT_FORM,
+          ...storedForm,
+          cityIdx:
+            typeof storedForm.cityIdx === "number" && storedForm.cityIdx < CITY_PRESETS.length
+              ? storedForm.cityIdx
+              : 0,
+          targetYear:
+            typeof storedForm.targetYear === "number" && storedForm.targetYear >= 1950
+              ? storedForm.targetYear
+              : new Date().getFullYear(),
+        };
+        setForm(initialForm);
+        setHasSavedMemory(true);
+      }
+    } catch {
+      // ignore storage errors
+    } finally {
+      setMemoryHydrated(true);
+    }
+
+    runAnalysis(formStateToBirthInput(initialForm));
+
+    // Global ⌘K / Ctrl+K shortcut to launch the 16-Database Classical Encyclopedia instantaneously
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setShowGlossary((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      unsubSync();
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+
+  // Sync browser/PWA status bar theme-color dynamically with Taiji Yang/Yin toggle
+  useEffect(() => {
+    const color = inkNightMode ? "#131210" : "#e8e1d5";
+    document.documentElement.style.backgroundColor = color;
+    const metas = document.querySelectorAll('meta[name="theme-color"]');
+    if (metas.length > 0) {
+      metas.forEach((m) => m.setAttribute("content", color));
+    } else {
+      const meta = document.createElement("meta");
+      meta.name = "theme-color";
+      meta.content = color;
+      document.head.appendChild(meta);
+    }
+  }, [inkNightMode]);
+
+  const handleToggleTheme = () => {
+    setInkNightMode((v) => {
+      const next = !v;
+      writeStorage(STORAGE_KEYS.THEME, next ? "ink" : "paper");
+      toast.info(next ? "已切換至 陰・松煙墨硯（溫潤深墨護眼）" : "已切換至 陽・汝窯素宣（宋瓷和紙日間）");
+      return next;
+    });
+  };
+
+  const handleSetWorkspaceMode = (nextMode: "explorer" | "pro") => {
+    setWorkspaceMode(nextMode);
+    writeStorage(STORAGE_KEYS.WORKSPACE_MODE, nextMode);
+    toast.info(
+      nextMode === "pro"
+        ? "已切換為「專業命理師工作台」：開啟顧問報告匯出、自訂署名與論命備註"
+        : "已切換為「大眾白話探索模式」：精簡工具條，聚焦直覺閱讀"
+    );
+  };
+
+  const clientNoteKey = `${form.name.trim() || "緣主"}|${form.year}-${pad2(form.month)}-${pad2(form.day)}`;
+  const currentClientNote = clientNotesMap[clientNoteKey] || "";
+
+  const handleChangeStudioSignature = (sig: string) => {
+    setStudioSignature(sig);
+    writeStorage(STORAGE_KEYS.PRACTITIONER_SIG, sig);
+  };
+
+  const handleChangeClientNote = (note: string) => {
+    setClientNotesMap((prev) => {
+      const next = { ...prev, [clientNoteKey]: note };
+      writeStorage(STORAGE_KEYS.CLIENT_NOTES, next);
+      return next;
+    });
+  };
+
+  const handleSelectTier = (nextTier: PlanTier) => {
+    setTier(nextTier);
+    try {
+      localStorage.setItem(STORAGE_KEYS.TIER, nextTier);
+    } catch {
+      // ignore
+    }
+  };
+
+  const handlePatchForm = (patch: Partial<BirthFormState>) => {
+    setForm((prev) => {
+      const next = { ...prev, ...patch };
+      writeStorage(STORAGE_KEYS.LAST_FORM, next);
+      setHasSavedMemory(true);
+      return next;
+    });
+  };
+
+  const upsertSavedProfile = (srcForm: BirthFormState, enforceLimit: boolean): boolean => {
+    const unlimited = hasFeatureAccess(tier, "unlimited_profiles");
+    const targetName = srcForm.name.trim() || "緣主";
+    const targetDate = `${srcForm.year}-${pad2(srcForm.month)}-${pad2(srcForm.day)}`;
+    const existing = savedProfiles.find((p) => p.name === targetName && p.date === targetDate);
+    const item: SavedProfileItem = {
+      id: existing?.id || `${Date.now()}`,
+      name: targetName,
+      formerName: srcForm.formerName.trim() || undefined,
+      tag: srcForm.profileTag || existing?.tag || "本人",
+      note: srcForm.note?.trim() || existing?.note || undefined,
+      pinned: existing?.pinned ?? false,
+      updatedAt: new Date().toISOString().slice(0, 10),
+      calendarType: srcForm.calendarType,
+      isLeapMonth: srcForm.isLeapMonth,
+      date: targetDate,
+      time: `${pad2(srcForm.hour)}:${pad2(srcForm.minute)}`,
+      unknownTime: srcForm.unknownTime,
+      gender: srcForm.gender,
+      cityIdx: srcForm.cityIdx,
+    };
+    const deduped = savedProfiles.filter((p) => !(p.name === item.name && p.date === item.date));
+    if (enforceLimit && !unlimited && deduped.length >= 2) {
+      setShowPricing(true);
+      return false;
+    }
+    const maxCap = unlimited ? 30 : 2;
+    const next = [item, ...deduped].slice(0, maxCap);
+    setSavedProfiles(next);
+    writeStorage(STORAGE_KEYS.SAVED_PROFILES, next);
+    return true;
+  };
+
+  const handleTogglePinProfile = (id: string) => {
+    const next = savedProfiles.map((p) => (p.id === id ? { ...p, pinned: !p.pinned } : p));
+    setSavedProfiles(next);
+    writeStorage(STORAGE_KEYS.SAVED_PROFILES, next);
+  };
+
+  const handleUpdateProfile = (id: string, patch: Partial<SavedProfileItem>) => {
+    const next = savedProfiles.map((p) =>
+      p.id === id ? { ...p, ...patch, updatedAt: new Date().toISOString().slice(0, 10) } : p
+    );
+    setSavedProfiles(next);
+    writeStorage(STORAGE_KEYS.SAVED_PROFILES, next);
+  };
+
+  const handleVaultImported = () => {
+    const importedProfiles = readStorage<SavedProfileItem[]>(STORAGE_KEYS.SAVED_PROFILES, []);
+    setSavedProfiles(Array.isArray(importedProfiles) ? importedProfiles : []);
+    const importedSig = readStorage<string>(STORAGE_KEYS.PRACTITIONER_SIG, "");
+    if (typeof importedSig === "string") setStudioSignature(importedSig);
+    const importedNotes = readStorage<Record<string, string>>(STORAGE_KEYS.CLIENT_NOTES, {});
+    if (importedNotes && typeof importedNotes === "object") setClientNotesMap(importedNotes);
+    const importedForm = readStorage<Partial<BirthFormState> | null>(STORAGE_KEYS.LAST_FORM, null);
+    if (importedForm && typeof importedForm.year === "number" && typeof importedForm.month === "number") {
+      const mergedForm = { ...DEFAULT_FORM, ...importedForm };
+      setForm(mergedForm);
+      setHasSavedMemory(true);
+      runAnalysis(formStateToBirthInput(mergedForm), false);
+    }
+  };
+
+  const handleDismissOnboarding = (completed = false) => {
+    setOnboardingDismissed(true);
+    writeStorage(STORAGE_KEYS.ONBOARDING_STATE, { dismissed: true, completed });
+  };
+
+  const handleSaveProfile = () => {
+    const ok = upsertSavedProfile(form, true);
+    if (ok) {
+      toast.success(`已收藏「${form.name.trim() || "緣主"}」至本機命造庫`);
+    }
+  };
+
+  const profileToFormState = (p: SavedProfileItem): BirthFormState => {
+    const [y, m, d] = p.date.split("-").map(Number);
+    const [hh, mm] = p.time.split(":").map(Number);
+    return {
+      name: p.name,
+      formerName: p.formerName || "",
+      profileTag: p.tag || "本人",
+      note: p.note || "",
+      calendarType: p.calendarType || "solar",
+      isLeapMonth: Boolean(p.isLeapMonth),
+      year: y || 1992,
+      month: m || 8,
+      day: d || 18,
+      hour: Number.isFinite(hh) ? hh : 9,
+      minute: Number.isFinite(mm) ? mm : 30,
+      unknownTime: Boolean(p.unknownTime),
+      gender: p.gender,
+      cityIdx: p.cityIdx < CITY_PRESETS.length ? p.cityIdx : 0,
+      targetYear: form.targetYear,
+    };
+  };
+
+  const handleEditProfileInForm = (p: SavedProfileItem) => {
+    const nextForm = profileToFormState(p);
+    setForm(nextForm);
+    writeStorage(STORAGE_KEYS.LAST_FORM, nextForm);
+    setHasSavedMemory(true);
+  };
+
+  const handleLoadProfile = (p: SavedProfileItem) => {
+    const nextForm = profileToFormState(p);
+    setForm(nextForm);
+    writeStorage(STORAGE_KEYS.LAST_FORM, nextForm);
+    setHasSavedMemory(true);
+    runAnalysis(formStateToBirthInput(nextForm), true);
+    setFormExpanded(false);
+  };
+
+  const handleDeleteProfile = (id: string) => {
+    const next = savedProfiles.filter((p) => p.id !== id);
+    setSavedProfiles(next);
+    writeStorage(STORAGE_KEYS.SAVED_PROFILES, next);
+    toast.info("已從收藏列表移除該命造");
+  };
+
+  const handleClearMemory = () => {
+    clearAllMingliMemory();
+    setForm(DEFAULT_FORM);
+    setSavedProfiles([]);
+    setHasSavedMemory(false);
+    setInkNightMode(false);
+    runAnalysis(formStateToBirthInput(DEFAULT_FORM));
+    toast.info("已清除本機暫存記憶並重設範例命造");
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    writeStorage(STORAGE_KEYS.LAST_FORM, form);
+    setHasSavedMemory(true);
+    upsertSavedProfile(form, false);
+    handleDismissOnboarding(true);
+    runAnalysis(currentInput, true);
+    setFormExpanded(false);
+  };
+
+  const handleNavigate = (tab: TabKey, options?: { replaceHistory?: boolean }) => {
+    setActiveTab(tab);
+    writeStorage(STORAGE_KEYS.ACTIVE_TAB, tab);
+    if (typeof window !== "undefined") {
+      const target = getPathForTab(tab);
+      const current = window.location.pathname + window.location.search + window.location.hash;
+      if (target !== current) {
+        if (options?.replaceHistory) {
+          window.history.replaceState({ tab }, "", target);
+        } else {
+          window.history.pushState({ tab }, "", target);
+        }
+      }
+      const routeMeta = getStudioRouteByTab(tab);
+      document.title = tab === "overview" ? routeMeta.title : `${routeMeta.title}｜${SITE_BRAND}`;
+    }
+    scrollPageToTop();
+  };
+
+  const isInitialTabMount = useRef(true);
+  useEffect(() => {
+    if (isInitialTabMount.current) {
+      isInitialTabMount.current = false;
+      return;
+    }
+    scrollPageToTop();
+  }, [activeTab]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    const handlePopState = () => {
+      const normalized: TabKey =
+        resolveTabFromLocation(window.location.pathname, window.location.search) ?? "overview";
+      if (DESKTOP_TABS.some((t) => t.key === normalized)) {
+        setActiveTab(normalized);
+        writeStorage(STORAGE_KEYS.ACTIVE_TAB, normalized);
+        const routeMeta = getStudioRouteByTab(normalized);
+        document.title = normalized === "overview" ? routeMeta.title : `${routeMeta.title}｜${SITE_BRAND}`;
+      }
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  const isDefaultDemo =
+    !hasSavedMemory &&
+    form.name === DEFAULT_FORM.name &&
+    form.year === DEFAULT_FORM.year &&
+    form.month === DEFAULT_FORM.month &&
+    form.day === DEFAULT_FORM.day;
+
+  const sidebarQuickProfiles = [...savedProfiles]
+    .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)))
+    .slice(0, 4);
+
+  const tierLabel = tier === "master" ? "Master" : tier === "pro" ? "Pro" : "免費版";
+  const inOverviewGroup = activeTab === "overview" || activeTab === "personal" || activeTab === "cross";
+  const inUtilityGroup = activeTab === "kline" || activeTab === "timing" || activeTab === "tarot" || activeTab === "runes" || activeTab === "liuyao" || activeTab === "compat" || activeTab === "tools" || activeTab === "crystal" || activeTab === "bindrune" || activeTab === "naming";
+  const activeTabMeta = DESKTOP_TABS.find((t) => t.key === activeTab);
+
+  return (
+    <div className={inkNightMode ? "theme-ink min-h-[100dvh]" : "min-h-[100dvh]"}>
+      <div className="relative min-h-[100dvh] overflow-x-clip select-none bg-[var(--bg-page)] text-[var(--text-main)] pb-[calc(6.25rem+env(safe-area-inset-bottom))] md:pb-12">
+        {/* Ultra-Subtle Living Ambient Celestial Mist Orbs (GPU-composited, zero distraction) */}
+        <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 no-print" aria-hidden="true">
+          <div className="ambient-orb-gold absolute -top-32 -left-24 w-[520px] h-[520px] rounded-full" />
+          <div className="ambient-orb-cinnabar absolute top-[22%] -right-32 w-[460px] h-[460px] rounded-full" />
+        </div>
+
+        {/* Bespoke Song-Edition Brand Masthead Header (Mobile-First Luxury Breathing Room) */}
+        <header className="header-gallery sticky top-0 z-30 pt-[env(safe-area-inset-top)] backdrop-blur-xl [transform:translate3d(0,0,0)] border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/90 select-none no-print">
+          <div className="header-brand-hairline w-full" aria-hidden="true" />
+          <div className="max-w-[1380px] mx-auto px-3.5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-4">
+            <button
+              type="button"
+              onClick={() => handleNavigate("overview")}
+              className="flex items-center gap-2.5 sm:gap-3 min-w-0 cursor-pointer group text-left"
+            >
+              <BrandEmblem
+                size={36}
+                variant="seal"
+                className="ring-1 ring-[var(--accent-gold)]/22 group-hover:scale-[1.04] group-active:scale-95 transition-transform"
+              />
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-serif-editorial text-[16.5px] sm:text-[18px] font-bold tracking-[0.18em] text-[var(--text-main)] leading-none truncate">
+                      天機玄樞
+                    </span>
+                    <span className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded text-[9.5px] font-serif-editorial tracking-[0.12em] bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/25 leading-none">
+                      十脈典藏
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5 mt-1 leading-none">
+                    <span className="text-[10.5px] sm:text-[11.5px] font-display-latin tracking-[0.28em] uppercase tone-gold font-semibold">
+                      GENSHU
+                    </span>
+                    <span className="sm:hidden text-[9.5px] text-[var(--text-muted)] tracking-[0.06em] truncate">
+                      · 原廠說明書
+                    </span>
+                  </div>
+                </div>
+                <span className="hidden md:inline-block h-5 w-px bg-[var(--border-strong)]/80" />
+                <div className="hidden md:flex flex-col justify-center min-w-0">
+                  <span className="text-[11.5px] tracking-[0.09em] text-[var(--text-secondary)] font-medium truncate leading-snug">
+                    {BRAND_IDENTITY.shortSubtitle}
+                  </span>
+                  <span className="text-[10px] font-mono tracking-[0.08em] text-[var(--text-muted)] truncate leading-snug">
+                    {KB_MANIFEST.dbFileCount} 座古典原典庫 · NASA 星曆雙重校準
+                  </span>
+                </div>
+              </div>
+            </button>
+
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              {/* Tablet-only Quick Birth/Tour (Mobile uses the sleek Archival Profile Ribbon & Bottom Sheet Drawer to keep Header serene!) */}
+              <div className="hidden md:inline-flex lg:hidden items-center rounded-xl surface-card overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => openBirthStudio("create")}
+                  className="min-h-[36px] text-xs px-3 py-1.5 hover:bg-[var(--bg-card-elevated)] flex items-center gap-1.5 cursor-pointer font-semibold transition-colors"
+                  title="生成或編輯目前生辰命造"
+                >
+                  <span
+                    className={`w-5 h-5 rounded-md flex items-center justify-center font-serif-editorial text-[10px] font-bold shrink-0 ${
+                      form.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
+                    }`}
+                  >
+                    {(form.name.trim() || "緣").slice(0, 1)}
+                  </span>
+                  <span className="max-w-[78px] truncate">{form.name || "設定生辰"}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openBirthStudio("saved")}
+                  className="min-h-[36px] px-2.5 py-1.5 border-l border-[var(--border-subtle)] hover:bg-[var(--bg-card-elevated)] flex items-center gap-1 text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+                  title="開啟命造收藏庫快速切換"
+                  aria-label="開啟命造收藏庫"
+                >
+                  <Star className="w-3.5 h-3.5" />
+                  <span className="font-mono">{savedProfiles.length}</span>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowOnboardingTour(true)}
+                className="hidden md:flex lg:hidden min-h-[36px] w-9 text-xs rounded-xl surface-card hover:border-[var(--border-strong)] items-center justify-center cursor-pointer font-semibold active:scale-95"
+                aria-label="開啟新手互動導覽與場景快導"
+                title="新手 1 分鐘互動導覽與場景快導"
+              >
+                <HelpCircle className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowGlossary(true)}
+                className="min-h-[38px] sm:min-h-[36px] w-[38px] sm:w-auto text-xs sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center justify-center gap-1.5 cursor-pointer font-semibold active:scale-95"
+                aria-label="開啟十脈典籍百科"
+                title="十脈典籍百科與資料庫管理（快捷鍵 ⌘K / Ctrl+K）"
+              >
+                <BookMarked className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[var(--text-secondary)]" />
+                <span className="hidden sm:inline">典籍百科</span>
+                <kbd className="hidden lg:inline-block text-[10.5px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
+                  ⌘K
+                </kbd>
+              </button>
+
+              <TaijiThemeToggle isYin={inkNightMode} onToggle={handleToggleTheme} />
+            </div>
+          </div>
+          <ScrollProgressBar loading={loading} />
+        </header>
+
+        <div className="relative z-10 max-w-[1380px] mx-auto px-3.5 sm:px-6 py-3.5 sm:py-7">
+          {/* PWA Mobile Install Prompt Banner */}
+          <div className="mb-3 no-print">
+            <PwaInstallBanner />
+          </div>
+
+          {/* Serene 2-Column Editorial Layout on Desktop (lg+) */}
+          <div className="lg:grid lg:grid-cols-[252px_minmax(0,1fr)] lg:gap-9 items-start">
+            {/* Minimalist Left Sticky Sidebar */}
+            <aside className="hidden lg:block sticky top-[72px] space-y-4 no-print">
+              {/* Upgraded Editorial Profile & Collection Switcher Card */}
+              <div className="antique-frame rounded-xl p-3.5 space-y-2.5">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center font-serif-editorial font-bold text-sm shrink-0 ${
+                      form.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
+                    }`}
+                  >
+                    {(form.name.trim() || "緣").slice(0, 1)}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-serif-editorial font-bold text-sm truncate">
+                        {form.name || "緣主"}
+                      </span>
+                      <span className={`text-[10.5px] px-1.5 py-0 rounded font-bold shrink-0 ${PROFILE_TAG_PILL[form.profileTag || "本人"]}`}>
+                        {form.profileTag || "本人"}
+                      </span>
+                    </div>
+                    <div className="text-[10.5px] font-mono text-[var(--text-muted)] truncate mt-0.5">
+                      {form.gender === "male" ? "乾造" : "坤造"} · {form.year}-{pad2(form.month)}-{pad2(form.day)} · {form.targetYear}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Dual Quick Actions: Edit Birth + Saved Collection */}
+                <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+                  <button
+                    type="button"
+                    onClick={() => openBirthStudio("create")}
+                    className="py-1.5 px-2 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                  >
+                    <SlidersHorizontal className="w-3 h-3 text-[var(--text-muted)]" />
+                    <span>{isDefaultDemo ? "輸入生辰" : "編輯生辰"}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openBirthStudio("saved")}
+                    className="py-1.5 px-2 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                  >
+                    <Star className="w-3 h-3 text-[var(--text-muted)]" />
+                    <span>收藏 ({savedProfiles.length})</span>
+                  </button>
+                </div>
+
+                {sidebarQuickProfiles.length >= 2 && (
+                  <div className="pt-1.5 border-t border-[var(--border-subtle)]/70 space-y-1">
+                    <div className="text-[10.5px] font-bold tracking-[0.08em] text-[var(--text-muted)]">
+                      快速切換命造
+                    </div>
+                    <div className="flex flex-wrap gap-1">
+                      {sidebarQuickProfiles.map((p) => {
+                        const activeP = p.name === form.name && p.date === `${form.year}-${pad2(form.month)}-${pad2(form.day)}`;
+                        return (
+                          <button
+                            key={p.id}
+                            type="button"
+                            onClick={() => handleLoadProfile(p)}
+                            className={`text-[10.5px] px-2 py-0.5 rounded-md font-semibold truncate max-w-[104px] cursor-pointer border transition-colors ${
+                              activeP
+                                ? "bg-[var(--accent-brand-bg)] tone-brand border-[var(--accent-brand)]/35"
+                                : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                            }`}
+                            title={`快速切換至 ${p.name}（${p.tag || "本人"} · ${p.date}）`}
+                          >
+                            {p.pinned ? "★ " : ""}
+                            {p.name}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Song-Edition Archival Folio Directory (Clear 6-Layer Zoning & Active Bookmark) */}
+              <nav className="surface-card rounded-xl p-3 space-y-3" aria-label="典籍卷目側欄導覽">
+                <div className="flex items-center justify-between px-2 pb-1.5 border-b border-[var(--border-subtle)]">
+                  <span className="font-display-latin text-[10.5px] font-semibold tracking-[0.22em] uppercase tone-gold">
+                    FOLIO INDEX
+                  </span>
+                  <span className="text-[10.5px] font-serif-editorial tracking-[0.12em] text-[var(--text-muted)]">
+                    六層十九卷
+                  </span>
+                </div>
+                {NAV_GROUPS.map((grp, gIdx) => {
+                  const isGroupActive = grp.items.some((i) => i.key === activeTab);
+                  return (
+                    <div
+                      key={grp.group}
+                      className={`space-y-1 ${gIdx > 0 ? "pt-2.5 border-t border-[var(--border-subtle)]/75" : ""}`}
+                    >
+                      <div className="px-2 pb-1 flex items-center justify-between gap-1.5">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <span
+                            className={`text-[11px] font-display-latin font-bold tracking-[0.1em] shrink-0 ${
+                              isGroupActive ? "tone-brand" : "tone-gold"
+                            }`}
+                          >
+                            {grp.code}
+                          </span>
+                          <span
+                            className={`text-[11px] font-serif-editorial font-bold tracking-[0.1em] truncate ${
+                              isGroupActive ? "text-[var(--text-main)]" : "text-[var(--text-muted)]"
+                            }`}
+                          >
+                            {grp.group}
+                          </span>
+                        </div>
+                        <span className="text-[10px] font-mono text-[var(--text-muted)]/75 shrink-0">
+                          {grp.items.length}
+                        </span>
+                      </div>
+                      <div className="space-y-0.5">
+                        {grp.items.map(({ key, label, icon: Icon }) => {
+                          const active = activeTab === key;
+                          return (
+                            <button
+                              key={key}
+                              type="button"
+                              aria-current={active ? "page" : undefined}
+                              onClick={() => handleNavigate(key)}
+                              className={`relative w-full text-left px-3 py-2 rounded-lg flex items-center gap-2.5 transition-colors duration-150 cursor-pointer ${
+                                active
+                                  ? "tone-brand font-bold"
+                                  : "hover:bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+                              }`}
+                            >
+                              {active && (
+                                <>
+                                  <motion.span
+                                    layoutId="sidebar-active-pill"
+                                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                                    className="absolute inset-0 rounded-lg bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/30"
+                                  />
+                                  <motion.span
+                                    layoutId="sidebar-active-bar"
+                                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                                    className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-[var(--accent-brand)]"
+                                  />
+                                </>
+                              )}
+                              <Icon
+                                className={`relative z-10 w-4 h-4 shrink-0 ${
+                                  active ? "tone-brand" : "text-[var(--text-muted)]"
+                                }`}
+                              />
+                              <span className="relative z-10 font-serif-editorial text-[13.5px] font-semibold tracking-[0.04em] truncate flex-1">
+                                {label}
+                              </span>
+                              {active && (
+                                <span
+                                  aria-hidden="true"
+                                  className="relative z-10 w-1.5 h-1.5 rounded-full bg-[var(--accent-brand)] shrink-0"
+                                />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
+              </nav>
+
+              {/* Secondary Workspace Mode & Membership Utility Card */}
+              <div className="surface-card rounded-xl p-3 space-y-2.5">
+                <div
+                  className="grid grid-cols-2 gap-1 p-1 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[11px]"
+                  role="group"
+                  aria-label="介面視角切換"
+                >
+                  <button
+                    type="button"
+                    onClick={() => handleSetWorkspaceMode("explorer")}
+                    className={`py-1.5 px-1.5 rounded-md font-semibold inline-flex items-center justify-center gap-1 cursor-pointer transition-colors ${
+                      workspaceMode === "explorer"
+                        ? "surface-card text-[var(--text-main)] border border-[var(--border-strong)]/70"
+                        : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                    title="大眾白話探索模式：直覺簡明閱讀"
+                  >
+                    <Sparkles className="w-3 h-3 tone-brand shrink-0" />
+                    白話探索
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSetWorkspaceMode("pro")}
+                    className={`py-1.5 px-1.5 rounded-md font-semibold inline-flex items-center justify-center gap-1 cursor-pointer transition-colors ${
+                      workspaceMode === "pro"
+                        ? "bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/30"
+                        : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                    title="專業命理師工作台：開啟報告匯出、工作室署名與論命備註"
+                  >
+                    <Briefcase className="w-3 h-3 shrink-0" />
+                    專業工作台
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setShowOnboardingTour(true)}
+                  className="w-full py-1.5 px-2.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11px] font-semibold text-[var(--text-main)] flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                >
+                  <Compass className="w-3.5 h-3.5 tone-brand" />
+                  <span>新手導覽・場景快導</span>
+                </button>
+
+                {tier === "free" ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowPricing(true)}
+                    className="w-full py-1.5 px-2.5 rounded-lg btn-secondary text-[11px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
+                  >
+                    <Crown className="w-3.5 h-3.5 tone-gold" />
+                    解鎖全卷會員
+                  </button>
+                ) : (
+                  <div className="text-[10.5px] text-center py-1 rounded-lg pill-jade font-bold">
+                    ✦ {tierLabel} 尊榮權限啟用中
+                  </div>
+                )}
+
+
+              </div>
+            </aside>
+
+            {/* Main Reading & Analysis Column */}
+            <main className="min-w-0 space-y-3.5 sm:space-y-5">
+              {/* Bespoke Mobile/Tablet Archival Identity Ribbon */}
+              <div className="lg:hidden w-full mobile-dossier-ribbon rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 no-print">
+                <button
+                  type="button"
+                  onClick={() => openBirthStudio("create")}
+                  className="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer group"
+                >
+                  <div
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center font-serif-editorial font-bold text-[15px] shrink-0 ${
+                      form.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
+                    }`}
+                  >
+                    {(form.name.trim() || "緣").slice(0, 1)}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className="font-serif-editorial text-[13.5px] font-bold text-[var(--text-main)] truncate">
+                        {form.name || "緣主"}
+                      </span>
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] text-[var(--text-secondary)] shrink-0">
+                        {form.gender === "male" ? "乾造" : "坤造"} · {form.targetYear}
+                      </span>
+                    </div>
+                    <div className="text-[11px] font-mono text-[var(--text-muted)] truncate mt-0.5">
+                      {form.year}/{pad2(form.month)}/{pad2(form.day)} · {form.unknownTime ? "時辰待定" : `${pad2(form.hour)}:${pad2(form.minute)}`} · {selectedCity.name.split(" ")[0]}
+                    </div>
+                  </div>
+                </button>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => openBirthStudio("saved")}
+                    className="min-h-[36px] text-[11px] px-2.5 py-1.5 rounded-xl reading-well font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95 text-[var(--text-main)]"
+                    aria-label="開啟命造收藏庫"
+                  >
+                    <Star className="w-3.5 h-3.5 tone-gold" />
+                    <span className="font-mono">{savedProfiles.length}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openBirthStudio("create")}
+                    className="min-h-[36px] text-[11.5px] px-3 py-1.5 rounded-xl btn-secondary font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95"
+                  >
+                    <SlidersHorizontal className="w-3 h-3 tone-brand" />
+                    <span>{isDefaultDemo ? "輸生辰" : "換命盤"}</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Tablet (md to lg) Horizontal Tab Strip */}
+              <nav className="hidden md:flex lg:hidden flex-wrap gap-2 no-print" aria-label="平板功能分頁">
+                {DESKTOP_TABS.map(({ key, label, icon: Icon }) => {
+                  const active = activeTab === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => handleNavigate(key)}
+                      className={`px-3 py-1.5 rounded-md text-xs font-serif-editorial font-semibold tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer ${
+                        active
+                          ? "btn-imperial"
+                          : "surface-card text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      {label}
+                    </button>
+                  );
+                })}
+              </nav>
+
+              {/* Unified Data-Driven Mobile Layer Sub-Switcher (Touch-First, Scroll-Snap Safe for 2-4 Items) */}
+              {(() => {
+                const activeGroup = findNavGroupByTab(activeTab);
+                const isWideGroup = activeGroup.items.length >= 4;
+                return (
+                  <div
+                    className={`md:hidden p-1 rounded-xl segmented-track text-[11.5px] no-print ${
+                      isWideGroup
+                        ? "flex items-center gap-1 overflow-x-auto scrollbar-none mobile-scroll-x"
+                        : activeGroup.items.length === 2
+                        ? "grid grid-cols-2 gap-1"
+                        : "grid grid-cols-3 gap-1"
+                    }`}
+                  >
+                    {activeGroup.items.map((item) => {
+                      const Icon = item.icon;
+                      const isActive = activeTab === item.key;
+                      return (
+                        <button
+                          key={item.key}
+                          type="button"
+                          aria-current={isActive ? "page" : undefined}
+                          onClick={() => handleNavigate(item.key)}
+                          className={`min-h-[40px] py-2 px-2.5 rounded-lg font-bold flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.97] transition-colors ${
+                            isWideGroup ? "shrink-0 flex-1 min-w-[84px] snap-start" : ""
+                          } ${
+                            isActive
+                              ? "btn-imperial text-[var(--btn-primary-text)]"
+                              : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                          }`}
+                        >
+                          <Icon className="w-3.5 h-3.5 shrink-0" />
+                          <span className="truncate">{item.shortLabel || item.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                );
+              })()}
+
+              {/* Interactive Song-Edition Archival Breadcrumb & Folio Stepper */}
+              <ArchivalBreadcrumb
+                activeTab={activeTab}
+                onNavigate={handleNavigate}
+                onOpenGlossary={() => setShowGlossary(true)}
+              />
+
+              {error && (
+                <div className="rounded-xl p-4 pill-cinnabar text-sm font-medium">
+                  {error}
+                </div>
+              )}
+
+              {/* Non-Blocking First-Visit Beginner Onboarding Welcome Strip */}
+              {memoryHydrated && !onboardingDismissed && activeTab === "overview" && (
+                <OnboardingWelcomeBanner
+                  isDefaultDemo={isDefaultDemo}
+                  hasSavedMemory={hasSavedMemory}
+                  profileCount={savedProfiles.length}
+                  workspaceMode={workspaceMode}
+                  onOpenBirthForm={() => openBirthStudio("create")}
+                  onOpenTour={() => setShowOnboardingTour(true)}
+                  onJumpTab={(t) => {
+                    handleDismissOnboarding(true);
+                    handleNavigate(t);
+                  }}
+                  onSetWorkspaceMode={handleSetWorkspaceMode}
+                  onDismiss={() => handleDismissOnboarding(false)}
+                />
+              )}
+
+              {/* Global Consistent Time-Precision Degradation Banner across ALL Tabs */}
+              {analysis?.meta?.unknownTimeNotice && activeTab !== "overview" && (
+                <div className="editorial-callout callout-gold text-xs flex flex-wrap items-center justify-between gap-2 no-print">
+                  <div className="leading-relaxed">
+                    <strong className="tone-gold mr-1">未知出生時辰・自動降權模式：</strong>
+                    {analysis.meta.unknownTimeNotice}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setFormExpanded(true)}
+                    className="tag-slip pill-gold text-[10.5px] font-bold cursor-pointer hover:opacity-90 shrink-0"
+                  >
+                    補填時辰提升精準度 →
+                  </button>
+                </div>
+              )}
+
+              {/* Pro Practitioner Workbench Floating Utility Bar (Only visible in Pro Mode!) */}
+              {workspaceMode === "pro" && analysis && (
+                <ProWorkbenchBar
+                  data={analysis}
+                  userName={form.name || "緣主"}
+                  tier={tier}
+                  studioSignature={studioSignature}
+                  onChangeStudioSignature={handleChangeStudioSignature}
+                  clientNote={currentClientNote}
+                  onChangeClientNote={handleChangeClientNote}
+                  onUpgradeClick={() => setShowPricing(true)}
+                />
+              )}
+
+              {/* Active Module Content with Framer Motion Spring Choreography */}
+              
+                <MotionTabStage tabKey={activeTab}>
+                <PanelErrorBoundary
+                  panelName={activeTabMeta?.label || "命盤模組"}
+                  resetKey={`${activeTab}:${analysis?.meta?.targetYear ?? ""}:${form.name}`}
+                  onFallbackAction={activeTab !== "overview" ? () => handleNavigate("overview") : undefined}
+                >
+              {activeTab === "iching" ? (
+                <IchingBaguaStudioPage
+                  onOpenLiuyao={() => handleNavigate("liuyao")}
+                  onSendToLiuyao={(coinSums, question) => {
+                    setPendingLiuyaoCast({ coinSums, question });
+                    handleNavigate("liuyao");
+                  }}
+                  pendingInspect={pendingIchingInspect}
+                  onConsumeInspect={() => setPendingIchingInspect(null)}
+                />
+              ) : activeTab === "liuyao" ? (
+                <LiuYaoPanel
+                  pendingCast={pendingLiuyaoCast}
+                  onConsumePendingCast={() => setPendingLiuyaoCast(null)}
+                  onOpenIching={(binary, movingLines, openModal) => {
+                    setPendingIchingInspect({ binary, movingLines, openModal });
+                    handleNavigate("iching");
+                  }}
+                />
+              ) : activeTab === "tarot" ? (
+                <TarotPanel
+                  natalTarot={analysis?.natalTarot}
+                  natalChart={analysis?.natalChart}
+                  targetYear={analysis?.meta.targetYear}
+                  userXiYong={analysis?.bazi.dayMaster.xiYong}
+                  onOpenNatal={() => handleNavigate("natal")}
+                  onOpenKabbalah={() => {
+                    handleNavigate("kabbalah");
+                    if (typeof window !== "undefined") {
+                      const u = new URL(window.location.href);
+                      u.searchParams.set("sub", "interactive_tree");
+                      window.history.replaceState({ tab: "kabbalah", sub: "interactive_tree" }, "", u.pathname + u.search + u.hash);
+                    }
+                  }}
+                />
+              ) : activeTab === "runes" ? (
+                <RunesPanel
+                  birthRune={analysis?.birthRune}
+                  numerology={analysis?.numerology}
+                  baziXiYong={analysis?.bazi.dayMaster.xiYong}
+                  baziWeakElements={
+                    analysis?.bazi.elements
+                      ? (["木", "火", "土", "金", "水"] as const)
+                          .filter(
+                            (el) =>
+                              (analysis.bazi.elements[el]?.count ?? 0) === 0 ||
+                              (analysis.bazi.elements[el]?.pct ?? 100) <= 12,
+                          )
+                          .sort(
+                            (a, b) =>
+                              (analysis.bazi.elements[a]?.pct ?? 0) -
+                              (analysis.bazi.elements[b]?.pct ?? 0),
+                          )
+                          .slice(0, 2)
+                      : undefined
+                  }
+                  userName={form.name.trim() || undefined}
+                />
+              ) : analysis ? (
+                <>
+                  {activeTab === "overview" && (
+                    <MasterOverviewPanel
+                      data={analysis}
+                      userName={form.name.trim() || "緣主"}
+                      tier={tier}
+                      onNavigate={handleNavigate}
+                      onOpenRunes={() => handleNavigate("runes")}
+                      onUpgradeClick={() => setShowPricing(true)}
+                      overviewGuide={
+                        SECTION_PLAIN_GUIDES.overview ? (
+                          <InfoExplainer
+                            compact
+                            label="白話導覽"
+                            title={SECTION_PLAIN_GUIDES.overview.title}
+                            summary={SECTION_PLAIN_GUIDES.overview.oneLiner}
+                            analogy={SECTION_PLAIN_GUIDES.overview.analogy}
+                            details={SECTION_PLAIN_GUIDES.overview.readingSteps}
+                            avoidPitfall={SECTION_PLAIN_GUIDES.overview.avoidPitfall}
+                            keyTerms={SECTION_PLAIN_GUIDES.overview.keyTerms}
+                            onOpenGlossary={() => setShowGlossary(true)}
+                          />
+                        ) : undefined
+                      }
+                    />
+                  )}
+                  {activeTab === "personal" && (
+                    <PersonalDossierPanel
+                      data={analysis}
+                      userName={form.name.trim() || "緣主"}
+                      tier={tier}
+                      onUpgradeClick={() => setShowPricing(true)}
+                      onNavigate={handleNavigate}
+                    />
+                  )}
+                  {activeTab === "cross" && (
+                    <CrossVerificationPanel
+                      data={analysis}
+                      tier={tier}
+                      onUpgradeClick={() => setShowPricing(true)}
+                    />
+                  )}
+                  {activeTab === "bazi" && (
+                    <BaziPanel
+                      bazi={analysis.bazi}
+                      nameology={analysis.nameology}
+                      targetYear={analysis.meta.targetYear}
+                      tier={tier}
+                      onUpgradeClick={() => setShowPricing(true)}
+                    />
+                  )}
+                  {activeTab === "ziwei" && (
+                    <ZiWeiGrid
+                      ziwei={analysis.ziwei}
+                      tier={tier}
+                      onUpgradeClick={() => setShowPricing(true)}
+                    />
+                  )}
+                  {activeTab === "natal" && (
+                    <NatalChartPanel
+                      chart={analysis.natalChart}
+                      annualProfection={analysis.annualProfection}
+                      vedicNakshatra={analysis.vedicNakshatra}
+                      onOpenTarot={() => handleNavigate("tarot")}
+                      onOpenKabbalah={() => handleNavigate("kabbalah")}
+                    />
+                  )}
+                  {activeTab === "humandesign" && <HumanDesignPanel hd={analysis.humanDesign} />}
+                  {activeTab === "kabbalah" && (
+                    <KabbalahStudioPage
+                      analysis={analysis}
+                      userName={form.name.trim() || "緣主"}
+                      englishName={form.formerName.trim() || (/[A-Za-z]{2,}/.test(form.name) ? form.name.trim() : "")}
+                      onJumpTarot={() => handleNavigate("tarot")}
+                    />
+                  )}
+                  {activeTab === "kline" && (
+                    <FortuneKLineChart
+                      data={analysis.bazi.fortuneKLine}
+                      targetYear={analysis.meta.targetYear}
+                      tier={tier}
+                      onUpgradeClick={() => setShowPricing(true)}
+                    />
+                  )}
+                  {activeTab === "timing" && (
+                    <AuspiciousTimingPage
+                      data={analysis}
+                      tier={tier}
+                      onUpgradeClick={() => setShowPricing(true)}
+                    />
+                  )}
+                  {activeTab === "compat" && (
+                    <CompatTimingPage
+                      primaryInput={currentInput}
+                      data={analysis}
+                      tier={tier}
+                      onUpgradeClick={() => setShowPricing(true)}
+                      savedProfiles={savedProfiles}
+                    />
+                  )}
+                  {activeTab === "tools" && (
+                    <CompatAndTimingPanel
+                      primaryInput={currentInput}
+                      data={analysis}
+                      tier={tier}
+                      onUpgradeClick={() => setShowPricing(true)}
+                      savedProfiles={savedProfiles}
+                    />
+                  )}
+                  {activeTab === "crystal" && (
+                    <CrystalAmuletPage
+                      userName={currentInput.name}
+                      data={analysis}
+                    />
+                  )}
+                  {activeTab === "bindrune" && (
+                    <BindruneAtelierPage
+                      userName={currentInput.name}
+                      englishName={form.formerName.trim() || (/[A-Za-z]{2,}/.test(form.name) ? form.name.trim() : "")}
+                      data={analysis}
+                    />
+                  )}
+                  {activeTab === "naming" && (
+                    <NamingStudioPage
+                      primaryInput={currentInput}
+                      data={analysis}
+                    />
+                  )}
+                </>
+              ) : (
+                <div className="space-y-4">
+                  <div className="relative antique-frame archival-corner-frame rounded-xl p-6 space-y-4 overflow-hidden">
+                    <CelestialArchivalBackdrop />
+                    <div className="relative z-10 flex items-center gap-3">
+                      <BrandEmblem size={36} variant="gold" />
+                      <div className="space-y-2 flex-1">
+                        <div className="h-4 w-48 rounded skeleton-shimmer" />
+                        <div className="h-3 w-72 max-w-full rounded skeleton-shimmer" />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+                      <div className="md:col-span-7 space-y-2.5">
+                        <div className="h-8 w-3/4 rounded-lg skeleton-shimmer" />
+                        <div className="h-16 w-full rounded-xl skeleton-shimmer" />
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                          <div className="h-14 rounded-xl skeleton-shimmer" />
+                          <div className="h-14 rounded-xl skeleton-shimmer" />
+                          <div className="h-14 rounded-xl skeleton-shimmer" />
+                          <div className="h-14 rounded-xl skeleton-shimmer" />
+                        </div>
+                      </div>
+                      <div className="md:col-span-5 h-56 rounded-2xl skeleton-shimmer" />
+                    </div>
+                    <div className="text-center text-xs text-[var(--text-muted)] font-serif-editorial tracking-widest pt-1">
+                      ✦ 正在同步推演東西十脈命盤、6×10 共振熱力矩陣與六維盤勢雷達...
+                    </div>
+                  </div>
+                </div>
+              )}
+                <RelatedModulesStrip activeTab={activeTab} onNavigate={handleNavigate} />
+                </PanelErrorBoundary>
+                </MotionTabStage>
+
+              {/* Low-Intrusion Brand Story Showcase: Free/Unsubscribed Users on Overview Only */}
+              {tier === "free" && activeTab === "overview" && !brandShowcaseDismissed && (
+                <BrandShowcaseSection
+                  onOpenBrandModal={() => setLegalTab("brand")}
+                  onOpenGlossary={() => setShowGlossary(true)}
+                  onOpenPricing={() => setShowPricing(true)}
+                  onDismiss={() => {
+                    setBrandShowcaseDismissed(true);
+                    try {
+                      localStorage.setItem("genshu_brand_showcase_dismissed_v1", "1");
+                    } catch {
+                      // ignore storage quota errors
+                    }
+                  }}
+                />
+              )}
+
+              {/* Archival Colophon & Commercial Trust Footer */}
+              <footer className="pt-5 border-t border-[var(--border-subtle)] mt-8 text-[11.5px] text-[var(--text-muted)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <BrandEmblem size={22} variant="seal" className="rounded-md" />
+                  <span className="font-mono text-[10.5px] font-bold tracking-[0.2em] tone-gold">
+                    GENSHU
+                  </span>
+                  <span className="opacity-40">·</span>
+                  <span className="font-serif-editorial font-bold text-[var(--text-main)] tracking-wider">
+                    天機玄樞
+                  </span>
+                  <span className="opacity-40">·</span>
+                  <span className="inline-flex items-center gap-1">
+                    <ShieldCheck className="w-3.5 h-3.5 tone-jade shrink-0" />
+                    本機隱私排盤・不構成醫療法律投資建議
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setLegalTab("privacy")}
+                    className="tone-gold font-semibold hover:underline cursor-pointer no-print"
+                  >
+                    （詳情）
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 shrink-0 no-print">
+                  <button
+                    type="button"
+                    onClick={() => setShowOnboardingTour(true)}
+                    className="hover:text-[var(--accent-gold)] cursor-pointer font-semibold tone-indigo"
+                  >
+                    新手導覽
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLegalTab("brand")}
+                    className="hover:text-[var(--accent-gold)] cursor-pointer font-semibold text-[var(--text-main)]"
+                  >
+                    關於我們
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLegalTab("faq")}
+                    className="hover:text-[var(--accent-gold)] cursor-pointer"
+                  >
+                    FAQ
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLegalTab("privacy")}
+                    className="hover:text-[var(--accent-gold)] cursor-pointer"
+                  >
+                    隱私政策
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLegalTab("terms")}
+                    className="hover:text-[var(--accent-gold)] cursor-pointer"
+                  >
+                    服務條款
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowGlossary(true)}
+                    className="hover:text-[var(--accent-gold)] cursor-pointer"
+                  >
+                    典籍百科
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowPricing(true)}
+                    className="hover:underline cursor-pointer font-bold tone-cinnabar"
+                  >
+                    會員方案
+                  </button>
+                </div>
+              </footer>
+            </main>
+          </div>
+        </div>
+
+        {/* Mobile Native-Style Fixed Bottom App Bar */}
+        <MobileBackToTopButton />
+
+        <MobileBottomNav
+          activeTab={activeTab}
+          onChange={handleNavigate}
+          onOpenTour={() => setShowOnboardingTour(true)}
+          onOpenGlossary={() => setShowGlossary(true)}
+          onToggleTheme={handleToggleTheme}
+          isYin={inkNightMode}
+        />
+
+        {/* Modals (Radix UI Dialog + Unified Popups) */}
+        <AppDialog
+          open={formExpanded}
+          onOpenChange={setFormExpanded}
+          title="生辰命造工坊與收藏管理"
+          description="支援陽曆／農曆自動換算、真太陽時校正、親友分類收藏與一鍵換盤"
+          icon={<SlidersHorizontal className="w-4 h-4" />}
+          maxWidthClass="sm:max-w-3xl"
+          contentClassName="max-h-[90dvh]"
+          bodyClassName="overflow-y-auto flex-1 overscroll-contain !pb-0"
+        >
+          <BirthProfileForm
+            state={form}
+            onChange={handlePatchForm}
+            onSubmit={handleSubmit}
+            onSaveProfile={handleSaveProfile}
+            savedProfiles={savedProfiles}
+            onLoadProfile={handleLoadProfile}
+            onEditProfile={handleEditProfileInForm}
+            onUpdateProfile={handleUpdateProfile}
+            onDeleteProfile={handleDeleteProfile}
+            onTogglePinProfile={handleTogglePinProfile}
+            onClearMemory={handleClearMemory}
+            onVaultImported={handleVaultImported}
+            hasSavedMemory={hasSavedMemory}
+            loading={loading}
+            initialTab={birthStudioTab}
+            isUnlimitedProfiles={hasFeatureAccess(tier, "unlimited_profiles")}
+            maxProfilesCap={hasFeatureAccess(tier, "unlimited_profiles") ? 30 : 2}
+            onUpgradeClick={() => {
+              setFormExpanded(false);
+              setShowPricing(true);
+            }}
+          />
+        </AppDialog>
+        <OnboardingTourDialog
+          open={showOnboardingTour}
+          onOpenChange={setShowOnboardingTour}
+          onOpenBirthForm={() => openBirthStudio("create")}
+          onJumpTab={handleNavigate}
+          onOpenGlossary={() => setShowGlossary(true)}
+          onComplete={() => handleDismissOnboarding(true)}
+        />
+        {showGlossary && (
+          <GlossaryModal open={showGlossary} onClose={() => setShowGlossary(false)} />
+        )}
+        {showPricing && (
+          <PricingModal
+            open={showPricing}
+            currentTier={tier}
+            onSelectTier={handleSelectTier}
+            onClose={() => setShowPricing(false)}
+          />
+        )}
+        {legalTab !== null && (
+          <CommercialInfoModal
+            open={legalTab !== null}
+            initialTab={legalTab || "faq"}
+            onClose={() => setLegalTab(null)}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
