@@ -569,6 +569,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           analysis={analysis}
           onEnterLab={() => handleSelectTab("pulse")}
           onEnterTheory={() => handleSelectTab("theory")}
+          onSelectPillar={(tab) => handleSelectTab(tab)}
         />
       )}
 
