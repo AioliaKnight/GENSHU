@@ -141,7 +141,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
         key: "iching",
         label: "易經六爻",
         shortLabel: "易經",
-        desc: "京房六爻・大六壬・梅花易數・64 卦全典與八卦羅盤",
+        desc: "京房六爻・河洛理數・大六壬・梅花易數・64 卦全典",
         icon: Compass,
       },
     ],

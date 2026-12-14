@@ -1248,4 +1248,34 @@ export async function run(ctx) {
       assert.ok(Boolean(resolveTermExplainEntry(alias)), `TermExplain MUST resolve ShenSha alias '${alias}'`);
     }
   });
+
+  await test("63. Heluo Lishu (河洛理數) Classical Canon DB, Xiantian/Houtian Hexagram & 12-Step Dayun Engine", async () => {
+    const { calculateBazi } = await import("@/lib/engines/baziEngine");
+    const { calculateHeluoLishu } = await import("@/lib/engines/heluoLishuEngine");
+    const { HELUO_CANON_RULES } = await import("@/lib/data/heluoLishuCanonDB");
+    const { searchUnifiedKnowledge } = await import("@/lib/data/unifiedKnowledgeRegistry");
+
+    assert.ok(HELUO_CANON_RULES.length >= 9, "HELUO_CANON_RULES must contain full classical derivation rules");
+    const bazi = calculateBazi({
+      birthDate: "1981-02-21",
+      birthTime: "18:00",
+      gender: "female",
+      city: "台北",
+      longitude: 121.5654,
+      latitude: 25.033,
+      targetYear: 2026,
+    });
+    const res = calculateHeluoLishu(bazi, "female", 1981, 2026);
+    assert.ok(res.heavenSum > 0 && res.earthSum > 0, "Heaven & Earth sums must be positive");
+    assert.ok(res.heavenReduced >= 1 && res.heavenReduced <= 9, "Heaven reduced number must be 1..9");
+    assert.ok(res.earthReduced >= 1 && res.earthReduced <= 9, "Earth reduced number must be 1..9");
+    assert.ok(res.yuanTangLine >= 1 && res.yuanTangLine <= 6, "YuanTang line must be 1..6");
+    assert.ok(res.houtianYuanTangLine >= 1 && res.houtianYuanTangLine <= 6, "Houtian YuanTang line must be 1..6");
+    assert.equal(res.dayunTimeline.length, 12, "Heluo Dayun timeline must cover 6 Xiantian + 6 Houtian steps");
+    assert.ok(res.xiantianSpanYears >= 36 && res.xiantianSpanYears <= 54, "Xiantian span must be 36..54 years");
+    assert.ok(res.currentDayun.isCurrent, "Current targetYear must map to an active Dayun step");
+
+    const kbHits = searchUnifiedKnowledge("河洛理數", 10);
+    assert.ok(kbHits.some((h) => h.id.startsWith("heluo-")), "⌘K search must index Heluo Lishu classical rules");
+  });
 }

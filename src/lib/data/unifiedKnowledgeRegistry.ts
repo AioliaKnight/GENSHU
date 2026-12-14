@@ -27,6 +27,7 @@ import {
   VEDIC_NAKSHATRAS_27_DB,
 } from "./fengShuiAndCyclesDB";
 import { ICHING_64_DB } from "./iching64Hexagrams";
+import { HELUO_CANON_RULES } from "./heluoLishuCanonDB";
 import {
   FOUR_WORLDS,
   KABBALAH_22_PATHS,
@@ -905,6 +906,28 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         subtitle: `${p.astroAttribution} · ${p.wisdomTitle}`,
         snippet: `${p.keyPhrase} ▸ ${p.affirmation}`,
         targetTab: "tarot78",
+      });
+    }
+  }
+
+  for (const h of HELUO_CANON_RULES) {
+    if (
+      h.title.includes(q) ||
+      h.chapter.includes(q) ||
+      h.classicalQuote.includes(q) ||
+      h.plainMeaning.includes(q) ||
+      q.includes("河洛") ||
+      q.includes("元堂") ||
+      q.includes("後天卦") ||
+      q.includes("先天卦")
+    ) {
+      hits.push({
+        id: h.id,
+        source: `《河洛理數》· ${h.chapter}`,
+        title: h.title,
+        subtitle: h.classicalQuote,
+        snippet: h.plainMeaning,
+        targetTab: "iching",
       });
     }
   }

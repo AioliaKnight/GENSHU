@@ -38,8 +38,10 @@ import {
   BaguaCompassSvg,
   type BaguaArrangement,
 } from "@/components/panels/iching/BaguaCompassSvg";
+import type { UnifiedAnalysisResponse } from "@/lib/types";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { LiuYaoPanel, type LiuYaoHandoffPayload } from "@/components/panels/LiuYaoPanel";
+import { HeluoLishuStudioTab } from "@/components/panels/iching/HeluoLishuStudioTab";
 import {
   ArrowRight,
   BookmarkPlus,
@@ -58,7 +60,7 @@ import {
   Trash2,
 } from "lucide-react";
 
-export type IchingStudioTab = "liuyao" | "meihua" | "hexagrams" | "bagua";
+export type IchingStudioTab = "liuyao" | "heluo" | "meihua" | "hexagrams" | "bagua";
 
 const ICHING_TAB_GUIDES: Record<
   IchingStudioTab,
@@ -76,6 +78,13 @@ const ICHING_TAB_GUIDES: Record<
     bestFor: "針對單一明確問題（投資進場、轉職、談判、感情走向）判斷具體成敗與時間點。",
     method: "以銅錢、數字或時間起卦，排定八宮、世應、六親、六神、月日旺衰與《增刪卜易》16 條實戰法則，並可切換大六壬三傳十二將。",
     difference: "最偏實戰吉凶與應期精算，不單看卦辭字面，重點在六親生剋與動變力量。",
+  },
+  heluo: {
+    title: "河洛理數・命卦",
+    shortSub: "八字轉卦・先後天大運",
+    bestFor: "依出生四柱天干地支換算「先天命卦、元堂爻、後天命卦」，鳥瞰前半生與後半生 12 步大運軌跡。",
+    method: "以宋代陳摶、邵雍《河洛理數》起例：天干配洛書數、地支配河圖生成數，滿 25/30 遞減與三元五數寄宮定先天卦，安元堂爻後翻出後天卦，並以陽爻管 9 年、陰爻管 6 年推演歲運。",
+    difference: "銜接八字四柱與《周易》64 卦的本命長線推命法，適合看人生上下半場結構轉折。",
   },
   meihua: {
     title: "梅花易數・體用",
@@ -227,6 +236,8 @@ const MEIHUA_SAMPLE_QUESTIONS = [
 const MEIHUA_HISTORY_STORAGE_KEY = "mingli_meihua_history_v1";
 
 export interface IchingBaguaStudioPageProps {
+  analysis?: UnifiedAnalysisResponse | null;
+  userGender?: "male" | "female";
   initialTab?: IchingStudioTab;
   onOpenLiuyao?: () => void;
   onSendToLiuyao?: (coinSums: (6 | 7 | 8 | 9)[], question?: string) => void;
@@ -237,6 +248,8 @@ export interface IchingBaguaStudioPageProps {
 }
 
 export function IchingBaguaStudioPage({
+  analysis,
+  userGender = "male",
   initialTab = "liuyao",
   onOpenLiuyao,
   onSendToLiuyao,
@@ -246,7 +259,7 @@ export function IchingBaguaStudioPage({
   onConsumePendingLiuyaoCast,
 }: IchingBaguaStudioPageProps) {
   const [activeTab, setActiveTabState] = useState<IchingStudioTab>(() =>
-    readUrlSubTab(["liuyao", "meihua", "hexagrams", "bagua"] as const, initialTab)
+    readUrlSubTab(["liuyao", "heluo", "meihua", "hexagrams", "bagua"] as const, initialTab)
   );
   const [showMethodCompare, setShowMethodCompare] = useState(false);
   const [localLiuyaoCast, setLocalLiuyaoCast] = useState<LiuYaoHandoffPayload | null>(null);
@@ -550,7 +563,7 @@ export function IchingBaguaStudioPage({
                 周易占卜與六爻專館
               </span>
               <span className="text-[11px] text-[var(--text-muted)]">
-                六爻納甲 · 大六壬 · 梅花易數 · 64 卦全典 · 八卦羅盤
+                六爻納甲 · 河洛理數 · 大六壬 · 梅花易數 · 64 卦全典 · 八卦羅盤
               </span>
             </div>
             <h2 className="type-heading text-lg sm:text-xl text-[var(--text-main)]">
@@ -575,15 +588,16 @@ export function IchingBaguaStudioPage({
           </div>
         </div>
 
-        {/* 4 Intent-Driven Zero-Overlap Studio Tabs */}
+        {/* 5 Intent-Driven Zero-Overlap Studio Tabs */}
         <div
-          className="grid grid-cols-2 lg:grid-cols-4 gap-1.5 p-1 rounded-xl segmented-track text-xs"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5 p-1 rounded-xl segmented-track text-xs"
           role="tablist"
           aria-label="周易占卜與六爻專館分頁"
         >
           {(
             [
               ["liuyao", "京房六爻・大六壬", "問具體事・成敗應期", Coins],
+              ["heluo", "河洛理數・命卦", "八字轉卦・先後天大運", Layers],
               ["meihua", "梅花易數・體用", "靈感起卦・快速看勢", Sparkles],
               ["hexagrams", "64 卦全典・變爻", "原典白話・朱熹變爻", BookOpen],
               ["bagua", "先後天八卦羅盤", "基礎意象・手動組卦", Compass],
@@ -638,7 +652,7 @@ export function IchingBaguaStudioPage({
               onClick={() => setShowMethodCompare((v) => !v)}
               className="btn-ghost-utility rounded-lg px-2.5 py-1 text-[11px] font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer"
             >
-              <span>{showMethodCompare ? "收合四法對照" : "怎麼選？四法對照"}</span>
+              <span>{showMethodCompare ? "收合五法對照" : "怎麼選？五法對照"}</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform ${
                   showMethodCompare ? "rotate-180" : ""
@@ -648,8 +662,8 @@ export function IchingBaguaStudioPage({
           </div>
 
           {showMethodCompare && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-2 border-t border-[var(--border-subtle)]">
-              {(["liuyao", "meihua", "hexagrams", "bagua"] as const).map((tabKey) => {
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 pt-2 border-t border-[var(--border-subtle)]">
+              {(["liuyao", "heluo", "meihua", "hexagrams", "bagua"] as const).map((tabKey) => {
                 const g = ICHING_TAB_GUIDES[tabKey];
                 const isCurrent = activeTab === tabKey;
                 return (
@@ -699,6 +713,15 @@ export function IchingBaguaStudioPage({
             onOpenIching={handleOpenHexagramFromLiuyao}
           />
         </div>
+      )}
+
+      {/* TAB 0.5: Heluo Lishu (河洛理數) Natal Xiantian / Houtian Hexagram & Dayun */}
+      {activeTab === "heluo" && (
+        <HeluoLishuStudioTab
+          analysis={analysis}
+          userGender={userGender}
+          onInspectHexagram={(kw) => openHexagramModal(kw, { resetMoving: true })}
+        />
       )}
 
       {/* TAB 1: Interactive Xiantian / Houtian Bagua Compass + Live Trigram Combiner */}

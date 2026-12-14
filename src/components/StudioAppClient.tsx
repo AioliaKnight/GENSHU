@@ -1258,6 +1258,8 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                 >
               {activeTab === "iching" || activeTab === "liuyao" ? (
                 <IchingBaguaStudioPage
+                  analysis={analysis}
+                  userGender={form.gender}
                   initialTab={activeTab === "liuyao" ? "liuyao" : "bagua"}
                   pendingInspect={pendingIchingInspect}
                   onConsumeInspect={() => setPendingIchingInspect(null)}
