@@ -25,7 +25,6 @@ import {
   computeSixDimKeystoneNetwork,
   createEmptyBanditState,
   detectLifeRegimeChangepoints,
-  NS_CM_V8_ENGINE_VERSION,
   recommendContextualBanditAction,
   recordBanditFeedback,
   type BanditArmId,
@@ -244,10 +243,10 @@ export function NsCmV8IntelligenceCard({
     label: string;
     icon: React.ComponentType<{ className?: string }>;
   }> = [
-    { id: "conformal", label: "保形信賴區間", icon: ShieldCheck },
-    { id: "changepoint", label: "線上相變偵測", icon: TrendingUp },
-    { id: "bandit", label: "個人化行動推薦", icon: Sparkles },
-    { id: "network", label: "6D 樞紐網路", icon: Network },
+    { id: "conformal", label: "安全誤差範圍", icon: ShieldCheck },
+    { id: "changepoint", label: "近期狀態轉折", icon: TrendingUp },
+    { id: "bandit", label: "今日行動推薦", icon: Sparkles },
+    { id: "network", label: "六大特質連動圖", icon: Network },
   ];
 
   return (
@@ -259,7 +258,7 @@ export function NsCmV8IntelligenceCard({
       <div className="space-y-3">
         <div>
           <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
-            06 · NS-CM v8.0 DECISION INTELLIGENCE
+            06 · 個人誤差護欄與行動推薦
           </p>
           <h2 className="text-lg sm:text-xl font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
             <GitFork className="w-4 h-4 text-[var(--accent-brand)]" />
@@ -297,25 +296,24 @@ export function NsCmV8IntelligenceCard({
         {/* Row 2: Static semantic highlight pills */}
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="tier-tag-static pill-brand font-medium">
-            {conformal.targetCoveragePct}% 保形區間 [{conformal.lowerBound}, {conformal.upperBound}]
+            {conformal.targetCoveragePct}% 穩定預測區間 [{conformal.lowerBound}, {conformal.upperBound}]
           </span>
           <span className="tier-tag-static pill-gold font-medium">
-            樞紐軸：{network.keystoneNode.label}（EI {network.keystoneNode.expectedInfluence >= 0 ? "+" : ""}
-            {network.keystoneNode.expectedInfluence.toFixed(2)}）
+            關鍵帶動項：{network.keystoneNode.label}
           </span>
           <span className="tier-tag-static">
-            情境視窗：{bandit.contextLabel}
+            目前步調：{bandit.contextLabel}
           </span>
           <span className="tier-tag-static">
-            {changepoint.emaShiftDetected ? `相變拐點 ${changepoint.emaShiftDateKey}` : "節律穩態監測中"}
+            {changepoint.emaShiftDetected ? `近況轉折 ${changepoint.emaShiftDateKey}` : "節律平穩追蹤中"}
           </span>
         </div>
 
         {/* Row 3: Internal metadata / colophon */}
         <div className="flex flex-wrap items-center gap-3 text-[11px] text-[var(--text-muted)]">
-          <span className="tier-meta-item">{NS_CM_V8_ENGINE_VERSION}</span>
+          <span className="tier-meta-item">純本機運算</span>
           <span className="tier-meta-item">
-            MAPIE ACI · river Page-Hinkley · MABWiser UCB1 · bootnet EI（Clean-Room MIT）
+            隨你的每日打卡即時學習與校準
           </span>
         </div>
       </div>
@@ -326,7 +324,7 @@ export function NsCmV8IntelligenceCard({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
             <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
               <div className="text-[11px] text-[var(--text-muted)]">
-                {conformal.targetCoveragePct}% 有限樣本保形信賴帶
+                {conformal.targetCoveragePct}% 安全預測範圍
               </div>
               <div className="text-xl font-mono font-bold text-[var(--accent-brand)] mt-1">
                 [{conformal.lowerBound}, {conformal.upperBound}]
@@ -337,22 +335,22 @@ export function NsCmV8IntelligenceCard({
             </div>
 
             <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
-              <div className="text-[11px] text-[var(--text-muted)]">ACI 動態誤差水位與覆蓋率</div>
+              <div className="text-[11px] text-[var(--text-muted)]">近期預測準確表現</div>
               <div className="text-xl font-mono font-bold text-[var(--text-main)] mt-1">
-                {conformal.empiricalCoveragePct !== null ? `${conformal.empiricalCoveragePct}%` : "先驗暖機中"}
+                {conformal.empiricalCoveragePct !== null ? `${conformal.empiricalCoveragePct}%` : "累積樣本暖機中"}
               </div>
               <div className="text-xs text-[var(--text-muted)] mt-1">
-                有效 α_t = {conformal.effectiveAlpha} · 校準樣本 {conformal.calibrationCount} 筆
+                已驗證樣本 {conformal.calibrationCount} 筆
               </div>
             </div>
 
             <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
-              <div className="text-[11px] text-[var(--text-muted)]">序列可交換性診斷（{conformal.ruleCode}）</div>
+              <div className="text-[11px] text-[var(--text-muted)]">趨勢穩定度判斷</div>
               <div className="text-base font-serif font-bold text-[var(--accent-gold)] mt-1.5">
                 {conformal.statusLabel}
               </div>
               <div className="text-xs text-[var(--text-muted)] mt-1">
-                無須假設常態分佈，遇飄移自動展寬護欄
+                當近期波動變大時，系統會自動把安全範圍放寬
               </div>
             </div>
           </div>
@@ -362,7 +360,7 @@ export function NsCmV8IntelligenceCard({
             <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
               <span>0（低谷基準）</span>
               <span className="font-semibold text-[var(--text-main)]">
-                活盤綜合軌跡保形區間示意
+                活盤整體趨勢安全區間示意
               </span>
               <span>100（高峰基準）</span>
             </div>
@@ -399,7 +397,7 @@ export function NsCmV8IntelligenceCard({
               <Activity className="w-4 h-4 text-[var(--accent-brand)] shrink-0" />
               <span className="font-semibold">{changepoint.regimeVerdict}</span>
               <span className="text-[var(--text-muted)]">
-                （Page-Hinkley = {changepoint.pageHinkleyStat} · ADWIN Δ = {changepoint.adwinDelta}）
+                
               </span>
             </div>
             <button
@@ -407,7 +405,7 @@ export function NsCmV8IntelligenceCard({
               onClick={() => setUseDemoShift((v) => !v)}
               className="rounded-full border border-[var(--border-strong)] px-3 py-1 text-[11px] font-semibold text-[var(--accent-brand)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
             >
-              {useDemoShift ? "切回我的真實脈搏紀錄" : "載入 7 日相變模擬序列"}
+              {useDemoShift ? "切回我的真實脈搏紀錄" : "載入 7 日轉折模擬"}
             </button>
           </div>
 
@@ -417,11 +415,11 @@ export function NsCmV8IntelligenceCard({
 
           <div className="space-y-2">
             <div className="text-xs font-semibold text-[var(--text-main)]">
-              十年大運 × 人生曲線結構轉折對照（{changepoint.ruleCode}）
+              十年大運 × 人生曲線轉折點對照
             </div>
             {changepoint.lifeLineShifts.length === 0 ? (
               <div className="rounded-xl border border-dashed border-[var(--border-strong)] px-4 py-4 text-xs text-[var(--text-muted)]">
-                目前人生曲線各年齡節點坡度平緩，尚無劇烈相變拐點。
+                目前人生曲線各年齡節點起伏平緩，尚無劇烈轉折。
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -499,7 +497,7 @@ export function NsCmV8IntelligenceCard({
                       </span>
                     )}
                     <span className="text-[11px] text-[var(--text-muted)]">
-                      {arm.durationTag} · 後驗有效率 {arm.posteriorSuccessPct}% · UCB {arm.ucbScore.toFixed(2)}
+                      {arm.durationTag} · 過往實測有感率 {arm.posteriorSuccessPct}%
                     </span>
                   </div>
                   <p className="text-xs text-[var(--text-muted)] leading-relaxed">
@@ -539,11 +537,11 @@ export function NsCmV8IntelligenceCard({
             <div className="mt-2 flex items-center justify-center gap-4 text-[11px] text-[var(--text-muted)]">
               <span className="inline-flex items-center gap-1.5">
                 <span className="inline-block w-4 h-0.5 bg-[var(--accent-brand)]" />
-                正向協同邊
+                互相帶動項
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="inline-block w-4 h-0.5 border-t-2 border-dashed border-[var(--accent-gold)]" />
-                結構拉扯邊
+                互相拉扯項
               </span>
             </div>
           </div>
@@ -580,9 +578,8 @@ export function NsCmV8IntelligenceCard({
 
             {network.bottleneckEdge && (
               <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3.5 py-2.5 text-xs text-[var(--text-muted)]">
-                <strong className="text-[var(--accent-gold)]">主要拉扯瓶頸邊：</strong>
-                {network.bottleneckEdge.sourceLabel} ↔ {network.bottleneckEdge.targetLabel}（偏相關{" "}
-                {network.bottleneckEdge.weight.toFixed(2)}）— 網路密度 {network.networkDensityPct}%（{network.ruleCode}）
+                <strong className="text-[var(--accent-gold)]">主要拉扯消耗點：</strong>
+                {network.bottleneckEdge.sourceLabel} ↔ {network.bottleneckEdge.targetLabel} — 整體連動緊密度 {network.networkDensityPct}%
               </div>
             )}
           </div>

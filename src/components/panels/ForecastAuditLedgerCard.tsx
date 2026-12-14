@@ -92,13 +92,13 @@ export function ForecastAuditLedgerCard({
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <ClipboardCheck className="h-4 w-4" />
-            <span>NS-CM v7.0・凍結預言驗證帳本（可證偽 Brier Score 盲測）</span>
+            <span>月度趨勢封存與回顧帳本</span>
           </div>
           <h3 className="font-serif text-lg sm:text-xl font-bold text-[var(--text-main)]">
             先封存預測、月底再打分：用科學數據檢驗模型對你有多準
           </h3>
           <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-            避免「事後諸葛」與巴納姆效應：點下封存後，系統會替 {monthKey} 的 3 條具體趨勢預測壓上時間戳指紋；月底回來回填真實結果，即自動算出 Brier 校準準確度。
+            避免「事後諸葛」與巴納姆效應：點下封存後，系統會替 {monthKey} 的 3 條具體趨勢預測壓上時間戳指紋；月底回來回填真實結果，就會自動算出這個月的預測準確度。
           </p>
         </div>
 
@@ -130,7 +130,7 @@ export function ForecastAuditLedgerCard({
         </div>
         <div className="flex items-center gap-3 shrink-0 font-mono">
           <div className="text-right">
-            <div className="text-[10px] text-[var(--text-muted)]">Brier 誤差</div>
+            <div className="text-[10px] text-[var(--text-muted)]">預測誤差值</div>
             <div className="text-sm font-bold text-[var(--accent-brand)]">
               {calibration.brierScore !== null ? calibration.brierScore.toFixed(3) : "—"}
             </div>
@@ -156,7 +156,7 @@ export function ForecastAuditLedgerCard({
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2 text-[11px]">
                 <span className="font-mono font-bold px-2 py-0.5 rounded-md bg-black/[0.04] text-[var(--accent-brand)]">
-                  {item.ruleCode}
+                  趨勢驗證
                 </span>
                 <span className="font-mono font-semibold text-[var(--accent-gold)]">
                   預測機率 {Math.round(item.predictedProb * 100)}%

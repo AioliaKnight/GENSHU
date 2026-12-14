@@ -48,29 +48,29 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
   {
     tab: "pulse",
     pillarCode: "01",
-    title: "每日 15 秒脈搏館",
-    shortLabel: "每日脈搏",
-    subtitle: "每天花 15 秒教系統認識真實的你，並用月底實測檢驗準度",
+    title: "今日打卡",
+    shortLabel: "今日打卡",
+    subtitle: "每天花 15 秒紀錄近況，讓系統越來越懂你、月底也能對帳驗證",
     modules: [
       {
         id: "daily-ema",
         anchorId: "lab-mod-daily-ema",
-        shortLabel: "IRT 每日脈搏",
-        title: "IRT 智慧挑題・15 秒微校準與 PWA 提醒",
+        shortLabel: "今日 15 秒打卡",
+        title: "每日 15 秒一題微校準與提醒",
         badge: "v8.9",
       },
       {
         id: "solar-pixels",
         anchorId: "lab-mod-solar-pixels",
-        shortLabel: "節氣像素與半衰期",
-        title: "24 節氣 28 天像素牆 × 情緒慣性半衰期",
+        shortLabel: "節氣能量牆",
+        title: "24 節氣 28 天能量牆 × 情緒回彈速度",
         badge: "v8.8",
       },
       {
         id: "forecast-ledger",
         anchorId: "lab-mod-forecast-ledger",
-        shortLabel: "凍結預言帳本",
-        title: "凍結預言驗證帳本（FNV-1a × Brier Score）",
+        shortLabel: "月度預測驗證",
+        title: "月度趨勢封存與實測對帳本",
         badge: "v8.9",
       },
     ],
@@ -78,29 +78,29 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
   {
     tab: "checkup",
     pillarCode: "02",
-    title: "身心體檢與氣色館",
-    shortLabel: "體檢與氣色",
-    subtitle: "先確認生時靠不靠譜，再用氣色心跳與 30 秒快篩看穿有沒有硬撐",
+    title: "身心與氣色",
+    shortLabel: "身心氣色",
+    subtitle: "先確認出生時辰穩不穩，再用氣色與 30 秒快篩看穿有沒有硬撐",
     modules: [
       {
         id: "birth-sens",
         anchorId: "lab-mod-birth-sens",
         shortLabel: "生時安全體檢",
-        title: "生時誤差微擾掃描（±Δt 不變性檢驗）",
+        title: "出生時辰誤差安全體檢",
         badge: "v8.4",
       },
       {
         id: "bazi-flow",
         anchorId: "lab-mod-bazi-flow",
         shortLabel: "五行流通與用神",
-        title: "八字動態五行流通餘氣 × 四層用神處方",
+        title: "八字五行流通與日常補運建議",
         badge: "v8.4",
       },
       {
         id: "ziwei-ds",
         anchorId: "lab-mod-ziwei-ds",
         shortLabel: "紫微飛星與衝突",
-        title: "紫微 12 宮飛星壓力鏈 × 十脈衝突天氣",
+        title: "紫微 12 宮壓力走向 × 綜合狀態天氣",
         badge: "v8.4",
       },
       {
@@ -114,7 +114,7 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
         id: "facial-scan",
         anchorId: "lab-mod-facial-scan",
         shortLabel: "氣色神韻與心跳",
-        title: "外在氣場濾鏡 × 眉眼疲勞 × 20 秒非接觸心跳呼吸",
+        title: "鏡頭氣色神韻 × 眉眼疲勞 × 20 秒呼吸心跳",
         badge: "v10",
       },
     ],
@@ -122,50 +122,50 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
   {
     tab: "explore",
     pillarCode: "03",
-    title: "人生沙盤與轉折館",
-    shortLabel: "人生決策艙",
-    subtitle: "往哪走最順？對照大運曲線、換城市土壤與三條平行路線",
+    title: "人生路線",
+    shortLabel: "人生路線",
+    subtitle: "往哪走最順？對照十年大運、理想城市與三條平行選擇",
     modules: [
       {
         id: "lifeline",
         anchorId: "lab-mod-lifeline",
         shortLabel: "手繪人生曲線",
-        title: "手繪人生起伏曲線 × 十年大運疊合（Pearson r）",
+        title: "手繪人生起伏曲線 × 十年大運對照",
         badge: "v8.8",
       },
       {
         id: "active-inference",
         anchorId: "lab-mod-active-inference",
         shortLabel: "主動推論指南針",
-        title: "主動推論探索／收割配比 × 反事實因果反駁",
+        title: "現在該衝刺還是守成？行動指南針",
         badge: "v8.9",
       },
       {
         id: "worldline",
         anchorId: "lab-mod-worldline",
         shortLabel: "平行世界線模擬",
-        title: "貝氏世界線分支模擬器（3 條平行策略）",
+        title: "平行路線模擬器（3 種策略比較）",
         badge: "v8.6",
       },
       {
         id: "culture",
         anchorId: "lab-mod-culture",
         shortLabel: "全球宜居文化",
-        title: "跨文化人類學 × 12 城市與職場土壤配對",
+        title: "12 城市生活氛圍與職場環境配對",
         badge: "v8.6",
       },
       {
         id: "stage-wuyun",
         anchorId: "lab-mod-stage-wuyun",
         shortLabel: "生命階段與五運六氣",
-        title: "英雄旅程道德羅盤 × 五運六氣古典節律",
+        title: "生命階段定位 × 古典五運六氣節律",
         badge: "v8.9",
       },
       {
         id: "rectification",
         anchorId: "lab-mod-rectification",
         shortLabel: "過往大事定盤",
-        title: "過往大事貝氏定盤（反推最吻合時辰）",
+        title: "用過往大事反推最吻合的出生時辰",
         badge: "v8.6",
       },
     ],
@@ -173,50 +173,57 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
   {
     tab: "radar",
     pillarCode: "04",
-    title: "活盤導航總控台",
-    shortLabel: "活盤總控",
-    subtitle: "誤差範圍有多大？哪個習慣最關鍵？今天只做哪一件事？",
+    title: "專屬導航",
+    shortLabel: "專屬導航",
+    subtitle: "看看你的六大特質變化、誤差範圍，以及今天最值得做的小事",
     modules: [
+      {
+        id: "metaphysical-core",
+        anchorId: "lab-mod-metaphysical-core",
+        shortLabel: "命理本體活盤",
+        title: "實測五行氣機 × 十神張力 × 用神動態切換",
+        badge: "核心",
+      },
       {
         id: "radar-6d",
         anchorId: "lab-mod-radar-6d",
-        shortLabel: "6D 先驗/後驗雷達",
-        title: "先天十脈先驗 vs. 貝氏活盤 6D 雙雷達",
+        shortLabel: "6D 性格對比圖",
+        title: "先天命盤 vs. 現在的你：6D 雙雷達",
         badge: "v8.3",
       },
       {
         id: "cat-ecrr",
         anchorId: "lab-mod-cat-ecrr",
-        shortLabel: "CAT 測評與依附",
-        title: "先驗驅動 IRT/CAT 測評 × ECR-R 成人依附",
+        shortLabel: "深層互動測評",
+        title: "精選特質題庫 × 親密關係安全感測評",
         badge: "v8.3",
       },
       {
         id: "cosinor",
         anchorId: "lab-mod-cosinor",
-        shortLabel: "里程碑與 Cosinor",
-        title: "人生里程碑日誌 × Cosinor 七日節律擬合",
+        shortLabel: "七日節律曲線",
+        title: "生活里程碑紀錄 × 七日精力起伏曲線",
         badge: "v8.3",
       },
       {
         id: "scm",
         anchorId: "lab-mod-scm",
-        shortLabel: "SCM 因果沙盤",
-        title: "結構因果決策沙盤（ATE 護欄 × 翻轉門檻）",
+        shortLabel: "決定前模擬",
+        title: "重大決定前模擬（風險護欄與翻轉點）",
         badge: "v8.3",
       },
       {
         id: "nscm-v8",
         anchorId: "lab-mod-nscm-v8",
-        shortLabel: "v8.0 保形與樞紐",
-        title: "保形信賴區間 × 線上相變 × 個人化微行動 × 6D 樞紐網路",
+        shortLabel: "安全範圍與行動",
+        title: "安全誤差範圍 × 狀態轉折 × 今日推薦行動",
         badge: "v9.9",
       },
       {
         id: "nscm-v9",
         anchorId: "lab-mod-nscm-v9",
-        shortLabel: "v9.0 因果與柏拉圖",
-        title: "N=1 滯後因果 × BSTS 反事實 × 異質增益 × 抗雜訊柏拉圖",
+        shortLabel: "因果與平衡點",
+        title: "誰在牽動明天 × 轉折對照 × 三項兼顧平衡點",
         badge: "v9.11",
       },
     ],
@@ -241,10 +248,10 @@ const PRIMARY_TABS: Array<{
   count: number;
   icon: React.ComponentType<{ className?: string }>;
 }> = [
-  { id: "pulse", code: "01", label: "每日脈搏", shortLabel: "脈搏", count: 3, icon: HeartPulse },
-  { id: "checkup", code: "02", label: "體檢與氣色", shortLabel: "體檢", count: 5, icon: Activity },
-  { id: "explore", code: "03", label: "人生決策艙", shortLabel: "決策", count: 6, icon: Rocket },
-  { id: "radar", code: "04", label: "活盤總控", shortLabel: "活盤", count: 6, icon: Radar },
+  { id: "pulse", code: "01", label: "今日打卡", shortLabel: "打卡", count: 3, icon: HeartPulse },
+  { id: "checkup", code: "02", label: "身心與氣色", shortLabel: "身心", count: 5, icon: Activity },
+  { id: "explore", code: "03", label: "人生路線", shortLabel: "路線", count: 6, icon: Rocket },
+  { id: "radar", code: "04", label: "專屬導航", shortLabel: "導航", count: 7, icon: Radar },
 ];
 
 export function LivingChartWorkspaceNav({
@@ -348,7 +355,7 @@ export function LivingChartWorkspaceNav({
               }`}
             >
               {showDirectory ? <X className="h-3.5 w-3.5" /> : <LayoutGrid className="h-3.5 w-3.5" />}
-              <span>全站功能地圖（20）</span>
+              <span>全站功能地圖（21）</span>
             </button>
             <button
               type="button"
@@ -438,35 +445,35 @@ export function LivingChartWorkspaceNav({
         {[
           {
             tab: "pulse" as PrimaryLabPillar,
-            code: "01 · 每日脈搏館",
+            code: "01 · 今日打卡",
             count: "3 模組",
             icon: HeartPulse,
             headline: todayDone ? "已完成今日打卡" : "今日待校準（15 秒）",
-            meta: `累積 ${totalPulseDays} 天 · 節氣像素・凍結預言`,
+            meta: `累積 ${totalPulseDays} 天 · 節氣能量・月度驗證`,
           },
           {
             tab: "checkup" as PrimaryLabPillar,
-            code: "02 · 命盤與狀態館",
-            count: "4 模組",
+            code: "02 · 身心與氣色",
+            count: "5 模組",
             icon: Activity,
             headline: `跨脈共識 ${metrics.consensusScore} 分`,
-            meta: `生時・五行・紫微・${metrics.conflictLabel}`,
+            meta: `生時・氣色・五行・${metrics.conflictLabel}`,
           },
           {
             tab: "explore" as PrimaryLabPillar,
-            code: "03 · 人生決策艙",
+            code: "03 · 人生路線",
             count: "6 模組",
             icon: Compass,
             headline: `探索 ${metrics.epistemicPct}% / 收割 ${metrics.pragmaticPct}%`,
-            meta: "曲線・世界線・文化・五運六氣・定盤",
+            meta: "人生曲線・平行路線・宜居城市・定盤",
           },
           {
             tab: "radar" as PrimaryLabPillar,
-            code: "04 · 6D 活盤沙盤",
-            count: "4 模組",
+            code: "04 · 專屬導航",
+            count: "7 模組",
             icon: Radar,
             headline: `活盤信心 ${metrics.confidencePct}%`,
-            meta: "雙雷達・CAT 測評・Cosinor・SCM",
+            meta: "雙雷達・安全誤差・今日行動・因果平衡",
           },
         ].map((tile) => {
           const Icon = tile.icon;
@@ -529,7 +536,7 @@ export function LabPillarJumpBar({ tab }: { tab: PrimaryLabPillar }) {
     <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
       <div className="space-y-0.5">
         <div className="editorial-eyebrow">
-          PILLAR {pillar.pillarCode} · 本館共 {pillar.modules.length} 個模組（全部展開）
+          第 {pillar.pillarCode} 階段 · 共 {pillar.modules.length} 項工具
         </div>
         <div className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
           {pillar.title} — {pillar.subtitle}

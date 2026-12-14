@@ -161,7 +161,6 @@ export function ExperimentalLabBadgeBanner({
                 backgroundColor: isActive ? "var(--accent-brand)" : "var(--bg-card-elevated)",
                 borderColor: isActive ? "var(--accent-brand)" : "var(--border-strong)",
                 color: isActive ? "var(--btn-primary-text)" : "var(--text-main)",
-                boxShadow: isActive ? "0 12px 24px -16px rgba(60, 110, 103, 0.55)" : "none",
               }}
             >
               <div className="flex items-center gap-2 font-semibold text-sm">
@@ -235,30 +234,30 @@ export function LivingChartMarketingLanding({
     {
       tab: "pulse",
       code: "01",
-      title: "每日脈搏與驗證館",
+      title: "01 · 今日打卡",
       count: 3,
-      summary: "15 秒 IRT 智慧挑題、28 天節氣像素牆與凍結預言 Brier 盲測帳本。",
+      summary: "每天 15 秒一題微校準、28 天節氣能量牆與月度預測回顧對帳。",
     },
     {
       tab: "checkup",
       code: "02",
-      title: "身心體檢與氣色館",
+      title: "02 · 身心與氣色",
       count: 5,
-      summary: "生時誤差掃描、五行紫微、30 秒身心快篩，以及端側氣色心跳與眼疲勞感測。",
+      summary: "出生時辰體檢、五行紫微、30 秒身心快篩，以及鏡頭氣色與疲勞感測。",
     },
     {
       tab: "explore",
       code: "03",
-      title: "人生決策與新創館",
+      title: "03 · 人生路線",
       count: 6,
-      summary: "手繪人生曲線疊合大運、主動推論配比、平行世界線、宜居文化與五運六氣。",
+      summary: "手繪人生曲線對照大運、衝刺或守成指南、平行路線與宜居城市配對。",
     },
     {
       tab: "radar",
       code: "04",
-      title: "6D 活盤與因果沙盤館",
-      count: 6,
-      summary: "先驗/後驗雙雷達、SCM 沙盤、v8.0 保形樞紐與 v9.0 滯後因果／多目標柏拉圖。",
+      title: "04 · 專屬導航",
+      count: 7,
+      summary: "五行實測氣機、十神張力、四層用神切換、安全誤差範圍與今日調候處方。",
     },
   ];
 
@@ -275,7 +274,7 @@ export function LivingChartMarketingLanding({
             </h2>
 
             <p className="text-sm sm:text-base leading-relaxed text-[var(--text-muted)]">
-              十年歷練讓你持續進化，靜態批語卻停在原地。《活盤實驗室》以東西十脈作為<strong>先天起點地圖</strong>，透過 <strong>IRT 每日 15 秒微校準</strong>、<strong>90% 保形信賴區間</strong>、<strong>線上相變拐點偵測</strong>與<strong>個人化微行動推薦</strong>，把命理升級為可證偽、有誤差邊界、越用越懂你的個人決策導航儀。
+              《活盤實驗室》以<strong>五行氣機、十神體用與四層用神流轉</strong>作為核心骨架，並把<strong>每日 15 秒打卡</strong>、<strong>鏡頭氣色與心率感測</strong>與<strong>過往大事驗證</strong>當成現實觀測器——讓傳統命盤能隨真實體感動態校正用神與調候方向，越來越貼近你的現實人生。
             </p>
 
             {/* Row 1: Primary Interactive Actions */}
@@ -299,17 +298,17 @@ export function LivingChartMarketingLanding({
                 }}
               >
                 <BookOpen className="h-4 w-4" />
-                <span>讀懂 NS-CM v10.0 白話理論架構</span>
+                <span>看懂活盤背後的設計理念</span>
               </button>
             </div>
 
             {/* Row 2: Static Semantic Highlight Pills */}
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="tier-tag-static pill-brand font-medium">
-                四大工作區・20 個互動模組
+                四個階段・21 項實用工具
               </span>
               <span className="tier-tag-static pill-gold font-medium">
-                90% 保形信賴帶 × 線上相變偵測
+                安全誤差範圍 × 近況轉折提醒
               </span>
               <span className="tier-tag-static">
                 純本機運算・心理資料絕不上傳
@@ -318,9 +317,9 @@ export function LivingChartMarketingLanding({
 
             {/* Row 3: Internal Colophon / Engine Metadata */}
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[var(--text-muted)]">
-              <span className="tier-meta-item">引擎版本：{LAB_ENGINE_VERSION}</span>
+              <span className="tier-meta-item">純本機運算</span>
               <span className="tier-meta-item">隔離實驗艙（零侵入經典十脈排盤）</span>
-              <span className="tier-meta-item">Clean-Room MIT 實作</span>
+              <span className="tier-meta-item">個人隱私絕不上傳</span>
             </div>
           </div>
 
@@ -330,10 +329,10 @@ export function LivingChartMarketingLanding({
               <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5">
                 <span className="text-xs font-bold text-[var(--accent-brand)] inline-flex items-center gap-1.5">
                   <Sparkles className="h-3.5 w-3.5" />
-                  你的即時活盤速寫（v10.0）
+                  你的即時活盤速寫
                 </span>
                 <span className="text-[11px] font-mono text-[var(--text-muted)]">
-                  Live Snapshot
+                  即時狀態
                 </span>
               </div>
 
@@ -366,11 +365,10 @@ export function LivingChartMarketingLanding({
                 <div className="rounded-xl bg-[var(--bg-reading-well)] p-3 flex items-center justify-between gap-3">
                   <div>
                     <div className="text-[11px] text-[var(--text-muted)]">
-                      90% 保形信賴帶 × 6D 最高槓桿樞紐
+                      90% 安全誤差範圍 × 關鍵帶動特質
                     </div>
                     <div className="text-xs font-semibold text-[var(--text-main)] mt-0.5">
-                      樞紐軸：{keystoneNet.keystoneNode.label}（EI {keystoneNet.keystoneNode.expectedInfluence >= 0 ? "+" : ""}
-                      {keystoneNet.keystoneNode.expectedInfluence.toFixed(2)}）
+                      關鍵帶動項：{keystoneNet.keystoneNode.label}
                     </div>
                   </div>
                   <div className="font-mono text-xs font-bold text-[var(--accent-gold)] shrink-0">
@@ -381,7 +379,7 @@ export function LivingChartMarketingLanding({
                 <div className="rounded-xl bg-[var(--accent-brand)]/8 border border-[var(--accent-brand)]/25 p-3 space-y-1">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] text-[var(--accent-brand)] font-semibold">
-                      主動推論配比 × 今日首選微行動
+                      目前步調建議 × 今日首選小行動
                     </span>
                     <span className="font-mono text-[11px] font-bold text-[var(--accent-brand)] shrink-0">
                       探索 {aiCompass.epistemicPct}% / 收割 {aiCompass.pragmaticPct}%
@@ -402,10 +400,10 @@ export function LivingChartMarketingLanding({
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <span className="text-xs font-semibold text-[var(--accent-brand)]">
-              四大工作區導覽（共 20 個實作模組）
+              四個階段導覽（共 21 項工具）
             </span>
             <h3 className="font-serif text-xl font-bold text-[var(--text-main)] mt-0.5">
-              從 15 秒每日打卡到完整因果沙盤，按你的節奏逐層深入
+              從 15 秒每日打卡到重大決定模擬，照你的節奏一步步體驗
             </h3>
           </div>
         </div>
@@ -446,7 +444,7 @@ export function LivingChartMarketingLanding({
             一眼看懂差別
           </span>
           <h3 className="font-serif text-xl font-bold text-[var(--text-main)]">
-            傳統靜態算命 vs. 天機玄樞「NS-CM v10.0 多模態活盤」
+            傳統靜態算命 vs. 天機玄樞「會成長的活盤」
           </h3>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -489,7 +487,7 @@ export function LivingChartMarketingLanding({
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="h-4 w-4 text-[var(--accent-brand)] shrink-0 mt-0.5" />
-                <span>給出 90% 保形誤差帶、偵測相變拐點，並記住哪招微行動對你最有效</span>
+                <span>畫出 90% 安全誤差範圍、提醒近況轉折，並記住哪個小行動對你最有效</span>
               </li>
             </ul>
           </div>
@@ -500,54 +498,54 @@ export function LivingChartMarketingLanding({
       <section className="space-y-3.5">
         <div className="space-y-1">
           <span className="text-xs font-semibold text-[var(--accent-gold)]">
-            NS-CM v10.0 八大日常能力・四大工作區 20 模組一次看懂
+            八個最常被問到的日常問題・一次看懂活盤能幫你什麼
           </span>
           <h3 className="font-serif text-xl font-bold text-[var(--text-main)]">
-            把前沿心理計量、保形預測、線上相變與因果驗證，藏在八個最直覺的日常問題背後
+            把複雜的計算藏在背後，只給你最直白、用得上的生活答案
           </h3>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {[
             {
-              tag: "01・IRT 每日脈搏與節氣慣性",
+              tag: "01・每日 15 秒打卡與節氣能量",
               title: "「每天 15 秒打卡，真的能讓模型更準嗎？」",
               desc: "導入 2PL 費雪資訊自適應挑題，優先補齊盲區維度；搭配 28 天節氣像素牆與連續時間情緒半衰期，把短期疲勞雜訊從長期特質中分離。",
             },
             {
-              tag: "02・凍結預言 Brier 盲測帳本",
+              tag: "02・月度趨勢封存與對帳本",
               title: "「怎麼證明系統是真的準，而不靠事後諸葛？」",
-              desc: "每月初一鍵封存 3 條帶規則編號與機率的趨勢預測並壓上 FNV-1a 指紋，月底回填真實結果，直接算出個人化 Brier 準確度與增益。",
+              desc: "每月初一鍵封存 3 條具體的趨勢觀察，月底回來點選實際結果，就能直接算出系統這個月對你有多準。",
             },
             {
-              tag: "03・生時安全與五行／紫微圖傳導",
+              tag: "03・出生時辰體檢與能量流向",
               title: "「生時差半小時、或五行紫微說法打架怎麼辦？」",
-              desc: "前後 ±Δt 分鐘掃描生時不變性；以 5×5 阻尼矩陣算五行流通餘氣、48 條有向邊追蹤紫微飛星，並用 Dempster-Shafer 保留高張力訊號。",
+              desc: "自動測試出生時間差 30 分鐘會不會影響結果；同時追蹤五行生剋與紫微宮位連動，當不同系統看法打架時誠實提醒你。",
             },
             {
-              tag: "04・主動推論與反事實因果檢驗",
+              tag: "04・衝刺還是守成？行動指南針",
               title: "「現在這個時間點，該衝刺收割還是低成本試錯？」",
-              desc: "依據預期自由能量化「探索 vs. 收割」配比，並透過 DoWhy 反事實拆解與安慰劑反駁，誠實區分環境順逆風與個人槓桿。",
+              desc: "幫你評估現階段適合多探索試錯還是專注收割成果，並拆解「環境順逆風」與「自己努力能改變多少」。",
             },
             {
-              tag: "05・手繪人生曲線 × 文化土壤 × 五運六氣",
+              tag: "05・手繪人生曲線與宜居城市",
               title: "「我的真實體感跟十年大運吻合嗎？適合哪裡？」",
-              desc: "親手拖曳 6 個年齡錨點與八字大運疊合算相關係數 r；同步對照 12 城市文化土壤、英雄旅程生命階段與《素問》五運六氣節律。",
+              desc: "親手拉出你的真實高低谷曲線跟十年大運比對，並看看自己適合哪種城市氛圍、正處在人生哪個階段。",
             },
             {
-              tag: "06・現代心理快篩與本機隱私護欄",
+              tag: "06・30 秒身心快篩與隱私保護",
               title: "「最近卡關是運勢低潮還是過勞？資料安全嗎？」",
-              desc: "融合 HEXACO、Schwartz 價值對齊、SDT/JD-R 倦怠鑑別與 ACT 10 分鐘微行動；全程本機運算零上傳，內建台灣安心專線路由。",
+              desc: "結合現代心理學價值對齊與過勞檢視，區分太累還是卡關，並給出 10 分鐘微行動；全程本機運算零上傳，內建安心專線。",
             },
             {
-              tag: "07・自適應保形區間 × 線上相變偵測（v8.0）",
+              tag: "07・安全誤差範圍與近況轉折偵測",
               title: "「預測誤差範圍有多大？現在真的換檔了嗎？」",
-              desc: "以 MAPIE ACI 算出無分佈假設的 90% 保形信賴帶，遇節律飄移自動展寬；並用 Page-Hinkley 與 ADWIN 即時抓出生活相變拐點。",
+              desc: "自動幫你畫出 90% 安全誤差範圍，近期波動變大時會自動放寬提醒；同時偵測近況是否真的出現轉折換檔。",
             },
             {
-              tag: "08・個人化微行動賭博機 × 6D 樞紐網路（v8.0）",
+              tag: "08・今天只做一件事？個人化推薦",
               title: "「建議一大堆做不完，今天只做哪件事槓桿最大？」",
-              desc: "以 bootnet 預期影響力鎖定 1 個最高槓桿樞紐軸，再用 Contextual UCB1 依今日天氣推薦微行動，點選「有效／無感」持續越學越準。",
+              desc: "從六大特質裡找出最能帶動整體的正向關鍵點，再依你今天的狀態推薦最省力的小行動，越點「有效／無感」越懂你。",
             },
           ].map((card) => (
             <div
@@ -694,7 +692,7 @@ export function NeuroSymbolicCheckupStage({
           {birthSens.features.map((f) => (
             <div
               key={f.featureName}
-              className="rounded-xl border border-[var(--border-subtle)] bg-white/65 p-4 space-y-2"
+              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-2"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-semibold text-[var(--text-main)]">
@@ -812,7 +810,7 @@ export function NeuroSymbolicCheckupStage({
           ].map((layer) => (
             <div
               key={layer.title}
-              className="rounded-xl border border-[var(--border-subtle)] bg-white/65 p-4 space-y-1.5"
+              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-1.5"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-[var(--text-main)]">
@@ -845,7 +843,7 @@ export function NeuroSymbolicCheckupStage({
           </div>
         )}
 
-        <TechDetailDrawer label="展開八字動態流通收斂參數與證據節點">
+        <TechDetailDrawer label="想看更詳細的五行流通計算依據？點此展開">
           <div>12 步生剋耦合阻尼收斂殘差：{baziAudit.convergenceResidual}</div>
           {baziAudit.provenance.map((p) => (
             <div key={p.id}>
@@ -967,7 +965,7 @@ export function NeuroSymbolicCheckupStage({
             ))}
           </div>
 
-          <TechDetailDrawer label={`展開跨系統衝突係數（K = ${dsFusion.conflictMassK}）與證據白名單`}>
+          <TechDetailDrawer label={`想看不同命理系統的詳細比對依據？點此展開`}>
             {allProvenance.map((node) => (
               <div key={node.id} className="leading-relaxed">
                 <code className="text-[var(--accent-brand)]">[{node.ruleCode}]</code> {node.claim}
@@ -1260,46 +1258,46 @@ export function LivingChartTheoryWhitepaper({
 
   const architectureLayers = [
     {
-      code: "L1",
-      name: "確定性天文與十脈底座",
-      plain: "先把所有星曆、真太陽時、干支、紫微與十脈事實算死，每條結論都附上規則編號，杜絕憑空編造。",
-      tags: ["算析分離", "規則溯源"],
+      code: "第 1 層",
+      name: "精準天文與經典命盤底座",
+      plain: "先把所有節氣、真太陽時、八字干支與紫微星曜算準，每條結論都有明確依據，不憑空編造。",
+      tags: ["算析分離", "依據可查"],
     },
     {
-      code: "L2",
-      name: "生時穩健度 × 神經符號圖傳導",
-      plain: "掃描 ±Δt 分鐘生時誤差，並把八字五行與紫微四化升級為動態流通網路，跨脈打架時誠實保留衝突。",
-      tags: ["±Δt 不變性", "48 飛星圖", "Dempster-Shafer"],
+      code: "第 2 層",
+      name: "生時誤差體檢 × 能量流通網",
+      plain: "自動測試生時差半小時會不會影響結果，並把五行與紫微看成會互相生剋帶動的立體網路。",
+      tags: ["生時體檢", "雙向流通"],
     },
     {
-      code: "L3",
-      name: "連續心理計量 × 15 秒每日脈搏",
-      plain: "每天只挑最能補齊盲區的 1 題打卡，搭配 28 天節氣像素牆與情緒半衰期，把一時累垮與長期天賦分開。",
-      tags: ["IRT-EMA", "情緒半衰期", "文化土壤"],
+      code: "第 3 層",
+      name: "15 秒每日打卡 × 氣色與倦怠快篩",
+      plain: "每天只挑最能認識你的一小題，搭配鏡頭氣色與身心狀態快篩，把「最近太累」跟「長期性格」分開。",
+      tags: ["每日微校準", "鏡頭氣色"],
     },
     {
-      code: "L4",
-      name: "主動推論 × 結構因果反駁沙盤",
-      plain: "算出當下該把多少比例拿去探索試錯或收割推進，並拆解環境順逆風與個人行動槓桿，揭露翻轉門檻。",
-      tags: ["探索/收割配比", "DoWhy 反駁", "δ_U* 門檻"],
+      code: "第 4 層",
+      name: "衝刺或守成指南 × 決定前風險模擬",
+      plain: "算出當下適合多嘗試還是專注收割，並在做重大決定前先模擬「環境影響」與「個人努力空間」。",
+      tags: ["行動配比", "決定模擬"],
     },
     {
-      code: "L5",
-      name: "保形信賴區間 × 線上相變 × 6D 樞紐網路（v8.0）",
-      plain: "用真實殘差畫出有數學覆蓋率保證的 90% 誤差帶、偵測狀態是否真正換檔，並鎖定牽一髮動全身的樞紐軸。",
-      tags: ["MAPIE ACI", "Page-Hinkley", "bootnet EI"],
+      code: "第 5 層",
+      name: "安全誤差範圍 × 近況轉折提醒",
+      plain: "誠實畫出 90% 的安全預測範圍，波動變大時自動放寬提醒，並在近況出現轉折時第一時間告訴你。",
+      tags: ["誤差範圍", "轉折偵測"],
     },
     {
-      code: "L6",
-      name: "個人化微行動賭博機 × 凍結預言盲測（v8.0）",
-      plain: "月初封存預言指紋、月底自己打分算準度；同時從你的每次『有效／無感』回饋裡學會哪套微行動最救得了你。",
-      tags: ["Contextual UCB1", "FNV-1a 封存", "Brier Score"],
+      code: "第 6 層",
+      name: "個人化小行動推薦 × 月度實測對帳",
+      plain: "月初封存預測、月底自己打分檢驗準度；並從你的每次「有效／無感」回饋裡學會哪招最幫得了你。",
+      tags: ["月度驗證", "越用越懂你"],
     },
     {
-      code: "L7",
-      name: "N=1 滯後因果 × BSTS 反事實 × 多目標柏拉圖（v9.0）",
-      plain: "從你的長序列學出「昨日→今日」滯後因果箭頭、用 BSTS 檢驗轉折是否真有效應，並找出抗雜訊的三目標柏拉圖膝點。",
-      tags: ["tigramite PCMCI+", "CausalImpact", "BoTorch MVaR"],
+      code: "第 7 層",
+      name: "前後因果牽動 × 三項兼顧平衡點",
+      plain: "從長期紀錄找出「昨天影響今天」的關鍵習慣，並在事業、情緒與關係三者之間挑出最穩健的平衡方案。",
+      tags: ["因果牽動", "多目標平衡"],
     },
   ];
 
@@ -1309,181 +1307,128 @@ export function LivingChartTheoryWhitepaper({
     humanTitle: string;
     metaphor: string;
     problem: string;
-    science: string;
+    howItWorks: string;
   }> = [
     {
-      badge: "理論 01・生時微擾掃描",
+      badge: "原理 01・生時誤差體檢",
       group: "classical",
       humanTitle: "像導航定位圓圈一樣，誠實告訴你「生時誤差範圍」",
       metaphor:
-        "好比地圖軟體會畫出 GPS 定位誤差圓：圓圈越小越精準，圓圈跨過路口就先提醒你確認方向。",
+        "好比地圖軟體會畫出定位誤差圈：圓圈越小越精準，如果剛好跨在兩個路口之間，系統會先提醒你確認方向。",
       problem:
         "多數人只記得大概的出生時間，傳統軟體卻假裝每一秒都 100% 精準，導致只要差十分鐘就全盤推錯。",
-      science:
-        "對標 NASA JPL 星曆精度與真太陽時，於輸入生時前後 ±Δt 分鐘進行多點採樣，算出每個命理結構的時間不變性分數 ρ_inv。",
+      howItWorks:
+        "在你的真太陽時前後自動多點測試，直接算出哪些核心特質不受時間誤差影響，哪些需要特別留意。",
     },
     {
-      badge: "理論 02・神經符號分層推演與圖傳導",
+      badge: "原理 02・立體能量流通網",
       group: "classical",
       humanTitle: "把八字與紫微變成「活的立體交通網」",
       metaphor:
-        "傳統算命像在點名「這條路有幾台車」；新演算法則模擬「早高峰車流怎麼互相堵住或疏通，哪一個路口才是真正的瓶頸」。",
+        "傳統算命像在點名「這條路有幾台車」；活盤則模擬「早高峰車流怎麼互相堵住或疏通，哪個路口才是真正的瓶頸」。",
       problem:
-        "呆板數五行個數或單宮看星，無法處理古典「成格 → 破格 → 救應」以及紫微「忌轉忌、祿轉祿」的連鎖效應。",
-      science:
-        "借鏡 PyReason 廣義註解時序圖與 LemmaLog 分層 Datalog：以 5×5 生剋阻尼矩陣求五行流通餘氣、四層拆解用神，並以 12 宮有向圖追蹤多跳飛星與證明鏈。",
+        "呆板數五行個數或單看一顆星，很難看出連鎖影響，也容易錯過「哪裡其實能救得回來」的關鍵。",
+      howItWorks:
+        "模擬五行生剋流動後的真實餘氣，並追蹤紫微 12 宮位之間的資源匯聚與壓力傳導路徑。",
     },
     {
-      badge: "理論 03・Dempster-Shafer 衝突保留融合",
+      badge: "原理 03・保留分歧的衝突天氣",
       group: "classical",
-      humanTitle: "十套系統意見打架時，絕不幫你和稀泥",
+      humanTitle: "不同命理系統意見打架時，絕不幫你和稀泥",
       metaphor:
-        "如果一位財務顧問說「市場機會大好」，另一位法務說「合約條款風險極高」，把兩者平均成「普通」只會害你踩雷。",
+        "如果一位財務顧問說「市場機會大好」，另一位法務說「合約風險極高」，把兩者平均成「普通」只會害你踩雷。",
       problem:
-        "跨系統分析最怕加權平均把關鍵張力抵銷掉，讓使用者看不見「高回報背後的高代價」。",
-      science:
-        "採用 Dempster-Shafer 證據理論合成信念分配 (Belief, Disbelief, Uncertainty)，顯式計算系統衝突係數 K，將高分歧時期標定為「高張力雙軌期」。",
+        "把不同系統的分數直接平均，會把關鍵提醒抵銷掉，讓你看不見「高回報背後的隱形代價」。",
+      howItWorks:
+        "分別保留順風推力、壓力提醒與彈性空間的比例，誠實標註現在是否處於「機會與壓力並存」的雙軌期。",
     },
     {
-      badge: "理論 04・HEXACO × Schwartz 價值觀 × 心理網路",
+      badge: "原理 04・價值對齊與關鍵習慣",
       group: "psych",
       humanTitle: "為什麼事業順遂、命盤很好，心裡卻還是很空？",
       metaphor:
-        "你開著一台性能很好的跑車（天賦性格），卻開往你根本不想去的目的地（價值觀落差），開越快只會越累。",
+        "你開著一台性能很好的跑車（先天性格），卻開往你根本不想去的目的地（內心價值落差），開越快只會越累。",
       problem:
         "單看性格或命格無法解釋內耗根源，也常給出一長串做不到的改善建議。",
-      science:
-        "結合 HEXACO 誠實－謙遜（H 維度）、Schwartz 基本人類價值觀餘弦落差（Δ_align）與心理計量網路中心性概念，只鎖定 1 個「最高槓桿樞紐習慣」。",
+      howItWorks:
+        "把你的先天特質對照現代心理學價值偏好，從六大特質裡找出 1 個最能帶動整體的正向關鍵習慣。",
     },
     {
-      badge: "理論 05・SDT 倦怠鑑別 × Schema / ACT 微行動",
+      badge: "原理 05・太累 vs. 低潮鑑別",
       group: "psych",
       humanTitle: "幫你分清「太累了」與「運氣不好」，再給 10 分鐘下一步",
       metaphor:
-        "手機沒電變慢時，最直接有效的解法是接上充電線（環境減壓與恢復），無須懷疑硬體壞掉或陷入自我否定。",
+        "手機沒電變慢時，最直接有效的解法是接上充電線休息恢復，不需要懷疑硬體壞掉或陷入自我否定。",
       problem:
-        "人在高壓低潮時最容易被宿命論恐嚇，或者看完長篇分析卻不知今天該做什麼。",
-      science:
-        "導入自我決定論（SDT）與 JD-R 職業倦怠模型區分結構性過載；將古典張力轉譯為 Jeffrey Young 基模與 ACT 10 分鐘價值微行動，並常駐台灣地區危機支持專線（1925 / 1995 / 1980）。",
+        "人在高壓低潮時最容易被宿命論恐嚇，或者看完長篇分析卻不知道今天該做什麼。",
+      howItWorks:
+        "透過 30 秒身心打分區分「過勞耗竭」與「方向卡關」，提供今天就能做的小行動，並內建安心陪伴專線。",
     },
     {
-      badge: "理論 06・生理－心理－人類學跨文化計算命理（v6.0）",
+      badge: "原理 06・文化環境與生命階段",
       group: "psych",
-      humanTitle: "你的天賦可能只是種在錯的文化土壤與人生章節",
+      humanTitle: "你的天賦可能只是種在錯的環境與人生章節",
       metaphor:
-        "蘭花種在沙漠裡會枯萎，移到溫室卻能盛開；人生不同年紀也像英雄旅程的不同關卡，不能拿 20 歲的攻略硬套 35 歲的課題。",
+        "蘭花種在沙漠裡會枯萎，移到溫室卻能盛開；人生不同年紀也有不同課題，不能拿 20 歲的攻略硬套 35 歲。",
       problem:
-        "忽略社會文化環境與生命階段的命理分析，容易讓人陷入盲目比較，把「環境不對盤」誤判成「自己不夠好」。",
-      science:
-        "整合 Hofstede 六維文化與 World Values Survey 文化地圖、Van Gennep 生命禮儀與 Campbell 英雄旅程、Haidt 道德基礎理論、易經 5D 貝氏世界線分支模擬，以及《黃帝內經・素問》五運六氣。",
+        "忽略環境氛圍與生命階段的分析，容易讓人陷入盲目比較，把「環境不對盤」誤判成「自己不夠好」。",
+      howItWorks:
+        "把你的性格偏好對照 12 座代表性城市的職場氛圍、人生旅程階段與古典節氣節律，幫你找到更適合發揮的土壤。",
     },
     {
-      badge: "理論 07・IRT 自適應每日脈搏 × 連續時間情緒慣性（v7.0）",
+      badge: "原理 07・每日 15 秒微校準與回彈追蹤",
       group: "decision",
-      humanTitle: "每天只花 15 秒，系統自動挑出「最能消除盲區」的那一題",
+      humanTitle: "每天只花 15 秒，系統自動挑出「最能了解你」的那一題",
       metaphor:
-        "像經驗老到的中醫把脈：每次復診專挑上次還沒確認清楚的脈象提問，同時記錄你昨晚睡眠與波動速度，幾天就能摸清你的真實節律。",
+        "像經驗老到的中醫把脈：每次復診專挑上次還沒確認清楚的脈象提問，幾天就能摸清你的真實節律。",
       problem:
-        "傳統問卷一次要填 60 題讓人放棄，隨機抽題又浪費寶貴打卡次數，且無法區分「昨天突然受挫的殘留情緒」與「長期人格特質」。",
-      science:
-        "結合 IPIP-FFM（60.3 萬筆實證）連續維度模型、mirt / 2PL 費雪資訊自適應選題（CAT-EMA）、ctsem 連續時間延續慣性 φ 與恢復半衰期，以及史丹佛 EMA 低變異防雜訊品管。",
+        "傳統問卷一次填 60 題讓人放棄，隨機抽題又浪費時間，且分不清「昨天突然心情差」與「長期特質」。",
+      howItWorks:
+        "每天精選 1 題最能縮小誤差的問題，搭配 28 天節氣能量牆與情緒回彈速度追蹤，自動過濾短期雜訊。",
     },
     {
-      badge: "理論 08・主動推論行動配比 × 反事實因果反駁 × 凍結預言盲測（v7.0）",
+      badge: "原理 08・決定模擬與月度實測對帳",
       group: "decision",
-      humanTitle: "用可證偽的科學帳本檢驗準確度，把順逆運轉譯為行動策略",
+      humanTitle: "敢讓你月底自己打分數，把順逆運變成行動策略",
       metaphor:
-        "氣象局會在颱風登陸前先封存預測路徑，登陸後再核對誤差；真正負責任的導航系統不只給建議，還敢讓你用月底真實結果替它打分數。",
+        "氣象局會在颱風登陸前先封存預測路徑，登陸後再核對誤差；真正負責任的導航，敢讓你用真實結果來檢驗。",
       problem:
-        "多數命理工具缺乏事前封存與事後檢驗機制，容易落入事後諸葛或巴納姆效應，也難以回答「這件事靠我努力到底能改變多少」。",
-      science:
-        "借鏡 pymdp 主動推論預期自由能（Epistemic vs. Pragmatic 配比）、DoWhy 反事實因果與安慰劑反駁檢驗、Graphiti 雙時序生命軌跡，以及 jyotish-engine 凍結預言驗證機制（FNV-1a 指紋 + Brier Score / BSS）。",
+        "多數命理工具缺乏事前封存與事後檢驗機制，容易流於事後諸葛，也說不清這件事靠努力能改變多少。",
+      howItWorks:
+        "每月初封存 3 條具體趨勢觀察、月底回填結果算準確度；同時評估現在該衝刺還是守成，模擬決定前後的風險邊界。",
     },
     {
-      badge: "理論 09・自適應保形預測 × 線上相變偵測 × 個人化多臂賭博機 × 6D 樞紐網路（v8.0）",
+      badge: "原理 09・安全誤差範圍與個人化推薦",
       group: "decision",
-      humanTitle: "給出有數學覆蓋率保證的誤差帶，並學會哪個微行動對你最有效",
+      humanTitle: "不只給單一分數，還畫出安全範圍並記住哪招最適合你",
       metaphor:
-        "像高階航電儀表：不只報出預計抵達時間，還誠實畫出 90% 誤差範圍；偵測到氣流換檔就立刻提醒，同時記住每次遇到逆風時哪套操作讓你最快回穩。",
+        "像航電儀表：不只報出預計抵達時間，還誠實畫出安全誤差區間；偵測到氣流換檔就提醒，並記住哪套操作最有效。",
       problem:
-        "傳統建議給單點分數卻不給誤差保證、難以分辨單日情緒雜訊與結構相變，而且對所有人都開同一套通用建議。",
-      science:
-        "吸收 scikit-learn-contrib/MAPIE 自適應保形預測（ACI）、online-ml/river Page-Hinkley 與 ADWIN 線上相變檢驗、fidelity/mabwiser Contextual UCB1 個人化微行動賭博機，以及 bootnet/easybgm 正則化 6D 心理網路預期影響力（Expected Influence）。",
+        "只報單點分數容易讓人過度焦慮或盲信，而且對所有人都開同一套通用建議往往沒用。",
+      howItWorks:
+        "根據過往誤差動態畫出 90% 安全範圍、偵測近期狀態是否轉折，並從你點的「有效／無感」持續優化推薦順序。",
     },
     {
-      badge: "理論 10・時間序列因果發現 × BSTS 轉折檢驗 × CATE 異質增益 × 多目標柏拉圖（v9.0）",
+      badge: "原理 10・因果牽動與三項兼顧平衡點",
       group: "decision",
-      humanTitle: "從 N=1 長序列學出你的專屬因果箭頭，在多重目標間找到抗雜訊均衡點",
+      humanTitle: "找出「昨天影響今天」的關鍵，在事業、情緒與關係間取得平衡",
       metaphor:
-        "像頂級戰情室：不只看今天誰跟誰相關，還追出『昨天睡不好 → 今天亂冒險』的時間先後；檢驗轉職或換大運是否真的改寫了曲線，並在事業、情緒與關係三難題裡畫出互不支配的最佳均衡解。",
+        "像貼身策略室：追出「昨晚沒睡好 → 今天容易衝動」的時間順序，並幫你挑出三件事都不吃虧的穩健走法。",
       problem:
-        "相關性無法分清因果先後、單一綜合分數會掩蓋情緒與關係的隱形代價，而平均有效率也忽略了每個人體質條件不同。",
-      science:
-        "融合 jakobrunge/tigramite（PCMCI+ 滯後偏相關篩選）、google/CausalImpact（BSTS 反事實區間）、py-why/EconML × uber/causalml（正交化 DML / CATE 異質增益），以及 pytorch/botorch（多目標柏拉圖前緣 × MVaR 最壞情境底線）。",
+        "單一綜合分數會掩蓋情緒與關係的隱形代價，而一般建議往往忽略每個人的體質條件不同。",
+      howItWorks:
+        "從你的連續紀錄找出跨日牽動箭頭、對照重大轉折前後的真實變化，並在三大目標間挑出最抗波動的平衡點。",
     },
     {
-      badge: "理論 11・端側骨相濾鏡 × FACS 眼疲勞（EAR/PERCLOS）× 雙頻 POS rPPG（v10.0）",
+      badge: "原理 11・鏡頭氣色與疲勞感測",
       group: "psych",
-      humanTitle: "看懂你的第一印象氣場，也從眉眼與心跳呼吸抓出「有沒有在硬撐」",
+      humanTitle: "從眉眼與呼吸心跳，抓出你是不是「嘴上說沒事、身體在硬撐」",
       metaphor:
-        "像經驗老到的教練一眼看出你『嘴上說沒事、其實眼神已經累了』，所有判斷都在手機／電腦記憶體裡完成，影像拍完即丟絕不上傳。",
+        "像經驗老到的教練一眼看出你眼神已經累了，所有分析都在你的裝置記憶體裡完成，畫面拍完即丟、絕不上傳。",
       problem:
-        "問卷自評容易受面子或樂觀偏差干擾，而傳統面相學常流於沒有科學依據的宿命標籤。",
-      science:
-        "結合三停 fWHR 社會印象濾鏡（保留效應量邊界）、py-feat / OpenFace FACS 眉眼張力與杜興氏掩飾差、UTA-RLDD EAR/PERCLOS 眼部疲勞（含強光防呆），以及 rPPG-Toolbox 雙頻 POS 演算法同時抽取心率（0.83–3.0 Hz）與呼吸頻率（0.18–0.5 Hz）。",
-    },
-  ];
-
-  const openSourceBenchmarks = [
-    {
-      domain: "N=1 時間因果發現（v9.0）",
-      projects: "jakobrunge/tigramite · graphicalVAR",
-      role: "控制自迴歸干擾之滯後偏相關因果圖（t-1 → t），定位時間驅動源（TGM-PCMCI-01）",
-    },
-    {
-      domain: "反事實結構時間序列（v9.0）",
-      projects: "google/CausalImpact",
-      role: "BSTS 建構轉折前協變量基線，量化大運／事件淨因果效應與尾機率（BSTS-CI-02）",
-    },
-    {
-      domain: "異質處理效應（v9.0）",
-      projects: "py-why/EconML · uber/causalml",
-      role: "正交化 DML / CATE 條件增益估計，依個人衝突度與特質排序策略（DML-CATE-03）",
-    },
-    {
-      domain: "多目標抗雜訊柏拉圖（v9.0）",
-      projects: "pytorch/botorch",
-      role: "三目標非支配柏拉圖前緣與 MVaR 最壞情境底線保護（BO-PARETO-04）",
-    },
-    {
-      domain: "保形預測（ACI）",
-      projects: "scikit-learn-contrib/MAPIE · valeman/pyconformal",
-      role: "無分佈假設之 90% 有限樣本誤差帶與飄移自動展寬（CP-ACI-01）",
-    },
-    {
-      domain: "線上相變偵測",
-      projects: "online-ml/river · centre-borelli/ruptures",
-      role: "Page-Hinkley 累積和 + ADWIN 切分視窗，抓取生活與大運拐點（CPD-PH-02）",
-    },
-    {
-      domain: "個人化微行動學習",
-      projects: "fidelity/mabwiser",
-      role: "Contextual UCB1 + Beta-Bernoulli，從本機回饋學習個人最佳處方（MAB-UCB-03）",
-    },
-    {
-      domain: "心理網路中心性",
-      projects: "SachaEpskamp/bootnet · KarolineHuth/easybgm",
-      role: "L1 軟門檻 6×6 偏相關網路與預期影響力樞紐軸定位（NET-EI-04）",
-    },
-    {
-      domain: "主動推論與因果反駁",
-      projects: "infer-actively/pymdp · py-why/dowhy · getzep/graphiti",
-      role: "探索／收割自由能配比、安慰劑反駁與雙時序軌跡",
-    },
-    {
-      domain: "確定性術數與心理計量",
-      projects: "openfate-ai/bazi-engine · 6tail/tyme4ts · shani8dev/jyotish-engine · catsim / mirt",
-      role: "算析分離、規則溯源、凍結預言 Brier 驗證與 2PL IRT 自適應挑題",
+        "純靠問卷自評容易受「想表現得很好」的偏差影響，而傳統看相又常流於沒有根據的標籤。",
+      howItWorks:
+        "透過瀏覽器相機在本機分析眉眼疲勞度、氣色印象與非接觸式呼吸心跳節律，若沒開相機也能用情境模擬體驗。",
     },
   ];
 
@@ -1491,10 +1436,10 @@ export function LivingChartTheoryWhitepaper({
     category === "all" ? pillars : pillars.filter((p) => p.group === category);
 
   const filterButtons: Array<{ id: "all" | "classical" | "psych" | "decision"; label: string }> = [
-    { id: "all", label: "全部 11 大支柱" },
-    { id: "classical", label: "古典算析（01–03）" },
-    { id: "psych", label: "心理與文化（04–06）" },
-    { id: "decision", label: "因果與決策智能（07–10）" },
+    { id: "all", label: "全部 11 項原理" },
+    { id: "classical", label: "傳統命盤升級（01–03）" },
+    { id: "psych", label: "心理與氣色（04–06, 11）" },
+    { id: "decision", label: "日常校準與決策（07–10）" },
   ];
 
   return (
@@ -1504,13 +1449,13 @@ export function LivingChartTheoryWhitepaper({
         <div className="space-y-1.5">
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--accent-brand)]">
             <Compass className="h-4 w-4" />
-            <span>NS-CM v10.0 白話理論架構・讀懂《活盤實驗室》端側氣色融合與十一大支柱</span>
+            <span>活盤實驗室・設計理念與科學白話說明</span>
           </div>
           <h2 className="font-serif text-2xl font-bold text-[var(--text-main)]">
             既有千年古典的深度，也有現代科學的克制與誠實
           </h2>
           <p className="text-sm leading-relaxed text-[var(--text-muted)] max-w-3xl">
-            我們相信優秀的命理工具能讓人「越來越清醒、越有選擇權」，同時大方接受真實生活數據與誤差區間的檢驗。以下用最直白的生活比喻，帶你認識 NS-CM v9.0 七層閉環架構背後的十大理論與開源基準。
+            我們相信好的命理工具能讓人「越來越清醒、越有選擇權」，同時大方接受真實生活與誤差範圍的檢驗。以下用最直白的生活比喻，帶你認識活盤背後如何從先天命盤一路進化成日常導航。
           </p>
         </div>
 
@@ -1538,26 +1483,25 @@ export function LivingChartTheoryWhitepaper({
 
         {/* Row 2: Static semantic pills */}
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="tier-tag-static pill-brand font-medium">七層閉環決策架構（L1–L7）</span>
-          <span className="tier-tag-static pill-gold font-medium">20 個實驗室模組完整對應</span>
-          <span className="tier-tag-static">100% 純 TypeScript 確定性運算</span>
+          <span className="tier-tag-static pill-brand font-medium">七層運作架構</span>
+          <span className="tier-tag-static pill-gold font-medium">對應全站 21 項互動工具</span>
+          <span className="tier-tag-static">純本機運算・零雲端追蹤</span>
         </div>
 
         {/* Row 3: Internal colophon */}
         <div className="flex flex-wrap items-center gap-3 text-[11px] text-[var(--text-muted)]">
-          <span className="tier-meta-item">目前引擎版本：{LAB_ENGINE_VERSION}</span>
-          <span className="tier-meta-item">Clean-Room MIT 獨立實作・零外部 LLM 幻覺</span>
+          <span className="tier-meta-item">獨立運算引擎・絕不影響經典排盤</span>
         </div>
       </section>
 
-      {/* Plain-Language 6-Layer Closed-Loop Architecture Blueprint */}
+      {/* Plain-Language 7-Layer Closed-Loop Architecture Blueprint */}
       <section className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
         <div className="space-y-1">
           <span className="text-xs font-semibold text-[var(--accent-brand)]">
-            一張圖看懂運作流程（L1 → L7）
+            一張圖看懂運作流程（第 1 層 → 第 7 層）
           </span>
           <h3 className="font-serif text-lg font-bold text-[var(--text-main)]">
-            NS-CM v9.0 七層閉環架構：從先天命盤一路進化到 N=1 因果決策
+            以命理為主體、科學為觀測器：從五行十神出發，靠日常體感與氣色持續校準用神
           </h3>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -1589,7 +1533,7 @@ export function LivingChartTheoryWhitepaper({
         </div>
       </section>
 
-      {/* 9 Theoretical Pillars with Plain Metaphor / Pain Point / Algorithm */}
+      {/* Theoretical Pillars with Plain Metaphor / Pain Point / How It Works */}
       <section className="space-y-4">
         {visiblePillars.map((p) => (
           <div
@@ -1614,40 +1558,23 @@ export function LivingChartTheoryWhitepaper({
                 <p className="text-[var(--text-muted)]">{p.problem}</p>
               </div>
               <div className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-3.5 space-y-1">
-                <div className="font-bold text-[var(--text-main)]">⚙️ 背後演算法與理論</div>
-                <p className="text-[var(--text-muted)]">{p.science}</p>
+                <div className="font-bold text-[var(--text-main)]">⚙️ 系統怎麼幫你算</div>
+                <p className="text-[var(--text-muted)]">{p.howItWorks}</p>
               </div>
             </div>
           </div>
         ))}
       </section>
 
-      {/* Clean-Room MIT Open-Source Benchmark Matrix */}
+      {/* Clean Engineering Note & CTA */}
       <section className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
-        <div className="space-y-1">
+        <div className="space-y-1.5">
           <h3 className="font-serif text-base font-bold text-[var(--text-main)]">
-            開源學術標竿與 Clean-Room MIT 獨立研發對照
+            給開發者與研究者的技術說明
           </h3>
           <p className="text-xs leading-relaxed text-[var(--text-muted)]">
-            本實驗室汲取國際開源社群的數學與驗證範式；針對具 AGPL 或 NC 限制之學術專案，我們嚴格僅參考公開論文與數學定義，所有程式碼皆於本專案內部以 MIT TypeScript 獨立重寫（Clean-Room Implementation）。
+            為了讓日常使用更直覺，我們把所有統計模型、心理計量與影像訊號演算法都收進底層引擎（純本機 TypeScript 確定性運算，無外部黑箱呼叫）。如果你想查閱完整的數學公式與演算法參考架構，歡迎檢視專案技術文件 <code className="text-[var(--accent-brand)]">docs/COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md</code>。
           </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-          {openSourceBenchmarks.map((item) => (
-            <div
-              key={item.domain}
-              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-3.5 py-3 space-y-1 text-xs"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold text-[var(--text-main)]">{item.domain}</span>
-                <span className="font-mono text-[10.5px] text-[var(--accent-brand)]">
-                  {item.projects}
-                </span>
-              </div>
-              <p className="text-[var(--text-muted)] leading-relaxed">{item.role}</p>
-            </div>
-          ))}
         </div>
 
         <div className="pt-1">

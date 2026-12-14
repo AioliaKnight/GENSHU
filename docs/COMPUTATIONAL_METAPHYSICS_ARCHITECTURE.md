@@ -228,3 +228,31 @@ $$A = \sqrt{\beta^2 + \gamma^2}, \qquad \phi = \text{atan2}(\gamma, \beta) \bmod
 1. **靜態骨相社會濾鏡（`PHYS-LENS-01`）**：以三停比例與臉部寬高比（fWHR）量化他人第一印象與溝通阻力，嚴格不作為性格或吉凶定論。
 2. **FACS 慢性負荷與 EAR / PERCLOS 眼部疲勞（`FACS-EAR-02`）**：追蹤 AU4 皺眉、AU6/AU12 杜興氏真偽笑掩飾差，以及眨眼閉合比 PERCLOS 與 EAR 變異數（內建強光環境防呆旗標）。
 3. **雙頻段 POS 非接觸式 rPPG（`RPPG-POS-03`）**：採 Wang et al. (2016) 正交色彩平面投影（POS）於單段 RGB 序列同時抽取心率（`0.83–3.0 Hz`）、呼吸頻率（`0.18–0.50 Hz`）與 RMSSD 恢復指數，並強制執行 `SNR >= 3.0 dB` 品質防呆門檻。
+
+
+---
+
+## 15. 命理本體優先重構架構（Metaphysics-First Living Core — v9.14）
+
+針對「避免現代心理學反客為主」之理論反思，本系統自 v9.14 起正式確立 **「命理為主體、科學為觀測器（Metaphysics as Primary Latent State, Psychometrics & Biosignals as Observation Sensors）」** 的雙層分流架構（實作於 `src/lib/engines/metaphysicalLivingCoreEngine.ts`）：
+
+1. **核心潛在狀態空間（Metaphysical Latent State）**：
+   - **五行動態餘氣（`木火土金水`）**：由 5×5 生剋阻尼矩陣得出先天流通基準後，隨每日體感與鏡頭氣機訊號即時更新，區分「當令旺相 / 流通平和 / 受剋偏虛 / 過旺待洩」。
+   - **十神體用張力（`比劫 / 食傷 / 財星 / 官殺 / 印綬`）**：將現實壓力映射為「官殺攻身」、修復力映射為「印綬護持」、才華消耗映射為「食傷洩氣」，直接追蹤命理結構的動態消長。
+   - **日主強弱後驗與四層用神權重切換**：透過貝氏更新動態調整 `調候急用`、`扶抑平衡`、`通關疏導`、`順格發揮` 四種用神處方的後驗權重，解決傳統靜態盤面在臨界強弱或生時邊界難以取用的困境。
+2. **現實觀測與驗證層（Observation Sensors）**：
+   - **每日 15 秒打卡（EMA）**、**端側眉眼疲勞與雙頻 POS rPPG（心跳／呼吸）** 與 **人生里程碑回填** 不再主導心理標籤，負責提供高信噪比的生理與行為證據，確認或修正盤面上的用神假設，並輸出對應的五行調候行動與避雷提醒。
+
+
+---
+
+## 16. 新世代計算命理學 v2.0 進化架構（v9.15–v9.17）
+
+完整數學推導見 `docs/MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md`，工程實作位於 `src/lib/engines/metaphysicalV2Modules.ts` 並由 `metaphysicalLivingCoreEngine.ts`（`Metaphysics-First-v2.0`）與 `MetaphysicalLivingCoreCard.tsx` 統一調度呈現：
+
+| v2.0 進化模組 | 開源計算範式 | 命理本體問題與工程實作 |
+| --- | --- | --- |
+| **Kuramoto 應期相變** | `fabridamicelli/kuramoto` | 以 5 維耦合振子（大運、流年、節氣、生理節律、外境張力）與臨界耦合 $K_c = \sqrt{8/\pi}\,\sigma(\omega)$ 解釋「刑沖應期突變」(`computeKuramotoPhaseTrigger`) |
+| **超圖與符號結構平衡** | `pnnl/HyperNetX` + `alfonsosemeraro/sygno` | 以多體乘積閘門 $\Phi(e_h)$ 偵測八字「三合局／三刑」與紫微「三方四正」成局或待填實狀態，並求解五行交戰之最佳「通關用神」(`computeHypergraphAndBalance`) |
+| **PySINDy 稀疏規則辨識** | `dynamicslab/pysindy` | 對 6 組古典非線性交互項執行 $L_0$ 稀疏篩選，萃取出當下真正起作用的前 1–3 條法則 (`computeSindySparseRules`) |
+| **CRPS 與 KOH 盲區分離** | `TheClimateCorporation/properscoring` + `idaholab/BayCal` / `HBMIN-GP` | 以高斯連續排序機率分數（CRPS）與 Kennedy–O'Hagan 殘差分解，分離「命盤參數修正」與「現代作息生活干擾 $\delta_{\text{GP}}$」(`computeCrpsAndKohCalibration`) |

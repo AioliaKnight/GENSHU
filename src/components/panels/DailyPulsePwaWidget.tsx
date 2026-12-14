@@ -162,7 +162,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
       setPermStatus(perm);
     }
     if (perm !== "granted") {
-      setNotifFeedback("請先允許通知權限，才能發送 PWA 測試通知。");
+      setNotifFeedback("請先允許通知權限，才能發送測試通知。");
       return;
     }
     const ok = await sendLivingChartPwaNotification({
@@ -172,7 +172,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
     });
     setNotifFeedback(
       ok
-        ? "已透過 PWA 發送測試通知！點擊通知可直接回到活盤實驗室。"
+        ? "已發送測試通知！點擊通知可直接回到活盤實驗室。"
         : "通知未能送出，請確認作業系統未開啟勿擾模式。",
     );
   };
@@ -251,10 +251,10 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="font-semibold text-[var(--accent-brand)]">
-              IRT 智慧挑題 #{activeQuestion.daySlot}・{activeQuestion.categoryLabel}
+              今日專屬小題 #{activeQuestion.daySlot}・{activeQuestion.categoryLabel}
             </span>
             <span className="rounded-md bg-[var(--accent-brand)]/10 text-[var(--accent-brand)] px-1.5 py-0.5 font-mono text-[10px] font-semibold">
-              {adaptiveSelection.ruleCode} · 預估降噪 -{adaptiveSelection.uncertaintyReductionPct}%
+              預估降低誤差 -{adaptiveSelection.uncertaintyReductionPct}%
             </span>
           </div>
           <span className="text-[var(--text-muted)]">{activeQuestion.whyItHelps}</span>
@@ -357,7 +357,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
               )}
               <div className="space-y-0.5">
                 <div className="text-xs font-bold text-[var(--text-main)]">
-                  PWA 每日一題溫柔提醒（純本機通知・零雲端追蹤）
+                  每日一題溫柔提醒（純本機通知・零雲端追蹤）
                 </div>
                 <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
                   設定你最輕鬆的時段，每天提醒你花 15 秒完成今日輪替校準。iPhone 請先於 Safari 點分享 →「加入主畫面」以 PWA 開啟即可接收通知。
@@ -371,7 +371,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
                 aria-label="每日提醒時間"
                 value={reminder.reminderTime}
                 onChange={(e) => handleTimeChange(e.target.value)}
-                className="rounded-xl border border-[var(--border-strong)] bg-white px-2.5 py-1.5 text-xs font-mono text-[var(--text-main)]"
+                className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs font-mono text-[var(--text-main)]"
               />
               <button
                 type="button"

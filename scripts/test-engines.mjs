@@ -2789,6 +2789,127 @@ await test("58. NS-CM v10.0 Craniofacial Lens + FACS/EAR Glare Guard + Dual-Band
   assert.ok(fusion.selfReportTrustWeight < 0.85, "High Duchenne masking must downweight self-report trust");
 });
 
+
+// Test #59: Metaphysics-First Living Core Engine (Five-Element Qi, Ten-God Tension, Four-Layer YongShen Calibration)
+await test("59. Metaphysics-First Living Core: Five Elements, Ten Gods & Sensor-Driven YongShen Shift", async () => {
+  const { runUnifiedAnalysis } = await import("../src/lib/engines/multiSystemEngine.ts");
+  const {
+    extractMetaphysicalPriorState,
+    updateMetaphysicalLivingState,
+  } = await import("../src/lib/engines/metaphysicalLivingCoreEngine.ts");
+
+  const analysis = runUnifiedAnalysis({
+    date: "1988-09-29",
+    time: "18:55",
+    gender: "male",
+    city: "台北",
+    longitude: 121.56,
+    latitude: 25.03,
+    targetYear: 2026,
+  });
+
+  const prior = extractMetaphysicalPriorState(analysis);
+  assert.equal(prior.fiveElements.length, 5, "Must output all 5 elements");
+  assert.equal(prior.tenGods.length, 5, "Must output all 5 Ten-God groups");
+  assert.equal(prior.yongShenModes.length, 4, "Must output all 4 YongShen modes");
+  const priorSum = prior.fiveElements.reduce((a, b) => a + b.classicalPct, 0);
+  assert.ok(Math.abs(priorSum - 100) <= 1.0, `Five elements must sum to ~100, got ${priorSum}`);
+
+  // Baseline without sensors
+  const baseline = updateMetaphysicalLivingState(analysis, {});
+  assert.equal(baseline.observationCount, 0);
+
+  // High-stress EMA + fatigued/tense facial rPPG sensor should elevate guansha & shift YongShen/Qi
+  const stressed = updateMetaphysicalLivingState(analysis, {
+    emaEntries: [
+      { dateKey: "2026-12-10", questionId: "q1", axis: "S", score: 1, answeredAt: "2026-12-10T10:00:00Z" },
+      { dateKey: "2026-12-11", questionId: "q2", axis: "R", score: 1, answeredAt: "2026-12-11T10:00:00Z" },
+      { dateKey: "2026-12-12", questionId: "q3", axis: "S", score: 2, answeredAt: "2026-12-12T10:00:00Z" },
+    ],
+    facialScan: {
+      capturedAt: "2026-12-14T09:00:00Z",
+      energyVerdict: "高張力硬撐",
+      eyeFatiguePct: 68,
+      browTensionPct: 64,
+      heartRateBpm: 92,
+      respRateRpm: 20,
+      maskingGapPct: 55,
+    },
+    milestoneEvents: [
+      { id: "m1", year: 2025, title: "高壓專案", domain: "health", valence: -1, intensity: 4 },
+    ],
+  });
+
+  assert.equal(stressed.observationCount, 5);
+  assert.equal(stressed.hasFacialSensor, true);
+  assert.equal(stressed.hasEmaSensor, true);
+  const baseGuan = baseline.liveTenGods.find((g) => g.id === "guansha").liveScore;
+  const stressGuan = stressed.liveTenGods.find((g) => g.id === "guansha").liveScore;
+  assert.ok(stressGuan > baseGuan, `Stressed sensor must raise guansha tension (${stressGuan} > ${baseGuan})`);
+  assert.ok(stressed.dayMasterStrengthPosteriorPct <= baseline.dayMasterStrengthPosteriorPct, "Fatigue + stress must not inflate day-master strength");
+
+  const docSrc = fs.readFileSync(path.join(process.cwd(), "docs/COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md"), "utf8");
+  assert.ok(docSrc.includes("Metaphysics-First Living Core"), "Architecture doc must document Section 15 Metaphysics-First Living Core");
+});
+
+// Test #60: Modern Metaphysics v2.0 Modules (Kuramoto, Hypergraph/Signed Balance, PySINDy, CRPS+KOH)
+await test("60. Modern Metaphysics v2.0: Kuramoto Phase Trigger, Hypergraph Balance, PySINDy Rules & CRPS+KOH", async () => {
+  const { runUnifiedAnalysis } = await import("../src/lib/engines/multiSystemEngine.ts");
+  const {
+    METAPHYSICAL_CORE_VERSION,
+    updateMetaphysicalLivingState,
+  } = await import("../src/lib/engines/metaphysicalLivingCoreEngine.ts");
+
+  const analysis = runUnifiedAnalysis({
+    date: "1988-09-29",
+    time: "18:55",
+    gender: "male",
+    city: "台北",
+    longitude: 121.56,
+    latitude: 25.03,
+    targetYear: 2026,
+  });
+
+  const baseline = updateMetaphysicalLivingState(analysis, {});
+  assert.equal(baseline.engineVersion, METAPHYSICAL_CORE_VERSION);
+  assert.ok(baseline.v2Dynamics, "Must include v2Dynamics");
+  assert.ok(
+    baseline.v2Dynamics.kuramoto.orderParameterR >= 0 && baseline.v2Dynamics.kuramoto.orderParameterR <= 1,
+    "Kuramoto order parameter R must be in [0, 1]",
+  );
+  assert.ok(baseline.v2Dynamics.kuramoto.criticalCouplingKc > 0, "Critical coupling Kc must be positive");
+  assert.ok(baseline.v2Dynamics.hypergraphBalance.hyperedges.length >= 1, "Must include at least ZiWei 三方四正 hyperedge");
+  assert.ok(baseline.v2Dynamics.sindyRules.length >= 1 && baseline.v2Dynamics.sindyRules.length <= 3, "PySINDy must select 1..3 sparse active rules");
+  assert.equal(baseline.v2Dynamics.calibrationAudit.hasObservation, false);
+  assert.equal(baseline.v2Dynamics.calibrationAudit.crpsScore, null);
+
+  const observed = updateMetaphysicalLivingState(analysis, {
+    emaEntries: [
+      { dateKey: "2026-12-13", questionId: "q1", axis: "S", score: 1, answeredAt: "2026-12-13T10:00:00Z" },
+      { dateKey: "2026-12-14", questionId: "q2", axis: "R", score: 2, answeredAt: "2026-12-14T10:00:00Z" },
+    ],
+    facialScan: {
+      capturedAt: "2026-12-14T09:00:00Z",
+      energyVerdict: "高張力硬撐",
+      eyeFatiguePct: 65,
+      browTensionPct: 70,
+      heartRateBpm: 90,
+      respRateRpm: 19,
+      maskingGapPct: 50,
+    },
+  });
+
+  assert.equal(observed.v2Dynamics.calibrationAudit.hasObservation, true);
+  assert.ok(
+    observed.v2Dynamics.calibrationAudit.crpsScore !== null && observed.v2Dynamics.calibrationAudit.crpsScore >= 0,
+    "Observed CRPS score must be non-negative",
+  );
+  assert.ok(
+    observed.v2Dynamics.kuramoto.effectiveCouplingKeff >= baseline.v2Dynamics.kuramoto.effectiveCouplingKeff,
+    "Sensor tension must raise Kuramoto effective coupling",
+  );
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);

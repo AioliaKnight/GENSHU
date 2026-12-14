@@ -42,6 +42,13 @@ import { ForecastAuditLedgerCard } from "@/components/panels/ForecastAuditLedger
 import { NsCmV8IntelligenceCard } from "@/components/panels/NsCmV8IntelligenceCard";
 import { NsCmV9FrontierCard } from "@/components/panels/NsCmV9FrontierCard";
 import { FacialBioScanCard } from "@/components/panels/FacialBioScanCard";
+import { MetaphysicalLivingCoreCard } from "@/components/panels/MetaphysicalLivingCoreCard";
+import {
+  FACIAL_SCAN_STORAGE_KEY,
+  updateMetaphysicalLivingState,
+  type StoredFacialScanSnapshot,
+} from "@/lib/engines/metaphysicalLivingCoreEngine";
+import type { DailyEmaEntry } from "@/lib/engines/dailyEmaPulseEngine";
 import {
   LabPillarFooterNav,
   LabPillarJumpBar,
@@ -255,7 +262,7 @@ function CosinorWaveSvg({
       viewBox={`0 0 ${w} ${h}`}
       className="w-full h-auto select-none"
       role="img"
-      aria-label="Cosinor 七日微觀生理節律曲線"
+      aria-label="七日精力節律起伏曲線"
     >
       <line x1={padL} y1={padT} x2={padL} y2={h - padB} stroke="var(--border-strong)" strokeOpacity={0.45} strokeWidth={1} />
       <line x1={padL} y1={h - padB} x2={w - padR} y2={h - padB} stroke="var(--border-strong)" strokeOpacity={0.45} strokeWidth={1} />
@@ -313,6 +320,9 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
   const [activeTab, setActiveTab] = useState<UnifiedLabTab>("pulse");
   const [checkupSubTab, setCheckupSubTab] = useState<"structure" | "wellbeing" | "all">("all");
+  const [radarSubView, setRadarSubView] = useState<"overview" | "decisions" | "rhythm">("overview");
+  const [emaEntries, setEmaEntries] = useState<DailyEmaEntry[]>([]);
+  const [facialScan, setFacialScan] = useState<StoredFacialScanSnapshot | null>(null);
   const workspaceTopRef = React.useRef<HTMLDivElement | null>(null);
 
   const handleSelectTab = (tab: UnifiedLabTab) => {
@@ -331,6 +341,15 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   ) => {
     setActiveTab(tab);
     if (tab === "checkup") setCheckupSubTab("all");
+    if (tab === "radar") {
+      if (anchorId === "lab-mod-nscm-v8" || anchorId === "lab-mod-nscm-v9") {
+        setRadarSubView("decisions");
+      } else if (anchorId === "lab-mod-cosinor" || anchorId === "lab-mod-scm") {
+        setRadarSubView("rhythm");
+      } else {
+        setRadarSubView("overview");
+      }
+    }
     window.setTimeout(() => {
       const el = document.getElementById(anchorId);
       if (el) {
@@ -388,6 +407,34 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   }, [storageKey]);
 
   useEffect(() => {
+    const syncSensors = () => {
+      try {
+        const rawEma = window.localStorage.getItem("genshu_daily_ema_entries_v1");
+        if (rawEma) {
+          const parsed = JSON.parse(rawEma);
+          if (Array.isArray(parsed)) setEmaEntries(parsed);
+        }
+        const rawFace = window.localStorage.getItem(FACIAL_SCAN_STORAGE_KEY);
+        if (rawFace) {
+          const parsedFace = JSON.parse(rawFace) as StoredFacialScanSnapshot;
+          if (parsedFace && typeof parsedFace.heartRateBpm === "number") {
+            setFacialScan(parsedFace);
+          }
+        }
+      } catch {
+        // Ignore storage read errors
+      }
+    };
+    syncSensors();
+    window.addEventListener("storage", syncSensors);
+    window.addEventListener("genshu-sensor-updated", syncSensors);
+    return () => {
+      window.removeEventListener("storage", syncSensors);
+      window.removeEventListener("genshu-sensor-updated", syncSensors);
+    };
+  }, []);
+
+  useEffect(() => {
     if (hydratedKey !== storageKey) return;
     try {
       const payload: StoredCalibrationPayloadV2 = {
@@ -436,6 +483,16 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   const cosinor = useMemo(
     () => fitCosinorRhythm(energyCheckins, 7, microEnergy),
     [energyCheckins, microEnergy]
+  );
+
+  const metaphysicalCore = useMemo(
+    () =>
+      updateMetaphysicalLivingState(analysis, {
+        emaEntries,
+        facialScan,
+        milestoneEvents: events,
+      }),
+    [analysis, emaEntries, facialScan, events],
   );
 
   const scmReport = useMemo(
@@ -512,7 +569,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
   const statusLabel =
     living.calibrationStatus === "living_calibrated"
-      ? "NS-CM v10.0 多模態活盤校準完成"
+      ? "多維度活盤校準完成"
       : living.calibrationStatus === "psychometric_calibrated"
         ? "已套用真實觀測校準"
         : "先天十脈先驗模式";
@@ -528,7 +585,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       <SongFolioHero
         eyebrow="GENSHU EXPERIMENTAL LAB"
         title="活盤實驗室・會隨你成長的人生導航儀"
-        subtitle="把千年命理當成出廠起點地圖，用每日 15 秒打卡、氣色疲勞感測與可驗證的因果推演，幫你看清誤差範圍、避開內耗陷阱，每天只做最有效的那一步。"
+        subtitle="以五行氣機、十神體用與四層用神為主軸，並用每日 15 秒打卡與鏡頭氣色驗證現實應驗度，讓命盤隨你的真實生活動態校準。"
         sealLabel="實驗・活盤導航"
         backdropMotif="celestial"
         tags={
@@ -546,7 +603,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         }
         meta={
           <span className="tier-meta-item">
-            NS-CM v10.0 · {LIVING_CHART_INSTRUMENT_VERSION}
+            純本機運算 · 獨立隔離實驗艙
           </span>
         }
       />
@@ -601,34 +658,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       {activeTab === "checkup" && (
         <div className="space-y-5">
           <LabPillarJumpBar tab="checkup" />
-          <div className="hidden">
-            <div className="flex flex-wrap items-center gap-1.5">
-              {[
-                { id: "structure" as const, label: "🔍 結構健檢（生時・五行・紫微）" },
-                { id: "wellbeing" as const, label: "💚 30 秒狀態快測與微行動" },
-                { id: "all" as const, label: "全部展開" },
-              ].map((opt) => {
-                const active = checkupSubTab === opt.id;
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => setCheckupSubTab(opt.id)}
-                    className="rounded-xl px-3 py-1.5 text-xs font-semibold transition cursor-pointer"
-                    style={{
-                      backgroundColor: active ? "var(--accent-brand)" : "transparent",
-                      color: active ? "var(--btn-primary-text)" : "var(--text-main)",
-                    }}
-                  >
-                    {opt.label}
-                  </button>
-                );
-              })}
-            </div>
-            <span className="text-[11px] text-[var(--text-muted)] px-2 hidden sm:inline">
-              先確認盤面結構，再檢視當下心理狀態
-            </span>
-          </div>
+
 
           {(checkupSubTab === "structure" || checkupSubTab === "all") && (
             <NeuroSymbolicCheckupStage
@@ -665,36 +695,66 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       {activeTab === "radar" && (
         <div className="space-y-6">
       <LabPillarJumpBar tab="radar" />
-      {/* Non-Clinical & Zero-Knowledge Local-First Notice */}
-      <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
-        <div className="flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-[var(--accent-brand)] shrink-0" />
-          <span>
-            <strong className="text-[var(--text-main)]">Local-First 隱私優先・非臨床自我覺察聲明：</strong>
-            所有心理作答、依附快篩與人生事件僅存於本機瀏覽器（版本化附加紀錄，未來支援零知識加密同步），嚴格限定於自我覺察與決策輔助，不構成臨床心理診斷。
-          </span>
+      {/* Privacy & Sub-View Focus Switcher */}
+      <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-3 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-[var(--accent-brand)] shrink-0" />
+            <span>
+              <strong className="text-[var(--text-main)]">隱私優先・自我覺察聲明：</strong>
+              所有作答與紀錄皆只保存在你的本機瀏覽器，僅供個人自我覺察與生活規劃參考，不構成醫療診斷。
+            </span>
+          </div>
+          {hasAnyCalibration && (
+            <button
+              type="button"
+              onClick={handleResetAll}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-3 py-1 text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
+            >
+              <RotateCcw className="w-3 h-3" />
+              重設全部校準
+            </button>
+          )}
         </div>
-        {hasAnyCalibration && (
-          <button
-            type="button"
-            onClick={handleResetAll}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-3 py-1 text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors"
-          >
-            <RotateCcw className="w-3 h-3" />
-            重設全部校準
-          </button>
-        )}
+
+        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--border-subtle)]">
+          {[
+            { id: "overview" as const, label: "1. 總覽與 6D 雷達" },
+            { id: "decisions" as const, label: "2. 安全誤差與行動推薦" },
+            { id: "rhythm" as const, label: "3. 精力節律與決定模擬" },
+          ].map((viewOpt) => {
+            const active = radarSubView === viewOpt.id;
+            return (
+              <button
+                key={viewOpt.id}
+                type="button"
+                onClick={() => setRadarSubView(viewOpt.id)}
+                className="rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-colors cursor-pointer"
+                style={{
+                  borderColor: active ? "var(--accent-brand)" : "var(--border-strong)",
+                  backgroundColor: active ? "var(--accent-brand)" : "var(--bg-card-elevated)",
+                  color: active ? "var(--btn-primary-text)" : "var(--text-main)",
+                }}
+              >
+                {viewOpt.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
+      {radarSubView === "overview" && (
+      <div className="space-y-6">
+      <MetaphysicalLivingCoreCard core={metaphysicalCore} />
       {/* Section 1: 6D Unified Vector & Dual Radar */}
       <section id="lab-mod-radar-6d" className="scroll-mt-24 antique-frame rounded-2xl p-5 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
-              01 · UNIFIED 6D BEHAVIOR VECTOR
+              01 · 六大特質雷達對比
             </p>
             <h2 className="text-lg sm:text-xl font-serif font-bold text-[var(--text-main)] mt-0.5">
-              先天十脈先驗（Prior）vs. 貝氏活盤（Posterior）
+              先天命盤起點 vs. 校準後現在的你
             </h2>
           </div>
           <div className="flex flex-wrap gap-2 text-xs">
@@ -814,11 +874,11 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
-              02 · PRIOR-INITIALIZED IRT / CAT & ECR-R ATTACHMENT
+              02 · 精選特質測評與關係安全感
             </p>
             <h2 className="text-lg font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
               <Brain className="w-4 h-4 text-[var(--accent-brand)]" />
-              先驗驅動 IRT/CAT 自適應心理校準
+              精選特質互動校準
             </h2>
           </div>
 
@@ -832,7 +892,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                   : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
-              IRT/CAT 自適應出題
+              智慧精選題庫
             </button>
             <button
               type="button"
@@ -852,8 +912,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="text-[var(--text-muted)]">
-                作答進度 <strong className="text-[var(--text-main)]">{catSession.totalAnswered} / {catSession.maxItems}</strong> 題 · 平均標準誤{" "}
-                <strong className="text-[var(--accent-brand)]">SE = {catSession.meanSe}</strong>（收斂門檻 ≤ {catSession.seThreshold}）
+                作答進度 <strong className="text-[var(--text-main)]">{catSession.totalAnswered} / {catSession.maxItems}</strong> 題 · 推估精準度誤差 <strong className="text-[var(--accent-brand)]">{catSession.meanSe}</strong>
               </span>
               {catResponses.length > 0 && (
                 <button
@@ -861,7 +920,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                   onClick={() => setCatResponses([])}
                   className="text-[11px] text-[var(--text-muted)] hover:text-[var(--accent-brand)] underline"
                 >
-                  重新自適應測評
+                  重新開始測評
                 </button>
               )}
             </div>
@@ -878,10 +937,10 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                 <CheckCircle2 className="w-5 h-5 text-[var(--accent-brand)] shrink-0 mt-0.5" />
                 <div className="space-y-1 text-xs">
                   <div className="font-bold text-[var(--text-main)]">
-                    自適應測評已完成並收斂（共 {catSession.totalAnswered} 題，平均 SE = {catSession.meanSe}）
+                    特質校準已完成（共 {catSession.totalAnswered} 題）
                   </div>
                   <p className="text-[var(--text-muted)] leading-relaxed">
-                    系統已自動將你的 6 維 IRT 估計值灌入上方共軛貝氏活盤，並同步更新天性／後天落差與十脈共振權重。
+                    系統已自動把你的 6 項真實特質更新到上方活盤雷達圖，並同步調整各項參考權重。
                   </p>
                 </div>
               </div>
@@ -892,7 +951,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                     鎖定維度：{BEHAVIOR_AXES.find((a) => a.id === catSession.nextItem!.axis)?.label}
                   </span>
                   <span className="rounded-full bg-[var(--bg-card)] border border-[var(--border-strong)] text-[var(--text-muted)] px-2.5 py-0.5 font-mono">
-                    MFI 費雪資訊量 {catSession.nextItemFisherInfo}
+                    高鑑別度精選題
                   </span>
                 </div>
                 <p className="text-sm sm:text-base font-medium text-[var(--text-main)] leading-relaxed">
@@ -930,7 +989,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                       {ax.label}
                     </span>
                     <span className="font-mono text-[var(--accent-brand)]">
-                      {isSet ? `自評 ${currentVal}` : `先驗 ${Math.round(prior.vector[ax.id])}`}
+                      {isSet ? `自評 ${currentVal}` : `先天 ${Math.round(prior.vector[ax.id])}`}
                     </span>
                   </div>
                   <input
@@ -959,7 +1018,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-[var(--text-main)] flex items-center gap-2">
               <HeartHandshake className="w-4 h-4 text-[var(--accent-gold)]" />
-              ECR-R 成人依附快篩（關係合盤動力校準・6 題）
+              親密關係安全感快篩（6 題）
             </h3>
             {attachmentResult && (
               <span className="rounded-full bg-[var(--accent-gold)]/15 text-[var(--accent-gold)] px-2.5 py-0.5 text-xs font-semibold">
@@ -1008,12 +1067,17 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         </div>
       </section>
 
+      </div>
+      )}
+
+      {radarSubView === "rhythm" && (
+      <div className="space-y-6">
       {/* Section 3: Append-Only Milestone Log + Softmax System Weights */}
       <section id="lab-mod-cosinor" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-7 antique-frame rounded-2xl p-5 sm:p-6 space-y-4">
           <div>
             <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
-              03 · APPEND-ONLY MILESTONE LOG
+              03 · 人生重大里程碑
             </p>
             <h2 className="text-lg font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
               <History className="w-4 h-4 text-[var(--accent-brand)]" />
@@ -1122,7 +1186,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         <div className="lg:col-span-5 antique-frame rounded-2xl p-5 sm:p-6 space-y-4">
           <div>
             <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
-              04 · SOFTMAX SYSTEM WEIGHTS
+              04 · 個人化十脈參考權重
             </p>
             <h2 className="text-lg font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
               <GitBranch className="w-4 h-4 text-[var(--accent-brand)]" />
@@ -1176,11 +1240,11 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
-              05 · COSINOR RHYTHM & SCM CAUSAL SANDBOX
+              05 · 七日精力曲線與決定前模擬
             </p>
             <h2 className="text-lg font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
               <Compass className="w-4 h-4 text-[var(--accent-brand)]" />
-              Cosinor 生理節律 × 結構因果反事實沙盤（DoWhy 反駁檢驗）
+              七日精力節律 × 重大決定前風險模擬
             </h2>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -1207,7 +1271,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
             <div className="flex items-center justify-between text-xs">
               <span className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
                 <Activity className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
-                時間生物學 Cosinor 7 日精力節律打卡
+                七日精力起伏打卡
               </span>
               {energyCheckins.length < 3 && (
                 <button
@@ -1285,9 +1349,9 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         {/* SCM DAG & Explicit Assumptions (DoWhy Discipline) */}
         <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-2.5 text-xs">
           <div className="font-mono text-[11px] text-[var(--accent-brand)] bg-[var(--accent-brand)]/10 rounded-lg px-3 py-1.5">
-            SCM DAG：{scmReport.dagEquation}
+            推演路徑：{scmReport.dagEquation}
           </div>
-          <div className="font-semibold text-[var(--text-main)]">因果推論前提假設（先揭露假設，再看推估）：</div>
+          <div className="font-semibold text-[var(--text-main)]">模擬前提說明（先說清楚假設，再看結果）：</div>
           <ul className="list-disc pl-5 space-y-1 text-[var(--text-muted)]">
             {scmReport.assumptions.map((a, i) => (
               <li key={i}>{a}</li>
@@ -1308,7 +1372,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           </div>
 
           <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
-            <div className="text-[11px] text-[var(--text-muted)]">干預效應 ATE（啟用 CBT 護欄）</div>
+            <div className="text-[11px] text-[var(--text-muted)]">加上保護護欄後的預期改善</div>
             <div className="text-xl font-mono font-bold text-[var(--accent-brand)] mt-1">
               +{scmReport.ateWithGuardrail} pts
             </div>
@@ -1321,7 +1385,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
             <div className="text-[11px] text-[var(--text-muted)] flex items-center gap-1">
               <ShieldAlert className="w-3.5 h-3.5 text-[var(--accent-gold)]" />
-              未觀測干擾翻轉門檻 δ_U*
+              外部變數影響翻轉門檻
             </div>
             <div className="text-xl font-mono font-bold text-[var(--accent-gold)] mt-1">
               {scmReport.unobservedConfounderFlipThreshold} pts
@@ -1348,11 +1412,19 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         </div>
       </section>
 
-      {/* Section 5: NS-CM v8.0 Conformal Prediction, Online Changepoint, Contextual Bandit & 6D Keystone Network */}
+      </div>
+      )}
+
+      {radarSubView === "decisions" && (
+      <div className="space-y-6">
+      {/* Section 5: Decision Intelligence */}
       <NsCmV8IntelligenceCard analysis={analysis} living={living} />
 
       {/* Section 6: NS-CM v9.0 N=1 Temporal Causal Discovery, BSTS CausalImpact, CATE Uplift & Robust Pareto */}
       <NsCmV9FrontierCard analysis={analysis} living={living} />
+
+      </div>
+      )}
 
           <LabPillarFooterNav currentTab="radar" onSelectTab={handleSelectTab} />
         </div>

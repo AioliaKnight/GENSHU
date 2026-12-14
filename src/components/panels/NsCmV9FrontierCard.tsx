@@ -20,7 +20,6 @@ import {
   discoverTemporalCausalGraph,
   estimateHeterogeneousUplift,
   evaluateCausalImpactEvent,
-  NS_CM_V9_ENGINE_VERSION,
   type CausalImpactReport,
   type RobustParetoResult,
   type TemporalCausalDiscoveryResult,
@@ -195,7 +194,7 @@ function CausalImpactSvg({ report }: { report: CausalImpactReport }) {
       viewBox={`0 0 ${w} ${h}`}
       className="w-full select-none"
       role="img"
-      aria-label="BSTS 反事實因果效應對照圖"
+      aria-label="轉折前後影響對照圖"
     >
       {[25, 50, 75].map((yVal) => (
         <line
@@ -430,10 +429,10 @@ export function NsCmV9FrontierCard({
     label: string;
     icon: React.ComponentType<{ className?: string }>;
   }> = [
-    { id: "tigramite", label: "N=1 滯後因果圖", icon: GitCommitHorizontal },
-    { id: "causal_impact", label: "轉折反事實檢驗", icon: TrendingUp },
-    { id: "cate_uplift", label: "異質增益 CATE", icon: ArrowUpRight },
-    { id: "pareto", label: "多目標柏拉圖前緣", icon: Layers },
+    { id: "tigramite", label: "誰在牽動明天", icon: GitCommitHorizontal },
+    { id: "causal_impact", label: "轉折前後對照", icon: TrendingUp },
+    { id: "cate_uplift", label: "哪種做法最適合你", icon: ArrowUpRight },
+    { id: "pareto", label: "三項兼顧的平衡點", icon: Layers },
   ];
 
   return (
@@ -445,7 +444,7 @@ export function NsCmV9FrontierCard({
       <div className="space-y-3">
         <div>
           <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
-            07 · NS-CM v9.0 CAUSAL DISCOVERY & PARETO FRONTIER
+            07 · 因果牽動與多目標平衡
           </p>
           <h2 className="text-lg sm:text-xl font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
             <Compass className="w-4 h-4 text-[var(--accent-brand)]" />
@@ -483,25 +482,25 @@ export function NsCmV9FrontierCard({
         {/* Row 2: Static semantic highlight pills */}
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="tier-tag-static pill-brand font-medium">
-            驅動源：{causalGraph.driverLabel} → {causalGraph.receiverLabel}
+            最常帶動：{causalGraph.driverLabel} → {causalGraph.receiverLabel}
           </span>
           <span className="tier-tag-static pill-gold font-medium">
-            最佳柏拉圖膝點：{paretoResult.kneePoint.label}（MVaR {paretoResult.kneePoint.mvarFloor}）
+            最佳平衡策略：{paretoResult.kneePoint.label}（保底 {paretoResult.kneePoint.mvarFloor}）
           </span>
           <span className="tier-tag-static">
-            個人首選 CATE：+{cateResult.optimalStrategy.cateUpliftPts} 分
+            最適合你的提升：+{cateResult.optimalStrategy.cateUpliftPts} 分
           </span>
           <span className="tier-tag-static">
             轉折效應：{causalImpact.pointEffect >= 0 ? "+" : ""}
-            {causalImpact.pointEffect} 分（p={causalImpact.posteriorTailProb}）
+            {causalImpact.pointEffect} 分
           </span>
         </div>
 
         {/* Row 3: Internal engine colophon */}
         <div className="flex flex-wrap items-center gap-3 text-[11px] text-[var(--text-muted)]">
-          <span className="tier-meta-item">{NS_CM_V9_ENGINE_VERSION}</span>
+          <span className="tier-meta-item">純本機運算</span>
           <span className="tier-meta-item">
-            tigramite PCMCI+ · google/CausalImpact · EconML DML · BoTorch MVaR（Clean-Room MIT）
+            根據個人紀錄推估前後影響與最佳平衡點
           </span>
         </div>
       </div>
@@ -531,7 +530,7 @@ export function NsCmV9FrontierCard({
                   : `先驗模擬預覽（實測 ${causalGraph.dayCount}/7 天）`}
               </span>
               <span className="font-mono text-[11px] text-[var(--accent-brand)]">
-                {causalGraph.ruleCode}
+                {causalGraph.dayCount} 天脈搏追蹤
               </span>
             </div>
             <p className="text-xs leading-relaxed text-[var(--text-muted)]">
@@ -605,7 +604,7 @@ export function NsCmV9FrontierCard({
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="inline-block w-4 h-0.5 border-t-2 border-dashed border-[var(--accent-gold)]" />
-                  若無轉折反事實預期（90% 帶）
+                  如果沒發生該轉折的推估走向
                 </span>
               </div>
             </div>
@@ -613,15 +612,15 @@ export function NsCmV9FrontierCard({
             <div className="lg:col-span-5 space-y-2.5 text-xs">
               <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-3.5">
                 <div className="text-[11px] text-[var(--text-muted)]">
-                  BSTS 因果檢驗結論（{causalImpact.ruleCode}）
+                  轉折前後影響評估
                 </div>
                 <div className="text-base font-serif font-bold text-[var(--accent-brand)] mt-1">
                   {causalImpact.verdictLabel}
                 </div>
                 <div className="text-[11px] text-[var(--text-muted)] mt-1">
-                  淨點效應 {causalImpact.pointEffect >= 0 ? "+" : ""}
-                  {causalImpact.pointEffect} 分 · 累積 {causalImpact.cumulativeEffect >= 0 ? "+" : ""}
-                  {causalImpact.cumulativeEffect} 分 · p = {causalImpact.posteriorTailProb}
+                  淨變化 {causalImpact.pointEffect >= 0 ? "+" : ""}
+                  {causalImpact.pointEffect} 分 · 累積影響 {causalImpact.cumulativeEffect >= 0 ? "+" : ""}
+                  {causalImpact.cumulativeEffect} 分
                 </div>
               </div>
               <p className="text-[var(--text-muted)] leading-relaxed">
@@ -637,7 +636,7 @@ export function NsCmV9FrontierCard({
         <div className="space-y-3.5">
           <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-4 py-3 text-xs space-y-1">
             <div className="font-semibold text-[var(--text-main)]">
-              個人化條件協變量（{cateResult.ruleCode}）：{cateResult.covariateSummary}
+              專屬你的條件背景：{cateResult.covariateSummary}
             </div>
             <p className="text-[var(--text-muted)] leading-relaxed">
               {cateResult.plainExplanation}
@@ -664,12 +663,12 @@ export function NsCmV9FrontierCard({
                       st.isOptimalPolicy ? "pill-brand" : ""
                     }`}
                   >
-                    CATE {st.cateUpliftPts >= 0 ? "+" : ""}
-                    {st.cateUpliftPts}
+                    預估提升 {st.cateUpliftPts >= 0 ? "+" : ""}
+                    {st.cateUpliftPts} 分
                   </span>
                 </div>
                 <div className="text-[11px] text-[var(--text-muted)]">
-                  90% 信賴區間 [{st.ciLower}, {st.ciUpper}] · 群體平均 ATE +{st.populationBaseAte}
+                  合理範圍 [{st.ciLower}, {st.ciUpper}] · 一般人平均 +{st.populationBaseAte}
                 </div>
                 <p className="text-[var(--text-muted)] leading-relaxed">
                   {st.heterogeneityDriver}
@@ -686,9 +685,9 @@ export function NsCmV9FrontierCard({
           <div className="lg:col-span-5">
             <ParetoFrontierSvg pareto={paretoResult} />
             <div className="mt-1 flex items-center justify-center gap-3 text-[11px] text-[var(--text-muted)]">
-              <span>● 藍綠：均衡膝點</span>
-              <span>● 茶金：柏拉圖前緣</span>
-              <span>● 灰：劣勢支配解</span>
+              <span>● 藍綠：最穩健平衡點</span>
+              <span>● 茶金：優質平衡解</span>
+              <span>● 灰：不建議選項</span>
             </div>
           </div>
 
@@ -710,17 +709,17 @@ export function NsCmV9FrontierCard({
                       <span className="font-semibold text-[var(--text-main)]">{pt.label}</span>
                       {pt.isKneePick && (
                         <span className="tier-tag-static pill-brand text-[10px]">
-                          抗雜訊最佳膝點
+                          最穩健平衡點
                         </span>
                       )}
                       {!pt.isKneePick && pt.isParetoOptimal && (
                         <span className="tier-tag-static pill-gold text-[10px]">
-                          柏拉圖非支配解
+                          優質平衡解
                         </span>
                       )}
                     </div>
                     <span className="font-mono text-[11px] text-[var(--accent-brand)]">
-                      MVaR 底線 {pt.mvarFloor}
+                      最壞情況保底 {pt.mvarFloor}
                     </span>
                   </div>
                   <div className="text-[11px] text-[var(--text-muted)]">

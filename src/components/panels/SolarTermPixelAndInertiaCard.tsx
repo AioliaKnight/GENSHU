@@ -52,7 +52,7 @@ export function SolarTermPixelAndInertiaCard() {
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <CalendarDays className="h-4 w-4" />
-            <span>二十四節氣 × 近 28 天能量像素牆（Year in Pixels）</span>
+            <span>二十四節氣 × 近 28 天能量牆</span>
           </div>
           <p className="text-xs text-[var(--text-muted)] leading-relaxed">
             每天完成上方 15 秒微校準，方格就會自動上色；標有金邊的日期為節氣交界，幫你一眼看出自己在哪些節氣最有精力。
@@ -107,7 +107,7 @@ export function SolarTermPixelAndInertiaCard() {
         <div className="flex items-center justify-between gap-2">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <Activity className="h-4 w-4" />
-            <span>連續時間情緒慣性（ctsem / N=1 動態）</span>
+            <span>情緒回彈速度與個人狀態追蹤</span>
           </div>
           <span className="rounded-full bg-[var(--accent-brand)]/12 text-[var(--accent-brand)] px-2.5 py-0.5 text-[11px] font-semibold">
             {dynamics.qc.qualityBadge}
@@ -121,7 +121,7 @@ export function SolarTermPixelAndInertiaCard() {
               {dynamics.recoveryHalfLifeDays} 天
             </div>
             <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
-              跨日延續係數 φ = {dynamics.dailyCarryoverPhi}
+              情緒跨日延續度 {Math.round(dynamics.dailyCarryoverPhi * 100)}%
             </div>
           </div>
           <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3.5">
@@ -143,7 +143,7 @@ export function SolarTermPixelAndInertiaCard() {
         <div className="flex items-start gap-2 rounded-xl bg-[var(--bg-reading-well)] px-3.5 py-2.5 text-[11px] text-[var(--text-muted)] leading-relaxed">
           <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent-brand)] shrink-0 mt-0.5" />
           <span>
-            <strong className="text-[var(--text-main)]">史丹佛等級 EMA 防雜訊品管：</strong>
+            <strong className="text-[var(--text-main)]">防雜訊自動過濾：</strong>
             {dynamics.qc.summary}
           </span>
         </div>
