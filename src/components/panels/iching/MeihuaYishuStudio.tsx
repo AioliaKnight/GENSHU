@@ -1,5 +1,8 @@
 "use client";
 
+import { getYaoCiAt } from "@/lib/data/iching384YaoCiDB";
+import { ICHING_64_EXTENDED_DB } from "@/lib/data/iching64ExtendedCanonDB";
+
 import React, { useEffect, useState } from "react";
 import {
   ArrowLeftRight,
@@ -980,6 +983,46 @@ export function MeihuaYishuStudio({
               </p>
             </div>
           )}
+
+          {/* 周易動爻原典爻辭 × 64 卦擴充典籍（盲區與資源節奏） */}
+          {(() => {
+            const movingYao = getYaoCiAt(meihuaResult.primaryHex.kingWen, meihuaResult.movingLine);
+            const ext = ICHING_64_EXTENDED_DB[meihuaResult.primaryHex.kingWen];
+            return (
+              <div className="pt-2.5 border-t border-[var(--border-subtle)]/70 space-y-2 text-xs">
+                <div className="rounded-lg surface-card border border-[var(--accent-gold)]/40 p-3 space-y-1">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <span className="font-bold tone-gold text-[11.5px]">
+                      本卦動爻原典爻辭（{meihuaResult.primaryHex.name}・{meihuaResult.movingLineName}）
+                    </span>
+                    <span className="text-[10px] px-1.5 py-0.5 rounded surface-elevated border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                      判詞傾向：{movingYao.tendency}
+                    </span>
+                  </div>
+                  <p className="font-serif-editorial text-[13.5px] font-semibold text-[var(--text-main)] leading-relaxed">
+                    {movingYao.text}
+                  </p>
+                  <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                    變卦（之卦）【{meihuaResult.changedHex.name}】卦辭：{meihuaResult.changedHex.guaCi}（{meihuaResult.changedHex.plainMeaning}）
+                  </p>
+                </div>
+                {ext && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11.5px]">
+                    <div className="rounded-lg surface-card border border-[var(--border-subtle)] p-2.5 space-y-0.5">
+                      <div className="font-bold text-[var(--accent-brand)]">
+                        原型定調：{ext.archetypeTag}・資源節奏
+                      </div>
+                      <p className="text-[var(--text-secondary)] leading-relaxed">{ext.wealthTimingNote}</p>
+                    </div>
+                    <div className="rounded-lg surface-card border border-[var(--border-subtle)] p-2.5 space-y-0.5">
+                      <div className="font-bold tone-cinnabar">潛在盲區提醒</div>
+                      <p className="text-[var(--text-secondary)] leading-relaxed">{ext.blindspotWarning}</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })()}
         </div>
 
         {/* 3. Staggered 3-Stage Evolution Track: Primary -> Nuclear -> Changed */}

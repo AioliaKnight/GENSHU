@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { toast } from "sonner";
 import { getTarotArtworkPath, MAJOR_ARCANA, TAROT_78_DECK, TAROT_CARD_BACK_IMG } from "@/lib/data/tarot78DB";
 import { getTarotEsotericMeta } from "@/lib/data/tarotDeepSystemsDB";
+import { TAROT_78_VISUAL_JUNG_DB, analyzeSpreadVisualAndArchetypes } from "@/lib/data/tarotVisualJungDB";
 import { analyzeKabbalahSpread, getCardKabbalahProfile, SEPHIROTH_MAP, PATH_BY_NUMBER } from "@/lib/data/kabbalahTreeDB";
 import {
   analyzePictorialInteractions,
@@ -2138,6 +2139,31 @@ export function TarotPanel({
                                     )}
                                   </div>
                                 )}
+
+                                {(() => {
+                                  const vj = TAROT_78_VISUAL_JUNG_DB[activeCard.cardId];
+                                  if (!vj) return null;
+                                  return (
+                                    <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)]/70">
+                                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--text-secondary)]">
+                                        <span className="px-2 py-0.5 rounded surface-card border border-[var(--border-subtle)] font-semibold">
+                                          色票氣場：{vj.palette}
+                                        </span>
+                                        <span className="px-2 py-0.5 rounded surface-card border border-[var(--border-subtle)]">
+                                          原型家族：{vj.jungianFamily}
+                                        </span>
+                                      </div>
+                                      <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                                        <strong className="text-[var(--text-main)]">姿態與視線焦點：</strong>
+                                        {vj.gazeAndPosture}
+                                      </p>
+                                      <div className="rounded-lg bg-[var(--bg-reading-well)] border border-[var(--accent-gold)]/35 px-3 py-2 text-[11.5px] leading-relaxed">
+                                        <strong className="tone-gold block mb-0.5">榮格自我覺察提問</strong>
+                                        <span className="text-[var(--text-main)]">{vj.journalPrompt}</span>
+                                      </div>
+                                    </div>
+                                  );
+                                })()}
                               </div>
                             )}
                           </div>
@@ -2440,6 +2466,51 @@ export function TarotPanel({
                   <div className="editorial-callout callout-gold editorial-prose">
                     {result.synthesisVerdict}
                   </div>
+
+                  {result.cards.length >= 2 && (() => {
+                    const spreadVis = analyzeSpreadVisualAndArchetypes(
+                      result.cards.map((c) => ({
+                        cardId: c.cardId,
+                        name: c.name,
+                        isReversed: c.isReversed,
+                      }))
+                    );
+                    return (
+                      <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5 text-xs">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-bold tone-gold">
+                            全陣視覺色調 × 榮格原型群像
+                          </span>
+                          <span className="px-2 py-0.5 rounded-full text-[10.5px] font-semibold surface-elevated border border-[var(--border-subtle)] text-[var(--text-main)]">
+                            {spreadVis.dominantColorAtmosphere}
+                          </span>
+                        </div>
+                        <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+                          {spreadVis.colorAtmosphereNote}
+                        </p>
+                        <p className="text-[12px] text-[var(--text-main)] leading-relaxed">
+                          {spreadVis.archetypeDialogue}
+                        </p>
+                        {spreadVis.recurringMotifs.length > 0 && (
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                            {spreadVis.recurringMotifs.map((m) => (
+                              <div
+                                key={m.motif}
+                                className="rounded-lg surface-elevated border border-[var(--border-subtle)] px-2.5 py-2 space-y-0.5"
+                              >
+                                <div className="text-[11px] font-bold text-[var(--accent-brand)]">
+                                  重複母題：{m.motif}（{m.count} 張：{m.cards.join("、")}）
+                                </div>
+                                <div className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                                  {m.insight}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })()}
 
                   {/* Practical Yes/No Polarity + Suit Timing Velocity */}
                   {(result.yesNoSignal || result.timingEstimate) && (

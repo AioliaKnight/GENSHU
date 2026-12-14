@@ -1362,3 +1362,27 @@ export async function run(ctx) {
   assert.ok(nextLn.hexagram.kingWen >= 1 && nextLn.hexagram.kingWen <= 64);
   console.log("✓ Test #64: 384 YaoCi DB + Zhu Xi 0-6 focus + Heluo GuaQi/LiuNian synthesis passed");
 }
+
+// Test #65: Dormant DB activation (Tarot Visual/Jung 78-card spread synthesis, 64 Extended DB, and ⌘K 384 YaoCi search)
+{
+  const { TAROT_78_VISUAL_JUNG_DB, analyzeSpreadVisualAndArchetypes } = await import("../src/lib/data/tarotVisualJungDB.ts");
+  const { ICHING_64_EXTENDED_DB } = await import("../src/lib/data/iching64ExtendedCanonDB.ts");
+  const { searchUnifiedKnowledge } = await import("../src/lib/data/unifiedKnowledgeRegistry.ts");
+
+  assert.equal(Object.keys(TAROT_78_VISUAL_JUNG_DB).length, 78, "TAROT_78_VISUAL_JUNG_DB must cover all 78 cards");
+  const spreadSyn = analyzeSpreadVisualAndArchetypes([
+    { cardId: "major-0", name: "愚者", isReversed: false },
+    { cardId: "major-1", name: "魔術師", isReversed: false },
+    { cardId: "major-19", name: "太陽", isReversed: false },
+  ]);
+  assert.ok(spreadSyn.dominantColorAtmosphere.length > 0, "Spread synthesis must produce dominantColorAtmosphere");
+  assert.ok(spreadSyn.archetypeDialogue.length > 0, "Spread synthesis must produce archetypeDialogue");
+
+  assert.equal(Object.keys(ICHING_64_EXTENDED_DB).length, 64, "ICHING_64_EXTENDED_DB must cover all 64 hexagrams");
+
+  const yaoHits = searchUnifiedKnowledge("潛龍", 10);
+  assert.ok(yaoHits.some((h) => h.id.startsWith("iching-yao-1-1")), "⌘K search must index 384 YaoCi (潛龍)");
+  const yongHits = searchUnifiedKnowledge("用九", 10);
+  assert.ok(yongHits.some((h) => h.id === "iching-用九"), "⌘K search must index YongJiu");
+  console.log("✓ Test #65: Tarot 78 Visual/Jung spread synthesis + 64 Extended DB + ⌘K 384 YaoCi indexing passed");
+}

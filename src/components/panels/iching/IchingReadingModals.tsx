@@ -1,5 +1,7 @@
 "use client";
 
+import { getHexagramYaoCi, getYongJiuYongLiu } from "@/lib/data/iching384YaoCiDB";
+
 import React, { useMemo, useState } from "react";
 import { AppDialog } from "@/components/common/AppDialog";
 import {
@@ -299,7 +301,63 @@ export function HexagramDeepReadModal({
               </p>
             </div>
 
-            {/* Modern Practical Reading Grid */}
+            {/* Complete 6-Line Original YaoCi (384 YaoCi DB + YongJiu/YongLiu) */}
+            {(() => {
+              const allYao = getHexagramYaoCi(hex.kingWen);
+              const yong = getYongJiuYongLiu(hex.kingWen);
+              return (
+                <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                      《周易》全六爻原典爻辭（初爻～上爻{yong ? `・含${yong.title}` : ""}）
+                    </div>
+                    <span className="text-[10.5px] text-[var(--text-muted)]">
+                      共 {allYao.length} 爻原典全文
+                    </span>
+                  </div>
+                  <div className="space-y-1.5">
+                    {allYao.map((y) => {
+                      const isMov = movingMask[y.line - 1];
+                      return (
+                        <div
+                          key={`modal-yao-${y.line}`}
+                          className={`rounded-lg px-3 py-2 text-xs border ${
+                            isMov
+                              ? "bg-[var(--accent-cinnabar-bg)]/70 border-[var(--accent-cinnabar)]/45"
+                              : "surface-elevated border-transparent"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2 mb-0.5">
+                            <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                              第 {y.line} 爻{isMov ? "・目前標記變爻" : ""}
+                            </span>
+                            <span className="text-[10px] px-1.5 py-0.2 rounded surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                              判詞傾向：{y.tendency}
+                            </span>
+                          </div>
+                          <p className="font-serif-editorial text-[13px] text-[var(--text-main)] leading-relaxed">
+                            {y.text}
+                          </p>
+                        </div>
+                      );
+                    })}
+                    {yong && (
+                      <div className="rounded-lg px-3 py-2 text-xs surface-elevated border border-[var(--accent-gold)]/40 space-y-0.5">
+                        <div className="text-[10.5px] font-bold tone-gold">
+                          {yong.title}（六爻全變特例）
+                        </div>
+                        <p className="font-serif-editorial text-[13px] text-[var(--text-main)]">
+                          {yong.text}
+                        </p>
+                        <p className="text-[11px] text-[var(--text-secondary)]">{yong.plainGuide}</p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
+
+                        {/* Modern Practical Reading Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2">
                 <div className="font-serif-editorial font-bold text-sm tone-gold">

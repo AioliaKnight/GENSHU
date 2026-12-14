@@ -28,6 +28,8 @@ import {
 } from "./fengShuiAndCyclesDB";
 import { ICHING_64_DB } from "./iching64Hexagrams";
 import { HELUO_CANON_RULES } from "./heluoLishuCanonDB";
+import { ICHING_384_YAOCI_DB, YONG_JIU_YONG_LIU_DB } from "./iching384YaoCiDB";
+import { ICHING_64_EXTENDED_DB } from "./iching64ExtendedCanonDB";
 import {
   FOUR_WORLDS,
   KABBALAH_22_PATHS,
@@ -948,6 +950,56 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         subtitle: m.period9Pattern,
         snippet: `${m.spatialFocus} ▸ ${m.wealthActivation}`,
         targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const hex of Object.values(ICHING_64_DB)) {
+    const yaos = ICHING_384_YAOCI_DB[hex.kingWen] ?? [];
+    for (const y of yaos) {
+      if (y.text.includes(q) || q.includes("爻辭") || q.includes("384爻")) {
+        hits.push({
+          id: `iching-yao-${hex.kingWen}-${y.line}`,
+          source: `《周易》384 爻辭 · 第 ${hex.kingWen} 卦 ${hex.name}`,
+          title: `${hex.name}卦・第 ${y.line} 爻（傾向：${y.tendency}）`,
+          subtitle: y.text,
+          snippet: `${hex.guaCi}｜${hex.plainMeaning}`,
+          targetTab: "iching",
+        });
+      }
+    }
+    const ext = ICHING_64_EXTENDED_DB[hex.kingWen];
+    if (
+      ext &&
+      (ext.archetypeTag.includes(q) ||
+        ext.xuGuaZhuan.includes(q) ||
+        ext.blindspotWarning.includes(q) ||
+        ext.wealthTimingNote.includes(q))
+    ) {
+      hits.push({
+        id: `iching-ext-${hex.kingWen}`,
+        source: `《周易》64 卦擴充典籍 · ${ext.archetypeTag}`,
+        title: `第 ${hex.kingWen} 卦・${hex.name}（${ext.archetypeTag}）`,
+        subtitle: ext.xuGuaZhuan,
+        snippet: `盲區提醒：${ext.blindspotWarning}`,
+        targetTab: "iching",
+      });
+    }
+  }
+
+  for (const yong of Object.values(YONG_JIU_YONG_LIU_DB)) {
+    if (
+      yong.title.includes(q) ||
+      yong.text.includes(q) ||
+      yong.plainGuide.includes(q)
+    ) {
+      hits.push({
+        id: `iching-${yong.title}`,
+        source: "《周易》六爻全變特例",
+        title: `${yong.title}・${yong.text}`,
+        subtitle: yong.xiaoXiang,
+        snippet: yong.plainGuide,
+        targetTab: "iching",
       });
     }
   }
