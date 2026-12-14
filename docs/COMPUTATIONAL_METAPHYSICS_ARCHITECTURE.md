@@ -1,139 +1,97 @@
-# 下一代計算命理 × 現代心理學架構與數學規格書
+# 下一代計算命理 × 現代心理學架構與數學規格書（v2.0）
 
-> **版本**：v1.0.0（Phase 1 已實作於 `mingli-studio` v8.2）  
-> **定位**：GENSHU · 天機玄樞 — 計算命理與行為節律核心引擎（Computational Metaphysics & Living-Chart Engine）  
-> **核心原則**：去外部 LLM 幻覺、純 TypeScript 確定性數學運算、本地隱私優先（Local-First）、非臨床自我覺察邊界
-
----
-
-## 1. 典範轉移與設計哲學
-
-傳統命理體系（八字、紫微、西洋占星、易經、卡巴拉）定型於農耕與前現代社會，其核心限制在於「靜態出生快照」與「缺乏可證偽的回饋迴路」，無法解釋同年同月同日同時生的人為何走向截然不同的生命軌跡。
-
-下一代計算命理學將古典符號系統重構為**可校準、會演化、以個人決策為核心的四層引擎**：
-
-1. **多系統統一語義層（Unified 6D Archetypal Space）**：將東西方十脈符號投影到同一個與現代心理計量（Big Five / OCEAN + 風險槓桿）對齊的 6 維行為座標。
-2. **貝氏活盤校準引擎（Conjugate Bayesian Living-Chart Engine）**：將先天命盤視為 $t=0$ 的先驗分布（Prior），結合使用者現代心理量表與真實人生事件日誌，以確定性閉式解計算後驗活盤狀態（Posterior）與「天性 vs. 後天演化落差（Nature–Nurture Delta）」。
-3. **雙軌時間場（Dual-Clock Temporal Field）**：結合宏觀外部週期（流年、大運、星體行運）與微觀個體節律（當下精力、壓力負載），計算內外共振係數。
-4. **反事實決策沙盤（Counterfactual Decision Sandbox）**：結合認知行為療法（CBT）認知重評與接納承諾療法（ACT）護欄，針對具體生活選擇輸出盲點觸發風險與可執行防呆步驟。
+> **版本**：v2.0.0（完整落地於 `mingli-studio` v8.3）  
+> **定位**：GENSHU · 天機玄樞 — 計算命理、自適應心理計量與結構因果決策引擎  
+> **核心原則**：去外部 LLM 幻覺、純 TypeScript 確定性數學運算、Local-First 零知識隱私準備、非臨床自我覺察邊界
 
 ---
 
-## 2. 系統架構與資料流
+## 1. 典範轉移與 v2.0 四大核心升級
+
+相較於傳統靜態命理與第一版啟發式原型，v2.0 架構吸收了開源心理計量、因果推論、時間生物學與本地優先同步四大領域的工程範式，形成四項結構升級：
+
+1. **先驗驅動 IRT / CAT 自適應心理校準（Prior-Initialized CAT）**：以東西十脈先天先驗 $\mu_0$ 作為初始特質估計 $\hat{\theta}_0$，透過最大費雪資訊量（MFI）動態挑出 10–12 題高資訊量題目，並以標準誤停止規則（$\text{SE} \le 0.48$）自動收斂；同步納入 6 題 ECR-R 成人依附快篩。
+2. **貝氏活盤校準與 Softmax 體系權重**：以共軛常態閉式解融合先天先驗、CAT 心理估計與附加式人生里程碑日誌，計算「天性 vs. 後天演化落差（$\Delta_{\text{NN}}$）」與個人化十脈共振權重。
+3. **時間生物學 Cosinor 生理節律擬合**：以最小平方法閉式解擬合使用者的 7 日或近期精力打卡波，估計中值基線 $M$（MESOR）、振幅 $A$ 與峰值相位 $\phi$（Acrophase），與宏觀流年週期構成雙軌時間場。
+4. **結構因果模型（SCM / DAG）與強制反駁敏感度檢驗**：顯式建立混雜因子（先驗 $C$、宏觀週期 $M_t$、未觀測干擾 $U$）、中介變數（微觀精力 $E_t$）與干預動作（$\text{do}(A)$），輸出 CBT 護欄淨提升效應（ATE）與**未觀測干擾翻轉門檻 $\delta_U^*$**。
+
+---
+
+## 2. v2.0 系統架構與資料流
 
 ```mermaid
 flowchart LR
-  subgraph L1["先驗輸入層 (Prior Layer)"]
-    A["十脈天文先驗\n(BaZi · ZiWei · Natal · HD · Numerology)"]
+  subgraph L1["先驗與自適應觀測層"]
+    A["十脈天文先驗\n(6D Prior μ₀, σ₀² → 初始 θ₀)"]
+    B["IRT / CAT 自適應測評\n(MFI 選題 · SE 停題 · ECR-R 依附)"]
   end
 
-  subgraph L2["真實世界觀測層 (Observation Layer)"]
-    B["現代心理量表\n(IPIP Big Five · ECR-R 依附)"]
-    C["附加式事件共振日誌\n(Append-only Event Log + Version)"]
+  subgraph L2["零知識本地資料層 (Local-First Vault)"]
+    C["附加式事件與節律日誌\n(Append-only Log · Versioned · CRDT Ready)"]
   end
 
-  subgraph L3["核心推論層 (Core Inference)"]
-    D["貝氏活盤核心引擎\n(Conjugate Normal-Normal + Softmax 體系權重)"]
-    E["雙軌時間場\n(宏觀流年週期 × 微觀精力節律)"]
+  subgraph L3["核心推論層"]
+    D["貝氏活盤核心\n(Conjugate Posterior Θₜ + Softmax 權重)"]
+    E["Cosinor 雙軌時間場\n(宏觀流年 × E(t) = M + A cos(ωt - φ))"]
   end
 
-  subgraph L4["決策干預層 (Action Layer)"]
-    F["反事實決策沙盤\n(4 大情境阻力模擬 + CBT 護欄)"]
+  subgraph L4["形式因果與決策干預層"]
+    F["SCM 因果決策沙盤\n(DAG · 顯式干擾 U · ATE · 翻轉門檻 δ_U*)"]
   end
 
+  A -->|"Prior θ₀, σ₀"| B
   A -->|"Prior μ₀, σ₀²"| D
-  B -->|"心理觀測 x_obs"| C
+  B -->|"高信度觀測 x_cat"| C
   C -->|"Likelihood 更新"| D
+  C -->|"精力序列"| E
   D -->|"Posterior Θₜ + Δ_NN"| F
-  E -->|"內外共振係數"| F
+  E -->|"雙軌共振係數"| F
 ```
 
 ---
 
-## 3. 開源生態借鏡與技術選型（GitHub Benchmark）
-
-本架構的模組切分與演算法選型參考以下經驗證之開源專案範式：
+## 3. 開源生態借鏡基準（GitHub Benchmark）
 
 | 領域 | 參考專案 | 借鏡設計 | 在本專案的實作方式 |
 | :--- | :--- | :--- | :--- |
-| **大五人格引擎** | [KatherineGuoGuo/bigfive-open](https://github.com/KatherineGuoGuo/bigfive-open) | 零依賴純 TS IPIP-50 題庫、反向計分與 0–100 正規化 | Phase 1 採 6 軸快速對齊，Phase 2 導入 IPIP-50 完整量表 |
-| **深度人格面向** | [Alheimsins/b5-johnson-120-ipip-neo-pi-r](https://github.com/Alheimsins/b5-johnson-120-ipip-neo-pi-r) / [rubynor/bigfive-web](https://github.com/rubynor/bigfive-web) | MIT 授權 120 題 IPIP-NEO-PI-R 與 30 子面向架構 | Phase 2 進階會員 30 面向深度校準題庫來源 |
-| **盲點與版本控管** | [cercol/cercol](https://github.com/cercol/cercol) | IPIP + AB5C 盲點偵測與嚴格題庫版本號（Dataset Versioning） | 強制為每筆校準與事件標註 `instrumentVersion`，確保歷史可比對 |
-| **依附與宣告式量表** | [AshitaOrbis/psyche-public](https://github.com/AshitaOrbis/psyche-public) / [urtuba/psytools](https://github.com/urtuba/psytools) | ECR-R（36 題成人依附）、ERQ-10（情緒調節）與零依賴宣告式計分 | Phase 2 嫁接至雙人合盤與關係動力模組 |
-| **長期事件日誌** | [patrickkidd/btcopilot](https://github.com/patrickkidd/btcopilot) | Append-only Command Log 追蹤人際與生命事件並動態修正狀態 | 設計不可變 `MilestoneResonanceEvent[]` 事件日誌 |
-| **貝氏推論核心** | [bayesjs/bayesjs](https://github.com/bayesjs/bayesjs) / [vangj/jsbayes-lcg](https://github.com/vangj/jsbayes-lcg) | TS 貝氏網路與連續高斯推論模型 | 以純 TS 共軛常態閉式解實作連續 6 維向量更新，零採樣雜訊 |
-| **現代命理工作台** | [tianma-if/zhaoming](https://github.com/tianma-if/zhaoming) / [RedSC1](https://github.com/RedSC1/RedSC1) | Next.js + `iztro` + `lunar-typescript` 與 Local-First 隱私架構 | 堅持本地隱私優先與純確定性運算，拉開與外部 LLM 解盤之差異 |
+| **大五人格引擎** | [KatherineGuoGuo/bigfive-open](https://github.com/KatherineGuoGuo/bigfive-open) / [b5-johnson-120-ipip-neo-pi-r](https://github.com/Alheimsins/b5-johnson-120-ipip-neo-pi-r) | 公領域 IPIP 題庫架構、反向計分與 0–100 正規化 | 建構 30 題分層題庫（含正反向計分與 6 維對齊） |
+| **自適應測評（CAT）** | [douglasrizzo/catsim](https://github.com/douglasrizzo/catsim) / [bigdata-ustc/EduCAT](https://github.com/bigdata-ustc/EduCAT) / [eribean/girth](https://github.com/eribean/girth) | IRT 費雪資訊量（MFI）選題與標準誤停止規則 | 實作於 `adaptivePsychometricsEngine.ts`，以十脈先驗初始化 $\hat{\theta}_0$ |
+| **依附與版本控管** | [cercol/cercol](https://github.com/cercol/cercol) / [AshitaOrbis/psyche-public](https://github.com/AshitaOrbis/psyche-public) / [urtuba/psytools](https://github.com/urtuba/psytools) | 嚴格題庫版本號（Dataset Versioning）與 ECR-R 成人依附維度 | 強制標註 `instrumentVersion` 並內建 6 題 ECR-R 依附分類 |
+| **形式因果與反駁** | [py-why/dowhy](https://github.com/py-why/dowhy) / [causal-inference](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/main/skills/23-Learning-Bayesian-Statistics-baygent-skills/causal-inference/SKILL.md) | 顯式 DAG、未觀測干擾節點 $U$ 與反駁敏感度檢驗 | 升級 `buildScmCounterfactualAnalysis`，輸出假設清單、ATE 與 $\delta_U^*$ |
+| **時間生物學節律** | [nnc-ufmg/circadipy](https://github.com/nnc-ufmg/circadipy) / [circadian-data-standards](https://github.com/circadianmentalhealth/circadian-data-standards) | Cosinor 餘弦節律擬合與標準化穿戴節律欄位 | 實作閉式最小平方 `fitCosinorRhythm` 並預留穿戴裝置欄位 |
+| **零知識本地同步** | [evoluhq/evolu](https://github.com/evoluhq/evolu) / [btcopilot](https://github.com/patrickkidd/btcopilot) / TinyBase | Append-only Command Log、Local SQLite CRDT 與端對端加密 | 採版本化附加日誌結構，未來無縫銜接 Web IndexedDB 與 Expo SQLite 同步 |
+| **貝氏推論與曆算** | [bayesjs/bayesjs](https://github.com/bayesjs/bayesjs) / [jsbayes-lcg](https://github.com/vangj/jsbayes-lcg) / [tianma-if/zhaoming](https://github.com/tianma-if/zhaoming) / [RedSC1](https://github.com/RedSC1/RedSC1) | 確定性連續高斯貝氏推論與 Local-First 曆算架構 | 以純 TS 閉式解運算，零採樣雜訊、零外部 LLM 依賴 |
 
 ---
 
-## 4. 完整數學規格（Mathematical Specification）
+## 4. 完整數學規格（v2.0）
 
-### 4.1 統一 6 維行為座標（Unified 6D Behavior Vector）
+### 4.1 統一 6 維行為座標與先天先驗
+每個個體定義於 $v \in [0, 100]^6$：`O`（開放探索）、`C`（秩序執行）、`E`（外向推進）、`A`（關係親和）、`S`（情緒韌性）、`R`（風險槓桿）。由 $K=6$ 個獨立古典子引擎計算加權先驗均值 $\mu_{0,d}$ 與先驗變異數 $\sigma_{0,d}^2 = \sigma_{\text{base}}^2 + \sum_k w_k(s_{k,d}-\mu_{0,d})^2$。
 
-每個個體的行為基底定義於標準化區間 $v \in [0, 100]^6$：
+### 4.2 先驗驅動 IRT / CAT 選題與更新
+以 2PL 邏輯斯費雪資訊量（Fisher Information）評估每題對軸線 $d$ 的資訊貢獻：
+$$P_i(\theta) = \frac{1}{1 + e^{-a_i(\theta - b_i)}}, \qquad I_i(\theta) = a_i^2 P_i(\theta)\bigl(1 - P_i(\theta)\bigr)$$
+系統選取最大化效用 $U_i = I_i(\hat{\theta}_d)\cdot \text{SE}_d \cdot \gamma_{\text{cov}}$ 的題目，並以精準度疊加更新後驗估計與標準誤，當所有 6 軸 $\text{SE}_d \le 0.48$ 或達 12 題上限即自動停止。
 
-| 軸線 ID | 名稱 | 現代心理學對應（OCEAN+） | 東西方古典對應訊號 |
-| :---: | :--- | :--- | :--- |
-| `O` | 開放探索 | Openness（經驗開放性） | 八字食傷／偏印、占星火風象與天王星、人類圖閘門變動、靈數 3/5/7 |
-| `C` | 秩序執行 | Conscientiousness（盡責與結構力） | 八字正官／正印、紫微紫府武相、占星土象與土星、人類圖定義中心數 |
-| `E` | 外向推進 | Extraversion（行動與外顯能量） | 八字陽干／比劫／身強、占星火象與開創星座、人類圖顯示者／生產者 |
-| `A` | 關係親和 | Agreeableness（協作與同理連結） | 八字正財／食神、紫微天同天梁太陰、占星水風象、合盤維度 |
-| `S` | 情緒韌性 | Emotional Stability（神經質反向） | 八字五行流通度、東西共識度、紫微煞星壓制比、占星土月穩定度 |
-| `R` | 風險槓桿 | Risk & Agency（決策膽識與破局傾向） | 八字七殺／偏財、紫微殺破狼格局、占星火象／固定宮、事業財富跨脈分數 |
+### 4.3 共軛貝氏活盤與 Softmax 體系權重
+$$\tau_{\text{post}, d} = \tau_{0,d} + \tau_{\text{obs}, d} + \tau_{\text{evt}, d}, \qquad \mu_{\text{post}, d} = \frac{\tau_{0,d}\mu_{0,d} + \tau_{\text{obs}, d}x_{\text{obs}, d} + \tau_{\text{evt}, d}x_{\text{evt}, d}}{\tau_{\text{post}, d}}$$
+$$\Delta_{\text{NN}, d} = \mu_{\text{post}, d} - \mu_{0,d}, \qquad w_k^{*} = \frac{\exp(-\text{MAE}_k / 12)}{\sum_j \exp(-\text{MAE}_j / 12)}$$
 
-### 4.2 先天先驗分布（Multi-System Prior $\mu_0, \sigma_0^2$）
+### 4.4 Cosinor 微觀生理節律擬合
+給定 $N \ge 3$ 筆時間點精力觀測 $(t_n, y_n)$ 與週期 $\tau = 7$ 天（$\omega = 2\pi/\tau$），展開為線性模型 $y_n = M + \beta \cos(\omega t_n) + \gamma \sin(\omega t_n) + \varepsilon_n$，透過 $3 \times 3$ 正規方程（Normal Equations）閉式求解 $(M, \beta, \gamma)$：
+$$A = \sqrt{\beta^2 + \gamma^2}, \qquad \phi = \text{atan2}(\gamma, \beta) \bmod 2\pi, \qquad t_{\text{peak}} = \frac{\phi}{\omega}$$
 
-對第 $d \in \{O, C, E, A, S, R\}$ 維度，由 $K=6$ 個獨立古典脈絡子引擎（八字、紫微、西洋占星、人類圖、靈數與卡巴拉、十脈交叉矩陣）各自產出標準化評分 $s_{k,d} \in [10, 95]$ 與基礎權重 $w_k$（$\sum w_k = 1$）：
+### 4.5 結構因果模型（SCM）與未觀測干擾翻轉門檻
+在因果圖 $\{C, M_t, U\} \to E_t \to Y$ 與 $\text{do}(A) \to Y$ 下：
+- **護欄平均處理效應（ATE）**：$\text{ATE}_{\text{CBT}} = \mathbb{E}[Y \mid \text{do}(A=\text{guarded})] - \mathbb{E}[Y \mid \text{do}(A=\text{impulse})]$。
+- **反駁敏感度門檻（$\delta_U^*$）**：給定當前共振指數 $R$ 與防呆警戒線 $R_{\text{crit}} = 52$，計算需承受多少強度的外部未觀測負向衝擊 $U$（以標準化衝擊點數計）才會使決策姿態翻轉為「蓄力防呆窗」，並與前提假設一併揭示給使用者。
 
-$$\mu_{0,d} = \sum_{k=1}^{K} w_k \, s_{k,d}, \qquad \sigma_{0,d}^2 = \sigma_{\text{base}}^2 + \sum_{k=1}^{K} w_k (s_{k,d} - \mu_{0,d})^2$$
-
-其中 $\sigma_{\text{base}} = 8.5$ 為基準模型不確定性；當各體系對同一維度分歧越大，先驗變異數 $\sigma_{0,d}^2$ 自然放大，代表系統對該維度的先天預設持更謙遜的態度，也更容易被後天真實觀測校準。
-
-- **跨體系共識度（Consensus Score）**：
-  $$\text{Consensus} = \text{clamp}_{0..100}\!\left(100 - \frac{1}{6}\sum_{d} \text{SD}_d \times 2.6\right)$$
-- **內在張力指數（Inner Tension Index）**：反映先天盤面中東西體系拉扯與高分／低分軸線的極化落差。
-
-### 4.3 共軛常態貝氏活盤更新（Conjugate Normal-Normal Update）
-
-當使用者提供現代心理校準觀測 $x_{\text{psy}, d} \in [0, 100]$（觀測標準差 $\sigma_{\text{psy}} = 10.0$）與 $M$ 筆歷史里程碑事件衍生訊號 $x_{\text{evt}, d}$（等效精度 $\tau_{\text{evt}}$）時，精度（Precision）線性相加：
-
-$$\tau_{0,d} = \frac{1}{\sigma_{0,d}^2}, \qquad \tau_{\text{post}, d} = \tau_{0,d} + \tau_{\text{psy}, d} + \tau_{\text{evt}, d}$$
-
-$$\mu_{\text{post}, d} = \frac{\tau_{0,d}\,\mu_{0,d} + \tau_{\text{psy}, d}\,x_{\text{psy}, d} + \tau_{\text{evt}, d}\,x_{\text{evt}, d}}{\tau_{\text{post}, d}}, \qquad \sigma_{\text{post}, d} = \sqrt{\frac{1}{\tau_{\text{post}, d}}}$$
-
-- **天性與後天演化落差（Nature–Nurture Delta）**：
-  $$\Delta_{\text{NN}, d} = \mu_{\text{post}, d} - \mu_{0,d}$$
-  - $\Delta_{\text{NN}, d} \ge +10$：後天顯著強化（成長開發或環境鍛鍊）。
-  - $\Delta_{\text{NN}, d} \le -10$：後天收斂壓抑（可能為自我保護或長期適應外部期待所致的內耗）。
-
-### 4.4 個人化十脈共振權重（Softmax System Resonance Adaptation）
-
-比較每個子體系向量 $s_k \in \mathbb{R}^6$ 與使用者後驗活盤 $\mu_{\text{post}}$ 的平均絕對誤差 $\text{MAE}_k = \frac{1}{6}\sum_d |s_{k,d} - \mu_{\text{post}, d}|$，以溫度係數 $T = 12$ 進行 Softmax 重加權：
-
-$$w_k^{*} = \frac{\exp(-\text{MAE}_k / T)}{\sum_{j=1}^{K} \exp(-\text{MAE}_j / T)}$$
-
-此機制可誠實找出「對這位特定使用者最準確的 2–3 套體系」，避免強迫所有人都套用相同權重。
-
-### 4.5 抗巴納姆區分度評測（Anti-Barnum Discriminability Metric）
-
-給定兩份不同出生資料的先天 6D 向量 $v_a, v_b$，計算**中心化餘弦距離（Centered Cosine Distance）**與 **平均絕對維度差異（Mean Absolute Divergence, MAD）**：
-
-$$u_i = v_i - 50, \qquad D_{\text{cos}}(v_a, v_b) = 1 - \frac{u_a \cdot u_b}{\|u_a\|_2 \|u_b\|_2}, \qquad \text{MAD}(v_a, v_b) = \frac{1}{6}\sum_{d} |v_{a,d} - v_{b,d}|$$
-
-自動化回歸測試強制驗證跨樣本組的平均 $\text{MAD}$ 與最小區分度門檻，從數學層面杜絕千人一面的巴納姆空話。
+### 4.6 抗巴納姆區分度（Anti-Barnum Discriminability）
+跨樣本兩兩計算中心化餘弦距離 $D_{\text{cos}}$ 與平均絕對維度差異 $\text{MAD}$，並鎖定於自動化測試（Test #49）作為硬性回歸門檻。
 
 ---
 
-## 5. 隱私與倫理安全邊界
-
-- **非臨床定位**：本引擎嚴格定位為「自我覺察、特質反思與決策輔助（Self-Reflection & Decision Support）」，不構成任何臨床心理診斷、精神醫療建議或心理諮商替代方案。
-- **本地優先與版本控管**：所有心理校準數值與里程碑日誌預設僅存於使用者裝置本機，並附帶 `instrumentVersion` 欄位；未來升級雲端同步時將採端側加密與使用者明示同意。
-
----
-
-## 6. 四階段演進路線圖
-
-- **Phase 1（已完成・v8.2）**：實作 `computationalMetaphysicsEngine.ts`（6D 統一向量、共軛貝氏活盤更新、Softmax 個人體系權重、抗巴納姆評測、雙軌時間場與反事實沙盤預覽）、獨立 `/living-chart` 頁面與 Test #49 自動化回歸測試。
-- **Phase 2（中期）**：導入完整開源 IPIP-50 繁中量表與 ECR-R 成人依附量表，與雙人合盤模組深度連動。
-- **Phase 3（進階）**：串接 Supabase 端側加密同步與多年度歷史事件回測視覺化，追蹤個人跨年度 $\Delta_{\text{NN}}$ 演化軌跡。
-- **Phase 4（開放研究）**：在嚴格匿名與使用者授權前提下，發布計算命理去雜訊實證報告與開放基準（Open Benchmark）。
+## 5. 隱私、非臨床邊界與跨平台路線
+- **非臨床聲明**：嚴格限定於自我覺察、特質校準與決策輔助，絕不構成臨床心理診斷或醫療建議。
+- **跨平台演進**：核心引擎（`computationalMetaphysicsEngine.ts` + `adaptivePsychometricsEngine.ts`）零瀏覽器依賴，可直接共用至未來 React Native / Expo 雙系統 App；本機儲存結構預留 `instrumentVersion` 與附加事件模型，後續可直接切換至 Evolu / TinyBase 端對端加密 SQLite 同步層。

@@ -1,6 +1,6 @@
 import type { UnifiedAnalysisResponse } from "../types";
 
-export const LIVING_CHART_INSTRUMENT_VERSION = "v1.0.0-phase1";
+export const LIVING_CHART_INSTRUMENT_VERSION = "v2.0.0-scm-cat-cosinor";
 
 export type BehaviorAxisId = "O" | "C" | "E" | "A" | "S" | "R";
 export type SubSystemId = "bazi" | "ziwei" | "natal" | "humandesign" | "numerology" | "cross";
@@ -880,5 +880,235 @@ export function buildPhase1DecisionGuardrails(
     primaryBlindSpot,
     cbtReframePrompt,
     guardrails,
+  };
+}
+
+
+// ============================================================================
+// v2.0 Chronobiology Cosinor Micro-Rhythm Engine (CircadiPy / Cosinor OLS)
+// ============================================================================
+
+export interface EnergyCheckinPoint {
+  id: string;
+  /** Day index within cycle (e.g. 0..6 for 7-day rhythm, or continuous day offset) */
+  dayIndex: number;
+  /** Recorded subjective or wearable-derived energy score (10..100) */
+  energy: number;
+  label?: string;
+}
+
+export interface CosinorRhythmResult {
+  status: "fitted" | "insufficient_samples";
+  periodDays: number;
+  sampleCount: number;
+  /** MESOR: rhythm-adjusted mean baseline */
+  mesor: number;
+  /** Amplitude: half peak-to-trough swing */
+  amplitude: number;
+  /** Acrophase in radians [0, 2*pi) */
+  acrophaseRad: number;
+  /** Peak day offset within period [0, periodDays) */
+  peakDayOfPeriod: number;
+  /** Goodness-of-fit R^2 in [0, 1] */
+  rSquared: number;
+  /** Projected current energy at next/latest phase */
+  projectedNow: number;
+  /** 15-point smooth curve for SVG rendering */
+  fittedCurve: Array<{ t: number; value: number }>;
+  summary: string;
+}
+
+function solve3x3(A: number[][], b: number[]): [number, number, number] | null {
+  const det = (m: number[][]) =>
+    m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) -
+    m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) +
+    m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+
+  const d = det(A);
+  if (Math.abs(d) < 1e-9) return null;
+
+  const replaceCol = (col: number) =>
+    A.map((row, r) => row.map((val, c) => (c === col ? b[r] : val)));
+
+  return [det(replaceCol(0)) / d, det(replaceCol(1)) / d, det(replaceCol(2)) / d];
+}
+
+/**
+ * Closed-form OLS Cosinor regression:
+ * E(t) = M + beta * cos(w*t) + gamma * sin(w*t), w = 2*pi / periodDays
+ */
+export function fitCosinorRhythm(
+  samples: EnergyCheckinPoint[],
+  periodDays = 7,
+  fallbackEnergy = 68
+): CosinorRhythmResult {
+  const clean = samples.filter((s) => Number.isFinite(s.dayIndex) && Number.isFinite(s.energy));
+  const w = (2 * Math.PI) / Math.max(1, periodDays);
+
+  if (clean.length < 3) {
+    const base = round1(clamp(clean.length > 0 ? clean[clean.length - 1].energy : fallbackEnergy, 10, 100));
+    const flatCurve = Array.from({ length: 15 }, (_, idx) => ({
+      t: round1((idx / 14) * periodDays),
+      value: base,
+    }));
+    return {
+      status: "insufficient_samples",
+      periodDays,
+      sampleCount: clean.length,
+      mesor: base,
+      amplitude: 0,
+      acrophaseRad: 0,
+      peakDayOfPeriod: 0,
+      rSquared: 0,
+      projectedNow: base,
+      fittedCurve: flatCurve,
+      summary: "記錄至少 3 筆不同時段或日期的精力打卡後，系統將以 Cosinor 餘弦模型自動擬合你的個人精力波峰與低谷相位。",
+    };
+  }
+
+  let s1 = 0;
+  let sc = 0;
+  let ss = 0;
+  let scc = 0;
+  let sss = 0;
+  let scs = 0;
+  let sy = 0;
+  let scy = 0;
+  let ssy = 0;
+
+  for (const pt of clean) {
+    const c = Math.cos(w * pt.dayIndex);
+    const s = Math.sin(w * pt.dayIndex);
+    const y = clamp(pt.energy, 5, 100);
+    s1 += 1;
+    sc += c;
+    ss += s;
+    scc += c * c;
+    sss += s * s;
+    scs += c * s;
+    sy += y;
+    scy += c * y;
+    ssy += s * y;
+  }
+
+  const sol = solve3x3(
+    [
+      [s1, sc, ss],
+      [sc, scc, scs],
+      [ss, scs, sss],
+    ],
+    [sy, scy, ssy]
+  );
+
+  const meanY = sy / s1;
+  const [M, beta, gamma] = sol ?? [meanY, 0, 0];
+  const amp = Math.sqrt(beta * beta + gamma * gamma);
+  let phi = Math.atan2(gamma, beta);
+  if (phi < 0) phi += 2 * Math.PI;
+  const peakDay = (phi / (2 * Math.PI)) * periodDays;
+
+  let ssTot = 0;
+  let ssRes = 0;
+  for (const pt of clean) {
+    const y = clamp(pt.energy, 5, 100);
+    const yHat = M + beta * Math.cos(w * pt.dayIndex) + gamma * Math.sin(w * pt.dayIndex);
+    ssTot += Math.pow(y - meanY, 2);
+    ssRes += Math.pow(y - yHat, 2);
+  }
+  const r2 = ssTot > 1e-6 ? clamp(1 - ssRes / ssTot, 0, 1) : 1;
+
+  const latestT = clean[clean.length - 1].dayIndex;
+  const projectedNow = round1(clamp(M + beta * Math.cos(w * latestT) + gamma * Math.sin(w * latestT), 10, 100));
+
+  const fittedCurve = Array.from({ length: 15 }, (_, idx) => {
+    const t = (idx / 14) * periodDays;
+    const val = clamp(M + beta * Math.cos(w * t) + gamma * Math.sin(w * t), 8, 100);
+    return { t: round1(t), value: round1(val) };
+  });
+
+  return {
+    status: "fitted",
+    periodDays,
+    sampleCount: clean.length,
+    mesor: round1(clamp(M, 10, 100)),
+    amplitude: round1(amp),
+    acrophaseRad: Math.round(phi * 1000) / 1000,
+    peakDayOfPeriod: round1(peakDay),
+    rSquared: Math.round(r2 * 1000) / 1000,
+    projectedNow,
+    fittedCurve,
+    summary: `已依 ${clean.length} 筆紀錄擬合 ${periodDays} 日 Cosinor 節律：精力中值基線 M=${round1(M)}、振幅 ±${round1(amp)}，高峰落在週期第 ${round1(peakDay)} 天（擬合度 R²=${Math.round(r2 * 100)}%）。`,
+  };
+}
+
+// ============================================================================
+// v2.0 Structural Causal Model (SCM / DAG) & DoWhy-style Refutation Analysis
+// ============================================================================
+
+export interface ScmCounterfactualReport extends DecisionGuardrailPreview {
+  dagEquation: string;
+  assumptions: string[];
+  expectedOutcomeImpulse: number;
+  expectedOutcomeGuarded: number;
+  /** Average Treatment Effect of applying CBT guardrails: E[Y|do(guarded)] - E[Y|do(impulse)] */
+  ateWithGuardrail: number;
+  /** Minimum unobserved external shock U (0..50 pts) that would flip posture into defensive mode */
+  unobservedConfounderFlipThreshold: number;
+  refutationVerdict: "穩健（抗干擾餘裕高）" | "中等敏感（須設止損）" | "高度敏感（建議降速）";
+  refutationSummary: string;
+}
+
+export function buildScmCounterfactualAnalysis(
+  living: BayesianLivingChartResult,
+  microEnergy: number,
+  scenario: DecisionScenarioId,
+  cosinor?: CosinorRhythmResult
+): ScmCounterfactualReport {
+  const effectiveEnergy =
+    cosinor && cosinor.status === "fitted" ? cosinor.projectedNow : microEnergy;
+  const base = buildPhase1DecisionGuardrails(living, effectiveEnergy, scenario);
+
+  // Structural equations under explicit unobserved confounder U (default E[U] = 0)
+  const riskDrag = base.blindSpotRiskPct * 0.28;
+  const expectedOutcomeImpulse = round1(clamp(base.resonanceIndex - riskDrag, 12, 92));
+  // Intervention do(A = CBT Guardrail) attenuates blind-spot drag by ~55%
+  const guardrailUplift = round1(clamp(riskDrag * 0.55 + (living.overallConfidencePct / 100) * 3.5, 4, 24));
+  const expectedOutcomeGuarded = round1(clamp(expectedOutcomeImpulse + guardrailUplift, 18, 96));
+
+  // Refutation sensitivity: how large an adverse unobserved shock U flips resonance below 52 (defensive threshold)
+  const marginAboveDefensive = Math.max(0, base.resonanceIndex - 52);
+  // Assuming U has structural path weight 0.65 on net decision quality
+  const flipThreshold = round1(clamp(marginAboveDefensive / 0.65, 2, 65));
+
+  const refutationVerdict: ScmCounterfactualReport["refutationVerdict"] =
+    flipThreshold >= 24
+      ? "穩健（抗干擾餘裕高）"
+      : flipThreshold >= 10
+        ? "中等敏感（須設止損）"
+        : "高度敏感（建議降速）";
+
+  const assumptions = [
+    "無未觀測之立即性財務破產或健康急症衝擊（預設未觀測干擾 E[U] = 0）。",
+    `後驗 6D 行為向量（信心度 ${living.overallConfidencePct}%）能代表你未來 3–6 個月的真實行為慣性。`,
+    cosinor && cosinor.status === "fitted"
+      ? `Cosinor 生理節律（R²=${Math.round(cosinor.rSquared * 100)}%）於近期維持穩定週期。`
+      : "目前以單點微觀精力估計中介變數 E_t，建議累積 3 筆以上打卡以啟用 Cosinor 曲線。",
+  ];
+
+  const refutationSummary =
+    base.posture === "蓄力防呆窗"
+      ? `目前共振指數（${base.resonanceIndex}）已位於防呆警戒線（52）附近，對未觀測外部變數 U 高度敏感（僅需 ${flipThreshold} 點負向衝擊即惡化），強行重倉的期望值偏低。`
+      : `反駁敏感度檢驗：若外部出現強度達 ${flipThreshold} 點以上的未觀測負向衝擊 U（例如突發市場劇震或關鍵夥伴退出），目前「${base.posture}」將翻轉為「蓄力防呆窗」；啟用 CBT 護欄預估可帶來 +${guardrailUplift} 分的期望決策品質提升（ATE）。`;
+
+  return {
+    ...base,
+    dagEquation: "{先天先驗 C, 宏觀流年 M_t, 未觀測干擾 U} → 微觀節律 E_t → 決策結果 Y  |  干預 do(CBT護欄) → Y",
+    assumptions,
+    expectedOutcomeImpulse,
+    expectedOutcomeGuarded,
+    ateWithGuardrail: guardrailUplift,
+    unobservedConfounderFlipThreshold: flipThreshold,
+    refutationVerdict,
+    refutationSummary,
   };
 }

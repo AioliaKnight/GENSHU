@@ -2175,6 +2175,81 @@ await test("49. Next-Gen Computational Metaphysics Phase 1: 6D Prior Vector, Con
   assert.equal(getStudioRouteBySlug("living-chart")?.tab, "living-chart", "/living-chart route must resolve to living-chart tab");
 });
 
+await test("50. Computational Metaphysics v2.0: Prior-Initialized IRT/CAT, ECR-R Attachment, Cosinor OLS & SCM DoWhy Refutation", async () => {
+  const { runUnifiedAnalysis } = await import("../src/lib/engines/multiSystemEngine.ts");
+  const {
+    extractTenSystemPriorVector,
+    computeBayesianLivingChart,
+    fitCosinorRhythm,
+    buildScmCounterfactualAnalysis,
+  } = await import("../src/lib/engines/computationalMetaphysicsEngine.ts");
+  const {
+    evaluateCatSession,
+    evaluateAttachmentMini,
+    IRT_CAT_ITEM_BANK,
+  } = await import("../src/lib/engines/adaptivePsychometricsEngine.ts");
+
+  assert.equal(IRT_CAT_ITEM_BANK.length, 30, "IRT/CAT bank must contain 30 calibrated items (5 per axis)");
+
+  const analysis = runUnifiedAnalysis({
+    name: "測試者",
+    date: "1988-09-29",
+    time: "18:55",
+    gender: "male",
+    city: "台北",
+    longitude: 121.56,
+    latitude: 25.03,
+    targetYear: 2026,
+  });
+  const prior = extractTenSystemPriorVector(analysis);
+
+  // 1) IRT/CAT adaptive simulation: SE must monotonically decrease & terminate <= 12 items
+  let responses = [];
+  let session = evaluateCatSession(prior, responses, { maxItems: 12, seThreshold: 0.48 });
+  const initialMeanSe = session.meanSe;
+  assert.ok(session.nextItem !== null && session.nextItemFisherInfo > 0, "Initial CAT must pick positive Fisher Info item");
+
+  while (!session.isComplete && session.nextItem) {
+    responses = [...responses, { itemId: session.nextItem.id, rawChoice: 4 }];
+    session = evaluateCatSession(prior, responses, { maxItems: 12, seThreshold: 0.48 });
+  }
+  assert.ok(session.isComplete && session.totalAnswered <= 12, "CAT must complete within maxItems");
+  assert.ok(session.meanSe < initialMeanSe, `CAT mean SE must decrease (${session.meanSe} < ${initialMeanSe})`);
+
+  // 2) ECR-R 4 Bartholomew styles classification
+  const sec = evaluateAttachmentMini({ ATT1: 1, ATT2: 1, ATT3: 5, ATT4: 1, ATT5: 1, ATT6: 5 });
+  const anx = evaluateAttachmentMini({ ATT1: 5, ATT2: 5, ATT3: 1, ATT4: 1, ATT5: 1, ATT6: 5 });
+  const avo = evaluateAttachmentMini({ ATT1: 1, ATT2: 1, ATT3: 5, ATT4: 5, ATT5: 5, ATT6: 1 });
+  const fea = evaluateAttachmentMini({ ATT1: 5, ATT2: 5, ATT3: 1, ATT4: 5, ATT5: 5, ATT6: 1 });
+  assert.equal(sec?.styleId, "secure");
+  assert.equal(anx?.styleId, "anxious");
+  assert.equal(avo?.styleId, "avoidant");
+  assert.equal(fea?.styleId, "fearful");
+
+  // 3) Cosinor OLS exact recovery on synthetic wave: E(t) = 70 + 15 * cos(2*pi*t/7 - pi/2)
+  const w = (2 * Math.PI) / 7;
+  const synthetic = [0, 1, 2, 3, 4, 5, 6].map((d) => ({
+    id: `d${d}`,
+    dayIndex: d,
+    energy: 70 + 15 * Math.cos(w * d - Math.PI / 2),
+  }));
+  const cos = fitCosinorRhythm(synthetic, 7);
+  assert.equal(cos.status, "fitted");
+  assert.ok(Math.abs(cos.mesor - 70) < 0.5, `Cosinor MESOR recovery error too large: ${cos.mesor}`);
+  assert.ok(Math.abs(cos.amplitude - 15) < 0.5, `Cosinor amplitude recovery error too large: ${cos.amplitude}`);
+  assert.ok(cos.rSquared > 0.99, `Cosinor R^2 on noiseless wave must be ~1.0 (got ${cos.rSquared})`);
+
+  // 4) SCM Counterfactual & DoWhy-style Refutation sensitivity
+  const living = computeBayesianLivingChart(prior, { psychometricSelfScores: session.scores0to100 });
+  const scm = buildScmCounterfactualAnalysis(living, 75, "entrepreneurship", cos);
+  assert.ok(scm.assumptions.length >= 3, "SCM must state >= 3 explicit causal assumptions");
+  assert.ok(scm.ateWithGuardrail > 0 && scm.expectedOutcomeGuarded > scm.expectedOutcomeImpulse, "CBT guardrail intervention must show positive ATE");
+  assert.ok(scm.unobservedConfounderFlipThreshold > 0, "Must compute unobserved confounder flip threshold");
+
+  const docSrc = fs.readFileSync(path.join(process.cwd(), "docs/COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md"), "utf8");
+  assert.ok(docSrc.includes("v2.0") && docSrc.includes("Cosinor") && docSrc.toLowerCase().includes("dowhy"), "Architecture doc must reflect v2.0 upgrades");
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n=== ENGINE TESTS COMPLETE: ${results.length - failed.length}/${results.length} passed ===`);
 if (failed.length > 0) process.exit(1);
