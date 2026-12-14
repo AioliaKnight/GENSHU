@@ -45,7 +45,7 @@ export function BindruneAtelierPage({
         eyebrow="06 · EAST × WEST SIGIL & LOCKSCREEN ATELIER"
         sealLabel="卷十八・符印鎖屏"
         title="東西合璧符印・刺青＆開運鎖屏工坊"
-        subtitle="融合先天八卦與北歐合體盧恩，即時生成手機開運鎖屏與刺青線稿。"
+        subtitle="融匯東方先天八卦、十二地支、宋版汝窯／故宮硃砂美學與西方北歐合體盧恩、黃道十二宮星盤，即時預覽 9:16 手機開運鎖屏與無損微刺青向量稿。"
         icon={<Wand2 className="w-4 h-4 tone-brand" />}
         actions={
           <InfoExplainer
@@ -62,14 +62,19 @@ export function BindruneAtelierPage({
         }
         tags={
           <>
+            {birthRune && (
+              <span className="tier-tag-static pill-gold font-semibold">
+                本命半月符：{birthRune.rune.glyph} {birthRune.rune.nameZh}（{birthRune.rune.element}象）
+              </span>
+            )}
             <span className="tier-tag-static pill-jade font-semibold">
               本命喜用：{baziXiYong.join("、")}
             </span>
-            <span className="inline-meta-line pl-1">
-              {birthRune ? `本命半月符 ${birthRune.rune.glyph} ${birthRune.rune.nameZh}` : ""}
-              {birthRune && baziWeakElements.length > 0 ? " · " : ""}
-              {baziWeakElements.length > 0 ? `原局偏弱 ${baziWeakElements.join("、")}` : ""}
-            </span>
+            {baziWeakElements.length > 0 && (
+              <span className="tier-tag-static">
+                原局偏弱：{baziWeakElements.join("、")}
+              </span>
+            )}
           </>
         }
       />

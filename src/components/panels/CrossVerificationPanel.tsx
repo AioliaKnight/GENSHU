@@ -651,7 +651,11 @@ export function CrossVerificationPanel({
             ? `年度總定調：${cv.smartArbitration.overallActionPosture}`
             : "十脈交叉驗證總覽"
         }
-        subtitle="東西十脈六維交叉論證，一眼辨識高共識優勢與東西拉扯盲區。"
+        subtitle={
+          cv.algorithmVersion
+            ? "東西十脈交叉驗證 · 六維真實對齊引擎"
+            : "東西十脈交叉驗證 · 六維同頻共識分析"
+        }
         actions={
           <button
             type="button"

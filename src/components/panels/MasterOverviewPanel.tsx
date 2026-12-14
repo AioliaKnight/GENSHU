@@ -322,7 +322,7 @@ export function MasterOverviewPanel({
       <section className="relative antique-frame rounded-xl p-5 sm:p-7 space-y-5 overflow-hidden">
         <CelestialArchivalBackdrop />
         {/* Top Masthead: Crisp Graphic Title + 3-Tier Action / Tag / Provenance Rail */}
-        <div className="relative z-10 space-y-3.5 pb-4 border-b border-[var(--border-subtle)]">
+        <div className="relative z-10 space-y-4 pb-4 border-b border-[var(--border-subtle)]">
           <div className="flex items-start gap-3">
             <BrandEmblem size={34} variant="seal" className="shrink-0 mt-0.5" />
             <div className="space-y-1 min-w-0">
@@ -330,7 +330,7 @@ export function MasterOverviewPanel({
                 {syn.archetypeTitle}
               </h2>
               <p className="folio-subtitle">
-                命造：<strong className="text-[var(--text-main)]">{userName}</strong> · {syn.currentDaYunBrief} · {data.meta.targetYear} {ap?.ganZhi || ""} 流年
+                命造：<strong className="text-[var(--text-main)]">{userName}</strong> ｜ {syn.currentDaYunBrief} ｜ {data.meta.targetYear} {ap?.ganZhi || ""} 流年卷
               </p>
             </div>
           </div>
@@ -391,15 +391,17 @@ export function MasterOverviewPanel({
                 <span className={`tag-verdict ${phasePillClass}`}>
                   {data.meta.targetYear} 盤勢：{syn.currentPhaseTag}
                 </span>
-                <span className="inline-meta-line font-mono pl-1">
-                  <span>綜合 <strong className="text-[var(--text-main)]"><AnimatedNumber value={syn.overallScore} /></strong>/100</span>
-                  {ap && (
-                    <>
-                      <span className="opacity-45">·</span>
-                      <span>流年 {ap.ganZhi} {ap.annualScore}分</span>
-                    </>
-                  )}
+                <span className="tier-tag-static font-mono">
+                  <span className="text-[var(--text-muted)]">綜合</span>
+                  <strong className="text-[var(--text-main)]"><AnimatedNumber value={syn.overallScore} /></strong>
+                  <span className="text-[var(--text-muted)]">/100</span>
                 </span>
+                {ap && (
+                  <span className="tier-tag-static font-mono">
+                    <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: ap.annualScore >= 76 ? "var(--accent-jade)" : ap.annualScore >= 60 ? "var(--accent-gold)" : "var(--accent-cinnabar)" }} />
+                    流年 {ap.ganZhi} · {ap.annualScore}分
+                  </span>
+                )}
               </>
             }
             meta={
@@ -407,6 +409,8 @@ export function MasterOverviewPanel({
                 <span className="font-serif-editorial font-semibold tracking-[0.1em] text-[var(--text-secondary)]">
                   卷一・玄樞總論
                 </span>
+                <span className="tier-meta-sep" aria-hidden="true">·</span>
+                <span className="tier-meta-item uppercase tracking-[0.1em]">01 · GENSHU ARCHIVAL FOLIO</span>
                 <span className="tier-meta-sep" aria-hidden="true">·</span>
                 <ArchivalSpecStamp
                   code="EoT"

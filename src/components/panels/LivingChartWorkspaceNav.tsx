@@ -50,7 +50,7 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
     pillarCode: "01",
     title: "每日脈搏與驗證館",
     shortLabel: "每日脈搏",
-    subtitle: "15 秒微校準・節氣像素牆與凍結預言盲測",
+    subtitle: "每天 15 秒打卡・節氣像素牆與凍結預言盲測",
     modules: [
       {
         id: "daily-ema",
@@ -505,32 +505,27 @@ export function LabPillarJumpBar({ tab }: { tab: PrimaryLabPillar }) {
   };
 
   return (
-    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 space-y-2.5">
-      <div className="space-y-1">
-        <h3 className="font-serif-editorial text-base sm:text-lg font-bold text-[var(--text-main)]">
-          {pillar.pillarCode}・{pillar.title}
-        </h3>
-        <p className="text-xs text-[var(--text-secondary)]">
-          {pillar.subtitle}
-        </p>
+    <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+      <div className="space-y-0.5">
+        <div className="editorial-eyebrow">
+          PILLAR {pillar.pillarCode} · 本館共 {pillar.modules.length} 個模組（全部展開）
+        </div>
+        <div className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
+          {pillar.title} — {pillar.subtitle}
+        </div>
       </div>
-      <div className="tier-action-row">
+      <div className="flex flex-wrap items-center gap-1.5">
         {pillar.modules.map((mod, idx) => (
           <button
             key={mod.id}
             type="button"
             onClick={() => scrollToAnchor(mod.anchorId)}
-            className="inline-flex items-center gap-1 rounded-md btn-secondary hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-main)] transition-colors cursor-pointer"
           >
             <span className="font-mono text-[10px] text-[var(--accent-gold)]">{idx + 1}.</span>
             <span>{mod.shortLabel}</span>
           </button>
         ))}
-      </div>
-      <div className="tier-meta-row !pt-1.5">
-        <span className="tier-meta-item">PILLAR {pillar.pillarCode}</span>
-        <span className="tier-meta-sep" aria-hidden="true">·</span>
-        <span className="tier-meta-item">共 {pillar.modules.length} 個展開模組</span>
       </div>
     </div>
   );

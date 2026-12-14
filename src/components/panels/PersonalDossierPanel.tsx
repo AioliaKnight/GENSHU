@@ -225,7 +225,7 @@ export function PersonalDossierPanel({
         eyebrow="01 · PERSONAL LIFE DOSSIER"
         sealLabel="卷三・人生專論"
         title={prof.personaTagline}
-        subtitle={`${userName} 的六大人生領域行動手冊。`}
+        subtitle={`${userName} 的專屬個人命運深度卷宗`}
         actions={
           <button
             type="button"
@@ -241,14 +241,12 @@ export function PersonalDossierPanel({
             <span className="tier-tag-static pill-brand font-medium">
               {prof.mbtiStyleMapping}
             </span>
-            <span className="inline-meta-line pl-1">
-              {prof.coreKeywords.map((kw, i) => (
-                <React.Fragment key={kw}>
-                  {i > 0 && <span className="opacity-40">·</span>}
-                  <span>#{kw}</span>
-                </React.Fragment>
-              ))}
-            </span>
+            {prof.coreKeywords.map((kw) => (
+              <span key={kw} className="tier-tag-static">
+                <span className="tone-brand font-bold">#</span>
+                {kw}
+              </span>
+            ))}
           </>
         }
       />

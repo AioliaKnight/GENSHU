@@ -169,7 +169,7 @@ export function AuspiciousTimingPage({
         eyebrow="05 · PERSONALIZED AUSPICIOUS TIMING"
         sealLabel="卷十四・專屬擇吉"
         title="個人化專屬擇吉・黃曆喜用加權"
-        subtitle="依個人八字喜忌加權老黃曆，篩出最適合簽約與推進的吉日吉時。"
+        subtitle="以你的八字喜用神與忌神為權重，疊加老黃曆建除十二神、每日干支五行與傳統宜忌，精選出最適合簽約、上線、出行與重要決策的專屬吉日與吉時。"
         icon={<Calendar className="w-4 h-4 tone-gold" />}
         actions={
           <InfoExplainer
@@ -186,14 +186,14 @@ export function AuspiciousTimingPage({
         }
         tags={
           <>
+            <span className="tier-tag-static pill-gold font-semibold">
+              日主：{data.bazi.dayMaster.gan}（{data.bazi.dayMaster.element} · {data.bazi.dayMaster.strengthLabel}）
+            </span>
             <span className="tier-tag-static pill-jade font-semibold">
               本命喜用：{xiYong.join("、")}
             </span>
             <span className="tier-tag-static pill-cinnabar font-semibold">
               宜避忌神：{jiShen.join("、")}
-            </span>
-            <span className="inline-meta-line pl-1">
-              日主 {data.bazi.dayMaster.gan}（{data.bazi.dayMaster.element} · {data.bazi.dayMaster.strengthLabel}）
             </span>
           </>
         }

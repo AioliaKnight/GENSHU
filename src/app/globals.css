@@ -2202,16 +2202,3 @@ div[id] {
   opacity: 0.45;
   user-select: none;
 }
-
-/* =========================================================================
-   GENSHU CIS v5.2 — PILL-BUDGET DIET (INLINE METADATA LINE)
-   ========================================================================= */
-.inline-meta-line {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--text-secondary);
-}

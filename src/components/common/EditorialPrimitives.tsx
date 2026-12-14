@@ -256,8 +256,8 @@ export function SongFolioHero({
     >
       <CelestialArchivalBackdrop align={backdropAlign} motif={backdropMotif} />
       <div className="relative z-10 space-y-4">
-        {/* Graphic Typography Masthead: Pure Title + Concise 1-Line Subtitle */}
-        <div className="space-y-1.5 min-w-0">
+        {/* Graphic Typography Masthead: Pure Title + Breathable Subtitle */}
+        <div className="space-y-2 min-w-0">
           <h2 className="folio-title flex items-center gap-2.5 flex-wrap">
             {icon && <span className="tone-brand shrink-0 inline-flex items-center">{icon}</span>}
             <span>{title}</span>
