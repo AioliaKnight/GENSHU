@@ -39,7 +39,6 @@ import {
   type BaguaArrangement,
 } from "@/components/panels/iching/BaguaCompassSvg";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
-import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { LiuYaoPanel, type LiuYaoHandoffPayload } from "@/components/panels/LiuYaoPanel";
 import { HeluoLishuStudioTab } from "@/components/panels/iching/HeluoLishuStudioTab";
 import { ZhuXiMovingFocusCard } from "@/components/panels/iching/ZhuXiMovingFocusCard";
@@ -263,6 +262,8 @@ export function IchingBaguaStudioPage({
     readUrlSubTab(["liuyao", "heluo", "meihua", "hexagrams", "bagua"] as const, initialTab)
   );
   const [showMethodCompare, setShowMethodCompare] = useState(false);
+  const [showSixLineFilter, setShowSixLineFilter] = useState(false);
+  const [dossierTab, setDossierTab] = useState<"classics" | "moving" | "transforms">("classics");
   const [localLiuyaoCast, setLocalLiuyaoCast] = useState<LiuYaoHandoffPayload | null>(null);
 
   useEffect(() => {
@@ -400,7 +401,7 @@ export function IchingBaguaStudioPage({
   );
 
   const toggleMovingAt = (idx: number) => {
-    // If text input currently supplies moving lines (e.g. 797686), sync them to visual state first
+    setDossierTab("moving");
     if (parsedTextDetailed?.hasMovingFromInput) {
       const synced = [...parsedTextDetailed.movingMask];
       synced[idx] = !synced[idx];
@@ -473,6 +474,7 @@ export function IchingBaguaStudioPage({
     setSelectedKingWen(targetHex.kingWen);
     setSixLineSlots(pendingInspect.binary.split("") as SixLineSlot[]);
     setMovingMask([1, 2, 3, 4, 5, 6].map((l) => pendingInspect.movingLines.includes(l)));
+    if (pendingInspect.movingLines.length > 0) setDossierTab("moving");
     if (pendingInspect.openModal) {
       setHexModalOpen(true);
     }
@@ -555,38 +557,35 @@ export function IchingBaguaStudioPage({
 
   return (
     <div className="space-y-5 animate-tab-enter">
-      {/* Unified Zhouyi & Divination Studio Masthead (CIS v7.0) */}
-      <section className="antique-frame archival-corner-frame rounded-xl p-4 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]">
+      {/* Unified Zhouyi & Divination Studio Masthead */}
+      <section className="antique-frame archival-corner-frame rounded-xl p-4 sm:p-5 space-y-3.5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="tier-tag-static font-serif-editorial text-[11px] tracking-[0.08em]">
                 周易占卜與六爻專館
               </span>
               <span className="text-[11px] text-[var(--text-muted)]">
-                六爻納甲 · 河洛理數 · 大六壬 · 梅花易數 · 64 卦全典 · 八卦羅盤
+                六爻納甲 · 河洛理數 · 梅花易數 · 64 卦全典 · 八卦羅盤
               </span>
             </div>
             <h2 className="type-heading text-lg sm:text-xl text-[var(--text-main)]">
-              東方易占整合工坊：實戰問事、體用速斷與原典百科
+              東方易占整合工坊
             </h2>
-            <p className="text-[12.5px] sm:text-[13px] leading-[1.82] text-[var(--text-secondary)]">
-              將「具體事件占卜（京房六爻、大六壬）」、「靈感趨勢速測（梅花易數）」與「經典義理檢索（64 卦全典、先後天八卦）」整合於同一工作台，起卦後可直接在頁內無縫交叉查閱原典與納甲裝卦。
-            </p>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <InfoExplainer
-              compact
-              label="讀易要訣"
-              title="四種東方易占工具的分工與讀法"
-              summary="《周易》與歷代占法皆是觀察「時位變化」的決策參照：問具體成敗進京房六爻或大六壬，問靈感大方向進梅花易數，查卦辭十翼進 64 卦全典，認識基礎意象進八卦羅盤。"
-              details={[
-                "京房六爻（納甲實戰派）：針對明確問題排定八宮、世應、六親（官鬼妻財等）、六神與月日旺衰，最適合判斷具體是非成敗與應期時間。",
-                "梅花易數（體用速斷派）：以無動爻為「體（自己）」、含動爻為「用（外境）」，透過五行生剋快速掌握初段、中段（互卦）與終局（變卦）。",
-                "64 卦全典與先後天八卦：提供完整《卦辭・彖傳・大象傳・雜卦傳》白話對照與錯綜互卦結構，適合深入理解局勢背後的決策智慧。",
-              ]}
+          <button
+            type="button"
+            onClick={() => setShowMethodCompare((v) => !v)}
+            className="btn-ghost-utility rounded-lg px-2.5 py-1.5 text-[11px] font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer"
+          >
+            <HelpCircle className="w-3.5 h-3.5 tone-gold" />
+            <span>{showMethodCompare ? "收合五法定位" : "怎麼選？五大體系對照"}</span>
+            <ChevronDown
+              className={`w-3.5 h-3.5 transition-transform ${
+                showMethodCompare ? "rotate-180" : ""
+              }`}
             />
-          </div>
+          </button>
         </div>
 
         {/* 5 Intent-Driven Zero-Overlap Studio Tabs */}
@@ -600,7 +599,7 @@ export function IchingBaguaStudioPage({
               ["liuyao", "京房六爻・大六壬", "問具體事・成敗應期", Coins],
               ["heluo", "河洛理數・命卦", "八字轉卦・先後天大運", Layers],
               ["meihua", "梅花易數・體用", "靈感起卦・快速看勢", Sparkles],
-              ["hexagrams", "64 卦全典・變爻", "原典白話・朱熹變爻", BookOpen],
+              ["hexagrams", "64 卦全典・變爻", "384 爻辭・朱熹變爻", BookOpen],
               ["bagua", "先後天八卦羅盤", "基礎意象・手動組卦", Compass],
             ] as const
           ).map(([k, lbl, sub, Icon]) => {
@@ -612,7 +611,7 @@ export function IchingBaguaStudioPage({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(k)}
-                className={`min-h-[48px] px-3 py-2 rounded-lg flex flex-col items-start sm:items-center justify-center gap-0.5 cursor-pointer transition-all text-left sm:text-center ${
+                className={`min-h-[46px] px-3 py-2 rounded-lg flex flex-col items-start sm:items-center justify-center gap-0.5 cursor-pointer transition-all text-left sm:text-center ${
                   active
                     ? "btn-imperial"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]/60"
@@ -634,72 +633,43 @@ export function IchingBaguaStudioPage({
           })}
         </div>
 
-        {/* Dynamic Active-Tab Purpose Guide + Expandable 4-Method Comparison */}
-        <div className="rounded-lg bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] px-3.5 py-2.5 space-y-2.5 text-xs">
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <div className="space-y-0.5 min-w-0 flex-1">
-              <div className="font-semibold text-[var(--text-main)]">
-                目前模式：{ICHING_TAB_GUIDES[activeTab].title}
-                <span className="ml-2 text-[11px] font-normal text-[var(--text-muted)]">
-                  {ICHING_TAB_GUIDES[activeTab].bestFor}
-                </span>
-              </div>
-              <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
-                {ICHING_TAB_GUIDES[activeTab].method}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setShowMethodCompare((v) => !v)}
-              className="btn-ghost-utility rounded-lg px-2.5 py-1 text-[11px] font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer"
-            >
-              <span>{showMethodCompare ? "收合五法對照" : "怎麼選？五法對照"}</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform ${
-                  showMethodCompare ? "rotate-180" : ""
-                }`}
-              />
-            </button>
-          </div>
-
-          {showMethodCompare && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 pt-2 border-t border-[var(--border-subtle)]">
-              {(["liuyao", "heluo", "meihua", "hexagrams", "bagua"] as const).map((tabKey) => {
-                const g = ICHING_TAB_GUIDES[tabKey];
-                const isCurrent = activeTab === tabKey;
-                return (
-                  <button
-                    key={tabKey}
-                    type="button"
-                    onClick={() => setActiveTab(tabKey)}
-                    className={`text-left rounded-lg p-2.5 border transition-colors cursor-pointer space-y-1 ${
-                      isCurrent
-                        ? "bg-[var(--bg-card)] border-[var(--accent-brand)]"
-                        : "bg-[var(--bg-card)]/75 border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="font-bold text-[12px] text-[var(--text-main)]">
-                        {g.title}
+        {showMethodCompare && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 pt-2 border-t border-[var(--border-subtle)]">
+            {(["liuyao", "heluo", "meihua", "hexagrams", "bagua"] as const).map((tabKey) => {
+              const g = ICHING_TAB_GUIDES[tabKey];
+              const isCurrent = activeTab === tabKey;
+              return (
+                <button
+                  key={tabKey}
+                  type="button"
+                  onClick={() => setActiveTab(tabKey)}
+                  className={`text-left rounded-lg p-2.5 border transition-colors cursor-pointer space-y-1 ${
+                    isCurrent
+                      ? "bg-[var(--bg-card)] border-[var(--accent-brand)]"
+                      : "bg-[var(--bg-card)]/75 border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="font-bold text-[12px] text-[var(--text-main)]">
+                      {g.title}
+                    </span>
+                    {isCurrent && (
+                      <span className="text-[10px] font-semibold text-[var(--accent-brand)]">
+                        檢視中
                       </span>
-                      {isCurrent && (
-                        <span className="text-[10px] font-semibold text-[var(--accent-brand)]">
-                          檢視中
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
-                      {g.bestFor}
-                    </p>
-                    <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed">
-                      特點：{g.difference}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                    {g.bestFor}
+                  </p>
+                  <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed">
+                    {g.difference}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </section>
 
       {/* TAB 0: Jing Fang LiuYao & Da Liu Ren Practical Divination */}
@@ -991,22 +961,23 @@ export function IchingBaguaStudioPage({
         </div>
       )}
 
-      {/* TAB 2: Complete 64-Hexagram Classical Archive & 4-View Transformation Explorer */}
+      {/* TAB 2: Complete 64-Hexagram Classical Archive & Zhu Xi Moving-Line Studio */}
       {activeTab === "hexagrams" && (
-        <div className="space-y-5 animate-tab-enter">
-          {/* Search & Palace/Section Filters */}
-          <div className="surface-card rounded-xl p-3.5 sm:p-4 border border-[var(--border-subtle)] space-y-3">
-            <div className="flex flex-wrap items-center gap-2.5">
+        <div className="space-y-4 animate-tab-enter">
+          {/* Compact Search, Section, Palace & Collapsible 6-Line Finder */}
+          <div className="surface-card rounded-xl p-3.5 sm:p-4 border border-[var(--border-subtle)] space-y-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               <div className="relative flex-1 min-w-[200px]">
                 <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="搜尋卦名／卦辭，或輸入六爻（111000、797686 含9老陽/6老陰變爻、11*00*）..."
+                  placeholder="搜尋卦名／卦辭，或輸入六爻（111000、797686 含9/6變爻、11*00*）..."
                   className="w-full pl-8 pr-3 py-2 rounded-lg mingli-field text-xs"
                 />
               </div>
+
               <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-[11px]">
                 {(["all", "上經", "下經"] as const).map((sec) => (
                   <button
@@ -1023,6 +994,49 @@ export function IchingBaguaStudioPage({
                   </button>
                 ))}
               </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setCoinModalTab("coins");
+                  setCoinModalOpen(true);
+                }}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg pill-gold text-[11px] font-bold cursor-pointer hover:opacity-90"
+                title="使用三枚銅錢模擬起出完整六爻與變爻"
+              >
+                <Coins className="w-3.5 h-3.5" />
+                三錢起卦
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setCoinModalTab("zhuxi");
+                  setCoinModalOpen(true);
+                }}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-[11px] font-semibold cursor-pointer"
+                title="檢視南宋朱熹《易學啟蒙》0～6 爻變占斷法速查表"
+              >
+                <HelpCircle className="w-3.5 h-3.5 tone-gold" />
+                變爻斷法
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowSixLineFilter((v) => !v)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border cursor-pointer ${
+                  showSixLineFilter || hasVisualSixLineFilter
+                    ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)] text-[var(--accent-brand)]"
+                    : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                <span>六爻找卦</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform ${
+                    showSixLineFilter || hasVisualSixLineFilter ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
@@ -1052,243 +1066,142 @@ export function IchingBaguaStudioPage({
                   {t.unicode} {t.key}宮（{t.element}）
                 </button>
               ))}
+              {parsedTextSixLines && (
+                <span className="pill-jade text-[10px] px-2 py-0.5 font-mono font-bold ml-auto">
+                  已辨識六爻：{parsedTextSixLines.join("")}（初→上）
+                </span>
+              )}
             </div>
 
-            {/* Interactive 6-Line Visual & Text Hexagram Finder */}
-            <div className="pt-2.5 border-t border-[var(--border-subtle)]/80 space-y-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-bold tone-gold">六爻輸入與變爻紀錄</span>
+            {(showSixLineFilter || hasVisualSixLineFilter) && (
+              <div className="pt-2.5 border-t border-[var(--border-subtle)]/80 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                   <span className="text-[var(--text-muted)]">
-                    （切換陰陽並勾選變爻；輸入 9/○ 老陽、6/× 老陰會自動標記變爻）
+                    依初爻至上爻陰陽快速篩選符合卦象（標記變爻請於右側卦卡點選爻線）
                   </span>
-                  {parsedTextSixLines && (
-                    <span className="pill-jade text-[10px] px-2 py-0.5 font-mono font-bold">
-                      已辨識：{parsedTextSixLines.join("")}（初→上）
-                    </span>
-                  )}
-                  {activeMovingTransform.movingLines.length > 0 && (
-                    <span className="pill-cinnabar text-[10px] px-2 py-0.5 font-bold">
-                      變爻：第 {activeMovingTransform.movingLines.join("、")} 爻動（共 {activeMovingTransform.movingLines.length} 條）
-                    </span>
-                  )}
-                </div>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCoinModalTab("coins");
-                      setCoinModalOpen(true);
-                    }}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md pill-gold text-[10.5px] font-bold cursor-pointer hover:opacity-90"
-                    title="使用三枚銅錢模擬起出完整六爻與變爻"
-                  >
-                    <Coins className="w-3 h-3" />
-                    三錢起卦
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCoinModalTab("zhuxi");
-                      setCoinModalOpen(true);
-                    }}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-[10.5px] font-semibold cursor-pointer"
-                    title="檢視南宋朱熹《易學啟蒙》0～6 爻變占斷法速查表"
-                  >
-                    <HelpCircle className="w-3 h-3 tone-gold" />
-                    變爻斷法
-                  </button>
-                  <div className="inline-flex p-0.5 rounded-md segmented-track text-[10px]">
-                    <button
-                      type="button"
-                      onClick={() => setSixLineInputOrder("bottom-to-top")}
-                      className={`px-2 py-0.5 rounded font-semibold cursor-pointer ${
-                        sixLineInputOrder === "bottom-to-top"
-                          ? "btn-imperial"
-                          : "text-[var(--text-muted)]"
-                      }`}
-                      title="傳統周易順序：第 1 字為初爻（最底）、第 6 字為上爻（最頂）"
-                    >
-                      輸入：初→上
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSixLineInputOrder("top-to-bottom")}
-                      className={`px-2 py-0.5 rounded font-semibold cursor-pointer ${
-                        sixLineInputOrder === "top-to-bottom"
-                          ? "btn-imperial"
-                          : "text-[var(--text-muted)]"
-                      }`}
-                      title="視覺由上而下順序：第 1 字為上爻（最頂）、第 6 字為初爻（最底）"
-                    >
-                      輸入：上→初
-                    </button>
-                  </div>
-                  {(hasVisualSixLineFilter || hasAnyMovingLine) && (
-                    <>
-                      {hasVisualSixLineFilter && (
-                        <>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setSixLineSlots((prev) =>
-                                prev.map((v) => (v === "1" ? "0" : v === "0" ? "1" : "*"))
-                              )
-                            }
-                            className="px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-[10.5px] font-semibold cursor-pointer"
-                            title="將已選六爻陰陽全反（查錯卦）"
-                          >
-                            反轉陰陽
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setSixLineSlots((prev) => [...prev].reverse());
-                              setMovingMask((prev) => [...prev].reverse());
-                            }}
-                            className="px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-[10.5px] font-semibold cursor-pointer"
-                            title="將已選六爻與變爻上下顛倒（查綜卦）"
-                          >
-                            上下顛倒
-                          </button>
-                        </>
-                      )}
-                      {hasAnyMovingLine && (
-                        <button
-                          type="button"
-                          onClick={() => setMovingMask([false, false, false, false, false, false])}
-                          className="px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-cinnabar)] text-[10.5px] font-semibold cursor-pointer"
-                        >
-                          清除變爻
-                        </button>
-                      )}
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <div className="inline-flex p-0.5 rounded-md segmented-track text-[10px]">
                       <button
                         type="button"
-                        onClick={() => {
-                          setSixLineSlots(["*", "*", "*", "*", "*", "*"]);
-                          setMovingMask([false, false, false, false, false, false]);
-                        }}
-                        className="px-2 py-0.5 rounded-md pill-cinnabar text-[10.5px] font-semibold cursor-pointer"
-                      >
-                        重設全部
-                      </button>
-                    </>
-                  )}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
-                {[
-                  { idx: 0, label: "初爻（一）", group: "下卦" },
-                  { idx: 1, label: "二爻", group: "下卦" },
-                  { idx: 2, label: "三爻", group: "下卦" },
-                  { idx: 3, label: "四爻", group: "上卦" },
-                  { idx: 4, label: "五爻", group: "上卦" },
-                  { idx: 5, label: "上爻（六）", group: "上卦" },
-                ].map(({ idx, label, group }) => {
-                  const val = sixLineSlots[idx];
-                  const isMoving = effectiveMovingMask[idx];
-                  const nextVal: SixLineSlot = val === "*" ? "1" : val === "1" ? "0" : "*";
-                  const movingSym = val === "1" ? "○" : val === "0" ? "×" : "●";
-                  return (
-                    <div
-                      key={idx}
-                      className={`rounded-lg p-1.5 border transition-colors ${
-                        isMoving
-                          ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)]"
-                          : val !== "*"
-                          ? "surface-card border-[var(--accent-gold)]"
-                          : "surface-elevated border-[var(--border-subtle)]"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between text-[9.5px] text-[var(--text-muted)] mb-1">
-                        <span className="font-semibold text-[var(--text-main)]">{label}</span>
-                        <span>{group}</span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setSixLineSlots((prev) =>
-                            prev.map((v, i) => (i === idx ? nextVal : v))
-                          )
-                        }
-                        className="w-full h-5 flex items-center justify-center gap-1.5 rounded cursor-pointer mb-1 hover:opacity-85"
-                        title="點擊循環切換：不限 → 陽爻 → 陰爻"
-                      >
-                        {val === "1" ? (
-                          <span className="w-full h-2 rounded-sm bg-[var(--accent-gold)]" />
-                        ) : val === "0" ? (
-                          <>
-                            <span className="w-[42%] h-2 rounded-sm bg-[var(--accent-cinnabar)]" />
-                            <span className="w-[42%] h-2 rounded-sm bg-[var(--accent-cinnabar)]" />
-                          </>
-                        ) : (
-                          <span className="text-[10px] text-[var(--text-muted)] font-mono">
-                            不限 (*)
-                          </span>
-                        )}
-                      </button>
-                      <div className="grid grid-cols-3 gap-0.5 text-[9.5px]">
-                        {(
-                          [
-                            ["1", "陽"],
-                            ["0", "陰"],
-                            ["*", "略"],
-                          ] as const
-                        ).map(([v, txt]) => (
-                          <button
-                            key={v}
-                            type="button"
-                            onClick={() =>
-                              setSixLineSlots((prev) =>
-                                prev.map((cur, i) => (i === idx ? v : cur))
-                              )
-                            }
-                            className={`py-0.5 rounded font-semibold cursor-pointer ${
-                              val === v
-                                ? v === "1"
-                                  ? "pill-gold"
-                                  : v === "0"
-                                  ? "pill-cinnabar"
-                                  : "surface-card text-[var(--text-main)] border border-[var(--border-soft)]"
-                                : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                            }`}
-                          >
-                            {txt}
-                          </button>
-                        ))}
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => toggleMovingAt(idx)}
-                        className={`mt-1 w-full py-0.5 rounded text-[9.5px] font-bold transition-colors cursor-pointer ${
-                          isMoving
+                        onClick={() => setSixLineInputOrder("bottom-to-top")}
+                        className={`px-2 py-0.5 rounded font-semibold cursor-pointer ${
+                          sixLineInputOrder === "bottom-to-top"
                             ? "btn-imperial"
-                            : "surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[var(--accent-cinnabar)] hover:text-[var(--text-main)]"
+                            : "text-[var(--text-muted)]"
                         }`}
-                        title="標記或取消此爻為變爻（老陽○／老陰×）"
                       >
-                        {isMoving ? `變爻 ${movingSym}` : "設為變爻"}
+                        輸入：初→上
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSixLineInputOrder("top-to-bottom")}
+                        className={`px-2 py-0.5 rounded font-semibold cursor-pointer ${
+                          sixLineInputOrder === "top-to-bottom"
+                            ? "btn-imperial"
+                            : "text-[var(--text-muted)]"
+                        }`}
+                      >
+                        輸入：上→初
                       </button>
                     </div>
-                  );
-                })}
+                    {hasVisualSixLineFilter && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSixLineSlots((prev) =>
+                              prev.map((v) => (v === "1" ? "0" : v === "0" ? "1" : "*"))
+                            )
+                          }
+                          className="px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-soft)] text-[10.5px] font-semibold cursor-pointer"
+                        >
+                          反轉陰陽
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setSixLineSlots(["*", "*", "*", "*", "*", "*"])}
+                          className="px-2 py-0.5 rounded-md pill-cinnabar text-[10.5px] font-semibold cursor-pointer"
+                        >
+                          清除篩選
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+                  {[
+                    { idx: 0, label: "初爻", group: "下卦" },
+                    { idx: 1, label: "二爻", group: "下卦" },
+                    { idx: 2, label: "三爻", group: "下卦" },
+                    { idx: 3, label: "四爻", group: "上卦" },
+                    { idx: 4, label: "五爻", group: "上卦" },
+                    { idx: 5, label: "上爻", group: "上卦" },
+                  ].map(({ idx, label, group }) => {
+                    const val = sixLineSlots[idx];
+                    return (
+                      <div
+                        key={idx}
+                        className={`rounded-lg p-1.5 border ${
+                          val !== "*"
+                            ? "surface-card border-[var(--accent-gold)]"
+                            : "surface-elevated border-[var(--border-subtle)]"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between text-[9.5px] text-[var(--text-muted)] mb-1">
+                          <span className="font-semibold text-[var(--text-main)]">{label}</span>
+                          <span>{group}</span>
+                        </div>
+                        <div className="grid grid-cols-3 gap-0.5 text-[9.5px]">
+                          {(
+                            [
+                              ["1", "陽"],
+                              ["0", "陰"],
+                              ["*", "略"],
+                            ] as const
+                          ).map(([v, txt]) => (
+                            <button
+                              key={v}
+                              type="button"
+                              onClick={() =>
+                                setSixLineSlots((prev) =>
+                                  prev.map((cur, i) => (i === idx ? v : cur))
+                                )
+                              }
+                              className={`py-1 rounded font-semibold cursor-pointer ${
+                                val === v
+                                  ? v === "1"
+                                    ? "pill-gold"
+                                    : v === "0"
+                                    ? "pill-cinnabar"
+                                    : "surface-card text-[var(--text-main)] border border-[var(--border-soft)]"
+                                  : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                              }`}
+                            >
+                              {txt}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             {/* Left: 64-Hexagram Archival Matrix */}
-            <div className="lg:col-span-6 surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3">
+            <div className="lg:col-span-5 surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-3">
               <div className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]/75">
                 <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)] flex items-center gap-1.5">
                   <Grid3X3 className="w-4 h-4 tone-gold" />
                   文王六十四卦矩陣
                   <span className="text-xs font-sans font-normal text-[var(--text-muted)]">
-                    （符合 {filteredHexagrams.length} 卦）
+                    （{filteredHexagrams.length} 卦）
                   </span>
                 </span>
-                <span className="text-[11px] tone-gold font-semibold">點擊任一卦卡開啟詳讀視窗</span>
+                <span className="text-[11px] tone-gold font-semibold">點擊選卦 · 雙擊詳讀</span>
               </div>
 
               {filteredHexagrams.length === 0 ? (
@@ -1314,32 +1227,32 @@ export function IchingBaguaStudioPage({
                   </button>
                 </div>
               ) : (
-                <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-[640px] overflow-y-auto pr-1">
+                <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-[680px] overflow-y-auto pr-1">
                   {filteredHexagrams.map((h) => {
                     const isSel = h.kingWen === activeHex.kingWen;
                     return (
                       <button
                         key={h.kingWen}
                         type="button"
-                        onClick={() => openHexagramModal(h.kingWen)}
-                        className={`group p-2.5 rounded-xl border text-center transition-colors cursor-pointer active:scale-[0.98] ${
+                        onClick={() => setSelectedKingWen(h.kingWen)}
+                        onDoubleClick={() => openHexagramModal(h.kingWen)}
+                        className={`group p-2 rounded-xl border text-center transition-colors cursor-pointer active:scale-[0.98] ${
                           isSel
                             ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)]"
                             : "surface-elevated border-transparent hover:border-[var(--accent-gold)]"
                         }`}
-                        title={`點擊彈出詳讀：第 ${h.kingWen} 卦 ${h.name}`}
+                        title={`點擊選取第 ${h.kingWen} 卦 ${h.name}`}
                       >
                         <div className="flex items-center justify-between text-[10px] font-mono text-[var(--text-muted)]">
                           <span>#{String(h.kingWen).padStart(2, "0")}</span>
                           <span>{h.palace}宮</span>
                         </div>
-                        <div className="text-[26px] leading-tight tone-gold my-1">{h.unicode}</div>
-                        <div className="text-[13px] font-serif-editorial font-bold text-[var(--text-main)] truncate">
+                        <div className="text-[24px] leading-tight tone-gold my-0.5">{h.unicode}</div>
+                        <div className="text-[12.5px] font-serif-editorial font-bold text-[var(--text-main)] truncate">
                           {h.name}
                         </div>
-                        <div className="text-[10px] text-[var(--text-muted)] truncate mt-0.5 flex items-center justify-center gap-1">
-                          <span>{h.upperTrigram}上{h.lowerTrigram}下</span>
-                          <Maximize2 className="w-2.5 h-2.5 tone-gold opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                        <div className="text-[10px] text-[var(--text-muted)] truncate">
+                          {h.upperTrigram}上{h.lowerTrigram}下
                         </div>
                       </button>
                     );
@@ -1348,12 +1261,11 @@ export function IchingBaguaStudioPage({
               )}
             </div>
 
-            {/* Right: Selected Hexagram Complete Classical Dossier (Song-Edition Folio) */}
-            <div className="lg:col-span-6 space-y-4">
-              <div className="surface-card rounded-xl p-4 sm:p-6 border border-[var(--border-subtle)] space-y-5">
-                {/* 1. Song-Edition Folio Header */}
-                <div className="flex items-start justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
-                  <div className="space-y-2 min-w-0 flex-1">
+            {/* Right: Streamlined 3-Subtab Hexagram Dossier */}
+            <div className="lg:col-span-7 space-y-4">
+              <div className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
+                <div className="flex items-start justify-between gap-4 pb-3.5 border-b border-[var(--border-subtle)]">
+                  <div className="space-y-1.5 min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap text-[11px]">
                       <span className="font-mono font-semibold text-[var(--text-muted)] tracking-wider">
                         周易第 {String(activeHex.kingWen).padStart(2, "0")} 卦 · {activeHex.section}
@@ -1385,22 +1297,14 @@ export function IchingBaguaStudioPage({
                       </strong>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                      {activeHex.keywords.map((kw) => (
-                        <span key={kw} className="tag-slip text-[10.5px]">
-                          {kw}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2 pt-1.5">
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
                       <button
                         type="button"
                         onClick={() => setHexModalOpen(true)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg btn-imperial text-xs font-bold cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg btn-imperial text-xs font-bold cursor-pointer"
                       >
                         <Maximize2 className="w-3.5 h-3.5" />
-                        開啟沉浸詳讀・六爻象數
+                        全六爻沉浸詳讀
                       </button>
                       {(onSendToLiuyao || onOpenLiuyao) && (
                         <button
@@ -1416,7 +1320,7 @@ export function IchingBaguaStudioPage({
                     </div>
                   </div>
 
-                  <div className="surface-elevated rounded-xl p-3.5 pr-6 border border-[var(--border-subtle)] shrink-0 text-center space-y-2">
+                  <div className="surface-elevated rounded-xl p-3 pr-5 border border-[var(--border-subtle)] shrink-0 text-center space-y-1.5">
                     <HexagramLinesVisual
                       binary={activeHex.binary}
                       movingLines={activeMovingTransform.movingLines}
@@ -1426,270 +1330,320 @@ export function IchingBaguaStudioPage({
                   </div>
                 </div>
 
-                {/* 2. Classical Canon Quartet (Song-Edition Typography) */}
-                <div className="space-y-3.5">
-                  <div className="editorial-callout callout-gold px-4 py-3.5 space-y-1">
-                    <div className="text-[10.5px] font-bold tracking-[0.12em] tone-gold">
-                      周易經文・卦辭
-                    </div>
-                    <p className="font-serif-editorial text-[15px] text-[var(--text-main)] leading-[1.95] tracking-[0.04em]">
-                      {activeHex.guaCi}
-                    </p>
-                  </div>
-
-                  <div className="reading-well px-4 py-1 divide-y divide-[var(--border-subtle)]/75">
-                    {[
-                      { label: "《彖傳》", tone: "tone-cinnabar", text: activeHex.tuanZhuan, serif: true },
-                      { label: "《大象傳》", tone: "tone-gold", text: activeHex.xiangZhuan, serif: true },
-                      { label: "《雜卦傳》", tone: "tone-indigo", text: activeHex.zaGua, serif: true },
-                      { label: "《序卦傳》", tone: "tone-jade", text: activeStructure.extended.xuGuaZhuan, serif: false },
-                    ].map((row) => (
-                      <div
-                        key={row.label}
-                        className="py-2.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3"
+                {/* Dossier Sub-Tabs */}
+                <div className="grid grid-cols-3 gap-1 p-1 rounded-xl segmented-track text-xs">
+                  {(
+                    [
+                      ["classics", "原典十翼與白話"],
+                      [
+                        "moving",
+                        `變爻斷卦${
+                          activeMovingTransform.movingLines.length > 0
+                            ? `（${activeMovingTransform.movingLines.length} 變）`
+                            : "（本／變卦）"
+                        }`,
+                      ],
+                      ["transforms", "錯綜互卦與紀錄"],
+                    ] as const
+                  ).map(([k, lbl]) => {
+                    const active = dossierTab === k;
+                    return (
+                      <button
+                        key={k}
+                        type="button"
+                        onClick={() => setDossierTab(k)}
+                        className={`py-2 px-2 rounded-lg font-bold cursor-pointer transition-colors ${
+                          active
+                            ? "btn-imperial"
+                            : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+                        }`}
                       >
-                        <span className={`font-serif-editorial font-bold text-xs shrink-0 sm:w-[4.75rem] ${row.tone}`}>
-                          {row.label}
-                        </span>
-                        <p
-                          className={`text-[13px] leading-[1.85] ${
-                            row.serif
-                              ? "font-serif-editorial text-[var(--text-main)] tracking-[0.02em]"
-                              : "text-[var(--text-secondary)]"
-                          }`}
+                        {lbl}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {dossierTab === "classics" && (
+                  <div className="space-y-4 animate-tab-enter">
+                    <div className="editorial-callout callout-gold px-4 py-3.5 space-y-1">
+                      <div className="text-[10.5px] font-bold tracking-[0.12em] tone-gold">
+                        周易經文・卦辭
+                      </div>
+                      <p className="font-serif-editorial text-[15px] text-[var(--text-main)] leading-[1.95] tracking-[0.04em]">
+                        {activeHex.guaCi}
+                      </p>
+                    </div>
+
+                    <div className="reading-well px-4 py-1 divide-y divide-[var(--border-subtle)]/75">
+                      {[
+                        { label: "《彖傳》", tone: "tone-cinnabar", text: activeHex.tuanZhuan, serif: true },
+                        { label: "《大象傳》", tone: "tone-gold", text: activeHex.xiangZhuan, serif: true },
+                        { label: "《雜卦傳》", tone: "tone-indigo", text: activeHex.zaGua, serif: true },
+                        { label: "《序卦傳》", tone: "tone-jade", text: activeStructure.extended.xuGuaZhuan, serif: false },
+                      ].map((row) => (
+                        <div
+                          key={row.label}
+                          className="py-2.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3"
                         >
-                          {row.text}
+                          <span className={`font-serif-editorial font-bold text-xs shrink-0 sm:w-[4.75rem] ${row.tone}`}>
+                            {row.label}
+                          </span>
+                          <p
+                            className={`text-[13px] leading-[1.85] ${
+                              row.serif
+                                ? "font-serif-editorial text-[var(--text-main)] tracking-[0.02em]"
+                                : "text-[var(--text-secondary)]"
+                            }`}
+                          >
+                            {row.text}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="reading-well-accent p-4 space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <span className="text-[11px] font-bold tracking-[0.08em] tone-brand">
+                          代表名爻原典
+                        </span>
+                        <span className="pill-gold text-[10.5px] px-2 py-0.5 font-semibold">
+                          {activeStructure.extended.archetypeTag}
+                        </span>
+                      </div>
+                      <div className="font-serif-editorial font-bold text-[14.5px] text-[var(--text-main)] leading-[1.8]">
+                        「{activeStructure.extended.iconicYaoQuote}」
+                      </div>
+                      <p className="text-[12.5px] text-[var(--text-secondary)] leading-[1.82]">
+                        {activeStructure.extended.iconicYaoInsight}
+                      </p>
+                      <p className="text-[12px] tone-cinnabar leading-[1.75] pt-1.5 border-t border-[var(--border-subtle)]/70">
+                        <strong>盲區提醒：</strong>
+                        {activeStructure.extended.blindspotWarning}
+                      </p>
+                    </div>
+
+                    <div className="space-y-3">
+                      <div className="surface-elevated rounded-xl p-4 border-l-2 border-[var(--accent-gold)] space-y-1">
+                        <div className="font-serif-editorial font-bold text-[13px] tone-gold">
+                          白話卦義精解
+                        </div>
+                        <p className="text-[13px] leading-[1.85] text-[var(--text-main)]">
+                          {activeHex.plainMeaning}
                         </p>
                       </div>
-                    ))}
-                  </div>
-
-                  <div className="reading-well-accent p-4 space-y-1.5">
-                    <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <span className="text-[11px] font-bold tracking-[0.08em] tone-brand">
-                        代表名爻原典
-                      </span>
-                      <span className="pill-gold text-[10.5px] px-2 py-0.5 font-semibold">
-                        {activeStructure.extended.archetypeTag}
-                      </span>
-                    </div>
-                    <div className="font-serif-editorial font-bold text-[14.5px] text-[var(--text-main)] leading-[1.8]">
-                      「{activeStructure.extended.iconicYaoQuote}」
-                    </div>
-                    <p className="text-[12.5px] text-[var(--text-secondary)] leading-[1.82]">
-                      {activeStructure.extended.iconicYaoInsight}
-                    </p>
-                    <p className="text-[12px] tone-cinnabar leading-[1.75] pt-1.5 border-t border-[var(--border-subtle)]/70">
-                      <strong>盲區提醒：</strong>
-                      {activeStructure.extended.blindspotWarning}
-                    </p>
-                  </div>
-                </div>
-
-                {/* 3. Plain Meaning + 3-Dimension Practical Guidance */}
-                <div className="space-y-3">
-                  <div className="surface-elevated rounded-xl p-4 border-l-2 border-[var(--accent-gold)] space-y-1">
-                    <div className="font-serif-editorial font-bold text-[13px] tone-gold">
-                      白話卦義精解
-                    </div>
-                    <p className="text-[13px] leading-[1.85] text-[var(--text-main)]">
-                      {activeHex.plainMeaning}
-                    </p>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                    <div className="surface-elevated rounded-xl p-3.5 space-y-1.5">
-                      <div className="font-serif-editorial font-bold tone-cinnabar text-xs">
-                        總體決策
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <div className="surface-elevated rounded-xl p-3.5 space-y-1.5">
+                          <div className="font-serif-editorial font-bold tone-cinnabar text-xs">
+                            總體決策
+                          </div>
+                          <p className="text-[12.5px] leading-[1.78] text-[var(--text-secondary)]">
+                            {activeHex.decisionAdvice}
+                          </p>
+                        </div>
+                        <div className="surface-elevated rounded-xl p-3.5 space-y-1.5">
+                          <div className="font-serif-editorial font-bold tone-gold text-xs">
+                            事業職場
+                          </div>
+                          <p className="text-[12.5px] leading-[1.78] text-[var(--text-secondary)]">
+                            {activeHex.careerGuidance}
+                          </p>
+                        </div>
+                        <div className="surface-elevated rounded-xl p-3.5 space-y-1.5">
+                          <div className="font-serif-editorial font-bold tone-jade text-xs">
+                            感情人際
+                          </div>
+                          <p className="text-[12.5px] leading-[1.78] text-[var(--text-secondary)]">
+                            {activeHex.relationshipGuidance}
+                          </p>
+                        </div>
                       </div>
-                      <p className="text-[12.5px] leading-[1.78] text-[var(--text-secondary)]">
-                        {activeHex.decisionAdvice}
-                      </p>
                     </div>
-                    <div className="surface-elevated rounded-xl p-3.5 space-y-1.5">
-                      <div className="font-serif-editorial font-bold tone-gold text-xs">
-                        事業職場
+                  </div>
+                )}
+
+                {dossierTab === "moving" && (
+                  <div className="space-y-3.5 animate-tab-enter">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--text-main)]">
+                        <Sparkles className="w-3.5 h-3.5 tone-cinnabar" />
+                        <span>點擊初爻至上爻標記變爻</span>
                       </div>
-                      <p className="text-[12.5px] leading-[1.78] text-[var(--text-secondary)]">
-                        {activeHex.careerGuidance}
-                      </p>
-                    </div>
-                    <div className="surface-elevated rounded-xl p-3.5 space-y-1.5">
-                      <div className="font-serif-editorial font-bold tone-jade text-xs">
-                        感情人際
-                      </div>
-                      <p className="text-[12.5px] leading-[1.78] text-[var(--text-secondary)]">
-                        {activeHex.relationshipGuidance}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* 4. Moving-Line Recorder & Resulting Hexagram (本卦 → 之卦) */}
-                <div className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--text-main)]">
-                      <Sparkles className="w-3.5 h-3.5 tone-cinnabar" />
-                      <span>變爻標記與變卦（之卦）推演</span>
-                    </div>
-                    <span className="text-[11px] font-semibold tone-cinnabar">
-                      {activeMovingTransform.zhuxiRuleTitle}
-                    </span>
-                  </div>
-
-                  {/* Quick 6-line moving selector for the active hexagram */}
-                  <div className="grid grid-cols-6 gap-1.5">
-                    {[0, 1, 2, 3, 4, 5].map((idx) => {
-                      const bit = (activeHex.binary[idx] === "1" ? "1" : "0") as "1" | "0";
-                      const title = formatZhouyiLineTitle(idx, bit);
-                      const isMov = effectiveMovingMask[idx];
-                      const sym = bit === "1" ? "○" : "×";
-                      return (
-                        <button
-                          key={`active-mov-${idx}`}
-                          type="button"
-                          onClick={() => toggleMovingAt(idx)}
-                          className={`py-1.5 px-1 rounded-lg border text-[11px] font-bold transition-colors cursor-pointer ${
-                            isMov
-                              ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)] tone-cinnabar"
-                              : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[var(--accent-gold)] hover:text-[var(--text-main)]"
-                          }`}
-                          title={`${title}（${bit === "1" ? "陽爻" : "陰爻"}）— 點擊${isMov ? "取消" : "紀錄"}變爻`}
-                        >
-                          {title}
-                          {isMov ? ` ${sym}` : ""}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <ZhuXiMovingFocusCard
-                    transform={activeMovingTransform}
-                    onInspectHexagram={(kingWen) =>
-                      openHexagramModal(kingWen, { resetMoving: false })
-                    }
-                  />
-
-                  {/* Save Current 6-Line + Moving Lines Record */}
-                  <div className="pt-2.5 border-t border-[var(--border-subtle)]/75 flex flex-wrap items-center gap-2">
-                    <input
-                      type="text"
-                      value={recordNote}
-                      onChange={(e) => setRecordNote(e.target.value)}
-                      placeholder="選填問事備註（如：Q3 轉職評估）..."
-                      className="flex-1 min-w-[160px] px-3 py-1.5 rounded-lg mingli-field text-xs"
-                    />
-                    <button
-                      type="button"
-                      onClick={handleSaveCurrentRecord}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg pill-gold text-xs font-bold cursor-pointer hover:opacity-90"
-                    >
-                      <BookmarkPlus className="w-3.5 h-3.5" />
-                      紀錄此卦與變爻
-                    </button>
-                  </div>
-
-                  {/* Saved 6-Line Moving-Line History List */}
-                  {savedRecords.length > 0 && (
-                    <div className="pt-2.5 border-t border-[var(--border-subtle)]/75 space-y-2">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
-                          <History className="w-3.5 h-3.5 tone-gold" />
-                          已紀錄的六爻變卦（{savedRecords.length} 筆）
+                      <div className="flex items-center gap-2">
+                        <span className="text-[11px] font-semibold tone-cinnabar">
+                          {activeMovingTransform.zhuxiRuleTitle}
                         </span>
-                        <span className="text-[10.5px] text-[var(--text-muted)]">點擊即可還原六爻與變爻</span>
+                        {hasAnyMovingLine && (
+                          <button
+                            type="button"
+                            onClick={() => setMovingMask([false, false, false, false, false, false])}
+                            className="px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-cinnabar)] text-[10.5px] font-semibold cursor-pointer"
+                          >
+                            清除變爻
+                          </button>
+                        )}
                       </div>
-                      <div className="space-y-1.5 max-h-[180px] overflow-y-auto pr-1">
-                        {savedRecords.map((rec) => {
-                          const bHex = getHexagramByKingWen(rec.baseKingWen);
-                          const tHex = getHexagramByKingWen(rec.transformedKingWen);
+                    </div>
+
+                    <div className="grid grid-cols-6 gap-1.5">
+                      {[0, 1, 2, 3, 4, 5].map((idx) => {
+                        const bit = (activeHex.binary[idx] === "1" ? "1" : "0") as "1" | "0";
+                        const title = formatZhouyiLineTitle(idx, bit);
+                        const isMov = effectiveMovingMask[idx];
+                        const sym = bit === "1" ? "○" : "×";
+                        return (
+                          <button
+                            key={`active-mov-${idx}`}
+                            type="button"
+                            onClick={() => toggleMovingAt(idx)}
+                            className={`py-1.5 px-1 rounded-lg border text-[11px] font-bold transition-colors cursor-pointer ${
+                              isMov
+                                ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)] tone-cinnabar"
+                                : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[var(--accent-gold)] hover:text-[var(--text-main)]"
+                            }`}
+                          >
+                            {title}
+                            {isMov ? ` ${sym}` : ""}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <ZhuXiMovingFocusCard
+                      transform={activeMovingTransform}
+                      onInspectHexagram={(kingWen) =>
+                        openHexagramModal(kingWen, { resetMoving: false })
+                      }
+                    />
+                  </div>
+                )}
+
+                {dossierTab === "transforms" && (
+                  <div className="space-y-4 animate-tab-enter">
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-serif-editorial font-bold text-sm tone-gold">
+                          錯綜互卦四維視角
+                        </span>
+                        <span className="text-[11px] text-[var(--text-muted)]">
+                          點擊任一卦立即開啟詳讀視窗
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        {activeTransforms.map((tv) => {
+                          const targetHex = getHexagramByBinary(tv.binary);
+                          const isCurrent = targetHex.kingWen === activeHex.kingWen;
                           return (
-                            <div
-                              key={rec.id}
-                              className="surface-card rounded-lg px-3 py-2 border border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs"
+                            <button
+                              key={tv.role}
+                              type="button"
+                              onClick={() => openHexagramModal(targetHex.kingWen)}
+                              className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
+                                isCurrent
+                                  ? "surface-card border-[var(--accent-gold)]"
+                                  : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
+                              }`}
                             >
-                              <button
-                                type="button"
-                                onClick={() => handleRestoreRecord(rec)}
-                                className="min-w-0 flex-1 text-left cursor-pointer hover:opacity-85"
-                              >
-                                <div className="flex items-center gap-1.5 flex-wrap">
-                                  <span className="font-serif-editorial font-bold text-[var(--text-main)]">
-                                    {bHex.unicode} {bHex.name}
-                                  </span>
-                                  {rec.movingLines.length > 0 ? (
-                                    <>
-                                      <span className="pill-cinnabar text-[10px] px-1.5 py-0 font-semibold">
-                                        第 {rec.movingLines.join("、")} 爻變
-                                      </span>
-                                      <ArrowRight className="w-3 h-3 text-[var(--text-muted)]" />
-                                      <span className="font-serif-editorial font-semibold tone-gold">
-                                        {tHex.unicode} {tHex.name}
-                                      </span>
-                                    </>
-                                  ) : (
-                                    <span className="tag-neutral text-[10px] px-1.5 py-0">靜卦</span>
-                                  )}
-                                  <span className="text-[10.5px] text-[var(--text-muted)] font-mono ml-auto">
-                                    {rec.createdAt}
-                                  </span>
-                                </div>
-                                <div className="text-[11px] text-[var(--text-muted)] truncate mt-0.5">
-                                  {rec.note}
-                                </div>
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => handleDeleteRecord(rec.id)}
-                                className="p-1 rounded text-[var(--text-muted)] hover:tone-cinnabar cursor-pointer shrink-0"
-                                title="刪除此筆紀錄"
-                              >
-                                <Trash2 className="w-3.5 h-3.5" />
-                              </button>
-                            </div>
+                              <div className="text-[10.5px] font-bold tone-cinnabar">{tv.role}</div>
+                              <div className="text-[15px] font-serif-editorial font-bold text-[var(--text-main)] mt-1">
+                                {targetHex.unicode} {targetHex.name}
+                              </div>
+                              <div className="text-[10.5px] text-[var(--text-muted)] truncate mt-0.5">
+                                {tv.roleTag}
+                              </div>
+                            </button>
                           );
                         })}
                       </div>
                     </div>
-                  )}
-                </div>
 
-                {/* 5. Interactive 4-View Transformations (本卦・互卦・錯卦・綜卦) */}
-                <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-serif-editorial font-bold text-sm tone-gold">
-                      錯綜互卦四維視角
-                    </span>
-                    <span className="text-[11px] text-[var(--text-muted)]">
-                      點擊任一卦立即開啟詳讀視窗
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    {activeTransforms.map((tv) => {
-                      const targetHex = getHexagramByBinary(tv.binary);
-                      const isCurrent = targetHex.kingWen === activeHex.kingWen;
-                      return (
+                    <div className="pt-3 border-t border-[var(--border-subtle)]/75 space-y-2.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <input
+                          type="text"
+                          value={recordNote}
+                          onChange={(e) => setRecordNote(e.target.value)}
+                          placeholder="選填問事備註（如：Q3 轉職評估）..."
+                          className="flex-1 min-w-[160px] px-3 py-1.5 rounded-lg mingli-field text-xs"
+                        />
                         <button
-                          key={tv.role}
                           type="button"
-                          onClick={() => openHexagramModal(targetHex.kingWen)}
-                          className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
-                            isCurrent
-                              ? "surface-card border-[var(--accent-gold)]"
-                              : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
-                          }`}
+                          onClick={handleSaveCurrentRecord}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg pill-gold text-xs font-bold cursor-pointer hover:opacity-90"
                         >
-                          <div className="text-[10.5px] font-bold tone-cinnabar">{tv.role}</div>
-                          <div className="text-[15px] font-serif-editorial font-bold text-[var(--text-main)] mt-1">
-                            {targetHex.unicode} {targetHex.name}
-                          </div>
-                          <div className="text-[10.5px] text-[var(--text-muted)] truncate mt-0.5">
-                            {tv.roleTag}
-                          </div>
+                          <BookmarkPlus className="w-3.5 h-3.5" />
+                          紀錄此卦與變爻
                         </button>
-                      );
-                    })}
+                      </div>
+
+                      {savedRecords.length > 0 && (
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
+                              <History className="w-3.5 h-3.5 tone-gold" />
+                              已紀錄的六爻變卦（{savedRecords.length} 筆）
+                            </span>
+                            <span className="text-[10.5px] text-[var(--text-muted)]">點擊還原至變爻斷卦</span>
+                          </div>
+                          <div className="space-y-1.5 max-h-[200px] overflow-y-auto pr-1">
+                            {savedRecords.map((rec) => {
+                              const bHex = getHexagramByKingWen(rec.baseKingWen);
+                              const tHex = getHexagramByKingWen(rec.transformedKingWen);
+                              return (
+                                <div
+                                  key={rec.id}
+                                  className="surface-elevated rounded-lg px-3 py-2 border border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs"
+                                >
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      handleRestoreRecord(rec);
+                                      setDossierTab("moving");
+                                    }}
+                                    className="min-w-0 flex-1 text-left cursor-pointer hover:opacity-85"
+                                  >
+                                    <div className="flex items-center gap-1.5 flex-wrap">
+                                      <span className="font-serif-editorial font-bold text-[var(--text-main)]">
+                                        {bHex.unicode} {bHex.name}
+                                      </span>
+                                      {rec.movingLines.length > 0 ? (
+                                        <>
+                                          <span className="pill-cinnabar text-[10px] px-1.5 py-0 font-semibold">
+                                            第 {rec.movingLines.join("、")} 爻變
+                                          </span>
+                                          <ArrowRight className="w-3 h-3 text-[var(--text-muted)]" />
+                                          <span className="font-serif-editorial font-semibold tone-gold">
+                                            {tHex.unicode} {tHex.name}
+                                          </span>
+                                        </>
+                                      ) : (
+                                        <span className="tag-neutral text-[10px] px-1.5 py-0">靜卦</span>
+                                      )}
+                                      <span className="text-[10.5px] text-[var(--text-muted)] font-mono ml-auto">
+                                        {rec.createdAt}
+                                      </span>
+                                    </div>
+                                    <div className="text-[11px] text-[var(--text-muted)] truncate mt-0.5">
+                                      {rec.note}
+                                    </div>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleDeleteRecord(rec.id)}
+                                    className="p-1 rounded text-[var(--text-muted)] hover:tone-cinnabar cursor-pointer shrink-0"
+                                    title="刪除此筆紀錄"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                  </button>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
             </div>
           </div>
