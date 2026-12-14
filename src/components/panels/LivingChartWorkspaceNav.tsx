@@ -549,34 +549,22 @@ export function LabPillarFooterNav({
       ? LAB_PILLAR_CATALOG[idx + 1]
       : LAB_PILLAR_CATALOG[0];
 
+  const currentPillar = LAB_PILLAR_CATALOG[idx] ?? LAB_PILLAR_CATALOG[0];
+
   return (
     <div className="antique-frame rounded-xl p-4 sm:p-5 space-y-3.5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="editorial-eyebrow">
-          WORKSPACE FLOW · 館際快速切換（{idx + 1} / {LAB_PILLAR_CATALOG.length}）
-        </span>
-        <div className="flex flex-wrap items-center gap-1.5">
-          {LAB_PILLAR_CATALOG.map((p) => {
-            const active = p.tab === currentTab;
-            return (
-              <button
-                key={p.tab}
-                type="button"
-                onClick={() => onSelectTab(p.tab)}
-                className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
-                  active
-                    ? "border-[var(--accent-brand)] bg-[var(--accent-brand-bg)] text-[var(--accent-brand)]"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
-                }`}
-              >
-                {p.pillarCode} {p.shortLabel}
-              </button>
-            );
-          })}
+      {/* Peak-End Closure & Zero-Loss Reassurance */}
+      <div className="space-y-1">
+        <div className="font-serif-editorial text-sm sm:text-[15px] font-bold text-[var(--text-main)]">
+          已完成「{currentPillar.pillarCode}・{currentPillar.title}」檢視，順流前往下一步
         </div>
+        <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+          你的每日打卡與實驗校準權重皆已自動安全保存在本機，切換分館或關閉頁面皆不會遺失。
+        </p>
       </div>
 
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pt-2 border-t border-[var(--border-subtle)]">
+      {/* Row 1 (優先): 互動跳轉與主次導航按鈕 */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
         {prevPillar ? (
           <button
             type="button"
@@ -611,6 +599,32 @@ export function LabPillarFooterNav({
           </span>
           <ArrowRight className="h-4 w-4" />
         </button>
+      </div>
+
+      {/* Quick Pillar Pills + Row 3 Internal Flow Meta */}
+      <div className="tier-meta-row justify-between">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {LAB_PILLAR_CATALOG.map((p) => {
+            const active = p.tab === currentTab;
+            return (
+              <button
+                key={p.tab}
+                type="button"
+                onClick={() => onSelectTab(p.tab)}
+                className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold transition-colors cursor-pointer ${
+                  active
+                    ? "border-[var(--accent-brand)] bg-[var(--accent-brand-bg)] text-[var(--accent-brand)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                {p.pillarCode} {p.shortLabel}
+              </button>
+            );
+          })}
+        </div>
+        <span className="tier-meta-item uppercase tracking-[0.1em]">
+          WORKSPACE FLOW · {idx + 1} / {LAB_PILLAR_CATALOG.length}
+        </span>
       </div>
     </div>
   );

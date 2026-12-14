@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowUpRight, Compass, Layers, Scale } from "lucide-react";
+import { ArrowUpRight, Compass, Layers, Scale, ShieldAlert } from "lucide-react";
 import type { TabKey } from "@/components/layout/MobileBottomNav";
 
 interface RelatedLinkItem {
@@ -15,8 +15,33 @@ interface ModuleRelationSpec {
   eyebrow: string;
   comparisonTitle: string;
   comparisonNote: string;
+  /** Peak-End protective takeaway (Loss Aversion): one concrete blind spot to avoid */
+  guardrail?: string;
   links: RelatedLinkItem[];
 }
+
+const DEFAULT_GUARDRAIL: Partial<Record<TabKey, string>> = {
+  overview: "只看單一高分容易過度樂觀；先點「東西論證」確認矛盾修煉題，能避開一半以上的決策盲區。",
+  cross: "東強西弱或西強東弱代表「外在機會與內在節奏錯位」，切忌硬衝——先回對應原典核對喜用與行運。",
+  personal: "六大領域切忌同時全面開戰；每次只鎖定 1 條防踩雷紅線執行 30 天，最能守住既有成果。",
+  "living-chart": "活盤校準紀錄保存在本機，偶爾漏打 1 天不會歸零；連續微調 7 天後就能看出真實個人波峰。",
+  bazi: "切勿只憑單一神煞或身強身弱標籤下定論；務必合參調候與通關用神，避免補錯五行反增耗損。",
+  ziwei: "看到流年化忌先別慌——化忌標示「最該守住的破口」，提早設下邊界反而能化危機為穩健資產。",
+  natal: "刑沖相位是成長張力源頭而非宿命懲罰；搭配人類圖內在權威確認行動時機，能大幅減少內耗。",
+  humandesign: "非我警訊（挫敗／苦澀／憤怒／失望）是最早的止損訊號；出現時先暫停承諾，比事後補救省力十倍。",
+  kabbalah: "路徑失衡時容易陷入單柱偏執；對照三柱平衡能避免在衝動或過度壓抑中錯失關鍵轉機。",
+  tarot: "同一件事短時間反覆重抽容易被焦慮干擾；先落地執行首抽提醒，滿一週再回頭覆盤最準。",
+  runes: "逆位符文提醒「能量受阻需要改道」，強行硬碰只會耗損資源，先處理阻礙根源再推進。",
+  iching: "易經重「時位」：潛龍勿用時盲目出頭最易受損，先看清當前爻位再決定進退。",
+  liuyao: "旬空代表條件尚未成熟，切忌在條件落空時貿然簽約或大額投入，等出空應期再出手最穩。",
+  kline: "築底年最忌槓桿擴張與情緒換軌；在低谷期練功蓄勢，才能在主升段來臨時完整吃到紅利。",
+  timing: "「宜低調」日把關鍵簽約與高風險談判往後延 1～2 天，就能低成本避開可預見的溝通摩擦。",
+  compat: "低分合盤的風險不在「不適合」，而在「沒事先講清楚分工邊界」；提早寫下協作協議即可防損。",
+  tools: "風水與奇門佈局貴在減法與整潔；先移除煞氣雜物與壓迫動線，效果遠勝堆疊過多開運物。",
+  crystal: "配戴礦石重在呼應本命喜用與日常覺察，切忌同時混戴過多相沖五行反而分散專注力。",
+  bindrune: "合體符印建議精簡在 2～3 枚核心符文內，意圖越單一清晰，越能成為有效的日常行動錨點。",
+  naming: "命名切忌只追單一五格吉數而忽略八字喜用與生肖字根；四維均衡才能避免顧此失彼。",
+};
 
 export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
   overview: {
@@ -270,37 +295,66 @@ export function RelatedModulesStrip({ activeTab, onNavigate }: RelatedModulesStr
         </div>
       </div>
 
-      <p className="reading-well rounded-lg px-3.5 py-2.5 text-[12.5px] sm:text-[13px] leading-[1.78] text-[var(--text-secondary)]">
+      {/* Peak-End Protective Takeaway (Ethical Loss-Aversion Guardrail) */}
+      {(spec.guardrail || DEFAULT_GUARDRAIL[activeTab]) && (
+        <div className="reading-well-accent rounded-lg px-3.5 py-2.5 text-[12.5px] sm:text-[13px] leading-[1.74] flex items-start gap-2.5">
+          <ShieldAlert className="w-4 h-4 tone-brand shrink-0 mt-0.5" />
+          <div className="space-y-0.5 min-w-0">
+            <span className="font-semibold text-[var(--text-main)] mr-1.5">本卷防踩雷護欄：</span>
+            <span className="text-[var(--text-secondary)]">
+              {spec.guardrail || DEFAULT_GUARDRAIL[activeTab]}
+            </span>
+          </div>
+        </div>
+      )}
+
+      <p className="text-[12.5px] leading-[1.72] text-[var(--text-muted)]">
         {spec.comparisonNote}
       </p>
 
+      {/* Hick's Law: Elevate #1 Recommended Next Step for crisp Peak-End flow */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        {spec.links.map((item) => (
-          <button
-            key={item.target}
-            type="button"
-            onClick={() => onNavigate(item.target)}
-            className="group text-left surface-elevated hover:border-[var(--accent-brand)]/55 rounded-xl p-3 border border-[var(--border-subtle)] transition-colors cursor-pointer flex flex-col justify-between gap-2"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-serif-editorial font-bold text-[13px] text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors inline-flex items-center gap-1.5">
-                {item.target === "tools" || item.target === "runes" ? (
-                  <Compass className="w-3.5 h-3.5 tone-gold shrink-0" />
-                ) : (
-                  <Layers className="w-3.5 h-3.5 tone-brand shrink-0" />
-                )}
-                {item.title}
-              </span>
-              <span className="inline-flex items-center gap-1 shrink-0">
-                <span className="tag-neutral text-[10px] px-1.5 py-0.5 rounded">{item.badge}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-brand)] transition-colors" />
-              </span>
-            </div>
-            <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)] group-hover:text-[var(--text-secondary)] transition-colors">
-              {item.reason}
-            </p>
-          </button>
-        ))}
+        {spec.links.map((item, idx) => {
+          const isPrimaryNext = idx === 0;
+          return (
+            <button
+              key={item.target}
+              type="button"
+              onClick={() => onNavigate(item.target)}
+              className={`group text-left rounded-xl p-3.5 border transition-colors cursor-pointer flex flex-col justify-between gap-2 ${
+                isPrimaryNext
+                  ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)]/45 hover:border-[var(--accent-brand)]"
+                  : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-serif-editorial font-bold text-[13.5px] text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors inline-flex items-center gap-1.5">
+                  {item.target === "tools" || item.target === "runes" ? (
+                    <Compass className="w-3.5 h-3.5 tone-gold shrink-0" />
+                  ) : (
+                    <Layers className="w-3.5 h-3.5 tone-brand shrink-0" />
+                  )}
+                  {item.title}
+                </span>
+                <span className="inline-flex items-center gap-1 shrink-0">
+                  <span
+                    className={`text-[10px] px-1.5 py-0.5 rounded font-semibold ${
+                      isPrimaryNext
+                        ? "bg-[var(--accent-brand)] text-[var(--btn-primary-text)]"
+                        : "tier-tag-static"
+                    }`}
+                  >
+                    {isPrimaryNext ? "建議下一步" : item.badge}
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-brand)] transition-colors" />
+                </span>
+              </div>
+              <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                {item.reason}
+              </p>
+            </button>
+          );
+        })}
       </div>
     </section>
   );

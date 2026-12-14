@@ -92,27 +92,28 @@ export function PaywallGate({
                   variant={isMasterOnly ? "gold" : "seal"}
                   className="mt-0.5"
                 />
-                <div className="space-y-1 min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span
-                      className={`text-[10.5px] font-bold px-2.5 py-0.5 rounded-md ${
-                        isMasterOnly ? "pill-gold" : "tag-slip"
-                      }`}
-                    >
-                      {targetPlan.name}
-                    </span>
-                    {!enforced && (
-                      <span className="text-[10.5px] font-semibold px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)]">
-                        開放體驗期・免費預覽
-                      </span>
-                    )}
-                  </div>
+                <div className="space-y-1.5 min-w-0">
                   <h4 className="font-serif-editorial text-base sm:text-lg font-bold tracking-[0.04em] text-[var(--text-main)] leading-snug">
                     {title}
                   </h4>
                   <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed max-w-2xl">
                     {description}
                   </p>
+                  <div className="tier-tag-row pt-0.5">
+                    <span
+                      className={`tier-tag-static font-semibold ${
+                        isMasterOnly ? "pill-gold" : "pill-brand"
+                      }`}
+                    >
+                      {targetPlan.name}
+                    </span>
+                    {!enforced && (
+                      <span className="tier-tag-static">開放體驗期・免費預覽</span>
+                    )}
+                    <span className="tier-tag-static">
+                      已建命造與免費卷永久保留，不升級也不會遺失
+                    </span>
+                  </div>
                 </div>
               </div>
 

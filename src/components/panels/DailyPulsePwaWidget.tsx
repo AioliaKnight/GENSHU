@@ -177,38 +177,73 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
     );
   };
 
-  const isCurrentAnswered =
+  const activeScore =
     practiceOffset === 0
-      ? Boolean(answeredToday)
-      : entries.some((e) => e.dateKey === `${todayKey}_p${practiceOffset}`);
+      ? answeredToday?.score
+      : entries.find((e) => e.dateKey === `${todayKey}_p${practiceOffset}`)?.score;
+  const isCurrentAnswered = activeScore !== undefined;
+
+  // Peak-End personalized immediate micro-insight based on today's score (Loss Aversion protective framing)
+  const peakInsight =
+    activeScore === undefined
+      ? null
+      : activeScore <= 2
+        ? {
+            badge: "今日能量護欄",
+            headline: "低耗電保護日：先守住核心精力，避開高摩擦承諾",
+            detail: "系統偵測到今天適合降載與留白——把高風險決定延後 24 小時，就能避開最容易後悔的決策損耗。",
+          }
+        : activeScore === 3
+          ? {
+              badge: "今日穩態校準",
+              headline: "平穩推進日：用小步確認取代一次梭哈",
+              detail: "今天狀態落在中性平衡區，最適合把既有工作收尾與微調細節；維持穩定節奏，模型已同步校準你的個人基準線。",
+            }
+          : {
+              badge: "今日順風窗口",
+              headline: "高動能槓桿日：趁順流完成最關鍵的一件事",
+              detail: "今天內在訊號清晰、推進阻力低，建議直接攻克最想拖延的核心任務，趁勢把成果鎖進長期複利。",
+            };
 
   return (
     <section className="antique-frame rounded-2xl p-5 sm:p-6 space-y-4">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+      {/* Header — CIS v5.1: Title -> Row 1 Action -> Row 2 Pure Tags -> Row 3 Internal Meta */}
+      <div className="space-y-3">
         <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-brand)] text-[var(--btn-primary-text)] px-2.5 py-0.5 text-[11px] font-semibold">
-              <Sparkles className="h-3 w-3" />
-              每日 15 秒微校準・21 天不重複
-            </span>
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-gold)]">
-              <Flame className="h-3.5 w-3.5" />
-              已累積 {precision.totalAnswered} 題・精準度 {precision.precisionPct}%
-            </span>
-          </div>
-          <h3 className="font-serif text-lg sm:text-xl font-bold text-[var(--text-main)]">
+          <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)] leading-snug">
             每天只花 15 秒答一題不同的小問題，讓活盤越用越懂你
           </h3>
+          <p className="text-xs sm:text-[13px] text-[var(--text-secondary)]">
+            每次回答都會即時降低命盤與真實生活的偏差，並自動安全保存在本機。
+          </p>
         </div>
-        <button
-          type="button"
-          onClick={() => setPracticeOffset((n) => n + 1)}
-          className="inline-flex items-center gap-1.5 self-start sm:self-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-main)] hover:bg-[var(--bg-card)] transition cursor-pointer"
-        >
-          <RefreshCw className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
-          <span>搶先試答下一題</span>
-        </button>
+
+        {/* Row 1 (優先): 可展開與互動按鈕 */}
+        <div className="tier-action-row">
+          <button
+            type="button"
+            onClick={() => setPracticeOffset((n) => n + 1)}
+            className="inline-flex items-center gap-1.5 rounded-md btn-secondary px-3 py-1.5 text-xs font-semibold cursor-pointer"
+          >
+            <RefreshCw className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
+            <span>搶先試答下一題</span>
+          </button>
+        </div>
+
+        {/* Row 2 (次要): 純靜態狀態與累積進度標籤 */}
+        <div className="tier-tag-row">
+          <span className="tier-tag-static pill-brand font-semibold">
+            <Sparkles className="h-3 w-3" />
+            每日 15 秒・21 天不重複
+          </span>
+          <span className="tier-tag-static pill-gold font-semibold">
+            <Flame className="h-3 w-3" />
+            已累積 {precision.totalAnswered} 題・精準度 {precision.precisionPct}%
+          </span>
+          <span className="tier-tag-static">
+            內建斷簽緩衝保護・偶爾漏打不歸零
+          </span>
+        </div>
       </div>
 
       {/* Question Card */}
@@ -260,19 +295,31 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
           </div>
         </div>
 
-        {isCurrentAnswered && (
-          <div className="flex items-center gap-2 rounded-xl bg-[var(--accent-brand)]/10 px-3.5 py-2 text-xs font-medium text-[var(--accent-brand)]">
-            <CheckCircle2 className="h-4 w-4 shrink-0" />
-            <span>
-              已記錄並更新本機活盤權重！雜訊誤差已降低 {precision.errorReductionPct}%（
-              {precision.nextMilestoneHint}）
-            </span>
+        {isCurrentAnswered && peakInsight && (
+          <div className="rounded-xl border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] p-3.5 sm:p-4 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-brand)]">
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
+                <span>{peakInsight.badge}：{peakInsight.headline}</span>
+              </div>
+              <span className="tier-tag-static font-mono text-[10.5px]">
+                誤差已降 {precision.errorReductionPct}%
+              </span>
+            </div>
+            <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+              {peakInsight.detail}
+            </p>
+            <div className="tier-meta-row !pt-1.5">
+              <span className="tier-meta-item">✓ 本機自動保存，切換分頁或離線皆不遺失</span>
+              <span className="tier-meta-sep" aria-hidden="true">·</span>
+              <span className="tier-meta-item">{precision.nextMilestoneHint}</span>
+            </div>
           </div>
         )}
       </div>
 
-      {/* Precision Curve */}
-      <div className="rounded-2xl border border-[var(--border-subtle)] bg-white/65 p-4 space-y-2">
+      {/* Precision Curve — CIS v5.1 Dual-Theme Surface + Endowment Progress */}
+      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-main)]">
             <TrendingUp className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
