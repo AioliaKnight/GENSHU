@@ -265,10 +265,6 @@ export function NamingStudioPage({
         title="康熙五格命名工坊・新生兒取名與改名評測"
         subtitle="整合八字喜用、康熙筆畫、五格三才與生肖字根，支援多組候選名即時評比。"
         icon={<PenTool className="w-4 h-4 tone-brand" />}
-        illustration={{
-          src: "/brand/illustrations/atelier-craft.webp",
-          alt: "天然礦石與篆刻印石工坊版畫",
-        }}
         actions={
           <InfoExplainer
             compact

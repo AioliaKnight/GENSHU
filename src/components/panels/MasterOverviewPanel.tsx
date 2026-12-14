@@ -321,23 +321,22 @@ export function MasterOverviewPanel({
       {/* 1. Grand Imperial Command Hero: CIS v5.1 Subtraction + Strict 3-Tier Masthead */}
       <section className="relative antique-frame rounded-xl p-5 sm:p-7 space-y-5 overflow-hidden">
         <CelestialArchivalBackdrop />
-        {/* Top Masthead: Crisp Graphic Title + Song Atlas Plate + 3-Tier Rail */}
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_248px] gap-5 items-center pb-4 border-b border-[var(--border-subtle)]">
-          <div className="space-y-3.5 min-w-0">
-            <div className="flex items-start gap-3">
-              <BrandEmblem size={34} variant="seal" className="shrink-0 mt-0.5" />
-              <div className="space-y-1 min-w-0">
-                <h2 className="type-display leading-snug">
-                  {syn.archetypeTitle}
-                </h2>
-                <p className="folio-subtitle">
-                  命造：<strong className="text-[var(--text-main)]">{userName}</strong> · {syn.currentDaYunBrief} · {data.meta.targetYear} {ap?.ganZhi || ""} 流年
-                </p>
-              </div>
+        {/* Top Masthead: Crisp Graphic Title + 3-Tier Action / Tag / Provenance Rail */}
+        <div className="relative z-10 space-y-3.5 pb-4 border-b border-[var(--border-subtle)]">
+          <div className="flex items-start gap-3">
+            <BrandEmblem size={34} variant="seal" className="shrink-0 mt-0.5" />
+            <div className="space-y-1 min-w-0">
+              <h2 className="type-display leading-snug">
+                {syn.archetypeTitle}
+              </h2>
+              <p className="folio-subtitle">
+                命造：<strong className="text-[var(--text-main)]">{userName}</strong> · {syn.currentDaYunBrief} · {data.meta.targetYear} {ap?.ganZhi || ""} 流年
+              </p>
             </div>
+          </div>
 
-            <EditorialTierRail
-              actions={
+          <EditorialTierRail
+            actions={
               <>
                 {overviewGuide}
                 {audit && (
@@ -416,17 +415,6 @@ export function MasterOverviewPanel({
               </>
             }
           />
-          </div>
-
-          <figure className="editorial-art-frame aspect-[16/9] w-full max-w-[280px] lg:max-w-none mx-auto lg:mx-0">
-            <img
-              src="/brand/illustrations/overview-atlas.webp"
-              alt="東西十脈雙環星圖版畫"
-              loading="lazy"
-              decoding="async"
-              className="editorial-art-img"
-            />
-          </figure>
         </div>
 
         {/* Hero 2-Column Core */}

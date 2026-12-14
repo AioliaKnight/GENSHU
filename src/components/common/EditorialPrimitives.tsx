@@ -218,11 +218,6 @@ export interface SongFolioHeroProps {
    * Row 3 (最後・第三排): Internal reference metadata — versions, engine IDs, astronomical specs.
    */
   meta?: React.ReactNode;
-  /** Optional foreground Song-edition woodblock illustration plate (16:9 WebP) */
-  illustration?: {
-    src: string;
-    alt: string;
-  };
   /** Sumi-ink wash backdrop alignment */
   backdropAlign?: "right" | "center";
   backdropMotif?: BrandBackdropMotif;
@@ -248,7 +243,6 @@ export function SongFolioHero({
   actions,
   tags,
   meta,
-  illustration,
   backdropAlign = "right",
   backdropMotif = "sumi",
   children,
@@ -260,67 +254,45 @@ export function SongFolioHero({
     <section
       className={`relative antique-frame rounded-xl p-5 sm:p-6 overflow-hidden ${className}`}
     >
-      {!illustration && <CelestialArchivalBackdrop align={backdropAlign} motif={backdropMotif} />}
+      <CelestialArchivalBackdrop align={backdropAlign} motif={backdropMotif} />
       <div className="relative z-10 space-y-4">
-        <div
-          className={
-            illustration
-              ? "grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_272px] gap-5 items-center"
-              : "space-y-4"
-          }
-        >
-          <div className="space-y-3.5 min-w-0">
-            {/* Graphic Typography Masthead: Pure Title + Concise 1-Line Subtitle */}
-            <div className="space-y-1.5 min-w-0">
-              <h2 className="folio-title flex items-center gap-2.5 flex-wrap">
-                {icon && <span className="tone-brand shrink-0 inline-flex items-center">{icon}</span>}
-                <span>{title}</span>
-              </h2>
-              {subtitle && <div className="folio-subtitle">{subtitle}</div>}
-            </div>
-
-            {/* Strict 3-Tier Metadata & Action Stack */}
-            <EditorialTierRail
-              actions={actions}
-              tags={tags}
-              meta={
-                hasMeta ? (
-                  <>
-                    {sealLabel && (
-                      <span className="font-serif-editorial font-semibold tracking-[0.1em] text-[var(--text-secondary)]">
-                        {sealLabel}
-                      </span>
-                    )}
-                    {sealLabel && eyebrow && (
-                      <span className="tier-meta-sep" aria-hidden="true">·</span>
-                    )}
-                    {eyebrow && (
-                      <span className="tier-meta-item uppercase tracking-[0.1em]">
-                        {eyebrow}
-                      </span>
-                    )}
-                    {(sealLabel || eyebrow) && meta && (
-                      <span className="tier-meta-sep" aria-hidden="true">·</span>
-                    )}
-                    {meta}
-                  </>
-                ) : undefined
-              }
-            />
-          </div>
-
-          {illustration && (
-            <figure className="editorial-art-frame aspect-[16/9] w-full max-w-[320px] lg:max-w-none mx-auto lg:mx-0">
-              <img
-                src={illustration.src}
-                alt={illustration.alt}
-                loading="lazy"
-                decoding="async"
-                className="editorial-art-img"
-              />
-            </figure>
-          )}
+        {/* Graphic Typography Masthead: Pure Title + Concise 1-Line Subtitle */}
+        <div className="space-y-1.5 min-w-0">
+          <h2 className="folio-title flex items-center gap-2.5 flex-wrap">
+            {icon && <span className="tone-brand shrink-0 inline-flex items-center">{icon}</span>}
+            <span>{title}</span>
+          </h2>
+          {subtitle && <div className="folio-subtitle">{subtitle}</div>}
         </div>
+
+        {/* Strict 3-Tier Metadata & Action Stack */}
+        <EditorialTierRail
+          actions={actions}
+          tags={tags}
+          meta={
+            hasMeta ? (
+              <>
+                {sealLabel && (
+                  <span className="font-serif-editorial font-semibold tracking-[0.1em] text-[var(--text-secondary)]">
+                    {sealLabel}
+                  </span>
+                )}
+                {sealLabel && eyebrow && (
+                  <span className="tier-meta-sep" aria-hidden="true">·</span>
+                )}
+                {eyebrow && (
+                  <span className="tier-meta-item uppercase tracking-[0.1em]">
+                    {eyebrow}
+                  </span>
+                )}
+                {(sealLabel || eyebrow) && meta && (
+                  <span className="tier-meta-sep" aria-hidden="true">·</span>
+                )}
+                {meta}
+              </>
+            ) : undefined
+          }
+        />
 
         {children && (
           <div className="pt-4 border-t border-[var(--border-subtle)]/75 space-y-4">

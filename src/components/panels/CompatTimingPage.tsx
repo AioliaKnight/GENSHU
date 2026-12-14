@@ -107,10 +107,6 @@ export function CompatTimingPage({
         title="三脈雙人深度合盤"
         subtitle="融合八字五行、紫微四化與西洋比較盤，檢驗伴侶與合夥默契。"
         icon={<HeartHandshake className="w-4 h-4 tone-brand" />}
-        illustration={{
-          src: "/brand/illustrations/compat-orbit.webp",
-          alt: "雙星交軌相生紋版畫",
-        }}
         actions={
           <InfoExplainer
             compact

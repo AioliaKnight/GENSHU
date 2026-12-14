@@ -652,10 +652,6 @@ export function CrossVerificationPanel({
             : "十脈交叉驗證總覽"
         }
         subtitle="東西十脈六維交叉論證，一眼辨識高共識優勢與東西拉扯盲區。"
-        illustration={{
-          src: "/brand/illustrations/overview-atlas.webp",
-          alt: "東西十脈雙環星圖版畫",
-        }}
         actions={
           <button
             type="button"

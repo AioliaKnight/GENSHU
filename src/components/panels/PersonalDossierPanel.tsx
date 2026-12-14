@@ -226,10 +226,6 @@ export function PersonalDossierPanel({
         sealLabel="卷三・人生專論"
         title={prof.personaTagline}
         subtitle={`${userName} 的六大人生領域行動手冊。`}
-        illustration={{
-          src: "/brand/illustrations/dossier-scroll.webp",
-          alt: "宋版山水卷軸與六境印記插畫",
-        }}
         actions={
           <button
             type="button"

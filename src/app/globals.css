@@ -2204,33 +2204,8 @@ div[id] {
 }
 
 /* =========================================================================
-   GENSHU CIS v5.2 — EDITORIAL WOODBLOCK ILLUSTRATION PLATE & PILL-BUDGET DIET
+   GENSHU CIS v5.2 — PILL-BUDGET DIET (INLINE METADATA LINE)
    ========================================================================= */
-.editorial-art-frame {
-  position: relative;
-  overflow: hidden;
-  border-radius: 0.75rem;
-  border: 1px solid var(--border-subtle);
-  background-color: #f7f2e8;
-}
-
-.theme-ink .editorial-art-frame {
-  border-color: var(--border-strong);
-  background-color: #201d19;
-}
-
-.editorial-art-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.35s ease;
-}
-
-.theme-ink .editorial-art-img {
-  filter: brightness(0.84) contrast(1.05) saturate(0.92);
-}
-
 .inline-meta-line {
   display: inline-flex;
   flex-wrap: wrap;

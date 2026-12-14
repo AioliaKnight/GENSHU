@@ -41,7 +41,6 @@ export interface LabPillarCatalog {
   title: string;
   shortLabel: string;
   subtitle: string;
-  illustration: string;
   modules: LabModuleDirectoryItem[];
 }
 
@@ -52,7 +51,6 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
     title: "每日脈搏與驗證館",
     shortLabel: "每日脈搏",
     subtitle: "15 秒微校準・節氣像素牆與凍結預言盲測",
-    illustration: "/brand/illustrations/lab-pulse.webp",
     modules: [
       {
         id: "daily-ema",
@@ -83,7 +81,6 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
     title: "命盤體檢與狀態館",
     shortLabel: "命盤與狀態",
     subtitle: "生時穩健度・五行紫微圖與 30 秒身心快篩",
-    illustration: "/brand/illustrations/lab-checkup.webp",
     modules: [
       {
         id: "birth-sens",
@@ -121,7 +118,6 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
     title: "人生決策與新創館",
     shortLabel: "人生決策艙",
     subtitle: "人生曲線・主動推論・世界線・文化與五運六氣",
-    illustration: "/brand/illustrations/lab-explore.webp",
     modules: [
       {
         id: "lifeline",
@@ -173,7 +169,6 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
     title: "6D 活盤與因果沙盤館",
     shortLabel: "6D 活盤沙盤",
     subtitle: "先驗／後驗雙雷達・CAT 測評・Cosinor 與 SCM",
-    illustration: "/brand/illustrations/lab-radar.webp",
     modules: [
       {
         id: "radar-6d",
@@ -510,45 +505,33 @@ export function LabPillarJumpBar({ tab }: { tab: PrimaryLabPillar }) {
   };
 
   return (
-    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_210px] gap-4 items-center">
-      <div className="space-y-2.5 min-w-0">
-        <div className="space-y-1">
-          <h3 className="font-serif-editorial text-base sm:text-lg font-bold text-[var(--text-main)]">
-            {pillar.pillarCode}・{pillar.title}
-          </h3>
-          <p className="text-xs text-[var(--text-secondary)]">
-            {pillar.subtitle}
-          </p>
-        </div>
-        <div className="tier-action-row">
-          {pillar.modules.map((mod, idx) => (
-            <button
-              key={mod.id}
-              type="button"
-              onClick={() => scrollToAnchor(mod.anchorId)}
-              className="inline-flex items-center gap-1 rounded-md btn-secondary hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer"
-            >
-              <span className="font-mono text-[10px] text-[var(--accent-gold)]">{idx + 1}.</span>
-              <span>{mod.shortLabel}</span>
-            </button>
-          ))}
-        </div>
-        <div className="tier-meta-row !pt-1.5">
-          <span className="tier-meta-item">PILLAR {pillar.pillarCode}</span>
-          <span className="tier-meta-sep" aria-hidden="true">·</span>
-          <span className="tier-meta-item">共 {pillar.modules.length} 個展開模組</span>
-        </div>
+    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 space-y-2.5">
+      <div className="space-y-1">
+        <h3 className="font-serif-editorial text-base sm:text-lg font-bold text-[var(--text-main)]">
+          {pillar.pillarCode}・{pillar.title}
+        </h3>
+        <p className="text-xs text-[var(--text-secondary)]">
+          {pillar.subtitle}
+        </p>
       </div>
-
-      <figure className="editorial-art-frame aspect-[16/9] w-full max-w-[240px] md:max-w-none mx-auto md:mx-0">
-        <img
-          src={pillar.illustration}
-          alt={pillar.title}
-          loading="lazy"
-          decoding="async"
-          className="editorial-art-img"
-        />
-      </figure>
+      <div className="tier-action-row">
+        {pillar.modules.map((mod, idx) => (
+          <button
+            key={mod.id}
+            type="button"
+            onClick={() => scrollToAnchor(mod.anchorId)}
+            className="inline-flex items-center gap-1 rounded-md btn-secondary hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer"
+          >
+            <span className="font-mono text-[10px] text-[var(--accent-gold)]">{idx + 1}.</span>
+            <span>{mod.shortLabel}</span>
+          </button>
+        ))}
+      </div>
+      <div className="tier-meta-row !pt-1.5">
+        <span className="tier-meta-item">PILLAR {pillar.pillarCode}</span>
+        <span className="tier-meta-sep" aria-hidden="true">·</span>
+        <span className="tier-meta-item">共 {pillar.modules.length} 個展開模組</span>
+      </div>
     </div>
   );
 }

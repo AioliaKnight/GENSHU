@@ -44,10 +44,6 @@ export function CrystalAmuletPage({
         title="五行開運水晶手串工坊"
         subtitle="對齊本命喜用五行，從 15 種天然礦石客製手串並匯出規格卡。"
         icon={<Gem className="w-4 h-4 tone-gold" />}
-        illustration={{
-          src: "/brand/illustrations/atelier-craft.webp",
-          alt: "天然礦石與篆刻印石工坊版畫",
-        }}
         actions={
           <InfoExplainer
             compact

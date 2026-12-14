@@ -47,10 +47,6 @@ export function BindruneAtelierPage({
         title="東西合璧符印・刺青＆開運鎖屏工坊"
         subtitle="融合先天八卦與北歐合體盧恩，即時生成手機開運鎖屏與刺青線稿。"
         icon={<Wand2 className="w-4 h-4 tone-brand" />}
-        illustration={{
-          src: "/brand/illustrations/atelier-craft.webp",
-          alt: "天然礦石與篆刻印石工坊版畫",
-        }}
         actions={
           <InfoExplainer
             compact
