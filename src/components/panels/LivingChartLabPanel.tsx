@@ -40,6 +40,7 @@ import { DailyPulsePwaWidget } from "@/components/panels/DailyPulsePwaWidget";
 import { SolarTermPixelAndInertiaCard } from "@/components/panels/SolarTermPixelAndInertiaCard";
 import { ForecastAuditLedgerCard } from "@/components/panels/ForecastAuditLedgerCard";
 import {
+  LabPillarJumpBar,
   LivingChartMobileBottomNav,
   LivingChartWorkspaceNav,
   type UnifiedLabTab,
@@ -307,7 +308,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   }, [analysis.bazi]);
 
   const [activeTab, setActiveTab] = useState<UnifiedLabTab>("pulse");
-  const [checkupSubTab, setCheckupSubTab] = useState<"structure" | "wellbeing" | "all">("structure");
+  const [checkupSubTab, setCheckupSubTab] = useState<"structure" | "wellbeing" | "all">("all");
   const workspaceTopRef = React.useRef<HTMLDivElement | null>(null);
 
   const handleSelectTab = (tab: UnifiedLabTab) => {
@@ -318,6 +319,20 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         workspaceTopRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
+  };
+
+  const handleJumpToModule = (
+    tab: Exclude<UnifiedLabTab, "landing" | "theory">,
+    anchorId: string,
+  ) => {
+    setActiveTab(tab);
+    if (tab === "checkup") setCheckupSubTab("all");
+    window.setTimeout(() => {
+      const el = document.getElementById(anchorId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 80);
   };
   const [calMode, setCalMode] = useState<"cat" | "sliders">("cat");
   const [catResponses, setCatResponses] = useState<CatResponseRecord[]>([]);
@@ -531,6 +546,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       <LivingChartWorkspaceNav
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
+        onJumpToModule={handleJumpToModule}
         metrics={{
           confidencePct: living.overallConfidencePct,
           consensusScore: prior.consensusScore,
@@ -554,12 +570,19 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
       {activeTab === "pulse" && (
         <div className="space-y-5">
-          <DailyPulsePwaWidget />
-          <SolarTermPixelAndInertiaCard />
-          <ForecastAuditLedgerCard
-            analysis={analysis}
-            livingVector={living.posteriorVector}
-          />
+          <LabPillarJumpBar tab="pulse" />
+          <div id="lab-mod-daily-ema" className="scroll-mt-24">
+            <DailyPulsePwaWidget />
+          </div>
+          <div id="lab-mod-solar-pixels" className="scroll-mt-24">
+            <SolarTermPixelAndInertiaCard />
+          </div>
+          <div id="lab-mod-forecast-ledger" className="scroll-mt-24">
+            <ForecastAuditLedgerCard
+              analysis={analysis}
+              livingVector={living.posteriorVector}
+            />
+          </div>
           <div className="flex justify-end">
             <button
               type="button"
@@ -575,7 +598,8 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
       {activeTab === "checkup" && (
         <div className="space-y-5">
-          <div className="rounded-2xl border border-[var(--border-ink)]/80 bg-[var(--bg-paper-elevated)] p-2 flex flex-wrap items-center justify-between gap-2">
+          <LabPillarJumpBar tab="checkup" />
+          <div className="hidden">
             <div className="flex flex-wrap items-center gap-1.5">
               {[
                 { id: "structure" as const, label: "🔍 結構健檢（生時・五行・紫微）" },
@@ -632,6 +656,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
       {activeTab === "radar" && (
         <div className="space-y-6">
+      <LabPillarJumpBar tab="radar" />
       {/* Non-Clinical & Zero-Knowledge Local-First Notice */}
       <div className="rounded-xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-sub)]">
         <div className="flex items-center gap-2">
@@ -654,7 +679,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       </div>
 
       {/* Section 1: 6D Unified Vector & Dual Radar */}
-      <section className="antique-frame rounded-2xl p-5 sm:p-6 space-y-5">
+      <section id="lab-mod-radar-6d" className="scroll-mt-24 antique-frame rounded-2xl p-5 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
@@ -777,7 +802,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       </section>
 
       {/* Section 2: Prior-Initialized IRT/CAT Adaptive Testing + Manual Sliders + ECR-R Attachment */}
-      <section className="antique-frame rounded-2xl p-5 sm:p-6 space-y-5">
+      <section id="lab-mod-cat-ecrr" className="scroll-mt-24 antique-frame rounded-2xl p-5 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
@@ -976,7 +1001,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       </section>
 
       {/* Section 3: Append-Only Milestone Log + Softmax System Weights */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <section id="lab-mod-cosinor" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-7 antique-frame rounded-2xl p-5 sm:p-6 space-y-4">
           <div>
             <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
@@ -1139,7 +1164,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       </section>
 
       {/* Section 4: Cosinor Chronobiology Rhythm + Formal SCM Counterfactual & Refutation Sandbox */}
-      <section className="antique-frame rounded-2xl p-5 sm:p-6 space-y-5">
+      <section id="lab-mod-scm" className="scroll-mt-24 antique-frame rounded-2xl p-5 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">

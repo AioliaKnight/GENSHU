@@ -527,7 +527,7 @@ export function NeuroSymbolicCheckupStage({
   return (
     <div className="space-y-6">
       {/* 1. Birth-Time Safety Check */}
-      <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
+      <section id="lab-mod-birth-sens" className="scroll-mt-24 rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
@@ -620,7 +620,7 @@ export function NeuroSymbolicCheckupStage({
       </section>
 
       {/* 2. BaZi Dynamic Element Flow & 4-Layer Prescription */}
-      <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
+      <section id="lab-mod-bazi-flow" className="scroll-mt-24 rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <Layers className="h-4 w-4" />
@@ -730,7 +730,7 @@ export function NeuroSymbolicCheckupStage({
       </section>
 
       {/* 3. ZiWei Energy Map & Cross-System Conflict Weather */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <section id="lab-mod-ziwei-ds" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 space-y-4">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
@@ -915,7 +915,7 @@ export function ModernPsychologyWellbeingStage({
           <ForecastAuditLedgerCard analysis={analysis} livingVector={livingVector} />
         </>
       )}
-      <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-5">
+      <section id="lab-mod-psych-v4" className="scroll-mt-24 rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-5">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <HeartHandshake className="h-4 w-4" />

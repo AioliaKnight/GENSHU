@@ -13,6 +13,7 @@ import {
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import { LifeLineOverlayCard } from "@/components/panels/LifeLineOverlayCard";
 import { ActiveInferenceCompassCard } from "@/components/panels/ActiveInferenceCompassCard";
+import { LabPillarJumpBar } from "@/components/panels/LivingChartWorkspaceNav";
 import type { AxisVector } from "@/lib/engines/computationalMetaphysicsEngine";
 import {
   computeAnthropologicalLifeStage,
@@ -42,7 +43,7 @@ export function LivingChartStartupFeaturesStage({
   onNextStage: () => void;
 }) {
   type ExploreFocus = "curve_compass" | "worldline_rect" | "culture_rhythm" | "all";
-  const [focus, setFocus] = useState<ExploreFocus>("curve_compass");
+  const [focus, setFocus] = useState<ExploreFocus>("all");
   const [dilemma, setDilemma] = useState<WorldlineDilemmaId>("career_leap");
   const [cues, setCues] = useState<BirthRectificationCues>({
     majorChangeBefore30: "unsure",
@@ -82,14 +83,19 @@ export function LivingChartStartupFeaturesStage({
 
   return (
     <div className="space-y-5">
-      {/* Sub-module Focus Switcher */}
-      <div className="rounded-2xl border border-[var(--border-ink)]/80 bg-[var(--bg-paper-elevated)] p-2 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1.5">
+      {/* Pillar 03 Jump Bar — all 6 modules visible by default with 1-click anchor jump */}
+      <LabPillarJumpBar tab="explore" />
+
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] px-1">
+        <span className="text-[var(--text-sub)]">
+          檢視篩選（預設顯示全部 6 個新創模組）：
+        </span>
+        <div className="flex flex-wrap items-center gap-1">
           {[
-            { id: "curve_compass" as ExploreFocus, label: "📈 人生曲線 × 主動推論" },
-            { id: "worldline_rect" as ExploreFocus, label: "🔀 世界線模擬 × 貝氏定盤" },
-            { id: "culture_rhythm" as ExploreFocus, label: "🌍 文化土壤 × 五運六氣" },
-            { id: "all" as ExploreFocus, label: "全部展開（6 模組）" },
+            { id: "all" as ExploreFocus, label: "全部顯示（6）" },
+            { id: "curve_compass" as ExploreFocus, label: "曲線 × 主動推論" },
+            { id: "worldline_rect" as ExploreFocus, label: "世界線 × 貝氏定盤" },
+            { id: "culture_rhythm" as ExploreFocus, label: "文化 × 五運六氣" },
           ].map((tab) => {
             const active = focus === tab.id;
             return (
@@ -97,10 +103,10 @@ export function LivingChartStartupFeaturesStage({
                 key={tab.id}
                 type="button"
                 onClick={() => setFocus(tab.id)}
-                className="rounded-xl px-3 py-1.5 text-xs font-semibold transition cursor-pointer"
+                className="rounded-lg px-2.5 py-1 font-medium transition cursor-pointer"
                 style={{
-                  backgroundColor: active ? "var(--accent-brand)" : "transparent",
-                  color: active ? "#f8f5ee" : "var(--text-ink)",
+                  backgroundColor: active ? "rgba(60, 110, 103, 0.14)" : "transparent",
+                  color: active ? "var(--accent-brand)" : "var(--text-sub)",
                 }}
               >
                 {tab.label}
@@ -108,16 +114,17 @@ export function LivingChartStartupFeaturesStage({
             );
           })}
         </div>
-        <span className="text-[11px] text-[var(--text-sub)] px-2 hidden sm:inline">
-          分主題聚焦閱讀，降低視覺負擔
-        </span>
       </div>
 
       {/* Focus 1: Hand-Drawn Life-Line + Active Inference Compass */}
       {showCurve && (
         <div className="space-y-5">
-          <LifeLineOverlayCard analysis={analysis} />
-          <ActiveInferenceCompassCard analysis={analysis} livingVector={livingVector} />
+          <div id="lab-mod-lifeline" className="scroll-mt-24">
+            <LifeLineOverlayCard analysis={analysis} />
+          </div>
+          <div id="lab-mod-active-inference" className="scroll-mt-24">
+            <ActiveInferenceCompassCard analysis={analysis} livingVector={livingVector} />
+          </div>
         </div>
       )}
 
@@ -125,7 +132,7 @@ export function LivingChartStartupFeaturesStage({
       {showCulture && (
         <div className="space-y-5">
       {/* 1. Cross-Cultural Ecosystem Match (Hofstede x WVS) */}
-      <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
+      <section id="lab-mod-culture" className="scroll-mt-24 rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <Globe2 className="h-4 w-4" />
@@ -178,7 +185,7 @@ export function LivingChartStartupFeaturesStage({
       </section>
 
       {/* 2. Anthropological Life Stage (Rites of Passage) & Moral Foundations */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <section id="lab-mod-stage-wuyun" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 space-y-3.5">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <Compass className="h-4 w-4" />
@@ -273,7 +280,7 @@ export function LivingChartStartupFeaturesStage({
       {showWorldline && (
         <div className="space-y-5">
       {/* 3. Bayesian Worldline Branch Simulator (I Ching 5D Concept) */}
-      <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
+      <section id="lab-mod-worldline" className="scroll-mt-24 rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
@@ -379,7 +386,7 @@ export function LivingChartStartupFeaturesStage({
       </section>
 
       {/* 5. Bayesian Birth-Time Rectification */}
-      <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
+      <section id="lab-mod-rectification" className="scroll-mt-24 rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <Clock className="h-4 w-4" />
