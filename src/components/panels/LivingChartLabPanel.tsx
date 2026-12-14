@@ -37,9 +37,12 @@ import {
 } from "@/lib/engines/computationalMetaphysicsEngine";
 import {
   ExperimentalLabBadgeBanner,
+  LabStageSubNav,
   LivingChartMarketingLanding,
   LivingChartTheoryWhitepaper,
-  NeuroSymbolicLabInteractive,
+  ModernPsychologyWellbeingStage,
+  NeuroSymbolicCheckupStage,
+  type LabStageTab,
   type LivingChartViewTab,
 } from "@/components/panels/LivingChartExperimentalSections";
 import {
@@ -297,6 +300,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   }, [analysis.bazi]);
 
   const [activeView, setActiveView] = useState<LivingChartViewTab>("landing");
+  const [labStage, setLabStage] = useState<LabStageTab>("checkup");
   const [calMode, setCalMode] = useState<"cat" | "sliders">("cat");
   const [catResponses, setCatResponses] = useState<CatResponseRecord[]>([]);
   const [manualPsyScores, setManualPsyScores] = useState<Partial<AxisVector>>({});
@@ -479,10 +483,10 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   return (
     <div className="space-y-6">
       <SongFolioHero
-        eyebrow="EXPERIMENTAL LAB · NS-CM v5.0 × PSYCHOLOGY v4.0"
-        title="計算命理・貝氏活盤實驗室（實驗階段）"
-        subtitle="獨立隔離的前瞻演算法實驗室：結合白話導覽、神經符號分層推演（五行流通、飛星有向圖、生時微擾掃描、Dempster-Shafer 衝突保留融合）與現代實證心理學校準，讓命盤隨真實人生動態演化。"
-        sealLabel="實驗・活盤樞紐"
+        eyebrow="GENSHU EXPERIMENTAL LAB · 動態活盤搶先體驗"
+        title="活盤實驗室・會隨你成長的人生導航（Beta）"
+        subtitle="把千年命理當作起點地圖，結合現代心理學與真實生活狀態校準——幫你檢查生時誤差、看懂壓力來源、分清倦怠與運勢，找到今天就能做的一小步。"
+        sealLabel="實驗・活盤導航"
         backdropMotif="celestial"
       >
         <div className="flex flex-wrap gap-2 pt-2 text-xs">
@@ -514,11 +518,25 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
       {activeView === "lab" && (
         <div className="space-y-6">
-          <NeuroSymbolicLabInteractive
-            analysis={analysis}
-            livingVector={living.posteriorVector}
-          />
+          <LabStageSubNav stage={labStage} onChangeStage={setLabStage} />
 
+          {labStage === "checkup" && (
+            <NeuroSymbolicCheckupStage
+              analysis={analysis}
+              onNextStage={() => setLabStage("wellbeing")}
+            />
+          )}
+
+          {labStage === "wellbeing" && (
+            <ModernPsychologyWellbeingStage
+              analysis={analysis}
+              livingVector={living.posteriorVector}
+              onNextStage={() => setLabStage("deep")}
+            />
+          )}
+
+          {labStage === "deep" && (
+            <div className="space-y-6">
       {/* Non-Clinical & Zero-Knowledge Local-First Notice */}
       <div className="rounded-xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-sub)]">
         <div className="flex items-center gap-2">
@@ -1201,6 +1219,8 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           </ul>
         </div>
       </section>
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -5,8 +5,10 @@ import {
   AlertTriangle,
   ArrowRight,
   BookOpen,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Compass,
-  Cpu,
   FlaskConical,
   GitBranch,
   HeartHandshake,
@@ -16,6 +18,7 @@ import {
   ShieldCheck,
   Sparkles,
   Timer,
+  Wand2,
 } from "lucide-react";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import type { AxisVector } from "@/lib/engines/computationalMetaphysicsEngine";
@@ -31,6 +34,35 @@ import {
 } from "@/lib/engines/neuroSymbolicLabEngine";
 
 export type LivingChartViewTab = "landing" | "lab" | "theory";
+export type LabStageTab = "checkup" | "wellbeing" | "deep";
+
+/** Collapsible technical detail box so everyday users stay calm while power users can inspect math & provenance */
+function TechDetailDrawer({
+  label = "想看背後的演算法與證據鏈？點此展開",
+  children,
+}: {
+  label?: string;
+  children: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="rounded-xl border border-[var(--border-ink)]/60 bg-black/[0.02]">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-medium text-[var(--text-sub)] hover:text-[var(--text-ink)] transition cursor-pointer"
+      >
+        <span>{label}</span>
+        {open ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+      </button>
+      {open && (
+        <div className="px-3.5 pb-3.5 pt-1 border-t border-[var(--border-ink)]/40 text-xs text-[var(--text-sub)] space-y-2">
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function ExperimentalLabBadgeBanner({
   activeView,
@@ -42,19 +74,19 @@ export function ExperimentalLabBadgeBanner({
   return (
     <div className="space-y-4">
       <div
-        className="rounded-2xl border px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+        className="rounded-2xl border px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
         style={{
           background:
-            "linear-gradient(135deg, rgba(60, 110, 103, 0.10), rgba(182, 146, 86, 0.08))",
-          borderColor: "rgba(60, 110, 103, 0.35)",
+            "linear-gradient(135deg, rgba(60, 110, 103, 0.09), rgba(182, 146, 86, 0.08))",
+          borderColor: "rgba(60, 110, 103, 0.30)",
         }}
       >
         <div className="flex items-start gap-3">
           <span
             className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border"
             style={{
-              backgroundColor: "rgba(60, 110, 103, 0.14)",
-              borderColor: "rgba(60, 110, 103, 0.35)",
+              backgroundColor: "rgba(60, 110, 103, 0.12)",
+              borderColor: "rgba(60, 110, 103, 0.32)",
               color: "var(--accent-brand)",
             }}
           >
@@ -63,44 +95,44 @@ export function ExperimentalLabBadgeBanner({
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wider uppercase"
+                className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide"
                 style={{
                   backgroundColor: "var(--accent-brand)",
-                  color: "#f7f4ec",
+                  color: "#f8f5ee",
                 }}
               >
-                實驗階段 · EXPERIMENTAL LAB
+                實驗室搶先體驗・Beta
               </span>
-              <span className="text-xs font-mono text-[var(--text-sub)]">
-                {LAB_ENGINE_VERSION}
+              <span className="text-[11px] text-[var(--text-sub)]">
+                獨立運作・不影響現有經典排盤
               </span>
             </div>
             <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-sub)]">
-              本區為《天機玄樞》獨立前瞻研發實驗室，專注驗證「神經符號計算命理 × 現代實證心理學」演算法。所有實驗模組與本地校準資料均完全隔離，不影響現有八字、紫微、占星與十脈主頁面的經典排盤結果。
+              這裡是《天機玄樞》的新一代實驗空間，把傳統命理與現代心理學變成更好懂、能隨你生活校準的實用工具。所有設定與紀錄皆留在你的瀏覽器本機，安心試用即可。
             </p>
           </div>
         </div>
       </div>
 
-      {/* 3-Tab Studio Switcher */}
+      {/* 3-Tab Friendly Studio Switcher */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
         {[
           {
             id: "landing" as const,
-            title: "白話總覽・活盤是什麼？",
-            sub: "3 分鐘看懂為什麼需要動態活盤",
+            title: "認識活盤・有什麼不同？",
+            sub: "白話看懂為什麼需要「會成長的命盤」",
             icon: Sparkles,
           },
           {
             id: "lab" as const,
-            title: "互動實驗室・演算法沙盤",
-            sub: "NS-CM v5.0 × 心理校準 × 貝氏決策",
-            icon: Cpu,
+            title: "開始體驗・互動活盤工具",
+            sub: "3 步驟體檢生時、壓力來源與下一步行動",
+            icon: Wand2,
           },
           {
             id: "theory" as const,
-            title: "理論與架構白皮書",
-            sub: "五層模型、數學推導與開源標竿",
+            title: "背後原理・理論與科學基礎",
+            sub: "用生活比喻讀懂五大新理論與演算法",
             icon: BookOpen,
           },
         ].map((item) => {
@@ -116,7 +148,7 @@ export function ExperimentalLabBadgeBanner({
                 backgroundColor: isActive ? "var(--accent-brand)" : "var(--bg-paper-elevated)",
                 borderColor: isActive ? "var(--accent-brand)" : "var(--border-ink)",
                 color: isActive ? "#f8f5ee" : "var(--text-ink)",
-                boxShadow: isActive ? "0 10px 24px -14px rgba(60, 110, 103, 0.55)" : "none",
+                boxShadow: isActive ? "0 12px 24px -16px rgba(60, 110, 103, 0.55)" : "none",
               }}
             >
               <div className="flex items-center gap-2 font-semibold text-sm">
@@ -124,9 +156,9 @@ export function ExperimentalLabBadgeBanner({
                 <span>{item.title}</span>
               </div>
               <p
-                className="mt-1 text-xs"
+                className="mt-1 text-xs leading-relaxed"
                 style={{
-                  color: isActive ? "rgba(248, 245, 238, 0.85)" : "var(--text-sub)",
+                  color: isActive ? "rgba(248, 245, 238, 0.86)" : "var(--text-sub)",
                 }}
               >
                 {item.sub}
@@ -151,84 +183,93 @@ export function LivingChartMarketingLanding({
   const birthSens = useMemo(() => computeBirthTimeSensitivity(analysis, 30), [analysis]);
   const dsFusion = useMemo(() => computeDempsterShaferFusion(analysis), [analysis]);
   const zwGraph = useMemo(() => computeZiWeiSihuaGraph(analysis), [analysis]);
+  const baziAudit = useMemo(() => computeElementFlowAndYongShen(analysis), [analysis]);
+
+  const weatherBadge =
+    dsFusion.regime === "high_resonance"
+      ? { label: "順風共振期", color: "var(--accent-brand)", desc: "多數系統看法一致，適合放心推進重要計畫。" }
+      : dsFusion.regime === "high_tension_divergence"
+        ? { label: "機會與壓力並存", color: "#a6362c", desc: "外在有機會、內在有考驗，建議邊衝邊留安全網。" }
+        : { label: "穩健調整期", color: "#8a6620", desc: "步調平穩，適合小步試錯、邊做邊校準方向。" };
 
   return (
-    <div className="space-y-6">
-      {/* Hero Value Proposition */}
+    <div className="space-y-7">
+      {/* Human-First Hero */}
       <section
         className="rounded-3xl border p-6 sm:p-8 space-y-5"
         style={{
           background:
-            "linear-gradient(155deg, rgba(246, 241, 231, 0.96), rgba(232, 224, 209, 0.72))",
+            "linear-gradient(155deg, rgba(249, 245, 237, 0.96), rgba(232, 224, 209, 0.72))",
           borderColor: "var(--border-ink)",
         }}
       >
         <div className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium text-[var(--accent-brand)] border-[var(--accent-brand)]/35 bg-[var(--accent-brand)]/8">
           <Sparkles className="h-3.5 w-3.5" />
-          <span>給不想被宿命標籤框住、卻想看懂人生節奏的你</span>
+          <span>不貼宿命標籤・專為真實人生設計的自我導航</span>
         </div>
 
         <h2 className="font-serif text-2xl sm:text-3xl font-bold leading-snug text-[var(--text-ink)]">
-          傳統算命給你一張「出廠靜態快照」，
+          你一直在成長，
           <span style={{ color: "var(--accent-brand)" }}>
-            活盤實驗室給你一套隨你成長校準的「人生導航儀」
+            為什麼還用「出廠那天的靜態命盤」定義現在的自己？
           </span>
         </h2>
 
         <p className="text-sm sm:text-base leading-relaxed text-[var(--text-sub)] max-w-3xl">
-          人會歷經職場磨練、關係轉折與自我覺察，十年前的命盤批語早就跟不上現在的你。《天機玄樞》活盤實驗室將千年東西方十脈術數化為「先天初始值」，再結合現代心理學量表、生活節律與真實人生事件，讓系統越用越懂你——幫你在關鍵轉折點看清盲區、分清「運勢低潮」與「環境倦怠」，做出更不後悔的決定。
+          傳統算命像是一張出生時拍下的老照片，能看出你的天生底色，卻看不見你這十年歷經的轉折、學會的本事，以及此刻真正讓你疲憊的原因。《活盤實驗室》將東西方十套經典命理當作「起點地圖」，再結合現代心理學快測與你的真實生活節奏，幫你把抽象運勢翻譯成<strong>看得懂、做得到、能驗證</strong>的日常行動指南。
         </p>
 
-        {/* Live Personalized 3-Metric Preview */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-1">
-          <div className="rounded-2xl border border-[var(--border-ink)] bg-white/75 p-4 space-y-1.5">
-            <div className="flex items-center justify-between text-xs text-[var(--text-sub)]">
-              <span>你的生時結構穩健度（±30分）</span>
-              <Timer className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
-            </div>
-            <div className="text-2xl font-bold font-serif text-[var(--text-ink)]">
-              {birthSens.overallInvariance}%
-              <span className="ml-2 text-xs font-sans font-semibold px-2 py-0.5 rounded-full bg-[var(--accent-brand)]/12 text-[var(--accent-brand)]">
-                {birthSens.grade}
-              </span>
-            </div>
-            <p className="text-xs text-[var(--text-sub)] leading-relaxed">
-              自動幫你檢查出生時間誤差是否會造成換時辰或換上升星座。
-            </p>
+        {/* Live Personalized Snapshot in Plain Language */}
+        <div className="pt-1 space-y-2.5">
+          <div className="text-xs font-semibold text-[var(--text-sub)]">
+            ✨ 根據你目前輸入的生辰，活盤實驗室先幫你抓出三個重點：
           </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <div className="rounded-2xl border border-[var(--border-ink)] bg-white/80 p-4 space-y-1.5">
+              <div className="flex items-center justify-between text-xs text-[var(--text-sub)]">
+                <span>出生時間誤差安全度</span>
+                <Timer className="h-4 w-4 text-[var(--accent-brand)]" />
+              </div>
+              <div className="text-2xl font-bold font-serif text-[var(--text-ink)]">
+                {birthSens.overallInvariance}%
+                <span className="ml-2 text-xs font-sans font-semibold px-2 py-0.5 rounded-full bg-[var(--accent-brand)]/12 text-[var(--accent-brand)]">
+                  {birthSens.grade}
+                </span>
+              </div>
+              <p className="text-xs text-[var(--text-sub)] leading-relaxed">
+                就算出生時間差了半小時，你的核心格局仍維持 {birthSens.overallInvariance}% 一致。
+              </p>
+            </div>
 
-          <div className="rounded-2xl border border-[var(--border-ink)] bg-white/75 p-4 space-y-1.5">
-            <div className="flex items-center justify-between text-xs text-[var(--text-sub)]">
-              <span>跨十脈訊號衝突係數 K</span>
-              <Scale className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
+            <div className="rounded-2xl border border-[var(--border-ink)] bg-white/80 p-4 space-y-1.5">
+              <div className="flex items-center justify-between text-xs text-[var(--text-sub)]">
+                <span>近期跨系統綜合天氣</span>
+                <Scale className="h-4 w-4 text-[var(--accent-gold)]" />
+              </div>
+              <div
+                className="text-xl font-bold font-serif"
+                style={{ color: weatherBadge.color }}
+              >
+                {weatherBadge.label}
+              </div>
+              <p className="text-xs text-[var(--text-sub)] leading-relaxed">
+                {weatherBadge.desc}
+              </p>
             </div>
-            <div className="text-2xl font-bold font-serif text-[var(--text-ink)]">
-              {dsFusion.conflictMassK}
-              <span className="ml-2 text-xs font-sans font-semibold px-2 py-0.5 rounded-full bg-[var(--accent-gold)]/15 text-[var(--text-ink)]">
-                {dsFusion.regime === "high_resonance"
-                  ? "高度共振"
-                  : dsFusion.regime === "high_tension_divergence"
-                    ? "張力分歧"
-                    : "溫和混合"}
-              </span>
-            </div>
-            <p className="text-xs text-[var(--text-sub)] leading-relaxed">
-              各派意見打架絕不硬湊平均，直接告訴你機會與代價在哪裡。
-            </p>
-          </div>
 
-          <div className="rounded-2xl border border-[var(--border-ink)] bg-white/75 p-4 space-y-1.5">
-            <div className="flex items-center justify-between text-xs text-[var(--text-sub)]">
-              <span>紫微飛星四化能量樞紐</span>
-              <GitBranch className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
+            <div className="rounded-2xl border border-[var(--border-ink)] bg-white/80 p-4 space-y-1.5">
+              <div className="flex items-center justify-between text-xs text-[var(--text-sub)]">
+                <span>最值得留意的能量關鍵</span>
+                <GitBranch className="h-4 w-4 text-[var(--accent-brand)]" />
+              </div>
+              <div className="text-base font-bold font-serif text-[var(--text-ink)]">
+                資源聚於「{zwGraph.topResourcePalace.palaceName}」・壓力落於「
+                {zwGraph.topPressurePalace.palaceName}」
+              </div>
+              <p className="text-xs text-[var(--text-sub)] leading-relaxed">
+                八字流通關鍵五行落於「{baziAudit.bottleneckElement}」，進實驗室可看完整解法。
+              </p>
             </div>
-            <div className="text-lg font-bold font-serif text-[var(--text-ink)]">
-              資源：{zwGraph.topResourcePalace.palaceName} ／ 張力：
-              {zwGraph.topPressurePalace.palaceName}
-            </div>
-            <p className="text-xs text-[var(--text-sub)] leading-relaxed">
-              透過十二宮有向圖追蹤多步連鎖飛化，鎖定最關鍵的槓桿宮位。
-            </p>
           </div>
         </div>
 
@@ -239,7 +280,7 @@ export function LivingChartMarketingLanding({
             className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-[#f8f5ee] shadow-sm transition hover:opacity-95 cursor-pointer"
             style={{ backgroundColor: "var(--accent-brand)" }}
           >
-            <span>立即進入互動實驗室實測</span>
+            <span>立即開始 3 分鐘互動體檢</span>
             <ArrowRight className="h-4 w-4" />
           </button>
           <button
@@ -252,87 +293,119 @@ export function LivingChartMarketingLanding({
             }}
           >
             <BookOpen className="h-4 w-4" />
-            <span>深入閱讀 NS-CM v5.0 理論與數學</span>
+            <span>先看白話理論介紹</span>
           </button>
         </div>
       </section>
 
-      {/* 4 Plain-Language Pain Points -> Solutions */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {[
-          {
-            badge: "痛點 01・拒絕對號入座",
-            title: "打破巴納姆效應，用真實自我持續校準",
-            desc: "市面上多數算命只會給你「你外冷內熱、今年要留意小人」這類人人適用的模稜話術。活盤實驗室用 12 題自適應心理測驗（IRT/CAT）與你過往的真實人生里程碑，持續把先天盤修正成「真正貼近現在的你」。",
-          },
-          {
-            badge: "痛點 02・看懂真正卡關原因",
-            title: "分清「職場結構性倦怠」與「流年運勢低潮」",
-            desc: "覺得最近怎麼做都不順？我們導入組織心理學的 SDT 自主感與 JD-R 倦怠模型，先幫你檢查是不是環境過載與恢復不足，避免把高壓職場的結構消耗錯誤歸咎於命盤凶象。",
-          },
-          {
-            badge: "痛點 03・生時不準也能安心",
-            title: "出生時間只記得大概？自動掃描穩健度",
-            desc: "很多長輩只記得「大概傍晚五六點」。系統會在你的出生時間前後 ±15 到 ±120 分鐘自動微擾掃描，清楚標示哪些結論 100% 穩健不變、哪些落在換時辰邊界需要透過過往大事校盤。",
-          },
-          {
-            badge: "痛點 04・隱私優先且有證據鏈",
-            title: "每句結論都有推導來源，資料全程留在你的裝置",
-            desc: "所有四層用神裁決、紫微飛星路徑與十脈衝突係數皆由確定性演算法即時推演並附上證據鏈，拒絕 AI 憑空腦補；你的心理測驗與人生紀錄僅存於瀏覽器本地端，絕不上傳雲端。",
-          },
-        ].map((card) => (
-          <div
-            key={card.badge}
-            className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 space-y-2"
-          >
-            <span className="inline-block text-[11px] font-semibold tracking-wider text-[var(--accent-brand)]">
-              {card.badge}
-            </span>
-            <h3 className="font-serif text-lg font-bold text-[var(--text-ink)]">
-              {card.title}
-            </h3>
-            <p className="text-sm leading-relaxed text-[var(--text-sub)]">
-              {card.desc}
-            </p>
+      {/* Before vs After Comparison — Persuasive Marketing Block */}
+      <section className="rounded-3xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-7 space-y-4">
+        <div className="space-y-1">
+          <span className="text-xs font-semibold text-[var(--accent-brand)]">
+            一眼看懂差別
+          </span>
+          <h3 className="font-serif text-xl font-bold text-[var(--text-ink)]">
+            傳統靜態算命 vs. 天機玄樞「動態活盤」
+          </h3>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="rounded-2xl border border-[var(--border-ink)]/70 bg-black/[0.025] p-5 space-y-2.5">
+            <div className="text-xs font-bold text-[var(--text-sub)]">過去常見的算命體驗</div>
+            <ul className="space-y-2 text-xs sm:text-sm text-[var(--text-sub)] leading-relaxed">
+              <li>• 出生就定終身，給一堆人人適用的模糊好壞標籤</li>
+              <li>• 最近提不起勁，容易被說成「流年犯煞」徒增焦慮</li>
+              <li>• 只記得大概出生時間，整張盤一錯就全盤失準</li>
+              <li>• 八字說好、占星說不好，看完反而更迷惘</li>
+            </ul>
           </div>
-        ))}
+          <div
+            className="rounded-2xl border p-5 space-y-2.5"
+            style={{
+              borderColor: "rgba(60, 110, 103, 0.35)",
+              backgroundColor: "rgba(60, 110, 103, 0.06)",
+            }}
+          >
+            <div className="text-xs font-bold text-[var(--accent-brand)]">
+              活盤實驗室的新一代體驗
+            </div>
+            <ul className="space-y-2 text-xs sm:text-sm text-[var(--text-ink)] leading-relaxed">
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="h-4 w-4 text-[var(--accent-brand)] shrink-0 mt-0.5" />
+                <span>把命盤當作初始地圖，透過簡短心理測驗隨你成長持續校準</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="h-4 w-4 text-[var(--accent-brand)] shrink-0 mt-0.5" />
+                <span>先區分「職場結構性過勞」與「節奏低潮」，不亂怪運氣</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="h-4 w-4 text-[var(--accent-brand)] shrink-0 mt-0.5" />
+                <span>自動掃描生時誤差，誠實標註哪些結論 100% 穩健可信</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="h-4 w-4 text-[var(--accent-brand)] shrink-0 mt-0.5" />
+                <span>保留跨系統的意見分歧，幫你同時看清「機會」與「代價」</span>
+              </li>
+            </ul>
+          </div>
+        </div>
       </section>
 
-      {/* Plain-Language 3-Step Journey */}
-      <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
-        <h3 className="font-serif text-lg font-bold text-[var(--text-ink)]">
-          三步驟體驗你的動態活盤（全程約 3 分鐘）
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {/* 5 New Features Explained in Everyday Human Language */}
+      <section className="space-y-3.5">
+        <div className="space-y-1">
+          <span className="text-xs font-semibold text-[var(--accent-gold)]">
+            全新五大核心能力・完全說人話
+          </span>
+          <h3 className="font-serif text-xl font-bold text-[var(--text-ink)]">
+            我們把最前沿的演算法，藏在最直覺的五個問題背後
+          </h3>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
           {[
             {
-              step: "STEP 1",
-              title: "看懂先天推演與生時穩健度",
-              body: "先在 NS-CM v5.0 沙盤檢視你的五行流通場、四層用神、紫微飛星壓力鏈與生時誤差容忍度。",
+              tag: "01・生時安全體檢",
+              title: "「我只記得大概幾點出生，算得準嗎？」",
+              desc: "自動在你的出生時間前後滑動測試，立刻告訴你哪些特質穩如泰山、哪些靠近交界點需要多留意。",
             },
             {
-              step: "STEP 2",
-              title: "用心理學快測校準現在的你",
-              body: "填寫價值觀對齊度、倦怠檢核與 6–12 題自適應測驗，讓系統算出你的「最高槓桿微調習慣」。",
+              tag: "02・五行流動與四層處方",
+              title: "「大家都說我缺某個五行，真的缺嗎？」",
+              desc: "不再呆板數個數！模擬五行相生相剋流動後的真實餘氣，並拆出氣候、強弱、格局、通關四層開運解方。",
             },
             {
-              step: "STEP 3",
-              title: "在決策沙盤模擬再行動",
-              body: "面對轉職、創業或合夥，直接跑反事實因果沙盤與 ACT 10 分鐘微行動，把洞見變成具體一步。",
+              tag: "03・飛星連鎖追蹤",
+              title: "「為什麼壓力總是在同幾個領域反覆發生？」",
+              desc: "把紫微十二宮變成能量交通網，一眼看出機會資源往哪裡流、連鎖壓力又在哪個宮位匯聚。",
             },
-          ].map((s) => (
+            {
+              tag: "04・衝突保留天氣圖",
+              title: "「不同流派說法打架時，我該聽誰的？」",
+              desc: "絕不把好壞平均糊成「普通」！當機會與風險同時出現，直接提醒你哪裡可以衝、哪裡要綁好安全帶。",
+            },
+            {
+              tag: "05・現代心理狀態快篩",
+              title: "「最近卡關，是我命不好還是單純太累？」",
+              desc: "結合價值觀對齊度與職業倦怠量表，找出你本週最該先調整的 1 個高槓桿小習慣與 10 分鐘微行動。",
+            },
+            {
+              tag: "06・本機隱私與安全護欄",
+              title: "「我的心理紀錄會不會外流？」",
+              desc: "全程純瀏覽器本機運算與儲存，絕不上傳個人心理資料；若偵測到極端疲憊低谷，也會第一時間提供台灣安心專線陪伴。",
+            },
+          ].map((card) => (
             <div
-              key={s.step}
-              className="rounded-xl border border-[var(--border-ink)]/70 p-4 space-y-1.5 bg-white/50"
+              key={card.tag}
+              className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 space-y-2"
             >
-              <div className="text-xs font-mono font-bold text-[var(--accent-gold)]">
-                {s.step}
-              </div>
-              <div className="font-semibold text-sm text-[var(--text-ink)]">
-                {s.title}
-              </div>
-              <p className="text-xs leading-relaxed text-[var(--text-sub)]">
-                {s.body}
+              <span className="inline-block text-[11px] font-semibold text-[var(--accent-brand)]">
+                {card.tag}
+              </span>
+              <h4 className="font-serif text-base font-bold text-[var(--text-ink)] leading-snug">
+                {card.title}
+              </h4>
+              <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-sub)]">
+                {card.desc}
               </p>
             </div>
           ))}
@@ -342,19 +415,66 @@ export function LivingChartMarketingLanding({
   );
 }
 
-export function NeuroSymbolicLabInteractive({
+export function LabStageSubNav({
+  stage,
+  onChangeStage,
+}: {
+  stage: LabStageTab;
+  onChangeStage: (s: LabStageTab) => void;
+}) {
+  return (
+    <div className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-2 flex flex-col sm:flex-row gap-2">
+      {[
+        {
+          id: "checkup" as const,
+          step: "步驟 1",
+          label: "盤面體檢（生時・能量流向・衝突天氣）",
+        },
+        {
+          id: "wellbeing" as const,
+          step: "步驟 2",
+          label: "狀態快測（價值觀・倦怠鑑別・微行動）",
+        },
+        {
+          id: "deep" as const,
+          step: "步驟 3",
+          label: "深度校準（6D 活盤雷達・自適應測驗・決策沙盤）",
+        },
+      ].map((tab) => {
+        const active = stage === tab.id;
+        return (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => onChangeStage(tab.id)}
+            className="flex-1 rounded-xl px-3.5 py-2.5 text-left transition cursor-pointer"
+            style={{
+              backgroundColor: active ? "var(--accent-brand)" : "transparent",
+              color: active ? "#f8f5ee" : "var(--text-ink)",
+            }}
+          >
+            <div
+              className="text-[10px] font-bold tracking-wider uppercase"
+              style={{ color: active ? "rgba(248,245,238,0.8)" : "var(--accent-gold)" }}
+            >
+              {tab.step}
+            </div>
+            <div className="text-xs sm:text-sm font-semibold mt-0.5">{tab.label}</div>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+export function NeuroSymbolicCheckupStage({
   analysis,
-  livingVector,
+  onNextStage,
 }: {
   analysis: UnifiedAnalysisResponse;
-  livingVector: AxisVector;
+  onNextStage: () => void;
 }) {
   const [uncertaintyMinutes, setUncertaintyMinutes] = useState<number>(30);
-  const [honestyHumility, setHonestyHumility] = useState<number>(72);
-  const [primaryValue, setPrimaryValue] = useState<SchwartzValueId>("autonomy");
-  const [exhaustion, setExhaustion] = useState<number>(3);
-  const [cynicism, setCynicism] = useState<number>(2);
-  const [autonomyScore, setAutonomyScore] = useState<number>(4);
 
   const baziAudit = useMemo(() => computeElementFlowAndYongShen(analysis), [analysis]);
   const zwGraph = useMemo(() => computeZiWeiSihuaGraph(analysis), [analysis]);
@@ -363,6 +483,370 @@ export function NeuroSymbolicLabInteractive({
     [analysis, uncertaintyMinutes],
   );
   const dsFusion = useMemo(() => computeDempsterShaferFusion(analysis), [analysis]);
+
+  const allProvenance = useMemo(
+    () => [...baziAudit.provenance, ...zwGraph.provenance, ...dsFusion.provenance],
+    [baziAudit.provenance, zwGraph.provenance, dsFusion.provenance],
+  );
+
+  return (
+    <div className="space-y-6">
+      {/* 1. Birth-Time Safety Check */}
+      <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
+              <Timer className="h-4 w-4" />
+              <span>體檢一・出生時間誤差安全檢查</span>
+            </div>
+            <h3 className="font-serif text-xl font-bold text-[var(--text-ink)]">
+              出生時間若誤差 ±{uncertaintyMinutes} 分鐘，你的命盤穩健度為{" "}
+              <span style={{ color: "var(--accent-brand)" }}>{birthSens.overallInvariance}%</span>（
+              {birthSens.grade}）
+            </h3>
+            <p className="text-xs sm:text-sm text-[var(--text-sub)] leading-relaxed">
+              點選下方誤差範圍，系統會自動在你的真太陽時（{birthSens.trueSolarTimeText}）前後進行多點測試，誠實告訴你哪些結論不受時間誤差影響。
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-1.5 shrink-0">
+            {[15, 30, 60, 120].map((min) => (
+              <button
+                key={min}
+                type="button"
+                onClick={() => setUncertaintyMinutes(min)}
+                className="rounded-xl border px-3 py-1.5 text-xs font-semibold transition cursor-pointer"
+                style={{
+                  backgroundColor:
+                    uncertaintyMinutes === min ? "var(--accent-brand)" : "transparent",
+                  borderColor:
+                    uncertaintyMinutes === min ? "var(--accent-brand)" : "var(--border-ink)",
+                  color: uncertaintyMinutes === min ? "#f8f5ee" : "var(--text-sub)",
+                }}
+              >
+                誤差 ±{min} 分
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {birthSens.features.map((f) => (
+            <div
+              key={f.featureName}
+              className="rounded-xl border border-[var(--border-ink)]/70 bg-white/65 p-4 space-y-2"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-semibold text-[var(--text-ink)]">
+                  {f.featureName}
+                </span>
+                <span
+                  className="text-xs font-semibold px-2.5 py-0.5 rounded-full"
+                  style={{
+                    backgroundColor:
+                      f.status === "完全穩健"
+                        ? "rgba(60, 110, 103, 0.14)"
+                        : f.status === "邊界敏感"
+                          ? "rgba(182, 146, 86, 0.18)"
+                          : "rgba(185, 65, 55, 0.14)",
+                    color:
+                      f.status === "完全穩健"
+                        ? "var(--accent-brand)"
+                        : f.status === "邊界敏感"
+                          ? "#8a6620"
+                          : "#a6362c",
+                  }}
+                >
+                  穩定度 {Math.round(f.invarianceScore * 100)}%・{f.status}
+                </span>
+              </div>
+              <div className="h-2 w-full rounded-full bg-black/8 overflow-hidden">
+                <div
+                  className="h-full rounded-full transition-all"
+                  style={{
+                    width: `${Math.round(f.invarianceScore * 100)}%`,
+                    backgroundColor:
+                      f.status === "完全穩健"
+                        ? "var(--accent-brand)"
+                        : f.status === "邊界敏感"
+                          ? "var(--accent-gold)"
+                          : "#b94137",
+                  }}
+                />
+              </div>
+              <p className="text-xs text-[var(--text-sub)] leading-relaxed">{f.detail}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="rounded-xl bg-[var(--accent-brand)]/8 border border-[var(--accent-brand)]/25 px-4 py-3 text-xs sm:text-sm text-[var(--text-ink)] leading-relaxed">
+          💡 <strong>白話建議：</strong>
+          {birthSens.rectificationHint}
+        </div>
+      </section>
+
+      {/* 2. BaZi Dynamic Element Flow & 4-Layer Prescription */}
+      <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
+            <Layers className="h-4 w-4" />
+            <span>體檢二・內在五行能量流向與四層調頻處方</span>
+          </div>
+          <h3 className="font-serif text-xl font-bold text-[var(--text-ink)]">
+            你的能量疏通關鍵在於「{baziAudit.bottleneckElement}」
+          </h3>
+          <p className="text-xs sm:text-sm text-[var(--text-sub)] leading-relaxed">
+            傳統算法只會靜態數五行有幾個，但真實命盤像活水一樣會互相生助與消耗。下方呈現「原始比例」經過生剋流動後的「真實餘氣」，並將調整方向拆成四個層次，避免一概而論。
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          {baziAudit.flowRows.map((row) => (
+            <div
+              key={row.element}
+              className="rounded-xl border border-[var(--border-ink)]/75 bg-white/70 p-3.5 text-center space-y-1.5"
+            >
+              <div className="font-serif text-lg font-bold text-[var(--text-ink)]">
+                {row.element}
+              </div>
+              <div className="text-[11px] text-[var(--text-sub)]">
+                原始 {row.rawPct}% → 流動後 <strong className="text-[var(--text-ink)]">{row.postFlowPct}%</strong>
+              </div>
+              <div
+                className="text-xs font-mono font-semibold"
+                style={{
+                  color: row.deltaPct >= 0 ? "var(--accent-brand)" : "#a6362c",
+                }}
+              >
+                {row.deltaPct >= 0 ? `流動增強 +${row.deltaPct}%` : `流動消耗 ${row.deltaPct}%`}
+              </div>
+              <span className="inline-block text-[11px] px-2.5 py-0.5 rounded-full bg-black/5 text-[var(--text-ink)] font-medium">
+                {row.role}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {[
+            {
+              title: "① 氣候體感調節（太寒要暖、太燥要潤）",
+              highlight: baziAudit.fourLayerYongShen.tiaoHou.elements.join("、"),
+              body: baziAudit.fourLayerYongShen.tiaoHou.rationale,
+            },
+            {
+              title: "② 能量強弱平衡（過旺要疏導、偏弱要補給）",
+              highlight: baziAudit.fourLayerYongShen.fuYi.elements.join("、"),
+              body: baziAudit.fourLayerYongShen.fuYi.rationale,
+            },
+            {
+              title: "③ 天賦格局主軸（順勢發揮、避開破格地雷）",
+              highlight: baziAudit.fourLayerYongShen.geJu.patternName,
+              body: baziAudit.fourLayerYongShen.geJu.rationale,
+            },
+            {
+              title: "④ 化解內在拉扯的潤滑劑（通關橋樑）",
+              highlight: baziAudit.fourLayerYongShen.tongGuan.element ?? "目前無劇烈相戰",
+              body: baziAudit.fourLayerYongShen.tongGuan.rationale,
+            },
+          ].map((layer) => (
+            <div
+              key={layer.title}
+              className="rounded-xl border border-[var(--border-ink)]/70 bg-white/65 p-4 space-y-1.5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-[var(--text-ink)]">
+                  {layer.title}
+                </span>
+                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--accent-brand)]/12 text-[var(--accent-brand)]">
+                  {layer.highlight}
+                </span>
+              </div>
+              <p className="text-xs leading-relaxed text-[var(--text-sub)]">{layer.body}</p>
+            </div>
+          ))}
+        </div>
+
+        {baziAudit.fourLayerYongShen.diseases.length > 0 && (
+          <div className="rounded-xl border border-[#b69256]/45 bg-[#b69256]/10 p-4 space-y-2">
+            <div className="text-xs font-bold text-[#8a6620]">
+              ⚠️ 系統幫你抓到的結構性盲點與解法
+            </div>
+            <ul className="space-y-1.5 text-xs text-[var(--text-ink)] leading-relaxed">
+              {baziAudit.fourLayerYongShen.diseases.map((d) => (
+                <li key={d.name}>
+                  <strong>
+                    {d.name}（{d.severity}）
+                  </strong>
+                  ：{d.remedy}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <TechDetailDrawer label="展開八字動態流通收斂參數與證據節點">
+          <div>12 步生剋耦合阻尼收斂殘差：{baziAudit.convergenceResidual}</div>
+          {baziAudit.provenance.map((p) => (
+            <div key={p.id}>
+              <code className="text-[var(--accent-brand)]">[{p.ruleCode}]</code> {p.evidencePath}
+            </div>
+          ))}
+        </TechDetailDrawer>
+      </section>
+
+      {/* 3. ZiWei Energy Map & Cross-System Conflict Weather */}
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 space-y-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
+              <GitBranch className="h-4 w-4" />
+              <span>體檢三・紫微人生資源與壓力流向圖</span>
+            </div>
+            <h4 className="font-serif text-lg font-bold text-[var(--text-ink)]">
+              看懂資源往哪裡匯聚、壓力又從哪裡連鎖而來
+            </h4>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div className="rounded-xl border border-[var(--accent-brand)]/35 bg-[var(--accent-brand)]/8 p-3.5 space-y-1">
+              <div className="text-[11px] font-medium text-[var(--text-sub)]">
+                🌟 最容易聚財／聚資源的領域
+              </div>
+              <div className="font-serif text-lg font-bold text-[var(--accent-brand)]">
+                {zwGraph.topResourcePalace.palaceName}
+              </div>
+              <div className="text-[11px] text-[var(--text-sub)]">
+                正向匯聚強度 {Math.round(zwGraph.topResourcePalace.resourceInterval[0] * 100)}%–
+                {Math.round(zwGraph.topResourcePalace.resourceInterval[1] * 100)}%
+              </div>
+            </div>
+            <div className="rounded-xl border border-[#b94137]/35 bg-[#b94137]/8 p-3.5 space-y-1">
+              <div className="text-[11px] font-medium text-[var(--text-sub)]">
+                ⚡ 最容易內耗／承壓的領域
+              </div>
+              <div className="font-serif text-lg font-bold text-[#a6362c]">
+                {zwGraph.topPressurePalace.palaceName}
+              </div>
+              <div className="text-[11px] text-[var(--text-sub)]">
+                壓力聚焦強度 {Math.round(zwGraph.topPressurePalace.pressureInterval[0] * 100)}%–
+                {Math.round(zwGraph.topPressurePalace.pressureInterval[1] * 100)}%
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="text-xs font-semibold text-[var(--text-ink)]">
+              你的主要能量連鎖路徑（系統自動追蹤兩層轉化）：
+            </div>
+            {zwGraph.multiHopChains.length > 0 ? (
+              <ul className="space-y-1.5 text-xs text-[var(--text-sub)]">
+                {zwGraph.multiHopChains.slice(0, 3).map((chain, idx) => (
+                  <li
+                    key={idx}
+                    className="rounded-xl bg-white/70 border border-[var(--border-ink)]/55 px-3 py-2 text-xs leading-relaxed text-[var(--text-ink)]"
+                  >
+                    {chain}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-xs text-[var(--text-sub)]">
+                你的盤面結構相對單純，未出現劇烈多層連鎖壓力，事件影響以單一領域為主。
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Cross-System Weather */}
+        <div className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 space-y-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-gold)]">
+              <Scale className="h-4 w-4" />
+              <span>體檢四・跨十脈「機會 vs. 壓力」衝突天氣</span>
+            </div>
+            <h4 className="font-serif text-lg font-bold text-[var(--text-ink)]">
+              {dsFusion.regimeLabel}
+            </h4>
+          </div>
+
+          <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-sub)]">
+            {dsFusion.interpretation}
+          </p>
+
+          <div className="space-y-2.5 text-xs">
+            {[
+              {
+                label: "順風推力（適合拓展、爭取機會）",
+                val: Math.round(dsFusion.combinedBelief * 100),
+                color: "var(--accent-brand)",
+              },
+              {
+                label: "壓力提醒（需要控管風險、守住邊界）",
+                val: Math.round(dsFusion.combinedDisbelief * 100),
+                color: "#b94137",
+              },
+              {
+                label: "彈性留白（由你當下選擇決定的空間）",
+                val: Math.round(dsFusion.combinedUncertainty * 100),
+                color: "var(--accent-gold)",
+              },
+            ].map((bar) => (
+              <div key={bar.label} className="space-y-1">
+                <div className="flex justify-between text-xs text-[var(--text-ink)]">
+                  <span>{bar.label}</span>
+                  <span className="font-mono font-semibold">{bar.val}%</span>
+                </div>
+                <div className="h-2 rounded-full bg-black/8 overflow-hidden">
+                  <div
+                    className="h-full rounded-full"
+                    style={{ width: `${bar.val}%`, backgroundColor: bar.color }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <TechDetailDrawer label={`展開跨系統衝突係數（K = ${dsFusion.conflictMassK}）與證據白名單`}>
+            {allProvenance.map((node) => (
+              <div key={node.id} className="leading-relaxed">
+                <code className="text-[var(--accent-brand)]">[{node.ruleCode}]</code> {node.claim}
+              </div>
+            ))}
+          </TechDetailDrawer>
+        </div>
+      </section>
+
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={onNextStage}
+          className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-[#f8f5ee] cursor-pointer"
+          style={{ backgroundColor: "var(--accent-brand)" }}
+        >
+          <span>下一步：做 30 秒現代心理狀態快測</span>
+          <ArrowRight className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export function ModernPsychologyWellbeingStage({
+  analysis,
+  livingVector,
+  onNextStage,
+}: {
+  analysis: UnifiedAnalysisResponse;
+  livingVector: AxisVector;
+  onNextStage: () => void;
+}) {
+  const [honestyHumility, setHonestyHumility] = useState<number>(72);
+  const [primaryValue, setPrimaryValue] = useState<SchwartzValueId>("autonomy");
+  const [exhaustion, setExhaustion] = useState<number>(3);
+  const [cynicism, setCynicism] = useState<number>(2);
+  const [autonomyScore, setAutonomyScore] = useState<number>(4);
+
+  const zwGraph = useMemo(() => computeZiWeiSihuaGraph(analysis), [analysis]);
   const psychV4 = useMemo(
     () =>
       evaluateModernPsychologyV4({
@@ -385,369 +869,58 @@ export function NeuroSymbolicLabInteractive({
     ],
   );
 
-  const allProvenance = useMemo(
-    () => [...baziAudit.provenance, ...zwGraph.provenance, ...dsFusion.provenance],
-    [baziAudit.provenance, zwGraph.provenance, dsFusion.provenance],
-  );
-
   return (
     <div className="space-y-6">
-      {/* 1. Birth-Time Perturbation & Invariance Sweep */}
-      <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--accent-brand)]">
-              <Timer className="h-4 w-4" />
-              <span>NS-CM L0・出生時間微擾穩健度掃描（Birth-Time Invariance）</span>
-            </div>
-            <h3 className="mt-1 font-serif text-lg font-bold text-[var(--text-ink)]">
-              真太陽時 {birthSens.trueSolarTimeText}・整體穩健度 {birthSens.overallInvariance}%（
-              {birthSens.grade}）
-            </h3>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {[15, 30, 60, 120].map((min) => (
-              <button
-                key={min}
-                type="button"
-                onClick={() => setUncertaintyMinutes(min)}
-                className="rounded-lg border px-3 py-1.5 text-xs font-semibold transition cursor-pointer"
-                style={{
-                  backgroundColor:
-                    uncertaintyMinutes === min ? "var(--accent-brand)" : "transparent",
-                  borderColor:
-                    uncertaintyMinutes === min ? "var(--accent-brand)" : "var(--border-ink)",
-                  color: uncertaintyMinutes === min ? "#f8f5ee" : "var(--text-sub)",
-                }}
-              >
-                ±{min} 分鐘
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {birthSens.features.map((f) => (
-            <div
-              key={f.featureName}
-              className="rounded-xl border border-[var(--border-ink)]/70 bg-white/55 p-3.5 space-y-2"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-semibold text-[var(--text-ink)]">
-                  {f.featureName}
-                </span>
-                <span
-                  className="text-xs font-mono font-bold px-2 py-0.5 rounded-full"
-                  style={{
-                    backgroundColor:
-                      f.status === "完全穩健"
-                        ? "rgba(60, 110, 103, 0.14)"
-                        : f.status === "邊界敏感"
-                          ? "rgba(182, 146, 86, 0.18)"
-                          : "rgba(185, 65, 55, 0.14)",
-                    color:
-                      f.status === "完全穩健"
-                        ? "var(--accent-brand)"
-                        : f.status === "邊界敏感"
-                          ? "#8a6620"
-                          : "#a6362c",
-                  }}
-                >
-                  ρ = {Math.round(f.invarianceScore * 100)}%・{f.status}
-                </span>
-              </div>
-              <div className="h-1.5 w-full rounded-full bg-black/8 overflow-hidden">
-                <div
-                  className="h-full rounded-full transition-all"
-                  style={{
-                    width: `${Math.round(f.invarianceScore * 100)}%`,
-                    backgroundColor:
-                      f.status === "完全穩健"
-                        ? "var(--accent-brand)"
-                        : f.status === "邊界敏感"
-                          ? "var(--accent-gold)"
-                          : "#b94137",
-                  }}
-                />
-              </div>
-              <p className="text-xs text-[var(--text-sub)] leading-relaxed">{f.detail}</p>
-            </div>
-          ))}
-        </div>
-        <p className="text-xs text-[var(--text-sub)] bg-black/[0.03] rounded-xl px-3.5 py-2.5">
-          {birthSens.rectificationHint}
-        </p>
-      </section>
-
-      {/* 2. BaZi Coupled Element Flow & 4-Layer YongShen + Pattern Diseases */}
-      <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--accent-brand)]">
-              <Layers className="h-4 w-4" />
-              <span>NS-CM L2・八字動態五行流通場 × 四層用神裁決鏈</span>
-            </div>
-            <h3 className="mt-1 font-serif text-lg font-bold text-[var(--text-ink)]">
-              流通樞紐五行：「{baziAudit.bottleneckElement}」（12 步阻尼收斂殘差{" "}
-              {baziAudit.convergenceResidual}）
-            </h3>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-          {baziAudit.flowRows.map((row) => (
-            <div
-              key={row.element}
-              className="rounded-xl border border-[var(--border-ink)]/75 bg-white/60 p-3 text-center space-y-1"
-            >
-              <div className="font-serif text-base font-bold text-[var(--text-ink)]">
-                {row.element}
-              </div>
-              <div className="text-[11px] text-[var(--text-sub)]">
-                原局 {row.rawPct}% → 流通 {row.postFlowPct}%
-              </div>
-              <div
-                className="text-xs font-mono font-semibold"
-                style={{
-                  color:
-                    row.deltaPct >= 0 ? "var(--accent-brand)" : "#a6362c",
-                }}
-              >
-                {row.deltaPct >= 0 ? `+${row.deltaPct}%` : `${row.deltaPct}%`}
-              </div>
-              <span className="inline-block text-[10px] px-2 py-0.5 rounded-full bg-black/5 text-[var(--text-sub)]">
-                {row.role}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {[
-            {
-              title: baziAudit.fourLayerYongShen.tiaoHou.label,
-              highlight: baziAudit.fourLayerYongShen.tiaoHou.elements.join("、"),
-              body: baziAudit.fourLayerYongShen.tiaoHou.rationale,
-            },
-            {
-              title: baziAudit.fourLayerYongShen.fuYi.label,
-              highlight: baziAudit.fourLayerYongShen.fuYi.elements.join("、"),
-              body: baziAudit.fourLayerYongShen.fuYi.rationale,
-            },
-            {
-              title: baziAudit.fourLayerYongShen.geJu.label,
-              highlight: baziAudit.fourLayerYongShen.geJu.patternName,
-              body: baziAudit.fourLayerYongShen.geJu.rationale,
-            },
-            {
-              title: baziAudit.fourLayerYongShen.tongGuan.label,
-              highlight: baziAudit.fourLayerYongShen.tongGuan.element ?? "無須強制通關",
-              body: baziAudit.fourLayerYongShen.tongGuan.rationale,
-            },
-          ].map((layer) => (
-            <div
-              key={layer.title}
-              className="rounded-xl border border-[var(--border-ink)]/70 bg-white/55 p-3.5 space-y-1"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-[var(--text-sub)]">
-                  {layer.title}
-                </span>
-                <span className="text-xs font-bold text-[var(--accent-brand)]">
-                  {layer.highlight}
-                </span>
-              </div>
-              <p className="text-xs leading-relaxed text-[var(--text-sub)]">{layer.body}</p>
-            </div>
-          ))}
-        </div>
-
-        {baziAudit.fourLayerYongShen.diseases.length > 0 && (
-          <div className="rounded-xl border border-[#b69256]/40 bg-[#b69256]/8 p-3.5 space-y-2">
-            <div className="text-xs font-semibold text-[#8a6620]">
-              分層 Datalog 格局之病檢核（Stratified Disease & Remedy）
-            </div>
-            <ul className="space-y-1.5 text-xs text-[var(--text-sub)]">
-              {baziAudit.fourLayerYongShen.diseases.map((d) => (
-                <li key={d.name}>
-                  <strong className="text-[var(--text-ink)]">
-                    {d.name}（{d.severity}）
-                  </strong>
-                  ：{d.remedy}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </section>
-
-      {/* 3. ZiWei Directed Sihua Multigraph & Dempster-Shafer Fusion */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 space-y-3.5">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[var(--accent-brand)]">
-            <GitBranch className="h-4 w-4" />
-            <span>NS-CM L2・紫微十二宮飛星四化有向圖（{zwGraph.edges.length} 條有向邊）</span>
-          </div>
-          <div className="grid grid-cols-2 gap-2.5">
-            <div className="rounded-xl border border-[var(--accent-brand)]/30 bg-[var(--accent-brand)]/6 p-3">
-              <div className="text-[11px] text-[var(--text-sub)]">資源匯聚樞紐宮位</div>
-              <div className="font-serif text-base font-bold text-[var(--accent-brand)]">
-                {zwGraph.topResourcePalace.palaceName}（{zwGraph.topResourcePalace.stem}）
-              </div>
-              <div className="text-[11px] font-mono text-[var(--text-sub)]">
-                註解區間 [{zwGraph.topResourcePalace.resourceInterval[0]},{" "}
-                {zwGraph.topResourcePalace.resourceInterval[1]}]
-              </div>
-            </div>
-            <div className="rounded-xl border border-[#b94137]/30 bg-[#b94137]/6 p-3">
-              <div className="text-[11px] text-[var(--text-sub)]">張力匯聚樞紐宮位</div>
-              <div className="font-serif text-base font-bold text-[#a6362c]">
-                {zwGraph.topPressurePalace.palaceName}（{zwGraph.topPressurePalace.stem}）
-              </div>
-              <div className="text-[11px] font-mono text-[var(--text-sub)]">
-                註解區間 [{zwGraph.topPressurePalace.pressureInterval[0]},{" "}
-                {zwGraph.topPressurePalace.pressureInterval[1]}]
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <div className="text-xs font-semibold text-[var(--text-ink)]">
-              多跳飛星連鎖路徑（2-Hop Propagation）
-            </div>
-            {zwGraph.multiHopChains.length > 0 ? (
-              <ul className="space-y-1.5 text-xs text-[var(--text-sub)]">
-                {zwGraph.multiHopChains.slice(0, 4).map((chain, idx) => (
-                  <li
-                    key={idx}
-                    className="rounded-lg bg-white/60 border border-[var(--border-ink)]/50 px-3 py-1.5 font-mono text-[11px] leading-relaxed"
-                  >
-                    {chain}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-xs text-[var(--text-sub)]">
-                本盤主要宮位未形成劇烈雙忌串聯，能量以單跳傳導為主。
-              </p>
-            )}
-          </div>
-        </div>
-
-        {/* Dempster-Shafer Cross-System Fusion */}
-        <div className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 space-y-3.5">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[var(--accent-gold)]">
-            <Scale className="h-4 w-4" />
-            <span>NS-CM L3・跨十脈 Dempster-Shafer 衝突保留融合</span>
-          </div>
-          <div className="flex items-baseline justify-between gap-2">
-            <h4 className="font-serif text-base font-bold text-[var(--text-ink)]">
-              {dsFusion.regimeLabel}
-            </h4>
-            <span className="font-mono text-sm font-bold text-[var(--accent-brand)]">
-              K = {dsFusion.conflictMassK}
-            </span>
-          </div>
-          <p className="text-xs leading-relaxed text-[var(--text-sub)]">
-            {dsFusion.interpretation}
-          </p>
-
-          <div className="space-y-2 text-xs">
-            {[
-              {
-                label: "擴張／順流支持度 (Belief)",
-                val: Math.round(dsFusion.combinedBelief * 100),
-                color: "var(--accent-brand)",
-              },
-              {
-                label: "結構張力警戒度 (Disbelief)",
-                val: Math.round(dsFusion.combinedDisbelief * 100),
-                color: "#b94137",
-              },
-              {
-                label: "未定保留空間 (Uncertainty)",
-                val: Math.round(dsFusion.combinedUncertainty * 100),
-                color: "var(--accent-gold)",
-              },
-            ].map((bar) => (
-              <div key={bar.label} className="space-y-1">
-                <div className="flex justify-between text-[11px] text-[var(--text-sub)]">
-                  <span>{bar.label}</span>
-                  <span className="font-mono font-semibold">{bar.val}%</span>
-                </div>
-                <div className="h-1.5 rounded-full bg-black/8 overflow-hidden">
-                  <div
-                    className="h-full rounded-full"
-                    style={{ width: `${bar.val}%`, backgroundColor: bar.color }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="pt-1 border-t border-[var(--border-ink)]/50 space-y-1">
-            <div className="text-[11px] font-semibold text-[var(--text-sub)]">
-              確定性證據鏈白名單（ChartFacts Provenance）
-            </div>
-            {allProvenance.slice(0, 3).map((node) => (
-              <div
-                key={node.id}
-                className="text-[11px] text-[var(--text-sub)] leading-relaxed"
-              >
-                <span className="font-mono text-[var(--accent-brand)]">[{node.ruleCode}]</span>{" "}
-                {node.claim}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Modern Empirical Psychology v4.0 Interactive Module */}
       <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-5">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-[var(--accent-brand)]">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <HeartHandshake className="h-4 w-4" />
-            <span>現代實證心理學 v4.0・HEXACO × Schwartz 價值觀 × SDT/JD-R 倦怠診斷 × Schema/ACT</span>
+            <span>步驟 2・30 秒生活狀態與內耗快測</span>
           </div>
-          <h3 className="mt-1 font-serif text-lg font-bold text-[var(--text-ink)]">
-            區分「價值內耗」、「環境結構性倦怠」與「古典張力基模」
+          <h3 className="font-serif text-xl font-bold text-[var(--text-ink)]">
+            現在的卡關，是「方向沒對齊」、「太累了」還是「老習慣又發作」？
           </h3>
+          <p className="text-xs sm:text-sm text-[var(--text-sub)] leading-relaxed">
+            輕輕滑動下方三個日常選項，系統會把你的命盤壓力點與現代心理學結合，直接給你「本週最值得先改的一個小習慣」與「今天就能做的 10 分鐘微行動」。
+          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {/* Controls */}
-          <div className="space-y-4 rounded-xl border border-[var(--border-ink)]/70 bg-white/55 p-4">
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[var(--text-ink)] block">
-                1. 你目前最看重的核心價值（Schwartz Values）
+          {/* Friendly Controls */}
+          <div className="space-y-5 rounded-2xl border border-[var(--border-ink)]/70 bg-white/70 p-5">
+            <div className="space-y-2">
+              <label className="text-sm font-semibold text-[var(--text-ink)] block">
+                1. 你現階段心底最在意的人生核心價值是？
               </label>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2">
                 {SCHWARTZ_VALUE_OPTIONS.map((opt) => (
                   <button
                     key={opt.id}
                     type="button"
                     onClick={() => setPrimaryValue(opt.id)}
-                    className="rounded-lg border px-2.5 py-1.5 text-xs transition cursor-pointer"
+                    className="rounded-xl border px-3 py-2 text-xs font-medium transition cursor-pointer"
                     style={{
                       backgroundColor:
                         primaryValue === opt.id ? "var(--accent-brand)" : "transparent",
                       borderColor:
                         primaryValue === opt.id ? "var(--accent-brand)" : "var(--border-ink)",
-                      color: primaryValue === opt.id ? "#f8f5ee" : "var(--text-sub)",
+                      color: primaryValue === opt.id ? "#f8f5ee" : "var(--text-ink)",
                     }}
                   >
-                    {opt.label}
+                    {opt.label.split("（")[0]}
                   </button>
                 ))}
               </div>
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
                 <span className="font-semibold text-[var(--text-ink)]">
-                  2. HEXACO 誠實－謙遜（公平透明 vs. 策略槓桿）
+                  2. 你的合作與信任風格（務實策略 ←→ 重視公平透明）
                 </span>
-                <span className="font-mono text-[var(--accent-brand)]">{honestyHumility}</span>
+                <span className="font-mono font-bold text-[var(--accent-brand)]">
+                  {honestyHumility} 分
+                </span>
               </div>
               <input
                 type="range"
@@ -759,58 +932,66 @@ export function NeuroSymbolicLabInteractive({
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-              {[
-                { label: "近期情緒耗竭 (1-5)", val: exhaustion, set: setExhaustion },
-                { label: "對工作／生活疏離 (1-5)", val: cynicism, set: setCynicism },
-                { label: "SDT 自主掌控感 (1-5)", val: autonomyScore, set: setAutonomyScore },
-              ].map((ctrl) => (
-                <div key={ctrl.label} className="space-y-1">
-                  <div className="flex justify-between text-[11px] text-[var(--text-sub)]">
-                    <span>{ctrl.label}</span>
-                    <span className="font-mono font-bold text-[var(--text-ink)]">
-                      {ctrl.val}
-                    </span>
+            <div className="space-y-3 pt-1">
+              <div className="text-sm font-semibold text-[var(--text-ink)]">
+                3. 誠實給自己這兩週的身心狀態打分（1 最低 ～ 5 最高）
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {[
+                  { label: "身心疲憊感", val: exhaustion, set: setExhaustion },
+                  { label: "對事情提不起勁", val: cynicism, set: setCynicism },
+                  { label: "能自己作主的程度", val: autonomyScore, set: setAutonomyScore },
+                ].map((ctrl) => (
+                  <div
+                    key={ctrl.label}
+                    className="rounded-xl border border-[var(--border-ink)]/50 bg-black/[0.02] p-3 space-y-1.5"
+                  >
+                    <div className="flex justify-between text-xs text-[var(--text-ink)]">
+                      <span>{ctrl.label}</span>
+                      <span className="font-mono font-bold text-[var(--accent-brand)]">
+                        {ctrl.val}
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={1}
+                      max={5}
+                      value={ctrl.val}
+                      onChange={(e) => ctrl.set(Number(e.target.value))}
+                      className="w-full accent-[var(--accent-gold)]"
+                    />
                   </div>
-                  <input
-                    type="range"
-                    min={1}
-                    max={5}
-                    value={ctrl.val}
-                    onChange={(e) => ctrl.set(Number(e.target.value))}
-                    className="w-full accent-[var(--accent-gold)]"
-                  />
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Outputs */}
-          <div className="space-y-3">
-            <div className="rounded-xl border border-[var(--border-ink)]/70 bg-white/65 p-3.5 space-y-1">
+          {/* Warm Human Coaching Outputs */}
+          <div className="space-y-3.5">
+            <div className="rounded-2xl border border-[var(--border-ink)]/70 bg-white/80 p-4 space-y-1.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-[var(--text-ink)]">
-                  價值－行為對齊度（Δ Alignment）
+                <span className="font-bold text-[var(--text-ink)]">
+                  🎯 你的生活與內心渴望有多對齊？
                 </span>
-                <span className="font-mono font-bold text-[var(--accent-brand)]">
-                  {psychV4.valueAlignmentPct}%
+                <span className="font-mono font-bold text-sm text-[var(--accent-brand)]">
+                  對齊度 {psychV4.valueAlignmentPct}%
                 </span>
               </div>
-              <p className="text-xs text-[var(--text-sub)] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[var(--text-sub)] leading-relaxed">
                 {psychV4.valueDiagnosis}
               </p>
-              <p className="text-[11px] text-[var(--text-sub)] leading-relaxed pt-1">
-                {psychV4.honestyHumilityNote}
+              <p className="text-xs text-[var(--text-sub)] leading-relaxed pt-1 border-t border-[var(--border-ink)]/40">
+                🤝 {psychV4.honestyHumilityNote}
               </p>
             </div>
 
-            <div className="rounded-xl border border-[var(--border-ink)]/70 bg-white/65 p-3.5 space-y-1">
+            <div className="rounded-2xl border border-[var(--border-ink)]/70 bg-white/80 p-4 space-y-1.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-[var(--text-ink)]">
-                  SDT × JD-R 倦怠診斷
+                <span className="font-bold text-[var(--text-ink)]">
+                  🔋 這是「太累了」還是「運勢低潮」？
                 </span>
                 <span
-                  className="font-semibold px-2 py-0.5 rounded-full text-[11px]"
+                  className="font-semibold px-2.5 py-0.5 rounded-full text-xs"
                   style={{
                     backgroundColor:
                       psychV4.burnoutRiskPct >= 68
@@ -819,39 +1000,43 @@ export function NeuroSymbolicLabInteractive({
                     color: psychV4.burnoutRiskPct >= 68 ? "#a6362c" : "var(--accent-brand)",
                   }}
                 >
-                  {psychV4.burnoutClassification}（{psychV4.burnoutRiskPct}%）
+                  {psychV4.burnoutClassification}
                 </span>
               </div>
-              <p className="text-xs text-[var(--text-sub)] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[var(--text-sub)] leading-relaxed">
                 {psychV4.burnoutDiagnosis}
               </p>
             </div>
 
-            <div className="rounded-xl border border-[var(--accent-brand)]/35 bg-[var(--accent-brand)]/6 p-3.5 space-y-1.5">
-              <div className="text-xs font-bold text-[var(--accent-brand)]">
-                {psychV4.leverageNode.title}
+            <div
+              className="rounded-2xl border p-4 space-y-2"
+              style={{
+                borderColor: "rgba(60, 110, 103, 0.38)",
+                backgroundColor: "rgba(60, 110, 103, 0.07)",
+              }}
+            >
+              <div className="text-sm font-bold text-[var(--accent-brand)]">
+                🌱 {psychV4.leverageNode.title}
               </div>
-              <p className="text-xs text-[var(--text-sub)] leading-relaxed">
+              <p className="text-xs text-[var(--text-ink)] leading-relaxed">
                 {psychV4.leverageNode.reason}
               </p>
-              <div className="pt-1.5 border-t border-[var(--accent-brand)]/20 text-xs text-[var(--text-sub)] space-y-1">
-                <div>
-                  <strong className="text-[var(--text-ink)]">
-                    Schema → ACT 轉譯（{psychV4.schemaToAct.schemaName}）
-                  </strong>
-                  ：{psychV4.schemaToAct.classicalTrigger}
+              <div className="pt-2 border-t border-[var(--accent-brand)]/20 space-y-1 text-xs">
+                <div className="text-[var(--text-sub)]">
+                  <strong>常見壓力反射：</strong>
+                  {psychV4.schemaToAct.schemaName}（{psychV4.schemaToAct.classicalTrigger}）
                 </div>
-                <div className="text-[var(--accent-brand)] font-medium">
-                  {psychV4.schemaToAct.actMicroAction}
+                <div className="font-semibold text-[var(--accent-brand)] leading-relaxed">
+                  ⚡ {psychV4.schemaToAct.actMicroAction}
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Regional Safety Guardrail */}
+        {/* Warm Regional Safety Guardrail */}
         <div
-          className="rounded-xl border p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+          className="rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
           style={{
             backgroundColor: psychV4.safetyAlertTriggered
               ? "rgba(185, 65, 55, 0.10)"
@@ -870,26 +1055,38 @@ export function NeuroSymbolicLabInteractive({
             <div className="text-xs leading-relaxed text-[var(--text-sub)]">
               <strong className="text-[var(--text-ink)]">
                 {psychV4.safetyAlertTriggered
-                  ? "偵測到極度耗竭與低自主訊號・安全支持提醒："
-                  : "倫理與心理安全護欄（Regional Crisis Safety Protocol）："}
+                  ? "你現在看起來非常疲憊，先暫停分析、好好照顧自己："
+                  : "安心陪伴提醒："}
               </strong>
-              命理與心理演算法僅供自我探索參考。若你正承受難以負荷的情緒壓力或低谷，請優先聯繫專業真人陪伴資源：
+              命理與心理工具只適合在平穩時幫你整理思緒；如果此刻壓力已經超出負荷，請直接找溫暖的真人專業資源聊一聊：
             </div>
           </div>
           <div className="flex flex-wrap gap-2 shrink-0">
             {psychV4.regionalSafetyResources.map((res) => (
               <span
                 key={res.phone}
-                className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-ink)] bg-white/80 px-2.5 py-1 text-xs font-semibold text-[var(--text-ink)]"
+                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-ink)] bg-white/85 px-3 py-1.5 text-xs font-semibold text-[var(--text-ink)]"
                 title={res.note}
               >
-                <PhoneCall className="h-3 w-3 text-[var(--accent-brand)]" />
+                <PhoneCall className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
                 {res.name} {res.phone}
               </span>
             ))}
           </div>
         </div>
       </section>
+
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={onNextStage}
+          className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-[#f8f5ee] cursor-pointer"
+          style={{ backgroundColor: "var(--accent-brand)" }}
+        >
+          <span>下一步：進入 6D 貝氏活盤雷達與決策沙盤</span>
+          <ArrowRight className="h-4 w-4" />
+        </button>
+      </div>
     </div>
   );
 }
@@ -899,122 +1096,122 @@ export function LivingChartTheoryWhitepaper({
 }: {
   onEnterLab: () => void;
 }) {
+  const pillars = [
+    {
+      badge: "理論 01・生時微擾掃描",
+      humanTitle: "像天氣預報一樣，誠實告訴你「誤差範圍」",
+      metaphor:
+        "好比導航軟體會顯示你的 GPS 定位圓圈有多大：圓圈越小越精準，圓圈跨過路口就先提醒你確認方向。",
+      problem:
+        "多數人只記得大概的出生時間，傳統軟體卻假裝每一秒都 100% 精準，導致只要差十分鐘就全盤推錯。",
+      science:
+        "對標 NASA JPL 星曆精度與真太陽時，於輸入生時前後 ±Δt 分鐘進行多點採樣，算出每個命理結構的「時間不變性分數 ρ_inv」。",
+    },
+    {
+      badge: "理論 02・神經符號分層推演與圖傳導",
+      humanTitle: "把八字與紫微變成「活的立體交通網」",
+      metaphor:
+        "傳統算命像在點名「這條路有幾台車」；新演算法則模擬「早高峰車流怎麼互相堵住或疏通，哪一個路口才是真正的瓶頸」。",
+      problem:
+        "呆板數五行個數或單宮看星，無法處理古典「成格 → 破格 → 救應」以及紫微「忌轉忌、祿轉祿」的連鎖效應。",
+      science:
+        "借鏡 PyReason 廣義註解時序圖與 LemmaLog 分層 Datalog：以 5×5 生剋阻尼矩陣求五行流通餘氣、四層拆解用神，並以 12 宮有向圖追蹤多跳飛星與證明鏈（ProvenanceTree）。",
+    },
+    {
+      badge: "理論 03・Dempster-Shafer 衝突保留融合",
+      humanTitle: "十套系統意見打架時，絕不幫你和稀泥",
+      metaphor:
+        "如果一位財務顧問說「市場機會大好」，另一位法務說「合約條款風險極高」，把兩者平均成「普通」只會害你踩雷。",
+      problem:
+        "跨系統分析最怕加權平均把關鍵張力抵銷掉，讓使用者看不見「高回報背後的高代價」。",
+      science:
+        "採用 Dempster-Shafer 證據理論合成信念分配 (Belief, Disbelief, Uncertainty)，顯式計算系統衝突係數 K，將高分歧時期標定為「高張力雙軌期」。",
+    },
+    {
+      badge: "理論 04・HEXACO × Schwartz 價值觀 × 心理網路",
+      humanTitle: "為什麼事業順遂、命盤很好，心裡卻還是很空？",
+      metaphor:
+        "你開著一台性能很好的跑車（天賦性格），卻開往你根本不想去的目的地（價值觀落差），開越快只會越累。",
+      problem:
+        "單看性格或命格無法解釋內耗根源，也常給出一長串做不到的改善建議。",
+      science:
+        "結合 HEXACO 誠實－謙遜（H 維度）、Schwartz 基本人類價值觀餘弦落差（Δ_align）與心理計量網路中心性概念，只鎖定 1 個「最高槓桿樞紐習慣」。",
+    },
+    {
+      badge: "理論 05・SDT 倦怠鑑別 × Schema / ACT 微行動",
+      humanTitle: "幫你分清「太累了」與「運氣不好」，再給 10 分鐘下一步",
+      metaphor:
+        "手機沒電變慢時，你需要的是充電線（環境減壓與恢復），而不是懷疑手機本身壞掉了（自我否定或歸咎宿命）。",
+      problem:
+        "人在高壓低潮時最容易被宿命論恐嚇，或者看完長篇分析卻不知今天該做什麼。",
+      science:
+        "導入自我決定論（SDT）與 JD-R 職業倦怠模型區分結構性過載；將古典張力轉譯為 Jeffrey Young 基模與 ACT 10 分鐘價值微行動，並常駐台灣地區危機支持專線（1925 / 1995 / 1980）。",
+    },
+  ];
+
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-6 space-y-3">
+      <section className="rounded-3xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-6 sm:p-7 space-y-3">
         <div className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--accent-brand)]">
           <Compass className="h-4 w-4" />
-          <span>NS-CM v5.0・神經符號計算命理 × 現代實證心理學架構總覽</span>
+          <span>用白話讀懂《活盤實驗室》背後的五大新理論</span>
         </div>
         <h2 className="font-serif text-2xl font-bold text-[var(--text-ink)]">
-          從「靜態宿命查表」邁向「可證偽、可演化、具衝突保留能力的五層推論引擎」
+          既有千年古典的深度，也有現代科學的克制與誠實
         </h2>
-        <p className="text-sm leading-relaxed text-[var(--text-sub)]">
-          傳統命理軟體停留在關鍵字拼接與線性加減分，容易陷入巴納姆效應與系統意見互相抵銷的盲點。《天機玄樞》活盤實驗室將古典十脈轉化為嚴格的結構化先驗與符號圖網路，並以現代心理計量與因果推論持續校準，完整架構分為以下五層：
+        <p className="text-sm leading-relaxed text-[var(--text-sub)] max-w-3xl">
+          我們相信好的命理工具應該讓人「越來越清醒、越有選擇權」，而不是越看越焦慮。下面用最白話的生活比喻，帶你認識活盤實驗室採用的五大核心理論與開源演算法基礎（目前版本：{LAB_ENGINE_VERSION}）。
         </p>
       </section>
 
-      {/* 5-Layer Architecture */}
-      <section className="space-y-3">
-        {[
-          {
-            layer: "L0・精密天文與生時穩健層",
-            formula: "ρ_inv(f) = (1/N) Σ I[f(t_s) = f(t_0)]",
-            desc: "對標 NASA JPL 星曆精度與真太陽時校正，對輸入生時前後 ±Δt 進行區間微擾掃描，量化八字時柱、紫微宮位與占星上升點的邊界穩健度，並支援透過里程碑事件反推定時。",
-          },
-          {
-            layer: "L1・確定性十脈排盤與 ChartFacts 白名單層",
-            formula: "Compute-First, Interpret-Second（嚴格算析分離）",
-            desc: "所有八字、紫微、西洋占星、奇門、六爻、梅花、人類圖、卡巴拉、七政四餘與塔羅均由純確定性引擎計算並輸出結構化事實白名單，徹底阻斷語言模型憑空捏造星盤。",
-          },
-          {
-            layer: "L2・神經符號推理核心（Stratified Datalog × Annotated Temporal Graph）",
-            formula: "I_{t+1}(v) = F_agg(I_t(v), { φ_e(I_t(u), w_e(t)) })",
-            desc: "以分層非單調規則處理八字「成格 → 格局之病 → 救應」與四層用神裁決（調候／扶抑／格局／通關）；以廣義註解有向圖追蹤紫微十二宮飛星四化多跳連鎖（忌轉忌、祿轉祿）並輸出 ProvenanceTree 證明鏈。",
-          },
-          {
-            layer: "L3・跨十脈融合與現代實證心理校準層",
-            formula: "K = Σ_{A∩B=∅} m_1(A) m_2(B)  |  θ_post = ConjugateBayesian(θ_prior, IRT/CAT)",
-            desc: "以 Dempster-Shafer 證據理論保留東西十脈的結構性分歧（Conflict Mass K）；整合先驗初始化 IRT/CAT、HEXACO 誠實－謙遜、Schwartz 價值觀失配度、ECR-R 依附風格、Cosinor 節律擬合與個人心理網路樞紐節點。",
-          },
-          {
-            layer: "L4・因果決策轉譯、ACT 微行動與安全護欄層",
-            formula: "ATE = E[Y | do(Guardrail)] - E[Y | do(Impulse)]",
-            desc: "將古典張力格局轉譯為 Jeffrey Young 早期適應不良基模與 ACT 10 分鐘價值微行動；搭配 SCM 反事實沙盤與 DoWhy 敏感度反駁，並內建 SDT × JD-R 倦怠早期預警與台灣地區危機支持安全路由（1925／1995／1980）。",
-          },
-        ].map((item) => (
+      <section className="space-y-4">
+        {pillars.map((p) => (
           <div
-            key={item.layer}
-            className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-4 sm:p-5 space-y-2"
+            key={p.badge}
+            className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-3"
           >
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
-              <h3 className="font-serif text-base font-bold text-[var(--text-ink)]">
-                {item.layer}
+            <div className="space-y-1">
+              <span className="inline-block text-[11px] font-semibold text-[var(--accent-brand)]">
+                {p.badge}
+              </span>
+              <h3 className="font-serif text-lg font-bold text-[var(--text-ink)]">
+                {p.humanTitle}
               </h3>
-              <code className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-black/5 text-[var(--accent-brand)]">
-                {item.formula}
-              </code>
             </div>
-            <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-sub)]">
-              {item.desc}
-            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs leading-relaxed">
+              <div className="rounded-xl bg-white/70 border border-[var(--border-ink)]/50 p-3.5 space-y-1">
+                <div className="font-bold text-[var(--accent-brand)]">💬 生活比喻</div>
+                <p className="text-[var(--text-ink)]">{p.metaphor}</p>
+              </div>
+              <div className="rounded-xl bg-white/70 border border-[var(--border-ink)]/50 p-3.5 space-y-1">
+                <div className="font-bold text-[#8a6620]">🔍 解決什麼痛點</div>
+                <p className="text-[var(--text-sub)]">{p.problem}</p>
+              </div>
+              <div className="rounded-xl bg-white/70 border border-[var(--border-ink)]/50 p-3.5 space-y-1">
+                <div className="font-bold text-[var(--text-ink)]">⚙️ 背後演算法與理論</div>
+                <p className="text-[var(--text-sub)]">{p.science}</p>
+              </div>
+            </div>
           </div>
         ))}
       </section>
 
-      {/* Open-Source Research Foundations & License Compliance */}
-      <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
-        <div className="space-y-1">
-          <h3 className="font-serif text-lg font-bold text-[var(--text-ink)]">
-            學術與開源演算法標竿（Clean-Room MIT 獨立實作）
-          </h3>
-          <p className="text-xs text-[var(--text-sub)] leading-relaxed">
-            本實驗室嚴格遵守開源授權邊界：針對 AGPL 授權的學術套件（如 EGAnet、Kerykeion）僅參考公開論文與數學原理，所有程式碼均以 TypeScript 在專案內部獨立撰寫，確保未來 Web 與行動端商業發行零授權風險。
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-          {[
-            {
-              group: "計算命理與星曆標竿",
-              items:
-                "bazi-pro（四層用神／格局之病）、xuziping-bazi（算析分離）、iztro / ziwei-iztro-mcp（紫微飛星四化）、celestine & bodygraph-api（JPL 精度與生時微擾掃描）、ZhouYiLab（多術數契約回歸）",
-            },
-            {
-              group: "神經符號與因果推論標竿",
-              items:
-                "PyReason（廣義註解時序圖邏輯）、LemmaLog（分層 Datalog 溯源證明）、DoWhy（反事實因果反駁敏感度）、MAPIE（共形預測不確定性區間）、Dempster-Shafer 衝突保留融合",
-            },
-            {
-              group: "現代實證心理計量標竿",
-              items:
-                "IPIP-NEO / BigFive-Open（大五人格）、psyche-public（HEXACO-200 × ECR-R × ERQ）、Schwartz 基本人類價值觀、catsim / EduCAT（IRT 自適應測驗）、CircadiPy（Cosinor 節律擬合）",
-            },
-            {
-              group: "心理網路、正向心理與安全協議",
-              items:
-                "EGAnet / CLPN（心理網路中心性概念）、Wildertrek 44 人格模型圖譜、SDT × PERMA × Maslach JD-R 倦怠診斷、opengnothia（Schema Therapy + ACT）、mental-wellness-prompts（地區危機介入護欄）",
-            },
-          ].map((box) => (
-            <div
-              key={box.group}
-              className="rounded-xl border border-[var(--border-ink)]/70 bg-white/55 p-3.5 space-y-1"
-            >
-              <div className="font-semibold text-[var(--accent-brand)]">{box.group}</div>
-              <p className="text-[var(--text-sub)] leading-relaxed">{box.items}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="pt-2">
+      <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-3">
+        <h3 className="font-serif text-base font-bold text-[var(--text-ink)]">
+          開源學術標竿與 Clean-Room 獨立研發聲明
+        </h3>
+        <p className="text-xs leading-relaxed text-[var(--text-sub)]">
+          本實驗室廣泛汲取國際開源社群的理論精髓——包含神經符號推理（PyReason、LemmaLog）、高精度星曆與術數工程（celestine、bodygraph-api、bazi-pro、iztro、ZhouYiLab）、實證心理計量（IPIP-NEO、HEXACO、Schwartz Values、catsim、CircadiPy、DoWhy、SDT/JD-R、Schema/ACT）。針對具 AGPL 授權的學術專案（如 EGAnet、Kerykeion），我們嚴格僅參考公開數學原理並於本專案內部獨立重寫為 MIT TypeScript 演算法。
+        </p>
+        <div className="pt-1">
           <button
             type="button"
             onClick={onEnterLab}
-            className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-[#f8f5ee] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-[#f8f5ee] cursor-pointer"
             style={{ backgroundColor: "var(--accent-brand)" }}
           >
-            <span>切換回互動沙盤驗證上述演算法</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            <span>馬上體驗互動活盤工具</span>
+            <ArrowRight className="h-4 w-4" />
           </button>
         </div>
       </section>
