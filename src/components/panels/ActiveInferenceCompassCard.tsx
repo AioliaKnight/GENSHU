@@ -41,17 +41,17 @@ export function ActiveInferenceCompassCard({
   );
 
   return (
-    <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
+    <section className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <Compass className="h-4 w-4" />
             <span>NS-CM v7.0・主動推論行動配比 × 反事實因果檢驗</span>
           </div>
-          <h3 className="font-serif text-xl font-bold text-[var(--text-ink)]">
+          <h3 className="font-serif text-xl font-bold text-[var(--text-main)]">
             {compass.postureTitle}
           </h3>
-          <p className="text-xs sm:text-sm text-[var(--text-sub)] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
             {compass.plainRationale}
           </p>
         </div>
@@ -61,7 +61,7 @@ export function ActiveInferenceCompassCard({
       </div>
 
       {/* Epistemic vs. Pragmatic Split Bar */}
-      <div className="rounded-2xl border border-[var(--border-ink)]/70 bg-white/75 p-4 space-y-2.5">
+      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-2.5">
         <div className="flex items-center justify-between text-xs font-semibold">
           <span className="text-[var(--accent-brand)]">
             探索試錯（Epistemic） {compass.epistemicPct}%
@@ -70,7 +70,7 @@ export function ActiveInferenceCompassCard({
             收割複利（Pragmatic） {compass.pragmaticPct}%
           </span>
         </div>
-        <div className="h-3 rounded-full overflow-hidden flex bg-black/8">
+        <div className="h-3 rounded-full overflow-hidden flex bg-[var(--bg-track)]">
           <div
             className="h-full transition-all"
             style={{
@@ -92,17 +92,17 @@ export function ActiveInferenceCompassCard({
               🔎 探索配額建議（降低不確定度）
             </div>
             {compass.epistemicActions.map((a, idx) => (
-              <p key={idx} className="text-[var(--text-sub)] leading-relaxed">
+              <p key={idx} className="text-[var(--text-muted)] leading-relaxed">
                 • {a}
               </p>
             ))}
           </div>
           <div className="rounded-xl bg-[var(--accent-gold)]/8 border border-[var(--accent-gold)]/25 p-3 space-y-1">
-            <div className="font-bold text-[var(--text-ink)]">
+            <div className="font-bold text-[var(--text-main)]">
               🎯 收割配額建議（放大既有優勢）
             </div>
             {compass.pragmaticActions.map((a, idx) => (
-              <p key={idx} className="text-[var(--text-sub)] leading-relaxed">
+              <p key={idx} className="text-[var(--text-muted)] leading-relaxed">
                 • {a}
               </p>
             ))}
@@ -111,9 +111,9 @@ export function ActiveInferenceCompassCard({
       </div>
 
       {/* Counterfactual Causal Decomposition & Placebo Refutation */}
-      <div className="rounded-2xl border border-[var(--border-ink)]/70 bg-white/75 p-4 space-y-3">
+      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="text-xs font-bold text-[var(--text-ink)]">
+          <div className="text-xs font-bold text-[var(--text-main)]">
             反事實因果拆解：環境順逆風 vs. 自身行動槓桿
           </div>
           <span
@@ -124,7 +124,7 @@ export function ActiveInferenceCompassCard({
                 : "rgba(185, 65, 55, 0.12)",
               color: compass.causalDecomposition.placeboPassed
                 ? "var(--accent-brand)"
-                : "#a6362c",
+                : "var(--accent-cinnabar)",
             }}
           >
             {compass.causalDecomposition.placeboPassed ? (
@@ -137,9 +137,9 @@ export function ActiveInferenceCompassCard({
         </div>
 
         <div className="grid grid-cols-2 gap-3 text-xs">
-          <div className="rounded-xl bg-black/[0.03] px-3 py-2.5">
-            <div className="text-[11px] text-[var(--text-sub)]">流年大環境權重（Confounder）</div>
-            <div className="font-mono text-lg font-bold text-[var(--text-ink)]">
+          <div className="rounded-xl bg-[var(--bg-reading-well)] px-3 py-2.5">
+            <div className="text-[11px] text-[var(--text-muted)]">流年大環境權重（Confounder）</div>
+            <div className="font-mono text-lg font-bold text-[var(--text-main)]">
               {compass.causalDecomposition.environmentTailwindPct}%
             </div>
           </div>
@@ -151,10 +151,10 @@ export function ActiveInferenceCompassCard({
           </div>
         </div>
 
-        <p className="text-xs text-[var(--text-ink)] leading-relaxed">
+        <p className="text-xs text-[var(--text-main)] leading-relaxed">
           {compass.causalDecomposition.honestVerdict}
         </p>
-        <p className="text-[11px] text-[var(--text-sub)] leading-relaxed">
+        <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
           ⚡ <strong>翻轉臨界點：</strong>
           {compass.causalDecomposition.flipThresholdNote}
         </p>
@@ -165,7 +165,7 @@ export function ActiveInferenceCompassCard({
         <button
           type="button"
           onClick={() => setShowProvenance((v) => !v)}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-sub)] hover:text-[var(--text-ink)] cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
         >
           {showProvenance ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
           <span>檢視本次推演的規則溯源編號（Provenance Tags · {compass.provenanceTags.length} 項）</span>
@@ -175,13 +175,13 @@ export function ActiveInferenceCompassCard({
             {compass.provenanceTags.map((tag) => (
               <div
                 key={tag.code}
-                className="rounded-xl border border-[var(--border-ink)]/60 bg-white/70 p-3 space-y-1 text-[11px]"
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3 space-y-1 text-[11px]"
               >
                 <div className="flex items-center justify-between gap-1">
                   <span className="font-mono font-bold text-[var(--accent-brand)]">{tag.code}</span>
-                  <span className="text-[var(--text-sub)]">{tag.system}</span>
+                  <span className="text-[var(--text-muted)]">{tag.system}</span>
                 </div>
-                <p className="text-[var(--text-ink)] leading-relaxed">{tag.summary}</p>
+                <p className="text-[var(--text-main)] leading-relaxed">{tag.summary}</p>
               </div>
             ))}
           </div>

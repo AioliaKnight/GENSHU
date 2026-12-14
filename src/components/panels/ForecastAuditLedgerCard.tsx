@@ -87,17 +87,17 @@ export function ForecastAuditLedgerCard({
   const displayItems = currentBatch ? currentBatch.items : previewItems;
 
   return (
-    <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
+    <section className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <ClipboardCheck className="h-4 w-4" />
             <span>NS-CM v7.0・凍結預言驗證帳本（可證偽 Brier Score 盲測）</span>
           </div>
-          <h3 className="font-serif text-lg sm:text-xl font-bold text-[var(--text-ink)]">
+          <h3 className="font-serif text-lg sm:text-xl font-bold text-[var(--text-main)]">
             先封存預測、月底再打分：用科學數據檢驗模型對你有多準
           </h3>
-          <p className="text-xs text-[var(--text-sub)] leading-relaxed">
+          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
             避免「事後諸葛」與巴納姆效應：點下封存後，系統會替 {monthKey} 的 3 條具體趨勢預測壓上時間戳指紋；月底回來回填真實結果，即自動算出 Brier 校準準確度。
           </p>
         </div>
@@ -106,7 +106,7 @@ export function ForecastAuditLedgerCard({
           <button
             type="button"
             onClick={handleFreezeCurrentMonth}
-            className="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold text-[#f8f5ee] cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold text-[var(--btn-primary-text)] cursor-pointer shrink-0"
             style={{ backgroundColor: "var(--accent-brand)" }}
           >
             <Lock className="h-3.5 w-3.5" />
@@ -123,21 +123,21 @@ export function ForecastAuditLedgerCard({
       </div>
 
       {/* Brier Calibration Summary Bar */}
-      <div className="rounded-xl border border-[var(--border-ink)]/65 bg-white/75 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="space-y-0.5">
-          <div className="font-bold text-[var(--text-ink)]">{calibration.calibrationLabel}</div>
-          <p className="text-[var(--text-sub)]">{calibration.plainExplanation}</p>
+          <div className="font-bold text-[var(--text-main)]">{calibration.calibrationLabel}</div>
+          <p className="text-[var(--text-muted)]">{calibration.plainExplanation}</p>
         </div>
         <div className="flex items-center gap-3 shrink-0 font-mono">
           <div className="text-right">
-            <div className="text-[10px] text-[var(--text-sub)]">Brier 誤差</div>
+            <div className="text-[10px] text-[var(--text-muted)]">Brier 誤差</div>
             <div className="text-sm font-bold text-[var(--accent-brand)]">
               {calibration.brierScore !== null ? calibration.brierScore.toFixed(3) : "—"}
             </div>
           </div>
           <div className="text-right">
-            <div className="text-[10px] text-[var(--text-sub)]">勝過隨機增益</div>
-            <div className="text-sm font-bold text-[var(--text-ink)]">
+            <div className="text-[10px] text-[var(--text-muted)]">勝過隨機增益</div>
+            <div className="text-sm font-bold text-[var(--text-main)]">
               {calibration.brierSkillScorePct !== null
                 ? `${calibration.brierSkillScorePct >= 0 ? "+" : ""}${calibration.brierSkillScorePct}%`
                 : "—"}
@@ -151,7 +151,7 @@ export function ForecastAuditLedgerCard({
         {displayItems.map((item) => (
           <div
             key={item.id}
-            className="rounded-2xl border border-[var(--border-ink)]/70 bg-white/80 p-4 flex flex-col justify-between gap-3"
+            className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 flex flex-col justify-between gap-3"
           >
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2 text-[11px]">
@@ -162,18 +162,18 @@ export function ForecastAuditLedgerCard({
                   預測機率 {Math.round(item.predictedProb * 100)}%
                 </span>
               </div>
-              <div className="font-serif text-sm font-bold text-[var(--text-ink)]">
+              <div className="font-serif text-sm font-bold text-[var(--text-main)]">
                 {item.domainLabel}
               </div>
-              <p className="text-xs text-[var(--text-ink)] leading-relaxed">{item.statement}</p>
-              <p className="text-[11px] text-[var(--text-sub)] leading-relaxed">
+              <p className="text-xs text-[var(--text-main)] leading-relaxed">{item.statement}</p>
+              <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
                 {item.observableCue}
               </p>
             </div>
 
             {currentBatch ? (
-              <div className="pt-2 border-t border-[var(--border-ink)]/40 space-y-1.5">
-                <div className="text-[11px] font-medium text-[var(--text-sub)] flex items-center justify-between">
+              <div className="pt-2 border-t border-[var(--border-subtle)] space-y-1.5">
+                <div className="text-[11px] font-medium text-[var(--text-muted)] flex items-center justify-between">
                   <span>實際結果回填：</span>
                   {item.outcome !== null && (
                     <span className="inline-flex items-center gap-1 text-[var(--accent-brand)] font-semibold">
@@ -196,8 +196,8 @@ export function ForecastAuditLedgerCard({
                         backgroundColor:
                           item.outcome === opt.val ? "var(--accent-brand)" : "transparent",
                         borderColor:
-                          item.outcome === opt.val ? "var(--accent-brand)" : "var(--border-ink)",
-                        color: item.outcome === opt.val ? "#f8f5ee" : "var(--text-ink)",
+                          item.outcome === opt.val ? "var(--accent-brand)" : "var(--border-strong)",
+                        color: item.outcome === opt.val ? "var(--btn-primary-text)" : "var(--text-main)",
                       }}
                     >
                       {opt.label}
@@ -206,7 +206,7 @@ export function ForecastAuditLedgerCard({
                 </div>
               </div>
             ) : (
-              <div className="pt-2 border-t border-[var(--border-ink)]/40 text-[11px] text-[var(--text-sub)]">
+              <div className="pt-2 border-t border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)]">
                 封存後即可於月底回來回填實際結果
               </div>
             )}

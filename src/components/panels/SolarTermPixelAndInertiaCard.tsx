@@ -48,13 +48,13 @@ export function SolarTermPixelAndInertiaCard() {
   return (
     <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
       {/* Left: 28-Day Solar-Term Year in Pixels */}
-      <div className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 space-y-3.5">
+      <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 space-y-3.5">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <CalendarDays className="h-4 w-4" />
             <span>二十四節氣 × 近 28 天能量像素牆（Year in Pixels）</span>
           </div>
-          <p className="text-xs text-[var(--text-sub)] leading-relaxed">
+          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
             每天完成上方 15 秒微校準，方格就會自動上色；標有金邊的日期為節氣交界，幫你一眼看出自己在哪些節氣最有精力。
           </p>
         </div>
@@ -74,7 +74,7 @@ export function SolarTermPixelAndInertiaCard() {
                 style={{
                   backgroundColor: colorStyle,
                   borderColor: cell.solarTermTag ? "#b69256" : "rgba(0,0,0,0.06)",
-                  color: cell.score && cell.score >= 4 ? "#f8f5ee" : "var(--text-ink)",
+                  color: cell.score && cell.score >= 4 ? "var(--btn-primary-text)" : "var(--text-main)",
                 }}
               >
                 <div className="text-[10px] font-mono leading-tight">{cell.dayLabel}</div>
@@ -86,7 +86,7 @@ export function SolarTermPixelAndInertiaCard() {
           })}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[10px] text-[var(--text-sub)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[10px] text-[var(--text-muted)]">
           <div className="flex flex-wrap gap-2">
             {[1, 2, 3, 4, 5].map((lv) => (
               <span key={lv} className="inline-flex items-center gap-1">
@@ -98,12 +98,12 @@ export function SolarTermPixelAndInertiaCard() {
               </span>
             ))}
           </div>
-          <span className="text-[#8a6620] font-medium">金框＝二十四節氣</span>
+          <span className="text-[var(--accent-gold)] font-medium">金框＝二十四節氣</span>
         </div>
       </div>
 
       {/* Right: Continuous-Time Carryover Inertia & EMA Quality Control */}
-      <div className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 space-y-3.5">
+      <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 space-y-3.5">
         <div className="flex items-center justify-between gap-2">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <Activity className="h-4 w-4" />
@@ -115,35 +115,35 @@ export function SolarTermPixelAndInertiaCard() {
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-xl border border-[var(--border-ink)]/65 bg-white/75 p-3.5">
-            <div className="text-[11px] text-[var(--text-sub)]">低潮回彈半衰期</div>
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3.5">
+            <div className="text-[11px] text-[var(--text-muted)]">低潮回彈半衰期</div>
             <div className="font-serif text-2xl font-bold text-[var(--accent-brand)] mt-0.5">
               {dynamics.recoveryHalfLifeDays} 天
             </div>
-            <div className="text-[11px] text-[var(--text-sub)] mt-0.5">
+            <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
               跨日延續係數 φ = {dynamics.dailyCarryoverPhi}
             </div>
           </div>
-          <div className="rounded-xl border border-[var(--border-ink)]/65 bg-white/75 p-3.5">
-            <div className="text-[11px] text-[var(--text-sub)]">正式校準樣本數</div>
-            <div className="font-serif text-2xl font-bold text-[var(--text-ink)] mt-0.5">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3.5">
+            <div className="text-[11px] text-[var(--text-muted)]">正式校準樣本數</div>
+            <div className="font-serif text-2xl font-bold text-[var(--text-main)] mt-0.5">
               {dynamics.qc.validDailyCount} 天
             </div>
-            <div className="text-[11px] text-[var(--text-sub)] mt-0.5">
+            <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
               已隔離練習樣本：{dynamics.qc.practiceCount} 筆
             </div>
           </div>
         </div>
 
-        <div className="rounded-xl bg-white/70 border border-[var(--border-ink)]/60 p-3.5 space-y-1 text-xs">
-          <div className="font-bold text-[var(--text-ink)]">{dynamics.inertiaLabel}</div>
-          <p className="text-[var(--text-sub)] leading-relaxed">{dynamics.inertiaGuidance}</p>
+        <div className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-3.5 space-y-1 text-xs">
+          <div className="font-bold text-[var(--text-main)]">{dynamics.inertiaLabel}</div>
+          <p className="text-[var(--text-muted)] leading-relaxed">{dynamics.inertiaGuidance}</p>
         </div>
 
-        <div className="flex items-start gap-2 rounded-xl bg-black/[0.025] px-3.5 py-2.5 text-[11px] text-[var(--text-sub)] leading-relaxed">
+        <div className="flex items-start gap-2 rounded-xl bg-[var(--bg-reading-well)] px-3.5 py-2.5 text-[11px] text-[var(--text-muted)] leading-relaxed">
           <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent-brand)] shrink-0 mt-0.5" />
           <span>
-            <strong className="text-[var(--text-ink)]">史丹佛等級 EMA 防雜訊品管：</strong>
+            <strong className="text-[var(--text-main)]">史丹佛等級 EMA 防雜訊品管：</strong>
             {dynamics.qc.summary}
           </span>
         </div>

@@ -183,19 +183,12 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
       : entries.some((e) => e.dateKey === `${todayKey}_p${practiceOffset}`);
 
   return (
-    <section
-      className="rounded-3xl border p-5 sm:p-6 space-y-4"
-      style={{
-        background:
-          "linear-gradient(145deg, rgba(249, 245, 237, 0.96), rgba(60, 110, 103, 0.06))",
-        borderColor: "rgba(60, 110, 103, 0.35)",
-      }}
-    >
+    <section className="antique-frame rounded-2xl p-5 sm:p-6 space-y-4">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-brand)] text-[#f8f5ee] px-2.5 py-0.5 text-[11px] font-semibold">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-brand)] text-[var(--btn-primary-text)] px-2.5 py-0.5 text-[11px] font-semibold">
               <Sparkles className="h-3 w-3" />
               每日 15 秒微校準・21 天不重複
             </span>
@@ -204,14 +197,14 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
               已累積 {precision.totalAnswered} 題・精準度 {precision.precisionPct}%
             </span>
           </div>
-          <h3 className="font-serif text-lg sm:text-xl font-bold text-[var(--text-ink)]">
+          <h3 className="font-serif text-lg sm:text-xl font-bold text-[var(--text-main)]">
             每天只花 15 秒答一題不同的小問題，讓活盤越用越懂你
           </h3>
         </div>
         <button
           type="button"
           onClick={() => setPracticeOffset((n) => n + 1)}
-          className="inline-flex items-center gap-1.5 self-start sm:self-center rounded-xl border border-[var(--border-ink)] bg-white/75 px-3 py-1.5 text-xs font-medium text-[var(--text-ink)] hover:bg-white transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 self-start sm:self-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-main)] hover:bg-[var(--bg-card)] transition cursor-pointer"
         >
           <RefreshCw className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
           <span>搶先試答下一題</span>
@@ -219,7 +212,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
       </div>
 
       {/* Question Card */}
-      <div className="rounded-2xl border border-[var(--border-ink)]/80 bg-white/85 p-4 sm:p-5 space-y-3.5">
+      <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="font-semibold text-[var(--accent-brand)]">
@@ -229,13 +222,13 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
               {adaptiveSelection.ruleCode} · 預估降噪 -{adaptiveSelection.uncertaintyReductionPct}%
             </span>
           </div>
-          <span className="text-[var(--text-sub)]">{activeQuestion.whyItHelps}</span>
+          <span className="text-[var(--text-muted)]">{activeQuestion.whyItHelps}</span>
         </div>
-        <div className="text-[11px] text-[var(--text-sub)] bg-black/[0.025] rounded-lg px-2.5 py-1.5">
+        <div className="text-[11px] text-[var(--text-muted)] bg-[var(--bg-reading-well)] rounded-lg px-2.5 py-1.5">
           🎯 {adaptiveSelection.selectionReason}
         </div>
 
-        <p className="font-serif text-base sm:text-lg font-bold text-[var(--text-ink)] leading-snug">
+        <p className="font-serif text-base sm:text-lg font-bold text-[var(--text-main)] leading-snug">
           「{activeQuestion.prompt}」
         </p>
 
@@ -251,9 +244,9 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
                   onClick={() => handleAnswer(val)}
                   className="rounded-xl border py-2.5 text-sm font-bold transition cursor-pointer"
                   style={{
-                    backgroundColor: selected ? "var(--accent-brand)" : "var(--bg-paper-elevated)",
-                    borderColor: selected ? "var(--accent-brand)" : "var(--border-ink)",
-                    color: selected ? "#f8f5ee" : "var(--text-ink)",
+                    backgroundColor: selected ? "var(--accent-brand)" : "var(--bg-card-elevated)",
+                    borderColor: selected ? "var(--accent-brand)" : "var(--border-strong)",
+                    color: selected ? "var(--btn-primary-text)" : "var(--text-main)",
                   }}
                 >
                   {val}
@@ -261,7 +254,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
               );
             })}
           </div>
-          <div className="flex justify-between text-[11px] text-[var(--text-sub)] px-0.5">
+          <div className="flex justify-between text-[11px] text-[var(--text-muted)] px-0.5">
             <span>1・{activeQuestion.lowAnchor}</span>
             <span>5・{activeQuestion.highAnchor}</span>
           </div>
@@ -279,9 +272,9 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
       </div>
 
       {/* Precision Curve */}
-      <div className="rounded-2xl border border-[var(--border-ink)]/65 bg-white/65 p-4 space-y-2">
+      <div className="rounded-2xl border border-[var(--border-subtle)] bg-white/65 p-4 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-ink)]">
+          <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-main)]">
             <TrendingUp className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
             演算法精準度進化進度：{precision.tierLabel}
           </span>
@@ -289,7 +282,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
             {precision.precisionPct}% / 94%
           </span>
         </div>
-        <div className="h-2 rounded-full bg-black/8 overflow-hidden">
+        <div className="h-2 rounded-full bg-[var(--bg-track)] overflow-hidden">
           <div
             className="h-full rounded-full transition-all duration-500"
             style={{
@@ -298,7 +291,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
             }}
           />
         </div>
-        <div className="grid grid-cols-3 text-[11px] text-[var(--text-sub)] pt-0.5">
+        <div className="grid grid-cols-3 text-[11px] text-[var(--text-muted)] pt-0.5">
           <span>Day 1・先天底稿 (58%)</span>
           <span className="text-center">Day 7・解鎖個人波峰 (76%)</span>
           <span className="text-right">Day 21・高精準活盤 (92%+)</span>
@@ -307,19 +300,19 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
 
       {/* PWA Daily Notification Control */}
       {!compact && (
-        <div className="rounded-2xl border border-[var(--border-ink)]/70 bg-white/75 p-4 space-y-3">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div className="flex items-start gap-2.5">
               {reminder.enabled && permStatus === "granted" ? (
                 <BellRing className="h-4 w-4 text-[var(--accent-brand)] shrink-0 mt-0.5" />
               ) : (
-                <Bell className="h-4 w-4 text-[var(--text-sub)] shrink-0 mt-0.5" />
+                <Bell className="h-4 w-4 text-[var(--text-muted)] shrink-0 mt-0.5" />
               )}
               <div className="space-y-0.5">
-                <div className="text-xs font-bold text-[var(--text-ink)]">
+                <div className="text-xs font-bold text-[var(--text-main)]">
                   PWA 每日一題溫柔提醒（純本機通知・零雲端追蹤）
                 </div>
-                <p className="text-[11px] text-[var(--text-sub)] leading-relaxed">
+                <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
                   設定你最輕鬆的時段，每天提醒你花 15 秒完成今日輪替校準。iPhone 請先於 Safari 點分享 →「加入主畫面」以 PWA 開啟即可接收通知。
                 </p>
               </div>
@@ -331,7 +324,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
                 aria-label="每日提醒時間"
                 value={reminder.reminderTime}
                 onChange={(e) => handleTimeChange(e.target.value)}
-                className="rounded-xl border border-[var(--border-ink)] bg-white px-2.5 py-1.5 text-xs font-mono text-[var(--text-ink)]"
+                className="rounded-xl border border-[var(--border-strong)] bg-white px-2.5 py-1.5 text-xs font-mono text-[var(--text-main)]"
               />
               <button
                 type="button"
@@ -345,7 +338,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
                   color:
                     reminder.enabled && permStatus === "granted"
                       ? "var(--accent-brand)"
-                      : "#f8f5ee",
+                      : "var(--btn-primary-text)",
                 }}
               >
                 {reminder.enabled && permStatus === "granted" ? (
@@ -363,7 +356,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
               <button
                 type="button"
                 onClick={handleTestNotification}
-                className="rounded-xl border border-[var(--border-ink)] px-3 py-1.5 text-xs font-medium text-[var(--text-ink)] hover:bg-black/5 transition cursor-pointer"
+                className="rounded-xl border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium text-[var(--text-main)] hover:bg-[var(--bg-track)] transition cursor-pointer"
               >
                 發送測試通知
               </button>

@@ -41,24 +41,24 @@ export function LifeLineOverlayCard({
     .join(" ");
 
   return (
-    <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
+    <section className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <TrendingUp className="h-4 w-4" />
             <span>新創互動・手繪人生起伏曲線 × 十年大運疊合圖（Life-Graph）</span>
           </div>
-          <h3 className="font-serif text-xl font-bold text-[var(--text-ink)]">
+          <h3 className="font-serif text-xl font-bold text-[var(--text-main)]">
             拉動下方年齡滑桿畫出你「真實感受到的人生起伏」，對照古典大運準不準
           </h3>
         </div>
         <div className="shrink-0 rounded-2xl border border-[var(--accent-brand)]/35 bg-[var(--accent-brand)]/8 px-3.5 py-2 text-right">
-          <div className="text-[10px] font-semibold text-[var(--text-sub)]">
+          <div className="text-[10px] font-semibold text-[var(--text-muted)]">
             主觀人生 × 古典大運同步度
           </div>
           <div className="font-serif text-xl font-bold text-[var(--accent-brand)]">
             {overlay.syncPct}%
-            <span className="ml-1.5 text-xs font-mono font-medium text-[var(--text-sub)]">
+            <span className="ml-1.5 text-xs font-mono font-medium text-[var(--text-muted)]">
               (r = {overlay.pearsonR})
             </span>
           </div>
@@ -66,7 +66,7 @@ export function LifeLineOverlayCard({
       </div>
 
       {/* Dual Curve SVG */}
-      <div className="rounded-2xl border border-[var(--border-ink)]/70 bg-white/80 p-3 sm:p-4">
+      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3 sm:p-4">
         <div className="flex flex-wrap items-center justify-end gap-4 text-[11px] pb-2">
           <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--accent-brand)]">
             <span className="inline-block h-0.5 w-4 bg-[var(--accent-brand)]" />
@@ -91,7 +91,7 @@ export function LifeLineOverlayCard({
                 y1={toY(v)}
                 x2={W - padX}
                 y2={toY(v)}
-                stroke="var(--border-ink)"
+                stroke="var(--border-strong)"
                 strokeOpacity={0.25}
                 strokeDasharray={v === 50 ? "4 3" : undefined}
               />
@@ -100,7 +100,7 @@ export function LifeLineOverlayCard({
                 y={toY(v) + 3}
                 textAnchor="end"
                 fontSize="10"
-                fill="var(--text-sub)"
+                fill="var(--text-muted)"
               >
                 {v}
               </text>
@@ -147,7 +147,7 @@ export function LifeLineOverlayCard({
                 textAnchor="middle"
                 fontSize="10.5"
                 fontWeight="600"
-                fill="var(--text-ink)"
+                fill="var(--text-main)"
               >
                 {pt.label}
               </text>
@@ -161,10 +161,10 @@ export function LifeLineOverlayCard({
         {overlay.points.map((pt, idx) => (
           <div
             key={ages[idx]}
-            className="rounded-xl border border-[var(--border-ink)]/65 bg-white/70 p-2.5 space-y-1"
+            className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-2.5 space-y-1"
           >
             <div className="flex items-center justify-between text-[11px]">
-              <span className="font-bold text-[var(--text-ink)]">{pt.label}</span>
+              <span className="font-bold text-[var(--text-main)]">{pt.label}</span>
               <span className="font-mono font-bold text-[var(--accent-brand)]">
                 {pt.subjectiveScore}
               </span>
@@ -183,7 +183,7 @@ export function LifeLineOverlayCard({
               }
               className="w-full accent-[var(--accent-brand)]"
             />
-            <div className="text-[10px] text-[var(--text-sub)] truncate">
+            <div className="text-[10px] text-[var(--text-muted)] truncate">
               {pt.daYunLabel}（{pt.classicalScore}分）
             </div>
           </div>
@@ -196,8 +196,8 @@ export function LifeLineOverlayCard({
           <Sparkles className="h-3.5 w-3.5" />
           <span>{overlay.verdictTitle}</span>
         </div>
-        <p className="text-[var(--text-ink)] leading-relaxed">{overlay.verdictSummary}</p>
-        <div className="flex flex-wrap gap-3 pt-1 text-[11px] text-[var(--text-sub)]">
+        <p className="text-[var(--text-main)] leading-relaxed">{overlay.verdictSummary}</p>
+        <div className="flex flex-wrap gap-3 pt-1 text-[11px] text-[var(--text-muted)]">
           <span>
             🏆 <strong>跑贏命盤高光點：</strong>
             {overlay.outperformChapter.label}（主觀 {overlay.outperformChapter.subjectiveScore} vs.
