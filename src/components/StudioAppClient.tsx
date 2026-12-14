@@ -104,10 +104,6 @@ const RunesPanel = dynamic(
   () => import("@/components/panels/RunesPanel").then((m) => m.RunesPanel),
   { loading: () => <PanelLoadingSkeleton /> }
 );
-const LiuYaoPanel = dynamic(
-  () => import("@/components/panels/LiuYaoPanel").then((m) => m.LiuYaoPanel),
-  { loading: () => <PanelLoadingSkeleton /> }
-);
 const IchingBaguaStudioPage = dynamic(
   () => import("@/components/panels/IchingBaguaStudioPage").then((m) => m.IchingBaguaStudioPage),
   { loading: () => <PanelLoadingSkeleton /> }
@@ -1260,24 +1256,13 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   resetKey={`${activeTab}:${analysis?.meta?.targetYear ?? ""}:${form.name}`}
                   onFallbackAction={activeTab !== "overview" ? () => handleNavigate("overview") : undefined}
                 >
-              {activeTab === "iching" ? (
+              {activeTab === "iching" || activeTab === "liuyao" ? (
                 <IchingBaguaStudioPage
-                  onOpenLiuyao={() => handleNavigate("liuyao")}
-                  onSendToLiuyao={(coinSums, question) => {
-                    setPendingLiuyaoCast({ coinSums, question });
-                    handleNavigate("liuyao");
-                  }}
+                  initialTab={activeTab === "liuyao" ? "liuyao" : "bagua"}
                   pendingInspect={pendingIchingInspect}
                   onConsumeInspect={() => setPendingIchingInspect(null)}
-                />
-              ) : activeTab === "liuyao" ? (
-                <LiuYaoPanel
-                  pendingCast={pendingLiuyaoCast}
-                  onConsumePendingCast={() => setPendingLiuyaoCast(null)}
-                  onOpenIching={(binary, movingLines, openModal) => {
-                    setPendingIchingInspect({ binary, movingLines, openModal });
-                    handleNavigate("iching");
-                  }}
+                  pendingLiuyaoCast={pendingLiuyaoCast}
+                  onConsumePendingLiuyaoCast={() => setPendingLiuyaoCast(null)}
                 />
               ) : activeTab === "tarot" ? (
                 <TarotPanel

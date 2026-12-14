@@ -39,10 +39,12 @@ import {
   type BaguaArrangement,
 } from "@/components/panels/iching/BaguaCompassSvg";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
+import { LiuYaoPanel, type LiuYaoHandoffPayload } from "@/components/panels/LiuYaoPanel";
 import {
   ArrowRight,
   BookmarkPlus,
   BookOpen,
+  ChevronDown,
   Coins,
   Compass,
   Grid3X3,
@@ -56,7 +58,47 @@ import {
   Trash2,
 } from "lucide-react";
 
-type IchingStudioTab = "bagua" | "hexagrams" | "meihua";
+export type IchingStudioTab = "liuyao" | "meihua" | "hexagrams" | "bagua";
+
+const ICHING_TAB_GUIDES: Record<
+  IchingStudioTab,
+  {
+    title: string;
+    shortSub: string;
+    bestFor: string;
+    method: string;
+    difference: string;
+  }
+> = {
+  liuyao: {
+    title: "京房六爻・大六壬",
+    shortSub: "問具體事・成敗應期",
+    bestFor: "針對單一明確問題（投資進場、轉職、談判、感情走向）判斷具體成敗與時間點。",
+    method: "以銅錢、數字或時間起卦，排定八宮、世應、六親、六神、月日旺衰與《增刪卜易》16 條實戰法則，並可切換大六壬三傳十二將。",
+    difference: "最偏實戰吉凶與應期精算，不單看卦辭字面，重點在六親生剋與動變力量。",
+  },
+  meihua: {
+    title: "梅花易數・體用",
+    shortSub: "靈感速斷・趨勢轉折",
+    bestFor: "臨時起念、想用靈感數字、字數或當下時間，三秒掌握事件大方向與發展脈絡。",
+    method: "依宋代邵雍心法，將無動爻之卦定為「體（自己）」、含動爻之卦定為「用（外境）」，以五行生剋看初段、中段（互卦）與終局（變卦）。",
+    difference: "起卦最輕快、門檻最低，適合快速掌握趨勢與互動強弱。",
+  },
+  hexagrams: {
+    title: "64 卦全典・變爻",
+    shortSub: "查原典白話・朱熹變爻",
+    bestFor: "查詢特定一卦的古籍原文與白話解析，或把手上已知的六爻線型反查卦象與動爻。",
+    method: "收錄完整 64 卦《卦辭・彖傳・大象傳・雜卦傳》、錯綜互卦四變結構，並內建朱熹多動爻斷法與本機紀錄收藏。",
+    difference: "偏重經典義理研究與深度閱讀，也可一鍵將起出的卦送進「京房六爻」做納甲驗證。",
+  },
+  bagua: {
+    title: "先後天八卦羅盤",
+    shortSub: "基礎意象・手動組卦",
+    bestFor: "從零認識乾兌離震巽坎艮坤八個基本符號，並自由組合上下卦觀察 64 卦如何形成。",
+    method: "提供伏羲先天八卦（自然本體）與文王後天八卦（時空方位）雙模式切換，點選任意兩卦即時對應合成 64 卦。",
+    difference: "屬於易理基礎百科與視覺羅盤，適合打底理解八卦原型與方位屬性。",
+  },
+};
 
 const EL_PILL: Record<BaguaElement, string> = {
   金: "pill-gold",
@@ -185,24 +227,45 @@ const MEIHUA_SAMPLE_QUESTIONS = [
 const MEIHUA_HISTORY_STORAGE_KEY = "mingli_meihua_history_v1";
 
 export interface IchingBaguaStudioPageProps {
+  initialTab?: IchingStudioTab;
   onOpenLiuyao?: () => void;
   onSendToLiuyao?: (coinSums: (6 | 7 | 8 | 9)[], question?: string) => void;
   pendingInspect?: IchingHandoffPayload | null;
   onConsumeInspect?: () => void;
+  pendingLiuyaoCast?: LiuYaoHandoffPayload | null;
+  onConsumePendingLiuyaoCast?: () => void;
 }
 
 export function IchingBaguaStudioPage({
+  initialTab = "liuyao",
   onOpenLiuyao,
   onSendToLiuyao,
   pendingInspect,
   onConsumeInspect,
+  pendingLiuyaoCast,
+  onConsumePendingLiuyaoCast,
 }: IchingBaguaStudioPageProps) {
   const [activeTab, setActiveTabState] = useState<IchingStudioTab>(() =>
-    readUrlSubTab(["bagua", "hexagrams", "meihua"] as const, "bagua")
+    readUrlSubTab(["liuyao", "meihua", "hexagrams", "bagua"] as const, initialTab)
   );
+  const [showMethodCompare, setShowMethodCompare] = useState(false);
+  const [localLiuyaoCast, setLocalLiuyaoCast] = useState<LiuYaoHandoffPayload | null>(null);
+
+  useEffect(() => {
+    if (initialTab === "liuyao") {
+      setActiveTabState("liuyao");
+    }
+  }, [initialTab]);
+
+  useEffect(() => {
+    if (pendingLiuyaoCast && pendingLiuyaoCast.coinSums.length === 6) {
+      setActiveTabState("liuyao");
+    }
+  }, [pendingLiuyaoCast]);
+
   const setActiveTab = (next: IchingStudioTab) => {
     setActiveTabState(next);
-    syncUrlSubTab(next === "bagua" ? null : next);
+    syncUrlSubTab(next === "liuyao" ? null : next);
   };
 
   // Tab 1: Bagua Compass & Interactive Trigram Combiner
@@ -412,13 +475,33 @@ export function IchingBaguaStudioPage({
   };
 
   const handleBridgeToLiuyao = (binary: string, mask: boolean[]) => {
+    const coinSums = [0, 1, 2, 3, 4, 5].map((i) =>
+      binary[i] === "1" ? (mask[i] ? 9 : 7) : mask[i] ? 6 : 8
+    ) as (6 | 7 | 8 | 9)[];
+    const q = recordNote.trim() || `${activeHex.name}・六爻納甲驗證`;
+    setLocalLiuyaoCast({ coinSums, question: q });
+    setActiveTab("liuyao");
     if (onSendToLiuyao) {
-      const coinSums = [0, 1, 2, 3, 4, 5].map((i) =>
-        binary[i] === "1" ? (mask[i] ? 9 : 7) : mask[i] ? 6 : 8
-      ) as (6 | 7 | 8 | 9)[];
-      onSendToLiuyao(coinSums, recordNote.trim() || `${activeHex.name}・六爻納甲驗證`);
-    } else {
-      onOpenLiuyao?.();
+      onSendToLiuyao(coinSums, q);
+    } else if (onOpenLiuyao) {
+      onOpenLiuyao();
+    }
+  };
+
+  const handleOpenHexagramFromLiuyao = (
+    binary: string,
+    movingLines: number[],
+    openModal?: boolean
+  ) => {
+    if (binary.length !== 6) return;
+    const targetHex = getHexagramByBinary(binary);
+    setActiveTab("hexagrams");
+    setSearchQuery("");
+    setSelectedKingWen(targetHex.kingWen);
+    setSixLineSlots(binary.split("") as SixLineSlot[]);
+    setMovingMask([1, 2, 3, 4, 5, 6].map((l) => movingLines.includes(l)));
+    if (openModal) {
+      setHexModalOpen(true);
     }
   };
 
@@ -458,50 +541,54 @@ export function IchingBaguaStudioPage({
 
   return (
     <div className="space-y-5 animate-tab-enter">
-      {/* Song-Edition Studio Masthead */}
+      {/* Unified Zhouyi & Divination Studio Masthead (CIS v7.0) */}
       <section className="antique-frame archival-corner-frame rounded-xl p-4 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]/75">
+        <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]">
           <div className="space-y-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="editorial-eyebrow">02 · ZHOUYI &amp; BAGUA CANON STUDIO</span>
-              <span className="tag-neutral font-serif-editorial text-[10.5px] tracking-[0.14em] px-2 py-0.5 rounded">
-                易經八卦・六十四卦全典
+              <span className="tier-tag-static font-serif-editorial text-[11px] tracking-[0.08em]">
+                周易占卜與六爻專館
+              </span>
+              <span className="text-[11px] text-[var(--text-muted)]">
+                六爻納甲 · 大六壬 · 梅花易數 · 64 卦全典 · 八卦羅盤
               </span>
             </div>
-            <h2 className="font-serif-editorial font-bold text-lg sm:text-xl text-[var(--text-main)]">
-              周易八卦羅盤 × 六十四卦原典 × 梅花易數體用工坊
+            <h2 className="type-heading text-lg sm:text-xl text-[var(--text-main)]">
+              東方易占整合工坊：實戰問事、體用速斷與原典百科
             </h2>
             <p className="text-[12.5px] sm:text-[13px] leading-[1.82] text-[var(--text-secondary)]">
-              整合伏羲先天八卦（體）與文王後天八卦（用）、全 64 卦《卦辭・彖傳・大象傳・雜卦傳》原典白話檢索，以及宋・邵雍《梅花易數》體用生克起卦推演。
+              將「具體事件占卜（京房六爻、大六壬）」、「靈感趨勢速測（梅花易數）」與「經典義理檢索（64 卦全典、先後天八卦）」整合於同一工作台，起卦後可直接在頁內無縫交叉查閱原典與納甲裝卦。
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             <InfoExplainer
               compact
               label="讀易要訣"
-              title="《周易》八卦、六十四卦與梅花易數導覽"
-              summary="《易經》不是宿命預言，而是觀察「時位變化」的東方決策模型：先天八卦明體（自然本源），後天八卦明用（時空方位），六十四卦由上下兩個八卦相重而成。"
+              title="四種東方易占工具的分工與讀法"
+              summary="《周易》與歷代占法皆是觀察「時位變化」的決策參照：問具體成敗進京房六爻或大六壬，問靈感大方向進梅花易數，查卦辭十翼進 64 卦全典，認識基礎意象進八卦羅盤。"
               details={[
-                "看懂一卦的四個層次：本卦（當前處境）、互卦（藏在中間的隱藏過程）、錯卦（陰陽全反的對立視角）、綜卦（上下顛倒的換位思考）。",
-                "梅花易數採「體用生克」：沒有動爻的那一半為「體卦（自己）」、含動爻的那一半為「用卦（外境與事件）」，以五行生克觀初段、中段（互卦）與終局（變卦）。",
+                "京房六爻（納甲實戰派）：針對明確問題排定八宮、世應、六親（官鬼妻財等）、六神與月日旺衰，最適合判斷具體是非成敗與應期時間。",
+                "梅花易數（體用速斷派）：以無動爻為「體（自己）」、含動爻為「用（外境）」，透過五行生剋快速掌握初段、中段（互卦）與終局（變卦）。",
+                "64 卦全典與先後天八卦：提供完整《卦辭・彖傳・大象傳・雜卦傳》白話對照與錯綜互卦結構，適合深入理解局勢背後的決策智慧。",
               ]}
             />
           </div>
         </div>
 
-        {/* 3 Zero-Overlap Studio Tabs */}
+        {/* 4 Intent-Driven Zero-Overlap Studio Tabs */}
         <div
-          className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 p-1 rounded-xl segmented-track text-xs"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-1.5 p-1 rounded-xl segmented-track text-xs"
           role="tablist"
-          aria-label="易經八卦工坊分頁"
+          aria-label="周易占卜與六爻專館分頁"
         >
           {(
             [
-              ["bagua", "先後天八卦羅盤・雙輪組卦", Compass],
-              ["hexagrams", "六十四卦全典籍（卦辭・十翼）", BookOpen],
-              ["meihua", "梅花易數・體用生克起卦", Sparkles],
+              ["liuyao", "京房六爻・大六壬", "問具體事・成敗應期", Coins],
+              ["meihua", "梅花易數・體用", "靈感起卦・快速看勢", Sparkles],
+              ["hexagrams", "64 卦全典・變爻", "原典白話・朱熹變爻", BookOpen],
+              ["bagua", "先後天八卦羅盤", "基礎意象・手動組卦", Compass],
             ] as const
-          ).map(([k, lbl, Icon]) => {
+          ).map(([k, lbl, sub, Icon]) => {
             const active = activeTab === k;
             return (
               <button
@@ -510,19 +597,109 @@ export function IchingBaguaStudioPage({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(k)}
-                className={`min-h-[40px] px-3 py-1.5 rounded-lg font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                className={`min-h-[48px] px-3 py-2 rounded-lg flex flex-col items-start sm:items-center justify-center gap-0.5 cursor-pointer transition-all text-left sm:text-center ${
                   active
                     ? "btn-imperial"
-                    : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]/60"
                 }`}
               >
-                <Icon className="w-3.5 h-3.5 shrink-0" />
-                <span>{lbl}</span>
+                <span className="font-bold inline-flex items-center gap-1.5 leading-tight">
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <span>{lbl}</span>
+                </span>
+                <span
+                  className={`text-[10.5px] leading-tight ${
+                    active ? "opacity-85" : "text-[var(--text-muted)]"
+                  }`}
+                >
+                  {sub}
+                </span>
               </button>
             );
           })}
         </div>
+
+        {/* Dynamic Active-Tab Purpose Guide + Expandable 4-Method Comparison */}
+        <div className="rounded-lg bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] px-3.5 py-2.5 space-y-2.5 text-xs">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div className="space-y-0.5 min-w-0 flex-1">
+              <div className="font-semibold text-[var(--text-main)]">
+                目前模式：{ICHING_TAB_GUIDES[activeTab].title}
+                <span className="ml-2 text-[11px] font-normal text-[var(--text-muted)]">
+                  {ICHING_TAB_GUIDES[activeTab].bestFor}
+                </span>
+              </div>
+              <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+                {ICHING_TAB_GUIDES[activeTab].method}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowMethodCompare((v) => !v)}
+              className="btn-ghost-utility rounded-lg px-2.5 py-1 text-[11px] font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer"
+            >
+              <span>{showMethodCompare ? "收合四法對照" : "怎麼選？四法對照"}</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform ${
+                  showMethodCompare ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+          </div>
+
+          {showMethodCompare && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-2 border-t border-[var(--border-subtle)]">
+              {(["liuyao", "meihua", "hexagrams", "bagua"] as const).map((tabKey) => {
+                const g = ICHING_TAB_GUIDES[tabKey];
+                const isCurrent = activeTab === tabKey;
+                return (
+                  <button
+                    key={tabKey}
+                    type="button"
+                    onClick={() => setActiveTab(tabKey)}
+                    className={`text-left rounded-lg p-2.5 border transition-colors cursor-pointer space-y-1 ${
+                      isCurrent
+                        ? "bg-[var(--bg-card)] border-[var(--accent-brand)]"
+                        : "bg-[var(--bg-card)]/75 border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="font-bold text-[12px] text-[var(--text-main)]">
+                        {g.title}
+                      </span>
+                      {isCurrent && (
+                        <span className="text-[10px] font-semibold text-[var(--accent-brand)]">
+                          檢視中
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                      {g.bestFor}
+                    </p>
+                    <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed">
+                      特點：{g.difference}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </section>
+
+      {/* TAB 0: Jing Fang LiuYao & Da Liu Ren Practical Divination */}
+      {activeTab === "liuyao" && (
+        <div className="animate-tab-enter">
+          <LiuYaoPanel
+            pendingCast={localLiuyaoCast ?? pendingLiuyaoCast}
+            onConsumePendingCast={() => {
+              setLocalLiuyaoCast(null);
+              onConsumePendingLiuyaoCast?.();
+            }}
+            onOpenIching={handleOpenHexagramFromLiuyao}
+          />
+        </div>
+      )}
 
       {/* TAB 1: Interactive Xiantian / Houtian Bagua Compass + Live Trigram Combiner */}
       {activeTab === "bagua" && (
