@@ -9,7 +9,7 @@
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
   "background_color": "#f4f1ea",
-  "theme_color": "#2f5d57",
+  "theme_color": "#1e4e68",
   "lang": "zh-Hant",
   "dir": "ltr",
   "categories": ["lifestyle", "utilities", "education", "reference"],

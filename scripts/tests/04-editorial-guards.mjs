@@ -253,17 +253,17 @@ export async function run(ctx) {
       assert.equal(src.includes("MingLi Studio"), false, `${touchpoint} must not contain stale MingLi Studio label`);
     }
 
-    // CIS v6.0 Cross-Touchpoint Token Synchronization Guard (zero surface hex drift)
+    // CIS v7.0 Cross-Touchpoint Token Synchronization Guard (zero surface hex drift)
     const paletteSrc = fs.readFileSync("src/lib/palette.ts", "utf-8");
     const layoutSrc = fs.readFileSync("src/app/layout.tsx", "utf-8");
     const manifestSrc = fs.readFileSync("public/manifest.webmanifest", "utf-8");
     const offlineSrc = fs.readFileSync("public/offline.html", "utf-8");
     const ogSrc = fs.readFileSync("src/app/opengraph-image.tsx", "utf-8");
-    assert.ok(cssSrc.includes("--bg-page: #f4f1ea") && paletteSrc.includes('canvas: "#f4f1ea"'), "CIS v6.0 Yang canvas (#f4f1ea) must match between globals.css and palette.ts");
-    assert.ok(cssSrc.includes("--bg-page: #0e0e0d") && paletteSrc.includes('canvas: "#0e0e0d"'), "CIS v6.0 Yin canvas (#0e0e0d) must match between globals.css and palette.ts");
-    assert.ok(layoutSrc.includes("#f4f1ea") && layoutSrc.includes("#0e0e0d"), "layout.tsx viewport themeColor must match CIS v6.0 Yang/Yin canvas");
-    assert.ok(manifestSrc.includes("#f4f1ea") && manifestSrc.includes("#2f5d57"), "manifest.webmanifest must match CIS v6.0 Yang canvas & Deep Ru-Ware Celadon");
-    assert.ok(offlineSrc.includes("#f4f1ea") && offlineSrc.includes("#0e0e0d"), "offline.html must match CIS v6.0 Yang/Yin canvas");
+    assert.ok(cssSrc.includes("--bg-page: #f4f1ea") && paletteSrc.includes('canvas: "#f4f1ea"'), "CIS v7.0 Yang canvas (#f4f1ea) must match between globals.css and palette.ts");
+    assert.ok(cssSrc.includes("--bg-page: #0d1012") && paletteSrc.includes('canvas: "#0d1012"'), "CIS v7.0 Yin canvas (#0d1012) must match between globals.css and palette.ts");
+    assert.ok(layoutSrc.includes("#f4f1ea") && layoutSrc.includes("#0d1012"), "layout.tsx viewport themeColor must match CIS v7.0 Yang/Yin canvas");
+    assert.ok(manifestSrc.includes("#f4f1ea") && manifestSrc.includes("#1e4e68"), "manifest.webmanifest must match CIS v7.0 Yang canvas & Abyssal Water Indigo-Teal");
+    assert.ok(offlineSrc.includes("#f4f1ea") && offlineSrc.includes("#0d1012"), "offline.html must match CIS v7.0 Yang/Yin canvas");
     assert.ok(ogSrc.includes("GENSHU_PALETTE"), "opengraph-image.tsx must bind directly to GENSHU_PALETTE");
 
     // Verify BrandEmblem & CelestialArchivalBackdrop are anchored across Shell, Hero & 404
@@ -368,9 +368,9 @@ export async function run(ctx) {
     const layoutSrc = fs.readFileSync(path.join(process.cwd(), "src/app/layout.tsx"), "utf8");
     assert.ok(layoutSrc.includes("/favicon.svg"), "layout.tsx must register /favicon.svg");
 
-    // Verify BRAND_CIS.md includes CIS v5.0 BI & Cross-platform sections
+    // Verify BRAND_CIS.md includes CIS v7.0 BI & Cross-platform sections
     const cisSrc = fs.readFileSync(path.join(process.cwd(), "BRAND_CIS.md"), "utf8");
-    assert.ok(cisSrc.includes("CIS v5.0") && cisSrc.includes("BI 行為識別") && cisSrc.includes("genshu-lockup-yang.svg"), "BRAND_CIS.md must include CIS v5.0 BI & SVG asset guidelines");
+    assert.ok(cisSrc.includes("CIS v7.0") && cisSrc.includes("BI 行為識別") && cisSrc.includes("genshu-lockup-yang.svg"), "BRAND_CIS.md must include CIS v7.0 BI & SVG asset guidelines");
 
     // Verify PaywallGate & PricingModal CIS v5.0 alignment & zero-clipping layout
     const paywallSrc = fs.readFileSync(path.join(process.cwd(), "src/components/common/PaywallGate.tsx"), "utf8");
