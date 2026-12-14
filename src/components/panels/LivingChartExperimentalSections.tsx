@@ -849,10 +849,12 @@ export function ModernPsychologyWellbeingStage({
   analysis,
   livingVector,
   onNextStage,
+  hideDailyPulse = false,
 }: {
   analysis: UnifiedAnalysisResponse;
   livingVector: AxisVector;
   onNextStage: () => void;
+  hideDailyPulse?: boolean;
 }) {
   const [honestyHumility, setHonestyHumility] = useState<number>(72);
   const [primaryValue, setPrimaryValue] = useState<SchwartzValueId>("autonomy");
@@ -885,9 +887,13 @@ export function ModernPsychologyWellbeingStage({
 
   return (
     <div className="space-y-6">
-      <DailyPulsePwaWidget />
-      <SolarTermPixelAndInertiaCard />
-      <ForecastAuditLedgerCard analysis={analysis} livingVector={livingVector} />
+      {!hideDailyPulse && (
+        <>
+          <DailyPulsePwaWidget />
+          <SolarTermPixelAndInertiaCard />
+          <ForecastAuditLedgerCard analysis={analysis} livingVector={livingVector} />
+        </>
+      )}
       <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-5">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">

@@ -41,6 +41,8 @@ export function LivingChartStartupFeaturesStage({
   livingVector: AxisVector;
   onNextStage: () => void;
 }) {
+  type ExploreFocus = "curve_compass" | "worldline_rect" | "culture_rhythm" | "all";
+  const [focus, setFocus] = useState<ExploreFocus>("curve_compass");
   const [dilemma, setDilemma] = useState<WorldlineDilemmaId>("career_leap");
   const [cues, setCues] = useState<BirthRectificationCues>({
     majorChangeBefore30: "unsure",
@@ -74,11 +76,54 @@ export function LivingChartStartupFeaturesStage({
     [analysis, cues],
   );
 
-  return (
-    <div className="space-y-6">
-      {/* 0. Hand-Drawn Life-Line x Classical DaYun Overlay */}
-      <LifeLineOverlayCard analysis={analysis} />
+  const showCurve = focus === "curve_compass" || focus === "all";
+  const showWorldline = focus === "worldline_rect" || focus === "all";
+  const showCulture = focus === "culture_rhythm" || focus === "all";
 
+  return (
+    <div className="space-y-5">
+      {/* Sub-module Focus Switcher */}
+      <div className="rounded-2xl border border-[var(--border-ink)]/80 bg-[var(--bg-paper-elevated)] p-2 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {[
+            { id: "curve_compass" as ExploreFocus, label: "📈 人生曲線 × 主動推論" },
+            { id: "worldline_rect" as ExploreFocus, label: "🔀 世界線模擬 × 貝氏定盤" },
+            { id: "culture_rhythm" as ExploreFocus, label: "🌍 文化土壤 × 五運六氣" },
+            { id: "all" as ExploreFocus, label: "全部展開（6 模組）" },
+          ].map((tab) => {
+            const active = focus === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setFocus(tab.id)}
+                className="rounded-xl px-3 py-1.5 text-xs font-semibold transition cursor-pointer"
+                style={{
+                  backgroundColor: active ? "var(--accent-brand)" : "transparent",
+                  color: active ? "#f8f5ee" : "var(--text-ink)",
+                }}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+        <span className="text-[11px] text-[var(--text-sub)] px-2 hidden sm:inline">
+          分主題聚焦閱讀，降低視覺負擔
+        </span>
+      </div>
+
+      {/* Focus 1: Hand-Drawn Life-Line + Active Inference Compass */}
+      {showCurve && (
+        <div className="space-y-5">
+          <LifeLineOverlayCard analysis={analysis} />
+          <ActiveInferenceCompassCard analysis={analysis} livingVector={livingVector} />
+        </div>
+      )}
+
+      {/* Focus 3: Cross-Cultural Ecosystem Match + Life Stage + WuYun LiuQi */}
+      {showCulture && (
+        <div className="space-y-5">
       {/* 1. Cross-Cultural Ecosystem Match (Hofstede x WVS) */}
       <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
         <div className="space-y-1">
@@ -221,6 +266,12 @@ export function LivingChartStartupFeaturesStage({
         </div>
       </section>
 
+        </div>
+      )}
+
+      {/* Focus 2: Bayesian Worldline Branch Simulator + Birth Rectification */}
+      {showWorldline && (
+        <div className="space-y-5">
       {/* 3. Bayesian Worldline Branch Simulator (I Ching 5D Concept) */}
       <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
@@ -326,9 +377,6 @@ export function LivingChartStartupFeaturesStage({
           ))}
         </div>
       </section>
-
-      {/* 4.5 Active Inference Compass & Counterfactual Causal Refutation (NS-CM v7.0) */}
-      <ActiveInferenceCompassCard analysis={analysis} livingVector={livingVector} />
 
       {/* 5. Bayesian Birth-Time Rectification */}
       <section className="rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] p-5 sm:p-6 space-y-4">
@@ -471,6 +519,9 @@ export function LivingChartStartupFeaturesStage({
           </div>
         </div>
       </section>
+
+        </div>
+      )}
 
       <div className="flex justify-end">
         <button

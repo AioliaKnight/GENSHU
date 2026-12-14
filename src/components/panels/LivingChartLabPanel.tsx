@@ -36,15 +36,21 @@ import {
   type SubSystemId,
 } from "@/lib/engines/computationalMetaphysicsEngine";
 import { LivingChartStartupFeaturesStage } from "@/components/panels/LivingChartStartupFeaturesStage";
+import { DailyPulsePwaWidget } from "@/components/panels/DailyPulsePwaWidget";
+import { SolarTermPixelAndInertiaCard } from "@/components/panels/SolarTermPixelAndInertiaCard";
+import { ForecastAuditLedgerCard } from "@/components/panels/ForecastAuditLedgerCard";
 import {
-  ExperimentalLabBadgeBanner,
-  LabStageSubNav,
+  LivingChartMobileBottomNav,
+  LivingChartWorkspaceNav,
+  type UnifiedLabTab,
+} from "@/components/panels/LivingChartWorkspaceNav";
+import { computeDempsterShaferFusion } from "@/lib/engines/neuroSymbolicLabEngine";
+import { computeActiveInferenceCompass } from "@/lib/engines/activeInferenceCausalEngine";
+import {
   LivingChartMarketingLanding,
   LivingChartTheoryWhitepaper,
   ModernPsychologyWellbeingStage,
   NeuroSymbolicCheckupStage,
-  type LabStageTab,
-  type LivingChartViewTab,
 } from "@/components/panels/LivingChartExperimentalSections";
 import {
   ECR_R_MINI_ITEMS,
@@ -300,8 +306,19 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
     return `genshu_living_chart_${LIVING_CHART_INSTRUMENT_VERSION}_${sig}`;
   }, [analysis.bazi]);
 
-  const [activeView, setActiveView] = useState<LivingChartViewTab>("landing");
-  const [labStage, setLabStage] = useState<LabStageTab>("checkup");
+  const [activeTab, setActiveTab] = useState<UnifiedLabTab>("pulse");
+  const [checkupSubTab, setCheckupSubTab] = useState<"structure" | "wellbeing" | "all">("structure");
+  const workspaceTopRef = React.useRef<HTMLDivElement | null>(null);
+
+  const handleSelectTab = (tab: UnifiedLabTab) => {
+    setActiveTab(tab);
+    if (workspaceTopRef.current) {
+      const rect = workspaceTopRef.current.getBoundingClientRect();
+      if (rect.top < 0) {
+        workspaceTopRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  };
   const [calMode, setCalMode] = useState<"cat" | "sliders">("cat");
   const [catResponses, setCatResponses] = useState<CatResponseRecord[]>([]);
   const [manualPsyScores, setManualPsyScores] = useState<Partial<AxisVector>>({});
@@ -481,12 +498,18 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         ? "已套用真實觀測校準"
         : "先天十脈先驗模式";
 
+  const dsSummary = useMemo(() => computeDempsterShaferFusion(analysis), [analysis]);
+  const compassSummary = useMemo(
+    () => computeActiveInferenceCompass(analysis, living.posteriorVector),
+    [analysis, living.posteriorVector],
+  );
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 pb-20 md:pb-4">
       <SongFolioHero
-        eyebrow="GENSHU EXPERIMENTAL LAB · 動態活盤搶先體驗"
-        title="活盤實驗室・會隨你成長的人生導航（Beta）"
-        subtitle="把千年命理當作起點地圖，結合現代心理學與真實生活狀態校準——幫你檢查生時誤差、看懂壓力來源、分清倦怠與運勢，找到今天就能做的一小步。"
+        eyebrow="GENSHU EXPERIMENTAL LAB · 隔離實驗艙（不影響經典排盤）"
+        title="活盤實驗室・會隨你成長的人生導航"
+        subtitle="把東西十脈當作先天起點地圖，透過每日 15 秒微校準、現代心理網路與反事實因果推演，打造隨時間越用越準的個人決策儀表板。"
         sealLabel="實驗・活盤導航"
         backdropMotif="celestial"
       >
@@ -495,7 +518,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
             {statusLabel}
           </span>
           <span className="rounded-full border border-[var(--border-ink)] bg-[var(--bg-paper)] px-3 py-1 text-[var(--text-sub)]">
-            版本 {LIVING_CHART_INSTRUMENT_VERSION}
+            NS-CM v7.0 · {LIVING_CHART_INSTRUMENT_VERSION}
           </span>
           <span className="rounded-full border border-[var(--accent-gold)]/40 bg-[var(--accent-gold)]/10 px-3 py-1 font-medium text-[var(--accent-gold)]">
             活盤信心 {living.overallConfidencePct}%
@@ -503,49 +526,112 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         </div>
       </SongFolioHero>
 
-      <ExperimentalLabBadgeBanner activeView={activeView} onChangeView={setActiveView} />
+      <div ref={workspaceTopRef} className="scroll-mt-4" />
 
-      {activeView === "landing" && (
+      <LivingChartWorkspaceNav
+        activeTab={activeTab}
+        onSelectTab={handleSelectTab}
+        metrics={{
+          confidencePct: living.overallConfidencePct,
+          consensusScore: prior.consensusScore,
+          epistemicPct: compassSummary.epistemicPct,
+          pragmaticPct: compassSummary.pragmaticPct,
+          conflictLabel: dsSummary.conflictMassK > 0.35 ? "高張力分歧期" : "跨脈訊號穩定",
+        }}
+      />
+
+      {activeTab === "landing" && (
         <LivingChartMarketingLanding
           analysis={analysis}
-          onEnterLab={() => setActiveView("lab")}
-          onEnterTheory={() => setActiveView("theory")}
+          onEnterLab={() => handleSelectTab("pulse")}
+          onEnterTheory={() => handleSelectTab("theory")}
         />
       )}
 
-      {activeView === "theory" && (
-        <LivingChartTheoryWhitepaper onEnterLab={() => setActiveView("lab")} />
+      {activeTab === "theory" && (
+        <LivingChartTheoryWhitepaper onEnterLab={() => handleSelectTab("pulse")} />
       )}
 
-      {activeView === "lab" && (
-        <div className="space-y-6">
-          <LabStageSubNav stage={labStage} onChangeStage={setLabStage} />
+      {activeTab === "pulse" && (
+        <div className="space-y-5">
+          <DailyPulsePwaWidget />
+          <SolarTermPixelAndInertiaCard />
+          <ForecastAuditLedgerCard
+            analysis={analysis}
+            livingVector={living.posteriorVector}
+          />
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => handleSelectTab("checkup")}
+              className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-[#f8f5ee] cursor-pointer"
+              style={{ backgroundColor: "var(--accent-brand)" }}
+            >
+              <span>前往下一個工作區：命盤結構健檢與身心狀態</span>
+            </button>
+          </div>
+        </div>
+      )}
 
-          {labStage === "checkup" && (
+      {activeTab === "checkup" && (
+        <div className="space-y-5">
+          <div className="rounded-2xl border border-[var(--border-ink)]/80 bg-[var(--bg-paper-elevated)] p-2 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {[
+                { id: "structure" as const, label: "🔍 結構健檢（生時・五行・紫微）" },
+                { id: "wellbeing" as const, label: "💚 30 秒狀態快測與微行動" },
+                { id: "all" as const, label: "全部展開" },
+              ].map((opt) => {
+                const active = checkupSubTab === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setCheckupSubTab(opt.id)}
+                    className="rounded-xl px-3 py-1.5 text-xs font-semibold transition cursor-pointer"
+                    style={{
+                      backgroundColor: active ? "var(--accent-brand)" : "transparent",
+                      color: active ? "#f8f5ee" : "var(--text-ink)",
+                    }}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+            <span className="text-[11px] text-[var(--text-sub)] px-2 hidden sm:inline">
+              先確認盤面結構，再檢視當下心理狀態
+            </span>
+          </div>
+
+          {(checkupSubTab === "structure" || checkupSubTab === "all") && (
             <NeuroSymbolicCheckupStage
               analysis={analysis}
-              onNextStage={() => setLabStage("wellbeing")}
+              onNextStage={() => setCheckupSubTab("wellbeing")}
             />
           )}
 
-          {labStage === "wellbeing" && (
+          {(checkupSubTab === "wellbeing" || checkupSubTab === "all") && (
             <ModernPsychologyWellbeingStage
               analysis={analysis}
               livingVector={living.posteriorVector}
-              onNextStage={() => setLabStage("startup")}
+              hideDailyPulse
+              onNextStage={() => handleSelectTab("explore")}
             />
           )}
+        </div>
+      )}
 
-          {labStage === "startup" && (
-            <LivingChartStartupFeaturesStage
-              analysis={analysis}
-              livingVector={living.posteriorVector}
-              onNextStage={() => setLabStage("deep")}
-            />
-          )}
+      {activeTab === "explore" && (
+        <LivingChartStartupFeaturesStage
+          analysis={analysis}
+          livingVector={living.posteriorVector}
+          onNextStage={() => handleSelectTab("radar")}
+        />
+      )}
 
-          {labStage === "deep" && (
-            <div className="space-y-6">
+      {activeTab === "radar" && (
+        <div className="space-y-6">
       {/* Non-Clinical & Zero-Knowledge Local-First Notice */}
       <div className="rounded-xl border border-[var(--border-ink)] bg-[var(--bg-paper-elevated)] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-sub)]">
         <div className="flex items-center gap-2">
@@ -1228,10 +1314,10 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           </ul>
         </div>
       </section>
-            </div>
-          )}
         </div>
       )}
+
+      <LivingChartMobileBottomNav activeTab={activeTab} onSelectTab={handleSelectTab} />
     </div>
   );
 }
