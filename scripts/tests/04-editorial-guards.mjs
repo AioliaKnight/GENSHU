@@ -1,0 +1,405 @@
+/**
+ * Suite: CIS Design System, Plain-Language Guides & Zero-Emoji Policy (8 tests)
+ */
+export async function run(ctx) {
+  const { assert, fs, path, ROOT, SRC, sampleInput, test } = ctx;
+  void SRC;
+  void ROOT;
+
+
+  await test("23. Tone & Anti-Determinism / Zero Dev-Leak Regression Audit", async () => {
+    const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
+    const res = runUnifiedAnalysis(sampleInput);
+    const proseCorpus = [
+      res.masterSynthesis.archetypeTitle,
+      res.masterSynthesis.honestVerdict?.decisiveConclusion || "",
+      res.crossVerification.executiveSummary,
+      res.crossVerification.userLifeSynthesis?.coreEdge || "",
+      res.crossVerification.userLifeSynthesis?.wealthAndCareerPlaybook || "",
+      res.crossVerification.userLifeSynthesis?.loveAndSocialGuide || "",
+      res.natalChart.qizhengSiyu?.plainSummary || "",
+      res.natalChart.astrocartography?.headline || "",
+    ].join("\n");
+
+    const forbiddenFatalism = ["必然破產", "注定離婚", "必死無疑", "命中注定失敗", "undefined", "NaN", "[object Object]"];
+    for (const bad of forbiddenFatalism) {
+      assert.equal(proseCorpus.includes(bad), false, `Output prose must not contain forbidden token: ${bad}`);
+    }
+  });
+  await test("25. Brand Identity, Human Manual Positioning & Zero Stale Commercial Copy Audit", async () => {
+    const { BRAND_IDENTITY } = await import("@/lib/brand");
+    const { PRICING_PLANS } = await import("@/lib/entitlements");
+    const { KB_MANIFEST } = await import("@/lib/data/kbManifest.generated");
+
+    assert.equal(BRAND_IDENTITY.pillars.length, 4, "Brand identity must define all 4 foundational pillars");
+    assert.ok(BRAND_IDENTITY.manifestoLead.includes("人類出廠使用說明書"), "Brand manifesto must anchor Human Operating Manual concept");
+    assert.ok(BRAND_IDENTITY.manifestoBody.includes("共通之處") && BRAND_IDENTITY.manifestoBody.includes("矛盾"), "Manifesto must articulate East-West convergence and contradiction");
+    assert.equal(PRICING_PLANS.length, 3, "Commercial architecture must define 3 tiers (Free/Pro/Master)");
+    const pricingCorpus = JSON.stringify(PRICING_PLANS);
+    assert.equal(pricingCorpus.includes("29 座"), false, "Pricing plans must not contain stale 29-DB copy");
+    assert.equal(pricingCorpus.includes("七脈"), false, "Pricing plans must not contain stale 7-system copy");
+    assert.ok(KB_MANIFEST.dbFileCount >= 40, "KB manifest must track 40+ classical DB modules");
+
+    // Commercial Formalization Guard: zero open-source repo names / GitHub links leaked into user-facing UI
+    const ossLeakRe = /github\.com|GitHub|開源驗證|開源專案|開源演算法|open_777|liber777json|avi-perl|dajiaohuang|fbosch|astronomy-engine|紫微·iztro/;
+    for (const uiFile of [
+      "src/app/opengraph-image.tsx",
+      "src/components/common/GlossaryModal.tsx",
+      "src/components/panels/CrossVerificationPanel.tsx",
+      "src/components/panels/KabbalahTreeVisualizer.tsx",
+      "src/components/panels/NatalChartPanel.tsx",
+      "src/components/panels/RunesPanel.tsx",
+      "src/components/panels/tarot/TarotLineageDialog.tsx",
+      "src/lib/conventions.ts",
+    ]) {
+      const raw = fs.readFileSync(uiFile, "utf-8").replace(/\/\*[\s\S]*?\*\//g, "");
+      const nonComment = raw.split("\n").filter((l) => !l.trim().startsWith("//") && !l.trim().startsWith("import ")).join("\n");
+      assert.equal(ossLeakRe.test(nonComment), false, `${uiFile} must not expose open-source repo names or GitHub references in user-facing copy`);
+    }
+  });
+  await test("33. Birth Profile Studio 3-Tab UX, Safe 2-Step Deletion & Gallery Visual Primitives Audit", async () => {
+    const fs = await import("node:fs");
+    const formSrc = fs.readFileSync("src/components/common/BirthProfileForm.tsx", "utf-8");
+    const cssSrc = fs.readFileSync("src/app/globals.css", "utf-8");
+    const pageSrc = fs.readFileSync("src/components/StudioAppClient.tsx", "utf-8");
+
+    for (const token of [
+      'role="tablist"',
+      "生成 / 編輯",
+      "收藏命造庫",
+      "備份與金庫",
+      "新增空白",
+      "確認刪除",
+      "sticky bottom-0",
+      "HOT_CITY_NAMES",
+    ]) {
+      assert.ok(formSrc.includes(token), `BirthProfileForm.tsx must include UX primitive: ${token}`);
+    }
+
+    for (const cssToken of [
+      ".mingli-field",
+      ".segmented-track",
+      ".studio-step-card",
+      ".profile-vault-card",
+      ".monogram-seal-male",
+      ".monogram-seal-female",
+      ".masthead-ornament",
+    ]) {
+      assert.ok(cssSrc.includes(cssToken), `globals.css must define visual token: ${cssToken}`);
+    }
+
+    assert.ok(pageSrc.includes("openBirthStudio"), "page.tsx must support direct tab opening for birth studio & saved collection");
+    assert.ok(pageSrc.includes("handleUpdateProfile"), "page.tsx must support inline saved profile metadata updates");
+  });
+  await test("34. Site-Wide Beginner Onboarding, 11-Module Plain Guides & Instant Jargon Translation Audit", async () => {
+    const fs = await import("node:fs");
+    const {
+      PLAIN_TERM_DICTIONARY,
+      SECTION_PLAIN_GUIDES,
+      extractMatchingPlainTerms,
+    } = await import("@/lib/plainGuides");
+
+    const expectedTabs = [
+      "overview",
+      "cross",
+      "personal",
+      "bazi",
+      "ziwei",
+      "natal",
+      "humandesign",
+      "kabbalah",
+      "tarot",
+      "runes",
+      "liuyao",
+      "kline",
+      "compat",
+      "tools",
+    ];
+    for (const key of expectedTabs) {
+      const g = SECTION_PLAIN_GUIDES[key];
+      assert.ok(Boolean(g), `SECTION_PLAIN_GUIDES must define plain-language guide for tab: ${key}`);
+      assert.ok(g.oneLiner.length >= 16 && g.analogy.length >= 16, `Guide ${key} must include rich oneLiner and analogy`);
+      assert.equal(g.readingSteps.length, 3, `Guide ${key} must provide 3 concrete beginner reading steps`);
+      assert.ok(g.avoidPitfall.length >= 16, `Guide ${key} must include anti-fatalism avoidPitfall note`);
+      for (const tk of g.keyTerms) {
+        assert.ok(Boolean(PLAIN_TERM_DICTIONARY[tk]), `Guide ${key} references unknown PLAIN_TERM_DICTIONARY key: ${tk}`);
+      }
+    }
+
+    for (const modernTerm of [
+      "四參合定用",
+      "人類原廠使用說明書",
+      "水星逆行",
+      "七政四餘",
+      "地理占星ACG",
+      "人類圖四箭頭",
+      "紫微四化互飛",
+      "西洋比較盤",
+    ]) {
+      assert.ok(Boolean(PLAIN_TERM_DICTIONARY[modernTerm]), `PLAIN_TERM_DICTIONARY must cover 2026 term: ${modernTerm}`);
+    }
+
+    const autoMatched = extractMatchingPlainTerms("先看喜用神與三方四正，再對照四參合定用與水星逆行");
+    assert.ok(autoMatched.includes("喜用神") && autoMatched.includes("四參合定用"), "extractMatchingPlainTerms must auto-detect jargon terms");
+
+    const onboardingSrc = fs.readFileSync("src/components/common/OnboardingGuide.tsx", "utf-8");
+    assert.ok(onboardingSrc.includes("我現在想看什麼？") || onboardingSrc.includes("我想先看什麼？"), "OnboardingTourDialog must provide intent-based quick-start router");
+    assert.ok(onboardingSrc.includes('variant="chip"'), "OnboardingTourDialog must include interactive TermExplain chip demos");
+    assert.equal(onboardingSrc.includes("墨玉金箋"), false, "OnboardingGuide must use current theme name 玄玉夜覽");
+
+    const pageSrc = fs.readFileSync("src/components/StudioAppClient.tsx", "utf-8");
+    assert.ok(pageSrc.includes("SECTION_PLAIN_GUIDES"), "page.tsx must wire contextual 11-module plain-language guides");
+    assert.ok(pageSrc.includes("新手導覽・場景快導"), "page.tsx sidebar must provide permanent re-entry to beginner onboarding tour");
+  });
+  await test("35. GENSHU Flat Wabi-Sabi CIS, Taiji Polarity, Unified AppDialog & Pigment Purity Audit", async () => {
+    const fs = await import("node:fs");
+
+    for (const requiredArtFile of [
+      "BRAND_CIS.md",
+      "src/lib/palette.ts",
+      "src/components/common/BrandEmblem.tsx",
+      "src/components/common/TaijiThemeToggle.tsx",
+      "src/components/common/EditorialPrimitives.tsx",
+      "public/brand/sumi-ink-day.jpg",
+      "public/brand/sumi-ink-night.jpg",
+    ]) {
+      assert.ok(fs.existsSync(requiredArtFile), `GENSHU CIS asset must exist: ${requiredArtFile}`);
+    }
+
+    // Ensure deprecated 3D red-gold assets remain purged
+    for (const deprecatedAsset of [
+      "public/brand/emblem-seal.png",
+      "public/brand/hero-art-day.jpg",
+      "public/brand/hero-art-night.jpg",
+    ]) {
+      assert.equal(fs.existsSync(deprecatedAsset), false, `Deprecated 3D artwork must stay removed: ${deprecatedAsset}`);
+    }
+
+    const emblemSrc = fs.readFileSync("src/components/common/BrandEmblem.tsx", "utf-8");
+    assert.ok(
+      emblemSrc.includes("<svg") &&
+        emblemSrc.includes("/brand/sumi-ink-day.jpg") &&
+        emblemSrc.includes("/brand/sumi-ink-night.jpg"),
+      "BrandEmblem.tsx must render pure flat monochrome Enso-Taiji SVG & monochrome sumi-ink backdrops"
+    );
+
+    const brandSrc = fs.readFileSync("src/lib/brand.ts", "utf-8");
+    assert.ok(brandSrc.includes('enName: "GENSHU"'), "brand.ts must define official English brand name GENSHU");
+    const pageSrc = fs.readFileSync("src/components/StudioAppClient.tsx", "utf-8");
+    assert.ok(
+      pageSrc.includes("GENSHU") && pageSrc.includes("TaijiThemeToggle"),
+      "page.tsx must integrate GENSHU wordmark and TaijiThemeToggle"
+    );
+
+    // All 4 primary common modals must be unified onto AppDialog (zero hand-rolled createPortal drift)
+    for (const modalFile of [
+      "src/components/common/PricingModal.tsx",
+      "src/components/common/CommercialInfoModal.tsx",
+      "src/components/common/GlossaryModal.tsx",
+    ]) {
+      const src = fs.readFileSync(modalFile, "utf-8");
+      assert.ok(src.includes("AppDialog"), `${modalFile} must use unified AppDialog primitive`);
+      assert.equal(src.includes("createPortal"), false, `${modalFile} must not hand-roll createPortal overlays`);
+    }
+
+    // Verify Flat Song-Wabi-Sabi, Unified Brand Accent, 4-Tier Tag & 5-Tier Typography CSS tokens exist
+    const cssSrc = fs.readFileSync("src/app/globals.css", "utf-8");
+    for (const token of [
+      "--accent-brand",
+      "--wuxing-wood",
+      "--wuxing-fire",
+      "--wuxing-earth",
+      "--wuxing-metal",
+      "--wuxing-water",
+      ".wuxing-wood",
+      "--shadow-card: none",
+      ".song-couplet-plate",
+      ".vertical-seal-tag",
+      ".tag-neutral",
+      ".btn-secondary",
+      ".type-display",
+      ".type-heading",
+      ".type-body",
+      "mix-blend-mode: multiply",
+      "mix-blend-mode: screen",
+      ".gallery-stage-dark",
+      ".archival-corner-frame",
+      ".editorial-eyebrow",
+    ]) {
+      assert.ok(cssSrc.includes(token), `globals.css must define GENSHU Song-Wabi-Sabi token: ${token}`);
+    }
+    assert.ok(fs.existsSync("src/components/common/WuXingGlazePrimitives.tsx"), "WuXingGlazePrimitives.tsx must exist");
+    const bindruneEngineSrc = fs.readFileSync("src/lib/engines/bindruneEngine.ts", "utf-8");
+    assert.equal(
+      bindruneEngineSrc.includes("#10b981") || bindruneEngineSrc.includes("#0ea5e9"),
+      false,
+      "bindruneEngine.ts WUXING_THEME_COLORS must use Song five-kiln ceramic tones instead of neon Tailwind hexes"
+    );
+    assert.equal(
+      cssSrc.includes("hue-rotate(172deg)"),
+      false,
+      "globals.css must not tint pure-white sumi-ink backdrop with hue-rotate (causes grey-blue rectangle artifact)"
+    );
+
+    // Verify external brand touchpoints carry GENSHU (no stale MingLi Studio brand drift)
+    for (const touchpoint of [
+      "src/lib/engines/shareCardRenderer.ts",
+      "src/components/common/DestinyShareCardModal.tsx",
+      "src/lib/reportExporter.ts",
+      "public/offline.html",
+    ]) {
+      const src = fs.readFileSync(touchpoint, "utf-8");
+      assert.ok(src.includes("GENSHU"), `${touchpoint} must carry official GENSHU brand identity`);
+      assert.equal(src.includes("MingLi Studio"), false, `${touchpoint} must not contain stale MingLi Studio label`);
+    }
+
+    // CIS v4.0 Cross-Touchpoint Token Synchronization Guard (zero surface hex drift)
+    const paletteSrc = fs.readFileSync("src/lib/palette.ts", "utf-8");
+    const layoutSrc = fs.readFileSync("src/app/layout.tsx", "utf-8");
+    const manifestSrc = fs.readFileSync("public/manifest.webmanifest", "utf-8");
+    const offlineSrc = fs.readFileSync("public/offline.html", "utf-8");
+    const ogSrc = fs.readFileSync("src/app/opengraph-image.tsx", "utf-8");
+    assert.ok(cssSrc.includes("--bg-page: #e3dcd0") && paletteSrc.includes('canvas: "#e3dcd0"'), "CIS v4.0 Yang canvas (#e3dcd0) must match between globals.css and palette.ts");
+    assert.ok(cssSrc.includes("--bg-page: #11100e") && paletteSrc.includes('canvas: "#11100e"'), "CIS v4.0 Yin canvas (#11100e) must match between globals.css and palette.ts");
+    assert.ok(layoutSrc.includes("#e3dcd0") && layoutSrc.includes("#11100e"), "layout.tsx viewport themeColor must match CIS v4.0 Yang/Yin canvas");
+    assert.ok(manifestSrc.includes("#e3dcd0") && manifestSrc.includes("#3c6e67"), "manifest.webmanifest must match CIS v4.0 Yang canvas & Ru-Ware Celadon");
+    assert.ok(offlineSrc.includes("#e3dcd0") && offlineSrc.includes("#11100e"), "offline.html must match CIS v4.0 Yang/Yin canvas");
+    assert.ok(ogSrc.includes("GENSHU_PALETTE"), "opengraph-image.tsx must bind directly to GENSHU_PALETTE");
+
+    // Verify BrandEmblem & CelestialArchivalBackdrop are anchored across Shell, Hero & 404
+    for (const brandHost of [
+      "src/components/StudioAppClient.tsx",
+      "src/components/panels/MasterOverviewPanel.tsx",
+      "src/app/not-found.tsx",
+      "src/app/error.tsx",
+    ]) {
+      const src = fs.readFileSync(brandHost, "utf-8");
+      assert.ok(src.includes("BrandEmblem"), `${brandHost} must render unified BrandEmblem`);
+    }
+
+    // Verify purged panels contain zero hardcoded Tailwind rainbow hue drift
+    const driftRe = /\b(bg|text|border)-(emerald|amber|rose|violet|sky|slate)-[0-9]{2,3}\b/;
+    for (const cleanPanel of [
+      "src/components/panels/RunesPanel.tsx",
+      "src/components/panels/LiuYaoPanel.tsx",
+      "src/components/panels/FengShuiLuopan.tsx",
+      "src/components/panels/BindruneStudio.tsx",
+      "src/components/panels/KabbalahTreeVisualizer.tsx",
+      "src/components/panels/KabbalahTree3DCanvas.tsx",
+    ]) {
+      const src = fs.readFileSync(cleanPanel, "utf-8");
+      assert.equal(driftRe.test(src), false, `${cleanPanel} must use semantic mineral pigment tokens instead of hardcoded Tailwind hues`);
+    }
+
+    // Verify unified SongFolioHero CIS framing & zero duplicate full-width InfoExplainer banners across sub-page panels
+    const editorialPrimSrc = fs.readFileSync("src/components/common/EditorialPrimitives.tsx", "utf-8");
+    assert.ok(editorialPrimSrc.includes("export function SongFolioHero"), "EditorialPrimitives.tsx must export unified SongFolioHero");
+    const nonCompactInfoRe = /<InfoExplainer(?![^>]*compact)/;
+    for (const folioPanel of [
+      "src/components/panels/PersonalDossierPanel.tsx",
+      "src/components/panels/CrossVerificationPanel.tsx",
+      "src/components/panels/BaziPanel.tsx",
+      "src/components/panels/ZiWeiGrid.tsx",
+      "src/components/panels/NatalChartPanel.tsx",
+      "src/components/panels/HumanDesignPanel.tsx",
+      "src/components/panels/FortuneKLineChart.tsx",
+      "src/components/panels/RunesPanel.tsx",
+      "src/components/panels/LiuYaoPanel.tsx",
+      "src/components/panels/QimenStudioPanel.tsx",
+    ]) {
+      const src = fs.readFileSync(folioPanel, "utf-8");
+      assert.ok(src.includes("SongFolioHero"), `${folioPanel} must adopt unified SongFolioHero CIS framing`);
+      assert.equal(
+        nonCompactInfoRe.test(src),
+        false,
+        `${folioPanel} must embed compact InfoExplainer inside its Folio header instead of duplicating full-width banners`
+      );
+    }
+  });
+  await test("45. Expanded Glossary (+18 entries), Unified Full-Text Search & 14-Book Classical Encyclopedia (v7.3)", async () => {
+    const { GLOSSARY_LIST } = await import("@/lib/glossary");
+    const { searchUnifiedKnowledge } = await import("@/lib/data/unifiedKnowledgeRegistry");
+
+    assert.ok(GLOSSARY_LIST.length >= 90, `Glossary must have >= 90 rich entries, found ${GLOSSARY_LIST.length}`);
+    const termSet = new Set(GLOSSARY_LIST.map((g) => g.term));
+    assert.equal(termSet.size, GLOSSARY_LIST.length, "All glossary terms must be unique");
+    assert.ok(termSet.has("三奇貴人（天上・地下・人中三奇）"), "Glossary must include 三奇貴人");
+    assert.ok(termSet.has("同柱合沖並見（《子平真詮》貪合忘沖辨證）"), "Glossary must include 同柱合沖並見");
+    assert.ok(termSet.has("卡巴拉生命之樹（10 質點 × 22 路徑 × 32 智慧之道）"), "Glossary must include 卡巴拉生命之樹");
+
+    const sanQiHits = searchUnifiedKnowledge("三奇貴人", 10);
+    assert.ok(sanQiHits.some((h) => h.id.startsWith("ss56-")), "Unified search must index 56-star BaZi ShenSha DB");
+    const siHuaHits = searchUnifiedKnowledge("化忌", 15);
+    assert.ok(siHuaHits.some((h) => h.id.startsWith("zwsh-")), "Unified search must index ZiWei 48 Flying SiHua DB");
+    const kabHits = searchUnifiedKnowledge("生命之樹", 15);
+    assert.ok(kabHits.some((h) => h.id.startsWith("kab-s-")), "Unified search must index Kabbalah Sephiroth DB");
+    const p9Hits = searchUnifiedKnowledge("九運", 15);
+    assert.ok(p9Hits.some((h) => h.id.startsWith("xk-p9-")), "Unified search must index Period-9 Xuan Kong 24 Mountains DB");
+  });
+  await test("48. GENSHU CIS v5.0: Official SVG Brand Kit, SVG Favicon, Per-Module OG Images & Complete BI Guidelines", async () => {
+    const requiredBrandAssets = [
+      "public/favicon.svg",
+      "public/brand/genshu-mark-yang.svg",
+      "public/brand/genshu-mark-yin.svg",
+      "public/brand/genshu-lockup-yang.svg",
+      "public/brand/genshu-lockup-yin.svg",
+      "src/app/opengraph-image.tsx",
+      "src/app/[module]/opengraph-image.tsx",
+      "public/brand/celestial-armillary-day.jpg",
+      "public/brand/celestial-armillary-night.jpg",
+      "public/brand/iching-plum-day.jpg",
+      "public/brand/iching-plum-night.jpg",
+      "public/brand/tarot-tree-day.jpg",
+      "public/brand/tarot-tree-night.jpg",
+      "public/brand/fengshui-mountain-day.jpg",
+      "public/brand/fengshui-mountain-night.jpg",
+    ];
+    for (const rel of requiredBrandAssets) {
+      assert.ok(fs.existsSync(path.join(process.cwd(), rel)), `Missing CIS v5.0 brand asset: ${rel}`);
+    }
+
+    // Verify OG images use the authentic Enso-Taiji SVG path rather than legacy single-char box
+    const rootOg = fs.readFileSync(path.join(process.cwd(), "src/app/opengraph-image.tsx"), "utf8");
+    const modOg = fs.readFileSync(path.join(process.cwd(), "src/app/[module]/opengraph-image.tsx"), "utf8");
+    assert.ok(rootOg.includes("M 35.69 14.90"), "Root OG image must render official Enso-Taiji Pivot Mark SVG");
+    assert.ok(modOg.includes("M 35.69 14.90") && modOg.includes("generateStaticParams"), "Module OG image must statically prerender Enso-Taiji cards");
+
+    // Verify layout registers /favicon.svg
+    const layoutSrc = fs.readFileSync(path.join(process.cwd(), "src/app/layout.tsx"), "utf8");
+    assert.ok(layoutSrc.includes("/favicon.svg"), "layout.tsx must register /favicon.svg");
+
+    // Verify BRAND_CIS.md includes CIS v5.0 BI & Cross-platform sections
+    const cisSrc = fs.readFileSync(path.join(process.cwd(), "BRAND_CIS.md"), "utf8");
+    assert.ok(cisSrc.includes("CIS v5.0") && cisSrc.includes("BI 行為識別") && cisSrc.includes("genshu-lockup-yang.svg"), "BRAND_CIS.md must include CIS v5.0 BI & SVG asset guidelines");
+
+    // Verify PaywallGate & PricingModal CIS v5.0 alignment & zero-clipping layout
+    const paywallSrc = fs.readFileSync(path.join(process.cwd(), "src/components/common/PaywallGate.tsx"), "utf8");
+    assert.ok(paywallSrc.includes("BrandEmblem") && paywallSrc.includes("PRICING_PLANS"), "PaywallGate must use BrandEmblem & dynamic PRICING_PLANS");
+    assert.equal(paywallSrc.includes("max-h-[360px]"), false, "PaywallGate must not clip unlock card with fixed max-h-[360px]");
+
+    const checkoutSrc = fs.readFileSync(path.join(process.cwd(), "src/app/api/checkout/route.ts"), "utf8");
+    assert.ok(checkoutSrc.includes("深度覺察版 Pro") && checkoutSrc.includes("顧問旗艦版 Master"), "checkout API must use official CIS tier names");
+  });
+  // Test #62: Zero-Emoji Editorial Policy Regression Guard (v9.21)
+  await test("62. Zero-Emoji Editorial Policy: Zero Pictorial Emojis Across src/ & Policy Documented", async () => {
+    const emojiRe = /[\u{1F300}-\u{1F6FF}\u{1F900}-\u{1FAFF}\u26A0\u26A1\u2702-\u2705\u2728\u274C\u274E\u2753-\u2755\u2757\u2764\u2B50\u2B55\u23F0-\u23F3]/u;
+    const violations = [];
+    const walk = (dir) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          walk(full);
+        } else if (entry.name.endsWith(".ts") || entry.name.endsWith(".tsx")) {
+          const content = fs.readFileSync(full, "utf8");
+          const match = content.match(emojiRe);
+          if (match) violations.push(`${path.relative(process.cwd(), full)} (${match[0]})`);
+        }
+      }
+    };
+    walk(path.join(process.cwd(), "src"));
+    assert.equal(violations.length, 0, `Found forbidden pictorial emojis in src/: ${violations.join(", ")}`);
+
+    const archDoc = fs.readFileSync(path.join(process.cwd(), "docs/COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md"), "utf8");
+    assert.ok(archDoc.includes("Zero-Emoji Editorial Policy"), "Architecture doc must document Zero-Emoji Editorial Policy");
+  });
+}

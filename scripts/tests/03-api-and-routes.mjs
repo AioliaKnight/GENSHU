@@ -1,0 +1,370 @@
+/**
+ * Suite: API Hardening, Routes, SEO, Cache & Production Readiness (8 tests)
+ */
+export async function run(ctx) {
+  const { assert, fs, path, ROOT, SRC, sampleInput, test } = ctx;
+  void SRC;
+  void ROOT;
+
+
+  await test("27. Commercial Dossier Exporter (Human Manual + SiHe) & Zero Stale Manifest/Onboarding Copy", async () => {
+    const fs = await import("node:fs");
+    const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
+    const { buildMarkdownDossier } = await import("@/lib/reportExporter");
+
+    const full = runUnifiedAnalysis(sampleInput);
+    const md = buildMarkdownDossier(full, {
+      userName: "測試緣主",
+      studioSignature: "天機玄樞商業測試",
+      practitionerNote: "專業覆盤測試備註",
+    });
+    assert.ok(md.includes("人類原廠使用說明書"), "Exported Markdown dossier must carry Human Operating Manual branding");
+    assert.ok(md.includes("四參合定用複核"), "Exported Markdown dossier must include Bazi 4-factor SiHe verification");
+    assert.ok(md.includes("正向轉化"), "Exported Markdown dossier must include constructive reframing");
+
+    const manifestRaw = fs.readFileSync("public/manifest.webmanifest", "utf-8");
+    assert.equal(manifestRaw.includes("43 座"), false, "PWA manifest must not contain stale 43-DB copy");
+    assert.ok(manifestRaw.includes("人類原廠使用說明書"), "PWA manifest must carry Human Operating Manual title");
+
+    const onboardingRaw = fs.readFileSync("src/components/common/OnboardingGuide.tsx", "utf-8");
+    assert.equal(onboardingRaw.includes("29 座"), false, "OnboardingGuide must not contain stale 29-DB copy");
+  });
+  await test("28. Four-Layer Information Architecture & Navigation Hierarchy Integrity Audit", async () => {
+    const fs = await import("node:fs");
+    const navSrc = fs.readFileSync("src/components/layout/MobileBottomNav.tsx", "utf-8");
+    const expectedLayers = ["原廠總覽・十脈論證", "東方五脈・原典精算", "西方五脈・星曆覺察", "即時占決・東西卜筮", "行運合盤・奇門風水", "命理小工具・開運造物"];
+    for (const layer of expectedLayers) {
+      assert.ok(navSrc.includes(layer), `Navigation hierarchy must include layer: ${layer}`);
+    }
+    const expectedKeys = [
+      "overview", "cross", "personal",
+      "bazi", "ziwei", "iching",
+      "natal", "humandesign", "kabbalah",
+      "tarot", "runes", "liuyao", "kline", "timing", "compat", "tools", "crystal", "bindrune", "naming",
+    ];
+    for (const k of expectedKeys) {
+      assert.ok(navSrc.includes(`key: "${k}"`), `Navigation hierarchy must include module key: ${k}`);
+    }
+    // Regression guard: ensure all 5 mobile bottom dock slots have strictly disjoint matchKeys (zero dual-highlight!)
+    const matchBlocks = [...navSrc.matchAll(/matchKeys:\s*\[([^\]]+)\]/g)].map((m) =>
+      [...m[1].matchAll(/"([a-z]+)"/g)].map((x) => x[1])
+    );
+    const drawerMatch = navSrc.match(/const DRAWER_MATCH_KEYS:\s*TabKey\[\]\s*=\s*\[([^\]]+)\]/);
+    assert.ok(drawerMatch, "DRAWER_MATCH_KEYS must be defined in MobileBottomNav.tsx");
+    const drawerKeys = [...drawerMatch[1].matchAll(/"([a-z]+)"/g)].map((x) => x[1]);
+    const allDockKeys = [...matchBlocks.flat(), ...drawerKeys];
+    assert.equal(
+      new Set(allDockKeys).size,
+      allDockKeys.length,
+      `Mobile dock matchKeys must be strictly disjoint (no dual-highlight), found duplicates in: ${allDockKeys.join(",")}`
+    );
+    assert.equal(
+      allDockKeys.length,
+      expectedKeys.length,
+      "Mobile dock slots must partition all 19 canonical pages with zero gaps"
+    );
+  });
+  await test("30. Production Readiness Audit: Error/404 Boundaries, /api/health, Valid Sitemap Deep-Links & Zero Stale PWA Copy", async () => {
+    const fs = await import("node:fs");
+    const { MCP_TOOLS_MANIFEST } = await import("@/lib/mcp/manifest");
+
+    for (const requiredFile of [
+      "src/app/error.tsx",
+      "src/app/not-found.tsx",
+      "src/app/api/health/route.ts",
+    ]) {
+      assert.ok(fs.existsSync(requiredFile), `Production file must exist: ${requiredFile}`);
+    }
+
+    const { STUDIO_ROUTES } = await import("../../src/lib/seoRoutes.ts");
+    const sitemapSrc = fs.readFileSync("src/app/sitemap.ts", "utf-8");
+    assert.equal(sitemapSrc.includes("?tab="), false, "sitemap.ts must use clean canonical path URLs instead of ?tab= queries");
+    assert.ok(STUDIO_ROUTES.some((r) => r.path === "/humandesign"), "STUDIO_ROUTES must expose canonical /humandesign");
+
+    const pwaSrc = fs.readFileSync("src/components/layout/PwaInstallBanner.tsx", "utf-8");
+    assert.equal(pwaSrc.includes("43 座"), false, "PwaInstallBanner.tsx must not contain stale 43-DB copy");
+
+    const compatTool = MCP_TOOLS_MANIFEST.find((t) => t.name === "mingli_compatibility");
+    assert.ok(Boolean(compatTool?.description.includes("28-Pair")), "MCP compatibility tool description must reflect 7-planet 28-pair upgrade");
+  });
+  await test("32. KB Catalog Hygiene & Client Bundle Decoupling (GlossaryModal -> /api/kb)", async () => {
+    const fs = await import("node:fs");
+    const { KB_MANIFEST } = await import("@/lib/data/kbManifest.generated");
+    const { VERIFIED_GITHUB_REPOS, DISCOVERED_GITHUB_REPOS } = await import(
+      "@/lib/data/githubResearchCatalog.generated"
+    );
+
+    assert.ok(KB_MANIFEST.dbFileCount >= 44, "KB_MANIFEST must reflect >=44 audited classical DB modules");
+    assert.ok(VERIFIED_GITHUB_REPOS.length >= 80, `Expected >=80 live curated GitHub repos, got ${VERIFIED_GITHUB_REPOS.length}`);
+    assert.equal(KB_MANIFEST.curatedLiveRepoCount, VERIFIED_GITHUB_REPOS.length, "KB_MANIFEST curatedLiveRepoCount must match VERIFIED_GITHUB_REPOS.length");
+
+    const noiseRe = /(dictatorship|censorship|firewall|\bgfw\b)/i;
+    for (const d of DISCOVERED_GITHUB_REPOS) {
+      assert.equal(
+        noiseRe.test(`${d.repo} ${d.description}`),
+        false,
+        `DISCOVERED_GITHUB_REPOS must not contain off-topic noise repo: ${d.repo}`
+      );
+    }
+
+    const modalSrc = fs.readFileSync("src/components/common/GlossaryModal.tsx", "utf-8");
+    assert.ok(modalSrc.includes("/api/kb?section="), "GlossaryModal must lazy-load encyclopedia sections via /api/kb");
+    assert.ok(modalSrc.includes("/api/kb?q="), "GlossaryModal must run global search via /api/kb?q=");
+
+    // Ensure zero runtime imports of heavy DB modules in GlossaryModal.tsx (import type only)
+    const runtimeDataImports = modalSrc
+      .split("\n")
+      .filter((line) => /^\s*import\s+(?!type\b)/.test(line) && /@\/lib\/(data\/(?!kbManifest\.generated)|glossary)/.test(line));
+    assert.equal(
+      runtimeDataImports.length,
+      0,
+      `GlossaryModal.tsx must not statically import heavy DBs at runtime: ${runtimeDataImports.join("; ")}`
+    );
+
+    const kbRouteSrc = fs.readFileSync("src/app/api/kb/route.ts", "utf-8");
+    assert.ok(kbRouteSrc.includes("VALID_SECTIONS") && kbRouteSrc.includes("VALID_CANON_BOOKS"), "/api/kb must validate section & book query params");
+    assert.ok(kbRouteSrc.includes("status: 400"), "/api/kb must reject invalid parameters with HTTP 400");
+  });
+  await test("37. System Architecture v3.5: PanelErrorBoundary, Code-Split Guard, History Sync, AbortController & Compat/Timing Cache", async () => {
+    const {
+      sharedCompatCache,
+      sharedTimingCache,
+      buildCompatCacheKey,
+      buildTimingCacheKey,
+    } = await import("../../src/lib/engines/analysisCache.ts");
+    const { calculateCompatibility, calculateAuspiciousDays } = await import("../../src/lib/engines/multiSystemEngine.ts");
+
+    // 1) PanelErrorBoundary exists & is wired in page.tsx + KabbalahTreeVisualizer.tsx
+    const ebSrc = fs.readFileSync(path.join(process.cwd(), "src/components/common/PanelErrorBoundary.tsx"), "utf8");
+    assert.ok(ebSrc.includes("getDerivedStateFromError"), "PanelErrorBoundary must implement React error boundary");
+    const pageSrc = fs.readFileSync(path.join(process.cwd(), "src/components/StudioAppClient.tsx"), "utf8");
+    assert.ok(pageSrc.includes("PanelErrorBoundary"), "page.tsx must wrap active panels with PanelErrorBoundary");
+    const kabSrc = fs.readFileSync(path.join(process.cwd(), "src/components/panels/KabbalahTreeVisualizer.tsx"), "utf8");
+    assert.ok(kabSrc.includes("PanelErrorBoundary"), "KabbalahTreeVisualizer must isolate 3D WebGL inside PanelErrorBoundary");
+
+    // 2) OnboardingWelcomeBanner code-split guard: page.tsx must NOT statically import OnboardingGuide.tsx
+    assert.ok(
+      !pageSrc.includes('import { OnboardingWelcomeBanner } from "@/components/common/OnboardingGuide"'),
+      "page.tsx must import OnboardingWelcomeBanner from its lightweight standalone module"
+    );
+    assert.ok(
+      pageSrc.includes('from "@/components/common/OnboardingWelcomeBanner"'),
+      "page.tsx must use standalone OnboardingWelcomeBanner module"
+    );
+
+    // 3) Browser history pushState + popstate navigation sync
+    assert.ok(pageSrc.includes("window.history.pushState"), "page.tsx must push tab transitions to browser history");
+    assert.ok(pageSrc.includes('"popstate"'), "page.tsx must listen to popstate for Back/Forward tab navigation");
+
+    // 4) All client fetch() call sites must include AbortController / signal protection
+    const clientFetchFiles = [
+      "src/components/StudioAppClient.tsx",
+      "src/components/common/GlossaryModal.tsx",
+      "src/components/panels/CompatTimingPage.tsx",
+      "src/components/panels/TarotPanel.tsx",
+      "src/components/panels/LiuYaoPanel.tsx",
+      "src/components/common/DestinyShareCardModal.tsx",
+      "src/components/common/PricingModal.tsx",
+    ];
+    for (const rel of clientFetchFiles) {
+      const src = fs.readFileSync(path.join(process.cwd(), rel), "utf8");
+      assert.ok(src.includes("AbortController") && src.includes("signal"), `${rel} must guard fetch() with AbortController`);
+    }
+
+    // 5) Compat & Timing LRU caches MISS -> HIT determinism
+    sharedCompatCache.clear();
+    sharedTimingCache.clear();
+    const a = { name: "甲", date: "1990-05-15", time: "10:30", gender: "male", longitude: 121.56, latitude: 25.03, timezoneOffset: 8 };
+    const b = { name: "乙", date: "1992-08-22", time: "14:15", gender: "female", longitude: 121.56, latitude: 25.03, timezoneOffset: 8 };
+    const ck = buildCompatCacheKey(a, b);
+    const c1 = sharedCompatCache.getOrComputeByKey(ck, () => calculateCompatibility(a, b));
+    const c2 = sharedCompatCache.getOrComputeByKey(ck, () => calculateCompatibility(a, b));
+    assert.equal(c1.cacheStatus, "MISS", "First compat compute must MISS");
+    assert.equal(c2.cacheStatus, "HIT", "Second compat compute must HIT");
+    assert.equal(c1.result.overallScore, c2.result.overallScore, "Cached compat score must match");
+
+    const tk = buildTimingCacheKey("2026-12-14", ["木", "火"], ["金", "水"], 7);
+    const t1 = sharedTimingCache.getOrComputeByKey(tk, () => calculateAuspiciousDays("2026-12-14", ["木", "火"], ["金", "水"], 7));
+    const t2 = sharedTimingCache.getOrComputeByKey(tk, () => calculateAuspiciousDays("2026-12-14", ["木", "火"], ["金", "水"], 7));
+    assert.equal(t1.cacheStatus, "MISS", "First timing compute must MISS");
+    assert.equal(t2.cacheStatus, "HIT", "Second timing compute must HIT");
+    assert.equal(t1.result.length, 7, "Timing result must return 7 days");
+
+    // 6) Verify legacy /api/consult & external LLM integration are fully removed
+    assert.equal(fs.existsSync(path.join(process.cwd(), "src/app/api/consult/route.ts")), false, "/api/consult must be removed");
+    assert.equal(fs.existsSync(path.join(process.cwd(), "src/components/common/MasterConsultantModal.tsx")), false, "MasterConsultantModal must be removed");
+  });
+  await test("38. Information Architecture v4.0: Independent Tarot/Runes & Compat/FengShui Pages, Legacy Redirects & 13-Page Related Strip", async () => {
+    const relSrc = fs.readFileSync(path.join(process.cwd(), "src/components/common/RelatedModulesStrip.tsx"), "utf8");
+    const expectedTabs = [
+      "overview", "cross", "personal",
+      "bazi", "ziwei", "iching",
+      "natal", "humandesign", "kabbalah",
+      "tarot", "runes", "liuyao",
+      "kline", "timing", "compat", "tools", "crystal", "bindrune", "naming",
+    ];
+    for (const tab of expectedTabs) {
+      assert.ok(relSrc.includes(`  ${tab}: {`), `RelatedModulesStrip must define cross-navigation for tab: ${tab}`);
+    }
+
+    const pageSrc = fs.readFileSync(path.join(process.cwd(), "src/components/StudioAppClient.tsx"), "utf8");
+    assert.ok(!pageSrc.includes("westernOracleMode"), "page.tsx must no longer bundle Tarot & Runes behind westernOracleMode");
+    assert.ok(pageSrc.includes('activeTab === "runes"'), "page.tsx must render independent runes page");
+    assert.ok(pageSrc.includes('activeTab === "timing"'), "page.tsx must render independent timing page");
+    assert.ok(pageSrc.includes('activeTab === "compat"'), "page.tsx must render independent compat page");
+    assert.ok(pageSrc.includes('activeTab === "crystal"'), "page.tsx must render independent crystal page");
+    assert.ok(pageSrc.includes('activeTab === "bindrune"'), "page.tsx must render independent bindrune page");
+    assert.ok(pageSrc.includes('activeTab === "naming"'), "page.tsx must render independent naming page");
+    assert.ok(pageSrc.includes("resolveTabFromLocation"), "StudioAppClient.tsx must preserve legacy deep-link compatibility via resolveTabFromLocation");
+    assert.ok(pageSrc.includes("<RelatedModulesStrip"), "page.tsx must render RelatedModulesStrip");
+
+    const { MODULE_SLUGS } = await import("../../src/lib/seoRoutes.ts");
+    for (const requiredSlug of ["runes", "timing", "compat", "crystal", "bindrune", "naming"]) {
+      assert.ok(MODULE_SLUGS.includes(requiredSlug), `MODULE_SLUGS must expose canonical /${requiredSlug}`);
+    }
+  });
+  await test("46. API Hardening v7.6: Shared apiGuard Rate Limiter, Validators & Removal of External LLM / Consult", async () => {
+    const {
+      checkRateLimit,
+      __resetRateLimitStoreForTests,
+      parseJsonBody,
+      isValidIsoDate,
+      isValidTime24,
+      validateBirthInput,
+    } = await import("../../src/lib/apiGuard.ts");
+
+    // 1) Rate limiter sliding window enforcement
+    __resetRateLimitStoreForTests();
+    const makeReq = (ip = "203.0.113.42") =>
+      new Request("https://mingli-studio.local/api/analyze", {
+        method: "POST",
+        headers: { "x-forwarded-for": ip },
+      });
+    const baseNow = 1_700_000_000_000;
+    const r1 = checkRateLimit(makeReq(), { namespace: "unit-test", limit: 2, windowMs: 10_000 }, baseNow);
+    const r2 = checkRateLimit(makeReq(), { namespace: "unit-test", limit: 2, windowMs: 10_000 }, baseNow + 1_000);
+    const r3 = checkRateLimit(makeReq(), { namespace: "unit-test", limit: 2, windowMs: 10_000 }, baseNow + 2_000);
+    assert.equal(r1.allowed, true);
+    assert.equal(r1.remaining, 1);
+    assert.equal(r2.allowed, true);
+    assert.equal(r2.remaining, 0);
+    assert.equal(r3.allowed, false);
+    assert.ok(Number(r3.headers["Retry-After"]) >= 1, "429 must include Retry-After header");
+    const r4 = checkRateLimit(makeReq(), { namespace: "unit-test", limit: 2, windowMs: 10_000 }, baseNow + 10_500);
+    assert.equal(r4.allowed, true, "Request after sliding window must be allowed");
+    __resetRateLimitStoreForTests();
+
+    // 2) Calendar date & time validators reject impossible dates
+    assert.equal(isValidIsoDate("2024-02-29"), true, "Leap day 2024-02-29 must be valid");
+    assert.equal(isValidIsoDate("2025-02-29"), false, "Non-leap 2025-02-29 must be rejected");
+    assert.equal(isValidIsoDate("2025-02-31"), false, "Impossible 2025-02-31 must be rejected");
+    assert.equal(isValidIsoDate("1899-01-01"), false, "Year < 1900 must be rejected");
+    assert.equal(isValidTime24("23:59"), true);
+    assert.equal(isValidTime24("24:00"), false);
+
+    // 3) Unified BirthInput validator
+    const okBirth = validateBirthInput({
+      date: "1990-05-15",
+      time: "10:30",
+      gender: "male",
+      longitude: 999,
+      latitude: -999,
+    });
+    assert.equal(okBirth.ok, true);
+    if (okBirth.ok) {
+      assert.equal(okBirth.value.longitude, 180, "Longitude must clamp to [-180, 180]");
+      assert.equal(okBirth.value.latitude, -90, "Latitude must clamp to [-90, 90]");
+    }
+    const badBirth = validateBirthInput({ date: "2025-02-31", time: "10:30" });
+    assert.equal(badBirth.ok, false, "Impossible solar date must fail validation");
+
+    // 4) Safe JSON parser returns 400 on malformed JSON and 413 on oversized body
+    const badJsonReq = new Request("https://mingli-studio.local/api/analyze", {
+      method: "POST",
+      body: "{not-json",
+    });
+    const badRes = await parseJsonBody(badJsonReq, { maxBytes: 1024 });
+    assert.equal(badRes.ok, false);
+    if (!badRes.ok) assert.equal(badRes.status, 400);
+
+    const bigReq = new Request("https://mingli-studio.local/api/analyze", {
+      method: "POST",
+      body: JSON.stringify({ pad: "x".repeat(2000) }),
+    });
+    const bigRes = await parseJsonBody(bigReq, { maxBytes: 512 });
+    assert.equal(bigRes.ok, false);
+    if (!bigRes.ok) assert.equal(bigRes.status, 413);
+
+    // 5) All 8 remaining API routes wire apiGuard & zero OPENAI / consult remnants
+    const expectedRoutes = [
+      "src/app/api/analyze/route.ts",
+      "src/app/api/checkout/route.ts",
+      "src/app/api/compat-timing/route.ts",
+      "src/app/api/health/route.ts",
+      "src/app/api/kb/route.ts",
+      "src/app/api/liuyao/route.ts",
+      "src/app/api/mcp/route.ts",
+      "src/app/api/tarot/route.ts",
+    ];
+    for (const rel of expectedRoutes) {
+      const src = fs.readFileSync(path.join(process.cwd(), rel), "utf8");
+      assert.ok(src.includes("@/lib/apiGuard"), `${rel} must import @/lib/apiGuard`);
+      assert.ok(src.includes("checkRateLimit"), `${rel} must enforce checkRateLimit`);
+      assert.ok(!src.includes("OPENAI_API_KEY"), `${rel} must not reference OPENAI_API_KEY`);
+    }
+  });
+  await test("47. Multi-Route SEO & Canonical Path Architecture (v7.7): 19 Static Routes, Metadata, JSON-LD & Legacy Redirects", async () => {
+    const {
+      STUDIO_ROUTES,
+      MODULE_SLUGS,
+      getPathForTab,
+      getStudioRouteBySlug,
+      resolveTabFromLocation,
+      buildRouteMetadata,
+      buildRouteJsonLd,
+    } = await import("../../src/lib/seoRoutes.ts");
+
+    // 1) All 19 studio routes registered with unique slugs, paths, titles & descriptions
+    assert.equal(STUDIO_ROUTES.length, 20, "Must register all 20 studio routes");
+    assert.equal(MODULE_SLUGS.length, 19, "Must expose 19 non-root static module slugs");
+    const uniquePaths = new Set(STUDIO_ROUTES.map((r) => r.path));
+    const uniqueTitles = new Set(STUDIO_ROUTES.map((r) => r.title));
+    assert.equal(uniquePaths.size, 20, "Every route must have a unique canonical path");
+    assert.equal(uniqueTitles.size, 20, "Every route must have a unique SEO title");
+    for (const r of STUDIO_ROUTES) {
+      assert.ok(r.description.length >= 45 && r.description.length <= 165, `Route ${r.path} meta description length out of SEO range`);
+      assert.ok(r.keywords.length >= 4, `Route ${r.path} must include >= 4 focused keywords`);
+    }
+
+    // 2) Path resolution supports canonical paths & legacy ?tab= links
+    assert.equal(getPathForTab("overview"), "/");
+    assert.equal(getPathForTab("bazi"), "/bazi");
+    assert.equal(getStudioRouteBySlug("ziwei")?.tab, "ziwei");
+    assert.equal(getStudioRouteBySlug("nonexistent"), null);
+    assert.equal(resolveTabFromLocation("/bazi"), "bazi");
+    assert.equal(resolveTabFromLocation("/hd"), "humandesign");
+    assert.equal(resolveTabFromLocation("/", "?tab=bazi"), "bazi");
+    assert.equal(resolveTabFromLocation("/", "?tab=hd"), "humandesign");
+    assert.equal(resolveTabFromLocation("/", "?tab=tarot&oracle=runes"), "runes");
+    assert.equal(resolveTabFromLocation("/", "?tab=tools&sub=compat_timing"), "compat");
+
+    // 3) Metadata & JSON-LD integrity
+    const baziMeta = buildRouteMetadata("bazi");
+    assert.equal(baziMeta.alternates?.canonical, "/bazi");
+    assert.ok(String(baziMeta.title).includes("八字"), "BaZi route title must mention 八字");
+    const baziJsonLd = buildRouteJsonLd("bazi");
+    assert.ok(Array.isArray(baziJsonLd["@graph"]) && baziJsonLd["@graph"].length === 2, "JSON-LD must include WebPage + BreadcrumbList");
+
+    // 4) Dynamic [module]/page.tsx uses generateStaticParams + dynamicParams = false
+    const modPageSrc = fs.readFileSync(path.join(process.cwd(), "src/app/[module]/page.tsx"), "utf8");
+    assert.ok(modPageSrc.includes("generateStaticParams"), "[module]/page.tsx must export generateStaticParams");
+    assert.ok(modPageSrc.includes("dynamicParams = false"), "[module]/page.tsx must set dynamicParams = false for clean 404s");
+    assert.ok(modPageSrc.includes("generateMetadata"), "[module]/page.tsx must export generateMetadata");
+
+    // 5) PWA manifest shortcuts & not-found.tsx use clean canonical paths (zero ?tab=)
+    const manifestSrc = fs.readFileSync(path.join(process.cwd(), "public/manifest.webmanifest"), "utf8");
+    assert.equal(manifestSrc.includes("?tab="), false, "manifest.webmanifest shortcuts must use canonical paths");
+    const notFoundSrc = fs.readFileSync(path.join(process.cwd(), "src/app/not-found.tsx"), "utf8");
+    assert.equal(notFoundSrc.includes("?tab="), false, "not-found.tsx must link to canonical paths");
+  });
+}
