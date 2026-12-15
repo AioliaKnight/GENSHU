@@ -2,7 +2,7 @@
 
 This repository (**GENSHU · 天機玄樞**, repo `mingli-studio`) is a **zero-LLM, deterministic** East-West metaphysics, classical encyclopedia, and lifestyle studio platform built with **Next.js 16 (App Router + Turbopack)**, **React 19**, **TypeScript 5.8 (`strict: true`)**, and **Tailwind CSS v4.3**.
 
-Read this contract together with [`docs/README.md`](./docs/README.md) (master documentation index), [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELOPER_GUIDE.md) (complete 19-page codebase atlas, modular `types/` & panel map, and playbooks), [`BRAND_CIS.md`](./BRAND_CIS.md), [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`CONTRIBUTING.md`](./CONTRIBUTING.md), and [`skills/mingli-unified/SKILL.md`](./skills/mingli-unified/SKILL.md) before modifying code.
+Read this contract together with [`docs/README.md`](./docs/README.md) (master documentation index), [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELOPER_GUIDE.md) (complete 19-page codebase atlas, modular `types/` & panel map, and playbooks), [`docs/ALGORITHM_SPEC_ATLAS.md`](./docs/ALGORITHM_SPEC_ATLAS.md) (deterministic formulas, invariants & test guard map), [`BRAND_CIS.md`](./BRAND_CIS.md), [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`CONTRIBUTING.md`](./CONTRIBUTING.md), and [`skills/mingli-unified/SKILL.md`](./skills/mingli-unified/SKILL.md) before modifying code.
 
 ---
 
@@ -57,7 +57,7 @@ Read this contract together with [`docs/README.md`](./docs/README.md) (master do
 ## 4. Change Routing Map
 | Task | Primary Files | Required Follow-Up |
 | :--- | :--- | :--- |
-| Add/modify metaphysics engine rule | `src/lib/engines/<system>Engine.ts` | Add/update assertion in `scripts/test-engines.mjs` |
+| Add/modify metaphysics engine rule | `src/lib/engines/<system>Engine.ts` (see [`docs/ALGORITHM_SPEC_ATLAS.md`](./docs/ALGORITHM_SPEC_ATLAS.md) & [`skills/metaphysics-algorithms/SKILL.md`](./skills/metaphysics-algorithms/SKILL.md)) | Add/update assertion in `scripts/tests/01–04` + run `npm run verify` |
 | Expand classical canon / narrative DB | `src/lib/data/<domain>DB.ts` | Register in `unifiedKnowledgeRegistry.ts` + run `npm run kb:audit` |
 | Update brand, TA, CIS tokens or palette | `src/lib/brand.ts`, `src/lib/palette.ts`, `src/app/globals.css`, `BRAND_CIS.md` | Sync `layout.tsx`, `manifest.webmanifest`, `offline.html`, `opengraph-image.tsx` + verify Test #35 |
 | Add/modify UI panel or Layer 06 studio | `src/components/panels/` | Lazy-load via `next/dynamic`; use `SongFolioHero` + semantic tokens; verify Yang & Yin |

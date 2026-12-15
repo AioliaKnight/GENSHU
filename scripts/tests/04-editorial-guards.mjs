@@ -629,5 +629,22 @@ export async function run(ctx) {
       mcpSrc.includes("readOnlyHint: true") && mcpSrc.includes("idempotentHint: true") && mcpSrc.includes("openWorldHint: false"),
       "src/lib/mcp/manifest.ts must declare MCP readOnly/idempotent/openWorld tool annotations",
     );
+
+    // 6. Verify Algorithm Atlas, Algorithm Skill & modularized core engines stay non-monolithic
+    assert.ok(fs.existsSync(path.join(process.cwd(), "docs/ALGORITHM_SPEC_ATLAS.md")), "docs/ALGORITHM_SPEC_ATLAS.md must exist");
+    assert.ok(fs.existsSync(path.join(process.cwd(), "skills/metaphysics-algorithms/SKILL.md")), "skills/metaphysics-algorithms/SKILL.md must exist");
+    for (const engFile of [
+      "src/lib/engines/birthInputResolver.ts",
+      "src/lib/engines/crossVerificationEngine.ts",
+      "src/lib/engines/compatibilityEngine.ts",
+      "src/lib/engines/baziShenShaEngine.ts",
+      "src/lib/engines/baziClassicsAndRules.ts",
+    ]) {
+      assert.ok(fs.existsSync(path.join(process.cwd(), engFile)), `${engFile} must exist`);
+    }
+    const multiLines = fs.readFileSync(path.join(process.cwd(), "src/lib/engines/multiSystemEngine.ts"), "utf8").split("\n").length;
+    assert.ok(multiLines <= 600, `multiSystemEngine.ts must stay a concise orchestrator (<= 600 lines, got ${multiLines})`);
+    const baziLines = fs.readFileSync(path.join(process.cwd(), "src/lib/engines/baziEngine.ts"), "utf8").split("\n").length;
+    assert.ok(baziLines <= 1300, `baziEngine.ts must stay modular (<= 1300 lines, got ${baziLines})`);
   });
 }

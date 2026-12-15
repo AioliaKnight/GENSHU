@@ -1,0 +1,124 @@
+# GENSHU · 天機玄樞 — Deterministic Algorithm Specification Atlas
+
+> **Audience**: AI coding agents and core algorithm engineers modifying, auditing, or extending any engine under `src/lib/engines/`.
+> **Design Principle**: Every formula below is **100% deterministic, pure TypeScript, offline-capable, zero-LLM, and guarded by named regression tests** in `scripts/tests/01-04`.
+> **Related Docs**: [Master Doc Hub (`docs/README.md`)](./README.md) ｜ [Codebase Atlas (`AI_DEVELOPER_GUIDE.md`)](./AI_DEVELOPER_GUIDE.md) ｜ [Algorithm Engineering Skill (`skills/metaphysics-algorithms/SKILL.md`)](../skills/metaphysics-algorithms/SKILL.md)
+
+---
+
+## 1. End-to-End Execution Pipeline (`POST /api/analyze`)
+
+```text
+BirthInput (raw)
+  → apiGuard.validateBirthInput()            [src/lib/apiGuard.ts]
+  → sharedAnalysisCache.getOrCompute()       [src/lib/engines/analysisCache.ts · LRU deterministic key]
+  → runUnifiedAnalysis(input)                [src/lib/engines/multiSystemEngine.ts]
+      ├── resolveSolarBirthInput()           (Lunar→Solar conversion via lunar-typescript if calendarType="lunar")
+      ├── calculateTrueSolarTime()           [trueSolarTime.ts · Longitude offset + Equation of Time + 1986–1991 China DST]
+      ├── Eastern 5 Systems:
+      │     ├── calculateBazi()              [baziEngine.ts + baziClassicsAndRules.ts + baziShenShaEngine.ts + baziSiheEngine.ts + baziInteractionsEngine.ts]
+      │     ├── calculateZiWei()             [ziweiEngine.ts + ziweiHoroscopeEngine.ts]
+      │     ├── calculateNameology()         [nameologyEngine.ts + namePhoneticsEngine.ts]
+      │     ├── calculateQimen()             [multiSystemEngine.ts / qimenLiveEngine.ts]
+      │     └── calculateFengShuiProfile()   [fengShuiAndCyclesEngine.ts + xuankongAndBazhaiEngine.ts + yangzhaiGuaEngine.ts]
+      ├── Western & Cross-Tradition 5 Systems:
+      │     ├── calculateNatalChart()        [natalChartEngine.ts + astroDeepAnalysisEngine.ts + astroPatternsEngine.ts + qizhengAndAcgEngine.ts]
+      │     ├── calculateHumanDesign()       [humanDesignEngine.ts]
+      │     ├── calculateVedicProfile()      [vedicYogaAndCompatEngine.ts]
+      │     ├── calculateNumerologyProfile() [fengShuiAndCyclesEngine.ts]
+      │     └── calculateNatalTarot / Runes  [tarotEngine.ts / runesEngine.ts]
+      ├── buildCrossVerification()           [crossVerificationEngine.ts · 6×10 weighted matrix + Smart Arbitration]
+      ├── buildPersonalDeepProfile()         [personalProfileEngine.ts · 6 topics + Golden Decades]
+      └── buildMasterSynthesis()             [overallSynthesisEngine.ts · Human Operating Manual + 12-month panorama]
+```
+
+---
+
+## 2. Core System Algorithm Specifications & Non-Negotiable Invariants
+
+### 2.1 Astronomical Time & Calendar Normalization
+- **Files**: `src/lib/engines/trueSolarTime.ts`, `src/lib/engines/multiSystemEngine.ts` (`resolveSolarBirthInput`)
+- **Formulas**:
+  - `trueSolarMinutes = localClockMinutes + 4 * (longitude - timezoneOffset * 15) + equationOfTime(dayOfYear) - historicalDstCorrection`
+  - **Historical China DST (1986–1991)**: Automatically detects mainland China summer time intervals and adjusts clock hour before pillar computation, surfacing a transparent boundary warning.
+  - **Shichen Boundary Guard**: Flags births within ±10 minutes of odd-hour Shichen boundaries (`23:00`, `01:00`, ..., `21:00`) for adjacent Shichen comparison.
+- **Guard Tests**: Test #1, Test #22, Test #43 (`01-classic-engines.mjs`).
+
+### 2.2 子平八字（BaZi）與四參合用神（BAZI_SIHE）
+- **Files**:
+  - `src/lib/engines/baziEngine.ts` (main orchestrator: pillars, WuXing balance, Ten Gods, DaYun, K-line, annual/monthly transits, Daoist profile)
+  - `src/lib/engines/baziClassicsAndRules.ts` (Gan/Zhi tables, 12 Life Stages, Qiongtong/Ditiansui/TiaoHou, Pattern determination, Stem-Branch interactions, `normalizePctTo100`, `scoreGanZhiMonth`)
+  - `src/lib/engines/baziShenShaEngine.ts` (56 ShenSha lookup tables, pillar-diversified readings, dynamic annual activation)
+  - `src/lib/engines/baziSiheEngine.ts` (4-Factor YongShen Audit: Strength × Pattern × Climate × Flow)
+  - `src/lib/engines/baziInteractionsEngine.ts` (8-type branch interactions: 六合/三合/三會/六沖/三刑/六害/六破/暗合)
+  - `src/lib/engines/klineQuantEngine.ts` (45-year Fortune K-Line MA5/MA10, Golden/Death Cross, Max Drawdown)
+- **Hard Invariants**:
+  1. **Exact 100% WuXing Normalization**: `normalizePctTo100` MUST use the Largest Remainder Method so `木 + 火 + 土 + 金 + 水 === 100` exactly (Test #81).
+  2. **Zero XiYong / JiShen Contradiction**: `dayMaster.xiYong` and `dayMaster.jiShen` MUST be strictly disjoint; SiHe & TongGuan elements cannot simultaneously appear in `jiShen` (Test #81).
+  3. **LiChun-Anchored Zodiac**: `bazi.zodiac` MUST derive from the LiChun-anchored `yearZhi` Traditional map (`子→鼠 ... 亥→豬`), NEVER `lunar.getYearShengXiao()`.
+  4. **Traditional Chinese Before Scoring**: All `lunar-typescript` strings (`getMonthInChinese`, `getDayYi`, `getDayJi`, `getZhiXing`, `getPengZu*`, `getXiu`, `getDayPosition*`) MUST pass through `toTraditionalDaoistText()` before scoring or returning.
+  5. **Unknown-Time Isolation**: When `unknownTime: true`, hour pillar is masked and hour-dependent ShenSha/interactions are isolated cleanly (Tests #10, #81).
+- **Guard Tests**: Tests #2, #10, #11, #17, #26, #43, #44, #72, #81, #82.
+
+### 2.3 紫微斗數（Zi Wei Dou Shu）
+- **Files**: `src/lib/engines/ziweiEngine.ts`, `src/lib/engines/ziweiHoroscopeEngine.ts`
+- **Core Rules**:
+  - Powered by `iztro` astrolabe core + 36 classical verses (`ziweiClassicsCanonDB.ts`) + 48 Northern-School Flying-Star SiHua canons (`ziweiSiHuaFeiXingDB.ts`) + 70 contextual domain-star readings + 24 dual-star combos (`ziweiSynthesisDB.ts`, `ziweiSixDomainsDB.ts`).
+  - **Classical Small Limit (小限)**: Strictly follows 《紫微斗數全書》 SanHe opposite start (`寅午戌起辰、申子辰起戌、巳酉丑起未、亥卯未起丑`), stepping by nominal age (`虛歲`, male clockwise / female counter-clockwise). Never approximate with `(mingIdx + year) % 12`.
+  - **12-Month Horoscope**: Combines palace domain context (`palaceAndTransitNarrativeDB.ts`), resident major stars, monthly SiHua activation (化祿/化忌), and flow stars (流祿/流羊/流陀/流馬).
+- **Guard Tests**: Tests #3, #11, #15, #71.
+
+### 2.4 西洋占星・七政四餘・地理占星 ACG・吠陀占星
+- **Files**: `src/lib/engines/natalChartEngine.ts`, `src/lib/engines/astroDeepAnalysisEngine.ts`, `src/lib/engines/astroPatternsEngine.ts`, `src/lib/engines/qizhengAndAcgEngine.ts`, `src/lib/engines/monthlyTransitEngine.ts`, `src/lib/engines/vedicYogaAndCompatEngine.ts`
+- **Core Rules**:
+  - Real NASA VSOP87 planetary ephemeris via `astronomy-engine` (10+ bodies, exact aspects, live retrograde radar for 8 planets + Mercury retrograde status).
+  - Essential Dignities (Domicile/Exaltation/Triplicity/Term/Face/Detriment/Fall), Sect (Day/Night chart), Hellenistic Lots & Annual Profections, 36 Decans, 15 Behenian Fixed Stars.
+  - Vedic Sidereal Lahiri Ayanamsa: 27 Nakshatras, Panchangam (30 Tithi / 27 Yoga), D9 Navamsha, Sade Sati, Vimshottari Mahadasha/Antardasha, Classical Yogas, and 36-point Ashtakoota Guna Milan.
+- **Guard Tests**: Tests #4, #13, #17, #18, #20, #22, #70.
+
+### 2.5 人類圖與基因天命（Human Design & Gene Keys）
+- **Files**: `src/lib/engines/humanDesignEngine.ts`
+- **Core Rules**:
+  - Personality (birth Sun/Moon/planets) + Design (88° solar arc prior via `astronomy-engine`), 9 Centers, 36 Channels with Circuit/Type enrichment, 64 Gates × 6 Lines, 4-Arrow Variables, Bridging Gates (`humanDesignBridgingDB.ts`), and 64 Gene Keys (`geneKeys64DB.ts`).
+  - **Live Transit Conditioning**: Computes daily Sun/Earth/planet gate activations, 64-gate practical cues (`palaceAndTransitNarrativeDB.ts`), and flags **Temporary Conditioning of Open Centers** (空白中心臨時制約偵測).
+  - **4-Type Connection Chart**: Classifies pairwise channels into `電磁吸引` / `妥協張力` / `主導引領` / `陪伴共鳴`.
+- **Guard Tests**: Tests #5, #13, #20, #68.
+
+### 2.6 奇門遁甲・大六壬・玄空風水・深度黃曆
+- **Files**: `src/lib/engines/qimenLiveEngine.ts`, `src/lib/engines/fengShuiAndCyclesEngine.ts`, `src/lib/engines/xuankongAndBazhaiEngine.ts`, `src/lib/engines/yangzhaiGuaEngine.ts`, `src/lib/engines/almanacDeepEngine.ts`
+- **Core Rules**:
+  - **Qimen ChaiBu Rotating Plate**: Solar-term JieQi boundary, Yang/Yin Dun Ju number, TianQin carried stem (`寄宮`), JiXing/MenPo/JiuDun/81 Stem Patterns (`qimen81PatternsDB.ts`), Host-Guest & YongShen inquiry navigation + DaLiuRen 12 Generals / 9 Methods.
+  - **Xuan Kong & BaZhai**: Period-9 (下元九運 2024–2043) 24-Mountain Natal House Chart (9 Palaces × 3 Stars: Mountain/Water/Base), 45 Dual-Star Canons, Monthly Flying Stars, BaZhai MingGua, and Yijing Yangzhai 64-Gua.
+  - **Deep Almanac (`almanacDeepEngine.ts`)**: Full earthly-branch Punishment (相刑: 無恩/恃勢/無禮/自刑), Six Harmony (六合), Three Harmony (三合), Six Clash (六沖), 28 Mansions (二十八宿), and Joy/Wealth God directions — all wrapped in `toTraditionalDaoistText()` before scoring.
+- **Guard Tests**: Tests #12, #14, #22, #69, #73, #75.
+
+### 2.7 易經八卦・京房六爻・梅花易數・河洛理數
+- **Files**: `src/lib/engines/ichingStructureEngine.ts`, `src/lib/engines/liuyaoEngine.ts`, `src/lib/engines/meihuaEngine.ts`, `src/lib/engines/meihuaTiYongEngine.ts`, `src/lib/engines/heluoLishuEngine.ts`
+- **Core Rules**:
+  - Complete 64 Hexagrams (`iching64Hexagrams.ts`) + 384 YaoCi & 384 XiaoXiang (`iching384YaoCiDB.ts`) + Ten Wings (`ichingTenWingsDB.ts`), 4-View transforms (本/變/互/錯/綜), Zhu Xi 0–6 moving-line focus rules.
+  - Jingfang Eight Palaces NaJia LiuYao (Six Relatives, Six Gods, World/Response, 30-day YingQi timing predictor).
+  - Heluo Lishu Xiantian/Houtian Hexagram & 12-Step Dayun/LiuNian GuaQi synthesis.
+- **Guard Tests**: Tests #9, #13, #42, #63, #64, #68, #73.
+
+### 2.8 塔羅（78 牌）・卡巴拉（生命之樹與 72 聖名）・盧恩（24 符文）・姓名學
+- **Files**: `src/lib/engines/tarotEngine.ts`, `src/lib/engines/tarotDecisionEngine.ts`, `src/lib/engines/dailyTarotEngine.ts`, `src/lib/engines/astroTarotBridgeEngine.ts`, `src/lib/engines/natalKabbalahEngine.ts`, `src/lib/engines/kabbalahShem72Engine.ts`, `src/lib/engines/kabbalahGematriaEngine.ts`, `src/lib/engines/runesEngine.ts`, `src/lib/engines/bindruneEngine.ts`, `src/lib/engines/nameologyEngine.ts`, `src/lib/engines/namePhoneticsEngine.ts`
+- **Hard Invariants**:
+  1. **Tarot 4-Tier Non-Conflicting Lineage**: Tier 1 (1910 Waite `classicalEssence` on all 78 cards + Golden Dawn astrology); Tier 2 (1909 Pamela Colman Smith 3-axis Pictorial Interaction `gaze × bodyFacing × itemSide`); Tier 3 (Book T Elemental Dignities strictly on 3 geometric spreads: `three_time`, `simple_cross`, `choice_two`); Tier 4 (missing elements + Jungian archetypes + 1–10 numerology). Main spread `>= 85%`, Hidden `<= 15%`, Clarifiers `<= 1`.
+  2. **Elder Futhark 24**: Strictly 24 authentic runes (zero blank Wyrd rune), strict 15 reversible (Merkstave) vs 9 symmetrical orientation rules, canonical 3-stroke Sowilo `ᛋ`, zero raw `U+16xx` leaks in UI.
+  3. **Nameology Dual-Axis Separation**: Kangxi 5-Grid stroke WuXing (五格數理五行) MUST stay cleanly separated from semantic character WuXing (字義五行), with Traditional/Simplified script detection & disjoint zodiac radicals (Tests #6, #74, #79, #80).
+- **Guard Tests**: Tests #6, #7, #8, #39, #40, #41, #65, #69, #74, #76, #78, #79, #80.
+
+### 2.9 跨體系 6×10 交叉驗證、三脈合盤與評分防膨脹校準
+- **Files**:
+  - `src/lib/engines/crossVerificationEngine.ts` (`buildCrossVerification` — 6 dimensions × 10 systems, East vs West Sync, Dispersion, Smart Arbitration)
+  - `src/lib/engines/compatibilityEngine.ts` (`calculateCompatibility` — BaZi 10-Stem/12-Branch + ZiWei 48 Mutual SiHua + Western 7-Planet 28-Pair Synastry across 3 lenses: `all`, `romance`, `business`)
+  - `src/lib/engines/overallSynthesisEngine.ts` & `src/lib/engines/personalProfileEngine.ts`
+- **Hard Invariants**:
+  1. **Honest Score Dispersion (Anti-Inflation)**: Scores MUST NOT cluster artificially around 75–85; weak/clashing charts MUST drop genuinely (`< 58` for tough compat pairs) while harmonious charts score `>= 75` (Tests #31, #82).
+  2. **Genuine Cross-Chart Narrative Diversity (Anti-Boilerplate)**: Distinct birth charts MUST produce genuinely distinct narratives across overview, personal topics, cross-verification, compatibility, and 3 lenses, with zero `。。` artifacts (Tests #10, #16, #21, #24, #29, #36).
+- **Guard Tests**: Tests #10, #16, #19, #21, #24, #29, #31, #36, #82.
+
+### 2.10 計算玄學與貝氏活盤 v2.0（Computational Metaphysics / NS-CM v5–v10）
+- **Files**: `src/lib/engines/livingChartFacade.ts` (unified entry), `computationalMetaphysicsEngine.ts`, `neuroSymbolicLabEngine.ts`, `metaphysicalLivingCoreEngine.ts`, `nsCmV9FrontierEngine.ts`, `livingChartBackup.ts`
+- **Core Math**: See [`COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md`](./COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md) & [`MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md`](./MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md) for full derivations (6D Prior → Conjugate Normal Posterior, Prior-Initialized IRT/CAT, Cosinor OLS, SCM DoWhy Refutation, Conformal ACI, Page-Hinkley CPD, UCB1 Bandit, PCMCI+, BSTS, DML CATE, Pareto MVaR, Kuramoto Phase Trigger, CRPS+KOH).
+- **Guard Tests**: All 13 suites in `scripts/tests/02-living-chart.mjs` (Tests #49–#61).
