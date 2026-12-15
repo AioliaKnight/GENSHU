@@ -1,4 +1,4 @@
-# AGENTS.md — AI Coding Agent & Brand Consistency Contract (CIS v4.0)
+# AGENTS.md — AI Coding Agent & Brand Consistency Contract (CIS v6.0)
 
 This repository (**GENSHU · 天機玄樞**, repo `mingli-studio`) is a **zero-LLM, deterministic** East-West metaphysics, classical encyclopedia, and lifestyle studio platform built with **Next.js 16 (App Router + Turbopack)**, **React 19**, **TypeScript 5.8 (`strict: true`)**, and **Tailwind CSS v4.3**.
 
@@ -30,12 +30,12 @@ Read this contract together with [`BRAND_CIS.md`](./BRAND_CIS.md), [`ARCHITECTUR
    - Preserve the strictly disjoint 5-slot mobile bottom dock + drawer partition covering all 19 canonical pages (enforced by Test #28).
 4. **Commercialization & Co-Branding Readiness**:
    - Keep subscription paywall gating cleanly centralized in `src/lib/entitlements.ts`.
-   - Any future IP/celebrity co-branding banner or mentor/commerce card must strictly follow the **Gallery Exhibition Belly-Band** rules in `BRAND_CIS.md` §3.2 (no intrusive popups, no rainbow hues, no drop shadows).
+   - Any future IP/celebrity co-branding banner or mentor/commerce card must strictly follow the **Gallery Exhibition Belly-Band** rules in `BRAND_CIS.md` §6.2 (no intrusive popups, no rainbow hues, no drop shadows).
 
 ---
 
-## 3. Core Engineering & CIS v4.0 Invariants
-1. **CIS v4.0 Single-Source-of-Truth Visual Purity**:
+## 3. Core Engineering & CIS v6.0 Invariants
+1. **CIS v6.0 Single-Source-of-Truth Visual Purity**:
    - Always use semantic CSS variables from `src/app/globals.css` and `src/lib/palette.ts` (`#e3dcd0` Yang canvas / `#11100e` Yin canvas, `#3c6e67` Ru-Ware Celadon brand accent, Song Five-Kiln `WUXING_SONG_GLAZE`).
    - **Never** hardcode Tailwind rainbow palette classes (`bg-amber-*`, `text-emerald-*`, `border-rose-*`, etc.) or introduce heavy drop shadows (`--shadow-card: none`). Enforced by Test #35.
    - **Never** reintroduce stale brand strings (`MingLi Studio`, `AI 命理`, fatalistic/fear-mongering copy, or internal changelog/version wording inside user-facing UI). Enforced by Tests #23, #25, #35.

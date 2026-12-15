@@ -1,7 +1,7 @@
 import type { ElementName } from "./types";
 
 /**
- * GENSHU · 天機玄樞 — Song Dynasty Five-Kiln Distinct & Soft Five-Element Palette & Typography Single Source of Truth (CIS v4.0)
+ * GENSHU · 天機玄樞 — Song Dynasty Five-Kiln Distinct & Soft Five-Element Palette & Typography Single Source of Truth (CIS v6.0)
  *
  * Authentic 《黃帝內經》 Five-Direction Color Separation + Song Ceramic Softness:
  * - 木 (Wood):  若竹松綠 Bamboo Green (Hue 139°) — unmistakably Green, 70° apart from Water
@@ -10,7 +10,7 @@ import type { ElementName } from "./types";
  * - 金 (Metal): 定窯月銀 Platinum Silver (Cool Achromatic Silver) — unmistakably Silver-White, zero clash with Earth!
  * - 水 (Water): 官窯花青 Mineral Indigo-Blue (Hue 208°) — unmistakably Blue
  */
-export const GENSHU_CIS_VERSION = "v4.0" as const;
+export const GENSHU_CIS_VERSION = "v6.0" as const;
 
 export const GENSHU_PALETTE = {
   yang: {

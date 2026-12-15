@@ -89,7 +89,7 @@ export const BRAND_IDENTITY = {
       english: "For Curious Minds",
       promise:
         "不必在晦澀古文裡迷路。每個術語都附帶典籍原義與現代白話，讓你真正看懂東西方十大體系背後的脈絡與邏輯。",
-      primaryModules: ["東西十脈專館", "47 部原典百科", "白話導覽卡", "十脈交叉對照"],
+      primaryModules: ["東西十脈專館", `${KB_MANIFEST.dbFileCount} 部原典百科`, "白話導覽卡", "十脈交叉對照"],
     },
     {
       id: "practitioners",
@@ -127,7 +127,7 @@ export const BRAND_IDENTITY = {
       title: "靜心研讀東西方智慧時",
       english: "In Quiet Study",
       description:
-        "隨手點開任何專有名詞，就能對照四十七部古今經典與現代白話，把千年智慧變成日常可用的思維工具。",
+        `隨手點開任何專有名詞，就能對照 ${KB_MANIFEST.dbFileCount} 部古今經典與現代白話，把千年智慧變成日常可用的思維工具。`,
     },
     {
       id: "ritual",
@@ -141,7 +141,7 @@ export const BRAND_IDENTITY = {
     "深夜迷惘時：看清此刻的節奏與盲點邊界，在清醒中找回選擇權",
     "好友相聚時：即時對照彼此的八字、紫微、星盤與人類圖，聊進彼此心裡",
     "社群分享時：一鍵生成宋版命格金句卡與專屬符印鎖屏，展現個人美學",
-    "靜心自學時：白話對照四十七部東西方經典，系統化理解命理背後的邏輯",
+    `靜心自學時：白話對照 ${KB_MANIFEST.dbFileCount} 部東西方經典，系統化理解命理背後的邏輯`,
     "日常儀式時：五行水晶配珠、新生兒命名斟酌、專屬擇吉與顧問命書交付",
   ],
   pillars: [
@@ -157,7 +157,7 @@ export const BRAND_IDENTITY = {
     {
       id: "classics",
       code: "02 · CLASSICAL CANON",
-      title: "四十七部經典，句句有據可查",
+      title: `${KB_MANIFEST.dbFileCount} 部經典，句句有據可查`,
       english: "Classical Lineage",
       summary: `完整梳理 ${KB_MANIFEST.dbFileCount} 部東西方經典脈絡（《窮通寶鑑》《滴天髓》《紫微全書》《周易》《Liber 777》等），將艱澀古文轉譯為現代人讀得懂的生活洞察。`,
       evidence: `收錄 ${KB_MANIFEST.dbFileCount} 部東西方經典原義對照`,

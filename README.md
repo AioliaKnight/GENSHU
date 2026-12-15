@@ -48,7 +48,7 @@
 
 ---
 
-## 技術規格與品質稽核（CIS v4.0）
+## 技術規格與品質稽核（CIS v6.0）
 
 - **技術棧**：Next.js `16.5.1`（Turbopack）+ React `19` + TypeScript `5.8`（`strict: true`）+ Tailwind CSS `4.3` + Framer Motion `15` + Three.js + `perfect-freehand`。
 - **確定性引擎核心**：零外部資料庫依賴、零 LLM 幻覺風險；內建 **48 個確定性推演引擎**、**54 座古典原典與敘事資料庫（1,742.6 KB / 26,286 行）** 與 **69 項確定性回歸、分層邊界與品牌 CIS 自動化測試**。

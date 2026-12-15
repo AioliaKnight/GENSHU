@@ -336,7 +336,7 @@ export async function run(ctx) {
     const p9Hits = searchUnifiedKnowledge("九運", 15);
     assert.ok(p9Hits.some((h) => h.id.startsWith("xk-p9-")), "Unified search must index Period-9 Xuan Kong 24 Mountains DB");
   });
-  await test("48. GENSHU CIS v5.0: Official SVG Brand Kit, SVG Favicon, Per-Module OG Images & Complete BI Guidelines", async () => {
+  await test("48. GENSHU CIS v6.0: Official SVG Brand Kit, SVG Favicon, Per-Module OG Images, Commercial Thesis & Complete BI/EI Guidelines", async () => {
     const requiredBrandAssets = [
       "public/favicon.svg",
       "public/brand/genshu-mark-yang.svg",
@@ -345,6 +345,8 @@ export async function run(ctx) {
       "public/brand/genshu-lockup-yin.svg",
       "src/app/opengraph-image.tsx",
       "src/app/[module]/opengraph-image.tsx",
+      "public/brand/sumi-ink-day.jpg",
+      "public/brand/sumi-ink-night.jpg",
       "public/brand/celestial-armillary-day.jpg",
       "public/brand/celestial-armillary-night.jpg",
       "public/brand/iching-plum-day.jpg",
@@ -353,9 +355,10 @@ export async function run(ctx) {
       "public/brand/tarot-tree-night.jpg",
       "public/brand/fengshui-mountain-day.jpg",
       "public/brand/fengshui-mountain-night.jpg",
+      "public/fonts/Erilaz-Regular.woff2",
     ];
     for (const rel of requiredBrandAssets) {
-      assert.ok(fs.existsSync(path.join(process.cwd(), rel)), `Missing CIS v5.0 brand asset: ${rel}`);
+      assert.ok(fs.existsSync(path.join(process.cwd(), rel)), `Missing CIS v6.0 brand asset: ${rel}`);
     }
 
     // Verify OG images use the authentic Enso-Taiji SVG path rather than legacy single-char box
@@ -368,9 +371,18 @@ export async function run(ctx) {
     const layoutSrc = fs.readFileSync(path.join(process.cwd(), "src/app/layout.tsx"), "utf8");
     assert.ok(layoutSrc.includes("/favicon.svg"), "layout.tsx must register /favicon.svg");
 
-    // Verify BRAND_CIS.md includes CIS v5.0 BI & Cross-platform sections
+    // Verify BRAND_CIS.md includes CIS v6.0 Commercial Thesis, EI/BI & Cross-platform sections
     const cisSrc = fs.readFileSync(path.join(process.cwd(), "BRAND_CIS.md"), "utf8");
-    assert.ok(cisSrc.includes("CIS v5.0") && cisSrc.includes("BI 行為識別") && cisSrc.includes("genshu-lockup-yang.svg"), "BRAND_CIS.md must include CIS v5.0 BI & SVG asset guidelines");
+    assert.ok(
+      cisSrc.includes("CIS v6.0") &&
+        cisSrc.includes("商業邏輯與投資價值主張") &&
+        cisSrc.includes("EI 編輯與語調識別") &&
+        cisSrc.includes("BI 行為與動效識別") &&
+        cisSrc.includes("零 Emoji") &&
+        cisSrc.includes("genshu-lockup-yang.svg") &&
+        cisSrc.includes("Erilaz-Regular.woff2"),
+      "BRAND_CIS.md must include CIS v6.0 Commercial Thesis, EI/BI, Zero-Emoji & official SVG/font asset guidelines"
+    );
 
     // Verify PaywallGate & PricingModal CIS v5.0 alignment & zero-clipping layout
     const paywallSrc = fs.readFileSync(path.join(process.cwd(), "src/components/common/PaywallGate.tsx"), "utf8");
