@@ -412,6 +412,15 @@ export interface BaziResult {
   daYun: DaYunItem[];
   fortuneKLine: FortuneKLinePoint[];
   siheAudit?: import("./engines/baziSiheEngine").BaziSiheAudit;
+  classicalCanon?: {
+    qiongtongGrade: string;
+    qiongtongVerdict: string;
+    presentStems: string[];
+    missingStems: string[];
+    ditiansuiQuote: string;
+    sanmingHourTitle?: string;
+    sanmingHourVerse?: string;
+  };
 }
 
 export interface ZiWeiPalaceView {

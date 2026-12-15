@@ -1386,3 +1386,32 @@ export async function run(ctx) {
   assert.ok(yongHits.some((h) => h.id === "iching-用九"), "⌘K search must index YongJiu");
   console.log("✓ Test #65: Tarot 78 Visual/Jung spread synthesis + 64 Extended DB + ⌘K 384 YaoCi indexing passed");
 }
+
+// Test #67: Heluo 12-month LiuYue chain & BaZi Qiongtong/Ditiansui/Sanming classicalCanon engine integration
+{
+  const { calculateHeluoLishu } = await import("../src/lib/engines/heluoLishuEngine.ts");
+  const { calculateBazi } = await import("../src/lib/engines/baziEngine.ts");
+
+  const bazi = calculateBazi({
+    birthDate: "1990-05-15",
+    birthTime: "10:30",
+    gender: "male",
+    birthCity: "台北",
+    useTrueSolarTime: false,
+  });
+  assert.ok(bazi.classicalCanon, "BaZi engine must populate classicalCanon");
+  assert.ok(bazi.classicalCanon.qiongtongGrade.length > 0, "classicalCanon must include qiongtongGrade");
+  assert.ok(bazi.classicalCanon.ditiansuiQuote.length > 0, "classicalCanon must include ditiansuiQuote");
+  assert.ok(bazi.classicalCanon.sanmingHourTitle, "classicalCanon must include sanmingHourTitle");
+
+  const hl = calculateHeluoLishu(bazi, "male", 1990, 2026);
+  assert.equal(hl.currentLiuNian.liuYueList.length, 12, "Heluo LiuNian must compute all 12 LiuYue months");
+  assert.equal(hl.currentLiuNian.liuYueList[0].monthBranch, "寅", "Month 1 must be Yin");
+  assert.equal(hl.currentLiuNian.liuYueList[11].monthBranch, "丑", "Month 12 must be Chou");
+  for (const m of hl.currentLiuNian.liuYueList) {
+    assert.ok(m.hexagram.kingWen >= 1 && m.hexagram.kingWen <= 64);
+    assert.ok(m.activeYaoCi.text.length >= 4);
+    assert.ok(["旺", "相", "休", "囚", "死"].includes(m.guaQiState));
+  }
+  console.log("✓ Test #67: Heluo 12-month LiuYue + BaZi classicalCanon (Qiongtong/Ditiansui/Sanming) passed");
+}

@@ -74,6 +74,7 @@ export function HeluoLishuStudioTab({
   const [showCanonRules, setShowCanonRules] = useState(false);
   const baseTargetYear = analysis?.meta.targetYear ?? new Date().getFullYear();
   const [selectedYear, setSelectedYear] = useState<number>(baseTargetYear);
+  const [selectedMonthIdx, setSelectedMonthIdx] = useState<number>(1);
 
   const heluo = useMemo(() => {
     if (!analysis?.bazi) return null;
@@ -421,6 +422,69 @@ export function HeluoLishuStudioTab({
             </div>
           </div>
         </div>
+        {/* 12-Month LiuYue Strip (正月寅～十二月丑流月值月卦) */}
+        {(() => {
+          const activeMonth =
+            activeLiuNian.liuYueList.find((m) => m.monthIndex === selectedMonthIdx) ??
+            activeLiuNian.liuYueList[0];
+          return (
+            <div className="pt-3 border-t border-[var(--border-subtle)]/75 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-bold text-[var(--text-main)]">
+                  {activeLiuNian.year} 十二流月值月卦（奇月順變・偶月應變）
+                </span>
+                <span className="text-[11px] text-[var(--text-muted)]">
+                  點選月份檢視值月卦與當值爻辭
+                </span>
+              </div>
+              <div className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-12 gap-1.5">
+                {activeLiuNian.liuYueList.map((m) => {
+                  const isSel = m.monthIndex === activeMonth.monthIndex;
+                  return (
+                    <button
+                      key={m.monthIndex}
+                      type="button"
+                      onClick={() => setSelectedMonthIdx(m.monthIndex)}
+                      className={`rounded-lg p-1.5 border text-center cursor-pointer transition-colors ${
+                        isSel
+                          ? "border-[var(--accent-gold)] bg-[var(--accent-gold-bg)]"
+                          : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--border-strong)]"
+                      }`}
+                    >
+                      <div className="text-[10px] font-mono text-[var(--text-muted)]">
+                        {m.monthName}·{m.monthBranch}
+                      </div>
+                      <div className="text-[11px] font-bold text-[var(--text-main)] truncate">
+                        {m.hexagram.name}
+                      </div>
+                      <div className="text-[9.5px] text-[var(--text-secondary)]">
+                        {m.activeLineLabel} · {m.guaQiState}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="rounded-lg bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="space-y-0.5 min-w-0 flex-1">
+                  <div className="font-bold text-[var(--text-main)]">
+                    {activeMonth.monthName}（{activeMonth.monthBranch}月）：第 {activeMonth.hexagram.kingWen} 卦・
+                    {activeMonth.hexagram.name}・{activeMonth.activeLineLabel}（月令卦氣：{activeMonth.guaQiState}）
+                  </div>
+                  <p className="font-serif-editorial text-[12.5px] text-[var(--accent-brand)]">
+                    {activeMonth.activeYaoCi.text}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onInspectHexagram(activeMonth.hexagram.kingWen)}
+                  className="btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer shrink-0"
+                >
+                  詳讀月卦
+                </button>
+              </div>
+            </div>
+          );
+        })()}
       </section>
 
       {/* 6. 12-Step Dayun Timeline */}

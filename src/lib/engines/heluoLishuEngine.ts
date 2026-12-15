@@ -78,6 +78,17 @@ export interface HeluoGuaQiAnalysis {
   ji: string;
 }
 
+export interface HeluoLiuYueEntry {
+  monthIndex: number; // 1..12 (正月..十二月)
+  monthName: string; // 正月..十二月
+  monthBranch: string; // 寅..丑
+  hexagram: HexagramClassicEntry;
+  activeLine: number; // 1..6
+  activeLineLabel: string;
+  activeYaoCi: HexagramYaoCiEntry;
+  guaQiState: HeluoGuaQiState;
+}
+
 export interface HeluoLiuNianResult {
   year: number;
   nominalAge: number;
@@ -90,6 +101,7 @@ export interface HeluoLiuNianResult {
   activeLineLabel: string;
   activeYaoCi: HexagramYaoCiEntry;
   positionGuide: HeluoYaoPositionGuide;
+  liuYueList: HeluoLiuYueEntry[];
 }
 
 export interface HeluoSynthesisReading {
@@ -414,6 +426,45 @@ export function calculateHeluoLiuNian(
   const activeYaoCi = getYaoCiAt(hexagram.kingWen, prevPos);
   const positionGuide = HELUO_YAO_POSITION_GUIDES[prevPos] ?? HELUO_YAO_POSITION_GUIDES[1];
 
+  // Build 12-month LiuYue (正月寅..十二月丑): odd months step sequentially from activeLine,
+  // even months flip the corresponding (應爻) line of the preceding odd month.
+  const LUNAR_MONTH_NAMES = ["正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"] as const;
+  const LUNAR_MONTH_BRANCHES = ["寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥", "子", "丑"] as const;
+  const liuYueList: HeluoLiuYueEntry[] = [];
+  let oddBits = hexagram.binary.split("");
+  let oddLine = prevPos;
+
+  for (let m = 1; m <= 12; m++) {
+    let mBits: string[];
+    let mLine: number;
+    if (m % 2 === 1) {
+      const oddIdx = (m - 1) / 2; // 0..5
+      mLine = ((prevPos - 1 + oddIdx) % 6) + 1;
+      oddBits = oddBits.slice();
+      oddBits[mLine - 1] = oddBits[mLine - 1] === "1" ? "0" : "1";
+      oddLine = mLine;
+      mBits = oddBits;
+    } else {
+      mLine = correspondingLine(oddLine);
+      mBits = oddBits.slice();
+      mBits[mLine - 1] = mBits[mLine - 1] === "1" ? "0" : "1";
+    }
+    const mHex = getHexagramByBinary(mBits.join(""));
+    const mIsYang = mBits[mLine - 1] === "1";
+    const mBranch = LUNAR_MONTH_BRANCHES[m - 1];
+    const mGuaQi = computeGuaQi(mHex.upperTrigram, mHex.lowerTrigram, mBranch);
+    liuYueList.push({
+      monthIndex: m,
+      monthName: LUNAR_MONTH_NAMES[m - 1],
+      monthBranch: mBranch,
+      hexagram: mHex,
+      activeLine: mLine,
+      activeLineLabel: formatLineLabel(mLine, mIsYang),
+      activeYaoCi: getYaoCiAt(mHex.kingWen, mLine),
+      guaQiState: mGuaQi.dominantState,
+    });
+  }
+
   return {
     year: targetYear,
     nominalAge,
@@ -426,6 +477,7 @@ export function calculateHeluoLiuNian(
     activeLineLabel,
     activeYaoCi,
     positionGuide,
+    liuYueList,
   };
 }
 

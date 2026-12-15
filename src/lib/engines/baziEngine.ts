@@ -1,4 +1,6 @@
 import { evaluateBaziSihe } from "./baziSiheEngine";
+import { auditQiongtongAndDitiansui } from "../data/baziQiongtongDitiansuiDB";
+import { lookupSanmingRishi } from "../data/sanmingRishi120DB";
 import { Solar } from "lunar-typescript";
 import type {
   AnnualTransitProfile,
@@ -2130,5 +2132,26 @@ export function calculateBazi(input: BirthInput): BaziResult {
       jiShen,
       elements,
     }),
+    classicalCanon: (() => {
+      const monthBranch = pillars[1]?.zhi || "寅";
+      const hourBranch = pillars[3]?.zhi || "子";
+      const allStemsAndHidden = pillars.flatMap((p) => [p.gan, ...p.hiddenStems.map((h) => h.gan)]);
+      const qt = auditQiongtongAndDitiansui({
+        dayMaster: dayGan,
+        monthBranch,
+        allStemsAndHidden,
+      });
+      const sm = lookupSanmingRishi(dayGan, hourBranch);
+      if (!qt) return undefined;
+      return {
+        qiongtongGrade: qt.grade,
+        qiongtongVerdict: qt.verdict,
+        presentStems: qt.presentStems,
+        missingStems: qt.missingStems,
+        ditiansuiQuote: qt.ditiansui.originalVerse,
+        sanmingHourTitle: sm ? `${sm.dayStem}${sm.hourBranch}時・${sm.classicalPattern}` : undefined,
+        sanmingHourVerse: sm?.classicalQuote,
+      };
+    })(),
   };
 }
