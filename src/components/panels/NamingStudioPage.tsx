@@ -6,6 +6,7 @@ import type {
   ElementName,
   Gender,
   NameologyResult,
+  NameScriptMode,
   UnifiedAnalysisResponse,
 } from "@/lib/types";
 import { calculateBazi } from "@/lib/engines/baziEngine";
@@ -29,6 +30,28 @@ import {
   Trash2,
   UserCheck,
 } from "lucide-react";
+
+const EL_GLAZE_CLASS: Record<ElementName, string> = {
+  木: "wuxing-wood",
+  火: "wuxing-fire",
+  土: "wuxing-earth",
+  金: "wuxing-metal",
+  水: "wuxing-water",
+};
+
+const EL_BAR_COLOR: Record<ElementName, string> = {
+  木: "var(--wuxing-wood)",
+  火: "var(--wuxing-fire)",
+  土: "var(--wuxing-earth)",
+  金: "var(--wuxing-metal)",
+  水: "var(--wuxing-water)",
+};
+
+const SCRIPT_MODE_OPTIONS: { key: NameScriptMode; label: string; desc: string }[] = [
+  { key: "auto", label: "自動辨識", desc: "繁體保留正字・簡體自動轉康熙正字" },
+  { key: "traditional", label: "繁體正字", desc: "嚴格依繁體康熙正字（保留杰/岩/筑等獨立正字）" },
+  { key: "simplified", label: "簡體輸入", desc: "簡體姓名轉康熙正字並提供一簡多繁切換" },
+];
 
 type NamingMode = "baby" | "self";
 
@@ -103,6 +126,10 @@ export function NamingStudioPage({
   // Self Rename / Alias State
   const [selfTestName, setSelfTestName] = useState<string>(() => primaryInput.name || "林明宇");
 
+  // Traditional / Simplified Script Mode & One-to-Many Disambiguation Overrides
+  const [scriptMode, setScriptMode] = useState<NameScriptMode>("auto");
+  const [charOverrides, setCharOverrides] = useState<Record<string, string>>({});
+
   // Candidate Shortlist State
   const [candidates, setCandidates] = useState<SavedCandidate[]>([]);
   const [justSavedId, setJustSavedId] = useState<string | null>(null);
@@ -163,9 +190,10 @@ export function NamingStudioPage({
       mode === "self" ? primaryInput.name : undefined,
       activeXiYong,
       activeJiShen,
-      activeZodiac
+      activeZodiac,
+      { scriptMode, charOverrides }
     );
-  }, [activeFullName, mode, primaryInput.name, activeXiYong, activeJiShen, activeZodiac]);
+  }, [activeFullName, mode, primaryInput.name, activeXiYong, activeJiShen, activeZodiac, scriptMode, charOverrides]);
 
   const selfOriginalScore = useMemo(() => {
     if (mode !== "self" || !primaryInput.name) return null;
@@ -379,20 +407,20 @@ export function NamingStudioPage({
                   maxLength={2}
                   value={babySurname}
                   onChange={(e) => setBabySurname(e.target.value)}
-                  placeholder="例：林、歐陽"
-                  className="mingli-field w-full px-3 py-2 rounded-lg text-xs font-semibold"
+                  placeholder="例：林、歐陽、黄"
+                  className="mingli-field w-full min-h-[40px] px-3 py-2 rounded-lg text-xs font-semibold"
                 />
               </label>
 
               <label className="space-y-1">
-                <span className="block text-[11px] font-semibold text-[var(--text-muted)]">測試名字（1～2 字）</span>
+                <span className="block text-[11px] font-semibold text-[var(--text-muted)]">測試名字（1～2 字・繁簡皆可）</span>
                 <input
                   type="text"
                   maxLength={2}
                   value={babyGiven}
                   onChange={(e) => setBabyGiven(e.target.value)}
-                  placeholder="例：宇宸"
-                  className="mingli-field w-full px-3 py-2 rounded-lg text-xs font-semibold"
+                  placeholder="例：宇宸、杰伦"
+                  className="mingli-field w-full min-h-[40px] px-3 py-2 rounded-lg text-xs font-semibold"
                 />
               </label>
             </div>
@@ -418,15 +446,15 @@ export function NamingStudioPage({
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
               <label className="sm:col-span-6 space-y-1">
                 <span className="block text-[11px] font-semibold text-[var(--text-muted)]">
-                  輸入欲測算之全名（2～4 字，簡體自動轉康熙正字）
+                  輸入欲測算之全名（2～4 字，全面支援繁體與簡體姓名分析）
                 </span>
                 <input
                   type="text"
                   maxLength={4}
                   value={selfTestName}
                   onChange={(e) => setSelfTestName(e.target.value)}
-                  placeholder="請輸入測試姓名或藝名"
-                  className="mingli-field w-full px-3.5 py-2 rounded-lg text-sm font-semibold"
+                  placeholder="例：周杰倫、周杰伦、黄志明、歐陽宇宸"
+                  className="mingli-field w-full min-h-[42px] px-3.5 py-2 rounded-lg text-sm font-semibold"
                 />
               </label>
               <div className="sm:col-span-6 text-xs text-[var(--text-muted)] leading-relaxed">
@@ -435,6 +463,37 @@ export function NamingStudioPage({
             </div>
           </div>
         )}
+
+        {/* Traditional / Simplified Script Mode Switcher */}
+        <div className="pt-3 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+          <div className="space-y-0.5 min-w-0">
+            <div className="font-semibold text-[var(--text-main)]">
+              繁體／簡體姓名分析模式
+            </div>
+            <div className="text-[11px] text-[var(--text-muted)]">
+              {SCRIPT_MODE_OPTIONS.find((o) => o.key === scriptMode)?.desc}
+            </div>
+          </div>
+          <div className="grid grid-cols-3 sm:inline-flex rounded-xl p-1 segmented-track gap-1 w-full sm:w-auto shrink-0">
+            {SCRIPT_MODE_OPTIONS.map((opt) => (
+              <button
+                key={opt.key}
+                type="button"
+                onClick={() => {
+                  setScriptMode(opt.key);
+                  setCharOverrides({});
+                }}
+                className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer touch-manipulation active:scale-[0.98] transition-colors ${
+                  scriptMode === opt.key
+                    ? "btn-imperial"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
 
         {/* Active BaZi Calibration Bar */}
         <div className="pt-3 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-2 text-xs">
@@ -495,7 +554,19 @@ export function NamingStudioPage({
           <div className="space-y-1">
             <div className="editorial-eyebrow">LIVE KANGXI 5-GRID & BAZI EVALUATION</div>
             <h4 className="font-serif-editorial text-lg sm:text-xl font-bold tracking-[0.06em] flex items-center gap-2 flex-wrap">
-              <span>{analysis.normalizedTraditionalName || analysis.analyzedName}</span>
+              <span>{analysis.analyzedName}</span>
+              {analysis.normalizedTraditionalName && (
+                <span className="px-2 py-0.5 rounded-md pill-indigo text-[11px] font-semibold">
+                  康熙正字：{analysis.normalizedTraditionalName}
+                </span>
+              )}
+              <span className="px-2 py-0.5 rounded-md tag-neutral text-[10.5px] font-semibold">
+                {analysis.detectedScript === "simplified"
+                  ? "簡體輸入"
+                  : analysis.detectedScript === "mixed"
+                  ? "繁簡混用"
+                  : "繁體正字"}
+              </span>
               <span className={`px-2.5 py-0.5 rounded-md text-xs font-bold ${getScoreBadgeClass(analysis.baziMatchScore)}`}>
                 綜合契合 {analysis.baziMatchScore} 分
               </span>
@@ -539,22 +610,129 @@ export function NamingStudioPage({
           </button>
         </div>
 
-        {/* Character-by-character Kangxi Breakdown */}
+        {/* One-to-Many Simplified->Traditional Disambiguation Bar (一簡多繁正字即時切換) */}
+        {analysis.ambiguousChars && analysis.ambiguousChars.length > 0 && (
+          <div className="reading-well-accent rounded-xl p-3.5 space-y-2 text-xs">
+            <div className="font-bold tone-brand">
+              一簡多繁／同形異字正字確認（點擊即可切換康熙正字並即時重算五格）
+            </div>
+            <div className="space-y-2">
+              {analysis.ambiguousChars.map((amb) => (
+                <div
+                  key={amb.inputChar}
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1.5 first:pt-0 border-t first:border-t-0 border-[var(--border-subtle)]/70"
+                >
+                  <div className="text-[11.5px] text-[var(--text-secondary)]">
+                    「<strong className="text-[var(--text-main)]">{amb.inputChar}</strong>」：{amb.alternatives[0]?.note}
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {amb.alternatives.map((alt) => {
+                      const active = amb.chosenTrad === alt.char;
+                      return (
+                        <button
+                          key={alt.char}
+                          type="button"
+                          onClick={() =>
+                            setCharOverrides((prev) => ({ ...prev, [amb.inputChar]: alt.char }))
+                          }
+                          className={`min-h-[36px] px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer touch-manipulation active:scale-[0.98] border transition-colors ${
+                            active
+                              ? "btn-imperial"
+                              : "surface-card border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-brand)]"
+                          }`}
+                        >
+                          {alt.char}（{alt.strokes}畫・{alt.element}）
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Character-by-character Kangxi Breakdown (Dual-Axis WuXing Transparency) */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {analysis.charBreakdown.map((c, idx) => (
-            <div key={`${c.char}-${idx}`} className="surface-card rounded-xl p-3 space-y-1">
-              <div className="flex items-center justify-between">
-                <span className="font-serif-editorial text-xl font-bold text-[var(--text-main)]">
-                  {c.char}
-                </span>
-                <span className="px-2 py-0.5 rounded-md pill-gold text-[10.5px] font-bold">
-                  {c.strokes} 畫 · 屬{c.element}
+            <div key={`${c.char}-${idx}`} className="surface-card rounded-xl p-3 space-y-1.5">
+              <div className="flex items-center justify-between gap-1">
+                <div className="flex items-baseline gap-1 min-w-0">
+                  <span className="font-serif-editorial text-xl font-bold text-[var(--text-main)]">
+                    {c.char}
+                  </span>
+                  {c.convertedFromSimplified && c.tradChar && (
+                    <span className="text-[11px] font-serif-editorial font-bold tone-indigo shrink-0">
+                      →{c.tradChar}
+                    </span>
+                  )}
+                </div>
+                <span className={`px-2 py-0.5 rounded-md text-[10.5px] font-bold shrink-0 ${EL_GLAZE_CLASS[c.element]}`}>
+                  {c.strokes}畫·{c.element}
                 </span>
               </div>
-              <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">{c.note}</p>
+              <div className="text-[10.5px] text-[var(--text-muted)]">
+                {c.elementBasis || "康熙部首字義實查"}
+                {c.strokeElement && c.strokeElement !== c.element
+                  ? `（畫數尾數屬${c.strokeElement}）`
+                  : ""}
+              </div>
             </div>
           ))}
         </div>
+
+        {/* Dual-Axis WuXing Energy Distribution vs BaZi XiYong */}
+        {analysis.elementDistribution && (
+          <div className="surface-elevated rounded-xl p-3.5 space-y-2.5 border border-[var(--border-subtle)] text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
+              <span className="font-bold text-[var(--text-main)]">
+                姓名五行氣場分佈（單字字義 × 五格數理雙軸核計）
+              </span>
+              <span className="text-[11px] text-[var(--text-muted)]">
+                喜用：{activeXiYong.join("、")} ｜ 忌神：{activeJiShen.join("、")}
+              </span>
+            </div>
+            <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
+              {(["木", "火", "土", "金", "水"] as ElementName[]).map((el) => {
+                const pct = analysis.elementDistribution?.[el] ?? 0;
+                const isXi = activeXiYong.includes(el);
+                const isJi = activeJiShen.includes(el);
+                return (
+                  <div
+                    key={el}
+                    className={`rounded-lg p-2 surface-card border text-center space-y-1 ${
+                      isXi
+                        ? "border-[var(--accent-jade)]/55"
+                        : isJi
+                        ? "border-[var(--accent-cinnabar)]/45"
+                        : "border-[var(--border-subtle)]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-center gap-1">
+                      <span className={`px-1.5 py-0.5 rounded text-[10.5px] font-bold ${EL_GLAZE_CLASS[el]}`}>
+                        {el}
+                      </span>
+                      {isXi && <span className="text-[9.5px] font-bold tone-jade">喜</span>}
+                      {isJi && <span className="text-[9.5px] font-bold tone-cinnabar">忌</span>}
+                    </div>
+                    <div className="font-mono font-bold text-xs text-[var(--text-main)]">{pct}%</div>
+                    <div className="h-1.5 rounded-full bg-[var(--bg-elevated)] overflow-hidden">
+                      <div
+                        className="h-full rounded-full"
+                        style={{ width: `${Math.max(4, pct)}%`, backgroundColor: EL_BAR_COLOR[el] }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            {analysis.wuxingMethodNote && (
+              <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                {analysis.wuxingMethodNote}
+              </p>
+            )}
+          </div>
+        )}
 
         {/* 4-Pillar Score Breakdown */}
         {analysis.scoreBreakdown && analysis.scoreBreakdown.length > 0 && (

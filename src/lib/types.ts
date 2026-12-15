@@ -53,12 +53,39 @@ export interface NameologyZodiacAudit {
   summary: string;
 }
 
+export type NameScriptMode = "auto" | "traditional" | "simplified";
+
+export interface NameAmbiguousChar {
+  inputChar: string;
+  chosenTrad: string;
+  alternatives: {
+    char: string;
+    strokes: number;
+    element: ElementName;
+    note: string;
+  }[];
+}
+
 export interface NameologyResult {
   analyzedName: string;
   normalizedTraditionalName?: string;
+  detectedScript?: "traditional" | "simplified" | "mixed";
+  scriptModeUsed?: NameScriptMode;
+  ambiguousChars?: NameAmbiguousChar[];
+  elementDistribution?: Record<ElementName, number>;
+  wuxingMethodNote?: string;
   formerName?: string;
   isCompoundSurname?: boolean;
-  charBreakdown: { char: string; strokes: number; element: ElementName; note: string }[];
+  charBreakdown: {
+    char: string;
+    tradChar?: string;
+    convertedFromSimplified?: boolean;
+    strokes: number;
+    element: ElementName;
+    strokeElement?: ElementName;
+    elementBasis?: string;
+    note: string;
+  }[];
   fiveGrids: {
     tianGe: { num: number; element: ElementName; luck: string };
     renGe: { num: number; element: ElementName; luck: string };

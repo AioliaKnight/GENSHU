@@ -1740,5 +1740,61 @@ export async function run(ctx) {
       }
     }
   });
+
+  await test("80. Traditional vs Simplified Script Detection, Ambiguous Disambiguation & Corrected Semantic WuXing Audit", async () => {
+    const { KANGXI_CHAR_DB, AMBIGUOUS_SIMPLIFIED_MAP } = await import("@/lib/data/kangxiAnd81DB");
+    const { analyzeNameology } = await import("@/lib/engines/nameologyEngine");
+
+    // 1. All AMBIGUOUS_SIMPLIFIED_MAP options must exist in KANGXI_CHAR_DB
+    for (const [k, cfg] of Object.entries(AMBIGUOUS_SIMPLIFIED_MAP)) {
+      assert.ok(Boolean(KANGXI_CHAR_DB[cfg.defaultInSimp]), `Default trad ${cfg.defaultInSimp} for ${k} must exist in KANGXI_CHAR_DB`);
+      for (const opt of cfg.options) {
+        assert.ok(Boolean(KANGXI_CHAR_DB[opt]), `Option ${opt} for ${k} must exist in KANGXI_CHAR_DB`);
+      }
+    }
+
+    // 2. High-frequency Simplified surname 黄 must resolve cleanly to 黃 (12畫土)
+    const huangSimp = analyzeNameology("黄志明", undefined, ["火", "土"], ["水"], "龍", { scriptMode: "auto" });
+    assert.equal(huangSimp.detectedScript, "simplified");
+    assert.equal(huangSimp.normalizedTraditionalName, "黃志明");
+    assert.equal(huangSimp.charBreakdown[0].strokes, 12);
+    assert.equal(huangSimp.charBreakdown[0].element, "土");
+
+    // 3. Traditional 周杰倫 preserves 杰=8畫木 while Simplified 周杰伦 defaults 杰->傑(12畫木) & allows override back to 杰(8畫)
+    const tradJay = analyzeNameology("周杰倫", undefined, ["木", "火"], ["水"], "馬", { scriptMode: "auto" });
+    assert.equal(tradJay.detectedScript, "traditional");
+    assert.equal(tradJay.charBreakdown[1].tradChar, "杰");
+    assert.equal(tradJay.charBreakdown[1].strokes, 8);
+
+    const simpJay = analyzeNameology("周杰伦", undefined, ["木", "火"], ["水"], "馬", { scriptMode: "auto" });
+    assert.equal(simpJay.detectedScript, "simplified");
+    assert.equal(simpJay.charBreakdown[1].tradChar, "傑");
+    assert.equal(simpJay.charBreakdown[1].strokes, 12);
+    assert.ok(simpJay.ambiguousChars?.some((a) => a.inputChar === "杰"));
+
+    const simpJayOverride = analyzeNameology("周杰伦", undefined, ["木", "火"], ["水"], "馬", {
+      scriptMode: "simplified",
+      charOverrides: { 杰: "杰" },
+    });
+    assert.equal(simpJayOverride.charBreakdown[1].tradChar, "杰");
+    assert.equal(simpJayOverride.charBreakdown[1].strokes, 8);
+
+    // 4. Corrected semantic WuXing elements (eliminating phonetic-school contradictions)
+    const expectedWuXing = {
+      昌: "火", 星: "火", 時: "火", 暉: "火", 輝: "火", 紅: "火", 赤: "火", 馬: "火",
+      梁: "木", 綠: "木", 青: "木", 翠: "木", 程: "木", 秀: "木", 萬: "木", 範: "木",
+      冬: "水", 零: "水", 準: "水",
+      田: "土", 界: "土", 石: "土", 碧: "土",
+      劉: "金", 利: "金", 白: "金", 玉: "金", 琪: "金", 琳: "金",
+    };
+    for (const [ch, el] of Object.entries(expectedWuXing)) {
+      assert.equal(KANGXI_CHAR_DB[ch]?.[1], el, `Character ${ch} must have semantic WuXing ${el}`);
+    }
+
+    // 5. Dual-axis elementDistribution must be present and cover all 5 elements
+    assert.ok(Boolean(huangSimp.elementDistribution));
+    const distTotal = Object.values(huangSimp.elementDistribution || {}).reduce((a, b) => a + b, 0);
+    assert.ok(distTotal >= 98 && distTotal <= 102, `elementDistribution must sum near 100%, got ${distTotal}`);
+  });
 }
 

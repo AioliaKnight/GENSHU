@@ -2,13 +2,16 @@ import { Solar } from "lunar-typescript";
 import type {
   DailyXiaoLiuRen,
   ElementName,
+  NameAmbiguousChar,
   NameGridDetail,
   NameologyFacet,
   NameologyResult,
   NameologyScorePillar,
+  NameScriptMode,
 } from "../types";
 import { ELEMENT_CONTROLS, ELEMENT_PRODUCES } from "./baziEngine";
 import {
+  AMBIGUOUS_SIMPLIFIED_MAP,
   get81Numerology,
   KANGXI_CHAR_DB,
   SIMPLIFIED_TO_TRADITIONAL_NAME_MAP,
@@ -41,30 +44,82 @@ function luckWeight(luck: "大吉" | "半吉" | "平慎", maxWeight: number): nu
   return maxWeight * 0.22;
 }
 
-function lookupCharProfile(rawChar: string): {
+// Distinct Traditional-only target characters (used for accurate Simplified vs Traditional detection)
+const TRADITIONAL_ONLY_SET = new Set<string>(
+  Object.entries(SIMPLIFIED_TO_TRADITIONAL_NAME_MAP)
+    .filter(([s, t]) => s !== t)
+    .map(([, t]) => t)
+);
+
+export interface AnalyzeNameologyOptions {
+  scriptMode?: NameScriptMode;
+  charOverrides?: Record<string, string>;
+}
+
+function detectInputScript(chars: string[]): "traditional" | "simplified" | "mixed" {
+  let hasPureSimp = false;
+  let hasPureTrad = false;
+  for (const ch of chars) {
+    if (SIMPLIFIED_TO_TRADITIONAL_NAME_MAP[ch]) {
+      hasPureSimp = true;
+    } else if (TRADITIONAL_ONLY_SET.has(ch)) {
+      hasPureTrad = true;
+    }
+  }
+  if (hasPureSimp && hasPureTrad) return "mixed";
+  if (hasPureSimp) return "simplified";
+  return "traditional";
+}
+
+function lookupCharProfile(
+  rawChar: string,
+  effectiveScript: "traditional" | "simplified",
+  overrideTrad?: string
+): {
   char: string;
   tradChar: string;
   convertedFromSimplified: boolean;
   strokes: number;
   element: ElementName;
+  strokeElement: ElementName;
+  elementBasis: string;
   note: string;
   verified: boolean;
 } {
-  const tradChar = SIMPLIFIED_TO_TRADITIONAL_NAME_MAP[rawChar] || rawChar;
+  let tradChar = rawChar;
+  if (overrideTrad && KANGXI_CHAR_DB[overrideTrad]) {
+    tradChar = overrideTrad;
+  } else if (AMBIGUOUS_SIMPLIFIED_MAP[rawChar]) {
+    const amb = AMBIGUOUS_SIMPLIFIED_MAP[rawChar];
+    if (effectiveScript === "simplified") {
+      tradChar = amb.defaultInSimp;
+    } else if (KANGXI_CHAR_DB[rawChar]) {
+      tradChar = rawChar;
+    } else {
+      tradChar = SIMPLIFIED_TO_TRADITIONAL_NAME_MAP[rawChar] || amb.defaultInSimp;
+    }
+  } else {
+    tradChar = SIMPLIFIED_TO_TRADITIONAL_NAME_MAP[rawChar] || rawChar;
+  }
+
   const converted = tradChar !== rawChar;
   const found = KANGXI_CHAR_DB[tradChar];
 
   if (found) {
     const [st, el] = found;
+    const strokeEl = numToElement(st);
+    const basis = "康熙部首字義實查";
     return {
       char: rawChar,
       tradChar,
       convertedFromSimplified: converted,
       strokes: st,
       element: el,
+      strokeElement: strokeEl,
+      elementBasis: basis,
       note: converted
-        ? `簡轉繁正字「${tradChar}」· 康熙字典實查 ${st} 畫 · 字義五行屬${el}`
-        : `康熙字典實查 ${st} 畫 · 字義五行屬${el}`,
+        ? `簡轉繁正字「${tradChar}」· 康熙實查 ${st} 畫 · 字義屬${el}（畫數尾數屬${strokeEl}）`
+        : `康熙實查 ${st} 畫 · 字義屬${el}（畫數尾數屬${strokeEl}）`,
       verified: true,
     };
   }
@@ -79,6 +134,8 @@ function lookupCharProfile(rawChar: string): {
       convertedFromSimplified: converted,
       strokes: estStrokes,
       element: el,
+      strokeElement: el,
+      elementBasis: "數理尾數估算（未收錄字）",
       note: `未收錄字估算 ${estStrokes} 畫（建議核對康熙部首）· 數理屬${el}`,
       verified: false,
     };
@@ -92,6 +149,8 @@ function lookupCharProfile(rawChar: string): {
     convertedFromSimplified: false,
     strokes: latinStrokes,
     element: el,
+    strokeElement: el,
+    elementBasis: "外文數理換算",
     note: `外文字元 ${latinStrokes} 數 · 五行屬${el}`,
     verified: true,
   };
@@ -114,21 +173,64 @@ export function analyzeNameology(
   formerName: string | undefined,
   xiYong: ElementName[],
   jiShen: ElementName[],
-  zodiac?: string
+  zodiac?: string,
+  options?: AnalyzeNameologyOptions
 ): NameologyResult {
   const clean = (rawName || "緣主").trim() || "緣主";
   const rawChars = Array.from(clean.replace(/\s+/g, "")).slice(0, 4);
-  const profiles = rawChars.map((ch) => lookupCharProfile(ch));
+  const scriptModeUsed: NameScriptMode = options?.scriptMode || "auto";
+  const detectedScript = detectInputScript(rawChars);
+  const effectiveScript: "traditional" | "simplified" =
+    scriptModeUsed === "simplified"
+      ? "simplified"
+      : scriptModeUsed === "traditional"
+      ? "traditional"
+      : detectedScript === "traditional"
+      ? "traditional"
+      : "simplified";
+
+  const profiles = rawChars.map((ch) =>
+    lookupCharProfile(ch, effectiveScript, options?.charOverrides?.[ch])
+  );
   const tradChars = profiles.map((p) => p.tradChar);
   const normalizedTraditionalName = tradChars.join("");
   const anyConverted = profiles.some((p) => p.convertedFromSimplified);
 
-  const breakdown = profiles.map(({ char, strokes, element, note }) => ({
-    char,
-    strokes,
-    element,
-    note,
-  }));
+  // Collect 一簡多繁 disambiguation options whenever input contains an ambiguous character
+  const ambiguousChars: NameAmbiguousChar[] = [];
+  const seenAmbig = new Set<string>();
+  profiles.forEach((p) => {
+    const amb = AMBIGUOUS_SIMPLIFIED_MAP[p.char];
+    if (amb && !seenAmbig.has(p.char)) {
+      seenAmbig.add(p.char);
+      const alternatives = amb.options
+        .filter((opt) => Boolean(KANGXI_CHAR_DB[opt]))
+        .map((opt) => {
+          const [st, el] = KANGXI_CHAR_DB[opt];
+          return { char: opt, strokes: st, element: el, note: amb.reason };
+        });
+      if (alternatives.length >= 2) {
+        ambiguousChars.push({
+          inputChar: p.char,
+          chosenTrad: p.tradChar,
+          alternatives,
+        });
+      }
+    }
+  });
+
+  const breakdown = profiles.map(
+    ({ char, tradChar, convertedFromSimplified, strokes, element, strokeElement, elementBasis, note }) => ({
+      char,
+      tradChar,
+      convertedFromSimplified,
+      strokes,
+      element,
+      strokeElement,
+      elementBasis,
+      note,
+    })
+  );
 
   // Authentic Bear-Saki Wuge Calculation supporting 1..4 chars, Single & Compound Surnames (單姓 / 複姓)
   const isCompound =
@@ -504,9 +606,34 @@ export function analyzeNameology(
 
   const zodiacHint = zodiacAudit ? `${zodiacAudit.summary}（${zodiacAudit.tip}）` : undefined;
 
+  // Dual-axis WuXing distribution combining character semantic elements (1.5x) + 4 active grids (1.0x)
+  const rawDist: Record<ElementName, number> = { 木: 0, 火: 0, 土: 0, 金: 0, 水: 0 };
+  for (const p of profiles) {
+    rawDist[p.element] += 1.5;
+  }
+  for (const el of [renEl, diEl, waiEl, zongEl]) {
+    rawDist[el] += 1.0;
+  }
+  const distSum = Object.values(rawDist).reduce((a, b) => a + b, 0) || 1;
+  const elementDistribution: Record<ElementName, number> = {
+    木: Math.round((rawDist.木 / distSum) * 100),
+    火: Math.round((rawDist.火 / distSum) * 100),
+    土: Math.round((rawDist.土 / distSum) * 100),
+    金: Math.round((rawDist.金 / distSum) * 100),
+    水: Math.round((rawDist.水 / distSum) * 100),
+  };
+
+  const wuxingMethodNote =
+    "雙軸並行核對：單字採《康熙字典》部首字義五行（非音韻混算），五格三才採熊崎氏畫數尾數五行（1,2木・3,4火・5,6土・7,8金・9,0水），分軸呈現零混淆。";
+
   return {
     analyzedName: clean,
     normalizedTraditionalName: anyConverted ? normalizedTraditionalName : undefined,
+    detectedScript,
+    scriptModeUsed,
+    ambiguousChars: ambiguousChars.length > 0 ? ambiguousChars : undefined,
+    elementDistribution,
+    wuxingMethodNote,
     formerName: formerName?.trim() || undefined,
     isCompoundSurname: isCompound,
     charBreakdown: breakdown,

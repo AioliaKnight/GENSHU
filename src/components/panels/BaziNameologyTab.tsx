@@ -2,7 +2,14 @@
 
 import React, { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import type { BaziResult, ElementName, NameGridDetail, NameologyResult } from "@/lib/types";
+import type {
+  BaziResult,
+  ElementName,
+  NameGridDetail,
+  NameologyResult,
+  NameScriptMode,
+} from "@/lib/types";
+import { analyzeNameology } from "@/lib/engines/nameologyEngine";
 import { AppDialog } from "@/components/common/AppDialog";
 import {
   AlertTriangle,
@@ -25,6 +32,14 @@ const EL_COLOR: Record<ElementName, string> = {
   水: "wuxing-water",
 };
 
+const EL_BAR_COLOR: Record<ElementName, string> = {
+  木: "var(--wuxing-wood)",
+  火: "var(--wuxing-fire)",
+  土: "var(--wuxing-earth)",
+  金: "var(--wuxing-metal)",
+  水: "var(--wuxing-water)",
+};
+
 function getSanCaiBadgeClass(grade?: string, classicalLuck?: string): string {
   if (classicalLuck === "大吉" || grade === "上吉連生") return "pill-jade";
   if (classicalLuck === "凶" || grade === "磨練相克") return "pill-cinnabar";
@@ -39,13 +54,30 @@ function get81LuckBadgeClass(luckText: string): string {
 
 export function BaziNameologyTab({
   bazi,
-  nameology,
+  nameology: initialNameology,
 }: {
   bazi: BaziResult;
   nameology: NameologyResult;
 }) {
   const { dayMaster } = bazi;
   const [modalGridIdx, setModalGridIdx] = useState<number | null>(null);
+  const [scriptMode, setScriptMode] = useState<NameScriptMode>("auto");
+  const [charOverrides, setCharOverrides] = useState<Record<string, string>>({});
+
+  const nameology = useMemo(() => {
+    if (scriptMode === "auto" && Object.keys(charOverrides).length === 0) {
+      return initialNameology;
+    }
+    return analyzeNameology(
+      initialNameology.analyzedName,
+      initialNameology.formerName,
+      dayMaster.xiYong,
+      dayMaster.jiShen,
+      bazi.zodiac,
+      { scriptMode, charOverrides }
+    );
+  }, [initialNameology, scriptMode, charOverrides, dayMaster.xiYong, dayMaster.jiShen, bazi.zodiac]);
+
   const detailedGrids = nameology.fiveGridsDetailed || [];
   const sanCaiNodes = useMemo(
     () =>
@@ -81,21 +113,148 @@ export function BaziNameologyTab({
             )}
           </h3>
           <p className="text-xs text-[var(--text-muted)] mt-0.5">
-            融合康熙 1,699 正字實查字庫、熊崎氏正宗 81 數理（超 81 減 80）、125 組三才吉凶原典與 12 生肖字根逐字實查。
+            融合康熙 1,769 正字實查字庫、繁簡自動辨識、熊崎氏正宗 81 數理（超 81 減 80）、125 組三才吉凶原典與 12 生肖字根實查。
           </p>
         </div>
-        <span
-          className={`text-xs px-3 py-1 rounded-full font-bold ${
-            nameology.baziMatchScore >= 80
-              ? "pill-jade"
-              : nameology.baziMatchScore >= 65
-              ? "pill-gold"
-              : "pill-cinnabar"
-          }`}
-        >
-          綜合評分 {nameology.baziMatchScore}/100 · 三才【{nameology.sanCai}】
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex rounded-lg p-0.5 segmented-track text-[11px]">
+            {(
+              [
+                ["auto", "自動"],
+                ["traditional", "繁體"],
+                ["simplified", "簡體"],
+              ] as const
+            ).map(([modeKey, lbl]) => (
+              <button
+                key={modeKey}
+                type="button"
+                onClick={() => {
+                  setScriptMode(modeKey);
+                  setCharOverrides({});
+                }}
+                className={`min-h-[32px] px-2.5 py-1 rounded-md font-bold cursor-pointer touch-manipulation transition-colors ${
+                  scriptMode === modeKey
+                    ? "btn-imperial"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
+          <span
+            className={`text-xs px-3 py-1 rounded-full font-bold ${
+              nameology.baziMatchScore >= 80
+                ? "pill-jade"
+                : nameology.baziMatchScore >= 65
+                ? "pill-gold"
+                : "pill-cinnabar"
+            }`}
+          >
+            綜合評分 {nameology.baziMatchScore}/100 · 三才【{nameology.sanCai}】
+          </span>
+        </div>
       </div>
+
+      {/* One-to-Many Ambiguous Simplified->Traditional Selector */}
+      {nameology.ambiguousChars && nameology.ambiguousChars.length > 0 && (
+        <div className="reading-well-accent rounded-xl p-3.5 space-y-2 text-xs">
+          <div className="font-bold tone-brand">
+            一簡多繁／同形異字正字切換（點選即重算康熙五格與三才）
+          </div>
+          {nameology.ambiguousChars.map((amb) => (
+            <div
+              key={amb.inputChar}
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+            >
+              <span className="text-[11.5px] text-[var(--text-secondary)]">
+                「<strong className="text-[var(--text-main)]">{amb.inputChar}</strong>」：{amb.alternatives[0]?.note}
+              </span>
+              <div className="flex items-center gap-1.5 shrink-0">
+                {amb.alternatives.map((alt) => (
+                  <button
+                    key={alt.char}
+                    type="button"
+                    onClick={() =>
+                      setCharOverrides((prev) => ({ ...prev, [amb.inputChar]: alt.char }))
+                    }
+                    className={`min-h-[34px] px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer touch-manipulation border ${
+                      amb.chosenTrad === alt.char
+                        ? "btn-imperial"
+                        : "surface-card border-[var(--border-subtle)] text-[var(--text-secondary)]"
+                    }`}
+                  >
+                    {alt.char}（{alt.strokes}畫・{alt.element}）
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Character Breakdown + Dual-Axis WuXing Energy Distribution */}
+      {nameology.charBreakdown && nameology.charBreakdown.length > 0 && (
+        <div className="space-y-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {nameology.charBreakdown.map((c, idx) => (
+              <div key={`${c.char}-${idx}`} className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="font-serif-editorial text-lg font-bold text-[var(--text-main)]">
+                    {c.char}
+                    {c.convertedFromSimplified && c.tradChar ? (
+                      <span className="text-xs tone-indigo ml-1">→{c.tradChar}</span>
+                    ) : null}
+                  </span>
+                  <span className={`px-2 py-0.5 rounded text-[10.5px] font-bold ${EL_COLOR[c.element]}`}>
+                    {c.strokes}畫·{c.element}
+                  </span>
+                </div>
+                <div className="text-[10.5px] text-[var(--text-muted)]">
+                  {c.elementBasis || "康熙部首字義實查"}
+                  {c.strokeElement && c.strokeElement !== c.element ? `（數理屬${c.strokeElement}）` : ""}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {nameology.elementDistribution && (
+            <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-1">
+                <span className="font-bold text-[var(--text-main)]">
+                  姓名雙軸五行分佈（單字字義 × 五格數理）
+                </span>
+                <span className="text-[11px] text-[var(--text-muted)]">
+                  喜用：{dayMaster.xiYong.join("、")} ｜ 忌神：{dayMaster.jiShen.join("、")}
+                </span>
+              </div>
+              <div className="grid grid-cols-5 gap-1.5">
+                {(["木", "火", "土", "金", "水"] as ElementName[]).map((el) => {
+                  const pct = nameology.elementDistribution?.[el] ?? 0;
+                  const isXi = dayMaster.xiYong.includes(el);
+                  const isJi = dayMaster.jiShen.includes(el);
+                  return (
+                    <div key={el} className="surface-card rounded-lg p-2 text-center space-y-1 border border-[var(--border-subtle)]">
+                      <div className="flex items-center justify-center gap-1">
+                        <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${EL_COLOR[el]}`}>{el}</span>
+                        {isXi && <span className="text-[9.5px] font-bold tone-jade">喜</span>}
+                        {isJi && <span className="text-[9.5px] font-bold tone-cinnabar">忌</span>}
+                      </div>
+                      <div className="font-mono font-bold text-xs">{pct}%</div>
+                      <div className="h-1.5 rounded-full bg-[var(--bg-elevated)] overflow-hidden">
+                        <div className="h-full rounded-full" style={{ width: `${Math.max(4, pct)}%`, backgroundColor: EL_BAR_COLOR[el] }} />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              {nameology.wuxingMethodNote && (
+                <p className="text-[11px] text-[var(--text-muted)]">{nameology.wuxingMethodNote}</p>
+              )}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Transparent 4-Pillar 100-Point Nameology Score Breakdown */}
       {nameology.scoreBreakdown && nameology.scoreBreakdown.length > 0 && (
