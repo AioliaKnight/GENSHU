@@ -1416,15 +1416,15 @@ export async function run(ctx) {
   });
 
   await test("68. Human Design 36-Channel Circuit/Type Enrichment, Live Transits & 4-Type Connection Chart", async () => {
-    const { HD_CHANNELS_36 } = await import("@/lib/data/humanDesignChannelsDB");
+    const { ALL_CHANNELS } = await import("@/lib/data/humanDesignChannelsDB");
     const {
       calculateHumanDesign,
       calculateHumanDesignTransits,
       calculateHumanDesignConnection,
     } = await import("@/lib/engines/humanDesignEngine");
 
-    assert.equal(HD_CHANNELS_36.length, 36, "Must contain all 36 Human Design channels");
-    for (const ch of HD_CHANNELS_36) {
+    assert.equal(ALL_CHANNELS.length, 36, "Must contain all 36 Human Design channels");
+    for (const ch of ALL_CHANNELS) {
       assert.ok(ch.circuit && ch.circuit.length > 0, `Channel ${ch.id} must define circuit`);
       assert.ok(
         ["顯示型", "生產型", "投射型"].includes(ch.channelType),
@@ -1578,12 +1578,12 @@ export async function run(ctx) {
   });
 
   await test("73. LiuYao 30-Day YingQi Calendar Predictor & Deep Almanac Personal Zodiac Clash", async () => {
-    const { castLiuYao, calculateLiuYaoYingQi } = await import("@/lib/engines/liuyaoEngine");
+    const { calculateLiuYao, calculateLiuYaoYingQi } = await import("@/lib/engines/liuyaoEngine");
     const { computeDailyAlmanacDeep } = await import("@/lib/engines/almanacDeepEngine");
 
-    const ly = castLiuYao({
+    const ly = calculateLiuYao({
       question: "合作簽約時機",
-      method: "number",
+      method: "numbers",
       numbers: [3, 7, 2],
     });
     const yq = calculateLiuYaoYingQi(ly, new Date(2026, 5, 15, 12, 0, 0));
@@ -1617,28 +1617,33 @@ export async function run(ctx) {
     assert.equal(MOUNTAINS_24.length, 24, "Must define all 24 mountains");
     const chart = calculateXuanKongHouseChart(9, "午");
     assert.equal(chart.palaces.length, 9, "XuanKong chart must compute all 9 LoShu palaces");
-    assert.ok(["旺山旺向", "上山下水", "雙星會坐", "雙星會向"].includes(chart.patternName));
+    assert.ok(["旺山旺向", "上山下水", "雙星會坐", "雙星會向"].includes(chart.formation));
 
     const bazhai = calculateBaZhaiMansions("坎");
     assert.equal(bazhai.sectors.length, 8, "BaZhai must map all 8 directional sectors");
-    assert.equal(bazhai.sectors.filter((s) => s.auspicious).length, 4, "BaZhai must have exactly 4 auspicious stars");
+    assert.equal(bazhai.sectors.filter((s) => s.isAuspicious).length, 4, "BaZhai must have exactly 4 auspicious stars");
   });
 
   await test("76. Kabbalah 72 Names of God (Shem HaMephorash) & Multi-System Gematria Engine", async () => {
     const {
-      SHEM_72_NAMES,
+      SHEM_72_NAMES_DB,
       lookupNatalShem72,
       calculateMultiGematria,
     } = await import("@/lib/engines/kabbalahShem72Engine");
 
-    assert.equal(SHEM_72_NAMES.length, 72, "Must define all 72 Shem HaMephorash names");
+    assert.equal(SHEM_72_NAMES_DB.length, 72, "Must define all 72 Shem HaMephorash names");
     const shem0 = lookupNatalShem72(0);
     const shem359 = lookupNatalShem72(359.9);
     assert.equal(shem0.index, 1);
     assert.equal(shem359.index, 72);
 
     const gem = calculateMultiGematria("GENSHU");
-    assert.ok(gem.englishOrdinal > 0 && gem.chaldean > 0 && gem.pythagorean >= 1 && gem.pythagorean <= 9);
+    assert.ok(
+      gem.englishOrdinal > 0 &&
+        gem.pythagoreanReduced >= 1 &&
+        gem.sephirahNum >= 1 &&
+        gem.sephirahNum <= 10
+    );
   });
 
   await test("77. AI-Ready Structured Chart Context Pack (Markdown + JSON Prompt Bundle)", async () => {
