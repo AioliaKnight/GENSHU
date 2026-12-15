@@ -27,9 +27,9 @@ export function HumanDesignTransitCard({ hd }: { hd: HumanDesignResult }) {
   }, [hd, dateStr, useToday]);
 
   return (
-    <div className="surface-card rounded-2xl p-5 border border-[var(--border-subtle)] space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+    <div className="surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="min-w-0">
           <span className="text-[11px] tracking-[0.18em] uppercase tone-gold font-semibold">
             LIVE TRANSITS · 流日能量過境
           </span>
@@ -37,7 +37,7 @@ export function HumanDesignTransitCard({ hd }: { hd: HumanDesignResult }) {
             流日過境閘門 × 今日限定接通通道
           </h4>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 w-full sm:w-auto">
           <input
             type="date"
             value={useToday ? transit.dateText : dateStr}
@@ -45,16 +45,16 @@ export function HumanDesignTransitCard({ hd }: { hd: HumanDesignResult }) {
               setUseToday(false);
               setDateStr(e.target.value);
             }}
-            className="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-main)]"
+            className="mingli-field flex-1 sm:flex-none min-h-[40px] text-xs px-2.5 py-1.5 rounded-xl font-mono"
             aria-label="選擇流日過境日期"
           />
           <button
             type="button"
             onClick={() => setUseToday(true)}
-            className={`text-xs px-3 py-1.5 rounded-lg border transition-colors ${
+            className={`min-h-[40px] text-xs px-3.5 py-1.5 rounded-xl border transition-colors cursor-pointer touch-manipulation active:scale-[0.98] shrink-0 ${
               useToday
                 ? "border-[var(--accent-gold)] tone-gold bg-[var(--accent-gold)]/10 font-semibold"
-                : "border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
             切換今日

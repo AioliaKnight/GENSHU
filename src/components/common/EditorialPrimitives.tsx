@@ -247,10 +247,10 @@ export function SongFolioHero({
 
   return (
     <section
-      className={`relative antique-frame rounded-xl p-5 sm:p-6 overflow-hidden ${className}`}
+      className={`relative antique-frame rounded-xl p-4 sm:p-6 overflow-hidden ${className}`}
     >
       <CelestialArchivalBackdrop align={backdropAlign} motif={backdropMotif} />
-      <div className="relative z-10 space-y-4">
+      <div className="relative z-10 space-y-3 sm:space-y-4">
         {/* Graphic Typography Masthead: Pure Title + Breathable Subtitle */}
         <div className="space-y-2 min-w-0">
           <h2 className="folio-title flex items-center gap-2.5 flex-wrap">

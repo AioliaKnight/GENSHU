@@ -721,7 +721,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
 
   return (
     <div className={inkNightMode ? "theme-ink min-h-[100dvh]" : "min-h-[100dvh]"}>
-      <div className="relative min-h-[100dvh] overflow-x-clip select-none bg-[var(--bg-page)] text-[var(--text-main)] pb-[calc(6.25rem+env(safe-area-inset-bottom))] md:pb-12">
+      <div className="relative min-h-[100dvh] overflow-x-clip select-none bg-[var(--bg-page)] text-[var(--text-main)] pb-[calc(6.75rem+env(safe-area-inset-bottom))] md:pb-12">
         {/* Ultra-Subtle Living Ambient Celestial Mist Orbs (GPU-composited, zero distraction) */}
         <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 no-print" aria-hidden="true">
           <div className="ambient-orb-gold absolute -top-32 -left-24 w-[520px] h-[520px] rounded-full" />
@@ -731,7 +731,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
         {/* Bespoke Song-Edition Brand Masthead Header (Mobile-First Luxury Breathing Room) */}
         <header className="header-gallery sticky top-0 z-30 pt-[env(safe-area-inset-top)] backdrop-blur-xl [transform:translate3d(0,0,0)] border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/90 select-none no-print">
           <div className="header-brand-hairline w-full" aria-hidden="true" />
-          <div className="max-w-[1380px] mx-auto px-3.5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-4">
+          <div className="max-w-[1380px] mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
             <button
               type="button"
               onClick={() => handleNavigate("overview")}
@@ -816,7 +816,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
               <button
                 type="button"
                 onClick={() => setShowGlossary(true)}
-                className="min-h-[38px] sm:min-h-[36px] w-[38px] sm:w-auto text-xs sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center justify-center gap-1.5 cursor-pointer font-semibold active:scale-95"
+                className="min-h-[40px] sm:min-h-[36px] w-[40px] sm:w-auto text-xs sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation font-semibold active:scale-95"
                 aria-label="開啟十脈典籍百科"
                 title="十脈典籍百科與資料庫管理（快捷鍵 ⌘K / Ctrl+K）"
               >
@@ -833,7 +833,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
           <ScrollProgressBar loading={loading} />
         </header>
 
-        <div className="relative z-10 max-w-[1380px] mx-auto px-3.5 sm:px-6 py-3.5 sm:py-7">
+        <div className="relative z-10 max-w-[1380px] mx-auto px-3 sm:px-6 py-3 sm:py-7">
           {/* PWA Mobile Install Prompt Banner */}
           <div className="mb-3 no-print">
             <PwaInstallBanner />
@@ -1074,14 +1074,14 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
             {/* Main Reading & Analysis Column */}
             <main className="min-w-0 space-y-3.5 sm:space-y-5">
               {/* Bespoke Mobile/Tablet Archival Identity Ribbon */}
-              <div className="lg:hidden w-full mobile-dossier-ribbon rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 no-print">
+              <div className="lg:hidden w-full mobile-dossier-ribbon rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2 no-print">
                 <button
                   type="button"
                   onClick={() => openBirthStudio("create")}
-                  className="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer group"
+                  className="flex items-center gap-2 min-w-0 flex-1 text-left cursor-pointer touch-manipulation group"
                 >
                   <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center font-serif-editorial font-bold text-[15px] shrink-0 ${
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center font-serif-editorial font-bold text-[14px] shrink-0 ${
                       form.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
                     }`}
                   >
@@ -1105,7 +1105,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <button
                     type="button"
                     onClick={() => openBirthStudio("saved")}
-                    className="min-h-[36px] text-[11px] px-2.5 py-1.5 rounded-xl reading-well font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95 text-[var(--text-main)]"
+                    className="min-h-[40px] min-w-[40px] text-[11px] px-2.5 py-1.5 rounded-xl reading-well font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation active:scale-95 text-[var(--text-main)]"
                     aria-label="開啟命造收藏庫"
                   >
                     <Star className="w-3.5 h-3.5 tone-gold" />
@@ -1114,9 +1114,9 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <button
                     type="button"
                     onClick={() => openBirthStudio("create")}
-                    className="min-h-[36px] text-[11.5px] px-3 py-1.5 rounded-xl btn-secondary font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95"
+                    className="min-h-[40px] text-[11.5px] px-3 py-1.5 rounded-xl btn-secondary font-semibold inline-flex items-center gap-1 cursor-pointer touch-manipulation active:scale-95"
                   >
-                    <SlidersHorizontal className="w-3 h-3 tone-brand" />
+                    <SlidersHorizontal className="w-3.5 h-3.5 tone-brand" />
                     <span>{isDefaultDemo ? "輸生辰" : "換命盤"}</span>
                   </button>
                 </div>

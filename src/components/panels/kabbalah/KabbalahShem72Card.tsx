@@ -73,7 +73,7 @@ export function KabbalahShem72Card({
             value={queryText}
             onChange={(e) => setQueryText(e.target.value)}
             placeholder="輸入英文名、中文名或希伯來字詞進行數秘共振解碼"
-            className="flex-1 px-3 py-2 rounded-xl surface-elevated border border-[var(--border-strong)]/60 text-xs sm:text-sm text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-gold)]"
+            className="mingli-field flex-1 min-h-[42px] px-3 py-2 rounded-xl text-xs sm:text-sm"
           />
         </div>
 

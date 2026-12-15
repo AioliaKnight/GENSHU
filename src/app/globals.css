@@ -1923,10 +1923,13 @@ canvas {
   -webkit-touch-callout: none;
 }
 
-/* Preserve normal text selection & editing inside form inputs */
+/* Preserve normal text selection & editing inside form inputs and copyable code/prompt blocks */
 input,
 textarea,
 select,
+pre,
+code,
+.select-text,
 [contenteditable="true"],
 [contenteditable=""] {
   -webkit-user-select: text !important;
@@ -1946,6 +1949,39 @@ div[id] {
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x proximity;
   overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.mobile-scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mobile-First Ergonomics & Compact Viewport Guardrails (360px-640px) */
+@media (max-width: 640px) {
+  .editorial-callout {
+    padding: 0.78rem 0.9rem;
+  }
+  .folio-title {
+    font-size: clamp(1.16rem, 4.8vw, 1.44rem);
+    line-height: 1.36;
+  }
+  .folio-subtitle {
+    font-size: 0.825rem;
+    line-height: 1.68;
+  }
+  .tier-action-row {
+    gap: 0.45rem;
+  }
+  .tier-tag-row {
+    gap: 0.35rem;
+  }
+  .antique-frame::before {
+    inset: 3px;
+  }
+  pre {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
 }
 
 /* Anti-Flicker & Zero Layout-Shift Stabilization */

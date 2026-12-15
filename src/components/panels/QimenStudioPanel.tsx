@@ -202,24 +202,28 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
 
         {/* Custom Date & Shichen Controls */}
         {timeMode === "custom" && (
-          <div className="flex flex-wrap items-center gap-2.5 p-3 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs">
-            <label className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-muted)]">
-              <CalendarClock className="w-3.5 h-3.5 tone-gold" />
-              日期：
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 p-3 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs">
+            <label className="flex sm:inline-flex items-center justify-between sm:justify-start gap-2 font-semibold text-[var(--text-muted)] w-full sm:w-auto">
+              <span className="inline-flex items-center gap-1.5 shrink-0">
+                <CalendarClock className="w-3.5 h-3.5 tone-gold" />
+                日期：
+              </span>
               <input
                 type="date"
                 value={customDateStr}
                 onChange={(e) => setCustomDateStr(e.target.value)}
-                className="px-2.5 py-1 rounded-lg surface-card border border-[var(--border-strong)]/70 text-[var(--text-main)] font-mono"
+                className="mingli-field min-h-[40px] flex-1 sm:flex-none px-2.5 py-1.5 rounded-xl font-mono"
               />
             </label>
-            <label className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-muted)]">
-              <Clock className="w-3.5 h-3.5 tone-indigo" />
-              時辰：
+            <label className="flex sm:inline-flex items-center justify-between sm:justify-start gap-2 font-semibold text-[var(--text-muted)] w-full sm:w-auto">
+              <span className="inline-flex items-center gap-1.5 shrink-0">
+                <Clock className="w-3.5 h-3.5 tone-indigo" />
+                時辰：
+              </span>
               <select
                 value={customHour}
                 onChange={(e) => setCustomHour(Number(e.target.value))}
-                className="px-2.5 py-1 rounded-lg surface-card border border-[var(--border-strong)]/70 text-[var(--text-main)] font-semibold"
+                className="mingli-field min-h-[40px] flex-1 sm:flex-none px-2.5 py-1.5 rounded-xl font-semibold"
               >
                 {SHICHEN_OPTIONS.map((opt) => (
                   <option key={opt.hour} value={opt.hour}>
@@ -292,7 +296,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
               問事用神導航（自動定位九宮焦點）
             </h3>
           </div>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 w-full sm:w-auto">
             {(
               [
                 ["general", "綜合事體"],
@@ -311,7 +315,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                   const nextFocus = analyzeQimenInquiry(board, key);
                   setSelectedPalaceNum(nextFocus.primaryPalaceNum);
                 }}
-                className={`px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer transition-all border ${
+                className={`min-h-[38px] px-2.5 py-1.5 rounded-lg text-[11px] font-bold cursor-pointer touch-manipulation active:scale-[0.98] transition-all border text-center ${
                   inquiryTopic === key
                     ? "pill-gold border-[var(--accent-gold)]"
                     : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"

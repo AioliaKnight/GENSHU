@@ -163,7 +163,11 @@ export function FortuneKLineChart({
           }
         >
 
-          <div className="w-full overflow-x-auto pb-2 -mx-1 px-1">
+          <div className="sm:hidden text-[11px] text-[var(--text-muted)] flex items-center justify-between px-0.5">
+            <span>左右滑動檢視 45 年波段，點擊任一 K 棒查看詳解</span>
+            <span className="font-mono tone-gold">← 滑動 →</span>
+          </div>
+          <div className="w-full overflow-x-auto mobile-scroll-x pb-2 -mx-1 px-1">
             <svg
               viewBox={`0 0 ${width} ${height}`}
               className="w-full min-w-[680px] h-auto select-none"
@@ -362,7 +366,7 @@ export function FortuneKLineChart({
                     key={yr.year}
                     type="button"
                     onClick={() => setSelected(yr)}
-                    className="px-2.5 py-1 rounded-lg pill-jade font-bold text-[11px] cursor-pointer"
+                    className="min-h-[38px] px-2.5 py-1.5 rounded-lg pill-jade font-bold text-[11px] cursor-pointer touch-manipulation active:scale-[0.98]"
                   >
                     {yr.year}（{yr.ganZhi} · {yr.close}分）
                   </button>
@@ -377,7 +381,7 @@ export function FortuneKLineChart({
                     key={yr.year}
                     type="button"
                     onClick={() => setSelected(yr)}
-                    className="px-2.5 py-1 rounded-lg pill-cinnabar font-bold text-[11px] cursor-pointer"
+                    className="min-h-[38px] px-2.5 py-1.5 rounded-lg pill-cinnabar font-bold text-[11px] cursor-pointer touch-manipulation active:scale-[0.98]"
                   >
                     {yr.year}（{yr.ganZhi} · 低{yr.low}）
                   </button>
@@ -398,7 +402,7 @@ export function FortuneKLineChart({
                       const hit = data.find((d) => d.year === sig.year);
                       if (hit) setSelected(hit);
                     }}
-                    className="w-full text-left rounded-lg px-2.5 py-1.5 surface-card hover:border-[var(--accent-gold)] border border-transparent cursor-pointer transition-all"
+                    className="w-full min-h-[38px] text-left rounded-lg px-2.5 py-2 surface-card hover:border-[var(--accent-gold)] border border-transparent cursor-pointer touch-manipulation active:scale-[0.98] transition-all"
                   >
                     <div className="flex items-center justify-between gap-1 text-[11px]">
                       <span className="font-bold text-[var(--text-main)]">{sig.label}</span>
@@ -448,13 +452,13 @@ export function FortuneKLineChart({
                     prev === null ? 0 : (prev - 1 + data.length) % data.length
                   )
                 }
-                className="px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center gap-1 cursor-pointer"
+                className="min-h-[42px] flex-1 sm:flex-none px-3.5 py-2 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-bold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation active:scale-[0.98]"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 前一年
               </button>
-              <span className="font-mono text-[11px] text-[var(--text-muted)]">
-                {modalPoint?.year}（{modalIdx + 1} / {data.length}）
+              <span className="font-mono text-[11px] text-[var(--text-muted)] shrink-0 px-1">
+                {modalPoint?.year}（{modalIdx + 1}/{data.length}）
               </span>
               <button
                 type="button"
@@ -463,7 +467,7 @@ export function FortuneKLineChart({
                     prev === null ? 0 : (prev + 1) % data.length
                   )
                 }
-                className="px-3 py-1.5 rounded-xl btn-imperial font-bold inline-flex items-center gap-1 cursor-pointer"
+                className="min-h-[42px] flex-1 sm:flex-none px-3.5 py-2 rounded-xl btn-imperial font-bold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation active:scale-[0.98]"
               >
                 後一年
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -473,8 +477,8 @@ export function FortuneKLineChart({
         }
       >
         {modalPoint && (
-          <div className="p-5 space-y-4">
-            <div className="grid grid-cols-4 gap-2 text-center font-mono">
+          <div className="p-4 sm:p-5 space-y-4">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-mono">
               {[
                 ["開盤 Open", modalPoint.open, false],
                 ["最高 High", modalPoint.high, false],

@@ -50,7 +50,7 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
         <button
           type="button"
           onClick={() => setCastSeed((n) => n + 1)}
-          className="px-3 py-1.5 rounded-lg text-xs font-bold surface-elevated border border-[var(--border-strong)]/60 hover:border-[var(--accent-gold)] inline-flex items-center gap-1.5 cursor-pointer transition-all"
+          className="w-full sm:w-auto min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold surface-elevated border border-[var(--border-strong)]/60 hover:border-[var(--accent-gold)] inline-flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.98] transition-all"
         >
           <RefreshCw className="w-3.5 h-3.5 tone-gold" />
           重新起課
@@ -65,16 +65,16 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="輸入欲占事項（例如：本季專案合作是否順利）"
-            className="flex-1 px-3 py-2 rounded-xl surface-elevated border border-[var(--border-strong)]/60 text-xs sm:text-sm text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-gold)]"
+            className="mingli-field flex-1 min-h-[42px] px-3 py-2 rounded-xl text-xs sm:text-sm"
           />
         </div>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex overflow-x-auto mobile-scroll-x scrollbar-none sm:flex-wrap gap-1.5 pb-0.5">
           {PRESET_QUESTIONS.map((q) => (
             <button
               key={q}
               type="button"
               onClick={() => setQuestion(q)}
-              className={`px-2.5 py-1 rounded-full text-[11px] font-medium cursor-pointer transition-all border ${
+              className={`min-h-[36px] px-3 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer touch-manipulation active:scale-[0.98] transition-all border shrink-0 snap-start ${
                 question === q
                   ? "pill-gold border-[var(--accent-gold)] font-bold"
                   : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"

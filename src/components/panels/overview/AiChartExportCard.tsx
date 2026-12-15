@@ -60,7 +60,7 @@ export function AiChartExportCard({
           </p>
         </div>
 
-        <div className="inline-flex rounded-lg p-0.5 surface-elevated border border-[var(--border-subtle)] text-[11px]">
+        <div className="grid grid-cols-3 sm:inline-flex rounded-xl p-1 surface-elevated border border-[var(--border-subtle)] text-[11px] w-full sm:w-auto gap-1">
           {(
             [
               ["all", "全體系"],
@@ -72,7 +72,7 @@ export function AiChartExportCard({
               key={k}
               type="button"
               onClick={() => setScope(k)}
-              className={`px-2.5 py-1 rounded-md font-bold cursor-pointer transition-all ${
+              className={`min-h-[38px] px-2 sm:px-2.5 py-1.5 rounded-lg font-bold cursor-pointer touch-manipulation active:scale-[0.98] transition-all truncate ${
                 scope === k
                   ? "pill-gold"
                   : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -84,7 +84,7 @@ export function AiChartExportCard({
         </div>
       </div>
 
-      <pre className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] text-[11px] font-mono text-[var(--text-secondary)] max-h-[160px] overflow-y-auto whitespace-pre-wrap leading-relaxed">
+      <pre className="select-text rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] text-[11.5px] font-mono text-[var(--text-secondary)] max-h-[180px] overflow-y-auto whitespace-pre-wrap leading-relaxed">
         {bundle.markdownPrompt}
       </pre>
 
@@ -92,7 +92,7 @@ export function AiChartExportCard({
         <button
           type="button"
           onClick={() => handleCopy("md")}
-          className="px-3.5 py-1.5 rounded-lg btn-imperial font-bold inline-flex items-center gap-1.5 cursor-pointer"
+          className="w-full sm:w-auto min-h-[42px] px-4 py-2 rounded-xl btn-imperial font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.98]"
         >
           {copiedMode === "md" ? <Check className="w-3.5 h-3.5" /> : <Sparkles className="w-3.5 h-3.5" />}
           {copiedMode === "md" ? "已複製 AI 提示詞包" : "一鍵複製 AI 對話提示詞"}
@@ -101,7 +101,7 @@ export function AiChartExportCard({
         <button
           type="button"
           onClick={() => handleCopy("json")}
-          className="px-3 py-1.5 rounded-lg btn-secondary font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+          className="flex-1 sm:flex-none min-h-[40px] px-3 py-1.5 rounded-xl btn-secondary font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.98]"
         >
           {copiedMode === "json" ? <Check className="w-3.5 h-3.5 tone-jade" /> : <Copy className="w-3.5 h-3.5" />}
           {copiedMode === "json" ? "已複製 JSON" : "複製結構化 JSON"}
@@ -109,8 +109,8 @@ export function AiChartExportCard({
 
         <button
           type="button"
-          onClick={handleDownloadJson}
-          className="px-3 py-1.5 rounded-lg btn-secondary font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+          onClick={() => handleDownloadJson()}
+          className="flex-1 sm:flex-none min-h-[40px] px-3 py-1.5 rounded-xl btn-secondary font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.98]"
         >
           <Download className="w-3.5 h-3.5" />
           下載 JSON 檔

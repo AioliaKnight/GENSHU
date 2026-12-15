@@ -153,13 +153,13 @@ export function AstroPatternsAndProfectionCard({
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        <div className="flex overflow-x-auto mobile-scroll-x scrollbar-none gap-2 pb-1 sm:grid sm:grid-cols-5 sm:overflow-visible sm:pb-0">
           {profectionOverview.timeline.map((item) => (
             <button
               key={item.year}
               type="button"
               onClick={() => setSelectedYear(item.year)}
-              className={`rounded-xl p-2.5 text-left border transition-all cursor-pointer ${
+              className={`min-w-[132px] sm:min-w-0 shrink-0 snap-start min-h-[78px] rounded-xl p-2.5 text-left border transition-all cursor-pointer touch-manipulation active:scale-[0.98] ${
                 item.isCurrent
                   ? "surface-card border-[var(--accent-gold)] ring-1 ring-[var(--accent-gold)]/30"
                   : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"

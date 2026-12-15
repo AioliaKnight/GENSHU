@@ -88,7 +88,7 @@ export function MobileBackToTopButton() {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="回到頂部"
-      className="md:hidden fixed right-3.5 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-30 w-10 h-10 rounded-full surface-card border border-[var(--border-strong)] shadow-lg flex items-center justify-center tone-cinnabar cursor-pointer touch-manipulation active:scale-95 [transform:translate3d(0,0,0)] no-print"
+      className="md:hidden fixed right-3.5 bottom-[calc(5.35rem+env(safe-area-inset-bottom))] z-30 w-11 h-11 rounded-full surface-card border border-[var(--accent-brand)]/45 flex items-center justify-center tone-brand cursor-pointer touch-manipulation active:scale-95 [transform:translate3d(0,0,0)] no-print"
     >
       <ArrowUp className="w-4 h-4" />
     </button>

@@ -33,7 +33,7 @@ export function TarotDecisionSpreadCard() {
         <button
           type="button"
           onClick={() => setSeed((n) => n + 1)}
-          className="px-3.5 py-1.5 rounded-lg btn-imperial text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+          className="w-full sm:w-auto min-h-[42px] px-4 py-2 rounded-xl btn-imperial text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.98]"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           重新抽牌比較
@@ -47,21 +47,21 @@ export function TarotDecisionSpreadCard() {
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder="核心決策問題"
-          className="px-3 py-2 rounded-xl surface-elevated border border-[var(--border-strong)]/60 text-[var(--text-main)]"
+          className="mingli-field min-h-[42px] px-3 py-2 rounded-xl"
         />
         <input
           type="text"
           value={optionA}
           onChange={(e) => setOptionA(e.target.value)}
           placeholder="選項 A 描述"
-          className="px-3 py-2 rounded-xl surface-elevated border border-[var(--border-strong)]/60 text-[var(--text-main)]"
+          className="mingli-field min-h-[42px] px-3 py-2 rounded-xl"
         />
         <input
           type="text"
           value={optionB}
           onChange={(e) => setOptionB(e.target.value)}
           placeholder="選項 B 描述"
-          className="px-3 py-2 rounded-xl surface-elevated border border-[var(--border-strong)]/60 text-[var(--text-main)]"
+          className="mingli-field min-h-[42px] px-3 py-2 rounded-xl"
         />
       </div>
 
@@ -129,7 +129,7 @@ export function TarotDecisionSpreadCard() {
                 （{slot.card.element}）
               </span>
             </div>
-            <p className="text-[11px] text-[var(--text-muted)] leading-relaxed line-clamp-3">
+            <p className="text-xs sm:text-[11.5px] text-[var(--text-muted)] leading-relaxed">
               {slot.reading}
             </p>
           </div>

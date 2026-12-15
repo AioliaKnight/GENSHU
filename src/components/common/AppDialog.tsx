@@ -51,7 +51,7 @@ export function AppDialog({
             </div>
 
             {/* Header */}
-            <div className="px-5 py-3.5 sm:py-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3 shrink-0">
+            <div className="px-4 py-3 sm:px-5 sm:py-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-2.5 sm:gap-3 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
                 {icon && (
                   <div className="w-9 h-9 rounded-xl btn-imperial flex items-center justify-center shrink-0 ">
@@ -59,11 +59,11 @@ export function AppDialog({
                   </div>
                 )}
                 <div className="min-w-0">
-                  <Dialog.Title className="font-serif-editorial font-bold text-base truncate">
+                  <Dialog.Title className="font-serif-editorial font-bold text-[15px] sm:text-base truncate">
                     {title}
                   </Dialog.Title>
                   {description && (
-                    <Dialog.Description className="text-[11px] text-[var(--text-muted)] truncate mt-0.5">
+                    <Dialog.Description className="text-[11px] text-[var(--text-muted)] line-clamp-2 sm:truncate mt-0.5">
                       {description}
                     </Dialog.Description>
                   )}
@@ -72,7 +72,7 @@ export function AppDialog({
               <Dialog.Close asChild>
                 <button
                   type="button"
-                  className="p-2 rounded-xl surface-elevated hover:border-[var(--border-strong)] cursor-pointer active:scale-95 shrink-0 transition-colors"
+                  className="w-10 h-10 rounded-xl surface-elevated hover:border-[var(--border-strong)] flex items-center justify-center cursor-pointer touch-manipulation active:scale-95 shrink-0 transition-colors"
                   aria-label="關閉視窗"
                 >
                   <X className="w-4 h-4" />
@@ -87,7 +87,7 @@ export function AppDialog({
 
             {/* Optional Sticky Footer (e.g. Prev/Next Navigation) */}
             {footer && (
-              <div className="px-5 py-3 border-t border-[var(--border-subtle)] surface-elevated/70 shrink-0 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+              <div className="px-4 sm:px-5 py-3 border-t border-[var(--border-subtle)] surface-elevated/70 shrink-0 pb-[max(0.85rem,env(safe-area-inset-bottom))]">
                 {footer}
               </div>
             )}

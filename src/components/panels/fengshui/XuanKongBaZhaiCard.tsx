@@ -62,14 +62,14 @@ export function XuanKongBaZhaiCard() {
             <p className="text-xs text-[var(--text-muted)]">{xuanKong.formationSummary}</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <div className="inline-flex rounded-lg p-0.5 surface-elevated border border-[var(--border-subtle)]">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 text-xs w-full sm:w-auto">
+            <div className="grid grid-cols-3 sm:inline-flex rounded-xl p-1 surface-elevated border border-[var(--border-subtle)] gap-1">
               {([7, 8, 9] as const).map((p) => (
                 <button
                   key={p}
                   type="button"
                   onClick={() => setPeriod(p)}
-                  className={`px-2.5 py-1 rounded-md font-bold cursor-pointer transition-all ${
+                  className={`min-h-[38px] px-3 py-1.5 rounded-lg font-bold cursor-pointer touch-manipulation active:scale-[0.98] transition-all ${
                     period === p
                       ? "pill-gold"
                       : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -80,12 +80,12 @@ export function XuanKongBaZhaiCard() {
               ))}
             </div>
 
-            <label className="inline-flex items-center gap-1.5 text-[var(--text-muted)] font-semibold">
-              朝向二十四山：
+            <label className="flex sm:inline-flex items-center justify-between sm:justify-start gap-2 text-[var(--text-muted)] font-semibold w-full sm:w-auto">
+              <span className="shrink-0">朝向二十四山：</span>
               <select
                 value={facingMountain}
                 onChange={(e) => setFacingMountain(e.target.value)}
-                className="px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-strong)]/60 text-[var(--text-main)] font-bold"
+                className="mingli-field min-h-[40px] flex-1 sm:flex-none px-2.5 py-1.5 rounded-xl font-bold"
               >
                 {MOUNTAINS_24.map((m) => (
                   <option key={m.name} value={m.name}>
@@ -97,8 +97,8 @@ export function XuanKongBaZhaiCard() {
           </div>
         </div>
 
-        {/* 3x3 Lo Shu XuanKong Grid */}
-        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+        {/* 3x3 Lo Shu XuanKong Grid (Mobile-Optimized 360px+ Safe) */}
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-3">
           {xuanKong.palaces.map((cell) => {
             const borderCls =
               cell.tone === "jade"
@@ -111,37 +111,39 @@ export function XuanKongBaZhaiCard() {
             return (
               <div
                 key={cell.palaceNum}
-                className={`rounded-xl p-3 surface-elevated border ${borderCls} space-y-1.5 text-xs`}
+                className={`rounded-xl p-2 sm:p-3 surface-elevated border ${borderCls} space-y-1.5 text-xs min-w-0 flex flex-col justify-between`}
               >
-                <div className="flex items-center justify-between gap-1 text-[10.5px]">
-                  <span className="font-bold text-[var(--text-muted)]">{cell.direction}</span>
-                  <div className="flex items-center gap-1">
-                    {cell.isSitting && (
-                      <span className="px-1.5 py-0.5 rounded pill-indigo font-bold text-[9.5px]">
-                        坐山
-                      </span>
-                    )}
-                    {cell.isFacing && (
-                      <span className="px-1.5 py-0.5 rounded pill-gold font-bold text-[9.5px]">
-                        朝向
-                      </span>
-                    )}
-                  </div>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[10px] sm:text-[10.5px] min-w-0">
+                  <span className="font-bold text-[var(--text-muted)] truncate">{cell.direction}</span>
+                  {(cell.isSitting || cell.isFacing) && (
+                    <div className="flex items-center gap-1 shrink-0">
+                      {cell.isSitting && (
+                        <span className="px-1.5 py-0.5 rounded pill-indigo font-bold text-[9.5px] leading-none">
+                          坐山
+                        </span>
+                      )}
+                      {cell.isFacing && (
+                        <span className="px-1.5 py-0.5 rounded pill-gold font-bold text-[9.5px] leading-none">
+                          朝向
+                        </span>
+                      )}
+                    </div>
+                  )}
                 </div>
 
-                <div className="flex items-baseline justify-between font-mono pt-0.5">
-                  <span className="text-sm font-bold tone-jade" title="山星（人丁／健康）">
+                <div className="grid grid-cols-3 text-center items-baseline font-mono pt-0.5 gap-0.5">
+                  <span className="text-xs sm:text-sm font-bold tone-jade" title="山星（人丁／健康）">
                     山{cell.mountainStar}
                   </span>
-                  <span className="text-xs text-[var(--text-muted)]" title="運盤星">
+                  <span className="text-[11px] sm:text-xs text-[var(--text-muted)]" title="運盤星">
                     運{cell.baseStar}
                   </span>
-                  <span className="text-sm font-bold tone-gold" title="向星（財運／事業）">
+                  <span className="text-xs sm:text-sm font-bold tone-gold" title="向星（財運／事業）">
                     向{cell.waterStar}
                   </span>
                 </div>
 
-                <p className="text-[11px] text-[var(--text-muted)] leading-snug">{cell.verdict}</p>
+                <p className="text-[10.5px] sm:text-[11px] text-[var(--text-muted)] leading-snug break-words">{cell.verdict}</p>
               </div>
             );
           })}
@@ -164,13 +166,15 @@ export function XuanKongBaZhaiCard() {
             <p className="text-xs text-[var(--text-muted)]">{baZhai.summary}</p>
           </div>
 
-          <label className="inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)] font-semibold">
-            <Compass className="w-3.5 h-3.5 tone-gold" />
-            宅卦坐向：
+          <label className="flex sm:inline-flex items-center justify-between sm:justify-start gap-2 text-xs text-[var(--text-muted)] font-semibold w-full sm:w-auto">
+            <span className="inline-flex items-center gap-1.5 shrink-0">
+              <Compass className="w-3.5 h-3.5 tone-gold" />
+              宅卦坐向：
+            </span>
             <select
               value={sittingTrigram}
               onChange={(e) => setSittingTrigram(e.target.value as TrigramHouse)}
-              className="px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-strong)]/60 text-[var(--text-main)] font-bold"
+              className="mingli-field min-h-[40px] flex-1 sm:flex-none px-2.5 py-1.5 rounded-xl font-bold"
             >
               {TRIGRAM_HOUSES.map((h) => (
                 <option key={h.key} value={h.key}>

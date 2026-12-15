@@ -528,7 +528,7 @@ export function MobileBottomNav({
                 <button
                   type="button"
                   onClick={() => setOpenDrawer(null)}
-                  className="w-9 h-9 rounded-xl reading-well flex items-center justify-center cursor-pointer active:scale-95 text-[var(--text-main)] shrink-0"
+                  className="w-10 h-10 rounded-xl reading-well flex items-center justify-center cursor-pointer touch-manipulation active:scale-95 text-[var(--text-main)] shrink-0"
                   aria-label="關閉導覽選單"
                 >
                   <X className="w-4 h-4" />
@@ -582,7 +582,7 @@ export function MobileBottomNav({
                         <button
                           type="button"
                           onClick={() => runQuickAction(onOpenTour)}
-                          className="reading-well py-2.5 px-1.5 flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-[var(--text-main)] cursor-pointer active:scale-95"
+                          className="reading-well min-h-[54px] py-2.5 px-1.5 flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-[var(--text-main)] cursor-pointer touch-manipulation active:scale-95"
                         >
                           <HelpCircle className="w-4 h-4 tone-brand" />
                           <span>新手導覽</span>
@@ -592,7 +592,7 @@ export function MobileBottomNav({
                         <button
                           type="button"
                           onClick={() => runQuickAction(onOpenGlossary)}
-                          className="reading-well py-2.5 px-1.5 flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-[var(--text-main)] cursor-pointer active:scale-95"
+                          className="reading-well min-h-[54px] py-2.5 px-1.5 flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-[var(--text-main)] cursor-pointer touch-manipulation active:scale-95"
                         >
                           <BookMarked className="w-4 h-4 tone-gold" />
                           <span>典籍百科</span>
@@ -602,7 +602,7 @@ export function MobileBottomNav({
                         <button
                           type="button"
                           onClick={() => runQuickAction(onToggleTheme)}
-                          className="reading-well py-2.5 px-1.5 flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-[var(--text-main)] cursor-pointer active:scale-95"
+                          className="reading-well min-h-[54px] py-2.5 px-1.5 flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-[var(--text-main)] cursor-pointer touch-manipulation active:scale-95"
                         >
                           {isYin ? (
                             <Sun className="w-4 h-4 tone-gold" />

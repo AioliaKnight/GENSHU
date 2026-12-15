@@ -40,11 +40,11 @@ export function ZiWeiMonthlyHoroscopeCard({
         </div>
 
         {/* School SiHua Switcher */}
-        <div className="inline-flex items-center gap-1 p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11px]">
+        <div className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs w-full sm:w-auto">
           <button
             type="button"
             onClick={() => setSchoolMode("zhongzhou")}
-            className={`px-2.5 py-1 rounded-lg font-bold cursor-pointer transition-all ${
+            className={`min-h-[38px] px-3 py-1.5 rounded-lg font-bold cursor-pointer touch-manipulation active:scale-[0.98] transition-all ${
               schoolMode === "zhongzhou"
                 ? "pill-gold"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -55,7 +55,7 @@ export function ZiWeiMonthlyHoroscopeCard({
           <button
             type="button"
             onClick={() => setSchoolMode("quanshu")}
-            className={`px-2.5 py-1 rounded-lg font-bold cursor-pointer transition-all ${
+            className={`min-h-[38px] px-3 py-1.5 rounded-lg font-bold cursor-pointer touch-manipulation active:scale-[0.98] transition-all ${
               schoolMode === "quanshu"
                 ? "pill-indigo"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -68,11 +68,13 @@ export function ZiWeiMonthlyHoroscopeCard({
 
       {/* School Comparison Banner */}
       <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-        <div className="space-y-0.5">
-          <div className="font-bold tone-indigo flex items-center gap-1.5">
-            <Layers className="w-3.5 h-3.5" />
-            {horoscope.year} 年（{horoscope.yearlyStem}干）
-            {schoolMode === "zhongzhou" ? "中州／三合派" : "全書古典派"}四化：
+        <div className="space-y-1 min-w-0">
+          <div className="font-bold tone-indigo flex items-center flex-wrap gap-1.5">
+            <Layers className="w-3.5 h-3.5 shrink-0" />
+            <span>
+              {horoscope.year} 年（{horoscope.yearlyStem}干）
+              {schoolMode === "zhongzhou" ? "中州／三合派" : "全書古典派"}四化：
+            </span>
             <span className="font-mono text-[var(--text-main)]">
               {activeSchoolMutagens
                 .map((st, idx) => `${st}化${["祿", "權", "科", "忌"][idx]}`)
@@ -133,7 +135,7 @@ export function ZiWeiMonthlyHoroscopeCard({
                 setSelectedMonth(m.month);
                 if (onSelectPalace) onSelectPalace(m.palaceIndex);
               }}
-              className={`rounded-xl p-2.5 text-left border transition-all cursor-pointer ${
+              className={`min-h-[76px] rounded-xl p-2.5 text-left border transition-all cursor-pointer touch-manipulation active:scale-[0.98] ${
                 isSel
                   ? "surface-card border-[var(--accent-gold)] ring-1 ring-[var(--accent-gold)]/30"
                   : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
