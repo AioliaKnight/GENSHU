@@ -37,15 +37,24 @@ const LEDGER_STORAGE_KEY = "genshu_frozen_forecast_ledger_v1";
 
 type V8SubTab = "conformal" | "changepoint" | "bandit" | "network";
 
-const DEMO_SHIFT_EMA: DailyEmaEntry[] = [
-  { dateKey: "2026-12-01", questionId: "ema_01", axis: "E", score: 2, answeredAt: "2026-12-01T10:00:00Z" },
-  { dateKey: "2026-12-02", questionId: "ema_02", axis: "S", score: 2, answeredAt: "2026-12-02T10:00:00Z" },
-  { dateKey: "2026-12-03", questionId: "ema_03", axis: "C", score: 2, answeredAt: "2026-12-03T10:00:00Z" },
-  { dateKey: "2026-12-04", questionId: "ema_04", axis: "O", score: 4, answeredAt: "2026-12-04T10:00:00Z" },
-  { dateKey: "2026-12-05", questionId: "ema_05", axis: "E", score: 5, answeredAt: "2026-12-05T10:00:00Z" },
-  { dateKey: "2026-12-06", questionId: "ema_06", axis: "S", score: 5, answeredAt: "2026-12-06T10:00:00Z" },
-  { dateKey: "2026-12-07", questionId: "ema_07", axis: "R", score: 5, answeredAt: "2026-12-07T10:00:00Z" },
-];
+function buildDemoShiftEma(): DailyEmaEntry[] {
+  const base = new Date();
+  const specs: { offset: number; qId: string; axis: BehaviorAxisId; score: 1 | 2 | 3 | 4 | 5 }[] = [
+    { offset: -6, qId: "ema_01", axis: "E", score: 2 },
+    { offset: -5, qId: "ema_02", axis: "S", score: 2 },
+    { offset: -4, qId: "ema_03", axis: "C", score: 2 },
+    { offset: -3, qId: "ema_04", axis: "O", score: 4 },
+    { offset: -2, qId: "ema_05", axis: "E", score: 5 },
+    { offset: -1, qId: "ema_06", axis: "S", score: 5 },
+    { offset: 0, qId: "ema_07", axis: "R", score: 5 },
+  ];
+  return specs.map((sp) => {
+    const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + sp.offset);
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    return { dateKey: key, questionId: sp.qId, axis: sp.axis, score: sp.score, answeredAt: `${key}T10:00:00Z` };
+  });
+}
+const DEMO_SHIFT_EMA: DailyEmaEntry[] = buildDemoShiftEma();
 
 const HEX_AXIS_ORDER: BehaviorAxisId[] = ["O", "C", "E", "A", "S", "R"];
 

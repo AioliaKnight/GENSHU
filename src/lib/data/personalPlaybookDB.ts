@@ -110,7 +110,7 @@ export const STEM_DOMAIN_PLAYBOOK_DB: Record<string, StemDomainPlaybook> = {
     stem: "丙",
     archetypeShort: "烈陽發散型",
     personality: {
-      scenarioHook: "丙火自帶熱度與感染力，卡關時通常不是沒方向，而是「同時點燃太多火頭導致收不了尾」",
+      scenarioHook: "丙火自帶熱度與感染力，卡關主因多半在於「同時點燃太多火頭導致收不了尾」",
       actionTip: "丙火發揮最大威力的秘訣是「聚焦收束」：每季只全力推 1–2 個主舞台，把熱度轉成實打實的成果。",
       redFlag: "一時興起答應過多邀約或承諾，熱度退去後陷入厭倦與履約壓力",
     },
@@ -142,7 +142,7 @@ export const STEM_DOMAIN_PLAYBOOK_DB: Record<string, StemDomainPlaybook> = {
     stem: "丁",
     archetypeShort: "燭火洞察型",
     personality: {
-      scenarioHook: "丁火外柔內明、洞察極深，真正耗能的從來不是事情本身，而是「腦中反覆推演最壞劇本」",
+      scenarioHook: "丁火外柔內明、洞察極深，最常耗盡電力的根源在於「腦中反覆推演最壞劇本」",
       actionTip: "丁火決策時把腦中顧慮寫成 3 條具體事實清單，用小步驗證取代反覆空想，直覺準度會立刻顯現。",
       redFlag: "把還沒發生的假設當成既定事實過度焦慮，或默默扣分卻從不給對方溝通機會",
     },
@@ -238,7 +238,7 @@ export const STEM_DOMAIN_PLAYBOOK_DB: Record<string, StemDomainPlaybook> = {
     stem: "庚",
     archetypeShort: "剛金決斷型",
     personality: {
-      scenarioHook: "庚金果斷重效率、最討厭拖泥帶水，卡關時通常不是怕難，而是「看不慣低效流程而心生躁火」",
+      scenarioHook: "庚金果斷重效率、最討厭拖泥帶水，卡關主因往往在於「看不慣低效流程而心生躁火」",
       actionTip: "庚金行動力極強，重大拍板前強迫自己先聽一個反方觀點再落槌，能把勝率從 70% 拉到 95%。",
       redFlag: "追求一步到位而語氣過直，事情做對了卻無意間樹敵或消耗團隊士氣",
     },
@@ -302,7 +302,7 @@ export const STEM_DOMAIN_PLAYBOOK_DB: Record<string, StemDomainPlaybook> = {
     stem: "壬",
     archetypeShort: "江河智謀型",
     personality: {
-      scenarioHook: "壬水思維開闊、應變極快，真正的挑戰不是沒點子，而是「想法跑得太快、中途換賽道太頻繁」",
+      scenarioHook: "壬水思維開闊、應變極快，最大的挑戰在於「想法跑得太快、中途換賽道太頻繁」",
       actionTip: "壬水要給自己設一條「防漂移河道」：選定核心目標後，至少連續深耕 90 天再評估是否轉向。",
       redFlag: "同時開啟太多有趣的新計畫導致精力稀釋，每件事都做到 70% 卻少了臨門一腳",
     },

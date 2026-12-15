@@ -2,6 +2,16 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.71] — 2026-12-16 — 卡巴拉生命之樹逆行與相位匹配修復、全站動態基準日淨化與語料校準
+- **修復卡巴拉生命之樹引擎雙重靜默漏配 Bug（`src/lib/engines/natalKabbalahEngine.ts`）**：
+  - **逆行行星漏配修復**：先前以 `p.name === spec.planetKey` 比對本命行星，導致帶有 `℞` 逆行標記的土星、木星、水星、金星、火星、天王、海王、冥王星全數漏配並錯誤退回太陽星座與空宮位；現已加入 `stripPlanetDecor()` 正規化比對，讓 10 質點精準鎖定各主星真實星座與宮位。
+  - **相位活耀度漏計修復**：先前 `a.planetA === matched.name` 因相位欄位含星體符號（如 `☉太陽`）導致 10 質點 `aspectCount` 永遠為 `0`；現已同步正規化比對，恢復正確相位加權分數。
+- **全站殘留硬編碼日期全面動態化（`liuyaoEngine.ts`、`DailyTarotCard.tsx`、`NsCmV8IntelligenceCard.tsx`）**：
+  - 六爻應期計算基準日改由當下系統日期動態推算（移除 `2026-06-15` 硬編碼）。
+  - 每日一牌移除初始 `"2026-01-01"` 閃爍狀態；活盤實驗室 7 日情緒漂移示範改以今日相對天數動態產生。
+- **語料一致性校準（`editorialCommentaryDB.ts`、`personalPlaybookDB.ts`）**：
+  - 統一 `白羊座` 為台灣標準譯名 `牡羊座`（保留相容別名），並清除 `editorialCommentaryDB.ts` 與 `personalPlaybookDB.ts` 殘留對比套版句型。
+
 ## [v9.70] — 2026-12-15 — 星盤分析文不對題深度修復與專案內部技術文件全線同步
 - **西洋星盤分析「文不對題」五大根因徹底修復（`astroLotsAndHousesDB.ts`、`natalChartEngine.ts`、`astroDeepAnalysisEngine.ts`、`astroPatternsEngine.ts`）**：
   - **事業與財富總評清除錯置的戀愛金星文案**：移除 `careerAndWealth` 內誤引感情取向 `venusEd.venusTruth` 的問題，改由新增之 `describeMidheavenCareerTrack()`（十二星座天頂職涯航道）與 `describeWeakDignityCareerRisk()`（七政弱勢尊貴之職場／資源風控）精準對題論斷。

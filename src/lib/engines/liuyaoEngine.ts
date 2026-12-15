@@ -460,7 +460,8 @@ export function calculateLiuYaoYingQi(
   result: LiuYaoResult,
   baseDate?: Date
 ): LiuYaoYingQiResult {
-  let anchor = baseDate ? new Date(baseDate.getTime()) : new Date(2026, 5, 15, 12, 0, 0);
+  const nowRef = new Date();
+  let anchor = baseDate ? new Date(baseDate.getTime()) : new Date(nowRef.getFullYear(), nowRef.getMonth(), nowRef.getDate(), 12, 0, 0);
   if (!baseDate && result.castTime) {
     const m = result.castTime.match(/^(\d{4})-(\d{2})-(\d{2})/);
     if (m) anchor = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0);

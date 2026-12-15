@@ -201,17 +201,22 @@ export function buildNatalKabbalahProfile(analysis: UnifiedAnalysisResponse): Na
   const angularHouses = new Set([1, 4, 7, 10]);
   const succedentHouses = new Set([2, 5, 8, 11]);
 
+  const stripPlanetDecor = (raw: string) =>
+    raw.replace(/[☉☽☿♀♂♃♄♅♆♇☊\uFE0E℞\s]/g, "");
+
   const activations: NatalSephirahActivation[] = SEPHIROTH_10_NODES.map((node) => {
     const sid = node.id as Exclude<SephirahId, "daath">;
     const spec = SEPHIRAH_PLANET_MAP[sid];
     const matched =
       sid === "malkuth"
         ? null
-        : planets.find(
-            (p) =>
-              p.name === spec.planetKey ||
-              (sid === "kether" && (p.name === "海王星" || p.name === "冥王星"))
-          );
+        : planets.find((p) => {
+            const clean = stripPlanetDecor(p.name);
+            return (
+              clean === spec.planetKey ||
+              (sid === "kether" && (clean === "海王星" || clean === "冥王星"))
+            );
+          });
 
     const house = timeKnown ? (matched?.house ?? (sid === "malkuth" ? 1 : null)) : null;
     const sign =
@@ -222,9 +227,14 @@ export function buildNatalKabbalahProfile(analysis: UnifiedAnalysisResponse): Na
           : analysis.natalChart.sunSign
         : analysis.natalChart.sunSign);
 
-    const dignity = evaluatePlanetDignity(matched?.name || spec.planetKey, sign);
+    const matchedCleanName = matched ? stripPlanetDecor(matched.name) : spec.planetKey;
+    const dignity = evaluatePlanetDignity(matchedCleanName, sign);
     const aspectCount = matched
-      ? aspects.filter((a) => a.planetA === matched.name || a.planetB === matched.name).length
+      ? aspects.filter(
+          (a) =>
+            stripPlanetDecor(a.planetA) === matchedCleanName ||
+            stripPlanetDecor(a.planetB) === matchedCleanName
+        ).length
       : 0;
 
     let bonus = dignity.delta + Math.min(8, aspectCount * 2);

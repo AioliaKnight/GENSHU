@@ -19,7 +19,7 @@ function getLocalDateKey(): string {
 }
 
 export function DailyTarotCard({ userSeed }: DailyTarotCardProps) {
-  const [dateKey, setDateKey] = useState<string>("2026-01-01");
+  const [dateKey, setDateKey] = useState<string>("");
   const [revealed, setRevealed] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -35,7 +35,7 @@ export function DailyTarotCard({ userSeed }: DailyTarotCardProps) {
   }, []);
 
   const reading = useMemo(
-    () => drawDailyTarotCard(dateKey, userSeed),
+    () => drawDailyTarotCard(dateKey || getLocalDateKey(), userSeed),
     [dateKey, userSeed]
   );
 

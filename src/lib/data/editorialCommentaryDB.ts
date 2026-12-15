@@ -34,7 +34,7 @@ export const DAY_MASTER_EDITORIAL: Record<string, DayMasterEditorial> = {
     careerTruth: "擅長談判協作、品牌美學、顧問服務與人脈整合；若沒有強靠山或明確個人壁壘，容易淪為替別人做嫁衣的幕後工具人。",
     moneyTruth: "細水長流型進財，偏保守但耐力足；最大破口是耳根軟、容易被熟人畫大餅或人情投資拖下水。",
     loveTruth: "溫柔體貼且極懂情緒價值，但安全感不足時容易試探、冷戰或過度依附對方情緒。",
-    bottomLine: "柔不是軟弱而是策略；立住自己的核心利益底線，才能把好人緣轉成真金白銀。",
+    bottomLine: "身段柔軟是你的戰略武器；立住核心利益底線，才能把好人緣轉成真金白銀。",
   },
   丙: {
     archetype: "烈陽發散型",
@@ -175,7 +175,7 @@ export interface ZodiacEditorial {
 }
 
 export const ZODIAC_EDITORIAL: Record<string, ZodiacEditorial> = {
-  白羊座: {
+  牡羊座: {
     moonTruth: "情緒來得快去得也快，最受不了拖延與冷暴力，壓力大時容易急躁說重話，給自己 15 分鐘運動宣洩比硬憋管用。",
     venusTruth: "心動直接、討厭拐彎抹角，但也容易熱情過後迅速覺得無聊，需要能持續並肩冒險的對象。",
   },
@@ -241,11 +241,11 @@ export function getPatternEditorial(patternName: string): PatternEditorial {
 
 export function getZodiacEditorial(sign: string): ZodiacEditorial {
   const normalized = sign
-    .replace("牡羊", "白羊")
+    .replace("白羊", "牡羊")
     .replace("魔羯", "摩羯")
     .replace("寶瓶", "水瓶")
     .replace("人馬", "射手");
-  return ZODIAC_EDITORIAL[normalized] || ZODIAC_EDITORIAL["白羊座"];
+  return ZODIAC_EDITORIAL[normalized] || ZODIAC_EDITORIAL["牡羊座"];
 }
 
 export interface HumanDesignEditorial {

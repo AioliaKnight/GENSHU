@@ -106,7 +106,8 @@ BirthInput (raw)
 - **Hard Invariants**:
   1. **Tarot 4-Tier Non-Conflicting Lineage**: Tier 1 (1910 Waite `classicalEssence` on all 78 cards + Golden Dawn astrology); Tier 2 (1909 Pamela Colman Smith 3-axis Pictorial Interaction `gaze × bodyFacing × itemSide`); Tier 3 (Book T Elemental Dignities strictly on 3 geometric spreads: `three_time`, `simple_cross`, `choice_two`); Tier 4 (missing elements + Jungian archetypes + 1–10 numerology). Main spread `>= 85%`, Hidden `<= 15%`, Clarifiers `<= 1`.
   2. **Elder Futhark 24**: Strictly 24 authentic runes (zero blank Wyrd rune), strict 15 reversible (Merkstave) vs 9 symmetrical orientation rules, canonical 3-stroke Sowilo `ᛋ`, zero raw `U+16xx` leaks in UI.
-  3. **Nameology Dual-Axis Separation**: Kangxi 5-Grid stroke WuXing (五格數理五行) MUST stay cleanly separated from semantic character WuXing (字義五行), with Traditional/Simplified script detection & disjoint zodiac radicals (Tests #6, #74, #79, #80).
+  3. **Kabbalah Tree Planet & Aspect Normalization (`natalKabbalahEngine.ts`)**: Planet-to-Sephirah lookups and aspect counts MUST normalize astronomical symbols and retrograde marks (`stripPlanetDecor`) so retrograde outer/personal planets never silently fall back to the Sun sign or zero aspect counts.
+  4. **Nameology Dual-Axis Separation**: Kangxi 5-Grid stroke WuXing (五格數理五行) MUST stay cleanly separated from semantic character WuXing (字義五行), with Traditional/Simplified script detection & disjoint zodiac radicals (Tests #6, #74, #79, #80).
 - **Guard Tests**: Tests #6, #7, #8, #39, #40, #41, #65, #69, #74, #76, #78, #79, #80.
 
 ### 2.9 跨體系 6×10 交叉驗證、三脈合盤與評分防膨脹校準
