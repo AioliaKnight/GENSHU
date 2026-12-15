@@ -69,9 +69,9 @@ const DAY_MASTER_ARCHETYPE: Record<string, { title: string; image: string }> = {
 };
 
 function getScoreTag(score: number): string {
-  if (score >= 82) return "強勢主場";
-  if (score >= 70) return "穩健向好";
-  if (score >= 58) return "蓄勢待發";
+  if (score >= 76) return "強勢主場";
+  if (score >= 64) return "穩健向好";
+  if (score >= 52) return "蓄勢待發";
   return "宜守待時";
 }
 
@@ -241,22 +241,22 @@ export function buildMasterSynthesis(params: {
     },
   ];
 
-  // Overall Chart Index
-  const overallScore = clamp(
+  // Overall Chart Index (variance-preserving composite around neutral 60 so genuine highs/lows stand out honestly)
+  const rawOverall =
     foundationScore * 0.2 +
-      careerScore * 0.2 +
-      wealthScore * 0.18 +
-      relationshipScore * 0.12 +
-      resilienceScore * 0.12 +
-      timingScore * 0.18
-  );
+    careerScore * 0.2 +
+    wealthScore * 0.18 +
+    relationshipScore * 0.12 +
+    resilienceScore * 0.12 +
+    timingScore * 0.18;
+  const overallScore = clamp(Math.round(60 + (rawOverall - 60) * 1.35), 28, 94);
 
   const overallGrade: MasterSynthesisReport["overallGrade"] =
-    overallScore >= 82
+    overallScore >= 76
       ? "上上承運之局"
-      : overallScore >= 72
+      : overallScore >= 64
       ? "中上蓄勢之局"
-      : overallScore >= 62
+      : overallScore >= 54
       ? "動靜相參之局"
       : "潛龍築底之局";
 
@@ -401,7 +401,7 @@ export function buildMasterSynthesis(params: {
   const dmVern = getDayMasterVernacular(dm.gan);
   const patEd = getPatternEditorial(dm.patternName);
   const moonEd = getZodiacEditorial(natalChart.moonSign);
-  const dmStrong = dm.strengthScore >= 52;
+  const dmStrong = dm.strengthScore >= 50;
   const divergentCount = crossDimensions.filter((d) => d.signalType === "矛盾信號").length;
   const zwSixOverview = buildZiWeiSixDomainsV2(ziwei);
   const zwWealthOv = zwSixOverview.find((d) => d.id === "wealth");

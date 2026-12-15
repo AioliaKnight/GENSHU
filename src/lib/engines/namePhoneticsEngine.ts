@@ -41,7 +41,7 @@ const TONE_MAP: Record<string, 1 | 2 | 3 | 4> = {
   高: 1, 江: 1, 方: 1, 鍾: 1, 汪: 1, 丁: 1, 翁: 1, 康: 1, 溫: 1, 莊: 1,
   蘇: 1, 詹: 1, 柯: 1, 薛: 1, 歐: 1, 湯: 1, 姜: 1, 鄒: 1, 巫: 1, 龔: 1,
   金: 1, 關: 1, 殷: 1, 花: 1, 鄔: 1, 甘: 1, 申: 1, 司: 1, 曲: 1, 辛: 1,
-  車: 1, 官: 1, 安: 1, 嘉: 1, 佳: 1, 欣: 1, 心: 1, 思: 1, 詩: 1, 軒: 1,
+  車: 1, 官: 1, 安: 1, 家: 1, 嘉: 1, 佳: 1, 欣: 1, 心: 1, 思: 1, 詩: 1, 軒: 1,
   宣: 1, 希: 1, 熙: 1, 曦: 1, 恩: 1, 均: 1, 鈞: 1, 君: 1, 軍: 1, 彬: 1,
   斌: 1, 威: 1, 芳: 1, 芬: 1, 芝: 1, 菲: 1, 萱: 1, 馨: 1, 菁: 1, 貞: 1,
   真: 1, 臻: 1, 星: 1, 昕: 1, 升: 1, 昇: 1, 昌: 1, 光: 1, 東: 1, 風: 1,
@@ -206,24 +206,31 @@ export function evaluateNamePhoneticsAndRecommendations(
   const zeCount = chars.length - pingCount;
   const uniqueTones = new Set(chars.map((c) => c.toneNum)).size;
 
-  let harmonyScore = 76;
+  let adjSameCount = 0;
+  for (let i = 1; i < chars.length; i++) {
+    if (chars[i].toneNum === chars[i - 1].toneNum) adjSameCount += 1;
+  }
+  const tailTone = chars[chars.length - 1]?.toneNum ?? 2;
+  const openTailBonus = tailTone === 1 || tailTone === 2 || tailTone === 4 ? 3 : 0;
+
+  let harmonyScore = 66;
   let cadenceLabel: NamePhoneticsResult["cadenceLabel"] = "抑揚頓挫";
   let analysis = "聲調平仄交錯自然，念起來朗朗上口且尾音收束得宜，具備良好的聽覺辨識度。";
 
   if (pingCount > 0 && zeCount > 0 && uniqueTones >= Math.min(chars.length, 3)) {
-    harmonyScore = 92;
+    harmonyScore = Math.min(92, 84 + openTailBonus - adjSameCount * 5);
     cadenceLabel = "抑揚頓挫";
     analysis = `聲調組合為「${pattern}」，平仄互濟且音高起伏層次分明，在自我介紹與品牌稱呼上都特別順耳有力。`;
   } else if (pingCount > 0 && zeCount > 0) {
-    harmonyScore = 84;
+    harmonyScore = Math.max(58, 72 + openTailBonus - adjSameCount * 6);
     cadenceLabel = "溫潤清雅";
-    analysis = `聲調組合為「${pattern}」，兼具平聲舒展與仄聲力道，節奏平衡穩重。`;
+    analysis = `聲調組合為「${pattern}」，兼具平聲舒展與仄聲力道，節奏平衡穩重${adjSameCount > 0 ? "（相鄰重調略平，日常稱呼可稍作斷句提氣）" : ""}。`;
   } else if (zeCount === chars.length) {
-    harmonyScore = 72;
+    harmonyScore = uniqueTones >= 2 ? Math.max(60, 64 - Math.max(0, adjSameCount - 1) * 4) : 52;
     cadenceLabel = "剛勁明快";
     analysis = `全名屬「${pattern}」全仄結構，氣勢果斷俐落，若未來取字號或品牌名可搭配平聲字增添柔和餘韻。`;
   } else {
-    harmonyScore = 74;
+    harmonyScore = uniqueTones >= 2 ? Math.max(58, 62 - Math.max(0, adjSameCount - 1) * 4) : 50;
     cadenceLabel = "聲調偏平";
     analysis = `全名屬「${pattern}」全平結構，聽感溫和順暢，若搭配一個上聲或去聲字更能拉出記憶點。`;
   }

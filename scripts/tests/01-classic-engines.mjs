@@ -1908,5 +1908,66 @@ export async function run(ctx) {
     });
     assert.equal(winterMetal.dayMaster.xiYong[0], "火", "Winter-born strong Xin-Metal must prioritize Fire ahead of Water");
   });
+
+  await test("82. Global Score Anti-Inflation & Honest Dispersion Audit (Overview, CrossVerif, BaZi Facets, Personal Profile & Phonetics)", async () => {
+    const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
+    const { evaluateNamePhoneticsAndRecommendations } = await import("@/lib/engines/namePhoneticsEngine");
+
+    const sampleNames = [
+      "陳宇軒", "林志明", "王淑芬", "張偉", "李思涵", "黃柏翰",
+      "吳佳穎", "劉建宏", "周杰倫", "蔡依林", "鄭宇宸", "許雅婷",
+      "謝承翰", "楊宗緯", "郭台銘", "馬英九", "高怡萍", "蘇怡君",
+      "徐若瑄", "羅志祥", "何欣怡", "孫燕姿", "江蕙", "彭于晏",
+    ];
+    const overviewScores = [];
+    const resonanceScores = [];
+    const personalSocialScores = [];
+    const personalCareerScores = [];
+    const baziPersonalityScores = [];
+    const baziLuckScores = [];
+
+    for (let i = 0; i < 24; i++) {
+      const y = 1966 + (i * 5) % 52;
+      const m = (i * 5) % 12 + 1;
+      const d = (i * 7) % 28 + 1;
+      const h = (i * 3) % 24;
+      const res = runUnifiedAnalysis({
+        name: sampleNames[i % sampleNames.length],
+        date: `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`,
+        time: `${String(h).padStart(2, "0")}:30`,
+        gender: i % 2 === 0 ? "male" : "female",
+        longitude: 121.5,
+        timezoneOffset: 8,
+        targetYear: 2026,
+      });
+      overviewScores.push(res.masterSynthesis.overallScore);
+      resonanceScores.push(res.crossVerification.overallResonanceScore);
+      personalSocialScores.push(res.personalProfile.topics.find((t) => t.key === "social")?.score ?? 0);
+      personalCareerScores.push(res.personalProfile.topics.find((t) => t.key === "career")?.score ?? 0);
+      baziPersonalityScores.push(res.bazi.facetCommentaries?.find((f) => f.key === "personality")?.score ?? 0);
+      baziLuckScores.push(res.bazi.facetCommentaries?.find((f) => f.key === "luckRhythm")?.score ?? 0);
+    }
+
+    const avg = (a) => a.reduce((s, x) => s + x, 0) / a.length;
+    const span = (a) => Math.max(...a) - Math.min(...a);
+
+    // Prevent grade inflation: means must sit in realistic 54..72 range (not 78..86!)
+    assert.ok(avg(overviewScores) >= 54 && avg(overviewScores) <= 69, `MasterOverview mean must stay honest (54..69), got ${avg(overviewScores).toFixed(1)}`);
+    assert.ok(span(overviewScores) >= 12, `MasterOverview must span >=12 pts across 24 charts, got ${span(overviewScores)}`);
+    assert.ok(avg(resonanceScores) <= 75, `CrossVerification resonance mean must not inflate above 75, got ${avg(resonanceScores).toFixed(1)}`);
+
+    // Personal Profile must have real variance (especially social which used to be hardcoded 84!)
+    assert.ok(span(personalSocialScores) >= 24, `Personal.social must span >=24 pts (was constant 84!), got ${span(personalSocialScores)}`);
+    assert.ok(avg(personalSocialScores) >= 52 && avg(personalSocialScores) <= 72, `Personal.social mean must stay honest, got ${avg(personalSocialScores).toFixed(1)}`);
+    assert.ok(avg(personalCareerScores) <= 73 && span(personalCareerScores) >= 24, `Personal.career must avoid >=84 inflation, got mean=${avg(personalCareerScores).toFixed(1)} span=${span(personalCareerScores)}`);
+
+    // BaZi facets must span >= 20 pts and avoid 76+ floors
+    assert.ok(Math.min(...baziPersonalityScores) < 62 && span(baziPersonalityScores) >= 22, `BaZi.personality must have honest low end & spread`);
+    assert.ok(Math.min(...baziLuckScores) < 58 && span(baziLuckScores) >= 22, `BaZi.luckRhythm must penalize heavy JiShen DaYuns`);
+
+    // Name Phonetics must penalize identical-tone flat/sharp names below 60
+    const flatTone = evaluateNamePhoneticsAndRecommendations("張家軒", ["木", "火"]);
+    assert.ok(flatTone.harmonyScore < 60, `All-first-tone 張家軒 must score <60, got ${flatTone.harmonyScore}`);
+  });
 }
 

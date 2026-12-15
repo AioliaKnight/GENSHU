@@ -308,12 +308,19 @@ export function evaluateBaziSihe(params: {
     !wangShuaiFactor.favored.includes(thPrimary) &&
     (winterBranches.includes(monthBranch) || summerBranches.includes(monthBranch));
 
-  const agreementCount = fourFactors.filter((f) =>
+  const primaryExactMatches = fourFactors.filter((f) => f.favored[0] === finalYongShen[0]).length;
+  const top2Matches = fourFactors.filter((f) =>
     f.favored.some((el) => finalYongShen.includes(el))
   ).length;
-  const consensusScore = Math.min(98, Math.round(58 + agreementCount * 9.5 - (hasSchoolDisagreement ? 8 : 0)));
+  const consensusScore = Math.max(
+    40,
+    Math.min(
+      92,
+      Math.round(38 + top2Matches * 6 + primaryExactMatches * 6.5 - (hasSchoolDisagreement ? 14 : 0))
+    )
+  );
   const confidence: "高" | "中" | "低" =
-    consensusScore >= 84 ? "高" : consensusScore >= 68 ? "中" : "低";
+    consensusScore >= 76 ? "高" : consensusScore >= 60 ? "中" : "低";
 
   const thIsJi = jiSet.has(thPrimary);
   const disagreementNote = hasSchoolDisagreement

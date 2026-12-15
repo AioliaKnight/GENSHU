@@ -269,6 +269,15 @@ export function buildCrossVerification(
   const fiveYellowHitsGood = fengShui
     ? fengShui.palaces.some((p) => p.starNumber === 5 && p.personalMatch === "個人吉方・流年須化煞")
     : false;
+  const twoBlackHitsGood = fengShui
+    ? fengShui.palaces.some((p) => p.starNumber === 2 && p.personalMatch === "個人吉方・流年須化煞")
+    : false;
+  const wealthDirIsGood = fengShui
+    ? fengShui.palaces.some((p) => p.starNumber === 8 && p.personalMatch === "雙吉疊旺（年度首選）")
+    : false;
+  const prosperityDirIsGood = fengShui
+    ? fengShui.palaces.some((p) => p.starNumber === 9 && p.personalMatch === "雙吉疊旺（年度首選）")
+    : false;
   const pyNum = numerology?.personalYearNumber ?? 5;
   const lpNum = numerology?.lifePathNumber ?? 1;
   const pyExpansion = [1, 3, 5, 8].includes(pyNum);
@@ -310,6 +319,10 @@ export function buildCrossVerification(
 
   const spouseHasJi = spousePalace.majorStars.some((s) => s.mutagen === "忌");
   const spouseHasLuKe = spousePalace.majorStars.some((s) => s.mutagen === "祿" || s.mutagen === "科");
+  const mingHasJi = mingPalace.majorStars.some((s) => s.mutagen === "忌");
+  const dayBranchClashed = (bazi.branchInteractions || []).some(
+    (note) => note.includes("日") && (note.includes("沖") || note.includes("刑") || note.includes("害"))
+  );
   const highYearPressure = ziwei.targetYearInfo.pressureScore >= 65;
 
   const baziCareerPositive = ["正官", "七殺", "食神", "傷官", "正印"].some((tg) =>
@@ -356,18 +369,19 @@ export function buildCrossVerification(
       weight: Math.round((baseWeights[v.systemKey] / totalBaseW) * 100),
     }));
 
-    const weightedScore = clampScore(
-      votes.reduce((s, v) => s + v.score * baseWeights[v.systemKey], 0) / totalBaseW
-    );
+    const rawWeighted =
+      votes.reduce((s, v) => s + v.score * baseWeights[v.systemKey], 0) / totalBaseW;
+    // Variance-preserving composite calibration around neutral 60 (counteracts CLT compression across 6-8 independent systems)
+    const weightedScore = clampScore(Math.round(60 + (rawWeighted - 60) * 1.45), 26, 94);
 
     // Weighted variance -> Agreement Index (0-100)
     const variance =
       votes.reduce(
-        (s, v) => s + baseWeights[v.systemKey] * Math.pow(v.score - weightedScore, 2),
+        (s, v) => s + baseWeights[v.systemKey] * Math.pow(v.score - rawWeighted, 2),
         0
       ) / totalBaseW;
     const stdDev = Math.sqrt(variance);
-    const agreementRate = clampScore(100 - stdDev * 2.15, 36, 98);
+    const agreementRate = clampScore(100 - stdDev * 2.55, 28, 96);
 
     const bullW =
       votes
@@ -411,11 +425,11 @@ export function buildCrossVerification(
         : "西強東緩";
 
     const confidence = clampScore(
-      agreementRate * 0.62 +
-        (signalType === "強共識信號" ? 26 : signalType === "弱信號" ? 16 : 8) +
-        (precisionIndex / 100) * 12,
-      48,
-      96
+      agreementRate * 0.66 +
+        (signalType === "強共識信號" ? 18 : signalType === "弱信號" ? 6 : -6) +
+        (precisionIndex / 100) * 10,
+      34,
+      95
     );
 
     const sortedVotes = [...votes].sort((a, b) => b.score - a.score);
@@ -487,11 +501,12 @@ export function buildCrossVerification(
         system: "八字·子平真詮",
         camp: "東方",
         score:
-          58 +
-          (baziCareerPositive ? 14 : 4) +
+          52 +
+          (baziCareerPositive ? 10 : -4) +
           baziPatternBonus +
+          (bazi.patternAudit?.grade === "混雜待清" || bazi.patternAudit?.grade === "偏枯須調" ? -10 : 0) +
           (hasAuspiciousCombo ? 4 : 0) +
-          (currentDaYun?.favorability === "喜用" ? 8 : currentDaYun?.favorability === "忌神" ? -8 : 2),
+          (currentDaYun?.favorability === "喜用" ? 10 : currentDaYun?.favorability === "忌神" ? -10 : 0),
         finding: `${bazi.dayMaster.patternName}（${bazi.patternAudit?.grade || "成格"}・喜用：${bazi.dayMaster.xiYong.join("、")}），大運${currentDaYun?.ganZhi || "本命"}屬${currentDaYun?.favorability || "中性"}`,
         basis: `月令${bazi.pillars[1].ganZhi}${bazi.monthCommander ? `・${bazi.monthCommander.commanderStem}司令` : ""}`,
       },
@@ -500,10 +515,10 @@ export function buildCrossVerification(
         system: "紫微斗數",
         camp: "東方",
         score:
-          56 +
-          (hasGoodCareerStars ? 16 : careerPalace.isEmptyPalace ? 4 : 8) +
+          52 +
+          (hasGoodCareerStars ? 14 : careerPalace.isEmptyPalace ? -6 : 4) +
           (careerHasLuQuan ? 10 : 0) -
-          (careerHasJi ? 14 : 0),
+          (careerHasJi ? 15 : 0),
         finding: `官祿宮坐${careerPalace.majorStars.map((s) => s.name + (s.mutagen ? `[化${s.mutagen}]` : s.borrowed ? "(借)" : "")).join("、") || "借星彈局"}`,
         basis: `官祿宮(${careerPalace.earthlyBranch})`,
       },
@@ -512,10 +527,10 @@ export function buildCrossVerification(
         system: "西洋星盤·天頂MC",
         camp: "西方",
         score:
-          64 +
-          Math.max(-12, Math.min(14, aspectBalance * 3)) +
+          56 +
+          Math.max(-14, Math.min(14, aspectBalance * 3.5)) +
           astroDignityBonus +
-          (["摩羯座", "獅子座", "牡羊座", "天蠍座"].includes(natalChart?.midheavenSign || "") ? 6 : 2),
+          (["摩羯座", "獅子座", "牡羊座", "天蠍座"].includes(natalChart?.midheavenSign || "") ? 6 : -2),
         finding: natalChart
           ? `天頂 MC 落${natalChart.midheavenSign}，${astroDeep ? `${astroDeep.sect.type === "diurnal" ? "日生盤" : "夜生盤"}・精神點落第${astroDeep.lots[1]?.house ?? 10}宮` : `太陽${natalChart.sunSign}`}（和諧 ${harmonicCount} / 張力 ${tensionCount}）`
           : `${western.sunSign}（${western.sunElement}）：${western.keyTrait}`,
@@ -528,10 +543,10 @@ export function buildCrossVerification(
               system: "人類圖·職涯驅動",
               camp: "西方" as const,
               score:
-                60 +
-                (humanDesign.definedCenters.includes("throat") ? 12 : 2) +
-                (humanDesign.definedCenters.includes("heart") ? 8 : 2) +
-                Math.min(10, humanDesign.channels.length * 3),
+                52 +
+                (humanDesign.definedCenters.includes("throat") ? 9 : -4) +
+                (humanDesign.definedCenters.includes("heart") ? 7 : -2) +
+                Math.max(-6, Math.min(12, (humanDesign.channels.length - 2) * 3.5)),
               finding: `${humanDesign.type}（${humanDesign.profile} ${humanDesign.profileName}）｜策略：${humanDesign.strategy}`,
               basis: `${humanDesign.channels.length} 條通道・${humanDesign.definedCenters.length}/9 中心`,
             },
@@ -553,7 +568,7 @@ export function buildCrossVerification(
         systemKey: "qimen",
         system: "時家奇門遁甲",
         camp: "東方",
-        score: qimenGoodDoor ? 76 : 50,
+        score: qimenGoodDoor ? 74 : 46,
         finding: `值使${qimen.zhiShiDoor.split("（")[0]}落${qimen.auspiciousDirection}`,
         basis: `${qimen.dunType}${qimen.juNumber}局`,
       },
@@ -563,7 +578,13 @@ export function buildCrossVerification(
               systemKey: "fengShui" as const,
               system: "玄空風水·八宅",
               camp: "東方" as const,
-              score: clampScore(64 + doubleGoodPalaces * 7 - (fiveYellowHitsGood ? 6 : 0)),
+              score: clampScore(
+                52 +
+                  doubleGoodPalaces * 5 +
+                  (prosperityDirIsGood ? 7 : -4) -
+                  (fiveYellowHitsGood ? 12 : 0) -
+                  (twoBlackHitsGood ? 6 : 0)
+              ),
               finding: `本命${fengShui.kuaName}(${fengShui.lifeGroup})｜${targetYear} 九紫大旺在${fengShui.annualHighlights.topProsperityDir.split("（")[0]}（雙吉疊旺 ${doubleGoodPalaces} 宮）`,
               basis: `${fengShui.centerStarName}入中`,
             },
@@ -575,7 +596,7 @@ export function buildCrossVerification(
               systemKey: "numerologyRunes" as const,
               system: "靈數×北歐盧恩",
               camp: "西方" as const,
-              score: clampScore(64 + ([1, 8, 11, 22].includes(lpNum) ? 12 : 4) + (runePositiveAett ? 6 : -2)),
+              score: clampScore(54 + ([1, 8, 11, 22].includes(lpNum) ? 12 : -2) + (runePositiveAett ? 7 : -6)),
               finding: `${numerology ? `生命靈數 ${lpNum} 號（${numerology.lifePathTitle.split("（")[0]}）` : ""}${birthRune ? ` × 本命盧恩 ${birthRune.rune.glyph}${birthRune.rune.nameZh.split("（")[0]}` : ""}`,
               basis: birthRune ? birthRune.rune.aett : "畢達哥拉斯靈數",
             },
@@ -602,9 +623,9 @@ export function buildCrossVerification(
         system: "八字·滴天髓",
         camp: "東方",
         score:
-          56 +
-          (baziWealthStrong ? 14 : 2) +
-          (currentDaYun?.favorability === "喜用" ? 12 : currentDaYun?.favorability === "忌神" ? -12 : 2),
+          52 +
+          (baziWealthStrong ? 12 : -5) +
+          (currentDaYun?.favorability === "喜用" ? 12 : currentDaYun?.favorability === "忌神" ? -12 : 0),
         finding: `日主${bazi.dayMaster.strengthLabel}(${bazi.dayMaster.strengthScore}分)，現行大運對財庫屬${currentDaYun?.favorability || "中性"}`,
         basis: `喜用 ${bazi.dayMaster.xiYong.join("、")}`,
       },
@@ -613,12 +634,12 @@ export function buildCrossVerification(
         system: "紫微·財帛宮",
         camp: "東方",
         score:
-          56 +
-          (hasGoodWealthStars ? 12 : 4) +
+          52 +
+          (hasGoodWealthStars ? 12 : -2) +
           (wealthHasLuCun ? 8 : 0) +
           (wealthHasLu ? 10 : 0) -
           (wealthHasJi ? 16 : 0) -
-          (wealthHasKongJie ? 8 : 0),
+          (wealthHasKongJie ? 9 : 0),
         finding: `財帛宮：${wealthPalace.majorStars.map((s) => s.name + (s.mutagen ? `[化${s.mutagen}]` : "")).join("、") || "借星理財"}${wealthHasLuCun ? "＋祿存" : ""}${wealthHasKongJie ? "（見空劫）" : ""}`,
         basis: `財帛宮(${wealthPalace.earthlyBranch})`,
       },
@@ -626,7 +647,7 @@ export function buildCrossVerification(
         systemKey: "natalChart",
         system: "西洋星盤·資源宮",
         camp: "西方",
-        score: 62 + (natalChart ? Math.max(-12, Math.min(16, (natalChart.elementsBalance.土 + natalChart.elementsBalance.火 - 3) * 4 + aspectBalance * 2)) : 4),
+        score: 55 + (natalChart ? Math.max(-14, Math.min(16, (natalChart.elementsBalance.土 + natalChart.elementsBalance.火 - 3) * 4 + aspectBalance * 2.5)) : 0),
         finding: natalChart
           ? `土象實業指數 ${natalChart.elementsBalance.土}・火象開創 ${natalChart.elementsBalance.火}，太陽${natalChart.sunSign}`
           : `${western.sunSign}：${western.keyTrait}`,
@@ -670,7 +691,13 @@ export function buildCrossVerification(
               systemKey: "fengShui" as const,
               system: "玄空正財財庫方",
               camp: "東方" as const,
-              score: clampScore(66 + doubleGoodPalaces * 6),
+              score: clampScore(
+                52 +
+                  doubleGoodPalaces * 4 +
+                  (wealthDirIsGood ? 10 : -5) -
+                  (fiveYellowHitsGood ? 12 : 0) -
+                  (twoBlackHitsGood ? 6 : 0)
+              ),
               finding: `年度八白正財位在【${fengShui.annualHighlights.topWealthDir.split("（")[0]}】、九紫旺方在【${fengShui.annualHighlights.topProsperityDir.split("（")[0]}】`,
               basis: `本命${fengShui.kuaName}八宅`,
             },
@@ -682,7 +709,7 @@ export function buildCrossVerification(
               systemKey: "numerologyRunes" as const,
               system: "靈數財運週期",
               camp: "西方" as const,
-              score: clampScore(60 + ([4, 8, 22].includes(lpNum) ? 14 : 4) + (pyNum === 8 ? 14 : pyExpansion ? 6 : -4)),
+              score: clampScore(52 + ([4, 8, 22].includes(lpNum) ? 12 : -2) + (pyNum === 8 ? 14 : pyExpansion ? 6 : -8)),
               finding: `靈數 ${lpNum} 號逢流年數 ${pyNum}（${numerology.personalYearTheme}）${birthRune?.rune.id === "fehu" ? "・疊加本命菲胡財富符！" : ""}`,
               basis: "九年流年週期",
             },
@@ -708,7 +735,10 @@ export function buildCrossVerification(
         systemKey: "bazi",
         system: "八字·三命通會",
         camp: "東方",
-        score: 64 + (["正財", "正官", "食神", "正印"].includes(bazi.pillars[2].hiddenStems[0]?.tenGod || "") ? 12 : -4),
+        score:
+          58 +
+          (["正財", "正官", "食神", "正印"].includes(bazi.pillars[2].hiddenStems[0]?.tenGod || "") ? 10 : -7) -
+          (dayBranchClashed ? 10 : 0),
         finding: `日柱${bazi.pillars[2].ganZhi}坐下${bazi.pillars[2].hiddenStems[0]?.tenGod || "比肩"}，互動重信任與對等`,
         basis: `日支夫妻宮(${bazi.pillars[2].zhi})`,
       },
@@ -716,7 +746,7 @@ export function buildCrossVerification(
         systemKey: "ziwei",
         system: "紫微·夫妻宮",
         camp: "東方",
-        score: 68 - (spouseHasJi ? 20 : 0) - (spousePalace.isEmptyPalace ? 6 : 0) + (spouseHasLuKe ? 12 : 0),
+        score: 60 - (spouseHasJi ? 20 : 0) - (spousePalace.isEmptyPalace ? 8 : 0) + (spouseHasLuKe ? 12 : 0),
         finding: `夫妻宮：${spousePalace.majorStars.map((s) => s.name + (s.mutagen ? `[化${s.mutagen}]` : s.borrowed ? "(借)" : "")).join("、") || "空宮借星"}`,
         basis: `夫妻宮(${spousePalace.earthlyBranch})`,
       },
@@ -724,7 +754,7 @@ export function buildCrossVerification(
         systemKey: "natalChart",
         system: "西洋星盤·月金能量",
         camp: "西方",
-        score: 63 + Math.max(-14, Math.min(16, aspectBalance * 4)),
+        score: 56 + Math.max(-16, Math.min(18, aspectBalance * 4)),
         finding: natalChart
           ? `月亮${natalChart.moonSign}主導內在安全感，和諧相位 ${harmonicCount} 組`
           : `${western.sunSign}關係互動節奏`,
@@ -760,7 +790,7 @@ export function buildCrossVerification(
               systemKey: "vedicNakshatra" as const,
               system: "印度27月宿·情感",
               camp: "西方" as const,
-              score: clampScore(64 + (nakshatraStrong ? 12 : 2)),
+              score: clampScore(54 + (nakshatraStrong ? 14 : -4)),
               finding: `恆星月亮落【第 ${vedicNakshatra.index} 宿 ${vedicNakshatra.nameZh}（${vedicNakshatra.nameEn}）】：${vedicNakshatra.gift.slice(0, 28)}`,
               basis: `主宰星 ${vedicNakshatra.ruler.split(" ")[0]}`,
             },
@@ -786,8 +816,8 @@ export function buildCrossVerification(
         camp: "東方",
         score: clampScore(
           Math.round(
-            (76 - Math.abs(bazi.dayMaster.strengthScore - 52) * 0.45) * 0.55 +
-              tongGuan.flowScore * 0.45
+            (68 - Math.abs(bazi.dayMaster.strengthScore - 50) * 0.55) * 0.5 +
+              tongGuan.flowScore * 0.5
           )
         ),
         finding: `五行流通 ${tongGuan.flowScore}/100（${tongGuan.flowLabel}・通關藥引：${tongGuan.bridgeElement || bazi.dayMaster.xiYong[0]}）；${bazi.dayMaster.tiaoHou.slice(0, 48)}`,
@@ -797,7 +827,7 @@ export function buildCrossVerification(
         systemKey: "ziwei",
         system: "紫微·流年壓力",
         camp: "東方",
-        score: clampScore(104 - ziwei.targetYearInfo.pressureScore * 0.72),
+        score: clampScore(95 - ziwei.targetYearInfo.pressureScore * 0.72),
         finding: `疾厄宮(${healthPalace.majorStars.map((s) => s.name).join("·")})｜${targetYear} 壓力值 ${ziwei.targetYearInfo.pressureScore}/100`,
         basis: `${targetYear} 流年四化`,
       },
@@ -805,7 +835,7 @@ export function buildCrossVerification(
         systemKey: "natalChart",
         system: "西洋星盤·相位負荷",
         camp: "西方",
-        score: clampScore(74 - tensionCount * 6 + harmonicCount * 3),
+        score: clampScore(64 - tensionCount * 5.5 + harmonicCount * 2.8),
         finding: `盤面張力相位 ${tensionCount} 組 vs 和諧相位 ${harmonicCount} 組，反映內在神經耗能節奏`,
         basis: "相位張力比",
       },
@@ -815,7 +845,7 @@ export function buildCrossVerification(
               systemKey: "humanDesign" as const,
               system: "人類圖·身心警示",
               camp: "西方" as const,
-              score: 64 + (humanDesign.definedCenters.includes("spleen") ? 10 : -4) + (humanDesign.definedCenters.includes("root") ? 4 : -2),
+              score: 56 + (humanDesign.definedCenters.includes("spleen") ? 10 : -7) + (humanDesign.definedCenters.includes("root") ? 5 : -4),
               finding: `內在權威：${humanDesign.authority.split("（")[0]}（非我警示：${humanDesign.notSelf}）`,
               basis: humanDesign.definedCenters.includes("spleen") ? "直覺中心穩定" : "直覺中心開放須防過勞",
             },
@@ -851,7 +881,7 @@ export function buildCrossVerification(
               systemKey: "vedicNakshatra" as const,
               system: "印度月宿·情緒安頓",
               camp: "西方" as const,
-              score: clampScore(66 + (nakshatraStrong ? 10 : 0)),
+              score: clampScore(54 + (nakshatraStrong ? 12 : -5)),
               finding: `第 ${vedicNakshatra.index} 宿【${vedicNakshatra.nameZh}】主星 ${vedicNakshatra.ruler.split(" ")[0]}，情緒與神經修復力${nakshatraStrong ? "穩定" : "重規律節奏"}`,
               basis: `恆星月亮 ${vedicNakshatra.siderealMoonDeg}°`,
             },
@@ -886,7 +916,7 @@ export function buildCrossVerification(
         systemKey: "ziwei",
         system: "紫微·流年四化",
         camp: "東方",
-        score: clampScore(96 - ziwei.targetYearInfo.pressureScore * 0.58),
+        score: clampScore(90 - ziwei.targetYearInfo.pressureScore * 0.62),
         finding: `流年命宮入${ziwei.targetYearInfo.yearlyPalace}（${ziwei.targetYearInfo.yearlyMutagens.join("、")}）`,
         basis: `${ziwei.targetYearInfo.yearlyStem}干流年`,
       },
@@ -895,9 +925,9 @@ export function buildCrossVerification(
         system: annualProfection ? "西洋星盤×希臘歲運" : "西洋星盤·流年順逆",
         camp: "西方",
         score: clampScore(
-          62 +
+          56 +
             aspectBalance * 3 +
-            ([1, 2, 5, 9, 10, 11].includes(profHouse) ? 10 : [6, 8, 12].includes(profHouse) ? -8 : 2)
+            ([1, 2, 5, 9, 10, 11].includes(profHouse) ? 11 : [6, 8, 12].includes(profHouse) ? -10 : 0)
         ),
         finding: annualProfection
           ? `希臘歲運第 ${annualProfection.activatedHouse} 宮（${annualProfection.profectedSign}）${astroDeep ? ` × 法達【${astroDeep.firdaria.currentMajor.zhName}主限】` : ""}：${annualProfection.theme}`
@@ -942,7 +972,13 @@ export function buildCrossVerification(
               systemKey: "fengShui" as const,
               system: "玄空流年中宮氣數",
               camp: "東方" as const,
-              score: clampScore(66 + doubleGoodPalaces * 5),
+              score: clampScore(
+                54 +
+                  doubleGoodPalaces * 4 +
+                  (prosperityDirIsGood ? 7 : -4) -
+                  (fiveYellowHitsGood ? 12 : 0) +
+                  taiSuiPenalty
+              ),
               finding: `${targetYear} 【${fengShui.centerStarName}】入中宮，大旺方【${fengShui.annualHighlights.topProsperityDir.split("（")[0]}】`,
               basis: "九運流年飛星",
             },
@@ -968,7 +1004,15 @@ export function buildCrossVerification(
         systemKey: "bazi",
         system: "八字·格局清純度",
         camp: "東方",
-        score: clampScore(66 + (bazi.dayMaster.strengthScore >= 36 && bazi.dayMaster.strengthScore <= 72 ? 14 : 6)),
+        score: clampScore(
+          56 +
+            (bazi.dayMaster.strengthScore >= 38 && bazi.dayMaster.strengthScore <= 68 ? 9 : -7) +
+            (bazi.patternAudit?.grade === "清純成格"
+              ? 10
+              : bazi.patternAudit?.grade === "混雜待清" || bazi.patternAudit?.grade === "偏枯須調"
+              ? -10
+              : 0)
+        ),
         finding: `${bazi.dayMaster.gan}${bazi.dayMaster.element}日主成【${bazi.dayMaster.patternName}】，喜用【${bazi.dayMaster.xiYong.join("、")}】`,
         basis: `強弱 ${bazi.dayMaster.strengthScore} 分`,
       },
@@ -976,7 +1020,12 @@ export function buildCrossVerification(
         systemKey: "ziwei",
         system: "紫微·命宮格局",
         camp: "東方",
-        score: clampScore(64 + Math.min(20, ziwei.patternBadges.length * 7)),
+        score: clampScore(
+          54 +
+            Math.min(18, Math.max(0, ziwei.patternBadges.length - 1) * 7) -
+            (mingHasJi ? 12 : 0) -
+            (mingPalace.isEmptyPalace ? 6 : 0)
+        ),
         finding: `命宮坐【${mingPalace.majorStars.map((s) => s.name).join("·") || "借星"}】，具 ${ziwei.patternBadges.slice(0, 2).join("、")}`,
         basis: ziwei.fiveElementsClass,
       },
@@ -984,7 +1033,7 @@ export function buildCrossVerification(
         systemKey: "natalChart",
         system: "西洋星盤·三巨頭",
         camp: "西方",
-        score: clampScore(66 + harmonicCount * 3),
+        score: clampScore(56 + Math.max(-14, Math.min(16, aspectBalance * 3.5)) + astroDignityBonus),
         finding: natalChart
           ? `太陽${natalChart.sunSign} × 月亮${natalChart.moonSign} × 上升${natalChart.ascendantSign}`
           : western.keyTrait,
@@ -996,7 +1045,11 @@ export function buildCrossVerification(
               systemKey: "humanDesign" as const,
               system: "人類圖·內在權威",
               camp: "西方" as const,
-              score: clampScore(66 + Math.min(18, humanDesign.channels.length * 5)),
+              score: clampScore(
+                52 +
+                  Math.min(20, humanDesign.channels.length * 4.5) -
+                  (humanDesign.definedCenters.length <= 2 ? 8 : 0)
+              ),
               finding: `${humanDesign.type}｜${humanDesign.authority.split("（")[0]}｜${humanDesign.definition}`,
               basis: `${humanDesign.channels.length} 條天賦通道`,
             },
@@ -1010,12 +1063,12 @@ export function buildCrossVerification(
               camp: "東方" as const,
               score:
                 nameology.sanCaiFlow?.grade === "上吉連生"
-                  ? 84
+                  ? 82
                   : nameology.sanCaiFlow?.grade === "吉順相助"
-                  ? 74
+                  ? 70
                   : nameology.sanCaiFlow?.grade === "平穩中和"
-                  ? 62
-                  : 48,
+                  ? 58
+                  : 44,
               finding: `三才【${nameology.sanCai}】屬${nameology.sanCaiFlow?.grade || "平穩中和"}`,
               basis: `契合度 ${nameology.baziMatchScore} 分`,
             },
@@ -1027,7 +1080,7 @@ export function buildCrossVerification(
               systemKey: "natalTarot" as const,
               system: "本命靈魂牌",
               camp: "西方" as const,
-              score: clampScore(68 + (soulCardMatchesXi ? 12 : 4)),
+              score: clampScore(56 + (soulCardMatchesXi ? 14 : -6)),
               finding: `靈魂牌【${natalTarot.soulCard.roman}. ${natalTarot.soulCard.name}（${natalTarot.soulCard.element}象）】`,
               basis: `占星 ${natalTarot.soulCard.astro}`,
             },
@@ -1039,7 +1092,7 @@ export function buildCrossVerification(
               systemKey: "vedicNakshatra" as const,
               system: "印度27月宿天賦",
               camp: "西方" as const,
-              score: clampScore(68 + (nakshatraStrong ? 12 : 4)),
+              score: clampScore(54 + (nakshatraStrong ? 14 : -5)),
               finding: `第 ${vedicNakshatra.index} 宿【${vedicNakshatra.nameZh} (${vedicNakshatra.nameEn})】：${vedicNakshatra.gift}`,
               basis: `Lahiri 第 ${vedicNakshatra.pada} 區`,
             },
@@ -1051,7 +1104,7 @@ export function buildCrossVerification(
               systemKey: "numerologyRunes" as const,
               system: "北歐本命盧恩×靈數",
               camp: "西方" as const,
-              score: clampScore(68 + ([11, 22, 33].includes(lpNum) ? 14 : 6) + (runePositiveAett ? 6 : 2)),
+              score: clampScore(54 + ([11, 22, 33].includes(lpNum) ? 14 : 0) + (runePositiveAett ? 8 : -7)),
               finding: `${birthRune ? `本命盧恩【${birthRune.rune.glyph} ${birthRune.rune.nameZh.split("（")[0]}】(${birthRune.rune.aett})` : ""}${numerology ? ` × 生命靈數 ${lpNum} 號` : ""}`,
               basis: birthRune ? `半月 ${birthRune.solarWindow}` : "生命靈數",
             },
@@ -1139,8 +1192,8 @@ export function buildCrossVerification(
   const overallResonanceScore = clampScore(
     (dimensions.reduce((s, d) => s + d.confidence, 0) / dimensions.length) * 0.72 +
       eastWestSyncScore * 0.28,
-    45,
-    97
+    36,
+    95
   );
 
   // 3. v8.0 Smart Arbitration Engine (Adaptive Action Posture + Top Synergy + Top Blind Spot)

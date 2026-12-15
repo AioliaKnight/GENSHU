@@ -1912,7 +1912,7 @@ export function calculateBazi(input: BirthInput): BaziResult {
     (activeDyForTarget?.favorability === "喜用" ? 0.6 : activeDyForTarget?.favorability === "忌神" ? -0.5 : 0);
   const tyFavorability: AnnualTransitProfile["favorability"] =
     tyFavRaw >= 1.0 ? "喜用順風" : tyFavRaw <= -1.0 ? "忌神考驗" : "半喜半忌";
-  const tyScore = Math.min(96, Math.max(46, Math.round(72 + tyFavRaw * 8)));
+  const tyScore = Math.min(94, Math.max(32, Math.round(62 + tyFavRaw * 9)));
 
   // Natal interactions with Target Year GanZhi
   const natalInteractions: string[] = [];
@@ -2072,13 +2072,31 @@ export function calculateBazi(input: BirthInput): BaziResult {
   const xiDaYunCount = daYun.filter((d) => d.favorability === "喜用").length;
   const jiDaYunCount = daYun.filter((d) => d.favorability === "忌神").length;
   const hasClash = interactions.some((i) => i.includes("沖") || i.includes("刑"));
-  const hasWealthStar = pillars.some((p) => p.tenGod.includes("財"));
+  const dayBranchClashed = interactions.some(
+    (i) => i.includes("日") && (i.includes("沖") || i.includes("刑") || i.includes("害"))
+  );
+  const hasRelTensionStar = uniqueShenSha.some(
+    (s) => s.name === "陰差陽錯" || s.name === "孤鸞煞"
+  );
+  const zeroElCount = elementKeys.filter((e) => elements[e].pct === 0).length;
+  const hasWealthStar = activePillars.some((p) => p.tenGod.includes("財"));
 
   const facetCommentaries: BaziFacetItem[] = [
     {
       key: "personality",
       title: "性格心性與處事底色",
-      score: Math.min(95, Math.max(62, 74 + (deDiCount >= 2 ? 8 : 2))),
+      score: Math.min(
+        92,
+        Math.max(
+          36,
+          60 +
+            (strengthScore >= 38 && strengthScore <= 66 ? 8 : strengthScore < 24 || strengthScore > 76 ? -8 : -2) +
+            (deDiCount >= 2 ? 6 : deDiCount === 0 ? -7 : 0) +
+            (deLing ? 4 : -3) -
+            (hasClash ? 7 : 0) +
+            (hasTianYi ? 5 : 0)
+        )
+      ),
       badge: `${pillars[2].ganZhi}日柱 · ${dmEd.archetype}`,
       analysis: `以【${dayGan}${dmEl}】立命、呈「${strengthLabel}・${pattern.name}」結構（日主強弱 ${strengthScore}/100，${deLing ? "得月令生扶" : "月令未直接助旺"}）。${jiaziInfo ? `古籍評【${pillars[2].ganZhi}】日柱：${jiaziInfo.classicalNote}` : ""} 四柱天干透【${[pillars[0].tenGod, pillars[1].tenGod, pillars[3].tenGod].join("、")}】，表面處事帶有${pillars[1].tenGod}作風，內心底層則受${pillars[3].tenGod}思維牽引。`,
       pros: `${dmEd.gift}`,
@@ -2092,7 +2110,17 @@ export function calculateBazi(input: BirthInput): BaziResult {
     {
       key: "career",
       title: "事業格局與職場賽道",
-      score: Math.min(95, Math.max(60, 72 + (["正官格", "七殺格", "食神格", "偏財格", "建祿格"].includes(pattern.name) ? 10 : 5))),
+      score: Math.min(
+        92,
+        Math.max(
+          36,
+          58 +
+            (patternAudit.grade === "清純成格" ? 12 : patternAudit.grade === "成格帶救" ? 3 : -10) +
+            (["正官格", "七殺格", "食神格", "偏財格", "建祿格"].includes(pattern.name) ? 6 : 0) +
+            (activeDyForTarget?.favorability === "喜用" ? 8 : activeDyForTarget?.favorability === "忌神" ? -8 : 0) -
+            (hasClash ? 5 : 0)
+        )
+      ),
       badge: `${pattern.name} · 月令${monthZhi}`,
       analysis: `${pattern.desc} ${dmEd.careerTruth} 原局${hasTianYi ? "帶天乙貴人，關鍵轉折點容易獲得前輩或高層資源拉一把；" : "天乙貴人不顯，靠的是硬底子實力與長期履約口碑，別指望走捷徑或靠人情；"}時干【${pillars[3].tenGod}】定調中晚年事業歸宿，優先深耕【${xiYong.join("、")}】產業。`,
       pros: `${patEd.upside}`,
@@ -2104,7 +2132,17 @@ export function calculateBazi(input: BirthInput): BaziResult {
     {
       key: "wealth",
       title: "財富格局與理財節奏",
-      score: Math.min(95, Math.max(58, 68 + (hasWealthStar ? 12 : 4) + (isStrong ? 6 : 0))),
+      score: Math.min(
+        92,
+        Math.max(
+          34,
+          56 +
+            (hasWealthStar ? 9 : -4) +
+            (isStrong ? 7 : strengthScore < 34 ? -8 : -1) +
+            (xiDaYunCount - jiDaYunCount) * 3 +
+            (hasClash ? -5 : 2)
+        )
+      ),
       badge: isStrong ? "身強任財・主動創富" : "身弱借勢・系統蓄財",
       analysis: `原局五行【${dominantElEntry?.[0]}】最旺（${dominantElEntry?.[1].pct}%）、【${weakestElEntry?.[0]}】最弱（${weakestElEntry?.[1].pct}%）。${dmEd.moneyTruth} ${isStrong ? "身強能承受較高市場波動，逢喜用財星與食傷歲運具備拉開資產級距的爆發力。" : "身偏弱代表財來時容易伴隨極大工作負荷或情緒壓力，切忌單兵高槓桿硬拚，靠團隊分潤、專業訂閱與長期定投反而留得住大錢。"}`,
       pros: hasWealthStar
@@ -2120,7 +2158,21 @@ export function calculateBazi(input: BirthInput): BaziResult {
     {
       key: "relationship",
       title: "感情婚姻與伴侶互動",
-      score: Math.min(94, Math.max(60, 75 - (hasClash ? 7 : 0) + (hasTianYi ? 6 : 0))),
+      score: Math.min(
+        92,
+        Math.max(
+          34,
+          65 -
+            (dayBranchClashed ? 14 : hasClash ? 6 : 0) +
+            (hasTianYi ? 7 : 0) +
+            (["正財", "正官", "食神", "正印"].includes(spouseHiddenTg)
+              ? 6
+              : ["七殺", "傷官", "劫財"].includes(spouseHiddenTg)
+              ? -6
+              : 0) -
+            (hasRelTensionStar ? 8 : 0)
+        )
+      ),
       badge: `夫妻宮${dayZhi}（坐${spouseHiddenTg}）`,
       analysis: `日支【${dayZhi}】夫妻宮藏干主氣為【${spouseHiddenTg}】，${dmEd.loveTruth} ${hasPeach ? "原局帶桃花氣息，異性緣與社交魅力強，但也容易吸引來意不明的曖昧消耗；" : "感情偏慢熱務實、寧缺勿濫，但有時顯得太理智或被動；"}${interactions.length > 0 ? `地支見【${interactions.join("、")}】，代表相處張力鮮明、觀點磨合較直接。` : "地支無烈沖，感情底盤偏向細水長流。"}`,
       pros: `對認定的對象願意付出實際承擔，重信用與長遠穩定，並非兒戲型伴侶。`,
@@ -2134,7 +2186,19 @@ export function calculateBazi(input: BirthInput): BaziResult {
     {
       key: "health",
       title: "體質養生與《窮通》調候",
-      score: Math.min(92, Math.max(62, 76 - ((dominantElEntry?.[1].pct ?? 20) >= 42 ? 8 : 0))),
+      score: Math.min(
+        90,
+        Math.max(
+          36,
+          Math.round(
+            72 -
+              Math.max(0, ((dominantElEntry?.[1].pct ?? 20) - 26) * 0.7) -
+              zeroElCount * 5 +
+              ((elements[xiYong[0]]?.pct ?? 0) >= 12 ? 6 : -5) -
+              (hasClash ? 5 : 0)
+          )
+        )
+      ),
       badge: `${getSeasonKey(monthZhi)}月調候 · 補${xiYong[0]}`,
       analysis: `依《窮通寶典》：${tiaoHou.text} 從五行結構直看，命局【${dominantElEntry?.[0]}】偏亢（${dominantElEntry?.[1].pct}%）而【${weakestElEntry?.[0]}】最虛（${weakestElEntry?.[1].pct}%），長期高壓下會優先反映在「${healthMap[weakestElEntry?.[0] as ElementName] || "代謝與免疫"}」與「${healthMap[dominantElEntry?.[0] as ElementName] || "神經緊繃"}」。`,
       pros: `只要作息與運動節律一拉回正軌，身體自癒與精力反彈速度相當快。`,
@@ -2146,7 +2210,7 @@ export function calculateBazi(input: BirthInput): BaziResult {
     {
       key: "luckRhythm",
       title: "大運起伏與黃金節點",
-      score: Math.min(95, Math.max(64, 72 + xiDaYunCount * 5)),
+      score: Math.min(92, Math.max(34, 58 + xiDaYunCount * 5 - jiDaYunCount * 4)),
       badge: peakDy ? `高峰運：${peakDy.ganZhi}（${peakDy.startAge}-${peakDy.endAge}歲）` : "大運平穩推進",
       analysis: `八步十年大運裡，你握有 ${xiDaYunCount} 步「喜用順風運」、但也必須走過 ${jiDaYunCount} 步「忌神考驗運」。其中【${peakDy?.ganZhi || ""}大運（${peakDy?.startAge}–${peakDy?.endAge} 歲，${peakDy?.startYear}–${peakDy?.endYear}）】最貼合喜用，是決定人生資產與社會位階上限的黃金十年。`,
       pros: xiDaYunCount >= 3
