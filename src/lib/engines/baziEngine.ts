@@ -811,7 +811,7 @@ function detectStemAndBranchInteractions(pillars: PillarDetail[]): {
   const dmStem = stems[2];
   const mStem = stems[1];
   const hStem = stems[3];
-  if (mStem === hStem) {
+  if (mStem && hStem && mStem === hStem) {
     const isBound = stemCombos.some(
       ([x, y]) => (dmStem === x && mStem === y) || (dmStem === y && mStem === x)
     );
@@ -915,6 +915,37 @@ function detectStemAndBranchInteractions(pillars: PillarDetail[]): {
   return { notes: Array.from(new Set(notes)).slice(0, 6), elementBoosts };
 }
 
+function normalizePctTo100<K extends string>(
+  weightsMap: Record<K, number>,
+  keys: readonly K[]
+): Record<K, number> {
+  const total = keys.reduce((s, k) => s + Math.max(0, weightsMap[k] || 0), 0);
+  const out = {} as Record<K, number>;
+  if (total <= 0) {
+    keys.forEach((k) => {
+      out[k] = 0;
+    });
+    return out;
+  }
+  const exact = keys.map((k) => {
+    const w = Math.max(0, weightsMap[k] || 0);
+    const raw = (w / total) * 100;
+    const floored = Math.floor(raw);
+    return { k, raw, floored, rem: raw - floored, positive: w > 0 };
+  });
+  const remainder = 100 - exact.reduce((s, e) => s + e.floored, 0);
+  const sortedByRem = [...exact]
+    .filter((e) => e.positive)
+    .sort((a, b) => b.rem - a.rem || b.raw - a.raw);
+  for (let i = 0; i < remainder && i < sortedByRem.length; i++) {
+    sortedByRem[i].floored += 1;
+  }
+  for (const e of exact) {
+    out[e.k] = e.floored;
+  }
+  return out;
+}
+
 function yearGanZhi(year: number): string {
   const offset = ((year - 4) % 60 + 60) % 60;
   return STEMS[offset % 10] + BRANCHES[offset % 12];
@@ -988,8 +1019,13 @@ export function calculateBazi(input: BirthInput): BaziResult {
     buildPillar("時柱", timeGan, timeZhi, ec.getTimeHideGan(), ec.getTimeNaYin(), ec.getTimeDiShi(), ec.getTimeXunKong()),
   ];
 
+  // When birth time is unknown, compute WuXing, strength, interactions & Ten-Gods strictly from the 3 known pillars (年月日六字)
+  // so the placeholder 12:00 午火 Hour Pillar never distorts Five-Element weights or Day Master strength!
+  const isUnknownTime = Boolean(input.unknownTime);
+  const activePillars = isUnknownTime ? pillars.slice(0, 3) : pillars;
+
   // Five-element weighted distribution incorporating REAL Hidden Stem ratios (本氣/中氣/餘氣)
-  // Month branch carries seasonal command weight 2.8x; Day branch 1.5x; Year/Hour 1.1x
+  // Month branch carries seasonal command weight 2.8x; Day branch 1.5x; Year/Hour 1.1x; symmetrical 1.0x per stem
   const weights: Record<ElementName, number> = { 木: 0, 火: 0, 土: 0, 金: 0, 水: 0 };
   const counts: Record<ElementName, number> = { 木: 0, 火: 0, 土: 0, 金: 0, 水: 0 };
   const hiddenSplits: Record<number, number[]> = {
@@ -998,8 +1034,8 @@ export function calculateBazi(input: BirthInput): BaziResult {
     3: [0.6, 0.28, 0.12],
   };
 
-  pillars.forEach((p, idx) => {
-    const ganW = idx === 2 ? 1.2 : 1.0;
+  activePillars.forEach((p, idx) => {
+    const ganW = 1.0;
     const zhiW = idx === 1 ? 2.8 : idx === 2 ? 1.5 : 1.1;
     weights[p.ganElement] += ganW;
     counts[p.ganElement] += 1;
@@ -1016,7 +1052,7 @@ export function calculateBazi(input: BirthInput): BaziResult {
   });
 
   // Apply authentic 三會 / 三合 / 天干五合 elemental transformation boosts before normalizing weights
-  const { notes: interactions, elementBoosts } = detectStemAndBranchInteractions(pillars);
+  const { notes: interactions, elementBoosts } = detectStemAndBranchInteractions(activePillars);
   for (const [el, boost] of Object.entries(elementBoosts)) {
     if (boost) weights[el as ElementName] += boost;
   }
@@ -1044,16 +1080,18 @@ export function calculateBazi(input: BirthInput): BaziResult {
   weights[monthCommander.commanderElement] += 0.45;
 
   const totalW = Object.values(weights).reduce((a, b) => a + b, 0) || 1;
-  const elements = (["木", "火", "土", "金", "水"] as ElementName[]).reduce((acc, el) => {
+  const elementKeys: ElementName[] = ["木", "火", "土", "金", "水"];
+  const normalizedElementPcts = normalizePctTo100(weights, elementKeys);
+  const elements = elementKeys.reduce((acc, el) => {
     acc[el] = {
       count: counts[el],
       weight: Math.round(weights[el] * 10) / 10,
-      pct: Math.round((weights[el] / totalW) * 100),
+      pct: normalizedElementPcts[el],
     };
     return acc;
   }, {} as Record<ElementName, { count: number; weight: number; pct: number }>);
 
-  // Day Master strength (得令 / 得地 / 得勢)
+  // Day Master strength (得令 / 得地 / 得勢) — Classic ZiPing 七字評日主 (exclude Day Master's own 1.0 stem weight from support vs environment!)
   const dmEl = GAN_ELEMENT[dayGan];
   const resourceEl = ELEMENT_PRODUCED_BY[dmEl];
   const outputEl = ELEMENT_PRODUCES[dmEl];
@@ -1064,31 +1102,45 @@ export function calculateBazi(input: BirthInput): BaziResult {
   const deLing = monthMainEl === dmEl || monthMainEl === resourceEl;
 
   let deDiCount = 0;
-  for (const p of pillars) {
+  for (const p of activePillars) {
     if (p.zhiElement === dmEl || p.zhiElement === resourceEl || p.hiddenStems.some((h) => h.element === dmEl)) {
       deDiCount += 1;
     }
   }
   let deShiCount = 0;
-  for (const p of [pillars[0], pillars[1], pillars[3]]) {
+  const otherStemsForDeShi = isUnknownTime ? [pillars[0], pillars[1]] : [pillars[0], pillars[1], pillars[3]];
+  for (const p of otherStemsForDeShi) {
     if (p.ganElement === dmEl || p.ganElement === resourceEl) deShiCount += 1;
   }
 
-  const supportWeight = weights[dmEl] + weights[resourceEl];
-  const strengthScore = Math.min(96, Math.max(6, Math.round((supportWeight / totalW) * 100)));
+  const dmSelfWeight = 1.0;
+  const envTotalW = Math.max(0.1, totalW - dmSelfWeight);
+  const envSupportWeight = Math.max(0, weights[dmEl] - dmSelfWeight) + weights[resourceEl];
+  const strengthScore = Math.min(96, Math.max(4, Math.round((envSupportWeight / envTotalW) * 100)));
 
-  const isTrueFollow = strengthScore < 20 && deDiCount === 0 && !deLing;
+  // True Follow-Weak requires zero roots, out of season, no stem helpers, and extreme weakness
+  const isTrueFollow = strengthScore < 16 && deDiCount === 0 && !deLing && deShiCount === 0;
 
   let strengthLabel: BaziResult["dayMaster"]["strengthLabel"] = "中和";
-  if (strengthScore >= 72) strengthLabel = "身極旺";
-  else if (strengthScore >= 58) strengthLabel = "身旺";
-  else if (strengthScore >= 52) strengthLabel = "中和偏旺";
-  else if (strengthScore >= 46) strengthLabel = "中和";
-  else if (strengthScore >= 38) strengthLabel = "中和偏弱";
-  else if (!isTrueFollow && strengthScore >= 20) strengthLabel = "身弱";
-  else strengthLabel = "從格傾向";
+  if (strengthScore >= 70) strengthLabel = "身極旺";
+  else if (strengthScore >= 56) strengthLabel = "身旺";
+  else if (strengthScore >= 50) strengthLabel = "中和偏旺";
+  else if (strengthScore >= 44) strengthLabel = "中和";
+  else if (strengthScore >= 36) strengthLabel = "中和偏弱";
+  else if (isTrueFollow) strengthLabel = "從格傾向";
+  else strengthLabel = "身弱";
 
-  const isStrong = strengthScore >= 52;
+  const isStrong = strengthScore >= 50;
+
+  // Seasonal TiaoHou urgency score for ranking XiYong candidates (respecting FuYi polarity!)
+  const seasonUrgencyBonus = (el: ElementName): number => {
+    if ("亥子丑".includes(monthZhi)) return el === "火" ? 3.5 : el === "木" ? 1.2 : el === "水" ? -1.5 : 0;
+    if ("巳午未".includes(monthZhi)) return el === "水" ? 3.5 : el === "金" ? 1.2 : el === "火" ? -1.5 : 0;
+    if ("寅卯辰".includes(monthZhi)) return el === "火" ? 1.0 : el === "金" ? 0.6 : 0;
+    if ("申酉戌".includes(monthZhi)) return el === "火" ? 1.0 : el === "水" ? 0.6 : 0;
+    return 0;
+  };
+
   // True Follow-Weak (從格) follows the dominant non-support elements instead of fighting them!
   let xiYong: ElementName[];
   let jiShen: ElementName[];
@@ -1099,16 +1151,33 @@ export function calculateBazi(input: BirthInput): BaziResult {
     xiYong = dominantNonSupport.slice(0, 2);
     jiShen = [resourceEl, dmEl];
   } else if (isStrong) {
-    // Prioritize weaker among [output, wealth, power] for balance
-    xiYong = [outputEl, wealthEl, powerEl];
+    // Prioritize seasonal climate urgent & scarcer elements among [output, wealth, power] for true balance
+    const baseOrder: ElementName[] = [outputEl, wealthEl, powerEl];
+    xiYong = [...baseOrder].sort((a, b) => {
+      const scoreA = seasonUrgencyBonus(a) - (weights[a] / totalW) * 4;
+      const scoreB = seasonUrgencyBonus(b) - (weights[b] / totalW) * 4;
+      if (Math.abs(scoreB - scoreA) > 0.15) return scoreB - scoreA;
+      return baseOrder.indexOf(a) - baseOrder.indexOf(b);
+    });
     jiShen = [dmEl, resourceEl];
   } else {
-    xiYong = [resourceEl, dmEl];
+    const baseWeak: ElementName[] = [resourceEl, dmEl];
+    xiYong = [...baseWeak].sort((a, b) => {
+      const scoreA = seasonUrgencyBonus(a) + (a === resourceEl ? 0.35 : 0) - (weights[a] / totalW) * 2;
+      const scoreB = seasonUrgencyBonus(b) + (b === resourceEl ? 0.35 : 0) - (weights[b] / totalW) * 2;
+      if (Math.abs(scoreB - scoreA) > 0.15) return scoreB - scoreA;
+      return baseWeak.indexOf(a) - baseWeak.indexOf(b);
+    });
     jiShen = [powerEl, wealthEl, outputEl];
   }
 
   // Authentic《子平真詮》透干取格 +《三命通會》六十甲子日柱精批 + 扶抑×調候無衝突合參
-  const pattern = determinePattern(dayGan, monthZhi, pillars[1].hiddenStems, [yearGan, monthGan, timeGan]);
+  const pattern = determinePattern(
+    dayGan,
+    monthZhi,
+    pillars[1].hiddenStems,
+    isUnknownTime ? [yearGan, monthGan] : [yearGan, monthGan, timeGan]
+  );
   const tiaoHou = getSeasonalTiaoHou(dayGan, monthZhi, xiYong, jiShen, strengthLabel, strengthScore);
   const jiaziInfo = SIXTY_JIAZI_DB[pillars[2].ganZhi];
 
@@ -1402,15 +1471,15 @@ export function calculateBazi(input: BirthInput): BaziResult {
     if (tg === "正印" || tg === "偏印") return "yinXing";
     return null;
   };
-  pillars.forEach((p, idx) => {
+  activePillars.forEach((p, idx) => {
     if (idx !== 2) {
       const ck = mapTenGodCluster(p.tenGod);
       if (ck) {
-        tgWeights[ck].w += 1.1;
+        tgWeights[ck].w += 1.0;
         tgWeights[ck].count += 1;
       }
     }
-    const zhiW = idx === 1 ? 2.6 : idx === 2 ? 1.5 : 1.1;
+    const zhiW = idx === 1 ? 2.8 : idx === 2 ? 1.5 : 1.1;
     p.hiddenStems.forEach((hs) => {
       const ck = mapTenGodCluster(hs.tenGod);
       if (ck) {
@@ -1419,7 +1488,20 @@ export function calculateBazi(input: BirthInput): BaziResult {
       }
     });
   });
-  const totalTgW = Object.values(tgWeights).reduce((s, v) => s + v.w, 0) || 1;
+  const tgWeightMap = {
+    biJie: tgWeights.biJie.w,
+    shiShang: tgWeights.shiShang.w,
+    caiXing: tgWeights.caiXing.w,
+    guanSha: tgWeights.guanSha.w,
+    yinXing: tgWeights.yinXing.w,
+  };
+  const normalizedTgPcts = normalizePctTo100(tgWeightMap, [
+    "biJie",
+    "shiShang",
+    "caiXing",
+    "guanSha",
+    "yinXing",
+  ] as const);
   const tgMeta: {
     key: TenGodClusterItem["key"];
     label: string;
@@ -1482,7 +1564,7 @@ export function calculateBazi(input: BirthInput): BaziResult {
     },
   ];
   const tenGodDistribution: TenGodClusterItem[] = tgMeta.map((m) => {
-    const pct = Math.round((tgWeights[m.key].w / totalTgW) * 100);
+    const pct = normalizedTgPcts[m.key];
     const status: TenGodClusterItem["status"] =
       pct >= 26 ? "旺相主導" : pct >= 14 ? "中和適度" : "偏弱待補";
     return {
@@ -1967,8 +2049,12 @@ export function calculateBazi(input: BirthInput): BaziResult {
   };
 
   // Six-Facet Comprehensive BaZi Commentary (性格 / 事業 / 財富 / 感情 / 健康養生 / 大運節律)
-  const dominantElEntry = Object.entries(elements).sort((a, b) => b[1].pct - a[1].pct)[0];
-  const weakestElEntry = Object.entries(elements).sort((a, b) => a[1].pct - b[1].pct)[0];
+  const dominantElEntry = (Object.entries(elements) as [ElementName, { count: number; weight: number; pct: number }][]).sort(
+    (a, b) => b[1].weight - a[1].weight || b[1].pct - a[1].pct
+  )[0];
+  const weakestElEntry = (Object.entries(elements) as [ElementName, { count: number; weight: number; pct: number }][]).sort(
+    (a, b) => a[1].weight - b[1].weight || a[1].pct - b[1].pct
+  )[0];
   const healthMap: Record<ElementName, string> = {
     木: "肝膽、筋骨、視力疲勞與情緒舒展",
     火: "心血管、睡眠節律、血壓與用腦過度上火",
@@ -2109,6 +2195,7 @@ export function calculateBazi(input: BirthInput): BaziResult {
       tiaoHou: tiaoHou.text,
     },
     elements,
+    hourPillarExcluded: isUnknownTime || undefined,
     branchInteractions: interactions,
     dayPillarHighlight: jiaziInfo
       ? {

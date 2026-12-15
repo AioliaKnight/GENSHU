@@ -140,11 +140,26 @@ export function WuXingSynergyWheel({
   const totalNameUnits = Object.values(nameUnits).reduce((a, b) => a + b, 0) || 1;
 
   // Combined adjusted percentage (75% Innate BaZi + 25% Acquired Nameology Resonance)
-  const combinedPct: Record<ElementName, number> = { 木: 0, 火: 0, 土: 0, 金: 0, 水: 0 };
-  for (const el of ELEMENTS_ORDER) {
+  // Uses nameology.elementDistribution (60% semantic + 40% five-grid) & Largest-Remainder rounding so sum === 100%
+  const rawCombined = ELEMENTS_ORDER.map((el) => {
     const bPct = bazi.elements[el].pct;
-    const nPct = Math.round((nameUnits[el] / totalNameUnits) * 100);
-    combinedPct[el] = Math.round(bPct * 0.75 + nPct * 0.25);
+    const nPct =
+      nameology.elementDistribution?.[el] ??
+      (nameUnits[el] / totalNameUnits) * 100;
+    const exact = bPct * 0.75 + nPct * 0.25;
+    const floored = Math.floor(exact);
+    return { el, exact, floored, rem: exact - floored, positive: exact > 0 };
+  });
+  const combinedRem = 100 - rawCombined.reduce((s, r) => s + r.floored, 0);
+  const byRem = [...rawCombined]
+    .filter((r) => r.positive)
+    .sort((a, b) => b.rem - a.rem || b.exact - a.exact);
+  for (let i = 0; i < combinedRem && i < byRem.length; i++) {
+    byRem[i].floored += 1;
+  }
+  const combinedPct: Record<ElementName, number> = { 木: 0, 火: 0, 土: 0, 金: 0, 水: 0 };
+  for (const r of rawCombined) {
+    combinedPct[r.el] = r.floored;
   }
 
   // Classify each element's Synergy status
@@ -176,10 +191,31 @@ export function WuXingSynergyWheel({
       };
     }
     if (isJi && units >= 3) {
+      const safeBridge = !jiShen.includes(EL_META[el].produces)
+        ? EL_META[el].produces
+        : xiYong[0];
+      const remedyLabel =
+        safeBridge && safeBridge !== xiYong[0]
+          ? `${safeBridge}／${xiYong[0]}`
+          : xiYong[0] || safeBridge;
       return {
         tag: "偏重忌神・宜用喜用調和",
         pill: "pill-cinnabar",
-        detail: `先天八字【${el}】已佔 ${bPct}%（屬忌神方向），且${sourceText}，容易放大該五行過旺慣性。無須緊張改名，對外品牌稱呼與日常環境多引入【${EL_META[el].produces}／${xiYong[0]}】通關化解即可平衡。`,
+        detail: `先天八字【${el}】佔比 ${bPct}%（屬忌神方向），且${sourceText}，容易放大該五行慣性。無須緊張改名，對外品牌稱呼與日常環境多引入喜用【${remedyLabel}】通關化解即可平衡。`,
+      };
+    }
+    if (isJi && units >= 1) {
+      return {
+        tag: "微帶忌神・宜用喜用調和",
+        pill: "pill-gold",
+        detail: `先天八字【${el}】佔比 ${bPct}%（屬忌神方向），${sourceText}（影響輕微）。日常與對外稱謂優先搭配核心喜用【${xiYong.join("、")}】即可順勢平衡。`,
+      };
+    }
+    if (isJi && units === 0) {
+      return {
+        tag: "避開忌神・配置清純",
+        pill: "pill-jade",
+        detail: `先天八字【${el}】佔比 ${bPct}%（屬忌神方向），${sourceText}，後天姓名未疊加忌神負擔，整體格局乾淨清純。`,
       };
     }
     return {
@@ -230,6 +266,11 @@ export function WuXingSynergyWheel({
         </div>
 
         <div className="flex flex-wrap gap-1.5 text-[11px]">
+          {bazi.hourPillarExcluded && (
+            <span className="px-2.5 py-1 rounded-full pill-gold font-bold">
+              三柱六字計權（時辰待定）
+            </span>
+          )}
           <span
             className={`px-2.5 py-1 rounded-full font-bold ${
               tongGuan.hasClash ? "pill-cinnabar" : "pill-indigo"
@@ -726,7 +767,11 @@ export function WuXingSynergyWheel({
                         針對你目前【{activeEl}行 {bazi.elements[activeEl].pct}%】之體質提醒：
                       </div>
                       <p className="text-[11.5px] leading-relaxed">
-                        {bazi.elements[activeEl].pct >= 28 ? activeTcm.excessWarning : activeTcm.deficitWarning}
+                        {bazi.elements[activeEl].pct >= 28
+                          ? activeTcm.excessWarning
+                          : bazi.elements[activeEl].pct <= 12
+                          ? activeTcm.deficitWarning
+                          : activeTcm.balancedNote}
                       </p>
                       <p className="text-[11px] text-[var(--text-muted)]">
                         ▸ 日常微習慣：{activeTcm.dailyHabit}

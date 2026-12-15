@@ -1796,5 +1796,117 @@ export async function run(ctx) {
     const distTotal = Object.values(huangSimp.elementDistribution || {}).reduce((a, b) => a + b, 0);
     assert.ok(distTotal >= 98 && distTotal <= 102, `elementDistribution must sum near 100%, got ${distTotal}`);
   });
+
+  await test("81. BaZi WuXing Precision Audit: Exact 100% Normalization, Zero SiHe/TongGuan JiShen Conflict & Unknown-Time Isolation", async () => {
+    const { calculateBazi } = await import("@/lib/engines/baziEngine");
+    const { analyzeWuXingTongGuan, WUXING_TCM_DB } = await import("@/lib/data/wuxingDeepDB");
+
+    // 1. Every element in WUXING_TCM_DB must provide a dedicated balancedNote (13%-27% range)
+    for (const el of ["木", "火", "土", "金", "水"]) {
+      assert.ok(
+        WUXING_TCM_DB[el]?.balancedNote && WUXING_TCM_DB[el].balancedNote.length >= 16,
+        `WUXING_TCM_DB[${el}] must include balancedNote for balanced 13%-27% elements`
+      );
+    }
+
+    // 2. Sweep 40 diverse charts across seasons/decades
+    for (let i = 0; i < 40; i++) {
+      const y = 1968 + (i * 3) % 52;
+      const m = (i * 5) % 12 + 1;
+      const d = (i * 7) % 28 + 1;
+      const h = (i * 3) % 24;
+      const bz = calculateBazi({
+        name: "測試",
+        date: `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`,
+        time: `${String(h).padStart(2, "0")}:30`,
+        gender: i % 2 === 0 ? "male" : "female",
+        longitude: 121.5,
+        timezoneOffset: 8,
+      });
+      const tg = analyzeWuXingTongGuan(bz);
+
+      // Exact 100% sum on both elements & tenGodDistribution
+      const elPctSum = Object.values(bz.elements).reduce((s, v) => s + v.pct, 0);
+      assert.equal(elPctSum, 100, `Chart #${i} elements pct must sum to 100%, got ${elPctSum}%`);
+      const tgPctSum = (bz.tenGodDistribution || []).reduce((s, v) => s + v.pct, 0);
+      assert.equal(tgPctSum, 100, `Chart #${i} tenGodDistribution pct must sum to 100%, got ${tgPctSum}%`);
+      for (const [el, v] of Object.entries(bz.elements)) {
+        if (v.weight === 0) assert.equal(v.pct, 0, `Zero-weight element ${el} must remain 0%`);
+      }
+
+      // Strictly disjoint xiYong vs jiShen
+      const xi = bz.dayMaster.xiYong;
+      const ji = bz.dayMaster.jiShen;
+      assert.equal(xi.some((e) => ji.includes(e)), false, `Chart #${i} xiYong and jiShen must be disjoint`);
+
+      // Zero SiHe vs JiShen conflict & 100% TongGuan sync
+      assert.ok(Boolean(bz.siheAudit), "siheAudit must be populated");
+      assert.equal(
+        bz.siheAudit.finalYongShen.some((e) => ji.includes(e)),
+        false,
+        `Chart #${i} siheAudit.finalYongShen [${bz.siheAudit.finalYongShen}] must never recommend JiShen [${ji}]`
+      );
+      const ltFactor = bz.siheAudit.fourFactors.find((f) => f.id === "liutong");
+      assert.equal(
+        ltFactor?.favored[0],
+        tg.bridgeElement,
+        `Chart #${i} SiHe liutong (${ltFactor?.favored[0]}) must match analyzeWuXingTongGuan (${tg.bridgeElement})`
+      );
+
+      // Follow-Weak label must never contradict weak-support xiYong
+      if (bz.dayMaster.strengthLabel === "從格傾向") {
+        assert.equal(
+          xi.includes(bz.dayMaster.element),
+          false,
+          `Chart #${i} labeled 從格傾向 must not include Day Master element in xiYong`
+        );
+      }
+
+      // Soup philosophy note must never recommend a JiShen when deficits include JiShen
+      if (tg.deficitElements.some((def) => ji.includes(def))) {
+        assert.equal(
+          tg.soupPhilosophyNote.includes("正好與核心喜用神"),
+          false,
+          `Chart #${i} mixed-deficit soupPhilosophyNote must not praise JiShen deficit as aligned with XiYong`
+        );
+      }
+    }
+
+    // 3. Unknown birth time must strictly exclude placeholder Hour Pillar from WuXing & strength
+    const unkNoon = calculateBazi({
+      name: "無時辰",
+      date: "1992-08-18",
+      time: "12:00",
+      gender: "male",
+      unknownTime: true,
+      longitude: 121.5,
+      timezoneOffset: 8,
+    });
+    const unkMidnight = calculateBazi({
+      name: "無時辰",
+      date: "1992-08-18",
+      time: "01:00",
+      gender: "male",
+      unknownTime: true,
+      longitude: 121.5,
+      timezoneOffset: 8,
+    });
+    assert.equal(unkNoon.hourPillarExcluded, true, "unknownTime must set hourPillarExcluded = true");
+    const unkCount = Object.values(unkNoon.elements).reduce((s, v) => s + v.count, 0);
+    assert.equal(unkCount, 6, `unknownTime must count exactly 6 surface chars (年月日三柱), got ${unkCount}`);
+    assert.deepEqual(unkNoon.elements, unkMidnight.elements, "Placeholder time must not affect unknownTime WuXing");
+    assert.equal(unkNoon.dayMaster.strengthScore, unkMidnight.dayMaster.strengthScore, "Placeholder time must not affect unknownTime strengthScore");
+
+    // 4. Winter-born strong Metal prioritizes Fire (climate warm-up) over already-abundant Water
+    const winterMetal = calculateBazi({
+      name: "水冷金寒",
+      date: "1995-01-10",
+      time: "23:20",
+      gender: "male",
+      longitude: 121.5,
+      timezoneOffset: 8,
+    });
+    assert.equal(winterMetal.dayMaster.xiYong[0], "火", "Winter-born strong Xin-Metal must prioritize Fire ahead of Water");
+  });
 }
 

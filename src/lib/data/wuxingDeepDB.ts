@@ -19,6 +19,7 @@ export interface WuXingTcmProfile {
   meridianWindow: string; // 子午流注養護黃金時段
   foods: string[];
   excessWarning: string;
+  balancedNote: string;
   deficitWarning: string;
   dailyHabit: string;
 }
@@ -45,6 +46,7 @@ export const WUXING_TCM_DB: Record<ElementName, WuXingTcmProfile> = {
     meridianWindow: "膽經 23:00–01:00｜肝經 01:00–03:00（務必入睡養肝血）",
     foods: ["深綠葉菜", "青花菜", "枸杞菊花茶", "青梅", "毛豆"],
     excessWarning: "木氣偏旺易肝陽上亢、思慮過急、肩頸緊繃或眼壓偏高，宜降火舒緩並多作有氧排汗。",
+    balancedNote: "木氣平和條達，肝膽氣機與決斷節奏相對穩健，維持規律作息與適度伸展即可長保清明。",
     deficitWarning: "木氣偏弱易決斷猶豫、筋骨僵硬、眼睛乾澀或晨起提不起勁，宜早睡養肝並多接觸自然綠意。",
     dailyHabit: "每晚 23:30 前放下螢幕，晨間拉筋 5 分鐘＋補充深綠色蔬果。",
   },
@@ -58,6 +60,7 @@ export const WUXING_TCM_DB: Record<ElementName, WuXingTcmProfile> = {
     meridianWindow: "心經 11:00–13:00（午休閉目養神 15 分鐘最護心）",
     foods: ["紅棗", "蓮子百合", "番茄", "黑巧克力（微苦）", "紅豆"],
     excessWarning: "火氣偏旺易心煩失眠、口乾舌燥、情緒急躁透支，宜減少辛辣熬夜並補水降燥。",
+    balancedNote: "火氣中和溫潤，心神與循環活力處於健康區間，保持午間短休與情緒平穩即可維持好氣色。",
     deficitWarning: "火氣偏弱易手腳冰涼、循環偏慢、動力不足或容易悲觀，宜適度曬晨間太陽與溫熱飲食。",
     dailyHabit: "午間閉目養神 10–15 分鐘，睡前 1 小時遠離高刺激資訊以安神助眠。",
   },
@@ -71,6 +74,7 @@ export const WUXING_TCM_DB: Record<ElementName, WuXingTcmProfile> = {
     meridianWindow: "胃經 07:00–09:00（務必吃溫熱早餐）｜脾經 09:00–11:00",
     foods: ["小米南瓜", "山藥", "地瓜", "蓮藕", "茯苓四神湯"],
     excessWarning: "土氣過厚易思慮過度、體濕沉重、固執難轉彎或代謝趨緩，宜增加流汗運動與飲食清淡。",
+    balancedNote: "土氣中和厚實，脾胃運化與代謝底盤平穩，維持定時溫食、少冷飲即可守住日常元氣。",
     deficitWarning: "土氣偏弱易胃口不穩、消化敏感、作息失序或缺乏安全感，宜定時定量溫食、少喝冰飲。",
     dailyHabit: "每日 07:00–09:00 攝取溫熱早餐，餐後散步 10 分鐘助脾胃運化。",
   },
@@ -84,6 +88,7 @@ export const WUXING_TCM_DB: Record<ElementName, WuXingTcmProfile> = {
     meridianWindow: "肺經 03:00–05:00｜大腸經 05:00–07:00（晨起喝溫水助排濁）",
     foods: ["白木耳", "雪梨", "百合杏仁", "白蘿蔔", "山藥薏仁"],
     excessWarning: "金氣過旺易自律過度、皮膚乾燥過敏、呼吸敏感或對己對人過於苛刻，宜潤燥補水並放寬標準。",
+    balancedNote: "金氣清肅適中，呼吸節奏與自律界線平衡良好，換季留意空氣濕潤與規律深呼吸即可。",
     deficitWarning: "金氣偏弱易過敏鼻塞、換季易倦、原則界線容易鬆動，宜深呼吸擴胸與補充白色潤肺食材。",
     dailyHabit: "晨起一杯溫開水＋練習 4-7-8 腹式深呼吸，維持室內空氣流通濕潤。",
   },
@@ -97,6 +102,7 @@ export const WUXING_TCM_DB: Record<ElementName, WuXingTcmProfile> = {
     meridianWindow: "膀胱經 15:00–17:00｜腎經 17:00–19:00（傍晚適度伸展護腰腎）",
     foods: ["黑芝麻", "黑豆", "核桃", "海帶紫菜", "桑椹"],
     excessWarning: "水氣過旺易想太多、情緒低落、寒濕畏冷或拖延觀望，宜補火暖身並強化實體行動節奏。",
+    balancedNote: "水氣潤下平和，腎氣修復力與思辨靜氣俱足，維持充足溫水與不長期熬夜即可長保專注。",
     deficitWarning: "水氣偏弱易腰痠疲倦、記憶專注下降、熬夜恢復慢或焦躁缺水，宜充足補水與黑色食材滋陰。",
     dailyHabit: "足量溫水、傍晚避免過量咖啡因，睡前溫水泡腳 10 分鐘固護腎陽。",
   },
@@ -254,10 +260,18 @@ export function analyzeWuXingTongGuan(bazi: BaziResult): TongGuanDiagnosis {
   const flowScore = Math.max(36, Math.min(96, Math.round(92 - stdDev * 1.9 - zeroCount * 6)));
 
   const xiList = bazi.dayMaster.xiYong;
-  const soupPhilosophyNote =
-    deficitElements.length > 0 && !deficitElements.some((d) => xiList.includes(d))
-      ? `《子平》「一鍋湯」原則：你命局雖缺【${deficitElements.join("、")}】，但該五行並非你的核心喜用神（喜用為【${xiList.join("、")}】），切忌盲目「缺啥補啥」，應以扶抑與調候為主軸平衡整鍋湯的氣勢。`
-      : `《子平》「一鍋湯」原則：你命局偏弱的【${deficitElements.length ? deficitElements.join("、") : xiList[0]}】正好與核心喜用神【${xiList.join("、")}】同向，針對性補強將同時帶來順風與平衡雙重紅利！`;
+  const xiDeficits = deficitElements.filter((d) => xiSet.has(d));
+  const jiDeficits = deficitElements.filter((d) => jiSet.has(d));
+  let soupPhilosophyNote: string;
+  if (xiDeficits.length > 0 && jiDeficits.length > 0) {
+    soupPhilosophyNote = `《子平》「一鍋湯」原則：你命局雖同時偏弱【${deficitElements.join("、")}】，但僅【${xiDeficits.join("、")}】屬於喜用神值得優先補強；【${jiDeficits.join("、")}】實為本局忌神，缺之反吉，切忌盲目「缺啥補啥」！`;
+  } else if (xiDeficits.length > 0) {
+    soupPhilosophyNote = `《子平》「一鍋湯」原則：你命局偏弱的【${xiDeficits.join("、")}】正好與核心喜用神【${xiList.join("、")}】同向，針對性補強將同時帶來順風與平衡雙重紅利！`;
+  } else if (deficitElements.length > 0) {
+    soupPhilosophyNote = `《子平》「一鍋湯」原則：你命局雖缺【${deficitElements.join("、")}】，但該五行並非你的核心喜用神（喜用為【${xiList.join("、")}】），缺之無妨，切忌盲目「缺啥補啥」，應以扶抑與調候為主軸平衡整鍋湯的氣勢。`;
+  } else {
+    soupPhilosophyNote = `《子平》「一鍋湯」原則：你命局五行俱全無明顯偏枯，無須追補缺行，直接順著核心喜用神【${xiList.join("、")}】放大結構優勢即可。`;
+  }
 
   if (clashPair && bridgeElement) {
     const [atk, def] = clashPair;

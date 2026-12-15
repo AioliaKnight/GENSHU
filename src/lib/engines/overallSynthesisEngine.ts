@@ -520,7 +520,7 @@ export function buildMasterSynthesis(params: {
           : ""
       }切記：改運不是等天掉餡餅，而是把每週微習慣與停損紀律執行到位。`,
       brightSide: `東西十脈對你的破局路徑高度聚焦（共振 ${overallResonanceScore}%）：主攻【${strongestCrossDim?.dimension || "事業官祿"}】，搭配紫微官祿【${zwCareerOv?.headline || careerStarsText}】與喜用旺月能迅速放大成果。`,
-      hardTruth: `實話直說：若在【${cautionMonths[0]?.monthName || "忌神守月"}】仍放任【${weakestCrossDim?.dimension || "壓力健康"}】破口擴大，且不落實【${dm.xiYong[0]}】行調候與財務分帳，再好的流年窗口也會被無效耗損稀釋。`,
+      hardTruth: `實話直說：【${dm.gan}${dm.element}】盤若在【${cautionMonths[0] ? `${cautionMonths[0].monthName}${cautionMonths[0].ganZhi}` : "忌神守月"}】仍放任【${weakestCrossDim?.dimension || "壓力健康"}（${weakestCrossDim?.weightedScore ?? 58} 分）】破口擴大，且不落實【${dm.xiYong.slice(0, 2).join("・")}】行調候與財務分帳，再好的流年窗口也會被無效耗損稀釋。`,
       keyTakeaway: `總斷結論：補【${dm.xiYong.join("／")}】主賽道＋守【${humanDesign.authority.split("（")[0]}】拍板＋抓【${peakMonths[0]?.monthName || targetYear}】旺窗＝今年最高勝率解方。`,
       sources: ["《窮通寶典》調候", "玄空飛星八宅", "人類圖策略", "奇門與小六壬"],
     },

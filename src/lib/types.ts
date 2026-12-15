@@ -431,6 +431,7 @@ export interface BaziResult {
     tiaoHou: string;
   };
   elements: Record<ElementName, { count: number; weight: number; pct: number }>;
+  hourPillarExcluded?: boolean;
   branchInteractions?: string[];
   dayPillarHighlight?: { archetype: string; specialTags: string[]; classicalNote: string };
   facetCommentaries?: BaziFacetItem[];

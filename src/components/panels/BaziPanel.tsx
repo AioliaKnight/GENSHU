@@ -70,6 +70,14 @@ const EL_COLOR: Record<ElementName, string> = {
   水: "wuxing-water",
 };
 
+const EL_BAR_COLOR: Record<ElementName, string> = {
+  木: "var(--wuxing-wood)",
+  火: "var(--wuxing-fire)",
+  土: "var(--wuxing-earth)",
+  金: "var(--wuxing-metal)",
+  水: "var(--wuxing-water)",
+};
+
 function getShenShaToneClass(name: string): string {
   const canon = lookupBaziShenShaCanon(name);
   if (canon) {
@@ -1503,9 +1511,61 @@ export function BaziPanel({
                       扶抑 × 調候 × 通關合參總綱
                     </h3>
                     <span className="text-[11px] text-[var(--text-muted)]">
+                      {bazi.hourPillarExcluded ? "三柱六字計權 · " : ""}
                       {dayMaster.deLing ? "得令" : "失令"} · 得地 {dayMaster.deDiCount} 柱 · 得勢{" "}
                       {dayMaster.deShiCount} 透
                     </span>
+                  </div>
+
+                  {/* Compact Natal 5-Element Weighted Breakdown Ribbon (Synced 100% with Tab 2 WuXing Wheel) */}
+                  <div className="surface-elevated rounded-xl p-3 space-y-2 border border-[var(--border-subtle)]/75">
+                    <div className="flex items-center justify-between gap-2 text-[10.5px] text-[var(--text-muted)]">
+                      <span className="font-semibold text-[var(--text-main)]">
+                        原局五行藏干加權分佈（合計 100%）
+                      </span>
+                      <span>
+                        {bazi.hourPillarExcluded ? "依年月日 6 字含藏干" : "依四柱 8 字含藏干"}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-5 gap-1.5">
+                      {(["木", "火", "土", "金", "水"] as ElementName[]).map((el) => {
+                        const item = bazi.elements[el];
+                        const isXi = dayMaster.xiYong.includes(el);
+                        const isJi = dayMaster.jiShen.includes(el);
+                        return (
+                          <button
+                            key={el}
+                            type="button"
+                            onClick={() => setStudioTab("wuxing")}
+                            className="surface-card rounded-lg p-2 text-center space-y-1 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/70 transition-colors cursor-pointer"
+                            title={`查看【${el}】行通關與養生詳解（明字 ${item.count} 個・加權 ${item.weight}）`}
+                          >
+                            <div className="flex items-center justify-center gap-0.5">
+                              <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold leading-none ${EL_COLOR[el]}`}>
+                                {el}
+                              </span>
+                              {isXi && <span className="text-[9.5px] font-bold tone-jade">喜</span>}
+                              {isJi && <span className="text-[9.5px] font-bold tone-cinnabar">忌</span>}
+                            </div>
+                            <div className="font-mono font-bold text-xs text-[var(--text-main)] leading-none">
+                              {item.pct}%
+                            </div>
+                            <div className="h-1.5 rounded-full bar-track overflow-hidden">
+                              <div
+                                className="h-full rounded-full"
+                                style={{
+                                  width: `${item.pct > 0 ? Math.max(6, item.pct) : 0}%`,
+                                  backgroundColor: EL_BAR_COLOR[el],
+                                }}
+                              />
+                            </div>
+                            <div className="text-[9.5px] text-[var(--text-muted)] font-mono leading-none">
+                              {item.count}字
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-3 gap-2 text-center">
