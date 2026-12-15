@@ -459,5 +459,33 @@ export async function run(ctx) {
     const runesPanelSrc = fs.readFileSync(path.join(process.cwd(), "src/components/panels/RunesPanel.tsx"), "utf8");
     assert.ok(runesPanelSrc.includes("實體自選排盤") && runesPanelSrc.includes("古字轉寫・銘文"), "RunesPanel.tsx must render manual picking and transliterator tabs");
     assert.equal(runesPanelSrc.includes("genshu-norns-preview"), true, "RunesPanel.tsx must use deterministic initial preview seed to avoid SSR hydration mismatch");
+
+    // Epigraphic SVG & Bindrune geometry invariants (all 24 runes in-bounds + key stroke topology)
+    const { ELDER_FUTHARK_24 } = await import("@/lib/data/runesElderFutharkDB");
+    const { BINDRUNE_RUNE_META } = await import("@/lib/engines/bindruneEngine");
+    assert.equal(ELDER_FUTHARK_24.length, 24);
+    for (const r of ELDER_FUTHARK_24) {
+      assert.ok(r.svgPaths.length >= 1, `${r.id} must define svgPaths`);
+      const nums = r.svgPaths.join(" ").match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+      assert.ok(nums.length >= 4 && nums.length % 2 === 0, `${r.id} svgPaths must contain valid coordinate pairs`);
+      for (let i = 0; i < nums.length; i += 2) {
+        assert.ok(nums[i] >= 6 && nums[i] <= 54, `${r.id} x=${nums[i]} out of 60px viewBox safe margin`);
+        assert.ok(nums[i + 1] >= 12 && nums[i + 1] <= 78, `${r.id} y=${nums[i + 1]} out of 90px viewBox safe margin`);
+      }
+      const meta = BINDRUNE_RUNE_META[r.id];
+      assert.ok(meta && meta.segments.length >= 1, `BINDRUNE_RUNE_META must define segments for ${r.id}`);
+    }
+    const byId = Object.fromEntries(ELDER_FUTHARK_24.map((r) => [r.id, r]));
+    // Fehu: strictly parallel 45° branches flush to top
+    assert.deepEqual(byId.fehu.svgPaths, ["M13 16 L13 74", "M13 35 L32 16", "M13 50 L47 16"]);
+    // Raidho: diagonal leg springs cleanly from stave vertex (15, 47)
+    assert.ok(byId.raidho.svgPaths[2].startsWith("M15 47 "), "Raidho leg must anchor directly to stave junction");
+    assert.equal(BINDRUNE_RUNE_META.raidho.segments[3][0], 0, "Bindrune Raidho leg must anchor to x=0 stave");
+    // Jera: interlocking 180°-symmetric chevrons
+    assert.deepEqual(byId.jera.svgPaths, ["M33 18 L11 36 L33 54", "M27 36 L49 54 L27 72"]);
+    // Hagalaz: gentle diagonal bar (not steep N-like slope)
+    assert.deepEqual(byId.hagalaz.svgPaths, ["M14 16 L14 74", "M46 16 L46 74", "M14 35 L46 55"]);
+    // Othala: mathematically collinear diamond + crossed legs
+    assert.deepEqual(byId.othala.svgPaths, ["M13 74 L49 36 L30 16 L11 36 L47 74"]);
   });
 }
