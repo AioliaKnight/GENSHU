@@ -2,7 +2,7 @@
 
 This repository (**GENSHU · 天機玄樞**, repo `mingli-studio`) is a **zero-LLM, deterministic** East-West metaphysics, classical encyclopedia, and lifestyle studio platform built with **Next.js 16 (App Router + Turbopack)**, **React 19**, **TypeScript 5.8 (`strict: true`)**, and **Tailwind CSS v4.3**.
 
-Read this contract together with [`BRAND_CIS.md`](./BRAND_CIS.md), [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`CONTRIBUTING.md`](./CONTRIBUTING.md), and [`skills/mingli-unified/SKILL.md`](./skills/mingli-unified/SKILL.md) before modifying code.
+Read this contract together with [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELOPER_GUIDE.md) (complete 19-page / 57-engine / 55-DB codebase atlas & playbooks), [`BRAND_CIS.md`](./BRAND_CIS.md), [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`CONTRIBUTING.md`](./CONTRIBUTING.md), and [`skills/mingli-unified/SKILL.md`](./skills/mingli-unified/SKILL.md) before modifying code.
 
 ---
 
@@ -63,3 +63,13 @@ Read this contract together with [`BRAND_CIS.md`](./BRAND_CIS.md), [`ARCHITECTUR
 | Update navigation / 6-layer IA | `src/components/layout/MobileBottomNav.tsx`, `src/app/page.tsx` | Keep 5-slot dock strictly disjoint across all 19 pages (Test #28) |
 | Update entitlements / commercialization | `src/lib/entitlements.ts`, `src/app/api/checkout/route.ts` | Keep Free vs Pro vs Master boundaries clear and testable |
 | Update docs or release notes | `README.md`, `BRAND_CIS.md`, `ARCHITECTURE.md`, `AGENTS.md`, `CHANGELOG.md` | Keep counts aligned with live codebase (54 DBs, 48 engines, 69 tests) |
+
+---
+
+## 5. Hard-Won Domain & Localization Guardrails (Quick Reference)
+For the full 19-page ownership matrix, API contracts, and step-by-step task playbooks, consult [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELOPER_GUIDE.md).
+1. **Traditional Chinese (`zh-TW`) Before Scoring**: Always wrap `lunar-typescript` outputs (`getMonthInChinese`, `getDayYi`, `getDayJi`, `getZhiXing`, `getPengZu*`, `getXiu`, `getDayPosition*`) with `toTraditionalDaoistText()` from `src/lib/data/daoistMetaphysicsDB.ts` **before** scoring or regex filtering.
+2. **LiChun-Anchored Zodiac**: Derive `bazi.zodiac` from the LiChun-anchored `yearZhi` Traditional mapping, never from `lunar.getYearShengXiao()`.
+3. **Zero Hardcoded Dates / Years**: Never hardcode calendar dates (`"2026-06-15"`), default months (`6`), or birth-date `max` years; derive dynamically from `new Date()`.
+4. **Classical ZiWei Small Limit & Dual-Axis Nameology**: Compute ZiWei Small Limit using the 《紫微斗數全書》 SanHe opposite start formula; keep Nameology semantic WuXing (字義五行) cleanly separated from 5-grid stroke WuXing (五格數理五行).
+5. **Anti-Template & Zero-Jargon Copy**: No pictorial emojis in `src/`, no internal version badges (`v9.xx`) or library/storage names in UI copy, and avoid repetitive `不是……而是……` / `並非……而是……` template loops in narrative modules.

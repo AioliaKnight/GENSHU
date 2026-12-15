@@ -5,14 +5,14 @@
 ## 1. 開發環境需求
 - **Node.js**：`>= 22.0.0`（必要，用於 `scripts/test-engines.mjs` 原生 TypeScript 剝離執行與 Tailwind v4 Oxide 編譯）。
 - **套件安裝**：建議使用 `npm ci`（確保與 `package-lock.json` 鎖定版本一致）。
-- **環境變數**：複製 `.env.example` 為 `.env.local` 進行本機選填功能測試（無需任何 API Key 即可完整運行所有十脈排盤與本地問事）。
+- **環境變數**：複製 `.env.example` 為 `.env.local` 進行本機選填功能測試（全站採 100% 確定性離線演算法，無需任何外部 API Key 即可完整運行所有十脈排盤與推演；完整檔案地圖與 AI 協作規範請參閱 [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELOPER_GUIDE.md) 與 [`AGENTS.md`](./AGENTS.md)）。
 
 ## 2. 提交前必跑驗證閘門（Mandatory Gates）
 每次提交或開啟 PR 前，必須在本機確認以下指令 **零錯誤通過**：
 
 ```bash
-npm run verify   # 1) kb:audit（44 座典籍與敘事庫完整性稽核）
-                 # 2) test:engines（35/35 確定性引擎回歸測試）
+npm run verify   # 1) kb:audit（55 座典籍與實戰敘事庫完整性稽核）
+                 # 2) test:engines（83/83 跨四套模組化回歸與邊界守衛測試）
                  # 3) tsc --noEmit（嚴格型別檢查）
 npm run build    # Next.js 正式環境編譯與路由打包驗證
 ```
@@ -33,7 +33,7 @@ npm run build    # Next.js 正式環境編譯與路由打包驗證
 ## 4. 核心工程與設計準則
 1. **引擎確定性與純粹性**：
    - `src/lib/engines/` 內所有排盤引擎必須為純確定性計算，不可呼叫外部網路或產生不可重現漂移。
-   - 新增或修改規則時，請在 `scripts/test-engines.mjs` 補上對應斷言。
+   - 新增或修改規則時，請在 `scripts/tests/01–04` 對應測試套件補上回歸斷言（由 `scripts/test-engines.mjs` 統一調度）。
 2. **典籍資料庫治理**：
    - 切勿手動編輯 `*.generated.ts`（由 `npm run kb:sync` 自動生成；新增開源專案請加入 `scripts/sync-knowledge-db.mjs` 的 `CURATED_REPOS`）。
    - 輸出文案應避免出現雙句號（`。。`）或跨盤一致的空殼樣板語句（由 `test:engines` 檢核）。

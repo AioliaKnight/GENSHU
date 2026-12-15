@@ -1,7 +1,7 @@
 ---
 name: mingli-unified
 description: >-
-  MingLi Studio (天機玄樞) unified full-stack metaphysics engineering & product skill (v3.2.0).
+  MingLi Studio (天機玄樞) unified full-stack metaphysics engineering & product skill (v4.0.0).
   Covers 10 East-West systems (BaZi Nine Classics + 4-Factor BAZI_SIHE + 60 Jiazi + 120 Qiongtong + 120 Sanming Rishi + 12 Life Stages,
   Zi Wei Dou Shu via iztro + 36 Classical Verses + 48 Northern Flying SiHua, Kangxi 5-Grid Nameology, Qimen Dunjia 81 Patterns,
   Xuan Kong Flying Stars + BaZhai + Yijing Yangzhai 64-Gua, Da Liu Ren 12 Generals + Jingfang LiuYao + Meihua Yishu,
@@ -10,18 +10,20 @@ description: >-
   78-Card Rider-Waite-Smith Tarot v7.8 with 3-Axis Pictorial Interaction & 3D Kabbalah Tree of Life,
   24 Elder Futhark Runes + Bindrune & Crystal Studio, and Calibrated 3-Lens East-West Compatibility).
   Enforces deterministic engine-first calculation, Human Operating Manual positioning, 6x10 cross-system verification,
-  MCP 2026-07-28 unified tool execution, server-backed /api/kb delivery, and automated 35-test regression + KB integrity checks.
+  MCP 2026-07-28 unified tool execution, server-backed /api/kb delivery, and automated 83-test modular regression + 55-DB KB integrity checks.
 metadata:
-  version: "3.2.0"
+  version: "4.0.0"
 ---
 
-# MingLi Unified Skill v3.2.0 (天機玄樞・東西十脈全能命理架構指南)
+# MingLi Unified Skill v4.0.0 (天機玄樞・東西十脈全能命理架構指南)
+
+> Full codebase atlas, 19-page ownership matrix, and hard-won gotchas: see [`docs/AI_DEVELOPER_GUIDE.md`](../../docs/AI_DEVELOPER_GUIDE.md) and [`AGENTS.md`](../../AGENTS.md).
 
 ## 1. Core Product & Engineering Principles
 
-1. **Deterministic Calculation First**: Never hand-calculate pillars, solar terms, Zi Wei stars, planetary longitudes, LiuYao NaJia, or Tarot spreads in prose. Always execute the deterministic TypeScript engines (`src/lib/engines/*`, 26 modules including `index.ts`) or APIs (`/api/analyze`, `/api/tarot`, `/api/liuyao`, `/api/compat-timing`, `/api/consult`, `/api/kb`, `/api/mcp`, `/api/health`, `/api/checkout`).
+1. **Deterministic Calculation First**: Never hand-calculate pillars, solar terms, Zi Wei stars, planetary longitudes, LiuYao NaJia, or Tarot spreads in prose. Always execute the deterministic TypeScript engines (`src/lib/engines/*`, 57 deterministic engines + `index.ts`) or stateless APIs (`/api/analyze`, `/api/tarot`, `/api/liuyao`, `/api/compat-timing`, `/api/kb`, `/api/mcp`, `/api/mcp-export`, `/api/push/subscribe`, `/api/health`, `/api/checkout`).
 2. **Single Source of Truth for Knowledge Bases**:
-   - All classical and vernacular databases live in `src/lib/data/` (46 files: 44 audited non-generated modules `~1,387 KB` + 2 auto-generated manifest/catalog files) and are audited via `npm run kb:audit` (`scripts/sync-knowledge-db.mjs --audit-only`) and synced live from GitHub via `npm run kb:sync` (88 curated live repos, ★62,350+ plus noise-filtered discovery).
+   - All classical and vernacular databases live in `src/lib/data/` (57 files: 55 audited classical & narrative modules `1,786.5 KB / 26,777 lines` + `kbManifest.generated.ts` + `index.ts`) and are audited via `npm run kb:audit` (`scripts/sync-knowledge-db.mjs --audit-only`) and synced live from GitHub via `npm run kb:sync`.
    - Never hand-edit `*.generated.ts`; add newly verified repos to `CURATED_REPOS` in `scripts/sync-knowledge-db.mjs`.
    - Never cite dead/404 GitHub repositories; only cite repos verified live in `githubResearchCatalog.generated.ts`.
    - Keep `GlossaryModal.tsx` decoupled from static DB bundles via `GET /api/kb` (`?section=...` / `?q=...`) and `import type` contracts (`src/lib/kbApiTypes.ts`).

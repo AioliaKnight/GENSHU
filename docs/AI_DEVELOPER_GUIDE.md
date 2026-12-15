@@ -1,0 +1,129 @@
+# AI Developer Guide & Codebase Atlas — GENSHU · 天機玄樞
+
+> **Purpose**: High-signal, zero-fluff engineering reference designed for AI coding agents (Antigravity, Gemini, Claude Code, Cursor) and human contributors to navigate, extend, and verify `mingli-studio` without guesswork or regressions.
+> **Live Baseline (v9.64+)**: **6 Layers × 19 Canonical Pages** ｜ **57 Deterministic Engines** ｜ **55 Classical & Narrative DB Modules (1,786.5 KB / 26,777 lines)** ｜ **10 Serverless API Routes** ｜ **4 Modular Test Suites (83 Assertions)**.
+
+---
+
+## 1. Strict Layered Architecture & Dependency Direction
+
+Enforced automatically by `scripts/tests/04-editorial-guards.mjs` (Test #66). **Never introduce upward or circular imports.**
+
+```text
+Layer 0 (Pure Leaf Data)      src/lib/data/*.ts          (55 DBs + kbManifest.generated.ts + index.ts)
+                                 ↓  (imported by)
+Layer 1 (Core Primitives)     src/lib/types.ts, src/lib/utils/ganZhiCore.ts, src/lib/palette.ts, src/lib/brand.ts
+                                 ↓  (imported by)
+Layer 2 (Pure Engines)        src/lib/engines/*.ts       (57 deterministic engines + index.ts; ZERO network/DOM calls)
+                                 ↓  (imported by)
+Layer 3 (API & Server)        src/app/api/*/route.ts     (10 stateless endpoints guarded by src/lib/apiGuard.ts)
+                                 ↓  (fetched or called by)
+Layer 4 (Client UI & Shell)   src/components/**/*.tsx    (78 panel components + common shell; CIS v6.0 semantic CSS vars)
+```
+
+### Critical Bundle Isolation Rule
+- **Never** statically import large `src/lib/data/*` modules inside `"use client"` components when the data can be served via `/api/analyze` or `/api/kb`.
+- Secondary tabs, 3D WebGL visualizers (`KabbalahTreeVisualizer.tsx`), and heavy modals must stay lazy-loaded with `next/dynamic(..., { ssr: false })` and wrapped in `PanelErrorBoundary`.
+
+---
+
+## 2. Six-Layer × 19-Page Ownership Matrix
+
+All 19 canonical modules render through `src/app/[module]/page.tsx` and `StudioAppClient.tsx` with strictly disjoint 5-slot mobile bottom dock + drawer routing (guarded by Test #28).
+
+| Layer | Module Key (`/[module]`) | Primary UI Panel (`src/components/panels/`) | Core Engine(s) (`src/lib/engines/`) | Primary DB(s) (`src/lib/data/`) |
+| :--- | :--- | :--- | :--- | :--- |
+| **01 · 總論層** | `overview` | `OverviewPanel.tsx` | `overallSynthesisEngine.ts`, `multiSystemEngine.ts` | `vernacularNarrativeDB.ts`, `editorialCommentaryDB.ts`, `palaceAndTransitNarrativeDB.ts` |
+| **01 · 總論層** | `personal` | `PersonalProfilePanel.tsx` | `personalProfileEngine.ts`, `overallSynthesisEngine.ts` | `personalPlaybookDB.ts`, `vernacularNarrativeDB.ts` |
+| **02 · 論證層** | `cross` | `CrossVerificationPanel.tsx` | `multiSystemEngine.ts` (6×10 weighted matrix) | `annualNarrativeDB.ts`, `vernacularNarrativeDB.ts` |
+| **02 · 論證層** | `kline` | `FortuneKLineChart.tsx` | `baziEngine.ts`, `klineQuantEngine.ts` (MA5/MA10) | `baziSixtyJiazi.ts`, `annualNarrativeDB.ts` |
+| **02 · 論證層** | `compat` | `CompatibilityStudioPanel.tsx` | `multiSystemEngine.ts`, `vedicYogaAndCompatEngine.ts`, `humanDesignEngine.ts` | `compatibilityNarrativeDB.ts` |
+| **02 · 論證層** | `timing` | `AuspiciousTimingPage.tsx`, `DailyAlmanacDeepCard.tsx` | `multiSystemEngine.ts`, `almanacDeepEngine.ts` | `daoistMetaphysicsDB.ts`, `palaceAndTransitNarrativeDB.ts` |
+| **03 · 東方五脈** | `bazi` | `BaziPanel.tsx` | `baziEngine.ts`, `baziInteractionsEngine.ts`, `baziSiheEngine.ts`, `trueSolarTime.ts` | `baziClassicalDeepDB.ts`, `baziQiongtongDitiansuiDB.ts`, `sanmingRishi120DB.ts`, `baziShenShaCanonDB.ts`, `baziTwelveStagesDB.ts`, `wuxingDeepDB.ts` |
+| **03 · 東方五脈** | `ziwei` | `ZiWeiGrid.tsx`, `ziwei/ZiWeiMonthlyHoroscopeCard.tsx` | `ziweiEngine.ts`, `ziweiHoroscopeEngine.ts` | `ziweiStarsDB.ts`, `ziweiTwelvePalacesDB.ts`, `ziweiSixDomainsDB.ts`, `ziweiClassicsCanonDB.ts`, `ziweiSiHuaFeiXingDB.ts`, `palaceAndTransitNarrativeDB.ts` |
+| **03 · 東方五脈** | `iching` | `IchingStudioPanel.tsx` | `ichingStructureEngine.ts`, `meihuaEngine.ts`, `meihuaTiYongEngine.ts`, `heluoLishuEngine.ts` | `iching64Hexagrams.ts`, `iching384YaoCiDB.ts`, `ichingTenWingsDB.ts`, `ichingClassicsCanonDB.ts`, `heluoLishuCanonDB.ts` |
+| **03 · 東方五脈** | `qimen` | `QimenAndDaliurenPanel.tsx` | `qimenLiveEngine.ts` | `qimen81PatternsDB.ts`, `qimenCanonDeepDB.ts`, `daliurenCanonDB.ts` |
+| **03 · 東方五脈** | `liuyao` | `LiuYaoPanel.tsx` | `liuyaoEngine.ts` | `iching64Hexagrams.ts`, `iching384YaoCiDB.ts`, `ichingTransformDB.ts` |
+| **03 · 東方五脈** | `fengshui` | `FengShuiLuopan.tsx` | `fengShuiAndCyclesEngine.ts`, `xuankongAndBazhaiEngine.ts`, `yangzhaiGuaEngine.ts` | `fengShuiXuanKongDB.ts`, `fengShuiAndCyclesDB.ts` |
+| **04 · 西方五脈** | `astro` | `NatalChartPanel.tsx`, `astro/AstroPatternsAndProfectionCard.tsx` | `natalChartEngine.ts`, `astroDeepAnalysisEngine.ts`, `astroPatternsEngine.ts`, `qizhengAndAcgEngine.ts`, `monthlyTransitEngine.ts`, `vedicYogaAndCompatEngine.ts` | `astroDignitySectDB.ts`, `astroLotsAndHousesDB.ts`, `astroClassicsCanonDB.ts`, `vedicDasha9DB.ts`, `vedicPanchangDB.ts` |
+| **04 · 西方五脈** | `hd` | `HumanDesignPanel.tsx`, `hd/HumanDesignTransitCard.tsx` | `humanDesignEngine.ts` | `humanDesignChannelsDB.ts`, `humanDesignBridgingDB.ts`, `geneKeys64DB.ts`, `palaceAndTransitNarrativeDB.ts` |
+| **04 · 西方五脈** | `tarot` | `TarotPanel.tsx`, `tarot/DailyTarotCard.tsx` | `tarotEngine.ts`, `tarotDecisionEngine.ts`, `dailyTarotEngine.ts`, `astroTarotBridgeEngine.ts` | `tarot78DB.ts`, `tarotVisualJungDB.ts` |
+| **04 · 西方五脈** | `kabbalah` | `KabbalahStudioPage.tsx`, `KabbalahTreeVisualizer.tsx` | `natalKabbalahEngine.ts`, `kabbalahShem72Engine.ts`, `kabbalahGematriaEngine.ts` | `kabbalahTreeDB.ts`, `kabbalahGematriaLexiconDB.ts`, `kabbalahPlainGuideDB.ts` |
+| **04 · 西方五脈** | `runes` | `RunesAndNumerologyPanel.tsx` | `runesEngine.ts`, `fengShuiAndCyclesEngine.ts` (Numerology) | `runesElderFutharkDB.ts`, `fengShuiAndCyclesDB.ts` |
+| **05 · 典籍檢索** | `tools` | `CrossAndToolsPanel.tsx`, `GlossaryModal.tsx` | `/api/kb`, `aiChartExportEngine.ts` | `unifiedKnowledgeRegistry.ts`, `kbManifest.generated.ts` |
+| **06 · 造物工坊** | `craft` / `naming` / `living` | `CrystalBraceletStudio.tsx`, `BindruneStudio.tsx`, `NameologyPanel.tsx`, `LivingChartLabPanel.tsx` | `crystalBraceletEngine.ts`, `bindruneEngine.ts`, `nameologyEngine.ts`, `namePhoneticsEngine.ts`, `livingChartFacade.ts` | `kangxiAnd81DB.ts`, `nameologyDeepDB.ts`, `anthropologyPsychMetaphysicsDb.ts` |
+
+---
+
+## 3. Serverless API Endpoints (`src/app/api/`)
+
+All endpoints are stateless, zero-LLM, and validated via `src/lib/apiGuard.ts`.
+
+| Endpoint | Method | Responsibility |
+| :--- | :--- | :--- |
+| `/api/analyze` | `POST` | Runs `runUnifiedAnalysis(input)` — full 10-system deterministic reading + 6×10 cross-verification + master synthesis. |
+| `/api/compat-timing` | `POST` | Dual mode (`action: "compat"` or `"timing"`): 3-lens East-West compatibility or 7/14/30-day personalized auspicious timing. |
+| `/api/kb` | `GET` | Server-side full-text search (`?q=`) and section browsing (`?section=`) across all 55 DBs with SWR caching. |
+| `/api/tarot` | `POST` | Deterministic / seeded 78-card Rider-Waite-Smith spreads + 3-axis pictorial interaction + Kabbalah projection. |
+| `/api/liuyao` | `POST` | Jingfang LiuYao NaJia hexagram casting, Six Relatives/Gods, YingQi timing, and Meihua Yishu. |
+| `/api/mcp` | `GET / POST` | Model Context Protocol (`2026-07-28`) JSON-RPC 2.0 tool discovery & deterministic execution endpoint. |
+| `/api/mcp-export` | `POST` | Structured Markdown / JSON chart export formatted for external AI assistants (`aiChartExportEngine.ts`). |
+| `/api/push/subscribe` | `POST` | Daily 15-second EMA micro-calibration push notification subscription endpoint. |
+| `/api/checkout` | `POST` | Subscription tier checkout skeleton (`src/lib/entitlements.ts`). |
+| `/api/health` | `GET` | Lightweight runtime health check & build metadata. |
+
+---
+
+## 4. Hard-Won Domain & Localization Gotchas (Do NOT Regress!)
+
+These rules come directly from past production bugs and audits. Always check them before writing code:
+
+1. **`lunar-typescript` Emits Simplified Chinese**:
+   - Methods like `getMonthInChinese()` (`腊`, `闰六`), `getDayYi()`, `getDayJi()`, `getZhiXing()` (`开`, `满`, `闭`), `getYearShengXiao()`, `getPengZuGan()`, `getXiu()`, `getDayPosition*()` emit Simplified Chinese.
+   - **Rule**: ALWAYS wrap `lunar-typescript` text outputs with `toTraditionalDaoistText()` (from `src/lib/data/daoistMetaphysicsDB.ts`) **BEFORE** scoring, regex filtering, or UI rendering.
+2. **Zodiac Must Anchor to LiChun (立春), Never Lunar New Year**:
+   - **Rule**: Derive `bazi.zodiac` from the LiChun-anchored `yearZhi` Traditional mapping (`子→鼠 ... 亥→豬`), **never** from `lunar.getYearShengXiao()`.
+3. **Zero Hardcoded Calendar Dates or Years**:
+   - **Rule**: Never hardcode fallback dates like `"2026-06-15"`, `useState(6)`, `targetYear = 2026`, or `max="2026-12-31"` in components or engines. Always derive dynamically from `new Date()`.
+4. **Classical ZiWei Small Limit (小限) Formula**:
+   - **Rule**: Follow 《紫微斗數全書》 SanHe opposite start (`寅午戌起辰、申子辰起戌、巳酉丑起未、亥卯未起丑`), stepping by nominal age (male clockwise / female counter-clockwise). Never approximate with `(mingIdx + year) % 12`.
+5. **Nameology Dual-Axis WuXing Separation**:
+   - **Rule**: Keep **字義五行** (semantic radical/meaning element) visually and structurally distinct from **五格數理五行** (Kangxi stroke-count 81-grid element), and preserve Traditional/Simplified script detection (`nameologyEngine.ts`).
+6. **Zero Pictorial Emojis, Zero Internal Version Badges, Zero Boilerplate Contrast Loops**:
+   - **Rule**: No pictorial emojis (`🔥`, `✨`, `⭐`) in `src/` (astronomical glyphs like `☉ ☽ ♃` and Lucide icons are allowed). Never display internal version tags (`v9.xx`) or dev/library jargon (`lunar-typescript`, `iztro`, `localStorage`) in user-facing copy. Avoid repetitive `不是……而是……` / `並非……而是……` boilerplate in narrative DBs and engines.
+7. **Client Fetch Safety & Hydration Safety**:
+   - **Rule**: Every client `fetch()` must use `AbortController` with cleanup on unmount/re-trigger. Avoid calling `new Date()` in ways that diverge between SSR and client hydration when rendering static text directly.
+
+---
+
+## 5. Modular Test Suite Map (`scripts/tests/`)
+
+Run all 83 assertions via `npm run verify` (Node >= 22 required for `--experimental-strip-types`):
+
+| Suite File | Focus Area |
+| :--- | :--- |
+| `01-classic-engines.mjs` | BaZi, True Solar Time, ZiWei, Natal Chart, Human Design, Qimen, LiuYao, Meihua, Heluo, Nameology, Tarot, Runes, FengShui, Kabbalah, Auspicious Timing, Compatibility. |
+| `02-living-chart.mjs` | Computational Metaphysics Living-Chart v2.0, Active Inference, Adaptive Psychometrics, EMA Pulse, NS-CM v8/v9 engines, Local Vault backup/restore. |
+| `03-api-and-routes.mjs` | API route schemas, `apiGuard.ts` validation, MCP 2026 manifest & export, 19-module SSG route & sitemap integrity. |
+| `04-editorial-guards.mjs` | CIS v6.0 palette/token purity, Zero-Emoji guard, 5-slot mobile dock partition (Test #28), Clean Layer Boundary import guard (Test #66), Zero-Jargon & anti-boilerplate checks. |
+
+---
+
+## 6. Step-by-Step Playbooks for Common AI Tasks
+
+### A. Adding a New Knowledge Database Module
+1. Create `src/lib/data/<domain>DB.ts` as a pure leaf module (only `import type` from `../types` or sibling data modules; zero imports from `engines/` or `components/`).
+2. Export it in `src/lib/data/index.ts` under the appropriate domain section.
+3. Run `node scripts/sync-knowledge-db.mjs --audit-only` (`npm run kb:audit`) to verify module count and integrity. (If updating `kbManifest.generated.ts`, ensure `githubResearchCatalog.generated.ts` is not degraded by GitHub API rate limits.)
+
+### B. Modifying or Adding a Deterministic Engine
+1. Implement pure deterministic logic in `src/lib/engines/<engine>.ts` (no `fetch`, no `window`, no non-deterministic `Math.random()`).
+2. Export types in `src/lib/types.ts` and engine functions in `src/lib/engines/index.ts` if shared.
+3. Wrap any `lunar-typescript` strings with `toTraditionalDaoistText()` before scoring or returning.
+4. Add targeted regression assertions in the matching file under `scripts/tests/01–04`.
+
+### C. Adding or Updating a UI Panel / Card
+1. Use semantic CSS tokens from `src/app/globals.css` (`surface-card`, `surface-elevated`, `tone-gold`, `tone-jade`, `tone-cinnabar`, `tone-indigo`, `pill-gold`, `editorial-callout`). Never hardcode Tailwind default neon colors or `shadow-lg`.
+2. Ensure mobile touch targets are `>= 38–40px` (`min-h-[40px] touch-manipulation`).
+3. Wrap async fetches with `AbortController` and keep heavy sub-views lazy-loaded.
+4. Run `npm run verify` and `npm run build` before committing.
