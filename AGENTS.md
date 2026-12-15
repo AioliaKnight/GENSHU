@@ -10,8 +10,8 @@ Read this contract together with [`BRAND_CIS.md`](./BRAND_CIS.md), [`ARCHITECTUR
 - **Required Runtime**: **Node.js >= 22.0.0** (required for `node --experimental-strip-types` in `scripts/test-engines.mjs` and `@tailwindcss/oxide`).
 - **Mandatory Gate Before Finishing Any Code Change**:
   ```bash
-  npm run verify   # Runs: kb:audit (47 DBs) -> test:engines (42/42) -> tsc --noEmit
-  npm run build    # Full Next.js production build & route bundle verification
+  npm run verify   # Runs: kb:audit (54 DBs) -> test:engines (69/69 across 4 suites) -> tsc --noEmit
+  npm run build    # Full Next.js production build & 52-route bundle verification
   ```
 - **Weekly Automated KB Sync**: `npm run kb:sync` regenerates `src/lib/data/githubResearchCatalog.generated.ts` and `src/lib/data/kbManifest.generated.ts`. **Never hand-edit `*.generated.ts`** — add new curated repos to `CURATED_REPOS` in `scripts/sync-knowledge-db.mjs` instead.
 
@@ -19,7 +19,7 @@ Read this contract together with [`BRAND_CIS.md`](./BRAND_CIS.md), [`ARCHITECTUR
 
 ## 2. Product Direction & Commercialization Invariants
 1. **Pure Deterministic Core — No New LLM / AI Chat Wrappers**:
-   - The product strategy explicitly **sunsets 「天機問事」 and external LLM API integration (`OPENAI_API_KEY`)** in favor of 100% deterministic astronomical calculations, 47 classical canon DBs, and future human mentor handoffs.
+   - The product strategy explicitly **sunsets 「天機問事」 and external LLM API integration (`OPENAI_API_KEY`)** in favor of 100% deterministic astronomical calculations, 54 classical canon DBs, and future human mentor handoffs.
    - Do **not** introduce new LLM/chatbot dependencies or unverified generative copy into core reading flows.
 2. **Three-TA & Six-Scenario Product Fit**:
    - Every UI change must serve at least one of the 3 official TAs defined in `src/lib/brand.ts` & `BRAND_CIS.md`:
@@ -62,4 +62,4 @@ Read this contract together with [`BRAND_CIS.md`](./BRAND_CIS.md), [`ARCHITECTUR
 | Add/modify UI panel or Layer 06 studio | `src/components/panels/` | Lazy-load via `next/dynamic`; use `SongFolioHero` + semantic tokens; verify Yang & Yin |
 | Update navigation / 6-layer IA | `src/components/layout/MobileBottomNav.tsx`, `src/app/page.tsx` | Keep 5-slot dock strictly disjoint across all 19 pages (Test #28) |
 | Update entitlements / commercialization | `src/lib/entitlements.ts`, `src/app/api/checkout/route.ts` | Keep Free vs Pro vs Master boundaries clear and testable |
-| Update docs or release notes | `README.md`, `BRAND_CIS.md`, `ARCHITECTURE.md`, `AGENTS.md`, `CHANGELOG.md` | Keep counts aligned with `kbManifest.generated.ts` (47 DBs, 42 tests) |
+| Update docs or release notes | `README.md`, `BRAND_CIS.md`, `ARCHITECTURE.md`, `AGENTS.md`, `CHANGELOG.md` | Keep counts aligned with live codebase (54 DBs, 48 engines, 69 tests) |
