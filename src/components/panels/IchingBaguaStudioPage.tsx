@@ -18,6 +18,13 @@ import {
   type HexagramClassicEntry,
   type SixLineSlot,
 } from "@/lib/data/iching64Hexagrams";
+import {
+  getHexagramYaoCi,
+  getYongJiuYongLiu,
+  ICHING_384_YAOCI_DB,
+  YONG_JIU_YONG_LIU_DB,
+  type HexagramYaoCiEntry,
+} from "@/lib/data/iching384YaoCiDB";
 import { computeIChingFourTransforms } from "@/lib/data/ichingTransformDB";
 import {
   castMeihuaByNumbers,
@@ -58,6 +65,8 @@ import {
   Maximize2,
   Sparkles,
   Trash2,
+  X,
+  ArrowLeftRight,
 } from "lucide-react";
 
 export type IchingStudioTab = "liuyao" | "heluo" | "meihua" | "hexagrams" | "bagua";
@@ -262,7 +271,9 @@ export function IchingBaguaStudioPage({
     readUrlSubTab(["liuyao", "heluo", "meihua", "hexagrams", "bagua"] as const, initialTab)
   );
   const [showMethodCompare, setShowMethodCompare] = useState(false);
-  const [showSixLineFilter, setShowSixLineFilter] = useState(false);
+  const [finderMode, setFinderMode] = useState<"trigrams" | "palace" | "sixline">("trigrams");
+  const [upperQuickFilter, setUpperQuickFilter] = useState<BaguaKey | "all">("all");
+  const [lowerQuickFilter, setLowerQuickFilter] = useState<BaguaKey | "all">("all");
   const [dossierTab, setDossierTab] = useState<"classics" | "moving" | "transforms">("classics");
   const [localLiuyaoCast, setLocalLiuyaoCast] = useState<LiuYaoHandoffPayload | null>(null);
 
@@ -443,27 +454,54 @@ export function IchingBaguaStudioPage({
     persistRecords(savedRecords.filter((r) => r.id !== id));
   };
 
-  const filteredHexagrams = useMemo(() => {
+  const { filteredHexagrams, matchedYaoByKingWen } = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return ICHING_64_LIST.filter((h) => {
+    const yaoMatches: Record<number, HexagramYaoCiEntry[]> = {};
+    const list = ICHING_64_LIST.filter((h) => {
       if (sectionFilter !== "all" && h.section !== sectionFilter) return false;
+      if (upperQuickFilter !== "all" && h.upperTrigram !== upperQuickFilter) return false;
+      if (lowerQuickFilter !== "all" && h.lowerTrigram !== lowerQuickFilter) return false;
       if (palaceFilter !== "all" && h.palace !== palaceFilter) return false;
       if (effectiveSixLinePattern) {
         if (!matchHexagramBySixLinePattern(h.binary, effectiveSixLinePattern)) return false;
         if (parsedTextSixLines) return true;
       }
       if (!q) return true;
+      const yaoList = ICHING_384_YAOCI_DB[h.kingWen] ?? [];
+      const hitYao = yaoList.filter((y) => y.text.toLowerCase().includes(q));
+      if (hitYao.length > 0) {
+        yaoMatches[h.kingWen] = hitYao;
+      }
+      const yongEntry = h.kingWen === 1 ? YONG_JIU_YONG_LIU_DB[1] : h.kingWen === 2 ? YONG_JIU_YONG_LIU_DB[2] : null;
+      const hitYong = yongEntry
+        ? `${yongEntry.title} ${yongEntry.text} ${yongEntry.xiaoXiang}`.toLowerCase().includes(q)
+        : false;
       const hay = `${h.kingWen} ${h.name} ${h.shortName} ${h.pinyin} ${h.binary} ${h.guaCi} ${h.xiangZhuan} ${h.plainMeaning} ${h.keywords.join(" ")}`.toLowerCase();
-      return hay.includes(q);
+      return hay.includes(q) || hitYao.length > 0 || hitYong;
     });
-  }, [searchQuery, sectionFilter, palaceFilter, effectiveSixLinePattern, parsedTextSixLines]);
+    return { filteredHexagrams: list, matchedYaoByKingWen: yaoMatches };
+  }, [
+    searchQuery,
+    sectionFilter,
+    upperQuickFilter,
+    lowerQuickFilter,
+    palaceFilter,
+    effectiveSixLinePattern,
+    parsedTextSixLines,
+  ]);
 
-  // Auto-select exact hexagram when 6-line search pinpoints a unique match
+  const activeYaoCiList = useMemo(() => getHexagramYaoCi(activeHex.kingWen), [activeHex.kingWen]);
+  const activeYongEntry = useMemo(() => getYongJiuYongLiu(activeHex.kingWen), [activeHex.kingWen]);
+
+  // Auto-select exact hexagram when 6-line search or Upper×Lower filter pinpoints a unique match
   useEffect(() => {
-    if (effectiveSixLinePattern && filteredHexagrams.length === 1) {
+    if (
+      (effectiveSixLinePattern || (upperQuickFilter !== "all" && lowerQuickFilter !== "all")) &&
+      filteredHexagrams.length === 1
+    ) {
       setSelectedKingWen(filteredHexagrams[0].kingWen);
     }
-  }, [effectiveSixLinePattern, filteredHexagrams]);
+  }, [effectiveSixLinePattern, upperQuickFilter, lowerQuickFilter, filteredHexagrams]);
 
   // Consume bidirectional handoff from LiuYaoPanel (restore exact 6 lines + moving lines)
   useEffect(() => {
@@ -964,18 +1002,28 @@ export function IchingBaguaStudioPage({
       {/* TAB 2: Complete 64-Hexagram Classical Archive & Zhu Xi Moving-Line Studio */}
       {activeTab === "hexagrams" && (
         <div className="space-y-4 animate-tab-enter">
-          {/* Compact Search, Section, Palace & Collapsible 6-Line Finder */}
-          <div className="surface-card rounded-xl p-3.5 sm:p-4 border border-[var(--border-subtle)] space-y-2.5">
+          {/* Redesigned Unified 64-Hexagram, 384-YaoCi & Moving-Line Query Bar */}
+          <div className="surface-card rounded-xl p-3.5 sm:p-4 border border-[var(--border-subtle)] space-y-3">
             <div className="flex flex-wrap items-center gap-2">
-              <div className="relative flex-1 min-w-[200px]">
+              <div className="relative flex-1 min-w-[220px]">
                 <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="搜尋卦名／卦辭，或輸入六爻（111000、797686 含9/6變爻、11*00*）..."
-                  className="w-full pl-8 pr-3 py-2 rounded-lg mingli-field text-xs"
+                  placeholder="搜卦名／卦號／384 爻辭（如 潛龍、飛龍在天、用九）或六爻（111000、797686）..."
+                  className="w-full pl-8 pr-8 py-2 rounded-lg mingli-field text-xs"
                 />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                    aria-label="清除搜尋"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
               </div>
 
               <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-[11px]">
@@ -990,7 +1038,7 @@ export function IchingBaguaStudioPage({
                         : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                     }`}
                   >
-                    {sec === "all" ? "全部 64 卦" : sec}
+                    {sec === "all" ? "全 64 卦" : sec}
                   </button>
                 ))}
               </div>
@@ -1020,64 +1068,198 @@ export function IchingBaguaStudioPage({
                 <HelpCircle className="w-3.5 h-3.5 tone-gold" />
                 變爻斷法
               </button>
-
-              <button
-                type="button"
-                onClick={() => setShowSixLineFilter((v) => !v)}
-                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border cursor-pointer ${
-                  showSixLineFilter || hasVisualSixLineFilter
-                    ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)] text-[var(--accent-brand)]"
-                    : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
-                }`}
-              >
-                <span>六爻找卦</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform ${
-                    showSixLineFilter || hasVisualSixLineFilter ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-              <span className="text-[var(--text-muted)] font-semibold mr-1">京房八宮：</span>
-              <button
-                type="button"
-                onClick={() => setPalaceFilter("all")}
-                className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer ${
-                  palaceFilter === "all"
-                    ? "pill-gold"
-                    : "surface-elevated text-[var(--text-muted)]"
-                }`}
-              >
-                全八宮
-              </button>
-              {EIGHT_TRIGRAMS_DB.map((t) => (
+            {/* Quick Search Chips & Finder Mode Switch */}
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[var(--text-muted)] font-semibold">速查範例：</span>
+                {[
+                  { label: "潛龍", q: "潛龍", toMoving: false },
+                  { label: "飛龍在天", q: "飛龍在天", toMoving: false },
+                  { label: "履霜", q: "履霜", toMoving: false },
+                  { label: "用九", q: "用九", toMoving: false },
+                  { label: "797686（含變爻）", q: "797686", toMoving: true },
+                ].map((chip) => (
+                  <button
+                    key={chip.label}
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery(chip.q);
+                      if (chip.toMoving) setDossierTab("moving");
+                    }}
+                    className={`px-2 py-0.5 rounded-md border text-[10.5px] font-medium cursor-pointer transition-colors ${
+                      searchQuery.trim() === chip.q
+                        ? "pill-gold border-[var(--accent-gold)]"
+                        : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]"
+                    }`}
+                  >
+                    {chip.label}
+                  </button>
+                ))}
+                {parsedTextSixLines && (
+                  <span className="pill-jade text-[10px] px-2 py-0.5 font-mono font-bold">
+                    已辨識六爻：{parsedTextSixLines.join("")}（初→上）
+                  </span>
+                )}
+              </div>
+
+              <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-[10.5px]">
+                {(
+                  [
+                    ["trigrams", "上下卦速選"],
+                    ["palace", "京房八宮"],
+                    ["sixline", "六爻陰陽找卦"],
+                  ] as const
+                ).map(([mode, label]) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    onClick={() => setFinderMode(mode)}
+                    className={`px-2.5 py-1 rounded-md font-semibold cursor-pointer ${
+                      finderMode === mode
+                        ? "btn-imperial"
+                        : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Finder Mode 1: 2-Click Upper × Lower Trigram Quick Picker */}
+            {finderMode === "trigrams" && (
+              <div className="pt-2.5 border-t border-[var(--border-subtle)]/80 space-y-2 text-[11px]">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[var(--text-muted)] font-semibold w-16 shrink-0">上卦（外）：</span>
+                  <button
+                    type="button"
+                    onClick={() => setUpperQuickFilter("all")}
+                    className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer ${
+                      upperQuickFilter === "all"
+                        ? "pill-gold"
+                        : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    全部
+                  </button>
+                  {EIGHT_TRIGRAMS_DB.map((t) => (
+                    <button
+                      key={`uq-${t.key}`}
+                      type="button"
+                      onClick={() => setUpperQuickFilter(t.key)}
+                      className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer ${
+                        upperQuickFilter === t.key
+                          ? "btn-imperial"
+                          : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      {t.unicode} {t.key}（{t.nature}）
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[var(--text-muted)] font-semibold w-16 shrink-0">下卦（內）：</span>
+                  <button
+                    type="button"
+                    onClick={() => setLowerQuickFilter("all")}
+                    className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer ${
+                      lowerQuickFilter === "all"
+                        ? "pill-gold"
+                        : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    全部
+                  </button>
+                  {EIGHT_TRIGRAMS_DB.map((t) => (
+                    <button
+                      key={`lq-${t.key}`}
+                      type="button"
+                      onClick={() => setLowerQuickFilter(t.key)}
+                      className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer ${
+                        lowerQuickFilter === t.key
+                          ? "btn-imperial"
+                          : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      {t.unicode} {t.key}（{t.nature}）
+                    </button>
+                  ))}
+
+                  {(upperQuickFilter !== "all" || lowerQuickFilter !== "all") && (
+                    <div className="flex items-center gap-1.5 ml-auto">
+                      {upperQuickFilter !== "all" && lowerQuickFilter !== "all" && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const u = upperQuickFilter;
+                            const l = lowerQuickFilter;
+                            setUpperQuickFilter(l);
+                            setLowerQuickFilter(u);
+                          }}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-[10.5px] font-semibold cursor-pointer"
+                          title="互換上下卦（綜／反對參考）"
+                        >
+                          <ArrowLeftRight className="w-3 h-3 tone-gold" />
+                          上下互換
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setUpperQuickFilter("all");
+                          setLowerQuickFilter("all");
+                        }}
+                        className="px-2 py-0.5 rounded-md pill-cinnabar text-[10.5px] font-semibold cursor-pointer"
+                      >
+                        重設上下卦
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Finder Mode 2: Jing Fang Eight Palaces */}
+            {finderMode === "palace" && (
+              <div className="pt-2.5 border-t border-[var(--border-subtle)]/80 flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span className="text-[var(--text-muted)] font-semibold mr-1">京房八宮：</span>
                 <button
-                  key={`pf-${t.key}`}
                   type="button"
-                  onClick={() => setPalaceFilter(t.key)}
+                  onClick={() => setPalaceFilter("all")}
                   className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer ${
-                    palaceFilter === t.key
-                      ? "btn-imperial"
-                      : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    palaceFilter === "all"
+                      ? "pill-gold"
+                      : "surface-elevated text-[var(--text-muted)]"
                   }`}
                 >
-                  {t.unicode} {t.key}宮（{t.element}）
+                  全八宮
                 </button>
-              ))}
-              {parsedTextSixLines && (
-                <span className="pill-jade text-[10px] px-2 py-0.5 font-mono font-bold ml-auto">
-                  已辨識六爻：{parsedTextSixLines.join("")}（初→上）
-                </span>
-              )}
-            </div>
+                {EIGHT_TRIGRAMS_DB.map((t) => (
+                  <button
+                    key={`pf-${t.key}`}
+                    type="button"
+                    onClick={() => setPalaceFilter(t.key)}
+                    className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer ${
+                      palaceFilter === t.key
+                        ? "btn-imperial"
+                        : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    {t.unicode} {t.key}宮（{t.element}）
+                  </button>
+                ))}
+              </div>
+            )}
 
-            {(showSixLineFilter || hasVisualSixLineFilter) && (
+            {/* Finder Mode 3: 6-Line Binary Pattern Finder */}
+            {finderMode === "sixline" && (
               <div className="pt-2.5 border-t border-[var(--border-subtle)]/80 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                   <span className="text-[var(--text-muted)]">
-                    依初爻至上爻陰陽快速篩選符合卦象（標記變爻請於右側卦卡點選爻線）
+                    依初爻至上爻陰陽快速篩選符合卦象（標記變爻請於右側上方「變爻速標列」點選）
                   </span>
                   <div className="flex flex-wrap items-center gap-1.5">
                     <div className="inline-flex p-0.5 rounded-md segmented-track text-[10px]">
@@ -1210,13 +1392,15 @@ export function IchingBaguaStudioPage({
                     目前篩選條件下無符合卦象
                   </div>
                   <p className="text-xs text-[var(--text-muted)]">
-                    請檢查搜尋關鍵字、八宮篩選或六爻陰陽組合是否衝突。
+                    請檢查搜尋關鍵字、上下卦／八宮篩選或六爻陰陽組合是否衝突。
                   </p>
                   <button
                     type="button"
                     onClick={() => {
                       setSearchQuery("");
                       setSectionFilter("all");
+                      setUpperQuickFilter("all");
+                      setLowerQuickFilter("all");
                       setPalaceFilter("all");
                       setSixLineSlots(["*", "*", "*", "*", "*", "*"]);
                       setMovingMask([false, false, false, false, false, false]);
@@ -1227,9 +1411,61 @@ export function IchingBaguaStudioPage({
                   </button>
                 </div>
               ) : (
-                <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-[680px] overflow-y-auto pr-1">
+                <div
+                  className={
+                    Object.keys(matchedYaoByKingWen).length > 0
+                      ? "space-y-2 max-h-[680px] overflow-y-auto pr-1"
+                      : "grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-[680px] overflow-y-auto pr-1"
+                  }
+                >
                   {filteredHexagrams.map((h) => {
                     const isSel = h.kingWen === activeHex.kingWen;
+                    const yaoHits = matchedYaoByKingWen[h.kingWen] ?? [];
+                    if (Object.keys(matchedYaoByKingWen).length > 0) {
+                      return (
+                        <button
+                          key={h.kingWen}
+                          type="button"
+                          onClick={() => setSelectedKingWen(h.kingWen)}
+                          onDoubleClick={() => openHexagramModal(h.kingWen)}
+                          className={`w-full p-2.5 rounded-xl border text-left transition-colors cursor-pointer ${
+                            isSel
+                              ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)]"
+                              : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="text-xl tone-gold shrink-0">{h.unicode}</span>
+                              <span className="font-serif-editorial font-bold text-[13.5px] text-[var(--text-main)] truncate">
+                                #{String(h.kingWen).padStart(2, "0")} {h.name}
+                              </span>
+                            </div>
+                            <span className="text-[10.5px] text-[var(--text-muted)] shrink-0">
+                              {h.upperTrigram}上{h.lowerTrigram}下 · {h.palace}宮
+                            </span>
+                          </div>
+                          {yaoHits.length > 0 && (
+                            <div className="mt-1.5 space-y-1">
+                              {yaoHits.slice(0, 2).map((yh) => (
+                                <div
+                                  key={`${h.kingWen}-hit-${yh.line}`}
+                                  className="text-[11.5px] font-serif-editorial tone-gold leading-relaxed bg-[var(--bg-surface)]/70 px-2 py-1 rounded-md"
+                                >
+                                  {yh.text}
+                                </div>
+                              ))}
+                              {yaoHits.length > 2 && (
+                                <div className="text-[10px] text-[var(--text-muted)] pl-1">
+                                  另有 {yaoHits.length - 2} 條符合爻辭⋯
+                                </div>
+                              )}
+                            </div>
+                          )}
+                        </button>
+                      );
+                    }
+
                     return (
                       <button
                         key={h.kingWen}
@@ -1330,6 +1566,53 @@ export function IchingBaguaStudioPage({
                   </div>
                 </div>
 
+                {/* Always-Visible 1-Click Moving-Line Strip (初爻～上爻) */}
+                <div className="surface-elevated rounded-xl p-2.5 border border-[var(--border-subtle)] space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <div className="flex items-center gap-1.5 font-bold text-[var(--text-main)]">
+                      <Sparkles className="w-3.5 h-3.5 tone-cinnabar" />
+                      <span>一鍵標記變爻：</span>
+                      <span className="font-normal text-[var(--text-secondary)]">
+                        {activeMovingTransform.movingLines.length === 0
+                          ? "目前為靜卦（點擊任一爻立即計算朱熹變卦）"
+                          : `${activeMovingTransform.zhuxiRuleTitle} → ${activeMovingTransform.transformedHex.unicode} ${activeMovingTransform.transformedHex.name}`}
+                      </span>
+                    </div>
+                    {hasAnyMovingLine && (
+                      <button
+                        type="button"
+                        onClick={() => setMovingMask([false, false, false, false, false, false])}
+                        className="px-2 py-0.5 rounded-md surface-card border border-[var(--border-soft)] hover:border-[var(--accent-cinnabar)] text-[10.5px] font-semibold cursor-pointer"
+                      >
+                        清除變爻
+                      </button>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-6 gap-1.5">
+                    {[0, 1, 2, 3, 4, 5].map((idx) => {
+                      const bit = (activeHex.binary[idx] === "1" ? "1" : "0") as "1" | "0";
+                      const title = formatZhouyiLineTitle(idx, bit);
+                      const isMov = effectiveMovingMask[idx];
+                      const sym = bit === "1" ? "○" : "×";
+                      return (
+                        <button
+                          key={`quick-mov-${idx}`}
+                          type="button"
+                          onClick={() => toggleMovingAt(idx)}
+                          className={`py-1.5 px-1 rounded-lg border text-[11px] font-bold transition-colors cursor-pointer ${
+                            isMov
+                              ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)] tone-cinnabar"
+                              : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[var(--accent-gold)] hover:text-[var(--text-main)]"
+                          }`}
+                        >
+                          {title}
+                          {isMov ? ` ${sym}` : ""}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 {/* Dossier Sub-Tabs */}
                 <div className="grid grid-cols-3 gap-1 p-1 rounded-xl segmented-track text-xs">
                   {(
@@ -1423,6 +1706,69 @@ export function IchingBaguaStudioPage({
                       </p>
                     </div>
 
+                    {/* Full 6-Line Original YaoCi Index (Click any line to toggle as moving line) */}
+                    <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-serif-editorial font-bold text-[13px] tone-gold">
+                          本卦全六爻原典爻辭
+                        </span>
+                        <span className="text-[10.5px] text-[var(--text-muted)]">
+                          點擊任一爻辭即標記為動爻並推演變卦
+                        </span>
+                      </div>
+                      <div className="divide-y divide-[var(--border-subtle)]/70">
+                        {activeYaoCiList.map((entry, idx) => {
+                          const isMov = effectiveMovingMask[idx];
+                          const qLower = searchQuery.trim().toLowerCase();
+                          const isSearchHit = qLower.length > 0 && entry.text.toLowerCase().includes(qLower);
+                          return (
+                            <button
+                              key={`classic-yao-${activeHex.kingWen}-${entry.line}`}
+                              type="button"
+                              onClick={() => toggleMovingAt(idx)}
+                              className={`w-full py-2 px-2.5 text-left flex items-start justify-between gap-2.5 rounded-lg transition-colors cursor-pointer ${
+                                isMov
+                                  ? "bg-[var(--accent-cinnabar-bg)]"
+                                  : isSearchHit
+                                  ? "bg-[var(--accent-gold-bg)]"
+                                  : "hover:bg-[var(--bg-surface)]/70"
+                              }`}
+                            >
+                              <div className="font-serif-editorial text-[13px] leading-[1.78] text-[var(--text-main)]">
+                                {entry.text}
+                              </div>
+                              <div className="flex items-center gap-1.5 shrink-0 pt-0.5">
+                                {isSearchHit && (
+                                  <span className="pill-gold text-[10px] px-1.5 py-0.5 font-semibold">
+                                    符合
+                                  </span>
+                                )}
+                                <span
+                                  className={`text-[10px] px-1.5 py-0.5 rounded font-semibold ${
+                                    isMov
+                                      ? "pill-cinnabar"
+                                      : entry.tendency === "吉"
+                                      ? "pill-jade"
+                                      : entry.tendency === "凶"
+                                      ? "pill-cinnabar"
+                                      : "surface-card text-[var(--text-muted)]"
+                                  }`}
+                                >
+                                  {isMov ? "已設動爻" : entry.tendency}
+                                </span>
+                              </div>
+                            </button>
+                          );
+                        })}
+                        {activeYongEntry && (
+                          <div className="pt-2 mt-1 text-[12.5px] font-serif-editorial leading-[1.78] tone-gold px-2.5">
+                            <strong>{activeYongEntry.title}：</strong>
+                            {activeYongEntry.text}（{activeYongEntry.plainGuide}）
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
                     <div className="space-y-3">
                       <div className="surface-elevated rounded-xl p-4 border-l-2 border-[var(--accent-gold)] space-y-1">
                         <div className="font-serif-editorial font-bold text-[13px] tone-gold">
@@ -1464,51 +1810,6 @@ export function IchingBaguaStudioPage({
 
                 {dossierTab === "moving" && (
                   <div className="space-y-3.5 animate-tab-enter">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--text-main)]">
-                        <Sparkles className="w-3.5 h-3.5 tone-cinnabar" />
-                        <span>點擊初爻至上爻標記變爻</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-[11px] font-semibold tone-cinnabar">
-                          {activeMovingTransform.zhuxiRuleTitle}
-                        </span>
-                        {hasAnyMovingLine && (
-                          <button
-                            type="button"
-                            onClick={() => setMovingMask([false, false, false, false, false, false])}
-                            className="px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-cinnabar)] text-[10.5px] font-semibold cursor-pointer"
-                          >
-                            清除變爻
-                          </button>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-6 gap-1.5">
-                      {[0, 1, 2, 3, 4, 5].map((idx) => {
-                        const bit = (activeHex.binary[idx] === "1" ? "1" : "0") as "1" | "0";
-                        const title = formatZhouyiLineTitle(idx, bit);
-                        const isMov = effectiveMovingMask[idx];
-                        const sym = bit === "1" ? "○" : "×";
-                        return (
-                          <button
-                            key={`active-mov-${idx}`}
-                            type="button"
-                            onClick={() => toggleMovingAt(idx)}
-                            className={`py-1.5 px-1 rounded-lg border text-[11px] font-bold transition-colors cursor-pointer ${
-                              isMov
-                                ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)] tone-cinnabar"
-                                : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[var(--accent-gold)] hover:text-[var(--text-main)]"
-                            }`}
-                          >
-                            {title}
-                            {isMov ? ` ${sym}` : ""}
-                          </button>
-                        );
-                      })}
-                    </div>
-
                     <ZhuXiMovingFocusCard
                       transform={activeMovingTransform}
                       onInspectHexagram={(kingWen) =>
