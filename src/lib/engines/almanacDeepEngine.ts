@@ -1,4 +1,5 @@
 import { Solar } from "lunar-typescript";
+import { toTraditionalDaoistText } from "../data/daoistMetaphysicsDB";
 
 /**
  * Deep Classical Almanac Telemetry Engine (彭祖百忌、二十八宿、胎神占方、財喜福神方位與個人生肖沖煞)
@@ -66,7 +67,7 @@ export function computeDailyAlmanacDeep(
 
   const dayGanZhi = lunar.getDayInGanZhi();
   const dayBranch = dayGanZhi.slice(1);
-  const userZodiac = userZodiacRaw.trim().slice(-1) || "龍";
+  const userZodiac = toTraditionalDaoistText(userZodiacRaw.trim().slice(-1) || "龍");
   const userBranch = ZODIAC_TO_BRANCH[userZodiac] || "辰";
 
   let status: DailyAlmanacDeepInfo["personalZodiacRelation"]["status"] = "平穩無沖";
@@ -90,16 +91,16 @@ export function computeDailyAlmanacDeep(
   return {
     dateStr,
     dayGanZhi,
-    pengZuGan: lunar.getPengZuGan(),
-    pengZuZhi: lunar.getPengZuZhi(),
-    xiu28: `${lunar.getXiu()}${lunar.getZheng()}${lunar.getAnimal()}`,
-    xiuLuck: lunar.getXiuLuck(),
-    taiShen: lunar.getDayPositionTai(),
-    caiShenDir: lunar.getDayPositionCaiDesc(),
-    xiShenDir: lunar.getDayPositionXiDesc(),
-    fuShenDir: lunar.getDayPositionFuDesc(),
-    chongDesc: lunar.getDayChongDesc(),
-    shaDir: lunar.getDaySha(),
+    pengZuGan: toTraditionalDaoistText(lunar.getPengZuGan()),
+    pengZuZhi: toTraditionalDaoistText(lunar.getPengZuZhi()),
+    xiu28: toTraditionalDaoistText(`${lunar.getXiu()}${lunar.getZheng()}${lunar.getAnimal()}`),
+    xiuLuck: toTraditionalDaoistText(lunar.getXiuLuck()),
+    taiShen: toTraditionalDaoistText(lunar.getDayPositionTai()),
+    caiShenDir: toTraditionalDaoistText(lunar.getDayPositionCaiDesc()),
+    xiShenDir: toTraditionalDaoistText(lunar.getDayPositionXiDesc()),
+    fuShenDir: toTraditionalDaoistText(lunar.getDayPositionFuDesc()),
+    chongDesc: toTraditionalDaoistText(lunar.getDayChongDesc()),
+    shaDir: toTraditionalDaoistText(lunar.getDaySha()),
     personalZodiacRelation: {
       userZodiac,
       status,

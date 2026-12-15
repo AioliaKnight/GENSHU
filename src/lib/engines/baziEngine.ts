@@ -1631,11 +1631,11 @@ export function calculateBazi(input: BirthInput): BaziResult {
       song: toTraditionalDaoistText(lunar.getXiuSong()),
     },
     pengZuTaboo: `${toTraditionalDaoistText(lunar.getPengZuGan())}；${toTraditionalDaoistText(lunar.getPengZuZhi())}`,
-    natalZhiXing: `${lunar.getZhiXing()}日（${lunar.getDayTianShen()}・${lunar.getDayTianShenType()}）`,
+    natalZhiXing: `${toTraditionalDaoistText(lunar.getZhiXing())}日（${toTraditionalDaoistText(lunar.getDayTianShen())}・${toTraditionalDaoistText(lunar.getDayTianShenType())}）`,
     natalDirections: {
-      xi: lunar.getDayPositionXiDesc(),
-      cai: lunar.getDayPositionCaiDesc(),
-      fu: lunar.getDayPositionFuDesc(),
+      xi: toTraditionalDaoistText(lunar.getDayPositionXiDesc()),
+      cai: toTraditionalDaoistText(lunar.getDayPositionCaiDesc()),
+      fu: toTraditionalDaoistText(lunar.getDayPositionFuDesc()),
     },
     taiSui: evaluateTaiSui(birthYearGZ, targetYearVal, targetYearGZ),
     beiDouStar: getBeiDouBenMingStar(yearZhi),
@@ -2228,8 +2228,12 @@ export function calculateBazi(input: BirthInput): BaziResult {
   return {
     solarText: `${solar.getYear()}年${solar.getMonth()}月${solar.getDay()}日 ${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`,
     lunarText: `${lunar.getYearInGanZhi()}年 ${lunar.getMonthInChinese()}月${lunar.getDayInChinese()} ${lunar.getTimeZhi()}時`,
-    zodiac: lunar.getYearShengXiao(),
-    jieQiContext: `${prevJie?.getName() || "節氣"}後 · 距${nextJie?.getName() || "下節氣"}`,
+    zodiac:
+      ({
+        子: "鼠", 丑: "牛", 寅: "虎", 卯: "兔", 辰: "龍", 巳: "蛇",
+        午: "馬", 未: "羊", 申: "猴", 酉: "雞", 戌: "狗", 亥: "豬",
+      }[yearZhi] || toTraditionalDaoistText(lunar.getYearShengXiao())),
+    jieQiContext: `${toTraditionalDaoistText(prevJie?.getName() || "節氣")}後 · 距${toTraditionalDaoistText(nextJie?.getName() || "下節氣")}`,
     trueSolar,
     pillars,
     threePillarsExtra,

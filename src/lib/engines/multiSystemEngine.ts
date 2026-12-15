@@ -1,4 +1,5 @@
 import { composeCrossDimPlainAction } from "../data/personalPlaybookDB";
+import { toTraditionalDaoistText } from "../data/daoistMetaphysicsDB";
 import { buildCrossVerificationSummaryVernacular, buildUserLifeSynthesis } from "../data/vernacularNarrativeDB";
 import {
   canonicalElementPairKey,
@@ -2382,9 +2383,9 @@ export function calculateAuspiciousDays(
     const lunar = solar.getLunar();
     const dayGz = lunar.getDayInGanZhi();
     const dayEl = GAN_ELEMENT[dayGz[0]] || "土";
-    const jianChu = lunar.getZhiXing();
-    const yi = lunar.getDayYi().slice(0, 6);
-    const ji = lunar.getDayJi().slice(0, 5);
+    const jianChu = toTraditionalDaoistText(lunar.getZhiXing());
+    const yi = lunar.getDayYi().slice(0, 6).map(toTraditionalDaoistText);
+    const ji = lunar.getDayJi().slice(0, 5).map(toTraditionalDaoistText);
 
     let score = 65;
     if (xiYong.includes(dayEl)) score += 20;
@@ -2411,7 +2412,7 @@ export function calculateAuspiciousDays(
     results.push({
       date: `${sy}-${String(sm).padStart(2, "0")}-${String(sd).padStart(2, "0")}`,
       weekday: weekdays[dt.getUTCDay()],
-      lunarDate: `${lunar.getMonthInChinese()}月${lunar.getDayInChinese()}`,
+      lunarDate: toTraditionalDaoistText(`${lunar.getMonthInChinese()}月${lunar.getDayInChinese()}`),
       dayGanZhi: dayGz,
       dayElement: dayEl,
       jianChu: `${jianChu}日`,

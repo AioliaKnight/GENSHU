@@ -1,4 +1,5 @@
 import { Solar } from "lunar-typescript";
+import { toTraditionalDaoistText } from "../data/daoistMetaphysicsDB";
 import type { ElementName, FengShuiAnnualPalace } from "../types";
 import {
   auditQimenPalaceConditions,
@@ -559,7 +560,7 @@ export function calculateDailyShichenSchedule(
   const noonLunar = noonSolar.getLunar();
   const dayGanZhi = noonLunar.getEightChar().getDay();
   const dayZhi = dayGanZhi[1] || "子";
-  const jianChu = noonLunar.getZhiXing() || "定";
+  const jianChu = toTraditionalDaoistText(noonLunar.getZhiXing() || "定");
   const qingLongStart = QINGLONG_START_BY_DAY_ZHI[dayZhi] ?? 0;
 
   const slots: DailyShichenSlot[] = SHICHEN_META.map((slot, idx) => {
