@@ -111,7 +111,7 @@ export function IchingHexagramDossier({
       ? "pill-cinnabar"
       : "pill-gold";
   return (
-    <div className="lg:col-span-8 space-y-4">
+    <div className="space-y-4">
       <div className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
         <div className="flex items-start justify-between gap-4 pb-3.5 border-b border-[var(--border-subtle)]">
           <div className="space-y-1.5 min-w-0 flex-1">

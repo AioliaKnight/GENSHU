@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { readUrlSubTab, syncUrlSubTab } from "@/lib/urlSync";
 import {
   computeMovingLineTransformation,
@@ -102,6 +102,13 @@ export function IchingBaguaStudioPage({
   const [lowerQuickFilter, setLowerQuickFilter] = useState<BaguaKey | "all">("all");
   const [dossierTab, setDossierTab] = useState<HexagramDossierTab>("classics");
   const [localLiuyaoCast, setLocalLiuyaoCast] = useState<LiuYaoHandoffPayload | null>(null);
+  const dossierRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollToDossierOnMobile = () => {
+    if (typeof window !== "undefined" && window.innerWidth < 1024 && dossierRef.current) {
+      dossierRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   useEffect(() => {
     if (initialTab === "liuyao") {
@@ -534,7 +541,7 @@ export function IchingBaguaStudioPage({
 
         {/* 5 Intent-Driven Zero-Overlap Studio Tabs */}
         <div
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5 p-1 rounded-xl segmented-track text-xs"
+          className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-1.5 p-1 rounded-xl segmented-track text-xs lg:grid lg:grid-cols-5"
           role="tablist"
           aria-label="周易占卜與六爻專館分頁"
         >
@@ -555,7 +562,7 @@ export function IchingBaguaStudioPage({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(k)}
-                className={`min-h-[46px] px-3 py-2 rounded-lg flex flex-col items-start sm:items-center justify-center gap-0.5 cursor-pointer transition-all text-left sm:text-center ${
+                className={`snap-start shrink-0 min-w-[138px] lg:min-w-0 min-h-[46px] px-3 py-2 rounded-lg flex flex-col items-start lg:items-center justify-center gap-0.5 cursor-pointer transition-all text-left lg:text-center ${
                   active
                     ? "btn-imperial"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]/60"
@@ -666,6 +673,7 @@ export function IchingBaguaStudioPage({
           <IchingHexagramQueryBar
             searchQuery={searchQuery}
             setSearchQuery={setSearchQuery}
+            filteredCount={filteredHexagrams.length}
             sectionFilter={sectionFilter}
             setSectionFilter={setSectionFilter}
             finderMode={finderMode}
@@ -701,7 +709,10 @@ export function IchingBaguaStudioPage({
               activeKingWen={activeHex.kingWen}
               matrixOrder={matrixOrder}
               setMatrixOrder={setMatrixOrder}
-              onSelectKingWen={selectHexagramWithSync}
+              onSelectKingWen={(kw) => {
+                selectHexagramWithSync(kw);
+                scrollToDossierOnMobile();
+              }}
               onOpenHexagramModal={(kw) => openHexagramModal(kw)}
               onResetAllFilters={() => {
                 setSearchQuery("");
@@ -714,7 +725,8 @@ export function IchingBaguaStudioPage({
               }}
             />
 
-            <IchingHexagramDossier
+            <div ref={dossierRef} className="lg:col-span-8 scroll-mt-4">
+              <IchingHexagramDossier
               activeHex={activeHex}
               activeStructure={activeStructure}
               activeTransforms={activeTransforms}
@@ -741,6 +753,7 @@ export function IchingBaguaStudioPage({
               onInspectTrigramInCompass={handleInspectTrigramInCompass}
               onOpenShuoGuaModal={handleOpenShuoGuaModal}
             />
+            </div>
           </div>
         </div>
       )}
