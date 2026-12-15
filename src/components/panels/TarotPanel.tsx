@@ -627,7 +627,7 @@ export function TarotPanel({
       `【天機玄樞・偉特塔羅占卜報告】`,
       `牌陣：${result.spreadName}｜定調：${result.energyMotto || result.overallTendency}`,
       `問事：${result.question}`,
-      `時間：${result.castTime}｜Seed #${result.seed || "N/A"}`,
+      `時間：${result.castTime}｜牌局編號 #${result.seed || "N/A"}`,
       ``,
       `▸ 牌面一覽：`,
       ...result.cards.map(
@@ -1001,7 +1001,7 @@ export function TarotPanel({
 
           {showSeedInput && (
             <div className="flex flex-wrap items-center gap-2 text-xs surface-elevated rounded-xl px-3 py-2 border border-[var(--border-subtle)]">
-              <span className="text-[var(--text-muted)] font-semibold shrink-0">指定 Seed 種子碼（選填）：</span>
+              <span className="text-[var(--text-muted)] font-semibold shrink-0">自訂牌局編號（選填）：</span>
               <input
                 type="text"
                 value={customSeed}

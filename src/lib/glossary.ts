@@ -329,7 +329,7 @@ export const GLOSSARY_LIST: GlossaryEntry[] = [
     sourceBook: "古典與現代占星",
     short: "太陽代表核心意志、月亮代表內在安全感與情緒、上升代表外顯面具與十二宮起點。",
     detail:
-      "本系統以 NASA 級 `astronomy-engine` 計算真黃道座標（True Equinox of Date）與動態真黃赤交角，精算精準至 0.1° 的上升星座（ASC）與天頂（MC），徹底告別粗糙星座日期表。",
+      "本系統以 NASA 天文曆法引擎計算真黃道座標（True Equinox of Date）與動態真黃赤交角，精算精準至 0.1° 的上升星座（ASC）與天頂（MC），徹底告別粗糙星座日期表。",
     practicalTip: "太陽看你想成為誰、月亮看你累了需要什麼、天頂（MC）看世界最容易因什麼肯定你。",
   },
   {
@@ -882,7 +882,7 @@ export const GLOSSARY_LIST: GlossaryEntry[] = [
   {
     term: "紫微飛星四化自化（離心自化忌・自化祿）",
     category: "紫微",
-    sourceBook: "飛星派紫微斗數 × `SylarLong/iztro`",
+    sourceBook: "飛星派紫微斗數古典法門",
     short: "以各宮自身的「宮干」引動本宮星曜四化：自化祿主外放慷慨與機緣浮現，離心自化忌則提醒資源容易流出、心態反覆須立規鎖定。",
     detail:
       "除本命生年四化、大限四化與流年四化外，命宮、財帛、官祿與夫妻宮若因自身宮干引動本宮星曜化忌（離心自化忌），常表現為「賺得多也花得快」或「做到最後突然想放棄」的內在漏口；透過制度化儲蓄、合約覆核與外部檢核即可有效封堵。",

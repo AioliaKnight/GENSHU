@@ -1558,7 +1558,7 @@ export function LivingChartTheoryWhitepaper({
                 <p className="text-[var(--text-muted)]">{p.problem}</p>
               </div>
               <div className="rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-3.5 space-y-1">
-                <div className="font-bold text-[var(--text-main)]">⚙️ 系統怎麼幫你算</div>
+                <div className="font-bold text-[var(--text-main)]">系統如何幫你推演</div>
                 <p className="text-[var(--text-muted)]">{p.howItWorks}</p>
               </div>
             </div>
@@ -1566,14 +1566,14 @@ export function LivingChartTheoryWhitepaper({
         ))}
       </section>
 
-      {/* Clean Engineering Note & CTA */}
+      {/* Clean Privacy & Transparency Note + CTA */}
       <section className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
         <div className="space-y-1.5">
           <h3 className="font-serif text-base font-bold text-[var(--text-main)]">
-            給開發者與研究者的技術說明
+            本機隱私與確定性運算說明
           </h3>
           <p className="text-xs leading-relaxed text-[var(--text-muted)]">
-            為了讓日常使用更直覺，我們把所有統計模型、心理計量與影像訊號演算法都收進底層引擎（純本機 TypeScript 確定性運算，無外部黑箱呼叫）。如果你想查閱完整的數學公式與演算法參考架構，歡迎檢視專案技術文件 <code className="text-[var(--accent-brand)]">docs/COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md</code>。
+            為了讓日常使用更安心直覺，所有命理排盤、節律校準與身心趨勢紀錄皆於您的個人裝置端即時完成，不上傳至外部伺服器，亦無黑箱推論，您可以隨時匯出備份或一鍵清除。
           </p>
         </div>
 

@@ -60,7 +60,7 @@ const KabbalahTree3DCanvas = dynamic(
     loading: () => (
       <div className="gallery-stage-dark w-full h-[560px] sm:h-[640px] rounded-xl flex flex-col items-center justify-center gap-2 text-[#e8d5a8]">
         <div className="w-8 h-8 rounded-full border-2 border-[var(--accent-gold)]/30 border-t-[var(--accent-gold)] animate-spin" />
-        <div className="text-xs font-bold">正在啟動 3D WebGL 卡巴拉星際光柱⋯</div>
+        <div className="text-xs font-bold">正在啟動 3D 卡巴拉星際光柱⋯</div>
       </div>
     ),
   },
@@ -449,7 +449,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
         <div className="lg:col-span-7 space-y-3">
           {renderMode === "3d" ? (
             <PanelErrorBoundary
-              panelName="卡巴拉 3D 生命之樹（WebGL）"
+              panelName="卡巴拉 3D 生命之樹"
               resetKey={`${renderMode}:${qliphothMode}:${colorScale}`}
               onFallbackAction={() => setRenderMode("2d")}
               fallbackActionLabel="切換至 2D 典藏星圖"

@@ -1165,10 +1165,10 @@ export function KabbalahTree3DCanvas({
     return (
       <div className="gallery-stage-dark rounded-xl p-8 text-center space-y-3">
         <div className="font-serif-editorial font-bold text-base">
-          偵測到此裝置未開啟 WebGL 3D 加速
+          此裝置目前無法啟動 3D 互動檢視
         </div>
         <p className="text-xs text-[#e8d5a8]/80">
-          可一鍵切換為 2D 聖典精密圖譜（SVG），完整保留 Liber 777 四界色階與 22 條希伯來路徑互動功能。
+          可一鍵切換為 2D 聖典精密圖譜，完整保留 Liber 777 四界色階與 22 條希伯來路徑互動功能。
         </p>
         {onFallbackTo2D && (
           <button

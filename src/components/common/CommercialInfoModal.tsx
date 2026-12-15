@@ -271,9 +271,7 @@ export function CommercialInfoModal({
                 隱私權保護政策（Privacy Policy）
               </h4>
               <p>
-                1. <strong>本機雙軌離線儲存原則</strong>：您輸入之姓名、出生日期時間、常用檔案、客戶備註與占卜日誌採用瀏覽器原生{" "}
-                <code>IndexedDB</code> ＋ <code>localStorage</code>{" "}
-                雙軌校驗儲存於您個人裝置，並可隨時匯出 JSON / Markdown 或一鍵清除。
+                1. <strong>本機雙軌離線儲存原則</strong>：您輸入之姓名、出生日期時間、常用檔案、客戶備註與占卜日誌僅安全儲存於您個人裝置的瀏覽器本機空間，並可隨時匯出備份或一鍵清除。
               </p>
               <p>
                 2. <strong>最小化資料傳輸</strong>

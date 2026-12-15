@@ -317,7 +317,7 @@ export function RunesPanel({
       `【天機玄樞 · 北歐古弗薩克 24 盧恩神諭】`,
       `陣法：${result.spreadName}｜傾向：${result.tendency}（${result.overallScore}分）`,
       `問題：${result.question}`,
-      `Seed：${result.seed}｜時間：${result.castTime}`,
+      `抽石編號：${result.seed}｜時間：${result.castTime}`,
       ...result.drawn.map(
         (d) =>
           `- ${d.positionLabel}：${d.rune.glyph} ${d.rune.nameEn} ${d.rune.nameZh}（${d.orientation}）— ${d.activeKeywords.join("、")}`
@@ -404,7 +404,7 @@ export function RunesPanel({
               details={[
                 "24 枚古弗薩克符文分為三大群組（Aettir）：弗雷亞之組（物質財富與啟動）、海姆達爾之組（變局洗牌與守護）、提爾之組（策略行動與基業傳承）。",
                 "正統符文禮制中，有 9 枚幾何對稱符文（蓋博ᚷ、哈格拉茲ᚺ、諾蒂茲ᚾ、伊薩ᛁ、耶拉ᛃ、伊瓦茲ᛇ、索維羅ᛋ、英格瓦茲ᛜ、達格茲ᛞ）旋轉 180° 仍不變，故永無幾何逆位，僅其餘 15 枚具 Merkstave 逆位。",
-                "支援 CSPRNG 可重現種子抽石、實體符石手動反查排盤，以及古弗薩克／維京小弗薩克／盎格魯-撒克遜三體系古字轉寫。",
+                "支援可重現抽石、實體符石手動反查排盤，以及古弗薩克／維京小弗薩克／盎格魯-撒克遜三體系古字轉寫。",
               ]}
             />
           }
@@ -563,7 +563,7 @@ export function RunesPanel({
                 </div>
                 <div className="md:col-span-3 space-y-1">
                   <label className="text-xs text-[var(--text-muted)]">
-                    重現種子 Seed（選填）
+                    自訂抽石編號（選填）
                   </label>
                   <input
                     type="text"
@@ -720,7 +720,7 @@ export function RunesPanel({
                       {result.spreadName}
                     </h4>
                     <div className="text-[11px] text-[var(--text-muted)] font-mono mt-0.5">
-                      Seed: {result.seed} · {result.castTime} · 點擊任一符文石切換深度解碼
+                      抽石編號：{result.seed} · {result.castTime} · 點擊任一符文石切換深度解碼
                     </div>
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
@@ -1310,7 +1310,7 @@ export function RunesPanel({
             <div>
               <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
                 <Languages className="w-4 h-4 tone-gold" />
-                北歐盧恩古字雙向轉寫與銘文解析（Riimut / Runify 標準）
+                北歐盧恩古字雙向轉寫與銘文解析
               </h3>
               <p className="text-xs text-[var(--text-muted)] mt-0.5">
                 輸入英文名字、祝福語或銘文，自動依歷史音韻規則轉刻為三大盧恩體系並拆解各符能量

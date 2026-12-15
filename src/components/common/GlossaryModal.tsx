@@ -501,7 +501,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
     setDivinationLogs([]);
     setVaultStats(getVaultStats());
     void refreshVaultPanel();
-    setVaultFeedback("已清空所有本機 IndexedDB 與暫存記憶。");
+    setVaultFeedback("已清空所有本機檔案庫與暫存紀錄。");
     toast.success("已清空本機資料庫記憶");
   };
 
@@ -2137,7 +2137,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                 ) : (
                   <div className="text-[11px] text-[var(--text-muted)] py-3 flex items-center gap-1.5">
                     <Loader2 className="w-3.5 h-3.5 animate-spin tone-gold" />
-                    正在從 `/api/kb` 載入典籍統計與研究目錄…
+                    正在載入典籍統計與研究目錄…
                   </div>
                 )}
               </div>

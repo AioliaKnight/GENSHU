@@ -360,7 +360,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
                   每日一題溫柔提醒（純本機通知・零雲端追蹤）
                 </div>
                 <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
-                  設定你最輕鬆的時段，每天提醒你花 15 秒完成今日輪替校準。iPhone 請先於 Safari 點分享 →「加入主畫面」以 PWA 開啟即可接收通知。
+                  設定你最輕鬆的時段，每天提醒你花 15 秒完成今日輪替校準。iPhone 請先於 Safari 點分享 →「加入主畫面」，從主畫面開啟即可接收每日提醒。
                 </p>
               </div>
             </div>
