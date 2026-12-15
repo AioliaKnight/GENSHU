@@ -1254,7 +1254,7 @@ export function RunesPanel({
                 古弗薩克碑文考據、神話典故與字形補充
               </h4>
               <span className="text-[11px] text-[var(--text-muted)]">
-                字形考據溯源：Kylver 盧恩石・Gallehus 黃金角・Vadstena 金片・Erilaz（SIL OFL 1.1）
+                字形考據溯源：Kylver 盧恩石・Gallehus 黃金角・Vadstena 金片・Erilaz 古碑文字型
               </span>
             </div>
 
@@ -1285,7 +1285,7 @@ export function RunesPanel({
                   三、字形演變補充：為何 Sowilo 有 <span className="font-runic text-sm">ᛋ</span> 與 <span className="font-runic text-sm">ᛊ</span> 兩種寫法？
                 </div>
                 <p className="text-[var(--text-secondary)]">
-                  太陽符 <strong>Sowilo</strong> 源自古希臘字母 Σ，早期 Kylver 盧恩石刻為四筆三折古體 <span className="font-runic text-sm">ᛊ</span>（U+16CA）；至中晚期古弗薩克（如 Gallehus 黃金角、Vadstena 金片）即簡化為今日最廣為人知的三筆閃電體 <span className="font-runic text-sm">ᛋ</span>（U+16CB），並延續至盎格魯-撒克遜 <em>Sigel</em> 與維京長枝體 <em>Sól</em>。本館統一採用 180° 旋轉完全中心對稱的三筆體 <span className="font-runic text-sm">ᛋ</span>，同時於古字轉寫器雙向相容 <span className="font-runic text-sm">ᛊ</span>。
+                  太陽符 <strong>Sowilo</strong> 源自古希臘字母 Σ，早期 Kylver 盧恩石刻為四筆三折古體 <span className="font-runic text-sm">ᛊ</span>；至中晚期古弗薩克（如 Gallehus 黃金角、Vadstena 金片）即簡化為今日最廣為人知的三筆閃電體 <span className="font-runic text-sm">ᛋ</span>，並延續至盎格魯-撒克遜 <em>Sigel</em> 與維京長枝體 <em>Sól</em>。本館統一採用 180° 旋轉完全中心對稱的三筆體 <span className="font-runic text-sm">ᛋ</span>，同時於古字轉寫器雙向相容 <span className="font-runic text-sm">ᛊ</span>。
                 </p>
               </div>
 
