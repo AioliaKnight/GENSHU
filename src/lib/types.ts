@@ -762,12 +762,57 @@ export interface HDActivation {
   longitude: number;
 }
 
+export type HDCircuitName = "個體迴路" | "家族迴路" | "集體邏輯迴路" | "集體抽象迴路" | "整合迴路";
+
 export interface HDChannelInfo {
   id: string; // e.g. "34-20"
   gates: [number, number];
   centers: [HDCenterKey, HDCenterKey];
   name: string;
   theme: string;
+  circuit?: HDCircuitName;
+  channelType?: "顯示型" | "生產型" | "投射型";
+  keynote?: string;
+}
+
+export interface HDTransitActivation {
+  planet: string;
+  gate: number;
+  line: number;
+  longitude: number;
+}
+
+export interface HDLiveTransitResult {
+  dateText: string;
+  transitActivations: HDTransitActivation[];
+  ephemeralChannels: Array<{
+    channel: HDChannelInfo;
+    natalGate: number;
+    transitGate: number;
+    transitPlanets: string[];
+  }>;
+  transitOnlyChannels: HDChannelInfo[];
+  newlyDefinedCenters: HDCenterKey[];
+  dailyTheme: string;
+}
+
+export type HDConnectionDynamic = "電磁吸引" | "妥協張力" | "主導引領" | "陪伴共鳴";
+
+export interface HDConnectionChannelItem {
+  channel: HDChannelInfo;
+  dynamic: HDConnectionDynamic;
+  ownerNote: string;
+  plainAdvice: string;
+}
+
+export interface HDConnectionResult {
+  compositeDefinedCenters: HDCenterKey[];
+  compositeUndefinedCenters: HDCenterKey[];
+  definitionFormula: string; // e.g. "8-1（一起玩樂）"
+  formulaExplain: string;
+  channels: HDConnectionChannelItem[];
+  counts: Record<HDConnectionDynamic, number>;
+  summaryVerdict: string;
 }
 
 export interface HumanDesignResult {

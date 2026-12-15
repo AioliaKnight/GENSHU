@@ -15,9 +15,12 @@ import {
 } from "lucide-react";
 import type { BaziResult } from "@/lib/types";
 import {
+  analyzeQimenInquiry,
   calculateLiveQimenBoard,
+  type QimenInquiryTopic,
   type QimenPalaceLive,
 } from "@/lib/engines/qimenLiveEngine";
+import { DaLiuRenOracleSection } from "@/components/panels/qimen/DaLiuRenOracleSection";
 import { lookupQimen81Pattern } from "@/lib/data/qimen81PatternsDB";
 import {
   auditQimenPalaceConditions,
@@ -63,6 +66,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
   const [customHour, setCustomHour] = useState<number>(10);
   const [selectedPalaceNum, setSelectedPalaceNum] = useState<number | null>(null);
   const [topic, setTopic] = useState<QimenTopicKey>("career");
+  const [inquiryTopic, setInquiryTopic] = useState<QimenInquiryTopic>("general");
 
   useEffect(() => {
     const cur = new Date();
@@ -87,6 +91,10 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
   }, [timeMode, nowDate, bazi.trueSolar.solarDate, customDateStr, customHour]);
 
   const board = useMemo(() => calculateLiveQimenBoard(activeDate), [activeDate]);
+  const yongShen = useMemo(
+    () => analyzeQimenInquiry(board, inquiryTopic),
+    [board, inquiryTopic]
+  );
 
   const activePalace: QimenPalaceLive = useMemo(() => {
     if (selectedPalaceNum !== null) {
@@ -275,6 +283,95 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
         </div>
       </SongFolioHero>
 
+      {/* YongShen Inquiry Navigator (用神問事導航) */}
+      <div className="surface-card rounded-2xl p-4 space-y-3">
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <div className="flex items-center gap-2">
+            <Compass className="w-4 h-4 tone-gold" />
+            <h3 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
+              問事用神導航（自動定位九宮焦點）
+            </h3>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {(
+              [
+                ["general", "綜合事體"],
+                ["wealth", "求財投資"],
+                ["career", "事業升遷"],
+                ["love", "感情人際"],
+                ["contract", "合約談判"],
+                ["travel", "出行變動"],
+              ] as const
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => {
+                  setInquiryTopic(key);
+                  const nextFocus = analyzeQimenInquiry(board, key);
+                  setSelectedPalaceNum(nextFocus.primaryPalaceNum);
+                }}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer transition-all border ${
+                  inquiryTopic === key
+                    ? "pill-gold border-[var(--accent-gold)]"
+                    : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div
+          className={`editorial-callout ${
+            yongShen.tone === "jade"
+              ? "callout-jade"
+              : yongShen.tone === "cinnabar"
+              ? "callout-cinnabar"
+              : yongShen.tone === "gold"
+              ? "callout-gold"
+              : "callout-indigo"
+          } space-y-1.5 text-xs`}
+        >
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <span className="font-bold">
+              主用神：{yongShen.primarySymbol} · {yongShen.dayRelation}
+            </span>
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <button
+                type="button"
+                onClick={() => setSelectedPalaceNum(yongShen.primaryPalaceNum)}
+                className="px-2 py-0.5 rounded-md pill-gold text-[10.5px] font-bold cursor-pointer"
+              >
+                定位主用神：{yongShen.primaryPalaceName}
+              </button>
+              {yongShen.secondaryPalaceNum && yongShen.secondaryPalaceName && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedPalaceNum(yongShen.secondaryPalaceNum!)}
+                  className="px-2 py-0.5 rounded-md pill-indigo text-[10.5px] font-bold cursor-pointer"
+                >
+                  輔助：{yongShen.secondaryPalaceName}
+                </button>
+              )}
+            </div>
+          </div>
+          <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/90">
+            {yongShen.verdict}
+          </p>
+          {yongShen.warnings.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 pt-0.5">
+              {yongShen.warnings.map((w) => (
+                <span key={w} className="px-2 py-0.5 rounded pill-cinnabar text-[10.5px] font-semibold">
+                  {w}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
       {/* Main 12-Col Master Workbench: 3x3 Lo Shu Nine-Palace Board + Selected Palace Deep Reader */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* LEFT (7 cols): Authentic South-Top 3x3 Qimen Nine-Palace Grid */}
@@ -337,6 +434,11 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                   <div className="flex items-center justify-between gap-1 text-[10px]">
                     <span className="font-bold tone-indigo truncate">{p.deity}</span>
                     <div className="flex items-center gap-0.5 shrink-0">
+                      {yongShen.primaryPalaceNum === p.palaceNum && (
+                        <span className="px-1 rounded pill-gold font-bold text-[10.5px]" title={`問事主用神：${yongShen.primarySymbol}`}>
+                          用
+                        </span>
+                      )}
                       {p.isDayStemPalace && (
                         <span className="px-1 rounded pill-indigo font-bold text-[10.5px]" title="日干落宮（自己）">
                           日
@@ -582,6 +684,9 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
           </div>
         </div>
       </div>
+
+      {/* DaLiuRen Interactive Oracle Section (大六壬即時起課) */}
+      <DaLiuRenOracleSection activeDate={activeDate} />
     </div>
   );
 }

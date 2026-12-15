@@ -26,6 +26,7 @@ import { RetrogradeRadarCard } from "@/components/panels/astro/RetrogradeRadarCa
 import { QizhengAcgSection } from "@/components/panels/astro/QizhengAcgSection";
 import { NatalAstrolabeWheelSvg } from "@/components/panels/astro/NatalAstrolabeWheelSvg";
 import { AstroTarotBridgeSection } from "@/components/panels/astro/AstroTarotBridgeSection";
+import { AstroPatternsAndProfectionCard } from "@/components/panels/astro/AstroPatternsAndProfectionCard";
 import {
   analyzeTarotSpreadOnNatalChart,
   buildNatalToTarotBridge,
@@ -1501,6 +1502,9 @@ export function NatalChartPanel({
           </section>
         );
       })()}
+
+      {/* Western Aspect Patterns, Vedic Classical Yogas & Hellenistic Annual Profections */}
+      <AstroPatternsAndProfectionCard chart={chart} annualProfection={annualProfection} />
     </div>
   );
 }

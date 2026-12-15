@@ -646,3 +646,132 @@ export function calculateDailyShichenSchedule(
     topSlots,
   };
 }
+
+
+// =============================================================================
+// Classical Qimen YongShen Inquiry Navigator (奇門用神問事導航)
+// =============================================================================
+
+export type QimenInquiryTopic = "general" | "wealth" | "career" | "love" | "contract" | "travel";
+
+export interface QimenYongShenFocus {
+  topic: QimenInquiryTopic;
+  label: string;
+  primarySymbol: string;
+  primaryPalaceNum: number;
+  primaryPalaceName: string;
+  secondarySymbol?: string;
+  secondaryPalaceNum?: number;
+  secondaryPalaceName?: string;
+  dayRelation: string;
+  verdict: string;
+  tone: "jade" | "gold" | "cinnabar" | "indigo";
+  warnings: string[];
+}
+
+function findPalaceByDoor(board: LiveQimenBoard, door: string): QimenPalaceLive | undefined {
+  return board.palaces.find((p) => p.door === door);
+}
+
+function findPalaceByDeity(board: LiveQimenBoard, deity: string): QimenPalaceLive | undefined {
+  return board.palaces.find((p) => p.deity === deity);
+}
+
+function findPalaceByHeavenStem(board: LiveQimenBoard, stem: string): QimenPalaceLive | undefined {
+  return board.palaces.find((p) => p.palaceNum !== 5 && (p.heavenStem === stem || p.carriedStem === stem));
+}
+
+/**
+ * Resolves the classical Qimen Dunjia YongShen (用神) palace(s) for a specific
+ * inquiry domain, evaluates WuXing relation against Day-Stem (求測人) palace,
+ * and surfaces 空亡/門迫/擊刑/入墓 alerts.
+ */
+export function analyzeQimenInquiry(
+  board: LiveQimenBoard,
+  topic: QimenInquiryTopic
+): QimenYongShenFocus {
+  const fallback =
+    board.palaces.find((p) => p.palaceNum === board.timeStemPalace) ||
+    board.byDirection[board.bestDoorDirection] ||
+    board.palaces[0];
+
+  let label = "綜合事體";
+  let primarySymbol = "時干（事體總綱）";
+  let primaryPalace: QimenPalaceLive = fallback;
+  let secondarySymbol: string | undefined;
+  let secondaryPalace: QimenPalaceLive | undefined;
+
+  if (topic === "wealth") {
+    label = "求財與投資";
+    primarySymbol = "生門（利潤財源）";
+    primaryPalace = findPalaceByDoor(board, "生門") || fallback;
+    secondarySymbol = "天盤戊（本金資金）";
+    secondaryPalace = findPalaceByHeavenStem(board, "戊");
+  } else if (topic === "career") {
+    label = "事業與升遷";
+    primarySymbol = "開門（事業職位）";
+    primaryPalace = findPalaceByDoor(board, "開門") || fallback;
+    secondarySymbol = "值符（主管貴人）";
+    secondaryPalace = board.palaces.find((p) => p.isZhiFu);
+  } else if (topic === "love") {
+    label = "感情與人際";
+    primarySymbol = "六合（情感媒合）";
+    primaryPalace = findPalaceByDeity(board, "六合") || fallback;
+    secondarySymbol = "天盤乙（柔情貴氣）";
+    secondaryPalace = findPalaceByHeavenStem(board, "乙");
+  } else if (topic === "contract") {
+    label = "合約與談判";
+    primarySymbol = "景門（文書合約）";
+    primaryPalace = findPalaceByDoor(board, "景門") || fallback;
+    secondarySymbol = "六合（雙方共識）";
+    secondaryPalace = findPalaceByDeity(board, "六合");
+  } else if (topic === "travel") {
+    label = "出行與變動";
+    primarySymbol = "驛馬（出行節奏）";
+    primaryPalace = board.palaces.find((p) => p.isHorse) || findPalaceByDoor(board, "開門") || fallback;
+    secondarySymbol = "開門（途徑順遂）";
+    secondaryPalace = findPalaceByDoor(board, "開門");
+  } else {
+    label = "綜合事體";
+    primarySymbol = "時干（所問事體）";
+    primaryPalace = board.palaces.find((p) => p.palaceNum === board.timeStemPalace) || fallback;
+    secondarySymbol = `值使（${board.zhiShiDoor}）`;
+    secondaryPalace = board.palaces.find((p) => p.isZhiShi);
+  }
+
+  const rel = evaluateQimenHostGuestRelation(board.dayStemPalace, primaryPalace.palaceNum);
+  const warnings: string[] = [];
+  if (primaryPalace.isVoid) warnings.push("用神宮逢時旬空亡，短期落地易延遲或變數偏高");
+  if (primaryPalace.menPo) warnings.push(`門迫：${primaryPalace.menPo}`);
+  if (primaryPalace.jiXing) warnings.push(`擊刑：${primaryPalace.jiXing}`);
+  if (primaryPalace.ruMu) warnings.push(`入墓：${primaryPalace.ruMu}`);
+
+  const tone: QimenYongShenFocus["tone"] =
+    warnings.length >= 2
+      ? "cinnabar"
+      : primaryPalace.score >= 78 && rel.tone !== "cinnabar"
+      ? "jade"
+      : rel.tone;
+
+  const secondaryNote =
+    secondaryPalace && secondaryPalace.palaceNum !== primaryPalace.palaceNum
+      ? `輔助用神【${secondarySymbol}】落${secondaryPalace.palaceName}（${secondaryPalace.door}・${secondaryPalace.deity}），可一併參看。`
+      : "";
+
+  const verdict = `【${label}】主看${primarySymbol}，現落${primaryPalace.palaceName}（${primaryPalace.direction}，${primaryPalace.heavenStem}/${primaryPalace.earthStem}・${primaryPalace.star}・${primaryPalace.door}・${primaryPalace.deity}）。${rel.verdict}${secondaryNote ? ` ${secondaryNote}` : ""}`;
+
+  return {
+    topic,
+    label,
+    primarySymbol,
+    primaryPalaceNum: primaryPalace.palaceNum,
+    primaryPalaceName: primaryPalace.palaceName,
+    secondarySymbol: secondaryPalace ? secondarySymbol : undefined,
+    secondaryPalaceNum: secondaryPalace?.palaceNum,
+    secondaryPalaceName: secondaryPalace?.palaceName,
+    dayRelation: rel.relationLabel,
+    verdict,
+    tone,
+    warnings,
+  };
+}

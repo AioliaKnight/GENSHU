@@ -1,0 +1,470 @@
+import * as Astronomy from "astronomy-engine";
+import type { NatalChartResult } from "../types";
+
+/**
+ * Vedic Jyotish Classical Yogas & 36-Point Ashtakoota Guna Milan Engine
+ * Synthesizes classical BPHS (Brihat Parashara Hora Shastra) & Lahiri Sidereal standards.
+ */
+
+export interface VedicYogaMatch {
+  id: string;
+  nameZh: string;
+  sanskrit: string;
+  category: "王者權勢" | "財富豐饒" | "偉人格局" | "智慧名望";
+  involvedPlanets: string[];
+  classicalRule: string;
+  modernInterpretation: string;
+}
+
+export interface VedicYogaAuditResult {
+  ayanamshaDeg: number;
+  siderealLagnaSign: string;
+  siderealMoonSign: string;
+  yogas: VedicYogaMatch[];
+  summary: string;
+}
+
+export interface AshtakootaKootaItem {
+  key: string;
+  nameZh: string;
+  sanskrit: string;
+  score: number;
+  maxScore: number;
+  detail: string;
+}
+
+export interface AshtakootaResult {
+  totalScore: number;
+  maxScore: 36;
+  percentage: number;
+  tier: "天作之合" | "良緣相契" | "磨合共進" | "考驗較深";
+  nakshatraA: string;
+  nakshatraB: string;
+  rashiA: string;
+  rashiB: string;
+  kootas: AshtakootaKootaItem[];
+  summary: string;
+}
+
+const RASHI_NAMES = [
+  "牡羊座", "金牛座", "雙子座", "巨蟹座", "獅子座", "處女座",
+  "天秤座", "天蠍座", "射手座", "摩羯座", "水瓶座", "雙魚座",
+] as const;
+
+// Traditional Jyotish Rashi Lords (0=Aries..11=Pisces)
+const RASHI_LORD = [
+  "mars", "venus", "mercury", "moon", "sun", "mercury",
+  "venus", "mars", "jupiter", "saturn", "saturn", "jupiter",
+] as const;
+
+// Own signs & Exaltation signs in 0..11 rashi index
+const OWN_SIGNS: Record<string, number[]> = {
+  mars: [0, 7],
+  mercury: [2, 5],
+  jupiter: [8, 11],
+  venus: [1, 6],
+  saturn: [9, 10],
+};
+
+const EXALT_SIGN: Record<string, number> = {
+  sun: 0,
+  moon: 1,
+  mars: 9,
+  mercury: 5,
+  jupiter: 3,
+  venus: 11,
+  saturn: 6,
+};
+
+const NAKSHATRA_NAMES = [
+  "婁宿 (Ashwini)", "胃宿 (Bharani)", "昴宿 (Krittika)", "畢宿 (Rohini)",
+  "觜宿 (Mrigashira)", "參宿 (Ardra)", "井宿 (Punarvasu)", "鬼宿 (Pushya)",
+  "柳宿 (Ashlesha)", "星宿 (Magha)", "張宿 (Purva Phalguni)", "翼宿 (Uttara Phalguni)",
+  "軫宿 (Hasta)", "角宿 (Chitra)", "亢宿 (Swati)", "氐宿 (Vishakha)",
+  "房宿 (Anuradha)", "心宿 (Jyeshtha)", "尾宿 (Mula)", "箕宿 (Purva Ashadha)",
+  "斗宿 (Uttara Ashadha)", "女宿 (Shravana)", "虛宿 (Dhanishta)", "危宿 (Shatabhisha)",
+  "室宿 (Purva Bhadrapada)", "壁宿 (Uttara Bhadrapada)", "奎宿 (Revati)",
+] as const;
+
+// 0=Deva(天), 1=Manushya(人), 2=Rakshasa(阿修羅)
+const NAKSHATRA_GANA = [
+  0, 1, 2, 1, 0, 1, 0, 0, 2,
+  2, 1, 1, 0, 2, 0, 2, 0, 2,
+  2, 1, 1, 0, 2, 2, 1, 1, 0,
+] as const;
+
+// 0=Adi(風), 1=Madhya(火), 2=Antya(水)
+const NAKSHATRA_NADI = [
+  0, 1, 2, 2, 1, 0, 0, 1, 2,
+  2, 1, 0, 0, 1, 2, 2, 1, 0,
+  0, 1, 2, 2, 1, 0, 0, 1, 2,
+] as const;
+
+// 14 Yoni animal groups (0..13)
+const NAKSHATRA_YONI = [
+  0, 1, 2, 3, 3, 4, 5, 2, 5,
+  6, 6, 7, 8, 9, 8, 9, 10, 10,
+  4, 11, 12, 11, 13, 0, 13, 7, 1,
+] as const;
+
+// Rashi Varna: 3=Brahmin(Water), 2=Kshatriya(Fire), 1=Vaishya(Earth), 0=Shudra(Air)
+const RASHI_VARNA = [2, 1, 0, 3, 2, 1, 0, 3, 2, 1, 0, 3] as const;
+
+// Planet natural friendship table: 1=friend, 0=neutral, -1=enemy
+const GRAHA_FRIEND: Record<string, Record<string, number>> = {
+  sun:     { sun: 1, moon: 1, mars: 1, mercury: 0, jupiter: 1, venus: -1, saturn: -1 },
+  moon:    { sun: 1, moon: 1, mars: 0, mercury: 1, jupiter: 0, venus: 0, saturn: 0 },
+  mars:    { sun: 1, moon: 1, mars: 1, mercury: -1, jupiter: 1, venus: 0, saturn: 0 },
+  mercury: { sun: 1, moon: -1, mars: 0, mercury: 1, jupiter: 0, venus: 1, saturn: 0 },
+  jupiter: { sun: 1, moon: 1, mars: 1, mercury: -1, jupiter: 1, venus: -1, saturn: 0 },
+  venus:   { sun: -1, moon: -1, mars: 0, mercury: 1, jupiter: 0, venus: 1, saturn: 1 },
+  saturn:  { sun: -1, moon: -1, mars: -1, mercury: 1, jupiter: 0, venus: 1, saturn: 1 },
+};
+
+function norm360(deg: number): number {
+  return ((deg % 360) + 360) % 360;
+}
+
+function lahiriAyanamshaForYear(year: number): number {
+  // Standard Lahiri Chitrapaksha linear precession approximation (~23.85° at J2000 + 50.29"/yr)
+  return Number((23.853 + (year - 2000) * (50.29 / 3600)).toFixed(2));
+}
+
+function houseOffset(fromSign: number, toSign: number): number {
+  return ((toSign - fromSign + 12) % 12) + 1;
+}
+
+function isKendra(h: number): boolean {
+  return h === 1 || h === 4 || h === 7 || h === 10;
+}
+
+function isTrikona(h: number): boolean {
+  return h === 1 || h === 5 || h === 9;
+}
+
+/**
+ * Detects classical Jyotish Yogas from a tropical NatalChartResult
+ * by converting planetary longitudes into Lahiri Sidereal Whole-Sign Rashi positions.
+ */
+export function detectVedicYogas(
+  natalChart: NatalChartResult,
+  ayanamshaDeg = 24.15
+): VedicYogaAuditResult {
+  const siderealSignIdx = (lon: number) => Math.floor(norm360(lon - ayanamshaDeg) / 30);
+
+  // Ascendant tropical longitude estimate from sign + degree
+  const ascSignIdxTropical = RASHI_NAMES.findIndex((s) => natalChart.ascendantSign.includes(s.slice(0, 2)));
+  const ascTropicalLon =
+    (ascSignIdxTropical >= 0 ? ascSignIdxTropical : 0) * 30 + (natalChart.ascendantDegree || 0);
+  const lagnaSign = siderealSignIdx(ascTropicalLon);
+
+  const planetSign: Record<string, number> = {};
+  const planetHouse: Record<string, number> = {};
+
+  for (const p of natalChart.planets) {
+    const k = p.key.toLowerCase();
+    const sIdx = siderealSignIdx(p.longitude);
+    planetSign[k] = sIdx;
+    planetHouse[k] = houseOffset(lagnaSign, sIdx);
+  }
+
+  const yogas: VedicYogaMatch[] = [];
+
+  // 1. Gajakesari Yoga: Jupiter in Kendra (1,4,7,10) from Moon
+  if (planetSign.moon !== undefined && planetSign.jupiter !== undefined) {
+    const jupFromMoon = houseOffset(planetSign.moon, planetSign.jupiter);
+    if (isKendra(jupFromMoon)) {
+      yogas.push({
+        id: "gajakesari",
+        nameZh: "象王智慧格（Gajakesari Yoga）",
+        sanskrit: "गजकेसरी योग",
+        category: "智慧名望",
+        involvedPlanets: ["月亮", "木星"],
+        classicalRule: `恆星制木星落於月亮起算第 ${jupFromMoon} 宮（角宮 Kendra）。`,
+        modernInterpretation:
+          "兼具威望與仁慈的經典大格，容易在專業領域累積長期聲譽，關鍵時刻多有貴人與長輩提攜。",
+      });
+    }
+  }
+
+  // 2. Budhaditya Yoga: Sun & Mercury in same sidereal sign
+  if (planetSign.sun !== undefined && planetSign.mercury !== undefined && planetSign.sun === planetSign.mercury) {
+    yogas.push({
+      id: "budhaditya",
+      nameZh: "水日聰明格（Budhaditya Yoga）",
+      sanskrit: "बुधादित्य योग",
+      category: "智慧名望",
+      involvedPlanets: ["太陽", "水星"],
+      classicalRule: `太陽與水星同落恆星制${RASHI_NAMES[planetSign.sun]}（第 ${planetHouse.sun} 宮）。`,
+      modernInterpretation:
+        "思維敏捷、溝通表達與策劃能力突出，極適合知識輸出、商業分析、顧問管理與高階決策。",
+    });
+  }
+
+  // 3. Chandra-Mangala Yoga: Moon & Mars conjunct or 7th mutual aspect
+  if (planetSign.moon !== undefined && planetSign.mars !== undefined) {
+    const dist = houseOffset(planetSign.moon, planetSign.mars);
+    if (dist === 1 || dist === 7) {
+      yogas.push({
+        id: "chandra-mangala",
+        nameZh: "月火聚財格（Chandra-Mangala Yoga）",
+        sanskrit: "चन्द्र-मङ्गल योग",
+        category: "財富豐饒",
+        involvedPlanets: ["月亮", "火星"],
+        classicalRule: `月亮與火星於恆星盤形成${dist === 1 ? "同宮合相" : "對宮互望（第 7 宮）"}。`,
+        modernInterpretation:
+          "行動果決、商業嗅覺敏銳，具備靠主動開拓與務實執行累積財富的強勁動能。",
+      });
+    }
+  }
+
+  // 4. Pancha Mahapurusha Yogas (五大偉人格局)
+  const mahapurushaMeta: Record<string, { nameZh: string; sanskrit: string; planetZh: string; desc: string }> = {
+    mars: {
+      nameZh: "魯查卡偉人格（Ruchaka Yoga）",
+      sanskrit: "रुचक योग",
+      planetZh: "火星",
+      desc: "膽識過人、領導魄力強，擅長在競爭環境中開疆闢土與帶領團隊突破。",
+    },
+    mercury: {
+      nameZh: "巴德拉智者格（Bhadra Yoga）",
+      sanskrit: "भद्र योग",
+      planetZh: "水星",
+      desc: "邏輯嚴密、口才與商業談判力超群，具備傑出的組織規劃與跨界整合天賦。",
+    },
+    jupiter: {
+      nameZh: "漢薩聖賢格（Hamsa Yoga）",
+      sanskrit: "हंस योग",
+      planetZh: "木星",
+      desc: "品格寬厚、視野宏大，自帶導師與文化影響力，財富與德望往往同步提升。",
+    },
+    venus: {
+      nameZh: "馬拉維亞雅士格（Malavya Yoga）",
+      sanskrit: "मालव्य योग",
+      planetZh: "金星",
+      desc: "審美出眾、人緣極佳，擅長在美學、品牌、藝術與高質感人脈中創造豐盛資源。",
+    },
+    saturn: {
+      nameZh: "薩沙權威格（Sasa Yoga）",
+      sanskrit: "शश योग",
+      planetZh: "土星",
+      desc: "耐力驚人、深謀遠慮，適合掌管大型制度、實業資產或長期策略佈局。",
+    },
+  };
+
+  for (const key of ["mars", "mercury", "jupiter", "venus", "saturn"] as const) {
+    const sIdx = planetSign[key];
+    const h = planetHouse[key];
+    if (sIdx !== undefined && h !== undefined && isKendra(h)) {
+      const isOwn = OWN_SIGNS[key]?.includes(sIdx);
+      const isExalt = EXALT_SIGN[key] === sIdx;
+      if (isOwn || isExalt) {
+        const meta = mahapurushaMeta[key];
+        yogas.push({
+          id: `mahapurusha-${key}`,
+          nameZh: meta.nameZh,
+          sanskrit: meta.sanskrit,
+          category: "偉人格局",
+          involvedPlanets: [meta.planetZh],
+          classicalRule: `${meta.planetZh}落恆星制${RASHI_NAMES[sIdx]}（${isExalt ? "曜升旺位" : "入廟本垣"}）且居上升起算第 ${h} 宮角宮。`,
+          modernInterpretation: meta.desc,
+        });
+      }
+    }
+  }
+
+  // 5. Classical Raja Yoga (Kendra Lord + Trikona Lord conjunction)
+  const kendraHouses = [1, 4, 7, 10];
+  const trikonaHouses = [1, 5, 9];
+  const kendraLords = new Set(kendraHouses.map((h) => RASHI_LORD[(lagnaSign + h - 1) % 12]));
+  const trikonaLords = new Set(trikonaHouses.map((h) => RASHI_LORD[(lagnaSign + h - 1) % 12]));
+
+  let rajaFound = false;
+  for (const kLord of kendraLords) {
+    if (rajaFound) break;
+    for (const tLord of trikonaLords) {
+      if (kLord === tLord) continue;
+      if (planetSign[kLord] !== undefined && planetSign[kLord] === planetSign[tLord]) {
+        yogas.push({
+          id: `raja-${kLord}-${tLord}`,
+          nameZh: "王者權勢格（Raja Yoga）",
+          sanskrit: "राज योग",
+          category: "王者權勢",
+          involvedPlanets: [kLord.toUpperCase(), tLord.toUpperCase()],
+          classicalRule: `角宮主星（${kLord}）與三方宮主星（${tLord}）於恆星制${RASHI_NAMES[planetSign[kLord]]}會合。`,
+          modernInterpretation:
+            "資源與舞台高度共振的經典事業大格，在對應大運期間特別容易迎來職權躍升與影響力放大。",
+        });
+        rajaFound = true;
+        break;
+      }
+    }
+  }
+
+  // 6. Dhana Yoga (2nd or 11th lord conjunct 5th or 9th lord)
+  const wealthLords = new Set([2, 11].map((h) => RASHI_LORD[(lagnaSign + h - 1) % 12]));
+  const fortuneLords = new Set([5, 9].map((h) => RASHI_LORD[(lagnaSign + h - 1) % 12]));
+  let dhanaFound = false;
+  for (const wLord of wealthLords) {
+    if (dhanaFound) break;
+    for (const fLord of fortuneLords) {
+      if (wLord === fLord) continue;
+      if (planetSign[wLord] !== undefined && planetSign[wLord] === planetSign[fLord]) {
+        yogas.push({
+          id: `dhana-${wLord}-${fLord}`,
+          nameZh: "財富聯動格（Dhana Yoga）",
+          sanskrit: "धन योग",
+          category: "財富豐饒",
+          involvedPlanets: [wLord.toUpperCase(), fLord.toUpperCase()],
+          classicalRule: `財帛/福德宮主星（${wLord}）與幸運三方宮主星（${fLord}）同落恆星制${RASHI_NAMES[planetSign[wLord]]}。`,
+          modernInterpretation:
+            "主財運渠道暢通，擅長把個人專業、長期投資或人脈網絡轉化為可持續累積的資產回報。",
+        });
+        dhanaFound = true;
+        break;
+      }
+    }
+  }
+
+  const siderealLagnaSign = RASHI_NAMES[lagnaSign];
+  const siderealMoonSign =
+    planetSign.moon !== undefined ? RASHI_NAMES[planetSign.moon] : natalChart.moonSign;
+
+  const summary =
+    yogas.length > 0
+      ? `以 Lahiri 恆星制（歲差 ${ayanamshaDeg}°）換算，上升落${siderealLagnaSign}、月亮落${siderealMoonSign}，共偵測到 ${yogas.length} 組古典吠陀瑜伽格局。`
+      : `以 Lahiri 恆星制（歲差 ${ayanamshaDeg}°）換算，上升落${siderealLagnaSign}、月亮落${siderealMoonSign}，星體分布均衡，宜結合大運（Mahadasha）週期啟動潛能。`;
+
+  return {
+    ayanamshaDeg,
+    siderealLagnaSign,
+    siderealMoonSign,
+    yogas,
+    summary,
+  };
+}
+
+/**
+ * Computes Lahiri Sidereal Moon ecliptic longitude (0..360) for a given YYYY-MM-DD and HH:MM (UTC+8 default).
+ */
+export function computeSiderealMoonLongitude(dateStr: string, timeStr = "12:00"): number {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const [hh, mm] = (timeStr || "12:00").split(":").map(Number);
+  const year = y || 1995;
+  const month = m || 6;
+  const day = d || 15;
+  const hour = Number.isFinite(hh) ? hh : 12;
+  const minute = Number.isFinite(mm) ? mm : 0;
+
+  // Convert local UTC+8 to UTC
+  const utcMs = Date.UTC(year, month - 1, day, hour - 8, minute, 0);
+  const astroTime = Astronomy.MakeTime(new Date(utcMs));
+  const moonVec = Astronomy.GeoMoon(astroTime);
+  const ecl = Astronomy.Ecliptic(moonVec);
+  const ayanamsha = lahiriAyanamshaForYear(year);
+  return norm360(ecl.elon - ayanamsha);
+}
+
+/**
+ * Authentic 8-Fold 36-Point Vedic Ashtakoota Guna Milan Compatibility Engine.
+ */
+export function calculateAshtakootaGunaMilan(
+  siderealMoonLonA: number,
+  siderealMoonLonB: number
+): AshtakootaResult {
+  const lonA = norm360(siderealMoonLonA);
+  const lonB = norm360(siderealMoonLonB);
+
+  const nakA = Math.floor(lonA / (360 / 27)) % 27;
+  const nakB = Math.floor(lonB / (360 / 27)) % 27;
+  const rashiAIdx = Math.floor(lonA / 30) % 12;
+  const rashiBIdx = Math.floor(lonB / 30) % 12;
+
+  // 1. Varna (max 1)
+  const varnaA = RASHI_VARNA[rashiAIdx];
+  const varnaB = RASHI_VARNA[rashiBIdx];
+  const varnaScore = varnaA === varnaB || Math.abs(varnaA - varnaB) <= 1 ? 1 : 0;
+
+  // 2. Vashya (max 2) — element harmony proxy based on classical Vashya compatibility
+  const elemA = rashiAIdx % 4;
+  const elemB = rashiBIdx % 4;
+  const vashyaScore =
+    rashiAIdx === rashiBIdx ? 2 : elemA === elemB ? 2 : (elemA + elemB) % 2 === 0 ? 1 : 0.5;
+
+  // 3. Tara (max 3) — distance between Nakshatras mod 9
+  const taraAB = ((nakB - nakA + 27) % 27) % 9;
+  const taraBA = ((nakA - nakB + 27) % 27) % 9;
+  const auspiciousTaras = new Set([0, 1, 3, 5, 7, 8]);
+  const taraScore =
+    (auspiciousTaras.has(taraAB) ? 1.5 : 0) + (auspiciousTaras.has(taraBA) ? 1.5 : 0);
+
+  // 4. Yoni (max 4)
+  const yoniA = NAKSHATRA_YONI[nakA];
+  const yoniB = NAKSHATRA_YONI[nakB];
+  const yoniEnemies = new Set(["0-8", "8-0", "1-13", "13-1", "2-11", "11-2", "3-12", "12-3", "4-10", "10-4", "5-6", "6-5", "7-9", "9-7"]);
+  const yoniScore =
+    yoniA === yoniB ? 4 : yoniEnemies.has(`${yoniA}-${yoniB}`) ? 0 : (yoniA + yoniB) % 2 === 0 ? 3 : 2;
+
+  // 5. Graha Maitri (max 5)
+  const lordA = RASHI_LORD[rashiAIdx];
+  const lordB = RASHI_LORD[rashiBIdx];
+  const relAB = GRAHA_FRIEND[lordA]?.[lordB] ?? 0;
+  const relBA = GRAHA_FRIEND[lordB]?.[lordA] ?? 0;
+  const sumRel = relAB + relBA;
+  const maitriScore =
+    lordA === lordB ? 5 : sumRel === 2 ? 5 : sumRel === 1 ? 4 : sumRel === 0 ? 3 : sumRel === -1 ? 1 : 0;
+
+  // 6. Gana (max 6)
+  const ganaA = NAKSHATRA_GANA[nakA];
+  const ganaB = NAKSHATRA_GANA[nakB];
+  const ganaScore =
+    ganaA === ganaB ? 6 : (ganaA === 0 && ganaB === 1) || (ganaA === 1 && ganaB === 0) ? 5 : ganaA === 2 || ganaB === 2 ? 1 : 3;
+
+  // 7. Bhakoot (max 7) — house distance between Moon Rashis
+  const rashiDist = ((rashiBIdx - rashiAIdx + 12) % 12) + 1;
+  const bhakootInauspicious = rashiDist === 2 || rashiDist === 12 || rashiDist === 6 || rashiDist === 8 || rashiDist === 5 || rashiDist === 9;
+  // Classical exception: same lord or mutual friends mitigates Bhakoot dosha partially
+  const bhakootScore = !bhakootInauspicious ? 7 : maitriScore >= 4 ? 3.5 : 0;
+
+  // 8. Nadi (max 8) — different Nadi = 8, same Nadi = 0 (unless same Rashi different Nakshatra = partial)
+  const nadiA = NAKSHATRA_NADI[nakA];
+  const nadiB = NAKSHATRA_NADI[nakB];
+  const nadiScore = nadiA !== nadiB ? 8 : rashiAIdx === rashiBIdx && nakA !== nakB ? 4 : 0;
+
+  const kootas: AshtakootaKootaItem[] = [
+    { key: "varna", nameZh: "種姓層級", sanskrit: "Varna", score: varnaScore, maxScore: 1, detail: "價值觀與精神追求的同頻程度" },
+    { key: "vashya", nameZh: "磁場引力", sanskrit: "Vashya", score: vashyaScore, maxScore: 2, detail: "雙方自然默契與互相吸引的張力" },
+    { key: "tara", nameZh: "星宿運勢", sanskrit: "Tara", score: taraScore, maxScore: 3, detail: "長期相處的順遂度與彼此幫扶運" },
+    { key: "yoni", nameZh: "本能契合", sanskrit: "Yoni", score: yoniScore, maxScore: 4, detail: "生活節奏、親密互動與直覺相容度" },
+    { key: "maitri", nameZh: "心智主星", sanskrit: "Graha Maitri", score: maitriScore, maxScore: 5, detail: "月亮守護星友善度，決定日常溝通深度" },
+    { key: "gana", nameZh: "氣質性情", sanskrit: "Gana", score: ganaScore, maxScore: 6, detail: "天／人／阿修羅三類核心氣質的磨合度" },
+    { key: "bhakoot", nameZh: "宮位財福", sanskrit: "Bhakoot", score: bhakootScore, maxScore: 7, detail: "家庭穩定度、財務共識與長線成長" },
+    { key: "nadi", nameZh: "能量脈象", sanskrit: "Nadi", score: nadiScore, maxScore: 8, detail: "體質與深層生命能量的互補平衡" },
+  ];
+
+  const totalScore = Number(kootas.reduce((acc, k) => acc + k.score, 0).toFixed(1));
+  const percentage = Math.round((totalScore / 36) * 100);
+  const tier: AshtakootaResult["tier"] =
+    totalScore >= 26
+      ? "天作之合"
+      : totalScore >= 20
+      ? "良緣相契"
+      : totalScore >= 14
+      ? "磨合共進"
+      : "考驗較深";
+
+  const summary = `印度吠陀八重星宿合盤（Ashtakoota Guna Milan）實測得 ${totalScore} / 36 分（${tier}）。甲月落${RASHI_NAMES[rashiAIdx]}・${NAKSHATRA_NAMES[nakA]}，乙月落${RASHI_NAMES[rashiBIdx]}・${NAKSHATRA_NAMES[nakB]}。`;
+
+  return {
+    totalScore,
+    maxScore: 36,
+    percentage,
+    tier,
+    nakshatraA: NAKSHATRA_NAMES[nakA],
+    nakshatraB: NAKSHATRA_NAMES[nakB],
+    rashiA: RASHI_NAMES[rashiAIdx],
+    rashiB: RASHI_NAMES[rashiBIdx],
+    kootas,
+    summary,
+  };
+}

@@ -4,6 +4,11 @@ import type {
   HDActivation,
   HDCenterKey,
   HDChannelInfo,
+  HDConnectionChannelItem,
+  HDConnectionDynamic,
+  HDConnectionResult,
+  HDLiveTransitResult,
+  HDTransitActivation,
   HumanDesignResult,
 } from "../types";
 import { birthInputToUtcDate, getGeocentricLongitude, normalizeDeg } from "./natalChartEngine";
@@ -423,5 +428,220 @@ export function calculateHumanDesign(input: BirthInput): HumanDesignResult {
     design,
     typePlainGuide: enrichedTypeGuide,
     variables: computeHDVariables(birthUtc, designUtc),
+  };
+}
+
+
+/**
+ * Compute Live Human Design Transits (今日流日過境閘門與限定接通通道)
+ * Cross-checks current astronomical planetary longitudes against the user's natal hanging gates.
+ */
+export function calculateHumanDesignTransits(
+  natal: HumanDesignResult,
+  targetDate: Date = new Date(),
+): HDLiveTransitResult {
+  const transitPlanets = computeActivations(targetDate);
+  const transitActivations: HDTransitActivation[] = transitPlanets.map((a) => ({
+    planet: a.planet,
+    gate: a.gate,
+    line: a.line,
+    longitude: a.longitude,
+  }));
+
+  const natalGateSet = new Set<number>([
+    ...natal.personality.map((a) => a.gate),
+    ...natal.design.map((a) => a.gate),
+  ]);
+  const natalChannelIds = new Set(natal.channels.map((c) => c.id));
+  const natalCenterSet = new Set<HDCenterKey>(natal.definedCenters);
+
+  const transitGatePlanets = new Map<number, string[]>();
+  for (const a of transitActivations) {
+    const arr = transitGatePlanets.get(a.gate) ?? [];
+    arr.push(a.planet);
+    transitGatePlanets.set(a.gate, arr);
+  }
+
+  const ephemeralChannels: HDLiveTransitResult["ephemeralChannels"] = [];
+  const transitOnlyChannels: HDChannelInfo[] = [];
+  const tempDefinedCenters = new Set<HDCenterKey>();
+
+  for (const ch of ALL_CHANNELS) {
+    if (natalChannelIds.has(ch.id)) continue;
+    const [g1, g2] = ch.gates;
+    const n1 = natalGateSet.has(g1);
+    const n2 = natalGateSet.has(g2);
+    const t1 = transitGatePlanets.has(g1);
+    const t2 = transitGatePlanets.has(g2);
+
+    if (n1 && !n2 && t2) {
+      ephemeralChannels.push({
+        channel: ch,
+        natalGate: g1,
+        transitGate: g2,
+        transitPlanets: transitGatePlanets.get(g2) ?? [],
+      });
+      ch.centers.forEach((c) => tempDefinedCenters.add(c));
+    } else if (n2 && !n1 && t1) {
+      ephemeralChannels.push({
+        channel: ch,
+        natalGate: g2,
+        transitGate: g1,
+        transitPlanets: transitGatePlanets.get(g1) ?? [],
+      });
+      ch.centers.forEach((c) => tempDefinedCenters.add(c));
+    } else if (!n1 && !n2 && t1 && t2) {
+      transitOnlyChannels.push(ch);
+      ch.centers.forEach((c) => tempDefinedCenters.add(c));
+    }
+  }
+
+  const newlyDefinedCenters = Array.from(tempDefinedCenters).filter((c) => !natalCenterSet.has(c));
+  const sunTransit = transitActivations[0];
+  const dateText = targetDate.toISOString().slice(0, 10);
+
+  let dailyTheme = `今日流日太陽行經第 ${sunTransit.gate}.${sunTransit.line} 閘門，整體氛圍平穩，適合依本命內在權威穩步推進。`;
+  if (ephemeralChannels.length > 0) {
+    const top = ephemeralChannels[0];
+    dailyTheme = `今日流日（${top.transitPlanets.join("／")}）精準接通你的第 ${top.natalGate} 懸掛閘門，暫時啟動「${top.channel.id} ${top.channel.name}」— ${top.channel.theme}。`;
+  } else if (transitOnlyChannels.length > 0) {
+    dailyTheme = `今日天象自成「${transitOnlyChannels[0].id} ${transitOnlyChannels[0].name}」集體氛圍，可借勢觀察周遭動向，切忌被外界節奏帶偏。`;
+  }
+
+  return {
+    dateText,
+    transitActivations,
+    ephemeralChannels,
+    transitOnlyChannels,
+    newlyDefinedCenters,
+    dailyTheme,
+  };
+}
+
+/**
+ * Compute Human Design Connection / Composite Chart (雙人人類圖合圖：電磁／妥協／主導／陪伴)
+ */
+export function calculateHumanDesignConnection(
+  chartA: HumanDesignResult,
+  chartB: HumanDesignResult,
+): HDConnectionResult {
+  const gatesA = new Set<number>([
+    ...chartA.personality.map((a) => a.gate),
+    ...chartA.design.map((a) => a.gate),
+  ]);
+  const gatesB = new Set<number>([
+    ...chartB.personality.map((a) => a.gate),
+    ...chartB.design.map((a) => a.gate),
+  ]);
+
+  const channels: HDConnectionChannelItem[] = [];
+  const counts: Record<HDConnectionDynamic, number> = {
+    電磁吸引: 0,
+    妥協張力: 0,
+    主導引領: 0,
+    陪伴共鳴: 0,
+  };
+  const compositeCenterSet = new Set<HDCenterKey>([
+    ...chartA.definedCenters,
+    ...chartB.definedCenters,
+  ]);
+
+  for (const ch of ALL_CHANNELS) {
+    const [g1, g2] = ch.gates;
+    const a1 = gatesA.has(g1);
+    const a2 = gatesA.has(g2);
+    const b1 = gatesB.has(g1);
+    const b2 = gatesB.has(g2);
+    const aFull = a1 && a2;
+    const bFull = b1 && b2;
+    const aHalf = (a1 || a2) && !aFull;
+    const bHalf = (b1 || b2) && !bFull;
+
+    if (aFull && bFull) {
+      counts["陪伴共鳴"]++;
+      channels.push({
+        channel: ch,
+        dynamic: "陪伴共鳴",
+        ownerNote: "雙方皆完整擁有此通道",
+        plainAdvice: `兩人在「${ch.name}」上頻率高度同步，極容易互相理解並肩作戰。`,
+      });
+    } else if (aFull && bHalf) {
+      counts["妥協張力"]++;
+      channels.push({
+        channel: ch,
+        dynamic: "妥協張力",
+        ownerNote: "甲方完整通道 × 乙方單閘門",
+        plainAdvice: `在「${ch.name}」議題上多由甲方主導節奏，乙方宜覺察不必壓抑自身觀點。`,
+      });
+    } else if (bFull && aHalf) {
+      counts["妥協張力"]++;
+      channels.push({
+        channel: ch,
+        dynamic: "妥協張力",
+        ownerNote: "乙方完整通道 × 甲方單閘門",
+        plainAdvice: `在「${ch.name}」議題上多由乙方定調，雙方提前講明邊界可化解無形拉鋸。`,
+      });
+    } else if (aFull && !b1 && !b2) {
+      counts["主導引領"]++;
+      channels.push({
+        channel: ch,
+        dynamic: "主導引領",
+        ownerNote: "甲方完整通道（乙方未啟動）",
+        plainAdvice: `甲方自然在此領域為乙方帶來穩定影響力，適合分工由甲方負責「${ch.name}」相關決策。`,
+      });
+    } else if (bFull && !a1 && !a2) {
+      counts["主導引領"]++;
+      channels.push({
+        channel: ch,
+        dynamic: "主導引領",
+        ownerNote: "乙方完整通道（甲方未啟動）",
+        plainAdvice: `乙方自然在此領域引領節奏，尊重對方專長能讓合作省力許多。`,
+      });
+    } else if ((a1 && !a2 && b2 && !b1) || (a2 && !a1 && b1 && !b2)) {
+      counts["電磁吸引"]++;
+      ch.centers.forEach((c) => compositeCenterSet.add(c));
+      channels.push({
+        channel: ch,
+        dynamic: "電磁吸引",
+        ownerNote: `甲方第 ${a1 ? g1 : g2} 閘門 × 乙方第 ${b1 ? g1 : g2} 閘門互補接通`,
+        plainAdvice: `強烈火花與互補化學反應！兩人一相遇就共同點亮「${ch.name}」（${ch.theme}）。`,
+      });
+    }
+  }
+
+  const allCenters: HDCenterKey[] = [
+    "head", "ajna", "throat", "g", "heart", "sacral", "solarPlexus", "spleen", "root",
+  ];
+  const compositeDefinedCenters = allCenters.filter((c) => compositeCenterSet.has(c));
+  const compositeUndefinedCenters = allCenters.filter((c) => !compositeCenterSet.has(c));
+  const d = compositeDefinedCenters.length;
+  const u = 9 - d;
+
+  const formulaMap: Record<string, [string, string]> = {
+    "9-0": ["9-0 無處可逃", "兩人合體即填滿全部 9 個能量中心，自成完整小宇宙，極具凝聚力但須刻意保留各自獨處與向外交流空間。"],
+    "8-1": ["8-1 一起玩樂", "高度默契且僅留 1 個開放中心作為共同探索窗口，非常適合長期伴侶與核心創業搭檔。"],
+    "7-2": ["7-2 留點空間", "穩定與彈性兼備，擁有 2 個呼吸窗口，只要各自保留獨立社交與興趣即可長久保鮮。"],
+    "6-3": ["6-3 各自精彩", "開放空間充足，相處輕鬆自在不壓迫，需要共同約定核心目標來維持黏著度。"],
+  };
+  const [definitionFormula, formulaExplain] = formulaMap[`${d}-${u}`] ?? [
+    `${d}-${u} 高度自由`,
+    "雙方保有大量開放彈性，適合各自獨立發展、在特定主題上彼此啟發。",
+  ];
+
+  const summaryVerdict =
+    counts["電磁吸引"] >= 2
+      ? `雙人合圖呈現「${definitionFormula}」，激發 ${counts["電磁吸引"]} 條電磁吸引通道，互動火花與互補動能極強${counts["妥協張力"] > 0 ? `；留意 ${counts["妥協張力"]} 條妥協通道的溝通邊界即可長久雙贏` : ""}。`
+      : counts["陪伴共鳴"] >= 2
+      ? `雙人合圖呈現「${definitionFormula}」，共有 ${counts["陪伴共鳴"]} 條陪伴共鳴通道，彼此步調高度一致、相處安心省力。`
+      : `雙人合圖呈現「${definitionFormula}」（電磁 ${counts["電磁吸引"]} · 陪伴 ${counts["陪伴共鳴"]} · 主導 ${counts["主導引領"]} · 妥協 ${counts["妥協張力"]}），善用各自優勢中心分工最能發揮 1+1>2 效應。`;
+
+  return {
+    compositeDefinedCenters,
+    compositeUndefinedCenters,
+    definitionFormula,
+    formulaExplain,
+    channels,
+    counts,
+    summaryVerdict,
   };
 }

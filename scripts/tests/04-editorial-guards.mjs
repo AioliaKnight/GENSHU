@@ -546,4 +546,23 @@ export async function run(ctx) {
       assert.ok(!(r.epigraphicNote || "").includes("U+16"), `${r.id} epigraphicNote must not expose raw Unicode codepoints`);
     }
   });
+
+  await test("Modular Pillar Sub-Components Editorial & CIS Purity Guard", () => {
+    const driftRe = /\b(bg|text|border)-(emerald|amber|rose|violet|sky|slate)-[0-9]{2,3}\b/;
+    const emojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}]/u;
+    const devJargonRe = /\b(v9\.[0-9]+|astronomy-engine|lunar-typescript|iztro)\b/i;
+
+    for (const modFile of [
+      "src/components/panels/hd/HumanDesignTransitCard.tsx",
+      "src/components/panels/qimen/DaLiuRenOracleSection.tsx",
+      "src/components/panels/astro/AstroPatternsAndProfectionCard.tsx",
+      "src/components/panels/compat/VedicAndHdCompatSection.tsx",
+    ]) {
+      assert.ok(fs.existsSync(modFile), `${modFile} must exist`);
+      const src = fs.readFileSync(modFile, "utf-8");
+      assert.equal(driftRe.test(src), false, `${modFile} must use semantic CIS pigment tokens`);
+      assert.equal(emojiRe.test(src), false, `${modFile} must contain zero pictorial emojis`);
+      assert.equal(devJargonRe.test(src), false, `${modFile} must not expose internal versions or library jargon`);
+    }
+  });
 }

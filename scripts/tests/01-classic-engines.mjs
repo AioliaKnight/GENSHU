@@ -1414,4 +1414,116 @@ export async function run(ctx) {
       assert.ok(["旺", "相", "休", "囚", "死"].includes(m.guaQiState));
     }
   });
+
+  await test("68. Human Design 36-Channel Circuit/Type Enrichment, Live Transits & 4-Type Connection Chart", async () => {
+    const { HD_CHANNELS_36 } = await import("@/lib/data/humanDesignChannelsDB");
+    const {
+      calculateHumanDesign,
+      calculateHumanDesignTransits,
+      calculateHumanDesignConnection,
+    } = await import("@/lib/engines/humanDesignEngine");
+
+    assert.equal(HD_CHANNELS_36.length, 36, "Must contain all 36 Human Design channels");
+    for (const ch of HD_CHANNELS_36) {
+      assert.ok(ch.circuit && ch.circuit.length > 0, `Channel ${ch.id} must define circuit`);
+      assert.ok(
+        ["顯示型", "生產型", "投射型"].includes(ch.channelType),
+        `Channel ${ch.id} must define valid channelType`
+      );
+      assert.ok(ch.keynote && ch.keynote.length >= 2, `Channel ${ch.id} must define keynote`);
+    }
+
+    const chartA = calculateHumanDesign({
+      name: "HD甲",
+      date: "1990-05-15",
+      time: "10:30",
+      gender: "male",
+      city: "台北",
+      longitude: 121.56,
+      latitude: 25.03,
+      timezoneOffset: 8,
+    });
+    const chartB = calculateHumanDesign({
+      name: "HD乙",
+      date: "1992-11-22",
+      time: "18:15",
+      gender: "female",
+      city: "台北",
+      longitude: 121.56,
+      latitude: 25.03,
+      timezoneOffset: 8,
+    });
+
+    const transit = calculateHumanDesignTransits(chartA, new Date("2026-06-15T12:00:00Z"));
+    assert.equal(transit.transitActivations.length, 13, "Live transit must compute all 13 planetary activations");
+    assert.ok(Array.isArray(transit.ephemeralChannels), "Live transit must return ephemeralChannels array");
+
+    const conn = calculateHumanDesignConnection(chartA, chartB);
+    assert.ok(conn.definitionFormula.includes("-"), "Connection chart must produce X-Y center formula");
+    assert.ok(conn.summaryVerdict.length > 10, "Connection chart must produce summaryVerdict");
+    assert.equal(
+      conn.compositeDefinedCenters.length + conn.compositeUndefinedCenters.length,
+      9,
+      "Composite defined + undefined centers must sum to 9"
+    );
+  });
+
+  await test("69. Qimen YongShen Inquiry Navigator & DaLiuRen Live Oracle Integration", async () => {
+    const { calculateLiveQimenBoard, analyzeQimenInquiry } = await import("@/lib/engines/qimenLiveEngine");
+    const { castDaLiuRenOracle } = await import("@/lib/data/daliurenCanonDB");
+
+    const testDate = new Date(2026, 5, 15, 10, 30, 0);
+    const board = calculateLiveQimenBoard(testDate);
+    for (const topic of ["general", "wealth", "career", "love", "contract", "travel"]) {
+      const focus = analyzeQimenInquiry(board, topic);
+      assert.ok(focus.primaryPalaceNum >= 1 && focus.primaryPalaceNum <= 9, `Topic ${topic} must locate valid palace`);
+      assert.ok(focus.verdict.length > 15, `Topic ${topic} must produce detailed verdict`);
+    }
+
+    const dlr = castDaLiuRenOracle("近期合作專案能否順成", testDate);
+    assert.equal(dlr.transmissions.length, 3, "DaLiuRen oracle must produce 3 transmissions");
+    assert.ok(dlr.monthGeneral.length > 0 && dlr.method.name.length > 0);
+  });
+
+  await test("70. Vedic Classical Yogas, 36-Point Ashtakoota Guna Milan & Western Aspect Patterns / Annual Profections", async () => {
+    const { calculateNatalChart } = await import("@/lib/engines/natalChartEngine");
+    const {
+      detectVedicYogas,
+      computeSiderealMoonLongitude,
+      calculateAshtakootaGunaMilan,
+    } = await import("@/lib/engines/vedicYogaAndCompatEngine");
+    const {
+      detectChartAspectPatterns,
+      calculateAnnualProfection,
+    } = await import("@/lib/engines/astroPatternsEngine");
+
+    const natal = calculateNatalChart({
+      name: "星盤測試",
+      date: "1990-05-15",
+      time: "10:30",
+      gender: "male",
+      city: "台北",
+      longitude: 121.56,
+      latitude: 25.03,
+      timezoneOffset: 8,
+    });
+    const yogas = detectVedicYogas(natal);
+    assert.ok(yogas.siderealLagnaSign.length >= 2 && yogas.siderealMoonSign.length >= 2);
+    assert.ok(Array.isArray(yogas.yogas));
+
+    const lonA = computeSiderealMoonLongitude("1990-05-15", "10:30");
+    const lonB = computeSiderealMoonLongitude("1992-11-22", "18:15");
+    const milan = calculateAshtakootaGunaMilan(lonA, lonB);
+    assert.equal(milan.maxScore, 36);
+    assert.equal(milan.kootas.length, 8, "Ashtakoota must evaluate all 8 Kootas");
+    assert.ok(milan.totalScore >= 0 && milan.totalScore <= 36);
+
+    const patterns = detectChartAspectPatterns(natal.planets, natal.aspects);
+    assert.ok(Array.isArray(patterns));
+
+    const prof = calculateAnnualProfection("1990-05-15", natal.ascendantSign, 2026);
+    assert.equal(prof.timeline.length, 5, "Annual profection must provide 5-year rolling timeline");
+    assert.equal(prof.current.year, 2026);
+    assert.ok(prof.current.house >= 1 && prof.current.house <= 12);
+  });
 }

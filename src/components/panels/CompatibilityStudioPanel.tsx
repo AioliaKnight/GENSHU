@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { VedicAndHdCompatSection } from "@/components/panels/compat/VedicAndHdCompatSection";
 import type {
   BirthInput,
   CompatibilityLensId,
@@ -1000,6 +1001,17 @@ export function CompatibilityStudioPanel({
               </div>
             )}
           </div>
+
+          {/* Vedic 36-Point Ashtakoota Guna Milan & Human Design Connection Chart */}
+          {data.humanDesign && (
+            <VedicAndHdCompatSection
+              primaryInput={primaryInput}
+              primaryHd={data.humanDesign}
+              partnerDate={partnerDate}
+              partnerTime={partnerTime}
+              partnerGender={partnerGender}
+            />
+          )}
         </div>
       )}
     </div>

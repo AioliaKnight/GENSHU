@@ -8,6 +8,7 @@ import { analyzeHumanDesignStructure } from "@/lib/data/humanDesignBridgingDB";
 import { lookupGeneKey } from "@/lib/data/geneKeys64DB";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
+import { HumanDesignTransitCard } from "@/components/panels/hd/HumanDesignTransitCard";
 import { MotionStaggerGrid, MotionStaggerItem } from "@/components/common/MotionPrimitives";
 import { Activity, Compass, Fingerprint, Layers, Pause, Play, Sparkles, X, Zap } from "lucide-react";
 
@@ -1265,12 +1266,26 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                           {ch.id}
                         </span>
                       </div>
-                      {dbMeta && (
-                        <div className="flex items-center gap-1.5 text-[10px]">
-                          <span className="px-1.5 py-0.2 rounded pill-indigo font-bold">
-                            {dbMeta.circuit}
-                          </span>
-                          <span className="text-[var(--text-muted)]">{dbMeta.centers}</span>
+                      {(ch.circuit || ch.channelType || dbMeta) && (
+                        <div className="flex items-center gap-1.5 flex-wrap text-[10px]">
+                          {(ch.circuit || dbMeta?.circuit) && (
+                            <span className="px-1.5 py-0.5 rounded pill-indigo font-bold">
+                              {ch.circuit || dbMeta?.circuit}
+                            </span>
+                          )}
+                          {ch.channelType && (
+                            <span className="px-1.5 py-0.5 rounded pill-gold font-bold">
+                              {ch.channelType}
+                            </span>
+                          )}
+                          {dbMeta?.centers && (
+                            <span className="text-[var(--text-muted)]">{dbMeta.centers}</span>
+                          )}
+                        </div>
+                      )}
+                      {ch.keynote && (
+                        <div className="text-[10.5px] font-medium text-[var(--text-main)]/85">
+                          核心主旨：{ch.keynote}
                         </div>
                       )}
                       <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{ch.theme}</p>
@@ -1555,6 +1570,9 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
           </div>
         </div>
       </div>
+
+      {/* Live Planetary Transits & Ephemeral Channels */}
+      <HumanDesignTransitCard hd={hd} />
     </div>
   );
 }
