@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useId, useMemo, useState } from "react";
 import type {
   BirthRuneProfile,
   DrawnRuneItem,
@@ -80,6 +80,7 @@ function CarvedRuneStone({
   size?: "sm" | "md" | "lg";
   selected?: boolean;
 }) {
+  const filterUid = useId().replace(/:/g, "");
   const isReversed = orientation === "逆位" && rune.reversible;
   const dims =
     size === "sm"
@@ -116,7 +117,7 @@ function CarvedRuneStone({
         aria-label={`${rune.nameEn} ${rune.nameZh}`}
       >
         <defs>
-          <filter id={`rune-glow-${rune.id}-${size}`} x="-20%" y="-20%" width="140%" height="140%">
+          <filter id={`rune-glow-${rune.id}-${filterUid}`} x="-20%" y="-20%" width="140%" height="140%">
             <feDropShadow dx="0" dy="1" stdDeviation="1.2" floodColor="#000000" floodOpacity="0.85" />
           </filter>
         </defs>
@@ -126,7 +127,7 @@ function CarvedRuneStone({
           strokeWidth={size === "sm" ? 4.4 : 3.8}
           strokeLinecap="square"
           strokeLinejoin="miter"
-          filter={`url(#rune-glow-${rune.id}-${size})`}
+          filter={`url(#rune-glow-${rune.id}-${filterUid})`}
         >
           {rune.svgPaths.map((d, idx) => (
             <path key={idx} d={d} />
@@ -137,6 +138,14 @@ function CarvedRuneStone({
       <span className="absolute top-1.5 left-2 text-[10px] font-mono text-[#cfc5a8]/65">
         {String(rune.index).padStart(2, "0")}
       </span>
+      {isReversed && (
+        <span
+          className="absolute top-1.5 right-1.5 text-[9px] font-bold px-1 rounded bg-[#a62c22]/85 text-[#f6eee0] leading-tight"
+          title="Merkstave 逆位（符石翻轉 180°）"
+        >
+          逆
+        </span>
+      )}
       <span className="absolute bottom-1.5 inset-x-1 text-center text-[10px] tracking-widest uppercase font-semibold text-[#cfc5a8]/85 truncate">
         {rune.nameEn}
       </span>

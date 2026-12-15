@@ -275,10 +275,10 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     hasCenterStave: true,
     segments: [
       [0, -1, 0, 1],
-      [0, -0.92, 0.64, -0.56],
-      [0.64, -0.56, 0.36, -0.26],
-      [0, 0.92, 0.64, 0.56],
-      [0.64, 0.56, 0.36, 0.26],
+      [0, -0.94, 0.38, -0.52],
+      [0.38, -0.52, 0.72, -0.94],
+      [0, 0.94, 0.38, 0.52],
+      [0.38, 0.52, 0.72, 0.94],
     ],
   },
   algiz: {
@@ -303,9 +303,9 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     isAuspiciousForTattoo: true,
     hasCenterStave: false,
     segments: [
-      [0.48, -0.94, -0.48, -0.06],
-      [-0.48, -0.06, 0.48, 0.06],
-      [0.48, 0.06, -0.48, 0.94],
+      [0.46, -0.94, -0.46, -0.22],
+      [-0.46, -0.22, 0.46, 0.22],
+      [0.46, 0.22, -0.46, 0.94],
     ],
   },
   tiwaz: {
