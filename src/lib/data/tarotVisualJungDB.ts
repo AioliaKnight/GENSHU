@@ -579,7 +579,7 @@ export const TAROT_78_VISUAL_JUNG_DB: Record<string, TarotVisualJungRecord> = {
     jungianFamily: "赤子初心 (Divine Child)",
     jungianArchetype: "火象訊使（The Curious Messenger）",
     lightExpression: "以謙遜熱情接住新消息與新領域，邊做邊學快速點燃創意火花。",
-    shadowExpression: "只說不做、耐心不足，或還沒搞懂基本功就急著夸夸其談。",
+    shadowExpression: "只說不做、耐心不足，或還沒搞懂基本功就急著誇誇其談。",
     journalPrompt: "最近傳來哪個讓你產生好奇的新訊號，值得你用新手心態先做一次小嘗試？",
   },
   "wands-12": {
@@ -1063,7 +1063,7 @@ export const TAROT_78_VISUAL_JUNG_DB: Record<string, TarotVisualJungRecord> = {
     jungianFamily: "智者導師 (Wise Old Man)",
     jungianArchetype: "清明洞察女王（The Lucid Truth-Teller）",
     lightExpression: "一語道破問題本質、畫清公私邊界，以高度專業與真誠直接贏得尊重。",
-    shadowExpression: "因曾受過傷而筑起冰冷高牆，顯得過度嚴苛、諷刺或抗拒柔情互動。",
+    shadowExpression: "因曾受過傷而築起冰冷高牆，顯得過度嚴苛、諷刺或抗拒柔情互動。",
     journalPrompt: "如果用最客觀、不帶情緒濾鏡的專業視角審視現況，哪個界線現在就該說清楚？",
   },
   "swords-14": {

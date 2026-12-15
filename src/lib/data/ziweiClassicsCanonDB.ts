@@ -511,7 +511,7 @@ export function matchZiWeiClassicalVerses(palaces: ZiWeiPalaceView[]): {
     return entry.requiredMainStars.every((s) => sanfangSet.has(s));
   });
 
-  // Sort auspicious贵/富/才 first, then cautions, capped neatly for UI clarity
+  // Sort auspicious 貴/富/才 first, then cautions, capped neatly for UI clarity
   const order: Record<ZiWeiCanonCategory, number> = {
     定貴局: 0,
     定富局: 1,
