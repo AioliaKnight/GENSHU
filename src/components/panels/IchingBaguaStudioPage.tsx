@@ -690,6 +690,19 @@ export function IchingBaguaStudioPage({
             sixLineInputOrder={sixLineInputOrder}
             setSixLineInputOrder={setSixLineInputOrder}
             parsedTextSixLines={parsedTextSixLines}
+            arrangement={arrangement}
+            setArrangement={setArrangement}
+            activeHex={activeHex}
+            onCompassSetUpper={(key) => {
+              handleSetUpperTrigram(key);
+              setSelectedTrigram(key);
+            }}
+            onCompassSetLower={(key) => {
+              handleSetLowerTrigram(key);
+              setSelectedTrigram(key);
+            }}
+            onCompassSwap={handleSwapUpperLower}
+            onOpenFullCompassTab={() => setActiveTab("bagua")}
             onOpenCoinModal={(tab) => {
               setCoinModalTab(tab);
               setCoinModalOpen(true);
@@ -706,7 +719,9 @@ export function IchingBaguaStudioPage({
             <IchingHexagramMatrix
               filteredHexagrams={filteredHexagrams}
               matchedYaoByKingWen={matchedYaoByKingWen}
-              activeKingWen={activeHex.kingWen}
+              activeHex={activeHex}
+              palaceFilter={palaceFilter}
+              setPalaceFilter={setPalaceFilter}
               matrixOrder={matrixOrder}
               setMatrixOrder={setMatrixOrder}
               onSelectKingWen={(kw) => {

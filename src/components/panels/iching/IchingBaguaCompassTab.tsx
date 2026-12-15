@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import {
   EIGHT_TRIGRAMS_DB,
+  getHexagramByTrigrams,
   TRIGRAM_BY_KEY,
   type BaguaKey,
   type BaguaTrigramEntry,
@@ -28,6 +29,7 @@ import {
   BookOpen,
   ChevronDown,
   Compass,
+  Eye,
   Layers,
   Maximize2,
   ScrollText,
@@ -38,6 +40,9 @@ const TONE_BADGE: Record<"jade" | "gold" | "cinnabar", string> = {
   gold: "pill-gold",
   cinnabar: "pill-cinnabar",
 };
+
+type CompassTapTarget = "upper" | "lower" | "inspect";
+type TrigramInspectorTab = "core" | "shuogua" | "derived";
 
 export interface IchingBaguaCompassTabProps {
   arrangement: BaguaArrangement;
@@ -74,7 +79,10 @@ export function IchingBaguaCompassTab({
   onOpenHexagramModal,
   onJumpToHexagramArchive,
 }: IchingBaguaCompassTabProps) {
-  const [showMobileCanon, setShowMobileCanon] = useState(false);
+  const [tapTarget, setTapTarget] = useState<CompassTapTarget>("upper");
+  const [inspectorTab, setInspectorTab] = useState<TrigramInspectorTab>("core");
+  const [derivedPosition, setDerivedPosition] = useState<"upper" | "lower">("upper");
+  const [showArrangementCanon, setShowArrangementCanon] = useState(false);
 
   const shuoGua = getTrigramShuoGuaProfile(selectedTrigram);
   const arrangementCanon = SHUOGUA_ARRANGEMENT_CANON[arrangement];
@@ -85,31 +93,103 @@ export function IchingBaguaCompassTab({
     lowerEntry.element
   );
 
+  // 8 hexagrams sharing the currently inspected trigram as either Upper or Lower
+  const derivedHexagrams = useMemo(() => {
+    return EIGHT_TRIGRAMS_DB.map((other) => {
+      const hex =
+        derivedPosition === "upper"
+          ? getHexagramByTrigrams(selectedTrigram, other.key)
+          : getHexagramByTrigrams(other.key, selectedTrigram);
+      return { other, hex };
+    });
+  }, [selectedTrigram, derivedPosition]);
+
+  // Direct 2-tap composition right on the Compass or 8-trigram thumb strip
+  const handleCompassPick = (key: BaguaKey) => {
+    setSelectedTrigram(key);
+    if (tapTarget === "upper") {
+      setUpperTrigram(key);
+      // Auto-advance to lower slot so user composes any 64 hexagram in 2 smooth taps
+      setTapTarget("lower");
+    } else if (tapTarget === "lower") {
+      setLowerTrigram(key);
+      setTapTarget("upper");
+    }
+  };
+
+  const handleSelectDerivedHex = (hex: HexagramClassicEntry) => {
+    setUpperTrigram(hex.upperTrigram);
+    setLowerTrigram(hex.lowerTrigram);
+  };
+
   return (
     <div className="space-y-4 animate-tab-enter">
-      {/* Compact Unified Sync Ribbon (Clean single-strip feel on mobile) */}
-      <div className="surface-card rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        <div className="flex items-center gap-2 min-w-0 flex-wrap">
-          <span className="pill-gold text-[10px] px-2 py-0.5 font-bold shrink-0">
-            同步本卦
-          </span>
-          <span className="font-serif-editorial font-bold text-sm sm:text-[15px] text-[var(--text-main)] truncate">
-            {combinedHex.unicode} #{String(combinedHex.kingWen).padStart(2, "0")}{" "}
-            {combinedHex.name}
-          </span>
-          <span className="text-[11px] text-[var(--text-muted)] shrink-0">
-            上{upperEntry.key}下{lowerEntry.key}
-          </span>
-        </div>
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      {/* Interactive 2-Slot Hexagram Formula Bar (Tap slot to arm -> tap Compass to compose) */}
+      <div className="surface-card rounded-xl p-3 sm:p-3.5 border border-[var(--border-subtle)] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+          <button
+            type="button"
+            onClick={() => {
+              setTapTarget("upper");
+              setSelectedTrigram(upperTrigram);
+            }}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer transition-all ${
+              tapTarget === "upper"
+                ? "bg-[var(--accent-gold-bg)] border-[var(--accent-gold)] text-[var(--text-main)] ring-1 ring-[var(--accent-gold)]/40"
+                : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]"
+            }`}
+          >
+            <span className="text-[10px] font-semibold tone-gold">上卦</span>
+            <span className="text-sm tone-gold">{upperEntry.unicode}</span>
+            <span>
+              {upperEntry.key}・{upperEntry.nature}
+            </span>
+          </button>
+
           <button
             type="button"
             onClick={onSwapUpperLower}
-            className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11px] font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
+            className="p-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] tone-gold cursor-pointer transition-colors"
+            title="上下卦互換"
+            aria-label="上下卦互換"
           >
-            <ArrowLeftRight className="w-3 h-3 tone-gold" />
-            上下互換
+            <ArrowLeftRight className="w-3.5 h-3.5" />
           </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setTapTarget("lower");
+              setSelectedTrigram(lowerTrigram);
+            }}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer transition-all ${
+              tapTarget === "lower"
+                ? "bg-[var(--accent-jade-bg)] border-[var(--accent-jade)] text-[var(--text-main)] ring-1 ring-[var(--accent-jade)]/40"
+                : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-jade)]"
+            }`}
+          >
+            <span className="text-[10px] font-semibold tone-jade">下卦</span>
+            <span className="text-sm tone-jade">{lowerEntry.unicode}</span>
+            <span>
+              {lowerEntry.key}・{lowerEntry.nature}
+            </span>
+          </button>
+
+          <span className="text-[var(--text-muted)] text-xs font-mono px-0.5">=</span>
+
+          <button
+            type="button"
+            onClick={() => onJumpToHexagramArchive(combinedHex.kingWen)}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--accent-cinnabar-bg)] border border-[var(--accent-cinnabar)]/60 hover:border-[var(--accent-cinnabar)] text-xs font-serif-editorial font-bold text-[var(--text-main)] cursor-pointer transition-colors"
+          >
+            <span className="text-base tone-gold leading-none">{combinedHex.unicode}</span>
+            <span>
+              #{String(combinedHex.kingWen).padStart(2, "0")} {combinedHex.name}
+            </span>
+          </button>
+        </div>
+
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           <button
             type="button"
             onClick={() => onOpenShuoGuaModal(selectedTrigram)}
@@ -124,20 +204,21 @@ export function IchingBaguaCompassTab({
             className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg btn-imperial text-[11px] font-bold cursor-pointer"
           >
             <BookOpen className="w-3 h-3" />
-            64 卦全典
+            進入 64 卦全典
             <ArrowRight className="w-3 h-3" />
           </button>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
-        {/* Left Column: Dual-Mode Bagua Compass + 1-Thumb 8-Trigram Quick Picker */}
+        {/* Left Column: Direct-Action Bagua Compass + Target Mode + 1-Thumb 8-Trigram Strip */}
         <div className="lg:col-span-5 space-y-3.5">
           <div className="surface-card rounded-xl p-3.5 sm:p-5 border border-[var(--border-subtle)] flex flex-col items-center space-y-3">
+            {/* Compass Header: Arrangement Switch */}
             <div className="w-full flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]/70">
               <span className="text-xs font-bold text-[var(--text-main)] flex items-center gap-1.5">
                 <Compass className="w-3.5 h-3.5 tone-gold" />
-                古典上南下北羅盤
+                先後天八卦羅盤
               </span>
               <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-[11px]">
                 <button
@@ -165,18 +246,55 @@ export function IchingBaguaCompassTab({
               </div>
             </div>
 
-            <div className="w-full max-w-[300px] sm:max-w-[380px] mx-auto">
+            {/* Crystal-Clear Tap Intent Selector: Tap Compass Directly Sets Upper / Lower / Inspect */}
+            <div className="w-full flex items-center justify-between gap-2 bg-[var(--bg-elevated)]/70 rounded-xl p-1.5 border border-[var(--border-subtle)]/70">
+              <span className="text-[10.5px] font-semibold text-[var(--text-muted)] pl-1.5 shrink-0">
+                點擊羅盤：
+              </span>
+              <div className="grid grid-cols-3 gap-1 flex-1">
+                {(
+                  [
+                    { key: "upper" as const, label: "設上卦", activeCls: "btn-imperial" },
+                    {
+                      key: "lower" as const,
+                      label: "設下卦",
+                      activeCls: "pill-jade border border-[var(--accent-jade)]",
+                    },
+                    {
+                      key: "inspect" as const,
+                      label: "只看單卦",
+                      activeCls: "bg-[var(--accent-cinnabar-bg)] tone-cinnabar border border-[var(--accent-cinnabar)]",
+                    },
+                  ] as const
+                ).map((m) => (
+                  <button
+                    key={m.key}
+                    type="button"
+                    onClick={() => setTapTarget(m.key)}
+                    className={`py-1.5 px-2 rounded-lg text-[11px] font-bold cursor-pointer transition-colors text-center ${
+                      tapTarget === m.key
+                        ? m.activeCls
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="w-full max-w-[300px] sm:max-w-[360px] mx-auto">
               <BaguaCompassSvg
                 arrangement={arrangement}
                 selectedTrigram={selectedTrigram}
-                onSelectTrigram={setSelectedTrigram}
+                onSelectTrigram={handleCompassPick}
                 highlightUpper={upperTrigram}
                 highlightLower={lowerTrigram}
               />
             </div>
 
-            {/* 1-Thumb 8-Trigram Quick Selector (Eliminates precision SVG wedge tapping on mobile) */}
-            <div className="w-full grid grid-cols-4 sm:grid-cols-8 gap-1.5 pt-0.5">
+            {/* 1-Thumb 8-Trigram Quick Strip (Mirrors exact same tapTarget action) */}
+            <div className="w-full grid grid-cols-4 sm:grid-cols-8 gap-1.5">
               {EIGHT_TRIGRAMS_DB.map((t) => {
                 const isSel = selectedTrigram === t.key;
                 const isUp = upperTrigram === t.key;
@@ -185,8 +303,8 @@ export function IchingBaguaCompassTab({
                   <button
                     key={`quick-tri-${t.key}`}
                     type="button"
-                    onClick={() => setSelectedTrigram(t.key)}
-                    className={`relative min-h-[38px] rounded-lg border text-[11.5px] font-bold flex items-center justify-center gap-0.5 cursor-pointer transition-colors ${
+                    onClick={() => handleCompassPick(t.key)}
+                    className={`relative min-h-[38px] rounded-lg border text-[11.5px] font-bold flex items-center justify-center gap-0.5 cursor-pointer transition-colors active:scale-[0.97] ${
                       isSel
                         ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)] tone-cinnabar"
                         : "surface-elevated border-[var(--border-subtle)]/70 text-[var(--text-main)] hover:border-[var(--accent-gold)]"
@@ -212,412 +330,377 @@ export function IchingBaguaCompassTab({
               })}
             </div>
 
-            {/* Instant Above-the-Fold Mobile Feedback Strip (lg:hidden) */}
-            <div className="w-full lg:hidden surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] flex items-center justify-between gap-2">
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5 text-xs font-serif-editorial font-bold text-[var(--text-main)]">
-                  <span className="tone-gold text-base">{selectedTrigramEntry.unicode}</span>
-                  <span>
-                    {selectedTrigramEntry.key}・{selectedTrigramEntry.nature}
-                  </span>
-                  <span className="text-[10.5px] font-sans font-normal text-[var(--text-muted)]">
-                    （
-                    {arrangement === "xiantian"
-                      ? `先天${selectedTrigramEntry.xiantianDir}`
-                      : `後天${selectedTrigramEntry.houtianDir}`}
-                    ）
-                  </span>
-                </div>
-                <div className="text-[11px] text-[var(--text-secondary)] truncate mt-0.5">
-                  {shuoGua.virtueCanon} {selectedTrigramEntry.plainGuide}
-                </div>
-              </div>
-              <div className="flex items-center gap-1 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setUpperTrigram(selectedTrigram)}
-                  className={`px-2 py-1.5 rounded-lg text-[10.5px] font-bold cursor-pointer ${
-                    upperTrigram === selectedTrigram
-                      ? "btn-imperial"
-                      : "surface-card border border-[var(--border-strong)] text-[var(--text-main)]"
-                  }`}
-                >
-                  設上卦
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLowerTrigram(selectedTrigram)}
-                  className={`px-2 py-1.5 rounded-lg text-[10.5px] font-bold cursor-pointer ${
-                    lowerTrigram === selectedTrigram
-                      ? "pill-jade border border-[var(--accent-jade)]"
-                      : "surface-card border border-[var(--border-strong)] text-[var(--text-main)]"
-                  }`}
-                >
-                  設下卦
-                </button>
-              </div>
-            </div>
-
-            {/* Mobile Accordion Trigger for Arrangement Canon (Always visible on desktop lg+) */}
+            {/* Collapsible Arrangement Canon (Keeps above-the-fold tight on mobile & desktop) */}
             <button
               type="button"
-              onClick={() => setShowMobileCanon((v) => !v)}
-              className="w-full lg:hidden flex items-center justify-between px-3 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[11px] font-semibold text-[var(--text-secondary)] cursor-pointer"
+              onClick={() => setShowArrangementCanon((v) => !v)}
+              className="w-full flex items-center justify-between px-3 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[11px] font-semibold text-[var(--text-secondary)] hover:border-[var(--accent-gold)] cursor-pointer transition-colors"
             >
-              <span className="tone-gold">{arrangementCanon.chapterTitle}</span>
+              <span className="tone-gold truncate">{arrangementCanon.chapterTitle}</span>
               <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform ${showMobileCanon ? "rotate-180" : ""}`}
+                className={`w-3.5 h-3.5 shrink-0 transition-transform ${
+                  showArrangementCanon ? "rotate-180" : ""
+                }`}
               />
             </button>
 
-            <div
-              className={`w-full editorial-callout callout-gold px-3.5 py-3 space-y-1.5 text-left ${
-                showMobileCanon ? "block" : "hidden lg:block"
-              }`}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[10.5px] font-bold tracking-[0.06em] tone-gold">
-                  {arrangementCanon.chapterTitle}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onOpenShuoGuaModal(selectedTrigram)}
-                  className="text-[10.5px] font-semibold tone-cinnabar hover:underline cursor-pointer shrink-0"
-                >
-                  展開全文 →
-                </button>
+            {showArrangementCanon && (
+              <div className="w-full editorial-callout callout-gold px-3.5 py-3 space-y-1.5 text-left">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10.5px] font-bold tracking-[0.06em] tone-gold">
+                    {arrangementCanon.chapterTitle}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onOpenShuoGuaModal(selectedTrigram)}
+                    className="text-[10.5px] font-semibold tone-cinnabar hover:underline cursor-pointer shrink-0"
+                  >
+                    展開全文 →
+                  </button>
+                </div>
+                <p className="font-serif-editorial text-[13px] text-[var(--text-main)] leading-[1.85] tracking-[0.02em]">
+                  {arrangementCanon.verse}
+                </p>
+                <p className="text-[11.5px] text-[var(--text-secondary)] leading-[1.72] pt-1 border-t border-[var(--border-subtle)]/60">
+                  {arrangementCanon.plainNote}
+                </p>
               </div>
-              <p className="font-serif-editorial text-[13px] text-[var(--text-main)] leading-[1.85] tracking-[0.02em]">
-                {arrangementCanon.verse}
-              </p>
-              <p className="text-[11.5px] text-[var(--text-secondary)] leading-[1.72] pt-1 border-t border-[var(--border-subtle)]/60">
-                {arrangementCanon.plainNote}
-              </p>
-            </div>
+            )}
           </div>
         </div>
 
-        {/* Right Column: Synced Trigram ShuoGua Deep Inspector + Upper×Lower Hexagram Combiner */}
+        {/* Right Column: Result First (Live Combined Hexagram Card) -> Tabbed Trigram ShuoGua Inspector */}
         <div className="lg:col-span-7 space-y-4">
-          {/* Card 1: Selected Trigram Complete ShuoGua Inspector (SSOT from ichingTenWingsDB) */}
-          <div className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
+          {/* Card 1 (TOP PRIORITY): Live Combined 64-Hexagram Result Card */}
+          <div className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)]/70">
-              <span className="text-[11px] font-bold tone-gold">
-                單卦《說卦傳》原典與廣象全解
-              </span>
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => onOpenShuoGuaModal(selectedTrigram)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-[10.5px] font-semibold cursor-pointer"
+              <div className="section-kicker tone-gold">
+                <Layers className="w-3.5 h-3.5" />
+                即時合成重卦・上{upperEntry.key}下{lowerEntry.key}
+              </div>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span
+                  className={`text-[10.5px] px-2 py-0.5 rounded-full font-bold ${TONE_BADGE[elInteraction.tone]}`}
                 >
-                  <ScrollText className="w-3 h-3 tone-gold" />
-                  說卦十一章
-                </button>
-                <button
-                  type="button"
-                  onClick={onOpenTrigramModal}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-[10.5px] font-semibold cursor-pointer"
-                >
-                  <Maximize2 className="w-3 h-3 tone-gold" />
-                  本宮八卦
-                </button>
+                  {elInteraction.relationLabel}
+                </span>
+                <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                  {combinedHex.palace}宮 · {combinedHex.section}
+                </span>
               </div>
             </div>
 
-            {/* Identity Header */}
-            <div className="flex items-start justify-between gap-3 flex-wrap">
+            <div className="flex items-start gap-3.5">
+              <div className="flex flex-col items-center gap-1.5 shrink-0 pt-0.5">
+                <span className="text-3xl sm:text-4xl leading-none tone-gold">
+                  {combinedHex.unicode}
+                </span>
+                <HexagramLinesVisual binary={combinedHex.binary} compact />
+              </div>
+              <div className="min-w-0 space-y-1.5 flex-1">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h3 className="font-serif-editorial font-bold text-lg sm:text-xl text-[var(--text-main)]">
+                    第 {combinedHex.kingWen} 卦・{combinedHex.name}
+                  </h3>
+                  <span
+                    className={`text-[10.5px] px-2 py-0.5 rounded-full font-bold ${TENDENCY_PILL[combinedHex.fortuneTendency]}`}
+                  >
+                    {combinedHex.fortuneTendency}
+                  </span>
+                </div>
+                <div className="font-serif-editorial text-[13.5px] tone-gold font-semibold tracking-[0.02em]">
+                  卦辭：{combinedHex.guaCi}
+                </div>
+                <div className="font-serif-editorial text-[12.5px] text-[var(--text-main)] leading-relaxed">
+                  《大象》：{combinedHex.xiangZhuan}
+                </div>
+                <p className="text-[12.5px] text-[var(--text-secondary)] leading-[1.75]">
+                  {combinedHex.plainMeaning}
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-lg surface-elevated px-3 py-2 text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+              <strong className="text-[var(--text-main)]">上下卦五行互動：</strong>
+              {elInteraction.plainHint}
+            </div>
+
+            <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={onSwapUpperLower}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-[11.5px] font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
+                >
+                  <ArrowLeftRight className="w-3 h-3 tone-gold" />
+                  上下互換
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenHexagramModal(combinedHex.kingWen)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-[11.5px] font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
+                >
+                  <Maximize2 className="w-3 h-3 tone-gold" />
+                  速覽六爻
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() => onJumpToHexagramArchive(combinedHex.kingWen)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg btn-imperial text-xs font-bold cursor-pointer"
+              >
+                詳讀 384 爻辭與變爻
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          {/* Card 2: Compact 3-Tab Trigram ShuoGua Inspector (Zero 500px Wall of Text) */}
+          <div className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5">
+            {/* Selected Trigram Header */}
+            <div className="flex items-start justify-between gap-3 flex-wrap pb-2.5 border-b border-[var(--border-subtle)]/70">
               <div className="flex items-center gap-3">
-                <span className="w-12 h-12 rounded-xl surface-elevated border border-[var(--border-strong)] flex items-center justify-center text-3xl tone-gold shrink-0">
+                <span className="w-11 h-11 rounded-xl surface-elevated border border-[var(--border-strong)] flex items-center justify-center text-2xl tone-gold shrink-0">
                   {selectedTrigramEntry.unicode}
                 </span>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="font-serif-editorial font-bold text-lg text-[var(--text-main)]">
-                      {selectedTrigramEntry.key}卦・{selectedTrigramEntry.nature}
-                    </h3>
+                    <h4 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
+                      單卦檢視：{selectedTrigramEntry.key}卦・{selectedTrigramEntry.nature}
+                    </h4>
                     <span
                       className={`text-[10.5px] px-2 py-0.5 rounded-full font-bold ${EL_PILL[selectedTrigramEntry.element]}`}
                     >
-                      五行屬{selectedTrigramEntry.element}
+                      屬{selectedTrigramEntry.element}
                     </span>
                     <span className="tag-slip text-[10px] font-mono">
                       先天 {selectedTrigramEntry.xiantianNum} · 洛書{" "}
                       {selectedTrigramEntry.houtianLuoshu}
                     </span>
                   </div>
-                  <div className="text-xs text-[var(--text-muted)] mt-0.5">
+                  <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
                     {shuoGua.virtueCanon} · {shuoGua.familyCanon}
                   </div>
                 </div>
               </div>
 
-              <div className="hidden lg:flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={onOpenTrigramModal}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-[10.5px] font-semibold cursor-pointer"
+              >
+                <Eye className="w-3 h-3 tone-gold" />
+                本宮八卦
+              </button>
+            </div>
+
+            {/* Clean 3-Tab Sub-Navigation */}
+            <div className="grid grid-cols-3 gap-1 p-1 rounded-xl segmented-track text-[11.5px]">
+              {(
+                [
+                  { id: "core" as const, label: "核心象義" },
+                  { id: "shuogua" as const, label: "說卦廣象全文" },
+                  { id: "derived" as const, label: `${selectedTrigramEntry.key}卦衍生 8 卦` },
+                ] as const
+              ).map((tab) => (
                 <button
+                  key={tab.id}
                   type="button"
-                  onClick={() => setUpperTrigram(selectedTrigram)}
-                  className={`px-2.5 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors ${
-                    upperTrigram === selectedTrigram
+                  onClick={() => setInspectorTab(tab.id)}
+                  className={`py-1.5 px-2 rounded-lg font-bold cursor-pointer transition-colors truncate ${
+                    inspectorTab === tab.id
                       ? "btn-imperial"
-                      : "surface-elevated border border-[var(--border-strong)] hover:border-[var(--accent-gold)] text-[var(--text-main)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
                   }`}
                 >
-                  {upperTrigram === selectedTrigram ? "已為上卦" : "設為上卦"}
+                  {tab.label}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setLowerTrigram(selectedTrigram)}
-                  className={`px-2.5 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors ${
-                    lowerTrigram === selectedTrigram
-                      ? "pill-jade border border-[var(--accent-jade)]"
-                      : "surface-elevated border border-[var(--border-strong)] hover:border-[var(--accent-gold)] text-[var(--text-main)]"
-                  }`}
-                >
-                  {lowerTrigram === selectedTrigram ? "已為下卦" : "設為下卦"}
-                </button>
-              </div>
-            </div>
-
-            {/* Mode-Synchronized Xiantian vs Houtian ShuoGua Dual Panel */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div
-                className={`rounded-xl p-3 border space-y-1 transition-colors ${
-                  arrangement === "xiantian"
-                    ? "bg-[var(--accent-gold-bg)] border-[var(--accent-gold)]"
-                    : "surface-elevated border-[var(--border-subtle)]"
-                }`}
-              >
-                <div className="flex items-center justify-between text-[10.5px]">
-                  <span className="font-bold tone-gold">先天方位・{selectedTrigramEntry.xiantianDir}</span>
-                  <span className="font-mono text-[var(--text-muted)]">
-                    先天數 {selectedTrigramEntry.xiantianNum}
-                  </span>
-                </div>
-                <p className="font-serif-editorial text-[12.5px] text-[var(--text-main)] leading-[1.75]">
-                  {shuoGua.xiantianCanon}
-                </p>
-              </div>
-              <div
-                className={`rounded-xl p-3 border space-y-1 transition-colors ${
-                  arrangement === "houtian"
-                    ? "bg-[var(--accent-gold-bg)] border-[var(--accent-gold)]"
-                    : "surface-elevated border-[var(--border-subtle)]"
-                }`}
-              >
-                <div className="flex items-center justify-between text-[10.5px]">
-                  <span className="font-bold tone-cinnabar">後天方位・{selectedTrigramEntry.houtianDir}</span>
-                  <span className="font-mono text-[var(--text-muted)]">
-                    洛書數 {selectedTrigramEntry.houtianLuoshu}
-                  </span>
-                </div>
-                <p className="font-serif-editorial text-[12.5px] text-[var(--text-main)] leading-[1.75]">
-                  {shuoGua.houtianCanon}
-                </p>
-              </div>
-            </div>
-
-            {/* Complete ShuoGua Ch.11 Broad Imagery (Verbatim SSOT, Zero Truncation) */}
-            <div className="reading-well px-4 py-3 space-y-1.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[10.5px] font-bold tracking-[0.1em] tone-gold">
-                  《周易・說卦傳》第十一章・廣八卦之象全文
-                </span>
-                <span className="text-[10px] text-[var(--text-muted)]">
-                  與 64 卦全典同步
-                </span>
-              </div>
-              <div className="space-y-1">
-                {shuoGua.broadImageryCanon.map((para, idx) => (
-                  <p
-                    key={`${selectedTrigram}-sg-${idx}`}
-                    className="font-serif-editorial text-[13.5px] text-[var(--text-main)] leading-[1.88] tracking-[0.025em]"
-                  >
-                    {para}
-                  </p>
-                ))}
-              </div>
-            </div>
-
-            <p className="text-[13px] leading-[1.82] text-[var(--text-secondary)]">
-              {selectedTrigramEntry.plainGuide}
-            </p>
-
-            {/* 4-Cell Classical Attributes */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
-              <div className="surface-elevated rounded-lg p-2.5">
-                <div className="text-[10px] text-[var(--text-muted)]">卦德性情</div>
-                <div className="font-bold text-[var(--text-main)] mt-0.5">
-                  {selectedTrigramEntry.virtue}
-                </div>
-              </div>
-              <div className="surface-elevated rounded-lg p-2.5">
-                <div className="text-[10px] text-[var(--text-muted)]">節氣時令</div>
-                <div className="font-bold text-[var(--text-main)] mt-0.5">
-                  {selectedTrigramEntry.season}
-                </div>
-              </div>
-              <div className="surface-elevated rounded-lg p-2.5">
-                <div className="text-[10px] text-[var(--text-muted)]">近取諸身</div>
-                <div className="font-bold text-[var(--text-main)] mt-0.5">
-                  {selectedTrigramEntry.bodyPart}
-                </div>
-              </div>
-              <div className="surface-elevated rounded-lg p-2.5">
-                <div className="text-[10px] text-[var(--text-muted)]">遠取諸物</div>
-                <div className="font-bold text-[var(--text-main)] mt-0.5">
-                  {selectedTrigramEntry.animal}
-                </div>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-semibold text-[var(--text-muted)]">現代類象：</span>
-              {selectedTrigramEntry.imageryList.map((tag) => (
-                <span key={tag} className="tag-slip text-[10.5px]">
-                  {tag}
-                </span>
               ))}
             </div>
-          </div>
 
-          {/* Card 2: Interactive Upper × Lower Trigram Combiner -> Live Synced 64-Hexagram Preview */}
-          <div className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="section-kicker tone-gold">
-                <Layers className="w-3.5 h-3.5" />
-                八卦相重・即時合成六十四卦
-              </div>
-              <div className="flex items-center gap-2">
-                <span className={`text-[10.5px] px-2 py-0.5 rounded-full font-bold ${TONE_BADGE[elInteraction.tone]}`}>
-                  {elInteraction.relationLabel}
-                </span>
-                <button
-                  type="button"
-                  onClick={onSwapUpperLower}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
-                >
-                  <ArrowLeftRight className="w-3 h-3 tone-gold" />
-                  互換
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11.5px]">
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between font-semibold text-[var(--text-muted)]">
-                  <span>上卦（外境／表象）</span>
-                  <span className="tone-gold font-bold">
-                    {upperEntry.unicode} {upperEntry.key}・{upperEntry.element}
-                  </span>
-                </div>
-                <div className="grid grid-cols-4 gap-1.5">
-                  {EIGHT_TRIGRAMS_DB.map((t) => (
-                    <button
-                      key={`up-${t.key}`}
-                      type="button"
-                      onClick={() => {
-                        setUpperTrigram(t.key);
-                        setSelectedTrigram(t.key);
-                      }}
-                      className={`min-h-[36px] rounded-lg font-bold cursor-pointer border transition-colors ${
-                        upperTrigram === t.key
-                          ? "btn-imperial border-transparent"
-                          : "surface-elevated border-transparent text-[var(--text-main)] hover:border-[var(--border-strong)]"
-                      }`}
-                    >
-                      {t.unicode} {t.key}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between font-semibold text-[var(--text-muted)]">
-                  <span>下卦（內在／本質）</span>
-                  <span className="tone-jade font-bold">
-                    {lowerEntry.unicode} {lowerEntry.key}・{lowerEntry.element}
-                  </span>
-                </div>
-                <div className="grid grid-cols-4 gap-1.5">
-                  {EIGHT_TRIGRAMS_DB.map((t) => (
-                    <button
-                      key={`lo-${t.key}`}
-                      type="button"
-                      onClick={() => {
-                        setLowerTrigram(t.key);
-                        setSelectedTrigram(t.key);
-                      }}
-                      className={`min-h-[36px] rounded-lg font-bold cursor-pointer border transition-colors ${
-                        lowerTrigram === t.key
-                          ? "pill-jade border-[var(--accent-jade)]"
-                          : "surface-elevated border-transparent text-[var(--text-main)] hover:border-[var(--border-strong)]"
-                      }`}
-                    >
-                      {t.unicode} {t.key}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
-              <strong className="text-[var(--text-main)]">上下卦五行互動：</strong>
-              {elInteraction.plainHint}
-            </p>
-
-            {/* Live Synced Hexagram Dossier Preview Card */}
-            <div className="surface-elevated hover:border-[var(--accent-gold)] rounded-xl p-4 border border-[var(--border-subtle)] transition-colors space-y-3">
-              <div className="flex items-start gap-3.5">
-                <div className="flex flex-col items-center gap-1.5 shrink-0 pt-0.5">
-                  <span className="text-3xl leading-none tone-gold">{combinedHex.unicode}</span>
-                  <HexagramLinesVisual binary={combinedHex.binary} compact />
-                </div>
-                <div className="min-w-0 space-y-1.5 flex-1">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
-                        第 {combinedHex.kingWen} 卦・{combinedHex.name}
+            {/* Sub-Tab 1: Core Attributes & Xiantian/Houtian */}
+            {inspectorTab === "core" && (
+              <div className="space-y-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div
+                    className={`rounded-xl p-3 border space-y-1 transition-colors ${
+                      arrangement === "xiantian"
+                        ? "bg-[var(--accent-gold-bg)] border-[var(--accent-gold)]"
+                        : "surface-elevated border-[var(--border-subtle)]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between text-[10.5px]">
+                      <span className="font-bold tone-gold">
+                        先天方位・{selectedTrigramEntry.xiantianDir}
                       </span>
-                      <span
-                        className={`text-[10.5px] px-2 py-0.5 rounded-full font-bold ${TENDENCY_PILL[combinedHex.fortuneTendency]}`}
-                      >
-                        {combinedHex.fortuneTendency}
+                      <span className="font-mono text-[var(--text-muted)]">
+                        先天數 {selectedTrigramEntry.xiantianNum}
                       </span>
                     </div>
-                    <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
-                      {combinedHex.palace}宮 · {combinedHex.section}
-                    </span>
+                    <p className="font-serif-editorial text-[12.5px] text-[var(--text-main)] leading-[1.72]">
+                      {shuoGua.xiantianCanon}
+                    </p>
                   </div>
-                  <div className="font-serif-editorial text-[13.5px] tone-gold font-semibold tracking-[0.02em]">
-                    卦辭：{combinedHex.guaCi}
-                  </div>
-                  <div className="font-serif-editorial text-[12.5px] text-[var(--text-main)] leading-relaxed">
-                    《大象》：{combinedHex.xiangZhuan}
-                  </div>
-                  <div className="text-[12.5px] text-[var(--text-secondary)] leading-[1.78]">
-                    {combinedHex.plainMeaning}
+                  <div
+                    className={`rounded-xl p-3 border space-y-1 transition-colors ${
+                      arrangement === "houtian"
+                        ? "bg-[var(--accent-gold-bg)] border-[var(--accent-gold)]"
+                        : "surface-elevated border-[var(--border-subtle)]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between text-[10.5px]">
+                      <span className="font-bold tone-cinnabar">
+                        後天方位・{selectedTrigramEntry.houtianDir}
+                      </span>
+                      <span className="font-mono text-[var(--text-muted)]">
+                        洛書數 {selectedTrigramEntry.houtianLuoshu}
+                      </span>
+                    </div>
+                    <p className="font-serif-editorial text-[12.5px] text-[var(--text-main)] leading-[1.72]">
+                      {shuoGua.houtianCanon}
+                    </p>
                   </div>
                 </div>
-              </div>
 
-              <div className="pt-2.5 border-t border-[var(--border-subtle)]/70 flex flex-wrap items-center justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => onOpenHexagramModal(combinedHex.kingWen)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg surface-card border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-[11.5px] font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
-                >
-                  <Maximize2 className="w-3 h-3 tone-gold" />
-                  彈出全六爻詳讀
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onJumpToHexagramArchive(combinedHex.kingWen)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg btn-imperial text-[11.5px] font-bold cursor-pointer"
-                >
-                  切至 64 卦全典研讀
-                  <ArrowRight className="w-3 h-3" />
-                </button>
+                <p className="text-[12.5px] leading-[1.8] text-[var(--text-secondary)]">
+                  {selectedTrigramEntry.plainGuide}
+                </p>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                  <div className="surface-elevated rounded-lg p-2.5">
+                    <div className="text-[10px] text-[var(--text-muted)]">卦德性情</div>
+                    <div className="font-bold text-[var(--text-main)] mt-0.5">
+                      {selectedTrigramEntry.virtue}
+                    </div>
+                  </div>
+                  <div className="surface-elevated rounded-lg p-2.5">
+                    <div className="text-[10px] text-[var(--text-muted)]">節氣時令</div>
+                    <div className="font-bold text-[var(--text-main)] mt-0.5">
+                      {selectedTrigramEntry.season}
+                    </div>
+                  </div>
+                  <div className="surface-elevated rounded-lg p-2.5">
+                    <div className="text-[10px] text-[var(--text-muted)]">近取諸身</div>
+                    <div className="font-bold text-[var(--text-main)] mt-0.5">
+                      {selectedTrigramEntry.bodyPart}
+                    </div>
+                  </div>
+                  <div className="surface-elevated rounded-lg p-2.5">
+                    <div className="text-[10px] text-[var(--text-muted)]">遠取諸物</div>
+                    <div className="font-bold text-[var(--text-main)] mt-0.5">
+                      {selectedTrigramEntry.animal}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[11px] font-semibold text-[var(--text-muted)]">
+                    現代類象：
+                  </span>
+                  {selectedTrigramEntry.imageryList.map((tag) => (
+                    <span key={tag} className="tag-slip text-[10.5px]">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
+
+            {/* Sub-Tab 2: Complete ShuoGua Ch.11 Broad Imagery (SSOT, Zero Truncation) */}
+            {inspectorTab === "shuogua" && (
+              <div className="reading-well px-4 py-3 space-y-2">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="text-[10.5px] font-bold tracking-[0.08em] tone-gold">
+                    《周易・說卦傳》第十一章・廣八卦之象全文
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onOpenShuoGuaModal(selectedTrigram)}
+                    className="text-[10.5px] font-semibold tone-cinnabar hover:underline cursor-pointer"
+                  >
+                    閱讀說卦十一章全篇 →
+                  </button>
+                </div>
+                <div className="space-y-1.5">
+                  {shuoGua.broadImageryCanon.map((para, idx) => (
+                    <p
+                      key={`${selectedTrigram}-sg-${idx}`}
+                      className="font-serif-editorial text-[13.5px] text-[var(--text-main)] leading-[1.88] tracking-[0.025em]"
+                    >
+                      {para}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Sub-Tab 3: 1-Tap Derived 8 Hexagrams (Upper or Lower = selectedTrigram) */}
+            {inspectorTab === "derived" && (
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2 text-[11px]">
+                  <span className="text-[var(--text-muted)]">
+                    點擊任一重卦，立即同步更新上方重卦結果：
+                  </span>
+                  <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-[10.5px] shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setDerivedPosition("upper")}
+                      className={`px-2 py-0.5 rounded font-semibold cursor-pointer ${
+                        derivedPosition === "upper"
+                          ? "btn-imperial"
+                          : "text-[var(--text-muted)]"
+                      }`}
+                    >
+                      以{selectedTrigramEntry.key}為上卦
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDerivedPosition("lower")}
+                      className={`px-2 py-0.5 rounded font-semibold cursor-pointer ${
+                        derivedPosition === "lower"
+                          ? "btn-imperial"
+                          : "text-[var(--text-muted)]"
+                      }`}
+                    >
+                      以{selectedTrigramEntry.key}為下卦
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {derivedHexagrams.map(({ other, hex }) => {
+                    const isCurrent = hex.kingWen === combinedHex.kingWen;
+                    return (
+                      <button
+                        key={`drv-${hex.kingWen}`}
+                        type="button"
+                        onClick={() => handleSelectDerivedHex(hex)}
+                        className={`p-2.5 rounded-xl border text-left transition-colors cursor-pointer active:scale-[0.98] ${
+                          isCurrent
+                            ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)]"
+                            : "surface-elevated border-[var(--border-subtle)]/70 hover:border-[var(--accent-gold)]"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between text-[10px] font-mono text-[var(--text-muted)]">
+                          <span>#{String(hex.kingWen).padStart(2, "0")}</span>
+                          <span>
+                            {derivedPosition === "upper"
+                              ? `下${other.key}`
+                              : `上${other.key}`}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1.5 mt-1">
+                          <span className="text-xl tone-gold leading-none">{hex.unicode}</span>
+                          <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)] truncate">
+                            {hex.name}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

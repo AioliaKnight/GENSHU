@@ -1,17 +1,26 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
   EIGHT_TRIGRAMS_DB,
+  getHexagramByTrigrams,
+  TRIGRAM_BY_KEY,
   type BaguaKey,
+  type HexagramClassicEntry,
   type SixLineSlot,
 } from "@/lib/data/iching64Hexagrams";
+import {
+  BaguaCompassSvg,
+  type BaguaArrangement,
+} from "@/components/panels/iching/BaguaCompassSvg";
 import type { HexagramFinderMode } from "@/components/panels/iching/IchingStudioShared";
 import {
   ArrowLeftRight,
+  ArrowRight,
   BookOpen,
   ChevronDown,
   Coins,
+  Compass,
   HelpCircle,
   Search,
   X,
@@ -37,6 +46,14 @@ export interface IchingHexagramQueryBarProps {
   sixLineInputOrder: "bottom-to-top" | "top-to-bottom";
   setSixLineInputOrder: (order: "bottom-to-top" | "top-to-bottom") => void;
   parsedTextSixLines: SixLineSlot[] | null;
+  // Inline Bagua Compass props (zero tab ping-pong)
+  arrangement: BaguaArrangement;
+  setArrangement: (next: BaguaArrangement) => void;
+  activeHex: HexagramClassicEntry;
+  onCompassSetUpper: (key: BaguaKey) => void;
+  onCompassSetLower: (key: BaguaKey) => void;
+  onCompassSwap: () => void;
+  onOpenFullCompassTab: () => void;
   onOpenCoinModal: (tab: "coins" | "zhuxi") => void;
   onOpenTenWingsModal: () => void;
   onSwitchToMovingDossier: () => void;
@@ -62,10 +79,19 @@ export function IchingHexagramQueryBar({
   sixLineInputOrder,
   setSixLineInputOrder,
   parsedTextSixLines,
+  arrangement,
+  setArrangement,
+  activeHex,
+  onCompassSetUpper,
+  onCompassSetLower,
+  onCompassSwap,
+  onOpenFullCompassTab,
   onOpenCoinModal,
   onOpenTenWingsModal,
   onSwitchToMovingDossier,
 }: IchingHexagramQueryBarProps) {
+  const [inlineCompassTarget, setInlineCompassTarget] = useState<"upper" | "lower">("upper");
+
   const hasAnyFilter =
     upperQuickFilter !== "all" ||
     lowerQuickFilter !== "all" ||
@@ -83,9 +109,22 @@ export function IchingHexagramQueryBar({
     setSixLineSlots(["*", "*", "*", "*", "*", "*"]);
   };
 
+  const upperEntry = TRIGRAM_BY_KEY[activeHex.upperTrigram];
+  const lowerEntry = TRIGRAM_BY_KEY[activeHex.lowerTrigram];
+
+  const handleInlineCompassPick = (key: BaguaKey) => {
+    if (inlineCompassTarget === "upper") {
+      onCompassSetUpper(key);
+      setInlineCompassTarget("lower");
+    } else {
+      onCompassSetLower(key);
+      setInlineCompassTarget("upper");
+    }
+  };
+
   return (
     <div className="surface-card rounded-xl p-3 sm:p-4 border border-[var(--border-subtle)] space-y-2.5">
-      {/* Row 1: Full-Width iOS-Safe Search Input (16px on mobile to prevent auto-zoom) + Live Match Count */}
+      {/* Row 1: Full-Width iOS-Safe Search Input (16px on mobile) + Section Filter */}
       <div className="flex flex-col sm:flex-row sm:items-center gap-2">
         <div className="relative flex-1 min-w-0">
           <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -131,27 +170,40 @@ export function IchingHexagramQueryBar({
         </div>
       </div>
 
-      {/* Row 2: Single-Row Horizontal Scrollable Filter & Tool Rail on Mobile (Zero 4-Row Wrap Clutter) */}
+      {/* Row 2: Single-Row Action & Finder Rail (Inline Compass Composer First!) */}
       <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 -mx-0.5 px-0.5 text-[11.5px]">
+        <button
+          type="button"
+          onClick={() => setFinderMode(finderMode === "compass" ? "none" : "compass")}
+          className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border font-bold cursor-pointer transition-colors ${
+            finderMode === "compass"
+              ? "btn-imperial border-transparent"
+              : "bg-[var(--accent-gold-bg)] border-[var(--accent-gold)]/70 tone-gold hover:border-[var(--accent-gold)]"
+          }`}
+        >
+          <Compass className="w-3.5 h-3.5" />
+          <span>羅盤組卦</span>
+          <ChevronDown
+            className={`w-3 h-3 transition-transform ${
+              finderMode === "compass" ? "rotate-180" : ""
+            }`}
+          />
+        </button>
+
         {(
           [
             {
               mode: "trigrams" as const,
-              label: "上下卦組卦",
+              label: "上下卦篩選",
               activeCount:
                 (upperQuickFilter !== "all" ? 1 : 0) + (lowerQuickFilter !== "all" ? 1 : 0),
             },
             {
-              mode: "palace" as const,
-              label: "京房八宮",
-              activeCount: palaceFilter !== "all" ? 1 : 0,
-            },
-            {
               mode: "sixline" as const,
-              label: "六爻陰陽",
+              label: "六爻查卦",
               activeCount: hasVisualSixLineFilter ? 1 : 0,
             },
-          ]
+          ] as const
         ).map((item) => {
           const isOpen = finderMode === item.mode;
           return (
@@ -248,7 +300,152 @@ export function IchingHexagramQueryBar({
         </div>
       )}
 
-      {/* Drawer 1: Thumb-Friendly Grid Upper × Lower Trigram Quick Picker */}
+      {/* Drawer 0: Inline Interactive Bagua Compass Composer (Live-updates 64-Hexagram Dossier below, ZERO tab switching!) */}
+      {finderMode === "compass" && (
+        <div className="pt-3 border-t border-[var(--border-subtle)]/80 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <div className="md:col-span-5 flex flex-col items-center space-y-2">
+            <div className="w-full max-w-[260px] mx-auto">
+              <BaguaCompassSvg
+                arrangement={arrangement}
+                selectedTrigram={
+                  inlineCompassTarget === "upper"
+                    ? activeHex.upperTrigram
+                    : activeHex.lowerTrigram
+                }
+                onSelectTrigram={handleInlineCompassPick}
+                highlightUpper={activeHex.upperTrigram}
+                highlightLower={activeHex.lowerTrigram}
+              />
+            </div>
+          </div>
+
+          <div className="md:col-span-7 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-bold text-[var(--text-main)]">
+                兩步直覺組卦：點上卦 → 點下卦，下方詳解即時切換
+              </span>
+              <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-[10.5px]">
+                <button
+                  type="button"
+                  onClick={() => setArrangement("xiantian")}
+                  className={`px-2 py-0.5 rounded font-semibold cursor-pointer ${
+                    arrangement === "xiantian" ? "btn-imperial" : "text-[var(--text-muted)]"
+                  }`}
+                >
+                  先天
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setArrangement("houtian")}
+                  className={`px-2 py-0.5 rounded font-semibold cursor-pointer ${
+                    arrangement === "houtian" ? "btn-imperial" : "text-[var(--text-muted)]"
+                  }`}
+                >
+                  後天
+                </button>
+              </div>
+            </div>
+
+            {/* Interactive Upper × Lower Slots */}
+            <div className="flex items-center gap-2 flex-wrap">
+              <button
+                type="button"
+                onClick={() => setInlineCompassTarget("upper")}
+                className={`flex-1 min-w-[115px] px-3 py-2 rounded-xl border text-left cursor-pointer transition-all ${
+                  inlineCompassTarget === "upper"
+                    ? "bg-[var(--accent-gold-bg)] border-[var(--accent-gold)] ring-1 ring-[var(--accent-gold)]/40"
+                    : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
+                }`}
+              >
+                <div className="text-[10px] font-semibold tone-gold">
+                  {inlineCompassTarget === "upper" ? "● 正在選上卦" : "點此改上卦"}
+                </div>
+                <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)] mt-0.5">
+                  {upperEntry.unicode} {upperEntry.key}・{upperEntry.nature}
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={onCompassSwap}
+                className="p-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] tone-gold cursor-pointer shrink-0"
+                title="上下互換"
+                aria-label="上下互換"
+              >
+                <ArrowLeftRight className="w-4 h-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setInlineCompassTarget("lower")}
+                className={`flex-1 min-w-[115px] px-3 py-2 rounded-xl border text-left cursor-pointer transition-all ${
+                  inlineCompassTarget === "lower"
+                    ? "bg-[var(--accent-jade-bg)] border-[var(--accent-jade)] ring-1 ring-[var(--accent-jade)]/40"
+                    : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-jade)]"
+                }`}
+              >
+                <div className="text-[10px] font-semibold tone-jade">
+                  {inlineCompassTarget === "lower" ? "● 正在選下卦" : "點此改下卦"}
+                </div>
+                <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)] mt-0.5">
+                  {lowerEntry.unicode} {lowerEntry.key}・{lowerEntry.nature}
+                </div>
+              </button>
+            </div>
+
+            {/* 8-Trigram Quick-Tap Row (Mirrors Compass for 1-thumb mobile use) */}
+            <div className="grid grid-cols-4 sm:grid-cols-8 gap-1.5">
+              {EIGHT_TRIGRAMS_DB.map((t) => {
+                const isTargetCurrent =
+                  (inlineCompassTarget === "upper" && activeHex.upperTrigram === t.key) ||
+                  (inlineCompassTarget === "lower" && activeHex.lowerTrigram === t.key);
+                const previewHex =
+                  inlineCompassTarget === "upper"
+                    ? getHexagramByTrigrams(t.key, activeHex.lowerTrigram)
+                    : getHexagramByTrigrams(activeHex.upperTrigram, t.key);
+                return (
+                  <button
+                    key={`ic-tri-${t.key}`}
+                    type="button"
+                    onClick={() => handleInlineCompassPick(t.key)}
+                    title={`設為${inlineCompassTarget === "upper" ? "上" : "下"}卦 → ${previewHex.name}`}
+                    className={`min-h-[38px] rounded-lg border text-[11.5px] font-bold flex items-center justify-center gap-0.5 cursor-pointer transition-colors active:scale-[0.97] ${
+                      isTargetCurrent
+                        ? inlineCompassTarget === "upper"
+                          ? "btn-imperial border-transparent"
+                          : "pill-jade border-[var(--accent-jade)]"
+                        : "surface-elevated border-[var(--border-subtle)]/70 text-[var(--text-main)] hover:border-[var(--accent-gold)]"
+                    }`}
+                  >
+                    <span>{t.unicode}</span>
+                    <span>{t.key}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
+              <span className="text-[var(--text-secondary)]">
+                目前本卦：
+                <strong className="font-serif-editorial text-[var(--text-main)]">
+                  {activeHex.unicode} #{String(activeHex.kingWen).padStart(2, "0")}{" "}
+                  {activeHex.name}
+                </strong>
+              </span>
+              <button
+                type="button"
+                onClick={onOpenFullCompassTab}
+                className="inline-flex items-center gap-1 font-semibold tone-gold hover:underline cursor-pointer"
+              >
+                切換完整羅盤與《說卦傳》
+                <ArrowRight className="w-3 h-3" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Drawer 1: Thumb-Friendly Grid Upper × Lower Trigram Quick Filter */}
       {finderMode === "trigrams" && (
         <div className="pt-2.5 border-t border-[var(--border-subtle)]/80 space-y-3 text-[11.5px]">
           <div className="space-y-1.5">
@@ -338,40 +535,6 @@ export function IchingHexagramQueryBar({
                 </button>
               ))}
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* Drawer 2: Thumb-Friendly Grid Jing Fang Eight Palaces */}
-      {finderMode === "palace" && (
-        <div className="pt-2.5 border-t border-[var(--border-subtle)]/80 space-y-1.5 text-[11.5px]">
-          <div className="flex items-center justify-between">
-            <span className="font-semibold text-[var(--text-muted)]">京房八宮篩選</span>
-            {palaceFilter !== "all" && (
-              <button
-                type="button"
-                onClick={() => setPalaceFilter("all")}
-                className="text-[10.5px] tone-cinnabar font-semibold cursor-pointer"
-              >
-                顯示全八宮
-              </button>
-            )}
-          </div>
-          <div className="grid grid-cols-4 sm:grid-cols-8 gap-1.5">
-            {EIGHT_TRIGRAMS_DB.map((t) => (
-              <button
-                key={`pf-${t.key}`}
-                type="button"
-                onClick={() => setPalaceFilter(palaceFilter === t.key ? "all" : t.key)}
-                className={`min-h-[36px] px-1.5 py-1 rounded-lg font-bold cursor-pointer border transition-colors ${
-                  palaceFilter === t.key
-                    ? "btn-imperial border-transparent"
-                    : "surface-elevated border-transparent text-[var(--text-main)] hover:border-[var(--accent-gold)]"
-                }`}
-              >
-                {t.unicode} {t.key}宮
-              </button>
-            ))}
           </div>
         </div>
       )}

@@ -1,15 +1,21 @@
 "use client";
 
 import React, { useState } from "react";
-import type { HexagramClassicEntry } from "@/lib/data/iching64Hexagrams";
+import {
+  EIGHT_TRIGRAMS_DB,
+  type BaguaKey,
+  type HexagramClassicEntry,
+} from "@/lib/data/iching64Hexagrams";
 import type { HexagramYaoCiEntry } from "@/lib/data/iching384YaoCiDB";
 import { computeJingFangPalaceMeta } from "@/lib/engines/ichingStructureEngine";
-import { ChevronDown, Grid3X3 } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, Grid3X3 } from "lucide-react";
 
 export interface IchingHexagramMatrixProps {
   filteredHexagrams: HexagramClassicEntry[];
   matchedYaoByKingWen: Record<number, HexagramYaoCiEntry[]>;
-  activeKingWen: number;
+  activeHex: HexagramClassicEntry;
+  palaceFilter: "all" | BaguaKey;
+  setPalaceFilter: (val: "all" | BaguaKey) => void;
   matrixOrder: "kingwen" | "bagong";
   setMatrixOrder: (order: "kingwen" | "bagong") => void;
   onSelectKingWen: (kingWen: number) => void;
@@ -20,7 +26,9 @@ export interface IchingHexagramMatrixProps {
 export function IchingHexagramMatrix({
   filteredHexagrams,
   matchedYaoByKingWen,
-  activeKingWen,
+  activeHex,
+  palaceFilter,
+  setPalaceFilter,
   matrixOrder,
   setMatrixOrder,
   onSelectKingWen,
@@ -29,8 +37,17 @@ export function IchingHexagramMatrix({
 }: IchingHexagramMatrixProps) {
   const [mobileExpanded, setMobileExpanded] = useState(false);
   const hasYaoHits = Object.keys(matchedYaoByKingWen).length > 0;
-  // Auto-show compact in-flow list on mobile when user narrowed down results (<= 12) or matched YaoCi
+  // Auto-show compact grid on mobile whenever narrowed down (<= 12, e.g. 1 palace = 8 hexagrams) or YaoCi search hits
   const isMobileListOpen = mobileExpanded || hasYaoHits || filteredHexagrams.length <= 12;
+
+  const currentIdx = filteredHexagrams.findIndex((h) => h.kingWen === activeHex.kingWen);
+  const canStep = filteredHexagrams.length > 1;
+  const stepHex = (delta: -1 | 1) => {
+    if (!canStep) return;
+    const base = currentIdx >= 0 ? currentIdx : 0;
+    const nextIdx = (base + delta + filteredHexagrams.length) % filteredHexagrams.length;
+    onSelectKingWen(filteredHexagrams[nextIdx].kingWen);
+  };
 
   const handlePick = (kw: number) => {
     onSelectKingWen(kw);
@@ -41,7 +58,7 @@ export function IchingHexagramMatrix({
 
   return (
     <div className="lg:col-span-4 surface-card rounded-xl p-3 sm:p-3.5 border border-[var(--border-subtle)] space-y-2.5">
-      {/* Header Row: Title + Count + Order Switch + Mobile Expand/Collapse */}
+      {/* Header Row: Title + Count + Order Switch */}
       <div className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]/75">
         <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)] flex items-center gap-1.5 min-w-0 truncate">
           <Grid3X3 className="w-4 h-4 tone-gold shrink-0" />
@@ -74,20 +91,85 @@ export function IchingHexagramMatrix({
               八宮序
             </button>
           </div>
-
-          {!hasYaoHits && filteredHexagrams.length > 12 && (
-            <button
-              type="button"
-              onClick={() => setMobileExpanded((v) => !v)}
-              className="lg:hidden inline-flex items-center gap-0.5 px-2 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[10.5px] font-semibold text-[var(--text-main)] cursor-pointer"
-            >
-              <span>{mobileExpanded ? "收合" : "全表"}</span>
-              <ChevronDown
-                className={`w-3 h-3 transition-transform ${mobileExpanded ? "rotate-180" : ""}`}
-              />
-            </button>
-          )}
         </div>
+      </div>
+
+      {/* 1-Tap 8-Palace Quick Jump Bar (Tap any palace -> instant 8-hexagram 4x2 grid, ZERO endless scrolling!) */}
+      <div className="flex items-center gap-1 overflow-x-auto no-scrollbar lg:flex-wrap pb-0.5 text-[11px]">
+        <button
+          type="button"
+          onClick={() => setPalaceFilter("all")}
+          className={`shrink-0 px-2 py-1 rounded-lg font-bold cursor-pointer border transition-colors ${
+            palaceFilter === "all"
+              ? "btn-imperial border-transparent"
+              : "surface-elevated border-transparent text-[var(--text-secondary)] hover:border-[var(--accent-gold)]"
+          }`}
+        >
+          全64
+        </button>
+        {EIGHT_TRIGRAMS_DB.map((t) => (
+          <button
+            key={`pal-pill-${t.key}`}
+            type="button"
+            onClick={() => setPalaceFilter(palaceFilter === t.key ? "all" : t.key)}
+            className={`shrink-0 px-2 py-1 rounded-lg font-bold cursor-pointer border transition-colors ${
+              palaceFilter === t.key
+                ? "btn-imperial border-transparent"
+                : "surface-elevated border-transparent text-[var(--text-main)] hover:border-[var(--accent-gold)]"
+            }`}
+          >
+            {t.unicode}
+            {t.key}
+          </button>
+        ))}
+      </div>
+
+      {/* Compact Active Hexagram Prev/Next Navigator (Mobile-first above-the-fold control; keeps Dossier immediately visible!) */}
+      <div className="flex items-center justify-between gap-1.5 surface-elevated rounded-xl p-1.5 border border-[var(--border-subtle)]/80">
+        <button
+          type="button"
+          onClick={() => stepHex(-1)}
+          disabled={!canStep}
+          className="p-1.5 rounded-lg hover:bg-[var(--bg-card)] text-[var(--text-main)] disabled:opacity-35 cursor-pointer transition-colors shrink-0"
+          aria-label="上一卦"
+          title="上一卦"
+        >
+          <ChevronLeft className="w-4 h-4" />
+        </button>
+
+        <div className="min-w-0 flex-1 flex items-center justify-center gap-1.5 text-center px-1">
+          <span className="text-lg tone-gold leading-none shrink-0">{activeHex.unicode}</span>
+          <span className="font-serif-editorial font-bold text-[13px] text-[var(--text-main)] truncate">
+            #{String(activeHex.kingWen).padStart(2, "0")} {activeHex.name}
+          </span>
+          <span className="text-[10.5px] text-[var(--text-muted)] shrink-0 hidden sm:inline">
+            上{activeHex.upperTrigram}下{activeHex.lowerTrigram}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => stepHex(1)}
+          disabled={!canStep}
+          className="p-1.5 rounded-lg hover:bg-[var(--bg-card)] text-[var(--text-main)] disabled:opacity-35 cursor-pointer transition-colors shrink-0"
+          aria-label="下一卦"
+          title="下一卦"
+        >
+          <ChevronRight className="w-4 h-4" />
+        </button>
+
+        {!hasYaoHits && filteredHexagrams.length > 12 && (
+          <button
+            type="button"
+            onClick={() => setMobileExpanded((v) => !v)}
+            className="lg:hidden inline-flex items-center gap-0.5 px-2 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-[10.5px] font-bold text-[var(--text-main)] cursor-pointer shrink-0"
+          >
+            <span>{mobileExpanded ? "收合" : "全表"}</span>
+            <ChevronDown
+              className={`w-3 h-3 transition-transform ${mobileExpanded ? "rotate-180" : ""}`}
+            />
+          </button>
+        )}
       </div>
 
       {filteredHexagrams.length === 0 ? (
@@ -107,142 +189,98 @@ export function IchingHexagramMatrix({
           </button>
         </div>
       ) : (
-        <>
-          {/* Mobile Collapsed View (< lg): Single-row Horizontal Snap Carousel — ZERO Vertical Scroll Trap */}
-          {!isMobileListOpen && (
-            <div className="lg:hidden space-y-1.5">
-              <div className="flex items-stretch gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-1 -mx-0.5 px-0.5">
-                {filteredHexagrams.map((h) => {
-                  const isSel = h.kingWen === activeKingWen;
-                  return (
-                    <button
-                      key={`mob-strip-${h.kingWen}`}
-                      type="button"
-                      onClick={() => handlePick(h.kingWen)}
-                      className={`snap-start shrink-0 w-[86px] p-2 rounded-xl border text-center transition-colors cursor-pointer active:scale-[0.97] ${
-                        isSel
-                          ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)]"
-                          : "surface-elevated border-[var(--border-subtle)]/70"
-                      }`}
-                    >
-                      <div className="text-[9.5px] font-mono text-[var(--text-muted)]">
-                        #{String(h.kingWen).padStart(2, "0")} · {h.palace}
-                      </div>
-                      <div className="text-[22px] leading-tight tone-gold my-0.5">{h.unicode}</div>
-                      <div className="text-[12px] font-serif-editorial font-bold text-[var(--text-main)] truncate">
-                        {h.name}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-              <div className="flex items-center justify-between text-[10.5px] text-[var(--text-muted)] px-0.5">
-                <span>左右滑動快選卦象，點「全表」展開 64 卦矩陣</span>
-                <button
-                  type="button"
-                  onClick={() => setMobileExpanded(true)}
-                  className="font-semibold tone-gold cursor-pointer"
-                >
-                  展開全表 →
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* Desktop Sidebar (always visible on lg+) & Mobile Expanded / Filtered Grid (NO nested scroll trap on mobile) */}
-          <div
-            className={`${isMobileListOpen ? "block" : "hidden lg:block"} ${
-              hasYaoHits
-                ? "space-y-2 lg:max-h-[680px] lg:overflow-y-auto lg:pr-1"
-                : "grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-3 gap-1.5 lg:max-h-[720px] lg:overflow-y-auto lg:pr-1"
-            }`}
-          >
-            {filteredHexagrams.map((h) => {
-              const isSel = h.kingWen === activeKingWen;
-              const yaoHits = matchedYaoByKingWen[h.kingWen] ?? [];
-              if (hasYaoHits) {
-                return (
-                  <button
-                    key={h.kingWen}
-                    type="button"
-                    onClick={() => handlePick(h.kingWen)}
-                    onDoubleClick={() => onOpenHexagramModal(h.kingWen)}
-                    className={`w-full p-2.5 rounded-xl border text-left transition-colors cursor-pointer ${
-                      isSel
-                        ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)]"
-                        : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="text-xl tone-gold shrink-0">{h.unicode}</span>
-                        <span className="font-serif-editorial font-bold text-[13.5px] text-[var(--text-main)] truncate">
-                          #{String(h.kingWen).padStart(2, "0")} {h.name}
-                        </span>
-                      </div>
-                      <span className="text-[10.5px] text-[var(--text-muted)] shrink-0">
-                        {h.upperTrigram}上{h.lowerTrigram}下 · {h.palace}宮
-                      </span>
-                    </div>
-                    {yaoHits.length > 0 && (
-                      <div className="mt-1.5 space-y-1">
-                        {yaoHits.slice(0, 2).map((yh) => (
-                          <div
-                            key={`${h.kingWen}-hit-${yh.line}`}
-                            className="text-[11.5px] font-serif-editorial leading-relaxed bg-[var(--bg-surface)]/70 px-2 py-1 rounded-md space-y-0.5"
-                          >
-                            <div className="tone-gold">{yh.text}</div>
-                            <div className="text-[10.5px] text-[var(--text-muted)]">
-                              《小象》：{yh.xiaoXiang}
-                            </div>
-                          </div>
-                        ))}
-                        {yaoHits.length > 2 && (
-                          <div className="text-[10px] text-[var(--text-muted)] pl-1">
-                            另有 {yaoHits.length - 2} 條符合爻辭⋯
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </button>
-                );
-              }
-
+        <div
+          className={`${isMobileListOpen ? "block" : "hidden lg:block"} ${
+            hasYaoHits
+              ? "space-y-2 lg:max-h-[640px] lg:overflow-y-auto lg:pr-1"
+              : "grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-3 gap-1.5 lg:max-h-[680px] lg:overflow-y-auto lg:pr-1"
+          }`}
+        >
+          {filteredHexagrams.map((h) => {
+            const isSel = h.kingWen === activeHex.kingWen;
+            const yaoHits = matchedYaoByKingWen[h.kingWen] ?? [];
+            if (hasYaoHits) {
               return (
                 <button
                   key={h.kingWen}
                   type="button"
                   onClick={() => handlePick(h.kingWen)}
                   onDoubleClick={() => onOpenHexagramModal(h.kingWen)}
-                  className={`group p-1.5 sm:p-2 rounded-xl border text-center transition-colors cursor-pointer active:scale-[0.97] ${
+                  className={`w-full p-2.5 rounded-xl border text-left transition-colors cursor-pointer ${
                     isSel
                       ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)]"
-                      : "surface-elevated border-transparent hover:border-[var(--accent-gold)]"
+                      : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
                   }`}
-                  title={`點擊選取第 ${h.kingWen} 卦 ${h.name}`}
                 >
-                  <div className="flex items-center justify-between text-[9.5px] sm:text-[10px] font-mono text-[var(--text-muted)]">
-                    <span>#{String(h.kingWen).padStart(2, "0")}</span>
-                    <span className="truncate">
-                      {matrixOrder === "bagong"
-                        ? `${h.palace}·${computeJingFangPalaceMeta(h.binary).rankName.replace("卦", "")}`
-                        : `${h.palace}宮`}
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="text-xl tone-gold shrink-0">{h.unicode}</span>
+                      <span className="font-serif-editorial font-bold text-[13.5px] text-[var(--text-main)] truncate">
+                        #{String(h.kingWen).padStart(2, "0")} {h.name}
+                      </span>
+                    </div>
+                    <span className="text-[10.5px] text-[var(--text-muted)] shrink-0">
+                      {h.upperTrigram}上{h.lowerTrigram}下 · {h.palace}宮
                     </span>
                   </div>
-                  <div className="text-[22px] sm:text-[24px] leading-tight tone-gold my-0.5">
-                    {h.unicode}
-                  </div>
-                  <div className="text-[11.5px] sm:text-[12.5px] font-serif-editorial font-bold text-[var(--text-main)] truncate">
-                    {h.name}
-                  </div>
-                  <div className="text-[9.5px] sm:text-[10px] text-[var(--text-muted)] truncate hidden sm:block">
-                    {h.upperTrigram}上{h.lowerTrigram}下
-                  </div>
+                  {yaoHits.length > 0 && (
+                    <div className="mt-1.5 space-y-1">
+                      {yaoHits.slice(0, 2).map((yh) => (
+                        <div
+                          key={`${h.kingWen}-hit-${yh.line}`}
+                          className="text-[11.5px] font-serif-editorial leading-relaxed bg-[var(--bg-surface)]/70 px-2 py-1 rounded-md space-y-0.5"
+                        >
+                          <div className="tone-gold">{yh.text}</div>
+                          <div className="text-[10.5px] text-[var(--text-muted)]">
+                            《小象》：{yh.xiaoXiang}
+                          </div>
+                        </div>
+                      ))}
+                      {yaoHits.length > 2 && (
+                        <div className="text-[10px] text-[var(--text-muted)] pl-1">
+                          另有 {yaoHits.length - 2} 條符合爻辭⋯
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </button>
               );
-            })}
-          </div>
-        </>
+            }
+
+            return (
+              <button
+                key={h.kingWen}
+                type="button"
+                onClick={() => handlePick(h.kingWen)}
+                onDoubleClick={() => onOpenHexagramModal(h.kingWen)}
+                className={`group p-1.5 sm:p-2 rounded-xl border text-center transition-colors cursor-pointer active:scale-[0.97] ${
+                  isSel
+                    ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)]"
+                    : "surface-elevated border-transparent hover:border-[var(--accent-gold)]"
+                }`}
+                title={`點擊選取第 ${h.kingWen} 卦 ${h.name}`}
+              >
+                <div className="flex items-center justify-between text-[9.5px] sm:text-[10px] font-mono text-[var(--text-muted)]">
+                  <span>#{String(h.kingWen).padStart(2, "0")}</span>
+                  <span className="truncate">
+                    {matrixOrder === "bagong"
+                      ? `${h.palace}·${computeJingFangPalaceMeta(h.binary).rankName.replace("卦", "")}`
+                      : `${h.palace}宮`}
+                  </span>
+                </div>
+                <div className="text-[22px] sm:text-[24px] leading-tight tone-gold my-0.5">
+                  {h.unicode}
+                </div>
+                <div className="text-[11.5px] sm:text-[12.5px] font-serif-editorial font-bold text-[var(--text-main)] truncate">
+                  {h.name}
+                </div>
+                <div className="text-[9.5px] sm:text-[10px] text-[var(--text-muted)] truncate hidden sm:block">
+                  {h.upperTrigram}上{h.lowerTrigram}下
+                </div>
+              </button>
+            );
+          })}
+        </div>
       )}
     </div>
   );

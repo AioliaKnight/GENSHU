@@ -9,7 +9,7 @@ import {
 
 export type IchingStudioTab = "liuyao" | "heluo" | "meihua" | "hexagrams" | "bagua";
 
-export type HexagramFinderMode = "none" | "trigrams" | "palace" | "sixline";
+export type HexagramFinderMode = "none" | "compass" | "trigrams" | "palace" | "sixline";
 
 export type HexagramDossierTab = "classics" | "moving" | "transforms";
 
