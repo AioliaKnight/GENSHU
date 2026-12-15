@@ -15,6 +15,7 @@ export * from "./nameologyEngine";
 export * from "./liuyaoEngine";
 export * from "./meihuaTiYongEngine";
 export * from "./ichingStructureEngine";
+export * from "./heluoLishuEngine";
 export * from "./meihuaEngine";
 export * from "./qimenLiveEngine";
 export * from "./fengShuiAndCyclesEngine";
@@ -30,6 +31,7 @@ export * from "./dailyTarotEngine";
 export * from "./runesEngine";
 export * from "./bindruneEngine";
 export * from "./kabbalahGematriaEngine";
+export * from "./natalKabbalahEngine";
 
 // 4. Multi-System Synthesis, Transits & Visual Renderers
 export * from "./multiSystemEngine";
@@ -42,3 +44,4 @@ export * from "./shareCardRenderer";
 
 // 5. Living-Chart & Metaphysics-First v2.0 Unified Facade
 export * from "./livingChartFacade";
+export * from "./livingChartBackup";

@@ -17,7 +17,7 @@ import {
   computeDigitalRoot,
   findGematriaResonances,
   type SacredGematriaEntry,
-} from "../engines/kabbalahGematriaEngine";
+} from "./kabbalahGematriaLexiconDB";
 
 export type TarotElement = "Fire" | "Water" | "Air" | "Earth";
 

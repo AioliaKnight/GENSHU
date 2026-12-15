@@ -1861,3 +1861,30 @@ export interface AuspiciousDayItem {
   personalTag: "上吉日" | "順遂日" | "平穩日" | "宜低調";
   bestHours: string[];
 }
+
+/** Primary application navigation tabs (shared across layout & SEO routes) */
+export type TabKey =
+  | "overview"
+  | "personal"
+  | "cross"
+  | "living-chart"
+  | "bazi"
+  | "ziwei"
+  | "iching"
+  | "natal"
+  | "humandesign"
+  | "kabbalah"
+  | "tarot"
+  | "runes"
+  | "liuyao"
+  | "kline"
+  | "timing"
+  | "compat"
+  | "tools"
+  | "crystal"
+  | "bindrune"
+  | "naming";
+
+/** Six-axis behavior & temperament vector (used across computational metaphysics & psych DBs) */
+export type BehaviorAxisId = "O" | "C" | "E" | "A" | "S" | "R";
+export type AxisVector = Record<BehaviorAxisId, number>;

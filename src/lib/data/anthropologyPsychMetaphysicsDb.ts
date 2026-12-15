@@ -9,7 +9,7 @@
  * - Classical WuYun LiuQi (五運六氣) Annual Environmental Rhythm (non-medical lifestyle guidance)
  */
 
-import type { AxisVector } from "@/lib/engines/computationalMetaphysicsEngine";
+import type { AxisVector } from "@/lib/types";
 import type { ElementName } from "@/lib/types";
 
 export interface CulturalHubProfile {

@@ -1,8 +1,8 @@
-import type { UnifiedAnalysisResponse } from "../types";
+import type { AxisVector, BehaviorAxisId, UnifiedAnalysisResponse } from "../types";
+export type { AxisVector, BehaviorAxisId };
 
 export const LIVING_CHART_INSTRUMENT_VERSION = "v2.0.0-scm-cat-cosinor";
 
-export type BehaviorAxisId = "O" | "C" | "E" | "A" | "S" | "R";
 export type SubSystemId = "bazi" | "ziwei" | "natal" | "humandesign" | "numerology" | "cross";
 export type DecisionScenarioId =
   | "career_pivot"
@@ -93,7 +93,6 @@ export const SUBSYSTEM_LABELS: Record<SubSystemId, { name: string; tag: string; 
   cross: { name: "十脈交叉", tag: "綜合共振", baseWeight: 0.12 },
 };
 
-export type AxisVector = Record<BehaviorAxisId, number>;
 
 export interface AxisPriorDetail {
   axis: BehaviorAxisId;

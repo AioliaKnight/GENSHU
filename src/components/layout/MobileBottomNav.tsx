@@ -33,27 +33,8 @@ import {
   X,
 } from "lucide-react";
 
-export type TabKey =
-  | "overview"
-  | "personal"
-  | "cross"
-  | "living-chart"
-  | "bazi"
-  | "ziwei"
-  | "iching"
-  | "natal"
-  | "humandesign"
-  | "kabbalah"
-  | "tarot"
-  | "runes"
-  | "liuyao"
-  | "kline"
-  | "timing"
-  | "compat"
-  | "tools"
-  | "crystal"
-  | "bindrune"
-  | "naming";
+import type { TabKey } from "@/lib/types";
+export type { TabKey };
 
 export interface NavItemConfig {
   key: TabKey;

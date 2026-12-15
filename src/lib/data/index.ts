@@ -1,131 +1,78 @@
 /**
- * MingLi Studio — Single Source of Truth Knowledge Base Domain Barrel
+ * MingLi Studio — Unified Classical & Modern Knowledge Database Barrel Index
  *
- * Central entry point for all classical databases, verified GitHub research catalog,
- * and offline-audited manifest metrics. Import from `@/lib/data` when referencing
- * cross-domain canon registries or manifest counters.
+ * Categorized by metaphysical domain with pure data-layer isolation
+ * (zero reverse dependencies on UI components or calculation engines).
  */
 
-export { KB_MANIFEST } from "./kbManifest.generated";
-export {
-  GITHUB_CATALOG_SYNCED_AT,
-  GITHUB_CURATED_TOTAL_STARS,
-  VERIFIED_GITHUB_REPOS,
-  DISCOVERED_GITHUB_REPOS,
-  type VerifiedGitHubRepo,
-  type DiscoveredGitHubRepo,
-} from "./githubResearchCatalog.generated";
+// ==================== 八字命理典籍 (BaZi & Classical Fate) ====================
+export * as BaziClassicalDeepDB from "./baziClassicalDeepDB";
+export * as BaziShenShaCanonDB from "./baziShenShaCanonDB";
+export * as BaziSixtyJiazi from "./baziSixtyJiazi";
+export * as BaziTwelveStagesDB from "./baziTwelveStagesDB";
 
-export {
-  INTEGRATED_SKILLS_REGISTRY,
-  INTEGRATED_SKILL_LABELS,
-  getKnowledgeBaseStats,
-  searchUnifiedKnowledge,
-  type KnowledgeBaseStats,
-  type UnifiedSearchHit,
-} from "./unifiedKnowledgeRegistry";
+// ==================== 紫微斗數典籍 (ZiWei DouShu) ====================
+export * as ZiweiStarsDB from "./ziweiStarsDB";
+export * as ZiweiTwelvePalacesDB from "./ziweiTwelvePalacesDB";
+export * as ZiweiSixDomainsDB from "./ziweiSixDomainsDB";
+export * as ZiweiSynthesisDB from "./ziweiSynthesisDB";
 
-// Domain Exports
-export { TAROT_78_DECK, MAJOR_ARCANA, getTarotArtworkPath, TAROT_CARD_BACK_IMG } from "./tarot78DB";
-export { TAROT_78_VISUAL_JUNG_DB, analyzeSpreadVisualAndArchetypes } from "./tarotVisualJungDB";
-export { RWS_PICTORIAL_78_DB, getCardPictorialMeta, analyzePictorialInteractions } from "./tarotPictorialInteractionDB";
-export { QIONGTONG_120_DB, DITIANSUI_10_STEMS_DB, auditQiongtongAndDitiansui } from "./baziQiongtongDitiansuiDB";
-export { SANMING_RISHI_120_DB, lookupSanmingRishi } from "./sanmingRishi120DB";
-export { ZIWEI_CLASSICS_36_DB, matchZiWeiClassicalVerses } from "./ziweiClassicsCanonDB";
-export {
-  TEN_STEM_SIHUA_TABLE,
-  ZIWEI_SIHUA_48_DB,
-  computeZiWeiFlyingSiHua,
-} from "./ziweiSiHuaFeiXingDB";
-export {
-  ZIWEI_STAR_DOMAIN_DB,
-  ZIWEI_DUAL_STAR_COMBOS,
-  formatZiWeiPalaceName,
-  findZiWeiPalace,
-  explainBrightnessPlain,
-  getStarContextualReading,
-  matchDualStarCombo,
-  synthesizePalaceReading,
-  buildZiWeiSixDomains,
-} from "./ziweiSynthesisDB";
-export {
-  ZIWEI_STAR_SIX_ARENAS_DB,
-  buildZiWeiSixDomainsV2,
-} from "./ziweiSixDomainsDB";
-export {
-  ZIWEI_STAR_OTHER_SIX_DB,
-  getPureStarInPalaceReading,
-  describeAuxStarInPalace,
-  getPalacePureStrengthWatchout,
-} from "./ziweiTwelvePalacesDB";
-export {
-  BAZI_SHENSHA_56_DB,
-  BAZI_SHENSHA_40_DB,
-  composeShenShaContextualReading,
-  detectAnnualDynamicShenSha,
-  BAZI_SHENSHA_24_DB,
-  lookupBaziShenShaCanon,
-  getShenShaPillarGuidance,
-} from "./baziShenShaCanonDB";
-export { ZODIAC_DECANS_36_DB, BEHENIAN_FIXED_STARS_15_DB, analyzeAstroClassics } from "./astroClassicsCanonDB";
-export { evaluateClassicalAstroDignities } from "./astroDignitySectDB";
-export {
-  CHART_RULER_HOUSE_DESC,
-  describeArabicLotDetailed,
-  describeMarsStressPattern,
-} from "./astroLotsAndHousesDB";
-export { computeIChingFourTransforms } from "./ichingTransformDB";
-export { analyzeHumanDesignStructure } from "./humanDesignBridgingDB";
-export { QIMEN_81_PATTERNS_DB, lookupQimen81Pattern } from "./qimen81PatternsDB";
-export {
-  QIMEN_DOORS_CANON,
-  QIMEN_STARS_CANON,
-  QIMEN_DEITIES_CANON,
-  auditQimenPalaceConditions,
-  evaluateQimenHostGuestRelation,
-} from "./qimenCanonDeepDB";
-export {
-  PERIOD9_24_MOUNTAIN_DB,
-  calculateMonthlyFlyingStar,
-  evaluateAnnualMonthlyCombo,
-  evaluateFengShuiDegree,
-  buildSixRoomFengShuiGuide,
-} from "./fengShuiXuanKongDB";
-export { DALIUREN_12_GENERALS_DB, DALIUREN_9_METHODS_DB } from "./daliurenCanonDB";
-export { VIMSHOTTARI_9_DASHAS_DB } from "./vedicDasha9DB";
-export { GENE_KEYS_64_DB, lookupGeneKey } from "./geneKeys64DB";
-export {
-  VEDIC_TITHI_30_DB,
-  VEDIC_YOGA_27_DB,
-  VEDIC_NAVAMSHA_12_DB,
-  VEDIC_SADE_SATI_PHASES_DB,
-  computeNavamshaSignIndex,
-  computeVedicPanchangAndD9,
-} from "./vedicPanchangDB";
-export { TWELVE_LIFE_STAGES_DB, lookupLifeStageCanon } from "./baziTwelveStagesDB";
-export {
-  DAY_MASTER_VERNACULAR_DB,
-  ELEMENT_WELLNESS_VERNACULAR_DB,
-  getDayMasterVernacular,
-  getElementWellnessVernacular,
-  buildAnnualTakeawayVernacular,
-  buildDefenseFloorVernacular,
-  buildCrossVerificationSummaryVernacular,
-} from "./vernacularNarrativeDB";
-export {
-  ELEMENT_PAIR_ARCHETYPES_DB,
-  DAY_MASTER_RELATION_TRAITS_DB,
-  ZIWEI_FLYING_PALACE_DB,
-  SYNASTRY_PAIR_DB,
-  canonicalElementPairKey,
-  lookupDayBranchInteraction,
-  lookupZiWeiFlyingNote,
-  lookupZiWeiFlyingLensTips,
-  lookupSynastryPairDetail,
-  lookupSynastryPairMeaning,
-  type ElementPairArchetype,
-  type DayMasterRelationTrait,
-  type DayBranchInteractionDetail,
-  type SynastryPairEntry,
-} from "./compatibilityNarrativeDB";
-export * from "./personalPlaybookDB";
+// ==================== 周易八卦、六爻、梅花與河洛理數 (Zhouyi, LiuYao, Meihua & Heluo) ====================
+export * as Iching64Hexagrams from "./iching64Hexagrams";
+export * as Iching384YaoCiDB from "./iching384YaoCiDB";
+export * as Iching64ExtendedCanonDB from "./iching64ExtendedCanonDB";
+export * as IchingClassicsCanonDB from "./ichingClassicsCanonDB";
+export * as IchingTransformDB from "./ichingTransformDB";
+export * as HeluoLishuCanonDB from "./heluoLishuCanonDB";
+
+// ==================== 奇門遁甲、大六壬與玄空風水 (Qimen, LiuRen & FengShui) ====================
+export * as Qimen81PatternsDB from "./qimen81PatternsDB";
+export * as QimenCanonDeepDB from "./qimenCanonDeepDB";
+export * as FengShuiXuanKongDB from "./fengShuiXuanKongDB";
+export * as KangxiAnd81DB from "./kangxiAnd81DB";
+
+// ==================== 西洋占星、印度吠陀與星宿 (Western & Vedic Astrology) ====================
+export * as AstroDignitySectDB from "./astroDignitySectDB";
+export * as AstroLotsAndHousesDB from "./astroLotsAndHousesDB";
+export * as VedicDasha9DB from "./vedicDasha9DB";
+export * as VedicPanchangDB from "./vedicPanchangDB";
+
+// ==================== 人類圖、卡巴拉生命之樹與基因天命 (Human Design, Kabbalah & Gene Keys) ====================
+export * as HumanDesignChannelsDB from "./humanDesignChannelsDB";
+export * as HumanDesignBridgingDB from "./humanDesignBridgingDB";
+export * as KabbalahTreeDB from "./kabbalahTreeDB";
+export * as KabbalahGematriaLexiconDB from "./kabbalahGematriaLexiconDB";
+export * as KabbalahPlainGuideDB from "./kabbalahPlainGuideDB";
+export * as GeneKeys64DB from "./geneKeys64DB";
+
+// ==================== 塔羅、盧恩符文與如尼複合符 (Tarot & Elder Futhark Runes) ====================
+export * as Tarot78DB from "./tarot78DB";
+export * as TarotDeepSystemsDB from "./tarotDeepSystemsDB";
+export * as TarotPictorialInteractionDB from "./tarotPictorialInteractionDB";
+export * as TarotVisualJungDB from "./tarotVisualJungDB";
+export * as TarotAdvancedMeta from "./tarotAdvancedMeta";
+export * as RunesElderFutharkDB from "./runesElderFutharkDB";
+
+// ==================== 合盤、年度流年與跨系統語義總庫 (Synthesis, Compatibility & Knowledge Search) ====================
+export * as CompatibilityNarrativeDB from "./compatibilityNarrativeDB";
+export * as AnnualNarrativeDB from "./annualNarrativeDB";
+export * as VernacularNarrativeDB from "./vernacularNarrativeDB";
+export * as PersonalPlaybookDB from "./personalPlaybookDB";
+export * as EditorialCommentaryDB from "./editorialCommentaryDB";
+export * as DaoistMetaphysicsDB from "./daoistMetaphysicsDB";
+export * as AnthropologyPsychMetaphysicsDb from "./anthropologyPsychMetaphysicsDb";
+export * as UnifiedKnowledgeRegistry from "./unifiedKnowledgeRegistry";
+export * as GithubResearchCatalogGenerated from "./githubResearchCatalog.generated";
+
+// ==================== Additional Data Modules ====================
+export * as AstroAndHumanDesignDB from "./astroAndHumanDesignDB";
+export * as AstroClassicsCanonDB from "./astroClassicsCanonDB";
+export * as BaziQiongtongDitiansuiDB from "./baziQiongtongDitiansuiDB";
+export * as DaliurenCanonDB from "./daliurenCanonDB";
+export * as FengShuiAndCyclesDB from "./fengShuiAndCyclesDB";
+export * as KbManifestGenerated from "./kbManifest.generated";
+export * as NameologyDeepDB from "./nameologyDeepDB";
+export * as SanmingRishi120DB from "./sanmingRishi120DB";
+export * as WuxingDeepDB from "./wuxingDeepDB";
+export * as ZiweiClassicsCanonDB from "./ziweiClassicsCanonDB";
+export * as ZiweiSiHuaFeiXingDB from "./ziweiSiHuaFeiXingDB";

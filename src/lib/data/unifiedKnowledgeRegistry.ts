@@ -37,7 +37,7 @@ import {
   SEPHIROTH_NODES,
   THREE_NEGATIVE_VEILS,
 } from "./kabbalahTreeDB";
-import { SACRED_GEMATRIA_LEXICON } from "../engines/kabbalahGematriaEngine";
+import { SACRED_GEMATRIA_LEXICON } from "./kabbalahGematriaLexiconDB";
 import { KANGXI_CHAR_DB, NUMEROLOGY_81_DB } from "./kangxiAnd81DB";
 import { SANCAI_125_DB, ZODIAC_RADICAL_RULES } from "./nameologyDeepDB";
 import { TAROT_78_DECK } from "./tarot78DB";
@@ -72,7 +72,7 @@ import {
   ZHOUYI_DAXIANG_64_DB,
 } from "./ichingClassicsCanonDB";
 import { GENE_KEYS_64_DB } from "./geneKeys64DB";
-import { ELDER_FUTHARK_24 } from "../engines/runesEngine";
+import { ELDER_FUTHARK_24 } from "./runesElderFutharkDB";
 import { GLOSSARY_LIST } from "../glossary";
 import { PLAIN_TERM_DICTIONARY } from "../plainGuides";
 

@@ -403,3 +403,35 @@ export async function run(ctx) {
     assert.ok(archDoc.includes("Zero-Emoji Editorial Policy"), "Architecture doc must document Zero-Emoji Editorial Policy");
   });
 }
+
+// Test #66: Clean Architecture Layer Boundary Guard (app -> components -> engines -> data -> types)
+{
+  const violations = [];
+  const impRe = /from\s+["']([^"']+)["']/g;
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (/\.(ts|tsx)$/.test(entry.name)) {
+        const rel = path.relative(process.cwd(), full).replace(/\\/g, "/");
+        const content = fs.readFileSync(full, "utf8");
+        let m;
+        while ((m = impRe.exec(content)) !== null) {
+          const target = m[1];
+          if (rel.startsWith("src/lib/") && (target.includes("/components") || target.includes("@/app"))) {
+            violations.push(`${rel} -> ${target} (lib must not import components/app)`);
+          }
+          if (rel.startsWith("src/lib/data/") && (target.includes("/engines") || target.startsWith("../engines"))) {
+            violations.push(`${rel} -> ${target} (data must not import engines)`);
+          }
+          if (rel.startsWith("src/components/") && target.startsWith("@/app/")) {
+            violations.push(`${rel} -> ${target} (components must not import app routes)`);
+          }
+        }
+      }
+    }
+  };
+  walk(path.join(process.cwd(), "src"));
+  assert.equal(violations.length, 0, `Architecture layer violations found:\n${violations.join("\n")}`);
+  console.log("✓ Test #66: Clean Architecture Layer Boundary Guard passed (0 cross-layer violations)");
+}

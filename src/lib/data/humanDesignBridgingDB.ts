@@ -12,7 +12,7 @@
 
 import type { HDCenterKey, HumanDesignResult } from "@/lib/types";
 import { HD_GATES_DB } from "@/lib/data/astroAndHumanDesignDB";
-import { ALL_CHANNELS } from "@/lib/engines/humanDesignEngine";
+import { ALL_CHANNELS } from "./humanDesignChannelsDB";
 
 export interface BridgingGateHit {
   gate: number;

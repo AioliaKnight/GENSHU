@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { TabKey } from "@/components/layout/MobileBottomNav";
+import type { TabKey } from "./types";
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mingli-studio.vercel.app";
 export const SITE_BRAND = "GENSHU · 天機玄樞";
