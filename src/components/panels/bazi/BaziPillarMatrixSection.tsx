@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { LayoutGrid, Layers, Sparkles, Table2 } from "lucide-react";
 import type { BaziResult } from "@/lib/types";
 import { PILLAR_LIFE_STAGE, TEN_GOD_PLAIN } from "@/lib/plainGuides";
@@ -74,7 +74,7 @@ export function BaziPillarMatrixSection({
 
       <AnimatePresence initial={false}>
         {pillarViewMode === "classical" ? (
-          <motion.div
+          <m.div
             key="view-classical"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -477,9 +477,9 @@ export function BaziPillarMatrixSection({
               <span>每柱預設依「吉神 → 動能 → 警醒」優先顯示核心 3 顆，確保盤面嚴謹對齊不跑版。</span>
               <span>點選任一神煞可看白話詳解，或展開全部檢視。</span>
             </div>
-          </motion.div>
+          </m.div>
         ) : (
-          <motion.div
+          <m.div
             key="view-cards"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -493,7 +493,7 @@ export function BaziPillarMatrixSection({
               const visibleCardStars = expandAllPillarShenSha ? pStars : pStars.slice(0, 4);
               const hiddenCardCount = Math.max(0, pStars.length - visibleCardStars.length);
               return (
-                <motion.div
+                <m.div
                   key={p.label}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -624,10 +624,10 @@ export function BaziPillarMatrixSection({
                     <strong className="tone-gold">{p.tenGod}白話：</strong>
                     {TEN_GOD_PLAIN[p.tenGod] || "主導此階段互動能量"}
                   </div>
-                </motion.div>
+                </m.div>
               );
             })}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 

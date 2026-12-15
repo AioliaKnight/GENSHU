@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Flame, Sparkles } from "lucide-react";
 import type { BaziResult } from "@/lib/types";
 
@@ -63,7 +63,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                       <span className="font-mono font-bold tone-gold">{cluster.pct}%</span>
                     </div>
                     <div className="h-1.5 rounded-full bar-track overflow-hidden">
-                      <motion.div
+                      <m.div
                         className="h-full rounded-full"
                         initial={{ width: 0 }}
                         animate={{ width: `${Math.max(5, cluster.pct)}%` }}
@@ -86,7 +86,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
             <div className="lg:col-span-5">
               <AnimatePresence initial={false}>
                 {activeTenGodCluster && (
-                  <motion.div
+                  <m.div
                     key={activeTenGodCluster.key}
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -109,7 +109,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                       <strong>適配職涯與場景：</strong>
                       {activeTenGodCluster.careerCue}
                     </div>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>
@@ -221,7 +221,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {bazi.facetCommentaries.map((f, idx) => (
-              <motion.article
+              <m.article
                 key={f.key}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -236,7 +236,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                     </span>
                   </div>
                   <div className="h-1.5 rounded-full bar-track overflow-hidden">
-                    <motion.div
+                    <m.div
                       className="h-full rounded-full"
                       initial={{ width: 0 }}
                       animate={{ width: `${Math.min(100, Math.max(15, f.score))}%` }}
@@ -289,7 +289,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                   </div>
                   <div className="text-[10.5px] text-[var(--text-muted)]">依據：{f.basis}</div>
                 </div>
-              </motion.article>
+              </m.article>
             ))}
           </div>
         </section>

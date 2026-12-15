@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { GENSHU_PALETTE } from "@/lib/palette";
 import { getStudioRouteBySlug, MODULE_SLUGS, SITE_BRAND } from "@/lib/seoRoutes";
 
@@ -17,7 +18,7 @@ export default async function ModuleOpenGraphImage({
   const { module: slug } = await params;
   const route = getStudioRouteBySlug(slug);
   const title = route ? route.title : "人類原廠使用說明書・東西十脈交叉論證";
-  const subtitle = route ? route.description : "結合天文曆法科學與 47 座古典原典庫的東西十脈平台。";
+  const subtitle = route ? route.description : `結合天文曆法科學與 ${KB_MANIFEST.dbFileCount} 座古典與實戰原典庫的東西十脈平台。`;
   const badgeName = route ? route.name : "全卷專館";
   const routePath = route ? route.path : "/";
   const chips = (route?.keywords ?? ["八字排盤", "紫微斗數", "易經八卦", "西洋星盤"]).slice(0, 6);

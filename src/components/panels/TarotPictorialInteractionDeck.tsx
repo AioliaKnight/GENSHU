@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { getTarotArtworkPath } from "@/lib/data/tarot78DB";
 import { getCardPictorialMeta } from "@/lib/data/tarotPictorialInteractionDB";
 import type {
@@ -211,7 +211,7 @@ export function TarotPictorialInteractionDeck({
 
         {/* SUB-VIEW A: FOCUSED PAIR INTERACTION (GAZE × BODY × ITEMS) */}
         {subView === "pairs" && activeLink && (
-          <motion.div
+          <m.div
             key={`pair-link-${activeLink.fromIndex}-${activeLink.toIndex}`}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
@@ -309,12 +309,12 @@ export function TarotPictorialInteractionDeck({
               <strong>▸ 此組互動實戰解法：</strong>
               {activeLink.practicalTakeaway}
             </div>
-          </motion.div>
+          </m.div>
         )}
 
         {/* SUB-VIEW B: FULL-SPREAD ATMOSPHERE, MOTIF BRIDGES & CANDID GOOD/BAD CONCLUSION */}
         {subView === "overview" && (
-          <motion.div
+          <m.div
             key="pictorial-overview"
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
@@ -387,7 +387,7 @@ export function TarotPictorialInteractionDeck({
                 {report.decisiveConclusion.replace(/^牌面直斷：/, "")}
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </div>
     </div>

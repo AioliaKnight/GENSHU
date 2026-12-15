@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import type { HDCenterKey, HumanDesignResult } from "@/lib/types";
 import { HD_CHANNELS_DB, HD_GATES_DB } from "@/lib/data/astroAndHumanDesignDB";
 import { analyzeHumanDesignStructure } from "@/lib/data/humanDesignBridgingDB";
@@ -697,7 +697,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
           </div>
 
           {/* Sacred Drafting Canvas Stage */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
@@ -1043,11 +1043,11 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
               {/* 9 Crystal-Cut Interactive Energy Centers */}
               {CENTERS_META.map((c) => renderShape(c))}
             </svg>
-          </motion.div>
+          </m.div>
 
           {/* Interactive Live Telemetry Pill (Hovered/Focused Channel or Center Status) */}
           <AnimatePresence initial={false}>
-            <motion.div
+            <m.div
               key={
                 activeChannelInspectId
                   ? `chan-${activeChannelInspectId}`
@@ -1099,7 +1099,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                   </span>
                 </>
               )}
-            </motion.div>
+            </m.div>
           </AnimatePresence>
 
           {/* Compact Dual-Color & Bridging Legend */}

@@ -28,8 +28,11 @@ Layer 4 (Client UI & Shell)   src/components/**/*.tsx    (Modular panels & commo
   - `src/components/panels/tarot/`: `tarotHelpers.tsx`, `TarotRitualStage.tsx`, `TarotSpreadTable.tsx`, `TarotCardInspector.tsx`, `TarotReadingTabs.tsx` (+ existing atlas/dialog/decision/daily cards).
   - `src/components/panels/fengshui/`: `luopanGeometry.ts`, `LuopanCompassDial.tsx`, `LuopanInsightTabs.tsx`, `LuopanSensorModal.tsx`, `XuanKongBaZhaiCard.tsx`.
   - `src/components/panels/bazi/`: `baziHelpers.ts`, `BaziPillarMatrixSection.tsx`, `BaziTenGodAndFacetsSection.tsx`, `BaziClassicalBooksCard.tsx` (+ existing dynamic tabs).
+  - `src/components/panels/ziwei/`: `ziweiHelpers.ts`, `ZiWeiPalaceCells.tsx`, `ZiWeiPalaceInspector.tsx`, `ZiWeiClassicsAndSiHuaSection.tsx`, `ZiWeiMonthlyHoroscopeCard.tsx`.
+  - `src/components/panels/iching/`: `IchingStudioShared.tsx`, `IchingBaguaCompassTab.tsx`, `IchingHexagramQueryBar.tsx`, `IchingHexagramMatrix.tsx`, `IchingHexagramDossier.tsx`, `LiuYaoYingQiCard.tsx`.
   - `src/components/common/glossary/`: `GlossaryCanonsTab.tsx`, `GlossaryVaultTab.tsx`, `GlossaryCyclesAndSystemsTabs.tsx` (zero static heavy-DB imports; data passed from `/api/kb`).
   - `src/components/common/birth-profile/`: `birthProfileHelpers.ts`, `BirthProfileFormSteps.tsx`, `SavedProfileQuickEditBox.tsx`, `BirthProfileVaultTab.tsx`.
+  - **GEO & MCP Discovery**: `public/llms.txt` (`llmstxt.org` standard) + `/api/mcp` with `readOnlyHint`/`idempotentHint`/`openWorldHint` annotations.
 
 ### Critical Bundle Isolation Rule
 - **Never** statically import large `src/lib/data/*` modules inside `"use client"` components when the data can be served via `/api/analyze` or `/api/kb`.

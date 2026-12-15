@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import type { BaziResult, ElementName, NameologyResult } from "@/lib/types";
 import {
   analyzeWuXingTongGuan,
@@ -357,7 +357,7 @@ export function WuXingSynergyWheel({
                   (el === tongGuan.bridgeElement && nextEl === tongGuan.clashPair[1]));
               const isHighlighted = el === activeEl || nextEl === activeEl || Boolean(isBridgeEdge);
               return (
-                <motion.line
+                <m.line
                   key={`gen-${el}`}
                   x1={from.x}
                   y1={from.y}
@@ -549,7 +549,7 @@ export function WuXingSynergyWheel({
           </div>
 
           <AnimatePresence initial={false}>
-            <motion.div
+            <m.div
               key={`${subTab}-${activeEl}`}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
@@ -865,7 +865,7 @@ export function WuXingSynergyWheel({
                   </div>
                 </div>
               )}
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </div>
       </div>

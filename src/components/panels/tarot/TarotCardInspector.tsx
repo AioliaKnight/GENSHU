@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Compass, RotateCw, ZoomIn } from "lucide-react";
 import { getTarotArtworkPath } from "@/lib/data/tarot78DB";
 import { TAROT_78_VISUAL_JUNG_DB } from "@/lib/data/tarotVisualJungDB";
@@ -43,7 +43,7 @@ export function TarotCardInspector({
   return (
     <section className="antique-frame rounded-xl p-4 sm:p-5 overflow-hidden">
       <AnimatePresence initial={false}>
-        <motion.div
+        <m.div
           key={`active-card-${activeCard.cardId}-${activeCard.positionIndex}`}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -465,7 +465,7 @@ export function TarotCardInspector({
               )}
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </section>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import type { DaoistBaziProfile } from "@/lib/types";
 import { Scale, Sparkles } from "lucide-react";
 
@@ -72,7 +72,7 @@ export function BaziBoneWeightCard({
                   </span>
                 </div>
                 <div className="h-1.5 rounded-full bar-track overflow-hidden">
-                  <motion.div
+                  <m.div
                     className="h-full rounded-full"
                     initial={{ width: 0 }}
                     animate={{ width: `${Math.max(10, sharePct)}%` }}
@@ -106,7 +106,7 @@ export function BaziBoneWeightCard({
             style={{ left: "35.3%" }}
             title="全人群平均骨重約 3.9 兩"
           />
-          <motion.div
+          <m.div
             className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[var(--accent-cinnabar)] border-2 border-[var(--bg-card)] "
             initial={{ left: "35%" }}
             animate={{ left: `${rulerPct}%` }}
@@ -140,7 +140,7 @@ export function BaziBoneWeightCard({
         </div>
 
         <AnimatePresence initial={false}>
-          <motion.div
+          <m.div
             key={activeModeLabel}
             initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
@@ -155,7 +155,7 @@ export function BaziBoneWeightCard({
               <strong className="tone-jade">現代白話解析：</strong>
               {activeNote}
             </p>
-          </motion.div>
+          </m.div>
         </AnimatePresence>
 
         {boneWeight.leapMonthNote && (

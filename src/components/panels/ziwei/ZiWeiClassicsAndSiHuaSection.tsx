@@ -1,0 +1,461 @@
+"use client";
+
+import React, { useMemo, useState } from "react";
+import type { ZiWeiResult } from "@/lib/types";
+import type { PlanTier } from "@/lib/entitlements";
+import { PaywallGate } from "@/components/common/PaywallGate";
+import { MotionStaggerGrid, MotionStaggerItem } from "@/components/common/MotionPrimitives";
+import { matchZiWeiClassicalVerses } from "@/lib/data/ziweiClassicsCanonDB";
+import { computeZiWeiFlyingSiHua } from "@/lib/data/ziweiSiHuaFeiXingDB";
+import { buildZiWeiSixDomainsV2 } from "@/lib/data/ziweiSixDomainsDB";
+import { AlertTriangle, BookOpen, Orbit, ShieldAlert, Target } from "lucide-react";
+import {
+  normalizePalaceKey,
+  type DeepStudioTab,
+  type FlyingScope,
+} from "./ziweiHelpers";
+
+export interface ZiWeiClassicsAndSiHuaSectionProps {
+  ziwei: ZiWeiResult;
+  tier: PlanTier;
+  mingIdx: number;
+  decadalMingIdx: number;
+  onUpgradeClick: () => void;
+  onJumpToPalaceAndFocus: (idx: number) => void;
+}
+
+export function ZiWeiClassicsAndSiHuaSection({
+  ziwei,
+  tier,
+  mingIdx,
+  decadalMingIdx,
+  onUpgradeClick,
+  onJumpToPalaceAndFocus,
+}: ZiWeiClassicsAndSiHuaSectionProps) {
+  const [studioTab, setStudioTab] = useState<DeepStudioTab>("six_domains");
+  const [flyingScope, setFlyingScope] = useState<FlyingScope>("ming");
+  const [classicFilter, setClassicFilter] = useState<string>("全部");
+
+  // Six-Domain Life Synthesis Dossier (事業/財富/感情/遷移/福德/田宅 — Topic-Pure V2)
+  const sixDomains = useMemo(() => buildZiWeiSixDomainsV2(ziwei), [ziwei]);
+
+  // Matched Classical Verses (《全書・骨髓賦／太微賦》× 倪海廈《天紀》)
+  const canonMatch = useMemo(() => matchZiWeiClassicalVerses(ziwei.palaces), [ziwei.palaces]);
+
+  // Three-Scope Northern-School Flying SiHua (本命宮干 / 大限宮干 / 流年干)
+  const flyingTriad = useMemo(() => {
+    const decP = ziwei.palaces[decadalMingIdx] || ziwei.palaces[mingIdx];
+    const decFly = computeZiWeiFlyingSiHua(
+      ziwei.palaces,
+      `大限命宮干（${decP.heavenlyStem}${decP.earthlyBranch}・${normalizePalaceKey(decP.name)}）`,
+      decP.name,
+      decP.heavenlyStem
+    );
+    return {
+      ming: ziwei.flyingSiHua?.mingPalace || null,
+      decadal: decFly,
+      yearly: ziwei.flyingSiHua?.yearly || null,
+    };
+  }, [ziwei.palaces, ziwei.flyingSiHua, decadalMingIdx, mingIdx]);
+
+  const activeFlyingData =
+    flyingScope === "decadal"
+      ? flyingTriad.decadal
+      : flyingScope === "yearly"
+      ? flyingTriad.yearly
+      : flyingTriad.ming;
+
+  const classicCategories = useMemo(() => {
+    const cats = Array.from(new Set(canonMatch.matched.map((v) => v.category)));
+    return ["全部", ...cats];
+  }, [canonMatch.matched]);
+
+  const filteredVerses = useMemo(() => {
+    if (classicFilter === "全部") return canonMatch.matched;
+    return canonMatch.matched.filter((v) => v.category === classicFilter);
+  }, [canonMatch.matched, classicFilter]);
+
+  return (
+    <section className="antique-frame rounded-xl p-4 sm:p-5 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h4 className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2">
+            <Orbit className="w-4 h-4 tone-cinnabar" />
+            紫微深研工作台
+          </h4>
+          <p className="text-xs text-[var(--text-muted)] mt-0.5">
+            整合六大人生面向專論、三代飛星四化軌跡與《全書》實盤命中原典，互補不重複。
+          </p>
+        </div>
+
+        <div className="inline-flex flex-wrap rounded-xl p-1 surface-elevated border border-[var(--border-subtle)] text-xs gap-1">
+          <button
+            type="button"
+            onClick={() => setStudioTab("six_domains")}
+            className={`px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
+              studioTab === "six_domains"
+                ? "btn-imperial "
+                : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+            }`}
+          >
+            <Target className="w-3.5 h-3.5" />
+            六大人生專論
+          </button>
+          <button
+            type="button"
+            onClick={() => setStudioTab("flying_timing")}
+            className={`px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
+              studioTab === "flying_timing"
+                ? "btn-imperial "
+                : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+            }`}
+          >
+            <ShieldAlert className="w-3.5 h-3.5" />
+            飛星四化 × 風險閥
+            {ziwei.huaJiAlerts.length > 0 && (
+              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-black/15">
+                {ziwei.huaJiAlerts.length}
+              </span>
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => setStudioTab("classics")}
+            className={`px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
+              studioTab === "classics"
+                ? "btn-imperial "
+                : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+            }`}
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            《全書》古賦原典
+            <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-black/15">
+              {canonMatch.matched.length}
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {/* STUDIO TAB 1: Six Life Domains Thematic Synthesis (Topic-Pure V2) */}
+      {studioTab === "six_domains" && (
+        <MotionStaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {sixDomains.map((d) => {
+            const badgeTone =
+              d.tone === "jade"
+                ? "pill-jade"
+                : d.tone === "cinnabar"
+                ? "pill-cinnabar"
+                : d.tone === "indigo"
+                ? "pill-indigo"
+                : "pill-gold";
+            return (
+              <MotionStaggerItem key={d.id}>
+                <article className="surface-card card-interactive rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5 h-full flex flex-col justify-between text-xs">
+                  <div className="space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                          {d.label}
+                          <span className="ml-1.5 text-[11px] font-normal text-[var(--text-muted)]">
+                            · {d.palaceName}
+                          </span>
+                        </div>
+                        <div className="text-[11px] tone-cinnabar font-bold mt-0.5">
+                          {d.starsLabel}
+                        </div>
+                      </div>
+                      <span className={`tag-slip text-[10.5px] font-bold shrink-0 ${badgeTone}`}>
+                        {d.headline}
+                      </span>
+                    </div>
+
+                    {d.signalBadges.length > 0 && (
+                      <div className="flex flex-wrap gap-1">
+                        {d.signalBadges.map((sig) => (
+                          <span
+                            key={sig}
+                            className="text-[10.5px] px-1.5 py-0.5 rounded-md surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)] font-semibold"
+                          >
+                            {sig}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    <p className="text-[11.5px] leading-[1.72] text-[var(--text-main)]/92">
+                      {d.summary}
+                    </p>
+
+                    <div className="space-y-1.5 text-[11px] pt-1 border-t border-[var(--border-subtle)]/70">
+                      <div className="rounded-lg px-2.5 py-1.5 bg-[var(--accent-jade)]/8 border border-[var(--accent-jade)]/18 leading-relaxed text-[var(--text-main)]/92">
+                        <strong className="tone-jade">✦ 優勢：</strong>
+                        {d.strength}
+                      </div>
+                      <div className="rounded-lg px-2.5 py-1.5 bg-[var(--accent-cinnabar)]/6 border border-[var(--accent-cinnabar)]/18 leading-relaxed text-[var(--text-main)]/92">
+                        <strong className="tone-cinnabar">▸ 留意：</strong>
+                        {d.watchout}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 border-t border-[var(--border-subtle)]/70 space-y-1.5">
+                    <p className="text-[11px] leading-relaxed tone-indigo font-medium">
+                      ▸ {d.action}
+                    </p>
+                    <div className="flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => onJumpToPalaceAndFocus(d.palaceIndex)}
+                        className="text-[10.5px] font-bold tone-cinnabar hover:underline cursor-pointer"
+                      >
+                        定位{d.palaceName} ▸
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </MotionStaggerItem>
+            );
+          })}
+        </MotionStaggerGrid>
+      )}
+
+      {/* STUDIO TAB 2: Unified Northern-School Flying SiHua (本命/大限/流年) + Hua Ji Alerts & Empty Palaces */}
+      {studioTab === "flying_timing" && (
+        <div className="space-y-4">
+          {/* 3-Scope Flying-Star SiHua Tracer */}
+          <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-3 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="section-kicker tone-cinnabar">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-cinnabar)]" />
+                北派飛星四化三代追蹤（點擊卡片直接跳宮）
+              </div>
+              <div className="inline-flex rounded-lg p-0.5 surface-elevated border border-[var(--border-subtle)] text-[11px]">
+                {(
+                  [
+                    ["ming", "本命宮干飛星"],
+                    ["decadal", "大限宮干飛星"],
+                    ["yearly", `${ziwei.targetYearInfo.year}流年干飛星`],
+                  ] as const
+                ).map(([k, lbl]) => (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => setFlyingScope(k)}
+                    className={`px-2.5 py-1 rounded-md font-bold cursor-pointer transition-all ${
+                      flyingScope === k
+                        ? "btn-imperial "
+                        : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    {lbl}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {activeFlyingData && (
+              <>
+                <div className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
+                  {activeFlyingData.summary}
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                  {activeFlyingData.traces.map((tr) => {
+                    const toneCls =
+                      tr.sihua === "化祿"
+                        ? "callout-jade"
+                        : tr.sihua === "化權"
+                        ? "callout-gold"
+                        : tr.sihua === "化科"
+                        ? "callout-indigo"
+                        : "callout-cinnabar";
+                    const badgeCls =
+                      tr.sihua === "化祿"
+                        ? "pill-jade"
+                        : tr.sihua === "化權"
+                        ? "pill-gold"
+                        : tr.sihua === "化科"
+                        ? "pill-indigo"
+                        : "pill-cinnabar";
+                    return (
+                      <button
+                        key={`${flyingScope}-${tr.sihua}-${tr.star}`}
+                        type="button"
+                        onClick={() => {
+                          const target = ziwei.palaces.find((p) => p.name === tr.targetPalace);
+                          if (target) onJumpToPalaceAndFocus(target.index);
+                        }}
+                        className={`editorial-callout ${toneCls} text-left space-y-1.5 cursor-pointer hover:border-[var(--border-strong)] transition-all active:scale-[0.99]`}
+                      >
+                        <div className="flex items-center justify-between gap-1 flex-wrap">
+                          <span className={`tag-slip ${badgeCls} text-[10px] font-bold`}>
+                            {tr.sihua} · {tr.star}
+                          </span>
+                          <span className="font-mono text-[10.5px] font-bold text-[var(--text-main)]">
+                            → {tr.targetPalaceShort}
+                            {tr.isSelfTransform ? "（自化）" : tr.clashPalace ? ` 沖${tr.clashPalace}` : ""}
+                          </span>
+                        </div>
+                        <div className="font-bold text-[11px] text-[var(--text-main)] leading-snug">
+                          {tr.classicalCue}
+                        </div>
+                        <p className="text-[10.5px] leading-[1.6] text-[var(--text-muted)]">
+                          {tr.actionTip}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+          </div>
+
+          {/* Hua Ji Chong Alerts & Empty Palaces (Commercial Pro Gate) */}
+          <PaywallGate
+            tier={tier}
+            feature="ziwei_huaji_alerts"
+            title="解鎖本命 × 大限 × 流年「化忌疊沖」年度風險警報"
+            description="提前辨識今年最容易出狀況的宮位軸線與空宮借星折算影響，讓你在關鍵決策前做好避險準備。"
+            bullets={[
+              "自動偵測雙化忌疊沖與流年引動本命化忌軸線",
+              "量化年度時空壓力指數（0–100）與具體行動建議",
+              "完整列出十二宮空宮借星清單與 70% 能量調整標記",
+            ]}
+            onUpgradeClick={onUpgradeClick}
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div className="surface-card rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
+                <h5 className="font-bold text-sm flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4 tone-cinnabar" />
+                  化忌疊沖與年度風險閥檢測
+                </h5>
+                {ziwei.huaJiAlerts.map((a, i) => (
+                  <div key={i} className="surface-elevated rounded-xl p-3 space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`text-[10.5px] px-2 py-0.5 rounded font-bold ${
+                          a.level === "高壓" ? "pill-cinnabar" : "pill-ochre"
+                        }`}
+                      >
+                        {a.level}
+                      </span>
+                      <span className="text-[10.5px] text-[var(--text-muted)]">{a.basis}</span>
+                    </div>
+                    <p className="text-xs leading-relaxed">{a.description}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="surface-card rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
+                <h5 className="font-bold text-sm">空宮借對宮主星清單（70% 能量折算規則）</h5>
+                {ziwei.emptyPalaces.length > 0 ? (
+                  <div className="space-y-2">
+                    {ziwei.emptyPalaces.map((ep) => {
+                      const targetP = ziwei.palaces.find((p) => p.name === ep.palace);
+                      return (
+                        <button
+                          key={ep.palace}
+                          type="button"
+                          onClick={() => targetP && onJumpToPalaceAndFocus(targetP.index)}
+                          className="w-full surface-elevated hover:border-[var(--accent-gold)] border border-transparent rounded-xl p-3 flex items-center justify-between text-xs gap-2 cursor-pointer transition-all"
+                        >
+                          <div className="text-left">
+                            <strong className="tone-indigo">{normalizePalaceKey(ep.palace)}</strong>
+                            <span className="text-[var(--text-muted)] ml-1.5">
+                              借對宮【{normalizePalaceKey(ep.borrowedFrom)}】
+                            </span>
+                          </div>
+                          <span className="font-semibold text-right">{ep.stars.join(" · ")}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p className="text-xs text-[var(--text-muted)]">
+                    本命盤十二宮皆有主星進駐，無空宮借星現象。
+                  </p>
+                )}
+              </div>
+            </div>
+          </PaywallGate>
+        </div>
+      )}
+
+      {/* STUDIO TAB 3: Classical Verses (《全書・骨髓賦／太微賦》× 倪海廈《天紀》) */}
+      {studioTab === "classics" && (
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="text-[var(--text-muted)]">
+              依據命宮主星（{canonMatch.mingStars.join("、") || "空宮借星"}）與三方四正星群，自 36 條《骨髓賦／太微賦／天紀》精準檢索：
+            </span>
+            <div className="flex flex-wrap gap-1">
+              {classicCategories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setClassicFilter(cat)}
+                  className={`px-2.5 py-1 rounded-full text-[10.5px] font-bold cursor-pointer transition-all ${
+                    classicFilter === cat
+                      ? "btn-imperial"
+                      : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {filteredVerses.length > 0 ? (
+            <MotionStaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              {filteredVerses.slice(0, 6).map((v) => (
+                <MotionStaggerItem key={v.id}>
+                  <article className="surface-card card-interactive rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5 h-full flex flex-col justify-between">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <span className="font-serif-editorial font-bold text-sm sm:text-[15px] text-[var(--text-main)] tracking-wide">
+                          {v.name}
+                        </span>
+                        <span
+                          className={`text-[10px] px-2.5 py-0.5 rounded-full font-bold ${
+                            v.category === "定貴局"
+                              ? "pill-gold"
+                              : v.category === "定富局"
+                              ? "pill-jade"
+                              : v.category === "定才藝與異途"
+                              ? "pill-indigo"
+                              : "pill-cinnabar"
+                          }`}
+                        >
+                          {v.category}
+                        </span>
+                      </div>
+                      <blockquote className="text-xs px-3 py-2 rounded-lg surface-elevated border-l-3 border-[var(--accent-gold)] text-[var(--text-main)]/95">
+                        「{v.originalVerse}」
+                      </blockquote>
+                      <p className="text-xs leading-[1.78] text-[var(--text-main)]/90">
+                        {v.plainMeaning}
+                      </p>
+                    </div>
+                    <div className="space-y-1.5 pt-1">
+                      <div className="text-[11.5px] px-3 py-2 rounded-lg surface-elevated leading-relaxed">
+                        <strong className="tone-jade">▸ 現代應用：</strong>
+                        {v.modernAdvice}
+                      </div>
+                      <div className="text-[10px] text-[var(--text-muted)] tracking-wide">
+                        典籍出處：{v.sourceBook}
+                      </div>
+                    </div>
+                  </article>
+                </MotionStaggerItem>
+              ))}
+            </MotionStaggerGrid>
+          ) : (
+            <p className="text-xs text-[var(--text-muted)] py-4 text-center">
+              此分類暫無命中原典，請切換「全部」檢視完整命中古賦。
+            </p>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}

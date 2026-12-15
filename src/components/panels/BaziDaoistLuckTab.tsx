@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { m as fm } from "framer-motion";
 import type { BaziResult, ElementName } from "@/lib/types";
 import type { PlanTier } from "@/lib/entitlements";
 import { PaywallGate } from "@/components/common/PaywallGate";
@@ -264,7 +264,7 @@ export function BaziDaoistLuckTab({
                       {m.score}
                     </span>
                     <div className="w-full h-16 flex items-end justify-center">
-                      <motion.div
+                      <fm.div
                         initial={{ height: 6 }}
                         animate={{ height: `${barH}px` }}
                         transition={{ duration: 0.45, delay: idx * 0.025 }}

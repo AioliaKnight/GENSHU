@@ -4,7 +4,7 @@ import { PanelErrorBoundary } from "@/components/common/PanelErrorBoundary";
 
 import React, { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   Sparkles,
   Zap,
@@ -670,7 +670,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                     ))}
 
                   {/* Animated Lightning Flash (1→10) or Authentic Serpent of Wisdom (32→12) */}
-                  <motion.polyline
+                  <m.polyline
                     key={flowMode}
                     points={flowMode === "lightning" ? LIGHTNING_POLYLINE_2D : SERPENT_POLYLINE_2D}
                     fill="none"
@@ -1268,7 +1268,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                     </span>
                   </div>
                   <div className="h-1.5 rounded-full bar-track overflow-hidden">
-                    <motion.div
+                    <m.div
                       initial={{ width: 0 }}
                       animate={{ width: `${Math.max(pct, count > 0 ? 8 : 0)}%` }}
                       transition={{ duration: 0.65, ease: "easeOut" }}

@@ -158,6 +158,7 @@ export async function POST(req: Request) {
           jsonrpc: "2.0",
           id,
           result: {
+            isError: false,
             content: [
               {
                 type: "text",

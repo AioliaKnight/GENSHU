@@ -621,5 +621,13 @@ export async function run(ctx) {
     }
     const skillSrc = fs.readFileSync(path.join(process.cwd(), "skills/mingli-unified/SKILL.md"), "utf8");
     assert.equal(skillSrc.includes("POST /api/consult"), false, "skills/mingli-unified/SKILL.md must not list sunset POST /api/consult endpoint");
+
+    // 5. Verify GEO llms.txt & MCP 2026 read-only deterministic annotations
+    assert.ok(fs.existsSync(path.join(process.cwd(), "public/llms.txt")), "public/llms.txt must exist for AI search discovery");
+    const mcpSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/mcp/manifest.ts"), "utf8");
+    assert.ok(
+      mcpSrc.includes("readOnlyHint: true") && mcpSrc.includes("idempotentHint: true") && mcpSrc.includes("openWorldHint: false"),
+      "src/lib/mcp/manifest.ts must declare MCP readOnly/idempotent/openWorld tool annotations",
+    );
   });
 }

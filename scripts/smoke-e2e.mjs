@@ -18,10 +18,23 @@ import net from "node:net";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { chromium } from "playwright-core";
-import { STUDIO_ROUTES } from "../src/lib/seoRoutes.ts";
 
 const ROOT = process.cwd();
 const EXTERNAL_BASE_URL = process.env.E2E_BASE_URL || "";
+
+function loadCanonicalRoutePaths() {
+  const src = fs.readFileSync(path.join(ROOT, "src/lib/seoRoutes.ts"), "utf8");
+  const paths = [];
+  const re = /\bpath:\s*"(\/[^"]*)"/g;
+  let m;
+  while ((m = re.exec(src)) !== null) {
+    if (!paths.includes(m[1])) paths.push(m[1]);
+  }
+  if (paths.length < 19) {
+    throw new Error(`Expected >= 19 canonical routes in src/lib/seoRoutes.ts, found ${paths.length}`);
+  }
+  return paths;
+}
 
 function resolveChromeExecutable() {
   const candidates = [
@@ -189,7 +202,7 @@ async function runSuite() {
     args: ["--no-sandbox", "--disable-dev-shm-usage"],
   });
 
-  const allPaths = STUDIO_ROUTES.map((r) => r.path);
+  const allPaths = loadCanonicalRoutePaths();
   const yinSamplePaths = ["/", "/bazi", "/ziwei", "/tarot", "/timing", "/kabbalah", "/living-chart"];
 
   const matrices = [

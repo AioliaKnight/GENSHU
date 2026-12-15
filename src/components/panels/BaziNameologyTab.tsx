@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import type {
   BaziResult,
   ElementName,
@@ -287,7 +287,7 @@ export function BaziNameologyTab({
                     </span>
                   </div>
                   <div className="h-1.5 rounded-full bar-track overflow-hidden">
-                    <motion.div
+                    <m.div
                       className="h-full rounded-full"
                       initial={{ width: 0 }}
                       animate={{ width: `${Math.min(100, Math.max(8, pct))}%` }}
@@ -331,7 +331,7 @@ export function BaziNameologyTab({
             <div className="flex items-center justify-between gap-1.5 sm:gap-3 py-1">
               {sanCaiNodes.map((node, i) => (
                 <React.Fragment key={node.label}>
-                  <motion.button
+                  <m.button
                     type="button"
                     onClick={() => openGridByLabel(node.label)}
                     initial={{ opacity: 0, scale: 0.92 }}
@@ -351,16 +351,16 @@ export function BaziNameologyTab({
                     <div className="text-[10.5px] text-[var(--text-muted)] mt-1 truncate">
                       {node.baziFit}
                     </div>
-                  </motion.button>
+                  </m.button>
                   {i < 2 && (
-                    <motion.div
+                    <m.div
                       initial={{ opacity: 0, x: -4 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.3, delay: 0.12 + i * 0.08 }}
                       className="shrink-0 flex flex-col items-center tone-gold"
                     >
                       <ArrowRight className="w-4 h-4" />
-                    </motion.div>
+                    </m.div>
                   )}
                 </React.Fragment>
               ))}
@@ -480,7 +480,7 @@ export function BaziNameologyTab({
       {nameology.facets && nameology.facets.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {nameology.facets.map((nf, idx) => (
-            <motion.div
+            <m.div
               key={nf.facet}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -501,7 +501,7 @@ export function BaziNameologyTab({
                 </span>
               </div>
               <div className="h-1 rounded-full bar-track overflow-hidden">
-                <motion.div
+                <m.div
                   className="h-full rounded-full"
                   initial={{ width: 0 }}
                   animate={{ width: `${Math.min(100, Math.max(15, nf.score))}%` }}
@@ -516,7 +516,7 @@ export function BaziNameologyTab({
                 <CheckCircle2 className="w-3.5 h-3.5 tone-jade shrink-0 mt-0.5" />
                 <span>{nf.tip}</span>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       )}

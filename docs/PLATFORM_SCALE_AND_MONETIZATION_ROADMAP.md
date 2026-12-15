@@ -20,7 +20,7 @@
 
 1. **狀態與權益全留本機**：命盤檔案、占卜日誌與方案狀態目前僅存於瀏覽器 `IndexedDB / localStorage`（`vaultDB.ts` / `storage.ts`），無法跨裝置漫遊，也無法承接真實付費權限。
 2. **單實例記憶體限流與快取**：`apiGuard` 限流與 `analysisCache` 快取目前存在單一 Node.js 實例記憶體中；未來多實例高併發時需視流量導入分散式儲存（如 Upstash Redis）。
-3. **其餘次大型面板持續模組化**：`IchingBaguaStudioPage.tsx`（~2,170 行）與 `ZiWeiGrid.tsx`（~1,960 行）可比照 `v9.65` 模式按需持續拆瘦，以進一步優化行動端重繪效能。
+3. **核心引擎大型單檔後續可選拆解**：前端 7 大 2,000 行級面板已全數拆瘦完成；中長期可視需求按職責拆分 `multiSystemEngine.ts`（~2,428 行）與 `baziEngine.ts`（~2,312 行）。
 4. **工具鏈收尾項目**：`package.json` 內 `@types/three` 仍列於 `dependencies`（可移至 `devDependencies`），並可視團隊規模補齊 `eslint` 靜態規則與深度互動流程 E2E 腳本。
 
 ## 2. 四階段全平台架構演進藍圖
@@ -51,12 +51,10 @@
 
 - **巨型元件與型別模組化（主要項目已完成）**：
   - [x] `src/lib/types.ts` 已按領域拆分為 `src/lib/types/{core,eastern,western,tarotRunes,synthesis}.ts` + Barrel。
-  - [x] `TarotPanel`、`FengShuiLuopan`、`BaziPanel`、`GlossaryModal`、`BirthProfileForm` 已拆解為 20 個高內聚子模組。
-  - [ ] 視效能需求持續拆分 `IchingBaguaStudioPage.tsx` 與 `ZiWeiGrid.tsx`。
+  - [x] `TarotPanel`、`FengShuiLuopan`、`BaziPanel`、`GlossaryModal`、`BirthProfileForm`、`ZiWeiGrid`、`IchingBaguaStudioPage` 全 7 大巨型面板已拆解為 29 個高內聚子模組（全站零 2,000+ 行 UI 單檔）。
 - **前端體積與無障礙優化（主要項目已完成）**：
-  - [x] `AppMotionProvider` 已啟用 `<LazyMotion features={domAnimation}>`、`StudioAppClient` 19 模組切換改用 `startTransition`、全局新增 `color-scheme` 雙主題對齊、`.cv-auto` 與 `#main-content` 無障礙跳轉。
+  - [x] `AppMotionProvider` 已啟用 `<LazyMotion features={domAnimation}>`，11 個純過場面板完成 `motion.* → m.*` 輕量化遷移；`StudioAppClient` 19 模組切換改用 `startTransition`；全局新增 `color-scheme` 雙主題對齊、`.cv-auto` 與 `#main-content` 無障礙跳轉。
   - [x] `@types/three` 已移至 `devDependencies`，確認 `KabbalahTree3DCanvas.tsx` 僅在切入 3D 模式時才動態載入 `three`。
-  - [ ] 逐步將既有重型面板的 `motion.*` 遷移至輕量 `m.*`。
 - **工程品質補齊**：
   - [x] 已建立 `npm run test:e2e`（Playwright 20 路由 × Desktop/Mobile × Yang/Yin 煙霧實測，47 項檢查全綠）並整合至 `.github/workflows/ci.yml`。
   - [ ] 視團隊規模導入 `eslint`，並擴充深度互動流程 E2E（排盤送出、術語搜尋、梅花起卦）。

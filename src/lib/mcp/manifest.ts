@@ -20,15 +20,35 @@ import type { BirthInput, ElementName } from "@/lib/types";
 
 export const MCP_PROTOCOL_VERSION = "2026-07-28";
 
+export interface McpToolAnnotations {
+  title: string;
+  readOnlyHint: boolean;
+  destructiveHint: boolean;
+  idempotentHint: boolean;
+  openWorldHint: boolean;
+}
+
 export interface McpToolDefinition {
   name: string;
+  title: string;
   description: string;
+  annotations: McpToolAnnotations;
   inputSchema: Record<string, unknown>;
 }
+
+const READ_ONLY_DETERMINISTIC = (title: string): McpToolAnnotations => ({
+  title,
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false,
+});
 
 export const MCP_TOOLS_MANIFEST: McpToolDefinition[] = [
   {
     name: "mingli_analyze_full",
+    title: "Unified 10-System East-West Synthesis",
+    annotations: READ_ONLY_DETERMINISTIC("Unified 10-System East-West Synthesis"),
     description:
       "Run full deterministic 10-system East-West synthesis (BaZi + ZiWei + Western Natal + Human Design + Tarot + Vedic + Numerology/Runes + Nameology + Qimen + FengShui) and return Human Operating Manual + 6x10 cross-verification.",
     inputSchema: {
@@ -49,6 +69,8 @@ export const MCP_TOOLS_MANIFEST: McpToolDefinition[] = [
   },
   {
     name: "mingli_bazi_sihe",
+    title: "True Solar Time BaZi & Four-Factor YongShen",
+    annotations: READ_ONLY_DETERMINISTIC("True Solar Time BaZi & Four-Factor YongShen"),
     description:
       "Compute True Solar Time BaZi chart with Four-Factor YongShen Verification (BAZI_SIHE: Strength × Pattern × Climate × Flow), inter-school disagreement detection, and constructive reframing.",
     inputSchema: {
@@ -65,6 +87,8 @@ export const MCP_TOOLS_MANIFEST: McpToolDefinition[] = [
   },
   {
     name: "mingli_compatibility",
+    title: "Three-System Dual-Chart Compatibility",
+    annotations: READ_ONLY_DETERMINISTIC("Three-System Dual-Chart Compatibility"),
     description:
       "Compute 3-System Dual-Chart Compatibility (BaZi 10-Stem & 12-Branch Complement + ZiWei 48-Palace Mutual Flying SiHua + Western 7-Planet 28-Pair Synastry) with 3 distinct relationship lenses (all/romance/business) and East-West cross-verification.",
     inputSchema: {
@@ -78,6 +102,8 @@ export const MCP_TOOLS_MANIFEST: McpToolDefinition[] = [
   },
   {
     name: "mingli_auspicious_days",
+    title: "Personalized Auspicious Timing Calendar",
+    annotations: READ_ONLY_DETERMINISTIC("Personalized Auspicious Timing Calendar"),
     description:
       "Compute personalized 7-day auspicious timing calendar weighted by user's BaZi favorable elements (XiYongShen) and classical JianChu 12 officers.",
     inputSchema: {
@@ -93,6 +119,8 @@ export const MCP_TOOLS_MANIFEST: McpToolDefinition[] = [
   },
   {
     name: "mingli_kb_search",
+    title: "Classical & Narrative Canon Full-Text Search",
+    annotations: READ_ONLY_DETERMINISTIC("Classical & Narrative Canon Full-Text Search"),
     description: `Search across ${KB_MANIFEST.dbFileCount} structured Eastern & Western classical canon databases (Qiongtong, Ditiansui, Sanming, ZiWei 48 SiHua, Qimen 81 Patterns, I-Ching 64, Gene Keys 64, Tarot 78).`,
     inputSchema: {
       type: "object",
@@ -105,8 +133,10 @@ export const MCP_TOOLS_MANIFEST: McpToolDefinition[] = [
   },
   {
     name: "mingli_conventions",
+    title: "Transparent Astronomical & School Conventions",
+    annotations: READ_ONLY_DETERMINISTIC("Transparent Astronomical & School Conventions"),
     description:
-      "Return the transparent astronomical, calendrical, and school conventions plus brand methodology adopted by MingLi Studio for reproducible verification.",
+      "Return the transparent astronomical, calendrical, and school conventions plus brand methodology adopted by GENSHU · 天機玄樞 for reproducible verification.",
     inputSchema: { type: "object", properties: {} },
   },
 ];
@@ -231,7 +261,9 @@ export function executeMcpTool(name: string, args: Record<string, unknown> = {})
         conventions: CALCULATION_CONVENTIONS,
       };
     }
-    default:
-      throw new Error(`Unknown MCP tool: ${name}`);
+    default: {
+      const valid = MCP_TOOLS_MANIFEST.map((t) => t.name).join(", ");
+      throw new Error(`Unknown MCP tool "${name}". Available tools: ${valid}`);
+    }
   }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { TAROT_CARD_BACK_IMG } from "@/lib/data/tarot78DB";
 import type { SpreadPositionDef } from "@/lib/engines/tarotEngine";
 import {
@@ -82,13 +82,13 @@ export function TarotDeckPicker({
     return (
       <section className="antique-frame tarot-altar-glow rounded-xl py-12 px-4 flex flex-col items-center justify-center gap-6 overflow-hidden">
         <div className="relative w-64 h-48 flex items-center justify-center">
-          <motion.div
+          <m.div
             animate={{ scale: [0.92, 1.12, 0.96], opacity: [0.22, 0.45, 0.22] }}
             transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
             className="w-44 h-44 rounded-full bg-[var(--accent-gold)]/25 blur-2xl absolute"
           />
           {[-2, -1, 0, 1, 2].map((offset) => (
-            <motion.div
+            <m.div
               key={offset}
               initial={{ x: offset * 34, rotate: offset * 9, y: Math.abs(offset) * 5, opacity: 0.9 }}
               animate={{
@@ -105,7 +105,7 @@ export function TarotDeckPicker({
               style={{ zIndex: 10 - Math.abs(offset) }}
             >
               <img src={TAROT_CARD_BACK_IMG} alt="洗牌中" className="w-full h-full object-cover" />
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
@@ -166,7 +166,7 @@ export function TarotDeckPicker({
           {piles.map((pile) => {
             const selected = cuttingPile === pile.id;
             return (
-              <motion.button
+              <m.button
                 key={pile.id}
                 type="button"
                 disabled={cuttingPile !== null}
@@ -200,7 +200,7 @@ export function TarotDeckPicker({
                   </div>
                   <div className="text-[11px] text-[var(--text-muted)] leading-snug">{pile.sub}</div>
                 </div>
-              </motion.button>
+              </m.button>
             );
           })}
         </div>
@@ -478,7 +478,7 @@ export function TarotDeckPicker({
                 className="w-[74px] sm:w-[88px] shrink-0 snap-center space-y-1 text-center"
               >
                 <AnimatePresence initial={false}>
-                  <motion.div
+                  <m.div
                     key={filled ? `filled-${pickedSlotNum}` : `empty-${sIdx}`}
                     initial={filled ? { y: -24, scale: 0.85, opacity: 0 } : false}
                     animate={{ y: 0, scale: 1, opacity: 1 }}
@@ -505,7 +505,7 @@ export function TarotDeckPicker({
                     ) : (
                       <span className="font-mono text-xs font-bold tone-gold">{sIdx + 1}</span>
                     )}
-                  </motion.div>
+                  </m.div>
                 </AnimatePresence>
                 <div className="text-[10px] font-bold truncate text-[var(--text-muted)]">
                   {pos.label}
