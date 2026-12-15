@@ -109,15 +109,23 @@ export function detectHistoricalDst(
   month: number,
   day: number,
   longitude: number,
-  timezoneOffset: number
+  timezoneOffset: number,
+  latitude?: number
 ): { active: boolean; offsetMin: number; region: string; note: string } {
   if (timezoneOffset !== 8) {
     return { active: false, offsetMin: 0, region: "標準時區", note: "未落入東亞歷史夏令時區間" };
   }
   const md = month * 100 + day;
+  const lat = typeof latitude === "number" && Number.isFinite(latitude) ? latitude : 25.03;
+
+  // Taiwan geographic bounding box (21.5°N–25.6°N, 119.3°E–122.5°E)
+  // Distinguishes Taiwan cleanly from Shanghai (31.2°N), Hangzhou (30.3°N), Qingdao (36.1°N), Dalian (38.9°N)
+  const isTaiwanBox = longitude >= 119.3 && longitude <= 122.5 && lat >= 21.5 && lat <= 25.6;
+  // Hong Kong / Macau bounding box (did not adopt Mainland 1986–1991 DST)
+  const isHkMacauBox = longitude >= 113.4 && longitude <= 114.6 && lat >= 22.0 && lat <= 22.6;
 
   // Taiwan historical DST (台灣日光節約時間)
-  if (longitude >= 119.3 && longitude <= 122.5) {
+  if (isTaiwanBox) {
     const twRanges: Record<number, [number, number]> = {
       1945: [501, 930], 1946: [515, 930], 1947: [415, 1031], 1948: [501, 930],
       1949: [501, 930], 1950: [501, 930], 1951: [501, 930], 1952: [301, 1031],
@@ -136,8 +144,8 @@ export function detectHistoricalDst(
     }
   }
 
-  // China Mainland historical DST (1986-1991)
-  if (year >= 1986 && year <= 1991 && !(longitude >= 119.3 && longitude <= 122.5)) {
+  // China Mainland historical DST (1986-1991, excluding Taiwan & HK/Macau & Singapore/Malaysia < 18°N)
+  if (year >= 1986 && year <= 1991 && !isTaiwanBox && !isHkMacauBox && lat >= 18.0) {
     const cnStart = year === 1986 ? 504 : 412;
     const cnEnd = 915;
     if (md >= cnStart && md <= cnEnd) {
@@ -157,7 +165,8 @@ export function computeTrueSolarTime(
   dateStr: string,
   timeStr: string,
   longitude = 120.0,
-  timezoneOffset = 8
+  timezoneOffset = 8,
+  latitude?: number
 ): TrueSolarTimeResult {
   const [y, m, d] = dateStr.split("-").map(Number);
   const [hh, mm] = timeStr.split(":").map(Number);
@@ -166,7 +175,7 @@ export function computeTrueSolarTime(
   const longitudeOffsetMin = (longitude - standardMeridian) * 4;
 
   // Historical DST check (Taiwan 1945-1979 / Mainland China 1986-1991)
-  const dstApplied = detectHistoricalDst(y, m, d, longitude, timezoneOffset);
+  const dstApplied = detectHistoricalDst(y, m, d, longitude, timezoneOffset, latitude);
 
   // Compute exact UTC timestamp for civil time so EoT evaluates at the exact birth instant
   const civilAsUtcMs = Date.UTC(y, m - 1, d, hh, mm, 0);

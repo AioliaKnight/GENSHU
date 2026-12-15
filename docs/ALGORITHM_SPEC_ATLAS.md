@@ -40,9 +40,9 @@ BirthInput (raw)
 - **Files**: `src/lib/engines/trueSolarTime.ts`, `src/lib/engines/multiSystemEngine.ts` (`resolveSolarBirthInput`)
 - **Formulas**:
   - `trueSolarMinutes = localClockMinutes + 4 * (longitude - timezoneOffset * 15) + equationOfTime(dayOfYear) - historicalDstCorrection`
-  - **Historical China DST (1986–1991)**: Automatically detects mainland China summer time intervals and adjusts clock hour before pillar computation, surfacing a transparent boundary warning.
-  - **Shichen Boundary Guard**: Flags births within ±10 minutes of odd-hour Shichen boundaries (`23:00`, `01:00`, ..., `21:00`) for adjacent Shichen comparison.
-- **Guard Tests**: Test #1, Test #22, Test #43 (`01-classic-engines.mjs`).
+  - **Historical East Asia DST (Latitude-Aware)**: `detectHistoricalDst()` uses geographic bounding boxes (Taiwan `21.5°N–25.6°N` vs HK/Macau `22.0°N–22.6°N` vs Mainland China `>= 18°N`) so Shanghai/Hangzhou/Qingdao/Dalian (1986–1991) accurately receive `-60m` DST without misclassifying as Taiwan or applying to Singapore.
+  - **Shichen Boundary Guard**: Flags births within ±5 minutes of odd-hour Shichen boundaries (`23:00`, `01:00`, ..., `21:00`) for adjacent Shichen comparison.
+- **Guard Tests**: Tests #1, #22, #43, #83 (`01-classic-engines.mjs`, `05-golden-and-fuzz.mjs`).
 
 ### 2.2 子平八字（BaZi）與四參合用神（BAZI_SIHE）
 - **Files**:
@@ -72,9 +72,9 @@ BirthInput (raw)
 - **Files**: `src/lib/engines/natalChartEngine.ts`, `src/lib/engines/astroDeepAnalysisEngine.ts`, `src/lib/engines/astroPatternsEngine.ts`, `src/lib/engines/qizhengAndAcgEngine.ts`, `src/lib/engines/monthlyTransitEngine.ts`, `src/lib/engines/vedicYogaAndCompatEngine.ts`
 - **Core Rules**:
   - Real NASA VSOP87 planetary ephemeris via `astronomy-engine` (10+ bodies, exact aspects, live retrograde radar for 8 planets + Mercury retrograde status).
-  - Essential Dignities (Domicile/Exaltation/Triplicity/Term/Face/Detriment/Fall), Sect (Day/Night chart), Hellenistic Lots & Annual Profections, 36 Decans, 15 Behenian Fixed Stars.
+  - Essential Dignities (Domicile/Exaltation/Triplicity/Term/Face/Detriment/Fall), Sect (Day/Night chart), Hellenistic Lots & Annual Profections, **NASA VSOP87 Newton-Secant Solar Return (`calculateSolarReturn`, `< 0.001°` precision)**, 36 Decans, 15 Behenian Fixed Stars.
   - Vedic Sidereal Lahiri Ayanamsa: 27 Nakshatras, Panchangam (30 Tithi / 27 Yoga), D9 Navamsha, Sade Sati, Vimshottari Mahadasha/Antardasha, Classical Yogas, and 36-point Ashtakoota Guna Milan.
-- **Guard Tests**: Tests #4, #13, #17, #18, #20, #22, #70.
+- **Guard Tests**: Tests #4, #13, #17, #18, #20, #22, #70, #83.
 
 ### 2.5 人類圖與基因天命（Human Design & Gene Keys）
 - **Files**: `src/lib/engines/humanDesignEngine.ts`
@@ -122,3 +122,8 @@ BirthInput (raw)
 - **Files**: `src/lib/engines/livingChartFacade.ts` (unified entry), `computationalMetaphysicsEngine.ts`, `neuroSymbolicLabEngine.ts`, `metaphysicalLivingCoreEngine.ts`, `nsCmV9FrontierEngine.ts`, `livingChartBackup.ts`
 - **Core Math**: See [`COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md`](./COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md) & [`MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md`](./MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md) for full derivations (6D Prior → Conjugate Normal Posterior, Prior-Initialized IRT/CAT, Cosinor OLS, SCM DoWhy Refutation, Conformal ACI, Page-Hinkley CPD, UCB1 Bandit, PCMCI+, BSTS, DML CATE, Pareto MVaR, Kuramoto Phase Trigger, CRPS+KOH).
 - **Guard Tests**: All 13 suites in `scripts/tests/02-living-chart.mjs` (Tests #49–#61).
+
+### 2.11 跨世紀黃金基準與百盤不變量自動進化網（Suite 05）
+- **File**: `scripts/tests/05-golden-and-fuzz.mjs` (`npm run test:engines -- golden`)
+- **Test #83 (12-Case Extreme Golden Benchmark)**: Guards exact LiChun 2024 flip (`癸卯/兔` → `甲辰/龍`), Late Zi hour, Latitude-Aware China 1988 DST (Shanghai `-60m` vs Singapore `0m`), Lunar Leap & 12th Month `zh-TW` purity, Southern/High-Lat/Western hemispheres, HD 88.0000° convergence (`< 0.001°`), NASA Solar Return (`< 0.001°`), and ZiWei empty-palace SiHua non-duplication.
+- **Test #84 (100-Chart Property/Fuzz Audit 1930–2026)**: Deterministically audits 100 diverse global charts for exact `100` WuXing sum, disjoint `xiYong`/`jiShen`, finite calibrated scores (spread `>= 14`, stdDev `>= 3.0`), zero `zh-CN` / `。。` / `NaN` leaks, and strict repeat determinism.

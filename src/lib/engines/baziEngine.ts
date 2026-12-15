@@ -103,7 +103,8 @@ export function calculateBazi(input: BirthInput): BaziResult {
     input.date,
     input.time,
     input.longitude ?? 120.0,
-    input.timezoneOffset ?? 8
+    input.timezoneOffset ?? 8,
+    input.latitude
   );
   const { year, month, day, hour, minute } = trueSolar.solarDate;
 
@@ -211,8 +212,8 @@ export function calculateBazi(input: BirthInput): BaziResult {
     ? Math.max(
         1,
         Math.floor(
-          (new Date(year, month - 1, day, hour, minute).getTime() -
-            new Date(pjs.getYear(), pjs.getMonth() - 1, pjs.getDay(), pjs.getHour(), pjs.getMinute()).getTime()) /
+          (Date.UTC(year, month - 1, day, hour, minute) -
+            Date.UTC(pjs.getYear(), pjs.getMonth() - 1, pjs.getDay(), pjs.getHour(), pjs.getMinute())) /
             86400000
         ) + 1
       )

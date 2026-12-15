@@ -2,15 +2,16 @@
 /**
  * MingLi Studio — Modular Deterministic Engine Regression Orchestrator
  *
- * Runs all 4 domain test suites (62 tests total) directly on Node 22+/25+
+ * Runs all 5 domain test suites directly on Node 22+/25+
  * with zero external test framework bloat.
  *
  * Commands:
- *   npm run test:engines                 (run all 4 suites)
+ *   npm run test:engines                 (run all 5 suites)
  *   npm run test:engines -- living       (run only Living-Chart v2.0 suite)
  *   npm run test:engines -- classic      (run only Classic Engines suite)
  *   npm run test:engines -- api          (run only API & Routes suite)
  *   npm run test:engines -- editorial    (run only Editorial & Zero-Emoji guards)
+ *   npm run test:engines -- golden       (run only Golden Benchmark & 100-Chart Fuzz suite)
  */
 
 import assert from "node:assert/strict";
@@ -87,6 +88,7 @@ const SUITES = [
   { key: "living", label: "02 · Living-Chart & Metaphysics-First v2.0", file: "./tests/02-living-chart.mjs" },
   { key: "api", label: "03 · API Hardening, Routes & Production Readiness", file: "./tests/03-api-and-routes.mjs" },
   { key: "editorial", label: "04 · CIS Design System & Zero-Emoji Policy", file: "./tests/04-editorial-guards.mjs" },
+  { key: "golden", label: "05 · Golden Reference Benchmark & 100-Chart Fuzz Audit", file: "./tests/05-golden-and-fuzz.mjs" },
 ];
 
 const filterArg = (process.argv[2] || "").trim().toLowerCase();

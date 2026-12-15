@@ -149,7 +149,7 @@ function computeHDVariables(birthUtc: Date, designUtc: Date): HumanDesignResult[
  * Finds exact UTC timestamp when the Sun was 88.0000° of solar arc earlier than birth (Design / Red side).
  * Uses iterative Newton-secant refinement on Astronomy.SunPosition to < 0.00005° (~4 second precision).
  */
-function findDesignDate(birthUtc: Date): Date {
+export function findDesignDate(birthUtc: Date): Date {
   const birthSunLon = getGeocentricLongitude("Sun", birthUtc);
   const targetLon = normalizeDeg(birthSunLon - 88.0);
   let guessMs = birthUtc.getTime() - 88.5 * 86400 * 1000;

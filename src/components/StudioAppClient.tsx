@@ -461,6 +461,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
       meta.content = color;
       document.head.appendChild(meta);
     }
+    document.documentElement.classList.toggle("theme-ink", inkNightMode);
   }, [inkNightMode]);
 
   const handleToggleTheme = () => {

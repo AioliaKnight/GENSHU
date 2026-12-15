@@ -2,6 +2,20 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.66] — 2026-12-15 — 核心演算法精度升級、黃金基準／百盤壓測進化網與 5 條互動 E2E 閉環
+- **天文與曆法精度升級（`trueSolarTime.ts`、`baziEngine.ts`、`astroPatternsEngine.ts`、`humanDesignEngine.ts`）**：
+  - **緯度感知東亞歷史夏令時修正（`trueSolarTime.ts`）**：引入台灣（`21.5°N–25.6°N`）與港澳（`22.0°N–22.6°N`）地理邊界框並透傳 `input.latitude`，徹底修復上海、杭州、蘇州、青島、大連等經度與台灣重疊城市在 1986–1991 中國夏令時期間漏套 `-60` 分鐘回撥的真實誤差，同時排除新加坡誤判。
+  - **八字節氣司令日數 UTC 獨立化（`baziEngine.ts`）**：`daysAfterJie` 全面改以 `Date.UTC(...)` 計算，消除台北本機與 Vercel UTC 伺服器間的跨時區日差。
+  - **NASA VSOP87 精準太陽返照（`astroPatternsEngine.ts`）**：新增 `calculateSolarReturn()` 牛頓割線法精算引擎（收斂誤差 `< 0.001°`），並匯出人類圖 `findDesignDate()` 供 88.0000° 太陽弧精準自動化驗證。
+- **核心引擎全線清零 2,000 行巨檔（`multiSystemEngine.ts`、`baziEngine.ts`、`bindruneEngine.ts`）**：
+  - `multiSystemEngine.ts`（2,428 → 394 行）拆出 `birthInputResolver.ts`、`crossVerificationEngine.ts`、`compatibilityEngine.ts`。
+  - `baziEngine.ts`（2,312 → 1,193 行）拆出 `baziShenShaEngine.ts`、`baziClassicsAndRules.ts`。
+  - `bindruneEngine.ts`（1,973 → 1,375 行）將靜態符文目錄抽離至純資料層 `src/lib/data/bindruneCatalogDB.ts`（全站知識庫擴充至 56 模組）並拆出 `bindruneTransliterator.ts`。
+- **AI 自動進化驗收網（Suite 05 ＋ 5 條真實互動 Playwright E2E）**：
+  - 新增 `scripts/tests/05-golden-and-fuzz.mjs`：Test #83（12 組極端天文／立春／夏令時／閏月／88° 設計盤／太陽返照／紫微空宮黃金基準）＋ Test #84（1930–2026 年 100 組跨世紀隨機生辰不變量壓測）。
+  - 擴充 `scripts/smoke-e2e.mjs` 新增 5 條真實互動流程（生辰表單送出重算、側欄多頁導覽、⌘K `/api/kb` 即時檢索、塔羅實際起陣、陽陰主題切換），總計 52 項實機瀏覽器驗收。
+  - 同步建置 `docs/ALGORITHM_SPEC_ATLAS.md`、`docs/README.md`、`public/llms.txt` 與 3 套新專案 Skills（`metaphysics-algorithms`、`react-nextjs-perf`、`cis-editorial-design`）。
+
 ## [v9.65] — 2026-12-15 — AI 全權接手友善化重構（型別與巨型面板模組化、Playwright 實機煙霧測試與文件防漂移守衛）
 - **領域型別模組化（`src/lib/types/*` + `src/lib/types.ts` Barrel）**：
   - 將原 1,977 行單檔 `src/lib/types.ts` 拆分為 `core.ts`、`eastern.ts`、`western.ts`、`tarotRunes.ts`、`synthesis.ts` 五個領域模組，並保留 9 行 Barrel Re-Export，對 TypeScript、Turbopack 與 Node `--experimental-strip-types` 100% 向下相容。

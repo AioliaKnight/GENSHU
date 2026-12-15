@@ -120,7 +120,8 @@ Run all engine/architecture/editorial assertions via `npm run verify` (Node >= 2
 | `scripts/tests/02-living-chart.mjs` | Computational Metaphysics Living-Chart v2.0, Active Inference, Adaptive Psychometrics, EMA Pulse, NS-CM v8/v9 engines, Local Vault backup/restore. |
 | `scripts/tests/03-api-and-routes.mjs` | API route schemas, `apiGuard.ts` validation, MCP 2026 manifest & export, 19-module SSG route & sitemap integrity, Client Bundle Decoupling (Test #32). |
 | `scripts/tests/04-editorial-guards.mjs` | CIS v6.0 palette/token purity, Zero-Emoji guard, 5-slot mobile dock partition (Test #28), Clean Layer Boundary import guard (Test #66), Zero-Jargon & anti-boilerplate checks, Inline `<script>` syntax & Doc-Drift Guard (Test #70). |
-| `scripts/smoke-e2e.mjs` (`npm run test:e2e`) | Real Playwright Chromium smoke test across all 20 canonical routes (`/` + 19 `/[module]`) × Desktop (1440×900) & Mobile (390×844) × Yang & Yin themes: asserts HTTP 200, non-empty content, zero `pageerror`, zero `console.error`, zero hydration warnings, and zero horizontal viewport overflow. |
+| `scripts/tests/05-golden-and-fuzz.mjs` | 12-case Extreme Astronomical/Calendar Golden Benchmark (LiChun, China DST lat-box, Leap Lunar, HD 88° & Solar Return `< 0.001°`, ZiWei SiHua) + 100-chart cross-century (1930–2026) property/fuzz invariant audit (Tests #83–#84). |
+| `scripts/smoke-e2e.mjs` (`npm run test:e2e`) | Real Playwright Chromium suite: 20 canonical routes × Desktop/Mobile × Yang/Yin (47 checks) + 5 interactive user journeys (birth submit → `/api/analyze`, sidebar nav, ⌘K `/api/kb` search, `/tarot` draw ritual, Yang/Yin theme toggle). |
 
 ---
 

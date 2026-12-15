@@ -1,9 +1,22 @@
+import * as Astronomy from "astronomy-engine";
 import type { NatalAspect, NatalPlanetPosition } from "../types";
 
 /**
- * Western Chart Aspect Patterns (Grand Trine, T-Square, Grand Cross, Kite, Yod, Stellium)
- * & Classical Hellenistic Annual Profections (年主星小限法) Engine.
+ * Western Chart Aspect Patterns (Grand Trine, T-Square, Grand Cross, Kite, Yod, Stellium),
+ * Classical Hellenistic Annual Profections (年主星小限法) & NASA Exact Solar Return (太陽返照) Engine.
  */
+
+export interface SolarReturnResult {
+  targetYear: number;
+  age: number;
+  exactUtcIso: string;
+  natalSunLongitude: number;
+  returnSunLongitude: number;
+  arcErrorDeg: number;
+  sunSign: string;
+  degreeInSign: number;
+  summary: string;
+}
 
 export interface ChartAspectPattern {
   id: string;
@@ -273,5 +286,69 @@ export function calculateAnnualProfection(
   return {
     current: timeline[1],
     timeline,
+  };
+}
+
+/**
+ * Exact NASA VSOP87 Solar Return (太陽返照) Timestamp Solver.
+ * Finds the exact UTC instant in `targetYear` when geocentric apparent Solar longitude
+ * returns to `natalSunLongitude` via iterative Newton-secant convergence (< 0.0001°).
+ */
+export function calculateSolarReturn(
+  natalSunLongitude: number,
+  birthDateStr: string,
+  targetYear = new Date().getFullYear()
+): SolarReturnResult {
+  const parts = birthDateStr.split("-").map(Number);
+  const birthYear = parts[0] || 1995;
+  const birthMonth = Math.min(12, Math.max(1, parts[1] || 6));
+  const birthDay = Math.min(28, Math.max(1, parts[2] || 15));
+
+  const norm360 = (d: number) => ((d % 360) + 360) % 360;
+  const targetLon = norm360(natalSunLongitude);
+  let guessMs = Date.UTC(targetYear, birthMonth - 1, birthDay, 12, 0, 0);
+
+  let returnLon = targetLon;
+  let arcErrorDeg = 0;
+
+  for (let i = 0; i < 10; i++) {
+    const curLon = norm360(Astronomy.SunPosition(new Date(guessMs)).elon);
+    let diff = targetLon - curLon;
+    if (diff > 180) diff -= 360;
+    if (diff < -180) diff += 360;
+    returnLon = curLon;
+    arcErrorDeg = Math.abs(diff);
+    if (arcErrorDeg < 0.0001) break;
+
+    const lonPlus = norm360(Astronomy.SunPosition(new Date(guessMs + 3600_000)).elon);
+    let dLonPerHr = lonPlus - curLon;
+    if (dLonPerHr > 180) dLonPerHr -= 360;
+    if (dLonPerHr < -180) dLonPerHr += 360;
+    const ratePerDay = Math.max(0.92, Math.min(1.05, dLonPerHr * 24));
+    guessMs += (diff / ratePerDay) * 86_400_000;
+  }
+
+  const finalDate = new Date(Math.round(guessMs));
+  returnLon = norm360(Astronomy.SunPosition(finalDate).elon);
+  let finalDiff = targetLon - returnLon;
+  if (finalDiff > 180) finalDiff -= 360;
+  if (finalDiff < -180) finalDiff += 360;
+  arcErrorDeg = Math.round(Math.abs(finalDiff) * 1_000_000) / 1_000_000;
+
+  const signIdx = Math.floor(targetLon / 30) % 12;
+  const sunSign = SIGNS_12[signIdx];
+  const degreeInSign = Math.round((targetLon % 30) * 100) / 100;
+  const age = Math.max(0, targetYear - birthYear);
+
+  return {
+    targetYear,
+    age,
+    exactUtcIso: finalDate.toISOString(),
+    natalSunLongitude: Math.round(targetLon * 10000) / 10000,
+    returnSunLongitude: Math.round(returnLon * 10000) / 10000,
+    arcErrorDeg,
+    sunSign,
+    degreeInSign,
+    summary: `${targetYear} 年太陽精準回歸本命 ${sunSign} ${degreeInSign.toFixed(2)}°（UTC ${finalDate.toISOString().slice(0, 16).replace("T", " ")}），啟動第 ${age} 歲年度太陽週期。`,
   };
 }

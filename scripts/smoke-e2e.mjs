@@ -190,6 +190,142 @@ async function auditRoute(context, baseUrl, routePath, label) {
   }
 }
 
+async function runInteractiveFlows(browser, baseUrl) {
+  const results = [];
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await context.addInitScript(() => {
+    try {
+      window.localStorage.setItem("mingli_theme_v1", JSON.stringify("paper"));
+      window.localStorage.setItem("mingli_onboarding_done_v1", "true");
+    } catch {
+      // ignore
+    }
+  });
+
+  const runFlow = async (name, fn) => {
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", (err) => errors.push(`pageerror: ${err.message || String(err)}`));
+    page.on("console", (msg) => {
+      const text = msg.text();
+      if (/hydrat|did not match|text content does not match/i.test(text)) {
+        errors.push(`hydration: ${text.slice(0, 140)}`);
+      } else if (msg.type() === "error" && !isIgnorableConsoleError(text)) {
+        errors.push(`console.error: ${text.slice(0, 140)}`);
+      }
+    });
+    try {
+      await fn(page);
+      if (errors.length > 0) {
+        results.push({ routePath: name, label: "Interactive Flows", ok: false, issues: errors });
+        console.error(`  ✗ ${name} -> ${errors.join(" | ")}`);
+      } else {
+        results.push({ routePath: name, label: "Interactive Flows", ok: true, issues: [] });
+        console.log(`  ✓ ${name}`);
+      }
+    } catch (err) {
+      const msg = err?.message || String(err);
+      results.push({ routePath: name, label: "Interactive Flows", ok: false, issues: [msg] });
+      console.error(`  ✗ ${name} -> ${msg}`);
+    } finally {
+      await page.close();
+    }
+  };
+
+  console.log("\n[Interactive Flows] 5 Core User Journeys (Desktop 1440×900)");
+
+  // Flow 1: Birth Profile Form Submission -> Live /api/analyze Recompute
+  await runFlow("Flow 1: Birth Form Submit -> /api/analyze", async (page) => {
+    await page.goto(`${baseUrl}/`, { waitUntil: "networkidle", timeout: 30000 });
+    const editBtn = page.getByRole("button", { name: /輸入生辰|編輯生辰/ }).first();
+    await editBtn.click();
+    const dialog = page.getByRole("dialog");
+    await dialog.waitFor({ state: "visible", timeout: 8000 });
+    const nameInput = dialog.locator('input[type="text"]').first();
+    await nameInput.fill("自動驗收命造");
+    const [resp] = await Promise.all([
+      page.waitForResponse((r) => r.url().includes("/api/analyze") && r.request().method() === "POST", { timeout: 15000 }),
+      dialog.locator('button[type="submit"]').click(),
+    ]);
+    if (resp.status() !== 200) throw new Error(`/api/analyze returned HTTP ${resp.status()}`);
+    await page.waitForTimeout(400);
+    const bodyText = await page.evaluate(() => document.body.innerText);
+    if (!bodyText.includes("自動驗收命造")) throw new Error("Updated profile name did not render after submit");
+  });
+
+  // Flow 2: Multi-Module Client Navigation (Sidebar /bazi -> /ziwei -> /compat)
+  await runFlow("Flow 2: Sidebar Navigation (/bazi -> /ziwei -> /compat)", async (page) => {
+    await page.goto(`${baseUrl}/`, { waitUntil: "networkidle", timeout: 30000 });
+    const nav = page.locator('nav[aria-label="典籍卷目側欄導覽"]');
+    for (const [labelRe, expectedPath] of [
+      [/八字/, "/bazi"],
+      [/紫微/, "/ziwei"],
+      [/合盤/, "/compat"],
+    ]) {
+      await nav.getByRole("button", { name: labelRe }).first().click();
+      await page.waitForTimeout(450);
+      const pathname = new URL(page.url()).pathname;
+      if (pathname !== expectedPath) {
+        throw new Error(`Expected pathname ${expectedPath}, got ${pathname}`);
+      }
+      const len = await page.evaluate(() => document.body.innerText.trim().length);
+      if (len < 300) throw new Error(`Route ${expectedPath} rendered too little content (${len} chars)`);
+    }
+  });
+
+  // Flow 3: ⌘K Encyclopedia Modal Search -> Live /api/kb?q=
+  await runFlow("Flow 3: Glossary Modal -> Live /api/kb Search", async (page) => {
+    await page.goto(`${baseUrl}/`, { waitUntil: "networkidle", timeout: 30000 });
+    await page.locator('button[aria-label="開啟十脈典籍百科"]').first().click();
+    const dialog = page.getByRole("dialog");
+    await dialog.waitFor({ state: "visible", timeout: 8000 });
+    const searchInput = dialog.locator('input[placeholder*="全域搜尋"]').first();
+    const [kbResp] = await Promise.all([
+      page.waitForResponse((r) => r.url().includes("/api/kb?q="), { timeout: 12000 }),
+      searchInput.fill("紫微"),
+    ]);
+    if (kbResp.status() !== 200) throw new Error(`/api/kb search returned HTTP ${kbResp.status()}`);
+    await page.waitForTimeout(350);
+    const dialogText = await dialog.innerText();
+    if (!dialogText.includes("紫微")) throw new Error("Glossary search results did not render 紫微 entries");
+  });
+
+  // Flow 4: Tarot Interactive Ritual Launch on /tarot
+  await runFlow("Flow 4: Tarot Interactive Draw Ritual (/tarot)", async (page) => {
+    await page.goto(`${baseUrl}/tarot`, { waitUntil: "networkidle", timeout: 30000 });
+    const drawBtn = page.getByRole("button", { name: /洗牌・展開扇形牌陣/ }).first();
+    await drawBtn.waitFor({ state: "visible", timeout: 8000 });
+    await drawBtn.click();
+    await page.waitForTimeout(500);
+    const bodyText = await page.evaluate(() => document.body.innerText);
+    if (bodyText.trim().length < 500) throw new Error("Tarot ritual stage rendered empty content");
+  });
+
+  // Flow 5: Yang <-> Yin Polarity Theme Toggle + Native color-scheme Sync
+  await runFlow("Flow 5: Yang <-> Yin Theme Toggle & color-scheme Parity", async (page) => {
+    await page.goto(`${baseUrl}/`, { waitUntil: "networkidle", timeout: 30000 });
+    const toggle = page.locator('button[role="switch"]').first();
+    await toggle.waitFor({ state: "visible", timeout: 8000 });
+    const before = await page.evaluate(() => ({
+      isInk: document.documentElement.classList.contains("theme-ink"),
+      scheme: getComputedStyle(document.documentElement).colorScheme,
+    }));
+    await toggle.click();
+    await page.waitForTimeout(250);
+    const after = await page.evaluate(() => ({
+      isInk: document.documentElement.classList.contains("theme-ink"),
+      scheme: getComputedStyle(document.documentElement).colorScheme,
+    }));
+    if (before.isInk === after.isInk) throw new Error("Theme toggle did not flip html.theme-ink class");
+    if (after.isInk && !after.scheme.includes("dark")) {
+      throw new Error(`Expected dark color-scheme in Yin mode, got "${after.scheme}"`);
+    }
+  });
+
+  await context.close();
+  return results;
+}
+
 async function runSuite() {
   const executablePath = resolveChromeExecutable();
   const server = EXTERNAL_BASE_URL
@@ -260,6 +396,15 @@ async function runSuite() {
         }
       }
       await context.close();
+    }
+
+    const flowResults = await runInteractiveFlows(browser, server.baseUrl);
+    for (const r of flowResults) {
+      if (r.ok) passed++;
+      else {
+        failed++;
+        failures.push(r);
+      }
     }
   } finally {
     await browser.close();

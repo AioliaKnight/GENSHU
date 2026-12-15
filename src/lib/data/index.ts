@@ -53,6 +53,7 @@ export * as TarotPictorialInteractionDB from "./tarotPictorialInteractionDB";
 export * as TarotVisualJungDB from "./tarotVisualJungDB";
 export * as TarotAdvancedMeta from "./tarotAdvancedMeta";
 export * as RunesElderFutharkDB from "./runesElderFutharkDB";
+export * as BindruneCatalogDB from "./bindruneCatalogDB";
 
 // ==================== 合盤、年度流年與跨系統語義總庫 (Synthesis, Compatibility & Knowledge Search) ====================
 export * as CompatibilityNarrativeDB from "./compatibilityNarrativeDB";
