@@ -33,11 +33,12 @@ import {
   evaluateMeihuaHexagram,
   type MeihuaReadingResult,
 } from "@/lib/engines/meihuaTiYongEngine";
-import { analyzeHexagramStructure } from "@/lib/engines/ichingStructureEngine";
+import { analyzeHexagramStructure, computeJingFangPalaceMeta } from "@/lib/engines/ichingStructureEngine";
 import {
   CoinCastAndZhuxiModal,
   HexagramDeepReadModal,
   MeihuaReportModal,
+  TenWingsReaderModal,
   TrigramEncyclopediaModal,
 } from "@/components/panels/iching/IchingReadingModals";
 import { MeihuaYishuStudio } from "@/components/panels/iching/MeihuaYishuStudio";
@@ -315,6 +316,8 @@ export function IchingBaguaStudioPage({
   const [hexModalOpen, setHexModalOpen] = useState(false);
   const [trigramModalOpen, setTrigramModalOpen] = useState(false);
   const [coinModalOpen, setCoinModalOpen] = useState(false);
+  const [tenWingsModalOpen, setTenWingsModalOpen] = useState(false);
+  const [matrixOrder, setMatrixOrder] = useState<"kingwen" | "bagong">("kingwen");
   const [coinModalTab, setCoinModalTab] = useState<"coins" | "zhuxi">("coins");
   const [meihuaModalOpen, setMeihuaModalOpen] = useState(false);
 
@@ -468,7 +471,9 @@ export function IchingBaguaStudioPage({
       }
       if (!q) return true;
       const yaoList = ICHING_384_YAOCI_DB[h.kingWen] ?? [];
-      const hitYao = yaoList.filter((y) => y.text.toLowerCase().includes(q));
+      const hitYao = yaoList.filter(
+        (y) => y.text.toLowerCase().includes(q) || y.xiaoXiang.toLowerCase().includes(q)
+      );
       if (hitYao.length > 0) {
         yaoMatches[h.kingWen] = hitYao;
       }
@@ -479,7 +484,18 @@ export function IchingBaguaStudioPage({
       const hay = `${h.kingWen} ${h.name} ${h.shortName} ${h.pinyin} ${h.binary} ${h.guaCi} ${h.xiangZhuan} ${h.plainMeaning} ${h.keywords.join(" ")}`.toLowerCase();
       return hay.includes(q) || hitYao.length > 0 || hitYong;
     });
-    return { filteredHexagrams: list, matchedYaoByKingWen: yaoMatches };
+    const sortedList =
+      matrixOrder === "bagong"
+        ? [...list].sort((a, b) => {
+            const palaceSeq = ["乾", "兌", "離", "震", "巽", "坎", "艮", "坤"];
+            const ma = computeJingFangPalaceMeta(a.binary);
+            const mb = computeJingFangPalaceMeta(b.binary);
+            const pa = palaceSeq.indexOf(ma.palace) * 8 + ma.rankIndex;
+            const pb = palaceSeq.indexOf(mb.palace) * 8 + mb.rankIndex;
+            return pa - pb;
+          })
+        : list;
+    return { filteredHexagrams: sortedList, matchedYaoByKingWen: yaoMatches };
   }, [
     searchQuery,
     sectionFilter,
@@ -488,6 +504,7 @@ export function IchingBaguaStudioPage({
     palaceFilter,
     effectiveSixLinePattern,
     parsedTextSixLines,
+    matrixOrder,
   ]);
 
   const activeYaoCiList = useMemo(() => getHexagramYaoCi(activeHex.kingWen), [activeHex.kingWen]);
@@ -1068,6 +1085,16 @@ export function IchingBaguaStudioPage({
                 <HelpCircle className="w-3.5 h-3.5 tone-gold" />
                 變爻斷法
               </button>
+
+              <button
+                type="button"
+                onClick={() => setTenWingsModalOpen(true)}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-soft)] hover:border-[var(--accent-gold)] text-[11px] font-semibold cursor-pointer"
+                title="通讀《繫辭上下》《說卦》《序卦》《雜卦》《乾坤文言》十翼原典"
+              >
+                <BookOpen className="w-3.5 h-3.5 tone-gold" />
+                十翼通讀
+              </button>
             </div>
 
             {/* Quick Search Chips & Finder Mode Switch */}
@@ -1375,15 +1402,34 @@ export function IchingBaguaStudioPage({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             {/* Left: 64-Hexagram Archival Matrix */}
             <div className="lg:col-span-5 surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-3">
-              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]/75">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]/75">
                 <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)] flex items-center gap-1.5">
                   <Grid3X3 className="w-4 h-4 tone-gold" />
-                  文王六十四卦矩陣
+                  {matrixOrder === "kingwen" ? "文王六十四卦矩陣" : "京房八宮歸魂矩陣"}
                   <span className="text-xs font-sans font-normal text-[var(--text-muted)]">
                     （{filteredHexagrams.length} 卦）
                   </span>
                 </span>
-                <span className="text-[11px] tone-gold font-semibold">點擊選卦 · 雙擊詳讀</span>
+                <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-[10.5px]">
+                  <button
+                    type="button"
+                    onClick={() => setMatrixOrder("kingwen")}
+                    className={`px-2 py-0.5 rounded font-semibold cursor-pointer ${
+                      matrixOrder === "kingwen" ? "btn-imperial" : "text-[var(--text-muted)]"
+                    }`}
+                  >
+                    文王序
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMatrixOrder("bagong")}
+                    className={`px-2 py-0.5 rounded font-semibold cursor-pointer ${
+                      matrixOrder === "bagong" ? "btn-imperial" : "text-[var(--text-muted)]"
+                    }`}
+                  >
+                    八宮序
+                  </button>
+                </div>
               </div>
 
               {filteredHexagrams.length === 0 ? (
@@ -1450,9 +1496,12 @@ export function IchingBaguaStudioPage({
                               {yaoHits.slice(0, 2).map((yh) => (
                                 <div
                                   key={`${h.kingWen}-hit-${yh.line}`}
-                                  className="text-[11.5px] font-serif-editorial tone-gold leading-relaxed bg-[var(--bg-surface)]/70 px-2 py-1 rounded-md"
+                                  className="text-[11.5px] font-serif-editorial leading-relaxed bg-[var(--bg-surface)]/70 px-2 py-1 rounded-md space-y-0.5"
                                 >
-                                  {yh.text}
+                                  <div className="tone-gold">{yh.text}</div>
+                                  <div className="text-[10.5px] text-[var(--text-muted)]">
+                                    《小象》：{yh.xiaoXiang}
+                                  </div>
                                 </div>
                               ))}
                               {yaoHits.length > 2 && (
@@ -1481,7 +1530,11 @@ export function IchingBaguaStudioPage({
                       >
                         <div className="flex items-center justify-between text-[10px] font-mono text-[var(--text-muted)]">
                           <span>#{String(h.kingWen).padStart(2, "0")}</span>
-                          <span>{h.palace}宮</span>
+                          <span>
+                            {matrixOrder === "bagong"
+                              ? `${h.palace}·${computeJingFangPalaceMeta(h.binary).rankName.replace("卦", "")}`
+                              : `${h.palace}宮`}
+                          </span>
                         </div>
                         <div className="text-[24px] leading-tight tone-gold my-0.5">{h.unicode}</div>
                         <div className="text-[12.5px] font-serif-editorial font-bold text-[var(--text-main)] truncate">
@@ -1720,7 +1773,7 @@ export function IchingBaguaStudioPage({
                         {activeYaoCiList.map((entry, idx) => {
                           const isMov = effectiveMovingMask[idx];
                           const qLower = searchQuery.trim().toLowerCase();
-                          const isSearchHit = qLower.length > 0 && entry.text.toLowerCase().includes(qLower);
+                          const isSearchHit = qLower.length > 0 && (entry.text.toLowerCase().includes(qLower) || entry.xiaoXiang.toLowerCase().includes(qLower));
                           return (
                             <button
                               key={`classic-yao-${activeHex.kingWen}-${entry.line}`}
@@ -1734,8 +1787,13 @@ export function IchingBaguaStudioPage({
                                   : "hover:bg-[var(--bg-surface)]/70"
                               }`}
                             >
-                              <div className="font-serif-editorial text-[13px] leading-[1.78] text-[var(--text-main)]">
-                                {entry.text}
+                              <div className="space-y-0.5 min-w-0">
+                                <div className="font-serif-editorial text-[13px] leading-[1.78] text-[var(--text-main)]">
+                                  {entry.text}
+                                </div>
+                                <div className="font-serif-editorial text-[11.5px] tone-gold leading-[1.65]">
+                                  《小象》：{entry.xiaoXiang}
+                                </div>
                               </div>
                               <div className="flex items-center gap-1.5 shrink-0 pt-0.5">
                                 {isSearchHit && (
@@ -2022,6 +2080,11 @@ export function IchingBaguaStudioPage({
           setActiveTab("hexagrams");
           setHexModalOpen(true);
         }}
+      />
+
+      <TenWingsReaderModal
+        open={tenWingsModalOpen}
+        onClose={() => setTenWingsModalOpen(false)}
       />
 
       <CoinCastAndZhuxiModal

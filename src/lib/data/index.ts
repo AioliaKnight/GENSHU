@@ -20,6 +20,7 @@ export * as ZiweiSynthesisDB from "./ziweiSynthesisDB";
 // ==================== 周易八卦、六爻、梅花與河洛理數 (Zhouyi, LiuYao, Meihua & Heluo) ====================
 export * as Iching64Hexagrams from "./iching64Hexagrams";
 export * as Iching384YaoCiDB from "./iching384YaoCiDB";
+export * as IchingTenWingsDB from "./ichingTenWingsDB";
 export * as Iching64ExtendedCanonDB from "./iching64ExtendedCanonDB";
 export * as IchingClassicsCanonDB from "./ichingClassicsCanonDB";
 export * as IchingTransformDB from "./ichingTransformDB";

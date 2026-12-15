@@ -151,6 +151,27 @@ export function ZhuXiMovingFocusCard({
               <p className="font-serif-editorial text-sm sm:text-[15px] font-semibold text-[var(--text-main)] leading-relaxed pt-0.5">
                 {ref.originalText}
               </p>
+              {(() => {
+                if (ref.kind === "爻辭" && ref.lineNumber) {
+                  const list = ref.source === "變卦" ? changedYaoList : baseYaoList;
+                  const entry = list[ref.lineNumber - 1];
+                  if (entry?.xiaoXiang) {
+                    return (
+                      <p className="font-serif-editorial text-xs tone-gold leading-relaxed">
+                        《小象》：{entry.xiaoXiang}
+                      </p>
+                    );
+                  }
+                }
+                if ((ref.kind === "用九" || ref.kind === "用六") && baseYong?.xiaoXiang) {
+                  return (
+                    <p className="font-serif-editorial text-xs tone-gold leading-relaxed">
+                      《小象》：{baseYong.xiaoXiang}
+                    </p>
+                  );
+                }
+                return null;
+              })()}
               {ref.plainHint && (
                 <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                   {ref.plainHint}

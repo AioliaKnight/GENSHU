@@ -1,6 +1,11 @@
 "use client";
 
 import { getHexagramYaoCi, getYongJiuYongLiu } from "@/lib/data/iching384YaoCiDB";
+import {
+  ICHING_TEN_WINGS_DB,
+  WENYAN_QIAN_KUN_DB,
+  searchTenWings,
+} from "@/lib/data/ichingTenWingsDB";
 
 import React, { useMemo, useState } from "react";
 import { AppDialog } from "@/components/common/AppDialog";
@@ -338,6 +343,9 @@ export function HexagramDeepReadModal({
                           <p className="font-serif-editorial text-[13px] text-[var(--text-main)] leading-relaxed">
                             {y.text}
                           </p>
+                          <p className="font-serif-editorial text-[11.5px] tone-gold leading-relaxed mt-0.5">
+                            《小象》：{y.xiaoXiang}
+                          </p>
                         </div>
                       );
                     })}
@@ -348,6 +356,9 @@ export function HexagramDeepReadModal({
                         </div>
                         <p className="font-serif-editorial text-[13px] text-[var(--text-main)]">
                           {yong.text}
+                        </p>
+                        <p className="font-serif-editorial text-[11.5px] tone-gold">
+                          《小象》：{yong.xiaoXiang}
                         </p>
                         <p className="text-[11px] text-[var(--text-secondary)]">{yong.plainGuide}</p>
                       </div>
@@ -1074,6 +1085,155 @@ export function MeihuaReportModal({
             ))}
           </div>
         </div>
+      </div>
+    </AppDialog>
+  );
+}
+
+
+export function TenWingsReaderModal({
+  open,
+  onClose,
+}: {
+  open: boolean;
+  onClose: () => void;
+}) {
+  const [activeKey, setActiveKey] = useState<
+    "xici-shang" | "xici-xia" | "shuogua" | "xugua" | "zagua" | "wenyan"
+  >("xici-shang");
+  const [query, setQuery] = useState("");
+
+  const searchHits = useMemo(() => searchTenWings(query), [query]);
+  const activeTreatise = ICHING_TEN_WINGS_DB.find((t) => t.slug === activeKey);
+
+  return (
+    <AppDialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onClose();
+      }}
+      title="《周易・十翼》通論全典（繫辭・說卦・序卦・雜卦・文言）"
+    >
+      <div className="p-4 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex flex-wrap p-1 rounded-xl segmented-track gap-1 text-xs">
+            {(
+              [
+                ["xici-shang", "繫辭上"],
+                ["xici-xia", "繫辭下"],
+                ["shuogua", "說卦傳"],
+                ["xugua", "序卦傳"],
+                ["zagua", "雜卦傳"],
+                ["wenyan", "乾坤文言"],
+              ] as const
+            ).map(([k, lbl]) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => {
+                  setActiveKey(k);
+                  setQuery("");
+                }}
+                className={`px-3 py-1.5 rounded-lg font-bold cursor-pointer transition-colors ${
+                  activeKey === k && !query.trim()
+                    ? "btn-imperial"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
+
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="檢索十翼名句（如 積善之家、窮則變、太極）..."
+            className="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg mingli-field text-xs"
+          />
+        </div>
+
+        {query.trim() ? (
+          <div className="space-y-2.5 max-h-[60vh] overflow-y-auto pr-1">
+            <div className="text-xs text-[var(--text-muted)]">
+              檢索「{query.trim()}」共命中 {searchHits.length} 段：
+            </div>
+            {searchHits.length === 0 ? (
+              <div className="reading-well p-6 text-center text-xs text-[var(--text-muted)]">
+                未找到符合之十翼經文，請嘗試其他關鍵字。
+              </div>
+            ) : (
+              searchHits.slice(0, 40).map((hit, idx) => (
+                <div
+                  key={`tw-hit-${idx}`}
+                  className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1"
+                >
+                  <div className="text-[11px] font-bold tone-gold">
+                    {hit.sourceTitle} · {hit.chapterTitle}
+                  </div>
+                  <p className="font-serif-editorial text-[13.5px] leading-[1.85] text-[var(--text-main)]">
+                    {hit.paragraph}
+                  </p>
+                </div>
+              ))
+            )}
+          </div>
+        ) : activeKey === "wenyan" ? (
+          <div className="space-y-4 max-h-[60vh] overflow-y-auto pr-1">
+            {([1, 2] as const).map((kw) => {
+              const wy = WENYAN_QIAN_KUN_DB[kw];
+              return (
+                <div
+                  key={`wy-${kw}`}
+                  className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5"
+                >
+                  <div className="font-serif-editorial font-bold text-sm tone-gold">
+                    {wy.hexName}・{wy.title}
+                  </div>
+                  <div className="space-y-2">
+                    {wy.paragraphs.map((p, i) => (
+                      <p
+                        key={`wy-${kw}-${i}`}
+                        className="font-serif-editorial text-[13.5px] leading-[1.9] text-[var(--text-main)]"
+                      >
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          activeTreatise && (
+            <div className="space-y-4 max-h-[60vh] overflow-y-auto pr-1">
+              <div className="text-xs text-[var(--text-secondary)]">
+                {activeTreatise.description}
+              </div>
+              {activeTreatise.chapters.map((ch, idx) => (
+                <div
+                  key={`${activeTreatise.slug}-${idx}`}
+                  className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-2"
+                >
+                  <div className="font-serif-editorial font-bold text-sm tone-gold">
+                    {ch.chapterTitle}
+                  </div>
+                  <div className="space-y-2">
+                    {ch.paragraphs.map((p, pi) => (
+                      <p
+                        key={`${activeTreatise.slug}-${idx}-${pi}`}
+                        className="font-serif-editorial text-[13.5px] leading-[1.9] text-[var(--text-main)]"
+                      >
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )
+        )}
       </div>
     </AppDialog>
   );

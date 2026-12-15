@@ -435,3 +435,17 @@ export async function run(ctx) {
   assert.equal(violations.length, 0, `Architecture layer violations found:\n${violations.join("\n")}`);
   console.log("✓ Test #66: Clean Architecture Layer Boundary Guard passed (0 cross-layer violations)");
 }
+
+// Test #68: Zhouyi 384 XiaoXiang & Ten Wings (繫辭・說卦・序卦・雜卦・文言) Completeness Guard (v9.35)
+{
+  const yaoSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/data/iching384YaoCiDB.ts"), "utf8");
+  const xxMatches = yaoSrc.match(/xiaoXiang:\s*"[^"]+"/g) || [];
+  assert.equal(xxMatches.length, 384, `Expected exactly 384 xiaoXiang entries, found ${xxMatches.length}`);
+
+  const twSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/data/ichingTenWingsDB.ts"), "utf8");
+  for (const slug of ["xici-shang", "xici-xia", "shuogua", "xugua", "zagua"]) {
+    assert.ok(twSrc.includes(`"slug": "${slug}"`), `ichingTenWingsDB.ts must contain treatise ${slug}`);
+  }
+  assert.ok(twSrc.includes("乾・文言傳") && twSrc.includes("坤・文言傳"), "ichingTenWingsDB.ts must include Qian & Kun Wenyan");
+  console.log("✓ Test #68: Zhouyi 384 XiaoXiang & Ten Wings Completeness Guard passed");
+}

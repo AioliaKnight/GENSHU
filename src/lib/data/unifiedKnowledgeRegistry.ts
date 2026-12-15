@@ -29,6 +29,7 @@ import {
 import { ICHING_64_DB } from "./iching64Hexagrams";
 import { HELUO_CANON_RULES } from "./heluoLishuCanonDB";
 import { ICHING_384_YAOCI_DB, YONG_JIU_YONG_LIU_DB } from "./iching384YaoCiDB";
+import { ICHING_TEN_WINGS_DB, WENYAN_QIAN_KUN_DB } from "./ichingTenWingsDB";
 import { ICHING_64_EXTENDED_DB } from "./iching64ExtendedCanonDB";
 import {
   FOUR_WORLDS,
@@ -957,13 +958,13 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
   for (const hex of Object.values(ICHING_64_DB)) {
     const yaos = ICHING_384_YAOCI_DB[hex.kingWen] ?? [];
     for (const y of yaos) {
-      if (y.text.includes(q) || q.includes("爻辭") || q.includes("384爻")) {
+      if (y.text.includes(q) || y.xiaoXiang.includes(q) || q.includes("爻辭") || q.includes("384爻") || q.includes("小象")) {
         hits.push({
           id: `iching-yao-${hex.kingWen}-${y.line}`,
-          source: `《周易》384 爻辭 · 第 ${hex.kingWen} 卦 ${hex.name}`,
+          source: `《周易》384 爻辭與小象 · 第 ${hex.kingWen} 卦 ${hex.name}`,
           title: `${hex.name}卦・第 ${y.line} 爻（傾向：${y.tendency}）`,
           subtitle: y.text,
-          snippet: `${hex.guaCi}｜${hex.plainMeaning}`,
+          snippet: `象曰：${y.xiaoXiang}｜${hex.plainMeaning}`,
           targetTab: "iching",
         });
       }
@@ -1001,6 +1002,40 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         snippet: yong.plainGuide,
         targetTab: "iching",
       });
+    }
+  }
+
+  for (const wy of Object.values(WENYAN_QIAN_KUN_DB)) {
+    for (let i = 0; i < wy.paragraphs.length; i++) {
+      const p = wy.paragraphs[i];
+      if (p.includes(q) || q.includes("文言")) {
+        hits.push({
+          id: `iching-wenyan-${wy.kingWen}-${i}`,
+          source: `《周易・十翼》${wy.title}`,
+          title: `${wy.hexName}・${wy.title}`,
+          subtitle: p.slice(0, 64),
+          snippet: p,
+          targetTab: "iching",
+        });
+      }
+    }
+  }
+
+  for (const tw of ICHING_TEN_WINGS_DB) {
+    for (const ch of tw.chapters) {
+      for (let i = 0; i < ch.paragraphs.length; i++) {
+        const p = ch.paragraphs[i];
+        if (p.includes(q) || tw.title.includes(q) || q.includes("十翼")) {
+          hits.push({
+            id: `iching-tw-${tw.slug}-${ch.chapterTitle}-${i}`,
+            source: `《周易・十翼》${tw.title}`,
+            title: `${tw.title} · ${ch.chapterTitle}`,
+            subtitle: p.slice(0, 64),
+            snippet: p,
+            targetTab: "iching",
+          });
+        }
+      }
     }
   }
 

@@ -244,6 +244,8 @@ async function auditLocalDatabases() {
     "qimenCanonDeepDB.ts",
     "fengShuiXuanKongDB.ts",
     "ichingClassicsCanonDB.ts",
+    "iching384YaoCiDB.ts",
+    "ichingTenWingsDB.ts",
     "daliurenCanonDB.ts",
     "vedicDasha9DB.ts",
     "geneKeys64DB.ts",
@@ -320,6 +322,12 @@ async function auditLocalDatabases() {
   const zengshanCount = (icTxt.match(/id:\s*"zs-/g) || []).length;
   if (daxiangCount !== 64 || zengshanCount !== 16) {
     throw new Error(`Expected 64 Daxiang & 16 Zengshan rules, found ${daxiangCount} / ${zengshanCount}`);
+  }
+
+  const yaoTxt = fs.readFileSync(path.join(DATA_DIR, "iching384YaoCiDB.ts"), "utf8");
+  const xxCount = (yaoTxt.match(/xiaoXiang:\s*"/g) || []).length;
+  if (xxCount < 384) {
+    throw new Error(`Expected >= 384 XiaoXiang entries in iching384YaoCiDB.ts, found ${xxCount}`);
   }
 
   const gkTxt = fs.readFileSync(path.join(DATA_DIR, "geneKeys64DB.ts"), "utf8");
