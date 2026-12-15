@@ -50,6 +50,11 @@ import {
   ZHI_MAIN_STEM,
 } from "../utils/ganZhiCore";
 import {
+  ELEMENT_RELATION_MANTRA,
+  ELEMENT_WEALTH_MANTRA,
+  ELEMENT_WELLNESS_MANTRA,
+} from "../data/palaceAndTransitNarrativeDB";
+import {
   getDayMasterEditorial,
   getPatternEditorial,
   getZodiacEditorial,
@@ -444,7 +449,7 @@ export function buildMasterSynthesis(params: {
         topMainStarClassic ? `（${topMainStar}：${topMainStarClassic.huaQi}）` : ""
       }配西洋「太陽${natalChart.sunSign} × 月亮${natalChart.moonSign} × 上升${natalChart.ascendantSign}」${
         vedicNakshatra ? `與印度月宿【${vedicNakshatra.nameZh}】` : ""
-      }，外顯辨識度極高。但誠實點出反面代價：${dmEd.shadow} 且月亮落【${natalChart.moonSign}】，${moonEd.moonTruth} 人類圖【${humanDesign.type} ${humanDesign.profile}（${humanDesign.channels.length} 條通道）】也佐證了這點——你不是沒能力，而是常把高配能量浪費在違背原廠節奏的人事拉扯上。`,
+      }，外顯辨識度極高。但誠實點出反面代價：${dmEd.shadow} 且月亮落【${natalChart.moonSign}】，${moonEd.moonTruth} 人類圖【${humanDesign.type} ${humanDesign.profile}（${humanDesign.channels.length} 條通道）】也佐證了這點——你的實力底盤相當紮實，真正會拉低產出的往往是把高配能量耗在違背原廠節奏的人事拉扯上。`,
       brightSide: `${patEd.upside} 搭配紫微【${ziwei.patternBadges[0]}】與天頂【${natalChart.midheavenSign}】，中長期極具不可替代性。`,
       hardTruth: `${dmEd.shadow} 若沒有意識到這點，實力再強也容易卡在「人際摩擦或情緒內耗」。`,
       keyTakeaway: `總斷結論：${dmEd.bottomLine} 用【${dm.patternName}】立專業壁壘，用人類圖「${humanDesign.strategy}」過濾雜音。`,
@@ -459,7 +464,7 @@ export function buildMasterSynthesis(params: {
         currentDaYun?.favorability === "喜用" && !isJiYear
           ? "今年屬於少見的『歲運雙喜』順風段，推力夠、貴人響應快；但順風年最大的陷阱往往是自信過頭、攤子鋪太散，建議 70% 重壓核心變現主線、30% 強制鎖進安全底倉。"
           : isJiYear
-          ? "坦白講，今年流年五行偏向忌神考驗，不是比誰跑得最快、而是比誰少踩致命深坑；建議 60% 守死現金流與核心客戶交付、40% 用來修煉硬技能與重整架構，絕不賭身家。"
+          ? "坦白講，今年流年五行偏向忌神考驗，勝負關鍵在於避開致命深坑與保住底盤；建議 60% 守死現金流與核心客戶交付、40% 用來修煉硬技能與重整架構，絕不賭身家。"
           : "今年是典型的『結構拉鋸年』——有利好出口，也有明顯阻力與內耗點；最聰明的資源配比是單點突破，絕不同時開三條副業或跨行戰線。"
       } 具體節奏上，全年最值得重兵押注的窗口在【${
         peakMonths.map((m) => `${m.monthName}${m.ganZhi}(${m.score}分)`).join("、") || "喜用旺月"
@@ -518,7 +523,7 @@ export function buildMasterSynthesis(params: {
         primaryHarmony
           ? `放大星盤【${primaryHarmony.planetA} ${primaryHarmony.type} ${primaryHarmony.planetB}】的順風長板；`
           : ""
-      }切記：改運不是等天掉餡餅，而是把每週微習慣與停損紀律執行到位。`,
+      }真正能把運勢轉成實質紅利的做法，是把每週微習慣與停損紀律穩穩執行到位。`,
       brightSide: `東西十脈對你的破局路徑高度聚焦（共振 ${overallResonanceScore}%）：主攻【${strongestCrossDim?.dimension || "事業官祿"}】，搭配紫微官祿【${zwCareerOv?.headline || careerStarsText}】與喜用旺月能迅速放大成果。`,
       hardTruth: `實話直說：【${dm.gan}${dm.element}】盤若在【${cautionMonths[0] ? `${cautionMonths[0].monthName}${cautionMonths[0].ganZhi}` : "忌神守月"}】仍放任【${weakestCrossDim?.dimension || "壓力健康"}（${weakestCrossDim?.weightedScore ?? 58} 分）】破口擴大，且不落實【${dm.xiYong.slice(0, 2).join("・")}】行調候與財務分帳，再好的流年窗口也會被無效耗損稀釋。`,
       keyTakeaway: `總斷結論：補【${dm.xiYong.join("／")}】主賽道＋守【${humanDesign.authority.split("（")[0]}】拍板＋抓【${peakMonths[0]?.monthName || targetYear}】旺窗＝今年最高勝率解方。`,
@@ -586,7 +591,7 @@ export function buildMasterSynthesis(params: {
       avoidAction: `嚴忌在忌神【${dm.jiShen[0]}】旺月（${cautionMonths.map((m) => m.monthName).join("、") || "守月"}）或壓力高檔（${pressureScore}/100）追高加槓桿、替人作保或口頭合夥出資。`,
       weeklyHabit: `${zwWealthOv?.action || "落實三帳戶分流：收到現金流先撥 20% 進不可動用底倉，每月底對帳檢視非必要固定支出。"}`,
       decisionTrigger: `停損紅線：凡落入忌神【${dm.jiShen[0]}】守月（${cautionMonths[0]?.monthName || "波動月"}）或觸及「${zwWealthOv?.headline || "現金流風控"}」警訊時，大額投入強制冷靜 72 小時。`,
-      mantra: "順風鎖利，逆風守庫。",
+      mantra: currentPhaseTag === "順風擴張期" || currentPhaseTag === "結構突破期" ? ELEMENT_WEALTH_MANTRA[dm.xiYong[0] || dm.element].offense : ELEMENT_WEALTH_MANTRA[dm.xiYong[0] || dm.element].defense,
     },
     {
       domain: "關係經營",
@@ -594,7 +599,7 @@ export function buildMasterSynthesis(params: {
       avoidAction: `留意夫妻宮【${spouseStarsText}】提醒（${zwLoveOv?.watchout.slice(0, 48) || "忌情緒預設發酵成冷戰"}），${natalTriggers.some((t) => t.includes("日柱")) ? "今年流年觸動日支，更須主動傾聽、忌賭氣下結論。" : "有話直說、立明規則最護緣。"}`,
       weeklyHabit: `每週主動連結 1 位【${dm.xiYong[0]}】行互補屬性的核心貴人或夥伴，並為月亮【${natalChart.moonSign}】留出不被打擾的情緒溝通時間。`,
       decisionTrigger: `關係警訊：若互動反覆觸發人類圖「${humanDesign.notSelf}」超過兩週，立刻安排 30 分鐘理性復盤，不要冷處理。`,
-      mantra: "清晰邊界，長久滋養。",
+      mantra: ELEMENT_RELATION_MANTRA[dm.element] || "立明邊界，長久同行。",
     },
     {
       domain: "身心調候",
@@ -602,7 +607,7 @@ export function buildMasterSynthesis(params: {
       avoidAction: `${taiSuiTypes.length ? `今年逢【${taiSuiTypes[0]}】，嚴忌熬夜硬扛與高危衝動行程；` : ""}留意「${jiWellness.symptom}」，忌用咖啡因或報復性滑手機硬撐過載。`,
       weeklyHabit: `${xiWellness.diet}；每週固定保留 2 個「零工作訊息」的 90 分鐘修復時段。`,
       decisionTrigger: `過載停機線：連續 3 天出現失眠、暴躁或「${humanDesign.notSelf}」時，立刻排空非核心會議並提早 1 小時入睡。`,
-      mantra: "穩住節律，即為改運。",
+      mantra: ELEMENT_WELLNESS_MANTRA[dm.xiYong[0] || dm.element] || "順應節律，養氣續航。",
     },
   ];
 

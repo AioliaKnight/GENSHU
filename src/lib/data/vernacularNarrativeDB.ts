@@ -57,11 +57,11 @@ export const DAY_MASTER_VERNACULAR_DB: Record<string, DayMasterVernacularProfile
     buildLoveScenario: (moon) =>
       `起爭執時，你容易直覺進入「講道理、下結論」模式，反而讓對方覺得不被理解。下次卡住時先停一句：「我先聽你說完真正的感受，我們不急著現在判對錯」（照顧月亮${moon}的節奏），衝突往往五分鐘就降溫。`,
     buildSocialSummary: (tr, fr, xi) =>
-      `你的人脈不是靠應酬喝酒換來的，而是靠「說話算話、關鍵時刻扛得住」累積口碑——遷移宮【${tr}】配交友宮【${fr}】，真正會拉你一把的是欣賞你格局的前輩與【${xi}】行實力派夥伴。`,
+      `你的人脈全憑「說話算話、關鍵時刻扛得住」累積口碑，無須靠無效應酬維繫——遷移宮【${tr}】配交友宮【${fr}】，真正會拉你一把的是欣賞你格局的前輩與【${xi}】行實力派夥伴。`,
     buildSocialScenario: (xi) =>
       `拓展人脈時把力氣省下來：每季只需主動約 3 位在【${xi}】領域深耕的前輩或同行喝咖啡，先分享一個你最近踩過的實戰坑與解法，這種真誠交換比參加十場名片交換會都管用。`,
     blindSpotLead:
-      "甲木最常吃虧的地方不是能力不夠，而是「太習慣一個人硬扛、寧折不彎」，等到筋疲力盡才發現早就該分工或止損。",
+      "甲木實力向來過硬，最常吃虧在於「習慣一個人硬扛、寧折不彎」，等到筋疲力盡才驚覺早該分工或止損。",
     strategyLead:
       "甲木要放大勝率，關鍵在於「借勢而不蠻幹」——把力氣集中在真正長得出大樹的主幹道，多餘的枝節該剪就剪。",
   },
@@ -90,7 +90,7 @@ export const DAY_MASTER_VERNACULAR_DB: Record<string, DayMasterVernacularProfile
     buildSocialScenario: (xi) =>
       `你人緣好，最怕的反而是一堆「只來傾倒情緒或白嫖建議」的消耗型社交。把時間留給願意雙向互助、在【${xi}】領域有實際產出的核心圈，該說「最近排程滿了」時就微笑婉拒。`,
     blindSpotLead:
-      "乙木最大的隱患不是不夠聰明，而是「顧慮太多人情與面子」，明明早就覺得不對勁，卻拖到最後一刻才肯劃清界線。",
+      "乙木嗅覺敏銳，真正容易拖累節奏的是「顧慮太多人情與面子」，明明早就察覺不對勁，卻總拖到最後才肯劃清界線。",
     strategyLead:
       "乙木的致勝之道在於「柔中帶剛、先選對大樹再向上攀」——挑對平台與合夥人，你的每一分努力都會被放大數倍。",
   },
@@ -119,7 +119,7 @@ export const DAY_MASTER_VERNACULAR_DB: Record<string, DayMasterVernacularProfile
     buildSocialScenario: (xi) =>
       `別把每個聊得來的酒肉朋友都當成合夥人。真正值得深交的對象，先從一個小專案合作測試對方履約度；多把時間留給【${xi}】行務實圈層，你會少踩一半人情坑。`,
     blindSpotLead:
-      "丙火最容易翻船的不是沒機會，而是「熱度上頭時答應太快、細節還沒看清就先衝」，導致後期替自己收拾爛攤子。",
+      "丙火向來不缺舞台與機會，真正要防的是「熱度上頭時答應太快、細節尚未驗收就先衝」，導致後期得花雙倍心力善後。",
     strategyLead:
       "丙火要從一時耀眼變成常青贏家，秘訣是「熱血開局、冷靜收尾」——把衝勁留給旺月主戰場，平常靠制度替你守住戰果。",
   },
@@ -148,7 +148,7 @@ export const DAY_MASTER_VERNACULAR_DB: Record<string, DayMasterVernacularProfile
     buildSocialScenario: (xi) =>
       `不用勉強自己去當派對焦點。每個月挑選 1–2 位你真心佩服的【${xi}】領域行家做一對一深聊，或持續發表你的深度觀點，對的人會順著你的光找上門。`,
     blindSpotLead:
-      "丁火最耗能的不是外界阻礙，而是「還沒發生就先在腦內演完十種最壞劇本」，讓內耗吃掉了原本該拿去行動的火力。",
+      "丁火洞察力極深，最常耗損能量的習慣在於「事情尚未發生就先在腦內推演十種最壞劇本」，把原本該拿去落地的火力先內耗掉一半。",
     strategyLead:
       "丁火的破局關鍵在於「把專注聚焦成雷射」——同一時間只打透一個高價值目標，其餘雜訊全部靜音。",
   },
@@ -190,7 +190,7 @@ export const DAY_MASTER_VERNACULAR_DB: Record<string, DayMasterVernacularProfile
     everydayPortrait:
       "你觀察力很細，常比別人早一步想到流程哪裡會卡關；但有時太想面面俱到、幫大家都顧好，反而把自己累得喘不過氣，還容易在心裡默默生悶氣。",
     buildCareerSummary: (pat, mc) =>
-      `你在職場上最強的不是硬搶風頭，而是「把複雜系統理順、把別人做不細的事做到極致」——結合【${pat}】與【天頂${mc}】，走幕僚核心、精細營運、顧問服務、教學育成或高回購品牌最能長久變現。`,
+      `你在職場上最具不可替代性的本事，在於「把複雜系統理順、把別人做不細的環節打磨到極致」——結合【${pat}】與【天頂${mc}】，走幕僚核心、精細營運、顧問服務、教學育成或高回購品牌最能長久變現。`,
     buildCareerScenario: (topM, ind) =>
       `別再當默默善後的隱形功臣。把你在「${ind}」裡建立的高效流程、客戶留存率或成本節省整理成具體成果，趁【${topM}】主動對外發聲或提案，讓專業細膩度直接轉成更高報價。`,
     buildWealthScenario: (strong, topM, lowM) =>
@@ -227,7 +227,7 @@ export const DAY_MASTER_VERNACULAR_DB: Record<string, DayMasterVernacularProfile
         ? `你敢衝敢斷，遇到大行情能果斷出手，但最怕判斷失準時不肯認輸、硬扛到底。投資與做生意務必事先寫死「最大虧損紅線」，獲利達標先抽三成落袋，【${lowM}】收刀觀望就是最高紀律。`
         : `你適合「專業高單價變現＋冷靜紀律配置」，不靠賭運氣而靠制度贏錢。建立固定比例的現金防線與自動化投資，避免在壓力大時用衝動消費或高槓桿發洩情緒。`,
     buildLoveSummary: (sp, xi) =>
-      `你在感情裡愛恨分明、極度重視忠誠與對等——【庚金】配夫妻宮【${sp}】代表你無法忍受敷衍與欺瞞，你需要的不是處處順從你的人，而是頭腦清楚、有自己骨氣、又能用【${xi}】氣場柔化你稜角的靈魂戰友。`,
+      `你在感情裡愛恨分明、極度重視忠誠與對等——【庚金】配夫妻宮【${sp}】代表你無法忍受敷衍與欺瞞，比起一味順從，你更欣賞頭腦清楚、有自己骨氣，同時能以【${xi}】氣場柔化你稜角的靈魂戰友。`,
     buildLoveScenario: (moon) =>
       `發生摩擦時，你容易瞬間開啟「法庭辯論模式」，贏了道理卻輸了感情。提醒自己先幫月亮【${moon}】降溫三秒，改說：「我不是要怪你，我是真的很在乎這件事，我們換個方式說好嗎？」`,
     buildSocialSummary: (tr, fr, xi) =>
@@ -235,7 +235,7 @@ export const DAY_MASTER_VERNACULAR_DB: Record<string, DayMasterVernacularProfile
     buildSocialScenario: (xi) =>
       `對事保持精準、對人多留三分台階。合作前先把合約與分工寫得清清楚楚，重點經營 4–5 位同樣守信用、在【${xi}】領域能互通戰力的核心盟友。`,
     blindSpotLead:
-      "庚金最容易栽跟頭的不是對手太強，而是「鋒芒太露、話說太滿」，在無意間樹立了本來可以避免的阻力。",
+      "庚金破局力強悍，唯一要留神的是「鋒芒過露、話說太滿」，無意間替自己招來原本可以避開的人事阻力。",
     strategyLead:
       "庚金要成大器，講究「剛刀入鞘、該出鞘時一擊必中」——平常收斂稜角蓄勢，等到旺月與關鍵局點再全力出手。",
   },
@@ -250,7 +250,7 @@ export const DAY_MASTER_VERNACULAR_DB: Record<string, DayMasterVernacularProfile
     buildCareerSummary: (pat, mc) =>
       `你的職涯價值在於「高質感、高精準度的稀缺專業」——把【${pat}】的洞察力放進【天頂${mc}】的定位，極適合走精品品牌、專業顧問、財務法務、精密設計或高單價個人 IP，寧做小眾頂級也不打低價肉搏戰。`,
     buildCareerScenario: (topM, ind) =>
-      `想拉高身價，重點不是接更多低價案子，而是趁【${topM}】把你在「${ind}」的代表作包裝成高辨識度的旗艦服務；面對客戶時先亮出專業標準與篩選條件，反而更讓人敬重你的報價。`,
+      `想拉高身價，與其多接低價雜案，不如趁【${topM}】把你在「${ind}」的代表作包裝成高辨識度的旗艦服務；面對客戶時先亮出專業標準與篩選條件，反而更讓人敬重你的報價。`,
     buildWealthScenario: (strong, topM, lowM) =>
       strong
         ? `你對好東西與優質資產很有眼光，容易靠精挑細選累積高含金量財富；唯一要留意別為維持體面或追求完美體驗過度超支。設定好「享樂預算上限」，【${topM}】精準佈局，【${lowM}】守住現金流。`
@@ -264,7 +264,7 @@ export const DAY_MASTER_VERNACULAR_DB: Record<string, DayMasterVernacularProfile
     buildSocialScenario: (xi) =>
       `不必為了合群去擠不適合你的場合。定期在【${xi}】領域的專業聚會或線上發表中展現你的獨到見解，真正懂你價值的高段位夥伴自然會靠過來。`,
     blindSpotLead:
-      "辛金最容易卡住自己的，往往不是外界不夠好，而是「對自己與他人都太苛求完美」，一有瑕疵就想推倒重來或陷入冷戰。",
+      "辛金審美與標準極高，最容易卡住進度的關卡在於「對自己與他人都過度苛求完美」，一有微瑕就想推倒重來或陷入冷戰。",
     strategyLead:
       "辛金的進階心法是「先完成再精修、用質感換槓桿」——把挑剔的眼光用在挑對賽道與夥伴，別拿來反覆折磨自己。",
   },
@@ -352,7 +352,7 @@ export const ELEMENT_WELLNESS_VERNACULAR_DB: Record<ElementName, ElementWellness
   土: {
     element: "土",
     buildSummary: (watchOrg, weakEl, weakOrg) =>
-      `你一進入高壓模式，最先抗議的往往不是情緒而是消化與代謝系統——優先照顧好【土行（${watchOrg}）】，同時替偏弱的【${weakEl}行（${weakOrg}）】留出修復空檔。`,
+      `你一進入高壓模式，消化與代謝系統往往比情緒更早亮起紅燈——優先照顧好【土行（${watchOrg}）】，同時替偏弱的【${weakEl}行（${weakOrg}）】留出修復空檔。`,
     practicalRoutine:
       "三餐盡量定時定量、七分飽就好，別邊滑手機邊狼吞虎嚥；飯後散步 10 分鐘比久坐喝冰飲更能拉高下午的專注續航力。",
   },
@@ -391,7 +391,7 @@ export function buildAnnualTakeawayVernacular(params: {
     return `白話一句：${targetYear} 屬於「有機會但考驗重」的升級關卡——【${topMonthName}】全力搶佔高地，【${cautionMonthName}】先顧好體力與合約底線，熬過壓力就是大躍進。`;
   }
   if (isJiYear && highPressure) {
-    return `白話一句：${targetYear} 的贏法不是拚命衝，而是「少犯致命大錯」——【${cautionMonthName}】嚴守現金與睡眠，等【${topMonthName}】再精準反擊。`;
+    return `白話一句：${targetYear} 勝率最高的打法在於「先避開致命大錯」——【${cautionMonthName}】嚴守現金與睡眠，把火力留到【${topMonthName}】精準反擊。`;
   }
   if (isJiYear) {
     return `白話一句：${targetYear} 適合內功打底與汰弱留強，別急著四處開新戰線，把資源集中在【${topMonthName}】做小步驗證最穩當。`;

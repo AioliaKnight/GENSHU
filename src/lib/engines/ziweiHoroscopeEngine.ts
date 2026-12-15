@@ -1,4 +1,9 @@
 import type { ZiWeiPalaceView, ZiWeiResult } from "../types";
+import {
+  normalizeZiWeiPalaceKey,
+  ZIWEI_FLOW_STAR_MONTH_HINT,
+  ZIWEI_MONTHLY_PALACE_PLAYBOOK,
+} from "../data/palaceAndTransitNarrativeDB";
 
 /**
  * ZiWei DouShu 12-Month Horoscope Timeline (流月運限), Small Limit (小限),
@@ -121,8 +126,17 @@ function findPalaceByBranch(palaces: ZiWeiPalaceView[], branch: string): ZiWeiPa
  * Computes 12-Month Horoscope Timeline, Small Limit (小限), Yearly Dynamic Flow Stars (流耀),
  * and Zhongzhou vs Quanshu SiHua School Comparison from an existing ZiWeiResult.
  */
+// 《紫微斗數全書》小限起宮口訣：寅午戌起辰、申子辰起戌、巳酉丑起未、亥卯未起丑
+const SMALL_LIMIT_START_BRANCH: Record<string, string> = {
+  寅: "辰", 午: "辰", 戌: "辰",
+  申: "戌", 子: "戌", 辰: "戌",
+  巳: "未", 酉: "未", 丑: "未",
+  亥: "丑", 卯: "丑", 未: "丑",
+};
+
 export function calculateZiWeiMonthlyHoroscope(
-  ziwei: ZiWeiResult
+  ziwei: ZiWeiResult,
+  gender: "male" | "female" = "male"
 ): ZiWeiMonthlyHoroscopeResult {
   const year = ziwei.targetYearInfo.year;
   const yearlyStem = ziwei.targetYearInfo.yearlyStem || STEMS[(((year - 4) % 10) + 10) % 10];
@@ -174,10 +188,34 @@ export function calculateZiWeiMonthlyHoroscope(
     },
   ];
 
-  // Small Limit (小限) derived from targetYear offset relative to Ming Palace
-  const mingIdx = ziwei.palaces.find((p) => p.name.includes("命"))?.index ?? 0;
-  const smallLimitIdx = (mingIdx + (((year - 1900) % 12) + 12)) % 12;
-  const smallLimitObj = ziwei.palaces[smallLimitIdx] || ziwei.palaces[0];
+  // Authentic Classical Small Limit (《紫微斗數全書》生年地支起小限，男順女逆行虛歲)
+  const birthYearFromSolar = Number((ziwei.solarDate || "").split("-")[0]) || year - 30;
+  const birthYearBranchCandidate = (ziwei.chineseDate || "").trim().slice(1, 2);
+  const birthYearBranch = BRANCHES.includes(birthYearBranchCandidate as (typeof BRANCHES)[number])
+    ? birthYearBranchCandidate
+    : BRANCHES[(((birthYearFromSolar - 4) % 12) + 12) % 12];
+  const smallStartBranch = SMALL_LIMIT_START_BRANCH[birthYearBranch] || "辰";
+  const smallStartIdx = BRANCHES.indexOf(smallStartBranch as (typeof BRANCHES)[number]);
+  const nominalAge = Math.max(1, year - birthYearFromSolar + 1);
+  const stepOffset = (nominalAge - 1) % 12;
+  const smallLimitBranchTarget =
+    gender === "female"
+      ? BRANCHES[(smallStartIdx - stepOffset + 12) % 12]
+      : BRANCHES[(smallStartIdx + stepOffset) % 12];
+  const smallLimitObj =
+    findPalaceByBranch(ziwei.palaces, smallLimitBranchTarget) || ziwei.palaces[0];
+
+  // Map yearly flow stars by branch for rich monthly collision commentary
+  const flowStarsByBranch = new Map<string, string[]>();
+  const addFlowTag = (br: string, label: string) => {
+    const arr = flowStarsByBranch.get(br) ?? [];
+    arr.push(label);
+    flowStarsByBranch.set(br, arr);
+  };
+  addFlowTag(luBranch, "流祿");
+  addFlowTag(yangBranch, "流羊");
+  addFlowTag(tuoBranch, "流陀");
+  addFlowTag(maBranch, "流馬");
 
   // Natal Lu & Ji palaces for monthly overlap detection
   const natalLuPalace = ziwei.siHuaSummary.find((s) => s.mutagen === "祿")?.palace;
@@ -196,18 +234,27 @@ export function calculateZiWeiMonthlyHoroscope(
     const hitsNatalJi = Boolean(natalJiPalace && (jiPalace === natalJiPalace || palace.name === natalJiPalace));
     const hitsNatalLu = Boolean(natalLuPalace && (luPalace === natalLuPalace || palace.name === natalLuPalace));
 
+    const palaceKey = normalizeZiWeiPalaceKey(palace.name);
+    const playbook = ZIWEI_MONTHLY_PALACE_PLAYBOOK[palaceKey] || ZIWEI_MONTHLY_PALACE_PLAYBOOK["命宮"];
+    const residentStars = palace.majorStars.filter((s) => !s.borrowed).map((s) => s.name);
+    const starTag = residentStars.length > 0 ? `（坐${residentStars.join("、")}）` : "（空宮借對宮星力）";
+    const monthFlowHits = flowStarsByBranch.get(palace.earthlyBranch) ?? [];
+    const flowCue = monthFlowHits.length > 0
+      ? `；${ZIWEI_FLOW_STAR_MONTH_HINT[monthFlowHits[0]] || ""}`
+      : "";
+
     let tone: ZiWeiMonthlySlot["tone"] = "indigo";
-    let verdict = `${MONTH_LABELS[mIdx]}流月命宮走入【${palace.name}】，${lu}化祿照【${luPalace}】、${ji}化忌落【${jiPalace}】，適合穩步推進並守好核心界線。`;
+    let verdict = `${MONTH_LABELS[mIdx]}流月走入【${palace.name}】${starTag}，焦點落在「${playbook.arena}」：${lu}化祿照【${luPalace}】、${ji}化忌落【${jiPalace}】，${playbook.steadyPlay}${flowCue}。`;
 
     if (hitsNatalJi && !hitsNatalLu) {
       tone = "cinnabar";
-      verdict = `${MONTH_LABELS[mIdx]}引動本命化忌軸（${ji}化忌落${jiPalace}），該月重大簽約、高風險投資與情緒溝通宜放慢節奏、先求穩守。`;
+      verdict = `${MONTH_LABELS[mIdx]}入【${palace.name}】${starTag}並引動本命化忌軸（${ji}化忌入${jiPalace}），牽動「${playbook.arena}」：${playbook.jiGuard}${flowCue}。`;
     } else if (hitsNatalLu && !hitsNatalJi) {
       tone = "jade";
-      verdict = `${MONTH_LABELS[mIdx]}疊加本命化祿紅利（${lu}化祿入${luPalace}），屬於年度難得的順風窗口，宜主動提案、推進合作與收割成果。`;
+      verdict = `${MONTH_LABELS[mIdx]}入【${palace.name}】${starTag}疊加本命化祿紅利（${lu}化祿照${luPalace}），直指「${playbook.arena}」順風窗口：${playbook.luPlay}${flowCue}。`;
     } else if (hitsNatalLu && hitsNatalJi) {
       tone = "gold";
-      verdict = `${MONTH_LABELS[mIdx]}祿忌同動（${lu}祿入${luPalace}、${ji}忌入${jiPalace}），機會與壓力並存，建議抓大放小、善用資源化解阻力。`;
+      verdict = `${MONTH_LABELS[mIdx]}入【${palace.name}】${starTag}呈祿忌同動（${lu}祿入${luPalace}、${ji}忌入${jiPalace}），「${playbook.arena}」機會與阻力並行：${playbook.dualPlay}${flowCue}。`;
     }
 
     return {

@@ -58,6 +58,7 @@ export * as RunesElderFutharkDB from "./runesElderFutharkDB";
 export * as CompatibilityNarrativeDB from "./compatibilityNarrativeDB";
 export * as AnnualNarrativeDB from "./annualNarrativeDB";
 export * as VernacularNarrativeDB from "./vernacularNarrativeDB";
+export * as PalaceAndTransitNarrativeDB from "./palaceAndTransitNarrativeDB";
 export * as PersonalPlaybookDB from "./personalPlaybookDB";
 export * as EditorialCommentaryDB from "./editorialCommentaryDB";
 export * as DaoistMetaphysicsDB from "./daoistMetaphysicsDB";

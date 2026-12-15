@@ -1,4 +1,8 @@
 import { HD_GATES_DB } from "../data/astroAndHumanDesignDB";
+import {
+  HD_GATE_TRANSIT_ACTION_DB,
+  HD_TRANSIENT_CENTER_ALERTS,
+} from "../data/palaceAndTransitNarrativeDB";
 import type {
   BirthInput,
   HDActivation,
@@ -318,7 +322,7 @@ export function calculateHumanDesign(input: BirthInput): HumanDesignResult {
   let signature = "成功感";
   let notSelf = "苦澀感";
   let typePlainGuide =
-    "你是天生的策略導師與系統優化者，重點不是盲目拼工時，而是把洞察磨到極致，等真正欣賞你的人主動邀請你出手。";
+    "你是天生的策略導師與系統優化者，勝出關鍵在於把洞察磨到極致、減少無效消耗，等真正欣賞你價值的對象主動邀請你出手。";
 
   if (definedCenters.length === 0) {
     type = "反映者";
@@ -500,12 +504,21 @@ export function calculateHumanDesignTransits(
   const sunTransit = transitActivations[0];
   const dateText = targetDate.toISOString().slice(0, 10);
 
-  let dailyTheme = `今日流日太陽行經第 ${sunTransit.gate}.${sunTransit.line} 閘門，整體氛圍平穩，適合依本命內在權威穩步推進。`;
+  const sunGateMeta = HD_GATE_TRANSIT_ACTION_DB[sunTransit.gate];
+  const sunGateBrief = sunGateMeta
+    ? `第 ${sunTransit.gate}.${sunTransit.line} 閘門【${sunGateMeta.name}】（${sunGateMeta.cue}）`
+    : `第 ${sunTransit.gate}.${sunTransit.line} 閘門`;
+  const priorityCenter = (["solarPlexus", "sacral", "heart", "root", "spleen", "throat", "g", "ajna", "head"] as HDCenterKey[])
+    .find((c) => newlyDefinedCenters.includes(c));
+  const transientAlert = priorityCenter ? `；${HD_TRANSIENT_CENTER_ALERTS[priorityCenter]}` : "";
+  const shortAuth = natal.authority.split("（")[0];
+
+  let dailyTheme = `今日流日太陽行經${sunGateBrief}，回到你的【${shortAuth}】拿捏節奏即可${transientAlert}。`;
   if (ephemeralChannels.length > 0) {
     const top = ephemeralChannels[0];
-    dailyTheme = `今日流日（${top.transitPlanets.join("／")}）精準接通你的第 ${top.natalGate} 懸掛閘門，暫時啟動「${top.channel.id} ${top.channel.name}」— ${top.channel.theme}。`;
+    dailyTheme = `今日流日（${top.transitPlanets.join("／")}）精準接通你的第 ${top.natalGate} 懸掛閘門，暫時啟動「${top.channel.id} ${top.channel.name}」（${top.channel.theme}），配合太陽${sunGateBrief}最能借力發揮${transientAlert}。`;
   } else if (transitOnlyChannels.length > 0) {
-    dailyTheme = `今日天象自成「${transitOnlyChannels[0].id} ${transitOnlyChannels[0].name}」集體氛圍，可借勢觀察周遭動向，切忌被外界節奏帶偏。`;
+    dailyTheme = `今日天象自成「${transitOnlyChannels[0].id} ${transitOnlyChannels[0].name}」集體能量，並由太陽${sunGateBrief}定調；外界節奏容易放大，守住你的【${shortAuth}】就不易被帶偏${transientAlert}。`;
   }
 
   return {
