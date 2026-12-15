@@ -150,6 +150,17 @@ function ghHeaders() {
   return headers;
 }
 
+const EMOJI_STRIP_RE =
+  /[\u{1F300}-\u{1F6FF}\u{1F900}-\u{1FAFF}\u26A0\u26A1\u2702-\u2705\u2728\u274C\u274E\u2753-\u2755\u2757\u2764\u2B50\u2B55\u23F0-\u23F3\uFE0F]/gu;
+
+function sanitizeRepoDescription(raw, maxLen) {
+  return String(raw || "")
+    .replace(EMOJI_STRIP_RE, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, maxLen);
+}
+
 async function fetchRepoMetadata(entry) {
   const url = `https://api.github.com/repos/${entry.repo}`;
   try {
@@ -165,7 +176,7 @@ async function fetchRepoMetadata(entry) {
       pushedAt: String(json.pushed_at || "").slice(0, 10),
       license: String(json.license?.spdx_id || "Custom"),
       language: String(json.language || "Multi"),
-      description: String(json.description || "").replace(/\s+/g, " ").trim().slice(0, 160),
+      description: sanitizeRepoDescription(json.description, 160),
       htmlUrl: String(json.html_url || `https://github.com/${entry.repo}`),
       live: true,
     };
@@ -202,7 +213,7 @@ async function discoverFreshRepos(curatedSet) {
           stars: Number(r.stargazers_count || 0),
           pushedAt: String(r.pushed_at || "").slice(0, 10),
           language: String(r.language || "Multi"),
-          description: String(r.description || "").replace(/\s+/g, " ").trim().slice(0, 140),
+          description: sanitizeRepoDescription(r.description, 140),
           htmlUrl: String(r.html_url || `https://github.com/${r.full_name}`),
         });
       }
