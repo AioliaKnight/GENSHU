@@ -238,7 +238,7 @@ export function explainBrightnessPlain(brightness?: string): BrightnessPlainInfo
     case "不":
       return { short: "先磨後亮", plain: "處於「不得地」位，前期較需要花心力摸索，靠經驗累積後照樣能做出成績", tone: "cinnabar" };
     case "陷":
-      return { short: "修煉轉化", plain: "處於「落陷」位，不是不好而是考驗較多——切忌硬拚，用制度、方法與借力最容易反敗為勝", tone: "cinnabar" };
+      return { short: "修煉轉化", plain: "處於「落陷」位代表磨練與變數較多——切忌單打獨鬥硬拚，善用制度、方法與借力最能反敗為勝", tone: "cinnabar" };
     default:
       return null;
   }

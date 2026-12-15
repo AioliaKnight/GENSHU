@@ -673,5 +673,28 @@ export async function run(ctx) {
       [],
       `Studio feature tablists must never hide tabs behind overflow-x-auto (use responsive grid or flex-wrap): ${hiddenTablistViolations.join(", ")}`,
     );
+
+    // 8. Anti-Template Copy Guard: Zero repetitive "不是...而是" / "並非...而是" loops in guides, glossary & narrative DBs
+    const tplRe = /(?:不是|並非)[^。！？\n]{1,28}而是/;
+    const copyFiles = [
+      path.join(SRC, "lib", "plainGuides.ts"),
+      path.join(SRC, "lib", "glossary.ts"),
+      ...fs
+        .readdirSync(path.join(SRC, "lib", "data"))
+        .filter((f) => f.endsWith(".ts") && !f.endsWith(".generated.ts"))
+        .map((f) => path.join(SRC, "lib", "data", f)),
+    ];
+    const tplViolations = [];
+    for (const f of copyFiles) {
+      const content = fs.readFileSync(f, "utf8");
+      if (tplRe.test(content)) {
+        tplViolations.push(path.relative(ROOT, f));
+      }
+    }
+    assert.deepEqual(
+      tplViolations,
+      [],
+      `Core guides/glossary/DBs must not use repetitive "不是/並非...而是" template loops: ${tplViolations.join(", ")}`,
+    );
   });
 }

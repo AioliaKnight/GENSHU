@@ -1155,7 +1155,7 @@ export function analyzePictorialInteractions(cards: DrawnTarotCard[]): TarotPict
   } else if (cards.length >= 2 && (firstTone === "golden_dawn" || firstTone === "earth_garden") && lastTone === "storm_night") {
     atmosphereArc = "【由明轉暗・居安思危】開局看似順風明朗，但畫面收尾轉入暗夜風暴，誠實預警中後期容易遇上隱性變數或心理反彈，務必提早預留緩衝。";
   } else if (stormCount >= Math.ceil(cards.length * 0.5)) {
-    atmosphereArc = "【高壓暗夜主調】全陣半數以上畫面落在暗夜或張力氛圍，此刻不是強求完美樂觀的時候，而是優先排雷與保護核心底線的關鍵期。";
+    atmosphereArc = "【高壓暗夜主調】全陣半數以上畫面落在暗夜或張力氛圍，此時宜優先排雷、收緊風控並守住核心底線。";
   } else if (dawnCount >= Math.ceil(cards.length * 0.6)) {
     atmosphereArc = "【金黃豐收主調】整體畫面明亮開闊、生機充沛，代表大方向站對順風位置，只要別過度自滿就能收穫實質成果。";
   }

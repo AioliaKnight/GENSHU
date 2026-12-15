@@ -297,7 +297,7 @@ export const TAROT_78_VISUAL_JUNG_DB: Record<string, TarotVisualJungRecord> = {
     colorTemp: "shadow",
     gazeAndPosture: "雙角惡魔高踞石台正面逼視，台下兩人頸上掛著寬鬆鐵鍊卻未伸手取下。",
     symbolicElements: [
-      { symbol: "寬鬆套頸鐵鍊", meaning: "多數束縛並非不可破的牢籠，而是出於慣性與恐懼的自我綁定" },
+      { symbol: "寬鬆套頸鐵鍊", meaning: "多數看似無解的束縛實為出於慣性與恐懼的自我綁定，一念覺醒即可鬆開" },
       { symbol: "倒五芒星與下指火炬", meaning: "對短期快感、面子、執念或物質焦慮的過度執迷" },
       { symbol: "暗夜洞穴", meaning: "直面內在慾望與真實動機，才能奪回自主權" },
     ],
@@ -912,7 +912,7 @@ export const TAROT_78_VISUAL_JUNG_DB: Record<string, TarotVisualJungRecord> = {
     gazeAndPosture: "騎士雙手合十靜臥石棺之上，三劍懸掛身旁牆面、一劍水平置於棺側，全場靜謐休養。",
     symbolicElements: [
       { symbol: "彩繪教堂花窗", meaning: "暫時退回精神聖所充電，在安靜中恢復清晰判斷力" },
-      { symbol: "水平靜置一劍", meaning: "不是放棄戰鬥，而是戰略性休兵養精蓄銳" },
+      { symbol: "水平靜置一劍", meaning: "採取戰略性休兵與精準復盤，為下一回合養精蓄銳" },
       { symbol: "合十靜臥姿態", meaning: "讓過熱的大腦與神經系統真正關機重啟" },
     ],
     motifTags: ["城邦與高牆"],

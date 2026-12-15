@@ -279,6 +279,27 @@ a,
   text-autospace: normal;
 }
 
+/* Site-Wide Optical Typography: Balanced Headings, Pretty Prose & Tabular Numerals */
+h1,
+h2,
+h3,
+h4,
+.type-heading {
+  text-wrap: balance;
+}
+
+.reading-well p,
+.reading-well-accent p,
+.editorial-callout p {
+  text-wrap: pretty;
+}
+
+.font-mono,
+.tag-metric,
+td {
+  font-variant-numeric: tabular-nums;
+}
+
 .font-display-latin {
   font-family: var(--font-display-latin);
   font-feature-settings: "kern" 1, "liga" 1;

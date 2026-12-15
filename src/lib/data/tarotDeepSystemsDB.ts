@@ -14,7 +14,7 @@ export const MAJOR_KABBALAH_DB: Record<number, TarotEsotericMeta> = {
     kabbalahOrDecan: "希伯來字母 א (Aleph) · 路徑 11：王冠(Kether) → 智慧(Chokmah)",
     goldenDawnTitle: "以太原初之靈（Spirit of Æther）",
     reversalLens: "過載失衡",
-    reversalDecode: "不是不能出發，而是少了最基本的安全繩索或過度猶豫不敢邁出第一步。",
+    reversalDecode: "啟動契機仍在，當下只需補齊最基本的安全護欄、卸下過度猶豫即可穩步邁出第一步。",
     remediationKey: "設定可承受的最小試錯預算，先小步實測再全面投入。",
   },
   1: {

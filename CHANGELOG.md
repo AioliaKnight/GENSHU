@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.78] — 2026-12-16 — 全站 12 份核心指南與原典庫反套版重寫（41 處）、全域字體視覺平衡與 CI 反模板守衛
+- **全面清除 41 處「不是／並非……而是……」重複模板句型，提升內容多樣化與閱讀質感**：
+  - 逐條改寫全站 12 份核心檔案——`plainGuides.ts`（14 處，涵蓋全站各專館新手導覽與避坑提醒）、`glossary.ts`（5 處）、`tarot78DB.ts`（5 處）、`iching64ExtendedCanonDB.ts`（4 處）、`kabbalahTreeDB.ts`（3 處）、`kabbalahPlainGuideDB.ts`（2 處）、`tarotVisualJungDB.ts`（2 處）、`runesElderFutharkDB.ts`（2 處）、`ziweiSynthesisDB.ts`、`ziweiStarsDB.ts`、`tarotPictorialInteractionDB.ts` 與 `tarotDeepSystemsDB.ts`——改以多元、凝練、具象的直接句構呈現。
+- **全站光學排版與等寬數據升級（`src/app/globals.css`）**：
+  - 全域標題（`h1–h4`、`.type-heading`）套用 `text-wrap: balance` 避免中文斷行孤字；長文閱讀框（`.reading-well`、`.editorial-callout`）套用 `text-wrap: pretty`；所有 `.font-mono`、`.tag-metric` 與 `<td>` 全面啟用 `font-variant-numeric: tabular-nums` 對齊全站 46 個面板的數據與分數。
+- **CI 自動化反模板守衛（`scripts/tests/04-editorial-guards.mjs` Test #70）**：
+  - 新增靜態掃描守衛，確保 `plainGuides.ts`、`glossary.ts` 與 `src/lib/data/*.ts` 維持零重複「不是／並非……而是……」模板回歸。
+
 ## [v9.77] — 2026-12-16 — 落地新專案 Skills：人類圖二分橋接／迴路核心演算法升級與全站赫蹏排版＋iOS 防縮放
 - **人類圖確定性引擎升級（`humanDesignEngine.ts`、`src/lib/types/western.ts`、`HumanDesignPanel.tsx`）**：
   - 依 `jdempcy/hdkit` 與 Clean Architecture 分層原則，將「二分／多分人橋接閘門圖論求解（`computeSplitBridge`）」與「通道迴路能量分布（`computeCircuitrySummary`：個體／家族／集體／整合）」下沉並統一至無 DOM 依賴的核心引擎，同步供應 Web 介面、`/api/analyze` 與 `/api/mcp`。

@@ -1886,7 +1886,7 @@ export const LURIANIC_CORE_CONCEPTS: LurianicConcept[] = [
     hebrew: "צמצום",
     zhTitle: "收縮留白（創造始於克制）",
     summary: "拉比伊薩克·盧里亞提出：無限之光（Ein Sof）先主動「自我收縮」騰出空域，有限世界才得以誕生。",
-    tarotApplication: "對應牌陣中的隱者、吊人、節制與「逆位內化」牌——暫停與克制不是退縮，而是為新局騰出容器空間。",
+    tarotApplication: "對應牌陣中的隱者、吊人、節制與「逆位內化」牌——暫停與克制旨在主動留白，為即將展開的新局騰出容器空間。",
   },
   {
     key: "shevirah",
@@ -1894,7 +1894,7 @@ export const LURIANIC_CORE_CONCEPTS: LurianicConcept[] = [
     hebrew: "שבירת הכלים",
     zhTitle: "器皿碎裂（光點散落考驗）",
     summary: "當神聖光流強過既有器皿的承載力時，舊器皿會碎裂，光點（Nitzotzot）散落並被外殼（Kelipot）包覆。",
-    tarotApplication: "對應高塔、各組 5 號／10 號高張力牌——崩裂並非厄運，而是舊結構裝不下你成長後的新能量。",
+    tarotApplication: "對應高塔、各組 5 號／10 號高張力牌——崩裂象徵舊結構已裝不下你成長後的新能量，正催生更高階的重組。",
   },
   {
     key: "tikkun",
@@ -2212,7 +2212,7 @@ export function analyzeKabbalahSpread(cards: DrawnTarotCard[]): KabbalahSpreadRe
       phaseTitle: "器皿破碎期（Shevirat ha-Kelim · 破殼重組）",
       hebrewTerm: "שבירת הכלים",
       summary:
-        "牌陣顯示舊有承載結構已無法容納新的能量強度，因此出現張力、卡頓或突發變動——在盧里亞卡巴拉中，這並非懲罰，而是釋放被困靈光火花（Nitzotzot）的必要破殼。",
+        "牌陣顯示舊有承載結構已無法容納新的能量強度，因此出現張力、卡頓或突發變動——在盧里亞卡巴拉中，這正是釋放被困靈光火花（Nitzotzot）的必要破殼過程。",
       actionGuide:
         "先止損並拆除失靈的舊假設，保留仍有價值的核心碎片，再以更務實的新框架承接後續動能。",
       severityScore,
