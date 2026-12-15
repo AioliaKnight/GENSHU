@@ -222,7 +222,7 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     blessingDomain: "磨練自律・逆境生火",
     blessingPhrase: "在匱乏中磨出內在堅毅與專注",
     isAuspiciousForTattoo: false,
-    cautionNote: "ᚾ Nauthiz 帶有「匱乏與磨練」張力，非必要不建議用於永久祝福刺青，補火請改選 ᚲ Kenaz 或 ᛊ Sowilo。",
+    cautionNote: "ᚾ Nauthiz 帶有「匱乏與磨練」張力，非必要不建議用於永久祝福刺青，補火請改選 ᚲ Kenaz 或 ᛋ Sowilo。",
     hasCenterStave: true,
     segments: [
       [0, -1, 0, 1],
@@ -307,10 +307,9 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     isAuspiciousForTattoo: true,
     hasCenterStave: false,
     segments: [
-      [0.28, -0.96, -0.28, -0.48],
-      [-0.28, -0.48, 0.28, 0],
-      [0.28, 0, -0.28, 0.48],
-      [-0.28, 0.48, 0.28, 0.96],
+      [-0.36, -0.96, -0.36, 0.28],
+      [-0.36, 0.28, 0.36, -0.28],
+      [0.36, -0.28, 0.36, 0.96],
     ],
   },
   tiwaz: {

@@ -524,7 +524,8 @@ const RUNE_TO_LATIN_MAP: Record<string, string> = {
 
 const RUNE_BY_GLYPH = new Map<string, RuneDefinition>([
   ...ELDER_FUTHARK_24.map((r) => [r.glyph, r] as [string, RuneDefinition]),
-  ["ᛋ", ELDER_FUTHARK_24[15]], // Sowilo variant ᛋ -> ᛊ
+  ["ᛊ", ELDER_FUTHARK_24[15]], // Archaic Kylver 4-stroke Sowilo variant ᛊ -> ᛋ
+  ["ᛋ", ELDER_FUTHARK_24[15]],
 ]);
 
 export function decodeRunesToLatin(runicInput: string): string {

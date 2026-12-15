@@ -526,5 +526,8 @@ export async function run(ctx) {
     assert.deepEqual(byId.hagalaz.svgPaths, ["M19 22 L19 68", "M41 22 L41 68", "M19 38 L41 52"]);
     // Othala: mathematically collinear diamond + crossed legs
     assert.deepEqual(byId.othala.svgPaths, ["M18 67 L44 39 L30 23 L16 39 L42 67"]);
+    // Sowilo: canonical 3-stroke Gallehus/Vadstena lightning bolt ᛋ (U+16CB, true 180° rotational symmetry)
+    assert.equal(byId.sowilo.glyph, "ᛋ", "Sowilo must use canonical 3-stroke lightning glyph ᛋ (U+16CB)");
+    assert.equal(BINDRUNE_RUNE_META.sowilo.segments.length, 3, "Bindrune Sowilo must be 3-stroke lightning bolt");
   });
 }
