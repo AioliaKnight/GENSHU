@@ -24,6 +24,7 @@
     "lucide-react": "^1.91.0",
     "lunar-typescript": "^1.8.8",
     "next": "^16.5.1",
+    "perfect-freehand": "^1.2.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "recharts": "^3.11.3",
