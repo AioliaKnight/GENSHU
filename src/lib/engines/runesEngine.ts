@@ -616,17 +616,20 @@ export function transliterateToRunes(
 }
 
 /**
- * Epigraphic Chiseled-Stone Polygon Builder for Elder Futhark Runes (viewBox 0 0 60 90)
+ * Epigraphic Mitered Calligraphic Polygon Builder for Elder Futhark Runes (viewBox 0 0 60 90)
  *
- * Converts centerline `svgPaths` into authentic carved-stone filled contours with:
- * - Authoritative vertical main staves (1.06x weight) with subtle Nordic chisel-wedge terminals
- * - Crisper diagonal branches/twigs (0.82x weight) so interior counters stay sharp & open
- * - Clean vertex joint fills at every bend so acute corners never gap or notch
- * - Guaranteed non-zero 2D bounding boxes (fixes pure-vertical Isa U+16C1 SVG filter clipping)
+ * Converts centerline `svgPaths` into seamless, true-mitered carved-stone filled contours:
+ * - Angle-modulated chisel stroke thickness: vertical staves ~1.11x (3.55px at base 3.2),
+ *   45° diagonals ~0.90x (2.87px), shallow 30° twigs ~0.82x (2.63px) — authentic broad-chisel contrast
+ * - True 2x2 offset-ray miter intersections at every bend (zero octagon nubs, zero step bumps!)
+ * - Clean subtle Nordic chisel-wedge finish on vertical stave terminals (no cartoonish dumbbell flare)
+ * - Guaranteed non-zero 2D filled contours for every rune (100% immune to Isa filter clipping)
  */
 export function buildChiseledRunePaths(svgPaths: string[], baseWidth = 3.2): string[] {
-  type Seg = { x1: number; y1: number; x2: number; y2: number };
-  const segs: Seg[] = [];
+  type Pt = { x: number; y: number };
+  type Polyline = { pts: Pt[]; closed: boolean };
+
+  const polylines: Polyline[] = [];
 
   for (const d of svgPaths) {
     const tokens = d
@@ -636,153 +639,248 @@ export function buildChiseledRunePaths(svgPaths: string[], baseWidth = 3.2): str
       .filter(Boolean);
     let i = 0;
     let cmd = "";
-    let startX = 0;
-    let startY = 0;
-    let curX = 0;
-    let curY = 0;
+    let cur: Pt[] = [];
+    const flush = (closed: boolean) => {
+      if (cur.length >= 2) {
+        // Remove duplicate closing point when closed
+        if (closed && Math.hypot(cur[0].x - cur[cur.length - 1].x, cur[0].y - cur[cur.length - 1].y) < 0.25) {
+          cur.pop();
+        }
+        if (cur.length >= 2) polylines.push({ pts: cur, closed });
+      }
+      cur = [];
+    };
+
     while (i < tokens.length) {
       const tk = tokens[i];
       if (tk === "M" || tk === "L" || tk === "Z") {
+        if (tk === "M" && cur.length > 0) flush(false);
+        if (tk === "Z") flush(true);
         cmd = tk;
         i += 1;
-        if (cmd === "Z" && (Math.hypot(curX - startX, curY - startY) > 0.25)) {
-          segs.push({ x1: curX, y1: curY, x2: startX, y2: startY });
-          curX = startX;
-          curY = startY;
-        }
         continue;
       }
       if ((cmd === "M" || cmd === "L") && i + 1 < tokens.length) {
         const nx = Number(tokens[i]);
         const ny = Number(tokens[i + 1]);
         if (Number.isFinite(nx) && Number.isFinite(ny)) {
-          if (cmd === "M") {
-            startX = nx;
-            startY = ny;
-            curX = nx;
-            curY = ny;
-            cmd = "L";
-          } else {
-            if (Math.hypot(nx - curX, ny - curY) > 0.25) {
-              segs.push({ x1: curX, y1: curY, x2: nx, y2: ny });
-            }
-            curX = nx;
-            curY = ny;
+          const prev = cur[cur.length - 1];
+          if (!prev || Math.hypot(nx - prev.x, ny - prev.y) > 0.25) {
+            cur.push({ x: nx, y: ny });
           }
+          if (cmd === "M") cmd = "L";
         }
         i += 2;
       } else {
         i += 1;
       }
     }
+    if (cur.length > 0) flush(false);
   }
 
-  const ptKey = (x: number, y: number) => `${Math.round(x * 2)},${Math.round(y * 2)}`;
-  const degree = new Map<string, number>();
-  for (const s of segs) {
-    const k1 = ptKey(s.x1, s.y1);
-    const k2 = ptKey(s.x2, s.y2);
-    degree.set(k1, (degree.get(k1) || 0) + 1);
-    degree.set(k2, (degree.get(k2) || 0) + 1);
-  }
+  // Flat-chisel calligraphic half-width as a smooth function of stroke angle relative to vertical axis
+  const segGeom = (a: Pt, b: Pt) => {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len;
+    const uy = dy / len;
+    const nx = -uy;
+    const ny = ux;
+    const absSin = Math.abs(uy);
+    // Vertical stave = 0.555 * baseWidth (full 1.11x), 45° = 0.448 (0.90x), 30° = 0.411 (0.82x)
+    const halfW = baseWidth * (0.39 + 0.165 * absSin * absSin * absSin);
+    const isVertical = Math.abs(dx) <= 1.2 && Math.abs(dy) >= 24;
+    return { a, b, dx, dy, len, ux, uy, nx, ny, halfW, isVertical };
+  };
 
-  const touchesOtherSegment = (px: number, py: number, selfIdx: number): boolean => {
-    for (let j = 0; j < segs.length; j++) {
-      if (j === selfIdx) continue;
-      const s = segs[j];
-      const dx = s.x2 - s.x1;
-      const dy = s.y2 - s.y1;
-      const lenSq = dx * dx + dy * dy;
-      if (lenSq < 0.1) continue;
-      const t = Math.max(0, Math.min(1, ((px - s.x1) * dx + (py - s.y1) * dy) / lenSq));
-      const projX = s.x1 + t * dx;
-      const projY = s.y1 + t * dy;
-      if (Math.hypot(px - projX, py - projY) <= 1.2) return true;
+  // Exact intersection of two offset lines: (p1 + t*d1) & (p2 + s*d2), with clean miter clamp
+  const intersectMiter = (
+    vertex: Pt,
+    p1: Pt,
+    d1: Pt,
+    p2: Pt,
+    d2: Pt,
+    maxDist: number,
+  ): Pt[] => {
+    const cross = d1.x * d2.y - d1.y * d2.x;
+    if (Math.abs(cross) < 1e-4) {
+      return [{ x: (p1.x + p2.x) * 0.5, y: (p1.y + p2.y) * 0.5 }];
+    }
+    const rx = p2.x - p1.x;
+    const ry = p2.y - p1.y;
+    const t = (rx * d2.y - ry * d2.x) / cross;
+    const ix = p1.x + t * d1.x;
+    const iy = p1.y + t * d1.y;
+    const dist = Math.hypot(ix - vertex.x, iy - vertex.y);
+    if (dist <= maxDist) {
+      return [{ x: ix, y: iy }];
+    }
+    // Crisp bevel clip when acute angle exceeds miterLimit
+    const scale = maxDist / dist;
+    const bx = vertex.x + (ix - vertex.x) * scale;
+    const by = vertex.y + (iy - vertex.y) * scale;
+    // Project onto bevel plane perpendicular to vertex->intersection
+    const mx = (ix - vertex.x) / dist;
+    const my = (iy - vertex.y) / dist;
+    const clipRay = (p: Pt, d: Pt): Pt => {
+      const denom = d.x * mx + d.y * my;
+      if (Math.abs(denom) < 1e-4) return p;
+      const k = ((bx - p.x) * mx + (by - p.y) * my) / denom;
+      return { x: p.x + k * d.x, y: p.y + k * d.y };
+    };
+    return [clipRay(p1, d1), clipRay(p2, d2)];
+  };
+
+  // Check if an open endpoint touches another polyline's interior (e.g., Fehu/Thurisaz/Algiz branch anchor)
+  const touchesOtherPolyline = (pt: Pt, selfPolyIdx: number): boolean => {
+    for (let pi = 0; pi < polylines.length; pi++) {
+      if (pi === selfPolyIdx) continue;
+      const pl = polylines[pi];
+      const n = pl.closed ? pl.pts.length : pl.pts.length - 1;
+      for (let s = 0; s < n; s++) {
+        const a = pl.pts[s];
+        const b = pl.pts[(s + 1) % pl.pts.length];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const lenSq = dx * dx + dy * dy;
+        if (lenSq < 0.1) continue;
+        const t = Math.max(0, Math.min(1, ((pt.x - a.x) * dx + (pt.y - a.y) * dy) / lenSq));
+        if (Math.hypot(pt.x - (a.x + t * dx), pt.y - (a.y + t * dy)) <= 1.2) return true;
+      }
     }
     return false;
   };
 
   const out: string[] = [];
-  const joinedCorners = new Map<string, { x: number; y: number; r: number }>();
+  const fmt = (p: Pt) => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`;
 
-  segs.forEach((s, idx) => {
-    const dx = s.x2 - s.x1;
-    const dy = s.y2 - s.y1;
-    const len = Math.hypot(dx, dy);
-    if (len < 0.5) return;
-    const ux = dx / len;
-    const uy = dy / len;
-    const nx = -uy;
-    const ny = ux;
-
-    const isVerticalStave = Math.abs(dx) <= 1.2 && Math.abs(dy) >= 24;
-    const startConnected = (degree.get(ptKey(s.x1, s.y1)) || 0) >= 2 || touchesOtherSegment(s.x1, s.y1, idx);
-    const endConnected = (degree.get(ptKey(s.x2, s.y2)) || 0) >= 2 || touchesOtherSegment(s.x2, s.y2, idx);
-
-    // Epigraphic modulation: bold authoritative staves, crisper diagonal branches
-    const halfMid = isVerticalStave ? baseWidth * 0.52 : baseWidth * 0.41;
-    const halfWaist = isVerticalStave ? baseWidth * 0.48 : baseWidth * 0.39;
-    const halfStart = startConnected
-      ? halfMid
-      : isVerticalStave
-      ? baseWidth * 0.66
-      : baseWidth * 0.46;
-    const halfEnd = endConnected
-      ? halfMid
-      : isVerticalStave
-      ? baseWidth * 0.66
-      : baseWidth * 0.46;
-
-    // Slight oblique chisel cut at free ends (gives authentic carved-stone elegance)
-    const bevelStart = startConnected ? 0 : isVerticalStave ? 0.65 : 0.45;
-    const bevelEnd = endConnected ? 0 : isVerticalStave ? 0.65 : 0.45;
-    const flareDist = Math.min(len * 0.2, isVerticalStave ? 4.8 : 3.4);
-
-    const mx = (s.x1 + s.x2) * 0.5;
-    const my = (s.y1 + s.y2) * 0.5;
-    const sx1 = s.x1 + ux * flareDist;
-    const sy1 = s.y1 + uy * flareDist;
-    const sx2 = s.x2 - ux * flareDist;
-    const sy2 = s.y2 - uy * flareDist;
-
-    const pts: Array<[number, number]> = [
-      [s.x1 - ux * bevelStart + nx * halfStart, s.y1 - uy * bevelStart + ny * halfStart],
-      [sx1 + nx * halfMid, sy1 + ny * halfMid],
-      [mx + nx * halfWaist, my + ny * halfWaist],
-      [sx2 + nx * halfMid, sy2 + ny * halfMid],
-      [s.x2 + ux * bevelEnd + nx * halfEnd, s.y2 + uy * bevelEnd + ny * halfEnd],
-      [s.x2 - ux * bevelEnd - nx * halfEnd, s.y2 - uy * bevelEnd - ny * halfEnd],
-      [sx2 - nx * halfMid, sy2 - ny * halfMid],
-      [mx - nx * halfWaist, my - ny * halfWaist],
-      [sx1 - nx * halfMid, sy1 - ny * halfMid],
-      [s.x1 + ux * bevelStart - nx * halfStart, s.y1 + uy * bevelStart - ny * halfStart],
-    ];
-
-    out.push(
-      `M ${pts.map(([px, py]) => `${px.toFixed(2)} ${py.toFixed(2)}`).join(" L ")} Z`,
+  polylines.forEach((pl, polyIdx) => {
+    const pts = pl.pts;
+    const segCount = pl.closed ? pts.length : pts.length - 1;
+    const segs = Array.from({ length: segCount }, (_, s) =>
+      segGeom(pts[s], pts[(s + 1) % pts.length]),
     );
 
-    // Track interior vertices for crisp miter-fill caps
-    if ((degree.get(ptKey(s.x1, s.y1)) || 0) >= 2) {
-      const k = ptKey(s.x1, s.y1);
-      const prev = joinedCorners.get(k);
-      joinedCorners.set(k, { x: s.x1, y: s.y1, r: Math.max(prev?.r || 0, halfMid) });
+    if (pl.closed) {
+      const leftRing: Pt[] = [];
+      const rightRing: Pt[] = [];
+      for (let k = 0; k < segCount; k++) {
+        const prev = segs[(k - 1 + segCount) % segCount];
+        const curr = segs[k];
+        const v = pts[k];
+        const maxMiter = Math.max(prev.halfW, curr.halfW) * 2.55;
+        const lPts = intersectMiter(
+          v,
+          { x: v.x + prev.nx * prev.halfW, y: v.y + prev.ny * prev.halfW },
+          { x: prev.ux, y: prev.uy },
+          { x: v.x + curr.nx * curr.halfW, y: v.y + curr.ny * curr.halfW },
+          { x: curr.ux, y: curr.uy },
+          maxMiter,
+        );
+        const rPts = intersectMiter(
+          v,
+          { x: v.x - prev.nx * prev.halfW, y: v.y - prev.ny * prev.halfW },
+          { x: prev.ux, y: prev.uy },
+          { x: v.x - curr.nx * curr.halfW, y: v.y - curr.ny * curr.halfW },
+          { x: curr.ux, y: curr.uy },
+          maxMiter,
+        );
+        leftRing.push(...lPts);
+        rightRing.push(...rPts);
+      }
+      // Single closed contour with evenodd/nonzero hole (outer clockwise, inner counter-clockwise)
+      const outer = `M ${leftRing.map(fmt).join(" L ")} Z`;
+      const inner = `M ${rightRing.reverse().map(fmt).join(" L ")} Z`;
+      out.push(`${outer} ${inner}`);
+      return;
     }
-    if ((degree.get(ptKey(s.x2, s.y2)) || 0) >= 2) {
-      const k = ptKey(s.x2, s.y2);
-      const prev = joinedCorners.get(k);
-      joinedCorners.set(k, { x: s.x2, y: s.y2, r: Math.max(prev?.r || 0, halfMid) });
+
+    // Open polyline: build continuous left edge (start -> end) + reversed right edge (end -> start)
+    const leftEdge: Pt[] = [];
+    const rightEdge: Pt[] = [];
+
+    // Start terminal
+    const first = segs[0];
+    const startAnchored = touchesOtherPolyline(first.a, polyIdx);
+    const startFlare = !startAnchored && first.isVertical ? first.halfW * 1.14 : first.halfW;
+    const startBevel = !startAnchored && first.isVertical ? 0.35 : 0;
+    leftEdge.push({
+      x: first.a.x - first.ux * startBevel + first.nx * startFlare,
+      y: first.a.y - first.uy * startBevel + first.ny * startFlare,
+    });
+    rightEdge.push({
+      x: first.a.x + first.ux * startBevel - first.nx * startFlare,
+      y: first.a.y + first.uy * startBevel - first.ny * startFlare,
+    });
+    if (!startAnchored && first.isVertical && first.len > 14) {
+      const fd = Math.min(4.2, first.len * 0.14);
+      leftEdge.push({
+        x: first.a.x + first.ux * fd + first.nx * first.halfW,
+        y: first.a.y + first.uy * fd + first.ny * first.halfW,
+      });
+      rightEdge.push({
+        x: first.a.x + first.ux * fd - first.nx * first.halfW,
+        y: first.a.y + first.uy * fd - first.ny * first.halfW,
+      });
     }
+
+    // Interior vertices: exact razor-sharp offset-ray miter intersections
+    for (let k = 1; k < pts.length - 1; k++) {
+      const prev = segs[k - 1];
+      const curr = segs[k];
+      const v = pts[k];
+      const maxMiter = Math.max(prev.halfW, curr.halfW) * 2.55;
+      leftEdge.push(
+        ...intersectMiter(
+          v,
+          { x: v.x + prev.nx * prev.halfW, y: v.y + prev.ny * prev.halfW },
+          { x: prev.ux, y: prev.uy },
+          { x: v.x + curr.nx * curr.halfW, y: v.y + curr.ny * curr.halfW },
+          { x: curr.ux, y: curr.uy },
+          maxMiter,
+        ),
+      );
+      rightEdge.push(
+        ...intersectMiter(
+          v,
+          { x: v.x - prev.nx * prev.halfW, y: v.y - prev.ny * prev.halfW },
+          { x: prev.ux, y: prev.uy },
+          { x: v.x - curr.nx * curr.halfW, y: v.y - curr.ny * curr.halfW },
+          { x: curr.ux, y: curr.uy },
+          maxMiter,
+        ),
+      );
+    }
+
+    // End terminal
+    const last = segs[segs.length - 1];
+    const endAnchored = touchesOtherPolyline(last.b, polyIdx);
+    const endFlare = !endAnchored && last.isVertical ? last.halfW * 1.14 : last.halfW;
+    const endBevel = !endAnchored && last.isVertical ? 0.35 : 0;
+    if (!endAnchored && last.isVertical && last.len > 14) {
+      const fd = Math.min(4.2, last.len * 0.14);
+      leftEdge.push({
+        x: last.b.x - last.ux * fd + last.nx * last.halfW,
+        y: last.b.y - last.uy * fd + last.ny * last.halfW,
+      });
+      rightEdge.push({
+        x: last.b.x - last.ux * fd - last.nx * last.halfW,
+        y: last.b.y - last.uy * fd - last.ny * last.halfW,
+      });
+    }
+    leftEdge.push({
+      x: last.b.x + last.ux * endBevel + last.nx * endFlare,
+      y: last.b.y + last.uy * endBevel + last.ny * endFlare,
+    });
+    rightEdge.push({
+      x: last.b.x - last.ux * endBevel - last.nx * endFlare,
+      y: last.b.y - last.uy * endBevel - last.ny * endFlare,
+    });
+
+    const contour = [...leftEdge, ...rightEdge.reverse()];
+    out.push(`M ${contour.map(fmt).join(" L ")} Z`);
   });
-
-  // Add crisp octagon corner caps at bent vertices so acute joins are seamless
-  for (const { x, y, r } of joinedCorners.values()) {
-    const d = r * 0.96;
-    const c = d * 0.707;
-    out.push(
-      `M ${(x + d).toFixed(2)} ${y.toFixed(2)} L ${(x + c).toFixed(2)} ${(y + c).toFixed(2)} L ${x.toFixed(2)} ${(y + d).toFixed(2)} L ${(x - c).toFixed(2)} ${(y + c).toFixed(2)} L ${(x - d).toFixed(2)} ${y.toFixed(2)} L ${(x - c).toFixed(2)} ${(y - c).toFixed(2)} L ${x.toFixed(2)} ${(y - d).toFixed(2)} L ${(x + c).toFixed(2)} ${(y - c).toFixed(2)} Z`,
-    );
-  }
 
   return out;
 }

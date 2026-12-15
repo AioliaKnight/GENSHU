@@ -91,7 +91,6 @@ function CarvedRuneStone({
       : "w-[86px] h-[116px]";
 
   const strokeColor = isReversed ? "#d97757" : "#cfc5a8";
-  const highlightColor = isReversed ? "#f2ad93" : "#efe6cf";
   const baseWidth = size === "sm" ? 3.5 : size === "lg" ? 3.1 : 3.2;
   const chiseledPaths = useMemo(
     () => buildChiseledRunePaths(rune.svgPaths, baseWidth),
@@ -138,20 +137,7 @@ function CarvedRuneStone({
         </defs>
         <g filter={`url(#rune-glow-${rune.id}-${filterUid})`}>
           {chiseledPaths.map((d, idx) => (
-            <path key={idx} d={d} fill={strokeColor} />
-          ))}
-        </g>
-        <g
-          fill="none"
-          stroke={highlightColor}
-          strokeWidth={0.55}
-          strokeLinecap="butt"
-          strokeLinejoin="miter"
-          strokeMiterlimit={2.2}
-          opacity={0.42}
-        >
-          {rune.svgPaths.map((d, idx) => (
-            <path key={idx} d={d} />
+            <path key={idx} d={d} fill={strokeColor} fillRule="nonzero" />
           ))}
         </g>
       </svg>

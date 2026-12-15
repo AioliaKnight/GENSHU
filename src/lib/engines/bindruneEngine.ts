@@ -100,8 +100,8 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     hasCenterStave: true,
     segments: [
       [0, -1, 0, 1],
-      [0, -0.32, 0.52, -1],
-      [0, 0.14, 0.87, -1],
+      [0, -0.35, 0.48, -1],
+      [0, 0.22, 0.9, -1],
     ],
   },
   uruz: {
@@ -142,8 +142,8 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     hasCenterStave: true,
     segments: [
       [0, -1, 0, 1],
-      [0, -0.96, 0.64, -0.54],
-      [0, -0.5, 0.64, -0.08],
+      [0, -0.96, 0.68, -0.44],
+      [0, -0.4, 0.68, 0.12],
     ],
   },
   raidho: {
