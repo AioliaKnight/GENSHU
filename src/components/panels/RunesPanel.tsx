@@ -403,7 +403,7 @@ export function RunesPanel({
               summary="嚴格遵循北歐古弗薩克正統學術體系（Elder Futhark 24 符）：僅用歷史傳承之 24 古符、排除現代偽造空符，並精準區分「15 可逆符」與「9 對稱不可逆符」。"
               details={[
                 "24 枚古弗薩克符文分為三大群組（Aettir）：弗雷亞之組（物質財富與啟動）、海姆達爾之組（變局洗牌與守護）、提爾之組（策略行動與基業傳承）。",
-                "正統符文禮制中，有 9 枚幾何對稱符文（蓋博ᚷ、哈格拉茲ᚺ、諾蒂茲ᚾ、伊薩ᛁ、耶拉ᛃ、艾瓦茲ᛇ、索維羅ᛋ、英格瓦茲ᛜ、達格茲ᛞ）永遠不會翻成真正逆位，僅其餘 15 枚具 Merkstave 逆位。",
+                "正統符文禮制中，有 9 枚幾何對稱符文（蓋博ᚷ、哈格拉茲ᚺ、諾蒂茲ᚾ、伊薩ᛁ、耶拉ᛃ、伊瓦茲ᛇ、索維羅ᛋ、英格瓦茲ᛜ、達格茲ᛞ）旋轉 180° 仍不變，故永無幾何逆位，僅其餘 15 枚具 Merkstave 逆位。",
                 "支援 CSPRNG 可重現種子抽石、實體符石手動反查排盤，以及古弗薩克／維京小弗薩克／盎格魯-撒克遜三體系古字轉寫。",
               ]}
             />
@@ -1245,6 +1245,61 @@ export function RunesPanel({
               </div>
             </div>
           </div>
+
+          {/* Curated Epigraphic Lore, Historical Milestones & Mythic Origins */}
+          <div className="pt-4 border-t border-[var(--border-subtle)] space-y-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2 text-[var(--text-main)]">
+                <BookOpen className="w-4 h-4 tone-gold" />
+                古弗薩克碑文考據、神話典故與字形補充
+              </h4>
+              <span className="text-[11px] text-[var(--text-muted)]">
+                字形考據溯源：Kylver 盧恩石・Gallehus 黃金角・Vadstena 金片・Erilaz（SIL OFL 1.1）
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+              {/* Card 1: Odin & Mythic Origin */}
+              <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
+                <div className="font-bold tone-gold">
+                  一、神話起源：奧丁倒吊世界樹九夜得符（《高人之歌》）
+                </div>
+                <p className="text-[var(--text-secondary)]">
+                  古北歐語 <span className="font-mono">rún</span> 原意為「秘密、低語與深層知識」。據《詩體埃達・高人之歌（Hávamál）》第 138–139 節記載，主神奧丁為求洞悉宇宙法則，自願以長矛刺傷自己、倒吊於世界之樹（Yggdrasil）九日九夜不食不飲，終在深淵盡頭拾起盧恩符文，自此開啟文字、詩歌與預兆智慧的傳承。
+                </p>
+              </div>
+
+              {/* Card 2: Three Archaeological Milestones */}
+              <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
+                <div className="font-bold tone-gold">
+                  二、三大歷史碑文與「無水平筆畫」刻木工藝
+                </div>
+                <p className="text-[var(--text-secondary)]">
+                  古弗薩克（西元 2–8 世紀）多以刀鑿刻於木片、獸骨與石碑，為免順著木紋劈裂，全 24 符皆以垂直主幹配斜向分支構成。現存三大關鍵文物為：<strong>瑞典 Kylver 盧恩石</strong>（約 400 CE，最早完整 24 符序列）、<strong>丹麥 Gallehus 黃金角</strong>（約 400–450 CE，原始北歐語頭韻銘文），以及首次以分隔點標示三大群組（Ættir）的<strong>瑞典 Vadstena 與 Grumpan 金片</strong>（約 500–600 CE）。
+                </p>
+              </div>
+
+              {/* Card 3: Sowilo ᛋ vs ᛊ & Three Rune Poems */}
+              <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
+                <div className="font-bold tone-gold">
+                  三、字形演變補充：為何 Sowilo 有 <span className="font-runic text-sm">ᛋ</span> 與 <span className="font-runic text-sm">ᛊ</span> 兩種寫法？
+                </div>
+                <p className="text-[var(--text-secondary)]">
+                  太陽符 <strong>Sowilo</strong> 源自古希臘字母 Σ，早期 Kylver 盧恩石刻為四筆三折古體 <span className="font-runic text-sm">ᛊ</span>（U+16CA）；至中晚期古弗薩克（如 Gallehus 黃金角、Vadstena 金片）即簡化為今日最廣為人知的三筆閃電體 <span className="font-runic text-sm">ᛋ</span>（U+16CB），並延續至盎格魯-撒克遜 <em>Sigel</em> 與維京長枝體 <em>Sól</em>。本館統一採用 180° 旋轉完全中心對稱的三筆體 <span className="font-runic text-sm">ᛋ</span>，同時於古字轉寫器雙向相容 <span className="font-runic text-sm">ᛊ</span>。
+                </p>
+              </div>
+
+              {/* Card 4: Three Medieval Rune Poems & Why No Blank Rune */}
+              <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
+                <div className="font-bold tone-gold">
+                  四、三首中世紀古盧恩詩與「為何不設空白符（Wyrd）」
+                </div>
+                <p className="text-[var(--text-secondary)]">
+                  今日學術界對各符原義的還原，主要憑藉三首中世紀詩篇：唯一涵蓋全 24 古符的<strong>《古盎格魯-撒克遜盧恩詩》</strong>（約 10 世紀），以及以精練隱喻（Kenning）傳世的<strong>《古挪威盧恩詩》</strong>（13 世紀）與<strong>《古冰島盧恩詩》</strong>（15 世紀）。至於坊間偶見的第 25 枚「空白符（Wyrd）」，實為 1982 年現代作者 Ralph Blum 所創，並無古北歐文物依據，故本館嚴格遵循正統 24 符禮制（15 可逆／9 中心對稱不可逆）。
+                </p>
+              </div>
+            </div>
+          </div>
         </section>
       )}
 
@@ -1365,7 +1420,7 @@ export function RunesPanel({
                     {copiedRunic ? "已複製銘文" : "複製古字"}
                   </button>
                 </div>
-                <div className="text-2xl sm:text-3xl tracking-[0.18em] tone-gold font-bold break-all leading-relaxed py-1">
+                <div className="font-runic text-2xl sm:text-3xl tracking-[0.18em] tone-gold break-all leading-relaxed py-1">
                   {transResult.runicText || "—"}
                 </div>
                 <div className="text-[11px] font-mono text-[var(--text-muted)]">
@@ -1385,7 +1440,7 @@ export function RunesPanel({
                 value={reverseRunicInput}
                 onChange={(e) => setReverseRunicInput(e.target.value)}
                 placeholder="貼上盧恩符文（如 ᚠᚢᚦᚨᚱᚲ）..."
-                className="w-full px-3.5 py-2.5 rounded-xl mingli-field text-lg tracking-widest"
+                className="w-full px-3.5 py-2.5 rounded-xl mingli-field font-runic text-lg tracking-widest"
               />
               <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-1.5">
                 <div className="text-[11px] text-[var(--text-muted)]">解碼拉丁拼寫：</div>
@@ -1416,7 +1471,7 @@ export function RunesPanel({
                     }}
                     className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-left flex items-start gap-3 cursor-pointer transition-colors"
                   >
-                    <span className="text-2xl font-bold tone-gold shrink-0 leading-none pt-0.5">
+                    <span className="font-runic text-2xl tone-gold shrink-0 leading-none pt-0.5">
                       {r.glyph}
                     </span>
                     <div className="min-w-0 space-y-0.5">
