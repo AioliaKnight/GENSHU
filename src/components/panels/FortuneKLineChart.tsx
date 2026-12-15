@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import type { FortuneKLinePoint } from "@/lib/types";
 import type { PlanTier } from "@/lib/entitlements";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { PaywallGate } from "@/components/common/PaywallGate";
 import { AppDialog } from "@/components/common/AppDialog";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
+import { analyzeFortuneKLine } from "@/lib/engines/klineQuantEngine";
 import { Check, ChevronLeft, ChevronRight, Copy, Download, TrendingUp } from "lucide-react";
 
 export function FortuneKLineChart({
@@ -21,12 +22,25 @@ export function FortuneKLineChart({
   onUpgradeClick: () => void;
 }) {
   const [asiaColors, setAsiaColors] = useState(true);
+  const [showMA, setShowMA] = useState(true);
+  const [windowSpan, setWindowSpan] = useState<10 | 25 | 45>(45);
   const [selected, setSelected] = useState<FortuneKLinePoint>(
     () => data.find((d) => d.year === targetYear) || data[Math.floor(data.length / 2)]
   );
   const [modalIdx, setModalIdx] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
   const modalPoint = modalIdx !== null ? data[modalIdx] || null : null;
+
+  const visibleData = useMemo(() => {
+    if (windowSpan >= 45 || data.length <= windowSpan) return data;
+    const tIdx = Math.max(0, data.findIndex((d) => d.year === targetYear));
+    const half = Math.floor(windowSpan / 2);
+    let start = Math.max(0, tIdx - half);
+    if (start + windowSpan > data.length) start = Math.max(0, data.length - windowSpan);
+    return data.slice(start, start + windowSpan);
+  }, [data, targetYear, windowSpan]);
+
+  const quant = useMemo(() => analyzeFortuneKLine(visibleData), [visibleData]);
 
   const width = 920;
   const height = 310;
@@ -38,8 +52,8 @@ export function FortuneKLineChart({
   const chartH = height - padT - padB;
 
   const yScale = (val: number) => padT + ((100 - val) / 100) * chartH;
-  const stepX = chartW / Math.max(1, data.length);
-  const candleW = Math.max(6, Math.min(13, stepX * 0.62));
+  const stepX = chartW / Math.max(1, visibleData.length);
+  const candleW = Math.max(6, Math.min(18, stepX * 0.62));
 
   const bullColor = asiaColors ? "var(--accent-cinnabar)" : "var(--accent-jade)";
   const bearColor = asiaColors ? "var(--accent-jade)" : "var(--accent-cinnabar)";
@@ -84,7 +98,34 @@ export function FortuneKLineChart({
           subtitle={`金框標註為當前設定的「${targetYear} 推算流年」；點擊任一根年份 K 棒展開流年深度解析。`}
           actions={
             <div className="flex flex-wrap items-center gap-1.5">
+              <div className="inline-flex items-center rounded-md surface-elevated border border-[var(--border-subtle)] p-0.5 text-[11px]">
+                {([10, 25, 45] as const).map((sp) => (
+                  <button
+                    key={sp}
+                    type="button"
+                    onClick={() => setWindowSpan(sp)}
+                    className={`px-2 py-1 rounded font-bold cursor-pointer transition-all ${
+                      windowSpan === sp
+                        ? "pill-gold"
+                        : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    {sp}年
+                  </button>
+                ))}
+              </div>
               <button
+                type="button"
+                onClick={() => setShowMA((v) => !v)}
+                className={`text-xs px-2.5 py-1.5 rounded-md font-semibold cursor-pointer border ${
+                  showMA
+                    ? "pill-indigo border-[var(--accent-indigo)]/50"
+                    : "btn-secondary border-transparent"
+                }`}
+              >
+                {showMA ? "均線 MA5/10：開" : "均線 MA5/10：關"}
+              </button>
+                            <button
                 type="button"
                 onClick={() => setAsiaColors((v) => !v)}
                 className="text-xs px-3 py-1.5 rounded-md btn-secondary font-semibold cursor-pointer"
@@ -146,7 +187,7 @@ export function FortuneKLineChart({
                 </g>
               ))}
 
-              {data.map((pt, idx) => {
+              {visibleData.map((pt, idx) => {
                 const cx = padL + idx * stepX + stepX / 2;
                 const isSelected = selected?.year === pt.year;
                 const isTarget = pt.year === targetYear;
@@ -165,7 +206,7 @@ export function FortuneKLineChart({
                     onMouseEnter={() => setSelected(pt)}
                     onClick={() => {
                       setSelected(pt);
-                      setModalIdx(idx);
+                      const fullIdx = data.findIndex((d) => d.year === pt.year); setModalIdx(fullIdx >= 0 ? fullIdx : idx);
                     }}
                   >
                     {(isSelected || isTarget) && (
@@ -205,6 +246,44 @@ export function FortuneKLineChart({
                   </g>
                 );
               })}
+
+              {/* MA5 (5-Year Short Trend) & MA10 (10-Year DaYun Trend) Overlays */}
+              {showMA && (
+                <g pointerEvents="none">
+                  {(() => {
+                    const ma5Pts = quant.ma5
+                      .map((v, i) => (v !== null ? `${padL + i * stepX + stepX / 2},${yScale(v)}` : null))
+                      .filter(Boolean)
+                      .join(" ");
+                    const ma10Pts = quant.ma10
+                      .map((v, i) => (v !== null ? `${padL + i * stepX + stepX / 2},${yScale(v)}` : null))
+                      .filter(Boolean)
+                      .join(" ");
+                    return (
+                      <>
+                        {ma5Pts && (
+                          <polyline
+                            fill="none"
+                            stroke="var(--accent-gold)"
+                            strokeWidth={1.8}
+                            strokeDasharray="4 3"
+                            points={ma5Pts}
+                          />
+                        )}
+                        {ma10Pts && (
+                          <polyline
+                            fill="none"
+                            stroke="var(--accent-indigo)"
+                            strokeWidth={2}
+                            strokeOpacity={0.88}
+                            points={ma10Pts}
+                          />
+                        )}
+                      </>
+                    );
+                  })()}
+                </g>
+              )}
             </svg>
           </div>
 
@@ -247,6 +326,101 @@ export function FortuneKLineChart({
               </div>
             </button>
           )}
+
+          {/* Quantitative Trend Summary: MA5/MA10 Signals, Top Golden & Defense Years */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 text-xs">
+            <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2">
+              <div className="font-serif-editorial font-bold text-sm tone-indigo">
+                區間量化指標（{visibleData.length} 年）
+              </div>
+              <div className="grid grid-cols-3 gap-1.5 text-center">
+                <div className="surface-card rounded-lg p-2">
+                  <div className="text-[10px] text-[var(--text-muted)]">均線中樞</div>
+                  <div className="font-mono font-bold tone-gold">{quant.avgScore}</div>
+                </div>
+                <div className="surface-card rounded-lg p-2">
+                  <div className="text-[10px] text-[var(--text-muted)]">陽線佔比</div>
+                  <div className="font-mono font-bold tone-jade">{quant.bullRatioPct}%</div>
+                </div>
+                <div className="surface-card rounded-lg p-2">
+                  <div className="text-[10px] text-[var(--text-muted)]">最大回撤</div>
+                  <div className="font-mono font-bold tone-cinnabar">-{quant.maxDrawdown.dropPoints}</div>
+                </div>
+              </div>
+              <div className="text-[10.5px] text-[var(--text-muted)]">
+                虛線為 MA5 短期波段，實線為 MA10 大運趨勢；最大回撤落於 {quant.maxDrawdown.peakYear}–{quant.maxDrawdown.troughYear}。
+              </div>
+            </div>
+
+            <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2">
+              <div className="font-serif-editorial font-bold text-sm tone-jade">
+                順風黃金擴張年（點擊跳轉）
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {quant.topGoldenYears.map((yr) => (
+                  <button
+                    key={yr.year}
+                    type="button"
+                    onClick={() => setSelected(yr)}
+                    className="px-2.5 py-1 rounded-lg pill-jade font-bold text-[11px] cursor-pointer"
+                  >
+                    {yr.year}（{yr.ganZhi} · {yr.close}分）
+                  </button>
+                ))}
+              </div>
+              <div className="font-serif-editorial font-bold text-xs tone-cinnabar pt-1">
+                高波動防禦警戒年
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {quant.topDefenseYears.map((yr) => (
+                  <button
+                    key={yr.year}
+                    type="button"
+                    onClick={() => setSelected(yr)}
+                    className="px-2.5 py-1 rounded-lg pill-cinnabar font-bold text-[11px] cursor-pointer"
+                  >
+                    {yr.year}（{yr.ganZhi} · 低{yr.low}）
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
+              <div className="font-serif-editorial font-bold text-sm tone-gold">
+                均線拐點與波段訊號
+              </div>
+              <div className="space-y-1.5 max-h-[120px] overflow-y-auto pr-1">
+                {quant.signals.slice(0, 4).map((sig) => (
+                  <button
+                    key={`${sig.type}-${sig.year}`}
+                    type="button"
+                    onClick={() => {
+                      const hit = data.find((d) => d.year === sig.year);
+                      if (hit) setSelected(hit);
+                    }}
+                    className="w-full text-left rounded-lg px-2.5 py-1.5 surface-card hover:border-[var(--accent-gold)] border border-transparent cursor-pointer transition-all"
+                  >
+                    <div className="flex items-center justify-between gap-1 text-[11px]">
+                      <span className="font-bold text-[var(--text-main)]">{sig.label}</span>
+                      <span
+                        className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold ${
+                          sig.tone === "jade"
+                            ? "pill-jade"
+                            : sig.tone === "cinnabar"
+                            ? "pill-cinnabar"
+                            : sig.tone === "gold"
+                            ? "pill-gold"
+                            : "pill-indigo"
+                        }`}
+                      >
+                        {sig.type}
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
         </SongFolioHero>
       </PaywallGate>
 

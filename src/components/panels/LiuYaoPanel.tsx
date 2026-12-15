@@ -2,6 +2,7 @@
 
 import { computeMovingLineTransformation } from "@/lib/data/iching64Hexagrams";
 import { ZhuXiMovingFocusCard } from "@/components/panels/iching/ZhuXiMovingFocusCard";
+import { LiuYaoYingQiCard } from "@/components/panels/iching/LiuYaoYingQiCard";
 
 import { readUrlSubTab, syncUrlSubTab } from "@/lib/urlSync";
 
@@ -705,6 +706,8 @@ export function LiuYaoPanel({
           </section>
         );
       })()}
+
+      {result && <LiuYaoYingQiCard result={result} />}
 
       {/* Six Relatives & Six Gods Quick Reference Guide */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

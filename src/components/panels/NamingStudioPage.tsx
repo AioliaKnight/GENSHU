@@ -15,6 +15,7 @@ import {
   ZODIAC_RADICAL_RULES,
 } from "@/lib/data/nameologyDeepDB";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
+import { NamePhoneticsAndRecCard } from "@/components/panels/naming/NamePhoneticsAndRecCard";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import {
   Award,
@@ -715,6 +716,16 @@ export function NamingStudioPage({
           </div>
         )}
       </section>
+
+      {/* Phonetic Tone Cadence & BaZi XiYong Curated Character Recommendations */}
+      <NamePhoneticsAndRecCard
+        name={mode === "baby" ? `${babySurname}${babyGiven}` : selfTestName}
+        xiYong={
+          mode === "baby" && babyBazi
+            ? babyBazi.dayMaster.xiYong
+            : data.bazi.dayMaster.xiYong
+        }
+      />
     </div>
   );
 }

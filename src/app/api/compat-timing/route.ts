@@ -74,7 +74,7 @@ export async function POST(request: Request) {
       const safeXi: ElementName[] = xiYong.length > 0 ? xiYong : ["木", "火"];
       const safeJi: ElementName[] = jiShen.length > 0 ? jiShen : ["金", "水"];
       const rawDays = Number(body.days);
-      const days = Number.isFinite(rawDays) ? Math.min(14, Math.max(3, Math.floor(rawDays))) : 7;
+      const days = Number.isFinite(rawDays) ? Math.min(30, Math.max(3, Math.floor(rawDays))) : 7;
 
       const key = buildTimingCacheKey(rawStart, safeXi, safeJi, days);
       const { result, cacheStatus, computeMs } = sharedTimingCache.getOrComputeByKey(key, () =>

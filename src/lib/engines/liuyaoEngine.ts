@@ -425,3 +425,141 @@ export function calculateLiuYao(input: LiuYaoInput): LiuYaoResult {
     verdict: { tendency, summary, actionAdvice, traceBasis },
   };
 }
+
+
+// =============================================================================
+// Classical《增刪卜易》YingQi Calendar Predictor (六爻應期公曆推演引擎)
+// =============================================================================
+
+export interface LiuYaoYingQiWindow {
+  dateStr: string;
+  weekday: string;
+  dayGanZhi: string;
+  triggerType: "出空填實" | "沖空起用" | "動爻逢值" | "動爻逢合" | "變爻落地";
+  reason: string;
+  priority: "高" | "中";
+}
+
+export interface LiuYaoYingQiResult {
+  summary: string;
+  windows: LiuYaoYingQiWindow[];
+}
+
+const SIX_HARMONY: Record<string, string> = {
+  子: "丑", 丑: "子", 寅: "亥", 亥: "寅", 卯: "戌", 戌: "卯",
+  辰: "酉", 酉: "辰", 巳: "申", 申: "巳", 午: "未", 未: "午",
+};
+
+const WEEKDAY_ZH = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"] as const;
+
+/**
+ * Computes concrete Gregorian trigger dates within the next 30 days
+ * following《增刪卜易》YingQi rules: 空亡出空/沖空、動爻逢值/逢合、變爻落地.
+ */
+export function calculateLiuYaoYingQi(
+  result: LiuYaoResult,
+  baseDate?: Date
+): LiuYaoYingQiResult {
+  let anchor = baseDate ? new Date(baseDate.getTime()) : new Date(2026, 5, 15, 12, 0, 0);
+  if (!baseDate && result.castTime) {
+    const m = result.castTime.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) anchor = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0);
+  }
+
+  const shiLine = result.lines.find((l) => l.isShi) || result.lines[0];
+  const movingLines = result.lines.filter((l) => l.isMoving);
+  const kongLines = result.lines.filter((l) => l.isKongWang && (l.isShi || l.isMoving));
+
+  const windows: LiuYaoYingQiWindow[] = [];
+  const seenDates = new Set<string>();
+
+  for (let offset = 1; offset <= 30 && windows.length < 6; offset++) {
+    const d = new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate() + offset, 12, 0, 0);
+    const solar = Solar.fromYmd(d.getFullYear(), d.getMonth() + 1, d.getDate());
+    const dayGZ = solar.getLunar().getDayInGanZhi();
+    const dayBranch = dayGZ.slice(1);
+    const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const weekday = WEEKDAY_ZH[d.getDay()];
+
+    if (seenDates.has(dateStr)) continue;
+
+    // 1. KongWang fill or clash
+    const kongHit = kongLines.find((l) => l.branch === dayBranch || CLASH_MAP[l.branch] === dayBranch);
+    if (kongHit) {
+      const isFill = kongHit.branch === dayBranch;
+      seenDates.add(dateStr);
+      windows.push({
+        dateStr,
+        weekday,
+        dayGanZhi: dayGZ,
+        triggerType: isFill ? "出空填實" : "沖空起用",
+        reason: `${kongHit.positionName}（${kongHit.sixRelative}・${kongHit.branch}）原逢旬空，此日逢「${dayBranch}」${isFill ? "填實出空" : "沖空而起"}，延宕訊號開始落地。`,
+        priority: "高",
+      });
+      continue;
+    }
+
+    // 2. Moving line value / harmony / changed branch
+    const movVal = movingLines.find((l) => l.branch === dayBranch);
+    if (movVal) {
+      seenDates.add(dateStr);
+      windows.push({
+        dateStr,
+        weekday,
+        dayGanZhi: dayGZ,
+        triggerType: "動爻逢值",
+        reason: `動爻【${movVal.positionName}${movVal.sixRelative}（${movVal.branch}）】當日臨值發力，事件推進與回覆速度明顯加快。`,
+        priority: "高",
+      });
+      continue;
+    }
+
+    const movChg = movingLines.find((l) => l.changedBranch === dayBranch);
+    if (movChg) {
+      seenDates.add(dateStr);
+      windows.push({
+        dateStr,
+        weekday,
+        dayGanZhi: dayGZ,
+        triggerType: "變爻落地",
+        reason: `動爻化出變爻「${movChg.changedBranch}」於此日應驗，適合觀察階段結果與談判收斂。`,
+        priority: "中",
+      });
+      continue;
+    }
+
+    const movHarm = movingLines.find((l) => SIX_HARMONY[l.branch] === dayBranch);
+    if (movHarm) {
+      seenDates.add(dateStr);
+      windows.push({
+        dateStr,
+        weekday,
+        dayGanZhi: dayGZ,
+        triggerType: "動爻逢合",
+        reason: `日支「${dayBranch}」與動爻「${movHarm.branch}」六合，利於協調共識、達成階段協議。`,
+        priority: "中",
+      });
+      continue;
+    }
+
+    // 3. Static hexagram fallback: Shi line value or harmony
+    if (movingLines.length === 0 && (shiLine.branch === dayBranch || SIX_HARMONY[shiLine.branch] === dayBranch)) {
+      seenDates.add(dateStr);
+      windows.push({
+        dateStr,
+        weekday,
+        dayGanZhi: dayGZ,
+        triggerType: shiLine.branch === dayBranch ? "動爻逢值" : "動爻逢合",
+        reason: `靜卦以世爻「${shiLine.branch}」為主軸，此日逢「${dayBranch}」引動，較易出現明確進度。`,
+        priority: "中",
+      });
+    }
+  }
+
+  const summary =
+    windows.length > 0
+      ? `依《增刪卜易》應期法則掃描未來 30 日，共鎖定 ${windows.length} 個關鍵觸發日，首波重點關注 ${windows[0].dateStr}（${windows[0].dayGanZhi}日・${windows[0].triggerType}）。`
+      : "本卦氣勢平緩，未來 30 日以漸進累積為主，可依世爻五行生旺日穩步推進。";
+
+  return { summary, windows };
+}

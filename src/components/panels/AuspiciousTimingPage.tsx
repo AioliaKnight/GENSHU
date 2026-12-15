@@ -6,6 +6,7 @@ import type { PlanTier } from "@/lib/entitlements";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { PaywallGate } from "@/components/common/PaywallGate";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
+import { DailyAlmanacDeepCard } from "@/components/panels/timing/DailyAlmanacDeepCard";
 import {
   Award,
   Briefcase,
@@ -70,7 +71,7 @@ export function AuspiciousTimingPage({
   onUpgradeClick: () => void;
 }) {
   const [startDate, setStartDate] = useState<string>(() => getTodayIso());
-  const [daysCount, setDaysCount] = useState<7 | 14>(7);
+  const [daysCount, setDaysCount] = useState<7 | 14 | 30>(7);
   const [filterId, setFilterId] = useState<TimingFilterId>("all");
   const [timingDays, setTimingDays] = useState<AuspiciousDayItem[] | null>(null);
   const [loading, setLoading] = useState(false);
@@ -83,7 +84,7 @@ export function AuspiciousTimingPage({
   const jiShenKey = jiShen.join(",");
 
   const fetchTiming = useCallback(
-    async (targetDate: string, targetDays: 7 | 14) => {
+    async (targetDate: string, targetDays: 7 | 14 | 30) => {
       abortRef.current?.abort();
       const controller = new AbortController();
       abortRef.current = controller;
@@ -215,7 +216,7 @@ export function AuspiciousTimingPage({
             <div className="space-y-1">
               <span className="block text-[11px] font-semibold text-[var(--text-muted)]">排算區間</span>
               <div className="segmented-track inline-flex rounded-lg p-0.5 text-xs">
-                {([7, 14] as const).map((n) => (
+                {([7, 14, 30] as const).map((n) => (
                   <button
                     key={n}
                     type="button"
@@ -253,6 +254,8 @@ export function AuspiciousTimingPage({
           </div>
         </div>
       </SongFolioHero>
+
+      <DailyAlmanacDeepCard dateStr={startDate} userZodiac={data.bazi.zodiac} />
 
       <PaywallGate
         tier={tier}

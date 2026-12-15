@@ -8,6 +8,7 @@ import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { PaywallGate } from "@/components/common/PaywallGate";
 import { TermExplain } from "@/components/common/TermExplain";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
+import { ZiWeiMonthlyHoroscopeCard } from "@/components/panels/ziwei/ZiWeiMonthlyHoroscopeCard";
 import { ZIWEI_STAR_PLAIN } from "@/lib/plainGuides";
 import { ZIWEI_PALACES_DB, ZIWEI_PATTERNS_DB, ZIWEI_STARS_DB } from "@/lib/data/ziweiStarsDB";
 import { matchZiWeiClassicalVerses } from "@/lib/data/ziweiClassicsCanonDB";
@@ -1926,6 +1927,9 @@ export function ZiWeiGrid({
           </div>
         )}
       </section>
+
+      {/* 12-Month Horoscope Timeline, Small Limit, Dynamic Flow Stars & School Comparison */}
+      <ZiWeiMonthlyHoroscopeCard ziwei={ziwei} onSelectPalace={(idx) => setActiveIdx(idx)} />
 
       {/* Mobile Native-Style Bottom Sheet Drawer (Portaled directly to document.body) */}
       {mounted &&

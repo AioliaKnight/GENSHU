@@ -1526,4 +1526,84 @@ export async function run(ctx) {
     assert.equal(prof.current.year, 2026);
     assert.ok(prof.current.house >= 1 && prof.current.house <= 12);
   });
+
+  await test("71. ZiWei 12-Month Horoscope, Small Limit, Dynamic Flow Stars & School Comparison", async () => {
+    const { calculateZiWei } = await import("@/lib/engines/ziweiEngine");
+    const { calculateZiWeiMonthlyHoroscope } = await import("@/lib/engines/ziweiHoroscopeEngine");
+
+    const zw = calculateZiWei({
+      name: "紫微流月測試",
+      date: "1990-05-15",
+      time: "10:30",
+      gender: "male",
+      city: "台北",
+      longitude: 121.56,
+      latitude: 25.03,
+      timezoneOffset: 8,
+      targetYear: 2026,
+    });
+    const horo = calculateZiWeiMonthlyHoroscope(zw);
+    assert.equal(horo.months.length, 12, "Must compute all 12 lunar monthly horoscope slots");
+    assert.equal(horo.flowStars.length, 4, "Must compute 4 dynamic yearly flow stars");
+    assert.ok(horo.smallLimitPalace.length > 0 && horo.schoolComparison.zhongzhou.length === 4);
+  });
+
+  await test("72. Fortune K-Line Quantitative Indicator Engine (MA5/MA10, Golden Cross & Max Drawdown)", async () => {
+    const { analyzeFortuneKLine } = await import("@/lib/engines/klineQuantEngine");
+
+    const mockSeries = Array.from({ length: 20 }, (_, i) => {
+      const close = 50 + Math.round(Math.sin(i / 2.5) * 25);
+      return {
+        year: 2015 + i,
+        age: 25 + i,
+        ganZhi: "丙午",
+        daYun: "甲寅",
+        open: close - 3,
+        close,
+        high: close + 6,
+        low: close - 6,
+        trend: close >= 50 ? "bull" : "bear",
+        tags: [],
+        highlight: "測試",
+      };
+    });
+    const q = analyzeFortuneKLine(mockSeries);
+    assert.equal(q.ma5.length, 20);
+    assert.equal(q.ma10.length, 20);
+    assert.equal(q.ma5[3], null);
+    assert.ok(typeof q.ma5[4] === "number");
+    assert.equal(q.topGoldenYears.length, 3);
+    assert.equal(q.topDefenseYears.length, 3);
+    assert.ok(q.signals.length >= 2);
+  });
+
+  await test("73. LiuYao 30-Day YingQi Calendar Predictor & Deep Almanac Personal Zodiac Clash", async () => {
+    const { castLiuYao, calculateLiuYaoYingQi } = await import("@/lib/engines/liuyaoEngine");
+    const { computeDailyAlmanacDeep } = await import("@/lib/engines/almanacDeepEngine");
+
+    const ly = castLiuYao({
+      question: "合作簽約時機",
+      method: "number",
+      numbers: [3, 7, 2],
+    });
+    const yq = calculateLiuYaoYingQi(ly, new Date(2026, 5, 15, 12, 0, 0));
+    assert.ok(yq.summary.length > 10);
+    assert.ok(yq.windows.length >= 1, "Must find at least one concrete YingQi trigger date within 30 days");
+
+    const alm = computeDailyAlmanacDeep("2026-06-15", "龍");
+    assert.ok(alm.pengZuGan.length > 0 && alm.xiu28.length > 0 && alm.caiShenDir.length > 0);
+    assert.ok(["本命相沖宜慎", "本命相害留意", "三合六合相助", "平穩無沖"].includes(alm.personalZodiacRelation.status));
+  });
+
+  await test("74. Expanded Kangxi DB (1500+ Verified Chars) & Name Phonetics / XiYong Recommendations", async () => {
+    const { KANGXI_CHAR_DB } = await import("@/lib/data/kangxiAnd81DB");
+    const { evaluateNamePhoneticsAndRecommendations } = await import("@/lib/engines/namePhoneticsEngine");
+
+    assert.ok(Object.keys(KANGXI_CHAR_DB).length >= 1500, "KANGXI_CHAR_DB must exceed 1,500 verified characters");
+    const ph = evaluateNamePhoneticsAndRecommendations("李品憲", ["木", "火"]);
+    assert.equal(ph.chars.length, 3);
+    assert.ok(ph.harmonyScore >= 60 && ph.harmonyScore <= 100);
+    assert.equal(ph.recommendedChars.length, 2);
+    assert.equal(ph.recommendedChars[0].chars.length, 6);
+  });
 }

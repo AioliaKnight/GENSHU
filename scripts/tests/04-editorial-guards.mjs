@@ -557,6 +557,10 @@ export async function run(ctx) {
       "src/components/panels/qimen/DaLiuRenOracleSection.tsx",
       "src/components/panels/astro/AstroPatternsAndProfectionCard.tsx",
       "src/components/panels/compat/VedicAndHdCompatSection.tsx",
+      "src/components/panels/ziwei/ZiWeiMonthlyHoroscopeCard.tsx",
+      "src/components/panels/iching/LiuYaoYingQiCard.tsx",
+      "src/components/panels/timing/DailyAlmanacDeepCard.tsx",
+      "src/components/panels/naming/NamePhoneticsAndRecCard.tsx",
     ]) {
       assert.ok(fs.existsSync(modFile), `${modFile} must exist`);
       const src = fs.readFileSync(modFile, "utf-8");
