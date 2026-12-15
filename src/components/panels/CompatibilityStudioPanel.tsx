@@ -27,7 +27,7 @@ import {
   Users,
 } from "lucide-react";
 
-type DeskTab = "playbook" | "east" | "west";
+type DeskTab = "playbook" | "east" | "west" | "vedic_hd";
 
 interface SavedProfileLite {
   id: string;
@@ -649,9 +649,9 @@ export function CompatibilityStudioPanel({
             )}
           </div>
 
-          {/* 3-Tab Clean Reading Desk (Instant Switch, Zero Height-Collapse Jump) */}
+          {/* 4-Tab Clean Reading Desk (Mobile Horizontal Scroll, Zero Height-Collapse Jump) */}
           <div className="space-y-4">
-            <div className="flex flex-wrap gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+            <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 border-b border-[var(--border-subtle)] pb-2.5">
               {(
                 [
                   {
@@ -666,6 +666,7 @@ export function CompatibilityStudioPanel({
                   },
                   { id: "east", label: "八字五行 × 紫微四化互飛", icon: Compass },
                   { id: "west", label: "西洋七星比較盤 Synastry", icon: Stars },
+                  ...(data.humanDesign ? [{ id: "vedic_hd" as const, label: "吠陀 36 分 × 人類圖合圖", icon: Sparkles }] : []),
                 ] as const
               ).map((tab) => {
                 const Icon = tab.icon;
@@ -675,7 +676,7 @@ export function CompatibilityStudioPanel({
                     key={tab.id}
                     type="button"
                     onClick={() => setDeskTab(tab.id)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer border transition-colors ${
+                    className={`inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer shrink-0 whitespace-nowrap touch-manipulation active:scale-[0.98] border transition-colors ${
                       active
                         ? "bg-[var(--accent-cinnabar-bg)] tone-cinnabar border-[var(--accent-cinnabar)]/30"
                         : "surface-elevated text-[var(--text-muted)] border-[var(--border-subtle)] hover:text-[var(--text-main)]"
@@ -1002,8 +1003,8 @@ export function CompatibilityStudioPanel({
             )}
           </div>
 
-          {/* Vedic 36-Point Ashtakoota Guna Milan & Human Design Connection Chart */}
-          {data.humanDesign && (
+          {/* TAB 4: Vedic 36-Point Ashtakoota Guna Milan & Human Design Connection Chart */}
+          {deskTab === "vedic_hd" && data.humanDesign && (
             <VedicAndHdCompatSection
               primaryInput={primaryInput}
               primaryHd={data.humanDesign}

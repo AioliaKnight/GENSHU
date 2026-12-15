@@ -28,6 +28,7 @@ export function FortuneKLineChart({
     () => data.find((d) => d.year === targetYear) || data[Math.floor(data.length / 2)]
   );
   const [modalIdx, setModalIdx] = useState<number | null>(null);
+  const [bottomView, setBottomView] = useState<"quant" | "decade">("quant");
   const [copied, setCopied] = useState(false);
   const modalPoint = modalIdx !== null ? data[modalIdx] || null : null;
 
@@ -331,8 +332,94 @@ export function FortuneKLineChart({
             </button>
           )}
 
+          {/* Bottom View Switcher: Quant Summary vs 10-Year Turning-Point Table */}
+          <div className="flex items-center justify-between gap-2 pt-2 flex-wrap">
+            <div className="segmented-track inline-flex rounded-lg p-0.5 text-xs">
+              <button
+                type="button"
+                onClick={() => setBottomView("quant")}
+                className={`min-h-[36px] px-3 py-1 rounded-md font-bold cursor-pointer touch-manipulation transition-colors ${
+                  bottomView === "quant"
+                    ? "surface-card text-[var(--text-main)]"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                均線量化摘要
+              </button>
+              <button
+                type="button"
+                onClick={() => setBottomView("decade")}
+                className={`min-h-[36px] px-3 py-1 rounded-md font-bold cursor-pointer touch-manipulation transition-colors ${
+                  bottomView === "decade"
+                    ? "surface-card text-[var(--text-main)]"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                近十年關鍵轉折表
+              </button>
+            </div>
+            <span className="text-[11px] text-[var(--text-muted)]">點擊任一年份即可聯動 K 線並開啟流年詳解</span>
+          </div>
+
+          {bottomView === "decade" && (
+            <div className="overflow-x-auto rounded-xl border border-[var(--border-subtle)] surface-elevated">
+              <table className="w-full text-left text-xs min-w-[520px]">
+                <thead className="border-b border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)]">
+                  <tr>
+                    <th className="py-2.5 px-3 font-semibold">流年</th>
+                    <th className="py-2.5 px-3 font-semibold">大運</th>
+                    <th className="py-2.5 px-3 font-semibold">收盤／區間</th>
+                    <th className="py-2.5 px-3 font-semibold">關鍵波段重點</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--border-subtle)]">
+                  {data
+                    .filter((pt) => pt.year >= (selected?.year ?? new Date().getFullYear()) - 2)
+                    .slice(0, 10)
+                    .map((pt) => {
+                      const isCur = selected?.year === pt.year;
+                      const ptIdx = data.findIndex((x) => x.year === pt.year);
+                      return (
+                        <tr
+                          key={pt.year}
+                          onClick={() => {
+                            setSelected(pt);
+                            if (ptIdx >= 0) setModalIdx(ptIdx);
+                          }}
+                          className={`cursor-pointer transition-colors ${
+                            isCur
+                              ? "bg-[var(--accent-gold)]/10"
+                              : "hover:bg-[var(--bg-card)]"
+                          }`}
+                        >
+                          <td className="py-2.5 px-3 font-mono font-bold whitespace-nowrap">
+                            {pt.year} {pt.ganZhi}
+                          </td>
+                          <td className="py-2.5 px-3 whitespace-nowrap text-[var(--text-secondary)]">
+                            {pt.daYun}
+                          </td>
+                          <td className="py-2.5 px-3 font-mono whitespace-nowrap">
+                            <span className={pt.close >= 70 ? "tone-jade font-bold" : pt.close < 55 ? "tone-cinnabar font-bold" : "font-bold"}>
+                              {pt.close}
+                            </span>
+                            <span className="text-[10.5px] text-[var(--text-muted)] ml-1">
+                              ({pt.low}–{pt.high})
+                            </span>
+                          </td>
+                          <td className="py-2.5 px-3 text-[var(--text-secondary)] line-clamp-1">
+                            {pt.highlight}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                </tbody>
+              </table>
+            </div>
+          )}
+
           {/* Quantitative Trend Summary: MA5/MA10 Signals, Top Golden & Defense Years */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 text-xs">
+          {bottomView === "quant" && (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1 text-xs">
             <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2">
               <div className="font-serif-editorial font-bold text-sm tone-indigo">
                 區間量化指標（{visibleData.length} 年）
@@ -425,6 +512,7 @@ export function FortuneKLineChart({
               </div>
             </div>
           </div>
+          )}
         </SongFolioHero>
       </PaywallGate>
 

@@ -238,6 +238,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
   const [focusedChannelId, setFocusedChannelId] = useState<string | null>(null);
   const [hoveredChannelId, setHoveredChannelId] = useState<string | null>(null);
   const [hoveredCenter, setHoveredCenter] = useState<HDCenterKey | null>(null);
+  const [deepTab, setDeepTab] = useState<"profile" | "transits" | "genekeys" | "gates">("profile");
 
   const hdStructure = useMemo(() => analyzeHumanDesignStructure(hd), [hd]);
   const bridgingChannelIds = useMemo(
@@ -1300,7 +1301,46 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
             )}
           </div>
 
-          {/* Profile & Incarnation Cross */}
+          {/* Profile & Incarnation Cross — moved into Unified 4-Tab Deep Workbench below */}
+        </div>
+      </div>
+
+      {/* Unified 4-Tab Deep Human Design Workbench (Eliminates Vertical Wall) */}
+      <section className="space-y-4">
+        <div
+          role="tablist"
+          aria-label="人類圖深度工作台分頁"
+          className="segmented-track rounded-xl p-1 flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-4 gap-1 text-xs"
+        >
+          {(
+            [
+              ["profile", "人生角色與四箭頭"],
+              ["transits", "流日過境（即時）"],
+              ["genekeys", "64 基因天命頻譜"],
+              ["gates", "紅黑 26 星閘門明細"],
+            ] as const
+          ).map(([tabKey, tabLabel]) => {
+            const active = deepTab === tabKey;
+            return (
+              <button
+                key={tabKey}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setDeepTab(tabKey)}
+                className={`min-h-[40px] px-3.5 py-2 rounded-lg font-bold whitespace-nowrap shrink-0 cursor-pointer touch-manipulation active:scale-[0.98] transition-colors ${
+                  active
+                    ? "btn-imperial"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                {tabLabel}
+              </button>
+            );
+          })}
+        </div>
+
+        {deepTab === "profile" && (
           <div className="surface-card rounded-xl p-4 sm:p-5 space-y-2.5">
             <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
               <Compass className="w-4 h-4 tone-gold" />
@@ -1415,6 +1455,11 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
               );
             })()}
 
+          </div>
+        )}
+
+        {deepTab === "genekeys" && (
+          <div className="surface-card rounded-xl p-4 sm:p-5 space-y-3">
             {/* Gene Keys 64 Frequency Spectrum for the 4 Core Incarnation Cross Gates */}
             {(() => {
               const coreGates = [
@@ -1465,11 +1510,10 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
               );
             })()}
           </div>
-        </div>
-      </div>
+        )}
 
-      {/* Design (Red) vs Personality (Black) 13-Planet Gate.Line Columns + Live Gate Inspector */}
-      <div className="surface-card rounded-xl p-4 sm:p-5 space-y-3.5">
+        {deepTab === "gates" && (
+          <div className="surface-card rounded-xl p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
             <Sparkles className="w-4 h-4 tone-gold" />
@@ -1571,8 +1615,10 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
         </div>
       </div>
 
-      {/* Live Planetary Transits & Ephemeral Channels */}
-      <HumanDesignTransitCard hd={hd} />
+        )}
+
+        {deepTab === "transits" && <HumanDesignTransitCard hd={hd} />}
+      </section>
     </div>
   );
 }

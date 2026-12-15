@@ -433,7 +433,7 @@ export function AuspiciousTimingPage({
           {/* Scene Filter Strip */}
           {timingDays && timingDays.length > 0 && (
             <div className="surface-card rounded-xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 w-full sm:w-auto pb-0.5 sm:pb-0">
                 <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--text-muted)] mr-1">
                   <Filter className="w-3.5 h-3.5" />
                   場景篩選
@@ -446,7 +446,7 @@ export function AuspiciousTimingPage({
                       key={opt.id}
                       type="button"
                       onClick={() => setFilterId(opt.id)}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1 rounded-lg text-xs font-semibold shrink-0 whitespace-nowrap touch-manipulation transition-colors cursor-pointer ${
                         active
                           ? "pill-gold"
                           : "surface-elevated text-[var(--text-secondary)] hover:text-[var(--text-main)]"

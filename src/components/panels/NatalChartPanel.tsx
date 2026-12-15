@@ -62,7 +62,7 @@ const EL_PILL: Record<"火" | "土" | "風" | "水", string> = {
 };
 
 type AspectFilter = "all" | "focused" | "harmony" | "tension";
-type AstroDeskTab = "commentary" | "tarot_bridge" | "dignities" | "patterns" | "lots_firdaria" | "timing" | "qizheng_acg";
+type AstroDeskTab = "commentary" | "tarot_bridge" | "dignities" | "patterns" | "lots_firdaria" | "timing" | "classics_patterns" | "qizheng_acg";
 
 const ASPECT_SHORT_GLYPH: Record<NatalAspect["type"], { glyph: string; tone: string }> = {
   合相: { glyph: "☌", tone: "tone-gold" },
@@ -547,9 +547,9 @@ export function NatalChartPanel({
           </span>
         </div>
 
-        {/* Clean 5-Tab Switcher with Spring Pill */}
+        {/* Unified 8-Tab Switcher (Mobile Horizontal Scroll + Desktop 4-Col Grid) */}
         <div
-          className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 p-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs"
+          className="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-4 gap-1.5 p-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs"
           role="tablist"
           aria-label="西洋星盤深度分析分頁"
         >
@@ -561,6 +561,7 @@ export function NatalChartPanel({
               ["patterns", "相位格局・矩陣", Grid3X3],
               ["lots_firdaria", "希臘點・法達星限", Clock],
               ["timing", "歲運・印度月宿", Layers],
+              ["classics_patterns", "星宿・恆星・小限軸", Star],
               ["qizheng_acg", "地理占星・七政四餘", Compass],
             ] as const
           ).map(([k, lbl, Icon]) => {
@@ -572,7 +573,7 @@ export function NatalChartPanel({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setDeskTab(k)}
-                className={`relative min-h-[40px] px-2.5 py-1.5 rounded-xl font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+                className={`relative min-h-[40px] px-3 py-1.5 rounded-xl font-bold flex items-center justify-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap touch-manipulation transition-colors ${
                   active
                     ? "text-[var(--btn-primary-text)]"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -1324,8 +1325,8 @@ export function NatalChartPanel({
         </AnimatePresence>
       </section>
 
-      {/* Classical Western Canon Section: 36 Hellenistic Decans (Tarot Resonance) × 15 Medieval Behenian Fixed Stars */}
-      {(() => {
+      {/* TAB 8: 36 Hellenistic Decans × 15 Medieval Behenian Fixed Stars × Vimshottari & 5-Year Profections */}
+      {deskTab === "classics_patterns" && (() => {
         const classics = analyzeAstroClassics({
           planets: chart.planets,
           ascendantSign: chart.ascendantSign,
@@ -1504,7 +1505,9 @@ export function NatalChartPanel({
       })()}
 
       {/* Western Aspect Patterns, Vedic Classical Yogas & Hellenistic Annual Profections */}
-      <AstroPatternsAndProfectionCard chart={chart} annualProfection={annualProfection} />
+      {deskTab === "classics_patterns" && (
+        <AstroPatternsAndProfectionCard chart={chart} annualProfection={annualProfection} />
+      )}
     </div>
   );
 }

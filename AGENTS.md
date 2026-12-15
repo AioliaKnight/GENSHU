@@ -10,7 +10,7 @@ Read this contract together with [`docs/README.md`](./docs/README.md) (master do
 - **Required Runtime**: **Node.js >= 22.0.0** (required for `node --experimental-strip-types` in `scripts/test-engines.mjs` and `@tailwindcss/oxide`).
 - **Mandatory Gate Before Finishing Any Code Change**:
   ```bash
-  npm run verify   # Runs: kb:audit -> test:engines (all 4 suites) -> tsc --noEmit
+  npm run verify   # Runs: kb:audit -> test:engines (all 5 suites) -> tsc --noEmit
   npm run build    # Full Next.js production build & static route bundle verification
   npm run test:e2e # Playwright 20-route browser smoke suite (Desktop/Mobile × Yang/Yin)
   ```
