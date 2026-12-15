@@ -547,9 +547,9 @@ export function NatalChartPanel({
           </span>
         </div>
 
-        {/* Unified 8-Tab Switcher (Mobile Horizontal Scroll + Desktop 4-Col Grid) */}
+        {/* Unified 8-Tab Switcher (All 8 Tabs Visible at a Glance: 2-Col Mobile + 4-Col Desktop) */}
         <div
-          className="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-4 gap-1.5 p-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs"
           role="tablist"
           aria-label="西洋星盤深度分析分頁"
         >
@@ -573,7 +573,7 @@ export function NatalChartPanel({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setDeskTab(k)}
-                className={`relative min-h-[40px] px-3 py-1.5 rounded-xl font-bold flex items-center justify-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap touch-manipulation transition-colors ${
+                className={`relative min-h-[40px] px-2 sm:px-3 py-1.5 rounded-xl font-bold flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation transition-colors text-center ${
                   active
                     ? "text-[var(--btn-primary-text)]"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"

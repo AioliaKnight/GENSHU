@@ -646,5 +646,32 @@ export async function run(ctx) {
     assert.ok(multiLines <= 600, `multiSystemEngine.ts must stay a concise orchestrator (<= 600 lines, got ${multiLines})`);
     const baziLines = fs.readFileSync(path.join(process.cwd(), "src/lib/engines/baziEngine.ts"), "utf8").split("\n").length;
     assert.ok(baziLines <= 1300, `baziEngine.ts must stay modular (<= 1300 lines, got ${baziLines})`);
+
+    // 7. Zero Hidden Horizontal-Scroll Studio Feature Menus Guard (role="tablist" must use responsive grid/flex-wrap, never overflow-x-auto)
+    const panelsDir = path.join(SRC, "components", "panels");
+    const walkTsx = (dir) => {
+      const out = [];
+      for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, ent.name);
+        if (ent.isDirectory()) out.push(...walkTsx(full));
+        else if (ent.name.endsWith(".tsx")) out.push(full);
+      }
+      return out;
+    };
+    const hiddenTablistViolations = [];
+    const tablistTagRe = /<div\b[^>]*role="tablist"[^>]*>/gs;
+    for (const file of walkTsx(panelsDir)) {
+      const src = fs.readFileSync(file, "utf8");
+      for (const m of src.matchAll(tablistTagRe)) {
+        if (/overflow-x-auto/.test(m[0])) {
+          hiddenTablistViolations.push(path.relative(ROOT, file));
+        }
+      }
+    }
+    assert.deepEqual(
+      hiddenTablistViolations,
+      [],
+      `Studio feature tablists must never hide tabs behind overflow-x-auto (use responsive grid or flex-wrap): ${hiddenTablistViolations.join(", ")}`,
+    );
   });
 }

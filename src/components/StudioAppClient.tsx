@@ -1149,19 +1149,19 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                 })}
               </nav>
 
-              {/* Unified Data-Driven Mobile Layer Sub-Switcher (Touch-First, Scroll-Snap Safe for 2-4 Items) */}
+              {/* Unified Data-Driven Mobile Layer Sub-Switcher (Zero Horizontal Scroll — All Studios Visible at a Glance) */}
               {(() => {
                 const activeGroup = findNavGroupByTab(activeTab);
-                const isWideGroup = activeGroup.items.length >= 4;
+                const count = activeGroup.items.length;
+                const gridCols =
+                  count === 2
+                    ? "grid-cols-2"
+                    : count === 4
+                    ? "grid-cols-2"
+                    : "grid-cols-3";
                 return (
                   <div
-                    className={`md:hidden p-1 rounded-xl segmented-track text-[11.5px] no-print ${
-                      isWideGroup
-                        ? "flex items-center gap-1 overflow-x-auto scrollbar-none mobile-scroll-x"
-                        : activeGroup.items.length === 2
-                        ? "grid grid-cols-2 gap-1"
-                        : "grid grid-cols-3 gap-1"
-                    }`}
+                    className={`md:hidden p-1 rounded-xl segmented-track text-[11.5px] no-print grid ${gridCols} gap-1`}
                   >
                     {activeGroup.items.map((item) => {
                       const Icon = item.icon;
@@ -1172,9 +1172,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                           type="button"
                           aria-current={isActive ? "page" : undefined}
                           onClick={() => handleNavigate(item.key)}
-                          className={`min-h-[40px] py-2 px-2.5 rounded-lg font-bold flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.97] transition-colors ${
-                            isWideGroup ? "shrink-0 flex-1 min-w-[84px] snap-start" : ""
-                          } ${
+                          className={`min-h-[40px] py-2 px-2 rounded-lg font-bold flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.97] transition-colors ${
                             isActive
                               ? "btn-imperial text-[var(--btn-primary-text)]"
                               : "text-[var(--text-muted)] hover:text-[var(--text-main)]"

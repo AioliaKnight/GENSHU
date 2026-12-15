@@ -170,8 +170,8 @@ export function IchingHexagramQueryBar({
         </div>
       </div>
 
-      {/* Row 2: Single-Row Action & Finder Rail (Inline Compass Composer First!) */}
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 -mx-0.5 px-0.5 text-[11.5px]">
+      {/* Row 2: Full-Visibility Wrapped Action & Finder Bar (Zero Off-Screen Tools) */}
+      <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
         <button
           type="button"
           onClick={() => setFinderMode(finderMode === "compass" ? "none" : "compass")}
@@ -266,9 +266,9 @@ export function IchingHexagramQueryBar({
         </button>
       </div>
 
-      {/* Quick-Example Strip: Single-Row Scrollable Chips when idle */}
+      {/* Quick-Example Chips: Wrapped so all examples stay visible */}
       {finderMode === "none" && !searchQuery.trim() && (
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[10.5px] text-[var(--text-muted)]">
+        <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] text-[var(--text-muted)]">
           <span className="shrink-0">熱搜：</span>
           {[
             { label: "潛龍", q: "潛龍", toMoving: false },

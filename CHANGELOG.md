@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.75] — 2026-12-16 — 全站專館功能選單「零隱藏橫滑」UX 重構與 CI 設計規範守衛
+- **全面消除專館功能選單橫向捲動遮蔽（12 處核心專館與導覽列）**：
+  - 將全站手機版模組切換列（`StudioAppClient.tsx`）、易經專館五法分頁與工具列／八宮快篩（`IchingBaguaStudioPage.tsx`、`IchingHexagramQueryBar.tsx`、`IchingHexagramMatrix.tsx`、`IchingBaguaCompassTab.tsx`）、人類圖 4 分頁（`HumanDesignPanel.tsx`）、西洋星盤 8 分頁（`NatalChartPanel.tsx`）、卡巴拉 3 分頁（`KabbalahStudioPage.tsx`）、雙人合盤 4 分頁（`CompatibilityStudioPanel.tsx`）、擇吉場景篩選（`AuspiciousTimingPage.tsx`）、塔羅 4 步進度列（`TarotPanel.tsx`）與紫微 12 宮快跳／星群篩選（`ZiWeiGrid.tsx`）全數改為響應式多欄格線（`grid-cols-2/3/4/5`）或自動換行（`flex-wrap`），100% 功能入口一目了然。
+- **設計規範落地與自動化防回歸守衛（`BRAND_CIS.md`、`AGENTS.md`、`docs/AI_DEVELOPER_GUIDE.md`、`04-editorial-guards.mjs`）**：
+  - 於 `BRAND_CIS.md §7.3`、`AGENTS.md` 與 `AI_DEVELOPER_GUIDE.md` 正式寫入「專館功能選單禁止橫向隱藏捲動」鐵律，並於 CI Test #70 新增靜態守衛檢查，自動攔截任何於 `role="tablist"` 使用 `overflow-x-auto` 的回歸改動。
+
 ## [v9.74] — 2026-12-16 — 八卦羅盤 ↔ 64 卦全典以使用者為導向的互動重構
 - **八卦羅盤改為「兩步直覺組卦」且合成結果置頂（`IchingBaguaCompassTab.tsx`）**：
   - 頂部新增互動式「`[上卦] ⇄ [下卦] = [合成重卦]`」公式列，並於羅盤上方提供 `設上卦 / 設下卦 / 只看單卦` 三模式切換；點擊羅盤任一卦位即直接填入上卦並自動切至下卦槽位（兩下即可合成 64 卦），移除底部重複的 16 鍵上下卦區塊。

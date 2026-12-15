@@ -2,7 +2,7 @@
 
 > **Purpose**: High-signal, zero-fluff engineering reference designed for AI coding agents (Antigravity, Gemini, Claude Code, Cursor) and human contributors to navigate, extend, and verify `mingli-studio` without guesswork or regressions.
 > **Companion Specs**: [`docs/README.md`](./README.md) (Master Doc Hub) ｜ [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) (Formulas, Invariants & Engine-to-Test Map) ｜ [`skills/metaphysics-algorithms/SKILL.md`](../skills/metaphysics-algorithms/SKILL.md) (Algorithm TDD Playbook).
-> **Live Baseline (v9.74+)**: **6 Layers × 19 Canonical Pages (20 routes incl. `/`)** ｜ **10 Serverless API Routes** ｜ **58 Knowledge DBs · 63 Engines** ｜ **5 Modular Test Suites (incl. Golden Benchmark & 100-Chart Fuzz) + Playwright 20-Route Browser Smoke Suite (`npm run test:e2e`)**.
+> **Live Baseline (v9.75+)**: **6 Layers × 19 Canonical Pages (20 routes incl. `/`)** ｜ **10 Serverless API Routes** ｜ **58 Knowledge DBs · 63 Engines** ｜ **5 Modular Test Suites (incl. Golden Benchmark & 100-Chart Fuzz) + Playwright 20-Route Browser Smoke Suite (`npm run test:e2e`)**.
 > **Single Source of Truth for Dynamic Counts**: Always check [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts) for live DB counts/sizes and run `npm run verify` for exact assertion counts rather than relying on static numbers in Markdown docs.
 
 ---
@@ -109,8 +109,8 @@ These rules come directly from past production bugs and audits. Always check the
    - **Rule**: Every client `fetch()` must use `AbortController` with cleanup on unmount/re-trigger. Avoid calling `new Date()` in ways that diverge between SSR and client hydration when rendering static text directly.
 8. **Normalized Planet & Aspect Symbol Matching**:
    - **Rule**: Strip leading astronomical glyphs (`☉☽☿♀♂♃♄♅♆♇`) and retrograde markers (`℞`) before comparing planet names across `astroPatternsEngine.ts` and `natalKabbalahEngine.ts`.
-9. **Mobile-First Zero Nested Scroll Traps & 16px Inputs**:
-   - **Rule**: On `< lg` mobile screens, avoid tall `max-h-[...] overflow-y-auto` multi-row boxes (use single-row horizontal `snap-x` strips or natural flow + `scrollIntoView` to detail views), and size search `<input>` at `text-base sm:text-[13px]` to prevent iOS Safari focus zoom.
+9. **Zero Hidden Horizontal-Scroll Feature Menus, Zero Nested Scroll Traps & 16px Inputs**:
+   - **Rule**: Never put studio feature menus, `role="tablist"` switchers, mobile layer sub-switchers, or filter toolbars inside `overflow-x-auto` / `no-scrollbar` (enforced by CI Test #70 — use responsive `grid-cols-2/3/4/5` or `flex-wrap` so every feature is immediately discoverable). Reserve `overflow-x-auto` strictly for wide data tables (`<table>`, K-line charts) and physical card fans (Tarot/Runes). Avoid tall `max-h-[...] overflow-y-auto` nested scroll boxes on `< lg` screens, and size search `<input>` at `text-base sm:text-[13px]` to prevent iOS Safari focus zoom.
 10. **ShuoGua Single Source of Truth (`ichingTenWingsDB.ts`)**:
     - **Rule**: Both the Bagua Compass (`IchingBaguaCompassTab.tsx`) and 64-Hexagram Canon (`IchingHexagramDossier.tsx` / `IchingReadingModals.tsx`) must read 《說卦傳》 passages from `SHUOGUA_BY_TRIGRAM` / `SHUOGUA_ARRANGEMENT_CANON` and stay bidirectionally synced via `IchingBaguaStudioPage.tsx`.
 

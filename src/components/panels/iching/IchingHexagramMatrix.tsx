@@ -94,8 +94,8 @@ export function IchingHexagramMatrix({
         </div>
       </div>
 
-      {/* 1-Tap 8-Palace Quick Jump Bar (Tap any palace -> instant 8-hexagram 4x2 grid, ZERO endless scrolling!) */}
-      <div className="flex items-center gap-1 overflow-x-auto no-scrollbar lg:flex-wrap pb-0.5 text-[11px]">
+      {/* 1-Tap 8-Palace Quick Jump Grid (All 8 Palaces Always Visible — Zero Hidden Horizontal Scroll) */}
+      <div className="grid grid-cols-5 sm:grid-cols-9 lg:flex lg:flex-wrap items-center gap-1 text-[11px]">
         <button
           type="button"
           onClick={() => setPalaceFilter("all")}

@@ -1310,7 +1310,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
         <div
           role="tablist"
           aria-label="人類圖深度工作台分頁"
-          className="segmented-track rounded-xl p-1 flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-4 gap-1 text-xs"
+          className="segmented-track rounded-xl p-1 grid grid-cols-2 sm:grid-cols-4 gap-1 text-xs"
         >
           {(
             [
@@ -1328,7 +1328,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setDeepTab(tabKey)}
-                className={`min-h-[40px] px-3.5 py-2 rounded-lg font-bold whitespace-nowrap shrink-0 cursor-pointer touch-manipulation active:scale-[0.98] transition-colors ${
+                className={`min-h-[40px] px-2.5 sm:px-3.5 py-2 rounded-lg font-bold text-center cursor-pointer touch-manipulation active:scale-[0.98] transition-colors ${
                   active
                     ? "btn-imperial"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"

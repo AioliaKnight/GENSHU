@@ -539,9 +539,9 @@ export function IchingBaguaStudioPage({
           </button>
         </div>
 
-        {/* 5 Intent-Driven Zero-Overlap Studio Tabs */}
+        {/* 5 Intent-Driven Zero-Hidden Studio Tabs (All 5 Features Always Visible on Mobile & Desktop) */}
         <div
-          className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-1.5 p-1 rounded-xl segmented-track text-xs lg:grid lg:grid-cols-5"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5 p-1 rounded-xl segmented-track text-xs"
           role="tablist"
           aria-label="周易占卜與六爻專館分頁"
         >
@@ -553,7 +553,7 @@ export function IchingBaguaStudioPage({
               ["hexagrams", "64 卦全典・變爻", "384 爻辭・朱熹變爻", BookOpen],
               ["bagua", "先後天八卦羅盤", "基礎意象・手動組卦", Compass],
             ] as const
-          ).map(([k, lbl, sub, Icon]) => {
+          ).map(([k, lbl, sub, Icon], idx) => {
             const active = activeTab === k;
             return (
               <button
@@ -562,7 +562,9 @@ export function IchingBaguaStudioPage({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(k)}
-                className={`snap-start shrink-0 min-w-[138px] lg:min-w-0 min-h-[46px] px-3 py-2 rounded-lg flex flex-col items-start lg:items-center justify-center gap-0.5 cursor-pointer transition-all text-left lg:text-center ${
+                className={`${
+                  idx === 4 ? "col-span-2 sm:col-span-1" : ""
+                } min-h-[46px] px-2.5 sm:px-3 py-2 rounded-lg flex flex-col items-start lg:items-center justify-center gap-0.5 cursor-pointer transition-all text-left lg:text-center ${
                   active
                     ? "btn-imperial"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]/60"

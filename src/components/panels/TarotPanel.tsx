@@ -672,8 +672,8 @@ export function TarotPanel({
       )}
 
       {/* 2. Sacred 4-Step Ritual Progress Bar */}
-      <div className="surface-card rounded-xl px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
-        <div className="flex items-center gap-1.5 sm:gap-3 text-[11px] shrink-0">
+      <div className="surface-card rounded-xl px-3.5 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-3 text-[11px]">
           {(
             [
               [1, "靜心定題"],

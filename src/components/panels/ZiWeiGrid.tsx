@@ -342,8 +342,8 @@ export function ZiWeiGrid({
         {/* LEFT COLUMN (7 cols): Quick-Jump Rail + 4x4 Square Chart */}
         <div className="xl:col-span-7 space-y-2.5 min-w-0">
           {/* Quick-Jump 12-Palace Rail + Mobile View Toggles */}
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1 overflow-x-auto pb-0.5 no-scrollbar snap-x min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1 min-w-0">
               {orderedQuickPalaces.map((p) => {
                 const isSel = p.index === activeIdx;
                 const isSF = sanFangSet.has(p.index) && !isSel;
@@ -432,8 +432,8 @@ export function ZiWeiGrid({
             </div>
           </div>
 
-          {/* Star-Category Highlight Filter Bar (inspired by react-iztro & 文墨天機) */}
-          <div className="flex items-center gap-1 overflow-x-auto pb-0.5 no-scrollbar text-[10.5px]">
+          {/* Star-Category Highlight Filter Bar (All Filters Visible via flex-wrap) */}
+          <div className="flex flex-wrap items-center gap-1 text-[10.5px]">
             <span className="text-[var(--text-muted)] font-semibold shrink-0 mr-0.5 inline-flex items-center gap-1">
               <Eye className="w-3 h-3" />
               星群聚焦：

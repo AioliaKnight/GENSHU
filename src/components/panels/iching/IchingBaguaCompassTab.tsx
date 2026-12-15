@@ -189,7 +189,7 @@ export function IchingBaguaCompassTab({
           </button>
         </div>
 
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => onOpenShuoGuaModal(selectedTrigram)}

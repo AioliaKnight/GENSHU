@@ -433,7 +433,7 @@ export function AuspiciousTimingPage({
           {/* Scene Filter Strip */}
           {timingDays && timingDays.length > 0 && (
             <div className="surface-card rounded-xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 w-full sm:w-auto pb-0.5 sm:pb-0">
+              <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
                 <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--text-muted)] mr-1">
                   <Filter className="w-3.5 h-3.5" />
                   場景篩選

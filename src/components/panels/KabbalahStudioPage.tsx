@@ -300,8 +300,8 @@ export function KabbalahStudioPage({
           </div>
         </div>
 
-        {/* Clean Zero-Overlap 3-Tab Switcher */}
-        <div className="flex overflow-x-auto no-scrollbar sm:inline-flex p-1 rounded-lg segmented-track gap-1 w-full sm:w-auto">
+        {/* Clean Zero-Hidden 3-Tab Switcher (All 3 Views Always Visible) */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 p-1 rounded-lg segmented-track gap-1 w-full">
           {(
             [
               ["tree", "生命之樹主星圖（2D／3D）", Sparkles],
@@ -313,7 +313,7 @@ export function KabbalahStudioPage({
               key={key}
               type="button"
               onClick={() => setSubTab(key)}
-              className={`min-h-[40px] flex-1 sm:flex-none px-3.5 py-2 rounded-md text-xs sm:text-[13px] font-semibold flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap touch-manipulation cursor-pointer transition-colors ${
+              className={`min-h-[40px] px-3 py-2 rounded-md text-xs sm:text-[13px] font-semibold flex items-center justify-center gap-1.5 touch-manipulation cursor-pointer transition-colors text-center ${
                 subTab === key
                   ? "btn-imperial"
                   : "text-[var(--text-muted)] hover:text-[var(--text-main)]"

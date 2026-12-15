@@ -649,9 +649,9 @@ export function CompatibilityStudioPanel({
             )}
           </div>
 
-          {/* 4-Tab Clean Reading Desk (Mobile Horizontal Scroll, Zero Height-Collapse Jump) */}
+          {/* 4-Tab Clean Reading Desk (Zero Hidden Horizontal Scroll — All 4 Views Always Visible) */}
           <div className="space-y-4">
-            <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap gap-2 border-b border-[var(--border-subtle)] pb-2.5">
               {(
                 [
                   {
@@ -676,7 +676,7 @@ export function CompatibilityStudioPanel({
                     key={tab.id}
                     type="button"
                     onClick={() => setDeskTab(tab.id)}
-                    className={`inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer shrink-0 whitespace-nowrap touch-manipulation active:scale-[0.98] border transition-colors ${
+                    className={`inline-flex items-center justify-center sm:justify-start gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer touch-manipulation active:scale-[0.98] border transition-colors ${
                       active
                         ? "bg-[var(--accent-cinnabar-bg)] tone-cinnabar border-[var(--accent-cinnabar)]/30"
                         : "surface-elevated text-[var(--text-muted)] border-[var(--border-subtle)] hover:text-[var(--text-main)]"

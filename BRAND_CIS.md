@@ -265,3 +265,8 @@
 | 官方 SVG 套件與 OG 分享卡 | `public/brand/*`、`src/app/**/opengraph-image.tsx` | Test #48（向量標誌、Favicon、OG 路徑與 CIS v6.0 規範檢查） |
 | 編輯純淨度與語調規範 | 全站 `src/**/*.{ts,tsx}` | Test #23（零宿命恐嚇）、Test #62（零 Emoji）、Test #69（零 `U+16xx` 洩漏） |
 | 軟體分層與擴充邊界 | `src/lib/{data,utils,engines}` | Test #66（Clean Architecture 零跨層違規，確保核心可跨平台抽離） |
+| 專館功能選單全展開可見性 | `src/components/StudioAppClient.tsx`、`src/components/panels/**/*.tsx` | Test #70（禁止 `role="tablist"` 專館選單使用 `overflow-x-auto` 隱藏功能） |
+
+### 7.3 專館導覽與功能可見性鐵律（Zero Hidden Horizontal-Scroll Menus）
+- **禁止將專館功能選單、分頁列（`role="tablist"`）、模式切換列與篩選工具列設為橫向捲動（`overflow-x-auto` + `no-scrollbar`）**：手機與平板使用者難以察覺畫面右側尚有被截斷的功能入口，極易遺漏核心專館或子模組。
+- **標準解法**：所有功能選單與工具列一律採用**響應式多欄格線（`grid grid-cols-2 sm:grid-cols-3/4/5`）**或**自動換行（`flex flex-wrap`）**，確保 100% 功能入口於首屏一目了然；僅「寬幅數據表格（`<table>`、K 線長圖）」與「擬真扇形牌桌（塔羅／盧恩實體抽牌）」允許橫向捲動。
