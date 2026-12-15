@@ -579,12 +579,12 @@ export function BaziPanel({
                 </div>
               </div>
 
-              {/* Calligraphy Character Tiles */}
+              {/* Calligraphy Character Tiles (Dual-Axis: 字義五行 × 筆畫數理五行) */}
               <div className="flex items-center justify-center gap-2.5 py-1">
                 {nameology.charBreakdown.map((c, idx) => (
                   <div
                     key={`${c.char}-${idx}`}
-                    className="flex-1 max-w-[92px] surface-card rounded-xl p-2.5 text-center border border-[var(--border-strong)]/60"
+                    className="flex-1 max-w-[104px] surface-card rounded-xl p-2.5 text-center border border-[var(--border-strong)]/60"
                   >
                     <div className="font-serif-editorial text-2xl font-bold text-[var(--text-main)] leading-none">
                       {c.char}
@@ -593,11 +593,34 @@ export function BaziPanel({
                       {c.strokes} 畫
                     </div>
                     <span className={`inline-block mt-1 text-[10px] px-2 py-0.5 rounded-full font-bold ${EL_COLOR[c.element]}`}>
-                      {c.element}
+                      字義 {c.element}
                     </span>
+                    {c.strokeElement && (
+                      <div className="text-[9.5px] text-[var(--text-muted)] mt-1 leading-tight">
+                        數理 {c.strokeElement}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
+
+              {/* Compact Five-Grid Numerology Strip (explains SanCai 金・土・土 origin at a glance) */}
+              {nameology.fiveGridsDetailed && nameology.fiveGridsDetailed.length > 0 && (
+              <div className="grid grid-cols-5 gap-1 pt-0.5">
+                {nameology.fiveGridsDetailed.map((g) => (
+                  <div
+                    key={g.label}
+                    className="surface-card rounded-lg py-1.5 px-1 text-center border border-[var(--border-subtle)]"
+                  >
+                    <div className="text-[9.5px] text-[var(--text-muted)] leading-none">{g.label}</div>
+                    <div className="text-[11px] font-mono font-bold text-[var(--text-main)] mt-1 leading-none">
+                      {g.num}
+                      <span className="ml-0.5 text-[10px] font-sans font-semibold opacity-85">{g.element}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              )}
 
               {/* Harmony Meter */}
               <div className="space-y-1">

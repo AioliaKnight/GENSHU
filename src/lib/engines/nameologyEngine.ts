@@ -420,14 +420,26 @@ export function analyzeNameology(
       ? `（已自動還原康熙繁體正字「${normalizedTraditionalName}」精算畫數）`
       : "（全字經康熙字典部首畫數實查核實）";
 
+  // Sort hit elements to match canonical xiYong priority order (eliminates inverted order confusion)
+  const sortByXiOrder = (arr: ElementName[]) =>
+    [...arr].sort((a, b) => xiYong.indexOf(a) - xiYong.indexOf(b));
+  const orderedCharHitsXi = sortByXiOrder(charHitsXi);
+  const orderedGridHitsXi = sortByXiOrder(gridHitsXi);
+  const orderedHitsXiYong = sortByXiOrder(hitsXiYong);
+
   const sourceDetailParts: string[] = [];
-  if (charHitsXi.length > 0) sourceDetailParts.push(`字義含【${charHitsXi.join("、")}】`);
-  if (gridHitsXi.length > 0) sourceDetailParts.push(`五格數理含【${gridHitsXi.join("、")}】`);
+  if (orderedCharHitsXi.length > 0) sourceDetailParts.push(`單字字義含【${orderedCharHitsXi.join("、")}】`);
+  if (orderedGridHitsXi.length > 0) sourceDetailParts.push(`五格數理含【${orderedGridHitsXi.join("、")}】`);
+
+  const jiNote =
+    hitsJiShen.length > 0
+      ? `（另含忌神【${hitsJiShen.join("、")}】，已於計分中綜合權衡）`
+      : "";
 
   const baziMatchSummary =
-    hitsXiYong.length > 0
-      ? `姓名「${clean}」${isCompound ? "（複姓結構）" : ""}透過${sourceDetailParts.join("與")}，補強八字喜用【${hitsXiYong.join("、")}】（核心喜用：${xiYong.join("、")}），搭配三才【${sanCai}・${sanCai125.luck}】與 81 數理綜合評定 ${totalScore} 分。${verifyNote}`
-      : `姓名「${clean}」${isCompound ? "（複姓結構）" : ""}三才為【${sanCai}・${sanCai125.luck}】，字義與五格五行未直接命中核心喜用【${xiYong.join("、")}】，建議透過字號、筆名或英文名補齊喜用氣場。${verifyNote}`;
+    orderedHitsXiYong.length > 0
+      ? `姓名「${clean}」${isCompound ? "（複姓結構）" : ""}透過${sourceDetailParts.join("與")}，補強八字核心喜用【${orderedHitsXiYong.join("、")}】${jiNote}，搭配三才【${sanCai}・${sanCai125.luck}】與 81 數理綜合評定 ${totalScore} 分。${verifyNote}`
+      : `姓名「${clean}」${isCompound ? "（複姓結構）" : ""}三才為【${sanCai}・${sanCai125.luck}】，單字字義與五格數理未直接命中核心喜用【${xiYong.join("、")}】${jiNote}，建議透過字號、筆名或英文名補齊喜用氣場。${verifyNote}`;
 
   const formerNote = formerName?.trim()
     ? ` 另偵測到曾用名／字號「${formerName.trim()}」，日常高頻被稱呼的名稱同樣參與能量共振。`
