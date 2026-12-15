@@ -2,6 +2,17 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.65] — 2026-12-15 — AI 全權接手友善化重構（型別與巨型面板模組化、Playwright 實機煙霧測試與文件防漂移守衛）
+- **領域型別模組化（`src/lib/types/*` + `src/lib/types.ts` Barrel）**：
+  - 將原 1,977 行單檔 `src/lib/types.ts` 拆分為 `core.ts`、`eastern.ts`、`western.ts`、`tarotRunes.ts`、`synthesis.ts` 五個領域模組，並保留 9 行 Barrel Re-Export，對 TypeScript、Turbopack 與 Node `--experimental-strip-types` 100% 向下相容。
+- **五大超大型 UI 面板模組化拆解（合計拆出 20 個高內聚子元件）**：
+  - `TarotPanel.tsx`（3,182 → 1,282 行）拆出 `panels/tarot/` 5 模組；`FengShuiLuopan.tsx`（2,912 → 1,156 行）拆出 `panels/fengshui/` 4 模組；`BaziPanel.tsx`（2,270 → 1,044 行）拆出 `panels/bazi/` 4 模組；`GlossaryModal.tsx`（2,207 → 666 行）拆出 `common/glossary/` 3 模組（維持零重型 DB 靜態匯入）；`BirthProfileForm.tsx`（1,953 → 841 行）拆出 `common/birth-profile/` 4 模組並清除表單硬編碼年份。
+- **新增 Playwright 20 路由跨裝置／雙主題實機煙霧測試（`scripts/smoke-e2e.mjs` / `npm run test:e2e`）並修復線上內嵌腳本語法錯誤**：
+  - 自動啟動正式建置伺服器，驗證全部 20 條正式路由 × Desktop（1440×900）＆ Mobile（390×844）× Yang／Yin 雙主題（共 47 項檢查）：零 `pageerror`、零 `console.error`、零 Hydration 警告、零水平溢位。
+  - 首跑即攔截並修復 `src/app/layout.tsx` `ANTI_COPY_GUARD` 內嵌腳本在 template literal 中的雙引號脫逸語法錯誤（`missing ) after argument list`）。
+- **自動化防漂移守衛（Test #70）與文件單一事實來源收斂**：
+  - 於 `scripts/tests/04-editorial-guards.mjs` 新增 Test #70，強制檢核 `types.ts` Barrel、`test:e2e` 腳本、`layout.tsx` 內嵌腳本 `new Function` 語法合法性，以及 `AGENTS.md` / `README.md` / `ARCHITECTURE.md` / `CONTRIBUTING.md` / `AI_DEVELOPER_GUIDE.md` 零過時寫死計數漂移。
+
 ## [v9.64] — 2026-12-15 — 資料庫整理、全站反套版敘事升級與紫微／人類圖／黃曆演算法精進
 - **新增跨系統實戰語境資料庫（`palaceAndTransitNarrativeDB.ts`）並同步登錄至 `data/index.ts` 與 `kbManifest.generated.ts`**：
   - 全站知識庫擴充至 **55 座古典與實戰模組（1,786.5 KB / 26,777 行）**，全數通過零孤立引用檢查與離線原典條目稽核。

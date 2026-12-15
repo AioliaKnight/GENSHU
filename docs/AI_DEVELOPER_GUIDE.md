@@ -1,7 +1,8 @@
 # AI Developer Guide & Codebase Atlas — GENSHU · 天機玄樞
 
 > **Purpose**: High-signal, zero-fluff engineering reference designed for AI coding agents (Antigravity, Gemini, Claude Code, Cursor) and human contributors to navigate, extend, and verify `mingli-studio` without guesswork or regressions.
-> **Live Baseline (v9.64+)**: **6 Layers × 19 Canonical Pages** ｜ **57 Deterministic Engines** ｜ **55 Classical & Narrative DB Modules (1,786.5 KB / 26,777 lines)** ｜ **10 Serverless API Routes** ｜ **4 Modular Test Suites (83 Assertions)**.
+> **Live Baseline (v9.65+)**: **6 Layers × 19 Canonical Pages (20 routes incl. `/`)** ｜ **10 Serverless API Routes** ｜ **4 Modular Test Suites + Playwright 20-Route Browser Smoke Suite (`npm run test:e2e`)**.
+> **Single Source of Truth for Dynamic Counts**: Always check [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts) for live DB counts/sizes and run `npm run verify` for exact assertion counts rather than relying on static numbers in Markdown docs.
 
 ---
 
@@ -10,16 +11,25 @@
 Enforced automatically by `scripts/tests/04-editorial-guards.mjs` (Test #66). **Never introduce upward or circular imports.**
 
 ```text
-Layer 0 (Pure Leaf Data)      src/lib/data/*.ts          (55 DBs + kbManifest.generated.ts + index.ts)
+Layer 0 (Pure Leaf Data)      src/lib/data/*.ts          (Classical & Narrative DBs + kbManifest.generated.ts + index.ts)
                                  ↓  (imported by)
-Layer 1 (Core Primitives)     src/lib/types.ts, src/lib/utils/ganZhiCore.ts, src/lib/palette.ts, src/lib/brand.ts
+Layer 1 (Core Primitives)     src/lib/types/*.ts (+ types.ts barrel), src/lib/utils/ganZhiCore.ts, src/lib/palette.ts, src/lib/brand.ts
                                  ↓  (imported by)
-Layer 2 (Pure Engines)        src/lib/engines/*.ts       (57 deterministic engines + index.ts; ZERO network/DOM calls)
+Layer 2 (Pure Engines)        src/lib/engines/*.ts       (Deterministic engines + index.ts; ZERO network/DOM calls)
                                  ↓  (imported by)
 Layer 3 (API & Server)        src/app/api/*/route.ts     (10 stateless endpoints guarded by src/lib/apiGuard.ts)
                                  ↓  (fetched or called by)
-Layer 4 (Client UI & Shell)   src/components/**/*.tsx    (78 panel components + common shell; CIS v6.0 semantic CSS vars)
+Layer 4 (Client UI & Shell)   src/components/**/*.tsx    (Modular panels & common shell; CIS v6.0 semantic CSS vars)
 ```
+
+### Modularized Type & UI Sub-Directories (v9.65)
+- **Domain Types (`src/lib/types/`)**: `core.ts`, `eastern.ts`, `western.ts`, `tarotRunes.ts`, `synthesis.ts` — all re-exported through the lightweight `src/lib/types.ts` barrel so existing `@/lib/types` imports remain 100% compatible across TypeScript, Turbopack, and Node `--experimental-strip-types`.
+- **Decomposed Heavy Panels**:
+  - `src/components/panels/tarot/`: `tarotHelpers.tsx`, `TarotRitualStage.tsx`, `TarotSpreadTable.tsx`, `TarotCardInspector.tsx`, `TarotReadingTabs.tsx` (+ existing atlas/dialog/decision/daily cards).
+  - `src/components/panels/fengshui/`: `luopanGeometry.ts`, `LuopanCompassDial.tsx`, `LuopanInsightTabs.tsx`, `LuopanSensorModal.tsx`, `XuanKongBaZhaiCard.tsx`.
+  - `src/components/panels/bazi/`: `baziHelpers.ts`, `BaziPillarMatrixSection.tsx`, `BaziTenGodAndFacetsSection.tsx`, `BaziClassicalBooksCard.tsx` (+ existing dynamic tabs).
+  - `src/components/common/glossary/`: `GlossaryCanonsTab.tsx`, `GlossaryVaultTab.tsx`, `GlossaryCyclesAndSystemsTabs.tsx` (zero static heavy-DB imports; data passed from `/api/kb`).
+  - `src/components/common/birth-profile/`: `birthProfileHelpers.ts`, `BirthProfileFormSteps.tsx`, `SavedProfileQuickEditBox.tsx`, `BirthProfileVaultTab.tsx`.
 
 ### Critical Bundle Isolation Rule
 - **Never** statically import large `src/lib/data/*` modules inside `"use client"` components when the data can be served via `/api/analyze` or `/api/kb`.
@@ -96,16 +106,17 @@ These rules come directly from past production bugs and audits. Always check the
 
 ---
 
-## 5. Modular Test Suite Map (`scripts/tests/`)
+## 5. Modular Test Suite & Browser E2E Map (`scripts/`)
 
-Run all 83 assertions via `npm run verify` (Node >= 22 required for `--experimental-strip-types`):
+Run all engine/architecture/editorial assertions via `npm run verify` (Node >= 22 required for `--experimental-strip-types`), and run real Chrome/Chromium rendering checks across all 20 canonical routes via `npm run build && npm run test:e2e`:
 
-| Suite File | Focus Area |
+| Suite / Script | Focus Area |
 | :--- | :--- |
-| `01-classic-engines.mjs` | BaZi, True Solar Time, ZiWei, Natal Chart, Human Design, Qimen, LiuYao, Meihua, Heluo, Nameology, Tarot, Runes, FengShui, Kabbalah, Auspicious Timing, Compatibility. |
-| `02-living-chart.mjs` | Computational Metaphysics Living-Chart v2.0, Active Inference, Adaptive Psychometrics, EMA Pulse, NS-CM v8/v9 engines, Local Vault backup/restore. |
-| `03-api-and-routes.mjs` | API route schemas, `apiGuard.ts` validation, MCP 2026 manifest & export, 19-module SSG route & sitemap integrity. |
-| `04-editorial-guards.mjs` | CIS v6.0 palette/token purity, Zero-Emoji guard, 5-slot mobile dock partition (Test #28), Clean Layer Boundary import guard (Test #66), Zero-Jargon & anti-boilerplate checks. |
+| `scripts/tests/01-classic-engines.mjs` | BaZi, True Solar Time, ZiWei, Natal Chart, Human Design, Qimen, LiuYao, Meihua, Heluo, Nameology, Tarot, Runes, FengShui, Kabbalah, Auspicious Timing, Compatibility. |
+| `scripts/tests/02-living-chart.mjs` | Computational Metaphysics Living-Chart v2.0, Active Inference, Adaptive Psychometrics, EMA Pulse, NS-CM v8/v9 engines, Local Vault backup/restore. |
+| `scripts/tests/03-api-and-routes.mjs` | API route schemas, `apiGuard.ts` validation, MCP 2026 manifest & export, 19-module SSG route & sitemap integrity, Client Bundle Decoupling (Test #32). |
+| `scripts/tests/04-editorial-guards.mjs` | CIS v6.0 palette/token purity, Zero-Emoji guard, 5-slot mobile dock partition (Test #28), Clean Layer Boundary import guard (Test #66), Zero-Jargon & anti-boilerplate checks, Inline `<script>` syntax & Doc-Drift Guard (Test #70). |
+| `scripts/smoke-e2e.mjs` (`npm run test:e2e`) | Real Playwright Chromium smoke test across all 20 canonical routes (`/` + 19 `/[module]`) × Desktop (1440×900) & Mobile (390×844) × Yang & Yin themes: asserts HTTP 200, non-empty content, zero `pageerror`, zero `console.error`, zero hydration warnings, and zero horizontal viewport overflow. |
 
 ---
 
@@ -118,12 +129,13 @@ Run all 83 assertions via `npm run verify` (Node >= 22 required for `--experimen
 
 ### B. Modifying or Adding a Deterministic Engine
 1. Implement pure deterministic logic in `src/lib/engines/<engine>.ts` (no `fetch`, no `window`, no non-deterministic `Math.random()`).
-2. Export types in `src/lib/types.ts` and engine functions in `src/lib/engines/index.ts` if shared.
+2. Export types in the appropriate domain module under `src/lib/types/<domain>.ts` (re-exported via `src/lib/types.ts`) and engine functions in `src/lib/engines/index.ts` if shared.
 3. Wrap any `lunar-typescript` strings with `toTraditionalDaoistText()` before scoring or returning.
 4. Add targeted regression assertions in the matching file under `scripts/tests/01–04`.
 
 ### C. Adding or Updating a UI Panel / Card
 1. Use semantic CSS tokens from `src/app/globals.css` (`surface-card`, `surface-elevated`, `tone-gold`, `tone-jade`, `tone-cinnabar`, `tone-indigo`, `pill-gold`, `editorial-callout`). Never hardcode Tailwind default neon colors or `shadow-lg`.
-2. Ensure mobile touch targets are `>= 38–40px` (`min-h-[40px] touch-manipulation`).
-3. Wrap async fetches with `AbortController` and keep heavy sub-views lazy-loaded.
-4. Run `npm run verify` and `npm run build` before committing.
+2. Keep each component file cohesive (ideally `< 800` lines); split new tabs or heavy cards into sibling sub-directories (`panels/<module>/`, `common/<feature>/`).
+3. Ensure mobile touch targets are `>= 38–40px` (`min-h-[40px] touch-manipulation`).
+4. Wrap async fetches with `AbortController` and keep heavy sub-views lazy-loaded.
+5. Run `npm run verify`, `npm run build`, and `npm run test:e2e` before committing.

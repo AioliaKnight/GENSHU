@@ -2,7 +2,7 @@
 
 This repository (**GENSHU · 天機玄樞**, repo `mingli-studio`) is a **zero-LLM, deterministic** East-West metaphysics, classical encyclopedia, and lifestyle studio platform built with **Next.js 16 (App Router + Turbopack)**, **React 19**, **TypeScript 5.8 (`strict: true`)**, and **Tailwind CSS v4.3**.
 
-Read this contract together with [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELOPER_GUIDE.md) (complete 19-page / 57-engine / 55-DB codebase atlas & playbooks), [`BRAND_CIS.md`](./BRAND_CIS.md), [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`CONTRIBUTING.md`](./CONTRIBUTING.md), and [`skills/mingli-unified/SKILL.md`](./skills/mingli-unified/SKILL.md) before modifying code.
+Read this contract together with [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELOPER_GUIDE.md) (complete 19-page codebase atlas, modular `types/` & panel map, and playbooks), [`BRAND_CIS.md`](./BRAND_CIS.md), [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`CONTRIBUTING.md`](./CONTRIBUTING.md), and [`skills/mingli-unified/SKILL.md`](./skills/mingli-unified/SKILL.md) before modifying code.
 
 ---
 
@@ -10,8 +10,9 @@ Read this contract together with [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELO
 - **Required Runtime**: **Node.js >= 22.0.0** (required for `node --experimental-strip-types` in `scripts/test-engines.mjs` and `@tailwindcss/oxide`).
 - **Mandatory Gate Before Finishing Any Code Change**:
   ```bash
-  npm run verify   # Runs: kb:audit (55 DBs) -> test:engines (83/83 across 4 suites) -> tsc --noEmit
-  npm run build    # Full Next.js production build & 52-route bundle verification
+  npm run verify   # Runs: kb:audit -> test:engines (all 4 suites) -> tsc --noEmit
+  npm run build    # Full Next.js production build & static route bundle verification
+  npm run test:e2e # Playwright 20-route browser smoke suite (Desktop/Mobile × Yang/Yin)
   ```
 - **Weekly Automated KB Sync**: `npm run kb:sync` regenerates `src/lib/data/githubResearchCatalog.generated.ts` and `src/lib/data/kbManifest.generated.ts`. **Never hand-edit `*.generated.ts`** — add new curated repos to `CURATED_REPOS` in `scripts/sync-knowledge-db.mjs` instead.
 
@@ -62,7 +63,8 @@ Read this contract together with [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELO
 | Add/modify UI panel or Layer 06 studio | `src/components/panels/` | Lazy-load via `next/dynamic`; use `SongFolioHero` + semantic tokens; verify Yang & Yin |
 | Update navigation / 6-layer IA | `src/components/layout/MobileBottomNav.tsx`, `src/app/page.tsx` | Keep 5-slot dock strictly disjoint across all 19 pages (Test #28) |
 | Update entitlements / commercialization | `src/lib/entitlements.ts`, `src/app/api/checkout/route.ts` | Keep Free vs Pro vs Master boundaries clear and testable |
-| Update docs or release notes | `README.md`, `BRAND_CIS.md`, `ARCHITECTURE.md`, `AGENTS.md`, `CHANGELOG.md` | Keep counts aligned with live codebase (54 DBs, 48 engines, 69 tests) |
+| Update shared domain types | `src/lib/types/<domain>.ts` (`core`, `eastern`, `western`, `tarotRunes`, `synthesis`) | Re-exported via `src/lib/types.ts` barrel; run `npm run verify` |
+| Update docs or release notes | `README.md`, `BRAND_CIS.md`, `ARCHITECTURE.md`, `AGENTS.md`, `docs/AI_DEVELOPER_GUIDE.md`, `CHANGELOG.md` | Defer dynamic DB/test counts to `src/lib/data/kbManifest.generated.ts` & `npm run verify` (never duplicate stale counts) |
 
 ---
 

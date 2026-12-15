@@ -1,0 +1,447 @@
+// Cross-system synthesis, Master Report, Personal Deep Profile, Compatibility & Unified API Response types
+
+import type { ConsistencyAuditSummary, ElementName } from "./core";
+import type { BaziResult, DailyXiaoLiuRen, FengShuiProfile, MonthlyDomainScores, NameologyResult, QimenSnapshot, ZiWeiFlyingSiHuaEntry, ZiWeiResult } from "./eastern";
+import type { HellenisticProfection, HumanDesignResult, NatalChartResult, NumerologyProfile, VedicNakshatraInfo, WesternAstroSnapshot } from "./western";
+import type { BirthRuneProfile, NatalTarotSummary } from "./tarotRunes";
+
+export type CrossSystemKey =
+  | "bazi"
+  | "ziwei"
+  | "natalChart"
+  | "humanDesign"
+  | "nameology"
+  | "natalTarot"
+  | "qimen"
+  | "fengShui"
+  | "vedicNakshatra"
+  | "numerologyRunes";
+
+export interface SmartArbitrationSummary {
+  activeSystemsCount: number;
+  overallActionPosture: "積極擴張進攻" | "聚焦單點突破" | "穩健複利築基" | "防禦控險蓄勢";
+  postureReason: string;
+  topSynergyDimension: string;
+  topSynergySummary: string;
+  topBlindSpotDimension: string;
+  topBlindSpotSummary: string;
+  adaptiveWeightSummary: string;
+  actionDirectives?: string[];
+  divergenceSummary?: string;
+}
+
+export interface CrossSystemVote {
+  systemKey: CrossSystemKey;
+  system: string;
+  camp: "東方" | "西方";
+  polarity: "利好" | "中性" | "警示";
+  score: number; // 0-100
+  weight: number; // normalized percentage 0-100
+  finding: string;
+  basis: string;
+}
+
+export interface CrossSystemSummary {
+  systemKey: CrossSystemKey;
+  name: string;
+  shortName: string;
+  camp: "東方" | "西方";
+  avgScore: number;
+  weightPct: number;
+  tone: "偏吉順勢" | "平穩中性" | "須防張力";
+  headline: string;
+  consensusAlignment?: number; // 0-100: agreement with 10-system weighted consensus
+}
+
+export interface CrossVerificationItem {
+  dimension: "事業官祿" | "財運累積" | "感情人際" | "壓力健康" | "流年轉折" | "天賦決策";
+  signalType: "強共識信號" | "弱信號" | "矛盾信號";
+  confidence: number; // 0-100
+  weightedScore?: number; // 0-100
+  agreementRate?: number; // 0-100
+  eastAvg?: number; // 0-100
+  westAvg?: number; // 0-100
+  eastWestStatus?: "東西同頻" | "東強西緩" | "西強東緩" | "東西分歧";
+  dispersion?: number; // weighted standard deviation across voting systems
+  plainActionAdvice?: string; // crisp plain-language everyday action rule
+  strongestVoice?: string;
+  sharpestDissent?: string;
+  consensusVerdict: string;
+  counterEvidence: string;
+  votes?: CrossSystemVote[];
+  evidences: { system: string; finding: string; basis: string }[];
+}
+
+export interface RadarAxisItem {
+  key: "foundation" | "wealth" | "career" | "relationship" | "resilience" | "timing";
+  label: string;
+  shortLabel: string;
+  score: number; // 0-100
+  tag: string;
+  reason: string;
+}
+
+export interface MasterCommentaryChapter {
+  numeral: "壹" | "貳" | "參" | "肆";
+  title: string;
+  subtitle: string;
+  headline: string;
+  body: string;
+  brightSide?: string;
+  hardTruth?: string;
+  keyTakeaway: string;
+  sources: string[];
+}
+
+export interface StrategicDomainAction {
+  domain: "事業決策" | "財富佈局" | "關係經營" | "身心調候";
+  doAction: string;
+  avoidAction: string;
+  mantra: string;
+  weeklyHabit?: string;
+  decisionTrigger?: string;
+}
+
+export interface ProThreeYearNode {
+  year: number;
+  ganZhi: string;
+  daYun: string;
+  kClose: number;
+  posture: "積極擴張" | "精準突破" | "築底佈局" | "嚴守現金流";
+  headline: string;
+  actionFocus: string;
+  ganTenGod?: string;
+  zhiTenGod?: string;
+  annualSignals?: string[];
+  riskWatch?: string;
+}
+
+export interface ProQuarterWindow {
+  quarter: "Q1 春生" | "Q2 夏長" | "Q3 秋收" | "Q4 冬藏";
+  months: string;
+  dominantElement: ElementName;
+  score: number;
+  rating: "黃金進攻季" | "穩步累積季" | "彈性調整季" | "防守蓄能季";
+  bestFor: string;
+  avoid: string;
+  monthGanZhis?: string[];
+}
+
+export interface MasterAnnualPanorama {
+  year: number;
+  ganZhi: string;
+  naYin: string;
+  ganTenGod: string;
+  zhiTenGod: string;
+  annualScore: number;
+  annualThemeTitle: string;
+  annualVerdict: string;
+  taiSuiStatus: string;
+  taiSuiGeneral: string;
+  taiSuiTypes: string[];
+  ziweiYearlyPalace: string;
+  ziweiPressureScore: number;
+  ziweiYearlyMutagens: string[];
+  profectionHouse?: number;
+  profectionTimeLord?: string;
+  profectionTheme?: string;
+  personalYearNumber?: number;
+  personalYearTheme?: string;
+  tarotYearCard?: string;
+  flyingStarCenter?: string;
+  topProsperityDir?: string;
+  topWealthDir?: string;
+  avoidFiveYellowDir?: string;
+  natalTriggers: string[];
+  peakMonths: { monthName: string; ganZhi: string; ganTenGod: string; score: number; tip: string }[];
+  cautionMonths: { monthName: string; ganZhi: string; ganTenGod: string; score: number; tip: string }[];
+}
+
+export interface ProStrategicDossier {
+  threeYearRoadmap: ProThreeYearNode[];
+  quarterlyCalendar: ProQuarterWindow[];
+  wealthRiskMatrix: {
+    incomeEngine: string;
+    leakageRisk: string;
+    leveragePoint: string;
+    defenseFloor: string;
+  };
+  decisionProtocol: { step: string; system: string; rule: string }[];
+  divergenceArbitration: string;
+}
+
+export interface MasterSynthesisReport {
+  overallScore: number; // 0-100
+  overallGrade: "上上承運之局" | "中上蓄勢之局" | "動靜相參之局" | "潛龍築底之局";
+  archetypeTitle: string;
+  poeticCouplet: [string, string];
+  currentPhaseTag: "順風擴張期" | "結構突破期" | "穩健築底期" | "防禦蓄能期";
+  currentPhaseSummary: string;
+  currentDaYunBrief: string;
+  radarAxes: RadarAxisItem[];
+  chapters: MasterCommentaryChapter[];
+  coreStrengths: { title: string; detail: string; source: string }[];
+  riskGuardrails: { title: string; detail: string; source: string }[];
+  actionPlaybook: StrategicDomainAction[];
+  luckyElementsGuide: {
+    xiYong: ElementName[];
+    jiShen: ElementName[];
+    colors: string;
+    directions: string;
+    rhythmTip: string;
+  };
+  annualPanorama?: MasterAnnualPanorama;
+  proStrategicDossier?: ProStrategicDossier;
+  honestVerdict?: {
+    stanceLabel: string;
+    brightSide: string;
+    hardTruth: string;
+    decisiveConclusion: string;
+  };
+  plainTextBrief: string;
+}
+
+export interface MonthlyFortuneItem {
+  monthIndex: number; // 1..12 (Calendar Month 1..12)
+  year: number;
+  month: number;
+  monthLabel: string; // e.g. "1 月"
+  ganZhi: string;
+  tenGod: string;
+  zhiTenGod?: string;
+  element: ElementName;
+  score: number; // 0-100
+  level: "大吉衝刺" | "順風上揚" | "平穩積累" | "謹慎守成";
+  tag: string;
+  tip: string;
+  isClash: boolean;
+  structureTag?: string;
+  shenShaTags?: string[];
+  natalTriggers?: string[];
+  monthlyFlyingStar?: string;
+  personalMonthNum?: number;
+  domainScores?: MonthlyDomainScores;
+  doActions?: string[];
+  avoidActions?: string[];
+  luckyElementTip?: string;
+}
+
+export interface PersonalTopicReading {
+  key: "personality" | "career" | "wealth" | "love" | "health" | "social";
+  title: string;
+  subtitle: string;
+  score: number;
+  archetypeBadge: string;
+  summary: string;
+  pros?: string;
+  cons?: string;
+  verdict?: string;
+  deepParagraphs: string[];
+  actionTips: string[];
+  practicalScenario?: string;
+  redFlags?: string[];
+  idealMatchOrTrack: string;
+  citations: string[];
+}
+
+export interface GoldenDecadeItem {
+  ganZhi: string;
+  ageRange: string;
+  yearRange: string;
+  rating: "黃金爆發運" | "穩步攀升運" | "打底蓄能運" | "歷練防禦運";
+  score: number;
+  focus: string;
+  stageLabel?: string;
+  themeTitle?: string;
+  ganTenGod?: string;
+  zhiTenGod?: string;
+  firstFiveYears?: string;
+  lastFiveYears?: string;
+  natalTrigger?: string;
+  ziweiDecadal?: string;
+  peakYears?: string[];
+  caution?: string;
+}
+
+export interface PersonalDeepProfile {
+  personaTagline: string;
+  mbtiStyleMapping: string;
+  coreKeywords: string[];
+  topics: PersonalTopicReading[];
+  monthlyForecast: MonthlyFortuneItem[];
+  goldenDecades: GoldenDecadeItem[];
+  bestMonthsSummary: string;
+  cautionMonthsSummary: string;
+  practicalTopDo?: string[];
+  practicalTopDont?: string[];
+}
+
+export interface UnifiedAnalysisResponse {
+  meta: {
+    generatedAt: string;
+    targetYear: number;
+    engineVersion: string;
+    calendarConvertedFrom?: string;
+    unknownTimeNotice?: string;
+    integratedSkills: string[];
+  };
+  masterSynthesis: MasterSynthesisReport;
+  personalProfile: PersonalDeepProfile;
+  natalTarot: NatalTarotSummary;
+  bazi: BaziResult;
+  ziwei: ZiWeiResult;
+  natalChart: NatalChartResult;
+  humanDesign: HumanDesignResult;
+  nameology: NameologyResult;
+  dailyFortune: DailyXiaoLiuRen;
+  western: WesternAstroSnapshot;
+  qimen: QimenSnapshot;
+  fengShui?: FengShuiProfile;
+  numerology?: NumerologyProfile;
+  annualProfection?: HellenisticProfection;
+  vedicNakshatra?: VedicNakshatraInfo;
+  birthRune?: BirthRuneProfile;
+  crossVerification: {
+    overallResonanceScore: number;
+    strongSignalsCount: number;
+    divergentSignalsCount: number;
+    eastAvgScore?: number;
+    westAvgScore?: number;
+    eastWestSyncScore?: number;
+    eastWestDimSyncScore?: number;
+    algorithmVersion?: string;
+    precisionIndex?: number;
+    precisionNote?: string;
+    systemSummaries?: CrossSystemSummary[];
+    smartArbitration?: SmartArbitrationSummary;
+    consistencyAudit?: ConsistencyAuditSummary;
+    executiveSummary: string;
+    userLifeSynthesis?: {
+      coreEdge: string;
+      wealthAndCareerPlaybook: string;
+      loveAndSocialGuide: string;
+      annualRhythmAndWellness: string;
+      quickCheckpoints: string[];
+    };
+    dimensions: CrossVerificationItem[];
+  };
+}
+
+export type CompatibilityLensId = "all" | "romance" | "business";
+
+export interface CompatibilityDimensionScore {
+  id: "attraction" | "emotion" | "career" | "wealth" | "longevity";
+  label: string;
+  score: number;
+  summary: string;
+}
+
+export interface CompatibilityLensProfile {
+  id: CompatibilityLensId;
+  label: string;
+  score: number;
+  grade: "天作共振" | "互補佳緣" | "磨合可期" | "需多體諒";
+  roleTag: string;
+  headline: string;
+  narrative: string;
+  roleSplit: {
+    aRole: string;
+    bRole: string;
+    synergyFormula: string;
+  };
+  cards: {
+    title: string;
+    tone: "cinnabar" | "gold" | "jade" | "indigo";
+    body: string;
+  }[];
+  actionRules: string[];
+  highlights: string[];
+  cautions: string[];
+  summaryVerdict: string;
+  priorityDimensionIds: CompatibilityDimensionScore["id"][];
+  spotlightPalaces: string[];
+  spotlightPlanets: string[];
+}
+
+export interface CompatibilityResult {
+  score: number;
+  grade: "天作共振" | "互補佳緣" | "磨合可期" | "需多體諒";
+  personA: {
+    dayMaster: string;
+    element: ElementName;
+    xiYong: ElementName[];
+    topElement?: ElementName;
+    dayBranch?: string;
+    stemPersona?: string;
+  };
+  personB: {
+    dayMaster: string;
+    element: ElementName;
+    xiYong: ElementName[];
+    topElement?: ElementName;
+    dayBranch?: string;
+    stemPersona?: string;
+  };
+  highlights: string[];
+  cautions: string[];
+  elementComplementScore: number;
+  pillarHarmonyScore: number;
+  archetype?: {
+    title: string;
+    subtitle: string;
+    relationTag: string;
+    chemistryStory: string;
+  };
+  fiveDimensions?: CompatibilityDimensionScore[];
+  deepPlaybook?: {
+    romance: string;
+    business: string;
+    money: string;
+    conflictReset: string;
+    actionRules: string[];
+  };
+  lensProfiles?: Record<CompatibilityLensId, CompatibilityLensProfile>;
+  eastWestSynthesis?: {
+    alignmentLevel: "高度同頻" | "互補交錯" | "張力修煉";
+    eastScore: number;
+    westScore: number;
+    eastVerdict: string;
+    westVerdict: string;
+    convergence: string;
+    contradictionGrowth: string;
+  };
+  baziDetails?: {
+    dayGanRelation: string;
+    dayZhiRelation: string;
+    dayZhiDetail?: string;
+    aFeedsB: "補喜用" | "偏忌神" | "中性平穩";
+    bFeedsA: "補喜用" | "偏忌神" | "中性平穩";
+  };
+  ziweiMutualSiHua?: {
+    aMingStars: string;
+    bMingStars: string;
+    aToB: string[];
+    bToA: string[];
+    aToBEntries?: ZiWeiFlyingSiHuaEntry[];
+    bToAEntries?: ZiWeiFlyingSiHuaEntry[];
+    score: number;
+  };
+  westernSynastry?: {
+    aSunMoon: string;
+    bSunMoon: string;
+    aspects: {
+      planetA: string;
+      planetB: string;
+      planetAKey?: string;
+      planetBKey?: string;
+      type: string;
+      orb: number;
+      nature: "和諧" | "張力" | "融合";
+      domain?: "romance" | "business" | "both";
+      meaning: string;
+    }[];
+    score: number;
+    summary: string;
+  };
+  overallAdvice?: string;
+}

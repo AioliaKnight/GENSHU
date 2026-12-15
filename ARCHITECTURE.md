@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — GENSHU · 天機玄樞 系統與商業生態架構白皮書
 
-本文件為 **GENSHU · 天機玄樞**（品牌與視覺規範見 [`BRAND_CIS.md`](./BRAND_CIS.md)）之最新系統與產品架構總覽，對應現行 **6 層 19 卷 SSG 多路由架構（52 條建置路由）**、**57 個確定性推演引擎**、**55 座古典原典與實戰敘事資料庫（1,786.5 KB / 26,777 行）**、**83 項自動化回歸與分層邊界守衛測試**，以及本機隱私優先與商業化生態擴充藍圖。
+本文件為 **GENSHU · 天機玄樞**（品牌與視覺規範見 [`BRAND_CIS.md`](./BRAND_CIS.md)）之最新系統與產品架構總覽，對應現行 **6 層 19 卷 SSG 多路由架構**、純確定性十脈推演引擎群、離線古典原典與實戰敘事資料庫（即時模組數與字數以 [`src/lib/data/kbManifest.generated.ts`](./src/lib/data/kbManifest.generated.ts) 為唯一事實來源）、四套自動化回歸與分層邊界守衛測試，以及 Playwright 全路由瀏覽器煙霧驗證。
 
 ---
 
@@ -57,18 +57,19 @@ flowchart TB
 
 | 目錄／檔案 | 規模 | 職責與邊界規範（Test #66 強制執行） |
 | :--- | :--- | :--- |
-| `src/app/` | 19 SSG 頁 + 9 API + 系統頁（共 52 建置路由） | Next.js App Router 路由、動態 OG 圖、SEO Metadata、`sitemap.ts`、`robots.ts` |
-| `src/components/panels/` | 66 個面板與子元件（含 `astro/`、`bazi/`、`fengshui/`、`iching/`、`overview/`、`tarot/` 子目錄） | 各專館互動介面與工坊，全線透過 `next/dynamic(..., { ssr: false })` 按需分割載入；禁止匯入 `@/app/*` |
-| `src/components/common/` | 22 個共用元件 | `EditorialPrimitives`（`SongFolioHero` 等）、`BirthProfileForm`、`GlossaryModal`、`PaywallGate`、`PanelErrorBoundary`、`PricingModal` |
-| `src/components/layout/` | 4 個版面導覽元件 | `MobileBottomNav`（5 格嚴格互斥覆蓋 19 頁，Test #28）、`ArchivalBreadcrumb`、`PwaInstallBanner` |
-| `src/lib/engines/` | 57 個純確定性引擎（外加 `index.ts`） | 天文真太陽時、東西十脈、河洛理數、盧恩鑿刻輪廓與合體符（`bindruneEngine.ts`）、水晶手串、康熙命名、活盤貝葉斯／因果／節律引擎；禁止匯入 `components/` 或 `@/app/*` |
-| `src/lib/data/` | 55 座典籍與敘事 DB + 自動生成清單 + `index.ts`（共 57 檔，1,786.5 KB / 26,777 行） | 窮通寶鑑 120、三命通會 120、滴天髓、八字 56 神煞、紫微 36 古賦＋48 飛星四化、奇門 81 格、大六壬、周易 64 卦＋384 爻辭＋384 小象＋十翼、河洛理數、偉特 78 牌視覺與榮格原型、Erilaz 24 盧恩三次貝茲輪廓等；**嚴格純資料層，禁止匯入 `engines/`** |
-| `src/lib/utils/` | 2 個純工具模組 | `ganZhiCore.ts`（干支基礎換算）、`organicSvgStroke.ts`（`perfect-freehand` 流線向量筆觸） |
+| `src/app/` | 19 SSG 頁 + 10 API + 系統頁 | Next.js App Router 路由、動態 OG 圖、SEO Metadata、`sitemap.ts`、`robots.ts` |
+| `src/components/panels/` | 模組化專館面板與子目錄（`astro/`、`bazi/`、`compat/`、`fengshui/`、`hd/`、`iching/`、`kabbalah/`、`naming/`、`overview/`、`qimen/`、`tarot/`、`timing/`、`ziwei/`） | 各專館互動介面與工坊，全線透過 `next/dynamic(..., { ssr: false })` 按需分割載入；禁止匯入 `@/app/*` |
+| `src/components/common/` | 共用元件與子目錄（含 `glossary/`、`birth-profile/`） | `EditorialPrimitives`（`SongFolioHero` 等）、`BirthProfileForm`、`GlossaryModal`、`PaywallGate`、`PanelErrorBoundary`、`PricingModal` |
+| `src/components/layout/` | 版面導覽元件 | `MobileBottomNav`（5 格嚴格互斥覆蓋 19 頁，Test #28）、`ArchivalBreadcrumb`、`PwaInstallBanner` |
+| `src/lib/types/` | 5 個領域型別模組 + `src/lib/types.ts` Barrel | `core.ts`、`eastern.ts`、`western.ts`、`tarotRunes.ts`、`synthesis.ts`；外部維持統一從 `@/lib/types` 匯入 |
+| `src/lib/engines/` | 純確定性引擎群（含 `index.ts`） | 天文真太陽時、東西十脈、河洛理數、盧恩鑿刻輪廓與合體符（`bindruneEngine.ts`）、水晶手串、康熙命名、活盤貝葉斯／因果／節律引擎；禁止匯入 `components/` 或 `@/app/*` |
+| `src/lib/data/` | 離線典籍與敘事 DB + 自動生成清單 + `index.ts`（即時規模見 `kbManifest.generated.ts`） | 窮通寶鑑 120、三命通會 120、滴天髓、八字 56 神煞、紫微 36 古賦＋48 飛星四化、奇門 81 格、大六壬、周易 64 卦＋384 爻辭＋384 小象＋十翼、河洛理數、偉特 78 牌視覺與榮格原型、Erilaz 24 盧恩三次貝茲輪廓等；**嚴格純資料層，禁止匯入 `engines/`** |
+| `src/lib/utils/` | 純工具模組 | `ganZhiCore.ts`（干支基礎換算）、`organicSvgStroke.ts`（`perfect-freehand` 流線向量筆觸） |
 | `src/lib/mcp/` | MCP 2026 協議層 | JSON-RPC 2.0 規格宣告與執行器（`/api/mcp`） |
 | `public/` | 品牌套件 + 78 塔羅圖 + Erilaz 字型 + PWA | `brand/`、`tarot/`、`fonts/Erilaz-Regular.woff2`（含 `Erilaz-OFL.txt`）、`sw.js`、`manifest.webmanifest` |
-| `scripts/` | 稽核腳本 + 4 套模組化測試（83 項） | `sync-knowledge-db.mjs`（KB 稽核與週期同步）、`test-engines.mjs` Orchestrator、`tests/01–04` |
-| `skills/` | 2 套專案工作流 Skill | `skills/mingli-unified/SKILL.md`（十脈核心規範）、`skills/svg-craft/SKILL.md`（流線 SVG 繪製規範） |
-| `docs/` | 4 份深度架構與商業文件 | 完整商業藍圖與募資計畫（`BUSINESS_BLUEPRINT.md`）、計算玄學架構、現代玄學數學理論、全平台登入／金流／App 演進規劃 |
+| `scripts/` | 稽核腳本 + 4 套模組化測試 + Playwright 煙霧實測 | `sync-knowledge-db.mjs`（KB 稽核與週期同步）、`test-engines.mjs` Orchestrator、`tests/01–04`、`smoke-e2e.mjs`（20 路由跨裝置／雙主題實測） |
+| `skills/` | 專案工作流 Skill | `skills/mingli-unified/SKILL.md`（十脈核心規範）、`skills/svg-craft/SKILL.md`（流線 SVG 繪製規範） |
+| `docs/` | 深度架構、AI 開發圖譜與商業文件 | AI 開發者導覽（`AI_DEVELOPER_GUIDE.md`）、完整商業藍圖與募資計畫（`BUSINESS_BLUEPRINT.md`）、計算玄學架構、現代玄學數學理論、全平台登入／金流／App 演進規劃 |
 
 ### 嚴格單向依賴規則（Test #66 零違規守衛）
 ```text
@@ -94,7 +95,7 @@ src/lib/data/  ──(純資料，零反向依賴)──▶  src/lib/utils/  ─
 
 ---
 
-## 4. REST & MCP API 契約總覽（`src/app/api/` · 共 9 支）
+## 4. REST & MCP API 契約總覽（`src/app/api/` · 共 10 支）
 
 全線 API 均通過 `src/lib/apiGuard.ts` 統一限流與參數驗證（無效請求回傳 `400`），且任何對外請求皆強制 `AbortSignal.timeout(...)`：
 
@@ -107,6 +108,7 @@ src/lib/data/  ──(純資料，零反向依賴)──▶  src/lib/utils/  ─
 | `/api/compat-timing` | `POST` | 東西三脈雙人合盤（八字 × 紫微四化互飛 × 西洋比較盤）與個人化擇吉 |
 | `/api/push/subscribe` | `POST` | 活盤每日 15 秒微校準推播訂閱端點 |
 | `/api/mcp` | `GET/POST` | MCP `2026-07-28` JSON-RPC 2.0 開發者與 AI 生態標準端點 |
+| `/api/mcp-export` | `POST` | 結構化 Markdown / JSON 命盤匯出端點（供外部 AI 助理直接消費） |
 | `/api/health` | `GET` | 系統健康檢查（回報品牌識別、典籍模組數、快取與 MCP 狀態） |
 | `/api/checkout` | `POST` | Free / Pro / Master 訂閱結帳骨架（Stripe / 綠界 / Binance Pay） |
 
@@ -114,23 +116,25 @@ src/lib/data/  ──(純資料，零反向依賴)──▶  src/lib/utils/  ─
 
 ## 5. 品質驗證與 CI/CD 閘門（GitHub Actions · Node 24）
 
-每次變更與推送前必跑 `npm run verify && npm run build`：
+每次變更與推送前必跑 `npm run verify && npm run build`（UI／路由變更加跑 `npm run test:e2e`）；即時測試總數以 `npm run verify` 執行結果與 `kbManifest.generated.ts` 為準：
 
-| 測試套件 | 測試數 | 驗證重點 |
+| 測試套件 | 定位 | 驗證重點 |
 | :--- | :---: | :--- |
-| `npm run kb:audit` | 55 DBs | 稽核 55 座離線古典與實戰敘事資料庫檔案與原典條目計數（窮通 120、三命 120、神煞 56、紫微 36+48、奇門 81、周易 64+384、塔羅 78 等） |
-| `01-classic-engines.mjs` | 37 項 | 真太陽時、八字、紫微、NASA 星盤、人類圖、康熙姓名、塔羅、盧恩、六爻、十脈交叉驗證、合盤校準、卡巴拉、易經梅花、河洛理數 12 流月 |
-| `02-living-chart.mjs` | 13 項 | 計算玄學 6D 活盤、貝葉斯校準、節律擬合、反事實沙盤、每日微校準、連續時間動態、命理本體活盤與 JSON 校驗備份 |
-| `03-api-and-routes.mjs` | 8 項 | 商業報告匯出、5 格導覽互斥、404/錯誤邊界、Client Bundle 解耦、LRU 快取、API 限流驗證、19 條 SSG SEO 路由 |
-| `04-editorial-guards.mjs` | 11 項 | 零宿命恐嚇／零開發字樣外洩、CIS 色彩純淨度、零 Emoji 規範、**Test #66 零跨層架構違規**、384 小象與十翼、24 盧恩 Erilaz 三次貝茲輪廓與 `Isa` 濾鏡安全 |
-| `npm run typecheck` + `npm run build` | 52 路由 | TypeScript `strict: true` 零錯誤 + Next.js 16.5 Turbopack 完整建置驗證 |
+| `npm run kb:audit` | 離線典籍稽核 | 稽核全部離線古典與實戰敘事資料庫檔案與原典條目計數（窮通 120、三命 120、神煞 56、紫微 36+48、奇門 81、周易 64+384、塔羅 78 等） |
+| `01-classic-engines.mjs` | 傳統十脈與合盤 | 真太陽時、八字、紫微、NASA 星盤、人類圖、康熙姓名、塔羅、盧恩、六爻、十脈交叉驗證、合盤校準、卡巴拉、易經梅花、河洛理數 12 流月、評分防膨脹校準 |
+| `02-living-chart.mjs` | 計算玄學活盤 | 計算玄學 6D 活盤、貝葉斯校準、節律擬合、反事實沙盤、每日微校準、連續時間動態、命理本體活盤與 JSON 校驗備份 |
+| `03-api-and-routes.mjs` | API 與路由邊界 | 商業報告匯出、5 格導覽互斥、404/錯誤邊界、Client Bundle 解耦、LRU 快取、API 限流驗證、19 條 SSG SEO 路由 |
+| `04-editorial-guards.mjs` | CIS 與架構守衛 | 零宿命恐嚇／零開發字樣外洩、CIS 色彩純淨度、零 Emoji 規範、**Test #66 零跨層架構違規**、384 小象與十翼、24 盧恩 Erilaz 輪廓、內嵌腳本語法與文件去漂移守衛 |
+| `npm run typecheck` + `npm run build` | 型別與建置 | TypeScript `strict: true` 零錯誤 + Next.js 16.5 Turbopack 完整靜態與動態路由建置驗證 |
+| `npm run test:e2e` | Playwright 實測 | 20 條正式路由 × Desktop/Mobile × Yang/Yin 雙主題實機瀏覽器驗證（零 console/page error、零 Hydration 警告、零水平溢位） |
 
 ---
 
 ## 6. 演進路線圖（Engineering Roadmap）
 
 - [x] **Milestone 1–2（已完成）**：6 層 19 頁 SSG 多路由 SEO 架構、無 LLM 純確定性十脈核心、`apiGuard` 全站 API 防護。
-- [x] **Milestone 2.3（已完成，v9.52–v9.64）**：CIS v6.0 商業藍圖與募資簡報定版；新增人類圖流日／合圖、紫微十二流月與正統小限、玄空八宅宅盤、卡巴拉 72 聖名、K 線 MA 量化訊號與 AI/MCP 匯出；康熙 1,699 字庫與繁簡偵測；全系統評分校準、立春生肖與繁體化修復、跨頁面動態日期與擇吉深度黃曆連動；新增 `palaceAndTransitNarrativeDB.ts` 實現全站反套版敘事（55 座 DB / 57 引擎 / 83 項測試）。
-- [x] **Milestone 2.2（已完成，v9.26–v9.51）**：易經×六爻×梅花×河洛理數（384 爻辭＋384 小象＋完整十翼）融合專館；乾淨分層架構重構（Test #66 零違規）；24 盧恩 `Erilaz`（SIL OFL 1.1）三次貝茲雕刻輪廓＋自託管字型＋`perfect-freehand` 流線 Bindrune＋Sowilo `ᛋ` 考據定版；全站面向使用者文案去工程行話清理；CI 升級 Node 24 與 69/69 測試全綠。
-- [ ] **Milestone 2.5（詳見 [`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`](./docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)）**：導入認證會員登入（Google / Apple ID）、統一 `user_entitlements` 權益帳本、雙軌金流 Webhook 與巨型前端面板模組化拆瘦。
+- [x] **Milestone 2.3（已完成，v9.52–v9.64）**：CIS v6.0 商業藍圖與募資簡報定版；新增人類圖流日／合圖、紫微十二流月與正統小限、玄空八宅宅盤、卡巴拉 72 聖名、K 線 MA 量化訊號與 AI/MCP 匯出；康熙 1,699 字庫與繁簡偵測；全系統評分校準、立春生肖與繁體化修復、跨頁面動態日期與擇吉深度黃曆連動；新增 `palaceAndTransitNarrativeDB.ts` 實現全站反套版敘事。
+- [x] **Milestone 2.4（已完成，v9.65）**：AI 全權接手友善化重構——`src/lib/types.ts` 依領域拆分為 5 個模組（`core`/`eastern`/`western`/`tarotRunes`/`synthesis`）並保留 Barrel；5 個 2,000+ 行超大型 UI 面板（`TarotPanel`、`FengShuiLuopan`、`BaziPanel`、`GlossaryModal`、`BirthProfileForm`）拆解為 20 個高內聚子模組；新增 `npm run test:e2e`（Playwright 20 路由 × Desktop/Mobile × Yang/Yin 煙霧實測）並修復 `layout.tsx` 內嵌防拷貝腳本語法錯誤；建立文件防漂移與內嵌腳本語法守衛測試。
+- [x] **Milestone 2.2（已完成，v9.26–v9.51）**：易經×六爻×梅花×河洛理數（384 爻辭＋384 小象＋完整十翼）融合專館；乾淨分層架構重構（Test #66 零違規）；24 盧恩 `Erilaz`（SIL OFL 1.1）三次貝茲雕刻輪廓＋自託管字型＋`perfect-freehand` 流線 Bindrune＋Sowilo `ᛋ` 考據定版；全站面向使用者文案去工程行話清理；CI 升級 Node 24。
+- [ ] **Milestone 2.5（詳見 [`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`](./docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)）**：導入認證會員登入（Google / Apple ID）、統一 `user_entitlements` 權益帳本與雙軌金流 Webhook。
 - [ ] **Milestone 3–4（商業擴充）**：認證命理導師媒合網、造物工坊實體電商結帳與 `CuratedPartnerSlot` IP 聯名原生策展橫幅。

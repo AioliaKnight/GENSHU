@@ -573,4 +573,47 @@ export async function run(ctx) {
       assert.equal(devJargonRe.test(src), false, `${modFile} must not expose internal versions or library jargon`);
     }
   });
+
+  // Test #70: AI-Readiness, Modular Types Barrel, Inline Script Syntax & Doc-Drift Guard (v9.65)
+  await test("70. AI-Readiness: Modular Types Barrel, Inline Layout Script Syntax & Zero Doc-Drift Guard", () => {
+    // 1. Verify src/lib/types.ts stays a lightweight barrel re-exporting all 5 domain modules
+    const typesBarrel = fs.readFileSync(path.join(process.cwd(), "src/lib/types.ts"), "utf8");
+    assert.ok(typesBarrel.split("\n").length <= 60, "src/lib/types.ts must remain a lightweight barrel facade (<= 60 lines)");
+    for (const domain of ["core", "eastern", "western", "tarotRunes", "synthesis"]) {
+      assert.ok(
+        fs.existsSync(path.join(process.cwd(), `src/lib/types/${domain}.ts`)),
+        `src/lib/types/${domain}.ts must exist`,
+      );
+      assert.ok(typesBarrel.includes(`./types/${domain}`), `src/lib/types.ts must re-export ./types/${domain}`);
+    }
+
+    // 2. Verify Playwright E2E smoke test script & npm script exist
+    assert.ok(fs.existsSync(path.join(process.cwd(), "scripts/smoke-e2e.mjs")), "scripts/smoke-e2e.mjs must exist");
+    const pkg = JSON.parse(fs.readFileSync(path.join(process.cwd(), "package.json"), "utf8"));
+    assert.ok(pkg.scripts && pkg.scripts["test:e2e"], "package.json must define test:e2e script");
+
+    // 3. Parse inline <script> strings in src/app/layout.tsx to guarantee zero JS syntax errors at runtime
+    const layoutSrc = fs.readFileSync(path.join(process.cwd(), "src/app/layout.tsx"), "utf8");
+    for (const constName of ["PWA_BOOT_GUARD", "ANTI_COPY_GUARD"]) {
+      const m = layoutSrc.match(new RegExp(`const ${constName} = \`([\\s\\S]*?)\`;`));
+      assert.ok(m && m[1], `layout.tsx must define inline script constant ${constName}`);
+      // Evaluate template-literal unescaping semantics and verify JS syntax parses cleanly
+      const scriptBody = m[1].replace(/\\"/g, '"').replace(/\\'/g, "'");
+      assert.doesNotThrow(() => new Function(scriptBody), `${constName} in layout.tsx must be valid JS syntax`);
+    }
+
+    // 4. Prevent stale legacy count drift in AI/developer contract docs
+    const staleDocCountRe = /\b(54 DBs|48 engines|69 tests|69\/69|83\/83|52-route|52 條建置路由|52 建置路由)\b/;
+    for (const docFile of [
+      "AGENTS.md",
+      "README.md",
+      "ARCHITECTURE.md",
+      "CONTRIBUTING.md",
+      "docs/AI_DEVELOPER_GUIDE.md",
+    ]) {
+      const docSrc = fs.readFileSync(path.join(process.cwd(), docFile), "utf8");
+      const match = docSrc.match(staleDocCountRe);
+      assert.equal(match, null, `${docFile} contains stale hardcoded count (${match?.[0]}); defer to kbManifest.generated.ts / npm run verify`);
+    }
+  });
 }

@@ -11,10 +11,11 @@
 每次提交或開啟 PR 前，必須在本機確認以下指令 **零錯誤通過**：
 
 ```bash
-npm run verify   # 1) kb:audit（55 座典籍與實戰敘事庫完整性稽核）
-                 # 2) test:engines（83/83 跨四套模組化回歸與邊界守衛測試）
+npm run verify   # 1) kb:audit（離線典籍與敘事庫完整性稽核；即時數值見 kbManifest.generated.ts）
+                 # 2) test:engines（跨四套模組化回歸、分層邊界與文件防漂移守衛測試）
                  # 3) tsc --noEmit（嚴格型別檢查）
 npm run build    # Next.js 正式環境編譯與路由打包驗證
+npm run test:e2e # Playwright 20 條正式路由跨裝置（Desktop/Mobile）與雙主題（Yang/Yin）煙霧實測
 ```
 
 ## 3. Git 分支與 Commit 規範
