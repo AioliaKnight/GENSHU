@@ -5,6 +5,7 @@ import type { ZiWeiPalaceView, ZiWeiResult } from "@/lib/types";
 import { TermExplain } from "@/components/common/TermExplain";
 import { ZIWEI_STAR_PLAIN } from "@/lib/plainGuides";
 import { ZIWEI_PALACES_DB, ZIWEI_STARS_DB } from "@/lib/data/ziweiStarsDB";
+import { synthesizePalaceAdjectiveAndGods } from "@/lib/data/ziweiAdjectiveStarsDB";
 import { computeZiWeiFlyingSiHua } from "@/lib/data/ziweiSiHuaFeiXingDB";
 import {
   explainBrightnessPlain,
@@ -20,6 +21,8 @@ import {
   CLOCKWISE_SINGLE,
   PALACE_MEANING,
   SIHUA_BADGE,
+  getAdjectivePillClass,
+  getAdjectiveToneTextClass,
   normalizePalaceKey,
   shortPalaceLabel,
 } from "./ziweiHelpers";
@@ -77,7 +80,17 @@ export function ZiWeiPalaceInspector({
       ),
     [ziwei.palaces, activePalace.name, activePalace.heavenlyStem]
   );
-  const activeAdjInfo = inspectedAdjStar ? ZIWEI_STARS_DB[inspectedAdjStar] : null;
+  const activeAdjGods = useMemo(
+    () => synthesizePalaceAdjectiveAndGods(activePalace, ziwei.palaces),
+    [activePalace, ziwei.palaces]
+  );
+  const activeAdjDetail = useMemo(
+    () =>
+      inspectedAdjStar
+        ? activeAdjGods.stars.find((s) => s.entry.name === inspectedAdjStar) || null
+        : null,
+    [inspectedAdjStar, activeAdjGods.stars]
+  );
 
   const verdictToneCls =
     activeSynthesis.tone === "jade"
@@ -101,16 +114,27 @@ export function ZiWeiPalaceInspector({
             {activePalace.isBodyPalace && (
               <span className="text-[10px] px-1.5 py-0.5 rounded seal-stamp font-bold">身宮</span>
             )}
+            {activePalace.isOriginalPalace && (
+              <span className="text-[10px] px-1.5 py-0.5 rounded pill-gold font-bold" title="北派四化源頭宮位">
+                來因宮
+              </span>
+            )}
             <span className={`tag-slip font-bold text-[10px] ${verdictToneCls}`}>
               {activeSynthesis.headline}
             </span>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] text-[var(--text-muted)] mt-1">
+          <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] text-[var(--text-muted)] mt-1 tabular-nums">
             <span>{activePalace.decadalRange[0]}–{activePalace.decadalRange[1]}歲大限</span>
             <span>·</span>
             <span className="tone-gold font-semibold">
               大限{activeDecadalRole} / 流年{activeYearlyRole}
             </span>
+            {activePalace.smallLimitAges && activePalace.smallLimitAges.length > 0 && (
+              <>
+                <span>·</span>
+                <span>小限 {activePalace.smallLimitAges.slice(0, 5).join("/")}歲</span>
+              </>
+            )}
           </div>
           <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
             主掌：{ZIWEI_PALACES_DB[normalizePalaceKey(activePalace.name)]?.domain || PALACE_MEANING[normalizePalaceKey(activePalace.name)]}
@@ -305,48 +329,76 @@ export function ZiWeiPalaceInspector({
             </div>
           )}
 
-          {activeSynthesis.nativeAdjectives.length > 0 && (
-            <div className="space-y-1.5 pt-0.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] text-[var(--text-muted)] font-semibold">
-                  本宮雜曜（點擊任一星看白話說明）：
+          {/* Rich Adjective Stars + 12-Gods Breakdown */}
+          {activeAdjGods.stars.length > 0 && (
+            <div className="space-y-2 pt-1 border-t border-[var(--border-subtle)]/60">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <span className="text-[10.5px] text-[var(--text-main)] font-bold">
+                  本宮雜曜（{activeAdjGods.stars.length} 顆 · 點擊任一星看本宮專屬解讀）
                 </span>
-                {activeSynthesis.nativeAdjectives.length > 1 && (
+                {activeAdjGods.stars.length > 1 && (
                   <button
                     type="button"
                     onClick={onToggleShowAllAdjectives}
                     className="text-[10px] tone-indigo font-bold hover:underline cursor-pointer"
                   >
-                    {showAllAdjectives ? "收合列表 ▴" : "展開全部 ▾"}
+                    {showAllAdjectives ? "收合全部 ▴" : "展開全部詳解 ▾"}
                   </button>
                 )}
               </div>
-              <div className="flex flex-wrap gap-1">
-                {activeSynthesis.nativeAdjectives.map((a) => {
-                  const isPicked = inspectedAdjStar === a.name;
+
+              <p className="text-[11px] leading-[1.7] text-[var(--text-secondary)] surface-card rounded-lg px-2.5 py-1.5 border border-[var(--border-subtle)]/60">
+                {activeAdjGods.richNarrative}
+              </p>
+
+              {activeAdjGods.matchedCombos.length > 0 && (
+                <div className="space-y-1">
+                  {activeAdjGods.matchedCombos.map((cb) => (
+                    <div
+                      key={cb.id}
+                      className="rounded-lg px-2.5 py-1.5 surface-card border-l-2 border-[var(--accent-gold)] text-[10.5px] leading-relaxed"
+                    >
+                      <strong className={getAdjectiveToneTextClass(cb.tone)}>
+                        ✦ 雜曜聯動・{cb.name}：
+                      </strong>
+                      <span className="text-[var(--text-main)]/92">{cb.summary}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className="flex flex-wrap gap-1.5">
+                {activeAdjGods.stars.map(({ entry }) => {
+                  const isPicked = inspectedAdjStar === entry.name;
                   return (
                     <button
-                      key={a.name}
+                      key={entry.name}
                       type="button"
-                      onClick={() => onInspectAdjStar(isPicked ? null : a.name)}
-                      className={`text-[10px] px-2 py-0.5 rounded-full font-semibold cursor-pointer transition-all border ${
+                      onClick={() => onInspectAdjStar(isPicked ? null : entry.name)}
+                      className={`text-[10.5px] px-2 py-0.5 rounded-full font-semibold cursor-pointer transition-all border inline-flex items-center gap-1 ${
                         isPicked
                           ? "btn-imperial border-transparent"
-                          : "surface-card border-[var(--border-subtle)] text-[var(--text-main)] hover:border-[var(--accent-gold)]"
+                          : `surface-card border-[var(--border-subtle)] hover:border-[var(--accent-gold)] ${getAdjectiveToneTextClass(entry.tone)}`
                       }`}
                     >
-                      {a.name}
+                      <span>{entry.name}</span>
+                      <span className="text-[9.5px] opacity-75">· {entry.shortTag}</span>
                     </button>
                   );
                 })}
               </div>
 
-              {activeAdjInfo && !showAllAdjectives && (
-                <div className="rounded-lg px-2.5 py-2 surface-card border border-[var(--accent-gold)]/45 text-[11px] leading-relaxed space-y-0.5 animate-scroll-reveal">
-                  <div className="flex items-center justify-between gap-2">
-                    <strong className="tone-cinnabar">
-                      {activeAdjInfo.name} · {activeAdjInfo.huaQi}
-                    </strong>
+              {activeAdjDetail && !showAllAdjectives && (
+                <div className="rounded-lg px-3 py-2.5 surface-card border border-[var(--accent-gold)]/45 text-[11px] leading-relaxed space-y-1 animate-scroll-reveal">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div className="flex items-center gap-1.5">
+                      <strong className={getAdjectiveToneTextClass(activeAdjDetail.entry.tone)}>
+                        {activeAdjDetail.entry.name}
+                      </strong>
+                      <span className={`tag-slip text-[9.5px] font-bold ${getAdjectivePillClass(activeAdjDetail.entry.tone)}`}>
+                        {activeAdjDetail.entry.category} · {activeAdjDetail.entry.shortTag}
+                      </span>
+                    </div>
                     <button
                       type="button"
                       onClick={() => onInspectAdjStar(null)}
@@ -355,33 +407,77 @@ export function ZiWeiPalaceInspector({
                       ✕
                     </button>
                   </div>
-                  <p className="text-[var(--text-main)]/92">{activeAdjInfo.mingTrait}</p>
-                  <p className="text-[10.5px] text-[var(--text-muted)]">{activeAdjInfo.siHuaNote}</p>
+                  <p className="text-[var(--text-main)]/95">
+                    <strong>落入{activeAdjGods.palaceKey}解讀：</strong>
+                    {activeAdjDetail.contextualReading}
+                  </p>
+                  <p className="text-[10.5px] text-[var(--text-muted)]">
+                    <strong>古法原義：</strong>
+                    {activeAdjDetail.entry.classicalEssence}
+                  </p>
+                  <p className="text-[10.5px] tone-jade">
+                    <strong>▸ 實戰建議：</strong>
+                    {activeAdjDetail.entry.actionTip}
+                  </p>
                 </div>
               )}
 
               {showAllAdjectives && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-0.5">
-                  {activeSynthesis.nativeAdjectives.map((a) => {
-                    const info = ZIWEI_STARS_DB[a.name];
-                    if (!info) return null;
-                    return (
-                      <div
-                        key={a.name}
-                        className="text-[10.5px] surface-card rounded-lg px-2.5 py-1.5 border border-[var(--border-subtle)]/70 leading-relaxed space-y-0.5"
-                      >
-                        <div className="font-bold text-[var(--text-main)]">
-                          {info.name}
-                          <span className="text-[10.5px] font-normal text-[var(--text-muted)] ml-1">
-                            {info.huaQi.split("・")[0]}
-                          </span>
-                        </div>
-                        <p className="text-[var(--text-muted)]">{info.mingTrait}</p>
+                <div className="grid grid-cols-1 gap-1.5 pt-0.5">
+                  {activeAdjGods.stars.map(({ entry, contextualReading }) => (
+                    <div
+                      key={entry.name}
+                      className="text-[10.5px] surface-card rounded-lg px-2.5 py-2 border border-[var(--border-subtle)]/70 leading-relaxed space-y-0.5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <strong className={getAdjectiveToneTextClass(entry.tone)}>
+                          {entry.name}（{entry.shortTag}）
+                        </strong>
+                        <span className="text-[9.5px] text-[var(--text-muted)]">{entry.category}</span>
                       </div>
-                    );
-                  })}
+                      <p className="text-[var(--text-main)]/92">{contextualReading}</p>
+                      <p className="text-[10px] text-[var(--text-muted)]">▸ {entry.actionTip}</p>
+                    </div>
+                  ))}
                 </div>
               )}
+            </div>
+          )}
+
+          {/* Four 12-Gods Energy Strip (長生 / 博士 / 將前 / 歲前十二神) */}
+          {(activeAdjGods.gods.changsheng ||
+            activeAdjGods.gods.boshi ||
+            activeAdjGods.gods.jiangqian ||
+            activeAdjGods.gods.suiqian) && (
+            <div className="pt-1.5 border-t border-[var(--border-subtle)]/60 space-y-1.5">
+              <span className="text-[10px] font-bold text-[var(--text-muted)]">
+                本宮四組十二神煞氣機（長生 · 博士 · 將前 · 歲前）
+              </span>
+              <div className="grid grid-cols-2 gap-1.5">
+                {[
+                  activeAdjGods.gods.changsheng,
+                  activeAdjGods.gods.boshi,
+                  activeAdjGods.gods.jiangqian,
+                  activeAdjGods.gods.suiqian,
+                ]
+                  .filter((g): g is NonNullable<typeof g> => Boolean(g))
+                  .map((g) => (
+                    <div
+                      key={`${g.group}-${g.name}`}
+                      className="surface-card rounded-lg px-2 py-1.5 border border-[var(--border-subtle)]/70 space-y-0.5"
+                    >
+                      <div className="flex items-center justify-between gap-1 text-[10px]">
+                        <span className="text-[var(--text-muted)]">{g.group.replace("十二神", "")}</span>
+                        <strong className={getAdjectiveToneTextClass(g.tone)}>
+                          {g.name} · {g.shortTag}
+                        </strong>
+                      </div>
+                      <p className="text-[10px] leading-snug text-[var(--text-secondary)]">
+                        {g.plainMeaning}
+                      </p>
+                    </div>
+                  ))}
+              </div>
             </div>
           )}
         </div>

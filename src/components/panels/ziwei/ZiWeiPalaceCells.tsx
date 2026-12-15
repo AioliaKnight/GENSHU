@@ -3,13 +3,22 @@
 import React from "react";
 import type { ZiWeiPalaceView } from "@/lib/types";
 import {
+  getZiWeiAdjectiveMeta,
+} from "@/lib/data/ziweiAdjectiveStarsDB";
+import {
   BENEFIC_MINOR_SET,
   MALEFIC_MINOR_SET,
   SIHUA_BADGE,
+  getAdjectivePillClass,
+  getAdjectiveToneTextClass,
   getOverlayRole,
+  isAdjectiveHighlighted,
+  matchesStarHighlight,
   normalizePalaceKey,
   shortPalaceLabel,
+  type GridDensityMode,
   type LayerMode,
+  type StarHighlightFilter,
 } from "./ziweiHelpers";
 
 export interface ZiWeiGridCellProps {
@@ -21,8 +30,9 @@ export interface ZiWeiGridCellProps {
   decadalMingIdx: number;
   yearlyMingIdx: number;
   layerMode: LayerMode;
+  densityMode: GridDensityMode;
+  highlightFilter: StarHighlightFilter;
   yearlyMutagenMap: Map<string, "祿" | "權" | "科" | "忌">;
-  showAdjectivesOnGrid: boolean;
   onSelect: (index: number) => void;
 }
 
@@ -35,8 +45,9 @@ export function ZiWeiGridCell({
   decadalMingIdx,
   yearlyMingIdx,
   layerMode,
+  densityMode,
+  highlightFilter,
   yearlyMutagenMap,
-  showAdjectivesOnGrid,
   onSelect,
 }: ZiWeiGridCellProps) {
   const isSelected = p.index === activeIdx;
@@ -45,20 +56,27 @@ export function ZiWeiGridCell({
   const isYearly = p.index === yearlyMingIdx;
   const isDecadal = p.index === decadalMingIdx;
   const overlay = getOverlayRole(layerMode, p.index, decadalMingIdx, yearlyMingIdx);
+  const filterMatched = matchesStarHighlight(p, highlightFilter);
+  const isDimmedByFilter = highlightFilter !== "all" && !filterMatched && !isSelected;
+  const isEmphasizedByFilter = highlightFilter !== "all" && filterMatched && !isSelected;
+
+  const adjLimit = densityMode === "full" ? p.adjectiveStars.length : 5;
 
   return (
     <button
       type="button"
       onClick={() => onSelect(p.index)}
-      className={`relative min-w-0 overflow-hidden text-left rounded-lg sm:rounded-xl p-1 sm:p-2 xl:p-2.5 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[100px] sm:min-h-[124px] xl:min-h-[132px] border focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-gold)] active:scale-[0.98] ${
+      className={`relative min-w-0 overflow-hidden text-left rounded-lg sm:rounded-xl p-1 sm:p-2 xl:p-2.5 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[106px] sm:min-h-[136px] xl:min-h-[146px] border focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-gold)] active:scale-[0.98] ${
         isSelected
           ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)] palace-active-glow z-10"
+          : isEmphasizedByFilter
+          ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)] ring-1 ring-[var(--accent-brand)]/35"
           : isOpp
           ? "bg-[var(--accent-gold-bg)] border-[var(--accent-gold)]/90 border-dashed"
           : isTrine
           ? "bg-[var(--accent-cyan-bg)] border-[var(--accent-cyan)]/75"
           : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/65"
-      }`}
+      } ${isDimmedByFilter ? "opacity-50" : "opacity-100"}`}
     >
       {/* Top Section: Major & Minor Stars */}
       <div className="space-y-0.5 sm:space-y-1 min-w-0">
@@ -163,27 +181,52 @@ export function ZiWeiGridCell({
           </div>
         )}
 
-        {/* Optional Adjective Stars Overlay on 4x4 Grid */}
-        {showAdjectivesOnGrid && p.adjectiveStars.length > 0 && (
-          <div className="hidden sm:flex flex-wrap gap-x-1 gap-y-0 leading-tight pt-0.5 border-t border-[var(--border-subtle)]/45">
-            {p.adjectiveStars.slice(0, 4).map((adj) => (
-              <span key={adj} className="text-[10px] text-[var(--text-muted)] opacity-85">
-                {adj}
-              </span>
-            ))}
-            {p.adjectiveStars.length > 4 && (
-              <span className="text-[10px] text-[var(--text-muted)] opacity-65">
-                +{p.adjectiveStars.length - 4}
+        {/* Color-Coded Adjective Stars (雜曜) on 4x4 Grid — visible in standard & full modes */}
+        {densityMode !== "compact" && p.adjectiveStars.length > 0 && (
+          <div className="flex flex-wrap gap-x-1 gap-y-[1px] leading-tight pt-0.5 border-t border-[var(--border-subtle)]/45">
+            {p.adjectiveStars.slice(0, adjLimit).map((adj, idx) => {
+              const meta = getZiWeiAdjectiveMeta(adj);
+              const hit = isAdjectiveHighlighted(adj, highlightFilter);
+              const toneCls = hit
+                ? `${getAdjectivePillClass(meta.tone)} px-1 rounded font-bold`
+                : meta.category === "煞耗空曜"
+                ? "text-[var(--text-muted)] opacity-85"
+                : `${getAdjectiveToneTextClass(meta.tone)} font-medium`;
+              return (
+                <span
+                  key={adj}
+                  className={`text-[9px] sm:text-[10px] ${toneCls} ${
+                    idx >= 2 && !hit && densityMode !== "full" ? "hidden sm:inline" : "inline"
+                  }`}
+                  title={`${meta.name}（${meta.category}・${meta.shortTag}）`}
+                >
+                  {adj}
+                </span>
+              );
+            })}
+            {p.adjectiveStars.length > adjLimit && (
+              <span className="hidden sm:inline text-[9.5px] text-[var(--text-muted)] opacity-70">
+                +{p.adjectiveStars.length - adjLimit}
               </span>
             )}
           </div>
         )}
       </div>
 
-      {/* Bottom Section: Age Range, Overlay Badge, Palace Name & Stem-Branch */}
+      {/* Bottom Section: 12-Gods Strip (Full Mode), Age Range, Overlay Badge, Palace Name & Stem-Branch */}
       <div className="pt-1 sm:pt-1.5 mt-1 sm:mt-1.5 border-t border-[var(--border-subtle)]/80 space-y-0.5">
+        {densityMode === "full" && (p.changsheng12 || p.boshi12 || p.suiqian12) && (
+          <div className="hidden sm:flex items-center justify-between gap-1 text-[9.5px] text-[var(--text-muted)] leading-none pb-0.5">
+            <span className="truncate">
+              {p.changsheng12 ? <span className="tone-gold font-medium">{p.changsheng12}</span> : null}
+              {p.changsheng12 && p.boshi12 ? " · " : ""}
+              {p.boshi12 || ""}
+            </span>
+            {p.suiqian12 && <span className="opacity-75 shrink-0">{p.suiqian12}</span>}
+          </div>
+        )}
         <div className="flex items-center justify-between gap-0.5 text-[10px] sm:text-[10.5px] font-mono text-[var(--text-muted)] leading-none">
-          <span>
+          <span className="tabular-nums">
             {p.decadalRange[0]}–{p.decadalRange[1]}
             <span className="hidden sm:inline">歲</span>
           </span>
@@ -226,12 +269,20 @@ export function ZiWeiGridCell({
               <span className="hidden sm:inline">{normalizePalaceKey(p.name)}</span>
             </span>
             {p.isBodyPalace && (
-              <span className="text-[10px] sm:text-[10px] px-1 py-[0.5px] rounded seal-stamp font-bold shrink-0">
+              <span className="text-[9.5px] sm:text-[10px] px-1 py-[0.5px] rounded seal-stamp font-bold shrink-0">
                 身
               </span>
             )}
+            {p.isOriginalPalace && (
+              <span
+                className="text-[9.5px] sm:text-[10px] px-1 py-[0.5px] rounded pill-gold font-bold shrink-0"
+                title="來因宮（生年天干同干之宮，北派四化源頭）"
+              >
+                來因
+              </span>
+            )}
             {p.isEmptyPalace && (
-              <span className="hidden sm:inline text-[10px] px-1 rounded pill-indigo shrink-0">
+              <span className="hidden sm:inline text-[9.5px] px-1 rounded pill-indigo shrink-0">
                 空
               </span>
             )}
@@ -255,6 +306,8 @@ export interface ZiWeiMobilePalaceCardProps {
   decadalMingIdx: number;
   yearlyMingIdx: number;
   layerMode: LayerMode;
+  densityMode: GridDensityMode;
+  highlightFilter: StarHighlightFilter;
   onOpenSheet: (index: number) => void;
 }
 
@@ -267,18 +320,22 @@ export function ZiWeiMobilePalaceCard({
   decadalMingIdx,
   yearlyMingIdx,
   layerMode,
+  densityMode,
+  highlightFilter,
   onOpenSheet,
 }: ZiWeiMobilePalaceCardProps) {
   const isSelected = p.index === activeIdx;
   const isOpp = p.index === oppIdx;
   const isTrine = p.index === trine1Idx || p.index === trine2Idx;
   const overlay = getOverlayRole(layerMode, p.index, decadalMingIdx, yearlyMingIdx);
+  const filterMatched = matchesStarHighlight(p, highlightFilter);
+  const isDimmedByFilter = highlightFilter !== "all" && !filterMatched && !isSelected;
 
   return (
     <button
       type="button"
       onClick={() => onOpenSheet(p.index)}
-      className={`text-left rounded-xl p-3 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[124px] border focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-gold)] active:scale-[0.98] ${
+      className={`text-left rounded-xl p-3 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[136px] border focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-gold)] active:scale-[0.98] ${
         isSelected
           ? "bg-[var(--accent-cinnabar-bg)] border-[var(--accent-cinnabar)] palace-active-glow"
           : isOpp
@@ -286,22 +343,25 @@ export function ZiWeiMobilePalaceCard({
           : isTrine
           ? "bg-[var(--accent-cyan-bg)] border-[var(--accent-cyan)]/65"
           : "surface-elevated border-[var(--border-subtle)]"
-      }`}
+      } ${isDimmedByFilter ? "opacity-50" : "opacity-100"}`}
     >
       <div className="space-y-1.5">
         <div className="flex items-center justify-between gap-1">
-          <span className="font-serif-editorial text-sm font-bold flex items-center gap-1">
+          <span className="font-serif-editorial text-sm font-bold flex items-center gap-1 flex-wrap">
             {normalizePalaceKey(p.name)}
             {p.isBodyPalace && (
-              <span className="text-[10.5px] px-1 rounded seal-stamp font-bold">身</span>
+              <span className="text-[10px] px-1 rounded seal-stamp font-bold">身</span>
+            )}
+            {p.isOriginalPalace && (
+              <span className="text-[10px] px-1 rounded pill-gold font-bold">來因</span>
             )}
             {overlay && (
-              <span className={`text-[10.5px] px-1.5 py-0.2 rounded font-sans font-bold ${overlay.tone}`}>
+              <span className={`text-[10px] px-1.5 py-0.2 rounded font-sans font-bold ${overlay.tone}`}>
                 {overlay.label}
               </span>
             )}
           </span>
-          <span className="text-[11px] font-mono font-bold tone-gold">
+          <span className="text-[11px] font-mono font-bold tone-gold shrink-0">
             {p.heavenlyStem}
             {p.earthlyBranch}
           </span>
@@ -333,21 +393,57 @@ export function ZiWeiMobilePalaceCard({
           ))}
         </div>
 
-        <div className="flex flex-wrap gap-1">
-          {p.minorStars.slice(0, 4).map((st) => (
-            <span key={st.name} className="text-[10px] text-[var(--text-muted)]">
-              {st.name}
-              {st.mutagen ? <strong className="tone-gold">[{st.mutagen}]</strong> : null}
-            </span>
-          ))}
-        </div>
+        {p.minorStars.length > 0 && (
+          <div className="flex flex-wrap gap-1">
+            {p.minorStars.slice(0, 5).map((st) => {
+              const isBen = BENEFIC_MINOR_SET.has(st.name);
+              const isMal = MALEFIC_MINOR_SET.has(st.name);
+              return (
+                <span
+                  key={st.name}
+                  className={`text-[10px] ${
+                    isMal ? "tone-cinnabar font-semibold" : isBen ? "tone-jade font-semibold" : "text-[var(--text-muted)]"
+                  }`}
+                >
+                  {st.name}
+                  {st.mutagen ? <strong className="tone-gold">[{st.mutagen}]</strong> : null}
+                </span>
+              );
+            })}
+          </div>
+        )}
+
+        {densityMode !== "compact" && p.adjectiveStars.length > 0 && (
+          <div className="flex flex-wrap gap-1 pt-1 border-t border-[var(--border-subtle)]/50">
+            {p.adjectiveStars.slice(0, densityMode === "full" ? p.adjectiveStars.length : 5).map((adj) => {
+              const meta = getZiWeiAdjectiveMeta(adj);
+              const hit = isAdjectiveHighlighted(adj, highlightFilter);
+              return (
+                <span
+                  key={adj}
+                  className={`text-[9.5px] ${
+                    hit
+                      ? `${getAdjectivePillClass(meta.tone)} px-1 rounded font-bold`
+                      : meta.category === "煞耗空曜"
+                      ? "text-[var(--text-muted)]"
+                      : `${getAdjectiveToneTextClass(meta.tone)} font-medium`
+                  }`}
+                >
+                  {adj}
+                </span>
+              );
+            })}
+          </div>
+        )}
       </div>
 
-      <div className="pt-2 mt-2 border-t border-[var(--border-subtle)] flex items-center justify-between text-[10px]">
-        <span className="font-mono text-[var(--text-muted)]">
-          {p.decadalRange[0]}–{p.decadalRange[1]}歲大限
+      <div className="pt-2 mt-2 border-t border-[var(--border-subtle)] flex items-center justify-between text-[10px] gap-1">
+        <span className="font-mono text-[var(--text-muted)] truncate tabular-nums">
+          {p.decadalRange[0]}–{p.decadalRange[1]}歲
+          {p.changsheng12 ? ` · ${p.changsheng12}` : ""}
+          {densityMode === "full" && p.boshi12 ? `/${p.boshi12}` : ""}
         </span>
-        <span className="font-bold">
+        <span className="font-bold shrink-0">
           {isSelected ? (
             <span className="tone-cinnabar">● 本宮</span>
           ) : isOpp ? (
@@ -355,7 +451,7 @@ export function ZiWeiMobilePalaceCard({
           ) : isTrine ? (
             <span className="tone-indigo">△ 三合</span>
           ) : (
-            <span className="text-[var(--text-muted)]">點看詳解 ▸</span>
+            <span className="text-[var(--text-muted)]">詳解 ▸</span>
           )}
         </span>
       </div>

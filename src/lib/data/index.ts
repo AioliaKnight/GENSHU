@@ -13,6 +13,7 @@ export * as BaziTwelveStagesDB from "./baziTwelveStagesDB";
 
 // ==================== 紫微斗數典籍 (ZiWei DouShu) ====================
 export * as ZiweiStarsDB from "./ziweiStarsDB";
+export * as ZiweiAdjectiveStarsDB from "./ziweiAdjectiveStarsDB";
 export * as ZiweiTwelvePalacesDB from "./ziweiTwelvePalacesDB";
 export * as ZiweiSixDomainsDB from "./ziweiSixDomainsDB";
 export * as ZiweiSynthesisDB from "./ziweiSynthesisDB";

@@ -47,6 +47,13 @@ import { RWS_PICTORIAL_78_DB } from "./tarotPictorialInteractionDB";
 import { KB_MANIFEST } from "./kbManifest.generated";
 import { ZIWEI_PATTERNS_DB, ZIWEI_STARS_DB } from "./ziweiStarsDB";
 import {
+  ZIWEI_ADJECTIVE_STARS_38_DB,
+  ZIWEI_BOSHI_12_DB,
+  ZIWEI_CHANGSHENG_12_DB,
+  ZIWEI_JIANGQIAN_12_DB,
+  ZIWEI_SUIQIAN_12_DB,
+} from "./ziweiAdjectiveStarsDB";
+import {
   DITIANSUI_10_STEMS_DB,
   QIONGTONG_120_DB,
 } from "./baziQiongtongDitiansuiDB";
@@ -214,9 +221,14 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
     },
     {
       key: "ziwei",
-      label: "紫微星曜・經典格局・《骨髓賦／天紀》36條原典 × 北派飛星四化48條",
+      label: "紫微星曜・38 雜曜 × 48 十二神煞・《骨髓賦／天紀》36條原典 × 北派飛星四化48條",
       count:
         Object.keys(ZIWEI_STARS_DB).length +
+        Object.keys(ZIWEI_ADJECTIVE_STARS_38_DB).length +
+        Object.keys(ZIWEI_CHANGSHENG_12_DB).length +
+        Object.keys(ZIWEI_BOSHI_12_DB).length +
+        Object.keys(ZIWEI_JIANGQIAN_12_DB).length +
+        Object.keys(ZIWEI_SUIQIAN_12_DB).length +
         ZIWEI_PATTERNS_DB.length +
         ZIWEI_CLASSICS_36_DB.length +
         Object.keys(ZIWEI_SIHUA_48_DB).length,
@@ -481,6 +493,48 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         title: `${st.name}（化氣：${st.huaQi}）`,
         subtitle: st.careerWealth.slice(0, 48),
         snippet: st.mingTrait,
+        targetTab: "ziwei",
+      });
+    }
+  }
+
+  for (const adj of Object.values(ZIWEI_ADJECTIVE_STARS_38_DB)) {
+    if (
+      adj.name.toLowerCase().includes(q) ||
+      adj.category.toLowerCase().includes(q) ||
+      adj.shortTag.toLowerCase().includes(q) ||
+      adj.plainMeaning.toLowerCase().includes(q) ||
+      adj.classicalEssence.toLowerCase().includes(q)
+    ) {
+      hits.push({
+        id: `ziwei-adj-${adj.name}`,
+        source: `紫微雜曜 · ${adj.category}`,
+        title: `${adj.name}（${adj.shortTag}）`,
+        subtitle: `${adj.polarity}曜 · ${adj.classicalEssence.slice(0, 40)}`,
+        snippet: `${adj.plainMeaning} ${adj.actionTip}`,
+        targetTab: "ziwei",
+      });
+    }
+  }
+
+  for (const god of [
+    ...Object.values(ZIWEI_CHANGSHENG_12_DB),
+    ...Object.values(ZIWEI_BOSHI_12_DB),
+    ...Object.values(ZIWEI_JIANGQIAN_12_DB),
+    ...Object.values(ZIWEI_SUIQIAN_12_DB),
+  ]) {
+    if (
+      god.name.toLowerCase().includes(q) ||
+      god.group.toLowerCase().includes(q) ||
+      god.shortTag.toLowerCase().includes(q) ||
+      god.plainMeaning.toLowerCase().includes(q)
+    ) {
+      hits.push({
+        id: `ziwei-god-${god.group}-${god.name}`,
+        source: `紫微神煞 · ${god.group}`,
+        title: `${god.name}（${god.shortTag}）`,
+        subtitle: `${god.group} · ${god.classicalEssence.slice(0, 38)}`,
+        snippet: god.plainMeaning,
         targetTab: "ziwei",
       });
     }

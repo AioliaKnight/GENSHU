@@ -8,8 +8,14 @@ import { MotionStaggerGrid, MotionStaggerItem } from "@/components/common/Motion
 import { matchZiWeiClassicalVerses } from "@/lib/data/ziweiClassicsCanonDB";
 import { computeZiWeiFlyingSiHua } from "@/lib/data/ziweiSiHuaFeiXingDB";
 import { buildZiWeiSixDomainsV2 } from "@/lib/data/ziweiSixDomainsDB";
-import { AlertTriangle, BookOpen, Orbit, ShieldAlert, Target } from "lucide-react";
 import {
+  summarizeChartAdjectiveStars,
+  type ZiWeiAdjectiveCategory,
+} from "@/lib/data/ziweiAdjectiveStarsDB";
+import { AlertTriangle, BookOpen, Orbit, ShieldAlert, Sparkles, Target } from "lucide-react";
+import {
+  getAdjectivePillClass,
+  getAdjectiveToneTextClass,
   normalizePalaceKey,
   type DeepStudioTab,
   type FlyingScope,
@@ -41,6 +47,12 @@ export function ZiWeiClassicsAndSiHuaSection({
 
   // Matched Classical Verses (《全書・骨髓賦／太微賦》× 倪海廈《天紀》)
   const canonMatch = useMemo(() => matchZiWeiClassicalVerses(ziwei.palaces), [ziwei.palaces]);
+
+  // Full-Chart 38 Adjective Stars & Original Palace Atlas
+  const chartAdjOverview = useMemo(
+    () => summarizeChartAdjectiveStars(ziwei.palaces),
+    [ziwei.palaces]
+  );
 
   // Three-Scope Northern-School Flying SiHua (本命宮干 / 大限宮干 / 流年干)
   const flyingTriad = useMemo(() => {
@@ -117,6 +129,21 @@ export function ZiWeiClassicsAndSiHuaSection({
                 {ziwei.huaJiAlerts.length}
               </span>
             )}
+          </button>
+          <button
+            type="button"
+            onClick={() => setStudioTab("adjectives_gods")}
+            className={`px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
+              studioTab === "adjectives_gods"
+                ? "btn-imperial "
+                : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+            }`}
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            全盤雜曜 × 神煞
+            <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-black/15 tabular-nums">
+              {chartAdjOverview.totalAdjectiveCount}
+            </span>
           </button>
           <button
             type="button"
@@ -380,7 +407,114 @@ export function ZiWeiClassicsAndSiHuaSection({
         </div>
       )}
 
-      {/* STUDIO TAB 3: Classical Verses (《全書・骨髓賦／太微賦》× 倪海廈《天紀》) */}
+      {/* STUDIO TAB 3: Full-Chart Adjective Stars & 12-Gods Atlas */}
+      {studioTab === "adjectives_gods" && (
+        <div className="space-y-4 text-xs">
+          {chartAdjOverview.originalPalace && (
+            <div className="editorial-callout callout-gold flex flex-wrap items-center justify-between gap-2">
+              <div className="space-y-0.5">
+                <strong className="text-xs tone-gold">
+                  北派來因宮：{chartAdjOverview.originalPalace.name}（{chartAdjOverview.originalPalace.stem}
+                  {chartAdjOverview.originalPalace.branch}）
+                </strong>
+                <p className="text-[11.5px] text-[var(--text-secondary)]">
+                  來因宮為生年天干落駐之宮，代表你這一生四化能量（祿權科忌）最深層的起心動念與資源來源場域。
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onJumpToPalaceAndFocus(chartAdjOverview.originalPalace!.index)}
+                className="px-3 py-1.5 rounded-lg btn-secondary font-bold text-[11px] cursor-pointer shrink-0"
+              >
+                定位來因宮 ▸
+              </button>
+            </div>
+          )}
+
+          {chartAdjOverview.activeCombos.length > 0 && (
+            <div className="space-y-2">
+              <div className="text-xs font-bold tone-gold">
+                本盤命中雜曜聯動格局（{chartAdjOverview.activeCombos.length} 組）
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                {chartAdjOverview.activeCombos.map(({ combo, palaces }) => (
+                  <div
+                    key={combo.id}
+                    className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1"
+                  >
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <strong className={`text-xs ${getAdjectiveToneTextClass(combo.tone)}`}>
+                        ✦ {combo.name}
+                      </strong>
+                      <span className="text-[10.5px] text-[var(--text-muted)]">
+                        {palaces.join(" ↔ ")}
+                      </span>
+                    </div>
+                    <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/92">
+                      {combo.summary}
+                    </p>
+                    <p className="text-[11px] tone-jade">▸ {combo.advice}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {(["桃花人緣", "貴人科名", "才藝靈性", "煞耗空曜"] as ZiWeiAdjectiveCategory[]).map((cat) => {
+              const items = chartAdjOverview.byCategory[cat];
+              return (
+                <div
+                  key={cat}
+                  className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <strong className="font-serif-editorial text-sm">{cat}</strong>
+                    <span className="text-[10.5px] text-[var(--text-muted)] tabular-nums">
+                      共 {items.length} 顆
+                    </span>
+                  </div>
+                  {items.length > 0 ? (
+                    <div className="space-y-1.5">
+                      {items.map((item) => (
+                        <button
+                          key={`${item.palaceName}-${item.star.name}`}
+                          type="button"
+                          onClick={() => onJumpToPalaceAndFocus(item.palaceIndex)}
+                          className="w-full text-left surface-card rounded-lg px-2.5 py-2 border border-[var(--border-subtle)]/75 hover:border-[var(--accent-gold)] transition-colors cursor-pointer space-y-0.5"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-1.5">
+                              <strong className={getAdjectiveToneTextClass(item.star.tone)}>
+                                {item.star.name}
+                              </strong>
+                              <span
+                                className={`tag-slip text-[9.5px] font-bold ${getAdjectivePillClass(item.star.tone)}`}
+                              >
+                                {item.star.shortTag}
+                              </span>
+                            </div>
+                            <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                              {item.palaceName}({item.branch}) ▸
+                            </span>
+                          </div>
+                          <p className="text-[11px] leading-snug text-[var(--text-secondary)]">
+                            {item.contextualReading}
+                          </p>
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-[11px] text-[var(--text-muted)]">此分類未落入星曜。</p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* STUDIO TAB 4: Classical Verses (《全書・骨髓賦／太微賦》× 倪海廈《天紀》) */}
       {studioTab === "classics" && (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">

@@ -415,6 +415,11 @@ export interface ZiWeiPalaceView {
   majorStars: { name: string; brightness?: string; mutagen?: string; borrowed?: boolean }[];
   minorStars: { name: string; brightness?: string; mutagen?: string }[];
   adjectiveStars: string[];
+  changsheng12?: string;
+  boshi12?: string;
+  jiangqian12?: string;
+  suiqian12?: string;
+  smallLimitAges?: number[];
   decadalRange: [number, number];
   sanFangIndices: number[]; // [本宮, 對宮, 三合1, 三合2]
 }

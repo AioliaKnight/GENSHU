@@ -1,4 +1,5 @@
 import { astro } from "iztro";
+import { toTraditionalDaoistText } from "../data/daoistMetaphysicsDB";
 import { computeZiWeiFlyingSiHua } from "../data/ziweiSiHuaFeiXingDB";
 import { formatZiWeiPalaceName } from "../data/ziweiSynthesisDB";
 import type { BirthInput, ZiWeiPalaceView, ZiWeiResult } from "../types";
@@ -97,7 +98,12 @@ export function calculateZiWei(input: BirthInput): ZiWeiResult {
       borrowedFrom,
       majorStars,
       minorStars,
-      adjectiveStars: (p.adjectiveStars || []).map((s) => s.name),
+      adjectiveStars: (p.adjectiveStars || []).map((s) => toTraditionalDaoistText(s.name)),
+      changsheng12: p.changsheng12 ? toTraditionalDaoistText(p.changsheng12) : undefined,
+      boshi12: p.boshi12 ? toTraditionalDaoistText(p.boshi12) : undefined,
+      jiangqian12: p.jiangqian12 ? toTraditionalDaoistText(p.jiangqian12) : undefined,
+      suiqian12: p.suiqian12 ? toTraditionalDaoistText(p.suiqian12) : undefined,
+      smallLimitAges: Array.isArray(p.ages) ? p.ages.slice(0, 8) : undefined,
       decadalRange: p.decadal?.range || [0, 0],
       sanFangIndices: [idx, oppIdx, triA, triB],
     };

@@ -12,11 +12,14 @@ import { ZiWeiPalaceInspector } from "@/components/panels/ziwei/ZiWeiPalaceInspe
 import { ZiWeiClassicsAndSiHuaSection } from "@/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection";
 import {
   BRANCH_ANCHOR,
+  HIGHLIGHT_FILTER_OPTIONS,
   POPULAR_PALACE_ORDER,
   SIHUA_BADGE,
   normalizePalaceKey,
   shortPalaceLabel,
+  type GridDensityMode,
   type LayerMode,
+  type StarHighlightFilter,
 } from "@/components/panels/ziwei/ziweiHelpers";
 import { ZIWEI_PATTERNS_DB } from "@/lib/data/ziweiStarsDB";
 import {
@@ -43,7 +46,8 @@ export function ZiWeiGrid({
   const [mobileView, setMobileView] = useState<"grid" | "cards">("grid");
   const [layerMode, setLayerMode] = useState<LayerMode>("natal");
   const [selectedPatternName, setSelectedPatternName] = useState<string | null>(null);
-  const [showAdjectivesOnGrid, setShowAdjectivesOnGrid] = useState<boolean>(false);
+  const [densityMode, setDensityMode] = useState<GridDensityMode>("standard");
+  const [highlightFilter, setHighlightFilter] = useState<StarHighlightFilter>("all");
   const [showAllAdjectives, setShowAllAdjectives] = useState<boolean>(false);
   const [inspectedAdjStar, setInspectedAdjStar] = useState<string | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -177,8 +181,9 @@ export function ZiWeiGrid({
       decadalMingIdx={decadalMingIdx}
       yearlyMingIdx={yearlyMingIdx}
       layerMode={layerMode}
+      densityMode={densityMode}
+      highlightFilter={highlightFilter}
       yearlyMutagenMap={yearlyMutagenMap}
-      showAdjectivesOnGrid={showAdjectivesOnGrid}
       onSelect={setActiveIdx}
     />
   );
@@ -365,19 +370,33 @@ export function ZiWeiGrid({
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => setShowAdjectivesOnGrid((v) => !v)}
-                className={`hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10.5px] font-bold border transition-all cursor-pointer ${
-                  showAdjectivesOnGrid
-                    ? "btn-imperial border-transparent"
-                    : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                }`}
-                title="於十二宮方盤上切換顯示或隱藏雜曜"
+              {/* 3-Mode Astrolabe Density Switcher (精簡 / 含雜曜 / 全曜神煞) */}
+              <div
+                className="inline-flex rounded-lg p-0.5 segmented-track text-[10.5px]"
+                role="group"
+                aria-label="星盤星曜顯示密度"
               >
-                <Eye className="w-3 h-3" />
-                {showAdjectivesOnGrid ? "雜曜已顯示" : "顯示雜曜"}
-              </button>
+                {(
+                  [
+                    ["compact", "精簡"],
+                    ["standard", "含雜曜"],
+                    ["full", "全曜神煞"],
+                  ] as const
+                ).map(([mode, lbl]) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    onClick={() => setDensityMode(mode)}
+                    className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer transition-colors ${
+                      densityMode === mode
+                        ? "btn-imperial"
+                        : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    {lbl}
+                  </button>
+                ))}
+              </div>
               <div className="md:hidden flex items-center gap-1 shrink-0">
                 <button
                   type="button"
@@ -411,6 +430,28 @@ export function ZiWeiGrid({
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Star-Category Highlight Filter Bar (inspired by react-iztro & 文墨天機) */}
+          <div className="flex items-center gap-1 overflow-x-auto pb-0.5 no-scrollbar text-[10.5px]">
+            <span className="text-[var(--text-muted)] font-semibold shrink-0 mr-0.5 inline-flex items-center gap-1">
+              <Eye className="w-3 h-3" />
+              星群聚焦：
+            </span>
+            {HIGHLIGHT_FILTER_OPTIONS.map((opt) => (
+              <button
+                key={opt.key}
+                type="button"
+                onClick={() => setHighlightFilter(opt.key)}
+                className={`shrink-0 px-2.5 py-0.5 rounded-full font-semibold border cursor-pointer transition-colors ${
+                  highlightFilter === opt.key
+                    ? "btn-imperial border-transparent"
+                    : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
           </div>
 
           {/* VIEW A: Zero-Horizontal-Scroll 4x4 Traditional Square Chart */}
@@ -646,8 +687,10 @@ export function ZiWeiGrid({
                   <span className="px-1 rounded pill-cinnabar font-bold">忌</span>
                 </span>
                 <span className="flex items-center gap-1.5 pl-1 border-l border-[var(--border-subtle)]">
-                  <span className="tone-jade font-bold">■ 吉輔</span>
-                  <span className="tone-cinnabar font-bold">■ 六煞</span>
+                  <span className="tone-jade font-bold">■ 吉輔／貴人</span>
+                  <span className="tone-cinnabar font-bold">■ 桃花／六煞</span>
+                  <span className="tone-gold font-bold">■ 才藝</span>
+                  <span className="px-1 rounded pill-gold font-bold">來因</span>
                 </span>
               </div>
               <span className="hidden sm:inline">點擊十二宮即時同步右側深度解析</span>
@@ -668,6 +711,8 @@ export function ZiWeiGrid({
                   decadalMingIdx={decadalMingIdx}
                   yearlyMingIdx={yearlyMingIdx}
                   layerMode={layerMode}
+                  densityMode={densityMode}
+                  highlightFilter={highlightFilter}
                   onOpenSheet={(idx) => {
                     setActiveIdx(idx);
                     setSheetOpen(true);

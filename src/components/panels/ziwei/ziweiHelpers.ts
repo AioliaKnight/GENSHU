@@ -105,9 +105,66 @@ export const POPULAR_PALACE_ORDER = [
   "父母宮",
 ];
 
+import type { ZiWeiPalaceView } from "@/lib/types";
+import {
+  getZiWeiAdjectiveMeta,
+  type ZiWeiAdjectiveCategory,
+  type ZiWeiTone,
+} from "@/lib/data/ziweiAdjectiveStarsDB";
+
 export type LayerMode = "natal" | "decadal" | "yearly";
-export type DeepStudioTab = "six_domains" | "flying_timing" | "classics";
+export type GridDensityMode = "compact" | "standard" | "full";
+export type StarHighlightFilter = "all" | "peach" | "noble" | "talent" | "challenge" | "sihua";
+export type DeepStudioTab = "six_domains" | "flying_timing" | "adjectives_gods" | "classics";
 export type FlyingScope = "ming" | "decadal" | "yearly";
+
+export const HIGHLIGHT_FILTER_OPTIONS: {
+  key: StarHighlightFilter;
+  label: string;
+  category?: ZiWeiAdjectiveCategory;
+}[] = [
+  { key: "all", label: "全部" },
+  { key: "peach", label: "桃花人緣", category: "桃花人緣" },
+  { key: "noble", label: "貴人科名", category: "貴人科名" },
+  { key: "talent", label: "才藝靈性", category: "才藝靈性" },
+  { key: "challenge", label: "煞耗空曜", category: "煞耗空曜" },
+  { key: "sihua", label: "來因與四化" },
+];
+
+export function getAdjectiveToneTextClass(tone: ZiWeiTone): string {
+  if (tone === "cinnabar") return "tone-cinnabar";
+  if (tone === "jade") return "tone-jade";
+  if (tone === "gold") return "tone-gold";
+  return "tone-indigo";
+}
+
+export function getAdjectivePillClass(tone: ZiWeiTone): string {
+  if (tone === "cinnabar") return "pill-cinnabar";
+  if (tone === "jade") return "pill-jade";
+  if (tone === "gold") return "pill-gold";
+  return "pill-indigo";
+}
+
+export function matchesStarHighlight(palace: ZiWeiPalaceView, filter: StarHighlightFilter): boolean {
+  if (filter === "all") return true;
+  if (filter === "sihua") {
+    return (
+      palace.isOriginalPalace ||
+      palace.majorStars.some((s) => !s.borrowed && Boolean(s.mutagen)) ||
+      palace.minorStars.some((s) => Boolean(s.mutagen))
+    );
+  }
+  const opt = HIGHLIGHT_FILTER_OPTIONS.find((o) => o.key === filter);
+  if (!opt?.category) return true;
+  return (palace.adjectiveStars || []).some((name) => getZiWeiAdjectiveMeta(name).category === opt.category);
+}
+
+export function isAdjectiveHighlighted(starName: string, filter: StarHighlightFilter): boolean {
+  if (filter === "all" || filter === "sihua") return false;
+  const opt = HIGHLIGHT_FILTER_OPTIONS.find((o) => o.key === filter);
+  if (!opt?.category) return false;
+  return getZiWeiAdjectiveMeta(starName).category === opt.category;
+}
 
 export function normalizePalaceKey(name: string): string {
   return name.endsWith("宮") ? name : `${name}宮`;

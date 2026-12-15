@@ -279,4 +279,60 @@ export async function run({ assert, test }) {
     });
     assert.equal(rerunSnapshot, firstSnapshot, "Repeated unified analysis on identical input must be 100% deterministic");
   });
+
+  await test("85. ZiWei 38 Adjective Stars (雜曜), 48 Twelve-Gods (長生/博士/將前/歲前), Palace Diversity & KB Search Audit", async () => {
+    const { calculateZiWei } = await import("@/lib/engines/ziweiEngine");
+    const {
+      ZIWEI_ADJECTIVE_STARS_38_DB,
+      ZIWEI_BOSHI_12_DB,
+      ZIWEI_CHANGSHENG_12_DB,
+      ZIWEI_JIANGQIAN_12_DB,
+      ZIWEI_SUIQIAN_12_DB,
+      synthesizePalaceAdjectiveAndGods,
+      summarizeChartAdjectiveStars,
+    } = await import("@/lib/data/ziweiAdjectiveStarsDB");
+    const { searchUnifiedKnowledge } = await import("@/lib/data/unifiedKnowledgeRegistry");
+
+    // 1. Exact coverage of all 38 iztro adjective stars + 48 twelve-gods
+    assert.equal(Object.keys(ZIWEI_ADJECTIVE_STARS_38_DB).length, 38, "Must cover all 38 iztro adjective stars");
+    assert.equal(Object.keys(ZIWEI_CHANGSHENG_12_DB).length, 12, "Must cover all 12 ChangSheng gods");
+    assert.equal(Object.keys(ZIWEI_BOSHI_12_DB).length, 12, "Must cover all 12 Boshi gods");
+    assert.equal(Object.keys(ZIWEI_JIANGQIAN_12_DB).length, 12, "Must cover all 12 JiangQian gods");
+    assert.equal(Object.keys(ZIWEI_SUIQIAN_12_DB).length, 12, "Must cover all 12 SuiQian gods");
+
+    // 2. Engine outputs adjectiveStars + all 4 twelve-gods + smallLimitAges across all 12 palaces
+    const zw = calculateZiWei({
+      name: "紫微雜曜驗證",
+      calendarType: "solar",
+      date: "1992-08-18",
+      time: "09:30",
+      gender: "male",
+      longitude: 121.5654,
+      latitude: 25.033,
+      timezoneOffset: 8,
+      targetYear: 2026,
+    });
+    assert.equal(zw.palaces.length, 12);
+    for (const p of zw.palaces) {
+      assert.ok(p.changsheng12 && ZIWEI_CHANGSHENG_12_DB[p.changsheng12], `Palace ${p.name} missing valid changsheng12`);
+      assert.ok(p.boshi12 && ZIWEI_BOSHI_12_DB[p.boshi12], `Palace ${p.name} missing valid boshi12`);
+      assert.ok(p.jiangqian12 && ZIWEI_JIANGQIAN_12_DB[p.jiangqian12], `Palace ${p.name} missing valid jiangqian12`);
+      assert.ok(p.suiqian12 && ZIWEI_SUIQIAN_12_DB[p.suiqian12], `Palace ${p.name} missing valid suiqian12`);
+      assert.ok(Array.isArray(p.smallLimitAges) && p.smallLimitAges.length >= 6, `Palace ${p.name} missing smallLimitAges`);
+      for (const adj of p.adjectiveStars) {
+        assert.ok(ZIWEI_ADJECTIVE_STARS_38_DB[adj], `Adjective star "${adj}" in ${p.name} must exist in ZIWEI_ADJECTIVE_STARS_38_DB`);
+      }
+    }
+
+    // 3. Palace-contextual diversity & chart overview
+    const overview = summarizeChartAdjectiveStars(zw.palaces);
+    assert.ok(overview.totalAdjectiveCount >= 30, `Expected >= 30 adjective placements across 12 palaces, got ${overview.totalAdjectiveCount}`);
+    assert.ok(overview.originalPalace, "Chart must identify Northern-School Original Palace (來因宮)");
+    const narratives = new Set(zw.palaces.map((p) => synthesizePalaceAdjectiveAndGods(p, zw.palaces).richNarrative));
+    assert.ok(narratives.size >= 10, `Expected >= 10 distinct palace adjective/god narratives, got ${narratives.size}`);
+
+    // 4. ⌘K unified KB search indexes new adjective stars & 12-gods
+    assert.ok(searchUnifiedKnowledge("紅鸞", 10).some((h) => h.id.startsWith("ziwei-adj-")), "KB search must find 紅鸞 in ziweiAdjectiveStarsDB");
+    assert.ok(searchUnifiedKnowledge("奏書", 10).some((h) => h.id.startsWith("ziwei-god-")), "KB search must find 奏書 in 12-gods DB");
+  });
 }
