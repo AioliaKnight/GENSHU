@@ -100,8 +100,8 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     hasCenterStave: true,
     segments: [
       [0, -1, 0, 1],
-      [0, -0.34, 0.72, -0.94],
-      [0, 0.08, 0.72, -0.52],
+      [0, -0.46, 0.48, -0.96],
+      [0, 0.08, 0.68, -0.96],
     ],
   },
   uruz: {
@@ -114,8 +114,8 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     hasCenterStave: true,
     segments: [
       [0, -1, 0, 1],
-      [0, -0.96, 0.66, -0.38],
-      [0.66, -0.38, 0.66, 0.96],
+      [0, -0.98, 0.62, -0.44],
+      [0.62, -0.44, 0.62, 1],
     ],
   },
   thurisaz: {
@@ -128,8 +128,8 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     hasCenterStave: true,
     segments: [
       [0, -1, 0, 1],
-      [0, -0.44, 0.68, 0],
-      [0.68, 0, 0, 0.44],
+      [0, -0.52, 0.56, -0.06],
+      [0.56, -0.06, 0, 0.4],
     ],
   },
   ansuz: {
@@ -142,8 +142,8 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     hasCenterStave: true,
     segments: [
       [0, -1, 0, 1],
-      [0, -0.94, 0.7, -0.4],
-      [0, -0.42, 0.7, 0.12],
+      [0, -0.96, 0.5, -0.52],
+      [0, -0.32, 0.5, 0.12],
     ],
   },
   raidho: {
@@ -156,9 +156,9 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     hasCenterStave: true,
     segments: [
       [0, -1, 0, 1],
-      [0, -0.96, 0.68, -0.46],
-      [0.68, -0.46, 0, 0.04],
-      [0, 0.04, 0.7, 0.96],
+      [0, -0.96, 0.56, -0.52],
+      [0.56, -0.52, 0, -0.06],
+      [0.16, -0.18, 0.58, 1],
     ],
   },
   kenaz: {
@@ -169,8 +169,8 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     isAuspiciousForTattoo: true,
     hasCenterStave: false,
     segments: [
-      [0.66, -0.66, 0, 0],
-      [0, 0, 0.66, 0.66],
+      [0.54, -0.56, 0, 0],
+      [0, 0, 0.54, 0.56],
     ],
   },
   gebo: {
@@ -182,8 +182,8 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     isAuspiciousForTattoo: true,
     hasCenterStave: false,
     segments: [
-      [-0.66, -0.72, 0.66, 0.72],
-      [0.66, -0.72, -0.66, 0.72],
+      [-0.44, -1, 0.44, 1],
+      [0.44, -1, -0.44, 1],
     ],
   },
   wunjo: {
@@ -196,8 +196,8 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     hasCenterStave: true,
     segments: [
       [0, -1, 0, 1],
-      [0, -0.96, 0.68, -0.44],
-      [0.68, -0.44, 0, 0.08],
+      [0, -0.96, 0.56, -0.48],
+      [0.56, -0.48, 0, 0],
     ],
   },
   hagalaz: {
@@ -209,9 +209,9 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     cautionNote: "ᚺ Hagalaz 象徵劇烈破局與冰雹試煉，北歐傳統較少單獨刺於身上；僅建議於階段性淨化冥想使用。",
     hasCenterStave: false,
     segments: [
-      [-0.56, -0.92, -0.56, 0.92],
-      [0.56, -0.92, 0.56, 0.92],
-      [-0.56, -0.34, 0.56, 0.34],
+      [-0.36, -1, -0.36, 1],
+      [0.36, -1, 0.36, 1],
+      [-0.36, -0.54, 0.36, 0.48],
     ],
   },
   nauthiz: {
@@ -224,7 +224,7 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     hasCenterStave: true,
     segments: [
       [0, -1, 0, 1],
-      [-0.58, -0.34, 0.58, 0.34],
+      [-0.38, -0.34, 0.38, 0.34],
     ],
   },
   isa: {
@@ -235,7 +235,9 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     isAuspiciousForTattoo: false,
     cautionNote: "ᛁ Isa 帶有「冰封停滯」意象，若八字需流通動能，補水建議優先選用 ᛚ Laguz 或 ᚨ Ansuz。",
     hasCenterStave: true,
-    segments: [[0, -1, 0, 1]],
+    segments: [
+      [0, -1, 0, 1],
+    ],
   },
   jera: {
     id: "jera",
@@ -246,10 +248,10 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     isAuspiciousForTattoo: true,
     hasCenterStave: false,
     segments: [
-      [-0.08, -0.84, -0.66, -0.24],
-      [-0.66, -0.24, -0.08, 0.36],
-      [0.08, -0.36, 0.66, 0.24],
-      [0.66, 0.24, 0.08, 0.84],
+      [-0.06, -0.74, -0.42, -0.34],
+      [-0.42, -0.34, -0.06, 0.06],
+      [0.06, -0.06, 0.42, 0.34],
+      [0.42, 0.34, 0.06, 0.74],
     ],
   },
   eihwaz: {
@@ -262,8 +264,8 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     hasCenterStave: true,
     segments: [
       [0, -1, 0, 1],
-      [0, -0.94, 0.54, -0.44],
-      [0, 0.94, -0.54, 0.44],
+      [0, -0.96, 0.42, -0.56],
+      [0, 0.96, -0.42, 0.56],
     ],
   },
   perthro: {
@@ -275,10 +277,10 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     hasCenterStave: true,
     segments: [
       [0, -1, 0, 1],
-      [0, -0.94, 0.38, -0.52],
-      [0.38, -0.52, 0.72, -0.94],
-      [0, 0.94, 0.38, 0.52],
-      [0.38, 0.52, 0.72, 0.94],
+      [0, -0.96, 0.32, -0.58],
+      [0.32, -0.58, 0.64, -0.96],
+      [0, 0.96, 0.32, 0.58],
+      [0.32, 0.58, 0.64, 0.96],
     ],
   },
   algiz: {
@@ -291,8 +293,8 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     hasCenterStave: true,
     segments: [
       [0, -1, 0, 1],
-      [0, -0.18, -0.72, -0.94],
-      [0, -0.18, 0.72, -0.94],
+      [0, -0.08, -0.42, -0.96],
+      [0, -0.08, 0.42, -0.96],
     ],
   },
   sowilo: {
@@ -303,9 +305,10 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     isAuspiciousForTattoo: true,
     hasCenterStave: false,
     segments: [
-      [0.46, -0.94, -0.46, -0.22],
-      [-0.46, -0.22, 0.46, 0.22],
-      [0.46, 0.22, -0.46, 0.94],
+      [0.32, -0.96, -0.32, -0.48],
+      [-0.32, -0.48, 0.32, 0],
+      [0.32, 0, -0.32, 0.48],
+      [-0.32, 0.48, 0.32, 0.96],
     ],
   },
   tiwaz: {
@@ -318,8 +321,8 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     hasCenterStave: true,
     segments: [
       [0, -1, 0, 1],
-      [0, -0.96, -0.68, -0.34],
-      [0, -0.96, 0.68, -0.34],
+      [-0.44, -0.52, 0, -0.98],
+      [0, -0.98, 0.44, -0.52],
     ],
   },
   berkano: {
@@ -331,10 +334,10 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     hasCenterStave: true,
     segments: [
       [0, -1, 0, 1],
-      [0, -0.96, 0.66, -0.48],
-      [0.66, -0.48, 0, 0],
-      [0, 0, 0.66, 0.48],
-      [0.66, 0.48, 0, 0.96],
+      [0, -0.96, 0.56, -0.48],
+      [0.56, -0.48, 0, 0],
+      [0, 0, 0.56, 0.48],
+      [0.56, 0.48, 0, 0.96],
     ],
   },
   ehwaz: {
@@ -346,10 +349,10 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     isAuspiciousForTattoo: true,
     hasCenterStave: false,
     segments: [
-      [-0.56, -0.92, -0.56, 0.92],
-      [0.56, -0.92, 0.56, 0.92],
-      [-0.56, -0.9, 0, -0.32],
-      [0, -0.32, 0.56, -0.9],
+      [-0.44, -1, -0.44, 1],
+      [0.44, -1, 0.44, 1],
+      [-0.44, -0.96, 0, -0.48],
+      [0, -0.48, 0.44, -0.96],
     ],
   },
   mannaz: {
@@ -361,10 +364,10 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     isAuspiciousForTattoo: true,
     hasCenterStave: false,
     segments: [
-      [-0.56, -0.92, -0.56, 0.92],
-      [0.56, -0.92, 0.56, 0.92],
-      [-0.56, -0.9, 0.56, -0.14],
-      [0.56, -0.9, -0.56, -0.14],
+      [-0.44, -1, -0.44, 1],
+      [0.44, -1, 0.44, 1],
+      [-0.44, -0.96, 0.44, -0.04],
+      [0.44, -0.96, -0.44, -0.04],
     ],
   },
   laguz: {
@@ -376,7 +379,7 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     hasCenterStave: true,
     segments: [
       [0, -1, 0, 1],
-      [0, -0.96, 0.68, -0.34],
+      [0, -0.98, 0.5, -0.52],
     ],
   },
   ingwaz: {
@@ -388,10 +391,10 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     isAuspiciousForTattoo: true,
     hasCenterStave: false,
     segments: [
-      [0, -0.64, 0.58, 0],
-      [0.58, 0, 0, 0.64],
-      [0, 0.64, -0.58, 0],
-      [-0.58, 0, 0, -0.64],
+      [0, -0.54, 0.46, 0],
+      [0.46, 0, 0, 0.54],
+      [0, 0.54, -0.46, 0],
+      [-0.46, 0, 0, -0.54],
     ],
   },
   dagaz: {
@@ -403,10 +406,10 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     isAuspiciousForTattoo: true,
     hasCenterStave: false,
     segments: [
-      [-0.64, -0.78, -0.64, 0.78],
-      [0.64, -0.78, 0.64, 0.78],
-      [-0.64, -0.78, 0.64, 0.78],
-      [0.64, -0.78, -0.64, 0.78],
+      [-0.44, -0.96, -0.44, 0.96],
+      [0.44, -0.96, 0.44, 0.96],
+      [-0.44, -0.96, 0.44, 0.96],
+      [0.44, -0.96, -0.44, 0.96],
     ],
   },
   othala: {
@@ -417,12 +420,10 @@ export const BINDRUNE_RUNE_META: Record<string, BindruneRuneMeta> = {
     isAuspiciousForTattoo: true,
     hasCenterStave: false,
     segments: [
-      [0, -0.94, 0.6, -0.26],
-      [0.6, -0.26, 0, 0.42],
-      [0, 0.42, -0.6, -0.26],
-      [-0.6, -0.26, 0, -0.94],
-      [0, 0.42, 0.6, 0.96],
-      [0, 0.42, -0.6, 0.96],
+      [0, -0.96, 0.46, -0.24],
+      [0.46, -0.24, -0.42, 1],
+      [0, -0.96, -0.46, -0.24],
+      [-0.46, -0.24, 0.42, 1],
     ],
   },
 };

@@ -111,6 +111,7 @@ function CarvedRuneStone({
       />
       <svg
         viewBox="0 0 60 90"
+        preserveAspectRatio="xMidYMid meet"
         className={`w-[72%] h-[76%] transition-transform duration-500 ${
           isReversed ? "rotate-180" : ""
         }`}
@@ -124,9 +125,9 @@ function CarvedRuneStone({
         <g
           fill="none"
           stroke={strokeColor}
-          strokeWidth={size === "sm" ? 4.4 : 3.8}
-          strokeLinecap="square"
-          strokeLinejoin="miter"
+          strokeWidth={size === "sm" ? 4.2 : 3.6}
+          strokeLinecap="round"
+          strokeLinejoin="round"
           filter={`url(#rune-glow-${rune.id}-${filterUid})`}
         >
           {rune.svgPaths.map((d, idx) => (
@@ -319,7 +320,7 @@ export function RunesPanel({
       if (lexiconRevFilter === "reversible" && !r.reversible) return false;
       if (lexiconRevFilter === "symmetrical" && r.reversible) return false;
       if (!q) return true;
-      const hay = `${r.index} ${r.glyph} ${r.nameEn} ${r.nameZh} ${r.oldNorseMeaning} ${r.runePoem} ${r.uprightKeywords.join(" ")} ${r.merkstaveKeywords.join(" ")} ${r.uprightPlain}`.toLowerCase();
+      const hay = `${r.index} ${r.glyph} ${r.nameEn} ${r.nameZh} ${r.protoGermanic ?? ""} ${r.oldNorseMeaning} ${r.runePoem} ${r.runePoemSource ?? ""} ${r.epigraphicNote ?? ""} ${r.uprightKeywords.join(" ")} ${r.merkstaveKeywords.join(" ")} ${r.uprightPlain}`.toLowerCase();
       return hay.includes(q);
     });
   }, [lexiconQuery, lexiconAett, lexiconElement, lexiconRevFilter]);
@@ -890,9 +891,23 @@ export function RunesPanel({
                         ))}
                       </div>
 
-                      <div className="surface-elevated rounded-xl p-3 text-xs italic text-[var(--text-muted)] border-l-3 border-[var(--accent-gold)]">
-                        <strong className="not-italic tone-gold">古盧恩詩原典：</strong>「
-                        {focusedItem.rune.runePoem}」
+                      <div className="surface-elevated rounded-xl p-3 text-xs text-[var(--text-muted)] border-l-3 border-[var(--accent-gold)] space-y-1.5">
+                        <div className="italic">
+                          <strong className="not-italic tone-gold">古盧恩詩原典：</strong>「
+                          {focusedItem.rune.runePoem}」
+                        </div>
+                        {(focusedItem.rune.protoGermanic || focusedItem.rune.runePoemSource) && (
+                          <div className="text-[11px] opacity-80 flex flex-wrap gap-x-3 gap-y-0.5">
+                            {focusedItem.rune.protoGermanic && <span>語源：{focusedItem.rune.protoGermanic}</span>}
+                            {focusedItem.rune.runePoemSource && <span>出處：{focusedItem.rune.runePoemSource}</span>}
+                          </div>
+                        )}
+                        {focusedItem.rune.epigraphicNote && (
+                          <div className="text-[11px] text-[var(--text-main)]/80">
+                            <strong className="tone-gold">碑文字形：</strong>
+                            {focusedItem.rune.epigraphicNote}
+                          </div>
+                        )}
                       </div>
 
                       <p className="leading-relaxed text-[var(--text-main)]/95">
@@ -1151,9 +1166,23 @@ export function RunesPanel({
                 </div>
               </div>
 
-              <div className="surface-card rounded-xl p-3 text-xs italic text-[var(--text-muted)] border-l-3 border-[var(--accent-gold)]">
-                <strong className="not-italic tone-gold">古盧恩詩原典：</strong>「
-                {lexiconRune.runePoem}」
+              <div className="surface-card rounded-xl p-3 text-xs text-[var(--text-muted)] border-l-3 border-[var(--accent-gold)] space-y-1.5">
+                <div className="italic">
+                  <strong className="not-italic tone-gold">古盧恩詩原典：</strong>「
+                  {lexiconRune.runePoem}」
+                </div>
+                {(lexiconRune.protoGermanic || lexiconRune.runePoemSource) && (
+                  <div className="text-[11px] opacity-80 flex flex-wrap gap-x-3 gap-y-0.5">
+                    {lexiconRune.protoGermanic && <span>語源：{lexiconRune.protoGermanic}</span>}
+                    {lexiconRune.runePoemSource && <span>出處：{lexiconRune.runePoemSource}</span>}
+                  </div>
+                )}
+                {lexiconRune.epigraphicNote && (
+                  <div className="text-[11px] text-[var(--text-main)]/80">
+                    <strong className="tone-gold">碑文字形：</strong>
+                    {lexiconRune.epigraphicNote}
+                  </div>
+                )}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">

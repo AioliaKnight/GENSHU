@@ -1602,7 +1602,10 @@ export interface RuneDefinition {
   reversible: boolean; // 15 true, 9 false (symmetrical)
   solarRange: string;
   startMD: [number, number];
+  protoGermanic?: string;
   runePoem: string;
+  runePoemSource?: string;
+  epigraphicNote?: string;
   uprightKeywords: string[];
   uprightPlain: string;
   merkstaveKeywords: string[];
