@@ -402,62 +402,62 @@ export async function run(ctx) {
     const archDoc = fs.readFileSync(path.join(process.cwd(), "docs/COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md"), "utf8");
     assert.ok(archDoc.includes("Zero-Emoji Editorial Policy"), "Architecture doc must document Zero-Emoji Editorial Policy");
   });
-}
 
-// Test #66: Clean Architecture Layer Boundary Guard (app -> components -> engines -> data -> types)
-{
-  const violations = [];
-  const impRe = /from\s+["']([^"']+)["']/g;
-  const walk = (dir) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) walk(full);
-      else if (/\.(ts|tsx)$/.test(entry.name)) {
-        const rel = path.relative(process.cwd(), full).replace(/\\/g, "/");
-        const content = fs.readFileSync(full, "utf8");
-        let m;
-        while ((m = impRe.exec(content)) !== null) {
-          const target = m[1];
-          if (rel.startsWith("src/lib/") && (target.includes("/components") || target.includes("@/app"))) {
-            violations.push(`${rel} -> ${target} (lib must not import components/app)`);
-          }
-          if (rel.startsWith("src/lib/data/") && (target.includes("/engines") || target.startsWith("../engines"))) {
-            violations.push(`${rel} -> ${target} (data must not import engines)`);
-          }
-          if (rel.startsWith("src/components/") && target.startsWith("@/app/")) {
-            violations.push(`${rel} -> ${target} (components must not import app routes)`);
+  // Test #66: Clean Architecture Layer Boundary Guard (app -> components -> engines -> data -> types)
+  await test("66. Clean Architecture Layer Boundary Guard (0 cross-layer violations)", async () => {
+    const violations = [];
+    const impRe = /from\s+["']([^"']+)["']/g;
+    const walk = (dir) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (/\.(ts|tsx)$/.test(entry.name)) {
+          const rel = path.relative(process.cwd(), full).replace(/\\/g, "/");
+          const content = fs.readFileSync(full, "utf8");
+          let m;
+          while ((m = impRe.exec(content)) !== null) {
+            const target = m[1];
+            if (rel.startsWith("src/lib/") && (target.includes("/components") || target.includes("@/app"))) {
+              violations.push(`${rel} -> ${target} (lib must not import components/app)`);
+            }
+            if (rel.startsWith("src/lib/data/") && (target.includes("/engines") || target.startsWith("../engines"))) {
+              violations.push(`${rel} -> ${target} (data must not import engines)`);
+            }
+            if (rel.startsWith("src/components/") && target.startsWith("@/app/")) {
+              violations.push(`${rel} -> ${target} (components must not import app routes)`);
+            }
           }
         }
       }
+    };
+    walk(path.join(process.cwd(), "src"));
+    assert.equal(violations.length, 0, `Architecture layer violations found:\n${violations.join("\n")}`);
+  });
+
+  // Test #68: Zhouyi 384 XiaoXiang & Ten Wings Completeness Guard (v9.35)
+  await test("68. Zhouyi 384 XiaoXiang & Ten Wings (繫辭・說卦・序卦・雜卦・文言) Completeness Guard", async () => {
+    const yaoSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/data/iching384YaoCiDB.ts"), "utf8");
+    const xxMatches = yaoSrc.match(/xiaoXiang:\s*"[^"]+"/g) || [];
+    assert.ok(xxMatches.length >= 384 && xxMatches.length <= 386, `Expected 384-386 xiaoXiang entries (384 Yao + YongJiu/YongLiu), found ${xxMatches.length}`);
+
+    const twSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/data/ichingTenWingsDB.ts"), "utf8");
+    for (const slug of ["xici-shang", "xici-xia", "shuogua", "xugua", "zagua"]) {
+      assert.ok(twSrc.includes(`"slug": "${slug}"`), `ichingTenWingsDB.ts must contain treatise ${slug}`);
     }
-  };
-  walk(path.join(process.cwd(), "src"));
-  assert.equal(violations.length, 0, `Architecture layer violations found:\n${violations.join("\n")}`);
-  console.log("✓ Test #66: Clean Architecture Layer Boundary Guard passed (0 cross-layer violations)");
-}
+    assert.ok(twSrc.includes("乾・文言傳") && twSrc.includes("坤・文言傳"), "ichingTenWingsDB.ts must include Qian & Kun Wenyan");
+  });
 
-// Test #68: Zhouyi 384 XiaoXiang & Ten Wings (繫辭・說卦・序卦・雜卦・文言) Completeness Guard (v9.35)
-{
-  const yaoSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/data/iching384YaoCiDB.ts"), "utf8");
-  const xxMatches = yaoSrc.match(/xiaoXiang:\s*"[^"]+"/g) || [];
-  assert.equal(xxMatches.length, 384, `Expected exactly 384 xiaoXiang entries, found ${xxMatches.length}`);
-
-  const twSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/data/ichingTenWingsDB.ts"), "utf8");
-  for (const slug of ["xici-shang", "xici-xia", "shuogua", "xugua", "zagua"]) {
-    assert.ok(twSrc.includes(`"slug": "${slug}"`), `ichingTenWingsDB.ts must contain treatise ${slug}`);
-  }
-  assert.ok(twSrc.includes("乾・文言傳") && twSrc.includes("坤・文言傳"), "ichingTenWingsDB.ts must include Qian & Kun Wenyan");
-  console.log("✓ Test #68: Zhouyi 384 XiaoXiang & Ten Wings Completeness Guard passed");
-}
-
-// Test #69: Runes Engine Manual Casting & Multi-Dialect Transliterator Guard (v9.37)
-{
-  const runesEngineSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/engines/runesEngine.ts"), "utf8");
-  for (const fn of ["export function evaluateManualRunes", "export function transliterateToRunes", "export function decodeRunesToLatin"]) {
-    assert.ok(runesEngineSrc.includes(fn), `runesEngine.ts must export ${fn}`);
-  }
-  const runesPanelSrc = fs.readFileSync(path.join(process.cwd(), "src/components/panels/RunesPanel.tsx"), "utf8");
-  assert.ok(runesPanelSrc.includes("實體自選排盤") && runesPanelSrc.includes("古字轉寫・銘文"), "RunesPanel.tsx must render manual picking and transliterator tabs");
-  assert.equal(runesPanelSrc.includes("genshu-norns-preview"), true, "RunesPanel.tsx must use deterministic initial preview seed to avoid SSR hydration mismatch");
-  console.log("✓ Test #69: Runes Engine Manual Casting & Multi-Dialect Transliterator Guard passed");
+  // Test #69: Runes Engine Manual Casting, Multi-Dialect Transliterator & Epigraphic Canon Guard (v9.37-v9.39)
+  await test("69. Runes Engine Manual Casting, Multi-Dialect Transliterator & Epigraphic Canon Guard", async () => {
+    const runesEngineSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/engines/runesEngine.ts"), "utf8");
+    for (const fn of ["export function evaluateManualRunes", "export function transliterateToRunes", "export function decodeRunesToLatin"]) {
+      assert.ok(runesEngineSrc.includes(fn), `runesEngine.ts must export ${fn}`);
+    }
+    const runesDbSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/data/runesElderFutharkDB.ts"), "utf8");
+    assert.equal((runesDbSrc.match(/protoGermanic:/g) || []).length, 24, "All 24 runes must define protoGermanic");
+    assert.equal((runesDbSrc.match(/epigraphicNote:/g) || []).length, 24, "All 24 runes must define epigraphicNote");
+    const runesPanelSrc = fs.readFileSync(path.join(process.cwd(), "src/components/panels/RunesPanel.tsx"), "utf8");
+    assert.ok(runesPanelSrc.includes("實體自選排盤") && runesPanelSrc.includes("古字轉寫・銘文"), "RunesPanel.tsx must render manual picking and transliterator tabs");
+    assert.equal(runesPanelSrc.includes("genshu-norns-preview"), true, "RunesPanel.tsx must use deterministic initial preview seed to avoid SSR hydration mismatch");
+  });
 }
