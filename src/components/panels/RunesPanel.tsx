@@ -112,7 +112,7 @@ function CarvedRuneStone({
       <svg
         viewBox="0 0 60 90"
         preserveAspectRatio="xMidYMid meet"
-        className={`w-[72%] h-[76%] transition-transform duration-500 ${
+        className={`w-[84%] h-[82%] transition-transform duration-500 ${
           isReversed ? "rotate-180" : ""
         }`}
         aria-label={`${rune.nameEn} ${rune.nameZh}`}
@@ -125,9 +125,10 @@ function CarvedRuneStone({
         <g
           fill="none"
           stroke={strokeColor}
-          strokeWidth={size === "sm" ? 4.2 : 3.6}
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          strokeWidth={size === "sm" ? 3.5 : size === "lg" ? 3.1 : 3.2}
+          strokeLinecap="butt"
+          strokeLinejoin="miter"
+          strokeMiterlimit={2.4}
           filter={`url(#rune-glow-${rune.id}-${filterUid})`}
         >
           {rune.svgPaths.map((d, idx) => (

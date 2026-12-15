@@ -476,16 +476,16 @@ export async function run(ctx) {
       assert.ok(meta && meta.segments.length >= 1, `BINDRUNE_RUNE_META must define segments for ${r.id}`);
     }
     const byId = Object.fromEntries(ELDER_FUTHARK_24.map((r) => [r.id, r]));
-    // Fehu: strictly parallel 45° branches flush to top
-    assert.deepEqual(byId.fehu.svgPaths, ["M13 16 L13 74", "M13 35 L32 16", "M13 50 L47 16"]);
-    // Raidho: diagonal leg springs cleanly from stave vertex (15, 47)
-    assert.ok(byId.raidho.svgPaths[2].startsWith("M15 47 "), "Raidho leg must anchor directly to stave junction");
+    // Fehu: strictly parallel upward branches flush to top
+    assert.deepEqual(byId.fehu.svgPaths, ["M17 23 L17 67", "M17 37 L32 23", "M17 47 L43 23"]);
+    // Raidho: diagonal leg springs cleanly from stave vertex (19, 47)
+    assert.ok(byId.raidho.svgPaths[2].startsWith("M19 47 "), "Raidho leg must anchor directly to stave junction");
     assert.equal(BINDRUNE_RUNE_META.raidho.segments[3][0], 0, "Bindrune Raidho leg must anchor to x=0 stave");
     // Jera: interlocking 180°-symmetric chevrons
-    assert.deepEqual(byId.jera.svgPaths, ["M33 18 L11 36 L33 54", "M27 36 L49 54 L27 72"]);
+    assert.deepEqual(byId.jera.svgPaths, ["M30 25 L15 38 L30 52", "M30 38 L45 52 L30 65"]);
     // Hagalaz: gentle diagonal bar (not steep N-like slope)
-    assert.deepEqual(byId.hagalaz.svgPaths, ["M14 16 L14 74", "M46 16 L46 74", "M14 35 L46 55"]);
+    assert.deepEqual(byId.hagalaz.svgPaths, ["M20 23 L20 67", "M40 23 L40 67", "M20 39 L40 50"]);
     // Othala: mathematically collinear diamond + crossed legs
-    assert.deepEqual(byId.othala.svgPaths, ["M13 74 L49 36 L30 16 L11 36 L47 74"]);
+    assert.deepEqual(byId.othala.svgPaths, ["M19 66 L44 39 L30 24 L16 39 L41 66"]);
   });
 }
