@@ -2,6 +2,18 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.72] — 2026-12-16 — 先後天八卦羅盤 × 六十四卦全典《說卦傳》原典雙向同步與 UI/UX 重構
+- **建立《周易・說卦傳》單一事實來源（SSOT）（`src/lib/data/ichingTenWingsDB.ts`、`src/lib/data/iching64Hexagrams.ts`）**：
+  - 補齊《說卦傳》十一章完整章節標題（第一章「幽贊神明與生蓍立卦」至第十一章「廣八卦之象」），並統一震卦「為敷、為大塗」經文字詞。
+  - 新增匯出 `SHUOGUA_BY_TRIGRAM`、`getTrigramShuoGuaProfile()`、`SHUOGUA_ARRANGEMENT_CANON` 與 `describeTrigramElementInteraction()`，供八卦羅盤、64 卦全典、八卦全書彈窗與十翼閱讀器共用同一套無截斷原典。
+- **先後天八卦羅盤 × 64 卦全典雙向狀態即時同步（`src/components/panels/IchingBaguaStudioPage.tsx`）**：
+  - 64 卦全典選卦時自動同步羅盤之上卦、下卦與檢視單卦；羅盤組卦或上下互換時即時同步 64 卦全典本卦。
+  - 由羅盤跳轉至 64 卦全典時自動清除殘留搜尋與篩選條件；由 64 卦全典點擊上卦／下卦晶片或「在八卦羅盤檢視」可直接跳回羅盤並聚焦該卦。
+- **全面重構八卦羅盤與 64 卦詳解 UI/UX（`BaguaCompassSvg.tsx`、`IchingBaguaCompassTab.tsx`、`IchingHexagramDossier.tsx`、`IchingReadingModals.tsx`）**：
+  - 羅盤 SVG 新增「上／下／純」卦位徽章與選中單卦之對宮軸線標示，清楚對應目前同步之六十四卦。
+  - 八卦羅盤分頁新增頂部同步狀態列、依先／後天模式動態切換的《說卦傳》第三～五章方位原典卡、第十一章廣八卦之象完整全文與上下卦五行生剋提示。
+  - 64 卦全典與詳讀彈窗正式納入「《說卦傳》上下卦取象連動」卡片，且《十翼》閱讀器支援直接定位《說卦傳》並提供八卦單字高亮聚焦。
+
 ## [v9.71.1] — 2026-12-16 — 修復 CI 知識庫清單同步不一致與限流防護強化
 - **修復 GitHub Actions `verify-and-build` 測試 #32 失敗（`src/lib/data/kbManifest.generated.ts`）**：
   - 還原 `KB_MANIFEST.curatedLiveRepoCount`（`96`）、`curatedTotalStars`（`63,118`）與 `discoveredRepoCount`（`11`），與 `githubResearchCatalog.generated.ts` 保持完全一致（先前因無 Token 環境觸發 GitHub REST API 每小時 60 次限流而被截斷為 `60`）。

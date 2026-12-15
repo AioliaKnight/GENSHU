@@ -80,12 +80,12 @@ export function BaguaCompassSvg({
   highlightUpper,
   highlightLower,
 }: BaguaCompassSvgProps) {
-  const size = 420;
+  const size = 436;
   const cx = size / 2;
   const cy = size / 2;
-  const rOuter = 192;
-  const rDirRing = 172;
-  const rMid = 116;
+  const rOuter = 196;
+  const rDirRing = 175;
+  const rMid = 118;
   const rInner = 64;
 
   const order =
@@ -93,10 +93,14 @@ export function BaguaCompassSvg({
       ? XIANTIAN_CLOCKWISE_FROM_SOUTH
       : HOUTIAN_CLOCKWISE_FROM_SOUTH;
 
+  const selIdx = order.indexOf(selectedTrigram);
+  const selAngleRad = ((-90 + selIdx * 45) * Math.PI) / 180;
+  const oppAngleRad = selAngleRad + Math.PI;
+
   return (
     <svg
       viewBox={`0 0 ${size} ${size}`}
-      className="w-full max-w-[390px] h-auto select-none"
+      className="w-full max-w-[400px] h-auto select-none"
       role="img"
       aria-label={arrangement === "xiantian" ? "伏羲先天八卦羅盤" : "文王後天八卦羅盤"}
     >
@@ -108,14 +112,14 @@ export function BaguaCompassSvg({
         </radialGradient>
       </defs>
 
-      <circle cx={cx} cy={cy} r={rOuter + 10} fill="url(#baguaCenterAura)" />
+      <circle cx={cx} cy={cy} r={rOuter + 12} fill="url(#baguaCenterAura)" />
 
       {/* Outer Rotating Classical Vernier Ring */}
       <g className="astro-compass-spin" style={{ transformOrigin: `${cx}px ${cy}px` }}>
         <circle
           cx={cx}
           cy={cy}
-          r={rOuter + 10}
+          r={rOuter + 11}
           fill="none"
           stroke="var(--accent-gold)"
           strokeWidth="0.9"
@@ -124,7 +128,7 @@ export function BaguaCompassSvg({
         />
       </g>
 
-      {/* 8 Octagonal / Circular Trigram Sectors */}
+      {/* 8 Circular Trigram Sectors */}
       {order.map((key, idx) => {
         const entry = TRIGRAM_BY_KEY[key];
         const centerDeg = -90 + idx * 45; // Top = -90° (South), clockwise
@@ -135,6 +139,7 @@ export function BaguaCompassSvg({
         const isSel = selectedTrigram === key;
         const isUp = highlightUpper === key;
         const isLo = highlightLower === key;
+        const isBoth = isUp && isLo;
         const elClr = ELEMENT_COLOR[entry.element];
 
         const dOuter = sectorPath(cx, cy, rDirRing, rOuter, startDeg, endDeg);
@@ -142,12 +147,17 @@ export function BaguaCompassSvg({
 
         const dirX = cx + ((rDirRing + rOuter) / 2) * Math.cos(rad);
         const dirY = cy + ((rDirRing + rOuter) / 2) * Math.sin(rad);
-        const symX = cx + 144 * Math.cos(rad);
-        const symY = cy + 144 * Math.sin(rad);
-        const nameX = cx + 114 * Math.cos(rad);
-        const nameY = cy + 114 * Math.sin(rad);
+        const symX = cx + 146 * Math.cos(rad);
+        const symY = cy + 146 * Math.sin(rad);
+        const nameX = cx + 116 * Math.cos(rad);
+        const nameY = cy + 116 * Math.sin(rad);
         const numX = cx + 88 * Math.cos(rad);
         const numY = cy + 88 * Math.sin(rad);
+
+        // Role badge ("上" / "下" / "純") placed cleanly along outer edge of the sector
+        const badgeRad = ((centerDeg + 13.5) * Math.PI) / 180;
+        const badgeX = cx + 161 * Math.cos(badgeRad);
+        const badgeY = cy + 161 * Math.sin(badgeRad);
 
         return (
           <g
@@ -160,6 +170,7 @@ export function BaguaCompassSvg({
               {arrangement === "xiantian"
                 ? `先天數 ${entry.xiantianNum}`
                 : `洛書數 ${entry.houtianLuoshu}`}
+              {isBoth ? " · 當前純卦（上下同卦）" : isUp ? " · 當前上卦" : isLo ? " · 當前下卦" : ""}
             </title>
 
             {/* Outer Direction Rim */}
@@ -188,11 +199,13 @@ export function BaguaCompassSvg({
               stroke={
                 isSel
                   ? "var(--accent-cinnabar)"
-                  : isUp || isLo
+                  : isUp
                   ? "var(--accent-gold)"
+                  : isLo
+                  ? "var(--accent-jade)"
                   : "var(--border-subtle)"
               }
-              strokeWidth={isSel ? 2 : isUp || isLo ? 1.4 : 0.85}
+              strokeWidth={isSel ? 2.1 : isUp || isLo ? 1.6 : 0.85}
             />
 
             {/* Trigram Symbol */}
@@ -232,9 +245,54 @@ export function BaguaCompassSvg({
               {arrangement === "xiantian" ? entry.xiantianNum : entry.houtianLuoshu}·
               {entry.element}
             </text>
+
+            {/* Upper / Lower / Pure Active Hexagram Role Badge */}
+            {(isUp || isLo) && (
+              <g className="pointer-events-none">
+                <circle
+                  cx={badgeX}
+                  cy={badgeY}
+                  r={8.5}
+                  fill={
+                    isBoth
+                      ? "var(--accent-cinnabar)"
+                      : isUp
+                      ? "var(--accent-gold)"
+                      : "var(--accent-jade)"
+                  }
+                  stroke="var(--bg-card)"
+                  strokeWidth="1.2"
+                />
+                <text
+                  x={badgeX}
+                  y={badgeY + 3.2}
+                  textAnchor="middle"
+                  fontSize="8.5"
+                  fontWeight="800"
+                  fill="#ffffff"
+                >
+                  {isBoth ? "純" : isUp ? "上" : "下"}
+                </text>
+              </g>
+            )}
           </g>
         );
       })}
+
+      {/* Opposite-Pair Axis Indicator for Selected Trigram */}
+      {selIdx >= 0 && (
+        <line
+          x1={cx + rInner * Math.cos(selAngleRad)}
+          y1={cy + rInner * Math.sin(selAngleRad)}
+          x2={cx + rInner * Math.cos(oppAngleRad)}
+          y2={cy + rInner * Math.sin(oppAngleRad)}
+          stroke="var(--accent-cinnabar)"
+          strokeWidth="1"
+          strokeOpacity="0.45"
+          strokeDasharray="3 3"
+          className="pointer-events-none"
+        />
+      )}
 
       {/* Structural Rings */}
       <circle cx={cx} cy={cy} r={rOuter} fill="none" stroke="var(--border-strong)" strokeWidth="1.4" />
@@ -245,7 +303,6 @@ export function BaguaCompassSvg({
       {/* Center Classical Yin-Yang Taiji Emblem */}
       <g className="pointer-events-none">
         <circle cx={cx} cy={cy} r={44} fill="var(--bg-elevated)" stroke="var(--border-strong)" strokeWidth="1.1" />
-        {/* Yang half (light) & Yin half (ink) */}
         <path
           d={`M ${cx} ${cy - 44} A 44 44 0 0 1 ${cx} ${cy + 44} A 22 22 0 0 1 ${cx} ${cy} A 22 22 0 0 0 ${cx} ${cy - 44} Z`}
           fill="var(--text-main)"
@@ -253,7 +310,6 @@ export function BaguaCompassSvg({
         />
         <circle cx={cx} cy={cy - 22} r={5.5} fill="var(--text-main)" fillOpacity="0.88" />
         <circle cx={cx} cy={cy + 22} r={5.5} fill="var(--bg-card)" />
-        {/* Center Mode Pill */}
         <rect
           x={cx - 34}
           y={cy + 47}

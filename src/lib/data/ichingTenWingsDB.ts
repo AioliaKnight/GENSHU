@@ -268,31 +268,31 @@ export const ICHING_TEN_WINGS_DB: TenWingsTreatise[] = [
     "description": "說明八卦的德、象、方位、親屬與萬物取象。",
     "chapters": [
       {
-        "chapterTitle": "說卦傳",
+        "chapterTitle": "第一章・幽贊神明與生蓍立卦",
         "paragraphs": [
           "昔者，聖人之作《易》也，幽贊於神明而生蓍。參天兩地而倚數，觀變於陰陽而立卦；發揮於剛柔而生爻；和順於道德而理於義；窮理盡性以至於命。"
         ]
       },
       {
-        "chapterTitle": "說卦傳",
+        "chapterTitle": "第二章・三才六畫與陰陽剛柔",
         "paragraphs": [
           "昔者，聖人之作《易》也，將以順性命之理。是以立天之道，曰陰與陽；立地之道，曰柔與剛；立人之道，曰仁與義。兼三才而兩之，故易六畫而成卦。分陰分陽，迭用柔剛，故易六位而成章。"
         ]
       },
       {
-        "chapterTitle": "說卦傳",
+        "chapterTitle": "第三章・先天八卦定位（天地定位）",
         "paragraphs": [
           "天地定位，山澤通氣，雷風相薄，水火不相射。八卦相錯，數往者順，知來者逆。是故易逆數也。"
         ]
       },
       {
-        "chapterTitle": "說卦傳",
+        "chapterTitle": "第四章・八卦相用（雷動風散）",
         "paragraphs": [
           "雷以動之，風以散之，雨以潤之，日以烜之，艮以止之，兌以說之，乾以君之，坤以藏之。"
         ]
       },
       {
-        "chapterTitle": "說卦傳",
+        "chapterTitle": "第五章・後天八卦方位（帝出乎震）",
         "paragraphs": [
           "帝出乎震，齊乎巽，相見乎離，致役乎坤，說言乎兌，戰乎乾，勞乎坎，成言乎艮。",
           "萬物出乎震，震，東方也。",
@@ -306,7 +306,7 @@ export const ICHING_TEN_WINGS_DB: TenWingsTreatise[] = [
         ]
       },
       {
-        "chapterTitle": "說卦傳",
+        "chapterTitle": "第六章・妙萬物與八卦成物",
         "paragraphs": [
           "神也者。妙萬物而為言者也。",
           "動萬物者，莫疾乎雷。",
@@ -318,36 +318,36 @@ export const ICHING_TEN_WINGS_DB: TenWingsTreatise[] = [
         ]
       },
       {
-        "chapterTitle": "說卦傳",
+        "chapterTitle": "第七章・八卦性情（乾健坤順）",
         "paragraphs": [
           "乾，健也。坤，順也。震，動也。巽，入也。坎，陷也。離，麗也。艮，止也。兌，說也。"
         ]
       },
       {
-        "chapterTitle": "說卦傳",
+        "chapterTitle": "第八章・八卦取象（遠取諸物）",
         "paragraphs": [
           "乾為馬，坤為牛，震為龍，巽為雞，坎為豕，離為雉，艮為狗，兌為羊。"
         ]
       },
       {
-        "chapterTitle": "說卦傳",
+        "chapterTitle": "第九章・八卦取象（近取諸身）",
         "paragraphs": [
           "乾為首，坤為腹，震為足，巽為股，坎為耳，離為目，艮為手，兌為口。"
         ]
       },
       {
-        "chapterTitle": "說卦傳",
+        "chapterTitle": "第十章・八卦六親（父母六子）",
         "paragraphs": [
           "乾，天也，故稱乎父；坤，地也，故稱乎母； 震一索而得男，故謂之長男；巽一索而得女，故謂之長女； 坎再索而得男，故謂之中男；離再索而得女，故謂之中女； 艮三索而得男，故謂之少男；兌三索而得女，故謂之少女。"
         ]
       },
       {
-        "chapterTitle": "說卦傳",
+        "chapterTitle": "第十一章・廣八卦之象（萬物類象）",
         "paragraphs": [
           "乾為天、為圜、為君、為父、為玉、為金、為寒、為冰、為大赤、為良馬、為老馬、為瘠馬、為駁馬、為木果。",
           "坤為地、為母、為布、為釜、為吝嗇、為均、為子母牛、為大輿、為文、為眾、為柄。",
           "其於地也為黑。",
-          "震為雷、為龍、為玄黃、為敷、為大涂、為長子、為決躁、為蒼筤竹、為萑葦。",
+          "震為雷、為龍、為玄黃、為敷、為大塗、為長子、為決躁、為蒼筤竹、為萑葦。",
           "其於馬也，為善鳴、為馵足，為的顙。",
           "其於稼也，為反生。",
           "其究為健，為蕃鮮。",
@@ -518,4 +518,187 @@ export function searchTenWings(query: string): Array<{
     }
   }
   return hits;
+}
+
+export type ShuoGuaTrigramKey = "乾" | "兌" | "離" | "震" | "巽" | "坎" | "艮" | "坤";
+
+export interface TrigramShuoGuaProfile {
+  key: ShuoGuaTrigramKey;
+  virtueCanon: string;
+  xiantianCanon: string;
+  houtianCanon: string;
+  familyCanon: string;
+  bodyAndAnimalCanon: string;
+  broadImageryCanon: string[];
+  summaryQuote: string;
+}
+
+export const SHUOGUA_ARRANGEMENT_CANON = {
+  xiantian: {
+    chapterTitle: "《說卦傳》第三、四章・伏羲先天八卦（體）",
+    verse:
+      "天地定位，山澤通氣，雷風相薄，水火不相射。八卦相錯，數往者順，知來者逆。雷以動之，風以散之，雨以潤之，日以烜之，艮以止之，兌以說之，乾以君之，坤以藏之。",
+    plainNote:
+      "乾南坤北、離東坎西，呈現陰陽對待與宇宙自然本源之「體」，亦為梅花易數「乾1兌2離3震4巽5坎6艮7坤8」取數依據。",
+  },
+  houtian: {
+    chapterTitle: "《說卦傳》第五章・文王後天八卦（用）",
+    verse:
+      "帝出乎震，齊乎巽，相見乎離，致役乎坤，說言乎兌，戰乎乾，勞乎坎，成言乎艮。",
+    plainNote:
+      "離南坎北、震東兌西，呈現四季流行與空間方位之「用」，亦為陽宅風水與奇門遁甲洛書九宮之核心盤面。",
+  },
+} as const;
+
+export const SHUOGUA_BY_TRIGRAM: Record<ShuoGuaTrigramKey, TrigramShuoGuaProfile> = {
+  乾: {
+    key: "乾",
+    virtueCanon: "乾，健也。",
+    xiantianCanon: "天地定位……乾以君之。",
+    houtianCanon: "戰乎乾，乾，西北之卦也。言陰陽相薄也。",
+    familyCanon: "乾，天也，故稱乎父。",
+    bodyAndAnimalCanon: "乾為首，乾為馬。",
+    broadImageryCanon: [
+      "乾為天、為圜、為君、為父、為玉、為金、為寒、為冰、為大赤、為良馬、為老馬、為瘠馬、為駁馬、為木果。",
+    ],
+    summaryQuote: "乾，健也。乾為天、為圜、為君、為父、為玉、為金。",
+  },
+  坤: {
+    key: "坤",
+    virtueCanon: "坤，順也。",
+    xiantianCanon: "天地定位……坤以藏之。",
+    houtianCanon: "坤也者，地也，萬物皆致養焉，故曰致役乎坤。",
+    familyCanon: "坤，地也，故稱乎母。",
+    bodyAndAnimalCanon: "坤為腹，坤為牛。",
+    broadImageryCanon: [
+      "坤為地、為母、為布、為釜、為吝嗇、為均、為子母牛、為大輿、為文、為眾、為柄。",
+      "其於地也為黑。",
+    ],
+    summaryQuote: "坤，順也。坤為地、為母、為布、為釜、為吝嗇、為均、為大輿。",
+  },
+  震: {
+    key: "震",
+    virtueCanon: "震，動也。",
+    xiantianCanon: "雷風相薄……雷以動之。",
+    houtianCanon: "萬物出乎震，震，東方也。",
+    familyCanon: "震一索而得男，故謂之長男。",
+    bodyAndAnimalCanon: "震為足，震為龍。",
+    broadImageryCanon: [
+      "震為雷、為龍、為玄黃、為敷、為大塗、為長子、為決躁、為蒼筤竹、為萑葦。",
+      "其於馬也，為善鳴、為馵足，為的顙。",
+      "其於稼也，為反生。其究為健，為蕃鮮。",
+    ],
+    summaryQuote: "震，動也。震為雷、為龍、為玄黃、為敷、為大塗、為長子。",
+  },
+  巽: {
+    key: "巽",
+    virtueCanon: "巽，入也。",
+    xiantianCanon: "雷風相薄……風以散之。",
+    houtianCanon: "齊乎巽，巽，東南也，齊也者，言萬物之潔齊也。",
+    familyCanon: "巽一索而得女，故謂之長女。",
+    bodyAndAnimalCanon: "巽為股，巽為雞。",
+    broadImageryCanon: [
+      "巽為木、為風、為長女、為繩直、為工、為白、為長、為高、為進退、為不果、為臭。",
+      "其於人也，為寡髮、為廣顙、為多白眼、為近利市三倍。其究為躁卦。",
+    ],
+    summaryQuote: "巽，入也。巽為木、為風、為長女、為繩直、為工、為近利市三倍。",
+  },
+  坎: {
+    key: "坎",
+    virtueCanon: "坎，陷也。",
+    xiantianCanon: "水火不相射……雨以潤之。",
+    houtianCanon: "坎者，水也，正北方之卦也，勞卦也，萬物之所歸也，故曰勞乎坎。",
+    familyCanon: "坎再索而得男，故謂之中男。",
+    bodyAndAnimalCanon: "坎為耳，坎為豕。",
+    broadImageryCanon: [
+      "坎為水、為溝瀆、為隱伏、為矯輮、為弓輪。",
+      "其於人也，為加憂、為心病、為耳痛、為血卦、為赤。",
+      "其於馬也，為美脊、為亟心、為下首、為薄蹄、為曳。其於輿也，為多眚、為通、為月、為盜。其於木也，為堅多心。",
+    ],
+    summaryQuote: "坎，陷也。坎為水、為溝瀆、為隱伏、為矯輮、為弓輪。",
+  },
+  離: {
+    key: "離",
+    virtueCanon: "離，麗也。",
+    xiantianCanon: "水火不相射……日以烜之。",
+    houtianCanon: "離也者，明也，萬物皆相見，南方之卦也。聖人南面而聽天下，嚮明而治，蓋取諸此也。",
+    familyCanon: "離再索而得女，故謂之中女。",
+    bodyAndAnimalCanon: "離為目，離為雉。",
+    broadImageryCanon: [
+      "離為火、為日、為電、為中女、為甲冑、為戈兵。",
+      "其於人也，為大腹、為乾卦、為鱉、為蟹、為蠃、為蚌、為龜。其於木也，為科上槁。",
+    ],
+    summaryQuote: "離，麗也。離為火、為日、為電、為中女、為甲冑、為戈兵。",
+  },
+  艮: {
+    key: "艮",
+    virtueCanon: "艮，止也。",
+    xiantianCanon: "山澤通氣……艮以止之。",
+    houtianCanon: "艮，東北之卦也，萬物之所成，終而所成始也，故曰成言乎艮。",
+    familyCanon: "艮三索而得男，故謂之少男。",
+    bodyAndAnimalCanon: "艮為手，艮為狗。",
+    broadImageryCanon: [
+      "艮為山、為徑路、為小石、為門闕、為果蓏、為閽寺、為指、為狗、為鼠、為黔喙之屬。",
+      "其於木也，為堅多節。",
+    ],
+    summaryQuote: "艮，止也。艮為山、為徑路、為小石、為門闕、為果蓏、為少男。",
+  },
+  兌: {
+    key: "兌",
+    virtueCanon: "兌，說也。",
+    xiantianCanon: "山澤通氣……兌以說之。",
+    houtianCanon: "兌，正秋也。萬物之所說也。故曰說言乎兌。",
+    familyCanon: "兌三索而得女，故謂之少女。",
+    bodyAndAnimalCanon: "兌為口，兌為羊。",
+    broadImageryCanon: [
+      "兌為澤、為少女、為巫、為口舌、為毀折、為附決。",
+      "其於地也，為剛鹵，為妾、為羊。",
+    ],
+    summaryQuote: "兌，說也。兌為澤、為少女、為巫、為口舌、為附決。",
+  },
+};
+
+export function getTrigramShuoGuaProfile(key: ShuoGuaTrigramKey): TrigramShuoGuaProfile {
+  return SHUOGUA_BY_TRIGRAM[key];
+}
+
+export function describeTrigramElementInteraction(
+  upperEl: "金" | "木" | "水" | "火" | "土",
+  lowerEl: "金" | "木" | "水" | "火" | "土",
+): { relationLabel: string; plainHint: string; tone: "jade" | "gold" | "cinnabar" } {
+  if (upperEl === lowerEl) {
+    return {
+      relationLabel: `上下比和（同屬${upperEl}）`,
+      plainHint: "外境與內在同氣相求、步調一致，凝聚力強，須防過度單一而缺乏外部制衡。",
+      tone: "gold",
+    };
+  }
+  const gen: Record<string, string> = { 木: "火", 火: "土", 土: "金", 金: "水", 水: "木" };
+  const ctrl: Record<string, string> = { 木: "土", 土: "水", 水: "火", 火: "金", 金: "木" };
+  if (gen[upperEl] === lowerEl) {
+    return {
+      relationLabel: `外生內（上${upperEl}生下${lowerEl}）`,
+      plainHint: "外在環境與資源主動滋養內在主體，順勢承接即能放大成果。",
+      tone: "jade",
+    };
+  }
+  if (gen[lowerEl] === upperEl) {
+    return {
+      relationLabel: `內生外（下${lowerEl}生上${upperEl}）`,
+      plainHint: "內在能量持續向外輸出付出，利於表達與開拓，同時需留意自身體力與資源補給。",
+      tone: "gold",
+    };
+  }
+  if (ctrl[upperEl] === lowerEl) {
+    return {
+      relationLabel: `外剋內（上${upperEl}剋下${lowerEl}）`,
+      plainHint: "外部規則、環境或對手帶來明顯壓力，宜先守穩邊界、以柔化剛，避免正面硬碰。",
+      tone: "cinnabar",
+    };
+  }
+  return {
+    relationLabel: `內剋外（下${lowerEl}剋上${upperEl}）`,
+    plainHint: "內在主導意志能突破外境限制，適合主動破局與定調，但須兼顧節奏與人和。",
+    tone: "jade",
+  };
 }

@@ -4,7 +4,9 @@ import { getHexagramYaoCi, getYongJiuYongLiu } from "@/lib/data/iching384YaoCiDB
 import {
   ICHING_TEN_WINGS_DB,
   WENYAN_QIAN_KUN_DB,
+  getTrigramShuoGuaProfile,
   searchTenWings,
+  type ShuoGuaTrigramKey,
 } from "@/lib/data/ichingTenWingsDB";
 
 import React, { useMemo, useState } from "react";
@@ -264,6 +266,15 @@ export function HexagramDeepReadModal({
                 { label: "《大象傳》", tone: "tone-gold", text: hex.xiangZhuan, serif: true },
                 { label: "《雜卦傳》", tone: "tone-indigo", text: hex.zaGua, serif: true },
                 { label: "《序卦傳》", tone: "tone-jade", text: report.extended.xuGuaZhuan, serif: false },
+                {
+                  label: "《說卦傳》",
+                  tone: "tone-gold",
+                  text:
+                    hex.upperTrigram === hex.lowerTrigram
+                      ? `${getTrigramShuoGuaProfile(hex.upperTrigram).virtueCanon}${getTrigramShuoGuaProfile(hex.upperTrigram).broadImageryCanon[0]}`
+                      : `上${hex.upperTrigram}：${getTrigramShuoGuaProfile(hex.upperTrigram).summaryQuote} 下${hex.lowerTrigram}：${getTrigramShuoGuaProfile(hex.lowerTrigram).summaryQuote}`,
+                  serif: true,
+                },
                 { label: "京房宮位", tone: "text-[var(--text-main)]", text: report.jingFang.rankPlainTip, serif: false },
               ].map((row) => (
                 <div
@@ -650,14 +661,29 @@ export function TrigramEncyclopediaModal({
       description={`先天數 ${trigram.xiantianNum}（${trigram.xiantianDir}） · 後天洛書數 ${trigram.houtianLuoshu}（${trigram.houtianDir}） · 卦德：${trigram.virtue}`}
     >
       <div className="p-4 sm:p-6 space-y-5">
-        <div className="editorial-callout callout-gold px-4 py-3.5 space-y-1">
-          <div className="text-[11px] font-bold tracking-[0.1em] tone-gold">
-            《周易・說卦傳》原典
-          </div>
-          <p className="font-serif-editorial text-[14.5px] sm:text-[15px] text-[var(--text-main)] leading-[1.92] tracking-[0.03em]">
-            {trigram.shuoGuaQuote}
-          </p>
-        </div>
+        {(() => {
+          const sg = getTrigramShuoGuaProfile(trigram.key);
+          return (
+            <div className="editorial-callout callout-gold px-4 py-3.5 space-y-2">
+              <div className="text-[11px] font-bold tracking-[0.1em] tone-gold">
+                《周易・說卦傳》原典全錄（第七・五・十一章）
+              </div>
+              <p className="font-serif-editorial text-[13.5px] tone-cinnabar leading-[1.82]">
+                {sg.virtueCanon} {sg.houtianCanon}（先天：{sg.xiantianCanon}）
+              </p>
+              <div className="space-y-1">
+                {sg.broadImageryCanon.map((para, idx) => (
+                  <p
+                    key={`tri-sg-${idx}`}
+                    className="font-serif-editorial text-[14.5px] sm:text-[15px] text-[var(--text-main)] leading-[1.92] tracking-[0.03em]"
+                  >
+                    {para}
+                  </p>
+                ))}
+              </div>
+            </div>
+          );
+        })()}
 
         <p className="text-[13.5px] text-[var(--text-secondary)] leading-[1.85]">
           {trigram.plainGuide}
@@ -1091,17 +1117,36 @@ export function MeihuaReportModal({
 }
 
 
+export type TenWingsTabKey =
+  | "xici-shang"
+  | "xici-xia"
+  | "shuogua"
+  | "xugua"
+  | "zagua"
+  | "wenyan";
+
 export function TenWingsReaderModal({
   open,
   onClose,
+  initialTab = "xici-shang",
+  focusTrigram = null,
 }: {
   open: boolean;
   onClose: () => void;
+  initialTab?: TenWingsTabKey;
+  focusTrigram?: ShuoGuaTrigramKey | null;
 }) {
-  const [activeKey, setActiveKey] = useState<
-    "xici-shang" | "xici-xia" | "shuogua" | "xugua" | "zagua" | "wenyan"
-  >("xici-shang");
+  const [activeKey, setActiveKey] = useState<TenWingsTabKey>(initialTab);
+  const [selectedTrigramChip, setSelectedTrigramChip] = useState<ShuoGuaTrigramKey | null>(focusTrigram);
   const [query, setQuery] = useState("");
+
+  React.useEffect(() => {
+    if (open) {
+      setActiveKey(initialTab);
+      setSelectedTrigramChip(focusTrigram);
+      setQuery("");
+    }
+  }, [open, initialTab, focusTrigram]);
 
   const searchHits = useMemo(() => searchTenWings(query), [query]);
   const activeTreatise = ICHING_TEN_WINGS_DB.find((t) => t.slug === activeKey);
@@ -1211,6 +1256,40 @@ export function TenWingsReaderModal({
               <div className="text-xs text-[var(--text-secondary)]">
                 {activeTreatise.description}
               </div>
+              {activeTreatise.slug === "shuogua" && (
+                <div className="flex flex-wrap items-center gap-1.5 pb-1">
+                  <span className="text-[11px] font-semibold text-[var(--text-muted)]">
+                    單卦高亮聚焦：
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedTrigramChip(null)}
+                    className={`px-2 py-0.5 rounded-md text-[11px] font-semibold cursor-pointer transition-colors ${
+                      selectedTrigramChip === null
+                        ? "btn-imperial"
+                        : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    全篇
+                  </button>
+                  {(["乾", "兌", "離", "震", "巽", "坎", "艮", "坤"] as const).map((tk) => (
+                    <button
+                      key={`sg-chip-${tk}`}
+                      type="button"
+                      onClick={() =>
+                        setSelectedTrigramChip((prev) => (prev === tk ? null : tk))
+                      }
+                      className={`px-2 py-0.5 rounded-md text-[11px] font-bold cursor-pointer transition-colors ${
+                        selectedTrigramChip === tk
+                          ? "btn-imperial"
+                          : "surface-elevated text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      {TRIGRAM_BY_KEY[tk].unicode} {tk}
+                    </button>
+                  ))}
+                </div>
+              )}
               {activeTreatise.chapters.map((ch, idx) => (
                 <div
                   key={`${activeTreatise.slug}-${idx}`}
@@ -1220,14 +1299,24 @@ export function TenWingsReaderModal({
                     {ch.chapterTitle}
                   </div>
                   <div className="space-y-2">
-                    {ch.paragraphs.map((p, pi) => (
-                      <p
-                        key={`${activeTreatise.slug}-${idx}-${pi}`}
-                        className="font-serif-editorial text-[13.5px] leading-[1.9] text-[var(--text-main)]"
-                      >
-                        {p}
-                      </p>
-                    ))}
+                    {ch.paragraphs.map((p, pi) => {
+                      const isFocused =
+                        activeTreatise.slug === "shuogua" &&
+                        Boolean(selectedTrigramChip) &&
+                        p.includes(selectedTrigramChip as string);
+                      return (
+                        <p
+                          key={`${activeTreatise.slug}-${idx}-${pi}`}
+                          className={`font-serif-editorial text-[13.5px] leading-[1.9] rounded-lg transition-colors ${
+                            isFocused
+                              ? "bg-[var(--accent-gold-bg)] border-l-2 border-[var(--accent-gold)] px-3 py-1.5 text-[var(--text-main)] font-semibold"
+                              : "text-[var(--text-main)]"
+                          }`}
+                        >
+                          {p}
+                        </p>
+                      );
+                    })}
                   </div>
                 </div>
               ))}

@@ -36,6 +36,7 @@ import {
   MeihuaReportModal,
   TenWingsReaderModal,
   TrigramEncyclopediaModal,
+  type TenWingsTabKey,
 } from "@/components/panels/iching/IchingReadingModals";
 import { MeihuaYishuStudio } from "@/components/panels/iching/MeihuaYishuStudio";
 import type { BaguaArrangement } from "@/components/panels/iching/BaguaCompassSvg";
@@ -119,11 +120,11 @@ export function IchingBaguaStudioPage({
     syncUrlSubTab(next === "liuyao" ? null : next);
   };
 
-  // Tab 1: Bagua Compass & Interactive Trigram Combiner
+  // Tab 1: Bagua Compass & Interactive Trigram Combiner (Synced 1:1 with selectedKingWen)
   const [arrangement, setArrangement] = useState<BaguaArrangement>("xiantian");
   const [selectedTrigram, setSelectedTrigram] = useState<BaguaKey>("乾");
   const [upperTrigram, setUpperTrigram] = useState<BaguaKey>("乾");
-  const [lowerTrigram, setLowerTrigram] = useState<BaguaKey>("坤");
+  const [lowerTrigram, setLowerTrigram] = useState<BaguaKey>("乾");
 
   // Tab 2: 64-Hexagram Complete Classic Explorer + Interactive 6-Line Search
   const [selectedKingWen, setSelectedKingWen] = useState<number>(1);
@@ -141,6 +142,8 @@ export function IchingBaguaStudioPage({
   const [trigramModalOpen, setTrigramModalOpen] = useState(false);
   const [coinModalOpen, setCoinModalOpen] = useState(false);
   const [tenWingsModalOpen, setTenWingsModalOpen] = useState(false);
+  const [tenWingsInitialTab, setTenWingsInitialTab] = useState<TenWingsTabKey>("xici-shang");
+  const [tenWingsFocusTrigram, setTenWingsFocusTrigram] = useState<BaguaKey | null>(null);
   const [matrixOrder, setMatrixOrder] = useState<"kingwen" | "bagong">("kingwen");
   const [coinModalTab, setCoinModalTab] = useState<"coins" | "zhuxi">("coins");
   const [meihuaModalOpen, setMeihuaModalOpen] = useState(false);
@@ -190,6 +193,61 @@ export function IchingBaguaStudioPage({
     () => analyzeHexagramStructure(activeHex.kingWen),
     [activeHex.kingWen]
   );
+
+  // Bidirectional sync between 64-Hexagram Canon (selectedKingWen) and Bagua Compass (upper/lowerTrigram)
+  const selectHexagramWithSync = (kw: number) => {
+    const h = getHexagramByKingWen(kw);
+    setSelectedKingWen(h.kingWen);
+    setUpperTrigram(h.upperTrigram);
+    setLowerTrigram(h.lowerTrigram);
+    setSelectedTrigram(h.upperTrigram);
+  };
+
+  const handleSetUpperTrigram = (nextUpper: BaguaKey) => {
+    setUpperTrigram(nextUpper);
+    const nextHex = getHexagramByTrigrams(nextUpper, lowerTrigram);
+    setSelectedKingWen(nextHex.kingWen);
+  };
+
+  const handleSetLowerTrigram = (nextLower: BaguaKey) => {
+    setLowerTrigram(nextLower);
+    const nextHex = getHexagramByTrigrams(upperTrigram, nextLower);
+    setSelectedKingWen(nextHex.kingWen);
+  };
+
+  const handleSwapUpperLower = () => {
+    const nextUpper = lowerTrigram;
+    const nextLower = upperTrigram;
+    setUpperTrigram(nextUpper);
+    setLowerTrigram(nextLower);
+    const nextHex = getHexagramByTrigrams(nextUpper, nextLower);
+    setSelectedKingWen(nextHex.kingWen);
+  };
+
+  const handleOpenShuoGuaModal = (focusTrigram?: BaguaKey) => {
+    setTenWingsInitialTab("shuogua");
+    setTenWingsFocusTrigram(focusTrigram ?? selectedTrigram);
+    setTenWingsModalOpen(true);
+  };
+
+  const handleInspectTrigramInCompass = (key: BaguaKey) => {
+    setUpperTrigram(activeHex.upperTrigram);
+    setLowerTrigram(activeHex.lowerTrigram);
+    setSelectedTrigram(key);
+    setActiveTab("bagua");
+  };
+
+  const handleJumpToHexagramArchive = (kw: number) => {
+    setSearchQuery("");
+    setSectionFilter("all");
+    setUpperQuickFilter("all");
+    setLowerQuickFilter("all");
+    setPalaceFilter("all");
+    setSixLineSlots(["*", "*", "*", "*", "*", "*"]);
+    selectHexagramWithSync(kw);
+    setDossierTab("classics");
+    setActiveTab("hexagrams");
+  };
 
   // Load saved 6-line moving-line records safely on client
   useEffect(() => {
@@ -347,7 +405,7 @@ export function IchingBaguaStudioPage({
       (effectiveSixLinePattern || (upperQuickFilter !== "all" && lowerQuickFilter !== "all")) &&
       filteredHexagrams.length === 1
     ) {
-      setSelectedKingWen(filteredHexagrams[0].kingWen);
+      selectHexagramWithSync(filteredHexagrams[0].kingWen);
     }
   }, [effectiveSixLinePattern, upperQuickFilter, lowerQuickFilter, filteredHexagrams]);
 
@@ -357,7 +415,7 @@ export function IchingBaguaStudioPage({
     const targetHex = getHexagramByBinary(pendingInspect.binary);
     setActiveTab("hexagrams");
     setSearchQuery("");
-    setSelectedKingWen(targetHex.kingWen);
+    selectHexagramWithSync(targetHex.kingWen);
     setSixLineSlots(pendingInspect.binary.split("") as SixLineSlot[]);
     setMovingMask([1, 2, 3, 4, 5, 6].map((l) => pendingInspect.movingLines.includes(l)));
     if (pendingInspect.movingLines.length > 0) setDossierTab("moving");
@@ -368,7 +426,7 @@ export function IchingBaguaStudioPage({
   }, [pendingInspect, onConsumeInspect]);
 
   const openHexagramModal = (kingWen: number, options?: { resetMoving?: boolean }) => {
-    setSelectedKingWen(kingWen);
+    selectHexagramWithSync(kingWen);
     if (options?.resetMoving) {
       setMovingMask([false, false, false, false, false, false]);
       setSearchQuery("");
@@ -399,7 +457,7 @@ export function IchingBaguaStudioPage({
     const targetHex = getHexagramByBinary(binary);
     setActiveTab("hexagrams");
     setSearchQuery("");
-    setSelectedKingWen(targetHex.kingWen);
+    selectHexagramWithSync(targetHex.kingWen);
     setSixLineSlots(binary.split("") as SixLineSlot[]);
     setMovingMask([1, 2, 3, 4, 5, 6].map((l) => movingLines.includes(l)));
     if (openModal) {
@@ -590,16 +648,15 @@ export function IchingBaguaStudioPage({
           setSelectedTrigram={setSelectedTrigram}
           selectedTrigramEntry={selectedTrigramEntry}
           upperTrigram={upperTrigram}
-          setUpperTrigram={setUpperTrigram}
+          setUpperTrigram={handleSetUpperTrigram}
           lowerTrigram={lowerTrigram}
-          setLowerTrigram={setLowerTrigram}
+          setLowerTrigram={handleSetLowerTrigram}
+          onSwapUpperLower={handleSwapUpperLower}
           combinedHex={combinedHex}
           onOpenTrigramModal={() => setTrigramModalOpen(true)}
+          onOpenShuoGuaModal={handleOpenShuoGuaModal}
           onOpenHexagramModal={(kw) => openHexagramModal(kw)}
-          onJumpToHexagramArchive={(kw) => {
-            setSelectedKingWen(kw);
-            setActiveTab("hexagrams");
-          }}
+          onJumpToHexagramArchive={handleJumpToHexagramArchive}
         />
       )}
 
@@ -629,7 +686,11 @@ export function IchingBaguaStudioPage({
               setCoinModalTab(tab);
               setCoinModalOpen(true);
             }}
-            onOpenTenWingsModal={() => setTenWingsModalOpen(true)}
+            onOpenTenWingsModal={() => {
+              setTenWingsInitialTab("xici-shang");
+              setTenWingsFocusTrigram(null);
+              setTenWingsModalOpen(true);
+            }}
             onSwitchToMovingDossier={() => setDossierTab("moving")}
           />
 
@@ -640,7 +701,7 @@ export function IchingBaguaStudioPage({
               activeKingWen={activeHex.kingWen}
               matrixOrder={matrixOrder}
               setMatrixOrder={setMatrixOrder}
-              onSelectKingWen={setSelectedKingWen}
+              onSelectKingWen={selectHexagramWithSync}
               onOpenHexagramModal={(kw) => openHexagramModal(kw)}
               onResetAllFilters={() => {
                 setSearchQuery("");
@@ -677,6 +738,8 @@ export function IchingBaguaStudioPage({
               onSaveCurrentRecord={handleSaveCurrentRecord}
               onRestoreRecord={handleRestoreRecord}
               onDeleteRecord={handleDeleteRecord}
+              onInspectTrigramInCompass={handleInspectTrigramInCompass}
+              onOpenShuoGuaModal={handleOpenShuoGuaModal}
             />
           </div>
         </div>
@@ -734,7 +797,7 @@ export function IchingBaguaStudioPage({
         open={hexModalOpen}
         onOpenChange={setHexModalOpen}
         kingWen={activeHex.kingWen}
-        onSelectKingWen={(kw) => setSelectedKingWen(kw)}
+        onSelectKingWen={(kw) => selectHexagramWithSync(kw)}
         movingMask={effectiveMovingMask}
         onToggleMovingAt={toggleMovingAt}
         onClearMoving={() => {
@@ -758,6 +821,8 @@ export function IchingBaguaStudioPage({
       <TenWingsReaderModal
         open={tenWingsModalOpen}
         onClose={() => setTenWingsModalOpen(false)}
+        initialTab={tenWingsInitialTab}
+        focusTrigram={tenWingsFocusTrigram}
       />
 
       <CoinCastAndZhuxiModal
