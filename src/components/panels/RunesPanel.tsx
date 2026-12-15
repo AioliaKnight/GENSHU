@@ -132,9 +132,21 @@ function CarvedRuneStone({
             width="60"
             height="90"
           >
-            <feDropShadow dx="0" dy="1" stdDeviation="1.15" floodColor="#000000" floodOpacity="0.88" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed={rune.index} result="stoneGrain" />
+            <feDisplacementMap in="SourceGraphic" in2="stoneGrain" scale="0.65" xChannelSelector="R" yChannelSelector="G" result="chiseled" />
+            <feDropShadow in="chiseled" dx="0" dy="1.1" stdDeviation="1.15" floodColor="#000000" floodOpacity="0.9" />
           </filter>
         </defs>
+        {/* Subtle recessed dark groove beneath carved stroke for 3D slate engraving depth */}
+        <g transform="translate(0, 0.8)" opacity="0.45">
+          {rune.svgOutlinePath ? (
+            <path d={rune.svgOutlinePath} fill="#0c0a08" fillRule="nonzero" />
+          ) : (
+            fallbackPaths?.map((d, idx) => (
+              <path key={idx} d={d} fill="#0c0a08" fillRule="nonzero" />
+            ))
+          )}
+        </g>
         <g filter={`url(#rune-glow-${rune.id}-${filterUid})`}>
           {rune.svgOutlinePath ? (
             <path d={rune.svgOutlinePath} fill={strokeColor} fillRule="nonzero" />
