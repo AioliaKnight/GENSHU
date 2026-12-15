@@ -1,7 +1,7 @@
 # GENSHU · 天機玄樞｜完整商業藍圖、市場戰略與募資計畫書（Business Blueprint v1.0）
 
 > **文件定位**：面向創辦人決策、策略合作夥伴與早期投資人（Angel / Pre-Seed / Seed）之完整商業營運藍圖  
-> **對應基準**：GENSHU · 天機玄樞 `v9.65`（CIS v6.0｜57 確定性引擎｜55 古典與實戰原典庫｜19 SSG 靜態模組｜86 項自動化測試＋47 項 Playwright 實機驗證）  
+> **對應基準**：GENSHU · 天機玄樞 `v9.73`（CIS v6.0｜63 確定性引擎｜58 古典與實戰原典庫｜19 SSG 靜態模組｜89 項自動化測試＋47 項 Playwright 實機驗證）  
 > **關聯文件**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌識別憲章 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [12 頁募資簡報講稿 (`PITCH_DECK_SCRIPT.md`)](./PITCH_DECK_SCRIPT.md) ｜ [線上可列印簡報 (`public/pitch/index.html`)](../public/pitch/index.html) ｜ [技術架構總覽 (`ARCHITECTURE.md`)](../ARCHITECTURE.md) ｜ [全平台登入・金流・App 落地規劃 (`PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)
 
 ---
@@ -12,7 +12,7 @@
 
 ### 為什麼現在是投資 GENSHU 的最佳時間點？
 1. **已跨過最昂貴的產品與技術研發期（非對稱起點）**：
-   - 在尚未動用外部募資前，團隊已獨立建成 **57 支確定性 TypeScript 推演引擎**、**55 座結構化東西典籍與敘事資料庫（1.79 MB / 26,777 行）**、**6 層 × 19 個靜態預渲染（SSG）專館**、**活盤動態追蹤系統（Living-Chart）**與完整的 **CIS v6.0 品牌美學資產**，並以 86 項自動化回歸測試、47 項 Playwright 實機跨裝置測試與 Clean Architecture 零跨層違規守住工程品質。
+   - 在尚未動用外部募資前，團隊已獨立建成 **63 支確定性 TypeScript 推演引擎**、**58 座結構化東西典籍與敘事資料庫（1.90 MB / 28,962 行）**、**6 層 × 19 個靜態預渲染（SSG）專館**、**活盤動態追蹤系統（Living-Chart）**與完整的 **CIS v6.0 品牌美學資產**，並以 89 項自動化回歸測試、47 項 Playwright 實機跨裝置測試與 Clean Architecture 零跨層違規守住工程品質。
    - **投資資金無須用來賭「產品做不做得出來」**，而是直接投入商業收費閉環、增長飛輪與跨區規模化。
 2. **反共識的極致單位經濟（Zero-Token 92%–96% 軟體毛利）**：
    - 市場上湧現大量 AI 套殼算命 App，本質是 LLM Prompt 包裝：每百萬次推演都必須向模型大廠繳交高昂 Token 費用，且回答漂移幻覺、毫無典籍護城河。
@@ -57,8 +57,8 @@
 | **商業變現廣度** | 單次報告／廣告 | 單一 B2C 訂閱 | 賣點數／Token 訂閱 | **B2C + B2P 顧問 + 文創實體 + 導師 + API** |
 
 ### 3.2 GENSHU 的四重結構性護城河
-1. **技術與成本護城河（Deterministic Zero-Token Engine）**：57 支純 TypeScript 引擎含 NASA VSOP87 星曆、秒級真太陽時、歷史夏令時校準、河洛理數與紫微飛星四化，全離線毫秒級推演；單核心無 DOM 依賴，一套程式碼直出 Web / iOS / Android / MCP API。
-2. **結構化典籍與跨學派壁壘（55 Classical & Narrative DBs × East-West Synthesis）**：1.79 MB、26,777 行經人工考證與回歸測試驗證的東西方原典庫，獨創「共識（天賦確認）× 分歧（自由意志張力）」雙軌模型，非單純文字拼湊可複製。
+1. **技術與成本護城河（Deterministic Zero-Token Engine）**：63 支純 TypeScript 引擎含 NASA VSOP87 星曆、秒級真太陽時、歷史夏令時校準、河洛理數與紫微飛星四化，全離線毫秒級推演；單核心無 DOM 依賴，一套程式碼直出 Web / iOS / Android / MCP API。
+2. **結構化典籍與跨學派壁壘（58 Classical & Narrative DBs × East-West Synthesis）**：1.90 MB、28,962 行經人工考證與回歸測試驗證的東西方原典庫，獨創「共識（天賦確認）× 分歧（自由意志張力）」雙軌模型，非單純文字拼湊可複製。
 3. **時間複利與數據遷移壁壘（Living-Chart & Personal Vault）**：用戶累積親友合盤檔案、活盤心流軌跡、流年驗證紀錄與占卜覺察日誌後，平台成為其個人化的「長期自我探索檔案館」，留存率與遷移成本隨使用月數持續攀升。
 4. **品牌信任與文化溢價（CIS v6.0 Editorial Moat）**：嚴守「零宿命恐嚇 × 零 Emoji × 零開發黑話 × 隱私優先」，讓高淨值都市白領與專業諮詢師都願意將 GENSHU 視為體面、理性的專業品牌並主動背書。
 
@@ -191,7 +191,7 @@
 2. **The Problem（市場痛點）**：傳統算命恐嚇老舊 vs AI 套殼幻覺燒錢——千億級自我探索市場缺乏值得信賴的新世代旗艦。
 3. **The Solution（產品解方）**：100% 確定性天文演算 × 東西十脈交叉印證 × 宋代美術館美學（放真實產品介面截圖：全盤總論＋雙人合盤＋宋版金句卡）。
 4. **Why Now & Market Size（為何是現在與市場規模）**：反景氣循環剛需、AI 時代反而凸顯「確定性典籍」稀缺價值；TAM / SAM / SOM 拆解（台灣→日本→北美）。
-5. **Product & Unfair Asset（已建成的非對稱資產）**：還沒拿融資就已完成的 57 引擎、55 原典與敘事庫、19 SSG 路由、Living-Chart 活盤與 86 項自動化測試＋Playwright 實機驗證。
+5. **Product & Unfair Asset（已建成的非對稱資產）**：還沒拿融資就已完成的 63 引擎、58 原典與敘事庫、19 SSG 路由、Living-Chart 活盤與 89 項自動化測試＋Playwright 實機驗證。
 6. **Secret Sauce & Moat（護城河與 Zero-Token 經濟）**：對比 AI 算命競品的毛利結構（95% vs 55%）、東西十脈分歧張力模型與活盤留存飛輪。
 7. **Business Model（四引擎複合變現）**：單次破冰買斷 → Pro B2C → Master B2P 顧問 → Craft-to-Commerce 實體文創 → 導師與 MCP API。
 8. **Go-To-Market & Viral Loops（增長飛輪）**：19 頁 SEO ＋ Threads/IG 金句卡裂變 ＋ 雙人合盤邀請 ＋ 創始命理師聯盟。

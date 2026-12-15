@@ -2,6 +2,13 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.73.1] — 2026-12-16 — 全倉內部技術、AI 開發契約與商業文件全面同步
+- **AI 開發契約與架構圖譜同步（`AGENTS.md`、`ARCHITECTURE.md`、`docs/README.md`、`docs/AI_DEVELOPER_GUIDE.md`）**：
+  - 補入 `node scripts/sync-knowledge-db.mjs --manifest-only` 離線清單同步規範與防限流規則。
+  - 新增「行星／相位符號正規化（`☉`/`℞`）」、「手機端零巢狀捲動陷阱與 16px 防縮放輸入框」、「《說卦傳》單一事實來源」三大工程守則，並修正 `docs/README.md`（五套測試套件）與 `AI_DEVELOPER_GUIDE.md`（`IchingBaguaStudioPage.tsx` 實檔路徑與 `v9.73+` 基線）。
+- **商業藍圖、簡報講稿與規模化路線圖數據對齊（`docs/BUSINESS_BLUEPRINT.md`、`docs/PITCH_DECK_SCRIPT.md`、`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`）**：
+  - 全線自 `v9.65`（57 引擎 / 55 資料庫 / 86 測試）同步至最新實測基線 **`v9.73`（63 確定性引擎 / 58 座原典與敘事資料庫 1.90 MB・28,962 行 / 89 項自動化測試）**。
+
 ## [v9.73] — 2026-12-16 — 八卦羅盤與六十四卦全典手機端滑動與檢索 UX 重構
 - **消除 64 卦全典手機端 720px 巢狀捲動陷阱（`IchingHexagramMatrix.tsx`、`IchingBaguaStudioPage.tsx`）**：
   - 手機端預設改為單行橫向滑動快選列（`snap-x`），垂直滑動頁面不再被 64 卦內框卡死；點「全表」可自然展開四欄矩陣，選卦後自動平滑捲動至詳解區（`dossierRef`）並收合全表。

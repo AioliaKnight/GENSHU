@@ -14,13 +14,13 @@ Read this contract together with [`docs/README.md`](./docs/README.md) (master do
   npm run build    # Full Next.js production build & static route bundle verification
   npm run test:e2e # Playwright 20-route browser smoke suite (Desktop/Mobile × Yang/Yin)
   ```
-- **Weekly Automated KB Sync**: `npm run kb:sync` regenerates `src/lib/data/githubResearchCatalog.generated.ts` and `src/lib/data/kbManifest.generated.ts`. **Never hand-edit `*.generated.ts`** — add new curated repos to `CURATED_REPOS` in `scripts/sync-knowledge-db.mjs` instead.
+- **KB Sync & Offline Manifest Update**: `npm run kb:sync` (requires authenticated `GITHUB_TOKEN` or `gh auth` to avoid the 60 req/hr limit; aborts if `< max(80, 75%)` repos succeed) regenerates both `*.generated.ts` files. When adding or editing local DBs offline, run `node scripts/sync-knowledge-db.mjs --manifest-only` to refresh `kbManifest.generated.ts` while preserving the live GitHub repo catalog. **Never hand-edit `*.generated.ts`**.
 
 ---
 
 ## 2. Product Direction & Commercialization Invariants
 1. **Pure Deterministic Core — No New LLM / AI Chat Wrappers**:
-   - The product strategy explicitly **sunsets 「天機問事」 and external LLM API integration (`OPENAI_API_KEY`)** in favor of 100% deterministic astronomical calculations, 55 classical & narrative canon DBs, and future human mentor handoffs.
+   - The product strategy explicitly **sunsets 「天機問事」 and external LLM API integration (`OPENAI_API_KEY`)** in favor of 100% deterministic astronomical calculations, 58 classical & narrative canon DBs (live stats in `src/lib/data/kbManifest.generated.ts`), and future human mentor handoffs.
    - Do **not** introduce new LLM/chatbot dependencies or unverified generative copy into core reading flows.
 2. **Three-TA & Six-Scenario Product Fit**:
    - Every UI change must serve at least one of the 3 official TAs defined in `src/lib/brand.ts` & `BRAND_CIS.md`:
@@ -75,3 +75,5 @@ For the full 19-page ownership matrix, API contracts, and step-by-step task play
 3. **Zero Hardcoded Dates / Years**: Never hardcode calendar dates (`"2026-06-15"`), default months (`6`), or birth-date `max` years; derive dynamically from `new Date()`.
 4. **Classical ZiWei Small Limit & Dual-Axis Nameology**: Compute ZiWei Small Limit using the 《紫微斗數全書》 SanHe opposite start formula; keep Nameology semantic WuXing (字義五行) cleanly separated from 5-grid stroke WuXing (五格數理五行).
 5. **Anti-Template & Zero-Jargon Copy**: No pictorial emojis in `src/`, no internal version badges (`v9.xx`) or library/storage names in UI copy, and avoid repetitive `不是……而是……` / `並非……而是……` template loops in narrative modules.
+6. **Planet/Aspect Symbol Normalization (`☉` / `℞`)**: Always strip astronomical glyphs and retrograde markers (`℞`) before matching planet names across Natal Chart, Aspect Patterns, and Kabbalah Tree engines (`astroPatternsEngine.ts`, `natalKabbalahEngine.ts`).
+7. **Mobile-First Zero Nested Scroll Traps**: Never trap mobile users (`< lg`) inside tall `max-h-[...] overflow-y-auto` multi-row grids; use single-row horizontal snap strips (`snap-x`) or natural document flow with `text-base` (16px) inputs to prevent iOS Safari focus zoom.

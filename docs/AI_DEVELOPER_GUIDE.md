@@ -2,7 +2,7 @@
 
 > **Purpose**: High-signal, zero-fluff engineering reference designed for AI coding agents (Antigravity, Gemini, Claude Code, Cursor) and human contributors to navigate, extend, and verify `mingli-studio` without guesswork or regressions.
 > **Companion Specs**: [`docs/README.md`](./README.md) (Master Doc Hub) ｜ [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) (Formulas, Invariants & Engine-to-Test Map) ｜ [`skills/metaphysics-algorithms/SKILL.md`](../skills/metaphysics-algorithms/SKILL.md) (Algorithm TDD Playbook).
-> **Live Baseline (v9.70+)**: **6 Layers × 19 Canonical Pages (20 routes incl. `/`)** ｜ **10 Serverless API Routes** ｜ **58 Knowledge DBs · 63 Engines** ｜ **5 Modular Test Suites (incl. Golden Benchmark & 100-Chart Fuzz) + Playwright 20-Route Browser Smoke Suite (`npm run test:e2e`)**.
+> **Live Baseline (v9.73+)**: **6 Layers × 19 Canonical Pages (20 routes incl. `/`)** ｜ **10 Serverless API Routes** ｜ **58 Knowledge DBs · 63 Engines** ｜ **5 Modular Test Suites (incl. Golden Benchmark & 100-Chart Fuzz) + Playwright 20-Route Browser Smoke Suite (`npm run test:e2e`)**.
 > **Single Source of Truth for Dynamic Counts**: Always check [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts) for live DB counts/sizes and run `npm run verify` for exact assertion counts rather than relying on static numbers in Markdown docs.
 
 ---
@@ -55,7 +55,7 @@ All 19 canonical modules render through `src/app/[module]/page.tsx` and `StudioA
 | **02 · 論證層** | `timing` | `AuspiciousTimingPage.tsx`, `DailyAlmanacDeepCard.tsx` | `multiSystemEngine.ts`, `almanacDeepEngine.ts` | `daoistMetaphysicsDB.ts`, `palaceAndTransitNarrativeDB.ts` |
 | **03 · 東方五脈** | `bazi` | `BaziPanel.tsx` | `baziEngine.ts`, `baziClassicsAndRules.ts`, `baziShenShaEngine.ts`, `baziInteractionsEngine.ts`, `baziSiheEngine.ts`, `trueSolarTime.ts` | `baziClassicalDeepDB.ts`, `baziQiongtongDitiansuiDB.ts`, `sanmingRishi120DB.ts`, `baziShenShaCanonDB.ts`, `baziTwelveStagesDB.ts`, `wuxingDeepDB.ts` |
 | **03 · 東方五脈** | `ziwei` | `ZiWeiGrid.tsx`, `ziwei/*` | `ziweiEngine.ts`, `ziweiHoroscopeEngine.ts` | `ziweiStarsDB.ts`, `ziweiAdjectiveStarsDB.ts`, `ziweiTwelvePalacesDB.ts`, `ziweiSixDomainsDB.ts`, `ziweiClassicsCanonDB.ts`, `ziweiSiHuaFeiXingDB.ts`, `palaceAndTransitNarrativeDB.ts` |
-| **03 · 東方五脈** | `iching` | `IchingStudioPanel.tsx` | `ichingStructureEngine.ts`, `meihuaEngine.ts`, `meihuaTiYongEngine.ts`, `heluoLishuEngine.ts` | `iching64Hexagrams.ts`, `iching384YaoCiDB.ts`, `ichingTenWingsDB.ts`, `ichingClassicsCanonDB.ts`, `heluoLishuCanonDB.ts` |
+| **03 · 東方五脈** | `iching` | `IchingBaguaStudioPage.tsx`, `iching/*` (`BaguaCompassSvg`, `IchingBaguaCompassTab`, `IchingHexagramQueryBar`, `IchingHexagramMatrix`, `IchingHexagramDossier`) | `ichingStructureEngine.ts`, `meihuaEngine.ts`, `meihuaTiYongEngine.ts`, `heluoLishuEngine.ts` | `iching64Hexagrams.ts`, `iching384YaoCiDB.ts`, `ichingTenWingsDB.ts`, `ichingClassicsCanonDB.ts`, `heluoLishuCanonDB.ts` |
 | **03 · 東方五脈** | `qimen` | `QimenAndDaliurenPanel.tsx` | `qimenLiveEngine.ts` | `qimen81PatternsDB.ts`, `qimenCanonDeepDB.ts`, `daliurenCanonDB.ts` |
 | **03 · 東方五脈** | `liuyao` | `LiuYaoPanel.tsx` | `liuyaoEngine.ts` | `iching64Hexagrams.ts`, `iching384YaoCiDB.ts`, `ichingTransformDB.ts` |
 | **03 · 東方五脈** | `fengshui` | `FengShuiLuopan.tsx` | `fengShuiAndCyclesEngine.ts`, `xuankongAndBazhaiEngine.ts`, `yangzhaiGuaEngine.ts` | `fengShuiXuanKongDB.ts`, `fengShuiAndCyclesDB.ts`, `actionAndNarrativePlaybookDB.ts` |
@@ -107,6 +107,12 @@ These rules come directly from past production bugs and audits. Always check the
    - **Rule**: No pictorial emojis (`🔥`, `✨`, `⭐`) in `src/` (astronomical glyphs like `☉ ☽ ♃` and Lucide icons are allowed). Never display internal version tags (`v9.xx`) or dev/library jargon (`lunar-typescript`, `iztro`, `localStorage`) in user-facing copy. Avoid repetitive `不是……而是……` / `並非……而是……` boilerplate in narrative DBs and engines.
 7. **Client Fetch Safety & Hydration Safety**:
    - **Rule**: Every client `fetch()` must use `AbortController` with cleanup on unmount/re-trigger. Avoid calling `new Date()` in ways that diverge between SSR and client hydration when rendering static text directly.
+8. **Normalized Planet & Aspect Symbol Matching**:
+   - **Rule**: Strip leading astronomical glyphs (`☉☽☿♀♂♃♄♅♆♇`) and retrograde markers (`℞`) before comparing planet names across `astroPatternsEngine.ts` and `natalKabbalahEngine.ts`.
+9. **Mobile-First Zero Nested Scroll Traps & 16px Inputs**:
+   - **Rule**: On `< lg` mobile screens, avoid tall `max-h-[...] overflow-y-auto` multi-row boxes (use single-row horizontal `snap-x` strips or natural flow + `scrollIntoView` to detail views), and size search `<input>` at `text-base sm:text-[13px]` to prevent iOS Safari focus zoom.
+10. **ShuoGua Single Source of Truth (`ichingTenWingsDB.ts`)**:
+    - **Rule**: Both the Bagua Compass (`IchingBaguaCompassTab.tsx`) and 64-Hexagram Canon (`IchingHexagramDossier.tsx` / `IchingReadingModals.tsx`) must read 《說卦傳》 passages from `SHUOGUA_BY_TRIGRAM` / `SHUOGUA_ARRANGEMENT_CANON` and stay bidirectionally synced via `IchingBaguaStudioPage.tsx`.
 
 ---
 
@@ -130,7 +136,7 @@ Run all engine/architecture/editorial assertions via `npm run verify` (Node >= 2
 ### A. Adding a New Knowledge Database Module
 1. Create `src/lib/data/<domain>DB.ts` as a pure leaf module (only `import type` from `../types` or sibling data modules; zero imports from `engines/` or `components/`).
 2. Export it in `src/lib/data/index.ts` under the appropriate domain section.
-3. Run `node scripts/sync-knowledge-db.mjs --audit-only` (`npm run kb:audit`) to verify module count and integrity. (If updating `kbManifest.generated.ts`, ensure `githubResearchCatalog.generated.ts` is not degraded by GitHub API rate limits.)
+3. Run `node scripts/sync-knowledge-db.mjs --manifest-only && npm run kb:audit` to refresh `kbManifest.generated.ts` offline while preserving the live GitHub repo catalog (zero rate-limit risk).
 
 ### B. Modifying or Adding a Deterministic Engine
 1. Implement pure deterministic logic in `src/lib/engines/<engine>.ts` (no `fetch`, no `window`, no non-deterministic `Math.random()`).

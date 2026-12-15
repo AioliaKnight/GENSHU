@@ -8,8 +8,8 @@
 
 | 資訊類型 | 唯一權威來源 | 說明 |
 | :--- | :--- | :--- |
-| **典籍模組數、總容量、條目稽核與開源 Repo 目錄** | [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts)<br>[`src/lib/data/githubResearchCatalog.generated.ts`](../src/lib/data/githubResearchCatalog.generated.ts) | 由 `npm run kb:sync` / `npm run kb:audit` 自動生成與稽核，禁止手改 |
-| **回歸測試與架構守衛總數** | `npm run verify`（[`scripts/test-engines.mjs`](../scripts/test-engines.mjs)） | 即時執行四套模組化回歸與守衛測試 + TypeScript 嚴格檢查 |
+| **典籍模組數、總容量、條目稽核與開源 Repo 目錄** | [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts)<br>[`src/lib/data/githubResearchCatalog.generated.ts`](../src/lib/data/githubResearchCatalog.generated.ts) | 由 `npm run kb:sync`、`node scripts/sync-knowledge-db.mjs --manifest-only` 與 `npm run kb:audit` 自動生成與稽核，禁止手改 |
+| **回歸測試與架構守衛總數** | `npm run verify`（[`scripts/test-engines.mjs`](../scripts/test-engines.mjs)） | 即時執行五套模組化回歸與守衛測試（含黃金基準與百盤壓測）+ TypeScript 嚴格檢查 |
 | **實機瀏覽器與雙主題渲染驗證** | `npm run test:e2e`（[`scripts/smoke-e2e.mjs`](../scripts/smoke-e2e.mjs)） | Playwright 實測 20 條正式路由 × Desktop/Mobile × Yang/Yin |
 | **正式路由與 SEO Metadata 定義** | [`src/lib/seoRoutes.ts`](../src/lib/seoRoutes.ts) | 定義 `/` 與 19 個 `/[module]` 靜態路由與 JSON-LD |
 | **品牌色彩、字型與商品分級權益** | [`src/lib/palette.ts`](../src/lib/palette.ts) · [`src/lib/brand.ts`](../src/lib/brand.ts) · [`src/lib/entitlements.ts`](../src/lib/entitlements.ts) | CIS v6.0 程式端權威實作 |
