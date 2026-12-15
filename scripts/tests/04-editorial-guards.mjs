@@ -449,3 +449,15 @@ export async function run(ctx) {
   assert.ok(twSrc.includes("乾・文言傳") && twSrc.includes("坤・文言傳"), "ichingTenWingsDB.ts must include Qian & Kun Wenyan");
   console.log("✓ Test #68: Zhouyi 384 XiaoXiang & Ten Wings Completeness Guard passed");
 }
+
+// Test #69: Runes Engine Manual Casting & Multi-Dialect Transliterator Guard (v9.37)
+{
+  const runesEngineSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/engines/runesEngine.ts"), "utf8");
+  for (const fn of ["export function evaluateManualRunes", "export function transliterateToRunes", "export function decodeRunesToLatin"]) {
+    assert.ok(runesEngineSrc.includes(fn), `runesEngine.ts must export ${fn}`);
+  }
+  const runesPanelSrc = fs.readFileSync(path.join(process.cwd(), "src/components/panels/RunesPanel.tsx"), "utf8");
+  assert.ok(runesPanelSrc.includes("實體自選排盤") && runesPanelSrc.includes("古字轉寫・銘文"), "RunesPanel.tsx must render manual picking and transliterator tabs");
+  assert.equal(runesPanelSrc.includes("genshu-norns-preview"), true, "RunesPanel.tsx must use deterministic initial preview seed to avoid SSR hydration mismatch");
+  console.log("✓ Test #69: Runes Engine Manual Casting & Multi-Dialect Transliterator Guard passed");
+}

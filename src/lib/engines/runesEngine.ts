@@ -237,6 +237,116 @@ function detectRuneSynergies(drawn: DrawnRuneItem[]): RunePairSynergy[] {
   return out.slice(0, 3);
 }
 
+function buildRuneSpreadResult(params: {
+  spreadId: RuneSpreadId;
+  question: string;
+  seed: string;
+  allowMerkstave: boolean;
+  drawn: DrawnRuneItem[];
+  baziXiYong?: ElementName[];
+  birthRuneId?: string;
+}): RuneSpreadResult {
+  const spread = RUNE_SPREAD_META[params.spreadId] || RUNE_SPREAD_META.norns;
+  const cleanQ = params.question.trim() || "此刻最需要洞察的局勢走向與行動策略？";
+  const now = new Date();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const castTime = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  const { drawn, allowMerkstave, seed } = params;
+
+  const aettCounts: Record<RuneAett, number> = {
+    弗雷亞之組: 0,
+    海姆達爾之組: 0,
+    提爾之組: 0,
+  };
+  const elementCounts: Record<"火" | "水" | "風" | "土", number> = {
+    火: 0,
+    水: 0,
+    風: 0,
+    土: 0,
+  };
+  let merkstaveCount = 0;
+  let avgScore = 0;
+
+  for (const item of drawn) {
+    aettCounts[item.rune.aett] += 1;
+    elementCounts[item.rune.element] += 1;
+    if (item.orientation === "逆位") merkstaveCount += 1;
+    avgScore += scoreRune(item);
+  }
+  avgScore = drawn.length > 0 ? Math.round(avgScore / drawn.length) : 68;
+
+  const dominantAett = (Object.entries(aettCounts).sort((a, b) => b[1] - a[1])[0]?.[0] ||
+    "弗雷亞之組") as RuneAett;
+  const dominantEl = (Object.entries(elementCounts).sort((a, b) => b[1] - a[1])[0]?.[0] ||
+    "火") as "火" | "水" | "風" | "土";
+
+  const aettThemeMap: Record<RuneAett, string> = {
+    弗雷亞之組: "【弗雷亞之組】主導——焦點在現實資源、財富變現、行動啟動與價值交換。",
+    海姆達爾之組: "【海姆達爾之組】主導——焦點在外部變局洗牌、耐力淬鍊、防禦保護與深層轉化。",
+    提爾之組: "【提爾之組】主導——焦點在策略決斷、夥伴協作、人脈共識與長期資產佈局。",
+  };
+
+  const tendency: RuneSpreadResult["tendency"] =
+    avgScore >= 76
+      ? "順風顯化"
+      : avgScore >= 62
+      ? "主動破局"
+      : avgScore >= 50
+      ? "沉澱轉化"
+      : "謹慎防禦";
+
+  const choiceComparison =
+    params.spreadId === "choice_two" ? evaluateRuneChoice(drawn) : undefined;
+  const pairSynergies = detectRuneSynergies(drawn);
+
+  const linkParts: string[] = [];
+  if (params.birthRuneId && drawn.some((d) => d.rune.id === params.birthRuneId)) {
+    const hit = drawn.find((d) => d.rune.id === params.birthRuneId)!;
+    linkParts.push(`✦ 高度呼應！你的個人本命盧恩【${hit.rune.glyph} ${hit.rune.nameZh}】親自現身於「${hit.positionLabel}」，代表此事與你的核心天賦高度相關，請相信自身直覺主導權。`);
+  }
+  if (params.baziXiYong && params.baziXiYong.length > 0) {
+    const mapped = RUNE_TO_BAZI_EL[dominantEl];
+    const xiMatch = mapped.some((el) => params.baziXiYong!.includes(el));
+    linkParts.push(
+      xiMatch
+        ? `東西五行共振：本陣主導元素【${dominantEl}象】與你的八字喜用神（${params.baziXiYong.join("、")}）同頻相助，順勢執行勝率加乘！`
+        : `東西平衡提醒：本陣偏重【${dominantEl}象】，可搭配補益你八字喜用神（${params.baziXiYong.join("、")}）的節奏與環境來平衡落地。`
+    );
+  }
+
+  const lead = drawn[0];
+  const finalRune = drawn[drawn.length - 1];
+  const synthesisVerdict =
+    params.spreadId === "single"
+      ? `單符抽得【${lead.rune.glyph} ${lead.rune.nameZh}（${lead.orientation}）】。${aettThemeMap[dominantAett]} ${lead.activePlain}`
+      : `本陣由${aettThemeMap[dominantAett]} 起手為【${lead.rune.glyph} ${lead.rune.nameZh}（${lead.orientation}）】，終局收束於【${finalRune.rune.glyph} ${finalRune.rune.nameZh}（${finalRune.orientation}）】${merkstaveCount > 0 ? `（含 ${merkstaveCount} 枚 Merkstave 逆位提醒先補齊細節風控）` : "（全陣無逆位阻滯，氣流清澈順暢）"}。`;
+
+  const actionChecklist = Array.from(
+    new Set(drawn.map((d) => `${d.rune.glyph} ${d.rune.nameEn}：${d.rune.actionAdvice}`))
+  ).slice(0, 3);
+
+  return {
+    spreadId: params.spreadId,
+    spreadName: spread.name,
+    question: cleanQ,
+    seed,
+    castTime,
+    allowMerkstave,
+    drawn,
+    aettCounts,
+    dominantAett,
+    elementCounts,
+    merkstaveCount,
+    overallScore: avgScore,
+    tendency,
+    choiceComparison,
+    pairSynergies,
+    eastWestLinkNote: linkParts.join(" "),
+    synthesisVerdict,
+    actionChecklist,
+  };
+}
+
 export function castRunes(input: {
   spreadId: RuneSpreadId;
   question: string;
@@ -250,10 +360,6 @@ export function castRunes(input: {
   const allowMerkstave = input.allowMerkstave !== false;
   const seed = input.seed?.trim() || generateEntropySeed();
   const rng = mulberry32(xmur3(`${seed}|${input.spreadId}|${cleanQ}`)());
-
-  const now = new Date();
-  const pad = (n: number) => String(n).padStart(2, "0");
-  const castTime = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
 
   // Fisher-Yates shuffle on authentic 24 Elder Futhark pool
   const pool = [...ELDER_FUTHARK_24];
@@ -283,98 +389,228 @@ export function castRunes(input: {
     };
   });
 
-  // Aettir & Element counts
-  const aettCounts: Record<RuneAett, number> = {
-    弗雷亞之組: 0,
-    海姆達爾之組: 0,
-    提爾之組: 0,
-  };
-  const elementCounts: Record<"火" | "水" | "風" | "土", number> = {
-    火: 0,
-    水: 0,
-    風: 0,
-    土: 0,
-  };
-  let merkstaveCount = 0;
-  let avgScore = 0;
-
-  for (const item of drawn) {
-    aettCounts[item.rune.aett] += 1;
-    elementCounts[item.rune.element] += 1;
-    if (item.orientation === "逆位") merkstaveCount += 1;
-    avgScore += scoreRune(item);
-  }
-  avgScore = Math.round(avgScore / drawn.length);
-
-  const dominantAett = (Object.entries(aettCounts).sort((a, b) => b[1] - a[1])[0]?.[0] ||
-    "弗雷亞之組") as RuneAett;
-  const dominantEl = (Object.entries(elementCounts).sort((a, b) => b[1] - a[1])[0]?.[0] ||
-    "火") as "火" | "水" | "風" | "土";
-
-  const aettThemeMap: Record<RuneAett, string> = {
-    弗雷亞之組: "【弗雷亞之組】主導——焦點在現實資源、財富變現、行動啟動與價值交換。",
-    海姆達爾之組: "【海姆達爾之組】主導——焦點在外部變局洗牌、耐力淬鍊、防禦保護與深層轉化。",
-    提爾之組: "【提爾之組】主導——焦點在策略決斷、夥伴協作、人脈共識與長期資產佈局。",
-  };
-
-  const tendency: RuneSpreadResult["tendency"] =
-    avgScore >= 76
-      ? "順風顯化"
-      : avgScore >= 62
-      ? "主動破局"
-      : avgScore >= 50
-      ? "沉澱轉化"
-      : "謹慎防禦";
-
-  const choiceComparison =
-    input.spreadId === "choice_two" ? evaluateRuneChoice(drawn) : undefined;
-  const pairSynergies = detectRuneSynergies(drawn);
-
-  // East-West Cross-Link with BaZi XiYongShen & Personal Birth Rune
-  const linkParts: string[] = [];
-  if (input.birthRuneId && drawn.some((d) => d.rune.id === input.birthRuneId)) {
-    const hit = drawn.find((d) => d.rune.id === input.birthRuneId)!;
-    linkParts.push(`✦ 高度呼應！你的個人本命盧恩【${hit.rune.glyph} ${hit.rune.nameZh}】親自現身於「${hit.positionLabel}」，代表此事與你的核心天賦高度相關，請相信自身直覺主導權。`);
-  }
-  if (input.baziXiYong && input.baziXiYong.length > 0) {
-    const mapped = RUNE_TO_BAZI_EL[dominantEl];
-    const xiMatch = mapped.some((el) => input.baziXiYong!.includes(el));
-    linkParts.push(
-      xiMatch
-        ? `東西五行共振：本陣主導元素【${dominantEl}象】與你的八字喜用神（${input.baziXiYong.join("、")}）同頻相助，順勢執行勝率加乘！`
-        : `東西平衡提醒：本陣偏重【${dominantEl}象】，可搭配補益你八字喜用神（${input.baziXiYong.join("、")}）的節奏與環境來平衡落地。`
-    );
-  }
-
-  const lead = drawn[0];
-  const finalRune = drawn[drawn.length - 1];
-  const synthesisVerdict =
-    input.spreadId === "single"
-      ? `單符抽得【${lead.rune.glyph} ${lead.rune.nameZh}（${lead.orientation}）】。${aettThemeMap[dominantAett]} ${lead.activePlain}`
-      : `本陣由${aettThemeMap[dominantAett]} 起手為【${lead.rune.glyph} ${lead.rune.nameZh}（${lead.orientation}）】，終局收束於【${finalRune.rune.glyph} ${finalRune.rune.nameZh}（${finalRune.orientation}）】${merkstaveCount > 0 ? `（含 ${merkstaveCount} 枚 Merkstave 逆位提醒先補齊細節風控）` : "（全陣無逆位阻滯，氣流清澈順暢）"}。`;
-
-  const actionChecklist = Array.from(
-    new Set(drawn.map((d) => `${d.rune.glyph} ${d.rune.nameEn}：${d.rune.actionAdvice}`))
-  ).slice(0, 3);
-
-  return {
+  return buildRuneSpreadResult({
     spreadId: input.spreadId,
-    spreadName: spread.name,
     question: cleanQ,
     seed,
-    castTime,
     allowMerkstave,
     drawn,
-    aettCounts,
-    dominantAett,
-    elementCounts,
-    merkstaveCount,
-    overallScore: avgScore,
-    tendency,
-    choiceComparison,
-    pairSynergies,
-    eastWestLinkNote: linkParts.join(" "),
-    synthesisVerdict,
-    actionChecklist,
+    baziXiYong: input.baziXiYong,
+    birthRuneId: input.birthRuneId,
+  });
+}
+
+/**
+ * Evaluate physically drawn rune stones (實體符石手動排盤反查)
+ * Respects authentic 15-Reversible vs 9-Symmetrical rules automatically.
+ */
+export function evaluateManualRunes(input: {
+  spreadId: RuneSpreadId;
+  question: string;
+  picks: Array<{ runeId: string; reversed?: boolean }>;
+  baziXiYong?: ElementName[];
+  birthRuneId?: string;
+}): RuneSpreadResult {
+  const spread = RUNE_SPREAD_META[input.spreadId] || RUNE_SPREAD_META.norns;
+  const byId = new Map(ELDER_FUTHARK_24.map((r) => [r.id, r]));
+
+  const drawn: DrawnRuneItem[] = spread.slots.map((slot, idx) => {
+    const pick = input.picks[idx];
+    const rune = (pick && byId.get(pick.runeId)) || ELDER_FUTHARK_24[idx % ELDER_FUTHARK_24.length];
+    const orientation: DrawnRuneItem["orientation"] = !rune.reversible
+      ? "對稱不可逆"
+      : pick?.reversed
+      ? "逆位"
+      : "正位";
+    const isRev = orientation === "逆位";
+    return {
+      positionIndex: idx + 1,
+      positionLabel: slot.label,
+      positionDesc: slot.desc,
+      rune,
+      orientation,
+      activeKeywords: isRev ? rune.merkstaveKeywords : rune.uprightKeywords,
+      activePlain: isRev ? rune.merkstavePlain : rune.uprightPlain,
+    };
+  });
+
+  const seedTag = `manual-${drawn.map((d) => `${d.rune.index}${d.orientation === "逆位" ? "r" : ""}`).join("-")}`;
+  return buildRuneSpreadResult({
+    spreadId: input.spreadId,
+    question: input.question,
+    seed: seedTag,
+    allowMerkstave: true,
+    drawn,
+    baziXiYong: input.baziXiYong,
+    birthRuneId: input.birthRuneId,
+  });
+}
+
+// =============================================================================
+// 3. Multi-Dialect Runic Transliterator (Riimut / Runify / Rune-Converter Standard)
+// =============================================================================
+export type RunicDialect = "elder" | "younger" | "futhorc";
+export type RunicSeparator = "double" | "single" | "cross" | "space";
+
+export interface RunicTransliterationResult {
+  dialect: RunicDialect;
+  dialectLabel: string;
+  input: string;
+  runicText: string;
+  latinBack: string;
+  matchedRunes: RuneDefinition[];
+}
+
+const SEPARATOR_CHAR: Record<RunicSeparator, string> = {
+  double: "᛬",
+  single: "᛫",
+  cross: "᛭",
+  space: " ",
+};
+
+const ELDER_DIGRAPHS: [string, string][] = [
+  ["th", "ᚦ"],
+  ["ng", "ᛜ"],
+  ["ei", "ᛇ"],
+  ["ae", "ᚨ"],
+  ["ch", "ᚲ"],
+  ["sh", "ᛋ"],
+];
+
+const ELDER_SINGLE: Record<string, string> = {
+  a: "ᚨ", b: "ᛒ", c: "ᚲ", d: "ᛞ", e: "ᛖ", f: "ᚠ", g: "ᚷ", h: "ᚺ",
+  i: "ᛁ", j: "ᛃ", k: "ᚲ", l: "ᛚ", m: "ᛗ", n: "ᚾ", o: "ᛟ", p: "ᛈ",
+  q: "ᚲ", r: "ᚱ", s: "ᛋ", t: "ᛏ", u: "ᚢ", v: "ᚠ", w: "ᚹ", x: "ᚲᛋ",
+  y: "ᛃ", z: "ᛉ", þ: "ᚦ", ð: "ᚦ", æ: "ᚨ", ö: "ᛟ", ø: "ᛟ",
+};
+
+const YOUNGER_DIGRAPHS: [string, string][] = [
+  ["th", "ᚦ"],
+  ["ng", "ᚾᚴ"],
+  ["au", "ᛅᚢ"],
+];
+
+const YOUNGER_SINGLE: Record<string, string> = {
+  a: "ᛅ", b: "ᛒ", c: "ᚴ", d: "ᛏ", e: "ᛁ", f: "ᚠ", g: "ᚴ", h: "ᚼ",
+  i: "ᛁ", j: "ᛁ", k: "ᚴ", l: "ᛚ", m: "ᛘ", n: "ᚾ", o: "ᚢ", p: "ᛒ",
+  q: "ᚴ", r: "ᚱ", s: "ᛋ", t: "ᛏ", u: "ᚢ", v: "ᚢ", w: "ᚢ", x: "ᚴᛋ",
+  y: "ᚢ", z: "ᛦ", þ: "ᚦ", ð: "ᚦ", æ: "ᛅ", ö: "ᚢ", ø: "ᚢ",
+};
+
+const FUTHORC_DIGRAPHS: [string, string][] = [
+  ["th", "ᚦ"],
+  ["ng", "ᛝ"],
+  ["ea", "ᛠ"],
+  ["eo", "ᛇ"],
+  ["ae", "ᚫ"],
+  ["oe", "ᛟ"],
+];
+
+const FUTHORC_SINGLE: Record<string, string> = {
+  a: "ᚪ", b: "ᛒ", c: "ᚳ", d: "ᛞ", e: "ᛖ", f: "ᚠ", g: "ᚷ", h: "ᚻ",
+  i: "ᛁ", j: "ᛄ", k: "ᚳ", l: "ᛚ", m: "ᛗ", n: "ᚾ", o: "ᚩ", p: "ᛈ",
+  q: "ᚳ", r: "ᚱ", s: "ᛋ", t: "ᛏ", u: "ᚢ", v: "ᚠ", w: "ᚹ", x: "ᛉ",
+  y: "ᚣ", z: "ᛋ", þ: "ᚦ", ð: "ᚦ", æ: "ᚫ",
+};
+
+const RUNE_TO_LATIN_MAP: Record<string, string> = {
+  "ᚠ": "f", "ᚢ": "u", "ᚦ": "th", "ᚨ": "a", "ᚩ": "o", "ᚪ": "a", "ᚫ": "ae",
+  "ᚱ": "r", "ᚲ": "k", "ᚳ": "c", "ᚴ": "k", "ᚷ": "g", "ᚹ": "w", "ᚺ": "h",
+  "ᚻ": "h", "ᚼ": "h", "ᚾ": "n", "ᛁ": "i", "ᛃ": "j", "ᛄ": "j", "ᛅ": "a",
+  "ᛇ": "ei", "ᛈ": "p", "ᛉ": "z", "ᛊ": "s", "ᛋ": "s", "ᛏ": "t", "ᛒ": "b",
+  "ᛖ": "e", "ᛗ": "m", "ᛘ": "m", "ᛚ": "l", "ᛜ": "ng", "ᛝ": "ng", "ᛞ": "d",
+  "ᛟ": "o", "ᛠ": "ea", "ᚣ": "y", "ᛦ": "r", "᛬": " ", "᛫": " ", "᛭": ". ",
+};
+
+const RUNE_BY_GLYPH = new Map<string, RuneDefinition>([
+  ...ELDER_FUTHARK_24.map((r) => [r.glyph, r] as [string, RuneDefinition]),
+  ["ᛋ", ELDER_FUTHARK_24[15]], // Sowilo variant ᛋ -> ᛊ
+]);
+
+export function decodeRunesToLatin(runicInput: string): string {
+  let out = "";
+  for (const ch of Array.from(runicInput)) {
+    out += RUNE_TO_LATIN_MAP[ch] ?? ch;
+  }
+  return out.replace(/\s+/g, " ").trim();
+}
+
+export function transliterateToRunes(
+  text: string,
+  options?: {
+    dialect?: RunicDialect;
+    phonetic?: boolean;
+    separator?: RunicSeparator;
+  }
+): RunicTransliterationResult {
+  const dialect = options?.dialect ?? "elder";
+  const phonetic = options?.phonetic !== false;
+  const sepChar = SEPARATOR_CHAR[options?.separator ?? "double"];
+
+  const dialectLabelMap: Record<RunicDialect, string> = {
+    elder: "古弗薩克 24 符（Elder Futhark · 西元 2–8 世紀）",
+    younger: "維京小弗薩克 16 符（Younger Futhark · 維京時代）",
+    futhorc: "盎格魯-撒克遜（Anglo-Saxon Futhorc · 5–11 世紀）",
+  };
+
+  const digraphs =
+    dialect === "elder"
+      ? ELDER_DIGRAPHS
+      : dialect === "younger"
+      ? YOUNGER_DIGRAPHS
+      : FUTHORC_DIGRAPHS;
+  const singles =
+    dialect === "elder"
+      ? ELDER_SINGLE
+      : dialect === "younger"
+      ? YOUNGER_SINGLE
+      : FUTHORC_SINGLE;
+
+  const lower = text.trim().toLowerCase();
+  let runic = "";
+  let i = 0;
+  while (i < lower.length) {
+    const ch = lower[i];
+    if (ch === " ") {
+      if (!runic.endsWith(sepChar)) runic += sepChar;
+      i += 1;
+      continue;
+    }
+    if (ch === "." || ch === "," || ch === "!" || ch === "?") {
+      runic += "᛭";
+      i += 1;
+      continue;
+    }
+    if (phonetic && i + 1 < lower.length) {
+      const pair = lower.slice(i, i + 2);
+      const hit = digraphs.find(([k]) => k === pair);
+      if (hit) {
+        runic += hit[1];
+        i += 2;
+        continue;
+      }
+    }
+    runic += singles[ch] ?? ch;
+    i += 1;
+  }
+
+  // Extract unique Elder Futhark runes present for energetic reading
+  const seen = new Set<string>();
+  const matchedRunes: RuneDefinition[] = [];
+  for (const glyph of Array.from(runic)) {
+    const def = RUNE_BY_GLYPH.get(glyph);
+    if (def && !seen.has(def.id)) {
+      seen.add(def.id);
+      matchedRunes.push(def);
+    }
+  }
+
+  return {
+    dialect,
+    dialectLabel: dialectLabelMap[dialect],
+    input: text,
+    runicText: runic,
+    latinBack: decodeRunesToLatin(runic),
+    matchedRunes,
   };
 }
