@@ -1,6 +1,6 @@
 import { calculateAstrocartography, calculateQizhengSiyu } from "./qizhengAndAcgEngine";
 import * as Astronomy from "astronomy-engine";
-import { ASTRO_HOUSES_DB } from "../data/astroAndHumanDesignDB";
+import { describeAspectPair, describePlanetPlacement } from "../data/astroLotsAndHousesDB";
 import type {
   BirthInput,
   LiveRetrogradePlanet,
@@ -420,9 +420,6 @@ export function calculateNatalChart(input: BirthInput): NatalChartResult {
     if (b.key !== "NorthNode") {
       elementsBalance[s.element] += b.key === "Sun" || b.key === "Moon" ? 2 : 1;
     }
-    const baseMeaning = PLANET_PLAIN[b.key] || "";
-    const houseInfo = ASTRO_HOUSES_DB[house];
-    const houseSuffix = houseInfo ? `｜落【${houseInfo.name}】：聚焦${houseInfo.domain}` : "";
     return {
       key: b.key,
       name: retro ? `${b.name}℞` : b.name,
@@ -433,10 +430,7 @@ export function calculateNatalChart(input: BirthInput): NatalChartResult {
       signElement: s.element,
       degreeInSign: s.degreeInSign,
       house,
-      plainMeaning:
-        (retro
-          ? `${baseMeaning}（本命逆行℞：能量內化反芻、獨立思考與大器晚成）`
-          : baseMeaning) + houseSuffix,
+      plainMeaning: describePlanetPlacement(b.key, s.name, s.element, house, retro),
     };
   });
 
@@ -476,7 +470,7 @@ export function calculateNatalChart(input: BirthInput): NatalChartResult {
             angle: def.angle,
             orb: Math.round(orb * 10) / 10,
             nature: def.nature,
-            note: def.note,
+            note: describeAspectPair(pA.key, pB.key, def.type, def.nature),
           });
           break;
         }

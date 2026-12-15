@@ -11,7 +11,12 @@
 
 import type { NatalAspect, NatalChartResult, NatalPlanetPosition } from "../types";
 import { getZodiacEditorial } from "../data/editorialCommentaryDB";
-import { CHART_RULER_HOUSE_DESC, describeArabicLotDetailed } from "../data/astroLotsAndHousesDB";
+import {
+  CHART_RULER_HOUSE_DESC,
+  describeArabicLotDetailed,
+  describeMidheavenCareerTrack,
+  describeWeakDignityCareerRisk,
+} from "../data/astroLotsAndHousesDB";
 
 export type TraditionalPlanetKey =
   | "Sun"
@@ -751,32 +756,62 @@ export function buildAstroDeepAnalysis(
   const retroPlanets = chart.planets.filter((p) => p.name.includes("℞")).map((p) => p.name);
 
   const moonEd = getZodiacEditorial(chart.moonSign);
-  const venusPlanet = chart.planets.find((p) => p.key === "Venus");
-  const venusEd = getZodiacEditorial(venusPlanet?.sign || chart.sunSign);
   const weakestDignity = [...dignities].sort((a, b) => a.score - b.score)[0];
+
+  // Dynamically check Big-Three elemental alignment (avoids falsely claiming "溫差" when aligned)
+  const ascElement = lonToSignData(ascLon, ascIdx).element || sun.signElement;
+  const bigThreeVerdict =
+    sun.signElement === moon.signElement && moon.signElement === ascElement
+      ? `你的太陽、月亮與上升同屬【${sun.signElement}象】，外在展現與內在需求高度一致、表裡如一；只需刻意補強較弱元素以免決策視角過於單一。`
+      : moon.signElement === ascElement || moon.signElement === sun.signElement
+      ? `你的月亮（${chart.moonSign}）與外顯特質已有交集，只要守住內在情緒節律，行動力與對外口碑便能穩定同步推進。`
+      : `你的外顯氣場（上升${chart.ascendantSign}・${ascElement}象）與內在情緒需求（月亮${chart.moonSign}・${moon.signElement}象）存在明顯節奏溫差，先把內在安全感安頓好，外在格局才會真正舒展。`;
+
+  const mcCareerNote = describeMidheavenCareerTrack(chart.midheavenSign);
+  const weakCareerRisk = describeWeakDignityCareerRisk(
+    weakestDignity.key,
+    `${weakestDignity.symbol}${weakestDignity.name}`,
+    weakestDignity.sign,
+    weakestDignity.house,
+    weakestDignity.statusTag
+  );
+
+  // Ground Firdaria timing verdict directly in the natal dignity & house of the current major lord
+  const firdariaMajorDignity = dignityMap[currentMajor.planet];
+  const firdariaMajorPlanetObj = planetByKey.get(currentMajor.planet);
+  const isMajorRetro = Boolean(firdariaMajorPlanetObj?.name.includes("℞"));
+  const firdariaConditionNote = firdariaMajorDignity
+    ? `當令主星【${firdariaMajorDignity.symbol}${firdariaMajorDignity.name}】在本命落第 ${firdariaMajorDignity.house} 宮（${firdariaMajorDignity.sign}・${firdariaMajorDignity.statusTag}／${firdariaMajorDignity.sectLabel}${isMajorRetro ? "・本命逆行℞" : ""}），${
+        firdariaMajorDignity.score >= 3 && !isMajorRetro
+          ? "屬於本命強勢順風主星，此段星限利於主動放大格局、加速推進代表作。"
+          : firdariaMajorDignity.score < 0 || isMajorRetro
+          ? "在本命帶磨練或內化特質，此段星限宜採「先築底盤、小步驗證、重質不搶快」策略。"
+          : "能量中性平穩，成敗高度取決於你在第 " + firdariaMajorDignity.house + " 宮領域的持續紀律投入。"
+      }`
+    : `當令主限由交點軸線主導，此階段容易出現非預期際遇與賽道轉折，宜順勢汰舊換新。`;
 
   const masterCommentary = {
     archetypeHeadline: `${sect.type === "diurnal" ? "日生" : "夜生"}${chart.sunSign} × ${lunarPhase.archetype}（命主${chartRuler.planetName}落第${chartRuler.house}宮）`,
     coreIdentity: `【優勢明牌】${chart.bigThreeSummary} 本命屬「${lunarPhase.name}」，${lunarPhase.insight} ${chartRuler.summary}${
       finalDispositor ? ` 全盤能量收束於定位核心【${finalDispositor}】，目標感集中。` : ""
-    } 【結構硬傷】但月亮落【${chart.moonSign}】，${moonEd.moonTruth} 【直斷結論】你外在形象與內在情緒需求有明顯溫差，先把內在安全感安頓好，外在格局才會真正舒展。`,
-    careerAndWealth: `【優勢明牌】天頂落【${chart.midheavenSign} ${chart.midheavenDegree}°】，精神點 ⊙ 落第 ${sData.house} 宮、福點 ⊗ 落第 ${fData.house} 宮；先天尊貴最強的【${strongestDignity.symbol}${strongestDignity.name}（${strongestDignity.statusTag}・第 ${strongestDignity.house} 宮）】${
+    } 【結構盲點】月亮落【${chart.moonSign}】，${moonEd.moonTruth} 【直斷結論】${bigThreeVerdict}`,
+    careerAndWealth: `【優勢明牌】天頂落【${chart.midheavenSign} ${chart.midheavenDegree}°】，${mcCareerNote} 精神點 ⊙ 落第 ${sData.house} 宮、福點 ⊗ 落第 ${fData.house} 宮；先天尊貴最強的【${strongestDignity.symbol}${strongestDignity.name}（${strongestDignity.statusTag}・第 ${strongestDignity.house} 宮）】${
       tightestHarmony
         ? `配【${tightestHarmony.planetA} ${tightestHarmony.type} ${tightestHarmony.planetB}（容許度 ${tightestHarmony.orb}°）】`
         : ""
-    }是你最省力的核心武器。【結構代價】但尊貴偏弱的【${weakestDignity.symbol}${weakestDignity.name}（${weakestDignity.statusTag}・第 ${weakestDignity.house} 宮）】與金星【${venusPlanet?.sign || chart.sunSign}】提醒：${venusEd.venusTruth} 【直斷結論】把主攻火力集中在第 ${sData.house} 宮專業輸出，並從第 ${fData.house} 宮變現，切忌用短板去跟別人硬拚。`,
+    }是你最省力的核心武器。【結構代價】${weakCareerRisk} 【直斷結論】把主攻火力集中在第 ${sData.house} 宮專業輸出，並從第 ${fData.house} 宮變現，切忌用短板去跟別人硬拚。`,
     tensionAndBreakthrough: `【結構張力】${
       tightestTension
-        ? `全盤最真實的摩擦點落在【${tightestTension.planetA} ${tightestTension.type} ${tightestTension.planetB}（容許度 ${tightestTension.orb}°）】，${tightestTension.note}——這正是你人生反覆觸發的核心慣性劇本，看懂就能提早改寫。`
-        : "全盤雖少劇烈刑沖，但反面代價就是容易因太順遂而缺乏危機感與跳出舒適圈的推力。"
+        ? `全盤最真實的摩擦點落在【${tightestTension.planetA} ${tightestTension.type} ${tightestTension.planetB}（容許度 ${tightestTension.orb}°）】，${tightestTension.note}這正是你人生反覆觸發的核心慣性劇本，看懂就能提早改寫。`
+        : "全盤雖少劇烈刑沖，反面代價則是容易因順遂而缺少危機感，主動設定挑戰目標反而更能激發潛能。"
     } 【逆行與宗派】${
       retroPlanets.length > 0
-        ? `本命帶 ${retroPlanets.length} 顆逆行行星（${retroPlanets.join("、")}），好處是思想獨立不隨波逐流，壞處是前期常因猶豫內耗而慢半拍。`
-        : "本命無逆行行星，好處是決斷快、行動直爽，壞處是容易少了二次複核就衝太快。"
-    } 依${sect.type === "diurnal" ? "日生盤" : "夜生盤"}宗派法則，【${sect.maleficContrary}】是你最須設停損線的凶星破口。【直斷結論】與其幻想消除張力，不如把刑沖能量導入具挑戰性的高難度專案。`,
+        ? `本命帶 ${retroPlanets.length} 顆逆行行星（${retroPlanets.join("、")}），好處是思想獨立不隨波逐流，代價是前期常因反覆校驗而慢半拍。`
+        : "本命無逆行行星，好處是決斷快、行動直爽，代價是容易少了二次複核就衝太快。"
+    } 依${sect.type === "diurnal" ? "日生盤" : "夜生盤"}宗派法則，【${sect.maleficContrary}】是你最須設停損線的凶星破口。【直斷結論】把這組刑沖張力導入具挑戰性的高難度專案，能直接轉化為長期成就引擎。`,
     timingGuidance: `【流運定調】依波斯古典「法達星限（Firdaria）」，實歲約 ${currentAge} 歲正行【${currentMajor.symbol}${currentMajor.zhName}主限（${currentMajor.startAge}–${currentMajor.endAge} 歲）】${
       currentSub ? `×【${currentSub.symbol}${currentSub.zhName}次限】` : ""
-    }，主旋律為「${currentMajor.theme}」。【好壞對照】當令主星若落強宮即為順風放大期，若逢本命弱勢或逆行則意味著『先修內功、莫急收割』。【直斷結論】務必交叉比對下方希臘歲運與印度吠陀大運，三者同向才重倉加碼，方向分歧就先小步驗證。`,
+    }，主旋律為「${currentMajor.theme}」。【本命實況】${firdariaConditionNote} 【直斷結論】交叉比對希臘年主星小限與印度吠陀大運，三者同向即放大攻勢，方向分歧則先小步試水。`,
   };
 
   return {

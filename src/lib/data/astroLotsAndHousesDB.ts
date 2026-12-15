@@ -120,3 +120,125 @@ export function describeMarsStressPattern(marsSign: string, marsHouse: number): 
   }
   return `火星落【${marsSign}第 ${marsHouse} 宮】屬情緒連動型體力，心情順時幹勁十足，一旦陷入委屈或人際內耗，體能與免疫力會立刻跟著下滑。`;
 }
+
+
+// =============================================================================
+// Planet × Sign Element × House Placement & Aspect-Pair Synthesizers (v9.70)
+// Eliminates generic textbook planet/aspect notes & off-topic career commentary.
+// =============================================================================
+
+const PLANET_ROLE_SHORT: Record<string, { role: string; arena: string }> = {
+  Sun: { role: "核心自我與人生意志", arena: "個人定位與主場存在感" },
+  Moon: { role: "內在情緒與安全感機制", arena: "情緒修復與親密需求" },
+  Mercury: { role: "思考邏輯與溝通表達", arena: "學習吸收、談判與文案決策" },
+  Venus: { role: "審美品味與價值吸引", arena: "人際磁場、合作偏好與金錢審美" },
+  Mars: { role: "行動驅力與競爭爆發", arena: "執行推進、衝突應對與體能節奏" },
+  Jupiter: { role: "擴張機遇與貴人視野", arena: "資源放大、跨界成長與幸運紅利" },
+  Saturn: { role: "紀律結構與長期責任", arena: "現實壓力、耐力鍛造與長線護城河" },
+  Uranus: { role: "獨立革新與破框變局", arena: "反共識突破與非典型轉折" },
+  Neptune: { role: "靈感想像與共情直覺", arena: "創意願景、美學滲透與邊界課題" },
+  Pluto: { role: "深層轉化與核心掌控", arena: "極端抗壓、資源重組與底層蛻變" },
+  NorthNode: { role: "今生進化主軸（真北交點）", arena: "走出慣性舒適圈的成長方向" },
+};
+
+const HOUSE_SHORT_ARENA: Record<number, string> = {
+  1: "第 1 宮（命宮・自我形象與主動開局）",
+  2: "第 2 宮（財帛宮・現金流與專業定價）",
+  3: "第 3 宮（兄弟宮・溝通寫作與日常學習）",
+  4: "第 4 宮（田宅宮・家庭根基與居住空間）",
+  5: "第 5 宮（子女宮・創意作品與戀愛舞台）",
+  6: "第 6 宮（奴僕宮・工作流程與身心節律）",
+  7: "第 7 宮（夫妻宮・一對一合作與伴侶契約）",
+  8: "第 8 宮（疾厄宮・深度合資與危機轉化）",
+  9: "第 9 宮（遷移宮・跨界遠行與專業視野）",
+  10: "第 10 宮（官祿宮・事業名聲與公開成就）",
+  11: "第 11 宮（福德宮・社群人脈與長期願景）",
+  12: "第 12 宮（玄秘宮・幕後深耕與潛意識修復）",
+};
+
+const ELEMENT_EXPRESSION_STYLE: Record<string, string> = {
+  火: "以直覺果斷、主動開創與高行動熱度展現",
+  土: "以務實穩健、重落地質感與長期累積展現",
+  風: "以理性思辨、資訊整合與彈性溝通展現",
+  水: "以敏銳共情、深層洞察與情感連結展現",
+};
+
+export function describePlanetPlacement(
+  planetKey: string,
+  signName: string,
+  signElement: string,
+  house: number,
+  isRetrograde: boolean
+): string {
+  const roleInfo = PLANET_ROLE_SHORT[planetKey] || { role: "行星能量", arena: "核心生命場域" };
+  const style = ELEMENT_EXPRESSION_STYLE[signElement] || "以獨特節奏展現";
+  const houseTxt = HOUSE_SHORT_ARENA[house] || `第 ${house} 宮`;
+  const retroNote = isRetrograde
+    ? "（本命逆行℞：能量偏向先向內反芻校驗再出手，獨立見解強、後發先至）"
+    : "";
+  return `掌管「${roleInfo.role}」，落【${signName}（${signElement}象）】${style}，實際聚焦在${houseTxt}${retroNote}。`;
+}
+
+export function describeAspectPair(
+  planetAKey: string,
+  planetBKey: string,
+  aspectType: "合相" | "六分相" | "四分刑" | "三分拱" | "二分沖",
+  nature: "和諧" | "張力" | "融合"
+): string {
+  const a = PLANET_ROLE_SHORT[planetAKey]?.role || "前星動能";
+  const b = PLANET_ROLE_SHORT[planetBKey]?.role || "後星動能";
+
+  if (aspectType === "合相" || nature === "融合") {
+    return `「${a}」與「${b}」高度疊加共振，兩股特質幾乎同步啟動，表現力極為集中鮮明。`;
+  }
+  if (aspectType === "三分拱") {
+    return `「${a}」與「${b}」天然順流互助，兩者幾乎無阻力串聯，是最省力的原生優勢通道。`;
+  }
+  if (aspectType === "六分相") {
+    return `「${a}」與「${b}」具備良性協作契機，只要主動投入行動就能互相放大成果。`;
+  }
+  if (aspectType === "四分刑") {
+    return `「${a}」與「${b}」容易在節奏或標準上互相拉扯摩擦，刻意建立折衷規則後反而會轉為最強突破動能。`;
+  }
+  return `「${a}」與「${b}」呈現兩極對望，容易在兩端之間擺盪或透過他人投射體會，關鍵在於兼顧雙方而非偏廢一端。`;
+}
+
+const MC_CAREER_TRACK: Record<string, string> = {
+  牡羊座: "天頂牡羊利於開拓型職涯、獨立掌舵、業務攻堅與從零建立個人旗艦招牌。",
+  金牛座: "天頂金牛利於金融資產、質感品牌、設計工藝、餐飲選物與可長期複利的實體事業。",
+  雙子座: "天頂雙子利於媒體內容、策略顧問、跨界商務、軟體工具與多線資訊整合角色。",
+  巨蟹座: "天頂巨蟹利於社群經營、人本服務、地產空間、品牌照護與高度信任型專業顧問。",
+  獅子座: "天頂獅子利於公開領導、個人品牌、創意總監、演說教學與高能見度的核心代表作。",
+  處女座: "天頂處女利於精密專業、系統架構、數據分析、健康醫療與靠高標準交付贏得口碑的領域。",
+  天秤座: "天頂天秤利於商務談判、法務公關、品牌美學、高階撮合與強強聯手的合夥事業。",
+  天蠍座: "天頂天蠍利於深度投研、危機重整、心理洞察、資本運作與高門檻利基專業。",
+  射手座: "天頂射手利於跨國業務、高等教育、出版傳播、戰略規劃與具遠見格局的成長型賽道。",
+  摩羯座: "天頂摩羯利於企業管理、制度建構、長期資產佈局與越資深越具權威議價權的主航道。",
+  水瓶座: "天頂水瓶利於科技創新、平台生態、前瞻研究、反共識策略與跨領域社群影響力。",
+  雙魚座: "天頂雙魚利於藝術美學、影音敘事、身心療癒、品牌共鳴與需要高度想像力的創意產業。",
+};
+
+export function describeMidheavenCareerTrack(mcSign: string): string {
+  const norm = mcSign.replace("白羊", "牡羊").replace("魔羯", "摩羯").replace("寶瓶", "水瓶").replace("人馬", "射手");
+  return MC_CAREER_TRACK[norm] || "天頂落位指向以個人核心專業累積長期公信力與代表作。";
+}
+
+export function describeWeakDignityCareerRisk(
+  planetKey: string,
+  planetName: string,
+  sign: string,
+  house: number,
+  statusTag: string
+): string {
+  const riskByPlanet: Record<string, string> = {
+    Sun: "事業曝光與自我定位易受外界評價干擾，切忌為了迎合他人標準而稀釋個人核心招牌。",
+    Moon: "工作續航力高度受情緒與環境安全感波動影響，務必先把作息與現金底倉穩住再衝刺業績。",
+    Mercury: "專案溝通與合約條款最容易出現資訊落差或分心多工，重要承諾與報價務必留書面紀錄。",
+    Venus: "資源定價與合作分潤容易因人情顧慮而讓利過頭，談條件時須守住清晰底線與價值對等。",
+    Mars: "執行節奏容易出現「過度硬扛」或「延遲啟動」兩極狀況，宜用明確里程碑取代臨時爆發。",
+    Jupiter: "擴張判斷容易過於樂觀或戰線拉太長，任何跨界投入前先做小規模驗證再放大資源。",
+    Saturn: "容易對長期責任感到壓力沉重或過度保守，把大目標拆成可驗證的季度節點最能穩步突破。",
+  };
+  const specific = riskByPlanet[planetKey] || "此星體處於非典型落位，推進相關事務時須刻意建立檢核清單與外部協作。";
+  return `尊貴偏弱的【${planetName}（${sign}・${statusTag}・第 ${house} 宮）】提醒：${specific}`;
+}

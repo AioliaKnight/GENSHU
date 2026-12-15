@@ -51,7 +51,7 @@
 ## 技術規格與品質稽核（CIS v6.0）
 
 - **技術棧**：Next.js `16.5.1`（Turbopack）+ React `19` + TypeScript `5.8`（`strict: true`）+ Tailwind CSS `4.3` + Framer Motion `15` + Three.js + `perfect-freehand`。
-- **確定性引擎核心**：零外部資料庫依賴、零 LLM 幻覺風險；內建純確定性十脈與活盤推演引擎、離線古典原典與實戰敘事資料庫（即時統計見 [`kbManifest.generated.ts`](./src/lib/data/kbManifest.generated.ts)），以及四套自動化回歸／分層邊界／CIS 測試與 Playwright 全路由瀏覽器煙霧測試。
+- **確定性引擎核心**：零外部資料庫依賴、零 LLM 幻覺風險；內建純確定性十脈與活盤推演引擎、離線古典原典與實戰敘事資料庫（即時統計見 [`kbManifest.generated.ts`](./src/lib/data/kbManifest.generated.ts)），以及五套自動化回歸／黃金基準／百盤壓測／分層邊界／CIS 測試與 Playwright 全路由瀏覽器煙霧測試。
 - **視覺與字型規範**：宋代汝窯天青 × 日式侘寂四階古宣／松煙雙極系統（`Cinzel` + `Cormorant Garamond` + `Noto Serif TC` + 自託管 `Erilaz` 古盧恩碑文字型）。
 - **隱私優先**：生辰與客戶檔案採本機 `IndexedDB + localStorage` 雙軌留存，免註冊即可完整體驗。
 

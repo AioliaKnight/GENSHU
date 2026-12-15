@@ -93,13 +93,21 @@ export function detectChartAspectPatterns(
 ): ChartAspectPattern[] {
   const patterns: ChartAspectPattern[] = [];
 
-  // Build adjacency map by aspect type
-  const hasAspect = (a: string, b: string, type: NatalAspect["type"]) =>
-    aspects.some(
-      (asp) =>
-        asp.type === type &&
-        ((asp.planetA === a && asp.planetB === b) || (asp.planetA === b && asp.planetB === a))
-    );
+  // Normalize planet labels (strip leading astronomical symbols, variation selectors & retrograde mark)
+  const normName = (raw: string) =>
+    raw.replace(/[☉☽☿♀♂♃♄♅♆♇☊\uFE0E℞\s]/g, "");
+
+  // Build adjacency map by aspect type using normalized names
+  const hasAspect = (a: string, b: string, type: NatalAspect["type"]) => {
+    const na = normName(a);
+    const nb = normName(b);
+    return aspects.some((asp) => {
+      if (asp.type !== type) return false;
+      const pA = normName(asp.planetA);
+      const pB = normName(asp.planetB);
+      return (pA === na && pB === nb) || (pA === nb && pB === na);
+    });
+  };
 
   const corePlanets = planets.slice(0, 10);
   const names = corePlanets.map((p) => p.name);
@@ -159,13 +167,12 @@ export function detectChartAspectPatterns(
 
   for (let i = 0; i < oppositions.length; i++) {
     const opp = oppositions[i];
-    const apexes = names.filter(
-      (n) =>
-        n !== opp.planetA &&
-        n !== opp.planetB &&
-        hasAspect(n, opp.planetA, "四分刑") &&
-        hasAspect(n, opp.planetB, "四分刑")
-    );
+    const oppA = normName(opp.planetA);
+    const oppB = normName(opp.planetB);
+    const apexes = names.filter((n) => {
+      const nn = normName(n);
+      return nn !== oppA && nn !== oppB && hasAspect(n, opp.planetA, "四分刑") && hasAspect(n, opp.planetB, "四分刑");
+    });
 
     if (apexes.length >= 2 && hasAspect(apexes[0], apexes[1], "二分沖") && grandCrossCount < 1) {
       grandCrossCount++;
@@ -198,8 +205,8 @@ export function detectChartAspectPatterns(
   const sextiles = aspects.filter((asp) => asp.type === "六分相");
   for (const sx of sextiles) {
     if (yodFound) break;
-    const pA = corePlanets.find((p) => p.name === sx.planetA);
-    const pB = corePlanets.find((p) => p.name === sx.planetB);
+    const pA = corePlanets.find((p) => normName(p.name) === normName(sx.planetA));
+    const pB = corePlanets.find((p) => normName(p.name) === normName(sx.planetB));
     if (!pA || !pB) continue;
     for (const apex of corePlanets) {
       if (apex.name === pA.name || apex.name === pB.name) continue;

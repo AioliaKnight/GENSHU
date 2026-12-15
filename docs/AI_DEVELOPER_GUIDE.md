@@ -2,7 +2,7 @@
 
 > **Purpose**: High-signal, zero-fluff engineering reference designed for AI coding agents (Antigravity, Gemini, Claude Code, Cursor) and human contributors to navigate, extend, and verify `mingli-studio` without guesswork or regressions.
 > **Companion Specs**: [`docs/README.md`](./README.md) (Master Doc Hub) ｜ [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) (Formulas, Invariants & Engine-to-Test Map) ｜ [`skills/metaphysics-algorithms/SKILL.md`](../skills/metaphysics-algorithms/SKILL.md) (Algorithm TDD Playbook).
-> **Live Baseline (v9.65+)**: **6 Layers × 19 Canonical Pages (20 routes incl. `/`)** ｜ **10 Serverless API Routes** ｜ **4 Modular Test Suites + Playwright 20-Route Browser Smoke Suite (`npm run test:e2e`)**.
+> **Live Baseline (v9.70+)**: **6 Layers × 19 Canonical Pages (20 routes incl. `/`)** ｜ **10 Serverless API Routes** ｜ **58 Knowledge DBs · 63 Engines** ｜ **5 Modular Test Suites (incl. Golden Benchmark & 100-Chart Fuzz) + Playwright 20-Route Browser Smoke Suite (`npm run test:e2e`)**.
 > **Single Source of Truth for Dynamic Counts**: Always check [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts) for live DB counts/sizes and run `npm run verify` for exact assertion counts rather than relying on static numbers in Markdown docs.
 
 ---
@@ -50,7 +50,7 @@ All 19 canonical modules render through `src/app/[module]/page.tsx` and `StudioA
 | **01 · 總論層** | `overview` | `OverviewPanel.tsx` | `overallSynthesisEngine.ts`, `multiSystemEngine.ts` | `vernacularNarrativeDB.ts`, `editorialCommentaryDB.ts`, `palaceAndTransitNarrativeDB.ts` |
 | **01 · 總論層** | `personal` | `PersonalProfilePanel.tsx` | `personalProfileEngine.ts`, `overallSynthesisEngine.ts` | `personalPlaybookDB.ts`, `vernacularNarrativeDB.ts` |
 | **02 · 論證層** | `cross` | `CrossVerificationPanel.tsx` | `crossVerificationEngine.ts` (6×10 weighted matrix), `multiSystemEngine.ts` | `annualNarrativeDB.ts`, `vernacularNarrativeDB.ts` |
-| **02 · 論證層** | `kline` | `FortuneKLineChart.tsx` | `baziEngine.ts`, `klineQuantEngine.ts` (MA5/MA10) | `baziSixtyJiazi.ts`, `annualNarrativeDB.ts` |
+| **02 · 論證層** | `kline` | `FortuneKLineChart.tsx` | `baziEngine.ts`, `klineQuantEngine.ts` (MA5/MA10 + Regime/Volatility) | `baziSixtyJiazi.ts`, `annualNarrativeDB.ts`, `actionAndNarrativePlaybookDB.ts` |
 | **02 · 論證層** | `compat` | `CompatibilityStudioPanel.tsx` | `compatibilityEngine.ts`, `vedicYogaAndCompatEngine.ts`, `humanDesignEngine.ts` | `compatibilityNarrativeDB.ts` |
 | **02 · 論證層** | `timing` | `AuspiciousTimingPage.tsx`, `DailyAlmanacDeepCard.tsx` | `multiSystemEngine.ts`, `almanacDeepEngine.ts` | `daoistMetaphysicsDB.ts`, `palaceAndTransitNarrativeDB.ts` |
 | **03 · 東方五脈** | `bazi` | `BaziPanel.tsx` | `baziEngine.ts`, `baziClassicsAndRules.ts`, `baziShenShaEngine.ts`, `baziInteractionsEngine.ts`, `baziSiheEngine.ts`, `trueSolarTime.ts` | `baziClassicalDeepDB.ts`, `baziQiongtongDitiansuiDB.ts`, `sanmingRishi120DB.ts`, `baziShenShaCanonDB.ts`, `baziTwelveStagesDB.ts`, `wuxingDeepDB.ts` |
@@ -58,10 +58,10 @@ All 19 canonical modules render through `src/app/[module]/page.tsx` and `StudioA
 | **03 · 東方五脈** | `iching` | `IchingStudioPanel.tsx` | `ichingStructureEngine.ts`, `meihuaEngine.ts`, `meihuaTiYongEngine.ts`, `heluoLishuEngine.ts` | `iching64Hexagrams.ts`, `iching384YaoCiDB.ts`, `ichingTenWingsDB.ts`, `ichingClassicsCanonDB.ts`, `heluoLishuCanonDB.ts` |
 | **03 · 東方五脈** | `qimen` | `QimenAndDaliurenPanel.tsx` | `qimenLiveEngine.ts` | `qimen81PatternsDB.ts`, `qimenCanonDeepDB.ts`, `daliurenCanonDB.ts` |
 | **03 · 東方五脈** | `liuyao` | `LiuYaoPanel.tsx` | `liuyaoEngine.ts` | `iching64Hexagrams.ts`, `iching384YaoCiDB.ts`, `ichingTransformDB.ts` |
-| **03 · 東方五脈** | `fengshui` | `FengShuiLuopan.tsx` | `fengShuiAndCyclesEngine.ts`, `xuankongAndBazhaiEngine.ts`, `yangzhaiGuaEngine.ts` | `fengShuiXuanKongDB.ts`, `fengShuiAndCyclesDB.ts` |
+| **03 · 東方五脈** | `fengshui` | `FengShuiLuopan.tsx` | `fengShuiAndCyclesEngine.ts`, `xuankongAndBazhaiEngine.ts`, `yangzhaiGuaEngine.ts` | `fengShuiXuanKongDB.ts`, `fengShuiAndCyclesDB.ts`, `actionAndNarrativePlaybookDB.ts` |
 | **04 · 西方五脈** | `astro` | `NatalChartPanel.tsx`, `astro/AstroPatternsAndProfectionCard.tsx` | `natalChartEngine.ts`, `astroDeepAnalysisEngine.ts`, `astroPatternsEngine.ts`, `qizhengAndAcgEngine.ts`, `monthlyTransitEngine.ts`, `vedicYogaAndCompatEngine.ts` | `astroDignitySectDB.ts`, `astroLotsAndHousesDB.ts`, `astroClassicsCanonDB.ts`, `vedicDasha9DB.ts`, `vedicPanchangDB.ts` |
 | **04 · 西方五脈** | `hd` | `HumanDesignPanel.tsx`, `hd/HumanDesignTransitCard.tsx` | `humanDesignEngine.ts` | `humanDesignChannelsDB.ts`, `humanDesignBridgingDB.ts`, `geneKeys64DB.ts`, `palaceAndTransitNarrativeDB.ts` |
-| **04 · 西方五脈** | `tarot` | `TarotPanel.tsx`, `tarot/DailyTarotCard.tsx` | `tarotEngine.ts`, `tarotDecisionEngine.ts`, `dailyTarotEngine.ts`, `astroTarotBridgeEngine.ts` | `tarot78DB.ts`, `tarotVisualJungDB.ts` |
+| **04 · 西方五脈** | `tarot` | `TarotPanel.tsx`, `tarot/DailyTarotCard.tsx` | `tarotEngine.ts`, `tarotDecisionEngine.ts`, `dailyTarotEngine.ts`, `astroTarotBridgeEngine.ts` | `tarot78DB.ts`, `tarotVisualJungDB.ts`, `actionAndNarrativePlaybookDB.ts` |
 | **04 · 西方五脈** | `kabbalah` | `KabbalahStudioPage.tsx`, `KabbalahTreeVisualizer.tsx` | `natalKabbalahEngine.ts`, `kabbalahShem72Engine.ts`, `kabbalahGematriaEngine.ts` | `kabbalahTreeDB.ts`, `kabbalahGematriaLexiconDB.ts`, `kabbalahPlainGuideDB.ts` |
 | **04 · 西方五脈** | `runes` | `RunesAndNumerologyPanel.tsx` | `runesEngine.ts`, `fengShuiAndCyclesEngine.ts` (Numerology) | `runesElderFutharkDB.ts`, `fengShuiAndCyclesDB.ts` |
 | **05 · 典籍檢索** | `tools` | `CrossAndToolsPanel.tsx`, `GlossaryModal.tsx` | `/api/kb`, `aiChartExportEngine.ts` | `unifiedKnowledgeRegistry.ts`, `kbManifest.generated.ts` |
@@ -77,7 +77,7 @@ All endpoints are stateless, zero-LLM, and validated via `src/lib/apiGuard.ts`.
 | :--- | :--- | :--- |
 | `/api/analyze` | `POST` | Runs `runUnifiedAnalysis(input)` — full 10-system deterministic reading + 6×10 cross-verification + master synthesis. |
 | `/api/compat-timing` | `POST` | Dual mode (`action: "compat"` or `"timing"`): 3-lens East-West compatibility or 7/14/30-day personalized auspicious timing. |
-| `/api/kb` | `GET` | Server-side full-text search (`?q=`) and section browsing (`?section=`) across all 55 DBs with SWR caching. |
+| `/api/kb` | `GET` | Server-side full-text search (`?q=`) and section browsing (`?section=`) across all 58 DBs with SWR caching. |
 | `/api/tarot` | `POST` | Deterministic / seeded 78-card Rider-Waite-Smith spreads + 3-axis pictorial interaction + Kabbalah projection. |
 | `/api/liuyao` | `POST` | Jingfang LiuYao NaJia hexagram casting, Six Relatives/Gods, YingQi timing, and Meihua Yishu. |
 | `/api/mcp` | `GET / POST` | Model Context Protocol (`2026-07-28`) JSON-RPC 2.0 tool discovery & deterministic execution endpoint. |

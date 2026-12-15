@@ -2,6 +2,16 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.70] — 2026-12-15 — 星盤分析文不對題深度修復與專案內部技術文件全線同步
+- **西洋星盤分析「文不對題」五大根因徹底修復（`astroLotsAndHousesDB.ts`、`natalChartEngine.ts`、`astroDeepAnalysisEngine.ts`、`astroPatternsEngine.ts`）**：
+  - **事業與財富總評清除錯置的戀愛金星文案**：移除 `careerAndWealth` 內誤引感情取向 `venusEd.venusTruth` 的問題，改由新增之 `describeMidheavenCareerTrack()`（十二星座天頂職涯航道）與 `describeWeakDignityCareerRisk()`（七政弱勢尊貴之職場／資源風控）精準對題論斷。
+  - **核心人格總評依三巨頭真實元素對齊判定**：修正 `coreIdentity` 無論日月升是否同象都硬套「外在形象與內在情緒存在明顯溫差」的失準結論，改依太陽／月亮／上升元素是否同頻動態判讀。
+  - **行星落點與相位解讀全面客製化**：新增 `describePlanetPlacement()`（行星職能 × 星座元素風格 × 十二宮場景 × 逆行狀態）與 `describeAspectPair()`（雙星職能配對 × 相位張力／和諧／融合解析），徹底淘汰原本所有行星忽略星座、所有相位共用單一通用句的套版問題。
+  - **法達星限流運定調改為查盤實判**：`timingGuidance` 改為即時查核當令主星於本命盤的實際尊貴分數、落宮與逆行狀態，直接給出進攻／築底／穩守定調。
+  - **修復星盤幾何格局偵測符號不匹配 Bug（`astroPatternsEngine.ts`）**：`detectChartAspectPatterns()` 新增星體符號與逆行標記正規化（`normName`），修復先前因 `aspect.planetA` 含 `☉/☽` 符號而與 `p.name` 無法比對、導致大三角／風箏／T 三角／大十字／上帝之指靜默漏檢的問題。
+- **專案內部技術文件全線同步（`README.md`、`ARCHITECTURE.md`、`docs/AI_DEVELOPER_GUIDE.md`、`docs/ALGORITHM_SPEC_ATLAS.md`、`CHANGELOG.md`）**：
+  - 全面對齊最新基線（**58 個知識庫模組**、**63 個確定性引擎**、**5 套自動化測試套件**與 `actionAndNarrativePlaybookDB.ts`／星盤演算法規格）。
+
 ## [v9.69] — 2026-12-15 — 全站語料庫擴充、演算法深化與零套版頁面優化
 - **新增純資料層多維度行動與敘事語料庫（`src/lib/data/actionAndNarrativePlaybookDB.ts`，總模組 58 個）**：
   - **每日一牌 32 組多樣化行動語料（`DAILY_TAROT_PLAYBOOK_DB`）**：涵蓋火／水／風／土四元素 × 正逆位 × 4 組確定性輪替指引，搭配大小牌與宮廷牌階級節奏判讀（`DAILY_ARCANA_TIER_META`），徹底消除重複單句套版。

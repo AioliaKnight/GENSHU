@@ -1,7 +1,7 @@
 # GENSHU · 天機玄樞 — Deterministic Algorithm Specification Atlas
 
 > **Audience**: AI coding agents and core algorithm engineers modifying, auditing, or extending any engine under `src/lib/engines/`.
-> **Design Principle**: Every formula below is **100% deterministic, pure TypeScript, offline-capable, zero-LLM, and guarded by named regression tests** in `scripts/tests/01-04`.
+> **Design Principle**: Every formula below is **100% deterministic, pure TypeScript, offline-capable, zero-LLM, and guarded by named regression tests** in `scripts/tests/01-05`.
 > **Related Docs**: [Master Doc Hub (`docs/README.md`)](./README.md) ｜ [Codebase Atlas (`AI_DEVELOPER_GUIDE.md`)](./AI_DEVELOPER_GUIDE.md) ｜ [Algorithm Engineering Skill (`skills/metaphysics-algorithms/SKILL.md`)](../skills/metaphysics-algorithms/SKILL.md)
 
 ---
@@ -51,7 +51,7 @@ BirthInput (raw)
   - `src/lib/engines/baziShenShaEngine.ts` (56 ShenSha lookup tables, pillar-diversified readings, dynamic annual activation)
   - `src/lib/engines/baziSiheEngine.ts` (4-Factor YongShen Audit: Strength × Pattern × Climate × Flow)
   - `src/lib/engines/baziInteractionsEngine.ts` (8-type branch interactions: 六合/三合/三會/六沖/三刑/六害/六破/暗合)
-  - `src/lib/engines/klineQuantEngine.ts` (45-year Fortune K-Line MA5/MA10, Golden/Death Cross, Max Drawdown)
+  - `src/lib/engines/klineQuantEngine.ts` (45-year Fortune K-Line MA5/MA10, Golden/Defense Cross, Volatility Index, Bull/Bear Streaks, 5-Regime Classification & Max Drawdown)
 - **Hard Invariants**:
   1. **Exact 100% WuXing Normalization**: `normalizePctTo100` MUST use the Largest Remainder Method so `木 + 火 + 土 + 金 + 水 === 100` exactly (Test #81).
   2. **Zero XiYong / JiShen Contradiction**: `dayMaster.xiYong` and `dayMaster.jiShen` MUST be strictly disjoint; SiHe & TongGuan elements cannot simultaneously appear in `jiShen` (Test #81).
@@ -73,6 +73,7 @@ BirthInput (raw)
 - **Core Rules**:
   - Real NASA VSOP87 planetary ephemeris via `astronomy-engine` (10+ bodies, exact aspects, live retrograde radar for 8 planets + Mercury retrograde status).
   - Essential Dignities (Domicile/Exaltation/Triplicity/Term/Face/Detriment/Fall), Sect (Day/Night chart), Hellenistic Lots & Annual Profections, **NASA VSOP87 Newton-Secant Solar Return (`calculateSolarReturn`, `< 0.001°` precision)**, 36 Decans, 15 Behenian Fixed Stars.
+  - **Domain-Accurate Synthesis (`astroLotsAndHousesDB.ts`, `natalChartEngine.ts`, `astroDeepAnalysisEngine.ts`, `astroPatternsEngine.ts`)**: Every planet renders specific Planet × Sign × Element × House prose (`describePlanetPlacement`), every aspect renders planet-pair-specific interpretation (`describeAspectPair`), `careerAndWealth` uses Midheaven career track + weak-dignity workplace risk (zero romantic Venus bleed-over), `coreIdentity` checks real Sun/Moon/ASC elemental alignment, `timingGuidance` inspects the active Firdaria major lord's natal dignity & house, and `detectChartAspectPatterns` normalizes planet glyphs (`☉☽☿♀♂♃♄♅♆♇☊℞`) before matching Grand Trine/Kite/T-Square/Grand Cross/Yod.
   - Vedic Sidereal Lahiri Ayanamsa: 27 Nakshatras, Panchangam (30 Tithi / 27 Yoga), D9 Navamsha, Sade Sati, Vimshottari Mahadasha/Antardasha, Classical Yogas, and 36-point Ashtakoota Guna Milan.
 - **Guard Tests**: Tests #4, #13, #17, #18, #20, #22, #70, #83.
 
