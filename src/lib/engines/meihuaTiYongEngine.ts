@@ -1,4 +1,5 @@
 import { Solar } from "lunar-typescript";
+import { toTraditionalDaoistText } from "../data/daoistMetaphysicsDB";
 import {
   getHexagramByBinary,
   getHexagramByTrigrams,
@@ -535,7 +536,7 @@ export function castMeihuaByTime(
     movingLine,
     method: "time",
     methodLabel: "農曆時辰正統起卦",
-    formulaNote: `農曆${lunar.getYearInGanZhi()}年（${yearZhi}${yearBranch}）${lunar.getMonthInChinese()}月（${lunarMonth}）${lunar.getDayInChinese()}（${lunarDay}）・${isLateZi ? "晚" : ""}${hourZhi}時（${hourBranch}）｜上數÷8餘${upperNum}（${upper}）・下數÷8餘${lowerNum}（${lower}）・動爻第${movingLine}爻`,
+    formulaNote: toTraditionalDaoistText(`農曆${lunar.getYearInGanZhi()}年（${yearZhi}${yearBranch}）${lunar.getMonthInChinese()}月（${lunarMonth}）${lunar.getDayInChinese()}（${lunarDay}）・${isLateZi ? "晚" : ""}${hourZhi}時（${hourBranch}）｜上數÷8餘${upperNum}（${upper}）・下數÷8餘${lowerNum}（${lower}）・動爻第${movingLine}爻`),
     question,
     lunarMonth,
   });

@@ -16,12 +16,13 @@ export function AstroPatternsAndProfectionCard({
   chart: NatalChartResult;
   annualProfection?: HellenisticProfection;
 }) {
-  const [selectedYear, setSelectedYear] = useState<number>(2026);
+  const currentYear = useMemo(() => new Date().getFullYear(), []);
+  const [selectedYear, setSelectedYear] = useState<number>(currentYear);
 
   const birthDateEstimate = useMemo(() => {
-    const birthYear = 2026 - (annualProfection?.age ?? 30);
+    const birthYear = currentYear - (annualProfection?.age ?? 30);
     return `${birthYear}-06-15`;
-  }, [annualProfection?.age]);
+  }, [annualProfection?.age, currentYear]);
 
   const patterns = useMemo(
     () => detectChartAspectPatterns(chart.planets, chart.aspects),

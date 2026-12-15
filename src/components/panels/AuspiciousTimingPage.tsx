@@ -71,12 +71,21 @@ export function AuspiciousTimingPage({
   onUpgradeClick: () => void;
 }) {
   const [startDate, setStartDate] = useState<string>(() => getTodayIso());
+  const [selectedAlmanacDate, setSelectedAlmanacDate] = useState<string>(() => getTodayIso());
   const [daysCount, setDaysCount] = useState<7 | 14 | 30>(7);
   const [filterId, setFilterId] = useState<TimingFilterId>("all");
   const [timingDays, setTimingDays] = useState<AuspiciousDayItem[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const almanacRef = useRef<HTMLDivElement | null>(null);
+
+  const handleInspectAlmanacDay = (targetDate: string, scrollIntoView = false) => {
+    setSelectedAlmanacDate(targetDate);
+    if (scrollIntoView && almanacRef.current) {
+      almanacRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   const xiYong = data.bazi.dayMaster.xiYong;
   const jiShen = data.bazi.dayMaster.jiShen;
@@ -159,7 +168,9 @@ export function AuspiciousTimingPage({
   }, [timingDays, filterId]);
 
   const handleResetToday = () => {
-    setStartDate(getTodayIso());
+    const today = getTodayIso();
+    setStartDate(today);
+    setSelectedAlmanacDate(today);
     setFilterId("all");
   };
 
@@ -207,7 +218,10 @@ export function AuspiciousTimingPage({
                 type="date"
                 value={startDate}
                 onChange={(e) => {
-                  if (e.target.value) setStartDate(e.target.value);
+                  if (e.target.value) {
+                    setStartDate(e.target.value);
+                    setSelectedAlmanacDate(e.target.value);
+                  }
                 }}
                 className="mingli-field px-3 py-1.5 rounded-lg text-xs font-medium"
               />
@@ -255,7 +269,23 @@ export function AuspiciousTimingPage({
         </div>
       </SongFolioHero>
 
-      <DailyAlmanacDeepCard dateStr={startDate} userZodiac={data.bazi.zodiac} />
+      <div ref={almanacRef} className="space-y-2 scroll-mt-20">
+        {selectedAlmanacDate !== startDate && (
+          <div className="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl surface-elevated border border-[var(--accent-gold)]/35 text-xs">
+            <span className="text-[var(--text-secondary)]">
+              目前深度黃曆正同步檢視你點選的日期：<strong className="tone-gold font-mono">{selectedAlmanacDate}</strong>
+            </span>
+            <button
+              type="button"
+              onClick={() => setSelectedAlmanacDate(startDate)}
+              className="px-2.5 py-1 rounded-lg surface-card text-[11px] font-semibold text-[var(--text-main)] hover:tone-gold transition-colors cursor-pointer shrink-0"
+            >
+              切回起始日（{startDate}）
+            </button>
+          </div>
+        )}
+        <DailyAlmanacDeepCard dateStr={selectedAlmanacDate} userZodiac={data.bazi.zodiac} />
+      </div>
 
       <PaywallGate
         tier={tier}
@@ -338,16 +368,29 @@ export function AuspiciousTimingPage({
                   </div>
                 </div>
 
-                <div className="pt-1 flex flex-wrap items-center gap-2 text-xs">
-                  <span className="inline-flex items-center gap-1 font-semibold tone-gold">
-                    <Clock className="w-3.5 h-3.5" />
-                    專屬行動吉時：
-                  </span>
-                  {bestDay.bestHours.map((hr) => (
-                    <span key={hr} className="px-2.5 py-0.5 rounded-md pill-gold font-semibold text-[11px]">
-                      {hr}
+                <div className="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1 font-semibold tone-gold">
+                      <Clock className="w-3.5 h-3.5" />
+                      專屬行動吉時：
                     </span>
-                  ))}
+                    {bestDay.bestHours.map((hr) => (
+                      <span key={hr} className="px-2.5 py-0.5 rounded-md pill-gold font-semibold text-[11px]">
+                        {hr}
+                      </span>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleInspectAlmanacDay(bestDay.date, true)}
+                    className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer shrink-0 ${
+                      selectedAlmanacDate === bestDay.date
+                        ? "pill-gold"
+                        : "surface-elevated text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    {selectedAlmanacDate === bestDay.date ? "已開啟此日深度黃曆" : "查看此日深度黃曆"}
+                  </button>
                 </div>
               </div>
 
@@ -427,13 +470,17 @@ export function AuspiciousTimingPage({
               {filteredDays.map((d) => {
                 const isBest = bestDay?.date === d.date;
                 const isTop = d.personalTag === "上吉日";
+                const isSelectedAlmanac = selectedAlmanacDate === d.date;
                 const scoreWidth = Math.max(12, Math.min(100, d.personalScore));
                 return (
                   <article
                     key={d.date}
+                    onClick={() => handleInspectAlmanacDay(d.date, false)}
                     className={`${
                       isTop ? "antique-frame" : "surface-card"
-                    } rounded-xl p-4 flex flex-col justify-between gap-3 text-xs transition-colors`}
+                    } ${
+                      isSelectedAlmanac ? "ring-2 ring-[var(--accent-gold)]/70" : "hover:border-[var(--accent-gold)]/45"
+                    } rounded-xl p-4 flex flex-col justify-between gap-3 text-xs transition-all cursor-pointer`}
                   >
                     <div className="space-y-2.5">
                       <div className="flex items-start justify-between gap-2">
@@ -484,9 +531,25 @@ export function AuspiciousTimingPage({
                     </div>
 
                     <div className="pt-2.5 border-t border-[var(--border-subtle)] space-y-1.5">
-                      <div className="text-[10.5px] font-semibold tone-gold flex items-center gap-1">
-                        <Clock className="w-3 h-3" />
-                        個人吉時
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="text-[10.5px] font-semibold tone-gold flex items-center gap-1">
+                          <Clock className="w-3 h-3" />
+                          個人吉時
+                        </div>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleInspectAlmanacDay(d.date, true);
+                          }}
+                          className={`text-[10.5px] font-semibold px-2 py-0.5 rounded-md transition-colors cursor-pointer ${
+                            isSelectedAlmanac
+                              ? "pill-gold"
+                              : "text-[var(--text-muted)] hover:tone-gold"
+                          }`}
+                        >
+                          {isSelectedAlmanac ? "黃曆檢視中" : "看深度黃曆"}
+                        </button>
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {d.bestHours.map((hr) => (

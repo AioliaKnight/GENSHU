@@ -238,7 +238,7 @@ export function detectChartAspectPatterns(
 export function calculateAnnualProfection(
   birthDateStr: string,
   ascSign: string,
-  targetYear = 2026
+  targetYear = new Date().getFullYear()
 ): AnnualProfectionOverview {
   const birthYear = Number(birthDateStr.split("-")[0]) || 1995;
   const baseSignIdx = Math.max(

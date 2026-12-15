@@ -892,7 +892,7 @@ export function BirthProfileForm({
                         ref={nativeDateRef}
                         type="date"
                         min="1926-01-01"
-                        max="2026-12-31"
+                        max={`${new Date().getFullYear()}-12-31`}
                         value={currentDateStr}
                         onChange={(e) => {
                           if (e.target.value) applyManualDateText(e.target.value);
@@ -1648,7 +1648,7 @@ export function BirthProfileForm({
                                 <input
                                   type="date"
                                   min="1926-01-01"
-                                  max="2026-12-31"
+                                  max={`${new Date().getFullYear()}-12-31`}
                                   value={parseManualBirthDate(quickEditDate, "solar")?.normalized || p.date}
                                   onChange={(e) => {
                                     if (e.target.value) {

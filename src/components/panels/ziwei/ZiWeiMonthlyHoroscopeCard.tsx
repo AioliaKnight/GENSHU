@@ -13,7 +13,7 @@ export function ZiWeiMonthlyHoroscopeCard({
   onSelectPalace?: (palaceIndex: number) => void;
 }) {
   const horoscope = useMemo(() => calculateZiWeiMonthlyHoroscope(ziwei), [ziwei]);
-  const [selectedMonth, setSelectedMonth] = useState<number>(6);
+  const [selectedMonth, setSelectedMonth] = useState<number>(() => Math.min(12, Math.max(1, new Date().getMonth() + 1)));
   const [schoolMode, setSchoolMode] = useState<"zhongzhou" | "quanshu">("zhongzhou");
 
   const activeSlot =

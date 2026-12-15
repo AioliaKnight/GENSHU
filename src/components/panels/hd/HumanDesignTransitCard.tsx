@@ -16,13 +16,21 @@ const CENTER_ZH: Record<HDCenterKey, string> = {
   root: "根部中心",
 };
 
+function getTodayLocalIso(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
 export function HumanDesignTransitCard({ hd }: { hd: HumanDesignResult }) {
-  const [dateStr, setDateStr] = useState<string>("2026-06-15");
-  const [useToday, setUseToday] = useState<boolean>(false);
+  const [dateStr, setDateStr] = useState<string>(() => getTodayLocalIso());
+  const [useToday, setUseToday] = useState<boolean>(true);
 
   const transit = useMemo(() => {
     const target = useToday ? new Date() : new Date(`${dateStr}T12:00:00Z`);
-    const safeDate = Number.isNaN(target.getTime()) ? new Date("2026-06-15T12:00:00Z") : target;
+    const safeDate = Number.isNaN(target.getTime()) ? new Date() : target;
     return calculateHumanDesignTransits(hd, safeDate);
   }, [hd, dateStr, useToday]);
 

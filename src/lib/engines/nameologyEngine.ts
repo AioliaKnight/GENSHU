@@ -1,4 +1,5 @@
 import { Solar } from "lunar-typescript";
+import { toTraditionalDaoistText } from "../data/daoistMetaphysicsDB";
 import type {
   DailyXiaoLiuRen,
   ElementName,
@@ -700,7 +701,7 @@ export function calculateDailyXiaoLiuRen(): DailyXiaoLiuRen {
 
   return {
     dateText: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`,
-    lunarDateText: `農曆${lunar.getMonthInChinese()}月${lunar.getDayInChinese()} ${lunar.getTimeZhi()}時`,
+    lunarDateText: toTraditionalDaoistText(`農曆${lunar.getMonthInChinese()}月${lunar.getDayInChinese()} ${lunar.getTimeZhi()}時`),
     palace: p.name,
     luckLevel: p.luck,
     score: p.score,

@@ -62,7 +62,8 @@ export function computeDailyAlmanacDeep(
   userZodiacRaw = "龍"
 ): DailyAlmanacDeepInfo {
   const [y, m, d] = dateStr.split("-").map(Number);
-  const solar = Solar.fromYmd(y || 2026, m || 6, d || 15);
+  const now = new Date();
+  const solar = Solar.fromYmd(y || now.getFullYear(), m || (now.getMonth() + 1), d || now.getDate());
   const lunar = solar.getLunar();
 
   const dayGanZhi = lunar.getDayInGanZhi();
