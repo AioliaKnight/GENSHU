@@ -143,6 +143,11 @@ export function DailyTarotCard({ userSeed }: DailyTarotCardProps) {
                 <span className="tag-neutral text-[10px]">
                   {reading.card.element}元素
                 </span>
+                {reading.focusArena && (
+                  <span className="tag-slip pill-gold text-[10px] font-bold">
+                    {reading.focusArena}
+                  </span>
+                )}
               </div>
 
               <button
@@ -164,13 +169,23 @@ export function DailyTarotCard({ userSeed }: DailyTarotCardProps) {
               </button>
             </div>
 
-            <div className="text-xs font-semibold tone-brand">
-              {reading.dailyMantra}
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="font-semibold tone-brand">{reading.dailyMantra}</span>
+              {reading.energyPhase && (
+                <span className="text-[10.5px] px-2 py-0.5 rounded bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
+                  {reading.energyPhase}
+                </span>
+              )}
             </div>
 
             <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-[1.8]">
               {reading.coreMessage}
             </p>
+            {reading.tierFraming && (
+              <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                {reading.tierFraming}
+              </p>
+            )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
               <div className="rounded-lg bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-2.5 space-y-0.5">

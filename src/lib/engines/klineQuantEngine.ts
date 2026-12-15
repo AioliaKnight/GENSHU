@@ -1,8 +1,10 @@
 import type { FortuneKLinePoint } from "../types";
+import { classifyKLineRegime, type KLineRegimeGuidance } from "../data/actionAndNarrativePlaybookDB";
 
 /**
- * Fortune K-Line Quantitative Technical Indicator Engine
- * Computes MA5 / MA10 trend lines, Golden Cross / Death Cross inflection signals,
+ * Fortune K-Line Quantitative Technical Indicator Engine (v9.69)
+ * Computes MA5 / MA10 trend lines, Golden Cross / Defense Cross inflection signals,
+ * Volatility Index, Bull/Bear Streak metrics, Multi-Year Regime Classification,
  * Top Golden Expansion Windows, Top Defense Windows & Max Drawdown metrics.
  */
 
@@ -29,6 +31,11 @@ export interface KLineQuantAnalysis {
   };
   avgScore: number;
   bullRatioPct: number;
+  /** v9.69: Quantitative regime & volatility analytics */
+  volatilityIndex: number;
+  maxBullStreak: number;
+  maxBearStreak: number;
+  regime: KLineRegimeGuidance;
 }
 
 function computeMA(values: number[], period: number): (number | null)[] {
@@ -51,6 +58,16 @@ export function analyzeFortuneKLine(data: FortuneKLinePoint[]): KLineQuantAnalys
       maxDrawdown: { peakYear: 0, troughYear: 0, dropPoints: 0 },
       avgScore: 50,
       bullRatioPct: 50,
+      volatilityIndex: 0,
+      maxBullStreak: 0,
+      maxBearStreak: 0,
+      regime: classifyKLineRegime({
+        avgScore: 50,
+        bullRatioPct: 50,
+        volatilityIndex: 0,
+        maxDrawdownDrop: 0,
+        recentSpread: 0,
+      }),
     };
   }
 
@@ -74,7 +91,7 @@ export function analyzeFortuneKLine(data: FortuneKLinePoint[]): KLineQuantAnalys
           age: data[i].age,
           type: "黃金交叉",
           label: `${data[i].year} 黃金起漲點`,
-          detail: `5 年短期波段均線（${cur5}）向上穿越 10 年大運均線（${cur10}），代表運勢由盤整轉入順風擴張期。`,
+          detail: `5 年短期波段均線（${cur5}）向上穿越 10 年大運均線（${cur10}），運勢由盤整轉入順風擴張期，利於擴大專案與資產佈局。`,
           tone: "jade",
         });
       } else if (prev5 >= prev10 && cur5 < cur10) {
@@ -84,7 +101,7 @@ export function analyzeFortuneKLine(data: FortuneKLinePoint[]): KLineQuantAnalys
           age: data[i].age,
           type: "防禦轉折",
           label: `${data[i].year} 轉入防禦窗`,
-          detail: `5 年波段均線（${cur5}）下穿 10 年均線（${cur10}），宜收斂高槓桿戰線、重現金流與內功沉澱。`,
+          detail: `5 年波段均線（${cur5}）下穿 10 年均線（${cur10}），宜收斂高槓桿戰線、重現金流安全墊與專業內功沉澱。`,
           tone: "cinnabar",
         });
       }
@@ -115,16 +132,22 @@ export function analyzeFortuneKLine(data: FortuneKLinePoint[]): KLineQuantAnalys
     age: data[troughIdx].age,
     type: "蓄勢低谷",
     label: `${data[troughIdx].year} 深度蓄勢點（${data[troughIdx].low}分）`,
-    detail: `全區間最大壓力測試年落於 ${data[troughIdx].year}（${data[troughIdx].ganZhi}年・${data[troughIdx].age}歲），守穩底盤與精簡包袱即能反彈。`,
+    detail: `全區間最大壓力測試年落於 ${data[troughIdx].year}（${data[troughIdx].ganZhi}年・${data[troughIdx].age}歲），守穩底盤與精簡包袱即能蓄勢反彈。`,
     tone: "indigo",
   });
 
-  // Compute Max Drawdown
+  // Compute Max Drawdown, Volatility Index & Streaks
   let runningPeak = data[0].close;
   let runningPeakYear = data[0].year;
   let maxDrop = 0;
   let ddPeakYear = data[0].year;
   let ddTroughYear = data[0].year;
+
+  let rangeSum = 0;
+  let curBull = 0;
+  let curBear = 0;
+  let maxBullStreak = 0;
+  let maxBearStreak = 0;
 
   for (const pt of data) {
     if (pt.close > runningPeak) {
@@ -136,6 +159,19 @@ export function analyzeFortuneKLine(data: FortuneKLinePoint[]): KLineQuantAnalys
       maxDrop = drop;
       ddPeakYear = runningPeakYear;
       ddTroughYear = pt.year;
+    }
+    rangeSum += Math.max(0, pt.high - pt.low);
+    if (pt.trend === "bull") {
+      curBull++;
+      curBear = 0;
+      if (curBull > maxBullStreak) maxBullStreak = curBull;
+    } else if (pt.trend === "bear") {
+      curBear++;
+      curBull = 0;
+      if (curBear > maxBearStreak) maxBearStreak = curBear;
+    } else {
+      curBull = 0;
+      curBear = 0;
     }
   }
 
@@ -151,6 +187,24 @@ export function analyzeFortuneKLine(data: FortuneKLinePoint[]): KLineQuantAnalys
   );
   const bullCount = data.filter((d) => d.trend === "bull").length;
   const bullRatioPct = Math.round((bullCount / data.length) * 100);
+  const volatilityIndex = Number((rangeSum / data.length).toFixed(1));
+
+  // Latest MA5 - MA10 spread for momentum classification
+  let recentSpread = 0;
+  for (let i = data.length - 1; i >= 0; i--) {
+    if (ma5[i] !== null && ma10[i] !== null) {
+      recentSpread = Number(((ma5[i] as number) - (ma10[i] as number)).toFixed(1));
+      break;
+    }
+  }
+
+  const regime = classifyKLineRegime({
+    avgScore,
+    bullRatioPct,
+    volatilityIndex,
+    maxDrawdownDrop: Math.round(maxDrop),
+    recentSpread,
+  });
 
   return {
     ma5,
@@ -165,5 +219,9 @@ export function analyzeFortuneKLine(data: FortuneKLinePoint[]): KLineQuantAnalys
     },
     avgScore,
     bullRatioPct,
+    volatilityIndex,
+    maxBullStreak,
+    maxBearStreak,
+    regime,
   };
 }

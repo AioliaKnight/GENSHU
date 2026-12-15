@@ -580,7 +580,7 @@ export function buildPersonalDeepProfile(params: {
       deepParagraphs: [
         `紫微遷移宮坐【${travelStars}】：${zwMigration?.summary || "出外發展重實力與信用。"} 搭配僕役宮【${friendsStars}】：${zwFriendsSW.strength}`,
         `八字結構上，凡是命局或行業屬性帶【${primaryXi}】與【${secondaryXi}】特質的人（務實互補、資源型或專業型領袖），最容易成為你關鍵時刻推你一把的實戰貴人；反之，過度浮誇、愛催促決策、界線模糊的人往往對應忌神【${primaryJi}】消耗磁場。`,
-        `結合星盤木星（第${jupiter?.house || 10}宮）與人類圖【${humanDesign.profile} ${humanDesign.profileName}】特質：你最有效的人脈經營法不是群發問候，而是「持續輸出專業觀點＋主動給核心夥伴介紹精準資源」。`,
+        `結合星盤木星（第${jupiter?.house || 10}宮）與人類圖【${humanDesign.profile} ${humanDesign.profileName}】特質：你最有效的人脈經營法在於「持續輸出專業觀點＋主動替核心夥伴引薦精準資源」，遠勝過頻繁的泛泛應酬。`,
       ],
       practicalScenario: dmVern.buildSocialScenario(primaryXi),
       redFlags: [

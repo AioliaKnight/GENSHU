@@ -144,6 +144,11 @@ export function TarotDecisionSpreadCard() {
             二擇一綜合判定
           </div>
           <p className="leading-relaxed text-[var(--text-main)]/90">{spread.verdictSummary}</p>
+          {spread.blindspotAction && (
+            <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)] pt-1 border-t border-[var(--border-subtle)]">
+              {spread.blindspotAction}
+            </p>
+          )}
         </div>
 
         <div className="editorial-callout callout-indigo space-y-1">
@@ -153,6 +158,11 @@ export function TarotDecisionSpreadCard() {
           <p className="leading-relaxed text-[var(--text-main)]/90">
             {spread.diagnostics.structureNote}
           </p>
+          {spread.elementContrast && (
+            <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)] pt-1 border-t border-[var(--border-subtle)]">
+              {spread.elementContrast}
+            </p>
+          )}
         </div>
       </div>
     </section>

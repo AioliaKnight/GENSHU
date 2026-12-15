@@ -253,7 +253,7 @@ export function PersonalDossierPanel({
 
       {/* 2. Six Comprehensive Personal Life Topics (Personality / Career / Wealth / Love / Health / Social) */}
       <section className="space-y-4">
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5">
+        <div className="flex overflow-x-auto pb-1.5 gap-2 snap-x md:grid md:grid-cols-3 xl:grid-cols-6 md:overflow-visible md:pb-0 md:gap-2.5">
           {prof.topics.map((topic) => {
             const Icon = TOPIC_ICONS[topic.key] || UserCheck;
             const active = topic.key === activeTopicKey;
@@ -275,7 +275,7 @@ export function PersonalDossierPanel({
                 key={topic.key}
                 type="button"
                 onClick={() => setActiveTopicKey(topic.key)}
-                className={`rounded-lg p-3 text-left transition-colors cursor-pointer border ${
+                className={`shrink-0 w-[148px] md:w-auto snap-start rounded-lg p-3 text-left transition-colors cursor-pointer touch-manipulation border ${
                   active
                     ? "btn-imperial border-transparent"
                     : "surface-card border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45"

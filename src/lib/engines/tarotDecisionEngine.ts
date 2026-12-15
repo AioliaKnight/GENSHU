@@ -1,8 +1,13 @@
 import { TAROT_78_DECK, type TarotCardDef } from "../data/tarot78DB";
+import {
+  buildTarotBlindspotAction,
+  describeTarotElementContrast,
+  type TarotElement4,
+} from "../data/actionAndNarrativePlaybookDB";
 
 /**
  * Tarot Two-Path Decision Spread (A vs B 二擇一決策對照牌陣)
- * & 78-Card Deck Structural Diagnostics (四元素佔比、大阿爾克那命運權重、宮廷牌人際權重).
+ * & 78-Card Deck Structural Diagnostics (四元素佔比、元素相生協同、大阿爾克那命運權重、宮廷牌人際權重).
  */
 
 export interface DecisionSpreadCardSlot {
@@ -16,8 +21,8 @@ export interface DecisionSpreadCardSlot {
 }
 
 export interface TarotDeckDiagnostics {
-  elements: Record<"火" | "土" | "風" | "水", number>;
-  dominantElement: "火" | "土" | "風" | "水";
+  elements: Record<TarotElement4, number>;
+  dominantElement: TarotElement4;
   majorCount: number;
   majorRatioPct: number;
   courtCount: number;
@@ -34,6 +39,9 @@ export interface TwoPathDecisionResult {
   pathBScore: number;
   recommendedPath: "optionA" | "optionB" | "balanced";
   verdictSummary: string;
+  /** v9.69: Path A vs B elemental tempo comparison & concrete blindspot mitigation */
+  elementContrast?: string;
+  blindspotAction?: string;
   diagnostics: TarotDeckDiagnostics;
 }
 
@@ -51,7 +59,7 @@ function nextRand(state: { s: number }): number {
   return state.s / 4294967296;
 }
 
-function normalizeElement(raw: string): "火" | "土" | "風" | "水" {
+function normalizeElement(raw: string): TarotElement4 {
   if (raw.includes("火")) return "火";
   if (raw.includes("土")) return "土";
   if (raw.includes("風") || raw.includes("风")) return "風";
@@ -60,6 +68,21 @@ function normalizeElement(raw: string): "火" | "土" | "風" | "水" {
 
 function isCourtCard(card: TarotCardDef): boolean {
   return /(侍者|騎士|皇后|國王|Page|Knight|Queen|King)/.test(`${card.name} ${card.nameEn}`);
+}
+
+/**
+ * Classical Golden Dawn Elemental Dignity synergy between two cards:
+ * - Same element: +4 (coherent momentum)
+ * - Friendly pairs (Fire-Air, Water-Earth): +3 (mutual reinforcement)
+ * - Opposing pairs (Fire-Water, Air-Earth): -3 (internal friction)
+ * - Neutral pairs (Fire-Earth, Water-Air): +1 (balanced tension)
+ */
+function computeElementalSynergy(el1: TarotElement4, el2: TarotElement4): number {
+  if (el1 === el2) return 4;
+  const pair = [el1, el2].sort().join("-");
+  if (pair === "火-風" || pair === "土-水") return 3;
+  if (pair === "水-火" || pair === "土-風") return -3;
+  return 1;
 }
 
 export function castTwoPathDecisionSpread(
@@ -95,7 +118,7 @@ export function castTwoPathDecisionSpread(
 
   const slots: DecisionSpreadCardSlot[] = drawn.map((item, i) => {
     const def = slotDefs[i];
-    const base = item.isReversed ? -12 : 16;
+    const base = item.isReversed ? -11 : 15;
     const majorBonus = item.card.suit === "major" ? (item.isReversed ? -4 : 6) : 0;
     const scoreImpact = base + majorBonus;
     const reading = item.isReversed
@@ -112,28 +135,53 @@ export function castTwoPathDecisionSpread(
     };
   });
 
+  // Elemental dignity synergy between Process → Outcome and Outcome → Advice
+  const elA1 = normalizeElement(slots[1].card.element);
+  const elA2 = normalizeElement(slots[2].card.element);
+  const elB1 = normalizeElement(slots[3].card.element);
+  const elB2 = normalizeElement(slots[4].card.element);
+  const elAdvice = normalizeElement(slots[6].card.element);
+  const elBlindspot = normalizeElement(slots[5].card.element);
+
+  const synergyA =
+    computeElementalSynergy(elA1, elA2) + (elA2 === elAdvice ? 3 : 0);
+  const synergyB =
+    computeElementalSynergy(elB1, elB2) + (elB2 === elAdvice ? 3 : 0);
+
   const pathAScore = Math.max(
     18,
-    Math.min(96, 62 + slots[1].scoreImpact + Math.round(slots[2].scoreImpact * 1.25))
+    Math.min(96, 60 + slots[1].scoreImpact + Math.round(slots[2].scoreImpact * 1.25) + synergyA)
   );
   const pathBScore = Math.max(
     18,
-    Math.min(96, 62 + slots[3].scoreImpact + Math.round(slots[4].scoreImpact * 1.25))
+    Math.min(96, 60 + slots[3].scoreImpact + Math.round(slots[4].scoreImpact * 1.25) + synergyB)
   );
 
+  const gap = Math.abs(pathAScore - pathBScore);
   let recommendedPath: TwoPathDecisionResult["recommendedPath"] = "balanced";
   if (pathAScore - pathBScore >= 8) recommendedPath = "optionA";
   else if (pathBScore - pathAScore >= 8) recommendedPath = "optionB";
 
   const verdictSummary =
     recommendedPath === "optionA"
-      ? `綜合展開動能與落地結果，【${optA}】（${pathAScore} 分）顯著優於【${optB}】（${pathBScore} 分）；建議優先推進 A 案，並留意盲點牌「${slots[5].card.name}」的提醒。`
+      ? gap >= 20
+        ? `【${optA}】（${pathAScore} 分）在過程動能與落地成果上全面領先【${optB}】（${pathBScore} 分），建議果斷鎖定 A 案並以建議牌「${slots[6].card.name}」作為推進準則。`
+        : `【${optA}】（${pathAScore} 分）整體順風度優於【${optB}】（${pathBScore} 分）；優先推進 A 案的同時，記得針對盲點牌「${slots[5].card.name}」預留緩衝機制。`
       : recommendedPath === "optionB"
-      ? `綜合展開動能與落地結果，【${optB}】（${pathBScore} 分）顯著優於【${optA}】（${pathAScore} 分）；建議優先採納 B 案，並結合建議牌「${slots[6].card.name}」穩步落地。`
-      : `兩條路徑得分相當（${optA} ${pathAScore} 分 vs ${optB} ${pathBScore} 分），代表兩案皆可行但風格不同，決策關鍵在於核心現況「${slots[0].card.name}」與建議牌「${slots[6].card.name}」。`;
+      ? gap >= 20
+        ? `【${optB}】（${pathBScore} 分）在過程穩定度與最終回報上大幅勝出【${optA}】（${pathAScore} 分），建議集中資源走 B 案，並依建議牌「${slots[6].card.name}」穩步落地。`
+        : `【${optB}】（${pathBScore} 分）綜合勝率高於【${optA}】（${pathAScore} 分）；採納 B 案較能守住節奏，並留意「${slots[5].card.name}」揭示的隱藏變數。`
+      : `兩條路徑得分旗鼓相當（${optA} ${pathAScore} 分 vs ${optB} ${pathBScore} 分），代表兩案皆具可行性，取捨關鍵在於現況牌「${slots[0].card.name}」與建議牌「${slots[6].card.name}」哪一條更貼合你現階段的資源承載力。`;
+
+  const elementContrast = describeTarotElementContrast(elA2, elB2);
+  const blindspotAction = buildTarotBlindspotAction(
+    slots[5].card.name,
+    elBlindspot,
+    slots[5].isReversed
+  );
 
   // Deck structural diagnostics
-  const elements: Record<"火" | "土" | "風" | "水", number> = { 火: 0, 土: 0, 風: 0, 水: 0 };
+  const elements: Record<TarotElement4, number> = { 火: 0, 土: 0, 風: 0, 水: 0 };
   let majorCount = 0;
   let courtCount = 0;
   for (const s of slots) {
@@ -142,16 +190,16 @@ export function castTwoPathDecisionSpread(
     if (isCourtCard(s.card)) courtCount++;
   }
   const dominantElement = (Object.entries(elements).sort((a, b) => b[1] - a[1])[0]?.[0] ||
-    "火") as "火" | "土" | "風" | "水";
+    "火") as TarotElement4;
   const majorRatioPct = Math.round((majorCount / slots.length) * 100);
   const courtRatioPct = Math.round((courtCount / slots.length) * 100);
 
   const structureNote =
     majorCount >= 4
-      ? `大阿爾克那佔比高達 ${majorRatioPct}%，此決定屬於牽動長線格局的關鍵轉折點，宜從長期願景出發。`
+      ? `大阿爾克那佔比高達 ${majorRatioPct}%，此決定屬於牽動長線格局的關鍵轉折點，宜從三年以上的長期願景出發評估。`
       : courtCount >= 3
-      ? `宮廷牌佔比達 ${courtRatioPct}%，此案勝負高度受「關鍵人物態度與人際協作」影響，優先搞定核心溝通對象。`
-      : `牌陣以「${dominantElement}元素」為主導（${elements[dominantElement]}/7 張），主導權掌握在你自己的具體行動節奏之中。`;
+      ? `宮廷牌佔比達 ${courtRatioPct}%，此案勝負高度受「關鍵人物態度與協作默契」影響，優先對齊核心決策者的期待。`
+      : `牌陣以「${dominantElement}元素」為主導（${elements[dominantElement]}/7 張），主導權掌握在你自身的具體執行節奏之中。`;
 
   return {
     question: q,
@@ -162,6 +210,8 @@ export function castTwoPathDecisionSpread(
     pathBScore,
     recommendedPath,
     verdictSummary,
+    elementContrast,
+    blindspotAction,
     diagnostics: {
       elements,
       dominantElement,

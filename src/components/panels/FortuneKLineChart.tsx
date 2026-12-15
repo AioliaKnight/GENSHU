@@ -421,10 +421,25 @@ export function FortuneKLineChart({
           {bottomView === "quant" && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1 text-xs">
             <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2">
-              <div className="font-serif-editorial font-bold text-sm tone-indigo">
-                區間量化指標（{visibleData.length} 年）
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="font-serif-editorial font-bold text-sm tone-indigo">
+                  區間量化指標（{visibleData.length} 年）
+                </div>
+                <span
+                  className={`text-[10px] px-2 py-0.5 rounded font-bold ${
+                    quant.regime.regimeTone === "jade"
+                      ? "pill-jade"
+                      : quant.regime.regimeTone === "cinnabar"
+                      ? "pill-cinnabar"
+                      : quant.regime.regimeTone === "gold"
+                      ? "pill-gold"
+                      : "pill-indigo"
+                  }`}
+                >
+                  {quant.regime.regimeTag}
+                </span>
               </div>
-              <div className="grid grid-cols-3 gap-1.5 text-center">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-center">
                 <div className="surface-card rounded-lg p-2">
                   <div className="text-[10px] text-[var(--text-muted)]">均線中樞</div>
                   <div className="font-mono font-bold tone-gold">{quant.avgScore}</div>
@@ -434,12 +449,19 @@ export function FortuneKLineChart({
                   <div className="font-mono font-bold tone-jade">{quant.bullRatioPct}%</div>
                 </div>
                 <div className="surface-card rounded-lg p-2">
+                  <div className="text-[10px] text-[var(--text-muted)]">年均振幅</div>
+                  <div className="font-mono font-bold tone-indigo">{quant.volatilityIndex}</div>
+                </div>
+                <div className="surface-card rounded-lg p-2">
                   <div className="text-[10px] text-[var(--text-muted)]">最大回撤</div>
                   <div className="font-mono font-bold tone-cinnabar">-{quant.maxDrawdown.dropPoints}</div>
                 </div>
               </div>
-              <div className="text-[10.5px] text-[var(--text-muted)]">
-                虛線為 MA5 短期波段，實線為 MA10 大運趨勢；最大回撤落於 {quant.maxDrawdown.peakYear}–{quant.maxDrawdown.troughYear}。
+              <div className="text-[10.5px] text-[var(--text-secondary)] leading-relaxed">
+                {quant.regime.regimeSummary} {quant.regime.regimeAction}
+              </div>
+              <div className="text-[10px] text-[var(--text-muted)]">
+                最長連陽 {quant.maxBullStreak} 年 · 最大回撤落於 {quant.maxDrawdown.peakYear}–{quant.maxDrawdown.troughYear}。
               </div>
             </div>
 

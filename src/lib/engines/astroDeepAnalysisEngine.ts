@@ -767,7 +767,7 @@ export function buildAstroDeepAnalysis(
     }是你最省力的核心武器。【結構代價】但尊貴偏弱的【${weakestDignity.symbol}${weakestDignity.name}（${weakestDignity.statusTag}・第 ${weakestDignity.house} 宮）】與金星【${venusPlanet?.sign || chart.sunSign}】提醒：${venusEd.venusTruth} 【直斷結論】把主攻火力集中在第 ${sData.house} 宮專業輸出，並從第 ${fData.house} 宮變現，切忌用短板去跟別人硬拚。`,
     tensionAndBreakthrough: `【結構張力】${
       tightestTension
-        ? `全盤最真實的摩擦點落在【${tightestTension.planetA} ${tightestTension.type} ${tightestTension.planetB}（容許度 ${tightestTension.orb}°）】，${tightestTension.note}——這不是小毛病，而是你反覆卡關的慣性劇本。`
+        ? `全盤最真實的摩擦點落在【${tightestTension.planetA} ${tightestTension.type} ${tightestTension.planetB}（容許度 ${tightestTension.orb}°）】，${tightestTension.note}——這正是你人生反覆觸發的核心慣性劇本，看懂就能提早改寫。`
         : "全盤雖少劇烈刑沖，但反面代價就是容易因太順遂而缺乏危機感與跳出舒適圈的推力。"
     } 【逆行與宗派】${
       retroPlanets.length > 0

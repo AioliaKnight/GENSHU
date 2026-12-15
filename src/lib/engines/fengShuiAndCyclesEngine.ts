@@ -16,6 +16,7 @@ import {
   VEDIC_NAKSHATRAS_27_DB,
 } from "../data/fengShuiAndCyclesDB";
 import { computeVedicPanchangAndD9 } from "../data/vedicPanchangDB";
+import { buildFengShuiPalaceAction } from "../data/actionAndNarrativePlaybookDB";
 
 // =============================================================================
 // 1. 玄空流年九宮飛星 × 個人本命八宅命卦 (Xuan Kong Flying Stars + BaZhai MingGua)
@@ -77,15 +78,23 @@ export function calculateFengShui(
     const personalGood = meta.auspicious[slot.dir];
     const personalBad = meta.inauspicious[slot.dir];
 
+    const isMalefic = sm.nature === "凶煞須化";
     let personalMatch: FengShuiAnnualPalace["personalMatch"] = "中宮總樞";
-    let personalNote = "住宅與辦公空間中心點，宜保持開闊整潔、氣流順暢。";
     if (personalGood) {
-      personalMatch = sm.nature === "凶煞須化" ? "個人吉方・流年須化煞" : "雙吉疊旺（年度首選）";
-      personalNote = `本命${meta.gua}【${personalGood.label}】：${personalGood.desc}`;
+      personalMatch = isMalefic ? "個人吉方・流年須化煞" : "雙吉疊旺（年度首選）";
     } else if (personalBad) {
       personalMatch = sm.nature === "大吉旺星" || sm.nature === "吉星" ? "流年吉星・可借勢活用" : "雙重留意（宜靜守化煞）";
-      personalNote = `本命${meta.gua}【${personalBad.label}】：${personalBad.desc}`;
     }
+
+    const actionMeta = buildFengShuiPalaceAction({
+      starNumber: starNum,
+      isCenter: slot.dir === "中宮",
+      isPersonalGood: Boolean(personalGood),
+      isStarMalefic: isMalefic,
+      kuaName: meta.gua,
+      personalLabel: personalGood?.label || personalBad?.label,
+      personalDesc: personalGood?.desc || personalBad?.desc,
+    });
 
     return {
       direction: slot.dir,
@@ -95,9 +104,9 @@ export function calculateFengShui(
       starElement: sm.element,
       nature: sm.nature,
       theme: sm.theme,
-      remedy: sm.remedy,
+      remedy: `${sm.remedy}｜實作佈局：${actionMeta.practicalRemedy}`,
       personalMatch,
-      personalNote,
+      personalNote: actionMeta.personalNote,
     };
   });
 

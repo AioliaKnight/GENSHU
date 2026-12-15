@@ -576,7 +576,7 @@ export function calculateBazi(input: BirthInput): BaziResult {
       topic: `格局定性：${pattern.name}`,
       excerpt: "「八字用神，專求月令，以日干配月令地支，而生克不同，格局分焉。凡看格局，先觀月令透干。」",
       interpretation: pattern.desc,
-      plainTranslation: `白話來說，你的原廠職涯設定屬於【${pattern.name}】——重點不是跟別人拼全能，而是把這張王牌打在最對的職場或商業舞台上，最容易快速拉開差距。`,
+      plainTranslation: `白話來說，你的原廠職涯設定屬於【${pattern.name}】——把這張核心王牌精準打在最對的職場或商業舞台上，遠比追求面面俱到更容易快速拉開差距。`,
       basis: pattern.basis,
     },
     {

@@ -1,4 +1,9 @@
 import { TAROT_78_DECK, type TarotCardDef } from "../data/tarot78DB";
+import {
+  DAILY_ARCANA_TIER_META,
+  DAILY_TAROT_PLAYBOOK_DB,
+  type TarotElement4,
+} from "../data/actionAndNarrativePlaybookDB";
 
 export interface DailyTarotReading {
   dateStr: string;
@@ -10,11 +15,15 @@ export interface DailyTarotReading {
   gentleCaution: string;
   microAction: string;
   shareQuote: string;
+  /** v9.69: Arcana tier rhythm tag & daily focus arena */
+  energyPhase?: string;
+  focusArena?: string;
+  tierFraming?: string;
 }
 
 /**
  * Fast, deterministic FNV-1a 32-bit hash so the same calendar date + user signature
- * always yields the exact same Daily Arcana card all day long.
+ * always yields the exact same Daily Arcana card and playbook variant all day long.
  */
 function fnv1a32(input: string): number {
   let hash = 0x811c9dc5;
@@ -25,24 +34,25 @@ function fnv1a32(input: string): number {
   return hash >>> 0;
 }
 
-const ELEMENT_MICRO_ACTIONS: Record<string, { upright: string; reversed: string }> = {
-  火: {
-    upright: "挑一件你拖延已久的小目標，今天就先啟動前 15 分鐘，把靈感變成實際進度。",
-    reversed: "今天先替自己降速：做決定前多留 10 分鐘緩衝，避免一時衝動答應過度消耗的事。",
-  },
-  水: {
-    upright: "主動關心一位你珍惜的人，或留一段安靜的獨處時間聽聽自己真正的感受。",
-    reversed: "把腦中反覆打轉的情緒寫在紙上，分辨哪些是事實、哪些只是過度聯想。",
-  },
-  風: {
-    upright: "把今天最重要的 3 件事條列出來並與關鍵對象講清楚，清晰溝通能替你省下大量時間。",
-    reversed: "減少不必要的資訊滑動與比較，今天專注把手邊一件事收尾即可。",
-  },
-  土: {
-    upright: "整理你的桌面、行程或財務清單，踏實完成一件能累積長期價值的基礎工作。",
-    reversed: "別被完美主義卡住——先交出 80 分的版本，再邊走邊微調會輕鬆得多。",
-  },
-};
+function normalizeElement4(raw: string): TarotElement4 {
+  if (raw.includes("火")) return "火";
+  if (raw.includes("土")) return "土";
+  if (raw.includes("水")) return "水";
+  return "風";
+}
+
+function resolveArcanaTier(
+  card: TarotCardDef
+): "major" | "court" | "minor_early" | "minor_mid" | "minor_late" {
+  if (card.suit === "major") return "major";
+  if (/(侍者|騎士|皇后|國王|Page|Knight|Queen|King)/.test(`${card.name} ${card.nameEn}`)) {
+    return "court";
+  }
+  const num = card.number ?? 5;
+  if (num <= 3) return "minor_early";
+  if (num <= 7) return "minor_mid";
+  return "minor_late";
+}
 
 /**
  * Draws a stable, deterministic "Card of the Day" (今日一牌) for a given YYYY-MM-DD
@@ -53,6 +63,7 @@ export function drawDailyTarotCard(dateStr: string, userSeed = "guest"): DailyTa
   const cleanSeed = userSeed.trim() || "guest";
   const h1 = fnv1a32(`GENSHU_DAILY_ARCANA|${cleanDate}|${cleanSeed}`);
   const h2 = fnv1a32(`GENSHU_DAILY_ORIENT|${cleanDate}|${cleanSeed}`);
+  const h3 = fnv1a32(`GENSHU_DAILY_VARIANT|${cleanDate}|${cleanSeed}`);
 
   const cardIndex = h1 % TAROT_78_DECK.length;
   const card = TAROT_78_DECK[cardIndex];
@@ -63,21 +74,24 @@ export function drawDailyTarotCard(dateStr: string, userSeed = "guest"): DailyTa
   const activeKeywords = isUpright ? card.uprightKeywords : card.reversedKeywords;
   const keywords = activeKeywords.slice(0, 3).join("・");
   const primaryText = isUpright ? card.uprightMeaning : card.reversedMeaning;
-  const elementGuide = ELEMENT_MICRO_ACTIONS[card.element] || ELEMENT_MICRO_ACTIONS["風"];
+
+  const el4 = normalizeElement4(card.element);
+  const pool = isUpright
+    ? DAILY_TAROT_PLAYBOOK_DB[el4].upright
+    : DAILY_TAROT_PLAYBOOK_DB[el4].reversed;
+  const variant = pool[(h3 + cardIndex) % pool.length];
+  const tierMeta = DAILY_ARCANA_TIER_META[resolveArcanaTier(card)];
 
   const dailyMantra = isUpright
     ? `今日順流關鍵字：${keywords}`
-    : `今日覺察關鍵字：放慢節奏，重新校準「${activeKeywords[0] || card.name}」`;
+    : `今日覺察關鍵字：先放慢半拍，重新校準「${activeKeywords[0] || card.name}」`;
 
-  const gentleCaution = isUpright
-    ? `能量順行時仍須留意節奏平衡，善用「${card.element}」元素的優勢，但不必一次把所有事扛在肩上。`
-    : `逆位不是壞運，而是溫柔的提醒：把注意力從外在催促收回到內在感受，先穩住步調再前進。`;
-
-  const microAction = isUpright ? elementGuide.upright : elementGuide.reversed;
+  const gentleCaution = variant.gentleCaution;
+  const microAction = variant.microAction;
 
   const shareQuote = `【天機玄樞・今日一牌 ${cleanDate}】${card.name}（${
     isUpright ? "正位" : "逆位"
-  }）\n${dailyMantra}\n今日小行動：${microAction}`;
+  } · ${variant.focusArena}）\n${dailyMantra}\n今日小行動：${microAction}`;
 
   return {
     dateStr: cleanDate,
@@ -89,5 +103,8 @@ export function drawDailyTarotCard(dateStr: string, userSeed = "guest"): DailyTa
     gentleCaution,
     microAction,
     shareQuote,
+    energyPhase: tierMeta.phaseTag,
+    focusArena: variant.focusArena,
+    tierFraming: tierMeta.framing,
   };
 }

@@ -2,6 +2,23 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.69] — 2026-12-15 — 全站語料庫擴充、演算法深化與零套版頁面優化
+- **新增純資料層多維度行動與敘事語料庫（`src/lib/data/actionAndNarrativePlaybookDB.ts`，總模組 58 個）**：
+  - **每日一牌 32 組多樣化行動語料（`DAILY_TAROT_PLAYBOOK_DB`）**：涵蓋火／水／風／土四元素 × 正逆位 × 4 組確定性輪替指引，搭配大小牌與宮廷牌階級節奏判讀（`DAILY_ARCANA_TIER_META`），徹底消除重複單句套版。
+  - **塔羅二擇一元素對照與盲點對策庫**：提供 10 組四元素節奏張力分析與針對盲點牌元素的具體避險行動。
+  - **流年 K 線五大波段格局分類庫（`classifyKLineRegime`）**：依均線中樞、陽線佔比、年均振幅與均線動能差，精準定性「主升擴張／穩健蓄能／高波動洗盤／深蹲轉折／均衡盤整」並輸出對應操作策略。
+  - **玄空九星 × 八宅命卦現代空間實戰對策矩陣（`buildFengShuiPalaceAction`）**：將流年九星與個人本命吉凶方交叉對應至書桌、照明、收納與靜置化煞實務。
+- **核心演算法升級與全引擎零「不是…而是…」淨化**：
+  - `dailyTarotEngine.ts`：導入日期＋牌序＋個人印記確定性多變體輪替與階級節奏判讀（`energyPhase`、`focusArena`、`tierFraming`）。
+  - `tarotDecisionEngine.ts`：新增黃金黎明四元素相生相剋協同加權（過程→結果、結果→建議牌）、分距階層判詞、`elementContrast` 與 `blindspotAction`。
+  - `klineQuantEngine.ts`：新增區間年均振幅（`volatilityIndex`）、最長連陽／連陰紀錄（`maxBullStreak`／`maxBearStreak`）、最新 MA5–MA10 動能差與波段格局定性（`regime`）。
+  - `fengShuiAndCyclesEngine.ts`：升級九宮飛星個人配對說明與現代空間實作佈局指引，全面淘汰靜態通用句。
+  - 清除 `astroDeepAnalysisEngine.ts`、`baziEngine.ts`、`dailyTarotEngine.ts`、`personalProfileEngine.ts` 最後 4 處殘留之「不是…而是…」套版句型。
+- **頁面視覺與行動端體驗同步升級**：
+  - `DailyTarotCard.tsx` 與 `TarotDecisionSpreadCard.tsx`：即時呈現聚焦場景標籤、牌階節奏提示、A/B 節奏對照與盲點避險對策。
+  - `FortuneKLineChart.tsx`：於量化摘要卡新增波段格局徽章、年均振幅、最長連陽紀錄與策略操作摘要。
+  - `PersonalDossierPanel.tsx`：六大人生主題選擇列升級為手機端單行橫向捲動（`snap-x`），首屏直接聚焦於閱讀正文。
+
 ## [v9.68] — 2026-12-15 — 全站宋式卷軸工作台排版整合與跨頁面 UI/UX 深度優化
 - **人類圖深度工作台四分頁整合（`HumanDesignPanel.tsx`）**：
   - 將 BodyGraph 下方原本垂直堆疊的四個重型區塊收整為 `segmented-track` 四分頁工作台（`人生角色與四箭頭`、`流日過境（即時）`、`64 基因天命頻譜`、`紅黑 26 星閘門明細`），大幅縮短首屏捲動距離並讓即時流日過境一鍵直達。
