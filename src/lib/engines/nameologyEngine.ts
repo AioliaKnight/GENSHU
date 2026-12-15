@@ -271,7 +271,8 @@ export function analyzeNameology(
   // Pillar 4: 生肖字根實查 (Max 15 pts)
   const zodiacScore = zodiacAudit ? zodiacAudit.fitScore : 10;
 
-  const totalScore = clamp(wugeScore + sanCaiScore + baziFitScore + zodiacScore, 30, 98);
+  // Exact arithmetic sum of the 4 independently clamped pillars (range 20..100, zero audit discrepancy)
+  const totalScore = wugeScore + sanCaiScore + baziFitScore + zodiacScore;
 
   const scoreBreakdown: NameologyScorePillar[] = [
     {

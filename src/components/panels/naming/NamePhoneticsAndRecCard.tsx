@@ -8,13 +8,15 @@ import { evaluateNamePhoneticsAndRecommendations } from "@/lib/engines/namePhone
 export function NamePhoneticsAndRecCard({
   name,
   xiYong,
+  zodiac,
 }: {
   name: string;
   xiYong: ElementName[];
+  zodiac?: string;
 }) {
   const result = useMemo(
-    () => evaluateNamePhoneticsAndRecommendations(name, xiYong),
-    [name, xiYong]
+    () => evaluateNamePhoneticsAndRecommendations(name, xiYong, zodiac),
+    [name, xiYong, zodiac]
   );
 
   return (
@@ -46,7 +48,9 @@ export function NamePhoneticsAndRecCard({
             </span>
             <div className="text-[10.5px] leading-tight">
               <div className="font-bold tone-indigo">{c.pingZe}聲</div>
-              <div className="text-[var(--text-muted)]">第 {c.toneNum} 聲</div>
+              <div className="text-[var(--text-muted)]">
+                第 {c.toneNum} 聲{!c.verified ? "（估）" : ""}
+              </div>
             </div>
           </div>
         ))}
@@ -57,9 +61,12 @@ export function NamePhoneticsAndRecCard({
 
       {/* BaZi XiYong Curated Auspicious Characters */}
       <div className="space-y-2.5 pt-2 border-t border-[var(--border-subtle)]">
-        <div className="text-xs font-bold tone-jade flex items-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5" />
-          依本命八字喜用五行（{xiYong.join("、")}）精選康熙實查開運字庫
+        <div className="text-xs font-bold tone-jade flex items-center flex-wrap gap-1.5">
+          <Sparkles className="w-3.5 h-3.5 shrink-0" />
+          <span>
+            依本命八字喜用五行（{xiYong.join("、")}）精選康熙實查開運字庫
+            {result.zodiacFiltered ? `（已自動排除屬${result.zodiacFiltered}忌用字根）` : ""}
+          </span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {result.recommendedChars.map((group) => (
@@ -76,9 +83,17 @@ export function NamePhoneticsAndRecCard({
                     key={item.char}
                     className="rounded-lg p-2 surface-card border border-[var(--border-subtle)] space-y-0.5"
                   >
-                    <div className="flex items-baseline justify-between">
-                      <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
-                        {item.char}
+                    <div className="flex items-baseline justify-between gap-1">
+                      <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)] inline-flex items-center gap-1">
+                        <span>{item.char}</span>
+                        {item.zodiacGood && (
+                          <span
+                            className="text-[9.5px] px-1 py-0.5 rounded pill-jade font-bold leading-none"
+                            title={`生肖屬${result.zodiacFiltered}喜用字根`}
+                          >
+                            合
+                          </span>
+                        )}
                       </span>
                       <span className="font-mono text-[10px] text-[var(--text-muted)]">
                         {item.strokes} 畫

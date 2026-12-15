@@ -11,6 +11,7 @@ import type {
 import { calculateBazi } from "@/lib/engines/baziEngine";
 import { analyzeNameology } from "@/lib/engines/nameologyEngine";
 import {
+  COMPOUND_SURNAMES_SET,
   VERIFIED_ELEMENT_SAMPLES,
   ZODIAC_RADICAL_RULES,
 } from "@/lib/data/nameologyDeepDB";
@@ -91,8 +92,11 @@ export function NamingStudioPage({
   const [babyTime, setBabyTime] = useState<string>("10:30");
   const [babyGender, setBabyGender] = useState<Gender>("male");
   const [babySurname, setBabySurname] = useState<string>(() => {
-    const n = (primaryInput.name || "").trim();
-    return n.length >= 1 ? Array.from(n)[0] : "林";
+    const arr = Array.from((primaryInput.name || "").trim());
+    if (arr.length >= 3 && COMPOUND_SURNAMES_SET.has(arr[0] + arr[1])) {
+      return arr[0] + arr[1];
+    }
+    return arr.length >= 1 ? arr[0] : "林";
   });
   const [babyGiven, setBabyGiven] = useState<string>("宇宸");
 
@@ -199,12 +203,14 @@ export function NamingStudioPage({
       }
     } else {
       const arr = Array.from(selfTestName.trim());
-      if (arr.length <= 1) {
-        setSelfTestName((arr[0] || "林") + ch);
-      } else if (arr.length === 2) {
-        setSelfTestName(arr.join("") + ch);
+      const isComp = arr.length >= 2 && COMPOUND_SURNAMES_SET.has(arr[0] + arr[1]);
+      const surnameLen = isComp ? 2 : 1;
+      const surname = arr.slice(0, surnameLen).join("") || "林";
+      const given = arr.slice(surnameLen);
+      if (given.length < 2) {
+        setSelfTestName(surname + given.join("") + ch);
       } else {
-        setSelfTestName(arr[0] + arr[2] + ch);
+        setSelfTestName(surname + given[1] + ch);
       }
     }
   };
@@ -239,7 +245,10 @@ export function NamingStudioPage({
     setMode(c.mode);
     if (c.mode === "baby") {
       const arr = Array.from(c.fullName);
-      if (arr.length >= 2) {
+      if (arr.length >= 3 && COMPOUND_SURNAMES_SET.has(arr[0] + arr[1])) {
+        setBabySurname(arr[0] + arr[1]);
+        setBabyGiven(arr.slice(2).join(""));
+      } else if (arr.length >= 2) {
         setBabySurname(arr[0]);
         setBabyGiven(arr.slice(1).join(""));
       }
@@ -271,7 +280,7 @@ export function NamingStudioPage({
             compact
             label="命名要訣"
             title="新生兒取名與成人改名評測四維標準"
-            summary="本工坊同時校驗「八字喜用補益（40%）」、「康熙五格 81 數理（25%）」、「125 格三才相生（20%）」與「12 生肖喜忌字根（15%）」，替你排除單一派別盲點。"
+            summary="本工坊同時校驗「五格 81 數理（30%）」、「八字喜用補益（30%）」、「125 格三才配置（25%）」與「12 生肖喜忌字根（15%）」，四維百分公開核帳（天格為祖姓定數不扣分），替你排除單一派別盲點。"
             details={[
               "替新生兒取名時，輸入寶寶的出生日期與時間後，系統會即時精算寶寶專屬八字四柱、喜用五行與生肖，並自動濾除犯生肖沖害的字根。",
               "若在測試成人改名、藝名或筆名，切換至「改名／藝名評測」模式即可直接承接你的本命八字喜忌，並顯示與原名的分數增減對照。",
@@ -717,14 +726,11 @@ export function NamingStudioPage({
         )}
       </section>
 
-      {/* Phonetic Tone Cadence & BaZi XiYong Curated Character Recommendations */}
+      {/* Phonetic Tone Cadence & BaZi XiYong Curated Character Recommendations (Zodiac-Safe) */}
       <NamePhoneticsAndRecCard
         name={mode === "baby" ? `${babySurname}${babyGiven}` : selfTestName}
-        xiYong={
-          mode === "baby" && babyBazi
-            ? babyBazi.dayMaster.xiYong
-            : data.bazi.dayMaster.xiYong
-        }
+        xiYong={activeXiYong}
+        zodiac={activeZodiac}
       />
     </div>
   );

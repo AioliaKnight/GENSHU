@@ -1673,5 +1673,72 @@ export async function run(ctx) {
     );
     assert.ok(spread.verdictSummary.length > 10);
   });
+
+  await test("79. Nameology Zero-Conflict Audit: Disjoint Zodiac Radicals, 100% Simp->Trad DB Coverage, Exact 4-Pillar Sum & Zodiac-Safe Phonetics", async () => {
+    const { KANGXI_CHAR_DB, SIMPLIFIED_TO_TRADITIONAL_NAME_MAP } = await import("@/lib/data/kangxiAnd81DB");
+    const { ZODIAC_RADICAL_RULES, VERIFIED_ELEMENT_SAMPLES, SANCAI_125_DB } = await import("@/lib/data/nameologyDeepDB");
+    const { analyzeNameology } = await import("@/lib/engines/nameologyEngine");
+    const { evaluateNamePhoneticsAndRecommendations } = await import("@/lib/engines/namePhoneticsEngine");
+
+    // 1. Zero overlap between goodChars and badChars across all 12 zodiacs
+    for (const [z, rule] of Object.entries(ZODIAC_RADICAL_RULES)) {
+      const goodSet = new Set(Array.from(rule.goodChars));
+      const badSet = new Set(Array.from(rule.badChars));
+      const overlap = [...goodSet].filter((c) => badSet.has(c));
+      assert.equal(overlap.length, 0, `Zodiac ${z} must have zero good/bad overlap, found: ${overlap.join(",")}`);
+    }
+
+    // 2. 100% of SIMPLIFIED_TO_TRADITIONAL targets exist in KANGXI_CHAR_DB, zero identity maps, zero Traditional hijacks
+    for (const [simp, trad] of Object.entries(SIMPLIFIED_TO_TRADITIONAL_NAME_MAP)) {
+      assert.notEqual(simp, trad, `Useless identity mapping in SIMPLIFIED_TO_TRADITIONAL_NAME_MAP: ${simp}`);
+      assert.ok(Boolean(KANGXI_CHAR_DB[trad]), `Target char ${trad} (from ${simp}) missing from KANGXI_CHAR_DB`);
+      assert.equal(Boolean(KANGXI_CHAR_DB[simp]), false, `Standalone Traditional char ${simp} must not be hijacked by SIMPLIFIED_TO_TRADITIONAL_NAME_MAP`);
+    }
+
+    // 3. Canonical Kangxi stroke & element spot checks (standalone Traditional chars preserved)
+    assert.deepEqual(KANGXI_CHAR_DB["杰"], [8, "木"]);
+    assert.deepEqual(KANGXI_CHAR_DB["岩"], [8, "土"]);
+    assert.deepEqual(KANGXI_CHAR_DB["筑"], [12, "木"]);
+    assert.deepEqual(KANGXI_CHAR_DB["強"], [12, "木"]);
+    assert.deepEqual(KANGXI_CHAR_DB["蓋"], [16, "木"]);
+    assert.deepEqual(KANGXI_CHAR_DB["零"], [13, "水"]);
+    assert.deepEqual(KANGXI_CHAR_DB["書"], [10, "金"]);
+
+    // 4. Zero SanCai entry with a controlling clash may be labeled 上吉連生 / 大吉
+    const CTRL = { 木: "土", 土: "水", 水: "火", 火: "金", 金: "木" };
+    for (const [k, v] of Object.entries(SANCAI_125_DB)) {
+      const [a, b, c] = k;
+      const hasClash = CTRL[a] === b || CTRL[b] === a || CTRL[b] === c || CTRL[c] === b;
+      if (hasClash) {
+        assert.notEqual(v.grade, "上吉連生", `SanCai ${k} has controlling clash and must not be labeled 上吉連生`);
+        assert.notEqual(v.luck, "大吉", `SanCai ${k} has controlling clash and must not be labeled 大吉`);
+      }
+    }
+
+    // 5. 4-pillar scoreBreakdown must sum identically to baziMatchScore (zero rounding/clamp discrepancy)
+    for (const testName of ["周杰倫", "歐陽宇宸", "陳宇軒", "林明宇", "王書會"]) {
+      const nm = analyzeNameology(testName, undefined, ["木", "火"], ["金", "水"], "鼠");
+      const pillarSum = (nm.scoreBreakdown || []).reduce((acc, p) => acc + p.score, 0);
+      assert.equal(nm.baziMatchScore, pillarSum, `4-pillar sum (${pillarSum}) must equal baziMatchScore (${nm.baziMatchScore}) for ${testName}`);
+    }
+
+    // 6. Verified element samples & zodiac-safe phonetics recommendations must match KANGXI_CHAR_DB & exclude zodiac badChars
+    for (const [el, s] of Object.entries(VERIFIED_ELEMENT_SAMPLES)) {
+      for (const ch of s.sampleChars) {
+        assert.equal(KANGXI_CHAR_DB[ch]?.[1], el, `Sample ${ch} must match element ${el} in KANGXI_CHAR_DB`);
+      }
+    }
+    const ratPh = evaluateNamePhoneticsAndRecommendations("陈宇宸", ["火", "木"], "鼠");
+    assert.equal(ratPh.chars[0].toneNum, 2, "Simplified 陈 must normalize to 陳 (tone 2)");
+    assert.equal(ratPh.chars[2].toneNum, 2, "宸 must have verified Mandarin tone 2");
+    const ratBad = new Set(Array.from(ZODIAC_RADICAL_RULES["鼠"].badChars));
+    for (const grp of ratPh.recommendedChars) {
+      assert.equal(grp.chars.length, 6, `Zodiac-filtered pool for ${grp.element} must still provide 6 chars`);
+      for (const item of grp.chars) {
+        assert.equal(KANGXI_CHAR_DB[item.char]?.[1], grp.element, `Recommended ${item.char} must match ${grp.element}`);
+        assert.equal(ratBad.has(item.char), false, `Recommended ${item.char} must not violate 鼠 zodiac taboo`);
+      }
+    }
+  });
 }
 

@@ -81,7 +81,7 @@ export function BaziNameologyTab({
             )}
           </h3>
           <p className="text-xs text-[var(--text-muted)] mt-0.5">
-            融合康熙 1,168 實查字庫、熊崎氏正宗 81 數理（超 81 減 80）、125 組三才吉凶原典與 12 生肖字根逐字實查。
+            融合康熙 1,699 正字實查字庫、熊崎氏正宗 81 數理（超 81 減 80）、125 組三才吉凶原典與 12 生肖字根逐字實查。
           </p>
         </div>
         <span
