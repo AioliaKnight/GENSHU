@@ -68,7 +68,7 @@ flowchart TB
 | `public/` | 品牌套件 + 78 塔羅圖 + Erilaz 字型 + PWA | `brand/`、`tarot/`、`fonts/Erilaz-Regular.woff2`（含 `Erilaz-OFL.txt`）、`sw.js`、`manifest.webmanifest` |
 | `scripts/` | 稽核腳本 + 4 套模組化測試（69 項） | `sync-knowledge-db.mjs`（KB 稽核與週期同步）、`test-engines.mjs` Orchestrator、`tests/01–04` |
 | `skills/` | 2 套專案工作流 Skill | `skills/mingli-unified/SKILL.md`（十脈核心規範）、`skills/svg-craft/SKILL.md`（流線 SVG 繪製規範） |
-| `docs/` | 3 份深度架構文件 | 計算玄學架構、現代玄學數學理論、全平台登入／金流／App 演進規劃 |
+| `docs/` | 4 份深度架構與商業文件 | 完整商業藍圖與募資計畫（`BUSINESS_BLUEPRINT.md`）、計算玄學架構、現代玄學數學理論、全平台登入／金流／App 演進規劃 |
 
 ### 嚴格單向依賴規則（Test #66 零違規守衛）
 ```text

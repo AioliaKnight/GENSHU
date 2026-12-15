@@ -54,7 +54,7 @@
 
 ## 2. 商業邏輯與投資價值主張（Business Model & Investor Thesis）
 
-本節將 GENSHU 的品牌資產、技術護城河與變現模型整合為可向種子輪／Pre-A 投資人與策略合作夥伴簡報的商業架構（技術實作細節對齊 [PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md](./docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)）。
+本節將 GENSHU 的品牌資產、技術護城河與變現模型整合為核心商業摘要；完整市場規模、競品矩陣、三年財務模型、募資計畫與 12 頁簡報大綱詳見 [完整商業藍圖與募資計畫書 (`docs/BUSINESS_BLUEPRINT.md`)](./docs/BUSINESS_BLUEPRINT.md)，技術與金流落地細節對齊 [全平台演進規劃 (`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)。
 
 ### 2.1 單位經濟優勢（Unit Economics）
 - **軟體毛利率結構（目標 92%–96%）**：核心排盤與交叉驗證 100% 確定性本地／邊緣運算，**零外部 AI Token 成本**；對比同業每用戶每月持續消耗 LLM API 費用，GENSHU 具備極高營運槓桿。
