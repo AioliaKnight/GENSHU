@@ -19,7 +19,11 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "src/lib/data");
-const MODE = process.argv.includes("--audit-only") ? "audit" : "sync";
+const MODE = process.argv.includes("--audit-only")
+  ? "audit"
+  : process.argv.includes("--manifest-only")
+    ? "manifest"
+    : "sync";
 
 /** Curated core live GitHub metaphysics repos across East & West traditions */
 const CURATED_REPOS = [
@@ -451,6 +455,40 @@ async function main() {
     return;
   }
 
+  if (MODE === "manifest") {
+    const catalogPath = path.join(DATA_DIR, "githubResearchCatalog.generated.ts");
+    const catalogSrc = fs.readFileSync(catalogPath, "utf8");
+    const syncedAt = catalogSrc.match(/GITHUB_CATALOG_SYNCED_AT\s*=\s*"([^"]+)"/)?.[1] || audit.checkedAt;
+    const totalStars = Number(catalogSrc.match(/GITHUB_CURATED_TOTAL_STARS\s*=\s*(\d+)/)?.[1] || 0);
+    const verifiedSection = catalogSrc.split("export const VERIFIED_GITHUB_REPOS")[1]?.split("export const DISCOVERED_GITHUB_REPOS")[0] || "";
+    const discoveredSection = catalogSrc.split("export const DISCOVERED_GITHUB_REPOS")[1] || "";
+    const curatedLiveRepoCount = (verifiedSection.match(/"repo":/g) || []).length;
+    const discoveredRepoCount = (discoveredSection.match(/"repo":/g) || []).length;
+
+    writeGeneratedTs(
+      "kbManifest.generated.ts",
+      `Audited at ${audit.checkedAt}`,
+      `export const KB_MANIFEST = ${JSON.stringify(
+        {
+          syncedAt,
+          dbFileCount: audit.dbFileCount,
+          totalKb: Number((audit.totalBytes / 1024).toFixed(1)),
+          totalLines: audit.totalLines,
+          verifiedCanons: audit.verifiedCanons,
+          curatedLiveRepoCount,
+          curatedTotalStars: totalStars,
+          discoveredRepoCount,
+        },
+        null,
+        2,
+      )} as const;`,
+    );
+    console.log(
+      `=== MANIFEST-ONLY SYNC COMPLETE: ${audit.dbFileCount} DBs, preserved ${curatedLiveRepoCount} curated repos (★${totalStars.toLocaleString()}) + ${discoveredRepoCount} discovered repos ===`,
+    );
+    return;
+  }
+
   console.log(`→ Syncing ${CURATED_REPOS.length} curated GitHub metaphysics repositories...`);
   const syncedCurated = [];
   for (const item of CURATED_REPOS) {
@@ -462,7 +500,7 @@ async function main() {
   if (deadCurated.length > 0) {
     console.warn("⚠ Non-200 repos skipped:", deadCurated.map((d) => `${d.repo} (${d.status})`).join(", "));
   }
-  if (liveCurated.length < Math.floor(CURATED_REPOS.length * 0.5)) {
+  if (liveCurated.length < Math.max(80, Math.floor(CURATED_REPOS.length * 0.75))) {
     throw new Error(
       `Aborting catalog overwrite: only ${liveCurated.length}/${CURATED_REPOS.length} repos returned HTTP 200 (likely GitHub API rate limit). Set GITHUB_TOKEN or authenticate gh CLI.`
     );

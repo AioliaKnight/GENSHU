@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.71.1] — 2026-12-16 — 修復 CI 知識庫清單同步不一致與限流防護強化
+- **修復 GitHub Actions `verify-and-build` 測試 #32 失敗（`src/lib/data/kbManifest.generated.ts`）**：
+  - 還原 `KB_MANIFEST.curatedLiveRepoCount`（`96`）、`curatedTotalStars`（`63,118`）與 `discoveredRepoCount`（`11`），與 `githubResearchCatalog.generated.ts` 保持完全一致（先前因無 Token 環境觸發 GitHub REST API 每小時 60 次限流而被截斷為 `60`）。
+- **強化知識庫同步管線防限流守衛（`scripts/sync-knowledge-db.mjs`）**：
+  - 新增 `--manifest-only` 離線模式：更新本地資料庫模組數與行數統計時直接沿用既有 `githubResearchCatalog.generated.ts` 的倉儲統計，避免離線更新造成前後不一致。
+  - 提高 `kb:sync` 限流中止門檻至 `Math.max(80, Math.floor(CURATED_REPOS.length * 0.75))`，防止 60 次未認證限流靜默覆寫清單。
+- **清理冗餘常數（`src/lib/engines/natalChartEngine.ts`）**：移除 `v9.70` 重構後不再使用的 `PLANET_PLAIN` 宣告。
+
 ## [v9.71] — 2026-12-16 — 卡巴拉生命之樹逆行與相位匹配修復、全站動態基準日淨化與語料校準
 - **修復卡巴拉生命之樹引擎雙重靜默漏配 Bug（`src/lib/engines/natalKabbalahEngine.ts`）**：
   - **逆行行星漏配修復**：先前以 `p.name === spec.planetKey` 比對本命行星，導致帶有 `℞` 逆行標記的土星、木星、水星、金星、火星、天王、海王、冥王星全數漏配並錯誤退回太陽星座與空宮位；現已加入 `stripPlanetDecor()` 正規化比對，讓 10 質點精準鎖定各主星真實星座與宮位。

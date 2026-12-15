@@ -28,20 +28,6 @@ const ZODIAC_SIGNS: { name: string; symbol: string; element: "火" | "土" | "�
   { name: "雙魚座", symbol: "♓\uFE0E", element: "水" },
 ];
 
-const PLANET_PLAIN: Record<string, string> = {
-  Sun: "核心自我、人生主軸、意志與外在光彩",
-  Moon: "內在情緒、安全感來源、潛意識與本能反應",
-  Mercury: "思維邏輯、學習溝通、文案表達與決策風格",
-  Venus: "審美品味、金錢價值觀、人際吸引力與親密關係",
-  Mars: "行動力、競爭企圖、執行爆發力與壓力反應",
-  Jupiter: "擴張機遇、幸運領域、宏觀視野與貴人資源",
-  Saturn: "人生功課、紀律責任、長期累積的護城河",
-  Uranus: "突破創新、反共識獨立性與突然轉折領域",
-  Neptune: "靈感直覺、理想願景、藝術共鳴與邊界課題",
-  Pluto: "深層轉化、權力掌控、極端抗壓與浴火重生",
-  NorthNode: "今生靈魂成長方向、走出舒適圈的進化目標（真北交點）",
-};
-
 export function normalizeDeg(deg: number): number {
   return ((deg % 360) + 360) % 360;
 }
