@@ -2,7 +2,7 @@
 
 > **文件定位**：面向創辦人決策、策略合作夥伴與早期投資人（Angel / Pre-Seed / Seed）之完整商業營運藍圖  
 > **對應基準**：GENSHU · 天機玄樞 `v9.53`（CIS v6.0｜48 確定性引擎｜54 古典原典庫｜19 SSG 靜態模組｜69/69 自動化測試）  
-> **關聯文件**：[品牌識別憲章 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [技術架構總覽 (`ARCHITECTURE.md`)](../ARCHITECTURE.md) ｜ [全平台登入・金流・App 落地規劃 (`PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)
+> **關聯文件**：[品牌識別憲章 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [12 頁募資簡報講稿 (`PITCH_DECK_SCRIPT.md`)](./PITCH_DECK_SCRIPT.md) ｜ [線上可列印簡報 (`public/pitch/index.html`)](../public/pitch/index.html) ｜ [技術架構總覽 (`ARCHITECTURE.md`)](../ARCHITECTURE.md) ｜ [全平台登入・金流・App 落地規劃 (`PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)
 
 ---
 

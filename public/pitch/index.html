@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>GENSHU · 天機玄樞 — Pre-Seed Investor Pitch Deck (CIS v6.0)</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #e3dcd0;
+      --bg-card: #f7f2e8;
+      --bg-elevated: #ece5d8;
+      --bg-well: #f0eadf;
+      --text-main: #211e1b;
+      --text-secondary: #3c362f;
+      --text-muted: #595249;
+      --border-subtle: rgba(46, 38, 29, 0.16);
+      --border-strong: rgba(46, 38, 29, 0.30);
+      --accent-brand: #3c6e67;
+      --accent-brand-soft: rgba(60, 110, 103, 0.09);
+      --accent-gold: #94723d;
+      --accent-gold-soft: rgba(148, 114, 61, 0.095);
+      --wuxing-wood: #3b7a4f;
+      --wuxing-fire: #c24c44;
+      --wuxing-earth: #9d6a24;
+      --wuxing-metal: #626773;
+      --wuxing-water: #2e618d;
+      --btn-bg: #3c6e67;
+      --btn-text: #f7f3eb;
+      --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+      --font-serif: "Cormorant Garamond", "Noto Serif TC", "Songti TC", Georgia, serif;
+      --font-sans: "Inter", "Noto Sans TC", "PingFang TC", -apple-system, sans-serif;
+    }
+
+    html.theme-ink {
+      --bg-page: #11100e;
+      --bg-card: #1b1916;
+      --bg-elevated: #25221d;
+      --bg-well: #201d19;
+      --text-main: #f0ebe2;
+      --text-secondary: #d6cfc3;
+      --text-muted: #aba397;
+      --border-subtle: rgba(237, 232, 223, 0.14);
+      --border-strong: rgba(237, 232, 223, 0.28);
+      --accent-brand: #87bcb2;
+      --accent-brand-soft: rgba(135, 188, 178, 0.11);
+      --accent-gold: #d1b582;
+      --accent-gold-soft: rgba(209, 181, 130, 0.11);
+      --wuxing-wood: #7bc490;
+      --wuxing-fire: #e8847a;
+      --wuxing-earth: #dfb26b;
+      --wuxing-metal: #d2d7e0;
+      --wuxing-water: #76b3e2;
+      --btn-bg: #447971;
+      --btn-text: #f7f4ec;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Control Bar (hidden in print) */
+    .deck-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .toolbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--text-main);
+    }
+
+    .toolbar-brand span.sub {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .ctrl-btn.primary {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border-color: var(--btn-bg);
+    }
+
+    .ctrl-btn.active {
+      border-color: var(--accent-brand);
+      color: var(--accent-brand);
+      background: var(--accent-brand-soft);
+    }
+
+    .slide-counter {
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      padding: 0 8px;
+      min-width: 64px;
+      text-align: center;
+    }
+
+    /* Stage */
+    .deck-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 28px 36px;
+      gap: 18px;
+    }
+
+    .deck-stage.grid-mode {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      align-items: start;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      gap: 20px;
+    }
+
+    /* 16:9 Slide Frame */
+    .slide {
+      display: none;
+      position: relative;
+      width: 100%;
+      max-width: 1160px;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 44px 52px 36px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    .deck-stage.grid-mode .slide {
+      display: flex;
+      cursor: pointer;
+      padding: 22px 26px 18px;
+    }
+
+    .deck-stage.grid-mode .slide:hover {
+      border-color: var(--accent-brand);
+    }
+
+    /* Song Double-Rule Hairline */
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .slide-top-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-brand) 0%, var(--accent-gold) 45%, transparent 100%);
+    }
+
+    /* Slide Header & Footer */
+    .slide-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .eyebrow {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .slide-title {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.3vw, 31px);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    .slide-lead {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      max-width: 780px;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 18px 0;
+      gap: 16px;
+    }
+
+    .slide-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .foot-brand {
+      font-family: var(--font-display);
+      letter-spacing: 0.16em;
+    }
+
+    /* Layout Primitives */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .grid-split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center; }
+
+    .card {
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card.highlight {
+      background: var(--accent-brand-soft);
+      border-color: var(--accent-brand);
+    }
+
+    .card.gold {
+      background: var(--accent-gold-soft);
+      border-color: var(--accent-gold);
+    }
+
+    .card-kicker {
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-brand);
+    }
+
+    .card.gold .card-kicker { color: var(--accent-gold); }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .card-text {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    .metric-big {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 2.8vw, 38px);
+      font-weight: 700;
+      color: var(--accent-brand);
+      line-height: 1.1;
+    }
+
+    .metric-big.gold { color: var(--accent-gold); }
+
+    .slip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .slip.brand {
+      background: var(--accent-brand-soft);
+      border-color: var(--accent-brand);
+      color: var(--accent-brand);
+    }
+
+    .slip.gold {
+      background: var(--accent-gold-soft);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .slip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    /* Clean Archival Table */
+    table.cis-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    table.cis-table th,
+    table.cis-table td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    table.cis-table th {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+    }
+
+    table.cis-table td.num,
+    table.cis-table th.num {
+      text-align: right;
+    }
+
+    table.cis-table tr.emph td {
+      background: var(--accent-brand-soft);
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* Cover Slide Specific */
+    .cover-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 12px 10px;
+    }
+
+    .cover-title {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 4.2vw, 54px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.15;
+    }
+
+    .cover-sub {
+      font-family: var(--font-serif);
+      font-size: clamp(18px, 1.9vw, 24px);
+      color: var(--accent-brand);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .cover-en {
+      font-family: var(--font-display);
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+    }
+
+    .cover-divider {
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-brand), var(--accent-gold));
+    }
+
+    /* Bar visual */
+    .bar-track {
+      width: 100%;
+      height: 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .bar-fill {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: #f7f3eb;
+    }
+
+    /* Speaker Notes Drawer */
+    .notes-drawer {
+      width: 100%;
+      max-width: 1160px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-brand);
+      border-radius: 6px;
+      padding: 16px 22px;
+      display: none;
+    }
+
+    .notes-drawer.open { display: block; }
+
+    .notes-label {
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .notes-body {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* Grid-mode compression */
+    .deck-stage.grid-mode .slide-title { font-size: 15px; }
+    .deck-stage.grid-mode .slide-lead,
+    .deck-stage.grid-mode .card-text,
+    .deck-stage.grid-mode table.cis-table { font-size: 10px; }
+    .deck-stage.grid-mode .metric-big { font-size: 18px; }
+    .deck-stage.grid-mode .cover-title { font-size: 24px; }
+    .deck-stage.grid-mode .cover-sub { font-size: 13px; }
+    .deck-stage.grid-mode .notes-drawer { display: none !important; }
+
+    /* Print to 16:9 Landscape PDF */
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+
+    @media print {
+      body { background: var(--bg-card); }
+      .deck-toolbar, .notes-drawer { display: none !important; }
+      .deck-stage { display: block !important; padding: 0 !important; }
+      .slide {
+        display: flex !important;
+        width: 13.333in !important;
+        height: 7.5in !important;
+        max-width: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .slide { aspect-ratio: auto; min-height: 540px; padding: 24px 20px 20px; }
+      .grid-2, .grid-3, .grid-4, .grid-5, .grid-split { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="deck-toolbar">
+    <div class="toolbar-brand">
+      <svg width="24" height="24" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+        <rect x="4" y="4" width="120" height="120" rx="26" fill="#3c6e67" stroke="#2c534d" stroke-width="2"/>
+        <g transform="translate(16,16) scale(2.4)">
+          <path d="M 35.69 14.90 A 16.5 16.5 0 1 1 30.16 7.00" stroke="#f7f3eb" stroke-width="2.15" stroke-linecap="round"/>
+          <circle cx="20" cy="20" r="10.2" stroke="#f7f3eb" stroke-width="1.15" stroke-opacity="0.92"/>
+          <path d="M 20 9.8 A 10.2 10.2 0 0 1 20 30.2 A 5.1 5.1 0 0 1 20 20 A 5.1 5.1 0 0 0 20 9.8 Z" fill="#f7f3eb"/>
+          <circle cx="20" cy="14.9" r="1.95" fill="#d88a7d"/>
+          <circle cx="20" cy="25.1" r="1.85" fill="#3c6e67"/>
+        </g>
+      </svg>
+      <span>GENSHU · 天機玄樞</span>
+      <span class="sub">PRE-SEED INVESTOR DECK · CIS v6.0</span>
+    </div>
+    <div class="toolbar-controls">
+      <button class="ctrl-btn" id="btnPrev" title="上一頁 (←)">上一頁</button>
+      <span class="slide-counter" id="slideCounter">01 / 12</span>
+      <button class="ctrl-btn" id="btnNext" title="下一頁 (→)">下一頁</button>
+      <button class="ctrl-btn" id="btnNotes" title="講者口語講稿 (N)">講稿 (N)</button>
+      <button class="ctrl-btn" id="btnGrid" title="全頁總覽 (G)">總覽 (G)</button>
+      <button class="ctrl-btn" id="btnTheme" title="陽 / 陰主題切換 (T)">陰・松煙墨</button>
+      <button class="ctrl-btn primary" id="btnPrint" title="匯出 16:9 PDF">匯出 PDF</button>
+    </div>
+  </header>
+
+  <main class="deck-stage" id="deckStage">
+
+    <!-- SLIDE 01: COVER -->
+    <section class="slide active" data-note="開場 25 秒定錨品類：我們不是傳統算命網站，也不是 AI 套殼聊天機器人，而是亞洲首座「零 AI 幻覺、零 Token 邊際成本」的確定性自我探索與生活決策平台——人類原廠使用說明書。">
+      <div class="slide-top-accent"></div>
+      <div class="slide-head" style="border-bottom: none; padding-bottom: 0;">
+        <div class="eyebrow">PRE-SEED / ANGEL INVESTMENT MEMO · CIS v6.0</div>
+        <div class="slip brand">CONFIDENTIAL</div>
+      </div>
+      <div class="cover-wrap">
+        <div style="display:flex; align-items:center; gap:20px;">
+          <svg width="74" height="74" viewBox="0 0 128 128" fill="none" aria-label="GENSHU Mark">
+            <rect x="4" y="4" width="120" height="120" rx="26" fill="#3c6e67" stroke="#2c534d" stroke-width="2"/>
+            <g transform="translate(16,16) scale(2.4)">
+              <path d="M 35.69 14.90 A 16.5 16.5 0 1 1 30.16 7.00" stroke="#f7f3eb" stroke-width="2.15" stroke-linecap="round"/>
+              <circle cx="20" cy="20" r="10.2" stroke="#f7f3eb" stroke-width="1.15" stroke-opacity="0.92"/>
+              <path d="M 20 9.8 A 10.2 10.2 0 0 1 20 30.2 A 5.1 5.1 0 0 1 20 20 A 5.1 5.1 0 0 0 20 9.8 Z" fill="#f7f3eb"/>
+              <circle cx="20" cy="14.9" r="1.95" fill="#d88a7d"/>
+              <circle cx="20" cy="25.1" r="1.85" fill="#3c6e67"/>
+            </g>
+          </svg>
+          <div>
+            <div class="cover-en">The Human Operating Manual · East-West Deterministic Synthesis</div>
+            <h1 class="cover-title">GENSHU · 天機玄樞</h1>
+          </div>
+        </div>
+        <div class="cover-divider"></div>
+        <p class="cover-sub">人類原廠使用說明書 — 零 LLM 成本的東西十脈科學與古典論證平台</p>
+        <p class="slide-lead">結合 NASA 天文星曆、54 部東西古典原典與宋代美術館策展美學，將千億級命理探索賽道升維為高毛利、可跨區規模化的個人決策基礎設施。</p>
+        <div class="slip-row" style="margin-top: 8px;">
+          <span class="slip brand">48 確定性引擎</span>
+          <span class="slip">54 古典原典庫</span>
+          <span class="slip">19 獨立 SSG 專館</span>
+          <span class="slip">Zero-Token 93% 軟體毛利</span>
+          <span class="slip gold">一陰一陽之謂道，去繁存真謂之樞</span>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-brand">GENSHU · 天機玄樞</span>
+        <span>01 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 02: THE PROBLEM -->
+    <section class="slide" data-note="指出 300 億美元市場的雙重斷層：傳統站老舊恐嚇、年輕白領羞於分享；AI 套殼算命持續燒 Token 且答案幻覺漂移、毫無護城河；線下諮詢太貴又不透明。市場缺的是理性、精準、有品味的新世代旗艦。">
+      <div class="slide-top-accent"></div>
+      <div class="slide-head">
+        <div>
+          <div class="eyebrow">02 · THE PROBLEM</div>
+          <h2 class="slide-title">300 億美元的自我探索市場，卻卡在兩個令人失望的極端</h2>
+          <p class="slide-lead">都市白領與 Z 世代高度渴望理解性格、關係與流年節奏，卻始終找不到一個「精準、理性、且拿得出手分享」的產品。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-kicker">GAP 01 · LEGACY WEB</div>
+            <div class="card-title">傳統華語算命網站</div>
+            <p class="card-text">介面停留在 2000 年代，充斥「剋夫破財、血光之災」恐嚇行銷與廣告彈窗。年輕世代在咖啡廳打開都感到尷尬，完全失去社群分享傳播力。</p>
+            <div class="slip-row"><span class="slip">低信任品味</span><span class="slip">恐嚇導流</span></div>
+          </div>
+          <div class="card">
+            <div class="card-kicker">GAP 02 · AI WRAPPERS</div>
+            <div class="card-title">AI 套殼算命 App</div>
+            <p class="card-text">本質僅是 LLM Prompt 包裝：每次推演持續燃燒高昂 Token 成本壓縮毛利；同一組生辰排盤屢屢出錯、前後矛盾，毫無原典公信力與結構護城河。</p>
+            <div class="slip-row"><span class="slip">高變動成本</span><span class="slip">幻覺漂移</span></div>
+          </div>
+          <div class="card">
+            <div class="card-kicker">GAP 03 · OFFLINE</div>
+            <div class="card-title">線下命理館與單派諮詢</div>
+            <p class="card-text">單次諮詢動輒 NT$3,000–12,000，門派各說各話、無法交叉驗證，高度依賴個人時間、無法標準化擴張，也難以成為日常決策陪伴工具。</p>
+            <div class="slip-row"><span class="slip">高門檻</span><span class="slip">不可規模化</span></div>
+          </div>
+        </div>
+        <div class="card highlight" style="flex-direction:row; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="card-kicker">STRUCTURAL OPPORTUNITY</div>
+            <div class="card-title">市場缺口：像「美術館策展」般體面、像「天文儀表板」般精準的新世代旗艦</div>
+          </div>
+          <span class="slip brand">反恐嚇 × 確定性 × 高分享力</span>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-brand">GENSHU · 天機玄樞</span>
+        <span>02 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 03: THE SOLUTION -->
+    <section class="slide" data-note="展示 GENSHU 解方：不談宿命，而是生成每個人的「人類原廠說明書」。東方五脈與西方五脈同台對話——呈現共通共識（天賦底牌）與分歧張力（修煉選擇權），加上宋代汝窯美學讓命盤變品味名片。">
+      <div class="slide-top-accent"></div>
+      <div class="slide-head">
+        <div>
+          <div class="eyebrow">03 · THE SOLUTION</div>
+          <h2 class="slide-title">以天文為尺、典籍為鏡，讓東西十脈在同一座標系交叉印證</h2>
+          <p class="slide-lead">將命盤從「算命預言」重新定義為結合天文曆法與千年實證的「人類原廠使用說明書」。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-kicker">EASTERN FIVE LINEAGES · 東方五脈</div>
+            <div class="card-title">真太陽時精密曆法 × 古籍實證</div>
+            <p class="card-text">子平八字（四參合定用＋56 神煞）、紫微斗數（北派 48 飛星四化）、康熙正字五格姓名學、奇門遁甲與大六壬羅盤、玄空九運風水與河洛理數。</p>
+            <div class="slip-row"><span class="slip">八字</span><span class="slip">紫微</span><span class="slip">周易 384 爻</span><span class="slip">河洛</span><span class="slip">奇門風水</span></div>
+          </div>
+          <div class="card">
+            <div class="card-kicker">WESTERN FIVE LINEAGES · 西方五脈</div>
+            <div class="card-title">NASA VSOP87 星曆 × 現代原型</div>
+            <p class="card-text">西洋本命盤（含七政四餘與地理占星 ACG）、人類圖與 64 基因天命、78 張實圖偉特塔羅、印度吠陀大運、生命靈數／24 古盧恩／卡巴拉生命之樹。</p>
+            <div class="slip-row"><span class="slip">占星 ACG</span><span class="slip">人類圖</span><span class="slip">偉特塔羅</span><span class="slip">24 盧恩</span><span class="slip">卡巴拉</span></div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card highlight">
+            <div class="card-kicker">SYNTHESIS 01</div>
+            <div class="card-title">共識 × 張力雙軌論證</div>
+            <p class="card-text">十脈一致處確認原廠天賦；東西分歧處誠實標示內在拉扯與自由意志修煉場。</p>
+          </div>
+          <div class="card gold">
+            <div class="card-kicker">SYNTHESIS 02</div>
+            <div class="card-title">原典白話雙軌百科</div>
+            <p class="card-text">所有艱澀術語即時附帶 54 部經典原義與現代白話轉譯，0 門檻讀懂深層邏輯。</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">SYNTHESIS 03</div>
+            <div class="card-title">宋代汝窯策展體驗</div>
+            <p class="card-text">陽・汝窯素宣與陰・松煙墨硯雙極切換、全站零 Emoji，一鍵生成 Threads 宋版金句卡。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-brand">GENSHU · 天機玄樞</span>
+        <span>03 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 04: MARKET OPPORTUNITY -->
+    <section class="slide" data-note="說明 Why Now 與 TAM/SAM/SOM：第一，反景氣循環剛需；第二，AI 時代文字廉價反而拉高確定性引擎溢價；第三，台灣 PMF 後第一出海站直接切入對四柱推命與侘寂美學付費力最強的日本市場（ARPU 為台灣 2.5–3 倍）。">
+      <div class="slide-top-accent"></div>
+      <div class="slide-head">
+        <div>
+          <div class="eyebrow">04 · WHY NOW &amp; MARKET SIZE</div>
+          <h2 class="slide-title">反景氣循環剛需 × 確定性典籍在 AI 時代的稀缺溢價</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-split">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="card">
+              <div class="card-kicker">TAILWIND 01 · COUNTER-CYCLICAL</div>
+              <div class="card-title">高度反景氣循環的情緒與決策剛需</div>
+              <p class="card-text">歐美頭部占星 App（Co-Star、Nebula 等）已驗證單一產品年營收數千萬至上億美元；經濟越波動，自知與決策探索付費越強。</p>
+            </div>
+            <div class="card">
+              <div class="card-kicker">TAILWIND 02 · POST-AI SCARCITY</div>
+              <div class="card-title">AI 幻覺泛濫，反推「可驗證確定性」價值</div>
+              <p class="card-text">通用聊天文字趨近免費後，使用者更願意為「精準真太陽時、零錯誤排盤、有經典可溯源」的權威平台買單。</p>
+            </div>
+            <div class="card highlight">
+              <div class="card-kicker">TAILWIND 03 · CROSS-CULTURAL EXPANSION</div>
+              <div class="card-title">天然通吃「繁中 → 日本 → 北美」跨區市場</div>
+              <p class="card-text">日本為亞洲線上四柱推命與占星 ARPU 最高市場（約台灣 2.5–3 倍），且極度推崇宋瓷與侘寂（Wabi-Sabi）視覺美學。</p>
+            </div>
+          </div>
+          <!-- Concentric TAM / SAM / SOM SVG -->
+          <div class="card" style="align-items:center; justify-content:center; padding:20px;">
+            <svg viewBox="0 0 360 320" width="100%" style="max-width:340px;" aria-label="TAM SAM SOM Diagram">
+              <circle cx="180" cy="160" r="146" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1.2"/>
+              <circle cx="180" cy="186" r="102" fill="var(--accent-gold-soft)" stroke="var(--accent-gold)" stroke-width="1.4"/>
+              <circle cx="180" cy="216" r="56" fill="var(--accent-brand-soft)" stroke="var(--accent-brand)" stroke-width="1.8"/>
+              <text x="180" y="42" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="Cinzel, serif" letter-spacing="2">TAM · GLOBAL</text>
+              <text x="180" y="64" text-anchor="middle" fill="var(--text-main)" font-size="18" font-weight="700" font-family="Cinzel, serif">USD $30B+</text>
+              <text x="180" y="114" text-anchor="middle" fill="var(--accent-gold)" font-size="10.5" font-family="Cinzel, serif" letter-spacing="1.6">SAM · TW / JP / EN</text>
+              <text x="180" y="135" text-anchor="middle" fill="var(--text-main)" font-size="16" font-weight="700" font-family="Cinzel, serif">USD $1.5B–2.5B</text>
+              <text x="180" y="206" text-anchor="middle" fill="var(--accent-brand)" font-size="10" font-family="Cinzel, serif" letter-spacing="1.5">3Y SOM</text>
+              <text x="180" y="226" text-anchor="middle" fill="var(--text-main)" font-size="15" font-weight="700">NT$6,800 萬</text>
+              <text x="180" y="244" text-anchor="middle" fill="var(--text-secondary)" font-size="10.5">(USD $2.1M+)</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-brand">GENSHU · 天機玄樞</span>
+        <span>04 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 05: UNFAIR STARTING POINT -->
+    <section class="slide" data-note="亮出非對稱起點：我們不是拿 PPT 來賭開發，在募資前已建成 48 引擎、54 原典庫、19 SSG 專館與 69/69 測試，且核心層零 DOM 依賴可直接複用到 App 與 API。">
+      <div class="slide-top-accent"></div>
+      <div class="slide-head">
+        <div>
+          <div class="eyebrow">05 · UNFAIR STARTING POINT</div>
+          <h2 class="slide-title">尚未融資即完成高壁壘核心底座，資金直接用於商業放大</h2>
+          <p class="slide-lead">全套演算法、古典語料庫與 CIS v6.0 產品體驗均已線上運行並通過嚴格自動化回歸驗證。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="card highlight">
+            <div class="card-kicker">ENGINES</div>
+            <div class="metric-big">48</div>
+            <div class="card-title">確定性運算引擎</div>
+            <p class="card-text">純 TypeScript、零 DOM 依賴、毫秒級離線推演；一套核心直出 Web / iOS / Android / MCP API。</p>
+          </div>
+          <div class="card gold">
+            <div class="card-kicker">CLASSICAL CANON</div>
+            <div class="metric-big gold">54</div>
+            <div class="card-title">結構化原典資料庫</div>
+            <p class="card-text">1,742.6 KB / 26,286 行東西經典語料，涵蓋窮通寶鑑、周易 384 爻小象十翼、紫微 48 飛星與 Liber 777。</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">SEO &amp; ASSETS</div>
+            <div class="metric-big">19</div>
+            <div class="card-title">獨立 SSG 靜態專館</div>
+            <p class="card-text">6 層資訊架構 × 52 條建置路由、獨立 OG 分享卡、自託管古碑字型與 78 張偉特塔羅實圖。</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">ENGINEERING QUALITY</div>
+            <div class="metric-big">69/69</div>
+            <div class="card-title">自動化守衛測試</div>
+            <p class="card-text">涵蓋天文精度、反宿命恐嚇、零 Emoji、CIS 色彩純度與 Clean Architecture 零跨層違規。</p>
+          </div>
+        </div>
+        <div class="card" style="flex-direction:row; justify-content:space-between; align-items:center;">
+          <div style="font-size:13px; color:var(--text-secondary);">
+            <strong>架構級優勢：</strong><code style="font-size:12px;">src/lib/data/ → utils/ → engines/</code> 單向純淨分層（Test #66 零違規），未來抽離為跨平台行動端或 B2B 授權 SDK 零重寫成本。
+          </div>
+          <span class="slip brand">PRODUCTION READY</span>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-brand">GENSHU · 天機玄樞</span>
+        <span>05 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 06: SECRET SAUCE & MOAT -->
+    <section class="slide" data-note="正面回答投資人最關心的兩題：毛利結構（Zero-Token 93% vs AI 套殼 55%）與留存破解（Living-Chart 活盤＋每日吉時＋占卜日誌＋B2P 顧問工具）。">
+      <div class="slide-top-accent"></div>
+      <div class="slide-head">
+        <div>
+          <div class="eyebrow">06 · SECRET SAUCE &amp; DEFENSIBLE MOAT</div>
+          <h2 class="slide-title">Zero-Token 93% 軟體毛利 × 活盤留存飛輪，同時贏下成本與留存</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-kicker">UNIT ECONOMICS COMPARISON</div>
+            <div class="card-title">軟體毛利率結構對比（Zero-Token vs AI Wrapper）</div>
+            <div style="margin-top:8px; display:flex; flex-direction:column; gap:14px;">
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+                  <strong>GENSHU 確定性核心（Zero-Token）</strong>
+                  <strong style="color:var(--accent-brand);">92% – 96% 毛利</strong>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:94%; background:var(--accent-brand);">94% Gross Margin</div>
+                  <div class="bar-fill" style="width:6%; background:var(--wuxing-metal);"></div>
+                </div>
+                <p class="card-text" style="margin-top:4px;">單次排盤邊際成本 ≈ $0，僅含雲端託管與金流費；並可反向輸出 `/api/mcp` 供 AI Agent 呼叫。</p>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+                  <span>一般 AI 套殼算命 App（LLM API 依賴）</span>
+                  <span style="color:var(--wuxing-fire);">50% – 65% 毛利</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:58%; background:var(--wuxing-metal);">58%</div>
+                  <div class="bar-fill" style="width:42%; background:var(--wuxing-fire);">Token + API 抽成</div>
+                </div>
+                <p class="card-text" style="margin-top:4px;">高活躍用戶反而越用越虧，且排盤易出錯、無法建立結構化典籍護城河。</p>
+              </div>
+            </div>
+          </div>
+          <div class="card highlight">
+            <div class="card-kicker">SOLVING ONE-AND-DONE CHURN</div>
+            <div class="card-title">三層留存設計：把「算一次」變成「日常覺察習慣」</div>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:4px;">
+              <div style="padding:10px 12px; background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:5px;">
+                <strong style="font-size:13px; color:var(--accent-brand);">01｜Living-Chart 活盤動態追蹤</strong>
+                <p class="card-text">流日吉時、水逆與 8 行星逆行雷達、45 年運勢 K 線與節氣節奏提醒，建立每週高頻回訪動機。</p>
+              </div>
+              <div style="padding:10px 12px; background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:5px;">
+                <strong style="font-size:13px; color:var(--accent-brand);">02｜跨體系占卜覺察日誌與親友金庫</strong>
+                <p class="card-text">累積塔羅、24 盧恩、六爻起卦紀錄與親友伴侶合盤檔案，時間越長、個人資料遷移成本越高。</p>
+              </div>
+              <div style="padding:10px 12px; background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:5px;">
+                <strong style="font-size:13px; color:var(--accent-brand);">03｜B2P Master 專業顧問工作台</strong>
+                <p class="card-text">服務命理師與諮詢師的日常生財工具，平均留存 15–22 個月，穩定拉升整體 NRR。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-brand">GENSHU · 天機玄樞</span>
+        <span>06 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 07: BUSINESS MODEL -->
+    <section class="slide" data-note="介紹五級商業階梯與四引擎變現：特別點出針對亞洲市場新增的「NT$199/299 單次破冰買斷＋Order Bump」，先無痛破冰再轉 Pro 年繳，並透過 Master 顧問與 Made-to-Order 輕庫存文創放大 LTV。">
+      <div class="slide-top-accent"></div>
+      <div class="slide-head">
+        <div>
+          <div class="eyebrow">07 · FOUR-ENGINE MONETIZATION</div>
+          <h2 class="slide-title">單次破冰 × 雙層訂閱 × 輕庫存文創 × 生態抽成，層層放大 LTV</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-5">
+          <div class="card">
+            <div class="card-kicker">TIER 0 · FREE</div>
+            <div class="card-title">探索入門版</div>
+            <div class="metric-big" style="font-size:22px;">NT$0</div>
+            <p class="card-text">免註冊秒開原廠規格卡、十脈前 3 維度、78 塔羅、24 盧恩、54 部原典速查。負責 30 秒內交付驚豔時刻。</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">TRIPWIRE</div>
+            <div class="card-title">單次破冰買斷</div>
+            <div class="metric-big" style="font-size:22px;">NT$199–299</div>
+            <p class="card-text">雙人三脈深度合盤或流年完整命書 PDF 單次解鎖。結帳頁設 Order Bump 加價 NT$100 直升 Pro。</p>
+          </div>
+          <div class="card highlight">
+            <div class="card-kicker">ENGINE 1 · B2C</div>
+            <div class="card-title">深度覺察版 Pro</div>
+            <div class="metric-big" style="font-size:22px;">NT$299/月</div>
+            <p class="card-text">年繳 NT$2,490（省 30%）。主力現金流：三年藍圖、六維全開、45 年 K 線、紫微疊宮、無限檔案庫。</p>
+          </div>
+          <div class="card gold">
+            <div class="card-kicker">ENGINE 2 · B2P</div>
+            <div class="card-title">顧問旗艦 Master</div>
+            <div class="metric-big gold" style="font-size:22px;">NT$699/月</div>
+            <p class="card-text">年繳 NT$5,990。命理與生涯顧問工作台：專業原典明細、客戶金庫筆記、自訂工作室署名 PDF 交付。</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">ENGINE 3 &amp; 4</div>
+            <div class="card-title">文創 × 生態 API</div>
+            <div class="metric-big" style="font-size:22px;">60%+ 毛利</div>
+            <p class="card-text">Made-to-Order 五行水晶與精裝命書（NT$1.3K–4.8K）；認證導師抽成 18%；`/api/mcp` 企業 API 授權。</p>
+          </div>
+        </div>
+        <div class="card" style="flex-direction:row; justify-content:space-between; align-items:center;">
+          <div style="font-size:12.5px; color:var(--text-secondary);">
+            <strong>低抽成金流策略：</strong>台灣 Web 主力導流藍新／綠界（<strong>2.2%–2.8%</strong> 抽成）；海外接 Paddle；App 端由 RevenueCat 統一匯流並申請 <strong>15%</strong> 中小企業費率。
+          </div>
+          <span class="slip gold">跨三端統一權益帳本</span>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-brand">GENSHU · 天機玄樞</span>
+        <span>07 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 08: GTM & VIRAL LOOPS -->
+    <section class="slide" data-note="強調低 CAC 自然增長飛輪：19 頁 SEO 長尾、Threads/IG 宋版金句卡品味傳播、雙人合盤一帶一邀請（K-Factor），以及 30–50 位理性派創始命理師 B2B2C 分銷槓桿。">
+      <div class="slide-top-accent"></div>
+      <div class="slide-head">
+        <div>
+          <div class="eyebrow">08 · GO-TO-MARKET &amp; VIRAL LOOPS</div>
+          <h2 class="slide-title">四條內建自然增長通道，不靠燒錢買量啟動早期飛輪</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-kicker">LOOP 01 · ORGANIC SEARCH</div>
+            <div class="card-title">19 頁 SSG 靜態路由 × 54 部典籍 SEO</div>
+            <p class="card-text">獨立 Canonical 路徑、專屬 OG 預覽圖與 JSON-LD 結構化資料，持續承接八字排盤、紫微流年、人類圖四箭頭、盧恩符文與康熙命名等高意圖搜尋流量。</p>
+          </div>
+          <div class="card highlight">
+            <div class="card-kicker">LOOP 02 · SOCIAL IDENTITY</div>
+            <div class="card-title">Threads / IG 宋版金句卡與符印鎖屏裂變</div>
+            <p class="card-text">一鍵輸出 1:1 / 9:16 美術館級「命格金句卡」與物理雕刻鎖屏，讓用戶在社群主動曬出東西反差論點，成為天然零成本品牌廣告。</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">LOOP 03 · BUILT-IN K-FACTOR</div>
+            <div class="card-title">雙人三脈合盤「一帶一」邀請機制</div>
+            <p class="card-text">用戶完成個人盤後，傳送專屬連結邀請伴侶、好友或合夥人補齊生辰解鎖雙人八字 × 紫微 × 星盤張力分析，自然驅動裂變拉新。</p>
+          </div>
+          <div class="card gold">
+            <div class="card-kicker">LOOP 04 · B2B2C AMBASSADORS</div>
+            <div class="card-title">30–50 位創始命理師聯盟分銷網絡</div>
+            <p class="card-text">邀請理念契合的年輕命理師／塔羅師／生涯顧問免費試用 Master 並提供 20% 首年推薦分潤；老師交付的每一份署名命書皆為高信任導流入口。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-brand">GENSHU · 天機玄樞</span>
+        <span>08 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 09: TRACTION & 90-DAY PLAN -->
+    <section class="slide" data-note="清楚區分已完成地基與未來 90 天可驗證里程碑：30 天上線收款與商標、60 天驗證首波 100+ 真實付費與留存曲線、90 天跑通首批聯名文創測試。">
+      <div class="slide-top-accent"></div>
+      <div class="slide-head">
+        <div>
+          <div class="eyebrow">09 · TRACTION &amp; 90-DAY EXECUTION</div>
+          <h2 class="slide-title">技術地基 100% 就緒，未來 90 天直奔真實付費曲線</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card highlight">
+            <div class="card-kicker">COMPLETED MILESTONES · 已交付資產</div>
+            <div class="card-title">完整商業級產品底座已上線運行</div>
+            <ul style="padding-left:18px; font-size:12.5px; color:var(--text-secondary); display:flex; flex-direction:column; gap:7px; margin-top:4px;">
+              <li>48 支東西十脈確定性引擎與 Living-Chart 活盤核心完成。</li>
+              <li>54 部古典原典庫（26,286 行）通過離線稽核與全站檢索驗證。</li>
+              <li>CIS v6.0 品牌憲章、19 頁 SSG、專屬 OG 與自託管古碑字型上線。</li>
+              <li>69/69 自動化測試與零跨層依賴守衛（CI Node 24）全綠。</li>
+              <li>雲端帳號 Schema、雙軌金流與台灣稅務主體規劃定稿。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-kicker">NEXT 90 DAYS · 商業驗證衝刺表</div>
+            <div class="card-title">三階段跑出可稽核付費與留存實證</div>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:4px;">
+              <div style="padding:9px 12px; background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:5px;">
+                <strong style="font-size:12.5px; color:var(--accent-brand);">Day 1–30｜收費閉環與智財啟動</strong>
+                <p class="card-text">接通 Supabase 登入＋藍新／Paddle 單次買斷與 Pro/Master 收款；送出台／日商標申請。</p>
+              </div>
+              <div style="padding:9px 12px; background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:5px;">
+                <strong style="font-size:12.5px; color:var(--accent-brand);">Day 31–60｜首批付費與種子顧問驗證</strong>
+                <p class="card-text">Threads/IG 日更策展＋20–30 位創始顧問上線，驗證首波 <strong>100+ 真實付費會員</strong> 與 D14/D30 留存。</p>
+              </div>
+              <div style="padding:9px 12px; background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:5px;">
+                <strong style="font-size:12.5px; color:var(--accent-brand);">Day 61–90｜文創預購測試與規模化</strong>
+                <p class="card-text">啟動首批聯名五行水晶與棉紙命書接單測試，備妥實測轉換報表推進雙系統 App。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-brand">GENSHU · 天機玄樞</span>
+        <span>09 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: COMPETITIVE POSITIONING -->
+    <section class="slide" data-note="透過 2x2 象限圖一眼定錨：歐美占星在左上、傳統華語排盤在右下、AI 套殼在左下，GENSHU 是唯一同時佔據「跨學派確定性深度 × 當代美術館品味」右上象限的品牌。">
+      <div class="slide-top-accent"></div>
+      <div class="slide-head">
+        <div>
+          <div class="eyebrow">10 · COMPETITIVE POSITIONING</div>
+          <h2 class="slide-title">獨佔「跨學派確定性深度 × 當代策展品味」右上空白象限</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-split">
+          <!-- 2x2 Quadrant SVG -->
+          <div class="card" style="padding:14px; align-items:center;">
+            <svg viewBox="0 0 520 340" width="100%" aria-label="Competitive Quadrant">
+              <rect x="46" y="24" width="444" height="276" fill="var(--bg-card)" stroke="var(--border-subtle)" stroke-width="1"/>
+              <!-- Highlight Top-Right Quadrant -->
+              <rect x="268" y="24" width="222" height="138" fill="var(--accent-brand-soft)"/>
+              <!-- Axes -->
+              <line x1="268" y1="24" x2="268" y2="300" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <line x1="46" y1="162" x2="490" y2="162" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <!-- Axis Labels -->
+              <text x="268" y="16" text-anchor="middle" fill="var(--accent-brand)" font-size="11" font-weight="600">當代美術館策展品味 · 高社群分享力</text>
+              <text x="268" y="322" text-anchor="middle" fill="var(--text-muted)" font-size="10.5">傳統老舊介面 · 焦慮恐嚇行銷</text>
+              <text x="52" y="156" text-anchor="start" fill="var(--text-muted)" font-size="10">單一碎片娛樂 / AI 機率文字</text>
+              <text x="484" y="156" text-anchor="end" fill="var(--accent-brand)" font-size="10" font-weight="600">跨東西十脈確定性深度 × 原典驗證</text>
+              <!-- Competitors -->
+              <circle cx="150" cy="84" r="7" fill="var(--wuxing-water)"/>
+              <text x="150" y="106" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="600">Co-Star / The Pattern</text>
+              <text x="150" y="120" text-anchor="middle" fill="var(--text-muted)" font-size="9.5">美學潮牌・但僅限西方占星</text>
+
+              <circle cx="148" cy="236" r="7" fill="var(--wuxing-fire)"/>
+              <text x="148" y="258" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="600">AI 套殼算命 App</text>
+              <text x="148" y="272" text-anchor="middle" fill="var(--text-muted)" font-size="9.5">高 Token 成本・幻覺漂移</text>
+
+              <circle cx="384" cy="236" r="7" fill="var(--wuxing-earth)"/>
+              <text x="384" y="258" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="600">傳統華語專業排盤站</text>
+              <text x="384" y="272" text-anchor="middle" fill="var(--text-muted)" font-size="9.5">單派深度・老派難出圈</text>
+
+              <!-- GENSHU Star Position -->
+              <circle cx="394" cy="76" r="18" fill="var(--accent-brand-soft)" stroke="var(--accent-brand)" stroke-width="1.5"/>
+              <circle cx="394" cy="76" r="8" fill="var(--accent-brand)"/>
+              <text x="394" y="112" text-anchor="middle" fill="var(--accent-brand)" font-size="13" font-weight="700" font-family="Cinzel, serif">GENSHU · 天機玄樞</text>
+              <text x="394" y="128" text-anchor="middle" fill="var(--text-main)" font-size="10">Zero-Token × 東西十脈 × 宋瓷美學</text>
+            </svg>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="card highlight">
+              <div class="card-kicker">WHY WE WIN · 不可輕易複製的組合</div>
+              <div class="card-title">同時具備 B2C 破圈美學與 B2P 專業公信力</div>
+              <p class="card-text">歐美潮牌占星做不到東方古籍與八字飛星；傳統排盤軟體做不到宋代美術館美學與現代白話策展；AI 聊天機器人做不到零成本確定性演算。</p>
+            </div>
+            <div class="card gold">
+              <div class="card-kicker">STRATEGIC SYNERGY</div>
+              <div class="card-title">對 AI 生態：不是敵人，而是權威底層工具</div>
+              <p class="card-text">內建 `/api/mcp` 協議介面，未來外部 AI Agent 需要精準八字、紫微或星曆排盤時，可直接付費調用 GENSHU 確定性引擎。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-brand">GENSHU · 天機玄樞</span>
+        <span>10 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: FINANCIAL PROJECTION -->
+    <section class="slide" data-note="展示務實的基準情境財務預測：Year 1 460 萬驗證 PMF、Year 2 2,280 萬達成損益兩平、Year 3 隨日本與英語出海邁向 6,800 萬（USD $2.1M+）與 24% 淨利率，LTV/CAC 從 2.5x 提升至 5.0x。">
+      <div class="slide-top-accent"></div>
+      <div class="slide-head">
+        <div>
+          <div class="eyebrow">11 · 3-YEAR FINANCIAL PROJECTION (BASE CASE)</div>
+          <h2 class="slide-title">輕資本高毛利模型：Year 2 達損平，Year 3 邁向 NT$6,800 萬營收</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-split">
+          <div>
+            <table class="cis-table">
+              <thead>
+                <tr>
+                  <th>核心指標（新台幣萬元）</th>
+                  <th class="num">Year 1<br>台灣 PMF</th>
+                  <th class="num">Year 2<br>App+文創</th>
+                  <th class="num">Year 3<br>日美出海</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>年底 MAU</td>
+                  <td class="num">25,000</td>
+                  <td class="num">80,000</td>
+                  <td class="num">200,000</td>
+                </tr>
+                <tr>
+                  <td>付費訂閱數（Pro / Master）</td>
+                  <td class="num">1,000</td>
+                  <td class="num">4,200</td>
+                  <td class="num">11,500</td>
+                </tr>
+                <tr>
+                  <td>訂閱 + 單次買斷收入</td>
+                  <td class="num">325</td>
+                  <td class="num">1,380</td>
+                  <td class="num">4,300</td>
+                </tr>
+                <tr>
+                  <td>文創 + 導師淨抽成 + API</td>
+                  <td class="num">135</td>
+                  <td class="num">900</td>
+                  <td class="num">2,500</td>
+                </tr>
+                <tr class="emph">
+                  <td>年度總營收（Total Revenue）</td>
+                  <td class="num">NT$460 萬</td>
+                  <td class="num">NT$2,280 萬</td>
+                  <td class="num">NT$6,800 萬</td>
+                </tr>
+                <tr>
+                  <td>綜合毛利率</td>
+                  <td class="num">87%</td>
+                  <td class="num">84%</td>
+                  <td class="num">84%</td>
+                </tr>
+                <tr>
+                  <td>稅前淨利（EBITDA）</td>
+                  <td class="num">-280 萬</td>
+                  <td class="num" style="color:var(--accent-brand); font-weight:600;">+130 萬</td>
+                  <td class="num" style="color:var(--accent-brand); font-weight:700;">+1,650 萬</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <!-- Revenue Bar Chart SVG -->
+            <div class="card" style="padding:14px 16px;">
+              <div class="card-kicker">REVENUE TRAJECTORY (NT$ 萬元)</div>
+              <svg viewBox="0 0 320 150" width="100%" aria-label="3-Year Revenue Chart">
+                <line x1="20" y1="126" x2="300" y2="126" stroke="var(--border-strong)" stroke-width="1"/>
+                <!-- Y1: 460 -->
+                <rect x="44" y="114" width="52" height="12" rx="3" fill="var(--wuxing-metal)"/>
+                <text x="70" y="108" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="600">460</text>
+                <text x="70" y="142" text-anchor="middle" fill="var(--text-muted)" font-size="10.5">Year 1</text>
+                <!-- Y2: 2280 -->
+                <rect x="134" y="84" width="52" height="42" rx="3" fill="var(--accent-gold)"/>
+                <text x="160" y="77" text-anchor="middle" fill="var(--accent-gold)" font-size="11.5" font-weight="700">2,280</text>
+                <text x="160" y="142" text-anchor="middle" fill="var(--text-muted)" font-size="10.5">Year 2 (損平)</text>
+                <!-- Y3: 6800 -->
+                <rect x="224" y="24" width="52" height="102" rx="3" fill="var(--accent-brand)"/>
+                <text x="250" y="17" text-anchor="middle" fill="var(--accent-brand)" font-size="12" font-weight="700">6,800</text>
+                <text x="250" y="142" text-anchor="middle" fill="var(--text-main)" font-size="10.5" font-weight="600">Year 3</text>
+              </svg>
+            </div>
+            <div class="grid-2" style="gap:10px;">
+              <div class="card highlight" style="padding:12px;">
+                <div class="card-kicker">LTV / CAC</div>
+                <div class="metric-big" style="font-size:22px;">2.5x → 5.0x</div>
+                <div class="card-text" style="font-size:11px;">年繳與文創拉升終身價值</div>
+              </div>
+              <div class="card gold" style="padding:12px;">
+                <div class="card-kicker">PAYBACK</div>
+                <div class="metric-big gold" style="font-size:22px;">≤ 6 個月</div>
+                <div class="card-text" style="font-size:11px;">單次買斷加速現金回收</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-brand">GENSHU · 天機玄樞</span>
+        <span>11 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: TEAM & THE ASK -->
+    <section class="slide" data-note="收尾明確提出本輪募資需求（NT$800–1,500 萬 SAFE，18 個月 Runway）與四塊資金用途，並邀請投資人現場進行 2 分鐘實機 Demo 與 Q&A。">
+      <div class="slide-top-accent"></div>
+      <div class="slide-head">
+        <div>
+          <div class="eyebrow">12 · THE ASK &amp; USE OF FUNDS</div>
+          <h2 class="slide-title">Pre-Seed / 天使輪募資：NT$800 萬 – NT$1,500 萬（18 個月 Runway）</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card highlight">
+            <div class="card-kicker">FUNDRAISING TERMS &amp; 18M TARGET</div>
+            <div class="metric-big">NT$8M – 15M</div>
+            <p class="card-text"><strong>約 USD $250K – $450K</strong>｜優先採 SAFE 或可轉債架構，加速交割並將資源集中於商業化起飛。</p>
+            <div style="margin-top:8px; padding-top:10px; border-top:1px solid var(--border-subtle); display:flex; flex-direction:column; gap:6px;">
+              <div class="card-kicker">18 個月交付里程碑（至 Seed / Pre-A 就緒）</div>
+              <p class="card-text">1. MRR 突破 <strong>NT$150 萬+</strong>，年繳方案佔比 ≥ 45%。</p>
+              <p class="card-text">2. Web + iOS + Android 三端閉環，完成文創與認證導師首波 GMV。</p>
+              <p class="card-text">3. 台灣與星馬港驗證完成，正式啟動 <strong>日本市場</strong> 本地化上線。</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-kicker">USE OF FUNDS · 資金配置比例</div>
+            <div class="bar-track" style="height:22px; margin:4px 0 8px;">
+              <div class="bar-fill" style="width:40%; background:var(--accent-brand);">40% 研發</div>
+              <div class="bar-fill" style="width:30%; background:var(--accent-gold);">30% 增長</div>
+              <div class="bar-fill" style="width:20%; background:var(--wuxing-water);">20% 團隊</div>
+              <div class="bar-fill" style="width:10%; background:var(--wuxing-metal);">10%</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; font-size:12.5px; color:var(--text-secondary);">
+              <div><strong style="color:var(--accent-brand);">40% 產品商業化與跨平台研發</strong>：雲端帳號、雙軌金流、RevenueCat、iOS/Android App 與日英雙語架構。</div>
+              <div><strong style="color:var(--accent-gold);">30% 品牌策展增長與生態啟動</strong>：Threads/IG 內容策展、創始命理師聯盟分潤、首批文創聯名打樣。</div>
+              <div><strong style="color:var(--wuxing-water);">20% 核心團隊擴編</strong>：全端／行動端工程師、品牌增長與日語本地化戰力。</div>
+              <div><strong style="color:var(--wuxing-metal);">10% 智財商標與合規緩衝</strong>：公司設立、台／日／美商標註冊與隱私法遵。</div>
+            </div>
+          </div>
+        </div>
+        <div class="card gold" style="flex-direction:row; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="card-kicker">FOUNDER &amp; LIVE DEMO</div>
+            <div class="card-title">誠摯邀請共同打造亞洲最具文化溢價的個人自知基礎設施</div>
+          </div>
+          <div class="slip-row">
+            <span class="slip gold">Live Demo Ready</span>
+            <span class="slip">Data Room Available</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-brand">GENSHU · 天機玄樞 — 一陰一陽之謂道，去繁存真謂之樞</span>
+        <span>12 / 12</span>
+      </div>
+    </section>
+
+    <!-- Speaker Notes Drawer -->
+    <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
+      <div class="notes-label">FOUNDER SPEAKER NOTES · 本頁口語講稿提示（按 N 鍵收合）</div>
+      <div class="notes-body" id="notesBody"></div>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const counter = document.getElementById("slideCounter");
+      const stage = document.getElementById("deckStage");
+      const notesDrawer = document.getElementById("notesDrawer");
+      const notesBody = document.getElementById("notesBody");
+      const btnPrev = document.getElementById("btnPrev");
+      const btnNext = document.getElementById("btnNext");
+      const btnNotes = document.getElementById("btnNotes");
+      const btnGrid = document.getElementById("btnGrid");
+      const btnTheme = document.getElementById("btnTheme");
+      const btnPrint = document.getElementById("btnPrint");
+
+      let current = 0;
+      let notesOpen = true;
+      let gridMode = false;
+
+      function pad(n) { return String(n).padStart(2, "0"); }
+
+      function render() {
+        slides.forEach((s, i) => s.classList.toggle("active", i === current));
+        counter.textContent = pad(current + 1) + " / " + pad(slides.length);
+        notesBody.textContent = slides[current].dataset.note || "";
+        notesDrawer.classList.toggle("open", notesOpen && !gridMode);
+        btnNotes.classList.toggle("active", notesOpen);
+        btnGrid.classList.toggle("active", gridMode);
+        stage.classList.toggle("grid-mode", gridMode);
+      }
+
+      function go(idx) {
+        current = Math.max(0, Math.min(slides.length - 1, idx));
+        render();
+      }
+
+      btnPrev.addEventListener("click", () => { gridMode = false; go(current - 1); });
+      btnNext.addEventListener("click", () => { gridMode = false; go(current + 1); });
+      btnNotes.addEventListener("click", () => { notesOpen = !notesOpen; render(); });
+      btnGrid.addEventListener("click", () => { gridMode = !gridMode; render(); });
+      btnPrint.addEventListener("click", () => { window.print(); });
+      btnTheme.addEventListener("click", () => {
+        const isInk = document.documentElement.classList.toggle("theme-ink");
+        btnTheme.textContent = isInk ? "陽・汝窯宣" : "陰・松煙墨";
+      });
+
+      slides.forEach((s, i) => {
+        s.addEventListener("click", () => {
+          if (gridMode) {
+            gridMode = false;
+            go(i);
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " ") {
+          e.preventDefault();
+          gridMode = false;
+          go(current + 1);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          gridMode = false;
+          go(current - 1);
+        } else if (e.key.toLowerCase() === "n") {
+          notesOpen = !notesOpen;
+          render();
+        } else if (e.key.toLowerCase() === "g") {
+          gridMode = !gridMode;
+          render();
+        } else if (e.key.toLowerCase() === "t") {
+          btnTheme.click();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
