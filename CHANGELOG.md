@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.76] — 2026-12-16 — 開源知識庫擴充（97 → 105 專案）與專案 AI Skills 體系升級（5 → 7 套）
+- **擴充 `CURATED_REPOS` 至 105 座開源標竿專案（`scripts/sync-knowledge-db.mjs`）**：
+  - 新增 8 座高價值開源專案：`cosinekitty/astronomy`（NASA VSOP87/ELP2000 天文星曆）、`jdempcy/hdkit`（人類圖 Bodygraph SVG 工具組）、`sivan/heti`（赫蹏中文古籍排版規範），以及五大 Agent Skills 生態標竿（`anthropics/skills`、`vercel-labs/agent-skills`、`obra/superpowers`、`nextlevelbuilder/ui-ux-pro-max-skill`、`travisvn/awesome-claude-skills`）。
+- **新增 2 套實戰專案技能並升級既有技能（`skills/` 共 7 套）**：
+  - 新增 `skills/mobile-ux-and-a11y/SKILL.md`（手機優先觸控 UX、零隱藏橫滑選單、兩步直覺組卦、16px 防縮放與元件組合模式）。
+  - 新增 `skills/playwright-e2e-and-tdd/SKILL.md`（5 階段驗證階梯、系統化除錯、Playwright 20 路由 E2E 與內部文件自動同步清單）。
+  - 升級 `skills/cis-editorial-design/SKILL.md`（`v1.1.0`，納入赫蹏古籍排版韻律與零隱藏選單守則）及同步 `skills/react-nextjs-perf/SKILL.md`（58 座資料庫基線）。
+
 ## [v9.75] — 2026-12-16 — 全站專館功能選單「零隱藏橫滑」UX 重構與 CI 設計規範守衛
 - **全面消除專館功能選單橫向捲動遮蔽（12 處核心專館與導覽列）**：
   - 將全站手機版模組切換列（`StudioAppClient.tsx`）、易經專館五法分頁與工具列／八宮快篩（`IchingBaguaStudioPage.tsx`、`IchingHexagramQueryBar.tsx`、`IchingHexagramMatrix.tsx`、`IchingBaguaCompassTab.tsx`）、人類圖 4 分頁（`HumanDesignPanel.tsx`）、西洋星盤 8 分頁（`NatalChartPanel.tsx`）、卡巴拉 3 分頁（`KabbalahStudioPage.tsx`）、雙人合盤 4 分頁（`CompatibilityStudioPanel.tsx`）、擇吉場景篩選（`AuspiciousTimingPage.tsx`）、塔羅 4 步進度列（`TarotPanel.tsx`）與紫微 12 宮快跳／星群篩選（`ZiWeiGrid.tsx`）全數改為響應式多欄格線（`grid-cols-2/3/4/5`）或自動換行（`flex-wrap`），100% 功能入口一目了然。

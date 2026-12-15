@@ -32,6 +32,8 @@
 | [`skills/metaphysics-algorithms/SKILL.md`](../skills/metaphysics-algorithms/SKILL.md) | **命理演算法工程與安全演進 Skill**：演算法修改 TDD 工作流、評分防膨脹校準、反套版規則與跨體系零衝突守則 |
 | [`skills/react-nextjs-perf/SKILL.md`](../skills/react-nextjs-perf/SKILL.md) | **Next.js 16 / React 19 效能與打包 Skill**：內化自 Vercel `vercel-react-best-practices`（Bundle 隔離、`LazyMotion`、`startTransition`、`.cv-auto`、零瀑布流） |
 | [`skills/cis-editorial-design/SKILL.md`](../skills/cis-editorial-design/SKILL.md) | **CIS v6.0 編輯美學與 A11y 驗證 Skill**：內化自 Anthropic `frontend-design` × Vercel `web-design-guidelines` × Superpowers 驗證紀律 |
+| [`skills/mobile-ux-and-a11y/SKILL.md`](../skills/mobile-ux-and-a11y/SKILL.md) | 手機優先觸控 UX、零隱藏導覽與 WCAG 2.2 無障礙規範（整合 `vercel-labs/agent-skills` 與 `ui-ux-pro-max-skill`） |
+| [`skills/playwright-e2e-and-tdd/SKILL.md`](../skills/playwright-e2e-and-tdd/SKILL.md) | 系統化除錯、Playwright 20 路由 E2E 與防回歸 TDD 驗證階梯（整合 `obra/superpowers` 與 `playwright-skill`） |
 | [`skills/svg-craft/SKILL.md`](../skills/svg-craft/SKILL.md) | **有機向量與古碑 SVG Skill**：盧恩字型提取、`perfect-freehand` 雕刻輪廓與濾鏡規範 |
 
 ### B. 計算玄學與數學理論規格（Computational Metaphysics R&D）

@@ -1,15 +1,15 @@
 ---
 name: cis-editorial-design
 description: >-
-  GENSHU · 天機玄樞 CIS v6.0 Editorial Aesthetics, Web Design Guidelines & Verification Discipline Skill (v1.0.0).
+  GENSHU · 天機玄樞 CIS v6.0 Editorial Aesthetics, Web Design Guidelines & Verification Discipline Skill (v1.1.0).
   Synthesizes Anthropic frontend-design anti-AI-slop principles, Vercel web-design-guidelines A11y/UX rules,
   and Superpowers verification-before-completion discipline tailored to GENSHU Song Ru-Ware Celadon CIS v6.0.
   Use whenever creating or polishing UI components, typography, themes, copy, modals, or responsive layouts.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
-# GENSHU CIS v6.0 Editorial Design & Verification Skill (v1.0.0)
+# GENSHU CIS v6.0 Editorial Design & Verification Skill (v1.1.0)
 
 > Synthesizes `anthropics/skills` (`frontend-design`), `vercel-labs/agent-skills` (`web-design-guidelines`), and `obra/superpowers` (`verification-before-completion`) for `GENSHU · 天機玄樞`.
 
@@ -40,6 +40,8 @@ Never generate generic SaaS gradients, purple-pink neon cards, glassmorphism dro
    - Mobile interactive targets must be `>= 40px` (`min-h-[40px] touch-manipulation`).
    - All numeric readouts (scores, dates, degrees, K-line metrics) must use `tabular-nums` (`.tag-metric` or `tabular-nums`).
    - Respect `prefers-reduced-motion` (`MotionConfig reducedMotion="user"`).
+   - **Zero Hidden Horizontal-Scroll Feature Menus (Test #70)**: Never hide studio menus, `role="tablist"`, or filter toolbars behind `overflow-x-auto` / `no-scrollbar`; use responsive multi-column grids (`grid-cols-2/3/4/5`) or `flex-wrap`.
+   - **CJK Classical Typography Rhythm (`sivan/heti` inspired)**: Preserve generous line-height (`leading-[1.82]`–`leading-[1.9]`), subtle letter-spacing (`tracking-[0.02em]`), and clean Song-edition reading wells for classical prose & Ten Wings passages.
    - Zero horizontal viewport overflow on `390×844` mobile and `1440×900` desktop across all 20 canonical routes.
 
 ---
@@ -49,7 +51,7 @@ Never generate generic SaaS gradients, purple-pink neon cards, glassmorphism dro
 Never claim a UI, engine, or documentation task is complete based on assumption or stale runs. Always run fresh verification commands in order:
 
 ```bash
-npm run verify    # kb:audit + all 4 test:engines suites + tsc --noEmit
+npm run verify    # kb:audit + all 5 test:engines suites (01–05) + tsc --noEmit
 npm run build     # Next.js 16 Turbopack full production & SSG build
 npm run test:e2e  # Playwright 20-route Desktop/Mobile × Yang/Yin smoke test (mandatory for UI/route edits)
 ```
