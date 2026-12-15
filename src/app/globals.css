@@ -274,6 +274,9 @@ a,
 
 .font-serif-editorial {
   font-family: var(--font-serif);
+  font-feature-settings: "halt" 1;
+  hanging-punctuation: allow-end;
+  text-autospace: normal;
 }
 
 .font-display-latin {
@@ -320,6 +323,8 @@ a,
   border-radius: 0.625rem;
   color: var(--text-secondary);
   line-height: 1.88;
+  text-autospace: normal;
+  hanging-punctuation: allow-end;
 }
 
 .reading-well-accent {
@@ -379,6 +384,12 @@ a,
   border: 1px solid var(--border-subtle);
   color: var(--text-main);
   transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+/* Global Mobile iOS Safari Anti-Zoom Guard (16px minimum on < 640px) */
+@media (max-width: 639px) {
+  .mingli-field {
+    font-size: 16px !important;
+  }
 }
 .mingli-field:hover {
   border-color: var(--border-strong);

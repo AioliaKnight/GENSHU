@@ -267,6 +267,32 @@ export interface HumanDesignResult {
     motivation: { arrow: "L" | "R"; color: number; tone: number; name: string; plainGuide: string };
     summary: string;
   };
+  splitBridge?: {
+    isSplit: boolean;
+    componentCount: number;
+    splitType: "無定義反映者" | "單一定義無斷層" | "單閘門直連橋接" | "遠距多閘門橋接";
+    bridgeGates: {
+      missingGate: number;
+      hangingGate: number;
+      channelId: string;
+      channelName: string;
+      ichingName: string;
+      theme: string;
+      gift?: string;
+      shadow?: string;
+    }[];
+    plainGuide: string;
+  };
+  circuitrySummary?: {
+    dominant: "個體迴路" | "家族迴路" | "集體迴路" | "整合迴路" | "無固定通道（反映者）";
+    counts: {
+      individual: number;
+      tribal: number;
+      collective: number;
+      integration: number;
+    };
+    plainGuide: string;
+  };
 }
 
 export interface WesternAstroSnapshot {

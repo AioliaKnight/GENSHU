@@ -257,33 +257,163 @@ function isConnected(adj: Map<HDCenterKey, Set<HDCenterKey>>, start: HDCenterKey
   return false;
 }
 
-function countConnectedComponents(definedCenters: HDCenterKey[], channels: HDChannelInfo[]): number {
-  if (definedCenters.length === 0) return 0;
+function mapConnectedComponents(
+  definedCenters: HDCenterKey[],
+  channels: HDChannelInfo[]
+): { count: number; componentOf: Map<HDCenterKey, number> } {
+  const componentOf = new Map<HDCenterKey, number>();
+  if (definedCenters.length === 0) return { count: 0, componentOf };
   const adj = new Map<HDCenterKey, Set<HDCenterKey>>();
   for (const c of definedCenters) adj.set(c, new Set());
   for (const ch of channels) {
     adj.get(ch.centers[0])?.add(ch.centers[1]);
     adj.get(ch.centers[1])?.add(ch.centers[0]);
   }
-  const visited = new Set<HDCenterKey>();
   let comps = 0;
   for (const c of definedCenters) {
-    if (!visited.has(c)) {
+    if (!componentOf.has(c)) {
+      const compId = comps;
       comps += 1;
       const q: HDCenterKey[] = [c];
-      visited.add(c);
+      componentOf.set(c, compId);
       while (q.length > 0) {
         const cur = q.shift()!;
         for (const nxt of adj.get(cur) || []) {
-          if (!visited.has(nxt)) {
-            visited.add(nxt);
+          if (!componentOf.has(nxt)) {
+            componentOf.set(nxt, compId);
             q.push(nxt);
           }
         }
       }
     }
   }
-  return comps;
+  return { count: comps, componentOf };
+}
+
+/**
+ * Pure graph-theoretic Split-Definition Bridging Gate solver (inspired by jdempcy/hdkit & Ra Uru Hu).
+ * For Split / Triple-Split / Quadruple-Split charts, finds exact hanging-gate channels that span two
+ * disconnected center islands so a single missing gate unites the user's energy flow.
+ */
+export function computeSplitBridge(
+  definedCenters: HDCenterKey[],
+  channels: HDChannelInfo[],
+  activeGates: Set<number>
+): NonNullable<HumanDesignResult["splitBridge"]> {
+  const { count, componentOf } = mapConnectedComponents(definedCenters, channels);
+  if (count === 0) {
+    return {
+      isSplit: false,
+      componentCount: 0,
+      splitType: "無定義反映者",
+      bridgeGates: [],
+      plainGuide: "九大能量中心全數開放，無固定能量斷層；你透過環境與月相週期自然體會不同人群的節奏。",
+    };
+  }
+  if (count === 1) {
+    return {
+      isSplit: false,
+      componentCount: 1,
+      splitType: "單一定義無斷層",
+      bridgeGates: [],
+      plainGuide: "所有已定義中心彼此串聯為單一完整能量迴路，內在決策與行動能自給自足，無須仰賴他人橋接。",
+    };
+  }
+
+  const seenMissing = new Set<string>();
+  const bridgeGates: NonNullable<HumanDesignResult["splitBridge"]>["bridgeGates"] = [];
+
+  for (const ch of ALL_CHANNELS) {
+    const compA = componentOf.get(ch.centers[0]);
+    const compB = componentOf.get(ch.centers[1]);
+    if (compA === undefined || compB === undefined || compA === compB) continue;
+
+    const hasG0 = activeGates.has(ch.gates[0]);
+    const hasG1 = activeGates.has(ch.gates[1]);
+    if (hasG0 !== hasG1) {
+      const missingGate = hasG0 ? ch.gates[1] : ch.gates[0];
+      const hangingGate = hasG0 ? ch.gates[0] : ch.gates[1];
+      const dedupKey = `${missingGate}-${ch.id}`;
+      if (seenMissing.has(dedupKey)) continue;
+      seenMissing.add(dedupKey);
+      const info = HD_GATES_DB[missingGate];
+      bridgeGates.push({
+        missingGate,
+        hangingGate,
+        channelId: ch.id,
+        channelName: ch.name,
+        ichingName: info?.iching ?? GATE_ICHING_NAME[missingGate] ?? `第${missingGate}卦`,
+        theme: info?.theme ?? ch.theme,
+        gift: info?.gift,
+        shadow: info?.shadow,
+      });
+    }
+  }
+
+  if (bridgeGates.length > 0) {
+    const gateListStr = bridgeGates.map((b) => `${b.missingGate}號（${b.ichingName}）`).join("、");
+    return {
+      isSplit: true,
+      componentCount: count,
+      splitType: "單閘門直連橋接",
+      bridgeGates,
+      plainGuide: `你的能量中心分為 ${count} 塊獨立島嶼，最關鍵的直連橋接閘門為 ${gateListStr}。遇到帶有這些閘門的夥伴或流日過境時，容易立刻產生「豁然貫通、特別合拍」的強烈吸引感；辨識這份機制即可避免過度依賴他人補位。`,
+    };
+  }
+
+  return {
+    isSplit: true,
+    componentCount: count,
+    splitType: "遠距多閘門橋接",
+    bridgeGates: [],
+    plainGuide: `你的能量中心分為 ${count} 塊遠距區域（需透過多個閘門或公共場合氣場自然串聯）。適度到咖啡館、圖書館或多元團隊空間工作，往往能讓思緒與行動自然流動起來。`,
+  };
+}
+
+/**
+ * Aggregates authentic Ra Uru Hu Circuitry dominance (Individual / Tribal / Collective / Integration).
+ */
+export function computeCircuitrySummary(
+  channels: HDChannelInfo[]
+): NonNullable<HumanDesignResult["circuitrySummary"]> {
+  const counts = { individual: 0, tribal: 0, collective: 0, integration: 0 };
+  for (const ch of channels) {
+    const c = ch.circuit || "";
+    if (c.includes("個體")) counts.individual += 1;
+    else if (c.includes("家族")) counts.tribal += 1;
+    else if (c.includes("集體")) counts.collective += 1;
+    else if (c.includes("整合")) counts.integration += 1;
+  }
+
+  if (channels.length === 0) {
+    return {
+      dominant: "無固定通道（反映者）",
+      counts,
+      plainGuide: "無固定接通通道，能如實映射周遭團隊屬於個體、家族或集體的當下氛圍。",
+    };
+  }
+
+  const ranked: Array<{ key: NonNullable<HumanDesignResult["circuitrySummary"]>["dominant"]; val: number }> = [
+    { key: "個體迴路" as const, val: counts.individual },
+    { key: "家族迴路" as const, val: counts.tribal },
+    { key: "集體迴路" as const, val: counts.collective },
+    { key: "整合迴路" as const, val: counts.integration },
+  ].sort((a, b) => b.val - a.val);
+
+  const dominant = ranked[0].key;
+  const guideMap: Record<typeof dominant, string> = {
+    "個體迴路": "以原創突破、反共識洞見與個人獨特風格為核心動能，越堅持真誠差異化越能啟發他人。",
+    "家族迴路": "重視信任契約、核心圈資源互助與實際落地成果，最適合深耕長期夥伴與高黏著社群。",
+    "集體迴路": "擅長提煉可複製的系統邏輯或敘事經驗並分享給大眾，天然具備策略顧問與公共影響力。",
+    "整合迴路": "高度聚焦當下自我存活直覺與高速執行，先把自己活出最佳狀態就能自然帶動周圍。",
+    "無固定通道（反映者）": "無固定接通通道，隨環境與月相週期自然映射群體氣場。",
+  };
+
+  return {
+    dominant,
+    counts,
+    plainGuide: guideMap[dominant],
+  };
 }
 
 export function calculateHumanDesign(input: BirthInput): HumanDesignResult {
@@ -397,8 +527,10 @@ export function calculateHumanDesign(input: BirthInput): HumanDesignResult {
     explain: "結合意識面的外顯行為與潛意識面的天賦特質，形成獨特人生角色。",
   };
 
-  // Definition (connected components)
-  const comps = countConnectedComponents(definedCenters, channels);
+  // Definition (connected components + Split-Definition Bridging Gates + Circuitry dominance)
+  const splitBridge = computeSplitBridge(definedCenters, channels, activeGates);
+  const circuitrySummary = computeCircuitrySummary(channels);
+  const comps = splitBridge.componentCount;
   const definition: HumanDesignResult["definition"] =
     comps === 0 ? "無定義" : comps === 1 ? "單一定義" : comps === 2 ? "二分人" : comps === 3 ? "三分人" : "四分人";
 
@@ -432,6 +564,8 @@ export function calculateHumanDesign(input: BirthInput): HumanDesignResult {
     design,
     typePlainGuide: enrichedTypeGuide,
     variables: computeHDVariables(birthUtc, designUtc),
+    splitBridge,
+    circuitrySummary,
   };
 }
 

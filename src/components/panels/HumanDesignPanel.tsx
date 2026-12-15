@@ -1455,6 +1455,44 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
               );
             })()}
 
+            {hd.circuitrySummary && (
+              <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2.5 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="font-serif-editorial font-bold tone-gold flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 tone-gold" />
+                    通道迴路能量分布（Circuitry）
+                  </div>
+                  <span className="pill-gold text-[10.5px] px-2.5 py-0.5 font-bold">
+                    主導：{hd.circuitrySummary.dominant}
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {[
+                    { label: "個體迴路", count: hd.circuitrySummary.counts.individual, sub: "原創與突破" },
+                    { label: "家族迴路", count: hd.circuitrySummary.counts.tribal, sub: "契約與資源" },
+                    { label: "集體迴路", count: hd.circuitrySummary.counts.collective, sub: "邏輯與分享" },
+                    { label: "整合迴路", count: hd.circuitrySummary.counts.integration, sub: "當下與自保" },
+                  ].map((item) => (
+                    <div
+                      key={item.label}
+                      className="surface-elevated rounded-xl p-2.5 border border-[var(--border-subtle)] flex items-center justify-between gap-2"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-bold text-[var(--text-main)] text-[11.5px]">{item.label}</div>
+                        <div className="text-[10px] text-[var(--text-muted)] truncate">{item.sub}</div>
+                      </div>
+                      <span className="font-mono font-bold text-base tabular-nums tone-brand shrink-0">
+                        {item.count}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-[12px] text-[var(--text-secondary)] leading-[1.78]">
+                  {hd.circuitrySummary.plainGuide}
+                </p>
+              </div>
+            )}
+
           </div>
         )}
 

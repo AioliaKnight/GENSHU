@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.77] — 2026-12-16 — 落地新專案 Skills：人類圖二分橋接／迴路核心演算法升級與全站赫蹏排版＋iOS 防縮放
+- **人類圖確定性引擎升級（`humanDesignEngine.ts`、`src/lib/types/western.ts`、`HumanDesignPanel.tsx`）**：
+  - 依 `jdempcy/hdkit` 與 Clean Architecture 分層原則，將「二分／多分人橋接閘門圖論求解（`computeSplitBridge`）」與「通道迴路能量分布（`computeCircuitrySummary`：個體／家族／集體／整合）」下沉並統一至無 DOM 依賴的核心引擎，同步供應 Web 介面、`/api/analyze` 與 `/api/mcp`。
+  - 於人類圖深度工作台新增「通道迴路能量分布（Circuitry）」實時統計卡，採 `tabular-nums` 等寬數字與響應式 2/4 欄格線呈現主導迴路與實戰定位。
+- **套用 `sivan/heti` 赫蹏古籍排版韻律與全站手機 iOS 防縮放（`src/app/globals.css`）**：
+  - 為 `.font-serif-editorial` 與 `.reading-well` 導入 `text-autospace: normal`、`hanging-punctuation: allow-end` 與 `font-feature-settings: "halt" 1`，優化中西文混排留白與《說卦傳》／經典原文標點視覺齊行。
+  - 全域針對 `< 640px` 行動裝置為 `.mingli-field` 強制套用 `16px` 最低字級，一次根治全站 30+ 處表單輸入框在 iOS Safari 點擊自動縮放痛點。
+
 ## [v9.76] — 2026-12-16 — 開源知識庫擴充（97 → 105 專案）與專案 AI Skills 體系升級（5 → 7 套）
 - **擴充 `CURATED_REPOS` 至 105 座開源標竿專案（`scripts/sync-knowledge-db.mjs`）**：
   - 新增 8 座高價值開源專案：`cosinekitty/astronomy`（NASA VSOP87/ELP2000 天文星曆）、`jdempcy/hdkit`（人類圖 Bodygraph SVG 工具組）、`sivan/heti`（赫蹏中文古籍排版規範），以及五大 Agent Skills 生態標竿（`anthropics/skills`、`vercel-labs/agent-skills`、`obra/superpowers`、`nextlevelbuilder/ui-ux-pro-max-skill`、`travisvn/awesome-claude-skills`）。
