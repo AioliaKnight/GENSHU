@@ -2,7 +2,7 @@
  * Suite: Classic Eastern/Western/Divination Engines & Compatibility (33 tests)
  */
 export async function run(ctx) {
-  const { assert, fs, path, ROOT, SRC, sampleInput, test } = ctx;
+  const { assert, fs, path, ROOT, SRC, sampleInput, unknownTimeInput, test } = ctx;
   void SRC;
   void ROOT;
 
@@ -1257,12 +1257,17 @@ export async function run(ctx) {
 
     assert.ok(HELUO_CANON_RULES.length >= 9, "HELUO_CANON_RULES must contain full classical derivation rules");
     const bazi = calculateBazi({
-      birthDate: "1981-02-21",
-      birthTime: "18:00",
+      name: "河洛排盤測試",
+      calendarType: "solar",
+      isLeapMonth: false,
+      unknownTime: false,
+      date: "1981-02-21",
+      time: "18:00",
       gender: "female",
       city: "台北",
       longitude: 121.5654,
       latitude: 25.033,
+      timezoneOffset: 8,
       targetYear: 2026,
     });
     const res = calculateHeluoLishu(bazi, "female", 1981, 2026);

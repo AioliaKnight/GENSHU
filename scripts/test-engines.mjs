@@ -100,7 +100,7 @@ if (selectedSuites.length === 0) {
 }
 
 console.log("=== MingLi Studio Deterministic Engine Regression Suite ===");
-const ctx = { assert, fs, path, ROOT, SRC, sampleInput, test };
+const ctx = { assert, fs, path, ROOT, SRC, sampleInput, unknownTimeInput, test };
 
 for (const suite of selectedSuites) {
   console.log(`\n[Suite] ${suite.label}`);
