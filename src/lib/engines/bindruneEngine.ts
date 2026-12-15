@@ -1281,7 +1281,7 @@ export function buildBindruneSvgString(options: {
       const sepRad = ((deg + 7.5) * Math.PI) / 180;
       frameParts.push(
         `<line x1="${(cx + Math.cos(sepRad) * 226).toFixed(1)}" y1="${(cy + Math.sin(sepRad) * 226).toFixed(1)}" x2="${(cx + Math.cos(sepRad) * 262).toFixed(1)}" y2="${(cy + Math.sin(sepRad) * 262).toFixed(1)}" stroke="${theme.frameStroke}" stroke-width="0.55" opacity="0.32" />`,
-        `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Times New Roman', serif" font-size="16.5" font-weight="600" fill="${theme.ringText}" opacity="0.92" transform="rotate(${(deg + 90).toFixed(1)}, ${tx.toFixed(1)}, ${ty.toFixed(1)})">${r.glyph}</text>`,
+        `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="'Erilaz', 'Apple Symbols', 'Segoe UI Historic', 'Noto Sans Runic', Georgia, serif" font-size="16.5" font-weight="400" fill="${theme.ringText}" opacity="0.92" transform="rotate(${(deg + 90).toFixed(1)}, ${tx.toFixed(1)}, ${ty.toFixed(1)})">${r.glyph}</text>`,
       );
     });
   } else if (frame === "wuxing_seal") {

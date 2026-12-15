@@ -1,12 +1,28 @@
 @import "tailwindcss";
 
+/* Authentic Historical Runic Epigraphy Webfont (Erilaz, SIL OFL 1.1 — ristir/erilaz-runic-font)
+   Scoped strictly to Unicode Runic Block U+16A0-16FF so it zero-impacts non-Runic pages */
+@font-face {
+  font-family: "Erilaz";
+  src: url("/fonts/Erilaz-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+16A0-16FF;
+}
+
+.font-runic {
+  font-family: "Erilaz", "Apple Symbols", "Segoe UI Historic", "Noto Sans Runic", serif;
+  font-weight: 400;
+}
+
 /* =========================================================================
    THEME 1 (DEFAULT · 陽 YANG): 汝窯素宣 · Soft Song Ru-Ware Celadon & Silk Xuan Paper
    Graceful, airy, low-contrast silk borders + poetic Song ceramic watercolor washes
    ========================================================================= */
 :root {
-  --font-sans-tc: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-  --font-serif: var(--font-latin-serif), "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --font-sans-tc: "Erilaz", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-serif: "Erilaz", var(--font-latin-serif), "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
   --font-display-latin: var(--font-latin-display), var(--font-latin-serif), Georgia, serif;
   --bg-page: #e3dcd0;             /* 溫潤古宣 Warm Unbleached Archival Xuan Paper (Tier 0 Canvas) */
   --bg-glow: radial-gradient(ellipse 68% 46% at 92% 4%, rgba(52, 46, 38, 0.055) 0%, transparent 62%),

@@ -92,9 +92,9 @@ function CarvedRuneStone({
 
   const strokeColor = isReversed ? "#d97757" : "#cfc5a8";
   const baseWidth = size === "sm" ? 3.5 : size === "lg" ? 3.1 : 3.2;
-  const chiseledPaths = useMemo(
-    () => buildChiseledRunePaths(rune.svgPaths, baseWidth),
-    [rune.svgPaths, baseWidth],
+  const fallbackPaths = useMemo(
+    () => (rune.svgOutlinePath ? null : buildChiseledRunePaths(rune.svgPaths, baseWidth)),
+    [rune.svgOutlinePath, rune.svgPaths, baseWidth],
   );
 
   return (
@@ -118,7 +118,7 @@ function CarvedRuneStone({
       <svg
         viewBox="0 0 60 90"
         preserveAspectRatio="xMidYMid meet"
-        className={`w-[84%] h-[82%] transition-transform duration-500 ${
+        className={`w-[80%] h-[78%] transition-transform duration-500 ${
           isReversed ? "rotate-180" : ""
         }`}
         aria-label={`${rune.nameEn} ${rune.nameZh}`}
@@ -136,9 +136,13 @@ function CarvedRuneStone({
           </filter>
         </defs>
         <g filter={`url(#rune-glow-${rune.id}-${filterUid})`}>
-          {chiseledPaths.map((d, idx) => (
-            <path key={idx} d={d} fill={strokeColor} fillRule="nonzero" />
-          ))}
+          {rune.svgOutlinePath ? (
+            <path d={rune.svgOutlinePath} fill={strokeColor} fillRule="nonzero" />
+          ) : (
+            fallbackPaths?.map((d, idx) => (
+              <path key={idx} d={d} fill={strokeColor} fillRule="nonzero" />
+            ))
+          )}
         </g>
       </svg>
 
@@ -652,7 +656,7 @@ export function RunesPanel({
                         }`}
                         title={`${r.nameEn} ${r.nameZh}`}
                       >
-                        <span className="text-base font-bold tone-gold leading-none">{r.glyph}</span>
+                        <span className="font-runic text-lg tone-gold leading-none">{r.glyph}</span>
                         <span className="text-[9.5px] font-semibold truncate w-full text-center">
                           {r.nameZh.split("（")[0]}
                         </span>
@@ -1123,7 +1127,7 @@ export function RunesPanel({
                         : "surface-elevated border-transparent hover:border-[var(--border-strong)]"
                     }`}
                   >
-                    <span className="text-xl font-bold tone-gold leading-none">{r.glyph}</span>
+                    <span className="font-runic text-2xl tone-gold leading-none">{r.glyph}</span>
                     <span className="text-[10.5px] font-bold truncate w-full text-center">
                       {r.nameZh.split("（")[0]}
                     </span>

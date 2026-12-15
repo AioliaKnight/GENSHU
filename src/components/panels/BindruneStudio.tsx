@@ -1325,7 +1325,7 @@ export function BindruneStudio({
                             title="高張力符文（刺青慎選）"
                           />
                         )}
-                        <div className="text-lg font-bold leading-none">{r.glyph}</div>
+                        <div className="font-runic text-xl leading-none">{r.glyph}</div>
                         <div className="text-[10.5px] font-bold truncate mt-1">{r.nameEn}</div>
                         <div
                           className="text-[10px] font-semibold"

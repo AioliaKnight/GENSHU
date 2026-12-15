@@ -1594,6 +1594,8 @@ export interface RuneDefinition {
   id: string;
   glyph: string;
   svgPaths: string[];
+  /** Authentic sculpted cubic-Bezier filled glyph contour (viewBox 0 0 60 90, Erilaz SIL OFL 1.1) */
+  svgOutlinePath?: string;
   nameEn: string;
   nameZh: string;
   oldNorseMeaning: string;

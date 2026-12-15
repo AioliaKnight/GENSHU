@@ -474,8 +474,29 @@ export async function run(ctx) {
       bindruneSrc.includes('id="bindruneEmbossDark" filterUnits="userSpaceOnUse"'),
       "bindruneEngine.ts filters must use filterUnits='userSpaceOnUse' for solo vertical Isa safety",
     );
+    assert.ok(
+      fs.existsSync(path.join(process.cwd(), "public/fonts/Erilaz-Regular.woff2")) &&
+        fs.existsSync(path.join(process.cwd(), "public/fonts/Erilaz-OFL.txt")),
+      "Self-hosted Erilaz-Regular.woff2 & SIL OFL 1.1 license must exist in public/fonts/",
+    );
+    const globalsCss = fs.readFileSync(path.join(process.cwd(), "src/app/globals.css"), "utf8");
+    assert.ok(
+      globalsCss.includes('font-family: "Erilaz"') && globalsCss.includes("unicode-range: U+16A0-16FF"),
+      "globals.css must declare scoped @font-face for Erilaz Runic block U+16A0-16FF",
+    );
     for (const r of ELDER_FUTHARK_24) {
       assert.ok(r.svgPaths.length >= 1, `${r.id} must define svgPaths`);
+      assert.ok(
+        typeof r.svgOutlinePath === "string" && r.svgOutlinePath.includes("C") && r.svgOutlinePath.includes("Z"),
+        `${r.id} must define sculpted cubic-Bezier svgOutlinePath`,
+      );
+      const oNums = r.svgOutlinePath.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+      assert.ok(oNums.length >= 16 && oNums.length % 2 === 0, `${r.id} svgOutlinePath must contain valid coordinate pairs`);
+      const oxs = oNums.filter((_, idx) => idx % 2 === 0);
+      const oys = oNums.filter((_, idx) => idx % 2 === 1);
+      assert.ok(Math.min(...oxs) >= 8 && Math.max(...oxs) <= 52, `${r.id} svgOutlinePath x out of 60px viewBox safe margin`);
+      assert.ok(Math.min(...oys) >= 12 && Math.max(...oys) <= 78, `${r.id} svgOutlinePath y out of 90px viewBox safe margin`);
+      assert.ok(Math.max(...oxs) - Math.min(...oxs) >= 3.5, `${r.id} svgOutlinePath must have non-zero width (Isa visibility guard)`);
       const nums = r.svgPaths.join(" ").match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
       assert.ok(nums.length >= 4 && nums.length % 2 === 0, `${r.id} svgPaths must contain valid coordinate pairs`);
       for (let i = 0; i < nums.length; i += 2) {
