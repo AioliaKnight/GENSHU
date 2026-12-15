@@ -20,6 +20,7 @@ import {
   type Direction8,
 } from "@/lib/data/fengShuiXuanKongDB";
 import { AppDialog } from "@/components/common/AppDialog";
+import { XuanKongBaZhaiCard } from "@/components/panels/fengshui/XuanKongBaZhaiCard";
 import {
   ArrowUp,
   Ban,
@@ -2904,6 +2905,8 @@ export function FengShuiLuopan({
           )}
         </div>
       </AppDialog>
+
+      <XuanKongBaZhaiCard />
     </div>
   );
 }

@@ -33,6 +33,7 @@ import { lookupGeneKey } from "@/lib/data/geneKeys64DB";
 import { OverviewChapterModal, OverviewClassicDossierModal } from "@/components/panels/overview/OverviewModals";
 import { DestinyShareCardModal } from "@/components/common/DestinyShareCardModal";
 import { EvidenceDrawerBadge } from "@/components/common/EvidenceDrawerBadge";
+import { AiChartExportCard } from "@/components/panels/overview/AiChartExportCard";
 import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import { ArchivalSpecStamp, EditorialTierRail } from "@/components/common/EditorialPrimitives";
 import { HumanManualCard } from "@/components/panels/overview/HumanManualCard";
@@ -1868,6 +1869,8 @@ export function MasterOverviewPanel({
           />
         )}
       </AppDialog>
+
+      <AiChartExportCard data={data} userName={userName} />
 
       {/* Modal 2 & Modal 3: Extracted Master Chapter Reader & Seven Classical Books Dossier */}
       <OverviewChapterModal

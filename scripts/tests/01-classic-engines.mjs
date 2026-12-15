@@ -1606,4 +1606,67 @@ export async function run(ctx) {
     assert.equal(ph.recommendedChars.length, 2);
     assert.equal(ph.recommendedChars[0].chars.length, 6);
   });
+
+  await test("75. FengShui XuanKong Natal House Chart (9 Palaces × 3 Stars) & BaZhai Eight Mansions", async () => {
+    const {
+      calculateXuanKongHouseChart,
+      calculateBaZhaiMansions,
+      MOUNTAINS_24,
+    } = await import("@/lib/engines/xuankongAndBazhaiEngine");
+
+    assert.equal(MOUNTAINS_24.length, 24, "Must define all 24 mountains");
+    const chart = calculateXuanKongHouseChart(9, "午");
+    assert.equal(chart.palaces.length, 9, "XuanKong chart must compute all 9 LoShu palaces");
+    assert.ok(["旺山旺向", "上山下水", "雙星會坐", "雙星會向"].includes(chart.patternName));
+
+    const bazhai = calculateBaZhaiMansions("坎");
+    assert.equal(bazhai.sectors.length, 8, "BaZhai must map all 8 directional sectors");
+    assert.equal(bazhai.sectors.filter((s) => s.auspicious).length, 4, "BaZhai must have exactly 4 auspicious stars");
+  });
+
+  await test("76. Kabbalah 72 Names of God (Shem HaMephorash) & Multi-System Gematria Engine", async () => {
+    const {
+      SHEM_72_NAMES,
+      lookupNatalShem72,
+      calculateMultiGematria,
+    } = await import("@/lib/engines/kabbalahShem72Engine");
+
+    assert.equal(SHEM_72_NAMES.length, 72, "Must define all 72 Shem HaMephorash names");
+    const shem0 = lookupNatalShem72(0);
+    const shem359 = lookupNatalShem72(359.9);
+    assert.equal(shem0.index, 1);
+    assert.equal(shem359.index, 72);
+
+    const gem = calculateMultiGematria("GENSHU");
+    assert.ok(gem.englishOrdinal > 0 && gem.chaldean > 0 && gem.pythagorean >= 1 && gem.pythagorean <= 9);
+  });
+
+  await test("77. AI-Ready Structured Chart Context Pack (Markdown + JSON Prompt Bundle)", async () => {
+    const { runUnifiedAnalysis } = await import("@/lib/engines/multiSystemEngine");
+    const { buildAiPromptBundle } = await import("@/lib/engines/aiChartExportEngine");
+
+    const res = runUnifiedAnalysis(sampleInput);
+    const bundle = buildAiPromptBundle(res, "緣主", "all");
+    assert.ok(bundle.markdownPrompt.includes("天機玄樞"), "Markdown bundle must include studio header");
+    const jsonStr = JSON.stringify(bundle.structuredJson);
+    assert.ok(jsonStr.includes('"bazi"') && jsonStr.includes('"ziwei"'), "JSON bundle must carry structured system blocks");
+  });
+
+  await test("78. Tarot Two-Path Decision Spread (A vs B) & 78-Card Element/Court Diagnostics", async () => {
+    const { castTwoPathDecisionSpread } = await import("@/lib/engines/tarotDecisionEngine");
+
+    const spread = castTwoPathDecisionSpread("職涯選擇", "方案 A", "方案 B", 42);
+    assert.equal(spread.slots.length, 7, "Two-path decision spread must draw exactly 7 unique cards");
+    assert.equal(new Set(spread.slots.map((c) => c.card.id)).size, 7, "All 7 drawn cards must be distinct");
+    assert.equal(
+      spread.diagnostics.elements["火"] +
+        spread.diagnostics.elements["水"] +
+        spread.diagnostics.elements["風"] +
+        spread.diagnostics.elements["土"],
+      7,
+      "Element counts must sum to 7"
+    );
+    assert.ok(spread.verdictSummary.length > 10);
+  });
 }
+

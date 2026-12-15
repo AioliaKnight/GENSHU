@@ -125,8 +125,8 @@ export function calculateZiWeiMonthlyHoroscope(
   ziwei: ZiWeiResult
 ): ZiWeiMonthlyHoroscopeResult {
   const year = ziwei.targetYearInfo.year;
-  const yearlyStem = ziwei.targetYearInfo.yearlyStem || STEMS[(year - 4) % 10];
-  const yearlyBranch = BRANCHES[(year - 4) % 12];
+  const yearlyStem = ziwei.targetYearInfo.yearlyStem || STEMS[(((year - 4) % 10) + 10) % 10];
+  const yearlyBranch = BRANCHES[(((year - 4) % 12) + 12) % 12];
   const yearlyPalaceObj =
     ziwei.palaces.find((p) => p.name === ziwei.targetYearInfo.yearlyPalace) || ziwei.palaces[0];
 
@@ -176,7 +176,7 @@ export function calculateZiWeiMonthlyHoroscope(
 
   // Small Limit (小限) derived from targetYear offset relative to Ming Palace
   const mingIdx = ziwei.palaces.find((p) => p.name.includes("命"))?.index ?? 0;
-  const smallLimitIdx = (mingIdx + ((year - 1900) % 12 + 12)) % 12;
+  const smallLimitIdx = (mingIdx + (((year - 1900) % 12) + 12)) % 12;
   const smallLimitObj = ziwei.palaces[smallLimitIdx] || ziwei.palaces[0];
 
   // Natal Lu & Ji palaces for monthly overlap detection

@@ -14,6 +14,7 @@ import {
   getCardPictorialMeta,
 } from "@/lib/data/tarotPictorialInteractionDB";
 import { TarotDeckPicker, type ShuffledDeckSlot } from "./TarotDeckPicker";
+import { TarotDecisionSpreadCard } from "./tarot/TarotDecisionSpreadCard";
 
 const KabbalahTreeVisualizer = dynamic(
   () => import("./KabbalahTreeVisualizer").then((m) => m.KabbalahTreeVisualizer),
@@ -3128,6 +3129,8 @@ export function TarotPanel({
         onOpenChange={setShowDeckAtlasModal}
         onOpenLightbox={(c) => setLightboxCard(c)}
       />
+
+      <TarotDecisionSpreadCard />
 
       <TarotLineageDialog
         open={showLineageDialog}

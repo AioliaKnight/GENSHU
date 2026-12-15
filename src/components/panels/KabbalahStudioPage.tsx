@@ -33,6 +33,7 @@ import {
   SACRED_GEMATRIA_LEXICON,
 } from "@/lib/engines/kabbalahGematriaEngine";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
+import { KabbalahShem72Card } from "@/components/panels/kabbalah/KabbalahShem72Card";
 import { PanelErrorBoundary } from "@/components/common/PanelErrorBoundary";
 import {
   NatalKabbalahTreeSvg,
@@ -1295,6 +1296,11 @@ export function KabbalahStudioPage({
           </section>
         </div>
       )}
+
+      <KabbalahShem72Card
+        sunLongitude={analysis.natalChart.planets.find((p) => p.key === "sun")?.longitude ?? 0}
+        defaultName={englishName || userName}
+      />
     </div>
   );
 }

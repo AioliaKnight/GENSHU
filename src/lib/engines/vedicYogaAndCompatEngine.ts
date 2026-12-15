@@ -350,11 +350,11 @@ export function detectVedicYogas(
 export function computeSiderealMoonLongitude(dateStr: string, timeStr = "12:00"): number {
   const [y, m, d] = dateStr.split("-").map(Number);
   const [hh, mm] = (timeStr || "12:00").split(":").map(Number);
-  const year = y || 1995;
-  const month = m || 6;
-  const day = d || 15;
-  const hour = Number.isFinite(hh) ? hh : 12;
-  const minute = Number.isFinite(mm) ? mm : 0;
+  const year = Number.isFinite(y) && y > 0 ? y : 1995;
+  const month = Number.isFinite(m) && m >= 1 && m <= 12 ? m : 6;
+  const day = Number.isFinite(d) && d >= 1 && d <= 31 ? d : 15;
+  const hour = Number.isFinite(hh) && hh >= 0 && hh <= 23 ? hh : 12;
+  const minute = Number.isFinite(mm) && mm >= 0 && mm <= 59 ? mm : 0;
 
   // Convert local UTC+8 to UTC
   const utcMs = Date.UTC(year, month - 1, day, hour - 8, minute, 0);

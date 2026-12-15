@@ -1,0 +1,210 @@
+"use client";
+
+import React, { useMemo, useState } from "react";
+import { Compass, Home, Layers } from "lucide-react";
+import {
+  calculateBaZhaiMansions,
+  calculateXuanKongHouseChart,
+  MOUNTAINS_24,
+  type TrigramHouse,
+  type XuanKongPeriod,
+} from "@/lib/engines/xuankongAndBazhaiEngine";
+
+const TRIGRAM_HOUSES: { key: TrigramHouse; label: string }[] = [
+  { key: "坎", label: "坐北朝南（坎宅）" },
+  { key: "離", label: "坐南朝北（離宅）" },
+  { key: "震", label: "坐東朝西（震宅）" },
+  { key: "巽", label: "坐東南朝西北（巽宅）" },
+  { key: "乾", label: "坐西北朝東南（乾宅）" },
+  { key: "坤", label: "坐西南朝東北（坤宅）" },
+  { key: "艮", label: "坐東北朝西南（艮宅）" },
+  { key: "兌", label: "坐西朝東（兌宅）" },
+];
+
+export function XuanKongBaZhaiCard() {
+  const [period, setPeriod] = useState<XuanKongPeriod>(9);
+  const [facingMountain, setFacingMountain] = useState<string>("午");
+  const [sittingTrigram, setSittingTrigram] = useState<TrigramHouse>("坎");
+
+  const xuanKong = useMemo(
+    () => calculateXuanKongHouseChart(period, facingMountain),
+    [period, facingMountain]
+  );
+  const baZhai = useMemo(
+    () => calculateBaZhaiMansions(sittingTrigram),
+    [sittingTrigram]
+  );
+
+  const formPill =
+    xuanKong.formationTone === "jade"
+      ? "pill-jade"
+      : xuanKong.formationTone === "cinnabar"
+      ? "pill-cinnabar"
+      : xuanKong.formationTone === "gold"
+      ? "pill-gold"
+      : "pill-indigo";
+
+  return (
+    <section className="surface-card rounded-2xl p-4 sm:p-6 space-y-6">
+      {/* Section 1: XuanKong Natal House Chart (山星 × 向星) */}
+      <div className="space-y-4">
+        <div className="flex items-start justify-between gap-3 flex-wrap">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 flex-wrap">
+              <Layers className="w-4 h-4 tone-gold" />
+              <h3 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
+                玄空飛星元運宅盤（運盤 × 山星 × 向星）
+              </h3>
+              <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${formPill}`}>
+                {xuanKong.formation}
+              </span>
+            </div>
+            <p className="text-xs text-[var(--text-muted)]">{xuanKong.formationSummary}</p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <div className="inline-flex rounded-lg p-0.5 surface-elevated border border-[var(--border-subtle)]">
+              {([7, 8, 9] as const).map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  onClick={() => setPeriod(p)}
+                  className={`px-2.5 py-1 rounded-md font-bold cursor-pointer transition-all ${
+                    period === p
+                      ? "pill-gold"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                  }`}
+                >
+                  {p}運宅
+                </button>
+              ))}
+            </div>
+
+            <label className="inline-flex items-center gap-1.5 text-[var(--text-muted)] font-semibold">
+              朝向二十四山：
+              <select
+                value={facingMountain}
+                onChange={(e) => setFacingMountain(e.target.value)}
+                className="px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-strong)]/60 text-[var(--text-main)] font-bold"
+              >
+                {MOUNTAINS_24.map((m) => (
+                  <option key={m.name} value={m.name}>
+                    坐{m.opposite}向{m.name}（{m.yuanDragon}元龍）
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        </div>
+
+        {/* 3x3 Lo Shu XuanKong Grid */}
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+          {xuanKong.palaces.map((cell) => {
+            const borderCls =
+              cell.tone === "jade"
+                ? "border-[var(--accent-jade)]/50"
+                : cell.tone === "cinnabar"
+                ? "border-[var(--accent-cinnabar)]/45"
+                : cell.tone === "gold"
+                ? "border-[var(--accent-gold)]/55"
+                : "border-[var(--border-subtle)]";
+            return (
+              <div
+                key={cell.palaceNum}
+                className={`rounded-xl p-3 surface-elevated border ${borderCls} space-y-1.5 text-xs`}
+              >
+                <div className="flex items-center justify-between gap-1 text-[10.5px]">
+                  <span className="font-bold text-[var(--text-muted)]">{cell.direction}</span>
+                  <div className="flex items-center gap-1">
+                    {cell.isSitting && (
+                      <span className="px-1.5 py-0.5 rounded pill-indigo font-bold text-[9.5px]">
+                        坐山
+                      </span>
+                    )}
+                    {cell.isFacing && (
+                      <span className="px-1.5 py-0.5 rounded pill-gold font-bold text-[9.5px]">
+                        朝向
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex items-baseline justify-between font-mono pt-0.5">
+                  <span className="text-sm font-bold tone-jade" title="山星（人丁／健康）">
+                    山{cell.mountainStar}
+                  </span>
+                  <span className="text-xs text-[var(--text-muted)]" title="運盤星">
+                    運{cell.baseStar}
+                  </span>
+                  <span className="text-sm font-bold tone-gold" title="向星（財運／事業）">
+                    向{cell.waterStar}
+                  </span>
+                </div>
+
+                <p className="text-[11px] text-[var(--text-muted)] leading-snug">{cell.verdict}</p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Section 2: BaZhai Eight Mansions Wandering Stars (八宅遊年九星) */}
+      <div className="space-y-3 pt-4 border-t border-[var(--border-subtle)]">
+        <div className="flex items-start justify-between gap-3 flex-wrap">
+          <div className="space-y-0.5">
+            <div className="flex items-center gap-2 flex-wrap">
+              <Home className="w-4 h-4 tone-indigo" />
+              <h4 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
+                八宅明鏡・遊年九星室別配對
+              </h4>
+              <span className="px-2 py-0.5 rounded-full pill-indigo text-[10.5px] font-bold">
+                {baZhai.houseGroup}
+              </span>
+            </div>
+            <p className="text-xs text-[var(--text-muted)]">{baZhai.summary}</p>
+          </div>
+
+          <label className="inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)] font-semibold">
+            <Compass className="w-3.5 h-3.5 tone-gold" />
+            宅卦坐向：
+            <select
+              value={sittingTrigram}
+              onChange={(e) => setSittingTrigram(e.target.value as TrigramHouse)}
+              className="px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-strong)]/60 text-[var(--text-main)] font-bold"
+            >
+              {TRIGRAM_HOUSES.map((h) => (
+                <option key={h.key} value={h.key}>
+                  {h.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+          {baZhai.sectors.map((sec) => (
+            <div
+              key={sec.trigram}
+              className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-1"
+            >
+              <div className="flex items-center justify-between gap-1">
+                <span className="font-bold text-[var(--text-main)]">
+                  {sec.direction}（{sec.trigram}）
+                </span>
+                <span
+                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                    sec.isAuspicious ? "pill-jade" : "pill-cinnabar"
+                  }`}
+                >
+                  {sec.starName}
+                </span>
+              </div>
+              <div className="text-[11px] font-medium tone-gold">{sec.domain}</div>
+              <p className="text-[11px] text-[var(--text-muted)] leading-snug">{sec.roomAdvice}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
