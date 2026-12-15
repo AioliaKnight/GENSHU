@@ -53,10 +53,13 @@
   - [x] `src/lib/types.ts` 已按領域拆分為 `src/lib/types/{core,eastern,western,tarotRunes,synthesis}.ts` + Barrel。
   - [x] `TarotPanel`、`FengShuiLuopan`、`BaziPanel`、`GlossaryModal`、`BirthProfileForm` 已拆解為 20 個高內聚子模組。
   - [ ] 視效能需求持續拆分 `IchingBaguaStudioPage.tsx` 與 `ZiWeiGrid.tsx`。
-- **前端體積優化**：全站 `framer-motion` 改用 `<LazyMotion features={domAnimation}>` ＋ `m` 元件縮減動畫執行時體積；確認 `KabbalahTree3DCanvas.tsx` 僅在切入 3D 模式時才動態載入 `three`。
+- **前端體積與無障礙優化（主要項目已完成）**：
+  - [x] `AppMotionProvider` 已啟用 `<LazyMotion features={domAnimation}>`、`StudioAppClient` 19 模組切換改用 `startTransition`、全局新增 `color-scheme` 雙主題對齊、`.cv-auto` 與 `#main-content` 無障礙跳轉。
+  - [x] `@types/three` 已移至 `devDependencies`，確認 `KabbalahTree3DCanvas.tsx` 僅在切入 3D 模式時才動態載入 `three`。
+  - [ ] 逐步將既有重型面板的 `motion.*` 遷移至輕量 `m.*`。
 - **工程品質補齊**：
-  - [x] 已建立 `npm run test:e2e`（Playwright 20 路由 × Desktop/Mobile × Yang/Yin 煙霧實測，47 項檢查全綠）。
-  - [ ] 將 `@types/three` 移至 `devDependencies`、導入 `eslint`，並擴充深度互動流程 E2E（排盤送出、術語搜尋、梅花起卦）。
+  - [x] 已建立 `npm run test:e2e`（Playwright 20 路由 × Desktop/Mobile × Yang/Yin 煙霧實測，47 項檢查全綠）並整合至 `.github/workflows/ci.yml`。
+  - [ ] 視團隊規模導入 `eslint`，並擴充深度互動流程 E2E（排盤送出、術語搜尋、梅花起卦）。
 - **核心套件邊界整理**：將 `src/lib/engines/`、`src/lib/data/`、`src/lib/entitlements.ts` 保持零 DOM / 零 Next.js 依賴（Test #66 強制執行），必要時轉型 Monorepo（`packages/core`）供 Web 與行動端共用。
 
 ### Phase 4｜雙系統 App（iOS / Android）與原生 IAP 匯流

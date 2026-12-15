@@ -28,6 +28,8 @@
 | [`CONTRIBUTING.md`](../CONTRIBUTING.md) | **協作與提交流程規範**：環境需求、必跑閘門、Conventional Commits、前端效能與雙主題規範 |
 | [`CHANGELOG.md`](../CHANGELOG.md) | **版本變更歷史**：按版本遞減記錄各階段重大功能、演算法升級與修復 |
 | [`skills/mingli-unified/SKILL.md`](../skills/mingli-unified/SKILL.md) | **十脈推演領域 Skill**：確定性排盤原則、塔羅四層無衝突流派、MCP 與 API 操作規約 |
+| [`skills/react-nextjs-perf/SKILL.md`](../skills/react-nextjs-perf/SKILL.md) | **Next.js 16 / React 19 效能與打包 Skill**：內化自 Vercel `vercel-react-best-practices`（Bundle 隔離、`LazyMotion`、`startTransition`、`.cv-auto`、零瀑布流） |
+| [`skills/cis-editorial-design/SKILL.md`](../skills/cis-editorial-design/SKILL.md) | **CIS v6.0 編輯美學與 A11y 驗證 Skill**：內化自 Anthropic `frontend-design` × Vercel `web-design-guidelines` × Superpowers 驗證紀律 |
 | [`skills/svg-craft/SKILL.md`](../skills/svg-craft/SKILL.md) | **有機向量與古碑 SVG Skill**：盧恩字型提取、`perfect-freehand` 雕刻輪廓與濾鏡規範 |
 
 ### B. 計算玄學與數學理論規格（Computational Metaphysics R&D）

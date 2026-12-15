@@ -165,6 +165,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: ANTI_COPY_GUARD }} />
       </head>
       <body className="antialiased min-h-[100dvh] select-none">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-md focus:text-sm focus:font-medium focus:bg-[var(--btn-primary-bg)] focus:text-[var(--btn-primary-text)]"
+        >
+          跳至主要內容
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}

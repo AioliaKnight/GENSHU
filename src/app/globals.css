@@ -21,6 +21,7 @@
    Graceful, airy, low-contrast silk borders + poetic Song ceramic watercolor washes
    ========================================================================= */
 :root {
+  color-scheme: light;
   --font-sans-tc: "Erilaz", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --font-serif: "Erilaz", var(--font-latin-serif), "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
   --font-display-latin: var(--font-latin-display), var(--font-latin-serif), Georgia, serif;
@@ -90,6 +91,7 @@
    Soft nocturnal contrast — silky, calm, deeply restful
    ========================================================================= */
 .theme-ink {
+  color-scheme: dark;
   --bg-page: #11100e;             /* 深潤松煙墨 Deep Velvety Pine-Soot (Tier 0 Canvas) */
   --bg-glow: radial-gradient(ellipse 68% 46% at 92% 4%, rgba(135, 188, 178, 0.05) 0%, transparent 60%),
              radial-gradient(ellipse 56% 42% at 6% 96%, rgba(209, 181, 130, 0.04) 0%, transparent 62%);
@@ -2253,4 +2255,16 @@ div[id] {
 .tier-meta-sep {
   opacity: 0.45;
   user-select: none;
+}
+
+/* =========================================================================
+   Performance & Accessibility Primitives (Vercel React Best Practices & Web Design Guidelines)
+   ========================================================================= */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
+[id] {
+  scroll-margin-top: 5.5rem;
 }

@@ -1,18 +1,20 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { MotionConfig, motion, useSpring, useTransform } from "framer-motion";
+import { LazyMotion, MotionConfig, domAnimation, m, useSpring, useTransform } from "framer-motion";
 
 const LUXURY_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function AppMotionProvider({ children }: { children: React.ReactNode }) {
   return (
-    <MotionConfig
-      reducedMotion="user"
-      transition={{ duration: 0.16, ease: LUXURY_EASE }}
-    >
-      {children}
-    </MotionConfig>
+    <LazyMotion features={domAnimation}>
+      <MotionConfig
+        reducedMotion="user"
+        transition={{ duration: 0.16, ease: LUXURY_EASE }}
+      >
+        {children}
+      </MotionConfig>
+    </LazyMotion>
   );
 }
 
@@ -27,7 +29,7 @@ export function MotionTabStage({
   children: React.ReactNode;
 }) {
   return (
-    <motion.div
+    <m.div
       key={tabKey}
       className="min-h-[68vh] [overflow-anchor:none]"
       initial={{ opacity: 0.92 }}
@@ -35,7 +37,7 @@ export function MotionTabStage({
       transition={{ duration: 0.14, ease: LUXURY_EASE }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 

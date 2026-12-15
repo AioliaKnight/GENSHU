@@ -68,7 +68,7 @@ flowchart TB
 | `src/lib/mcp/` | MCP 2026 協議層 | JSON-RPC 2.0 規格宣告與執行器（`/api/mcp`） |
 | `public/` | 品牌套件 + 78 塔羅圖 + Erilaz 字型 + PWA | `brand/`、`tarot/`、`fonts/Erilaz-Regular.woff2`（含 `Erilaz-OFL.txt`）、`sw.js`、`manifest.webmanifest` |
 | `scripts/` | 稽核腳本 + 4 套模組化測試 + Playwright 煙霧實測 | `sync-knowledge-db.mjs`（KB 稽核與週期同步）、`test-engines.mjs` Orchestrator、`tests/01–04`、`smoke-e2e.mjs`（20 路由跨裝置／雙主題實測） |
-| `skills/` | 專案工作流 Skill | `skills/mingli-unified/SKILL.md`（十脈核心規範）、`skills/svg-craft/SKILL.md`（流線 SVG 繪製規範） |
+| `skills/` | 4 套專案工作流 Skill | `mingli-unified`（十脈核心）、`react-nextjs-perf`（Vercel Next/React 效能）、`cis-editorial-design`（CIS v6.0 美學與 A11y）、`svg-craft`（流線 SVG 繪製） |
 | `docs/` | 深度架構、AI 開發圖譜與商業文件 | AI 開發者導覽（`AI_DEVELOPER_GUIDE.md`）、完整商業藍圖與募資計畫（`BUSINESS_BLUEPRINT.md`）、計算玄學架構、現代玄學數學理論、全平台登入／金流／App 演進規劃 |
 
 ### 嚴格單向依賴規則（Test #66 零違規守衛）

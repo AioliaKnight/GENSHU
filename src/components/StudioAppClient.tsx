@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { startTransition, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
@@ -657,7 +657,9 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
   };
 
   const handleNavigate = (tab: TabKey, options?: { replaceHistory?: boolean }) => {
-    setActiveTab(tab);
+    startTransition(() => {
+      setActiveTab(tab);
+    });
     writeStorage(STORAGE_KEYS.ACTIVE_TAB, tab);
     if (typeof window !== "undefined") {
       const target = getPathForTab(tab);
@@ -693,7 +695,9 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
       const normalized: TabKey =
         resolveTabFromLocation(window.location.pathname, window.location.search) ?? "overview";
       if (DESKTOP_TABS.some((t) => t.key === normalized)) {
-        setActiveTab(normalized);
+        startTransition(() => {
+          setActiveTab(normalized);
+        });
         writeStorage(STORAGE_KEYS.ACTIVE_TAB, normalized);
         const routeMeta = getStudioRouteByTab(normalized);
         document.title = normalized === "overview" ? routeMeta.title : `${routeMeta.title}｜${SITE_BRAND}`;
@@ -1072,7 +1076,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
             </aside>
 
             {/* Main Reading & Analysis Column */}
-            <main className="min-w-0 space-y-3.5 sm:space-y-5">
+            <main id="main-content" className="min-w-0 space-y-3.5 sm:space-y-5">
               {/* Bespoke Mobile/Tablet Archival Identity Ribbon */}
               <div className="lg:hidden w-full mobile-dossier-ribbon rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2 no-print">
                 <button
