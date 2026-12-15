@@ -1,0 +1,56 @@
+# GENSHU · 天機玄樞 — 專案文件總索引（Documentation Hub）
+
+> 本頁為全倉文件導覽中樞，明確劃分每份文件的**閱讀對象**、**單一職責**與**權威數據來源**，避免 AI 代理或工程師在不同文件間產生認知歧義。
+
+---
+
+## 1. 單一事實來源（Single Source of Truth）
+
+| 資訊類型 | 唯一權威來源 | 說明 |
+| :--- | :--- | :--- |
+| **典籍模組數、總容量、條目稽核與開源 Repo 目錄** | [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts)<br>[`src/lib/data/githubResearchCatalog.generated.ts`](../src/lib/data/githubResearchCatalog.generated.ts) | 由 `npm run kb:sync` / `npm run kb:audit` 自動生成與稽核，禁止手改 |
+| **回歸測試與架構守衛總數** | `npm run verify`（[`scripts/test-engines.mjs`](../scripts/test-engines.mjs)） | 即時執行四套模組化回歸與守衛測試 + TypeScript 嚴格檢查 |
+| **實機瀏覽器與雙主題渲染驗證** | `npm run test:e2e`（[`scripts/smoke-e2e.mjs`](../scripts/smoke-e2e.mjs)） | Playwright 實測 20 條正式路由 × Desktop/Mobile × Yang/Yin |
+| **正式路由與 SEO Metadata 定義** | [`src/lib/seoRoutes.ts`](../src/lib/seoRoutes.ts) | 定義 `/` 與 19 個 `/[module]` 靜態路由與 JSON-LD |
+| **品牌色彩、字型與商品分級權益** | [`src/lib/palette.ts`](../src/lib/palette.ts) · [`src/lib/brand.ts`](../src/lib/brand.ts) · [`src/lib/entitlements.ts`](../src/lib/entitlements.ts) | CIS v6.0 程式端權威實作 |
+
+---
+
+## 2. 按對象分類之全倉文件地圖
+
+### A. AI 代理與工程師必讀（Engineering & AI Onboarding）
+
+| 文件 | 職責與何時閱讀 |
+| :--- | :--- |
+| [`AGENTS.md`](../AGENTS.md) | **AI 代理最高契約**：不可違反的工程不變量、CIS v6.0 規則、變更路由對照表與歷史踩坑速查 |
+| [`docs/AI_DEVELOPER_GUIDE.md`](./AI_DEVELOPER_GUIDE.md) | **完整程式碼圖譜與操作手冊**：5 層單向依賴、6 層 19 頁「UI ↔ Engine ↔ DB」對照矩陣、模組化 `types/` 與拆檔目錄、10 支 API 契約、Playbooks |
+| [`ARCHITECTURE.md`](../ARCHITECTURE.md) | **系統與商業生態架構白皮書**：Mermaid 高階架構圖、目錄清單、CI/CD 閘門與里程碑演進 |
+| [`CONTRIBUTING.md`](../CONTRIBUTING.md) | **協作與提交流程規範**：環境需求、必跑閘門、Conventional Commits、前端效能與雙主題規範 |
+| [`CHANGELOG.md`](../CHANGELOG.md) | **版本變更歷史**：按版本遞減記錄各階段重大功能、演算法升級與修復 |
+| [`skills/mingli-unified/SKILL.md`](../skills/mingli-unified/SKILL.md) | **十脈推演領域 Skill**：確定性排盤原則、塔羅四層無衝突流派、MCP 與 API 操作規約 |
+| [`skills/svg-craft/SKILL.md`](../skills/svg-craft/SKILL.md) | **有機向量與古碑 SVG Skill**：盧恩字型提取、`perfect-freehand` 雕刻輪廓與濾鏡規範 |
+
+### B. 計算玄學與數學理論規格（Computational Metaphysics R&D）
+
+| 文件 | 職責與何時閱讀 |
+| :--- | :--- |
+| [`docs/COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md`](./COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md) | **計算命理 × 現代心理學系統架構規格（Living-Chart / NS-CM）**：貝氏活盤、IRT/CAT、Cosinor 節律、SCM 因果反駁、NS-CM v5–v10 與 Zero-Emoji 規範 |
+| [`docs/MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md`](./MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md) | **高維進化數學理論與演算法推導**：五行氣機微分方程、十神耦合張力、Kuramoto 相位觸發、超圖平衡與 CRPS+KOH 數學推導 |
+
+### C. 品牌識別、商業化與全平台落地（Brand, Business & Scale）
+
+| 文件 | 職責與何時閱讀 |
+| :--- | :--- |
+| [`BRAND_CIS.md`](../BRAND_CIS.md) | **CIS v6.0 品牌識別與美學憲章**：MI/BI/VI/EI 規範、汝窯天青與宣紙松煙色票、宋五窯五行色、書腰聯名規範 |
+| [`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md) | **全平台帳號、金流、雙系統 App 與台灣營運落地規劃**：Supabase Auth Schema/RLS、藍新/綠界/Paddle/RevenueCat 匯流與台灣稅務主體評估 |
+| [`docs/BUSINESS_BLUEPRINT.md`](./BUSINESS_BLUEPRINT.md) | **完整商業藍圖與募資計畫書**：TAM/SAM/SOM、競品護城河、五級變現階梯、三年財測與 90 天募資衝刺計畫 |
+| [`docs/PITCH_DECK_SCRIPT.md`](./PITCH_DECK_SCRIPT.md) | **12 頁投資人募資簡報講稿與 Q&A 防線**：搭配 [`public/pitch/index.html`](../public/pitch/index.html) 使用 |
+| [`README.md`](../README.md) | **專案對外首頁總覽**：快速產品導覽、6 層 19 頁一覽、本機安裝與 Vercel 部署說明 |
+
+---
+
+## 3. 文件維護守則（Zero Doc-Drift Policy）
+
+1. **避免跨檔重複寫死動態數字**：工程契約類文件（`AGENTS.md`、`README.md`、`ARCHITECTURE.md`、`CONTRIBUTING.md`、`AI_DEVELOPER_GUIDE.md`）統一指向 `kbManifest.generated.ts` 與 `npm run verify`，由 **Test #70** 自動攔截過時寫死計數。
+2. **商業與簡報文件同步更新**：凡重大里程碑升級，需同步對齊 `BUSINESS_BLUEPRINT.md`、`PITCH_DECK_SCRIPT.md` 與 `public/pitch/index.html` 的對外數據口徑。
+3. **修改前先看測試守衛**：`BRAND_CIS.md` 與 `COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md` 受自動化測試檢核關鍵專有名詞（見 `scripts/tests/02-living-chart.mjs` 與 `scripts/tests/04-editorial-guards.mjs`），修改後務必跑 `npm run verify`。

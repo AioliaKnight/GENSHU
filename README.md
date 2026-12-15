@@ -5,7 +5,7 @@
 
 > **品牌核心宗旨**：命理不是宿命論的劇本，而是一本結合**天文曆法科學**與**千年古典實證**的「人類出廠使用說明書」。**GENSHU · 天機玄樞**將東方五脈與西方五脈置於同一套確定性運算座標中——透過比較東西方體系的**共通之處（原廠核心天賦）**與**矛盾張力（內在成長與心靈修煉題）**，兼顧大眾自我探索、命理百科教育與專業命理師實務價值。
 
-> **文件與規範中心**：[品牌識別系統 (`BRAND_CIS.md`)](./BRAND_CIS.md) ｜ [完整商業藍圖 (`docs/BUSINESS_BLUEPRINT.md`)](./docs/BUSINESS_BLUEPRINT.md) ｜ [12 頁募資簡報與講稿 (`docs/PITCH_DECK_SCRIPT.md`)](./docs/PITCH_DECK_SCRIPT.md) ｜ [系統與商業架構白皮書 (`ARCHITECTURE.md`)](./ARCHITECTURE.md) ｜ [全平台登入・金流・App 演進規劃 (`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md) ｜ [工程協作規範 (`CONTRIBUTING.md`)](./CONTRIBUTING.md) ｜ [AI 代理契約 (`AGENTS.md`)](./AGENTS.md) ｜ [AI 開發者全庫導覽 (`docs/AI_DEVELOPER_GUIDE.md`)](./docs/AI_DEVELOPER_GUIDE.md) ｜ [版本更新日誌 (`CHANGELOG.md`)](./CHANGELOG.md) ｜ [環境變數範本 (`.env.example`)](./.env.example) ｜ [核心 Skill (`SKILL.md`)](./skills/mingli-unified/SKILL.md)
+> **文件與規範中心**：[全倉文件總索引 (`docs/README.md`)](./docs/README.md) ｜ [AI 代理契約 (`AGENTS.md`)](./AGENTS.md) ｜ [AI 開發者全庫導覽 (`docs/AI_DEVELOPER_GUIDE.md`)](./docs/AI_DEVELOPER_GUIDE.md) ｜ [系統架構白皮書 (`ARCHITECTURE.md`)](./ARCHITECTURE.md) ｜ [品牌識別憲章 (`BRAND_CIS.md`)](./BRAND_CIS.md) ｜ [商業藍圖 (`docs/BUSINESS_BLUEPRINT.md`)](./docs/BUSINESS_BLUEPRINT.md) ｜ [12 頁募資簡報講稿 (`docs/PITCH_DECK_SCRIPT.md`)](./docs/PITCH_DECK_SCRIPT.md) ｜ [全平台演進規劃 (`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md) ｜ [協作規範 (`CONTRIBUTING.md`)](./CONTRIBUTING.md) ｜ [更新日誌 (`CHANGELOG.md`)](./CHANGELOG.md)
 
 ---
 

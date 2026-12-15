@@ -1,23 +1,27 @@
 # GENSHU · 天機玄樞｜全平台架構演進、帳號登入、金流訂閱與台灣營運規劃書
 
-> **文件狀態**：規劃基準版（對應專案 `v7.7` 基準：`f71fa26`）  
-> **適用範圍**：Web（Next.js App Router PWA）＋ 未來雙系統 App（iOS / Android）之帳號體系、跨平台訂閱制、金流架構、前端重構與台灣營運主體決策參考。
+> **文件狀態**：規劃基準版（已同步至專案 `v9.65` 基準）  
+> **適用範圍**：Web（Next.js App Router PWA）＋ 未來雙系統 App（iOS / Android）之帳號體系、跨平台訂閱制、金流架構、前端演進與台灣營運主體決策參考。  
+> **文件導覽**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [AI 開發者圖譜 (`AI_DEVELOPER_GUIDE.md`)](./AI_DEVELOPER_GUIDE.md) ｜ [商業藍圖 (`BUSINESS_BLUEPRINT.md`)](./BUSINESS_BLUEPRINT.md)
 
-## 1. 現行系統基準（v7.7）與待解瓶頸
+## 1. 現行系統基準（v9.65）與待解瓶頸
 
-截至 `v7.7`，專案已完成以下關鍵地基：
+截至 `v9.65`，專案已完成以下關鍵地基：
 
-- **零外部 AI 依賴的確定性架構**：全站 190 個 TypeScript/TSX 檔案（約 10.7 萬行），已完全移除天機顧問（`/api/consult`、`MasterConsultantModal`）與外部 LLM（`OPENAI_*`）串接；全站所有 `fetch()` 僅呼叫內部 `/api/*`，達成毫秒級確定性運算與零 Token 成本。
-- **多路由靜態 SEO 架構**：19 個核心模組全面升級為靜態預渲染（SSG）獨立路徑（`/`、`/bazi`、`/ziwei`、`/iching`、`/tarot`、`/kabbalah`、`/natal`、`/humandesign`、`/runes`、`/liuyao`、`/kline`、`/timing`、`/compat`、`/tools`、`/crystal`、`/bindrune`、`/naming`、`/cross`、`/personal`），具備獨立 Metadata、Canonical、JSON-LD（`WebPage` + `BreadcrumbList`）與舊版 `/?tab=` 自動升級相容。
-- **API 層統一安全防護（`src/lib/apiGuard.ts`）**：8 支 API 路由全面接上 IP 滑動視窗限流（`429` + `Retry-After`）、Payload 容量上限（`413`）、安全 JSON 解析（`400`）、統一 `validateBirthInput` 與錯誤遮蔽；`/api/mcp` 支援選用 `MCP_API_KEY` Bearer 認證。
-- **高純度核心資產**：`src/lib/engines/`（33 支引擎）與 `src/lib/data/`（47 座古典原典庫）皆為純 TypeScript、零瀏覽器 DOM 依賴，未來可直接抽離為跨平台共用核心；`npm run verify` 通過 47/47 回歸測試。
+- **零外部 AI 依賴的確定性架構**：全站已完全移除天機顧問（`/api/consult`、`MasterConsultantModal`）與外部 LLM（`OPENAI_*`）串接；全站所有 `fetch()` 僅呼叫內部 `/api/*`，達成毫秒級確定性運算與零 Token 成本。
+- **多路由靜態 SEO 架構**：6 層 × 19 個核心模組（含 `/` 共 20 條正式路由、53 條靜態/SSG 預渲染頁面）具備獨立 Metadata、Canonical、動態 OG 圖、JSON-LD（`WebPage` + `BreadcrumbList`）與舊版 `/?tab=` 自動升級相容。
+- **API 層統一安全防護（`src/lib/apiGuard.ts`）**：10 支 API 路由全面接上 IP 滑動視窗限流（`429` + `Retry-After`）、Payload 容量上限（`413`）、安全 JSON 解析（`400`）、統一 `validateBirthInput` 與錯誤遮蔽；`/api/mcp` 支援選用 `MCP_API_KEY` Bearer 認證，另提供 `/api/mcp-export` 結構化匯出。
+- **高純度核心資產與已完成之模組化瘦身（v9.65）**：
+  - `src/lib/engines/`（57 支確定性引擎）與 `src/lib/data/`（55 座古典原典與實戰敘事庫，即時統計見 `kbManifest.generated.ts`）皆為純 TypeScript、零瀏覽器 DOM 依賴（Test #66 強制零跨層違規），可直接抽離為跨平台共用核心。
+  - `src/lib/types.ts` 已拆分為 5 個領域模組（`src/lib/types/{core,eastern,western,tarotRunes,synthesis}.ts` + Barrel）；五大 2,000+ 行前端巨型面板（`TarotPanel`、`FengShuiLuopan`、`BaziPanel`、`GlossaryModal`、`BirthProfileForm`）已拆解為 20 個高內聚子元件。
+  - 已建立 `npm run verify`（4 套模組化回歸／邊界／文件守衛測試 + `tsc --noEmit`）與 `npm run test:e2e`（Playwright 20 路由 × Desktop/Mobile × Yang/Yin 實機瀏覽器煙霧測試）。
 
-### 邁向正式商業化與雙系統 App 的四大待解瓶頸
+### 邁向正式商業化與雙系統 App 的剩餘待解瓶頸
 
 1. **狀態與權益全留本機**：命盤檔案、占卜日誌與方案狀態目前僅存於瀏覽器 `IndexedDB / localStorage`（`vaultDB.ts` / `storage.ts`），無法跨裝置漫遊，也無法承接真實付費權限。
 2. **單實例記憶體限流與快取**：`apiGuard` 限流與 `analysisCache` 快取目前存在單一 Node.js 實例記憶體中；未來多實例高併發時需視流量導入分散式儲存（如 Upstash Redis）。
-3. **巨型互動面板過胖**：前 10 大單檔多落於 1,900–3,100 行（如 `TarotPanel.tsx` 3,108 行、`FengShuiLuopan.tsx` 2,909 行、`GlossaryModal.tsx` 2,207 行、`BaziPanel.tsx` 2,183 行、`ZiWeiGrid.tsx` 1,956 行、`BirthProfileForm.tsx` 1,953 行），影響行動端重繪效能與長期維護速度。
-4. **工具鏈小缺口**：`package.json` 內 `@types/three` 誤列於 `dependencies`（應移至 `devDependencies`）、尚缺 `eslint` 與瀏覽器層級 Playwright 核心路徑冒煙測試。
+3. **其餘次大型面板持續模組化**：`IchingBaguaStudioPage.tsx`（~2,170 行）與 `ZiWeiGrid.tsx`（~1,960 行）可比照 `v9.65` 模式按需持續拆瘦，以進一步優化行動端重繪效能。
+4. **工具鏈收尾項目**：`package.json` 內 `@types/three` 仍列於 `dependencies`（可移至 `devDependencies`），並可視團隊規模補齊 `eslint` 靜態規則與深度互動流程 E2E 腳本。
 
 ## 2. 四階段全平台架構演進藍圖
 
@@ -43,18 +47,23 @@
   - 所有金流通知一律經由後端驗證簽章、寫入冪等紀錄表 `billing_events` 後，再單向更新 `user_entitlements`。前端結帳成功頁僅負責輪詢狀態，不直接觸發解鎖。
 - **產品數據與錯誤監控**：接入隱私友善分析（PostHog / Plausible / Vercel Analytics）與 Sentry，追蹤各命理模組停留度與升級提示點擊率。
 
-### Phase 3｜前端瘦身、工程品質與跨平台核心抽離
+### Phase 3｜前端瘦身、工程品質與跨平台核心抽離（核心項目已於 v9.65 完成）
 
-- **巨型元件模組化**：將 `TarotPanel`、`FengShuiLuopan`、`BaziPanel`、`ZiWeiGrid`、`BirthProfileForm` 依「狀態 Hook／純展示子卡／彈窗」拆檔；`src/lib/types.ts`（1,863 行）按領域拆為 `src/lib/types/{bazi,ziwei,tarot,iching,common}.ts`。
+- **巨型元件與型別模組化（主要項目已完成）**：
+  - [x] `src/lib/types.ts` 已按領域拆分為 `src/lib/types/{core,eastern,western,tarotRunes,synthesis}.ts` + Barrel。
+  - [x] `TarotPanel`、`FengShuiLuopan`、`BaziPanel`、`GlossaryModal`、`BirthProfileForm` 已拆解為 20 個高內聚子模組。
+  - [ ] 視效能需求持續拆分 `IchingBaguaStudioPage.tsx` 與 `ZiWeiGrid.tsx`。
 - **前端體積優化**：全站 `framer-motion` 改用 `<LazyMotion features={domAnimation}>` ＋ `m` 元件縮減動畫執行時體積；確認 `KabbalahTree3DCanvas.tsx` 僅在切入 3D 模式時才動態載入 `three`。
-- **工程品質補齊**：將 `@types/three` 移至 `devDependencies`，安裝配置 `eslint`，補齊 10–15 支 Playwright 核心路徑 E2E 測試（排盤、切換標準路由、術語彈窗、梅花起卦、典籍檢索）。
-- **核心套件邊界整理**：將 `src/lib/engines/`、`src/lib/data/`、`src/lib/entitlements.ts` 保持零 DOM / 零 Next.js 依賴，必要時轉型 Monorepo（`packages/core`）供 Web 與行動端共用。
+- **工程品質補齊**：
+  - [x] 已建立 `npm run test:e2e`（Playwright 20 路由 × Desktop/Mobile × Yang/Yin 煙霧實測，47 項檢查全綠）。
+  - [ ] 將 `@types/three` 移至 `devDependencies`、導入 `eslint`，並擴充深度互動流程 E2E（排盤送出、術語搜尋、梅花起卦）。
+- **核心套件邊界整理**：將 `src/lib/engines/`、`src/lib/data/`、`src/lib/entitlements.ts` 保持零 DOM / 零 Next.js 依賴（Test #66 強制執行），必要時轉型 Monorepo（`packages/core`）供 Web 與行動端共用。
 
 ### Phase 4｜雙系統 App（iOS / Android）與原生 IAP 匯流
 
 - **技術路線選擇**：
   - **快速上架方案（Capacitor 混合架構）**：複用現有 Next.js 介面，搭配原生外掛串接 `@revenuecat/purchases-capacitor`、Sign in with Apple、原生推播與觸覺回饋。為符合 Apple 審核條款 4.2（拒絕純網頁套殼），上架前須加入「每日節氣／流日推播提醒」、「桌面今日吉時小工具（Widget）」等原生體驗。
-  - **中長期原生方案（Expo / React Native）**：直接引用 `packages/core`（十脈演算法與 47 座原典庫零重寫），以原生元件重製介面與手勢體驗。
+  - **中長期原生方案（Expo / React Native）**：直接引用 `packages/core`（十脈演算法與 55 座原典及實戰敘事庫零重寫），以原生元件重製介面與手勢體驗。
 - **跨平台訂閱匯流（RevenueCat）**：
   - iOS（Apple IAP / StoreKit 2）與 Android（Google Play Billing）統一交由 **RevenueCat** 託管收據驗簽、續訂寬限期、退款與恢復購買。
   - 設定 RevenueCat Webhook 呼叫 `/api/webhooks/revenuecat`，寫入與 Web 金流**同一張 `user_entitlements` 表**，達成 Web / iOS / Android 三端權限即時同步。

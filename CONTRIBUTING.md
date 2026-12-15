@@ -1,6 +1,6 @@
 # CONTRIBUTING.md — 開發與工程協作規範
 
-感謝參與 **天機玄樞 · MingLi Studio** 的開發與維護。為維持十脈推演精準度、古風視覺一致性與穩定部署品質，請遵循以下工程規範。
+感謝參與 **GENSHU · 天機玄樞**（repo `mingli-studio`）的開發與維護。為維持十脈推演精準度、CIS v6.0 視覺一致性與穩定部署品質，請遵循以下工程規範（完整文件導覽見 [`docs/README.md`](./docs/README.md)）。
 
 ## 1. 開發環境需求
 - **Node.js**：`>= 22.0.0`（必要，用於 `scripts/test-engines.mjs` 原生 TypeScript 剝離執行與 Tailwind v4 Oxide 編譯）。

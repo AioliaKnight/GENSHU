@@ -1,6 +1,7 @@
 # 現代計算命理學：高維進化數學理論與演算法推導
 
-> **核心公理（Metaphysics-First Axiom）**：本理論體系以傳統東方命理學之陰陽消長、五行生剋制化、十神體用、四層用神與紫微十二宮飛星作為**主要潛在狀態空間（Primary Latent State Space）**；現代統計推論、心理計量與端側生理感測則作為**後天觀測算子（Observation Sensors）**與**可證偽驗證器（Falsifiable Validators）**。
+> **核心公理（Metaphysics-First Axiom）**：本理論體系以傳統東方命理學之陰陽消長、五行生剋制化、十神體用、四層用神與紫微十二宮飛星作為**主要潛在狀態空間（Primary Latent State Space）**；現代統計推論、心理計量與端側生理感測則作為**後天觀測算子（Observation Sensors）**與**可證偽驗證器（Falsifiable Validators）**。  
+> **關聯文件**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [計算命理架構規格 (`COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md`)](./COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md) ｜ [系統架構白皮書 (`ARCHITECTURE.md`)](../ARCHITECTURE.md)
 
 ## 第一章 總體狀態空間與時空耦合動態場論（維度躍遷一）
 

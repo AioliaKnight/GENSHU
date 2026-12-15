@@ -1,8 +1,9 @@
 # 下一代計算命理 × 現代心理學架構與數學規格書（v2.0）
 
-> **版本**：v2.0.0（完整落地於 `mingli-studio` v8.3）  
+> **版本**：v2.0.0（持續演進至 NS-CM v10 / 活盤 v2.0）  
 > **定位**：GENSHU · 天機玄樞 — 計算命理、自適應心理計量與結構因果決策引擎  
-> **核心原則**：去外部 LLM 幻覺、純 TypeScript 確定性數學運算、Local-First 零知識隱私準備、非臨床自我覺察邊界
+> **核心原則**：去外部 LLM 幻覺、純 TypeScript 確定性數學運算、Local-First 零知識隱私準備、非臨床自我覺察邊界  
+> **關聯文件**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [高維進化數學理論 (`MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md`)](./MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md) ｜ [AI 開發者圖譜 (`AI_DEVELOPER_GUIDE.md`)](./AI_DEVELOPER_GUIDE.md)
 
 ---
 

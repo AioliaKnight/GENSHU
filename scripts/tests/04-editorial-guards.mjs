@@ -602,18 +602,24 @@ export async function run(ctx) {
       assert.doesNotThrow(() => new Function(scriptBody), `${constName} in layout.tsx must be valid JS syntax`);
     }
 
-    // 4. Prevent stale legacy count drift in AI/developer contract docs
-    const staleDocCountRe = /\b(54 DBs|48 engines|69 tests|69\/69|83\/83|52-route|52 條建置路由|52 建置路由)\b/;
+    // 4. Prevent stale legacy count drift in AI/developer contract docs & ensure docs/README.md hub exists
+    assert.ok(fs.existsSync(path.join(process.cwd(), "docs/README.md")), "docs/README.md master documentation hub must exist");
+    const staleDocCountRe = /\b(54 DBs|48 engines|69 tests|69\/69|83\/83|52-route|52 條建置路由|52 建置路由|35\/35|16\/16)\b/;
     for (const docFile of [
       "AGENTS.md",
       "README.md",
       "ARCHITECTURE.md",
       "CONTRIBUTING.md",
+      "docs/README.md",
       "docs/AI_DEVELOPER_GUIDE.md",
+      "skills/mingli-unified/SKILL.md",
+      ".github/pull_request_template.md",
     ]) {
       const docSrc = fs.readFileSync(path.join(process.cwd(), docFile), "utf8");
       const match = docSrc.match(staleDocCountRe);
       assert.equal(match, null, `${docFile} contains stale hardcoded count (${match?.[0]}); defer to kbManifest.generated.ts / npm run verify`);
     }
+    const skillSrc = fs.readFileSync(path.join(process.cwd(), "skills/mingli-unified/SKILL.md"), "utf8");
+    assert.equal(skillSrc.includes("POST /api/consult"), false, "skills/mingli-unified/SKILL.md must not list sunset POST /api/consult endpoint");
   });
 }
