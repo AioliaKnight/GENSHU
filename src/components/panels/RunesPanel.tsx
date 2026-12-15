@@ -12,6 +12,7 @@ import type {
   RuneSpreadResult,
 } from "@/lib/types";
 import {
+  buildChiseledRunePaths,
   castRunes,
   decodeRunesToLatin,
   ELDER_FUTHARK_24,
@@ -90,6 +91,12 @@ function CarvedRuneStone({
       : "w-[86px] h-[116px]";
 
   const strokeColor = isReversed ? "#d97757" : "#cfc5a8";
+  const highlightColor = isReversed ? "#f2ad93" : "#efe6cf";
+  const baseWidth = size === "sm" ? 3.5 : size === "lg" ? 3.1 : 3.2;
+  const chiseledPaths = useMemo(
+    () => buildChiseledRunePaths(rune.svgPaths, baseWidth),
+    [rune.svgPaths, baseWidth],
+  );
 
   return (
     <div
@@ -118,18 +125,30 @@ function CarvedRuneStone({
         aria-label={`${rune.nameEn} ${rune.nameZh}`}
       >
         <defs>
-          <filter id={`rune-glow-${rune.id}-${filterUid}`} x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="1" stdDeviation="1.2" floodColor="#000000" floodOpacity="0.85" />
+          <filter
+            id={`rune-glow-${rune.id}-${filterUid}`}
+            filterUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="60"
+            height="90"
+          >
+            <feDropShadow dx="0" dy="1" stdDeviation="1.15" floodColor="#000000" floodOpacity="0.88" />
           </filter>
         </defs>
+        <g filter={`url(#rune-glow-${rune.id}-${filterUid})`}>
+          {chiseledPaths.map((d, idx) => (
+            <path key={idx} d={d} fill={strokeColor} />
+          ))}
+        </g>
         <g
           fill="none"
-          stroke={strokeColor}
-          strokeWidth={size === "sm" ? 3.5 : size === "lg" ? 3.1 : 3.2}
+          stroke={highlightColor}
+          strokeWidth={0.55}
           strokeLinecap="butt"
           strokeLinejoin="miter"
-          strokeMiterlimit={2.4}
-          filter={`url(#rune-glow-${rune.id}-${filterUid})`}
+          strokeMiterlimit={2.2}
+          opacity={0.42}
         >
           {rune.svgPaths.map((d, idx) => (
             <path key={idx} d={d} />

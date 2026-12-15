@@ -1540,7 +1540,7 @@ export function buildBindruneSvgString(options: {
     <pattern id="bindrunePaperGrain" width="140" height="140" patternUnits="userSpaceOnUse">
       <rect width="140" height="140" filter="url(#bindrunePaperFilter)" />
     </pattern>
-    <filter id="bindruneGlow" x="-25%" y="-25%" width="150%" height="150%">
+    <filter id="bindruneGlow" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="600">
       <feGaussianBlur stdDeviation="3.4" result="blur" />
       <feMerge>
         <feMergeNode in="blur" />
@@ -1548,7 +1548,7 @@ export function buildBindruneSvgString(options: {
       </feMerge>
     </filter>
     <!-- Physical Metallic / Lacquer Embossed Relief Shader (Dark Surfaces) -->
-    <filter id="bindruneEmbossDark" x="-22%" y="-22%" width="144%" height="144%">
+    <filter id="bindruneEmbossDark" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="600">
       <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="blurAlpha" />
       <feSpecularLighting in="blurAlpha" surfaceScale="2.6" specularConstant="0.85" specularExponent="22" lighting-color="#fff4d6" result="specOut">
         <fePointLight x="180" y="120" z="190" />
@@ -1562,11 +1562,11 @@ export function buildBindruneSvgString(options: {
       </feMerge>
     </filter>
     <!-- Physical Tactile Relief Shader (Light Porcelain / Parchment Surfaces) -->
-    <filter id="bindruneEmbossLight" x="-16%" y="-16%" width="132%" height="132%">
+    <filter id="bindruneEmbossLight" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="600">
       <feDropShadow dx="0.8" dy="1.4" stdDeviation="1.1" flood-color="#2a1f16" flood-opacity="0.22" />
     </filter>
     <!-- Chiseled Intaglio Engraved Shader (Dark Obsidian / Lacquer) -->
-    <filter id="bindruneEngraveDark" x="-18%" y="-18%" width="136%" height="136%">
+    <filter id="bindruneEngraveDark" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="600">
       <feOffset dx="-0.9" dy="-0.9" in="SourceAlpha" result="topOff" />
       <feFlood flood-color="#000000" flood-opacity="0.72" result="darkFlood" />
       <feComposite in="darkFlood" in2="topOff" operator="in" result="darkEdge" />
@@ -1580,7 +1580,7 @@ export function buildBindruneSvgString(options: {
       </feMerge>
     </filter>
     <!-- Chiseled Intaglio Engraved Shader (Light Stone / Celadon) -->
-    <filter id="bindruneEngraveLight" x="-18%" y="-18%" width="136%" height="136%">
+    <filter id="bindruneEngraveLight" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="600">
       <feOffset dx="1.0" dy="1.1" in="SourceAlpha" result="botOff" />
       <feFlood flood-color="#ffffff" flood-opacity="0.68" result="lightFlood" />
       <feComposite in="lightFlood" in2="botOff" operator="in" result="lightEdge" />
@@ -1594,7 +1594,7 @@ export function buildBindruneSvgString(options: {
       </feMerge>
     </filter>
     <!-- Layered Luminous Astral Aura Shader -->
-    <filter id="bindruneAstralGlow" x="-30%" y="-30%" width="160%" height="160%">
+    <filter id="bindruneAstralGlow" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="600">
       <feGaussianBlur stdDeviation="5.2" result="outerGlow" />
       <feGaussianBlur stdDeviation="1.6" result="innerGlow" />
       <feMerge>

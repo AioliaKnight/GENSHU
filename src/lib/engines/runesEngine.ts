@@ -614,3 +614,175 @@ export function transliterateToRunes(
     matchedRunes,
   };
 }
+
+/**
+ * Epigraphic Chiseled-Stone Polygon Builder for Elder Futhark Runes (viewBox 0 0 60 90)
+ *
+ * Converts centerline `svgPaths` into authentic carved-stone filled contours with:
+ * - Authoritative vertical main staves (1.06x weight) with subtle Nordic chisel-wedge terminals
+ * - Crisper diagonal branches/twigs (0.82x weight) so interior counters stay sharp & open
+ * - Clean vertex joint fills at every bend so acute corners never gap or notch
+ * - Guaranteed non-zero 2D bounding boxes (fixes pure-vertical Isa U+16C1 SVG filter clipping)
+ */
+export function buildChiseledRunePaths(svgPaths: string[], baseWidth = 3.2): string[] {
+  type Seg = { x1: number; y1: number; x2: number; y2: number };
+  const segs: Seg[] = [];
+
+  for (const d of svgPaths) {
+    const tokens = d
+      .replace(/([MLZ])/gi, " $1 ")
+      .trim()
+      .split(/[\s,]+/)
+      .filter(Boolean);
+    let i = 0;
+    let cmd = "";
+    let startX = 0;
+    let startY = 0;
+    let curX = 0;
+    let curY = 0;
+    while (i < tokens.length) {
+      const tk = tokens[i];
+      if (tk === "M" || tk === "L" || tk === "Z") {
+        cmd = tk;
+        i += 1;
+        if (cmd === "Z" && (Math.hypot(curX - startX, curY - startY) > 0.25)) {
+          segs.push({ x1: curX, y1: curY, x2: startX, y2: startY });
+          curX = startX;
+          curY = startY;
+        }
+        continue;
+      }
+      if ((cmd === "M" || cmd === "L") && i + 1 < tokens.length) {
+        const nx = Number(tokens[i]);
+        const ny = Number(tokens[i + 1]);
+        if (Number.isFinite(nx) && Number.isFinite(ny)) {
+          if (cmd === "M") {
+            startX = nx;
+            startY = ny;
+            curX = nx;
+            curY = ny;
+            cmd = "L";
+          } else {
+            if (Math.hypot(nx - curX, ny - curY) > 0.25) {
+              segs.push({ x1: curX, y1: curY, x2: nx, y2: ny });
+            }
+            curX = nx;
+            curY = ny;
+          }
+        }
+        i += 2;
+      } else {
+        i += 1;
+      }
+    }
+  }
+
+  const ptKey = (x: number, y: number) => `${Math.round(x * 2)},${Math.round(y * 2)}`;
+  const degree = new Map<string, number>();
+  for (const s of segs) {
+    const k1 = ptKey(s.x1, s.y1);
+    const k2 = ptKey(s.x2, s.y2);
+    degree.set(k1, (degree.get(k1) || 0) + 1);
+    degree.set(k2, (degree.get(k2) || 0) + 1);
+  }
+
+  const touchesOtherSegment = (px: number, py: number, selfIdx: number): boolean => {
+    for (let j = 0; j < segs.length; j++) {
+      if (j === selfIdx) continue;
+      const s = segs[j];
+      const dx = s.x2 - s.x1;
+      const dy = s.y2 - s.y1;
+      const lenSq = dx * dx + dy * dy;
+      if (lenSq < 0.1) continue;
+      const t = Math.max(0, Math.min(1, ((px - s.x1) * dx + (py - s.y1) * dy) / lenSq));
+      const projX = s.x1 + t * dx;
+      const projY = s.y1 + t * dy;
+      if (Math.hypot(px - projX, py - projY) <= 1.2) return true;
+    }
+    return false;
+  };
+
+  const out: string[] = [];
+  const joinedCorners = new Map<string, { x: number; y: number; r: number }>();
+
+  segs.forEach((s, idx) => {
+    const dx = s.x2 - s.x1;
+    const dy = s.y2 - s.y1;
+    const len = Math.hypot(dx, dy);
+    if (len < 0.5) return;
+    const ux = dx / len;
+    const uy = dy / len;
+    const nx = -uy;
+    const ny = ux;
+
+    const isVerticalStave = Math.abs(dx) <= 1.2 && Math.abs(dy) >= 24;
+    const startConnected = (degree.get(ptKey(s.x1, s.y1)) || 0) >= 2 || touchesOtherSegment(s.x1, s.y1, idx);
+    const endConnected = (degree.get(ptKey(s.x2, s.y2)) || 0) >= 2 || touchesOtherSegment(s.x2, s.y2, idx);
+
+    // Epigraphic modulation: bold authoritative staves, crisper diagonal branches
+    const halfMid = isVerticalStave ? baseWidth * 0.52 : baseWidth * 0.41;
+    const halfWaist = isVerticalStave ? baseWidth * 0.48 : baseWidth * 0.39;
+    const halfStart = startConnected
+      ? halfMid
+      : isVerticalStave
+      ? baseWidth * 0.66
+      : baseWidth * 0.46;
+    const halfEnd = endConnected
+      ? halfMid
+      : isVerticalStave
+      ? baseWidth * 0.66
+      : baseWidth * 0.46;
+
+    // Slight oblique chisel cut at free ends (gives authentic carved-stone elegance)
+    const bevelStart = startConnected ? 0 : isVerticalStave ? 0.65 : 0.45;
+    const bevelEnd = endConnected ? 0 : isVerticalStave ? 0.65 : 0.45;
+    const flareDist = Math.min(len * 0.2, isVerticalStave ? 4.8 : 3.4);
+
+    const mx = (s.x1 + s.x2) * 0.5;
+    const my = (s.y1 + s.y2) * 0.5;
+    const sx1 = s.x1 + ux * flareDist;
+    const sy1 = s.y1 + uy * flareDist;
+    const sx2 = s.x2 - ux * flareDist;
+    const sy2 = s.y2 - uy * flareDist;
+
+    const pts: Array<[number, number]> = [
+      [s.x1 - ux * bevelStart + nx * halfStart, s.y1 - uy * bevelStart + ny * halfStart],
+      [sx1 + nx * halfMid, sy1 + ny * halfMid],
+      [mx + nx * halfWaist, my + ny * halfWaist],
+      [sx2 + nx * halfMid, sy2 + ny * halfMid],
+      [s.x2 + ux * bevelEnd + nx * halfEnd, s.y2 + uy * bevelEnd + ny * halfEnd],
+      [s.x2 - ux * bevelEnd - nx * halfEnd, s.y2 - uy * bevelEnd - ny * halfEnd],
+      [sx2 - nx * halfMid, sy2 - ny * halfMid],
+      [mx - nx * halfWaist, my - ny * halfWaist],
+      [sx1 - nx * halfMid, sy1 - ny * halfMid],
+      [s.x1 + ux * bevelStart - nx * halfStart, s.y1 + uy * bevelStart - ny * halfStart],
+    ];
+
+    out.push(
+      `M ${pts.map(([px, py]) => `${px.toFixed(2)} ${py.toFixed(2)}`).join(" L ")} Z`,
+    );
+
+    // Track interior vertices for crisp miter-fill caps
+    if ((degree.get(ptKey(s.x1, s.y1)) || 0) >= 2) {
+      const k = ptKey(s.x1, s.y1);
+      const prev = joinedCorners.get(k);
+      joinedCorners.set(k, { x: s.x1, y: s.y1, r: Math.max(prev?.r || 0, halfMid) });
+    }
+    if ((degree.get(ptKey(s.x2, s.y2)) || 0) >= 2) {
+      const k = ptKey(s.x2, s.y2);
+      const prev = joinedCorners.get(k);
+      joinedCorners.set(k, { x: s.x2, y: s.y2, r: Math.max(prev?.r || 0, halfMid) });
+    }
+  });
+
+  // Add crisp octagon corner caps at bent vertices so acute joins are seamless
+  for (const { x, y, r } of joinedCorners.values()) {
+    const d = r * 0.96;
+    const c = d * 0.707;
+    out.push(
+      `M ${(x + d).toFixed(2)} ${y.toFixed(2)} L ${(x + c).toFixed(2)} ${(y + c).toFixed(2)} L ${x.toFixed(2)} ${(y + d).toFixed(2)} L ${(x - c).toFixed(2)} ${(y + c).toFixed(2)} L ${(x - d).toFixed(2)} ${y.toFixed(2)} L ${(x - c).toFixed(2)} ${(y - c).toFixed(2)} L ${x.toFixed(2)} ${(y - d).toFixed(2)} L ${(x + c).toFixed(2)} ${(y - c).toFixed(2)} Z`,
+    );
+  }
+
+  return out;
+}

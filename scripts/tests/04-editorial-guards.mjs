@@ -462,8 +462,18 @@ export async function run(ctx) {
 
     // Epigraphic SVG & Bindrune geometry invariants (all 24 runes in-bounds + key stroke topology)
     const { ELDER_FUTHARK_24 } = await import("@/lib/data/runesElderFutharkDB");
+    const { buildChiseledRunePaths } = await import("@/lib/engines/runesEngine");
     const { BINDRUNE_RUNE_META } = await import("@/lib/engines/bindruneEngine");
     assert.equal(ELDER_FUTHARK_24.length, 24);
+    assert.ok(
+      runesPanelSrc.includes('filterUnits="userSpaceOnUse"'),
+      "RunesPanel.tsx rune drop-shadow filter must use filterUnits='userSpaceOnUse' so zero-width vertical Isa never clips out",
+    );
+    const bindruneSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/engines/bindruneEngine.ts"), "utf8");
+    assert.ok(
+      bindruneSrc.includes('id="bindruneEmbossDark" filterUnits="userSpaceOnUse"'),
+      "bindruneEngine.ts filters must use filterUnits='userSpaceOnUse' for solo vertical Isa safety",
+    );
     for (const r of ELDER_FUTHARK_24) {
       assert.ok(r.svgPaths.length >= 1, `${r.id} must define svgPaths`);
       const nums = r.svgPaths.join(" ").match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
@@ -472,6 +482,11 @@ export async function run(ctx) {
         assert.ok(nums[i] >= 6 && nums[i] <= 54, `${r.id} x=${nums[i]} out of 60px viewBox safe margin`);
         assert.ok(nums[i + 1] >= 12 && nums[i + 1] <= 78, `${r.id} y=${nums[i + 1]} out of 90px viewBox safe margin`);
       }
+      const chiseled = buildChiseledRunePaths(r.svgPaths, 3.2);
+      assert.ok(chiseled.length >= 1, `${r.id} must generate chiseled filled polygons`);
+      const cNums = chiseled.join(" ").match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+      const xs = cNums.filter((_, idx) => idx % 2 === 0);
+      assert.ok(Math.max(...xs) - Math.min(...xs) >= 2.5, `${r.id} chiseled contour must have non-zero width (Isa safety)`);
       const meta = BINDRUNE_RUNE_META[r.id];
       assert.ok(meta && meta.segments.length >= 1, `BINDRUNE_RUNE_META must define segments for ${r.id}`);
     }
