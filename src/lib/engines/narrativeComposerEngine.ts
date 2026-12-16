@@ -166,6 +166,31 @@ export function composeFourActNarrative(params: {
     act2Body = `${structureConnector} 旁人初見你時，最先感受到的是上升【${params.ascendantSign}】與太陽【${params.sunSign}】帶出的氣場；真正跟你共事久了，才會發現背後支撐你把事情做深的，是八字【${params.dayMasterLabel}・${params.patternName}】與紫微【${params.ziweiPattern}】那股「${growthPhrase}」的底勁。而每當夜深人靜需要替自己充電，月亮【${params.moonSign}】加上人類圖【${params.hdType}（${params.hdStrategy}／${params.hdAuthorityShort}）】就是幫你回到${hdSignText}的專屬開關。`;
   }
 
+  const classicalAnchorsByElement: Record<ElementName, string[]> = {
+    木: [
+      "（理法出處：依《滴天髓・木》「木性騰上而無所止」與《窮通寶鑑》調候原則，木氣喜舒展有根；對照《紫微斗數全書》命宮星性與《托勒密四書》行星相位，皆指向長線深耕與自主開展。）",
+      "（典籍脈絡：本段綜合《三命通會》日主喜忌、《紫微斗數全書》主星化氣，並與西洋本命星盤太陽／月亮軸線交叉印證，因此將「扎根與延展」定為核心主軸。）",
+    ],
+    火: [
+      "（理法出處：依《滴天髓・火》「炎上之象貴在節度」與《窮通寶鑑》調候理則，火氣成器重在聚焦控溫；對照《紫微斗數全書》命宮星曜與西洋星盤太陽動能，皆以能見度與續航平衡為要。）",
+      "（典籍脈絡：本段融合《三命通會》格局成敗、《紫微斗數全書》星性論斷，並對應現代占星月亮情緒需求，藉此點出「聚光而不透支」的關鍵。）",
+    ],
+    土: [
+      "（理法出處：依《滴天髓・土》「萬物司命、重在敦厚疏通」與《窮通寶鑑》調候原則，土氣成格貴在穩中帶活；結合《紫微斗數全書》宮位格局與西洋星盤土星結構，得出築底複利之道。）",
+      "（典籍脈絡：本段參照《淵海子平》財官印結構與《紫微斗數全書》命身主軸，並以西洋星盤與人類圖內在權威互校，確立「穩健沉澱而不僵化」的方向。）",
+    ],
+    金: [
+      "（理法出處：依《滴天髓・金》「從革之性貴在淬煉成器」與《窮通寶鑑》調候理則，金氣最重標準與取捨；合參《紫微斗數全書》主星特質與西洋星盤相位，歸結出精準聚焦的優勢。）",
+      "（典籍脈絡：本段結合《三命通會》格局清濁判準與《紫微斗數全書》星曜剛柔，對照星盤太陽／月亮配置，說明為何「減法與邊界」最能放大你的定價力。）",
+    ],
+    水: [
+      "（理法出處：依《滴天髓・水》「潤下之象貴在有源有歸」與《窮通寶鑑》調候原則，水氣靈動而須立堤收束；並參《紫微斗數全書》星性與西洋星盤，點出借勢而能落袋的關鍵。）",
+      "（典籍脈絡：本段整合《淵海子平》五行流通理法、《紫微斗數全書》宮位聯動與現代心理占星，揭示「保持彈性同時收束成果」的底層邏輯。）",
+    ],
+  };
+  const classicalFootnote = pickBySeed(classicalAnchorsByElement[params.primaryXi] || classicalAnchorsByElement["土"], seed, 4);
+  act2Body = `${act2Body} ${classicalFootnote}`;
+
   // Act 3: 3 Distinct Narrative Angles for School Conflict Dialogue (Natural, zero audit-log tone)
   const act3Variant = (seed >> 2) % 3;
   let act3Body: string;

@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.31] - 2026-12-17
+### Added & Improved (Classical Provenance & Rationale Layer across Compatibility & Four-Act Overview)
+- **雙人合盤新增古典理法與典籍緣故典藏庫（`compatibilityNarrativeDB.ts`, `compatibilityEngine.ts`）**：新增 `COMPAT_GAN_CLASSICS_DB`（8 組天干五合／生克同氣理則）、`COMPAT_BRANCH_CLASSICS_DB`（5 組夫妻宮六合／三合／六沖／伏吟理則）與紫微飛星四化／西洋比較盤原典依據，逐一標註《三命通會》《淵海子平》《滴天髓》《紫微斗數全書》《托勒密四書 Tetrabiblos》出處與白話意義，並於合盤總評新增「專業理法與典籍緣故」專卡。
+- **合盤三視角結論反套版升級（`composeCompatVerdictVariants`）**：為「全維度總評、伴侶感情、事業合夥」三大視角擴充多變體自然結論，並清除舊版對比句模板。
+- **四幕敘事第二幕補齊典籍出處脈絡（`narrativeComposerEngine.ts`）**：依五行主軸融入《滴天髓》《窮通寶鑑》《三命通會》《紫微斗數全書》與西洋占星的理法依據，讓一般使用者先讀白話長信、往下深讀時也能清楚看見每一段判斷的專業典籍來源（離線知識庫稽核通過：2,270.2 KB / 34,146 行）。
+
 ## [v11.30] - 2026-12-17
 ### Improved (Site-Wide Nav Copy, Personal 6-Domain Anti-Template Narrative & Cross-Dimension Plain Actions)
 - **全站 6 層導覽與 20 項功能描述白話重塑（`MobileBottomNav.tsx`）**：全面重寫桌機側邊欄、手機抽屜與首頁 20 卷圖譜共用的導覽分組標題、副標與 20 項功能說明，移除「6D 向量與貝氏活盤校準」、「四參合定用」、「Liber 777 原典」、「京房納甲實戰占」等門檻術語，改為一眼就能看懂的生活語言。

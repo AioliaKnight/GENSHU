@@ -1,5 +1,7 @@
 import {
+  buildCompatClassicalRationale,
   canonicalElementPairKey,
+  composeCompatVerdictVariants,
   DAY_MASTER_RELATION_TRAITS_DB,
   ELEMENT_PAIR_ARCHETYPES_DB,
   lookupDayBranchInteraction,
@@ -630,13 +632,26 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
     : baLu
     ? `紫微乙飛甲化祿落入【${baLu.palace}】帶來溫暖支撐，`
     : "";
-  const overallAdvice = `你們屬於「${archetypeEntry.title}（${a.dayMaster.gan}${a.dayMaster.element}・${stemTraitA.title} × ${b.dayMaster.gan}${b.dayMaster.element}・${stemTraitB.title}）」組合。${ziweiAnchor}${topSynNote}${
-    score >= 82
-      ? "三脈底層共振度極高，只要把各自強項放進明確分工裡，無論感情長跑或事業合夥都很容易走出 1+1>2 的複利。"
-      : score >= 68
-      ? "彼此的長處與盲點正好交錯互補，相處的核心不在於改變對方，而是把金錢、時間與情緒降溫規則講在前面。"
-      : "兩人原生節奏與抗壓反應截然不同，這反而是跨界互補的契機——越早建立清楚的界線與溝通暗號，越能把張力轉成成長動力。"
-  }`;
+  const compatSeedKey = `${a.dayMaster.gan}${dayZhiA}|${b.dayMaster.gan}${dayZhiB}|${score}|${synAspects[0]?.planetA || ""}`;
+  const classicalRationale = buildCompatClassicalRationale({
+    dayGanRelation,
+    branchType: branchDetail.type,
+    hasLu: Boolean(abLu || baLu),
+    luPalace: abLu?.palace || baLu?.palace,
+    hasJi: Boolean(abJi || baJi),
+    jiPalace: abJi?.palace || baJi?.palace,
+    topSynAspectLabel: synAspects[0]
+      ? `甲${synAspects[0].planetA}×乙${synAspects[0].planetB} ${synAspects[0].type}`
+      : undefined,
+  });
+  const overallAdvice = composeCompatVerdictVariants({
+    seedKey: `${compatSeedKey}|overall`,
+    mode: "overall",
+    score,
+    grade,
+    title: archetypeEntry.title,
+    leadContext: `你們屬於「${archetypeEntry.title}（${a.dayMaster.gan}${a.dayMaster.element}・${stemTraitA.title} × ${b.dayMaster.gan}${b.dayMaster.element}・${stemTraitB.title}）」組合。${ziweiAnchor}${topSynNote}`,
+  });
 
   const lensProfiles: Record<CompatibilityLensId, CompatibilityLensProfile> = {
     all: {
@@ -657,6 +672,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
         { title: "事業合夥與分工建議", tone: "gold", body: archetypeEntry.businessScript },
         { title: "財務觀念與共同理財", tone: "jade", body: archetypeEntry.moneyScript },
         { title: "吵架降溫與修復暗號", tone: "indigo", body: archetypeEntry.conflictResetScript },
+        { title: "專業理法與典籍緣故", tone: "gold", body: classicalRationale },
       ],
       actionRules,
       highlights,
@@ -712,7 +728,14 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       ],
       highlights: romanceHighlights,
       cautions: romanceCautions,
-      summaryVerdict: `伴侶感情視角評分 ${romanceScore} 分（${gradeFromScore(romanceScore)}）：你們的戀愛主軸是「${archetypeEntry.romanceHeadline}」。${loveFly ? `紫微【${loveFly.siHua}】落入【${loveFly.palace}】為感情注入長效甜度，` : ""}${romanceScore >= 80 ? "屬於很有長跑與成家潛力的配置，把日常小儀式顧好就能越處越甜。" : romanceScore >= 68 ? "吸引力與生活感兼具，只要把情緒降溫與生活分工講在前面，就能穩定升溫。" : "雙方表達愛與處理壓力的語言差異較大，先翻譯彼此的情緒訊號、少用猜心，關係會順暢非常多。"}`,
+      summaryVerdict: composeCompatVerdictVariants({
+        seedKey: `${compatSeedKey}|romance`,
+        mode: "romance",
+        score: romanceScore,
+        grade: gradeFromScore(romanceScore),
+        title: archetypeEntry.romanceHeadline,
+        leadContext: loveFly ? `紫微【${loveFly.siHua}】落入【${loveFly.palace}】為感情注入長效甜度，` : "",
+      }),
       priorityDimensionIds: ["attraction", "emotion", "longevity", "wealth", "career"],
       spotlightPalaces: ["夫妻", "福德", "子女", "田宅", "命宮"],
       spotlightPlanets: ["月亮", "金星", "火星", "太陽"],
@@ -761,7 +784,14 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       ],
       highlights: businessHighlights,
       cautions: businessCautions,
-      summaryVerdict: `事業合夥視角評分 ${businessScore} 分（${gradeFromScore(businessScore)}）：核心商業結構為「${archetypeEntry.businessHeadline}」。${aFeedsB === "補喜用" && bFeedsA === "補喜用" ? "雙向五行補喜用屬罕見的雙向帶財盤，" : ""}${businessScore >= 80 ? "具備極高的商業變現與長期共創潛力，只要權責與分潤公式定清，非常值得深度合作。" : businessScore >= 68 ? "屬於互補型戰友結構，適合採專案制或明確分工合夥，先用小規模試點跑通交付再放大投入。" : "雙方商業節奏與風險胃納落差較大，更適合採「甲方發案／乙方專業顧問」的輕量合作，而非重股權綁定。"}`,
+      summaryVerdict: composeCompatVerdictVariants({
+        seedKey: `${compatSeedKey}|business`,
+        mode: "business",
+        score: businessScore,
+        grade: gradeFromScore(businessScore),
+        title: archetypeEntry.businessHeadline,
+        leadContext: aFeedsB === "補喜用" && bFeedsA === "補喜用" ? "雙向五行互補喜用屬罕見的雙向帶財結構，" : "",
+      }),
       priorityDimensionIds: ["career", "wealth", "longevity", "attraction", "emotion"],
       spotlightPalaces: ["官祿", "財帛", "遷移", "交友", "兄弟"],
       spotlightPlanets: ["太陽", "水星", "木星", "土星", "火星"],

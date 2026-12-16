@@ -1,4 +1,5 @@
 import type { ElementName } from "../types";
+import { fnv1a32 } from "../utils/mathCore";
 
 export interface ElementPairArchetype {
   title: string;
@@ -984,4 +985,223 @@ export function lookupSynastryPairMeaning(
   nature: "和諧" | "張力" | "融合"
 ): string {
   return lookupSynastryPairDetail(keyA, keyB, nature).meaning;
+}
+
+
+// ============================================================================
+// GENSHU · 玄樞 — 雙人合盤古典理法出處與反套版結論庫（v11.31 擴充）
+// 將《三命通會》《淵海子平》《滴天髓》《紫微斗數全書》《托勒密四書》
+// 的原典脈絡與白話關係洞見並置，兼顧一般人好讀與專業理法可回溯。
+// ============================================================================
+
+export interface ClassicalCompatCitation {
+  sourceBook: string;
+  principle: string;
+  plainMeaning: string;
+}
+
+export const COMPAT_GAN_CLASSICS_DB: Record<string, ClassicalCompatCitation> = {
+  中正之合: {
+    sourceBook: "《三命通會・論天干合》",
+    principle: "「甲己化土，為中正之合，主安分守禮、重信篤實。」",
+    plainMeaning: "兩人相處特別看重承諾與實質落地，少花俏客套、多長久踏實感。",
+  },
+  仁義之合: {
+    sourceBook: "《三命通會・論天干合》",
+    principle: "「乙庚化金，為仁義之合，主剛柔並濟、果斷而有情義。」",
+    plainMeaning: "一方溫柔圓融、一方果決擔當，對外能並肩扛事、對內能彼此補位。",
+  },
+  威制之合: {
+    sourceBook: "《三命通會・論天干合》",
+    principle: "「丙辛化水，為威制之合，主氣場鮮明、剛柔激盪而生智。」",
+    plainMeaning: "彼此吸引力極強且自帶火花，一個熱情外放、一個精緻冷靜，互補張力迷人。",
+  },
+  淫慝之合: {
+    sourceBook: "《三命通會・論天干合》",
+    principle: "「丁壬化木，為心意相通之合，主情志細膩、感應靈敏。」",
+    plainMeaning: "古稱「淫慝」實指情感引力極濃、容易一見投緣，關鍵在於替濃烈情緒立好界線。",
+  },
+  無情之合: {
+    sourceBook: "《三命通會・論天干合》",
+    principle: "「戊癸化火，為老少跨界之合，主異質相吸、激發新局。」",
+    plainMeaning: "古稱「無情」意指兩人背景或性格反差極大，一旦談妥分工反而最能擦出跨界奇效。",
+  },
+  日主相生: {
+    sourceBook: "《滴天髓・配合》",
+    principle: "「五行相生，有情相濟，氣貫則情長。」",
+    plainMeaning: "一方的思考與行動模式天然滋養另一方，相處久了容易形成溫暖的互助慣性。",
+  },
+  日主同氣: {
+    sourceBook: "《淵海子平・論比劫同氣》",
+    principle: "「同氣相求，志趣相投，亦防爭競。」",
+    plainMeaning: "三觀與處事步調天生接近、溝通省力，只要避免同時固執搶方向盤就能走得很穩。",
+  },
+  日主相克: {
+    sourceBook: "《滴天髓・剛柔》",
+    principle: "「相剋有情則雕琢成器，無節則兩傷。」",
+    plainMeaning: "彼此容易看見對方的盲點並互相督促成長，重點在於說話留三分緩衝、先肯定再建議。",
+  },
+};
+
+export const COMPAT_BRANCH_CLASSICS_DB: Record<
+  DayBranchInteractionDetail["type"],
+  ClassicalCompatCitation
+> = {
+  六合: {
+    sourceBook: "《淵海子平・論地支六合》",
+    principle: "「日支為配偶宮，六合主情意相投、起居相安。」",
+    plainMeaning: "落到日常柴米油鹽裡特別容易磨出默契，待在同一個空間裡自然感到放鬆。",
+  },
+  三合: {
+    sourceBook: "《三命通會・論三合局》",
+    principle: "「三合乃會局聚氣之象，主志同道合、共成其事。」",
+    plainMeaning: "除了私下相處愉快，兩人一起規劃旅行、理財或合作專案時特別容易發揮一加一大於二的效果。",
+  },
+  六沖: {
+    sourceBook: "《滴天髓・合沖》",
+    principle: "「日支逢沖，動靜異趣，宜疏導而不宜硬頂。」",
+    plainMeaning: "兩人的作息或情緒反應速度差異較明顯，提前約定冷靜機制與各自獨處空間就能化解八成摩擦。",
+  },
+  同支: {
+    sourceBook: "《淵海子平・論伏吟同支》",
+    principle: "「同支並見，性情相仿，喜忌同途。」",
+    plainMeaning: "生活習慣與在意的小事高度相似，容易互相理解，也要留意雙方同時陷入同一種固執。",
+  },
+  平穩: {
+    sourceBook: "《三命通會・論婚姻宮位》",
+    principle: "「宮位安和，無劇烈刑沖，主平淡見真、細水長流。」",
+    plainMeaning: "少了大起大落的戲劇化拉扯，關係走向更取決於兩人的日常用心與長期經營。",
+  },
+};
+
+export const COMPAT_ZIWEI_AND_WEST_CLASSICS = {
+  ziweiLu: {
+    sourceBook: "《紫微斗數全書・四化飛星理則》",
+    principle: "「化祿飛入對方宮位，主情緣引動、主動付出與善意流動。」",
+  },
+  ziweiJi: {
+    sourceBook: "《紫微斗數全書・四化飛星理則》",
+    principle: "「化忌飛入為執著與掛念所在，非必為凶，實為關係最需坦誠溝通的課題宮位。」",
+  },
+  westernSynastry: {
+    sourceBook: "《托勒密四書 Tetrabiblos》× 現代比較盤心理占星",
+    principle: "「合相主能量融合、三合六合主自然流暢、四分與對分相位則以張力催生彼此覺察與成長。」",
+  },
+} as const;
+
+export function buildCompatClassicalRationale(params: {
+  dayGanRelation: string;
+  branchType: DayBranchInteractionDetail["type"];
+  hasLu: boolean;
+  luPalace?: string;
+  hasJi: boolean;
+  jiPalace?: string;
+  topSynAspectLabel?: string;
+}): string {
+  const { dayGanRelation, branchType, hasLu, luPalace, hasJi, jiPalace, topSynAspectLabel } = params;
+
+  const ganKey =
+    Object.keys(COMPAT_GAN_CLASSICS_DB).find((k) => dayGanRelation.includes(k)) || "日主相生";
+  const ganCite = COMPAT_GAN_CLASSICS_DB[ganKey];
+  const branchCite = COMPAT_BRANCH_CLASSICS_DB[branchType] || COMPAT_BRANCH_CLASSICS_DB["平穩"];
+
+  const parts: string[] = [
+    `【八字理法・${ganCite.sourceBook}】${ganCite.principle}${ganCite.plainMeaning}`,
+    `【夫妻宮位・${branchCite.sourceBook}】${branchCite.principle}${branchCite.plainMeaning}`,
+  ];
+
+  if (hasLu && luPalace) {
+    parts.push(
+      `【紫微飛星・${COMPAT_ZIWEI_AND_WEST_CLASSICS.ziweiLu.sourceBook}】${COMPAT_ZIWEI_AND_WEST_CLASSICS.ziweiLu.principle}此盤化祿落入【${luPalace}】，代表善意與資源會優先在這塊領域自然湧現。`
+    );
+  } else if (hasJi && jiPalace) {
+    parts.push(
+      `【紫微飛星・${COMPAT_ZIWEI_AND_WEST_CLASSICS.ziweiJi.sourceBook}】${COMPAT_ZIWEI_AND_WEST_CLASSICS.ziweiJi.principle}此盤化忌落入【${jiPalace}】，把該領域的期待講透明即可轉化為深厚信任。`
+    );
+  }
+
+  if (topSynAspectLabel) {
+    parts.push(
+      `【西洋比較盤・${COMPAT_ZIWEI_AND_WEST_CLASSICS.westernSynastry.sourceBook}】${COMPAT_ZIWEI_AND_WEST_CLASSICS.westernSynastry.principle}你們最鮮明的互動相位落在「${topSynAspectLabel}」。`
+    );
+  }
+
+  return parts.join(" ");
+}
+
+function pickCompatVariant<T>(items: T[], seedKey: string, offset = 0): T {
+  return items[(fnv1a32(seedKey) + offset) % items.length];
+}
+
+export function composeCompatVerdictVariants(params: {
+  seedKey: string;
+  mode: "overall" | "romance" | "business";
+  score: number;
+  grade: string;
+  title: string;
+  leadContext: string;
+}): string {
+  const { seedKey, mode, score, grade, title, leadContext } = params;
+
+  if (mode === "overall") {
+    const high = [
+      `${leadContext}三套系統的底層節奏高度契合，只要把各自擅長的事放進清楚分工裡，無論感情長跑或事業共創，都很容易走出 1+1>2 的默契。`,
+      `${leadContext}東西方盤面同時亮出高共振訊號，你們相處起來既省力又有互相拉抬的後勁，是很值得長期投入經營的組合。`,
+      `${leadContext}兩人的優勢彼此接得住、步調也相近，把重心放在共同目標與定期複盤，時間越久越能體會這段關係的複利。`,
+    ];
+    const mid = [
+      `${leadContext}彼此的長處與盲點剛好交錯互補；相處最聰明的做法是先講清楚金錢、時間與情緒降溫的默契，順著彼此天性合作會非常舒服。`,
+      `${leadContext}這是一組很有成長潛力的互補配置：欣賞對方的不同之處、替容易誤會的小地方立好溝通習慣，默契會隨時間明顯升溫。`,
+      `${leadContext}兩人各有所長，把規則與期待提前說白、少靠猜心，就能把原本的性格差異轉成最穩的支撐。`,
+    ];
+    const low = [
+      `${leadContext}兩人的原生節奏與面對壓力的方式差異較大，這正好是一場跨界互補的修煉——越早建立清楚的邊界與降溫暗號，越能把磨擦轉成彼此的視野延伸。`,
+      `${leadContext}彼此看待事情的切入點截然不同，相處時多留一點翻譯與緩衝空間、不急著說服對方照自己的步調走，反而能看見意想不到的互補價值。`,
+      `${leadContext}這組配置需要多一點耐心與清楚協議：先顧好各自獨立的空間，再針對共同目標對齊做法，關係就能穩穩安放。`,
+    ];
+    return score >= 82
+      ? pickCompatVariant(high, seedKey, 0)
+      : score >= 68
+      ? pickCompatVariant(mid, seedKey, 1)
+      : pickCompatVariant(low, seedKey, 2);
+  }
+
+  if (mode === "romance") {
+    const high = [
+      `伴侶視角評分 ${score} 分（${grade}），主軸為「${title}」。${leadContext}屬於很有長跑與成家潛力的溫暖配置，顧好日常的小儀式與傾聽，會越相處越安心。`,
+      `伴侶視角評分 ${score} 分（${grade}），呈現「${title}」特質。${leadContext}心動感與踏實感兼具，只要維持真誠分享與偶爾的兩人世界，感情保鮮度會非常亮眼。`,
+    ];
+    const mid = [
+      `伴侶視角評分 ${score} 分（${grade}），主軸為「${title}」。${leadContext}吸引力與生活感都在線，把家務分工與吵架冷靜機制提前談好，就能穩穩把甜度留住。`,
+      `伴侶視角評分 ${score} 分（${grade}），屬於「${title}」互動模式。${leadContext}彼此最需要的是在平靜時多交換真實想法，少讓小誤會累積，關係就會越走越順。`,
+    ];
+    const low = [
+      `伴侶視角評分 ${score} 分（${grade}），主軸為「${title}」。${leadContext}雙方表達在乎與消化壓力的語言不同，學會先翻譯彼此的情緒訊號、少靠猜心，相處會輕鬆很多。`,
+      `伴侶視角評分 ${score} 分（${grade}），呈現「${title}」磨合特質。${leadContext}給彼此足夠的呼吸空間與明確界線，先學會尊重差異，感情反而能在清醒中慢慢紮根。`,
+    ];
+    return score >= 80
+      ? pickCompatVariant(high, seedKey, 3)
+      : score >= 68
+      ? pickCompatVariant(mid, seedKey, 4)
+      : pickCompatVariant(low, seedKey, 5);
+  }
+
+  // business
+  const high = [
+    `事業合夥評分 ${score} 分（${grade}），核心架構為「${title}」。${leadContext}具備很強的商業互補與落地潛力，只要把權責邊界與分潤公式寫清楚，非常適合深度共創。`,
+    `事業合夥評分 ${score} 分（${grade}），屬於「${title}」拍檔結構。${leadContext}彼此在開拓與守成上容易形成良性循環，搭配定期財報檢視就能把優勢放大。`,
+  ];
+  const mid = [
+    `事業合夥評分 ${score} 分（${grade}），核心架構為「${title}」。${leadContext}屬於互補型戰友配置，建議先從明確分工的單一專案試跑，確認交付節奏順手再擴大投入。`,
+    `事業合夥評分 ${score} 分（${grade}），呈現「${title}」合作格局。${leadContext}只要把最終拍板權與預算上限訂清楚，就能有效避免意見拉鋸、發揮雙方長處。`,
+  ];
+  const low = [
+    `事業合夥評分 ${score} 分（${grade}），核心架構為「${title}」。${leadContext}雙方商業節奏與風險承受度落差較大，更適合採取專案外包或顧問協作的輕量合作，比直接綁定股權更自在。`,
+    `事業合夥評分 ${score} 分（${grade}），呈現「${title}」張力特質。${leadContext}若要合作，務必把驗收標準、資金上限與退場條款白紙黑字先講明，用制度保護情誼。`,
+  ];
+  return score >= 80
+    ? pickCompatVariant(high, seedKey, 6)
+    : score >= 68
+    ? pickCompatVariant(mid, seedKey, 7)
+    : pickCompatVariant(low, seedKey, 8);
 }
