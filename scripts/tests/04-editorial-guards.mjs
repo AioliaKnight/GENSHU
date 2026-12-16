@@ -782,5 +782,18 @@ export async function run(ctx) {
       gcSrc.includes("CANON_LINEAGES") && gcSrc.includes("activeBookMeta"),
       "GlossaryCanonsTab must provide lineage filter pills and active book archival metadata header"
     );
+    // 15. Official Production Domain Guard (v9.95: https://www.genshu.app)
+    for (const domainFile of [
+      path.join(ROOT, ".env.example"),
+      path.join(SRC, "app", "layout.tsx"),
+      path.join(SRC, "app", "robots.ts"),
+      path.join(SRC, "lib", "seoRoutes.ts"),
+    ]) {
+      const dSrc = fs.readFileSync(domainFile, "utf8");
+      assert.ok(
+        dSrc.includes("https://www.genshu.app") && !dSrc.includes("mingli-studio.vercel.app"),
+        `${path.relative(ROOT, domainFile)} must default to official domain https://www.genshu.app`
+      );
+    }
   });
 }

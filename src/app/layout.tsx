@@ -26,7 +26,7 @@ const cinzel = Cinzel({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mingli-studio.vercel.app";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.genshu.app";
 const SITE_TITLE = "GENSHU · 玄樞｜你的天賦出廠手冊・天文實算 × 東西十脈自我覺察平台";
 const SITE_DESCRIPTION = `結合天文曆法實算與千年典籍智慧的「天賦出廠手冊」：整合真太陽時子平八字、紫微斗數、易經梅花、NASA 星曆西洋星盤、人類圖、78 張實圖塔羅、卡巴拉、奇門六爻與 ${KB_MANIFEST.dbFileCount} 座原典資料庫，透過東西十脈 6×10 共通與矛盾交叉論證，帶你看懂出生時的原廠設定與人生節奏。`;
 

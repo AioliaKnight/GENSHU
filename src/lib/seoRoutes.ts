@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { TabKey } from "./types";
 import { KB_MANIFEST } from "./data/kbManifest.generated";
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mingli-studio.vercel.app";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.genshu.app";
 export const SITE_BRAND = "GENSHU · 玄樞";
 
 export interface StudioRouteConfig {

@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — GENSHU · 玄樞 系統與商業生態架構白皮書
 
-本文件為 **GENSHU · 玄樞**（品牌與視覺規範見 [`BRAND_CIS.md`](./BRAND_CIS.md)）之最新系統與產品架構總覽，對應現行 **6 層 19 卷 SSG 多路由架構**、純確定性十脈推演引擎群、離線古典原典與實戰敘事資料庫（即時模組數與字數以 [`src/lib/data/kbManifest.generated.ts`](./src/lib/data/kbManifest.generated.ts) 為唯一事實來源）、四套自動化回歸與分層邊界守衛測試，以及 Playwright 全路由瀏覽器煙霧驗證。
+本文件為 **GENSHU · 玄樞**（正式官網：`https://www.genshu.app/`；品牌與視覺規範見 [`BRAND_CIS.md`](./BRAND_CIS.md)）之最新系統與產品架構總覽，對應現行 **6 層 19 卷 SSG 多路由架構**、純確定性十脈推演引擎群、離線古典原典與實戰敘事資料庫（即時模組數與字數以 [`src/lib/data/kbManifest.generated.ts`](./src/lib/data/kbManifest.generated.ts) 為唯一事實來源）、四套自動化回歸與分層邊界守衛測試，以及 Playwright 全路由瀏覽器煙霧驗證。
 
 ---
 

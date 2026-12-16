@@ -1,7 +1,8 @@
 # GENSHU · 玄樞
 
 **人類原廠使用說明書｜東西十脈科學與古典交叉論證平台**  
-*The Human Operating Manual — East-West Scientific & Classical Synthesis*
+*The Human Operating Manual — East-West Scientific & Classical Synthesis*  
+**正式官網**：[https://www.genshu.app/](https://www.genshu.app/)
 
 > **品牌核心宗旨**：命理不是宿命論的劇本，而是一本結合**天文曆法科學**與**千年古典實證**的「人類出廠使用說明書」。**GENSHU · 玄樞**將東方五脈與西方五脈置於同一套確定性運算座標中——透過比較東西方體系的**共通之處（原廠核心天賦）**與**矛盾張力（內在成長與心靈修煉題）**，兼顧大眾自我探索、命理百科教育與專業命理師實務價值。
 
@@ -72,10 +73,12 @@ npm run build
 npm run test:e2e
 ```
 
-### 部署至 Vercel
-前往 [vercel.com/new](https://vercel.com/new) 匯入 `AioliaKnight/mingli-studio` 即可自動部署（Node.js 版本請設為 `22.x`）。
+### 部署至 Vercel 與正式網域
+- **正式主網域**：`https://www.genshu.app/`（建議於 Vercel Domains 設定 `www.genshu.app` 為主網域，並將裸域 `genshu.app` 308 永久轉址至 `https://www.genshu.app`）。
+- 前往 [vercel.com/new](https://vercel.com/new) 匯入 `AioliaKnight/mingli-studio` 即可自動部署（Node.js 版本請設為 `22.x`）。
 
-#### 商業環境變數
+#### 商業與網域環境變數
+- `NEXT_PUBLIC_SITE_URL=https://www.genshu.app`（Canonical、OpenGraph、Sitemap 與 JSON-LD 預設值已對齊此正式網域）
 - `NEXT_PUBLIC_PAYWALL_MODE=enforced`（啟用正式訂閱制分級攔截；未設定時為完整體驗／商業演示模式）
 - `STRIPE_SECRET_KEY` / `ECPAY_MERCHANT_ID` / `BINANCE_PAY_API_KEY`（接入正式訂閱與電商金流）
 - *(註：`OPENAI_API_KEY` 與「天機問事」LLM 串接已列為暫時停用／下線項目，核心產品全面回歸純確定性天文與古典原典推演。)*

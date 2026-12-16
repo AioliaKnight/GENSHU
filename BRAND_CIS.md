@@ -24,7 +24,8 @@
 ### 1.1 品牌命名與核心定位
 - **正式品牌全稱**：`GENSHU · 玄樞`
 - **主從結構（左右並排式）**：英文 `GENSHU` 為主（全大寫 `Cinzel` 碑銘體）、中文 `玄樞` 為輔（`Noto Serif TC` 宋版明朝體），中間以茶金細點 `·` 分隔；歷史全稱 `天機玄樞` 僅保留於 SEO 檢索別名與歷史變更紀錄。
-- **對外禁稱**：嚴禁在任何消費者介面、行銷素材、簡報與 App 商店出現舊稱 `MingLi Studio`（僅保留於既有技術網域與程式碼儲存庫）。
+- **正式品牌網域（Official Domain）**：`https://www.genshu.app/`（旗艦完整版主站；未來單一功能垂直 App 預留子網域 `tarot.genshu.app`、`bazi.genshu.app`、`ziwei.genshu.app`）。
+- **對外禁稱**：嚴禁在任何消費者介面、行銷素材、簡報與 App 商店出現舊稱 `MingLi Studio`（僅保留於既有程式碼儲存庫名稱）。
 - **核心標語（Tagline）**：你的天賦出廠手冊｜天文實算 × 東西十脈自我覺察平台
 - **英文副標**：*The Human Operating Manual — East-West Scientific & Classical Synthesis*
 - **品牌原型（Brand Archetype）**：**智者（The Sage）× 策展工匠（The Artisan Curator）**——清醒、克制、溫潤、有據可查，永不扮演高高在上的算命仙，也不淪為討好流量的綜藝占卜。

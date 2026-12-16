@@ -1,6 +1,6 @@
 # GENSHU · 玄樞｜全平台架構演進、帳號登入、金流訂閱與台灣營運規劃書
 
-> **文件狀態**：規劃基準版（已同步至專案 `v9.86` 基準）  
+> **文件狀態**：規劃基準版（已同步至專案正式上線網域 `https://www.genshu.app/` 基準）  
 > **適用範圍**：Web（Next.js App Router PWA）＋ 未來雙系統 App（iOS / Android）之帳號體系、跨平台訂閱制、金流架構、前端演進與台灣營運主體決策參考。  
 > **文件導覽**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [AI 開發者圖譜 (`AI_DEVELOPER_GUIDE.md`)](./AI_DEVELOPER_GUIDE.md) ｜ [商業藍圖 (`BUSINESS_BLUEPRINT.md`)](./BUSINESS_BLUEPRINT.md)
 
@@ -9,7 +9,7 @@
 截至 `v9.86`，專案已完成以下關鍵地基：
 
 - **零外部 AI 依賴的確定性架構**：全站已完全移除天機顧問（`/api/consult`、`MasterConsultantModal`）與外部 LLM（`OPENAI_*`）串接；全站所有 `fetch()` 僅呼叫內部 `/api/*`，達成毫秒級確定性運算與零 Token 成本。
-- **多路由靜態 SEO 架構**：6 層 × 19 個核心模組（含 `/` 共 20 條正式路由、53 條靜態/SSG 預渲染頁面）具備獨立 Metadata、Canonical、動態 OG 圖、JSON-LD（`WebPage` + `BreadcrumbList`）與舊版 `/?tab=` 自動升級相容。
+- **正式網域與多路由靜態 SEO 架構**：正式主網域已啟用 **`https://www.genshu.app/`**（`NEXT_PUBLIC_SITE_URL=https://www.genshu.app`；未來垂直子品預留 `tarot.genshu.app` / `bazi.genshu.app` / `ziwei.genshu.app`，OAuth Callback 統一掛載於 `https://www.genshu.app/auth/callback`）。6 層 × 19 個核心模組（含 `/` 共 20 條正式路由、53 條靜態/SSG 預渲染頁面）具備獨立 Metadata、Canonical、動態 OG 圖、JSON-LD（`WebPage` + `BreadcrumbList`）與舊版 `/?tab=` 自動升級相容。
 - **API 層統一安全防護（`src/lib/apiGuard.ts`）**：10 支 API 路由全面接上 IP 滑動視窗限流（`429` + `Retry-After`）、Payload 容量上限（`413`）、安全 JSON 解析（`400`）、統一 `validateBirthInput` 與錯誤遮蔽；`/api/mcp` 支援選用 `MCP_API_KEY` Bearer 認證，另提供 `/api/mcp-export` 結構化匯出。
 - **高純度核心資產與已完成之模組化瘦身（v9.86）**：
   - `src/lib/engines/`（64 支確定性引擎）與 `src/lib/data/`（59 座古典原典與實戰敘事庫，即時統計見 `kbManifest.generated.ts`）皆為純 TypeScript、零瀏覽器 DOM 依賴（Test #66 強制零跨層違規），可直接抽離為跨平台共用核心。

@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.95] — 2026-12-16 — 正式上線網域全面切換至 `https://www.genshu.app/` 並同步更新所有內部文件與 SEO 設定
+- **正式生產網域預設值切換（Canonical / Sitemap / Robots / OpenGraph）**：
+  - 將 `.env.example`、`src/app/layout.tsx`、`src/app/robots.ts` 與 `src/lib/seoRoutes.ts` 的 `NEXT_PUBLIC_SITE_URL` 預設值全面由舊測試網域 `mingli-studio.vercel.app` 升級為正式網域 **`https://www.genshu.app`**，確保全站 20 條路由的 Canonical、OpenGraph、JSON-LD、`sitemap.xml` 與 `robots.txt` 一致指向正式網域。
+- **專案內部文件全面同步**：
+  - 更新 `README.md`、`BRAND_CIS.md`、`AGENTS.md`、`.agent/rules/genshu-core.md`、`ARCHITECTURE.md`、`docs/README.md` 與 `docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`，確立 `https://www.genshu.app/` 為旗艦主站權威網域，並記錄裸域 `genshu.app` 308 轉址、`https://www.genshu.app/auth/callback` 及未來垂直子品網域慣例（`tarot.genshu.app`、`bazi.genshu.app`、`ziwei.genshu.app`）。
+- **自動化守衛（`scripts/tests/04-editorial-guards.mjs`）**：
+  - 新增 Test #70 Guard #15，鎖定 `.env.example`、`layout.tsx`、`robots.ts` 與 `seoRoutes.ts` 皆指向 `https://www.genshu.app` 且不得回歸舊測試網域。
+
 ## [v9.94] — 2026-12-16 — 典籍百科與資料庫索引／分類／搜尋全面升級、術語庫擴充至 160 條並新收錄 8 項 GitHub 開源典籍與星曆專案
 - **典籍百科介面零橫向滑動與多維檢索升級（`GlossaryModal.tsx`）**：
   - 全數移除 `GlossaryModal` 中 10 處 `overflow-x-auto` 橫向捲動條：頂部 10 座典籍庫於手機端改為 2 欄全展開網格（`grid-cols-2 sm:flex sm:flex-wrap`），熱門檢索與 6 組子分類篩選全面改為自動換行（`flex-wrap`），所有資料庫與分類一目了然。
