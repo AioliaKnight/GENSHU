@@ -2,10 +2,8 @@
 
 import React from "react";
 import {
-  Check,
   ChevronLeft,
   ChevronRight,
-  Copy,
   Eye,
   Plus,
   RefreshCw,
@@ -22,7 +20,6 @@ export interface TarotSpreadTableProps {
   result: TarotSpreadResult;
   allFlipped: boolean;
   tendencyPill: string;
-  copiedReport: boolean;
   flippedIndices: number[];
   selectedCardIdx: number;
   drawnClarifiers: TarotClarifierCard[];
@@ -33,7 +30,6 @@ export interface TarotSpreadTableProps {
   tableRailRef: React.MutableRefObject<HTMLDivElement | null>;
   cardElRefs: React.MutableRefObject<(HTMLDivElement | null)[]>;
   clarifierElRefs: React.MutableRefObject<(HTMLDivElement | null)[]>;
-  onCopyReport: () => void;
   onRevealAll: (count: number) => void;
   onReshuffle: () => void;
   onFocusCard: (idx: number) => void;
@@ -48,7 +44,6 @@ export function TarotSpreadTable({
   result,
   allFlipped,
   tendencyPill,
-  copiedReport,
   flippedIndices,
   selectedCardIdx,
   drawnClarifiers,
@@ -59,7 +54,6 @@ export function TarotSpreadTable({
   tableRailRef,
   cardElRefs,
   clarifierElRefs,
-  onCopyReport,
   onRevealAll,
   onReshuffle,
   onFocusCard,
@@ -121,20 +115,6 @@ export function TarotSpreadTable({
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap">
-            {allFlipped && (
-              <button
-                type="button"
-                onClick={onCopyReport}
-                className="text-xs px-2.5 py-1.5 rounded-xl surface-elevated hover:border-[var(--border-strong)] font-semibold flex items-center gap-1 cursor-pointer active:scale-95"
-              >
-                {copiedReport ? (
-                  <Check className="w-3.5 h-3.5 tone-jade" />
-                ) : (
-                  <Copy className="w-3.5 h-3.5 tone-gold" />
-                )}
-                {copiedReport ? "已複製" : "複製報告"}
-              </button>
-            )}
             {!allFlipped ? (
               <button
                 type="button"

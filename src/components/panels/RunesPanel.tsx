@@ -28,9 +28,7 @@ import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import {
   ArrowLeftRight,
   BookOpen,
-  Check,
   Compass,
-  Copy,
   Dices,
   Hand,
   Hash,
@@ -208,7 +206,6 @@ export function RunesPanel({
   );
   const [selectedIdx, setSelectedIdx] = useState<number>(0);
   const [history, setHistory] = useState<RuneSpreadResult[]>([]);
-  const [copiedBrief, setCopiedBrief] = useState(false);
 
   // Manual Physical Stone Picking State
   const [manualPicks, setManualPicks] = useState<Array<{ runeId: string; reversed: boolean }>>([
@@ -238,7 +235,6 @@ export function RunesPanel({
   const [transPhonetic, setTransPhonetic] = useState(true);
   const [transSeparator, setTransSeparator] = useState<RunicSeparator>("double");
   const [reverseRunicInput, setReverseRunicInput] = useState("ᚠᚢᚦᚨᚱᚲ");
-  const [copiedRunic, setCopiedRunic] = useState(false);
 
   useEffect(() => {
     const saved = readStorage<RuneSpreadResult[]>(STORAGE_KEYS.RUNES_HISTORY, []);
@@ -311,29 +307,6 @@ export function RunesPanel({
     );
   };
 
-  const handleCopyBrief = async () => {
-    if (!result) return;
-    const lines = [
-      `【GENSHU · 玄樞 · 北歐古弗薩克 24 盧恩神諭】`,
-      `陣法：${result.spreadName}｜傾向：${result.tendency}（${result.overallScore}分）`,
-      `問題：${result.question}`,
-      `抽石編號：${result.seed}｜時間：${result.castTime}`,
-      ...result.drawn.map(
-        (d) =>
-          `- ${d.positionLabel}：${d.rune.glyph} ${d.rune.nameEn} ${d.rune.nameZh}（${d.orientation}）— ${d.activeKeywords.join("、")}`
-      ),
-      `總論：${result.synthesisVerdict}`,
-      `行動建議：${result.actionChecklist.join(" / ")}`,
-    ];
-    try {
-      await navigator.clipboard.writeText(lines.join("\n"));
-      setCopiedBrief(true);
-      setTimeout(() => setCopiedBrief(false), 2000);
-    } catch {
-      // ignore clipboard errors
-    }
-  };
-
   const filteredLexicon = useMemo(() => {
     const q = lexiconQuery.trim().toLowerCase();
     return ELDER_FUTHARK_24.filter((r) => {
@@ -361,17 +334,6 @@ export function RunesPanel({
     () => decodeRunesToLatin(reverseRunicInput),
     [reverseRunicInput]
   );
-
-  const handleCopyRunic = async () => {
-    if (!transResult.runicText) return;
-    try {
-      await navigator.clipboard.writeText(transResult.runicText);
-      setCopiedRunic(true);
-      setTimeout(() => setCopiedRunic(false), 1800);
-    } catch {
-      // ignore
-    }
-  };
 
   const focusedItem: DrawnRuneItem | null =
     result?.drawn[selectedIdx] || result?.drawn[0] || null;
@@ -724,18 +686,6 @@ export function RunesPanel({
                     </div>
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <button
-                      type="button"
-                      onClick={handleCopyBrief}
-                      className="text-[11px] px-2.5 py-1 rounded-lg surface-elevated font-semibold flex items-center gap-1 cursor-pointer hover:border-[var(--border-strong)]"
-                    >
-                      {copiedBrief ? (
-                        <Check className="w-3.5 h-3.5 tone-jade" />
-                      ) : (
-                        <Copy className="w-3.5 h-3.5 tone-gold" />
-                      )}
-                      {copiedBrief ? "已複製神諭" : "複製摘錄"}
-                    </button>
                     <span className="font-mono font-bold text-lg tone-gold">
                       {result.overallScore} 分
                     </span>
@@ -1405,20 +1355,8 @@ export function RunesPanel({
                 className="w-full px-3.5 py-2.5 rounded-xl mingli-field text-sm"
               />
               <div className="surface-card rounded-xl p-4 border border-[var(--accent-gold)]/45 space-y-2">
-                <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--text-muted)]">
+                <div className="text-[11px] text-[var(--text-muted)]">
                   <span>{transResult.dialectLabel}</span>
-                  <button
-                    type="button"
-                    onClick={handleCopyRunic}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md surface-elevated hover:border-[var(--accent-gold)] text-[var(--text-main)] font-semibold cursor-pointer"
-                  >
-                    {copiedRunic ? (
-                      <Check className="w-3 h-3 tone-jade" />
-                    ) : (
-                      <Copy className="w-3 h-3 tone-gold" />
-                    )}
-                    {copiedRunic ? "已複製銘文" : "複製古字"}
-                  </button>
                 </div>
                 <div className="font-runic text-2xl sm:text-3xl tracking-[0.18em] tone-gold break-all leading-relaxed py-1">
                   {transResult.runicText || "—"}

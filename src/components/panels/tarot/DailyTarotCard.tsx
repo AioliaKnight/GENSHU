@@ -1,10 +1,9 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { toast } from "sonner";
 import { getTarotArtworkPath, TAROT_CARD_BACK_IMG } from "@/lib/data/tarot78DB";
 import { drawDailyTarotCard } from "@/lib/engines/dailyTarotEngine";
-import { Check, Copy, Sparkles, Sun } from "lucide-react";
+import { Sparkles, Sun } from "lucide-react";
 
 interface DailyTarotCardProps {
   userSeed: string;
@@ -21,7 +20,6 @@ function getLocalDateKey(): string {
 export function DailyTarotCard({ userSeed }: DailyTarotCardProps) {
   const [dateKey, setDateKey] = useState<string>("");
   const [revealed, setRevealed] = useState(false);
-  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const today = getLocalDateKey();
@@ -45,17 +43,6 @@ export function DailyTarotCard({ userSeed }: DailyTarotCardProps) {
       localStorage.setItem(`genshu_daily_tarot_revealed_${dateKey}`, "1");
     } catch {
       // ignore
-    }
-  };
-
-  const handleCopyQuote = async () => {
-    try {
-      await navigator.clipboard.writeText(reading.shareQuote);
-      setCopied(true);
-      toast.success("已複製今日一牌金句，可直接貼上社群分享");
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      toast.error("複製失敗，請手動選取文字");
     }
   };
 
@@ -150,23 +137,6 @@ export function DailyTarotCard({ userSeed }: DailyTarotCardProps) {
                 )}
               </div>
 
-              <button
-                type="button"
-                onClick={handleCopyQuote}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md btn-secondary text-[11px] font-semibold cursor-pointer"
-              >
-                {copied ? (
-                  <>
-                    <Check className="w-3 h-3 tone-jade" />
-                    已複製金句
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3 h-3 tone-gold" />
-                    複製今日金句
-                  </>
-                )}
-              </button>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 text-xs">

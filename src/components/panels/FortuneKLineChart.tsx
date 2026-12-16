@@ -8,7 +8,7 @@ import { PaywallGate } from "@/components/common/PaywallGate";
 import { AppDialog } from "@/components/common/AppDialog";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import { analyzeFortuneKLine } from "@/lib/engines/klineQuantEngine";
-import { Check, ChevronLeft, ChevronRight, Copy, Download, TrendingUp } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, TrendingUp } from "lucide-react";
 
 export function FortuneKLineChart({
   data,
@@ -29,7 +29,6 @@ export function FortuneKLineChart({
   );
   const [modalIdx, setModalIdx] = useState<number | null>(null);
   const [bottomView, setBottomView] = useState<"quant" | "decade">("quant");
-  const [copied, setCopied] = useState(false);
   const modalPoint = modalIdx !== null ? data[modalIdx] || null : null;
 
   const visibleData = useMemo(() => {
@@ -59,12 +58,6 @@ export function FortuneKLineChart({
   const bullColor = asiaColors ? "var(--accent-cinnabar)" : "var(--accent-jade)";
   const bearColor = asiaColors ? "var(--accent-jade)" : "var(--accent-cinnabar)";
   const flatColor = "var(--text-muted)";
-
-  const copyJson = async () => {
-    await navigator.clipboard.writeText(JSON.stringify(data, null, 2));
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
-  };
 
   const downloadJson = () => {
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
@@ -132,14 +125,6 @@ export function FortuneKLineChart({
                 className="text-xs px-3 py-1.5 rounded-md btn-secondary font-semibold cursor-pointer"
               >
                 {asiaColors ? "紅漲綠跌" : "綠漲紅跌"}
-              </button>
-              <button
-                type="button"
-                onClick={copyJson}
-                className="text-xs px-3 py-1.5 rounded-md btn-secondary font-semibold flex items-center gap-1.5 cursor-pointer"
-              >
-                {copied ? <Check className="w-3.5 h-3.5 tone-jade" /> : <Copy className="w-3.5 h-3.5 tone-brand" />}
-                {copied ? "已複製" : "複製 JSON"}
               </button>
               <button
                 type="button"

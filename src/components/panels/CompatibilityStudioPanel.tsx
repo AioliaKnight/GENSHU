@@ -12,10 +12,8 @@ import type {
 } from "@/lib/types";
 import {
   Briefcase,
-  Check,
   CheckCircle2,
   Compass,
-  Copy,
   Flame,
   GitCompareArrows,
   Heart,
@@ -180,7 +178,6 @@ export function CompatibilityStudioPanel({
   const [lens, setLens] = useState<CompatibilityLensId>("all");
   const [deskTab, setDeskTab] = useState<DeskTab>("playbook");
   const [selectedPartnerName, setSelectedPartnerName] = useState<string>("合盤對象");
-  const [copiedReport, setCopiedReport] = useState(false);
 
   const primaryLabel = primaryInput.name?.trim() || "甲方（本人）";
 
@@ -220,48 +217,6 @@ export function CompatibilityStudioPanel({
       return a.orb - b.orb;
     });
   }, [compat, activeLens, lens]);
-
-  const handleCopyLensReport = async () => {
-    if (!compat || !activeLens) return;
-    const lines = [
-      `# GENSHU · 玄樞｜雙人深度合盤報告（${activeLens.label}）`,
-      `- 甲方：${primaryLabel}（${compat.personA.dayMaster}${compat.personA.element}${compat.personA.stemPersona ? `・${compat.personA.stemPersona}` : ""}）`,
-      `- 乙方：${selectedPartnerName}（${partnerDate}｜${compat.personB.dayMaster}${compat.personB.element}${compat.personB.stemPersona ? `・${compat.personB.stemPersona}` : ""}）`,
-      `- 本視角評分：**${activeLens.score} / 100（${activeLens.grade}｜${activeLens.roleTag}）**`,
-      ``,
-      `## 核心定位：${activeLens.headline}`,
-      activeLens.narrative,
-      ``,
-      `## 角色分工與協同公式`,
-      `- 甲方角色：${activeLens.roleSplit.aRole}`,
-      `- 乙方角色：${activeLens.roleSplit.bRole}`,
-      `- 協同公式：${activeLens.roleSplit.synergyFormula}`,
-      ``,
-      `## 四維實戰劇本`,
-      ...activeLens.cards.map((c) => `### ${c.title}\n${c.body}`),
-      ``,
-      `## 3 條專屬相處鐵律`,
-      ...activeLens.actionRules.map((r, i) => `${i + 1}. ${r}`),
-      ...(compat.eastWestSynthesis
-        ? [
-            ``,
-            `## 東西方合盤交叉論證（${compat.eastWestSynthesis.alignmentLevel}｜東 ${compat.eastWestSynthesis.eastScore} vs 西 ${compat.eastWestSynthesis.westScore}）`,
-            `- 共通共鳴：${compat.eastWestSynthesis.convergence}`,
-            `- 矛盾修煉：${compat.eastWestSynthesis.contradictionGrowth}`,
-          ]
-        : []),
-      ``,
-      `## 總評建議`,
-      activeLens.summaryVerdict,
-    ];
-    try {
-      await navigator.clipboard.writeText(lines.join("\n"));
-      setCopiedReport(true);
-      setTimeout(() => setCopiedReport(false), 2000);
-    } catch {
-      // Ignore clipboard permission errors silently
-    }
-  };
 
   const renderSiHuaColumn = (
     title: string,
@@ -349,25 +304,6 @@ export function CompatibilityStudioPanel({
               整合八字 10 天干個性與 12 地支夫妻宮、紫微 48 宮四化互飛、西洋 7 星 28 組比較盤，三種關係視角獨立計分與專屬劇本。
             </p>
           </div>
-          {compat && activeLens && (
-            <button
-              type="button"
-              onClick={handleCopyLensReport}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] cursor-pointer self-start sm:self-auto"
-            >
-              {copiedReport ? (
-                <>
-                  <Check className="w-3.5 h-3.5 tone-jade" />
-                  <span className="tone-jade">已複製{activeLens.label}報告</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-                  <span>複製本視角報告</span>
-                </>
-              )}
-            </button>
-          )}
         </div>
 
         {/* 3 Distinct Lens Cards with Live Score Preview */}

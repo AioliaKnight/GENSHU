@@ -2,6 +2,15 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.92] — 2026-12-16 — 移除全站分享與複製功能，全面精簡工具列與卡片頂部 UI
+- **全面移除全站 10 支活躍 UI 元件的剪貼簿複製與分享按鈕**：
+  - `ArchivalBreadcrumb.tsx`：移除全站 19 頁頂部麵包屑右側「分享／複製連結」按鈕與相關 Toast，讓捲首導覽列恢復單純的導覽與本卷白話導讀。
+  - `MasterOverviewPanel.tsx` & `HumanManualCard.tsx`：移除總覽頂部的「複製總論」、「金句卡」分享彈窗與底部 `AiChartExportCard`，並移除天賦出廠手冊的「複製摘要」鈕，讓首屏工具列與主按鈕視覺重心更集中。
+  - `ProWorkbenchBar.tsx`：移除「複製給 AI」與「MCP API」兩顆剪貼簿按鈕，將「**匯出命書 (.md)**」升級為主行動按鈕（`btn-imperial`），保留 JSON 匯出、署名 PDF 與筆記／署名抽屜，工具列更俐落。
+  - `CompatibilityStudioPanel.tsx`、`FortuneKLineChart.tsx`、`RunesPanel.tsx`、`TarotPanel.tsx`、`TarotSpreadTable.tsx`、`DailyTarotCard.tsx`：全面移除「複製本視角報告」、「複製 JSON」、「複製摘錄」、「複製古字」、「複製報告」與「複製今日金句」按鈕及對應狀態，讓各專館標頭與牌桌操作列留白更舒朗。
+- **測試守衛同步（`scripts/tests/04-editorial-guards.mjs`）**：
+  - 更新 Test #70 Guard #14，自動驗證全站 10 支活躍 UI 元件皆不包含 `navigator.clipboard` 或 `navigator.share` 呼叫。
+
 ## [v9.91] — 2026-12-16 — 全站 19 專館區塊字卡細修、35 處無效微標籤間距修復與總覽一鍵複製天賦摘要
 - **修復全站 20 支核心元件共 35 處無效 `py-0.2` 與 4 處懸空 `hover:` 類別**：
   - 全面修正 `BirthProfileForm`、`EditorialPrimitives`、`MasterOverviewPanel`、`BaziDaoistLuckTab`、`BaziNameologyTab`、`CrossVerificationPanel`、`HumanDesignPanel`、`TarotDeckPicker`、`TarotPictorialInteractionDeck`、`WuXingSynergyWheel`、`BaziShenShaExplorer`、`BaziTenGodAndFacetsSection`、`LuopanSensorModal`、`IchingReadingModals`、`ZhuXiMovingFocusCard`、`NameDiceRollerCard`、`TarotReadingTabs`、`ZiWeiClassicsAndSiHuaSection`、`ZiWeiPalaceCells`、`ZiWeiPalaceInspector` 中未生效的 `py-0.2` 標籤內距為標準 `py-0.5`，讓全站五行、神煞與宮位小徽章恢復乾淨均衡的上下留白。

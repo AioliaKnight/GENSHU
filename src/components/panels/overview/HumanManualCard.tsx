@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import type { TabKey } from "@/components/layout/MobileBottomNav";
 import { BRAND_IDENTITY } from "@/lib/brand";
@@ -9,16 +9,13 @@ import { ArchivalSpecStamp } from "@/components/common/EditorialPrimitives";
 import { TermExplain } from "@/components/common/TermExplain";
 import {
   ArrowRight,
-  Check,
   Compass,
-  Copy,
   Cpu,
   GitCompare,
   Layers,
   ShieldAlert,
   Sparkles,
 } from "lucide-react";
-import { toast } from "sonner";
 
 interface HumanManualCardProps {
   data: UnifiedAnalysisResponse;
@@ -59,26 +56,6 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
 
   const displayName = userName?.trim() || "緣主";
   const modelCode = `${bazi.dayMaster.gan}${bazi.dayMaster.element} · ${mingStars} · ${natalChart.sunSign}/${natalChart.moonSign} · ${humanDesign.type}`;
-  const [copiedSummary, setCopiedSummary] = useState(false);
-
-  const handleCopyManualSummary = async () => {
-    const lines = [
-      `【GENSHU · 玄樞｜${displayName} 的天賦出廠手冊】`,
-      `核心規格：${modelCode}`,
-      `最佳環境：${optimalEnvSummary}`,
-      mostAligned ? `東西共振強項：${mostAligned.dimension}（同步度高，東西差僅 ${alignedGap} 分）` : "",
-      mostDivergent ? `內在成長課題：${mostDivergent.dimension}（東西張力差 ${divergentGap} 分）` : "",
-      masterSynthesis?.archetypeTitle ? `核心原型：${masterSynthesis.archetypeTitle}` : "",
-    ].filter(Boolean);
-    try {
-      await navigator.clipboard.writeText(lines.join("\n"));
-      setCopiedSummary(true);
-      toast.success("已複製天賦出廠摘要，可直接貼上筆記或分享");
-      window.setTimeout(() => setCopiedSummary(false), 1800);
-    } catch {
-      toast.error("目前環境無法自動複製，請手動選取文字");
-    }
-  };
 
   return (
     <section
@@ -103,32 +80,17 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
           <ArchivalSpecStamp code="MODEL" label={modelCode} />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 self-start sm:self-center shrink-0">
+        {onJumpTab && (
           <button
             type="button"
-            onClick={handleCopyManualSummary}
-            className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md btn-secondary text-xs font-semibold cursor-pointer touch-manipulation"
-            title="一鍵複製核心天賦摘要"
+            onClick={() => onJumpTab("cross")}
+            className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md btn-secondary text-xs font-semibold cursor-pointer touch-manipulation self-start sm:self-center shrink-0"
           >
-            {copiedSummary ? (
-              <Check className="w-3.5 h-3.5 tone-brand" />
-            ) : (
-              <Copy className="w-3.5 h-3.5 tone-gold" />
-            )}
-            <span>{copiedSummary ? "已複製摘要" : "複製摘要"}</span>
+            <GitCompare className="w-3.5 h-3.5 tone-brand" />
+            深入東西十脈映照
+            <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)]" />
           </button>
-          {onJumpTab && (
-            <button
-              type="button"
-              onClick={() => onJumpTab("cross")}
-              className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md btn-secondary text-xs font-semibold cursor-pointer touch-manipulation"
-            >
-              <GitCompare className="w-3.5 h-3.5 tone-brand" />
-              深入東西十脈映照
-              <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-            </button>
-          )}
-        </div>
+        )}
       </div>
 
       {/* 4 Factory Spec Modules — Kyoto Editorial 2x2 Hairline Grid (Zero Box-in-Box Clutter) */}

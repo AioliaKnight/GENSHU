@@ -746,9 +746,25 @@ export async function run(ctx) {
     for (const wf of ["ship-feature.md", "algorithm-tdd.md", "extract-vertical-app.md", "security-and-cis-audit.md"]) {
       assert.ok(fs.existsSync(path.join(ROOT, ".agent", "workflows", wf)), `.agent/workflows/${wf} must exist`);
     }
-    // 14. All-19-Page Share Action & Zero Mobile Nested Scroll Traps Guard (v9.90)
-    const abSrc = fs.readFileSync(path.join(SRC, "components", "layout", "ArchivalBreadcrumb.tsx"), "utf8");
-    assert.ok(abSrc.includes("handleSharePage") && abSrc.includes("Share2"), "ArchivalBreadcrumb must provide 1-click share/copy link across all 19 pages");
+    // 14. Site-Wide Share/Copy Removal & Zero Mobile Nested Scroll Traps Guard (v9.92)
+    for (const rel of [
+      "components/layout/ArchivalBreadcrumb.tsx",
+      "components/panels/overview/HumanManualCard.tsx",
+      "components/panels/MasterOverviewPanel.tsx",
+      "components/common/ProWorkbenchBar.tsx",
+      "components/panels/CompatibilityStudioPanel.tsx",
+      "components/panels/FortuneKLineChart.tsx",
+      "components/panels/RunesPanel.tsx",
+      "components/panels/TarotPanel.tsx",
+      "components/panels/tarot/TarotSpreadTable.tsx",
+      "components/panels/tarot/DailyTarotCard.tsx",
+    ]) {
+      const uiSrc = fs.readFileSync(path.join(SRC, rel), "utf8");
+      assert.ok(
+        !uiSrc.includes("navigator.clipboard") && !uiSrc.includes("navigator.share"),
+        `${rel} must not contain active clipboard copy or share triggers`
+      );
+    }
     const shenshaSrc = fs.readFileSync(path.join(SRC, "components", "panels", "bazi", "BaziShenShaExplorer.tsx"), "utf8");
     assert.ok(shenshaSrc.includes("lg:max-h-[380px]"), "BaziShenShaExplorer must not trap mobile users in nested scroll");
   });

@@ -2,7 +2,6 @@
 
 import React, { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { toast } from "sonner";
 import {
   Bar,
   BarChart,
@@ -31,9 +30,7 @@ import { matchZiWeiClassicalVerses } from "@/lib/data/ziweiClassicsCanonDB";
 import { analyzeAstroClassics } from "@/lib/data/astroClassicsCanonDB";
 import { lookupGeneKey } from "@/lib/data/geneKeys64DB";
 import { OverviewChapterModal, OverviewClassicDossierModal } from "@/components/panels/overview/OverviewModals";
-import { DestinyShareCardModal } from "@/components/common/DestinyShareCardModal";
 import { EvidenceDrawerBadge } from "@/components/common/EvidenceDrawerBadge";
-import { AiChartExportCard } from "@/components/panels/overview/AiChartExportCard";
 import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import { ArchivalSpecStamp, EditorialTierRail } from "@/components/common/EditorialPrimitives";
 import { HumanManualCard } from "@/components/panels/overview/HumanManualCard";
@@ -45,12 +42,10 @@ import {
   BarChart3,
   BookOpen,
   CalendarRange,
-  Check,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Compass,
-  Copy,
   Crown,
   Fingerprint,
   Flame,
@@ -183,8 +178,6 @@ export function MasterOverviewPanel({
   const [modalMonthIdx, setModalMonthIdx] = useState<number | null>(null);
   const [classicDossierOpen, setClassicDossierOpen] = useState(false);
   const [strategySubTab, setStrategySubTab] = useState<"roadmap" | "quarters" | "wealth" | "protocol">("roadmap");
-  const [copied, setCopied] = useState(false);
-  const [shareCardOpen, setShareCardOpen] = useState(false);
 
   const activeAxis =
     syn.radarAxes.find((a) => a.key === selectedAxisKey) || syn.radarAxes[0];
@@ -295,17 +288,6 @@ export function MasterOverviewPanel({
     ];
   }, [data, syn.overallScore]);
 
-  const handleCopyReport = async () => {
-    try {
-      await navigator.clipboard.writeText(syn.plainTextBrief);
-      setCopied(true);
-      toast.success("已複製完整十脈命造總論至剪貼簿");
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      toast.error("複製失敗，請手動選取內容");
-    }
-  };
-
   const phasePillClass =
     syn.currentPhaseTag === "順風擴張期"
       ? "pill-jade"
@@ -358,23 +340,6 @@ export function MasterOverviewPanel({
                 >
                   <UserCheck className="w-3.5 h-3.5 tone-brand" />
                   個人剖析
-                </button>
-                <button
-                  type="button"
-                  onClick={handleCopyReport}
-                  className="text-xs px-3 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  {copied ? <Check className="w-3.5 h-3.5 tone-jade" /> : <Copy className="w-3.5 h-3.5 text-[var(--text-muted)]" />}
-                  {copied ? "已複製" : "複製總論"}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShareCardOpen(true)}
-                  className="text-xs px-2.5 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1 cursor-pointer"
-                  title="生成高解析命格金句分享卡 PNG"
-                >
-                  <Sparkles className="w-3.5 h-3.5 tone-brand" />
-                  <span>金句卡</span>
                 </button>
                 <button
                   type="button"
@@ -1870,7 +1835,6 @@ export function MasterOverviewPanel({
         )}
       </AppDialog>
 
-      <AiChartExportCard data={data} userName={userName} />
 
       {/* Modal 2 & Modal 3: Extracted Master Chapter Reader & Seven Classical Books Dossier */}
       <OverviewChapterModal
@@ -1883,12 +1847,6 @@ export function MasterOverviewPanel({
         onOpenChange={setClassicDossierOpen}
         userName={userName}
         data={data}
-      />
-      <DestinyShareCardModal
-        open={shareCardOpen}
-        onOpenChange={setShareCardOpen}
-        analysis={data}
-        userName={userName || "緣主"}
       />
     </div>
   );

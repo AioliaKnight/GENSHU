@@ -107,7 +107,6 @@ export function TarotPanel({
   const [question, setQuestion] = useState(SAMPLE_TAROT_QUESTIONS[0]);
   const [customSeed, setCustomSeed] = useState("");
   const [showSeedInput, setShowSeedInput] = useState(false);
-  const [copiedReport, setCopiedReport] = useState(false);
   const tableRailRef = useRef<HTMLDivElement | null>(null);
   const cardElRefs = useRef<(HTMLDivElement | null)[]>([]);
   const clarifierElRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -459,64 +458,6 @@ export function TarotPanel({
     [result]
   );
 
-  const handleCopyTarotReport = async () => {
-    if (!result) return;
-    const lines = [
-      `【GENSHU · 玄樞・偉特塔羅占卜報告】`,
-      `牌陣：${result.spreadName}｜定調：${result.energyMotto || result.overallTendency}`,
-      `問事：${result.question}`,
-      `時間：${result.castTime}｜牌局編號 #${result.seed || "N/A"}`,
-      ``,
-      `▸ 牌面一覽：`,
-      ...result.cards.map(
-        (c) =>
-          `  ${c.positionIndex}. ${c.positionLabel}（${c.readingLens || "鏡子"}）：${c.roman}. ${c.name}（${c.isReversed ? "逆位" : "正位"}）— ${c.keywords.slice(0, 3).join("、")}`
-      ),
-      ...(drawnClarifiers.length > 0
-        ? [
-            ``,
-            `▸ 剩餘牌堆補牌建議（Clarifiers）：`,
-            ...drawnClarifiers.map(
-              (cl) =>
-                `  補牌#${cl.clarifierIndex}［${cl.targetLabel || "破局建議"}］：${cl.roman}. ${cl.name}（${cl.isReversed ? "逆位" : "正位"}）— ${cl.clarifierInsight || cl.interpretation}`
-            ),
-          ]
-        : []),
-      ...(liveChoiceComparison
-        ? [
-            ``,
-            `▸ 二選一 A/B 勝率對照：${liveChoiceComparison.verdict}`,
-            `  ${liveChoiceComparison.optionALabel}：${liveChoiceComparison.optionAScore}分｜${liveChoiceComparison.optionBLabel}：${liveChoiceComparison.optionBScore}分`,
-            `  裁決建議：${liveChoiceComparison.tieBreakAdvice}`,
-          ]
-        : []),
-      result.quintessenceCard
-        ? `\n▸ 五元素精髓指引牌：${result.quintessenceCard.roman}. ${result.quintessenceCard.name}（總數 ${result.quintessenceCard.sumTotal} 縮算）`
-        : "",
-      result.shadowCard ? `▸ 牌底陰影暗牌：${result.shadowCard.roman}. ${result.shadowCard.name}（潛意識底色）` : "",
-      `\n▸ 綜合總判：${result.synthesisVerdict}`,
-      result.honestVerdict
-        ? `\n▸ 客觀直斷（好壞明講）：\n  【好】${result.honestVerdict.brightSide}\n  【壞】${result.honestVerdict.hardTruth}\n  【結論】${result.honestVerdict.decisiveConclusion}`
-        : "",
-      livePictorialReport
-        ? `\n▸ 牌面互動解法：${livePictorialReport.storyboardNarrative}\n  ${livePictorialReport.decisiveConclusion}`
-        : "",
-      result.narrativeArc
-        ? `\n▸ 五段弧線：\n  起點：${result.narrativeArc.origin}\n  張力：${result.narrativeArc.tension}\n  轉折：${result.narrativeArc.turning}\n  出口：${result.narrativeArc.exit}\n  回響：${result.narrativeArc.echo}`
-        : "",
-      `\n▸ 行動清單：\n${result.actionChecklist.map((t, i) => `  ${i + 1}. ${t}`).join("\n")}`,
-      journalNote.trim() ? `\n▸ 個人覺察筆記：\n  ${journalNote.trim()}` : "",
-    ].filter(Boolean);
-    try {
-      await navigator.clipboard.writeText(lines.join("\n"));
-      setCopiedReport(true);
-      toast.success("已複製完整塔羅解讀報告");
-      setTimeout(() => setCopiedReport(false), 2000);
-    } catch {
-      // ignore clipboard errors
-    }
-  };
-
   const handleCardClick = (idx: number) => {
     if (!flippedIndices.includes(idx)) {
       setFlippedIndices((prev) => [...prev, idx]);
@@ -795,7 +736,6 @@ export function TarotPanel({
             result={result}
             allFlipped={allFlipped}
             tendencyPill={tendencyPill}
-            copiedReport={copiedReport}
             flippedIndices={flippedIndices}
             selectedCardIdx={selectedCardIdx}
             drawnClarifiers={drawnClarifiers}
@@ -806,7 +746,6 @@ export function TarotPanel({
             tableRailRef={tableRailRef}
             cardElRefs={cardElRefs}
             clarifierElRefs={clarifierElRefs}
-            onCopyReport={handleCopyTarotReport}
             onRevealAll={revealAllSequentially}
             onReshuffle={startShuffleRitual}
             onFocusCard={focusAndScrollCard}

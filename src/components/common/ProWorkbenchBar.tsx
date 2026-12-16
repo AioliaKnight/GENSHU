@@ -4,13 +4,12 @@ import React, { useState } from "react";
 import { toast } from "sonner";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import { hasFeatureAccess, type PlanTier } from "@/lib/entitlements";
-import { buildAiReadyPrompt, buildMarkdownDossier, triggerFileDownload } from "@/lib/reportExporter";
+import { buildMarkdownDossier, triggerFileDownload } from "@/lib/reportExporter";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import {
   Briefcase,
   ChevronDown,
   ChevronUp,
-  Copy,
   Download,
   FileCode2,
   FileText,
@@ -56,43 +55,6 @@ export function ProWorkbenchBar({
       "text/markdown;charset=utf-8"
     );
     toast.success(`已匯出「${userName}」十脈深度命書（Markdown）`);
-  };
-
-  const handleCopyAiPrompt = async () => {
-    const promptText = buildAiReadyPrompt(data, userName);
-    try {
-      await navigator.clipboard.writeText(promptText);
-      toast.success("已複製防幻覺結構化命盤 Prompt，可直接貼給任意 AI 深度追問");
-    } catch {
-      triggerFileDownload(`mingli-ai-prompt-${userName}.txt`, promptText, "text/plain;charset=utf-8");
-      toast.success("瀏覽器限制剪貼簿，已改為下載結構化 AI 命盤文字檔");
-    }
-  };
-
-  const handleCopyMcpSpec = async () => {
-    const origin = typeof window !== "undefined" ? window.location.origin : "https://mingli-studio.vercel.app";
-    const snippet = JSON.stringify(
-      {
-        mcpEndpoint: `${origin}/api/mcp`,
-        protocol: "2026-07-28",
-        tools: [
-          "mingli_analyze_full",
-          "mingli_bazi_sihe",
-          "mingli_compatibility",
-          "mingli_auspicious_days",
-          "mingli_kb_search",
-          "mingli_conventions",
-        ],
-      },
-      null,
-      2
-    );
-    try {
-      await navigator.clipboard.writeText(snippet);
-      toast.success("已複製 MCP 2026 / 商業 API 端點規格至剪貼簿");
-    } catch {
-      toast.info(`MCP 端點：${origin}/api/mcp`);
-    }
   };
 
   const handleExportJson = () => {
@@ -164,21 +126,11 @@ export function ProWorkbenchBar({
           <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
-              onClick={handleCopyAiPrompt}
-              className="px-2.5 py-1.5 rounded-md btn-imperial text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95"
-              title="一鍵複製確定性結構化命盤 Prompt（防幻覺標頭），可直接貼給外部 AI 追問"
-            >
-              <Copy className="w-3.5 h-3.5" />
-              複製給 AI
-            </button>
-
-            <button
-              type="button"
               onClick={handleExportMarkdown}
-              className="px-2.5 py-1.5 rounded-md btn-secondary text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95"
-              title="匯出完整結構化十脈命書（Markdown 格式，可直接貼入 Notion / 交付客戶）"
+              className="px-3 py-1.5 rounded-md btn-imperial text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              title="匯出完整結構化十脈命書（Markdown 格式，可交付客戶或典藏）"
             >
-              <FileText className="w-3.5 h-3.5 tone-brand" />
+              <FileText className="w-3.5 h-3.5" />
               匯出命書 (.md)
             </button>
 
@@ -191,16 +143,6 @@ export function ProWorkbenchBar({
               <FileCode2 className="w-3.5 h-3.5 text-[var(--text-muted)]" />
               JSON
               {!canExportPro && <span className="text-[10px] tone-gold font-mono">Master</span>}
-            </button>
-
-            <button
-              type="button"
-              onClick={handleCopyMcpSpec}
-              className="px-2.5 py-1.5 rounded-md btn-secondary text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95"
-              title="複製 2026 MCP / 商業開發者端點規格（/api/mcp）"
-            >
-              <FileCode2 className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-              MCP API
             </button>
 
             <button
