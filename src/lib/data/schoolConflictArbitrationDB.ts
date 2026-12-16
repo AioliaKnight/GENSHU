@@ -25,6 +25,8 @@ export type SchoolConflictId =
   | "CROSS_EAST_TIGHT_VS_WEST_AWAKENING"
   | "CROSS_EAST_CAREER_PEAK_VS_WEST_LOVE_TENSION"
   | "CROSS_NAME_GAP_VS_NATAL_STRENGTH"
+  | "CROSS_BAZI_SHARPNESS_VS_WEST_WATER_CAUTION"
+  | "WEST_HD_SPLIT_DEF_VS_SINGLE_FOCUS"
   | "CROSS_HIGH_CONSENSUS_GUARD";
 
 export interface SchoolConflictScript {
@@ -252,6 +254,44 @@ export const SCHOOL_CONFLICT_ARBITRATION_DB: Record<SchoolConflictId, SchoolConf
       "把實力轉成一目了然的公開作品集與代表作，並在對外品牌名、社群簡介與色彩識別中穩定導入喜用五行元素，拉高第一眼信任感。",
     shortTermOwner: "對外識別包裝（快速拉升陌生場域能見度）",
     longTermOwner: "本命實力底盤（靠長期交付把流量變留量）",
+  },
+  CROSS_BAZI_SHARPNESS_VS_WEST_WATER_CAUTION: {
+    id: "CROSS_BAZI_SHARPNESS_VS_WEST_WATER_CAUTION",
+    category: "東西跨脈衝突",
+    title: "八字格局銳氣衝鋒 × 西方水土深層謹慎",
+    schoolAName: "子平八字（七殺／傷官／偏財銳度）",
+    schoolBName: "西洋星盤（水土安全感與審慎評估）",
+    schoolAVoice: "東方格局自帶開拓、破舊立新與扛下硬仗的鋒芒，越是高難度戰場越能激發你的實戰上限。",
+    schoolBVoice: "西方星盤月亮或主導元素偏水土沉潛，決策前本能會反覆推演風險與人際後果，不願貿然暴露在失控環境裡。",
+    whyTheyDisagree:
+      "八字刻畫的是你在現實戰場上的破局武器與企圖心，西洋星盤反映的是你內在對風險承受度與情緒安全的真實門檻；外銳內慎是高階策士常見的雙重結構。",
+    realLifeFeeling:
+      "外表看起來果斷有魄力、關鍵時刻總能扛事，只有你自己知道每次拍板前其實在腦中演練過無數次最壞劇本，常在「立刻衝出去」與「再觀察一下」之間反覆拉扯。",
+    arbitrationRule:
+      "先算後攻：把西方水土的審慎用來「事前做盡職調查與寫死停損線」，一旦底線確認完畢，就把舞台交給東方格局的銳氣果斷出手。",
+    dualTrackAction:
+      "建立「48 小時風險沙盤＋果斷執行」雙段機制：前兩天盡情把所有風險寫成清單並設好上限，時間一到立刻切換進攻模式，絕不在執行中途回頭內耗。",
+    shortTermOwner: "西方水土謹慎（事前風險盤點與底線鎖定）",
+    longTermOwner: "八字銳氣格局（鎖定底線後全力開疆拓土）",
+  },
+  WEST_HD_SPLIT_DEF_VS_SINGLE_FOCUS: {
+    id: "WEST_HD_SPLIT_DEF_VS_SINGLE_FOCUS",
+    category: "西方內部衝突",
+    title: "人類圖多區定義橋接 × 星盤天頂單線深耕",
+    schoolAName: "人類圖（二分／三分人能量結構）",
+    schoolBName: "西洋星盤（天頂志業與土星單點深耕）",
+    schoolAVoice: "能量中心分成兩個以上獨立區塊，天生需要透過不同場域、異質夥伴或適度切換視角來完成內在拼圖的橋接。",
+    schoolBVoice: "星盤天頂與土星架構強調長期鎖定一條主軸累積公信力，過度分散容易稀釋專業辨識度。",
+    whyTheyDisagree:
+      "人類圖談的是「你的大腦與能量怎麼運轉最順暢（需要多點激盪與外部橋接）」，星盤天頂談的是「社會如何記住你的專業品牌（需要清晰單一標籤）」。",
+    realLifeFeeling:
+      "如果整週被關在同一個環境孤軍奮戰，靈感會迅速乾涸；但一旦跨領域嘗試太多方向，又會焦慮自己是不是不夠專精。",
+    arbitrationRule:
+      "外一內多：對外維持清晰的單一核心定位（滿足星盤天頂公信力），對內則保留跨界交流與多元夥伴協作（滿足人類圖橋接需求）。",
+    dualTrackAction:
+      "把你的多元靈感與跨界人脈全部收斂服務於「同一個核心專業招牌」，每週固定安排一次與不同領域夥伴的腦力激盪，既不孤單也不失焦。",
+    shortTermOwner: "人類圖定義結構（透過外部場域與夥伴保持能量流通）",
+    longTermOwner: "星盤天頂主軸（將多元經驗沉澱成單一高溢價品牌）",
   },
   CROSS_HIGH_CONSENSUS_GUARD: {
     id: "CROSS_HIGH_CONSENSUS_GUARD",

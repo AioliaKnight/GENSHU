@@ -536,17 +536,60 @@ export function composePersonalTopicDeepDossier(params: {
       ? `綜合評分落在 ${params.score} 分（可塑進階區），結構底子不差，關鍵在避開特定盲區並單點突破。`
       : `綜合評分目前為 ${params.score} 分（承壓校準區），代表此領域結構張力較強，優先守住底線與減負即可轉危為機。`;
 
+  const domainDerivMap: Record<
+    PersonalTopicKey,
+    { label1: string; detail1: string; label2: string; detail2: string }
+  > = {
+    personality: {
+      label1: "先天性格底盤（八字 × 紫微命宮）",
+      detail1: `從【${params.dayMasterLabel}】的陰陽氣質切入，疊加【${params.ziweiAnchor}】的處事慣性，鎖定你在壓力下最真實的反應模式。`,
+      label2: "內外驅動與決策開關（星盤 × 人類圖）",
+      detail2: `核對【${params.westAnchor}】的自我認同需求，並以【${params.hdAnchor}】界定最省力的啟動節奏與情緒邊界。`,
+    },
+    career: {
+      label1: "事業格局與舞台承載（八字 × 官祿宮）",
+      detail1: `評估【${params.dayMasterLabel}】的職場爆發點，對照【${params.ziweiAnchor}】的權責承接力，判斷你適合單兵深挖還是帶隊統御。`,
+      label2: "社會公信與長期定位（天頂 × 人類圖）",
+      detail2: `結合【${params.westAnchor}】的職涯志業訊號與【${params.hdAnchor}】的協作方式，算出最容易拉開身價的專業切口。`,
+    },
+    wealth: {
+      label1: "進帳引擎與財庫結構（八字 × 財帛宮）",
+      detail1: `先看【${params.dayMasterLabel}】的承財底氣，再查【${params.ziweiAnchor}】的資金流向與祿忌互動，分開檢驗賺錢力與留財力。`,
+      label2: "風險耐受與配置節律（木金相位 × 權威）",
+      detail2: `透過【${params.westAnchor}】的金錢安全感模式與【${params.hdAnchor}】的拍板檢核，找出最容易衝動漏財的心理觸發點。`,
+    },
+    love: {
+      label1: "伴侶互動與承諾結構（日支 × 夫妻宮）",
+      detail1: `以【${params.dayMasterLabel}】的情感表達底色為軸，交叉驗證【${params.ziweiAnchor}】的相處張力與長期維繫條件。`,
+      label2: "依附需求與情緒共鳴（金月相位 × 角色）",
+      detail2: `拆解【${params.westAnchor}】對親密與安全感的深層期待，搭配【${params.hdAnchor}】確認關係中最不內耗的溝通距離。`,
+    },
+    health: {
+      label1: "體質偏性與臟腑負荷（五行強弱 × 疾厄宮）",
+      detail1: `依據【${params.dayMasterLabel}】的五行流通平衡，對照【${params.ziweiAnchor}】的流年承壓指標，標出優先保養的關鍵系統。`,
+      label2: "過載訊號與修復節律（火星 × 非我警訊）",
+      detail2: `核對【${params.westAnchor}】的壓力釋放路徑與【${params.hdAnchor}】的精力耗損警訊，制定可長期落地的日常回血方案。`,
+    },
+    social: {
+      label1: "外緣磁場與圈層品質（遷移 × 交友宮）",
+      detail1: `從【${params.dayMasterLabel}】的待人風格出發，比對【${params.ziweiAnchor}】的貴人引薦力與合作防雷線。`,
+      label2: "人脈槓桿與邊界策略（木星 × 人生角色）",
+      detail2: `對照【${params.westAnchor}】的資源擴張場域與【${params.hdAnchor}】的互動節奏，定出最能吸引同頻戰友的經營策略。`,
+    },
+  };
+  const dd = domainDerivMap[params.topicKey];
+
   return {
     derivationSteps: [
       {
         step: "01",
-        label: "東方骨架定位（八字 × 紫微）",
-        detail: `以【${params.dayMasterLabel}】為本命核心，交叉核對【${params.ziweiAnchor}】的宮位強弱與四化互動，先定出此領域的結構底盤。`,
+        label: dd.label1,
+        detail: dd.detail1,
       },
       {
         step: "02",
-        label: "西方心理與節律校驗（星盤 × 人類圖）",
-        detail: `對照【${params.westAnchor}】的心理驅動力與【${params.hdAnchor}】的決策機制，拆解你在真實情境下的自然反應與潛在消耗點。`,
+        label: dd.label2,
+        detail: dd.detail2,
       },
       {
         step: "03",

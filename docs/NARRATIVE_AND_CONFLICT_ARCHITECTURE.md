@@ -87,3 +87,17 @@
 - **`/overview`（`MasterOverviewPanel.tsx`）**：呈現「四幕敘事卷宗」、「三層時間縱深（本命 × 大運 × 流年）」與「跨派系衝突仲裁精華」。
 - **`/cross`（`CrossVerificationPanel.tsx`）**：呈現完整的「跨派系衝突圖譜與雙派對話仲裁室」，與既有 6×10 東西方深度驗證矩陣互補。
 - **品質驗證**：執行 `sync-knowledge-db.mjs --manifest-only`、`npm run kb:audit`、`npm run typecheck` 與 Suite 04 編輯守門測試全數通過。
+
+---
+
+## 六、v11.1 演算法與敘事深化紀錄
+
+1. **衝突圖譜演算法優化（`schoolConflictGraphEngine.ts`）**
+   - 擴充至 **14 組具名衝突偵測器**（新增「八字銳氣格局 × 西方水土謹慎」與「人類圖多區定義橋接 × 星盤天頂單線深耕」），並於《窮通寶鑑》偵測中納入「僅見輔候」次級缺候判斷。
+   - 導入 **峰值加權張力指數（`0.55 × MaxSeverity + 0.45 × AvgSeverity + 離散度修正`）**，避免單一高強度矛盾被次要訊號稀釋。
+   - 導入 **多元類別平衡排序（`selectDiverseTopConflicts`）**，優先從各個不同衝突維度各取最強訊號，杜絕單一陣營衝突洗版，並動態擷取最高落差維度的真實 `strongestVoice` 與 `sharpestDissent`。
+2. **四幕敘事多架構與反重複去重（`narrativeComposerEngine.ts`）**
+   - 實作 `createMotifTracker()` 跨幕反重複去重器，確保相鄰段落不重複使用相同比喻。
+   - 第二幕（結構溯源）提供「由外而內／由內而外／雙軸對照」3 套骨架、第四幕（破局劇本）提供「時間窗雙軌／攻守配比／三段節奏」3 套骨架，並融入人類圖滿足感（`signature`）與非我警訊（`notSelf`）。
+3. **個人六大專論專屬推導語彙與純文字卷宗同步**
+   - `studioDeepNarrativeDB.ts` 為性格、事業、財富、伴侶、健康、貴人六大專題各自配備領域原生推導語彙，徹底消除跨分頁重複推導句型；`overallSynthesisEngine.ts` 同步將三層時間縱深、跨派系仲裁與四幕收束金句納入可複製／列印純文字卷宗（`plainTextBrief`）。

@@ -2,6 +2,16 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.1] — 2026-12-16 — 敘事多架構深化與衝突仲裁演算法二次檢核優化
+
+- **跨派系衝突圖譜演算法升級（`schoolConflictGraphEngine.ts` ＋ `schoolConflictArbitrationDB.ts`）**：
+  - 擴充至 **14 組具名衝突劇本**（新增「八字銳氣衝鋒 × 西方水土謹慎」與「人類圖多區定義橋接 × 星盤天頂單線深耕」），並補強《窮通寶鑑》「僅見輔候」次級調候缺口偵測。
+  - 導入 **峰值加權張力指數**（`0.55 × 最高衝突 + 0.45 × 平均衝突 + 跨維度離散度修正`）與 **多元類別平衡排序（`selectDiverseTopConflicts`）**，避免單一陣營衝突洗版；東西落差證據同步動態擷取真實最高落差維度之 `strongestVoice` 與 `sharpestDissent`。
+- **確定性四幕敘事引擎深化（`narrativeComposerEngine.ts`）**：
+  - 實作跨幕反重複去重器（`createMotifTracker`），並為第二幕（由外而內／由內而外／雙軸對照）與第四幕（時間窗雙軌／攻守配比／三段節奏）各建立 3 套確定性敘事骨架，同時融入人類圖原廠滿足感（`signature`）與非我警示（`notSelf`）。
+- **個人專論六領域原生推導語彙與純文字卷宗整合**：
+  - `studioDeepNarrativeDB.ts` 為六大人生專論全面改寫為領域專屬推導步驟；`overallSynthesisEngine.ts` 同步將三層時間縱深、跨派系衝突仲裁與四幕收束金句寫入可複製／列印純文字卷宗（`plainTextBrief`）。
+
 ## [v11.0] — 2026-12-16 — 敘事策展引擎 × 跨派系衝突仲裁圖譜 × 三層時間縱深系統（Phase 1–3 全量整合）
 
 - **專案內部架構文件**：新增 `docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`，完整定義零 AI 幻覺前提下的確定性敘事架構、四大衝突類型仲裁協議與三層時間縱深模型。

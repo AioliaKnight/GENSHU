@@ -15,10 +15,13 @@ import { auditQiongtongAndDitiansui } from "../data/baziQiongtongDitiansuiDB";
 import { findZiWeiPalace } from "../data/ziweiSynthesisDB";
 
 /**
- * GENSHU · 玄樞 — 跨派系衝突圖譜偵測與仲裁演算法引擎（v11.0 Phase 1）
+ * GENSHU · 玄樞 — 跨派系衝突圖譜偵測與仲裁演算法引擎（v11.1 優化版）
  *
- * 100% 確定性偵測東方內部、流派法門、西方內部與東西跨脈之具名衝突，
- * 計算衝突強度（0–100）、附上即時實算證據節點，並輸出雙派對話與分層仲裁規則。
+ * 升級要點：
+ * 1. 14 組具名衝突偵測器（涵蓋東方內部、流派法門、西方內部、東西跨脈與全盤同頻檢核）
+ * 2. 峰值加權張力演算法（Peak-Weighted Tension = 0.55 * Max + 0.45 * Avg + 離散度修正）
+ * 3. 多元類別平衡排序（Category-Diverse Ranking），避免單一陣營衝突洗版
+ * 4. 動態擷取最高落差維度之最強發聲與最銳反證，讓每一筆衝突證據 100% 貼合實算盤面
  */
 
 export interface DetectedSchoolConflict {
@@ -54,7 +57,7 @@ function clamp(n: number, min = 0, max = 100): number {
 
 function toSeverityLabel(sev: number): DetectedSchoolConflict["severityLabel"] {
   if (sev >= 74) return "高強度張力";
-  if (sev >= 54) return "中度拉扯";
+  if (sev >= 56) return "中度拉扯";
   return "溫和提醒";
 }
 
@@ -85,6 +88,41 @@ function buildEntry(
     shortTermOwner: script.shortTermOwner,
     longTermOwner: script.longTermOwner,
   };
+}
+
+/**
+ * Category-diverse ranker: selects the highest-severity conflict from each distinct
+ * conflict category first, then fills remaining slots (up to maxItems) by raw severity.
+ */
+function selectDiverseTopConflicts(
+  candidates: DetectedSchoolConflict[],
+  maxItems = 4
+): DetectedSchoolConflict[] {
+  const sorted = [...candidates].sort((a, b) => b.severity - a.severity);
+  const picked: DetectedSchoolConflict[] = [];
+  const seenCategories = new Set<SchoolConflictCategory>();
+  const pickedIds = new Set<SchoolConflictId>();
+
+  // Pass 1: top conflict per distinct category
+  for (const item of sorted) {
+    if (picked.length >= maxItems) break;
+    if (!seenCategories.has(item.category)) {
+      picked.push(item);
+      seenCategories.add(item.category);
+      pickedIds.add(item.id);
+    }
+  }
+
+  // Pass 2: fill remaining slots by highest raw severity
+  for (const item of sorted) {
+    if (picked.length >= maxItems) break;
+    if (!pickedIds.has(item.id)) {
+      picked.push(item);
+      pickedIds.add(item.id);
+    }
+  }
+
+  return picked.sort((a, b) => b.severity - a.severity);
 }
 
 export function buildSchoolConflictReport(params: {
@@ -125,7 +163,9 @@ export function buildSchoolConflictReport(params: {
   const wealthPalace = findZiWeiPalace(ziwei.palaces, "財帛");
   const wealthHasJi = Boolean(
     wealthPalace?.majorStars.some((s) => s.mutagen === "忌") ||
-      ziwei.huaJiAlerts.some((a) => a.basis.includes("財帛") || a.basis.includes("流年") || a.description.includes("財"))
+      ziwei.huaJiAlerts.some(
+        (a) => a.basis.includes("財帛") || a.basis.includes("流年") || a.description.includes("財")
+      )
   );
   if (!isJiYear && annualScore >= 64 && wealthHasJi) {
     detected.push(
@@ -138,7 +178,7 @@ export function buildSchoolConflictReport(params: {
     );
   }
 
-  // 2. EAST_ZIPING_PATTERN_VS_QIONGTONG_CLIMATE
+  // 2. EAST_ZIPING_PATTERN_VS_QIONGTONG_CLIMATE (Detects both full missing & partial auxiliary-only gap)
   const allStems = bazi.pillars.flatMap((p) => [
     p.gan,
     ...(p.hiddenStems || []).map((h) => h.gan),
@@ -148,14 +188,15 @@ export function buildSchoolConflictReport(params: {
     monthBranch: bazi.pillars[1]?.zhi || "寅",
     allStemsAndHidden: allStems,
   });
-  const qtMissing = Boolean(qt && qt.presentStems.length === 0);
-  if (qt && qtMissing) {
+  const qtFullMissing = Boolean(qt && qt.presentStems.length === 0);
+  const qtPartialGap = Boolean(qt && !qtFullMissing && qt.grade.includes("僅見輔候"));
+  if (qt && (qtFullMissing || qtPartialGap)) {
     detected.push(
       buildEntry(
         "EAST_ZIPING_PATTERN_VS_QIONGTONG_CLIMATE",
-        70,
+        qtFullMissing ? 75 : 62,
         `子平月令定格【${dm.patternName}】（日主 ${dm.gan}${dm.element}・${dm.strengthLabel}）`,
-        `《窮通寶鑑》${dm.gan}生${qt.entry.monthBranch}月急需調候「${qt.entry.priorityStems.join("、")}」，原局透出偏弱`
+        `《窮通寶鑑》${dm.gan}生${qt.entry.monthBranch}月${qtFullMissing ? "急缺主調候" : "僅見輔候、尚缺主調候"}「${qt.missingStems.join("、") || qt.entry.priorityStems.join("、")}」（${qt.grade.split("・")[0]}）`
       )
     );
   }
@@ -165,7 +206,7 @@ export function buildSchoolConflictReport(params: {
     detected.push(
       buildEntry(
         "EAST_BAZI_STRONG_VS_ZIWEI_PRESSURE",
-        62 + Math.round((pressureScore - 60) * 0.8),
+        62 + Math.round((pressureScore - 60) * 0.85),
         `八字日主【${dm.gan}${dm.element}】強弱指數 ${dm.strengthScore}（${dm.strengthLabel}）`,
         `紫微 ${targetYear} 流年壓力指數達 ${pressureScore}/100`
       )
@@ -198,7 +239,7 @@ export function buildSchoolConflictReport(params: {
     detected.push(
       buildEntry(
         "WEST_ASTRO_FIRE_IMPULSE_VS_HD_WAIT",
-        74,
+        75,
         `西洋星盤帶火象驅動（太陽${natalChart.sunSign}／火星${mars?.sign || natalChart.ascendantSign}）`,
         `人類圖【${humanDesign.type}】策略要求「${humanDesign.strategy}」・權威「${humanDesign.authority.split("（")[0]}」`
       )
@@ -222,7 +263,7 @@ export function buildSchoolConflictReport(params: {
   }
 
   // 7. WEST_SUN_DRIVE_VS_MOON_SECURITY
-  const signElement = (sign: string): string => {
+  const signElement = (sign: string): "火" | "土" | "風" | "水" => {
     if (["白羊座", "牡羊座", "獅子座", "射手座"].includes(sign)) return "火";
     if (["金牛座", "處女座", "摩羯座"].includes(sign)) return "土";
     if (["雙子座", "天秤座", "水瓶座"].includes(sign)) return "風";
@@ -234,46 +275,88 @@ export function buildSchoolConflictReport(params: {
     detected.push(
       buildEntry(
         "WEST_SUN_DRIVE_VS_MOON_SECURITY",
-        64,
+        65,
         `太陽【${natalChart.sunSign}（${sunEl}象）】× 天頂【${natalChart.midheavenSign}】驅動對外開拓`,
         `月亮【${natalChart.moonSign}（${moonEl}象）】重視內在安全感與穩定歸屬`
       )
     );
   }
 
-  // 8 & 9. CROSS_EAST_OPPORTUNITY_VS_WEST_BURNOUT / CROSS_EAST_TIGHT_VS_WEST_AWAKENING
+  // 8. WEST_HD_SPLIT_DEF_VS_SINGLE_FOCUS (New v11.1 detector)
+  if (
+    humanDesign.definition === "二分人" ||
+    humanDesign.definition === "三分人" ||
+    humanDesign.definition === "四分人"
+  ) {
+    detected.push(
+      buildEntry(
+        "WEST_HD_SPLIT_DEF_VS_SINGLE_FOCUS",
+        humanDesign.definition === "二分人" ? 60 : 66,
+        `人類圖屬【${humanDesign.definition}】（${humanDesign.definedCenters.length} 個定義中心、${humanDesign.channels.length} 條通道）`,
+        `星盤天頂【${natalChart.midheavenSign}】要求對外建立單一清晰的專業辨識招牌`
+      )
+    );
+  }
+
+  // 9. CROSS_BAZI_SHARPNESS_VS_WEST_WATER_CAUTION (New v11.1 detector)
+  const sharpPattern = /七殺|傷官|偏財|羊刃|建祿/.test(dm.patternName);
+  if (sharpPattern && (moonEl === "水" || moonEl === "土")) {
+    detected.push(
+      buildEntry(
+        "CROSS_BAZI_SHARPNESS_VS_WEST_WATER_CAUTION",
+        70,
+        `八字成【${dm.patternName}】（${dm.gan}${dm.element}日主，現實戰場自帶開拓銳氣）`,
+        `星盤月亮落【${natalChart.moonSign}（${moonEl}象）】，決策底層重視風險安全墊與審慎評估`
+      )
+    );
+  }
+
+  // 10 & 11. CROSS_EAST_OPPORTUNITY_VS_WEST_BURNOUT / CROSS_EAST_TIGHT_VS_WEST_AWAKENING
+  // Dynamically cite the actual highest-gap dimension from crossDimensions
+  const sortedGapDims = [...crossDimensions].sort(
+    (a, b) =>
+      Math.abs((b.eastAvg ?? 70) - (b.westAvg ?? 70)) -
+      Math.abs((a.eastAvg ?? 70) - (a.westAvg ?? 70))
+  );
+  const topGapDim = sortedGapDims[0];
   const ewGap = eastAvg - westAvg;
-  if (ewGap >= 8) {
+  if (ewGap >= 7) {
+    const dimHint = topGapDim
+      ? `，尤以【${topGapDim.dimension}】東 ${topGapDim.eastAvg ?? eastAvg} vs 西 ${topGapDim.westAvg ?? westAvg} 落差最顯著`
+      : "";
     detected.push(
       buildEntry(
         "CROSS_EAST_OPPORTUNITY_VS_WEST_BURNOUT",
-        66 + Math.min(24, Math.round(ewGap * 1.4)),
-        `東方五脈均分 ${eastAvg} 分（外在舞台與流年資源偏有利）`,
-        `西方五脈均分 ${westAvg} 分（心理電池與內在節律出現耗損警示）`
+        66 + Math.min(25, Math.round(ewGap * 1.45)),
+        `東方五脈均分 ${eastAvg} 分${dimHint}${topGapDim?.strongestVoice ? `（${topGapDim.strongestVoice}）` : ""}`,
+        `西方五脈均分 ${westAvg} 分（心理電池與內在節律警示${topGapDim?.sharpestDissent ? `：${topGapDim.sharpestDissent}` : ""}）`
       )
     );
-  } else if (ewGap <= -8) {
+  } else if (ewGap <= -7) {
+    const dimHint = topGapDim
+      ? `，尤以【${topGapDim.dimension}】東 ${topGapDim.eastAvg ?? eastAvg} vs 西 ${topGapDim.westAvg ?? westAvg} 反差最鮮明`
+      : "";
     detected.push(
       buildEntry(
         "CROSS_EAST_TIGHT_VS_WEST_AWAKENING",
-        66 + Math.min(24, Math.round(Math.abs(ewGap) * 1.4)),
-        `東方五脈均分 ${eastAvg} 分（流年現實面阻力較高、宜守底盤）`,
+        66 + Math.min(25, Math.round(Math.abs(ewGap) * 1.45)),
+        `東方五脈均分 ${eastAvg} 分${dimHint}（現實面阻力較高、宜守底盤）`,
         `西方五脈均分 ${westAvg} 分（行運與心理成長動能正值覺醒突破期）`
       )
     );
   }
 
-  // 10. CROSS_EAST_CAREER_PEAK_VS_WEST_LOVE_TENSION
+  // 12. CROSS_EAST_CAREER_PEAK_VS_WEST_LOVE_TENSION
   const careerDim = crossDimensions.find((d) => d.dimension === "事業官祿");
   const loveDim = crossDimensions.find((d) => d.dimension === "感情人際");
   if (careerDim && loveDim) {
     const cScore = careerDim.weightedScore ?? careerDim.confidence;
     const lScore = loveDim.weightedScore ?? loveDim.confidence;
-    if (cScore - lScore >= 12) {
+    if (cScore - lScore >= 11) {
       detected.push(
         buildEntry(
           "CROSS_EAST_CAREER_PEAK_VS_WEST_LOVE_TENSION",
-          62 + Math.min(20, cScore - lScore),
+          62 + Math.min(22, cScore - lScore),
           `事業官祿十脈加權 ${cScore} 分（主攻舞台氣場強勁）`,
           `感情人際十脈加權 ${lScore} 分（關係互動與時間界線相對吃緊）`
         )
@@ -281,7 +364,7 @@ export function buildSchoolConflictReport(params: {
     }
   }
 
-  // 11. CROSS_NAME_GAP_VS_NATAL_STRENGTH
+  // 13. CROSS_NAME_GAP_VS_NATAL_STRENGTH
   if (nameology.baziMatchScore < 68 && eastAvg >= 68) {
     detected.push(
       buildEntry(
@@ -293,35 +376,37 @@ export function buildSchoolConflictReport(params: {
     );
   }
 
-  // Sort by severity descending & keep top 4 distinct conflicts
-  detected.sort((a, b) => b.severity - a.severity);
+  // Category-diverse top-4 selection
   const topConflicts =
     detected.length > 0
-      ? detected.slice(0, 4)
+      ? selectDiverseTopConflicts(detected, 4)
       : [
           buildEntry(
             "CROSS_HIGH_CONSENSUS_GUARD",
-            46,
+            45,
             `東方五脈均分 ${eastAvg} 分，與 ${targetYear} 流年方向一致`,
             `西方五脈均分 ${westAvg} 分，東西同頻無劇烈派系對撞`
           ),
         ];
 
+  // Peak-weighted tension index + cross-dimension dispersion bonus
+  const avgDispersion =
+    crossDimensions.length > 0
+      ? crossDimensions.reduce((acc, d) => acc + (d.dispersion ?? 0), 0) / crossDimensions.length
+      : 0;
+  const maxSev = topConflicts[0]?.severity ?? 35;
+  const avgSev =
+    topConflicts.reduce((acc, item) => acc + item.severity, 0) / Math.max(1, topConflicts.length);
   const overallTensionIndex =
     detected.length > 0
-      ? clamp(
-          Math.round(
-            topConflicts.reduce((acc, item) => acc + item.severity, 0) / topConflicts.length
-          ),
-          35,
-          95
-        )
+      ? clamp(Math.round(maxSev * 0.55 + avgSev * 0.45 + Math.min(6, avgDispersion * 0.25)), 38, 96)
       : 32;
 
   const dominantConflictType = topConflicts[0].category;
+  const distinctCatCount = new Set(topConflicts.map((c) => c.category)).size;
   const executiveArbitration =
     detected.length > 0
-      ? `演算法在十脈結構中偵測到 ${detected.length} 組具名派系張力，首要焦點為【${topConflicts[0].title}】（張力 ${topConflicts[0].severity}/100）。面對不同派系給出相反訊號時，核心原則在於「分層裁決」：短期動作交給「${topConflicts[0].shortTermOwner}」把關風險，長期方向交給「${topConflicts[0].longTermOwner}」放大複利。`
+      ? `演算法跨 ${distinctCatCount} 大派系軸線偵測到 ${detected.length} 組具名張力，首要焦點落在【${topConflicts[0].title}】（強度 ${topConflicts[0].severity}/100）。面對不同派系給出相反訊號，關鍵在於「分層裁決」：短期防線交給「${topConflicts[0].shortTermOwner}」把關風險，長期方向交給「${topConflicts[0].longTermOwner}」放大複利。`
       : `東西十脈與內部派系高度同頻（張力指數僅 ${overallTensionIndex}/100），無劇烈派系對撞；今年適合將 80% 精力直接押注核心主線，同時保留事前停損檢核避免順風盲點。`;
 
   return {

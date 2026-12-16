@@ -937,6 +937,8 @@ export function buildMasterSynthesis(params: {
     hdProfile: humanDesign.profile,
     hdStrategy: humanDesign.strategy,
     hdAuthorityShort: humanDesign.authority.split("（")[0],
+    hdSignature: humanDesign.signature,
+    hdNotSelf: humanDesign.notSelf,
     targetYear,
     annualGZ,
     peakMonthsText: peakMonths.slice(0, 2).map((m) => `${m.monthName}(${m.ganZhi})`).join("、") || "喜用旺月",
@@ -944,6 +946,26 @@ export function buildMasterSynthesis(params: {
     conflictReport: schoolConflictReport,
     temporalNarrative: temporalLayerNarrative,
   });
+
+  const enrichedPlainTextBrief = [
+    plainTextBrief,
+    `────────────────────────`,
+    `【三層時間縱深定調】${temporalLayerNarrative.arcTitle}（${temporalLayerNarrative.arcTag}）`,
+    temporalLayerNarrative.horizonSummary,
+    `• 跨年策略：${temporalLayerNarrative.multiYearStrategy}`,
+    `────────────────────────`,
+    `【跨派系衝突仲裁（張力 ${schoolConflictReport.overallTensionIndex}/100）】`,
+    schoolConflictReport.executiveArbitration,
+    ...(schoolConflictReport.conflicts[0]
+      ? [
+          `• 首要張力：${schoolConflictReport.conflicts[0].title}`,
+          `• 雙軌解方：${schoolConflictReport.conflicts[0].dualTrackAction}`,
+        ]
+      : []),
+    `────────────────────────`,
+    `【四幕敘事卷宗收束金句（${fourActNarrative.voiceTitle}）】`,
+    `「${fourActNarrative.closingMotto}」`,
+  ].join("\n");
 
   return {
     overallScore,
@@ -966,6 +988,6 @@ export function buildMasterSynthesis(params: {
     schoolConflictReport,
     temporalLayerNarrative,
     fourActNarrative,
-    plainTextBrief,
+    plainTextBrief: enrichedPlainTextBrief,
   };
 }

@@ -5,17 +5,19 @@ import type { SchoolConflictReport } from "./schoolConflictGraphEngine";
 import type { TemporalLayerNarrative } from "../data/temporalLayerNarrativeDB";
 
 /**
- * GENSHU · 玄樞 — 確定性四幕敘事策展引擎（v11.0 Phase 2）
+ * GENSHU · 玄樞 — 確定性四幕敘事策展引擎（v11.1 優化版）
  *
- * 透過命盤特徵確定性雜湊種子（Deterministic Chart Seed）＋ 五大五行敘事聲線
- * ＋ 反重複去重器（Anti-Echo Motif Tracker），將八字、紫微、星盤、人類圖、
- * 派系衝突仲裁與三層時間縱深織成四幕式連貫專論。
+ * 升級要點：
+ * 1. 內建 Anti-Echo MotifTracker（跨幕反重複去重器），避免同一比喻或慣用語在相鄰段落重覆出現
+ * 2. 第二幕（結構溯源）與第四幕（破局劇本）各備 3 套截然不同的敘事骨架（由外而內／由內而外／雙軸對照；時間窗／攻守配比／三階段推進）
+ * 3. 融入人類圖原廠滿足感（signature）與非我警示（notSelf），讓每張命盤讀來皆如專屬策士深談
  */
 
 export interface FourActNarrativeDossier {
   voiceElement: ElementName;
   voiceTitle: string;
   voiceTagline: string;
+  architectureVariant: string;
   acts: {
     actNumber: "第一幕" | "第二幕" | "第三幕" | "第四幕";
     actTitle: string;
@@ -23,6 +25,23 @@ export interface FourActNarrativeDossier {
     body: string;
   }[];
   closingMotto: string;
+}
+
+export interface MotifTracker {
+  claim: (key: string, primary: string, fallback: string) => string;
+}
+
+export function createMotifTracker(): MotifTracker {
+  const used = new Set<string>();
+  return {
+    claim(key: string, primary: string, fallback: string): string {
+      if (used.has(key)) {
+        return fallback;
+      }
+      used.add(key);
+      return primary;
+    },
+  };
 }
 
 export function computeChartNarrativeSeed(signature: string): number {
@@ -56,6 +75,8 @@ export function composeFourActNarrative(params: {
   hdProfile: string;
   hdStrategy: string;
   hdAuthorityShort: string;
+  hdSignature?: string;
+  hdNotSelf?: string;
   targetYear: number;
   annualGZ: string;
   peakMonthsText: string;
@@ -64,6 +85,7 @@ export function composeFourActNarrative(params: {
   temporalNarrative: TemporalLayerNarrative;
 }): FourActNarrativeDossier {
   const seed = computeChartNarrativeSeed(params.chartSignature);
+  const tracker = createMotifTracker();
   const voice =
     NARRATIVE_VOICE_AND_METAPHOR_DB[params.primaryXi] || NARRATIVE_VOICE_AND_METAPHOR_DB["土"];
 
@@ -73,21 +95,72 @@ export function composeFourActNarrative(params: {
   const closingMotto = pickBySeed(voice.closingMottos, seed, 3);
 
   const topConflict = params.conflictReport.conflicts[0];
+  const secondaryConflict = params.conflictReport.conflicts[1];
 
-  const act1Body = `${opener} 放在十年大運與 ${params.targetYear}（${params.annualGZ}）流年的長焦鏡頭裡看，你目前正處於「${params.temporalNarrative.arcTitle}」——${params.temporalNarrative.horizonSummary}`;
+  const growthPhrase = tracker.claim("growth", voice.metaphorBank.growth, "把先天長板沉澱為長期專業溢價");
+  const timingPhrase = tracker.claim("timing", voice.metaphorBank.timing, "在旺月集中火力、在守月穩住安全墊");
+  const riskPhrase = tracker.claim("risk", voice.metaphorBank.risk, "戰線過散導致核心成果被稀釋");
 
-  const act2Body = `${structureConnector} 東方結構以【${params.dayMasterLabel}・${params.patternName}】為底盤，搭配紫微【${params.ziweiPattern}】，決定了你在現實舞台上最擅長「${voice.metaphorBank.growth}」；西方心理層面則由太陽【${params.sunSign}】定下外顯志業目標、月亮【${params.moonSign}】守住情緒安全感底線，並由上升【${params.ascendantSign}】塑造第一眼氣場。當這股能量落回日常行動時，人類圖【${params.hdType} ${params.hdProfile}】提醒你務必順著「${params.hdStrategy}」與「${params.hdAuthorityShort}」啟動，才能把先天潛能轉換成最省力的長期成果。`;
+  const hdSignText = params.hdSignature ? `「${params.hdSignature}」的順流滿足感` : "最省力的順流狀態";
+  const hdNotSelfText = params.hdNotSelf ? `「${params.hdNotSelf}」` : "明顯耗電與煩躁";
 
+  // Act 1: Life Mirror Opener + Temporal Horizon
+  const act1Variant = seed % 2;
+  const act1Body =
+    act1Variant === 0
+      ? `${opener} 把鏡頭拉遠到本命、十年大運與 ${params.targetYear}（${params.annualGZ}）流年的交會點，你此刻正站在「${params.temporalNarrative.arcTitle}」的關鍵節點上——${params.temporalNarrative.horizonSummary}`
+      : `${opener} 若只看眼前幾週的起伏很容易失焦；放進 ${params.targetYear}（${params.annualGZ}）與十年大運的縱深裡對照，你正處於「${params.temporalNarrative.arcTitle}」：${params.temporalNarrative.horizonSummary}`;
+
+  // Act 2: 3 Distinct Narrative Architectures for Structural Origin
+  const act2Arch = seed % 3;
+  let act2Body: string;
+  let archLabel: string;
+
+  if (act2Arch === 0) {
+    archLabel = "由外而內・骨架入心";
+    act2Body = `${structureConnector} 東方骨幹以【${params.dayMasterLabel}・${params.patternName}】立軸，搭配紫微【${params.ziweiPattern}】，讓你天生擅長「${growthPhrase}」；轉進西方心理層面，太陽【${params.sunSign}】拉高你的志業視野、月亮【${params.moonSign}】守住內在情緒底線，上升【${params.ascendantSign}】則定調了旁人對你的第一眼印象。日常啟動時，人類圖【${params.hdType} ${params.hdProfile}】提醒你順著「${params.hdStrategy}」與「${params.hdAuthorityShort}」拍板，就能穩定維持${hdSignText}。`;
+  } else if (act2Arch === 1) {
+    archLabel = "由內而外・節律定局";
+    act2Body = `${structureConnector} 先看你最內核的能量開關：人類圖【${params.hdType} ${params.hdProfile}】決定了你唯有依循「${params.hdStrategy}」並經過「${params.hdAuthorityShort}」確認，才能避開${hdNotSelfText}的內耗、進入${hdSignText}。再把這股節律對應到星盤——太陽【${params.sunSign}】與上升【${params.ascendantSign}】負責對外開局，月亮【${params.moonSign}】負責夜晚回血；最終落在東方八字【${params.dayMasterLabel}・${params.patternName}】與紫微【${params.ziweiPattern}】的現實舞台上，便化作「${growthPhrase}」的核心競爭力。`;
+  } else {
+    archLabel = "雙軸對照・攻守同構";
+    act2Body = `${structureConnector} 你的進攻軸由東方【${params.dayMasterLabel}・${params.patternName}】、紫微【${params.ziweiPattern}】與太陽【${params.sunSign}】共同驅動，特別適合「${growthPhrase}」；你的續航軸則由月亮【${params.moonSign}】、上升【${params.ascendantSign}】與人類圖【${params.hdType}（${params.hdAuthorityShort}）】把關。只要進攻時不忘傾聽內在節律、不在出現${hdNotSelfText}時硬撐，這套雙軸引擎就能跑出遠超同儕的長期複利。`;
+  }
+
+  // Act 3: School Conflict Dialogue (integrating primary + optional secondary conflict nuance)
   const act3Body = topConflict
-    ? `${tensionBridge} 本盤首要張力來自【${topConflict.title}】（${topConflict.category}・強度 ${topConflict.severity}/100）。${topConflict.whyTheyDisagree} 反映在真實日常中，${topConflict.realLifeFeeling} 對此，我們的分層仲裁原則非常明確：${topConflict.arbitrationRule}`
-    : `${tensionBridge} 目前東西十脈與內外部派系高度一致，沒有劇烈對撞；核心提醒在於防範「${voice.metaphorBank.risk}」，把順風能量收束在單一高勝率戰場。`;
+    ? `${tensionBridge} 本盤首要張力落在【${topConflict.title}】（${topConflict.category}・強度 ${topConflict.severity}/100）：一邊是${topConflict.schoolAName}看見的推力，另一邊是${topConflict.schoolBName}亮出的警示。${topConflict.whyTheyDisagree} 反映在日常體感上，${topConflict.realLifeFeeling} 仲裁原則非常明確：${topConflict.arbitrationRule}${
+        secondaryConflict
+          ? ` 此外，盤面亦同步偵測到次要張力【${secondaryConflict.title}】，宜一併納入今年決策清單。`
+          : ""
+      }`
+    : `${tensionBridge} 東西十脈與內外部派系目前高度同頻，無劇烈派系對撞；唯一需要防範的是順風中容易出現的「${riskPhrase}」，只要維持單點聚焦就能放大勝率。`;
 
-  const act4Body = `落實到 ${params.targetYear} 年的具體節奏，請緊扣喜用【${params.primaryXi}】「${voice.metaphorBank.timing}」的心法：把最重要的提案、談判、轉型或資產配置集中排在【${params.peakMonthsText}】順勢推進；遇到【${params.cautionMonthsText}】則提前降速檢核合約與現金流。${topConflict ? `同時直接執行衝突雙軌解方：${topConflict.dualTrackAction}` : ""} 只要守住這條長線節律，${params.temporalNarrative.multiYearStrategy}`;
+  // Act 4: 3 Distinct Narrative Architectures for Turning Playbook
+  const act4Arch = (seed >> 2) % 3;
+  let act4Body: string;
+
+  if (act4Arch === 0) {
+    act4Body = `回到 ${params.targetYear} 年的具體節奏，請牢記喜用【${params.primaryXi}】「${timingPhrase}」的韻律：將關鍵提案、談判、轉型或資產配置集中安排在【${params.peakMonthsText}】果斷推進；進入【${params.cautionMonthsText}】則提前放慢腳步、鎖緊合約與現金流。${
+      topConflict ? `同步落實衝突雙軌策略：${topConflict.dualTrackAction}` : ""
+    } 放眼未來三年，${params.temporalNarrative.multiYearStrategy}`;
+  } else if (act4Arch === 1) {
+    act4Body = `今年最穩妥的實戰順序是「先鎖風險、再押旺窗」：第一步先用雙軌紀律化解首要張力——${
+      topConflict
+        ? topConflict.dualTrackAction
+        : `嚴防「${riskPhrase}」，為每個大決定設定清楚的停損線與 48 小時冷靜期。`
+    } 第二步則緊扣喜用【${params.primaryXi}】「${timingPhrase}」的節律，在【${params.peakMonthsText}】集中推出年度代表作、在【${params.cautionMonthsText}】嚴守底倉。把這套節奏拉長到跨年視角，${params.temporalNarrative.multiYearStrategy}`;
+  } else {
+    act4Body = `把 ${params.targetYear} 年拆成三段來打最省力：前段先依【${params.hdAuthorityShort}】篩掉讓你陷入${hdNotSelfText}的消耗承諾，並落實【${
+      topConflict ? topConflict.shortTermOwner : `喜用${params.primaryXi}風控`
+    }】的短期防線；中段瞄準【${params.peakMonthsText}】全力放大主戰場成果，避開在【${params.cautionMonthsText}】硬碰硬；年底則把戰果系統化沉澱——${params.temporalNarrative.multiYearStrategy}`;
+  }
 
   return {
     voiceElement: voice.element,
     voiceTitle: voice.voiceTitle,
     voiceTagline: voice.voiceTagline,
+    architectureVariant: archLabel,
     acts: [
       {
         actNumber: "第一幕",
@@ -98,13 +171,15 @@ export function composeFourActNarrative(params: {
       {
         actNumber: "第二幕",
         actTitle: "結構溯源・十脈底層邏輯",
-        subtitle: `${params.dayMasterLabel} × ${params.hdType} ${params.hdProfile}`,
+        subtitle: `${archLabel} · ${params.dayMasterLabel}`,
         body: act2Body,
       },
       {
         actNumber: "第三幕",
         actTitle: "派系對話・張力與矛盾仲裁",
-        subtitle: topConflict ? `${topConflict.category}・張力 ${topConflict.severity}/100` : "東西十脈高度同頻",
+        subtitle: topConflict
+          ? `${topConflict.category}・張力 ${topConflict.severity}/100`
+          : "東西十脈高度同頻",
         body: act3Body,
       },
       {
