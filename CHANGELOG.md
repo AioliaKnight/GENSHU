@@ -2,6 +2,11 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.60] - 2026-12-17
+
+### Changed — Locked Canonical Character Bible for 玄小狐 (`canonicalLock` & Single-Tail Guardrail)
+- **Canonical Visual Lock (`src/lib/mascot/xuanhuProfile.ts`)**: Added `XUANHU_CHARACTER_BIBLE.canonicalLock` codifying strict single-tail anatomy (`嚴格單尾設計：僅有一條蓬鬆大尾自臀後向右側微揚，嚴禁雙尾或多尾`), 1:1.1 chibi幼狐 proportions, single floating tea-gold halo, pale cinnabar forehead dot, celadon neck ribbon, exact hex palette lock, and animation safe-zone rules to keep all future static and video assets 100% consistent.
+
 ## [v11.59] - 2026-12-17
 
 ### Changed — P1 Immersive 玄小狐 Ritual Cinema & Deliberately Paced Opening Calibration

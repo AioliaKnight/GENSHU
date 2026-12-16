@@ -42,6 +42,15 @@ export const XUANHU_CHARACTER_BIBLE = {
   ],
   personality:
     "外表軟萌愛撒嬌，內裡卻像熟讀東西六十五部典籍的從容伴讀。堅持玄樞「理性客觀、絕不宿命恐嚇」的原則——順風時替你歡呼，低潮時直接攤成軟麻糬陪你喘口氣。",
+  /** Locked visual & animation guardrails to prevent drift across static/video assets */
+  canonicalLock: {
+    proportion: "約 1:1.1 圓潤二頭身幼狐體態，大頭短肢，線條為均勻溫潤深墨勾線",
+    tailRule: "嚴格單尾設計：僅有「一條」蓬鬆大尾，自臀後自然向右側微揚、尾尖染淡硃砂（嚴禁雙尾或多尾）",
+    headGear: "頭頂僅懸浮「一枚」古茶金細圓星環，額心點「一枚」淡硃砂印",
+    neckwear: "頸部固定繫「一只」汝窯青瓷緞帶領結",
+    paletteLock: "主毛色為暖宣紙米白（#F8F5EE），耳內與領結為汝窯青瓷（#3A6D66），星環為古茶金（#82602d），額印與尾尖為淡硃砂（#DC6046）",
+    animationSafeZone: "1:1 居中構圖、純宣紙米白背景、固定鏡頭、禁止複雜手持道具變形，動作聚焦於眨眼、耳尖微動、單尾輕擺與茶金星環緩浮",
+  },
 } as const;
 
 export const XUANHU_POSES: Record<XuanHuPose, XuanHuPoseMeta> = {
