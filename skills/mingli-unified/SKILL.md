@@ -10,7 +10,7 @@ description: >-
   78-Card Rider-Waite-Smith Tarot v7.8 with 3-Axis Pictorial Interaction & 3D Kabbalah Tree of Life + Shem 72,
   24 Elder Futhark Runes + Bindrune & Crystal Studio, Calibrated 3-Lens East-West Compatibility, and Computational Metaphysics Living-Chart v2.0).
   Enforces zero-LLM deterministic engine-first calculation, Human Operating Manual positioning, 6x10 cross-system verification,
-  MCP 2026-07-28 unified tool execution, server-backed /api/kb delivery, CIS v6.1 visual purity, and automated regression + Playwright E2E checks.
+  MCP 2026-07-28 unified tool execution, server-backed /api/kb delivery, CIS v6.2 Five-Kiln visual purity, and automated regression + Playwright E2E checks.
 metadata:
   version: "5.0.0"
 ---
@@ -45,7 +45,7 @@ metadata:
    - Support seamless switching between **白話探索模式（Explorer）** and **專業命理師模式（Pro Workbench）** (full classical citations, `BAZI_SIHE` badges, local privacy client vault, Markdown/JSON/branded print report exports, AI-ready prompt export via `/api/mcp-export`, and MCP 2026 spec copy).
    - Always surface consistent **Time-Precision Degradation Notices** (`unknownTime: true`) and historical DST / Shichen boundary guards (`trueSolarTime.ts`).
 
-## 2. Design System Standards (CIS v6.1 · 宋代汝窯天青 × 宣紙／松煙雙極系統)
+## 2. Design System Standards (CIS v6.2 · 宋代名窯・同窯異色 × 宣紙／松煙雙極系統)
 
 - **Dual Theme Fidelity**: Surfaces, borders, and Song Five-Kiln mineral pigments maintain clear contrast in both Yang (`宣紙古韻`, `#e3dcd0` canvas) and Yin (`.theme-ink 松煙玄玉`, `#11100e` canvas) via semantic CSS variables (`src/app/globals.css` & `src/lib/palette.ts`). Never hardcode Tailwind rainbow palette classes or drop shadows (`--shadow-card: none`).
 - **3-Tier Mineral Tag System (`src/app/globals.css`)**:

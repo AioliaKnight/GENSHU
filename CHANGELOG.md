@@ -2,6 +2,13 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.36] - 2026-12-17
+### Docs & Chore (Full Internal Documentation Synchronization & KB Manifest Rebuild)
+- **重建知識庫單一事實清單（`src/lib/data/kbManifest.generated.ts`）**：透過 `node scripts/sync-knowledge-db.mjs --manifest-only` 自動同步至 **66 座典籍模組（2,326.8 KB / 35,378 行）**，確保首頁與 `/api/kb` 呈現即時數據。
+- **全倉 10 份核心內部文件全面對齊 v11.35 與 CIS v6.2**：
+  - 統一更新 `README.md`、`ARCHITECTURE.md`、`BRAND_CIS.md`、`AGENTS.md`、`docs/README.md`、`docs/AI_DEVELOPER_GUIDE.md`、`skills/mingli-unified/SKILL.md` 與 `skills/playwright-e2e-and-tdd/SKILL.md` 中的過時數據（64/65 座 → **66 座典籍**、19 頁 → **20 專館 / 21 條路由**、9 套 → **12 套 Skills**、CIS v6.1 → **CIS v6.2 宋代名窯・同窯異色**）。
+  - 於 `docs/ALGORITHM_SPEC_ATLAS.md` 補齊 **§ 2.14**（人類圖分定義橋接圖論、雙人連線合盤與印度吠陀 D10／Karana 規格），並於 `docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md` 補齊 **§ 八**（v11.28–v11.35 反套版敘事與「白話敘事 × 典籍緣故」雙軌規範）。
+
 ## [v11.35] - 2026-12-17
 ### Added (GitHub Open-Source Research Integration: Human Design Composite Connection Chart & Vedic D10 Dasamsa / Karana)
 - **新增第 66 座典籍資料庫：人類圖雙人合盤連線引擎（`humanDesignCompositeDB.ts`, `compatibilityEngine.ts`）**：參照 GitHub 開源專案 `jdempcy/hdkit`（★177）、`AnthonyDavidAdams/bodygraph-api` 與 `timvink/mcp-gethumandesign`，並依 Ra Uru Hu《人類圖全書（The Definitive Book of Human Design）》實作雙人疊盤精算：

@@ -146,3 +146,15 @@ BirthInput (raw)
   - `astroCore.ts`: Canonical `ZODIAC_SIGNS`, `norm360`, `CLASSICAL_RULER_ZH`, `CLASSICAL_RULER_KEY`.
   - `ganZhiCore.ts`: Canonical `STEMS`, `BRANCHES`, `ZHI_MAIN_STEM`, `GAN_ELEMENT`, `ZHI_ELEMENT`, `computeTenGod`, and WuXing tables.
 - **Visual Renderers (`src/lib/renderers/`)**: `crystalBraceletRenderer.ts` and `shareCardRenderer.ts` live outside `src/lib/engines/` so computational engines remain 100% pure calculation modules.
+### 2.14 人類圖分定義橋接圖論、雙人連線合盤與印度吠陀 D10／Karana（v11.32–v11.35）
+
+1. **人類圖分定義橋接圖論求解器（`humanDesignBridgingDB.ts`）**：
+   - 在 9 中心 × 36 通道無向圖中執行 BFS 連通分量分析（`getCenterComponentMap`），精確切分能量島嶼（`islands`）。
+   - **三階層橋接判定**：Tier 1（單閘門直連橋接，並合併整合迴路樞紐閘門 `10/20/34/57` 的次要通道至 `extraChannels` 避免漏算）→ Tier 2（相鄰島嶼雙端皆空通道 `direct_channel_bridge`）→ Tier 3（遠距分定義 `wide_split`，BFS 求解跨越未定義中轉中心的最短路徑與已握有的指向懸掛閘門）。
+   - 嚴格區分 `splitMode`（`none | single | simple_bridge | direct_channel_bridge | wide_split`），確保遠距二分人不會被誤判為無定義反映者。
+2. **人類圖雙人合盤連線引擎（`humanDesignCompositeDB.ts`，第 66 座典籍庫）**：
+   - 參照 `jdempcy/hdkit`、`AnthonyDavidAdams/bodygraph-api`、`timvink/mcp-gethumandesign` 與 Ra Uru Hu《人類圖全書》，對雙人 36 通道聯集嚴格分類 **電磁（Electromagnetic）／夥伴（Companionship）／主導（Dominance）／妥協（Compromise）** 四類通道，並判定 **9-0 至 5-4** 五大合盤定義模式。
+3. **紫微流月多流曜併列與空宮借星精準化（`ziweiHoroscopeEngine.ts`）**：
+   - 完整保留同宮多顆年度流曜並自動檢出《紫微斗數全書》「流祿會流馬（祿馬交馳）」格局；空宮流月明確標示所借對宮與主星並附上五虎遁月干四化原典出處。
+4. **印度吠陀 D10 十分盤與 11 半月日 Karana（`vedicPanchangDB.ts`）**：
+   - 參照 `northtara/jyotishganit` 與 `VedAstro/VedAstro`，依《Brihat Parashara Hora Shastra（BPHS）》實作 `computeDasamsaSignIndex`（陽宮起本宮、陰宮起第九宮，每 3° 一分）與 `computeVedicKarana`（60 半月日週期映射 7 可動＋4 固定半月日）。

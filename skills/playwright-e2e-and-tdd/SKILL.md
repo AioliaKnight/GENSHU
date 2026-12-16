@@ -21,7 +21,7 @@ metadata:
 Never report a task complete from memory or partial assumptions. Execute in order:
 
 ```bash
-npm run kb:audit   # 1. Offline audit of all 64 classical DB modules (zero network)
+npm run kb:audit   # 1. Offline audit of all 66 classical DB modules (zero network)
 npm run typecheck  # 2. Strict TypeScript check (tsc --noEmit)
 npm run verify     # 3. All 5 modular suites (01–05, 89+ assertions) + typecheck
 npm run build      # 4. Next.js 16 production & 20-route SSG build
