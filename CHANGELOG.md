@@ -2,6 +2,15 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v10.6] — 2026-12-16 — 現代命理語彙 × 藝術生活感融合、五大長期護城河首頁落地與全倉內部文件同步
+- **品牌單一事實源深化（`src/lib/brand.ts`）**：
+  - 在溫潤通俗的藝術生活語調中，自然融入具當代質感的命理學詞彙（**本命盤、流年節律、四柱八字、紫微飛星、星盤行運、五行氣場、喜用神、內在權威、十脈合參、活盤覺察**），達成「在通俗間更具質感」的品牌聲線。
+  - 新增 `brandMoats`（GENSHU 五大長期護城河：零 AI 幻覺確定性底座、活盤時間校準飛輪、AI 時代命理事實層與 MCP、跨文化典籍語意標準、數位覺察 × 實體造物美學）。
+- **首頁主視覺與品牌宇宙區塊延伸（`src/components/landing/LandingPageClient.tsx`）**：
+  - 升級首頁主標為「**在光影與星曆之間／讀懂你的本命盤與流年節律**」，眉標對齊 `GENSHU · ARCHITECTURE OF SELF, ILLUMINATED`，並於品牌宇宙區塊新增 5 欄瑞士細線結構的「**WHY GENSHU LASTS · 五大結構護城河**」展示牆。
+- **全倉核心內部文件同步與過時數據清零（`BRAND_CIS.md`、`README.md`、`docs/BUSINESS_BLUEPRINT.md`、`docs/PITCH_DECK_SCRIPT.md`）**：
+  - 統一升級為五重結構性護城河架構，並全面修正商業藍圖與募資簡報講稿中殘留的舊版計數（`55/58 座` → `59 座`、`19 SSG` → `21 條 SSG 路由`、`CIS v6.1` → `CIS v6.2`）。
+
 ## [v10.5] — 2026-12-16 — 強化「AI 時代新命理學 × 零 AI 幻覺」雙軸品牌差異化
 - **品牌核心差異化校準（`src/lib/brand.ts`、`LandingPageClient.tsx`、`BRAND_CIS.md`、`README.md`）**：
   - 在肯定 AI 時代帶來跨體系知識工程與白話普及契機的同時，鮮明標舉 **「零 AI 幻覺（Zero AI Hallucination）」** 作為 **GENSHU** 不可取代的技術護城河——底層秒級真太陽時、星曆與十脈排盤 100% 由確定性演算法即時推演，相同生辰絕不隨機飄移，並同步輸出結構化 AI 就緒脈絡。

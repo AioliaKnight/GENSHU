@@ -331,14 +331,14 @@ export function LandingPageClient() {
                     className="w-1.5 h-1.5 rounded-full"
                     style={{ backgroundColor: "var(--accent-brand)" }}
                   />
-                  <span>GENSHU · CONTEMPORARY SELF-NAVIGATION</span>
+                  <span>GENSHU · ARCHITECTURE OF SELF, ILLUMINATED</span>
                 </div>
 
                 <div className="space-y-4">
                   <h1 className="text-[32px] sm:text-5xl lg:text-[54px] font-bold tracking-[-0.02em] leading-[1.14] text-[var(--text-main)]">
-                    你的天賦出廠手冊
-                    <span className="block mt-1.5 font-serif-editorial font-normal tone-brand text-[26px] sm:text-[38px] lg:text-[42px] tracking-[0.04em]">
-                      東西十脈・雙鏡映照
+                    在光影與星曆之間
+                    <span className="block mt-1.5 font-serif-editorial font-normal tone-brand text-[25px] sm:text-[36px] lg:text-[40px] tracking-[0.04em]">
+                      讀懂你的本命盤與流年節律
                     </span>
                   </h1>
 
@@ -415,7 +415,7 @@ export function LandingPageClient() {
                     <div className="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 rounded-xl p-3.5 sm:p-4 bg-[var(--bg-page)]/86 backdrop-blur-xl border border-[var(--border-subtle)] space-y-2.5">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[10.5px] font-mono tracking-[0.14em] uppercase tone-brand font-bold">
-                          SPECIMEN · 雙鏡辯證預覽
+                          SPECIMEN · 十脈本命合參預覽
                         </span>
                         <span className="text-[10.5px] font-mono px-2 py-0.5 rounded-full pill-jade font-bold">
                           東西同頻 92%
@@ -744,6 +744,46 @@ export function LandingPageClient() {
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* 2B-2. Five Long-Term Brand Moats (Architectural Grid) */}
+            <div className="space-y-6">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div className="space-y-1.5">
+                  <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
+                    WHY GENSHU LASTS · 五大結構護城河
+                  </div>
+                  <h3 className="text-xl sm:text-3xl font-bold tracking-tight text-[var(--text-main)]">
+                    為什麼 GENSHU 在 AI 時代依然無可取代
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md leading-relaxed">
+                  從零 AI 幻覺的實算底座、活盤時間校準到實體造物美學，層層構築長期信任。
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+                {BRAND_IDENTITY.brandMoats.map((moat) => (
+                  <article
+                    key={moat.code}
+                    className="surface-card rounded-2xl p-5 border border-[var(--border-subtle)] flex flex-col justify-between gap-3"
+                  >
+                    <div className="space-y-2">
+                      <div className="text-[10px] font-mono tracking-[0.16em] uppercase tone-gold font-bold">
+                        {moat.code}
+                      </div>
+                      <h4 className="text-sm font-bold text-[var(--text-main)] leading-snug">
+                        {moat.title}
+                      </h4>
+                      <div className="text-[10px] font-mono text-[var(--text-muted)]">
+                        {moat.en}
+                      </div>
+                      <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)] pt-1">
+                        {moat.summary}
+                      </p>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
 
             {/* 2C. The Five GENSHU Vows (Editorial Hairline Manifesto) */}
