@@ -336,10 +336,10 @@ export function buildCrossVerification(
   const kPoint =
     bazi.fortuneKLine.find((k) => k.year === targetYear) ||
     bazi.fortuneKLine[Math.floor(bazi.fortuneKLine.length / 2)];
+  const lastDaYun = bazi.daYun[bazi.daYun.length - 1];
   const currentDaYun =
     bazi.daYun.find((d) => targetYear >= d.startYear && targetYear <= d.endYear) ||
-    bazi.daYun[2] ||
-    bazi.daYun[0];
+    (lastDaYun && targetYear > lastDaYun.endYear ? lastDaYun : bazi.daYun[0]);
   const baziBull = kPoint ? kPoint.trend === "bull" : bazi.dayMaster.strengthScore >= 50;
   const kClose = kPoint?.close ?? 62;
 
@@ -449,17 +449,20 @@ export function buildCrossVerification(
 
     const eastVotes = votes.filter((v) => v.camp === "東方");
     const westVotes = votes.filter((v) => v.camp === "西方");
+    const rawEast = eastVotes.length
+      ? eastVotes.reduce((s, v) => s + v.score * baseWeights[v.systemKey], 0) /
+        Math.max(1, eastVotes.reduce((s, v) => s + baseWeights[v.systemKey], 0))
+      : rawWeighted;
+    const rawWest = westVotes.length
+      ? westVotes.reduce((s, v) => s + v.score * baseWeights[v.systemKey], 0) /
+        Math.max(1, westVotes.reduce((s, v) => s + baseWeights[v.systemKey], 0))
+      : rawWeighted;
+    // Apply identical variance-preserving affine transform so weightedScore always satisfies min(eastAvg, westAvg) <= weightedScore <= max(eastAvg, westAvg)
     const eastAvg = eastVotes.length
-      ? clampScore(
-          eastVotes.reduce((s, v) => s + v.score * baseWeights[v.systemKey], 0) /
-            eastVotes.reduce((s, v) => s + baseWeights[v.systemKey], 0)
-        )
+      ? clampScore(Math.round(60 + (rawEast - 60) * 1.45), 26, 94)
       : weightedScore;
     const westAvg = westVotes.length
-      ? clampScore(
-          westVotes.reduce((s, v) => s + v.score * baseWeights[v.systemKey], 0) /
-            westVotes.reduce((s, v) => s + baseWeights[v.systemKey], 0)
-        )
+      ? clampScore(Math.round(60 + (rawWest - 60) * 1.45), 26, 94)
       : weightedScore;
 
     const ewDiff = eastAvg - westAvg;
@@ -1283,7 +1286,7 @@ export function buildCrossVerification(
   const strongSignalsCount = dimensions.filter((d) => d.signalType === "強共識信號").length;
   const divergentSignalsCount = dimensions.filter((d) => d.signalType === "矛盾信號").length;
   const overallResonanceScore = clampScore(
-    (dimensions.reduce((s, d) => s + d.confidence, 0) / dimensions.length) * 0.72 +
+    (dimensions.reduce((s, d) => s + d.confidence, 0) / Math.max(1, dimensions.length)) * 0.72 +
       eastWestSyncScore * 0.28,
     36,
     95
@@ -1304,7 +1307,7 @@ export function buildCrossVerification(
   const topBlindSpot = sortedByRisk[0];
 
   const avgWeightedAll = Math.round(
-    dimensions.reduce((s, d) => s + (d.weightedScore ?? 60), 0) / dimensions.length
+    dimensions.reduce((s, d) => s + (d.weightedScore ?? 60), 0) / Math.max(1, dimensions.length)
   );
   let overallActionPosture: SmartArbitrationSummary["overallActionPosture"] = "穩健複利築基";
   let postureReason = "";

@@ -58,7 +58,7 @@ export function FortuneKLineChart({
     return data.slice(start, start + windowSpan);
   }, [data, targetYear, windowSpan]);
 
-  const quant = useMemo(() => analyzeFortuneKLine(visibleData), [visibleData]);
+  const quant = useMemo(() => analyzeFortuneKLine(visibleData, targetYear), [visibleData, targetYear]);
 
   const width = 920;
   const height = 310;

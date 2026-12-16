@@ -134,10 +134,10 @@ export function buildMasterSynthesis(params: {
   };
   const dayPillarClassic = SIXTY_JIAZI_DB[bazi.pillars[2].ganZhi];
 
+  const lastDaYun = bazi.daYun[bazi.daYun.length - 1];
   const currentDaYun =
     bazi.daYun.find((d) => targetYear >= d.startYear && targetYear <= d.endYear) ||
-    bazi.daYun[2] ||
-    bazi.daYun[0];
+    (lastDaYun && targetYear > lastDaYun.endYear ? lastDaYun : bazi.daYun[0]);
   const kPoint =
     bazi.fortuneKLine.find((k) => k.year === targetYear) ||
     bazi.fortuneKLine[Math.floor(bazi.fortuneKLine.length / 2)];

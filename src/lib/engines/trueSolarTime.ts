@@ -144,6 +144,20 @@ export function detectHistoricalDst(
     }
   }
 
+  // Hong Kong / Macau historical DST (1946–1976, 1979: late April to mid-October)
+  if (isHkMacauBox && ((year >= 1946 && year <= 1976) || year === 1979)) {
+    const hkStart = year === 1979 ? 513 : 420;
+    const hkEnd = 1020;
+    if (md >= hkStart && md <= hkEnd) {
+      return {
+        active: true,
+        offsetMin: -60,
+        region: "港澳歷史夏令時",
+        note: `${year} 年香港／澳門實施夏令時，已自動將表定時間回撥 60 分鐘再計算真太陽時。`,
+      };
+    }
+  }
+
   // China Mainland historical DST (1986-1991, excluding Taiwan & HK/Macau & Singapore/Malaysia < 18°N)
   if (year >= 1986 && year <= 1991 && !isTaiwanBox && !isHkMacauBox && lat >= 18.0) {
     const cnStart = year === 1986 ? 504 : 412;

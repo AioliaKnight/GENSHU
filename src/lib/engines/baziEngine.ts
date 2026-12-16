@@ -688,13 +688,18 @@ export function calculateBazi(input: BirthInput): BaziResult {
   let prevClose = 55;
   const startKYear = Math.max(year + 15, (input.targetYear || new Date().getFullYear()) - 15);
   const clashes = ["子午", "丑未", "寅申", "卯酉", "辰戌", "巳亥"];
+  const sixHarmonies = ["子丑", "寅亥", "卯戌", "辰酉", "巳申", "午未"];
+  const firstDy = daYun[0];
+  const lastDy = daYun[daYun.length - 1];
 
   for (let y = startKYear; y < startKYear + 45; y++) {
     const age = y - year + 1;
     const lgz = yearGanZhi(y);
     const lg = lgz[0];
     const lz = lgz[1];
-    const activeDy = daYun.find((d) => y >= d.startYear && y <= d.endYear) || daYun[0];
+    const activeDy =
+      daYun.find((d) => y >= d.startYear && y <= d.endYear) ||
+      (lastDy && y > lastDy.endYear ? lastDy : firstDy && y < firstDy.startYear ? undefined : firstDy);
     const dyBoost = activeDy
       ? activeDy.favorability === "喜用"
         ? 8
@@ -711,19 +716,34 @@ export function calculateBazi(input: BirthInput): BaziResult {
 
     const isDayClash = clashes.some((c) => c.includes(lz) && c.includes(dayZhi) && lz !== dayZhi);
     const isMonthClash = clashes.some((c) => c.includes(lz) && c.includes(monthZhi) && lz !== monthZhi);
+    const isDayHarmony = sixHarmonies.some((h) => h.includes(lz) && h.includes(dayZhi) && lz !== dayZhi);
+    const isSuiYunBingLin = Boolean(activeDy && activeDy.ganZhi === lgz);
+    const suiYunDelta = isSuiYunBingLin
+      ? activeDy?.favorability === "喜用"
+        ? 4
+        : -6
+      : 0;
 
+    // Zero-drift AR(1) recurrence: steady-state equilibrium stays centered on 55 + dyBoost + yearDelta
     const open = Math.round(prevClose);
     const rawClose = Math.min(
       95,
       Math.max(
         18,
-        open * 0.55 + (55 + dyBoost + yearDelta) * 0.45 + (isDayClash ? -5 : 2) + (isMonthClash ? -3 : 0)
+        open * 0.55 +
+          (55 + dyBoost + yearDelta) * 0.45 +
+          (isDayClash ? -5 : isDayHarmony ? 3 : 0) +
+          (isMonthClash ? -3 : 0) +
+          suiYunDelta
       )
     );
     const close = Math.round(rawClose);
-    const wickVol = isDayClash || isMonthClash ? 12 : 6;
+    const wickVol = (isDayClash || isMonthClash ? 12 : 6) + (isSuiYunBingLin ? 5 : 0);
     const high = Math.min(98, Math.max(open, close) + wickVol);
-    const low = Math.max(10, Math.min(open, close) - (isDayClash ? 11 : isMonthClash ? 8 : 5));
+    const low = Math.max(
+      10,
+      Math.min(open, close) - (isDayClash ? 11 : isMonthClash ? 8 : 5) - (isSuiYunBingLin ? 4 : 0)
+    );
     const trend: FortuneKLinePoint["trend"] = close > open + 1 ? "bull" : close < open - 1 ? "bear" : "flat";
 
     const lTenGod = getTenGod(dayGan, lg);
@@ -735,8 +755,9 @@ export function calculateBazi(input: BirthInput): BaziResult {
     const tags: string[] = [lTenGod];
     if (lZhiTenGod !== lTenGod) tags.push(`支${lZhiTenGod}`);
     if (activeDy?.favorability === "喜用") tags.push("喜用大運");
-    if (activeDy?.ganZhi === lgz) tags.push("歲運並臨");
+    if (isSuiYunBingLin) tags.push("歲運並臨");
     if (isDayClash) tags.push("沖日支波動");
+    if (isDayHarmony) tags.push("日支六合");
     if (isMonthClash) tags.push("沖月令變動");
     if (xiYong.includes(zEl)) tags.push(`喜${zEl}`);
 

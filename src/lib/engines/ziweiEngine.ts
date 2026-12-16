@@ -187,6 +187,14 @@ export function calculateZiWei(input: BirthInput): ZiWeiResult {
       description: `大限與 ${targetYear} 流年出現「雙化忌疊沖」於【${yearlyJiStar}】（${yearlyJiPalace ? formatZiWeiPalaceName(yearlyJiPalace.name) : "核心宮位"}），該宮與對宮為年度首要風控焦點。`,
       basis: `大限化忌(${decadalJiStar}) × 流年化忌(${yearlyJiStar}) 疊加`,
     });
+  } else if (yearlyJiStar && natalJi && yearlyJiStar === natalJi.star) {
+    pressureScore += 16;
+    const natalJiPalFull = formatZiWeiPalaceName(natalJi.palace);
+    huaJiAlerts.push({
+      level: "高壓",
+      description: `${targetYear} 流年【${yearlyJiStar}化忌】與本命生年忌同星疊加於${natalJiPalFull}，形成「本命忌 × 流年忌」雙忌共振，該宮位與對宮今年務必採保守風控與書面複核。`,
+      basis: `本命忌(${natalJi.star}) × ${targetYear} 流年忌(${yearlyJiStar}) 同星雙忌`,
+    });
   } else if (yearlyJiStar && yearlyJiPalace) {
     pressureScore += 12;
     const yearlyJiOppName = formatZiWeiPalaceName(palaces[(yearlyJiPalace.index + 6) % 12]?.name || "對宮");
@@ -204,9 +212,9 @@ export function calculateZiWei(input: BirthInput): ZiWeiResult {
   }
 
   // Flying Star Self-Mutagen (飛星四化・宮干離心自化忌 / 自化祿) on 4 core palaces
-  const coreSelfCheckNames = new Set(["命宮", "財帛", "官祿", "夫妻"]);
+  const coreSelfCheckNames = new Set(["命", "財帛", "官祿", "夫妻"]);
   for (const p of palaces) {
-    if (!coreSelfCheckNames.has(p.name)) continue;
+    if (!coreSelfCheckNames.has(p.name.replace(/宮$/, ""))) continue;
     const stemRule = TEN_STEM_SIHUA[p.heavenlyStem];
     if (!stemRule) continue;
     const nativeNames = new Set(
