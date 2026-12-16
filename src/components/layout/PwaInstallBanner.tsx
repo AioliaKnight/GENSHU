@@ -275,31 +275,31 @@ export function PwaInstallBanner() {
 
       {/* Smart Device-Aware Install Prompt */}
       {showInstallCard && (
-        <div className="surface-card rounded-xl px-3.5 py-2.5 border border-[var(--accent-gold)]/40 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 min-w-0">
-          <div className="flex items-center gap-2.5 min-w-0 flex-1">
-            <div className="w-8 h-8 rounded-xl pill-gold flex items-center justify-center shrink-0">
+        <div className="surface-card rounded-xl px-3 py-2 sm:px-3.5 sm:py-2.5 border border-[var(--accent-gold)]/40 flex items-center justify-between gap-2 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl pill-gold flex items-center justify-center shrink-0">
               {isDesktop ? (
-                <MonitorDown className="w-4 h-4" />
+                <MonitorDown className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               ) : (
-                <Smartphone className="w-4 h-4" />
+                <Smartphone className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-xs font-bold leading-snug">
-                {isDesktop ? "安裝「天機玄樞」獨立桌面版 App" : "加入「天機玄樞」到主畫面"}
+              <div className="text-xs font-bold leading-snug truncate">
+                {isDesktop ? "安裝「天機玄樞」獨立桌面版 App" : "加入主畫面・離線全螢幕閱讀"}
               </div>
-              <div className="text-[11px] text-[var(--text-muted)] leading-snug">
+              <div className="hidden sm:block text-[11px] text-[var(--text-muted)] leading-snug truncate">
                 {isDesktop
                   ? "支援離線查盤、全螢幕極致閱讀與捷徑直達八字／紫微／三式占決"
                   : "離線查盤・全螢幕閱讀・捷徑直達命盤"}
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-1.5 shrink-0 ml-auto">
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={handleInstall}
-              className="text-[11px] px-3 py-1.5 rounded-lg btn-imperial font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap"
+              className="min-h-[34px] text-[11px] px-2.5 sm:px-3 py-1 rounded-lg btn-imperial font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap btn-tactile"
             >
               {isIos ? <Share className="w-3 h-3" /> : <Download className="w-3 h-3" />}
               {isIos ? "安裝步驟" : "安裝 App"}

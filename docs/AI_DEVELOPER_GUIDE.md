@@ -2,7 +2,7 @@
 
 > **Purpose**: High-signal, zero-fluff engineering reference designed for AI coding agents (Antigravity, Gemini, Claude Code, Cursor) and human contributors to navigate, extend, and verify `mingli-studio` without guesswork or regressions.
 > **Companion Specs**: [`docs/README.md`](./README.md) (Master Doc Hub) ｜ [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) (Formulas, Invariants & Engine-to-Test Map) ｜ [`skills/metaphysics-algorithms/SKILL.md`](../skills/metaphysics-algorithms/SKILL.md) (Algorithm TDD Playbook).
-> **Live Baseline (v9.82+)**: **6 Layers × 19 Canonical Pages (20 routes incl. `/`)** ｜ **10 Serverless API Routes** ｜ **59 Knowledge DBs · 64 Engines** ｜ **5 Modular Test Suites (incl. Golden Benchmark & 100-Chart Fuzz) + Playwright 20-Route Browser Smoke Suite (`npm run test:e2e`)**.
+> **Live Baseline (v9.83+)**: **6 Layers × 19 Canonical Pages (20 routes incl. `/`)** ｜ **10 Serverless API Routes** ｜ **59 Knowledge DBs · 64 Engines** ｜ **5 Modular Test Suites (incl. Golden Benchmark & 100-Chart Fuzz) + Playwright 20-Route Browser Smoke Suite (`npm run test:e2e`)**.
 > **Single Source of Truth for Dynamic Counts**: Always check [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts) for live DB counts/sizes and run `npm run verify` for exact assertion counts rather than relying on static numbers in Markdown docs.
 
 ---

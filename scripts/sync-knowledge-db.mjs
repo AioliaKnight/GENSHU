@@ -141,6 +141,10 @@ const CURATED_REPOS = [
   { repo: "nextlevelbuilder/ui-ux-pro-max-skill", domain: "AI 介面設計智慧與 194 條生產級 UI/UX 稽核規範（含 IME 防衝突）", camp: "跨體系演算法", books: ["UI/UX Pro Max Checklist", "IME-Safe Shortcuts"] },
   { repo: "emilkowalski/vaul", domain: "手機端 iOS 原生抽屜（Bottom Sheet）動效曲線與單手拇指操作典範", camp: "跨體系演算法", books: ["Mobile Drawer UX", "Thumb-Zone Navigation"] },
   { repo: "phazurlabs/sumi", domain: "Mobile-First 漸進式揭露（Progressive Disclosure）與手機減噪設計規範", camp: "跨體系演算法", books: ["Mobile UX Design Skill", "Content-First Hierarchy"] },
+  { repo: "radix-ui/primitives", domain: "無樣式 WAI-ARIA 無障礙互動原語（Dialog・Tabs・Accordion）", camp: "跨體系演算法", books: ["WAI-ARIA Authoring Practices", "Radix Primitives"] },
+  { repo: "adobe/react-spectrum", domain: "Adobe React Aria 跨裝置焦點管理・上下文說明與漸進式揭露規範", camp: "跨體系演算法", books: ["React Aria", "ContextualHelp Pattern"] },
+  { repo: "ariakit/ariakit", domain: "Roving Tabindex 鍵盤巡航與零延遲複合元件無障礙實作庫", camp: "跨體系演算法", books: ["Roving Tabindex", "Composite Widgets"] },
+  { repo: "touchine-ojo/OJO-Design-Skills", domain: "8pt 間距系統・編輯級留白節奏與裝置密度分層設計規範", camp: "跨體系演算法", books: ["8pt Spacing Grid", "Editorial Card Density"] },
 ];
 
 const DISCOVERY_TOPICS = [

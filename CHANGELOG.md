@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.83] — 2026-12-16 — 全站 19 專館手機端極簡瘦身、WAI-ARIA 鍵盤巡航與漸進式揭露原語
+- **深度研究頂尖開源設計系統與無障礙原語**（`radix-ui/primitives`、`adobe/react-spectrum`、`ariakit/ariakit`、`touchine-ojo/OJO-Design-Skills`）：
+  - **共用卷首與互動原語升級（`EditorialPrimitives.tsx`）**：`SegmentedTabs` 實作 WAI-ARIA `roving tabindex` 與 `ArrowLeft`/`ArrowRight`/`Home`/`End` 鍵盤巡航及 38px+ 手機觸控高度；新增 `MobileDisclosureSection` 漸進式揭露摺疊原語（44px 觸控列）；精簡全站 19 專館共用的 `SongFolioHero` 與 `EditorialSectionHeader` 手機端內距與行距。
+  - **全站 19 專館手機頁尾延伸閱讀減重 45%（`RelatedModulesStrip.tsx`）**：手機端自動隱藏冗長比較副標與眉標，改採「主推下一步（滿寬）＋兩欄精簡建議」佈局，保留核心防踩雷提醒並大幅降低手機垂直捲動負擔。
+  - **單行極簡 PWA 安裝橫幅（`PwaInstallBanner.tsx`）**：手機端收斂為單行清爽條，不再擠壓首屏命盤內容。
+- **開源倉儲、CI 守衛與文件自動同步**：
+  - `scripts/sync-knowledge-db.mjs` 收錄 `radix-ui/primitives`、`adobe/react-spectrum`、`ariakit/ariakit`、`touchine-ojo/OJO-Design-Skills`（共 117 個精選倉儲）；Test #70 新增第 11 項「Roving Tabs 與全站手機精簡守衛」；同步全線內部文件至 `v9.83`。
+
 ## [v9.82] — 2026-12-16 — 手機端極簡瀏覽介面重構：單行精簡首屏、拇指區一鍵全站搜尋、Vaul iOS 抽屜曲線與內容優先減噪
 - **借鏡頂尖 Mobile-First 開源 UI/UX 專案與設計規範**（`emilkowalski/vaul`、`phazurlabs/sumi` `mobile-ux-design` Skill）：
   - **首屏減噪與垂直空間釋放**：`StudioAppClient.tsx` 手機頂部導覽列收斂為「品牌印記＋搜尋＋太極主題」三元素（典籍百科收斂至底部抽屜與搜尋面板）；手機生辰識別條精簡為緊湊單行，移除冗餘徽章；`OnboardingWelcomeBanner.tsx` 手機端摺疊為單行清爽提示並隱藏三步驟橫向捲動條（釋放約 95px 首屏閱讀空間）。

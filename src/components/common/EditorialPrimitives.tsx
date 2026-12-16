@@ -1,6 +1,7 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
+import { ChevronDown } from "lucide-react";
 import { BrandEmblem, CelestialArchivalBackdrop, type BrandBackdropMotif } from "@/components/common/BrandEmblem";
 
 interface EditorialSectionHeaderProps {
@@ -36,14 +37,15 @@ export function EditorialSectionHeader({
   ornament = false,
   className = "",
 }: EditorialSectionHeaderProps) {
+  void eyebrow;
   return (
-    <div className={`space-y-3 ${className}`}>
-      <div className="space-y-1.5 min-w-0">
-        <h3 className="font-serif-editorial text-[18px] sm:text-[21px] font-bold tracking-[0.045em] text-[var(--text-main)] leading-[1.34]">
+    <div className={`space-y-2.5 sm:space-y-3 ${className}`}>
+      <div className="space-y-1 sm:space-y-1.5 min-w-0">
+        <h3 className="font-serif-editorial text-[17px] sm:text-[21px] font-bold tracking-[0.045em] text-[var(--text-main)] leading-[1.34]">
           {title}
         </h3>
         {subtitle && (
-          <p className="text-[13px] sm:text-[13.5px] text-[var(--text-secondary)] leading-[1.76] max-w-3xl">
+          <p className="text-[12.5px] sm:text-[13.5px] text-[var(--text-secondary)] leading-[1.7] sm:leading-[1.76] max-w-3xl">
             {subtitle}
           </p>
         )}
@@ -117,6 +119,8 @@ interface SegmentedTabsProps<T extends string> {
 
 /**
  * Unified Gallery Segmented Switcher backed by `.segmented-track`.
+ * Implements WAI-ARIA roving tabindex & ArrowLeft/ArrowRight/Home/End keyboard traversal
+ * (adobe/react-spectrum & ariakit/ariakit accessibility pattern) with zero horizontal scroll.
  */
 export function SegmentedTabs<T extends string>({
   items,
@@ -125,23 +129,44 @@ export function SegmentedTabs<T extends string>({
   ariaLabel,
   className = "",
 }: SegmentedTabsProps<T>) {
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const handleKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    if (items.length <= 1) return;
+    let nextIdx = -1;
+    if (e.key === "ArrowRight") nextIdx = (idx + 1) % items.length;
+    else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + items.length) % items.length;
+    else if (e.key === "Home") nextIdx = 0;
+    else if (e.key === "End") nextIdx = items.length - 1;
+    if (nextIdx >= 0) {
+      e.preventDefault();
+      onChange(items[nextIdx].key);
+      tabRefs.current[nextIdx]?.focus();
+    }
+  };
+
   return (
     <div
       role="tablist"
       aria-label={ariaLabel}
       className={`inline-flex flex-wrap items-center gap-1 p-1 rounded-lg segmented-track text-xs ${className}`}
     >
-      {items.map((item) => {
+      {items.map((item, idx) => {
         const Icon = item.icon;
         const active = value === item.key;
         return (
           <button
             key={item.key}
+            ref={(el) => {
+              tabRefs.current[idx] = el;
+            }}
             type="button"
             role="tab"
             aria-selected={active}
+            tabIndex={active ? 0 : -1}
+            onKeyDown={(e) => handleKeyDown(e, idx)}
             onClick={() => onChange(item.key)}
-            className={`px-3 py-1.5 rounded-md font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+            className={`min-h-[38px] sm:min-h-[34px] px-3 py-1.5 rounded-md font-semibold inline-flex items-center gap-1.5 cursor-pointer touch-manipulation btn-tactile ${
               active
                 ? "btn-imperial"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -162,6 +187,46 @@ export function SegmentedTabs<T extends string>({
         );
       })}
     </div>
+  );
+}
+
+/**
+ * Progressive-Disclosure Native Accordion Primitive (adobe/react-spectrum & phazurlabs/sumi pattern).
+ * Gives secondary reading blocks a serene 44px touch header so mobile screens stay uncluttered.
+ */
+export function MobileDisclosureSection({
+  title,
+  badge,
+  defaultOpen = false,
+  children,
+  className = "",
+}: {
+  title: string;
+  badge?: string;
+  defaultOpen?: boolean;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <details
+      open={defaultOpen}
+      className={`group surface-elevated rounded-xl border border-[var(--border-subtle)] overflow-hidden ${className}`}
+    >
+      <summary className="list-none [&::-webkit-details-marker]:hidden min-h-[44px] px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer touch-manipulation select-none text-xs sm:text-[13px] font-bold text-[var(--text-main)]">
+        <span className="inline-flex items-center gap-2 min-w-0">
+          <span className="truncate">{title}</span>
+          {badge && (
+            <span className="px-1.5 py-0.5 rounded tier-tag-static text-[10px] font-mono shrink-0">
+              {badge}
+            </span>
+          )}
+        </span>
+        <ChevronDown className="w-4 h-4 text-[var(--text-muted)] shrink-0 transition-transform duration-200 group-open:rotate-180" />
+      </summary>
+      <div className="px-3.5 pb-3.5 pt-2 border-t border-[var(--border-subtle)]/70 space-y-2.5">
+        {children}
+      </div>
+    </details>
   );
 }
 
@@ -226,7 +291,7 @@ export interface SongFolioHeroProps {
  * followed by strict 3-tier hierarchy:
  *   Row 1: Interactive / Expandable / Links (`actions`)
  *   Row 2: Pure Static Tags (`tags`)
- *   Row 3: Internal Reference Provenance (`sealLabel` · `eyebrow` · `meta`)
+ *   Row 3: Internal Reference Provenance (`sealLabel` · `eyebrow` · `meta`, auto-hidden on < 640px)
  */
 export function SongFolioHero({
   eyebrow,
@@ -242,18 +307,18 @@ export function SongFolioHero({
   children,
   className = "",
 }: SongFolioHeroProps) {
-  void eyebrow; // Kept for prop compatibility; noisy English archival codes are hidden from user UI
+  void eyebrow;
   const hasMeta = Boolean(sealLabel || meta);
 
   return (
     <section
-      className={`relative antique-frame rounded-xl p-4 sm:p-6 overflow-hidden ${className}`}
+      className={`relative antique-frame rounded-xl p-3.5 sm:p-6 overflow-hidden ${className}`}
     >
       <CelestialArchivalBackdrop align={backdropAlign} motif={backdropMotif} />
-      <div className="relative z-10 space-y-3 sm:space-y-4">
+      <div className="relative z-10 space-y-2.5 sm:space-y-4">
         {/* Graphic Typography Masthead: Pure Title + Breathable Subtitle */}
-        <div className="space-y-2 min-w-0">
-          <h2 className="folio-title flex items-center gap-2.5 flex-wrap">
+        <div className="space-y-1.5 sm:space-y-2 min-w-0">
+          <h2 className="folio-title flex items-center gap-2 sm:gap-2.5 flex-wrap">
             {icon && <span className="tone-brand shrink-0 inline-flex items-center">{icon}</span>}
             <span>{title}</span>
           </h2>
@@ -282,7 +347,7 @@ export function SongFolioHero({
         />
 
         {children && (
-          <div className="pt-4 border-t border-[var(--border-subtle)]/75 space-y-4">
+          <div className="pt-3 sm:pt-4 border-t border-[var(--border-subtle)]/75 space-y-3 sm:space-y-4">
             {children}
           </div>
         )}
@@ -311,7 +376,7 @@ export function EmptyGalleryState({
 }: EmptyGalleryStateProps) {
   return (
     <div
-      className={`relative antique-frame rounded-xl p-7 sm:p-8 text-center space-y-3 overflow-hidden ${className}`}
+      className={`relative antique-frame rounded-xl p-6 sm:p-8 text-center space-y-3 overflow-hidden ${className}`}
     >
       <CelestialArchivalBackdrop align="center" />
       <div className="relative z-10 space-y-3">
@@ -331,7 +396,7 @@ export function EmptyGalleryState({
             <button
               type="button"
               onClick={onAction}
-              className="px-4 py-2 rounded-xl btn-imperial text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[40px] px-4 py-2 rounded-xl btn-imperial text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer btn-tactile"
             >
               {actionLabel}
             </button>

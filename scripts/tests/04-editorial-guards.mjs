@@ -713,5 +713,13 @@ export async function run(ctx) {
     const mbnSrc = fs.readFileSync(path.join(SRC, "components", "layout", "MobileBottomNav.tsx"), "utf8");
     assert.ok(mbnSrc.includes("animate-modal-spring") && mbnSrc.includes("onOpenCommandPalette"), "MobileBottomNav must use iOS drawer spring and thumb-zone search");
     assert.ok(globalsSrc.includes("v9.82 Mobile-First Declutter"), "globals.css must include mobile-first declutter rules");
+
+    // 11. Accessible Roving Tabs & All-19-Page Mobile Compactness Guard (v9.83)
+    const edSrc = fs.readFileSync(path.join(SRC, "components", "common", "EditorialPrimitives.tsx"), "utf8");
+    assert.ok(edSrc.includes("ArrowRight") && edSrc.includes("MobileDisclosureSection"), "EditorialPrimitives must support WAI-ARIA roving tabs & MobileDisclosureSection");
+    const rmsSrc = fs.readFileSync(path.join(SRC, "components", "common", "RelatedModulesStrip.tsx"), "utf8");
+    assert.ok(rmsSrc.includes("hidden sm:block") && rmsSrc.includes("col-span-2 sm:col-span-1"), "RelatedModulesStrip must use compact mobile 2-col layout & hide verbose copy on < sm");
+    const pwaSrc = fs.readFileSync(path.join(SRC, "components", "layout", "PwaInstallBanner.tsx"), "utf8");
+    assert.ok(pwaSrc.includes("hidden sm:block"), "PwaInstallBanner must stay single-row on mobile");
   });
 }
