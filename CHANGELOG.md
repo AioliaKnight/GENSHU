@@ -2,6 +2,15 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.43] - 2026-12-17
+### Added (Dedicated App Home Screen `/home` & Sign-In Screen `/login`)
+- **新增專屬登入與帳號同步畫面（`/login` · `LoginScreenClient.tsx`）**：
+  - 採 CIS v6.2 宋代美術館雙欄／行動單欄設計，完整支援陽（汝窯素宣）與陰（松煙墨硯）雙主題切換。
+  - 未登入狀態提供標準 Google 帳號登入（`/api/auth/google?returnTo=...`）、**「先不登入・直接進入 APP 首頁」訪客模式（Apple 5.1.1(v) 合規）**、一鍵匯入本機 `.json` 備份檔還原，以及 `/terms`、`/privacy`、`/support#data-deletion` 同意連結；已登入狀態即時呈現個人頭像、本機 vs Google 雲端備份狀態，支援一鍵備份、合併還原與安全登出。
+- **新增原生體驗 APP 首頁（`/home` · `AppHomeClient.tsx`）**：
+  - 動態依真實本地時間顯示十二時辰問候與今日日期，整合目前啟用命造卡、本機檔案／活盤打卡／容量與 Google 雲端同步狀態、今日三件覺察小事（今日塔羅／十二時辰吉時／15 秒活盤脈搏）、四窯異色 `BrandEmblem` 核心主館、收藏命造一鍵切換、近期占卜日誌，以及零橫向捲動之六層二十卷完整專館索引與行動端 5 格底部導覽列。
+- **全站導覽、Manifest、Sitemap 與測試擴充**：串接首頁（`/`）與 `StudioHeader` 至 `/home` 與 `/login`，登錄 PWA 捷徑與 Sitemap，擴充 Test #72 驗證 `/home` 與 `/login` 合規要求，並將 `/home` 與 `/login` 納入 Playwright 65 項雙端陽/陰主題實機煙霧矩陣。
+
 ## [v11.42] - 2026-12-17
 ### Added (Google Account Sign-In & Privacy-First Cloud/Local Backup & Restore Suite)
 - **零依賴 Google OAuth 2.0 (PKCE) 與 Google Drive 私人隱藏空間（`appDataFolder`）雲端備份架構**：

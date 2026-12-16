@@ -59,6 +59,13 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       {
+        name: "APP 首頁・今日書房",
+        short_name: "APP 首頁",
+        description: "檢視目前命造、今日塔羅、吉時、活盤打卡與 Google 雲端備份",
+        url: "/home",
+        icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+      },
+      {
         name: "原廠總論・十脈出廠手冊",
         short_name: "原廠總論",
         description: "檢視東西十脈合參天賦出廠手冊與核心總論",

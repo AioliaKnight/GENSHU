@@ -318,6 +318,18 @@ export function LandingPageClient() {
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
+            <Link
+              href="/home"
+              className="hidden sm:inline-flex min-h-[36px] items-center px-3 py-1.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] transition-colors"
+            >
+              APP 首頁
+            </Link>
+            <Link
+              href="/login"
+              className="min-h-[36px] inline-flex items-center px-3 py-1.5 rounded-full border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] transition-colors"
+            >
+              登入
+            </Link>
             <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
             <Link
               href="/overview"
@@ -1331,6 +1343,12 @@ export function LandingPageClient() {
             <span>東西方命理與自我覺察書房（僅供文化與生活參考，非醫療、法律或投資建議）</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link href="/home" className="hover:text-[var(--text-main)] font-medium">
+              APP 首頁
+            </Link>
+            <Link href="/login" className="hover:text-[var(--text-main)] font-medium">
+              帳號登入
+            </Link>
             <Link href="/overview" className="hover:text-[var(--text-main)]">
               個人總覽
             </Link>

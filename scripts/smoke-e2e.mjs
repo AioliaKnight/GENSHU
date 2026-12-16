@@ -394,10 +394,10 @@ async function runSuite() {
   });
 
   const allPaths = loadCanonicalRoutePaths();
-  const legalPaths = ["/privacy", "/terms", "/support"];
-  const desktopYangPaths = [...allPaths, ...legalPaths];
-  const mobileYangPaths = [...allPaths, ...legalPaths];
-  const yinSamplePaths = ["/", "/bazi", "/ziwei", "/tarot", "/timing", "/kabbalah", "/living-chart", "/privacy"];
+  const appAndLegalPaths = ["/home", "/login", "/privacy", "/terms", "/support"];
+  const desktopYangPaths = [...allPaths, ...appAndLegalPaths];
+  const mobileYangPaths = [...allPaths, ...appAndLegalPaths];
+  const yinSamplePaths = ["/", "/home", "/login", "/bazi", "/ziwei", "/tarot", "/timing", "/kabbalah", "/living-chart", "/privacy"];
 
   const matrices = [
     {

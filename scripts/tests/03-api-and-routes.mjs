@@ -506,5 +506,19 @@ export async function run(ctx) {
     }
     const driveLibSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/auth/googleDriveVault.ts"), "utf8");
     assert.ok(driveLibSrc.includes("AbortSignal.timeout"), "Google OAuth/Drive outbound fetches must enforce AbortSignal.timeout");
+
+    // 6) Dedicated App Home (/home) & Sign-In (/login) screens exist & satisfy store compliance
+    for (const screenFile of [
+      "src/app/home/page.tsx",
+      "src/app/login/page.tsx",
+      "src/components/home/AppHomeClient.tsx",
+      "src/components/auth/LoginScreenClient.tsx",
+    ]) {
+      assert.ok(fs.existsSync(path.join(process.cwd(), screenFile)), `Required App screen must exist: ${screenFile}`);
+    }
+    const loginSrc = fs.readFileSync(path.join(process.cwd(), "src/components/auth/LoginScreenClient.tsx"), "utf8");
+    assert.ok(loginSrc.includes("/api/auth/google") && loginSrc.includes("先不登入") && loginSrc.includes('href="/privacy"') && loginSrc.includes('href="/terms"'), "Login screen must provide Google sign-in, guest skip (Apple 5.1.1(v)), and /privacy + /terms links");
+    const appHomeSrc = fs.readFileSync(path.join(process.cwd(), "src/components/home/AppHomeClient.tsx"), "utf8");
+    assert.ok(appHomeSrc.includes("AccountCloudDialog") && appHomeSrc.includes('href="/login"') && !appHomeSrc.includes("overflow-x-auto"), "App Home must wire AccountCloudDialog, /login entry, and zero hidden horizontal scroll");
   });
 }

@@ -115,6 +115,7 @@ src/lib/data/  ──(純資料，零反向依賴)──▶  src/lib/utils/  ─
 | `/api/checkout` | `POST` | Free / Pro / Master 訂閱結帳骨架（Apple App Store / Google Play 內購與 Stripe / 綠界網頁金流） |
 | `/api/auth/google`・`/callback`・`/session`・`/logout` | `GET/POST` | 選用 Google OAuth 2.0（RFC 7636 PKCE + CSRF State）登入、AES-256-GCM 加密 `HttpOnly` Session 與安全登出撤銷授權 |
 | `/api/cloud/backup` | `GET/POST/DELETE` | Google Drive 私人隱藏空間（`appDataFolder`）跨裝置命盤／占卜／活盤備份、完整性校驗還原與一鍵雲端刪除 |
+| `/home`・`/login` | `GET` | 獨立 APP 首頁（個人書房啟動器、時辰問候、今日三件覺察小事、四窯主館直達、收藏命造與近期占卜日誌、行動端 5 格底部導覽）與專屬 Google 登入／免註冊訪客入口畫面 |
 | `/privacy`・`/terms`・`/support` | `GET` | 獨立靜態雙平台（Apple App Store × Google Play）隱私權政策、服務條款／自動續訂規範與客服／一鍵本機＋雲端資料刪除中心（單一來源 `src/lib/legal.ts`，完整填報指南見 `docs/APP_STORE_COMPLIANCE.md`） |
 
 ---

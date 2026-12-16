@@ -78,12 +78,12 @@ export function StudioHeader({
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <Link
-            href="/"
-            title="返回 GENSHU · 玄樞品牌首頁"
+            href="/home"
+            title="返回 GENSHU · 玄樞 APP 首頁"
             className="hidden sm:inline-flex min-h-[36px] items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-transparent hover:border-[var(--border-subtle)] transition-colors btn-tactile"
           >
             <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
-            <span>首頁</span>
+            <span>APP 首頁</span>
           </Link>
 
           {/* Tablet-only Quick Birth/Tour (Mobile uses the Archival Profile Ribbon & Bottom Sheet Drawer) */}
