@@ -273,7 +273,7 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     name: "面相觀氣工坊",
     title: "麻衣神相十二宮・本機零上傳三停量測與《冰鑑》七相工坊",
     description:
-      "承襲《麻衣神相》《冰鑑》與開源幾何比例範式，提供互動十二宮相圖、100% 本機零上傳三停與 fWHR 校準、五官氣色自檢及本命八字喜用調候建議。",
+      "結合 MediaPipe 478 點 3D 神經網格與 CIELAB 氣色光譜演算法，100% 本機零上傳全自動解析三停比例、五官幾何與當下神氣，並對齊本命八字喜用五行輸出白話養氣建議。",
     keywords: ["面相學", "麻衣神相", "面相十二宮", "三停五眼", "冰鑑", "七相觀氣"],
     priority: 0.88,
     changeFrequency: "weekly",

@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.17] - 2026-12-16
+### Changed (AI-First Physiognomy Algorithm Redesign — Zero Manual Controls & Rich Plain-Language Explanations)
+- **新增 100% 本機 AI 視覺擷取引擎（`src/lib/engines/faceAiVisionEngine.ts`）**：採用雙層自動辨識架構——主引擎於瀏覽器本機動態載入 Google MediaPipe `FaceLandmarker`（478 點 3D 臉部神經網格＋52 維 ARKit 微表情權重），離線或受限環境無縫切換至確定性電腦視覺備援（YCbCr 膚色分割＋水平投影＋對稱度＋CIELAB 氣色光譜），全程零影像上傳、零手動調參。
+- **重構純 AI 推論演算法與深度解說系統（`src/lib/engines/physiognomyEngine.ts`）**：徹底移除手動滑桿與手動五官／氣色勾選；所有五官特徵（眉宇印堂、眼裂 EAR／眼尾傾角、鼻翼比例、口唇比例、地閣下停）與氣色五行皆由 AI 實測幾何與 CIELAB 光譜自動推論，並輸出「AI 白話總斷 → 四大核心指標 → 三停與實歲流年深解 → 五官實測數據＋原典＋白話＋微調 → 七階命運 7 日養氣處方」。
+- **全面移除手動操作介面（`src/components/panels/FaceReadingStudioPage.tsx`, `plainGuides.ts`, `seoRoutes.ts`）**：移除所有 `<input type="range">` 滑桿與手動自檢分頁，改為「AI 全自動面相分析（上傳即自動解析並繪製唯讀 3D 網格與三停引線標註）」、「十二宮流年相圖」、「《冰鑑》神骨氣色原典」三大清淨視圖。
+
 ## [v11.16] - 2026-12-16
 ### Fixed (Playwright E2E CI — Loopback Rate-Limit Bypass & Studio Entry Route Alignment)
 - **消除 E2E 連刷觸發 429 誤報（`src/lib/apiGuard.ts`, `scripts/smoke-e2e.mjs`）**：Playwright 冒煙測試 60 秒內連續造訪 50+ 路由導致本機 `127.0.0.1` 觸及 `/api/analyze` 每分鐘 30 次限流；改由 `smoke-e2e.mjs` 啟動本機子進程時注入 `GENSHU_E2E_LOCAL_BYPASS=1`，僅對無代理標頭的本機匿名測試流量放行，正式環境與外部 IP 限流維持原強度不變。
