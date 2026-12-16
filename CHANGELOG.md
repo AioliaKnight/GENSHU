@@ -2,6 +2,18 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.80] — 2026-12-16 — 姓名與古典詩詞典籍大擴容（1,901 康熙正字 × 945 聲調 × 240 吉字 × 126 六大典籍名典）與典籍快篩／即時檢索
+- **古典詩詞與命名核心字庫擴充**：
+  - `src/lib/data/kangxiAnd81DB.ts` 新增 46 個古典詩詞高頻正字（`圭、琚、呦、畹、旗、服、蕤、篁、笠、葭、蒹、蓀、蘅、靄、霰、漣、潾、曈、熠、珪、玦、珉、騫、驪、騁、硯、帙、磬、窈、窕、芃` 等），總計達 **1,901 個康熙正字**（零重複、零簡繁映射衝突）。
+  - `src/lib/engines/namePhoneticsEngine.ts` `TONE_MAP` 擴充至 **945 個精準四聲字音**，達成 240 吉字與 126 詩詞名典 100% 全字涵蓋。
+  - `src/lib/data/namingLexiconDB.ts` 擴增至 **240 個五行分類吉字**（木/火/土/金/水各 48 字，100% 對齊康熙五行）與 **126 組古典詩詞雙字名典**，新增六大典籍分類 `NamingCorpusTag`（《詩經》34、《楚辭》20、《唐詩》22、《宋詞》18、《經史子集》22、《現代雅韻》10）。
+- **骰子取名引擎與 UI/UX 互動升級**：
+  - `src/lib/engines/nameDiceEngine.ts` 新增 `corpus` 典籍鎖定參數與回傳標記，鎖定特定典籍時優先抽選該典籍名錄並即時計算五格、三才、生肖與平仄。
+  - `src/components/panels/naming/NameDiceRollerCard.tsx` 新增響應式自動換行「典籍來源快篩」按鈕列（零橫向隱藏捲動）、名片典籍徽章與可展開名典內的「即時關鍵字搜尋欄」（支援檢索名字、詩句、出處與寓意）；`src/components/panels/BaziNameologyTab.tsx` 同步呈現典籍徽章。
+- **開源研究目錄、測試與文件自動同步**：
+  - `scripts/sync-knowledge-db.mjs` 收錄 `chinese-poetry/chinese-poetry-npm` 與 `wrk226/get_chinese_name` 至精選目錄（共 107 個開源倉儲）。
+  - 升級 Test #83 驗證 `1,900+` 康熙正字、`240+` 分類吉字、`126+` 詩詞名典與 `corpus: "詩經"` 決定性擲骰；同步全線內部文件至 `v9.80`（64 引擎 / 59 資料庫 1,969.4 KB・29,440 行 / 90 項測試）。
+
 ## [v9.79] — 2026-12-16 — 姓名資料庫全面擴充（1,855 康熙正字 × 160 分類吉字 × 54 詩詞名典）與命名工坊「命理骰子隨機取名機」
 
 - **康熙姓名學與聲調字庫全面擴充（`kangxiAnd81DB.ts`、`nameologyDeepDB.ts`、`namePhoneticsEngine.ts`）**：

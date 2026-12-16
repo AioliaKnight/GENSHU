@@ -1976,9 +1976,9 @@ export async function run(ctx) {
     const { NAMING_CHAR_LEXICON, CLASSICAL_NAME_PAIR_DB } = await import("@/lib/data/namingLexiconDB");
     const { rollDiceNameBatch } = await import("@/lib/engines/nameDiceEngine");
 
-    assert.ok(Object.keys(KANGXI_CHAR_DB).length >= 1850, "KANGXI_CHAR_DB must exceed 1,850 verified characters");
-    assert.ok(NAMING_CHAR_LEXICON.length >= 160, "NAMING_CHAR_LEXICON must contain >= 160 categorized characters");
-    assert.ok(CLASSICAL_NAME_PAIR_DB.length >= 54, "CLASSICAL_NAME_PAIR_DB must contain >= 54 classical poetic pairs");
+    assert.ok(Object.keys(KANGXI_CHAR_DB).length >= 1900, "KANGXI_CHAR_DB must exceed 1,900 verified characters");
+    assert.ok(NAMING_CHAR_LEXICON.length >= 240, "NAMING_CHAR_LEXICON must contain >= 240 categorized characters");
+    assert.ok(CLASSICAL_NAME_PAIR_DB.length >= 126, "CLASSICAL_NAME_PAIR_DB must contain >= 126 classical poetic pairs");
 
     // 100% Kangxi element consistency across lexicon & pairs
     for (const item of NAMING_CHAR_LEXICON) {
@@ -2024,6 +2024,24 @@ export async function run(ctx) {
         assert.equal(dragonBad.has(ch), false, `Zodiac-filtered rolled char ${ch} must not be in Dragon badChars`);
       }
     }
+
+    // Corpus-locked poetic roll test (e.g., 詩經)
+    const shijingBatch = rollDiceNameBatch({
+      surname: "林",
+      xiYong: ["木", "火"],
+      jiShen: ["金"],
+      zodiac: "兔",
+      gender: "unisex",
+      style: "all",
+      corpus: "詩經",
+      nameLength: 2,
+      strategy: "poetic",
+      count: 6,
+      rng: seededRng,
+    });
+    assert.equal(shijingBatch.suggestions.length, 6, "Shijing corpus roll must return 6 suggestions");
+    const shijingMatches = shijingBatch.suggestions.filter((s) => s.corpus === "詩經");
+    assert.ok(shijingMatches.length >= 4, `Shijing corpus roll must prioritize 詩經 pairs, got ${shijingMatches.length}`);
 
     // Single-character poetic roll & exclusion check
     const singleBatch = rollDiceNameBatch({

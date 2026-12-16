@@ -6,14 +6,18 @@ import {
   BookOpen,
   Check,
   Dices,
+  Search,
   Sparkles,
   Wand2,
+  X,
 } from "lucide-react";
 import type { ElementName } from "@/lib/types";
 import {
   CLASSICAL_NAME_PAIR_DB,
   NAMING_CHAR_LEXICON,
+  NAMING_CORPUS_META,
   NAMING_STYLE_META,
+  type NamingCorpusTag,
   type NamingGenderTag,
   type NamingStyleTag,
 } from "@/lib/data/namingLexiconDB";
@@ -109,6 +113,7 @@ export function NameDiceRollerCard({
 }) {
   const [gender, setGender] = useState<NamingGenderTag>(defaultGender);
   const [style, setStyle] = useState<"all" | NamingStyleTag>("all");
+  const [corpus, setCorpus] = useState<"all" | NamingCorpusTag>("all");
   const [nameLength, setNameLength] = useState<1 | 2>(2);
   const [strategy, setStrategy] = useState<DiceRollStrategy>("smart");
   const [rolling, setRolling] = useState(false);
@@ -116,6 +121,7 @@ export function NameDiceRollerCard({
   const [recentHistory, setRecentHistory] = useState<string[]>([]);
   const [savedNames, setSavedNames] = useState<Record<string, boolean>>({});
   const [showClassicalDrawer, setShowClassicalDrawer] = useState(false);
+  const [catalogSearch, setCatalogSearch] = useState("");
 
   // Sync gender when parent baby gender switches
   useEffect(() => {
@@ -130,13 +136,14 @@ export function NameDiceRollerCard({
       zodiac,
       gender: defaultGender,
       style: "all",
+      corpus: "all",
       nameLength: 2,
       strategy: "smart",
       count: 6,
     })
   );
 
-  // Re-roll cleanly when core surname / zodiac / xiYong changes
+  // Re-roll cleanly when core surname / zodiac / xiYong / filters change
   useEffect(() => {
     setBatch(
       rollDiceNameBatch({
@@ -146,13 +153,14 @@ export function NameDiceRollerCard({
         zodiac,
         gender,
         style,
+        corpus,
         nameLength,
         strategy,
         count: 6,
       })
     );
     setRecentHistory([]);
-  }, [surname, zodiac, xiYong.join(","), gender, style, nameLength, strategy]);
+  }, [surname, zodiac, xiYong.join(","), gender, style, corpus, nameLength, strategy]);
 
   const handleRollDice = (autoApplyBest = false) => {
     setRolling(true);
@@ -163,6 +171,7 @@ export function NameDiceRollerCard({
       zodiac,
       gender,
       style,
+      corpus,
       nameLength,
       strategy,
       count: 6,
@@ -192,16 +201,26 @@ export function NameDiceRollerCard({
     }, 1800);
   };
 
-  // Filtered Classical Poetry Pair Library for direct browsing
+  // Filtered Classical Poetry Pair Library for direct browsing + instant search
   const classicalCatalog = useMemo(() => {
     const zodiacRule = ZODIAC_RADICAL_RULES[zodiac];
     const badSet = new Set(Array.from(zodiacRule?.badChars || ""));
+    const q = catalogSearch.trim().toLowerCase();
     return CLASSICAL_NAME_PAIR_DB.filter((p) => {
+      if (corpus !== "all" && p.corpus !== corpus) return false;
       if (gender !== "unisex" && p.gender !== "unisex" && p.gender !== gender) return false;
       if (style !== "all" && p.style !== style) return false;
-      return Array.from(p.pair).every((ch) => !badSet.has(ch));
+      if (!Array.from(p.pair).every((ch) => !badSet.has(ch))) return false;
+      if (!q) return true;
+      return (
+        p.pair.toLowerCase().includes(q) ||
+        p.source.toLowerCase().includes(q) ||
+        p.verse.toLowerCase().includes(q) ||
+        p.meaning.toLowerCase().includes(q) ||
+        p.corpus.toLowerCase().includes(q)
+      );
     });
-  }, [gender, style, zodiac]);
+  }, [corpus, gender, style, zodiac, catalogSearch]);
 
   return (
     <section className="surface-card rounded-xl p-4 sm:p-5 space-y-4">
@@ -218,7 +237,7 @@ export function NameDiceRollerCard({
             </span>
           </div>
           <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-            鎖定姓氏「<strong className="text-[var(--text-main)]">{surname || "林"}</strong>」、八字喜用（<strong className="tone-jade">{xiYong.join("、")}</strong>）與屬{zodiac}避忌字根，一鍵擲骰連出 6 組經五格、三才與平仄實算的靈感吉名。
+            鎖定姓氏「<strong className="text-[var(--text-main)]">{surname || "林"}</strong>」、八字喜用（<strong className="tone-jade">{xiYong.join("、")}</strong>）與屬{zodiac}避忌字根，可依詩經、楚辭、唐詩、宋詞、經史子集一鍵擲骰連出 6 組實算吉名。
           </p>
         </div>
 
@@ -249,6 +268,49 @@ export function NameDiceRollerCard({
             <Wand2 className="w-3.5 h-3.5 tone-gold" />
             換一批靈感
           </button>
+        </div>
+      </div>
+
+      {/* Corpus Source Filter (Zero horizontal-scroll: responsive wrap) */}
+      <div className="space-y-1.5 text-xs">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <span className="text-[11px] font-semibold text-[var(--text-muted)]">典籍來源快篩（連動擲骰與下方名典）</span>
+          {corpus !== "all" && (
+            <span className="text-[10.5px] tone-gold font-semibold">
+              已鎖定《{corpus}》典故優先出名
+            </span>
+          )}
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            onClick={() => setCorpus("all")}
+            className={`min-h-[34px] px-2.5 py-1 rounded-lg text-[11.5px] font-bold cursor-pointer touch-manipulation border transition-colors ${
+              corpus === "all"
+                ? "btn-imperial border-transparent"
+                : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]"
+            }`}
+          >
+            全部典籍（{CLASSICAL_NAME_PAIR_DB.length}）
+          </button>
+          {NAMING_CORPUS_META.map((item) => {
+            const countInCorpus = CLASSICAL_NAME_PAIR_DB.filter((p) => p.corpus === item.key).length;
+            return (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => setCorpus(item.key)}
+                title={item.desc}
+                className={`min-h-[34px] px-2.5 py-1 rounded-lg text-[11.5px] font-bold cursor-pointer touch-manipulation border transition-colors ${
+                  corpus === item.key
+                    ? "btn-imperial border-transparent"
+                    : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]"
+                }`}
+              >
+                {item.label}（{countInCorpus}）
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -397,6 +459,11 @@ export function NameDiceRollerCard({
                   <span className="px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)]">
                     {item.phoneticsPattern} · {item.cadenceLabel}
                   </span>
+                  {item.corpus && (
+                    <span className="px-1.5 py-0.5 rounded pill-gold font-semibold">
+                      {item.corpus}
+                    </span>
+                  )}
                   <span className="px-1.5 py-0.5 rounded pill-indigo font-semibold">
                     {item.styleLabel}
                   </span>
@@ -467,43 +534,83 @@ export function NameDiceRollerCard({
           onClick={() => setShowClassicalDrawer((v) => !v)}
           className="w-full min-h-[38px] px-3 py-2 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] flex items-center justify-between gap-2 text-xs font-bold text-[var(--text-main)] cursor-pointer touch-manipulation"
         >
-          <span className="inline-flex items-center gap-1.5">
-            <BookOpen className="w-3.5 h-3.5 tone-gold" />
+          <span className="inline-flex items-center gap-1.5 text-left">
+            <BookOpen className="w-3.5 h-3.5 tone-gold shrink-0" />
             瀏覽經典詩詞典故名典（符合當前條件且避開屬{zodiac}忌根：共 {classicalCatalog.length} 組）
           </span>
-          <span className="text-[11px] text-[var(--text-muted)]">
-            {showClassicalDrawer ? "收合名典" : "展開一鍵點選"}
+          <span className="text-[11px] text-[var(--text-muted)] shrink-0">
+            {showClassicalDrawer ? "收合名典" : "展開搜尋點選"}
           </span>
         </button>
 
         {showClassicalDrawer && (
-          <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-            {classicalCatalog.map((pair) => {
-              const full = (surname || "林") + pair.pair;
-              return (
-                <button
-                  key={pair.pair}
-                  type="button"
-                  onClick={() => onApplyName(pair.pair, full)}
-                  className="text-left rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors space-y-1 cursor-pointer touch-manipulation"
-                >
-                  <div className="flex items-center justify-between gap-1.5">
-                    <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
-                      {full}
-                    </span>
-                    <span className="px-1.5 py-0.5 rounded pill-gold text-[10px] font-semibold">
-                      {pair.style}
-                    </span>
-                  </div>
-                  <div className="text-[10.5px] font-semibold tone-indigo truncate">
-                    {pair.source}
-                  </div>
-                  <div className="text-[10.5px] text-[var(--text-muted)] line-clamp-2 leading-snug">
-                    「{pair.verse}」— {pair.meaning}
-                  </div>
-                </button>
-              );
-            })}
+          <div className="mt-3 space-y-3">
+            {/* Instant Search Bar */}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+              <div className="relative flex-1">
+                <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={catalogSearch}
+                  onChange={(e) => setCatalogSearch(e.target.value)}
+                  placeholder="搜尋名字、詩句、出處或寓意，如：蘇軾、詩經、玉、月"
+                  className="w-full min-h-[36px] pl-8 pr-8 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] focus:border-[var(--accent-gold)] focus:outline-none text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)]"
+                />
+                {catalogSearch && (
+                  <button
+                    type="button"
+                    onClick={() => setCatalogSearch("")}
+                    aria-label="清除搜尋"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+              <span className="text-[11px] font-mono text-[var(--text-muted)] shrink-0">
+                顯示 {classicalCatalog.length} / {CLASSICAL_NAME_PAIR_DB.length} 組
+              </span>
+            </div>
+
+            {classicalCatalog.length === 0 ? (
+              <div className="rounded-xl p-4 surface-elevated border border-[var(--border-subtle)] text-center text-xs text-[var(--text-muted)]">
+                查無符合「{catalogSearch || corpus}」的詩詞名典，可清除關鍵字或切換「全部典籍／全部風格」。
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                {classicalCatalog.map((pair) => {
+                  const full = (surname || "林") + pair.pair;
+                  return (
+                    <button
+                      key={pair.pair}
+                      type="button"
+                      onClick={() => onApplyName(pair.pair, full)}
+                      className="text-left rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors space-y-1 cursor-pointer touch-manipulation"
+                    >
+                      <div className="flex items-center justify-between gap-1.5">
+                        <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                          {full}
+                        </span>
+                        <div className="flex items-center gap-1 shrink-0">
+                          <span className="px-1.5 py-0.5 rounded pill-gold text-[10px] font-semibold">
+                            {pair.corpus}
+                          </span>
+                          <span className="px-1.5 py-0.5 rounded pill-indigo text-[10px] font-semibold">
+                            {pair.style}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="text-[10.5px] font-semibold tone-indigo truncate">
+                        {pair.source}
+                      </div>
+                      <div className="text-[10.5px] text-[var(--text-muted)] line-clamp-2 leading-snug">
+                        「{pair.verse}」— {pair.meaning}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
       </div>

@@ -133,6 +133,8 @@ const CURATED_REPOS = [
   { repo: "gr8monk3ys/numerology", domain: "畢達哥拉斯生命靈數・四大高峰・挑戰與業力債引擎", camp: "西方占星與身心", books: ["Pythagorean Numerology", "Four Pinnacles"] },
   { repo: "arcanaland/esoterica", domain: "偉特塔羅黃金黎明占星對應・旬度與元素尊貴資料集", camp: "西方占星與身心", books: ["Golden Dawn Book T", "Rider-Waite-Smith"] },
   { repo: "arcanascore/awesome-astrology-skills", domain: "2026 東西方命理 AI Agent Skill 與 MCP 協議精選目錄", camp: "跨體系演算法", books: ["MCP 2026", "Astrology & Metaphysics Skills"] },
+  { repo: "chinese-poetry/chinese-poetry-npm", domain: "中華古詩詞大型開源語料庫・詩經楚辭唐詩宋詞論語", camp: "東方古法", books: ["詩經", "楚辭", "全唐詩", "全宋詞", "論語", "千字文"] },
+  { repo: "wrk226/get_chinese_name", domain: "中華古典詩詞典籍取名引擎・六大經典語料篩選", camp: "東方古法", books: ["詩經", "楚辭", "唐詩", "宋詞", "周易", "論語"] },
 ];
 
 const DISCOVERY_TOPICS = [

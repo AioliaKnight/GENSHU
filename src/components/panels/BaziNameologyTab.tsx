@@ -576,7 +576,7 @@ export function BaziNameologyTab({
           {matchedClassicalPairs.length > 0 && (
             <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)]/70">
               <div className="text-[11.5px] font-bold tone-gold">
-                詩詞典故補運參考名錄（避開屬{bazi.zodiac}忌根・優先貼合喜用【{dayMaster.xiYong.join("、")}】）
+                詩詞典故補運參考名錄（126 組六大典籍精選・避開屬{bazi.zodiac}忌根・優先貼合喜用【{dayMaster.xiYong.join("、")}】）
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                 {matchedClassicalPairs.map((item) => (
@@ -588,9 +588,14 @@ export function BaziNameologyTab({
                       <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                         {item.pair}
                       </span>
-                      <span className="px-1.5 py-0.5 rounded pill-indigo text-[10px] font-semibold">
-                        {item.style}
-                      </span>
+                      <div className="flex items-center gap-1 shrink-0">
+                        <span className="px-1.5 py-0.5 rounded pill-gold text-[10px] font-semibold">
+                          {item.corpus}
+                        </span>
+                        <span className="px-1.5 py-0.5 rounded pill-indigo text-[10px] font-semibold">
+                          {item.style}
+                        </span>
+                      </div>
                     </div>
                     <div className="text-[10.5px] font-semibold tone-gold truncate">{item.source}</div>
                     <div className="text-[10.5px] text-[var(--text-muted)] leading-snug">

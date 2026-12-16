@@ -2,6 +2,7 @@ import type { ElementName } from "../types";
 
 export type NamingStyleTag = "詩詞古風" | "溫潤雅緻" | "大器格局" | "現代簡約";
 export type NamingGenderTag = "male" | "female" | "unisex";
+export type NamingCorpusTag = "詩經" | "楚辭" | "唐詩" | "宋詞" | "經史子集" | "現代雅韻";
 
 export interface NamingLexiconChar {
   char: string;
@@ -14,6 +15,7 @@ export interface NamingLexiconChar {
 
 export interface ClassicalNamePair {
   pair: string;
+  corpus: NamingCorpusTag;
   gender: NamingGenderTag;
   style: NamingStyleTag;
   source: string;
@@ -32,12 +34,25 @@ export const NAMING_STYLE_META: {
   { key: "現代簡約", label: "現代簡約", desc: "筆畫勻稱、聲調俐落，兼顧書寫美感與當代辨識度" },
 ];
 
+export const NAMING_CORPUS_META: {
+  key: NamingCorpusTag;
+  label: string;
+  desc: string;
+}[] = [
+  { key: "詩經", label: "詩經", desc: "風雅頌三百篇，溫潤清雅、草木佩玉意象豐富" },
+  { key: "楚辭", label: "楚辭", desc: "離騷九歌浪漫瑰麗，香草美人與壯闊求索氣度" },
+  { key: "唐詩", label: "唐詩", desc: "盛唐氣象與山水清音，朗闊明快、意境高遠" },
+  { key: "宋詞", label: "宋詞", desc: "婉約清麗與豪放曠達兼備，音律柔美餘韻悠長" },
+  { key: "經史子集", label: "經史子集", desc: "周易、論語、孟子、莊子、尚書、禮記與千字文典範" },
+  { key: "現代雅韻", label: "現代雅韻", desc: "兼顧當代書寫俐落度、聲調美感與吉象寓意" },
+];
+
 /**
- * 康熙五行 × 風格分類命名精選字庫（160 字・五行 100% 與 KANGXI_CHAR_DB 實查一致）
- * 每行至少 32 字，涵蓋男用、女用與中性字，供骰子隨機取名與專館選字使用。
+ * 康熙五行 × 風格分類命名精選字庫（240 字・每行 48 字・五行 100% 與 KANGXI_CHAR_DB 實查一致）
+ * 涵蓋男用、女用與中性字，供骰子隨機取名與專館選字使用。
  */
 export const NAMING_CHAR_LEXICON: NamingLexiconChar[] = [
-  // === 木行（32 字）===
+  // === 木行（48 字）===
   { char: "柏", element: "木", gender: "male", styles: ["大器格局", "現代簡約"], meaning: "蒼柏長青、堅毅穩重", source: "《論語・子罕》" },
   { char: "梓", element: "木", gender: "unisex", styles: ["溫潤雅緻", "現代簡約"], meaning: "杞梓之材、文雅清貴", source: "《詩經・小雅》" },
   { char: "謙", element: "木", gender: "male", styles: ["詩詞古風", "大器格局"], meaning: "謙謙君子、厚德致遠", source: "《周易・謙卦》" },
@@ -70,8 +85,24 @@ export const NAMING_CHAR_LEXICON: NamingLexiconChar[] = [
   { char: "皓", element: "木", gender: "male", styles: ["詩詞古風", "大器格局"], meaning: "皓月當空、澄澈光明", source: "《詩經・陳風》" },
   { char: "禾", element: "木", gender: "unisex", styles: ["現代簡約", "溫潤雅緻"], meaning: "嘉禾豐稔、純粹溫和" },
   { char: "筠", element: "木", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "松筠之節、清雅堅貞" },
+  { char: "松", element: "木", gender: "male", styles: ["詩詞古風", "大器格局"], meaning: "勁松傲雪、沉穩長青", source: "《論語・子罕》" },
+  { char: "楓", element: "木", gender: "unisex", styles: ["詩詞古風", "現代簡約"], meaning: "丹楓映秋、瀟灑朗逸" },
+  { char: "桂", element: "木", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "秋桂皎潔、芬芳清貴", source: "張九齡《感遇》" },
+  { char: "棠", element: "木", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "甘棠遺愛、溫柔大方", source: "《詩經・召南》" },
+  { char: "蘭", element: "木", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "空谷幽蘭、高潔清芬", source: "《楚辭・離騷》" },
+  { char: "菁", element: "木", gender: "female", styles: ["溫潤雅緻", "詩詞古風"], meaning: "菁菁者莪、生機秀美", source: "《詩經・小雅》" },
+  { char: "菲", element: "木", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "芳菲滿園、清雅脫俗", source: "《楚辭・離騷》" },
+  { char: "茗", element: "木", gender: "unisex", styles: ["溫潤雅緻", "現代簡約"], meaning: "清茗雅韻、淡泊明志" },
+  { char: "蓁", element: "木", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "其葉蓁蓁、茂盛豐美", source: "《詩經・周南》" },
+  { char: "葳", element: "木", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "春蘭葳蕤、清秀繁盛", source: "張九齡《感遇》" },
+  { char: "竹", element: "木", gender: "unisex", styles: ["詩詞古風", "現代簡約"], meaning: "虛心有節、清朗自持", source: "《詩經・衛風》" },
+  { char: "笙", element: "木", gender: "unisex", styles: ["詩詞古風", "溫潤雅緻"], meaning: "吹笙鼓簧、雅樂和鳴", source: "《詩經・小雅》" },
+  { char: "策", element: "木", gender: "male", styles: ["大器格局", "現代簡約"], meaning: "運籌決策、謀略過人" },
+  { char: "皎", element: "木", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "月出皎兮、明淨無瑕", source: "《詩經・陳風》" },
+  { char: "青", element: "木", gender: "unisex", styles: ["詩詞古風", "現代簡約"], meaning: "青雲直上、常青澄明" },
+  { char: "蕙", element: "木", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "蕙質蘭心、溫婉芳潔", source: "《楚辭・離騷》" },
 
-  // === 火行（32 字）===
+  // === 火行（48 字）===
   { char: "哲", element: "火", gender: "male", styles: ["大器格局", "詩詞古風"], meaning: "明智通達、思辨透徹", source: "《詩經・大雅》" },
   { char: "朗", element: "火", gender: "male", styles: ["現代簡約", "大器格局"], meaning: "豁達通透、神采明朗" },
   { char: "彤", element: "火", gender: "female", styles: ["溫潤雅緻", "現代簡約"], meaning: "丹彤溫熱、靈動雅緻", source: "《詩經・邶風》" },
@@ -104,8 +135,24 @@ export const NAMING_CHAR_LEXICON: NamingLexiconChar[] = [
   { char: "臻", element: "火", gender: "unisex", styles: ["大器格局", "現代簡約"], meaning: "日臻完善、圓滿有成" },
   { char: "采", element: "火", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "文采斐然、神韻生動", source: "《詩經・周南》" },
   { char: "知", element: "火", gender: "unisex", styles: ["詩詞古風", "現代簡約"], meaning: "知行合一、明理通達", source: "《禮記・中庸》" },
+  { char: "暉", element: "火", gender: "unisex", styles: ["詩詞古風", "溫潤雅緻"], meaning: "三春朝暉、溫潤明麗", source: "孟郊《遊子吟》" },
+  { char: "曙", element: "火", gender: "male", styles: ["詩詞古風", "大器格局"], meaning: "雲霞海曙、開創新局", source: "杜審言《早春遊望》" },
+  { char: "章", element: "火", gender: "male", styles: ["詩詞古風", "大器格局"], meaning: "含章可貞、文采斐然", source: "《周易・坤卦》" },
+  { char: "禎", element: "火", gender: "unisex", styles: ["詩詞古風", "溫潤雅緻"], meaning: "維周之禎、吉慶祥瑞", source: "《詩經・大雅》" },
+  { char: "璋", element: "火", gender: "male", styles: ["詩詞古風", "大器格局"], meaning: "如圭如璋、高潔端方", source: "《詩經・大雅》" },
+  { char: "璟", element: "火", gender: "unisex", styles: ["溫潤雅緻", "大器格局"], meaning: "玉光璟麗、明徹清貴" },
+  { char: "琰", element: "火", gender: "unisex", styles: ["詩詞古風", "溫潤雅緻"], meaning: "琬琰美玉、鋒芒內斂", source: "《楚辭・遠遊》" },
+  { char: "璐", element: "火", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "被明月兮佩寶璐、溫潤清麗", source: "《楚辭・九章》" },
+  { char: "暖", element: "火", gender: "female", styles: ["現代簡約", "溫潤雅緻"], meaning: "春風和暖、親切舒心" },
+  { char: "暄", element: "火", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "風日清暄、溫柔明麗" },
+  { char: "曄", element: "火", gender: "unisex", styles: ["大器格局", "詩詞古風"], meaning: "光華曄曄、才氣明盛" },
+  { char: "丹", element: "火", gender: "unisex", styles: ["詩詞古風", "現代簡約"], meaning: "丹心映日、赤誠明朗" },
+  { char: "念", element: "火", gender: "unisex", styles: ["溫潤雅緻", "詩詞古風"], meaning: "克念作聖、重情篤實", source: "《千字文》" },
+  { char: "光", element: "火", gender: "male", styles: ["詩詞古風", "大器格局"], meaning: "謙尊而光、坦蕩照人", source: "《周易・謙卦》" },
+  { char: "星", element: "火", gender: "unisex", styles: ["現代簡約", "詩詞古風"], meaning: "星漢燦爛、清朗閃耀" },
+  { char: "揚", element: "火", gender: "male", styles: ["詩詞古風", "大器格局"], meaning: "清揚飛舉、聲勢軒昂", source: "《詩經・鄭風》" },
 
-  // === 土行（32 字）===
+  // === 土行（48 字）===
   { char: "安", element: "土", gender: "unisex", styles: ["現代簡約", "溫潤雅緻"], meaning: "沉穩安泰、心境平和" },
   { char: "宇", element: "土", gender: "male", styles: ["大器格局", "現代簡約"], meaning: "氣宇軒昂、胸懷廣闊" },
   { char: "宥", element: "土", gender: "unisex", styles: ["現代簡約", "溫潤雅緻"], meaning: "寬厚包容、貴人相助" },
@@ -138,8 +185,24 @@ export const NAMING_CHAR_LEXICON: NamingLexiconChar[] = [
   { char: "亦", element: "土", gender: "unisex", styles: ["現代簡約", "詩詞古風"], meaning: "從容淡定、不凡氣度" },
   { char: "攸", element: "土", gender: "unisex", styles: ["詩詞古風", "現代簡約"], meaning: "君子攸寧、安適從容", source: "《詩經・小雅》" },
   { char: "懿", element: "土", gender: "female", styles: ["詩詞古風", "大器格局"], meaning: "嘉言懿德、端雅厚重", source: "《詩經・豳風》" },
+  { char: "坤", element: "土", gender: "male", styles: ["大器格局", "詩詞古風"], meaning: "厚德載物、穩重包容", source: "《周易・坤卦》" },
+  { char: "崇", element: "土", gender: "male", styles: ["大器格局", "詩詞古風"], meaning: "崇德尚賢、志向高卓" },
+  { char: "嵩", element: "土", gender: "male", styles: ["大器格局", "詩詞古風"], meaning: "崧高維嶽、氣勢雄渾", source: "《詩經・大雅》" },
+  { char: "磐", element: "土", gender: "male", styles: ["大器格局"], meaning: "安如磐石、堅定可靠" },
+  { char: "墨", element: "土", gender: "unisex", styles: ["詩詞古風", "現代簡約"], meaning: "翰墨書香、溫雅深沉" },
+  { char: "詠", element: "土", gender: "unisex", styles: ["詩詞古風", "溫潤雅緻"], meaning: "詠歌抒懷、文雅流暢" },
+  { char: "益", element: "土", gender: "male", styles: ["詩詞古風", "大器格局"], meaning: "謙受益處、日益精進", source: "《周易・益卦》" },
+  { char: "音", element: "土", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "大姒徽音、清譽遠揚", source: "《詩經・大雅》" },
+  { char: "嫣", element: "土", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "嫣然巧笑、明豔溫雅", source: "姜夔《念奴嬌》" },
+  { char: "宛", element: "土", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "宛在水中央、柔美靈動", source: "《詩經・秦風》" },
+  { char: "瑛", element: "土", gender: "female", styles: ["溫潤雅緻", "詩詞古風"], meaning: "玉光璀瑛、聰慧清亮" },
+  { char: "璧", element: "土", gender: "unisex", styles: ["詩詞古風", "大器格局"], meaning: "連城和璧、溫潤貴重" },
+  { char: "圭", element: "土", gender: "male", styles: ["詩詞古風", "大器格局"], meaning: "錫爾介圭、端方高潔", source: "《詩經・大雅》" },
+  { char: "影", element: "土", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "疏影清淺、雅緻從容", source: "林逋《山園小梅》" },
+  { char: "依", element: "土", gender: "female", styles: ["溫潤雅緻", "現代簡約"], meaning: "楊柳依依、溫柔可親", source: "《詩經・小雅》" },
+  { char: "陽", element: "土", gender: "male", styles: ["現代簡約", "大器格局"], meaning: "旭日暖陽、明亮開朗" },
 
-  // === 金行（32 字）===
+  // === 金行（48 字）===
   { char: "睿", element: "金", gender: "male", styles: ["大器格局", "現代簡約"], meaning: "睿智敏銳、洞見先機" },
   { char: "詩", element: "金", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "溫文爾雅、靈感豐沛" },
   { char: "靖", element: "金", gender: "unisex", styles: ["詩詞古風", "大器格局"], meaning: "安靖致遠、處變不驚", source: "《詩經・周頌》" },
@@ -172,8 +235,24 @@ export const NAMING_CHAR_LEXICON: NamingLexiconChar[] = [
   { char: "疏", element: "金", gender: "unisex", styles: ["詩詞古風", "現代簡約"], meaning: "疏影清雅、灑脫不羈" },
   { char: "忱", element: "金", gender: "unisex", styles: ["現代簡約", "溫潤雅緻"], meaning: "熱忱真摯、赤子初心" },
   { char: "旋", element: "金", gender: "unisex", styles: ["大器格局", "現代簡約"], meaning: "凱旋從容、靈動自如" },
+  { char: "玉", element: "金", gender: "unisex", styles: ["詩詞古風", "溫潤雅緻"], meaning: "溫潤如玉、高潔無瑕", source: "《詩經・小雅》" },
+  { char: "瓊", element: "金", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "報之以瓊瑤、清貴珍美", source: "《詩經・衛風》" },
+  { char: "琳", element: "金", gender: "female", styles: ["溫潤雅緻", "詩詞古風"], meaning: "琳瑯美玉、才華清亮" },
+  { char: "琪", element: "金", gender: "female", styles: ["溫潤雅緻", "現代簡約"], meaning: "瑤草琪花、秀美珍貴" },
+  { char: "瑩", element: "金", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "尚之以瓊瑩、澄澈晶亮", source: "《詩經・齊風》" },
+  { char: "宗", element: "金", gender: "male", styles: ["詩詞古風", "大器格局"], meaning: "朝宗於海、氣度宗師", source: "《詩經・小雅》" },
+  { char: "朝", element: "金", gender: "male", styles: ["詩詞古風", "大器格局"], meaning: "朝聞大道、旭日初升", source: "《論語・里仁》" },
+  { char: "成", element: "金", gender: "male", styles: ["詩詞古風", "大器格局"], meaning: "綏我思成、玉成大業", source: "《詩經・商頌》" },
+  { char: "善", element: "金", gender: "unisex", styles: ["詩詞古風", "溫潤雅緻"], meaning: "擇善而從、溫厚仁德", source: "《論語・述而》" },
+  { char: "信", element: "金", gender: "male", styles: ["詩詞古風", "大器格局"], meaning: "苟余情其信芳、誠信立身", source: "《楚辭・離騷》" },
+  { char: "慈", element: "金", gender: "female", styles: ["溫潤雅緻", "詩詞古風"], meaning: "撫念益慈、溫柔厚道" },
+  { char: "聰", element: "金", gender: "male", styles: ["詩詞古風", "現代簡約"], meaning: "聽思聰敏、耳聰目明", source: "《論語・季氏》" },
+  { char: "素", element: "金", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "素心如雪、清雅純粹" },
+  { char: "秋", element: "金", gender: "unisex", styles: ["詩詞古風", "溫潤雅緻"], meaning: "秋水長天、澄明豐收", source: "王勃《滕王閣序》" },
+  { char: "錫", element: "金", gender: "male", styles: ["詩詞古風", "大器格局"], meaning: "錫爾介圭、天賜福澤", source: "《詩經・大雅》" },
+  { char: "心", element: "金", gender: "unisex", styles: ["詩詞古風", "現代簡約"], meaning: "一片冰心、澄明真摯", source: "王昌齡《芙蓉樓》" },
 
-  // === 水行（32 字）===
+  // === 水行（48 字）===
   { char: "博", element: "水", gender: "male", styles: ["大器格局", "詩詞古風"], meaning: "博學宏達、胸懷開闊", source: "《禮記・中庸》" },
   { char: "宏", element: "水", gender: "male", styles: ["大器格局"], meaning: "宏圖大展、氣宇恢弘" },
   { char: "霖", element: "水", gender: "unisex", styles: ["溫潤雅緻", "大器格局"], meaning: "甘霖潤物、貴人解厄" },
@@ -206,72 +285,164 @@ export const NAMING_CHAR_LEXICON: NamingLexiconChar[] = [
   { char: "霽", element: "水", gender: "unisex", styles: ["詩詞古風", "溫潤雅緻"], meaning: "光風霽月、開朗清和" },
   { char: "珩", element: "水", gender: "unisex", styles: ["詩詞古風", "大器格局"], meaning: "佩玉鳴珩、高潔清貴", source: "《詩經・小雅》" },
   { char: "文", element: "水", gender: "unisex", styles: ["詩詞古風", "現代簡約"], meaning: "文質彬彬、溫潤儒雅", source: "《論語・雍也》" },
+  { char: "徽", element: "水", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "大姒嗣徽、清雅美譽", source: "《詩經・大雅》" },
+  { char: "冰", element: "水", gender: "female", styles: ["詩詞古風", "現代簡約"], meaning: "冰心玉壺、澄澈高潔", source: "王昌齡《芙蓉樓》" },
+  { char: "凝", element: "水", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "冷香凝韻、沉靜專注" },
+  { char: "歡", element: "水", gender: "unisex", styles: ["詩詞古風", "溫潤雅緻"], meaning: "人間清歡、自在喜樂", source: "蘇軾《浣溪沙》" },
+  { char: "斐", element: "水", gender: "unisex", styles: ["詩詞古風", "大器格局"], meaning: "有斐君子、文采璀璨", source: "《詩經・衛風》" },
+  { char: "浩", element: "水", gender: "male", styles: ["詩詞古風", "大器格局"], meaning: "浩然正氣、氣魄恢弘", source: "《孟子・公孫丑》" },
+  { char: "鵬", element: "水", gender: "male", styles: ["詩詞古風", "大器格局"], meaning: "大鵬展翅、志在萬里", source: "《莊子・逍遙遊》" },
+  { char: "漸", element: "水", gender: "male", styles: ["詩詞古風", "大器格局"], meaning: "鴻漸於陸、循序高升", source: "《周易・漸卦》" },
+  { char: "泰", element: "水", gender: "male", styles: ["詩詞古風", "大器格局"], meaning: "否極泰來、安康亨通", source: "《周易・泰卦》" },
+  { char: "霄", element: "水", gender: "male", styles: ["詩詞古風", "大器格局"], meaning: "詩情碧霄、志沖雲漢", source: "劉禹錫《秋詞》" },
+  { char: "霞", element: "水", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "落霞齊飛、明麗燦爛", source: "王勃《滕王閣序》" },
+  { char: "露", element: "水", gender: "female", styles: ["詩詞古風", "溫潤雅緻"], meaning: "白露為霜、晶瑩清新", source: "《詩經・秦風》" },
+  { char: "雪", element: "水", gender: "female", styles: ["詩詞古風", "現代簡約"], meaning: "映雪清輝、純潔明淨" },
+  { char: "風", element: "水", gender: "unisex", styles: ["詩詞古風", "現代簡約"], meaning: "長風破浪、灑脫自在" },
+  { char: "沅", element: "水", gender: "unisex", styles: ["詩詞古風", "溫潤雅緻"], meaning: "沅有芷兮、清流芳遠", source: "《楚辭・九歌》" },
+  { char: "學", element: "水", gender: "male", styles: ["詩詞古風", "大器格局"], meaning: "博學篤思、勤敏通達", source: "《論語・為政》" },
 ];
 
 /**
- * 經典詩詞典故雙字名典（54 組・全字經 KANGXI_CHAR_DB 實查核實）
- * 涵蓋《詩經》、《楚辭》、《唐詩》、《宋詞》、《周易》、《論語》高雅名字，支援骰子取名與專館一鍵套用。
+ * 經典詩詞典故雙字名典（126 組・全字經 KANGXI_CHAR_DB 實查核實與 TONE_MAP 聲調校驗）
+ * 涵蓋《詩經》34 組、《楚辭》20 組、《唐詩》22 組、《宋詞》18 組、《經史子集》22 組、《現代雅韻》10 組。
  */
 export const CLASSICAL_NAME_PAIR_DB: ClassicalNamePair[] = [
-  // === 詩經系 ===
-  { pair: "清揚", gender: "unisex", style: "詩詞古風", source: "《詩經・鄭風・野有蔓草》", verse: "有美一人，清揚婉兮。", meaning: "眉目清朗、神采飛揚，兼具溫潤儀態與明朗氣場。" },
-  { pair: "景行", gender: "male", style: "大器格局", source: "《詩經・小雅・車舝》", verse: "高山仰止，景行行止。", meaning: "品德光明如大道，胸懷坦蕩、令人敬仰。" },
-  { pair: "思齊", gender: "unisex", style: "詩詞古風", source: "《詩經・大雅・思齊》", verse: "思齊大任，文王之母。", meaning: "見賢思齊、端方自勉，氣度沉靜且具上進心。" },
-  { pair: "攸寧", gender: "unisex", style: "溫潤雅緻", source: "《詩經・小雅・斯干》", verse: "風雨攸除，鳥鼠攸去，君子攸寧。", meaning: "安適平穩、心境篤定，寓意一生安康順遂。" },
-  { pair: "明哲", gender: "male", style: "大器格局", source: "《詩經・大雅・烝民》", verse: "既明且哲，以保其身。", meaning: "洞明事理、智慧通達，遇事能見微知著。" },
-  { pair: "婉清", gender: "female", style: "溫潤雅緻", source: "《詩經・鄭風・野有蔓草》", verse: "有美一人，婉如清揚。", meaning: "溫婉秀麗、氣質清澈，待人親切而自有風骨。" },
-  { pair: "靜姝", gender: "female", style: "詩詞古風", source: "《詩經・邶風・靜女》", verse: "靜女其姝，俟我於城隅。", meaning: "沉靜端莊、秀外慧中，內斂之中見從容優雅。" },
-  { pair: "采薇", gender: "female", style: "詩詞古風", source: "《詩經・小雅・采薇》", verse: "采薇采薇，薇亦作止。", meaning: "清雅堅韌、不忘初心，帶古典草木生機。" },
-  { pair: "柏舟", gender: "male", style: "詩詞古風", source: "《詩經・邶風・柏舟》", verse: "汎彼柏舟，亦汎其流。", meaning: "如松柏造舟般穩固自持，歷經風浪仍守正前行。" },
-  { pair: "德音", gender: "unisex", style: "詩詞古風", source: "《詩經・鄭風・有女同車》", verse: "彼美孟姜，德音不忘。", meaning: "聲譽清美、言行溫厚，長留佳話與好人緣。" },
-  { pair: "維禎", gender: "male", style: "大器格局", source: "《詩經・大雅・文王》", verse: "王國克生，維周之禎。", meaning: "祥瑞棟樑、思慮周全，能為家族與團隊帶來福澤。" },
-  { pair: "如璋", gender: "male", style: "詩詞古風", source: "《詩經・大雅・卷阿》", verse: "顒顒卬卬，如圭如璋。", meaning: "品格溫潤如美玉圭璋，高潔端方、氣宇不凡。" },
-  { pair: "淑慎", gender: "female", style: "溫潤雅緻", source: "《詩經・邶風・燕燕》", verse: "終溫且惠，淑慎其身。", meaning: "溫和賢淑、處事細膩周全，深得長輩與夥伴信賴。" },
-  { pair: "思柔", gender: "female", style: "溫潤雅緻", source: "《詩經・小雅・桑扈》", verse: "兕觥其觩，旨酒思柔。", meaning: "性情柔美溫雅、思慮細膩，舉止從容得體。" },
-  { pair: "昭明", gender: "male", style: "大器格局", source: "《詩經・大雅・既醉》", verse: "昭明有融，高朗令終。", meaning: "光明磊落、聲譽遠播，後運長青而圓滿。" },
-  { pair: "子衿", gender: "unisex", style: "詩詞古風", source: "《詩經・鄭風・子衿》", verse: "青青子衿，悠悠我心。", meaning: "文雅書卷氣息濃厚，念舊重情、風姿清朗。" },
-  { pair: "令儀", gender: "female", style: "溫潤雅緻", source: "《詩經・小雅・湛露》", verse: "豈弟君子，莫不令儀。", meaning: "儀態端莊大方、言談溫潤得體，自帶貴氣親和力。" },
-  { pair: "其琛", gender: "male", style: "詩詞古風", source: "《詩經・魯頌・泮水》", verse: "憬彼淮夷，來獻其琛。", meaning: "如稀世珍寶般才華出眾，品格貴重且具遠見。" },
+  // === 詩經系（34 組）===
+  { pair: "清揚", corpus: "詩經", gender: "unisex", style: "詩詞古風", source: "《詩經・鄭風・野有蔓草》", verse: "有美一人，清揚婉兮。", meaning: "眉目清朗、神采飛揚，兼具溫潤儀態與明朗氣場。" },
+  { pair: "景行", corpus: "詩經", gender: "male", style: "大器格局", source: "《詩經・小雅・車舝》", verse: "高山仰止，景行行止。", meaning: "品德光明如大道，胸懷坦蕩、令人敬仰。" },
+  { pair: "思齊", corpus: "詩經", gender: "unisex", style: "詩詞古風", source: "《詩經・大雅・思齊》", verse: "思齊大任，文王之母。", meaning: "見賢思齊、端方自勉，氣度沉靜且具上進心。" },
+  { pair: "攸寧", corpus: "詩經", gender: "unisex", style: "溫潤雅緻", source: "《詩經・小雅・斯干》", verse: "風雨攸除，鳥鼠攸去，君子攸寧。", meaning: "安適平穩、心境篤定，寓意一生安康順遂。" },
+  { pair: "明哲", corpus: "詩經", gender: "male", style: "大器格局", source: "《詩經・大雅・烝民》", verse: "既明且哲，以保其身。", meaning: "洞明事理、智慧通達，遇事能見微知著。" },
+  { pair: "婉清", corpus: "詩經", gender: "female", style: "溫潤雅緻", source: "《詩經・鄭風・野有蔓草》", verse: "有美一人，婉如清揚。", meaning: "溫婉秀麗、氣質清澈，待人親切而自有風骨。" },
+  { pair: "靜姝", corpus: "詩經", gender: "female", style: "詩詞古風", source: "《詩經・邶風・靜女》", verse: "靜女其姝，俟我於城隅。", meaning: "沉靜端莊、秀外慧中，內斂之中見從容優雅。" },
+  { pair: "采薇", corpus: "詩經", gender: "female", style: "詩詞古風", source: "《詩經・小雅・采薇》", verse: "采薇采薇，薇亦作止。", meaning: "清雅堅韌、不忘初心，帶古典草木生機。" },
+  { pair: "柏舟", corpus: "詩經", gender: "male", style: "詩詞古風", source: "《詩經・邶風・柏舟》", verse: "汎彼柏舟，亦汎其流。", meaning: "如松柏造舟般穩固自持，歷經風浪仍守正前行。" },
+  { pair: "德音", corpus: "詩經", gender: "unisex", style: "詩詞古風", source: "《詩經・鄭風・有女同車》", verse: "彼美孟姜，德音不忘。", meaning: "聲譽清美、言行溫厚，長留佳話與好人緣。" },
+  { pair: "維禎", corpus: "詩經", gender: "male", style: "大器格局", source: "《詩經・大雅・文王》", verse: "王國克生，維周之禎。", meaning: "祥瑞棟樑、思慮周全，能為家族與團隊帶來福澤。" },
+  { pair: "如璋", corpus: "詩經", gender: "male", style: "詩詞古風", source: "《詩經・大雅・卷阿》", verse: "顒顒卬卬，如圭如璋。", meaning: "品格溫潤如美玉圭璋，高潔端方、氣宇不凡。" },
+  { pair: "淑慎", corpus: "詩經", gender: "female", style: "溫潤雅緻", source: "《詩經・邶風・燕燕》", verse: "終溫且惠，淑慎其身。", meaning: "溫和賢淑、處事細膩周全，深得長輩與夥伴信賴。" },
+  { pair: "思柔", corpus: "詩經", gender: "female", style: "溫潤雅緻", source: "《詩經・小雅・桑扈》", verse: "兕觥其觩，旨酒思柔。", meaning: "性情柔美溫雅、思慮細膩，舉止從容得體。" },
+  { pair: "昭明", corpus: "詩經", gender: "male", style: "大器格局", source: "《詩經・大雅・既醉》", verse: "昭明有融，高朗令終。", meaning: "光明磊落、聲譽遠播，後運長青而圓滿。" },
+  { pair: "子衿", corpus: "詩經", gender: "unisex", style: "詩詞古風", source: "《詩經・鄭風・子衿》", verse: "青青子衿，悠悠我心。", meaning: "文雅書卷氣息濃厚，念舊重情、風姿清朗。" },
+  { pair: "令儀", corpus: "詩經", gender: "female", style: "溫潤雅緻", source: "《詩經・小雅・湛露》", verse: "豈弟君子，莫不令儀。", meaning: "儀態端莊大方、言談溫潤得體，自帶貴氣親和力。" },
+  { pair: "其琛", corpus: "詩經", gender: "male", style: "詩詞古風", source: "《詩經・魯頌・泮水》", verse: "憬彼淮夷，來獻其琛。", meaning: "如稀世珍寶般才華出眾，品格貴重且具遠見。" },
+  { pair: "靜好", corpus: "詩經", gender: "female", style: "溫潤雅緻", source: "《詩經・鄭風・女曰雞鳴》", verse: "琴瑟在御，莫不靜好。", meaning: "歲月安穩靜美、心靈契合，散發溫潤平和氣場。" },
+  { pair: "徽音", corpus: "詩經", gender: "female", style: "詩詞古風", source: "《詩經・大雅・思齊》", verse: "大姒嗣徽音，則百斯男。", meaning: "清雅美譽傳承不絕，具知性才女之書香風骨。" },
+  { pair: "思成", corpus: "詩經", gender: "male", style: "大器格局", source: "《詩經・商頌・那》", verse: "湯孫奏假，綏我思成。", meaning: "心念所向終能玉成，兼備構思力與實踐定力。" },
+  { pair: "周翰", corpus: "詩經", gender: "male", style: "大器格局", source: "《詩經・大雅・崧高》", verse: "維申及甫，維周之翰。", meaning: "國家與家族之堅實棟樑，才華厚實且具承擔力。" },
+  { pair: "朝宗", corpus: "詩經", gender: "male", style: "大器格局", source: "《詩經・小雅・沔水》", verse: "沔彼流水，朝宗於海。", meaning: "百川歸海之宏大氣象，極具凝聚人心與匯聚資源之才。" },
+  { pair: "錫圭", corpus: "詩經", gender: "male", style: "詩詞古風", source: "《詩經・大雅・崧高》", verse: "錫爾介圭，以作爾寶。", meaning: "天賜美玉、才德貴重，象徵難得的領袖與專才。" },
+  { pair: "瓊琚", corpus: "詩經", gender: "female", style: "詩詞古風", source: "《詩經・衛風・木瓜》", verse: "投我以木瓜，報之以瓊琚。", meaning: "佩玉明潔、知恩重義，氣質典雅而人緣深厚。" },
+  { pair: "瓊瑤", corpus: "詩經", gender: "female", style: "溫潤雅緻", source: "《詩經・衛風・木瓜》", verse: "投我以木桃，報之以瓊瑤。", meaning: "美玉無瑕、晶瑩溫潤，寓意一生珍貴順遂。" },
+  { pair: "瓊瑩", corpus: "詩經", gender: "female", style: "溫潤雅緻", source: "《詩經・齊風・著》", verse: "尚之以瓊瑩乎而。", meaning: "如美玉般澄澈瑩亮，心思透亮且自帶優雅光彩。" },
+  { pair: "雨霏", corpus: "詩經", gender: "female", style: "詩詞古風", source: "《詩經・小雅・采薇》", verse: "今我來思，雨雪霏霏。", meaning: "輕盈飄逸、柔美清靈，充滿古典詩畫意境。" },
+  { pair: "思遠", corpus: "詩經", gender: "male", style: "大器格局", source: "《詩經・鄘風・載馳》", verse: "視爾不臧，我思不遠。", meaning: "目光長遠、深思熟慮，善於提前規劃人生長局。" },
+  { pair: "濟桓", corpus: "詩經", gender: "male", style: "大器格局", source: "《詩經・魯頌・泮水》", verse: "濟濟多士，克廣德心，桓桓於征。", meaning: "威武穩健又具濟世胸懷，行動果決而有擔當。" },
+  { pair: "有斐", corpus: "詩經", gender: "unisex", style: "詩詞古風", source: "《詩經・衛風・淇奧》", verse: "有斐君子，如切如磋，如琢如磨。", meaning: "文采斐然、精益求精，修養深厚而謙遜有禮。" },
+  { pair: "如琢", corpus: "詩經", gender: "male", style: "詩詞古風", source: "《詩經・衛風・淇奧》", verse: "如切如磋，如琢如磨。", meaning: "如琢美玉般不斷打磨專業，愈歷練愈顯光華。" },
+  { pair: "白露", corpus: "詩經", gender: "female", style: "詩詞古風", source: "《詩經・秦風・蒹葭》", verse: "蒹葭蒼蒼，白露為霜。", meaning: "晶瑩清澈、澄淨脫俗，帶秋水伊人之空靈韻味。" },
+  { pair: "菁菁", corpus: "詩經", gender: "female", style: "溫潤雅緻", source: "《詩經・小雅・菁菁者莪》", verse: "菁菁者莪，在彼中阿。", meaning: "草木茂盛、生機盎然，象徵朝氣與豐盈才華。" },
 
-  // === 楚辭系 ===
-  { pair: "懷瑾", gender: "unisex", style: "詩詞古風", source: "《楚辭・九章・懷沙》", verse: "懷瑾握瑜兮，窮不知所示。", meaning: "懷抱美玉般的純淨品格與才華，溫潤而有內涵。" },
-  { pair: "修遠", gender: "male", style: "大器格局", source: "《楚辭・離騷》", verse: "路漫漫其修遠兮，吾將上下而求索。", meaning: "志存高遠、勇於探索求真，具長遠格局與韌性。" },
-  { pair: "望舒", gender: "female", style: "詩詞古風", source: "《楚辭・離騷》", verse: "前望舒使先驅兮，後飛廉使奔屬。", meaning: "月御雅稱，清輝柔和、心境舒朗，富浪漫詩意。" },
-  { pair: "嘉樹", gender: "male", style: "溫潤雅緻", source: "《楚辭・九章・橘頌》", verse: "后皇嘉樹，橘徠服兮。", meaning: "如天地嘉木般根深葉茂、獨立不遷，生機盎然。" },
-  { pair: "芷若", gender: "female", style: "詩詞古風", source: "《楚辭・九歌・湘夫人》", verse: "采芳洲兮杜若，將以遺兮下女。", meaning: "白芷與杜若雙芳並茂，清雅脫俗、蕙質蘭心。" },
-  { pair: "瑾瑜", gender: "unisex", style: "溫潤雅緻", source: "《楚辭・九章・懷沙》", verse: "懷瑾握瑜兮，光華內蘊。", meaning: "雙玉相映、無瑕溫潤，寓意德才兼備與好人緣。" },
-  { pair: "既明", gender: "male", style: "詩詞古風", source: "《楚辭・九歌・東君》", verse: "暾將出兮東方，照吾檻兮扶桑。", meaning: "破曉初明、思路清晰，具洞察局勢的先見之明。" },
-  { pair: "蘭馨", gender: "female", style: "溫潤雅緻", source: "《楚辭・九歌・禮魂》", verse: "春蘭兮秋菊，長無絕兮終古。", meaning: "如幽蘭芬芳長遠，氣質高潔、福澤綿長。" },
+  // === 楚辭系（20 組）===
+  { pair: "懷瑾", corpus: "楚辭", gender: "unisex", style: "詩詞古風", source: "《楚辭・九章・懷沙》", verse: "懷瑾握瑜兮，窮不知所示。", meaning: "懷抱美玉般的純淨品格與才華，溫潤而有內涵。" },
+  { pair: "修遠", corpus: "楚辭", gender: "male", style: "大器格局", source: "《楚辭・離騷》", verse: "路漫漫其修遠兮，吾將上下而求索。", meaning: "志存高遠、勇於探索求真，具長遠格局與韌性。" },
+  { pair: "望舒", corpus: "楚辭", gender: "female", style: "詩詞古風", source: "《楚辭・離騷》", verse: "前望舒使先驅兮，後飛廉使奔屬。", meaning: "月御雅稱，清輝柔和、心境舒朗，富浪漫詩意。" },
+  { pair: "嘉樹", corpus: "楚辭", gender: "male", style: "溫潤雅緻", source: "《楚辭・九章・橘頌》", verse: "后皇嘉樹，橘徠服兮。", meaning: "如天地嘉木般根深葉茂、獨立不遷，生機盎然。" },
+  { pair: "芷若", corpus: "楚辭", gender: "female", style: "詩詞古風", source: "《楚辭・九歌・湘夫人》", verse: "采芳洲兮杜若，將以遺兮下女。", meaning: "白芷與杜若雙芳並茂，清雅脫俗、蕙質蘭心。" },
+  { pair: "瑾瑜", corpus: "楚辭", gender: "unisex", style: "溫潤雅緻", source: "《楚辭・九章・懷沙》", verse: "懷瑾握瑜兮，光華內蘊。", meaning: "雙玉相映、無瑕溫潤，寓意德才兼備與好人緣。" },
+  { pair: "既明", corpus: "楚辭", gender: "male", style: "詩詞古風", source: "《楚辭・九歌・東君》", verse: "暾將出兮東方，照吾檻兮扶桑。", meaning: "破曉初明、思路清晰，具洞察局勢的先見之明。" },
+  { pair: "蘭馨", corpus: "楚辭", gender: "female", style: "溫潤雅緻", source: "《楚辭・九歌・禮魂》", verse: "春蘭兮秋菊，長無絕兮終古。", meaning: "如幽蘭芬芳長遠，氣質高潔、福澤綿長。" },
+  { pair: "思博", corpus: "楚辭", gender: "male", style: "大器格局", source: "《楚辭・離騷》", verse: "思九州之博大兮，豈惟是其有女。", meaning: "思維廣博、視野宏闊，善於跨界整合與大局思考。" },
+  { pair: "清翔", corpus: "楚辭", gender: "unisex", style: "大器格局", source: "《楚辭・九歌・大司命》", verse: "高飛兮安翔，乘清氣兮御陰陽。", meaning: "乘清氣而高翔，自在從容、格局超凡脫俗。" },
+  { pair: "自清", corpus: "楚辭", gender: "male", style: "詩詞古風", source: "《楚辭・卜居》", verse: "寧廉潔正直以自清乎。", meaning: "品格澄明正直、不染塵俗，自有清流風骨。" },
+  { pair: "信芳", corpus: "楚辭", gender: "unisex", style: "詩詞古風", source: "《楚辭・離騷》", verse: "不吾知其亦已兮，苟余情其信芳。", meaning: "守信自芳、初心純粹，久處愈顯真誠魅力。" },
+  { pair: "蘭畹", corpus: "楚辭", gender: "female", style: "詩詞古風", source: "《楚辭・離騷》", verse: "余既滋蘭之九畹兮，又樹蕙之百畝。", meaning: "滿園芝蘭生息繁茂，象徵深厚教養與雅緻氣質。" },
+  { pair: "上沅", corpus: "楚辭", gender: "male", style: "詩詞古風", source: "《楚辭・九章・涉江》", verse: "乘舲船余上沅兮，齊吳榜以擊汰。", meaning: "溯流而上、迎難探求真理，具逆風破局的勇氣。" },
+  { pair: "雲旗", corpus: "楚辭", gender: "male", style: "大器格局", source: "《楚辭・離騷》", verse: "駕八龍之婉婉兮，載雲旗之委蛇。", meaning: "氣勢磅礴如雲旗展卷，自帶領袖號召力。" },
+  { pair: "青雲", corpus: "楚辭", gender: "male", style: "大器格局", source: "《楚辭・九歌・東君》", verse: "青雲衣兮白霓裳，舉長矢兮射天狼。", meaning: "平步青雲、志向高遠，神采俊朗而果敢。" },
+  { pair: "佩蘭", corpus: "楚辭", gender: "female", style: "溫潤雅緻", source: "《楚辭・離騷》", verse: "扈江離與辟芷兮，紉秋蘭以為佩。", meaning: "佩帶幽蘭、芬芳自持，言談舉止皆有君子雅度。" },
+  { pair: "芳菲", corpus: "楚辭", gender: "female", style: "溫潤雅緻", source: "《楚辭・離騷》", verse: "佩繽紛其繁飾兮，芳菲菲其彌章。", meaning: "清香遠播、光華明麗，人見人愛且富有審美天賦。" },
+  { pair: "揚靈", corpus: "楚辭", gender: "unisex", style: "大器格局", source: "《楚辭・九歌・湘君》", verse: "橫大江兮揚靈，揚靈兮未極。", meaning: "精神昂揚、靈感豐沛，能把創意化為鮮明影響力。" },
+  { pair: "初服", corpus: "楚辭", gender: "unisex", style: "詩詞古風", source: "《楚辭・離騷》", verse: "進不入以離尤兮，退將復修吾初服。", meaning: "始終守護本心初衷，在喧囂時代仍保純粹清醒。" },
 
-  // === 唐詩宋詞系 ===
-  { pair: "雲帆", gender: "male", style: "大器格局", source: "李白《行路難》", verse: "長風破浪會有時，直掛雲帆濟滄海。", meaning: "胸懷壯志、乘風破浪，善於把握時代趨勢開創事業。" },
-  { pair: "疏桐", gender: "unisex", style: "詩詞古風", source: "蘇軾《卜算子》", verse: "缺月掛疏桐，漏斷人初靜。", meaning: "高潔清朗、不隨流俗，具文人雅士的從容風度。" },
-  { pair: "星漢", gender: "male", style: "大器格局", source: "曹操《觀滄海》", verse: "星漢燦爛，若出其裡。", meaning: "氣吞星河、視野開闊，象徵非凡格局與領導力。" },
-  { pair: "安瀾", gender: "unisex", style: "大器格局", source: "王融《曲水詩序》", verse: "河海安瀾，歲稔年豐。", meaning: "波瀾不驚、穩健致遠，在變動中保有從容定力。" },
-  { pair: "初霽", gender: "unisex", style: "詩詞古風", source: "王維《山居秋暝》", verse: "空山新雨後，天氣晚來秋。", meaning: "雨後初晴、天朗氣清，心境澄明且自帶好運轉機。" },
-  { pair: "景明", gender: "male", style: "大器格局", source: "范仲淹《岳陽樓記》", verse: "至若春和景明，波瀾不驚。", meaning: "春和明朗、胸襟開闊，處事通透而有遠見。" },
-  { pair: "映雪", gender: "female", style: "詩詞古風", source: "孫康典故與唐詩意境", verse: "清輝映雪，勤學明志。", meaning: "澄淨靈秀、勤勉向學，氣質如雪光般清雅。" },
-  { pair: "南風", gender: "unisex", style: "詩詞古風", source: "《南風歌》", verse: "南風之薰兮，可以解吾民之慍兮。", meaning: "和煦溫暖、如沐春風，極具親和力與療癒氣場。" },
-  { pair: "千帆", gender: "male", style: "大器格局", source: "劉禹錫《酬樂天》", verse: "沉舟側畔千帆過，病樹前頭萬木春。", meaning: "生生不息、開闊進取，總能看見新局與希望。" },
-  { pair: "書瑤", gender: "female", style: "溫潤雅緻", source: "《詩經》與唐宋書卷意象", verse: "書韻含香，瑤玉溫潤。", meaning: "兼具書香氣息與美玉溫潤，知性優雅且好學。" },
-  { pair: "凌雲", gender: "male", style: "大器格局", source: "杜甫《戲為六絕句》", verse: "凌雲健筆意縱橫。", meaning: "志氣高遠、才思健朗，具備突破格局的魄力。" },
-  { pair: "清和", gender: "unisex", style: "溫潤雅緻", source: "謝靈運《遊赤石進帆海》", verse: "首夏猶清和，芳草亦未歇。", meaning: "清朗溫和、進退有度，人際圓融且身心安泰。" },
+  // === 唐詩系（22 組）===
+  { pair: "雲帆", corpus: "唐詩", gender: "male", style: "大器格局", source: "李白《行路難》", verse: "長風破浪會有時，直掛雲帆濟滄海。", meaning: "胸懷壯志、乘風破浪，善於把握時代趨勢開創事業。" },
+  { pair: "星漢", corpus: "唐詩", gender: "male", style: "大器格局", source: "曹操《觀滄海》", verse: "星漢燦爛，若出其裡。", meaning: "氣吞星河、視野開闊，象徵非凡格局與領導力。" },
+  { pair: "初霽", corpus: "唐詩", gender: "unisex", style: "詩詞古風", source: "王維《山居秋暝》意境", verse: "空山新雨後，天氣晚來秋。", meaning: "雨後初晴、天朗氣清，心境澄明且自帶好運轉機。" },
+  { pair: "映雪", corpus: "唐詩", gender: "female", style: "詩詞古風", source: "唐詩清輝映雪意象", verse: "清輝映雪，勤學明志。", meaning: "澄淨靈秀、勤勉向學，氣質如雪光般清雅。" },
+  { pair: "千帆", corpus: "唐詩", gender: "male", style: "大器格局", source: "劉禹錫《酬樂天》", verse: "沉舟側畔千帆過，病樹前頭萬木春。", meaning: "生生不息、開闊進取，總能看見新局與希望。" },
+  { pair: "凌雲", corpus: "唐詩", gender: "male", style: "大器格局", source: "杜甫《戲為六絕句》", verse: "凌雲健筆意縱橫。", meaning: "志氣高遠、才思健朗，具備突破格局的魄力。" },
+  { pair: "春暉", corpus: "唐詩", gender: "unisex", style: "溫潤雅緻", source: "孟郊《遊子吟》", verse: "誰言寸草心，報得三春暉。", meaning: "溫暖明媚如春日陽光，念恩厚道、福澤深遠。" },
+  { pair: "海曙", corpus: "唐詩", gender: "male", style: "大器格局", source: "杜審言《和晉陵陸丞早春遊望》", verse: "雲霞出海曙，梅柳渡江春。", meaning: "旭日出海映照雲霞，氣魄恢弘且自帶新機。" },
+  { pair: "冰心", corpus: "唐詩", gender: "female", style: "詩詞古風", source: "王昌齡《芙蓉樓送辛漸》", verse: "洛陽親友如相問，一片冰心在玉壺。", meaning: "內心澄明純淨、高潔自持，溫柔而極具定力。" },
+  { pair: "宛芳", corpus: "唐詩", gender: "female", style: "溫潤雅緻", source: "張若虛《春江花月夜》", verse: "江流宛轉繞芳甸，月照花林皆似霰。", meaning: "柔婉流暢、花月清芬，氣質浪漫而富靈秀之美。" },
+  { pair: "荷風", corpus: "唐詩", gender: "unisex", style: "詩詞古風", source: "孟浩然《夏日南亭懷辛大》", verse: "荷風送香氣，竹露滴清響。", meaning: "清雅舒爽如夏日荷風，舉止灑脫、令人如沐清風。" },
+  { pair: "竹心", corpus: "唐詩", gender: "unisex", style: "詩詞古風", source: "白居易《池上竹》", verse: "竹解心虛即我師。", meaning: "虛懷若谷、謙遜好學，內在堅韌而富有節操。" },
+  { pair: "葳蕤", corpus: "唐詩", gender: "female", style: "詩詞古風", source: "張九齡《感遇》", verse: "蘭葉春葳蕤，桂花秋皎潔。", meaning: "草木繁茂生機盎然，氣質明媚溫雅、福氣充盈。" },
+  { pair: "皎潔", corpus: "唐詩", gender: "female", style: "溫潤雅緻", source: "張九齡《感遇》", verse: "蘭葉春葳蕤，桂花秋皎潔。", meaning: "清朗明潔如秋桂月華，心思通透且品行端方。" },
+  { pair: "念慈", corpus: "唐詩", gender: "female", style: "溫潤雅緻", source: "韋應物《送楊氏女》", verse: "爾輩苦無恃，撫念益慈柔。", meaning: "溫柔慈愛、重情念舊，自帶安定人心的柔和力量。" },
+  { pair: "益柔", corpus: "唐詩", gender: "female", style: "溫潤雅緻", source: "韋應物《送楊氏女》", verse: "撫念益慈柔，溫潤如玉。", meaning: "以柔克剛、溫和體貼，人際相處圓融而長久。" },
+  { pair: "雲飛", corpus: "唐詩", gender: "male", style: "大器格局", source: "劉邦《大風歌》與唐詩邊塞氣韻", verse: "大風起兮雲飛揚，威加海內兮歸故鄉。", meaning: "豪邁飛揚、突破框架，具開疆拓土的格局與魄力。" },
+  { pair: "香韻", corpus: "唐詩", gender: "female", style: "溫潤雅緻", source: "崔道融《梅花》", verse: "數萼初含雪，孤標畫本難；香中別有韻。", meaning: "清芳獨具韻致，低調內斂卻自有令人難忘的格調。" },
+  { pair: "秋水", corpus: "唐詩", gender: "female", style: "詩詞古風", source: "王勃《滕王閣序》", verse: "落霞與孤鶩齊飛，秋水共長天一色。", meaning: "眼波澄澈如秋水長天，思路清明、氣韻高潔。" },
+  { pair: "碧霄", corpus: "唐詩", gender: "male", style: "大器格局", source: "劉禹錫《秋詞》", verse: "晴空一鶴排雲上，便引詩情到碧霄。", meaning: "志沖碧落、豁達昂揚，自帶清朗開闊的格局。" },
+  { pair: "長風", corpus: "唐詩", gender: "male", style: "大器格局", source: "李白《行路難》", verse: "長風破浪會有時，直掛雲帆濟滄海。", meaning: "順勢借力、果斷前行，具開拓視野與行動魄力。" },
+  { pair: "清淺", corpus: "唐詩", gender: "female", style: "詩詞古風", source: "林逋《山園小梅》", verse: "疏影橫斜水清淺，暗香浮動月黃昏。", meaning: "澄淨淡雅、不染浮華，如月下清溪般雋永耐看。" },
 
-  // === 周易・論語・現代雅緻系 ===
-  { pair: "謙益", gender: "male", style: "大器格局", source: "《尚書・大禹謨》", verse: "滿招損，謙受益，時乃天道。", meaning: "謙虛自牧、廣納百川，越走越穩、貴人不斷。" },
-  { pair: "允執", gender: "male", style: "詩詞古風", source: "《尚書・大禹謨》", verse: "人心惟危，道心惟微，惟精惟一，允執厥中。", meaning: "處事公正中庸、內心篤定，具高度信用與定力。" },
-  { pair: "知行", gender: "male", style: "現代簡約", source: "王陽明《傳習錄》", verse: "知是行之始，行是知之成。", meaning: "明理篤行、言出必行，思考與執行並重。" },
-  { pair: "致遠", gender: "male", style: "大器格局", source: "諸葛亮《誡子書》", verse: "非淡泊無以明志，非寧靜無以致遠。", meaning: "沉心定力、志向高遠，善於長線積累成就大業。" },
-  { pair: "宏博", gender: "male", style: "大器格局", source: "《禮記・中庸》", verse: "博厚配地，高明配天，悠久無疆。", meaning: "學養淵博、胸懷宏大，資源與格局兼具。" },
-  { pair: "知微", gender: "unisex", style: "現代簡約", source: "《韓非子・說林》", verse: "聖人見微以知萌，見端以知末。", meaning: "觀察敏銳、細膩通透，善於洞察趨勢先機。" },
-  { pair: "涵泳", gender: "unisex", style: "溫潤雅緻", source: "朱熹《讀書之要》", verse: "優游涵泳，自得其趣。", meaning: "底蘊深厚、從容沉澱，在專業領域愈陳愈香。" },
-  { pair: "蔚然", gender: "unisex", style: "現代簡約", source: "歐陽修《醉翁亭記》", verse: "望之蔚然而深秀者，琅琊也。", meaning: "文采豐盛、自然大器，給人清新蓬勃的印象。" },
-  { pair: "承霖", gender: "male", style: "現代簡約", source: "傳統吉象組字", verse: "承德潤澤，甘霖及時。", meaning: "有承擔力且自帶貴人甘霖，助人亦得人助。" },
-  { pair: "宇宸", gender: "male", style: "現代簡約", source: "當代大氣組字", verse: "氣宇軒昂，宸極明朗。", meaning: "格局寬闊、端方穩重，音律朗闊大方。" },
-  { pair: "沐陽", gender: "unisex", style: "現代簡約", source: "當代溫煦組字", verse: "如沐朝陽，溫潤向光。", meaning: "陽光開朗、溫潤親切，自帶正向感染力。" },
-  { pair: "語桐", gender: "female", style: "現代簡約", source: "當代清雅組字", verse: "妙語清音，鳳棲梧桐。", meaning: "談吐優雅、氣質清朗，兼具才氣與親和力。" },
-  { pair: "晨曦", gender: "unisex", style: "現代簡約", source: "當代明朗組字", verse: "晨光初綻，朝曦滿懷。", meaning: "朝氣蓬勃、光明磊落，寓意人生步步向陽。" },
-  { pair: "熙然", gender: "unisex", style: "溫潤雅緻", source: "《老子》與古典雅詞", verse: "眾人熙熙，泰然安和。", meaning: "溫暖和煦、從容自若，生活豐盈且心境舒泰。" },
-  { pair: "睿誠", gender: "male", style: "現代簡約", source: "當代商雅組字", verse: "睿智明辨，信誠篤行。", meaning: "聰慧敏銳兼具誠信厚道，極利專業與合作口碑。" },
-  { pair: "安禾", gender: "unisex", style: "現代簡約", source: "當代簡約組字", verse: "歲月安好，嘉禾豐年。", meaning: "純粹安穩、衣食豐足，筆畫俐落且耐看溫柔。" },
+  // === 宋詞系（18 組）===
+  { pair: "疏桐", corpus: "宋詞", gender: "unisex", style: "詩詞古風", source: "蘇軾《卜算子》", verse: "缺月掛疏桐，漏斷人初靜。", meaning: "高潔清朗、不隨流俗，具文人雅士的從容風度。" },
+  { pair: "書瑤", corpus: "宋詞", gender: "female", style: "溫潤雅緻", source: "宋詞書卷瑤玉意象", verse: "書韻含香，瑤玉溫潤。", meaning: "兼具書香氣息與美玉溫潤，知性優雅且好學。" },
+  { pair: "嫣然", corpus: "宋詞", gender: "female", style: "溫潤雅緻", source: "姜夔《念奴嬌》", verse: "嫣然搖動，冷香飛上詩句。", meaning: "笑靨明媚生動、才情雅緻，極具親和力與美感。" },
+  { pair: "弦思", corpus: "宋詞", gender: "female", style: "詩詞古風", source: "晏幾道《臨江仙》", verse: "琵琶弦上說相思，當時明月在，曾照彩雲歸。", meaning: "琴韻悠長、思緒細膩，富藝術感知與浪漫情懷。" },
+  { pair: "蘭舟", corpus: "宋詞", gender: "unisex", style: "詩詞古風", source: "柳永《雨霖鈴》", verse: "都門帳飲無緒，留戀處、蘭舟催發。", meaning: "乘蘭木雅舟行遠，兼具古典柔情與探索世界之心。" },
+  { pair: "語暉", corpus: "宋詞", gender: "female", style: "溫潤雅緻", source: "秦觀《畫堂春》", verse: "落紅鋪徑水平池，弄晴小雨霏霏，放花無語對斜暉。", meaning: "談吐溫潤明麗如夕照餘暉，舉止柔和有韻味。" },
+  { pair: "妍姿", corpus: "宋詞", gender: "female", style: "溫潤雅緻", source: "柳永《雪梅香》", verse: "雅態妍姿正歡洽，落花流水忽西東。", meaning: "風姿秀麗端雅、神采明快，自帶從容大方的氣場。" },
+  { pair: "香凝", corpus: "宋詞", gender: "female", style: "詩詞古風", source: "吳文英《風人松》", verse: "香有當時纖手相凝。", meaning: "芳韻凝聚不散，象徵沉靜專注與溫柔恆久的福澤。" },
+  { pair: "鴻飛", corpus: "宋詞", gender: "male", style: "大器格局", source: "蘇軾《和子由澠池懷舊》", verse: "鴻飛那復計東西。", meaning: "豁達高飛、志在四方，不拘泥於一時得失。" },
+  { pair: "月桐", corpus: "宋詞", gender: "female", style: "詩詞古風", source: "蘇軾《卜算子》", verse: "缺月掛疏桐，漏斷人初靜。", meaning: "月色清輝映襯梧桐，清冷脫俗又蘊含貴氣。" },
+  { pair: "清歡", corpus: "宋詞", gender: "unisex", style: "溫潤雅緻", source: "蘇軾《浣溪沙》", verse: "雪沫乳花浮午盞，蓼茸蒿筍試春盤，人間有味是清歡。", meaning: "懂得品味生活清雅之樂，心態從容而長保幸福感。" },
+  { pair: "雲歸", corpus: "宋詞", gender: "unisex", style: "詩詞古風", source: "晏幾道《臨江仙》", verse: "當時明月在，曾照彩雲歸。", meaning: "自在如彩雲歸來，寓意遠行有成、心有所歸。" },
+  { pair: "疏影", corpus: "宋詞", gender: "female", style: "詩詞古風", source: "姜夔《疏影》與林逋梅韻", verse: "疏影橫斜水清淺，暗香浮動月黃昏。", meaning: "清逸優雅、格調高潔，帶有梅花般淡定韌性。" },
+  { pair: "暗香", corpus: "宋詞", gender: "female", style: "詩詞古風", source: "姜夔《暗香》", verse: "舊時月色，算幾番照我，梅邊吹笛。", meaning: "內斂生香、不張揚卻自有深厚魅力與好口碑。" },
+  { pair: "晴嵐", corpus: "宋詞", gender: "female", style: "溫潤雅緻", source: "范仲淹與宋詞山嵐意象", verse: "晴嵐暖翠，山光水色清和。", meaning: "晴日山嵐溫柔明麗，兼具陽光開朗與文藝靈秀。" },
+  { pair: "書華", corpus: "宋詞", gender: "unisex", style: "溫潤雅緻", source: "蘇軾《和董傳留別》", verse: "粗繒大布裹生涯，腹有詩書氣自華。", meaning: "飽讀詩書而氣質自顯光華，溫文儒雅且具底蘊。" },
+  { pair: "錦瑟", corpus: "宋詞", gender: "female", style: "詩詞古風", source: "李商隱《錦瑟》與宋詞雅樂", verse: "錦瑟無端五十弦，一弦一柱思華年。", meaning: "華美雅樂、才藝出眾，音律柔美而富有詩意。" },
+  { pair: "雪霽", corpus: "宋詞", gender: "unisex", style: "詩詞古風", source: "宋詞晴雪初霽意象", verse: "雪霽天晴朗，梅開玉宇清。", meaning: "瑞雪初晴、天地澄澈，象徵苦盡甘來與明朗前景。" },
+
+  // === 經史子集系（22 組：周易・論語・孟子・莊子・尚書・禮記・千字文・古文）===
+  { pair: "安瀾", corpus: "經史子集", gender: "unisex", style: "大器格局", source: "王融《曲水詩序》", verse: "河海安瀾，歲稔年豐。", meaning: "波瀾不驚、穩健致遠，在變動中保有從容定力。" },
+  { pair: "景明", corpus: "經史子集", gender: "male", style: "大器格局", source: "范仲淹《岳陽樓記》", verse: "至若春和景明，波瀾不驚。", meaning: "春和明朗、胸襟開闊，處事通透而有遠見。" },
+  { pair: "南風", corpus: "經史子集", gender: "unisex", style: "詩詞古風", source: "《南風歌》", verse: "南風之薰兮，可以解吾民之慍兮。", meaning: "和煦溫暖、如沐春風，極具親和力與療癒氣場。" },
+  { pair: "清和", corpus: "經史子集", gender: "unisex", style: "溫潤雅緻", source: "謝靈運《遊赤石進帆海》", verse: "首夏猶清和，芳草亦未歇。", meaning: "清朗溫和、進退有度，人際圓融且身心安泰。" },
+  { pair: "謙益", corpus: "經史子集", gender: "male", style: "大器格局", source: "《尚書・大禹謨》", verse: "滿招損，謙受益，時乃天道。", meaning: "謙虛自牧、廣納百川，越走越穩、貴人不斷。" },
+  { pair: "允執", corpus: "經史子集", gender: "male", style: "詩詞古風", source: "《尚書・大禹謨》", verse: "人心惟危，道心惟微，惟精惟一，允執厥中。", meaning: "處事公正中庸、內心篤定，具高度信用與定力。" },
+  { pair: "知行", corpus: "經史子集", gender: "male", style: "現代簡約", source: "王陽明《傳習錄》", verse: "知是行之始，行是知之成。", meaning: "明理篤行、言出必行，思考與執行並重。" },
+  { pair: "致遠", corpus: "經史子集", gender: "male", style: "大器格局", source: "諸葛亮《誡子書》", verse: "非淡泊無以明志，非寧靜無以致遠。", meaning: "沉心定力、志向高遠，善於長線積累成就大業。" },
+  { pair: "宏博", corpus: "經史子集", gender: "male", style: "大器格局", source: "《禮記・中庸》", verse: "博厚配地，高明配天，悠久無疆。", meaning: "學養淵博、胸懷宏大，資源與格局兼具。" },
+  { pair: "知微", corpus: "經史子集", gender: "unisex", style: "現代簡約", source: "《韓非子・說林》", verse: "聖人見微以知萌，見端以知末。", meaning: "觀察敏銳、細膩通透，善於洞察趨勢先機。" },
+  { pair: "涵泳", corpus: "經史子集", gender: "unisex", style: "溫潤雅緻", source: "朱熹《讀書之要》", verse: "優游涵泳，自得其趣。", meaning: "底蘊深厚、從容沉澱，在專業領域愈陳愈香。" },
+  { pair: "蔚然", corpus: "經史子集", gender: "unisex", style: "現代簡約", source: "歐陽修《醉翁亭記》", verse: "望之蔚然而深秀者，琅琊也。", meaning: "文采豐盛、自然大器，給人清新蓬勃的印象。" },
+  { pair: "鴻漸", corpus: "經史子集", gender: "male", style: "大器格局", source: "《周易・漸卦》", verse: "鴻漸於陸，其羽可用為儀，吉。", meaning: "循序漸進、步步高升，終成眾人效法之典範。" },
+  { pair: "泰來", corpus: "經史子集", gender: "male", style: "大器格局", source: "《周易・泰卦》", verse: "天地交而萬物通，否極泰來。", meaning: "轉折化吉、運勢亨通，遇挑戰總能迎來順境。" },
+  { pair: "含章", corpus: "經史子集", gender: "unisex", style: "詩詞古風", source: "《周易・坤卦》", verse: "含章可貞，或從王事，無成有終。", meaning: "才華內蘊而不張揚，關鍵時刻自能大放異彩。" },
+  { pair: "謙光", corpus: "經史子集", gender: "male", style: "大器格局", source: "《周易・謙卦》", verse: "謙尊而光，卑而不可踰。", meaning: "因謙遜而愈顯尊貴光華，厚德載福、人望極高。" },
+  { pair: "博文", corpus: "經史子集", gender: "male", style: "大器格局", source: "《論語・雍也》", verse: "君子博學於文，約之以禮。", meaning: "學識淵博、文雅知禮，兼具廣度與自律修養。" },
+  { pair: "從善", corpus: "經史子集", gender: "unisex", style: "溫潤雅緻", source: "《論語・述而》", verse: "擇其善者而從之，其不善者而改之。", meaning: "明辨是非、樂於進益，一生常得良師益友相伴。" },
+  { pair: "浩然", corpus: "經史子集", gender: "male", style: "大器格局", source: "《孟子・公孫丑》", verse: "我善養吾浩然之氣。", meaning: "正大剛直、氣宇恢弘，內在能量飽滿且具說服力。" },
+  { pair: "若雲", corpus: "經史子集", gender: "unisex", style: "詩詞古風", source: "《莊子・逍遙遊》", verse: "怒而飛，其翼若垂天之雲。", meaning: "如垂天之雲般開闊自在，胸襟灑脫而格局深遠。" },
+  { pair: "克念", corpus: "經史子集", gender: "male", style: "詩詞古風", source: "《千字文》", verse: "景行維賢，克念作聖。", meaning: "自律清醒、反躬精進，憑定力與修養成就非凡。" },
+  { pair: "悠然", corpus: "經史子集", gender: "unisex", style: "溫潤雅緻", source: "陶淵明《飲酒》", verse: "采菊東籬下，悠然見南山。", meaning: "從容淡定、自得其樂，在快節奏中保有清朗節奏。" },
+
+  // === 現代雅韻系（10 組）===
+  { pair: "承霖", corpus: "現代雅韻", gender: "male", style: "現代簡約", source: "當代吉象組字", verse: "承德潤澤，甘霖及時。", meaning: "有承擔力且自帶貴人甘霖，助人亦得人助。" },
+  { pair: "宇宸", corpus: "現代雅韻", gender: "male", style: "現代簡約", source: "當代大氣組字", verse: "氣宇軒昂，宸極明朗。", meaning: "格局寬闊、端方穩重，音律朗闊大方。" },
+  { pair: "沐陽", corpus: "現代雅韻", gender: "unisex", style: "現代簡約", source: "當代溫煦組字", verse: "如沐朝陽，溫潤向光。", meaning: "陽光開朗、溫潤親切，自帶正向感染力。" },
+  { pair: "語桐", corpus: "現代雅韻", gender: "female", style: "現代簡約", source: "當代清雅組字", verse: "妙語清音，鳳棲梧桐。", meaning: "談吐優雅、氣質清朗，兼具才氣與親和力。" },
+  { pair: "晨曦", corpus: "現代雅韻", gender: "unisex", style: "現代簡約", source: "當代明朗組字", verse: "晨光初綻，朝曦滿懷。", meaning: "朝氣蓬勃、光明磊落，寓意人生步步向陽。" },
+  { pair: "熙然", corpus: "現代雅韻", gender: "unisex", style: "溫潤雅緻", source: "《老子》與現代雅詞", verse: "眾人熙熙，泰然安和。", meaning: "溫暖和煦、從容自若，生活豐盈且心境舒泰。" },
+  { pair: "睿誠", corpus: "現代雅韻", gender: "male", style: "現代簡約", source: "當代商雅組字", verse: "睿智明辨，信誠篤行。", meaning: "聰慧敏銳兼具誠信厚道，極利專業與合作口碑。" },
+  { pair: "安禾", corpus: "現代雅韻", gender: "unisex", style: "現代簡約", source: "當代簡約組字", verse: "歲月安好，嘉禾豐年。", meaning: "純粹安穩、衣食豐足，筆畫俐落且耐看溫柔。" },
+  { pair: "宥辰", corpus: "現代雅韻", gender: "male", style: "現代簡約", source: "當代吉象組字", verse: "寬宥包容，日月星辰。", meaning: "寬厚大度兼具明亮前程，現代感與好聽度俱佳。" },
+  { pair: "知澄", corpus: "現代雅韻", gender: "unisex", style: "現代簡約", source: "當代澄明組字", verse: "知理明辨，澄澈如鏡。", meaning: "思路清晰通透、內心安靜明亮，辨識度極高。" },
 ];

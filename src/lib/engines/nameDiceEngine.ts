@@ -5,6 +5,7 @@ import {
   CLASSICAL_NAME_PAIR_DB,
   NAMING_CHAR_LEXICON,
   type ClassicalNamePair,
+  type NamingCorpusTag,
   type NamingGenderTag,
   type NamingLexiconChar,
   type NamingStyleTag,
@@ -21,6 +22,7 @@ export interface DiceRollOptions {
   zodiac?: string;
   gender?: NamingGenderTag;
   style?: "all" | NamingStyleTag;
+  corpus?: "all" | NamingCorpusTag;
   nameLength?: 1 | 2;
   strategy?: DiceRollStrategy;
   count?: number;
@@ -40,6 +42,7 @@ export interface DiceNameSuggestion {
   phoneticsPattern: string;
   cadenceLabel: string;
   charNotes: { char: string; element: ElementName; strokes: number; meaning: string }[];
+  corpus?: NamingCorpusTag;
   literarySource?: string;
   literaryVerse?: string;
   pairMeaning?: string;
@@ -80,9 +83,9 @@ function rollDie(rng: () => number): 1 | 2 | 3 | 4 | 5 | 6 {
 }
 
 /**
- * 命理骰子隨機取名引擎（整合康熙五行字庫 × 詩詞典故名典 × 五格三才與聲調實算）
- * - 自動避開生肖忌用字根，並可切換「吉運加權」或「詩詞靈感」擲骰策略。
- * - 支援傳入自訂 rng 進行決定性單元測試。
+ * 命理骰子隨機取名引擎（整合康熙五行字庫 × 六大典籍詩詞名典 × 五格三才與聲調實算）
+ * - 自動避開生肖忌用字根，支援依典籍（詩經／楚辭／唐詩／宋詞／經史子集／現代雅韻）篩選。
+ * - 可切換「吉運加權」或「詩詞靈感」擲骰策略，並支援傳入自訂 rng 進行決定性單元測試。
  */
 export function rollDiceNameBatch(options: DiceRollOptions): DiceRollBatchResult {
   const rng = options.rng ?? Math.random;
@@ -91,6 +94,7 @@ export function rollDiceNameBatch(options: DiceRollOptions): DiceRollBatchResult
   const jiShen = options.jiShen || [];
   const gender: NamingGenderTag = options.gender ?? "unisex";
   const style: "all" | NamingStyleTag = options.style ?? "all";
+  const corpus: "all" | NamingCorpusTag = options.corpus ?? "all";
   const nameLength: 1 | 2 = options.nameLength ?? 2;
   const strategy: DiceRollStrategy = options.strategy ?? "smart";
   const count = Math.max(1, Math.min(12, options.count ?? 6));
@@ -111,7 +115,12 @@ export function rollDiceNameBatch(options: DiceRollOptions): DiceRollBatchResult
       ? genderFiltered
       : genderFiltered.filter((c) => c.styles.includes(style));
 
-  const activePool = styleFiltered.length >= 12 ? styleFiltered : genderFiltered.length >= 12 ? genderFiltered : zodiacSafeAll;
+  const activePool =
+    styleFiltered.length >= 12
+      ? styleFiltered
+      : genderFiltered.length >= 12
+      ? genderFiltered
+      : zodiacSafeAll;
 
   // XiYong prioritized pool vs non-JiShen pool
   const xiPool = activePool.filter((c) => xiYong.includes(c.element));
@@ -121,7 +130,9 @@ export function rollDiceNameBatch(options: DiceRollOptions): DiceRollBatchResult
 
   // Sort primary pool with slight preference for zodiacGood chars before shuffling segments
   const shuffledPrimary = shuffleWithRng(
-    [...primaryPool].sort((a, b) => Number(goodSet.has(b.char)) - Number(goodSet.has(a.char))).slice(0, Math.max(18, primaryPool.length)),
+    [...primaryPool]
+      .sort((a, b) => Number(goodSet.has(b.char)) - Number(goodSet.has(a.char)))
+      .slice(0, Math.max(18, primaryPool.length)),
     rng
   );
   const shuffledSecondary = shuffleWithRng(secondaryPool, rng);
@@ -136,16 +147,28 @@ export function rollDiceNameBatch(options: DiceRollOptions): DiceRollBatchResult
   const candidateMap = new Map<string, RawCandidate>();
 
   if (nameLength === 2) {
-    // Filter classical poetic pairs
+    // Filter classical poetic pairs (strictly by corpus when specified)
     const eligiblePairs = CLASSICAL_NAME_PAIR_DB.filter((p) => {
+      if (corpus !== "all" && p.corpus !== corpus) return false;
       if (!genderMatches(p.gender, gender)) return false;
       if (style !== "all" && p.style !== style) return false;
       const chars = Array.from(p.pair);
       return chars.every((ch) => !badSet.has(ch) && !surnameChars.has(ch));
     });
 
-    const shuffledPairs = shuffleWithRng(eligiblePairs, rng);
-    const pairQuota = strategy === "poetic" ? 20 : 12;
+    // If strict style + corpus yields very few pairs, relax style within the locked corpus
+    const corpusFallbackPairs =
+      corpus !== "all" && eligiblePairs.length < count
+        ? CLASSICAL_NAME_PAIR_DB.filter((p) => {
+            if (p.corpus !== corpus) return false;
+            if (!genderMatches(p.gender, gender)) return false;
+            const chars = Array.from(p.pair);
+            return chars.every((ch) => !badSet.has(ch) && !surnameChars.has(ch));
+          })
+        : eligiblePairs;
+
+    const shuffledPairs = shuffleWithRng(corpusFallbackPairs, rng);
+    const pairQuota = corpus !== "all" ? Math.max(24, count * 3) : strategy === "poetic" ? 24 : 14;
     for (const p of shuffledPairs.slice(0, pairQuota)) {
       const full = surname + p.pair;
       if (excludeSet.has(full)) continue;
@@ -158,7 +181,7 @@ export function rollDiceNameBatch(options: DiceRollOptions): DiceRollBatchResult
 
     // Generate fresh XiYong-guided 2-character combinations
     let attempts = 0;
-    const targetTotal = 42;
+    const targetTotal = corpus !== "all" && candidateMap.size >= count ? candidateMap.size + 6 : 46;
     while (candidateMap.size < targetTotal && attempts < 180) {
       attempts += 1;
       const c1 = shuffledPrimary[Math.floor(rng() * shuffledPrimary.length)];
@@ -232,6 +255,7 @@ export function rollDiceNameBatch(options: DiceRollOptions): DiceRollBatchResult
       phoneticsPattern: phonetics.pattern,
       cadenceLabel: phonetics.cadenceLabel,
       charNotes,
+      corpus: cand.classical?.corpus,
       literarySource,
       literaryVerse: cand.classical?.verse,
       pairMeaning: cand.classical?.meaning,
@@ -240,12 +264,14 @@ export function rollDiceNameBatch(options: DiceRollOptions): DiceRollBatchResult
     };
 
     const sanCaiBonus = sanCaiLuck === "大吉" ? 6 : sanCaiLuck === "中吉" || sanCaiLuck === "吉" ? 3 : 0;
+    const corpusLockBonus = corpus !== "all" && cand.classical?.corpus === corpus ? 26 : 0;
     const poeticBonus = cand.classical ? (strategy === "poetic" ? 14 : 4) : 0;
     const jitter = strategy === "poetic" ? rng() * 14 : rng() * 6;
     const rankWeight =
       analysis.baziMatchScore * 0.72 +
       phonetics.harmonyScore * 0.28 +
       sanCaiBonus +
+      corpusLockBonus +
       poeticBonus +
       jitter;
 
