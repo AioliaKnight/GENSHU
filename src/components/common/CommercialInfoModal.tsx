@@ -19,8 +19,8 @@ export type CommercialTab = "brand" | "faq" | "privacy" | "terms";
 
 const FAQ_ITEMS = [
   {
-    q: "天機玄樞和一般算命網站有什麼不一樣？",
-    a: `我們不以宿命恐嚇，也不用模糊套話敷衍。天機玄樞結合天文真太陽時、歷史夏令時校準、天文星曆與 ${KB_MANIFEST.dbFileCount} 部東西方經典，讓八字、紫微、占星、人類圖與塔羅等十大體系同台交叉印證，幫你把晦澀命盤讀成一本真正好懂的「人類原廠使用說明書」。`,
+    q: "GENSHU · 玄樞和一般算命網站有什麼不一樣？",
+    a: `我們不以宿命恐嚇，也不用模糊套話敷衍。GENSHU · 玄樞結合天文真太陽時、歷史夏令時校準、天文星曆與 ${KB_MANIFEST.dbFileCount} 部東西方經典，讓八字、紫微、占星、人類圖與塔羅等十大體系同台交叉印證，幫你把晦澀命盤讀成一本真正好懂的「人類原廠使用說明書」。`,
   },
   {
     q: "為什麼要同時看東方與西方命理的「共通」和「分歧」？",
@@ -36,7 +36,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "我的姓名與生辰資料會被外流嗎？",
-    a: "不會。天機玄樞無須註冊即可使用，你儲存的命盤檔案、親友清單與占卜筆記都只留存在你自己的裝置上，隨時可以一鍵備份或刪除，絕不提供給第三方或廣告追蹤。",
+    a: "不會。GENSHU · 玄樞無須註冊即可使用，你儲存的命盤檔案、親友清單與占卜筆記都只留存在你自己的裝置上，隨時可以一鍵備份或刪除，絕不提供給第三方或廣告追蹤。",
   },
   {
     q: "升級 Pro / Master 會員會獲得哪些進階內容？",
@@ -76,7 +76,7 @@ export function CommercialInfoModal({
         <div className="inline-flex flex-wrap gap-1 p-1 rounded-2xl segmented-track text-xs">
           {(
             [
-              ["brand", "關於天機玄樞", Compass],
+              ["brand", "關於GENSHU · 玄樞", Compass],
               ["faq", "常見問題 FAQ", HelpCircle],
               ["privacy", "隱私權政策", ShieldCheck],
               ["terms", "服務條款與免責", FileText],
@@ -175,7 +175,7 @@ export function CommercialInfoModal({
               <div className="surface-elevated rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
                 <div className="text-[11px] font-bold tracking-[0.12em] tone-gold flex items-center gap-1.5">
                   <Layers className="w-3.5 h-3.5" />
-                  MOMENTS OF CLARITY · 在生活的這些時刻，打開天機玄樞
+                  MOMENTS OF CLARITY · 在生活的這些時刻，打開GENSHU · 玄樞
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {BRAND_IDENTITY.lifestyleMoments.map((m, idx) => (

@@ -314,7 +314,7 @@ export function RunesPanel({
   const handleCopyBrief = async () => {
     if (!result) return;
     const lines = [
-      `【天機玄樞 · 北歐古弗薩克 24 盧恩神諭】`,
+      `【GENSHU · 玄樞 · 北歐古弗薩克 24 盧恩神諭】`,
       `陣法：${result.spreadName}｜傾向：${result.tendency}（${result.overallScore}分）`,
       `問題：${result.question}`,
       `抽石編號：${result.seed}｜時間：${result.castTime}`,

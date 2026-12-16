@@ -1,7 +1,7 @@
 ---
 name: playwright-e2e-and-tdd
 description: >-
-  GENSHU · 天機玄樞 Systematic Debugging, Playwright 20-Route E2E & Anti-Regression TDD Skill (v1.0.0).
+  GENSHU · 玄樞 Systematic Debugging, Playwright 20-Route E2E & Anti-Regression TDD Skill (v1.0.0).
   Synthesizes obra/superpowers (systematic-debugging, TDD, verification-before-completion),
   playwright-skill browser automation patterns, and mingli-studio's 5-suite verification ladder.
   Use whenever debugging CI failures, writing new engine/editorial guard tests, running Playwright

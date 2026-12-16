@@ -1,7 +1,7 @@
 import type { ElementName } from "./types";
 
 /**
- * GENSHU · 天機玄樞 — Song Dynasty Five-Kiln Distinct & Soft Five-Element Palette & Typography Single Source of Truth (CIS v6.0)
+ * GENSHU · 玄樞 — Song Dynasty Five-Kiln Distinct & Soft Five-Element Palette & Typography Single Source of Truth (CIS v6.0)
  *
  * Authentic 《黃帝內經》 Five-Direction Color Separation + Song Ceramic Softness:
  * - 木 (Wood):  若竹松綠 Bamboo Green (Hue 139°) — unmistakably Green, 70° apart from Water

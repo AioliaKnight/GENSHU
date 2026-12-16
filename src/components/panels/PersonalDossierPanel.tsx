@@ -82,7 +82,7 @@ function generateAntiqueShareCardPng(data: UnifiedAnalysisResponse, userName: st
   ctx.textAlign = "left";
   ctx.fillStyle = "#211e1b";
   ctx.font = "bold 44px serif";
-  ctx.fillText("GENSHU · 天機玄樞命格印卡", 204, 140);
+  ctx.fillText("GENSHU · 玄樞命格印卡", 204, 140);
   ctx.fillStyle = "#595249";
   ctx.font = "24px sans-serif";
   ctx.fillText(`命造：${userName} ｜ ${data.meta.targetYear} 流年卷 ｜ ${syn.overallGrade}`, 204, 178);
@@ -184,7 +184,7 @@ function generateAntiqueShareCardPng(data: UnifiedAnalysisResponse, userName: st
   ctx.fillStyle = "#595249";
   ctx.font = "19px sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText("GENSHU · 天機玄樞 ｜ 人類原廠使用說明書（僅供自我探索參考）", 540, 1292);
+  ctx.fillText("GENSHU · 玄樞 ｜ 人類原廠使用說明書（僅供自我探索參考）", 540, 1292);
 
   const link = document.createElement("a");
   link.download = `genshu-card-${userName}-${data.meta.targetYear}.png`;

@@ -27,17 +27,17 @@ const cinzel = Cinzel({
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mingli-studio.vercel.app";
-const SITE_TITLE = "GENSHU · 天機玄樞｜人類原廠使用說明書・東西十脈科學與古典交叉論證平台";
+const SITE_TITLE = "GENSHU · 玄樞｜人類原廠使用說明書・東西十脈科學與古典交叉論證平台";
 const SITE_DESCRIPTION = `結合天文曆法科學與千年古典實證的「人類原廠使用說明書」：整合真太陽時子平八字、紫微斗數、易經梅花、NASA 星曆西洋星盤、人類圖、78 張實圖塔羅、卡巴拉、奇門六爻與 ${KB_MANIFEST.dbFileCount} 座原典資料庫，透過東西十脈 6×10 共通與矛盾交叉論證，帶你看懂出生時的原廠設定與人生節奏。`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    template: "%s｜GENSHU · 天機玄樞",
+    template: "%s｜GENSHU · 玄樞",
   },
   description: SITE_DESCRIPTION,
-  applicationName: "GENSHU · 天機玄樞",
+  applicationName: "GENSHU · 玄樞",
   keywords: [
     "八字排盤",
     "紫微斗數",
@@ -58,11 +58,13 @@ export const metadata: Metadata = {
     "北歐盧恩符文",
     "命理師工具",
     "十脈交叉驗證",
+    "GENSHU",
+    "玄樞",
     "天機玄樞",
     "GENSHU",
   ],
-  authors: [{ name: "GENSHU · 天機玄樞" }],
-  creator: "GENSHU · 天機玄樞",
+  authors: [{ name: "GENSHU · 玄樞" }],
+  creator: "GENSHU · 玄樞",
   alternates: {
     canonical: "/",
   },
@@ -70,7 +72,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "zh_TW",
     url: SITE_URL,
-    siteName: "GENSHU · 天機玄樞",
+    siteName: "GENSHU · 玄樞",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
@@ -83,7 +85,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "天機玄樞",
+    title: "GENSHU 玄樞",
   },
   icons: {
     icon: [
@@ -109,7 +111,7 @@ export const viewport: Viewport = {
 const JSON_LD = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "GENSHU · 天機玄樞",
+  name: "GENSHU · 玄樞",
   alternateName: "GENSHU",
   applicationCategory: "LifestyleApplication",
   operatingSystem: "Web, iOS, Android (PWA)",

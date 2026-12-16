@@ -136,7 +136,7 @@ export const MCP_TOOLS_MANIFEST: McpToolDefinition[] = [
     title: "Transparent Astronomical & School Conventions",
     annotations: READ_ONLY_DETERMINISTIC("Transparent Astronomical & School Conventions"),
     description:
-      "Return the transparent astronomical, calendrical, and school conventions plus brand methodology adopted by GENSHU · 天機玄樞 for reproducible verification.",
+      "Return the transparent astronomical, calendrical, and school conventions plus brand methodology adopted by GENSHU · 玄樞 for reproducible verification.",
     inputSchema: { type: "object", properties: {} },
   },
 ];

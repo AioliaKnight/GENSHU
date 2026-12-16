@@ -1,9 +1,9 @@
-# GENSHU · 天機玄樞
+# GENSHU · 玄樞
 
 **人類原廠使用說明書｜東西十脈科學與古典交叉論證平台**  
 *The Human Operating Manual — East-West Scientific & Classical Synthesis*
 
-> **品牌核心宗旨**：命理不是宿命論的劇本，而是一本結合**天文曆法科學**與**千年古典實證**的「人類出廠使用說明書」。**GENSHU · 天機玄樞**將東方五脈與西方五脈置於同一套確定性運算座標中——透過比較東西方體系的**共通之處（原廠核心天賦）**與**矛盾張力（內在成長與心靈修煉題）**，兼顧大眾自我探索、命理百科教育與專業命理師實務價值。
+> **品牌核心宗旨**：命理不是宿命論的劇本，而是一本結合**天文曆法科學**與**千年古典實證**的「人類出廠使用說明書」。**GENSHU · 玄樞**將東方五脈與西方五脈置於同一套確定性運算座標中——透過比較東西方體系的**共通之處（原廠核心天賦）**與**矛盾張力（內在成長與心靈修煉題）**，兼顧大眾自我探索、命理百科教育與專業命理師實務價值。
 
 > **文件與規範中心**：[全倉文件總索引 (`docs/README.md`)](./docs/README.md) ｜ [AI 代理契約 (`AGENTS.md`)](./AGENTS.md) ｜ [AI 開發者全庫導覽 (`docs/AI_DEVELOPER_GUIDE.md`)](./docs/AI_DEVELOPER_GUIDE.md) ｜ [系統架構白皮書 (`ARCHITECTURE.md`)](./ARCHITECTURE.md) ｜ [品牌識別憲章 (`BRAND_CIS.md`)](./BRAND_CIS.md) ｜ [商業藍圖 (`docs/BUSINESS_BLUEPRINT.md`)](./docs/BUSINESS_BLUEPRINT.md) ｜ [12 頁募資簡報講稿 (`docs/PITCH_DECK_SCRIPT.md`)](./docs/PITCH_DECK_SCRIPT.md) ｜ [全平台演進規劃 (`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md) ｜ [協作規範 (`CONTRIBUTING.md`)](./CONTRIBUTING.md) ｜ [更新日誌 (`CHANGELOG.md`)](./CHANGELOG.md)
 
@@ -48,7 +48,7 @@
 
 ---
 
-## 技術規格與品質稽核（CIS v6.0）
+## 技術規格與品質稽核（CIS v6.1）
 
 - **技術棧**：Next.js `16.5.1`（Turbopack）+ React `19` + TypeScript `5.8`（`strict: true`）+ Tailwind CSS `4.3` + Framer Motion `15` + Three.js + `perfect-freehand`。
 - **確定性引擎核心**：零外部資料庫依賴、零 LLM 幻覺風險；內建純確定性十脈與活盤推演引擎、離線古典原典與實戰敘事資料庫（即時統計見 [`kbManifest.generated.ts`](./src/lib/data/kbManifest.generated.ts)），以及五套自動化回歸／黃金基準／百盤壓測／分層邊界／CIS 測試與 Playwright 全路由瀏覽器煙霧測試。

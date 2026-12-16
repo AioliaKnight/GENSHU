@@ -3,7 +3,7 @@ import type { TabKey } from "./types";
 import { KB_MANIFEST } from "./data/kbManifest.generated";
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mingli-studio.vercel.app";
-export const SITE_BRAND = "GENSHU · 天機玄樞";
+export const SITE_BRAND = "GENSHU · 玄樞";
 
 export interface StudioRouteConfig {
   tab: TabKey;
@@ -13,7 +13,7 @@ export interface StudioRouteConfig {
   path: string;
   /** Breadcrumb & short display name */
   name: string;
-  /** Page title (combined with layout.tsx template "%s｜GENSHU · 天機玄樞") */
+  /** Page title (combined with layout.tsx template "%s｜GENSHU · 玄樞") */
   title: string;
   /** Meta description tailored for search snippets (80–145 chars) */
   description: string;
@@ -31,10 +31,10 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "",
     path: "/",
     name: "原廠總論",
-    title: "GENSHU · 天機玄樞｜人類原廠使用說明書・東西十脈科學與古典交叉論證平台",
+    title: "GENSHU · 玄樞｜人類原廠使用說明書・東西十脈科學與古典交叉論證平台",
     description:
       `結合天文曆法科學與 ${KB_MANIFEST.dbFileCount} 座古典與實戰原典庫的人類原廠使用說明書：整合真太陽時子平八字、紫微斗數、易經梅花、NASA 西洋星盤、人類圖與 78 張偉特塔羅，透過東西十脈交叉論證提升自我覺察。`,
-    keywords: ["天機玄樞", "GENSHU", "八字排盤", "紫微斗數", "西洋星盤", "人類圖", "十脈交叉驗證"],
+    keywords: ["GENSHU", "玄樞", "天機玄樞", "八字排盤", "紫微斗數", "西洋星盤", "人類圖", "十脈交叉驗證"],
     priority: 1.0,
     changeFrequency: "daily",
   },

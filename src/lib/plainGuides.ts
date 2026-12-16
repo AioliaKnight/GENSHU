@@ -748,7 +748,7 @@ export const PLAIN_TERM_DICTIONARY: Record<string, PlainTermEntry> = {
   人類原廠使用說明書: {
     term: "人類原廠使用說明書",
     category: "交叉驗證",
-    classicalOrigin: "天機玄樞核心方法論：結合天文曆法實算與東西十脈原典考證，以反宿命視角解讀先天出廠設定與心靈修煉場。",
+    classicalOrigin: "GENSHU · 玄樞核心方法論：結合天文曆法實算與東西十脈原典考證，以反宿命視角解讀先天出廠設定與心靈修煉場。",
     plainTranslation: "命盤如同你的「出廠規格表」：標示出哪種環境最省力、哪些環節容易過熱當機，以及哪些內在張力值得長期修煉升級。",
     practicalTip: "先看「原廠總論」的四格出廠規格卡，再針對「東西矛盾修煉題」做小步行動微調。",
   },

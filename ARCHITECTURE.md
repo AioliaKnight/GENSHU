@@ -1,6 +1,6 @@
-# ARCHITECTURE.md — GENSHU · 天機玄樞 系統與商業生態架構白皮書
+# ARCHITECTURE.md — GENSHU · 玄樞 系統與商業生態架構白皮書
 
-本文件為 **GENSHU · 天機玄樞**（品牌與視覺規範見 [`BRAND_CIS.md`](./BRAND_CIS.md)）之最新系統與產品架構總覽，對應現行 **6 層 19 卷 SSG 多路由架構**、純確定性十脈推演引擎群、離線古典原典與實戰敘事資料庫（即時模組數與字數以 [`src/lib/data/kbManifest.generated.ts`](./src/lib/data/kbManifest.generated.ts) 為唯一事實來源）、四套自動化回歸與分層邊界守衛測試，以及 Playwright 全路由瀏覽器煙霧驗證。
+本文件為 **GENSHU · 玄樞**（品牌與視覺規範見 [`BRAND_CIS.md`](./BRAND_CIS.md)）之最新系統與產品架構總覽，對應現行 **6 層 19 卷 SSG 多路由架構**、純確定性十脈推演引擎群、離線古典原典與實戰敘事資料庫（即時模組數與字數以 [`src/lib/data/kbManifest.generated.ts`](./src/lib/data/kbManifest.generated.ts) 為唯一事實來源）、四套自動化回歸與分層邊界守衛測試，以及 Playwright 全路由瀏覽器煙霧驗證。
 
 ---
 
@@ -8,7 +8,7 @@
 
 ```mermaid
 flowchart TB
-  subgraph Client["Browser / PWA Client (Next.js 16.5 + React 19 + CIS v6.0)"]
+  subgraph Client["Browser / PWA Client (Next.js 16.5 + React 19 + CIS v6.1)"]
     Routes["src/app/ · 19 條 SSG 模組路由 + 19 動態 OG 圖 + /"]
     Shell["StudioAppClient.tsx\n6 層 19 卷導覽 · 5 格互斥行動底欄 · 統一真太陽時生辰表單"]
     Layer12["Layer 01–02 總論與論證\n全盤總覽 / 個人專論 / 十脈 6×10 驗證 / 45 年 K 線 / 三脈合盤 / 專屬擇吉 / 活盤實驗室"]
@@ -68,7 +68,7 @@ flowchart TB
 | `src/lib/mcp/` | MCP 2026 協議層 | JSON-RPC 2.0 規格宣告與執行器（`/api/mcp`） |
 | `public/` | 品牌套件 + 78 塔羅圖 + Erilaz 字型 + PWA | `brand/`、`tarot/`、`fonts/Erilaz-Regular.woff2`（含 `Erilaz-OFL.txt`）、`sw.js`、`manifest.webmanifest` |
 | `scripts/` | 稽核腳本 + 4 套模組化測試 + Playwright 煙霧實測 | `sync-knowledge-db.mjs`（KB 稽核與週期同步）、`test-engines.mjs` Orchestrator、`tests/01–04`、`smoke-e2e.mjs`（20 路由跨裝置／雙主題實測） |
-| `skills/` | 5 套專案工作流 Skill | `mingli-unified`（十脈核心）、`metaphysics-algorithms`（演算法公式與 TDD 演進）、`react-nextjs-perf`（Vercel Next/React 效能）、`cis-editorial-design`（CIS v6.0 美學與 A11y）、`svg-craft`（流線 SVG 繪製） |
+| `skills/` | 5 套專案工作流 Skill | `mingli-unified`（十脈核心）、`metaphysics-algorithms`（演算法公式與 TDD 演進）、`react-nextjs-perf`（Vercel Next/React 效能）、`cis-editorial-design`（CIS v6.1 美學與 A11y）、`svg-craft`（流線 SVG 繪製） |
 | `docs/` | 深度架構、AI 開發／演算法圖譜與商業文件 | 文件中樞（`README.md`）、AI 開發者導覽（`AI_DEVELOPER_GUIDE.md`）、確定性演算法規格圖譜（`ALGORITHM_SPEC_ATLAS.md`）、商業藍圖與募資計畫（`BUSINESS_BLUEPRINT.md`）、計算玄學架構、現代玄學數學理論、全平台演進規劃 |
 
 ### 嚴格單向依賴規則（Test #66 零違規守衛）
@@ -133,7 +133,7 @@ src/lib/data/  ──(純資料，零反向依賴)──▶  src/lib/utils/  ─
 ## 6. 演進路線圖（Engineering Roadmap）
 
 - [x] **Milestone 1–2（已完成）**：6 層 19 頁 SSG 多路由 SEO 架構、無 LLM 純確定性十脈核心、`apiGuard` 全站 API 防護。
-- [x] **Milestone 2.3（已完成，v9.52–v9.83）**：CIS v6.0 商業藍圖與募資簡報定版；新增人類圖流日／合圖、紫微 38 雜曜＋48 十二神煞與來因宮、正統小限、玄空八宅宅盤、卡巴拉 72 聖名、K 線五大波段格局與 MA 量化訊號、星盤落座落宮與相位配對直斷修復、黃金基準與百盤壓測（Suite 05）；全站宋式卷軸工作台統一排版與 `palaceAndTransitNarrativeDB.ts`／`actionAndNarrativePlaybookDB.ts` 反套版語料庫擴充（59 資料庫模組、64 引擎模組）；`v9.71–v9.83` 接續修復卡巴拉逆行／相位符號漏配、動態化全站基準日、強化 `kb:sync` 防限流與 `--manifest-only` 離線同步、建立《說卦傳》單一事實來源與八卦羅盤↔64 卦全典雙向連動，並重構手機端零巢狀捲動、八卦羅盤兩步直覺組卦與 64 卦內嵌羅盤零跳頁檢索，於 `v9.78` 全面消除全站專館功能選單橫向隱藏捲動且寫入 CIS 與 CI Test #70 守衛，於 `v9.79–v9.80` 擴建 1,901 康熙正字 × 945 聲調 × 240 吉字 × 126 六大典籍詩詞名典與命理骰子隨機取名機，並於 `v9.81–v9.83` 導入 `⌘K` 零延遲全域快速跳轉指揮面板、防殘影太極主題切換、自訂緩動曲線、IME 防誤觸與手機端極簡首屏／拇指區搜尋減噪重構。
+- [x] **Milestone 2.3（已完成，v9.52–v9.83）**：CIS v6.1 商業藍圖與募資簡報定版；新增人類圖流日／合圖、紫微 38 雜曜＋48 十二神煞與來因宮、正統小限、玄空八宅宅盤、卡巴拉 72 聖名、K 線五大波段格局與 MA 量化訊號、星盤落座落宮與相位配對直斷修復、黃金基準與百盤壓測（Suite 05）；全站宋式卷軸工作台統一排版與 `palaceAndTransitNarrativeDB.ts`／`actionAndNarrativePlaybookDB.ts` 反套版語料庫擴充（59 資料庫模組、64 引擎模組）；`v9.71–v9.83` 接續修復卡巴拉逆行／相位符號漏配、動態化全站基準日、強化 `kb:sync` 防限流與 `--manifest-only` 離線同步、建立《說卦傳》單一事實來源與八卦羅盤↔64 卦全典雙向連動，並重構手機端零巢狀捲動、八卦羅盤兩步直覺組卦與 64 卦內嵌羅盤零跳頁檢索，於 `v9.78` 全面消除全站專館功能選單橫向隱藏捲動且寫入 CIS 與 CI Test #70 守衛，於 `v9.79–v9.80` 擴建 1,901 康熙正字 × 945 聲調 × 240 吉字 × 126 六大典籍詩詞名典與命理骰子隨機取名機，並於 `v9.81–v9.83` 導入 `⌘K` 零延遲全域快速跳轉指揮面板、防殘影太極主題切換、自訂緩動曲線、IME 防誤觸與手機端極簡首屏／拇指區搜尋減噪重構。
 - [x] **Milestone 2.4（已完成，v9.65）**：AI 全權接手友善化重構——`src/lib/types.ts` 依領域拆分為 5 個模組（`core`/`eastern`/`western`/`tarotRunes`/`synthesis`）並保留 Barrel；5 個 2,000+ 行超大型 UI 面板（`TarotPanel`、`FengShuiLuopan`、`BaziPanel`、`GlossaryModal`、`BirthProfileForm`）拆解為 20 個高內聚子模組；新增 `npm run test:e2e`（Playwright 20 路由 × Desktop/Mobile × Yang/Yin 煙霧實測）並修復 `layout.tsx` 內嵌防拷貝腳本語法錯誤；建立文件防漂移與內嵌腳本語法守衛測試。
 - [x] **Milestone 2.2（已完成，v9.26–v9.51）**：易經×六爻×梅花×河洛理數（384 爻辭＋384 小象＋完整十翼）融合專館；乾淨分層架構重構（Test #66 零違規）；24 盧恩 `Erilaz`（SIL OFL 1.1）三次貝茲雕刻輪廓＋自託管字型＋`perfect-freehand` 流線 Bindrune＋Sowilo `ᛋ` 考據定版；全站面向使用者文案去工程行話清理；CI 升級 Node 24。
 - [ ] **Milestone 2.5（詳見 [`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`](./docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)）**：導入認證會員登入（Google / Apple ID）、統一 `user_entitlements` 權益帳本與雙軌金流 Webhook。

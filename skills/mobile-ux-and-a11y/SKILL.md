@@ -1,7 +1,7 @@
 ---
 name: mobile-ux-and-a11y
 description: >-
-  GENSHU · 天機玄樞 Mobile-First Touch UX, Zero-Hidden Navigation & WCAG 2.2 Accessibility Skill (v1.0.0).
+  GENSHU · 玄樞 Mobile-First Touch UX, Zero-Hidden Navigation & WCAG 2.2 Accessibility Skill (v1.0.0).
   Synthesizes vercel-labs/agent-skills (web-design-guidelines & composition-patterns),
   nextlevelbuilder/ui-ux-pro-max-skill, and GENSHU v9.73–v9.75 real-world mobile UX invariants.
   Use whenever designing, auditing, or refactoring studio navigation, tablists, forms, filters,

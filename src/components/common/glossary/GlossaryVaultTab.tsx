@@ -417,7 +417,7 @@ export function GlossaryVaultTab({
       <div className="surface-elevated rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="font-serif-editorial font-bold text-sm tone-jade">
-            GENSHU · 天機玄樞 典籍編纂與天文曆法校驗準則
+            GENSHU · 玄樞 典籍編纂與天文曆法校驗準則
           </div>
           <span className="text-[10px] font-mono px-2 py-0.5 rounded-md pill-jade font-bold">
             確定性原典核對

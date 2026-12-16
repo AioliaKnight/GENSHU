@@ -45,7 +45,7 @@ export function DestinyShareCardModal({
     if (!previewUrl) return;
     const link = document.createElement("a");
     link.href = previewUrl;
-    link.download = `天機玄樞-命格金句卡-${analysis.meta.targetYear}.png`;
+    link.download = `GENSHU · 玄樞-命格金句卡-${analysis.meta.targetYear}.png`;
     link.click();
     toast.success("已下載高解析命格金句分享卡 PNG");
   };
@@ -63,8 +63,8 @@ export function DestinyShareCardModal({
       });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({
-          title: "GENSHU · 天機玄樞｜東西十脈命格金句卡",
-          text: "我的十脈命格金句卡（GENSHU · 天機玄樞）",
+          title: "GENSHU · 玄樞｜東西十脈命格金句卡",
+          text: "我的十脈命格金句卡（GENSHU · 玄樞）",
           files: [file],
         });
         return;
@@ -132,7 +132,7 @@ export function DestinyShareCardModal({
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={previewUrl}
-              alt="GENSHU 天機玄樞命格金句分享卡預覽"
+              alt="GENSHU · 玄樞命格金句分享卡預覽"
               className="w-full max-w-[340px] rounded-lg border border-[var(--border-subtle)]"
             />
           ) : (

@@ -174,7 +174,7 @@ export function renderDestinyShareCardDataUrl(
 
   ctx.fillStyle = pal.ink;
   ctx.font = '700 34px "Noto Serif TC", serif';
-  ctx.fillText("天機玄樞 · 東西十脈命格金句卡", 204, 188);
+  ctx.fillText("GENSHU · 玄樞 · 東西十脈命格金句卡", 204, 188);
 
   ctx.fillStyle = pal.muted;
   ctx.font = '500 20px "Noto Sans TC", sans-serif';
@@ -320,7 +320,7 @@ export function renderDestinyShareCardDataUrl(
 
   ctx.fillStyle = pal.gold;
   ctx.font = '700 22px "Noto Serif TC", serif';
-  ctx.fillText("GENSHU · 天機玄樞", 108, 1244);
+  ctx.fillText("GENSHU · 玄樞", 108, 1244);
 
   ctx.textAlign = "right";
   ctx.fillStyle = pal.muted;

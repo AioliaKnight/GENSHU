@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { GENSHU_PALETTE } from "@/lib/palette";
 
-export const alt = "GENSHU · 天機玄樞｜人類原廠使用說明書・東西十脈科學與古典交叉論證平台";
+export const alt = "GENSHU · 玄樞｜人類原廠使用說明書・東西十脈科學與古典交叉論證平台";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -85,9 +85,15 @@ export default function OpenGraphImage() {
               </svg>
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: "34px", fontWeight: 900, letterSpacing: "6px", color: "#211e1b" }}>
-                GENSHU · 天機玄樞
-              </span>
+              <div style={{ display: "flex", alignItems: "baseline", gap: "12px" }}>
+                <span style={{ fontSize: "34px", fontWeight: 900, letterSpacing: "6px", color: "#211e1b" }}>
+                  GENSHU
+                </span>
+                <span style={{ fontSize: "28px", fontWeight: 600, color: "#94723d" }}>·</span>
+                <span style={{ fontSize: "30px", fontWeight: 700, letterSpacing: "5px", color: "#3c362f" }}>
+                  玄樞
+                </span>
+              </div>
               <span style={{ fontSize: "17px", color: "#3c6e67", fontWeight: 700, letterSpacing: "2px", marginTop: "4px" }}>
                 人類原廠使用說明書 · 東西十脈科學與古典交叉論證平台
               </span>

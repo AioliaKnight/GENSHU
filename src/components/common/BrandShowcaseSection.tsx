@@ -21,7 +21,7 @@ export function BrandShowcaseSection({
 }: BrandShowcaseSectionProps) {
   return (
     <section
-      aria-label="GENSHU 天機玄樞 品牌介紹"
+      aria-label="GENSHU · 玄樞 品牌介紹"
       className="no-print relative mt-10 surface-card rounded-xl p-5 sm:p-7 space-y-6"
     >
       {onDismiss && (
@@ -71,7 +71,7 @@ export function BrandShowcaseSection({
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md btn-secondary text-xs font-semibold cursor-pointer"
             >
               <Compass className="w-3.5 h-3.5 tone-brand" />
-              走進天機玄樞的故事
+              走進GENSHU · 玄樞的故事
               <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)]" />
             </button>
             <button
@@ -145,7 +145,7 @@ export function BrandShowcaseSection({
       <div className="pt-4 border-t border-[var(--border-subtle)] space-y-3">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[11px] font-bold tracking-[0.1em] tone-gold">
-            在生活的這些時刻，打開天機玄樞
+            在生活的這些時刻，打開GENSHU · 玄樞
           </span>
           <span className="font-display-latin text-[10px] tracking-[0.16em] text-[var(--text-muted)] uppercase hidden sm:inline">
             Moments of Clarity

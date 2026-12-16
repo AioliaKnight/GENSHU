@@ -1111,7 +1111,7 @@ export async function run(ctx) {
     // Verify v4.6 Meihua Lunar Time Casting, Ti Season Strength & Text Casting
     assert.ok(mTime.formulaNote.includes("農曆"), "Meihua time casting must use authentic Lunar date");
     assert.ok(["旺", "相", "休", "囚", "死"].includes(mTime.tiSeasonStrength.status));
-    const mText = castMeihuaByText("天機玄樞", "專案方向");
+    const mText = castMeihuaByText("GENSHU 玄樞", "專案方向");
     assert.ok(mText.primaryHex.kingWen >= 1 && mText.changedHex.kingWen >= 1);
     assert.ok(fs.existsSync(path.join(process.cwd(), "src/components/panels/iching/IchingReadingModals.tsx")));
 
@@ -1652,7 +1652,7 @@ export async function run(ctx) {
 
     const res = runUnifiedAnalysis(sampleInput);
     const bundle = buildAiPromptBundle(res, "緣主", "all");
-    assert.ok(bundle.markdownPrompt.includes("天機玄樞"), "Markdown bundle must include studio header");
+    assert.ok(bundle.markdownPrompt.includes("GENSHU · 玄樞"), "Markdown bundle must include studio header");
     const jsonStr = JSON.stringify(bundle.structuredJson);
     assert.ok(jsonStr.includes('"bazi"') && jsonStr.includes('"ziwei"'), "JSON bundle must carry structured system blocks");
   });

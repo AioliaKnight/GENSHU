@@ -649,7 +649,7 @@ export const GLOSSARY_LIST: GlossaryEntry[] = [
   {
     term: "六維盤勢能量雷達與大師四章總論",
     category: "交叉驗證",
-    sourceBook: "天機玄樞十脈合參引擎",
+    sourceBook: "GENSHU 玄樞十脈合參引擎",
     short: "將零散命盤數據濃縮為六維評分雷達、古典詩批與「原局・流年・盲點・心法」四章總評。",
     detail:
       "綜合先天格局、事業突破、財富蓄能、人際情感、抗壓韌性與天時順勢六大維度，並以 6×10 熱力矩陣呈現十脈逐維評分，支援一鍵複製或列印存為 PDF 的完整個人命造卷宗。",

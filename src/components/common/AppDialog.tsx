@@ -18,7 +18,7 @@ interface AppDialogProps {
 }
 
 /**
- * Accessible Radix UI Dialog primitive styled for GENSHU · 天機玄樞
+ * Accessible Radix UI Dialog primitive styled for GENSHU · 玄樞
  * - Flexbox viewport wrapper (eliminates translate-x/y + transform animation double-jump)
  * - Emil Kowalski custom easing curve (--ease-out-ui on desktop, --ease-drawer-ios on mobile)
  * - Strict overscroll-contain to prevent background scroll chaining on iOS/Android

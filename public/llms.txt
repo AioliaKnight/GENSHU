@@ -1,9 +1,9 @@
-# GENSHU · 天機玄樞 (The Human Operating Manual)
+# GENSHU · 玄樞 (The Human Operating Manual)
 
 > Zero-LLM, 100% deterministic East-West metaphysics, classical canon encyclopedia, and self-awareness platform powered by NASA VSOP87 astronomy, True Solar Time, and 55 structured classical & vernacular databases.
 
 ## Core Positioning
-- **Brand**: GENSHU · 天機玄樞 (never fatalistic, zero LLM hallucination, local-first privacy)
+- **Brand**: GENSHU · 玄樞 (never fatalistic, zero LLM hallucination, local-first privacy)
 - **Methodology**: Synthesizes 5 Eastern systems (BaZi, Zi Wei Dou Shu, I-Ching / Meihua / Heluo Lishu, Qimen Dunjia / Da Liu Ren, Xuan Kong & BaZhai Feng Shui) and 5 Western/Vedic systems (NASA Western Natal / Qizheng / ACG, Human Design / Gene Keys, 78-Card Rider-Waite-Smith Tarot, Vedic Jyotish, Numerology / 24 Elder Futhark Runes / Kabbalah Tree of Life) in a 6×10 cross-verification matrix.
 
 ## Canonical Routes (6 Layers × 19 Modules)

@@ -15,7 +15,7 @@ export async function run(ctx) {
     const full = runUnifiedAnalysis(sampleInput);
     const md = buildMarkdownDossier(full, {
       userName: "測試緣主",
-      studioSignature: "天機玄樞商業測試",
+      studioSignature: "GENSHU · 玄樞商業測試",
       practitionerNote: "專業覆盤測試備註",
     });
     assert.ok(md.includes("人類原廠使用說明書"), "Exported Markdown dossier must carry Human Operating Manual branding");

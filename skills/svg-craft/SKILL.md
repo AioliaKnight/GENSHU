@@ -1,7 +1,7 @@
 ---
 name: svg-craft
 description: >-
-  GENSHU · 天機玄樞 SVG Craft & Organic Vector Pipeline Skill (v1.0.0).
+  GENSHU · 玄樞 SVG Craft & Organic Vector Pipeline Skill (v1.0.0).
   Use when designing or upgrading custom SVG glyphs, talismans, runes, Bindrunes, diagrams,
   or UI illustrations so lines avoid rigid uniform digital sticks and achieve authentic
   hand-carved, calligraphic, or epigraphic quality.

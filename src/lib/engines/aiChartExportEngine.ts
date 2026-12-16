@@ -88,7 +88,7 @@ export function buildAiPromptBundle(
   };
 
   const mdLines: string[] = [
-    `# GENSHU · 天機玄樞｜${userName}・標準化精算命盤上下文包（請直接引用以下已驗證數據，勿自行重排干支與星盤）`,
+    `# GENSHU · 玄樞｜${userName}・標準化精算命盤上下文包（請直接引用以下已驗證數據，勿自行重排干支與星盤）`,
     "",
   ];
 

@@ -1,6 +1,14 @@
-# Changelog — GENSHU · 天機玄樞
+# Changelog — GENSHU · 玄樞
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
+
+## [v9.84] — 2026-12-16 — 品牌識別升級為左右並排「GENSHU · 玄樞」（CIS v6.1）、全站與內部文件同步及頁首 UI/UX 精簡
+- **品牌重塑與 CIS v6.1 升級（英文 `GENSHU` 為主 × 中文 `玄樞` 為輔・左右並排式）**：
+  - `StudioAppClient.tsx` 頁首與頁尾改採左右並排鎖定排版（`Cinzel` 全大寫 `GENSHU` ＋ 茶金細點 `·` ＋ `Noto Serif TC` `玄樞`），手機端釋放垂直高度並以單行清晰副標呈現「人類原廠使用說明書 · 東西十脈論證」。
+  - 升級 `public/brand/genshu-lockup-yang.svg` 與 `genshu-lockup-yin.svg`（緊湊 `viewBox="0 0 368 96"` 消除右側多餘留白，主副標光學平衡）及 `src/app/opengraph-image.tsx` 首頁 OG 分享卡並排視覺。
+  - 全站 `src/`、`public/`（`manifest.webmanifest`、`offline.html`、`llms.txt`、`sw.js`、`pitch/index.html`）與全部內部文件（`BRAND_CIS.md`、`ARCHITECTURE.md`、`README.md`、`CONTRIBUTING.md`、`AGENTS.md`、`docs/*`、`skills/*`）同步切換為 `GENSHU · 玄樞`，並於 `layout.tsx` / `seoRoutes.ts` 保留「天機玄樞」作為歷史 SEO 檢索別名。
+- **自動化守衛測試更新**：
+  - `scripts/tests/01-classic-engines.mjs`、`03-api-and-routes.mjs` 同步品牌斷言；`04-editorial-guards.mjs` Test #48 升級為 CIS v6.1 稽核，Test #70 新增第 12 項「`GENSHU · 玄樞` 左右並排品牌與 CIS v6.1 一致性守衛」。
 
 ## [v9.83] — 2026-12-16 — 全站 19 專館手機端極簡瘦身、WAI-ARIA 鍵盤巡航與漸進式揭露原語
 - **深度研究頂尖開源設計系統與無障礙原語**（`radix-ui/primitives`、`adobe/react-spectrum`、`ariakit/ariakit`、`touchine-ojo/OJO-Design-Skills`）：

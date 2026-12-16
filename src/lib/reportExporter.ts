@@ -27,7 +27,7 @@ export function buildMarkdownDossier(
   const nowStr = new Date().toISOString().slice(0, 16).replace("T", " ");
 
   const lines: string[] = [
-    `# ${studioSignature?.trim() ? `${studioSignature.trim()} · ` : "GENSHU · 天機玄樞 · "}人類原廠使用說明書（東西十脈深度命書）`,
+    `# ${studioSignature?.trim() ? `${studioSignature.trim()} · ` : "GENSHU · 玄樞 · "}人類原廠使用說明書（東西十脈深度命書）`,
     "",
     `- **命造對象**：${userName}（農曆：${bz.lunarText}｜生肖：${bz.zodiac}）`,
     `- **排盤資料**：真太陽時 ${bz.trueSolar.trueSolarTime}${data.meta.unknownTimeNotice ? "（時辰未知・自動降權模式）" : ""}｜${data.meta.targetYear} 流年卷`,
@@ -131,7 +131,7 @@ export function buildMarkdownDossier(
   lines.push(
     "---",
     "",
-    `*本命書由 ${studioSignature?.trim() || "GENSHU · 天機玄樞"} 產出，命理推演供自我覺察與策略規劃參考，不構成醫療、法律或投資建議。*`
+    `*本命書由 ${studioSignature?.trim() || "GENSHU · 玄樞"} 產出，命理推演供自我覺察與策略規劃參考，不構成醫療、法律或投資建議。*`
   );
 
   return lines.join("\n");

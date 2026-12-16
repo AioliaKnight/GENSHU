@@ -500,7 +500,7 @@ export function MobileBottomNav({
           <div
             role="dialog"
             aria-modal="true"
-            aria-label={activeSlot ? `${activeSlot.title} 次級導覽` : "天機玄樞六層全站導覽"}
+            aria-label={activeSlot ? `${activeSlot.title} 次級導覽` : "GENSHU · 玄樞六層全站導覽"}
             className="relative z-10 max-h-[82dvh] rounded-t-2xl bg-[var(--bg-card)] border-t border-[var(--border-strong)] flex flex-col overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))] animate-modal-spring overscroll-contain"
           >
             {/* Signature Celadon-Gold Top Hairline */}
@@ -515,7 +515,7 @@ export function MobileBottomNav({
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
                       <h3 className="font-serif-editorial font-bold text-[15px] tracking-[0.12em] text-[var(--text-main)] leading-none truncate">
-                        {activeSlot ? activeSlot.title : "天機玄樞"}
+                        {activeSlot ? activeSlot.title : "GENSHU · 玄樞"}
                       </h3>
                       {!activeSlot && (
                         <span className="text-[10.5px] font-display-latin tracking-[0.24em] uppercase tone-gold font-semibold shrink-0">

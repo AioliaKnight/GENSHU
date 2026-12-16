@@ -1,5 +1,5 @@
 /**
- * GENSHU · 天機玄樞 — Brand Storytelling, Philosophy & Audience Copy Single Source of Truth
+ * GENSHU · 玄樞 — Brand Storytelling, Philosophy & Audience Copy Single Source of Truth
  *
  * Written strictly in consumer-facing editorial voice: warm, serene, authoritative,
  * and free of internal engineering, CIS, or business-strategy jargon.
@@ -40,10 +40,11 @@ export interface BrandStory {
 }
 
 export const BRAND_IDENTITY = {
-  zhName: "天機玄樞",
+  zhName: "玄樞",
+  legacyZhName: "天機玄樞",
   enName: "GENSHU",
   legacyEnName: "MingLi Studio",
-  fullName: "GENSHU · 天機玄樞",
+  fullName: "GENSHU · 玄樞",
   tagline: "人類原廠使用說明書｜東西十脈科學與古典交叉論證平台",
   shortSubtitle: "人類原廠使用說明書 · 東西十脈論證",
   englishTagline: "GENSHU — The Human Operating Manual · East-West Synthesis",
@@ -53,13 +54,13 @@ export const BRAND_IDENTITY = {
     yin: "陰 · 松煙墨硯",
   },
   brandStory: {
-    eyebrow: "OUR STORY · 關於天機玄樞",
+    eyebrow: "OUR STORY · 關於 GENSHU 玄樞",
     headline: "每個人來到世界時，都帶著一份原廠設定。我們幫你讀懂它。",
     subheadline:
       "不談宿命，不造焦慮。讓八字、紫微、占星與人類圖同台對話——看見你的天賦底牌，也讀懂內在的拉扯與選擇。",
     paragraphs: [
       "我們活在一個什麼都能查到、卻最難看懂自己的時代。想了解命理時，眼前往往只有兩種聲音：一邊是晦澀難懂、動輒用恐嚇製造不安的傳統口訣；另一邊則是流於消遣、看過就忘的碎片化測驗。",
-      `天機玄樞想為你留住第三種可能。我們以天文曆法為尺，梳理 ${KB_MANIFEST.dbFileCount} 部東西方經典，將東方五脈（八字、紫微、姓名、奇門、風水）與西方五脈（占星、人類圖、塔羅、吠陀月宿、靈數盧恩）放進同一面鏡子裡相互印證。`,
+      `GENSHU · 玄樞想為你留住第三種可能。我們以天文曆法為尺，梳理 ${KB_MANIFEST.dbFileCount} 部東西方經典，將東方五脈（八字、紫微、姓名、奇門、風水）與西方五脈（占星、人類圖、塔羅、吠陀月宿、靈數盧恩）放進同一面鏡子裡相互印證。`,
       "我們不只找出十脈共振的天賦強項，更刻意保留東西方觀點之間的張力與分歧——因為唯有看清外在角色與內在渴望的拉扯，你才能從被慣性推著走，走向真正清醒的人生選擇。",
     ],
     closingMotto: "一陰一陽之謂道，去繁存真謂之樞。",

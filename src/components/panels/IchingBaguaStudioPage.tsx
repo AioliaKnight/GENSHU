@@ -158,7 +158,7 @@ export function IchingBaguaStudioPage({
   // Tab 3: Meihua Yishu Casting Lab
   const [meihuaMode, setMeihuaMode] = useState<"time" | "number" | "text" | "manual">("time");
   const [meihuaQuestion, setMeihuaQuestion] = useState("");
-  const [meihuaTextPhrase, setMeihuaTextPhrase] = useState("天機玄樞");
+  const [meihuaTextPhrase, setMeihuaTextPhrase] = useState("GENSHU 玄樞");
   const [numA, setNumA] = useState("18");
   const [numB, setNumB] = useState("27");
   const [numC, setNumC] = useState("");

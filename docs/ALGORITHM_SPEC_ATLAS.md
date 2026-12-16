@@ -1,4 +1,4 @@
-# GENSHU · 天機玄樞 — Deterministic Algorithm Specification Atlas
+# GENSHU · 玄樞 — Deterministic Algorithm Specification Atlas
 
 > **Audience**: AI coding agents and core algorithm engineers modifying, auditing, or extending any engine under `src/lib/engines/`.
 > **Design Principle**: Every formula below is **100% deterministic, pure TypeScript, offline-capable, zero-LLM, and guarded by named regression tests** in `scripts/tests/01-05`.

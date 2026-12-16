@@ -1,7 +1,7 @@
 ---
 name: metaphysics-algorithms
 description: >-
-  GENSHU · 天機玄樞 Deterministic Metaphysics Algorithm Engineering & Safe Evolution Skill (v1.0.0).
+  GENSHU · 玄樞 Deterministic Metaphysics Algorithm Engineering & Safe Evolution Skill (v1.0.0).
   Provides exact domain invariants, anti-inflation calibration rules, TDD modification workflow, and
   cross-system architecture maps so AI agents can safely understand, audit, and upgrade any calculation
   engine in src/lib/engines/ without introducing regressions, boilerplate, or classical rule conflicts.

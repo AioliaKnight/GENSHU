@@ -84,7 +84,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
 
     if (currentMins >= targetMins) {
       void sendLivingChartPwaNotification({
-        title: "天機玄樞・今日 15 秒活盤微校準",
+        title: "GENSHU · 玄樞・今日 15 秒活盤微校準",
         body: `今日一題（${activeQuestion.categoryLabel}）：${activeQuestion.prompt}`,
       }).then((sent) => {
         if (sent) {
@@ -166,7 +166,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
       return;
     }
     const ok = await sendLivingChartPwaNotification({
-      title: "天機玄樞・活盤每日微校準",
+      title: "GENSHU · 玄樞・活盤每日微校準",
       body: `今日一題（${activeQuestion.categoryLabel}）：${activeQuestion.prompt}`,
       tag: `genshu-test-${Date.now()}`,
     });

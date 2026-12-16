@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * GENSHU · 天機玄樞 — Playwright 19-Route Browser Smoke Test
+ * GENSHU · 玄樞 — Playwright 19-Route Browser Smoke Test
  *
  * Verifies real browser rendering across all canonical routes (Desktop + Mobile, Yang + Yin):
  *   1. HTTP 200 & substantive rendered content

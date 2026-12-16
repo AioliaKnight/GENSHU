@@ -14,7 +14,7 @@ interface BrandEmblemProps {
 }
 
 /**
- * GENSHU · 天機玄樞 — Song Ru-Ware Celadon Enso-Taiji Pivot Mark (CIS v2.0)
+ * GENSHU · 玄樞 — Song Ru-Ware Celadon Enso-Taiji Pivot Mark (CIS v2.0)
  *
  * Pure flat calligraphy geometry with zero 3D bevels, zero gradients, zero glare.
  * Unified calm Song Celadon across both Yang (Xuan Paper) and Yin (Pine-Soot Ink).

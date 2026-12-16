@@ -462,7 +462,7 @@ export function TarotPanel({
   const handleCopyTarotReport = async () => {
     if (!result) return;
     const lines = [
-      `【天機玄樞・偉特塔羅占卜報告】`,
+      `【GENSHU · 玄樞・偉特塔羅占卜報告】`,
       `牌陣：${result.spreadName}｜定調：${result.energyMotto || result.overallTendency}`,
       `問事：${result.question}`,
       `時間：${result.castTime}｜牌局編號 #${result.seed || "N/A"}`,

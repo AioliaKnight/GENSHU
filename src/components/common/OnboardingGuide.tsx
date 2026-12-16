@@ -192,7 +192,7 @@ export function OnboardingTourDialog({
     <AppDialog
       open={open}
       onOpenChange={onOpenChange}
-      title="天機玄樞・使用導覽與探索起點"
+      title="GENSHU · 玄樞・使用導覽與探索起點"
       description="不必懂任何命理術語——依你此刻最在意的事一鍵直達，或花 1 分鐘認識全站脈絡"
       icon={<Compass className="w-4 h-4" />}
       maxWidthClass="sm:max-w-2xl"

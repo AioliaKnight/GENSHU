@@ -89,7 +89,7 @@ export function drawDailyTarotCard(dateStr: string, userSeed = "guest"): DailyTa
   const gentleCaution = variant.gentleCaution;
   const microAction = variant.microAction;
 
-  const shareQuote = `【天機玄樞・今日一牌 ${cleanDate}】${card.name}（${
+  const shareQuote = `【GENSHU · 玄樞・今日一牌 ${cleanDate}】${card.name}（${
     isUpright ? "正位" : "逆位"
   } · ${variant.focusArena}）\n${dailyMantra}\n今日小行動：${microAction}`;
 

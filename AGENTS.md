@@ -1,6 +1,6 @@
-# AGENTS.md — AI Coding Agent & Brand Consistency Contract (CIS v6.0)
+# AGENTS.md — AI Coding Agent & Brand Consistency Contract (CIS v6.1)
 
-This repository (**GENSHU · 天機玄樞**, repo `mingli-studio`) is a **zero-LLM, deterministic** East-West metaphysics, classical encyclopedia, and lifestyle studio platform built with **Next.js 16 (App Router + Turbopack)**, **React 19**, **TypeScript 5.8 (`strict: true`)**, and **Tailwind CSS v4.3**.
+This repository (**GENSHU · 玄樞**, repo `mingli-studio`) is a **zero-LLM, deterministic** East-West metaphysics, classical encyclopedia, and lifestyle studio platform built with **Next.js 16 (App Router + Turbopack)**, **React 19**, **TypeScript 5.8 (`strict: true`)**, and **Tailwind CSS v4.3**.
 
 Read this contract together with [`docs/README.md`](./docs/README.md) (master documentation index), [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELOPER_GUIDE.md) (complete 19-page codebase atlas, modular `types/` & panel map, and playbooks), [`docs/ALGORITHM_SPEC_ATLAS.md`](./docs/ALGORITHM_SPEC_ATLAS.md) (deterministic formulas, invariants & test guard map), [`BRAND_CIS.md`](./BRAND_CIS.md), [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`CONTRIBUTING.md`](./CONTRIBUTING.md), and [`skills/mingli-unified/SKILL.md`](./skills/mingli-unified/SKILL.md) before modifying code.
 
@@ -35,8 +35,8 @@ Read this contract together with [`docs/README.md`](./docs/README.md) (master do
 
 ---
 
-## 3. Core Engineering & CIS v6.0 Invariants
-1. **CIS v6.0 Single-Source-of-Truth Visual Purity**:
+## 3. Core Engineering & CIS v6.1 Invariants
+1. **CIS v6.1 Single-Source-of-Truth Visual Purity**:
    - Always use semantic CSS variables from `src/app/globals.css` and `src/lib/palette.ts` (`#e3dcd0` Yang canvas / `#11100e` Yin canvas, `#3c6e67` Ru-Ware Celadon brand accent, Song Five-Kiln `WUXING_SONG_GLAZE`).
    - **Never** hardcode Tailwind rainbow palette classes (`bg-amber-*`, `text-emerald-*`, `border-rose-*`, etc.) or introduce heavy drop shadows (`--shadow-card: none`). Enforced by Test #35.
    - **Never** reintroduce stale brand strings (`MingLi Studio`, `AI 命理`, fatalistic/fear-mongering copy, or internal changelog/version wording inside user-facing UI). Enforced by Tests #23, #25, #35.

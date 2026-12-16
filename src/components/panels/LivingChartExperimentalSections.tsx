@@ -121,7 +121,7 @@ export function ExperimentalLabBadgeBanner({
               </span>
             </div>
             <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-muted)]">
-              這裡是《天機玄樞》的新一代實驗空間，把傳統命理與現代心理學變成更好懂、能隨你生活校準的實用工具。所有設定與紀錄皆留在你的瀏覽器本機，安心試用即可。
+              這裡是《GENSHU · 玄樞》的新一代實驗空間，把傳統命理與現代心理學變成更好懂、能隨你生活校準的實用工具。所有設定與紀錄皆留在你的瀏覽器本機，安心試用即可。
             </p>
           </div>
         </div>
@@ -444,7 +444,7 @@ export function LivingChartMarketingLanding({
             一眼看懂差別
           </span>
           <h3 className="font-serif text-xl font-bold text-[var(--text-main)]">
-            傳統靜態算命 vs. 天機玄樞「會成長的活盤」
+            傳統靜態算命 vs. GENSHU · 玄樞「會成長的活盤」
           </h3>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

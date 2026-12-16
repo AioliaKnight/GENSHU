@@ -820,7 +820,7 @@ export function buildMasterSynthesis(params: {
 
   // --- 5. Copyable Plain-Text Master Dossier Summary ---
   const plainTextBrief = [
-    `【天機玄樞 · 十脈合參全盤總論】`,
+    `【GENSHU · 玄樞 · 十脈合參全盤總論】`,
     `命造：${userName}｜推算流年：${targetYear} 年（${annualGZ}・${ganTgProfile.yearTag}）`,
     `命格定調：${dmMeta.title}（${overallGrade}・綜合指數 ${overallScore}/100・當前盤勢：${currentPhaseTag}）`,
     `古典批詩：${coupletLine1}；${coupletLine2}。`,

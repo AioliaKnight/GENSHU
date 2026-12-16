@@ -2,7 +2,7 @@
   "name": "mingli-studio",
   "version": "1.0.0",
   "private": true,
-  "description": "天機玄樞 MingLi Studio — 整合八字、紫微斗數、京房六爻、運勢K線、奇門西占與跨體系交叉驗證的工程化命理網站",
+  "description": "GENSHU · 玄樞 MingLi Studio — 整合八字、紫微斗數、京房六爻、運勢K線、奇門西占與跨體系交叉驗證的工程化命理網站",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

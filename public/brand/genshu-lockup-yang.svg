@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" fill="none">
-  <title>GENSHU · 天機玄樞 — 陽版標準橫式組合標誌</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368 96" fill="none">
+  <title>GENSHU · 玄樞 — 陽版標準橫式組合標誌</title>
   <rect x="8" y="14" width="68" height="68" rx="16" fill="#3c6e67" stroke="#2c534d" stroke-width="1.5"/>
   <g transform="translate(14.8,20.8) scale(1.36)">
     <path d="M 35.69 14.90 A 16.5 16.5 0 1 1 30.16 7.00" stroke="#f7f3eb" stroke-width="2.15" stroke-linecap="round"/>
@@ -8,6 +8,6 @@
     <circle cx="20" cy="14.9" r="1.95" fill="#d88a7d"/>
     <circle cx="20" cy="25.1" r="1.85" fill="#3c6e67"/>
   </g>
-  <text x="96" y="47" fill="#211e1b" font-family="'Cinzel', 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif" font-size="27" font-weight="700" letter-spacing="4">GENSHU · 天機玄樞</text>
-  <text x="97" y="71" fill="#3c6e67" font-family="'Noto Sans TC', 'PingFang TC', sans-serif" font-size="13" font-weight="600" letter-spacing="2.4">人類原廠使用說明書 · 東西十脈科學論證</text>
+  <text x="96" y="47" fill="#211e1b" font-family="'Cinzel', 'Cormorant Garamond', Georgia, serif" font-size="26" font-weight="700" letter-spacing="4.5">GENSHU <tspan fill="#94723d" font-weight="600">·</tspan> <tspan fill="#3c362f" font-family="'Noto Serif TC', 'PingFang TC', serif" font-size="23" font-weight="600" letter-spacing="3.5">玄樞</tspan></text>
+  <text x="97" y="71" fill="#3c6e67" font-family="'Noto Sans TC', 'PingFang TC', sans-serif" font-size="12.5" font-weight="600" letter-spacing="2.2">人類原廠使用說明書 · 東西十脈科學論證</text>
 </svg>

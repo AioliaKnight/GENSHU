@@ -393,7 +393,7 @@ export async function exportDivinationJournalMarkdown(): Promise<string> {
     liuyao: "京房六爻",
   };
   const lines: string[] = [
-    `# 天機玄樞 · 個人占卜覺察日誌彙編`,
+    `# GENSHU · 玄樞 · 個人占卜覺察日誌彙編`,
     ``,
     `- 匯出時間：${new Date().toLocaleString("zh-TW")}`,
     `- 總計紀錄：${logs.length} 筆（100% 離線本機資料庫匯出）`,

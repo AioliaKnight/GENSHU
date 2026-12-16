@@ -102,7 +102,7 @@ export function ProWorkbenchBar({
     }
     const payload = {
       exportedAt: new Date().toISOString(),
-      studioSignature: studioSignature || "GENSHU · 天機玄樞",
+      studioSignature: studioSignature || "GENSHU · 玄樞",
       practitionerNote: clientNote || "",
       analysis: data,
     };

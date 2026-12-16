@@ -49,7 +49,7 @@ export default function NotFound() {
 
           <div className="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-center gap-1.5 text-[11px] text-[var(--text-muted)]">
             <Compass className="w-3.5 h-3.5 tone-gold" />
-            <span>GENSHU · 天機玄樞｜人類原廠使用說明書</span>
+            <span>GENSHU · 玄樞｜人類原廠使用說明書</span>
           </div>
         </div>
       </div>

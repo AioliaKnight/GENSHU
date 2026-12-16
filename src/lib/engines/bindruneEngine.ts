@@ -1370,6 +1370,6 @@ export function buildLockscreenWallpaperSvgString(options: {
 
   ${textAndSealMarkup}
 
-  <text x="540" y="1824" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-size="16" letter-spacing="7" fill="${textSub}" opacity="0.58">GENSHU · 天機玄樞｜EAST × WEST ATELIER</text>
+  <text x="540" y="1824" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-size="16" letter-spacing="7" fill="${textSub}" opacity="0.58">GENSHU · 玄樞｜EAST × WEST ATELIER</text>
 </svg>`;
 }

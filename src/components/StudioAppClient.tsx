@@ -765,20 +765,23 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
               />
               <div className="flex items-center gap-3 min-w-0">
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-serif-editorial text-[16.5px] sm:text-[18px] font-bold tracking-[0.18em] text-[var(--text-main)] leading-none truncate">
-                      天機玄樞
+                  <div className="flex items-baseline gap-1.5 sm:gap-2">
+                    <span className="font-display-latin text-[15.5px] sm:text-[17.5px] font-bold tracking-[0.22em] uppercase text-[var(--text-main)] leading-none shrink-0">
+                      GENSHU
                     </span>
-                    <span className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded text-[9.5px] font-serif-editorial tracking-[0.12em] bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/25 leading-none">
+                    <span className="text-[var(--accent-gold)]/75 font-serif-editorial text-[13.5px] leading-none shrink-0" aria-hidden="true">
+                      ·
+                    </span>
+                    <span className="font-serif-editorial text-[14.5px] sm:text-[16px] font-semibold tracking-[0.18em] text-[var(--text-secondary)] leading-none truncate">
+                      玄樞
+                    </span>
+                    <span className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded text-[9.5px] font-serif-editorial tracking-[0.12em] bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/25 leading-none self-center">
                       十脈典藏
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 mt-1 leading-none">
-                    <span className="text-[10.5px] sm:text-[11.5px] font-display-latin tracking-[0.28em] uppercase tone-gold font-semibold">
-                      GENSHU
-                    </span>
-                    <span className="sm:hidden text-[9.5px] text-[var(--text-muted)] tracking-[0.06em] truncate">
-                      · 原廠說明書
+                  <div className="flex items-center gap-1.5 mt-1 leading-none md:hidden">
+                    <span className="text-[9.5px] sm:text-[10px] text-[var(--text-muted)] tracking-[0.08em] truncate">
+                      人類原廠使用說明書 · 東西十脈論證
                     </span>
                   </div>
                 </div>
@@ -1526,12 +1529,12 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
               <footer className="pt-5 border-t border-[var(--border-subtle)] mt-8 text-[11.5px] text-[var(--text-muted)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2 flex-wrap">
                   <BrandEmblem size={22} variant="seal" className="rounded-md" />
-                  <span className="font-mono text-[10.5px] font-bold tracking-[0.2em] tone-gold">
+                  <span className="font-display-latin text-[11px] font-bold tracking-[0.22em] text-[var(--text-main)]">
                     GENSHU
                   </span>
-                  <span className="opacity-40">·</span>
-                  <span className="font-serif-editorial font-bold text-[var(--text-main)] tracking-wider">
-                    天機玄樞
+                  <span className="tone-gold opacity-75">·</span>
+                  <span className="font-serif-editorial font-semibold text-[var(--text-secondary)] tracking-[0.14em]">
+                    玄樞
                   </span>
                   <span className="opacity-40">·</span>
                   <span className="inline-flex items-center gap-1">

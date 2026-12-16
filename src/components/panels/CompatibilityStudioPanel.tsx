@@ -224,7 +224,7 @@ export function CompatibilityStudioPanel({
   const handleCopyLensReport = async () => {
     if (!compat || !activeLens) return;
     const lines = [
-      `# 天機玄樞｜雙人深度合盤報告（${activeLens.label}）`,
+      `# GENSHU · 玄樞｜雙人深度合盤報告（${activeLens.label}）`,
       `- 甲方：${primaryLabel}（${compat.personA.dayMaster}${compat.personA.element}${compat.personA.stemPersona ? `・${compat.personA.stemPersona}` : ""}）`,
       `- 乙方：${selectedPartnerName}（${partnerDate}｜${compat.personB.dayMaster}${compat.personB.element}${compat.personB.stemPersona ? `・${compat.personB.stemPersona}` : ""}）`,
       `- 本視角評分：**${activeLens.score} / 100（${activeLens.grade}｜${activeLens.roleTag}）**`,

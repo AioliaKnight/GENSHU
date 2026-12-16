@@ -249,7 +249,7 @@ self.addEventListener("fetch", (event) => {
 // Handle incoming Web Push (VAPID) background notifications even when PWA is closed
 self.addEventListener("push", (event) => {
   let data = {
-    title: "天機玄樞・今日 15 秒活盤微校準",
+    title: "GENSHU 玄樞・今日 15 秒活盤微校準",
     body: "今天的專屬輪替小問題已準備好，花 15 秒讓活盤更懂你。",
     url: "/living-chart",
     tag: "genshu-daily-ema-push",

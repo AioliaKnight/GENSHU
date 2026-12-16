@@ -1,5 +1,5 @@
 /**
- * GENSHU · 天機玄樞 — Personal 6-Domain Stem Playbook & Cross-Dimension Narrative DB
+ * GENSHU · 玄樞 — Personal 6-Domain Stem Playbook & Cross-Dimension Narrative DB
  *
  * Eliminates repetitive boilerplate across PersonalDossier (6 life domains) and
  * Ten-System CrossVerification (6 dimensions × 4 East-West resonance states).

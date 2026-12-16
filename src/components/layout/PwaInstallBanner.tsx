@@ -177,7 +177,7 @@ export function PwaInstallBanner() {
       setIsStandalone(true);
       setDeferredPrompt(null);
       setDismissed(true);
-      toast.success("天機玄樞 App 已安裝完成！");
+      toast.success("GENSHU · 玄樞 App 已安裝完成！");
     };
 
     window.addEventListener("beforeinstallprompt", onBeforeInstall);
@@ -260,7 +260,7 @@ export function PwaInstallBanner() {
               <RefreshCw className="w-3.5 h-3.5" />
             </span>
             <span className="font-semibold truncate">
-              偵測到新版天機玄樞典籍與功能已就緒，點擊立即無縫更新
+              偵測到新版GENSHU · 玄樞典籍與功能已就緒，點擊立即無縫更新
             </span>
           </div>
           <button
@@ -286,7 +286,7 @@ export function PwaInstallBanner() {
             </div>
             <div className="min-w-0 flex-1">
               <div className="text-xs font-bold leading-snug truncate">
-                {isDesktop ? "安裝「天機玄樞」獨立桌面版 App" : "加入主畫面・離線全螢幕閱讀"}
+                {isDesktop ? "安裝「GENSHU · 玄樞」獨立桌面版 App" : "加入主畫面・離線全螢幕閱讀"}
               </div>
               <div className="hidden sm:block text-[11px] text-[var(--text-muted)] leading-snug truncate">
                 {isDesktop
@@ -321,7 +321,7 @@ export function PwaInstallBanner() {
       <AppDialog
         open={showIosGuide}
         onOpenChange={setShowIosGuide}
-        title="iPhone / iPad 安裝「天機玄樞」全螢幕 App"
+        title="iPhone / iPad 安裝「GENSHU · 玄樞」全螢幕 App"
         description={`三步驟加入主畫面，離線也能隨時查閱本機命盤與 ${KB_MANIFEST.dbFileCount} 座古籍百科`}
         icon={<Smartphone className="w-4 h-4" />}
         maxWidthClass="sm:max-w-md"

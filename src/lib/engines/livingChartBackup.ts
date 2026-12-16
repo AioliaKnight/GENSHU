@@ -80,7 +80,7 @@ export function parseAndValidateLivingChartBackup(rawJson: string): {
       return { valid: false, error: "備份檔格式錯誤，無法解析為 JSON 物件。" };
     }
     if (parsed.schemaVersion !== LIVING_CHART_BACKUP_VERSION) {
-      return { valid: false, error: "不支援的備份檔版本，請確認檔案來自天機玄樞活盤備份。" };
+      return { valid: false, error: "不支援的備份檔版本，請確認檔案來自GENSHU 玄樞活盤備份。" };
     }
     if (!parsed.records || typeof parsed.records !== "object") {
       return { valid: false, error: "備份檔缺少紀錄內容。" };

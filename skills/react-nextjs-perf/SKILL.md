@@ -1,7 +1,7 @@
 ---
 name: react-nextjs-perf
 description: >-
-  GENSHU · 天機玄樞 Next.js 16 + React 19 Performance & Bundle Hygiene Skill (v1.0.0).
+  GENSHU · 玄樞 Next.js 16 + React 19 Performance & Bundle Hygiene Skill (v1.0.0).
   Distilled from Vercel's vercel-react-best-practices and adapted strictly for mingli-studio's
   zero-LLM deterministic architecture, 6-layer 19-page SSG routing, and 58-DB client bundle boundary.
   Use whenever adding/refactoring React components, API routes, dynamic imports, animations, or data fetching.
@@ -11,7 +11,7 @@ metadata:
 
 # GENSHU React & Next.js Performance Skill (v1.0.0)
 
-> Prioritized engineering rules adapted from `vercel-labs/agent-skills` (`vercel-react-best-practices`) for `GENSHU · 天機玄樞` (Next.js 16.5 Turbopack + React 19 + TypeScript 5.8).
+> Prioritized engineering rules adapted from `vercel-labs/agent-skills` (`vercel-react-best-practices`) for `GENSHU · 玄樞` (Next.js 16.5 Turbopack + React 19 + TypeScript 5.8).
 
 ---
 
