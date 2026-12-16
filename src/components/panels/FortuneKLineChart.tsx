@@ -8,6 +8,7 @@ import { PaywallGate } from "@/components/common/PaywallGate";
 import { AppDialog } from "@/components/common/AppDialog";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import { analyzeFortuneKLine } from "@/lib/engines/klineQuantEngine";
+import { composeKLineYearDeepReading } from "@/lib/data/studioDeepNarrativeDB";
 import { ChevronLeft, ChevronRight, Download, TrendingUp } from "lucide-react";
 
 export function FortuneKLineChart({
@@ -30,6 +31,23 @@ export function FortuneKLineChart({
   const [modalIdx, setModalIdx] = useState<number | null>(null);
   const [bottomView, setBottomView] = useState<"quant" | "decade">("quant");
   const modalPoint = modalIdx !== null ? data[modalIdx] || null : null;
+  const selectedDeep = useMemo(() => {
+    if (!selected) return null;
+    const idx = data.findIndex((d) => d.year === selected.year);
+    return composeKLineYearDeepReading(
+      selected,
+      idx > 0 ? data[idx - 1] : null,
+      idx >= 0 && idx < data.length - 1 ? data[idx + 1] : null
+    );
+  }, [data, selected]);
+  const modalDeep = useMemo(() => {
+    if (!modalPoint || modalIdx === null) return null;
+    return composeKLineYearDeepReading(
+      modalPoint,
+      modalIdx > 0 ? data[modalIdx - 1] : null,
+      modalIdx < data.length - 1 ? data[modalIdx + 1] : null
+    );
+  }, [data, modalIdx, modalPoint]);
 
   const visibleData = useMemo(() => {
     if (windowSpan >= 45 || data.length <= windowSpan) return data;
@@ -292,6 +310,11 @@ export function FortuneKLineChart({
                     {selected.year} 年（{selected.ganZhi} · {selected.age} 歲）
                   </span>
                   <span className="text-xs px-2 py-0.5 rounded surface-card">大運：{selected.daYun}</span>
+                  {selectedDeep && (
+                    <span className="text-[11px] px-2 py-0.5 rounded-full pill-indigo font-bold">
+                      {selectedDeep.patternName}
+                    </span>
+                  )}
                   {selected.tags.map((t) => (
                     <span key={t} className="text-[11px] px-2 py-0.5 rounded-full pill-gold">
                       {t}
@@ -536,7 +559,7 @@ export function FortuneKLineChart({
         }
         description={modalPoint ? `所屬大運：${modalPoint.daYun} · 收盤指數 ${modalPoint.close}/100` : undefined}
         icon={<TrendingUp className="w-4 h-4" />}
-        maxWidthClass="sm:max-w-lg"
+        maxWidthClass="sm:max-w-2xl"
         footer={
           modalIdx !== null && (
             <div className="flex items-center justify-between gap-2 text-xs">
@@ -598,10 +621,77 @@ export function FortuneKLineChart({
                 </span>
               ))}
             </div>
-            <div className="surface-elevated rounded-xl p-4 border-l-2 border-[var(--accent-gold)] space-y-1">
-              <div className="text-xs font-bold tone-gold">流年波段深度解析</div>
-              <p className="text-sm leading-[1.85] text-[var(--text-main)]/94">{modalPoint.highlight}</p>
-            </div>
+            {modalDeep ? (
+              <div className="space-y-3.5">
+                <div className="surface-elevated rounded-xl p-4 border-l-2 border-[var(--accent-gold)] space-y-2">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div className="text-xs font-bold tone-gold">流年 K 棒形態與深度解析</div>
+                    <span
+                      className={`text-[11px] px-2.5 py-0.5 rounded-full font-bold ${
+                        modalDeep.patternTone === "jade"
+                          ? "pill-jade"
+                          : modalDeep.patternTone === "gold"
+                          ? "pill-gold"
+                          : modalDeep.patternTone === "cinnabar"
+                          ? "pill-cinnabar"
+                          : "pill-indigo"
+                      }`}
+                    >
+                      {modalDeep.patternName}
+                    </span>
+                  </div>
+                  <p className="text-xs leading-[1.75] text-[var(--text-muted)]">
+                    {modalDeep.derivationNote}
+                  </p>
+                  <p className="text-[13.5px] leading-[1.85] text-[var(--text-main)]/94">
+                    {modalDeep.yearNarrative}
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  <div className="text-xs font-bold tone-brand">該年三階段節奏建議</div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    {modalDeep.threePhaseRhythm.map((ph) => (
+                      <div
+                        key={ph.period}
+                        className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1"
+                      >
+                        <div className="text-[11px] font-bold tone-indigo">{ph.period}</div>
+                        <div className="text-xs font-bold text-[var(--text-main)]">{ph.focus}</div>
+                        <p className="text-[12px] leading-[1.7] text-[var(--text-secondary)]">
+                          {ph.guidance}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                  <div className="editorial-callout callout-jade space-y-1.5">
+                    <div className="font-bold tone-jade">該年優先行動（宜）</div>
+                    <ul className="space-y-1 leading-[1.7] text-[var(--text-main)]/92">
+                      {modalDeep.doList.map((item, idx) => (
+                        <li key={idx}>• {item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="editorial-callout callout-cinnabar space-y-1.5">
+                    <div className="font-bold tone-cinnabar">該年關鍵避雷（忌）</div>
+                    <p className="leading-[1.72] text-[var(--text-main)]/92">{modalDeep.avoidItem}</p>
+                  </div>
+                </div>
+
+                <div className="surface-card rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] text-xs leading-[1.75] text-[var(--text-secondary)]">
+                  <strong className="text-[var(--text-main)] mr-1">前後年份波段銜接：</strong>
+                  {modalDeep.bridgeNote}
+                </div>
+              </div>
+            ) : (
+              <div className="surface-elevated rounded-xl p-4 border-l-2 border-[var(--accent-gold)] space-y-1">
+                <div className="text-xs font-bold tone-gold">流年波段深度解析</div>
+                <p className="text-sm leading-[1.85] text-[var(--text-main)]/94">{modalPoint.highlight}</p>
+              </div>
+            )}
           </div>
         )}
       </AppDialog>

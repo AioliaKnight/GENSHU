@@ -1,4 +1,5 @@
 import { getStemDomainPlaybook } from "../data/personalPlaybookDB";
+import { composePersonalTopicDeepDossier } from "../data/studioDeepNarrativeDB";
 import { Solar } from "lunar-typescript";
 import { SIXTY_JIAZI_DB } from "../data/baziSixtyJiazi";
 import { getDayMasterVernacular, getElementWellnessVernacular } from "../data/vernacularNarrativeDB";
@@ -597,6 +598,47 @@ export function buildPersonalDeepProfile(params: {
     },
   ];
 
+  // v10.10: Enrich all 6 personal topics with transparent 3-step derivation, 3-stage roadmap & real-life cases
+  const enrichedTopics: PersonalTopicReading[] = topics.map((t) => {
+    const mingStarsStr = ziwei.palaces.find((p) => p.name.includes("命"))?.majorStars.map((s) => s.name).join("・") || "借星彈局";
+    const ziweiAnchor =
+      t.key === "personality"
+        ? `紫微命宮【${mingStarsStr}】`
+        : t.key === "career"
+        ? `紫微官祿宮【${careerStars}】`
+        : t.key === "wealth"
+        ? `紫微財帛宮【${wealthStars}】`
+        : t.key === "love"
+        ? `紫微夫妻宮【${spouseStars}】`
+        : t.key === "health"
+        ? `紫微疾厄宮【${healthStars}】`
+        : `紫微遷移【${travelStars}】×交友【${friendsStars}】`;
+    const westAnchor =
+      t.key === "personality"
+        ? `太陽${natalChart.sunSign}×月亮${natalChart.moonSign}×上升${natalChart.ascendantSign}`
+        : t.key === "career"
+        ? `天頂${natalChart.midheavenSign}×土星第${saturn?.house || 10}宮`
+        : t.key === "wealth"
+        ? `木星第${jupiter?.house || 2}宮×金星${venus?.sign || natalChart.sunSign}`
+        : t.key === "love"
+        ? `金星${venus?.sign || natalChart.sunSign}×月亮${natalChart.moonSign}`
+        : t.key === "health"
+        ? `火星第${mars?.house || 6}宮×五行${strongestEl}旺/${weakestEl}弱`
+        : `木星第${jupiter?.house || 10}宮×星盤相位淨值`;
+    return {
+      ...t,
+      deepDossier: composePersonalTopicDeepDossier({
+        topicKey: t.key,
+        score: t.score,
+        primaryXi,
+        dayMasterLabel: `${dm.gan}${dm.element}日主・${dm.patternName}`,
+        ziweiAnchor,
+        westAnchor,
+        hdAnchor: `${humanDesign.type} ${humanDesign.profile}・${hdAuthShort}`,
+      }),
+    };
+  });
+
   const practicalTopDo = [
     `把今年最關鍵的提案、轉職或上線集中排在【${topMonths.map((m) => m.monthLabel).join("、")}】，全力深挖【${ELEMENT_INDUSTRY[primaryXi].split("、").slice(0, 2).join("／")}】高溢價主線。`,
     `建立「先存 20% 底倉＋6 個月緊急預備金」自動分帳，重要決策嚴格執行【${hdAuthShort}】檢核。`,
@@ -613,7 +655,7 @@ export function buildPersonalDeepProfile(params: {
     personaTagline: `${dayPillar.ganZhi}日柱・${dm.patternName} × ${ziwei.patternBadges[0]} × ${humanDesign.type} ${humanDesign.profile}`,
     mbtiStyleMapping,
     coreKeywords,
-    topics,
+    topics: enrichedTopics,
     monthlyForecast,
     goldenDecades,
     bestMonthsSummary: `${targetYear} 年三大黃金衝刺月：${topMonths.map((m) => `${m.monthLabel}(${m.ganZhi}・${m.score}分)`).join("、")}`,

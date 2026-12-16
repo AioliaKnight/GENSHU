@@ -15,6 +15,7 @@ import {
   PROFECTION_HOUSE_SHORT,
   TEN_GOD_ANNUAL_DB,
 } from "../data/annualNarrativeDB";
+import { composeOverviewPhaseDeepDossier } from "../data/studioDeepNarrativeDB";
 import type {
   BaziResult,
   BirthRuneProfile,
@@ -854,6 +855,19 @@ export function buildMasterSynthesis(params: {
     `• 決策節奏：${luckyElementsGuide.rhythmTip}`,
   ].join("\n");
 
+  const phaseDeepDossier = composeOverviewPhaseDeepDossier({
+    phaseTag: currentPhaseTag,
+    primaryXi: dm.xiYong[0] || dm.element,
+    targetYear,
+    annualGZ,
+    annualGanTenGod,
+    annualScore,
+    pressureScore,
+    overallResonanceScore,
+    peakMonthText: peakMonths.slice(0, 2).map((m) => `${m.monthName}(${m.ganZhi})`).join("、") || "喜用旺月",
+    cautionMonthText: cautionMonths.slice(0, 2).map((m) => `${m.monthName}(${m.ganZhi})`).join("、") || "守成調整月",
+  });
+
   return {
     overallScore,
     overallGrade,
@@ -871,6 +885,7 @@ export function buildMasterSynthesis(params: {
     annualPanorama,
     proStrategicDossier,
     honestVerdict,
+    phaseDeepDossier,
     plainTextBrief,
   };
 }

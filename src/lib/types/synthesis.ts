@@ -1,3 +1,4 @@
+import type { OverviewPhaseDeepDossier, PersonalTopicDeepDossier } from "../data/studioDeepNarrativeDB";
 // Cross-system synthesis, Master Report, Personal Deep Profile, Compatibility & Unified API Response types
 
 import type { ConsistencyAuditSummary, ElementName } from "./core";
@@ -262,6 +263,7 @@ export interface MasterSynthesisReport {
     hardTruth: string;
     decisiveConclusion: string;
   };
+  phaseDeepDossier?: OverviewPhaseDeepDossier;
   plainTextBrief: string;
 }
 
@@ -306,6 +308,7 @@ export interface PersonalTopicReading {
   redFlags?: string[];
   idealMatchOrTrack: string;
   citations: string[];
+  deepDossier?: PersonalTopicDeepDossier;
 }
 
 export interface GoldenDecadeItem {

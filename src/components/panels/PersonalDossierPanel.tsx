@@ -893,6 +893,104 @@ function TopicReadingCard({
         </div>
       )}
 
+      {/* v10.10: Transparent 3-Step Derivation, 3-Stage 180-Day Roadmap & Real-Life Cases */}
+      {topic.deepDossier && (
+        <div className="space-y-4 pt-3 border-t border-[var(--border-subtle)]">
+          {/* A. Transparent 3-Step Derivation */}
+          <div className="space-y-2">
+            <div className="section-kicker tone-indigo">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-indigo)]" />
+              結論推導脈絡（這個分數與判斷如何而來）
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+              {topic.deepDossier.derivationSteps.map((ds) => (
+                <div
+                  key={ds.step}
+                  className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5"
+                >
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--text-main)]">
+                    <span className="font-mono text-[10.5px] px-1.5 py-0.5 rounded pill-indigo shrink-0">
+                      {ds.step}
+                    </span>
+                    <span className="truncate">{ds.label}</span>
+                  </div>
+                  <p className="text-[12.5px] leading-[1.75] text-[var(--text-secondary)]">
+                    {ds.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* B. 3-Stage Execution Rhythm (30D -> 90D -> 180D) */}
+          <div className="space-y-2">
+            <div className="section-kicker tone-jade">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-jade)]" />
+              三階段演進與執行節奏（前 30 天 → 90 天 → 180 天）
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+              {topic.deepDossier.stagedRoadmap.map((st, idx) => (
+                <div
+                  key={st.stage}
+                  className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5 flex flex-col justify-between"
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between gap-2 text-[11px]">
+                      <span className="font-serif-editorial font-bold text-[12.5px] tone-brand">
+                        {st.stage}
+                      </span>
+                      <span className="font-mono px-1.5 py-0.5 rounded surface-card text-[10px] text-[var(--text-muted)]">
+                        {st.timeframe}
+                      </span>
+                    </div>
+                    <div className="text-xs font-bold text-[var(--text-main)]">
+                      {idx + 1}. {st.focus}
+                    </div>
+                    <p className="text-[12.5px] leading-[1.72] text-[var(--text-secondary)]">
+                      {st.concreteAction}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* C. Real-Life Scenario Contrasts (Common Trap vs Better Move) */}
+          <div className="space-y-2">
+            <div className="section-kicker tone-gold">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)]" />
+              生活場景對照（常見盲點 vs. 更高勝率做法）
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {topic.deepDossier.realLifeCases.map((rc, i) => (
+                <div
+                  key={i}
+                  className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2 text-[12.5px]"
+                >
+                  <div className="font-serif-editorial font-bold text-[13px] text-[var(--text-main)]">
+                    情境 {i + 1}：{rc.scene}
+                  </div>
+                  <div className="rounded-lg bg-[var(--bg-card)] px-3 py-2 border-l-2 border-[var(--accent-cinnabar)] space-y-0.5">
+                    <div className="text-[11px] font-bold tone-cinnabar">容易踩的慣性盲點</div>
+                    <p className="leading-[1.7] text-[var(--text-secondary)]">{rc.commonTrap}</p>
+                  </div>
+                  <div className="rounded-lg bg-[var(--bg-card)] px-3 py-2 border-l-2 border-[var(--accent-jade)] space-y-0.5">
+                    <div className="text-[11px] font-bold tone-jade">建議調整做法</div>
+                    <p className="leading-[1.7] text-[var(--text-main)]/92">{rc.betterMove}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* D. One-Minute Self-Check Compass */}
+          <div className="antique-frame rounded-xl px-4 py-3 text-[13px] leading-[1.8] text-[var(--text-main)]">
+            <strong className="tone-brand font-serif-editorial mr-1.5">▸ 一分鐘決策自檢：</strong>
+            「{topic.deepDossier.selfCheckQuestion}」
+          </div>
+        </div>
+      )}
+
       <div className="space-y-2.5 pt-3 border-t border-[var(--border-subtle)]">
         <div className="section-kicker tone-gold">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)]" />

@@ -788,6 +788,74 @@ export function MasterOverviewPanel({
             </strong>
             {syn.honestVerdict.decisiveConclusion.replace(/^最終總斷：/, "")}
           </div>
+
+          {syn.phaseDeepDossier && (
+            <div className="pt-4 border-t border-[var(--border-subtle)] space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="space-y-0.5">
+                  <div className="text-[11px] font-bold tracking-wider uppercase tone-brand">
+                    {data.meta.targetYear} 年度盤勢 × 喜用五行深度策論
+                  </div>
+                  <h4 className="font-serif-editorial text-base sm:text-lg font-bold text-[var(--text-main)]">
+                    {syn.phaseDeepDossier.phaseHeadline}
+                  </h4>
+                </div>
+                <span className="tag-neutral text-[11px] font-semibold">
+                  {syn.currentPhaseTag} × 喜用{syn.luckyElementsGuide.xiYong[0]}
+                </span>
+              </div>
+
+              <div className="surface-elevated rounded-xl px-4 py-3 border border-[var(--border-subtle)] text-[12.5px] leading-[1.78] text-[var(--text-secondary)]">
+                <strong className="text-[var(--text-main)] mr-1">盤勢推導依據：</strong>
+                {syn.phaseDeepDossier.derivationBasis}
+              </div>
+
+              <div className="editorial-prose text-[13.5px] leading-[1.88] space-y-2.5 text-[var(--text-main)]/93">
+                {syn.phaseDeepDossier.phaseEssay.map((para, idx) => (
+                  <p key={idx}>{para}</p>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                {syn.phaseDeepDossier.stagedAnnualMilestones.map((m, i) => (
+                  <div
+                    key={m.stage}
+                    className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span className="font-serif-editorial text-xs font-bold tone-brand">
+                        {m.stage}
+                      </span>
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded surface-card text-[var(--text-muted)]">
+                        {m.timeframe}
+                      </span>
+                    </div>
+                    <div className="text-xs font-bold text-[var(--text-main)]">
+                      {i + 1}. {m.objective}
+                    </div>
+                    <p className="text-[12px] leading-[1.7] text-[var(--text-secondary)]">
+                      {m.deliverable}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[12.5px]">
+                <div className="editorial-callout callout-cinnabar space-y-1">
+                  <div className="font-bold tone-cinnabar text-xs">此盤勢最易忽略的盲點</div>
+                  <p className="leading-[1.75] text-[var(--text-main)]/90">
+                    {syn.phaseDeepDossier.blindspotAlert}
+                  </p>
+                </div>
+                <div className="editorial-callout callout-gold space-y-1">
+                  <div className="font-bold tone-gold text-xs">年度決策羅盤自檢</div>
+                  <p className="leading-[1.75] text-[var(--text-main)]/92 font-medium">
+                    「{syn.phaseDeepDossier.annualSelfCheck}」
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
         </section>
       )}
 
