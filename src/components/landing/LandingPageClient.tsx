@@ -18,7 +18,8 @@ import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { getPathForTab, resolveTabFromLocation } from "@/lib/seoRoutes";
 import { STORAGE_KEYS } from "@/lib/storage";
 import { useIsStandalonePwa } from "@/lib/useIsStandalonePwa";
-import type { GoogleUserProfile } from "@/lib/auth/sessionCrypto";
+import { useAuthSession } from "@/lib/useAuthSession";
+import { AccountStatusPill } from "@/components/common/AccountStatusPill";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -206,7 +207,8 @@ export function LandingPageClient() {
   const [showMobileDock, setShowMobileDock] = useState(false);
   const [activeSection, setActiveSection] = useState<"top" | "guide" | "brand-story" | "modules" | "pricing">("top");
   const [showFullCharter, setShowFullCharter] = useState(false);
-  const [authUser, setAuthUser] = useState<GoogleUserProfile | null>(null);
+  const { session: authSession } = useAuthSession();
+  const authUser = authSession.user;
   const isStandalone = useIsStandalonePwa();
 
   // Live snapshot synced from QuickBirthChartBar to Hero preview card
@@ -239,18 +241,7 @@ export function LandingPageClient() {
       // ignore
     }
 
-    const ctrl = new AbortController();
-    fetch("/api/auth/session", { cache: "no-store", signal: ctrl.signal })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!ctrl.signal.aborted && data?.authenticated && data?.user) {
-          setAuthUser(data.user as GoogleUserProfile);
-        }
-      })
-      .catch(() => {
-        // silent fallback for offline / unconfigured auth
-      });
-    return () => ctrl.abort();
+    // Session hydration & bfcache/visibility re-validation handled by useAuthSession()
   }, [router]);
 
   useEffect(() => {
@@ -344,37 +335,13 @@ export function LandingPageClient() {
                 APP 首頁
               </Link>
             )}
-            {authUser ? (
-              <Link
-                href="/login?returnTo=/"
-                title={`${authUser.name} (${authUser.email}) · 管理帳號與雲端同步`}
-                aria-label={`已登入 ${authUser.name}，管理帳號與雲端同步`}
-                className="min-h-[36px] inline-flex items-center gap-1.5 pl-1.5 pr-3 py-1 rounded-full surface-card border border-[var(--accent-brand)]/45 hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] transition-colors"
-              >
-                {authUser.picture ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={authUser.picture}
-                    alt={authUser.name}
-                    referrerPolicy="no-referrer"
-                    className="w-6 h-6 rounded-full object-cover border border-[var(--border-strong)] shrink-0"
-                  />
-                ) : (
-                  <span className="w-6 h-6 rounded-full bg-[var(--accent-brand-bg)] tone-brand flex items-center justify-center shrink-0">
-                    <Cloud className="w-3.5 h-3.5" />
-                  </span>
-                )}
-                <span className="hidden sm:inline max-w-[92px] truncate">{authUser.name}</span>
-                <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[var(--accent-jade)] shrink-0" />
-              </Link>
-            ) : (
-              <Link
-                href="/login?returnTo=/overview"
-                className="min-h-[36px] inline-flex items-center px-3 py-1.5 rounded-full border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] transition-colors"
-              >
-                登入
-              </Link>
-            )}
+            <AccountStatusPill
+              loaded={authSession.loaded}
+              user={authUser}
+              accountHref="/login?returnTo=/"
+              loginHref="/login?returnTo=/overview"
+              variant="pill"
+            />
             <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
             <Link
               href="/overview"

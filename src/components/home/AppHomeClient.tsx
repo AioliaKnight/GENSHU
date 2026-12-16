@@ -37,7 +37,8 @@ import {
   type UnifiedDivinationLog,
 } from "@/lib/storage";
 import type { BirthFormState, SavedProfileItem } from "@/components/common/BirthProfileForm";
-import type { AuthSessionState } from "@/components/common/AccountCloudDialog";
+import { AccountStatusPill } from "@/components/common/AccountStatusPill";
+import { useAuthSession } from "@/lib/useAuthSession";
 
 const AccountCloudDialog = dynamic(
   () => import("@/components/common/AccountCloudDialog").then((m) => m.AccountCloudDialog),
@@ -208,12 +209,7 @@ export function AppHomeClient() {
   const [showAllLayers, setShowAllLayers] = useState(false);
 
   const [showCloudDialog, setShowCloudDialog] = useState(false);
-  const [authSession, setAuthSession] = useState<AuthSessionState>({
-    loaded: false,
-    configured: false,
-    authenticated: false,
-    user: null,
-  });
+  const { session: authSession, refresh: refreshAuthSession } = useAuthSession();
 
   const refreshLocalState = useCallback(async () => {
     try {
@@ -238,21 +234,7 @@ export function AppHomeClient() {
     }
   }, []);
 
-  const refreshAuthSession = useCallback(async () => {
-    try {
-      const res = await fetch("/api/auth/session", { cache: "no-store" });
-      if (!res.ok) return;
-      const data = await res.json();
-      setAuthSession({
-        loaded: true,
-        configured: Boolean(data.configured),
-        authenticated: Boolean(data.authenticated),
-        user: data.user || null,
-      });
-    } catch {
-      setAuthSession((prev) => ({ ...prev, loaded: true }));
-    }
-  }, []);
+  // Auth session & bfcache/visibility re-validation handled by useAuthSession()
 
   useEffect(() => {
     setTimeMeta(computeLiveShichenMeta());
@@ -387,36 +369,13 @@ export function AppHomeClient() {
                 </span>
               </motion.button>
 
-              {authSession.authenticated && authSession.user ? (
-                <Link
-                  href="/login"
-                  className="min-h-[38px] px-2 py-1 rounded-xl surface-card border border-[var(--accent-brand)]/40 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-main)] btn-tactile"
-                  title={authSession.user.name}
-                >
-                  {authSession.user.picture ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={authSession.user.picture}
-                      alt={authSession.user.name}
-                      referrerPolicy="no-referrer"
-                      className="w-5 h-5 rounded-full object-cover border border-[var(--border-strong)]"
-                    />
-                  ) : (
-                    <User className="w-3.5 h-3.5 tone-brand" />
-                  )}
-                  <span className="hidden sm:inline max-w-[76px] truncate">
-                    {authSession.user.name}
-                  </span>
-                </Link>
-              ) : (
-                <Link
-                  href="/login"
-                  className="min-h-[38px] px-3 py-1.5 rounded-xl surface-card border border-[var(--border-strong)] hover:border-[var(--accent-brand)] inline-flex items-center gap-1.5 text-xs font-bold text-[var(--text-main)] btn-tactile"
-                >
-                  <LogIn className="w-3.5 h-3.5 tone-brand" />
-                  <span>登入</span>
-                </Link>
-              )}
+              <AccountStatusPill
+                loaded={authSession.loaded}
+                user={authSession.user}
+                accountHref="/login?returnTo=/home"
+                loginHref="/login?returnTo=/home"
+                variant="studio"
+              />
 
               <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
             </div>
@@ -975,7 +934,7 @@ export function AppHomeClient() {
               { href: "/tarot", label: "塔羅", icon: Wand2, active: false },
               {
                 href: "/login",
-                label: authSession.authenticated ? "帳號" : "登入",
+                label: authSession.loaded && !authSession.authenticated ? "登入" : "帳號",
                 icon: User,
                 active: false,
               },

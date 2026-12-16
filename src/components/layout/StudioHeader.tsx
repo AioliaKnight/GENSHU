@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { BookMarked, Cloud, HelpCircle, Home, Search, Star } from "lucide-react";
 import type { GoogleUserProfile } from "@/lib/auth/sessionCrypto";
@@ -49,6 +49,10 @@ export function StudioHeader({
   onToggleTheme,
 }: StudioHeaderProps) {
   const isStandalone = useIsStandalonePwa();
+  const [avatarBroken, setAvatarBroken] = useState(false);
+  useEffect(() => {
+    setAvatarBroken(false);
+  }, [authUser?.picture]);
 
   return (
     <header className="header-gallery sticky top-0 z-30 pt-[env(safe-area-inset-top)] backdrop-blur-xl [transform:translate3d(0,0,0)] border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/90 select-none no-print">
@@ -168,16 +172,21 @@ export function StudioHeader({
               aria-label={authUser ? `Google 帳號：${authUser.name}（管理雲端備份）` : "Google 帳號登入與資料備份還原"}
               title={authUser ? `${authUser.name} (${authUser.email}) · 雲端備份與還原` : "Google 帳號登入與雲端／本機備份還原"}
             >
-              {authUser?.picture ? (
+              {authUser?.picture && !avatarBroken ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={authUser.picture}
                   alt={authUser.name}
                   referrerPolicy="no-referrer"
+                  onError={() => setAvatarBroken(true)}
                   className="w-5 h-5 rounded-full object-cover border border-[var(--border-strong)] shrink-0"
                 />
+              ) : authUser ? (
+                <span className="w-5 h-5 rounded-full bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/35 font-serif-editorial text-[10px] font-bold leading-none flex items-center justify-center shrink-0">
+                  {(authUser.name?.trim() || authUser.email?.trim() || "G").slice(0, 1).toUpperCase()}
+                </span>
               ) : (
-                <Cloud className={`w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0 ${authUser ? "tone-brand" : "text-[var(--text-secondary)]"}`} />
+                <Cloud className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0 text-[var(--text-secondary)]" />
               )}
               <span className="hidden md:inline max-w-[84px] truncate">
                 {authUser ? authUser.name : "帳號備份"}

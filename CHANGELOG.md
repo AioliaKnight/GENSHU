@@ -2,6 +2,13 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.51] - 2026-12-17
+
+### Fixed — Zero-Flash Google Account Session Sync & Unified Header Account Pill
+- **Shared Auth Session Hook (`src/lib/useAuthSession.ts`)**: Centralized client Google OAuth session checks (`GET /api/auth/session`, `cache: "no-store"`, `credentials: "same-origin"`) with a public-profile `sessionStorage` anti-flash hint, automatic `pageshow` (bfcache back-navigation) & `visibilitychange` revalidation, and instant `notifyAuthSessionChanged()` cross-component broadcasts on sign-in/sign-out.
+- **Unified Header Account Control (`src/components/common/AccountStatusPill.tsx`)**: Replaced disparate header login buttons across `LandingPageClient.tsx` and `AppHomeClient.tsx` with a single Song-edition account pill that renders a quiet neutral skeleton while checking session (never flashing a misleading `登入` button to signed-in users), displays Google avatar + display name + jade online dot once signed in, and gracefully falls back to a celadon initial monogram if the avatar URL fails to load.
+- **Cross-App Auth Synchronization (`StudioAppClient.tsx`, `StudioHeader.tsx`, `LoginScreenClient.tsx`, `AccountCloudDialog.tsx`)**: Wired all studio routes, login screen, and cloud backup dialog into the shared session hook & broadcast channel, added graceful avatar `onError` monogram fallbacks, and ensured `/home` bottom navigation never flashes `登入` while session status is resolving.
+
 ## [v11.50] - 2026-12-17
 
 ### Fixed & Polished — Song-Edition Seal System & Editorial Badge Consistency

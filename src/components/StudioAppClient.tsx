@@ -188,7 +188,7 @@ const AccountCloudDialog = dynamic(
   () => import("@/components/common/AccountCloudDialog").then((m) => m.AccountCloudDialog),
   { ssr: false }
 );
-import type { AuthSessionState } from "@/components/common/AccountCloudDialog";
+import { useAuthSession } from "@/lib/useAuthSession";
 import {
   BirthProfileForm,
   PROFILE_TAG_PILL,
@@ -274,28 +274,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
   const [showGlossary, setShowGlossary] = useState(false);
   const [showPricing, setShowPricing] = useState(false);
   const [showCloudAccount, setShowCloudAccount] = useState(false);
-  const [authSession, setAuthSession] = useState<AuthSessionState>({
-    loaded: false,
-    configured: false,
-    authenticated: false,
-    user: null,
-  });
-
-  const refreshAuthSession = useCallback(async () => {
-    try {
-      const res = await fetch("/api/auth/session", { cache: "no-store" });
-      if (!res.ok) return;
-      const data = await res.json();
-      setAuthSession({
-        loaded: true,
-        configured: Boolean(data.configured),
-        authenticated: Boolean(data.authenticated),
-        user: data.user || null,
-      });
-    } catch {
-      setAuthSession((prev) => ({ ...prev, loaded: true }));
-    }
-  }, []);
+  const { session: authSession, refresh: refreshAuthSession } = useAuthSession();
   const [pendingLiuyaoCast, setPendingLiuyaoCast] = useState<{
     coinSums: (6 | 7 | 8 | 9)[];
     question?: string;

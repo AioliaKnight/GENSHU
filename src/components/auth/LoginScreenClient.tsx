@@ -24,6 +24,7 @@ import {
   writeStorage,
 } from "@/lib/storage";
 import { useIsStandalonePwa } from "@/lib/useIsStandalonePwa";
+import { notifyAuthSessionChanged } from "@/lib/useAuthSession";
 import type { GoogleUserProfile } from "@/lib/auth/sessionCrypto";
 import type { CloudBackupFileMeta } from "@/lib/auth/googleDriveVault";
 
@@ -162,6 +163,7 @@ export function LoginScreenClient() {
   const [user, setUser] = useState<GoogleUserProfile | null>(null);
   const [cloudMeta, setCloudMeta] = useState<CloudBackupFileMeta | null>(null);
   const [busy, setBusy] = useState<null | "backup" | "restore" | "logout">(null);
+  const [avatarBroken, setAvatarBroken] = useState(false);
   const importInputRef = useRef<HTMLInputElement | null>(null);
 
   const loadSessionAndCloud = useCallback(async () => {
@@ -175,6 +177,8 @@ export function LoginScreenClient() {
       setConfigured(Boolean(data.configured));
       const authedUser: GoogleUserProfile | null = data.authenticated ? data.user || null : null;
       setUser(authedUser);
+      setAvatarBroken(false);
+      notifyAuthSessionChanged(authedUser);
       setSessionLoaded(true);
 
       if (authedUser) {
@@ -297,9 +301,10 @@ export function LoginScreenClient() {
   const handleLogout = async () => {
     setBusy("logout");
     try {
-      await fetch("/api/auth/logout", { method: "POST" });
+      await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
       setUser(null);
       setCloudMeta(null);
+      notifyAuthSessionChanged(null);
       toast.success("已登出");
     } catch {
       toast.error("登出失敗");
@@ -387,12 +392,13 @@ export function LoginScreenClient() {
                   {/* Compact Signed-In Identity Pill */}
                   <div className="rounded-2xl surface-card border border-[var(--border-subtle)] px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-left">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      {user.picture ? (
+                      {user.picture && !avatarBroken ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
                           src={user.picture}
                           alt={user.name}
                           referrerPolicy="no-referrer"
+                          onError={() => setAvatarBroken(true)}
                           className="w-9 h-9 rounded-full border border-[var(--border-strong)] object-cover shrink-0"
                         />
                       ) : (

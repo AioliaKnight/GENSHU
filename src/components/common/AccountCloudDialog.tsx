@@ -20,6 +20,7 @@ import {
   Upload,
 } from "lucide-react";
 import { AppDialog } from "@/components/common/AppDialog";
+import { notifyAuthSessionChanged } from "@/lib/useAuthSession";
 import {
   exportDivinationJournalMarkdown,
   exportMingliVault,
@@ -151,8 +152,9 @@ export function AccountCloudDialog({
   const handleLogout = async () => {
     setBusyAction("logout");
     try {
-      await fetch("/api/auth/logout", { method: "POST" });
+      await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
       setCloudMeta(null);
+      notifyAuthSessionChanged(null);
       await onRefreshSession();
       toast.success("已安全登出 Google 帳號（本機檔案皆完整保留）");
     } catch {
