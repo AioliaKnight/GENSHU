@@ -648,7 +648,7 @@ export function MobileBottomNav({
                   >
                     <span className="inline-flex items-center gap-2">
                       <LayoutGrid className="w-3.5 h-3.5 tone-gold" />
-                      瀏覽全站六層十九卷完整索引
+                      瀏覽全站六層二十卷完整索引
                     </span>
                     <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                   </button>

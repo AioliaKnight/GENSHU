@@ -148,7 +148,7 @@ export function ArchivalBreadcrumb({
               className="absolute left-0 top-full mt-1.5 w-[272px] sm:w-[300px] rounded-xl bg-[var(--bg-card)] border border-[var(--border-strong)] p-1.5 space-y-0.5 z-40 animate-modal-fade"
             >
               <div className="px-2.5 py-1 text-[10.5px] font-mono tracking-[0.12em] text-[var(--text-muted)] uppercase">
-                六層十九卷・快速跨層切換
+                六層二十卷・快速跨層切換
               </div>
               {NAV_GROUPS.map((grp) => {
                 const isCurrentGroup = grp.id === activeGroup.id;

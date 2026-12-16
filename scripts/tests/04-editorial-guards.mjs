@@ -633,6 +633,22 @@ export async function run(ctx) {
     assert.ok(fs.existsSync(path.join(process.cwd(), "src/app/llms.txt/route.ts")), "src/app/llms.txt/route.ts must exist for AI search discovery");
     assert.equal(fs.existsSync(path.join(process.cwd(), "public/llms.txt")), false, "public/llms.txt must not collide with dynamic src/app/llms.txt/route.ts");
     const nextCfgSrc = fs.readFileSync(path.join(process.cwd(), "next.config.ts"), "utf8");
+    // 5b. Zero Meaningless Developer Codes / Raw Enum Leaks in Consumer UI Guard (v11.24)
+    const forbiddenUiCodes = ["SIG-BZ", "SIG-ZW", "SIG-AS", "SIG-HD", "MID_CALIBRATE", "HIGH_LEVERAGE", "LOW_GUARD", "PRACTITIONER SIGNAL VIEW", "Pro Telemetry", "RULE: {active.id}", "六層十九卷"];
+    for (const uiFile of [
+      "src/components/panels/PersonalDossierPanel.tsx",
+      "src/components/common/ProSignalTelemetryDeck.tsx",
+      "src/components/common/SchoolConflictArbitrationChamber.tsx",
+      "src/components/panels/MasterOverviewPanel.tsx",
+      "src/components/StudioAppClient.tsx",
+      "src/components/layout/ArchivalBreadcrumb.tsx",
+      "src/components/layout/MobileBottomNav.tsx",
+    ]) {
+      const uiSrc = fs.readFileSync(path.join(process.cwd(), uiFile), "utf8");
+      for (const bad of forbiddenUiCodes) {
+        assert.equal(uiSrc.includes(bad), false, `${uiFile} must not render meaningless developer code or stale copy: ${bad}`);
+      }
+    }
     assert.ok(nextCfgSrc.includes("Content-Security-Policy") && nextCfgSrc.includes("'wasm-unsafe-eval'") && nextCfgSrc.includes("frame-ancestors 'none'"), "next.config.ts must enforce CSP with MediaPipe wasm-unsafe-eval and frame-ancestors 'none'");
     const mcpSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/mcp/manifest.ts"), "utf8");
     assert.ok(

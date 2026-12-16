@@ -847,7 +847,7 @@ export function MasterOverviewPanel({
           <div className="space-y-4">
             <ProSignalTelemetryDeck
               data={data}
-              title={isProFocus ? "專業工作者訊號總控台（精準核帳模式）" : "專業訊號核帳總表（Pro Telemetry）"}
+              title={isProFocus ? "專業工作者訊號總控台（精準核帳模式）" : "專業核帳總表"}
             />
       {/* 1.5 Progressive Drawer: Ten-System Panorama Matrix & Classical Books Synthesis */}
       <ProgressiveDrawer

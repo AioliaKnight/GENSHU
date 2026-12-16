@@ -11,12 +11,12 @@ import { Activity, AlertTriangle, Crosshair, Radio, ShieldCheck } from "lucide-r
  * GENSHU · 玄樞 — 專業工作者訊號核帳面板（Pro Signal Telemetry Deck, v11.4）
  *
  * 專為命理師、諮詢師與進階研究者設計：
- * 主視野呈現四脈核心訊號卡（SIG-BZ / SIG-ZW / SIG-AS / SIG-HD），
+ * 主視野呈現四脈核心核帳卡（八字／紫微／星盤／人類圖），
  * 並將流年觸發佇列與六大維度 Δ/σ 核帳表收斂於可展開抽屜中（切換至「專業訊號」模式時自動展開）。
  */
 export function ProSignalTelemetryDeck({
   data,
-  title = "專業訊號核帳總表（Pro Telemetry）",
+  title = "專業核帳總表",
 }: {
   data: UnifiedAnalysisResponse;
   title?: string;
@@ -47,7 +47,6 @@ export function ProSignalTelemetryDeck({
 
   const signalCards = [
     {
-      code: "SIG-BZ",
       label: "子平八字訊號",
       primary: `${bazi.pillars.map((p) => p.ganZhi).join(" ")}`,
       metrics: [
@@ -60,7 +59,6 @@ export function ProSignalTelemetryDeck({
       ],
     },
     {
-      code: "SIG-ZW",
       label: "紫微斗數訊號",
       primary: `${ziwei.fiveElementsClass} · 命宮 ${mingStars}`,
       metrics: [
@@ -71,7 +69,6 @@ export function ProSignalTelemetryDeck({
       ],
     },
     {
-      code: "SIG-AS",
       label: "西洋星盤與週期訊號",
       primary: `太陽${natalChart.sunSign} · 月亮${natalChart.moonSign} · 上升${natalChart.ascendantSign}`,
       metrics: [
@@ -86,7 +83,6 @@ export function ProSignalTelemetryDeck({
       ],
     },
     {
-      code: "SIG-HD",
       label: "人類圖與跨脈張力訊號",
       primary: `${humanDesign.type} ${humanDesign.profile} · ${humanDesign.definition}`,
       metrics: [
@@ -94,7 +90,7 @@ export function ProSignalTelemetryDeck({
         `策略：${humanDesign.strategy} ｜ 非我警訊：${humanDesign.notSelf}`,
         `東西共振：${crossVerification.overallResonanceScore}%（東均 ${crossVerification.eastAvgScore ?? "--"} vs 西均 ${crossVerification.westAvgScore ?? "--"}）`,
         conflict
-          ? `派系張力指數：${conflict.overallTensionIndex}/100（首要：${conflict.conflicts[0]?.id || "NONE"}）`
+          ? `派系張力指數：${conflict.overallTensionIndex}/100（首要：${conflict.conflicts[0]?.title || "平穩無衝突"}）`
           : "派系張力：平穩同頻",
       ],
     },
@@ -110,9 +106,6 @@ export function ProSignalTelemetryDeck({
           <h3 className="font-serif-editorial text-sm sm:text-base font-bold text-[var(--text-main)]">
             {title}
           </h3>
-          <span className="font-mono text-[10.5px] px-2 py-0.5 rounded pill-indigo font-bold">
-            PRACTITIONER SIGNAL VIEW
-          </span>
         </div>
         <div className="flex items-center gap-2 text-[11px] font-mono text-[var(--text-muted)]">
           <span>流年 {data.meta.targetYear} {ap?.ganZhi || ""}</span>
@@ -125,16 +118,13 @@ export function ProSignalTelemetryDeck({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {signalCards.map((card) => (
           <div
-            key={card.code}
+            key={card.label}
             className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-[var(--text-main)] flex items-center gap-1.5">
                 <Crosshair className="w-3.5 h-3.5 tone-brand shrink-0" />
                 {card.label}
-              </span>
-              <span className="font-mono text-[10px] px-1.5 py-0.5 rounded surface-card text-[var(--text-muted)]">
-                {card.code}
               </span>
             </div>
             <div className="font-mono text-xs font-bold tone-brand bg-[var(--bg-card)] rounded-lg px-2.5 py-1.5 border border-[var(--border-subtle)]">
@@ -209,7 +199,7 @@ export function ProSignalTelemetryDeck({
                       {c.title}
                     </span>
                     <span className="font-mono font-bold tone-cinnabar shrink-0">
-                      S={c.severity}
+                      張力 {c.severity}
                     </span>
                   </div>
                 ))}

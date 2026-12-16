@@ -869,26 +869,15 @@ function TopicReadingCard({
         </span>
       </div>
 
-      {/* TOPIC PRO SIGNAL STRIP (v11.2) */}
-      {showProSignals && (
-        <div className="surface-elevated rounded-xl px-3.5 py-2.5 border border-[var(--accent-indigo)]/30 flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
-          <div className="flex items-center gap-2 flex-wrap font-mono">
-            <span className="px-1.5 py-0.5 rounded pill-indigo font-bold text-[10px]">
-              SIG-{topic.key.toUpperCase()}
+      {/* Classical & Astronomical Basis Citations */}
+      {showProSignals && topic.citations.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span className="text-[var(--text-muted)] font-medium mr-0.5">原典依據</span>
+          {topic.citations.slice(0, 3).map((c) => (
+            <span key={c} className="px-2 py-0.5 rounded surface-elevated border border-[var(--border-subtle)] text-[10.5px] text-[var(--text-secondary)]">
+              {c}
             </span>
-            <span className="font-bold text-[var(--text-main)]">
-              評分 {topic.score}/100（{topic.score >= 78 ? "HIGH_LEVERAGE" : topic.score >= 63 ? "MID_CALIBRATE" : "LOW_GUARD"}）
-            </span>
-            <span className="text-[var(--text-muted)]">·</span>
-            <span className="text-[var(--text-secondary)]">{topic.archetypeBadge}</span>
-          </div>
-          <div className="flex flex-wrap gap-1">
-            {topic.citations.slice(0, 3).map((c) => (
-              <span key={c} className="px-2 py-0.5 rounded surface-card border border-[var(--border-subtle)] text-[10.5px] font-mono text-[var(--text-muted)]">
-                {c}
-              </span>
-            ))}
-          </div>
+          ))}
         </div>
       )}
 

@@ -3,6 +3,11 @@
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
 ## [v11.24] - 2026-12-16
+### Cleaned & Improved (Purge Meaningless Developer Codes, Raw Enums & Stale Navigation Copy Across Consumer UI)
+- **移除人生專論無意義訊號代碼與重複標籤（`PersonalDossierPanel.tsx`）**：刪除 `SIG-PERSONALITY` 等 `SIG-*` 工程代碼、原始大寫枚舉（`HIGH_LEVERAGE`／`MID_CALIBRATE`／`LOW_GUARD`）及與頁首重複的分數與原型標籤，精簡保留清晰的「原典依據」條列。
+- **淨化專業核帳與派系仲裁介面（`ProSignalTelemetryDeck.tsx`, `SchoolConflictArbitrationChamber.tsx`, `MasterOverviewPanel.tsx`）**：移除 `SIG-BZ`／`SIG-ZW`／`SIG-AS`／`SIG-HD`、`PRACTITIONER SIGNAL VIEW`、`（Pro Telemetry）`、`RULE: {active.id}` 與 `NONE` 等內部代碼，將 `S={severity}` 改為直白「張力 {severity}」並以具名標題取代原始規則 ID。
+- **同步側欄與導覽卷數並新增 CI 回歸守衛（`StudioAppClient.tsx`, `ArchivalBreadcrumb.tsx`, `MobileBottomNav.tsx`, `04-editorial-guards.mjs`）**：將三處殘留「六層十九卷」同步修正為「六層二十卷」，並於 Test #70 加入自動化防復發守衛禁止工程代碼外洩至使用者介面。
+
 ### Fixed (Playwright E2E CI Clean Process-Group Shutdown)
 - **修復 CI Playwright 54/54 全過後因孤兒 `next-server` 行程卡死的掛起問題（`scripts/smoke-e2e.mjs`、`.github/workflows/ci.yml`）**：改由 `process.execPath` 直接啟動 `node_modules/next/dist/bin/next` 並啟用獨立 POSIX Process Group（`detached: true`），關閉時透過 `process.kill(-proc.pid, ...)` 連同孫行程 `next-server` 完整回收、釋放管線並於通過後明確呼叫 `process.exit(0)`；同步於 CI 工作流加入 `timeout-minutes: 15` 防止無限等待。
 

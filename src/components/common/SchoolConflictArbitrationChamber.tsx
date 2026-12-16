@@ -118,11 +118,6 @@ export function SchoolConflictArbitrationChamber({
             </h4>
           </div>
           <div className="flex items-center gap-1.5 flex-wrap">
-            {showProSignals && (
-              <span className="text-[10.5px] font-mono px-2 py-0.5 rounded surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)]">
-                RULE: {active.id}
-              </span>
-            )}
             <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full pill-cinnabar">
               {active.severityLabel}（{active.severity}/100）
             </span>

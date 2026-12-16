@@ -904,7 +904,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                     全站卷目
                   </span>
                   <span className="text-[10.5px] font-serif-editorial tracking-[0.12em] text-[var(--text-muted)]">
-                    六層十九卷
+                    六層二十卷
                   </span>
                 </div>
                 {NAV_GROUPS.map((grp, gIdx) => {
