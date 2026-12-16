@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   BookMarked,
+  Cloud,
   Command,
   CornerDownLeft,
   HelpCircle,
@@ -30,6 +31,7 @@ interface CommandPaletteProps {
   onOpenGlossary: () => void;
   onOpenBirthStudio: () => void;
   onOpenOnboarding: () => void;
+  onOpenCloudAccount?: () => void;
 }
 
 const TAB_SEARCH_ALIASES: Partial<Record<TabKey, string>> = {
@@ -86,6 +88,7 @@ export function CommandPalette({
   onOpenGlossary,
   onOpenBirthStudio,
   onOpenOnboarding,
+  onOpenCloudAccount,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -139,6 +142,23 @@ export function CommandPalette({
           onOpenGlossary();
         },
       },
+      ...(onOpenCloudAccount
+        ? [
+            {
+              id: "action:cloud-account",
+              group: "快捷指令・工作台操作",
+              label: "Google 帳號登入與資料備份還原中心",
+              desc: "使用個人 Google Drive 隱藏空間備份與還原命盤，或匯出離線備份檔",
+              keywords: "google 帳號 登入 雲端 備份 還原 匯出 匯入 account cloud backup restore".toLowerCase(),
+              badge: "雲端 / 本機",
+              icon: Cloud,
+              onSelect: () => {
+                onClose();
+                onOpenCloudAccount();
+              },
+            },
+          ]
+        : []),
       {
         id: "action:birth",
         group: "快捷指令・工作台操作",

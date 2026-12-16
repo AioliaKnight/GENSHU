@@ -61,6 +61,7 @@ export function BirthProfileForm({
   onTogglePinProfile,
   onClearMemory,
   onVaultImported,
+  onOpenCloudAccount,
   hasSavedMemory,
   loading,
   initialTab = "create",
@@ -80,6 +81,7 @@ export function BirthProfileForm({
   onTogglePinProfile?: (id: string) => void;
   onClearMemory?: () => void;
   onVaultImported?: () => void;
+  onOpenCloudAccount?: () => void;
   hasSavedMemory?: boolean;
   loading: boolean;
   initialTab?: BirthStudioTab;
@@ -833,6 +835,7 @@ export function BirthProfileForm({
           hasSavedMemory={hasSavedMemory}
           onClearMemory={onClearMemory}
           onVaultImported={onVaultImported}
+          onOpenCloudAccount={onOpenCloudAccount}
           onResetToCreateTab={() => setStudioTab("create")}
         />
       )}

@@ -70,6 +70,14 @@ export const DATA_SAFETY_MATRIX: DataSafetyRow[] = [
     sharedOrSold: "僅透過系統推播通道傳送，絕不用於行銷廣告",
   },
   {
+    category: "選用 Google 帳號登入與個人雲端備份",
+    examples: "Google 基本識別資料（姓名、Email、頭像）與加密儲存於您個人 Google Drive 隱藏應用程式空間（appDataFolder）之命盤備份檔",
+    purpose: "僅在您主動點擊「使用 Google 帳號登入」時啟用，用於跨裝置備份與還原命造檔案、占卜日誌與活盤紀錄",
+    storageAndRetention: "OAuth 授權憑證僅以 AES-256-GCM 加密保存於 HttpOnly Cookie；備份檔直接儲存於您個人的 Google Drive 專屬隱藏空間（絕不讀取其他雲端檔案），GENSHU 伺服器不建立也不留存任何命盤資料庫",
+    linkedToIdentity: "僅於您主動連結 Google 帳號時綁定",
+    sharedOrSold: "絕不共享、絕不出售、絕不用於廣告追蹤",
+  },
+  {
     category: "訂閱權益與交易憑證",
     examples: "訂閱方案等級（Free / Pro / Master）、續訂狀態與平台匿名交易識別碼",
     purpose: "驗證付費功能開通狀態、提供跨裝置回復購買與客服查核",
@@ -142,8 +150,8 @@ export const DATA_DELETION_STEPS = [
   },
   {
     step: "03",
-    title: "雲端客服紀錄或未來帳號資料刪除申請（7 個工作日內）",
-    detail: `目前版本無須建立帳號即可使用，我們亦不在伺服器儲存您的生辰資料。若您曾來信客服、訂閱聯繫或於未來版本啟用雲端帳號同步，請寄信至 ${LEGAL_META.privacyEmail}（主旨註明「申請刪除個人資料」），我們將於核對身分後 ${LEGAL_META.deletionResponseSla} 完成刪除並回信確認（依法須留存之帳務憑證除外）。`,
+    title: "Google 雲端備份與帳號連結自助刪除（立即生效）",
+    detail: `若您曾連結 Google 帳號並上傳備份，隨時可於工作台「帳號備份 → 刪除雲端備份並登出帳號」或本頁下方工具立即永久刪除 Google Drive 專屬空間內的備份檔並撤銷授權；如需查詢或協助刪除客服信件紀錄，請寄信至 ${LEGAL_META.privacyEmail}（我們將於 ${LEGAL_META.deletionResponseSla} 完成刪除並回信確認）。`,
   },
 ] as const;
 
@@ -173,7 +181,7 @@ export const SUPPORT_FAQS = [
   },
   {
     q: "換新手機或重裝後，如何找回原本的命盤檔案與會員權益？",
-    a: "會員訂閱權益可於 App 內點擊「回復購買」並使用原訂購 Apple ID／Google 帳號自動恢復。本機命造檔案則建議於更換裝置前，至「典籍百科 → 資料庫管理」匯出 JSON 備份檔，再於新裝置一鍵匯入即可完整還原。",
+    a: "會員訂閱權益可於 App 內點擊「回復購買」並使用原訂購 Apple ID／Google 帳號自動恢復。命盤檔案與占卜日誌則提供兩種方式：一、於工作台右上角「帳號備份」登入 Google 帳號，一鍵備份至您個人的 Google Drive 專屬隱藏空間並在換機後還原；二、免登入直接下載 `.json` 離線備份檔，於新裝置匯入即可完整還原。",
   },
   {
     q: "我不知道自己的精確出生時辰，結果會不準嗎？",

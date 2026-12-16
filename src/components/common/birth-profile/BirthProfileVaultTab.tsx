@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { Download, FileText, ShieldCheck, Upload } from "lucide-react";
+import { Cloud, Download, FileText, ShieldCheck, Upload } from "lucide-react";
 import {
   exportDivinationJournalMarkdown,
   exportMingliVault,
@@ -15,11 +15,13 @@ export function BirthProfileVaultTab({
   hasSavedMemory,
   onClearMemory,
   onVaultImported,
+  onOpenCloudAccount,
   onResetToCreateTab,
 }: {
   hasSavedMemory?: boolean;
   onClearMemory?: () => void;
   onVaultImported?: () => void;
+  onOpenCloudAccount?: () => void;
   onResetToCreateTab: () => void;
 }) {
   const [confirmClearAll, setConfirmClearAll] = useState(false);
@@ -101,6 +103,29 @@ export function BirthProfileVaultTab({
           </div>
         )}
       </div>
+
+      {/* Optional Google Cloud Sync Entry */}
+      {onOpenCloudAccount && (
+        <div className="rounded-xl surface-elevated border border-[var(--accent-brand)]/35 p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="space-y-0.5 min-w-0">
+            <div className="font-bold text-xs text-[var(--text-main)] flex items-center gap-1.5">
+              <Cloud className="w-4 h-4 tone-brand shrink-0" />
+              <span>Google 帳號雲端備份與跨裝置還原（選用）</span>
+            </div>
+            <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed">
+              登入 Google 帳號將所有命盤、占卜與活盤備份至個人 Google Drive 隱藏空間，換裝置隨時一鍵還原。
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onOpenCloudAccount}
+            className="min-h-[36px] px-3.5 py-1.5 rounded-xl btn-imperial text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0 btn-tactile"
+          >
+            <Cloud className="w-3.5 h-3.5" />
+            <span>開啟雲端備份中心</span>
+          </button>
+        </div>
+      )}
 
       {/* Transfer & Export Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">

@@ -1,0 +1,176 @@
+import { fnv1a32 } from "@/lib/utils/mathCore";
+
+/**
+ * Shared Pure Vault Snapshot Schema & Integrity Validator (Zero DOM imports)
+ * Used identically by client (`src/lib/storage.ts`) and server (`/api/cloud/backup`).
+ */
+
+export const STORAGE_KEYS = {
+  LAST_FORM: "mingli_last_form_v1",
+  SAVED_PROFILES: "mingli_saved_profiles_v2",
+  TIER: "mingli_demo_tier_v1",
+  THEME: "mingli_theme_v1",
+  ACTIVE_TAB: "mingli_active_tab_v1",
+  WORKSPACE_MODE: "mingli_workspace_mode_v1",
+  PRACTITIONER_SIG: "mingli_practitioner_sig_v1",
+  CLIENT_NOTES: "mingli_client_notes_v1",
+  ONBOARDING_STATE: "mingli_onboarding_state_v1",
+  COMPAT_PARTNER: "mingli_compat_partner_v1",
+  LIUYAO_HISTORY: "mingli_liuyao_history_v1",
+  TAROT_HISTORY: "mingli_tarot_history_v1",
+  RUNES_HISTORY: "mingli_runes_history_v1",
+} as const;
+
+export type StorageKeyValue = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];
+
+export const VAULT_EXTENDED_STATIC_KEYS = [
+  "mingli_naming_candidates_v1",
+  "mingli_iching_moving_records_v1",
+  "mingli_meihua_history_v1",
+  "genshu_reading_lens_v1",
+  "genshu_daily_ema_entries_v1",
+  "genshu_frozen_forecast_ledger_v1",
+  "genshu_lifeline_overlay_v1",
+  "genshu_living_chart_pwa_reminder_v1",
+  "genshu_nscm_v8_bandit_v1",
+  "genshu_facial_scan_latest_v1",
+] as const;
+
+const CORE_KEY_SET = new Set<string>(Object.values(STORAGE_KEYS));
+const EXTENDED_KEY_SET = new Set<string>(VAULT_EXTENDED_STATIC_KEYS);
+
+export function isAllowedCoreVaultKey(key: string): key is StorageKeyValue {
+  return CORE_KEY_SET.has(key);
+}
+
+export function isAllowedExtendedVaultKey(key: string): boolean {
+  if (EXTENDED_KEY_SET.has(key)) return true;
+  if (key.length > 96) return false;
+  return key.startsWith("genshu_living_chart_") || key.startsWith("genshu_daily_ema_");
+}
+
+export interface MingliVaultSnapshot {
+  schema: "mingli-studio-vault-v2" | "mingli-studio-vault-v3";
+  schemaVersion?: number;
+  exportedAt: string;
+  checksum?: string;
+  entries: Partial<Record<StorageKeyValue, unknown>>;
+  /** Optional extended module records (Living Chart, Naming candidates, I-Ching/Meihua logs, Lens) */
+  extendedEntries?: Record<string, unknown>;
+}
+
+export function computeVaultChecksumHex(str: string): string {
+  return fnv1a32(str).toString(16).padStart(8, "0").toUpperCase();
+}
+
+export function computeSnapshotChecksum(
+  entries: Partial<Record<StorageKeyValue, unknown>>,
+  extendedEntries?: Record<string, unknown>
+): string {
+  const hasExtended = Boolean(extendedEntries && Object.keys(extendedEntries).length > 0);
+  if (!hasExtended) {
+    return computeVaultChecksumHex(JSON.stringify(entries));
+  }
+  return computeVaultChecksumHex(JSON.stringify({ entries, extendedEntries }));
+}
+
+export type VaultSnapshotValidationResult =
+  | {
+      ok: true;
+      snapshot: MingliVaultSnapshot;
+      checksum: string;
+      profilesCount: number;
+      recordsCount: number;
+      totalKeys: number;
+    }
+  | { ok: false; error: string };
+
+export function validateVaultSnapshotPayload(raw: unknown): VaultSnapshotValidationResult {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return { ok: false, error: "備份資料格式無效（必須為 JSON 物件）" };
+  }
+
+  const parsed = raw as Partial<MingliVaultSnapshot>;
+  const validSchema =
+    parsed.schema === "mingli-studio-vault-v3" || parsed.schema === "mingli-studio-vault-v2";
+  if (!validSchema || !parsed.entries || typeof parsed.entries !== "object" || Array.isArray(parsed.entries)) {
+    return {
+      ok: false,
+      error: "備份檔格式不符（僅接受 mingli-studio-vault-v2 或 v3 匯出檔）",
+    };
+  }
+
+  if (
+    parsed.extendedEntries !== undefined &&
+    (typeof parsed.extendedEntries !== "object" || parsed.extendedEntries === null || Array.isArray(parsed.extendedEntries))
+  ) {
+    return { ok: false, error: "備份檔擴充欄位格式不正確" };
+  }
+
+  const expectedChecksum = computeSnapshotChecksum(parsed.entries, parsed.extendedEntries);
+  if (parsed.schema === "mingli-studio-vault-v3" && parsed.checksum) {
+    const legacyChecksum = computeVaultChecksumHex(JSON.stringify(parsed.entries));
+    if (parsed.checksum !== expectedChecksum && parsed.checksum !== legacyChecksum) {
+      return {
+        ok: false,
+        error: "備份檔完整性校驗碼（Checksum）不符，檔案可能已被修改或損毀",
+      };
+    }
+  }
+
+  // Filter strictly to allowlisted keys for defense-in-depth
+  const cleanEntries: Partial<Record<StorageKeyValue, unknown>> = {};
+  let totalKeys = 0;
+  for (const [k, v] of Object.entries(parsed.entries)) {
+    if (isAllowedCoreVaultKey(k) && v !== undefined) {
+      cleanEntries[k] = v;
+      totalKeys += 1;
+    }
+  }
+
+  const cleanExtended: Record<string, unknown> = {};
+  if (parsed.extendedEntries) {
+    for (const [k, v] of Object.entries(parsed.extendedEntries)) {
+      if (isAllowedExtendedVaultKey(k) && v !== undefined) {
+        cleanExtended[k] = v;
+        totalKeys += 1;
+      }
+    }
+  }
+
+  const countArray = (v: unknown) => (Array.isArray(v) ? v.length : 0);
+  const profilesCount = countArray(cleanEntries[STORAGE_KEYS.SAVED_PROFILES]);
+  const recordsCount =
+    countArray(cleanEntries[STORAGE_KEYS.TAROT_HISTORY]) +
+    countArray(cleanEntries[STORAGE_KEYS.RUNES_HISTORY]) +
+    countArray(cleanEntries[STORAGE_KEYS.LIUYAO_HISTORY]) +
+    countArray(cleanExtended["mingli_iching_moving_records_v1"]) +
+    countArray(cleanExtended["mingli_meihua_history_v1"]) +
+    countArray(cleanExtended["genshu_daily_ema_entries_v1"]);
+
+  const exportedAt =
+    typeof parsed.exportedAt === "string" && parsed.exportedAt.length >= 10
+      ? parsed.exportedAt
+      : new Date().toISOString();
+
+  const finalChecksum = computeSnapshotChecksum(
+    cleanEntries,
+    Object.keys(cleanExtended).length > 0 ? cleanExtended : undefined
+  );
+
+  return {
+    ok: true,
+    snapshot: {
+      schema: "mingli-studio-vault-v3",
+      schemaVersion: 3,
+      exportedAt,
+      checksum: finalChecksum,
+      entries: cleanEntries,
+      ...(Object.keys(cleanExtended).length > 0 ? { extendedEntries: cleanExtended } : {}),
+    },
+    checksum: finalChecksum,
+    profilesCount,
+    recordsCount,
+    totalKeys,
+  };
+}

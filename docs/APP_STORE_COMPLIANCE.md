@@ -30,7 +30,8 @@
 | **3.1.2 Subscriptions** | 購買前與條款頁須清楚標示實際計費總額與週期、折扣準確度、自動續訂（到期前 24 小時扣款）、取消路徑、回復購買與隱私／條款連結 | `PricingModal.tsx`、`PaywallGate.tsx`、`LandingPageClient.tsx` 定價區與 `/terms#subscriptions` 全數顯眼標示年／月實付總額並對齊 `SUBSCRIPTION_COMPLIANCE_SUMMARY` |
 | **4.2 Minimum Functionality** | 不可為單純套殼網頁；具備離線確定性推演、原生觸控體驗與獨立價值 | 65 座離線原典庫、零網路確定性排盤、Capacitor 原生推播／偏好儲存整合 |
 | **4.3 & 免責聲明** | 命理／占卜類 App 須誠實標示娛樂／自我覺察性質，不得宣稱醫療、心理治療或金融保證 | `/terms`、`CommercialInfoModal` 與全站頁尾明載反宿命論與非醫療／非投資免責聲明（Test #23 守衛） |
-| **5.1.1(i)-(v) Privacy & Deletion** | 明確揭露資料蒐集與用途；提供 App 內與公開網頁之資料／帳號刪除機制 | `/privacy` 完整呈現資料明細表；`/privacy#data-deletion` 與 `/support#data-deletion` 內建 `LocalDataEraserCard`（兩段確認立即清空 `mingli_*`、`genshu_*` 與 IndexedDB）＋ `privacy@genshu.app` 7 工作日刪除 SLA |
+| **4.8 Login Services（iOS 原生上架提醒）** | 若 iOS 原生二進位版本啟用第三方登入（如 Google Sign-In），須同步提供「Sign in with Apple」作為同等選項 | 網頁／PWA 版已實作選用 Google OAuth 2.0 + PKCE；打包 iOS 原生 App 送審時，若保留 Google 登入須一併啟用 Sign in with Apple（或於純離線模式免登入使用） |
+| **5.1.1(i)-(v) Privacy & Deletion** | 明確揭露資料蒐集與用途；提供 App 內與公開網頁之資料／帳號刪除機制 | `/privacy` 完整呈現資料明細表（含選用 Google Drive `appDataFolder` 說明）；工作台 `AccountCloudDialog` 及 `/privacy#data-deletion`、`/support#data-deletion` 內建兩段確認一鍵清除本機資料與永久刪除 Google 雲端備份＋撤銷授權（`DELETE /api/cloud/backup?disconnect=1`）＋ `privacy@genshu.app` 7 工作日刪除 SLA |
 | **5.1.2 / ATT** | 零跨 App 廣告追蹤、不存取 IDFA | 不引入任何第三方廣告 SDK 或追蹤像素；App Store Privacy 標示 **Data Not Used to Track You** |
 
 ### Apple App Privacy Nutrition Labels 填報基準
@@ -46,7 +47,7 @@
 
 | 問卷項目 | 標準填報答案 | 依據與說明 |
 | :--- | :--- | :--- |
-| **應用程式是否收集或分享任何必要使用者資料類型？** | **是（僅限訂閱憑證與基礎安全限流；生辰資料不留存伺服器）** | 排盤請求僅於記憶體瞬時計算不落盤；若未開啟雲端帳號，本機儲存不構成伺服器收集 |
+| **應用程式是否收集或分享任何必要使用者資料類型？** | **是（僅限選用 Google 帳號識別、訂閱憑證與基礎安全限流；生辰備份僅存於使用者自有 Google Drive 隱藏空間，本站伺服器不留存）** | 排盤請求僅於記憶體瞬時計算不落盤；啟用 Google 雲端備份時資料直接寫入使用者個人 Google Drive `appDataFolder` |
 | **傳輸中是否加密（Encrypted in transit）？** | **是（HTTPS / TLS + HSTS）** | `next.config.ts` 強制 `Strict-Transport-Security` 與全站 HTTPS |
 | **是否提供使用者要求刪除資料的方式？** | **是** | 刪除網址：`https://www.genshu.app/privacy#data-deletion`（本機一鍵清除＋7 工作日內信箱刪除） |
 | **是否與第三方分享資料（Data Shared）？** | **否** | 零廣告聯播網、零資料仲介、零數據出售 |

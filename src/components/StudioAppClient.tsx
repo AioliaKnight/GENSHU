@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import React, { startTransition, useEffect, useRef, useState } from "react";
+import React, { startTransition, useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
@@ -184,6 +184,11 @@ const CommercialInfoModal = dynamic(
   () => import("@/components/common/CommercialInfoModal").then((m) => m.CommercialInfoModal),
   { ssr: false }
 );
+const AccountCloudDialog = dynamic(
+  () => import("@/components/common/AccountCloudDialog").then((m) => m.AccountCloudDialog),
+  { ssr: false }
+);
+import type { AuthSessionState } from "@/components/common/AccountCloudDialog";
 import {
   BirthProfileForm,
   PROFILE_TAG_PILL,
@@ -268,6 +273,29 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
   const [showCommandPalette, setShowCommandPalette] = useState(false);
   const [showGlossary, setShowGlossary] = useState(false);
   const [showPricing, setShowPricing] = useState(false);
+  const [showCloudAccount, setShowCloudAccount] = useState(false);
+  const [authSession, setAuthSession] = useState<AuthSessionState>({
+    loaded: false,
+    configured: false,
+    authenticated: false,
+    user: null,
+  });
+
+  const refreshAuthSession = useCallback(async () => {
+    try {
+      const res = await fetch("/api/auth/session", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      setAuthSession({
+        loaded: true,
+        configured: Boolean(data.configured),
+        authenticated: Boolean(data.authenticated),
+        user: data.user || null,
+      });
+    } catch {
+      setAuthSession((prev) => ({ ...prev, loaded: true }));
+    }
+  }, []);
   const [pendingLiuyaoCast, setPendingLiuyaoCast] = useState<{
     coinSums: (6 | 7 | 8 | 9)[];
     question?: string;
@@ -392,6 +420,33 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
 
   useEffect(() => {
     void bootstrapVaultDB();
+    void refreshAuthSession();
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const authStatus = sp.get("auth");
+      if (authStatus) {
+        if (authStatus === "connected") {
+          toast.success("已成功連結 Google 帳號，現在可使用雲端備份與還原");
+          setShowCloudAccount(true);
+        } else if (authStatus === "cancelled") {
+          toast.info("已取消 Google 帳號登入");
+        } else if (authStatus === "unconfigured") {
+          toast.info("目前尚未設定 Google 雲端憑證，可先使用本機備份檔功能");
+          setShowCloudAccount(true);
+        } else if (authStatus === "invalid_state" || authStatus === "error") {
+          toast.error("Google 帳號驗證未完成，請重新嘗試");
+        }
+        sp.delete("auth");
+        const nextSearch = sp.toString();
+        window.history.replaceState(
+          window.history.state,
+          "",
+          `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ""}${window.location.hash}`
+        );
+      }
+    } catch {
+      // ignore URL cleanup errors
+    }
     const unsubSync = subscribeVaultChanges((topic) => {
       if (topic === STORAGE_KEYS.SAVED_PROFILES) {
         const nextProfiles = readStorage<SavedProfileItem[]>(STORAGE_KEYS.SAVED_PROFILES, []);
@@ -791,6 +846,8 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
           onOpenOnboardingTour={() => setShowOnboardingTour(true)}
           onOpenCommandPalette={() => setShowCommandPalette(true)}
           onOpenGlossary={() => setShowGlossary(true)}
+          onOpenCloudAccount={() => setShowCloudAccount(true)}
+          authUser={authSession.user}
           onToggleTheme={handleToggleTheme}
         />
 
@@ -1573,6 +1630,10 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
             onTogglePinProfile={handleTogglePinProfile}
             onClearMemory={handleClearMemory}
             onVaultImported={handleVaultImported}
+            onOpenCloudAccount={() => {
+              setFormExpanded(false);
+              setShowCloudAccount(true);
+            }}
             hasSavedMemory={hasSavedMemory}
             loading={loading}
             initialTab={birthStudioTab}
@@ -1607,6 +1668,16 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
             onOpenGlossary={() => setShowGlossary(true)}
             onOpenBirthStudio={() => openBirthStudio("saved")}
             onOpenOnboarding={() => setShowOnboardingTour(true)}
+            onOpenCloudAccount={() => setShowCloudAccount(true)}
+          />
+        )}
+        {showCloudAccount && (
+          <AccountCloudDialog
+            open={showCloudAccount}
+            onClose={() => setShowCloudAccount(false)}
+            session={authSession}
+            onRefreshSession={refreshAuthSession}
+            onVaultRestored={handleVaultImported}
           />
         )}
         {showGlossary && (

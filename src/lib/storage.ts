@@ -26,39 +26,27 @@ import {
   type VaultStorageHealth,
 } from "./vaultDB";
 
-export type { DivinationKind, UnifiedDivinationLog, VaultStorageHealth };
+import {
+  STORAGE_KEYS,
+  computeSnapshotChecksum,
+  computeVaultChecksumHex,
+  isAllowedExtendedVaultKey,
+  validateVaultSnapshotPayload,
+  type MingliVaultSnapshot,
+  type StorageKeyValue,
+} from "./vaultSnapshot";
+
+export type { DivinationKind, UnifiedDivinationLog, VaultStorageHealth, MingliVaultSnapshot, StorageKeyValue };
 export {
+  STORAGE_KEYS,
   getVaultStorageHealth,
   idbClearAnalysisCache,
   idbListDivinationLogs,
   subscribeVaultChanges,
 };
 
-export const STORAGE_KEYS = {
-  LAST_FORM: "mingli_last_form_v1",
-  SAVED_PROFILES: "mingli_saved_profiles_v2",
-  TIER: "mingli_demo_tier_v1",
-  THEME: "mingli_theme_v1",
-  ACTIVE_TAB: "mingli_active_tab_v1",
-  WORKSPACE_MODE: "mingli_workspace_mode_v1",
-  PRACTITIONER_SIG: "mingli_practitioner_sig_v1",
-  CLIENT_NOTES: "mingli_client_notes_v1",
-  ONBOARDING_STATE: "mingli_onboarding_state_v1",
-  COMPAT_PARTNER: "mingli_compat_partner_v1",
-  LIUYAO_HISTORY: "mingli_liuyao_history_v1",
-  TAROT_HISTORY: "mingli_tarot_history_v1",
-  RUNES_HISTORY: "mingli_runes_history_v1",
-} as const;
-
-export type StorageKeyValue = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];
-
 function fnv1aHex(str: string): string {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 0x01000193);
-  }
-  return (h >>> 0).toString(16).padStart(8, "0").toUpperCase();
+  return computeVaultChecksumHex(str);
 }
 
 function parseTimestamp(str?: string): number {
@@ -321,6 +309,7 @@ export interface MingliVaultStats {
   tarotRecords: number;
   runesRecords: number;
   liuyaoRecords: number;
+  extendedKeysCount: number;
   totalBytes: number;
   totalKB: string;
 }
@@ -332,6 +321,7 @@ export function getVaultStats(): MingliVaultStats {
       tarotRecords: 0,
       runesRecords: 0,
       liuyaoRecords: 0,
+      extendedKeysCount: 0,
       totalBytes: 0,
       totalKB: "0.0",
     };
@@ -341,6 +331,22 @@ export function getVaultStats(): MingliVaultStats {
   for (const key of Object.values(STORAGE_KEYS)) {
     const raw = window.localStorage.getItem(key);
     if (raw) totalBytes += raw.length * 2;
+  }
+
+  let extendedKeysCount = 0;
+  try {
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const k = window.localStorage.key(i);
+      if (k && isAllowedExtendedVaultKey(k)) {
+        const raw = window.localStorage.getItem(k);
+        if (raw) {
+          totalBytes += raw.length * 2;
+          extendedKeysCount += 1;
+        }
+      }
+    }
+  } catch {
+    // ignore enumeration errors
   }
 
   const countArr = (key: string) => {
@@ -353,21 +359,15 @@ export function getVaultStats(): MingliVaultStats {
     tarotRecords: countArr(STORAGE_KEYS.TAROT_HISTORY),
     runesRecords: countArr(STORAGE_KEYS.RUNES_HISTORY),
     liuyaoRecords: countArr(STORAGE_KEYS.LIUYAO_HISTORY),
+    extendedKeysCount,
     totalBytes,
     totalKB: (totalBytes / 1024).toFixed(1),
   };
 }
 
-export interface MingliVaultSnapshot {
-  schema: "mingli-studio-vault-v2" | "mingli-studio-vault-v3";
-  schemaVersion?: number;
-  exportedAt: string;
-  checksum?: string;
-  entries: Partial<Record<StorageKeyValue, unknown>>;
-}
-
 export function exportMingliVault(): MingliVaultSnapshot {
   const entries: Partial<Record<StorageKeyValue, unknown>> = {};
+  const extendedEntries: Record<string, unknown> = {};
   if (typeof window !== "undefined") {
     for (const key of Object.values(STORAGE_KEYS)) {
       const raw = window.localStorage.getItem(key);
@@ -379,9 +379,26 @@ export function exportMingliVault(): MingliVaultSnapshot {
         }
       }
     }
+    try {
+      for (let i = 0; i < window.localStorage.length; i++) {
+        const k = window.localStorage.key(i);
+        if (!k || !isAllowedExtendedVaultKey(k)) continue;
+        const raw = window.localStorage.getItem(k);
+        if (raw !== null) {
+          try {
+            extendedEntries[k] = JSON.parse(raw);
+          } catch {
+            extendedEntries[k] = raw;
+          }
+        }
+      }
+    } catch {
+      // ignore enumeration errors
+    }
   }
+  const hasExtended = Object.keys(extendedEntries).length > 0;
   const exportedAt = new Date().toISOString();
-  const checksum = fnv1aHex(JSON.stringify(entries));
+  const checksum = computeSnapshotChecksum(entries, hasExtended ? extendedEntries : undefined);
   void idbSetMeta("lastExportAt", exportedAt);
 
   return {
@@ -390,6 +407,7 @@ export function exportMingliVault(): MingliVaultSnapshot {
     exportedAt,
     checksum,
     entries,
+    ...(hasExtended ? { extendedEntries } : {}),
   };
 }
 
@@ -453,40 +471,26 @@ export function importMingliVault(
     return { ok: false, importedKeys: 0, message: "僅支援於瀏覽器端匯入資料庫" };
   }
   try {
-    const parsed = JSON.parse(jsonText) as Partial<MingliVaultSnapshot>;
-    const validSchema =
-      parsed.schema === "mingli-studio-vault-v3" || parsed.schema === "mingli-studio-vault-v2";
-    if (!parsed || !validSchema || !parsed.entries || typeof parsed.entries !== "object") {
-      return {
-        ok: false,
-        importedKeys: 0,
-        message: "備份檔格式不符（僅接受 mingli-studio-vault-v2 或 v3 匯出檔）",
-      };
-    }
-    if (parsed.schema === "mingli-studio-vault-v3" && parsed.checksum) {
-      const actual = fnv1aHex(JSON.stringify(parsed.entries));
-      if (actual !== parsed.checksum) {
-        return {
-          ok: false,
-          importedKeys: 0,
-          message: "備份檔完整性校驗碼（Checksum）不符，檔案可能已被修改或損毀",
-        };
-      }
+    const parsedRaw = JSON.parse(jsonText);
+    const validated = validateVaultSnapshotPayload(parsedRaw);
+    if (!validated.ok) {
+      return { ok: false, importedKeys: 0, message: validated.error };
     }
 
-    const allowed = new Set<string>(Object.values(STORAGE_KEYS));
+    const { entries, extendedEntries } = validated.snapshot;
     let count = 0;
-    for (const [k, v] of Object.entries(parsed.entries)) {
-      if (!allowed.has(k) || v === undefined) continue;
+
+    for (const [k, v] of Object.entries(entries)) {
+      if (v === undefined) continue;
       if (mode === "merge") {
         if (k === STORAGE_KEYS.SAVED_PROFILES) {
-          writeStorage(k, mergeArrayByKey(readStorage(k, []), v, "id", 24));
+          writeStorage(k, mergeArrayByKey(readStorage(k, []), v, "id", 30));
         } else if (
           k === STORAGE_KEYS.TAROT_HISTORY ||
           k === STORAGE_KEYS.RUNES_HISTORY ||
           k === STORAGE_KEYS.LIUYAO_HISTORY
         ) {
-          writeStorage(k, mergeArrayByKey(readStorage(k, []), v, "castTime", 24));
+          writeStorage(k, mergeArrayByKey(readStorage(k, []), v, "castTime", 30));
         } else {
           writeStorage(k, v);
         }
@@ -496,13 +500,33 @@ export function importMingliVault(
       count += 1;
     }
 
+    if (extendedEntries) {
+      for (const [k, v] of Object.entries(extendedEntries)) {
+        if (!isAllowedExtendedVaultKey(k) || v === undefined) continue;
+        try {
+          if (mode === "merge" && k === "genshu_daily_ema_entries_v1") {
+            const existingRaw = window.localStorage.getItem(k);
+            const existingArr = existingRaw ? JSON.parse(existingRaw) : [];
+            const merged = mergeArrayByKey(existingArr, v, "dateKey", 60);
+            window.localStorage.setItem(k, JSON.stringify(merged));
+          } else {
+            window.localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v));
+          }
+          broadcastVaultChange(k);
+          count += 1;
+        } catch {
+          // non-fatal quota error on extended key
+        }
+      }
+    }
+
     return {
       ok: true,
       importedKeys: count,
       message:
         mode === "merge"
-          ? `已成功合併匯入 ${count} 組資料庫分區（保留既有紀錄並去重合併）`
-          : `已成功覆蓋還原 ${count} 組命盤與占卜資料庫（重新整理頁面即全面生效）`,
+          ? `已成功合併還原 ${count} 組資料庫分區（保留既有紀錄並去重合併）`
+          : `已成功覆蓋還原 ${count} 組命盤與占卜資料庫（立即全面生效）`,
     };
   } catch {
     return { ok: false, importedKeys: 0, message: "JSON 解析失敗，請確認檔案未損毀" };

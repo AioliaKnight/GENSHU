@@ -2,6 +2,18 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.42] - 2026-12-17
+### Added (Google Account Sign-In & Privacy-First Cloud/Local Backup & Restore Suite)
+- **零依賴 Google OAuth 2.0 (PKCE) 與 Google Drive 私人隱藏空間（`appDataFolder`）雲端備份架構**：
+  - 新增 `src/lib/auth/sessionCrypto.ts`（`node:crypto` AES-256-GCM 加密 `HttpOnly; SameSite=Lax` Session Cookie、RFC 7636 PKCE S256、常數時間 CSRF State 檢核與 Open-Redirect 防護）與 `src/lib/auth/googleDriveVault.ts`（最小權限 `openid email profile drive.appdata`、自動 Refresh Token 換發、`AbortSignal.timeout` 防護與 `genshu-vault-backup.json` 存取／刪除）。
+  - 新增 5 支完整接入 `apiGuard` 限流之 API 路由：`/api/auth/google`、`/api/auth/google/callback`、`/api/auth/session`、`/api/auth/logout`、`/api/cloud/backup`（支援 `?metaOnly=1` 快速查詢、`POST` 校驗上傳與 `DELETE ?disconnect=1` 永久刪除雲端備份並撤銷授權）。
+- **統一備份快照與「Google 帳號與資料備份還原中心」（`vaultSnapshot.ts`, `storage.ts`, `AccountCloudDialog.tsx`）**：
+  - 將全站備份快照升級涵蓋核心 13 項金庫資料及擴充模組紀錄（活盤每日脈搏／校準／封存對帳、命名候選、易經／梅花紀錄、閱讀視角），前後端共用 FNV-1a 校驗碼與鍵值白名單，完整相容既有 `v2/v3` 備份檔。
+  - 新增 CIS v6.2 宋版 `AccountCloudDialog.tsx`（含 Google 登入／登出、雲端備份狀態檢視、一鍵上傳雲端、雲端智慧合併還原、兩段確認覆蓋還原、兩段確認刪除雲端備份，及免登入離線 `.json` / `.md` 匯出匯入），並全面接入 `StudioHeader`、`StudioAppClient`、`CommandPalette`（`⌘K`）與 `BirthProfileVaultTab`。
+- **雙平台合規同步與自動化回歸守衛**：
+  - 升級 `LocalDataEraserCard.tsx` 於 `/privacy#data-deletion` 與 `/support#data-deletion` 偵測已登入 Google 帳號並提供兩段確認雲端備份刪除＋登出（Apple 5.1.1(v)）。
+  - 同步更新 `.env.example`、`src/lib/legal.ts`、`docs/APP_STORE_COMPLIANCE.md`、`ARCHITECTURE.md`，並新增 Test #72（AES-256-GCM 加解密、PKCE、Open-Redirect、快照校驗白名單與 5 支新 API 守衛）。
+
 ## [v11.41] - 2026-12-17
 ### Improved & Cleaned (Full-Site Dual-Platform Store Copy Compliance Hardening)
 - **訂閱計費與 Apple 3.1.1 / 3.1.2 透明化升級（`PricingModal.tsx`, `PaywallGate.tsx`, `/api/checkout/route.ts`, `LandingPageClient.tsx`, `entitlements.ts`）**：

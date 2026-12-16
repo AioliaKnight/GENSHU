@@ -97,7 +97,7 @@ src/lib/data/  ──(純資料，零反向依賴)──▶  src/lib/utils/  ─
 
 ---
 
-## 4. REST & MCP API 契約總覽（`src/app/api/` · 共 10 支）
+## 4. REST & MCP API 契約總覽（`src/app/api/` · 共 15 支）
 
 全線 API 均通過 `src/lib/apiGuard.ts` 統一限流與參數驗證（無效請求回傳 `400`），且任何對外請求皆強制 `AbortSignal.timeout(...)`：
 
@@ -113,7 +113,9 @@ src/lib/data/  ──(純資料，零反向依賴)──▶  src/lib/utils/  ─
 | `/api/mcp-export` | `POST` | 結構化 Markdown / JSON 命盤匯出端點（供外部 AI 助理直接消費） |
 | `/api/health` | `GET` | 系統健康檢查（回報品牌識別、典籍模組數、快取與 MCP 狀態） |
 | `/api/checkout` | `POST` | Free / Pro / Master 訂閱結帳骨架（Apple App Store / Google Play 內購與 Stripe / 綠界網頁金流） |
-| `/privacy`・`/terms`・`/support` | `GET` | 獨立靜態雙平台（Apple App Store × Google Play）隱私權政策、服務條款／自動續訂規範與客服／一鍵本機資料刪除中心（單一來源 `src/lib/legal.ts`，完整填報指南見 `docs/APP_STORE_COMPLIANCE.md`） |
+| `/api/auth/google`・`/callback`・`/session`・`/logout` | `GET/POST` | 選用 Google OAuth 2.0（RFC 7636 PKCE + CSRF State）登入、AES-256-GCM 加密 `HttpOnly` Session 與安全登出撤銷授權 |
+| `/api/cloud/backup` | `GET/POST/DELETE` | Google Drive 私人隱藏空間（`appDataFolder`）跨裝置命盤／占卜／活盤備份、完整性校驗還原與一鍵雲端刪除 |
+| `/privacy`・`/terms`・`/support` | `GET` | 獨立靜態雙平台（Apple App Store × Google Play）隱私權政策、服務條款／自動續訂規範與客服／一鍵本機＋雲端資料刪除中心（單一來源 `src/lib/legal.ts`，完整填報指南見 `docs/APP_STORE_COMPLIANCE.md`） |
 
 ---
 

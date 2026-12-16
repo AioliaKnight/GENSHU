@@ -417,4 +417,94 @@ export async function run(ctx) {
     const notFoundSrc = fs.readFileSync(path.join(process.cwd(), "src/app/not-found.tsx"), "utf8");
     assert.equal(notFoundSrc.includes("?tab="), false, "not-found.tsx must link to canonical paths");
   });
+
+  await test("72. Google OAuth2 PKCE, AES-256-GCM Session Crypto, Vault Snapshot Checksum & Cloud Backup APIs", async () => {
+    const {
+      encryptSessionToken,
+      decryptSessionToken,
+      generateOAuthState,
+      generatePkcePair,
+      sanitizeReturnTo,
+      timingSafeEqualStr,
+    } = await import("../../src/lib/auth/sessionCrypto.ts");
+    const { buildGoogleAuthUrl, GOOGLE_OAUTH_SCOPES } = await import("../../src/lib/auth/googleDriveVault.ts");
+    const {
+      STORAGE_KEYS,
+      computeSnapshotChecksum,
+      validateVaultSnapshotPayload,
+    } = await import("../../src/lib/vaultSnapshot.ts");
+
+    // 1) AES-256-GCM round-trip & tamper rejection
+    const secret = "test-secret-material-32-chars-minimum";
+    const samplePayload = { user: { sub: "12345", email: "demo@genshu.app", name: "玄樞測試" }, accessToken: "tok", expiresAt: Date.now() + 60_000 };
+    const token = encryptSessionToken(samplePayload, secret);
+    assert.ok(token.startsWith("v1."), "Encrypted session token must use v1 format");
+    const decoded = decryptSessionToken(token, secret);
+    assert.deepEqual(decoded, samplePayload, "AES-256-GCM round-trip must preserve payload exactly");
+    assert.equal(decryptSessionToken(token + "x", secret), null, "Tampered token must fail authentication");
+    assert.equal(decryptSessionToken(token, "wrong-secret-material-32-chars-minimum"), null, "Wrong secret must fail decryption");
+
+    // 2) PKCE S256 & State & Open-Redirect Guard
+    const state = generateOAuthState();
+    assert.equal(state.length, 64, "OAuth state must be 32 random bytes hex");
+    const pkce = generatePkcePair();
+    assert.ok(pkce.codeVerifier.length >= 43 && pkce.codeChallenge.length >= 43 && pkce.codeVerifier !== pkce.codeChallenge, "PKCE verifier and S256 challenge must be distinct base64url strings");
+    assert.equal(timingSafeEqualStr("abc123", "abc123"), true);
+    assert.equal(timingSafeEqualStr("abc123", "abc124"), false);
+    assert.equal(sanitizeReturnTo("/bazi"), "/bazi");
+    assert.equal(sanitizeReturnTo("//evil.com/phish"), "/overview", "Must block protocol-relative open redirects");
+    assert.equal(sanitizeReturnTo("https://evil.com"), "/overview", "Must block absolute URL open redirects");
+    assert.equal(sanitizeReturnTo("/javascript:alert(1)"), "/overview", "Must block scheme-injection return paths");
+
+    // 3) Least-privilege Google OAuth URL (drive.appdata only + PKCE S256)
+    const authUrl = buildGoogleAuthUrl({
+      clientId: "test-client-id.apps.googleusercontent.com",
+      redirectUri: "https://www.genshu.app/api/auth/google/callback",
+      state,
+      codeChallenge: pkce.codeChallenge,
+    });
+    assert.ok(GOOGLE_OAUTH_SCOPES.includes("drive.appdata"), "Must use hidden appDataFolder scope only");
+    assert.equal(GOOGLE_OAUTH_SCOPES.includes("drive.file") || GOOGLE_OAUTH_SCOPES.includes("auth/drive "), false, "Must NOT request broad Google Drive read/write scopes");
+    assert.ok(authUrl.includes("code_challenge_method=S256") && authUrl.includes("access_type=offline"), "Auth URL must enforce PKCE S256 & offline refresh");
+
+    // 4) Unified Vault Snapshot integrity & extended keys validation
+    const entries = { [STORAGE_KEYS.SAVED_PROFILES]: [{ id: "p1", name: "測試" }], [STORAGE_KEYS.TAROT_HISTORY]: [{ castTime: "2026-12-17 03:00" }] };
+    const extendedEntries = { genshu_daily_ema_entries_v1: [{ dateKey: "2026-12-17", score: 4 }], evil_key_injected: "bad" };
+    const checksum = computeSnapshotChecksum(entries, extendedEntries);
+    const validRes = validateVaultSnapshotPayload({
+      schema: "mingli-studio-vault-v3",
+      exportedAt: "2026-12-17T03:00:00.000Z",
+      checksum,
+      entries,
+      extendedEntries,
+    });
+    assert.equal(validRes.ok, true, "Valid v3 snapshot with extendedEntries must pass");
+    if (validRes.ok) {
+      assert.equal(validRes.profilesCount, 1);
+      assert.equal(validRes.recordsCount, 2);
+      assert.equal("evil_key_injected" in (validRes.snapshot.extendedEntries || {}), false, "Allowlist must strip unknown injected keys");
+    }
+    const tamperedRes = validateVaultSnapshotPayload({
+      schema: "mingli-studio-vault-v3",
+      exportedAt: "2026-12-17T03:00:00.000Z",
+      checksum: "DEADBEEF",
+      entries,
+    });
+    assert.equal(tamperedRes.ok, false, "Mismatched checksum must be rejected");
+
+    // 5) All 5 Google Auth & Cloud Backup API routes enforce apiGuard + rate limiting + zero secret leaks
+    for (const rel of [
+      "src/app/api/auth/session/route.ts",
+      "src/app/api/auth/google/route.ts",
+      "src/app/api/auth/google/callback/route.ts",
+      "src/app/api/auth/logout/route.ts",
+      "src/app/api/cloud/backup/route.ts",
+    ]) {
+      const src = fs.readFileSync(path.join(process.cwd(), rel), "utf8");
+      assert.ok(src.includes("@/lib/apiGuard") && src.includes("checkRateLimit"), `${rel} must wire apiGuard & checkRateLimit`);
+      assert.ok(src.includes("no-store"), `${rel} must set Cache-Control: no-store on auth/backup responses`);
+    }
+    const driveLibSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/auth/googleDriveVault.ts"), "utf8");
+    assert.ok(driveLibSrc.includes("AbortSignal.timeout"), "Google OAuth/Drive outbound fetches must enforce AbortSignal.timeout");
+  });
 }

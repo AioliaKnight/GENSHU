@@ -2,7 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { BookMarked, HelpCircle, Home, Search, Star } from "lucide-react";
+import { BookMarked, Cloud, HelpCircle, Home, Search, Star } from "lucide-react";
+import type { GoogleUserProfile } from "@/lib/auth/sessionCrypto";
 import { BrandLockup } from "@/components/common/BrandEmblem";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { ScrollProgressBar } from "@/components/layout/ScrollProgressChrome";
@@ -21,6 +22,8 @@ export interface StudioHeaderProps {
   onOpenOnboardingTour: () => void;
   onOpenCommandPalette: () => void;
   onOpenGlossary: () => void;
+  onOpenCloudAccount?: () => void;
+  authUser?: GoogleUserProfile | null;
   onToggleTheme: () => void;
 }
 
@@ -40,6 +43,8 @@ export function StudioHeader({
   onOpenOnboardingTour,
   onOpenCommandPalette,
   onOpenGlossary,
+  onOpenCloudAccount,
+  authUser,
   onToggleTheme,
 }: StudioHeaderProps) {
   return (
@@ -147,6 +152,39 @@ export function StudioHeader({
               ⌘/
             </kbd>
           </button>
+
+          {onOpenCloudAccount && (
+            <button
+              type="button"
+              onClick={onOpenCloudAccount}
+              className={`min-h-[40px] sm:min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center justify-center gap-1.5 text-xs cursor-pointer touch-manipulation font-semibold btn-tactile ${
+                authUser ? "border-[var(--accent-brand)]/45" : ""
+              }`}
+              aria-label={authUser ? `Google 帳號：${authUser.name}（管理雲端備份）` : "Google 帳號登入與資料備份還原"}
+              title={authUser ? `${authUser.name} (${authUser.email}) · 雲端備份與還原` : "Google 帳號登入與雲端／本機備份還原"}
+            >
+              {authUser?.picture ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={authUser.picture}
+                  alt={authUser.name}
+                  referrerPolicy="no-referrer"
+                  className="w-5 h-5 rounded-full object-cover border border-[var(--border-strong)] shrink-0"
+                />
+              ) : (
+                <Cloud className={`w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0 ${authUser ? "tone-brand" : "text-[var(--text-secondary)]"}`} />
+              )}
+              <span className="hidden md:inline max-w-[84px] truncate">
+                {authUser ? authUser.name : "帳號備份"}
+              </span>
+              {authUser && (
+                <span
+                  aria-hidden="true"
+                  className="w-1.5 h-1.5 rounded-full bg-[var(--accent-jade)] shrink-0"
+                />
+              )}
+            </button>
+          )}
 
           <TaijiThemeToggle isYin={inkNightMode} onToggle={onToggleTheme} />
         </div>
