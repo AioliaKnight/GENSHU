@@ -2,6 +2,19 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.46] - 2026-12-17
+### Fixed & Improved (PWA Standalone Experience, Service Worker v8 & Adaptive Maskable Icon)
+- **Service Worker v8 全面加固（`public/sw.js`）**：
+  - **修復更新提示失效**：改為僅於首次安裝或無活動視窗時自動 `skipWaiting()`；若已有使用中分頁則優雅停駐 `waiting` 狀態，由 `PwaInstallBanner` 顯示「立即升級」按鈕讓使用者無中斷手動切換。
+  - **修復 Safari/WebKit 導覽攔截與防快取洩漏**：`navigate` 改以 `request.url` 字串發起 `fetch(..., { cache: "no-store", credentials: "same-origin" })` 避免 WebKit `TypeError`，啟用 `Navigation Preload` 加速冷啟動，明確排除 `/login` HTML 寫入快取，並對 `SHELL_CACHE` 實施 30 筆 LRU 上限與 `/home → / → /offline.html` 階層離線回退。
+  - **通知點擊重用視窗**：`notificationclick` 優先聚焦既有同源視窗並 `client.navigate()`，避免每次點擊推播皆重複開啟新分頁。
+- **全站 Service Worker 註冊與 APP 首頁安裝體驗（`PwaServiceWorkerRegistrar.tsx`, `layout.tsx`, `PwaInstallBanner.tsx`, `AppHomeClient.tsx`）**：
+  - 將 SW 註冊、前背景更新檢查與跨版 chunk 自癒抽離為全域 `PwaServiceWorkerRegistrar` 掛載於 `RootLayout`，確保從 `/`、`/home` 或任何分頁進入皆即時完成 PWA 註冊；同步於 `/home` 掛載 `PwaInstallBanner`。
+  - 升級 `PwaInstallBanner`：新增 iPadOS 13+ 桌面級 UA 辨識與 App 內建瀏覽器（LINE／Instagram／Facebook／WeChat／Threads）偵測，主動引導改以 Safari 開啟再加入主畫面，並修正提示文案細節。
+- **Web App Manifest 與專屬安全區 Adaptive Icon（`manifest.ts`, `public/icon-512-maskable.png`, `public/offline.html`）**：
+  - `start_url` 升級為 `/home?source=pwa`（保留 `id: "/?source=pwa"` 無痛相容舊安裝），桌面啟動直接進入 APP 書房；新增專屬 W3C 68% 安全區 `public/icon-512-maskable.png` 避免 Android 圓形裁切切邊。
+  - `public/offline.html` 同步 F6 純平面青瓷 `#3a6d66` 無外框主標並新增「前往 APP 首頁」快捷按鈕；Test #30 新增完整 PWA 回歸守門斷言。
+
 ## [v11.45] - 2026-12-17
 ### Improved (Master Brand Mark F6 Pure-Flat Sculptural Refinement)
 - **母品牌主標純平面精雕升級（`BrandEmblem.tsx`, `genshu-mark-yang.svg`, `genshu-mark-yin.svg`, `genshu-lockup-yang.svg`, `genshu-lockup-yin.svg`, `favicon.svg`, `opengraph-image.tsx`, `[module]/opengraph-image.tsx`, `offline.html`, `pitch/index.html`）**：保留 100% 原版「右上開口圓相 × 太極樞軸」品牌辨識基因與 `kiln` 四窯子品牌矩陣，落實五項光學與工藝細修：

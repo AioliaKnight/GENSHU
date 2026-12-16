@@ -133,6 +133,18 @@ export async function run(ctx) {
 
     const pwaSrc = fs.readFileSync("src/components/layout/PwaInstallBanner.tsx", "utf-8");
     assert.equal(pwaSrc.includes("43 座"), false, "PwaInstallBanner.tsx must not contain stale 43-DB copy");
+    assert.ok(pwaSrc.includes("SW_UPDATE_READY_EVENT") && pwaSrc.includes("isInAppBrowser"), "PwaInstallBanner must coordinate SW updates and detect in-app WebViews");
+
+    assert.ok(fs.existsSync("public/icon-512-maskable.png"), "Dedicated safe-zone maskable icon must exist: public/icon-512-maskable.png");
+    assert.ok(fs.existsSync("src/components/layout/PwaServiceWorkerRegistrar.tsx"), "Global PwaServiceWorkerRegistrar must exist");
+    const layoutPwaSrc = fs.readFileSync("src/app/layout.tsx", "utf-8");
+    assert.ok(layoutPwaSrc.includes("PwaServiceWorkerRegistrar"), "RootLayout must mount PwaServiceWorkerRegistrar for all routes");
+    const manifestPwaSrc = fs.readFileSync("src/app/manifest.ts", "utf-8");
+    assert.ok(manifestPwaSrc.includes('start_url: "/home?source=pwa"') && manifestPwaSrc.includes("/icon-512-maskable.png"), "PWA manifest must launch /home?source=pwa and point maskable icon to /icon-512-maskable.png");
+    const swPwaSrc = fs.readFileSync("public/sw.js", "utf-8");
+    assert.ok(swPwaSrc.includes('NO_CACHE_NAV_PATHS = new Set(["/login"])'), "sw.js must never cache /login HTML");
+    assert.ok(swPwaSrc.includes("request.url") && swPwaSrc.includes("navigationPreload"), "sw.js must use Safari-safe request.url navigate fetch and enable Navigation Preload");
+    assert.ok(swPwaSrc.includes("activeWindows.length === 0"), "sw.js must only auto-skipWaiting when no controlled windows are active");
 
     const compatTool = MCP_TOOLS_MANIFEST.find((t) => t.name === "mingli_compatibility");
     assert.ok(Boolean(compatTool?.description.includes("28-Pair")), "MCP compatibility tool description must reflect 7-planet 28-pair upgrade");

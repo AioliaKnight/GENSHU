@@ -47,6 +47,10 @@ const AccountCloudDialog = dynamic(
   () => import("@/components/common/AccountCloudDialog").then((m) => m.AccountCloudDialog),
   { ssr: false }
 );
+const PwaInstallBanner = dynamic(
+  () => import("@/components/layout/PwaInstallBanner").then((m) => m.PwaInstallBanner),
+  { ssr: false }
+);
 
 const SHICHEN_GREETINGS: Array<{ start: number; end: number; shichen: string; greeting: string; cue: string }> = [
   { start: 23, end: 24, shichen: "子時", greeting: "夜闌靜思", cue: "適合沉澱思緒、抽一張塔羅或回顧今日筆記" },
@@ -331,6 +335,8 @@ export function AppHomeClient() {
           id="main-content"
           className="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-7"
         >
+          <PwaInstallBanner />
+
           {/* 1. Personal App Hero & Active Profile Card */}
           <section className="relative antique-frame rounded-2xl p-5 sm:p-7 overflow-hidden">
             <CelestialArchivalBackdrop align="right" motif="sumi" className="opacity-30" />

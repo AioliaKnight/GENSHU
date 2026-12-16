@@ -3,6 +3,7 @@ import { Cinzel, Cormorant_Garamond, Inter } from "next/font/google";
 import { Toaster } from "sonner";
 import { AppMotionProvider } from "@/components/common/MotionPrimitives";
 import { MobileSplashLoader } from "@/components/common/MobileSplashLoader";
+import { PwaServiceWorkerRegistrar } from "@/components/layout/PwaServiceWorkerRegistrar";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import "./globals.css";
 
@@ -178,6 +179,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
         <AppMotionProvider>
+          <PwaServiceWorkerRegistrar />
           <MobileSplashLoader />
           {children}
         </AppMotionProvider>

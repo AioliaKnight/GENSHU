@@ -3,9 +3,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { AppDialog } from "@/components/common/AppDialog";
+import { SW_UPDATE_READY_EVENT } from "@/components/layout/PwaServiceWorkerRegistrar";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import {
   Download,
+  ExternalLink,
   MonitorDown,
   RefreshCw,
   Share,
@@ -20,12 +22,12 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 const DISMISS_UNTIL_KEY = "mingli_pwa_dismiss_until_v2";
-const CHUNK_RELOAD_GUARD_KEY = "mingli_chunk_reload_at";
 const SNOOZE_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 
 export function PwaInstallBanner() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isIos, setIsIos] = useState(false);
+  const [isInAppBrowser, setIsInAppBrowser] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
   const [isStandalone, setIsStandalone] = useState(false);
   const [dismissed, setDismissed] = useState(true);
@@ -49,95 +51,24 @@ export function PwaInstallBanner() {
     window.addEventListener("offline", onOffline);
     window.addEventListener("online", onOnline);
 
-    // Self-heal stale cross-deployment JS chunk mismatches (e.g. old cached HTML referencing rotated chunks)
-    const recoverFromChunkError = (msg: string) => {
-      if (!/ChunkLoadError|Loading chunk|Failed to fetch dynamically imported module/i.test(msg)) {
-        return;
+    // Subscribe to waiting Service Worker updates coordinated by PwaServiceWorkerRegistrar
+    const onSwUpdateReady = (event: Event) => {
+      const custom = event as CustomEvent<{ worker?: ServiceWorker }>;
+      if (custom.detail?.worker) {
+        waitingWorkerRef.current = custom.detail.worker;
       }
-      try {
-        const lastReload = Number(sessionStorage.getItem(CHUNK_RELOAD_GUARD_KEY) || "0");
-        if (Date.now() - lastReload < 15000) return;
-        sessionStorage.setItem(CHUNK_RELOAD_GUARD_KEY, String(Date.now()));
-      } catch {
-        // ignore storage errors
-      }
-      if (typeof caches !== "undefined") {
-        caches
-          .keys()
-          .then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
-          .catch(() => {})
-          .finally(() => window.location.reload());
-      } else {
-        window.location.reload();
-      }
+      setUpdateWaiting(true);
     };
-    const onWindowError = (event: ErrorEvent) => {
-      recoverFromChunkError(event.message || event.error?.message || "");
-    };
-    const onUnhandledRejection = (event: PromiseRejectionEvent) => {
-      const reason = event.reason;
-      const msg = typeof reason === "string" ? reason : reason?.message || "";
-      recoverFromChunkError(msg);
-    };
-    window.addEventListener("error", onWindowError);
-    window.addEventListener("unhandledrejection", onUnhandledRejection);
-
-    // Register Service Worker & listen for seamless updates
-    let swReg: ServiceWorkerRegistration | null = null;
-    // Clean up cache-busting _r param after PWA self-heal reload
-    try {
-      const curUrl = new URL(window.location.href);
-      if (curUrl.searchParams.has("_r")) {
-        curUrl.searchParams.delete("_r");
-        window.history.replaceState(null, "", curUrl.pathname + curUrl.search + curUrl.hash);
-      }
-    } catch {
-      // ignore URL errors
-    }
-
-    const onVisibilityChange = () => {
-      if (document.visibilityState === "visible" && swReg) {
-        swReg.update().catch(() => {});
-      }
-    };
-    const onPageShow = () => {
-      if (swReg) {
-        swReg.update().catch(() => {});
-      }
-    };
-    let reloading = false;
-    const hadController = "serviceWorker" in navigator && Boolean(navigator.serviceWorker.controller);
-    const onControllerChange = () => {
-      if (hadController && !reloading) {
-        reloading = true;
-        window.location.reload();
-      }
-    };
+    window.addEventListener(SW_UPDATE_READY_EVENT, onSwUpdateReady);
 
     if ("serviceWorker" in navigator) {
-      document.addEventListener("visibilitychange", onVisibilityChange);
-      window.addEventListener("pageshow", onPageShow);
-      navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
-
       navigator.serviceWorker
-        .register("/sw.js", { updateViaCache: "none" })
+        .getRegistration()
         .then((reg) => {
-          swReg = reg;
-          reg.update().catch(() => {});
-          if (reg.waiting) {
+          if (reg?.waiting) {
             waitingWorkerRef.current = reg.waiting;
             setUpdateWaiting(true);
           }
-          reg.addEventListener("updatefound", () => {
-            const newWorker = reg.installing;
-            if (!newWorker) return;
-            newWorker.addEventListener("statechange", () => {
-              if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
-                waitingWorkerRef.current = newWorker;
-                setUpdateWaiting(true);
-              }
-            });
-          });
         })
         .catch(() => {});
     }
@@ -146,22 +77,29 @@ export function PwaInstallBanner() {
       window.matchMedia("(display-mode: standalone)").matches ||
       Boolean((window.navigator as Navigator & { standalone?: boolean }).standalone);
     setIsStandalone(standalone);
-    if (standalone && navigator.storage?.persist) {
-      navigator.storage.persist().catch(() => {});
-    }
 
-    const ua = window.navigator.userAgent.toLowerCase();
-    const iosDetected = /iphone|ipad|ipod/.test(ua);
+    const ua = window.navigator.userAgent;
+    const uaLower = ua.toLowerCase();
+    const isIpadOs =
+      window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1;
+    const iosDetected = /iphone|ipad|ipod/.test(uaLower) || isIpadOs;
+    const inAppDetected = /Line\/|FBAN|FBAV|Instagram|MicroMessenger|Threads/i.test(ua);
     const mqDesktop = window.matchMedia("(min-width: 768px)");
     const updateDeviceType = () => {
-      const mobileDetected = iosDetected || /android|mobile/.test(ua) || !mqDesktop.matches;
+      const mobileDetected = iosDetected || /android|mobile/.test(uaLower) || !mqDesktop.matches;
       setIsDesktop(!mobileDetected);
     };
     setIsIos(iosDetected);
+    setIsInAppBrowser(inAppDetected);
     updateDeviceType();
     mqDesktop.addEventListener?.("change", updateDeviceType);
 
-    const dismissUntil = Number(localStorage.getItem(DISMISS_UNTIL_KEY) || "0");
+    let dismissUntil = 0;
+    try {
+      dismissUntil = Number(localStorage.getItem(DISMISS_UNTIL_KEY) || "0");
+    } catch {
+      dismissUntil = 0;
+    }
     if (!standalone && Date.now() > dismissUntil) {
       setDismissed(false);
     }
@@ -184,13 +122,7 @@ export function PwaInstallBanner() {
     window.addEventListener("appinstalled", onAppInstalled);
 
     return () => {
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-      window.removeEventListener("pageshow", onPageShow);
-      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
-      }
-      window.removeEventListener("error", onWindowError);
-      window.removeEventListener("unhandledrejection", onUnhandledRejection);
+      window.removeEventListener(SW_UPDATE_READY_EVENT, onSwUpdateReady);
       mqDesktop.removeEventListener?.("change", updateDeviceType);
       window.removeEventListener("offline", onOffline);
       window.removeEventListener("online", onOnline);
@@ -206,7 +138,11 @@ export function PwaInstallBanner() {
       setDeferredPrompt(null);
       setDismissed(true);
       if (choice.outcome === "dismissed") {
-        localStorage.setItem(DISMISS_UNTIL_KEY, String(Date.now() + SNOOZE_MS));
+        try {
+          localStorage.setItem(DISMISS_UNTIL_KEY, String(Date.now() + SNOOZE_MS));
+        } catch {
+          // ignore storage quota errors
+        }
       }
     } else if (isIos) {
       setShowIosGuide(true);
@@ -225,6 +161,19 @@ export function PwaInstallBanner() {
   const handleApplyUpdate = () => {
     if (waitingWorkerRef.current) {
       waitingWorkerRef.current.postMessage({ type: "SKIP_WAITING" });
+      return;
+    }
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker
+        .getRegistration()
+        .then((reg) => {
+          if (reg?.waiting) {
+            reg.waiting.postMessage({ type: "SKIP_WAITING" });
+          } else {
+            window.location.reload();
+          }
+        })
+        .catch(() => window.location.reload());
     } else {
       window.location.reload();
     }
@@ -245,7 +194,7 @@ export function PwaInstallBanner() {
             <div className="min-w-0">
               <span className="font-bold tone-gold">離線閱讀模式</span>
               <span className="text-[var(--text-muted)] ml-1.5">
-                本機命盤快取、{KB_MANIFEST.dbFileCount} 座典籍百科與刺青／水晶工坊皆可離線運作
+                本機命盤快取、{KB_MANIFEST.dbFileCount} 座典籍百科與符印／水晶工坊皆可離線運作
               </span>
             </div>
           </div>
@@ -260,7 +209,7 @@ export function PwaInstallBanner() {
               <RefreshCw className="w-3.5 h-3.5" />
             </span>
             <span className="font-semibold truncate">
-              偵測到新版GENSHU · 玄樞典籍與功能已就緒，點擊立即無縫更新
+              偵測到新版 GENSHU · 玄樞典籍與功能已就緒，點擊立即無縫更新
             </span>
           </div>
           <button
@@ -286,11 +235,15 @@ export function PwaInstallBanner() {
             </div>
             <div className="min-w-0 flex-1">
               <div className="text-xs font-bold leading-snug truncate">
-                {isDesktop ? "安裝「GENSHU · 玄樞」獨立桌面版 App" : "加入主畫面・離線全螢幕閱讀"}
+                {isDesktop
+                  ? "安裝「GENSHU · 玄樞」獨立桌面版 App"
+                  : isIos && isInAppBrowser
+                  ? "請以 Safari 開啟並加入主畫面"
+                  : "加入主畫面・離線全螢幕閱讀"}
               </div>
               <div className="hidden sm:block text-[11px] text-[var(--text-muted)] leading-snug truncate">
                 {isDesktop
-                  ? "支援離線查盤、全螢幕極致閱讀與捷徑直達八字／紫微／三式占決"
+                  ? "支援離線查盤、全螢幕極致閱讀與捷徑直達 APP 首頁／八字／紫微"
                   : "離線查盤・全螢幕閱讀・捷徑直達命盤"}
               </div>
             </div>
@@ -301,7 +254,15 @@ export function PwaInstallBanner() {
               onClick={handleInstall}
               className="min-h-[34px] text-[11px] px-2.5 sm:px-3 py-1 rounded-lg btn-imperial font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap btn-tactile"
             >
-              {isIos ? <Share className="w-3 h-3" /> : <Download className="w-3 h-3" />}
+              {isIos ? (
+                isInAppBrowser ? (
+                  <ExternalLink className="w-3 h-3" />
+                ) : (
+                  <Share className="w-3 h-3" />
+                )
+              ) : (
+                <Download className="w-3 h-3" />
+              )}
               {isIos ? "安裝步驟" : "安裝 App"}
             </button>
             <button
@@ -322,11 +283,26 @@ export function PwaInstallBanner() {
         open={showIosGuide}
         onOpenChange={setShowIosGuide}
         title="iPhone / iPad 安裝「GENSHU · 玄樞」全螢幕 App"
-        description={`三步驟加入主畫面，離線也能隨時查閱本機命盤與 ${KB_MANIFEST.dbFileCount} 座古籍百科`}
+        description={`加入主畫面後即直達 APP 書房，離線也能隨時查閱本機命盤與 ${KB_MANIFEST.dbFileCount} 座古籍百科`}
         icon={<Smartphone className="w-4 h-4" />}
         maxWidthClass="sm:max-w-md"
       >
         <div className="p-5 space-y-3 text-xs sm:text-[13px] leading-relaxed">
+          {isInAppBrowser && (
+            <div className="flex items-start gap-3 surface-card rounded-xl p-3 border border-[var(--accent-gold)]/45">
+              <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-lg pill-gold shrink-0">
+                00
+              </span>
+              <div>
+                <div className="font-bold text-[var(--text-main)]">
+                  先以 Safari 瀏覽器開啟此頁
+                </div>
+                <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
+                  您目前位於 App 內建瀏覽器，請點擊右上角或右下角選單並選擇「以預設瀏覽器／Safari 開啟」，再依下方步驟加入主畫面。
+                </div>
+              </div>
+            </div>
+          )}
           {[
             {
               step: "01",
@@ -341,7 +317,7 @@ export function PwaInstallBanner() {
             {
               step: "03",
               title: "點擊右上角「新增」即完成！",
-              desc: "桌面將出現「玄樞」專屬圖示，支援獨立全螢幕 App 體驗與離線閱讀。",
+              desc: "桌面將出現「玄樞」專屬圖示，點擊即直達 APP 書房並支援離線閱讀。",
             },
           ].map((item) => (
             <div
