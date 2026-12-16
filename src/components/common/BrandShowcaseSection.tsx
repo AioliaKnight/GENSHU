@@ -141,6 +141,51 @@ export function BrandShowcaseSection({
         </div>
       </div>
 
+      {/* 2.5 Classical Seven-Stage Philosophy Strip: 一命二運三風水，四積陰德五讀書，六名七相 */}
+      <div className="pt-4 border-t border-[var(--border-subtle)] space-y-3">
+        <div className="flex items-baseline justify-between gap-2 flex-wrap">
+          <div className="space-y-0.5">
+            <span className="text-[11px] font-bold tracking-[0.1em] tone-brand">
+              玄樞七階哲學・一命二運三風水，四積陰德五讀書，六名七相
+            </span>
+            <p className="text-[11px] text-[var(--text-muted)]">
+              先以八字定命、紫微與星曆論運為主軸，再以風水與姓名作後天微調，終以積德、讀書與身心氣色掌握人生主導權。
+            </p>
+          </div>
+          <span className="font-display-latin text-[10px] tracking-[0.16em] text-[var(--text-muted)] uppercase hidden sm:inline">
+            Seven Pillars of Agency
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+          {BRAND_IDENTITY.sevenPillarsOfDestiny.map((stage) => (
+            <div
+              key={stage.order}
+              className={`rounded-lg p-2.5 border space-y-1 ${
+                stage.tier === "先天主軸"
+                  ? "bg-[var(--accent-brand-bg)]/55 border-[var(--accent-brand)]/35"
+                  : stage.tier === "修身自主"
+                  ? "bg-[var(--accent-gold-bg)]/45 border-[var(--accent-gold)]/30"
+                  : "bg-[var(--bg-card-elevated)]/70 border-[var(--border-subtle)]"
+              }`}
+            >
+              <div className="flex items-center justify-between gap-1">
+                <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
+                  {stage.label}
+                </span>
+                <span className="text-[9.5px] px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)] shrink-0">
+                  {stage.tier}
+                </span>
+              </div>
+              <div className="text-[10px] font-semibold tone-gold">{stage.role}</div>
+              <p className="text-[10.5px] text-[var(--text-secondary)] leading-[1.6]">
+                {stage.meaning}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* 3. Everyday Lifestyle Moments Strip */}
       <div className="pt-4 border-t border-[var(--border-subtle)] space-y-3">
         <div className="flex items-center justify-between gap-2">

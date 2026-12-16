@@ -2,6 +2,11 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.14] - 2026-12-16
+### Added & Improved (Brand Philosophy — Seven Pillars of Destiny & Human Agency)
+- **品牌核心哲學單一來源（`src/lib/brand.ts`）**：新增 `BRAND_IDENTITY.sevenPillarsOfDestiny` 七階結構，將「一命二運三風水，四積陰德五讀書，六名七相」完整對應至 GENSHU · 玄樞的三層演算法權重與自我覺察模組，並同步融入品牌故事序言與「天賦出廠手冊」核心隱喻。
+- **品牌展示區與關於我們彈窗升級（`BrandShowcaseSection.tsx`, `CommercialInfoModal.tsx`）**：於品牌展示區新增「玄樞七階哲學」視覺導讀列（區分先天主軸／後天調適／修身自主三色階），並於「關於我們」彈窗與 FAQ 增補七階對應表與東西十脈主輔權重說明（八字 25% 定命＋紫微 22% 論運，姓名學 2% 後天輔參）。
+
 ## [v11.13] - 2026-12-16
 ### Changed (East-West Cross-Verification Hierarchy & Weighted-Impact Driver Ranking)
 - **三層主輔權重重構（`crossVerificationEngine.ts`）**：回歸傳統五術「一命二運三風水…六名」與天文精確度分級，將標準模式調整為東方 56%（**八字 25% 定命 ＋ 紫微 22% 論運**佔東方 84%，風水 4%・奇門 3%・**康熙姓名學降為 2% 後天輔參**）× 西方 44%（星盤 16%・吠陀月宿 10%・人類圖 9% 為主軸，塔羅 5%・靈數盧恩 4%）；時辰待定模式下姓名學亦嚴格維持 3%（不再膨脹至與紫微同級），將權重交由八字三柱（30%）與天文星曆（18%）承接。

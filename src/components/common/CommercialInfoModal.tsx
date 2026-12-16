@@ -31,8 +31,12 @@ const FAQ_ITEMS = [
     a: "完全不用擔心。全站只要帶有虛線底線的名詞，點一下就能看到「典籍原義 → 白話翻譯 → 日常怎麼用」，也可以隨時按 ⌘K 打開原典百科查詢。",
   },
   {
+    q: "為什麼東西驗證以八字與紫微為主，姓名學僅佔 2% 輔參？",
+    a: "GENSHU · 玄樞恪守傳統五術「一命二運三風水，四積陰德五讀書，六名七相」的主輔位階：東方陣營以八字定命（25%）搭配紫微論運（22%）佔據 84% 核心比重，西方以西洋星盤、吠陀月宿與人類圖為主軸；風水與奇門屬空間與時機輔助，而康熙五格姓名學屬於後天微調（2%），須服從八字喜用方向，絕不反客為主。",
+  },
+  {
     q: "如果不確定自己的出生時間（時辰），還能算嗎？",
-    a: "可以安心使用。只要勾選「不確定時辰」，系統會自動降低對時辰高度敏感的項目權重，改以八字年／月／日三柱、星盤太陽月亮、人類圖、姓名與本命牌為主軸分析，並清楚標示目前的參考精準度。",
+    a: "可以安心使用。只要勾選「不確定時辰」，系統會自動降低對時辰高度敏感的紫微與奇門權重，改以八字年／月／日三柱（30%）、星盤行星相位（18%）、印度月宿（12%）與人類圖（10%）為主軸分析，姓名學仍維持 3% 輔參，並清楚標示目前的參考精準度。",
   },
   {
     q: "我的姓名與生辰資料會被外流嗎？",
@@ -135,6 +139,44 @@ export function CommercialInfoModal({
                 <p className="text-[var(--text-muted)] leading-[1.8]">
                   {BRAND_IDENTITY.coreMetaphor.description}
                 </p>
+              </div>
+
+              {/* 2.5 Seven Pillars of Destiny & Human Agency */}
+              <div className="surface-elevated rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
+                <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                  <div className="text-[11px] font-bold tracking-[0.12em] tone-brand">
+                    一命二運三風水，四積陰德五讀書，六名七相
+                  </div>
+                  <span className="font-display-latin text-[10px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
+                    Classical Hierarchy × Modern Agency
+                  </span>
+                </div>
+                <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                  玄樞將這句千年古訓直接落實為系統的演算法權重與閱讀結構：先看清不可改易的先天命運底盤，再善用風水與姓名微調環境，最後把決定人生上限的力量交還給修心、學習與日常狀態。
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {BRAND_IDENTITY.sevenPillarsOfDestiny.map((stage) => (
+                    <div
+                      key={stage.order}
+                      className="rounded-lg bg-[var(--bg-card)] p-2.5 border border-[var(--border-subtle)] space-y-1"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
+                          {stage.label} · <span className="tone-gold">{stage.role}</span>
+                        </span>
+                        <span className="text-[10px] px-1.5 py-0.5 rounded surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)] shrink-0">
+                          {stage.tier}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                        {stage.meaning}
+                      </p>
+                      <div className="text-[10px] tone-brand font-medium">
+                        對應模組：{stage.genshuMapping}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
 
               {/* 3. For Every Journey */}
