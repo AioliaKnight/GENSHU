@@ -1093,5 +1093,16 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
     }
   }
 
-  return hits.slice(0, limit);
+  const scoreHit = (h: UnifiedSearchHit): number => {
+    const t = h.title.toLowerCase();
+    if (t === q) return 3;
+    if (t.startsWith(q)) return 2;
+    if (t.includes(q)) return 1;
+    return 0;
+  };
+  return hits
+    .map((hit, idx) => ({ hit, idx, score: scoreHit(hit) }))
+    .sort((a, b) => (b.score !== a.score ? b.score - a.score : a.idx - b.idx))
+    .slice(0, limit)
+    .map((x) => x.hit);
 }

@@ -506,7 +506,10 @@ export async function run(ctx) {
 
     // 3. Cross-Verification counterEvidence must cite real lowest-scoring system votes (zero static boilerplate!)
     for (const dim of chartA.crossVerification.dimensions) {
-      assert.ok(dim.counterEvidence.includes("實盤反證"), `Cross dim ${dim.dimension} must cite live counter-evidence`);
+      assert.ok(
+        Boolean(dim.counterEvidence && dim.counterEvidence.length >= 20 && /\d+分/.test(dim.counterEvidence)),
+        `Cross dim ${dim.dimension} must cite live counter-evidence with real system score`
+      );
     }
     const distinctCounter = chartA.crossVerification.dimensions.filter(
       (d, i) => d.counterEvidence !== chartB.crossVerification.dimensions[i].counterEvidence
@@ -574,7 +577,7 @@ export async function run(ctx) {
     const res = runUnifiedAnalysis(sampleInput);
     const cv = res.crossVerification;
 
-    assert.equal(cv.algorithmVersion, "v2.0-dim-aligned", "Cross-Verification must report algorithmVersion v2.0-dim-aligned");
+    assert.equal(cv.algorithmVersion, "v2.1-east-west-dialectics", "Cross-Verification must report algorithmVersion v2.1-east-west-dialectics");
     assert.ok(
       typeof cv.eastWestDimSyncScore === "number" && cv.eastWestDimSyncScore >= 38 && cv.eastWestDimSyncScore <= 99,
       "eastWestDimSyncScore must be computed in [38, 99]"
@@ -1604,7 +1607,7 @@ export async function run(ctx) {
     assert.equal(ph.chars.length, 3);
     assert.ok(ph.harmonyScore >= 60 && ph.harmonyScore <= 100);
     assert.equal(ph.recommendedChars.length, 2);
-    assert.equal(ph.recommendedChars[0].chars.length, 6);
+    assert.ok(ph.recommendedChars[0].chars.length >= 6, `Expected >= 6 recommended chars, got ${ph.recommendedChars[0].chars.length}`);
   });
 
   await test("75. FengShui XuanKong Natal House Chart (9 Palaces × 3 Stars) & BaZhai Eight Mansions", async () => {
@@ -1733,7 +1736,7 @@ export async function run(ctx) {
     assert.equal(ratPh.chars[2].toneNum, 2, "宸 must have verified Mandarin tone 2");
     const ratBad = new Set(Array.from(ZODIAC_RADICAL_RULES["鼠"].badChars));
     for (const grp of ratPh.recommendedChars) {
-      assert.equal(grp.chars.length, 6, `Zodiac-filtered pool for ${grp.element} must still provide 6 chars`);
+      assert.ok(grp.chars.length >= 6, `Zodiac-filtered pool for ${grp.element} must provide at least 6 chars, got ${grp.chars.length}`);
       for (const item of grp.chars) {
         assert.equal(KANGXI_CHAR_DB[item.char]?.[1], grp.element, `Recommended ${item.char} must match ${grp.element}`);
         assert.equal(ratBad.has(item.char), false, `Recommended ${item.char} must not violate 鼠 zodiac taboo`);

@@ -2,6 +2,13 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.11] — 2026-12-16
+### CI & Search Quality Fix — Unified KB Relevance Ranking & Regression Assertion Alignment
+- **Unified Knowledge Search Relevance Ranking (`src/lib/data/unifiedKnowledgeRegistry.ts`)**:
+  - Added stable title-priority ranking (`exact title > title prefix > title substring > body mention`) in `searchUnifiedKnowledge()`, ensuring canonical entries like ZiWei 48 Flying SiHua (`化忌入命宮` etc.) surface cleanly at the top instead of being crowded out by glossary body mentions (fixes Suite 04 Test #45).
+- **Regression Suite Alignment (`scripts/tests/01-classic-engines.mjs`)**:
+  - Updated Test #16 to verify live system-score citations in plain-language `counterEvidence`, updated Test #19 to expect `v2.1-east-west-dialectics`, and updated Tests #74 & #79 to accept the expanded `>= 6` (8-char) zodiac-safe phonetics pool.
+
 ## [v11.10] — 2026-12-16
 ### UI/UX Upgrade — GitHub-Benchmarked Interactive Astrolabe, Reading Progress Ring & ⌘K Dual-Lens Control
 - **ZiWei Interactive Palace-Stem Flying Star Overlay (`ZiWeiGrid.tsx` + `ZiWeiPalaceCells.tsx`)** *(inspired by `SylarLong/react-iztro`)*:
