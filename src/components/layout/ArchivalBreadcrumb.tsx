@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
   ChevronDown,
   ChevronLeft,
@@ -102,20 +103,15 @@ export function ArchivalBreadcrumb({
     >
       {/* Left: Whisper-Clean Single-Line Trail */}
       <ol className="flex items-center gap-1 min-w-0 flex-wrap text-xs">
-        <li className="shrink-0">
-          <button
-            type="button"
-            onClick={() => handleSelectTab("overview")}
-            className={`inline-flex items-center gap-1 px-1.5 py-1 rounded-md transition-colors cursor-pointer touch-manipulation ${
-              activeTab === "overview"
-                ? "tone-brand font-semibold"
-                : "text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)]"
-            }`}
-            title="返回天賦總覽首頁"
+        <li className="shrink-0 flex items-center gap-0.5">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1 px-1.5 py-1 rounded-md text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] transition-colors touch-manipulation"
+            title="返回 GENSHU · 玄樞 品牌首頁"
           >
             <Home className="w-3.5 h-3.5 shrink-0" />
-            <span className="hidden sm:inline">總覽</span>
-          </button>
+            <span className="hidden sm:inline">首頁</span>
+          </Link>
         </li>
 
         <li aria-hidden="true" className="text-[var(--text-muted)]/45 select-none px-0.5">/</li>

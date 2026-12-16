@@ -2421,3 +2421,64 @@ div[id] {
     gap: 0.32rem;
   }
 }
+
+/* === GENSHU · 玄樞 v9.96 Landing & 3-Layer Mobile Loading Animations === */
+@keyframes genshuSplashArc {
+  0% { stroke-dashoffset: 252; opacity: 0.25; }
+  75% { stroke-dashoffset: 26; opacity: 1; }
+  100% { stroke-dashoffset: 32; opacity: 1; }
+}
+@keyframes genshuSplashPivot {
+  0% { transform: scale(0.4); opacity: 0; }
+  55% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.95; }
+}
+@keyframes genshuSplashText {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes genshuRouteBar {
+  0% { transform: translateX(-100%); }
+  55% { transform: translateX(-18%); }
+  100% { transform: translateX(0%); }
+}
+@keyframes genshuHeroFloat {
+  0%, 100% { transform: scale(1.01) translate3d(0, 0, 0); }
+  50% { transform: scale(1.035) translate3d(-4px, -3px, 0); }
+}
+@keyframes genshuLoaderOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.genshu-splash-arc {
+  animation: genshuSplashArc 680ms var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)) forwards;
+}
+.genshu-splash-pivot {
+  transform-origin: 60px 60px;
+  animation: genshuSplashPivot 520ms var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)) 140ms both;
+}
+.genshu-splash-text {
+  animation: genshuSplashText 460ms var(--ease-out-ui, cubic-bezier(0.22, 1, 0.36, 1)) 180ms both;
+}
+.genshu-route-bar {
+  background: linear-gradient(90deg, transparent 0%, var(--accent-gold) 45%, var(--accent-brand) 100%);
+  animation: genshuRouteBar 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.genshu-hero-float {
+  animation: genshuHeroFloat 18s ease-in-out infinite;
+  will-change: transform;
+}
+.genshu-loader-orbit {
+  transform-origin: center;
+  animation: genshuLoaderOrbit 9s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .genshu-splash-arc,
+  .genshu-splash-pivot,
+  .genshu-splash-text,
+  .genshu-route-bar,
+  .genshu-hero-float,
+  .genshu-loader-orbit {
+    animation: none !important;
+  }
+}

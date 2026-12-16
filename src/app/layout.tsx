@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cinzel, Cormorant_Garamond, Inter } from "next/font/google";
 import { Toaster } from "sonner";
 import { AppMotionProvider } from "@/components/common/MotionPrimitives";
+import { MobileSplashLoader } from "@/components/common/MobileSplashLoader";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import "./globals.css";
 
@@ -177,7 +178,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
-        <AppMotionProvider>{children}</AppMotionProvider>
+        <AppMotionProvider>
+          <MobileSplashLoader />
+          {children}
+        </AppMotionProvider>
         <Toaster
           position="top-center"
           richColors

@@ -2,6 +2,17 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.96] — 2026-12-16 — 新增專屬品牌首頁 Landing Page、3 張 AI 生成宋代汝窯雙主題插畫與三層手機端載入動畫
+- **專屬品牌首頁與 Landing Page（`/` → `LandingPageClient.tsx`，原總論移至 `/overview`）**：
+  - 將 `https://www.genshu.app/` 升級為完整 SSR/SSG 品牌首頁，包含：Hero 視覺主軸（支援自動偵測已存命造的「續看命盤」按鈕）、免門檻「快速起盤體驗條」、東西雙鏡核心理念、三大未來垂直主力入口（塔羅／八字／紫微）＋ 6 層 19 卷互動導覽、透明方案比較（直連 `PRICING_PLANS`）與 5 題常見問題手風琴。
+  - 完整保留 `/?tab=xxx` 舊連結自動導向相容，並於 `ArchivalBreadcrumb.tsx` 提供一鍵返回 `/` 品牌首頁；`sitemap.xml` 升級為 21 條正式路由（`/` 優先級 `1.0`、`/overview` `0.96`）。
+- **AI 生成宋代汝窯編輯級品牌視覺資產（`public/brand/`）**：
+  - 依 CIS v6.2 規範生成並最佳化 3 張專屬主視覺：`landing-hero-day.jpg`（宣紙墨圓 × 茶金渾儀陽面主視覺）、`landing-hero-night.jpg`（松煙深墨 × 汝窯天青墨圓陰面主視覺，隨 `TaijiThemeToggle` 無縫切換）與 `landing-dual-mirror.jpg`（東方羅經 × 西洋星盤雙鏡概念圖）。
+- **三層手機端載入與微互動動畫系統（`MobileSplashLoader.tsx` + `StudioAppClient.tsx` + `globals.css`）**：
+  - **第一層（手機首次進站啟動過場）**：僅於手機視口首次工作階段觸發（`sessionStorage` 防重播、不阻擋 SSR），以純 SVG + CSS 呈現 850ms 的 Enso-Taiji 墨圓畫弧、茶金樞點綻放與品牌字標浮現，並完整尊重 `prefers-reduced-motion: reduce`。
+  - **第二層（頂部茶金路由細線）**：點擊首頁 CTA 或切換專館時立即於頂部呈現 `2.5px` 茶金漸層進度條。
+  - **第三層（Enso-Taiji 定盤儀載入骨架）**：升級 `PanelLoadingSkeleton` 為品牌化旋轉星儀與三段式實算狀態提示。
+
 ## [v9.95] — 2026-12-16 — 正式上線網域全面切換至 `https://www.genshu.app/` 並同步更新所有內部文件與 SEO 設定
 - **正式生產網域預設值切換（Canonical / Sitemap / Robots / OpenGraph）**：
   - 將 `.env.example`、`src/app/layout.tsx`、`src/app/robots.ts` 與 `src/lib/seoRoutes.ts` 的 `NEXT_PUBLIC_SITE_URL` 預設值全面由舊測試網域 `mingli-studio.vercel.app` 升級為正式網域 **`https://www.genshu.app`**，確保全站 20 條路由的 Canonical、OpenGraph、JSON-LD、`sitemap.xml` 與 `robots.txt` 一致指向正式網域。

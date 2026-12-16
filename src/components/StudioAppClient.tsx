@@ -36,17 +36,47 @@ import { AppDialog } from "@/components/common/AppDialog";
 
 function PanelLoadingSkeleton() {
   return (
-    <div className="antique-frame rounded-xl p-6 space-y-4">
-      <div className="flex items-center gap-3">
-        <div className="w-8 h-8 rounded-lg skeleton-shimmer shrink-0" />
-        <div className="space-y-2 flex-1">
-          <div className="h-4 w-44 rounded skeleton-shimmer" />
-          <div className="h-3 w-64 max-w-full rounded skeleton-shimmer" />
+    <div className="antique-frame rounded-xl p-6 space-y-5" role="status" aria-label="正在載入專館與校準星曆">
+      <div className="flex items-center gap-3.5">
+        <div className="relative w-10 h-10 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 48 48" className="w-10 h-10" aria-hidden="true">
+            <circle
+              cx="24"
+              cy="24"
+              r="20"
+              fill="none"
+              stroke="var(--accent-gold)"
+              strokeOpacity="0.35"
+              strokeWidth="1.2"
+              strokeDasharray="4 4"
+              className="genshu-loader-orbit"
+            />
+            <circle
+              cx="24"
+              cy="24"
+              r="14"
+              fill="none"
+              stroke="var(--accent-brand)"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeDasharray="62 26"
+              className="genshu-loader-orbit"
+            />
+            <circle cx="24" cy="24" r="2.5" fill="var(--accent-gold)" />
+          </svg>
+        </div>
+        <div className="space-y-1 flex-1 min-w-0">
+          <div className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
+            正在校準真太陽時與典籍座標…
+          </div>
+          <div className="text-[11px] text-[var(--text-muted)]">
+            東方五脈 × 西方五脈確定性引擎同步運算中
+          </div>
         </div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="h-44 rounded-xl skeleton-shimmer" />
-        <div className="h-44 rounded-xl skeleton-shimmer" />
+        <div className="h-40 rounded-xl skeleton-shimmer" />
+        <div className="h-40 rounded-xl skeleton-shimmer" />
       </div>
     </div>
   );

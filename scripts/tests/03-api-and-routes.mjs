@@ -326,7 +326,7 @@ export async function run(ctx) {
 
     // 1) All 19 studio routes registered with unique slugs, paths, titles & descriptions
     assert.equal(STUDIO_ROUTES.length, 20, "Must register all 20 studio routes");
-    assert.equal(MODULE_SLUGS.length, 19, "Must expose 19 non-root static module slugs");
+    assert.equal(MODULE_SLUGS.length, 20, "Must expose all 20 static studio module slugs including /overview");
     const uniquePaths = new Set(STUDIO_ROUTES.map((r) => r.path));
     const uniqueTitles = new Set(STUDIO_ROUTES.map((r) => r.title));
     assert.equal(uniquePaths.size, 20, "Every route must have a unique canonical path");
@@ -337,7 +337,7 @@ export async function run(ctx) {
     }
 
     // 2) Path resolution supports canonical paths & legacy ?tab= links
-    assert.equal(getPathForTab("overview"), "/");
+    assert.equal(getPathForTab("overview"), "/overview");
     assert.equal(getPathForTab("bazi"), "/bazi");
     assert.equal(getStudioRouteBySlug("ziwei")?.tab, "ziwei");
     assert.equal(getStudioRouteBySlug("nonexistent"), null);

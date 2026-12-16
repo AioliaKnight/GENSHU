@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { StudioAppClient } from "@/components/StudioAppClient";
-import { buildRouteJsonLd, buildRouteMetadata } from "@/lib/seoRoutes";
+import { LandingPageClient } from "@/components/landing/LandingPageClient";
+import { buildLandingJsonLd, buildLandingMetadata } from "@/lib/seoRoutes";
 
-export const metadata: Metadata = buildRouteMetadata("overview");
+export const metadata: Metadata = buildLandingMetadata();
 
 export default function HomePage() {
-  const jsonLd = buildRouteJsonLd("overview");
+  const jsonLd = buildLandingJsonLd();
 
   return (
     <>
@@ -13,7 +13,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <StudioAppClient initialTab="overview" />
+      <LandingPageClient />
     </>
   );
 }

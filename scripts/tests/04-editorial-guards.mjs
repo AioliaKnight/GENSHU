@@ -795,5 +795,17 @@ export async function run(ctx) {
         `${path.relative(ROOT, domainFile)} must default to official domain https://www.genshu.app`
       );
     }
+    // 16. Dedicated Landing Page, AI Gallery Artworks & Mobile Splash Loader Guard (v9.96)
+    for (const art of [
+      "public/brand/landing-hero-day.jpg",
+      "public/brand/landing-hero-night.jpg",
+      "public/brand/landing-dual-mirror.jpg",
+    ]) {
+      assert.ok(fs.existsSync(path.join(ROOT, art)), `Landing Page AI artwork must exist: ${art}`);
+    }
+    const pageSrc = fs.readFileSync(path.join(SRC, "app", "page.tsx"), "utf8");
+    assert.ok(pageSrc.includes("LandingPageClient"), "Root page.tsx must render dedicated LandingPageClient");
+    const layoutSrc2 = fs.readFileSync(path.join(SRC, "app", "layout.tsx"), "utf8");
+    assert.ok(layoutSrc2.includes("MobileSplashLoader"), "Root layout.tsx must mount MobileSplashLoader");
   });
 }

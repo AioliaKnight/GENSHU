@@ -28,14 +28,14 @@ export interface StudioRouteConfig {
 export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
   {
     tab: "overview",
-    slug: "",
-    path: "/",
+    slug: "overview",
+    path: "/overview",
     name: "原廠總論",
-    title: "GENSHU · 玄樞｜你的天賦出廠手冊・天文實算 × 東西十脈自我覺察平台",
+    title: "原廠總論・十脈交叉命盤總覽",
     description:
       `結合天文曆法實算與 ${KB_MANIFEST.dbFileCount} 座古典與實戰原典庫的天賦出廠手冊：整合真太陽時子平八字、紫微斗數、易經梅花、NASA 西洋星盤、人類圖與 78 張偉特塔羅，透過東西十脈交叉論證提升自我覺察。`,
     keywords: ["GENSHU", "玄樞", "天機玄樞", "八字排盤", "紫微斗數", "西洋星盤", "人類圖", "十脈交叉驗證"],
-    priority: 1.0,
+    priority: 0.96,
     changeFrequency: "daily",
   },
   {
@@ -321,14 +321,62 @@ export function resolveTabFromLocation(pathname: string, search = ""): TabKey | 
 }
 
 /** Generate complete route-specific Next.js Metadata with canonical URL & OpenGraph/Twitter tags */
+/** Generate Metadata for the official Brand Landing Page ("/") */
+export function buildLandingMetadata(): Metadata {
+  const title = "GENSHU · 玄樞｜你的天賦出廠手冊・天文實算 × 東西十脈自我覺察平台";
+  const description = `結合天文曆法實算與 ${KB_MANIFEST.dbFileCount} 座古典與實戰原典庫的天賦出廠手冊：整合真太陽時子平八字、紫微斗數、易經梅花、NASA 西洋星盤、人類圖與 78 張偉特塔羅，零 AI 幻覺確定性十脈映照。`;
+  return {
+    title: { absolute: title },
+    description,
+    keywords: ["GENSHU", "玄樞", "天賦出廠手冊", "八字排盤", "紫微斗數", "偉特塔羅", "西洋星盤", "人類圖", "十脈交叉驗證"],
+    alternates: { canonical: "/" },
+    openGraph: {
+      type: "website",
+      locale: "zh_TW",
+      url: SITE_URL,
+      siteName: SITE_BRAND,
+      title,
+      description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+  };
+}
+
+/** Generate JSON-LD structured data for the official Brand Landing Page ("/") */
+export function buildLandingJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}#website`,
+        name: SITE_BRAND,
+        url: SITE_URL,
+        inLanguage: "zh-Hant",
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}#landing`,
+        url: SITE_URL,
+        name: "GENSHU · 玄樞｜你的天賦出廠手冊・東西十脈映照",
+        isPartOf: { "@id": `${SITE_URL}#website` },
+        inLanguage: "zh-Hant",
+      },
+    ],
+  };
+}
+
 export function buildRouteMetadata(tab: TabKey): Metadata {
   const route = getStudioRouteByTab(tab);
-  const isHome = route.tab === "overview";
-  const fullUrl = isHome ? SITE_URL : `${SITE_URL}${route.path}`;
-  const fullTitle = isHome ? route.title : `${route.title}｜${SITE_BRAND}`;
+  const fullUrl = `${SITE_URL}${route.path}`;
+  const fullTitle = `${route.title}｜${SITE_BRAND}`;
 
   return {
-    title: isHome ? { absolute: route.title } : route.title,
+    title: route.title,
     description: route.description,
     keywords: route.keywords,
     alternates: {
