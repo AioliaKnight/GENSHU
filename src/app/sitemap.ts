@@ -16,6 +16,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "daily",
       priority: 0.92,
     },
+    {
+      url: `${SITE_URL}/onboarding`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.88,
+    },
     ...STUDIO_ROUTES.map((route) => ({
       url: `${SITE_URL}${route.path}`,
       lastModified: now,

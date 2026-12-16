@@ -533,5 +533,17 @@ export async function run(ctx) {
     const appHomeSrc = fs.readFileSync(path.join(process.cwd(), "src/components/home/AppHomeClient.tsx"), "utf8");
     assert.ok(appHomeSrc.includes("AccountCloudDialog") && appHomeSrc.includes('href="/login"') && !appHomeSrc.includes("overflow-x-auto"), "App Home must wire AccountCloudDialog, /login entry, and zero hidden horizontal scroll");
     assert.ok(appHomeSrc.includes("ShichenCelestialHalo") && appHomeSrc.includes("AnimatePresence") && appHomeSrc.includes("useReducedMotion"), "App Home must include reduced-motion-safe celestial animation & segmented transitions");
+
+    // 7) Minimalist 4-Step Ritual Onboarding (/onboarding) + Collectible Editorial Art Cards & 9:16 PNG Renderer
+    for (const ritualFile of [
+      "src/app/onboarding/page.tsx",
+      "src/components/onboarding/RitualOnboardingClient.tsx",
+      "src/components/onboarding/OnboardingArtCards.tsx",
+      "src/lib/renderers/onboardingMonographRenderer.ts",
+    ]) {
+      assert.ok(fs.existsSync(path.join(process.cwd(), ritualFile)), `Ritual onboarding file must exist: ${ritualFile}`);
+    }
+    const onboardingClientSrc = fs.readFileSync(path.join(process.cwd(), "src/components/onboarding/RitualOnboardingClient.tsx"), "utf8");
+    assert.ok(onboardingClientSrc.includes("CelestialCalibrationStage") && onboardingClientSrc.includes("OnboardingArtCards") && onboardingClientSrc.includes("renderOnboardingMonographPng") && !onboardingClientSrc.includes("overflow-x-auto"), "RitualOnboardingClient must wire celestial calibration, art cards, PNG export & zero hidden horizontal scroll");
   });
 }

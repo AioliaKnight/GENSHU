@@ -481,7 +481,7 @@ export function AppHomeClient() {
                 transition={{ duration: 0.14 }}
               >
                 <Link
-                  href="/overview"
+                  href={activeForm ? "/overview" : "/onboarding"}
                   className="flex items-center justify-between gap-3 rounded-xl surface-elevated border border-[var(--border-strong)]/70 hover:border-[var(--accent-brand)] px-3.5 py-3 transition-colors group"
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -496,16 +496,16 @@ export function AppHomeClient() {
                     </span>
                     <div className="min-w-0">
                       <div className="font-bold text-[13.5px] text-[var(--text-main)] truncate">
-                        {activeName || "建立專屬命盤"}
+                        {activeName || "四步啟盤儀式"}
                       </div>
                       <div className="text-[11px] font-mono text-[var(--text-muted)] truncate mt-0.5">
-                        {activeBirthSummary || "輸入生辰，開啟東西十脈"}
+                        {activeBirthSummary || "生成你的專屬天賦藝術字卡"}
                       </div>
                     </div>
                   </div>
 
                   <span className="min-h-[36px] px-3.5 py-1.5 rounded-lg btn-imperial text-xs font-bold inline-flex items-center gap-1 shrink-0">
-                    <span>{activeForm ? "十脈總論" : "開始排盤"}</span>
+                    <span>{activeForm ? "十脈總論" : "開啟儀式"}</span>
                     <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </Link>
@@ -670,12 +670,20 @@ export function AppHomeClient() {
               </div>
 
               {shelfTab === "profiles" ? (
-                <Link
-                  href="/overview"
-                  className="text-[11.5px] font-semibold tone-brand hover:underline"
-                >
-                  管理
-                </Link>
+                <div className="flex items-center gap-3">
+                  <Link
+                    href="/onboarding"
+                    className="text-[11.5px] font-semibold tone-gold hover:underline"
+                  >
+                    啟盤字卡
+                  </Link>
+                  <Link
+                    href="/overview"
+                    className="text-[11.5px] font-semibold tone-brand hover:underline"
+                  >
+                    管理
+                  </Link>
+                </div>
               ) : (
                 <button
                   type="button"
@@ -698,14 +706,14 @@ export function AppHomeClient() {
                 >
                   {pinnedProfiles.length === 0 ? (
                     <Link
-                      href="/overview"
+                      href="/onboarding"
                       className="flex items-center justify-between gap-3 rounded-xl reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3.5 py-3 transition-colors group"
                     >
                       <span className="text-xs text-[var(--text-muted)]">
-                        尚無收藏命造，新增後可一鍵切換
+                        尚無收藏命造，透過啟盤儀式建立
                       </span>
                       <span className="text-xs font-bold tone-brand inline-flex items-center gap-0.5 shrink-0">
-                        新增
+                        啟盤
                         <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                       </span>
                     </Link>

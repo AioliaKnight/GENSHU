@@ -214,7 +214,7 @@ async function auditRoute(context, baseUrl, routePath, label) {
     if (status < 200 || status >= 400) {
       issues.push(`HTTP ${status}`);
     }
-    const minTextLen = routePath === "/login" ? 30 : 120;
+    const minTextLen = routePath === "/login" || routePath === "/onboarding" ? 30 : 120;
     if (metrics.textLen < minTextLen) {
       issues.push(`Thin/empty body (${metrics.textLen} chars)`);
     }
@@ -395,10 +395,10 @@ async function runSuite() {
   });
 
   const allPaths = loadCanonicalRoutePaths();
-  const appAndLegalPaths = ["/home", "/login", "/privacy", "/terms", "/support"];
+  const appAndLegalPaths = ["/home", "/login", "/onboarding", "/privacy", "/terms", "/support"];
   const desktopYangPaths = [...allPaths, ...appAndLegalPaths];
   const mobileYangPaths = [...allPaths, ...appAndLegalPaths];
-  const yinSamplePaths = ["/", "/home", "/login", "/bazi", "/ziwei", "/tarot", "/timing", "/kabbalah", "/living-chart", "/privacy"];
+  const yinSamplePaths = ["/", "/home", "/login", "/onboarding", "/bazi", "/ziwei", "/tarot", "/timing", "/kabbalah", "/living-chart", "/privacy"];
 
   const matrices = [
     {

@@ -2,6 +2,19 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.48] - 2026-12-17
+### Added (Minimalist 4-Step Ritual Onboarding `/onboarding` & Collectible Art Typography Cards)
+- **極簡四步啟盤儀式（`/onboarding` · `RitualOnboardingClient.tsx`）**：借鏡當代報刊極簡儀式美學並融合宋瓷平塗規範（CIS v6.2），提供單題一步步推進的全螢幕引導體驗：
+  - **01 稱呼與陰陽**（底線極簡輸入 + 乾坤造 `layoutId` 彈簧切換）→ **02 降生之日**（陽曆／農曆／閏月切換 + 大字等寬日期讀數）→ **03 破曉或星夜**（精準時分 + 十二時辰 4×3 快捷格 + 三柱待定切換）→ **04 經緯坐標**（全球 42 座城市即時搜尋 + 3×3 熱門城市與即時經緯顯示）。
+  - 頂部 4 段式細線進度條、左右平滑方向切換動畫與陽／陰雙極即時切換。
+- **天文星軌校準過場動畫（`CelestialCalibrationStage`）**：提交後與 `/api/analyze` 確定性十脈引擎並行運作，以三層反向旋轉渾天星軌刻度環、點陣星圈與三階段校準字幕（真太陽時 → 四柱紫微 → 星盤十脈），將排盤等待轉化為靜謐的天文開啟儀式，並自動寫入本機命造與 IndexedDB 快取。
+- **三款可切換藝術典藏字卡 + 9:16 高解析 PNG 匯出（`OnboardingArtCards.tsx`, `onboardingMonographRenderer.ts`）**：
+  - **NO. 01 原廠三印**：點描星環（Stipple Halftone SVG）× 超大宋體日主印記 × 拉丁元素副標 × 報刊三欄「八字格局／紫微命宮／星盤三印」。
+  - **NO. 02 能量宣言**：報刊大字對聯金句 × 雙欄「宜 DO ／ 忌 DON'T」行動手札 × 喜用五行與人類圖。
+  - **NO. 03 十脈星圖**：純細線六維幾何星圖 SVG × 東西十脈共振指數與核心關鍵詞。
+  - 支援一鍵於純客戶端 HTML5 Canvas 產出 `1080×1920`（9:16 IG Story / Threads 專用）陽／陰雙版典藏海報 PNG。
+- **無縫接入 APP 首頁與測試守門**：`/home` 新用戶主卡與「啟盤字卡」入口直連 `/onboarding`；同步註冊至 `sitemap.ts`、Test #72 與 Playwright 68 項 E2E 瀏覽器測試。
+
 ## [v11.47] - 2026-12-17
 ### Improved (Mobile App Home `/home` Streamlined Layout & Song-Edition Motion)
 - **極簡重構手機 APP 首頁與精緻動效（`src/components/home/AppHomeClient.tsx`）**：
