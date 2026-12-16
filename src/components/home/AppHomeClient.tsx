@@ -4,14 +4,17 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { toast } from "sonner";
 import {
   Activity,
-  ArrowRight,
+  ArrowUpRight,
   BookOpen,
   Calendar,
+  ChevronRight,
   Cloud,
   Compass,
+  Grid2x2,
   HardDrive,
   Home,
   LogIn,
@@ -21,20 +24,13 @@ import {
   User,
   Wand2,
 } from "lucide-react";
-import {
-  BrandEmblem,
-  BrandLockup,
-  CelestialArchivalBackdrop,
-} from "@/components/common/BrandEmblem";
+import { BrandEmblem, BrandLockup } from "@/components/common/BrandEmblem";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { NAV_GROUPS } from "@/components/layout/MobileBottomNav";
-import { SUB_BRAND_KILN_PALETTE } from "@/lib/palette";
-import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { getPathForTab } from "@/lib/seoRoutes";
 import {
   STORAGE_KEYS,
   bootstrapVaultDB,
-  getVaultStats,
   idbListDivinationLogs,
   readStorage,
   writeStorage,
@@ -52,25 +48,37 @@ const PwaInstallBanner = dynamic(
   { ssr: false }
 );
 
-const SHICHEN_GREETINGS: Array<{ start: number; end: number; shichen: string; greeting: string; cue: string }> = [
-  { start: 23, end: 24, shichen: "子時", greeting: "夜闌靜思", cue: "適合沉澱思緒、抽一張塔羅或回顧今日筆記" },
-  { start: 0, end: 1, shichen: "子時", greeting: "夜闌靜思", cue: "適合沉澱思緒、抽一張塔羅或回顧今日筆記" },
-  { start: 1, end: 5, shichen: "丑寅時", greeting: "黎明前夕", cue: "萬籟俱寂之時，宜養精蓄銳、安頓身心" },
-  { start: 5, end: 9, shichen: "卯辰時", greeting: "晨光初啟", cue: "展開今日節奏：先看今日吉時與 15 秒活盤脈搏" },
-  { start: 9, end: 13, shichen: "巳午時", greeting: "日正當中", cue: "適合推進關鍵決策，對照十脈優勢把握進攻節點" },
-  { start: 13, end: 17, shichen: "未申時", greeting: "午後從容", cue: "適合校準人際合作、翻閱典籍百科或雙人合盤" },
-  { start: 17, end: 21, shichen: "酉戌時", greeting: "暮色歸心", cue: "為今日收尾復盤，記錄 15 秒狀態與直覺備忘" },
-  { start: 21, end: 23, shichen: "亥時", greeting: "靜夜安神", cue: "卸下白日緊繃，以柔和節律為明日蓄能" },
+const SONG_EASE = [0.22, 1, 0.36, 1] as const;
+
+const SHICHEN_GREETINGS: Array<{
+  start: number;
+  end: number;
+  shichen: string;
+  greeting: string;
+  cue: string;
+}> = [
+  { start: 23, end: 24, shichen: "子時", greeting: "夜闌靜思", cue: "靜心收束今日，留白安神" },
+  { start: 0, end: 1, shichen: "子時", greeting: "夜闌靜思", cue: "靜心收束今日，留白安神" },
+  { start: 1, end: 5, shichen: "丑寅時", greeting: "黎明前夕", cue: "萬籟俱寂，宜養精蓄銳" },
+  { start: 5, end: 9, shichen: "卯辰時", greeting: "晨光初啟", cue: "觀今日吉時，定一天步調" },
+  { start: 9, end: 13, shichen: "巳午時", greeting: "日正當中", cue: "氣機正旺，宜推進要事" },
+  { start: 13, end: 17, shichen: "未申時", greeting: "午後從容", cue: "校準節奏，從容應對變化" },
+  { start: 17, end: 21, shichen: "酉戌時", greeting: "暮色歸心", cue: "收尾復盤，記錄今日脈搏" },
+  { start: 21, end: 23, shichen: "亥時", greeting: "靜夜安神", cue: "卸下緊繃，為明日靜心蓄能" },
 ];
 
-function computeLiveShichenMeta(): { shichen: string; greeting: string; cue: string; dateLabel: string } {
+function computeLiveShichenMeta(): {
+  shichen: string;
+  greeting: string;
+  cue: string;
+  dateLabel: string;
+} {
   const now = new Date();
   const h = now.getHours();
   const matched =
     SHICHEN_GREETINGS.find((g) => h >= g.start && h < g.end) ?? SHICHEN_GREETINGS[3];
   const dateLabel = now.toLocaleDateString("zh-TW", {
-    year: "numeric",
-    month: "long",
+    month: "numeric",
     day: "numeric",
     weekday: "short",
   });
@@ -86,41 +94,107 @@ const FLAGSHIP_TILES = [
   {
     kiln: "flagship" as const,
     href: "/overview",
-    badge: SUB_BRAND_KILN_PALETTE.flagship.kilnName,
-    title: "十脈原廠總論",
-    desc: "六維天賦雷達、東西交叉印證與年度節奏全貌",
+    title: "十脈總論",
+    sub: "天賦全貌",
   },
   {
     kiln: "bazi" as const,
     href: "/bazi",
-    badge: SUB_BRAND_KILN_PALETTE.bazi.kilnName,
-    title: "真太陽時八字",
-    desc: "四柱原局、窮通調候、56 神煞與 45 年運勢線",
+    title: "子平八字",
+    sub: "真太陽時",
   },
   {
     kiln: "ziwei" as const,
     href: "/ziwei",
-    badge: SUB_BRAND_KILN_PALETTE.ziwei.kilnName,
-    title: "紫微十二宮盤",
-    desc: "三代疊宮、北派 48 飛星四化與 36 古賦實盤",
+    title: "紫微斗數",
+    sub: "飛星四化",
   },
   {
     kiln: "tarot" as const,
     href: "/tarot",
-    badge: SUB_BRAND_KILN_PALETTE.tarot.kilnName,
-    title: "78 張偉特塔羅",
-    desc: "實圖三軸牌面互動、10 大牌陣與卡巴拉連動",
+    title: "偉特塔羅",
+    sub: "三軸牌陣",
   },
 ] as const;
 
+const LAYER_SHORT_LABELS: Record<string, string> = {
+  "01": "總覽",
+  "02": "東方",
+  "03": "西方",
+  "04": "占決",
+  "05": "行運",
+  "06": "造物",
+};
+
+/**
+ * Ambient Song-Edition Celestial Orbital Ring for the App Home Hero.
+ * Echoes the Login armillary aesthetic while remaining whisper-quiet & reduced-motion safe.
+ */
+function ShichenCelestialHalo() {
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none select-none absolute -top-10 -right-10 sm:-top-8 sm:-right-6 w-48 h-48 sm:w-56 sm:h-56 opacity-65"
+    >
+      <motion.div
+        className="absolute inset-6 rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle, color-mix(in srgb, var(--accent-brand) 12%, transparent) 0%, transparent 72%)",
+        }}
+        animate={prefersReduced ? undefined : { scale: [0.95, 1.06, 0.95], opacity: [0.55, 0.95, 0.55] }}
+        transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.svg
+        viewBox="0 0 220 220"
+        className="absolute inset-0 w-full h-full"
+        animate={prefersReduced ? undefined : { rotate: 360 }}
+        transition={{ duration: 68, repeat: Infinity, ease: "linear" }}
+      >
+        <circle
+          cx="110"
+          cy="110"
+          r="98"
+          fill="none"
+          stroke="var(--border-strong)"
+          strokeWidth="0.85"
+          strokeDasharray="3 6"
+        />
+        <circle cx="110" cy="12" r="2.8" fill="var(--accent-gold)" />
+      </motion.svg>
+      <motion.svg
+        viewBox="0 0 220 220"
+        className="absolute inset-0 w-full h-full"
+        animate={prefersReduced ? undefined : { rotate: -360 }}
+        transition={{ duration: 42, repeat: Infinity, ease: "linear" }}
+      >
+        <circle
+          cx="110"
+          cy="110"
+          r="68"
+          fill="none"
+          stroke="var(--accent-brand)"
+          strokeOpacity="0.34"
+          strokeWidth="0.9"
+          strokeDasharray="20 12 4 12"
+        />
+        <circle cx="178" cy="110" r="2.3" fill="var(--accent-cinnabar)" />
+      </motion.svg>
+    </div>
+  );
+}
+
 export function AppHomeClient() {
   const router = useRouter();
+  const prefersReduced = useReducedMotion();
   const [isYin, setIsYin] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const [timeMeta, setTimeMeta] = useState({
-    shichen: "書房時刻",
-    greeting: "歡迎回到玄樞書房",
-    cue: "以天文曆法實算與東西十脈，安靜看清今日步調",
+    shichen: "書房",
+    greeting: "玄樞書房",
+    cue: "靜心觀盤，看清今日步調",
     dateLabel: "",
   });
 
@@ -128,7 +202,10 @@ export function AppHomeClient() {
   const [savedProfiles, setSavedProfiles] = useState<SavedProfileItem[]>([]);
   const [recentLogs, setRecentLogs] = useState<UnifiedDivinationLog[]>([]);
   const [emaDaysCount, setEmaDaysCount] = useState(0);
-  const [vaultKB, setVaultKB] = useState("0.0");
+
+  const [shelfTab, setShelfTab] = useState<"profiles" | "logs">("profiles");
+  const [activeLayerCode, setActiveLayerCode] = useState<string>(NAV_GROUPS[0]?.code ?? "01");
+  const [showAllLayers, setShowAllLayers] = useState(false);
 
   const [showCloudDialog, setShowCloudDialog] = useState(false);
   const [authSession, setAuthSession] = useState<AuthSessionState>({
@@ -143,15 +220,13 @@ export function AppHomeClient() {
       await bootstrapVaultDB();
       const lastForm = readStorage<BirthFormState | null>(STORAGE_KEYS.LAST_FORM, null);
       const profiles = readStorage<SavedProfileItem[]>(STORAGE_KEYS.SAVED_PROFILES, []);
-      const stats = getVaultStats();
       setActiveForm(lastForm);
       setSavedProfiles(Array.isArray(profiles) ? profiles : []);
-      setVaultKB(stats.totalKB);
 
       const rawEma = window.localStorage.getItem("genshu_daily_ema_entries_v1");
       if (rawEma) {
         const parsed = JSON.parse(rawEma);
-        if (Array.isArray(parsed)) setEmaDaysCount(parsed.length);
+        setEmaDaysCount(Array.isArray(parsed) ? parsed.length : 0);
       } else {
         setEmaDaysCount(0);
       }
@@ -195,15 +270,15 @@ export function AppHomeClient() {
       const authStatus = sp.get("auth");
       if (authStatus) {
         if (authStatus === "connected") {
-          toast.success("已連結 Google 帳號，可立即同步或還原雲端備份");
+          toast.success("已連結 Google 帳號，可立即同步雲端備份");
           setShowCloudDialog(true);
         } else if (authStatus === "cancelled") {
-          toast.info("已取消 Google 登入，目前以本機免註冊模式使用");
+          toast.info("已取消 Google 登入，目前以本機模式使用");
         } else if (authStatus === "unconfigured") {
-          toast.info("目前尚未啟用 Google 雲端憑證，可先使用本機備份檔功能");
+          toast.info("可先使用本機備份檔功能");
           setShowCloudDialog(true);
         } else if (authStatus === "error" || authStatus === "invalid_state") {
-          toast.error("Google 帳號驗證未完成，請再試一次");
+          toast.error("Google 驗證未完成，請再試一次");
         }
         sp.delete("auth");
         const cleanQuery = sp.toString();
@@ -250,16 +325,16 @@ export function AppHomeClient() {
       targetYear: new Date().getFullYear(),
     };
     writeStorage(STORAGE_KEYS.LAST_FORM, nextForm);
-    toast.success(`已切換至「${nextForm.name}」，正在開啟十脈總論`);
+    toast.success(`已切換至「${nextForm.name}」`);
     router.push("/overview");
   };
 
   const activeName = activeForm?.name?.trim() || "";
   const activeBirthSummary = activeForm
-    ? `${activeForm.calendarType === "lunar" ? "農曆" : "陽曆"} ${activeForm.year}-${String(activeForm.month).padStart(2, "0")}-${String(activeForm.day).padStart(2, "0")} ${
+    ? `${activeForm.calendarType === "lunar" ? "農" : "陽"} ${activeForm.year}.${String(activeForm.month).padStart(2, "0")}.${String(activeForm.day).padStart(2, "0")}${
         activeForm.unknownTime
-          ? "（不確定時辰）"
-          : `${String(activeForm.hour).padStart(2, "0")}:${String(activeForm.minute).padStart(2, "0")}`
+          ? ""
+          : ` ${String(activeForm.hour).padStart(2, "0")}:${String(activeForm.minute).padStart(2, "0")}`
       }`
     : null;
 
@@ -267,39 +342,56 @@ export function AppHomeClient() {
     .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)))
     .slice(0, 4);
 
+  const selectedLayer =
+    NAV_GROUPS.find((g) => g.code === activeLayerCode) ?? NAV_GROUPS[0];
+
+  const fadeUp = (delay = 0) =>
+    prefersReduced
+      ? {}
+      : {
+          initial: { opacity: 0, y: 10 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.36, delay, ease: SONG_EASE },
+        };
+
   return (
     <div className={isYin ? "theme-ink min-h-[100dvh]" : "min-h-[100dvh]"}>
       <div className="min-h-[100dvh] flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] relative overflow-x-clip pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-10">
-        {/* Sticky App Home Header */}
-        <header className="sticky top-0 z-30 pt-[env(safe-area-inset-top)] border-b border-[var(--border-subtle)]/85 bg-[var(--bg-page)]/92 backdrop-blur-xl">
+        {/* Minimal Sticky App Bar */}
+        <header className="sticky top-0 z-30 pt-[env(safe-area-inset-top)] border-b border-[var(--border-subtle)]/80 bg-[var(--bg-page)]/92 backdrop-blur-xl">
           <div className="header-brand-hairline w-full" aria-hidden="true" />
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2.5">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
             <Link href="/home" className="flex items-center min-w-0">
-              <BrandLockup size="md" variant="seal" subtitle="APP 隨身書房" interactive />
+              <BrandLockup size="sm" variant="seal" interactive />
             </Link>
 
-            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              <button
+            <div className="flex items-center gap-1.5 shrink-0">
+              <motion.button
                 type="button"
+                whileTap={prefersReduced ? undefined : { scale: 0.94 }}
                 onClick={() => setShowCloudDialog(true)}
-                className={`min-h-[40px] sm:min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl surface-card border text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer btn-tactile ${
+                className={`min-h-[38px] px-2.5 py-1.5 rounded-xl surface-card border text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                   authSession.authenticated
                     ? "border-[var(--accent-brand)]/45"
                     : "border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                 }`}
-                aria-label="開啟雲端與本機資料備份中心"
+                aria-label="雲端與本機資料備份"
               >
-                <Cloud className={`w-3.5 h-3.5 ${authSession.authenticated ? "tone-brand" : "text-[var(--text-secondary)]"}`} />
+                <Cloud
+                  className={`w-3.5 h-3.5 ${
+                    authSession.authenticated ? "tone-brand" : "text-[var(--text-secondary)]"
+                  }`}
+                />
                 <span className="hidden sm:inline">
-                  {authSession.authenticated ? "雲端同步" : "備份還原"}
+                  {authSession.authenticated ? "已同步" : "備份"}
                 </span>
-              </button>
+              </motion.button>
 
               {authSession.authenticated && authSession.user ? (
                 <Link
                   href="/login"
-                  className="min-h-[40px] sm:min-h-[36px] px-2.5 py-1.5 rounded-xl surface-card border border-[var(--accent-brand)]/40 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-main)] btn-tactile"
-                  title={`${authSession.user.name} (${authSession.user.email})`}
+                  className="min-h-[38px] px-2 py-1 rounded-xl surface-card border border-[var(--accent-brand)]/40 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-main)] btn-tactile"
+                  title={authSession.user.name}
                 >
                   {authSession.user.picture ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -312,14 +404,14 @@ export function AppHomeClient() {
                   ) : (
                     <User className="w-3.5 h-3.5 tone-brand" />
                   )}
-                  <span className="hidden md:inline max-w-[80px] truncate">
+                  <span className="hidden sm:inline max-w-[76px] truncate">
                     {authSession.user.name}
                   </span>
                 </Link>
               ) : (
                 <Link
                   href="/login"
-                  className="min-h-[40px] sm:min-h-[36px] px-3 py-1.5 rounded-xl surface-card border border-[var(--border-strong)] hover:border-[var(--accent-brand)] inline-flex items-center gap-1.5 text-xs font-bold text-[var(--text-main)] btn-tactile"
+                  className="min-h-[38px] px-3 py-1.5 rounded-xl surface-card border border-[var(--border-strong)] hover:border-[var(--accent-brand)] inline-flex items-center gap-1.5 text-xs font-bold text-[var(--text-main)] btn-tactile"
                 >
                   <LogIn className="w-3.5 h-3.5 tone-brand" />
                   <span>登入</span>
@@ -333,464 +425,530 @@ export function AppHomeClient() {
 
         <main
           id="main-content"
-          className="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-7"
+          className="relative z-10 flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-7 space-y-5 sm:space-y-6"
         >
           <PwaInstallBanner />
 
-          {/* 1. Personal App Hero & Active Profile Card */}
-          <section className="relative antique-frame rounded-2xl p-5 sm:p-7 overflow-hidden">
-            <CelestialArchivalBackdrop align="right" motif="sumi" className="opacity-30" />
+          {/* 1. Unified Celestial Shichen Hero & Active Profile Card */}
+          <motion.section
+            {...fadeUp(0)}
+            className="relative antique-frame rounded-2xl p-5 sm:p-6 overflow-hidden"
+          >
+            <ShichenCelestialHalo />
 
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <div className="lg:col-span-7 space-y-4">
-                <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono tracking-[0.14em] text-[var(--text-muted)]">
-                  <span className="px-2 py-0.5 rounded-md pill-brand font-bold">
+            <div className="relative z-10 space-y-4">
+              {/* Top Shichen & Storage Status Pill Row */}
+              <div className="flex items-center justify-between gap-2 text-[11px] font-mono tracking-[0.12em] text-[var(--text-muted)]">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="px-2 py-0.5 rounded-md pill-brand font-bold shrink-0">
                     {timeMeta.shichen}
                   </span>
-                  {timeMeta.dateLabel && <span>{timeMeta.dateLabel}</span>}
-                  <span>·</span>
-                  <span>
-                    {authSession.authenticated && authSession.user
-                      ? `${authSession.user.name} 的書房`
-                      : "本機私密書房"}
-                  </span>
+                  {timeMeta.dateLabel && <span className="truncate">{timeMeta.dateLabel}</span>}
                 </div>
 
-                <div className="space-y-2">
-                  <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.03em] text-[var(--text-main)] leading-snug">
-                    {activeName
-                      ? `${activeName}，${timeMeta.greeting}`
-                      : `GENSHU · 玄樞｜${timeMeta.greeting}`}
-                  </h1>
-                  <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed max-w-[54ch]">
-                    {timeMeta.cue}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                  <Link
-                    href="/overview"
-                    className="min-h-[44px] px-5 py-2.5 rounded-xl btn-imperial text-xs sm:text-sm font-bold inline-flex items-center gap-2 btn-tactile"
-                  >
-                    <span>{activeForm ? "繼續閱讀十脈總論" : "開始建立我的命盤"}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                  <Link
-                    href="/living-chart"
-                    className="min-h-[44px] px-4 py-2.5 rounded-xl surface-card border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs sm:text-sm font-semibold text-[var(--text-main)] inline-flex items-center gap-1.5 btn-tactile"
-                  >
-                    <Activity className="w-4 h-4 tone-brand" />
-                    <span>今日活盤打卡</span>
-                  </Link>
-                  <Link
-                    href="/tarot"
-                    className="min-h-[44px] px-4 py-2.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs sm:text-sm font-semibold text-[var(--text-main)] inline-flex items-center gap-1.5 btn-tactile"
-                  >
-                    <Wand2 className="w-4 h-4 tone-gold" />
-                    <span>抽一張塔羅</span>
-                  </Link>
-                </div>
-              </div>
-
-              {/* Right: Active Profile + Cloud Sync Mini-Dashboard */}
-              <div className="lg:col-span-5">
-                <div className="rounded-xl surface-elevated border border-[var(--border-strong)]/70 p-4 space-y-3.5 text-xs">
-                  <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)]">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span
-                        className={`w-9 h-9 rounded-xl flex items-center justify-center font-serif-editorial font-bold text-sm shrink-0 ${
-                          activeForm?.gender === "female"
-                            ? "monogram-seal-female"
-                            : "monogram-seal-male"
-                        }`}
-                      >
-                        {(activeName || "玄").slice(0, 1)}
-                      </span>
-                      <div className="min-w-0">
-                        <div className="font-bold text-sm text-[var(--text-main)] truncate">
-                          {activeName || "尚未建立專屬命造"}
-                        </div>
-                        <div className="text-[11px] font-mono text-[var(--text-muted)] truncate">
-                          {activeBirthSummary || "進入總論輸入出生年月日時即可排盤"}
-                        </div>
-                      </div>
-                    </div>
-                    <Link
-                      href="/overview"
-                      className="text-[11px] font-bold tone-brand hover:underline shrink-0"
-                    >
-                      {activeForm ? "檢視" : "建立"}
-                    </Link>
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-2 text-center">
-                    <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] px-2 py-2">
-                      <div className="text-[10px] text-[var(--text-muted)]">收藏命造</div>
-                      <div className="font-mono font-bold text-sm text-[var(--text-main)] mt-0.5">
-                        {hydrated ? savedProfiles.length : 0} 組
-                      </div>
-                    </div>
-                    <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] px-2 py-2">
-                      <div className="text-[10px] text-[var(--text-muted)]">活盤打卡</div>
-                      <div className="font-mono font-bold text-sm tone-brand mt-0.5">
-                        {hydrated ? emaDaysCount : 0} 天
-                      </div>
-                    </div>
-                    <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] px-2 py-2">
-                      <div className="text-[10px] text-[var(--text-muted)]">本機容量</div>
-                      <div className="font-mono font-bold text-sm tone-gold mt-0.5">
-                        {hydrated ? vaultKB : "0.0"} KB
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-2 pt-1 text-[11px]">
-                    <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
-                      {authSession.authenticated ? (
-                        <>
-                          <ShieldCheck className="w-3.5 h-3.5 tone-jade shrink-0" />
-                          <span>已連結 Google 雲端備份</span>
-                        </>
-                      ) : (
-                        <>
-                          <HardDrive className="w-3.5 h-3.5 tone-gold shrink-0" />
-                          <span>本機私密儲存中</span>
-                        </>
-                      )}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setShowCloudDialog(true)}
-                      className="tone-brand font-bold hover:underline cursor-pointer"
-                    >
-                      {authSession.authenticated ? "管理雲端同步" : "登入／備份還原"}
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* 2. Today's 3 Daily Rituals */}
-          <section className="space-y-3">
-            <div className="flex items-baseline justify-between gap-2">
-              <div>
-                <div className="text-[10.5px] font-mono uppercase tracking-[0.18em] tone-gold font-bold">
-                  DAILY RITUALS · 今日覺察節奏
-                </div>
-                <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
-                  今天從這三件小事開始
-                </h2>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-              {[
-                {
-                  href: "/tarot",
-                  icon: Wand2,
-                  tag: "每日占卜",
-                  title: "今日靜心塔羅一牌",
-                  desc: "抽取今日專屬偉特牌面，檢視視線互動與正向覺察提醒。",
-                  cta: "抽今日牌",
-                },
-                {
-                  href: "/timing",
-                  icon: Calendar,
-                  tag: "擇吉黃曆",
-                  title: "今日十二時辰吉時與方位",
-                  desc: "查看喜財福神方位、八宅玄空九宮與個人八字加權好日子。",
-                  cta: "查今日吉時",
-                },
-                {
-                  href: "/living-chart",
-                  icon: Activity,
-                  tag: `已累積 ${emaDaysCount} 天`,
-                  title: "15 秒活盤脈搏微校準",
-                  desc: "記錄今日能量與專注狀態，動態微調五行氣機與行動配比。",
-                  cta: "開始 15 秒打卡",
-                },
-              ].map((card) => {
-                const Icon = card.icon;
-                return (
-                  <Link
-                    key={card.href}
-                    href={card.href}
-                    className="surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex flex-col justify-between gap-3 group"
-                  >
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="w-8 h-8 rounded-xl surface-elevated border border-[var(--border-subtle)] flex items-center justify-center">
-                          <Icon className="w-4 h-4 tone-brand" />
-                        </span>
-                        <span className="text-[10.5px] font-mono px-2 py-0.5 rounded-md reading-well border border-[var(--border-subtle)] text-[var(--text-muted)]">
-                          {card.tag}
-                        </span>
-                      </div>
-                      <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors">
-                        {card.title}
-                      </h3>
-                      <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                        {card.desc}
-                      </p>
-                    </div>
-                    <div className="text-xs font-bold tone-brand inline-flex items-center gap-1">
-                      <span>{card.cta}</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* 3. Four-Kiln Flagship Modules (Same-Kiln Distinct-Glaze CIS v6.2) */}
-          <section className="space-y-3">
-            <div className="flex items-baseline justify-between gap-2">
-              <div>
-                <div className="text-[10.5px] font-mono uppercase tracking-[0.18em] tone-brand font-bold">
-                  CORE PILLARS · 四大常用核心專館
-                </div>
-                <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
-                  常用主館直達
-                </h2>
-              </div>
-              <Link
-                href="/cross"
-                className="text-xs font-semibold tone-brand hover:underline inline-flex items-center gap-1"
-              >
-                <span>東西十脈對照</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              {FLAGSHIP_TILES.map((tile) => (
-                <Link
-                  key={tile.href}
-                  href={tile.href}
-                  className="surface-card rounded-2xl p-4 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-colors flex flex-col justify-between gap-3 group"
-                >
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <BrandEmblem size={34} kiln={tile.kiln} />
-                      <span className="text-[10px] font-mono text-[var(--text-muted)]">
-                        {tile.badge}
-                      </span>
-                    </div>
-                    <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors">
-                      {tile.title}
-                    </h3>
-                    <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                      {tile.desc}
-                    </p>
-                  </div>
-                  <div className="text-[11.5px] font-semibold text-[var(--text-secondary)] group-hover:text-[var(--accent-brand)] inline-flex items-center gap-1">
-                    <span>進入專館</span>
-                    <ArrowRight className="w-3 h-3" />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-
-          {/* 4. Saved Profiles & Recent Divination Shelf */}
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            {/* Saved Profiles Quick Switcher */}
-            <div className="lg:col-span-6 surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)] flex items-center gap-1.5">
-                  <Star className="w-4 h-4 tone-gold" />
-                  我的命造收藏庫
-                </h2>
-                <Link href="/overview" className="text-xs font-semibold tone-brand hover:underline">
-                  管理全部
-                </Link>
-              </div>
-
-              {pinnedProfiles.length === 0 ? (
-                <div className="rounded-xl reading-well border border-[var(--border-subtle)] p-4 text-xs text-[var(--text-muted)] space-y-2">
-                  <p className="leading-relaxed">
-                    尚未收藏親友或個人命造檔案。建立後可於此一鍵切換命盤，並快速帶入雙人三脈合盤。
-                  </p>
-                  <Link
-                    href="/overview"
-                    className="inline-flex items-center gap-1 font-bold tone-brand hover:underline"
-                  >
-                    <span>前往建立第一組命造</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {pinnedProfiles.map((p) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => handleQuickSwitchProfile(p)}
-                      className="text-left rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] p-3 flex items-center gap-2.5 cursor-pointer transition-colors"
-                    >
-                      <span
-                        className={`w-8 h-8 rounded-lg flex items-center justify-center font-serif-editorial font-bold text-xs shrink-0 ${
-                          p.gender === "female" ? "monogram-seal-female" : "monogram-seal-male"
-                        }`}
-                      >
-                        {(p.name || "緣").slice(0, 1)}
-                      </span>
-                      <div className="min-w-0">
-                        <div className="text-xs font-bold text-[var(--text-main)] truncate">
-                          {p.name}
-                        </div>
-                        <div className="text-[10.5px] font-mono text-[var(--text-muted)] truncate">
-                          {p.date} · {p.tag || "本人"}
-                        </div>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Recent Divination Logs */}
-            <div className="lg:col-span-6 surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)] flex items-center gap-1.5">
-                  <BookOpen className="w-4 h-4 tone-brand" />
-                  近期占卜覺察日誌
-                </h2>
                 <button
                   type="button"
                   onClick={() => setShowCloudDialog(true)}
-                  className="text-xs font-semibold tone-brand hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[10.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors cursor-pointer shrink-0"
                 >
-                  備份與匯出
+                  {authSession.authenticated ? (
+                    <>
+                      <ShieldCheck className="w-3 h-3 tone-jade" />
+                      <span>雲端已連</span>
+                    </>
+                  ) : (
+                    <>
+                      <HardDrive className="w-3 h-3 tone-gold" />
+                      <span>本機金庫</span>
+                    </>
+                  )}
                 </button>
               </div>
 
-              {recentLogs.length === 0 ? (
-                <div className="rounded-xl reading-well border border-[var(--border-subtle)] p-4 text-xs text-[var(--text-muted)] space-y-2">
-                  <p className="leading-relaxed">
-                    您抽過的偉特塔羅、北歐盧恩與京房六爻紀錄會自動歸檔於本機日誌，並可隨時同步至個人 Google 雲端。
-                  </p>
-                  <div className="flex flex-wrap gap-3 font-bold">
-                    <Link href="/tarot" className="tone-brand hover:underline">
-                      偉特塔羅
-                    </Link>
-                    <Link href="/runes" className="tone-gold hover:underline">
-                      北歐盧恩
-                    </Link>
-                    <Link href="/liuyao" className="text-[var(--text-main)] hover:underline">
-                      京房六爻
-                    </Link>
-                  </div>
-                </div>
-              ) : (
-                <div className="space-y-2">
-                  {recentLogs.map((log) => (
-                    <Link
-                      key={log.id}
-                      href={log.kind === "tarot" ? "/tarot" : log.kind === "runes" ? "/runes" : "/liuyao"}
-                      className="block rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3 py-2.5 transition-colors"
-                    >
-                      <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="font-bold text-[var(--text-main)] truncate">
-                          {log.title}
-                        </span>
-                        <span className="text-[10px] font-mono text-[var(--text-muted)] shrink-0">
-                          {log.createdAt}
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-[var(--text-muted)] truncate mt-0.5">
-                        {log.question} — {log.summary}
-                      </p>
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-          </section>
-
-          {/* 5. Complete 6-Layer × 20-Module Full App Directory (Zero Horizontal Scroll!) */}
-          <section className="space-y-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div>
-                <div className="text-[10.5px] font-mono uppercase tracking-[0.18em] tone-brand font-bold">
-                  COMPLETE STUDIO INDEX · 六層二十卷完整專館
-                </div>
-                <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
-                  全部 20 座功能專館（內建 {KB_MANIFEST.dbFileCount} 座典籍庫）
-                </h2>
+              {/* Clean Greeting */}
+              <div className="space-y-1 pr-10">
+                <h1 className="font-serif-editorial text-2xl sm:text-[28px] font-bold tracking-[0.03em] text-[var(--text-main)] leading-snug">
+                  {activeName ? `${activeName}，${timeMeta.greeting}` : timeMeta.greeting}
+                </h1>
+                <p className="text-xs sm:text-[13px] text-[var(--text-secondary)]">
+                  {timeMeta.cue}
+                </p>
               </div>
-              <Link href="/" className="text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] hover:underline">
-                檢視品牌介紹頁
+
+              {/* Compact Embedded Active Profile & Primary Action */}
+              <motion.div
+                whileTap={prefersReduced ? undefined : { scale: 0.985 }}
+                transition={{ duration: 0.14 }}
+              >
+                <Link
+                  href="/overview"
+                  className="flex items-center justify-between gap-3 rounded-xl surface-elevated border border-[var(--border-strong)]/70 hover:border-[var(--accent-brand)] px-3.5 py-3 transition-colors group"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center font-serif-editorial font-bold text-sm shrink-0 ${
+                        activeForm?.gender === "female"
+                          ? "monogram-seal-female"
+                          : "monogram-seal-male"
+                      }`}
+                    >
+                      {(activeName || "玄").slice(0, 1)}
+                    </span>
+                    <div className="min-w-0">
+                      <div className="font-bold text-[13.5px] text-[var(--text-main)] truncate">
+                        {activeName || "建立專屬命盤"}
+                      </div>
+                      <div className="text-[11px] font-mono text-[var(--text-muted)] truncate mt-0.5">
+                        {activeBirthSummary || "輸入生辰，開啟東西十脈"}
+                      </div>
+                    </div>
+                  </div>
+
+                  <span className="min-h-[36px] px-3.5 py-1.5 rounded-lg btn-imperial text-xs font-bold inline-flex items-center gap-1 shrink-0">
+                    <span>{activeForm ? "十脈總論" : "開始排盤"}</span>
+                    <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
+              </motion.div>
+            </div>
+          </motion.section>
+
+          {/* 2. Today's 3-Column Tactile Ritual Dock (Zero Prose Bloat) */}
+          <motion.section {...fadeUp(0.06)} aria-label="今日三韻" className="grid grid-cols-3 gap-2.5 sm:gap-3">
+            {[
+              {
+                href: "/tarot",
+                icon: Wand2,
+                title: "今日塔羅",
+                sub: "靜心抽一牌",
+                tone: "tone-gold",
+              },
+              {
+                href: "/timing",
+                icon: Calendar,
+                title: "今日吉時",
+                sub: "時辰與方位",
+                tone: "tone-brand",
+              },
+              {
+                href: "/living-chart",
+                icon: Activity,
+                title: "活盤脈搏",
+                sub: hydrated && emaDaysCount > 0 ? `已記 ${emaDaysCount} 天` : "15 秒打卡",
+                tone: "tone-jade",
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={item.href}
+                  whileTap={prefersReduced ? undefined : { scale: 0.95 }}
+                  transition={{ type: "spring", stiffness: 420, damping: 28 }}
+                >
+                  <Link
+                    href={item.href}
+                    className="h-full surface-card rounded-2xl px-3 py-3.5 sm:p-4 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex flex-col items-center text-center gap-2 group"
+                  >
+                    <span className="w-9 h-9 rounded-xl surface-elevated border border-[var(--border-subtle)] flex items-center justify-center group-hover:border-[var(--border-strong)] transition-colors">
+                      <Icon className={`w-4 h-4 ${item.tone}`} />
+                    </span>
+                    <div className="space-y-0.5 min-w-0">
+                      <div className="font-serif-editorial font-bold text-[13px] sm:text-sm text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors">
+                        {item.title}
+                      </div>
+                      <div className="text-[10.5px] text-[var(--text-muted)] truncate">
+                        {item.sub}
+                      </div>
+                    </div>
+                  </Link>
+                </motion.div>
+              );
+            })}
+          </motion.section>
+
+          {/* 3. Four-Kiln Signature Grid (2×2 Mobile / 4-Col Desktop) */}
+          <motion.section {...fadeUp(0.11)} className="space-y-2.5">
+            <div className="flex items-center justify-between px-0.5">
+              <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
+                四大專館
+              </h2>
+              <Link
+                href="/cross"
+                className="text-[11.5px] font-semibold tone-brand hover:underline inline-flex items-center gap-0.5"
+              >
+                <span>十脈對照</span>
+                <ChevronRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {NAV_GROUPS.map((group) => (
-                <div
-                  key={group.code}
-                  className="surface-card rounded-2xl p-4 border border-[var(--border-subtle)] space-y-3"
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+              {FLAGSHIP_TILES.map((tile) => (
+                <motion.div
+                  key={tile.href}
+                  whileTap={prefersReduced ? undefined : { scale: 0.96 }}
+                  transition={{ type: "spring", stiffness: 420, damping: 28 }}
                 >
-                  <div className="space-y-0.5 pb-2 border-b border-[var(--border-subtle)]/80">
-                    <div className="text-[10px] font-mono tracking-[0.14em] tone-gold font-bold">
-                      LAYER {group.code}
+                  <Link
+                    href={tile.href}
+                    className="h-full surface-card rounded-2xl p-3.5 sm:p-4 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-colors flex flex-col justify-between gap-3 group"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <BrandEmblem size={32} kiln={tile.kiln} />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-brand)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </div>
-                    <h3 className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
-                      {group.group}
-                    </h3>
-                  </div>
-                  <div className="space-y-1.5">
-                    {group.items.map((item) => {
-                      const Icon = item.icon;
-                      return (
-                        <Link
-                          key={item.key}
-                          href={getPathForTab(item.key)}
-                          className="flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-xl hover:bg-[var(--bg-card-elevated)] transition-colors group"
-                        >
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            <Icon className="w-3.5 h-3.5 tone-brand shrink-0" />
-                            <div className="min-w-0">
-                              <div className="text-xs font-semibold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate">
-                                {item.label}
-                              </div>
-                              <div className="text-[10.5px] text-[var(--text-muted)] truncate">
-                                {item.desc}
-                              </div>
-                            </div>
-                          </div>
-                          <ArrowRight className="w-3 h-3 text-[var(--text-muted)] group-hover:text-[var(--accent-brand)] shrink-0" />
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
+                    <div>
+                      <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors">
+                        {tile.title}
+                      </div>
+                      <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                        {tile.sub}
+                      </div>
+                    </div>
+                  </Link>
+                </motion.div>
               ))}
             </div>
-          </section>
+          </motion.section>
 
-          {/* Compact Legal & Compliance Footer */}
-          <footer className="pt-5 border-t border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-2 flex-wrap">
-              <ShieldCheck className="w-3.5 h-3.5 tone-jade shrink-0" />
-              <span>GENSHU · 玄樞｜本機優先・僅供自我覺察與文化參考（非醫療、法律或投資建議）</span>
+          {/* 4. Unified Personal Shelf (Animated Segmented Switcher: 收藏命造 | 近期日誌) */}
+          <motion.section
+            {...fadeUp(0.16)}
+            className="surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div
+                role="tablist"
+                aria-label="我的書房紀錄"
+                className="inline-grid grid-cols-2 p-0.5 rounded-xl surface-elevated border border-[var(--border-subtle)]"
+              >
+                {[
+                  {
+                    id: "profiles" as const,
+                    label: "命造",
+                    count: hydrated ? savedProfiles.length : 0,
+                    icon: Star,
+                  },
+                  {
+                    id: "logs" as const,
+                    label: "日誌",
+                    count: hydrated ? recentLogs.length : 0,
+                    icon: BookOpen,
+                  },
+                ].map((tab) => {
+                  const active = shelfTab === tab.id;
+                  const Icon = tab.icon;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setShelfTab(tab.id)}
+                      className={`relative px-3 py-1.5 rounded-[10px] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+                        active ? "text-[var(--text-main)]" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="home-shelf-pill"
+                          transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                          className="absolute inset-0 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-subtle)]"
+                        />
+                      )}
+                      <span className="relative z-10 inline-flex items-center gap-1">
+                        <Icon className="w-3.5 h-3.5 tone-brand" />
+                        <span>{tab.label}</span>
+                        {tab.count > 0 && (
+                          <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                            {tab.count}
+                          </span>
+                        )}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {shelfTab === "profiles" ? (
+                <Link
+                  href="/overview"
+                  className="text-[11.5px] font-semibold tone-brand hover:underline"
+                >
+                  管理
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setShowCloudDialog(true)}
+                  className="text-[11.5px] font-semibold tone-brand hover:underline cursor-pointer"
+                >
+                  備份
+                </button>
+              )}
             </div>
-            <div className="flex flex-wrap items-center gap-3.5 font-medium">
-              <Link href="/" className="hover:text-[var(--text-main)]">
-                品牌首頁
+
+            <AnimatePresence mode="wait" initial={false}>
+              {shelfTab === "profiles" ? (
+                <motion.div
+                  key="profiles"
+                  initial={prefersReduced ? false : { opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
+                  transition={{ duration: 0.18, ease: SONG_EASE }}
+                >
+                  {pinnedProfiles.length === 0 ? (
+                    <Link
+                      href="/overview"
+                      className="flex items-center justify-between gap-3 rounded-xl reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3.5 py-3 transition-colors group"
+                    >
+                      <span className="text-xs text-[var(--text-muted)]">
+                        尚無收藏命造，新增後可一鍵切換
+                      </span>
+                      <span className="text-xs font-bold tone-brand inline-flex items-center gap-0.5 shrink-0">
+                        新增
+                        <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                      </span>
+                    </Link>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {pinnedProfiles.map((p) => (
+                        <motion.button
+                          key={p.id}
+                          type="button"
+                          whileTap={prefersReduced ? undefined : { scale: 0.97 }}
+                          onClick={() => handleQuickSwitchProfile(p)}
+                          className="text-left rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3 py-2.5 flex items-center gap-2.5 cursor-pointer transition-colors"
+                        >
+                          <span
+                            className={`w-8 h-8 rounded-lg flex items-center justify-center font-serif-editorial font-bold text-xs shrink-0 ${
+                              p.gender === "female"
+                                ? "monogram-seal-female"
+                                : "monogram-seal-male"
+                            }`}
+                          >
+                            {(p.name || "緣").slice(0, 1)}
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <div className="text-xs font-bold text-[var(--text-main)] truncate">
+                              {p.name}
+                            </div>
+                            <div className="text-[10.5px] font-mono text-[var(--text-muted)] truncate">
+                              {p.date} · {p.tag || "本人"}
+                            </div>
+                          </div>
+                          <ChevronRight className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
+                        </motion.button>
+                      ))}
+                    </div>
+                  )}
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="logs"
+                  initial={prefersReduced ? false : { opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
+                  transition={{ duration: 0.18, ease: SONG_EASE }}
+                >
+                  {recentLogs.length === 0 ? (
+                    <div className="flex items-center justify-between gap-2 rounded-xl reading-well border border-[var(--border-subtle)] px-3.5 py-3 text-xs">
+                      <span className="text-[var(--text-muted)]">尚無近期占卜紀錄</span>
+                      <div className="flex items-center gap-3 font-bold shrink-0">
+                        <Link href="/tarot" className="tone-brand hover:underline">
+                          塔羅
+                        </Link>
+                        <Link href="/runes" className="tone-gold hover:underline">
+                          盧恩
+                        </Link>
+                        <Link href="/liuyao" className="text-[var(--text-main)] hover:underline">
+                          六爻
+                        </Link>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="space-y-1.5">
+                      {recentLogs.map((log) => (
+                        <Link
+                          key={log.id}
+                          href={
+                            log.kind === "tarot"
+                              ? "/tarot"
+                              : log.kind === "runes"
+                              ? "/runes"
+                              : "/liuyao"
+                          }
+                          className="flex items-center justify-between gap-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3 py-2.5 transition-colors"
+                        >
+                          <div className="min-w-0">
+                            <div className="text-xs font-bold text-[var(--text-main)] truncate">
+                              {log.title}
+                            </div>
+                            <div className="text-[11px] text-[var(--text-muted)] truncate">
+                              {log.question || log.summary}
+                            </div>
+                          </div>
+                          <span className="text-[10px] font-mono text-[var(--text-muted)] shrink-0">
+                            {log.createdAt}
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.section>
+
+          {/* 5. Interactive 6-Layer Studio Index (Clean Grid Switcher — Zero Scroll Wall) */}
+          <motion.section {...fadeUp(0.21)} className="space-y-3">
+            <div className="flex items-center justify-between px-0.5">
+              <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
+                全部專館
+              </h2>
+              <button
+                type="button"
+                onClick={() => setShowAllLayers((v) => !v)}
+                className="text-[11.5px] font-semibold text-[var(--text-muted)] hover:text-[var(--accent-brand)] inline-flex items-center gap-1 cursor-pointer transition-colors"
+              >
+                <Grid2x2 className="w-3.5 h-3.5" />
+                <span>{showAllLayers ? "分層收合" : "展開全部"}</span>
+              </button>
+            </div>
+
+            {!showAllLayers ? (
+              <div className="space-y-3">
+                {/* 6-Layer Wrapped Grid (Zero Horizontal Scroll) */}
+                <div
+                  role="tablist"
+                  aria-label="專館分類"
+                  className="grid grid-cols-3 sm:grid-cols-6 gap-1.5"
+                >
+                  {NAV_GROUPS.map((group) => {
+                    const active = group.code === activeLayerCode;
+                    return (
+                      <button
+                        key={group.code}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setActiveLayerCode(group.code)}
+                        className={`relative min-h-[38px] px-2 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition-colors border ${
+                          active
+                            ? "border-[var(--accent-brand)]/55 text-[var(--text-main)]"
+                            : "border-[var(--border-subtle)] surface-card text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                        }`}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="home-layer-pill"
+                            transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                            className="absolute inset-0 rounded-xl surface-elevated"
+                          />
+                        )}
+                        <span className="relative z-10 inline-flex items-center justify-center gap-1">
+                          <span className="font-mono text-[10px] tone-gold">{group.code}</span>
+                          <span>{LAYER_SHORT_LABELS[group.code] ?? group.group.slice(0, 2)}</span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Selected Layer Tiles */}
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={selectedLayer.code}
+                    initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
+                    transition={{ duration: 0.2, ease: SONG_EASE }}
+                    className="grid grid-cols-2 sm:grid-cols-3 gap-2.5"
+                  >
+                    {selectedLayer.items.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <motion.div
+                          key={item.key}
+                          whileTap={prefersReduced ? undefined : { scale: 0.97 }}
+                        >
+                          <Link
+                            href={getPathForTab(item.key)}
+                            className="h-full surface-card rounded-xl px-3.5 py-3 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex items-center justify-between gap-2 group"
+                          >
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <span className="w-7 h-7 rounded-lg surface-elevated border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
+                                <Icon className="w-3.5 h-3.5 tone-brand" />
+                              </span>
+                              <span className="text-xs font-bold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate transition-colors">
+                                {item.label}
+                              </span>
+                            </div>
+                            <ChevronRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-brand)] shrink-0 transition-transform group-hover:translate-x-0.5" />
+                          </Link>
+                        </motion.div>
+                      );
+                    })}
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            ) : (
+              <motion.div
+                initial={prefersReduced ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.22 }}
+                className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+              >
+                {NAV_GROUPS.map((group) => (
+                  <div
+                    key={group.code}
+                    className="surface-card rounded-2xl p-3.5 border border-[var(--border-subtle)] space-y-2"
+                  >
+                    <div className="flex items-center gap-2 pb-1.5 border-b border-[var(--border-subtle)]/70">
+                      <span className="font-mono text-[10px] font-bold tone-gold">
+                        {group.code}
+                      </span>
+                      <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
+                        {LAYER_SHORT_LABELS[group.code] ?? group.group}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {group.items.map((item) => {
+                        const Icon = item.icon;
+                        return (
+                          <Link
+                            key={item.key}
+                            href={getPathForTab(item.key)}
+                            className="flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-[var(--bg-card-elevated)] transition-colors group"
+                          >
+                            <Icon className="w-3.5 h-3.5 tone-brand shrink-0" />
+                            <span className="text-xs font-semibold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate">
+                              {item.label}
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
+            )}
+          </motion.section>
+
+          {/* Whisper-Quiet Legal Footer */}
+          <footer className="pt-4 border-t border-[var(--border-subtle)]/70 text-[11px] text-[var(--text-muted)] flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">
+            <span>僅供自我覺察與文化參考</span>
+            <div className="flex flex-wrap items-center justify-center gap-3.5">
+              <Link href="/" className="hover:text-[var(--text-main)] transition-colors">
+                介紹頁
               </Link>
-              <Link href="/login" className="hover:text-[var(--text-main)]">
-                帳號登入
+              <Link href="/privacy" className="hover:text-[var(--text-main)] transition-colors">
+                隱私
               </Link>
-              <Link href="/privacy" className="hover:text-[var(--text-main)]">
-                隱私權政策
+              <Link href="/terms" className="hover:text-[var(--text-main)] transition-colors">
+                條款
               </Link>
-              <Link href="/terms" className="hover:text-[var(--text-main)]">
-                服務條款
-              </Link>
-              <Link href="/support" className="hover:text-[var(--text-main)]">
-                支援與資料刪除
+              <Link href="/support" className="hover:text-[var(--text-main)] transition-colors">
+                支援
               </Link>
             </div>
           </footer>
@@ -807,7 +965,12 @@ export function AppHomeClient() {
               { href: "/overview", label: "總論", icon: Sparkles, active: false },
               { href: "/bazi", label: "八字", icon: Compass, active: false },
               { href: "/tarot", label: "塔羅", icon: Wand2, active: false },
-              { href: "/login", label: authSession.authenticated ? "帳號" : "登入", icon: User, active: false },
+              {
+                href: "/login",
+                label: authSession.authenticated ? "帳號" : "登入",
+                icon: User,
+                active: false,
+              },
             ].map((slot) => {
               const Icon = slot.icon;
               return (
@@ -815,10 +978,18 @@ export function AppHomeClient() {
                   key={slot.href}
                   href={slot.href}
                   aria-current={slot.active ? "page" : undefined}
-                  className={`flex flex-col items-center justify-center gap-0.5 text-[10.5px] font-semibold transition-colors ${
-                    slot.active ? "tone-brand" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                  className={`relative flex flex-col items-center justify-center gap-0.5 text-[10.5px] font-semibold transition-colors active:scale-95 ${
+                    slot.active
+                      ? "tone-brand"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                   }`}
                 >
+                  {slot.active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-0 inset-x-5 h-[2px] rounded-full bg-[var(--accent-brand)]"
+                    />
+                  )}
                   <Icon className="w-4 h-4" />
                   <span>{slot.label}</span>
                 </Link>

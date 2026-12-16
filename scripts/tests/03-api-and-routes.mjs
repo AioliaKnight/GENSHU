@@ -532,5 +532,6 @@ export async function run(ctx) {
     assert.ok(loginSrc.includes("/api/auth/google") && loginSrc.includes("先不登入") && loginSrc.includes('href="/privacy"') && loginSrc.includes('href="/terms"'), "Login screen must provide Google sign-in, guest skip (Apple 5.1.1(v)), and /privacy + /terms links");
     const appHomeSrc = fs.readFileSync(path.join(process.cwd(), "src/components/home/AppHomeClient.tsx"), "utf8");
     assert.ok(appHomeSrc.includes("AccountCloudDialog") && appHomeSrc.includes('href="/login"') && !appHomeSrc.includes("overflow-x-auto"), "App Home must wire AccountCloudDialog, /login entry, and zero hidden horizontal scroll");
+    assert.ok(appHomeSrc.includes("ShichenCelestialHalo") && appHomeSrc.includes("AnimatePresence") && appHomeSrc.includes("useReducedMotion"), "App Home must include reduced-motion-safe celestial animation & segmented transitions");
   });
 }

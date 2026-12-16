@@ -2,6 +2,18 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.47] - 2026-12-17
+### Improved (Mobile App Home `/home` Streamlined Layout & Song-Edition Motion)
+- **極簡重構手機 APP 首頁與精緻動效（`src/components/home/AppHomeClient.tsx`）**：
+  - **整合並大幅精簡冗餘文字（文字量精簡逾 60%）**：將原本雙層堆疊的歡迎區塊與本機容量數值盒收斂為單一「時辰書房主卡」，內嵌當前命造快速條與單一主行動按鈕；移除重複的長段說明與「本機容量 0.0 KB」雜訊指標。
+  - **宋瓷星軌環境動效與觸覺微回饋**：主卡背景加入與 `/login` 呼應的雙環低速星軌光暈 `ShichenCelestialHalo`（完整遵循 `prefers-reduced-motion`），並為所有高頻按鈕、今日三韻、四大專館加入輕盈彈簧按壓回饋（`whileTap`）與順滑進場節奏（`SONG_EASE`）。
+  - **高密度直覺資訊架構**：
+    - **今日三韻（3 欄一覽）**：將原本三張高聳說明卡片改為一眼直達的「今日塔羅／今日吉時／活盤脈搏」三欄視覺操作列。
+    - **四大專館（2×2 四窯方格）**：呈現旗艦／八字／紫微／塔羅四款官窯標誌，精簡為純粹標題與 4 字副標。
+    - **我的書房（`layoutId` 滑動分段切換）**：整合「命造」與「日誌」於單一卡片並搭配 `AnimatePresence` 平滑切換，空狀態縮減為單行靜謐導引。
+    - **全部專館（6 層分格切換 + 展開開關）**：以 3×2 完整展開的零橫向捲動分類格切換 20 座專館，告別手機超長捲動牆。
+  - **底部原生分頁列升級**：於行動端底部導覽列加入天青色頂部啟用細線與按壓回饋。
+
 ## [v11.46] - 2026-12-17
 ### Fixed & Improved (PWA Standalone Experience, Service Worker v8 & Adaptive Maskable Icon)
 - **Service Worker v8 全面加固（`public/sw.js`）**：
