@@ -898,13 +898,13 @@ function TopicReadingCard({
         <div
           role="tablist"
           aria-label="專論內容分頁"
-          className="segmented-track inline-flex items-center gap-1 rounded-lg p-1 text-xs"
+          className="segmented-track inline-flex flex-wrap items-center gap-1 rounded-lg p-1 text-xs"
         >
           {(
             [
               { id: "core", label: "核心詳解與推導" },
               { id: "stages", label: "三階段與生活情境" },
-              { id: "actions", label: "實戰 SOP 與避雷" },
+              { id: "actions", label: "行動指南與避雷" },
             ] as const
           ).map((t) => {
             const active = subTab === t.id;
@@ -915,7 +915,7 @@ function TopicReadingCard({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSubTab(t.id)}
-                className={`px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer ${
+                className={`min-h-[38px] sm:min-h-0 px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer touch-manipulation ${
                   active
                     ? "btn-imperial shadow-xs"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -926,9 +926,6 @@ function TopicReadingCard({
             );
           })}
         </div>
-        <span className="text-[11px] text-[var(--text-muted)]">
-          分頁收納深度內容，閱讀更聚焦
-        </span>
       </div>
 
       {/* SUB-TAB 1: Core Pros/Cons + Deep Narrative + 3-Step Derivation */}
@@ -1075,7 +1072,7 @@ function TopicReadingCard({
                 <div className="lg:col-span-7 editorial-callout callout-gold space-y-1.5">
                   <div className="text-xs font-bold tone-gold flex items-center gap-1.5 tracking-wide">
                     <Compass className="w-3.5 h-3.5" />
-                    真實情境實戰 SOP（遇到狀況照這步做）
+                    真實情境行動指南（遇到狀況照這步做）
                   </div>
                   <p className="text-[13px] leading-[1.82] text-[var(--text-main)]/93">
                     {topic.practicalScenario}

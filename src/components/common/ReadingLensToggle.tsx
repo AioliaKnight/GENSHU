@@ -66,7 +66,7 @@ const OPTIONS: {
 }[] = [
   { id: "narrative", label: "生活敘事", shortDesc: "白話故事・日常建議", Icon: BookOpen },
   { id: "both", label: "雙軌全覽", shortDesc: "敘事與訊號並陳", Icon: Layers },
-  { id: "pro", label: "專業訊號", shortDesc: "盤面參數・離散核帳", Icon: SlidersHorizontal },
+  { id: "pro", label: "專業核帳", shortDesc: "盤面原典・量化對照", Icon: SlidersHorizontal },
 ];
 
 export function ReadingLensToggle({
@@ -81,7 +81,7 @@ export function ReadingLensToggle({
   return (
     <div
       role="group"
-      aria-label="閱讀視角切換（生活敘事／雙軌全覽／專業訊號）"
+      aria-label="閱讀視角切換（生活敘事／雙軌全覽／專業核帳）"
       className="inline-flex items-center rounded-lg segmented-track p-0.5 border border-[var(--border-subtle)] text-xs"
     >
       {OPTIONS.map(({ id, label, shortDesc, Icon }) => {

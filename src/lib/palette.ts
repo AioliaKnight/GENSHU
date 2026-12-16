@@ -26,11 +26,11 @@ export const GENSHU_PALETTE = {
     brand: "#3c6e67",         // 天青軟玉 Single Dominant Brand Signature (Song Ru-Ware Celadon)
     primaryBg: "#3c6e67",
     primaryText: "#f7f3eb",
-    gold: "#94723d",          // 溫潤茶金 Warm Editorial Tea-Gold
-    cinnabar: "#c24c44",      // 鈞窯淡朱 Soft Coral Cinnabar (火)
+    gold: "#82602d",          // 溫潤茶金 Warm Editorial Tea-Gold
+    cinnabar: "#b04038",      // 鈞窯淡朱 Soft Coral Cinnabar (火)
     jade: "#3b7a4f",          // 若竹松綠 Bamboo & Moss Green (木)
     indigo: "#2e618d",        // 官窯花青 Clear Mineral Indigo-Blue (水)
-    ochre: "#9d6a24",         // 哥窯暖赭 Warm Golden Ochre (土)
+    ochre: "#8a5b1b",         // 哥窯暖赭 Warm Golden Ochre (土)
     silver: "#626773",        // 定窯月銀 Cool Platinum-Silver (金)
   },
   yin: {
@@ -44,7 +44,7 @@ export const GENSHU_PALETTE = {
     borderSubtle: "rgba(237, 232, 223, 0.14)",
     borderStrong: "rgba(237, 232, 223, 0.26)",
     brand: "#87bcb2",         // 秘色柔青 Soft Secret Celadon (Yin Brand Signature)
-    primaryBg: "#447971",     // 深窯柔青 Soft Deep Kiln Celadon
+    primaryBg: "#386961",     // 深窯柔青 Soft Deep Kiln Celadon
     primaryText: "#f7f4ec",
     gold: "#d1b582",          // 月華茶金 Pale Champagne Tea-Gold
     cinnabar: "#e8847a",      // 珊瑚柔朱 Soft Coral Vermilion (火)
@@ -119,7 +119,7 @@ export const WUXING_SONG_GLAZE: Record<ElementName, WuXingGlazeSpec> = {
     glazeName: "鈞窯淡朱",
     kilnOrigin: "宋・鈞窯海棠紅 × 柿渋珊瑚朱（南方赤）",
     enName: "Jun-Kiln Coral Cinnabar",
-    yangHex: "#c24c44",
+    yangHex: "#b04038",
     yinHex: "#e8847a",
     cssVar: "var(--wuxing-fire)",
     cssBgVar: "var(--wuxing-fire-bg)",
@@ -135,7 +135,7 @@ export const WUXING_SONG_GLAZE: Record<ElementName, WuXingGlazeSpec> = {
     glazeName: "哥窯暖赭",
     kilnOrigin: "宋・哥窯米黃 × 暖琥珀原陶（中央黃）",
     enName: "Ge-Kiln Golden Ochre",
-    yangHex: "#9d6a24",
+    yangHex: "#8a5b1b",
     yinHex: "#dfb26b",
     cssVar: "var(--wuxing-earth)",
     cssBgVar: "var(--wuxing-earth-bg)",

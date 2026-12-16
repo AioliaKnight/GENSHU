@@ -51,9 +51,9 @@
      Wood=Moss Green (139°) | Fire=Coral Red (4°) | Earth=Warm Ochre (35°) | Metal=Cool Silver-Platinum | Water=Indigo Blue (208°) */
   --wuxing-wood: #3b7a4f;         /* 木：若竹松綠 Bamboo & Moss Green */
   --wuxing-wood-bg: rgba(59, 122, 79, 0.09);
-  --wuxing-fire: #c24c44;         /* 火：鈞窯淡朱 Soft Coral Cinnabar */
+  --wuxing-fire: #b04038;         /* 火：鈞窯淡朱 Soft Coral Cinnabar */
   --wuxing-fire-bg: rgba(194, 76, 68, 0.088);
-  --wuxing-earth: #9d6a24;        /* 土：哥窯暖赭 Warm Golden Ochre */
+  --wuxing-earth: #8a5b1b;        /* 土：哥窯暖赭 Warm Golden Ochre */
   --wuxing-earth-bg: rgba(157, 106, 36, 0.095);
   --wuxing-metal: #626773;        /* 金：定窯月銀 Cool Platinum-Silver (五方正色「西方金白銀」) */
   --wuxing-metal-bg: rgba(98, 103, 115, 0.105);
@@ -63,7 +63,7 @@
   /* Harmonized Muted Song Ceramic Glazes */
   --accent-jade: var(--wuxing-wood);
   --accent-jade-bg: var(--wuxing-wood-bg);
-  --accent-gold: #94723d;         /* 溫潤茶金 Warm Editorial Tea-Gold */
+  --accent-gold: #82602d;         /* 溫潤茶金 Warm Editorial Tea-Gold */
   --accent-gold-bg: rgba(148, 114, 61, 0.092);
   --accent-cinnabar: var(--wuxing-fire);
   --accent-cinnabar-bg: var(--wuxing-fire-bg);
@@ -142,7 +142,7 @@
   --accent-ochre-bg: var(--wuxing-earth-bg);
 
   /* Yin Primary Action: Soft Deep Kiln Celadon */
-  --btn-primary-bg: #447971;
+  --btn-primary-bg: #386961;
   --btn-primary-text: #f7f4ec;
 
   --shadow-card: none;
@@ -155,6 +155,7 @@ html {
   -webkit-tap-highlight-color: transparent;
   overflow-anchor: none;
   scroll-behavior: smooth;
+  scroll-padding-top: 5.25rem;
   font-variant-emoji: text;
 }
 

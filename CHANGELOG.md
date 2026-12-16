@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.25] - 2026-12-16
+### Improved (WCAG 2.2 AA+ Song Ceramic Contrast Calibration, Sticky-Header Scroll Offset & Micro-Copy UX Polish)
+- **全站宋瓷點綴色與陰版主按鈕 WCAG 2.2 AA+ 對比度校準（`globals.css`, `palette.ts`, `BRAND_CIS.md`）**：保留宋代五窯溫潤氣質的同時，將陽版茶金（`#82602d` 5.05:1）、哥窯暖赭（`#8a5b1b` 5.21:1）、鈞窯淡朱（`#b04038` 5.14:1）與陰版主行動鈕（`#386961` 5.72:1）全數拉升至 `5.0:1+`，小字標籤在強光與夜間螢幕下皆清透易讀。
+- **固定頂欄錨點捲動留白（`globals.css`）**：於 `html` 補齊 `scroll-padding-top: 5.25rem`，確保章節錨點跳轉與鍵盤 Tab 聚焦時內容不被置頂導覽列遮擋。
+- **精簡介面冗餘提示與微文案去工程化（`PersonalDossierPanel.tsx`, `ReadingLensToggle.tsx`）**：移除人生專論分頁列右側冗餘的「分頁收納深度內容，閱讀更聚焦」提示、將「實戰 SOP 與避雷」改為更自然親切的「行動指南與避雷」並強化行動端觸控熱區與自動換行；將閱讀視角切換「專業訊號／盤面參數・離散核帳」優化為「專業核帳／盤面原典・量化對照」。
+
 ## [v11.24] - 2026-12-16
 ### Cleaned & Improved (Purge Meaningless Developer Codes, Raw Enums & Stale Navigation Copy Across Consumer UI)
 - **移除人生專論無意義訊號代碼與重複標籤（`PersonalDossierPanel.tsx`）**：刪除 `SIG-PERSONALITY` 等 `SIG-*` 工程代碼、原始大寫枚舉（`HIGH_LEVERAGE`／`MID_CALIBRATE`／`LOW_GUARD`）及與頁首重複的分數與原型標籤，精簡保留清晰的「原典依據」條列。
