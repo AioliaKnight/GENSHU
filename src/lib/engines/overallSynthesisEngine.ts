@@ -568,7 +568,7 @@ export function buildMasterSynthesis(params: {
       source: "紫微 × 道教太歲",
     },
     {
-      title: `非我陷阱：警惕「${humanDesign.notSelf}」與姓名三才【${nameology.sanCaiFlow?.classicalLuck || "平"}】`,
+      title: `非我陷阱：警惕「${humanDesign.notSelf}」與忌神【${dm.jiShen[0]}】疊壓`,
       detail: primaryTension
         ? `星盤【${primaryTension.planetA} ${primaryTension.type} ${primaryTension.planetB}】易放大焦慮拉扯，遇「${humanDesign.notSelf}」訊號先暫停 24 小時再拍板。`
         : `只要感到明顯「${humanDesign.notSelf}」，代表偏離原廠設計，需立刻回歸「${humanDesign.authority.split("（")[0]}」。`,
@@ -776,7 +776,7 @@ export function buildMasterSynthesis(params: {
   const wealthRiskMatrix = {
     incomeEngine: `以八字【${dm.patternName}】× 紫微財帛【${wealthStarsText}】× 星盤天頂【${natalChart.midheavenSign}】為本命引擎，並在 ${targetYear}（${annualGZ}）借【${annualGanTenGod}】落實「${ganTgProfile.careerFocus}」。`,
     leakageRisk: `忌神【${dm.jiShen.join("、")}】旺月（${cautionMonths.map((m) => m.monthName).join("、") || "低潮月"}）與紫微流年壓力（${pressureScore}/100）重疊處，最易因情緒加倉、人情包袱或合約疏漏損耗。`,
-    leveragePoint: `姓名總格【${nameology.fiveGrids.zongGe.num}畫・${nameology.fiveGrids.zongGe.luck.split("（")[0]}】配人類圖【${humanDesign.type}（${humanDesign.channels.length}條通道）】，在【${quarterlyCalendar.reduce((a, b) => (b.score > a.score ? b : a)).quarter}】放大槓桿勝率最高。`,
+    leveragePoint: `八字喜用【${dm.xiYong.slice(0, 2).join("・")}】× 紫微財帛【${wealthStarsText}】配人類圖【${humanDesign.type}（${humanDesign.channels.length}條通道）】，在【${quarterlyCalendar.reduce((a, b) => (b.score > a.score ? b : a)).quarter}】放大槓桿勝率最高。`,
     defenseFloor: buildDefenseFloorVernacular({
       strengthScore: dm.strengthScore,
       authorityShort: humanDesign.authority.split("（")[0],

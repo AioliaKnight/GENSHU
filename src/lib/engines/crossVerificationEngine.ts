@@ -83,7 +83,7 @@ const DIMENSION_LENS_META: Record<
     westFocus: "你真正想扛的角色、天賦發揮感與長期職涯熱忱",
     lifeExample: "談加薪、接關鍵專案、跨部門升遷或評估換跑道",
     eastMethodology:
-      "綜合四柱八字月令格局與大運喜忌、紫微官祿宮主星與飛星四化，同步核對姓名人格與奇門／玄空方位，檢驗現實舞台給不給力、資源是否到位。",
+      "以四柱八字月令格局與大運喜忌（命）、紫微官祿宮主星與飛星四化（運）為雙核主軸，輔以奇門／玄空方位與姓名後天微調，檢驗現實舞台給不給力、資源是否到位。",
     westMethodology:
       "綜合西洋星盤天頂 MC 與行星尊貴度、人類圖職涯類型與喉輪／意志力中心、生命靈數與北歐盧恩原型，剖析你做這份工作是否順手且有長期續航力。",
     eastHighScene:
@@ -106,7 +106,7 @@ const DIMENSION_LENS_META: Record<
     westFocus: "你對金錢的掌控感、風險承受度與日常理財習慣",
     lifeExample: "配置存款投資、經營副業現金流或評估大額支出",
     eastMethodology:
-      "以八字日主身強弱與大運喜用判斷承財力，對照紫微財帛宮星曜祿忌與空劫、姓名總格蓄財結構，加上奇門生門與玄空八白／九紫財位。",
+      "以八字日主身強弱與大運喜用（命）判斷承財力，對照紫微財帛宮星曜祿忌與空劫（運）為主軸，輔以奇門生門、玄空財位與姓名總格後天微調。",
     westMethodology:
       "以西洋星盤土火實業元素與相位平衡檢視資源轉化能力，結合本命流年塔羅年度牌與九年個人流年數，觀察你的財務擴張期與保守收斂期。",
     eastHighScene:
@@ -129,7 +129,7 @@ const DIMENSION_LENS_META: Record<
     westFocus: "你渴望被理解的方式、情緒界線與親密互動節奏",
     lifeExample: "伴侶深度溝通、關係升溫、篩選合夥人或重整社交圈",
     eastMethodology:
-      "核對八字日支夫妻宮與地支刑沖合害、紫微夫妻宮主星與祿科忌四化、姓名地格與外格人緣數理，檢視現實關係結構的穩定度與聚散節奏。",
+      "以八字日支夫妻宮與地支刑沖合害（命）、紫微夫妻宮主星與祿科忌四化（運）為核心，輔以姓名地外格人緣微調，檢視現實關係結構的穩定度與聚散節奏。",
     westMethodology:
       "解析西洋星盤月亮安全感與金星互動相位、人類圖人生角色與情緒中心定義、印度 27 月宿恆星月亮特質，看懂你的情感需求與界線訊號。",
     eastHighScene:
@@ -198,7 +198,7 @@ const DIMENSION_LENS_META: Record<
     westFocus: "重大拍板時最不容易後悔的決策機制與核心天賦原型",
     lifeExample: "挑選長期深耕賽道、打造個人代表作或做人生重大拍板",
     eastMethodology:
-      "綜合八字成格純度與喜用神結構、紫微命宮主星氣質與五行局、姓名五格契合度，勾勒出你在現實世界中最省力也最容易累積複利的優勢定位。",
+      "以八字成格純度與喜用神結構（命）、紫微命宮主星氣質與五行局（運）為雙核心，輔以姓名三才後天微調，勾勒出你在現實世界中最省力也最容易累積複利的優勢定位。",
     westMethodology:
       "整合人類圖內在權威與通道結構、西洋星盤太陽月亮上升與相位、本命靈魂塔羅牌、印度 27 月宿天賦與北歐盧恩原型，找出你專屬的決策指南針。",
     eastHighScene:
@@ -281,35 +281,39 @@ export function buildCrossVerification(
   // 1. Dynamic Time-Precision Base Weights across 10 Independent Systems (sum = 100)
   //    When birth hour is unknown, automatically shifts weight to hour-invariant systems
   //    (BaZi 3-pillar, BaZhai FengShui, Natal Tarot, Vedic Nakshatra, Numerology & Birth Rune)!
+  // Three-Tier Classical & Astronomical Hierarchy (sum = 100):
+  //   Tier 1 Core Natal & Timing (82%): BaZi 25% (命/體) + ZiWei 22% (運/用) + NatalChart 16% + Vedic 10% + HumanDesign 9%
+  //   Tier 2 Spatial & Symbolic Auxiliary (16%): NatalTarot 5% + FengShui 4% + Numerology/Runes 4% + QiMen 3%
+  //   Tier 3 Post-Natal Modifier (2%): Kangxi Nameology 2% (「一命二運三風水…六名」後天微調，不反客為主)
   const baseWeights: Record<CrossSystemKey, number> = unknownTime
     ? {
-        bazi: 24,
+        bazi: 30,
         ziwei: 8,
-        nameology: 8,
-        qimen: 2,
-        fengShui: 6,
-        natalChart: 14,
+        fengShui: 5,
+        nameology: 3,
+        qimen: 1,
+        natalChart: 18,
+        vedicNakshatra: 12,
         humanDesign: 10,
-        natalTarot: 8,
-        vedicNakshatra: 10,
-        numerologyRunes: 10,
+        natalTarot: 7,
+        numerologyRunes: 6,
       }
     : {
-        bazi: 21,
-        ziwei: 19,
-        nameology: 5,
-        qimen: 5,
-        fengShui: 5,
-        natalChart: 13,
-        humanDesign: 10,
-        natalTarot: 6,
-        vedicNakshatra: 8,
-        numerologyRunes: 8,
+        bazi: 25,
+        ziwei: 22,
+        fengShui: 4,
+        qimen: 3,
+        nameology: 2,
+        natalChart: 16,
+        vedicNakshatra: 10,
+        humanDesign: 9,
+        natalTarot: 5,
+        numerologyRunes: 4,
       };
   const precisionIndex = unknownTime ? 82 : 100;
   const precisionNote = unknownTime
-    ? "因出生時辰待定，十脈交叉驗證引擎已自動調降時辰敏感的【紫微／奇門】權重，並強化不受時辰影響的【八字三柱／八宅風水／本命塔羅／印度月宿／生命靈數與北歐盧恩】比重，使整體可信精度仍維持 82%。"
-    : "已依真太陽時精確排盤，東西十脈（東方五脈 55% × 西方及跨文化五脈 45%）按標準動態權重全量參與六維交叉驗證與權重分歧仲裁。";
+    ? "因出生時辰待定，十脈交叉驗證引擎已自動調降時辰敏感的【紫微 8%／奇門 1%】權重，將主軸集中於不受時辰影響的【八字三柱 30%／西洋星盤相位 18%／印度月宿 12%／人類圖 10%】，姓名學嚴格維持 3% 後天輔參，使整體可信精度仍維持 82%。"
+    : "已依真太陽時精確排盤，採三層主輔權重（東方 56% 以八字 25% 定命＋紫微 22% 論運為雙核，姓名學 2% 為後天微調；西方 44% 以星盤 16%・月宿 10%・人類圖 9% 為主軸）參與六維交叉驗證。";
 
   const doubleGoodPalaces = fengShui
     ? fengShui.palaces.filter((p) => p.personalMatch === "雙吉疊旺（年度首選）").length
@@ -483,9 +487,17 @@ export function buildCrossVerification(
       95
     );
 
-    const sortedVotes = [...votes].sort((a, b) => b.score - a.score);
-    const topVote = sortedVotes[0];
-    const bottomVote = sortedVotes[sortedVotes.length - 1];
+    // Rank headline drivers by weighted impact = (score - 60) * baseWeight so 2%-weight auxiliary systems
+    // (e.g. Nameology / QiMen) never hijack strongestVoice or sharpestDissent from core natal/timing engines
+    const voteImpact = (v: CrossSystemVote) => (v.score - 60) * baseWeights[v.systemKey];
+    const sortedByImpact = [...votes].sort((a, b) => {
+      const diff = voteImpact(b) - voteImpact(a);
+      if (diff !== 0) return diff;
+      const wDiff = baseWeights[b.systemKey] - baseWeights[a.systemKey];
+      return wDiff !== 0 ? wDiff : b.score - a.score;
+    });
+    const topVote = sortedByImpact[0];
+    const bottomVote = sortedByImpact[sortedByImpact.length - 1];
 
     const { consensusVerdict, counterEvidence } = makeVerdict({
       signalType,
@@ -652,9 +664,9 @@ export function buildCrossVerification(
         ? [
             {
               systemKey: "nameology" as const,
-              system: "康熙姓名學",
+              system: "康熙姓名學（輔參）",
               camp: "東方" as const,
-              score: Math.round(nameology.baziMatchScore * 0.6 + luckTextToScore(nameology.fiveGrids.renGe.luck) * 0.4),
+              score: clampScore(Math.round(60 + ((nameology.baziMatchScore * 0.6 + luckTextToScore(nameology.fiveGrids.renGe.luck) * 0.4) - 60) * 0.6), 46, 78),
               finding: `人格 ${nameology.fiveGrids.renGe.num} 畫（${nameology.fiveGrids.renGe.luck}），與八字喜用契合 ${nameology.baziMatchScore} 分`,
               basis: `三才：${nameology.sanCai}`,
             },
@@ -753,9 +765,9 @@ export function buildCrossVerification(
         ? [
             {
               systemKey: "nameology" as const,
-              system: "姓名總格財運",
+              system: "姓名總格（輔參）",
               camp: "東方" as const,
-              score: Math.round(luckTextToScore(nameology.fiveGrids.zongGe.luck) * 0.55 + nameology.baziMatchScore * 0.45),
+              score: clampScore(Math.round(60 + ((luckTextToScore(nameology.fiveGrids.zongGe.luck) * 0.55 + nameology.baziMatchScore * 0.45) - 60) * 0.6), 46, 78),
               finding: `總格 ${nameology.fiveGrids.zongGe.num} 畫（${nameology.fiveGrids.zongGe.luck}），中晚年蓄財結構${nameology.baziMatchScore >= 72 ? "助益喜用" : "宜穩健配置"}`,
               basis: `總格 ${nameology.fiveGrids.zongGe.element}行`,
             },
@@ -872,9 +884,9 @@ export function buildCrossVerification(
         ? [
             {
               systemKey: "nameology" as const,
-              system: "姓名外格人緣",
+              system: "姓名地外格（輔參）",
               camp: "東方" as const,
-              score: Math.round((luckTextToScore(nameology.fiveGrids.diGe.luck) + luckTextToScore(nameology.fiveGrids.waiGe.luck)) / 2),
+              score: clampScore(Math.round(60 + (((luckTextToScore(nameology.fiveGrids.diGe.luck) + luckTextToScore(nameology.fiveGrids.waiGe.luck)) / 2) - 60) * 0.6), 46, 78),
               finding: `地格 ${nameology.fiveGrids.diGe.num}（${nameology.fiveGrids.diGe.luck}）・外格 ${nameology.fiveGrids.waiGe.num}（${nameology.fiveGrids.waiGe.luck}）`,
               basis: "親密與社交數理",
             },
@@ -1155,16 +1167,16 @@ export function buildCrossVerification(
         ? [
             {
               systemKey: "nameology" as const,
-              system: "姓名三才配置",
+              system: "姓名三才（輔參）",
               camp: "東方" as const,
               score:
                 nameology.sanCaiFlow?.grade === "上吉連生"
-                  ? 82
+                  ? 74
                   : nameology.sanCaiFlow?.grade === "吉順相助"
-                  ? 70
+                  ? 66
                   : nameology.sanCaiFlow?.grade === "平穩中和"
                   ? 58
-                  : 44,
+                  : 48,
               finding: `三才【${nameology.sanCai}】屬${nameology.sanCaiFlow?.grade || "平穩中和"}`,
               basis: `契合度 ${nameology.baziMatchScore} 分`,
             },
@@ -1335,7 +1347,7 @@ export function buildCrossVerification(
     topBlindSpotSummary: `【${topBlindSpot.dimension}】是今年最需要提前踩煞車的領域（${topBlindSpot.signalType}・加權 ${topBlindSpot.weightedScore} 分），做重大決定前先預留緩衝、用小步試水溫最穩妥。`,
     adaptiveWeightSummary: unknownTime
       ? "時辰待定自適應模式：已強化八字三柱、八宅風水、靈數盧恩與印度月宿權重（精度 82%）"
-      : "真太陽時全精準模式：東方五脈 55% × 西方／全球五脈 45% 全量動態加權（精度 100%）",
+      : "真太陽時全精準模式：八字 25%（命）＋紫微 22%（運）領銜東方 56% × 西方星曆主軸 44%，姓名學 2% 後天微調（精度 100%）",
     divergenceSummary:
       eastWestDimSyncScore >= 82
         ? `把六大生活領域逐一比對後，東方與西方的默契度高達 ${eastWestDimSyncScore}%，代表你的外在環境節奏（東方命理）與內在心智狀態（西方占星／人類圖）高度一致，看準就能果斷執行。`
@@ -1383,7 +1395,7 @@ export function buildCrossVerification(
       subtitle: "把「外在拿手的事」和「內心喜歡的事」合在一起",
       eastViewpoint: {
         label: "東方視角・你在現實中最吃香的角色",
-        systems: "八字格局・紫微命宮・姓名三才",
+        systems: "八字格局（命）・紫微命宮（運）・姓名三才（輔）",
         corePremise:
           "東方看你天生耐不耐壓、能不能扛責任、適合當開路先鋒還是幕後軍師，幫你找到最容易在職場與現實中站穩腳跟的位置。",
         yourChartAnchor: `東方看出你屬於【${bazi.dayMaster.patternName}】格局、喜用【${bazi.dayMaster.xiYong.join("、")}】，紫微命宮坐【${mingStarsLabel}】，很適合靠專屬強項建立主場。`,
@@ -1478,17 +1490,17 @@ export function buildCrossVerification(
       title: "當東方跟西方講得不一樣時，到底該聽誰的？",
       subtitle: "別擔心「算不準」，那其實是你正在經歷「外境與內心的時間差」",
       eastViewpoint: {
-        label: "東方佔比（標準 55%）・幫你看外在現實條件",
-        systems: "八字 21%・紫微 19%・姓名 5%・奇門 5%・風水 5%",
+        label: "東方佔比（標準 56%）・八字定命 × 紫微論運為主軸",
+        systems: "八字 25%・紫微 22%・風水 4%・奇門 3%・姓名 2%（後天輔參）",
         corePremise:
-          "當出生時間精準時，東方五脈合計佔 55%，幫你把關「現實環境給不給力」；若不知道準確出生時辰，系統會自動降低時辰敏感項目的比重，絕不硬猜。",
+          "依「一命二運三風水…六名」的傳統位階，八字（25%）與紫微（22%）合計佔東方 84% 權重，負責判斷先天命格與行運節奏；風水、奇門與康熙姓名學（2%）僅作環境與後天微調輔參，絕不反客為主。",
         yourChartAnchor: `你的東方五脈綜合評分為【${eastAvgScore} 分】，代表今年外在舞台與資源條件的整體水位。`,
       },
       westViewpoint: {
-        label: "西方佔比（標準 45%）・幫你看內在心理與續航力",
-        systems: "星盤 13%・人類圖 10%・月宿 8%・靈數盧恩 8%・塔羅 6%",
+        label: "西方佔比（標準 44%）・星盤 × 吠陀 × 人類圖為主軸",
+        systems: "星盤 16%・月宿 10%・人類圖 9%・塔羅 5%・靈數盧恩 4%",
         corePremise:
-          "西方與跨文化五脈合計佔 45%，幫你把關「你心裡願不願意、體力撐不撐得住」；就算時辰不確定，月宿、靈數與塔羅依然能維持 82% 以上可靠度。",
+          "西方陣營以具精確天文座標的西洋星盤（16%）、印度吠陀 27 月宿（10%）與人類圖（9%）佔據 80% 權重，塔羅與靈數盧恩作為原型輔助；就算時辰待定，仍能維持 82% 可靠度。",
         yourChartAnchor: `你的西方五脈綜合評分為【${westAvgScore} 分】，六大生活領域的東西默契度達【${eastWestDimSyncScore}%】。`,
       },
       comparisonInsight:

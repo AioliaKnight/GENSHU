@@ -40,15 +40,34 @@ import {
 const MATRIX_SYSTEMS: { key: CrossSystemKey; short: string; camp: "東" | "西" }[] = [
   { key: "bazi", short: "八字", camp: "東" },
   { key: "ziwei", short: "紫微", camp: "東" },
-  { key: "nameology", short: "姓名", camp: "東" },
-  { key: "qimen", short: "奇門", camp: "東" },
   { key: "fengShui", short: "風水", camp: "東" },
+  { key: "qimen", short: "奇門", camp: "東" },
+  { key: "nameology", short: "姓名", camp: "東" },
   { key: "natalChart", short: "星盤", camp: "西" },
+  { key: "vedicNakshatra", short: "月宿", camp: "西" },
   { key: "humanDesign", short: "人類圖", camp: "西" },
   { key: "natalTarot", short: "塔羅", camp: "西" },
-  { key: "vedicNakshatra", short: "月宿", camp: "西" },
   { key: "numerologyRunes", short: "靈數盧恩", camp: "西" },
 ];
+
+function getSystemTierBadge(key: CrossSystemKey): { label: string; className: string } {
+  if (key === "bazi" || key === "ziwei" || key === "natalChart" || key === "vedicNakshatra" || key === "humanDesign") {
+    return {
+      label: key === "bazi" ? "命格主核" : key === "ziwei" ? "行運主核" : "天文主軸",
+      className: "pill-brand",
+    };
+  }
+  if (key === "nameology") {
+    return {
+      label: "後天輔參",
+      className: "surface-card border border-[var(--border-subtle)] text-[var(--text-muted)]",
+    };
+  }
+  return {
+    label: "時空原型輔參",
+    className: "surface-card border border-[var(--border-subtle)] text-[var(--text-muted)]",
+  };
+}
 
 type CrossDeskTab = "dialectics" | "conflicts" | "dimensions" | "matrix" | "systems";
 
@@ -537,7 +556,8 @@ function SystemLeaderboardColumn({
         <span className="text-[11px] text-[var(--text-muted)]">{subtitle}</span>
       </div>
       <div className="space-y-3">
-        {systems.map((sys) => {
+        {[...systems].sort((a, b) => b.weightPct - a.weightPct).map((sys) => {
+          const tier = getSystemTierBadge(sys.systemKey);
           const toneClass =
             sys.tone === "偏吉順勢"
               ? "pill-jade"
@@ -551,8 +571,11 @@ function SystemLeaderboardColumn({
               className="surface-elevated rounded-xl p-3.5 space-y-2 border border-[var(--border-subtle)]"
             >
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 flex-wrap">
                   <span className="font-bold text-sm text-[var(--text-main)]">{sys.name}</span>
+                  <span className={`text-[10px] px-1.5 py-0.5 rounded font-semibold ${tier.className}`}>
+                    {tier.label}
+                  </span>
                   <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${toneClass}`}>
                     {sys.tone}
                   </span>

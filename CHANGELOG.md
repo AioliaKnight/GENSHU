@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.13] - 2026-12-16
+### Changed (East-West Cross-Verification Hierarchy & Weighted-Impact Driver Ranking)
+- **三層主輔權重重構（`crossVerificationEngine.ts`）**：回歸傳統五術「一命二運三風水…六名」與天文精確度分級，將標準模式調整為東方 56%（**八字 25% 定命 ＋ 紫微 22% 論運**佔東方 84%，風水 4%・奇門 3%・**康熙姓名學降為 2% 後天輔參**）× 西方 44%（星盤 16%・吠陀月宿 10%・人類圖 9% 為主軸，塔羅 5%・靈數盧恩 4%）；時辰待定模式下姓名學亦嚴格維持 3%（不再膨脹至與紫微同級），將權重交由八字三柱（30%）與天文星曆（18%）承接。
+- **加權影響力主導訊號排序（Weighted-Impact Ranking）**：修正 `topVote`（最強推力）與 `bottomVote`（最大阻力／反證）由原始分數排序改為 `(score - 60) * baseWeight` 加權影響力排序，並將姓名學輔參評分收斂至 `[46, 78]`，徹底消除低權重輔參劫持六大維度總斷標題與反證主語的現象。
+- **總論與東西驗證頁同步對齊（`overallSynthesisEngine.ts`, `CrossVerificationPanel.tsx`）**：將總論「非我陷阱」與「財富槓桿支點」主軸改錨定於八字喜用／紫微財帛；東西驗證十脈卡片依權重由高至低排序並標示「命格主核／行運主核／天文主軸／時空原型輔參／後天輔參」層級徽章。
+
 ## [v11.12] - 2026-12-16
 ### Added & Improved (Mobile UI/UX — GitHub Benchmarked)
 - **Vaul-Style Physics Swipe-to-Dismiss Bottom Sheet (`MobileBottomNav.tsx`)**：參照 `emilkowalski/vaul` 與 `emilkowalski/skills` 手勢物理規範，為手機底部五宮格抽屜加入實時跟手 `y` 軸拖曳、單一來源背景遮罩透明度連動（`useTransform`）、速度／距離雙重門檻判定（`offset > 92 || velocity > 420`）與彈簧回彈／關閉動畫，並於關閉按鈕隔離指標事件避免誤觸拖曳。
