@@ -85,11 +85,33 @@ async function startLocalNextServer() {
   }
   const port = await getFreePort();
   const baseUrl = `http://127.0.0.1:${port}`;
-  const proc = spawn("npx", ["next", "start", "-H", "127.0.0.1", "-p", String(port)], {
-    cwd: ROOT,
-    stdio: ["ignore", "pipe", "pipe"],
-    env: { ...process.env, NODE_ENV: "production", GENSHU_E2E_LOCAL_BYPASS: "1" },
-  });
+  const nextBin = path.join(ROOT, "node_modules", "next", "dist", "bin", "next");
+  const useProcessGroup = process.platform !== "win32";
+  const proc = fs.existsSync(nextBin)
+    ? spawn(process.execPath, [nextBin, "start", "-H", "127.0.0.1", "-p", String(port)], {
+        cwd: ROOT,
+        detached: useProcessGroup,
+        stdio: ["ignore", "ignore", "pipe"],
+        env: { ...process.env, NODE_ENV: "production", GENSHU_E2E_LOCAL_BYPASS: "1" },
+      })
+    : spawn("npx", ["next", "start", "-H", "127.0.0.1", "-p", String(port)], {
+        cwd: ROOT,
+        detached: useProcessGroup,
+        stdio: ["ignore", "ignore", "pipe"],
+        env: { ...process.env, NODE_ENV: "production", GENSHU_E2E_LOCAL_BYPASS: "1" },
+      });
+
+  const killTree = (signal) => {
+    try {
+      if (useProcessGroup && proc.pid) {
+        process.kill(-proc.pid, signal);
+      } else {
+        proc.kill(signal);
+      }
+    } catch {
+      // process or group already exited
+    }
+  };
 
   let stderrBuf = "";
   proc.stderr?.on("data", (d) => {
@@ -99,7 +121,7 @@ async function startLocalNextServer() {
   try {
     await waitForServer(baseUrl);
   } catch (err) {
-    proc.kill("SIGTERM");
+    killTree("SIGTERM");
     throw new Error(`${err.message}\nServer stderr: ${stderrBuf.slice(-500)}`);
   }
 
@@ -107,17 +129,26 @@ async function startLocalNextServer() {
     baseUrl,
     stop: () =>
       new Promise((resolve) => {
-        if (proc.killed || proc.exitCode !== null) return resolve();
-        proc.once("exit", () => resolve());
-        proc.kill("SIGTERM");
-        setTimeout(() => {
-          try {
-            proc.kill("SIGKILL");
-          } catch {
-            // ignore
-          }
+        const cleanup = () => {
+          proc.stderr?.destroy();
           resolve();
-        }, 3000);
+        };
+        if (proc.exitCode !== null || proc.signalCode !== null) {
+          killTree("SIGKILL");
+          return cleanup();
+        }
+        const forceTimer = setTimeout(() => {
+          killTree("SIGKILL");
+          cleanup();
+        }, 2500);
+        forceTimer.unref();
+        proc.once("exit", () => {
+          clearTimeout(forceTimer);
+          // Ensure no grandchild next-server remains in the process group
+          killTree("SIGKILL");
+          cleanup();
+        });
+        killTree("SIGTERM");
       }),
   };
 }
@@ -443,6 +474,7 @@ async function runSuite() {
     }
     process.exit(1);
   }
+  process.exit(0);
 }
 
 runSuite().catch((err) => {

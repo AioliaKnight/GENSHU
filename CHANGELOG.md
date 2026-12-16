@@ -2,6 +2,10 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.24] - 2026-12-16
+### Fixed (Playwright E2E CI Clean Process-Group Shutdown)
+- **修復 CI Playwright 54/54 全過後因孤兒 `next-server` 行程卡死的掛起問題（`scripts/smoke-e2e.mjs`、`.github/workflows/ci.yml`）**：改由 `process.execPath` 直接啟動 `node_modules/next/dist/bin/next` 並啟用獨立 POSIX Process Group（`detached: true`），關閉時透過 `process.kill(-proc.pid, ...)` 連同孫行程 `next-server` 完整回收、釋放管線並於通過後明確呼叫 `process.exit(0)`；同步於 CI 工作流加入 `timeout-minutes: 15` 防止無限等待。
+
 ## [v11.23] - 2026-12-16
 ### Docs & Brand Governance (BRAND_CIS.md Optimization — Song Five-Kiln Same-Kiln Distinct-Glaze Family & Full Metric Sync)
 - **確立「宋代名窯・同窯異色（Same-Kiln, Distinct-Glaze）」子品牌色典與 App Icon 規範（`BRAND_CIS.md` §2.5, §6.4）**：正式定調旗艦 `GENSHU · 玄樞`（汝窯天青 `#3c6e67` ＋ 淡朱 `#d88a7d`）、`GENSHU · TAROT`（官窯深花青靛 `#284664` ＋ 古茶金 `#c9a66b` ＋ 塔羅牌框與月星圓相）、`GENSHU · BAZI`（鈞窯海棠暗朱 `#8f3b35`）、`GENSHU · ZIWEI`（紫檀星靛 `#463b57`）四大產品線的統一平面宋瓷工藝與色彩分軌。
