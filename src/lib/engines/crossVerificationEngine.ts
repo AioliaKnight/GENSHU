@@ -64,43 +64,50 @@ const DIMENSION_LENS_META: Record<
     westLensTitle: string;
     eastFocus: string;
     westFocus: string;
+    lifeExample: string;
   }
 > = {
   事業官祿: {
-    eastLensTitle: "東方視角：外在舞台、格局氣數與大運順逆",
-    westLensTitle: "西方視角：天頂天命、內在驅動與能量發聲",
-    eastFocus: "月令格局清純度、紫微官祿星曜與流年外在資源承接力",
-    westFocus: "天頂 MC 社會角色、行星尊貴相位與人類圖喉嚨／意志力運作機制",
+    eastLensTitle: "東方看「外面的舞台與升遷運」",
+    westLensTitle: "西方看「內心的衝勁與天賦發揮」",
+    eastFocus: "公司環境、主管貴人、升遷或轉職的外在機會",
+    westFocus: "你真正想做的角色、表達影響力與工作成就感",
+    lifeExample: "例如談加薪、接新專案或考慮換跑道",
   },
   財運累積: {
-    eastLensTitle: "東方視角：財星承載力、庫藏結構與空間旺氣",
-    westLensTitle: "西方視角：價值觀星象、流年週期與風險節律",
-    eastFocus: "日主承財力、紫微財帛宮祿忌與流年八白九紫空間旺氣",
-    westFocus: "金星木星相位平衡、人類圖中心定義與本命塔羅流年牌節奏",
+    eastLensTitle: "東方看「賺錢管道與留財結構」",
+    westLensTitle: "西方看「理財心態與消費直覺」",
+    eastFocus: "正財偏財的進帳機會、守財能力與外在財運環境",
+    westFocus: "你對金錢的安全感、投資節奏與花錢習慣",
+    lifeExample: "例如存錢計畫、副業收入或大筆投資決定",
   },
   感情人際: {
-    eastLensTitle: "東方視角：夫妻宮位互動、地支沖合與緣分時機",
-    westLensTitle: "西方視角：依附原型、情緒中心與星象張力",
-    eastFocus: "日支夫妻宮刑沖合害、紫微夫妻四化與姓名人際磁場",
-    westFocus: "金星月亮交角、人類圖情緒波與印度月宿關係原型",
+    eastLensTitle: "東方看「緣分時機與相處磨合」",
+    westLensTitle: "西方看「內心安全感與依附需求」",
+    eastFocus: "遇到對象的時機、伴侶互動起伏與人脈磁場",
+    westFocus: "你渴望被理解的方式、情緒界線與親密感節奏",
+    lifeExample: "例如感情升溫、伴侶溝通或篩選合作夥伴",
   },
   壓力健康: {
-    eastLensTitle: "東方視角：五行寒暖燥濕、疾厄宮位與太歲沖動",
-    westLensTitle: "西方視角：神經負荷、能量中心回血與土星壓力週期",
-    eastFocus: "五行偏枯通關狀態、紫微疾厄宮壓力分與年度太歲節氣變化",
-    westFocus: "人類圖非自己耗損訊號、行星張力相位與印度土星七年半負荷",
+    eastLensTitle: "東方看「身體負擔與今年累不累」",
+    westLensTitle: "西方看「心理耗電速度與回血方式」",
+    eastFocus: "體質平衡、作息壓力與流年帶來的奔波程度",
+    westFocus: "情緒內耗訊號、神經緊繃點與最適合你的充電習慣",
+    lifeExample: "例如熬夜加班、睡眠品質或安排休假節奏",
   },
   流年轉折: {
-    eastLensTitle: "東方視角：干支流年 K 線、太歲刑合與飛星入中",
-    westLensTitle: "西方視角：希臘歲運主星、個人流年數與塔羅年度主題",
-    eastFocus: "八字流年大運生剋、紫微流年四化壓力與九運流年飛星方位",
-    westFocus: "希臘小限啟動宮位、生命靈數個人流年週期與年度塔羅原型",
+    eastLensTitle: "東方看「今年大環境順不順風」",
+    westLensTitle: "西方看「今年人生重心轉去哪」",
+    eastFocus: "今年現實生活中容易遇到的變動、機會與考驗月份",
+    westFocus: "今年心態成長的主題、最該把注意力放在哪個領域",
+    lifeExample: "例如規劃年度大目標、搬家或轉換生活型態",
   },
   天賦決策: {
-    eastLensTitle: "東方視角：日主格局骨架、命宮主星與三才氣機",
-    westLensTitle: "西方視角：星盤三巨頭、人類圖內在權威與月宿靈魂牌",
-    eastFocus: "八字成格清純度、紫微命宮結構與姓名三才連生氣場",
-    westFocus: "太陽月亮上升整合、人類圖內在權威拍板機制與印度月宿本命天賦",
+    eastLensTitle: "東方看「你在現實中最吃香的位置」",
+    westLensTitle: "西方看「拍板時最該相信的內在直覺」",
+    eastFocus: "你天生最容易拿到好結果的專長結構與性格底氣",
+    westFocus: "你做重大決定時不容易後悔的內在判斷指南針",
+    lifeExample: "例如挑選長期賽道、建立個人代表作",
   },
 };
 
@@ -413,42 +420,42 @@ export function buildCrossVerification(
     const lensMeta = DIMENSION_LENS_META[dimension];
 
     const eastThesis = leadEast
-      ? `東方陣營加權 ${eastAvg} 分（內部一致度 ${eastCoherence}%），從「${lensMeta.eastFocus}」切入：以【${leadEast.system}（${leadEast.score}分）】為主軸，顯示「${leadEast.finding}」${sortedEast.length > 1 ? `；並由【${sortedEast[sortedEast.length - 1].system}（${sortedEast[sortedEast.length - 1].score}分）】負責檢核邊界` : ""}。`
-      : `東方陣營從「${lensMeta.eastFocus}」切入，目前維持中性觀察（${eastAvg} 分）。`;
+      ? `東方五脈平均 ${eastAvg} 分，重點在看「${lensMeta.eastFocus}」。其中【${leadEast.system}（${leadEast.score}分）】訊號最明顯：${leadEast.finding}${sortedEast.length > 1 ? `；而【${sortedEast[sortedEast.length - 1].system}（${sortedEast[sortedEast.length - 1].score}分）】則幫你把關容易忽略的細節` : ""}。`
+      : `東方系統針對「${lensMeta.eastFocus}」目前呈現平穩觀察（${eastAvg} 分）。`;
 
     const westThesis = leadWest
-      ? `西方及跨文化陣營加權 ${westAvg} 分（內部一致度 ${westCoherence}%），從「${lensMeta.westFocus}」切入：以【${leadWest.system}（${leadWest.score}分）】最為鮮明，呈現「${leadWest.finding}」${sortedWest.length > 1 ? `；同時以【${sortedWest[sortedWest.length - 1].system}（${sortedWest[sortedWest.length - 1].score}分）】校準內在負荷` : ""}。`
-      : `西方陣營從「${lensMeta.westFocus}」切入，目前維持中性觀察（${westAvg} 分）。`;
+      ? `西方五脈平均 ${westAvg} 分，重點在看「${lensMeta.westFocus}」。其中【${leadWest.system}（${leadWest.score}分）】最突出：${leadWest.finding}${sortedWest.length > 1 ? `；同時【${sortedWest[sortedWest.length - 1].system}（${sortedWest[sortedWest.length - 1].score}分）】提醒你照顧好內在步調` : ""}。`
+      : `西方系統針對「${lensMeta.westFocus}」目前呈現平穩觀察（${westAvg} 分）。`;
 
     const coherenceNote =
       eastCoherence >= 75 && westCoherence >= 75
-        ? `東方內部（${eastCoherence}%）與西方內部（${westCoherence}%）各自高度一致，代表兩邊給出的訊號都相當純粹，參考可靠度高。`
+        ? `東方內部（一致度 ${eastCoherence}%）跟西方內部（一致度 ${westCoherence}%）各自看法都很統一，代表兩邊給出的生活訊號相當清楚，參考價值很高。`
         : eastCoherence < 65 && westCoherence >= 75
-        ? `東方體系內部存在不同調（一致度 ${eastCoherence}%），常見於「八字大運順勢，但紫微宮位或風水帶煞」；西方內部較集中（${westCoherence}%），建議同步參考西方的內在節奏提示。`
+        ? `東方體系自己內部有不同聲音（一致度 ${eastCoherence}%），常見於「大環境有好機會，但部分細節或人際卡關」；西方這邊看法很集中（${westCoherence}%），建議多聽聽自己內心的節奏。`
         : westCoherence < 65 && eastCoherence >= 75
-        ? `西方體系內部出現拉扯（一致度 ${westCoherence}%），多半反映「外在星象有利，但內在能量或流年課題正在轉彎」；東方結構較為明確（${eastCoherence}%），可先依東方時勢節奏排程。`
-        : `東西兩大陣營各自皆有正反訊號交錯（東 ${eastCoherence}% / 西 ${westCoherence}%），此維度屬於多變量動態區間，最忌單憑單一盤面做極端押注。`;
+        ? `西方體系內部有一點拉扯（一致度 ${westCoherence}%），反映你心裡可能「既想往前衝、又擔心耗電太快」；東方這邊給的外部方向很明確（${eastCoherence}%），照著務實進度走就穩了。`
+        : `東西兩邊內部都同時出現正向與提醒訊號（東 ${eastCoherence}% / 西 ${westCoherence}%），代表這塊領域處於變動期，最適合邊做邊看、不要一次下滿注。`;
 
     const ewGapAbs = Math.abs(eastAvg - westAvg);
     const divergenceCause =
       eastWestStatus === "東西同頻"
-        ? `東西均分僅差 ${ewGapAbs} 分（東 ${eastAvg} vs 西 ${westAvg}），代表「外在環境時勢（東方）」與「內在心理動能（西方）」方向同步，少了內耗拉扯，執行阻力較低。`
+        ? `兩邊分數只差 ${ewGapAbs} 分（東 ${eastAvg} vs 西 ${westAvg}），就像「外面剛好放晴，而你今天精神也剛好滿格」——外在機會跟你的內心步調完全對上，處理「${lensMeta.lifeExample}」時會順手很多。`
         : eastWestStatus === "東強西緩"
-        ? `東方高出西方 ${ewGapAbs} 分（東 ${eastAvg} vs 西 ${westAvg}）：東方看到的「外在舞台與流年機會」已經到位，但西方偵測到你的內在心智節奏、情緒耐受或能量配置仍在暖機，需要主動調整步調才能把機會接穩。`
+        ? `東方比西方高出 ${ewGapAbs} 分（東 ${eastAvg} vs 西 ${westAvg}），就像「舞台燈已經打亮了，但你還在後台深呼吸」——外面的機會比你感覺到的更好，只是你內心還沒完全暖機；面對「${lensMeta.lifeExample}」，先答應卡位再邊做邊調整最划算。`
         : eastWestStatus === "西強東緩"
-        ? `西方高出東方 ${ewGapAbs} 分（西 ${westAvg} vs 東 ${eastAvg}）：你的內在天賦、動機與自我覺察已準備就緒，但東方提醒外在環境、資源窗口或人際時勢仍在醞釀期，先打磨核心作品與信用，等待外部窗口打開時勝率更高。`
-        : `東西陣營出現 ${ewGapAbs} 分明顯溫差（東 ${eastAvg} vs 西 ${westAvg}）：東方著重外在氣數生剋與客觀結構，西方著重內在驅力與心理原型；這種「外境與心境不同步」的階段，最適合拆成小步驟驗證，兼顧外部現實與內在真實意願。`;
+        ? `西方比東方高出 ${ewGapAbs} 分（西 ${westAvg} vs 東 ${eastAvg}），就像「你已經練好一身功夫，只是外面的風還沒吹起來」——你內在很有想法與實力，但大環境窗口還在醞釀；處理「${lensMeta.lifeExample}」時先默默把作品做紮實，等時機一到就能直接起飛。`
+        : `東西兩邊出現 ${ewGapAbs} 分明顯落差（東 ${eastAvg} vs 西 ${westAvg}），就像「外面有一個看起來不錯的機會，但你心裡其實有點猶豫」——這是常見的外境與心境拔河期，面對「${lensMeta.lifeExample}」，先小規模試水溫比一次全押更聰明。`;
 
-    const netBenefitUpside = `淨收益來源：善用「${topVote.system}（${topVote.score}分）」的優勢訊號——${topVote.finding}，優先投入可累積長期複利的具體行動。`;
-    const netBenefitCost = `代價與煞車線：尊重「${bottomVote.system}（${bottomVote.score}分）」的現實成本——${bottomVote.finding}，任何放大槓桿或重大承諾前先設好停損邊界。`;
+    const netBenefitUpside = `今年最能幫你加分的亮點來自「${topVote.system}（${topVote.score}分）」：${topVote.finding}，把時間優先投在這裡回報最高。`;
+    const netBenefitCost = `出手前先踩一下煞車——「${bottomVote.system}（${bottomVote.score}分）」提醒：${bottomVote.finding}，先設好底線就不會白白踩坑。`;
     const synthesisProtocol =
       eastWestStatus === "東西同頻" && weightedScore >= 66
-        ? `雙脈合參策略：外勢與內心同頻放大，直接鎖定【${dimension}】訂出 90 天量化目標，並每月檢核一次【${bottomVote.system}】提到的風控底線。`
+        ? `外在順風、內心也準備好了！針對【${dimension}】直接訂出未來 90 天具體目標，大膽推進，每月核對一次【${bottomVote.system}】提到的注意事項即可。`
         : eastWestStatus === "東強西緩"
-        ? `雙脈合參策略：先順著東方指出的外部窗口卡位（例如小規模試單或先談定合作框架），同時用西方提醒的內在權威與休養節律保護精力，避免因內心猶豫錯失時機。`
+        ? `機會已經在敲門，別等到 100% 有把握才出手。先用小步快跑接住外部機會，同時安排固定休息時間，讓心態慢慢跟上節奏。`
         : eastWestStatus === "西強東緩"
-        ? `雙脈合參策略：把西方充沛的內在動能投入「高掌控、低外部依賴」的深耕任務（作品、專業證照、制度打底），待東方流年或流月轉旺時一舉變現。`
-        : `雙脈合參策略：在分歧期採「雙軌驗證」——只投入總資源 20% 測試新方向，用真實市場或關係回饋取代空想，同時保留 80% 安全底盤。`;
+        ? `把你充沛的內在動力，拿來做「不用看別人臉色就能累積」的事（打磨作品、考證照、優化流程），等外在時勢轉旺時一次變現。`
+        : `遇到內外拉扯時，採「二八法則」最安心：只拿 20% 精力或預算去測試新可能，留住 80% 安全底盤，用真實回饋取代胡思亂想。`;
 
     const dialectic: EastWestDimensionDialectic = {
       eastLensTitle: lensMeta.eastLensTitle,
@@ -603,11 +610,11 @@ export function buildCrossVerification(
     ({ signalType, weightedScore, eastWestStatus, topVote, bottomVote }) => ({
       consensusVerdict:
         signalType === "強共識信號" && weightedScore >= 65
-          ? `東西十脈高度共鳴（加權 ${weightedScore} 分・${eastWestStatus}），最強推力來自「${topVote.system}（${topVote.score}分）」：八字【${bazi.dayMaster.patternName}】、紫微官祿【${careerPalace.majorStars.map((s) => s.name).join("·") || "借星"}】與西洋天頂【${natalChart?.midheavenSign || western.sunSign}】同步指向具專業護城河的事業主場。`
+          ? `東西十脈高度共鳴（綜合 ${weightedScore} 分・${eastWestStatus}），最強推力來自「${topVote.system}（${topVote.score}分）」：八字【${bazi.dayMaster.patternName}】、紫微官祿【${careerPalace.majorStars.map((s) => s.name).join("·") || "借星"}】與西洋天頂【${natalChart?.midheavenSign || western.sunSign}】同步指向具專業護城河的事業主場。`
           : signalType === "矛盾信號"
-          ? `事業呈現跨體系拉鋸（加權 ${weightedScore} 分・${eastWestStatus}）：「${topVote.system}（${topVote.score}分）」亮出推進舞台，但「${bottomVote.system}（${bottomVote.score}分）」同步示警阻力考核，宜集中火力打單一主戰場。`
+          ? `事業呈現跨體系拉鋸（綜合 ${weightedScore} 分・${eastWestStatus}）：「${topVote.system}（${topVote.score}分）」亮出推進舞台，但「${bottomVote.system}（${bottomVote.score}分）」同步示警阻力考核，宜集中火力打單一主戰場。`
           : `事業加權 ${weightedScore} 分（${eastWestStatus}），由「${topVote.system}（${topVote.score}分）」領銜，適合靠長期專業作品與穩定交付累積不可替代性。`,
-      counterEvidence: `實盤反證（「${bottomVote.system}」${bottomVote.score}分）：${bottomVote.finding}——推進重要職涯異動前，先針對此系統提醒的短板預留備案與現金緩衝。`,
+      counterEvidence: `先留意煞車點（「${bottomVote.system}」${bottomVote.score}分）：${bottomVote.finding}——推進重要職涯異動前，先針對此系統提醒的短板預留備案與現金緩衝。`,
     })
   );
 
@@ -716,11 +723,11 @@ export function buildCrossVerification(
     ({ signalType, weightedScore, eastWestStatus, topVote, bottomVote }) => ({
       consensusVerdict:
         signalType === "強共識信號" && weightedScore >= 66
-          ? `多體系交叉印證財庫蓄能紮實（加權 ${weightedScore} 分・${eastWestStatus}），核心優勢落在「${topVote.system}（${topVote.score}分）」；順應喜用【${bazi.dayMaster.xiYong[0]}】大運佈局長期複利勝率高。`
+          ? `多體系交叉印證財庫蓄能紮實（綜合 ${weightedScore} 分・${eastWestStatus}），核心優勢落在「${topVote.system}（${topVote.score}分）」；順應喜用【${bazi.dayMaster.xiYong[0]}】大運佈局長期複利勝率高。`
           : signalType === "矛盾信號"
-          ? `財運呈現「有進帳管道但須防波動破口」（加權 ${weightedScore} 分・${eastWestStatus}）：「${topVote.system}（${topVote.score}分）」利好開源，但「${bottomVote.system}（${bottomVote.score}分）」拉響風控提醒，宜嚴控槓桿倉位。`
+          ? `財運呈現「有進帳管道但須防波動破口」（綜合 ${weightedScore} 分・${eastWestStatus}）：「${topVote.system}（${topVote.score}分）」利好開源，但「${bottomVote.system}（${bottomVote.score}分）」拉響風控提醒，宜嚴控槓桿倉位。`
           : `財運加權 ${weightedScore} 分（${eastWestStatus}），以「${topVote.system}（${topVote.score}分）」為首，走專業現金流與分帳儲蓄最能留住淨利。`,
-      counterEvidence: `實盤反證（「${bottomVote.system}」${bottomVote.score}分）：${bottomVote.finding}——若逢忌神【${bazi.dayMaster.jiShen[0]}】流月切忌追高或重壓單一標的。`,
+      counterEvidence: `先留意煞車點（「${bottomVote.system}」${bottomVote.score}分）：${bottomVote.finding}——若逢忌神【${bazi.dayMaster.jiShen[0]}】流月切忌追高或重壓單一標的。`,
     })
   );
 
@@ -797,9 +804,9 @@ export function buildCrossVerification(
     ({ signalType, weightedScore, eastWestStatus, topVote, bottomVote }) => ({
       consensusVerdict:
         signalType === "矛盾信號" || spouseHasJi
-          ? `感情人際呈現張力與期待並存（加權 ${weightedScore} 分・${eastWestStatus}）：「${topVote.system}（${topVote.score}分）」提供吸引與共鳴，但「${bottomVote.system}（${bottomVote.score}分）」提醒互動磨合點，宜立清溝通邊界。`
-          : `八字日支【${bazi.pillars[2].zhi}】、紫微夫妻宮與西洋月亮【${natalChart?.moonSign || western.sunSign}】互動協調（加權 ${weightedScore} 分・${eastWestStatus}），以「${topVote.system}（${topVote.score}分）」最加分。`,
-      counterEvidence: `實盤反證（「${bottomVote.system}」${bottomVote.score}分）：${bottomVote.finding}——重要關係或合夥前建議同步用「雙人合盤」實測雙方五行互補度。`,
+          ? `感情人際呈現張力與期待並存（綜合 ${weightedScore} 分・${eastWestStatus}）：「${topVote.system}（${topVote.score}分）」提供吸引與共鳴，但「${bottomVote.system}（${bottomVote.score}分）」提醒互動磨合點，宜立清溝通邊界。`
+          : `八字日支【${bazi.pillars[2].zhi}】、紫微夫妻宮與西洋月亮【${natalChart?.moonSign || western.sunSign}】互動協調（綜合 ${weightedScore} 分・${eastWestStatus}），以「${topVote.system}（${topVote.score}分）」最加分。`,
+      counterEvidence: `先留意煞車點（「${bottomVote.system}」${bottomVote.score}分）：${bottomVote.finding}——重要關係或合夥前建議同步用「雙人合盤」實測雙方五行互補度。`,
     })
   );
 
@@ -889,7 +896,7 @@ export function buildCrossVerification(
       consensusVerdict: highYearPressure
         ? `多系統聯合提醒今年能量負荷偏高（健康餘裕 ${weightedScore} 分・${eastWestStatus}）：壓力源集中在「${bottomVote.system}（${bottomVote.score}分）」，務必把睡眠、減法日程與情緒緩衝排第一。`
         : `整體身心抗壓餘裕穩健（${weightedScore} 分・${eastWestStatus}），「${topVote.system}（${topVote.score}分）」提供良好修復底盤，順應補【${bazi.dayMaster.xiYong[0]}】作息即可。`,
-      counterEvidence: `實盤反證（「${bottomVote.system}」${bottomVote.score}分）：${bottomVote.finding}——此為今年最容易消耗精神的隱性破口，提早調整作息就能大幅化解。`,
+      counterEvidence: `先留意煞車點（「${bottomVote.system}」${bottomVote.score}分）：${bottomVote.finding}——此為今年最容易消耗精神的隱性破口，提早調整作息就能大幅化解。`,
     })
   );
 
@@ -985,11 +992,11 @@ export function buildCrossVerification(
     ({ signalType, weightedScore, eastWestStatus, topVote, bottomVote }) => ({
       consensusVerdict:
         signalType === "強共識信號" && weightedScore >= 66
-          ? `${targetYear} 年（${kPoint?.ganZhi}）東西多體系同步看多（加權 ${weightedScore} 分・${eastWestStatus}），由「${topVote.system}（${topVote.score}分）」領銜點火，屬於順風推進年！`
+          ? `${targetYear} 年（${kPoint?.ganZhi}）東西多體系同步看多（綜合 ${weightedScore} 分・${eastWestStatus}），由「${topVote.system}（${topVote.score}分）」領銜點火，屬於順風推進年！`
           : signalType === "強共識信號" && weightedScore < 56
-          ? `${targetYear} 年多體系一致提示防禦築底（加權 ${weightedScore} 分・${eastWestStatus}），「${bottomVote.system}（${bottomVote.score}分）」壓力顯著，今年最大勝率來自嚴控槓桿與蓄積底盤。`
-          : `${targetYear} 年呈現機會與考驗並存（加權 ${weightedScore} 分・${eastWestStatus}）：「${topVote.system}（${topVote.score}分）」帶來突破口，同時「${bottomVote.system}（${bottomVote.score}分）」提醒先試點驗證再加碼。`,
-      counterEvidence: `實盤反證（「${bottomVote.system}」${bottomVote.score}分）：${bottomVote.finding}——今年推進重大計畫時務必以這項最低分訊號作為風控煞車線。`,
+          ? `${targetYear} 年多體系一致提示防禦築底（綜合 ${weightedScore} 分・${eastWestStatus}），「${bottomVote.system}（${bottomVote.score}分）」壓力顯著，今年最大勝率來自嚴控槓桿與蓄積底盤。`
+          : `${targetYear} 年呈現機會與考驗並存（綜合 ${weightedScore} 分・${eastWestStatus}）：「${topVote.system}（${topVote.score}分）」帶來突破口，同時「${bottomVote.system}（${bottomVote.score}分）」提醒先試點驗證再加碼。`,
+      counterEvidence: `先留意煞車點（「${bottomVote.system}」${bottomVote.score}分）：${bottomVote.finding}——今年推進重大計畫時務必以這項最低分訊號作為風控煞車線。`,
     })
   );
 
@@ -1109,8 +1116,8 @@ export function buildCrossVerification(
         : []),
     ],
     ({ weightedScore, eastWestStatus, topVote, bottomVote }) => ({
-      consensusVerdict: `東西十脈匯聚你的天賦決策底盤（加權 ${weightedScore} 分・${eastWestStatus}），最強亮點在「${topVote.system}（${topVote.score}分）」：以八字【${bazi.dayMaster.patternName}】立骨架、人類圖【${humanDesign?.authority.split("（")[0] || "內在直覺"}】把關拍板，結合${vedicNakshatra ? `印度月宿【${vedicNakshatra.nameZh}】與` : ""}${birthRune ? `本命盧恩【${birthRune.rune.glyph} ${birthRune.rune.nameZh.split("（")[0]}】` : "靈魂牌原型"}放大長期複利。`,
-      counterEvidence: `實盤反證（「${bottomVote.system}」${bottomVote.score}分）：${bottomVote.finding}——天賦需要對應環境與紀律承接，補強此最弱環節即可讓全盤實力完整釋放。`,
+      consensusVerdict: `東西十脈匯聚你的天賦決策底盤（綜合 ${weightedScore} 分・${eastWestStatus}），最強亮點在「${topVote.system}（${topVote.score}分）」：以八字【${bazi.dayMaster.patternName}】立骨架、人類圖【${humanDesign?.authority.split("（")[0] || "內在直覺"}】把關拍板，結合${vedicNakshatra ? `印度月宿【${vedicNakshatra.nameZh}】與` : ""}${birthRune ? `本命盧恩【${birthRune.rune.glyph} ${birthRune.rune.nameZh.split("（")[0]}】` : "靈魂牌原型"}放大長期複利。`,
+      counterEvidence: `先留意煞車點（「${bottomVote.system}」${bottomVote.score}分）：${bottomVote.finding}——天賦需要對應環境與紀律承接，補強此最弱環節即可讓全盤實力完整釋放。`,
     })
   );
 
@@ -1231,18 +1238,18 @@ export function buildCrossVerification(
     overallActionPosture,
     postureReason,
     topSynergyDimension: topSynergy.dimension,
-    topSynergySummary: `【${topSynergy.dimension}】加權 ${topSynergy.weightedScore} 分・共識度 ${topSynergy.agreementRate}%（${topSynergy.eastWestStatus}）——為你今年最值得重押發力的勝率主戰場。`,
+    topSynergySummary: `【${topSynergy.dimension}】加權 ${topSynergy.weightedScore} 分・共識度 ${topSynergy.agreementRate}%（${topSynergy.eastWestStatus}）——今年最順手的主戰場，把主要時間與精力投在這裡最划算。`,
     topBlindSpotDimension: topBlindSpot.dimension,
-    topBlindSpotSummary: `【${topBlindSpot.dimension}】屬全盤最須留意的張力點（${topBlindSpot.signalType}・加權 ${topBlindSpot.weightedScore} 分），執行重大決定前請先用反證條件與小步實測把關。`,
+    topBlindSpotSummary: `【${topBlindSpot.dimension}】是今年最需要提前踩煞車的領域（${topBlindSpot.signalType}・加權 ${topBlindSpot.weightedScore} 分），做重大決定前先預留緩衝、用小步試水溫最穩妥。`,
     adaptiveWeightSummary: unknownTime
       ? "時辰待定自適應模式：已強化八字三柱、八宅風水、靈數盧恩與印度月宿權重（精度 82%）"
       : "真太陽時全精準模式：東方五脈 55% × 西方／全球五脈 45% 全量動態加權（精度 100%）",
     divergenceSummary:
       eastWestDimSyncScore >= 82
-        ? `六個維度逐項比對後，東西十脈真實同步率高達 ${eastWestDimSyncScore}%，代表你的外在環境節奏（東方命理）與內在心智狀態（西方占星／人類圖）高度一致，看準就能果斷執行。`
+        ? `把六大生活領域逐一比對後，東方與西方的默契度高達 ${eastWestDimSyncScore}%，代表你的外在環境節奏（東方命理）與內在心智狀態（西方占星／人類圖）高度一致，看準就能果斷執行。`
         : eastWestDimSyncScore >= 68
-        ? `東西十脈逐維同步率 ${eastWestDimSyncScore}%，大局方向一致，但局部維度出現「外在機會 vs 內在步調」的溫差，建議優先鎖定強共識維度發力。`
-        : `東西十脈逐維同步率 ${eastWestDimSyncScore}%（平均落差 ${Math.round(avgDimGap)} 分），屬於「內外拉扯期」：遇到重大決策務必同時對照反證提醒，分批小步推進最穩妥。`,
+        ? `六大生活領域的東西默契度達 ${eastWestDimSyncScore}%，大局方向一致，但局部維度出現「外在機會 vs 內在步調」的溫差，建議優先鎖定強共識維度發力。`
+        : `六大生活領域的東西默契度達 ${eastWestDimSyncScore}%（平均落差 ${Math.round(avgDimGap)} 分），屬於「內外拉扯期」：遇到重大決策務必同時對照反證提醒，分批小步推進最穩妥。`,
     actionDirectives: [
       `主攻方向：把今年主要精力與資源聚焦在【${topSynergy.dimension}】（加權 ${topSynergy.weightedScore} 分・${topSynergy.eastWestStatus}），${topSynergy.plainActionAdvice || "順勢放大代表作與核心收益。"}`,
       `底線防守：在【${topBlindSpot.dimension}】（${topBlindSpot.signalType}・${topBlindSpot.weightedScore} 分）預先設好停損與檢查清單，避免情緒化拍板。`,
@@ -1256,146 +1263,146 @@ export function buildCrossVerification(
     {
       id: "time-coordinate",
       numeral: "壹",
-      title: "時間與座標觀：節氣螺旋 vs. 黃道幾何",
-      subtitle: "為何同一出生時刻，東西方會算出兩套截然不同的符號？",
+      title: "為什麼八字跟星座，看同一件事的角度不一樣？",
+      subtitle: "一個看「季節氣候與時間節奏」，一個看「天空角度與心理設定」",
       eastViewpoint: {
-        label: "東方五脈・節氣真太陽時與干支螺旋",
-        systems: "八字・紫微斗數・奇門遁甲・玄空風水",
+        label: "東方五脈・看季節氣候與時勢",
+        systems: "八字・紫微・奇門・風水",
         corePremise:
-          "以地球繞日之二十四節氣與當地真太陽時為軸，將時間切分為六十甲子螺旋週期，核心關注的是「寒暖燥濕的氣機消長」與「五行生剋制化」。",
-        yourChartAnchor: `你的東方時間座標落在【${bazi.dayMaster.gan}${bazi.dayMaster.element}日主・${bazi.pillars[1].ganZhi}月令】，紫微命宮定於【${mingPalace.earthlyBranch}宮（${ziwei.fiveElementsClass}）】，大運依節氣順逆推演至【${currentDaYun?.ganZhi || "本命"}】。`,
+          "東方命理把人放在四季冷暖與二十四節氣裡看，關心的是「你出生的季節氣候偏冷還是偏熱、今年這陣風吹得順不順」，偏向描繪現實環境與時機。",
+        yourChartAnchor: `你的東方底盤是【${bazi.dayMaster.gan}${bazi.dayMaster.element}日主（${bazi.pillars[1].ganZhi}月）】，紫微命宮在【${mingPalace.earthlyBranch}宮（${ziwei.fiveElementsClass}）】，目前正走在【${currentDaYun?.ganZhi || "本命"}】大運階段。`,
       },
       westViewpoint: {
-        label: "西方與印度五脈・黃道經度與行星夾角",
-        systems: "西洋回歸占星・希臘古典・印度恆星月宿・人類圖",
+        label: "西方五脈・看行星位置與內在設定",
+        systems: "西洋星盤・人類圖・印度月宿・塔羅",
         corePremise:
-          "以春分點（回歸黃道）或恆星背景（Lahiri 歲差修正）測量太陽、月亮與行星的精確黃經度數，透過 0°/60°/90°/120°/180° 幾何相位與 64 閘門映射心理與能量結構。",
-        yourChartAnchor: `你的西方座標為【太陽${natalChart?.sunSign || western.sunSign}・月亮${natalChart?.moonSign || "本命"}・上升${natalChart?.ascendantSign || western.ascendantApprox}】${vedicNakshatra ? `，恆星曆對應印度第 ${vedicNakshatra.index} 月宿【${vedicNakshatra.nameZh}】` : ""}。`,
+          "西方占星與人類圖看的是出生當下太陽、月亮與行星在天空的相對角度，關心的是「你心裡怎麼想、什麼事讓你覺得有意義、你的能量怎麼運作」。",
+        yourChartAnchor: `你的西方設定是【太陽${natalChart?.sunSign || western.sunSign}・月亮${natalChart?.moonSign || "本命"}・上升${natalChart?.ascendantSign || western.ascendantApprox}】${vedicNakshatra ? `，對應印度第 ${vedicNakshatra.index} 月宿【${vedicNakshatra.nameZh}】` : ""}。`,
       },
       comparisonInsight:
-        "東方重「季節氣候與陰陽平衡（時間的質地）」，西方重「天體相對幾何與能量原型（空間的角度）」。兩套座標系互為正交投影，就像從正面與側面同時拍下同一個人的立體掃描。",
+        "這兩套系統就像幫同一個人拍「正面照」跟「側面照」——東方告訴你外面的天氣與路況，西方告訴你這台車的引擎特性跟駕駛習慣。",
       howToUseTogether:
-        "看「何時氣候轉暖、外在時勢順不順」優先對照東方節氣與大運；看「內在心理動機、天賦與人際互動角度」優先對照西方星盤與人類圖。",
+        "想問「今年適不適合跳槽、投資或衝業績」，先看東方時勢；想問「我為什麼老是卡在某種情緒或選擇」，先看西方星盤與人類圖。",
     },
     {
       id: "personality-archetype",
       numeral: "貳",
-      title: "性格與天賦觀：格局骨架 vs. 能量運作",
-      subtitle: "東方談「成格與喜忌」，西方談「類型、權威與原型」",
+      title: "看性格與天賦：一個看「適合站哪裡」，一個看「怎麼做才不累」",
+      subtitle: "把「外在拿手的事」和「內心喜歡的事」合在一起",
       eastViewpoint: {
-        label: "東方視角・格局清純度與宮位星曜",
-        systems: "八字格局・紫微命宮・康熙姓名三才",
+        label: "東方視角・你在現實中最吃香的角色",
+        systems: "八字格局・紫微命宮・姓名三才",
         corePremise:
-          "東方從「結構承載力」出發：先看日主強弱能否擔財官、格局是否清純，再看紫微主星落宮與四化飛星，判斷你在社會結構中最適合扮演的職能角色。",
-        yourChartAnchor: `東方定調你為【${bazi.dayMaster.patternName}（${bazi.patternAudit?.grade || "成格"}）】、喜用【${bazi.dayMaster.xiYong.join("、")}】，紫微命宮坐【${mingStarsLabel}】，偏向以結構化優勢建立主場。`,
+          "東方看你天生耐不耐壓、能不能扛責任、適合當開路先鋒還是幕後軍師，幫你找到最容易在職場與現實中站穩腳跟的位置。",
+        yourChartAnchor: `東方看出你屬於【${bazi.dayMaster.patternName}】格局、喜用【${bazi.dayMaster.xiYong.join("、")}】，紫微命宮坐【${mingStarsLabel}】，很適合靠專屬強項建立主場。`,
       },
       westViewpoint: {
-        label: "西方視角・心理原型與內在決策機制",
-        systems: "西洋三巨頭・人類圖・本命塔羅・生命靈數",
+        label: "西方視角・你做什麼事才不會很快燃盡",
+        systems: "星盤三巨頭・人類圖・本命塔羅・靈數",
         corePremise:
-          "西方強調「主體覺察與能量流向」：太陽代表自我實現方向、月亮掌管情緒安全感，人類圖則進一步拆解你的能量類型、非自己耗損點與身體決策權威。",
-        yourChartAnchor: `西方描繪你為【${humanDesign ? `${humanDesign.type}（${humanDesign.profile}）・${humanDesign.authority.split("（")[0]}` : `${western.sunSign}原型`}】${natalTarot ? `，靈魂牌對應【${natalTarot.soulCard.roman}. ${natalTarot.soulCard.name}】` : ""}。`,
+          "西方專注在你的心理動機與能量續航力，例如人類圖會告訴你是適合主動發起、還是等待好機會回應，避免硬撐做不適合自己的工作方式。",
+        yourChartAnchor: `西方描繪你是【${humanDesign ? `${humanDesign.type}（${humanDesign.profile}）` : `${western.sunSign}原型`}】，拍板時最該信任【${humanDesign ? humanDesign.authority.split("（")[0] : "內在直覺"}】${natalTarot ? `，本命靈魂牌為【${natalTarot.soulCard.name}】` : ""}。`,
       },
       comparisonInsight:
-        "東方擅長回答「你在現實江湖裡適合打什麼位置、怎麼站穩資源」，西方擅長回答「你做決定時內心怎麼運作、做什麼事才不會燃盡」。",
+        "很多人工作做得不錯卻覺得心累，往往是因為只發揮了東方「拿手的能力」，卻忽略了西方「內心真正舒服的步調」。",
       howToUseTogether:
-        "選賽道與談條件時用東方「喜用與格局」定方向，面臨猶豫與高壓拍板時用西方「人類圖內在權威與月亮需求」把關節奏。",
+        "挑選職涯跑道與談薪資條件時參考東方格局；每天安排工作節奏、決定要不要接下一個任務時，用西方內在權威幫自己把關。",
     },
     {
       id: "timing-triggers",
       numeral: "參",
-      title: "流年與轉折觀：大運氣數 vs. 週期啟動",
-      subtitle: "為什麼同樣是今年，各家系統抓到的轉折重點不同？",
+      title: "看今年運勢：一個抓「事件起伏」，一個標「年度重心」",
+      subtitle: "為什麼八字看流年吉凶，占星卻在講今年的人生課題？",
       eastViewpoint: {
-        label: "東方視角・十年大運、流年太歲與四化引動",
-        systems: "八字大運流年・紫微流年四化・奇門流年",
+        label: "東方視角・哪一年順風、哪幾個月要小心",
+        systems: "八字大運流年・紫微流年四化・太歲",
         corePremise:
-          "東方將時間切分為十年大運（氣候底色）與逐年流年干支（當年事件觸發器），重視天干透出與地支刑沖合害，以及紫微流年祿權科忌落在哪一宮。",
-        yourChartAnchor: `${targetYear} 年（${kPoint?.ganZhi || "本年"}）東方 K 線收盤 ${kClose} 分、紫微年度壓力指數 ${ziwei.targetYearInfo.pressureScore} 分，太歲狀態為【${bazi.daoistProfile?.taiSui.status || "平穩"}】。`,
+          "東方把人生切成每十年一個大運、每年一個流年，對「升遷、換工作、破財、合約變動」這類具體現實事件的起伏特別敏銳。",
+        yourChartAnchor: `${targetYear} 年（${kPoint?.ganZhi || "今年"}）你的東方運勢 K 線收盤 ${kClose} 分、紫微年度壓力 ${ziwei.targetYearInfo.pressureScore} 分，太歲狀態為【${bazi.daoistProfile?.taiSui.status || "平穩"}】。`,
       },
       westViewpoint: {
-        label: "西方與印度視角・歲運主星、行星行運與大運週期",
-        systems: "希臘小限法・吠陀 120 年大運・生命靈數流年・塔羅年牌",
+        label: "西方視角・今年聚光燈打在人生哪個角落",
+        systems: "希臘歲運小限・吠陀大運・個人流年數・塔羅年牌",
         corePremise:
-          "希臘古典用「年度小限（Annual Profections）」輪流點亮十二宮與年度主星；印度吠陀以月亮星宿推算 120 年 Vimshottari 大運；生命靈數與塔羅則提供年度心靈功課主題。",
-        yourChartAnchor: `今年西方點亮【${annualProfection ? `希臘第 ${annualProfection.activatedHouse} 宮（主星${annualProfection.timeLord}）` : "年度行星週期"}】${vedicNakshatra?.vimshottari ? `，吠陀行【${vedicNakshatra.vimshottari.mahadashaRuler}大運／${vedicNakshatra.vimshottari.antardashaRuler}次運】` : ""}，個人流年數 ${pyNum}。`,
+          "希臘歲運與生命靈數流年像是一盞年度聚光燈，告訴你今年心態會自然轉向哪個主題（例如事業衝刺、整理關係或內在沉澱）。",
+        yourChartAnchor: `今年西方點亮【${annualProfection ? `第 ${annualProfection.activatedHouse} 宮（主星${annualProfection.timeLord}）` : "年度行星週期"}】${vedicNakshatra?.vimshottari ? `，吠陀行【${vedicNakshatra.vimshottari.mahadashaRuler}大運】` : ""}，個人流年數為 ${pyNum} 號。`,
       },
       comparisonInsight:
-        "東方流年對「現實事件起伏（升遷、破財、變動、合約）」極為敏銳；西方與吠陀週期則精準標定「今年人生聚光燈打在哪一領域（內在主題轉移）」。",
+        "東方像氣象預報（提醒哪幾天會下雨、哪幾天出太陽），西方像年度行事曆主題（提醒今年最值得花心力經營哪一塊人生）。",
       howToUseTogether:
-        "用西方歲運與流年數鎖定「今年最值得聚焦的主題宮位」，再用東方流年 K 線與流月節氣決定「哪幾個月加速、哪幾個月保守」。",
+        "先看西方確定「今年要把重心放在哪個領域」，再看東方流年與流月決定「哪幾個月加速衝刺、哪幾個月先守成」。",
     },
     {
       id: "tension-philosophy",
       numeral: "肆",
-      title: "衝突與風險觀：調候通關 vs. 張力轉化",
-      subtitle: "看到「刑沖化忌」或「四分相／土星考驗」，該怎麼解讀？",
+      title: "看到「沖剋」或「土星考驗」不用怕，其實是在提醒加裝護欄",
+      subtitle: "好運與考驗通常會一起出現，重點是怎麼避開無謂代價",
       eastViewpoint: {
-        label: "東方哲學・五行病藥與通關制化",
-        systems: "《窮通寶鑑》調候・《滴天髓》通關・紫微祿忌對沖",
+        label: "東方智慧・找到「通關鑰匙」就能化阻力為助力",
+        systems: "《窮通寶鑑》調候・《滴天髓》通關・紫微祿忌",
         corePremise:
-          "東方古籍講究「有病方為貴，無傷不是奇」：命局的沖剋與偏枯，核心在於找到「藥神（通關五行或調候字）」來化解阻塞，透過調整行為、產業屬性與合作對象來轉危為安。",
-        yourChartAnchor: `你的五行通關焦點落在【${tongGuan.bridgeElement}】（喜用 ${bazi.dayMaster.xiYong.join("、")}），遇到壓力期優先補足通關屬性即可大幅降低內耗。`,
+          "東方古法認為命盤有衝撞很正常，關鍵在於找到能潤滑壓力的「通關五行」，透過調整合作對象、生活習慣或產業屬性把卡關轉順。",
+        yourChartAnchor: `你的五行潤滑關鍵字是【${tongGuan.bridgeElement}】（日常多親近 ${bazi.dayMaster.xiYong.join("、")} 屬性的人事物與環境），能有效幫你降壓。`,
       },
       westViewpoint: {
-        label: "西方哲學・硬相位的推進力與成長門檻",
-        systems: "西洋 90°/180° 相位・土星回歸／七年半・人類圖非自己",
+        label: "西方智慧・張力相位往往是逼你升級的推進器",
+        systems: "星盤 90°/180° 相位・土星週期・水逆複核",
         corePremise:
-          "現代與古典占星皆視 90° 四分相與 180° 對分相為「必須透過行動整合的動力源」；土星與水逆則是壓力測試與複核機制，逼迫你把脆弱流程修補成長期護城河。",
-        yourChartAnchor: `你的星盤共有 ${harmonicCount} 組和諧相位與 ${tensionCount} 組張力相位${vedicNakshatra?.sadeSati && vedicNakshatra.sadeSati.phase !== "clear" ? `，目前處於吠陀土星週期【${vedicNakshatra.sadeSati.labelZh}】` : ""}，張力正是推動升級的磨刀石。`,
+          "西方占星把緊張相位看作「逼你做出改變的動力」，土星與水逆則像是免費的壓力測試，提醒你在漏洞變大前先修補好。",
+        yourChartAnchor: `你的星盤有 ${harmonicCount} 組順流相位與 ${tensionCount} 組張力相位${vedicNakshatra?.sadeSati && vedicNakshatra.sadeSati.phase !== "clear" ? `，目前走過吠陀土星考驗期【${vedicNakshatra.sadeSati.labelZh}】` : ""}，壓力點正是成長最快的地方。`,
       },
       comparisonInsight:
-        "東西方高階典籍在底層高度相通：沒有零風險的完美流年，所有警示訊號都是在標記「哪裡需要加裝護欄」，提醒你避開無謂代價。",
+        "沒有任何一年是 100% 零風險的；低分或警示訊號的真正用途，是幫你提前標出「哪裡容易踩坑」。",
       howToUseTogether:
-        "每當某維度出現警示或反證，先讀「代價與煞車線」，把風險轉成具體的檢查清單（例如合約複核、預留現金、錯峰決策），便能把警示化為防禦優勢。",
+        "每次看到警示提醒，直接讀卡片裡的「煞車點」——例如簽約多看兩遍、預留緊急預備金、累了就先睡覺，就能輕鬆把風險降到最低。",
     },
     {
       id: "space-and-action",
       numeral: "伍",
-      title: "空間與落地觀：方位氣場 vs. 行為節律",
-      subtitle: "算出結果之後，東西方如何把洞察落到日常生活？",
+      title: "算完之後，怎麼真正用在日常生活裡？",
+      subtitle: "東方幫你調「外在環境方位」，西方幫你調「日常習慣節律」",
       eastViewpoint: {
-        label: "東方落地・時空擇吉與方位佈局",
-        systems: "玄空九運飛星・八宅命卦・時家奇門遁甲",
+        label: "東方日常應用・環境方位與挑好日子",
+        systems: "玄空流年飛星・八宅方位・奇門吉方",
         corePremise:
-          "東方認為時間與空間是一體兩面（時空同構），透過選擇有利方位辦公、避開年度五黃二黑煞方，以及配合奇門吉門方向談判，直接優化外在環境阻力。",
-        yourChartAnchor: `奇門值使【${qimen.zhiShiDoor.split("（")[0]}】指向【${qimen.auspiciousDirection}】${fengShui ? `，九運流年大旺方為【${fengShui.annualHighlights.topProsperityDir.split("（")[0]}】` : ""}。`,
+          "東方講究順勢而為：把書桌調整到當年的旺氣方位、重要簽約挑個順遂的日子與方向，幫自己減少外在環境的摩擦阻力。",
+        yourChartAnchor: `奇門吉門【${qimen.zhiShiDoor.split("（")[0]}】在【${qimen.auspiciousDirection}】${fengShui ? `，今年九運大旺方位落在【${fengShui.annualHighlights.topProsperityDir.split("（")[0]}】` : ""}。`,
       },
       westViewpoint: {
-        label: "西方落地・環境變數、象徵覆盤與節律管理",
-        systems: "人類圖四箭頭環境・塔羅週期覆盤・北歐盧恩意象",
+        label: "西方日常應用・工作環境與每週覆盤",
+        systems: "人類圖環境變數・塔羅週期自省・盧恩心法",
         corePremise:
-          "西方偏重「認知與習慣微調」：透過辨識最適合自己的工作物理環境、善用塔羅與盧恩作為自我對話的鏡子，建立可重複執行的每週決策習慣。",
-        yourChartAnchor: `西方行動錨點為人類圖【${humanDesign?.variables?.environment?.name || humanDesign?.strategy || "順應內在權威"}】${birthRune ? `，搭配本命盧恩【${birthRune.rune.glyph} ${birthRune.rune.nameZh.split("（")[0]}】作為年度心法` : ""}。`,
+          "西方重視日常覺察：挑一個讓自己最能專注的物理空間、每週花十分鐘用塔羅或盧恩梳理思緒，把好狀態變成穩定的生活習慣。",
+        yourChartAnchor: `適合你的西方日常錨點是【${humanDesign?.variables?.environment?.name || humanDesign?.strategy || "順應內在直覺"}】${birthRune ? `，本命盧恩【${birthRune.rune.glyph} ${birthRune.rune.nameZh.split("（")[0]}】可作為年度提醒` : ""}。`,
       },
       comparisonInsight:
-        "東方幫你調好「外在場域與時辰方位」，西方幫你調好「內在心態與行動習慣」，兩者結合就是最完整的身心環境雙軌調頻。",
+        "把外在空間整理舒服（東方），再把每天做決定的節奏穩住（西方），就是最落地、完全不迷信的日常改運法。",
       howToUseTogether:
-        "先用東方方位與吉時安排關鍵會議與重要出發，再用西方決策權威與每週覆盤檢核執行品質。",
+        "重要會議或出差前看一下東方吉方與擇日；平常下班或週末復盤時，用西方決策權威檢視自己有沒有走偏。",
     },
     {
       id: "arbitration-net-benefit",
       numeral: "陸",
-      title: "分歧裁決觀：當東西方不同調，該聽誰的？",
-      subtitle: "玄樞 v2.1 動態權重、陣營內聚度與淨收益裁決法則",
+      title: "當東方跟西方講得不一樣時，到底該聽誰的？",
+      subtitle: "別擔心「算不準」，那其實是你正在經歷「外境與內心的時間差」",
       eastViewpoint: {
-        label: "東方權重（標準 55%）・外境與結構優先",
+        label: "東方佔比（標準 55%）・幫你看外在現實條件",
         systems: "八字 21%・紫微 19%・姓名 5%・奇門 5%・風水 5%",
         corePremise:
-          "在真太陽時精確狀態下，東方五脈合計佔 55%，專注把關「外在現實條件、流年大勢與結構承載力」；若出生時辰待定，引擎會自動調降紫微與奇門比重，防止偽精確。",
-        yourChartAnchor: `你的全盤東方五脈加權均分為【${eastAvgScore} 分】，由八字格局與紫微宮位共同定錨外在結構。`,
+          "當出生時間精準時，東方五脈合計佔 55%，幫你把關「現實環境給不給力」；若不知道準確出生時辰，系統會自動降低時辰敏感項目的比重，絕不硬猜。",
+        yourChartAnchor: `你的東方五脈綜合評分為【${eastAvgScore} 分】，代表今年外在舞台與資源條件的整體水位。`,
       },
       westViewpoint: {
-        label: "西方權重（標準 45%）・心智與節律校準",
+        label: "西方佔比（標準 45%）・幫你看內在心理與續航力",
         systems: "星盤 13%・人類圖 10%・月宿 8%・靈數盧恩 8%・塔羅 6%",
         corePremise:
-          "西方與跨文化五脈合計佔 45%，專注把關「內在動機、能量續航與心理盲點」；在時辰未知時自動拉升不受時辰影響的月宿、靈數盧恩與本命塔羅權重，維持 82% 以上可靠度。",
-        yourChartAnchor: `你的全盤西方五脈加權均分為【${westAvgScore} 分】，六維真實同頻率達【${eastWestDimSyncScore}%】。`,
+          "西方與跨文化五脈合計佔 45%，幫你把關「你心裡願不願意、體力撐不撐得住」；就算時辰不確定，月宿、靈數與塔羅依然能維持 82% 以上可靠度。",
+        yourChartAnchor: `你的西方五脈綜合評分為【${westAvgScore} 分】，六大生活領域的東西默契度達【${eastWestDimSyncScore}%】。`,
       },
       comparisonInsight:
-        "分歧真實反映人生常見的「外在機會與內在狀態時間差」，絕非系統誤差。玄樞刻意公開所有分歧與最低分反證，幫助你看清「淨收益 vs. 現實代價」。",
+        "兩邊分數不同，往往反映真實生活最常見的狀況：例如好機會來了但你剛好累了，或你滿懷熱情但大環境還在等風來。",
       howToUseTogether:
-        "強共識維度（如你的【" + topSynergy.dimension + "】）直接放大執行；分歧或防禦維度（如【" + topBlindSpot.dimension + "】）則以 20% 小步試錯並嚴守煞車線，這就是跨體系論證的最大價值。",
+        `兩邊一致看好的【${topSynergy.dimension}】就放心大膽投入；兩邊看法分歧的【${topBlindSpot.dimension}】則先拿 20% 力氣試水溫、守住煞車點，既不錯過機會也不會受傷。`,
     },
   ];
 
