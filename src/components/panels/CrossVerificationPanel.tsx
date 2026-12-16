@@ -945,7 +945,7 @@ export function CrossVerificationPanel({
                     <span>{t.label}</span>
                     {t.badge && (
                       <span
-                        className={`text-[10px] font-mono px-1.5 py-0.2 rounded ${
+                        className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
                           active ? "bg-white/20 text-[var(--btn-primary-text)]" : "tag-neutral"
                         }`}
                       >

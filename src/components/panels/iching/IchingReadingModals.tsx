@@ -347,7 +347,7 @@ export function HexagramDeepReadModal({
                             <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
                               第 {y.line} 爻{isMov ? "・目前標記變爻" : ""}
                             </span>
-                            <span className="text-[10px] px-1.5 py-0.2 rounded surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                            <span className="text-[10px] px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)]">
                               判詞傾向：{y.tendency}
                             </span>
                           </div>

@@ -356,7 +356,7 @@ export function ZiWeiMobilePalaceCard({
               <span className="text-[10px] px-1 rounded pill-gold font-bold">來因</span>
             )}
             {overlay && (
-              <span className={`text-[10px] px-1.5 py-0.2 rounded font-sans font-bold ${overlay.tone}`}>
+              <span className={`text-[10px] px-1.5 py-0.5 rounded font-sans font-bold ${overlay.tone}`}>
                 {overlay.label}
               </span>
             )}

@@ -659,7 +659,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
 
           {/* 4-Topic Tactical Action Switcher */}
           <div className="space-y-2 pt-1">
-            <div className="grid grid-cols-4 gap-1 p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11px]">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] text-xs">
               {(
                 [
                   ["career", "事業", Briefcase],
@@ -672,7 +672,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                   key={k}
                   type="button"
                   onClick={() => setTopic(k)}
-                  className={`py-1.5 rounded-lg font-bold inline-flex items-center justify-center gap-1 cursor-pointer transition-all ${
+                  className={`min-h-[38px] py-1.5 rounded-lg font-bold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-all ${
                     topic === k ? "btn-imperial" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                   }`}
                 >

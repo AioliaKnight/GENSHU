@@ -571,7 +571,7 @@ export function GlossaryCyclesAndSystemsTabs({
               <div className="flex items-center gap-1.5 flex-wrap">
                 <strong className="font-serif-editorial text-sm">{item.title}</strong>
                 <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded font-bold ${
+                  className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${
                     item.luck === "大吉"
                       ? "pill-jade"
                       : item.luck === "半吉"

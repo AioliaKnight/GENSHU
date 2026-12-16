@@ -565,7 +565,7 @@ export function HeluoLishuStudioTab({
 
           {showDerivation && (
             <div className="space-y-2.5 pt-2 border-t border-[var(--border-subtle)] text-xs">
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {heluo.pillars.map((p) => (
                   <div
                     key={p.pillarLabel}

@@ -150,7 +150,7 @@ export function TarotPictorialInteractionDeck({
                       className={`w-full h-full object-cover ${card.isReversed ? "rotate-180" : ""}`}
                     />
                     {meta.isSplitVector && (
-                      <span className="absolute top-1 left-1 bg-[#9c3d32]/90 text-[#fff6e4] text-[10.5px] font-bold px-1.5 py-0.2 rounded inline-flex items-center gap-0.5">
+                      <span className="absolute top-1 left-1 bg-[#9c3d32]/90 text-[#fff6e4] text-[10.5px] font-bold px-1.5 py-0.5 rounded inline-flex items-center gap-0.5">
                         <Zap className="w-2.5 h-2.5" />
                         身眼分離
                       </span>
@@ -283,7 +283,7 @@ export function TarotPictorialInteractionDeck({
                       <strong className="font-serif-editorial text-xs tone-gold">
                         #{c.positionIndex} {c.name}（{c.isReversed ? "逆位" : "正位"}）
                       </strong>
-                      <span className="text-[10px] px-2 py-0.2 rounded-full pill-indigo font-semibold">
+                      <span className="text-[10px] px-2 py-0.5 rounded-full pill-indigo font-semibold">
                         {m.bodyFacingLabel}
                       </span>
                     </div>

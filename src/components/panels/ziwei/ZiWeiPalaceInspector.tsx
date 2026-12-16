@@ -236,7 +236,7 @@ export function ZiWeiPalaceInspector({
                     </strong>
                     {brightInfo && (
                       <span
-                        className={`text-[10.5px] px-1.5 py-0.2 rounded-full font-bold ${brightCls}`}
+                        className={`text-[10.5px] px-1.5 py-0.5 rounded-full font-bold ${brightCls}`}
                         title={brightInfo.plain}
                       >
                         {brightInfo.short}
@@ -495,7 +495,7 @@ export function ZiWeiPalaceInspector({
               {activeSynthesis.clamps.map((cl) => (
                 <span
                   key={cl.label}
-                  className={`text-[10.5px] px-1.5 py-0.2 rounded font-bold ${
+                  className={`text-[10.5px] px-1.5 py-0.5 rounded font-bold ${
                     cl.isPositive ? "pill-jade" : "pill-cinnabar"
                   }`}
                 >

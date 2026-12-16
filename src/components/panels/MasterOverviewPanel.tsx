@@ -1256,7 +1256,7 @@ export function MasterOverviewPanel({
                     key={ch.numeral}
                     type="button"
                     onClick={() => setModalChapterIdx(idx)}
-                    className="w-full text-left surface-elevated rounded-xl p-4 sm:p-5 space-y-3 flex flex-col justify-between cursor-pointer border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] hover: transition-all active:scale-[0.99] group"
+                    className="w-full text-left surface-elevated rounded-xl p-4 sm:p-5 space-y-3 flex flex-col justify-between cursor-pointer border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-all active:scale-[0.99] group"
                   >
                     <div className="space-y-2.5">
                       <div className="flex items-start justify-between gap-2">
@@ -1285,13 +1285,13 @@ export function MasterOverviewPanel({
                         <div className="space-y-1 text-[11px] leading-relaxed">
                           {ch.brightSide && (
                             <div className="flex items-start gap-1.5 text-[var(--text-main)]/90 line-clamp-1">
-                              <span className="px-1.5 py-0.2 rounded pill-jade font-bold text-[10px] shrink-0">好</span>
+                              <span className="px-1.5 py-0.5 rounded pill-jade font-bold text-[10px] shrink-0">好</span>
                               <span className="truncate">{ch.brightSide}</span>
                             </div>
                           )}
                           {ch.hardTruth && (
                             <div className="flex items-start gap-1.5 text-[var(--text-muted)] line-clamp-1">
-                              <span className="px-1.5 py-0.2 rounded pill-cinnabar font-bold text-[10px] shrink-0">壞</span>
+                              <span className="px-1.5 py-0.5 rounded pill-cinnabar font-bold text-[10px] shrink-0">壞</span>
                               <span className="truncate">{ch.hardTruth}</span>
                             </div>
                           )}

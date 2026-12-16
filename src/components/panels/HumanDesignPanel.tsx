@@ -1069,7 +1069,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                     <span className="font-bold tone-cinnabar truncate">
                       通道 {activeChannelInspectMeta.id} · {activeChannelInspectMeta.name}
                     </span>
-                    <span className="hidden sm:inline text-[10px] px-1.5 py-0.2 rounded pill-indigo font-semibold shrink-0">
+                    <span className="hidden sm:inline text-[10px] px-1.5 py-0.5 rounded pill-indigo font-semibold shrink-0">
                       {activeChannelInspectMeta.circuit}
                     </span>
                   </div>

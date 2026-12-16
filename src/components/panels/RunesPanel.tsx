@@ -1125,7 +1125,7 @@ export function RunesPanel({
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-            <div className="lg:col-span-5 grid grid-cols-4 gap-2">
+            <div className="lg:col-span-5 grid grid-cols-3 sm:grid-cols-4 gap-2">
               {filteredLexicon.map((r) => {
                 const active = lexiconRune.id === r.id;
                 return (

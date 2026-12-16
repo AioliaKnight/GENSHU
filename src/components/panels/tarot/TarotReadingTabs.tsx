@@ -65,7 +65,7 @@ export function TarotReadingTabs({
                     {c.isReversed ? "（逆）" : ""}
                   </span>
                   <span
-                    className={`text-[10px] px-1.5 py-0.2 rounded font-bold ${EL_PILL[c.element]}`}
+                    className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${EL_PILL[c.element]}`}
                   >
                     {c.element} · {c.astro}
                   </span>

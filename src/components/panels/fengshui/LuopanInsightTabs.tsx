@@ -97,7 +97,7 @@ export function LuopanInsightTabs({
   return (
     <div className="xl:col-span-7 space-y-4">
       {/* 4-Tab Insight Navigation */}
-      <div className="grid grid-cols-4 gap-1 p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11.5px]">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11.5px]">
         <button
           type="button"
           onClick={() => onInsightTabChange("detail")}

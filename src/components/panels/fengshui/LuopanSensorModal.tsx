@@ -132,7 +132,7 @@ export function LuopanSensorModal({
                   {String(Math.round(heading)).padStart(3, "0")}° {facingMountain.dir}·{facingMountain.name}山
                 </span>
                 <span
-                  className={`text-[10.5px] px-1.5 py-0.2 rounded-full font-bold shrink-0 ${
+                  className={`text-[10.5px] px-1.5 py-0.5 rounded-full font-bold shrink-0 ${
                     plainVerdict.tone === "cinnabar"
                       ? "pill-cinnabar"
                       : plainVerdict.tone === "jade"

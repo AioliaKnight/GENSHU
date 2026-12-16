@@ -176,7 +176,7 @@ export function SegmentedTabs<T extends string>({
             <span>{item.label}</span>
             {item.badge !== undefined && (
               <span
-                className={`text-[10.5px] font-mono px-1.5 py-0.2 rounded ${
+                className={`text-[10.5px] font-mono px-1.5 py-0.5 rounded ${
                   active ? "bg-white/20 text-[var(--btn-primary-text)]" : "tag-neutral"
                 }`}
               >

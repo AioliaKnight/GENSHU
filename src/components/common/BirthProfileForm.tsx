@@ -330,7 +330,7 @@ export function BirthProfileForm({
             <Star className="w-3.5 h-3.5 shrink-0" />
             <span>收藏命造庫</span>
             <span
-              className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
+              className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
                 studioTab === "saved"
                   ? "bg-white/20 text-[var(--btn-primary-text)]"
                   : "pill-gold"
@@ -659,7 +659,7 @@ export function BirthProfileForm({
                               {p.gender === "male" ? "乾造" : "坤造"}
                             </span>
                             {isCurrent && (
-                              <span className="text-[10.5px] px-1.5 py-0.2 rounded-full pill-cinnabar font-bold inline-flex items-center gap-0.5">
+                              <span className="text-[10.5px] px-1.5 py-0.5 rounded-full pill-cinnabar font-bold inline-flex items-center gap-0.5">
                                 <Check className="w-2.5 h-2.5" />
                                 檢視中
                               </span>
@@ -671,7 +671,7 @@ export function BirthProfileForm({
                               type="button"
                               onClick={() => handleCycleTag(p)}
                               title={onUpdateProfile ? "點擊快速切換關係分類" : undefined}
-                              className={`text-[10px] px-2 py-0.2 rounded-md font-bold ${PROFILE_TAG_PILL[pTag]} ${
+                              className={`text-[10px] px-2 py-0.5 rounded-md font-bold ${PROFILE_TAG_PILL[pTag]} ${
                                 onUpdateProfile ? "cursor-pointer hover:opacity-85" : ""
                               }`}
                             >

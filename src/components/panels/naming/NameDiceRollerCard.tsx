@@ -473,7 +473,7 @@ export function NameDiceRollerCard({
                 <div className="space-y-1">
                   {item.charNotes.map((cn, ci) => (
                     <div key={`${cn.char}-${ci}`} className="flex items-baseline gap-1.5 text-[11px]">
-                      <span className={`px-1.5 py-0.2 rounded font-bold text-[10px] shrink-0 ${EL_GLAZE_CLASS[cn.element]}`}>
+                      <span className={`px-1.5 py-0.5 rounded font-bold text-[10px] shrink-0 ${EL_GLAZE_CLASS[cn.element]}`}>
                         {cn.char}·{cn.element} {cn.strokes}畫
                       </span>
                       <span className="text-[var(--text-secondary)] truncate">{cn.meaning}</span>

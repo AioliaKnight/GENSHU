@@ -49,7 +49,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                       <span className="font-bold flex items-center gap-1.5">
                         <span>{cluster.label}</span>
                         <span
-                          className={`text-[10.5px] px-1.5 py-0.2 rounded font-bold ${
+                          className={`text-[10.5px] px-1.5 py-0.5 rounded font-bold ${
                             cluster.status === "旺相主導"
                               ? "pill-cinnabar"
                               : cluster.status === "中和適度"
@@ -156,7 +156,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                           <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
                             {w.year}（{w.ganZhi}）
                           </span>
-                          <span className={`text-[10.5px] px-1.5 py-0.2 rounded font-bold ${w.strength === "強良緣窗口" ? "pill-cinnabar" : "pill-gold"}`}>
+                          <span className={`text-[10.5px] px-1.5 py-0.5 rounded font-bold ${w.strength === "強良緣窗口" ? "pill-cinnabar" : "pill-gold"}`}>
                             {w.strength}
                           </span>
                         </div>

@@ -125,7 +125,7 @@ export function ZiWeiClassicsAndSiHuaSection({
             <ShieldAlert className="w-3.5 h-3.5" />
             飛星四化 × 風險閥
             {ziwei.huaJiAlerts.length > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-black/15">
+              <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-black/15">
                 {ziwei.huaJiAlerts.length}
               </span>
             )}
@@ -141,7 +141,7 @@ export function ZiWeiClassicsAndSiHuaSection({
           >
             <Sparkles className="w-3.5 h-3.5" />
             全盤雜曜 × 神煞
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-black/15 tabular-nums">
+            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-black/15 tabular-nums">
               {chartAdjOverview.totalAdjectiveCount}
             </span>
           </button>
@@ -156,7 +156,7 @@ export function ZiWeiClassicsAndSiHuaSection({
           >
             <BookOpen className="w-3.5 h-3.5" />
             《全書》古賦原典
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-black/15">
+            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-black/15">
               {canonMatch.matched.length}
             </span>
           </button>

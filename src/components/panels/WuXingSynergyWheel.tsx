@@ -632,9 +632,9 @@ export function WuXingSynergyWheel({
                             <div className="flex items-center justify-between gap-2 text-xs mb-1">
                               <div className="flex items-center gap-1.5 flex-wrap">
                                 <span className="font-bold">{el}</span>
-                                {isXi && <span className="text-[10.5px] px-1.5 py-0.2 rounded pill-jade font-bold">喜用</span>}
+                                {isXi && <span className="text-[10.5px] px-1.5 py-0.5 rounded pill-jade font-bold">喜用</span>}
                                 {jiShen.includes(el) && (
-                                  <span className="text-[10.5px] px-1.5 py-0.2 rounded pill-cinnabar font-bold">忌神</span>
+                                  <span className="text-[10.5px] px-1.5 py-0.5 rounded pill-cinnabar font-bold">忌神</span>
                                 )}
                                 <span className="text-[10.5px] text-[var(--text-muted)]">
                                   {units > 0

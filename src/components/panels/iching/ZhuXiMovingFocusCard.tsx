@@ -298,18 +298,18 @@ export function ZhuXiMovingFocusCard({
                           第 {yao.line} 爻
                         </span>
                         {isMov && (
-                          <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-[var(--accent-cinnabar-bg)] tone-cinnabar">
+                          <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--accent-cinnabar-bg)] tone-cinnabar">
                             變爻 {sym}
                           </span>
                         )}
                         {focusRole && (
-                          <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-[var(--accent-gold-bg)] tone-gold">
+                          <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--accent-gold-bg)] tone-gold">
                             朱熹{focusRole}
                           </span>
                         )}
                       </div>
                       <span
-                        className={`px-1.5 py-0.2 rounded text-[10px] font-medium ${tendencyBadgeClass(
+                        className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${tendencyBadgeClass(
                           yao.tendency
                         )}`}
                       >
@@ -435,18 +435,18 @@ export function ZhuXiMovingFocusCard({
                             第 {yao.line} 爻・{title}
                           </span>
                           {isStatic && (movingLines.length === 4 || movingLines.length === 5) && (
-                            <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-[var(--accent-brand-bg)] text-[var(--accent-brand)]">
+                            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--accent-brand-bg)] text-[var(--accent-brand)]">
                               不變靜爻
                             </span>
                           )}
                           {focusRole && (
-                            <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-[var(--accent-gold-bg)] tone-gold">
+                            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--accent-gold-bg)] tone-gold">
                               朱熹{focusRole}
                             </span>
                           )}
                         </div>
                         <span
-                          className={`px-1.5 py-0.2 rounded text-[10px] font-medium ${tendencyBadgeClass(
+                          className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${tendencyBadgeClass(
                             yao.tendency
                           )}`}
                         >

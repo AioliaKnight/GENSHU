@@ -361,7 +361,7 @@ export function BaziDaoistLuckTab({
                 key={dy.index}
                 type="button"
                 onClick={() => setModalDaYunIdx(idx)}
-                className={`text-left snap-start shrink-0 w-[166px] sm:w-auto surface-elevated rounded-xl p-3 space-y-1.5 border transition-all cursor-pointer active:scale-[0.98] hover: group ${
+                className={`text-left snap-start shrink-0 w-[166px] sm:w-auto surface-elevated rounded-xl p-3 space-y-1.5 border transition-all cursor-pointer active:scale-[0.98] group ${
                   isCurrent
                     ? "antique-frame border-[var(--accent-cinnabar)]/80"
                     : "border-transparent hover:border-[var(--accent-gold)]"

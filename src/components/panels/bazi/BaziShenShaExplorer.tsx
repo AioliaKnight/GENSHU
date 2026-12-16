@@ -533,7 +533,7 @@ export function BaziShenShaExplorer({
                     <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${getCategoryDot(item.canon?.category)}`} />
                     <span className="text-[var(--text-main)]">{item.name}</span>
                     {item.pillars.length > 0 ? (
-                      <span className="text-[10px] font-mono px-1 py-0.2 rounded bg-[var(--bg-muted)] text-[var(--text-muted)]">
+                      <span className="text-[10px] font-mono px-1 py-0.5 rounded bg-[var(--bg-muted)] text-[var(--text-muted)]">
                         {item.pillars.map(shortPillar).join("·")}
                       </span>
                     ) : (

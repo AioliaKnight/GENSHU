@@ -2,6 +2,15 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.91] — 2026-12-16 — 全站 19 專館區塊字卡細修、35 處無效微標籤間距修復與總覽一鍵複製天賦摘要
+- **修復全站 20 支核心元件共 35 處無效 `py-0.2` 與 4 處懸空 `hover:` 類別**：
+  - 全面修正 `BirthProfileForm`、`EditorialPrimitives`、`MasterOverviewPanel`、`BaziDaoistLuckTab`、`BaziNameologyTab`、`CrossVerificationPanel`、`HumanDesignPanel`、`TarotDeckPicker`、`TarotPictorialInteractionDeck`、`WuXingSynergyWheel`、`BaziShenShaExplorer`、`BaziTenGodAndFacetsSection`、`LuopanSensorModal`、`IchingReadingModals`、`ZhuXiMovingFocusCard`、`NameDiceRollerCard`、`TarotReadingTabs`、`ZiWeiClassicsAndSiHuaSection`、`ZiWeiPalaceCells`、`ZiWeiPalaceInspector` 中未生效的 `py-0.2` 標籤內距為標準 `py-0.5`，讓全站五行、神煞與宮位小徽章恢復乾淨均衡的上下留白。
+- **專館行動端字卡網格與防誤滑細修**：
+  - `LuopanInsightTabs.tsx`、`QimenStudioPanel.tsx` 與 `HeluoLishuStudioTab.tsx` 四欄切換列／四柱推導字卡於手機端升級為 `grid-cols-2 sm:grid-cols-4`（並補齊 `min-h-[38px]`），消除 375px 螢幕字元截斷。
+  - `RunesPanel.tsx` 24 盧恩圖鑑網格升級為 `grid-cols-3 sm:grid-cols-4`；`LivingChartWorkspaceNav.tsx` 主導覽鈕補齊 `min-h-[38px]`；`FortuneKLineChart.tsx` OHLC 數值列於手機端改為滿寬對齊並加上 `tabular-nums`；`NatalChartPanel.tsx` 相位矩陣補齊 `overscroll-x-contain` 防止橫滑誤觸瀏覽器返回。
+- **首屏天賦手冊升級（`HumanManualCard.tsx`）**：
+  - 新增「**複製摘要**」一鍵功能，將使用者的核心規格、最佳環境、東西共振強項與年度定調整理為乾淨純文字摘要，方便直接貼上筆記或分享；同步對齊「天賦出廠手冊」品牌語彙。
+
 ## [v9.90] — 2026-12-16 — 全站 19 頁一鍵分享連結、全域觸覺按鈕升級與 5 處手機巢狀捲動陷阱清零
 - **全站 19 頁新增「一鍵分享／複製此卷連結」（`ArchivalBreadcrumb.tsx`）**：
   - 於全站共用的極簡捲首麵包屑右側新增分享／複製連結快捷鈕：手機端自動呼喚原生系統分享面板（`navigator.share`），桌機端一鍵複製當前專館網址並顯示 1.8 秒勾選回饋與 Toast 提示；同步放大手機端上／下一卷切換鈕至 `32×32px` 並加入觸覺回饋。

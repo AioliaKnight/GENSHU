@@ -498,7 +498,7 @@ export function TarotDeckPicker({
                           alt="已選牌"
                           className="w-full h-full object-cover"
                         />
-                        <span className="absolute top-1 right-1 text-[10.5px] font-mono font-bold px-1.5 py-0.2 rounded bg-black/75 text-[#ede8df]">
+                        <span className="absolute top-1 right-1 text-[10.5px] font-mono font-bold px-1.5 py-0.5 rounded bg-black/75 text-[#ede8df]">
                           #{String(pickedSlotNum).padStart(2, "0")}
                         </span>
                       </>

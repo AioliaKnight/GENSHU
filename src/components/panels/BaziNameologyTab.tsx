@@ -356,7 +356,7 @@ export function BaziNameologyTab({
                     initial={{ opacity: 0, scale: 0.92 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.25, delay: i * 0.08 }}
-                    className="flex-1 rounded-xl px-2.5 py-2.5 text-center border transition-all cursor-pointer surface-card border-[var(--border-subtle)] hover:border-[var(--accent-gold)] hover: active:scale-95"
+                    className="flex-1 rounded-xl px-2.5 py-2.5 text-center border transition-all cursor-pointer surface-card border-[var(--border-subtle)] hover:border-[var(--accent-gold)] active:scale-95"
                   >
                     <div className="text-[10px] text-[var(--text-muted)] font-bold">{node.label}</div>
                     <div className="flex items-center justify-center gap-1.5 mt-1">
@@ -469,7 +469,7 @@ export function BaziNameologyTab({
                   key={g.label}
                   type="button"
                   onClick={() => setModalGridIdx(idx)}
-                  className="relative rounded-xl py-2.5 px-1 sm:p-3 text-center transition-all cursor-pointer border active:scale-95 surface-elevated border-transparent hover:border-[var(--accent-gold)] hover: group"
+                  className="relative rounded-xl py-2.5 px-1 sm:p-3 text-center transition-all cursor-pointer border active:scale-95 surface-elevated border-transparent hover:border-[var(--accent-gold)] group"
                 >
                   <div className="text-[10px] sm:text-[11px] font-bold text-[var(--text-muted)] group-hover:tone-cinnabar">
                     {g.label}
@@ -478,7 +478,7 @@ export function BaziNameologyTab({
                     {g.num}
                   </div>
                   <div className="flex items-center justify-center gap-0.5 sm:gap-1 mt-1.5 flex-wrap">
-                    <span className={`text-[10.5px] sm:text-[10px] px-1.5 py-0.2 sm:py-0.5 rounded font-bold ${EL_COLOR[g.element]}`}>
+                    <span className={`text-[10.5px] sm:text-[10px] px-1.5 py-0.5 rounded font-bold ${EL_COLOR[g.element]}`}>
                       {g.element}
                     </span>
                     <span className={`hidden sm:inline text-[10.5px] px-1.5 py-0.5 rounded font-bold ${fitClass}`}>

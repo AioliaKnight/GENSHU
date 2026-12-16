@@ -316,7 +316,7 @@ export function FortuneKLineChart({
                 </div>
                 <p className="text-sm line-clamp-2">{selected.highlight}</p>
               </div>
-              <div className="grid grid-cols-4 gap-2 text-center text-xs font-mono shrink-0">
+              <div className="w-full sm:w-auto grid grid-cols-4 gap-2 text-center text-xs font-mono tabular-nums shrink-0">
                 {[
                   ["開盤", selected.open, false],
                   ["最高", selected.high, false],

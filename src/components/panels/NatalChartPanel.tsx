@@ -947,7 +947,7 @@ export function NatalChartPanel({
                 )}
 
                 {/* Classical Ptolemaic Triangular Aspect Matrix Grid */}
-                <div className="surface-elevated rounded-xl p-3.5 sm:p-4 space-y-2.5 overflow-x-auto">
+                <div className="surface-elevated rounded-xl p-3.5 sm:p-4 space-y-2.5 overflow-x-auto overscroll-x-contain">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <div className="font-serif-editorial font-bold text-sm flex items-center gap-1.5">
                       <Grid3X3 className="w-4 h-4 tone-indigo" />
