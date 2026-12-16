@@ -734,5 +734,17 @@ export async function run(ctx) {
     assert.ok(lockupYang.includes("GENSHU") && lockupYang.includes("玄樞") && !lockupYang.includes("天機玄樞"), "genshu-lockup-yang.svg must use side-by-side GENSHU · 玄樞");
     const studioSrc = fs.readFileSync(path.join(SRC, "components", "StudioAppClient.tsx"), "utf8");
     assert.ok(!studioSrc.includes("天機玄樞"), "StudioAppClient.tsx must not contain legacy 天機玄樞 in active UI");
+    // 13. Antigravity .agent/ Skill Catalog, Rules & Workflows Integrity Guard (v9.89)
+    const catalogPath = path.join(ROOT, ".agent", "CATALOG.md");
+    assert.ok(fs.existsSync(catalogPath), ".agent/CATALOG.md must exist for Antigravity auto-discovery");
+    assert.ok(fs.existsSync(path.join(ROOT, ".agent", "rules", "genshu-core.md")), ".agent/rules/genshu-core.md must exist");
+    const catalogSrc = fs.readFileSync(catalogPath, "utf8");
+    const skillDirs = fs.readdirSync(path.join(ROOT, "skills"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+    for (const sName of skillDirs) {
+      assert.ok(catalogSrc.includes(sName), `.agent/CATALOG.md must index skill: ${sName}`);
+    }
+    for (const wf of ["ship-feature.md", "algorithm-tdd.md", "extract-vertical-app.md", "security-and-cis-audit.md"]) {
+      assert.ok(fs.existsSync(path.join(ROOT, ".agent", "workflows", wf)), `.agent/workflows/${wf} must exist`);
+    }
   });
 }

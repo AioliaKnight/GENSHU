@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.89] — 2026-12-16 — 落地 Google Antigravity `.agent/` 全端技能目錄、自動載入規則與 4 條可執行工作流
+- **內化 `sickn33/antigravity-awesome-skills` 架構至專案根目錄（`.agent/`）**：
+  - **`.agent/CATALOG.md`**：建立 Antigravity / Gemini CLI / Claude Code / Cursor 通用自動發現目錄，完整索引 8 套專案原生 `skills/*/SKILL.md` 並依職能封裝為 4 組 **Role-Based Skill Bundles**（演算法工程師、CIS／行動端設計師、Monorepo／變現架構師、發版／資安稽核員）。
+  - **`.agent/rules/genshu-core.md`**：Antigravity IDE 零複製常駐規則檔，直接橋接 `AGENTS.md`、Clean Layer DAG（Test #66）、CIS v6.2 與強制驗證閘門。
+  - **`.agent/workflows/`（4 條端對端標準作業流）**：`ship-feature.md`（功能交付）、`algorithm-tdd.md`（演算法與原典 TDD）、`extract-vertical-app.md`（單品訂閱 App 拆包）、`security-and-cis-audit.md`（上線前資安與 CIS 稽核）。
+- **自動化守衛與文件同步**：
+  - `scripts/tests/04-editorial-guards.mjs` Test #70 新增第 13 項「Antigravity `.agent/` 技能目錄與工作流完整性守衛」，自動確保未來新增的任何 Skill 皆不會漏登；同步更新 `AGENTS.md`、`docs/README.md` 與 `ARCHITECTURE.md`。
+
 ## [v9.88] — 2026-12-16 — 內化 `marketingskills`（倫理付費牆 CRO）與 `frontend-pwa` Capacitor 閘門
 - **升級 `skills/monorepo-and-monetization/SKILL.md`（§5–§6）**：
   - 內化 `coreyhaines31/marketingskills`（`paywalls` Skill）之「先給價值再開口（Value Before Ask）」、「年繳優先透明定價」與「零暗黑模式（Respect the No）」倫理轉換準則。
