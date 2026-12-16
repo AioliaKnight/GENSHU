@@ -1,7 +1,7 @@
 /**
  * GENSHU · 玄樞 — Brand Storytelling, Philosophy & Audience Copy Single Source of Truth
  *
- * Written strictly in consumer-facing editorial voice: warm, serene, authoritative,
+ * Written strictly in consumer-facing editorial voice: clear, contemporary, serene,
  * and free of internal engineering, CIS, or business-strategy jargon.
  */
 
@@ -54,137 +54,137 @@ export const BRAND_IDENTITY = {
     yin: "陰 · 松煙墨硯",
   },
   brandStory: {
-    eyebrow: "OUR STORY · 關於 GENSHU 玄樞",
-    headline: "每個人來到世界時，都帶著一份原廠設定。我們幫你讀懂它。",
+    eyebrow: "BRAND PHILOSOPHY · 關於 GENSHU 玄樞",
+    headline: "把千年天文曆法與古典智慧，轉譯為當代清醒者的自我參照系統。",
     subheadline:
-      "不談宿命，不造焦慮。讓八字、紫微、占星與人類圖同台對話——看見你的天賦底牌，也讀懂內在的拉扯與選擇。",
+      "去魅而存敬，以雙鏡映照自己。讓東方五脈的外境時勢與西方五脈的內在動能同台辯證，看見天賦底牌、淨收益與邊界。",
     paragraphs: [
-      "我們活在一個什麼都能查到、卻最難看懂自己的時代。想了解命理時，眼前往往只有兩種聲音：一邊是晦澀難懂、動輒用恐嚇製造不安的傳統口訣；另一邊則是流於消遣、看過就忘的碎片化測驗。",
-      `GENSHU · 玄樞想為你留住第三種可能。我們以天文曆法為尺，梳理 ${KB_MANIFEST.dbFileCount} 部東西方經典，將東方五脈（八字、紫微、姓名、奇門、風水）與西方五脈（占星、人類圖、塔羅、吠陀月宿、靈數盧恩）放進同一面鏡子裡相互印證。`,
-      "我們不只找出十脈共振的天賦強項，更刻意保留東西方觀點之間的張力與分歧——因為唯有看清外在角色與內在渴望的拉扯，你才能從被慣性推著走，走向真正清醒的人生選擇。",
+      "資訊過載的時代，我們能查到全世界的答案，卻往往看不清自己此刻的節奏。談到命理，市面常見兩種極端：一邊是晦澀難解、用恐嚇製造焦慮的傳統話術；另一邊則是迎合演算法、看過即忘的快餐心理測驗。",
+      `GENSHU · 玄樞選擇開闢第三條路——以秒級真太陽時與天文星曆為尺，結構化整理 ${KB_MANIFEST.dbFileCount} 座東西方經典原典，將東方五脈（八字、紫微、姓名、奇門、風水）與西方及跨文化五脈（西洋星盤、人類圖、塔羅、印度月宿、靈數盧恩）置於同一套確定性座標系中交叉對照。`,
+      "東方擅長描繪外在舞台、結構承載與流年順逆；西方擅長拆解心理原型、能量續航與內在決策權威。我們同時揭露十脈高度共振的天賦優勢，與東西方觀點之間的張力溫差——因為看清「外境與心境的時間差」，並用淨收益思維衡量代價與煞車線，才是真正成熟的自我覺察。",
     ],
     closingMotto: "一陰一陽之謂道，去繁存真謂之樞。",
   } as BrandStory,
   manifestoLead:
-    "命理不該是寫死的劇本，而是一本結合天文曆法與千年經典的「人類出廠使用說明書」。",
+    "以天文曆法科學與千年古典實證為底盤，為每一位清醒思考者編纂專屬的「人類出廠使用說明書」。",
   manifestoBody:
-    "當東方五脈與西方五脈在同一座標上對話，它們的共通之處，會幫你確認與生俱來的天賦底牌；而它們的矛盾與張力，則會誠實映照出你內在最值得覺察的成長課題。",
+    "當東方五脈與西方五脈在同一座標上展開對話，它們的共通之處幫你錨定與生俱來的天賦底牌；它們的矛盾與張力則誠實映照外境時勢與內在步調的時間差，讓每一次人生選擇都有據可依。",
   coreMetaphor: {
-    label: "ORIGIN · 為什麼叫「人類原廠說明書」",
-    title: "你的出生時刻，藏著你最順手的使用方式",
+    label: "ORIGIN · 為什麼稱為「天賦出廠手冊」",
+    title: "理解自己的出廠構造，把力氣留在真正順流的賽道",
     description:
-      "就像一件精密器物總附有一冊手冊：讀懂自己的天賦構造、最適合發揮的環境與節奏，也提前認出壓力過載時的盲點警訊，你就能少走一點內耗的彎路，用最自在的方式走自己的路。",
+      "每一件精密器物都附帶說明書，記錄最佳操作區間與過載警訊。讀懂你的天賦結構、外在時勢窗口與能量回血節律，能幫你避開無謂內耗，在順風期果斷放大成果，在逆風期從容築底。",
   },
   targetAudiences: [
     {
       id: "explorers",
-      label: "想更懂自己的人",
-      english: "For Self-Discovery",
+      label: "追求清醒自覺的現代人",
+      english: "For Modern Self-Navigators",
       promise:
-        "一頁讀懂你的天賦底牌、順流節奏與感情相處模式；和朋友聚會聊八字、對星座、看人類圖，總能聊進彼此心裡。",
-      primaryModules: ["全盤總覽", "雙人合盤", "宋版金句卡", "開運小工具"],
+        "跳脫艱澀術語與宿命焦慮，一頁掌握性格底色、職涯談薪節奏、感情互動邊界與年度攻守時間窗，讓自我探索成為日常決策工具。",
+      primaryModules: ["原廠總論", "人生六大專論", "東西十脈辯證", "雙人三脈合盤"],
     },
     {
       id: "learners",
-      label: "熱愛探索命理的人",
-      english: "For Curious Minds",
+      label: "深度研讀東西方典籍的探索者",
+      english: "For Comparative Thinkers",
       promise:
-        "不必在晦澀古文裡迷路。每個術語都附帶典籍原義與現代白話，讓你真正看懂東西方十大體系背後的脈絡與邏輯。",
-      primaryModules: ["東西十脈專館", `${KB_MANIFEST.dbFileCount} 部原典百科`, "白話導覽卡", "十脈交叉對照"],
+        "告別碎片化口訣。每個名詞皆附古典原義與現代白話轉譯，並能並排比較東西方十大體系的座標邏輯、陣營一致度與論證依據。",
+      primaryModules: ["東西十脈專館", `${KB_MANIFEST.dbFileCount} 座原典百科`, "東西論點詳解", "白話導覽卡"],
     },
     {
       id: "practitioners",
-      label: "專業諮詢師與研究者",
-      english: "For Practitioners",
+      label: "專業命理師與生涯諮詢顧問",
+      english: "For Practitioners & Advisors",
       promise:
-        "把繁瑣的真太陽時校正、飛星排盤與跨派比對交給系統，一鍵匯出精美署名命書，把寶貴時間留給人與人的深度對話。",
-      primaryModules: ["專業工作台", "客戶檔案庫", "署名命書匯出", "三脈合盤"],
+        "將繁複的真太陽時校正、四化飛星、星曆行運與跨派反證交由確定性引擎即時完成，一鍵匯出結構化命書，把時間專注在深度陪伴與策略建議。",
+      primaryModules: ["顧問工作台", "多命造檔案庫", "命書匯出", "三脈深度合盤"],
     },
   ] as AudienceStoryCard[],
   lifestyleMoments: [
     {
       id: "crossroads",
-      title: "深夜迷惘、站在轉折點時",
-      english: "At a Crossroads",
+      title: "站在職涯與人生轉折點時",
+      english: "At Key Inflection Points",
       description:
-        "面對職涯轉換、關係拉扯或重要抉擇，不聽恐嚇式的宿命論，而是看清自己此刻的運勢節奏、盲點邊界與選擇權。",
+        "面對轉職、談薪、創業或重大承諾，透過東西十脈淨收益與煞車線對照，看清當下外在窗口與內在能量的真實落差，做出冷靜判斷。",
     },
     {
       id: "gathering",
-      title: "與好友、伴侶促膝長談時",
-      english: "With Friends & Loved Ones",
+      title: "深化伴侶與重要夥伴關係時",
+      english: "With Partners & Collaborators",
       description:
-        "打開雙人合盤或十脈總覽，對照彼此的八字、星盤與人類圖，輕鬆開啟一場有溫度、有深度的靈魂對話。",
+        "開啟雙人三脈合盤，從八字五行、紫微互飛與星盤相位拆解彼此的互補槓桿與摩擦盲點，把誤解轉化為清楚的合作分工。",
     },
     {
-      id: "sharing",
-      title: "想在社群留下獨特印記時",
-      english: "Sharing Your Signature",
+      id: "reflection",
+      title: "需要安靜校準內在節奏時",
+      english: "In Quiet Calibration",
       description:
-        "一鍵生成宋版美學命格金句卡與專屬開運符印鎖屏，把你的性格底色化成最具質感的個人名片。",
+        "透過 78 張偉特塔羅、周易六十四卦與古弗薩克盧恩展開結構化自省，為當下卡關的念頭提供一面清澈客觀的鏡子。",
     },
     {
       id: "study",
-      title: "靜心研讀東西方智慧時",
-      english: "In Quiet Study",
+      title: "系統化對照東西方智慧時",
+      english: "In Comparative Study",
       description:
-        `隨手點開任何專有名詞，就能對照 ${KB_MANIFEST.dbFileCount} 部古今經典與現代白話，把千年智慧變成日常可用的思維工具。`,
+        `隨時檢索 ${KB_MANIFEST.dbFileCount} 座古今典籍與 160 條核心術語，直觀理解東方節氣干支與西方黃道原型如何從不同切角描繪同一個人。`,
     },
     {
       id: "ritual",
-      title: "為重要日子與日常開運準備時",
-      english: "For Meaningful Days",
+      title: "為重要里程碑與日常佈局時",
+      english: "For Meaningful Milestones",
       description:
-        "無論是依本命五行搭配專屬水晶手串、為新生兒斟酌好名，或替重要決定擇定吉日，都能找到安心的依據。",
+        "結合個人喜用五行挑選專屬水晶配珠、以康熙五格與詩經語料斟酌命名，或參照專屬黃曆擇定簽約與出發吉日。",
     },
   ] as LifestyleMoment[],
   usageScenarios: [
-    "深夜迷惘時：看清此刻的節奏與盲點邊界，在清醒中找回選擇權",
-    "好友相聚時：即時對照彼此的八字、紫微、星盤與人類圖，聊進彼此心裡",
-    "社群分享時：一鍵生成宋版命格金句卡與專屬符印鎖屏，展現個人美學",
-    `靜心自學時：白話對照 ${KB_MANIFEST.dbFileCount} 部東西方經典，系統化理解命理背後的邏輯`,
-    "日常儀式時：五行水晶配珠、新生兒命名斟酌、專屬擇吉與顧問命書交付",
+    "重大轉折時：以東西雙鏡對照淨收益與煞車線，在清醒中掌握選擇權",
+    "關係與合作時：透過雙人三脈合盤看清互補優勢與溝通邊界",
+    "當下困惑時：以塔羅、易經梅花或盧恩即時抽絲剝繭，釐清下一步行動",
+    `系統自學時：白話對照 ${KB_MANIFEST.dbFileCount} 座東西方經典，一次讀懂十脈底層邏輯`,
+    "日常策展時：五行水晶工坊、命名斟酌、專屬擇吉與顧問命書匯出",
   ],
   pillars: [
     {
       id: "science",
-      code: "01 · PRECISION",
-      title: "天文級精準，不靠運氣與套話",
-      english: "Astronomical Precision",
+      code: "01 · DETERMINISTIC CORE",
+      title: "天文級確定性運算，零幻覺可複驗",
+      english: "Zero-Hallucination Precision",
       summary:
-        "以秒級真太陽時、歷史夏令時校準與天文星曆為底層，拒絕隨機亂數與模稜兩可的心理話術，每一次排盤都經得起反覆檢驗。",
-      evidence: "相同生辰每次推演皆一致重現",
+        "以秒級真太陽時、歷史夏令時與天文星曆為計算底盤，拒絕隨機套話與 AI 漂移幻覺；相同生辰每次排盤皆 100% 一致重現。",
+      evidence: "純演算法毫秒級實算・每次推演完全一致",
     },
     {
       id: "classics",
       code: "02 · CLASSICAL CANON",
-      title: `${KB_MANIFEST.dbFileCount} 部經典，句句有據可查`,
-      english: "Classical Lineage",
-      summary: `完整梳理 ${KB_MANIFEST.dbFileCount} 部東西方經典脈絡（《窮通寶鑑》《滴天髓》《紫微全書》《周易》《Liber 777》等），將艱澀古文轉譯為現代人讀得懂的生活洞察。`,
-      evidence: `收錄 ${KB_MANIFEST.dbFileCount} 部東西方經典原義對照`,
+      title: `${KB_MANIFEST.dbFileCount} 座原典脈絡，句句有據可查`,
+      english: "Structured Lineage",
+      summary: `完整結構化 ${KB_MANIFEST.dbFileCount} 座東西方經典與實戰語境（《窮通寶鑑》《滴天髓》《紫微全書》《周易》《Liber 777》等），把艱澀古文轉譯為現代人即看即懂的決策語言。`,
+      evidence: `收錄 ${KB_MANIFEST.dbFileCount} 座典籍模組與 160 條白話術語`,
     },
     {
       id: "dialectics",
-      code: "03 · EAST MEETS WEST",
-      title: "不只看共通，更看見你的張力",
-      english: "Resonance & Tension",
+      code: "03 · DUAL-MIRROR DIALECTICS",
+      title: "東西雙鏡辯證，共振與分歧全公開",
+      english: "Resonance & Divergence",
       summary:
-        "不迷信單一門派。讓東方五脈與西方五脈同台對話：高度一致處，是你可以放心發揮的天賦；彼此分歧處，正是突破慣性、看見內在拉扯的起點。",
-      evidence: "東西十脈跨六大人生維度交叉印證",
+        "跳脫單一門派盲點，同步揭露東方外境時勢與西方心智動能的陣營一致度；高度共振處放大布局，出現溫差處標明淨收益與風險煞車線。",
+      evidence: "十脈六維加權對照 × 陣營內聚度實算",
     },
     {
       id: "manual",
-      code: "04 · SELF-MASTERY",
-      title: "命盤不是劇本，而是你的手冊",
-      english: "Clarity Over Fate",
+      code: "04 · SOVEREIGN CLARITY",
+      title: "去魅而存敬，決定權永遠屬於你",
+      english: "Clarity Over Fatalism",
       summary:
-        "我們反對任何形式的宿命恐嚇。把古老符號轉化為清晰的自我覺察與行動指南，陪你理解天性、接納限制，活出更從容的自己。",
-      evidence: "堅持理性客觀・絕無宿命恐嚇語彙",
+        "徹底告別宿命恐嚇與神秘包裝。我們把千年符號還原為清晰的自我覺察工具，陪你看清天性與時勢，從容走出自己的路。",
+      evidence: "零宿命恐嚇・生辰資料僅存本機不外流",
     },
   ] as BrandPillar[],
   commercialStandards: [
-    "隱私完全屬於你：無須註冊即可使用，生辰與收藏檔案僅保存在你的個人裝置，絕不外流或用於廣告追蹤",
-    "透明且可回溯：每一份排盤皆公開曆法與節氣基準，不確定出生時辰時亦會自動標示精準度",
-    "理性與尊重並重：我們提供自我探索的鏡子，永遠把人生的決定權留給清醒的你",
+    "資料主權完全歸你：免註冊即用，生辰與收藏檔案僅存於個人裝置，絕不上傳販售或用於廣告追蹤",
+    "演算法透明可回溯：公開節氣交節、真太陽時基準與陣營一致度，出生時辰待定時自動啟動 82% 自適應權重校準",
+    "清醒理性、絕不恐嚇：所有解讀皆採淨收益與邊界提醒框架，永遠尊重使用者的獨立判斷與自由意志",
   ],
 } as const;

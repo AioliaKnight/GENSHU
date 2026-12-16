@@ -10,9 +10,9 @@
 | :--- | :--- | :--- |
 | **典籍模組數、總容量、條目稽核與開源 Repo 目錄** | [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts)<br>[`src/lib/data/githubResearchCatalog.generated.ts`](../src/lib/data/githubResearchCatalog.generated.ts) | 由 `npm run kb:sync`、`node scripts/sync-knowledge-db.mjs --manifest-only` 與 `npm run kb:audit` 自動生成與稽核，禁止手改 |
 | **回歸測試與架構守衛總數** | `npm run verify`（[`scripts/test-engines.mjs`](../scripts/test-engines.mjs)） | 即時執行五套模組化回歸與守衛測試（含黃金基準與百盤壓測）+ TypeScript 嚴格檢查 |
-| **實機瀏覽器與雙主題渲染驗證** | `npm run test:e2e`（[`scripts/smoke-e2e.mjs`](../scripts/smoke-e2e.mjs)） | Playwright 實測 20 條正式路由 × Desktop/Mobile × Yang/Yin |
+| **實機瀏覽器與雙主題渲染驗證** | `npm run test:e2e`（[`scripts/smoke-e2e.mjs`](../scripts/smoke-e2e.mjs)） | Playwright 實測 21 條正式路由（`/` 品牌首頁 ＋ 20 個 `/[module]` 專館） × Desktop/Mobile × Yang/Yin |
 | **正式上線網域（Production Domain）** | `https://www.genshu.app/`（`.env.example` · `src/lib/seoRoutes.ts`） | 旗艦主站唯一權威網域（Canonical / Sitemap / Robots / OG / OAuth 基準） |
-| **正式路由與 SEO Metadata 定義** | [`src/lib/seoRoutes.ts`](../src/lib/seoRoutes.ts) | 定義 `/` 與 19 個 `/[module]` 靜態路由與 JSON-LD |
+| **正式路由與 SEO Metadata 定義** | [`src/lib/seoRoutes.ts`](../src/lib/seoRoutes.ts) | 定義 `/` 品牌首頁與 20 個 `/[module]` 靜態路由（共 21 條）與 JSON-LD |
 | **品牌色彩、字型與商品分級權益** | [`src/lib/palette.ts`](../src/lib/palette.ts) · [`src/lib/brand.ts`](../src/lib/brand.ts) · [`src/lib/entitlements.ts`](../src/lib/entitlements.ts) | CIS v6.2 程式端權威實作 |
 
 ---
@@ -23,7 +23,7 @@
 
 | 文件 | 職責與何時閱讀 |
 | :--- | :--- |
-| [`.agent/CATALOG.md`](../.agent/CATALOG.md) · [`.agent/workflows/`](../.agent/workflows/) | **Google Antigravity 代理中樞**：8 套 Skill 角色套件包、`.agent/rules/genshu-core.md` 自動載入規則與 4 條可執行工作流（交付／演算法 TDD／單品拆包／資安稽核） |
+| [`.agent/CATALOG.md`](../.agent/CATALOG.md) · [`.agent/workflows/`](../.agent/workflows/) | **Google Antigravity 代理中樞**：9 套 Skill 角色套件包、`.agent/rules/genshu-core.md` 自動載入規則與 4 條可執行工作流（交付／演算法 TDD／單品拆包／資安稽核） |
 | [`AGENTS.md`](../AGENTS.md) | **AI 代理最高契約**：不可違反的工程不變量、CIS v6.2 規則、變更路由對照表與歷史踩坑速查 |
 | [`docs/AI_DEVELOPER_GUIDE.md`](./AI_DEVELOPER_GUIDE.md) | **完整程式碼圖譜與操作手冊**：5 層單向依賴、6 層 19 頁「UI ↔ Engine ↔ DB」對照矩陣、模組化 `types/` 與拆檔目錄、10 支 API 契約、Playbooks |
 | [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) | **確定性演算法與公式規格圖譜**：端對端運算管線、東西十脈＋活盤核心公式、硬性數學／古法不變量，以及每項演算法對應的回歸測試編號 |
@@ -38,6 +38,7 @@
 | [`skills/playwright-e2e-and-tdd/SKILL.md`](../skills/playwright-e2e-and-tdd/SKILL.md) | 系統化除錯、Playwright 20 路由 E2E 與防回歸 TDD 驗證階梯（整合 `obra/superpowers` 與 `playwright-skill`） |
 | [`skills/monorepo-and-monetization/SKILL.md`](../skills/monorepo-and-monetization/SKILL.md) | **單一核心多應用 Monorepo 與訂閱變現 Skill**：整合 `vercel/turborepo`、`supabase/agent-skills`、`RevenueCat/purchases-capacitor` 與 `next-intl` |
 | [`skills/svg-craft/SKILL.md`](../skills/svg-craft/SKILL.md) | **有機向量與古碑 SVG Skill**：盧恩字型提取、`perfect-freehand` 雕刻輪廓與濾鏡規範 |
+| [`skills/cross-tradition-dialectics/SKILL.md`](../skills/cross-tradition-dialectics/SKILL.md) | **東西跨體系辯證與論證 Skill**：陣營內聚度實算、看淨收益不看零風險、分歧成因解析與量表門檻零漂移 |
 
 ### B. 計算玄學與數學理論規格（Computational Metaphysics R&D）
 
