@@ -170,11 +170,11 @@ export const BRAND_IDENTITY = {
     {
       id: "science",
       code: "01 · PRECISION × AI-ERA SYNTHESIS",
-      title: "天文實算 × AI 時代語意整合｜精密而溫暖的新命理學",
-      english: "Deterministic Core × AI-Ready",
+      title: "零 AI 幻覺的天文實算 × AI 時代知識工程｜精密而溫暖的新命理學",
+      english: "Zero AI Hallucination × AI-Ready",
       summary:
-        "GENSHU 以秒級真太陽時與實算星曆確保排盤 100% 精準一致，同時結合 AI 時代的知識圖譜與白話轉譯思維，並提供結構化 AI 就緒脈絡輸出，讓現代科技與千年智慧彼此成就。",
-      evidence: "確定性天文實算 × AI 就緒結構化脈絡",
+        "AI 時代打破了古籍閱讀高牆，而 GENSHU 更進一步守住「零 AI 幻覺」的確定性底線——秒級真太陽時與實算星曆 100% 由純演算法即時推演，相同生辰絕不隨機飄移，同時結合 AI 時代的跨典籍結構化轉譯與 AI 就緒脈絡輸出，讓精密科技與千年智慧彼此成就。",
+      evidence: "零 AI 幻覺確定性實算・相同生辰 100% 一致",
     },
     {
       id: "classics",
@@ -248,9 +248,9 @@ export const BRAND_IDENTITY = {
     },
     {
       code: "CHARTER 03",
-      title: "精密刻度與 AI 協作",
-      en: "Precision Meets AI Era",
-      promise: "底層排盤 100% 由確定性天文曆法驅動，相同生辰始終精準一致；同時擁抱 AI 時代的語意整合與結構化介面，讓跨體系閱讀更直覺。",
+      title: "零 AI 幻覺的精密刻度",
+      en: "Zero AI Hallucination",
+      promise: "擁抱 AI 時代的跨體系知識整理能力，同時堅持底層排盤「零 AI 幻覺」——100% 由確定性天文曆法驅動，相同生辰無論何時重算都精準一致。",
     },
     {
       code: "CHARTER 04",

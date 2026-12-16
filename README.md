@@ -4,7 +4,7 @@
 *The Human Operating Manual — East-West Scientific & Classical Synthesis*  
 **正式官網**：[https://www.genshu.app/](https://www.genshu.app/)
 
-> **品牌核心宗旨**：**Architecture of Self, Illuminated.** **GENSHU（玄樞）**站在 AI 時代新命理學的交會點——以**秒級天文曆法實算**立骨，結合 **AI 時代跨體系知識工程**與 **59 座東西方古典原典**，打造兼顧確定性精準與生活溫度的當代自我覺察展館。我們將東方五脈（外在季節與風向）與西方五脈（內心潮汐與能量）並置於同一道確定性光束下——共振處放大天賦主場，落差處說清外境與心境的時間差，讓讀懂自己成為一段安靜、優雅且充滿餘裕的日常儀式。
+> **品牌核心宗旨**：**Architecture of Self, Illuminated.** **GENSHU（玄樞）**站在 AI 時代新命理學的交會點——堅持**「零 AI 幻覺」的秒級天文曆法確定性實算**立骨，結合 **AI 時代跨體系知識工程**與 **59 座東西方古典原典**，打造兼顧零誤差精準與生活溫度的當代自我覺察展館。我們將東方五脈（外在季節與風向）與西方五脈（內心潮汐與能量）並置於同一道確定性光束下——共振處放大天賦主場，落差處說清外境與心境的時間差，讓讀懂自己成為一段安靜、優雅且充滿餘裕的日常儀式。
 
 > **文件與規範中心**：[全倉文件總索引 (`docs/README.md`)](./docs/README.md) ｜ [AI 代理契約 (`AGENTS.md`)](./AGENTS.md) ｜ [AI 開發者全庫導覽 (`docs/AI_DEVELOPER_GUIDE.md`)](./docs/AI_DEVELOPER_GUIDE.md) ｜ [系統架構白皮書 (`ARCHITECTURE.md`)](./ARCHITECTURE.md) ｜ [品牌識別憲章 (`BRAND_CIS.md`)](./BRAND_CIS.md) ｜ [商業藍圖 (`docs/BUSINESS_BLUEPRINT.md`)](./docs/BUSINESS_BLUEPRINT.md) ｜ [12 頁募資簡報講稿 (`docs/PITCH_DECK_SCRIPT.md`)](./docs/PITCH_DECK_SCRIPT.md) ｜ [全平台演進規劃 (`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md) ｜ [協作規範 (`CONTRIBUTING.md`)](./CONTRIBUTING.md) ｜ [更新日誌 (`CHANGELOG.md`)](./CHANGELOG.md)
 
