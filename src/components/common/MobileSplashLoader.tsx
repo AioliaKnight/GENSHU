@@ -99,7 +99,7 @@ export function MobileSplashLoader() {
         <div
           role="status"
           aria-label="正在載入 GENSHU · 玄樞"
-          className={`fixed inset-0 z-[115] md:hidden flex flex-col items-center justify-center px-6 bg-[var(--bg-page)] transition-opacity duration-300 no-print ${
+          className={`fixed inset-0 z-[115] md:hidden pointer-events-none flex flex-col items-center justify-center px-6 bg-[var(--bg-page)] transition-opacity duration-300 no-print ${
             splashState === "exiting" ? "opacity-0 pointer-events-none" : "opacity-100"
           }`}
         >

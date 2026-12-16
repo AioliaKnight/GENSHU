@@ -2,6 +2,13 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v10.0.1] — 2026-12-16 — 修復 Android 手機瀏覽端無法正常滑動捲動的根本問題
+- **消除 Chromium / Android WebView 雙層捲動鎖定（`src/app/globals.css`）**：
+  - 將原本同時套用於 `html, body` 的 `overflow-x: hidden` 全面改為 **`overflow-x: clip`**（並明確設定 `body { overflow-y: visible; touch-action: pan-y pinch-zoom; }`），徹底解決 Android Chrome、Samsung Internet 與 App 內建瀏覽器因 `body` 被強制升級為巢狀捲動容器而導致滑動卡死、慣性失靈與 `position: sticky` 異常的問題。
+  - 移除 `html` 全域 `touch-action: manipulation`（維持僅套用於按鈕與連結）並解除 `body` 的 `overscroll-behavior-y: none`，恢復 Android 原生垂直滑動與下拉重整手勢；同時於觸控裝置（`pointer: coarse`）將 `background-attachment` 切換為 `scroll` 消除捲動掉幀。
+- **啟動過場動畫零觸控阻擋（`src/components/common/MobileSplashLoader.tsx`）**：
+  - 為行動端啟動動畫覆蓋層加上 `pointer-events-none`，確保任何 Android 裝置即使在進場動畫期間或省電計時器節流狀態下皆能立即滑動與點擊。
+
 ## [v10.0] — 2026-12-16 — 當代美術館光影策展首頁全面改版（全新 AI 光影雕塑雙主題主視覺 × 瑞士策展編號排版）
 - **全新 AI 生成當代美術館光影裝置主視覺（`public/brand/landing-art-day.jpg` / `landing-art-night.jpg`）**：
   - 跳脫傳統古風水墨視覺，改以當代美術館雕塑與光影空間裝置（James Turrell × 野口勇風格）重新打造陽面（石膏礦石拱門 × 黃銅星環 × 天青與暖琥珀光束）與陰面（深曜石天窗光場 × 懸浮星軌環 × 煙燻玻璃球）雙主題主視覺，隨 `TaijiThemeToggle` 無縫切換。
