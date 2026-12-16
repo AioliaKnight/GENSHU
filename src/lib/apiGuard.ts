@@ -79,7 +79,13 @@ export function checkRateLimit(
   pruneRateLimitStore(now, Math.max(windowMs, 60_000));
 
   const ip = extractClientIp(request);
-  if (process.env.GENSHU_E2E_LOCAL_BYPASS === "1" && ip === "anonymous") {
+  const isLoopbackIp =
+    ip === "anonymous" ||
+    ip === "127.0.0.1" ||
+    ip === "::1" ||
+    ip === "::ffff:127.0.0.1" ||
+    ip === "localhost";
+  if (process.env.GENSHU_E2E_LOCAL_BYPASS === "1" && isLoopbackIp) {
     const resetAt = now + windowMs;
     return {
       allowed: true,

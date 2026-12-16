@@ -2,6 +2,10 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.22] - 2026-12-16
+### Fixed (Playwright E2E CI 54/54 Green — Next.js Loopback `x-forwarded-for` Rate-Limit Bypass)
+- **修復 CI Playwright 行動端路由觸發 429（`src/lib/apiGuard.ts`）**：Next.js 16 `next start` 會自動為本機請求注入 `x-forwarded-for: 127.0.0.1`（或 `::1`／`::ffff:127.0.0.1`），導致原 `GENSHU_E2E_LOCAL_BYPASS=1 && ip === "anonymous"` 條件在測試連刷第 31 個請求時失效；已擴充為完整本機迴路位址集合（`anonymous` / `127.0.0.1` / `::1` / `::ffff:127.0.0.1` / `localhost`），外部公網 IP 與正式環境限流維持原強度不變。
+
 ## [v11.21] - 2026-12-16
 ### Added, Fixed & Refactored (CSP Security Headers, Zero-Collision PWA/GEO Routes, StudioHeader Modularization, WCAG 2.2 AA E2E Audit & 2026 Skills)
 - **正式版 Content-Security-Policy 與 COOP 安全標頭（`next.config.ts`）**：新增完整 CSP（含 MediaPipe 478 點 3D 本機 WASM 所需 `'wasm-unsafe-eval'` 與官方 CDN 白名單、`frame-ancestors 'none'`、`object-src 'none'`、`base-uri 'self'`、`worker-src 'self' blob:`）與 `Cross-Origin-Opener-Policy: same-origin-allow-popups`，同時維持本機 Playwright E2E 零干擾。
