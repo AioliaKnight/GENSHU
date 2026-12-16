@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.28] - 2026-12-16
+### Improved (Consumer-Friendly Home Page & Brand Copy Overhaul)
+- **首頁與品牌文案面向一般使用者全面重塑（`LandingPageClient.tsx`, `brand.ts`, `QuickBirthChartBar.tsx`, `entitlements.ts`）**：移除投資人簡報與開發者術語（如「五大結構護城河」、「零 Token」、「MCP」、「確定性演算法」、「陣營內聚度」、「淨收益煞車線」、「三柱自適應」），改寫為溫潤、直覺且零門檻的日常白話敘事。
+- **導覽、英雄區與快速起盤列親和升級**：頂部導覽改為「首頁、想看什麼、品牌理念、全部功能、方案介紹」；快速起盤列與命盤預覽卡改用「男性／女性」、「不知道時間也能算（準確度 82%+）」、「免費查看我的命盤」等友善引導。
+- **FAQ 與方案亮點生活化改寫**：從一般使用者實際提問角度重寫 6 題常見問題（含 ChatGPT 算命差異、不知道出生時間怎麼算、AI 面相本機隱私等）與三階方案亮點，並通過 TypeScript 與靜態護欄驗證。
+
 ## [v11.27] - 2026-12-16
 ### Improved (Landing Page UX Overhaul — Scroll-Spy Nav, Progressive Brand Charter, Song Five-Kiln Trio & AI Face FAQ)
 - **首頁置頂導覽加入捲動位置感知（Scroll-Spy，`LandingPageClient.tsx`）**：隨頁面捲動即時高亮目前所在章節（首頁／情境導覽／雙鏡與七階／十脈圖譜／方案）並補齊 `aria-current="location"` 無障礙屬性。

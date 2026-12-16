@@ -171,7 +171,7 @@ export function QuickBirthChartBar({
         ? `農曆${form.isLeapMonth ? "閏" : ""}${LUNAR_MONTH_NAMES[form.month - 1]}${safeDay}日`
         : `陽曆 ${currentDateStr}`;
     const timeLabel = form.unknownTime
-      ? "時辰待定（三柱）"
+      ? "不知道出生時間"
       : `${currentTimeStr} ${SHICHEN_BUTTONS[activeShichenIdx]?.label || ""}`;
     onSnapshotChange({
       name: form.name.trim(),
@@ -294,19 +294,19 @@ export function QuickBirthChartBar({
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-[10.5px] font-mono tracking-[0.16em] uppercase tone-brand font-bold">
-                QUICK CALIBRATION · 免註冊即時起盤
+                免註冊・30 秒建立你的個人命盤
               </span>
               {hasSavedMemory && (
                 <span className="text-[10px] px-2 py-0.5 rounded-full pill-jade font-semibold inline-flex items-center gap-1">
                   <ShieldCheck className="w-3 h-3" />
-                  已載入上次命造
+                  已載入上次資料
                 </span>
               )}
             </div>
             <div className="text-xs sm:text-[13px] font-bold text-[var(--text-main)] mt-0.5 truncate">
               {form.name.trim() || "輸入姓名與生辰"}
               <span className="font-normal text-[var(--text-muted)] ml-2 font-mono text-[11px]">
-                {form.gender === "male" ? "乾造・男" : "坤造・女"} ·{" "}
+                {form.gender === "male" ? "男性" : "女性"} ·{" "}
                 {form.calendarType === "lunar" ? `農曆${form.isLeapMonth ? "(閏)" : ""}` : "陽曆"}{" "}
                 {currentDateStr} ·{" "}
                 {form.unknownTime
@@ -369,7 +369,7 @@ export function QuickBirthChartBar({
               <User className="w-3 h-3 tone-gold" />
               姓名／稱呼
             </span>
-            <span className="text-[10px]">連動姓名五格</span>
+            <span className="text-[10px]">選填・同步看姓名解析</span>
           </label>
           <input
             id="qs-name"
@@ -385,13 +385,13 @@ export function QuickBirthChartBar({
         {/* 2. Gender (Determines Dayun Direction) */}
         <div className="lg:col-span-3 space-y-1">
           <span className="text-[11px] font-semibold text-[var(--text-muted)] block">
-            命造性別（大運順逆）
+            性別（影響運勢走向）
           </span>
           <div className="grid grid-cols-2 gap-1.5 h-11 p-1 rounded-xl segmented-track">
             {(
               [
-                ["female", "女命 · 坤造"],
-                ["male", "男命 · 乾造"],
+                ["female", "女性"],
+                ["male", "男性"],
               ] as const
             ).map(([val, label]) => {
               const active = form.gender === val;
@@ -512,7 +512,7 @@ export function QuickBirthChartBar({
           </div>
           {form.unknownTime ? (
             <div className="h-11 px-3 rounded-xl surface-elevated border border-[var(--border-subtle)] flex items-center justify-between text-xs">
-              <span className="font-semibold tone-gold">三柱自適應模式（82% 精度）</span>
+              <span className="font-semibold tone-gold">不知道時間也能算（準確度 82%+）</span>
               <button
                 type="button"
                 onClick={() => patchForm({ unknownTime: false })}
@@ -604,7 +604,7 @@ export function QuickBirthChartBar({
             />
           </button>
           <span className="text-[11px] text-[var(--text-muted)] hidden md:inline">
-            支援鍵盤直打民國年，生辰資料僅存本機
+            支援直接輸入民國年，生日資料只存在你的裝置裡
           </span>
         </div>
 
@@ -615,14 +615,14 @@ export function QuickBirthChartBar({
             className="btn-secondary btn-tactile h-10 px-4 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Scale className="w-3.5 h-3.5 tone-brand" />
-            <span>直達東西論證</span>
+            <span>東西方交叉對照</span>
           </button>
           <button
             type="submit"
             className="btn-imperial btn-tactile h-10 px-5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer flex-1 sm:flex-none"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span>立即排盤分析</span>
+            <span>免費查看我的命盤</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
