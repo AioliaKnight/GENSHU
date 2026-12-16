@@ -49,7 +49,7 @@ export function ScrollProgressBar({ loading }: { loading: boolean }) {
     <div className="h-[2px] w-full bg-transparent overflow-hidden pointer-events-none">
       <div
         ref={barRef}
-        className="h-full w-full origin-left bg-gradient-to-r from-[var(--accent-gold)] via-[var(--accent-cinnabar)] to-[var(--accent-jade)] will-change-transform"
+        className="h-full w-full origin-left bg-[var(--accent-brand)] will-change-transform"
         style={{ transform: "scaleX(0)", opacity: 0 }}
       />
     </div>

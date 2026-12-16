@@ -339,10 +339,11 @@ export function LandingPageClient() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left 7 Cols: Editorial Typography & Metrics */}
               <div className="lg:col-span-7 space-y-6 order-2 lg:order-1">
-                <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full surface-elevated border border-[var(--border-subtle)] text-[10.5px] font-display-latin tracking-[0.22em] uppercase text-[var(--text-muted)]">
+                <div className="inline-flex items-center gap-2.5 text-[11px] font-display-latin tracking-[0.2em] uppercase text-[var(--text-muted)]">
                   <span
-                    className="w-1.5 h-1.5 rounded-full shrink-0"
-                    style={{ backgroundColor: "var(--accent-gold)" }}
+                    className="w-6 h-[1.5px] shrink-0"
+                    style={{ backgroundColor: "var(--accent-brand)" }}
+                    aria-hidden="true"
                   />
                   <span>GENSHU · 東西方命理與自我覺察書房</span>
                 </div>
@@ -417,9 +418,8 @@ export function LandingPageClient() {
                       alt="GENSHU 玄樞 — 松煙墨硯與銅金渾天儀星軌（陰面）"
                       className="w-full h-full object-cover object-right brand-backdrop-night"
                     />
-                    <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--bg-page)]/86 backdrop-blur-md border border-[var(--border-subtle)] text-[10px] font-mono tracking-[0.12em] uppercase text-[var(--text-main)]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)]" />
-                      <span>依出生地自動校準太陽時間</span>
+                    <div className="absolute top-0 left-0 px-3 py-1.5 bg-[var(--bg-page)]/94 border-r border-b border-[var(--border-subtle)] rounded-br-lg text-[10px] font-mono tracking-[0.1em] text-[var(--text-secondary)]">
+                      依出生地自動校準太陽時間
                     </div>
                   </div>
 
@@ -502,47 +502,45 @@ export function LandingPageClient() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {GUIDED_SCENARIOS.map((sc) => {
-                const Icon = sc.icon;
-                return (
-                  <article
-                    key={sc.code}
-                    className="group surface-card rounded-2xl p-6 border border-[var(--border-subtle)] flex flex-col justify-between gap-5 transition-colors hover:border-[var(--border-strong)]"
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10.5px] font-mono tracking-[0.18em] text-[var(--text-muted)]">
-                          {sc.code} · {sc.eyebrow}
-                        </span>
-                        <Icon className={`w-4 h-4 ${sc.toneClass} opacity-90`} />
-                      </div>
-                      <h3 className="text-lg font-bold tracking-tight text-[var(--text-main)] leading-snug">
-                        {sc.title}
-                      </h3>
-                      <p className="text-xs sm:text-[13.5px] text-[var(--text-secondary)] leading-relaxed">
-                        {sc.desc}
-                      </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 border-y border-[var(--border-subtle)] divide-y md:divide-y-0">
+              {GUIDED_SCENARIOS.map((sc, idx) => (
+                <article
+                  key={sc.code}
+                  className={`group py-7 sm:py-8 flex flex-col justify-between gap-5 transition-colors ${
+                    idx % 2 === 0 ? "md:pr-8 lg:pr-10 md:border-r md:border-[var(--border-subtle)]" : "md:pl-8 lg:pl-10"
+                  } ${idx >= 2 ? "md:border-t md:border-[var(--border-subtle)]" : ""}`}
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2.5 text-[11px] font-mono tracking-[0.16em] text-[var(--text-muted)]">
+                      <span className={`font-bold ${sc.toneClass}`}>{sc.code}</span>
+                      <span className="opacity-40">/</span>
+                      <span>{sc.eyebrow}</span>
                     </div>
+                    <h3 className="font-serif-editorial text-lg sm:text-[20px] font-bold tracking-[0.02em] text-[var(--text-main)] leading-snug">
+                      {sc.title}
+                    </h3>
+                    <p className="text-[13px] sm:text-sm text-[var(--text-secondary)] leading-[1.82] max-w-[46ch]">
+                      {sc.desc}
+                    </p>
+                  </div>
 
-                    <div className="flex items-center gap-2.5 flex-wrap pt-3 border-t border-[var(--border-subtle)]/80">
-                      <Link
-                        href={sc.primaryHref}
-                        className="btn-imperial btn-tactile px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5"
-                      >
-                        <span>{sc.primaryLabel}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </Link>
-                      <Link
-                        href={sc.secondaryHref}
-                        className="btn-secondary btn-tactile px-3.5 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1"
-                      >
-                        <span>{sc.secondaryLabel}</span>
-                      </Link>
-                    </div>
-                  </article>
-                );
-              })}
+                  <div className="flex items-center gap-5 flex-wrap pt-1">
+                    <Link
+                      href={sc.primaryHref}
+                      className="text-xs sm:text-[13px] font-bold tone-brand hover:underline underline-offset-4 inline-flex items-center gap-1"
+                    >
+                      <span>{sc.primaryLabel}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </Link>
+                    <Link
+                      href={sc.secondaryHref}
+                      className="text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] underline-offset-4 hover:underline"
+                    >
+                      {sc.secondaryLabel}
+                    </Link>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
 
@@ -598,14 +596,16 @@ export function LandingPageClient() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {BRAND_IDENTITY.brandEtymology.items.map((item) => (
+              <div className="grid grid-cols-1 md:grid-cols-3 border-y border-[var(--border-subtle)] divide-y md:divide-y-0 md:divide-x divide-[var(--border-subtle)]">
+                {BRAND_IDENTITY.brandEtymology.items.map((item, idx) => (
                   <article
                     key={item.glyph}
-                    className="surface-card rounded-2xl p-6 border border-[var(--border-subtle)] flex flex-col justify-between gap-5"
+                    className={`py-7 sm:py-8 flex flex-col justify-between gap-4 ${
+                      idx === 0 ? "md:pr-8" : idx === 1 ? "md:px-8" : "md:pl-8"
+                    }`}
                   >
                     <div className="space-y-3">
-                      <div className="flex items-baseline justify-between gap-2 border-b border-[var(--border-subtle)]/80 pb-3">
+                      <div className="flex items-baseline justify-between gap-2 pb-2">
                         <span
                           className={
                             item.glyph === "GENSHU"
@@ -620,7 +620,7 @@ export function LandingPageClient() {
                         </span>
                       </div>
                       <div className="text-[11.5px] font-semibold tone-brand">{item.source}</div>
-                      <p className="text-xs sm:text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                      <p className="text-xs sm:text-[13.5px] leading-[1.82] text-[var(--text-secondary)]">
                         {item.meaning}
                       </p>
                     </div>
@@ -708,23 +708,29 @@ export function LandingPageClient() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
                 {BRAND_IDENTITY.sevenPillarsOfDestiny.map((stage) => {
-                  const tierTone =
+                  const tierBorder =
                     stage.tier === "先天主軸"
-                      ? "pill-brand"
+                      ? "border-t-[var(--accent-brand)]"
                       : stage.tier === "後天調適"
-                      ? "pill-gold"
-                      : "pill-jade";
+                      ? "border-t-[var(--accent-gold)]"
+                      : "border-t-[var(--accent-jade)]";
+                  const tierText =
+                    stage.tier === "先天主軸"
+                      ? "tone-brand"
+                      : stage.tier === "後天調適"
+                      ? "tone-gold"
+                      : "tone-jade";
                   return (
                     <div
                       key={stage.order}
-                      className="reading-well rounded-xl p-3.5 border border-[var(--border-subtle)] flex flex-col justify-between gap-2.5"
+                      className={`reading-well rounded-lg p-3.5 border border-[var(--border-subtle)] border-t-2 ${tierBorder} flex flex-col justify-between gap-2.5`}
                     >
                       <div className="space-y-1.5">
-                        <div className="flex items-center justify-between gap-1.5">
+                        <div className="flex items-baseline justify-between gap-1.5">
                           <span className="font-serif-editorial text-sm font-bold text-[var(--text-main)] tracking-[0.06em]">
                             {stage.label}
                           </span>
-                          <span className={`tier-tag-static text-[9.5px] font-semibold ${tierTone}`}>
+                          <span className={`text-[10px] font-mono font-semibold ${tierText}`}>
                             {stage.tier}
                           </span>
                         </div>
@@ -744,12 +750,14 @@ export function LandingPageClient() {
               </div>
             </div>
 
-            {/* 4 Foundational Pillars in Swiss Hairline Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {BRAND_IDENTITY.pillars.map((pillar) => (
+            {/* 4 Foundational Pillars in Open Editorial Hairline Matrix */}
+            <div className="grid grid-cols-1 md:grid-cols-2 border-y border-[var(--border-subtle)] divide-y md:divide-y-0">
+              {BRAND_IDENTITY.pillars.map((pillar, idx) => (
                 <div
                   key={pillar.id}
-                  className="surface-card rounded-2xl p-6 border border-[var(--border-subtle)] space-y-3"
+                  className={`py-6 sm:py-7 space-y-2.5 ${
+                    idx % 2 === 0 ? "md:pr-8 lg:pr-10 md:border-r md:border-[var(--border-subtle)]" : "md:pl-8 lg:pl-10"
+                  } ${idx >= 2 ? "md:border-t md:border-[var(--border-subtle)]" : ""}`}
                 >
                   <div className="flex items-center justify-between gap-2 text-[10.5px] font-mono tracking-[0.16em] text-[var(--text-muted)]">
                     <span className="tone-brand font-bold">{pillar.code}</span>
@@ -758,10 +766,10 @@ export function LandingPageClient() {
                   <h3 className="font-serif-editorial text-base sm:text-lg font-bold tracking-[0.03em] text-[var(--text-main)]">
                     {pillar.title}
                   </h3>
-                  <p className="text-xs sm:text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
+                  <p className="text-xs sm:text-[13.5px] leading-[1.82] text-[var(--text-secondary)]">
                     {pillar.summary}
                   </p>
-                  <div className="pt-2 border-t border-[var(--border-subtle)]/80 text-[11px] font-medium tone-jade inline-flex items-center gap-1.5">
+                  <div className="pt-1 text-[11px] font-medium tone-jade inline-flex items-center gap-1.5">
                     <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                     <span>{pillar.evidence}</span>
                   </div>

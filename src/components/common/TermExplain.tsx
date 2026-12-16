@@ -66,10 +66,10 @@ export function TermExplain({
           sideOffset={8}
           collisionPadding={14}
           onClick={(e) => e.stopPropagation()}
-          className="z-[120] w-[min(92vw,376px)] bg-[var(--bg-card)] text-[var(--text-main)] rounded-2xl border border-[var(--border-strong)] shadow-2xl overflow-hidden focus:outline-none animate-modal-fade"
+          className="z-[120] w-[min(92vw,376px)] bg-[var(--bg-card)] text-[var(--text-main)] rounded-xl border border-[var(--border-strong)] overflow-hidden focus:outline-none animate-modal-fade"
         >
-          {/* Mineral Top Accent Hairline */}
-          <div className="h-[2.5px] w-full bg-gradient-to-r from-[var(--accent-cinnabar)] via-[var(--accent-gold)] to-[var(--accent-jade)]" />
+          {/* Solid Song Celadon Top Hairline */}
+          <div className="h-[2px] w-full bg-[var(--accent-brand)]" />
 
           <div className="px-4 py-3 border-b border-[var(--border-subtle)] flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">

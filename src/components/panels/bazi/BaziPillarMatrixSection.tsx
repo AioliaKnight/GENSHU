@@ -503,7 +503,7 @@ export function BaziPillarMatrixSection({
                   }`}
                 >
                   {isDay && (
-                    <span className="pointer-events-none absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[var(--accent-cinnabar)] via-[var(--accent-gold)] to-[var(--accent-cinnabar)]" />
+                    <span className="pointer-events-none absolute top-0 inset-x-0 h-[2.5px] bg-[var(--accent-cinnabar)]" />
                   )}
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-1">

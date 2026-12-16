@@ -568,7 +568,7 @@ export function TarotSpreadTable({
             </div>
             <div className="h-3 rounded-full overflow-hidden flex bg-[var(--bg-elevated)] border border-[var(--border-subtle)]">
               <div
-                className="h-full bg-gradient-to-r from-[#a62c22] to-[#c96a2b] transition-all duration-700"
+                className="h-full bg-[var(--wuxing-fire)] transition-all duration-500"
                 style={{
                   width: `${Math.round(
                     (liveChoiceComparison.optionAScore /
@@ -580,7 +580,7 @@ export function TarotSpreadTable({
                   )}%`,
                 }}
               />
-              <div className="h-full bg-gradient-to-r from-[#2b5b8c] to-[#1b664f] transition-all duration-700 flex-1" />
+              <div className="h-full bg-[var(--wuxing-water)] transition-all duration-500 flex-1" />
             </div>
           </div>
 

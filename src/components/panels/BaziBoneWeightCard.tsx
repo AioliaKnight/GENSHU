@@ -99,7 +99,7 @@ export function BaziBoneWeightCard({
             高於約 {percentile}% 生辰組合
           </span>
         </div>
-        <div className="relative h-2.5 rounded-full overflow-hidden bg-gradient-to-r from-[#254f7a]/30 via-[#8c5a14]/35 to-[#1b664f]/45 border border-[var(--border-subtle)]">
+        <div className="relative h-2 rounded-full overflow-hidden bg-[var(--bg-track)] border border-[var(--border-subtle)]">
           {/* Population mean marker around 3.9 兩 (~35% on 2.1..7.2 scale) */}
           <div
             className="absolute inset-y-0 w-[1.5px] bg-[var(--text-muted)]/50"

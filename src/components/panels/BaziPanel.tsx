@@ -347,7 +347,7 @@ export function BaziPanel({
                   </span>
                   <span className="font-mono font-bold tone-cinnabar">{strengthScore} / 100</span>
                 </div>
-                <div className="relative h-2.5 rounded-full overflow-hidden bg-gradient-to-r from-[var(--accent-cyan)]/25 via-[var(--accent-jade)]/30 to-[var(--accent-cinnabar)]/30 border border-[var(--border-subtle)]">
+                <div className="relative h-2 rounded-full overflow-hidden bg-[var(--bg-track)] border border-[var(--border-subtle)]">
                   <div className="absolute inset-y-0 left-[44%] right-[42%] bg-[var(--accent-jade)]/25 border-x border-[var(--accent-jade)]/40" />
                   <motion.div
                     className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[var(--accent-cinnabar)] border-2 border-[var(--bg-card)] "

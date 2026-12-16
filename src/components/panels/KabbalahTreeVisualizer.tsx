@@ -1272,7 +1272,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                       initial={{ width: 0 }}
                       animate={{ width: `${Math.max(pct, count > 0 ? 8 : 0)}%` }}
                       transition={{ duration: 0.65, ease: "easeOut" }}
-                      className="h-full rounded-full bg-gradient-to-r from-[var(--accent-gold)] to-[var(--accent-cinnabar)]"
+                      className="h-full rounded-full bg-[var(--accent-gold)]"
                     />
                   </div>
                   <div className="text-[10px] text-[var(--text-muted)]">{world.practicalLens}</div>

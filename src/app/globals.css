@@ -736,53 +736,53 @@ td {
 }
 
 .pill-brand {
-  background-color: color-mix(in srgb, var(--accent-brand) 9%, var(--bg-card));
+  background-color: color-mix(in srgb, var(--accent-brand) 6.5%, var(--bg-card));
   color: var(--accent-brand);
-  border: 1px solid color-mix(in srgb, var(--accent-brand) 28%, var(--border-subtle));
+  border: 1px solid color-mix(in srgb, var(--accent-brand) 20%, var(--border-subtle));
 }
 .pill-gold {
-  background-color: color-mix(in srgb, var(--accent-gold) 9%, var(--bg-card));
+  background-color: color-mix(in srgb, var(--accent-gold) 6.5%, var(--bg-card));
   color: var(--accent-gold);
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 28%, var(--border-subtle));
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 20%, var(--border-subtle));
 }
 .pill-cinnabar {
-  background-color: color-mix(in srgb, var(--accent-cinnabar) 8.5%, var(--bg-card));
+  background-color: color-mix(in srgb, var(--accent-cinnabar) 6%, var(--bg-card));
   color: var(--accent-cinnabar);
-  border: 1px solid color-mix(in srgb, var(--accent-cinnabar) 26%, var(--border-subtle));
+  border: 1px solid color-mix(in srgb, var(--accent-cinnabar) 19%, var(--border-subtle));
 }
 .pill-jade {
-  background-color: color-mix(in srgb, var(--accent-jade) 8.5%, var(--bg-card));
+  background-color: color-mix(in srgb, var(--accent-jade) 6%, var(--bg-card));
   color: var(--accent-jade);
-  border: 1px solid color-mix(in srgb, var(--accent-jade) 26%, var(--border-subtle));
+  border: 1px solid color-mix(in srgb, var(--accent-jade) 19%, var(--border-subtle));
 }
 .pill-indigo {
-  background-color: color-mix(in srgb, var(--accent-cyan) 8.5%, var(--bg-card));
+  background-color: color-mix(in srgb, var(--accent-cyan) 6%, var(--bg-card));
   color: var(--accent-cyan);
-  border: 1px solid color-mix(in srgb, var(--accent-cyan) 26%, var(--border-subtle));
+  border: 1px solid color-mix(in srgb, var(--accent-cyan) 19%, var(--border-subtle));
 }
 .pill-ochre {
-  background-color: color-mix(in srgb, var(--accent-ochre) 9%, var(--bg-card));
+  background-color: color-mix(in srgb, var(--accent-ochre) 6.5%, var(--bg-card));
   color: var(--accent-ochre);
-  border: 1px solid color-mix(in srgb, var(--accent-ochre) 28%, var(--border-subtle));
+  border: 1px solid color-mix(in srgb, var(--accent-ochre) 20%, var(--border-subtle));
 }
 
 .theme-ink .pill-brand {
-  background-color: color-mix(in srgb, var(--accent-brand) 14%, var(--bg-card-elevated));
+  background-color: color-mix(in srgb, var(--accent-brand) 10.5%, var(--bg-card-elevated));
 }
 .theme-ink .pill-gold {
-  background-color: color-mix(in srgb, var(--accent-gold) 14%, var(--bg-card-elevated));
+  background-color: color-mix(in srgb, var(--accent-gold) 10.5%, var(--bg-card-elevated));
 }
 .theme-ink .pill-cinnabar {
-  background-color: color-mix(in srgb, var(--accent-cinnabar) 14%, var(--bg-card-elevated));
+  background-color: color-mix(in srgb, var(--accent-cinnabar) 10.5%, var(--bg-card-elevated));
 }
 .theme-ink .pill-jade {
-  background-color: color-mix(in srgb, var(--accent-jade) 14%, var(--bg-card-elevated));
+  background-color: color-mix(in srgb, var(--accent-jade) 10.5%, var(--bg-card-elevated));
 }
 .theme-ink .pill-indigo {
-  background-color: color-mix(in srgb, var(--accent-cyan) 14%, var(--bg-card-elevated));
+  background-color: color-mix(in srgb, var(--accent-cyan) 10.5%, var(--bg-card-elevated));
 }
 .theme-ink .pill-ochre {
-  background-color: color-mix(in srgb, var(--accent-ochre) 14%, var(--bg-card-elevated));
+  background-color: color-mix(in srgb, var(--accent-ochre) 10.5%, var(--bg-card-elevated));
 }
 
 /* Unify legacy rounded-full SaaS pills onto GENSHU's 6px Song Archival Book-Slip silhouette */
@@ -2252,19 +2252,19 @@ div[id] {
 
 .folio-title {
   font-family: var(--font-serif), "Noto Serif TC", "Songti TC", Georgia, serif;
-  font-size: clamp(1.28rem, 2.05vw, 1.58rem);
+  font-size: clamp(1.36rem, 2.25vw, 1.74rem);
   font-weight: 700;
-  line-height: 1.32;
-  letter-spacing: 0.045em;
+  line-height: 1.28;
+  letter-spacing: 0.04em;
   color: var(--text-main);
 }
 
 .folio-subtitle {
   font-size: 0.875rem;
-  line-height: 1.74;
-  letter-spacing: 0.018em;
+  line-height: 1.8;
+  letter-spacing: 0.016em;
   color: var(--text-secondary);
-  max-width: 46rem;
+  max-width: 58ch;
 }
 
 .tier-stack {

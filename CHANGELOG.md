@@ -8,6 +8,9 @@
 - **收緊 CSP 與同步知識庫清單**：移除 `next.config.ts` 中僅供 MediaPipe 用的 `'wasm-unsafe-eval'`、`cdn.jsdelivr.net` 與 `storage.googleapis.com` 白名單；重建 `kbManifest.generated.ts`（65 座典籍庫 / 2,306.8 KB / 34,897 行），全站收斂為精準 6 層 × 20 卷專館（21 條 SSG 路由：`1` 首頁 ＋ `20` 專館），並同步更新測試守衛與內部文件。
 - **同窯異色品牌標誌與單一色票同步（`BrandEmblem.tsx`, `[module]/opengraph-image.tsx`, `genshu-lockup-yang.svg`, `LandingPageClient.tsx`）**：為 `BrandEmblem` 新增 `kiln` 屬性實作 `flagship / tarot / bazi / ziwei` 四款宋代名窯純平面幾何印記並應用於首頁三大熱門入口；將 20 個專館 OG 分享卡全面改為引用 `GENSHU_PALETTE` 與對應宋窯釉色、補上 `GENSHU · 玄樞` 茶金中點鎖定；同步修正 `genshu-lockup-yang.svg` 茶金中點至 WCAG AA `#82602d` 並加入 Test #48 自動化守衛。
 - **工作台與行動端 UI/UX 精雕（`StudioHeader.tsx`, `TaijiThemeToggle.tsx`, `StudioAppClient.tsx`, `ArchivalBreadcrumb.tsx`, `globals.css`）**：統一頂欄所有按鈕為 `rounded-xl` 與 `TaijiThemeToggle` 淡朱樞點呼應；將側欄選中指示動效由彈簧改為官方宋版減速曲線 `[0.22, 1, 0.36, 1]`、整合頂部雙分隔線並補齊 20 卷白話懸停提示；啟用桌機麵包屑「上一卷／01/20／下一卷」卷目翻頁器；將行動端檔案列按鈕提升至 `40px` 觸控標準、移除 `.mobile-dock-glass` 殘留投影與重複媒體查詢，並修正頁尾「會員方案」由警示朱紅改為天青品牌主色。
+- **清除全站殘留彩虹漸層與重陰影（`ScrollProgressChrome.tsx`, `TermExplain.tsx`, `BaziPillarMatrixSection.tsx`, `BaziPanel.tsx`, `BaziBoneWeightCard.tsx`, `KabbalahTreeVisualizer.tsx`, `TarotSpreadTable.tsx`）**：將頂部捲動進度條、全站白話百科 Popover、八字日柱與強弱尺、稱骨量表、卡巴拉進度條與塔羅抉擇條中的多色漸層與 `shadow-2xl` 全面收斂為宋代素面釉色與細線層次，嚴格對齊 CIS v6.2 無漸層無浮雕規範。
+- **降低全站標籤視覺噪音並拉開出版物字級對比（`globals.css`, `EditorialPrimitives.tsx`）**：調降 `.pill-*` 底色與邊框濃度使標籤密集頁（總覽、星盤、合盤）更沉靜耐讀；放大 `.folio-title` 展示級距、將 `.folio-subtitle` 收斂至 `58ch` 黃金閱讀行寬，並於 `SongFolioHero` 頂部以宋版卷目細線引題（`sealLabel`）建立 20 專館一致的精裝書版頭。
+- **首頁去樣板化編輯排版重塑（`LandingPageClient.tsx`）**：移除 Hero 區漂浮圓點膠囊標籤與主視覺毛玻璃貼紙；將「四大情境引導」、「玄・樞・GENSHU 品牌字源」與「四大基石」由重複堆疊的圓角卡片群改寫為開放式細線分欄版面（Editorial Hairline Ledger / Triptych），並移除七階命運 7 欄內過度擁擠的膠囊徽章，讓全頁在「開放排版」與「精裝畫框」間形成自然節奏。
 
 ## [v11.37] - 2026-12-17
 ### Fixed & Improved (AI Face Reading v3.0: Live Camera Viewfinder, Pixel-Aligned Overlay, Roll Compensation & CIELAB Hairline Calibration)

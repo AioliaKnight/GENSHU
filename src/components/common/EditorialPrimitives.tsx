@@ -316,8 +316,14 @@ export function SongFolioHero({
     >
       <CelestialArchivalBackdrop align={backdropAlign} motif={backdropMotif} />
       <div className="relative z-10 space-y-2.5 sm:space-y-4">
-        {/* Graphic Typography Masthead: Pure Title + Breathable Subtitle */}
+        {/* Graphic Typography Masthead: Quiet Song Running-Line + Pure Display Title */}
         <div className="space-y-1.5 sm:space-y-2 min-w-0">
+          {sealLabel && (
+            <div className="inline-flex items-center gap-2 text-[11px] font-serif-editorial font-semibold tracking-[0.14em] tone-gold">
+              <span className="w-4 h-[1.5px] bg-[var(--accent-gold)]/75 shrink-0" aria-hidden="true" />
+              <span>{sealLabel}</span>
+            </div>
+          )}
           <h2 className="folio-title flex items-center gap-2 sm:gap-2.5 flex-wrap">
             {icon && <span className="tone-brand shrink-0 inline-flex items-center">{icon}</span>}
             <span>{title}</span>
@@ -329,21 +335,7 @@ export function SongFolioHero({
         <EditorialTierRail
           actions={actions}
           tags={tags}
-          meta={
-            hasMeta ? (
-              <>
-                {sealLabel && (
-                  <span className="font-serif-editorial font-semibold tracking-[0.08em] text-[var(--text-secondary)]">
-                    {sealLabel}
-                  </span>
-                )}
-                {sealLabel && meta && (
-                  <span className="tier-meta-sep" aria-hidden="true">·</span>
-                )}
-                {meta}
-              </>
-            ) : undefined
-          }
+          meta={hasMeta && meta ? meta : undefined}
         />
 
         {children && (
