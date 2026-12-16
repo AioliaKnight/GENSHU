@@ -767,5 +767,10 @@ export async function run(ctx) {
     }
     const shenshaSrc = fs.readFileSync(path.join(SRC, "components", "panels", "bazi", "BaziShenShaExplorer.tsx"), "utf8");
     assert.ok(shenshaSrc.includes("lg:max-h-[380px]"), "BaziShenShaExplorer must not trap mobile users in nested scroll");
+    const pdSrc = fs.readFileSync(path.join(SRC, "components", "panels", "PersonalDossierPanel.tsx"), "utf8");
+    assert.ok(
+      pdSrc.includes("grid-cols-2 sm:grid-cols-3 xl:grid-cols-6") && !pdSrc.includes("overflow-x-auto"),
+      "PersonalDossierPanel 6-topic selector must display all 6 domains in a responsive grid without horizontal scrolling"
+    );
   });
 }

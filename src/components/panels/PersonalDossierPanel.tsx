@@ -252,8 +252,21 @@ export function PersonalDossierPanel({
       />
 
       {/* 2. Six Comprehensive Personal Life Topics (Personality / Career / Wealth / Love / Health / Social) */}
-      <section className="space-y-4">
-        <div className="flex overflow-x-auto pb-1.5 gap-2 snap-x md:grid md:grid-cols-3 xl:grid-cols-6 md:overflow-visible md:pb-0 md:gap-2.5">
+      <section className="space-y-3.5" aria-label="六大人生專論分類">
+        <div className="flex items-center justify-between gap-2 px-0.5">
+          <span className="text-[11px] font-bold tracking-wider uppercase text-[var(--text-muted)]">
+            六大人生專論・點選任一領域切換詳解
+          </span>
+          <span className="text-[11px] font-mono tabular-nums text-[var(--text-muted)]">
+            {Math.max(1, prof.topics.findIndex((t) => t.key === activeTopicKey) + 1)} / {prof.topics.length}
+          </span>
+        </div>
+
+        <div
+          role="tablist"
+          aria-label="六大人生專論切換"
+          className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2 sm:gap-2.5"
+        >
           {prof.topics.map((topic) => {
             const Icon = TOPIC_ICONS[topic.key] || UserCheck;
             const active = topic.key === activeTopicKey;
@@ -274,28 +287,32 @@ export function PersonalDossierPanel({
               <button
                 key={topic.key}
                 type="button"
+                role="tab"
+                aria-selected={active}
                 onClick={() => setActiveTopicKey(topic.key)}
-                className={`shrink-0 w-[148px] md:w-auto snap-start rounded-lg p-3 text-left transition-colors cursor-pointer touch-manipulation border ${
+                className={`w-full min-h-[76px] rounded-xl p-2.5 sm:p-3 text-left transition-all cursor-pointer touch-manipulation border flex flex-col justify-between ${
                   active
-                    ? "btn-imperial border-transparent"
-                    : "surface-card border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45"
+                    ? "btn-imperial border-transparent shadow-sm"
+                    : "surface-card border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 btn-tactile"
                 }`}
               >
-                <div className="flex items-center justify-between gap-1">
-                  <Icon className={`w-4 h-4 ${active ? "text-[var(--btn-primary-text)]" : "tone-brand"}`} />
+                <div className="flex items-center justify-between gap-1.5 w-full">
+                  <Icon className={`w-4 h-4 shrink-0 ${active ? "text-[var(--btn-primary-text)]" : "tone-brand"}`} />
                   <span
-                    className={`tag-metric px-2 py-0.5 text-[10.5px] font-mono ${
+                    className={`tag-metric px-2 py-0.5 text-[10.5px] font-mono tabular-nums shrink-0 ${
                       active ? "bg-black/22 text-[var(--btn-primary-text)] border border-white/15" : "tag-neutral"
                     }`}
                   >
                     {lockedHint ? "Pro" : `${topic.score}分`}
                   </span>
                 </div>
-                <div className="font-serif-editorial font-bold text-[13px] mt-2 truncate">
-                  {shortTitle}
-                </div>
-                <div className={`text-[10.5px] truncate mt-0.5 ${active ? "opacity-85" : "text-[var(--text-muted)]"}`}>
-                  {topic.subtitle.split("×")[0].split("・")[0]}
+                <div className="mt-2 min-w-0">
+                  <div className="font-serif-editorial font-bold text-[13px] leading-snug truncate">
+                    {shortTitle}
+                  </div>
+                  <div className={`text-[10.5px] truncate mt-0.5 ${active ? "opacity-85" : "text-[var(--text-muted)]"}`}>
+                    {topic.subtitle.split("×")[0].split("・")[0]}
+                  </div>
                 </div>
               </button>
             );

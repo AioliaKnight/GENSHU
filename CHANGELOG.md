@@ -2,6 +2,13 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.93] — 2026-12-16 — 人生專論六大領域選單全面改為全展開響應式網格，消除手機左右滑動遺漏
+- **六大人生專論選單零橫向捲動升級（`PersonalDossierPanel.tsx`）**：
+  - 將原本行動端需左右滑動的 `flex overflow-x-auto`（單卡固定 `148px`）改為全展開響應式網格 `grid-cols-2 sm:grid-cols-3 xl:grid-cols-6`，手機端直接呈現 2×3 六宮格、平板 3×2、桌機 6×1，六大領域（性格操作手冊、事業與談薪、財富與風控、伴侶與關係、健康與精力、貴人與人際）一進頁面即全覽零遺漏。
+  - 新增頂部導覽提示列（`六大人生專論・點選任一領域切換詳解` 與目前進度 `1 / 6`）並補齊 `role="tablist"` / `role="tab"` / `aria-selected` 無障礙語意與 `min-h-[76px]` 觸控高度。
+- **測試守衛同步（`scripts/tests/04-editorial-guards.mjs`）**：
+  - 於 Test #70 Guard #14 新增檢查，防止 `PersonalDossierPanel.tsx` 回歸使用 `overflow-x-auto`。
+
 ## [v9.92] — 2026-12-16 — 移除全站分享與複製功能，全面精簡工具列與卡片頂部 UI
 - **全面移除全站 10 支活躍 UI 元件的剪貼簿複製與分享按鈕**：
   - `ArchivalBreadcrumb.tsx`：移除全站 19 頁頂部麵包屑右側「分享／複製連結」按鈕與相關 Toast，讓捲首導覽列恢復單純的導覽與本卷白話導讀。
