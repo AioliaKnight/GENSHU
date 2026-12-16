@@ -2516,3 +2516,21 @@ body {
     box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
   }
 }
+
+/* === GENSHU · 玄樞 v11.12 Mobile Touch-Target, Scroll-Fade & Safe-Area Ergonomics === */
+:root {
+  --mobile-dock-clearance: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+}
+.mobile-scroll-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 18px), transparent 100%);
+}
+@media (hover: none) and (pointer: coarse) {
+  .mobile-scroll-x {
+    scroll-padding-inline: 0.75rem;
+  }
+  nav[aria-label="手機底部導覽列"] button {
+    min-height: 48px;
+  }
+
+}

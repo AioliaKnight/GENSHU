@@ -184,6 +184,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </AppMotionProvider>
         <Toaster
           position="top-center"
+          mobileOffset={{ top: "max(12px, env(safe-area-inset-top))" }}
           richColors
           closeButton
           duration={2600}

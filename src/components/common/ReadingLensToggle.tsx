@@ -93,8 +93,8 @@ export function ReadingLensToggle({
             title={`${label}：${shortDesc}`}
             aria-pressed={active}
             onClick={() => onChange(id)}
-            className={`inline-flex items-center gap-1.5 rounded-md font-semibold transition-all cursor-pointer touch-manipulation ${
-              compact ? "px-2.5 py-1 text-[11px]" : "px-3 py-1.5 text-xs"
+            className={`inline-flex items-center gap-1.5 rounded-md font-semibold transition-all cursor-pointer touch-manipulation active:scale-[0.97] whitespace-nowrap ${
+              compact ? "min-h-[38px] sm:min-h-0 px-2.5 py-1.5 sm:py-1 text-[11px]" : "min-h-[42px] sm:min-h-0 px-3 py-2 sm:py-1.5 text-xs"
             } ${
               active
                 ? "surface-card text-[var(--text-main)] shadow-xs border border-[var(--accent-brand)]/35"

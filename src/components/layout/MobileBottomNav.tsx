@@ -3,6 +3,7 @@
 import { scrollPageToTop } from "@/lib/urlSync";
 
 import React, { useEffect, useState } from "react";
+import { animate, m, useDragControls, useMotionValue, useTransform, type PanInfo } from "framer-motion";
 import { BrandEmblem } from "@/components/common/BrandEmblem";
 import {
   Activity,
@@ -389,6 +390,9 @@ export function MobileBottomNav({
 }) {
   const [openDrawer, setOpenDrawer] = useState<MobileDrawerId | null>(null);
   const isAllDrawerOpen = openDrawer === "all";
+  const dragControls = useDragControls();
+  const sheetY = useMotionValue(0);
+  const backdropOpacity = useTransform(sheetY, [0, 320], [1, 0]);
   const activeDockId: MobileDrawerId =
     openDrawer ??
     MOBILE_PRIMARY_TABS.find((t) => t.matchKeys.includes(activeTab))?.id ??
@@ -397,6 +401,7 @@ export function MobileBottomNav({
 
   useEffect(() => {
     if (!openDrawer) return;
+    sheetY.set(0);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
@@ -429,6 +434,27 @@ export function MobileBottomNav({
   const toggleDrawer = (id: MobileDrawerId) => {
     hapticTap();
     setOpenDrawer((cur) => (cur === id ? null : id));
+  };
+
+  const dismissSheetWithPhysics = () => {
+    hapticTap();
+    animate(sheetY, 420, {
+      type: "spring",
+      stiffness: 420,
+      damping: 38,
+      onComplete: () => {
+        setOpenDrawer(null);
+        sheetY.set(0);
+      },
+    });
+  };
+
+  const handleSheetDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    if (info.offset.y > 92 || info.velocity.y > 420) {
+      dismissSheetWithPhysics();
+    } else {
+      animate(sheetY, 0, { type: "spring", stiffness: 460, damping: 36 });
+    }
   };
 
   const runQuickAction = (fn?: () => void) => {
@@ -489,26 +515,40 @@ export function MobileBottomNav({
 
   return (
     <>
-      {/* Native App-Style GENSHU Bottom-Sheet Sub-Navigation Drawer (Works for ALL 5 Dock Slots) */}
+      {/* Native App-Style GENSHU Bottom-Sheet Sub-Navigation Drawer (Vaul-Inspired Physics Swipe-to-Dismiss) */}
       {openDrawer && (
-        <div className="md:hidden fixed inset-0 z-50 flex flex-col justify-end no-print select-none animate-modal-fade overscroll-contain">
-          <div
+        <div className="md:hidden fixed inset-0 z-50 flex flex-col justify-end no-print select-none overscroll-contain">
+          <m.div
             onClick={() => setOpenDrawer(null)}
+            style={{ opacity: backdropOpacity }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.18 }}
             className="absolute inset-0 bg-black/52 backdrop-blur-[2px] overscroll-contain"
             aria-hidden="true"
           />
-          <div
+          <m.div
             role="dialog"
             aria-modal="true"
             aria-label={activeSlot ? `${activeSlot.title} 次級導覽` : "GENSHU · 玄樞六層全站導覽"}
-            className="relative z-10 max-h-[82dvh] rounded-t-2xl bg-[var(--bg-card)] border-t border-[var(--border-strong)] flex flex-col overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))] animate-modal-spring overscroll-contain"
+            style={{ y: sheetY }}
+            drag="y"
+            dragControls={dragControls}
+            dragListener={false}
+            dragConstraints={{ top: 0, bottom: 420 }}
+            dragElastic={{ top: 0.04, bottom: 0.25 }}
+            onDragEnd={handleSheetDragEnd}
+            className="relative z-10 max-h-[82dvh] rounded-t-2xl bg-[var(--bg-card)] border-t border-[var(--border-strong)] flex flex-col overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))] animate-modal-spring overscroll-contain will-change-transform"
           >
             {/* Signature Celadon-Gold Top Hairline */}
             <div className="header-brand-hairline w-full shrink-0" />
 
-            {/* Drag Handle & Sheet Masthead */}
-            <div className="pt-2.5 pb-3 px-4 border-b border-[var(--border-subtle)] flex flex-col items-center">
-              <span className="w-9 h-1 rounded-full bg-[var(--border-strong)] mb-3" />
+            {/* Drag Handle & Sheet Masthead (Touch-Action-None Drag Zone) */}
+            <div
+              onPointerDown={(e) => dragControls.start(e)}
+              className="pt-2.5 pb-3 px-4 border-b border-[var(--border-subtle)] flex flex-col items-center touch-none cursor-grab active:cursor-grabbing"
+            >
+              <span className="w-10 h-1 rounded-full bg-[var(--border-strong)]/85 mb-3" />
               <div className="w-full flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <BrandEmblem size={30} variant="seal" />
@@ -524,14 +564,15 @@ export function MobileBottomNav({
                       )}
                     </div>
                     <p className="text-[11px] text-[var(--text-muted)] mt-1 truncate">
-                      {activeSlot ? activeSlot.subtitle : "六層十九卷典籍工坊・快速切換模組"}
+                      {activeSlot ? activeSlot.subtitle : "六層十九卷典籍工坊・向下滑動可收合"}
                     </p>
                   </div>
                 </div>
                 <button
                   type="button"
+                  onPointerDown={(e) => e.stopPropagation()}
                   onClick={() => setOpenDrawer(null)}
-                  className="w-10 h-10 rounded-xl reading-well flex items-center justify-center cursor-pointer touch-manipulation active:scale-95 text-[var(--text-main)] shrink-0"
+                  className="w-11 h-11 rounded-xl reading-well flex items-center justify-center cursor-pointer touch-manipulation active:scale-95 text-[var(--text-main)] shrink-0"
                   aria-label="關閉導覽選單"
                 >
                   <X className="w-4 h-4" />
@@ -652,7 +693,7 @@ export function MobileBottomNav({
                 </>
               )}
             </div>
-          </div>
+          </m.div>
         </div>
       )}
 

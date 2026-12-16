@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.12] - 2026-12-16
+### Added & Improved (Mobile UI/UX — GitHub Benchmarked)
+- **Vaul-Style Physics Swipe-to-Dismiss Bottom Sheet (`MobileBottomNav.tsx`)**：參照 `emilkowalski/vaul` 與 `emilkowalski/skills` 手勢物理規範，為手機底部五宮格抽屜加入實時跟手 `y` 軸拖曳、單一來源背景遮罩透明度連動（`useTransform`）、速度／距離雙重門檻判定（`offset > 92 || velocity > 420`）與彈簧回彈／關閉動畫，並於關閉按鈕隔離指標事件避免誤觸拖曳。
+- **Mobile Sheet Gesture Support (`AppDialog.tsx`)**：於 `< 640px` 手機視窗為所有全站彈窗（典籍百科、方案定價、命盤管理、分享圖卡、流月詳情）啟用下拉把手滑動收合與觸覺回饋，桌機維持置中穩定模態。
+- **Touch Ergonomics, Scroll-Fade & Safe-Area (`ReadingLensToggle.tsx`, `layout.tsx`, `globals.css`)**：參照 `konstaui/konsta` 與 `nolimits4web/swiper` 手機觸控規範，將手機版雙視角分段按鈕觸控高度提升至 `38–42px+`、底部導覽按鈕最小高度 `48px`、新增 `.mobile-scroll-fade` 橫向捲動邊緣漸層遮罩與 `Toaster` `mobileOffset` 安全區避讓。
+
 ## [v11.11] — 2026-12-16
 ### CI & Search Quality Fix — Unified KB Relevance Ranking & Regression Assertion Alignment
 - **Unified Knowledge Search Relevance Ranking (`src/lib/data/unifiedKnowledgeRegistry.ts`)**:
