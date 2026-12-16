@@ -1969,5 +1969,82 @@ export async function run(ctx) {
     const flatTone = evaluateNamePhoneticsAndRecommendations("張家軒", ["木", "火"]);
     assert.ok(flatTone.harmonyScore < 60, `All-first-tone 張家軒 must score <60, got ${flatTone.harmonyScore}`);
   });
+
+  await test("83. Naming Lexicon DB & Dice Random Name Generator: Kangxi Alignment, Zodiac Filtering & Deterministic Batch Roll", async () => {
+    const { KANGXI_CHAR_DB } = await import("@/lib/data/kangxiAnd81DB");
+    const { ZODIAC_RADICAL_RULES } = await import("@/lib/data/nameologyDeepDB");
+    const { NAMING_CHAR_LEXICON, CLASSICAL_NAME_PAIR_DB } = await import("@/lib/data/namingLexiconDB");
+    const { rollDiceNameBatch } = await import("@/lib/engines/nameDiceEngine");
+
+    assert.ok(Object.keys(KANGXI_CHAR_DB).length >= 1850, "KANGXI_CHAR_DB must exceed 1,850 verified characters");
+    assert.ok(NAMING_CHAR_LEXICON.length >= 160, "NAMING_CHAR_LEXICON must contain >= 160 categorized characters");
+    assert.ok(CLASSICAL_NAME_PAIR_DB.length >= 54, "CLASSICAL_NAME_PAIR_DB must contain >= 54 classical poetic pairs");
+
+    // 100% Kangxi element consistency across lexicon & pairs
+    for (const item of NAMING_CHAR_LEXICON) {
+      assert.equal(KANGXI_CHAR_DB[item.char]?.[1], item.element, `Lexicon char ${item.char} must match KANGXI_CHAR_DB element ${item.element}`);
+    }
+    for (const p of CLASSICAL_NAME_PAIR_DB) {
+      for (const ch of Array.from(p.pair)) {
+        assert.ok(Boolean(KANGXI_CHAR_DB[ch]), `Classical pair ${p.pair} char ${ch} must exist in KANGXI_CHAR_DB`);
+      }
+    }
+
+    // Deterministic seeded RNG test for smart & poetic modes
+    let seed = 42;
+    const seededRng = () => {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    };
+
+    const batch = rollDiceNameBatch({
+      surname: "林",
+      xiYong: ["水", "木"],
+      jiShen: ["火"],
+      zodiac: "龍",
+      gender: "male",
+      style: "all",
+      nameLength: 2,
+      strategy: "smart",
+      count: 6,
+      rng: seededRng,
+    });
+
+    assert.equal(batch.suggestions.length, 6, "Dice roller must return 6 suggestions");
+    const uniqueFullNames = new Set(batch.suggestions.map((s) => s.fullName));
+    assert.equal(uniqueFullNames.size, 6, "All 6 rolled names must be distinct");
+
+    const dragonBad = new Set(Array.from(ZODIAC_RADICAL_RULES["龍"].badChars));
+    for (const s of batch.suggestions) {
+      assert.ok(s.fullName.startsWith("林"), `Full name ${s.fullName} must start with surname 林`);
+      assert.equal(Array.from(s.givenName).length, 2, `Given name ${s.givenName} must have 2 characters`);
+      assert.ok(s.dieFace >= 1 && s.dieFace <= 6, "dieFace must be in 1..6");
+      assert.ok(s.score >= 20 && s.score <= 100, "score must be in 20..100");
+      for (const ch of Array.from(s.givenName)) {
+        assert.equal(dragonBad.has(ch), false, `Zodiac-filtered rolled char ${ch} must not be in Dragon badChars`);
+      }
+    }
+
+    // Single-character poetic roll & exclusion check
+    const singleBatch = rollDiceNameBatch({
+      surname: "歐陽",
+      xiYong: ["金", "水"],
+      jiShen: ["木"],
+      zodiac: "猴",
+      gender: "female",
+      style: "詩詞古風",
+      nameLength: 1,
+      strategy: "poetic",
+      count: 4,
+      excludeFullNames: ["歐陽靜"],
+      rng: seededRng,
+    });
+    assert.equal(singleBatch.suggestions.length, 4);
+    for (const s of singleBatch.suggestions) {
+      assert.equal(Array.from(s.givenName).length, 1);
+      assert.notEqual(s.fullName, "歐陽靜");
+    }
+  });
 }
+
 

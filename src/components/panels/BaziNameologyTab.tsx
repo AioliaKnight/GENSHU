@@ -10,6 +10,9 @@ import type {
   NameScriptMode,
 } from "@/lib/types";
 import { analyzeNameology } from "@/lib/engines/nameologyEngine";
+import { KANGXI_CHAR_DB } from "@/lib/data/kangxiAnd81DB";
+import { ZODIAC_RADICAL_RULES } from "@/lib/data/nameologyDeepDB";
+import { CLASSICAL_NAME_PAIR_DB } from "@/lib/data/namingLexiconDB";
 import { AppDialog } from "@/components/common/AppDialog";
 import {
   AlertTriangle,
@@ -94,6 +97,22 @@ export function BaziNameologyTab({
     if (idx >= 0) setModalGridIdx(idx);
   };
 
+  const matchedClassicalPairs = useMemo(() => {
+    const zodiacRule = ZODIAC_RADICAL_RULES[bazi.zodiac];
+    const badSet = new Set(Array.from(zodiacRule?.badChars || ""));
+    const scored = CLASSICAL_NAME_PAIR_DB.filter((p) =>
+      Array.from(p.pair).every((ch) => !badSet.has(ch))
+    ).map((p) => {
+      const hitCount = Array.from(p.pair).filter((ch) => {
+        const el = KANGXI_CHAR_DB[ch]?.[1];
+        return el ? dayMaster.xiYong.includes(el) : false;
+      }).length;
+      return { pair: p, hitCount };
+    });
+    scored.sort((a, b) => b.hitCount - a.hitCount);
+    return scored.slice(0, 6).map((x) => x.pair);
+  }, [bazi.zodiac, dayMaster.xiYong]);
+
   const sanCaiBadgeClass = getSanCaiBadgeClass(
     nameology.sanCaiFlow?.grade,
     nameology.sanCaiFlow?.classicalLuck
@@ -113,7 +132,7 @@ export function BaziNameologyTab({
             )}
           </h3>
           <p className="text-xs text-[var(--text-muted)] mt-0.5">
-            融合康熙 1,769 正字實查字庫、繁簡自動辨識、熊崎氏正宗 81 數理（超 81 減 80）、125 組三才吉凶原典與 12 生肖字根實查。
+            融合康熙 {Object.keys(KANGXI_CHAR_DB).length.toLocaleString()} 正字實查字庫、{CLASSICAL_NAME_PAIR_DB.length} 組詩詞名典、繁簡自動辨識、熊崎氏正宗 81 數理（超 81 減 80）、125 組三才吉凶原典與 12 生肖字根實查。
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -554,6 +573,34 @@ export function BaziNameologyTab({
               </div>
             ))}
           </div>
+          {matchedClassicalPairs.length > 0 && (
+            <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)]/70">
+              <div className="text-[11.5px] font-bold tone-gold">
+                詩詞典故補運參考名錄（避開屬{bazi.zodiac}忌根・優先貼合喜用【{dayMaster.xiYong.join("、")}】）
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                {matchedClassicalPairs.map((item) => (
+                  <div
+                    key={item.pair}
+                    className="surface-card rounded-lg p-2.5 border border-[var(--border-subtle)] space-y-1 text-xs"
+                  >
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                        {item.pair}
+                      </span>
+                      <span className="px-1.5 py-0.5 rounded pill-indigo text-[10px] font-semibold">
+                        {item.style}
+                      </span>
+                    </div>
+                    <div className="text-[10.5px] font-semibold tone-gold truncate">{item.source}</div>
+                    <div className="text-[10.5px] text-[var(--text-muted)] leading-snug">
+                      「{item.verse}」— {item.meaning}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
           <p className="text-xs text-[var(--text-muted)] leading-relaxed flex items-start gap-1.5">
             <ArrowRight className="w-3.5 h-3.5 tone-gold shrink-0 mt-0.5" />
             <span>{nameology.namingAdvice}</span>

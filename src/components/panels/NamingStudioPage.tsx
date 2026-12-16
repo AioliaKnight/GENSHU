@@ -18,12 +18,15 @@ import {
 } from "@/lib/data/nameologyDeepDB";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import { NamePhoneticsAndRecCard } from "@/components/panels/naming/NamePhoneticsAndRecCard";
+import { NameDiceRollerCard } from "@/components/panels/naming/NameDiceRollerCard";
+import { rollDiceNameBatch, type DiceNameSuggestion } from "@/lib/engines/nameDiceEngine";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import {
   Award,
   Baby,
   BookmarkPlus,
   Check,
+  Dices,
   PenTool,
   RotateCcw,
   Sparkles,
@@ -221,6 +224,64 @@ export function NamingStudioPage({
     });
   }, [activeXiYong, activeZodiac]);
 
+  const activeSurname = useMemo(() => {
+    if (mode === "baby") {
+      return babySurname.trim() || "林";
+    }
+    const arr = Array.from((selfTestName.trim() || primaryInput.name || "林").trim());
+    if (arr.length >= 2 && COMPOUND_SURNAMES_SET.has(arr[0] + arr[1])) {
+      return arr[0] + arr[1];
+    }
+    return arr[0] || "林";
+  }, [mode, babySurname, selfTestName, primaryInput.name]);
+
+  const handleApplyDiceName = (givenName: string, fullName: string) => {
+    if (mode === "baby") {
+      setBabyGiven(givenName);
+    } else {
+      setSelfTestName(fullName);
+    }
+  };
+
+  const handleQuickDiceRoll = () => {
+    const rolled = rollDiceNameBatch({
+      surname: activeSurname,
+      xiYong: activeXiYong,
+      jiShen: activeJiShen,
+      zodiac: activeZodiac,
+      gender: mode === "baby" ? babyGender : "unisex",
+      style: "all",
+      nameLength: 2,
+      strategy: "smart",
+      count: 3,
+      excludeFullNames: [activeFullName],
+    });
+    const pick = rolled.suggestions[0];
+    if (pick) {
+      handleApplyDiceName(pick.givenName, pick.fullName);
+    }
+  };
+
+  const handleSaveDiceSuggestion = (s: DiceNameSuggestion) => {
+    const id = `${mode}:${s.fullName}:${activeZodiac}`;
+    const entry: SavedCandidate = {
+      id,
+      fullName: s.fullName,
+      mode,
+      zodiac: activeZodiac,
+      xiYong: activeXiYong,
+      score: s.score,
+      sanCai: s.sanCai,
+      sanCaiLuck: s.sanCaiLuck,
+      goodGridCount: s.goodGridCount,
+      zodiacGrade: s.zodiacGrade,
+      createdAt: new Date().toISOString().slice(0, 10),
+    };
+    const filtered = candidates.filter((c) => c.id !== id);
+    const next = [entry, ...filtered].slice(0, 12);
+    persistCandidates(next);
+  };
+
   const handlePickChar = (ch: string) => {
     if (mode === "baby") {
       const arr = Array.from(babyGiven.trim());
@@ -354,9 +415,19 @@ export function NamingStudioPage({
                 <Baby className="w-4 h-4 tone-gold" />
                 寶寶生辰與候選姓名設定
               </h4>
-              <span className="text-[11px] text-[var(--text-muted)]">
-                系統即時精算寶寶八字四柱與生肖喜忌
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[11px] text-[var(--text-muted)]">
+                  系統即時精算寶寶八字四柱與生肖喜忌
+                </span>
+                <button
+                  type="button"
+                  onClick={handleQuickDiceRoll}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg pill-gold text-[11px] font-bold cursor-pointer hover:opacity-85 transition-opacity touch-manipulation"
+                >
+                  <Dices className="w-3.5 h-3.5" />
+                  手氣擲骰換名
+                </button>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -432,16 +503,26 @@ export function NamingStudioPage({
                 <UserCheck className="w-4 h-4 tone-brand" />
                 本人改名／藝名／工作別名即時評測
               </h4>
-              {primaryInput.name && (
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setSelfTestName(primaryInput.name || "")}
-                  className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                  onClick={handleQuickDiceRoll}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg pill-gold text-[11px] font-bold cursor-pointer hover:opacity-85 transition-opacity touch-manipulation"
                 >
-                  <RotateCcw className="w-3 h-3" />
-                  還原為本名（{primaryInput.name}）
+                  <Dices className="w-3.5 h-3.5" />
+                  手氣擲骰試新名
                 </button>
-              )}
+                {primaryInput.name && (
+                  <button
+                    type="button"
+                    onClick={() => setSelfTestName(primaryInput.name || "")}
+                    className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    還原為本名（{primaryInput.name}）
+                  </button>
+                )}
+              </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
               <label className="sm:col-span-6 space-y-1">
@@ -547,6 +628,17 @@ export function NamingStudioPage({
           </div>
         </div>
       </section>
+
+      {/* Dice Random Naming Engine & Classical Poetry Lexicon */}
+      <NameDiceRollerCard
+        surname={activeSurname}
+        xiYong={activeXiYong}
+        jiShen={activeJiShen}
+        zodiac={activeZodiac}
+        defaultGender={mode === "baby" ? babyGender : "unisex"}
+        onApplyName={handleApplyDiceName}
+        onSaveSuggestion={handleSaveDiceSuggestion}
+      />
 
       {/* Real-Time Comprehensive Nameology Diagnosis */}
       <section className="antique-frame archival-corner-frame rounded-xl p-4 sm:p-5 space-y-4">
@@ -909,6 +1001,7 @@ export function NamingStudioPage({
         name={mode === "baby" ? `${babySurname}${babyGiven}` : selfTestName}
         xiYong={activeXiYong}
         zodiac={activeZodiac}
+        onPickChar={handlePickChar}
       />
     </div>
   );

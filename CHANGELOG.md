@@ -2,6 +2,19 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.79] — 2026-12-16 — 姓名資料庫全面擴充（1,855 康熙正字 × 160 分類吉字 × 54 詩詞名典）與命名工坊「命理骰子隨機取名機」
+
+- **康熙姓名學與聲調字庫全面擴充（`kangxiAnd81DB.ts`、`nameologyDeepDB.ts`、`namePhoneticsEngine.ts`）**：
+  - `KANGXI_CHAR_DB` 增補 85 個高頻現代取名與古典詩詞雅字（總計 **1,855 個康熙實查正字**，零重複鍵、零簡繁誤劫持）；`TONE_MAP` 同步擴充至 **801 字** 實查四聲平仄。
+  - `VERIFIED_ELEMENT_SAMPLES` 喜用補運快選字自每行 8 字倍增至 **16 字**；`CURATED_XIYONG_CHARS` 音律推薦字庫擴充至每行 14 字（單次展示 8 字，且在命名工坊中可直接點選代入測試名）。
+- **新增古今詩詞命名大典純資料層（`src/lib/data/namingLexiconDB.ts`，總模組 59 個）**：
+  - 收錄 **160 個五行 × 風格 × 性別分類精選取名吉字**（涵蓋「詩詞古風」、「溫潤雅緻」、「大器格局」、「現代簡約」四大風格，100% 與 `KANGXI_CHAR_DB` 五行實查對齊）與 **54 組《詩經》《楚辭》《唐詩》《宋詞》《周易》《論語》經典雙字名典**（附原文出處與白話釋義）。
+- **新增命理骰子隨機取名引擎與互動元件（`src/lib/engines/nameDiceEngine.ts`、`src/components/panels/naming/NameDiceRollerCard.tsx`）**：
+  - 鎖定姓氏（含複姓）、八字喜用神與生肖避忌字根，支援「吉運加權擲骰」與「詩詞典故驚喜」雙策略、單字／雙字與男用／女用／不限篩選，一鍵擲出 6 組經五格 81 數理、125 三才與平仄聲調即時實算的候選吉名（零 Emoji、採純 SVG 骰面設計），並支援「套用剖析」與「收評比榜」及展開瀏覽 54 組詩詞名典。
+  - 同步於 `NamingStudioPage.tsx`（新生兒與成人改名輸入列新增「手氣擲骰換名」快捷鈕）與 `BaziNameologyTab.tsx`（動態顯示 1,855 正字與喜用詩詞參考名錄）深度整合。
+- **自動化測試與內部文件同步（`01-classic-engines.mjs`、`kbManifest.generated.ts`、`ARCHITECTURE.md`、`docs/`）**：
+  - 新增 Test #83 驗證 `KANGXI_CHAR_DB`、`NAMING_CHAR_LEXICON`、`CLASSICAL_NAME_PAIR_DB` 五行一致性及 `rollDiceNameBatch` 決定性隨機擲骰與生肖過濾；同步全線內部文件至 `v9.79`（64 引擎 / 59 資料庫 1.94 MB・29,258 行 / 90 項測試）。
+
 ## [v9.78] — 2026-12-16 — 全站 12 份核心指南與原典庫反套版重寫（41 處）、全域字體視覺平衡與 CI 反模板守衛
 - **全面清除 41 處「不是／並非……而是……」重複模板句型，提升內容多樣化與閱讀質感**：
   - 逐條改寫全站 12 份核心檔案——`plainGuides.ts`（14 處，涵蓋全站各專館新手導覽與避坑提醒）、`glossary.ts`（5 處）、`tarot78DB.ts`（5 處）、`iching64ExtendedCanonDB.ts`（4 處）、`kabbalahTreeDB.ts`（3 處）、`kabbalahPlainGuideDB.ts`（2 處）、`tarotVisualJungDB.ts`（2 處）、`runesElderFutharkDB.ts`（2 處）、`ziweiSynthesisDB.ts`、`ziweiStarsDB.ts`、`tarotPictorialInteractionDB.ts` 與 `tarotDeepSystemsDB.ts`——改以多元、凝練、具象的直接句構呈現。
