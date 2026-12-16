@@ -3,6 +3,7 @@
 import { computeMovingLineTransformation } from "@/lib/data/iching64Hexagrams";
 import { ZhuXiMovingFocusCard } from "@/components/panels/iching/ZhuXiMovingFocusCard";
 import { LiuYaoYingQiCard } from "@/components/panels/iching/LiuYaoYingQiCard";
+import { BronzeCoinCastRitual } from "@/components/panels/iching/BronzeCoinCastRitual";
 
 import { readUrlSubTab, syncUrlSubTab } from "@/lib/urlSync";
 
@@ -465,10 +466,20 @@ export function LiuYaoPanel({
               className="w-full py-2.5 px-4 rounded-lg btn-imperial font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Dices className="w-4 h-4" />}
-              立即起卦排盤
+              {method === "coins" ? "快速隨機起卦" : "立即起卦排盤"}
             </button>
           </div>
         </div>
+
+        {/* Interactive 3-Bronze-Coin Casting Ritual when in Coins mode */}
+        {method === "coins" && (
+          <BronzeCoinCastRitual
+            loading={loading}
+            onCompleteCast={(coinSums) => {
+              void castHexagram("coins", coinSums);
+            }}
+          />
+        )}
       </SongFolioHero>
 
       {/* Hexagram Display */}

@@ -3,6 +3,7 @@
 import React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { BrandEmblem } from "@/components/common/BrandEmblem";
+import { TactileFolioCard } from "@/components/common/TactileFolioCard";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import {
   extractMingPalaceLabel,
@@ -240,6 +241,7 @@ export function OnboardingArtCards({
   const keywords = analysis.personalProfile.coreKeywords.slice(0, 4);
 
   return (
+    <TactileFolioCard maxTilt={3.2}>
     <AnimatePresence mode="wait" initial={false}>
       <motion.article
         key={variant}
@@ -528,5 +530,6 @@ export function OnboardingArtCards({
         </div>
       </motion.article>
     </AnimatePresence>
+    </TactileFolioCard>
   );
 }

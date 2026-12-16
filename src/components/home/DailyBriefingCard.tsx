@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -8,6 +8,7 @@ import {
   BellRing,
   Calendar,
   ChevronRight,
+  Check,
   Compass,
   Sparkles,
 } from "lucide-react";
@@ -40,6 +41,56 @@ export function DailyBriefingCard({
 }: DailyBriefingCardProps) {
   const prefersReduced = useReducedMotion();
   const [activeTab, setActiveTab] = useState<"horoscope" | "almanac">("horoscope");
+  const [sealedToday, setSealedToday] = useState(false);
+  const [holdingSeal, setHoldingSeal] = useState(false);
+  const [justStamped, setJustStamped] = useState(false);
+  const holdTimerRef = useRef<number | null>(null);
+
+  const sealStorageKey = `genshu_daily_attune_${briefing.dateKey}`;
+
+  useEffect(() => {
+    try {
+      setSealedToday(window.localStorage.getItem(sealStorageKey) === "1");
+    } catch {
+      setSealedToday(false);
+    }
+    return () => {
+      if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current);
+    };
+  }, [sealStorageKey]);
+
+  const completeAttuneSeal = () => {
+    setHoldingSeal(false);
+    setSealedToday(true);
+    setJustStamped(true);
+    try {
+      window.localStorage.setItem(sealStorageKey, "1");
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        navigator.vibrate([18, 28, 22]);
+      }
+    } catch {
+      // ignore storage/vibrate errors
+    }
+    window.setTimeout(() => setJustStamped(false), 1100);
+  };
+
+  const handleHoldStart = () => {
+    if (sealedToday) return;
+    setHoldingSeal(true);
+    if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current);
+    holdTimerRef.current = window.setTimeout(
+      completeAttuneSeal,
+      prefersReduced ? 80 : 620
+    );
+  };
+
+  const handleHoldCancel = () => {
+    if (holdTimerRef.current) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
+    setHoldingSeal(false);
+  };
 
   // Circular score gauge geometry (radius 25, circumference ~157.08)
   const radius = 25;
@@ -180,7 +231,7 @@ export function DailyBriefingCard({
                       stroke="var(--border-subtle)"
                       strokeWidth="4"
                     />
-                    <circle
+                    <motion.circle
                       cx="30"
                       cy="30"
                       r={radius}
@@ -189,7 +240,9 @@ export function DailyBriefingCard({
                       strokeWidth="4"
                       strokeLinecap="round"
                       strokeDasharray={circumference}
-                      strokeDashoffset={dashOffset}
+                      initial={prefersReduced ? false : { strokeDashoffset: circumference }}
+                      animate={{ strokeDashoffset: dashOffset }}
+                      transition={{ duration: 0.65, ease: SONG_EASE }}
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
@@ -234,19 +287,77 @@ export function DailyBriefingCard({
                       </span>
                     </div>
                     <div className="h-1.5 rounded-full bg-[var(--bg-track)] overflow-hidden">
-                      <div
-                        className="h-full rounded-full transition-all duration-300"
-                        style={{ width: `${dim.value}%`, backgroundColor: dim.color }}
+                      <motion.div
+                        className="h-full rounded-full"
+                        initial={prefersReduced ? false : { width: "0%" }}
+                        animate={{ width: `${dim.value}%` }}
+                        transition={{ duration: 0.55, ease: SONG_EASE }}
+                        style={{ backgroundColor: dim.color }}
                       />
                     </div>
                   </div>
                 ))}
               </div>
 
-              {/* Practical Advice Line */}
-              <div className="text-[11.5px] text-[var(--text-secondary)] bg-[var(--bg-card)]/75 rounded-lg px-3 py-2 border border-[var(--border-subtle)] leading-relaxed">
-                <span className="font-serif-editorial font-bold tone-brand mr-1.5">今日指引：</span>
-                {briefing.advice}
+              {/* Practical Advice Line + Tactile Press-and-Hold Daily Seal Attunement */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[var(--bg-card)]/75 rounded-lg px-3 py-2.5 border border-[var(--border-subtle)]">
+                <div className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed flex-1">
+                  <span className="font-serif-editorial font-bold tone-brand mr-1.5">今日指引：</span>
+                  {briefing.advice}
+                </div>
+
+                <div className="relative shrink-0 self-end sm:self-center">
+                  {justStamped && !prefersReduced && (
+                    <motion.span
+                      aria-hidden="true"
+                      initial={{ scale: 0.85, opacity: 0.8 }}
+                      animate={{ scale: 1.55, opacity: 0 }}
+                      transition={{ duration: 0.75, ease: SONG_EASE }}
+                      className="pointer-events-none absolute inset-0 rounded-xl border border-[var(--accent-cinnabar)]"
+                    />
+                  )}
+                  <button
+                    type="button"
+                    onPointerDown={handleHoldStart}
+                    onPointerUp={handleHoldCancel}
+                    onPointerLeave={handleHoldCancel}
+                    onPointerCancel={handleHoldCancel}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        completeAttuneSeal();
+                      }
+                    }}
+                    aria-pressed={sealedToday}
+                    className={`relative overflow-hidden select-none touch-none px-3 py-1.5 rounded-xl border text-[11px] font-serif-editorial font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                      sealedToday
+                        ? "pill-cinnabar border-[var(--accent-cinnabar)]/55"
+                        : "surface-elevated border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-[var(--text-main)]"
+                    }`}
+                  >
+                    {/* Press-and-Hold Celadon Fill Progress */}
+                    {holdingSeal && !sealedToday && (
+                      <motion.span
+                        aria-hidden="true"
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: 0.62, ease: "linear" }}
+                        style={{ transformOrigin: "left center" }}
+                        className="absolute inset-0 bg-[var(--accent-brand)]/20 pointer-events-none"
+                      />
+                    )}
+                    <span className="relative z-10 inline-flex items-center gap-1">
+                      {sealedToday ? (
+                        <>
+                          <Check className="w-3 h-3" />
+                          <span>今日已定心</span>
+                        </>
+                      ) : (
+                        <span>{holdingSeal ? "蓄能落印中…" : "長按定心落印"}</span>
+                      )}
+                    </span>
+                  </button>
+                </div>
               </div>
             </div>
 

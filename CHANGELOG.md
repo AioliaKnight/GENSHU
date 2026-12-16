@@ -2,6 +2,13 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.57] - 2026-12-17
+
+### Added — Immersive Tactile Rituals & Sensory Micro-Interactions
+- **Interactive 3-Bronze-Coin Hexagram Casting Ritual (`src/components/panels/iching/BronzeCoinCastRitual.tsx`, `LiuYaoPanel.tsx`)**: Added pure-SVG square-holed antique Kaiyuan Tongbao bronze coins (`開元通寶`) with Yin/Yang faces, realistic staggered 3D tumble physics, optional mobile haptic feedback, and a live bottom-to-top ink hexagram canvas (`初爻 → 上爻`) supporting both 6-tap manual tossing (`親手逐爻搖卦`) and choreographed auto-casting (`靜心六次連搖`).
+- **Tactile Xuan-Paper Folio Tilt & Mineral-Glaze Sheen (`src/components/common/TactileFolioCard.tsx`, `OnboardingArtCards.tsx`)**: Wrapped collectible onboarding monograph cards with a restrained pointer-reactive perspective tilt (`±3.2°`) and soft tea-gold/celadon raking light sheen on desktop hover (respecting `prefers-reduced-motion` and touch devices).
+- **Daily Press-and-Hold Cinnabar Seal Attunement & Animated Gauges (`DailyBriefingCard.tsx`)**: Added an interactive 0.62s press-and-hold `長按定心落印` daily mindfulness seal with celadon charge fill, haptic pulse, cinnabar ripple, and per-day persistence, alongside smoothly sweeping circular score arcs and spring-animated dimension bars across all 12 Zodiac signs.
+
 ## [v11.56] - 2026-12-17
 
 ### Changed — Streamlined Single-Path Newcomer Journey & Returning-User Home Deduplication
