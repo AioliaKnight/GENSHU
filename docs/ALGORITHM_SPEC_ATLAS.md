@@ -152,18 +152,9 @@ BirthInput (raw)
    - 在 9 中心 × 36 通道無向圖中執行 BFS 連通分量分析（`getCenterComponentMap`），精確切分能量島嶼（`islands`）。
    - **三階層橋接判定**：Tier 1（單閘門直連橋接，並合併整合迴路樞紐閘門 `10/20/34/57` 的次要通道至 `extraChannels` 避免漏算）→ Tier 2（相鄰島嶼雙端皆空通道 `direct_channel_bridge`）→ Tier 3（遠距分定義 `wide_split`，BFS 求解跨越未定義中轉中心的最短路徑與已握有的指向懸掛閘門）。
    - 嚴格區分 `splitMode`（`none | single | simple_bridge | direct_channel_bridge | wide_split`），確保遠距二分人不會被誤判為無定義反映者。
-2. **人類圖雙人合盤連線引擎（`humanDesignCompositeDB.ts`，第 66 座典籍庫）**：
+2. **人類圖雙人合盤連線引擎（`humanDesignCompositeDB.ts`）**：
    - 參照 `jdempcy/hdkit`、`AnthonyDavidAdams/bodygraph-api`、`timvink/mcp-gethumandesign` 與 Ra Uru Hu《人類圖全書》，對雙人 36 通道聯集嚴格分類 **電磁（Electromagnetic）／夥伴（Companionship）／主導（Dominance）／妥協（Compromise）** 四類通道，並判定 **9-0 至 5-4** 五大合盤定義模式。
 3. **紫微流月多流曜併列與空宮借星精準化（`ziweiHoroscopeEngine.ts`）**：
    - 完整保留同宮多顆年度流曜並自動檢出《紫微斗數全書》「流祿會流馬（祿馬交馳）」格局；空宮流月明確標示所借對宮與主星並附上五虎遁月干四化原典出處。
 4. **印度吠陀 D10 十分盤與 11 半月日 Karana（`vedicPanchangDB.ts`）**：
    - 參照 `northtara/jyotishganit` 與 `VedAstro/VedAstro`，依《Brihat Parashara Hora Shastra（BPHS）》實作 `computeDasamsaSignIndex`（陽宮起本宮、陰宮起第九宮，每 3° 一分）與 `computeVedicKarana`（60 半月日週期映射 7 可動＋4 固定半月日）。
-
-### 2.15 本機 AI 面相視覺與拍照管線 v3.0（`faceAiVisionEngine.ts`, `physiognomyEngine.ts`）
-- **雙層本機架構（100% 零上傳）**：
-  - **Layer A**：進入 `/face` 靜默預載 MediaPipe 478 點 `FaceLandmarker`（GPU → CPU 自動降級），採集 52 維 ARKit 微表情權重；偵測為 0 人臉時觸發防幻覺重拍攔截，不以備援演算法硬猜。
-  - **Layer B**：僅於離線／CDN 阻擋時啟用 YCbCr 膚色分割＋水平投影＋CIELAB 光譜備援。
-- **幾何精準校正**：
-  - **眼軸滾轉補償（`rotatePoint2D`）**：以左右眼外眥（`idx 33 / 263`）求取頭傾角並對所有關鍵點執行逆向旋轉，消除歪頭對三停、五官與對稱度之誤差。
-  - **正中線 CIELAB 髮際線校正（`detectForeheadHairlineY`）**：由額頂 `idx 10` 向上掃描額膚與髮際色差（ΔE / 亮度落差）修正上停高度。
-  - **拍攝品質三維診斷（`evaluateCaptureQuality`）**：量化正面姿態、光線明度（`skinL`）與臉部畫面佔比，並鎖定前端 SVG 疊層於照片真實長寬比容器內達成 1:1 像素對齊。

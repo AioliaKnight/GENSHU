@@ -120,4 +120,4 @@
    - 透過 `pickDistinctBySeed` 與順序索引輪轉（`idx % N`），確保同頁多張卡片（四幕敘事、雙人合盤三視角、人類圖橋接閘門、64 基因天命活化序列、八字十年大運、紫微十二流月）**鄰近卡片不撞句**，並全面禁絕「不是／並非／不在於……而是……」的機械對比句式。
 3. **白話敘事 × 典籍緣故雙軌並陳（v11.31–v11.35）**：
    - 在保持白話易讀的同時，每張核心分析卡皆附上可查證的原典依據：《滴天髓》《窮通寶鑑》《三命通會》《淵海子平》《子平真詮》《紫微斗數全書》《周易》卦辭與大象傳、《托勒密四書 Tetrabiblos》、《Rave I'Ching》、《人類圖全書》、《Gene Keys》與《Brihat Parashara Hora Shastra（BPHS）》。
-   - 典籍資料庫擴充至 **66 座**（新增第 66 座 `src/lib/data/humanDesignCompositeDB.ts`），即時統計以 `src/lib/data/kbManifest.generated.ts` 為單一權威來源。
+   - 典籍資料庫即時統計以 `src/lib/data/kbManifest.generated.ts` 為單一權威來源（目前為 65 座，包含 `src/lib/data/humanDesignCompositeDB.ts`）。

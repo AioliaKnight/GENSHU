@@ -2,6 +2,13 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.38] - 2026-12-17
+### Removed & Improved (Sunset Face Reading `/face` & CIS v6.2 Brand Identity / Studio UI/UX Refinement)
+- **移除面相相關全部模組與原典庫**：刪除 `FaceReadingStudioPage.tsx`、`faceAiVisionEngine.ts`、`physiognomyEngine.ts` 與 `physiognomyCanonDB.ts`，並自 `TabKey`、`seoRoutes.ts`、`plainGuides.ts`、`RelatedModulesStrip.tsx`、`StudioAppClient.tsx`、`MobileBottomNav.tsx`、`ArchivalBreadcrumb.tsx`、`LandingPageClient.tsx`、`manifest.ts` 與 `/llms.txt` 完整移除 `/face` 路由、導覽項目、FAQ 與捷徑。
+- **收緊 CSP 與同步知識庫清單**：移除 `next.config.ts` 中僅供 MediaPipe 用的 `'wasm-unsafe-eval'`、`cdn.jsdelivr.net` 與 `storage.googleapis.com` 白名單；重建 `kbManifest.generated.ts`（65 座典籍庫 / 2,306.8 KB / 34,897 行），全站收斂為精準 6 層 × 20 卷專館（21 條 SSG 路由：`1` 首頁 ＋ `20` 專館），並同步更新測試守衛與內部文件。
+- **同窯異色品牌標誌與單一色票同步（`BrandEmblem.tsx`, `[module]/opengraph-image.tsx`, `genshu-lockup-yang.svg`, `LandingPageClient.tsx`）**：為 `BrandEmblem` 新增 `kiln` 屬性實作 `flagship / tarot / bazi / ziwei` 四款宋代名窯純平面幾何印記並應用於首頁三大熱門入口；將 20 個專館 OG 分享卡全面改為引用 `GENSHU_PALETTE` 與對應宋窯釉色、補上 `GENSHU · 玄樞` 茶金中點鎖定；同步修正 `genshu-lockup-yang.svg` 茶金中點至 WCAG AA `#82602d` 並加入 Test #48 自動化守衛。
+- **工作台與行動端 UI/UX 精雕（`StudioHeader.tsx`, `TaijiThemeToggle.tsx`, `StudioAppClient.tsx`, `ArchivalBreadcrumb.tsx`, `globals.css`）**：統一頂欄所有按鈕為 `rounded-xl` 與 `TaijiThemeToggle` 淡朱樞點呼應；將側欄選中指示動效由彈簧改為官方宋版減速曲線 `[0.22, 1, 0.36, 1]`、整合頂部雙分隔線並補齊 20 卷白話懸停提示；啟用桌機麵包屑「上一卷／01/20／下一卷」卷目翻頁器；將行動端檔案列按鈕提升至 `40px` 觸控標準、移除 `.mobile-dock-glass` 殘留投影與重複媒體查詢，並修正頁尾「會員方案」由警示朱紅改為天青品牌主色。
+
 ## [v11.37] - 2026-12-17
 ### Fixed & Improved (AI Face Reading v3.0: Live Camera Viewfinder, Pixel-Aligned Overlay, Roll Compensation & CIELAB Hairline Calibration)
 - **本機 AI 視覺引擎升級至 v3.0（`faceAiVisionEngine.ts`, `physiognomyEngine.ts`）**：整合 GitHub 開源專案 `molpass/mcp-gwansang`、`darktaoist/aura`、`sumitsahoo/mediapipe-pose-estimation` 與 `SykkoAtHome/ComfyUI_FaceProcessor` 實戰經驗：

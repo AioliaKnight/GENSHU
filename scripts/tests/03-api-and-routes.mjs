@@ -40,7 +40,7 @@ export async function run(ctx) {
       "overview", "cross", "personal",
       "bazi", "ziwei", "iching",
       "natal", "humandesign", "kabbalah",
-      "tarot", "runes", "liuyao", "kline", "timing", "compat", "tools", "crystal", "bindrune", "naming", "face",
+      "tarot", "runes", "liuyao", "kline", "timing", "compat", "tools", "crystal", "bindrune", "naming",
     ];
     for (const k of expectedKeys) {
       assert.ok(navSrc.includes(`key: "${k}"`), `Navigation hierarchy must include module key: ${k}`);
@@ -61,7 +61,7 @@ export async function run(ctx) {
     assert.equal(
       allDockKeys.length,
       expectedKeys.length,
-      "Mobile dock slots must partition all 20 canonical non-hyphen pages with zero gaps"
+      "Mobile dock slots must partition all 19 canonical non-hyphen pages with zero gaps"
     );
   });
   await test("30. Production Readiness Audit: Error/404 Boundaries, /api/health, Valid Sitemap Deep-Links & Zero Stale PWA Copy", async () => {
@@ -328,13 +328,13 @@ export async function run(ctx) {
       buildRouteJsonLd,
     } = await import("../../src/lib/seoRoutes.ts");
 
-    // 1) All 19 studio routes registered with unique slugs, paths, titles & descriptions
-    assert.equal(STUDIO_ROUTES.length, 21, "Must register all 21 studio routes");
-    assert.equal(MODULE_SLUGS.length, 21, "Must expose all 21 static studio module slugs including /overview and /face");
+    // 1) All 20 studio routes registered with unique slugs, paths, titles & descriptions
+    assert.equal(STUDIO_ROUTES.length, 20, "Must register all 20 studio routes");
+    assert.equal(MODULE_SLUGS.length, 20, "Must expose all 20 static studio module slugs including /overview");
     const uniquePaths = new Set(STUDIO_ROUTES.map((r) => r.path));
     const uniqueTitles = new Set(STUDIO_ROUTES.map((r) => r.title));
-    assert.equal(uniquePaths.size, 21, "Every route must have a unique canonical path");
-    assert.equal(uniqueTitles.size, 21, "Every route must have a unique SEO title");
+    assert.equal(uniquePaths.size, 20, "Every route must have a unique canonical path");
+    assert.equal(uniqueTitles.size, 20, "Every route must have a unique SEO title");
     for (const r of STUDIO_ROUTES) {
       assert.ok(r.description.length >= 45 && r.description.length <= 165, `Route ${r.path} meta description length out of SEO range`);
       assert.ok(r.keywords.length >= 4, `Route ${r.path} must include >= 4 focused keywords`);
@@ -343,8 +343,6 @@ export async function run(ctx) {
     // 2) Path resolution supports canonical paths & legacy ?tab= links
     assert.equal(getPathForTab("overview"), "/overview");
     assert.equal(getPathForTab("bazi"), "/bazi");
-    assert.equal(getPathForTab("face"), "/face");
-    assert.equal(getStudioRouteBySlug("face")?.tab, "face");
     assert.equal(getStudioRouteBySlug("ziwei")?.tab, "ziwei");
     assert.equal(getStudioRouteBySlug("nonexistent"), null);
     assert.equal(resolveTabFromLocation("/bazi"), "bazi");

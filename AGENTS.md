@@ -20,7 +20,7 @@ Read this contract together with [`.agent/CATALOG.md`](./.agent/CATALOG.md) (Ant
 
 ## 2. Product Direction & Commercialization Invariants
 1. **Pure Deterministic Core — No New LLM / AI Chat Wrappers**:
-   - The product strategy explicitly **sunsets 「天機問事」 and external LLM API integration (`OPENAI_API_KEY`)** in favor of 100% deterministic astronomical calculations, 66 classical & narrative canon DBs (live stats in `src/lib/data/kbManifest.generated.ts`), and future human mentor handoffs.
+   - The product strategy explicitly **sunsets 「天機問事」 and external LLM API integration (`OPENAI_API_KEY`)** in favor of 100% deterministic astronomical calculations, 65 classical & narrative canon DBs (live stats in `src/lib/data/kbManifest.generated.ts`), and future human mentor handoffs.
    - Do **not** introduce new LLM/chatbot dependencies or unverified generative copy into core reading flows.
 2. **Three-TA & Six-Scenario Product Fit**:
    - Every UI change must serve at least one of the 3 official TAs defined in `src/lib/brand.ts` & `BRAND_CIS.md`:

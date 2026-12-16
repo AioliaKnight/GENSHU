@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BrandLockup, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import { BrandEmblem, BrandLockup, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import {
   QuickBirthChartBar,
   type QuickBirthPreviewSnapshot,
@@ -97,7 +97,7 @@ const THREE_STEP_RITUAL = [
     step: "03",
     en: "按需深讀",
     title: "有興趣再深入 20 項專題與白話百科",
-    desc: `想看八字、紫微、星盤、人類圖、塔羅或 AI 面相，隨時切換；看不懂的術語按 ⌘K 就能秒查 ${KB_MANIFEST.dbFileCount} 本白話百科。`,
+    desc: `想看八字、紫微、星盤、人類圖或塔羅，隨時切換；看不懂的術語按 ⌘K 就能秒查 ${KB_MANIFEST.dbFileCount} 本白話百科。`,
   },
 ] as const;
 
@@ -131,6 +131,7 @@ const PHILOSOPHY_EXTENSIONS = [
 const FLAGSHIP_TRIO = [
   {
     code: "APP 01",
+    kiln: "tarot" as const,
     brand: SUB_BRAND_KILN_PALETTE.tarot.lockupName,
     kilnName: SUB_BRAND_KILN_PALETTE.tarot.kilnName,
     swatchHex: SUB_BRAND_KILN_PALETTE.tarot.tileHex,
@@ -143,6 +144,7 @@ const FLAGSHIP_TRIO = [
   },
   {
     code: "APP 02",
+    kiln: "bazi" as const,
     brand: SUB_BRAND_KILN_PALETTE.bazi.lockupName,
     kilnName: SUB_BRAND_KILN_PALETTE.bazi.kilnName,
     swatchHex: SUB_BRAND_KILN_PALETTE.bazi.tileHex,
@@ -155,6 +157,7 @@ const FLAGSHIP_TRIO = [
   },
   {
     code: "APP 03",
+    kiln: "ziwei" as const,
     brand: SUB_BRAND_KILN_PALETTE.ziwei.lockupName,
     kilnName: SUB_BRAND_KILN_PALETTE.ziwei.kilnName,
     swatchHex: SUB_BRAND_KILN_PALETTE.ziwei.tileHex,
@@ -183,10 +186,6 @@ const LANDING_FAQS = [
   {
     q: "輸入的生日與姓名會被上傳或用來投放廣告嗎？",
     a: "完全不會。你可以免註冊直接使用，生日資料與收藏的親友命盤都只存在你自己的手機或電腦瀏覽器裡，絕不販售、不追蹤。",
-  },
-  {
-    q: "「AI 面相」會把我的照片上傳到雲端嗎？",
-    a: "完全不會。所有臉部比例量測與氣色分析都在你的手機或電腦本機即時完成，照片不會傳到任何伺服器，也不會被存檔，離開或重新整理頁面後就會自動清除。",
   },
   {
     q: "手機可以像一般 App 一樣加到桌面使用嗎？",
@@ -305,9 +304,9 @@ export function LandingPageClient() {
                   key={navItem.id}
                   href={`#${navItem.id}`}
                   aria-current={isActive ? "location" : undefined}
-                  className={`transition-colors ${
+                  className={`relative py-1 transition-colors ${
                     isActive
-                      ? "tone-brand font-semibold"
+                      ? "tone-brand font-semibold after:content-[''] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:rounded-full after:bg-[var(--accent-brand)]"
                       : "hover:text-[var(--text-main)]"
                   }`}
                 >
@@ -393,7 +392,7 @@ export function LandingPageClient() {
                         idx > 0 ? "sm:border-l sm:border-[var(--border-subtle)]/80 sm:pl-4" : ""
                       }`}
                     >
-                      <div className="font-mono text-2xl sm:text-[26px] font-bold tracking-tight text-[var(--text-main)] leading-none">
+                      <div className="font-mono tabular-nums text-2xl sm:text-[26px] font-bold tracking-tight text-[var(--text-main)] leading-none">
                         {m.value}
                         <span className="text-xs font-medium tone-gold ml-0.5">{m.unit}</span>
                       </div>
@@ -1012,25 +1011,32 @@ export function LandingPageClient() {
             </p>
           </div>
 
-          {/* Flagship Trio */}
+          {/* Flagship Trio — Song Five-Kiln Same-Kiln Distinct-Glaze Family */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {FLAGSHIP_TRIO.map((item) => (
               <Link
                 key={item.brand}
                 href={item.href}
-                className="group surface-card rounded-2xl p-6 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex flex-col justify-between gap-4"
+                className="group surface-card rounded-2xl p-6 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex flex-col justify-between gap-5"
               >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2 font-display-latin text-[11px] tracking-[0.16em] font-bold text-[var(--text-main)]">
-                      <span
-                        className="w-2.5 h-2.5 rounded-sm shrink-0 border border-black/10"
-                        style={{ backgroundColor: item.swatchHex }}
-                        aria-hidden="true"
+                <div className="space-y-3">
+                  <div className="flex items-start justify-between gap-2.5">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <BrandEmblem
+                        size={38}
+                        kiln={item.kiln}
+                        className="rounded-xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                       />
-                      <span>{item.brand}</span>
-                    </span>
-                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${item.pillClass}`}>
+                      <div className="min-w-0">
+                        <div className="font-display-latin text-[11.5px] tracking-[0.16em] font-bold text-[var(--text-main)] truncate">
+                          {item.brand}
+                        </div>
+                        <div className="text-[10.5px] font-serif-editorial text-[var(--text-muted)] tracking-[0.08em] mt-0.5">
+                          {item.kilnName}
+                        </div>
+                      </div>
+                    </div>
+                    <span className={`text-[10px] px-2 py-0.5 rounded-md font-semibold shrink-0 ${item.pillClass}`}>
                       {item.tag}
                     </span>
                   </div>
@@ -1041,7 +1047,7 @@ export function LandingPageClient() {
                     {item.desc}
                   </p>
                 </div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold tone-brand">
+                <div className="pt-3 border-t border-[var(--border-subtle)]/70 flex items-center justify-between text-xs font-semibold tone-brand">
                   <span>立即體驗</span>
                   <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
@@ -1061,13 +1067,13 @@ export function LandingPageClient() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveLayerIdx(idx)}
-                    className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer touch-manipulation btn-tactile ${
                       active
                         ? "btn-imperial"
                         : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
                     }`}
                   >
-                    {grp.code} · {grp.group}
+                    <span className="font-display-latin tabular-nums mr-1">{grp.code}</span>· {grp.group}
                   </button>
                 );
               })}
@@ -1318,9 +1324,6 @@ export function LandingPageClient() {
             </Link>
             <Link href="/tarot" className="hover:text-[var(--text-main)]">
               偉特塔羅
-            </Link>
-            <Link href="/face" className="hover:text-[var(--text-main)]">
-              AI 面相
             </Link>
           </div>
         </div>

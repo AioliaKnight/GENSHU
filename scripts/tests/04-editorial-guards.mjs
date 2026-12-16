@@ -363,11 +363,32 @@ export async function run(ctx) {
       assert.ok(fs.existsSync(path.join(process.cwd(), rel)), `Missing CIS v6.2 brand asset: ${rel}`);
     }
 
-    // Verify OG images use the authentic Enso-Taiji SVG path rather than legacy single-char box
+    // Verify OG images use the authentic Enso-Taiji SVG path & single-source Song kiln palette
     const rootOg = fs.readFileSync(path.join(process.cwd(), "src/app/opengraph-image.tsx"), "utf8");
     const modOg = fs.readFileSync(path.join(process.cwd(), "src/app/[module]/opengraph-image.tsx"), "utf8");
     assert.ok(rootOg.includes("M 35.69 14.90"), "Root OG image must render official Enso-Taiji Pivot Mark SVG");
-    assert.ok(modOg.includes("M 35.69 14.90") && modOg.includes("generateStaticParams"), "Module OG image must statically prerender Enso-Taiji cards");
+    assert.ok(
+      modOg.includes("M 35.69 14.90") &&
+        modOg.includes("generateStaticParams") &&
+        modOg.includes("SUB_BRAND_KILN_PALETTE") &&
+        modOg.includes("GENSHU_PALETTE.yang.gold"),
+      "Module OG image must statically prerender Enso-Taiji cards using single-source Song kiln palette"
+    );
+
+    // Verify BrandEmblem Same-Kiln Distinct-Glaze matrix & WCAG AA calibrated lockup SVG
+    const emblemSrc = fs.readFileSync(path.join(process.cwd(), "src/components/common/BrandEmblem.tsx"), "utf8");
+    assert.ok(
+      emblemSrc.includes("SUB_BRAND_KILN_PALETTE") &&
+        emblemSrc.includes('kiln === "tarot"') &&
+        emblemSrc.includes('kiln === "bazi"') &&
+        emblemSrc.includes('kiln === "ziwei"'),
+      "BrandEmblem must support Same-Kiln Distinct-Glaze sub-brand emblems (tarot/bazi/ziwei)"
+    );
+    const lockupYangSvg = fs.readFileSync(path.join(process.cwd(), "public/brand/genshu-lockup-yang.svg"), "utf8");
+    assert.ok(
+      lockupYangSvg.includes("#82602d") && !lockupYangSvg.includes("#94723d"),
+      "genshu-lockup-yang.svg must use WCAG 2.2 AA calibrated Tea-Gold (#82602d)"
+    );
 
     // Verify layout registers /favicon.svg
     const layoutSrc = fs.readFileSync(path.join(process.cwd(), "src/app/layout.tsx"), "utf8");
@@ -649,7 +670,7 @@ export async function run(ctx) {
         assert.equal(uiSrc.includes(bad), false, `${uiFile} must not render meaningless developer code or stale copy: ${bad}`);
       }
     }
-    assert.ok(nextCfgSrc.includes("Content-Security-Policy") && nextCfgSrc.includes("'wasm-unsafe-eval'") && nextCfgSrc.includes("frame-ancestors 'none'"), "next.config.ts must enforce CSP with MediaPipe wasm-unsafe-eval and frame-ancestors 'none'");
+    assert.ok(nextCfgSrc.includes("Content-Security-Policy") && nextCfgSrc.includes("frame-ancestors 'none'") && nextCfgSrc.includes("object-src 'none'"), "next.config.ts must enforce CSP with frame-ancestors 'none' and object-src 'none'");
     const mcpSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/mcp/manifest.ts"), "utf8");
     assert.ok(
       mcpSrc.includes("readOnlyHint: true") && mcpSrc.includes("idempotentHint: true") && mcpSrc.includes("openWorldHint: false"),

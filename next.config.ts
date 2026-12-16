@@ -4,17 +4,16 @@ const isProd = process.env.NODE_ENV === "production";
 
 /**
  * Production Content-Security-Policy (CSP)
- * - Allows MediaPipe 478-pt 3D FaceLandmarker WASM (`'wasm-unsafe-eval'`, jsDelivr & Google Cloud Storage)
  * - Allows Google Fonts (Noto Serif TC, Cinzel) and local canvas/objectURL rendering (`blob:`, `data:`)
  * - Blocks clickjacking (`frame-ancestors 'none'`), Flash/plugins (`object-src 'none'`), and base-tag hijacking
  */
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isProd ? "" : " 'unsafe-eval'"} https://cdn.jsdelivr.net`,
+  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com https://fonts.googleapis.com https://fonts.gstatic.com",
+  "connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com",
   "worker-src 'self' blob:",
   "frame-ancestors 'none'",
   "base-uri 'self'",

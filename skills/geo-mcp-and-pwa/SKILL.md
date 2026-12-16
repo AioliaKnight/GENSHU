@@ -15,5 +15,5 @@ description: Guidelines for maintaining GENSHU's GEO AI discovery endpoints (/ll
 
 ## 3. Offline-First PWA (`src/app/manifest.ts` & `public/sw.js`)
 - Keep `src/app/manifest.ts` colors locked to `GENSHU_PALETTE.yang.canvas` and `GENSHU_PALETTE.yang.brand`.
-- Preserve `display: "standalone"` and 4 high-frequency shortcuts (`/overview`, `/cross`, `/tarot`, `/face`).
+- Preserve `display: "standalone"` and high-frequency shortcuts (`/overview`, `/bazi`, `/ziwei`, `/tarot`, `/timing`).
 - When expanding local storage beyond `localStorage` limits (e.g. multi-year Living-Chart logs or large multi-profile archives), migrate cleanly to versioned IndexedDB (`Dexie.js`) with JSON export/import checksums.

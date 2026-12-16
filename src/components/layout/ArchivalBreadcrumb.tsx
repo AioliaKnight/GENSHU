@@ -42,7 +42,6 @@ const TABS_WITH_HERO_GUIDE = new Set<TabKey>([
   "crystal",
   "bindrune",
   "naming",
-  "face",
 ]);
 
 /**
@@ -177,7 +176,7 @@ export function ArchivalBreadcrumb({
                         {grp.items.map((i) => i.label).join(" · ")}
                       </div>
                     </div>
-                    <span className="text-[10px] font-mono text-[var(--text-muted)] shrink-0 mt-0.5">
+                    <span className="text-[10px] font-mono tabular-nums text-[var(--text-muted)] shrink-0 mt-0.5">
                       {grp.items.length} 卷
                     </span>
                   </button>
@@ -251,8 +250,8 @@ export function ArchivalBreadcrumb({
         </li>
       </ol>
 
-      {/* Right: Non-Duplicate Guide Trigger + Compact Mobile Folio Stepper */}
-      <div className="flex items-center gap-1.5 shrink-0">
+      {/* Right: Non-Duplicate Guide Trigger + Song-Edition Folio Stepper */}
+      <div className="flex items-center gap-2 shrink-0">
         {showBreadcrumbGuide && sectionGuide && (
           <InfoExplainer
             compact
@@ -267,26 +266,34 @@ export function ArchivalBreadcrumb({
           />
         )}
 
-        <div className="inline-flex md:hidden items-center gap-0.5">
+        <div className="inline-flex items-center gap-1 pl-1 border-l border-[var(--border-subtle)]/80">
           <button
             type="button"
             disabled={!prevTab}
             onClick={() => prevTab && handleSelectTab(prevTab.key)}
             aria-label={prevTab ? `上一卷：${prevTab.label}` : "已是第一卷"}
             title={prevTab ? `上一卷：${prevTab.label}` : "已是第一卷"}
-            className="w-8 h-8 rounded-md hover:bg-[var(--bg-card-elevated)] flex items-center justify-center text-[var(--text-secondary)] disabled:opacity-30 cursor-pointer touch-manipulation btn-tactile"
+            className="h-7 px-1.5 rounded-md hover:bg-[var(--bg-card-elevated)] inline-flex items-center gap-0.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-main)] disabled:opacity-30 disabled:pointer-events-none cursor-pointer touch-manipulation btn-tactile"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="w-3.5 h-3.5 shrink-0" />
+            <span className="hidden xl:inline max-w-[56px] truncate">{prevTab?.shortLabel || ""}</span>
           </button>
+          <span
+            className="text-[10.5px] font-mono tabular-nums text-[var(--text-muted)] px-1 select-none"
+            aria-label={`第 ${currentIdx + 1} 卷，共 ${DESKTOP_TABS.length} 卷`}
+          >
+            {String(currentIdx + 1).padStart(2, "0")}/{String(DESKTOP_TABS.length).padStart(2, "0")}
+          </span>
           <button
             type="button"
             disabled={!nextTab}
             onClick={() => nextTab && handleSelectTab(nextTab.key)}
             aria-label={nextTab ? `下一卷：${nextTab.label}` : "已是最後一卷"}
             title={nextTab ? `下一卷：${nextTab.label}` : "已是最後一卷"}
-            className="w-8 h-8 rounded-md hover:bg-[var(--bg-card-elevated)] flex items-center justify-center text-[var(--text-secondary)] disabled:opacity-30 cursor-pointer touch-manipulation btn-tactile"
+            className="h-7 px-1.5 rounded-md hover:bg-[var(--bg-card-elevated)] inline-flex items-center gap-0.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-main)] disabled:opacity-30 disabled:pointer-events-none cursor-pointer touch-manipulation btn-tactile"
           >
-            <ChevronRight className="w-4 h-4" />
+            <span className="hidden xl:inline max-w-[56px] truncate">{nextTab?.shortLabel || ""}</span>
+            <ChevronRight className="w-3.5 h-3.5 shrink-0" />
           </button>
         </div>
       </div>

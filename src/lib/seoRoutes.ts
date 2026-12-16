@@ -266,18 +266,6 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     priority: 0.92,
     changeFrequency: "weekly",
   },
-  {
-    tab: "face",
-    slug: "face",
-    path: "/face",
-    name: "面相觀氣工坊",
-    title: "麻衣神相十二宮・本機零上傳三停量測與《冰鑑》七相工坊",
-    description:
-      "結合 MediaPipe 478 點 3D 神經網格與 CIELAB 氣色光譜演算法，100% 本機零上傳全自動解析三停比例、五官幾何與當下神氣，並對齊本命八字喜用五行輸出白話養氣建議。",
-    keywords: ["面相學", "麻衣神相", "面相十二宮", "三停五眼", "冰鑑", "七相觀氣"],
-    priority: 0.88,
-    changeFrequency: "weekly",
-  },
 ] as const;
 
 const ROUTE_BY_TAB = new Map<TabKey, StudioRouteConfig>(

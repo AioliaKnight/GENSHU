@@ -166,7 +166,7 @@ export const BRAND_IDENTITY = {
       label: "七相",
       role: "氣色與狀態",
       tier: "修身自主",
-      genshuMapping: "AI 面相氣色・五行作息調養",
+      genshuMapping: "五行作息調養・生活狀態復盤",
       meaning: "神態與氣色反映著內在作息與情緒安定，把睡眠、健康與心情顧好就是好相。",
     },
   ] as SevenDestinyStage[],

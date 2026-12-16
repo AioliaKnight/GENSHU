@@ -160,10 +160,6 @@ const NamingStudioPage = dynamic(
   () => import("@/components/panels/NamingStudioPage").then((m) => m.NamingStudioPage),
   { loading: () => <PanelLoadingSkeleton /> }
 );
-const FaceReadingStudioPage = dynamic(
-  () => import("@/components/panels/FaceReadingStudioPage").then((m) => m.FaceReadingStudioPage),
-  { loading: () => <PanelLoadingSkeleton /> }
-);
 const CompatAndTimingPanel = dynamic(
   () => import("@/components/panels/CrossAndToolsPanel").then((m) => m.CompatAndTimingPanel),
   { loading: () => <PanelLoadingSkeleton /> }
@@ -771,7 +767,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
 
   const tierLabel = tier === "master" ? "Master" : tier === "pro" ? "Pro" : "免費版";
   const inOverviewGroup = activeTab === "overview" || activeTab === "personal" || activeTab === "cross" || activeTab === "living-chart";
-  const inUtilityGroup = activeTab === "kline" || activeTab === "timing" || activeTab === "tarot" || activeTab === "runes" || activeTab === "liuyao" || activeTab === "compat" || activeTab === "tools" || activeTab === "crystal" || activeTab === "bindrune" || activeTab === "naming" || activeTab === "face";
+  const inUtilityGroup = activeTab === "kline" || activeTab === "timing" || activeTab === "tarot" || activeTab === "runes" || activeTab === "liuyao" || activeTab === "compat" || activeTab === "tools" || activeTab === "crystal" || activeTab === "bindrune" || activeTab === "naming";
   const activeTabMeta = DESKTOP_TABS.find((t) => t.key === activeTab);
 
   return (
@@ -885,27 +881,23 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
 
               {/* Song-Edition Archival Folio Directory (Clear 6-Layer Zoning & Active Bookmark) */}
               <nav className="surface-card rounded-xl p-3 space-y-3" aria-label="典籍卷目側欄導覽">
-                <div className="pb-2.5 border-b border-[var(--border-subtle)]/75">
+                <div className="flex items-center justify-between gap-2 px-1.5 pb-2.5 border-b border-[var(--border-subtle)]">
+                  <div className="min-w-0">
+                    <div className="font-display-latin text-[10.5px] font-semibold tracking-[0.2em] uppercase tone-gold leading-none">
+                      全站卷目
+                    </div>
+                    <div className="text-[10.5px] font-serif-editorial tracking-[0.12em] text-[var(--text-muted)] mt-1 leading-none">
+                      六層二十卷
+                    </div>
+                  </div>
                   <Link
                     href="/"
-                    className="w-full px-3 py-2 rounded-lg flex items-center justify-between gap-2 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] transition-colors"
+                    title="返回 GENSHU · 玄樞品牌首頁"
+                    className="px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors shrink-0 btn-tactile"
                   >
-                    <span className="inline-flex items-center gap-2.5 min-w-0">
-                      <Home className="w-4 h-4 tone-gold shrink-0" />
-                      <span className="font-serif-editorial tracking-[0.08em] truncate">品牌首頁</span>
-                    </span>
-                    <span className="text-[10px] font-display-latin tracking-[0.14em] text-[var(--text-muted)] uppercase">
-                      HOME
-                    </span>
+                    <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
+                    <span className="font-serif-editorial tracking-[0.06em]">首頁</span>
                   </Link>
-                </div>
-                <div className="flex items-center justify-between px-2 pb-1.5 border-b border-[var(--border-subtle)]">
-                  <span className="font-display-latin text-[10.5px] font-semibold tracking-[0.22em] uppercase tone-gold">
-                    全站卷目
-                  </span>
-                  <span className="text-[10.5px] font-serif-editorial tracking-[0.12em] text-[var(--text-muted)]">
-                    六層二十卷
-                  </span>
                 </div>
                 {NAV_GROUPS.map((grp, gIdx) => {
                   const isGroupActive = grp.items.some((i) => i.key === activeTab);
@@ -917,7 +909,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                       <div className="px-2 pb-1 flex items-center justify-between gap-1.5">
                         <div className="flex items-center gap-1.5 min-w-0">
                           <span
-                            className={`text-[11px] font-display-latin font-bold tracking-[0.1em] shrink-0 ${
+                            className={`text-[11px] font-display-latin font-bold tracking-[0.1em] shrink-0 tabular-nums ${
                               isGroupActive ? "tone-brand" : "tone-gold"
                             }`}
                           >
@@ -931,17 +923,18 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                             {grp.group}
                           </span>
                         </div>
-                        <span className="text-[10px] font-mono text-[var(--text-muted)]/75 shrink-0">
+                        <span className="text-[10px] font-mono tabular-nums text-[var(--text-muted)]/75 shrink-0">
                           {grp.items.length}
                         </span>
                       </div>
                       <div className="space-y-0.5">
-                        {grp.items.map(({ key, label, icon: Icon }) => {
+                        {grp.items.map(({ key, label, desc, icon: Icon }) => {
                           const active = activeTab === key;
                           return (
                             <button
                               key={key}
                               type="button"
+                              title={desc}
                               aria-current={active ? "page" : undefined}
                               onClick={() => handleNavigate(key)}
                               className={`relative w-full text-left px-3 py-2 rounded-lg flex items-center gap-2.5 transition-colors duration-150 cursor-pointer ${
@@ -954,12 +947,12 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                                 <>
                                   <motion.span
                                     layoutId="sidebar-active-pill"
-                                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                                    transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
                                     className="absolute inset-0 rounded-lg bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/30"
                                   />
                                   <motion.span
                                     layoutId="sidebar-active-bar"
-                                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                                    transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
                                     className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-[var(--accent-brand)]"
                                   />
                                 </>
@@ -1075,7 +1068,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                         {form.gender === "male" ? "乾造" : "坤造"} · {form.targetYear}
                       </span>
                     </div>
-                    <div className="text-[11px] font-mono text-[var(--text-muted)] truncate">
+                    <div className="text-[11px] font-mono tabular-nums text-[var(--text-muted)] truncate">
                       {form.year}/{pad2(form.month)}/{pad2(form.day)} · {form.unknownTime ? "時辰待定" : `${pad2(form.hour)}:${pad2(form.minute)}`}
                     </div>
                   </div>
@@ -1084,16 +1077,16 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <button
                     type="button"
                     onClick={() => openBirthStudio("saved")}
-                    className="min-h-[36px] px-2.5 py-1 rounded-lg reading-well text-[11px] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation btn-tactile text-[var(--text-main)]"
+                    className="min-h-[40px] px-2.5 py-1 rounded-xl reading-well text-[11px] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation btn-tactile text-[var(--text-main)]"
                     aria-label="開啟命造收藏庫"
                   >
                     <Star className="w-3.5 h-3.5 tone-gold" />
-                    <span className="font-mono">{savedProfiles.length}</span>
+                    <span className="font-mono tabular-nums">{savedProfiles.length}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => openBirthStudio("create")}
-                    className="min-h-[36px] px-2.5 py-1 rounded-lg btn-secondary text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer touch-manipulation btn-tactile"
+                    className="min-h-[40px] px-3 py-1 rounded-xl btn-secondary text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer touch-manipulation btn-tactile"
                   >
                     <SlidersHorizontal className="w-3.5 h-3.5 tone-brand" />
                     <span>{isDefaultDemo ? "輸生辰" : "換命盤"}</span>
@@ -1414,13 +1407,6 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                       data={analysis}
                     />
                   )}
-                  {activeTab === "face" && (
-                    <FaceReadingStudioPage
-                      userName={currentInput.name}
-                      birthDate={currentInput.date}
-                      data={analysis}
-                    />
-                  )}
                 </>
               ) : (
                 <div className="space-y-4">
@@ -1536,7 +1522,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <button
                     type="button"
                     onClick={() => setShowPricing(true)}
-                    className="hover:underline cursor-pointer font-bold tone-cinnabar"
+                    className="hover:underline cursor-pointer font-bold tone-brand"
                   >
                     會員方案
                   </button>

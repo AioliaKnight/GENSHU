@@ -1,6 +1,6 @@
 ---
 name: security-csp-and-a11y
-description: Production Content-Security-Policy (CSP), HTTP security headers, MediaPipe WASM allowlists, and automated WCAG 2.2 AA accessibility auditing in Playwright for GENSHU · 玄樞.
+description: Production Content-Security-Policy (CSP), HTTP security headers, and automated WCAG 2.2 AA accessibility auditing in Playwright for GENSHU · 玄樞.
 ---
 
 # Security Headers (CSP), Privacy Hardening & WCAG 2.2 AA Audit Skill
@@ -9,10 +9,8 @@ Distilled from **Next.js Official CSP Guide**, `jagaapple/next-secure-headers`, 
 
 ## 1. Content-Security-Policy (CSP) Rules (`next.config.ts`)
 - **Zero Clickjacking & MIME Sniffing**: Always pair `Content-Security-Policy` (`frame-ancestors 'none'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`) with `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Cross-Origin-Opener-Policy: same-origin-allow-popups`, and HSTS (`max-age=63072000; includeSubDomains; preload`).
-- **MediaPipe 478-pt On-Device WASM Allowlist**: Because `/face` executes Google MediaPipe `FaceLandmarker` 100% locally in WebAssembly:
-  - `script-src` must include `'wasm-unsafe-eval'` and `https://cdn.jsdelivr.net`.
-  - `connect-src` must allow `https://cdn.jsdelivr.net` and `https://storage.googleapis.com` (for `.wasm` & `.task` model weights).
-  - `img-src` must allow `data:` and `blob:` (for local `URL.createObjectURL` photo inspection & Canvas share cards).
+- **Minimal External Allowlist**:
+  - `img-src` must allow `data:` and `blob:` (for Canvas share cards & local asset rendering).
   - `worker-src` must allow `'self' blob:`.
 - **Loopback E2E Compatibility**: Do **not** add `upgrade-insecure-requests` to static `next.config.ts` headers when Playwright runs against `http://127.0.0.1:<port>` with `NODE_ENV=production`; rely on HSTS + Vercel edge HTTPS redirects instead.
 - **No Dev `'unsafe-eval'` Leak**: Only include `'unsafe-eval'` when `process.env.NODE_ENV !== "production"` for React Fast Refresh.

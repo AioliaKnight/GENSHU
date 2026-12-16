@@ -17,7 +17,7 @@
 | `monorepo-and-monetization` | [`skills/monorepo-and-monetization/SKILL.md`](../skills/monorepo-and-monetization/SKILL.md) | Monorepo, RLS & IAP | Extracting vertical apps (`GENSHU · TAROT`/`BAZI`/`ZIWEI`), Supabase RLS, RevenueCat, or Stripe webhooks |
 | `cross-tradition-dialectics` | [`skills/cross-tradition-dialectics/SKILL.md`](../skills/cross-tradition-dialectics/SKILL.md) | East-West Dialectics | Upgrading cross-system verification, intra-camp coherence, net-benefit framing, or comparative UI |
 | `geo-mcp-and-pwa` | [`skills/geo-mcp-and-pwa/SKILL.md`](../skills/geo-mcp-and-pwa/SKILL.md) | GEO, MCP & PWA | Maintaining `/llms.txt`, `/llms-full.txt`, `/api/mcp`, `src/app/manifest.ts`, or `public/sw.js` |
-| `security-csp-and-a11y` | [`skills/security-csp-and-a11y/SKILL.md`](../skills/security-csp-and-a11y/SKILL.md) | CSP Security & A11y | Configuring `next.config.ts` CSP/COOP headers, MediaPipe WASM allowlists, or Playwright WCAG 2.2 AA gates |
+| `security-csp-and-a11y` | [`skills/security-csp-and-a11y/SKILL.md`](../skills/security-csp-and-a11y/SKILL.md) | CSP Security & A11y | Configuring `next.config.ts` CSP/COOP headers or Playwright WCAG 2.2 AA gates |
 | `i18n-and-offline-storage` | [`skills/i18n-and-offline-storage/SKILL.md`](../skills/i18n-and-offline-storage/SKILL.md) | i18n & IndexedDB | Planning `en`/`ja` localization (`i18next`/`next-intl`), Dexie.js offline storage, or SW cache versioning |
 
 ## 2. Role-Based Skill Bundles (Load by Task Type)

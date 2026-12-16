@@ -28,7 +28,6 @@ import {
   Orbit,
   PenTool,
   Scale,
-  ScanFace,
   ScrollText,
   Search,
   Sparkles,
@@ -231,7 +230,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     id: "atelier",
     code: "06",
     group: "生活美學・實用工具",
-    subtitle: "把五行與自我覺察融入日常・水晶、桌布、命名與面相",
+    subtitle: "把五行與自我覺察融入日常・水晶、桌布與命名",
     items: [
       {
         key: "crystal",
@@ -253,13 +252,6 @@ export const NAV_GROUPS: NavGroupConfig[] = [
         shortLabel: "命名",
         desc: "新生兒或改名參考・姓名五行評分與多組候選名比較",
         icon: PenTool,
-      },
-      {
-        key: "face",
-        label: "面相觀氣",
-        shortLabel: "面相",
-        desc: "免上傳照片・本機即時看懂臉部比例與近期氣色狀態",
-        icon: ScanFace,
       },
     ],
   },
@@ -351,7 +343,7 @@ const MOBILE_PRIMARY_TABS: MobileDockSlot[] = [
         code: "04–06",
         title: "東方占決・空間與命名",
         subtitle: "六爻納甲 × 奇門風水 × 新生兒取名",
-        keys: ["liuyao", "tools", "naming", "face"],
+        keys: ["liuyao", "tools", "naming"],
       },
     ],
   },
@@ -380,7 +372,7 @@ const MOBILE_PRIMARY_TABS: MobileDockSlot[] = [
 ];
 
 /** Strictly disjoint ownership for the 5th dock slot (Layer 06: 命理小工具・開運造物) so ONLY ONE dock tab ever lights up */
-const DRAWER_MATCH_KEYS: TabKey[] = ["crystal", "bindrune", "naming", "face"];
+const DRAWER_MATCH_KEYS: TabKey[] = ["crystal", "bindrune", "naming"];
 
 export function MobileBottomNav({
   activeTab,
@@ -614,7 +606,7 @@ export function MobileBottomNav({
                     className="flex-1 min-w-0 min-h-[42px] px-3 py-2 rounded-xl reading-well border border-[var(--border-subtle)] flex items-center gap-2 text-xs text-[var(--text-muted)] cursor-pointer touch-manipulation btn-tactile"
                   >
                     <Search className="w-3.5 h-3.5 tone-brand shrink-0" />
-                    <span className="truncate">搜尋 {STUDIO_ROUTES.length} 專館（AI 面相、八字、紫微…）</span>
+                    <span className="truncate">搜尋 {STUDIO_ROUTES.length} 專館（八字、紫微、塔羅…）</span>
                   </button>
                 )}
               </div>

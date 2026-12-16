@@ -97,8 +97,7 @@ export type TabKey =
   | "tools"
   | "crystal"
   | "bindrune"
-  | "naming"
-  | "face";
+  | "naming";
 
 /** Six-axis behavior & temperament vector (used across computational metaphysics & psych DBs) */
 export type BehaviorAxisId = "O" | "C" | "E" | "A" | "S" | "R";

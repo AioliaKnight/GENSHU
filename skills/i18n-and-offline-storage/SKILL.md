@@ -9,7 +9,7 @@ Distilled from `i18next/i18n-best-practices` (11 Golden Rules), `next-intl` App 
 
 ## 1. i18n Engineering Discipline (`zh-Hant` -> `en` / `ja` Expansion)
 When preparing or expanding GENSHU · 玄樞 for English (`en`) and Japanese (`ja`) audiences:
-1. **Semantic Keys Only**: Never use source copy as keys (`"原廠總論"`); use structured dot-keys (`studio.nav.overview`, `face.threeParts.upper`).
+1. **Semantic Keys Only**: Never use source copy as keys (`"原廠總論"`); use structured dot-keys (`studio.nav.overview`, `bazi.pillars.dayMaster`).
 2. **Zero String Concatenation**: Never compose translated sentences with `+` or template fragments across word order boundaries; always pass named ICU variables (`{name}`, `{count}`, `{year}`).
 3. **ICU Plurals & Gender-Neutral Framing**: Use ICU `plural` syntax (`{count, plural, one {# module} other {# modules}}`) instead of hardcoded English `s` suffixes.
 4. **Locale-Aware Formatting**: Format dates, numbers, and currencies with `Intl.DateTimeFormat` and `Intl.NumberFormat` — never hand-format `MM/DD` or hardcode `$` / `NT$`.
@@ -17,10 +17,10 @@ When preparing or expanding GENSHU · 玄樞 for English (`en`) and Japanese (`j
 6. **Domain Terminology Glossary**: Keep classical metaphysics terms consistent across locales (e.g., `BaZi (Four Pillars)`, `Zi Wei Dou Shu`, `True Solar Time`, `Five Elements (Wu Xing)`).
 
 ## 2. Local-First IndexedDB & Offline Storage (`Dexie.js` / Storage Hygiene)
-GENSHU · 玄樞 is a **zero-upload, privacy-first** platform. As user archives grow (saved birth profiles, Bayesian living-chart daily logs, Tarot/LiuYao/Meihua divination journals, and local AI face-reading snapshots):
+GENSHU · 玄樞 is a **zero-upload, privacy-first** platform. As user archives grow (saved birth profiles, Bayesian living-chart daily logs, and Tarot/LiuYao/Meihua divination journals):
 - **Avoid `localStorage` Bottlenecks**: `localStorage` is synchronous, string-only, and capped at ~5 MB. Keep small preferences (`mingli_theme_v1`, `mingli_reading_lens_v1`, active profile pointer) in `localStorage`, and migrate growing time-series logs or multi-profile archives to structured **IndexedDB** (`Dexie.js` schema with versioned migrations).
 - **Schema Versioning & Non-Destructive Upgrades**: Every IndexedDB store must declare explicit integer versions (`db.version(1).stores(...)`) with `.upgrade()` hooks and JSON export/import backup so users never lose years of divination or living-chart history.
-- **Zero Sensitive Biometric Persistence**: For `/face` AI Physiognomy, keep uploaded face photos strictly in ephemeral memory (`URL.createObjectURL` revoked on unmount/reset) — never persist raw facial images to `localStorage`, IndexedDB, or server logs.
+- **Zero Sensitive Data Exfiltration**: Keep personal birth profiles and local archives strictly on-device — never transmit raw personal logs to unauthorized third-party servers.
 
 ## 3. Service Worker Cache Discipline (`public/sw.js`)
 - Bump `CACHE_VERSION` (`v6`, `v7`, ...) on every precache list change and purge stale caches on `activate`.

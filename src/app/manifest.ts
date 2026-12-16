@@ -14,7 +14,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/?source=pwa",
     name: `${BRAND_IDENTITY.fullName}｜你的天賦出廠手冊`,
     short_name: `${BRAND_IDENTITY.enName} ${BRAND_IDENTITY.zhName}`,
-    description: `你的天賦出廠手冊｜結合天文曆法實算與 ${KB_MANIFEST.dbFileCount} 座古典原典庫的東西十脈交叉論證平台，涵蓋八字四參合、紫微四化互飛、易經八卦梅花、NASA 西洋星盤、人類圖、78 張實圖塔羅、本機 AI 面相觀氣、專屬擇吉、開運水晶與康熙命名工坊`,
+    description: `你的天賦出廠手冊｜結合天文曆法實算與 ${KB_MANIFEST.dbFileCount} 座古典原典庫的東西十脈交叉論證平台，涵蓋八字四參合、紫微四化互飛、易經八卦梅花、NASA 西洋星盤、人類圖、78 張實圖塔羅、專屬擇吉、開運水晶與康熙命名工坊`,
     start_url: "/",
     scope: "/",
     display: "standalone",
@@ -77,13 +77,6 @@ export default function manifest(): MetadataRoute.Manifest {
         short_name: "紫微斗數",
         description: "十二宮三方四正、四化飛星與古籍實盤命中",
         url: "/ziwei",
-        icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }],
-      },
-      {
-        name: "AI 面相觀氣・478 點本機掃描",
-        short_name: "AI 面相",
-        description: "100% 本機零上傳 478 點 3D 面相與古籍三停十二宮解析",
-        url: "/face",
         icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }],
       },
       {

@@ -75,7 +75,7 @@ export function StudioHeader({
           <Link
             href="/"
             title="返回 GENSHU · 玄樞品牌首頁"
-            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-transparent hover:border-[var(--border-subtle)] transition-colors"
+            className="hidden sm:inline-flex min-h-[36px] items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-transparent hover:border-[var(--border-subtle)] transition-colors btn-tactile"
           >
             <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
             <span>首頁</span>
@@ -106,7 +106,7 @@ export function StudioHeader({
               aria-label="開啟命造收藏庫"
             >
               <Star className="w-3.5 h-3.5" />
-              <span className="font-mono">{savedProfilesCount}</span>
+              <span className="font-mono tabular-nums">{savedProfilesCount}</span>
             </button>
           </div>
 
