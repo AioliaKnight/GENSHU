@@ -87,7 +87,7 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
             className="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md btn-secondary text-xs font-semibold cursor-pointer shrink-0 active:scale-95"
           >
             <GitCompare className="w-3.5 h-3.5 tone-brand" />
-            深入東西十脈論證
+            深入東西十脈映照
             <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)]" />
           </button>
         )}

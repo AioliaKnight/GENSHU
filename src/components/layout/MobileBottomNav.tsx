@@ -55,7 +55,7 @@ export interface NavGroupConfig {
 
 /**
  * Six-Layer Information Architecture aligned with GENSHU Brand Philosophy:
- * Layer 01: 原廠總覽・十脈論證
+ * Layer 01: 天賦總覽・十脈映照
  * Layer 02: 東方五脈・原典精算
  * Layer 03: 西方五脈・星曆覺察
  * Layer 04: 即時占決・東西卜筮
@@ -66,14 +66,14 @@ export const NAV_GROUPS: NavGroupConfig[] = [
   {
     id: "manual",
     code: "01",
-    group: "原廠總覽・十脈論證",
+    group: "天賦總覽・十脈映照",
     subtitle: "讀懂你的天賦底牌、順流節奏與內在張力",
     items: [
       {
         key: "overview",
         label: "原廠總論",
         shortLabel: "總論",
-        desc: "人類原廠使用說明書・六維雷達・年度定調",
+        desc: "天賦出廠手冊・六維雷達・年度定調",
         icon: ScrollText,
       },
       {
@@ -287,13 +287,13 @@ const MOBILE_PRIMARY_TABS: MobileDockSlot[] = [
     id: "manual",
     shortLabel: "總論",
     title: "原廠總覽・十脈定調",
-    subtitle: "先讀人類原廠說明書與六大領域專論",
+    subtitle: "先讀天賦出廠手冊與六大領域專論",
     matchKeys: ["overview", "personal"],
     icon: ScrollText,
     sections: [
       {
         code: "01",
-        title: "原廠總覽・十脈論證",
+        title: "天賦總覽・十脈映照",
         subtitle: "核心規格書 × 人生行動清單",
         keys: ["overview", "cross", "personal"],
       },

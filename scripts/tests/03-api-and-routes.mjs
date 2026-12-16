@@ -18,13 +18,13 @@ export async function run(ctx) {
       studioSignature: "GENSHU · 玄樞商業測試",
       practitionerNote: "專業覆盤測試備註",
     });
-    assert.ok(md.includes("人類原廠使用說明書"), "Exported Markdown dossier must carry Human Operating Manual branding");
+    assert.ok(md.includes("天賦出廠手冊"), "Exported Markdown dossier must carry Human Operating Manual branding");
     assert.ok(md.includes("四參合定用複核"), "Exported Markdown dossier must include Bazi 4-factor SiHe verification");
     assert.ok(md.includes("正向轉化"), "Exported Markdown dossier must include constructive reframing");
 
     const manifestRaw = fs.readFileSync("public/manifest.webmanifest", "utf-8");
     assert.equal(manifestRaw.includes("43 座"), false, "PWA manifest must not contain stale 43-DB copy");
-    assert.ok(manifestRaw.includes("人類原廠使用說明書"), "PWA manifest must carry Human Operating Manual title");
+    assert.ok(manifestRaw.includes("天賦出廠手冊"), "PWA manifest must carry Human Operating Manual title");
 
     const onboardingRaw = fs.readFileSync("src/components/common/OnboardingGuide.tsx", "utf-8");
     assert.equal(onboardingRaw.includes("29 座"), false, "OnboardingGuide must not contain stale 29-DB copy");
@@ -32,7 +32,7 @@ export async function run(ctx) {
   await test("28. Four-Layer Information Architecture & Navigation Hierarchy Integrity Audit", async () => {
     const fs = await import("node:fs");
     const navSrc = fs.readFileSync("src/components/layout/MobileBottomNav.tsx", "utf-8");
-    const expectedLayers = ["原廠總覽・十脈論證", "東方五脈・原典精算", "西方五脈・星曆覺察", "即時占決・東西卜筮", "行運合盤・奇門風水", "命理小工具・開運造物"];
+    const expectedLayers = ["天賦總覽・十脈映照", "東方五脈・原典精算", "西方五脈・星曆覺察", "即時占決・東西卜筮", "行運合盤・奇門風水", "命理小工具・開運造物"];
     for (const layer of expectedLayers) {
       assert.ok(navSrc.includes(layer), `Navigation hierarchy must include layer: ${layer}`);
     }

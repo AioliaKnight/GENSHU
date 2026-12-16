@@ -45,8 +45,8 @@ export const BRAND_IDENTITY = {
   enName: "GENSHU",
   legacyEnName: "MingLi Studio",
   fullName: "GENSHU · 玄樞",
-  tagline: "人類原廠使用說明書｜東西十脈科學與古典交叉論證平台",
-  shortSubtitle: "人類原廠使用說明書 · 東西十脈論證",
+  tagline: "你的天賦出廠手冊｜天文實算 × 東西十脈自我覺察平台",
+  shortSubtitle: "你的天賦出廠手冊 · 東西十脈映照",
   englishTagline: "GENSHU — The Human Operating Manual · East-West Synthesis",
   cisMotto: "一陰一陽之謂道，去繁存真謂之樞。",
   themeNames: {

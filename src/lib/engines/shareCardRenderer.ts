@@ -325,7 +325,7 @@ export function renderDestinyShareCardDataUrl(
   ctx.textAlign = "right";
   ctx.fillStyle = pal.muted;
   ctx.font = '500 18px "Noto Sans TC", sans-serif';
-  ctx.fillText("人類原廠使用說明書 · 僅供文化研究與自我覺察", W - 108, 1244);
+  ctx.fillText("你的天賦出廠手冊 · 僅供文化研究與自我覺察", W - 108, 1244);
 
   return canvas.toDataURL("image/png");
 }

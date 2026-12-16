@@ -781,7 +781,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   </div>
                   <div className="flex items-center gap-1.5 mt-1 leading-none md:hidden">
                     <span className="text-[9.5px] sm:text-[10px] text-[var(--text-muted)] tracking-[0.08em] truncate">
-                      人類原廠使用說明書 · 東西十脈論證
+                      你的天賦出廠手冊 · 東西十脈映照
                     </span>
                   </div>
                 </div>
@@ -1539,7 +1539,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <span className="opacity-40">·</span>
                   <span className="inline-flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5 tone-jade shrink-0" />
-                    本機隱私排盤・不構成醫療法律投資建議
+                    本機隱私運算・僅供自我覺察與生活規劃參考
                   </span>
                   <button
                     type="button"

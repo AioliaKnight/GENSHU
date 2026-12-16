@@ -31,9 +31,9 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "",
     path: "/",
     name: "原廠總論",
-    title: "GENSHU · 玄樞｜人類原廠使用說明書・東西十脈科學與古典交叉論證平台",
+    title: "GENSHU · 玄樞｜你的天賦出廠手冊・天文實算 × 東西十脈自我覺察平台",
     description:
-      `結合天文曆法科學與 ${KB_MANIFEST.dbFileCount} 座古典與實戰原典庫的人類原廠使用說明書：整合真太陽時子平八字、紫微斗數、易經梅花、NASA 西洋星盤、人類圖與 78 張偉特塔羅，透過東西十脈交叉論證提升自我覺察。`,
+      `結合天文曆法實算與 ${KB_MANIFEST.dbFileCount} 座古典與實戰原典庫的天賦出廠手冊：整合真太陽時子平八字、紫微斗數、易經梅花、NASA 西洋星盤、人類圖與 78 張偉特塔羅，透過東西十脈交叉論證提升自我覺察。`,
     keywords: ["GENSHU", "玄樞", "天機玄樞", "八字排盤", "紫微斗數", "西洋星盤", "人類圖", "十脈交叉驗證"],
     priority: 1.0,
     changeFrequency: "daily",

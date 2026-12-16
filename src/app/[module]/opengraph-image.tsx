@@ -17,7 +17,7 @@ export default async function ModuleOpenGraphImage({
 }) {
   const { module: slug } = await params;
   const route = getStudioRouteBySlug(slug);
-  const title = route ? route.title : "人類原廠使用說明書・東西十脈交叉論證";
+  const title = route ? route.title : "你的天賦出廠手冊・東西十脈映照";
   const subtitle = route ? route.description : `結合天文曆法科學與 ${KB_MANIFEST.dbFileCount} 座古典與實戰原典庫的東西十脈平台。`;
   const badgeName = route ? route.name : "全卷專館";
   const routePath = route ? route.path : "/";
@@ -95,7 +95,7 @@ export default async function ModuleOpenGraphImage({
                 {SITE_BRAND}
               </span>
               <span style={{ fontSize: "16px", color: "#3c6e67", fontWeight: 700, letterSpacing: "2px", marginTop: "4px" }}>
-                {`人類原廠使用說明書 · ${routePath}`}
+                {`你的天賦出廠手冊 · ${routePath}`}
               </span>
             </div>
           </div>

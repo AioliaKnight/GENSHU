@@ -19,7 +19,7 @@ export default function NotFound() {
               查無此命理章節頁面
             </h1>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-              您造訪的網址可能已更名或不存在。請從下方快捷入口回到「人類原廠使用說明書」十脈排盤工作台。
+              此處卷軸暫時留白。請從下方快捷入口回到「天賦出廠手冊」十脈工作台。
             </p>
           </div>
 
@@ -36,7 +36,7 @@ export default function NotFound() {
               className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold transition-colors"
             >
               <Layers className="w-3.5 h-3.5 tone-indigo" />
-              東西十脈論證
+              東西十脈映照
             </Link>
             <Link
               href="/compat"
@@ -49,7 +49,7 @@ export default function NotFound() {
 
           <div className="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-center gap-1.5 text-[11px] text-[var(--text-muted)]">
             <Compass className="w-3.5 h-3.5 tone-gold" />
-            <span>GENSHU · 玄樞｜人類原廠使用說明書</span>
+            <span>GENSHU · 玄樞｜你的天賦出廠手冊</span>
           </div>
         </div>
       </div>

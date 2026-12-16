@@ -43,8 +43,8 @@ export function OnboardingWelcomeBanner({
               {isDefaultDemo ? (
                 <>
                   <span className="truncate">
-                    <span className="sm:hidden">範例盤瀏覽中・輸入生辰看專屬分析</span>
-                    <span className="hidden sm:inline">初次造訪？30 秒開啟你的「人類原廠使用說明書」</span>
+                    <span className="sm:hidden">範例盤預覽中 · 填寫生辰解鎖你的天賦手冊</span>
+                    <span className="hidden sm:inline">初次造訪？30 秒翻開你的「天賦出廠手冊」</span>
                   </span>
                   <span className="hidden sm:inline tag-neutral text-[10.5px] px-1.5 py-0 rounded">範例盤瀏覽中</span>
                 </>
@@ -70,7 +70,7 @@ export function OnboardingWelcomeBanner({
             className="min-h-[34px] px-2.5 sm:px-3 py-1 rounded-lg btn-imperial text-[11.5px] sm:text-xs font-semibold inline-flex items-center gap-1 cursor-pointer touch-manipulation btn-tactile"
           >
             <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
-            <span>{isDefaultDemo ? "輸生辰" : "換命盤"}</span>
+            <span>{isDefaultDemo ? "填生辰" : "換命盤"}</span>
           </button>
           <button
             type="button"

@@ -184,7 +184,7 @@ function generateAntiqueShareCardPng(data: UnifiedAnalysisResponse, userName: st
   ctx.fillStyle = "#595249";
   ctx.font = "19px sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText("GENSHU · 玄樞 ｜ 人類原廠使用說明書（僅供自我探索參考）", 540, 1292);
+  ctx.fillText("GENSHU · 玄樞 ｜ 你的天賦出廠手冊（僅供自我探索參考）", 540, 1292);
 
   const link = document.createElement("a");
   link.download = `genshu-card-${userName}-${data.meta.targetYear}.png`;

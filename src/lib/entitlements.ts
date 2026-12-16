@@ -35,7 +35,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     yearlyPriceTwd: 0,
     monthlyPriceUsd: "$0",
     highlights: [
-      "「人類原廠使用說明書」出廠規格卡、全盤總論、六維雷達與宋版命格分享卡",
+      "「天賦出廠手冊」規格卡、全盤總論、六維雷達與宋版命格分享卡",
       "東西十脈交叉印證（開放前三大核心人生維度對照）",
       "真太陽時八字、紫微十二宮、西洋星盤、人類圖與 78 張實圖偉特塔羅",
       `卡巴拉生命之樹、北歐 24 盧恩、開運水晶／符印鎖屏與 ${KB_MANIFEST.dbFileCount} 部原典百科`,

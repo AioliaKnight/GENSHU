@@ -839,7 +839,7 @@ export const SECTION_PLAIN_GUIDES: Record<string, SectionPlainGuide> = {
   },
   cross: {
     tabKey: "cross",
-    title: "東西十脈論證・白話看懂指引",
+    title: "東西十脈映照・白話看懂指引",
     oneLiner: "讓東方五脈與西方五脈同台投票：高度一致處放心加碼，分歧矛盾處轉為修煉成長。",
     analogy: "就像重大決策請 10 位不同專長的顧問獨立評估——大家都點頭的叫「高勝率強共識」，意見打架的地方最需要用 20% 小步試錯驗證。",
     readingSteps: [

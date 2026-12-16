@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { GENSHU_PALETTE } from "@/lib/palette";
 
-export const alt = "GENSHU · 玄樞｜人類原廠使用說明書・東西十脈科學與古典交叉論證平台";
+export const alt = "GENSHU · 玄樞｜你的天賦出廠手冊・天文實算 × 東西十脈自我覺察平台";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -95,7 +95,7 @@ export default function OpenGraphImage() {
                 </span>
               </div>
               <span style={{ fontSize: "17px", color: "#3c6e67", fontWeight: 700, letterSpacing: "2px", marginTop: "4px" }}>
-                人類原廠使用說明書 · 東西十脈科學與古典交叉論證平台
+                你的天賦出廠手冊 · 天文實算 × 東西十脈自我覺察平台
               </span>
             </div>
           </div>
@@ -132,7 +132,7 @@ export default function OpenGraphImage() {
             讀懂你出生時的原廠設定：東西十脈交叉論證
           </div>
           <div style={{ display: "flex", fontSize: "20px", color: "#595249", lineHeight: 1.6 }}>
-            {`結合天文曆法科學與 ${KB_MANIFEST.dbFileCount} 座古典原典，以宋代汝窯天青與日式侘寂留白解碼人類原廠手冊。`}
+            {`結合天文曆法實算與 ${KB_MANIFEST.dbFileCount} 座古典原典，以宋代汝窯天青與日式侘寂留白，為你展開專屬的天賦出廠手冊。`}
           </div>
         </div>
 
