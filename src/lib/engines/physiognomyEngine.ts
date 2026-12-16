@@ -14,7 +14,11 @@ import {
   computeCraniofacialSocialLens,
   type CraniofacialSocialLensResult,
 } from "./living-chart/facialBioSignalEngine";
-import type { AiFacialMetrics, FaceCaptureQuality } from "./faceAiVisionEngine";
+import {
+  evaluateCaptureQuality,
+  type AiFacialMetrics,
+  type FaceCaptureQuality,
+} from "./faceAiVisionEngine";
 import {
   FACE_COMPLEXION_WUXING,
   FACE_TWELVE_PALACES,
@@ -423,6 +427,15 @@ export function analyzeAiPhysiognomy(
   const primaryXi: WuXingKey = context.baziXiYong?.[0] || "木";
   const complexionInference = inferComplexionFromLab(metrics, primaryXi);
 
+  const captureQuality: FaceCaptureQuality =
+    metrics.quality ??
+    evaluateCaptureQuality({
+      poseYawDeg: metrics.poseYawDeg,
+      poseRollDeg: metrics.poseRollDeg,
+      skinL: metrics.skinL,
+      faceCoveragePct: metrics.faceCoveragePct ?? 55,
+    });
+
   const hairlineCalibrationNote =
     metrics.hairlineMethod === "pixel-boundary"
       ? "已透過正中線 CIELAB 髮際線邊界掃描校正上停高度。"
@@ -433,8 +446,8 @@ export function analyzeAiPhysiognomy(
   if (metrics.mode === "canvas-cv-fallback") {
     poseQualityNote =
       "目前為離線視覺模式（YCbCr 膚色分割＋水平投影＋CIELAB 光譜）；連網時將自動啟用 478 點 3D 神經網格。";
-  } else if (metrics.quality.tips.length > 0) {
-    poseQualityNote = metrics.quality.tips[0];
+  } else if (captureQuality.tips.length > 0) {
+    poseQualityNote = captureQuality.tips[0];
   } else if (Math.abs(metrics.poseRollDeg) > 3) {
     poseQualityNote = `已自動套用眼軸滾轉補償（${metrics.poseRollDeg}°）校準三停與五官幾何，量測結果維持高穩定度。`;
   }
@@ -500,7 +513,7 @@ export function analyzeAiPhysiognomy(
     confidencePct: metrics.confidencePct,
     poseQualityNote,
     hairlineCalibrationNote,
-    captureQuality: metrics.quality,
+    captureQuality,
     socialLens,
     threeZonePcts: { upper, middle, lower },
     goldenRatioActual,
