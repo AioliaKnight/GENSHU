@@ -345,10 +345,10 @@ export function LandingPageClient() {
             />
             <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
             <Link
-              href="/overview"
+              href={hasSavedProfile ? "/overview" : "/onboarding"}
               className="btn-imperial btn-tactile px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5"
             >
-              <span>{hasSavedProfile ? "回到我的命盤" : "免費排盤"}</span>
+              <span>{hasSavedProfile ? "回到我的命盤" : "開始開卷"}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -387,33 +387,21 @@ export function LandingPageClient() {
                   </p>
                 </div>
 
-                {/* Primary & Secondary CTAs */}
+                {/* Primary & Secondary CTAs (Single Clear Path: Newcomer -> /onboarding, Returning -> /overview) */}
                 <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <a
-                    href="#quick-start-form"
+                  <Link
+                    href={hasSavedProfile ? "/overview" : "/onboarding"}
                     className="btn-imperial btn-tactile px-6 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2"
                   >
-                    <span>{hasSavedProfile ? "修改或續看我的命盤" : "輸入生日，免費看盤"}</span>
+                    <span>{hasSavedProfile ? "回到我的命盤" : "免費開啟開卷儀式"}</span>
                     <ArrowRight className="w-4 h-4" />
-                  </a>
+                  </Link>
                   <Link
                     href="/cross"
                     className="btn-secondary btn-tactile px-5 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-1.5"
                   >
                     <Scale className="w-4 h-4 tone-brand" />
                     <span>先看東西方怎麼互看</span>
-                  </Link>
-                </div>
-
-                {/* Immersive Song-Edition Opening Ritual Entry */}
-                <div className="pt-0.5">
-                  <Link
-                    href="/onboarding"
-                    className="inline-flex items-center gap-2 text-xs font-serif-editorial text-[var(--text-secondary)] hover:text-[var(--accent-brand)] transition-colors group"
-                  >
-                    <span className="seal-stamp seal-stamp-hanko text-[9.5px]">開卷</span>
-                    <span>或體驗 30 秒沉浸式「渾天開卷儀式」，親手鐫刻專屬天賦字卡</span>
-                    <ArrowRight className="w-3.5 h-3.5 tone-gold group-hover:translate-x-0.5 transition-transform" />
                   </Link>
                 </div>
 
@@ -1315,10 +1303,10 @@ export function LandingPageClient() {
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                 <Link
-                  href="/overview"
+                  href={hasSavedProfile ? "/overview" : "/onboarding"}
                   className="btn-imperial btn-tactile px-6 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2"
                 >
-                  <span>{hasSavedProfile ? "回到我的命盤" : "免費開始看盤"}</span>
+                  <span>{hasSavedProfile ? "回到我的命盤" : "免費開啟開卷儀式"}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
@@ -1343,10 +1331,10 @@ export function LandingPageClient() {
       >
         <div className="flex items-center gap-2.5 max-w-md mx-auto">
           <Link
-            href="/overview"
+            href={hasSavedProfile ? "/overview" : "/onboarding"}
             className="flex-1 btn-imperial btn-tactile py-3 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1.5"
           >
-            <span>{hasSavedProfile ? "回到我的命盤" : "免費開始看盤"}</span>
+            <span>{hasSavedProfile ? "回到我的命盤" : "免費開啟開卷儀式"}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
           <Link

@@ -596,8 +596,9 @@ export function RitualOnboardingClient() {
 
       const [result] = await Promise.all([fetchPromise, minWait]);
 
-      // Persist form & upsert pinned profile so /home and /overview load instantly
+      // Persist form, mark onboarding complete (prevent /overview banner nagging), & upsert pinned profile
       writeStorage(STORAGE_KEYS.LAST_FORM, formState);
+      writeStorage(STORAGE_KEYS.ONBOARDING_STATE, { dismissed: true, completed: true });
       const existing = readStorage<SavedProfileItem[]>(STORAGE_KEYS.SAVED_PROFILES, []);
       const safeExisting = Array.isArray(existing) ? existing : [];
       const newProfileId = `ritual_${Date.now()}`;

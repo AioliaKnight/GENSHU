@@ -10,7 +10,9 @@ import {
   Clock,
   MapPin,
   Scale,
+  ChevronUp,
   ShieldCheck,
+  SlidersHorizontal,
   Sparkles,
   User,
 } from "lucide-react";
@@ -75,6 +77,7 @@ export function QuickBirthChartBar({
   const [form, setForm] = useState<BirthFormState>(DEFAULT_QUICK_STATE);
   const [hasSavedMemory, setHasSavedMemory] = useState(false);
   const [showCityPicker, setShowCityPicker] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   const maxBirthYear = getMaxBirthYear();
   const maxDay = daysInMonth(form.year, form.month, form.calendarType);
@@ -265,6 +268,7 @@ export function QuickBirthChartBar({
       targetYear: new Date().getFullYear(),
     };
     writeStorage(STORAGE_KEYS.LAST_FORM, finalState);
+    writeStorage(STORAGE_KEYS.ONBOARDING_STATE, { dismissed: true, completed: true });
     onLaunch(targetPath);
   };
 
@@ -274,6 +278,93 @@ export function QuickBirthChartBar({
   };
 
   const monogramChar = (form.name.trim() || "緣").slice(0, 1);
+
+  if (!isExpanded) {
+    return (
+      <div
+        id="quick-start-form"
+        className="mt-7 sm:mt-9 antique-frame rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4"
+      >
+        {hasSavedMemory ? (
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div
+                className={`w-10 h-10 rounded-xl flex items-center justify-center font-serif-editorial font-bold text-base shrink-0 ${
+                  form.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
+                }`}
+              >
+                {monogramChar}
+              </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="font-serif-editorial text-sm font-bold text-[var(--text-main)] truncate">
+                    {form.name.trim() || "已保存個人命盤"}
+                  </span>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full pill-jade font-semibold inline-flex items-center gap-1 shrink-0">
+                    <ShieldCheck className="w-3 h-3" />
+                    本機已記憶
+                  </span>
+                </div>
+                <div className="text-[11px] font-mono text-[var(--text-muted)] truncate mt-0.5">
+                  {form.gender === "male" ? "乾造" : "坤造"} ·{" "}
+                  {form.calendarType === "lunar" ? `農曆${form.isLeapMonth ? "(閏)" : ""}` : "陽曆"}{" "}
+                  {currentDateStr} ·{" "}
+                  {form.unknownTime
+                    ? "時辰待定"
+                    : `${currentTimeStr} ${SHICHEN_BUTTONS[activeShichenIdx]?.label}`}{" "}
+                  · {shortCity}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => onLaunch("/overview")}
+                className="btn-imperial btn-tactile px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>直接進入命盤</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onLaunch("/cross")}
+                className="btn-secondary btn-tactile px-3 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+              >
+                <Scale className="w-3.5 h-3.5 tone-brand" />
+                <span>十脈印證</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsExpanded(true)}
+                className="px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <span>修改生辰</span>
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="seal-stamp seal-stamp-hanko text-[9.5px] shrink-0">速算</span>
+              <p className="text-xs text-[var(--text-secondary)] truncate">
+                想略過開卷儀式，直接在此一頁快速填寫生辰排盤？
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsExpanded(true)}
+              className="self-start sm:self-auto px-3.5 py-2 rounded-xl surface-elevated border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center gap-1.5 cursor-pointer transition-colors shrink-0"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5 tone-brand" />
+              <span>展開單頁快速表單</span>
+            </button>
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <form
@@ -317,8 +408,16 @@ export function QuickBirthChartBar({
           </div>
         </div>
 
-        {/* Solar / Lunar Switch + Leap Month */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Solar / Lunar Switch + Leap Month + Collapse */}
+        <div className="flex items-center gap-2 shrink-0 flex-wrap">
+          <button
+            type="button"
+            onClick={() => setIsExpanded(false)}
+            className="px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
+          >
+            <ChevronUp className="w-3.5 h-3.5" />
+            <span>收合</span>
+          </button>
           <div className="inline-flex rounded-xl p-0.5 segmented-track text-[11px]">
             <button
               type="button"

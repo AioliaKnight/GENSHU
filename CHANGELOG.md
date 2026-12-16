@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.56] - 2026-12-17
+
+### Changed — Streamlined Single-Path Newcomer Journey & Returning-User Home Deduplication
+- **State-Aware Collapsible Landing Birth Bar (`QuickBirthChartBar.tsx`)**: Collapsed the 5-row inline birth form by default so returning users never repeatedly face a full birth-input form on `/`—instead showing a compact single-row **Saved Profile Resume Bar** (`直接進入命盤` / `十脈印證` / `修改生辰` toggle). First-time users see a quiet single-row fast-form fallback toggle rather than competing with the primary Opening Ritual.
+- **Single Primary Newcomer Path on Web Landing (`LandingPageClient.tsx`)**: Unified top-bar, Hero primary, closing banner, and mobile sticky CTAs to route first-time users directly to `/onboarding` (`免費開啟開卷儀式`) and returning users directly to `/overview` (`回到我的命盤`), eliminating duplicate birth-entry entrypoints.
+- **Deduplicated APP Home Newcomer Surface (`AppHomeClient.tsx`)**: Kept a single focused Opening Ritual CTA in the Hero for first-time users and removed duplicate `/onboarding` buttons from the Personal Shelf below (relabeling to `新增命造` once a profile exists).
+- **Zero Post-Onboarding Banner Nagging (`RitualOnboardingClient.tsx`, `QuickBirthChartBar.tsx`)**: Both onboarding completion and quick-form submission now persist `STORAGE_KEYS.ONBOARDING_STATE = { dismissed: true, completed: true }` so arriving on `/overview` displays the user's chart cleanly without repeating the welcome banner.
+
 ## [v11.55] - 2026-12-17
 
 ### Changed — Song-Edition Opening Ritual & Artistic Onboarding Motion System

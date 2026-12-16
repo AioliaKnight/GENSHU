@@ -795,12 +795,14 @@ export function AppHomeClient() {
 
               {shelfTab === "profiles" ? (
                 <div className="flex items-center gap-3">
-                  <Link
-                    href="/onboarding"
-                    className="text-[11.5px] font-semibold tone-gold hover:underline"
-                  >
-                    啟盤字卡
-                  </Link>
+                  {activeForm && (
+                    <Link
+                      href="/onboarding"
+                      className="text-[11.5px] font-semibold tone-gold hover:underline"
+                    >
+                      新增命造
+                    </Link>
+                  )}
                   <Link
                     href="/overview"
                     className="text-[11.5px] font-semibold tone-brand hover:underline"
@@ -829,18 +831,24 @@ export function AppHomeClient() {
                   transition={{ duration: 0.18, ease: SONG_EASE }}
                 >
                   {pinnedProfiles.length === 0 ? (
-                    <Link
-                      href="/onboarding"
-                      className="flex items-center justify-between gap-3 rounded-xl reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3.5 py-3 transition-colors group"
-                    >
-                      <span className="text-xs text-[var(--text-muted)]">
-                        尚無收藏命造，透過啟盤儀式建立
-                      </span>
-                      <span className="text-xs font-bold tone-brand inline-flex items-center gap-0.5 shrink-0">
-                        啟盤
-                        <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                      </span>
-                    </Link>
+                    activeForm ? (
+                      <Link
+                        href="/onboarding"
+                        className="flex items-center justify-between gap-3 rounded-xl reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3.5 py-3 transition-colors group"
+                      >
+                        <span className="text-xs text-[var(--text-muted)]">
+                          尚未釘選親友命造，可透過開卷儀式新增
+                        </span>
+                        <span className="text-xs font-bold tone-brand inline-flex items-center gap-0.5 shrink-0">
+                          新增
+                          <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                        </span>
+                      </Link>
+                    ) : (
+                      <div className="rounded-xl reading-well border border-[var(--border-subtle)] px-3.5 py-3 text-xs text-[var(--text-muted)]">
+                        完成上方開卷儀式後，你的個人與親友命造將自動收錄於此。
+                      </div>
+                    )
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {pinnedProfiles.map((p) => (
