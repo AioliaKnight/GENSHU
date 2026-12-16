@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.87] — 2026-12-16 — 新增 `monorepo-and-monetization` Skill 與 Monorepo / Supabase / IAP / i18n 開源倉儲收錄
+- **新增專案級工程 Skill（`skills/monorepo-and-monetization/SKILL.md`）**：
+  - 整合 `vercel/turborepo`（單一核心多殼 Monorepo 與 `workspace:*` 快取管線）、`supabase/agent-skills`（Postgres RLS `(SELECT auth.uid())` 與 `(user_id, product_id)` 多 SKU 複合帳本）、`RevenueCat/purchases-capacitor`（雙平台 IAP 託管、iOS WebKit `@capacitor/preferences` 防清除、`Purchases.logIn(user.id)` 與 Webhook 冪等驗簽）及 `amannn/next-intl`（`en` / `zh-TW` / `ja` 字典架構）。
+- **開源倉儲目錄與文件同步**：
+  - `scripts/sync-knowledge-db.mjs` 新增收錄 `vercel/turborepo`、`supabase/agent-skills`、`RevenueCat/purchases-capacitor`、`amannn/next-intl`（共 121 個精選倉儲）；同步更新 `docs/README.md` 與 `ARCHITECTURE.md`。
+
 ## [v9.86] — 2026-12-16 — AI 全權接管完整架構定版與「GENSHU 單品拆包 → 旗艦匯流」多應用藍圖
 - **內部架構與商業文件全線完備（AI Autonomous Takeover Ready）**：
   - **`AGENTS.md`（§6）與 `docs/AI_DEVELOPER_GUIDE.md`（§7）**：建立完整的 AI 自動化接管契約，明確定義現行單倉驗證基準（`v9.86`）與未來 **Single-Core, Multi-App Monorepo**（`packages/core`、`packages/ui`、`packages/entitlements`、`apps/app-{tarot,bazi,ziwei}`、`apps/web-flagship`）之無縫抽離路徑與 `Test #66` 零污染不變量。

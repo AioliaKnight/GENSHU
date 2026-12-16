@@ -145,6 +145,10 @@ const CURATED_REPOS = [
   { repo: "adobe/react-spectrum", domain: "Adobe React Aria 跨裝置焦點管理・上下文說明與漸進式揭露規範", camp: "跨體系演算法", books: ["React Aria", "ContextualHelp Pattern"] },
   { repo: "ariakit/ariakit", domain: "Roving Tabindex 鍵盤巡航與零延遲複合元件無障礙實作庫", camp: "跨體系演算法", books: ["Roving Tabindex", "Composite Widgets"] },
   { repo: "touchine-ojo/OJO-Design-Skills", domain: "8pt 間距系統・編輯級留白節奏與裝置密度分層設計規範", camp: "跨體系演算法", books: ["8pt Spacing Grid", "Editorial Card Density"] },
+  { repo: "vercel/turborepo", domain: "單一核心多殼應用（Single-Core Multi-App Monorepo）任務管線與快取邊界規範", camp: "跨體系演算法", books: ["Turborepo Skill", "Monorepo Workspace Architecture"] },
+  { repo: "supabase/agent-skills", domain: "PostgreSQL 效能索引・Row-Level Security (RLS) 與 Single GENSHU ID 帳號安全規範", camp: "跨體系演算法", books: ["Supabase Postgres Best Practices", "RLS Policy Design"] },
+  { repo: "RevenueCat/purchases-capacitor", domain: "iOS StoreKit / Android Play Billing 雙平台訂閱託管與 Web 匯流 SDK", camp: "跨體系演算法", books: ["RevenueCat Capacitor", "Cross-Platform IAP Entitlements"] },
+  { repo: "amannn/next-intl", domain: "Next.js App Router 型別安全多語系字典（en / zh-TW / ja）國際化基礎架構", camp: "跨體系演算法", books: ["Next-Intl Typed i18n", "App Router Localization"] },
 ];
 
 const DISCOVERY_TOPICS = [

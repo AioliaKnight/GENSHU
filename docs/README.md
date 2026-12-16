@@ -34,6 +34,7 @@
 | [`skills/cis-editorial-design/SKILL.md`](../skills/cis-editorial-design/SKILL.md) | **CIS v6.2 編輯美學與 A11y 驗證 Skill**：內化自 Anthropic `frontend-design` × Vercel `web-design-guidelines` × Superpowers 驗證紀律 |
 | [`skills/mobile-ux-and-a11y/SKILL.md`](../skills/mobile-ux-and-a11y/SKILL.md) | 手機優先觸控 UX、零隱藏導覽與 WCAG 2.2 無障礙規範（整合 `vercel-labs/agent-skills` 與 `ui-ux-pro-max-skill`） |
 | [`skills/playwright-e2e-and-tdd/SKILL.md`](../skills/playwright-e2e-and-tdd/SKILL.md) | 系統化除錯、Playwright 20 路由 E2E 與防回歸 TDD 驗證階梯（整合 `obra/superpowers` 與 `playwright-skill`） |
+| [`skills/monorepo-and-monetization/SKILL.md`](../skills/monorepo-and-monetization/SKILL.md) | **單一核心多應用 Monorepo 與訂閱變現 Skill**：整合 `vercel/turborepo`、`supabase/agent-skills`、`RevenueCat/purchases-capacitor` 與 `next-intl` |
 | [`skills/svg-craft/SKILL.md`](../skills/svg-craft/SKILL.md) | **有機向量與古碑 SVG Skill**：盧恩字型提取、`perfect-freehand` 雕刻輪廓與濾鏡規範 |
 
 ### B. 計算玄學與數學理論規格（Computational Metaphysics R&D）
