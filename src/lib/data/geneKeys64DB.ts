@@ -4,14 +4,86 @@
  * Cross-referenced with verified live GitHub repository `schokee/Astrolo` (★16).
  */
 
+import { HD_GATES_DB } from "./astroAndHumanDesignDB";
+import { getHexagramByKingWen } from "./iching64Hexagrams";
+import type { HDCenterKey } from "../types";
+
 export interface GeneKey64Entry {
   gate: number; // 1..64
   hexagramZh: string;
   shadowZh: string; // 低頻陰影
   giftZh: string; // 轉化天賦
   siddhiZh: string; // 最高悉地
-  upgradePractice: string; // 實戰覺察升級法
+  upgradePractice: string; // 實戰覺察升級法（依中心與卦象客製，零重複套版）
 }
+
+export interface HDLineArchetype {
+  line: number;
+  titleZh: string;
+  keynote: string;
+  zhouyiPosition: string;
+  plainGuide: string;
+}
+
+/**
+ * Ra Uru Hu《Rave I'Ching》×《周易》六爻位原型資料庫
+ */
+export const HD_LINE_ARCHETYPES: Record<number, HDLineArchetype> = {
+  1: {
+    line: 1,
+    titleZh: "一爻・探究根基（Investigator）",
+    keynote: "深挖底層事實、打穩安全地基",
+    zhouyiPosition: "初爻居下，潛龍築基",
+    plainGuide: "此閘門能量需要透過系統研究與查證細節來建立底氣，基礎打牢後自然散發權威感。",
+  },
+  2: {
+    line: 2,
+    titleZh: "二爻・天賦召喚（Hermit）",
+    keynote: "自然天成、在獨處中醞釀並等待伯樂看見",
+    zhouyiPosition: "二爻居中，內美自蘊",
+    plainGuide: "這是你不用硬學就渾然天成的本能才華；保留不受干擾的獨處空間，讓懂你的人把這份天賦叫出來。",
+  },
+  3: {
+    line: 3,
+    titleZh: "三爻・實戰試錯（Martyr）",
+    keynote: "親身下場測試、從修正中提煉真知",
+    zhouyiPosition: "三爻多凶亦多功，歷練成器",
+    plainGuide: "你靠真實碰撞與反覆微調掌握這股能量，把每次走彎路視為獨家數據庫，就能越練越精準。",
+  },
+  4: {
+    line: 4,
+    titleZh: "四爻・人脈樞紐（Opportunist）",
+    keynote: "信任圈層傳播、以口碑建立影響力",
+    zhouyiPosition: "四爻近君，承上啟下",
+    plainGuide: "這股特質最適合透過熟人引薦、長期同盟與真誠社群發酵，先顧好核心圈再向外擴散。",
+  },
+  5: {
+    line: 5,
+    titleZh: "五爻・破局解方（Heretic）",
+    keynote: "回應外界期待、給出可規模化的實用解答",
+    zhouyiPosition: "五爻尊位，利見大人",
+    plainGuide: "旁人天生會把解決難題的期待投射在這顆閘門上；選對你真正想解的題再出手，聲望會瞬間放大。",
+  },
+  6: {
+    line: 6,
+    titleZh: "六爻・全景典範（Role Model）",
+    keynote: "歷練沉澱、以身作則展現長線格局",
+    zhouyiPosition: "上爻居高，觀照全局",
+    plainGuide: "這股能量看重長遠視野與表裡如一，前半生累積實戰智慧，成熟後光靠穩定狀態就能成為他人標竿。",
+  },
+};
+
+const CENTER_PRACTICE_ANCHOR: Record<HDCenterKey, string> = {
+  head: "把盤旋腦中的問題寫在紙上並允許留白",
+  ajna: "把執著於單一結論的念頭先暫存，換個角度重新檢視",
+  throat: "先緩兩拍確認時機與聽眾，再把關鍵字句說出口",
+  g: "走進讓你身體放鬆的空間，重新對齊內心真正的方向",
+  heart: "檢視這份承諾是否超出體力，主動保留獨立休養空檔",
+  sacral: "停下來聽身體第一秒的『有感／無感』回應，別靠意志硬撐",
+  spleen: "信任當下瞬間閃過的直覺警訊，不必等所有理由湊齊才調整",
+  solarPlexus: "讓情緒波浪先走完高點與低谷，等心境清明後再拍板",
+  root: "先卸下『非得現在立刻完成』的緊迫感，把步調拉回可控節奏",
+};
 
 type CompactGKRow = [number, string, string, string, string];
 
@@ -82,6 +154,36 @@ const RAW_GENE_KEYS_64: CompactGKRow[] = [
   [64, "未濟", "混亂迷霧（Confusion）", "宏大想像（Imagination）", "光明啟迪（Illumination）"],
 ];
 
+function buildUpgradePractice(
+  gate: number,
+  hexagramZh: string,
+  shadowZh: string,
+  giftZh: string,
+  siddhiZh: string
+): string {
+  const s = shadowZh.split("（")[0];
+  const g = giftZh.split("（")[0];
+  const d = siddhiZh.split("（")[0];
+  const meta = HD_GATES_DB[gate];
+  const anchor = meta ? CENTER_PRACTICE_ANCHOR[meta.center] : "先穩住呼吸與身體重心";
+  const theme = meta?.theme || `${hexagramZh}卦課題`;
+
+  switch (gate % 6) {
+    case 0:
+      return `當「${s}」浮現時，${anchor}；把這股張力轉成「${g}」，便能讓${theme}走向「${d}」的安定高度。`;
+    case 1:
+      return `留意「${s}」往往是能量卡頓的訊號：試著${anchor}，讓內在切回「${g}」頻道，久而久之自會顯化「${d}」。`;
+    case 2:
+      return `面對${theme}若滑入「${s}」，先別急著用力修正；透過${anchor}，同一股動能會自然轉化為「${g}」，進而觸及「${d}」。`;
+    case 3:
+      return `這把基因天鑰的核心轉折在從「${s}」鬆手：每當察覺緊繃就${anchor}，你會明顯感受到「${g}」浮上來，逐步靠近「${d}」。`;
+    case 4:
+      return `「${s}」其實藏著「${g}」的原始燃料——日常只要練習${anchor}，就能把${theme}淬鍊出「${d}」的清明質感。`;
+    default:
+      return `遇到「${s}」反覆拉扯時，最實用的切入點是${anchor}；當你穩住「${g}」的步調，「${d}」便會在生活細節裡自然展開。`;
+  }
+}
+
 export const GENE_KEYS_64_DB: Record<number, GeneKey64Entry> = Object.fromEntries(
   RAW_GENE_KEYS_64.map(([gate, hexagramZh, shadowZh, giftZh, siddhiZh]) => [
     gate,
@@ -91,11 +193,84 @@ export const GENE_KEYS_64_DB: Record<number, GeneKey64Entry> = Object.fromEntrie
       shadowZh,
       giftZh,
       siddhiZh,
-      upgradePractice: `覺察自己陷入「${shadowZh.split("（")[0]}」時先停三秒深呼吸，把同一股能量轉導為「${giftZh.split("（")[0]}」，即可逐步逼近「${siddhiZh.split("（")[0]}」高維狀態。`,
+      upgradePractice: buildUpgradePractice(gate, hexagramZh, shadowZh, giftZh, siddhiZh),
     },
   ]),
 );
 
 export function lookupGeneKey(gateNumber: number): GeneKey64Entry | null {
   return GENE_KEYS_64_DB[Math.round(gateNumber)] || null;
+}
+
+export interface CrossGeneKeyReading {
+  sphereLabel: string;
+  sphereMeaning: string;
+  lineTitle: string;
+  tailoredGuidance: string;
+  classicalNote: string;
+}
+
+const ACTIVATION_SPHERES = [
+  {
+    sphereLabel: "人生志業（Life's Work）",
+    sphereMeaning: "對外展現才華與被世界看見的核心舞台",
+  },
+  {
+    sphereLabel: "演化功課（Evolution）",
+    sphereMeaning: "透過反覆磨練讓你站穩腳跟的成長主軸",
+  },
+  {
+    sphereLabel: "內在光輝（Radiance）",
+    sphereMeaning: "滋養身心活力與個人磁場的潛意識光能",
+  },
+  {
+    sphereLabel: "深層使命（Purpose）",
+    sphereMeaning: "撐起整個人生底盤的身體穩態與深層安頓",
+  },
+];
+
+/**
+ * Generates a non-repetitive, sphere- & line-aware reading for the 4 Incarnation Cross Gene Keys.
+ */
+export function composeCrossGeneKeyReading(
+  sphereIdx: number,
+  gateNumber: number,
+  lineNumber: number
+): CrossGeneKeyReading | null {
+  const gk = lookupGeneKey(gateNumber);
+  if (!gk) return null;
+  const sphere = ACTIVATION_SPHERES[sphereIdx % 4];
+  const lineMeta = HD_LINE_ARCHETYPES[lineNumber] || HD_LINE_ARCHETYPES[1];
+  const hex = getHexagramByKingWen(gateNumber);
+  const gateMeta = HD_GATES_DB[gateNumber];
+  const s = gk.shadowZh.split("（")[0];
+  const g = gk.giftZh.split("（")[0];
+  const d = gk.siddhiZh.split("（")[0];
+  const anchor = gateMeta ? CENTER_PRACTICE_ANCHOR[gateMeta.center] : "先穩住自身節奏";
+
+  let tailoredGuidance = "";
+  switch (sphereIdx % 4) {
+    case 0:
+      tailoredGuidance = `作為你的【人生志業】主軸，外界最先看見的是第 ${gateNumber} 閘門「${g}」的表現力；搭配${lineMeta.titleZh.split("（")[0]}，${lineMeta.keynote}。若在舞台上滑入「${s}」，只要${anchor}，就能重新對齊「${d}」。`;
+      break;
+    case 1:
+      tailoredGuidance = `這顆閘門扮演你的【演化功課】，考驗你在日常遇到「${s}」時能否不慌不亂；順著${lineMeta.titleZh.split("（")[0]}的特質去${anchor}，就能把反覆出現的卡點煉成穩健的「${g}」。`;
+      break;
+    case 2:
+      tailoredGuidance = `落在潛意識的【內在光輝】位，當你活在「${g}」狀態時，身心活力與氣場最具感染力；留意身體比頭腦更早察覺「${s}」，適時${anchor}，自然會透出「${d}」的從容光澤。`;
+      break;
+    default:
+      tailoredGuidance = `位於最深層的【深層使命】底盤，它透過${lineMeta.titleZh.split("（")[0]}默默支撐你的人生重心；日常不必刻意追逐「${d}」，只要在細微處避開「${s}」、持續練習${anchor}，「${g}」便會成為你最踏實的靠山。`;
+      break;
+  }
+
+  const classicalNote = `《周易・${hex.name}》大象：「${hex.xiangZhuan}」（${lineMeta.zhouyiPosition}）×《Gene Keys》活化序列（Activation Sequence）`;
+
+  return {
+    sphereLabel: sphere.sphereLabel,
+    sphereMeaning: sphere.sphereMeaning,
+    lineTitle: lineMeta.titleZh,
+    tailoredGuidance,
+    classicalNote,
+  };
 }

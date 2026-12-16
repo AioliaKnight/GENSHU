@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.33] - 2026-12-17
+### Improved (Human Design Incarnation Cross 4-Pillar Decoder, Anti-Template 64 Gene Keys & Deep 64-Gate Inspector)
+- **消除全 64 基因天命實踐文案高度重複（`geneKeys64DB.ts`, `HumanDesignPanel.tsx`）**：全面移除 64 閘門共用「先停三秒深呼吸」的單一模板，改依九大能量中心對應的身心覺察錨點（`CENTER_PRACTICE_ANCHOR`）與 6 套輪轉句型重建 `upgradePractice`；並新增《Rave I'Ching》×《周易》六爻位原型庫（`HD_LINE_ARCHETYPES`）與活化序列四球位客製解讀（`composeCrossGeneKeyReading`，區分人生志業、演化功課、內在光輝、深層使命四重語境並附《周易》大象傳）。
+- **補齊輪迴交叉四柱互動解構（`humanDesignBridgingDB.ts`, `HumanDesignPanel.tsx`）**：於人生角色分頁補上右角度／並列／左角度交叉理則（引用《The Incarnation Crosses by Profile》）與四柱可點擊卡片（個性太陽／個性地球／設計太陽／設計地球），標註爻位、天賦與《周易》大象傳並支援一鍵跳轉深讀。
+- **升級 64 閘門點擊詳解專卡（`buildGateDeepInspection`, `HumanDesignPanel.tsx`）**：點擊任一星曜閘門時，同步呈現所屬能量中心、本命啟動星曜與六爻解說、所屬通道狀態（已完整接通或懸掛等待對岸閘門）、基因天命三階頻率光譜，以及《周易》原典卦辭、大象傳與《Rave I'Ching》出處（知識庫擴充至 2,301.3 KB / 34,945 行）。
+
 ## [v11.32] - 2026-12-17
 ### Fixed & Improved (Human Design Bridging Gates Graph Solver, Anti-Template Narratives & Classical Provenance)
 - **修復人類圖橋接閘門三大演算法與顯示盲點（`humanDesignBridgingDB.ts`, `HumanDesignPanel.tsx`）**：

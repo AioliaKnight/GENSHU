@@ -11,7 +11,8 @@
 
 import type { HDCenterKey, HumanDesignResult } from "@/lib/types";
 import { HD_GATES_DB } from "@/lib/data/astroAndHumanDesignDB";
-import { GENE_KEYS_64_DB } from "@/lib/data/geneKeys64DB";
+import { GENE_KEYS_64_DB, HD_LINE_ARCHETYPES } from "@/lib/data/geneKeys64DB";
+import { getHexagramByKingWen } from "@/lib/data/iching64Hexagrams";
 import { ALL_CHANNELS } from "./humanDesignChannelsDB";
 
 export interface EnergyIsland {
@@ -51,12 +52,55 @@ export interface WideSplitRelay {
 
 export interface CrossGatePillar {
   role: "個性太陽（意識主軸）" | "個性地球（意識扎根）" | "設計太陽（潛意識天賦）" | "設計地球（身體穩態）";
+  sphereTag: string;
   gate: number;
   line: number;
+  lineTitle: string;
+  linePlainNote: string;
   iching: string;
+  ichingXiangZhuan: string;
   theme: string;
   gift: string;
   shadow: string;
+}
+
+export interface GateDeepInspection {
+  gate: number;
+  centerKey: HDCenterKey;
+  centerName: string;
+  theme: string;
+  gift: string;
+  shadow: string;
+  ichingUnicode: string;
+  ichingName: string;
+  ichingGuaCi: string;
+  ichingXiangZhuan: string;
+  ichingPlainMeaning: string;
+  channels: {
+    channelId: string;
+    channelName: string;
+    circuit: string;
+    channelType: string;
+    partnerGate: number;
+    partnerIching: string;
+    isComplete: boolean;
+    keynote: string;
+  }[];
+  activations: {
+    side: "意識黑星" | "設計紅星";
+    planet: string;
+    symbol: string;
+    line: number;
+    lineTitle: string;
+    linePlainGuide: string;
+  }[];
+  geneKey?: {
+    shadowZh: string;
+    giftZh: string;
+    siddhiZh: string;
+    upgradePractice: string;
+  };
+  classicalProvenance: string;
 }
 
 export type SplitBridgeMode =
@@ -74,6 +118,7 @@ export interface HumanDesignStructureAnalysis {
   splitMode: SplitBridgeMode;
   bridgingGates: BridgingGateHit[];
   wideSplitRelays: WideSplitRelay[];
+  crossAngleGuide: string;
   crossPillars: CrossGatePillar[];
 }
 
@@ -617,16 +662,23 @@ export function analyzeHumanDesignStructure(hd: HumanDesignResult): HumanDesignS
 
   const makePillar = (
     role: CrossGatePillar["role"],
+    sphereTag: string,
     act: { gate: number; line: number } | undefined
   ): CrossGatePillar => {
     const gate = act?.gate || 1;
     const line = act?.line || 1;
     const meta = HD_GATES_DB[gate];
+    const lineMeta = HD_LINE_ARCHETYPES[line] || HD_LINE_ARCHETYPES[1];
+    const hex = getHexagramByKingWen(gate);
     return {
       role,
+      sphereTag,
       gate,
       line,
-      iching: meta?.iching || `第${gate}卦`,
+      lineTitle: lineMeta.titleZh.split("（")[0],
+      linePlainNote: lineMeta.keynote,
+      iching: meta?.iching || hex.name,
+      ichingXiangZhuan: hex.xiangZhuan,
       theme: meta?.theme || "核心天賦主題",
       gift: meta?.gift || "高頻天賦顯化",
       shadow: meta?.shadow || "低頻制約盲點",
@@ -634,11 +686,18 @@ export function analyzeHumanDesignStructure(hd: HumanDesignResult): HumanDesignS
   };
 
   const crossPillars: CrossGatePillar[] = [
-    makePillar("個性太陽（意識主軸）", pSun),
-    makePillar("個性地球（意識扎根）", pEarth),
-    makePillar("設計太陽（潛意識天賦）", dSun),
-    makePillar("設計地球（身體穩態）", dEarth),
+    makePillar("個性太陽（意識主軸）", "70% 主軸・人生志業", pSun),
+    makePillar("個性地球（意識扎根）", "意識平衡・演化功課", pEarth),
+    makePillar("設計太陽（潛意識天賦）", "身體光能・內在光輝", dSun),
+    makePillar("設計地球（身體穩態）", "根基底盤・深層使命", dEarth),
   ];
+
+  const crossName = hd.incarnationCross || "";
+  const crossAngleGuide = crossName.includes("左角度")
+    ? "左角度交叉（Left Angle Cross，對應 5/1、5/2、6/2、6/3）：依《The Incarnation Crosses by Profile》理則，屬跨人際業力軌跡，你的人生主線會在與重要夥伴、群眾或客戶的真實交會中不斷被推進。"
+    : crossName.includes("並列")
+    ? "並列交叉（Juxtaposition Cross，對應 4/1）：依《The Incarnation Crosses by Profile》理則，屬高度專一的固定軌跡，把核心天賦深耕成獨門軌道最能發揮長期複利。"
+    : "右角度交叉（Right Angle Cross，對應 1/3–4/6）：依《The Incarnation Crosses by Profile》理則，屬個人宿命軌跡，先忠實活出自己的好奇與內在權威，生命主題便會水到渠成。";
 
   return {
     definition: hd.definition,
@@ -648,6 +707,94 @@ export function analyzeHumanDesignStructure(hd: HumanDesignResult): HumanDesignS
     splitMode,
     bridgingGates,
     wideSplitRelays,
+    crossAngleGuide,
     crossPillars,
+  };
+}
+/**
+ * Builds a complete, non-templated deep dossier for any clicked Gate (1..64),
+ * uniting 《周易》64-hexagram classics, Ra Uru Hu《Rave I'Ching》6-line & channel status,
+ * and Richard Rudd《Gene Keys》frequency spectrum.
+ */
+export function buildGateDeepInspection(
+  hd: HumanDesignResult,
+  gateNumber: number
+): GateDeepInspection | null {
+  const g = Math.round(gateNumber);
+  const meta = HD_GATES_DB[g];
+  if (!meta) return null;
+
+  const hex = getHexagramByKingWen(g);
+  const activeChannelSet = new Set(hd.channels.map((c) => c.id));
+  const channels = ALL_CHANNELS.filter((ch) => ch.gates[0] === g || ch.gates[1] === g).map((ch) => {
+    const partnerGate = ch.gates[0] === g ? ch.gates[1] : ch.gates[0];
+    const partnerMeta = HD_GATES_DB[partnerGate];
+    return {
+      channelId: ch.id,
+      channelName: ch.name,
+      circuit: ch.circuit || "集體邏輯迴路",
+      channelType: ch.channelType || "投射型",
+      partnerGate,
+      partnerIching: partnerMeta?.iching || `第${partnerGate}卦`,
+      isComplete: activeChannelSet.has(ch.id),
+      keynote: ch.keynote || ch.theme,
+    };
+  });
+
+  const activations: GateDeepInspection["activations"] = [];
+  for (const a of hd.personality) {
+    if (a.gate !== g) continue;
+    const lm = HD_LINE_ARCHETYPES[a.line] || HD_LINE_ARCHETYPES[1];
+    activations.push({
+      side: "意識黑星",
+      planet: a.planet,
+      symbol: a.symbol,
+      line: a.line,
+      lineTitle: lm.titleZh,
+      linePlainGuide: lm.plainGuide,
+    });
+  }
+  for (const a of hd.design) {
+    if (a.gate !== g) continue;
+    const lm = HD_LINE_ARCHETYPES[a.line] || HD_LINE_ARCHETYPES[1];
+    activations.push({
+      side: "設計紅星",
+      planet: a.planet,
+      symbol: a.symbol,
+      line: a.line,
+      lineTitle: lm.titleZh,
+      linePlainGuide: lm.plainGuide,
+    });
+  }
+
+  const gk = GENE_KEYS_64_DB[g];
+  const primaryCh = channels[0];
+  const chClause = primaryCh
+    ? `隸屬 ${primaryCh.channelId} ${primaryCh.channelName}（${primaryCh.circuit}・${primaryCh.channelType}）`
+    : `坐落於${CENTER_ZH[meta.center]}`;
+
+  return {
+    gate: g,
+    centerKey: meta.center,
+    centerName: CENTER_ZH[meta.center],
+    theme: meta.theme,
+    gift: meta.gift,
+    shadow: meta.shadow,
+    ichingUnicode: hex.unicode,
+    ichingName: hex.name,
+    ichingGuaCi: hex.guaCi,
+    ichingXiangZhuan: hex.xiangZhuan,
+    ichingPlainMeaning: hex.plainMeaning,
+    channels,
+    activations,
+    geneKey: gk
+      ? {
+          shadowZh: gk.shadowZh,
+          giftZh: gk.giftZh,
+          siddhiZh: gk.siddhiZh,
+          upgradePractice: gk.upgradePractice,
+        }
+      : undefined,
+    classicalProvenance: `《周易・${hex.name}》（第 ${g} 卦）× Ra Uru Hu《Rave I'Ching》${CENTER_ZH[meta.center]}閘門，${chClause}。`,
   };
 }

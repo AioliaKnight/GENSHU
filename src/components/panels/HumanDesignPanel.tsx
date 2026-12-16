@@ -4,8 +4,8 @@ import React, { useMemo, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import type { HDCenterKey, HumanDesignResult } from "@/lib/types";
 import { HD_CHANNELS_DB, HD_GATES_DB } from "@/lib/data/astroAndHumanDesignDB";
-import { analyzeHumanDesignStructure } from "@/lib/data/humanDesignBridgingDB";
-import { lookupGeneKey } from "@/lib/data/geneKeys64DB";
+import { analyzeHumanDesignStructure, buildGateDeepInspection } from "@/lib/data/humanDesignBridgingDB";
+import { composeCrossGeneKeyReading, lookupGeneKey } from "@/lib/data/geneKeys64DB";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import { HumanDesignTransitCard } from "@/components/panels/hd/HumanDesignTransitCard";
@@ -1350,11 +1350,50 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
               人生角色 {hd.profile}（{hd.profileName}）與輪迴交叉
             </h4>
             <p className="text-xs sm:text-sm leading-relaxed">{hd.profileExplain}</p>
-            <div className="text-xs surface-elevated rounded-xl px-3.5 py-2.5 text-[var(--text-muted)]">
-              <strong className="tone-gold">輪迴交叉：</strong>
-              {hd.incarnationCross}
-              <div className="text-[10.5px] mt-0.5 opacity-80 font-mono">
-                設計紅星天文時刻（太陽精準退行 88°）：{hd.designDateUtc}
+            <div className="text-xs surface-elevated rounded-xl px-3.5 py-3 space-y-2.5 border border-[var(--border-subtle)]">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <strong className="tone-gold text-xs sm:text-[13px]">
+                    輪迴交叉：{hd.incarnationCross}
+                  </strong>
+                  <span className="text-[10px] opacity-80 font-mono text-[var(--text-muted)]">
+                    設計紅星 88°：{hd.designDateUtc}
+                  </span>
+                </div>
+                <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                  {hdStructure.crossAngleGuide}
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {hdStructure.crossPillars.map((cp) => (
+                  <button
+                    key={cp.role}
+                    type="button"
+                    onClick={() => {
+                      setSelectedGate(cp.gate);
+                      const c = HD_GATES_DB[cp.gate]?.center;
+                      if (c) setSelectedCenter(c);
+                      setDeepTab("gates");
+                    }}
+                    className="surface-card hover:border-[var(--border-strong)] rounded-lg p-2.5 border border-[var(--border-subtle)] text-left space-y-1 cursor-pointer transition-all"
+                  >
+                    <div className="flex items-center justify-between gap-1.5 flex-wrap">
+                      <span className="font-bold text-[11px] tone-cinnabar">{cp.role}</span>
+                      <span className="font-mono text-[10.5px] font-bold tone-gold">
+                        閘門 {cp.gate}.{cp.line} · {cp.iching}
+                      </span>
+                    </div>
+                    <div className="text-[10.5px] text-[var(--text-muted)]">
+                      {cp.sphereTag} · {cp.lineTitle}（{cp.linePlainNote}）
+                    </div>
+                    <p className="text-[11px] leading-relaxed text-[var(--text-main)]/90">
+                      <strong className="tone-jade">主軸天賦：</strong>{cp.gift}
+                    </p>
+                    <p className="text-[10px] text-[var(--text-muted)] leading-snug">
+                      《周易》大象：{cp.ichingXiangZhuan}
+                    </p>
+                  </button>
+                ))}
               </div>
             </div>
 
@@ -1577,30 +1616,44 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                     輪迴交叉四軸 × 基因天命（Gene Keys 64 閘門：陰影 → 天賦 → 悉地）
                   </div>
                   <MotionStaggerGrid className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {coreGates.map(({ role, act, gk, pill }) => (
-                      <MotionStaggerItem key={role}>
-                        <div className="surface-elevated card-interactive rounded-xl p-3 border border-[var(--border-subtle)] space-y-1.5 text-xs h-full">
-                          <div className="flex items-center justify-between gap-1.5">
-                            <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${pill}`}>
-                              {role}
-                            </span>
-                            <span className="font-mono text-[10.5px] font-bold text-[var(--text-muted)]">
-                              閘門 {act!.gate}.{act!.line} · {gk!.hexagramZh}卦
-                            </span>
+                    {coreGates.map(({ role, act, gk, pill }, sphereIdx) => {
+                      const crossReading = composeCrossGeneKeyReading(sphereIdx, act!.gate, act!.line);
+                      return (
+                        <MotionStaggerItem key={role}>
+                          <div className="surface-elevated card-interactive rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2 text-xs h-full">
+                            <div className="flex items-center justify-between gap-1.5 flex-wrap">
+                              <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${pill}`}>
+                                {role}
+                              </span>
+                              <span className="font-mono text-[10.5px] font-bold text-[var(--text-muted)]">
+                                閘門 {act!.gate}.{act!.line} · {gk!.hexagramZh}卦
+                              </span>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-1 font-serif-editorial font-bold text-xs tracking-wide">
+                              <span className="tone-cinnabar">{gk!.shadowZh.split("（")[0]}</span>
+                              <span className="opacity-50">→</span>
+                              <span className="tone-jade">{gk!.giftZh.split("（")[0]}</span>
+                              <span className="opacity-50">→</span>
+                              <span className="tone-gold">{gk!.siddhiZh.split("（")[0]}</span>
+                            </div>
+                            {crossReading && (
+                              <div className="text-[10.5px] text-[var(--text-muted)]">
+                                {crossReading.sphereLabel} · {crossReading.lineTitle}
+                              </div>
+                            )}
+                            <p className="text-[11.5px] text-[var(--text-main)]/92 leading-[1.74]">
+                              {crossReading ? crossReading.tailoredGuidance : gk!.upgradePractice}
+                            </p>
+                            {crossReading && (
+                              <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]/70">
+                                <span className="font-semibold tone-gold">典籍脈絡：</span>
+                                {crossReading.classicalNote}
+                              </p>
+                            )}
                           </div>
-                          <div className="flex flex-wrap items-center gap-1 font-serif-editorial font-bold text-xs tracking-wide">
-                            <span className="tone-cinnabar">{gk!.shadowZh.split("（")[0]}</span>
-                            <span className="opacity-50">→</span>
-                            <span className="tone-jade">{gk!.giftZh.split("（")[0]}</span>
-                            <span className="opacity-50">→</span>
-                            <span className="tone-gold">{gk!.siddhiZh.split("（")[0]}</span>
-                          </div>
-                          <p className="text-[11.5px] text-[var(--text-muted)] leading-[1.72]">
-                            {gk!.upgradePractice}
-                          </p>
-                        </div>
-                      </MotionStaggerItem>
-                    ))}
+                        </MotionStaggerItem>
+                      );
+                    })}
                   </MotionStaggerGrid>
                 </div>
               );
@@ -1618,31 +1671,110 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
           <span className="text-[11px] text-[var(--text-muted)]">點擊任一閘門查看對應易經卦與高低頻解說</span>
         </div>
 
-        {HD_GATES_DB[selectedGate] && (
-          <div
-            key={`gate-${selectedGate}`}
-            className="surface-elevated rounded-xl p-3.5 border border-[var(--accent-gold)]/50 space-y-1.5 text-xs animate-scroll-reveal"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <strong className="font-serif-editorial text-sm tone-cinnabar">
-                第 {selectedGate} 號閘門 · {HD_GATES_DB[selectedGate].theme}
-              </strong>
-              <span className="text-[11px] px-2 py-0.5 rounded-full pill-gold font-bold">
-                對應周易：《{HD_GATES_DB[selectedGate].iching}》
-              </span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-              <div className="rounded-lg px-2.5 py-1.5 pill-jade">
-                <strong>✦ 高頻天賦：</strong>
-                {HD_GATES_DB[selectedGate].gift}
+        {(() => {
+          const insp = buildGateDeepInspection(hd, selectedGate);
+          if (!insp) return null;
+          return (
+            <div
+              key={`gate-${selectedGate}`}
+              className="surface-elevated rounded-xl p-4 border border-[var(--accent-gold)]/50 space-y-2.5 text-xs animate-scroll-reveal"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <strong className="font-serif-editorial text-sm sm:text-[15px] tone-cinnabar">
+                  {insp.ichingUnicode} 第 {insp.gate} 號閘門 · {insp.theme}
+                </strong>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[10.5px] px-2 py-0.5 rounded-full pill-indigo font-bold">
+                    {insp.centerName}
+                  </span>
+                  <span className="text-[10.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
+                    《周易・{insp.ichingName}》
+                  </span>
+                </div>
               </div>
-              <div className="rounded-lg px-2.5 py-1.5 pill-cinnabar">
-                <strong>▸ 低頻提醒：</strong>
-                {HD_GATES_DB[selectedGate].shadow}
+
+              {insp.activations.length > 0 && (
+                <div className="space-y-1.5 pt-0.5">
+                  {insp.activations.map((act, i) => (
+                    <div
+                      key={`${act.side}-${act.planet}-${i}`}
+                      className="surface-card rounded-lg px-3 py-2 border border-[var(--border-subtle)] space-y-0.5"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <span className={`font-bold text-[11px] ${act.side === "設計紅星" ? "tone-cinnabar" : "tone-gold"}`}>
+                          {act.side} · {act.symbol} {act.planet}（{insp.gate}.{act.line}）
+                        </span>
+                        <span className="text-[10.5px] text-[var(--text-muted)] font-medium">
+                          {act.lineTitle}
+                        </span>
+                      </div>
+                      <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                        {act.linePlainGuide}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div className="rounded-lg px-3 py-2 pill-jade leading-relaxed">
+                  <strong>高頻天賦：</strong>
+                  {insp.gift}
+                </div>
+                <div className="rounded-lg px-3 py-2 pill-cinnabar leading-relaxed">
+                  <strong>低頻提醒：</strong>
+                  {insp.shadow}
+                </div>
+              </div>
+
+              {insp.channels.length > 0 && (
+                <div className="space-y-1">
+                  {insp.channels.map((ch) => (
+                    <div
+                      key={ch.channelId}
+                      className="rounded-lg px-3 py-2 surface-card border border-[var(--border-subtle)] text-[11px] leading-relaxed space-y-0.5"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <span className="font-bold text-[var(--text-main)]">
+                          所屬通道：{ch.channelId} {ch.channelName}（{ch.circuit}・{ch.channelType}）
+                        </span>
+                        <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${ch.isComplete ? "pill-jade" : "pill-neutral"}`}>
+                          {ch.isComplete ? "本命已完整接通" : `懸掛閘門・對岸第 ${ch.partnerGate} 號（${ch.partnerIching}）`}
+                        </span>
+                      </div>
+                      <p className="text-[var(--text-muted)]">{ch.keynote}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {insp.geneKey && (
+                <div className="rounded-lg px-3 py-2 surface-card border border-[var(--border-subtle)] space-y-1 text-[11px]">
+                  <div className="flex flex-wrap items-center gap-1.5 font-serif-editorial font-bold">
+                    <span className="text-[var(--text-muted)] font-sans text-[10.5px]">基因天命光譜：</span>
+                    <span className="tone-cinnabar">{insp.geneKey.shadowZh.split("（")[0]}</span>
+                    <span className="opacity-50">→</span>
+                    <span className="tone-jade">{insp.geneKey.giftZh.split("（")[0]}</span>
+                    <span className="opacity-50">→</span>
+                    <span className="tone-gold">{insp.geneKey.siddhiZh.split("（")[0]}</span>
+                  </div>
+                  <p className="text-[var(--text-secondary)] leading-relaxed">{insp.geneKey.upgradePractice}</p>
+                </div>
+              )}
+
+              <div className="pt-1.5 border-t border-[var(--border-subtle)]/80 space-y-0.5 text-[10.5px] leading-relaxed text-[var(--text-muted)]">
+                <p>
+                  <span className="font-semibold tone-gold">周易原典：</span>
+                  卦辭「{insp.ichingGuaCi}」｜大象「{insp.ichingXiangZhuan}」
+                </p>
+                <p>
+                  <span className="font-semibold tone-indigo">典籍出處：</span>
+                  {insp.classicalProvenance}
+                </p>
               </div>
             </div>
-          </div>
-        )}
+          );
+        })()}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1.5">
