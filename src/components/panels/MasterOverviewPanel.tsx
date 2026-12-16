@@ -37,6 +37,7 @@ import { HumanManualCard } from "@/components/panels/overview/HumanManualCard";
 import { SchoolConflictArbitrationChamber } from "@/components/common/SchoolConflictArbitrationChamber";
 import { ReadingLensToggle, useReadingLens } from "@/components/common/ReadingLensToggle";
 import { ProSignalTelemetryDeck } from "@/components/common/ProSignalTelemetryDeck";
+import { ProgressiveDrawer } from "@/components/common/ProgressiveDrawer";
 import { WuXingBadge, WuXingBalanceRibbon } from "@/components/common/WuXingGlazePrimitives";
 import {
   AlertTriangle,
@@ -718,16 +719,16 @@ export function MasterOverviewPanel({
             )}
 
             {syn.fourActNarrative && (
-              <div className="space-y-3 pt-2 border-t border-[var(--border-subtle)]">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
-                    四幕深度敘事卷宗・{syn.fourActNarrative.voiceTitle}
-                  </div>
-                  <span className="text-[11px] text-[var(--text-muted)]">{syn.fourActNarrative.architectureVariant}</span>
-                </div>
+              <ProgressiveDrawer
+                title={`四幕深度敘事卷宗・${syn.fourActNarrative.voiceTitle}`}
+                subtitle={`「${syn.fourActNarrative.closingMotto}」`}
+                badge={syn.fourActNarrative.architectureVariant}
+                icon={<BookOpen className="w-4 h-4 tone-brand" />}
+                defaultOpen={false}
+              >
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
                   {syn.fourActNarrative.acts.map((act) => (
-                    <article key={act.actNumber} className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
+                    <article key={act.actNumber} className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-1.5">
                           <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded pill-brand">{act.actNumber}</span>
@@ -743,10 +744,18 @@ export function MasterOverviewPanel({
                   <span className="tone-brand mr-1.5">▸ 卷宗收束金句：</span>
                   「{syn.fourActNarrative.closingMotto}」
                 </div>
-              </div>
+              </ProgressiveDrawer>
             )}
 
-            <HumanManualCard data={data} userName={userName} onJumpTab={onNavigate} />
+            <ProgressiveDrawer
+              title="個人原廠使用說明書（決策開關・充電方式・人際雷區）"
+              subtitle="整合八字、紫微、西洋占星與人類圖的日常操作手冊，點此展開快速對照"
+              badge="操作手冊"
+              icon={<Fingerprint className="w-4 h-4 tone-gold" />}
+              defaultOpen={false}
+            >
+              <HumanManualCard data={data} userName={userName} onJumpTab={onNavigate} />
+            </ProgressiveDrawer>
           </div>
         )}
 
@@ -840,8 +849,15 @@ export function MasterOverviewPanel({
               data={data}
               title={isProFocus ? "專業工作者訊號總控台（精準核帳模式）" : "專業訊號核帳總表（Pro Telemetry）"}
             />
-      {/* 1.5 Dedicated Ten-System Panorama Matrix & Classical Books Synthesis Plate (Breathing Space Outside Hero!) */}
-      <section className="surface-card rounded-xl p-5 sm:p-6 space-y-5">
+      {/* 1.5 Progressive Drawer: Ten-System Panorama Matrix & Classical Books Synthesis */}
+      <ProgressiveDrawer
+        title="十脈全息快覽矩陣 × 古典典籍原典跨脈核帳"
+        subtitle="東方五脈（八字・紫微・奇門・飛星・易經）× 西方五脈（占星・人類圖・塔羅・靈數・盧恩）與七大古籍原典直達"
+        badge="10 脈 × 古籍原典"
+        icon={<Layers className="w-4 h-4 tone-brand" />}
+        syncOpen={isProFocus}
+      >
+      <div className="space-y-5">
         {/* 10-System Interactive Panorama Dock (East 5 × West 5) */}
         <div className="space-y-3">
           <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)] flex-wrap gap-2">
@@ -998,7 +1014,8 @@ export function MasterOverviewPanel({
             </div>
           );
         })()}
-      </section>
+      </div>
+      </ProgressiveDrawer>
 
           </div>
         )}

@@ -211,6 +211,7 @@ export function PersonalDossierPanel({
   const { lens, setLens, showNarrative, showProSignals } = useReadingLens("both");
   const [modalMonthIdx, setModalMonthIdx] = useState<number | null>(null);
   const [modalDecadeIdx, setModalDecadeIdx] = useState<number | null>(null);
+  const [rhythmTab, setRhythmTab] = useState<"playbook" | "months" | "decades">("playbook");
 
   const activeTopic = prof.topics.find((t) => t.key === activeTopicKey) || prof.topics[0];
   const isProTopic = activeTopic.key === "wealth" || activeTopic.key === "love";
@@ -345,240 +346,288 @@ export function PersonalDossierPanel({
         )}
       </section>
 
-      {/* 2B. Annual Executive Traffic-Light Playbook: Top 3 High-ROI Moves vs Top 3 Stop-Doing Traps */}
-      {(prof.practicalTopDo?.length || prof.practicalTopDont?.length) && (
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="surface-card rounded-xl p-5 space-y-3 border-l-2 border-[#1b664f]">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="font-serif-editorial text-sm sm:text-base font-bold tone-jade flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4" />
-                {data.meta.targetYear} 最值得優先落地的 3 件高回報行動
-              </h3>
-              <span className="text-[10px] px-2 py-0.5 rounded-full pill-jade font-bold">立即執行</span>
-            </div>
-            <div className="space-y-2">
-              {(prof.practicalTopDo || []).map((item, idx) => (
-                <div
-                  key={idx}
-                  className="surface-elevated rounded-xl px-3.5 py-2.5 text-xs leading-relaxed flex items-start gap-2.5"
+      {/* 2B–4 Unified Annual Rhythm & Golden Decades Console (Replaces 3 Stacked Sections!) */}
+      <section className="surface-card rounded-xl p-4 sm:p-5 space-y-4 border border-[var(--border-strong)]/65">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-[var(--border-subtle)]">
+          <div
+            role="tablist"
+            aria-label="年度節奏與大運總控分頁"
+            className="segmented-track inline-flex flex-wrap items-center gap-1 rounded-lg p-1 text-xs"
+          >
+            {([
+              { id: "playbook", label: "年度紅綠燈宜忌", badge: "3 宜 / 3 忌" },
+              { id: "months", label: "關鍵流月速覽", badge: "旺 3 / 守 3" },
+              { id: "decades", label: "黃金十年大運", badge: `${prof.goldenDecades.length} 步大運` },
+            ] as const).map((tab) => {
+              const active = rhythmTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setRhythmTab(tab.id)}
+                  className={`px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                    active
+                      ? "btn-imperial shadow-xs"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                  }`}
                 >
-                  <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-md pill-jade shrink-0">
-                    0{idx + 1}
+                  <span>{tab.label}</span>
+                  <span
+                    className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
+                      active ? "bg-black/20 text-[var(--btn-primary-text)]" : "surface-card text-[var(--text-muted)]"
+                    }`}
+                  >
+                    {tab.badge}
                   </span>
-                  <span className="text-[var(--text-main)]/93">{item}</span>
-                </div>
-              ))}
-            </div>
+                </button>
+              );
+            })}
           </div>
-
-          <div className="surface-card rounded-xl p-5 space-y-3 border-l-2 border-[#a62c22]">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="font-serif-editorial text-sm sm:text-base font-bold tone-cinnabar flex items-center gap-1.5">
-                <ShieldAlert className="w-4 h-4" />
-                {data.meta.targetYear} 最容易破財內耗的 3 大必戒紅線
-              </h3>
-              <span className="text-[10px] px-2 py-0.5 rounded-full pill-cinnabar font-bold">嚴守底線</span>
-            </div>
-            <div className="space-y-2">
-              {(prof.practicalTopDont || []).map((item, idx) => (
-                <div
-                  key={idx}
-                  className="surface-elevated rounded-xl px-3.5 py-2.5 text-xs leading-relaxed flex items-start gap-2.5"
-                >
-                  <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-md pill-cinnabar shrink-0">
-                    忌{idx + 1}
-                  </span>
-                  <span className="text-[var(--text-main)]/93">{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* 3. Compact High-Signal Key Months Strip (Zero Duplication with Overview 12-Month Bar Chart!) */}
-      <section className="surface-card rounded-xl p-4 sm:p-5 space-y-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 className="font-serif-editorial text-sm sm:text-base font-bold flex items-center gap-2">
-              <CalendarDays className="w-4 h-4 tone-cinnabar" />
-              {data.meta.targetYear} 年關鍵流月節點速覽（點選月份即開詳解彈窗）
-            </h3>
-            <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
-              精選今年最強 3 個進攻月與最須防守的 3 個月份；完整 12 月柱狀圖請見「全盤總論」。
-            </p>
-          </div>
-          {onNavigate && (
-            <button
-              type="button"
-              onClick={() => onNavigate("overview")}
-              className="text-[11px] px-3 py-1.5 rounded-xl surface-elevated font-bold tone-gold hover:border-[var(--border-strong)] inline-flex items-center gap-1 cursor-pointer"
-            >
-              看 12 月完整脈動圖 <ArrowRight className="w-3 h-3" />
-            </button>
-          )}
+          <span className="text-[11px] text-[var(--text-muted)]">
+            點選分頁快速切換年度行動紅綠燈、旺守流月節點與人生八步大運
+          </span>
         </div>
 
-        {(() => {
-          const indexed = prof.monthlyForecast.map((m, idx) => ({ m, idx }));
-          const peakTop3 = [...indexed].sort((a, b) => b.m.score - a.m.score).slice(0, 3);
-          const lowTop3 = [...indexed].sort((a, b) => a.m.score - b.m.score).slice(0, 3);
-          return (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div className="surface-elevated rounded-xl p-3 space-y-2 border border-[var(--border-subtle)]">
-                <div className="text-[11px] font-bold tone-jade">✦ 三大黃金衝刺月（提案・談薪・簽約優先）</div>
-                <div className="grid grid-cols-3 gap-2">
-                  {peakTop3.map(({ m, idx }) => (
-                    <button
-                      key={m.month}
-                      type="button"
-                      onClick={() => setModalMonthIdx(idx)}
-                      className="surface-card rounded-lg p-2.5 text-left hover:border-[var(--accent-jade)] border border-transparent transition-all cursor-pointer active:scale-[0.98]"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="font-serif-editorial font-bold text-xs">{m.monthLabel}</span>
-                        <span className="font-mono text-xs font-bold tone-jade">{m.score}</span>
-                      </div>
-                      <div className="text-[10px] text-[var(--text-muted)] truncate mt-0.5">
-                        {m.ganZhi} · {m.tenGod}
-                      </div>
-                    </button>
-                  ))}
-                </div>
+        {/* RHYTHM TAB 1: Annual Executive Traffic-Light Playbook */}
+        {rhythmTab === "playbook" && (prof.practicalTopDo?.length || prof.practicalTopDont?.length) && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="surface-elevated rounded-xl p-4 sm:p-5 space-y-3 border-l-2 border-[#1b664f]">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-serif-editorial text-sm sm:text-base font-bold tone-jade flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4" />
+                  {data.meta.targetYear} 最值得優先落地的 3 件高回報行動
+                </h3>
+                <span className="text-[10px] px-2 py-0.5 rounded-full pill-jade font-bold">立即執行</span>
               </div>
-
-              <div className="surface-elevated rounded-xl p-3 space-y-2 border border-[var(--border-subtle)]">
-                <div className="text-[11px] font-bold tone-cinnabar flex items-center gap-1">
-                  <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                  三大風控守成月（嚴忌加槓桿與情緒異動）
-                </div>
-                <div className="grid grid-cols-3 gap-2">
-                  {lowTop3.map(({ m, idx }) => (
-                    <button
-                      key={m.month}
-                      type="button"
-                      onClick={() => setModalMonthIdx(idx)}
-                      className="surface-card rounded-lg p-2.5 text-left hover:border-[var(--accent-cinnabar)] border border-transparent transition-all cursor-pointer active:scale-[0.98]"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="font-serif-editorial font-bold text-xs">{m.monthLabel}</span>
-                        <span className="font-mono text-xs font-bold tone-cinnabar">{m.score}</span>
-                      </div>
-                      <div className="text-[10px] text-[var(--text-muted)] truncate mt-0.5">
-                        {m.ganZhi} · {m.tenGod}
-                      </div>
-                    </button>
-                  ))}
-                </div>
+              <div className="space-y-2">
+                {(prof.practicalTopDo || []).map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="surface-card rounded-xl px-3.5 py-2.5 text-xs leading-relaxed flex items-start gap-2.5 border border-[var(--border-subtle)]"
+                  >
+                    <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-md pill-jade shrink-0">
+                      0{idx + 1}
+                    </span>
+                    <span className="text-[var(--text-main)]/93">{item}</span>
+                  </div>
+                ))}
               </div>
             </div>
-          );
-        })()}
-      </section>
 
-      {/* 4. Golden Decades Roadmap (人生黃金十年大運圖譜 — 點擊任一張即開彈窗詳解，免向下滑動!) */}
-      <section className="surface-card rounded-xl p-5 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h3 className="font-serif-editorial text-base sm:text-lg font-bold flex items-center gap-2">
-              <Milestone className="w-4 h-4 tone-gold" />
-              人生黃金十年路線圖（八步大運分齡全景 × 紫微大限合參）
-            </h3>
-            <p className="text-xs text-[var(--text-muted)] mt-0.5">
-              依年齡階段、前五年天干 × 後五年地支十神、原局沖合與紫微大限獨立推演；點擊任一步大運即以彈出視窗開啟完整詳解。
-            </p>
+            <div className="surface-elevated rounded-xl p-4 sm:p-5 space-y-3 border-l-2 border-[#a62c22]">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-serif-editorial text-sm sm:text-base font-bold tone-cinnabar flex items-center gap-1.5">
+                  <ShieldAlert className="w-4 h-4" />
+                  {data.meta.targetYear} 最容易破財內耗的 3 大必戒紅線
+                </h3>
+                <span className="text-[10px] px-2 py-0.5 rounded-full pill-cinnabar font-bold">嚴守底線</span>
+              </div>
+              <div className="space-y-2">
+                {(prof.practicalTopDont || []).map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="surface-card rounded-xl px-3.5 py-2.5 text-xs leading-relaxed flex items-start gap-2.5 border border-[var(--border-subtle)]"
+                  >
+                    <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-md pill-cinnabar shrink-0">
+                      忌{idx + 1}
+                    </span>
+                    <span className="text-[var(--text-main)]/93">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-          {peakDecade && (
-            <button
-              type="button"
-              onClick={() => {
-                const pi = prof.goldenDecades.findIndex((g) => g.ganZhi === peakDecade.ganZhi && g.ageRange === peakDecade.ageRange);
-                if (pi >= 0) setModalDecadeIdx(pi);
-              }}
-              className="text-xs px-3 py-1.5 rounded-lg btn-secondary font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer active:scale-95"
-            >
-              <Sparkles className="w-3.5 h-3.5 tone-brand" />
-              一生最強十年：{peakDecade.ganZhi}（{peakDecade.ageRange} · {peakDecade.score}分）
-            </button>
-          )}
-        </div>
+        )}
 
-        {/* Interactive 8-Decade Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
-          {prof.goldenDecades.map((gd, idx) => {
-            const [sy, ey] = gd.yearRange.split("–").map(Number);
-            const isCurrent = data.meta.targetYear >= sy && data.meta.targetYear <= ey;
-            const ratingPill =
-              gd.rating === "黃金爆發運"
-                ? "pill-jade"
-                : gd.rating === "穩步攀升運"
-                ? "pill-gold"
-                : gd.rating === "打底蓄能運"
-                ? "pill-indigo"
-                : "pill-cinnabar";
-            return (
-              <button
-                key={gd.ganZhi + gd.ageRange}
-                type="button"
-                onClick={() => setModalDecadeIdx(idx)}
-                className={`text-left rounded-xl p-3.5 space-y-2 border transition-colors cursor-pointer active:scale-[0.98] flex flex-col justify-between group ${
-                  isCurrent
-                    ? "antique-frame border-[var(--accent-brand)]/65"
-                    : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45"
-                }`}
-              >
-                <div className="space-y-2 w-full">
-                  <div className="flex items-center justify-between gap-1">
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-serif-editorial text-lg font-bold tone-gold group-hover:tone-cinnabar">
-                        {gd.ganZhi}
-                      </span>
-                      {isCurrent && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded seal-stamp font-bold">現行</span>
+        {/* RHYTHM TAB 2: Compact High-Signal Key Months Strip */}
+        {rhythmTab === "months" && (
+          <div className="space-y-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="font-serif-editorial text-sm sm:text-base font-bold flex items-center gap-2">
+                  <CalendarDays className="w-4 h-4 tone-cinnabar" />
+                  {data.meta.targetYear} 年關鍵流月節點速覽（點選月份即開詳解彈窗）
+                </h3>
+                <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                  精選今年最強 3 個進攻月與最須防守的 3 個月份；完整 12 月柱狀圖請見「全盤總論」。
+                </p>
+              </div>
+              {onNavigate && (
+                <button
+                  type="button"
+                  onClick={() => onNavigate("overview")}
+                  className="text-[11px] px-3 py-1.5 rounded-xl surface-elevated font-bold tone-gold hover:border-[var(--border-strong)] inline-flex items-center gap-1 cursor-pointer"
+                >
+                  看 12 月完整脈動圖 <ArrowRight className="w-3 h-3" />
+                </button>
+              )}
+            </div>
+
+            {(() => {
+              const indexed = prof.monthlyForecast.map((m, idx) => ({ m, idx }));
+              const peakTop3 = [...indexed].sort((a, b) => b.m.score - a.m.score).slice(0, 3);
+              const lowTop3 = [...indexed].sort((a, b) => a.m.score - b.m.score).slice(0, 3);
+              return (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div className="surface-elevated rounded-xl p-3 space-y-2 border border-[var(--border-subtle)]">
+                    <div className="text-[11px] font-bold tone-jade">✦ 三大黃金衝刺月（提案・談薪・簽約優先）</div>
+                    <div className="grid grid-cols-3 gap-2">
+                      {peakTop3.map(({ m, idx }) => (
+                        <button
+                          key={m.month}
+                          type="button"
+                          onClick={() => setModalMonthIdx(idx)}
+                          className="surface-card rounded-lg p-2.5 text-left hover:border-[var(--accent-jade)] border border-transparent transition-all cursor-pointer active:scale-[0.98]"
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="font-serif-editorial font-bold text-xs">{m.monthLabel}</span>
+                            <span className="font-mono text-xs font-bold tone-jade">{m.score}</span>
+                          </div>
+                          <div className="text-[10px] text-[var(--text-muted)] truncate mt-0.5">
+                            {m.ganZhi} · {m.tenGod}
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="surface-elevated rounded-xl p-3 space-y-2 border border-[var(--border-subtle)]">
+                    <div className="text-[11px] font-bold tone-cinnabar flex items-center gap-1">
+                      <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                      三大風控守成月（嚴忌加槓桿與情緒異動）
+                    </div>
+                    <div className="grid grid-cols-3 gap-2">
+                      {lowTop3.map(({ m, idx }) => (
+                        <button
+                          key={m.month}
+                          type="button"
+                          onClick={() => setModalMonthIdx(idx)}
+                          className="surface-card rounded-lg p-2.5 text-left hover:border-[var(--accent-cinnabar)] border border-transparent transition-all cursor-pointer active:scale-[0.98]"
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="font-serif-editorial font-bold text-xs">{m.monthLabel}</span>
+                            <span className="font-mono text-xs font-bold tone-cinnabar">{m.score}</span>
+                          </div>
+                          <div className="text-[10px] text-[var(--text-muted)] truncate mt-0.5">
+                            {m.ganZhi} · {m.tenGod}
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
+          </div>
+        )}
+
+        {/* RHYTHM TAB 3: Golden Decades Roadmap */}
+        {rhythmTab === "decades" && (
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h3 className="font-serif-editorial text-sm sm:text-base font-bold flex items-center gap-2">
+                  <Milestone className="w-4 h-4 tone-gold" />
+                  人生黃金十年路線圖（八步大運分齡全景 × 紫微大限合參）
+                </h3>
+                <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                  依年齡階段、前五年天干 × 後五年地支十神、原局沖合與紫微大限獨立推演；點擊任一步大運即開彈窗詳解。
+                </p>
+              </div>
+              {peakDecade && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const pi = prof.goldenDecades.findIndex((g) => g.ganZhi === peakDecade.ganZhi && g.ageRange === peakDecade.ageRange);
+                    if (pi >= 0) setModalDecadeIdx(pi);
+                  }}
+                  className="text-xs px-3 py-1.5 rounded-lg btn-secondary font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer active:scale-95"
+                >
+                  <Sparkles className="w-3.5 h-3.5 tone-brand" />
+                  一生最強十年：{peakDecade.ganZhi}（{peakDecade.ageRange} · {peakDecade.score}分）
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+              {prof.goldenDecades.map((gd, idx) => {
+                const [sy, ey] = gd.yearRange.split("–").map(Number);
+                const isCurrent = data.meta.targetYear >= sy && data.meta.targetYear <= ey;
+                const ratingPill =
+                  gd.rating === "黃金爆發運"
+                    ? "pill-jade"
+                    : gd.rating === "穩步攀升運"
+                    ? "pill-gold"
+                    : gd.rating === "打底蓄能運"
+                    ? "pill-indigo"
+                    : "pill-cinnabar";
+                return (
+                  <button
+                    key={gd.ganZhi + gd.ageRange}
+                    type="button"
+                    onClick={() => setModalDecadeIdx(idx)}
+                    className={`text-left rounded-xl p-3.5 space-y-2 border transition-colors cursor-pointer active:scale-[0.98] flex flex-col justify-between group ${
+                      isCurrent
+                        ? "antique-frame border-[var(--accent-brand)]/65"
+                        : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45"
+                    }`}
+                  >
+                    <div className="space-y-2 w-full">
+                      <div className="flex items-center justify-between gap-1">
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-serif-editorial text-lg font-bold tone-gold group-hover:tone-cinnabar">
+                            {gd.ganZhi}
+                          </span>
+                          {isCurrent && (
+                            <span className="text-[10px] px-1.5 py-0.5 rounded seal-stamp font-bold">現行</span>
+                          )}
+                        </div>
+                        <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${ratingPill}`}>
+                          {gd.rating} · {gd.score}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between gap-1 text-[11px]">
+                        <span className="font-mono text-[var(--text-muted)]">
+                          {gd.ageRange}（{gd.yearRange}）
+                        </span>
+                        {gd.stageLabel && (
+                          <span className="text-[10px] font-bold tone-indigo">{gd.stageLabel}</span>
+                        )}
+                      </div>
+                      <div className="h-1.5 rounded-full bar-track overflow-hidden">
+                        <div
+                          className="h-full rounded-full"
+                          style={{
+                            width: `${gd.score}%`,
+                            backgroundColor:
+                              gd.score >= 84 ? "#1b664f" : gd.score >= 71 ? "#8c5a14" : gd.score >= 58 ? "#3a5c8f" : "#a62c22",
+                          }}
+                        />
+                      </div>
+                      {gd.themeTitle && (
+                        <div className="text-[11px] font-bold text-[var(--text-main)] leading-snug">
+                          {gd.themeTitle}
+                        </div>
                       )}
+                      <p className="text-[11px] leading-relaxed text-[var(--text-muted)] line-clamp-2">
+                        {gd.focus}
+                      </p>
                     </div>
-                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${ratingPill}`}>
-                      {gd.rating} · {gd.score}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-1 text-[11px]">
-                    <span className="font-mono text-[var(--text-muted)]">
-                      {gd.ageRange}（{gd.yearRange}）
-                    </span>
-                    {gd.stageLabel && (
-                      <span className="text-[10px] font-bold tone-indigo">{gd.stageLabel}</span>
-                    )}
-                  </div>
-                  <div className="h-1.5 rounded-full bar-track overflow-hidden">
-                    <div
-                      className="h-full rounded-full"
-                      style={{
-                        width: `${gd.score}%`,
-                        backgroundColor:
-                          gd.score >= 84 ? "#1b664f" : gd.score >= 71 ? "#8c5a14" : gd.score >= 58 ? "#3a5c8f" : "#a62c22",
-                      }}
-                    />
-                  </div>
-                  {gd.themeTitle && (
-                    <div className="text-[11px] font-bold text-[var(--text-main)] leading-snug">
-                      {gd.themeTitle}
-                    </div>
-                  )}
-                  <p className="text-[11px] leading-relaxed text-[var(--text-muted)] line-clamp-2">
-                    {gd.focus}
-                  </p>
-                </div>
 
-                <div className="pt-1.5 border-t border-[var(--border-subtle)]/70 flex items-center justify-between gap-1 text-[10px] w-full">
-                  <span className="truncate tone-gold font-semibold">
-                    {gd.natalTrigger || gd.ziweiDecadal || "前後五年詳解"}
-                  </span>
-                  <span className="shrink-0 font-bold tone-cinnabar">開啟詳解 ↗</span>
-                </div>
-              </button>
-            );
-          })}
-        </div>
+                    <div className="pt-1.5 border-t border-[var(--border-subtle)]/70 flex items-center justify-between gap-1 text-[10px] w-full">
+                      <span className="truncate tone-gold font-semibold">
+                        {gd.natalTrigger || gd.ziweiDecadal || "前後五年詳解"}
+                      </span>
+                      <span className="shrink-0 font-bold tone-cinnabar">開啟詳解 ↗</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Modal 1: Monthly Fortune Detail Popup (Zero Scroll + Prev/Next) */}

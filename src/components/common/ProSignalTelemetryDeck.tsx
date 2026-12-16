@@ -3,14 +3,16 @@
 import React from "react";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import { auditQiongtongAndDitiansui } from "@/lib/data/baziQiongtongDitiansuiDB";
+import { ProgressiveDrawer } from "@/components/common/ProgressiveDrawer";
+import { useReadingLens } from "@/components/common/ReadingLensToggle";
 import { Activity, AlertTriangle, Crosshair, Radio, ShieldCheck } from "lucide-react";
 
 /**
- * GENSHU · 玄樞 — 專業工作者訊號核帳面板（Pro Signal Telemetry Deck, v11.2）
+ * GENSHU · 玄樞 — 專業工作者訊號核帳面板（Pro Signal Telemetry Deck, v11.4）
  *
  * 專為命理師、諮詢師與進階研究者設計：
- * 以高信噪比結構化列表呈現四柱調候、紫微壓力與四化警訊、星盤相位張力、
- * 人類圖定義與通道、流年刑沖觸發，以及東西六維落差 Δ 與離散度 σ 核帳表。
+ * 主視野呈現四脈核心訊號卡（SIG-BZ / SIG-ZW / SIG-AS / SIG-HD），
+ * 並將流年觸發佇列與六大維度 Δ/σ 核帳表收斂於可展開抽屜中（切換至「專業訊號」模式時自動展開）。
  */
 export function ProSignalTelemetryDeck({
   data,
@@ -20,6 +22,7 @@ export function ProSignalTelemetryDeck({
   title?: string;
 }) {
   const { bazi, ziwei, natalChart, humanDesign, crossVerification, masterSynthesis, qimen, fengShui, annualProfection } = data;
+  const { isProFocus } = useReadingLens("both");
   const dm = bazi.dayMaster;
   const ap = masterSynthesis.annualPanorama;
   const conflict = masterSynthesis.schoolConflictReport;
@@ -97,6 +100,8 @@ export function ProSignalTelemetryDeck({
     },
   ];
 
+  const triggerCount = (ap?.natalTriggers?.length || 0) + (conflict?.conflicts?.length || 0);
+
   return (
     <section className="surface-card rounded-xl p-5 sm:p-6 space-y-4 border border-[var(--accent-indigo)]/35">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
@@ -116,7 +121,7 @@ export function ProSignalTelemetryDeck({
         </div>
       </div>
 
-      {/* 4-Card Structured Signal Grid */}
+      {/* 4-Card Structured Signal Grid (Primary Always-Visible Telemetry) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {signalCards.map((card) => (
           <div
@@ -147,72 +152,82 @@ export function ProSignalTelemetryDeck({
         ))}
       </div>
 
-      {/* Annual Triggers & Conflict Flags Strip */}
+      {/* Progressive Drawer 1: Annual Triggers & Conflict Flags Queue */}
       {(ap?.natalTriggers?.length || conflict?.conflicts?.length) && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
-          <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2">
-            <div className="font-bold tone-gold flex items-center gap-1.5">
-              <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-              流年原局觸發與太歲訊號（{data.meta.targetYear} {ap?.ganZhi || ""}）
+        <ProgressiveDrawer
+          title="流年原局觸發與具名派系衝突佇列"
+          subtitle={`太歲 ${ap?.taiSuiStatus || "平穩"} · 觸發 ${ap?.natalTriggers?.length || 0} 條 · 派系張力佇列 ${conflict?.conflicts?.length || 0} 筆`}
+          badge={`${triggerCount} 筆訊號`}
+          icon={<AlertTriangle className="w-4 h-4 tone-gold" />}
+          syncOpen={isProFocus}
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
+            <div className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2">
+              <div className="font-bold tone-gold flex items-center gap-1.5">
+                <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                流年原局觸發與太歲訊號（{data.meta.targetYear} {ap?.ganZhi || ""}）
+              </div>
+              <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                {ap && (
+                  <span className="px-2 py-0.5 rounded pill-gold font-bold">
+                    天干{ap.ganTenGod} × 地支{ap.zhiTenGod}
+                  </span>
+                )}
+                {ap?.taiSuiStatus && (
+                  <span className="px-2 py-0.5 rounded surface-elevated border border-[var(--border-subtle)]">
+                    太歲：{ap.taiSuiStatus}
+                  </span>
+                )}
+                {(ap?.natalTriggers || []).map((tr) => (
+                  <span key={tr} className="px-2 py-0.5 rounded pill-cinnabar font-bold">
+                    觸發：{tr}
+                  </span>
+                ))}
+                {(!ap?.natalTriggers || ap.natalTriggers.length === 0) && (
+                  <span className="px-2 py-0.5 rounded pill-jade font-bold">
+                    原局四柱地支無劇烈硬沖
+                  </span>
+                )}
+              </div>
             </div>
-            <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
-              {ap && (
-                <span className="px-2 py-0.5 rounded pill-gold font-bold">
-                  天干{ap.ganTenGod} × 地支{ap.zhiTenGod}
-                </span>
-              )}
-              {ap?.taiSuiStatus && (
-                <span className="px-2 py-0.5 rounded surface-card border border-[var(--border-subtle)]">
-                  太歲：{ap.taiSuiStatus}
-                </span>
-              )}
-              {(ap?.natalTriggers || []).map((tr) => (
-                <span key={tr} className="px-2 py-0.5 rounded pill-cinnabar font-bold">
-                  觸發：{tr}
-                </span>
-              ))}
-              {(!ap?.natalTriggers || ap.natalTriggers.length === 0) && (
-                <span className="px-2 py-0.5 rounded pill-jade font-bold">
-                  原局四柱地支無劇烈硬沖
-                </span>
-              )}
-            </div>
-          </div>
 
-          <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2">
-            <div className="font-bold tone-cinnabar flex items-center gap-1.5">
-              <Activity className="w-3.5 h-3.5 shrink-0" />
-              具名派系衝突訊號佇列（依張力排序）
-            </div>
-            <div className="space-y-1">
-              {(conflict?.conflicts || []).map((c) => (
-                <div
-                  key={c.id}
-                  className="flex items-center justify-between gap-2 text-[11px] bg-[var(--bg-card)] rounded-md px-2.5 py-1 border border-[var(--border-subtle)]"
-                >
-                  <span className="truncate font-medium text-[var(--text-main)]">
-                    <span className="font-mono text-[10px] text-[var(--text-muted)] mr-1.5">
-                      [{c.category}]
+            <div className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2">
+              <div className="font-bold tone-cinnabar flex items-center gap-1.5">
+                <Activity className="w-3.5 h-3.5 shrink-0" />
+                具名派系衝突訊號佇列（依張力排序）
+              </div>
+              <div className="space-y-1">
+                {(conflict?.conflicts || []).map((c) => (
+                  <div
+                    key={c.id}
+                    className="flex items-center justify-between gap-2 text-[11px] bg-[var(--bg-elevated)] rounded-md px-2.5 py-1 border border-[var(--border-subtle)]"
+                  >
+                    <span className="truncate font-medium text-[var(--text-main)]">
+                      <span className="font-mono text-[10px] text-[var(--text-muted)] mr-1.5">
+                        [{c.category}]
+                      </span>
+                      {c.title}
                     </span>
-                    {c.title}
-                  </span>
-                  <span className="font-mono font-bold tone-cinnabar shrink-0">
-                    S={c.severity}
-                  </span>
-                </div>
-              ))}
+                    <span className="font-mono font-bold tone-cinnabar shrink-0">
+                      S={c.severity}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        </ProgressiveDrawer>
       )}
 
-      {/* 6-Dimension Quantitative Delta & Dispersion Telemetry Table */}
-      <div className="space-y-2">
-        <div className="text-xs font-bold text-[var(--text-main)] flex items-center gap-1.5">
-          <ShieldCheck className="w-3.5 h-3.5 tone-jade shrink-0" />
-          六大維度東西訊號落差（Δ）與系統離散度（σ）核帳表
-        </div>
-        <div className="overflow-x-auto rounded-xl border border-[var(--border-subtle)] surface-elevated">
+      {/* Progressive Drawer 2: 6-Dimension Quantitative Delta & Dispersion Telemetry Table */}
+      <ProgressiveDrawer
+        title="六大維度東西訊號落差（Δ）與系統離散度（σ）核帳表"
+        subtitle={`東西綜合共振 ${crossVerification.overallResonanceScore}% · 展開檢視六大領域東均／西均、Δ 落差、σ 離散度與最強反證`}
+        badge={`${crossVerification.dimensions.length} 維度明細`}
+        icon={<ShieldCheck className="w-4 h-4 tone-jade" />}
+        syncOpen={isProFocus}
+      >
+        <div className="overflow-x-auto rounded-xl border border-[var(--border-subtle)] surface-card">
           <table className="w-full text-left text-[11.5px] min-w-[600px]">
             <thead className="border-b border-[var(--border-subtle)] text-[10.5px] text-[var(--text-muted)] font-mono">
               <tr>
@@ -231,7 +246,7 @@ export function ProSignalTelemetryDeck({
                 const wAvg = dim.westAvg ?? dim.weightedScore ?? dim.confidence;
                 const delta = eAvg - wAvg;
                 return (
-                  <tr key={dim.dimension} className="hover:bg-[var(--bg-card)]/60">
+                  <tr key={dim.dimension} className="hover:bg-[var(--bg-elevated)]/60">
                     <td className="py-2 px-3 font-bold text-[var(--text-main)] whitespace-nowrap">
                       {dim.dimension}
                     </td>
@@ -282,7 +297,7 @@ export function ProSignalTelemetryDeck({
             </tbody>
           </table>
         </div>
-      </div>
+      </ProgressiveDrawer>
     </section>
   );
 }

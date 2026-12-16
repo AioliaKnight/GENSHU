@@ -4,11 +4,13 @@ import React, { useState } from "react";
 import type { SchoolConflictReport } from "@/lib/engines/schoolConflictGraphEngine";
 import { Scale, ShieldAlert, Sparkles, GitCompareArrows } from "lucide-react";
 import { useReadingLens } from "@/components/common/ReadingLensToggle";
+import { ProgressiveDrawer } from "@/components/common/ProgressiveDrawer";
 
 /**
- * GENSHU · 玄樞 — 跨派系衝突仲裁室（v11.0）
- * 呈現東方內部、流派法門、西方內部與東西跨脈的具名對撞，
- * 讓使用者看懂「為什麼不同派系說法相反」以及「誰管短期、誰管長期」。
+ * GENSHU · 玄樞 — 跨派系衝突仲裁室（v11.4）
+ * 呈現東方內部、流派法門、西方內部與東西跨脈的具名對撞：
+ * 預設直覺聚焦「兩派主張 × 分層裁決 × 雙軌實戰策略」，
+ * 並將「方法論拆解與現實生活體感」收斂於漸進式抽屜中，大幅降低畫面視覺噪音。
  */
 export function SchoolConflictArbitrationChamber({
   report,
@@ -18,7 +20,7 @@ export function SchoolConflictArbitrationChamber({
   compact?: boolean;
 }) {
   const [selectedId, setSelectedId] = useState<string>(report.conflicts[0]?.id || "");
-  const { showProSignals } = useReadingLens("both");
+  const { showProSignals, isProFocus } = useReadingLens("both");
   const active =
     report.conflicts.find((c) => c.id === selectedId) || report.conflicts[0];
 
@@ -106,7 +108,7 @@ export function SchoolConflictArbitrationChamber({
         </div>
       )}
 
-      {/* Active Conflict Detailed Dialogue & Arbitration Dossier */}
+      {/* Active Conflict Core View: A/B Voices + Layered Arbitration & Action */}
       <div className="space-y-3.5 pt-1">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 flex-wrap">
@@ -127,46 +129,30 @@ export function SchoolConflictArbitrationChamber({
           </div>
         </div>
 
-        {/* Side-by-Side School A vs School B Voices + Live Evidence */}
+        {/* Side-by-Side School A vs School B Voices */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[12.5px]">
           <div className="surface-elevated rounded-xl p-3.5 border-l-2 border-[var(--accent-jade)] space-y-2">
             <div className="font-bold tone-jade text-xs">{active.schoolAName}</div>
-            <div className="text-[11.5px] px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-[var(--text-main)] font-medium">
-              實算依據：{active.evidenceA}
-            </div>
+            {showProSignals && (
+              <div className="text-[11px] px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-[var(--text-main)] font-medium">
+                實算依據：{active.evidenceA}
+              </div>
+            )}
             <p className="leading-[1.78] text-[var(--text-secondary)]">{active.schoolAVoice}</p>
           </div>
 
           <div className="surface-elevated rounded-xl p-3.5 border-l-2 border-[var(--accent-cinnabar)] space-y-2">
             <div className="font-bold tone-cinnabar text-xs">{active.schoolBName}</div>
-            <div className="text-[11.5px] px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-[var(--text-main)] font-medium">
-              實算依據：{active.evidenceB}
-            </div>
+            {showProSignals && (
+              <div className="text-[11px] px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-[var(--text-main)] font-medium">
+                實算依據：{active.evidenceB}
+              </div>
+            )}
             <p className="leading-[1.78] text-[var(--text-secondary)]">{active.schoolBVoice}</p>
           </div>
         </div>
 
-        {/* Why They Disagree + Real-Life Feeling */}
-        {!compact && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[12.5px]">
-            <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1">
-              <div className="font-bold text-xs tone-indigo flex items-center gap-1.5">
-                <Scale className="w-3.5 h-3.5 shrink-0" />
-                為何兩派說法會相反（方法論拆解）
-              </div>
-              <p className="leading-[1.78] text-[var(--text-secondary)]">{active.whyTheyDisagree}</p>
-            </div>
-            <div className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1">
-              <div className="font-bold text-xs tone-gold flex items-center gap-1.5">
-                <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
-                在現實生活中的真實體感
-              </div>
-              <p className="leading-[1.78] text-[var(--text-secondary)]">{active.realLifeFeeling}</p>
-            </div>
-          </div>
-        )}
-
-        {/* Arbitration Rule & Dual-Track Action */}
+        {/* Arbitration Rule & Dual-Track Action (Always Visible for Actionability) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 text-[12.5px]">
           <div className="lg:col-span-5 editorial-callout callout-gold space-y-1.5">
             <div className="font-bold text-xs tone-gold">分層裁決（誰管短期・誰管長期）</div>
@@ -189,6 +175,46 @@ export function SchoolConflictArbitrationChamber({
             <p className="leading-[1.8] text-[var(--text-main)]/94">{active.dualTrackAction}</p>
           </div>
         </div>
+
+        {/* Progressive Drawer: Methodology Breakdown + Real-Life Feeling + Evidence */}
+        {!compact && (
+          <ProgressiveDrawer
+            title="深度拆解：為何兩派說法相反、現實生活體感與實算核帳"
+            subtitle={active.realLifeFeeling}
+            badge="方法論 × 體感"
+            icon={<Scale className="w-4 h-4 tone-indigo" />}
+            syncOpen={isProFocus}
+          >
+            {!showProSignals && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[11.5px]">
+                <div className="surface-card rounded-lg px-3 py-2 border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                  <strong className="tone-jade mr-1">{active.schoolAName}實算：</strong>
+                  {active.evidenceA}
+                </div>
+                <div className="surface-card rounded-lg px-3 py-2 border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                  <strong className="tone-cinnabar mr-1">{active.schoolBName}實算：</strong>
+                  {active.evidenceB}
+                </div>
+              </div>
+            )}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[12.5px]">
+              <div className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1">
+                <div className="font-bold text-xs tone-indigo flex items-center gap-1.5">
+                  <Scale className="w-3.5 h-3.5 shrink-0" />
+                  為何兩派說法會相反（方法論拆解）
+                </div>
+                <p className="leading-[1.78] text-[var(--text-secondary)]">{active.whyTheyDisagree}</p>
+              </div>
+              <div className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1">
+                <div className="font-bold text-xs tone-gold flex items-center gap-1.5">
+                  <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
+                  在現實生活中的真實體感
+                </div>
+                <p className="leading-[1.78] text-[var(--text-secondary)]">{active.realLifeFeeling}</p>
+              </div>
+            </div>
+          </ProgressiveDrawer>
+        )}
       </div>
     </section>
   );
