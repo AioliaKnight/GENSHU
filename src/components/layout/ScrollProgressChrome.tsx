@@ -62,24 +62,39 @@ export function ScrollProgressBar({ loading }: { loading: boolean }) {
  */
 export function MobileBackToTopButton() {
   const [visible, setVisible] = useState(false);
+  const ringRef = useRef<SVGCircleElement | null>(null);
+  const pctRef = useRef<HTMLSpanElement | null>(null);
+  const RING_CIRC = 2 * Math.PI * 10;
 
   useEffect(() => {
     let rafId = 0;
     const check = () => {
       rafId = 0;
-      const shouldShow = window.scrollY > 420;
+      const y = window.scrollY;
+      const shouldShow = y > 420;
       setVisible((prev) => (prev === shouldShow ? prev : shouldShow));
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, y / max));
+      if (ringRef.current) {
+        ringRef.current.style.strokeDashoffset = (RING_CIRC * (1 - ratio)).toFixed(2);
+      }
+      if (pctRef.current) {
+        pctRef.current.textContent = `${Math.round(ratio * 100)}%`;
+      }
     };
     const onScroll = () => {
       if (!rafId) rafId = window.requestAnimationFrame(check);
     };
     check();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [RING_CIRC]);
 
   if (!visible) return null;
 
@@ -98,8 +113,34 @@ export function MobileBackToTopButton() {
       title="回到頁面頂部"
       className="fixed right-3.5 bottom-[calc(5.35rem+env(safe-area-inset-bottom))] md:right-6 md:bottom-6 z-30 w-11 h-11 md:w-auto md:h-10 md:px-3.5 rounded-full surface-card border border-[var(--accent-brand)]/45 hover:border-[var(--accent-brand)] flex items-center justify-center gap-1.5 tone-brand cursor-pointer touch-manipulation btn-tactile [transform:translate3d(0,0,0)] no-print"
     >
-      <ArrowUp className="w-4 h-4 shrink-0" />
-      <span className="hidden md:inline text-xs font-semibold tracking-wide">回頂部</span>
+      <span className="relative inline-flex items-center justify-center w-6 h-6 shrink-0">
+        <svg className="w-6 h-6 -rotate-90" viewBox="0 0 24 24" aria-hidden="true">
+          <circle
+            cx="12"
+            cy="12"
+            r="10"
+            fill="none"
+            stroke="var(--border-subtle)"
+            strokeWidth="1.8"
+          />
+          <circle
+            ref={ringRef}
+            cx="12"
+            cy="12"
+            r="10"
+            fill="none"
+            stroke="var(--accent-brand)"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeDasharray={RING_CIRC.toFixed(2)}
+            strokeDashoffset={RING_CIRC.toFixed(2)}
+          />
+        </svg>
+        <ArrowUp className="w-3 h-3 absolute" />
+      </span>
+      <span className="hidden md:inline text-xs font-semibold tracking-wide">
+        回頂部 <span ref={pctRef} className="font-mono text-[11px] opacity-75 tabular-nums ml-0.5">0%</span>
+      </span>
     </button>
   );
 }

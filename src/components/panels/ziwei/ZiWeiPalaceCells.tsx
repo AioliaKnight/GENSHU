@@ -33,6 +33,7 @@ export interface ZiWeiGridCellProps {
   densityMode: GridDensityMode;
   highlightFilter: StarHighlightFilter;
   yearlyMutagenMap: Map<string, "祿" | "權" | "科" | "忌">;
+  flyingTags?: { mutagen: "祿" | "權" | "科" | "忌"; star: string; isSelf: boolean }[];
   onSelect: (index: number) => void;
 }
 
@@ -48,6 +49,7 @@ export function ZiWeiGridCell({
   densityMode,
   highlightFilter,
   yearlyMutagenMap,
+  flyingTags,
   onSelect,
 }: ZiWeiGridCellProps) {
   const isSelected = p.index === activeIdx;
@@ -78,8 +80,23 @@ export function ZiWeiGridCell({
           : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/65"
       } ${isDimmedByFilter ? "opacity-50" : "opacity-100"}`}
     >
-      {/* Top Section: Major & Minor Stars */}
+      {/* Top Section: Flying-Star Overlay Tags + Major & Minor Stars */}
       <div className="space-y-0.5 sm:space-y-1 min-w-0">
+        {flyingTags && flyingTags.length > 0 && (
+          <div className="flex flex-wrap gap-0.5 mb-0.5">
+            {flyingTags.map((ft) => (
+              <span
+                key={`${ft.mutagen}-${ft.star}`}
+                title={`${ft.isSelf ? "本宮自化" : "宮干飛化"}${ft.mutagen}（${ft.star}）`}
+                className={`inline-flex items-center px-1 py-[0.5px] rounded text-[9px] sm:text-[9.5px] font-bold leading-tight ${
+                  SIHUA_BADGE[ft.mutagen] || "pill-cinnabar"
+                }`}
+              >
+                {ft.isSelf ? `自${ft.mutagen}` : `飛${ft.mutagen}`}
+              </span>
+            ))}
+          </div>
+        )}
         {/* Major Stars */}
         <div className="flex flex-wrap gap-0.5 sm:gap-1 min-w-0">
           {p.majorStars.map((st) => {

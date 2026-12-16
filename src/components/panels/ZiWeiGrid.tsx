@@ -22,6 +22,7 @@ import {
   type StarHighlightFilter,
 } from "@/components/panels/ziwei/ziweiHelpers";
 import { ZIWEI_PATTERNS_DB } from "@/lib/data/ziweiStarsDB";
+import { TEN_STEM_SIHUA_TABLE } from "@/lib/data/ziweiSiHuaFeiXingDB";
 import {
   Compass,
   Expand,
@@ -49,6 +50,7 @@ export function ZiWeiGrid({
   const [densityMode, setDensityMode] = useState<GridDensityMode>("standard");
   const [highlightFilter, setHighlightFilter] = useState<StarHighlightFilter>("all");
   const [showAllAdjectives, setShowAllAdjectives] = useState<boolean>(false);
+  const [showFlyingStars, setShowFlyingStars] = useState<boolean>(false);
   const [inspectedAdjStar, setInspectedAdjStar] = useState<string | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -170,6 +172,44 @@ export function ZiWeiGrid({
     return { aSelf, aOpp, aT1, aT2 };
   }, [ziwei.palaces, sanFangIndices, oppIdx, trine1Idx, trine2Idx]);
 
+  // Interactive Palace-Stem Flying Star overlay (宮干飛星四化即時點亮，inspired by react-iztro)
+  const flyingStarData = useMemo(() => {
+    const empty = {
+      byPalaceIdx: new Map<number, { mutagen: "祿" | "權" | "科" | "忌"; star: string; isSelf: boolean }[]>(),
+      summary: [] as { mutagen: "祿" | "權" | "科" | "忌"; star: string; targetIdx: number; targetName: string; targetBranch: string; isSelf: boolean }[],
+    };
+    if (!showFlyingStars) return empty;
+    const row = TEN_STEM_SIHUA_TABLE[activePalace.heavenlyStem];
+    if (!row) return empty;
+    const pairs: ["祿" | "權" | "科" | "忌", string][] = [
+      ["祿", row.化祿],
+      ["權", row.化權],
+      ["科", row.化科],
+      ["忌", row.化忌],
+    ];
+    for (const [mutagen, starName] of pairs) {
+      const target = ziwei.palaces.find(
+        (pal) =>
+          pal.majorStars.some((s) => !s.borrowed && s.name === starName) ||
+          pal.minorStars.some((s) => s.name === starName)
+      );
+      if (!target) continue;
+      const isSelf = target.index === activeIdx;
+      const list = empty.byPalaceIdx.get(target.index) || [];
+      list.push({ mutagen, star: starName, isSelf });
+      empty.byPalaceIdx.set(target.index, list);
+      empty.summary.push({
+        mutagen,
+        star: starName,
+        targetIdx: target.index,
+        targetName: shortPalaceLabel(target.name),
+        targetBranch: target.earthlyBranch,
+        isSelf,
+      });
+    }
+    return empty;
+  }, [showFlyingStars, activePalace.heavenlyStem, ziwei.palaces, activeIdx]);
+
   const renderCell = (p: ZiWeiPalaceView) => (
     <ZiWeiGridCell
       key={p.earthlyBranch}
@@ -184,6 +224,7 @@ export function ZiWeiGrid({
       densityMode={densityMode}
       highlightFilter={highlightFilter}
       yearlyMutagenMap={yearlyMutagenMap}
+      flyingTags={showFlyingStars ? flyingStarData.byPalaceIdx.get(p.index) : undefined}
       onSelect={setActiveIdx}
     />
   );
@@ -452,7 +493,43 @@ export function ZiWeiGrid({
                 {opt.label}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => setShowFlyingStars((v) => !v)}
+              aria-pressed={showFlyingStars}
+              title="點亮目前選中宮位天干飛化出的祿權科忌落宮"
+              className={`shrink-0 ml-auto px-2.5 py-0.5 rounded-full font-semibold border cursor-pointer transition-colors inline-flex items-center gap-1 ${
+                showFlyingStars
+                  ? "pill-cinnabar border-[var(--accent-cinnabar)]/50"
+                  : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
+              }`}
+            >
+              <Sparkles className="w-3 h-3" />
+              宮干飛星（{activePalace.heavenlyStem}干）
+            </button>
           </div>
+          {showFlyingStars && flyingStarData.summary.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5 px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[11px]">
+              <span className="font-semibold text-[var(--text-muted)]">
+                {shortPalaceLabel(activePalace.name)}（{activePalace.heavenlyStem}干）飛化軌跡：
+              </span>
+              {flyingStarData.summary.map((item) => (
+                <button
+                  key={item.mutagen}
+                  type="button"
+                  onClick={() => setActiveIdx(item.targetIdx)}
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-semibold cursor-pointer transition-opacity hover:opacity-85 ${
+                    SIHUA_BADGE[item.mutagen] || "pill-cinnabar"
+                  }`}
+                >
+                  <span>{item.isSelf ? `自化${item.mutagen}` : `飛${item.mutagen}`}</span>
+                  <span className="opacity-85">
+                    {item.star}→{item.targetName}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* VIEW A: Zero-Horizontal-Scroll 4x4 Traditional Square Chart */}
           <div
@@ -506,6 +583,26 @@ export function ZiWeiGrid({
                       />
                     )
                   )}
+                  {showFlyingStars &&
+                    flyingStarData.summary
+                      .filter((item) => !item.isSelf && (item.mutagen === "祿" || item.mutagen === "忌"))
+                      .map((item) => {
+                        const targetAnchor = BRANCH_ANCHOR[item.targetBranch];
+                        if (!targetAnchor) return null;
+                        return (
+                          <line
+                            key={`fly-${item.mutagen}`}
+                            x1={sanFangLines.aSelf.x}
+                            y1={sanFangLines.aSelf.y}
+                            x2={targetAnchor.x}
+                            y2={targetAnchor.y}
+                            stroke={item.mutagen === "祿" ? "var(--accent-jade)" : "var(--accent-cinnabar)"}
+                            strokeWidth="0.85"
+                            strokeOpacity="0.72"
+                            strokeDasharray="2.2 1.2"
+                          />
+                        );
+                      })}
                 </svg>
               )}
 

@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { NAV_GROUPS, type TabKey } from "@/components/layout/MobileBottomNav";
+import { useReadingLens, type ReadingLensMode } from "@/components/common/ReadingLensToggle";
 
 interface CommandPaletteProps {
   open: boolean;
@@ -31,9 +32,9 @@ interface CommandPaletteProps {
 }
 
 const TAB_SEARCH_ALIASES: Partial<Record<TabKey, string>> = {
-  overview: "首頁 總覽 說明書 雷達 原廠",
-  cross: "交叉驗證 十脈 矛盾 共識 論證",
-  personal: "性格 事業 財富 感情 婚姻 專論",
+  overview: "首頁 總覽 說明書 雷達 原廠 四幕 劇本 故事 雙視角",
+  cross: "交叉驗證 十脈 矛盾 共識 論證 衝突 仲裁 訊號",
+  personal: "性格 事業 財富 感情 婚姻 專論 訊號 白話",
   "living-chart": "活盤 心理 向量 貝氏 校準",
   bazi: "八字 四柱 子平 十神 喜用 姓名 康熙",
   ziwei: "紫微 斗數 命宮 四化 飛星 十二宮",
@@ -87,6 +88,7 @@ export function CommandPalette({
 }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
+  const { lens: readingLens, setLens: setReadingLens } = useReadingLens("both");
   const inputRef = useRef<HTMLInputElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -127,7 +129,7 @@ export function CommandPalette({
         id: "action:glossary",
         group: "快捷指令・工作台操作",
         label: "開啟十脈典籍百科與名詞辭典",
-        desc: "即時檢索 59 座原典資料庫與白話術語對照（快捷鍵 ⌘/）",
+        desc: "即時檢索 64 座原典資料庫與白話術語對照（快捷鍵 ⌘/）",
         keywords: "典籍 百科 辭典 名詞 術語 資料庫 glossary ⌘/".toLowerCase(),
         badge: "⌘/",
         icon: BookMarked,
@@ -146,6 +148,31 @@ export function CommandPalette({
         onSelect: () => {
           onClose();
           onOpenBirthStudio();
+        },
+      },
+      {
+        id: "action:reading-lens",
+        group: "快捷指令・工作台操作",
+        label:
+          readingLens === "narrative"
+            ? "閱讀視角：切換至「專業訊號視角」"
+            : readingLens === "pro"
+            ? "閱讀視角：切換至「雙軌完整視角」"
+            : "閱讀視角：切換至「大眾白話故事視角」",
+        desc: "即時切換跨頁雙軌閱讀模式（白話故事／專業訊號遙測／雙軌完整）",
+        keywords: "視角 白話 故事 專業 訊號 雙軌 閱讀 lens narrative pro".toLowerCase(),
+        badge:
+          readingLens === "narrative"
+            ? "目前：白話"
+            : readingLens === "pro"
+            ? "目前：訊號"
+            : "目前：雙軌",
+        icon: Sparkles,
+        onSelect: () => {
+          const next: ReadingLensMode =
+            readingLens === "both" ? "narrative" : readingLens === "narrative" ? "pro" : "both";
+          setReadingLens(next);
+          onClose();
         },
       },
       {
@@ -180,6 +207,8 @@ export function CommandPalette({
     activeTab,
     inkNightMode,
     workspaceMode,
+    readingLens,
+    setReadingLens,
     onSelectTab,
     onToggleTheme,
     onToggleWorkspaceMode,

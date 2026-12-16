@@ -2,6 +2,16 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.10] — 2026-12-16
+### UI/UX Upgrade — GitHub-Benchmarked Interactive Astrolabe, Reading Progress Ring & ⌘K Dual-Lens Control
+- **ZiWei Interactive Palace-Stem Flying Star Overlay (`ZiWeiGrid.tsx` + `ZiWeiPalaceCells.tsx`)** *(inspired by `SylarLong/react-iztro`)*:
+  - Added a 1-click **「宮干飛星（X干）」** toggle directly in the 12-palace astrolabe toolbar backed by `TEN_STEM_SIHUA_TABLE` (`ziweiSiHuaFeiXingDB.ts`).
+  - Highlights target palaces with color-coded `飛祿` / `飛權` / `飛科` / `飛忌` (and `自祿` / `自忌` self-transformation) badges directly on the 4×4 grid, draws jade (`飛祿`) and cinnabar (`飛忌`) dashed vector sightlines inside the center SVG overlay, and renders clickable flying-star trajectory chips to jump straight to any target palace.
+- **GPU-Driven Circular SVG Reading Progress Ring (`ScrollProgressChrome.tsx`)** *(inspired by modern editorial docs & `fumadocs`)*:
+  - Upgraded `MobileBackToTopButton` with a zero-React-re-render circular SVG reading progress ring (`strokeDashoffset`) and live desktop scroll percentage readout (`回頂部 · XX%`).
+- **⌘K Command Palette Dual-Lens Switcher (`CommandPalette.tsx`)** *(inspired by `pacocoursey/cmdk` & `ziweiknows/ziwei-chart`)*:
+  - Wired `useReadingLens()` into the global `⌘K` palette for instant keyboard switching across「白話故事／專業訊號／雙軌完整」modes, expanded v11.x search aliases (`四幕、劇本、衝突、仲裁、訊號、飛星`), and updated the glossary description from stale `59` to `64 座原典資料庫`.
+
 ## [v11.9] — 2026-12-16
 ### Refactor & Automated Guardrails — Single-Source Core Completion, Barrel Hygiene & Zero Doc-Drift
 - **Complete Engine Core Deduplication (`mathCore.ts` & `ganZhiCore.ts`)**:
