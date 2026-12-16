@@ -57,8 +57,8 @@ export function ScrollProgressBar({ loading }: { loading: boolean }) {
 }
 
 /**
- * Isolated mobile Back-to-Top button.
- * Only flips boolean visibility once when crossing 420px scroll threshold.
+ * Isolated responsive Back-to-Top button (mobile floating circle + desktop quiet pill).
+ * Respects prefers-reduced-motion and only flips visibility once crossing 420px scroll threshold.
  */
 export function MobileBackToTopButton() {
   const [visible, setVisible] = useState(false);
@@ -83,14 +83,23 @@ export function MobileBackToTopButton() {
 
   if (!visible) return null;
 
+  const handleScrollTop = () => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+  };
+
   return (
     <button
       type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={handleScrollTop}
       aria-label="回到頂部"
-      className="md:hidden fixed right-3.5 bottom-[calc(5.35rem+env(safe-area-inset-bottom))] z-30 w-11 h-11 rounded-full surface-card border border-[var(--accent-brand)]/45 flex items-center justify-center tone-brand cursor-pointer touch-manipulation active:scale-95 [transform:translate3d(0,0,0)] no-print"
+      title="回到頁面頂部"
+      className="fixed right-3.5 bottom-[calc(5.35rem+env(safe-area-inset-bottom))] md:right-6 md:bottom-6 z-30 w-11 h-11 md:w-auto md:h-10 md:px-3.5 rounded-full surface-card border border-[var(--accent-brand)]/45 hover:border-[var(--accent-brand)] flex items-center justify-center gap-1.5 tone-brand cursor-pointer touch-manipulation btn-tactile [transform:translate3d(0,0,0)] no-print"
     >
-      <ArrowUp className="w-4 h-4" />
+      <ArrowUp className="w-4 h-4 shrink-0" />
+      <span className="hidden md:inline text-xs font-semibold tracking-wide">回頂部</span>
     </button>
   );
 }

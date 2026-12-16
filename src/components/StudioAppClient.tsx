@@ -136,6 +136,10 @@ const CrossVerificationPanel = dynamic(
   () => import("@/components/panels/CrossAndToolsPanel").then((m) => m.CrossVerificationPanel),
   { loading: () => <PanelLoadingSkeleton /> }
 );
+const CommandPalette = dynamic(
+  () => import("@/components/common/CommandPalette").then((m) => m.CommandPalette),
+  { ssr: false }
+);
 const GlossaryModal = dynamic(
   () => import("@/components/common/GlossaryModal").then((m) => m.GlossaryModal),
   { ssr: false }
@@ -175,6 +179,7 @@ import {
   HelpCircle,
   Scale,
   ScrollText,
+  Search,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
@@ -230,6 +235,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
   const [clientNotesMap, setClientNotesMap] = useState<Record<string, string>>({});
   const [activeTab, setActiveTab] = useState<TabKey>(initialTab);
   const [tier, setTier] = useState<PlanTier>("free");
+  const [showCommandPalette, setShowCommandPalette] = useState(false);
   const [showGlossary, setShowGlossary] = useState(false);
   const [showPricing, setShowPricing] = useState(false);
   const [pendingLiuyaoCast, setPendingLiuyaoCast] = useState<{
@@ -433,9 +439,13 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
 
     runAnalysis(formStateToBirthInput(initialForm));
 
-    // Global ⌘K / Ctrl+K shortcut to launch the 16-Database Classical Encyclopedia instantaneously
+    // Global IME-safe shortcuts: ⌘K / Ctrl+K -> Instant Command Palette, ⌘/ / Ctrl+/ -> Classical Encyclopedia
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.isComposing || e.keyCode === 229) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setShowCommandPalette((prev) => !prev);
+      } else if ((e.metaKey || e.ctrlKey) && e.key === "/") {
         e.preventDefault();
         setShowGlossary((prev) => !prev);
       }
@@ -465,11 +475,17 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
   }, [inkNightMode]);
 
   const handleToggleTheme = () => {
+    document.documentElement.setAttribute("data-theme-switching", "true");
     setInkNightMode((v) => {
       const next = !v;
       writeStorage(STORAGE_KEYS.THEME, next ? "ink" : "paper");
       toast.info(next ? "已切換至 陰・松煙墨硯（溫潤深墨護眼）" : "已切換至 陽・汝窯素宣（宋瓷和紙日間）");
       return next;
+    });
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        document.documentElement.removeAttribute("data-theme-switching");
+      });
     });
   };
 
@@ -820,15 +836,29 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
 
               <button
                 type="button"
+                onClick={() => setShowCommandPalette(true)}
+                className="min-h-[40px] sm:min-h-[36px] w-[40px] sm:w-auto text-xs sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation font-semibold btn-tactile"
+                aria-label="開啟全域快速跳轉面板"
+                title="快速跳轉 19 專館與工作台指令（快捷鍵 ⌘K / Ctrl+K）"
+              >
+                <Search className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[var(--text-secondary)]" />
+                <span className="hidden md:inline">快速跳轉</span>
+                <kbd className="hidden lg:inline-block text-[10.5px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
+                  ⌘K
+                </kbd>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setShowGlossary(true)}
-                className="min-h-[40px] sm:min-h-[36px] w-[40px] sm:w-auto text-xs sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation font-semibold active:scale-95"
+                className="min-h-[40px] sm:min-h-[36px] w-[40px] sm:w-auto text-xs sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation font-semibold btn-tactile"
                 aria-label="開啟十脈典籍百科"
-                title="十脈典籍百科與資料庫管理（快捷鍵 ⌘K / Ctrl+K）"
+                title="十脈典籍百科與資料庫管理（快捷鍵 ⌘/ / Ctrl+/）"
               >
                 <BookMarked className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[var(--text-secondary)]" />
                 <span className="hidden sm:inline">典籍百科</span>
-                <kbd className="hidden lg:inline-block text-[10.5px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
-                  ⌘K
+                <kbd className="hidden xl:inline-block text-[10.5px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
+                  ⌘/
                 </kbd>
               </button>
 
@@ -1627,6 +1657,23 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
           onOpenGlossary={() => setShowGlossary(true)}
           onComplete={() => handleDismissOnboarding(true)}
         />
+        {showCommandPalette && (
+          <CommandPalette
+            open={showCommandPalette}
+            onClose={() => setShowCommandPalette(false)}
+            activeTab={activeTab}
+            onSelectTab={handleNavigate}
+            inkNightMode={inkNightMode}
+            onToggleTheme={handleToggleTheme}
+            workspaceMode={workspaceMode}
+            onToggleWorkspaceMode={() =>
+              handleSetWorkspaceMode(workspaceMode === "pro" ? "explorer" : "pro")
+            }
+            onOpenGlossary={() => setShowGlossary(true)}
+            onOpenBirthStudio={() => openBirthStudio("saved")}
+            onOpenOnboarding={() => setShowOnboardingTour(true)}
+          />
+        )}
         {showGlossary && (
           <GlossaryModal open={showGlossary} onClose={() => setShowGlossary(false)} />
         )}

@@ -135,6 +135,10 @@ const CURATED_REPOS = [
   { repo: "arcanascore/awesome-astrology-skills", domain: "2026 東西方命理 AI Agent Skill 與 MCP 協議精選目錄", camp: "跨體系演算法", books: ["MCP 2026", "Astrology & Metaphysics Skills"] },
   { repo: "chinese-poetry/chinese-poetry-npm", domain: "中華古詩詞大型開源語料庫・詩經楚辭唐詩宋詞論語", camp: "東方古法", books: ["詩經", "楚辭", "全唐詩", "全宋詞", "論語", "千字文"] },
   { repo: "wrk226/get_chinese_name", domain: "中華古典詩詞典籍取名引擎・六大經典語料篩選", camp: "東方古法", books: ["詩經", "楚辭", "唐詩", "宋詞", "周易", "論語"] },
+  { repo: "shadcn-ui/ui", domain: "現代可組合無障礙設計系統與開源 UI 元件架構規範", camp: "跨體系演算法", books: ["Accessible UI Architecture", "Radix Primitives"] },
+  { repo: "pacocoursey/cmdk", domain: "零延遲鍵盤優先全域指令面板（⌘K Command Palette）互動模式", camp: "跨體系演算法", books: ["Keyboard-First UX", "Command Menu Pattern"] },
+  { repo: "emilkowalski/sonner", domain: "設計工程微互動・自訂緩動曲線・減少動態與零殘影切換準則", camp: "跨體系演算法", books: ["Design Engineering", "Web Interface Motion"] },
+  { repo: "nextlevelbuilder/ui-ux-pro-max-skill", domain: "AI 介面設計智慧與 194 條生產級 UI/UX 稽核規範（含 IME 防衝突）", camp: "跨體系演算法", books: ["UI/UX Pro Max Checklist", "IME-Safe Shortcuts"] },
 ];
 
 const DISCOVERY_TOPICS = [

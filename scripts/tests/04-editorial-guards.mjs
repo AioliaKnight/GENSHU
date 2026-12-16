@@ -696,5 +696,15 @@ export async function run(ctx) {
       [],
       `Core guides/glossary/DBs must not use repetitive "不是/並非...而是" template loops: ${tplViolations.join(", ")}`,
     );
+
+    // 9. UI/UX Design Engineering Guard (v9.81): CommandPalette IME-safe + Anti-Smear Theme Switch + Pointer-Fine Hover + Custom Easing
+    const cmdPalettePath = path.join(SRC, "components", "common", "CommandPalette.tsx");
+    assert.ok(fs.existsSync(cmdPalettePath), "CommandPalette.tsx must exist for instant ⌘K navigation");
+    const cmdSrc = fs.readFileSync(cmdPalettePath, "utf8");
+    assert.ok(cmdSrc.includes("isComposing"), "CommandPalette must guard IME composition (isComposing)");
+    const globalsSrc = fs.readFileSync(path.join(SRC, "app", "globals.css"), "utf8");
+    assert.ok(globalsSrc.includes("--ease-out-ui"), "globals.css must define Emil-style --ease-out-ui curve");
+    assert.ok(globalsSrc.includes("data-theme-switching"), "globals.css must suppress transition smear during theme switch");
+    assert.ok(globalsSrc.includes("@media (hover: hover) and (pointer: fine)"), "globals.css must gate tactile hover to fine pointers");
   });
 }

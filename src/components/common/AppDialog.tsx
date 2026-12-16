@@ -20,8 +20,9 @@ interface AppDialogProps {
 /**
  * Accessible Radix UI Dialog primitive styled for GENSHU · 天機玄樞
  * - Flexbox viewport wrapper (eliminates translate-x/y + transform animation double-jump)
+ * - Emil Kowalski custom easing curve (--ease-out-ui on desktop, --ease-drawer-ios on mobile)
+ * - Strict overscroll-contain to prevent background scroll chaining on iOS/Android
  * - Prevents auto-focus viewport jump on mobile Safari/Chrome
- * - Uses dvh units & pure opacity entrance for zero-flicker opening
  */
 export function AppDialog({
   open,
@@ -38,11 +39,11 @@ export function AppDialog({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[95] bg-black/55 animate-modal-fade" />
-        <div className="fixed inset-0 z-[96] flex items-end sm:items-center justify-center sm:p-4 pointer-events-none">
+        <Dialog.Overlay className="fixed inset-0 z-[95] bg-black/55 animate-modal-fade overscroll-contain" />
+        <div className="fixed inset-0 z-[96] flex items-end sm:items-center justify-center sm:p-4 pointer-events-none overscroll-contain">
           <Dialog.Content
             onOpenAutoFocus={(e) => e.preventDefault()}
-            className={`pointer-events-auto relative w-full ${maxWidthClass} ${contentClassName} bg-[var(--bg-card)] text-[var(--text-main)] rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] overflow-hidden flex flex-col focus:outline-none animate-modal-fade`}
+            className={`pointer-events-auto relative w-full ${maxWidthClass} ${contentClassName} bg-[var(--bg-card)] text-[var(--text-main)] rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] overflow-hidden flex flex-col focus:outline-none animate-modal-spring overscroll-contain`}
           >
             {/* Single-Tone Song Ru-Celadon Top Hairline (Zero Traffic-Light Stripes) */}
             <div className="h-[2px] w-full bg-[var(--accent-brand)] shrink-0" />
@@ -54,7 +55,7 @@ export function AppDialog({
             <div className="px-4 py-3 sm:px-5 sm:py-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-2.5 sm:gap-3 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
                 {icon && (
-                  <div className="w-9 h-9 rounded-xl btn-imperial flex items-center justify-center shrink-0 ">
+                  <div className="w-9 h-9 rounded-xl btn-imperial flex items-center justify-center shrink-0">
                     {icon}
                   </div>
                 )}
@@ -72,7 +73,7 @@ export function AppDialog({
               <Dialog.Close asChild>
                 <button
                   type="button"
-                  className="w-10 h-10 rounded-xl surface-elevated hover:border-[var(--border-strong)] flex items-center justify-center cursor-pointer touch-manipulation active:scale-95 shrink-0 transition-colors"
+                  className="w-10 h-10 rounded-xl surface-elevated hover:border-[var(--border-strong)] flex items-center justify-center cursor-pointer touch-manipulation btn-tactile shrink-0 transition-colors"
                   aria-label="關閉視窗"
                 >
                   <X className="w-4 h-4" />

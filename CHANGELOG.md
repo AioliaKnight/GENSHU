@@ -2,6 +2,15 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.81] — 2026-12-16 — GitHub 熱門 UI/UX 設計工程升級：零延遲全域指揮面板（⌘K）、防殘影太極主題切換、自訂緩動曲線與 IME 防衝突
+- **借鏡頂尖開源 UI/UX 專案與設計工程準則**（`emilkowalski/skills`、`pacocoursey/cmdk`、`shadcn-ui/ui`、`nextlevelbuilder/ui-ux-pro-max-skill`、`vercel-labs/web-interface-guidelines`）：
+  - 新增 `src/components/common/CommandPalette.tsx`：零延遲鍵盤優先「全域快速跳轉指揮面板（`⌘K` / `Ctrl+K`）」，支援即時搜尋全部 19 座專館（含「骰子」「取名」「八卦」「羅盤」「塔羅」「合盤」「K線」別名）與 5 大工作台快捷指令，內建中文輸入法（注音／倉頡）`isComposing` 防誤觸保護、ARIA `combobox`/`listbox` 語意、`↑↓` 鍵盤巡航與自動捲動對焦。
+  - 升級 `src/app/globals.css` 與 `StudioAppClient.tsx`：導入 Emil Kowalski 自訂緩動曲線（`--ease-out-ui`、`--ease-in-out-ui`、`--ease-drawer-ios`）、`data-theme-switching` 雙幀切換鎖定（徹底消除陽・汝窯素宣 ↔ 陰・松煙墨硯切換時的漸變殘影）、`.btn-tactile` 140ms 觸覺按壓回饋，並以 `@media (hover: hover) and (pointer: fine)` 隔離觸控裝置黏滯 Hover；將 `⌘/` 獨立指派給十脈典籍百科。
+  - 升級 `AppDialog.tsx`（桌機 0.97→1 彈性浮現、手機 iOS 抽屜曲線與嚴格 `overscroll-contain` 防穿透）與 `ScrollProgressChrome.tsx`（同時支援手機與桌機一鍵回頂部，並完整尊重 `prefers-reduced-motion`）。
+- **開源研究目錄、CI 守衛與內部文件自動同步**：
+  - `scripts/sync-knowledge-db.mjs` 收錄 `shadcn-ui/ui`、`pacocoursey/cmdk`、`emilkowalski/sonner`、`nextlevelbuilder/ui-ux-pro-max-skill`（共 111 個精選開源倉儲）。
+  - `scripts/tests/04-editorial-guards.mjs` Test #70 新增第 9 項「UI/UX 設計工程守衛」，強制驗證 `CommandPalette` IME 防誤觸、`data-theme-switching` 防殘影、`--ease-out-ui` 與 fine-pointer hover 隔離；同步全線內部文件至 `v9.81`。
+
 ## [v9.80] — 2026-12-16 — 姓名與古典詩詞典籍大擴容（1,901 康熙正字 × 945 聲調 × 240 吉字 × 126 六大典籍名典）與典籍快篩／即時檢索
 - **古典詩詞與命名核心字庫擴充**：
   - `src/lib/data/kangxiAnd81DB.ts` 新增 46 個古典詩詞高頻正字（`圭、琚、呦、畹、旗、服、蕤、篁、笠、葭、蒹、蓀、蘅、靄、霰、漣、潾、曈、熠、珪、玦、珉、騫、驪、騁、硯、帙、磬、窈、窕、芃` 等），總計達 **1,901 個康熙正字**（零重複、零簡繁映射衝突）。

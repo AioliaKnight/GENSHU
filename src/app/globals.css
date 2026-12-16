@@ -2300,3 +2300,86 @@ div[id] {
 [id] {
   scroll-margin-top: 5.5rem;
 }
+
+/* =========================================================================
+   v9.81 UI/UX Design Engineering Primitives
+   Inspired by emilkowalski/skills, vercel-labs/web-interface-guidelines,
+   nextlevelbuilder/ui-ux-pro-max-skill & pacocoursey/cmdk
+   ========================================================================= */
+:root {
+  --ease-out-ui: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-ui: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer-ios: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Suppress transitional color smear when toggling Yang/Yin theme polarity */
+[data-theme-switching] *,
+[data-theme-switching] *::before,
+[data-theme-switching] *::after {
+  transition: none !important;
+}
+
+/* Tactile press feedback (100-150ms, scale 0.97, never on disabled controls) */
+.btn-tactile {
+  transition-property: transform, background-color, border-color, color, opacity;
+  transition-duration: 140ms;
+  transition-timing-function: var(--ease-out-ui);
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Gate hover lift/accent strictly to fine pointer devices so touch taps never stick */
+@media (hover: hover) and (pointer: fine) {
+  .btn-tactile:hover:not(:disabled) {
+    border-color: var(--accent-brand);
+  }
+}
+
+/* Emil-inspired Dialog Spring (desktop scale 0.97->1, mobile iOS drawer sheet curve) */
+@keyframes modal-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes drawer-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-modal-spring {
+  animation: drawer-rise-in 210ms var(--ease-drawer-ios) both;
+}
+
+@media (min-width: 640px) {
+  .animate-modal-spring {
+    animation: modal-scale-in 180ms var(--ease-out-ui) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-modal-spring {
+    animation: modal-fade-only 140ms ease both;
+  }
+  .btn-tactile:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+@keyframes modal-fade-only {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
