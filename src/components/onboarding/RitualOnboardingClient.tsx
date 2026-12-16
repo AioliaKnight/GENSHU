@@ -16,7 +16,7 @@ import {
   Search,
   Sparkles,
 } from "lucide-react";
-import { BrandEmblem } from "@/components/common/BrandEmblem";
+import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { OnboardingArtCards } from "@/components/onboarding/OnboardingArtCards";
 import { CITY_PRESETS } from "@/lib/engines/trueSolarTime";
@@ -43,6 +43,7 @@ import {
   setCachedChartAnalysis,
   writeStorage,
 } from "@/lib/storage";
+import { usePreferredHomeHref } from "@/lib/useIsStandalonePwa";
 import type { BirthInput, Gender, UnifiedAnalysisResponse } from "@/lib/types";
 
 const SONG_EASE = [0.22, 1, 0.36, 1] as const;
@@ -50,10 +51,42 @@ const SONG_EASE = [0.22, 1, 0.36, 1] as const;
 type Phase = "wizard" | "calibrating" | "reveal";
 type StepIndex = 0 | 1 | 2 | 3;
 
+const WIZARD_SEALS: Array<{ step: StepIndex; glyph: string; label: string }> = [
+  { step: 0, glyph: "名", label: "立名" },
+  { step: 1, glyph: "日", label: "定日" },
+  { step: 2, glyph: "時", label: "刻時" },
+  { step: 3, glyph: "地", label: "尋地" },
+];
+
+const SHICHEN_POETIC_NAMES = [
+  "子時 · 夜半",
+  "丑時 · 雞鳴",
+  "寅時 · 平旦",
+  "卯時 · 日出",
+  "辰時 · 食時",
+  "巳時 · 隅中",
+  "午時 · 日中",
+  "未時 · 日昳",
+  "申時 · 哺時",
+  "酉時 · 日入",
+  "戌時 · 黃昏",
+  "亥時 · 人定",
+] as const;
+
+const HEAVENLY_STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"] as const;
+const EARTHLY_BRANCHES = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"] as const;
+const ZODIAC_ANIMALS = ["鼠", "牛", "虎", "兔", "龍", "蛇", "馬", "羊", "猴", "雞", "狗", "豬"] as const;
+
+function getGanzhiYearLabel(year: number): string {
+  const offset = ((year - 4) % 60 + 60) % 60;
+  return `${HEAVENLY_STEMS[offset % 10]}${EARTHLY_BRANCHES[offset % 12]}年 · ${ZODIAC_ANIMALS[offset % 12]}`;
+}
+
 const CALIBRATION_STAGES = [
-  { code: "01", title: "校準經緯與均時差", sub: "計算出生地真太陽時" },
-  { code: "02", title: "排定四柱與紫微十二宮", sub: "推演東方五脈原局" },
-  { code: "03", title: "交會星盤三印與十脈共振", sub: "凝練你的原廠典藏字卡" },
+  { code: "01", seal: "經緯", title: "校準經緯與均時差", sub: "依出生地經度換算天文真太陽時" },
+  { code: "02", seal: "東方", title: "排定四柱與紫微十二宮", sub: "推演八字格局、喜用神與紫微星曜" },
+  { code: "03", seal: "西方", title: "交會星盤三印與人類圖", sub: "校驗太陽月亮上升與內在權威" },
+  { code: "04", seal: "落印", title: "落印成盤・凝練典藏字卡", sub: "完成東西十脈共振交叉印證" },
 ] as const;
 
 const CARD_TABS: Array<{ id: MonographCardVariant; label: string }> = [
@@ -67,23 +100,107 @@ function pad2(n: number): string {
 }
 
 /**
- * Choreographed Celestial Armillary Calibration Animation
- * Turns real deterministic chart computation into a serene astronomical ritual.
+ * Pure-SVG Diurnal Horizon Arc (晝夜天光弧)
+ * Visualizes the sun/moon altitude across the 24-hour celestial dome for Step 03.
  */
-function CelestialCalibrationStage({ stageIndex }: { stageIndex: number }) {
+function DiurnalHorizonArc({ hour, minute }: { hour: number; minute: number }) {
+  const totalMinutes = hour * 60 + minute;
+  const isDay = hour >= 6 && hour < 18;
+  // Map 06:00 -> 18:00 across the upper dome (PI -> 0); night maps 18:00 -> 06:00 across the dome
+  const progress = isDay
+    ? (totalMinutes - 360) / 720
+    : ((totalMinutes + 360) % 1440) / 720;
+  const angle = Math.PI - progress * Math.PI;
+  const cx = 110;
+  const cy = 58;
+  const r = 46;
+  const nx = cx + Math.cos(angle) * r;
+  const ny = cy - Math.sin(angle) * r;
+
+  return (
+    <svg
+      viewBox="0 0 220 68"
+      className="w-48 h-[58px] mx-auto overflow-visible select-none"
+      aria-hidden="true"
+    >
+      {/* Horizon Line */}
+      <line
+        x1="28"
+        y1="58"
+        x2="192"
+        y2="58"
+        stroke="var(--border-strong)"
+        strokeWidth="0.9"
+        strokeDasharray="2 4"
+      />
+      {/* Celestial Dome Arc */}
+      <path
+        d="M 64 58 A 46 46 0 0 1 156 58"
+        fill="none"
+        stroke={isDay ? "var(--accent-gold)" : "var(--accent-brand)"}
+        strokeOpacity="0.48"
+        strokeWidth="1.15"
+      />
+      {/* East / West Horizon Ticks */}
+      <text x="50" y="61" textAnchor="end" className="fill-[var(--text-muted)] text-[8px] font-mono">
+        {isDay ? "卯" : "酉"}
+      </text>
+      <text x="170" y="61" textAnchor="start" className="fill-[var(--text-muted)] text-[8px] font-mono">
+        {isDay ? "酉" : "卯"}
+      </text>
+      {/* Orbiting Solar or Lunar Celestial Node */}
+      <motion.g
+        animate={{ x: nx - cx, y: ny - cy }}
+        transition={{ type: "spring", stiffness: 220, damping: 24 }}
+      >
+        <circle
+          cx={cx}
+          cy={cy}
+          r="9"
+          fill={isDay ? "var(--accent-gold)" : "var(--accent-brand)"}
+          fillOpacity="0.16"
+        />
+        <circle
+          cx={cx}
+          cy={cy}
+          r="4.2"
+          fill={isDay ? "var(--accent-gold)" : "var(--accent-brand)"}
+        />
+        {!isDay && (
+          <circle cx={cx + 1.8} cy={cy - 1.1} r="3.1" fill="var(--bg-page)" />
+        )}
+      </motion.g>
+    </svg>
+  );
+}
+
+/**
+ * Choreographed Celestial Armillary & Seal-Stamping Calibration Ceremony (渾天校時・落印成盤)
+ * Turns deterministic chart calculation into a serene Song-edition astronomical ritual.
+ */
+function CelestialCalibrationStage({
+  stageIndex,
+  inscribedSummary,
+}: {
+  stageIndex: number;
+  inscribedSummary: string;
+}) {
   const prefersReduced = useReducedMotion();
   const stage = CALIBRATION_STAGES[Math.min(stageIndex, CALIBRATION_STAGES.length - 1)];
+  const isFinalStamp = stageIndex >= CALIBRATION_STAGES.length - 1;
 
   const ticks = Array.from({ length: 24 }, (_, i) => {
     const a = (i / 24) * Math.PI * 2;
-    const isMajor = i % 6 === 0;
-    const r1 = isMajor ? 88 : 94;
-    const r2 = 102;
+    const isCardinal = i % 6 === 0;
+    const isMajor = i % 2 === 0;
+    const r1 = isCardinal ? 90 : isMajor ? 95 : 99;
+    const r2 = 108;
     return {
-      x1: (110 + Math.cos(a) * r1).toFixed(2),
-      y1: (110 + Math.sin(a) * r1).toFixed(2),
-      x2: (110 + Math.cos(a) * r2).toFixed(2),
-      y2: (110 + Math.sin(a) * r2).toFixed(2),
+      x1: (120 + Math.cos(a) * r1).toFixed(2),
+      y1: (120 + Math.sin(a) * r1).toFixed(2),
+      x2: (120 + Math.cos(a) * r2).toFixed(2),
+      y2: (120 + Math.sin(a) * r2).toFixed(2),
+      isCardinal,
       isMajor,
     };
   });
@@ -91,14 +208,14 @@ function CelestialCalibrationStage({ stageIndex }: { stageIndex: number }) {
   return (
     <motion.div
       key="calibrating"
-      initial={prefersReduced ? false : { opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={prefersReduced ? undefined : { opacity: 0 }}
-      transition={{ duration: 0.35, ease: SONG_EASE }}
-      className="flex-1 flex flex-col items-center justify-center text-center py-8 space-y-8"
+      initial={prefersReduced ? false : { opacity: 0, scale: 0.97 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={prefersReduced ? undefined : { opacity: 0, scale: 1.02 }}
+      transition={{ duration: 0.42, ease: SONG_EASE }}
+      className="flex-1 flex flex-col items-center justify-center text-center py-6 space-y-7"
     >
-      <div className="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center select-none">
-        {/* Soft Celadon Breathing Core */}
+      <div className="relative w-60 h-60 sm:w-68 sm:h-68 flex items-center justify-center select-none">
+        {/* Soft Celadon Breathing Aura */}
         <motion.div
           aria-hidden="true"
           className="absolute inset-8 rounded-full"
@@ -109,23 +226,34 @@ function CelestialCalibrationStage({ stageIndex }: { stageIndex: number }) {
           animate={
             prefersReduced
               ? undefined
-              : { scale: [0.92, 1.08, 0.92], opacity: [0.55, 1, 0.55] }
+              : { scale: [0.92, 1.08, 0.92], opacity: [0.5, 0.95, 0.5] }
           }
-          transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
         />
 
-        {/* Outer Graduated Degree Dial */}
+        {/* Final Stage Cinnabar Seal Pulse Ring */}
+        {isFinalStamp && !prefersReduced && (
+          <motion.div
+            aria-hidden="true"
+            initial={{ scale: 0.72, opacity: 0.8 }}
+            animate={{ scale: 1.24, opacity: 0 }}
+            transition={{ duration: 0.85, ease: SONG_EASE }}
+            className="absolute inset-14 rounded-full border-2 border-[var(--accent-cinnabar)]/70"
+          />
+        )}
+
+        {/* Outer 24-Solar-Term Graduated Dial */}
         <motion.svg
           aria-hidden="true"
-          viewBox="0 0 220 220"
+          viewBox="0 0 240 240"
           className="absolute inset-0 w-full h-full"
           animate={prefersReduced ? undefined : { rotate: 360 }}
-          transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+          transition={{ duration: 32, repeat: Infinity, ease: "linear" }}
         >
           <circle
-            cx="110"
-            cy="110"
-            r="102"
+            cx="120"
+            cy="120"
+            r="108"
             fill="none"
             stroke="var(--border-strong)"
             strokeWidth="0.9"
@@ -137,45 +265,78 @@ function CelestialCalibrationStage({ stageIndex }: { stageIndex: number }) {
               y1={t.y1}
               x2={t.x2}
               y2={t.y2}
-              stroke={t.isMajor ? "var(--accent-gold)" : "var(--border-strong)"}
-              strokeWidth={t.isMajor ? "1.4" : "0.8"}
+              stroke={
+                t.isCardinal
+                  ? "var(--accent-gold)"
+                  : t.isMajor
+                  ? "var(--accent-brand)"
+                  : "var(--border-strong)"
+              }
+              strokeOpacity={t.isCardinal ? 0.95 : t.isMajor ? 0.65 : 0.45}
+              strokeWidth={t.isCardinal ? "1.6" : t.isMajor ? "1.0" : "0.75"}
             />
           ))}
-          <circle cx="110" cy="8" r="3.6" fill="var(--accent-gold)" />
+          {/* Solar Node */}
+          <circle cx="120" cy="12" r="3.8" fill="var(--accent-gold)" />
         </motion.svg>
 
-        {/* Middle Counter-Rotating Armillary Ring */}
+        {/* Tilted 23.4° Elliptical Ecliptic Orbit */}
         <motion.svg
           aria-hidden="true"
-          viewBox="0 0 220 220"
+          viewBox="0 0 240 240"
           className="absolute inset-0 w-full h-full"
           animate={prefersReduced ? undefined : { rotate: -360 }}
-          transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
+          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+        >
+          <g transform="rotate(-23.4 120 120)">
+            <ellipse
+              cx="120"
+              cy="120"
+              rx="88"
+              ry="58"
+              fill="none"
+              stroke="var(--accent-gold)"
+              strokeOpacity="0.42"
+              strokeWidth="0.95"
+              strokeDasharray="18 8 4 8"
+            />
+            <circle cx="208" cy="120" r="2.8" fill="var(--accent-cinnabar)" />
+            <circle cx="32" cy="120" r="2.4" fill="var(--accent-brand)" />
+          </g>
+        </motion.svg>
+
+        {/* Middle Counter-Rotating Ru-Ware Celadon Ring */}
+        <motion.svg
+          aria-hidden="true"
+          viewBox="0 0 240 240"
+          className="absolute inset-0 w-full h-full"
+          animate={prefersReduced ? undefined : { rotate: 180 }}
+          transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
         >
           <circle
-            cx="110"
-            cy="110"
+            cx="120"
+            cy="120"
             r="74"
             fill="none"
             stroke="var(--accent-brand)"
-            strokeOpacity="0.55"
-            strokeWidth="1.1"
-            strokeDasharray="28 10 6 10"
+            strokeOpacity="0.58"
+            strokeWidth="1.2"
+            strokeDasharray="30 10 5 10"
           />
-          <circle cx="184" cy="110" r="3" fill="var(--accent-cinnabar)" />
+          <circle cx="194" cy="120" r="3.1" fill="var(--accent-cinnabar)" />
         </motion.svg>
 
-        {/* Inner Stipple Ring */}
+        {/* Inner Stipple Meridian Ring */}
         <motion.svg
           aria-hidden="true"
-          viewBox="0 0 220 220"
+          viewBox="0 0 240 240"
           className="absolute inset-0 w-full h-full"
-          animate={prefersReduced ? undefined : { rotate: 180 }}
-          transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+          animate={prefersReduced ? undefined : { rotate: -180 }}
+          transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
         >
           <circle
-            cx="110"
-            cy="110"
+            cx="120"
+            cy="120"
             r="52"
             fill="none"
             stroke="var(--border-subtle)"
@@ -184,29 +345,42 @@ function CelestialCalibrationStage({ stageIndex }: { stageIndex: number }) {
           />
         </motion.svg>
 
-        {/* Center Brand Seal */}
+        {/* Center Brand Seal Medallion */}
         <motion.div
           className="relative z-10 w-20 h-20 rounded-full surface-card border border-[var(--border-strong)] flex items-center justify-center"
-          animate={prefersReduced ? undefined : { scale: [0.97, 1.03, 0.97] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+          animate={
+            prefersReduced
+              ? undefined
+              : isFinalStamp
+              ? { scale: [1, 1.09, 0.98, 1] }
+              : { scale: [0.97, 1.03, 0.97] }
+          }
+          transition={
+            isFinalStamp
+              ? { duration: 0.55, ease: SONG_EASE }
+              : { duration: 2.2, repeat: Infinity, ease: "easeInOut" }
+          }
         >
           <BrandEmblem size={44} kiln="flagship" />
         </motion.div>
       </div>
 
       {/* Animated Calibration Caption */}
-      <div className="min-h-[64px] flex flex-col items-center justify-center">
+      <div className="min-h-[76px] flex flex-col items-center justify-center">
         <AnimatePresence mode="wait">
           <motion.div
             key={stage.code}
-            initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+            initial={prefersReduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={prefersReduced ? undefined : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.28, ease: SONG_EASE }}
+            exit={prefersReduced ? undefined : { opacity: 0, y: -10 }}
+            transition={{ duration: 0.3, ease: SONG_EASE }}
             className="space-y-1.5"
           >
-            <div className="text-[10.5px] font-mono tracking-[0.22em] tone-gold font-bold">
-              CALIBRATING · {stage.code} / 03
+            <div className="inline-flex items-center gap-2">
+              <span className="seal-stamp seal-stamp-hanko text-[9.5px]">{stage.seal}</span>
+              <span className="text-[10.5px] font-mono tracking-[0.22em] tone-gold font-bold">
+                CALIBRATING · {stage.code} / 04
+              </span>
             </div>
             <div className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
               {stage.title}
@@ -216,18 +390,25 @@ function CelestialCalibrationStage({ stageIndex }: { stageIndex: number }) {
         </AnimatePresence>
       </div>
 
-      {/* Minimal 3-Dot Stage Progress */}
+      {/* 4-Stage Seal Progress Bar */}
       <div className="flex items-center gap-2" aria-hidden="true">
         {CALIBRATION_STAGES.map((s, idx) => (
           <span
             key={s.code}
-            className={`h-1 rounded-full transition-all duration-300 ${
-              idx <= stageIndex
-                ? "w-7 bg-[var(--accent-brand)]"
+            className={`h-1 rounded-full transition-all duration-350 ${
+              idx < stageIndex
+                ? "w-5 bg-[var(--accent-gold)]"
+                : idx === stageIndex
+                ? "w-8 bg-[var(--accent-brand)]"
                 : "w-2 bg-[var(--border-strong)]"
             }`}
           />
         ))}
+      </div>
+
+      {/* Live Inscribed Coordinates Ledger */}
+      <div className="px-3.5 py-1.5 rounded-full surface-card border border-[var(--border-subtle)] text-[10.5px] font-mono text-[var(--text-muted)] tracking-[0.06em]">
+        {inscribedSummary}
       </div>
     </motion.div>
   );
@@ -235,6 +416,7 @@ function CelestialCalibrationStage({ stageIndex }: { stageIndex: number }) {
 
 export function RitualOnboardingClient() {
   const prefersReduced = useReducedMotion();
+  const { homeHref, isAppContext } = usePreferredHomeHref();
   const [isYin, setIsYin] = useState(false);
 
   const [phase, setPhase] = useState<Phase>("wizard");
@@ -267,6 +449,8 @@ export function RitualOnboardingClient() {
   const safeDay = Math.min(day, maxDay);
   const activeShichenIdx = getShichenIndex(hour);
   const selectedCity = CITY_PRESETS[cityIdx] || CITY_PRESETS[0];
+  const ganzhiYearLabel = useMemo(() => getGanzhiYearLabel(year), [year]);
+  const poeticShichen = SHICHEN_POETIC_NAMES[activeShichenIdx] || SHICHEN_POETIC_NAMES[0];
 
   useEffect(() => {
     try {
@@ -325,6 +509,12 @@ export function RitualOnboardingClient() {
     }
   };
 
+  const jumpToStep = (target: StepIndex) => {
+    if (target === step || target > step) return;
+    setDirection(target > step ? 1 : -1);
+    setStep(target);
+  };
+
   const hotCities = useMemo(() => {
     return HOT_CITY_NAMES.map((shortName) => {
       const idx = CITY_PRESETS.findIndex((c) => c.name.startsWith(shortName));
@@ -345,6 +535,8 @@ export function RitualOnboardingClient() {
   const birthSummary = `${calendarType === "lunar" ? "農曆" : "陽曆"} ${year}.${pad2(month)}.${pad2(safeDay)}${
     unknownTime ? " · 時辰待定" : ` · ${pad2(hour)}:${pad2(minute)}`
   }`;
+
+  const inscribedSummary = `${name.trim() || "緣主"} · ${birthSummary} · ${formatShortCity(cityIdx)}`;
 
   const handleStartCalibration = async () => {
     const finalName = name.trim() || "緣主";
@@ -384,10 +576,11 @@ export function RitualOnboardingClient() {
     setPhase("calibrating");
     setCalibrationStage(0);
 
-    const t1 = window.setTimeout(() => setCalibrationStage(1), prefersReduced ? 120 : 760);
-    const t2 = window.setTimeout(() => setCalibrationStage(2), prefersReduced ? 240 : 1520);
+    const t1 = window.setTimeout(() => setCalibrationStage(1), prefersReduced ? 100 : 620);
+    const t2 = window.setTimeout(() => setCalibrationStage(2), prefersReduced ? 200 : 1260);
+    const t3 = window.setTimeout(() => setCalibrationStage(3), prefersReduced ? 300 : 1900);
     const minWait = new Promise<void>((resolve) =>
-      window.setTimeout(resolve, prefersReduced ? 380 : 2250)
+      window.setTimeout(resolve, prefersReduced ? 420 : 2520)
     );
 
     try {
@@ -448,6 +641,7 @@ export function RitualOnboardingClient() {
     } finally {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
+      window.clearTimeout(t3);
     }
   };
 
@@ -480,21 +674,67 @@ export function RitualOnboardingClient() {
 
   const slideVariants = {
     enter: (dir: number) =>
-      prefersReduced ? { opacity: 1 } : { opacity: 0, x: dir > 0 ? 22 : -22 },
-    center: { opacity: 1, x: 0 },
+      prefersReduced ? { opacity: 1 } : { opacity: 0, x: dir > 0 ? 26 : -26, y: 4 },
+    center: { opacity: 1, x: 0, y: 0 },
     exit: (dir: number) =>
-      prefersReduced ? { opacity: 1 } : { opacity: 0, x: dir > 0 ? -22 : 22 },
+      prefersReduced ? { opacity: 1 } : { opacity: 0, x: dir > 0 ? -26 : 26, y: -4 },
   };
 
   return (
     <div className={isYin ? "theme-ink min-h-[100dvh]" : "min-h-[100dvh]"}>
       <div className="min-h-[100dvh] flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] relative overflow-x-clip">
-        {/* Top Architectural Hairline */}
-        <div className="header-brand-hairline w-full" aria-hidden="true" />
+        {/* Subtle Song-Edition Sumi-e Celestial Archival Backdrop */}
+        <CelestialArchivalBackdrop
+          motif="celestial"
+          align="center"
+          className="opacity-[0.14] pointer-events-none"
+        />
 
-        {/* Minimal Sticky Top Bar */}
+        {/* Ambient Step-Reactive Astrolabe Ring Behind Wizard */}
+        {phase === "wizard" && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 flex items-center justify-center overflow-hidden z-0"
+          >
+            <motion.svg
+              viewBox="0 0 420 420"
+              className="w-[380px] h-[380px] sm:w-[480px] sm:h-[480px] opacity-[0.22]"
+              animate={prefersReduced ? undefined : { rotate: step * 90 }}
+              transition={{ duration: 0.85, ease: SONG_EASE }}
+            >
+              <circle
+                cx="210"
+                cy="210"
+                r="196"
+                fill="none"
+                stroke="var(--border-strong)"
+                strokeWidth="0.7"
+                strokeDasharray="3 7"
+              />
+              <circle
+                cx="210"
+                cy="210"
+                r="158"
+                fill="none"
+                stroke="var(--accent-gold)"
+                strokeOpacity="0.32"
+                strokeWidth="0.6"
+              />
+              <line x1="210" y1="6" x2="210" y2="24" stroke="var(--accent-gold)" strokeWidth="1.2" />
+              <line x1="210" y1="396" x2="210" y2="414" stroke="var(--accent-gold)" strokeWidth="1.2" />
+              <line x1="6" y1="210" x2="24" y2="210" stroke="var(--accent-gold)" strokeWidth="1.2" />
+              <line x1="396" y1="210" x2="414" y2="210" stroke="var(--accent-gold)" strokeWidth="1.2" />
+              <circle cx="210" cy="14" r="3" fill="var(--accent-brand)" />
+            </motion.svg>
+          </div>
+        )}
+
+        {/* Top Architectural Hairline */}
+        <div className="header-brand-hairline w-full relative z-20" aria-hidden="true" />
+
+        {/* Minimal Sticky Top Bar with Four-Seal Progress Ribbon */}
         <header className="relative z-20 pt-[env(safe-area-inset-top)]">
-          <div className="max-w-lg mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+          <div className="max-w-lg mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
             {phase === "wizard" && step > 0 ? (
               <button
                 type="button"
@@ -506,30 +746,54 @@ export function RitualOnboardingClient() {
               </button>
             ) : (
               <Link
-                href="/home"
+                href={homeHref}
                 className="min-h-[40px] -ml-1.5 px-2 inline-flex items-center gap-1.5 rounded-xl text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
               >
                 <Home className="w-3.5 h-3.5" />
-                <span>書房</span>
+                <span>{isAppContext ? "書房" : "首頁"}</span>
               </Link>
             )}
 
-            {/* 4-Segment Progress Hairline (visible during wizard) */}
+            {/* Four-Seal Song Progress Ribbon (名 · 日 · 時 · 地) */}
             {phase === "wizard" ? (
-              <div className="flex-1 max-w-[180px] flex items-center gap-1.5" aria-label={`步驟 ${step + 1} / 4`}>
-                {[0, 1, 2, 3].map((idx) => (
-                  <div
-                    key={idx}
-                    className="h-[2.5px] flex-1 rounded-full bg-[var(--border-subtle)] overflow-hidden"
-                  >
-                    <motion.div
-                      className="h-full bg-[var(--accent-brand)]"
-                      initial={false}
-                      animate={{ width: idx <= step ? "100%" : "0%" }}
-                      transition={{ duration: 0.3, ease: SONG_EASE }}
-                    />
-                  </div>
-                ))}
+              <div
+                className="flex-1 max-w-[228px] flex items-center justify-between"
+                aria-label={`步驟 ${step + 1} / 4`}
+              >
+                {WIZARD_SEALS.map((node, idx) => {
+                  const isDone = idx < step;
+                  const isActive = idx === step;
+                  return (
+                    <React.Fragment key={node.glyph}>
+                      <button
+                        type="button"
+                        disabled={idx > step}
+                        onClick={() => jumpToStep(node.step)}
+                        aria-label={`第 ${idx + 1} 步：${node.label}`}
+                        className={`relative w-7 h-7 rounded-full font-serif-editorial text-[11px] font-bold flex items-center justify-center transition-all border ${
+                          isActive
+                            ? "bg-[var(--accent-brand)] text-[#f8f5ee] border-[var(--accent-brand)] scale-105 cursor-default"
+                            : isDone
+                            ? "bg-[var(--accent-brand-bg)] tone-brand border-[var(--accent-brand)]/45 cursor-pointer hover:border-[var(--accent-brand)]"
+                            : "surface-card text-[var(--text-muted)]/70 border-[var(--border-subtle)] cursor-default"
+                        }`}
+                      >
+                        {node.glyph}
+                      </button>
+                      {idx < WIZARD_SEALS.length - 1 && (
+                        <div className="flex-1 h-[1.5px] mx-1 bg-[var(--border-subtle)] overflow-hidden rounded-full">
+                          <motion.div
+                            className="h-full bg-[var(--accent-brand)]"
+                            initial={false}
+                            animate={{ scaleX: idx < step ? 1 : 0 }}
+                            transition={{ duration: 0.36, ease: SONG_EASE }}
+                            style={{ transformOrigin: "left center" }}
+                          />
+                        </div>
+                      )}
+                    </React.Fragment>
+                  );
+                })}
               </div>
             ) : (
               <span className="text-[10.5px] font-mono tracking-[0.2em] text-[var(--text-muted)]">
@@ -544,20 +808,20 @@ export function RitualOnboardingClient() {
         {/* Main Centered Editorial Stage */}
         <main
           id="main-content"
-          className="relative z-10 flex-1 flex flex-col max-w-lg w-full mx-auto px-5 sm:px-6 pt-4 pb-[max(1.75rem,env(safe-area-inset-bottom))]"
+          className="relative z-10 flex-1 flex flex-col max-w-lg w-full mx-auto px-5 sm:px-6 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]"
         >
           <AnimatePresence mode="wait">
-            {/* PHASE 1: FOUR-STEP MINIMALIST RITUAL WIZARD */}
+            {/* PHASE 1: FOUR-STEP SONG-EDITION RITUAL WIZARD */}
             {phase === "wizard" && (
               <motion.div
                 key="wizard-stage"
                 initial={prefersReduced ? false : { opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={prefersReduced ? undefined : { opacity: 0 }}
-                transition={{ duration: 0.25 }}
+                transition={{ duration: 0.28 }}
                 className="flex-1 flex flex-col justify-between gap-6"
               >
-                <div className="flex-1 flex flex-col justify-center py-4">
+                <div className="flex-1 flex flex-col justify-center py-3">
                   <AnimatePresence mode="wait" custom={direction} initial={false}>
                     {/* STEP 01: NAME & POLARITY */}
                     {step === 0 && (
@@ -568,37 +832,60 @@ export function RitualOnboardingClient() {
                         initial="enter"
                         animate="center"
                         exit="exit"
-                        transition={{ duration: 0.28, ease: SONG_EASE }}
-                        className="space-y-8 text-center"
+                        transition={{ duration: 0.34, ease: SONG_EASE }}
+                        className="space-y-7 text-center"
                       >
-                        <div className="space-y-3">
-                          <div className="text-[10.5px] font-mono tracking-[0.24em] tone-gold font-bold">
-                            01 / 04 · ORIGIN NAME
+                        {/* Opening Celadon Seal Medallion */}
+                        <div className="flex flex-col items-center gap-3">
+                          <motion.div
+                            initial={prefersReduced ? false : { opacity: 0, scale: 0.88 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ duration: 0.48, ease: SONG_EASE }}
+                            className="relative w-16 h-16 flex items-center justify-center"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="absolute inset-0 rounded-full border border-dashed border-[var(--accent-gold)]/45 genshu-loader-orbit"
+                            />
+                            <BrandEmblem size={42} kiln="flagship" />
+                          </motion.div>
+
+                          <div className="space-y-2">
+                            <div className="inline-flex items-center gap-2 text-[10.5px] font-mono tracking-[0.22em] tone-gold font-bold">
+                              <span>01 / 04 · 立名定儀</span>
+                            </div>
+                            <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.04em] text-[var(--text-main)] leading-snug">
+                              我們該如何稱呼你？
+                            </h1>
+                            <p className="text-xs text-[var(--text-muted)]">
+                              用於鐫刻你的專屬天賦字卡與東西十脈印記
+                            </p>
                           </div>
-                          <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.04em] text-[var(--text-main)] leading-snug">
-                            我們該如何稱呼你？
-                          </h1>
-                          <p className="text-xs text-[var(--text-muted)]">
-                            用於生成你的專屬天賦字卡與命盤印記
-                          </p>
                         </div>
 
                         <div className="space-y-6">
-                          <input
-                            type="text"
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter") goNext();
-                            }}
-                            placeholder="輸入姓名或暱稱（可留白）"
-                            maxLength={24}
-                            autoFocus
-                            className="w-full bg-transparent border-b border-[var(--border-strong)] focus:border-[var(--accent-brand)] focus:outline-none py-3 text-center font-serif-editorial text-2xl text-[var(--text-main)] placeholder:text-[var(--text-muted)]/55 transition-colors"
-                          />
+                          <div className="space-y-2">
+                            <input
+                              type="text"
+                              value={name}
+                              onChange={(e) => setName(e.target.value)}
+                              onKeyDown={(e) => {
+                                if (e.key === "Enter") goNext();
+                              }}
+                              placeholder="輸入姓名或暱稱（可留白）"
+                              maxLength={24}
+                              autoFocus
+                              className="w-full bg-transparent border-b border-[var(--border-strong)] focus:border-[var(--accent-brand)] focus:outline-none py-3 text-center font-serif-editorial text-2xl text-[var(--text-main)] placeholder:text-[var(--text-muted)]/55 transition-colors"
+                            />
+                            <div className="min-h-[20px] text-[10.5px] font-mono tracking-[0.12em] text-[var(--text-muted)]">
+                              {name.trim()
+                                ? `典藏字卡署名：${name.trim()} · ${gender === "female" ? "坤造" : "乾造"}`
+                                : "留白將以「緣主」落款"}
+                            </div>
+                          </div>
 
                           {/* Polarity Segmented Pill */}
-                          <div className="inline-grid grid-cols-2 p-1 rounded-xl surface-card border border-[var(--border-subtle)] w-full max-w-[260px]">
+                          <div className="inline-grid grid-cols-2 p-1 rounded-xl surface-card border border-[var(--border-subtle)] w-full max-w-[264px]">
                             {(
                               [
                                 { id: "female", label: "坤造・女" },
@@ -640,12 +927,12 @@ export function RitualOnboardingClient() {
                         initial="enter"
                         animate="center"
                         exit="exit"
-                        transition={{ duration: 0.28, ease: SONG_EASE }}
-                        className="space-y-7 text-center"
+                        transition={{ duration: 0.34, ease: SONG_EASE }}
+                        className="space-y-6 text-center"
                       >
-                        <div className="space-y-3">
-                          <div className="text-[10.5px] font-mono tracking-[0.24em] tone-gold font-bold">
-                            02 / 04 · SOLAR OR LUNAR DATE
+                        <div className="space-y-2.5">
+                          <div className="text-[10.5px] font-mono tracking-[0.22em] tone-gold font-bold">
+                            02 / 04 · 定日紀年
                           </div>
                           <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.04em] text-[var(--text-main)] leading-snug">
                             你來到世界的那一天？
@@ -699,13 +986,18 @@ export function RitualOnboardingClient() {
                           )}
                         </div>
 
-                        {/* Oversized Date Readout */}
-                        <div className="font-mono text-3xl sm:text-4xl font-bold tracking-[0.08em] text-[var(--text-main)] tabular-nums">
-                          {year}
-                          <span className="text-[var(--text-muted)] mx-1.5">.</span>
-                          {pad2(month)}
-                          <span className="text-[var(--text-muted)] mx-1.5">.</span>
-                          {pad2(safeDay)}
+                        {/* Oversized Date Readout + Classical Ganzhi Year Tag */}
+                        <div className="space-y-1.5">
+                          <div className="font-mono text-3xl sm:text-4xl font-bold tracking-[0.08em] text-[var(--text-main)] tabular-nums">
+                            {year}
+                            <span className="text-[var(--text-muted)] mx-1.5">.</span>
+                            {pad2(month)}
+                            <span className="text-[var(--text-muted)] mx-1.5">.</span>
+                            {pad2(safeDay)}
+                          </div>
+                          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] text-[11px] font-serif-editorial tone-gold">
+                            <span>{ganzhiYearLabel}</span>
+                          </div>
                         </div>
 
                         {/* Crisp 3-Column Selectors */}
@@ -764,7 +1056,7 @@ export function RitualOnboardingClient() {
                       </motion.section>
                     )}
 
-                    {/* STEP 03: EXACT BIRTH TIME */}
+                    {/* STEP 03: EXACT BIRTH TIME + DIURNAL HORIZON ARC */}
                     {step === 2 && (
                       <motion.section
                         key="step-2"
@@ -773,12 +1065,12 @@ export function RitualOnboardingClient() {
                         initial="enter"
                         animate="center"
                         exit="exit"
-                        transition={{ duration: 0.28, ease: SONG_EASE }}
-                        className="space-y-6 text-center"
+                        transition={{ duration: 0.34, ease: SONG_EASE }}
+                        className="space-y-5 text-center"
                       >
-                        <div className="space-y-2.5">
-                          <div className="text-[10.5px] font-mono tracking-[0.24em] tone-gold font-bold">
-                            03 / 04 · EXACT MOMENT
+                        <div className="space-y-2">
+                          <div className="text-[10.5px] font-mono tracking-[0.22em] tone-gold font-bold">
+                            03 / 04 · 刻時定宮
                           </div>
                           <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.04em] text-[var(--text-main)] leading-snug">
                             記得那一刻的時間嗎？
@@ -789,11 +1081,29 @@ export function RitualOnboardingClient() {
                         </div>
 
                         {!unknownTime ? (
-                          <div className="space-y-5">
-                            <div className="font-mono text-4xl font-bold tracking-[0.1em] text-[var(--text-main)] tabular-nums">
-                              {pad2(hour)}
-                              <span className="text-[var(--text-muted)] mx-1">:</span>
-                              {pad2(minute)}
+                          <div className="space-y-4">
+                            {/* Diurnal Sun/Moon Horizon Arc + Classical Shichen Caption */}
+                            <div className="space-y-1">
+                              <DiurnalHorizonArc hour={hour} minute={minute} />
+                              <div className="font-mono text-3xl sm:text-4xl font-bold tracking-[0.1em] text-[var(--text-main)] tabular-nums">
+                                {pad2(hour)}
+                                <span className="text-[var(--text-muted)] mx-1">:</span>
+                                {pad2(minute)}
+                              </div>
+                              <div className="min-h-[22px] flex items-center justify-center">
+                                <AnimatePresence mode="wait">
+                                  <motion.span
+                                    key={poeticShichen}
+                                    initial={prefersReduced ? false : { opacity: 0, y: 4 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
+                                    transition={{ duration: 0.2, ease: SONG_EASE }}
+                                    className="text-xs font-serif-editorial tone-brand font-semibold tracking-[0.12em]"
+                                  >
+                                    {poeticShichen}
+                                  </motion.span>
+                                </AnimatePresence>
+                              </div>
                             </div>
 
                             <div className="grid grid-cols-2 gap-3 max-w-[260px] mx-auto text-left">
@@ -832,7 +1142,7 @@ export function RitualOnboardingClient() {
                               </label>
                             </div>
 
-                            {/* Compact Wrapped Shichen Quick Grid (Zero Horizontal Scroll) */}
+                            {/* Compact Wrapped Shichen Quick Grid */}
                             <div className="grid grid-cols-4 sm:grid-cols-6 gap-1.5 pt-1">
                               {SHICHEN_BUTTONS.slice(0, 12).map((sc, idx) => {
                                 const isSel = activeShichenIdx === idx;
@@ -884,20 +1194,23 @@ export function RitualOnboardingClient() {
                         initial="enter"
                         animate="center"
                         exit="exit"
-                        transition={{ duration: 0.28, ease: SONG_EASE }}
-                        className="space-y-6 text-center"
+                        transition={{ duration: 0.34, ease: SONG_EASE }}
+                        className="space-y-5 text-center"
                       >
                         <div className="space-y-2.5">
-                          <div className="text-[10.5px] font-mono tracking-[0.24em] tone-gold font-bold">
-                            04 / 04 · ORIGIN COORDINATES
+                          <div className="text-[10.5px] font-mono tracking-[0.22em] tone-gold font-bold">
+                            04 / 04 · 尋地校經
                           </div>
                           <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.04em] text-[var(--text-main)] leading-snug">
                             你的第一口呼吸，在哪裡？
                           </h1>
-                          <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--text-muted)]">
+                          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full surface-card border border-[var(--border-subtle)] text-[11px] font-mono text-[var(--text-muted)]">
                             <MapPin className="w-3.5 h-3.5 tone-brand" />
                             <span>
-                              {selectedCity.name} · {selectedCity.latitude.toFixed(2)}°N
+                              {selectedCity.name} · {Math.abs(selectedCity.latitude).toFixed(2)}°
+                              {selectedCity.latitude >= 0 ? "N" : "S"} ·{" "}
+                              {Math.abs(selectedCity.longitude).toFixed(2)}°
+                              {selectedCity.longitude >= 0 ? "E" : "W"}
                             </span>
                           </div>
                         </div>
@@ -967,6 +1280,14 @@ export function RitualOnboardingClient() {
                             })}
                           </div>
                         )}
+
+                        {/* Final Inscribed Coordinates Ledger Preview */}
+                        <div className="pt-1">
+                          <div className="px-3.5 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11px] font-mono text-[var(--text-secondary)]">
+                            <span className="tone-gold font-bold mr-1.5">待啟座標</span>
+                            {inscribedSummary}
+                          </div>
+                        </div>
                       </motion.section>
                     )}
                   </AnimatePresence>
@@ -983,7 +1304,7 @@ export function RitualOnboardingClient() {
                     {step === 3 ? (
                       <>
                         <Sparkles className="w-4 h-4" />
-                        <span>開啟我的天賦字卡</span>
+                        <span>啟盤・鐫刻天賦字卡</span>
                       </>
                     ) : (
                       <>
@@ -996,10 +1317,10 @@ export function RitualOnboardingClient() {
                   {step === 0 && (
                     <div className="text-center">
                       <Link
-                        href="/home"
+                        href={homeHref}
                         className="text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
                       >
-                        稍後再設定，先瀏覽書房
+                        {isAppContext ? "稍後再設定，先瀏覽書房" : "稍後再設定，先瀏覽首頁"}
                       </Link>
                     </div>
                   )}
@@ -1007,18 +1328,21 @@ export function RitualOnboardingClient() {
               </motion.div>
             )}
 
-            {/* PHASE 2: CHOREOGRAPHED CELESTIAL CALIBRATION */}
+            {/* PHASE 2: CHOREOGRAPHED CELESTIAL ARMILLARY CALIBRATION */}
             {phase === "calibrating" && (
-              <CelestialCalibrationStage stageIndex={calibrationStage} />
+              <CelestialCalibrationStage
+                stageIndex={calibrationStage}
+                inscribedSummary={inscribedSummary}
+              />
             )}
 
             {/* PHASE 3: COLLECTIBLE ART-EDITORIAL TYPOGRAPHY CARDS REVEAL */}
             {phase === "reveal" && analysis && (
               <motion.div
                 key="reveal-stage"
-                initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+                initial={prefersReduced ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, ease: SONG_EASE }}
+                transition={{ duration: 0.48, ease: SONG_EASE }}
                 className="flex-1 flex flex-col justify-between gap-5 py-1"
               >
                 <div className="space-y-4">
@@ -1106,11 +1430,11 @@ export function RitualOnboardingClient() {
                     </motion.button>
 
                     <Link
-                      href="/home"
+                      href={homeHref}
                       className="min-h-[44px] px-3.5 py-2.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 transition-colors"
                     >
                       <Home className="w-3.5 h-3.5" />
-                      <span>前往 APP 首頁</span>
+                      <span>{isAppContext ? "前往 APP 首頁" : "返回玄樞首頁"}</span>
                     </Link>
                   </div>
                 </div>

@@ -405,6 +405,18 @@ export function LandingPageClient() {
                   </Link>
                 </div>
 
+                {/* Immersive Song-Edition Opening Ritual Entry */}
+                <div className="pt-0.5">
+                  <Link
+                    href="/onboarding"
+                    className="inline-flex items-center gap-2 text-xs font-serif-editorial text-[var(--text-secondary)] hover:text-[var(--accent-brand)] transition-colors group"
+                  >
+                    <span className="seal-stamp seal-stamp-hanko text-[9.5px]">開卷</span>
+                    <span>或體驗 30 秒沉浸式「渾天開卷儀式」，親手鐫刻專屬天賦字卡</span>
+                    <ArrowRight className="w-3.5 h-3.5 tone-gold group-hover:translate-x-0.5 transition-transform" />
+                  </Link>
+                </div>
+
                 {/* Architectural 4-Metric Hairline Strip */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 pt-6 border-t border-[var(--border-subtle)]/80">
                   {[

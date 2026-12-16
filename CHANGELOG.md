@@ -2,6 +2,15 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.55] - 2026-12-17
+
+### Changed — Song-Edition Opening Ritual & Artistic Onboarding Motion System
+- **Immersive 4-Seal Opening Ceremony (`RitualOnboardingClient.tsx`)**: Upgraded `/onboarding` with a subtle Sumi-e celestial backdrop, step-reactive ambient astrolabe ring (rotating 90° per step), clickable Four-Seal progress header (`名 · 日 · 時 · 地`), live Ganzhi zodiac year readout, pure-SVG **Diurnal Horizon Arc (`晝夜天光弧`)** with classical Shichen poetic names (`子時 · 夜半` to `亥時 · 人定`), coordinate meridian preview, and context-aware `usePreferredHomeHref()` return links.
+- **Armillary Calibration & Seal-Stamping Ceremony (`CelestialCalibrationStage`)**: Added a 23.4° tilted elliptical ecliptic orbit, 24-solar-term graduated dial, 4-stage choreographed calibration captions (`經緯 → 東方 → 西方 → 落印`), live inscribed coordinate ledger, and final cinnabar seal-imprint pulse.
+- **Gallery-Grade Monograph Card Unveiling (`OnboardingArtCards.tsx`, `globals.css`)**: Added Song-edition archival corner registration hairlines (`.ritual-corner-frame`), top celadon hairline sweep, calligraphic ink-settle reveal for the monumental Day-Master glyph, tactile spring cinnabar dot stamp, staggered 3-seal broadsheet strip, and animated 6-axis constellation bloom (`HarmonicConstellationSvg`).
+- **F6 Celadon Enso-Taiji First-Session Splash (`MobileSplashLoader.tsx`)**: Upgraded mobile first-session splash to unfold the authentic F6 Ru-Ware Celadon Enso-Taiji emblem with sweeping celadon arc, antique tea-gold meridian ticks, and `開卷` hanko seal.
+- **Unified Newcomer Entrypoints (`OnboardingWelcomeBanner.tsx`, `OnboardingGuide.tsx`, `LandingPageClient.tsx`)**: Added smooth `AnimatePresence` folio transitions, Song uppercase numeral seals (`壹`–`伍`) in the interactive tour, and direct `/onboarding` ritual entrypoints from the Landing Page hero, Studio welcome strip, and Tour modal.
+
 ## [v11.54] - 2026-12-17
 
 ### Fixed — Android Chrome / WebAPK PWA Notification Delivery & Status-Bar Badge

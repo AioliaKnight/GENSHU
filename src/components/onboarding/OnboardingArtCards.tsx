@@ -52,8 +52,21 @@ function StippleCelestialGlyph({
       width={size}
       height={size}
       className="pointer-events-none select-none"
-      animate={shouldAnimate ? { rotate: 360 } : undefined}
-      transition={{ duration: 96, repeat: Infinity, ease: "linear" }}
+      initial={shouldAnimate ? { opacity: 0, scale: 0.88, rotate: -18 } : false}
+      animate={
+        shouldAnimate
+          ? { opacity: 1, scale: 1, rotate: 342 }
+          : { opacity: 1, scale: 1 }
+      }
+      transition={
+        shouldAnimate
+          ? {
+              opacity: { duration: 0.65, ease: SONG_EASE },
+              scale: { duration: 0.75, ease: SONG_EASE },
+              rotate: { duration: 96, repeat: Infinity, ease: "linear" },
+            }
+          : { duration: 0 }
+      }
     >
       <circle
         cx="100"
@@ -63,6 +76,15 @@ function StippleCelestialGlyph({
         stroke="var(--border-strong)"
         strokeWidth="0.7"
         strokeDasharray="2 5"
+      />
+      <circle
+        cx="100"
+        cy="100"
+        r="93"
+        fill="none"
+        stroke="var(--accent-gold)"
+        strokeOpacity="0.22"
+        strokeWidth="0.6"
       />
       {dots.map((d, idx) => (
         <circle
@@ -84,12 +106,14 @@ function StippleCelestialGlyph({
 
 /**
  * Pure Hairline 6-Axis Constellation Geometry SVG for Card III
+ * Animates polygon bloom & clockwise cinnabar star-node illumination.
  */
 function HarmonicConstellationSvg({
   axes,
 }: {
   axes: { key: string; shortLabel: string; score: number }[];
 }) {
+  const prefersReduced = useReducedMotion();
   const cx = 130;
   const cy = 112;
   const maxR = 72;
@@ -145,6 +169,7 @@ function HarmonicConstellationSvg({
         fill="color-mix(in srgb, var(--accent-brand) 14%, transparent)"
         stroke="var(--accent-brand)"
         strokeWidth="1.6"
+        className={prefersReduced ? "" : "genshu-constellation-bloom"}
       />
       {dims.map((d, i) => {
         const angle = -Math.PI / 2 + (i * Math.PI * 2) / dims.length;
@@ -155,16 +180,36 @@ function HarmonicConstellationSvg({
         const ly = cy + Math.sin(angle) * (maxR + 18);
         return (
           <g key={d.key}>
-            <circle cx={px} cy={py} r="3" fill="var(--accent-cinnabar)" />
-            <text
+            <motion.circle
+              cx={px}
+              cy={py}
+              r="3.2"
+              fill="var(--accent-cinnabar)"
+              initial={prefersReduced ? false : { opacity: 0, scale: 0 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{
+                duration: 0.32,
+                delay: prefersReduced ? 0 : 0.24 + i * 0.06,
+                ease: SONG_EASE,
+              }}
+              style={{ transformOrigin: `${px}px ${py}px` }}
+            />
+            <motion.text
               x={lx}
               y={ly}
               textAnchor="middle"
               dominantBaseline="central"
+              initial={prefersReduced ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{
+                duration: 0.35,
+                delay: prefersReduced ? 0 : 0.2 + i * 0.05,
+                ease: SONG_EASE,
+              }}
               className="fill-[var(--text-main)] text-[10px] font-semibold"
             >
               {d.shortLabel}
-            </text>
+            </motion.text>
           </g>
         );
       })}
@@ -198,16 +243,23 @@ export function OnboardingArtCards({
     <AnimatePresence mode="wait" initial={false}>
       <motion.article
         key={variant}
-        initial={prefersReduced ? false : { opacity: 0, y: 12, scale: 0.985 }}
+        initial={prefersReduced ? false : { opacity: 0, y: 14, scale: 0.985 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={prefersReduced ? undefined : { opacity: 0, y: -10, scale: 0.985 }}
-        transition={{ duration: 0.34, ease: SONG_EASE }}
-        className="relative antique-frame rounded-2xl overflow-hidden bg-[var(--bg-card)]"
+        transition={{ duration: 0.42, ease: SONG_EASE }}
+        className="relative antique-frame ritual-corner-frame rounded-2xl overflow-hidden bg-[var(--bg-card)]"
       >
-        {/* Top Celadon Editorial Hairline */}
-        <div className="h-[3px] w-full bg-[var(--accent-brand)]" aria-hidden="true" />
+        {/* Top Celadon Editorial Hairline Sweep */}
+        <motion.div
+          aria-hidden="true"
+          initial={prefersReduced ? false : { scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.58, ease: SONG_EASE }}
+          style={{ transformOrigin: "left center" }}
+          className="h-[3px] w-full bg-[var(--accent-brand)]"
+        />
 
-        <div className="p-5 sm:p-6 space-y-5">
+        <div className="relative z-10 p-5 sm:p-6 space-y-5">
           {/* Archival Issue Metadata Strip */}
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)] text-[10px] font-mono tracking-[0.14em] text-[var(--text-muted)]">
             <span className="tone-gold font-bold">
@@ -225,90 +277,145 @@ export function OnboardingArtCards({
           {/* CARD I: ORIGIN SEAL — Monumental Typography + Stipple Halo + 3-Seal Broadsheet Strip */}
           {variant === "origin" && (
             <div className="space-y-5 text-center">
-              <div className="relative py-4 flex flex-col items-center justify-center">
+              <div className="relative py-5 flex flex-col items-center justify-center">
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <StippleCelestialGlyph size={186} />
+                  <StippleCelestialGlyph size={190} />
                 </div>
                 <div className="relative z-10 space-y-1.5">
-                  <div className="text-[10px] font-mono tracking-[0.22em] text-[var(--text-muted)] uppercase">
+                  <motion.div
+                    initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: 0.08, ease: SONG_EASE }}
+                    className="text-[10px] font-mono tracking-[0.22em] text-[var(--text-muted)] uppercase"
+                  >
                     {elMeta.latin}
-                  </div>
+                  </motion.div>
                   <div className="relative inline-flex items-start justify-center">
-                    <span className="font-serif-editorial text-6xl sm:text-7xl font-bold tracking-[0.06em] text-[var(--text-main)] leading-none">
+                    <motion.span
+                      initial={prefersReduced ? false : { opacity: 0, y: 10, filter: "blur(4px)" }}
+                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                      transition={{ duration: 0.55, delay: 0.14, ease: SONG_EASE }}
+                      className="font-serif-editorial text-6xl sm:text-7xl font-bold tracking-[0.06em] text-[var(--text-main)] leading-none"
+                    >
                       {dayMasterFull}
-                    </span>
-                    <span
+                    </motion.span>
+                    <motion.span
                       aria-hidden="true"
+                      initial={prefersReduced ? false : { opacity: 0, scale: 2.1 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 22,
+                        delay: prefersReduced ? 0 : 0.34,
+                      }}
                       className="w-2.5 h-2.5 rounded-full bg-[var(--accent-cinnabar)] mt-1 ml-1"
                     />
                   </div>
-                  <div className="font-serif-editorial text-sm sm:text-base font-bold tone-brand pt-1">
+                  <motion.div
+                    initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.42, delay: 0.24, ease: SONG_EASE }}
+                    className="font-serif-editorial text-sm sm:text-base font-bold tone-brand pt-1"
+                  >
                     {analysis.masterSynthesis.archetypeTitle || elMeta.motto}
-                  </div>
+                  </motion.div>
                 </div>
               </div>
 
-              <p className="font-serif-editorial text-xs sm:text-[13.5px] text-[var(--text-secondary)] leading-relaxed max-w-[34ch] mx-auto">
+              <motion.p
+                initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.42, delay: 0.3, ease: SONG_EASE }}
+                className="font-serif-editorial text-xs sm:text-[13.5px] text-[var(--text-secondary)] leading-relaxed max-w-[34ch] mx-auto"
+              >
                 {analysis.personalProfile.personaTagline || couplet.join("，")}
-              </p>
+              </motion.p>
 
-              {/* 3-Column Hairline Seal Strip */}
+              {/* 3-Column Hairline Seal Strip (Staggered Reveal) */}
               <div className="grid grid-cols-3 divide-x divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] py-3.5 text-center">
-                <div className="px-1.5 space-y-1 min-w-0">
-                  <div className="text-[9.5px] font-mono tracking-[0.12em] tone-gold font-bold">
-                    八字格局
-                  </div>
-                  <div className="font-serif-editorial text-xs sm:text-sm font-bold text-[var(--text-main)] truncate">
-                    {analysis.bazi.dayMaster.patternName}
-                  </div>
-                  <div className="text-[10px] text-[var(--text-muted)] truncate">
-                    喜 {analysis.bazi.dayMaster.xiYong.join("・")}
-                  </div>
-                </div>
-
-                <div className="px-1.5 space-y-1 min-w-0">
-                  <div className="text-[9.5px] font-mono tracking-[0.12em] tone-gold font-bold">
-                    紫微命宮
-                  </div>
-                  <div className="font-serif-editorial text-xs sm:text-sm font-bold text-[var(--text-main)] truncate">
-                    {mingLabel}
-                  </div>
-                  <div className="text-[10px] text-[var(--text-muted)] truncate">
-                    {analysis.ziwei.fiveElementsClass}
-                  </div>
-                </div>
-
-                <div className="px-1.5 space-y-1 min-w-0">
-                  <div className="text-[9.5px] font-mono tracking-[0.12em] tone-gold font-bold">
-                    星盤三印
-                  </div>
-                  <div className="font-serif-editorial text-xs sm:text-sm font-bold text-[var(--text-main)] truncate">
-                    {analysis.natalChart.sunSign}
-                  </div>
-                  <div className="text-[10px] text-[var(--text-muted)] truncate">
-                    月{analysis.natalChart.moonSign} · 升{analysis.natalChart.ascendantSign}
-                  </div>
-                </div>
+                {[
+                  {
+                    label: "八字格局",
+                    primary: analysis.bazi.dayMaster.patternName,
+                    sub: `喜 ${analysis.bazi.dayMaster.xiYong.join("・")}`,
+                  },
+                  {
+                    label: "紫微命宮",
+                    primary: mingLabel,
+                    sub: analysis.ziwei.fiveElementsClass,
+                  },
+                  {
+                    label: "星盤三印",
+                    primary: analysis.natalChart.sunSign,
+                    sub: `月${analysis.natalChart.moonSign} · 升${analysis.natalChart.ascendantSign}`,
+                  },
+                ].map((col, idx) => (
+                  <motion.div
+                    key={col.label}
+                    initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.36,
+                      delay: prefersReduced ? 0 : 0.34 + idx * 0.08,
+                      ease: SONG_EASE,
+                    }}
+                    className="px-1.5 space-y-1 min-w-0"
+                  >
+                    <div className="text-[9.5px] font-mono tracking-[0.12em] tone-gold font-bold">
+                      {col.label}
+                    </div>
+                    <div className="font-serif-editorial text-xs sm:text-sm font-bold text-[var(--text-main)] truncate">
+                      {col.primary}
+                    </div>
+                    <div className="text-[10px] text-[var(--text-muted)] truncate">
+                      {col.sub}
+                    </div>
+                  </motion.div>
+                ))}
               </div>
             </div>
           )}
 
-          {/* CARD II: DAILY AXIOM — Broadsheet Monumental Quote + Co-Star Style Do / Don't Ledger */}
+          {/* CARD II: DAILY AXIOM — Broadsheet Monumental Quote + Do / Don't Ledger */}
           {variant === "axiom" && (
             <div className="space-y-5 text-left">
               <div className="space-y-2.5 pt-1">
-                <div className="text-[10.5px] font-mono tracking-[0.16em] tone-brand font-bold">
+                <motion.div
+                  initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, ease: SONG_EASE }}
+                  className="text-[10.5px] font-mono tracking-[0.16em] tone-brand font-bold"
+                >
                   {userName} · {analysis.masterSynthesis.currentPhaseTag}
-                </div>
-                <blockquote className="font-serif-editorial text-xl sm:text-2xl font-bold tracking-[0.03em] text-[var(--text-main)] leading-[1.55]">
-                  「{couplet[0]}，
-                  <br />
-                  {couplet[1]}。」
+                </motion.div>
+                <blockquote className="font-serif-editorial text-xl sm:text-2xl font-bold tracking-[0.03em] text-[var(--text-main)] leading-[1.58]">
+                  <motion.span
+                    initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.42, delay: 0.08, ease: SONG_EASE }}
+                    className="block"
+                  >
+                    「{couplet[0]}，
+                  </motion.span>
+                  <motion.span
+                    initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.42, delay: 0.18, ease: SONG_EASE }}
+                    className="block"
+                  >
+                    {couplet[1]}。」
+                  </motion.span>
                 </blockquote>
               </div>
 
               <div className="grid grid-cols-2 divide-x divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] py-4">
-                <div className="pr-3 space-y-2">
+                <motion.div
+                  initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.38, delay: 0.24, ease: SONG_EASE }}
+                  className="pr-3 space-y-2"
+                >
                   <div className="text-[10px] font-mono tracking-[0.16em] tone-brand font-bold">
                     宜 · DO
                   </div>
@@ -322,9 +429,14 @@ export function OnboardingArtCards({
                       )
                     )}
                   </ul>
-                </div>
+                </motion.div>
 
-                <div className="pl-3.5 space-y-2">
+                <motion.div
+                  initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.38, delay: 0.32, ease: SONG_EASE }}
+                  className="pl-3.5 space-y-2"
+                >
                   <div className="text-[10px] font-mono tracking-[0.16em] tone-cinnabar font-bold">
                     忌 · DON&apos;T
                   </div>
@@ -338,7 +450,7 @@ export function OnboardingArtCards({
                       )
                     )}
                   </ul>
-                </div>
+                </motion.div>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[var(--text-muted)]">
@@ -355,7 +467,12 @@ export function OnboardingArtCards({
             <div className="space-y-4 text-center">
               <HarmonicConstellationSvg axes={analysis.masterSynthesis.radarAxes} />
 
-              <div className="space-y-1">
+              <motion.div
+                initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.24, ease: SONG_EASE }}
+                className="space-y-1"
+              >
                 <div className="text-[10px] font-mono tracking-[0.18em] text-[var(--text-muted)]">
                   EAST × WEST RESONANCE
                 </div>
@@ -367,17 +484,24 @@ export function OnboardingArtCards({
                   {analysis.crossVerification.smartArbitration?.overallActionPosture ||
                     analysis.masterSynthesis.overallGrade}
                 </div>
-              </div>
+              </motion.div>
 
               {keywords.length > 0 && (
                 <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1">
-                  {keywords.map((kw) => (
-                    <span
+                  {keywords.map((kw, idx) => (
+                    <motion.span
                       key={kw}
+                      initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.3,
+                        delay: prefersReduced ? 0 : 0.32 + idx * 0.05,
+                        ease: SONG_EASE,
+                      }}
                       className="text-[11px] px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[var(--text-secondary)] font-medium"
                     >
                       {kw}
-                    </span>
+                    </motion.span>
                   ))}
                 </div>
               )}

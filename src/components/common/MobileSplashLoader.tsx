@@ -2,13 +2,14 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { GENSHU_ENSO_PATH, GENSHU_TAIJI_PATH } from "@/components/common/BrandEmblem";
 
-const SPLASH_SESSION_KEY = "genshu_mobile_splash_v1";
+const SPLASH_SESSION_KEY = "genshu_mobile_splash_v2";
 
 /**
- * GENSHU · 玄樞 — Two-Layer Mobile & Route Loading Experience (CIS v6.2)
- * - Layer A: Mobile-only first-session Enso-Taiji ink-arc splash (pure SVG + CSS, ~850ms, zero SSR blocking).
- * - Layer B: Ultra-thin 2px tea-gold top route progress line on internal navigation.
+ * GENSHU · 玄樞 — Two-Layer Opening Ritual & Route Loading Experience (CIS v6.3)
+ * - Layer A: Mobile first-session Song-edition F6 Celadon Enso-Taiji seal-unfolding ritual (~940ms, zero SSR blocking).
+ * - Layer B: Ultra-thin 2.5px tea-gold-to-celadon top route progress line on internal navigation.
  */
 export function MobileSplashLoader() {
   const pathname = usePathname();
@@ -17,7 +18,7 @@ export function MobileSplashLoader() {
   const prevPathRef = useRef(pathname);
   const routeTimerRef = useRef<number | null>(null);
 
-  // Layer A: Mobile-only first-session brand splash
+  // Layer A: Mobile-only first-session Song-edition opening ritual
   useEffect(() => {
     if (typeof window === "undefined") return;
     const isMobileViewport = window.innerWidth < 768;
@@ -35,8 +36,8 @@ export function MobileSplashLoader() {
     }
 
     setSplashState("visible");
-    const exitTimer = window.setTimeout(() => setSplashState("exiting"), 760);
-    const doneTimer = window.setTimeout(() => setSplashState("idle"), 1160);
+    const exitTimer = window.setTimeout(() => setSplashState("exiting"), 880);
+    const doneTimer = window.setTimeout(() => setSplashState("idle"), 1260);
 
     return () => {
       window.clearTimeout(exitTimer);
@@ -84,7 +85,7 @@ export function MobileSplashLoader() {
 
   return (
     <>
-      {/* Layer B: Ultra-thin 2px Tea-Gold Top Route Progress Bar */}
+      {/* Layer B: Ultra-thin Tea-Gold Top Route Progress Bar */}
       {routeLoading && (
         <div
           aria-hidden="true"
@@ -94,71 +95,107 @@ export function MobileSplashLoader() {
         </div>
       )}
 
-      {/* Layer A: Mobile First-Session Enso-Taiji Brand Splash */}
+      {/* Layer A: Mobile First-Session Song-Edition F6 Celadon Enso-Taiji Opening Ritual */}
       {splashState !== "idle" && (
         <div
           role="status"
-          aria-label="正在載入 GENSHU · 玄樞"
-          className={`fixed inset-0 z-[115] md:hidden pointer-events-none flex flex-col items-center justify-center px-6 bg-[var(--bg-page)] transition-opacity duration-300 no-print ${
+          aria-label="正在開卷載入 GENSHU · 玄樞"
+          className={`fixed inset-0 z-[115] md:hidden pointer-events-none flex flex-col items-center justify-center px-6 bg-[var(--bg-page)] transition-opacity duration-350 no-print ${
             splashState === "exiting" ? "opacity-0 pointer-events-none" : "opacity-100"
           }`}
         >
-          <div className="relative flex flex-col items-center gap-4">
-            <div className="relative w-24 h-24 flex items-center justify-center">
+          {/* Subtle Archival Corner Hairlines */}
+          <div
+            aria-hidden="true"
+            className="ritual-corner-frame fixed inset-4 pointer-events-none opacity-65"
+          />
+
+          <div className="relative flex flex-col items-center gap-5">
+            {/* Celestial Armillary Halo + Authentic F6 Celadon Seal */}
+            <div className="relative w-32 h-32 flex items-center justify-center">
               <svg
-                viewBox="0 0 120 120"
-                className="w-24 h-24 overflow-visible"
+                viewBox="0 0 140 140"
+                className="absolute inset-0 w-full h-full overflow-visible"
                 aria-hidden="true"
               >
-                {/* Faint Celestial Meridian Ring */}
+                {/* Faint Antique Tea-Gold Meridian Ring */}
                 <circle
-                  cx="60"
-                  cy="60"
-                  r="52"
+                  cx="70"
+                  cy="70"
+                  r="62"
                   fill="none"
                   stroke="var(--accent-gold)"
-                  strokeOpacity="0.28"
+                  strokeOpacity="0.34"
                   strokeWidth="0.9"
-                  strokeDasharray="3 4"
+                  strokeDasharray="2.5 5"
                   className="genshu-loader-orbit"
                 />
-                {/* Enso Brush Arc Draw */}
+                {/* Four Cardinal Registration Hairlines */}
+                <line x1="70" y1="2" x2="70" y2="10" stroke="var(--accent-gold)" strokeOpacity="0.55" strokeWidth="1" />
+                <line x1="70" y1="130" x2="70" y2="138" stroke="var(--accent-gold)" strokeOpacity="0.55" strokeWidth="1" />
+                <line x1="2" y1="70" x2="10" y2="70" stroke="var(--accent-gold)" strokeOpacity="0.55" strokeWidth="1" />
+                <line x1="130" y1="70" x2="138" y2="70" stroke="var(--accent-gold)" strokeOpacity="0.55" strokeWidth="1" />
+                {/* Sweeping Celadon Ink Arc */}
                 <circle
-                  cx="60"
-                  cy="60"
-                  r="40"
+                  cx="70"
+                  cy="70"
+                  r="48"
                   fill="none"
-                  stroke="var(--text-main)"
-                  strokeWidth="3.2"
+                  stroke="var(--accent-brand)"
+                  strokeWidth="1.5"
                   strokeLinecap="round"
                   strokeDasharray="252"
                   strokeDashoffset="252"
-                  transform="rotate(-115 60 60)"
+                  transform="rotate(-115 70 70)"
                   className="genshu-splash-arc"
                 />
-                {/* Tea-Gold Pivot Dot */}
-                <circle
-                  cx="60"
-                  cy="60"
-                  r="4.5"
-                  fill="var(--accent-gold)"
-                  className="genshu-splash-pivot"
-                />
               </svg>
+
+              {/* Authentic F6 Pure-Flat Ru-Ware Celadon Enso-Taiji Medallion */}
+              <div className="relative z-10 w-16 h-16 rounded-2xl bg-[#3a6d66] text-[#f8f5ee] flex items-center justify-center genshu-enso-reveal">
+                <svg
+                  viewBox="0 0 40 40"
+                  width={52}
+                  height={52}
+                  fill="none"
+                  aria-hidden="true"
+                  className="select-none"
+                >
+                  <path d={GENSHU_ENSO_PATH} fill="currentColor" />
+                  <path d={GENSHU_TAIJI_PATH} fill="currentColor" />
+                  <circle
+                    cx="21.55"
+                    cy="15.24"
+                    r="2.22"
+                    fill="#dc6046"
+                    className="genshu-seal-stamp"
+                    style={{ transformOrigin: "21.55px 15.24px", animationDelay: "180ms" }}
+                  />
+                  <circle cx="18.45" cy="24.76" r="1.70" fill="#3a6d66" />
+                </svg>
+              </div>
             </div>
 
-            <div className="text-center space-y-1 genshu-splash-text">
+            {/* Song-Edition Wordmark + Cinnabar Opening Seal */}
+            <div className="text-center space-y-2 genshu-splash-text">
               <div className="flex items-center justify-center gap-2">
-                <span className="font-display-latin text-xl font-bold tracking-[0.22em] text-[var(--text-main)]">
+                <span className="font-display-latin text-xl font-bold tracking-[0.24em] text-[var(--text-main)]">
                   GENSHU
                 </span>
                 <span className="tone-gold font-bold">·</span>
-                <span className="font-serif-editorial text-lg font-bold tracking-[0.14em] text-[var(--text-main)]">
+                <span className="font-serif-editorial text-lg font-bold tracking-[0.16em] text-[var(--text-main)]">
                   玄樞
                 </span>
+                <span
+                  className="seal-stamp seal-stamp-hanko text-[9.5px] genshu-seal-stamp"
+                  style={{ animationDelay: "260ms" }}
+                >
+                  開卷
+                </span>
               </div>
-              <p className="text-[11px] tracking-[0.16em] text-[var(--text-muted)]">
-                你的天賦出廠手冊 · 東西十脈映照
+              <div className="w-16 h-[1px] mx-auto bg-[var(--accent-gold)]/45 genshu-meridian-sweep" />
+              <p className="text-[11px] font-serif-editorial tracking-[0.18em] text-[var(--text-muted)]">
+                東西十脈映照 · 天賦出廠手冊
               </p>
             </div>
           </div>

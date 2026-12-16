@@ -2661,3 +2661,93 @@ body {
   border-left: 2.5px solid var(--accent-celadon-deep);
   background-color: color-mix(in srgb, var(--accent-celadon-deep) 6%, var(--bg-card-elevated));
 }
+
+/* =========================================================================
+   SONG-EDITION OPENING RITUAL & ONBOARDING MOTION SYSTEM (v11.55)
+   Calligraphic ink-settle, cinnabar seal stamp & archival corner hairlines
+   ========================================================================= */
+@keyframes genshuSealStamp {
+  0% { transform: scale(1.22); opacity: 0; }
+  58% { transform: scale(0.96); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes genshuInkUnveil {
+  0% { opacity: 0; transform: translateY(8px); filter: blur(3px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes genshuMeridianSweep {
+  0% { transform: scaleX(0); opacity: 0.4; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+@keyframes genshuEnsoReveal {
+  0% { opacity: 0; transform: scale(0.9) rotate(-14deg); }
+  70% { opacity: 1; transform: scale(1.02) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes genshuConstellationBloom {
+  0% { opacity: 0; transform: scale(0.38); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.genshu-seal-stamp {
+  animation: genshuSealStamp 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.genshu-ink-unveil {
+  animation: genshuInkUnveil 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.genshu-meridian-sweep {
+  transform-origin: left center;
+  animation: genshuMeridianSweep 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.genshu-enso-reveal {
+  transform-origin: center;
+  animation: genshuEnsoReveal 740ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.genshu-constellation-bloom {
+  transform-origin: 130px 112px;
+  animation: genshuConstellationBloom 720ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+/* Song-edition archival corner registration hairlines (書口四角規矩線) */
+.ritual-corner-frame {
+  position: relative;
+}
+.ritual-corner-frame::before,
+.ritual-corner-frame::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.45;
+  background-repeat: no-repeat;
+}
+.ritual-corner-frame::before {
+  background-image:
+    linear-gradient(to right, var(--accent-gold) 12px, transparent 12px),
+    linear-gradient(to bottom, var(--accent-gold) 12px, transparent 12px),
+    linear-gradient(to left, var(--accent-gold) 12px, transparent 12px),
+    linear-gradient(to bottom, var(--accent-gold) 12px, transparent 12px);
+  background-size: 12px 1px, 1px 12px, 12px 1px, 1px 12px;
+  background-position: top left, top left, top right, top right;
+}
+.ritual-corner-frame::after {
+  background-image:
+    linear-gradient(to right, var(--accent-gold) 12px, transparent 12px),
+    linear-gradient(to top, var(--accent-gold) 12px, transparent 12px),
+    linear-gradient(to left, var(--accent-gold) 12px, transparent 12px),
+    linear-gradient(to top, var(--accent-gold) 12px, transparent 12px);
+  background-size: 12px 1px, 1px 12px, 12px 1px, 1px 12px;
+  background-position: bottom left, bottom left, bottom right, bottom right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .genshu-seal-stamp,
+  .genshu-ink-unveil,
+  .genshu-meridian-sweep,
+  .genshu-enso-reveal,
+  .genshu-constellation-bloom {
+    animation: none !important;
+    filter: none !important;
+  }
+}
