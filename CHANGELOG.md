@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.21] - 2026-12-16
+### Added, Fixed & Refactored (CSP Security Headers, Zero-Collision PWA/GEO Routes, StudioHeader Modularization, WCAG 2.2 AA E2E Audit & 2026 Skills)
+- **正式版 Content-Security-Policy 與 COOP 安全標頭（`next.config.ts`）**：新增完整 CSP（含 MediaPipe 478 點 3D 本機 WASM 所需 `'wasm-unsafe-eval'` 與官方 CDN 白名單、`frame-ancestors 'none'`、`object-src 'none'`、`base-uri 'self'`、`worker-src 'self' blob:`）與 `Cross-Origin-Opener-Policy: same-origin-allow-popups`，同時維持本機 Playwright E2E 零干擾。
+- **消除 App Router 靜態檔案路由衝突與修正 PWA 圖示路徑（`src/app/manifest.ts`, `public/sw.js`）**：移除與動態路由衝突的 `public/manifest.webmanifest` 與 `public/llms.txt`（避免 `next build` 路由撞名），將 `src/app/manifest.ts` 圖示修正為實際存在的 `/icon-192.png`、`/icon-512.png`（`any` + `maskable`）與 `/favicon.svg`，動態綁定 `KB_MANIFEST.dbFileCount` 並將 `public/sw.js` 升版至 `v6` 預快取 `/favicon.svg`。
+- **模組化拆分 `StudioHeader.tsx`（`src/components/layout/StudioHeader.tsx`, `src/components/StudioAppClient.tsx`）**：將原 1,743 行根殼元件中的宋版頂欄抽離為獨立 `StudioHeader` 元件，完整保留全部 DOM 結構、鍵盤快捷鍵（`⌘K`/`⌘/`）與 E2E ARIA 選擇器。
+- **內建 Playwright WCAG 2.2 AA 無障礙稽核（`scripts/smoke-e2e.mjs`）**：每次 E2E 路由掃描自動驗證 `<main>` 地標完整性、圖片 `alt` 屬性與可視按鈕無障礙名稱，並於 `04-editorial-guards.mjs` 新增 CSP 與單一來源路由守衛。
+- **新增 2 項 2026 工程技能並更新技能目錄（`skills/security-csp-and-a11y/SKILL.md`, `skills/i18n-and-offline-storage/SKILL.md`, `.agent/CATALOG.md`）**：吸收 `jagaapple/next-secure-headers`、`iamTMTY/accessibility-audit`、`i18next/i18n-best-practices` 與 `Dexie.js` 本機優先離線儲存規範，使 Antigravity 技能庫擴展至 12 項完整生產級技能。
+
 ## [v11.20] - 2026-12-16
 ### Added & Fixed (CI 92/92 Green, PWA Manifest, GEO `/llms.txt`, Stripe Webhook & 2026 GitHub Skills)
 - **修復 CI Verification 失敗並擴充 AI 面相回歸測試（`03-api-and-routes.mjs`, `01-classic-engines.mjs`）**：將 Test #28 與 Test #47 同步更新為 21 座標準專館（涵蓋 `/face`）並納入 PWA／GEO／Stripe 檔案存在守衛；新增 Test #86 驗證 `analyzeAiPhysiognomy` 多樣本鑑別度、CIELAB 氣色推論與零手動滑桿不變量。

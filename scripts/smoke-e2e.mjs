@@ -157,12 +157,27 @@ async function auditRoute(context, baseUrl, routePath, label) {
     // Allow lazy-loaded panels & effects to settle
     await page.waitForTimeout(350);
 
-    const metrics = await page.evaluate(() => ({
-      textLen: (document.body?.innerText || "").trim().length,
-      scrollWidth: document.documentElement.scrollWidth,
-      innerWidth: window.innerWidth,
-      title: document.title,
-    }));
+    const metrics = await page.evaluate(() => {
+      const imgs = Array.from(document.querySelectorAll("img"));
+      const imgsMissingAlt = imgs.filter((img) => !img.hasAttribute("alt")).length;
+      const buttons = Array.from(document.querySelectorAll("button"));
+      const unlabeledButtons = buttons.filter((btn) => {
+        const style = window.getComputedStyle(btn);
+        if (style.display === "none" || style.visibility === "hidden") return false;
+        const txt = (btn.innerText || btn.textContent || "").trim();
+        const aria = (btn.getAttribute("aria-label") || btn.getAttribute("aria-labelledby") || btn.getAttribute("title") || "").trim();
+        return txt.length === 0 && aria.length === 0;
+      }).length;
+      return {
+        textLen: (document.body?.innerText || "").trim().length,
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+        title: document.title,
+        hasMainLandmark: Boolean(document.querySelector("main, [role='main']")),
+        imgsMissingAlt,
+        unlabeledButtons,
+      };
+    });
 
     const issues = [];
     if (status < 200 || status >= 400) {
@@ -182,6 +197,15 @@ async function auditRoute(context, baseUrl, routePath, label) {
     }
     if (consoleErrors.length > 0) {
       issues.push(`console.error: ${consoleErrors[0].slice(0, 140)}`);
+    }
+    if (!metrics.hasMainLandmark) {
+      issues.push("a11y: missing <main> landmark");
+    }
+    if (metrics.imgsMissingAlt > 0) {
+      issues.push(`a11y: ${metrics.imgsMissingAlt} <img> missing alt attribute`);
+    }
+    if (metrics.unlabeledButtons > 0) {
+      issues.push(`a11y: ${metrics.unlabeledButtons} visible <button> missing accessible label`);
     }
 
     return { routePath, label, ok: issues.length === 0, issues, metrics };

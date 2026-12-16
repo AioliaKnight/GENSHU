@@ -186,9 +186,10 @@ export async function run(ctx) {
     const brandSrc = fs.readFileSync("src/lib/brand.ts", "utf-8");
     assert.ok(brandSrc.includes('enName: "GENSHU"'), "brand.ts must define official English brand name GENSHU");
     const pageSrc = fs.readFileSync("src/components/StudioAppClient.tsx", "utf-8");
+    const headerSrc = fs.readFileSync("src/components/layout/StudioHeader.tsx", "utf-8");
     assert.ok(
-      (pageSrc.includes("GENSHU") || pageSrc.includes("BrandLockup")) && pageSrc.includes("TaijiThemeToggle"),
-      "page.tsx must integrate GENSHU wordmark and TaijiThemeToggle"
+      (pageSrc.includes("GENSHU") || pageSrc.includes("BrandLockup")) && headerSrc.includes("TaijiThemeToggle"),
+      "StudioAppClient + StudioHeader must integrate GENSHU wordmark and TaijiThemeToggle"
     );
 
     // All 4 primary common modals must be unified onto AppDialog (zero hand-rolled createPortal drift)
@@ -256,13 +257,14 @@ export async function run(ctx) {
     // CIS v4.0 Cross-Touchpoint Token Synchronization Guard (zero surface hex drift)
     const paletteSrc = fs.readFileSync("src/lib/palette.ts", "utf-8");
     const layoutSrc = fs.readFileSync("src/app/layout.tsx", "utf-8");
-    const manifestSrc = fs.readFileSync("public/manifest.webmanifest", "utf-8");
+    const manifestSrc = fs.readFileSync("src/app/manifest.ts", "utf-8");
     const offlineSrc = fs.readFileSync("public/offline.html", "utf-8");
     const ogSrc = fs.readFileSync("src/app/opengraph-image.tsx", "utf-8");
     assert.ok(cssSrc.includes("--bg-page: #e3dcd0") && paletteSrc.includes('canvas: "#e3dcd0"'), "CIS v4.0 Yang canvas (#e3dcd0) must match between globals.css and palette.ts");
     assert.ok(cssSrc.includes("--bg-page: #11100e") && paletteSrc.includes('canvas: "#11100e"'), "CIS v4.0 Yin canvas (#11100e) must match between globals.css and palette.ts");
     assert.ok(layoutSrc.includes("#e3dcd0") && layoutSrc.includes("#11100e"), "layout.tsx viewport themeColor must match CIS v4.0 Yang/Yin canvas");
-    assert.ok(manifestSrc.includes("#e3dcd0") && manifestSrc.includes("#3c6e67"), "manifest.webmanifest must match CIS v4.0 Yang canvas & Ru-Ware Celadon");
+    assert.ok(manifestSrc.includes("GENSHU_PALETTE.yang.canvas") && manifestSrc.includes("GENSHU_PALETTE.yang.brand"), "src/app/manifest.ts must bind directly to GENSHU_PALETTE Yang canvas & Ru-Ware Celadon");
+    assert.equal(fs.existsSync("public/manifest.webmanifest"), false, "public/manifest.webmanifest must not collide with dynamic src/app/manifest.ts");
     assert.ok(offlineSrc.includes("#e3dcd0") && offlineSrc.includes("#11100e"), "offline.html must match CIS v4.0 Yang/Yin canvas");
     assert.ok(ogSrc.includes("GENSHU_PALETTE"), "opengraph-image.tsx must bind directly to GENSHU_PALETTE");
 
@@ -614,7 +616,7 @@ export async function run(ctx) {
       "docs/AI_DEVELOPER_GUIDE.md",
       "docs/BUSINESS_BLUEPRINT.md",
       "docs/PITCH_DECK_SCRIPT.md",
-      "public/llms.txt",
+      "src/app/llms.txt/route.ts",
       ".agent/rules/genshu-core.md",
       "skills/mingli-unified/SKILL.md",
       "skills/playwright-e2e-and-tdd/SKILL.md",
@@ -628,7 +630,10 @@ export async function run(ctx) {
     assert.equal(skillSrc.includes("POST /api/consult"), false, "skills/mingli-unified/SKILL.md must not list sunset POST /api/consult endpoint");
 
     // 5. Verify GEO llms.txt & MCP 2026 read-only deterministic annotations
-    assert.ok(fs.existsSync(path.join(process.cwd(), "public/llms.txt")), "public/llms.txt must exist for AI search discovery");
+    assert.ok(fs.existsSync(path.join(process.cwd(), "src/app/llms.txt/route.ts")), "src/app/llms.txt/route.ts must exist for AI search discovery");
+    assert.equal(fs.existsSync(path.join(process.cwd(), "public/llms.txt")), false, "public/llms.txt must not collide with dynamic src/app/llms.txt/route.ts");
+    const nextCfgSrc = fs.readFileSync(path.join(process.cwd(), "next.config.ts"), "utf8");
+    assert.ok(nextCfgSrc.includes("Content-Security-Policy") && nextCfgSrc.includes("'wasm-unsafe-eval'") && nextCfgSrc.includes("frame-ancestors 'none'"), "next.config.ts must enforce CSP with MediaPipe wasm-unsafe-eval and frame-ancestors 'none'");
     const mcpSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/mcp/manifest.ts"), "utf8");
     assert.ok(
       mcpSrc.includes("readOnlyHint: true") && mcpSrc.includes("idempotentHint: true") && mcpSrc.includes("openWorldHint: false"),
@@ -733,8 +738,8 @@ export async function run(ctx) {
     assert.ok(brandSrc.includes('zhName: "玄樞"'), "BRAND_IDENTITY.zhName must be 玄樞");
     assert.ok(brandSrc.includes('fullName: "GENSHU · 玄樞"'), "BRAND_IDENTITY.fullName must be GENSHU · 玄樞");
     assert.ok(seoSrc.includes('SITE_BRAND = "GENSHU · 玄樞"'), "SITE_BRAND must be GENSHU · 玄樞");
-    const manifestJson = JSON.parse(fs.readFileSync(path.join(ROOT, "public", "manifest.webmanifest"), "utf8"));
-    assert.ok(manifestJson.name.startsWith("GENSHU · 玄樞"), "manifest.webmanifest must use GENSHU · 玄樞");
+    const manifestTs = fs.readFileSync(path.join(ROOT, "src", "app", "manifest.ts"), "utf8");
+    assert.ok(manifestTs.includes("BRAND_IDENTITY.fullName") && manifestTs.includes("/icon-192.png") && manifestTs.includes("/icon-512.png"), "src/app/manifest.ts must use BRAND_IDENTITY.fullName and real PNG icons");
     const lockupYang = fs.readFileSync(path.join(ROOT, "public", "brand", "genshu-lockup-yang.svg"), "utf8");
     assert.ok(lockupYang.includes("GENSHU") && lockupYang.includes("玄樞") && !lockupYang.includes("天機玄樞"), "genshu-lockup-yang.svg must use side-by-side GENSHU · 玄樞");
     const studioSrc = fs.readFileSync(path.join(SRC, "components", "StudioAppClient.tsx"), "utf8");

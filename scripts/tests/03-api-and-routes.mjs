@@ -22,7 +22,7 @@ export async function run(ctx) {
     assert.ok(md.includes("四參合定用複核"), "Exported Markdown dossier must include Bazi 4-factor SiHe verification");
     assert.ok(md.includes("正向轉化"), "Exported Markdown dossier must include constructive reframing");
 
-    const manifestRaw = fs.readFileSync("public/manifest.webmanifest", "utf-8");
+    const manifestRaw = fs.readFileSync("src/app/manifest.ts", "utf-8");
     assert.equal(manifestRaw.includes("43 座"), false, "PWA manifest must not contain stale 43-DB copy");
     assert.ok(manifestRaw.includes("天賦出廠手冊"), "PWA manifest must carry Human Operating Manual title");
 
@@ -368,7 +368,7 @@ export async function run(ctx) {
     assert.ok(modPageSrc.includes("generateMetadata"), "[module]/page.tsx must export generateMetadata");
 
     // 5) PWA manifest shortcuts & not-found.tsx use clean canonical paths (zero ?tab=)
-    const manifestSrc = fs.readFileSync(path.join(process.cwd(), "public/manifest.webmanifest"), "utf8");
+    const manifestSrc = fs.readFileSync(path.join(process.cwd(), "src/app/manifest.ts"), "utf8");
     assert.equal(manifestSrc.includes("?tab="), false, "manifest.webmanifest shortcuts must use canonical paths");
     const notFoundSrc = fs.readFileSync(path.join(process.cwd(), "src/app/not-found.tsx"), "utf8");
     assert.equal(notFoundSrc.includes("?tab="), false, "not-found.tsx must link to canonical paths");

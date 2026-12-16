@@ -3,7 +3,7 @@
 > Structured after `sickn33/antigravity-awesome-skills` for instant auto-discovery across **Google Antigravity IDE**, **Gemini CLI**, **Claude Code**, **Cursor**, and **Codex CLI**.
 > Canonical skill sources live in `skills/*/SKILL.md` (single source of truth — never duplicate `SKILL.md` bodies).
 
-## 1. Master Skill Index (9 Production Skills)
+## 1. Master Skill Index (12 Production Skills)
 
 | Skill ID | Canonical Path | Domain | Load When... |
 | :--- | :--- | :--- | :--- |
@@ -14,15 +14,18 @@
 | `react-nextjs-perf` | [`skills/react-nextjs-perf/SKILL.md`](../skills/react-nextjs-perf/SKILL.md) | Next.js 16 / React 19 | Optimizing bundles, `next/dynamic`, `LazyMotion`, `startTransition`, or API routes |
 | `svg-craft` | [`skills/svg-craft/SKILL.md`](../skills/svg-craft/SKILL.md) | Organic SVG & Glyphs | Creating or editing brand marks, runes, Bindrunes, compasses, or sacred geometry |
 | `playwright-e2e-and-tdd` | [`skills/playwright-e2e-and-tdd/SKILL.md`](../skills/playwright-e2e-and-tdd/SKILL.md) | Debugging, TDD & E2E | Debugging CI failures, writing guard tests (`scripts/tests/01–05`), or running Playwright |
-| `monorepo-and-monetization` | [`skills/monorepo-and-monetization/SKILL.md`](../skills/monorepo-and-monetization/SKILL.md) | Monorepo, RLS & IAP | Extracting vertical apps (`GENSHU · TAROT`/`BAZI`/`ZIWEI`), Supabase RLS, RevenueCat, or `next-intl` |
+| `monorepo-and-monetization` | [`skills/monorepo-and-monetization/SKILL.md`](../skills/monorepo-and-monetization/SKILL.md) | Monorepo, RLS & IAP | Extracting vertical apps (`GENSHU · TAROT`/`BAZI`/`ZIWEI`), Supabase RLS, RevenueCat, or Stripe webhooks |
 | `cross-tradition-dialectics` | [`skills/cross-tradition-dialectics/SKILL.md`](../skills/cross-tradition-dialectics/SKILL.md) | East-West Dialectics | Upgrading cross-system verification, intra-camp coherence, net-benefit framing, or comparative UI |
+| `geo-mcp-and-pwa` | [`skills/geo-mcp-and-pwa/SKILL.md`](../skills/geo-mcp-and-pwa/SKILL.md) | GEO, MCP & PWA | Maintaining `/llms.txt`, `/llms-full.txt`, `/api/mcp`, `src/app/manifest.ts`, or `public/sw.js` |
+| `security-csp-and-a11y` | [`skills/security-csp-and-a11y/SKILL.md`](../skills/security-csp-and-a11y/SKILL.md) | CSP Security & A11y | Configuring `next.config.ts` CSP/COOP headers, MediaPipe WASM allowlists, or Playwright WCAG 2.2 AA gates |
+| `i18n-and-offline-storage` | [`skills/i18n-and-offline-storage/SKILL.md`](../skills/i18n-and-offline-storage/SKILL.md) | i18n & IndexedDB | Planning `en`/`ja` localization (`i18next`/`next-intl`), Dexie.js offline storage, or SW cache versioning |
 
 ## 2. Role-Based Skill Bundles (Load by Task Type)
 
 - **Bundle A — Metaphysics Algorithm Engineer**: `mingli-unified` + `metaphysics-algorithms` + `cross-tradition-dialectics` + `playwright-e2e-and-tdd`
 - **Bundle B — CIS & Mobile-First UI Designer**: `cis-editorial-design` + `mobile-ux-and-a11y` + `react-nextjs-perf` + `svg-craft`
-- **Bundle C — Monorepo & Monetization Architect**: `monorepo-and-monetization` + `react-nextjs-perf` + `cis-editorial-design`
-- **Bundle D — Release & Security Auditor**: `playwright-e2e-and-tdd` + `cis-editorial-design` + `monorepo-and-monetization`
+- **Bundle C — Monorepo, Growth & i18n Architect**: `monorepo-and-monetization` + `geo-mcp-and-pwa` + `i18n-and-offline-storage` + `react-nextjs-perf`
+- **Bundle D — Release, Security & A11y Auditor**: `security-csp-and-a11y` + `playwright-e2e-and-tdd` + `cis-editorial-design` + `monorepo-and-monetization`
 
 ## 3. Executable Workflows (`.agent/workflows/`)
 
@@ -31,6 +34,4 @@
 | **Ship Feature** | [`workflows/ship-feature.md`](./workflows/ship-feature.md) | End-to-end UI/API feature delivery with CIS v6.2, verification gates, and doc sync |
 | **Algorithm TDD** | [`workflows/algorithm-tdd.md`](./workflows/algorithm-tdd.md) | Safe deterministic engine / classical DB upgrade with anti-inflation & fuzz guards |
 | **Extract Vertical App** | [`workflows/extract-vertical-app.md`](./workflows/extract-vertical-app.md) | Unbundle `GENSHU · TAROT` / `BAZI` / `ZIWEI` from shared core with Multi-SKU auth & IAP |
-| **Security & CIS Audit** | [`workflows/security-and-cis-audit.md`](./workflows/security-and-cis-audit.md) | Pre-release privacy, RLS, API rate-limit, Zero-Emoji, and mobile UX gate audit |
-
-- `skills/geo-mcp-and-pwa/SKILL.md` — GEO (`/llms.txt`, `/llms-full.txt`), MCP JSON-RPC & Offline-First PWA Manifest standards.
+| **Security & CIS Audit** | [`workflows/security-and-cis-audit.md`](./workflows/security-and-cis-audit.md) | Pre-release CSP/HSTS, privacy, RLS, API rate-limit, Zero-Emoji, and WCAG 2.2 AA gate audit |
