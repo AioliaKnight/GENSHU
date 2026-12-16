@@ -1,16 +1,41 @@
 /**
- * GENSHU · 玄樞 — 100% 本機端 AI 面相視覺特徵擷取引擎（Zero-Upload On-Device AI Vision）
+ * GENSHU · 玄樞 — 100% 本機端 AI 面相視覺特徵擷取引擎（v3.0 Zero-Upload On-Device AI Vision）
  *
  * 雙層自動辨識架構（全程零手動滑桿、零影像上傳）：
  *   Layer A — Google MediaPipe FaceLandmarker（478 點 3D 臉部神經網格 + 52 維 ARKit 微表情權重）
- *             透過瀏覽器動態載入 WASM 與 float16 模型，於本機 GPU/CPU 精準擷取五官幾何與姿態角。
- *   Layer B — 本機確定性電腦視覺備援（YCbCr 膚色分割 + Sobel 邊緣/水平投影 + CIELAB 氣色光譜）
- *             當離線或外部 CDN 無法連線時無縫接手，確保真實像素分析永不中斷。
+ *             支援進入頁面時靜默預載、GPU → CPU 自動降級、眼軸水平旋轉補償（Roll Compensation）
+ *             以及正中線 CIELAB 髮際線邊界校正（解決 MediaPipe idx#10 系統性低估上停問題）。
+ *   Layer B — 本機確定性電腦視覺備援（YCbCr 膚色分割 + 水平投影 + CIELAB 氣色光譜）
+ *             僅於離線或外部 WASM/CDN 無法連線時接手；若 478 點模型已載入但未偵測到人臉，
+ *             則主動回報重拍提示，避免對非人臉影像產生幻覺判讀。
+ *
+ * 開源參考整合：
+ *   - google-ai-edge/mediapipe (FaceLandmarker 478-pt normalized metric coordinates)
+ *   - molpass/mcp-gwansang (WP-A 髮際線校正與無臉部防幻覺原則)
+ *   - SykkoAtHome/ComfyUI_FaceProcessor (眼軸滾轉補償幾何校準)
  */
 
 import { clamp, round1, round2 } from "../utils/mathCore";
 
 export type AiFaceDetectionMode = "mediapipe-478-neural" | "canvas-cv-fallback";
+
+export type FaceModelStatus = "idle" | "loading" | "ready" | "fallback";
+
+export type FaceScanStage =
+  | "loading-model"
+  | "normalizing"
+  | "detecting-mesh"
+  | "measuring-geometry"
+  | "sampling-cielab"
+  | "done";
+
+export interface FaceCaptureQuality {
+  overall: "excellent" | "good" | "fair";
+  poseStatus: "good" | "tilted";
+  lightingStatus: "good" | "dim" | "bright";
+  framingStatus: "good" | "too-small" | "too-close";
+  tips: string[];
+}
 
 export interface NormalizedPoint {
   x: number; // 0..1
@@ -25,13 +50,14 @@ export interface AiFaceLandmarkOverlay {
   leftCheekX: number; // 0..1
   rightCheekX: number; // 0..1
   faceCenterX: number; // 0..1
+  eyeLineAngleDeg: number;
   leftEye: NormalizedPoint;
   rightEye: NormalizedPoint;
   noseTip: NormalizedPoint;
   mouthLeft: NormalizedPoint;
   mouthRight: NormalizedPoint;
   faceBox: { x: number; y: number; width: number; height: number };
-  /** Optional sparse contour points from 478-pt neural mesh for archival SVG overlay */
+  /** Sparse 36-point contour from 478-pt neural mesh for archival SVG overlay */
   ovalContour: NormalizedPoint[];
 }
 
@@ -40,7 +66,11 @@ export interface AiFacialMetrics {
   confidencePct: number;
   poseYawDeg: number;
   poseRollDeg: number;
-  /** Core craniofacial geometry (normalized to 0..1000 virtual frame) */
+  imageAspectRatio: number;
+  faceCoveragePct: number;
+  hairlineMethod: "pixel-boundary" | "anatomical-estimate";
+  quality: FaceCaptureQuality;
+  /** Core craniofacial geometry (roll-compensated pixel scale) */
   upperZonePx: number;
   middleZonePx: number;
   lowerZonePx: number;
@@ -68,6 +98,11 @@ export interface AiFacialMetrics {
   overlay: AiFaceLandmarkOverlay;
 }
 
+export interface AnalyzeFaceOptions {
+  onStage?: (stage: FaceScanStage) => void;
+  mirrorX?: boolean;
+}
+
 interface MediaPipeLandmark {
   x: number;
   y: number;
@@ -89,6 +124,7 @@ interface MediaPipeFaceLandmarkerInstance {
 }
 
 let cachedLandmarkerPromise: Promise<MediaPipeFaceLandmarkerInstance | null> | null = null;
+let currentModelStatus: FaceModelStatus = "idle";
 
 const MEDIAPIPE_WASM_ROOT =
   "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/wasm";
@@ -104,17 +140,22 @@ const FACE_OVAL_INDICES = [
   162, 21, 54, 103, 67, 109,
 ];
 
+export function getFaceModelStatus(): FaceModelStatus {
+  return currentModelStatus;
+}
+
 async function loadMediaPipeFaceLandmarker(): Promise<MediaPipeFaceLandmarkerInstance | null> {
   if (typeof window === "undefined") return null;
   if (cachedLandmarkerPromise) return cachedLandmarkerPromise;
 
+  currentModelStatus = "loading";
+
   cachedLandmarkerPromise = (async () => {
     try {
       const timeoutPromise = new Promise<null>((resolve) =>
-        setTimeout(() => resolve(null), 9000)
+        setTimeout(() => resolve(null), 15000)
       );
       const loadPromise = (async () => {
-        // Dynamic ESM import from CDN at runtime (keeps Next.js bundle lean & zero-upload)
         const dynamicImport = new Function("u", "return import(u)") as (
           url: string
         ) => Promise<{
@@ -130,23 +171,40 @@ async function loadMediaPipeFaceLandmarker(): Promise<MediaPipeFaceLandmarkerIns
         }>;
         const vision = await dynamicImport(MEDIAPIPE_BUNDLE_URL);
         const fileset = await vision.FilesetResolver.forVisionTasks(MEDIAPIPE_WASM_ROOT);
-        const landmarker = await vision.FaceLandmarker.createFromOptions(fileset, {
-          baseOptions: {
-            modelAssetPath: MEDIAPIPE_MODEL_URL,
-            delegate: "CPU",
-          },
-          runningMode: "IMAGE",
-          numFaces: 1,
-          outputFaceBlendshapes: true,
-        });
-        return landmarker;
+
+        // Try GPU delegate first for fast inference; gracefully fall back to CPU
+        for (const delegate of ["GPU", "CPU"] as const) {
+          try {
+            const landmarker = await vision.FaceLandmarker.createFromOptions(fileset, {
+              baseOptions: {
+                modelAssetPath: MEDIAPIPE_MODEL_URL,
+                delegate,
+              },
+              runningMode: "IMAGE",
+              numFaces: 1,
+              minFaceDetectionConfidence: 0.45,
+              minFacePresenceConfidence: 0.45,
+              outputFaceBlendshapes: true,
+            });
+            return landmarker;
+          } catch {
+            // Try next delegate
+          }
+        }
+        return null;
       })();
 
       const result = await Promise.race([loadPromise, timeoutPromise]);
-      if (!result) cachedLandmarkerPromise = null;
+      if (!result) {
+        cachedLandmarkerPromise = null;
+        currentModelStatus = "fallback";
+      } else {
+        currentModelStatus = "ready";
+      }
       return result;
     } catch {
       cachedLandmarkerPromise = null;
+      currentModelStatus = "fallback";
       return null;
     }
   })();
@@ -154,14 +212,43 @@ async function loadMediaPipeFaceLandmarker(): Promise<MediaPipeFaceLandmarkerIns
   return cachedLandmarkerPromise;
 }
 
-function dist2D(a: MediaPipeLandmark, b: MediaPipeLandmark, w: number, h: number): number {
-  const dx = (a.x - b.x) * w;
-  const dy = (a.y - b.y) * h;
-  return Math.hypot(dx, dy);
+/**
+ * Pre-warms MediaPipe 478-pt FaceLandmarker quietly in the background when user opens `/face`,
+ * eliminating the 3–6 second cold-start delay when they take or upload a photo.
+ */
+export async function preloadFaceLandmarker(): Promise<FaceModelStatus> {
+  if (typeof window === "undefined") return "idle";
+  const instance = await loadMediaPipeFaceLandmarker();
+  return instance ? "ready" : "fallback";
 }
 
-/** Convert sRGB (0..255) to perceptual CIELAB (D65) for accurate complexion analysis */
-function rgbToLab(r: number, g: number, b: number): { L: number; a: number; b: number } {
+/**
+ * Pure 2D rotation helper for eye-line roll compensation so slight head tilt
+ * does not distort Three-Zone proportions, canthal tilt, or bilateral symmetry.
+ */
+export function rotatePoint2D(
+  x: number,
+  y: number,
+  cx: number,
+  cy: number,
+  angleRad: number
+): { x: number; y: number } {
+  const cos = Math.cos(angleRad);
+  const sin = Math.sin(angleRad);
+  const dx = x - cx;
+  const dy = y - cy;
+  return {
+    x: cx + dx * cos - dy * sin,
+    y: cy + dx * sin + dy * cos,
+  };
+}
+
+function distPx(a: { x: number; y: number }, b: { x: number; y: number }): number {
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+/** Convert sRGB (0..255) to perceptual CIELAB (D65) for accurate complexion & hairline boundary analysis */
+export function rgbToLab(r: number, g: number, b: number): { L: number; a: number; b: number } {
   const linearize = (v: number) => {
     const s = v / 255;
     return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
@@ -218,68 +305,211 @@ function sampleRegionLab(
   return rgbToLab(sumR / count, sumG / count, sumB / count);
 }
 
+/**
+ * Forehead-to-hairline boundary calibration along the face midline (inspired by molpass/mcp-gwansang WP-A).
+ * MediaPipe landmark #10 sits slightly below the true hairline; scanning upward in CIELAB space
+ * finds the forehead-skin -> hair transition so Upper Zone (上停) is not systematically underestimated.
+ */
+export function detectForeheadHairlineY(
+  imageData: ImageData,
+  foreheadTopNormY: number,
+  glabellaNormY: number,
+  midNormX: number,
+  middleZonePx: number
+): { hairlineYNorm: number; method: "pixel-boundary" | "anatomical-estimate" } {
+  const { width, height, data } = imageData;
+  const rawUpperPx = Math.max(12, (glabellaNormY - foreheadTopNormY) * height);
+  const anatomicalFallback = clamp(
+    foreheadTopNormY - (rawUpperPx * 0.2) / height,
+    0.02,
+    glabellaNormY - 0.05
+  );
+
+  // Sample reference forehead skin color slightly below landmark #10
+  const refY = clamp(foreheadTopNormY + (glabellaNormY - foreheadTopNormY) * 0.3, 0.04, 0.95);
+  const skinRef = sampleRegionLab(imageData, midNormX, refY, 0.022);
+
+  const startRow = Math.round(clamp(foreheadTopNormY, 0.04, 0.9) * height);
+  const maxLiftPx = Math.round(Math.min(middleZonePx * 0.48, rawUpperPx * 0.65));
+  const minRow = Math.max(2, startRow - maxLiftPx);
+  const midCol = Math.round(clamp(midNormX, 0.1, 0.9) * width);
+  const halfStrip = Math.max(2, Math.round(width * 0.015));
+
+  let consecutiveNonSkin = 0;
+  let detectedRow: number | null = null;
+
+  for (let y = startRow; y >= minRow; y--) {
+    let sR = 0;
+    let sG = 0;
+    let sB = 0;
+    let cnt = 0;
+    for (let x = Math.max(0, midCol - halfStrip); x <= Math.min(width - 1, midCol + halfStrip); x++) {
+      const idx = (y * width + x) * 4;
+      sR += data[idx];
+      sG += data[idx + 1];
+      sB += data[idx + 2];
+      cnt++;
+    }
+    if (cnt === 0) continue;
+    const rowLab = rgbToLab(sR / cnt, sG / cnt, sB / cnt);
+    const deltaE = Math.hypot(
+      rowLab.L - skinRef.L,
+      (rowLab.a - skinRef.a) * 1.15,
+      (rowLab.b - skinRef.b) * 1.15
+    );
+    const lumaDrop = skinRef.L - rowLab.L;
+
+    if (deltaE > 16 || lumaDrop > 13) {
+      consecutiveNonSkin++;
+      if (consecutiveNonSkin >= 3) {
+        detectedRow = y + 2;
+        break;
+      }
+    } else {
+      consecutiveNonSkin = 0;
+    }
+  }
+
+  if (detectedRow !== null && startRow - detectedRow >= 2) {
+    return {
+      hairlineYNorm: clamp(detectedRow / height, 0.02, glabellaNormY - 0.05),
+      method: "pixel-boundary",
+    };
+  }
+
+  return {
+    hairlineYNorm: anatomicalFallback,
+    method: "anatomical-estimate",
+  };
+}
+
+/**
+ * Pure shooting-quality evaluator giving actionable feedback for retake or confidence transparency.
+ */
+export function evaluateCaptureQuality(params: {
+  poseYawDeg: number;
+  poseRollDeg: number;
+  skinL: number;
+  faceCoveragePct: number;
+}): FaceCaptureQuality {
+  const tips: string[] = [];
+
+  const poseStatus: FaceCaptureQuality["poseStatus"] =
+    Math.abs(params.poseYawDeg) <= 11 && Math.abs(params.poseRollDeg) <= 9 ? "good" : "tilted";
+  if (poseStatus === "tilted") {
+    tips.push("頭部略有偏轉或傾斜，已自動執行眼軸旋轉校正；平視正面重拍可讓左右對稱度更準確。");
+  }
+
+  let lightingStatus: FaceCaptureQuality["lightingStatus"] = "good";
+  if (params.skinL < 46) {
+    lightingStatus = "dim";
+    tips.push("臉部光線偏暗，建議面向自然窗光或室內柔光重拍，CIELAB 氣色判讀會更準確。");
+  } else if (params.skinL > 81) {
+    lightingStatus = "bright";
+    tips.push("臉部略微過曝（強光或美顏提亮），避開直射頂光能保留更真實的氣色光譜。");
+  }
+
+  let framingStatus: FaceCaptureQuality["framingStatus"] = "good";
+  if (params.faceCoveragePct < 30) {
+    framingStatus = "too-small";
+    tips.push("臉部在畫面中偏小，建議拉近鏡頭讓臉部佔畫面高度 45%–70%。");
+  } else if (params.faceCoveragePct > 88) {
+    framingStatus = "too-close";
+    tips.push("鏡頭距離過近可能造成微廣角變形，稍微退後 15 公分能讓三停比例更真實。");
+  }
+
+  const issueCount =
+    (poseStatus !== "good" ? 1 : 0) +
+    (lightingStatus !== "good" ? 1 : 0) +
+    (framingStatus !== "good" ? 1 : 0);
+
+  const overall: FaceCaptureQuality["overall"] =
+    issueCount === 0 ? "excellent" : issueCount === 1 ? "good" : "fair";
+
+  return { overall, poseStatus, lightingStatus, framingStatus, tips };
+}
+
 function extractMetricsFromMediaPipe(
   lm: MediaPipeLandmark[],
   blendshapes: MediaPipeCategory[],
-  imageData: ImageData
+  imageData: ImageData,
+  onStage?: (stage: FaceScanStage) => void
 ): AiFacialMetrics {
+  onStage?.("measuring-geometry");
   const w = imageData.width;
   const h = imageData.height;
 
-  // Key canonical 478-point indices
-  const foreheadTop = lm[10]; // Top of forehead near hairline
-  const glabella = lm[168]; // Between brows (印堂)
-  const noseTip = lm[1];
-  const subnasale = lm[2]; // Nose base (準頭下緣)
-  const chin = lm[152]; // Menton (地閣)
-  const leftCheek = lm[234]; // Viewer-left zygion
-  const rightCheek = lm[454]; // Viewer-right zygion
-  const leftJaw = lm[172];
-  const rightJaw = lm[397];
+  // Raw pixel coordinates of key landmarks
+  const rawPt = (idx: number) => ({ x: lm[idx].x * w, y: lm[idx].y * h });
 
-  // Eyes (viewer-left eye: 33 outer, 133 inner, 159 top, 145 bottom; viewer-right eye: 362 inner, 263 outer, 386 top, 374 bottom)
-  const lEyeOuter = lm[33];
-  const lEyeInner = lm[133];
-  const lEyeTop = lm[159];
-  const lEyeBot = lm[145];
-  const rEyeInner = lm[362];
-  const rEyeOuter = lm[263];
-  const rEyeTop = lm[386];
-  const rEyeBot = lm[374];
+  const lEyeOuterRaw = rawPt(33);
+  const rEyeOuterRaw = rawPt(263);
 
-  // Brows
-  const lBrowOuter = lm[70];
-  const lBrowPeak = lm[105];
-  const lBrowInner = lm[107];
-  const rBrowInner = lm[336];
-  const rBrowPeak = lm[334];
-  const rBrowOuter = lm[300];
+  // Eye-line roll angle (positive = right eye lower than left eye on screen)
+  const rollRad = Math.atan2(rEyeOuterRaw.y - lEyeOuterRaw.y, rEyeOuterRaw.x - lEyeOuterRaw.x);
+  const poseRollDeg = round1((rollRad * 180) / Math.PI);
 
-  // Nose alae & Mouth
-  const lNoseAla = lm[102];
-  const rNoseAla = lm[331];
-  const mouthLeft = lm[61];
-  const mouthRight = lm[291];
-  const upperLipTop = lm[0];
-  const lowerLipBot = lm[17];
+  // Rotate all landmarks by -rollRad around the eye midpoint so head tilt never corrupts geometry
+  const pivotX = (lEyeOuterRaw.x + rEyeOuterRaw.x) / 2;
+  const pivotY = (lEyeOuterRaw.y + rEyeOuterRaw.y) / 2;
+  const pt = (idx: number) => {
+    const p = rawPt(idx);
+    return Math.abs(poseRollDeg) > 1.0 ? rotatePoint2D(p.x, p.y, pivotX, pivotY, -rollRad) : p;
+  };
 
-  // Estimate hairline slightly above landmark #10 (~12% of brow-to-forehead span)
-  const rawUpper = Math.max(12, (glabella.y - foreheadTop.y) * h);
-  const hairlineYNorm = clamp(foreheadTop.y - (rawUpper * 0.14) / h, 0.02, glabella.y - 0.05);
-  const browYNorm = (lBrowInner.y + rBrowInner.y + glabella.y) / 3;
-  const noseBaseYNorm = subnasale.y;
-  const chinYNorm = chin.y;
+  const foreheadTop = pt(10);
+  const glabella = pt(168);
+  const noseTip = pt(1);
+  const subnasale = pt(2);
+  const chin = pt(152);
+  const leftCheek = pt(234);
+  const rightCheek = pt(454);
+  const leftJaw = pt(172);
+  const rightJaw = pt(397);
 
-  const upperZonePx = Math.max(12, (browYNorm - hairlineYNorm) * h);
-  const middleZonePx = Math.max(12, (noseBaseYNorm - browYNorm) * h);
-  const lowerZonePx = Math.max(12, (chinYNorm - noseBaseYNorm) * h);
+  const lEyeOuter = pt(33);
+  const lEyeInner = pt(133);
+  const lEyeTop = pt(159);
+  const lEyeBot = pt(145);
+  const rEyeInner = pt(362);
+  const rEyeOuter = pt(263);
+  const rEyeTop = pt(386);
+  const rEyeBot = pt(374);
 
-  const bizygomaticWidthPx = Math.max(20, dist2D(leftCheek, rightCheek, w, h));
-  const upperFaceHeightPx = Math.max(15, (upperLipTop.y - browYNorm) * h);
+  const lBrowPeak = pt(105);
+  const lBrowInner = pt(107);
+  const rBrowInner = pt(336);
+  const rBrowPeak = pt(334);
 
-  // Bilateral 3D mirror asymmetry across midline (glabella -> chin axis)
-  const midX = (glabella.x + noseTip.x + chin.x) / 3;
-  const symPairs: [MediaPipeLandmark, MediaPipeLandmark][] = [
+  const lNoseAla = pt(102);
+  const rNoseAla = pt(331);
+  const mouthLeft = pt(61);
+  const mouthRight = pt(291);
+  const upperLipTop = pt(0);
+  const lowerLipBot = pt(17);
+
+  const browYPx = (lBrowInner.y + rBrowInner.y + glabella.y) / 3;
+  const middleZonePx = Math.max(12, subnasale.y - browYPx);
+  const lowerZonePx = Math.max(12, chin.y - subnasale.y);
+
+  // Calibrate true hairline boundary in CIELAB space on original image
+  const rawMidXNorm = (lm[168].x + lm[1].x + lm[152].x) / 3;
+  const hairlineCal = detectForeheadHairlineY(
+    imageData,
+    lm[10].y,
+    lm[168].y,
+    rawMidXNorm,
+    middleZonePx
+  );
+  const hairlineLiftPx = Math.max(0, (lm[10].y - hairlineCal.hairlineYNorm) * h);
+  const upperZonePx = Math.max(12, browYPx - (foreheadTop.y - hairlineLiftPx));
+
+  const bizygomaticWidthPx = Math.max(20, distPx(leftCheek, rightCheek));
+  const upperFaceHeightPx = Math.max(15, upperLipTop.y - browYPx);
+
+  // Roll-compensated bilateral mirror asymmetry across midline
+  const midXPx = (glabella.x + noseTip.x + chin.x) / 3;
+  const symPairs: [{ x: number; y: number }, { x: number; y: number }][] = [
     [leftCheek, rightCheek],
     [leftJaw, rightJaw],
     [lEyeOuter, rEyeOuter],
@@ -288,72 +518,65 @@ function extractMetricsFromMediaPipe(
   ];
   let asymSum = 0;
   for (const [L, R] of symPairs) {
-    const dL = Math.abs(midX - L.x) * w;
-    const dR = Math.abs(R.x - midX) * w;
-    const yDiff = Math.abs(L.y - R.y) * h;
+    const dL = Math.abs(midXPx - L.x);
+    const dR = Math.abs(R.x - midXPx);
+    const yDiff = Math.abs(L.y - R.y);
     asymSum += (Math.abs(dL - dR) + yDiff * 0.7) / Math.max(10, bizygomaticWidthPx);
   }
   const bilateralAsymmetryPct = round1(clamp((asymSum / symPairs.length) * 100, 1.2, 16));
 
-  // Pose estimation (Roll from eye line, Yaw from nose-to-cheek ratio)
-  const poseRollDeg = round1(
-    (Math.atan2((rEyeOuter.y - lEyeOuter.y) * h, (rEyeOuter.x - lEyeOuter.x) * w) * 180) /
-      Math.PI
-  );
-  const leftDist = Math.max(1, (noseTip.x - leftCheek.x) * w);
-  const rightDist = Math.max(1, (rightCheek.x - noseTip.x) * w);
+  // Yaw from roll-compensated nose-to-cheek ratio
+  const leftDist = Math.max(1, noseTip.x - leftCheek.x);
+  const rightDist = Math.max(1, rightCheek.x - noseTip.x);
   const poseYawDeg = round1(clamp(((leftDist - rightDist) / (leftDist + rightDist)) * 55, -45, 45));
 
-  // Five-Officer geometric ratios
-  const lEyeW = Math.max(5, dist2D(lEyeOuter, lEyeInner, w, h));
-  const rEyeW = Math.max(5, dist2D(rEyeInner, rEyeOuter, w, h));
+  // Five-Officer geometric ratios (all roll-compensated)
+  const lEyeW = Math.max(5, distPx(lEyeOuter, lEyeInner));
+  const rEyeW = Math.max(5, distPx(rEyeInner, rEyeOuter));
   const avgEyeW = (lEyeW + rEyeW) / 2;
 
-  const lEyeH = Math.max(2, dist2D(lEyeTop, lEyeBot, w, h));
-  const rEyeH = Math.max(2, dist2D(rEyeTop, rEyeBot, w, h));
+  const lEyeH = Math.max(2, distPx(lEyeTop, lEyeBot));
+  const rEyeH = Math.max(2, distPx(rEyeTop, rEyeBot));
   const avgEyeH = (lEyeH + rEyeH) / 2;
 
   const eyeAspectRatio = round2(clamp(avgEyeH / avgEyeW, 0.14, 0.45));
 
-  // Canthal tilt: positive = outer corner higher than inner corner
   const lTilt =
-    (Math.atan2((lEyeInner.y - lEyeOuter.y) * h, Math.max(2, (lEyeInner.x - lEyeOuter.x) * w)) *
-      180) /
+    (Math.atan2(lEyeInner.y - lEyeOuter.y, Math.max(2, lEyeInner.x - lEyeOuter.x)) * 180) /
     Math.PI;
   const rTilt =
-    (Math.atan2((rEyeInner.y - rEyeOuter.y) * h, Math.max(2, (rEyeOuter.x - rEyeInner.x) * w)) *
-      180) /
+    (Math.atan2(rEyeInner.y - rEyeOuter.y, Math.max(2, rEyeOuter.x - rEyeInner.x)) * 180) /
     Math.PI;
   const canthalTiltDeg = round1(clamp((lTilt + rTilt) / 2, -10, 14));
 
-  const glabellaW = dist2D(lBrowInner, rBrowInner, w, h);
+  const glabellaW = distPx(lBrowInner, rBrowInner);
   const browSpacingRatio = round2(clamp(glabellaW / avgEyeW, 0.65, 2.2));
 
-  const lBrowGap = Math.max(2, (lEyeTop.y - lBrowPeak.y) * h);
-  const rBrowGap = Math.max(2, (rEyeTop.y - rBrowPeak.y) * h);
+  const lBrowGap = Math.max(2, lEyeTop.y - lBrowPeak.y);
+  const rBrowGap = Math.max(2, rEyeTop.y - rBrowPeak.y);
   const browHeightRatio = round2(clamp((lBrowGap + rBrowGap) / (2 * avgEyeH), 0.7, 3.2));
 
   const lArch =
-    (Math.atan2((lBrowInner.y - lBrowPeak.y) * h, Math.max(2, Math.abs(lBrowInner.x - lBrowPeak.x) * w)) *
+    (Math.atan2(lBrowInner.y - lBrowPeak.y, Math.max(2, Math.abs(lBrowInner.x - lBrowPeak.x))) *
       180) /
     Math.PI;
   const rArch =
-    (Math.atan2((rBrowInner.y - rBrowPeak.y) * h, Math.max(2, Math.abs(rBrowPeak.x - rBrowInner.x) * w)) *
+    (Math.atan2(rBrowInner.y - rBrowPeak.y, Math.max(2, Math.abs(rBrowPeak.x - rBrowInner.x))) *
       180) /
     Math.PI;
   const browArchDeg = round1(clamp((lArch + rArch) / 2, -8, 28));
 
-  const noseLenPx = Math.max(10, dist2D(glabella, subnasale, w, h));
+  const noseLenPx = Math.max(10, distPx(glabella, subnasale));
   const noseLengthRatio = round2(clamp(noseLenPx / middleZonePx, 0.72, 1.25));
-  const alarWidthPx = dist2D(lNoseAla, rNoseAla, w, h);
+  const alarWidthPx = distPx(lNoseAla, rNoseAla);
   const alarWidthRatio = round2(clamp(alarWidthPx / bizygomaticWidthPx, 0.18, 0.42));
 
-  const mouthWidthPx = dist2D(mouthLeft, mouthRight, w, h);
+  const mouthWidthPx = distPx(mouthLeft, mouthRight);
   const mouthWidthRatio = round2(clamp(mouthWidthPx / bizygomaticWidthPx, 0.28, 0.58));
-  const lipHeightPx = dist2D(upperLipTop, lowerLipBot, w, h);
+  const lipHeightPx = distPx(upperLipTop, lowerLipBot);
   const lipFullnessRatio = round2(clamp(lipHeightPx / Math.max(8, mouthWidthPx), 0.14, 0.55));
 
-  const jawWidthPx = dist2D(leftJaw, rightJaw, w, h);
+  const jawWidthPx = distPx(leftJaw, rightJaw);
   const jawWidthRatio = round2(clamp(jawWidthPx / bizygomaticWidthPx, 0.58, 0.96));
 
   // Blendshape micro-expression spirit signals
@@ -365,17 +588,13 @@ function extractMetricsFromMediaPipe(
   const browTensionScore = Math.round(clamp(browDown * 115 + (browSpacingRatio < 1.0 ? 18 : 0), 8, 95));
   const smileRelaxationScore = Math.round(clamp(48 + mouthSmile * 60, 20, 98));
 
-  // CIELAB skin chroma sampled on landmark-guided ROIs
-  const foreheadLab = sampleRegionLab(
-    imageData,
-    foreheadTop.x,
-    (foreheadTop.y + glabella.y) / 2,
-    0.025
-  );
-  const lCheekLab = sampleRegionLab(imageData, lm[116].x, lm[116].y, 0.025);
-  const rCheekLab = sampleRegionLab(imageData, lm[345].x, lm[345].y, 0.025);
-  const lUnderEyeLab = sampleRegionLab(imageData, lEyeBot.x, lEyeBot.y + 0.024, 0.016);
-  const rUnderEyeLab = sampleRegionLab(imageData, rEyeBot.x, rEyeBot.y + 0.024, 0.016);
+  // CIELAB skin chroma sampled on original landmark-guided ROIs
+  onStage?.("sampling-cielab");
+  const foreheadLab = sampleRegionLab(imageData, lm[10].x, (lm[10].y + lm[168].y) / 2, 0.024);
+  const lCheekLab = sampleRegionLab(imageData, lm[116].x, lm[116].y, 0.024);
+  const rCheekLab = sampleRegionLab(imageData, lm[345].x, lm[345].y, 0.024);
+  const lUnderEyeLab = sampleRegionLab(imageData, lm[145].x, lm[145].y + 0.024, 0.016);
+  const rUnderEyeLab = sampleRegionLab(imageData, lm[374].x, lm[374].y + 0.024, 0.016);
 
   const skinL = round1((foreheadLab.L + lCheekLab.L + rCheekLab.L) / 3);
   const skinA = round1((foreheadLab.a + lCheekLab.a + rCheekLab.a) / 3);
@@ -384,19 +603,38 @@ function extractMetricsFromMediaPipe(
   const underEyeL = (lUnderEyeLab.L + rUnderEyeLab.L) / 2;
   const underEyeDeltaL = round1(clamp(cheekL - underEyeL, -4, 24));
 
+  // Unrotated normalized coordinates for pixel-accurate SVG overlay on the displayed photo
+  const browYNorm = (lm[107].y + lm[336].y + lm[168].y) / 3;
+  const noseBaseYNorm = lm[2].y;
+  const chinYNorm = lm[152].y;
+  const faceHeightNorm = clamp(chinYNorm - hairlineCal.hairlineYNorm, 0.12, 0.96);
+  const faceCoveragePct = Math.round(faceHeightNorm * 100);
+
   const ovalContour: NormalizedPoint[] = FACE_OVAL_INDICES.map((idx) => ({
-    x: clamp(lm[idx]?.x ?? midX, 0, 1),
+    x: clamp(lm[idx]?.x ?? rawMidXNorm, 0, 1),
     y: clamp(lm[idx]?.y ?? 0.5, 0, 1),
   }));
 
-  const posePenalty = Math.min(10, Math.abs(poseYawDeg) * 0.25 + Math.abs(poseRollDeg) * 0.2);
-  const confidencePct = Math.round(clamp(96 - posePenalty, 82, 98));
+  const quality = evaluateCaptureQuality({
+    poseYawDeg,
+    poseRollDeg,
+    skinL,
+    faceCoveragePct,
+  });
+
+  const posePenalty = Math.min(10, Math.abs(poseYawDeg) * 0.25 + Math.abs(poseRollDeg) * 0.14);
+  const coverageBonus = faceCoveragePct >= 34 && faceCoveragePct <= 84 ? 1 : -2;
+  const confidencePct = Math.round(clamp(96 - posePenalty + coverageBonus, 80, 98));
 
   return {
     mode: "mediapipe-478-neural",
     confidencePct,
     poseYawDeg,
     poseRollDeg,
+    imageAspectRatio: round2(w / Math.max(1, h)),
+    faceCoveragePct,
+    hairlineMethod: hairlineCal.method,
+    quality,
     upperZonePx,
     middleZonePx,
     lowerZonePx,
@@ -420,23 +658,24 @@ function extractMetricsFromMediaPipe(
     browTensionScore,
     smileRelaxationScore,
     overlay: {
-      hairlineY: hairlineYNorm,
+      hairlineY: hairlineCal.hairlineYNorm,
       browY: browYNorm,
       noseBaseY: noseBaseYNorm,
       chinY: chinYNorm,
-      leftCheekX: clamp(leftCheek.x, 0.02, 0.98),
-      rightCheekX: clamp(rightCheek.x, 0.02, 0.98),
-      faceCenterX: clamp(midX, 0.1, 0.9),
-      leftEye: { x: (lEyeOuter.x + lEyeInner.x) / 2, y: (lEyeTop.y + lEyeBot.y) / 2 },
-      rightEye: { x: (rEyeOuter.x + rEyeInner.x) / 2, y: (rEyeTop.y + rEyeBot.y) / 2 },
-      noseTip: { x: noseTip.x, y: noseTip.y },
-      mouthLeft: { x: mouthLeft.x, y: mouthLeft.y },
-      mouthRight: { x: mouthRight.x, y: mouthRight.y },
+      leftCheekX: clamp(lm[234].x, 0.02, 0.98),
+      rightCheekX: clamp(lm[454].x, 0.02, 0.98),
+      faceCenterX: clamp(rawMidXNorm, 0.1, 0.9),
+      eyeLineAngleDeg: poseRollDeg,
+      leftEye: { x: (lm[33].x + lm[133].x) / 2, y: (lm[159].y + lm[145].y) / 2 },
+      rightEye: { x: (lm[362].x + lm[263].x) / 2, y: (lm[386].y + lm[374].y) / 2 },
+      noseTip: { x: lm[1].x, y: lm[1].y },
+      mouthLeft: { x: lm[61].x, y: lm[61].y },
+      mouthRight: { x: lm[291].x, y: lm[291].y },
       faceBox: {
-        x: clamp(leftCheek.x, 0, 1),
-        y: hairlineYNorm,
-        width: clamp(rightCheek.x - leftCheek.x, 0.1, 0.95),
-        height: clamp(chinYNorm - hairlineYNorm, 0.15, 0.95),
+        x: clamp(lm[234].x, 0, 1),
+        y: hairlineCal.hairlineYNorm,
+        width: clamp(lm[454].x - lm[234].x, 0.1, 0.95),
+        height: faceHeightNorm,
       },
       ovalContour,
     },
@@ -445,10 +684,13 @@ function extractMetricsFromMediaPipe(
 
 /**
  * Layer B — Deterministic On-Device Computer Vision Fallback
- * Uses YCbCr skin segmentation, horizontal luminance valleys, bilateral mirror correlation,
- * and CIELAB skin chroma sampling when external MediaPipe WASM/CDN is offline or blocked.
+ * Runs ONLY when external MediaPipe WASM/CDN is offline or blocked.
  */
-function analyzeImagePixelsFallback(imageData: ImageData): AiFacialMetrics {
+function analyzeImagePixelsFallback(
+  imageData: ImageData,
+  onStage?: (stage: FaceScanStage) => void
+): AiFacialMetrics {
+  onStage?.("measuring-geometry");
   const { width: w, height: h, data } = imageData;
   let minX = w;
   let maxX = 0;
@@ -456,7 +698,6 @@ function analyzeImagePixelsFallback(imageData: ImageData): AiFacialMetrics {
   let maxY = 0;
   let skinCount = 0;
 
-  // 1. YCbCr skin-tone segmentation inside central portrait region
   const startX = Math.floor(w * 0.12);
   const endX = Math.floor(w * 0.88);
   const startY = Math.floor(h * 0.05);
@@ -480,7 +721,6 @@ function analyzeImagePixelsFallback(imageData: ImageData): AiFacialMetrics {
     }
   }
 
-  // Fallback portrait bounds if lighting is stylized / monochrome
   const validSkin = skinCount > 40 && maxX - minX > w * 0.18 && maxY - minY > h * 0.22;
   const fx0 = validSkin ? minX : Math.floor(w * 0.25);
   const fx1 = validSkin ? maxX : Math.floor(w * 0.75);
@@ -490,7 +730,6 @@ function analyzeImagePixelsFallback(imageData: ImageData): AiFacialMetrics {
   const fh = Math.max(30, fy1 - fy0);
   const midX = (fx0 + fx1) / 2;
 
-  // 2. Horizontal luminance profile inside face box to locate eye-brow & mouth valleys
   const rowLuma = (y: number) => {
     let s = 0;
     let c = 0;
@@ -524,7 +763,6 @@ function analyzeImagePixelsFallback(imageData: ImageData): AiFacialMetrics {
     }
   }
 
-  // 3. Bilateral mirror luminance asymmetry across face midline
   let diffSum = 0;
   let pairCount = 0;
   for (let y = Math.round(fy0 + fh * 0.2); y < Math.round(fy0 + fh * 0.85); y += 3) {
@@ -555,7 +793,7 @@ function analyzeImagePixelsFallback(imageData: ImageData): AiFacialMetrics {
   const bizygomaticWidthPx = fw;
   const upperFaceHeightPx = middleZonePx + lowerZonePx * 0.3;
 
-  // CIELAB skin chroma sampling
+  onStage?.("sampling-cielab");
   const foreheadLab = sampleRegionLab(imageData, midX / w, (hairlineY + browY) / 2, 0.03);
   const lCheekLab = sampleRegionLab(imageData, (fx0 + fw * 0.28) / w, (browY + noseBaseY) / 2, 0.025);
   const rCheekLab = sampleRegionLab(imageData, (fx0 + fw * 0.72) / w, (browY + noseBaseY) / 2, 0.025);
@@ -569,13 +807,24 @@ function analyzeImagePixelsFallback(imageData: ImageData): AiFacialMetrics {
     clamp((lCheekLab.L + rCheekLab.L) / 2 - (lUnderEyeLab.L + rUnderEyeLab.L) / 2, -4, 22)
   );
 
-  // Pixel-derived heuristic five-officer estimates
   const aspectHW = fh / fw;
+  const faceCoveragePct = Math.round((fh / h) * 100);
+  const quality = evaluateCaptureQuality({
+    poseYawDeg: 0,
+    poseRollDeg: 0,
+    skinL,
+    faceCoveragePct,
+  });
+
   return {
     mode: "canvas-cv-fallback",
     confidencePct: validSkin ? 82 : 74,
     poseYawDeg: 0,
     poseRollDeg: 0,
+    imageAspectRatio: round2(w / Math.max(1, h)),
+    faceCoveragePct,
+    hairlineMethod: "anatomical-estimate",
+    quality,
     upperZonePx,
     middleZonePx,
     lowerZonePx,
@@ -606,6 +855,7 @@ function analyzeImagePixelsFallback(imageData: ImageData): AiFacialMetrics {
       leftCheekX: fx0 / w,
       rightCheekX: fx1 / w,
       faceCenterX: midX / w,
+      eyeLineAngleDeg: 0,
       leftEye: { x: (fx0 + fw * 0.32) / w, y: browY + (noseBaseY - browY) * 0.22 },
       rightEye: { x: (fx0 + fw * 0.68) / w, y: browY + (noseBaseY - browY) * 0.22 },
       noseTip: { x: midX / w, y: noseBaseY - (noseBaseY - browY) * 0.12 },
@@ -623,15 +873,63 @@ function analyzeImagePixelsFallback(imageData: ImageData): AiFacialMetrics {
 }
 
 /**
- * Primary Entry Point: Automatically analyzes an HTMLImageElement on-device.
- * Tries MediaPipe 478-pt 3D Neural Landmarker first, then falls back cleanly to YCbCr/CIELAB CV.
+ * Captures a crisp snapshot from a live HTMLVideoElement (with optional horizontal mirroring
+ * for front-facing selfie preview consistency) and returns the canvas + data URL + exact dimensions.
  */
-export async function analyzeFaceImageWithAi(
-  imageElement: HTMLImageElement
+export function captureFrameFromVideo(
+  video: HTMLVideoElement,
+  mirrorX = true
+): { canvas: HTMLCanvasElement; dataUrl: string; width: number; height: number } {
+  const vw = video.videoWidth || 720;
+  const vh = video.videoHeight || 960;
+  const maxDim = 960;
+  const scale = Math.min(1, maxDim / Math.max(vw, vh));
+  const width = Math.max(120, Math.round(vw * scale));
+  const height = Math.max(120, Math.round(vh * scale));
+
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) {
+    throw new Error("瀏覽器不支援本機 Canvas 2D 擷取");
+  }
+
+  if (mirrorX) {
+    ctx.translate(width, 0);
+    ctx.scale(-1, 1);
+  }
+  ctx.drawImage(video, 0, 0, width, height);
+  const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+  return { canvas, dataUrl, width, height };
+}
+
+/**
+ * Primary Entry Point (v3.0): Automatically analyzes an Image, Video frame, or Canvas on-device.
+ * Emits staged progress via `onStage`, tries MediaPipe 478-pt Neural Landmarker first,
+ * rejects non-face photos cleanly when MediaPipe is active, and falls back to YCbCr/CIELAB CV only if offline.
+ */
+export async function analyzeFaceSourceWithAi(
+  source: HTMLImageElement | HTMLVideoElement | HTMLCanvasElement,
+  options: AnalyzeFaceOptions = {}
 ): Promise<AiFacialMetrics> {
-  const naturalW = imageElement.naturalWidth || imageElement.width || 480;
-  const naturalH = imageElement.naturalHeight || imageElement.height || 640;
-  const maxDim = 640;
+  const { onStage, mirrorX = false } = options;
+
+  onStage?.("normalizing");
+  const naturalW =
+    source instanceof HTMLImageElement
+      ? source.naturalWidth || source.width || 480
+      : source instanceof HTMLVideoElement
+      ? source.videoWidth || 640
+      : source.width || 480;
+  const naturalH =
+    source instanceof HTMLImageElement
+      ? source.naturalHeight || source.height || 640
+      : source instanceof HTMLVideoElement
+      ? source.videoHeight || 480
+      : source.height || 640;
+
+  const maxDim = 720;
   const scale = Math.min(1, maxDim / Math.max(naturalW, naturalH));
   const canvasW = Math.max(64, Math.round(naturalW * scale));
   const canvasH = Math.max(64, Math.round(naturalH * scale));
@@ -643,24 +941,51 @@ export async function analyzeFaceImageWithAi(
   if (!ctx) {
     throw new Error("瀏覽器不支援本機 Canvas 2D 影像解析");
   }
-  ctx.drawImage(imageElement, 0, 0, canvasW, canvasH);
+  if (mirrorX) {
+    ctx.translate(canvasW, 0);
+    ctx.scale(-1, 1);
+  }
+  ctx.drawImage(source, 0, 0, canvasW, canvasH);
   const imageData = ctx.getImageData(0, 0, canvasW, canvasH);
 
   // Stage A: MediaPipe 478-Point 3D Neural FaceLandmarker
+  onStage?.("loading-model");
   const landmarker = await loadMediaPipeFaceLandmarker();
   if (landmarker) {
+    onStage?.("detecting-mesh");
+    let detection: MediaPipeFaceLandmarkerResult | null = null;
     try {
-      const detection = landmarker.detect(canvas);
-      const landmarks = detection.faceLandmarks?.[0];
-      if (landmarks && landmarks.length >= 468) {
-        const blendshapes = detection.faceBlendshapes?.[0]?.categories ?? [];
-        return extractMetricsFromMediaPipe(landmarks, blendshapes, imageData);
-      }
+      detection = landmarker.detect(canvas);
     } catch {
-      // Fall through cleanly to Stage B pixel CV
+      detection = null;
+    }
+
+    const landmarks = detection?.faceLandmarks?.[0];
+    if (landmarks && landmarks.length >= 468) {
+      const blendshapes = detection?.faceBlendshapes?.[0]?.categories ?? [];
+      const metrics = extractMetricsFromMediaPipe(landmarks, blendshapes, imageData, onStage);
+      onStage?.("done");
+      return metrics;
+    }
+
+    // Anti-hallucination guard: MediaPipe ran cleanly but found no human face
+    if (detection) {
+      throw new Error(
+        "未偵測到清晰正面人臉：請確認光線均勻、拿下墨鏡或口罩，並讓完整臉部對準畫面中央後重試。"
+      );
     }
   }
 
-  // Stage B: Zero-Dependency Deterministic Pixel CV Fallback
-  return analyzeImagePixelsFallback(imageData);
+  // Stage B: Zero-Dependency Deterministic Pixel CV Fallback (only when offline / CDN blocked)
+  const fallbackMetrics = analyzeImagePixelsFallback(imageData, onStage);
+  onStage?.("done");
+  return fallbackMetrics;
+}
+
+/** Backwards-compatible alias for HTMLImageElement callers */
+export async function analyzeFaceImageWithAi(
+  imageElement: HTMLImageElement,
+  options?: AnalyzeFaceOptions
+): Promise<AiFacialMetrics> {
+  return analyzeFaceSourceWithAi(imageElement, options);
 }

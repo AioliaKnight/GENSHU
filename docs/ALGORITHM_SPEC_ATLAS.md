@@ -158,3 +158,12 @@ BirthInput (raw)
    - 完整保留同宮多顆年度流曜並自動檢出《紫微斗數全書》「流祿會流馬（祿馬交馳）」格局；空宮流月明確標示所借對宮與主星並附上五虎遁月干四化原典出處。
 4. **印度吠陀 D10 十分盤與 11 半月日 Karana（`vedicPanchangDB.ts`）**：
    - 參照 `northtara/jyotishganit` 與 `VedAstro/VedAstro`，依《Brihat Parashara Hora Shastra（BPHS）》實作 `computeDasamsaSignIndex`（陽宮起本宮、陰宮起第九宮，每 3° 一分）與 `computeVedicKarana`（60 半月日週期映射 7 可動＋4 固定半月日）。
+
+### 2.15 本機 AI 面相視覺與拍照管線 v3.0（`faceAiVisionEngine.ts`, `physiognomyEngine.ts`）
+- **雙層本機架構（100% 零上傳）**：
+  - **Layer A**：進入 `/face` 靜默預載 MediaPipe 478 點 `FaceLandmarker`（GPU → CPU 自動降級），採集 52 維 ARKit 微表情權重；偵測為 0 人臉時觸發防幻覺重拍攔截，不以備援演算法硬猜。
+  - **Layer B**：僅於離線／CDN 阻擋時啟用 YCbCr 膚色分割＋水平投影＋CIELAB 光譜備援。
+- **幾何精準校正**：
+  - **眼軸滾轉補償（`rotatePoint2D`）**：以左右眼外眥（`idx 33 / 263`）求取頭傾角並對所有關鍵點執行逆向旋轉，消除歪頭對三停、五官與對稱度之誤差。
+  - **正中線 CIELAB 髮際線校正（`detectForeheadHairlineY`）**：由額頂 `idx 10` 向上掃描額膚與髮際色差（ΔE / 亮度落差）修正上停高度。
+  - **拍攝品質三維診斷（`evaluateCaptureQuality`）**：量化正面姿態、光線明度（`skinL`）與臉部畫面佔比，並鎖定前端 SVG 疊層於照片真實長寬比容器內達成 1:1 像素對齊。

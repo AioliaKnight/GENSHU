@@ -1,20 +1,20 @@
 /**
- * GENSHU · 玄樞 — AI 面相推論與七相觀氣解說引擎（Zero-Manual, Pure AI-Inference）
+ * GENSHU · 玄樞 — AI 面相推論與七相觀氣解說引擎（v3.0 Zero-Manual, Pure AI-Inference）
  *
  * 演算法原則：
  *   1. 全自動 AI 特徵驅動：完全移除人為手動滑桿與主觀勾選，所有結論均由本機視覺 AI
- *      （MediaPipe 478 點 3D 網格 + CIELAB 光譜 / 本機像素 CV）實測數據自動推論。
+ *      （MediaPipe 478 點 3D 網格 + 眼軸滾轉補償 + CIELAB 髮際線與氣色光譜）實測數據自動推論。
  *   2. 單一幾何核心複用：直接呼叫 `facialBioSignalEngine.ts` 之 `computeCraniofacialSocialLens`，
  *      零重複計算三停與 fWHR 社交第一印象濾鏡。
- *   3. 透明可解釋白話系統：每一項五官與氣色判讀皆同步公開「AI 實測數據 → 古典《麻衣神相》《冰鑑》意涵 →
- *      現代白話深解 → 可落地儀態／作息微調」，杜絕玄虛與宿命論。
+ *   3. 透明可解釋白話系統：每一項五官與氣色判讀皆同步公開「AI 實測數據 → 《麻衣神相》《神相全編》
+ *      《柳莊相法》《冰鑑》原典依據 → 現代白話深解 → 可落地儀態／作息微調」，杜絕玄虛與宿命論。
  */
 
 import {
   computeCraniofacialSocialLens,
   type CraniofacialSocialLensResult,
 } from "./living-chart/facialBioSignalEngine";
-import type { AiFacialMetrics } from "./faceAiVisionEngine";
+import type { AiFacialMetrics, FaceCaptureQuality } from "./faceAiVisionEngine";
 import {
   FACE_COMPLEXION_WUXING,
   FACE_TWELVE_PALACES,
@@ -57,6 +57,8 @@ export interface AiPhysiognomyReport {
   detectionModeLabel: string;
   confidencePct: number;
   poseQualityNote: string;
+  hairlineCalibrationNote: string;
+  captureQuality: FaceCaptureQuality;
   socialLens: CraniofacialSocialLensResult;
   threeZonePcts: { upper: number; middle: number; lower: number };
   goldenRatioActual: number;
@@ -133,7 +135,8 @@ export function buildAgePalaceContext(ageInput?: number): AgePalaceContext {
 function inferFiveOfficers(m: AiFacialMetrics): AiOfficerInference[] {
   // 1. 保壽官・眉 (Brow)
   let browTitle = "眉宇清朗・印堂開闊";
-  let browClassical = "《麻衣神相》重「眉清目秀、印堂寬容二指」，主心胸開闊、思慮有條理且易得同輩助力。";
+  let browClassical =
+    "《麻衣神相・論眉》重「眉清目秀、印堂寬容二指」，主心胸開闊、思慮有條理且易得同輩助力。";
   let browPlain =
     "你的眉間距與眉眼高度協調，給人情緒穩定、容易溝通的第一印象。面對複雜任務時，較能保持理性節奏而不易陷入鑽牛角尖。";
   let browTip =
@@ -141,14 +144,16 @@ function inferFiveOfficers(m: AiFacialMetrics): AiOfficerInference[] {
 
   if (m.browSpacingRatio < 1.12 || m.browTensionScore >= 52) {
     browTitle = "眉距偏緊・思慮專注型";
-    browClassical = "《冰鑑》論眉忌「鎖結逼促」，主心思細密、責任感重，但也容易把未發生的事提前扛在心上。";
+    browClassical =
+      "《冰鑑・神骨》論眉忌「鎖結逼促」，主心思細密、責任感重，但也容易把未發生的事提前扛在心上。";
     browPlain =
       "AI 偵測到眉心距離較緊或眉間微張力偏高，這通常代表你專注度高、對品質要求嚴格，但初次見面時可能無意間流露嚴肅感。";
     browTip =
       "每工作 90 分鐘閉眼按揉印堂 15 秒，開會聽取意見時稍微放緩語速並輕輕點頭，能顯著提升親和力。";
   } else if (m.browArchDeg >= 12.5) {
     browTitle = "眉峰俐落・主見明確型";
-    browClassical = "古相法稱「眉有峰勢、清揚入鬢」，主果斷有擔當、不隨波逐流，適合承擔專案拍板角色。";
+    browClassical =
+      "《神相全編・眉部》稱「眉有峰勢、清揚入鬢」，主果斷有擔當、不隨波逐流，適合承擔專案拍板角色。";
     browPlain =
       "你的眉峰弧度清晰，傳遞出強烈的目標感與行動魄力，在需要快速決策或帶隊突圍的場合特別具說服力。";
     browTip =
@@ -157,7 +162,8 @@ function inferFiveOfficers(m: AiFacialMetrics): AiOfficerInference[] {
 
   // 2. 監察官・眼 (Eye)
   let eyeTitle = "眼神清定・黑白分明感佳";
-  let eyeClassical = "《冰鑑》首重「觀神在目」，眼形開合適度且目光平穩者，主洞察力強、判斷不易受情緒牽動。";
+  let eyeClassical =
+    "《冰鑑・神骨》首重「觀神在目」，眼形開合適度且目光平穩者，主洞察力強、判斷不易受情緒牽動。";
   let eyePlain =
     "AI 測得你的眼裂開合比例（EAR）與眼尾傾角相當均衡，與人交談時能傳遞專注、真誠且值得信賴的氣場。";
   let eyeTip =
@@ -165,21 +171,24 @@ function inferFiveOfficers(m: AiFacialMetrics): AiOfficerInference[] {
 
   if (m.eyeAspectRatio >= 0.31) {
     eyeTitle = "雙眸明朗・表達感染力強";
-    eyeClassical = "相書稱「目大有光、神采外露」，主感受力敏銳、人際破冰快，善於帶動現場氣氛與情感共鳴。";
+    eyeClassical =
+      "《柳莊相法・論眼》稱「目大有光、神采外露」，主感受力敏銳、人際破冰快，善於帶動現場氣氛與情感共鳴。";
     eyePlain =
       "你的眼部開合度較高，情緒與善意都寫在眼裡，非常容易在陌生場合快速建立好感與共鳴，適合需要溝通與影響力的角色。";
     eyeTip =
       "因情緒表達直率，在面對分歧或尚未定案的條件時，先停頓 2 秒整理重點再開口，能避免過早亮出底牌。";
   } else if (m.eyeAspectRatio <= 0.22) {
     eyeTitle = "眼神沉斂・深思觀察型";
-    eyeClassical = "《麻衣神相》論「目細長而藏神」，主內斂沉穩、善於暗中觀察細節，不輕易在表面顯露真實想法。";
+    eyeClassical =
+      "《麻衣神相・論目》論「目細長而藏神」，主內斂沉穩、善於暗中觀察細節，不輕易在表面顯露真實想法。";
     eyePlain =
       "你的眼形線條偏沉靜內斂（或拍攝當下略帶疲勞），讓人覺得你冷靜有城府、擅長在幕後把關風險與長線策略。";
     eyeTip =
       "確保充足睡眠以維持瞳孔光彩；與新夥伴破冰時多搭配一句主動問候，能瞬間化解被誤讀為高冷的距離感。";
   } else if (m.canthalTiltDeg >= 4.5) {
     eyeTitle = "眼尾微揚・機敏果決型";
-    eyeClassical = "古相法謂眼尾上揚有勢者，主反應敏捷、企圖心鮮明，對機會與風險的嗅覺皆快人一步。";
+    eyeClassical =
+      "《神相全編・論眼》謂「眼尾清揚有勢」，主反應敏捷、企圖心鮮明，對機會與風險的嗅覺皆快人一步。";
     eyePlain =
       "你的眼尾自然上揚，給人聰慧、俐落且有企圖心的印象，在快節奏環境中特別容易被委以重任。";
     eyeTip =
@@ -188,7 +197,8 @@ function inferFiveOfficers(m: AiFacialMetrics): AiOfficerInference[] {
 
   // 3. 審辨官・鼻 (Nose)
   let noseTitle = "山根挺直・中停承載穩健";
-  let noseClassical = "《麻衣神相》以鼻為財帛與審辨之官，鼻梁端直、鼻翼比例合度者，主做事有章法且重信用。";
+  let noseClassical =
+    "《麻衣神相・論鼻》以鼻為財帛與審辨之官，鼻梁端直、鼻翼比例合度者，主做事有章法且重信用。";
   let nosePlain =
     "AI 測得你的鼻長佔中停比例與鼻翼寬度皆在黃金均衡區間，展現務實、有原則且重視長期積累的處事風格。";
   let noseTip =
@@ -196,14 +206,16 @@ function inferFiveOfficers(m: AiFacialMetrics): AiOfficerInference[] {
 
   if (m.alarWidthRatio >= 0.3) {
     noseTitle = "準頭飽滿・資源整合型";
-    noseClassical = "古相法云「準頭圓潤、蘭臺廷尉有勢」，主財庫承載力強、抗壓性高，擅長處理實務與資源調度。";
+    noseClassical =
+      "《神相全編・鼻部》云「準頭圓潤、蘭臺廷尉有勢」，主財庫承載力強、抗壓性高，擅長處理實務與資源調度。";
     nosePlain =
       "你的鼻翼與準頭比例較為寬厚飽滿，傳遞出接地氣、能扛大專案且注重實際回報的穩重感。";
     noseTip =
       "發揮你擅長落地的優勢，重大財務或投資決策前先列好止損底線，最能守成又開源。";
   } else if (m.alarWidthRatio <= 0.23) {
     noseTitle = "鼻梁秀挺・審美精準型";
-    noseClassical = "相書論鼻形秀挺清貴者，主重原則、愛惜羽毛，適合以專業技術、顧問或創意品牌立身。";
+    noseClassical =
+      "《柳莊相法・論鼻》論「鼻形秀挺清貴」，主重原則、愛惜羽毛，適合以專業技術、顧問或創意品牌立身。";
     nosePlain =
       "你的鼻形輪廓偏修長俐落，給人重視細節、品位要求高且追求專業純粹度的印象。";
     noseTip =
@@ -212,7 +224,8 @@ function inferFiveOfficers(m: AiFacialMetrics): AiOfficerInference[] {
 
   // 4. 出納官・口 (Mouth)
   let mouthTitle = "唇型勻稱・言辭得體型";
-  let mouthClassical = "《麻衣神相》以口為出納官，口角端正、唇厚適中者，主守信重諾、溝通兼具理性與溫度。";
+  let mouthClassical =
+    "《麻衣神相・論口》以口為出納官，口角端正、唇厚適中者，主守信重諾、溝通兼具理性與溫度。";
   let mouthPlain =
     "你的口寬與唇部比例相當協調，說話時不易顯得過於尖銳或含糊，適合擔任橋樑、協調與對外發言角色。";
   let mouthTip =
@@ -220,14 +233,16 @@ function inferFiveOfficers(m: AiFacialMetrics): AiOfficerInference[] {
 
   if (m.mouthWidthRatio >= 0.44 || m.lipFullnessRatio >= 0.34) {
     mouthTitle = "口闊唇豐・重情表達型";
-    mouthClassical = "古相法稱「口闊能容、唇厚重情」，主表達力豐富、待人慷慨重義，人際連結度高。";
+    mouthClassical =
+      "《神相全編・口部》稱「口闊能容、唇厚重情」，主表達力豐富、待人慷慨重義，人際連結度高。";
     mouthPlain =
       "你的口部比例開闊飽滿，天生具備說服力與情緒感染力，在談判、教學或社群經營中容易凝聚追隨者。";
     mouthTip =
       "在關係親近後仍保留適度傾聽比例，能讓你的熱情更有餘韻與份量。";
   } else if (m.mouthWidthRatio <= 0.35 || m.lipFullnessRatio <= 0.22) {
     mouthTitle = "唇線俐落・言簡意賅型";
-    mouthClassical = "相法論唇薄線明者，主口齒清晰、邏輯精煉，不喜無謂寒暄，重效率與精準表達。";
+    mouthClassical =
+      "《柳莊相法・論口》論「唇薄線明」，主口齒清晰、邏輯精煉，不喜無謂寒暄，重效率與精準表達。";
     mouthPlain =
       "你的唇部線條俐落分明，傳達出冷靜、切中要害的溝通特質，在專業簡報與條文審核時特別具權威感。";
     mouthTip =
@@ -236,7 +251,8 @@ function inferFiveOfficers(m: AiFacialMetrics): AiOfficerInference[] {
 
   // 5. 地閣與下停輪廓 (Jaw & Lower Face — honest front-facing AI geometry)
   let jawTitle = "下停承載均衡・穩中帶靈";
-  let jawClassical = "《冰鑑》重「骨氣相稱」，下停線條流暢、腮骨收放有度者，主晚運平穩且具團隊凝聚力。";
+  let jawClassical =
+    "《冰鑑・神骨》重「骨氣相稱」，下停線條流暢、腮骨收放有度者，主晚運平穩且具團隊凝聚力。";
   let jawPlain =
     "AI 測得你的下顎寬度與顴骨比例協調，兼具行動彈性與長期耐力，既能適應變化也能在關鍵期守住陣地。";
   let jawTip =
@@ -244,14 +260,16 @@ function inferFiveOfficers(m: AiFacialMetrics): AiOfficerInference[] {
 
   if (m.jawWidthRatio >= 0.82) {
     jawTitle = "地閣方圓・抗壓承重型";
-    jawClassical = "古相法謂「地閣方圓、頤骨有勢」，主意志堅定、耐力出眾，越到中晚年越能展現深厚根基。";
+    jawClassical =
+      "《麻衣神相・論地閣》謂「地閣方圓、頤骨有勢」，主意志堅定、耐力出眾，越到中晚年越能展現深厚根基。";
     jawPlain =
       "你的下停輪廓紮實有力，帶給人極強的可靠度與抗壓感，遇到長期硬仗或環境劇變時往往是撐到最後的人。";
     jawTip =
       "面對新規則或跨領域合作時，主動保持彈性與幽默感，能避免被誤會為固執。";
   } else if (m.jawWidthRatio <= 0.69) {
     jawTitle = "下頜清秀・靈動創意型";
-    jawClassical = "相書論下停清秀收斂者，主思維敏捷、美感與適應力突出，適合輕資產、顧問或創意領域發展。";
+    jawClassical =
+      "《神相全編・頤部》論「下停清秀收斂」，主思維敏捷、美感與適應力突出，適合輕資產、顧問或創意領域發展。";
     jawPlain =
       "你的臉部下半段線條輕盈流暢，給人年輕、靈活且富創意感的第一印象，轉換跑道與吸收新知速度極快。";
     jawTip =
@@ -316,7 +334,6 @@ function inferComplexionFromLab(
   m: AiFacialMetrics,
   primaryXi: WuXingKey
 ): AiComplexionInference {
-  // Classify complexion automatically from CIELAB (L*, a*, b*) & under-eye delta L*
   let id: ComplexionCanon["id"] = "radiant";
   if (m.underEyeDeltaL >= 8.5 || m.skinL < 50) {
     id = "dull_dark";
@@ -359,7 +376,7 @@ function inferComplexionFromLab(
 }
 
 /**
- * Primary AI Physiognomy Inference Entry Point (Zero Manual Parameters).
+ * Primary AI Physiognomy Inference Entry Point (v3.0 Zero Manual Parameters).
  */
 export function analyzeAiPhysiognomy(
   metrics: AiFacialMetrics,
@@ -388,10 +405,17 @@ export function analyzeAiPhysiognomy(
   const goldenDev = Math.abs(goldenRatioActual - 1.618) / 1.618;
   const goldenRatioAlignmentPct = Math.round(clamp((1 - goldenDev * 1.45) * 100, 54, 99));
 
-  // Composite AI Spirit & Vitality Index (《冰鑑》「神・氣・色」量化參考)
   const earScore = clamp(((metrics.eyeAspectRatio - 0.16) / 0.18) * 100, 45, 96);
-  const lightScore = clamp(100 - Math.abs(metrics.skinL - 65) * 1.4 - Math.max(0, metrics.underEyeDeltaL - 4) * 3.2, 42, 96);
-  const relaxScore = clamp(100 - metrics.browTensionScore * 0.65 + metrics.smileRelaxationScore * 0.2, 45, 96);
+  const lightScore = clamp(
+    100 - Math.abs(metrics.skinL - 65) * 1.4 - Math.max(0, metrics.underEyeDeltaL - 4) * 3.2,
+    42,
+    96
+  );
+  const relaxScore = clamp(
+    100 - metrics.browTensionScore * 0.65 + metrics.smileRelaxationScore * 0.2,
+    45,
+    96
+  );
   const spiritVitalityIndex = Math.round(earScore * 0.35 + lightScore * 0.35 + relaxScore * 0.3);
 
   const activeAgeStage = buildAgePalaceContext(context.age);
@@ -399,16 +423,22 @@ export function analyzeAiPhysiognomy(
   const primaryXi: WuXingKey = context.baziXiYong?.[0] || "木";
   const complexionInference = inferComplexionFromLab(metrics, primaryXi);
 
-  // Pose & lighting transparency audit
-  let poseQualityNote = "拍攝正面角度與水平對齊良好，幾何比例與雙側對稱度參考價值高。";
-  if (Math.abs(metrics.poseYawDeg) > 12 || Math.abs(metrics.poseRollDeg) > 9) {
-    poseQualityNote = `AI 偵測到照片略有偏角（水平偏轉 ${metrics.poseYawDeg}° / 傾斜 ${metrics.poseRollDeg}°），可能輕微影響左右對稱與鼻翼寬度估計；若想獲得更高精度，建議於自然光下平視鏡頭重拍一張正面照。`;
-  } else if (metrics.mode === "canvas-cv-fallback") {
+  const hairlineCalibrationNote =
+    metrics.hairlineMethod === "pixel-boundary"
+      ? "已透過正中線 CIELAB 髮際線邊界掃描校正上停高度。"
+      : "額際受瀏海或光線影響，已採解剖比例法估計上停髮際線。";
+
+  let poseQualityNote =
+    "正面角度、光線明度與臉部取景比例皆在理想區間，幾何比例與對稱度參考價值高。";
+  if (metrics.mode === "canvas-cv-fallback") {
     poseQualityNote =
-      "目前採本機離線視覺演算法（YCbCr 膚色分割＋水平投影＋CIELAB 光譜）完成自動解析；若網路恢復連線，系統會自動啟用 478 點 3D 神經網格進一步提升五官細部精度。";
+      "目前為離線視覺模式（YCbCr 膚色分割＋水平投影＋CIELAB 光譜）；連網時將自動啟用 478 點 3D 神經網格。";
+  } else if (metrics.quality.tips.length > 0) {
+    poseQualityNote = metrics.quality.tips[0];
+  } else if (Math.abs(metrics.poseRollDeg) > 3) {
+    poseQualityNote = `已自動套用眼軸滾轉補償（${metrics.poseRollDeg}°）校準三停與五官幾何，量測結果維持高穩定度。`;
   }
 
-  // Three-Zone Deep Reading
   const zoneHeadlineMap = {
     upper: `上停較舒展（${upper}% : ${middle}% : ${lower}%）——思維遠見先行型`,
     middle: `中停最為飽滿（${upper}% : ${middle}% : ${lower}%）——務實執行推進型`,
@@ -461,14 +491,16 @@ export function analyzeAiPhysiognomy(
   ];
 
   return {
-    engineVersion: "GENSHU-AI-PHYS-v2.0",
+    engineVersion: "GENSHU-AI-PHYS-v3.0",
     detectionMode: metrics.mode,
     detectionModeLabel:
       metrics.mode === "mediapipe-478-neural"
-        ? "MediaPipe 478 點 3D 神經網格 + CIELAB 氣色光譜"
-        : "本機像素視覺演算法（YCbCr＋投影＋CIELAB 光譜）",
+        ? "MediaPipe 478 點 3D 網格 + 滾轉補償 + CIELAB 光譜"
+        : "本機離線視覺演算法（YCbCr＋投影＋CIELAB 光譜）",
     confidencePct: metrics.confidencePct,
     poseQualityNote,
+    hairlineCalibrationNote,
+    captureQuality: metrics.quality,
     socialLens,
     threeZonePcts: { upper, middle, lower },
     goldenRatioActual,

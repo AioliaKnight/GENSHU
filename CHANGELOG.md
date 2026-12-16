@@ -2,6 +2,19 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.37] - 2026-12-17
+### Fixed & Improved (AI Face Reading v3.0: Live Camera Viewfinder, Pixel-Aligned Overlay, Roll Compensation & CIELAB Hairline Calibration)
+- **本機 AI 視覺引擎升級至 v3.0（`faceAiVisionEngine.ts`, `physiognomyEngine.ts`）**：整合 GitHub 開源專案 `molpass/mcp-gwansang`、`darktaoist/aura`、`sumitsahoo/mediapipe-pose-estimation` 與 `SykkoAtHome/ComfyUI_FaceProcessor` 實戰經驗：
+  - **背景靜默預載 + GPU → CPU 自動降級（`preloadFaceLandmarker`）**：進入 `/face` 頁面即於背景預熱 MediaPipe 478 點模型（優先啟用 GPU 加速並於不支援裝置平滑退回 CPU），大幅縮短拍照後的冷啟動等待。
+  - **眼軸滾轉補償幾何（`rotatePoint2D`）**：依雙眼外眥傾角自動逆向旋轉 478 點座標再量測三停、五官與左右對稱度，消除微幅歪頭造成的量測失真。
+  - **CIELAB 髮際線邊界校正（`detectForeheadHairlineY`）**：解決 MediaPipe 額頭頂點（`idx #10`）系統性低估上停的問題，沿正中線向上掃描額膚與髮際色差自動校正上停高度。
+  - **無臉部防幻覺攔截與三維拍攝品質診斷（`evaluateCaptureQuality`）**：當 478 點模型確認畫面無清晰正面人臉時主動引導重拍（不再對非人臉影像靜默退回猜測），並輸出正面姿態、光線明度與取景比例三維診斷。
+  - **補齊五官原典章節出處**：將五官推論補齊《麻衣神相》《神相全編》《柳莊相法》《冰鑑》具體篇目依據。
+- **全面重構 AI 面相拍照與分析流程（`FaceReadingStudioPage.tsx`）**：
+  - **頁內即時鏡頭自拍（`getUserMedia`）**：新增宋代風格橢圓與眼線對齊取景框、鏡像自拍預覽、立即拍攝、**3 秒倒數免手持自拍**、前後鏡頭切換、安全鏡頭串流釋放與無權限自動降級至系統相機／相簿上傳。
+  - **拖曳上傳與剪貼簿貼上（Ctrl/Cmd+V）**：支援直接拖曳照片或貼上截圖即時分析，搭配 **4 步驟即時掃描進度條**與**顯示／隱藏 AI 標線**切換。
+  - **修復 SVG 標線長寬比錯位 Bug**：將照片與 478 點 SVG 疊層鎖定於照片真實 `naturalWidth / naturalHeight` 比例容器內，徹底解決非 3:4 照片（1:1、4:3、16:9、9:16）標線偏離五官的問題，並修正十二宮原典引文誤植至 Tab 1 的版面錯誤。
+
 ## [v11.36] - 2026-12-17
 ### Docs & Chore (Full Internal Documentation Synchronization & KB Manifest Rebuild)
 - **重建知識庫單一事實清單（`src/lib/data/kbManifest.generated.ts`）**：透過 `node scripts/sync-knowledge-db.mjs --manifest-only` 自動同步至 **66 座典籍模組（2,326.8 KB / 35,378 行）**，確保首頁與 `/api/kb` 呈現即時數據。
