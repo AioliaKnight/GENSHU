@@ -31,7 +31,7 @@ import type {
   TarotSpreadId,
   TarotSpreadResult,
 } from "../types";
-import { fnv1a32 } from "../utils/mathCore";
+import { fnv1a32, mulberry32 } from "../utils/mathCore";
 
 /**
  * 嚴格遵守黃金黎明古典規範：
@@ -250,13 +250,7 @@ function generateSecureSeed(question: string): string {
 }
 
 function createSeededRng(seedStr: string): () => number {
-  let a = fnv1a32(seedStr) || 0x9e3779b9;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
+  return mulberry32(fnv1a32(seedStr) || 0x9e3779b9);
 }
 
 function reduceTarotNumber(n: number): number {

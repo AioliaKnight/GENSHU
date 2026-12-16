@@ -18,7 +18,7 @@
 - **主標題**：**GENSHU · 玄樞**
 - **副標題**：人類原廠使用說明書 — 零 LLM 成本的東西十脈確定性自知平台
 - **英文主標**：*Architecture of Self, Illuminated · Zero AI Hallucination × East-West Synthesis*
-- **底部標註**：`63 Deterministic Engines · 59 Classical & Narrative DBs · 21 SSG Routes · Zero-Token Core`
+- **底部標註**：`64 Deterministic Engines · 64 Classical & Narrative DBs · 21 SSG Routes · Zero-Token Core`
 
 ### 創辦人口語講稿（約 25 秒）
 > 各位好，我是 GENSHU · 玄樞的創辦人。

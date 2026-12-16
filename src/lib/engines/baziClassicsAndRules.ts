@@ -1,13 +1,8 @@
 import type { ElementName, PillarDetail } from "../types";
+import { BRANCHES, GAN_ELEMENT, STEMS, ZHI_ELEMENT } from "../utils/ganZhiCore";
 import { LU_SHEN, YANG_REN_TRUE } from "./baziShenShaEngine";
 
-export const GAN_ELEMENT: Record<string, ElementName> = {
-  甲: "木", 乙: "木",
-  丙: "火", 丁: "火",
-  戊: "土", 己: "土",
-  庚: "金", 辛: "金",
-  壬: "水", 癸: "水",
-};
+export { BRANCHES, GAN_ELEMENT, STEMS, ZHI_ELEMENT };
 
 export const GAN_POLARITY: Record<string, "陽" | "陰"> = {
   甲: "陽", 乙: "陰",
@@ -15,12 +10,6 @@ export const GAN_POLARITY: Record<string, "陽" | "陰"> = {
   戊: "陽", 己: "陰",
   庚: "陽", 辛: "陰",
   壬: "陽", 癸: "陰",
-};
-
-export const ZHI_ELEMENT: Record<string, ElementName> = {
-  子: "水", 丑: "土", 寅: "木", 卯: "木",
-  辰: "土", 巳: "火", 午: "火", 未: "土",
-  申: "金", 酉: "金", 戌: "土", 亥: "水",
 };
 
 export const ELEMENT_PRODUCES: Record<ElementName, ElementName> = {
@@ -39,8 +28,6 @@ export const ELEMENT_CONTROLLED_BY: Record<ElementName, ElementName> = {
   木: "金", 火: "水", 土: "木", 金: "火", 水: "土",
 };
 
-export const STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
-export const BRANCHES = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
 export const LIFE_STAGES_12 = ["長生", "沐浴", "冠帶", "臨官", "帝旺", "衰", "病", "死", "墓", "絕", "胎", "養"];
 
 // 五陽順行、五陰逆行長生起點地支索引（子=0 .. 亥=11）
@@ -59,7 +46,7 @@ export const LIFE_STAGE_START: Record<string, { startIdx: number; forward: boole
 
 export function computeLifeStage(stem: string, branch: string): string {
   const cfg = LIFE_STAGE_START[stem];
-  const bIdx = BRANCHES.indexOf(branch);
+  const bIdx = (BRANCHES as readonly string[]).indexOf(branch);
   if (!cfg || bIdx < 0) return "長生";
   const offset = cfg.forward
     ? (bIdx - cfg.startIdx + 12) % 12

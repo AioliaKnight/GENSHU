@@ -2,6 +2,18 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.9] — 2026-12-16
+### Refactor & Automated Guardrails — Single-Source Core Completion, Barrel Hygiene & Zero Doc-Drift
+- **Complete Engine Core Deduplication (`mathCore.ts` & `ganZhiCore.ts`)**:
+  - Eliminated all remaining inline FNV-1a (`2166136261`), Mulberry32 (`0x6d2b79f5`), local `clamp`, and duplicated `STEMS`/`BRANCHES`/`GAN_ELEMENT`/`ZHI_ELEMENT` tables across **14 engine files**: `monthlyTransitEngine.ts`, `narrativeComposerEngine.ts`, `tarotEngine.ts`, `tarotDecisionEngine.ts`, `living-chart/livingChartBackup.ts`, `living-chart/forecastAuditLedger.ts`, `living-chart/metaphysicalV2Modules.ts`, `baziInteractionsEngine.ts`, `baziShenShaEngine.ts`, `baziClassicsAndRules.ts`, `heluoLishuEngine.ts`, `liuyaoEngine.ts`, `meihuaTiYongEngine.ts`, and `living-chart/neuroSymbolicLabEngine.ts`.
+- **Unified Engine Barrel Cleanup (`src/lib/engines/index.ts`)**:
+  - Updated canonical exports to point directly to `../renderers/crystalBraceletRenderer`, `../renderers/shareCardRenderer`, `./living-chart/livingChartFacade`, and `./living-chart/livingChartBackup` instead of root shims, and exposed core v11 synthesis/quant/narrative engines (`crossVerificationEngine`, `klineQuantEngine`, `schoolConflictGraphEngine`, `narrativeComposerEngine`).
+- **Final Stale DB Count Elimination**:
+  - Updated the last three docs carrying legacy counts (`skills/playwright-e2e-and-tdd/SKILL.md`, `docs/BUSINESS_BLUEPRINT.md`, `docs/PITCH_DECK_SCRIPT.md`) to the verified `64` DB / `2.19 MB` / `32,829 lines` / `64` engine baseline.
+- **Permanent Automated Regression Guards (`scripts/tests/04-editorial-guards.mjs`)**:
+  - Expanded Test #70 doc-drift regex and coverage to guard `BUSINESS_BLUEPRINT.md`, `PITCH_DECK_SCRIPT.md`, `public/llms.txt`, `.agent/rules/genshu-core.md`, and `skills/playwright-e2e-and-tdd/SKILL.md` against stale `55`/`58`/`59` DB counts.
+  - Added **Test #71 (Single-Source Core Hygiene & Direct Barrel Guard)** ensuring zero inline FNV-1a/Mulberry32 re-implementations in `src/lib/engines/` and direct canonical re-exports in `src/lib/engines/index.ts`.
+
 ## [v11.8] — 2026-12-16 — 全倉演算法規格圖譜、Antigravity 規則與 GEO/AI 文件深度升級
 
 - **演算法規格圖譜升級（`docs/ALGORITHM_SPEC_ATLAS.md`）**：補齊 `v11.0–v11.7` 端對端管線與所有核心數學不變量，涵蓋港澳歷史夏令時、無漂移八字人生 K 線 AR(1) 與歲運並臨、紫微三層四化同星雙忌、東西驗證凸組合不變量、14 組派系衝突仲裁演算法、確定性四幕敘事去重引擎、三層時間縱深與共用底層／渲染器分層。

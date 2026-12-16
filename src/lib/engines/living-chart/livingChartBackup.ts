@@ -7,6 +7,8 @@
  * strict `genshu_` key-prefix allowlisting.
  */
 
+import { fnv1a32 } from "../../utils/mathCore";
+
 export const LIVING_CHART_BACKUP_VERSION = "genshu-living-backup-v1";
 
 export const CORE_LIVING_STORAGE_KEYS = [
@@ -31,12 +33,7 @@ export interface LivingChartRestoreResult {
 }
 
 function fnv1aHex(input: string): string {
-  let hash = 2166136261;
-  for (let i = 0; i < input.length; i++) {
-    hash ^= input.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-  return (hash >>> 0).toString(16).padStart(8, "0");
+  return fnv1a32(input).toString(16).padStart(8, "0");
 }
 
 function canonicalizeRecords(records: Record<string, string>): string {

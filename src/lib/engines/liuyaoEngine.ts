@@ -2,6 +2,7 @@ import { Solar } from "lunar-typescript";
 import { ICHING_64_DB } from "../data/iching64Hexagrams";
 import type { ElementName, LiuYaoLine, LiuYaoResult } from "../types";
 import { ELEMENT_CONTROLLED_BY, ELEMENT_CONTROLS, ELEMENT_PRODUCED_BY, ELEMENT_PRODUCES, ZHI_ELEMENT } from "./baziEngine";
+import { BRANCHES } from "../utils/ganZhiCore";
 
 // Trigram binary encoding (bottom-to-top, 1=Yang, 0=Yin) — Canonical 京房納甲歌
 interface TrigramDef {
@@ -24,7 +25,7 @@ const TRIGRAMS: Record<string, TrigramDef> = {
   "000": { name: "坤", element: "土", innerStem: "乙", outerStem: "癸", innerBranches: ["未", "巳", "卯"], outerBranches: ["丑", "亥", "酉"] },
 };
 
-const BRANCH_ORDER = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+const BRANCH_ORDER: readonly string[] = BRANCHES;
 const CLASH_MAP: Record<string, string> = {
   子: "午", 午: "子", 丑: "未", 未: "丑", 寅: "申", 申: "寅",
   卯: "酉", 酉: "卯", 辰: "戌", 戌: "辰", 巳: "亥", 亥: "巳",

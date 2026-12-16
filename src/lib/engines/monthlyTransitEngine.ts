@@ -1,20 +1,13 @@
 import type { ElementName, MonthlyDomainScores } from "../types";
 import { checkBranchPair, TEN_GOD_ANNUAL_DB } from "../data/annualNarrativeDB";
-import { BRANCHES, STEMS } from "../utils/ganZhiCore";
-
-
-const GAN_EL: Record<string, ElementName> = {
-  甲: "木", 乙: "木", 丙: "火", 丁: "火", 戊: "土",
-  己: "土", 庚: "金", 辛: "金", 壬: "水", 癸: "水",
-};
-const ZHI_EL: Record<string, ElementName> = {
-  寅: "木", 卯: "木", 巳: "火", 午: "火", 辰: "土", 戌: "土",
-  丑: "土", 未: "土", 申: "金", 酉: "金", 亥: "水", 子: "水",
-};
-const ZHI_MAIN_STEM: Record<string, string> = {
-  子: "癸", 丑: "己", 寅: "甲", 卯: "乙", 辰: "戊", 巳: "丙",
-  午: "丁", 未: "己", 申: "庚", 酉: "辛", 戌: "戊", 亥: "壬",
-};
+import {
+  BRANCHES,
+  GAN_ELEMENT as GAN_EL,
+  STEMS,
+  ZHI_ELEMENT as ZHI_EL,
+  ZHI_MAIN_STEM,
+} from "../utils/ganZhiCore";
+import { clamp as mathClamp } from "../utils/mathCore";
 const EL_PROD: Record<ElementName, ElementName> = {
   木: "火", 火: "土", 土: "金", 金: "水", 水: "木",
 };
@@ -112,7 +105,7 @@ function calcTenGod(dayGan: string, otherGan: string): string {
 }
 
 function clamp(v: number, min = 36, max = 96): number {
-  return Math.min(max, Math.max(min, Math.round(v)));
+  return mathClamp(Math.round(v), min, max);
 }
 
 /**

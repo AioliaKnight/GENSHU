@@ -1,4 +1,5 @@
 import type { BaziResult, ElementName } from "../types";
+import { BRANCHES, STEMS } from "../utils/ganZhiCore";
 
 export type BranchInteractionKind =
   | "三會方局"
@@ -52,8 +53,7 @@ export interface AdjacentShichenItem {
   plainContrast: string;
 }
 
-const STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"] as const;
-const BRANCHES = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"] as const;
+
 
 const SHICHEN_META: Record<string, { name: string; range: string }> = {
   子: { name: "子時", range: "23:00–00:59" },

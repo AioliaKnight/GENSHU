@@ -3,6 +3,7 @@ import type { OverviewPhaseTag } from "../data/studioDeepNarrativeDB";
 import { NARRATIVE_VOICE_AND_METAPHOR_DB } from "../data/narrativeVoiceAndMetaphorDB";
 import type { SchoolConflictReport } from "./schoolConflictGraphEngine";
 import type { TemporalLayerNarrative } from "../data/temporalLayerNarrativeDB";
+import { fnv1a32 } from "../utils/mathCore";
 
 /**
  * GENSHU · 玄樞 — 確定性四幕敘事策展引擎（v11.1 優化版）
@@ -49,12 +50,7 @@ export function createMotifTracker(): MotifTracker {
 }
 
 export function computeChartNarrativeSeed(signature: string): number {
-  let hash = 2166136261;
-  for (let i = 0; i < signature.length; i++) {
-    hash ^= signature.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-  return Math.abs(hash >>> 0);
+  return fnv1a32(signature);
 }
 
 function pickBySeed<T>(items: T[], seed: number, offset = 0): T {

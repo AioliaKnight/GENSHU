@@ -1,5 +1,6 @@
 import type { BaziResult, BirthInput, PillarDetail } from "../types";
 import { SIXTY_JIAZI_DB } from "../data/baziSixtyJiazi";
+import { BRANCHES } from "../utils/ganZhiCore";
 
 // Authentic《三命通會》神煞歌訣
 export const TIAN_YI: Record<string, string[]> = {
@@ -171,7 +172,7 @@ export const DI_ZHUAN_BY_SEASON: Record<string, string> = {
   春: "辛卯", 夏: "戊午", 秋: "癸酉", 冬: "丙子",
 };
 
-const ZHI_ORDER_12 = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+const ZHI_ORDER_12: readonly string[] = BRANCHES;
 const YANG_STEMS_SET = new Set(["甲", "丙", "戊", "庚", "壬"]);
 
 export function getYuanChenZhi(yearZhi: string, isYangMaleOrYinFemale: boolean): string {

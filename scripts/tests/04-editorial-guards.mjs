@@ -604,7 +604,7 @@ export async function run(ctx) {
 
     // 4. Prevent stale legacy count drift in AI/developer contract docs & ensure docs/README.md hub exists
     assert.ok(fs.existsSync(path.join(process.cwd(), "docs/README.md")), "docs/README.md master documentation hub must exist");
-    const staleDocCountRe = /\b(54 DBs|48 engines|69 tests|69\/69|83\/83|52-route|52 條建置路由|52 建置路由|35\/35|16\/16)\b/;
+    const staleDocCountRe = /\b(54 DBs|55 DBs|55 Classical|58 classical DB|59 Classical|59 DBs|48 engines|69 tests|69\/69|83\/83|52-route|52 條建置路由|52 建置路由|35\/35|16\/16)\b/;
     for (const docFile of [
       "AGENTS.md",
       "README.md",
@@ -612,7 +612,12 @@ export async function run(ctx) {
       "CONTRIBUTING.md",
       "docs/README.md",
       "docs/AI_DEVELOPER_GUIDE.md",
+      "docs/BUSINESS_BLUEPRINT.md",
+      "docs/PITCH_DECK_SCRIPT.md",
+      "public/llms.txt",
+      ".agent/rules/genshu-core.md",
       "skills/mingli-unified/SKILL.md",
+      "skills/playwright-e2e-and-tdd/SKILL.md",
       ".github/pull_request_template.md",
     ]) {
       const docSrc = fs.readFileSync(path.join(process.cwd(), docFile), "utf8");
@@ -807,5 +812,34 @@ export async function run(ctx) {
     assert.ok(pageSrc.includes("LandingPageClient"), "Root page.tsx must render dedicated LandingPageClient");
     const layoutSrc2 = fs.readFileSync(path.join(SRC, "app", "layout.tsx"), "utf8");
     assert.ok(layoutSrc2.includes("MobileSplashLoader"), "Root layout.tsx must mount MobileSplashLoader");
+  });
+
+  // Test #71: Single-Source Core Hygiene & Direct Barrel Guard (v11.9)
+  await test("71. Single-Source Core Hygiene (0 duplicate FNV-1a/Mulberry32 in engines + direct barrel exports)", () => {
+    const violations = [];
+    const enginesDir = path.join(SRC, "lib", "engines");
+    const walk = (dir) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (entry.name.endsWith(".ts")) {
+          const rel = path.relative(ROOT, full).replace(/\\/g, "/");
+          const code = fs.readFileSync(full, "utf8");
+          if (/2166136261|0x811c9dc5|0x6d2b79f5/.test(code)) {
+            violations.push(`${rel}: inline FNV-1a/Mulberry32 detected (must import from utils/mathCore)`);
+          }
+        }
+      }
+    };
+    walk(enginesDir);
+    assert.equal(violations.length, 0, `Single-source core violations:\n${violations.join("\n")}`);
+
+    const barrel = fs.readFileSync(path.join(enginesDir, "index.ts"), "utf8");
+    assert.ok(
+      barrel.includes('../renderers/shareCardRenderer') &&
+      barrel.includes('../renderers/crystalBraceletRenderer') &&
+      barrel.includes('./living-chart/livingChartFacade'),
+      "src/lib/engines/index.ts must export directly from ../renderers/ and ./living-chart/ (not root shims)"
+    );
   });
 }

@@ -1,4 +1,5 @@
 import { TAROT_78_DECK, type TarotCardDef } from "../data/tarot78DB";
+import { fnv1a32 } from "../utils/mathCore";
 import {
   buildTarotBlindspotAction,
   describeTarotElementContrast,
@@ -46,12 +47,7 @@ export interface TwoPathDecisionResult {
 }
 
 function hashSeed(str: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
+  return fnv1a32(str);
 }
 
 function nextRand(state: { s: number }): number {

@@ -33,15 +33,21 @@ export * from "./bindruneEngine";
 export * from "./kabbalahGematriaEngine";
 export * from "./natalKabbalahEngine";
 
-// 4. Multi-System Synthesis, Transits & Visual Renderers
+// 4. Multi-System Synthesis, Narrative, Quant K-Line & Transits
 export * from "./multiSystemEngine";
 export * from "./overallSynthesisEngine";
 export * from "./personalProfileEngine";
 export * from "./monthlyTransitEngine";
+export * from "./crossVerificationEngine";
+export * from "./klineQuantEngine";
+export * from "./schoolConflictGraphEngine";
+export * from "./narrativeComposerEngine";
 export * from "./crystalBraceletEngine";
-export * from "./crystalBraceletRenderer";
-export * from "./shareCardRenderer";
 
-// 5. Living-Chart & Metaphysics-First v2.0 Unified Facade
-export * from "./livingChartFacade";
-export * from "./livingChartBackup";
+// 5. Visual Renderers (direct canonical exports)
+export * from "../renderers/crystalBraceletRenderer";
+export * from "../renderers/shareCardRenderer";
+
+// 6. Living-Chart & Metaphysics-First v2.0 Unified Facade (direct canonical exports)
+export * from "./living-chart/livingChartFacade";
+export * from "./living-chart/livingChartBackup";

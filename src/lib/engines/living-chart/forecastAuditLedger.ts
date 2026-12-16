@@ -10,6 +10,7 @@
 
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import type { AxisVector } from "./computationalMetaphysicsEngine";
+import { fnv1a32 } from "../../utils/mathCore";
 import {
   computeDempsterShaferFusion,
   computeElementFlowAndYongShen,
@@ -45,12 +46,7 @@ export interface BrierCalibrationSummary {
 
 /** Deterministic FNV-1a 32-bit hash for tamper-evident local freeze fingerprint */
 export function computeFreezeFingerprint(payload: string): string {
-  let hash = 0x811c9dc5;
-  for (let i = 0; i < payload.length; i++) {
-    hash ^= payload.charCodeAt(i);
-    hash = Math.imul(hash, 0x01000193);
-  }
-  return `GS-${(hash >>> 0).toString(16).toUpperCase().padStart(8, "0")}`;
+  return `GS-${fnv1a32(payload).toString(16).toUpperCase().padStart(8, "0")}`;
 }
 
 function clampProb(p: number): number {

@@ -1,4 +1,5 @@
 import { Solar } from "lunar-typescript";
+import { BRANCHES as EARTHLY_BRANCHES } from "../utils/ganZhiCore";
 import { toTraditionalDaoistText } from "../data/daoistMetaphysicsDB";
 import {
   getHexagramByBinary,
@@ -134,7 +135,7 @@ const ELEMENT_FAVORABLE_DIRECTIONS: Record<BaguaElement, string> = {
 
 const LINE_NAMES_YANG = ["初九", "九二", "九三", "九四", "九五", "上九"];
 const LINE_NAMES_YIN = ["初六", "六二", "六三", "六四", "六五", "上六"];
-const EARTHLY_BRANCHES = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"] as const;
+
 
 function mod1Based(n: number, mod: number): number {
   const safe = Math.abs(Math.floor(n));

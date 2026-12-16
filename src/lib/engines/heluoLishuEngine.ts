@@ -1,4 +1,5 @@
 import type { BaziResult } from "../types";
+import { BRANCHES as BRANCHES_12, STEMS as STEMS_10 } from "../utils/ganZhiCore";
 import {
   getHexagramByBinary,
   getHexagramByTrigrams,
@@ -329,8 +330,7 @@ const WX_KE: Record<"木" | "火" | "土" | "金" | "水", "木" | "火" | "土"
   金: "木",
 };
 
-const STEMS_10 = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"] as const;
-const BRANCHES_12 = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"] as const;
+
 
 function getYearGanZhi(year: number): { gan: string; zhi: string; ganZhi: string; isYang: boolean } {
   const sIdx = ((year - 4) % 10 + 10) % 10;

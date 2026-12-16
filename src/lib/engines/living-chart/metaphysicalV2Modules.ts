@@ -11,7 +11,7 @@
  */
 
 import type { ElementName, UnifiedAnalysisResponse } from "@/lib/types";
-import { clamp, round2 } from "../../utils/mathCore";
+import { clamp, fnv1a32, round2 } from "../../utils/mathCore";
 
 export interface KuramotoPhaseTriggerResult {
   orderParameterR: number; // 0..1 global phase coherence
@@ -133,11 +133,7 @@ export function computeKuramotoPhaseTrigger(params: {
 
   // Deterministic initial phases seeded from chart stem/branch hash
   const seedStr = `${analysis.bazi.solarText}|${analysis.ziwei.mingPalaceBranch}`;
-  let hash = 2166136261;
-  for (let i = 0; i < seedStr.length; i++) {
-    hash ^= seedStr.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
+  const hash = fnv1a32(seedStr);
   const theta = labels.map((_, idx) => {
     const raw = ((hash >>> (idx * 5)) & 0x1f) / 31;
     return raw * 2 * Math.PI * 0.7; // bounded deterministic spread
