@@ -68,13 +68,13 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
             className="mingli-field flex-1 min-h-[42px] px-3 py-2 rounded-xl text-xs sm:text-sm"
           />
         </div>
-        <div className="flex overflow-x-auto mobile-scroll-x scrollbar-none sm:flex-wrap gap-1.5 pb-0.5">
+        <div className="flex flex-wrap gap-1.5">
           {PRESET_QUESTIONS.map((q) => (
             <button
               key={q}
               type="button"
               onClick={() => setQuestion(q)}
-              className={`min-h-[36px] px-3 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer touch-manipulation active:scale-[0.98] transition-all border shrink-0 snap-start ${
+              className={`min-h-[36px] px-3 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer touch-manipulation btn-tactile transition-all border ${
                 question === q
                   ? "pill-gold border-[var(--accent-gold)] font-bold"
                   : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"

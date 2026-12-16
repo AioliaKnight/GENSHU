@@ -83,6 +83,7 @@ export function LandingPageClient() {
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [hasSavedProfile, setHasSavedProfile] = useState(false);
   const [isYin, setIsYin] = useState(false);
+  const [showMobileDock, setShowMobileDock] = useState(false);
 
   // Quick-Start Birth Bar state
   const [quickDate, setQuickDate] = useState("1993-08-18");
@@ -109,6 +110,14 @@ export function LandingPageClient() {
       // ignore
     }
   }, [router]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onScroll = () => setShowMobileDock(window.scrollY > 360);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const handleToggleTheme = () => {
     const next = !isYin;
@@ -199,8 +208,8 @@ export function LandingPageClient() {
       <main id="main-content" className="flex-1">
         {/* 2. Hero Gallery Masthead with AI-Generated Yang/Yin Celestial Artwork */}
         <section className="relative overflow-hidden border-b border-[var(--border-subtle)]">
-          {/* AI-Generated Day & Night Editorial Artworks */}
-          <div aria-hidden="true" className="absolute inset-0 pointer-events-none select-none">
+          {/* Desktop Full-Bleed AI Editorial Backdrop */}
+          <div aria-hidden="true" className="hidden md:block absolute inset-0 pointer-events-none select-none">
             <img
               src="/brand/landing-hero-day.jpg"
               alt=""
@@ -211,26 +220,44 @@ export function LandingPageClient() {
               alt=""
               className="brand-backdrop-night w-full h-full object-cover object-right opacity-95 genshu-hero-float"
             />
-            {/* Soft Left-to-Right Editorial Readability Scrim */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[var(--bg-body)] via-[var(--bg-body)]/88 to-[var(--bg-body)]/25 sm:to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[var(--bg-body)] to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[var(--bg-body)] via-[var(--bg-body)]/88 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[var(--bg-body)] to-transparent" />
           </div>
 
-          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-10 sm:pt-20 sm:pb-16">
-            <div className="max-w-2xl space-y-5 sm:space-y-6 animate-scroll-reveal">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full surface-card border border-[var(--border-subtle)] text-[11px] font-semibold tracking-[0.08em]">
+          {/* Mobile Portrait Dedicated Exhibition Artwork Stage (Zero Text Overlap) */}
+          <div className="md:hidden relative w-full aspect-[16/10] overflow-hidden border-b border-[var(--border-subtle)]/60">
+            <img
+              src="/brand/landing-hero-day.jpg"
+              alt="GENSHU · 玄樞 宋代汝窯星象渾儀與墨圓主視覺"
+              className="brand-backdrop-day w-full h-full object-cover object-[82%_center] genshu-hero-float"
+            />
+            <img
+              src="/brand/landing-hero-night.jpg"
+              alt="GENSHU · 玄樞 松煙夜墨星象渾儀與墨圓主視覺"
+              className="brand-backdrop-night w-full h-full object-cover object-[82%_center] genshu-hero-float"
+            />
+            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[var(--bg-body)] via-[var(--bg-body)]/70 to-transparent" />
+            <div className="absolute top-3 left-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--bg-body)]/85 backdrop-blur-md border border-[var(--border-subtle)] text-[10px] font-semibold tracking-[0.1em]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)]" />
+              <span className="font-display-latin uppercase tone-gold">EAST-WEST METAPHYSICS</span>
+            </div>
+          </div>
+
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-9 md:pt-20 md:pb-16">
+            <div className="max-w-2xl space-y-4 sm:space-y-6 animate-scroll-reveal">
+              <div className="hidden md:inline-flex items-center gap-2 px-3 py-1 rounded-full surface-card border border-[var(--border-subtle)] text-[11px] font-semibold tracking-[0.08em]">
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)]" />
                 <span className="font-display-latin uppercase tone-gold">EAST-WEST DETERMINISTIC METAPHYSICS</span>
               </div>
 
-              <div className="space-y-2.5">
-                <h1 className="font-serif-editorial text-3xl sm:text-5xl font-bold tracking-tight leading-[1.2] text-[var(--text-main)]">
+              <div className="space-y-2">
+                <h1 className="font-serif-editorial text-[28px] sm:text-5xl font-bold tracking-tight leading-[1.22] text-[var(--text-main)]">
                   你的天賦出廠手冊
-                  <span className="block mt-1.5 text-xl sm:text-3xl font-semibold tone-brand">
+                  <span className="block mt-1 text-[18px] sm:text-3xl font-semibold tone-brand leading-snug">
                     天文實算 × 東西十脈自我覺察平台
                   </span>
                 </h1>
-                <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-xl">
+                <p className="text-[13.5px] sm:text-base text-[var(--text-secondary)] leading-[1.8] max-w-xl">
                   以 NASA 級星曆與 {KB_MANIFEST.dbFileCount} 座古典原典為鏡，將八字、紫微、易經、西洋星盤、人類圖與 78 張偉特塔羅置於同一座標系——看清東西方的共通天賦與成長張力，把人生選擇權留給清醒的自己。
                 </p>
               </div>
@@ -670,8 +697,35 @@ export function LandingPageClient() {
         </section>
       </main>
 
-      {/* Minimal Official Footer */}
-      <footer className="border-t border-[var(--border-subtle)] py-6 px-4 sm:px-6 text-xs text-[var(--text-muted)]">
+      {/* Mobile Sticky Thumb-Zone Action Bar (Appears cleanly after Hero scroll) */}
+      <div
+        className={`md:hidden fixed bottom-0 inset-x-0 z-40 px-3.5 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] mobile-dock-glass border-t border-[var(--border-subtle)] transition-all duration-300 no-print ${
+          showMobileDock
+            ? "translate-y-0 opacity-100"
+            : "translate-y-full opacity-0 pointer-events-none"
+        }`}
+      >
+        <div className="grid grid-cols-12 gap-2 items-center">
+          <Link
+            href="/overview"
+            className="col-span-8 min-h-[44px] btn-imperial rounded-xl px-4 py-2 text-xs font-bold inline-flex items-center justify-center gap-1.5 touch-manipulation"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>{hasSavedProfile ? "續看我的十脈命盤" : "立即免費排盤"}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+          <Link
+            href="/tarot"
+            className="col-span-4 min-h-[44px] btn-secondary rounded-xl px-3 py-2 text-xs font-semibold inline-flex items-center justify-center gap-1 touch-manipulation"
+          >
+            <Wand2 className="w-3.5 h-3.5 tone-brand" />
+            <span>塔羅占卜</span>
+          </Link>
+        </div>
+      </div>
+
+      {/* Minimal Official Footer (Safe-area bottom clearance for mobile sticky bar) */}
+      <footer className="border-t border-[var(--border-subtle)] pt-6 pb-24 md:pb-6 px-4 sm:px-6 text-xs text-[var(--text-muted)]">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <BrandEmblem size={20} variant="seal" className="rounded" />

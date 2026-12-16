@@ -353,7 +353,7 @@ export function BaziDaoistLuckTab({
           </span>
         </div>
 
-        <div className="flex overflow-x-auto pb-1.5 gap-2.5 snap-x no-scrollbar sm:grid sm:grid-cols-4 sm:gap-3 sm:overflow-visible sm:pb-0">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
           {bazi.daYun.map((dy, idx) => {
             const isCurrent = activeYear >= dy.startYear && activeYear <= dy.endYear;
             return (
@@ -361,7 +361,7 @@ export function BaziDaoistLuckTab({
                 key={dy.index}
                 type="button"
                 onClick={() => setModalDaYunIdx(idx)}
-                className={`text-left snap-start shrink-0 w-[166px] sm:w-auto surface-elevated rounded-xl p-3 space-y-1.5 border transition-all cursor-pointer active:scale-[0.98] group ${
+                className={`w-full text-left surface-elevated rounded-xl p-3 space-y-1.5 border transition-all cursor-pointer touch-manipulation btn-tactile group ${
                   isCurrent
                     ? "antique-frame border-[var(--accent-cinnabar)]/80"
                     : "border-transparent hover:border-[var(--accent-gold)]"

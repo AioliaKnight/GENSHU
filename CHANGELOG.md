@@ -2,6 +2,15 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.97] — 2026-12-16 — 手機瀏覽體驗與視覺質感深度最佳化（獨立行動端展演主視覺、拇指懸浮欄、防縮放表單與三大專館零橫滑）
+- **首頁手機直立展演式主視覺與拇指懸浮列（`LandingPageClient.tsx`）**：
+  - 手機端（`< md`）改採獨立 `16:10` 展演畫幅呈現 AI 生成宋代星象墨圓主視覺（搭配底部宣紙／夜墨漸層收邊），讓畫面完整展現且與文字零重疊；桌機端維持全幅左右編排。
+  - 新增手機端滾動過首屏後滑入的毛玻璃底部雙鈕列（`立即免費排盤` / `續看命盤` ＋ `塔羅占卜`），全面貼合單手拇指操作區並保留 iOS Safe-Area 底部緩衝。
+- **全域手機瀏覽微工藝升級（`src/app/globals.css`）**：
+  - 移除手機點擊灰框閃爍（`-webkit-tap-highlight-color: transparent`）、鎖定表單輸入框於手機端最小 `16px` 防止 iOS Safari 自動放大、補齊 `overscroll-behavior-y: none` 消除 PWA 邊界回彈留白，並於陽／陰雙主題卡片補上細緻 `1px` 內高光紙緣層次。
+- **消除三大專館手機端橫向滑動盲區**：
+  - `BaziDaoistLuckTab.tsx`（八字十年大運）改為 `grid-cols-2 sm:grid-cols-4` 全展開網格；`AstroPatternsAndProfectionCard.tsx`（希臘歲運五年軸）改為 `grid-cols-2 sm:grid-cols-5`；`DaLiuRenOracleSection.tsx`（大六壬預設問事）改為 `flex-wrap` 全展開。
+
 ## [v9.96] — 2026-12-16 — 新增專屬品牌首頁 Landing Page、3 張 AI 生成宋代汝窯雙主題插畫與三層手機端載入動畫
 - **專屬品牌首頁與 Landing Page（`/` → `LandingPageClient.tsx`，原總論移至 `/overview`）**：
   - 將 `https://www.genshu.app/` 升級為完整 SSR/SSG 品牌首頁，包含：Hero 視覺主軸（支援自動偵測已存命造的「續看命盤」按鈕）、免門檻「快速起盤體驗條」、東西雙鏡核心理念、三大未來垂直主力入口（塔羅／八字／紫微）＋ 6 層 19 卷互動導覽、透明方案比較（直連 `PRICING_PLANS`）與 5 題常見問題手風琴。

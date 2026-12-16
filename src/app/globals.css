@@ -2482,3 +2482,29 @@ div[id] {
     animation: none !important;
   }
 }
+
+/* === GENSHU · 玄樞 v9.97 Mobile Browsing & Visual Craft Optimization === */
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+body {
+  overscroll-behavior-y: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 767px) {
+  input.mingli-field,
+  select.mingli-field,
+  textarea.mingli-field {
+    font-size: 16px;
+  }
+  .surface-card,
+  .antique-frame {
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+  }
+  .theme-ink .surface-card,
+  .theme-ink .antique-frame {
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  }
+}
