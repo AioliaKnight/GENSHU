@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.27] - 2026-12-16
+### Improved (Landing Page UX Overhaul — Scroll-Spy Nav, Progressive Brand Charter, Song Five-Kiln Trio & AI Face FAQ)
+- **首頁置頂導覽加入捲動位置感知（Scroll-Spy，`LandingPageClient.tsx`）**：隨頁面捲動即時高亮目前所在章節（首頁／情境導覽／雙鏡與七階／十脈圖譜／方案）並補齊 `aria-current="location"` 無障礙屬性。
+- **收斂首頁長卷疲勞（Progressive Disclosure）**：保留首頁高信任核心區塊（字源、雙鏡故事、七階哲學、受眾卡），將延伸的「五大護城河、五項美學承諾與生活瞬間」收斂為可一鍵展開的「品牌深度憲章」折疊區，大幅縮短首屏至互動專館圖譜的距離。
+- **三大子品牌入口接入「同窯異色」色票（`SUB_BRAND_KILN_PALETTE`）與情境色塊分軌**：`GENSHU · TAROT`（官窯星夜靛）、`GENSHU · BAZI`（鈞窯海棠暗朱）、`GENSHU · ZIWEI`（紫檀星靛）與四大情境導覽卡全面套用最新宋窯延伸輔助色，並同步修正 FAQ 殘留 `64 座` 硬編碼為動態 `KB_MANIFEST.dbFileCount`（`65 座`）、增補「AI 面相觀氣零上傳隱私」常見問題與統一宋體主標排版。
+
 ## [v11.26] - 2026-12-16
 ### Added & Improved (Extended Song Dynasty Auxiliary Mineral Palette, Three-Tier WuXing Tonal Ramps & Sub-Brand Kiln Tokens)
 - **擴充四大宋窯延伸輔助色典（`palette.ts`, `globals.css`, `BRAND_CIS.md`）**：新增 `GENSHU_AUXILIARY_PALETTE`——紫檀星靛（`#5d446e`／`#c3a6db`）、官窯星夜靛（`#284664`／`#8bb4db`）、建窯赤陶（`#9e4f34`／`#e49c82`）、龍泉深青（`#2f635c`／`#79b7ad`），並提供完整 `.tone-*`／`.pill-*`／`.callout-*` 陰陽雙主題工具類別，全數通過 WCAG 2.2 AA+（陽 ≥ 5.4:1／陰 ≥ 8.0:1）。

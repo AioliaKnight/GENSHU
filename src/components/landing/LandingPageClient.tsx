@@ -11,6 +11,7 @@ import {
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { NAV_GROUPS } from "@/components/layout/MobileBottomNav";
 import { BRAND_IDENTITY } from "@/lib/brand";
+import { SUB_BRAND_KILN_PALETTE } from "@/lib/palette";
 import { PRICING_PLANS } from "@/lib/entitlements";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { getPathForTab, resolveTabFromLocation } from "@/lib/seoRoutes";
@@ -39,6 +40,7 @@ const GUIDED_SCENARIOS = [
     secondaryLabel: "45 年 K 線",
     secondaryHref: "/kline",
     icon: Briefcase,
+    toneClass: "tone-brand",
   },
   {
     code: "02",
@@ -50,6 +52,7 @@ const GUIDED_SCENARIOS = [
     secondaryLabel: "感情人際專論",
     secondaryHref: "/personal",
     icon: HeartHandshake,
+    toneClass: "tone-terracotta",
   },
   {
     code: "03",
@@ -61,6 +64,7 @@ const GUIDED_SCENARIOS = [
     secondaryLabel: "易經梅花即占",
     secondaryHref: "/iching",
     icon: Wand2,
+    toneClass: "tone-starlight",
   },
   {
     code: "04",
@@ -72,6 +76,7 @@ const GUIDED_SCENARIOS = [
     secondaryLabel: "子平八字詳盤",
     secondaryHref: "/bazi",
     icon: Scale,
+    toneClass: "tone-plum",
   },
 ] as const;
 
@@ -126,7 +131,11 @@ const PHILOSOPHY_EXTENSIONS = [
 const FLAGSHIP_TRIO = [
   {
     code: "APP 01",
-    brand: "GENSHU · TAROT",
+    brand: SUB_BRAND_KILN_PALETTE.tarot.lockupName,
+    kilnName: SUB_BRAND_KILN_PALETTE.tarot.kilnName,
+    swatchHex: SUB_BRAND_KILN_PALETTE.tarot.tileHex,
+    pillClass: "pill-starlight",
+    toneClass: "tone-starlight",
     title: "偉特塔羅 × 黃金黎明原型",
     desc: "78 張實圖偉特牌陣，完整整合四層占星旬度、元素尊貴與當下行動建議。",
     href: "/tarot",
@@ -134,7 +143,11 @@ const FLAGSHIP_TRIO = [
   },
   {
     code: "APP 02",
-    brand: "GENSHU · BAZI",
+    brand: SUB_BRAND_KILN_PALETTE.bazi.lockupName,
+    kilnName: SUB_BRAND_KILN_PALETTE.bazi.kilnName,
+    swatchHex: SUB_BRAND_KILN_PALETTE.bazi.tileHex,
+    pillClass: "pill-cinnabar",
+    toneClass: "tone-cinnabar",
     title: "真太陽時子平八字 × 九典實證",
     desc: "秒級節氣交節、56 顆古典神煞、窮通寶鑑調候與 45 年流年運勢 K 線。",
     href: "/bazi",
@@ -142,7 +155,11 @@ const FLAGSHIP_TRIO = [
   },
   {
     code: "APP 03",
-    brand: "GENSHU · ZIWEI",
+    brand: SUB_BRAND_KILN_PALETTE.ziwei.lockupName,
+    kilnName: SUB_BRAND_KILN_PALETTE.ziwei.kilnName,
+    swatchHex: SUB_BRAND_KILN_PALETTE.ziwei.tileHex,
+    pillClass: "pill-plum",
+    toneClass: "tone-plum",
     title: "紫微斗數 × 三代疊宮飛星",
     desc: "十二宮三方四正、北派 48 飛星四化與 36 條古典星曜格局即時驗證。",
     href: "/ziwei",
@@ -157,7 +174,7 @@ const LANDING_FAQS = [
   },
   {
     q: "在 AI 時代，GENSHU 如何結合天文實算與新科技帶來更好的體驗？",
-    a: "AI 時代為命理帶來了跨文化知識整理與白話轉譯的新契機，但一般聊天機器人直接推算容易產生誤差。GENSHU 的核心差異化正是「零 AI 幻覺」：由純確定性天文曆法引擎負責秒級真太陽時與十脈排盤，相同生辰 100% 精準重現、絕不隨機飄移；同時結合 AI 時代知識工程將 64 座典籍翻成白話，並支援匯出結構化 AI 就緒命盤脈絡，讓任何深度對話都建立在零誤差事實之上。",
+    a: `AI 時代為命理帶來了跨文化知識整理與白話轉譯的新契機，但一般聊天機器人直接推算容易產生誤差。GENSHU 的核心差異化正是「零 AI 幻覺」：由純確定性天文曆法引擎負責秒級真太陽時與十脈排盤，相同生辰 100% 精準重現、絕不隨機飄移；同時將 ${KB_MANIFEST.dbFileCount} 座典籍翻成白話，讓任何深度對話都建立在零誤差事實之上。`,
   },
   {
     q: "當東方八字／紫微與西方占星／人類圖觀點不同時，該聽哪邊？",
@@ -168,8 +185,12 @@ const LANDING_FAQS = [
     a: "不會。你可以免註冊直接使用，生辰資料與收藏命造檔案僅儲存於你自己的裝置本機，絕不販售、不追蹤，資料主權完全屬於你。",
   },
   {
+    q: "「AI 面相觀氣」會把我的照片上傳到伺服器或雲端訓練嗎？",
+    a: "完全不會。478 點 3D 臉部網格量測與氣色五行分析 100% 在你的瀏覽器本機即時運算，影像不經任何伺服器傳輸、不寫入資料庫，關閉或重新整理頁面後即自動清除。",
+  },
+  {
     q: "手機可以像獨立 App 一樣流暢操作嗎？",
-    a: "可以。本站支援 PWA 標準，在 iOS Safari 點選「分享 → 加入主畫面」或 Android Chrome 點選「安裝應用程式」，即可全螢幕獨立開啟並享有離線典籍速查。",
+    a: "可以。在 iOS Safari 點選「分享 → 加入主畫面」或 Android Chrome 點選「安裝應用程式」，即可全螢幕獨立開啟並享有離線典籍速查。",
   },
 ] as const;
 
@@ -180,6 +201,8 @@ export function LandingPageClient() {
   const [hasSavedProfile, setHasSavedProfile] = useState(false);
   const [isYin, setIsYin] = useState(false);
   const [showMobileDock, setShowMobileDock] = useState(false);
+  const [activeSection, setActiveSection] = useState<"top" | "guide" | "brand-story" | "modules" | "pricing">("top");
+  const [showFullCharter, setShowFullCharter] = useState(false);
 
   // Live snapshot synced from QuickBirthChartBar to Hero preview card
   const [previewSnapshot, setPreviewSnapshot] = useState<QuickBirthPreviewSnapshot>({
@@ -214,7 +237,23 @@ export function LandingPageClient() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const onScroll = () => setShowMobileDock(window.scrollY > 360);
+    const sectionIds = ["guide", "brand-story", "modules", "pricing"] as const;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setShowMobileDock(y > 360);
+      if (y < 280) {
+        setActiveSection("top");
+        return;
+      }
+      let current: "top" | "guide" | "brand-story" | "modules" | "pricing" = "top";
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 140) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -251,21 +290,31 @@ export function LandingPageClient() {
             aria-label="首頁區塊導覽"
             className="hidden md:flex items-center gap-5 lg:gap-6 text-[12px] font-medium tracking-[0.06em] text-[var(--text-muted)]"
           >
-            <a href="#top" className="text-[var(--text-main)] font-semibold hover:tone-brand transition-colors">
-              首頁
-            </a>
-            <a href="#guide" className="hover:text-[var(--text-main)] transition-colors">
-              01 情境導覽
-            </a>
-            <a href="#brand-story" className="hover:text-[var(--text-main)] transition-colors">
-              02 雙鏡與七階
-            </a>
-            <a href="#modules" className="hover:text-[var(--text-main)] transition-colors">
-              03 十脈圖譜
-            </a>
-            <a href="#pricing" className="hover:text-[var(--text-main)] transition-colors">
-              04 方案
-            </a>
+            {(
+              [
+                { id: "top", label: "首頁" },
+                { id: "guide", label: "01 情境導覽" },
+                { id: "brand-story", label: "02 雙鏡與七階" },
+                { id: "modules", label: "03 十脈圖譜" },
+                { id: "pricing", label: "04 方案" },
+              ] as const
+            ).map((navItem) => {
+              const isActive = activeSection === navItem.id;
+              return (
+                <a
+                  key={navItem.id}
+                  href={`#${navItem.id}`}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`transition-colors ${
+                    isActive
+                      ? "tone-brand font-semibold"
+                      : "hover:text-[var(--text-main)]"
+                  }`}
+                >
+                  {navItem.label}
+                </a>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -371,7 +420,7 @@ export function LandingPageClient() {
                     />
                     <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--bg-page)]/86 backdrop-blur-md border border-[var(--border-subtle)] text-[10px] font-mono tracking-[0.12em] uppercase text-[var(--text-main)]">
                       <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)]" />
-                      <span>ASTROLABE · 真太陽時星曆</span>
+                      <span>真太陽時 · 天文星曆</span>
                     </div>
                   </div>
 
@@ -467,7 +516,7 @@ export function LandingPageClient() {
                         <span className="text-[10.5px] font-mono tracking-[0.18em] text-[var(--text-muted)]">
                           {sc.code} · {sc.eyebrow}
                         </span>
-                        <Icon className="w-4 h-4 tone-brand opacity-80" />
+                        <Icon className={`w-4 h-4 ${sc.toneClass} opacity-90`} />
                       </div>
                       <h3 className="text-lg font-bold tracking-tight text-[var(--text-main)] leading-snug">
                         {sc.title}
@@ -541,7 +590,7 @@ export function LandingPageClient() {
                   <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
                     02 · {BRAND_IDENTITY.brandEtymology.eyebrow}
                   </div>
-                  <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[var(--text-main)]">
+                  <h2 className="font-serif-editorial text-2xl sm:text-[34px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
                     {BRAND_IDENTITY.brandEtymology.title}
                   </h2>
                 </div>
@@ -721,6 +770,33 @@ export function LandingPageClient() {
               ))}
             </div>
 
+            {/* Progressive Disclosure Toggle: Full Aesthetic Charter, 5 Moats & 5 Living Moments */}
+            <div className="space-y-6">
+              <div className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="text-[10.5px] font-display-latin tracking-[0.2em] uppercase tone-gold font-bold">
+                    THE GENSHU CHARTER · 品牌深度憲章
+                  </div>
+                  <div className="font-serif-editorial text-base sm:text-lg font-bold text-[var(--text-main)]">
+                    五大結構護城河、五項美學承諾與生活瞬間
+                  </div>
+                  <p className="text-xs text-[var(--text-muted)]">
+                    想進一步了解我們的零幻覺實算底層、美學原則與日常使用情境，可展開完整憲章。
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowFullCharter((v) => !v)}
+                  aria-expanded={showFullCharter}
+                  className="btn-secondary btn-tactile px-4 py-2.5 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                >
+                  <span>{showFullCharter ? "收合深度憲章" : "展開完整憲章"}</span>
+                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${showFullCharter ? "rotate-180" : ""}`} />
+                </button>
+              </div>
+
+              {showFullCharter && (
+                <div className="space-y-16 pt-2">
             {/* 2B-2. Five Long-Term Brand Moats (Architectural Grid) */}
             <div className="space-y-6">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -878,6 +954,10 @@ export function LandingPageClient() {
               </div>
             </div>
 
+                </div>
+              )}
+            </div>
+
             {/* 3 Target Audience Cards */}
             <div className="space-y-5">
               <div className="text-[11px] font-mono tracking-[0.2em] uppercase text-[var(--text-muted)]">
@@ -942,14 +1022,19 @@ export function LandingPageClient() {
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10.5px] tracking-[0.16em] tone-gold font-bold">
-                      {item.brand}
+                    <span className="inline-flex items-center gap-2 font-display-latin text-[11px] tracking-[0.16em] font-bold text-[var(--text-main)]">
+                      <span
+                        className="w-2.5 h-2.5 rounded-sm shrink-0 border border-black/10"
+                        style={{ backgroundColor: item.swatchHex }}
+                        aria-hidden="true"
+                      />
+                      <span>{item.brand}</span>
                     </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full pill-jade font-semibold">
+                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${item.pillClass}`}>
                       {item.tag}
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-[var(--text-main)] group-hover:tone-brand transition-colors">
+                  <h3 className="font-serif-editorial text-base font-bold text-[var(--text-main)] group-hover:tone-brand transition-colors">
                     {item.title}
                   </h3>
                   <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -1153,7 +1238,7 @@ export function LandingPageClient() {
               <CelestialArchivalBackdrop motif="celestial" className="opacity-30" />
               <div className="relative z-10 space-y-5">
               <div className="text-[10.5px] font-mono tracking-[0.22em] uppercase tone-gold font-bold">
-                GENSHU · 玄樞 · HTTPS://WWW.GENSHU.APP
+                GENSHU · 玄樞 · www.genshu.app
               </div>
               <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
                 準備好讀懂你的天賦出廠手冊了嗎？
