@@ -243,9 +243,12 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
   const hdStructure = useMemo(() => analyzeHumanDesignStructure(hd), [hd]);
   const bridgingChannelIds = useMemo(
     () =>
-      hdStructure.bridgingGates.map((bg) => {
-        const [g1, g2] = bg.channelId.split("-").map(Number);
-        return canonicalChannelId(g1, g2);
+      hdStructure.bridgingGates.flatMap((bg) => {
+        const ids = [bg.channelId, ...(bg.extraChannels || []).map((c) => c.split(" ")[0])];
+        return ids.map((id) => {
+          const [g1, g2] = id.split("-").map(Number);
+          return canonicalChannelId(g1, g2);
+        });
       }),
     [hdStructure.bridgingGates]
   );
@@ -1398,6 +1401,16 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
             {/* Split-Definition Structure & Deterministic Bridging Gates Calculator (Clickable to highlight on 2D BodyGraph) */}
             {(() => {
               const hdStruct = hdStructure;
+              const splitBadge =
+                hdStruct.splitMode === "simple_bridge"
+                  ? `檢出 ${hdStruct.bridgingGates.length} 個直連橋接閘門・點擊高亮`
+                  : hdStruct.splitMode === "direct_channel_bridge"
+                  ? "相鄰雙閘門通道橋接"
+                  : hdStruct.splitMode === "wide_split"
+                  ? "遠距跨中心橋接（Wide Split）"
+                  : hdStruct.splitMode === "single"
+                  ? "自給自足單一迴路"
+                  : "反映者環境能量鏡像";
               return (
                 <div className="pt-2 space-y-2.5 border-t border-[var(--border-subtle)] text-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1406,19 +1419,25 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                       定義結構精算：{hdStruct.definition}
                       {hdStruct.islandCount >= 2 ? `（${hdStruct.islandCount} 座能量島嶼）` : ""}
                     </div>
-                    <span className="tag-metric">
-                      {hdStruct.bridgingGates.length > 0
-                        ? `檢出 ${hdStruct.bridgingGates.length} 個橋接閘門・點擊高亮`
-                        : hdStruct.definition === "單一定義"
-                        ? "自給自足單一迴路"
-                        : "環境能量鏡像"}
-                    </span>
+                    <span className="tag-metric">{splitBadge}</span>
                   </div>
                   <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
                     {hdStruct.definitionPlainGuide}
                   </p>
+                  {hdStruct.islands.length >= 2 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {hdStruct.islands.map((isl, idx) => (
+                        <span
+                          key={`island-${isl.id}`}
+                          className="tag-slip pill-neutral text-[10.5px]"
+                        >
+                          能量島 {idx + 1}：{isl.label}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                   {hdStruct.bridgingGates.length > 0 && (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {hdStruct.bridgingGates.map((bg) => {
                         const [g1, g2] = bg.channelId.split("-").map(Number);
                         const canon = canonicalChannelId(g1, g2);
@@ -1431,7 +1450,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                               setFocusedChannelId(isFocus ? null : canon);
                               setSelectedGate(bg.gate);
                             }}
-                            className={`editorial-callout callout-indigo text-left space-y-1 cursor-pointer transition-all active:scale-[0.99] ${
+                            className={`editorial-callout callout-indigo text-left space-y-1.5 cursor-pointer transition-all active:scale-[0.99] ${
                               isFocus ? "ring-2 ring-[var(--accent-cyan)]/55 " : "hover:border-[var(--border-strong)]"
                             }`}
                           >
@@ -1443,12 +1462,51 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                                 接通 {bg.channelId} {bg.channelName}
                               </span>
                             </div>
-                            <p className="text-[11px] leading-relaxed text-[var(--text-main)]/92">
+                            <div className="text-[10.5px] text-[var(--text-muted)] leading-snug">
+                              已有 {bg.hangingGate} 號（{bg.hangingIching}）→ 補上 {bg.gate} 號「{bg.theme}」・{bg.circuit}
+                            </div>
+                            <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/92">
                               {bg.whyAttracted}
                             </p>
+                            <div className="pt-1 border-t border-[var(--border-subtle)]/70 space-y-1 text-[10.5px] leading-relaxed">
+                              <p className="text-[var(--text-secondary)]">
+                                <span className="font-semibold tone-cinnabar">非自己提醒：</span>
+                                {bg.notSelfTrap}
+                              </p>
+                              <p className="text-[var(--text-muted)]">
+                                <span className="font-semibold tone-gold">典籍理法：</span>
+                                {bg.classicalNote}
+                              </p>
+                            </div>
                           </button>
                         );
                       })}
+                    </div>
+                  )}
+                  {hdStruct.bridgingGates.length === 0 && hdStruct.wideSplitRelays.length > 0 && (
+                    <div className="grid grid-cols-1 gap-2">
+                      {hdStruct.wideSplitRelays.map((relay, idx) => (
+                        <div
+                          key={`wide-relay-${idx}`}
+                          className="editorial-callout callout-gold text-left space-y-1.5"
+                        >
+                          <div className="flex items-center justify-between gap-1.5 flex-wrap">
+                            <span className="font-bold tone-gold">{relay.title}</span>
+                            {relay.channels.length > 0 && (
+                              <span className="tag-slip pill-neutral font-mono text-[10px]">
+                                {relay.channels.slice(0, 2).join(" / ")}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-[11.5px] leading-relaxed text-[var(--text-main)]/92">
+                            {relay.plainGuide}
+                          </p>
+                          <p className="text-[10.5px] leading-relaxed text-[var(--text-muted)]">
+                            <span className="font-semibold tone-gold">典籍理法：</span>
+                            {relay.classicalNote}
+                          </p>
+                        </div>
+                      ))}
                     </div>
                   )}
                 </div>

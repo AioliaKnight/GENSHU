@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.32] - 2026-12-17
+### Fixed & Improved (Human Design Bridging Gates Graph Solver, Anti-Template Narratives & Classical Provenance)
+- **修復人類圖橋接閘門三大演算法與顯示盲點（`humanDesignBridgingDB.ts`, `HumanDesignPanel.tsx`）**：
+  - 修正整合迴路樞紐閘門（10/20/34/57 號）在同時橋接多條通道時因 `seenGate` 去重而靜默漏算次要通道的問題，改為合併保留 `extraChannels` 並於 2D 人體圖同步高亮。
+  - 補齊「相鄰空通道（雙閘門直連）」與「遠距分定義（Wide Split）」的 BFS 最短路徑中轉推導（`wideSplitRelays`），標示實際負責串聯的未定義中轉中心與指向該中心的懸掛閘門。
+  - 修復遠距二分人在 UI 標籤被誤判為「環境能量鏡像（反映者）」的顯示錯誤，並新增各能量島嶼分布標籤。
+- **徹底消除橋接閘門說明高度重複（`humanDesignBridgingDB.ts`, `HumanDesignPanel.tsx`）**：結合 64 閘門資料庫（`HD_GATES_DB`）、64 基因天命陰影／天賦光譜（`GENE_KEYS_64_DB`）、5 大迴路橋接機制（`CIRCUIT_BRIDGE_MECHANICS`）與 17 組能量中心對流語料（`CENTER_PAIR_FLOW_DB`），以 5 種輪轉白話句型 × 4 種「非自己提醒」句型為每張卡片量身生成解讀，並附上《Rave I'Ching》卦象對位與《人類圖全書》分定義理法出處（知識庫擴充至 2,288.7 KB / 34,623 行）。
+
 ## [v11.31] - 2026-12-17
 ### Added & Improved (Classical Provenance & Rationale Layer across Compatibility & Four-Act Overview)
 - **雙人合盤新增古典理法與典籍緣故典藏庫（`compatibilityNarrativeDB.ts`, `compatibilityEngine.ts`）**：新增 `COMPAT_GAN_CLASSICS_DB`（8 組天干五合／生克同氣理則）、`COMPAT_BRANCH_CLASSICS_DB`（5 組夫妻宮六合／三合／六沖／伏吟理則）與紫微飛星四化／西洋比較盤原典依據，逐一標註《三命通會》《淵海子平》《滴天髓》《紫微斗數全書》《托勒密四書 Tetrabiblos》出處與白話意義，並於合盤總評新增「專業理法與典籍緣故」專卡。
