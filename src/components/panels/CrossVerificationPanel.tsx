@@ -1727,7 +1727,7 @@ export function CrossVerificationPanel({
                           aria-expanded={isOpen}
                         >
                           <div className="flex items-start gap-3 min-w-0">
-                            <span className="w-7 h-7 rounded-lg pill-gold font-serif-editorial font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                            <span className="w-7 h-7 rounded-lg pill-gold font-serif-editorial font-bold text-xs leading-none tracking-normal flex items-center justify-center shrink-0 mt-0.5">
                               {topic.numeral}
                             </span>
                             <div className="space-y-0.5 min-w-0">

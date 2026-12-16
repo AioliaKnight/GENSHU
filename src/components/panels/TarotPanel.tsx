@@ -948,10 +948,10 @@ export function TarotPanel({
                   {result.honestVerdict && (
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-serif-editorial font-bold text-sm tone-cinnabar flex items-center gap-1.5">
-                          <Sparkles className="w-4 h-4" />
+                        <h3 className="font-serif-editorial text-sm sm:text-base font-bold text-[var(--text-main)] flex items-center gap-2">
+                          <span className="seal-stamp seal-stamp-hanko">直斷</span>
                           塔羅客觀總斷・好壞明講
-                        </span>
+                        </h3>
                         <span className="tag-verdict pill-gold">
                           {result.honestVerdict.stanceLabel}
                         </span>

@@ -437,7 +437,7 @@ export function BaziPanel({
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="w-7 h-7 rounded-md seal-stamp inline-flex items-center justify-center font-serif-editorial text-xs font-bold shrink-0">
+                  <span className="seal-stamp seal-stamp-hanko">
                     姓名
                   </span>
                   <div>

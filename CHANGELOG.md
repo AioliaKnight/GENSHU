@@ -2,6 +2,13 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.50] - 2026-12-17
+
+### Fixed & Polished — Song-Edition Seal System & Editorial Badge Consistency
+- **Song-Edition Hanko Seal System (`globals.css`)**: Added `white-space: nowrap`, `line-height: 1.15`, and `tabular-nums` to `.seal-stamp`; introduced `.seal-stamp-hanko` (oblong 2-character cinnabar seal with optically compensated `padding-inline-start` so tracked glyphs sit mathematically dead-center) and `.seal-stamp-glyph` (zero-tracking optical centering for single-character square seals). Added `line-height: 1; letter-spacing: 0; user-select: none` to `.monogram-seal-male` / `.monogram-seal-female`.
+- **Fixed CJK Overflow in 2-Character Square Seals (`MasterOverviewPanel.tsx`, `SchoolConflictArbitrationChamber.tsx`, `BaziPanel.tsx`)**: Migrated `直斷`, `仲裁`, and `姓名` from cramped fixed `w-6 h-6` / `w-7 h-7` squares (which caused vertical wrapping and border bleed) to `.seal-stamp-hanko`.
+- **Cross-Panel Brand Consistency (`TarotPanel.tsx`, `ProgressiveDrawer.tsx`, `CrossVerificationPanel.tsx`, `ZiWeiPalaceCells.tsx`, `BirthProfileFormSteps.tsx`)**: Unified `塔羅客觀總斷・好壞明講` with the `直斷` Song-edition seal header; upgraded `ProgressiveDrawer` Chinese badges from `font-mono` to `font-serif-editorial` with `whitespace-nowrap shrink-0`; optically centered single-character numeral/palace seals (`壹`–`陸`, `身`) and hardened step-number badges (`01`–`04`) with `shrink-0 leading-none`.
+
 ## [v11.49] - 2026-12-17
 ### Fixed & Improved (Desktop Web UX: Auth State Sync, Encyclopedia Scroll Fix & PWA-Scoped Navigation)
 - **修復首頁登入狀態不同步（`LandingPageClient.tsx`）**：首頁掛載時即時查詢 `/api/auth/session`；已登入 Google 帳號後，右上角不再顯示「登入」按鈕，改顯示使用者頭像、名稱與雲端同步綠點（點擊可管理帳號與雲端備份），頁尾同步切換為「帳號與雲端同步」。

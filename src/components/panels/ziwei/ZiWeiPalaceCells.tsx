@@ -286,7 +286,7 @@ export function ZiWeiGridCell({
               <span className="hidden sm:inline">{normalizePalaceKey(p.name)}</span>
             </span>
             {p.isBodyPalace && (
-              <span className="text-[9.5px] sm:text-[10px] px-1 py-[0.5px] rounded seal-stamp font-bold shrink-0">
+              <span className="text-[9.5px] sm:text-[10px] px-1 py-[1px] rounded seal-stamp seal-stamp-glyph font-bold shrink-0">
                 身
               </span>
             )}
@@ -367,7 +367,7 @@ export function ZiWeiMobilePalaceCard({
           <span className="font-serif-editorial text-sm font-bold flex items-center gap-1 flex-wrap">
             {normalizePalaceKey(p.name)}
             {p.isBodyPalace && (
-              <span className="text-[10px] px-1 rounded seal-stamp font-bold">身</span>
+              <span className="text-[10px] px-1 py-[1px] rounded seal-stamp seal-stamp-glyph font-bold shrink-0">身</span>
             )}
             {p.isOriginalPalace && (
               <span className="text-[10px] px-1 rounded pill-gold font-bold">來因</span>

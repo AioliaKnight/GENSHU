@@ -690,7 +690,7 @@ export function MasterOverviewPanel({
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-serif-editorial text-sm sm:text-base font-bold flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-md seal-stamp inline-flex items-center justify-center text-[11px] font-bold">直斷</span>
+                    <span className="seal-stamp seal-stamp-hanko">直斷</span>
                     十脈客觀總斷・好壞明講
                   </h3>
                   <span className="tag-verdict pill-gold">{syn.honestVerdict.stanceLabel}</span>
@@ -1438,7 +1438,7 @@ export function MasterOverviewPanel({
                     <div className="space-y-2.5">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <span className="w-8 h-8 rounded-lg seal-stamp flex items-center justify-center font-serif-editorial text-sm font-bold shrink-0">
+                          <span className="w-8 h-8 rounded-lg seal-stamp seal-stamp-glyph flex items-center justify-center font-serif-editorial text-sm font-bold shrink-0">
                             {ch.numeral}
                           </span>
                           <div className="min-w-0">

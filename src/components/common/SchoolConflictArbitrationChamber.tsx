@@ -39,7 +39,7 @@ export function SchoolConflictArbitrationChamber({
       <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]">
         <div className="space-y-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="w-7 h-7 rounded-lg seal-stamp inline-flex items-center justify-center font-serif-editorial text-xs font-bold shrink-0">
+            <span className="seal-stamp seal-stamp-hanko">
               仲裁
             </span>
             <h3 className="font-serif-editorial text-base sm:text-lg font-bold tracking-[0.03em]">

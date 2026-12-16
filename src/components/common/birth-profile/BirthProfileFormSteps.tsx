@@ -111,7 +111,7 @@ export function BirthProfileFormSteps({
       <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 space-y-3">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2">
-            <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold flex items-center justify-center">
+            <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold leading-none flex items-center justify-center shrink-0">
               01
             </span>
             <h4 className="text-xs sm:text-[13px] font-bold flex items-center gap-1.5">
@@ -224,7 +224,7 @@ export function BirthProfileFormSteps({
       <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold flex items-center justify-center">
+            <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold leading-none flex items-center justify-center shrink-0">
               02
             </span>
             <h4 className="text-xs sm:text-[13px] font-bold flex items-center gap-1.5">
@@ -459,7 +459,7 @@ export function BirthProfileFormSteps({
       <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold flex items-center justify-center">
+            <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold leading-none flex items-center justify-center shrink-0">
               03
             </span>
             <h4 className="text-xs sm:text-[13px] font-bold flex items-center gap-1.5">
@@ -715,7 +715,7 @@ export function BirthProfileFormSteps({
       {/* Step 04: Target Annual Luck Focus */}
       <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold flex items-center justify-center">
+          <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold leading-none flex items-center justify-center shrink-0">
             04
           </span>
           <div>
