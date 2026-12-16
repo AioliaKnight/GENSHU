@@ -1,4 +1,9 @@
-import { getStemDomainPlaybook } from "../data/personalPlaybookDB";
+import {
+  composePersonalTopActions,
+  composeWealthSummaryNarrative,
+  formatPersonalTopicVerdict,
+  getStemDomainPlaybook,
+} from "../data/personalPlaybookDB";
 import { composePersonalTopicDeepDossier } from "../data/studioDeepNarrativeDB";
 import { Solar } from "lunar-typescript";
 import { SIXTY_JIAZI_DB } from "../data/baziSixtyJiazi";
@@ -308,6 +313,7 @@ export function buildPersonalDeepProfile(params: {
 
   const dmEd = getDayMasterEditorial(dm.gan);
   const stemPb = getStemDomainPlaybook(dm.gan);
+  const profileSeedKey = `${userName}|${dayPillar.ganZhi}|${mingMainStar}|${natalChart.sunSign}|${targetYear}`;
   const dmVern = getDayMasterVernacular(dm.gan);
   const watchVern = getElementWellnessVernacular(watchEl);
   const patEd = getPatternEditorial(dm.patternName);
@@ -364,8 +370,8 @@ export function buildPersonalDeepProfile(params: {
   const topics: PersonalTopicReading[] = [
     {
       key: "personality",
-      title: "本命性格與潛意識操作手冊",
-      subtitle: "外在氣場 × 內在情緒開關 × 性格亮點與硬傷直斷",
+      title: "性格底色與內在情緒指南",
+      subtitle: "外在給人的感覺 × 內在情緒開關 × 優勢與盲點提醒",
       score: clampScore(
         58 +
           (dm.strengthScore >= 38 && dm.strengthScore <= 66 ? 7 : -6) +
@@ -381,7 +387,11 @@ export function buildPersonalDeepProfile(params: {
       summary: `${dmVern.buildPersonalitySummary(userName, natalChart.ascendantSign, mingMainStar, dmEd.archetype)} ${dmVern.everydayPortrait}`,
       pros: `${dmEd.gift} ${zwMingSW.strength} 搭配人類圖 ${humanDesign.channels.length} 條貫通通道，獨立成事與抗壓底盤相當鮮明。`,
       cons: `${dmEd.shadow} 且月亮落【${natalChart.moonSign}】：${moonEd.moonTruth} ${zwMingSW.watchout}`,
-      verdict: `直斷（${dm.gan}${dm.element}×${mingMainStar}）：${dmEd.bottomLine} 配合月亮${natalChart.moonSign}與【${hdAuthShort}】校準，把情緒反應與事實判斷拆開，實力會立刻翻倍。`,
+      verdict: formatPersonalTopicVerdict({
+        seedKey: `${profileSeedKey}|personality`,
+        topicKey: "personality",
+        body: `${dmEd.bottomLine} 搭配月亮${natalChart.moonSign}與【${hdAuthShort}】校準，把情緒反應與事實判斷拆開，實力會立刻翻倍。`,
+      }),
       deepParagraphs: [
         `八字底盤上，【${dayPillar.ganZhi}】日柱於《三命通會》評為「${jiazi?.archetype || "本命根基"}」：${(jiazi?.classicalNote || "重誠信與自身原則").replace(/。+$/, "")}。結合【${dm.gan}${dm.element}】本元特質，${dmEd.gift} 配合紫微命宮【${mingMainStar}】（${mingStarInfo?.huaQi || "核心主星"}），${(mingStarInfo?.mingTrait || "對個人定位具明確要求").replace(/。+$/, "")}。`,
         `但中立來看，這套配置的反面代價同樣鮮明：${dmEd.shadow} 西洋星盤【水星${mercury?.sign || natalChart.sunSign}（第${mercury?.house || 1}宮）】雖給你敏捷思辨，【土星${saturn?.sign || "水瓶座"}（第${saturn?.house || 10}宮）】卻會反覆用現實挫折逼你戒掉僥倖心理。`,
@@ -402,8 +412,8 @@ export function buildPersonalDeepProfile(params: {
     },
     {
       key: "career",
-      title: "事業賽道・談薪升遷與變現藍圖",
-      subtitle: "高溢價賺錢模式・體系 vs 創業・成敗關鍵直斷",
+      title: "職涯方向・談薪升遷與發展節奏",
+      subtitle: "最適合你的工作模式 × 順風月份 × 避開職場內耗",
       score: clampScore(
         56 +
           (bazi.patternAudit?.grade === "清純成格" ? 11 : bazi.patternAudit?.grade === "成格帶救" ? 3 : -9) +
@@ -441,8 +451,8 @@ export function buildPersonalDeepProfile(params: {
     },
     {
       key: "wealth",
-      title: "財富結構・現金流配置與投資風控",
-      subtitle: "三財宮（財帛／兄弟／田宅）× 八字承財力直斷",
+      title: "財富體質・存錢節奏與風險提醒",
+      subtitle: "主動進帳力 × 守財底盤 × 避開漏財破口",
       score: clampScore(
         55 +
           (bazi.pillars.some((p) => p.tenGod.includes("財")) ? 7 : -3) +
@@ -457,10 +467,21 @@ export function buildPersonalDeepProfile(params: {
         92
       ),
       archetypeBadge: `財帛${wealthStars} × 田宅${propertyStars}`,
-      summary: `直言不諱：賺得到錢和留得住錢是兩回事。你的財帛宮【${wealthStars}】決定流量上限，兄弟宮管手邊週轉，田宅宮【${propertyStars}】才是最後淨資產——【${dm.gan}${dm.element}】的真實金錢課題就是「${dmEd.moneyTruth}」`,
+      summary: composeWealthSummaryNarrative({
+        seedKey: `${profileSeedKey}|wealth`,
+        dmGan: dm.gan,
+        dmElement: dm.element,
+        wealthStars,
+        propertyStars,
+        moneyTruth: dmEd.moneyTruth,
+      }),
       pros: `${dm.strengthScore >= 52 ? "八字身強能承財，具備吃下較大商業波段與高單價專案的底氣；" : "八字擅長借勢平台與系統分潤，走長期複利最穩；"}${zwWealth?.strength || `田宅宮【${propertyStars}】提供長期資產沉澱潛力。`}`,
       cons: `${zwWealth?.watchout || (ziwei.huaJiAlerts.length > 0 ? `紫微四化已亮警示：${ziwei.huaJiAlerts[0].description}` : `最易漏財的破口在於「${dmEd.moneyTruth}」`)} 若在忌神月（${lowMonths.map((m) => m.monthLabel).join("／")}）情緒加倉或替人扛風險，一年獲利很容易回吐。`,
-      verdict: `直斷（${dm.gan}${dm.element}×財帛${wealthStars}）：${stemPb.wealth.verdictLead}；${zwWealth?.action || "嚴守主業高毛利現金流＋自動分帳底倉，絕不聽明牌單押高槓桿。"}`,
+      verdict: formatPersonalTopicVerdict({
+        seedKey: `${profileSeedKey}|wealth`,
+        topicKey: "wealth",
+        body: `${stemPb.wealth.verdictLead}；${zwWealth?.action || "穩住主業現金流加上自動分帳存底倉，不聽明牌單押高風險項目。"}`,
+      }),
       deepParagraphs: [
         `八字層面，你屬【${dm.strengthLabel}】結構：${dm.strengthScore >= 52 ? "身強能任財，具備主動開拓與把握波段紅利的承載力，最適合『高毛利主業現金流＋順勢波段配置』雙引擎；但順風年極易因過度自信放大倉位" : "身偏弱須借力成勢，最忌單打獨鬥高槓桿硬扛；一旦負債或週轉太緊，壓力會立刻拖垮判斷力，改採『團隊分潤＋自動化定投＋硬資產底倉』勝率高出許多"}。`,
         `紫微三財宮實算：財帛宮【${wealthStars}】—${zwWealth?.summary || "重專業穩定進帳。"} 田宅宮【${propertyStars}】—${zwAssets?.strength || "重視長期資產守庫。"}（兄弟宮【${brotherPalace.majorStars.map((s) => s.name).join("・") || "借星"}】同步把關流動週轉資金。）`,
@@ -481,8 +502,8 @@ export function buildPersonalDeepProfile(params: {
     },
     {
       key: "love",
-      title: "親密關係・伴侶畫像與長期相處協議",
-      subtitle: "情感核心需求 × 相處盲點真相 × 互補對象篩選",
+      title: "親密關係・伴侶特質與相處默契",
+      subtitle: "情感核心需求 × 容易踩雷的盲點 × 最合拍的相處方式",
       score: clampScore(
         60 +
           (spouseHasLuKe ? 9 : 0) -
@@ -499,7 +520,11 @@ export function buildPersonalDeepProfile(params: {
       summary: dmVern.buildLoveSummary(spouseStars, primaryXi),
       pros: `日支坐【${dayBranchTg}】配紫微夫妻宮【${spouseStars}】：${zwLove?.strength || "認定關係後重視承諾與實際共同經營。"}`,
       cons: `${dmEd.loveTruth} ${zwLove?.watchout || ""} 且金星落【${venus?.sign || natalChart.sunSign}】：${venusEd.venusTruth}`,
-      verdict: `直斷（${dm.gan}${dm.element}×金星${venus?.sign || natalChart.sunSign}）：${stemPb.love.verdictLead}；${zwLove?.action || "寧可慢熱篩選也別為寂寞將就。"}`,
+      verdict: formatPersonalTopicVerdict({
+        seedKey: `${profileSeedKey}|love`,
+        topicKey: "love",
+        body: `${stemPb.love.verdictLead}；${zwLove?.action || "寧可慢慢觀察也別為了寂寞將就。"}`,
+      }),
       deepParagraphs: [
         `八字夫妻宮落在日支【${dayPillar.zhi}】（藏干主氣【${dayBranchTg}】），配紫微夫妻宮【${spouseStars}】：${zwLove?.summary || dmEd.loveTruth}`,
         `星盤顯示你的心動與愛意表達由【金星${venus?.sign || "處女座"}】引導，而真正決定關係會不會崩盤的是【月亮${natalChart.moonSign}】：${moonEd.moonTruth}`,
@@ -520,8 +545,8 @@ export function buildPersonalDeepProfile(params: {
     },
     {
       key: "health",
-      title: "健康精力・五臟調候與抗壓修復節律",
-      subtitle: "《黃帝內經》五行強弱 × 紫微疾厄宮 × 精力過載停機線",
+      title: "健康精力・體質保養與抗壓修復",
+      subtitle: "五行體質強弱 × 容易過勞的部位 × 日常回血建議",
       score: clampScore(
         71 -
           Math.round((ziwei.targetYearInfo.pressureScore - 46) * 0.5) -
@@ -536,7 +561,11 @@ export function buildPersonalDeepProfile(params: {
       summary: watchVern.buildSummary(watchTcm.organ, weakestEl, weakTcm.organ),
       pros: `${zwHealthSW.strength} 搭配原局喜用【${primaryXi}】調候節律，只要穩住睡眠與規律活動，復原速度相當有感。`,
       cons: `原局【${strongestEl}（${bazi.elements[strongestEl]?.pct ?? 20}%）】偏亢而【${weakestEl}（${bazi.elements[weakestEl]?.pct ?? 10}%）】偏弱，且 ${targetYear} 年壓力達 ${ziwei.targetYearInfo.pressureScore}/100（易出現「${watchTcm.symptom}」）。${zwHealthSW.watchout}`,
-      verdict: `直斷：顧好【${watchTcm.organ}】與【${healthMainStar}】對應系統就是守住現金流本金——別把疲勞訊號當成可硬撐的小事。`,
+      verdict: formatPersonalTopicVerdict({
+        seedKey: `${profileSeedKey}|health`,
+        topicKey: "health",
+        body: `顧好【${watchTcm.organ}】與【${healthMainStar}】對應狀態就是守住全年本錢——別把身體的疲勞訊號當成能硬撐的小事。`,
+      }),
       deepParagraphs: [
         `八字五行能量分佈顯示，你原局以【${strongestEl}（${bazi.elements[strongestEl]?.pct ?? 20}%）】最旺、而【${weakestEl}（${bazi.elements[weakestEl]?.pct ?? 10}%）】最薄弱；依《黃帝內經》「過亢傷其所克、不足則本臟虛」法則，壓力高峰時特別容易出現「${watchTcm.symptom}」。`,
         `紫微疾厄宮坐【${healthStars}】（${targetYear} 壓力 ${ziwei.targetYearInfo.pressureScore}/100）：${healthPureStarTxt || "留意長期緊繃引發的身心訊號。"} 搭配${marsStressNote}`,
@@ -557,8 +586,8 @@ export function buildPersonalDeepProfile(params: {
     },
     {
       key: "social",
-      title: "貴人磁場・職場人際與合夥篩選指南",
-      subtitle: "貴人方位特徵 × 小人辨識雷達 × 高價值人脈槓桿",
+      title: "貴人與人際・合夥篩選與互動界線",
+      subtitle: "最能幫你的貴人特質 × 避開消耗型人脈 × 合作建議",
       score: clampScore(
         56 +
           (friendsHasLuKe ? 9 : 0) -
@@ -577,7 +606,11 @@ export function buildPersonalDeepProfile(params: {
       summary: dmVern.buildSocialSummary(travelStars, friendsStars, primaryXi),
       pros: `${zwMigration?.strength || `遷移宮【${travelStars}】出外專業識別度高。`} ${zwFriendsSW.strength} 結合喜用【${primaryXi}／${secondaryXi}】磁場與木星第 ${jupiter?.house || 10} 宮，容易在專業圈層靠實力引來高質量引薦。`,
       cons: `${zwMigration?.watchout || ""} ${zwFriendsSW.watchout}`,
-      verdict: `直斷（${dm.gan}${dm.element}×遷移${travelStars}）：${stemPb.social.verdictLead}；${zwMigration?.action || "把社交時間濃縮給信用透明、資源互補的核心戰友。"}`,
+      verdict: formatPersonalTopicVerdict({
+        seedKey: `${profileSeedKey}|social`,
+        topicKey: "social",
+        body: `${stemPb.social.verdictLead}；${zwMigration?.action || "把社交時間留給信用透明、彼此成就的核心夥伴。"}`,
+      }),
       deepParagraphs: [
         `紫微遷移宮坐【${travelStars}】：${zwMigration?.summary || "出外發展重實力與信用。"} 搭配僕役宮【${friendsStars}】：${zwFriendsSW.strength}`,
         `八字結構上，凡是命局或行業屬性帶【${primaryXi}】與【${secondaryXi}】特質的人（務實互補、資源型或專業型領袖），最容易成為你關鍵時刻推你一把的實戰貴人；反之，過度浮誇、愛催促決策、界線模糊的人往往對應忌神【${primaryJi}】消耗磁場。`,
@@ -639,17 +672,16 @@ export function buildPersonalDeepProfile(params: {
     };
   });
 
-  const practicalTopDo = [
-    `把今年最關鍵的提案、轉職或上線集中排在【${topMonths.map((m) => m.monthLabel).join("、")}】，全力深挖【${ELEMENT_INDUSTRY[primaryXi].split("、").slice(0, 2).join("／")}】高溢價主線。`,
-    `建立「先存 20% 底倉＋6 個月緊急預備金」自動分帳，重要決策嚴格執行【${hdAuthShort}】檢核。`,
-    `針對【${watchTcm.organ}】落實每週修復節律（${watchTcm.habit.slice(0, 28)}），並深耕 5 位核心高頻戰友。`,
-  ];
-
-  const practicalTopDont = [
-    `嚴禁在守成控險月【${lowMonths.map((m) => m.monthLabel).join("、")}】融資加槓桿、口頭合夥出資或情緒化裸辭。`,
-    `拒絕被外界催促拍板——只要出現「${humanDesign.notSelf}」警訊，強制延後 48 小時再回覆。`,
-    `停止用熬夜與無效應酬換取偽安全感，絕不同時開超過兩條分散精力的戰線。`,
-  ];
+  const { topDo: practicalTopDo, topDont: practicalTopDont } = composePersonalTopActions({
+    seedKey: profileSeedKey,
+    topMonthsText: topMonths.map((m) => m.monthLabel).join("、"),
+    lowMonthsText: lowMonths.map((m) => m.monthLabel).join("、"),
+    industryPair: ELEMENT_INDUSTRY[primaryXi].split("、").slice(0, 2).join("／"),
+    hdAuthShort,
+    notSelf: humanDesign.notSelf,
+    watchOrgan: watchTcm.organ,
+    watchHabit: watchTcm.habit.slice(0, 28),
+  });
 
   return {
     personaTagline: `${dayPillar.ganZhi}日柱・${dm.patternName} × ${ziwei.patternBadges[0]} × ${humanDesign.type} ${humanDesign.profile}`,

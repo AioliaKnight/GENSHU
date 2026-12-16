@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.30] - 2026-12-17
+### Improved (Site-Wide Nav Copy, Personal 6-Domain Anti-Template Narrative & Cross-Dimension Plain Actions)
+- **全站 6 層導覽與 20 項功能描述白話重塑（`MobileBottomNav.tsx`）**：全面重寫桌機側邊欄、手機抽屜與首頁 20 卷圖譜共用的導覽分組標題、副標與 20 項功能說明，移除「6D 向量與貝氏活盤校準」、「四參合定用」、「Liber 777 原典」、「京房納甲實戰占」等門檻術語，改為一眼就能看懂的生活語言。
+- **人生六大專題去套版與資料庫擴充（`personalPlaybookDB.ts`, `personalProfileEngine.ts`）**：新增 5 組財富體質開場變體（`composeWealthSummaryNarrative`）、自然化結論引導（`formatPersonalTopicVerdict`，移除全頁重複 6 次的「直斷（...）：」前綴）、3 套年度「該做／避雷」行動組合（`composePersonalTopActions`），並同步溫潤化六大專題標題與副標。
+- **東西方交叉對照白話建議升級（`composeCrossDimPlainAction`）**：拿掉生硬的「東方外局偏旺（東X＞西Y）」制式標籤，改為具生活語氣的多變體東西狀態描述與具體行動提醒，並通過離線知識庫稽核（2,256.8 KB / 33,907 行）與 TypeScript 驗證。
+
 ## [v11.29] - 2026-12-17
 ### Added & Improved (Narrative Diversity Overhaul, Anti-Template Engine v2 & Narrative DB Expansion)
 - **大幅擴充敘事聲線與生活場景典藏庫（`narrativeVoiceAndMetaphorDB.ts`，+25 KB）**：五大五行聲線全面擴容至 **120 條階段破題**（原 60 條）、**25 組專屬年度長信標題**、**20 段具畫面感的日常生活切片**、**40 條五行客製白話心境寫照**、**30 條結構銜接句／張力橋接句／收束金句**，並將單一隱喻升級為多變體隱喻池（`metaphorVariants`）。

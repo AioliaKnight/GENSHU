@@ -7,6 +7,7 @@
  */
 
 import type { ElementName } from "@/lib/types";
+import { fnv1a32 } from "@/lib/utils/mathCore";
 
 export interface StemDomainPlaybook {
   stem: string;
@@ -368,9 +369,114 @@ export function getStemDomainPlaybook(stem: string): StemDomainPlaybook {
   return STEM_DOMAIN_PLAYBOOK_DB[stem] || STEM_DOMAIN_PLAYBOOK_DB["甲"];
 }
 
+function pickByKey<T>(items: T[], key: string, offset = 0): T {
+  const idx = (fnv1a32(key) + offset) % items.length;
+  return items[idx];
+}
+
+/**
+ * Multi-variant wealth summary narratives — eliminates the single hardcoded opening
+ * so different charts receive distinct, grounded, everyday financial prose.
+ */
+export function composeWealthSummaryNarrative(params: {
+  seedKey: string;
+  dmGan: string;
+  dmElement: string;
+  wealthStars: string;
+  propertyStars: string;
+  moneyTruth: string;
+}): string {
+  const { seedKey, dmGan, dmElement, wealthStars, propertyStars, moneyTruth } = params;
+  const variants = [
+    `賺得到錢和留得住錢，往往是兩門不同的功課。你的財帛宮【${wealthStars}】決定主動進帳的空間，田宅宮【${propertyStars}】才是真正能留下來的淨資產——對【${dmGan}${dmElement}】而言，最核心的金錢課題正是「${moneyTruth}」。`,
+    `看財運不能只看帳面收入，更要看最後留得下多少。財帛宮【${wealthStars}】替你打開現金流入口，田宅宮【${propertyStars}】負責把成果存成資產底氣；掌握【${dmGan}${dmElement}】的關鍵提醒：「${moneyTruth}」，財庫就會越養越厚。`,
+    `你的金錢結構由財帛宮【${wealthStars}】主掌進帳節奏、兄弟宮把關手邊週轉、田宅宮【${propertyStars}】守住長期淨值。回到【${dmGan}${dmElement}】的日常消費與理財習慣，最值得記在心上的一句話是：「${moneyTruth}」。`,
+    `對【${dmGan}${dmElement}】來說，理財真正的分水嶺藏在「${moneyTruth}」。財帛宮【${wealthStars}】顯示你的賺錢風格，田宅宮【${propertyStars}】則是你的存錢保險箱——把進帳與儲蓄分開管理，資產累積會明顯提速。`,
+    `如果把財務當成一條河流，財帛宮【${wealthStars}】決定水量大小，田宅宮【${propertyStars}】決定水庫蓄水力。對【${dmGan}${dmElement}】而言，只要先守住「${moneyTruth}」這個關鍵點，就不用再為錢來得快、去得也快而焦慮。`,
+  ];
+  return pickByKey(variants, seedKey, 0);
+}
+
+/**
+ * Varied, natural topic verdict framing — replaces repetitive "直斷（...）：" prefix
+ * across all 6 personal topics on the same page.
+ */
+export function formatPersonalTopicVerdict(params: {
+  seedKey: string;
+  topicKey: "personality" | "wealth" | "love" | "health" | "social";
+  body: string;
+}): string {
+  const { seedKey, topicKey, body } = params;
+  const leadMap: Record<typeof topicKey, string[]> = {
+    personality: ["給你的核心提醒：", "認識自己最關鍵的一句話：", "掌握這一點，做事會順很多："],
+    wealth: ["理財最重要的原則：", "守住財庫的關鍵：", "最務實的金錢策略："],
+    love: ["感情裡最值得記住的事：", "關係長久的關鍵密碼：", "相處上最實在的建議："],
+    health: ["今年最該守住的健康底線：", "照顧身體的優先順序：", "幫自己留住元氣的關鍵："],
+    social: ["經營人脈最聰明的做法：", "挑對貴人的核心準則：", "職場與合作最該記住的一點："],
+  };
+  const lead = pickByKey(leadMap[topicKey], seedKey, 1);
+  return `${lead}${body}`;
+}
+
+/**
+ * Multi-variant Top Do / Top Don't action playbooks for PersonalDossier
+ */
+export function composePersonalTopActions(params: {
+  seedKey: string;
+  topMonthsText: string;
+  lowMonthsText: string;
+  industryPair: string;
+  hdAuthShort: string;
+  notSelf: string;
+  watchOrgan: string;
+  watchHabit: string;
+}): { topDo: string[]; topDont: string[] } {
+  const { seedKey, topMonthsText, lowMonthsText, industryPair, hdAuthShort, notSelf, watchOrgan, watchHabit } = params;
+  const doSets: string[][] = [
+    [
+      `把今年最關鍵的提案、轉職或重要發表集中排在【${topMonthsText}】，優先深耕「${industryPair}」相關領域。`,
+      `建立「入帳先留 20% 儲蓄＋6 個月緊急預備金」的自動分帳習慣，重要決定先聽從【${hdAuthShort}】再拍板。`,
+      `把【${watchOrgan}】列為年度保養重點（${watchHabit}），並固定聯絡 5 位真正互信的核心朋友。`,
+    ],
+    [
+      `趁【${topMonthsText}】這幾段順風窗口主動爭取舞台與好條件，把專注力押在最擅長的「${industryPair}」方向。`,
+      `替財務設好「生活費與長期儲蓄分開」的簡單規則，遇到需要表態的大事時給【${hdAuthShort}】一點確認時間。`,
+      `每週保留固定時間照顧【${watchOrgan}】（${watchHabit}），體力穩了，判斷力與運氣自然跟著上來。`,
+    ],
+    [
+      `把今年最想完成的代表作或談薪目標鎖定在【${topMonthsText}】推進，善用「${industryPair}」放大你的專業價值。`,
+      `每次進帳先撥出一筆不動用的安心底倉，面對邀約與承諾時用【${hdAuthShort}】篩掉讓你勉強的選項。`,
+      `順著身體節奏保養【${watchOrgan}】（${watchHabit}），把社交時間濃縮給能彼此成就的少數知交。`,
+    ],
+  ];
+
+  const dontSets: string[][] = [
+    [
+      `在相對承壓的【${lowMonthsText}】避免高風險借貸、口頭合夥出資，或一時氣頭上衝動離職。`,
+      `別在被催促的情況下倉促答應——只要心裡浮現「${notSelf}」的警訊，先禮貌延後 48 小時再回覆。`,
+      `少用熬夜與硬撐換取安全感，也別同時開超過兩條分散心力的支線任務。`,
+    ],
+    [
+      `走到【${lowMonthsText}】時暫緩不可逆的大額押注與人情擔保，先守住手邊現金流最安心。`,
+      `拒絕為了迎合旁人期待而勉強點頭；一旦出現「${notSelf}」的耗電感，就是身體在提醒你踩煞車。`,
+      `停止把週末耗在讓人疲憊的無效應酬裡，把精力留給真正重要的作品與休息。`,
+    ],
+    [
+      `在需要保守蓄力的【${lowMonthsText}】切忌聽信明牌加碼、簽署條款模糊的合約或情緒化做大決定。`,
+      `別讓外界的急迫感打亂你的節奏——出現「${notSelf}」訊號時先停下來睡一覺再決定。`,
+      `避免同時追太多目標導致精疲力竭，先顧好睡眠與基本盤，比硬撐加班有效得多。`,
+    ],
+  ];
+
+  return {
+    topDo: pickByKey(doSets, seedKey, 2),
+    topDont: pickByKey(dontSets, seedKey, 3),
+  };
+}
+
 /**
  * Context-aware Plain-Language Action Synthesizer for Ten-System Cross-Verification.
- * Combines dimension × East-West alignment posture × top/bottom system × Day Master × HD Authority.
+ * Uses natural, human-sounding East-West posture phrasing and deterministic seeded variation.
  */
 export function composeCrossDimPlainAction(params: {
   dimension: string;
@@ -394,7 +500,6 @@ export function composeCrossDimPlainAction(params: {
     weightedScore,
     eastAvg,
     westAvg,
-    eastWestStatus,
     dispersion,
     topSystem,
     bottomSystem,
@@ -409,75 +514,96 @@ export function composeCrossDimPlainAction(params: {
   const xiStr = xiYong.join("／") || "喜用";
   const eastStronger = eastAvg - westAvg >= 8;
   const westStronger = westAvg - eastAvg >= 8;
-  const postureTag = eastStronger
-    ? `東方外局偏旺（東${eastAvg}＞西${westAvg}）`
-    : westStronger
-    ? `西方內驅偏強（西${westAvg}＞東${eastAvg}）`
-    : `東西同頻（東${eastAvg} vs 西${westAvg}）`;
+  const seedKey = `${dimension}|${dmGan}|${topSystem}|${bottomSystem}|${weightedScore}`;
+
+  const eastLead = pickByKey(
+    [
+      `外在時機比你想像的更順手（東 ${eastAvg}／西 ${westAvg}）`,
+      `大環境已經替你鋪好台階，內心步調稍微保守（東 ${eastAvg}／西 ${westAvg}）`,
+    ],
+    seedKey,
+    0
+  );
+  const westLead = pickByKey(
+    [
+      `你內心很有想法與動能，只是外在節奏還沒完全跟上（西 ${westAvg}／東 ${eastAvg}）`,
+      `內在轉變的渴望很強，外部環境則還在醞釀（西 ${westAvg}／東 ${eastAvg}）`,
+    ],
+    seedKey,
+    1
+  );
+  const syncLead = pickByKey(
+    [
+      `東西方觀點相當一致（東 ${eastAvg}／西 ${westAvg}）`,
+      `外在時機與內心狀態節奏同步（東 ${eastAvg}／西 ${westAvg}）`,
+    ],
+    seedKey,
+    2
+  );
 
   if (dimension === "事業官祿") {
     if (weightedScore >= 68 && signalType !== "矛盾信號") {
-      return `${postureTag}，順風度達 ${weightedScore} 分：以「${topSystem}」點出的優勢代表作主動爭取談薪或主導權，並把關鍵發表排在喜用（${xiStr}）旺月；${pb.career.actionTip}`;
+      return `${syncLead}，整體事業順風度達 ${weightedScore} 分：把握「${topSystem}」點出的強項主動爭取主導權或談薪，關鍵發表優先排在喜用（${xiStr}）旺月；${pb.career.actionTip}`;
     }
     if (eastStronger) {
-      return `${postureTag}：外部舞台與流年機會已到位，但內心步調仍有顧忌（留意「${bottomSystem}」提醒），建議先小步接下高能見度任務建立手感，別等 100% 完美才出手。`;
+      return `${eastLead}：舞台與流年機會其實已經到位，留意「${bottomSystem}」提醒的內在顧慮，先用小步接下高能見度任務暖身，不必等到 100% 完美才出手。`;
     }
     if (westStronger) {
-      return `${postureTag}：內在企圖與轉型動機很強，但外在時機尚未完全成熟（離散 ±${dispersion}），先在現有位置打磨可帶走的作品與客戶名單，切忌裸辭硬衝。`;
+      return `${westLead}：先在現有位置累積帶得走的作品與人脈，切忌一時衝動裸辭硬闖，等順風月再切換跑道最穩。`;
     }
-    return `事業盤勢偏向穩中求進（${weightedScore}分｜${eastWestStatus}）：善用「${topSystem}」長板建立專業口碑，同時避開「${bottomSystem}」警示的消耗環節。`;
+    return `${syncLead}（${weightedScore} 分）：今年事業走穩中求進路線，發揮「${topSystem}」長處累積口碑，同時避開「${bottomSystem}」提醒的消耗環節。`;
   }
 
   if (dimension === "財運累積") {
     if (weightedScore >= 68 && signalType !== "矛盾信號") {
-      return `${postureTag}，進帳動能偏強（${weightedScore}分）：${pb.wealth.verdictLead}——大額入帳優先抽 25–30% 進底倉，並以「${topSystem}」強項放大主業毛利。`;
+      return `${syncLead}，進帳動能不錯（${weightedScore} 分）：${pb.wealth.verdictLead}——大筆收入進帳時先抽 25–30% 進長期底倉，再用「${topSystem}」強項放大主業回報。`;
     }
     if (signalType === "矛盾信號" || weightedScore < 58) {
-      return `${postureTag}，現金流張力明顯（離散 ±${dispersion}）：先鎖死 6 個月緊急預備金，嚴禁融資加槓桿或替人作保，特別防範「${bottomSystem}」指出的漏財破口。`;
+      return `財務面存在明顯拉扯（波動 ±${dispersion}）：先鎖穩 6 個月緊急預備金，遠離借貸槓桿與替人作保，特別留意「${bottomSystem}」指出的破財點。`;
     }
     if (eastStronger) {
-      return `${postureTag}：財庫外局有支撐，但消費與風險偏好易波動，建議採「主業現金流＋自動定期定額」強制鎖利，大額支出必過 72 小時冷靜期。`;
+      return `${eastLead}：收入機會有支撐，消費與投資情緒則容易起伏，建議採用「主業現金流＋自動定期定額」幫自己鎖利，大額消費先冷靜 72 小時。`;
     }
-    return `${postureTag}（${weightedScore}分）：${pb.wealth.actionTip}`;
+    return `${syncLead}（${weightedScore} 分）：${pb.wealth.actionTip}`;
   }
 
   if (dimension === "感情人際") {
     if (weightedScore >= 68 && !westStronger && !eastStronger) {
-      return `${postureTag}，人緣與情感磁場順流（${weightedScore}分）：${pb.love.verdictLead}——主動深化 3–5 位核心戰友與伴侶溝通，重要約定寫進文字最穩妥。`;
+      return `${syncLead}，感情與人緣磁場相當順流（${weightedScore} 分）：${pb.love.verdictLead}——主動經營 3–5 位核心伴侶與知交，重要約定說清楚、寫下來最踏實。`;
     }
     if (eastStronger) {
-      return `${postureTag}：外部桃花與人脈邀約不少，但內心對邊界與安全感要求高（留意「${bottomSystem}」），寧可慢熱篩選也別為應酬或寂寞將就。`;
+      return `${eastLead}：外在桃花與社交邀約不少，內心對界線與安全感要求其實很高（留意「${bottomSystem}」），寧可慢慢觀察也別為了應酬或寂寞將就。`;
     }
     if (westStronger) {
-      return `${postureTag}：內在渴望深度連結，但外部互動易因步調差產生誤會（離散 ±${dispersion}）；遇分歧先核對事實、別冷戰猜心，把真心留給雙向尊重的人。`;
+      return `${westLead}：心裡很渴望深度理解，互動上卻容易因為步調不同產生誤會；有疑問先溫和核對事實、少靠猜心冷戰，把真心留給雙向尊重的人。`;
     }
-    return `${postureTag}（${weightedScore}分）：${pb.social.verdictLead}——減少無效應酬，把時間濃縮給信用透明的核心關係。`;
+    return `${syncLead}（${weightedScore} 分）：${pb.social.verdictLead}——減少無效應酬，把時間留給信用透明、相處舒服的人。`;
   }
 
   if (dimension === "壓力健康") {
     if (weightedScore < 60 || yearPressure >= 65) {
-      return `${postureTag}，身心負荷偏高（流年壓力 ${yearPressure}/100，留意「${bottomSystem}」）：立刻設下 23:30 停機線；${pb.health.actionTip}`;
+      return `近期身心負荷偏高（流年壓力 ${yearPressure}/100，留意「${bottomSystem}」提醒）：先把 23:30 前放下螢幕當成硬規定；${pb.health.actionTip}`;
     }
     if (eastStronger) {
-      return `${postureTag}（壓力 ${yearPressure}/100）：外在體力底盤尚穩，但心理與神經耗能易被低估，每週安排固定斷網放空時段，避免慢性倦怠累積。`;
+      return `${eastLead}（壓力 ${yearPressure}/100）：表面體力還撐得住，內在神經其實容易默默疲憊，每週固定排一段不看訊息的放空時間，能有效預防倦怠。`;
     }
-    return `${postureTag}（${weightedScore}分｜壓力 ${yearPressure}/100）：底盤相對穩定，持續落實「${pb.archetypeShort}」修復節律——${pb.health.actionTip}`;
+    return `${syncLead}（${weightedScore} 分・壓力 ${yearPressure}/100）：整體狀態算平穩，持續維持「${pb.archetypeShort}」的修復節奏——${pb.health.actionTip}`;
   }
 
   if (dimension === "流年轉折") {
-    const retroSuffix = mercRetro ? "（目前正值水逆期，合約與重要切換務必二次核對。）" : "";
+    const retroSuffix = mercRetro ? "（目前正值水星逆行期，簽約與重要切換記得再三核對。）" : "";
     if (weightedScore >= 68 && signalType !== "矛盾信號") {
-      return `${postureTag}，年度轉折偏向正向放大（${weightedScore}分）：看準「${topSystem}」點出的旺運窗口果斷推進關鍵節點，同時為「${bottomSystem}」預留緩衝備案。${retroSuffix}`;
+      return `${syncLead}，今年轉折偏向正向放大（${weightedScore} 分）：看準「${topSystem}」點出的順風月份果斷推進關鍵決定，同時替「${bottomSystem}」留好備案。${retroSuffix}`;
     }
     if (eastStronger) {
-      return `${postureTag}：流年外部環境推動你換檔，但內在心態尚未完全就緒；重大轉換採「先小規模試點、驗證數據再放大」最穩。${retroSuffix}`;
+      return `${eastLead}：環境推著你往前換檔，心態上可以慢慢跟上——重大轉變採取「先小規模試水溫、確認順手再放大」最安心。${retroSuffix}`;
     }
     if (westStronger) {
-      return `${postureTag}：內心極想突破現狀，但大環境節奏偏慢（離散 ±${dispersion}）；今年宜先調體質、備糧草，等待喜用（${xiStr}）旺月再出手變盤。${retroSuffix}`;
+      return `${westLead}：今年很適合先把體力、作品與資金準備好，等喜用（${xiStr}）旺月再漂亮出手變盤。${retroSuffix}`;
     }
-    return `${postureTag}（${weightedScore}分）：年度節奏宜「先穩底盤、再求變盤」，以「${topSystem}」為主軸小步快跑驗證，別一次把所有籌碼推上牌桌。${retroSuffix}`;
+    return `${syncLead}（${weightedScore} 分）：今年節奏適合「先穩基本盤、再小步試新局」，以「${topSystem}」為主軸漸進推進，不一次押上全部籌碼。${retroSuffix}`;
   }
 
   // 天賦決策
-  return `${postureTag}（${weightedScore}分）：重大決策先過【${hdAuthority}】檢核，把 80% 精力聚焦在「${topSystem}」認證的原廠長板；${pb.personality.actionTip}`;
+  return `${syncLead}（${weightedScore} 分）：遇到重大抉擇先依【${hdAuthority}】確認內心感受，把八成力氣集中在「${topSystem}」認證的天賦強項上；${pb.personality.actionTip}`;
 }
