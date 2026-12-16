@@ -6,7 +6,7 @@ import type { UnifiedAnalysisResponse } from "@/lib/types";
 import {
   renderDestinyShareCardDataUrl,
   type ShareCardTheme,
-} from "@/lib/engines/shareCardRenderer";
+} from "@/lib/renderers/shareCardRenderer";
 import { AppDialog } from "@/components/common/AppDialog";
 import { Download, EyeOff, Moon, Share2, Sparkles, Sun } from "lucide-react";
 

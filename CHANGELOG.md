@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.7] — 2026-12-16 — 引擎領域分類重整（Living-Chart／渲染器分層）與 AI 專案文件同步
+
+- **計算命理實驗室 14 支引擎子目錄化（`src/lib/engines/living-chart/`）**：將 `computationalMetaphysicsEngine`、`neuroSymbolicLabEngine`、`nsCmV8DecisionEngine`、`nsCmV9FrontierEngine`、`livingChartFacade` 等 14 支活盤／心理計量引擎集中歸類至 `engines/living-chart/` 並建立 `index.ts` 統一匯出；原路徑保留 1 行相容 re-export，確保全站零斷裂升級。
+- **視覺渲染層職責分離（`src/lib/renderers/`）**：將 `crystalBraceletRenderer.ts`（981 行）與 `shareCardRenderer.ts`（331 行）從純演算法 `engines/` 抽離至 `src/lib/renderers/`，並更新 UI 呼叫端與相容匯出。
+- **AI 專案文件全量同步**：同步更新 `AGENTS.md`、`ARCHITECTURE.md`、`docs/AI_DEVELOPER_GUIDE.md` 與 `docs/README.md`，完整記錄 `v11.0–v11.7` 新增的共用核心（`mathCore`／`astroCore`／`ganZhiCore`）、`living-chart/` 與 `renderers/` 分層架構、雙軌閱讀視角與漸進式展開元件，確保 AI 開發代理能零誤差掌握最新專案結構。
+
 ## [v11.6] — 2026-12-16 — 引擎底層共用核心收斂與維護性重構（P1 共用模組化）
 
 - **新增共用數學與確定性雜湊核心（`src/lib/utils/mathCore.ts`）**：統一收斂 `clamp`、`round1`、`round2`、`round3`、`fnv1a32` 與 `mulberry32`，取代原本散落於 **17 支引擎**（涵蓋計算命理實驗室、塔羅、盧恩、水晶手鍊、姓名學、流月與派系仲裁）的重複實作。

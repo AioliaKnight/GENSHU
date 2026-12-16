@@ -20,7 +20,7 @@ Read this contract together with [`.agent/CATALOG.md`](./.agent/CATALOG.md) (Ant
 
 ## 2. Product Direction & Commercialization Invariants
 1. **Pure Deterministic Core — No New LLM / AI Chat Wrappers**:
-   - The product strategy explicitly **sunsets 「天機問事」 and external LLM API integration (`OPENAI_API_KEY`)** in favor of 100% deterministic astronomical calculations, 58 classical & narrative canon DBs (live stats in `src/lib/data/kbManifest.generated.ts`), and future human mentor handoffs.
+   - The product strategy explicitly **sunsets 「天機問事」 and external LLM API integration (`OPENAI_API_KEY`)** in favor of 100% deterministic astronomical calculations, 64 classical & narrative canon DBs (live stats in `src/lib/data/kbManifest.generated.ts`), and future human mentor handoffs.
    - Do **not** introduce new LLM/chatbot dependencies or unverified generative copy into core reading flows.
 2. **Three-TA & Six-Scenario Product Fit**:
    - Every UI change must serve at least one of the 3 official TAs defined in `src/lib/brand.ts` & `BRAND_CIS.md`:
@@ -89,7 +89,8 @@ For the full 19-page ownership matrix, API contracts, and step-by-step task play
 ### Target Monorepo Topology (Do NOT Fork Repos!)
 When extracting vertical apps, preserve **one codebase** using `pnpm` / Turborepo workspaces mapped directly from the current Test #66 Clean Architecture layers:
 ```text
-packages/core/          <- src/lib/data/ + src/lib/utils/ + src/lib/engines/ + src/lib/types/ (ZERO DOM/Next.js imports)
+packages/core/          <- src/lib/data/ + src/lib/utils/ (mathCore, astroCore, ganZhiCore) + src/lib/engines/ (+ living-chart/) + src/lib/types/ (ZERO DOM/Next.js imports)
+packages/renderers/     <- src/lib/renderers/ (crystalBraceletRenderer, shareCardRenderer — Canvas/SVG visualizers)
 packages/ui/            <- src/components/common/ + CIS v6.2 tokens (globals.css, palette.ts, BrandEmblem, EditorialPrimitives)
 packages/entitlements/  <- src/lib/entitlements.ts (Multi-SKU matrix: product_id × tier + Flagship downward unlock)
 apps/web-flagship/      <- Current 6-layer 19-module GENSHU · 玄樞 web/PWA shell

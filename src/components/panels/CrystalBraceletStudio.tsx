@@ -28,7 +28,7 @@ import {
   renderBraceletToCanvas,
   type BeadHitPoint,
   type BraceletTrayTheme,
-} from "@/lib/engines/crystalBraceletRenderer";
+} from "@/lib/renderers/crystalBraceletRenderer";
 
 /** Photorealistic mini Retina mineral bead swatch for recipe & 15-crystal catalog */
 function MineralBeadSwatch({ crystal, size = 28 }: { crystal: CrystalDef; size?: number }) {

@@ -1,0 +1,331 @@
+import type { UnifiedAnalysisResponse } from "../types";
+import { GENSHU_PALETTE } from "../palette";
+
+export type ShareCardTheme = "parchment" | "obsidian";
+
+export interface ShareCardOptions {
+  theme: ShareCardTheme;
+  anonymous: boolean;
+  userName?: string;
+}
+
+function drawRoundedRect(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number
+) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function wrapText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  maxWidth: number,
+  maxLines: number
+): string[] {
+  const chars = Array.from(text.replace(/\s+/g, " ").trim());
+  const lines: string[] = [];
+  let current = "";
+  for (const ch of chars) {
+    const test = current + ch;
+    if (ctx.measureText(test).width > maxWidth && current.length > 0) {
+      lines.push(current);
+      current = ch;
+      if (lines.length >= maxLines) break;
+    } else {
+      current = test;
+    }
+  }
+  if (lines.length < maxLines && current) {
+    lines.push(current);
+  } else if (lines.length === maxLines && current.length > 0) {
+    lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + "…";
+  }
+  return lines;
+}
+
+/** Draw the pure flat GENSHU Enso-Taiji Pivot Emblem directly on HTML5 Canvas */
+function drawGenshuEmblem(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  size: number,
+  tileBg: string,
+  strokeInk: string,
+  cinnabar: string,
+  gold: string
+) {
+  drawRoundedRect(ctx, x, y, size, size, 14);
+  ctx.fillStyle = tileBg;
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = gold;
+  ctx.stroke();
+
+  const cx = x + size / 2;
+  const cy = y + size / 2;
+  const outerR = size * 0.34;
+  const innerR = size * 0.21;
+
+  // Outer Enso open circle
+  ctx.strokeStyle = strokeInk;
+  ctx.lineWidth = 3.2;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.arc(cx, cy, outerR, -0.31, Math.PI * 2 - 0.91, false);
+  ctx.stroke();
+
+  // Inner Taiji bounding circle
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Filled Yin half
+  ctx.fillStyle = strokeInk;
+  ctx.beginPath();
+  ctx.arc(cx, cy, innerR, -Math.PI / 2, Math.PI / 2, false);
+  ctx.arc(cx, cy + innerR / 2, innerR / 2, Math.PI / 2, -Math.PI / 2, false);
+  ctx.arc(cx, cy - innerR / 2, innerR / 2, Math.PI / 2, -Math.PI / 2, true);
+  ctx.closePath();
+  ctx.fill();
+
+  // Upper Yang Pivot Dot (cinnabar)
+  ctx.fillStyle = cinnabar;
+  ctx.beginPath();
+  ctx.arc(cx, cy - innerR / 2, size * 0.042, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Lower Yin Pivot Dot (tile cutout)
+  ctx.fillStyle = tileBg;
+  ctx.beginPath();
+  ctx.arc(cx, cy + innerR / 2, size * 0.038, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+/**
+ * Renders a high-resolution 1080×1350 (4:5) GENSHU Flat Wabi-Sabi Destiny Quote Card PNG.
+ * Pure client-side HTML5 Canvas — aligned 100% with GENSHU CIS v1.2 Mineral Pigments.
+ */
+export function renderDestinyShareCardDataUrl(
+  analysis: UnifiedAnalysisResponse,
+  options: ShareCardOptions
+): string {
+  const W = 1080;
+  const H = 1350;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("瀏覽器不支援 Canvas 2D 繪圖");
+
+  const isDark = options.theme === "obsidian";
+  const pal = isDark ? GENSHU_PALETTE.yin : GENSHU_PALETTE.yang;
+
+  // 1. Pure Flat Mineral Canvas (Zero blurry glow orbs)
+  ctx.fillStyle = pal.canvas;
+  ctx.fillRect(0, 0, W, H);
+
+  // 2. Song-Edition Woodblock Double-Rule Archival Frame
+  drawRoundedRect(ctx, 50, 50, W - 100, H - 100, 22);
+  ctx.fillStyle = pal.card;
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = isDark ? "rgba(215, 180, 114, 0.36)" : "rgba(145, 106, 46, 0.42)";
+  ctx.stroke();
+
+  drawRoundedRect(ctx, 60, 60, W - 120, H - 120, 16);
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = pal.borderSubtle;
+  ctx.stroke();
+
+  // Single-Tone Song Ru-Celadon Top Hairline (Zero Traffic-Light Stripes)
+  ctx.fillStyle = pal.jade;
+  ctx.fillRect(108, 92, 96, 3);
+  ctx.fillStyle = pal.borderSubtle;
+  ctx.fillRect(204, 93, W - 312, 1.5);
+
+  // 3. Top Header: GENSHU Enso-Taiji Seal + Bilingual Lockup
+  drawGenshuEmblem(
+    ctx,
+    108,
+    126,
+    72,
+    pal.primaryBg,
+    pal.primaryText,
+    pal.cinnabar,
+    pal.gold
+  );
+
+  ctx.textAlign = "left";
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = pal.gold;
+  ctx.font = '700 18px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.fillText("GENSHU  ·  ARCHIVAL DESTINY FOLIO", 204, 146);
+
+  ctx.fillStyle = pal.ink;
+  ctx.font = '700 34px "Noto Serif TC", serif';
+  ctx.fillText("GENSHU · 玄樞 · 東西十脈命格金句卡", 204, 188);
+
+  ctx.fillStyle = pal.muted;
+  ctx.font = '500 20px "Noto Sans TC", sans-serif';
+  const displayName = options.anonymous
+    ? "匿名緣主"
+    : options.userName?.trim() || "緣主";
+  ctx.fillText(
+    `${displayName}  ·  ${analysis.meta.targetYear} 流年卷  ·  東西同頻 ${analysis.crossVerification.eastWestDimSyncScore ?? analysis.crossVerification.overallResonanceScore}%`,
+    108,
+    236
+  );
+
+  // Subtle horizontal rule
+  ctx.strokeStyle = pal.borderSubtle;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(108, 260);
+  ctx.lineTo(W - 108, 260);
+  ctx.stroke();
+
+  // 4. Core Four-System Identity Book-Slips (with distinct mineral left spines)
+  const sunSign = analysis.natalChart.sunSign || "—";
+  const ascSign = analysis.natalChart.ascendantSign || "—";
+  const mingMain =
+    analysis.ziwei.palaces.find((p) => p.name.includes("命"))?.majorStars?.[0]?.name || "命宮主星";
+
+  const badges = [
+    {
+      label: "子平日主",
+      value: `${analysis.bazi.dayMaster.gan}${analysis.bazi.dayMaster.element} · ${analysis.bazi.dayMaster.strengthLabel}`,
+      spine: pal.cinnabar,
+    },
+    {
+      label: "紫微命主",
+      value: `${mingMain} · ${analysis.ziwei.fiveElementsClass}`,
+      spine: pal.gold,
+    },
+    {
+      label: "西洋星盤",
+      value: `太陽${sunSign} · 上昇${ascSign}`,
+      spine: pal.indigo,
+    },
+    {
+      label: "人類圖設計",
+      value: `${analysis.humanDesign.type} · ${analysis.humanDesign.profile}`,
+      spine: pal.jade,
+    },
+  ];
+
+  const colW = 418;
+  const rowH = 104;
+  badges.forEach((b, idx) => {
+    const col = idx % 2;
+    const row = Math.floor(idx / 2);
+    const bx = 108 + col * (colW + 28);
+    const by = 292 + row * (rowH + 22);
+    drawRoundedRect(ctx, bx, by, colW, rowH, 12);
+    ctx.fillStyle = pal.elevated;
+    ctx.fill();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = pal.borderSubtle;
+    ctx.stroke();
+
+    // Mineral left spine
+    ctx.fillStyle = b.spine;
+    ctx.fillRect(bx, by + 18, 4, rowH - 36);
+
+    ctx.fillStyle = b.spine;
+    ctx.font = '600 18px "Noto Sans TC", sans-serif';
+    ctx.fillText(b.label, bx + 24, by + 38);
+
+    ctx.fillStyle = pal.ink;
+    ctx.font = '700 24px "Noto Serif TC", serif';
+    ctx.fillText(b.value.slice(0, 16), bx + 24, by + 78);
+  });
+
+  // 5. Featured Destiny Headline Quote
+  const quoteY = 566;
+  ctx.fillStyle = pal.cinnabar;
+  ctx.font = '700 20px "Noto Sans TC", sans-serif';
+  ctx.fillText("01 · 本命核心定調", 108, quoteY);
+
+  const headline =
+    analysis.masterSynthesis.archetypeTitle ||
+    analysis.crossVerification.userLifeSynthesis?.coreEdge ||
+    "東西十脈本命全盤";
+  ctx.fillStyle = pal.ink;
+  ctx.font = '700 34px "Noto Serif TC", serif';
+  const headlineLines = wrapText(ctx, headline, W - 216, 3);
+  headlineLines.forEach((line, idx) => {
+    ctx.fillText(line, 108, quoteY + 54 + idx * 48);
+  });
+
+  // 6. Plain-Language Essence Callout (Song Celadon left spine)
+  const boxY = 758;
+  drawRoundedRect(ctx, 108, boxY, W - 216, 296, 14);
+  ctx.fillStyle = pal.elevated;
+  ctx.fill();
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = pal.borderSubtle;
+  ctx.stroke();
+
+  ctx.fillStyle = pal.jade;
+  ctx.fillRect(108, boxY + 20, 5, 256);
+
+  ctx.fillStyle = pal.jade;
+  ctx.font = '700 20px "Noto Sans TC", sans-serif';
+  ctx.fillText("02 · 十脈白話關鍵錦囊", 142, boxY + 46);
+
+  const guidanceText =
+    analysis.crossVerification.userLifeSynthesis?.wealthAndCareerPlaybook ||
+    analysis.masterSynthesis.honestVerdict?.decisiveConclusion ||
+    (Array.isArray(analysis.masterSynthesis.poeticCouplet)
+      ? analysis.masterSynthesis.poeticCouplet.join("，")
+      : String(analysis.masterSynthesis.poeticCouplet || ""));
+  ctx.fillStyle = pal.ink;
+  ctx.font = '500 24px "Noto Sans TC", sans-serif';
+  const bodyLines = wrapText(ctx, guidanceText, W - 290, 5);
+  bodyLines.forEach((line, idx) => {
+    ctx.fillText(line, 142, boxY + 94 + idx * 40);
+  });
+
+  // 7. Action Directive Anchor
+  const tipY = 1100;
+  ctx.fillStyle = pal.muted;
+  ctx.font = '600 20px "Noto Sans TC", sans-serif';
+  const xiYong = analysis.bazi.dayMaster.xiYong.join("、");
+  const directive =
+    analysis.crossVerification.smartArbitration?.actionDirectives?.[0] ||
+    `喜用五行：${xiYong}`;
+  const dirLines = wrapText(ctx, `年度行動錨點：${directive}`, W - 216, 2);
+  dirLines.forEach((line, idx) => {
+    ctx.fillText(line, 108, tipY + idx * 34);
+  });
+
+  // 8. Colophon Footer
+  ctx.strokeStyle = pal.borderSubtle;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(108, 1196);
+  ctx.lineTo(W - 108, 1196);
+  ctx.stroke();
+
+  ctx.fillStyle = pal.gold;
+  ctx.font = '700 22px "Noto Serif TC", serif';
+  ctx.fillText("GENSHU · 玄樞", 108, 1244);
+
+  ctx.textAlign = "right";
+  ctx.fillStyle = pal.muted;
+  ctx.font = '500 18px "Noto Sans TC", sans-serif';
+  ctx.fillText("你的天賦出廠手冊 · 僅供文化研究與自我覺察", W - 108, 1244);
+
+  return canvas.toDataURL("image/png");
+}

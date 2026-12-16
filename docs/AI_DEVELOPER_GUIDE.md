@@ -2,7 +2,7 @@
 
 > **Purpose**: High-signal, zero-fluff engineering reference designed for AI coding agents (Antigravity, Gemini, Claude Code, Cursor) and human contributors to navigate, extend, and verify `mingli-studio` without guesswork or regressions.
 > **Companion Specs**: [`docs/README.md`](./README.md) (Master Doc Hub) ｜ [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) (Formulas, Invariants & Engine-to-Test Map) ｜ [`skills/metaphysics-algorithms/SKILL.md`](../skills/metaphysics-algorithms/SKILL.md) (Algorithm TDD Playbook).
-> **Live Baseline (v9.86)**: **6 Layers × 19 Canonical Pages (20 routes incl. `/`)** ｜ **10 Serverless API Routes** ｜ **59 Knowledge DBs · 64 Engines** ｜ **5 Modular Test Suites (incl. Golden Benchmark & 100-Chart Fuzz) + Playwright 20-Route Browser Smoke Suite (`npm run test:e2e`)**.
+> **Live Baseline (v11.7)**: **6 Layers × 19 Canonical Pages (20 routes incl. `/`)** ｜ **10 Serverless API Routes** ｜ **64 Knowledge DBs (`kbManifest.generated.ts`) · Categorized Engines (`engines/` + `engines/living-chart/` + `renderers/`)** ｜ **5 Modular Test Suites + Playwright 20-Route Browser Smoke Suite (`npm run test:e2e`)**.
 > **Single Source of Truth for Dynamic Counts**: Always check [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts) for live DB counts/sizes and run `npm run verify` for exact assertion counts rather than relying on static numbers in Markdown docs.
 
 ---
@@ -14,16 +14,20 @@ Enforced automatically by `scripts/tests/04-editorial-guards.mjs` (Test #66). **
 ```text
 Layer 0 (Pure Leaf Data)      src/lib/data/*.ts          (Classical & Narrative DBs + kbManifest.generated.ts + index.ts)
                                  ↓  (imported by)
-Layer 1 (Core Primitives)     src/lib/types/*.ts (+ types.ts barrel), src/lib/utils/ganZhiCore.ts, src/lib/palette.ts, src/lib/brand.ts
+Layer 1 (Core Primitives)     src/lib/types/*.ts (+ types.ts), src/lib/utils/{mathCore,astroCore,ganZhiCore,organicSvgStroke}.ts, src/lib/{palette,brand}.ts
                                  ↓  (imported by)
-Layer 2 (Pure Engines)        src/lib/engines/*.ts       (Deterministic engines + index.ts; ZERO network/DOM calls)
+Layer 2 (Pure Engines & Viz)  src/lib/engines/*.ts (+ living-chart/) & src/lib/renderers/*.ts (Deterministic core; ZERO network/app imports)
                                  ↓  (imported by)
 Layer 3 (API & Server)        src/app/api/*/route.ts     (10 stateless endpoints guarded by src/lib/apiGuard.ts)
                                  ↓  (fetched or called by)
 Layer 4 (Client UI & Shell)   src/components/**/*.tsx    (Modular panels & common shell; CIS v6.2 semantic CSS vars)
 ```
 
-### Modularized Type & UI Sub-Directories (v9.65)
+### Modularized Engine, Renderer, Type & UI Sub-Directories (v11.7)
+- **Shared Core Utilities (`src/lib/utils/`)**: `mathCore.ts` (`clamp`, `round1–3`, `fnv1a32`, `mulberry32`), `astroCore.ts` (`ZODIAC_SIGNS`, `norm360`, `CLASSICAL_RULER_*`), `ganZhiCore.ts` (`STEMS`, `BRANCHES`, `computeTenGod`, WuXing tables), `organicSvgStroke.ts`.
+- **Living-Chart Sub-Package (`src/lib/engines/living-chart/`)**: All 14 computational metaphysics & adaptive psychometric modules (`computationalMetaphysicsEngine.ts`, `neuroSymbolicLabEngine.ts`, `nsCmV8DecisionEngine.ts`, `nsCmV9FrontierEngine.ts`, `livingChartFacade.ts`, etc.) isolated under `living-chart/` with `index.ts` barrel + backward-compatible root shims.
+- **Pure Visual Renderers (`src/lib/renderers/`)**: `crystalBraceletRenderer.ts` & `shareCardRenderer.ts` separated from computational engines (with backward-compatible shims).
+- **Dual-Lens & Progressive Disclosure UI (`src/components/common/`)**: `ReadingLensToggle.tsx` (`narrative` / `both` / `pro` cross-page sync), `ProgressiveDrawer.tsx` (collapsible Xuan-paper drawer), `ProSignalTelemetryDeck.tsx`, `SchoolConflictArbitrationChamber.tsx`.
 - **Domain Types (`src/lib/types/`)**: `core.ts`, `eastern.ts`, `western.ts`, `tarotRunes.ts`, `synthesis.ts` — all re-exported through the lightweight `src/lib/types.ts` barrel so existing `@/lib/types` imports remain 100% compatible across TypeScript, Turbopack, and Node `--experimental-strip-types`.
 - **Decomposed Heavy Panels**:
   - `src/components/panels/tarot/`: `tarotHelpers.tsx`, `TarotRitualStage.tsx`, `TarotSpreadTable.tsx`, `TarotCardInspector.tsx`, `TarotReadingTabs.tsx` (+ existing atlas/dialog/decision/daily cards).
