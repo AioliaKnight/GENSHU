@@ -298,7 +298,7 @@ export function TarotReadingTabs({
         {result.cardRelations && result.cardRelations.length > 0 && (
           <div className="space-y-2">
             <div className="font-bold tone-indigo">
-              牌間關係診斷（經典名組合・對位鏡像・愚人之旅・同花色演進）
+              牌間關係解析（經典名組合・對位鏡像・愚人之旅・同花色演進）
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
               {result.cardRelations.map((rel, rIdx) => {

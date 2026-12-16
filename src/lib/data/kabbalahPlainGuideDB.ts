@@ -179,7 +179,7 @@ export const KABBALAH_METHODOLOGY_NOTES = [
     detail: "完整遵循 Athanasius Kircher (1652) 與黃金黎明《Book T》標準：3 母字母（元素）＋7 雙字母（古典七星）＋12 單字母（黃道十二宮），22 字母標準值總和精確等於 1,495。",
   },
   {
-    title: "NASA 星曆本命質點演算法",
+    title: "天文星曆本命質點演算法",
     detail: "依本命盤十大行星（含上升點對應王國）的黃道廟旺尊貴度、宮位軸線（出生時辰未明時自動降級不虛增宮位分）、本命相位活躍度與靈魂／流年路徑加成， deterministically 計算每個質點的 0–100 顯化分數。",
   },
 ];

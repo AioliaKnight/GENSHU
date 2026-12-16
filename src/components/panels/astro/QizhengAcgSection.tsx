@@ -45,7 +45,7 @@ export function QizhengAcgSection({
           </button>
         </div>
         <span className="text-[11px] text-[var(--text-muted)]">
-          NASA 星曆實算赤經赤緯 × 《果老星宗》七政四餘
+          天文星曆實算赤經赤緯 × 《果老星宗》七政四餘
         </span>
       </div>
 

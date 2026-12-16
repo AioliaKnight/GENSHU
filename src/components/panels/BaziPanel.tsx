@@ -859,7 +859,7 @@ export function BaziPanel({
                   </div>
 
                   <div className="text-xs p-3 rounded-xl surface-elevated leading-relaxed text-[var(--text-main)]/90">
-                    <strong className="tone-jade">五行通關診斷（{tongGuan.flowLabel}）：</strong>
+                    <strong className="tone-jade">五行通關解析（{tongGuan.flowLabel}）：</strong>
                     {tongGuan.headline}
                   </div>
                 </div>

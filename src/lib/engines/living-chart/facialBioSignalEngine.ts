@@ -192,7 +192,7 @@ export function computeFacsAllostaticLoad(
   } else if (duchenneMaskingPct >= 32) {
     plainSummary = `嘴角維持微笑但眼周肌肉未同步放鬆（情緒掩飾差 ${duchenneMaskingPct}%），代表你可能正在硬撐應對壓力；系統將自動降低「自我硬撐評分」的偏差權重。`;
   } else if (eyeFatigueLevel === "high_fatigue") {
-    plainSummary = `眼瞼閉合比例（PERCLOS ${perclosPct}%）與眉心負荷（${allostaticLoadPct}%）同步偏高，身體比你主觀感覺的更累，今天不適合做高風險重大拍板。`;
+    plainSummary = `眼瞼閉合比例（${perclosPct}%）與眉心緊繃指標（${allostaticLoadPct}%）同步偏高，目前專注疲勞度較高，建議先短暫休息再處理重要拍板。`;
   }
 
   return {
@@ -296,7 +296,7 @@ export function extractPosRppgVitals(
       respiratoryRateBpm: null,
       rmssdMs: null,
       vitalityScore0to100: null,
-      plainSummary: "有效影格長度不足（需至少 6 秒自然光穩定取樣），已略過本次生理寫入以確保活盤純淨。",
+      plainSummary: "有效影格長度不足（需至少 6 秒自然光穩定取樣），已略過本次光影節律寫入。",
     };
   }
 
@@ -325,7 +325,7 @@ export function extractPosRppgVitals(
       respiratoryRateBpm: null,
       rmssdMs: null,
       vitalityScore0to100: null,
-      plainSummary: `環境光線變化或頭部晃動過大（訊噪比 SNR ${hrScan.snrDb} dB < 3.0 dB 門檻），系統拒絕輸出偽精準心率，請移至自然平穩光源後重測。`,
+      plainSummary: `環境光線變化或晃動較大（訊噪比 ${hrScan.snrDb} dB 低於門檻），暫停輸出本次節律估算，請移至自然平穩光源後重試。`,
     };
   }
 
@@ -388,7 +388,7 @@ export function extractPosRppgVitals(
     respiratoryRateBpm,
     rmssdMs,
     vitalityScore0to100,
-    plainSummary: `訊號品質良好（SNR ${hrScan.snrDb} dB）：估算靜息心率約 ${heartRateBpm} BPM、呼吸頻率約每分鐘 ${respiratoryRateBpm} 次、副交感恢復指數 RMSSD 約 ${rmssdMs} ms，當下生理氣色活力為 ${vitalityScore0to100}/100。`,
+    plainSummary: `自然光取樣穩定：估算光影脈動節奏約 ${heartRateBpm} 次/分、呼吸節奏約每分鐘 ${respiratoryRateBpm} 次、節律穩定指標約 ${rmssdMs} ms，當下互動活力參考為 ${vitalityScore0to100}/100（僅供自我覺察參考，非醫療量測）。`,
   };
 }
 

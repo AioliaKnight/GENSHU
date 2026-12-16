@@ -41,7 +41,7 @@ const PRESET_SCENARIOS: Array<{
 }> = [
   {
     id: "rested",
-    label: "模擬：精神飽滿",
+    label: "情境範例：精神飽滿",
     au4: 0.12,
     au6: 0.65,
     au12: 0.68,
@@ -53,7 +53,7 @@ const PRESET_SCENARIOS: Array<{
   },
   {
     id: "masking_busy",
-    label: "模擬：硬撐趕工",
+    label: "情境範例：忙碌緊繃",
     au4: 0.56,
     au6: 0.18,
     au12: 0.68,
@@ -65,7 +65,7 @@ const PRESET_SCENARIOS: Array<{
   },
   {
     id: "fatigued",
-    label: "模擬：用腦過度",
+    label: "情境範例：專注疲勞",
     au4: 0.72,
     au6: 0.1,
     au12: 0.15,
@@ -235,14 +235,14 @@ export function FacialBioScanCard({
       const name = err instanceof Error ? err.name : "";
       if (name === "NotAllowedError" || name === "PermissionDeniedError") {
         setCamError(
-          "你尚未允許相機權限。若想體驗真實氣色偵測，請點選網址列左側的「鎖頭／設定圖示」開啟相機權限後重試。",
+          "尚未授予相機權限。若要使用即時光影氣色掃描，請於裝置系統設定或瀏覽器權限設定中允許相機後重試。",
         );
       } else if (name === "NotFoundError" || name === "DevicesNotFoundError") {
-        setCamError("偵測不到可用的前置鏡頭裝置，建議直接使用下方「情境模擬」按鈕體驗完整分析。");
+        setCamError("偵測不到可用的前置鏡頭裝置，可直接點選下方「情境範例」體驗互動解析。");
       } else if (name === "NotReadableError") {
-        setCamError("相機目前正被其他視訊軟體佔用，請關閉後再試一次。");
+        setCamError("相機目前正被其他應用程式佔用，請關閉後再試一次。");
       } else {
-        setCamError("無法開啟相機進行取樣，已自動切換回安全模擬模式。");
+        setCamError("目前無法開啟相機進行取樣，已自動切換為安全情境範例。");
       }
     }
   };
@@ -335,14 +335,14 @@ export function FacialBioScanCard({
       <div className="space-y-3">
         <div>
           <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brand)] font-semibold">
-            氣色神韻與疲勞體檢
+            氣色印象與節律互動（非醫療參考）
           </p>
           <h2 className="text-lg sm:text-xl font-serif font-bold text-[var(--text-main)] mt-0.5 flex items-center gap-2">
             <Eye className="w-4 h-4 text-[var(--accent-brand)]" />
-            看看你的第一印象氣場，以及身體有沒有在硬撐
+            看看你的第一印象氣場，以及目前是否處於高壓緊繃
           </h2>
           <p className="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
-            可用前鏡頭進行 8 秒自然光氣色掃描，或直接點選情境按鈕體驗。系統只讀取臉部亮度變化並於本機立刻銷毀畫面，照片與影片絕不上傳。
+            可選擇開啟前鏡頭進行 8 秒自然光光影節律互動，或直接點選下方情境範例。系統僅在本機記憶體讀取光影亮度變化並即時銷毀影格，絕不拍照、不錄影、不上傳。
           </p>
         </div>
 
@@ -413,13 +413,14 @@ export function FacialBioScanCard({
             {facs.fatigueVerdict}
           </span>
           <span className="tier-tag-static">
-            身心活力 {fusion.calibratedMicroEnergy}/100 · {liveRppgResult ? "實測鏡頭取樣" : "安全情境模擬"}
+            身心活力參考 {fusion.calibratedMicroEnergy}/100 · {liveRppgResult ? "實測鏡頭取樣" : "互動情境範例"}
           </span>
         </div>
 
-        {/* Row 3: Simple privacy assurance */}
-        <div className="flex flex-wrap items-center gap-3 text-[11px] text-[var(--text-muted)]">
-          <span className="tier-meta-item">100% 裝置本機運算・不拍照、不錄影、不留存生物特徵</span>
+        {/* Row 3: Simple privacy & non-medical assurance (Apple 1.4.1 / Google Play Health) */}
+        <div className="rounded-xl reading-well border border-[var(--border-subtle)] px-3.5 py-2.5 text-[11px] leading-relaxed text-[var(--text-muted)]">
+          <strong className="text-[var(--text-main)]">隱私與非醫療聲明：</strong>
+          100% 裝置本機運算，不拍照、不錄影、不留存生物特徵。本互動工具透過光影變化估算節律趨勢，僅供一般身心自我覺察與生活作息參考，並非醫療器材，亦不提供心率監測、醫療診斷或健康處置依據。
         </div>
       </div>
 
@@ -450,7 +451,7 @@ export function FacialBioScanCard({
               />
             </div>
             <p className="text-[11px] text-[var(--text-muted)]">
-              系統僅擷取中心區域的平均光影變化推算心率與呼吸節奏，結束後自動關閉相機指示燈。
+              系統僅擷取中心區域的平均光影變化估算節律趨勢（非醫療量測），結束後自動關閉相機。
             </p>
           </div>
         </div>
@@ -546,22 +547,22 @@ export function FacialBioScanCard({
         <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-2.5 text-xs">
           <div className="font-semibold text-[var(--accent-brand)] flex items-center gap-1.5">
             <HeartPulse className="w-3.5 h-3.5" />
-            字卡 3｜氣色心跳與呼吸節奏
+            字卡 3｜光影脈動與呼吸節奏參考
           </div>
           <div className="text-sm font-serif font-bold text-[var(--text-main)]">
             {activeRppg.qualityStatus === "valid"
-              ? `氣色活力 ${activeRppg.vitalityScore0to100} / 100`
+              ? `光影活力參考 ${activeRppg.vitalityScore0to100} / 100`
               : "光線不足・請移至明亮處重測"}
           </div>
           <div className="grid grid-cols-3 gap-2 text-center rounded-lg bg-[var(--bg-card)] p-2">
             <div>
-              <div className="text-[10px] text-[var(--text-muted)]">心率/分</div>
+              <div className="text-[10px] text-[var(--text-muted)]">估算脈動/分</div>
               <div className="font-mono font-bold text-[var(--text-main)]">
                 {activeRppg.heartRateBpm ?? "--"}
               </div>
             </div>
             <div>
-              <div className="text-[10px] text-[var(--text-muted)]">呼吸/分</div>
+              <div className="text-[10px] text-[var(--text-muted)]">估算呼吸/分</div>
               <div className="font-mono font-bold text-[var(--accent-brand)]">
                 {activeRppg.respiratoryRateBpm ?? "--"}
               </div>

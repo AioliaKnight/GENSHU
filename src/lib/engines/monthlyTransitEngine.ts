@@ -67,7 +67,7 @@ const MONTHLY_FLYING_STAR_META: Record<number, { label: string; tone: "good" | "
   5: { label: "五黃廉貞月（風控守成・忌冒進）", tone: "caution", bonus: -4 },
   6: { label: "六白武曲月（權威升遷・偏財）", tone: "good", bonus: 3 },
   7: { label: "七赤破軍月（口才變現・防漏財）", tone: "neutral", bonus: 0 },
-  8: { label: "八白左輔月（正財置產・穩賺）", tone: "good", bonus: 4 },
+  8: { label: "八白左輔月（正財置產・穩健累積）", tone: "good", bonus: 4 },
   9: { label: "九紫右弼月（當運離火・喜慶旺）", tone: "good", bonus: 4 },
 };
 

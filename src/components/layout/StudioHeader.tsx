@@ -65,7 +65,7 @@ export function StudioHeader({
                 {BRAND_IDENTITY.shortSubtitle}
               </span>
               <span className="text-[10px] font-mono tracking-[0.08em] text-[var(--text-muted)] truncate leading-snug">
-                {KB_MANIFEST.dbFileCount} 座古典原典庫 · NASA 星曆雙重校準
+                {KB_MANIFEST.dbFileCount} 座古典原典庫 · 天文星曆雙重校準
               </span>
             </div>
           </div>

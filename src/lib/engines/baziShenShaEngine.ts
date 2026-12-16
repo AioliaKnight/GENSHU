@@ -479,7 +479,7 @@ export function evaluateBaziShenSha(params: {
     pushSS("四廢日", "日柱", `${birthSeason}季逢四廢日：早年逆風鍛鍊務實韌性，善借平台與良師團隊合力最易大器晚成`);
   }
   if (TIAN_ZHUAN_BY_SEASON[birthSeason] === pillars[2].ganZhi) {
-    pushSS("天轉日", "日柱", `${birthSeason}季天轉當令：爆發力與開拓速度極快，大事配上檢查清單與減速緩衝即可穩贏`);
+    pushSS("天轉日", "日柱", `${birthSeason}季天轉當令：爆發力與開拓速度極快，大事配上檢查清單與減速緩衝最能穩健收官`);
   }
   if (DI_ZHUAN_BY_SEASON[birthSeason] === pillars[2].ganZhi) {
     pushSS("地轉日", "日柱", `${birthSeason}季地轉專旺：面對環境轉折適應力強，穩住核心基本盤再分段推進最利轉運`);

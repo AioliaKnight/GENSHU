@@ -885,7 +885,7 @@ export function KabbalahStudioPage({
           <section className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5">
             <div>
               <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
-                十質點本命行星活躍矩陣（NASA 星曆 × Liber 777）
+                十質點本命行星活躍矩陣（VSOP87 天文星曆 × Liber 777）
               </h3>
               <p className="text-[11.5px] text-[var(--text-muted)]">
                 點選任一質點卡片，立即同步聚焦上方生命之樹並檢視該質點四色階與白話解說。

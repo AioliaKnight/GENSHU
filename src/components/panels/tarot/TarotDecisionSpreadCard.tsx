@@ -22,7 +22,7 @@ export function TarotDecisionSpreadCard() {
           <div className="flex items-center gap-2 flex-wrap">
             <GitCompareArrows className="w-4 h-4 tone-gold" />
             <h3 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
-              二擇一決策對照牌陣（A vs B 七張結構與元素診斷）
+              二擇一決策對照牌陣（A vs B 七張結構與元素解析）
             </h3>
           </div>
           <p className="text-xs text-[var(--text-muted)]">
@@ -153,7 +153,7 @@ export function TarotDecisionSpreadCard() {
 
         <div className="editorial-callout callout-indigo space-y-1">
           <div className="font-bold tone-indigo">
-            牌組結構診斷（大牌 {spread.diagnostics.majorRatioPct}% · 宮廷牌 {spread.diagnostics.courtRatioPct}% · 主導元素：{spread.diagnostics.dominantElement}）
+            牌組結構解析（大牌 {spread.diagnostics.majorRatioPct}% · 宮廷牌 {spread.diagnostics.courtRatioPct}% · 主導元素：{spread.diagnostics.dominantElement}）
           </div>
           <p className="leading-relaxed text-[var(--text-main)]/90">
             {spread.diagnostics.structureNote}

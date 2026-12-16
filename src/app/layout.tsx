@@ -29,7 +29,7 @@ const cinzel = Cinzel({
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.genshu.app";
 const SITE_TITLE = "GENSHU · 玄樞｜你的天賦出廠手冊・天文實算 × 東西十脈自我覺察平台";
-const SITE_DESCRIPTION = `結合天文曆法實算與千年典籍智慧的「天賦出廠手冊」：整合真太陽時子平八字、紫微斗數、易經梅花、NASA 星曆西洋星盤、人類圖、78 張實圖塔羅、卡巴拉、奇門六爻與 ${KB_MANIFEST.dbFileCount} 座原典資料庫，透過東西十脈 6×10 共通與矛盾交叉論證，帶你看懂出生時的原廠設定與人生節奏。`;
+const SITE_DESCRIPTION = `結合天文曆法實算與千年典籍智慧的「天賦出廠手冊」：整合真太陽時子平八字、紫微斗數、易經梅花、高精度天文星曆西洋星盤、人類圖、78 張實圖塔羅、卡巴拉、奇門六爻與 ${KB_MANIFEST.dbFileCount} 座原典資料庫，透過東西十脈 6×10 共通與矛盾交叉論證，帶你看懂出生時的原廠設定與人生節奏。`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -62,7 +62,6 @@ export const metadata: Metadata = {
     "GENSHU",
     "玄樞",
     "天機玄樞",
-    "GENSHU",
   ],
   authors: [{ name: "GENSHU · 玄樞" }],
   creator: "GENSHU · 玄樞",
@@ -143,7 +142,7 @@ const JSON_LD = {
     "東西十脈 6×10 加權交叉驗證與邏輯反證",
     "真太陽時子平八字（窮通寶鑑・滴天髓・三命通會）",
     "紫微斗數三代疊宮與 36 條古賦原典",
-    "NASA VSOP87 西洋本命星盤與即時行運過境",
+    "VSOP87 高精度天文星曆西洋本命星盤與即時行運過境",
     "78 張 1910 偉特塔羅原典・實圖三軸牌面互動・3D 卡巴拉生命之樹",
     "京房六爻・梅花易數・大六壬指南・奇門遁甲 81 格・玄空飛星羅盤",
     "白話探索 × 專業命理師雙模式工作台與顧問級報告匯出",

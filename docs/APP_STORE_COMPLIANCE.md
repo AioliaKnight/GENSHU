@@ -22,9 +22,12 @@
 
 | 規範條文 | 核心要求 | GENSHU 實作對照 |
 | :--- | :--- | :--- |
+| **1.4.1 / Google Play Health** | 不得宣稱醫療診斷、醫療級心率／血壓監測或療效；凡涉鏡頭光影節律互動須明載「非醫療器材」聲明 | `FacialBioScanCard.tsx` 內建明確非醫療聲明、以「光影節律參考」取代心率／體檢用語；全站清除「處方／診斷／血壓」醫療化字詞（Test #30 守衛） |
 | **1.5 Developer Info** | 須提供有效且可開啟之支援網址與客服管道 | `/support` 頁面提供客服信箱（2 個工作日回覆）、訂閱管理教學與常見問題 |
-| **3.1.1 In-App Purchase** | iOS 內數位訂閱須走 Apple StoreKit（經 RevenueCat），嚴禁於 iOS App 內導流外部網頁刷卡或未核准加密支付 | 彈窗與法務頁已全面移除外部加密支付名稱；iOS 原生封裝啟用 StoreKit / RevenueCat |
-| **3.1.2 Subscriptions** | 購買前與條款頁須明示方案價格、週期、自動續訂（到期前 24 小時扣款）、取消路徑、回復購買與隱私／條款連結 | `PricingModal.tsx`、`LandingPageClient.tsx` 定價區與 `/terms#subscriptions` 全數對齊 `SUBSCRIPTION_COMPLIANCE_SUMMARY` |
+| **2.1 / 2.2 Completeness** | 正式上架版本不得出現 `Beta`、`搶先體驗`、`商業演示模式` 或失效外部付款按鈕 | 全面移除「Beta / 搶先體驗」標記與未開放付款選項；API 訊息不外洩環境變數或內部術語（Test #30 守衛） |
+| **2.3.7 / 4.1 Trademarks** | 中繼資料與介面文案不得暗示未授權之第三方機構或品牌背書（如 `NASA`、`ChatGPT`） | 全站中繼資料、Manifest、OG 卡與 UI 統一改用「VSOP87 高精度天文星曆」與中性說明（Test #30 守衛） |
+| **3.1.1 In-App Purchase** | iOS 內數位訂閱須走 Apple StoreKit（經 RevenueCat），嚴禁導流外部刷卡／加密支付，且須提供「回復購買」按鈕 | `PricingModal.tsx` 與 `PaywallGate.tsx` 移除加密支付與外部金流導流按鈕並內建「回復購買」鍵；iOS 原生封裝啟用 StoreKit / RevenueCat |
+| **3.1.2 Subscriptions** | 購買前與條款頁須清楚標示實際計費總額與週期、折扣準確度、自動續訂（到期前 24 小時扣款）、取消路徑、回復購買與隱私／條款連結 | `PricingModal.tsx`、`PaywallGate.tsx`、`LandingPageClient.tsx` 定價區與 `/terms#subscriptions` 全數顯眼標示年／月實付總額並對齊 `SUBSCRIPTION_COMPLIANCE_SUMMARY` |
 | **4.2 Minimum Functionality** | 不可為單純套殼網頁；具備離線確定性推演、原生觸控體驗與獨立價值 | 65 座離線原典庫、零網路確定性排盤、Capacitor 原生推播／偏好儲存整合 |
 | **4.3 & 免責聲明** | 命理／占卜類 App 須誠實標示娛樂／自我覺察性質，不得宣稱醫療、心理治療或金融保證 | `/terms`、`CommercialInfoModal` 與全站頁尾明載反宿命論與非醫療／非投資免責聲明（Test #23 守衛） |
 | **5.1.1(i)-(v) Privacy & Deletion** | 明確揭露資料蒐集與用途；提供 App 內與公開網頁之資料／帳號刪除機制 | `/privacy` 完整呈現資料明細表；`/privacy#data-deletion` 與 `/support#data-deletion` 內建 `LocalDataEraserCard`（兩段確認立即清空 `mingli_*`、`genshu_*` 與 IndexedDB）＋ `privacy@genshu.app` 7 工作日刪除 SLA |
@@ -55,7 +58,7 @@
 ## 4. 每次發版前合規檢查指令
 
 ```bash
-npm run verify   # 驗證 Test #23/#25/#30/#48/#70（含 /privacy /terms /support、無外部未核准金流字樣與零開源外洩）
+npm run verify   # 驗證 Test #23/#25/#30/#48/#70（含 /privacy /terms /support、無外部金流導流、無 Beta 標記、非醫療聲明、無未授權商標與零開源外洩）
 npm run build    # 確認 /privacy、/terms、/support、/sitemap.xml、/llms.txt 全數靜態建置通過
 npm run test:e2e # 確認 /privacy、/terms、/support 於 Desktop/Mobile × Yang/Yin 皆 HTTP 200、0 橫向溢出、WCAG 2.2 AA 全過
 ```

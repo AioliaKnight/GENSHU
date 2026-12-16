@@ -52,11 +52,11 @@ export function AiChartExportCard({
           <div className="flex items-center gap-2 flex-wrap">
             <Code2 className="w-4 h-4 tone-gold" />
             <h3 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
-              AI 專用精準命盤上下文包（一鍵貼入 Claude / ChatGPT / Gemini）
+              結構化命盤上下文匯出（Markdown / JSON 標準格式）
             </h3>
           </div>
           <p className="text-xs text-[var(--text-muted)]">
-            直接輸出已經過確定性精算的四柱、紫微、星盤與人類圖標準化上下文，避免外部 AI 對話自行排盤算錯干支與宮位。
+            直接輸出已經過確定性天文精算的四柱、紫微、星盤與人類圖標準化摘要，方便個人歸檔保存或匯入外部研究筆記。
           </p>
         </div>
 
@@ -95,7 +95,7 @@ export function AiChartExportCard({
           className="w-full sm:w-auto min-h-[42px] px-4 py-2 rounded-xl btn-imperial font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.98]"
         >
           {copiedMode === "md" ? <Check className="w-3.5 h-3.5" /> : <Sparkles className="w-3.5 h-3.5" />}
-          {copiedMode === "md" ? "已複製 AI 提示詞包" : "一鍵複製 AI 對話提示詞"}
+          {copiedMode === "md" ? "已複製結構化摘要" : "一鍵複製 Markdown 摘要"}
         </button>
 
         <button

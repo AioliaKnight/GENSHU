@@ -114,7 +114,7 @@ export function ExperimentalLabBadgeBanner({
                   color: "var(--btn-primary-text)",
                 }}
               >
-                實驗室搶先體驗・Beta
+                活盤互動空間・本機演算
               </span>
               <span className="text-[11px] text-[var(--text-muted)]">
                 獨立運作・不影響現有經典排盤
@@ -139,7 +139,7 @@ export function ExperimentalLabBadgeBanner({
           {
             id: "lab" as const,
             title: "開始體驗・互動活盤工具",
-            sub: "4 步驟體驗盤面體檢、狀態快測、跨文化世界線與深度校準",
+            sub: "4 步驟體驗盤面校準、狀態快測、跨文化世界線與深度微調",
             icon: Wand2,
           },
           {
@@ -243,7 +243,7 @@ export function LivingChartMarketingLanding({
       code: "02",
       title: "02 · 身心與氣色",
       count: 5,
-      summary: "出生時辰體檢、五行紫微、30 秒身心快篩，以及鏡頭氣色與疲勞感測。",
+      summary: "出生時辰校準、五行紫微、30 秒狀態快篩，以及鏡頭氣色與光影節律互動（非醫療）。",
     },
     {
       tab: "explore",
@@ -257,7 +257,7 @@ export function LivingChartMarketingLanding({
       code: "04",
       title: "04 · 專屬導航",
       count: 7,
-      summary: "五行實測氣機、十神張力、四層用神切換、安全誤差範圍與今日調候處方。",
+      summary: "五行實測氣機、十神張力、四層用神切換、安全誤差範圍與今日調候方案。",
     },
   ];
 
@@ -274,7 +274,7 @@ export function LivingChartMarketingLanding({
             </h2>
 
             <p className="text-sm sm:text-base leading-relaxed text-[var(--text-muted)]">
-              《活盤實驗室》以<strong>五行氣機、十神體用與四層用神流轉</strong>作為核心骨架，並把<strong>每日 15 秒打卡</strong>、<strong>鏡頭氣色與心率感測</strong>與<strong>過往大事驗證</strong>當成現實觀測器——讓傳統命盤能隨真實體感動態校正用神與調候方向，越來越貼近你的現實人生。
+              《活盤實驗室》以<strong>五行氣機、十神體用與四層用神流轉</strong>作為核心骨架，並把<strong>每日 15 秒打卡</strong>、<strong>鏡頭氣色與光影節律參考</strong>與<strong>過往大事驗證</strong>當成現實觀測器——讓傳統命盤能隨真實體感動態校正用神與調候方向，越來越貼近你的現實人生。
             </p>
 
             {/* Row 1: Primary Interactive Actions */}
@@ -518,7 +518,7 @@ export function LivingChartMarketingLanding({
               desc: "每月初一鍵封存 3 條具體的趨勢觀察，月底回來點選實際結果，就能直接算出系統這個月對你有多準。",
             },
             {
-              tag: "03・出生時辰體檢與能量流向",
+              tag: "03・出生時辰校準與能量流向",
               title: "「生時差半小時、或五行紫微說法打架怎麼辦？」",
               desc: "自動測試出生時間差 30 分鐘會不會影響結果；同時追蹤五行生剋與紫微宮位連動，當不同系統看法打架時誠實提醒你。",
             },
@@ -582,7 +582,7 @@ export function LabStageSubNav({
         {
           id: "checkup" as const,
           step: "步驟 1",
-          label: "盤面體檢（生時・能量流向・衝突天氣）",
+          label: "盤面校準（生時・能量流向・衝突天氣）",
         },
         {
           id: "wellbeing" as const,
@@ -656,7 +656,7 @@ export function NeuroSymbolicCheckupStage({
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
               <Timer className="h-4 w-4" />
-              <span>體檢一・出生時間誤差安全檢查</span>
+              <span>檢核一・出生時間誤差穩健檢查</span>
             </div>
             <h3 className="font-serif text-xl font-bold text-[var(--text-main)]">
               出生時間若誤差 ±{uncertaintyMinutes} 分鐘，你的命盤穩健度為{" "}
@@ -748,7 +748,7 @@ export function NeuroSymbolicCheckupStage({
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <Layers className="h-4 w-4" />
-            <span>體檢二・內在五行能量流向與四層調頻處方</span>
+            <span>檢核二・內在五行能量流向與四層調頻方案</span>
           </div>
           <h3 className="font-serif text-xl font-bold text-[var(--text-main)]">
             你的能量疏通關鍵在於「{baziAudit.bottleneckElement}」
@@ -859,7 +859,7 @@ export function NeuroSymbolicCheckupStage({
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
               <GitBranch className="h-4 w-4" />
-              <span>體檢三・紫微人生資源與壓力流向圖</span>
+              <span>檢核三・紫微人生資源與壓力流向圖</span>
             </div>
             <h4 className="font-serif text-lg font-bold text-[var(--text-main)]">
               看懂資源往哪裡匯聚、壓力又從哪裡連鎖而來
@@ -921,7 +921,7 @@ export function NeuroSymbolicCheckupStage({
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-gold)]">
               <Scale className="h-4 w-4" />
-              <span>體檢四・跨十脈「機會 vs. 壓力」衝突天氣</span>
+              <span>檢核四・跨十脈「機會 vs. 壓力」衝突天氣</span>
             </div>
             <h4 className="font-serif text-lg font-bold text-[var(--text-main)]">
               {dsFusion.regimeLabel}
@@ -1265,9 +1265,9 @@ export function LivingChartTheoryWhitepaper({
     },
     {
       code: "第 2 層",
-      name: "生時誤差體檢 × 能量流通網",
+      name: "生時誤差檢核 × 能量流通網",
       plain: "自動測試生時差半小時會不會影響結果，並把五行與紫微看成會互相生剋帶動的立體網路。",
-      tags: ["生時體檢", "雙向流通"],
+      tags: ["生時校準", "雙向流通"],
     },
     {
       code: "第 3 層",
@@ -1310,7 +1310,7 @@ export function LivingChartTheoryWhitepaper({
     howItWorks: string;
   }> = [
     {
-      badge: "原理 01・生時誤差體檢",
+      badge: "原理 01・生時誤差檢核",
       group: "classical",
       humanTitle: "像導航定位圓圈一樣，誠實告訴你「生時誤差範圍」",
       metaphor:
@@ -1420,15 +1420,15 @@ export function LivingChartTheoryWhitepaper({
         "從你的連續紀錄找出跨日牽動箭頭、對照重大轉折前後的真實變化，並在三大目標間挑出最抗波動的平衡點。",
     },
     {
-      badge: "原理 11・鏡頭氣色與疲勞感測",
+      badge: "原理 11・鏡頭氣色與光影節律互動",
       group: "psych",
-      humanTitle: "從眉眼與呼吸心跳，抓出你是不是「嘴上說沒事、身體在硬撐」",
+      humanTitle: "從眉眼狀態與光影節律，覺察自己是不是「嘴上說沒事、其實太累了」",
       metaphor:
         "像經驗老到的教練一眼看出你眼神已經累了，所有分析都在你的裝置記憶體裡完成，畫面拍完即丟、絕不上傳。",
       problem:
         "純靠問卷自評容易受「想表現得很好」的偏差影響，而傳統看相又常流於沒有根據的標籤。",
       howItWorks:
-        "透過瀏覽器相機在本機分析眉眼疲勞度、氣色印象與非接觸式呼吸心跳節律，若沒開相機也能用情境模擬體驗。",
+        "透過裝置相機在本機分析眉眼疲勞度、氣色印象與非接觸式光影呼吸節律參考（僅供日常覺察，非醫療器材或診斷），若沒開相機也能用情境範例體驗。",
     },
   ];
 

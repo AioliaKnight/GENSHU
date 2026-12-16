@@ -131,7 +131,7 @@ export async function syncBackgroundWebPushSubscription(
   if (typeof window === "undefined" || !("serviceWorker" in navigator) || !("PushManager" in window)) {
     return {
       mode: "local_pwa_only",
-      message: "目前裝置使用純本機 PWA 提醒模式（無需背景推播伺服器）。",
+      message: "目前裝置使用本機提醒模式，提醒設定僅保存在您的裝置。",
     };
   }
   try {
@@ -144,7 +144,7 @@ export async function syncBackgroundWebPushSubscription(
     if (!cfg.vapidConfigured || !cfg.publicKey) {
       return {
         mode: "local_pwa_only",
-        message: cfg.setupHint || "已啟用本機 PWA 提醒模式（未設定 VAPID 雲端金鑰）。",
+        message: "已啟用本機每日提醒模式，提醒時間僅保存在您的裝置。",
       };
     }
 
@@ -171,7 +171,7 @@ export async function syncBackgroundWebPushSubscription(
   } catch {
     return {
       mode: "local_pwa_only",
-      message: "已啟用本機 PWA 提醒模式（HTTPS / 行動端加入主畫面後即可穩定運作）。",
+      message: "已啟用本機每日提醒模式（加入主畫面後可獲得更穩定的開啟體驗）。",
     };
   }
 }

@@ -102,6 +102,34 @@ export async function run(ctx) {
 
     const pricingSrc = fs.readFileSync("src/components/common/PricingModal.tsx", "utf-8");
     assert.ok(pricingSrc.includes("SUBSCRIPTION_COMPLIANCE_SUMMARY") && pricingSrc.includes('href="/terms#subscriptions"') && pricingSrc.includes('href="/privacy"'), "PricingModal must display store subscription compliance disclosure and links to /terms and /privacy");
+    assert.ok(pricingSrc.includes("回復購買"), "PricingModal must expose a visible Restore Purchases action (Apple 3.1.1)");
+    assert.equal(/binance_pay|加密支付|LINE Pay/.test(pricingSrc), false, "PricingModal must not expose unapproved external/crypto payment steering controls");
+
+    const paywallSrc = fs.readFileSync("src/components/common/PaywallGate.tsx", "utf-8");
+    assert.equal(/LINE Pay|Apple Pay/.test(paywallSrc), false, "PaywallGate must use store-neutral billing wording");
+    assert.ok(paywallSrc.includes('href="/terms#subscriptions"') && paywallSrc.includes('href="/privacy"'), "PaywallGate must link to /terms#subscriptions and /privacy");
+
+    const checkoutSrc = fs.readFileSync("src/app/api/checkout/route.ts", "utf-8");
+    assert.equal(/binance_pay|商業演示模式|STRIPE_SECRET_KEY \/ ECPAY/.test(checkoutSrc), false, "Checkout API must not expose crypto providers or raw developer jargon to consumers");
+
+    const facialScanSrc = fs.readFileSync("src/components/panels/FacialBioScanCard.tsx", "utf-8");
+    assert.ok(facialScanSrc.includes("非醫療聲明") && facialScanSrc.includes("並非醫療器材"), "FacialBioScanCard must include an explicit non-medical disclaimer (Apple 1.4.1 / Google Play Health)");
+
+    const livingExpSrc = fs.readFileSync("src/components/panels/LivingChartExperimentalSections.tsx", "utf-8");
+    assert.equal(/搶先體驗|・Beta/.test(livingExpSrc), false, "Production UI must not display Beta / early-access badges (Apple 2.2)");
+
+    const landingSrc = fs.readFileSync("src/components/landing/LandingPageClient.tsx", "utf-8");
+    assert.equal(landingSrc.includes("ChatGPT"), false, "LandingPageClient must not name third-party AI trademarks");
+    assert.equal(landingSrc.includes("約 US${"), false, "LandingPageClient must not render double dollar sign US$$ on pricing cards");
+
+    for (const metaFile of ["src/app/layout.tsx", "src/app/manifest.ts", "src/app/opengraph-image.tsx", "src/lib/seoRoutes.ts"]) {
+      const mSrc = fs.readFileSync(metaFile, "utf-8");
+      assert.equal(mSrc.includes("NASA"), false, `${metaFile} must use VSOP87/astronomical ephemeris wording without unendorsed NASA trademark`);
+    }
+
+    const pushApiSrc = fs.readFileSync("src/app/api/push/subscribe/route.ts", "utf-8");
+    const pushLibSrc = fs.readFileSync("src/lib/pwaDailyReminder.ts", "utf-8");
+    assert.equal(/VAPID 金鑰|VAPID 雲端金鑰/.test(pushApiSrc + pushLibSrc), false, "Push reminder messages must not expose internal VAPID key jargon to end users");
 
     const pwaSrc = fs.readFileSync("src/components/layout/PwaInstallBanner.tsx", "utf-8");
     assert.equal(pwaSrc.includes("43 座"), false, "PwaInstallBanner.tsx must not contain stale 43-DB copy");

@@ -382,7 +382,7 @@ export const PERIOD9_24_MOUNTAIN_DB: Record<string, Period9MountainEntry> = {
     yuanLong: "地元龍",
     period9Pattern: "收山出煞（動靜分明）",
     verdictTier: "須調",
-    spatialFocus: "戌為火庫，九運離火入庫須防內耗與血壓／睡眠過燥，重在「沉靜舒壓」。",
+    spatialFocus: "戌為火庫，九運離火入庫須防內耗與情緒睡眠過燥，重在「沉靜舒壓」。",
     wealthActivation: "西北戌位宜選素雅米白、淺灰與天然石材，沉降躁氣轉化為穩重資產力。",
     remedyNote: "西北為一家之主乾位，切忌作為雜物儲藏室或堆放紅色電暖器。",
     classicalQuote: "戌為火庫，得靜土涵養則威而不猛。",
@@ -621,7 +621,7 @@ export const SPECIAL_STAR_COMBOS: Record<string, Omit<StarComboVerdict, "pairKey
     title: "二九火生病土・高能易倦須節制",
     tier: "煞疊須化",
     classicalHint: "九紫旺火生旺二黑土煞，短期看似熱鬧，實則耗氣易發炎上火。",
-    plainAdvice: "別被表面忙碌迷惑而忽略睡眠與血壓警訊，減少在此方進行高強度加班。",
+    plainAdvice: "別被表面忙碌迷惑而忽略睡眠與身心休息警訊，減少在此方進行高強度加班。",
     remedy: "改用素雅米白與圓形銅器洩土降火，移開過於刺眼的紅紫燈具。",
   },
 
@@ -752,7 +752,7 @@ export const SPECIAL_STAR_COMBOS: Record<string, Omit<StarComboVerdict, "pairKey
   "5-9": {
     title: "五九火炎土燥・防急躁過勞",
     tier: "煞疊須化",
-    classicalHint: "九紫生助五黃土煞，旺火催土，需防血壓睡眠波動與情緒衝動。",
+    classicalHint: "九紫生助五黃土煞，旺火催土，需防作息睡眠波動與情緒衝動。",
     plainAdvice: "雖有高能量衝勁，但易因心急出錯或過勞耗神；此方宜靜不宜折騰。",
     remedy: "移開紅色發熱電器，改置白色圓瓷或銅器以金洩土降溫。",
   },
@@ -780,7 +780,7 @@ export const SPECIAL_STAR_COMBOS: Record<string, Omit<StarComboVerdict, "pairKey
     remedy: "置黃玉、陶瓷器皿或乾淨保險收納盒，穩穩鎖住財氣。",
   },
   "6-9": {
-    title: "六九火燒天門・防上司壓力與頭痛血壓",
+    title: "六九火燒天門・防上司壓力與身心緊繃",
     tier: "煞疊須化",
     classicalHint: "《飛星賦》：火燒天門，九紫離火剋六白乾金，主高壓急躁與長輩健康提醒。",
     plainAdvice: "九運最經典的「火剋乾金」組合！高效率背後易有頭痛、失眠或與主管頂撞，以土通關即解。",

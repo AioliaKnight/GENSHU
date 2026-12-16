@@ -31,8 +31,8 @@ export async function GET() {
     publicKey: vapidConfigured ? publicKey : null,
     mode: vapidConfigured ? "web_push_vapid" : "local_pwa_only",
     setupHint: vapidConfigured
-      ? "VAPID 背景推播已就緒，App 關閉狀態亦可接收每日活盤提醒。"
-      : "目前尚未於環境變數設定 VAPID 金鑰，系統已自動優雅降級為 100% 本機 PWA 通知模式。",
+      ? "背景每日提醒已就緒，可依排程接收活盤提醒。"
+      : "已啟用本機每日提醒模式，提醒時間僅保存在您的裝置。",
   });
 }
 
@@ -71,8 +71,8 @@ export async function POST(req: NextRequest) {
       timezone,
       endpointOrigin: new URL(endpoint).origin,
       message: vapidReady
-        ? `已驗證 Web Push 訂閱端點（每日 ${reminderTime} · ${timezone}）。`
-        : "已驗證推播訂閱格式；目前處於本機 PWA 提醒模式，設定 VAPID 金鑰與排程資料庫後即可啟用背景推播。",
+        ? `已啟用每日背景提醒（每日 ${reminderTime} · ${timezone}）。`
+        : "已啟用本機每日提醒模式，提醒設定僅保存在您的裝置。",
     });
   } catch {
     return NextResponse.json(

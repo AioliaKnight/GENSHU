@@ -2,6 +2,18 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.41] - 2026-12-17
+### Improved & Cleaned (Full-Site Dual-Platform Store Copy Compliance Hardening)
+- **訂閱計費與 Apple 3.1.1 / 3.1.2 透明化升級（`PricingModal.tsx`, `PaywallGate.tsx`, `/api/checkout/route.ts`, `LandingPageClient.tsx`, `entitlements.ts`）**：
+  - 全面自 `PricingModal.tsx`、`PaywallGate.tsx` 與 `/api/checkout` 移除 `binance_pay`（加密支付）及外部刷卡／LINE Pay 導流按鈕，改採商店中立計費文案，並於 `PricingModal.tsx` 內建「回復購買」按鈕與顯眼標示年繳／月繳實付總額。
+  - 修正首頁定價卡 `US$$9.9/mo` 雙重貨幣符號錯誤，將「省 30%」精準校準為「最高省 30%」，並於 `PaywallGate.tsx` 補上 `/terms#subscriptions` 與 `/privacy` 直連；清除結帳與推播 API 回應中的開發者術語（`商業演示模式`、環境變數名稱、`VAPID 金鑰`）。
+- **非醫療聲明與健康／理財誇大詞彙淨化（Apple 1.4.1 / Google Play Health）**：
+  - 於 `FacialBioScanCard.tsx` 內建明確非醫療器材聲明，並與 `facialBioSignalEngine.ts`、`LivingChartExperimentalSections.tsx`、`LivingChartWorkspaceNav.tsx` 同步將「心率／心跳／體檢／處方／模擬」調整為「光影節律參考／校準檢核／調候方案／情境範例」（並修正 20 秒／8 秒掃描時長不一致）。
+  - 淨化全站 UI 與原典資料庫中的醫療化用語（「診斷」改為「解析」、移除「血壓」醫療暗示）及金融過度保證詞彙（「穩賺／穩贏」改為「穩健累積／穩健控管風險」），並於首頁與工作台頁尾補齊「非醫療、法律或投資建議」提醒。
+- **App 完整度（Apple 2.2）與第三方商標淨化（Apple 2.3.7 / 4.1）**：
+  - 移除活盤實驗室「實驗室搶先體驗・Beta」標記；清除全站中繼資料、Manifest、OG 卡、標頭、百科與匯出報告中的未授權第三方商標字樣（`NASA` 全面統一為 `VSOP87 高精度天文星曆`，首頁 FAQ 與命盤匯出卡移除 `ChatGPT / Claude / Gemini` 品牌名稱），並去除 `layout.tsx` 重複關鍵字。
+- **強化自動化合規守衛與規範文件**：於 `scripts/tests/03-api-and-routes.mjs` Test #30 新增完整商店文案回歸斷言（涵蓋無加密／外部金流導流、回復購買、非醫療聲明、零 Beta 標記、零未授權商標、零開發者術語），並同步更新 `docs/APP_STORE_COMPLIANCE.md`。
+
 ## [v11.40] - 2026-12-17
 ### Added & Improved (Dual-Platform App Store & Google Play Legal/Privacy Compliance Suite)
 - **新增單一來源法務合規模組與三座獨立靜態公開路由（`src/lib/legal.ts`, `/privacy`, `/terms`, `/support`）**：

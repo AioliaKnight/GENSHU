@@ -32,7 +32,7 @@ export function YangzhaiGuaCard() {
           </div>
           <div>
             <h3 className="font-serif-editorial font-bold text-sm sm:text-base">
-              易經陽宅・九宮名位卦象診斷
+              易經陽宅・九宮名位卦象解析
             </h3>
             <p className="text-[11px] text-[var(--text-muted)]">
               重「神」不重「形」：依家庭成員身分 × 臥室／書房方位合成六十四卦

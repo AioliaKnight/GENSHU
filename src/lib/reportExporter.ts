@@ -77,7 +77,7 @@ export function buildMarkdownDossier(
     "",
     `### 2. 紫微斗數 × 西洋星盤 × 人類圖`,
     `- **紫微斗數**：${zw.fiveElementsClass}｜主格局：${zw.patternBadges.join("、") || "正格"}｜${data.meta.targetYear} 流年壓力 ${zw.targetYearInfo.pressureScore}/100`,
-    `- **西洋星盤（NASA VSOP87）**：太陽 ${nc.sunSign} ｜ 月亮 ${nc.moonSign} ｜ 上升 ${nc.ascendantSign} ｜ 天頂 ${nc.midheavenSign}`,
+    `- **西洋星盤（VSOP87 星曆）**：太陽 ${nc.sunSign} ｜ 月亮 ${nc.moonSign} ｜ 上升 ${nc.ascendantSign} ｜ 天頂 ${nc.midheavenSign}`,
     `- **人類圖設計**：${hd.type} ${hd.profile}｜內在權威：${hd.authority}｜已定義中心：${hd.definedCenters.join("、") || "反映型"}`,
     ...(data.vedicNakshatra
       ? [
@@ -168,7 +168,7 @@ export function buildAiReadyPrompt(data: UnifiedAnalysisResponse, userName: stri
     `- 八字四柱：${bz.pillars.map((p) => `${p.label}${p.ganZhi}（${p.tenGod}・${p.lifeStage}・${p.naYin}）`).join("｜")}`,
     `- 日主格局：${bz.dayMaster.gan}${bz.dayMaster.element}・${bz.dayMaster.patternName}（${bz.dayMaster.strengthLabel} ${bz.dayMaster.strengthScore}/100）｜喜用【${bz.dayMaster.xiYong.join("、")}】｜忌神【${bz.dayMaster.jiShen.join("、")}】`,
     `- 紫微斗數：${zw.fiveElementsClass}｜格局：${zw.patternBadges.join("、") || "正格"}｜${data.meta.targetYear} 流年壓力 ${zw.targetYearInfo.pressureScore}/100`,
-    `- 西洋星盤（NASA VSOP87）：太陽 ${nc.sunSign}｜月亮 ${nc.moonSign}｜上升 ${nc.ascendantSign}｜天頂 ${nc.midheavenSign}`,
+    `- 西洋星盤（VSOP87 星曆）：太陽 ${nc.sunSign}｜月亮 ${nc.moonSign}｜上升 ${nc.ascendantSign}｜天頂 ${nc.midheavenSign}`,
     `- 人類圖：${hd.type} ${hd.profile}｜內在權威：${hd.authority}｜通道：${(hd.channels || []).map((c) => `${c.id}(${c.name})`).join("、") || "無完整通道"}`,
     ...(vn
       ? [

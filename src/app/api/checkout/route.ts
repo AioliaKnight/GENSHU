@@ -7,18 +7,17 @@ import {
   rateLimitExceededResponse,
 } from "@/lib/apiGuard";
 
-const VALID_PROVIDERS = new Set(["stripe", "ecpay", "binance_pay"]);
+const VALID_PROVIDERS = new Set(["stripe", "ecpay"]);
 
 /**
- * Commercial Checkout Endpoint (Ready-to-Wire Payment Gateway Architecture)
+ * Commercial Checkout Endpoint (Store-Compliant Billing Architecture)
  *
- * Future Payment Integration Points:
- * 1. Stripe Checkout (Global Cards / Apple Pay / Google Pay): set STRIPE_SECRET_KEY
- * 2. ECPay / NewebPay (Taiwan Credit Card / ATM / LINE Pay): set ECPAY_MERCHANT_ID
- * 3. Binance Pay (Crypto USDT/USDC instant unlock): set BINANCE_PAY_API_KEY
+ * Supported Web Payment Integration Points (iOS/Android native apps use official IAP):
+ * 1. Stripe Checkout (Global Web Checkout): set STRIPE_SECRET_KEY
+ * 2. ECPay / NewebPay (Taiwan Web Checkout): set ECPAY_MERCHANT_ID
  *
- * When NEXT_PUBLIC_PAYWALL_MODE !== "enforced", returns a sandbox unlock token so the
- * owner can test the full Free -> Pro -> Master commercial upgrade flow immediately.
+ * When NEXT_PUBLIC_PAYWALL_MODE !== "enforced", returns an open-preview activation
+ * response so users can experience Free -> Pro -> Master without being charged.
  */
 export async function POST(request: Request) {
   const rl = checkRateLimit(request, {
@@ -31,7 +30,7 @@ export async function POST(request: Request) {
   const parsed = await parseJsonBody<{
     tier?: PlanTier;
     billingCycle?: "monthly" | "yearly";
-    provider?: "stripe" | "ecpay" | "binance_pay";
+    provider?: "stripe" | "ecpay";
   }>(request, { maxBytes: 4_096 });
   if (!parsed.ok) {
     return apiErrorResponse(parsed.status, parsed.error, rl.headers);
@@ -47,26 +46,25 @@ export async function POST(request: Request) {
 
   const hasLiveGateway =
     Boolean(process.env.STRIPE_SECRET_KEY) ||
-    Boolean(process.env.ECPAY_MERCHANT_ID) ||
-    Boolean(process.env.BINANCE_PAY_API_KEY);
+    Boolean(process.env.ECPAY_MERCHANT_ID);
 
   if (process.env.NEXT_PUBLIC_PAYWALL_MODE === "enforced" && !hasLiveGateway) {
     return apiErrorResponse(
       503,
-      "尚未在環境變數中設定金流密鑰（STRIPE_SECRET_KEY / ECPAY_MERCHANT_ID / BINANCE_PAY_API_KEY）。",
+      "線上結帳服務暫時維護中，請稍後再試或聯絡客服 support@genshu.app。",
       rl.headers
     );
   }
 
-  // Demo / Sandbox instant activation response (replace with real gateway checkoutUrl when live)
+  // Open-preview activation response (no real charge when paywall is not enforced)
   return NextResponse.json(
     {
-      mode: hasLiveGateway ? "live_gateway_ready" : "commercial_sandbox",
+      mode: hasLiveGateway ? "live_gateway_ready" : "open_preview",
       activatedTier: tier,
       billingCycle,
       provider,
       checkoutUrl: null,
-      message: `已透過商業演示模式啟用「${tier === "master" ? "顧問旗艦版 Master" : "深度覺察版 Pro"}」，正式上線時可直接串接 ${provider} 跳轉結帳頁。`,
+      message: `目前為開放體驗期間，已為您啟用「${tier === "master" ? "顧問旗艦版 Master" : "深度覺察版 Pro"}」，本次不會產生任何扣款。`,
     },
     { headers: rl.headers }
   );

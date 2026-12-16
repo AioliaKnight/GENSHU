@@ -11,13 +11,12 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
-  CreditCard,
   Crown,
   Info,
   Lock,
+  RotateCcw,
   ShieldCheck,
   Sparkles,
-  Wallet,
 } from "lucide-react";
 
 interface PricingModalProps {
@@ -46,7 +45,6 @@ export function PricingModal({
   onClose,
 }: PricingModalProps) {
   const [billing, setBilling] = useState<"monthly" | "yearly">("yearly");
-  const [provider, setProvider] = useState<"stripe" | "ecpay" | "binance_pay">("ecpay");
   const [processingTier, setProcessingTier] = useState<PlanTier | null>(null);
   const checkoutAbortRef = useRef<AbortController | null>(null);
   useEffect(() => {
@@ -59,10 +57,22 @@ export function PricingModal({
 
   const enforced = isPaywallEnforced();
 
+  const handleRestorePurchases = () => {
+    if (currentTier !== "free") {
+      setNotice(
+        `已確認您目前的「${currentTier === "master" ? "顧問旗艦版 Master" : "深度覺察版 Pro"}」方案權益有效。若更換裝置，請於原訂購平台登入同一帳號回復購買。`
+      );
+      return;
+    }
+    setNotice(
+      "未偵測到本機有效訂閱紀錄。若您曾透過 App Store、Google Play 或原訂購帳號購買，請確認登入相同商店帳號後重試，或前往支援中心查詢回復購買步驟。"
+    );
+  };
+
   const handleCheckout = async (tier: PlanTier) => {
     if (tier === "free") {
       onSelectTier("free");
-      setNotice("已切換回探索入門版。");
+      setNotice("已切換回免費探索版。");
       return;
     }
 
@@ -76,7 +86,7 @@ export function PricingModal({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         signal: controller.signal,
-        body: JSON.stringify({ tier, billingCycle: billing, provider }),
+        body: JSON.stringify({ tier, billingCycle: billing, provider: "stripe" }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -175,33 +185,24 @@ export function PricingModal({
                     : "bg-[var(--accent-brand-bg)] tone-brand"
                 }`}
               >
-                省 30%
+                最高省 30%
               </span>
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 text-xs">
-            {(
-              [
-                ["ecpay", "台灣信用卡 / LINE Pay", ShieldCheck],
-                ["stripe", "國際卡 / Apple Pay", CreditCard],
-                ["binance_pay", "加密支付", Wallet],
-              ] as const
-            ).map(([id, label, Icon]) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setProvider(id)}
-                className={`px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 cursor-pointer border transition-colors ${
-                  provider === id
-                    ? "bg-[var(--accent-brand-bg)] tone-brand font-bold border-[var(--accent-brand)]/45"
-                    : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                {label}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)]">
+              <ShieldCheck className="w-3.5 h-3.5 tone-brand" />
+              {enforced ? "依官方平台安全計費管道結帳" : "開放體驗模式・免費預覽全方案"}
+            </span>
+            <button
+              type="button"
+              onClick={handleRestorePurchases}
+              className="px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[var(--text-secondary)] hover:text-[var(--text-main)] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5 tone-brand" />
+              回復購買
+            </button>
           </div>
         </div>
 
@@ -221,8 +222,12 @@ export function PricingModal({
               plan.monthlyPriceTwd === 0
                 ? "NT$ 0"
                 : billing === "yearly"
-                ? `NT$ ${Math.round(plan.yearlyPriceTwd / 12)}`
+                ? `NT$ ${plan.yearlyPriceTwd.toLocaleString()}`
                 : `NT$ ${plan.monthlyPriceTwd}`;
+            const priceUnit =
+              plan.monthlyPriceTwd === 0 ? "" : billing === "yearly" ? "/ 年" : "/ 月";
+            const monthlyEquiv =
+              plan.monthlyPriceTwd > 0 ? Math.round(plan.yearlyPriceTwd / 12) : 0;
 
             return (
               <div
@@ -267,17 +272,17 @@ export function PricingModal({
                         {displayPrice}
                       </span>
                       {plan.monthlyPriceTwd > 0 && (
-                        <span className="text-xs text-[var(--text-muted)]">/ 月</span>
+                        <span className="text-xs text-[var(--text-muted)]">{priceUnit}</span>
                       )}
                     </div>
                     {plan.monthlyPriceTwd > 0 && (
                       <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
                         {billing === "yearly"
-                          ? `年繳 NT$ ${plan.yearlyPriceTwd.toLocaleString()}（現省 NT$ ${(
+                          ? `平均約 NT$ ${monthlyEquiv} / 月（現省 NT$ ${(
                               plan.monthlyPriceTwd * 12 -
                               plan.yearlyPriceTwd
-                            ).toLocaleString()}）`
-                          : `約 ${plan.monthlyPriceUsd} USD · 隨時可取消`}
+                            ).toLocaleString()} / 年）`
+                          : `約 ${plan.monthlyPriceUsd} USD / 月 · 自動續訂可隨時取消`}
                       </div>
                     )}
                   </div>

@@ -23,7 +23,7 @@ export function GET() {
 > ${BRAND_IDENTITY.englishTagline}
 
 ## Core Architecture & Differentiation
-- **Zero-Hallucination Deterministic Astronomical Core**: All birth charts use true solar time (longitude + Equation of Time), historical DST guards, NASA VSOP87 planetary ephemeris, and traditional lunisolar astronomical calendars. Identical birth inputs produce 100% reproducible outputs.
+- **Zero-Hallucination Deterministic Astronomical Core**: All birth charts use true solar time (longitude + Equation of Time), historical DST guards, VSOP87 planetary ephemeris, and traditional lunisolar astronomical calendars. Identical birth inputs produce 100% reproducible outputs.
 - **Knowledge Corpus**: ${KB_MANIFEST.dbFileCount} structured classical East-West canon databases (${KB_MANIFEST.totalLines.toLocaleString()} lines), including Qiongtong Baojian (120), Sanming Tonghui (120), Ditiansui (10), BaZi ShenSha (56), ZiWei Flying SiHua (48), Qimen 81 Patterns, Zhouyi 64 Hexagrams & 384 YaoCi, Rider-Waite Tarot (78), Gene Keys (64), and Vedic Dashas & Yogas.
 - **Seven Pillars of Destiny Philosophy**: 一命二運三風水，四積陰德五讀書，六名七相. East-West cross-verification uses a calibrated 3-tier hierarchy (BaZi 25% + ZiWei 22% as Eastern primary core; Western Natal 16% + Vedic 10% + Human Design 9% as Western primary core; Nameology 2% secondary modifier).
 - **100% Privacy-First Local Architecture**: Birth profiles and personal vaults stay strictly in local browser storage with zero cloud account tracking or server-side birth-data persistence.

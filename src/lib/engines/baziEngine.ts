@@ -960,7 +960,7 @@ export function calculateBazi(input: BirthInput): BaziResult {
   )[0];
   const healthMap: Record<ElementName, string> = {
     木: "肝膽、筋骨、視力疲勞與情緒舒展",
-    火: "心血管、睡眠節律、血壓與用腦過度上火",
+    火: "睡眠節律、情緒張力與用腦過度疲勞（僅供日常起居參考，非醫療建議）",
     土: "脾胃消化、代謝濕氣與規律飲食節奏",
     金: "呼吸系統、鼻喉過敏、皮膚與肩頸緊繃",
     水: "腎氣泌尿、下肢循環、耳鳴與熬夜透支",

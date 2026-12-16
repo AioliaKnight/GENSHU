@@ -217,7 +217,7 @@ export const STEM_DOMAIN_PLAYBOOK_DB: Record<string, StemDomainPlaybook> = {
     },
     wealth: {
       verdictLead: "己土理財靠「精準現金流紀律＋細水長流複利」",
-      actionTip: "己土擅長精打細算，最忌因熟人推薦而投入看不懂的高風險標的；守住核心定投與現金流表最穩贏。",
+      actionTip: "己土擅長精打細算，最忌因熟人推薦而投入看不懂的高風險標的；守住長期紀律與現金流規劃最穩妥。",
     },
     love: {
       verdictLead: "己土在關係裡細心體貼，最適合懂得回饋、生活節奏踏實的長久伴侶",
@@ -257,7 +257,7 @@ export const STEM_DOMAIN_PLAYBOOK_DB: Record<string, StemDomainPlaybook> = {
       redFlag: "遇到情緒問題只想快速講道理結案，忽略伴侶當下其實只需要被傾聽與安撫",
     },
     health: {
-      scenarioHook: "庚金意志強硬、常把不適硬吞下去，長期高壓最易傷呼吸系統、筋骨勞損與血壓波動",
+      scenarioHook: "庚金意志強硬、常把不適硬吞下去，長期高壓最易帶來肩頸緊繃、過度疲勞與睡眠節律失衡",
       actionTip: "庚金修復首重「規律重訓＋深呼吸拉筋」：用有節奏的體能訓練釋放壓力，並嚴守年度健檢。",
       redFlag: "把身體痠痛或胸悶當成小事硬撐，直到急性發炎或運動拉傷才被迫休息",
     },

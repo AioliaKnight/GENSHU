@@ -457,7 +457,7 @@ export function buildMasterSynthesis(params: {
       brightSide: `${patEd.upside} 搭配紫微【${ziwei.patternBadges[0]}】與天頂【${natalChart.midheavenSign}】，中長期極具不可替代性。`,
       hardTruth: `${dmEd.shadow} 若沒有意識到這點，實力再強也容易卡在「人際摩擦或情緒內耗」。`,
       keyTakeaway: `總斷結論：${dmEd.bottomLine} 用【${dm.patternName}】立專業壁壘，用人類圖「${humanDesign.strategy}」過濾雜音。`,
-      sources: ["八字九典", "紫微十二宮", "NASA星盤", "人類圖64閘門", "月宿與盧恩"],
+      sources: ["八字九典", "紫微十二宮", "西洋星盤", "人類圖64閘門", "月宿與盧恩"],
     },
     {
       numeral: "貳",

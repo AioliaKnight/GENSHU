@@ -177,7 +177,7 @@ const LANDING_FAQS = [
     a: "可以。只要勾選「不確定時辰」，系統會自動改用不需要出生時間的項目（如八字年月日、星座、生命靈數與塔羅等）綜合分析，依然能維持八成以上的準確度，不會硬湊結果。",
   },
   {
-    q: "這跟直接問 ChatGPT 或一般 AI 算命有什麼不同？",
+    q: "這跟直接問一般生成式聊天機器人有什麼不同？",
     a: `一般聊天機器人算八字或排星盤常常會算錯干支、每次回答前後不一。GENSHU 的所有排盤都由天文曆法公式直接計算，同樣的生日不論算幾次都 100% 一致；同時把 ${KB_MANIFEST.dbFileCount} 本古今典籍翻成好懂的生活白話，每一句建議都有實際命盤依據。`,
   },
   {
@@ -1171,8 +1171,7 @@ export function LandingPageClient() {
                               </span>
                             </div>
                             <div className="text-[11px] font-mono text-[var(--text-muted)]">
-                              年繳 NT${plan.yearlyPriceTwd.toLocaleString()} · 約 US$
-                              {plan.monthlyPriceUsd}/mo
+                              年繳 NT${plan.yearlyPriceTwd.toLocaleString()} / 年 · 約 {plan.monthlyPriceUsd} USD/mo
                             </div>
                           </div>
                         )}
@@ -1329,7 +1328,7 @@ export function LandingPageClient() {
           <div className="flex items-center gap-2.5 flex-wrap justify-center sm:justify-start">
             <BrandLockup size="sm" variant="seal" />
             <span className="opacity-40">·</span>
-            <span>東西方命理與自我覺察書房</span>
+            <span>東西方命理與自我覺察書房（僅供文化與生活參考，非醫療、法律或投資建議）</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link href="/overview" className="hover:text-[var(--text-main)]">

@@ -33,7 +33,7 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     name: "原廠總論",
     title: "原廠總論・十脈交叉命盤總覽",
     description:
-      `結合天文曆法實算與 ${KB_MANIFEST.dbFileCount} 座古典與實戰原典庫的天賦出廠手冊：整合真太陽時子平八字、紫微斗數、易經梅花、NASA 西洋星盤、人類圖與 78 張偉特塔羅，透過東西十脈交叉論證提升自我覺察。`,
+      `結合天文曆法實算與 ${KB_MANIFEST.dbFileCount} 座古典與實戰原典庫的天賦出廠手冊：整合真太陽時子平八字、紫微斗數、易經梅花、高精度天文星曆西洋星盤、人類圖與 78 張偉特塔羅，透過東西十脈交叉論證提升自我覺察。`,
     keywords: ["GENSHU", "玄樞", "天機玄樞", "八字排盤", "紫微斗數", "西洋星盤", "人類圖", "十脈交叉驗證"],
     priority: 0.96,
     changeFrequency: "daily",
@@ -115,10 +115,10 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     slug: "natal",
     path: "/natal",
     name: "西洋本命星盤",
-    title: "NASA VSOP87 西洋本命星盤・即時行運過境與七政四餘",
+    title: "VSOP87 天文星曆西洋本命星盤・即時行運過境與七政四餘",
     description:
-      "以 NASA VSOP87 高精度星曆計算十大行星落座宮位、古典廟旺落陷、希臘 48 幸運點、即時八星逆行雷達與個人流年法達星限。",
-    keywords: ["西洋星盤", "本命盤", "NASA星曆", "水星逆行", "古典占星", "行運過境"],
+      "以 VSOP87 高精度天文星曆計算十大行星落座宮位、古典廟旺落陷、希臘 48 幸運點、即時八星逆行雷達與個人流年法達星限。",
+    keywords: ["西洋星盤", "本命盤", "天文星曆", "水星逆行", "古典占星", "行運過境"],
     priority: 0.92,
     changeFrequency: "weekly",
   },
@@ -324,7 +324,7 @@ export function resolveTabFromLocation(pathname: string, search = ""): TabKey | 
 /** Generate Metadata for the official Brand Landing Page ("/") */
 export function buildLandingMetadata(): Metadata {
   const title = "GENSHU · 玄樞｜你的天賦出廠手冊・天文實算 × 東西十脈自我覺察平台";
-  const description = `結合天文曆法實算與 ${KB_MANIFEST.dbFileCount} 座古典與實戰原典庫的天賦出廠手冊：整合真太陽時子平八字、紫微斗數、易經梅花、NASA 西洋星盤、人類圖與 78 張偉特塔羅，零 AI 幻覺確定性十脈映照。`;
+  const description = `結合天文曆法實算與 ${KB_MANIFEST.dbFileCount} 座古典與實戰原典庫的天賦出廠手冊：整合真太陽時子平八字、紫微斗數、易經梅花、高精度天文星曆西洋星盤、人類圖與 78 張偉特塔羅，確定性十脈映照。`;
   return {
     title: { absolute: title },
     description,

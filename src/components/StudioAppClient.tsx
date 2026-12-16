@@ -1466,7 +1466,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <span className="opacity-40">·</span>
                   <span className="inline-flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5 tone-jade shrink-0" />
-                    本機隱私運算・僅供自我覺察與生活規劃參考
+                    本機隱私運算・僅供自我覺察與文化參考（非醫療、法律或投資建議）
                   </span>
                   <button
                     type="button"

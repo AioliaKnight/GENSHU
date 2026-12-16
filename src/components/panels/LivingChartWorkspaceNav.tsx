@@ -85,8 +85,8 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
       {
         id: "birth-sens",
         anchorId: "lab-mod-birth-sens",
-        shortLabel: "生時安全體檢",
-        title: "出生時辰誤差安全體檢",
+        shortLabel: "生時穩健檢核",
+        title: "出生時辰誤差穩健檢核",
         badge: "時辰",
       },
       {
@@ -113,8 +113,8 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
       {
         id: "facial-scan",
         anchorId: "lab-mod-facial-scan",
-        shortLabel: "氣色神韻與心跳",
-        title: "鏡頭氣色神韻 × 眉眼疲勞 × 20 秒呼吸心跳",
+        shortLabel: "氣色與節律互動",
+        title: "鏡頭氣色印象 × 眉眼狀態 × 8 秒光影節律參考（非醫療）",
         badge: "氣色",
       },
     ],

@@ -18,7 +18,7 @@ export const CALCULATION_CONVENTIONS: CalculationConvention[] = [
   {
     system: "天文時間校準 (True Solar Time)",
     parameter: "經度平太陽時＋均時差 (EoT)＋歷史夏令時",
-    adoptedStandard: "NASA VSOP87 天文均時差（EoT）+ 台灣 (1945–1979) / 中國大陸 (1986–1991) 歷史夏令時自動校正",
+    adoptedStandard: "VSOP87 天文均時差（EoT）+ 台灣 (1945–1979) / 中國大陸 (1986–1991) 歷史夏令時自動校正",
     scientificBasis: "太陽視黃經即時計算與標準經度 (15°/hr) 偏移校正，並標示時辰/午夜 ±5 分鐘交界預警",
   },
   {
@@ -42,8 +42,8 @@ export const CALCULATION_CONVENTIONS: CalculationConvention[] = [
   {
     system: "西洋占星與印度吠陀 (Astrology & Vedic)",
     parameter: "黃道制與宮位制",
-    adoptedStandard: "西洋採回歸黃道（Tropical / NASA VSOP87）；印度吠陀採 Lahiri Ayanamsa 恆星黃道（27 月宿＋120 年 Vimshottari 大運）",
-    scientificBasis: "NASA VSOP87 真黃道星曆與恆星歲差即時換算",
+    adoptedStandard: "西洋採回歸黃道（Tropical / VSOP87）；印度吠陀採 Lahiri Ayanamsa 恆星黃道（27 月宿＋120 年 Vimshottari 大運）",
+    scientificBasis: "VSOP87 真黃道天文星曆與恆星歲差即時換算",
   },
   {
     system: "人類圖與基因天命 (Human Design & Gene Keys)",

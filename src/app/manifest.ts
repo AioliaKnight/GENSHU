@@ -14,7 +14,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/?source=pwa",
     name: `${BRAND_IDENTITY.fullName}｜你的天賦出廠手冊`,
     short_name: `${BRAND_IDENTITY.enName} ${BRAND_IDENTITY.zhName}`,
-    description: `你的天賦出廠手冊｜結合天文曆法實算與 ${KB_MANIFEST.dbFileCount} 座古典原典庫的東西十脈交叉論證平台，涵蓋八字四參合、紫微四化互飛、易經八卦梅花、NASA 西洋星盤、人類圖、78 張實圖塔羅、專屬擇吉、開運水晶與康熙命名工坊`,
+    description: `你的天賦出廠手冊｜結合天文曆法實算與 ${KB_MANIFEST.dbFileCount} 座古典原典庫的東西十脈交叉論證平台，涵蓋八字四參合、紫微四化互飛、易經八卦梅花、高精度天文星曆西洋星盤、人類圖、78 張實圖塔羅、專屬擇吉、開運水晶與康熙命名工坊`,
     start_url: "/",
     scope: "/",
     display: "standalone",

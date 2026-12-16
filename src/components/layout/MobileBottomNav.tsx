@@ -351,14 +351,14 @@ const MOBILE_PRIMARY_TABS: MobileDockSlot[] = [
     id: "west",
     shortLabel: "西方",
     title: "西方五脈・星曆與能量",
-    subtitle: "NASA 星曆、人類圖、卡巴拉、偉特塔羅與北歐盧恩",
+    subtitle: "天文星曆、人類圖、卡巴拉、偉特塔羅與北歐盧恩",
     matchKeys: ["natal", "humandesign", "kabbalah", "tarot", "runes"],
     icon: Orbit,
     sections: [
       {
         code: "03",
         title: "西方五脈・星曆覺察",
-        subtitle: "NASA 星曆 × 心理與能量藍圖",
+        subtitle: "天文星曆 × 心理與能量藍圖",
         keys: ["natal", "humandesign", "kabbalah"],
       },
       {

@@ -114,7 +114,7 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
     eyebrow: "西方星曆互參・心理原型 × 身體決策機制",
     comparisonTitle: "西洋星盤 vs 人類圖：星盤看「行星性格與流年行運」，人類圖看「身體決策開關」",
     comparisonNote:
-      "西洋星盤（含七政四餘、ACG 地理占星與印度吠陀）描繪你的心理動機與天時行運；人類圖則以同一套 NASA 星曆精算你的類型、策略與內在權威。",
+      "西洋星盤（含七政四餘、ACG 地理占星與印度吠陀）描繪你的心理動機與天時行運；人類圖則以同一套天文星曆精算你的類型、策略與內在權威。",
     links: [
       { target: "humandesign", title: "人類圖", badge: "同源星曆", reason: "用同一出生星曆解碼 64 閘門與身體決策權威" },
       { target: "tarot", title: "偉特塔羅", badge: "原型共鳴", reason: "對照本命太陽／月亮與塔羅靈魂牌、卡巴拉路徑" },
@@ -139,7 +139,7 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
       "卡巴拉生命之樹（Etz Chaim）以 10 質點與 22 條希伯來路徑貫通西洋星盤行星與 78 張偉特塔羅；可隨時切換至偉特塔羅抽新牌陣並即時投影回本頁 3D 星圖。",
     links: [
       { target: "tarot", title: "偉特塔羅", badge: "即時投影", reason: "抽出新塔羅牌陣並直接於生命之樹展開三柱四界解碼" },
-      { target: "natal", title: "西洋星盤", badge: "行星同源", reason: "檢視映射至十質點的 NASA 本命行星相位與宮位" },
+      { target: "natal", title: "西洋星盤", badge: "行星同源", reason: "檢視映射至十質點的本命行星相位與宮位" },
       { target: "humandesign", title: "人類圖", badge: "能量藍圖", reason: "將生命之樹三柱結構與人類圖能量中心交叉對照" },
     ],
   },

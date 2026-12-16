@@ -92,7 +92,7 @@ export function RetrogradeRadarCard({
             <Radio className={`w-4 h-4 shrink-0 ${statusTone.iconClass}`} />
             即時水逆與天象順逆雷達
             <span className="text-[11px] font-mono font-normal text-[var(--text-muted)]">
-              （NASA 星曆實算 · {computedDate}）
+              （天文星曆實算 · {computedDate}）
             </span>
           </h3>
         </div>

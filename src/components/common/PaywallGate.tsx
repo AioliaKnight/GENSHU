@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import {
   getRequiredTier,
   hasFeatureAccess,
@@ -127,7 +128,7 @@ export function PaywallGate({
                   </span>
                 </div>
                 <div className="text-[10.5px] text-[var(--text-muted)]">
-                  年繳現省 30% · 無綁約
+                  年繳 NT$ {targetPlan.yearlyPriceTwd.toLocaleString()} / 年 · 最高省 30%
                 </div>
               </div>
             </div>
@@ -158,7 +159,15 @@ export function PaywallGate({
                 <span>·</span>
                 <span>隨時可取消</span>
                 <span>·</span>
-                <span>支援信用卡 / LINE Pay / Apple Pay</span>
+                <span>官方安全計費與回復購買</span>
+                <span>·</span>
+                <Link href="/terms#subscriptions" className="tone-brand hover:underline">
+                  訂閱條款
+                </Link>
+                <span>·</span>
+                <Link href="/privacy" className="tone-brand hover:underline">
+                  隱私權政策
+                </Link>
               </div>
 
               <button

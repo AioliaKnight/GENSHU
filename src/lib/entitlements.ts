@@ -50,7 +50,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     monthlyPriceTwd: 299,
     yearlyPriceTwd: 2490,
     monthlyPriceUsd: "$9.9",
-    badge: "最受歡迎・年繳省 30%",
+    badge: "最受歡迎・年繳最高省 30%",
     highlights: [
       "解鎖「未來三年年度規劃 × 四季進退建議 × 財運事業節奏」完整報告",
       "解鎖全部六大主題東西方完整對照、差異解析與生活行動指南",
