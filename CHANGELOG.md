@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.2] — 2026-12-16 — 雙軌閱讀視角系統：一般使用者「白話年度長信」× 專業工作者「訊號核帳總表」
+
+- **新增跨頁同步雙軌閱讀切換（`src/components/common/ReadingLensToggle.tsx`）**：提供「生活敘事／雙軌全覽／專業訊號」三段視角切換，一鍵同步 `/overview`、`/cross`、`/personal` 與衝突仲裁室。
+- **一般使用者體驗深化（`narrativeComposerEngine.ts` ＋ `MasterOverviewPanel.tsx`）**：新增零術語、強生活體感的「白話年度長信（`everydayStory`）」，搭配四幕敘事卷宗與個人六大專論生活場景對照，讓一般讀者看得懂、用得上。
+- **專業工作者高信噪比訊號面板（`src/components/common/ProSignalTelemetryDeck.tsx`）**：集中呈現子平調候得缺天干、紫微流年壓力與化忌、星盤相位比、奇門玄空方位、人類圖通道定義、流年原局觸發清單、衝突規則代碼（`RULE:`）及六大維度東西落差 `Δ` 與系統離散度 `σ` 核帳表；同步於 `/personal` 專題卡片頂部新增 `SIG-*` 專業訊號核帳條。
+
 ## [v11.1] — 2026-12-16 — 敘事多架構深化與衝突仲裁演算法二次檢核優化
 
 - **跨派系衝突圖譜演算法升級（`schoolConflictGraphEngine.ts` ＋ `schoolConflictArbitrationDB.ts`）**：

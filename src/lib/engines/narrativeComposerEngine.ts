@@ -18,6 +18,10 @@ export interface FourActNarrativeDossier {
   voiceTitle: string;
   voiceTagline: string;
   architectureVariant: string;
+  everydayStory: {
+    headline: string;
+    paragraphs: string[];
+  };
   acts: {
     actNumber: "第一幕" | "第二幕" | "第三幕" | "第四幕";
     actTitle: string;
@@ -156,11 +160,29 @@ export function composeFourActNarrative(params: {
     }】的短期防線；中段瞄準【${params.peakMonthsText}】全力放大主戰場成果，避開在【${params.cautionMonthsText}】硬碰硬；年底則把戰果系統化沉澱——${params.temporalNarrative.multiYearStrategy}`;
   }
 
+  // Everyday Plain-Language Story for general readers (zero heavy jargon, vivid life warmth)
+  const phasePlainMood: Record<OverviewPhaseTag, string> = {
+    順風擴張期: "外在環境對你的努力回應特別快，適合大方往前跨步、爭取更大的舞台與回報",
+    結構突破期: "舊的舒適圈已經開始變緊，眼前的變動與卡關其實在推你升級成更有主導權的新版本",
+    穩健築底期: "這是一段表面安靜、底層卻在快速累積實力的好時光，越沉得住氣越能拉開長期差距",
+    防禦蓄能期: "今年外在風浪與瑣事密度偏高，先照顧好現金流、睡眠與心情，把力氣留給真正值得的事就是最大贏面",
+  };
+  const everydayStory = {
+    headline: `給 ${params.userName} 的白話年度長信：先懂自己的節奏，再決定怎麼用力`,
+    paragraphs: [
+      `如果先不談任何艱深的命理名詞，只用日常生活的語言來看你的 ${params.targetYear} 年，現在最貼近你狀態的一句話是：${phasePlainMood[params.phaseTag]}。${opener} 你天生就有一股很鮮明的做事風格——只要走在對的節奏裡，就能自然體會到${hdSignText}；一旦被外界催促或勉強答應不適合的安排，身體就會立刻用${hdNotSelfText}提醒你該踩煞車。`,
+      topConflict
+        ? `這也是為什麼你最近偶爾會有種「心裡兩個聲音在拉扯」的真實感受：${topConflict.realLifeFeeling} 好消息是，這股拉扯完全有解——今年不需要逼自己二選一，只要在【${params.peakMonthsText}】這段最順手的時間把心力集中押在最重要的目標上，遇到【${params.cautionMonthsText}】則刻意放慢步調、守住界線與存款，並把這句話放在心上：「${closingMotto}」`
+        : `今年對你最友善的地方在於內外聲音相當一致，不太會陷入莫名其妙的自我懷疑。把最重要的決定、轉職、提案或生活升級排在【${params.peakMonthsText}】推進，在【${params.cautionMonthsText}】留出餘裕照顧身心與檢視開支，你會非常踏實地看見一整年的成長累積。`,
+    ],
+  };
+
   return {
     voiceElement: voice.element,
     voiceTitle: voice.voiceTitle,
     voiceTagline: voice.voiceTagline,
     architectureVariant: archLabel,
+    everydayStory,
     acts: [
       {
         actNumber: "第一幕",

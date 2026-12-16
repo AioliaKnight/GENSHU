@@ -101,3 +101,12 @@
    - 第二幕（結構溯源）提供「由外而內／由內而外／雙軸對照」3 套骨架、第四幕（破局劇本）提供「時間窗雙軌／攻守配比／三段節奏」3 套骨架，並融入人類圖滿足感（`signature`）與非我警訊（`notSelf`）。
 3. **個人六大專論專屬推導語彙與純文字卷宗同步**
    - `studioDeepNarrativeDB.ts` 為性格、事業、財富、伴侶、健康、貴人六大專題各自配備領域原生推導語彙，徹底消除跨分頁重複推導句型；`overallSynthesisEngine.ts` 同步將三層時間縱深、跨派系仲裁與四幕收束金句納入可複製／列印純文字卷宗（`plainTextBrief`）。
+
+---
+
+## 七、v11.2 雙軌閱讀視角：一般使用者「生活敘事」× 專業工作者「專業訊號」
+
+為同時滿足一般使用者對深度生活化故事的需求，以及專業命理師／諮詢師對高信噪比盤面訊號的檢索效率，新增跨頁同步的雙軌視角系統：
+- **共用切換元件（`src/components/common/ReadingLensToggle.tsx`）**：支援「生活敘事（`narrative`）」、「雙軌全覽（`both`）」與「專業訊號（`pro`）」三段切換，透過 `localStorage` 與跨元件事件即時同步 `/overview`、`/cross`、`/personal` 與 `SchoolConflictArbitrationChamber`。
+- **一般使用者深度生活長信（`narrativeComposerEngine.ts`）**：新增 `everydayStory` 模組，以零生硬術語、強生活體感的雙段年度長信，將盤勢、內外拉扯與旺守月份自然轉譯為日常行動指引。
+- **專業工作者訊號核帳總表（`src/components/common/ProSignalTelemetryDeck.tsx`）**：集中呈現四柱調候得缺天干、紫微流年壓力與四化化忌、星盤和諧／張力相位比、奇門局數與玄空飛星旺煞方、人類圖定義與非我警訊、原局刑沖觸發、具名衝突規則代碼（`RULE: ...`）以及六大維度東西落差 `Δ` 與系統離散度 `σ` 核帳表。

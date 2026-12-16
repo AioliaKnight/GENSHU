@@ -14,6 +14,8 @@ import { PaywallGate } from "@/components/common/PaywallGate";
 import { AppDialog } from "@/components/common/AppDialog";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import { SchoolConflictArbitrationChamber } from "@/components/common/SchoolConflictArbitrationChamber";
+import { ReadingLensToggle, useReadingLens } from "@/components/common/ReadingLensToggle";
+import { ProSignalTelemetryDeck } from "@/components/common/ProSignalTelemetryDeck";
 import {
   AlertTriangle,
   ArrowRight,
@@ -1120,6 +1122,7 @@ export function CrossVerificationPanel({
   const [lifeBookExpanded, setLifeBookExpanded] = useState<boolean>(false);
   const [signalFilter, setSignalFilter] = useState<"all" | "strong" | "divergent">("all");
   const [auditExpanded, setAuditExpanded] = useState(false);
+  const { lens, setLens, showProSignals } = useReadingLens("both");
   const [selectedCell, setSelectedCell] = useState<{
     dimension: string;
     vote: CrossSystemVote;
@@ -2058,6 +2061,21 @@ export function CrossVerificationPanel({
       </div>
 
       {/* Cell Detail Dialog for Matrix Inspection */}
+      {/* v11.2 Dual-Lens Switcher & Practitioner Signal Telemetry */}
+      <div className="flex flex-wrap items-center justify-between gap-2 surface-elevated rounded-xl px-4 py-2.5 border border-[var(--border-subtle)]">
+        <span className="text-xs text-[var(--text-secondary)]">
+          切換閱讀模式：一般使用者可選「生活敘事」，命理工作者可切至「專業訊號」檢視離散度與規則代碼。
+        </span>
+        <ReadingLensToggle lens={lens} onChange={setLens} compact />
+      </div>
+
+      {showProSignals && (
+        <ProSignalTelemetryDeck
+          data={data}
+          title="東西十脈交叉驗證・專業訊號核帳總表"
+        />
+      )}
+
       {/* v11.0 Cross-School Conflict Graph & Layered Arbitration Chamber */}
       {data.masterSynthesis.schoolConflictReport && (
         <SchoolConflictArbitrationChamber report={data.masterSynthesis.schoolConflictReport} />

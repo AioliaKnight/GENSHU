@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import type { SchoolConflictReport } from "@/lib/engines/schoolConflictGraphEngine";
 import { Scale, ShieldAlert, Sparkles, GitCompareArrows } from "lucide-react";
+import { useReadingLens } from "@/components/common/ReadingLensToggle";
 
 /**
  * GENSHU · 玄樞 — 跨派系衝突仲裁室（v11.0）
@@ -17,6 +18,7 @@ export function SchoolConflictArbitrationChamber({
   compact?: boolean;
 }) {
   const [selectedId, setSelectedId] = useState<string>(report.conflicts[0]?.id || "");
+  const { showProSignals } = useReadingLens("both");
   const active =
     report.conflicts.find((c) => c.id === selectedId) || report.conflicts[0];
 
@@ -113,9 +115,16 @@ export function SchoolConflictArbitrationChamber({
               {active.title}
             </h4>
           </div>
-          <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full pill-cinnabar">
-            {active.severityLabel}（{active.severity}/100）
-          </span>
+          <div className="flex items-center gap-1.5 flex-wrap">
+            {showProSignals && (
+              <span className="text-[10.5px] font-mono px-2 py-0.5 rounded surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)]">
+                RULE: {active.id}
+              </span>
+            )}
+            <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full pill-cinnabar">
+              {active.severityLabel}（{active.severity}/100）
+            </span>
+          </div>
         </div>
 
         {/* Side-by-Side School A vs School B Voices + Live Evidence */}

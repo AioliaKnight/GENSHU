@@ -7,6 +7,7 @@ import { PaywallGate } from "@/components/common/PaywallGate";
 import { AppDialog } from "@/components/common/AppDialog";
 import { MonthlyDetailModalBody } from "@/components/common/MonthlyDetailModalBody";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
+import { ReadingLensToggle, useReadingLens } from "@/components/common/ReadingLensToggle";
 import {
   Activity,
   AlertTriangle,
@@ -207,6 +208,7 @@ export function PersonalDossierPanel({
 }) {
   const prof = data.personalProfile;
   const [activeTopicKey, setActiveTopicKey] = useState<PersonalTopicReading["key"]>("personality");
+  const { lens, setLens, showNarrative, showProSignals } = useReadingLens("both");
   const [modalMonthIdx, setModalMonthIdx] = useState<number | null>(null);
   const [modalDecadeIdx, setModalDecadeIdx] = useState<number | null>(null);
 
@@ -227,14 +229,17 @@ export function PersonalDossierPanel({
         title={prof.personaTagline}
         subtitle={`${userName} 的專屬個人命運深度卷宗`}
         actions={
-          <button
+          <div className="flex flex-wrap items-center gap-2">
+            <ReadingLensToggle lens={lens} onChange={setLens} compact />
+            <button
             type="button"
             onClick={() => generateAntiqueShareCardPng(data, userName)}
             className="text-xs px-3.5 py-1.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5 tone-brand" />
             下載古風命格印卡 (PNG)
-          </button>
+            </button>
+          </div>
         }
         tags={
           <>
@@ -333,10 +338,10 @@ export function PersonalDossierPanel({
             ]}
             onUpgradeClick={onUpgradeClick}
           >
-            <TopicReadingCard topic={activeTopic} />
+            <TopicReadingCard topic={activeTopic} showNarrative={showNarrative} showProSignals={showProSignals} />
           </PaywallGate>
         ) : (
-          <TopicReadingCard topic={activeTopic} />
+          <TopicReadingCard topic={activeTopic} showNarrative={showNarrative} showProSignals={showProSignals} />
         )}
       </section>
 
@@ -791,8 +796,12 @@ export function PersonalDossierPanel({
 
 function TopicReadingCard({
   topic,
+  showNarrative = true,
+  showProSignals = true,
 }: {
   topic: PersonalTopicReading;
+  showNarrative?: boolean;
+  showProSignals?: boolean;
 }) {
   return (
     <article className="surface-card rounded-xl p-5 sm:p-6 space-y-5">
@@ -812,6 +821,29 @@ function TopicReadingCard({
           </span>
         </div>
       </div>
+
+      {/* TOPIC PRO SIGNAL STRIP (v11.2) */}
+      {showProSignals && (
+        <div className="surface-elevated rounded-xl px-3.5 py-2.5 border border-[var(--accent-indigo)]/30 flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
+          <div className="flex items-center gap-2 flex-wrap font-mono">
+            <span className="px-1.5 py-0.5 rounded pill-indigo font-bold text-[10px]">
+              SIG-{topic.key.toUpperCase()}
+            </span>
+            <span className="font-bold text-[var(--text-main)]">
+              評分 {topic.score}/100（{topic.score >= 78 ? "HIGH_LEVERAGE" : topic.score >= 63 ? "MID_CALIBRATE" : "LOW_GUARD"}）
+            </span>
+            <span className="text-[var(--text-muted)]">·</span>
+            <span className="text-[var(--text-secondary)]">{topic.archetypeBadge}</span>
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {topic.citations.slice(0, 3).map((c) => (
+              <span key={c} className="px-2 py-0.5 rounded surface-card border border-[var(--border-subtle)] text-[10.5px] font-mono text-[var(--text-muted)]">
+                {c}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="editorial-callout callout-cinnabar text-[14px] font-semibold leading-[1.82] text-[var(--text-main)]">
         {topic.summary}
@@ -849,11 +881,13 @@ function TopicReadingCard({
         </div>
       )}
 
-      <div className="editorial-prose pt-0.5">
-        {topic.deepParagraphs.map((p, idx) => (
-          <p key={idx}>{p}</p>
-        ))}
-      </div>
+      {showNarrative && (
+        <div className="editorial-prose pt-0.5">
+          {topic.deepParagraphs.map((p, idx) => (
+            <p key={idx}>{p}</p>
+          ))}
+        </div>
+      )}
 
       <div className="editorial-callout callout-jade text-[13.5px] font-bold tone-jade flex items-center gap-2">
         <Sparkles className="w-4 h-4 shrink-0" />

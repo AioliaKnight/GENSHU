@@ -35,6 +35,8 @@ import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/Bran
 import { ArchivalSpecStamp, EditorialTierRail } from "@/components/common/EditorialPrimitives";
 import { HumanManualCard } from "@/components/panels/overview/HumanManualCard";
 import { SchoolConflictArbitrationChamber } from "@/components/common/SchoolConflictArbitrationChamber";
+import { ReadingLensToggle, useReadingLens } from "@/components/common/ReadingLensToggle";
+import { ProSignalTelemetryDeck } from "@/components/common/ProSignalTelemetryDeck";
 import { WuXingBadge, WuXingBalanceRibbon } from "@/components/common/WuXingGlazePrimitives";
 import {
   AlertTriangle,
@@ -174,6 +176,7 @@ export function MasterOverviewPanel({
   const syn = data.masterSynthesis;
   const ap = syn.annualPanorama;
   const [overviewTab, setOverviewTab] = useState<OverviewTabKey>("annual");
+  const { lens, setLens, showNarrative, showProSignals, isProFocus } = useReadingLens("both");
   const [selectedAxisKey, setSelectedAxisKey] = useState<RadarAxisItem["key"]>("timing");
   const [modalChapterIdx, setModalChapterIdx] = useState<number | null>(null);
   const [modalMonthIdx, setModalMonthIdx] = useState<number | null>(null);
@@ -322,6 +325,7 @@ export function MasterOverviewPanel({
           <EditorialTierRail
             actions={
               <>
+                <ReadingLensToggle lens={lens} onChange={setLens} compact />
                 {overviewGuide}
                 {audit && (
                   <button
@@ -575,6 +579,14 @@ export function MasterOverviewPanel({
           </div>
         </div>
       </section>
+
+      {/* v11.2 Practitioner High-Signal Telemetry Deck (Top Priority in Pro Mode, Visible in Both Mode) */}
+      {showProSignals && (
+        <ProSignalTelemetryDeck
+          data={data}
+          title={isProFocus ? "專業工作者訊號總控台（置頂精準模式）" : "專業訊號核帳總表（Pro Telemetry）"}
+        />
+      )}
 
       {/* 1.5 Dedicated Ten-System Panorama Matrix & Classical Books Synthesis Plate (Breathing Space Outside Hero!) */}
       <section className="surface-card rounded-xl p-5 sm:p-6 space-y-5">
@@ -879,7 +891,7 @@ export function MasterOverviewPanel({
       )}
 
       {/* 1C. v11.0 Four-Act Narrative Dossier (5-Voice Deterministic Story Arc) */}
-      {syn.fourActNarrative && (
+      {syn.fourActNarrative && showNarrative && (
         <section className="surface-card rounded-xl p-5 sm:p-6 space-y-4 border border-[var(--border-strong)]/65">
           <div className="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
             <div className="space-y-1">
@@ -899,6 +911,20 @@ export function MasterOverviewPanel({
               喜用{syn.fourActNarrative.voiceElement}聲線
             </span>
           </div>
+
+          {/* Everyday Zero-Jargon Narrative Letter for General Users */}
+          {syn.fourActNarrative.everydayStory && (
+            <div className="editorial-callout callout-gold space-y-2">
+              <div className="font-serif-editorial text-sm font-bold tone-gold">
+                {syn.fourActNarrative.everydayStory.headline}
+              </div>
+              <div className="space-y-2 text-[13.5px] leading-[1.88] text-[var(--text-main)]/94">
+                {syn.fourActNarrative.everydayStory.paragraphs.map((p, idx) => (
+                  <p key={idx}>{p}</p>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
             {syn.fourActNarrative.acts.map((act) => (
