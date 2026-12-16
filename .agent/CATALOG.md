@@ -32,3 +32,5 @@
 | **Algorithm TDD** | [`workflows/algorithm-tdd.md`](./workflows/algorithm-tdd.md) | Safe deterministic engine / classical DB upgrade with anti-inflation & fuzz guards |
 | **Extract Vertical App** | [`workflows/extract-vertical-app.md`](./workflows/extract-vertical-app.md) | Unbundle `GENSHU · TAROT` / `BAZI` / `ZIWEI` from shared core with Multi-SKU auth & IAP |
 | **Security & CIS Audit** | [`workflows/security-and-cis-audit.md`](./workflows/security-and-cis-audit.md) | Pre-release privacy, RLS, API rate-limit, Zero-Emoji, and mobile UX gate audit |
+
+- `skills/geo-mcp-and-pwa/SKILL.md` — GEO (`/llms.txt`, `/llms-full.txt`), MCP JSON-RPC & Offline-First PWA Manifest standards.

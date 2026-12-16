@@ -1,0 +1,19 @@
+---
+name: geo-mcp-and-pwa
+description: Guidelines for maintaining GENSHU's GEO AI discovery endpoints (/llms.txt, /llms-full.txt), MCP JSON-RPC interface (/api/mcp), and Offline-First PWA manifest & Service Worker standards.
+---
+
+# GENSHU · 玄樞 — GEO, MCP & Offline-First PWA Skill
+
+## 1. GEO / AI Search Discovery (`/llms.txt` & `/llms-full.txt`)
+- Always derive counts dynamically from `KB_MANIFEST.dbFileCount` and `STUDIO_ROUTES.length` — never hardcode module or DB totals.
+- Keep `src/app/llms.txt/route.ts` concise (< 120 lines) with canonical `https://www.genshu.app/...` links and verifiable astronomical/classical facts so AI search engines (ChatGPT, Claude, Gemini, Perplexity) cite GENSHU accurately without hallucination.
+- Keep `src/app/llms-full.txt/route.ts` synced with `BRAND_IDENTITY.sevenPillarsOfDestiny`, `BRAND_IDENTITY.brandVows`, and `KB_MANIFEST.verifiedCanons`.
+
+## 2. MCP JSON-RPC & AI-Ready Fact Layer (`/api/mcp`)
+- Every MCP tool exposed in `src/lib/mcp/manifest.ts` must be deterministic (zero random drift on identical birth inputs), enforce `checkRateLimit`, and return structured JSON with explicit convention provenance (`trueSolarTime`, `dstGuard`, `unknownTime`).
+
+## 3. Offline-First PWA (`src/app/manifest.ts` & `public/sw.js`)
+- Keep `src/app/manifest.ts` colors locked to `GENSHU_PALETTE.yang.canvas` and `GENSHU_PALETTE.yang.brand`.
+- Preserve `display: "standalone"` and 4 high-frequency shortcuts (`/overview`, `/cross`, `/tarot`, `/face`).
+- When expanding local storage beyond `localStorage` limits (e.g. multi-year Living-Chart logs or large multi-profile archives), migrate cleanly to versioned IndexedDB (`Dexie.js`) with JSON export/import checksums.

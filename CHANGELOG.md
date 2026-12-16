@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.20] - 2026-12-16
+### Added & Fixed (CI 92/92 Green, PWA Manifest, GEO `/llms.txt`, Stripe Webhook & 2026 GitHub Skills)
+- **修復 CI Verification 失敗並擴充 AI 面相回歸測試（`03-api-and-routes.mjs`, `01-classic-engines.mjs`）**：將 Test #28 與 Test #47 同步更新為 21 座標準專館（涵蓋 `/face`）並納入 PWA／GEO／Stripe 檔案存在守衛；新增 Test #86 驗證 `analyzeAiPhysiognomy` 多樣本鑑別度、CIELAB 氣色推論與零手動滑桿不變量。
+- **補齊官方 PWA Web App Manifest（`src/app/manifest.ts`）**：採用宋代汝窯天青與素宣色票，支援行動端一鍵加入主畫面（`standalone`）並內建原廠總論、東西論證、偉特塔羅、AI 面相四大捷徑。
+- **補齊 GEO AI 搜尋索引端點（`src/app/llms.txt/route.ts`, `src/app/llms-full.txt/route.ts`）**：依 `llmstxt.org` 與 `arcanascore/awesome-astrology-skills` 規範動態輸出 65 座原典庫、21 專館、七階哲學與 `/api/mcp` 規格供 AI 搜尋引擎精準收錄導流。
+- **補齊 Stripe Webhook 驗簽閉環（`src/app/api/webhooks/stripe/route.ts`）**：實作零依賴常數時間 HMAC-SHA256（`crypto.timingSafeEqual`）簽章驗證、300 秒防重放視窗與速率限制保護。
+- **吸收 2026 GitHub 熱門 Skills 升級專案內部知識庫（`skills/geo-mcp-and-pwa/SKILL.md`, `skills/react-nextjs-perf/SKILL.md`, `.agent/workflows/security-and-cis-audit.md`, `.agent/CATALOG.md`）**：融入 `vercel-labs/agent-skills` React 19/Next.js 16 效能規則與 `trailofbits/skills` 安全稽核清單。
+
 ## [v11.19] - 2026-12-16
 ### Added & Improved (Global Home Navigation & Song-Edition Landing Page Editorial Typography)
 - **全站導航欄新增「首頁（`/`）」入口（`StudioAppClient.tsx`, `MobileBottomNav.tsx`, `LandingPageClient.tsx`）**：於工作台頂部標題列、桌機典籍卷目側欄最上方、行動端底部抽屜頂部與首頁導覽列同步補齊「首頁」直達入口，讓使用者在任何專館皆可一鍵返回品牌首頁。

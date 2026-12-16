@@ -2066,6 +2066,42 @@ export async function run(ctx) {
       assert.notEqual(s.fullName, "歐陽靜");
     }
   });
+
+  await test("86. AI Physiognomy Engine (v11.17): Multi-Profile Discrimination, CIELAB Complexion & Zero-Manual UI Guard", async () => {
+    const fs = await import("node:fs");
+    const { analyzeAiPhysiognomy } = await import("../../src/lib/engines/physiognomyEngine.ts");
+    const uiSrc = fs.readFileSync("src/components/panels/FaceReadingStudioPage.tsx", "utf-8");
+    assert.equal(uiSrc.includes('type="range"'), false, "FaceReadingStudioPage must contain zero manual range sliders");
+
+    const baseOverlay = {
+      hairlineY: 0.14, browY: 0.38, noseBaseY: 0.64, chinY: 0.9,
+      leftCheekX: 0.24, rightCheekX: 0.76, faceCenterX: 0.5,
+      leftEye: { x: 0.36, y: 0.44 }, rightEye: { x: 0.64, y: 0.44 },
+      noseTip: { x: 0.5, y: 0.6 }, mouthLeft: { x: 0.38, y: 0.74 }, mouthRight: { x: 0.62, y: 0.74 },
+      faceBox: { x: 0.24, y: 0.14, width: 0.52, height: 0.76 }, ovalContour: [],
+    };
+    const rA = analyzeAiPhysiognomy({
+      mode: "mediapipe-478-neural", confidencePct: 95, poseYawDeg: 1.0, poseRollDeg: 0.5,
+      upperZonePx: 140, middleZonePx: 100, lowerZonePx: 95, bizygomaticWidthPx: 205, upperFaceHeightPx: 120, bilateralAsymmetryPct: 2.5,
+      browSpacingRatio: 1.42, browHeightRatio: 1.7, browArchDeg: 8.5, eyeAspectRatio: 0.33, canthalTiltDeg: 3.0,
+      noseLengthRatio: 1.0, alarWidthRatio: 0.22, mouthWidthRatio: 0.45, lipFullnessRatio: 0.35, jawWidthRatio: 0.67,
+      skinL: 66, skinA: 12, skinB: 15, underEyeDeltaL: 3.0, browTensionScore: 18, smileRelaxationScore: 78,
+      overlay: baseOverlay,
+    }, { age: 26, baziXiYong: ["木", "火"], ziweiMainStar: "天機" });
+
+    const rB = analyzeAiPhysiognomy({
+      mode: "mediapipe-478-neural", confidencePct: 91, poseYawDeg: 15.0, poseRollDeg: 2.0,
+      upperZonePx: 95, middleZonePx: 145, lowerZonePx: 100, bizygomaticWidthPx: 255, upperFaceHeightPx: 122, bilateralAsymmetryPct: 4.5,
+      browSpacingRatio: 1.02, browHeightRatio: 1.2, browArchDeg: 14.0, eyeAspectRatio: 0.2, canthalTiltDeg: 5.5,
+      noseLengthRatio: 1.06, alarWidthRatio: 0.32, mouthWidthRatio: 0.34, lipFullnessRatio: 0.2, jawWidthRatio: 0.85,
+      skinL: 48, skinA: 11, skinB: 16, underEyeDeltaL: 10.5, browTensionScore: 64, smileRelaxationScore: 42,
+      overlay: baseOverlay,
+    }, { age: 42, baziXiYong: ["水", "金"], ziweiMainStar: "紫微" });
+
+    assert.notEqual(rA.socialLens.dominantZone, rB.socialLens.dominantZone);
+    assert.notEqual(rA.complexionInference.canon.id, rB.complexionInference.canon.id);
+    assert.equal(rA.officerInferences.length, 5);
+    assert.ok(rB.poseQualityNote.includes("略有偏角"), "Pose warning must trigger when yaw > 12 deg");
+    assert.equal(rA.sevenPillarsActionPlan.length, 3);
+  });
 }
-
-
