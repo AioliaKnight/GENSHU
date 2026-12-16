@@ -851,7 +851,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
               <button
                 type="button"
                 onClick={() => setShowGlossary(true)}
-                className="min-h-[40px] sm:min-h-[36px] w-[40px] sm:w-auto text-xs sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation font-semibold btn-tactile"
+                className="hidden sm:flex min-h-[36px] text-xs px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] items-center justify-center gap-1.5 cursor-pointer touch-manipulation font-semibold btn-tactile"
                 aria-label="開啟十脈典籍百科"
                 title="十脈典籍百科與資料庫管理（快捷鍵 ⌘/ / Ctrl+/）"
               >
@@ -1108,15 +1108,15 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
 
             {/* Main Reading & Analysis Column */}
             <main id="main-content" className="min-w-0 space-y-3.5 sm:space-y-5">
-              {/* Bespoke Mobile/Tablet Archival Identity Ribbon */}
-              <div className="lg:hidden w-full mobile-dossier-ribbon rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2 no-print">
+              {/* Streamlined Mobile/Tablet Identity Bar (Compact, Calm & Zero Visual Overload) */}
+              <div className="lg:hidden w-full mobile-dossier-ribbon rounded-xl px-3 py-2 flex items-center justify-between gap-2 no-print">
                 <button
                   type="button"
                   onClick={() => openBirthStudio("create")}
                   className="flex items-center gap-2 min-w-0 flex-1 text-left cursor-pointer touch-manipulation group"
                 >
                   <div
-                    className={`w-9 h-9 rounded-xl flex items-center justify-center font-serif-editorial font-bold text-[14px] shrink-0 ${
+                    className={`w-8 h-8 rounded-lg flex items-center justify-center font-serif-editorial font-bold text-[13px] shrink-0 ${
                       form.gender === "male" ? "monogram-seal-male" : "monogram-seal-female"
                     }`}
                   >
@@ -1124,15 +1124,15 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 min-w-0">
-                      <span className="font-serif-editorial text-[13.5px] font-bold text-[var(--text-main)] truncate">
+                      <span className="font-serif-editorial text-[13px] font-bold text-[var(--text-main)] truncate">
                         {form.name || "緣主"}
                       </span>
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] text-[var(--text-secondary)] shrink-0">
+                      <span className="hidden sm:inline text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] text-[var(--text-secondary)] shrink-0">
                         {form.gender === "male" ? "乾造" : "坤造"} · {form.targetYear}
                       </span>
                     </div>
-                    <div className="text-[11px] font-mono text-[var(--text-muted)] truncate mt-0.5">
-                      {form.year}/{pad2(form.month)}/{pad2(form.day)} · {form.unknownTime ? "時辰待定" : `${pad2(form.hour)}:${pad2(form.minute)}`} · {selectedCity.name.split(" ")[0]}
+                    <div className="text-[11px] font-mono text-[var(--text-muted)] truncate">
+                      {form.year}/{pad2(form.month)}/{pad2(form.day)} · {form.unknownTime ? "時辰待定" : `${pad2(form.hour)}:${pad2(form.minute)}`}
                     </div>
                   </div>
                 </button>
@@ -1140,7 +1140,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <button
                     type="button"
                     onClick={() => openBirthStudio("saved")}
-                    className="min-h-[40px] min-w-[40px] text-[11px] px-2.5 py-1.5 rounded-xl reading-well font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation active:scale-95 text-[var(--text-main)]"
+                    className="min-h-[36px] px-2.5 py-1 rounded-lg reading-well text-[11px] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation btn-tactile text-[var(--text-main)]"
                     aria-label="開啟命造收藏庫"
                   >
                     <Star className="w-3.5 h-3.5 tone-gold" />
@@ -1149,7 +1149,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <button
                     type="button"
                     onClick={() => openBirthStudio("create")}
-                    className="min-h-[40px] text-[11.5px] px-3 py-1.5 rounded-xl btn-secondary font-semibold inline-flex items-center gap-1 cursor-pointer touch-manipulation active:scale-95"
+                    className="min-h-[36px] px-2.5 py-1 rounded-lg btn-secondary text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer touch-manipulation btn-tactile"
                   >
                     <SlidersHorizontal className="w-3.5 h-3.5 tone-brand" />
                     <span>{isDefaultDemo ? "輸生辰" : "換命盤"}</span>
@@ -1608,6 +1608,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
         <MobileBottomNav
           activeTab={activeTab}
           onChange={handleNavigate}
+          onOpenCommandPalette={() => setShowCommandPalette(true)}
           onOpenTour={() => setShowOnboardingTour(true)}
           onOpenGlossary={() => setShowGlossary(true)}
           onToggleTheme={handleToggleTheme}

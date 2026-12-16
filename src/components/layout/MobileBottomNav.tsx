@@ -25,6 +25,7 @@ import {
   PenTool,
   Scale,
   ScrollText,
+  Search,
   Sparkles,
   Sun,
   TrendingUp,
@@ -372,6 +373,7 @@ const DRAWER_MATCH_KEYS: TabKey[] = ["crystal", "bindrune", "naming"];
 export function MobileBottomNav({
   activeTab,
   onChange,
+  onOpenCommandPalette,
   onOpenTour,
   onOpenGlossary,
   onToggleTheme,
@@ -379,6 +381,7 @@ export function MobileBottomNav({
 }: {
   activeTab: TabKey;
   onChange: (tab: TabKey) => void;
+  onOpenCommandPalette?: () => void;
   onOpenTour?: () => void;
   onOpenGlossary?: () => void;
   onToggleTheme?: () => void;
@@ -446,7 +449,7 @@ export function MobileBottomNav({
         key={item.key}
         type="button"
         onClick={() => navigateTo(item.key)}
-        className={`relative text-left rounded-xl p-3 border transition-colors cursor-pointer touch-manipulation active:scale-[0.97] flex items-start gap-2.5 min-h-[64px] ${
+        className={`relative text-left rounded-xl p-2.5 border transition-colors cursor-pointer touch-manipulation btn-tactile flex items-start gap-2 min-h-[56px] ${
           active
             ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)]/50 shadow-[inset_3px_0_0_var(--accent-brand)]"
             : "surface-elevated hover:border-[var(--border-strong)]"
@@ -476,7 +479,7 @@ export function MobileBottomNav({
               </span>
             )}
           </div>
-          <div className="text-[11px] text-[var(--text-muted)] leading-snug line-clamp-2 mt-0.5">
+          <div className="text-[10.5px] text-[var(--text-muted)] leading-snug line-clamp-1 mt-0.5">
             {item.desc}
           </div>
         </div>
@@ -488,17 +491,17 @@ export function MobileBottomNav({
     <>
       {/* Native App-Style GENSHU Bottom-Sheet Sub-Navigation Drawer (Works for ALL 5 Dock Slots) */}
       {openDrawer && (
-        <div className="md:hidden fixed inset-0 z-50 flex flex-col justify-end no-print select-none animate-modal-fade">
+        <div className="md:hidden fixed inset-0 z-50 flex flex-col justify-end no-print select-none animate-modal-fade overscroll-contain">
           <div
             onClick={() => setOpenDrawer(null)}
-            className="absolute inset-0 bg-black/52 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-black/52 backdrop-blur-[2px] overscroll-contain"
             aria-hidden="true"
           />
           <div
             role="dialog"
             aria-modal="true"
             aria-label={activeSlot ? `${activeSlot.title} 次級導覽` : "天機玄樞六層全站導覽"}
-            className="relative z-10 max-h-[84dvh] rounded-t-2xl bg-[var(--bg-card)] border-t border-[var(--border-strong)] flex flex-col overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))]"
+            className="relative z-10 max-h-[82dvh] rounded-t-2xl bg-[var(--bg-card)] border-t border-[var(--border-strong)] flex flex-col overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))] animate-modal-spring overscroll-contain"
           >
             {/* Signature Celadon-Gold Top Hairline */}
             <div className="header-brand-hairline w-full shrink-0" />
@@ -537,7 +540,18 @@ export function MobileBottomNav({
             </div>
 
             {/* Scrollable Body */}
-            <div className="overflow-y-auto px-4 py-3.5 space-y-4 overscroll-contain">
+            <div className="overflow-y-auto px-4 py-3 space-y-3.5 overscroll-contain">
+              {/* Thumb-Zone 1-Tap Global Search Trigger */}
+              {onOpenCommandPalette && (
+                <button
+                  type="button"
+                  onClick={() => runQuickAction(onOpenCommandPalette)}
+                  className="w-full min-h-[42px] px-3 py-2 rounded-xl reading-well border border-[var(--border-subtle)] flex items-center gap-2 text-xs text-[var(--text-muted)] cursor-pointer touch-manipulation btn-tactile"
+                >
+                  <Search className="w-3.5 h-3.5 tone-brand shrink-0" />
+                  <span className="truncate">快速搜尋 19 專館（骰子取名、八卦、紫微、塔羅…）</span>
+                </button>
+              )}
               {activeSlot ? (
                 <>
                   {activeSlot.sections.map((sec) => (

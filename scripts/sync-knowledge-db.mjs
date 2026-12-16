@@ -139,6 +139,8 @@ const CURATED_REPOS = [
   { repo: "pacocoursey/cmdk", domain: "零延遲鍵盤優先全域指令面板（⌘K Command Palette）互動模式", camp: "跨體系演算法", books: ["Keyboard-First UX", "Command Menu Pattern"] },
   { repo: "emilkowalski/sonner", domain: "設計工程微互動・自訂緩動曲線・減少動態與零殘影切換準則", camp: "跨體系演算法", books: ["Design Engineering", "Web Interface Motion"] },
   { repo: "nextlevelbuilder/ui-ux-pro-max-skill", domain: "AI 介面設計智慧與 194 條生產級 UI/UX 稽核規範（含 IME 防衝突）", camp: "跨體系演算法", books: ["UI/UX Pro Max Checklist", "IME-Safe Shortcuts"] },
+  { repo: "emilkowalski/vaul", domain: "手機端 iOS 原生抽屜（Bottom Sheet）動效曲線與單手拇指操作典範", camp: "跨體系演算法", books: ["Mobile Drawer UX", "Thumb-Zone Navigation"] },
+  { repo: "phazurlabs/sumi", domain: "Mobile-First 漸進式揭露（Progressive Disclosure）與手機減噪設計規範", camp: "跨體系演算法", books: ["Mobile UX Design Skill", "Content-First Hierarchy"] },
 ];
 
 const DISCOVERY_TOPICS = [

@@ -1,7 +1,7 @@
 # GENSHU · 天機玄樞｜完整商業藍圖、市場戰略與募資計畫書（Business Blueprint v1.0）
 
 > **文件定位**：面向創辦人決策、策略合作夥伴與早期投資人（Angel / Pre-Seed / Seed）之完整商業營運藍圖  
-> **對應基準**：GENSHU · 天機玄樞 `v9.81`（CIS v6.0｜64 確定性引擎｜59 古典與實戰原典庫｜19 SSG 靜態模組｜90 項自動化測試＋47 項 Playwright 實機驗證）  
+> **對應基準**：GENSHU · 天機玄樞 `v9.82`（CIS v6.0｜64 確定性引擎｜59 古典與實戰原典庫｜19 SSG 靜態模組｜90 項自動化測試＋47 項 Playwright 實機驗證）  
 > **關聯文件**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌識別憲章 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [12 頁募資簡報講稿 (`PITCH_DECK_SCRIPT.md`)](./PITCH_DECK_SCRIPT.md) ｜ [線上可列印簡報 (`public/pitch/index.html`)](../public/pitch/index.html) ｜ [技術架構總覽 (`ARCHITECTURE.md`)](../ARCHITECTURE.md) ｜ [全平台登入・金流・App 落地規劃 (`PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)
 
 ---

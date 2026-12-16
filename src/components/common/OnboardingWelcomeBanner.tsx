@@ -18,7 +18,9 @@ export interface OnboardingBannerProps {
 }
 
 /**
- * Compact, serene Welcome Strip with a 3-step micro-journey indicator.
+ * Compact, serene Welcome Strip:
+ * - Mobile (< sm): ultra-clean single-row bar (1 message + 1 CTA + close) — zero clutter, zero horizontal rail
+ * - Desktop (sm+): expands gracefully with subtitle and 3-step micro-journey indicator
  */
 export function OnboardingWelcomeBanner({
   isDefaultDemo,
@@ -31,26 +33,29 @@ export function OnboardingWelcomeBanner({
   return (
     <section
       aria-label="快速開始導覽"
-      className="surface-card rounded-xl px-4 py-3 space-y-2.5 border border-[var(--border-subtle)] no-print"
+      className="surface-card rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 sm:space-y-2.5 border border-[var(--border-subtle)] no-print"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <div className="flex items-center gap-2.5 min-w-0 flex-1">
-          <BrandEmblem size={28} variant="seal" />
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
+          <BrandEmblem size={26} variant="seal" className="hidden sm:block shrink-0" />
           <div className="min-w-0">
             <div className="text-xs sm:text-[13px] font-bold text-[var(--text-main)] flex items-center gap-1.5 flex-wrap">
               {isDefaultDemo ? (
                 <>
-                  <span>初次造訪？30 秒開啟你的「人類原廠使用說明書」</span>
-                  <span className="tag-neutral text-[10.5px] px-1.5 py-0 rounded">範例盤瀏覽中</span>
+                  <span className="truncate">
+                    <span className="sm:hidden">範例盤瀏覽中・輸入生辰看專屬分析</span>
+                    <span className="hidden sm:inline">初次造訪？30 秒開啟你的「人類原廠使用說明書」</span>
+                  </span>
+                  <span className="hidden sm:inline tag-neutral text-[10.5px] px-1.5 py-0 rounded">範例盤瀏覽中</span>
                 </>
               ) : (
                 <>
-                  <span className="tone-brand">已為你私密收藏 {Math.max(1, profileCount)} 組命盤</span>
-                  <span className="tag-neutral text-[10.5px] px-1.5 py-0 rounded">僅留存於本機</span>
+                  <span className="tone-brand truncate">已私密收藏 {Math.max(1, profileCount)} 組命盤</span>
+                  <span className="hidden sm:inline tag-neutral text-[10.5px] px-1.5 py-0 rounded">僅留存於本機</span>
                 </>
               )}
             </div>
-            <p className="text-[11px] text-[var(--text-muted)] leading-snug mt-0.5 truncate">
+            <p className="hidden sm:block text-[11px] text-[var(--text-muted)] leading-snug mt-0.5 truncate">
               {isDefaultDemo
                 ? "無須註冊、隱私絕不外流——輸入生辰，讓東西十脈為你勾勒天賦底牌與順流節奏"
                 : "點選「使用導覽」可依當下需求快速切入，或點擊任何虛線術語即刻查看白話對照"}
@@ -58,19 +63,19 @@ export function OnboardingWelcomeBanner({
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0 ml-auto">
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={onOpenBirthForm}
-            className="min-h-[34px] px-3 py-1 rounded-md btn-imperial text-xs font-semibold inline-flex items-center gap-1 cursor-pointer active:scale-95"
+            className="min-h-[34px] px-2.5 sm:px-3 py-1 rounded-lg btn-imperial text-[11.5px] sm:text-xs font-semibold inline-flex items-center gap-1 cursor-pointer touch-manipulation btn-tactile"
           >
-            <SlidersHorizontal className="w-3.5 h-3.5" />
-            <span>{isDefaultDemo ? "輸入我的生辰" : "切換與管理生辰"}</span>
+            <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
+            <span>{isDefaultDemo ? "輸生辰" : "換命盤"}</span>
           </button>
           <button
             type="button"
             onClick={onOpenTour}
-            className="min-h-[34px] px-2.5 py-1 rounded-md btn-secondary text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+            className="hidden sm:inline-flex min-h-[34px] px-2.5 py-1 rounded-lg btn-secondary text-xs font-semibold items-center gap-1 cursor-pointer btn-tactile"
             title="開啟互動導覽與需求快導"
           >
             <Compass className="w-3.5 h-3.5 tone-brand" />
@@ -79,7 +84,7 @@ export function OnboardingWelcomeBanner({
           <button
             type="button"
             onClick={onDismiss}
-            className="p-1.5 rounded-md text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] cursor-pointer transition-colors"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] cursor-pointer transition-colors"
             aria-label="關閉快速提示"
             title="關閉提示（隨時可由側欄或頁尾重新打開導覽）"
           >
@@ -88,8 +93,8 @@ export function OnboardingWelcomeBanner({
         </div>
       </div>
 
-      {/* Serene 3-Step Journey Micro-Rail */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar text-[11px] pt-2 border-t border-[var(--border-subtle)]/65">
+      {/* Serene 3-Step Journey Micro-Rail (Desktop sm+ only — keeps mobile above-the-fold serene) */}
+      <div className="hidden sm:flex flex-wrap items-center gap-1.5 text-[11px] pt-2 border-t border-[var(--border-subtle)]/65">
         <button
           type="button"
           onClick={onOpenBirthForm}

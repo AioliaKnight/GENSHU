@@ -706,5 +706,12 @@ export async function run(ctx) {
     assert.ok(globalsSrc.includes("--ease-out-ui"), "globals.css must define Emil-style --ease-out-ui curve");
     assert.ok(globalsSrc.includes("data-theme-switching"), "globals.css must suppress transition smear during theme switch");
     assert.ok(globalsSrc.includes("@media (hover: hover) and (pointer: fine)"), "globals.css must gate tactile hover to fine pointers");
+
+    // 10. Mobile-First Declutter Guard (v9.82): Single-row mobile onboarding, Vaul iOS drawer spring + thumb-zone search, quiet mobile colophon
+    const obSrc = fs.readFileSync(path.join(SRC, "components", "common", "OnboardingWelcomeBanner.tsx"), "utf8");
+    assert.ok(obSrc.includes("hidden sm:flex"), "OnboardingWelcomeBanner must hide 3-step micro-rail on mobile");
+    const mbnSrc = fs.readFileSync(path.join(SRC, "components", "layout", "MobileBottomNav.tsx"), "utf8");
+    assert.ok(mbnSrc.includes("animate-modal-spring") && mbnSrc.includes("onOpenCommandPalette"), "MobileBottomNav must use iOS drawer spring and thumb-zone search");
+    assert.ok(globalsSrc.includes("v9.82 Mobile-First Declutter"), "globals.css must include mobile-first declutter rules");
   });
 }

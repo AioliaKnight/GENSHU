@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.82] — 2026-12-16 — 手機端極簡瀏覽介面重構：單行精簡首屏、拇指區一鍵全站搜尋、Vaul iOS 抽屜曲線與內容優先減噪
+- **借鏡頂尖 Mobile-First 開源 UI/UX 專案與設計規範**（`emilkowalski/vaul`、`phazurlabs/sumi` `mobile-ux-design` Skill）：
+  - **首屏減噪與垂直空間釋放**：`StudioAppClient.tsx` 手機頂部導覽列收斂為「品牌印記＋搜尋＋太極主題」三元素（典籍百科收斂至底部抽屜與搜尋面板）；手機生辰識別條精簡為緊湊單行，移除冗餘徽章；`OnboardingWelcomeBanner.tsx` 手機端摺疊為單行清爽提示並隱藏三步驟橫向捲動條（釋放約 95px 首屏閱讀空間）。
+  - **拇指區導覽與 Vaul 原生抽屜體驗**：`MobileBottomNav.tsx` 底部抽屜升級為 `--ease-drawer-ios` 彈性曲線與嚴格 `overscroll-contain`，於抽屜頂部新增「一鍵快速搜尋 19 專館」拇指區入口，並將抽屜卡片精簡為單行描述以提升掃視密度。
+  - **內容優先排版紀律**：`globals.css` 新增 `< 640px` 手機減噪規則，自動隱藏各專館內部的版本／引擎落款列（`.tier-meta-row`）並優化手機標題與副標行高，讓手機畫面第一眼聚焦於命盤與閱讀內容。
+- **開源目錄、CI 守衛與文件自動同步**：
+  - `scripts/sync-knowledge-db.mjs` 收錄 `emilkowalski/vaul` 與 `phazurlabs/sumi`（共 113 個精選倉儲）；`04-editorial-guards.mjs` Test #70 新增第 10 項「Mobile-First 減噪守衛」；同步全線內部文件至 `v9.82`。
+
 ## [v9.81] — 2026-12-16 — GitHub 熱門 UI/UX 設計工程升級：零延遲全域指揮面板（⌘K）、防殘影太極主題切換、自訂緩動曲線與 IME 防衝突
 - **借鏡頂尖開源 UI/UX 專案與設計工程準則**（`emilkowalski/skills`、`pacocoursey/cmdk`、`shadcn-ui/ui`、`nextlevelbuilder/ui-ux-pro-max-skill`、`vercel-labs/web-interface-guidelines`）：
   - 新增 `src/components/common/CommandPalette.tsx`：零延遲鍵盤優先「全域快速跳轉指揮面板（`⌘K` / `Ctrl+K`）」，支援即時搜尋全部 19 座專館（含「骰子」「取名」「八卦」「羅盤」「塔羅」「合盤」「K線」別名）與 5 大工作台快捷指令，內建中文輸入法（注音／倉頡）`isComposing` 防誤觸保護、ARIA `combobox`/`listbox` 語意、`↑↓` 鍵盤巡航與自動捲動對焦。
