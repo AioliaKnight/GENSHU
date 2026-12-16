@@ -53,6 +53,41 @@ export interface CrossSystemSummary {
   consensusAlignment?: number; // 0-100: agreement with 10-system weighted consensus
 }
 
+export interface EastWestDimensionDialectic {
+  eastLensTitle: string;
+  westLensTitle: string;
+  eastThesis: string;
+  westThesis: string;
+  eastCoherence: number; // 0-100 intra-camp weighted agreement
+  westCoherence: number; // 0-100 intra-camp weighted agreement
+  coherenceNote: string;
+  divergenceCause: string;
+  netBenefitUpside: string;
+  netBenefitCost: string;
+  synthesisProtocol: string;
+}
+
+export interface EastWestEpistemologyTopic {
+  id: string;
+  numeral: string;
+  title: string;
+  subtitle: string;
+  eastViewpoint: {
+    label: string;
+    systems: string;
+    corePremise: string;
+    yourChartAnchor: string;
+  };
+  westViewpoint: {
+    label: string;
+    systems: string;
+    corePremise: string;
+    yourChartAnchor: string;
+  };
+  comparisonInsight: string;
+  howToUseTogether: string;
+}
+
 export interface CrossVerificationItem {
   dimension: "事業官祿" | "財運累積" | "感情人際" | "壓力健康" | "流年轉折" | "天賦決策";
   signalType: "強共識信號" | "弱信號" | "矛盾信號";
@@ -70,6 +105,7 @@ export interface CrossVerificationItem {
   counterEvidence: string;
   votes?: CrossSystemVote[];
   evidences: { system: string; finding: string; basis: string }[];
+  dialectic?: EastWestDimensionDialectic;
 }
 
 export interface RadarAxisItem {
@@ -323,6 +359,7 @@ export interface UnifiedAnalysisResponse {
       annualRhythmAndWellness: string;
       quickCheckpoints: string[];
     };
+    eastWestEpistemology?: EastWestEpistemologyTopic[];
     dimensions: CrossVerificationItem[];
   };
 }

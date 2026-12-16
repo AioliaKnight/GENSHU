@@ -160,6 +160,13 @@ const CURATED_REPOS = [
   { repo: "Linden-TR/ziwei-doushu-skill", domain: "紫微斗數四派（三合・飛星・河洛・欽天四化）跨流派驗證技能", camp: "東方古法", books: ["三合派", "飛星派", "河洛紫微", "欽天四化"] },
   { repo: "ziweiknows/ziwei-chat", domain: "確定性紫微命盤事實可追溯 RAG 對話代理架構", camp: "東方古法", books: ["確定性命盤事實溯源", "紫微斗數 RAG"] },
   { repo: "NewosmosLiu/shijing-reader", domain: "《詩經》305 篇離線章句注析與全文檢索語料庫（姓名學詩詞典故對照）", camp: "東方古法", books: ["詩經 305 篇注析"] },
+  // v9.99 Newly Researched Cross-Tradition Dialectics, Ephemeris WASM & Multi-System Skills
+  { repo: "TheCrazyAnt/bazi-ziwei", domain: "八字×紫微零依賴排盤引擎與「定結構→回測驗運→看淨收益→說出分歧」可執行分析方法論 Skill", camp: "跨體系演算法", books: ["八字紫微雙盤對齊", "淨收益與分歧揭露方法論"] },
+  { repo: "Unforced-Dev/open-human-design", domain: "MIT 授權 NatalEngine 人類圖・基因天命・西洋與吠陀星盤精算與 64 閘門基準驗證", camp: "西方占星與身心", books: ["Human Design 64-Gate Canonical Wheel", "NatalEngine Reference Charts"] },
+  { repo: "singkitlee/vedic-astro-pyjhora-skill", domain: "PyJHora 驅動之印度吠陀占星高階排盤與代理技能 v5 架構", camp: "北歐與印度古占", books: ["PyJHora Vedic Computation", "Vedic Agent Skill Architecture"] },
+  { repo: "astroahava/astro-sweph", domain: "高精度 Swiss Ephemeris WebAssembly 專業天文星曆計算庫", camp: "西方占星與身心", books: ["Swiss Ephemeris WASM", "High-Precision Planetary Longitudes"] },
+  { repo: "master12coder/daiv-ai", domain: "Swiss Ephemeris 印度吠陀占星確定性計算與結構化詮釋引擎", camp: "北歐與印度古占", books: ["Swiss Ephemeris Jyotish", "Structured Vedic Interpretation"] },
+  { repo: "OTH-RCODE-SPACE/origincalcu", domain: "跨體系出生座標統合運算引擎（人類圖・基因天命・星盤變數）", camp: "跨體系演算法", books: ["Multi-Tradition Coordinate Mapping", "Human Design & Gene Keys Variables"] },
 ];
 
 const DISCOVERY_TOPICS = [

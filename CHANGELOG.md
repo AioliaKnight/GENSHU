@@ -2,6 +2,18 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.99] — 2026-12-16 — 強化東西方論證演算法（陣營內聚度與淨收益平衡）、新增「東西論點詳解」頁籤與跨體系辯證 Skill #9
+- **演算法稽核與升級（`crossVerificationEngine.ts` → `v2.1-east-west-dialectics`）**：
+  - 修復 `CrossVerificationPanel.tsx` 熱力矩陣圖例門檻誤差（原顯示 `≥75 / 60–74 / <60`，現與引擎極性判定 `利好 ≥ 68 / 中性 53–67 / 警示 ≤ 52` 嚴格 1:1 對齊）。
+  - 新增**東西陣營內部一致度（`eastCoherence` / `westCoherence`）**加權標準差實算，精準區分「陣營內部意見分歧」與「東西方陣營間溫差」。
+  - 為六大人生維度自動生成結構化 `EastWestDimensionDialectic`（東方外境切角、西方心智切角、共振／溫差成因、淨收益亮點、代價與煞車線、實戰合參建議），並建立 `eastWestEpistemology` 六大東西方哲學與方法論對照命題（逐題錨定使用者真實命盤數據）。
+- **論證頁面 UI/UX 全面強化（`CrossVerificationPanel.tsx`）**：
+  - 新增第四頁籤 **「東西論點詳解（6 題）」**：上半部提供零橫滑六宮格維度切換器（`grid-cols-2 sm:grid-cols-3 lg:grid-cols-6`）逐項並排對照東方五脈與西方五脈實證、成因與淨收益策略；下半部完整展開六大底層命題（時間座標、性格天賦、流年轉折、衝突風險、空間落地、分歧裁決）與使用者實盤印證。
+  - 於「六維全景剖析」每張維度卡內嵌入精簡版「東西視角與淨收益拆解」區塊，並將頁籤列改為 `flex-wrap` 確保手機端零橫向捲動。
+- **新增第 9 項生產級代理技能與 6 項 2026 GitHub 開源研究專案**：
+  - 建立 `skills/cross-tradition-dialectics/SKILL.md` 並註冊至 `.agent/CATALOG.md`（納入 Bundle A 演算法工程師技能組），沉澱「先定結構後論應期、陣營內聚度優先、看淨收益不看零風險、分歧公開解析、量表門檻零漂移」五大法則。
+  - 於 `scripts/sync-knowledge-db.mjs` 新收錄 6 項 2026 高價值開源專案：`TheCrazyAnt/bazi-ziwei`、`Unforced-Dev/open-human-design`、`singkitlee/vedic-astro-pyjhora-skill`、`astroahava/astro-sweph`、`master12coder/daiv-ai` 與 `OTH-RCODE-SPACE/origincalcu`。
+
 ## [v9.98] — 2026-12-16 — 首頁主視覺與區塊架構重新設計（策展式非對稱首屏、情境問題導引、三步驟閱讀路徑與完整品牌故事包裝）
 - **策展式非對稱首屏主視覺與實景樣張預覽（`LandingPageClient.tsx`）**：
   - 桌機端改採 7:5 非對稱策展構圖：左側聚焦核心定位標語、雙行動主次按鈕與四項實算指標；右側以畫框式裝幀呈現 AI 生成宋代汝窯星象墨圓（隨陽／陰主題切換），並疊嵌「天賦出廠手冊」實景預覽樣張卡片，讓首次造訪者在起盤前即直觀看見多脈交匯的輸出質感。

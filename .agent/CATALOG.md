@@ -3,7 +3,7 @@
 > Structured after `sickn33/antigravity-awesome-skills` for instant auto-discovery across **Google Antigravity IDE**, **Gemini CLI**, **Claude Code**, **Cursor**, and **Codex CLI**.
 > Canonical skill sources live in `skills/*/SKILL.md` (single source of truth — never duplicate `SKILL.md` bodies).
 
-## 1. Master Skill Index (8 Production Skills)
+## 1. Master Skill Index (9 Production Skills)
 
 | Skill ID | Canonical Path | Domain | Load When... |
 | :--- | :--- | :--- | :--- |
@@ -15,10 +15,11 @@
 | `svg-craft` | [`skills/svg-craft/SKILL.md`](../skills/svg-craft/SKILL.md) | Organic SVG & Glyphs | Creating or editing brand marks, runes, Bindrunes, compasses, or sacred geometry |
 | `playwright-e2e-and-tdd` | [`skills/playwright-e2e-and-tdd/SKILL.md`](../skills/playwright-e2e-and-tdd/SKILL.md) | Debugging, TDD & E2E | Debugging CI failures, writing guard tests (`scripts/tests/01–05`), or running Playwright |
 | `monorepo-and-monetization` | [`skills/monorepo-and-monetization/SKILL.md`](../skills/monorepo-and-monetization/SKILL.md) | Monorepo, RLS & IAP | Extracting vertical apps (`GENSHU · TAROT`/`BAZI`/`ZIWEI`), Supabase RLS, RevenueCat, or `next-intl` |
+| `cross-tradition-dialectics` | [`skills/cross-tradition-dialectics/SKILL.md`](../skills/cross-tradition-dialectics/SKILL.md) | East-West Dialectics | Upgrading cross-system verification, intra-camp coherence, net-benefit framing, or comparative UI |
 
 ## 2. Role-Based Skill Bundles (Load by Task Type)
 
-- **Bundle A — Metaphysics Algorithm Engineer**: `mingli-unified` + `metaphysics-algorithms` + `playwright-e2e-and-tdd`
+- **Bundle A — Metaphysics Algorithm Engineer**: `mingli-unified` + `metaphysics-algorithms` + `cross-tradition-dialectics` + `playwright-e2e-and-tdd`
 - **Bundle B — CIS & Mobile-First UI Designer**: `cis-editorial-design` + `mobile-ux-and-a11y` + `react-nextjs-perf` + `svg-craft`
 - **Bundle C — Monorepo & Monetization Architect**: `monorepo-and-monetization` + `react-nextjs-perf` + `cis-editorial-design`
 - **Bundle D — Release & Security Auditor**: `playwright-e2e-and-tdd` + `cis-editorial-design` + `monorepo-and-monetization`
