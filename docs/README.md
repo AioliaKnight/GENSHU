@@ -57,7 +57,7 @@
 | [`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md) | **全平台帳號、金流、雙系統 App 與台灣營運落地規劃**：Supabase Auth Schema/RLS、藍新/綠界/Paddle/RevenueCat 匯流與台灣稅務主體評估 |
 | [`docs/BUSINESS_BLUEPRINT.md`](./BUSINESS_BLUEPRINT.md) | **完整商業藍圖與募資計畫書**：TAM/SAM/SOM、競品護城河、五級變現階梯、三年財測與 90 天募資衝刺計畫 |
 | [`docs/PITCH_DECK_SCRIPT.md`](./PITCH_DECK_SCRIPT.md) | **12 頁投資人募資簡報講稿與 Q&A 防線**：搭配 [`public/pitch/index.html`](../public/pitch/index.html) 使用 |
-| [`README.md`](../README.md) | **專案對外首頁總覽**：快速產品導覽、6 層 19 頁一覽、本機安裝與 Vercel 部署說明 |
+| [`README.md`](../README.md) | **專案對外首頁總覽**：快速產品導覽、6 層 20 專館＋APP 首頁／登入／法務頁一覽、本機安裝與 Vercel 部署說明 |
 
 ---
 

@@ -9,6 +9,10 @@
   - **微刃雕塑筆鋒圓相（`GENSHU_ENSO_PATH`）**：將等寬圓頭線條改寫為實心漸變筆鋒路徑（`3.70 → 0.44` 微刃斜切收尖），消除 UI 載入轉圈感並確保 `16px–20px` 清晰度。
   - **負空間太極與 `18°` 氣口對齊（`GENSHU_TAIJI_PATH`）**：移除內太極 `1.15` 細圓描邊改以負空間完形，預旋轉 `18°` 使朱砂主眼（`r=2.22`）迎向右上開口並收斂下眼（`r=1.70`），全站 10 處標誌與 Satori OG 圖片零失真同步（並保留陽版橫式鎖定標誌 `#82602d` WCAG AA 對比）。
 - **品牌規範同步（`BRAND_CIS.md`）**：更新旗艦主標 F6 純平面青瓷色號、印泥朱砂樞點與負空間雕塑規格。
+- **版本號統一、F6 PNG App 圖示重製與文件基準對齊（`11.45.0`）**：
+  - 將 `package.json` 版本同步升版至 `11.45.0` 並清理舊稱；`/api/health` 新增回傳 `version` 與 `googleAuthConfigured` 狀態。
+  - 由 F6 `genshu-mark-yang.svg` 重新生成 `public/apple-touch-icon.png`（180×180 滿版）、`public/icon-192.png` 與 `public/icon-512.png`，並將 `public/sw.js` 快取版本升級至 `v7` 以自動刷新已安裝 PWA 圖示。
+  - 全面對齊 `README.md`（移除過時 `BINANCE_PAY_API_KEY`／`NASA`、補齊 Google OAuth 與 `/home`／`/login`）、`BRAND_CIS.md`、`docs/AI_DEVELOPER_GUIDE.md`、`docs/README.md` 與 `docs/BUSINESS_BLUEPRINT.md` 至 `v11.45` 基準。
 
 ## [v11.44] - 2026-12-17
 ### Improved (Minimalist Animated `/login` Sign-In Screen)

@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v6";
+const CACHE_VERSION = "v7";
 const SHELL_CACHE = `mingli-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `mingli-static-${CACHE_VERSION}`;
 const MEDIA_CACHE = `mingli-media-${CACHE_VERSION}`;

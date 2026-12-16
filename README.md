@@ -20,16 +20,16 @@
 
 ---
 
-## 六層十九卷產品架構（6 Layers × 19 Pages）
+## 六層二十卷產品架構（6 Layers × 20 Studio Modules + `/home`・`/login`・`/privacy`・`/terms`・`/support`）
 
 | 層級 | 模組定位 | 包含頁面與核心功能 |
 | :--- | :--- | :--- |
-| **01 · 總論層** | 大眾入門與原廠說明書 | 品牌首頁（`/`）→ 原廠總論（`/overview`）、個人六大專論檔案（`personal`） |
-| **02 · 論證層** | 跨派交叉驗證與決策時機 | 東西十脈 6×10 交叉驗證與東西論點詳解（`/cross`）、45 年運勢 K 線（`kline`）、東西三脈雙人合盤（`compat`）、專屬黃曆擇吉（`timing`） |
-| **03 · 東方五脈** | 華夏古典實證與術數專館 | 子平八字（`bazi`）、紫微斗數（`ziwei`）、易經八卦×梅花×河洛理數（`iching`）、奇門遁甲×大六壬（`qimen`）、京房六爻（`liuyao`）、玄空飛星風水（`fengshui`） |
-| **04 · 西方五脈** | 西洋星曆、原型與神秘學 | NASA 西洋星盤×七政四餘×ACG（`/natal`）、人類圖×基因天命（`/humandesign`）、78 張實圖偉特塔羅（`tarot`）、3D 卡巴拉生命之樹（`kabbalah`）、古弗薩克盧恩×畢達哥拉斯靈數（`runes`） |
-| **05 · 典籍檢索** | 百科教育與工具總覽 | 全站 65 座古籍原典與 160 條術語百科速查（⌘K）、全卷工坊總覽（`tools`） |
-| **06 · 命理小工具** | 高流量造物工坊與電商入口 | 開運水晶手串工坊（`crystal`）、東西合璧符印鎖屏與微刺青工坊（`bindrune`）、康熙五格與新生兒命名工坊（`naming`） |
+| **01 · 總論層** | 大眾入門與原廠說明書 | 品牌首頁（`/`）、APP 首頁（`/home`）、登入與同步（`/login`）→ 原廠總論（`/overview`）、個人六大專論檔案（`/personal`）、貝氏活盤實驗室（`/living-chart`） |
+| **02 · 論證層** | 跨派交叉驗證與決策時機 | 東西十脈 6×10 交叉驗證與東西論點詳解（`/cross`）、45 年運勢 K 線（`/kline`）、東西三脈雙人合盤（`/compat`）、專屬黃曆擇吉（`/timing`） |
+| **03 · 東方五脈** | 華夏古典實證與術數專館 | 子平八字（`/bazi`）、紫微斗數（`/ziwei`）、易經八卦×梅花×河洛理數（`/iching`）、奇門遁甲×大六壬×玄空飛星（`/timing`）、京房六爻（`/liuyao`） |
+| **04 · 西方五脈** | 西洋星曆、原型與神秘學 | VSOP87 天文星盤×七政四餘×ACG（`/natal`）、人類圖×基因天命（`/humandesign`）、78 張實圖偉特塔羅（`/tarot`）、3D 卡巴拉生命之樹（`/kabbalah`）、古弗薩克盧恩×畢達哥拉斯靈數（`/runes`） |
+| **05 · 典籍檢索** | 百科教育與工具總覽 | 全站 65 座古籍原典與 160 條術語百科速查（⌘K）、全卷工坊總覽（`/tools`） |
+| **06 · 命理小工具** | 高流量造物工坊與電商入口 | 開運水晶手串工坊（`/crystal`）、東西合璧符印鎖屏與微刺青工坊（`/bindrune`）、康熙五格與新生兒命名工坊（`/naming`） |
 
 ---
 
@@ -55,7 +55,7 @@
 - **確定性引擎核心與潔淨分層**：零外部資料庫依賴、零 LLM 幻覺風險；核心分層為 `src/lib/utils/`（`mathCore`／`astroCore`／`ganZhiCore` 單一來源）、`src/lib/engines/`（含 `living-chart/` 計算命理子套件、跨派系衝突仲裁圖譜與四幕敘事策展引擎）、`src/lib/renderers/`（手串與古風印卡渲染層）與 65 座離線古典原典／實戰敘事資料庫（即時統計見 [`kbManifest.generated.ts`](./src/lib/data/kbManifest.generated.ts)）。
 - **雙軌閱讀視角與漸進式降噪介面**：全站同步「生活敘事／雙軌全覽／專業訊號」三段視角切換，兼顧一般讀者的零術語白話年度長信與專業命理師的高信噪比 `SIG-*` 核帳總表，並透過 `ProgressiveDrawer` 宣紙摺頁控制視覺密度。
 - **視覺與字型規範**：宋代汝窯天青 × 日式侘寂四階古宣／松煙雙極系統（`Cinzel` + `Cormorant Garamond` + `Noto Serif TC` + 自託管 `Erilaz` 古盧恩碑文字型）。
-- **隱私優先**：生辰與客戶檔案採本機 `IndexedDB + localStorage` 雙軌留存，免註冊即可完整體驗。
+- **隱私優先**：生辰與客戶檔案預設採本機 `IndexedDB + localStorage` 雙軌留存，免註冊即可完整體驗；另提供選用 **Google 帳號（OAuth 2.0 + PKCE）** 備份至個人 Google Drive 隱藏空間（`appDataFolder`），並內建 `/privacy`、`/terms`、`/support` 雙平台上架合規專頁。
 
 ---
 
@@ -79,9 +79,10 @@ npm run test:e2e
 - 前往 [vercel.com/new](https://vercel.com/new) 匯入 `AioliaKnight/mingli-studio` 即可自動部署（Node.js 版本請設為 `22.x`）。
 
 #### 商業與網域環境變數
-- `NEXT_PUBLIC_SITE_URL=https://www.genshu.app`（Canonical、OpenGraph、Sitemap 與 JSON-LD 預設值已對齊此正式網域）
-- `NEXT_PUBLIC_PAYWALL_MODE=enforced`（啟用正式訂閱制分級攔截；未設定時為完整體驗／商業演示模式）
-- `STRIPE_SECRET_KEY` / `ECPAY_MERCHANT_ID` / `BINANCE_PAY_API_KEY`（接入正式訂閱與電商金流）
+- `NEXT_PUBLIC_SITE_URL=https://www.genshu.app`（Canonical、OpenGraph、Sitemap 與 OAuth 回呼預設值已對齊此正式網域）
+- `NEXT_PUBLIC_PAYWALL_MODE=enforced`（啟用正式訂閱制分級攔截；未設定時為開放體驗模式）
+- `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` / `AUTH_SESSION_SECRET`（選用：啟用 Google 帳號登入與 Google Drive `appDataFolder` 個人雲端備份還原）
+- `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` / `ECPAY_MERCHANT_ID`（接入正式網頁金流；iOS / Android 原生版採官方商店內購）
 - *(註：`OPENAI_API_KEY` 與「天機問事」LLM 串接已列為暫時停用／下線項目，核心產品全面回歸純確定性天文與古典原典推演。)*
 
 - 敘事策展引擎、跨派系衝突仲裁圖譜與三層時間縱深架構規格：[`docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`](./docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md)

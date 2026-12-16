@@ -315,7 +315,7 @@ GENSHU 嚴守傳統五術清醒位階——**「一命二運三風水，四積�
 | 軟體分層與擴充邊界 | `src/lib/{data,utils,engines}` | Test #66（Clean Architecture 零跨層違規，確保核心可跨平台抽離） |
 | 專館功能選單全展開可見性 | `src/components/StudioAppClient.tsx`、`src/components/panels/**/*.tsx` | Test #70（禁止 `role="tablist"` 專館選單使用 `overflow-x-auto` 隱藏功能） |
 | 動態 PWA 清單、GEO 索引與安全標頭 | `src/app/manifest.ts`、`src/app/llms.txt/route.ts`、`next.config.ts` | Test #30 & #70（零靜態撞名、真實圖示路徑、CSP `frame-ancestors 'none'` 與 `object-src 'none'` 守衛） |
-| 瀏覽器實測與 WCAG 2.2 AA 無障礙 | `scripts/smoke-e2e.mjs`、`src/components/layout/StudioHeader.tsx` | Playwright 59 項矩陣（含 `/privacy`・`/terms`・`/support`、`<main>` 地標、圖片 `alt`、可視按鈕名稱與 0 橫向溢出） |
+| 瀏覽器實測與 WCAG 2.2 AA 無障礙 | `scripts/smoke-e2e.mjs`、`src/components/layout/StudioHeader.tsx` | Playwright 65 項矩陣（含 `/home`・`/login`・`/privacy`・`/terms`・`/support`、`<main>` 地標、圖片 `alt`、可視按鈕名稱與 0 橫向溢出） |
 
 ### 7.3 專館導覽與功能可見性鐵律（Zero Hidden Horizontal-Scroll Menus）
 - **禁止將專館功能選單、分頁列（`role="tablist"`）、模式切換列與篩選工具列設為橫向捲動（`overflow-x-auto` + `no-scrollbar`）**：手機與平板使用者難以察覺畫面右側尚有被截斷的功能入口，極易遺漏核心專館或子模組。

@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
+import pkg from "../../../../package.json";
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { CALCULATION_CONVENTIONS } from "@/lib/conventions";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { MCP_PROTOCOL_VERSION, MCP_TOOLS_MANIFEST } from "@/lib/mcp/manifest";
 import { checkRateLimit, rateLimitExceededResponse } from "@/lib/apiGuard";
+import { isGoogleAuthConfigured } from "@/lib/auth/sessionCrypto";
 
 export const dynamic = "force-dynamic";
 
@@ -18,11 +20,13 @@ export async function GET(request: Request) {
   return NextResponse.json(
     {
       status: "ok",
+      version: pkg.version,
       service: BRAND_IDENTITY.enName,
       brandZh: BRAND_IDENTITY.zhName,
       tagline: BRAND_IDENTITY.tagline,
       dbModules: KB_MANIFEST.dbFileCount,
       cacheActive: true,
+      googleAuthConfigured: isGoogleAuthConfigured(),
       conventionsCount: CALCULATION_CONVENTIONS.length,
       mcp: {
         endpoint: "/api/mcp",
