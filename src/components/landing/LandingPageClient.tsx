@@ -104,27 +104,27 @@ const THREE_STEP_RITUAL = [
 const PHILOSOPHY_EXTENSIONS = [
   {
     code: "I",
-    title: "去魅而存敬",
-    en: "Demystified, Never Diminished",
-    body: "剝離裝神弄鬼與宿命恐嚇，保留千年天文曆法與古典符號的結構深度。",
+    title: "雙鏡並置",
+    en: "Dual-Mirror Synthesis",
+    body: "東方五脈觀測外在季節與機會風向，西方五脈映照內心節奏與能量電量。",
   },
   {
     code: "II",
-    title: "東西雙鏡辯證",
-    en: "Dual-Mirror Dialectics",
-    body: "東方五脈映照外境時勢與格局承載，西方五脈映照心理原型與能量節律。",
+    title: "天文精密刻度",
+    en: "Astronomical Precision",
+    body: "秒級真太陽時與實算星曆驅動，相同生辰無論何時重逢始終精準一致。",
   },
   {
     code: "III",
-    title: "淨收益思維",
-    en: "Net-Benefit Over Zero-Risk",
-    body: "公開陣營內聚度與最低分反證，幫你在每次抉擇看清能贏到什麼與停損底線。",
+    title: "咖啡桌旁古籍",
+    en: "Living Canons",
+    body: "將 59 座東西方經典譯成聽得懂的生活白話，清楚標出加分亮點與煞車底線。",
   },
   {
     code: "IV",
-    title: "零幻覺確定性",
-    en: "Zero-Hallucination Craft",
-    body: "純天文實算毫秒級重現，相同生辰 100% 一致，資料僅留本機完全歸你。",
+    title: "一人專屬展廳",
+    en: "Private Light Gallery",
+    body: "晝夜雙境美術館留白體驗，免註冊即用，生辰與檔案完全留在你的裝置裡。",
   },
 ] as const;
 
@@ -751,14 +751,14 @@ export function LandingPageClient() {
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div className="space-y-2">
                   <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
-                    THE FIVE VOWS · 玄樞五誓
+                    THE GENSHU CHARTER · 五項美學承諾
                   </div>
                   <h3 className="text-xl sm:text-3xl font-bold tracking-tight text-[var(--text-main)]">
-                    我們對清醒思考者的五項品牌承諾
+                    GENSHU 對現代生活者的五項美學承諾
                   </h3>
                 </div>
                 <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md leading-relaxed">
-                  建立長期信任的方式，是把我們堅決不做的事寫在最顯眼的地方。
+                  把我們對真實、精準與私人留白的堅持，寫在展廳最顯眼的地方。
                 </p>
               </div>
 
@@ -834,7 +834,7 @@ export function LandingPageClient() {
               <div className="rounded-2xl p-6 sm:p-8 surface-elevated border border-[var(--border-subtle)] space-y-5">
                 <div className="flex items-center justify-between gap-3 flex-wrap">
                   <h4 className="text-sm sm:text-base font-bold text-[var(--text-main)]">
-                    五個最適合打開 GENSHU · 玄樞的生活瞬間
+                    五個最適合打開 GENSHU 的生活瞬間
                   </h4>
                   <span className="text-[10.5px] font-mono tracking-[0.16em] uppercase text-[var(--text-muted)]">
                     LIVING MOMENTS
