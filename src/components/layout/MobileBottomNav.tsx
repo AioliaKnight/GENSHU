@@ -7,6 +7,7 @@ import React, { useEffect, useState } from "react";
 import { animate, m, useDragControls, useMotionValue, useTransform, type PanInfo } from "framer-motion";
 import { BrandEmblem, BrandLockup } from "@/components/common/BrandEmblem";
 import { STUDIO_ROUTES } from "@/lib/seoRoutes";
+import { usePreferredHomeHref } from "@/lib/useIsStandalonePwa";
 import {
   Activity,
   ArrowRight,
@@ -391,6 +392,7 @@ export function MobileBottomNav({
   onToggleTheme?: () => void;
   isYin?: boolean;
 }) {
+  const { homeHref, isAppContext } = usePreferredHomeHref();
   const [openDrawer, setOpenDrawer] = useState<MobileDrawerId | null>(null);
   const isAllDrawerOpen = openDrawer === "all";
   const dragControls = useDragControls();
@@ -592,12 +594,12 @@ export function MobileBottomNav({
               {/* Thumb-Zone Home & Global Search Row */}
               <div className="flex items-center gap-2">
                 <Link
-                  href="/"
+                  href={homeHref}
                   onClick={() => setOpenDrawer(null)}
                   className="min-h-[42px] px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-main)] shrink-0 touch-manipulation btn-tactile"
                 >
                   <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
-                  <span>首頁</span>
+                  <span>{isAppContext ? "APP 首頁" : "首頁"}</span>
                 </Link>
                 {onOpenCommandPalette && (
                   <button

@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.53] - 2026-12-17
+
+### Fixed — App Home Navigation Context Preservation (Stop Jumping Back to Web Landing `/`)
+- **App Home Session Context (`src/lib/useIsStandalonePwa.ts`)**: Added `markAppHomeSession()` and `usePreferredHomeHref()` so both installed standalone PWAs and browser tabs originating from `/home` keep `homeHref = "/home"` across Studio & Login routes (cleared automatically if the user explicitly opens `/`).
+- **Unified Home Links Across Studio & Mobile Nav (`MobileBottomNav.tsx`, `ArchivalBreadcrumb.tsx`, `StudioAppClient.tsx`, `StudioHeader.tsx`, `LoginScreenClient.tsx`, `AppHomeClient.tsx`, `LandingPageClient.tsx`)**: Replaced hardcoded `href="/"` home links in the mobile bottom navigation drawer, archival breadcrumb, sidebar directory, and login header with `homeHref`; made `APP 首頁` accessible on mobile in `StudioHeader`; and updated `/home` bottom nav's Account tab to `/login?returnTo=/home`.
+
 ## [v11.52] - 2026-12-17
 
 ### Added & Redesigned — App Home Daily Horoscope & Almanac Briefing + Song-Edition PWA Notification Center

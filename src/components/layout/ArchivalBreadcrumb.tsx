@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePreferredHomeHref } from "@/lib/useIsStandalonePwa";
 import {
   ChevronDown,
   ChevronLeft,
@@ -57,6 +58,7 @@ export function ArchivalBreadcrumb({
   onOpenGlossary,
 }: ArchivalBreadcrumbProps) {
   const [openMenu, setOpenMenu] = useState<"layer" | "sibling" | null>(null);
+  const { homeHref, isAppContext } = usePreferredHomeHref();
   const containerRef = useRef<HTMLElement | null>(null);
 
   const activeGroup = findNavGroupByTab(activeTab);
@@ -105,12 +107,12 @@ export function ArchivalBreadcrumb({
       <ol className="flex items-center gap-1 min-w-0 flex-wrap text-xs">
         <li className="shrink-0 flex items-center gap-0.5">
           <Link
-            href="/"
+            href={homeHref}
             className="inline-flex items-center gap-1 px-1.5 py-1 rounded-md text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] transition-colors touch-manipulation"
-            title="返回 GENSHU · 玄樞 品牌首頁"
+            title={isAppContext ? "返回 GENSHU · 玄樞 APP 首頁" : "返回 GENSHU · 玄樞 品牌首頁"}
           >
             <Home className="w-3.5 h-3.5 shrink-0" />
-            <span className="hidden sm:inline">首頁</span>
+            <span className="hidden sm:inline">{isAppContext ? "APP 首頁" : "首頁"}</span>
           </Link>
         </li>
 

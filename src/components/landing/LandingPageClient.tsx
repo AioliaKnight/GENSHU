@@ -17,7 +17,7 @@ import { SUBSCRIPTION_COMPLIANCE_SUMMARY } from "@/lib/legal";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { getPathForTab, resolveTabFromLocation } from "@/lib/seoRoutes";
 import { STORAGE_KEYS } from "@/lib/storage";
-import { useIsStandalonePwa } from "@/lib/useIsStandalonePwa";
+import { markAppHomeSession, useIsStandalonePwa } from "@/lib/useIsStandalonePwa";
 import { useAuthSession } from "@/lib/useAuthSession";
 import { AccountStatusPill } from "@/components/common/AccountStatusPill";
 import {
@@ -224,6 +224,7 @@ export function LandingPageClient() {
   // Backward compatibility: auto-redirect legacy /?tab=xxx bookmarks to canonical routes
   useEffect(() => {
     if (typeof window === "undefined") return;
+    markAppHomeSession(false);
     const legacyTab = resolveTabFromLocation("/", window.location.search);
     if (legacyTab) {
       router.replace(getPathForTab(legacyTab));

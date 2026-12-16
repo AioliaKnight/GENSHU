@@ -41,6 +41,7 @@ import {
 import type { BirthFormState, SavedProfileItem } from "@/components/common/BirthProfileForm";
 import { AccountStatusPill } from "@/components/common/AccountStatusPill";
 import { useAuthSession } from "@/lib/useAuthSession";
+import { markAppHomeSession } from "@/lib/useIsStandalonePwa";
 import { DailyBriefingCard } from "@/components/home/DailyBriefingCard";
 import {
   buildDailyNotificationCopy,
@@ -271,6 +272,7 @@ export function AppHomeClient() {
   // Auth session & bfcache/visibility re-validation handled by useAuthSession()
 
   useEffect(() => {
+    markAppHomeSession(true);
     setTimeMeta(computeLiveShichenMeta());
     try {
       const savedTheme = readStorage<"paper" | "ink" | null>(STORAGE_KEYS.THEME, null);
@@ -1081,7 +1083,7 @@ export function AppHomeClient() {
               { href: "/bazi", label: "八字", icon: Compass, active: false },
               { href: "/tarot", label: "塔羅", icon: Wand2, active: false },
               {
-                href: "/login",
+                href: "/login?returnTo=/home",
                 label: authSession.loaded && !authSession.authenticated ? "登入" : "帳號",
                 icon: User,
                 active: false,

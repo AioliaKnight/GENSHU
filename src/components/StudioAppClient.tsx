@@ -189,6 +189,7 @@ const AccountCloudDialog = dynamic(
   { ssr: false }
 );
 import { useAuthSession } from "@/lib/useAuthSession";
+import { usePreferredHomeHref } from "@/lib/useIsStandalonePwa";
 import {
   BirthProfileForm,
   PROFILE_TAG_PILL,
@@ -275,6 +276,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
   const [showPricing, setShowPricing] = useState(false);
   const [showCloudAccount, setShowCloudAccount] = useState(false);
   const { session: authSession, refresh: refreshAuthSession } = useAuthSession();
+  const { homeHref, isAppContext } = usePreferredHomeHref();
   const [pendingLiuyaoCast, setPendingLiuyaoCast] = useState<{
     coinSums: (6 | 7 | 8 | 9)[];
     question?: string;
@@ -927,12 +929,12 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                     </div>
                   </div>
                   <Link
-                    href="/"
-                    title="返回 GENSHU · 玄樞品牌首頁"
+                    href={homeHref}
+                    title={isAppContext ? "返回 GENSHU · 玄樞 APP 首頁" : "返回 GENSHU · 玄樞品牌首頁"}
                     className="px-2.5 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors shrink-0 btn-tactile"
                   >
                     <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
-                    <span className="font-serif-editorial tracking-[0.06em]">首頁</span>
+                    <span className="font-serif-editorial tracking-[0.06em]">{isAppContext ? "APP 首頁" : "首頁"}</span>
                   </Link>
                 </div>
                 {NAV_GROUPS.map((grp, gIdx) => {
