@@ -647,17 +647,34 @@ export function composeDaYunReading(params: {
   const isGJi = jiShen.includes(gEl);
   const isZJi = jiShen.includes(zEl);
 
+  const decadeVariant = Math.floor(Math.max(0, startAge) / 10);
+
   const firstFiveYears = `前五年（${startAge}–${midAge} 歲・${g}${gEl}${ganTenGod}主導）：${
     startAge < 17
       ? isGXi
-        ? `學業與專注力打開，利打下【${ganTenGod}】型思維基礎。`
-        : `心性較易浮動，宜由良師益友引導建立穩定習慣。`
+        ? `學業與專注力打開，利於養成【${ganTenGod}】型思維底子。`
+        : `心性較易浮動，宜藉師長與同儕節奏建立穩定作息。`
       : isGXi
-      ? `${gMeta.careerFocus}，外在機遇明顯打開。`
+      ? `${gMeta.careerFocus}，外在舞台與能見度同步打開。`
       : isGJi
       ? `${gMeta.cautionPlay}`
       : `${gMeta.neutralPlay}`
   }`;
+
+  const lastFiveVariantsXi = [
+    `地支直補喜用【${zEl}】，${zMeta.wealthFocus}，人際面善用「${zMeta.relationFocus}」便能把收穫落袋。`,
+    `進入【${zEl}】喜用地支坐實期，財源重心在「${zMeta.wealthFocus}」，同步經營「${zMeta.relationFocus}」最易放大複利。`,
+    `後段由喜用【${zEl}】接棒托底：專注「${zMeta.wealthFocus}」並維護「${zMeta.relationFocus}」，成果紮實可見。`,
+  ];
+  const lastFiveVariantsJi = [
+    `地支逢忌神【${zEl}】，重在守穩「${zMeta.wealthFocus}」並留意「${zMeta.relationFocus}」，以低耗損姿態換取下步轉機。`,
+    `後五年氣場轉入忌神【${zEl}】，先控管節奏、顧好「${zMeta.wealthFocus}」，人際互動留意「${zMeta.relationFocus}」即可化險為夷。`,
+    `地支【${zEl}】考驗耐力與邊界：守住「${zMeta.wealthFocus}」基本盤，避免在「${zMeta.relationFocus}」上過度透支。`,
+  ];
+  const lastFiveVariantsNeutral = [
+    `地支氣場中和，透過「${zMeta.wealthFocus}」穩步沉澱實力並經營長期信任圈。`,
+    `後段走勢平實穩健，把心力放在「${zMeta.wealthFocus}」與「${zMeta.relationFocus}」，最利累積長線口碑。`,
+  ];
 
   const lastFiveYears = `後五年（${midAge + 1}–${endAge} 歲・${z}${zEl}${zhiTenGod}落實）：${
     startAge < 17
@@ -665,10 +682,10 @@ export function composeDaYunReading(params: {
         ? `成長環境轉穩，升學與才華逐步展露頭角。`
         : `升學或環境適應期考驗較多，多練抗壓韌性即可度過。`
       : isZXi
-      ? `地支直補喜用【${zEl}】，${zMeta.wealthFocus}，人際面宜「${zMeta.relationFocus}」，成果實質入庫。`
+      ? lastFiveVariantsXi[decadeVariant % lastFiveVariantsXi.length]
       : isZJi
-      ? `地支落忌神【${zEl}】，重在守穩「${zMeta.wealthFocus}」並留意「${zMeta.relationFocus}」，以防禦換取下步轉機。`
-      : `地支氣場中和，透過「${zMeta.wealthFocus}」穩步沉澱實力並經營長期信任圈。`
+      ? lastFiveVariantsJi[decadeVariant % lastFiveVariantsJi.length]
+      : lastFiveVariantsNeutral[decadeVariant % lastFiveVariantsNeutral.length]
   }`;
 
   const themeTitle =
@@ -678,32 +695,57 @@ export function composeDaYunReading(params: {
 
   const natalTrigger = triggers.slice(0, 2).join(" · ");
 
+  const neutralStructureLeads = [
+    `本運干支呈「${structureTag}」，十年氣場先由${g}${gEl}開局、後由${z}${zEl}收斂；`,
+    `《三命通會》論此柱屬「${structureTag}」格局，前段重${ganTenGod}發力、後段看${zhiTenGod}落實；`,
+    `十年運柱走「${structureTag}」結構，整體步調由表入裡、層層展開；`,
+    `運逢「${structureTag}」之象，依《滴天髓》「運重地支」理則，後五年${z}${zEl}的承接力尤為關鍵；`,
+  ];
+
   const triggerClause =
     mRel.kind === "clash"
-      ? `沖動月令提綱（${mRel.label}），此十年必有環境換軌、跳槽轉型或跨區發展契機；`
+      ? `沖動月令提綱（${mRel.label}），依《子平真詮》月提受沖必主環境換軌、跳槽轉型或跨區發展契機；`
       : dRel.kind === "clash"
-      ? `逢日支六沖（${dRel.label}），居住變動、婚姻關係重塑或生活重心切換顯著；`
+      ? `逢日支六沖（${dRel.label}），牽動夫妻宮與居所軸線，搬遷調整、關係重塑或生活重心切換顯著；`
       : mRel.kind === "combo" || dRel.kind === "combo"
       ? `與原局成【${mRel.kind === "combo" ? mRel.label : dRel.label}】，貴人結盟與資源整合阻力大減；`
       : dayStemCombo
-      ? `運干合動日主（${dayStemCombo[2]}），易迎來牽動人生主軸的重要合約或緣分；`
-      : `干支呈「${structureTag}」，節奏循序推進；`;
+      ? `運干合動日主（${dayStemCombo[2]}），易迎來牽動人生主軸的重要合約、合夥或緣分；`
+      : neutralStructureLeads[decadeVariant % neutralStructureLeads.length];
 
   const stageAction = score >= 76 ? stage.goodHint : stage.guardHint;
   const ziweiNote = ziweiDecadal ? `同期紫微大限走【${ziweiDecadal}】。` : "";
 
+  const adultXiClosings = [
+    `依《子平真詮・論行運》喜用得地之理，此十年核心戰場在「${gMeta.careerFocus}」，順勢把名聲與籌碼做實。`,
+    `地支喜用坐鎮，把主力投入「${gMeta.careerFocus}」並對齊「${stage.mission}」，回報率最為顯著。`,
+    `運程順風期最忌分散火力，鎖定「${gMeta.careerFocus}」深耕十年，便能替下個階段攢足底氣。`,
+  ];
+  const adultSteadyClosings = [
+    `對應人生「${stage.mission}」階段，先聚焦「${gMeta.careerFocus}」把基本功與現金流打穩。`,
+    `這十年重在「${stage.mission}」：按部就班推進「${gMeta.careerFocus}」，把每次考驗轉為長期經驗值。`,
+    `《滴天髓》云運途貴在進退合度，圍繞「${stage.mission}」專注「${gMeta.careerFocus}」，便能越走越踏實。`,
+    `圍繞「${stage.mission}」調整步調，把心力集中在「${gMeta.careerFocus}」，少做無謂消耗就能穩步累積。`,
+  ];
+
   const summary = `${triggerClause}${stageAction}。${
     startAge >= 17
       ? isZXi
-        ? `此十年核心主戰場在於「${gMeta.careerFocus}」，順勢把名聲與籌碼放大。`
-        : `此十年主軸為「${stage.mission}」，宜優先聚焦「${gMeta.careerFocus}」穩健築底。`
+        ? adultXiClosings[decadeVariant % adultXiClosings.length]
+        : adultSteadyClosings[decadeVariant % adultSteadyClosings.length]
       : `核心焦點在於「${stage.mission}」。`
   }${ziweiNote}`;
+
+  const cautionVariants = [
+    `十年心法：緊扣「${stage.mission}」，順風時預留餘裕與學習預算，讓優勢能跨週期延續。`,
+    `十年心法：以「${stage.mission}」為羅盤，定期覆盤方向並維持作息彈性，走得遠比衝得快更重要。`,
+    `十年心法：圍繞「${stage.mission}」累積可帶走的專業口碑與核心人脈，不因一時順逆動搖節奏。`,
+  ];
 
   const caution =
     isZJi || dRel.kind === "clash" || mRel.kind === "clash"
       ? `風控留意：${natalTrigger}，${zMeta.cautionPlay}`
-      : `十年心法：守住「${stage.mission}」，順風時莫忘建立長期護城河。`;
+      : cautionVariants[decadeVariant % cautionVariants.length];
 
   return {
     score,

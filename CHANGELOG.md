@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.34] - 2026-12-17
+### Fixed & Improved (BaZi Decadal DaYun Anti-Template Classics & ZiWei Monthly Horoscope Flow-Star / Borrowed-Star Audit)
+- **八字十年大運去套版並補齊古典理法（`annualNarrativeDB.ts`）**：移除各柱大運重複出現的「節奏循序推進」、「宜優先聚焦……穩健築底」與「長期護城河」制式句型；依干支結構與人生階段輪轉多組自然句式，融入《滴天髓・歲運》「運重地支」、《子平真詮・論行運》月提受沖與喜用得地、《三命通會》蓋頭截腳等原典依據。
+- **修復紫微流月兩項演算法盲點並升級 12 月敘事（`ziweiHoroscopeEngine.ts`, `ZiWeiMonthlyHoroscopeCard.tsx`）**：
+  - 修正多顆年度流曜同宮時僅取 `monthFlowHits[0]` 導致次要流曜被靜默丟失的問題，改為完整併列並自動檢出《紫微斗數全書》「流祿會流馬（祿馬交馳）」格局。
+  - 將空宮流月原本籠統的「空宮借對宮星力」升級為精準列出所借對宮名稱與主星（如「空宮借對宮【夫妻】天同、巨門」）。
+  - 為 4 種流月基調（順風祿／風控忌／祿忌同動／平穩推進）建立多套輪轉斷語句型，並於每張流月詳解卡補上「典籍理法」欄位（標註五虎遁月干四化、空宮借星法與祿馬交馳出處；知識庫擴充至 2,304.3 KB / 34,987 行）。
+
 ## [v11.33] - 2026-12-17
 ### Improved (Human Design Incarnation Cross 4-Pillar Decoder, Anti-Template 64 Gene Keys & Deep 64-Gate Inspector)
 - **消除全 64 基因天命實踐文案高度重複（`geneKeys64DB.ts`, `HumanDesignPanel.tsx`）**：全面移除 64 閘門共用「先停三秒深呼吸」的單一模板，改依九大能量中心對應的身心覺察錨點（`CENTER_PRACTICE_ANCHOR`）與 6 套輪轉句型重建 `upgradePractice`；並新增《Rave I'Ching》×《周易》六爻位原型庫（`HD_LINE_ARCHETYPES`）與活化序列四球位客製解讀（`composeCrossGeneKeyReading`，區分人生志業、演化功課、內在光輝、深層使命四重語境並附《周易》大象傳）。

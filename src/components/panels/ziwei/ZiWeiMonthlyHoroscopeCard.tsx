@@ -205,6 +205,12 @@ export function ZiWeiMonthlyHoroscopeCard({
           </div>
         </div>
         <p className="leading-relaxed text-[var(--text-main)]/92">{activeSlot.verdict}</p>
+        {activeSlot.classicalNote && (
+          <p className="text-[11px] leading-relaxed text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]/70">
+            <span className="font-semibold tone-gold">典籍理法：</span>
+            {activeSlot.classicalNote}
+          </p>
+        )}
         {onSelectPalace && (
           <button
             type="button"

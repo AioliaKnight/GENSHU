@@ -30,6 +30,7 @@ export interface ZiWeiMonthlySlot {
   hitsNatalLu: boolean;
   tone: "jade" | "gold" | "cinnabar" | "indigo";
   verdict: string;
+  classicalNote?: string;
 }
 
 export interface ZiWeiFlowStarItem {
@@ -236,29 +237,78 @@ export function calculateZiWeiMonthlyHoroscope(
     const palaceKey = normalizeZiWeiPalaceKey(palace.name);
     const playbook = ZIWEI_MONTHLY_PALACE_PLAYBOOK[palaceKey] || ZIWEI_MONTHLY_PALACE_PLAYBOOK["命宮"];
     const residentStars = palace.majorStars.filter((s) => !s.borrowed).map((s) => s.name);
-    const starTag = residentStars.length > 0 ? `（坐${residentStars.join("、")}）` : "（空宮借對宮星力）";
-    const monthFlowHits = flowStarsByBranch.get(palace.earthlyBranch) ?? [];
-    const flowCue = monthFlowHits.length > 0
-      ? `；${ZIWEI_FLOW_STAR_MONTH_HINT[monthFlowHits[0]] || ""}`
-      : "";
+    const oppPalace = ziwei.palaces[(pIdx + 6) % 12];
+    const borrowedStars =
+      palace.majorStars.filter((s) => s.borrowed).map((s) => s.name).length > 0
+        ? palace.majorStars.filter((s) => s.borrowed).map((s) => s.name)
+        : (oppPalace?.majorStars || []).filter((s) => !s.borrowed).map((s) => s.name);
+    const isEmptyPalace = residentStars.length === 0;
+    const starTag = !isEmptyPalace
+      ? `（坐${residentStars.join("、")}）`
+      : borrowedStars.length > 0 && oppPalace
+      ? `（空宮借對宮【${oppPalace.name}】${borrowedStars.join("、")}）`
+      : "（空宮借對宮星力）";
 
+    // Preserve ALL colliding yearly flow stars & explicitly detect 祿馬交馳 (流祿 + 流馬)
+    const monthFlowHits = flowStarsByBranch.get(palace.earthlyBranch) ?? [];
+    const hasLuMa = monthFlowHits.includes("流祿") && monthFlowHits.includes("流馬");
+    const flowNotes: string[] = [];
+    if (hasLuMa) {
+      flowNotes.push("逢「流祿會流馬（祿馬交馳）」，動中生財、跨界拓展與實質進帳紅利特別明顯");
+    }
+    for (const fh of monthFlowHits) {
+      if (hasLuMa && (fh === "流祿" || fh === "流馬")) continue;
+      const hint = ZIWEI_FLOW_STAR_MONTH_HINT[fh];
+      if (hint) flowNotes.push(hint);
+    }
+    const flowCue = flowNotes.length > 0 ? `；${flowNotes.join("；")}` : "";
+
+    const mLabel = MONTH_LABELS[mIdx];
     let tone: ZiWeiMonthlySlot["tone"] = "indigo";
-    let verdict = `${MONTH_LABELS[mIdx]}流月走入【${palace.name}】${starTag}，焦點落在「${playbook.arena}」：${lu}化祿照【${luPalace}】、${ji}化忌落【${jiPalace}】，${playbook.steadyPlay}${flowCue}。`;
+    let verdict = "";
 
     if (hitsNatalJi && !hitsNatalLu) {
       tone = "cinnabar";
-      verdict = `${MONTH_LABELS[mIdx]}入【${palace.name}】${starTag}並引動本命化忌軸（${ji}化忌入${jiPalace}），牽動「${playbook.arena}」：${playbook.jiGuard}${flowCue}。`;
+      const cinnabarVariants = [
+        `${mLabel}走進【${palace.name}】${starTag}並觸動本命化忌軸（${ji}化忌入【${jiPalace}】），首重「${playbook.arena}」的風險控管：${playbook.jiGuard}${flowCue}。`,
+        `來到${mLabel}，流月【${palace.name}】${starTag}牽動本命忌星脈絡（${ji}忌落【${jiPalace}】），「${playbook.arena}」宜放慢步調、先檢核細節：${playbook.jiGuard}${flowCue}。`,
+        `${mLabel}流月宮落【${palace.name}】${starTag}，月干${monthStem}引動${ji}化忌疊照本命忌位，在「${playbook.arena}」切忌急躁拍板：${playbook.jiGuard}${flowCue}。`,
+      ];
+      verdict = cinnabarVariants[mIdx % cinnabarVariants.length];
     } else if (hitsNatalLu && !hitsNatalJi) {
       tone = "jade";
-      verdict = `${MONTH_LABELS[mIdx]}入【${palace.name}】${starTag}疊加本命化祿紅利（${lu}化祿照${luPalace}），直指「${playbook.arena}」順風窗口：${playbook.luPlay}${flowCue}。`;
+      const jadeVariants = [
+        `${mLabel}入【${palace.name}】${starTag}疊加本命化祿紅利（${lu}化祿照【${luPalace}】），替「${playbook.arena}」打開順風窗口：${playbook.luPlay}${flowCue}。`,
+        `步入${mLabel}，【${palace.name}】${starTag}喜逢雙祿共振（月干${lu}祿入【${luPalace}】），「${playbook.arena}」阻力明顯下降：${playbook.luPlay}${flowCue}。`,
+        `${mLabel}流月落在【${palace.name}】${starTag}，受本命化祿加持、${lu}祿點亮【${luPalace}】，正是「${playbook.arena}」主動出擊的好時機：${playbook.luPlay}${flowCue}。`,
+      ];
+      verdict = jadeVariants[mIdx % jadeVariants.length];
     } else if (hitsNatalLu && hitsNatalJi) {
       tone = "gold";
-      verdict = `${MONTH_LABELS[mIdx]}入【${palace.name}】${starTag}呈祿忌同動（${lu}祿入${luPalace}、${ji}忌入${jiPalace}），「${playbook.arena}」機會與阻力並行：${playbook.dualPlay}${flowCue}。`;
+      const goldVariants = [
+        `${mLabel}入【${palace.name}】${starTag}呈現祿忌同動（${lu}祿入【${luPalace}】、${ji}忌入【${jiPalace}】），「${playbook.arena}」機會與考驗並存：${playbook.dualPlay}${flowCue}。`,
+        `${mLabel}流月【${palace.name}】${starTag}同時引動本命祿忌兩端（${lu}祿照【${luPalace}】、${ji}忌牽【${jiPalace}】），處理「${playbook.arena}」宜一手抓紅利、一手留緩衝：${playbook.dualPlay}${flowCue}。`,
+      ];
+      verdict = goldVariants[mIdx % goldVariants.length];
+    } else {
+      const indigoVariants = [
+        `${mLabel}節奏轉往【${palace.name}】${starTag}，核心舞台落在「${playbook.arena}」：月干${lu}化祿照【${luPalace}】、${ji}化忌落【${jiPalace}】，${playbook.steadyPlay}${flowCue}。`,
+        `進入${mLabel}，流月命宮移至【${palace.name}】${starTag}，本月圍繞「${playbook.arena}」展開：資源助力偏向【${luPalace}】（${lu}祿），細節留心【${jiPalace}】（${ji}忌），${playbook.steadyPlay}${flowCue}。`,
+        `${mLabel}重心在【${palace.name}】${starTag}，牽動「${playbook.arena}」日常推進；配合${lu}化祿引流【${luPalace}】並避開【${jiPalace}】的${ji}化忌毛刺，${playbook.steadyPlay}${flowCue}。`,
+        `來到${mLabel}，【${palace.name}】${starTag}主導本月「${playbook.arena}」節拍：${lu}祿為【${luPalace}】添柴、${ji}忌提醒【${jiPalace}】守好邊界，${playbook.steadyPlay}${flowCue}。`,
+      ];
+      verdict = indigoVariants[mIdx % indigoVariants.length];
     }
+
+    const emptyRuleNote = isEmptyPalace && oppPalace
+      ? `；依《紫微斗數全書・空宮借星法》借對宮【${oppPalace.name}】主星為用`
+      : "";
+    const luMaNote = hasLuMa ? "；並成《全書》「祿馬交馳」動中得財之象" : "";
+    const classicalNote = `《紫微斗數全書・流月五虎遁》：${year}年${yearlyStem}干起月得「${monthStem}${monthBranch}」，月干四化「${lu}祿・${quan}權・${ke}科・${ji}忌」${emptyRuleNote}${luMaNote}。`;
 
     return {
       month: mIdx + 1,
-      monthLabel: MONTH_LABELS[mIdx],
+      monthLabel: mLabel,
       monthStem,
       monthBranch,
       palaceIndex: palace.index,
@@ -270,6 +320,7 @@ export function calculateZiWeiMonthlyHoroscope(
       hitsNatalLu,
       tone,
       verdict,
+      classicalNote,
     };
   });
 
