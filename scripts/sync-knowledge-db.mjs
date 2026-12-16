@@ -149,6 +149,8 @@ const CURATED_REPOS = [
   { repo: "supabase/agent-skills", domain: "PostgreSQL 效能索引・Row-Level Security (RLS) 與 Single GENSHU ID 帳號安全規範", camp: "跨體系演算法", books: ["Supabase Postgres Best Practices", "RLS Policy Design"] },
   { repo: "RevenueCat/purchases-capacitor", domain: "iOS StoreKit / Android Play Billing 雙平台訂閱託管與 Web 匯流 SDK", camp: "跨體系演算法", books: ["RevenueCat Capacitor", "Cross-Platform IAP Entitlements"] },
   { repo: "amannn/next-intl", domain: "Next.js App Router 型別安全多語系字典（en / zh-TW / ja）國際化基礎架構", camp: "跨體系演算法", books: ["Next-Intl Typed i18n", "App Router Localization"] },
+  { repo: "coreyhaines31/marketingskills", domain: "倫理付費牆轉換（Value-Before-Ask）・年繳優先定價與零暗黑模式訂閱 CRO 規範", camp: "跨體系演算法", books: ["Paywall Upgrade CRO", "Mobile Subscription Paywalls"] },
+  { repo: "sickn33/antigravity-awesome-skills", domain: "Antigravity / Gemini CLI / Claude Code 全端代理技能百科與自動化工作流目錄", camp: "跨體系演算法", books: ["Antigravity Awesome Skills", "Agentic Workflows"] },
 ];
 
 const DISCOVERY_TOPICS = [

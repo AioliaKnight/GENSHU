@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.88] — 2026-12-16 — 內化 `marketingskills`（倫理付費牆 CRO）與 `frontend-pwa` Capacitor 閘門
+- **升級 `skills/monorepo-and-monetization/SKILL.md`（§5–§6）**：
+  - 內化 `coreyhaines31/marketingskills`（`paywalls` Skill）之「先給價值再開口（Value Before Ask）」、「年繳優先透明定價」與「零暗黑模式（Respect the No）」倫理轉換準則。
+  - 內化 `frontend-pwa` 之 `dvh` 視窗保護、`>= 44px` 觸控目標、280px 摺疊機相容與 Capacitor 打包前檢核閘門。
+- **元件觸控與文案微調 + 開源目錄同步**：
+  - `PaywallGate.tsx` 主行動按鈕升級為 `min-h-[44px] touch-manipulation btn-tactile`；`PricingModal.tsx` 副標統一為「完整天賦出廠手冊」。
+  - `scripts/sync-knowledge-db.mjs` 新增收錄 `coreyhaines31/marketingskills` 與 `sickn33/antigravity-awesome-skills`（共 123 個精選倉儲）。
+
 ## [v9.87] — 2026-12-16 — 新增 `monorepo-and-monetization` Skill 與 Monorepo / Supabase / IAP / i18n 開源倉儲收錄
 - **新增專案級工程 Skill（`skills/monorepo-and-monetization/SKILL.md`）**：
   - 整合 `vercel/turborepo`（單一核心多殼 Monorepo 與 `workspace:*` 快取管線）、`supabase/agent-skills`（Postgres RLS `(SELECT auth.uid())` 與 `(user_id, product_id)` 多 SKU 複合帳本）、`RevenueCat/purchases-capacitor`（雙平台 IAP 託管、iOS WebKit `@capacitor/preferences` 防清除、`Purchases.logIn(user.id)` 與 Webhook 冪等驗簽）及 `amannn/next-intl`（`en` / `zh-TW` / `ja` 字典架構）。

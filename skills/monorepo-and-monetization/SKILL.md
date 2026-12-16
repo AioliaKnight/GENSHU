@@ -68,3 +68,25 @@ When packaging vertical Next.js/React shells with Capacitor for iOS & Android:
 1. Keep **`GENSHU`** as the primary uppercase English display mark across all locales (`en`, `zh-TW`, `ja`).
 2. Store typed locale dictionaries (`messages/en.json`, `messages/zh-TW.json`, `messages/ja.json`) decoupled from deterministic engine calculations.
 3. For vertical global launch (`GENSHU · TAROT` first), localize UI chrome, spread prompts, and plain-language archetype cards cleanly without diluting classical terminology accuracy.
+
+---
+
+## 5. Ethical Paywall & Upgrade CRO (`coreyhaines31/marketingskills`)
+
+Follow the `paywalls` skill principles across `PaywallGate.tsx`, `PricingModal.tsx`, and future vertical app paywalls:
+
+1. **Value Before Ask**: Trigger upgrade prompts only after the user has experienced genuine value (e.g., reading their Free overview/manual or drawing Tarot/BaZi core chart). Never block initial onboarding.
+2. **Show, Don't Just Tell**: Use controlled mist-veil previews (`PaywallGate` top peek window) and concrete outcome bullets rather than generic "Upgrade to Pro" copy.
+3. **Yearly-First Clarity**: Default or highlight annual billing savings (`省 30%`) transparently alongside monthly pricing.
+4. **Respect the No (Zero Dark Patterns)**: Never use fake countdown timers, guilt-trip escape copy, or hidden close buttons. Always keep a clear free-tier path and reassure users that saved charts remain intact.
+
+---
+
+## 6. PWA-to-Capacitor Pre-Flight QA Gates (`frontend-pwa`)
+
+Before shipping any Web/PWA shell or running `npx cap sync` for iOS / Android:
+
+1. **Viewport Units**: Never use `100vh` on mobile drawers or modals; always use `dvh` (`92dvh` / `100dvh`) so iOS Safari / Android Chrome toolbars never clip content.
+2. **Touch & Narrow Screens**: Enforce `>= 44px` interactive targets on primary CTAs/tabs and test down to `280px` foldable widths with zero horizontal overflow.
+3. **Offline-First Resilience**: Verify cached charts and classical DBs remain readable offline, and never assume live network for deterministic engines.
+4. **No Hover-Only Controls**: Gate hover-only micro-interactions behind `@media (hover: hover) and (pointer: fine)` so touch devices never suffer sticky hover states.

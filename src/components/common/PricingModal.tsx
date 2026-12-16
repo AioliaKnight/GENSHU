@@ -105,7 +105,7 @@ export function PricingModal({
         if (!next) onClose();
       }}
       title="GENSHU · 玄樞｜會員與顧問方案"
-      description="解鎖屬於你的完整人生說明書——從個人深度覺察，到專業命理顧問工作台"
+      description="解鎖屬於你的完整天賦出廠手冊——從個人深度覺察，到專業命理顧問工作台"
       icon={<BrandEmblem size={22} variant="seal" />}
       maxWidthClass="sm:max-w-4xl"
       contentClassName="max-h-[92dvh]"

@@ -164,7 +164,7 @@ export function PaywallGate({
               <button
                 type="button"
                 onClick={onUpgradeClick}
-                className="shrink-0 py-2.5 px-5 rounded-xl btn-imperial font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
+                className="shrink-0 min-h-[44px] py-2.5 px-5 rounded-xl btn-imperial font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation btn-tactile"
               >
                 <span>
                   {enforced
