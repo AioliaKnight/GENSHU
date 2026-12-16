@@ -1,11 +1,13 @@
 import type { ElementName } from "../types";
+import { fnv1a32 } from "../utils/mathCore";
 
 /**
- * GENSHU · 玄樞 — 三層時間縱深敘事知識庫（第 64 座典藏資料庫）
+ * GENSHU · 玄樞 — 三層時間縱深敘事知識庫（第 64 座典藏資料庫・v2 擴充版）
  *
  * 將「本命底盤（先天根骨）」×「十年大運（階段舞台）」×「當下流年（今年考題）」
- * 疊加為 8 套具時間縱深的連貫生命故事線，避免將單年波動誤判為本命定局。
- * 恪守零對比句模板循環、零圖片表情符號。
+ * 疊加為 8 套具時間縱深的連貫生命故事線，每套配備 3 組破題引語、3 組跨年策略與
+ * 多變體分層敘事結構，徹底消除千篇一律的套版感。
+ * 恪守零對比句模板循環、零表情符號。
  */
 
 export type TemporalArcId =
@@ -35,68 +37,128 @@ export interface TemporalLayerNarrative {
 interface TemporalArcTemplate {
   arcTitle: string;
   arcTag: string;
-  horizonLead: string;
-  strategy: string;
+  horizonLeads: string[];
+  strategies: string[];
 }
 
 const TEMPORAL_ARC_DB: Record<TemporalArcId, TemporalArcTemplate> = {
   DOUBLE_WIND_DRAGON: {
     arcTitle: "雙喜乘龍局・天時地利人和齊聚",
     arcTag: "大運喜用 × 流年順風",
-    horizonLead: "你的先天格局紮實，此刻又正好步入喜用大運與順風流年的雙重疊加段，屬於人生中相當難得的「高槓桿加速窗」。",
-    strategy:
-      "這三年切忌過度保守或只做零碎小事，把心力集中押注在最能定錨未來十年高度的代表作與核心資產；同時每半年強制鎖盈一次，把天時紅利真正轉成個人永久底盤。",
+    horizonLeads: [
+      "你的先天底子紮實，此刻又正好步入喜用大運與順風流年的雙重疊加段，屬於人生中相當難得的加速窗口。",
+      "本命實力、十年舞台與今年風向難得站在同一條線上，許多過去要花雙倍力氣的事，今年都能順水推舟。",
+      "你正走在一段順勢抬升的黃金重疊期——外在舞台夠寬、自身狀態也穩，非常適合把格局往上拉高一階。",
+    ],
+    strategies: [
+      "這三年切忌過度保守或只忙著處理零碎小事，把心力集中押在最能定錨未來十年高度的代表作與核心資產；同時每半年固定鎖盈一次，把好運真正存成自己的永久底盤。",
+      "趁這波難得的順風雙重奏，大膽爭取更高層級的舞台、談薪或核心資產佈局；賺到的資源記得定期落袋沉澱，讓這三年的跳躍成為往後十年的起跑線。",
+      "把目光放遠到未來三年，挑出一兩件「做成就能徹底改寫身價」的關鍵戰役全力投入，並替成果建立穩妥的財務與口碑留存機制。",
+    ],
   },
   TIGER_IN_SHALLOWS: {
     arcTitle: "猛虎遇淺灘・強底盤逢流年考驗",
     arcTag: "本命強勢 × 流年承壓",
-    horizonLead: "你的先天根骨與實力上限相當突出，只是今年流年水淺石多、外部回饋週期拉長，屬於典型的階段性過渡而非能力見頂。",
-    strategy:
-      "千萬別因為單一年份的推進阻力就懷疑自身定位或情緒化放棄累積多年的跑道；把今年當作擦亮武器、守住現金與修整團隊的蓄力窗，只要流年一轉暖，你的反彈力道會立刻顯現。",
+    horizonLeads: [
+      "你的先天實力上限相當突出，只是今年外在環境水淺石多、回饋週期拉長，屬於短暫的階段過渡。",
+      "底盤很強、今年卻偶有施展不開的感覺，主因在於流年節奏偏慢、外在阻力偏高，絕非你自身能力見頂。",
+      "就像身手矯健的跑者遇上逆風坡道，今年的考驗在於耐性與配速——實力完全在線，只是需要多等半拍讓風向轉回。",
+    ],
+    strategies: [
+      "千萬別因為單一年份的推進阻力就懷疑自身定位或衝動放棄累積多年的跑道；把今年當作擦亮武器、守住現金與修整步調的蓄力窗，等流年一轉暖，反彈力道會立刻顯現。",
+      "今年把重心放在「不自亂陣腳、不輕易認輸」：保留充足現金與健康體力，低調把核心作品打磨得更無懈可擊，明年外在阻力退去時你會跑得比誰都快。",
+      "用長線眼光看待眼前的慢節奏，把今年當成替自己升級內功與篩選真盟友的黃金整理期，熬過這段淺灘就會迎來深水大局。",
+    ],
   },
   RIDING_THE_TIDE: {
     arcTitle: "順風借勢局・大運流年雙向抬升",
     arcTag: "大勢抬轎 × 乘風變現",
-    horizonLead: "大運舞台與流年氣流正在替你大幅降低前進阻力，許多原本需要加倍努力才推得動的合作與市場機會，今年會出現明顯的借力效果。",
-    strategy:
-      "趁順風期積極爭取更高層級的平台、客戶與專業頭銜，同時保持清醒：把大勢帶來的流量與收入，有意識地轉化為可複製的方法論、人脈信用與穩健資產，才不會隨運勢輪動而流失。",
+    horizonLeads: [
+      "大運舞台與流年氣流正在替你大幅降低前進阻力，許多原本需要加倍努力才推得動的合作與機會，今年會出現明顯的借力效果。",
+      "外在時勢正穩穩托著你往前走，今年不用事事獨自苦撐，懂得借重好平台與好夥伴的力量，成果會放大許多。",
+      "十年主軸與今年節奏同頻上揚，這是一段能讓努力快速被看見、也特別容易遇見貴人牽線的順風期。",
+    ],
+    strategies: [
+      "趁順風期積極爭取更高層級的平台、客戶與專業頭銜，同時保持清醒：把大勢帶來的流量與收入，有意識地轉化為可複製的方法、人脈信用與穩健資產。",
+      "這三年很適合主動靠攏成長中的團隊與趨勢領域，順勢放大個人影響力；每次獲得好回報後記得撥出一部分存進長期底倉，讓好運留下實質痕跡。",
+      "把握外在阻力最小的時間窗大膽升級生活與事業定位，同時保留一份謙遜與複盤習慣，把順風期跑成真正的長期實力。",
+    ],
   },
   ACTIVE_TRACK_SHIFT: {
     arcTitle: "主動換軌窗・大運交會觸發結構升級",
     arcTag: "轉折重組 × 主動破局",
-    horizonLead: "你正處於舊模式逐漸飽和、新舞台尚未完全定型的交界帶；流年帶來的變數與摩擦，實質上是在催促你完成一次關鍵的賽道或角色升級。",
-    strategy:
-      "與其抓著舊習慣被動承受壓力，不如採取「70% 穩住基本盤 ＋ 30% 主動測試新方向」的雙軌切換法，在旺運月份用小規模真實案例驗證新跑道。",
+    horizonLeads: [
+      "你正處於舊模式逐漸飽和、新舞台尚未完全定型的交界帶；流年帶來的變數與摩擦，實質上是在催促你完成一次關鍵的賽道或角色升級。",
+      "眼前的變動感像是一扇正在重新打開的門——舊習慣已經有點卡手，正好提醒你主動調整方向，替下一階段換上更合身的跑道。",
+      "大運與流年交會出明確的轉折訊號，與其等環境推著你改變，不如趁現在還有餘裕，親手設計下一個三年想站的位置。",
+    ],
+    strategies: [
+      "採取「70% 穩住基本盤 ＋ 30% 主動測試新方向」的雙軌切換法，在順風月份用小規模真實案例驗證新跑道，既安全又能順利完成升級。",
+      "未來兩三年是重新定義角色與收入結構的關鍵期：先盤點哪些舊承諾已經不再帶來成長，分階段汰舊換新，把力氣逐步移到更有前景的新位置。",
+      "別一次把舊橋全部拆掉，用漸進實驗的方式試探新領域、累積第一批真實口碑與現金流，等新跑道站穩再優雅轉身。",
+    ],
   },
   DEEP_ROOT_BREAKTHROUGH: {
     arcTitle: "厚積破繭局・歷練大運逢順風亮點",
     arcTag: "歷練蓄勢 × 流年破口",
-    horizonLead: "這十年大運本就偏重實力淬鍊與基本功打磨，而今年流年恰好開出一道順風亮點窗，讓你過去幾年默默累積的實力有機會集中變現。",
-    strategy:
-      "把今年當成這步大運裡最關鍵的「階段收割與卡位年」，果斷推出籌備已久的專案、談薪或轉型計畫，並趁勢把成果鎖進長期合約或穩健底倉。",
+    horizonLeads: [
+      "這十年大運本就偏重實力淬鍊與基本功打磨，而今年流年恰好開出一道順風亮點窗，讓你過去幾年默默累積的實力有機會集中變現。",
+      "在一段扎實練功的十年階段裡，今年難得迎來一陣清爽順風，很適合把籌備已久的想法端上檯面、拿下關鍵成果。",
+      "過去幾年你吃過的苦與磨出的細功夫，終於在今年等到一個能發光收割的破口，千萬別因為習慣低調而錯過出手機會。",
+    ],
+    strategies: [
+      "把今年當成這步大運裡最關鍵的階段收割與卡位年，果斷推出籌備已久的專案、談薪或轉型計畫，並趁勢把成果鎖進長期合約或穩健底倉。",
+      "趁今年難得的好風向，主動爭取應得的回報與認可；同時保留你一貫的務實紀律，把這波亮點戰果轉成往後幾年的安全護城河。",
+      "把最精華的精力壓在今年的順風月份集中出擊，拿下實質里程碑後再穩健收口，這一年會成為這步大運裡最亮眼的轉折點。",
+    ],
   },
   DEEP_WATER_FORTRESS: {
     arcTitle: "深水築牆局・大運流年雙重壓力測試",
     arcTag: "雙重承壓 × 守本為贏",
-    horizonLead: "當前大運與流年同時帶有較高的考驗與變數，外在環境容錯率偏低；這段時期真正的勝負點在於「守住底盤、零致命失誤、養好身心」。",
-    strategy:
+    horizonLeads: [
+      "當前大運與流年同時帶有較高的考驗與變數，外在環境容錯率偏低；這段時期真正的勝負點在於守住底盤、零致命失誤、養好身心。",
+      "外在風浪與瑣事密度都偏高，這段時間最聰明的做法是收斂戰線、保護核心資源，安穩穿過壓力區就是最大的勝利。",
+      "十年主軸與今年流年都在考驗你的耐壓與風控力，放慢盲目擴張的腳步、把基本盤顧得滴水不漏，反能替未來留下最乾淨的起點。",
+    ],
+    strategies: [
       "全面落實現金流防火牆與任務減法，拒絕高槓桿、口頭合夥與情緒化賭氣決策；把省下來的精力投入一項跨週期硬技能與健康管理，撐過壓力測試即掌握下半場主動權。",
+      "把這兩三年當成「保本、練功、顧健康」的深潛期：守好穩定現金來源、遠離模糊不清的人情債，只要核心本金與心態完好，風浪退去後你會站得比誰都穩。",
+      "以防守代替硬拚，替所有重大支出與承諾設定冷靜期；把時間還給睡眠、運動與真正信任的家人朋友，安穩過關就是高分。",
+    ],
   },
   COILED_SPRING_WAIT: {
     arcTitle: "蓄勢待發窗・喜用大運中的短暫換氣",
     arcTag: "長線看多 × 今年換氣",
-    horizonLead: "從十年大運來看你仍走在對的上行軌道上，今年流年屬於多頭趨勢裡的短暫回檔與換氣整理，正好讓過熱的節奏重新校準。",
-    strategy:
-      "用長線大運的視角看待今年的波動，不必因短期降速而自亂陣腳；利用今年梳理團隊、優化毛利結構與補足現金安全墊，準備迎接下一個加速年度。",
+    horizonLeads: [
+      "從十年大運來看你仍走在對的上行軌道上，今年流年屬於多頭趨勢裡的短暫回檔與換氣整理，正好讓過熱的節奏重新校準。",
+      "大方向依然對你非常有利，今年只是長跑途中的補水站——暫時降速整理裝備，是為了下一段跑得更遠更穩。",
+      "十年舞台的順風並沒有消失，今年流年只是提醒你先整理前一段衝刺留下的細節與帳目，把節奏調勻再出發。",
+    ],
+    strategies: [
+      "用長線大運的視角看待今年的波動，不必因短期降速而自亂陣腳；利用今年梳理流程、優化收支結構與補足現金安全墊，準備迎接下一個加速年度。",
+      "把今年當成上行週期裡的「中場復盤」：留下真正帶來高回報的核心項目、淘汰耗損品，明年風勢再起時你會更輕盈。",
+      "保持對長線方向的信心，同時尊重今年的整理節奏——少衝動加碼、多照顧身心與細節，很快就會迎來下一波加速段。",
+    ],
   },
   STEADY_COMPOUND_ANCHOR: {
     arcTitle: "穩健定錨期・三層平和的複利長跑",
     arcTag: "三層平和 × 穩步複利",
-    horizonLead: "本命、大運與流年之間沒有劇烈衝撞，整體氣場平和有序；少了戲劇化的外部推力，也少了突如其來的劇烈耗損，主動權幾乎全握在你自己的紀律裡。",
-    strategy:
-      "平穩年份最能拉開長期差距——建立每週固定的核心產出、儲蓄定投與人脈深耕節律，讓複利效應在安靜無聲中把你推向下一個層級。",
+    horizonLeads: [
+      "本命、大運與流年之間沒有劇烈衝撞，整體氣場平和有序；少了戲劇化的外部推力，也少了突如其來的耗損，主動權幾乎全握在你自己的紀律裡。",
+      "這是一段難得安穩清朗的時間窗口——沒有大風大浪干擾判斷，你想把生活與事業打磨成什麼樣子，幾乎全看自己的節奏安排。",
+      "三層時間軸平順相接，給你留出了充足的餘裕去深耕專業、整理財務與享受日常，安靜而踏實地把差距拉開。",
+    ],
+    strategies: [
+      "平穩年份最能拉開長期差距——建立每週固定的核心產出、儲蓄習慣與人脈深耕節律，讓複利效應在安靜無聲中把你推向下一個層級。",
+      "把握沒有外在干擾的清爽年份，替自己養成兩三個能受用十年的好習慣（如固定運動、理財紀律與持續學習），回報會越滾越大。",
+      "穩穩推進既定目標，同時把生活品質、健康與重要關係顧好；這種從容可控的步調，正是長期贏家最珍惜的狀態。",
+    ],
   },
 };
+
+function pickSeeded<T>(items: T[], seed: number, offset: number): T {
+  return items[(seed + offset) % items.length];
+}
 
 export function composeTemporalLayerSynthesis(params: {
   dayMasterLabel: string;
@@ -139,38 +201,86 @@ export function composeTemporalLayerSynthesis(params: {
   }
 
   const tpl = TEMPORAL_ARC_DB[arcId];
+  const seed = fnv1a32(
+    `${params.dayMasterLabel}|${params.patternName}|${params.currentDaYunGanZhi}|${params.targetYear}|${params.annualGZ}|${params.primaryXi}`
+  );
+
+  const horizonLead = pickSeeded(tpl.horizonLeads, seed, 0);
+  const strategy = pickSeeded(tpl.strategies, seed, 1);
+
+  const horizonClosers = [
+    `以【${params.dayMasterLabel}・${params.patternName}】為底色，正行【${params.currentDaYunGanZhi}】大運（${params.currentDaYunAgeRange}），交會 ${params.targetYear}【${params.annualGZ}・${params.annualGanTenGod}】流年，主軸順著喜用【${params.primaryXi}】節奏走最省力。`,
+    `在【${params.currentDaYunGanZhi}】十年大運（${params.currentDaYunAgeRange}）與 ${params.targetYear}【${params.annualGZ}】流年的交點上，【${params.dayMasterLabel}・${params.patternName}】的本命特質遇上【${params.annualGanTenGod}】課題，緊扣喜用【${params.primaryXi}】最能發揮優勢。`,
+    `拉長到【${params.currentDaYunGanZhi}】大運（${params.currentDaYunAgeRange}）來看，今年 ${params.targetYear}（${params.annualGZ}・${params.annualGanTenGod}）正好替【${params.dayMasterLabel}・${params.patternName}】打開新的節奏調整窗，順應喜用【${params.primaryXi}】即可從容應對。`,
+  ];
+
+  const natalNarratives = strongNatal
+    ? [
+        `以【${params.patternName}】為先天骨幹，綜合盤勢底氣達 ${params.overallScore} 分——這份紮實的能力底盤，會陪你穿過每一段運勢起伏。`,
+        `先天格局【${params.patternName}】承載力突出（${params.overallScore} 分），無論外在環境怎麼變換，你手上始終握有翻盤與重建的實力。`,
+        `本命【${params.patternName}】自帶清晰主軸與厚實底氣（${params.overallScore} 分），是你最值得長期投資的天賦地基。`,
+      ]
+    : [
+        `先天以【${params.patternName}】為核心特質（底盤 ${params.overallScore} 分），只要選對順手的環境與節奏，就能穩定發揮出獨特長處。`,
+        `本命格局【${params.patternName}】（${params.overallScore} 分）講求順勢而為與精準聚焦，把力氣放在擅長領域就能越走越穩。`,
+        `以【${params.patternName}】為底色（${params.overallScore} 分），比起硬拚體力，你更適合靠策略、節奏與選對舞台拉開差距。`,
+      ];
+
+  const dayunNarratives = goodDaYun
+    ? [
+        `目前走在「${params.daYunFavorability}」大運舞台上，這十年的主旋律偏向資源聚集與舞台放大，很適合拉長視野做關鍵佈局。`,
+        `這步【${params.currentDaYunGanZhi}】大運屬於順手助力的「${params.daYunFavorability}」階段，努力更容易被看見，值得大膽把格局做寬。`,
+        `行進在「${params.daYunFavorability}」十年週期裡，外在時勢對你相對友善，適合把核心專業與資產穩穩墊高一個台階。`,
+      ]
+    : [
+        `目前行進在「${params.daYunFavorability}」大運階段，這十年的核心課題在於磨深專業、建立紀律與理順結構，越紮實越有後勁。`,
+        `這步【${params.currentDaYunGanZhi}】大運屬於重質不重量的「${params.daYunFavorability}」歷練期，把基本功與風控養穩，反能拉開長遠身位。`,
+        `走在「${params.daYunFavorability}」十年舞台上，少追短線熱鬧、專注把核心能力與信用存厚，時間會給你豐厚回報。`,
+      ];
+
+  const annualNarratives = goodYear
+    ? [
+        `今年流年氣勢走高（${params.annualScore} 分），屬於這步大運裡的順風推進點，適合把籌備已久的想法正式落實。`,
+        `${params.targetYear} 年流年表現亮眼（${params.annualScore} 分），外在回應速度明顯變快，把握旺月出手最容易收割成果。`,
+        `今年迎來 ${params.annualScore} 分的順風窗口，很適合主動爭取舞台、推進重要專案或升級生活節奏。`,
+      ]
+    : toughYear
+    ? [
+        `今年流年考驗偏多（${params.annualScore} 分）${params.hasNatalClash ? "，同時帶有環境變動訊號" : ""}，把重心放在守住底盤、現金流與睡眠品質就能安穩過關。`,
+        `${params.targetYear} 年屬於壓力測試窗（${params.annualScore} 分）${params.hasNatalClash ? "並引動局部調整" : ""}，少做衝動押注、把步調放慢反而最省力。`,
+        `今年外在阻力偏高（${params.annualScore} 分）${params.hasNatalClash ? "且伴隨轉折提醒" : ""}，先顧好基本盤與身心餘裕，就是最聰明的年度策略。`,
+      ]
+    : [
+        `今年流年節奏平穩可控（${params.annualScore} 分）${params.hasNatalClash ? "，局部帶有微調契機" : ""}，適合邊推進邊校準方向，按季度穩步累積。`,
+        `${params.targetYear} 年走勢溫和（${params.annualScore} 分）${params.hasNatalClash ? "且藏著主動升級的小轉折" : ""}，少了大起大落的干擾，正好按自己的步調紮實前行。`,
+        `今年盤勢相對平和（${params.annualScore} 分）${params.hasNatalClash ? "並伴隨彈性調整空間" : ""}，把日常習慣與核心進度顧穩，年底收穫會很踏實。`,
+      ];
 
   return {
     arcId,
     arcTitle: tpl.arcTitle,
     arcTag: tpl.arcTag,
-    horizonSummary: `${tpl.horizonLead} 以【${params.dayMasterLabel}・${params.patternName}】為根骨，正行【${params.currentDaYunGanZhi}】大運（${params.currentDaYunAgeRange}），交會 ${params.targetYear}【${params.annualGZ}・${params.annualGanTenGod}】流年，主軸宜緊扣喜用【${params.primaryXi}】節奏推進。`,
+    horizonSummary: `${horizonLead} ${pickSeeded(horizonClosers, seed, 2)}`,
     layers: [
       {
         layer: "本命底色",
         label: `${params.dayMasterLabel} × ${params.ziweiPattern}`,
         statusTone: strongNatal ? "jade" : "gold",
-        narrative: `先天以【${params.patternName}】為核心結構，綜合盤勢底氣 ${params.overallScore} 分——這是你無論走到哪一步運勢都不會消失的長期能力底盤。`,
+        narrative: pickSeeded(natalNarratives, seed, 3),
       },
       {
         layer: "十年大運",
         label: `${params.currentDaYunGanZhi}大運（${params.currentDaYunAgeRange}）`,
         statusTone: goodDaYun ? "jade" : "indigo",
-        narrative: goodDaYun
-          ? `目前行進在「${params.daYunFavorability}」大運舞台，十年主軸偏向順勢放大與資源聚集，適合拉長視角做關鍵卡位。`
-          : `目前行進在「${params.daYunFavorability}」大運階段，十年主軸重在專業深度、風控紀律與結構重整，愈紮實愈具後勁。`,
+        narrative: pickSeeded(dayunNarratives, seed, 4),
       },
       {
         layer: "當下流年",
         label: `${params.targetYear} ${params.annualGZ}（${params.annualGanTenGod}・${params.annualScore}分）`,
         statusTone: goodYear ? "jade" : toughYear ? "cinnabar" : "gold",
-        narrative: goodYear
-          ? `今年流年分數站上 ${params.annualScore} 分，屬於大運週期裡的順風加速節點，利於將籌備已久的計畫正式推向市場。`
-          : toughYear
-          ? `今年流年分數落在 ${params.annualScore} 分${params.hasNatalClash ? "並引動原局地支變動" : ""}，屬於年度壓力測試窗，先保底盤與現金流即可穩健過關。`
-          : `今年流年分數落在 ${params.annualScore} 分${params.hasNatalClash ? "且帶有地支轉折訊號" : ""}，適合邊交付邊校準方向，按季度穩步推進。`,
+        narrative: pickSeeded(annualNarratives, seed, 5),
       },
     ],
-    multiYearStrategy: tpl.strategy,
+    multiYearStrategy: strategy,
   };
 }

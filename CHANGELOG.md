@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.29] - 2026-12-17
+### Added & Improved (Narrative Diversity Overhaul, Anti-Template Engine v2 & Narrative DB Expansion)
+- **大幅擴充敘事聲線與生活場景典藏庫（`narrativeVoiceAndMetaphorDB.ts`，+25 KB）**：五大五行聲線全面擴容至 **120 條階段破題**（原 60 條）、**25 組專屬年度長信標題**、**20 段具畫面感的日常生活切片**、**40 條五行客製白話心境寫照**、**30 條結構銜接句／張力橋接句／收束金句**，並將單一隱喻升級為多變體隱喻池（`metaphorVariants`）。
+- **擴充三層時間縱深敘事庫（`temporalLayerNarrativeDB.ts`，+15 KB）**：8 大時間弧線各擴充為 **3 組破題引語（24 條）× 3 組跨年策略（24 條）**，並於「本命底色／十年大運／當下流年」全面導入確定性多句型變化，消除千篇一律的開頭句式。
+- **反套版四幕敘事與個人長信引擎 v2（`narrativeComposerEngine.ts`）**：以 `pickDistinctBySeed` 徹底消除白話長信與第一幕之間的撞句問題；擴充為第一幕 4 變體、第二幕 4 骨架（新增「生活切面・由果溯因」）、第三幕 3 視角（移除生硬核帳腔）、第四幕 4 劇本與白話長信 3 段式 3 結構，並通過離線知識庫稽核（65 座典籍，2,251.3 KB / 33,800 行）與 TypeScript 驗證。
+
 ## [v11.28] - 2026-12-16
 ### Improved (Consumer-Friendly Home Page & Brand Copy Overhaul)
 - **首頁與品牌文案面向一般使用者全面重塑（`LandingPageClient.tsx`, `brand.ts`, `QuickBirthChartBar.tsx`, `entitlements.ts`）**：移除投資人簡報與開發者術語（如「五大結構護城河」、「零 Token」、「MCP」、「確定性演算法」、「陣營內聚度」、「淨收益煞車線」、「三柱自適應」），改寫為溫潤、直覺且零門檻的日常白話敘事。
