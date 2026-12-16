@@ -76,14 +76,32 @@ export async function run(ctx) {
       "src/app/llms.txt/route.ts",
       "src/app/llms-full.txt/route.ts",
       "src/app/api/webhooks/stripe/route.ts",
+      "src/app/privacy/page.tsx",
+      "src/app/terms/page.tsx",
+      "src/app/support/page.tsx",
+      "src/lib/legal.ts",
+      "docs/APP_STORE_COMPLIANCE.md",
     ]) {
       assert.ok(fs.existsSync(requiredFile), `Production file must exist: ${requiredFile}`);
     }
 
     const { STUDIO_ROUTES } = await import("../../src/lib/seoRoutes.ts");
+    const { DATA_SAFETY_MATRIX, SUBSCRIPTION_COMPLIANCE_SUMMARY, LEGAL_META } = await import("../../src/lib/legal.ts");
+    assert.ok(DATA_SAFETY_MATRIX.length >= 5, "legal.ts must publish complete Apple/Google Data Safety matrix");
+    assert.ok(SUBSCRIPTION_COMPLIANCE_SUMMARY.includes("24 小時") && SUBSCRIPTION_COMPLIANCE_SUMMARY.includes("回復購買"), "legal.ts must include Apple 3.1.2 / Google Play 24h cancellation & Restore Purchases disclosures");
+    assert.ok(LEGAL_META.privacyEmail.includes("@genshu.app") && LEGAL_META.supportEmail.includes("@genshu.app"), "legal.ts must publish official @genshu.app contact emails");
+
     const sitemapSrc = fs.readFileSync("src/app/sitemap.ts", "utf-8");
     assert.equal(sitemapSrc.includes("?tab="), false, "sitemap.ts must use clean canonical path URLs instead of ?tab= queries");
+    assert.ok(sitemapSrc.includes("/privacy") && sitemapSrc.includes("/terms") && sitemapSrc.includes("/support"), "sitemap.ts must register /privacy, /terms, and /support store compliance URLs");
     assert.ok(STUDIO_ROUTES.some((r) => r.path === "/humandesign"), "STUDIO_ROUTES must expose canonical /humandesign");
+
+    const commercialSrc = fs.readFileSync("src/components/common/CommercialInfoModal.tsx", "utf-8");
+    assert.equal(commercialSrc.includes("Binance Pay"), false, "CommercialInfoModal must not expose unapproved external crypto payment brand for App Store compliance");
+    assert.ok(commercialSrc.includes('href="/privacy"') && commercialSrc.includes('href="/terms"'), "CommercialInfoModal must link to standalone /privacy and /terms pages");
+
+    const pricingSrc = fs.readFileSync("src/components/common/PricingModal.tsx", "utf-8");
+    assert.ok(pricingSrc.includes("SUBSCRIPTION_COMPLIANCE_SUMMARY") && pricingSrc.includes('href="/terms#subscriptions"') && pricingSrc.includes('href="/privacy"'), "PricingModal must display store subscription compliance disclosure and links to /terms and /privacy");
 
     const pwaSrc = fs.readFileSync("src/components/layout/PwaInstallBanner.tsx", "utf-8");
     assert.equal(pwaSrc.includes("43 座"), false, "PwaInstallBanner.tsx must not contain stale 43-DB copy");

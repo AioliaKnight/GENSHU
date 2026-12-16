@@ -60,6 +60,11 @@ When packaging vertical Next.js/React shells with Capacitor for iOS & Android:
 2. **iOS WebKit `localStorage` Eviction Guard**: Never store auth session tokens solely in `localStorage` on iOS Capacitor builds (WebKit may purge it under memory pressure). Persist tokens via `@capacitor/preferences` (`UserDefaults` / `SharedPreferences`).
 3. **CORS & Deep-Link Callbacks**: Add `capacitor://localhost` (iOS) and `http://localhost` (Android) to backend CORS allowlists, and handle OAuth redirects via `@capacitor/app` (`appUrlOpen`).
 4. **Server-Authoritative Unlocks**: Never trust client-side purchase responses alone; configure RevenueCat Webhooks -> `/api/webhooks/revenuecat` -> `user_entitlements` (with `billing_events` idempotency) and always verify "Restore Purchases" & in-app Account Deletion (Apple 5.1.1(v)).
+5. **Dual-Platform Legal & Store Compliance Single Source (`src/lib/legal.ts` & `docs/APP_STORE_COMPLIANCE.md`)**:
+   - Maintain public standalone `/privacy`, `/terms`, and `/support` pages (never modal-only policies) registered in `src/app/sitemap.ts` and linked from landing footer, studio footer, and `PricingModal`.
+   - Include Apple 3.1.2 / Google Play auto-renewal, 24-hour cancellation window, and Restore Purchases disclosures (`SUBSCRIPTION_COMPLIANCE_SUMMARY`) on every pricing surface.
+   - Never mention unapproved external/crypto payment providers inside iOS-facing modals or legal copy.
+   - Keep the 2-step `LocalDataEraserCard` (`clearAllMingliMemory()` purging all `mingli_*`, `genshu_*`, and IndexedDB stores) accessible at `/privacy#data-deletion` and `/support#data-deletion`.
 
 ---
 

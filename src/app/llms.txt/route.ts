@@ -32,6 +32,11 @@ export function GET() {
 - [Brand Home](${SITE_ORIGIN}/): Editorial overview, quick birth-chart preview, and Seven Pillars philosophy.
 ${routeLines}
 
+## Legal, Privacy & App Support (iOS App Store & Google Play Compliant)
+- Privacy Policy & Data Deletion: ${SITE_ORIGIN}/privacy
+- Terms of Service & Subscription Policy: ${SITE_ORIGIN}/terms
+- App Support & Account Deletion Portal: ${SITE_ORIGIN}/support
+
 ## Machine-Readable Endpoints
 - Full specification: ${SITE_ORIGIN}/llms-full.txt
 - MCP JSON-RPC endpoint: ${SITE_ORIGIN}/api/mcp

@@ -48,8 +48,9 @@ Read this contract together with [`.agent/CATALOG.md`](./.agent/CATALOG.md) (Ant
 4. **Client Bundle Hygiene**:
    - Do **not** statically import large `src/lib/data/*` files into `"use client"` components when data can be served via `/api/analyze` or `GET /api/kb` (Test #32).
    - Wrap heavy secondary tabs, 3D canvases, studios, and modals in `next/dynamic(..., { ssr: false })`.
-5. **Local-First Privacy & API Safety**:
+5. **Local-First Privacy, Dual-Store Compliance & API Safety**:
    - Never persist personal birth inputs on the server without explicit future account auth; client persistence belongs in `src/lib/storage.ts` + `src/lib/vaultDB.ts`.
+   - Maintain public standalone `/privacy`, `/terms`, and `/support` pages backed by `src/lib/legal.ts` (never modal-only policies; never reintroduce unapproved external crypto payment names in consumer modals; preserve 2-step `LocalDataEraserCard` for Apple 5.1.1(v) & Google Play Data Deletion compliance — see `docs/APP_STORE_COMPLIANCE.md`).
    - Every API route must validate inputs (`400` on invalid payloads) and wrap outbound `fetch` with `AbortSignal.timeout(...)`.
 
 ---
@@ -62,7 +63,7 @@ Read this contract together with [`.agent/CATALOG.md`](./.agent/CATALOG.md) (Ant
 | Update brand, TA, CIS tokens or palette | `src/lib/brand.ts`, `src/lib/palette.ts`, `src/app/globals.css`, `BRAND_CIS.md` | Sync `layout.tsx`, `manifest.webmanifest`, `offline.html`, `opengraph-image.tsx` + verify Test #35 |
 | Add/modify UI panel or Layer 06 studio | `src/components/panels/` | Lazy-load via `next/dynamic`; use `SongFolioHero` + semantic tokens; verify Yang & Yin |
 | Update navigation / 6-layer IA | `src/components/layout/MobileBottomNav.tsx`, `src/app/page.tsx` | Keep 5-slot dock strictly disjoint across all 19 pages (Test #28) |
-| Update entitlements / commercialization | `src/lib/entitlements.ts`, `src/app/api/checkout/route.ts` | Keep Free vs Pro vs Master boundaries clear and testable |
+| Update entitlements / commercialization / store legal | `src/lib/entitlements.ts`, `src/lib/legal.ts`, `src/app/{privacy,terms,support}/page.tsx`, `src/app/api/checkout/route.ts` | Keep Free vs Pro vs Master boundaries & Apple/Google store compliance (`docs/APP_STORE_COMPLIANCE.md`) synced + verify Test #30 |
 | Update shared domain types | `src/lib/types/<domain>.ts` (`core`, `eastern`, `western`, `tarotRunes`, `synthesis`) | Re-exported via `src/lib/types.ts` barrel; run `npm run verify` |
 | Update docs or release notes | `README.md`, `BRAND_CIS.md`, `ARCHITECTURE.md`, `AGENTS.md`, `docs/AI_DEVELOPER_GUIDE.md`, `CHANGELOG.md` | Defer dynamic DB/test counts to `src/lib/data/kbManifest.generated.ts` & `npm run verify` (never duplicate stale counts) |
 

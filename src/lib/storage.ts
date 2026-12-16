@@ -184,7 +184,18 @@ export function removeStorage(key: string): void {
 
 export function clearAllMingliMemory(): void {
   if (typeof window === "undefined") return;
-  Object.values(STORAGE_KEYS).forEach((k) => {
+  const keysToRemove = new Set<string>(Object.values(STORAGE_KEYS));
+  try {
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const k = window.localStorage.key(i);
+      if (k && (k.startsWith("mingli_") || k.startsWith("genshu_"))) {
+        keysToRemove.add(k);
+      }
+    }
+  } catch {
+    // ignore storage enumeration errors
+  }
+  keysToRemove.forEach((k) => {
     try {
       window.localStorage.removeItem(k);
     } catch {

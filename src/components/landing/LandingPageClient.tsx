@@ -13,6 +13,7 @@ import { NAV_GROUPS } from "@/components/layout/MobileBottomNav";
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { SUB_BRAND_KILN_PALETTE } from "@/lib/palette";
 import { PRICING_PLANS } from "@/lib/entitlements";
+import { SUBSCRIPTION_COMPLIANCE_SUMMARY } from "@/lib/legal";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { getPathForTab, resolveTabFromLocation } from "@/lib/seoRoutes";
 import { STORAGE_KEYS } from "@/lib/storage";
@@ -1202,6 +1203,22 @@ export function LandingPageClient() {
                 );
               })}
             </div>
+
+            {/* Dual-Platform Store Subscription Disclosure */}
+            <div className="reading-well rounded-xl border border-[var(--border-subtle)] p-4 text-[11.5px] leading-[1.78] text-[var(--text-muted)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <p className="max-w-[70ch]">{SUBSCRIPTION_COMPLIANCE_SUMMARY}</p>
+              <div className="flex flex-wrap items-center gap-3 shrink-0 font-semibold">
+                <Link href="/terms#subscriptions" className="tone-brand hover:underline">
+                  訂閱條款
+                </Link>
+                <Link href="/privacy" className="tone-brand hover:underline">
+                  隱私權政策
+                </Link>
+                <Link href="/support" className="hover:text-[var(--text-main)] hover:underline">
+                  支援中心
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1332,6 +1349,16 @@ export function LandingPageClient() {
             </Link>
             <Link href="/tarot" className="hover:text-[var(--text-main)]">
               偉特塔羅
+            </Link>
+            <span className="opacity-30 hidden sm:inline" aria-hidden="true">|</span>
+            <Link href="/privacy" className="hover:text-[var(--text-main)] font-medium">
+              隱私權政策
+            </Link>
+            <Link href="/terms" className="hover:text-[var(--text-main)] font-medium">
+              服務條款
+            </Link>
+            <Link href="/support" className="hover:text-[var(--text-main)] font-medium">
+              支援與資料刪除
             </Link>
           </div>
         </div>

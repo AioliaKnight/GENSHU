@@ -1498,20 +1498,24 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   >
                     FAQ
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setLegalTab("privacy")}
-                    className="hover:text-[var(--accent-gold)] cursor-pointer"
+                  <Link
+                    href="/privacy"
+                    className="hover:text-[var(--accent-gold)]"
                   >
-                    隱私政策
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setLegalTab("terms")}
-                    className="hover:text-[var(--accent-gold)] cursor-pointer"
+                    隱私權政策
+                  </Link>
+                  <Link
+                    href="/terms"
+                    className="hover:text-[var(--accent-gold)]"
                   >
                     服務條款
-                  </button>
+                  </Link>
+                  <Link
+                    href="/support"
+                    className="hover:text-[var(--accent-gold)]"
+                  >
+                    支援與資料刪除
+                  </Link>
                   <button
                     type="button"
                     onClick={() => setShowGlossary(true)}

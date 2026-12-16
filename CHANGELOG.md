@@ -2,6 +2,17 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.40] - 2026-12-17
+### Added & Improved (Dual-Platform App Store & Google Play Legal/Privacy Compliance Suite)
+- **新增單一來源法務合規模組與三座獨立靜態公開路由（`src/lib/legal.ts`, `/privacy`, `/terms`, `/support`）**：
+  - `/privacy`：完整對齊 Apple App Privacy 營養標示與 Google Play 資料安全聲明（Data Safety），涵蓋六大資料分類對照表、選用權限透明揭露（相機／通知／無跨 App 追蹤）、TLS 與 PCI-DSS 金流說明、兒童隱私保護（COPPA / GDPR-K）、以及 `#data-deletion` 兩段確認一鍵本機資料清除工具（`LocalDataEraserCard`）。
+  - `/terms`：補齊 Apple 3.1.2 與 Google Play 自動續訂條款（到期前 24 小時取消、App Store／Google Play 取消路徑、回復購買、退費機制）、非醫療／非投資／反宿命論免責聲明與授權規範。
+  - `/support`：作為 App Store Support URL 與 Google Play 聯絡／帳號刪除中心，提供客服與隱私窗口（`support@genshu.app` / `privacy@genshu.app`）、雙平台訂閱指南、常見問題與 `#data-deletion` 工具。
+- **全站頁尾、彈窗、定價頁、Sitemap 與本機清除全面對齊**：
+  - 強化 `clearAllMingliMemory()`（`src/lib/storage.ts`）清除所有 `mingli_*` 與 `genshu_*` 本機鍵值及 IndexedDB。
+  - 升級 `CommercialInfoModal.tsx`（同步 `legal.ts`、移除外部加密金流名稱並補上獨立專頁連結）、`PricingModal.tsx` 與 `LandingPageClient.tsx` 定價區補齊自動續訂合規揭露與頁尾法務連結，並同步登錄於 `sitemap.ts` 與 `/llms.txt`。
+- **更新專案內部文件與自動化守衛**：新增 `docs/APP_STORE_COMPLIANCE.md` 雙平台上架填報對照表，同步更新 `docs/README.md`、`AGENTS.md`、`BRAND_CIS.md`、`ARCHITECTURE.md` 與 `skills/monorepo-and-monetization/SKILL.md`；擴充 Test #30 商店合規守衛並將 `/privacy`、`/terms`、`/support` 納入 Playwright E2E 實機矩陣驗證。
+
 ## [v11.39] - 2026-12-17
 ### Cleaned (Purge Open-Source Project & Library Names Across All User-Facing Copy)
 - **清除全站面向使用者的開源專案、儲存庫代號與底層套件名稱**：

@@ -253,7 +253,7 @@ GENSHU 嚴守傳統五術清醒位階——**「一命二運三風水，四積�
 ### 5.2 產品互動誠信原則（Trust-by-Design Behaviors）
 1. **雙極無縫切換**：使用者可隨時在「陽・汝窯素宣」與「陰・松煙墨硯」之間切換，全站紙墨色階、水墨底圖與五行釉色同步柔和過渡，不刺眼、不閃白。
 2. **未知時辰的誠實降級**：當使用者不確定出生時辰時，系統絕不虛構假造時柱與上升星座，而是主動降級為三柱／日盤推演，並以溫和提示標示可信度邊界。
-3. **本機優先的隱私尊重**：未登入即可完整體驗核心功能，生辰檔案與占卜日誌預設僅存於個人裝置，絕不進行第三方廣告追蹤；未來開啟雲端帳號同步時，全面提供一鍵匯出與永久刪除權限。
+3. **本機優先的隱私尊重與雙平台商店合規**：未登入即可完整體驗核心功能，生辰檔案與占卜日誌預設僅存於個人裝置，絕不進行第三方廣告追蹤（Apple ATT 無追蹤）；獨立公開頁面 `/privacy`、`/terms`、`/support` 完整對應 Apple App Store（3.1.2 / 5.1.1(v)）與 Google Play 資料安全／帳號刪除規範，並內建兩段確認一鍵清空本機資料工具（詳見 `docs/APP_STORE_COMPLIANCE.md`）。
 4. **低打擾升級節奏**：付費鎖封（`PaywallGate`）以宋版封條捲軸優雅呈現，清楚列出解鎖價值，絕不以蓋版倒數彈窗中斷閱讀。
 
 ---
@@ -309,13 +309,13 @@ GENSHU 嚴守傳統五術清醒位階——**「一命二運三風水，四積�
 | :--- | :--- | :--- |
 | 品牌敘事、受眾與四支柱 | `src/lib/brand.ts` | Test #25（品牌定位、零舊稱與開源外洩守衛） |
 | 陰陽色票、五行宋瓷與字體 | `src/app/globals.css`、`src/lib/palette.ts`、`src/app/layout.tsx` | Test #35（跨觸點色票同步、零彩虹色盤、Flat Wabi-Sabi） |
-| 商業分級與權益契約 | `src/lib/entitlements.ts`、`src/app/api/checkout/route.ts` | Test #25 & #48（Free / Pro / Master 官方名稱與鎖封驗證） |
+| 商業分級、權益契約與雙平台法務合規 | `src/lib/entitlements.ts`、`src/lib/legal.ts`、`src/app/{privacy,terms,support}/page.tsx` | Test #25、#30 & #48（Free / Pro / Master、雙平台獨立法務路由、自動續訂揭露與零未核准金流字樣） |
 | 官方 SVG 套件與 OG 分享卡 | `public/brand/*`、`src/app/**/opengraph-image.tsx` | Test #48（向量標誌、Favicon、OG 路徑與 CIS v6.2 規範檢查） |
 | 編輯純淨度與語調規範 | 全站 `src/**/*.{ts,tsx}` | Test #23（零宿命恐嚇）、Test #62（零 Emoji）、Test #69（零 `U+16xx` 洩漏） |
 | 軟體分層與擴充邊界 | `src/lib/{data,utils,engines}` | Test #66（Clean Architecture 零跨層違規，確保核心可跨平台抽離） |
 | 專館功能選單全展開可見性 | `src/components/StudioAppClient.tsx`、`src/components/panels/**/*.tsx` | Test #70（禁止 `role="tablist"` 專館選單使用 `overflow-x-auto` 隱藏功能） |
 | 動態 PWA 清單、GEO 索引與安全標頭 | `src/app/manifest.ts`、`src/app/llms.txt/route.ts`、`next.config.ts` | Test #30 & #70（零靜態撞名、真實圖示路徑、CSP `frame-ancestors 'none'` 與 `object-src 'none'` 守衛） |
-| 瀏覽器實測與 WCAG 2.2 AA 無障礙 | `scripts/smoke-e2e.mjs`、`src/components/layout/StudioHeader.tsx` | Playwright 52 項矩陣（`<main>` 地標、圖片 `alt`、可視按鈕名稱與 0 橫向溢出） |
+| 瀏覽器實測與 WCAG 2.2 AA 無障礙 | `scripts/smoke-e2e.mjs`、`src/components/layout/StudioHeader.tsx` | Playwright 59 項矩陣（含 `/privacy`・`/terms`・`/support`、`<main>` 地標、圖片 `alt`、可視按鈕名稱與 0 橫向溢出） |
 
 ### 7.3 專館導覽與功能可見性鐵律（Zero Hidden Horizontal-Scroll Menus）
 - **禁止將專館功能選單、分頁列（`role="tablist"`）、模式切換列與篩選工具列設為橫向捲動（`overflow-x-auto` + `no-scrollbar`）**：手機與平板使用者難以察覺畫面右側尚有被截斷的功能入口，極易遺漏核心專館或子模組。

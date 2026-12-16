@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { AppDialog } from "@/components/common/AppDialog";
 import { BrandEmblem } from "@/components/common/BrandEmblem";
 import { PRICING_PLANS, isPaywallEnforced, type PlanTier } from "@/lib/entitlements";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
+import { SUBSCRIPTION_COMPLIANCE_SUMMARY } from "@/lib/legal";
 import {
   Check,
   ChevronDown,
@@ -358,6 +360,22 @@ export function PricingModal({
               </table>
             </div>
           )}
+        </div>
+
+        {/* Dual-Platform Store Subscription Disclosure (Apple 3.1.2 & Google Play Billing) */}
+        <div className="rounded-xl reading-well border border-[var(--border-subtle)] p-3.5 text-[11px] leading-[1.75] text-[var(--text-muted)] space-y-2">
+          <p>{SUBSCRIPTION_COMPLIANCE_SUMMARY}</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold">
+            <Link href="/terms#subscriptions" onClick={onClose} className="tone-brand hover:underline">
+              服務條款與自動續訂規範
+            </Link>
+            <Link href="/privacy" onClick={onClose} className="tone-brand hover:underline">
+              隱私權保護政策
+            </Link>
+            <Link href="/support" onClick={onClose} className="text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:underline">
+              回復購買與取消教學
+            </Link>
+          </div>
         </div>
       </div>
     </AppDialog>

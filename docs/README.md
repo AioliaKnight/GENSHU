@@ -10,9 +10,9 @@
 | :--- | :--- | :--- |
 | **典籍模組數、總容量、條目稽核與開源 Repo 目錄** | [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts)<br>[`src/lib/data/githubResearchCatalog.generated.ts`](../src/lib/data/githubResearchCatalog.generated.ts) | 由 `npm run kb:sync`、`node scripts/sync-knowledge-db.mjs --manifest-only` 與 `npm run kb:audit` 自動生成與稽核，禁止手改 |
 | **回歸測試與架構守衛總數** | `npm run verify`（[`scripts/test-engines.mjs`](../scripts/test-engines.mjs)） | 即時執行五套模組化回歸與守衛測試（含黃金基準與百盤壓測）+ TypeScript 嚴格檢查 |
-| **實機瀏覽器與雙主題渲染驗證** | `npm run test:e2e`（[`scripts/smoke-e2e.mjs`](../scripts/smoke-e2e.mjs)） | Playwright 實測 21 條正式路由（`/` 品牌首頁 ＋ 20 個 `/[module]` 專館） × Desktop/Mobile × Yang/Yin |
+| **實機瀏覽器與雙主題渲染驗證** | `npm run test:e2e`（[`scripts/smoke-e2e.mjs`](../scripts/smoke-e2e.mjs)） | Playwright 實測 20 個 `/[module]` 專館 ＋ `/` 首頁 ＋ `/privacy`・`/terms`・`/support` 雙平台合規頁 × Desktop/Mobile × Yang/Yin |
 | **正式上線網域（Production Domain）** | `https://www.genshu.app/`（`.env.example` · `src/lib/seoRoutes.ts`） | 旗艦主站唯一權威網域（Canonical / Sitemap / Robots / OG / OAuth 基準） |
-| **正式路由與 SEO Metadata 定義** | [`src/lib/seoRoutes.ts`](../src/lib/seoRoutes.ts) | 定義 `/` 品牌首頁與 20 個 `/[module]` 靜態路由（共 21 條）與 JSON-LD |
+| **正式路由、SEO 與雙平台法務定義** | [`src/lib/seoRoutes.ts`](../src/lib/seoRoutes.ts) · [`src/lib/legal.ts`](../src/lib/legal.ts) | 定義 `/` 首頁、20 個 `/[module]` 專館與 `/privacy`、`/terms`、`/support` 商店合規靜態路由 |
 | **品牌色彩、字型與商品分級權益** | [`src/lib/palette.ts`](../src/lib/palette.ts) · [`src/lib/brand.ts`](../src/lib/brand.ts) · [`src/lib/entitlements.ts`](../src/lib/entitlements.ts) | CIS v6.2 程式端權威實作 |
 
 ---
@@ -53,6 +53,7 @@
 | 文件 | 職責與何時閱讀 |
 | :--- | :--- |
 | [`BRAND_CIS.md`](../BRAND_CIS.md) | **CIS v6.2 品牌識別與美學憲章**：MI/BI/VI/EI 規範、汝窯天青與宣紙松煙色票、宋五窯五行色、書腰聯名規範 |
+| [`docs/APP_STORE_COMPLIANCE.md`](./APP_STORE_COMPLIANCE.md) | **雙平台 App 上線合規規範書（Apple App Store × Google Play）**：`/privacy`、`/terms`、`/support` 網址總表、Apple Privacy Nutrition Labels、Google Play Data Safety 填報基準與 3.1.2 / 5.1.1(v) 檢查清單 |
 | [`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md) | **全平台帳號、金流、雙系統 App 與台灣營運落地規劃**：Supabase Auth Schema/RLS、藍新/綠界/Paddle/RevenueCat 匯流與台灣稅務主體評估 |
 | [`docs/BUSINESS_BLUEPRINT.md`](./BUSINESS_BLUEPRINT.md) | **完整商業藍圖與募資計畫書**：TAM/SAM/SOM、競品護城河、五級變現階梯、三年財測與 90 天募資衝刺計畫 |
 | [`docs/PITCH_DECK_SCRIPT.md`](./PITCH_DECK_SCRIPT.md) | **12 頁投資人募資簡報講稿與 Q&A 防線**：搭配 [`public/pitch/index.html`](../public/pitch/index.html) 使用 |

@@ -1,0 +1,165 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, FileText, HelpCircle, ShieldCheck } from "lucide-react";
+import { BrandLockup } from "@/components/common/BrandEmblem";
+import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
+import { LEGAL_META } from "@/lib/legal";
+import { STORAGE_KEYS } from "@/lib/storage";
+
+export type LegalPageKey = "privacy" | "terms" | "support";
+
+const LEGAL_NAV: Array<{
+  key: LegalPageKey;
+  href: string;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+}> = [
+  { key: "privacy", href: "/privacy", label: "隱私權政策", icon: ShieldCheck },
+  { key: "terms", href: "/terms", label: "服務條款與訂閱規範", icon: FileText },
+  { key: "support", href: "/support", label: "支援與資料刪除", icon: HelpCircle },
+];
+
+export function LegalPageShell({
+  activePage,
+  eyebrow,
+  title,
+  subtitle,
+  children,
+}: {
+  activePage: LegalPageKey;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  children: React.ReactNode;
+}) {
+  const [isYin, setIsYin] = useState(false);
+
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      setIsYin(document.documentElement.classList.contains("theme-ink"));
+    }
+  }, []);
+
+  const handleToggleTheme = () => {
+    const next = !isYin;
+    setIsYin(next);
+    if (typeof document !== "undefined") {
+      document.documentElement.classList.toggle("theme-ink", next);
+    }
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.THEME, next ? "ink" : "paper");
+    } catch {
+      // ignore
+    }
+  };
+
+  return (
+    <div className="min-h-[100dvh] flex flex-col relative">
+      {/* Top Song-Edition Architectural Header */}
+      <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/92 backdrop-blur-xl no-print">
+        <div className="header-brand-hairline w-full" aria-hidden="true" />
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+          <Link href="/" className="flex items-center min-w-0 group" title="返回 GENSHU · 玄樞品牌首頁">
+            <BrandLockup size="md" variant="seal" interactive />
+          </Link>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
+            <Link
+              href="/overview"
+              className="min-h-[40px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl btn-imperial btn-tactile text-xs font-semibold inline-flex items-center gap-1.5"
+            >
+              <span>進入工作台</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+        {/* Back link & Legal Sub-Navigation */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>返回品牌首頁</span>
+          </Link>
+
+          <nav aria-label="法務與支援文件導覽" className="flex flex-wrap items-center gap-1.5">
+            {LEGAL_NAV.map(({ key, href, label, icon: Icon }) => {
+              const active = key === activePage;
+              return (
+                <Link
+                  key={key}
+                  href={href}
+                  aria-current={active ? "page" : undefined}
+                  className={`min-h-[40px] sm:min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors touch-manipulation btn-tactile ${
+                    active
+                      ? "btn-imperial"
+                      : "surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)]"
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <span>{label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Archival Title Masthead */}
+        <section className="antique-frame rounded-2xl p-5 sm:p-8 space-y-3">
+          <div className="inline-flex items-center gap-2 text-[11px] font-display-latin font-semibold tracking-[0.16em] uppercase tone-gold">
+            <span className="w-5 h-[1.5px] bg-[var(--accent-gold)]/75 shrink-0" aria-hidden="true" />
+            <span>{eyebrow}</span>
+          </div>
+          <h1 className="font-serif-editorial text-2xl sm:text-[34px] font-bold tracking-[0.03em] leading-[1.28] text-[var(--text-main)]">
+            {title}
+          </h1>
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-[1.82] max-w-[62ch]">
+            {subtitle}
+          </p>
+          <div className="pt-3 border-t border-[var(--border-subtle)]/80 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] font-mono tabular-nums text-[var(--text-muted)]">
+            <span>生效日期：{LEGAL_META.effectiveDate}</span>
+            <span>最後更新：{LEGAL_META.lastUpdated}</span>
+            <span>適用平台：Web / PWA / iOS / Android</span>
+          </div>
+        </section>
+
+        {/* Body Content */}
+        <article className="space-y-6 text-xs sm:text-[13.5px] leading-[1.88] text-[var(--text-secondary)]">
+          {children}
+        </article>
+      </main>
+
+      {/* Clean Store-Compliant Footer */}
+      <footer className="border-t border-[var(--border-subtle)]/80 py-7 mt-8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <BrandLockup size="sm" variant="seal" />
+            <span className="opacity-40">·</span>
+            <span>{LEGAL_META.operatorName}</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/privacy" className="hover:text-[var(--text-main)]">
+              隱私權政策
+            </Link>
+            <Link href="/terms" className="hover:text-[var(--text-main)]">
+              服務條款
+            </Link>
+            <Link href="/support" className="hover:text-[var(--text-main)]">
+              支援與資料刪除
+            </Link>
+            <a href={`mailto:${LEGAL_META.supportEmail}`} className="hover:text-[var(--text-main)] font-mono">
+              {LEGAL_META.supportEmail}
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

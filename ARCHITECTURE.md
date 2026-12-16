@@ -112,7 +112,8 @@ src/lib/data/  ──(純資料，零反向依賴)──▶  src/lib/utils/  ─
 | `/api/mcp` | `GET/POST` | MCP `2026-07-28` JSON-RPC 2.0 開發者與 AI 生態標準端點 |
 | `/api/mcp-export` | `POST` | 結構化 Markdown / JSON 命盤匯出端點（供外部 AI 助理直接消費） |
 | `/api/health` | `GET` | 系統健康檢查（回報品牌識別、典籍模組數、快取與 MCP 狀態） |
-| `/api/checkout` | `POST` | Free / Pro / Master 訂閱結帳骨架（Stripe / 綠界 / Binance Pay） |
+| `/api/checkout` | `POST` | Free / Pro / Master 訂閱結帳骨架（Apple App Store / Google Play 內購與 Stripe / 綠界網頁金流） |
+| `/privacy`・`/terms`・`/support` | `GET` | 獨立靜態雙平台（Apple App Store × Google Play）隱私權政策、服務條款／自動續訂規範與客服／一鍵本機資料刪除中心（單一來源 `src/lib/legal.ts`，完整填報指南見 `docs/APP_STORE_COMPLIANCE.md`） |
 
 ---
 

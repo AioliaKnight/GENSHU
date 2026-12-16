@@ -1,10 +1,18 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { AppDialog } from "@/components/common/AppDialog";
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { CALCULATION_CONVENTIONS } from "@/lib/conventions";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
+import {
+  DATA_SAFETY_MATRIX,
+  DISCLAIMER_HIGHLIGHTS,
+  LEGAL_META,
+  PERMISSION_DISCLOSURES,
+  SUBSCRIPTION_POLICY_ITEMS,
+} from "@/lib/legal";
 import {
   Compass,
   FileText,
@@ -308,45 +316,118 @@ export function CommercialInfoModal({
             ))}
 
           {tab === "privacy" && (
-            <div className="space-y-3 surface-elevated rounded-xl p-4 leading-[1.85]">
-              <h4 className="font-serif-editorial font-bold text-sm tone-gold">
-                隱私權保護政策（Privacy Policy）
-              </h4>
-              <p>
-                1. <strong>本機雙軌離線儲存原則</strong>：您輸入之姓名、出生日期時間、常用檔案、客戶備註與占卜日誌僅安全儲存於您個人裝置的瀏覽器本機空間，並可隨時匯出備份或一鍵清除。
+            <div className="space-y-3.5 surface-elevated rounded-xl p-4 sm:p-5 leading-[1.85]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h4 className="font-serif-editorial font-bold text-sm tone-gold">
+                  隱私權保護政策（Privacy Policy · 雙平台合規摘要）
+                </h4>
+                <span className="text-[10.5px] font-mono tabular-nums text-[var(--text-muted)]">
+                  更新：{LEGAL_META.lastUpdated}
+                </span>
+              </div>
+              <p className="text-[var(--text-secondary)]">
+                本服務嚴格採本機優先、零廣告追蹤與最小化資料處理原則，完整對應 Apple App Store 隱私權營養標示與 Google Play 資料安全聲明：
               </p>
-              <p>
-                2. <strong>最小化資料傳輸</strong>
-                ：生辰參數僅於排盤瞬間送入運算引擎，不寫入外部追蹤資料庫、不植入廣告像素，亦絕不向任何第三方出售資訊。
-              </p>
-              <p>
-                3. <strong>金流加密合規</strong>：所有付費交易皆交由符合 PCI-DSS
-                國際安全標準之第三方支付機構（Stripe / 綠界科技 / Binance
-                Pay）處理，本站絕不經手或儲存完整卡號。
-              </p>
+              <div className="space-y-2">
+                {DATA_SAFETY_MATRIX.slice(0, 4).map((row) => (
+                  <div
+                    key={row.category}
+                    className="rounded-lg bg-[var(--bg-card)] p-3 border border-[var(--border-subtle)] space-y-0.5"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <span className="font-bold text-[11.5px] text-[var(--text-main)]">
+                        {row.category}
+                      </span>
+                      <span className="text-[10px] tone-jade font-semibold">{row.sharedOrSold}</span>
+                    </div>
+                    <div className="text-[11px] text-[var(--text-secondary)]">
+                      {row.storageAndRetention}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="rounded-lg bg-[var(--bg-card)] p-3 border border-[var(--border-subtle)] space-y-1 text-[11px]">
+                <div className="font-bold text-[var(--text-main)]">權限、兒童隱私與資料刪除</div>
+                <p className="text-[var(--text-secondary)]">
+                  • {PERMISSION_DISCLOSURES[0].permission}：{PERMISSION_DISCLOSURES[0].handling}
+                </p>
+                <p className="text-[var(--text-secondary)]">
+                  • 兒童保護：不針對未滿 {LEGAL_META.minimumAgeGlobal} 歲（歐盟未滿 {LEGAL_META.minimumAgeEea} 歲）兒童設計，亦不主動蒐集未成年人個資。
+                </p>
+                <p className="text-[var(--text-secondary)]">
+                  • 資料刪除：可隨時一鍵清除本機所有資料，或寄信至{" "}
+                  <a href={`mailto:${LEGAL_META.privacyEmail}`} className="font-mono tone-brand hover:underline">
+                    {LEGAL_META.privacyEmail}
+                  </a>
+                  （{LEGAL_META.deletionResponseSla}處理）。
+                </p>
+              </div>
+              <div className="pt-1 flex flex-wrap items-center gap-2">
+                <Link
+                  href="/privacy"
+                  onClick={onClose}
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-xl btn-imperial text-xs font-semibold inline-flex items-center"
+                >
+                  開啟完整隱私權政策專頁
+                </Link>
+                <Link
+                  href="/privacy#data-deletion"
+                  onClick={onClose}
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center"
+                >
+                  前往一鍵清除資料工具
+                </Link>
+              </div>
             </div>
           )}
 
           {tab === "terms" && (
-            <div className="space-y-3 surface-elevated rounded-xl p-4 leading-[1.85]">
-              <h4 className="font-serif-editorial font-bold text-sm tone-gold">
-                服務條款與免責聲明（Terms of Service）
-              </h4>
-              <p>
-                1. <strong>定位與性質</strong>：{BRAND_IDENTITY.fullName}
-                提供之東西十脈交叉分析，屬天文曆法計算、古典文獻比較研究與個人自我覺察參考工具，旨在協助使用者理解天生傾向並提升心靈覺知。
-              </p>
-              <p>
-                2. <strong>理性決策與反宿命論聲明</strong>
-                ：本站反對任何形式之宿命恐嚇；一切命盤解讀、原典分析與參考建議均
-                <strong>不構成醫療診斷、心理治療、法律意見或金融投資建議</strong>
-                。重大人生與財務決策請獨立審慎評估並諮詢合格專業人士。
-              </p>
-              <p>
-                3. <strong>著作權說明</strong>
-                ：本站十脈推演架構、原典白話譯文與介面設計受智慧財產權保護；個人會員可自由列印 PDF
-                或下載命格分享卡作個人典藏與社群分享，Master 會員可於客戶諮詢情境合法使用署名報告。
-              </p>
+            <div className="space-y-3.5 surface-elevated rounded-xl p-4 sm:p-5 leading-[1.85]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h4 className="font-serif-editorial font-bold text-sm tone-gold">
+                  服務條款、訂閱規範與免責聲明（Terms of Service）
+                </h4>
+                <span className="text-[10.5px] font-mono tabular-nums text-[var(--text-muted)]">
+                  生效：{LEGAL_META.effectiveDate}
+                </span>
+              </div>
+              <div className="space-y-2">
+                {DISCLAIMER_HIGHLIGHTS.map((item, idx) => (
+                  <p key={item.title} className="text-[var(--text-secondary)]">
+                    <strong className="text-[var(--text-main)]">
+                      {idx + 1}. {item.title}：
+                    </strong>
+                    {item.body}
+                  </p>
+                ))}
+              </div>
+              <div className="rounded-lg bg-[var(--bg-card)] p-3 border border-[var(--border-subtle)] space-y-1.5 text-[11px]">
+                <div className="font-bold text-[var(--text-main)]">
+                  訂閱、自動續訂與回復購買（Apple App Store / Google Play / Web）
+                </div>
+                {SUBSCRIPTION_POLICY_ITEMS.slice(1, 3).map((item) => (
+                  <p key={item.title} className="text-[var(--text-secondary)]">
+                    <strong className="text-[var(--text-main)]">{item.title}：</strong>
+                    {item.body}
+                  </p>
+                ))}
+              </div>
+              <div className="pt-1 flex flex-wrap items-center gap-2">
+                <Link
+                  href="/terms"
+                  onClick={onClose}
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-xl btn-imperial text-xs font-semibold inline-flex items-center"
+                >
+                  閱讀完整服務條款專頁
+                </Link>
+                <Link
+                  href="/support"
+                  onClick={onClose}
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center"
+                >
+                  前往支援與取消教學
+                </Link>
+              </div>
             </div>
           )}
       </div>

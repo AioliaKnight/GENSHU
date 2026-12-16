@@ -394,20 +394,23 @@ async function runSuite() {
   });
 
   const allPaths = loadCanonicalRoutePaths();
-  const yinSamplePaths = ["/", "/bazi", "/ziwei", "/tarot", "/timing", "/kabbalah", "/living-chart"];
+  const legalPaths = ["/privacy", "/terms", "/support"];
+  const desktopYangPaths = [...allPaths, ...legalPaths];
+  const mobileYangPaths = [...allPaths, ...legalPaths];
+  const yinSamplePaths = ["/", "/bazi", "/ziwei", "/tarot", "/timing", "/kabbalah", "/living-chart", "/privacy"];
 
   const matrices = [
     {
       label: "Desktop·Yang (1440×900)",
       viewport: { width: 1440, height: 900 },
       theme: "paper",
-      paths: allPaths,
+      paths: desktopYangPaths,
     },
     {
       label: "Mobile·Yang (390×844)",
       viewport: { width: 390, height: 844 },
       theme: "paper",
-      paths: allPaths,
+      paths: mobileYangPaths,
     },
     {
       label: "Desktop·Yin (1440×900)",
