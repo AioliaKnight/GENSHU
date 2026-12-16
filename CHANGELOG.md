@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.44] - 2026-12-17
+### Improved (Minimalist Animated `/login` Sign-In Screen)
+- **極簡重塑 APP 登入頁（`src/components/auth/LoginScreenClient.tsx`）**：
+  - 移除冗長說明段落與三欄介紹文字，改為置中極簡構圖，聚焦「宋代渾天星軌雙環動畫 × 漂浮圓相太極標誌（`CelestialLoginMedallion`，支援 `prefers-reduced-motion`）」與精簡品牌字標。
+  - 保留核心操作：Google 帳號登入、免註冊訪客入口（「先不登入・直接進入」）、本機備份檔匯入、登入後一鍵進入書房與雲端備份／還原，以及單行精簡法務頁尾（服務條款・隱私權政策・資料刪除）。
+
 ## [v11.43] - 2026-12-17
 ### Added (Dedicated App Home Screen `/home` & Sign-In Screen `/login`)
 - **新增專屬登入與帳號同步畫面（`/login` · `LoginScreenClient.tsx`）**：

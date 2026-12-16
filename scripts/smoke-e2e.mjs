@@ -214,7 +214,8 @@ async function auditRoute(context, baseUrl, routePath, label) {
     if (status < 200 || status >= 400) {
       issues.push(`HTTP ${status}`);
     }
-    if (metrics.textLen < 120) {
+    const minTextLen = routePath === "/login" ? 30 : 120;
+    if (metrics.textLen < minTextLen) {
       issues.push(`Thin/empty body (${metrics.textLen} chars)`);
     }
     if (metrics.scrollWidth > metrics.innerWidth + 2) {
