@@ -181,6 +181,18 @@ GENSHU 嚴守傳統五術清醒位階——**「一命二運三風水，四積�
 | **金**（西方白） | 定窯月銀 | *Ding-Kiln Moonlit Silver* | `--wuxing-metal` / `.wuxing-metal` | `#626773` | `#d2d7e0` | 象牙白、月華銀、冷鉑灰與羊脂白玉 |
 | **水**（北方玄） | 官窯花青 | *Guan-Kiln Mineral Indigo* | `--wuxing-water` / `.wuxing-water` | `#2e618d` | `#76b3e2` | 花青藍、煙雨縹藍、京都藍染與松煙墨 |
 
+- **五行三階釉色層次**：每個五行均同步定義「主釉色（`--wuxing-*`）」、「深窯色（`--wuxing-*-deep`，用於高辨識數據條與強焦點）」與「細釉框（`--wuxing-*-border`）」，並內建古典生剋循環、四季與方位元數據（定義於 `WUXING_SONG_GLAZE`）。
+
+#### 3.3.1 宋窯延伸輔助色典（`GENSHU_AUXILIARY_PALETTE`）
+於五行正色之外增補四組低飽和宋瓷礦物輔助色，全數通過 **WCAG 2.2 AA+（陽 ≥ 5.1:1／陰 ≥ 8.0:1）**，對應不同學派場域而不與五行數據語意混淆：
+
+| 宋窯輔助色名 | 英文雅名 | CSS 變數 / 類別 | 陽（日間） | 陰（夜間） | 專屬語意與適用場域 |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| **紫檀星靛** | *Starlight Plum-Indigo* | `--accent-plum` / `.pill-plum` | `#5d446e` | `#c3a6db` | 紫微星象、卡巴拉生命之樹、直覺與內在覺察 |
+| **官窯星夜靛** | *Guan-Kiln Nocturnal Indigo* | `--accent-starlight` / `.pill-starlight` | `#284664` | `#8bb4db` | `GENSHU · TAROT` 專屬釉色、西洋星盤與深夜抽牌 |
+| **建窯赤陶** | *Jian-Kiln Terracotta Clay* | `--accent-terracotta` / `.pill-terracotta` | `#9e4f34` | `#e49c82` | 雙人情感合盤、人類圖暖調互動與日常行動提醒 |
+| **龍泉深青** | *Longquan Deep Celadon* | `--accent-celadon-deep` / `.pill-celadon-deep` | `#2f635c` | `#79b7ad` | 活盤貝氏校準、五行調候平衡與長線節律主軸 |
+
 ### 3.4 東西平衡與古碑字體系統（East × West × Epigraphic Typography）
 徹底平衡東方宋版明朝與西方古典碑銘的視覺份量，並透過自託管古碑字型守護歷史符號的純正血統：
 

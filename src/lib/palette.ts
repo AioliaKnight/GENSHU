@@ -32,6 +32,10 @@ export const GENSHU_PALETTE = {
     indigo: "#2e618d",        // 官窯花青 Clear Mineral Indigo-Blue (水)
     ochre: "#8a5b1b",         // 哥窯暖赭 Warm Golden Ochre (土)
     silver: "#626773",        // 定窯月銀 Cool Platinum-Silver (金)
+    plum: "#5d446e",          // 紫檀星靛 Starlight Plum-Indigo (紫微／卡巴拉／直覺)
+    starlight: "#284664",     // 官窯星夜靛 Guan-Kiln Nocturnal Indigo (塔羅／星盤／深思)
+    terracotta: "#9e4f34",    // 建窯赤陶 Jian-Kiln Terracotta Clay (合盤情感／暖調行動)
+    celadonDeep: "#2f635c",   // 龍泉深青 Longquan Deep Celadon (活盤平衡／調候和諧)
   },
   yin: {
     canvas: "#11100e",        // 深潤松煙墨 Deep Velvety Pine-Soot (Tier 0 Canvas)
@@ -52,6 +56,10 @@ export const GENSHU_PALETTE = {
     indigo: "#76b3e2",        // 煙雨縹藍 Clear Misty Sky-Indigo (水)
     ochre: "#dfb26b",         // 暖珀陶黃 Warm Golden Earth (土)
     silver: "#d2d7e0",        // 素雪鉑銀 Luminous Moonlit Platinum (金)
+    plum: "#c3a6db",          // 星嵐柔紫 Luminous Starlight Plum
+    starlight: "#8bb4db",     // 官窯星藍 Luminous Nocturnal Indigo
+    terracotta: "#e49c82",    // 暖陶柔橘 Luminous Terracotta Clay
+    celadonDeep: "#79b7ad",   // 龍泉秘青 Luminous Longquan Celadon
   },
 } as const;
 
@@ -88,6 +96,14 @@ export interface WuXingGlazeSpec {
   toneClass: string;
   /** Concise Wabi-Sabi energetic essence */
   essence: string;
+  /** Deep kiln accent hex for high-emphasis bars, active borders & data charts */
+  yangDeepHex: string;
+  yinDeepHex: string;
+  /** Classical Five-Element generative & controlling cycle metadata */
+  generates: ElementName;
+  controls: ElementName;
+  season: string;
+  direction: string;
   /** Everyday color & material styling recommendation */
   lifestyleColors: string;
 }
@@ -112,6 +128,12 @@ export const WUXING_SONG_GLAZE: Record<ElementName, WuXingGlazeSpec> = {
     barClass: "bg-[var(--wuxing-wood)]",
     toneClass: "text-[var(--wuxing-wood)]",
     essence: "生發舒展・創意滋養與貴人調和",
+    yangDeepHex: "#275837",
+    yinDeepHex: "#559e6a",
+    generates: "火",
+    controls: "土",
+    season: "春",
+    direction: "正東",
     lifestyleColors: "若竹綠、苔松綠、青碧與原木亞麻",
   },
   火: {
@@ -128,6 +150,12 @@ export const WUXING_SONG_GLAZE: Record<ElementName, WuXingGlazeSpec> = {
     barClass: "bg-[var(--wuxing-fire)]",
     toneClass: "text-[var(--wuxing-fire)]",
     essence: "溫潤明曜・執行熱忱與名聲顯化",
+    yangDeepHex: "#872c26",
+    yinDeepHex: "#c96259",
+    generates: "土",
+    controls: "金",
+    season: "夏",
+    direction: "正南",
     lifestyleColors: "淡朱砂、珊瑚陶紅、暖紅與海棠紫",
   },
   土: {
@@ -144,6 +172,12 @@ export const WUXING_SONG_GLAZE: Record<ElementName, WuXingGlazeSpec> = {
     barClass: "bg-[var(--wuxing-earth)]",
     toneClass: "text-[var(--wuxing-earth)]",
     essence: "厚德承載・資源沉澱與根基安定",
+    yangDeepHex: "#694310",
+    yinDeepHex: "#bd904b",
+    generates: "金",
+    controls: "水",
+    season: "長夏／四季末",
+    direction: "中央",
     lifestyleColors: "暖赭黃、琥珀棕、米杏卡其與大地原陶",
   },
   金: {
@@ -160,6 +194,12 @@ export const WUXING_SONG_GLAZE: Record<ElementName, WuXingGlazeSpec> = {
     barClass: "bg-[var(--wuxing-metal)]",
     toneClass: "text-[var(--wuxing-metal)]",
     essence: "清朗決斷・邊界秩序與精準收斂",
+    yangDeepHex: "#464b56",
+    yinDeepHex: "#a7aebc",
+    generates: "水",
+    controls: "木",
+    season: "秋",
+    direction: "正西",
     lifestyleColors: "象牙白、月華銀、冷鉑灰銀與羊脂白玉",
   },
   水: {
@@ -176,6 +216,12 @@ export const WUXING_SONG_GLAZE: Record<ElementName, WuXingGlazeSpec> = {
     barClass: "bg-[var(--wuxing-water)]",
     toneClass: "text-[var(--wuxing-water)]",
     essence: "靜水深流・直覺洞察與靈活通變",
+    yangDeepHex: "#1d4569",
+    yinDeepHex: "#538fc0",
+    generates: "木",
+    controls: "火",
+    season: "冬",
+    direction: "正北",
     lifestyleColors: "花青藍、煙雨縹藍、京都藍染與松煙玄墨",
   },
 };
@@ -219,5 +265,125 @@ export const MINERAL_ELEMENT_SWATCH: Record<
     cssVar: WUXING_SONG_GLAZE.水.cssVar,
     pill: WUXING_SONG_GLAZE.水.pillClass,
     label: WUXING_SONG_GLAZE.水.glazeName,
+  },
+};
+
+export interface AuxiliaryGlazeSpec {
+  id: "plum" | "starlight" | "terracotta" | "celadonDeep";
+  glazeName: string;
+  enName: string;
+  yangHex: string;
+  yinHex: string;
+  cssVar: string;
+  pillClass: string;
+  toneClass: string;
+  calloutClass: string;
+  domainUsage: string;
+}
+
+/**
+ * Song Dynasty Auxiliary Mineral Palette (宋窯延伸輔助色典)
+ * All 4 colors are calibrated >= 5.1:1 on Yang Xuan-Paper (#f7f2e8) and >= 8.0:1 on Yin Inkstone (#1b1916).
+ */
+export const GENSHU_AUXILIARY_PALETTE: Record<AuxiliaryGlazeSpec["id"], AuxiliaryGlazeSpec> = {
+  plum: {
+    id: "plum",
+    glazeName: "紫檀星靛",
+    enName: "Starlight Plum-Indigo",
+    yangHex: GENSHU_PALETTE.yang.plum,
+    yinHex: GENSHU_PALETTE.yin.plum,
+    cssVar: "var(--accent-plum)",
+    pillClass: "pill-plum",
+    toneClass: "tone-plum",
+    calloutClass: "callout-plum",
+    domainUsage: "紫微星象、卡巴拉生命之樹、直覺與內在覺察標註",
+  },
+  starlight: {
+    id: "starlight",
+    glazeName: "官窯星夜靛",
+    enName: "Guan-Kiln Nocturnal Indigo",
+    yangHex: GENSHU_PALETTE.yang.starlight,
+    yinHex: GENSHU_PALETTE.yin.starlight,
+    cssVar: "var(--accent-starlight)",
+    pillClass: "pill-starlight",
+    toneClass: "tone-starlight",
+    calloutClass: "callout-starlight",
+    domainUsage: "GENSHU · TAROT 專屬釉色、西洋星盤與深夜抽牌場域",
+  },
+  terracotta: {
+    id: "terracotta",
+    glazeName: "建窯赤陶",
+    enName: "Jian-Kiln Terracotta Clay",
+    yangHex: GENSHU_PALETTE.yang.terracotta,
+    yinHex: GENSHU_PALETTE.yin.terracotta,
+    cssVar: "var(--accent-terracotta)",
+    pillClass: "pill-terracotta",
+    toneClass: "tone-terracotta",
+    calloutClass: "callout-terracotta",
+    domainUsage: "雙人情感合盤、人類圖暖調互動與日常行動提醒",
+  },
+  celadonDeep: {
+    id: "celadonDeep",
+    glazeName: "龍泉深青",
+    enName: "Longquan Deep Celadon",
+    yangHex: GENSHU_PALETTE.yang.celadonDeep,
+    yinHex: GENSHU_PALETTE.yin.celadonDeep,
+    cssVar: "var(--accent-celadon-deep)",
+    pillClass: "pill-celadon-deep",
+    toneClass: "tone-celadon-deep",
+    calloutClass: "callout-celadon-deep",
+    domainUsage: "活盤貝氏校準、五行調候平衡與長線節律主軸",
+  },
+};
+
+export interface SubBrandKilnSpec {
+  id: "flagship" | "tarot" | "bazi" | "ziwei";
+  lockupName: string;
+  kilnName: string;
+  tileHex: string;
+  pivotHex: string;
+  lineHex: string;
+  canvasHex: string;
+}
+
+/**
+ * Same-Kiln, Distinct-Glaze Product Matrix (宋代名窯・同窯異色子品牌色典)
+ */
+export const SUB_BRAND_KILN_PALETTE: Record<SubBrandKilnSpec["id"], SubBrandKilnSpec> = {
+  flagship: {
+    id: "flagship",
+    lockupName: "GENSHU · 玄樞",
+    kilnName: "汝窯天青",
+    tileHex: "#3c6e67",
+    pivotHex: "#d88a7d",
+    lineHex: "#f7f3eb",
+    canvasHex: "#e3dcd0",
+  },
+  tarot: {
+    id: "tarot",
+    lockupName: "GENSHU · TAROT",
+    kilnName: "官窯深花青靛",
+    tileHex: "#284664",
+    pivotHex: "#c9a66b",
+    lineHex: "#f7f3eb",
+    canvasHex: "#e3dcd0",
+  },
+  bazi: {
+    id: "bazi",
+    lockupName: "GENSHU · BAZI",
+    kilnName: "鈞窯海棠暗朱",
+    tileHex: "#8f3b35",
+    pivotHex: "#c9a66b",
+    lineHex: "#f7f3eb",
+    canvasHex: "#e3dcd0",
+  },
+  ziwei: {
+    id: "ziwei",
+    lockupName: "GENSHU · ZIWEI",
+    kilnName: "紫檀星靛",
+    tileHex: "#463b57",
+    pivotHex: "#d2d7e0",
+    lineHex: "#f7f3eb",
+    canvasHex: "#e3dcd0",
   },
 };

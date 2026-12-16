@@ -59,6 +59,25 @@
   --wuxing-metal-bg: rgba(98, 103, 115, 0.105);
   --wuxing-water: #2e618d;        /* 水：官窯花青 Clear Mineral Indigo-Blue */
   --wuxing-water-bg: rgba(46, 97, 141, 0.09);
+  --wuxing-wood-deep: #275837;
+  --wuxing-fire-deep: #872c26;
+  --wuxing-earth-deep: #694310;
+  --wuxing-metal-deep: #464b56;
+  --wuxing-water-deep: #1d4569;
+  --wuxing-wood-border: rgba(59, 122, 79, 0.34);
+  --wuxing-fire-border: rgba(176, 64, 56, 0.34);
+  --wuxing-earth-border: rgba(138, 91, 27, 0.34);
+  --wuxing-metal-border: rgba(98, 103, 115, 0.34);
+  --wuxing-water-border: rgba(46, 97, 141, 0.34);
+  /* Song Dynasty Auxiliary Mineral Accents (Yang — all >= 5.1:1 on #f7f2e8) */
+  --accent-plum: #5d446e;         /* 紫檀星靛 Starlight Plum-Indigo */
+  --accent-plum-bg: rgba(93, 68, 110, 0.09);
+  --accent-starlight: #284664;    /* 官窯星夜靛 Guan-Kiln Nocturnal Indigo */
+  --accent-starlight-bg: rgba(40, 70, 100, 0.09);
+  --accent-terracotta: #9e4f34;   /* 建窯赤陶 Jian-Kiln Terracotta Clay */
+  --accent-terracotta-bg: rgba(158, 79, 52, 0.09);
+  --accent-celadon-deep: #2f635c; /* 龍泉深青 Longquan Deep Celadon */
+  --accent-celadon-deep-bg: rgba(47, 99, 92, 0.09);
 
   /* Harmonized Muted Song Ceramic Glazes */
   --accent-jade: var(--wuxing-wood);
@@ -123,6 +142,25 @@
   --wuxing-metal-bg: rgba(210, 215, 224, 0.11);
   --wuxing-water: #76b3e2;        /* 水：煙雨縹藍 Clear Misty Sky-Indigo */
   --wuxing-water-bg: rgba(118, 179, 226, 0.095);
+  --wuxing-wood-deep: #559e6a;
+  --wuxing-fire-deep: #c96259;
+  --wuxing-earth-deep: #bd904b;
+  --wuxing-metal-deep: #a7aebc;
+  --wuxing-water-deep: #538fc0;
+  --wuxing-wood-border: rgba(123, 196, 144, 0.36);
+  --wuxing-fire-border: rgba(232, 132, 122, 0.36);
+  --wuxing-earth-border: rgba(223, 178, 107, 0.36);
+  --wuxing-metal-border: rgba(210, 215, 224, 0.36);
+  --wuxing-water-border: rgba(118, 179, 226, 0.36);
+  /* Song Dynasty Auxiliary Mineral Accents (Yin — all >= 8.0:1 on #1b1916) */
+  --accent-plum: #c3a6db;         /* 星嵐柔紫 Luminous Starlight Plum */
+  --accent-plum-bg: rgba(195, 166, 219, 0.11);
+  --accent-starlight: #8bb4db;    /* 官窯星藍 Luminous Nocturnal Indigo */
+  --accent-starlight-bg: rgba(139, 180, 219, 0.11);
+  --accent-terracotta: #e49c82;   /* 暖陶柔橘 Luminous Terracotta Clay */
+  --accent-terracotta-bg: rgba(228, 156, 130, 0.11);
+  --accent-celadon-deep: #79b7ad; /* 龍泉秘青 Luminous Longquan Celadon */
+  --accent-celadon-deep-bg: rgba(121, 183, 173, 0.11);
 
   /* Quiet Luminous Song Glazes on Warm Obsidian */
   --accent-jade: var(--wuxing-wood);
@@ -2534,4 +2572,65 @@ body {
     min-height: 48px;
   }
 
+}
+
+/* =========================================================================
+   SONG DYNASTY AUXILIARY MINERAL ACCENT UTILITIES (v11.26)
+   Plum (紫檀星靛) · Starlight (官窯星夜靛) · Terracotta (建窯赤陶) · Celadon Deep (龍泉深青)
+   ========================================================================= */
+.tone-plum { color: var(--accent-plum); }
+.tone-starlight { color: var(--accent-starlight); }
+.tone-terracotta { color: var(--accent-terracotta); }
+.tone-celadon-deep { color: var(--accent-celadon-deep); }
+
+.pill-plum,
+.pill-starlight,
+.pill-terracotta,
+.pill-celadon-deep {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  border-radius: 6px;
+}
+
+.pill-plum {
+  background-color: color-mix(in srgb, var(--accent-plum) 9%, var(--bg-card));
+  color: var(--accent-plum);
+  border: 1px solid color-mix(in srgb, var(--accent-plum) 28%, var(--border-subtle));
+}
+.pill-starlight {
+  background-color: color-mix(in srgb, var(--accent-starlight) 9%, var(--bg-card));
+  color: var(--accent-starlight);
+  border: 1px solid color-mix(in srgb, var(--accent-starlight) 28%, var(--border-subtle));
+}
+.pill-terracotta {
+  background-color: color-mix(in srgb, var(--accent-terracotta) 9%, var(--bg-card));
+  color: var(--accent-terracotta);
+  border: 1px solid color-mix(in srgb, var(--accent-terracotta) 28%, var(--border-subtle));
+}
+.pill-celadon-deep {
+  background-color: color-mix(in srgb, var(--accent-celadon-deep) 9%, var(--bg-card));
+  color: var(--accent-celadon-deep);
+  border: 1px solid color-mix(in srgb, var(--accent-celadon-deep) 28%, var(--border-subtle));
+}
+
+.theme-ink .pill-plum { background-color: color-mix(in srgb, var(--accent-plum) 14%, var(--bg-card-elevated)); }
+.theme-ink .pill-starlight { background-color: color-mix(in srgb, var(--accent-starlight) 14%, var(--bg-card-elevated)); }
+.theme-ink .pill-terracotta { background-color: color-mix(in srgb, var(--accent-terracotta) 14%, var(--bg-card-elevated)); }
+.theme-ink .pill-celadon-deep { background-color: color-mix(in srgb, var(--accent-celadon-deep) 14%, var(--bg-card-elevated)); }
+
+.callout-plum {
+  border-left: 2.5px solid var(--accent-plum);
+  background-color: color-mix(in srgb, var(--accent-plum) 6%, var(--bg-card-elevated));
+}
+.callout-starlight {
+  border-left: 2.5px solid var(--accent-starlight);
+  background-color: color-mix(in srgb, var(--accent-starlight) 6%, var(--bg-card-elevated));
+}
+.callout-terracotta {
+  border-left: 2.5px solid var(--accent-terracotta);
+  background-color: color-mix(in srgb, var(--accent-terracotta) 6%, var(--bg-card-elevated));
+}
+.callout-celadon-deep {
+  border-left: 2.5px solid var(--accent-celadon-deep);
+  background-color: color-mix(in srgb, var(--accent-celadon-deep) 6%, var(--bg-card-elevated));
 }

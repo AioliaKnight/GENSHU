@@ -2,6 +2,11 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.26] - 2026-12-16
+### Added & Improved (Extended Song Dynasty Auxiliary Mineral Palette, Three-Tier WuXing Tonal Ramps & Sub-Brand Kiln Tokens)
+- **擴充四大宋窯延伸輔助色典（`palette.ts`, `globals.css`, `BRAND_CIS.md`）**：新增 `GENSHU_AUXILIARY_PALETTE`——紫檀星靛（`#5d446e`／`#c3a6db`）、官窯星夜靛（`#284664`／`#8bb4db`）、建窯赤陶（`#9e4f34`／`#e49c82`）、龍泉深青（`#2f635c`／`#79b7ad`），並提供完整 `.tone-*`／`.pill-*`／`.callout-*` 陰陽雙主題工具類別，全數通過 WCAG 2.2 AA+（陽 ≥ 5.4:1／陰 ≥ 8.0:1）。
+- **升級五行三階宋瓷色階與生剋元數據（`palette.ts`, `globals.css`）**：為木火土金水五色全面補齊 `--wuxing-*-deep`（深窯強調色）、`--wuxing-*-border`（細釉框）與古典相生、相剋、季節、方位欄位，並於 `palette.ts` 正式收錄 `SUB_BRAND_KILN_PALETTE` 四大「同窯異色」子品牌色票單一來源。
+
 ## [v11.25] - 2026-12-16
 ### Improved (WCAG 2.2 AA+ Song Ceramic Contrast Calibration, Sticky-Header Scroll Offset & Micro-Copy UX Polish)
 - **全站宋瓷點綴色與陰版主按鈕 WCAG 2.2 AA+ 對比度校準（`globals.css`, `palette.ts`, `BRAND_CIS.md`）**：保留宋代五窯溫潤氣質的同時，將陽版茶金（`#82602d` 5.05:1）、哥窯暖赭（`#8a5b1b` 5.21:1）、鈞窯淡朱（`#b04038` 5.14:1）與陰版主行動鈕（`#386961` 5.72:1）全數拉升至 `5.0:1+`，小字標籤在強光與夜間螢幕下皆清透易讀。
