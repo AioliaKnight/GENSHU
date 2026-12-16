@@ -227,7 +227,7 @@ export function LandingPageClient() {
   return (
     <div className="min-h-[100dvh] flex flex-col">
       {/* 1. Minimal Gallery Top Header */}
-      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-body)]/92 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/92 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-2.5 min-w-0">
             <BrandEmblem size={30} variant="seal" className="rounded-lg shrink-0" />
@@ -288,8 +288,8 @@ export function LandingPageClient() {
               alt="GENSHU · 玄樞 松煙夜墨星象渾儀與墨圓主視覺"
               className="brand-backdrop-night w-full h-full object-cover object-[82%_center] genshu-hero-float"
             />
-            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[var(--bg-body)] via-[var(--bg-body)]/75 to-transparent" />
-            <div className="absolute top-3 left-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--bg-body)]/88 backdrop-blur-md border border-[var(--border-subtle)] text-[10px] font-semibold tracking-[0.1em]">
+            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[var(--bg-page)] via-[var(--bg-page)]/75 to-transparent" />
+            <div className="absolute top-3 left-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--bg-page)]/88 backdrop-blur-md border border-[var(--border-subtle)] text-[10px] font-semibold tracking-[0.1em]">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)]" />
               <span className="font-display-latin uppercase tone-gold">THE HUMAN OPERATING MANUAL</span>
             </div>
@@ -501,7 +501,7 @@ export function LandingPageClient() {
         </section>
 
         {/* 4. Guided User Experience: Scenario-Based Entry ("你現在最想解開哪個問題？") + 3-Step Reading Path */}
-        <section id="guide" className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-12">
+        <section id="guide" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-12">
           <div className="space-y-2 max-w-2xl">
             <div className="editorial-eyebrow">01 · GUIDED EXPERIENCE · 新手與進階導引</div>
             <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold">
@@ -577,7 +577,7 @@ export function LandingPageClient() {
         </section>
 
         {/* 5. Brand Story, Third-Way Positioning & East-West Dual Mirror Artwork */}
-        <section id="brand-story" className="border-y border-[var(--border-subtle)] bg-[var(--bg-card)]/55 py-14 sm:py-20">
+        <section id="brand-story" className="scroll-mt-20 border-y border-[var(--border-subtle)] bg-[var(--bg-card)]/55 py-14 sm:py-20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-6 space-y-4">
@@ -684,7 +684,7 @@ export function LandingPageClient() {
         </section>
 
         {/* 6. Flagship Trio + 6-Layer 19-Module Interactive Atlas */}
-        <section id="modules" className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-10">
+        <section id="modules" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-10">
           <div className="space-y-2 max-w-2xl">
             <div className="editorial-eyebrow">03 · 6 LAYERS × 19 MODULES</div>
             <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold">
@@ -795,7 +795,7 @@ export function LandingPageClient() {
         </section>
 
         {/* 7. Transparent Pricing Plans (Direct Single Source from PRICING_PLANS) */}
-        <section id="pricing" className="border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/45 py-14 sm:py-20">
+        <section id="pricing" className="scroll-mt-20 border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/45 py-14 sm:py-20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
             <div className="space-y-2 max-w-2xl">
               <div className="editorial-eyebrow">04 · TRANSPARENT MEMBERSHIP</div>
@@ -876,7 +876,7 @@ export function LandingPageClient() {
         </section>
 
         {/* 8. FAQ Accordion & Closing CTA */}
-        <section id="faq" className="border-t border-[var(--border-subtle)] py-14 sm:py-20">
+        <section id="faq" className="scroll-mt-20 border-t border-[var(--border-subtle)] py-14 sm:py-20">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
             <div className="text-center space-y-2">
               <div className="editorial-eyebrow">05 · FREQUENTLY ASKED QUESTIONS</div>
@@ -1003,7 +1003,7 @@ export function LandingPageClient() {
             <Link href="/tarot" className="hover:text-[var(--text-main)]">
               偉特塔羅
             </Link>
-            <Link href="/astro" className="hover:text-[var(--text-main)]">
+            <Link href="/natal" className="hover:text-[var(--text-main)]">
               西洋星盤
             </Link>
           </div>

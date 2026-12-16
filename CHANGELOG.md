@@ -2,6 +2,15 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.99.1] — 2026-12-16 — 修復首頁點擊跳轉 `/overview` 被舊版 308 轉址回首頁、`/astro` 404 與 `--bg-body` 透明背景問題
+- **移除舊版 `/overview` → `/` 永久轉址（`next.config.ts`）**：
+  - 清除 `v9.96` 拆分品牌首頁前遺留的 `{ source: "/overview", destination: "/", permanent: true }` 設定，修復首頁所有主要按鈕（「立即免費起盤」、「續看命盤」、快速起盤表單、手機底部懸浮列）點擊後被導回首頁的根本問題。
+- **修復頁尾無效連結與錨點偏移（`LandingPageClient.tsx`）**：
+  - 將頁尾無效路由 `/astro`（404）修正為正式星盤路由 `/natal`。
+  - 為 `#guide`、`#brand-story`、`#modules`、`#pricing`、`#faq` 五大區塊補齊 `scroll-mt-20`，防止頂部導覽錨點跳轉時標題被黏性標頭遮擋。
+- **修復未定義 CSS 變數 `--bg-body`（`LandingPageClient.tsx`、`MobileSplashLoader.tsx`）**：
+  - 全數修正為正式背景 Token `--bg-page`，恢復首頁頂部導覽列、手機主視覺漸層收邊與手機啟動動畫的不透明底色。
+
 ## [v9.99] — 2026-12-16 — 強化東西方論證演算法（陣營內聚度與淨收益平衡）、新增「東西論點詳解」頁籤與跨體系辯證 Skill #9
 - **演算法稽核與升級（`crossVerificationEngine.ts` → `v2.1-east-west-dialectics`）**：
   - 修復 `CrossVerificationPanel.tsx` 熱力矩陣圖例門檻誤差（原顯示 `≥75 / 60–74 / <60`，現與引擎極性判定 `利好 ≥ 68 / 中性 53–67 / 警示 ≤ 52` 嚴格 1:1 對齊）。

@@ -16,11 +16,6 @@ const nextConfig: NextConfig = {
         destination: "/humandesign",
         permanent: true,
       },
-      {
-        source: "/overview",
-        destination: "/",
-        permanent: true,
-      },
     ];
   },
   async headers() {
