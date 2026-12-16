@@ -88,7 +88,7 @@ async function startLocalNextServer() {
   const proc = spawn("npx", ["next", "start", "-H", "127.0.0.1", "-p", String(port)], {
     cwd: ROOT,
     stdio: ["ignore", "pipe", "pipe"],
-    env: { ...process.env, NODE_ENV: "production" },
+    env: { ...process.env, NODE_ENV: "production", GENSHU_E2E_LOCAL_BYPASS: "1" },
   });
 
   let stderrBuf = "";
@@ -236,7 +236,7 @@ async function runInteractiveFlows(browser, baseUrl) {
 
   // Flow 1: Birth Profile Form Submission -> Live /api/analyze Recompute
   await runFlow("Flow 1: Birth Form Submit -> /api/analyze", async (page) => {
-    await page.goto(`${baseUrl}/`, { waitUntil: "networkidle", timeout: 30000 });
+    await page.goto(`${baseUrl}/overview`, { waitUntil: "networkidle", timeout: 30000 });
     const editBtn = page.getByRole("button", { name: /輸入生辰|編輯生辰/ }).first();
     await editBtn.click();
     const dialog = page.getByRole("dialog");
@@ -255,7 +255,7 @@ async function runInteractiveFlows(browser, baseUrl) {
 
   // Flow 2: Multi-Module Client Navigation (Sidebar /bazi -> /ziwei -> /compat)
   await runFlow("Flow 2: Sidebar Navigation (/bazi -> /ziwei -> /compat)", async (page) => {
-    await page.goto(`${baseUrl}/`, { waitUntil: "networkidle", timeout: 30000 });
+    await page.goto(`${baseUrl}/overview`, { waitUntil: "networkidle", timeout: 30000 });
     const nav = page.locator('nav[aria-label="典籍卷目側欄導覽"]');
     for (const [labelRe, expectedPath] of [
       [/八字/, "/bazi"],
@@ -275,7 +275,7 @@ async function runInteractiveFlows(browser, baseUrl) {
 
   // Flow 3: ⌘K Encyclopedia Modal Search -> Live /api/kb?q=
   await runFlow("Flow 3: Glossary Modal -> Live /api/kb Search", async (page) => {
-    await page.goto(`${baseUrl}/`, { waitUntil: "networkidle", timeout: 30000 });
+    await page.goto(`${baseUrl}/overview`, { waitUntil: "networkidle", timeout: 30000 });
     await page.locator('button[aria-label="開啟十脈典籍百科"]').first().click();
     const dialog = page.getByRole("dialog");
     await dialog.waitFor({ state: "visible", timeout: 8000 });

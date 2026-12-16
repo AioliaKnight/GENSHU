@@ -79,6 +79,21 @@ export function checkRateLimit(
   pruneRateLimitStore(now, Math.max(windowMs, 60_000));
 
   const ip = extractClientIp(request);
+  if (process.env.GENSHU_E2E_LOCAL_BYPASS === "1" && ip === "anonymous") {
+    const resetAt = now + windowMs;
+    return {
+      allowed: true,
+      limit,
+      remaining: limit,
+      resetAt,
+      retryAfterSec: 0,
+      headers: {
+        "X-RateLimit-Limit": String(limit),
+        "X-RateLimit-Remaining": String(limit),
+        "X-RateLimit-Reset": String(Math.ceil(resetAt / 1000)),
+      },
+    };
+  }
   const bucketKey = `${namespace}:${ip}`;
   const cutoff = now - windowMs;
 

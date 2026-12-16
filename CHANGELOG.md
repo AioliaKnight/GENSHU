@@ -2,6 +2,11 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.16] - 2026-12-16
+### Fixed (Playwright E2E CI — Loopback Rate-Limit Bypass & Studio Entry Route Alignment)
+- **消除 E2E 連刷觸發 429 誤報（`src/lib/apiGuard.ts`, `scripts/smoke-e2e.mjs`）**：Playwright 冒煙測試 60 秒內連續造訪 50+ 路由導致本機 `127.0.0.1` 觸及 `/api/analyze` 每分鐘 30 次限流；改由 `smoke-e2e.mjs` 啟動本機子進程時注入 `GENSHU_E2E_LOCAL_BYPASS=1`，僅對無代理標頭的本機匿名測試流量放行，正式環境與外部 IP 限流維持原強度不變。
+- **修正 Flow 1–3 互動測試入口路徑（`scripts/smoke-e2e.mjs`）**：根路徑 `/` 已升級為品牌首頁（`LandingPageClient`），將測試工作台生辰表單、卷目側欄導覽與典籍百科搜尋的 Flow 1、Flow 2、Flow 3 導向工作台主入口 `/overview`，解決 30 秒選擇器逾時問題。
+
 ## [v11.15] - 2026-12-16
 ### Added (Face Reading & Seven-Pillars Physiognomy Studio — `/face`)
 - **古典相學原典資料庫（`src/lib/data/physiognomyCanonDB.ts`）**：整理《麻衣神相》《神相全編》《柳莊相法》與曾國藩《冰鑑》核心結構，收錄十二宮互動相圖座標與流年歲數、五官（保壽／監察／審辨／出納／採聽）、六種氣色五行對應及《冰鑑》神・骨・氣・色四綱。
