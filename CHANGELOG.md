@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.19] - 2026-12-16
+### Added & Improved (Global Home Navigation & Song-Edition Landing Page Editorial Typography)
+- **全站導航欄新增「首頁（`/`）」入口（`StudioAppClient.tsx`, `MobileBottomNav.tsx`, `LandingPageClient.tsx`）**：於工作台頂部標題列、桌機典籍卷目側欄最上方、行動端底部抽屜頂部與首頁導覽列同步補齊「首頁」直達入口，讓使用者在任何專館皆可一鍵返回品牌首頁。
+- **首頁宋版典藏排版與內容升級（`LandingPageClient.tsx`）**：全面將首頁主視覺 `h1` 與各大章節 `h2`/`h3` 升級為 `Noto Serif TC`（`font-serif-editorial`）＋ `Cinzel` 碑銘英文眉標，優化長文閱讀行寬（`60ch`）與 `1.95` 舒展行距、典藏引言框與頁首區塊導覽。
+- **首頁新增「玄樞七階哲學」視覺專區（`#seven-pillars`）**：將「一命二運三風水，四積陰德五讀書，六名七相」完整呈現於首頁雙鏡哲學之後，以先天主軸／後天調適／修身自主三色階對照 GENSHU 各大系統（含最新 AI 面相觀氣工坊）。
+
 ## [v11.18] - 2026-12-16
 ### Improved (Brand Identity Unification & Single-Source CIS Consistency)
 - **官方統一品牌鎖定組件 `BrandLockup`（`src/components/common/BrandEmblem.tsx`）**：將原本散落於首頁頁首、首頁頁尾、工作台頁首、工作台頁尾與手機抽屜的 5 種不同字距與比例的 `GENSHU · 玄樞` 標誌整合為單一 `BrandLockup`（統一 `Cinzel` 大寫字距 `0.22em`＋茶金中點 `·`＋宋體明朝「玄樞」與汝窯天青印章比例），並為首頁頁首補上與工作台一致的 `header-brand-hairline` 頂部品牌細線與頁尾 `/face` 入口。

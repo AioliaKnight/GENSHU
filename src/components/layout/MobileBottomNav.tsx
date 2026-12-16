@@ -2,6 +2,7 @@
 
 import { scrollPageToTop } from "@/lib/urlSync";
 
+import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { animate, m, useDragControls, useMotionValue, useTransform, type PanInfo } from "framer-motion";
 import { BrandEmblem, BrandLockup } from "@/components/common/BrandEmblem";
@@ -15,6 +16,7 @@ import {
   ChevronUp,
   Coins,
   Compass,
+  Home,
   Fingerprint,
   Gem,
   GitBranch,
@@ -595,17 +597,27 @@ export function MobileBottomNav({
 
             {/* Scrollable Body */}
             <div className="overflow-y-auto px-4 py-3 space-y-3.5 overscroll-contain">
-              {/* Thumb-Zone 1-Tap Global Search Trigger */}
-              {onOpenCommandPalette && (
-                <button
-                  type="button"
-                  onClick={() => runQuickAction(onOpenCommandPalette)}
-                  className="w-full min-h-[42px] px-3 py-2 rounded-xl reading-well border border-[var(--border-subtle)] flex items-center gap-2 text-xs text-[var(--text-muted)] cursor-pointer touch-manipulation btn-tactile"
+              {/* Thumb-Zone Home & Global Search Row */}
+              <div className="flex items-center gap-2">
+                <Link
+                  href="/"
+                  onClick={() => setOpenDrawer(null)}
+                  className="min-h-[42px] px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-main)] shrink-0 touch-manipulation btn-tactile"
                 >
-                  <Search className="w-3.5 h-3.5 tone-brand shrink-0" />
-                  <span className="truncate">快速搜尋 {STUDIO_ROUTES.length} 專館（AI 面相、骰子取名、八卦、紫微、塔羅…）</span>
-                </button>
-              )}
+                  <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
+                  <span>首頁</span>
+                </Link>
+                {onOpenCommandPalette && (
+                  <button
+                    type="button"
+                    onClick={() => runQuickAction(onOpenCommandPalette)}
+                    className="flex-1 min-w-0 min-h-[42px] px-3 py-2 rounded-xl reading-well border border-[var(--border-subtle)] flex items-center gap-2 text-xs text-[var(--text-muted)] cursor-pointer touch-manipulation btn-tactile"
+                  >
+                    <Search className="w-3.5 h-3.5 tone-brand shrink-0" />
+                    <span className="truncate">搜尋 {STUDIO_ROUTES.length} 專館（AI 面相、八字、紫微…）</span>
+                  </button>
+                )}
+              </div>
               {activeSlot ? (
                 <>
                   {activeSlot.sections.map((sec) => (

@@ -238,7 +238,7 @@ export function LandingPageClient() {
   const activeLayer = NAV_GROUPS[activeLayerIdx] ?? NAV_GROUPS[0];
 
   return (
-    <div className="min-h-[100dvh] flex flex-col relative">
+    <div id="top" className="min-h-[100dvh] flex flex-col relative">
       {/* 1. Minimal Architectural Gallery Header */}
       <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)]/80 bg-[var(--bg-page)]/88 backdrop-blur-xl">
         <div className="header-brand-hairline w-full" aria-hidden="true" />
@@ -249,13 +249,16 @@ export function LandingPageClient() {
 
           <nav
             aria-label="首頁區塊導覽"
-            className="hidden md:flex items-center gap-6 text-[12px] font-medium tracking-wide text-[var(--text-muted)]"
+            className="hidden md:flex items-center gap-5 lg:gap-6 text-[12px] font-medium tracking-[0.06em] text-[var(--text-muted)]"
           >
+            <a href="#top" className="text-[var(--text-main)] font-semibold hover:tone-brand transition-colors">
+              首頁
+            </a>
             <a href="#guide" className="hover:text-[var(--text-main)] transition-colors">
               01 情境導覽
             </a>
             <a href="#brand-story" className="hover:text-[var(--text-main)] transition-colors">
-              02 雙鏡哲學
+              02 雙鏡與七階
             </a>
             <a href="#modules" className="hover:text-[var(--text-main)] transition-colors">
               03 十脈圖譜
@@ -288,23 +291,23 @@ export function LandingPageClient() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left 7 Cols: Editorial Typography & Metrics */}
               <div className="lg:col-span-7 space-y-6 order-2 lg:order-1">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full surface-elevated border border-[var(--border-subtle)] text-[10.5px] font-mono tracking-[0.16em] uppercase text-[var(--text-muted)]">
+                <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full surface-elevated border border-[var(--border-subtle)] text-[10.5px] font-display-latin tracking-[0.22em] uppercase text-[var(--text-muted)]">
                   <span
-                    className="w-1.5 h-1.5 rounded-full"
-                    style={{ backgroundColor: "var(--accent-brand)" }}
+                    className="w-1.5 h-1.5 rounded-full shrink-0"
+                    style={{ backgroundColor: "var(--accent-gold)" }}
                   />
                   <span>GENSHU · ARCHITECTURE OF SELF, ILLUMINATED</span>
                 </div>
 
-                <div className="space-y-4">
-                  <h1 className="text-[32px] sm:text-5xl lg:text-[52px] font-bold tracking-[-0.02em] leading-[1.15] text-[var(--text-main)]">
+                <div className="space-y-5">
+                  <h1 className="font-serif-editorial text-[34px] sm:text-[48px] lg:text-[54px] font-bold tracking-[0.03em] leading-[1.2] text-[var(--text-main)] text-balance">
                     在星曆與古籍之間
-                    <span className="block mt-1.5 font-serif-editorial font-normal tone-brand text-[25px] sm:text-[36px] lg:text-[40px] tracking-[0.04em]">
+                    <span className="block mt-2 font-serif-editorial font-medium tone-brand text-[24px] sm:text-[34px] lg:text-[38px] tracking-[0.06em] leading-[1.3]">
                       讀懂你的本命盤與流年節律
                     </span>
                   </h1>
 
-                  <p className="text-[14.5px] sm:text-base text-[var(--text-secondary)] leading-[1.85] max-w-xl">
+                  <p className="text-[14.5px] sm:text-[15.5px] text-[var(--text-secondary)] leading-[1.92] tracking-[0.01em] max-w-[54ch]">
                     {BRAND_IDENTITY.brandStory.subheadline}
                   </p>
                 </div>
@@ -442,7 +445,7 @@ export function LandingPageClient() {
                 <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
                   01 · CURATED ENTRY POINTS
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-main)]">
+                <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
                   從你此刻最在意的問題切入
                 </h2>
               </div>
@@ -581,23 +584,28 @@ export function LandingPageClient() {
             {/* 2B. Editorial Story + Dual Mirror Art */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-7 space-y-6">
-                <div className="space-y-2.5">
-                  <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
+                <div className="space-y-3">
+                  <div className="text-[11px] font-display-latin tracking-[0.22em] uppercase tone-brand font-bold">
                     02 · {BRAND_IDENTITY.brandStory.eyebrow}
                   </div>
-                  <h2 className="text-2xl sm:text-4xl font-bold tracking-tight leading-[1.2] text-[var(--text-main)]">
+                  <h2 className="font-serif-editorial text-2xl sm:text-[34px] font-bold tracking-[0.03em] leading-[1.28] text-[var(--text-main)] text-balance">
                     {BRAND_IDENTITY.brandStory.headline}
                   </h2>
                 </div>
 
-                <div className="space-y-4 text-sm sm:text-[15px] leading-[1.9] text-[var(--text-secondary)]">
+                <div className="space-y-4.5 text-[14.5px] sm:text-[15.5px] leading-[1.95] tracking-[0.015em] text-[var(--text-secondary)] max-w-[60ch]">
                   {BRAND_IDENTITY.brandStory.paragraphs.map((para, i) => (
                     <p key={i}>{para}</p>
                   ))}
                 </div>
 
-                <blockquote className="pl-4 border-l-2 border-[var(--accent-gold)] font-serif-editorial text-base sm:text-lg text-[var(--text-main)] tracking-wide">
-                  「{BRAND_IDENTITY.brandStory.closingMotto}」
+                <blockquote className="reading-well rounded-r-xl pl-5 pr-4 py-3.5 border-l-2 border-[var(--accent-gold)] space-y-1.5">
+                  <p className="font-serif-editorial text-base sm:text-lg text-[var(--text-main)] tracking-[0.08em]">
+                    「{BRAND_IDENTITY.brandStory.closingMotto}」
+                  </p>
+                  <footer className="text-[11px] font-display-latin tracking-[0.18em] uppercase text-[var(--text-muted)]">
+                    GENSHU · 玄樞 編纂主張
+                  </footer>
                 </blockquote>
               </div>
 
@@ -631,6 +639,63 @@ export function LandingPageClient() {
               </div>
             </div>
 
+            {/* 2B-1. Seven Pillars of Destiny — 一命二運三風水，四積陰德五讀書，六名七相 */}
+            <div
+              id="seven-pillars"
+              className="surface-card rounded-2xl p-6 sm:p-8 border border-[var(--border-subtle)] space-y-6"
+            >
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]/80">
+                <div className="space-y-2">
+                  <div className="text-[11px] font-display-latin tracking-[0.22em] uppercase tone-gold font-bold">
+                    SEVEN PILLARS OF DESTINY · 玄樞七階哲學
+                  </div>
+                  <h3 className="font-serif-editorial text-xl sm:text-[28px] font-bold tracking-[0.04em] leading-snug text-[var(--text-main)]">
+                    一命二運三風水，四積陰德五讀書，六名七相
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-[13.5px] text-[var(--text-muted)] max-w-md leading-[1.8]">
+                  依傳統五術位階配置權重：以八字定命、紫微論運搭配星曆為主軸，風水與姓名為後天輔參，將長期主導權交還給修心、學習與身心調養。
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
+                {BRAND_IDENTITY.sevenPillarsOfDestiny.map((stage) => {
+                  const tierTone =
+                    stage.tier === "先天主軸"
+                      ? "pill-brand"
+                      : stage.tier === "後天調適"
+                      ? "pill-gold"
+                      : "pill-jade";
+                  return (
+                    <div
+                      key={stage.order}
+                      className="reading-well rounded-xl p-3.5 border border-[var(--border-subtle)] flex flex-col justify-between gap-2.5"
+                    >
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between gap-1.5">
+                          <span className="font-serif-editorial text-sm font-bold text-[var(--text-main)] tracking-[0.06em]">
+                            {stage.label}
+                          </span>
+                          <span className={`tier-tag-static text-[9.5px] font-semibold ${tierTone}`}>
+                            {stage.tier}
+                          </span>
+                        </div>
+                        <div className="text-[11px] font-semibold tone-brand">
+                          {stage.role}
+                        </div>
+                        <p className="text-[11px] leading-[1.7] text-[var(--text-secondary)]">
+                          {stage.meaning}
+                        </p>
+                      </div>
+                      <div className="pt-2 border-t border-[var(--border-subtle)]/75 text-[10px] leading-snug text-[var(--text-muted)]">
+                        {stage.genshuMapping}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
             {/* 4 Foundational Pillars in Swiss Hairline Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {BRAND_IDENTITY.pillars.map((pillar) => (
@@ -642,7 +707,7 @@ export function LandingPageClient() {
                     <span className="tone-brand font-bold">{pillar.code}</span>
                     <span>{pillar.english}</span>
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold text-[var(--text-main)]">
+                  <h3 className="font-serif-editorial text-base sm:text-lg font-bold tracking-[0.03em] text-[var(--text-main)]">
                     {pillar.title}
                   </h3>
                   <p className="text-xs sm:text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
@@ -663,7 +728,7 @@ export function LandingPageClient() {
                   <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
                     WHY GENSHU LASTS · 五大結構護城河
                   </div>
-                  <h3 className="text-xl sm:text-3xl font-bold tracking-tight text-[var(--text-main)]">
+                  <h3 className="font-serif-editorial text-xl sm:text-[30px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
                     為什麼 GENSHU 在 AI 時代依然無可取代
                   </h3>
                 </div>
@@ -703,7 +768,7 @@ export function LandingPageClient() {
                   <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
                     THE GENSHU CHARTER · 五項美學承諾
                   </div>
-                  <h3 className="text-xl sm:text-3xl font-bold tracking-tight text-[var(--text-main)]">
+                  <h3 className="font-serif-editorial text-xl sm:text-[30px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
                     GENSHU 對現代生活者的五項美學承諾
                   </h3>
                 </div>
@@ -746,7 +811,7 @@ export function LandingPageClient() {
                   <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
                     {BRAND_IDENTITY.aestheticCharter.eyebrow}
                   </div>
-                  <h3 className="text-xl sm:text-3xl font-bold tracking-tight text-[var(--text-main)]">
+                  <h3 className="font-serif-editorial text-xl sm:text-[30px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
                     {BRAND_IDENTITY.aestheticCharter.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
@@ -859,7 +924,7 @@ export function LandingPageClient() {
             <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
               03 · TEN-TRADITION ATLAS
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-main)]">
+            <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
               三大核心入口 × 六層二十卷專館圖譜
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
@@ -955,7 +1020,7 @@ export function LandingPageClient() {
               <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
                 04 · TRANSPARENT MEMBERSHIP
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-main)]">
+              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
                 先體驗核心價值，按需要選擇深度方案
               </h2>
               <p className="text-xs sm:text-sm text-[var(--text-muted)]">
@@ -1048,7 +1113,7 @@ export function LandingPageClient() {
               <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
                 05 · QUESTIONS & CLARITY
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-main)]">
+              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
                 常見問題
               </h2>
             </div>
@@ -1090,7 +1155,7 @@ export function LandingPageClient() {
               <div className="text-[10.5px] font-mono tracking-[0.22em] uppercase tone-gold font-bold">
                 GENSHU · 玄樞 · HTTPS://WWW.GENSHU.APP
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-main)]">
+              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
                 準備好讀懂你的天賦出廠手冊了嗎？
               </h2>
               <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-lg mx-auto leading-relaxed">

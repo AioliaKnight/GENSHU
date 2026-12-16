@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { startTransition, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
@@ -210,6 +211,7 @@ import {
   Briefcase,
   Coins,
   Compass,
+  Home,
   Crown,
   HelpCircle,
   Scale,
@@ -814,6 +816,14 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
             </button>
 
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <Link
+                href="/"
+                title="返回 GENSHU · 玄樞品牌首頁"
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-transparent hover:border-[var(--border-subtle)] transition-colors"
+              >
+                <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
+                <span>首頁</span>
+              </Link>
               {/* Tablet-only Quick Birth/Tour (Mobile uses the sleek Archival Profile Ribbon & Bottom Sheet Drawer to keep Header serene!) */}
               <div className="hidden md:inline-flex lg:hidden items-center rounded-xl surface-card overflow-hidden">
                 <button
@@ -974,6 +984,20 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
 
               {/* Song-Edition Archival Folio Directory (Clear 6-Layer Zoning & Active Bookmark) */}
               <nav className="surface-card rounded-xl p-3 space-y-3" aria-label="典籍卷目側欄導覽">
+                <div className="pb-2.5 border-b border-[var(--border-subtle)]/75">
+                  <Link
+                    href="/"
+                    className="w-full px-3 py-2 rounded-lg flex items-center justify-between gap-2 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] transition-colors"
+                  >
+                    <span className="inline-flex items-center gap-2.5 min-w-0">
+                      <Home className="w-4 h-4 tone-gold shrink-0" />
+                      <span className="font-serif-editorial tracking-[0.08em] truncate">品牌首頁</span>
+                    </span>
+                    <span className="text-[10px] font-display-latin tracking-[0.14em] text-[var(--text-muted)] uppercase">
+                      HOME
+                    </span>
+                  </Link>
+                </div>
                 <div className="flex items-center justify-between px-2 pb-1.5 border-b border-[var(--border-subtle)]">
                   <span className="font-display-latin text-[10.5px] font-semibold tracking-[0.22em] uppercase tone-gold">
                     全站卷目
