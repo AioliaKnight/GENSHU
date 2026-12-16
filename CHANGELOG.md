@@ -2,6 +2,19 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.58] - 2026-12-17
+
+### Added — Official Mascot 玄小狐 (Xuan-Hu) Character Bible, 6 Transparent Poses & Interactive Micro-Animations
+- **Canonical Character Bible (`src/lib/mascot/xuanhuProfile.ts`)**: Established the official profile for **玄小狐 (Xuan-Hu · 玄樞書房九曜青瓷伴讀靈狐)** — including Ru-ware celadon / Xuan-ivory / tea-gold / pale cinnabar palette, 5 signature visual traits, personality ethos, and Zero-Emoji Song-edition whisper lines for all 6 poses.
+- **6 High-Resolution Transparent Sticker Poses (`public/mascot/xuanhu-*.png`)**: Extracted crisp 320×320 die-cut transparent PNG assets (`hug-tail`, `joy-jump`, `mochi-melt`, `peek-tail`, `coin-shake`, `sleep-bubble`) engineered to sit cleanly on both Yang (light) and Yin (dark) themes.
+- **Reusable 60fps Animated Companion (`src/components/common/XuanHuMascot.tsx`)**: Built a Framer Motion interactive mascot engine with bespoke idle/active loops per pose (joy bounce, mochi squish-melt, tail peek, energetic bronze-coin shake, floating sleep bubble), click/tap poke spring + mobile haptic (`navigator.vibrate(10)`), auto-dismissing Song-edition speech bubble, and `prefers-reduced-motion` support.
+- **5 Context-Aware Live UI Integrations**:
+  - **APP Home (`AppHomeClient.tsx`)**: Time-and-state-aware companion beside Hero greeting (`sleep-bubble` during 亥/子/丑時, `hug-tail` for newcomers, `peek-tail` for returning users) plus `mochi-melt` in the empty personal shelf.
+  - **Daily Horoscope & Almanac (`DailyBriefingCard.tsx`)**: Mood-reactive companion beside the `長按定心落印` daily seal (`joy-jump` once stamped, `mochi-melt` on lower-energy days `< 72`, `peek-tail` otherwise).
+  - **Opening Ritual (`RitualOnboardingClient.tsx`)**: `hug-tail` welcoming newcomers at Step 01 and `joy-jump` celebrating on the Phase 3 collectible card reveal.
+  - **Six-Line I-Ching Casting (`BronzeCoinCastRitual.tsx`)**: `coin-shake` companion synchronized with `spinning || autoCasting` while tossing the 3 Kaiyuan Tongbao bronze coins.
+  - **Rider-Waite Tarot Altar (`TarotRitualStage.tsx`)**: `peek-tail` companion listening attentively beside the question-framing header.
+
 ## [v11.57] - 2026-12-17
 
 ### Added — Immersive Tactile Rituals & Sensory Micro-Interactions

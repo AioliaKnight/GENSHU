@@ -21,6 +21,7 @@ import {
 } from "@/lib/engines/tarotEngine";
 import type { TarotSpreadId, TarotSpreadResult } from "@/lib/types";
 import { SAMPLE_TAROT_QUESTIONS, SpreadMiniDiagram } from "./tarotHelpers";
+import { XuanHuMascot } from "@/components/common/XuanHuMascot";
 
 export interface TarotRitualStageProps {
   spreadId: TarotSpreadId;
@@ -69,15 +70,18 @@ export function TarotRitualStage({
   return (
     <section className="antique-frame archival-corner-frame tarot-altar-glow rounded-xl p-4 sm:p-6 space-y-5 animate-scroll-reveal">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="space-y-1">
-          <div className="editorial-eyebrow">04 · RIDER-WAITE TAROT ALTAR</div>
-          <h3 className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2">
-            <Wand2 className="w-4 h-4 tone-brand" />
-            第一步：選擇牌陣並寫下你的問事題目
-          </h3>
-          <p className="text-xs text-[var(--text-muted)] mt-0.5">
-            問題越具體（含對象、時間範圍或二選一選項），牌面回應越銳利精準。
-          </p>
+        <div className="flex items-center gap-3 min-w-0">
+          <XuanHuMascot pose="peek-tail" size={52} bubbleAlign="left" />
+          <div className="space-y-1 min-w-0">
+            <div className="editorial-eyebrow">04 · RIDER-WAITE TAROT ALTAR</div>
+            <h3 className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2">
+              <Wand2 className="w-4 h-4 tone-brand" />
+              第一步：選擇牌陣並寫下你的問事題目
+            </h3>
+            <p className="text-xs text-[var(--text-muted)] mt-0.5">
+              問題越具體（含對象、時間範圍或二選一選項），牌面回應越銳利精準。
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">

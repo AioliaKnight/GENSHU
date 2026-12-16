@@ -17,6 +17,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import { XuanHuMascot } from "@/components/common/XuanHuMascot";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { OnboardingArtCards } from "@/components/onboarding/OnboardingArtCards";
 import { CITY_PRESETS } from "@/lib/engines/trueSolarTime";
@@ -836,19 +837,19 @@ export function RitualOnboardingClient() {
                         transition={{ duration: 0.34, ease: SONG_EASE }}
                         className="space-y-7 text-center"
                       >
-                        {/* Opening Celadon Seal Medallion */}
+                        {/* Opening 玄小狐 Welcome Medallion */}
                         <div className="flex flex-col items-center gap-3">
                           <motion.div
                             initial={prefersReduced ? false : { opacity: 0, scale: 0.88 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.48, ease: SONG_EASE }}
-                            className="relative w-16 h-16 flex items-center justify-center"
+                            className="relative w-20 h-20 flex items-center justify-center"
                           >
                             <span
                               aria-hidden="true"
                               className="absolute inset-0 rounded-full border border-dashed border-[var(--accent-gold)]/45 genshu-loader-orbit"
                             />
-                            <BrandEmblem size={42} kiln="flagship" />
+                            <XuanHuMascot pose="hug-tail" size={72} bubbleAlign="center" />
                           </motion.div>
 
                           <div className="space-y-2">
@@ -1347,6 +1348,21 @@ export function RitualOnboardingClient() {
                 className="flex-1 flex flex-col justify-between gap-5 py-1"
               >
                 <div className="space-y-4">
+                  {/* Celebratory Reveal Banner with 玄小狐 */}
+                  <div className="flex items-center justify-between gap-3 rounded-xl surface-card border border-[var(--border-subtle)] px-3.5 py-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <XuanHuMascot pose="joy-jump" size={44} active bubbleAlign="left" />
+                      <div className="min-w-0">
+                        <div className="text-xs font-serif-editorial font-bold text-[var(--text-main)] truncate">
+                          專屬天賦字卡已鐫刻完成
+                        </div>
+                        <div className="text-[10.5px] text-[var(--text-muted)] truncate">
+                          點一下玄小狐聽他說話，或左右切換三幅典藏字卡
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
                   {/* Card Deck Header & 3-Segment Switcher */}
                   <div className="flex items-center justify-between gap-2">
                     <div

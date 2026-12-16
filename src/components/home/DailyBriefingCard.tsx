@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { XuanHuMascot } from "@/components/common/XuanHuMascot";
 import {
   Bell,
   BellRing,
@@ -299,11 +300,25 @@ export function DailyBriefingCard({
                 ))}
               </div>
 
-              {/* Practical Advice Line + Tactile Press-and-Hold Daily Seal Attunement */}
+              {/* Practical Advice Line + 玄小狐 Mood Companion + Tactile Daily Seal */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[var(--bg-card)]/75 rounded-lg px-3 py-2.5 border border-[var(--border-subtle)]">
-                <div className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed flex-1">
-                  <span className="font-serif-editorial font-bold tone-brand mr-1.5">今日指引：</span>
-                  {briefing.advice}
+                <div className="flex items-center gap-2.5 flex-1 min-w-0">
+                  <XuanHuMascot
+                    pose={
+                      sealedToday
+                        ? "joy-jump"
+                        : briefing.overallScore < 72
+                        ? "mochi-melt"
+                        : "peek-tail"
+                    }
+                    size={44}
+                    active={justStamped}
+                    bubbleAlign="left"
+                  />
+                  <div className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed flex-1 min-w-0">
+                    <span className="font-serif-editorial font-bold tone-brand mr-1.5">今日指引：</span>
+                    {briefing.advice}
+                  </div>
                 </div>
 
                 <div className="relative shrink-0 self-end sm:self-center">

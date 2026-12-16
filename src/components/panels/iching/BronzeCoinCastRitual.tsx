@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Coins, Hand, RotateCcw, Sparkles } from "lucide-react";
+import { XuanHuMascot } from "@/components/common/XuanHuMascot";
 
 const SONG_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -265,9 +266,15 @@ export function BronzeCoinCastRitual({
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-center">
-        {/* Left 7 cols: Tactile Bronze Coin Bowl */}
+        {/* Left 7 cols: Tactile Bronze Coin Bowl + 玄小狐 Coin-Shaking Companion */}
         <div className="sm:col-span-7 flex flex-col items-center gap-3 rounded-xl bg-[var(--bg-card)]/85 border border-[var(--border-subtle)] p-4">
-          <div className="flex items-center justify-center gap-3.5 sm:gap-5 py-1">
+          <div className="flex items-center justify-center gap-3 sm:gap-4 py-1">
+            <XuanHuMascot
+              pose="coin-shake"
+              size={58}
+              active={spinning || autoCasting}
+              bubbleAlign="left"
+            />
             {activeFaces.map((face, idx) => (
               <div key={idx} className="flex flex-col items-center gap-1">
                 <AntiqueBronzeCoinSvg face={face} spinning={spinning} delay={idx * 0.05} />
