@@ -17,6 +17,7 @@ import {
   describeMidheavenCareerTrack,
   describeWeakDignityCareerRisk,
 } from "../data/astroLotsAndHousesDB";
+import { norm360 } from "../utils/astroCore";
 
 export type TraditionalPlanetKey =
   | "Sun"
@@ -136,9 +137,6 @@ const PLANETARY_JOY_HOUSE: Record<TraditionalPlanetKey, number> = {
   Saturn: 12,
 };
 
-function norm360(deg: number): number {
-  return ((deg % 360) + 360) % 360;
-}
 
 function oppositeSign(sign: string): string {
   const idx = ZODIAC_ORDER.indexOf(sign as (typeof ZODIAC_ORDER)[number]);

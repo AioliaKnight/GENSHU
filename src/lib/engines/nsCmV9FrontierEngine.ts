@@ -24,20 +24,12 @@ import {
   computeBirthTimeSensitivity,
   computeDempsterShaferFusion,
 } from "@/lib/engines/neuroSymbolicLabEngine";
+import { clamp, round1, round2 } from "../utils/mathCore";
 
 export const NS_CM_V9_ENGINE_VERSION = "NS-CM-v9.0-tigramite-bsts-cate-pareto";
 
-function clamp(val: number, min: number, max: number): number {
-  return Math.max(min, Math.min(max, val));
-}
 
-function round2(val: number): number {
-  return Math.round(val * 100) / 100;
-}
 
-function round1(val: number): number {
-  return Math.round(val * 10) / 10;
-}
 
 /* ============================================================================
  * 1. N=1 LAGGED TEMPORAL CAUSAL DISCOVERY (tigramite PCMCI+ / graphicalVAR)

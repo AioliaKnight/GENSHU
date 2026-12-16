@@ -23,21 +23,13 @@ import type { FrozenForecastBatch } from "@/lib/engines/forecastAuditLedger";
 import { computeLifeLineOverlay } from "@/lib/engines/idiographicDynamicsEngine";
 import { computeDempsterShaferFusion } from "@/lib/engines/neuroSymbolicLabEngine";
 import { computeActiveInferenceCompass } from "@/lib/engines/activeInferenceCausalEngine";
+import { clamp, round1, round3 } from "../utils/mathCore";
 
 export const NS_CM_V8_ENGINE_VERSION = "NS-CM-v8.0-conformal-cpd-bandit-network";
 export const BANDIT_STORAGE_KEY = "genshu_nscm_v8_bandit_v1";
 
-function clamp(val: number, min: number, max: number): number {
-  return Math.max(min, Math.min(max, val));
-}
 
-function round1(val: number): number {
-  return Math.round(val * 10) / 10;
-}
 
-function round3(val: number): number {
-  return Math.round(val * 1000) / 1000;
-}
 
 /* ============================================================================
  * 1. ADAPTIVE CONFORMAL PREDICTION (MAPIE / ACI Clean-Room Implementation)

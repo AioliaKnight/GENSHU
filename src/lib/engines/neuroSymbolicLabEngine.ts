@@ -23,6 +23,7 @@ import {
   type CulturalHubProfile,
   type MoralFoundationArchetype,
 } from "@/lib/data/anthropologyPsychMetaphysicsDb";
+import { clamp, round1, round3 } from "../utils/mathCore";
 
 export const LAB_ENGINE_VERSION = "NS-CM-v10.0-facial-rppg-causal-pareto";
 
@@ -90,17 +91,8 @@ export interface BaZiNeuroSymbolicAudit {
   provenance: ProvenanceNode[];
 }
 
-function clamp(v: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, v));
-}
 
-function round1(v: number): number {
-  return Math.round(v * 10) / 10;
-}
 
-function round3(v: number): number {
-  return Math.round(v * 1000) / 1000;
-}
 
 export function computeElementFlowAndYongShen(
   analysis: UnifiedAnalysisResponse,

@@ -4,6 +4,7 @@ import {
   DAILY_TAROT_PLAYBOOK_DB,
   type TarotElement4,
 } from "../data/actionAndNarrativePlaybookDB";
+import { fnv1a32 } from "../utils/mathCore";
 
 export interface DailyTarotReading {
   dateStr: string;
@@ -25,14 +26,6 @@ export interface DailyTarotReading {
  * Fast, deterministic FNV-1a 32-bit hash so the same calendar date + user signature
  * always yields the exact same Daily Arcana card and playbook variant all day long.
  */
-function fnv1a32(input: string): number {
-  let hash = 0x811c9dc5;
-  for (let i = 0; i < input.length; i++) {
-    hash ^= input.charCodeAt(i);
-    hash = Math.imul(hash, 0x01000193);
-  }
-  return hash >>> 0;
-}
 
 function normalizeElement4(raw: string): TarotElement4 {
   if (raw.includes("火")) return "火";

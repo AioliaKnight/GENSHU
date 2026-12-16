@@ -8,6 +8,7 @@ import type {
   QizhengBodyItem,
   QizhengSiyuResult,
 } from "../types";
+import { norm360 } from "../utils/astroCore";
 
 const ZODIAC_SIGNS = [
   "牡羊座",
@@ -97,9 +98,6 @@ const WORLD_CITIES: { name: string; region: string; lat: number; lon: number }[]
   { name: "溫哥華", region: "加拿大", lat: 49.28, lon: -123.12 },
 ];
 
-function norm360(deg: number): number {
-  return ((deg % 360) + 360) % 360;
-}
 
 function norm180(deg: number): number {
   let d = norm360(deg);

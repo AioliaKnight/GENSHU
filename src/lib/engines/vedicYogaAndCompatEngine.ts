@@ -1,5 +1,6 @@
 import * as Astronomy from "astronomy-engine";
 import type { NatalChartResult } from "../types";
+import { norm360 } from "../utils/astroCore";
 
 /**
  * Vedic Jyotish Classical Yogas & 36-Point Ashtakoota Guna Milan Engine
@@ -121,9 +122,6 @@ const GRAHA_FRIEND: Record<string, Record<string, number>> = {
   saturn:  { sun: -1, moon: -1, mars: -1, mercury: 1, jupiter: 0, venus: 1, saturn: 1 },
 };
 
-function norm360(deg: number): number {
-  return ((deg % 360) + 360) % 360;
-}
 
 function lahiriAyanamshaForYear(year: number): number {
   // Standard Lahiri Chitrapaksha linear precession approximation (~23.85° at J2000 + 50.29"/yr)

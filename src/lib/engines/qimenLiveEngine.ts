@@ -6,6 +6,7 @@ import {
   evaluateQimenHostGuestRelation,
 } from "../data/qimenCanonDeepDB";
 import { lookupQimen81Pattern } from "../data/qimen81PatternsDB";
+import { BRANCHES, STEMS } from "../utils/ganZhiCore";
 
 /**
  * MingLi Studio v9.0 — Deterministic Live Qimen Dunjia (時家轉盤奇門・拆補定局)
@@ -109,8 +110,6 @@ export interface DailyScheduleSummary {
 // Authentic Classical Lookup Tables (《奇門遁甲統宗》正宗拆補轉盤法)
 // =============================================================================
 
-const STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"] as const;
-const BRANCHES = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"] as const;
 const STEM_ELEMENT: Record<string, ElementName> = {
   甲: "木", 乙: "木", 丙: "火", 丁: "火", 戊: "土",
   己: "土", 庚: "金", 辛: "金", 壬: "水", 癸: "水",

@@ -17,6 +17,7 @@ import {
 } from "../data/fengShuiAndCyclesDB";
 import { computeVedicPanchangAndD9 } from "../data/vedicPanchangDB";
 import { buildFengShuiPalaceAction } from "../data/actionAndNarrativePlaybookDB";
+import { CLASSICAL_RULER_KEY, ZODIAC_SIGNS } from "../utils/astroCore";
 
 // =============================================================================
 // 1. 玄空流年九宮飛星 × 個人本命八宅命卦 (Xuan Kong Flying Stars + BaZhai MingGua)
@@ -362,10 +363,7 @@ export function calculateNumerology(
 //    & 印度占星 27 月宿 (Vedic Jyotish Nakshatra via Lahiri Ayanamsa)
 // =============================================================================
 
-const ZODIAC_ORDER = [
-  "牡羊座", "金牛座", "雙子座", "巨蟹座", "獅子座", "處女座",
-  "天秤座", "天蠍座", "射手座", "摩羯座", "水瓶座", "雙魚座",
-];
+
 
 const CLASSICAL_RULER: Record<string, string> = {
   牡羊座: "火星（行動開創）",
@@ -382,11 +380,7 @@ const CLASSICAL_RULER: Record<string, string> = {
   雙魚座: "木星（靈感慈悲）",
 };
 
-const CLASSICAL_RULER_KEY: Record<string, string> = {
-  牡羊座: "mars", 金牛座: "venus", 雙子座: "mercury", 巨蟹座: "moon",
-  獅子座: "sun", 處女座: "mercury", 天秤座: "venus", 天蠍座: "mars",
-  射手座: "jupiter", 摩羯座: "saturn", 水瓶座: "saturn", 雙魚座: "jupiter",
-};
+
 
 const HOUSE_ARENA_LABEL: Record<number, string> = {
   1: "個人形象與主動開創", 2: "現金流、收入與定價權", 3: "溝通寫作、學習與短程合作",
@@ -403,8 +397,8 @@ export function calculateAnnualProfection(
 ): HellenisticProfection {
   const age = Math.max(0, targetYear - birthYear);
   const activatedHouse = (age % 12) + 1;
-  const ascIdx = Math.max(0, ZODIAC_ORDER.indexOf(ascendantSign));
-  const profectedSign = ZODIAC_ORDER[(ascIdx + activatedHouse - 1) % 12];
+  const ascIdx = Math.max(0, (ZODIAC_SIGNS as readonly string[]).indexOf(ascendantSign));
+  const profectedSign = ZODIAC_SIGNS[(ascIdx + activatedHouse - 1) % 12];
   const timeLord = CLASSICAL_RULER[profectedSign] || "太陽";
   const lordPlanetKey = CLASSICAL_RULER_KEY[profectedSign] || "sun";
   const info = HELLENISTIC_PROFECTIONS_12_DB[activatedHouse] || HELLENISTIC_PROFECTIONS_12_DB[1];
@@ -524,7 +518,7 @@ export function calculateVedicNakshatra(
 
   // Derive live tropical Saturn longitude from liveTransits when available for Sade Sati check
   const liveSaturn = natalChart.liveTransits?.skyPositions?.find((p) => p.key.toLowerCase() === "saturn");
-  const liveSaturnSignIdx = liveSaturn ? ZODIAC_ORDER.indexOf(liveSaturn.sign) : -1;
+  const liveSaturnSignIdx = liveSaturn ? (ZODIAC_SIGNS as readonly string[]).indexOf(liveSaturn.sign) : -1;
   const transitTropicalSaturnDeg =
     liveSaturn && liveSaturnSignIdx >= 0 ? liveSaturnSignIdx * 30 + liveSaturn.degree : undefined;
 

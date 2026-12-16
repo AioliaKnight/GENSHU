@@ -11,6 +11,7 @@
 
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import type { DailyEmaEntry } from "@/lib/engines/dailyEmaPulseEngine";
+import { clamp, round2 } from "../utils/mathCore";
 
 // ---------------------------------------------------------------------------
 // 1. EMA Data Quality Control (Stanford els_ema_data Protocol)
@@ -38,13 +39,7 @@ export interface IdiographicDynamicsResult {
   inertiaGuidance: string;
 }
 
-function clamp(v: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, v));
-}
 
-function round2(v: number): number {
-  return Math.round(v * 100) / 100;
-}
 
 export function computeIdiographicDynamics(
   entries: DailyEmaEntry[],

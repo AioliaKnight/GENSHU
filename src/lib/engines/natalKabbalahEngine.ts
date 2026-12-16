@@ -13,6 +13,7 @@ import {
 } from "@/lib/data/kabbalahTreeDB";
 import { SEPHIROTH_PLAIN_DECODER } from "@/lib/data/kabbalahPlainGuideDB";
 import { TAROT_78_DECK } from "@/lib/data/tarot78DB";
+import { clamp } from "../utils/mathCore";
 
 export interface NatalSephirahActivation {
   sephirah: SephirahNode;
@@ -174,9 +175,6 @@ const PARTZUFIM_DB: Record<NatalPartzufArchetype["id"], NatalPartzufArchetype> =
   },
 };
 
-function clamp(v: number, min: number, max: number): number {
-  return Math.max(min, Math.min(max, Math.round(v)));
-}
 
 function resolvePathForMajorNumber(num: number): KabbalahPathDef {
   const id = `major-${num}`;

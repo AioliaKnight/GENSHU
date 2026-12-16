@@ -23,6 +23,7 @@ import {
   lookupSanCai125,
   VERIFIED_ELEMENT_SAMPLES,
 } from "../data/nameologyDeepDB";
+import { clamp } from "../utils/mathCore";
 
 // Five-element mapping by tail digit of Wuge numerology (1,2木 3,4火 5,6土 7,8金 9,0水)
 function numToElement(n: number): ElementName {
@@ -165,9 +166,6 @@ function relationWord(a: ElementName, b: ElementName): string {
   return "反克（下沖上）";
 }
 
-function clamp(v: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, Math.round(v)));
-}
 
 export function analyzeNameology(
   rawName: string | undefined,

@@ -1,8 +1,7 @@
 import type { ElementName, MonthlyDomainScores } from "../types";
 import { checkBranchPair, TEN_GOD_ANNUAL_DB } from "../data/annualNarrativeDB";
+import { BRANCHES, STEMS } from "../utils/ganZhiCore";
 
-const STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
-const BRANCHES = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
 
 const GAN_EL: Record<string, ElementName> = {
   甲: "木", 乙: "木", 丙: "火", 丁: "火", 戊: "土",
@@ -100,8 +99,8 @@ const EL_COLOR_SHORT: Record<ElementName, string> = {
 };
 
 function calcTenGod(dayGan: string, otherGan: string): string {
-  const di = STEMS.indexOf(dayGan);
-  const oi = STEMS.indexOf(otherGan);
+  const di = (STEMS as readonly string[]).indexOf(dayGan);
+  const oi = (STEMS as readonly string[]).indexOf(otherGan);
   if (di < 0 || oi < 0) return "正印";
   const samePol = di % 2 === oi % 2;
   const diff = (Math.floor(oi / 2) - Math.floor(di / 2) + 5) % 5;
@@ -131,7 +130,7 @@ export function getMonthlyFlyingStar(yearZhi: string, monthZhi: string): {
       : ["辰", "戌", "丑", "未"].includes(yearZhi)
       ? 5
       : 2;
-  const lunarMonthOffset = (BRANCHES.indexOf(monthZhi) - 2 + 12) % 12; // 寅=0 .. 丑=11
+  const lunarMonthOffset = ((BRANCHES as readonly string[]).indexOf(monthZhi) - 2 + 12) % 12; // 寅=0 .. 丑=11
   const star = (((startStar - lunarMonthOffset - 1) % 9) + 9) % 9 + 1;
   const meta = MONTHLY_FLYING_STAR_META[star] || MONTHLY_FLYING_STAR_META[8];
   return { star, ...meta };
@@ -329,7 +328,7 @@ export function evaluateMonthlyTransit(ctx: MonthlyEvaluationContext): MonthlyEv
   const flying = getMonthlyFlyingStar(targetYearZhi || yearZhi || "午", zhi);
   raw += flying.bonus;
 
-  const monthOrd = calendarMonthNum || ((BRANCHES.indexOf(zhi) - 2 + 12) % 12) + 1;
+  const monthOrd = calendarMonthNum || (((BRANCHES as readonly string[]).indexOf(zhi) - 2 + 12) % 12) + 1;
   const personalMonthNum =
     personalYearNum !== undefined ? getPersonalMonthNumber(personalYearNum, monthOrd) : undefined;
 

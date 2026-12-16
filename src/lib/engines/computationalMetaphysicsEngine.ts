@@ -1,4 +1,5 @@
 import type { AxisVector, BehaviorAxisId, UnifiedAnalysisResponse } from "../types";
+import { clamp, round1 } from "../utils/mathCore";
 export type { AxisVector, BehaviorAxisId };
 
 export const LIVING_CHART_INSTRUMENT_VERSION = "v2.0.0-scm-cat-cosinor";
@@ -202,13 +203,7 @@ export interface DecisionGuardrailPreview {
   guardrails: string[];
 }
 
-function clamp(v: number, lo: number, hi: number): number {
-  return Math.max(lo, Math.min(hi, v));
-}
 
-function round1(v: number): number {
-  return Math.round(v * 10) / 10;
-}
 
 // Authentic 10-Stem zero-centered archetypal contrasts (O, C, E, A, S, R)
 const STEM_DELTA: Record<string, AxisVector> = {

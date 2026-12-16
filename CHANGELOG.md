@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.6] — 2026-12-16 — 引擎底層共用核心收斂與維護性重構（P1 共用模組化）
+
+- **新增共用數學與確定性雜湊核心（`src/lib/utils/mathCore.ts`）**：統一收斂 `clamp`、`round1`、`round2`、`round3`、`fnv1a32` 與 `mulberry32`，取代原本散落於 **17 支引擎**（涵蓋計算命理實驗室、塔羅、盧恩、水晶手鍊、姓名學、流月與派系仲裁）的重複實作。
+- **新增共用黃道與古典守護星核心（`src/lib/utils/astroCore.ts`）**：統一匯出 `ZODIAC_SIGNS`、`norm360`、`CLASSICAL_RULER_ZH` 與 `CLASSICAL_RULER_KEY`，消除 `astroDeepAnalysisEngine`、`qizhengAndAcgEngine`、`vedicYogaAndCompatEngine` 與 `fengShuiAndCyclesEngine` 的重複宣告。
+- **擴大 `ganZhiCore.ts` 單一來源覆蓋率**：將 `monthlyTransitEngine`、`qimenLiveEngine` 與 `ziweiHoroscopeEngine` 的本地 `STEMS`／`BRANCHES` 陣列改由 `ganZhiCore.ts` 統一匯入。
+
 ## [v11.5] — 2026-12-16 — 核心演算法精準度稽核與數學模型優化
 
 - **真太陽時港澳歷史夏令時補齊（`trueSolarTime.ts`）**：實作先前僅於註解記錄的香港／澳門歷史夏令時區間（1946–1976 年、1979 年夏令時自動回撥 60 分鐘），修補港澳夏季出生命盤之時辰與上升度數偏差。

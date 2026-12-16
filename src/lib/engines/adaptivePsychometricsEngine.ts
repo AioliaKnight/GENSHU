@@ -1,4 +1,5 @@
 import type { AxisVector, BehaviorAxisId, TenSystemPriorProfile } from "./computationalMetaphysicsEngine";
+import { clamp } from "../utils/mathCore";
 
 export const CAT_ITEM_BANK_VERSION = "v2.0.0-irt-cat-30";
 
@@ -117,9 +118,6 @@ export const ECR_R_MINI_ITEMS: readonly AttachmentItem[] = [
   { id: "ATT6", dimension: "avoidance", keyed: "minus", prompt: "我很自在與信任的伴侶或核心夥伴坦承自己的真實弱點與需求。" },
 ];
 
-function clamp(v: number, lo: number, hi: number): number {
-  return Math.max(lo, Math.min(hi, v));
-}
 
 function scoreToTheta(score: number): number {
   return clamp((score - 50) / 18, -2.2, 2.2);

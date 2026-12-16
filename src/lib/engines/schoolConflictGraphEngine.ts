@@ -13,6 +13,7 @@ import {
 } from "../data/schoolConflictArbitrationDB";
 import { auditQiongtongAndDitiansui } from "../data/baziQiongtongDitiansuiDB";
 import { findZiWeiPalace } from "../data/ziweiSynthesisDB";
+import { clamp } from "../utils/mathCore";
 
 /**
  * GENSHU · 玄樞 — 跨派系衝突圖譜偵測與仲裁演算法引擎（v11.1 優化版）
@@ -51,9 +52,6 @@ export interface SchoolConflictReport {
   conflicts: DetectedSchoolConflict[];
 }
 
-function clamp(n: number, min = 0, max = 100): number {
-  return Math.max(min, Math.min(max, Math.round(n)));
-}
 
 function toSeverityLabel(sev: number): DetectedSchoolConflict["severityLabel"] {
   if (sev >= 74) return "高強度張力";

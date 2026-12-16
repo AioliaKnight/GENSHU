@@ -15,6 +15,7 @@ import {
   computeDempsterShaferFusion,
   computeElementFlowAndYongShen,
 } from "@/lib/engines/neuroSymbolicLabEngine";
+import { clamp } from "../utils/mathCore";
 
 export interface ProvenanceTag {
   code: string;
@@ -41,9 +42,6 @@ export interface ActiveInferenceCompassResult {
   provenanceTags: ProvenanceTag[];
 }
 
-function clamp(v: number, min: number, max: number): number {
-  return Math.max(min, Math.min(max, v));
-}
 
 /**
  * Compute Active Inference (Epistemic vs. Pragmatic) balance and DoWhy-style

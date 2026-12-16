@@ -31,6 +31,7 @@ import type {
   TarotSpreadId,
   TarotSpreadResult,
 } from "../types";
+import { fnv1a32 } from "../utils/mathCore";
 
 /**
  * 嚴格遵守黃金黎明古典規範：
@@ -229,14 +230,6 @@ function detectTimeFactor(hour = new Date().getHours()): TimeFactorKey {
  * Uses globalThis.crypto.getRandomValues for CSPRNG entropy + deterministic FNV-1a / Mulberry32
  * so every draw is cryptographically unbiased AND 100% reproducible given `seed` + `timeFactor`.
  */
-function fnv1a32(str: string): number {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 0x01000193);
-  }
-  return h >>> 0;
-}
 
 function generateSecureSeed(question: string): string {
   const bytes = new Uint8Array(12);

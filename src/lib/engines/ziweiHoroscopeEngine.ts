@@ -4,6 +4,7 @@ import {
   ZIWEI_FLOW_STAR_MONTH_HINT,
   ZIWEI_MONTHLY_PALACE_PLAYBOOK,
 } from "../data/palaceAndTransitNarrativeDB";
+import { BRANCHES, STEMS } from "../utils/ganZhiCore";
 
 /**
  * ZiWei DouShu 12-Month Horoscope Timeline (流月運限), Small Limit (小限),
@@ -58,8 +59,6 @@ export interface ZiWeiMonthlyHoroscopeResult {
   schoolComparison: ZiWeiSchoolComparison;
 }
 
-const STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"] as const;
-const BRANCHES = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"] as const;
 const MONTH_LABELS = [
   "正月", "二月", "三月", "四月", "五月", "六月",
   "七月", "八月", "九月", "十月", "十一月", "十二月",

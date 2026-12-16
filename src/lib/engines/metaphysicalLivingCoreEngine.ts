@@ -31,6 +31,7 @@ import {
   type SignedBalanceAudit,
   type SindySparseRuleItem,
 } from "@/lib/engines/metaphysicalV2Modules";
+import { clamp, round1 } from "../utils/mathCore";
 
 export type {
   CrpsKohCalibrationAudit,
@@ -169,13 +170,7 @@ const CONTROLLED_BY: Record<ElementName, ElementName> = {
   水: "土",
 };
 
-function clamp(v: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, v));
-}
 
-function round1(v: number): number {
-  return Math.round(v * 10) / 10;
-}
 
 function normalizeFiveElements(map: Record<ElementName, number>): Record<ElementName, number> {
   const sum = ELEMENTS.reduce((acc, el) => acc + Math.max(2, map[el]), 0) || 100;

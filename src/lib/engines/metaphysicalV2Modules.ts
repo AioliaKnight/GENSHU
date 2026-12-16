@@ -11,6 +11,7 @@
  */
 
 import type { ElementName, UnifiedAnalysisResponse } from "@/lib/types";
+import { clamp, round2 } from "../utils/mathCore";
 
 export interface KuramotoPhaseTriggerResult {
   orderParameterR: number; // 0..1 global phase coherence
@@ -64,17 +65,11 @@ export interface CrpsKohCalibrationAudit {
   humilityNote: string;
 }
 
-function clamp(v: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, v));
-}
 
 function sigmoid(x: number): number {
   return 1 / (1 + Math.exp(-clamp(x, -12, 12)));
 }
 
-function round2(v: number): number {
-  return Math.round(v * 100) / 100;
-}
 
 function erfApprox(x: number): number {
   const sign = x >= 0 ? 1 : -1;

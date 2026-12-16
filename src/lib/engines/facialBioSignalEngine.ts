@@ -13,20 +13,12 @@
  */
 
 import type { BayesianLivingChartResult } from "@/lib/engines/computationalMetaphysicsEngine";
+import { clamp, round1, round2 } from "../utils/mathCore";
 
 export const FACIAL_BIOSIGNAL_ENGINE_VERSION = "NS-CM-v10.0-facs-ear-pos-rppg";
 
-function clamp(val: number, min: number, max: number): number {
-  return Math.max(min, Math.min(max, val));
-}
 
-function round1(val: number): number {
-  return Math.round(val * 10) / 10;
-}
 
-function round2(val: number): number {
-  return Math.round(val * 100) / 100;
-}
 
 /* ============================================================================
  * 1. STATIC CRANIOFACIAL SOCIAL-PERCEPTION LENS (3-Zone & fWHR)
