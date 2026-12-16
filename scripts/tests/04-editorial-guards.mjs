@@ -363,26 +363,32 @@ export async function run(ctx) {
       assert.ok(fs.existsSync(path.join(process.cwd(), rel)), `Missing CIS v6.2 brand asset: ${rel}`);
     }
 
-    // Verify OG images use the authentic Enso-Taiji SVG path & single-source Song kiln palette
+    // Verify OG images use the F6 pure-flat sculptural Enso-Taiji SVG path & single-source Song kiln palette
     const rootOg = fs.readFileSync(path.join(process.cwd(), "src/app/opengraph-image.tsx"), "utf8");
     const modOg = fs.readFileSync(path.join(process.cwd(), "src/app/[module]/opengraph-image.tsx"), "utf8");
-    assert.ok(rootOg.includes("M 35.69 14.90"), "Root OG image must render official Enso-Taiji Pivot Mark SVG");
     assert.ok(
-      modOg.includes("M 35.69 14.90") &&
+      rootOg.includes("M36.37 15.92") && rootOg.includes("M 23.07 10.54"),
+      "Root OG image must render official F6 sculptural Enso-Taiji Pivot Mark SVG"
+    );
+    assert.ok(
+      modOg.includes("M36.37 15.92") &&
+        modOg.includes("M 23.07 10.54") &&
         modOg.includes("generateStaticParams") &&
         modOg.includes("SUB_BRAND_KILN_PALETTE") &&
         modOg.includes("GENSHU_PALETTE.yang.gold"),
-      "Module OG image must statically prerender Enso-Taiji cards using single-source Song kiln palette"
+      "Module OG image must statically prerender F6 Enso-Taiji cards using single-source Song kiln palette"
     );
 
-    // Verify BrandEmblem Same-Kiln Distinct-Glaze matrix & WCAG AA calibrated lockup SVG
+    // Verify BrandEmblem F6 sculptural paths, Same-Kiln Distinct-Glaze matrix & WCAG AA calibrated lockup SVG
     const emblemSrc = fs.readFileSync(path.join(process.cwd(), "src/components/common/BrandEmblem.tsx"), "utf8");
     assert.ok(
-      emblemSrc.includes("SUB_BRAND_KILN_PALETTE") &&
+      emblemSrc.includes("GENSHU_ENSO_PATH") &&
+        emblemSrc.includes("GENSHU_TAIJI_PATH") &&
+        emblemSrc.includes("SUB_BRAND_KILN_PALETTE") &&
         emblemSrc.includes('kiln === "tarot"') &&
         emblemSrc.includes('kiln === "bazi"') &&
         emblemSrc.includes('kiln === "ziwei"'),
-      "BrandEmblem must support Same-Kiln Distinct-Glaze sub-brand emblems (tarot/bazi/ziwei)"
+      "BrandEmblem must export F6 sculptural paths and support Same-Kiln Distinct-Glaze sub-brand emblems (tarot/bazi/ziwei)"
     );
     const lockupYangSvg = fs.readFileSync(path.join(process.cwd(), "public/brand/genshu-lockup-yang.svg"), "utf8");
     assert.ok(

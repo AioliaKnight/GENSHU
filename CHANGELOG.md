@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.45] - 2026-12-17
+### Improved (Master Brand Mark F6 Pure-Flat Sculptural Refinement)
+- **母品牌主標純平面精雕升級（`BrandEmblem.tsx`, `genshu-mark-yang.svg`, `genshu-mark-yin.svg`, `genshu-lockup-yang.svg`, `genshu-lockup-yin.svg`, `favicon.svg`, `opengraph-image.tsx`, `[module]/opengraph-image.tsx`, `offline.html`, `pitch/index.html`）**：保留 100% 原版「右上開口圓相 × 太極樞軸」品牌辨識基因與 `kiln` 四窯子品牌矩陣，落實五項光學與工藝細修：
+  - **純平面滿版無外框（F6 汝窯提純）**：移除外圍 `2px` 按鈕描邊，陽版底色提純為 `#3a6d66` 配宣白 `#f8f5ee` 與印泥朱砂 `#dc6046`，陰版收斂為 `#161817` 配青玉 `#8ec2b8` 與 `#dc6850`，100% 扁平無漸層。
+  - **微刃雕塑筆鋒圓相（`GENSHU_ENSO_PATH`）**：將等寬圓頭線條改寫為實心漸變筆鋒路徑（`3.70 → 0.44` 微刃斜切收尖），消除 UI 載入轉圈感並確保 `16px–20px` 清晰度。
+  - **負空間太極與 `18°` 氣口對齊（`GENSHU_TAIJI_PATH`）**：移除內太極 `1.15` 細圓描邊改以負空間完形，預旋轉 `18°` 使朱砂主眼（`r=2.22`）迎向右上開口並收斂下眼（`r=1.70`），全站 10 處標誌與 Satori OG 圖片零失真同步（並保留陽版橫式鎖定標誌 `#82602d` WCAG AA 對比）。
+- **品牌規範同步（`BRAND_CIS.md`）**：更新旗艦主標 F6 純平面青瓷色號、印泥朱砂樞點與負空間雕塑規格。
+
 ## [v11.44] - 2026-12-17
 ### Improved (Minimalist Animated `/login` Sign-In Screen)
 - **極簡重塑 APP 登入頁（`src/components/auth/LoginScreenClient.tsx`）**：
