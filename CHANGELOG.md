@@ -2,6 +2,15 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.90] — 2026-12-16 — 全站 19 頁一鍵分享連結、全域觸覺按鈕升級與 5 處手機巢狀捲動陷阱清零
+- **全站 19 頁新增「一鍵分享／複製此卷連結」（`ArchivalBreadcrumb.tsx`）**：
+  - 於全站共用的極簡捲首麵包屑右側新增分享／複製連結快捷鈕：手機端自動呼喚原生系統分享面板（`navigator.share`），桌機端一鍵複製當前專館網址並顯示 1.8 秒勾選回饋與 Toast 提示；同步放大手機端上／下一卷切換鈕至 `32×32px` 並加入觸覺回饋。
+- **全域主次按鈕觸覺與觸控隔離升級（`src/app/globals.css`）**：
+  - 將 Emil Kowalski 140ms 觸覺按壓（`scale(0.975)` + `--ease-out-ui`）與 `@media (hover: hover) and (pointer: fine)` 懸停隔離直接內建於 `.btn-imperial` 與 `.btn-secondary`，全站 70+ 主次按鈕即時受益且手機端零黏滯 Hover，同時完整尊重 `prefers-reduced-motion: reduce`。
+- **清零全站 5 處手機端巢狀捲動陷阱**：
+  - 將 `BaziShenShaExplorer.tsx`、`HeluoLishuStudioTab.tsx`、`KabbalahTreeVisualizer.tsx`、`GlossaryVaultTab.tsx`、`IchingHexagramDossier.tsx` 的固定高度捲動框改為僅於桌機（`lg:`）生效，手機端自然隨頁面流暢閱讀；並於 `AiChartExportCard.tsx` 補齊 `overscroll-contain` 防止捲動穿透。
+- **CI 守衛更新**：Test #70 新增第 14 項「全站 19 頁分享與手機零巢狀捲動守衛」。
+
 ## [v9.89] — 2026-12-16 — 落地 Google Antigravity `.agent/` 全端技能目錄、自動載入規則與 4 條可執行工作流
 - **內化 `sickn33/antigravity-awesome-skills` 架構至專案根目錄（`.agent/`）**：
   - **`.agent/CATALOG.md`**：建立 Antigravity / Gemini CLI / Claude Code / Cursor 通用自動發現目錄，完整索引 8 套專案原生 `skills/*/SKILL.md` 並依職能封裝為 4 組 **Role-Based Skill Bundles**（演算法工程師、CIS／行動端設計師、Monorepo／變現架構師、發版／資安稽核員）。

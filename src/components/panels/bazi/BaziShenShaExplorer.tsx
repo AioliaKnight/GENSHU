@@ -514,7 +514,7 @@ export function BaziShenShaExplorer({
               })}
             </div>
           ) : displayedItems.length > 0 ? (
-            <div className="flex flex-wrap gap-1.5 max-h-[380px] overflow-y-auto pr-1">
+            <div className="flex flex-wrap gap-1.5 lg:max-h-[380px] lg:overflow-y-auto lg:pr-1">
               {displayedItems.map((item) => {
                 const isSel = activeItem?.name === item.name;
                 return (

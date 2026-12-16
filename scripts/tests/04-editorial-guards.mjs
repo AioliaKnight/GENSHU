@@ -746,5 +746,10 @@ export async function run(ctx) {
     for (const wf of ["ship-feature.md", "algorithm-tdd.md", "extract-vertical-app.md", "security-and-cis-audit.md"]) {
       assert.ok(fs.existsSync(path.join(ROOT, ".agent", "workflows", wf)), `.agent/workflows/${wf} must exist`);
     }
+    // 14. All-19-Page Share Action & Zero Mobile Nested Scroll Traps Guard (v9.90)
+    const abSrc = fs.readFileSync(path.join(SRC, "components", "layout", "ArchivalBreadcrumb.tsx"), "utf8");
+    assert.ok(abSrc.includes("handleSharePage") && abSrc.includes("Share2"), "ArchivalBreadcrumb must provide 1-click share/copy link across all 19 pages");
+    const shenshaSrc = fs.readFileSync(path.join(SRC, "components", "panels", "bazi", "BaziShenShaExplorer.tsx"), "utf8");
+    assert.ok(shenshaSrc.includes("lg:max-h-[380px]"), "BaziShenShaExplorer must not trap mobile users in nested scroll");
   });
 }

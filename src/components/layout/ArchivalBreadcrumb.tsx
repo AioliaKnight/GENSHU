@@ -2,11 +2,14 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import {
+  Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   Home,
+  Share2,
 } from "lucide-react";
+import { toast } from "sonner";
 import {
   DESKTOP_TABS,
   findNavGroupByTab,
@@ -56,6 +59,7 @@ export function ArchivalBreadcrumb({
   onOpenGlossary,
 }: ArchivalBreadcrumbProps) {
   const [openMenu, setOpenMenu] = useState<"layer" | "sibling" | null>(null);
+  const [copiedLink, setCopiedLink] = useState(false);
   const containerRef = useRef<HTMLElement | null>(null);
 
   const activeGroup = findNavGroupByTab(activeTab);
@@ -94,6 +98,28 @@ export function ArchivalBreadcrumb({
     onNavigate(tab);
   };
 
+  const handleSharePage = async () => {
+    if (typeof window === "undefined") return;
+    const shareUrl = window.location.href;
+    const shareTitle = `GENSHU · 玄樞｜${activeTabMeta.label}`;
+    try {
+      if (typeof navigator !== "undefined" && typeof navigator.share === "function" && window.innerWidth < 768) {
+        await navigator.share({ title: shareTitle, url: shareUrl });
+        return;
+      }
+    } catch (err) {
+      if (err instanceof Error && err.name === "AbortError") return;
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedLink(true);
+      toast.success(`已複製「${activeTabMeta.label}」連結`);
+      window.setTimeout(() => setCopiedLink(false), 1800);
+    } catch {
+      toast.error("無法複製連結，請直接複製瀏覽器網址列");
+    }
+  };
+
   return (
     <nav
       ref={containerRef}
@@ -111,7 +137,7 @@ export function ArchivalBreadcrumb({
                 ? "tone-brand font-semibold"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)]"
             }`}
-            title="返回原廠總論首頁"
+            title="返回天賦總覽首頁"
           >
             <Home className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden sm:inline">總覽</span>
@@ -270,6 +296,21 @@ export function ArchivalBreadcrumb({
           />
         )}
 
+        <button
+          type="button"
+          onClick={handleSharePage}
+          aria-label={`分享或複製「${activeTabMeta.label}」連結`}
+          title={`分享或複製「${activeTabMeta.label}」連結`}
+          className="h-8 px-2 rounded-md border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-card-elevated)] inline-flex items-center gap-1 text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer touch-manipulation btn-tactile"
+        >
+          {copiedLink ? (
+            <Check className="w-3.5 h-3.5 tone-brand shrink-0" />
+          ) : (
+            <Share2 className="w-3.5 h-3.5 shrink-0" />
+          )}
+          <span className="hidden sm:inline">{copiedLink ? "已複製" : "分享"}</span>
+        </button>
+
         <div className="inline-flex md:hidden items-center gap-0.5">
           <button
             type="button"
@@ -277,9 +318,9 @@ export function ArchivalBreadcrumb({
             onClick={() => prevTab && handleSelectTab(prevTab.key)}
             aria-label={prevTab ? `上一卷：${prevTab.label}` : "已是第一卷"}
             title={prevTab ? `上一卷：${prevTab.label}` : "已是第一卷"}
-            className="w-7 h-7 rounded-md hover:bg-[var(--bg-card-elevated)] flex items-center justify-center text-[var(--text-secondary)] disabled:opacity-30 cursor-pointer touch-manipulation"
+            className="w-8 h-8 rounded-md hover:bg-[var(--bg-card-elevated)] flex items-center justify-center text-[var(--text-secondary)] disabled:opacity-30 cursor-pointer touch-manipulation btn-tactile"
           >
-            <ChevronLeft className="w-3.5 h-3.5" />
+            <ChevronLeft className="w-4 h-4" />
           </button>
           <button
             type="button"
@@ -287,9 +328,9 @@ export function ArchivalBreadcrumb({
             onClick={() => nextTab && handleSelectTab(nextTab.key)}
             aria-label={nextTab ? `下一卷：${nextTab.label}` : "已是最後一卷"}
             title={nextTab ? `下一卷：${nextTab.label}` : "已是最後一卷"}
-            className="w-7 h-7 rounded-md hover:bg-[var(--bg-card-elevated)] flex items-center justify-center text-[var(--text-secondary)] disabled:opacity-30 cursor-pointer touch-manipulation"
+            className="w-8 h-8 rounded-md hover:bg-[var(--bg-card-elevated)] flex items-center justify-center text-[var(--text-secondary)] disabled:opacity-30 cursor-pointer touch-manipulation btn-tactile"
           >
-            <ChevronRight className="w-3.5 h-3.5" />
+            <ChevronRight className="w-4 h-4" />
           </button>
         </div>
       </div>

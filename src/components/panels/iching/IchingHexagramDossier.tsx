@@ -625,7 +625,7 @@ export function IchingHexagramDossier({
                     </span>
                     <span className="text-[10.5px] text-[var(--text-muted)]">點擊還原至變爻斷卦</span>
                   </div>
-                  <div className="space-y-1.5 max-h-[200px] overflow-y-auto pr-1">
+                  <div className="space-y-1.5 lg:max-h-[200px] lg:overflow-y-auto lg:pr-1">
                     {savedRecords.map((rec) => {
                       const bHex = getHexagramByKingWen(rec.baseKingWen);
                       const tHex = getHexagramByKingWen(rec.transformedKingWen);

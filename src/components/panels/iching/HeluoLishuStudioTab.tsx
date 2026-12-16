@@ -619,7 +619,7 @@ export function HeluoLishuStudioTab({
           </button>
 
           {showCanonRules && (
-            <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)] max-h-[340px] overflow-y-auto pr-1">
+            <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)] lg:max-h-[340px] lg:overflow-y-auto lg:pr-1">
               {HELUO_CANON_RULES.map((rule) => (
                 <div
                   key={rule.id}

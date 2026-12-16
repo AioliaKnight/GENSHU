@@ -1208,7 +1208,7 @@ export function KabbalahTreeVisualizer({ cards }: KabbalahTreeVisualizerProps) {
                 })}
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-1.5 max-h-[268px] overflow-y-auto pr-1">
+              <div className="grid grid-cols-2 gap-1.5 lg:max-h-[268px] lg:overflow-y-auto lg:pr-1">
                 {KABBALAH_22_PATHS.map((p) => {
                   const isActive = report.activePaths.includes(p.pathNumber);
                   return (

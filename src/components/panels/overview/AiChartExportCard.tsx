@@ -84,7 +84,7 @@ export function AiChartExportCard({
         </div>
       </div>
 
-      <pre className="select-text rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] text-[11.5px] font-mono text-[var(--text-secondary)] max-h-[180px] overflow-y-auto whitespace-pre-wrap leading-relaxed">
+      <pre className="select-text rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] text-[11.5px] font-mono text-[var(--text-secondary)] max-h-[180px] overflow-y-auto overscroll-contain whitespace-pre-wrap leading-relaxed">
         {bundle.markdownPrompt}
       </pre>
 

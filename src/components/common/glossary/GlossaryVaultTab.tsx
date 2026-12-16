@@ -323,7 +323,7 @@ export function GlossaryVaultTab({
             目前尚無符合條件的占卜紀錄；每次進行塔羅、盧恩或六爻起卦後皆會自動歸檔於此（最多保留各 24 筆）。
           </div>
         ) : (
-          <div className="space-y-2 max-h-[260px] overflow-y-auto pr-1">
+          <div className="space-y-2 lg:max-h-[260px] lg:overflow-y-auto lg:pr-1">
             {divinationLogs.map((item) => {
               const pill =
                 item.kind === "tarot"

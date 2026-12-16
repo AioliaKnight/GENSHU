@@ -632,16 +632,18 @@ td {
   color: var(--btn-primary-text);
   border: 1px solid var(--btn-primary-bg);
   box-shadow: none;
-  transition: opacity 0.18s ease, background-color 0.18s ease, transform 0.15s ease;
+  transition: opacity 150ms var(--ease-out-ui), background-color 150ms var(--ease-out-ui), transform 140ms var(--ease-out-ui);
 }
 .btn-imperial:not(.absolute) {
   position: relative;
 }
-.btn-imperial:hover {
-  opacity: 0.88;
+@media (hover: hover) and (pointer: fine) {
+  .btn-imperial:hover:not(:disabled) {
+    opacity: 0.88;
+  }
 }
-.btn-imperial:active {
-  transform: scale(0.985);
+.btn-imperial:active:not(:disabled) {
+  transform: scale(0.975);
 }
 
 /* Ambient Orbs disabled under Flat Wabi-Sabi CIS (Zero Blurry Color Blobs) */
@@ -895,11 +897,16 @@ a.tag-slip:hover {
   color: var(--text-main);
   border: 1px solid var(--border-strong);
   box-shadow: none;
-  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+  transition: border-color 150ms var(--ease-out-ui), background-color 150ms var(--ease-out-ui), color 150ms var(--ease-out-ui), transform 140ms var(--ease-out-ui);
 }
-.btn-secondary:hover {
-  background-color: var(--bg-card-elevated);
-  border-color: var(--accent-gold);
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--bg-card-elevated);
+    border-color: var(--accent-gold);
+  }
+}
+.btn-secondary:active:not(:disabled) {
+  transform: scale(0.975);
 }
 
 /* Editorial Underline Tab Bar (Sub-Panel Unified Navigation) */
@@ -2374,7 +2381,9 @@ div[id] {
   .animate-modal-spring {
     animation: modal-fade-only 140ms ease both;
   }
-  .btn-tactile:active:not(:disabled) {
+  .btn-tactile:active:not(:disabled),
+  .btn-imperial:active:not(:disabled),
+  .btn-secondary:active:not(:disabled) {
     transform: none;
   }
 }
