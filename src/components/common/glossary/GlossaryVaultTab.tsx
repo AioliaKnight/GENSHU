@@ -52,9 +52,30 @@ export function GlossaryVaultTab({
   const [logSearch, setLogSearch] = useState("");
   const [importMode, setImportMode] = useState<"merge" | "overwrite">("merge");
   const [vaultFeedback, setVaultFeedback] = useState<string | null>(null);
+  const [kbDomainFilter, setKbDomainFilter] = useState<string>("全部");
+  const [kbTableSearch, setKbTableSearch] = useState<string>("");
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const kbStats = metaData?.stats ?? null;
+  const kbDomains = React.useMemo(() => {
+    if (!kbStats) return ["全部"];
+    const set = new Set<string>();
+    for (const tb of kbStats.tables) set.add(tb.domain);
+    return ["全部", ...Array.from(set)];
+  }, [kbStats]);
+  const filteredKbTables = React.useMemo(() => {
+    if (!kbStats) return [];
+    const kq = kbTableSearch.trim().toLowerCase();
+    return kbStats.tables.filter((tb) => {
+      const okDomain = kbDomainFilter === "全部" || tb.domain === kbDomainFilter;
+      const okSearch =
+        !kq ||
+        tb.label.toLowerCase().includes(kq) ||
+        tb.domain.toLowerCase().includes(kq) ||
+        tb.key.toLowerCase().includes(kq);
+      return okDomain && okSearch;
+    });
+  }, [kbStats, kbDomainFilter, kbTableSearch]);
 
   const refreshVaultPanel = useCallback(
     async (kind: DivinationKind | "all" = logKindFilter, search = logSearch) => {
@@ -396,14 +417,49 @@ export function GlossaryVaultTab({
           </span>
         </div>
         {kbStats ? (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            {kbStats.tables.map((tb) => (
-              <div key={tb.key} className="surface-card rounded-xl p-2.5 space-y-0.5">
-                <div className="text-[10px] text-[var(--text-muted)]">{tb.domain}</div>
-                <div className="font-bold truncate" title={tb.label}>{tb.label}</div>
-                <div className="font-mono text-xs font-bold tone-cinnabar">{tb.count} 筆</div>
+          <div className="space-y-2.5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="flex flex-wrap gap-1">
+                {kbDomains.map((dom) => (
+                  <button
+                    key={dom}
+                    type="button"
+                    onClick={() => setKbDomainFilter(dom)}
+                    className={`px-2 py-0.5 rounded-full text-[10.5px] font-semibold cursor-pointer transition-colors ${
+                      kbDomainFilter === dom
+                        ? "pill-cinnabar font-bold"
+                        : "surface-card text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    {dom}
+                  </button>
+                ))}
               </div>
-            ))}
+              <div className="relative sm:w-48 shrink-0">
+                <Search className="w-3 h-3 text-[var(--text-muted)] absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={kbTableSearch}
+                  onChange={(e) => setKbTableSearch(e.target.value)}
+                  placeholder="篩選典籍資料庫..."
+                  className="w-full pl-7 pr-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)] text-[11px] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
+                />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {filteredKbTables.map((tb) => (
+                <div key={tb.key} className="surface-card rounded-xl p-2.5 space-y-0.5 border border-[var(--border-subtle)]">
+                  <div className="text-[10px] text-[var(--text-muted)] truncate">{tb.domain}</div>
+                  <div className="font-bold truncate" title={tb.label}>{tb.label}</div>
+                  <div className="font-mono text-xs font-bold tone-cinnabar tabular-nums">{tb.count} 筆</div>
+                </div>
+              ))}
+            </div>
+            {filteredKbTables.length === 0 && (
+              <div className="text-center text-[11px] text-[var(--text-muted)] py-3">
+                查無符合「{kbTableSearch}」的典籍資料表。
+              </div>
+            )}
           </div>
         ) : (
           <div className="text-[11px] text-[var(--text-muted)] py-3 flex items-center gap-1.5">

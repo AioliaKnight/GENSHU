@@ -1,23 +1,42 @@
 "use client";
 
-import React from "react";
+import React, { useMemo, useState } from "react";
 import type { KbCanonBookKey, KbCanonBookPayloads } from "@/lib/kbApiTypes";
 
-const CANON_BOOK_TABS: readonly [KbCanonBookKey, string][] = [
-  ["qiongtong", "《窮通寶鑑》120調候"],
-  ["sanming", "《三命通會》120論日時"],
-  ["ditiansui", "《滴天髓》10干"],
-  ["ziwei36", "《紫微全書》36古賦"],
-  ["qimen81", "《奇門統宗》81格"],
-  ["daliuren", "《大六壬指南》21條"],
-  ["zengshan", "《增刪卜易》16法"],
-  ["decans_stars", "占星36旬度＆15恆星"],
-  ["shensha56", "《三命通會》56大神煞"],
-  ["ziwei_sihua48", "北派飛星四化48象"],
-  ["kabbalah32", "卡巴拉生命之樹32路徑"],
-  ["xuankong_p9", "九運玄空飛星24山"],
-  ["vedic9", "吠陀9星120年大運"],
-  ["genekeys", "基因天命64閘門"],
+type CanonLineage = "全部" | "八字命學" | "紫微斗數" | "術數易占" | "風水堪輿" | "西洋・吠陀・卡巴拉";
+
+interface CanonBookMeta {
+  key: KbCanonBookKey;
+  label: string;
+  lineage: Exclude<CanonLineage, "全部">;
+  era: string;
+  countLabel: string;
+}
+
+const CANON_BOOKS_META: readonly CanonBookMeta[] = [
+  { key: "qiongtong", label: "《窮通寶鑑》120調候", lineage: "八字命學", era: "明清・余春台編訂", countLabel: "120 條調候" },
+  { key: "sanming", label: "《三命通會》120論日時", lineage: "八字命學", era: "明・萬民英", countLabel: "120 條論日時" },
+  { key: "ditiansui", label: "《滴天髓》10干", lineage: "八字命學", era: "明清・任鐵樵闡微", countLabel: "10 天干總論" },
+  { key: "shensha56", label: "《三命通會》56大神煞", lineage: "八字命學", era: "明・萬民英", countLabel: "56 尊神煞" },
+  { key: "ziwei36", label: "《紫微全書》36古賦", lineage: "紫微斗數", era: "明・羅洪先輯", countLabel: "36 條古賦" },
+  { key: "ziwei_sihua48", label: "北派飛星四化48象", lineage: "紫微斗數", era: "北派飛星・欽天四化", countLabel: "48 象飛化" },
+  { key: "qimen81", label: "《奇門統宗》81格", lineage: "術數易占", era: "明清・時家轉盤", countLabel: "81 組剋應格" },
+  { key: "daliuren", label: "《大六壬指南》21條", lineage: "術數易占", era: "清・陳公獻", countLabel: "12 天將＋9 宗門" },
+  { key: "zengshan", label: "《增刪卜易》16法", lineage: "術數易占", era: "清・野鶴老人", countLabel: "16 條京房六爻" },
+  { key: "xuankong_p9", label: "九運玄空飛星24山", lineage: "風水堪輿", era: "清・沈竹礽《沈氏玄空學》", countLabel: "24 山向＋45 雙星" },
+  { key: "decans_stars", label: "占星36旬度＆15恆星", lineage: "西洋・吠陀・卡巴拉", era: "希臘古典・赫密士傳統", countLabel: "36 旬度＋15 恆星" },
+  { key: "kabbalah32", label: "卡巴拉生命之樹32路徑", lineage: "西洋・吠陀・卡巴拉", era: "《Sefer Yetzirah》《Liber 777》", countLabel: "10 質點＋22 路徑" },
+  { key: "vedic9", label: "吠陀9星120年大運", lineage: "西洋・吠陀・卡巴拉", era: "《Brihat Parashara Hora Shastra》", countLabel: "9 曜大運體系" },
+  { key: "genekeys", label: "基因天命64閘門", lineage: "西洋・吠陀・卡巴拉", era: "現代易經頻譜學", countLabel: "64 陰影／天賦／悉地" },
+];
+
+const CANON_LINEAGES: readonly CanonLineage[] = [
+  "全部",
+  "八字命學",
+  "紫微斗數",
+  "術數易占",
+  "風水堪輿",
+  "西洋・吠陀・卡巴拉",
 ];
 
 export function GlossaryCanonsTab({
@@ -35,25 +54,93 @@ export function GlossaryCanonsTab({
   sectionLoading: boolean;
   sectionError: string | null;
 }) {
+  const [lineage, setLineage] = useState<CanonLineage>("全部");
   const q = query.trim().toLowerCase();
+
+  const visibleBooks = useMemo(
+    () =>
+      lineage === "全部"
+        ? CANON_BOOKS_META
+        : CANON_BOOKS_META.filter((b) => b.lineage === lineage),
+    [lineage]
+  );
+
+  const activeBookMeta = useMemo(
+    () => CANON_BOOKS_META.find((b) => b.key === canonBook) ?? CANON_BOOKS_META[0],
+    [canonBook]
+  );
+
+  const handleSelectLineage = (next: CanonLineage) => {
+    setLineage(next);
+    if (next !== "全部") {
+      const inLineage = CANON_BOOKS_META.filter((b) => b.lineage === next);
+      if (inLineage.length > 0 && !inLineage.some((b) => b.key === canonBook)) {
+        onSelectCanonBook(inLineage[0].key);
+      }
+    }
+  };
 
   return (
     <div className="space-y-3.5 text-xs">
+      {/* Lineage Filter Bar */}
+      <div className="flex flex-wrap items-center gap-1.5">
+        {CANON_LINEAGES.map((ln) => {
+          const cnt =
+            ln === "全部"
+              ? CANON_BOOKS_META.length
+              : CANON_BOOKS_META.filter((b) => b.lineage === ln).length;
+          return (
+            <button
+              key={ln}
+              type="button"
+              onClick={() => handleSelectLineage(ln)}
+              className={`px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-colors ${
+                lineage === ln
+                  ? "pill-cinnabar font-bold"
+                  : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+              }`}
+            >
+              {ln} ({cnt})
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Canon Books Selector Grid */}
       <div className="flex flex-wrap gap-1.5">
-        {CANON_BOOK_TABS.map(([bk, lbl]) => (
+        {visibleBooks.map((book) => (
           <button
-            key={bk}
+            key={book.key}
             type="button"
-            onClick={() => onSelectCanonBook(bk)}
+            onClick={() => onSelectCanonBook(book.key)}
             className={`px-2.5 py-1.5 rounded-xl font-bold cursor-pointer transition-all border ${
-              canonBook === bk
+              canonBook === book.key
                 ? "pill-gold border-[var(--accent-gold)] "
                 : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
-            {lbl}
+            {book.label}
           </button>
         ))}
+      </div>
+
+      {/* Active Book Archival Header */}
+      <div className="surface-elevated rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+            {activeBookMeta.label}
+          </span>
+          <span className="text-[10.5px] px-2 py-0.5 rounded-full pill-indigo font-semibold">
+            {activeBookMeta.lineage}
+          </span>
+          <span className="text-[11px] text-[var(--text-muted)]">
+            {activeBookMeta.era}
+          </span>
+        </div>
+        <span className="text-[10.5px] font-mono tabular-nums tone-gold font-bold">
+          收錄 {activeBookMeta.countLabel}
+          {q ? ` · 篩選「${query.trim()}」` : ""}
+        </span>
       </div>
 
       {!sectionLoading && !sectionError && (() => {

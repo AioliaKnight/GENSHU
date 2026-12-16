@@ -151,6 +151,15 @@ const CURATED_REPOS = [
   { repo: "amannn/next-intl", domain: "Next.js App Router 型別安全多語系字典（en / zh-TW / ja）國際化基礎架構", camp: "跨體系演算法", books: ["Next-Intl Typed i18n", "App Router Localization"] },
   { repo: "coreyhaines31/marketingskills", domain: "倫理付費牆轉換（Value-Before-Ask）・年繳優先定價與零暗黑模式訂閱 CRO 規範", camp: "跨體系演算法", books: ["Paywall Upgrade CRO", "Mobile Subscription Paywalls"] },
   { repo: "sickn33/antigravity-awesome-skills", domain: "Antigravity / Gemini CLI / Claude Code 全端代理技能百科與自動化工作流目錄", camp: "跨體系演算法", books: ["Antigravity Awesome Skills", "Agentic Workflows"] },
+  // v9.94 Newly Researched Classical Datasets, Multi-Tradition Engines & Ephemeris Benchmarks
+  { repo: "Rosmaryn-Dev/rosmaryn-open-data", domain: "CC BY 4.0 3,298 部公版神秘學／占星／卡巴拉／易經古籍目錄與 10 萬筆人類圖出生統計資料集", camp: "西方占星與身心", books: ["Public Domain Esoteric Library (3,298)", "Human Design 100k Birth Frequencies"] },
+  { repo: "mdnm/kaabalah", domain: "模組化 TypeScript 卡巴拉生命之樹・Gematria・西洋十二分度／歲運／地理占星與塔羅計算引擎", camp: "西方占星與身心", books: ["Tree of Life Correspondences", "Gematria", "Dodecatemoria & Firdaria"] },
+  { repo: "roxyapi/astrology-api-benchmark", domain: "MIT 開放天文占星精度基準（231/231 行星位置對標 NASA JPL DE440 Horizons、USNO 與 HKO）", camp: "跨體系演算法", books: ["NASA JPL DE440 Benchmark", "Classical Ephemeris Verification"] },
+  { repo: "DaviRain-Su/classic_system", domain: "儒釋道與《周易》六十四卦數位人文知識圖譜系統", camp: "東方古法", books: ["周易知識圖譜", "儒釋道典籍關聯"] },
+  { repo: "wangshuo159/classical-chinese-text-research", domain: "中國古籍嚴謹文獻考據與《易經》宋明理學原典校勘代理技能", camp: "東方古法", books: ["古籍校勘學", "易經原典考據"] },
+  { repo: "Linden-TR/ziwei-doushu-skill", domain: "紫微斗數四派（三合・飛星・河洛・欽天四化）跨流派驗證技能", camp: "東方古法", books: ["三合派", "飛星派", "河洛紫微", "欽天四化"] },
+  { repo: "ziweiknows/ziwei-chat", domain: "確定性紫微命盤事實可追溯 RAG 對話代理架構", camp: "東方古法", books: ["確定性命盤事實溯源", "紫微斗數 RAG"] },
+  { repo: "NewosmosLiu/shijing-reader", domain: "《詩經》305 篇離線章句注析與全文檢索語料庫（姓名學詩詞典故對照）", camp: "東方古法", books: ["詩經 305 篇注析"] },
 ];
 
 const DISCOVERY_TOPICS = [

@@ -287,18 +287,42 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
   const glossaryList = useMemo(() => glossaryData?.items ?? [], [glossaryData]);
   const glossaryCount = metaData?.glossaryCount ?? glossaryList.length;
 
+  const queryTerms = useMemo(
+    () => q.split(/\s+/).filter(Boolean),
+    [q]
+  );
+
   const filteredGlossary = useMemo(() => {
     return glossaryList.filter((item) => {
       const matchCat = cat === "全部" || item.category === cat;
-      const matchQ =
-        !q ||
-        item.term.toLowerCase().includes(q) ||
-        (item.sourceBook || "").toLowerCase().includes(q) ||
-        item.short.toLowerCase().includes(q) ||
-        item.detail.toLowerCase().includes(q);
-      return matchCat && matchQ;
+      if (!matchCat) return false;
+      if (queryTerms.length === 0) return true;
+      const haystack = `${item.term} ${item.category} ${item.sourceBook || ""} ${item.short} ${item.detail} ${item.practicalTip}`.toLowerCase();
+      return queryTerms.every((term) => haystack.includes(term));
     });
-  }, [glossaryList, cat, q]);
+  }, [glossaryList, cat, queryTerms]);
+
+  const groupedGlobalHits = useMemo(() => {
+    const counts = new Map<UnifiedTargetTab, number>();
+    for (const h of globalHits) {
+      counts.set(h.targetTab, (counts.get(h.targetTab) ?? 0) + 1);
+    }
+    const labels: Record<UnifiedTargetTab, string> = {
+      glossary: "術語百科",
+      cycles: "風水・星宿・靈數",
+      tarot78: "偉特塔羅",
+      runes24: "古弗薩克盧恩",
+      ziwei: "紫微星格",
+      iching: "64卦與閘門",
+      jiazi: "六十甲子",
+      numhd: "81數理・通道・星盤",
+    };
+    return Array.from(counts.entries()).map(([tab, count]) => ({
+      tab,
+      label: labels[tab] || tab,
+      count,
+    }));
+  }, [globalHits]);
 
   return (
     <AppDialog
@@ -313,9 +337,9 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
       contentClassName="max-h-[90dvh]"
       bodyClassName="flex-1 flex flex-col overflow-hidden !pb-0"
     >
-      {/* Top 10 Unified Library & Vault Tabs */}
+      {/* Top 10 Unified Library & Vault Tabs — Full Visibility Grid on Mobile, Wrap on Desktop */}
       <div className="px-4 sm:px-5 pt-2.5 pb-2 border-b border-[var(--border-subtle)] space-y-2.5 bg-[var(--bg-card)] shrink-0">
-        <div className="flex sm:flex-wrap gap-1.5 overflow-x-auto sm:overflow-visible pb-0.5 no-scrollbar">
+        <div role="tablist" aria-label="十脈典籍庫分類" className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5">
           {(
             [
               ["glossary", glossaryCount > 0 ? `術語百科 (${glossaryCount})` : "術語百科", ScrollText],
@@ -334,14 +358,16 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
               key={k}
               type="button"
               onClick={() => setLibTab(k)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 flex items-center gap-1.5 cursor-pointer transition-all active:scale-95 ${
+              role="tab"
+              aria-selected={libTab === k}
+              className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-[11.5px] sm:text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all touch-manipulation min-w-0 ${
                 libTab === k
                   ? "btn-imperial "
-                  : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                  : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)] btn-tactile"
               }`}
             >
-              <Icon className="w-3.5 h-3.5" />
-              {lbl}
+              <Icon className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">{lbl}</span>
             </button>
           ))}
         </div>
@@ -373,11 +399,11 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
           )}
         </div>
 
-        {/* 1-Tap Popular Encyclopedia Search Chips */}
+        {/* 1-Tap Popular Encyclopedia Search Chips (Full Wrap, Zero Horizontal Scroll) */}
         {!query && libTab !== "vault" && (
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-[10.5px] text-[var(--text-muted)] shrink-0">熱門檢索：</span>
-            {["天乙貴人", "三奇貴人", "化忌", "體用生克", "生命之樹", "合沖並見", "九運", "門迫"].map((kw) => (
+            {["天乙貴人", "調候用神", "欽天四化", "元堂爻", "三奇貴人", "生命之樹", "十二分度", "九運", "門迫"].map((kw) => (
               <button
                 key={kw}
                 type="button"
@@ -401,14 +427,28 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
               </span>
               {searchingGlobal && <Loader2 className="w-3 h-3 animate-spin" />}
             </div>
+            {groupedGlobalHits.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                {groupedGlobalHits.map((g) => (
+                  <button
+                    key={g.tab}
+                    type="button"
+                    onClick={() => setLibTab(g.tab)}
+                    className="text-[10.5px] px-2 py-0.5 rounded-full pill-gold font-bold cursor-pointer hover:opacity-90 transition-opacity"
+                  >
+                    {g.label} ({g.count})
+                  </button>
+                ))}
+              </div>
+            )}
             {globalHits.length > 0 && (
-              <div className="flex gap-2 overflow-x-auto pb-0.5 no-scrollbar">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[196px] overflow-y-auto overscroll-contain pr-0.5">
                 {globalHits.slice(0, 8).map((hit) => (
                   <button
                     key={hit.id}
                     type="button"
                     onClick={() => setLibTab(hit.targetTab)}
-                    className="w-[225px] shrink-0 text-left surface-card rounded-lg p-2 text-[11px] space-y-0.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors cursor-pointer"
+                    className="w-full text-left surface-card rounded-lg p-2 text-[11px] space-y-0.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors cursor-pointer"
                   >
                     <div className="text-[10.5px] font-bold tone-indigo truncate">{hit.source}</div>
                     <div className="font-bold truncate">{hit.title}</div>
@@ -422,9 +462,9 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
           </div>
         )}
 
-        {/* Contextual Sub-Filters */}
+        {/* Contextual Sub-Filters — Full Wrap, Zero Horizontal Scroll */}
         {libTab === "glossary" && (
-          <div className="flex sm:flex-wrap gap-1.5 overflow-x-auto sm:overflow-visible pb-0.5 no-scrollbar">
+          <div className="flex flex-wrap gap-1.5">
             {CATEGORIES.map((c) => {
               const cnt =
                 c === "全部"
@@ -449,7 +489,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         )}
 
         {libTab === "cycles" && (
-          <div className="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+          <div className="flex flex-wrap gap-1.5">
             {(
               [
                 ["fengshui", "玄空九星 & 八宅 (17)"],
@@ -475,7 +515,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         )}
 
         {!sectionLoading && !sectionError && libTab === "tarot78" && (
-          <div className="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+          <div className="flex flex-wrap gap-1.5">
             {TAROT_SUIT_FILTERS.map((s) => (
               <button
                 key={s.id}
@@ -494,7 +534,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         )}
 
         {!sectionLoading && !sectionError && libTab === "runes24" && (
-          <div className="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+          <div className="flex flex-wrap gap-1.5">
             {RUNE_AETT_FILTERS.map((a) => (
               <button
                 key={a}
@@ -513,7 +553,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         )}
 
         {!sectionLoading && !sectionError && libTab === "ziwei" && (
-          <div className="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+          <div className="flex flex-wrap gap-1.5">
             {ZIWEI_TIERS.map((t) => (
               <button
                 key={t}
@@ -532,7 +572,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         )}
 
         {libTab === "numhd" && (
-          <div className="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+          <div className="flex flex-wrap gap-1.5">
             {(
               [
                 ["81num", "熊崎 81 數理全表 (81)"],
@@ -582,6 +622,25 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         )}
 
         {/* TAB 1: Glossary */}
+        {!sectionLoading && !sectionError && libTab === "glossary" && (
+          <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--text-muted)] pb-0.5">
+            <span>
+              顯示 <strong className="text-[var(--text-main)] font-mono tabular-nums">{filteredGlossary.length}</strong> / {glossaryList.length} 筆術語（支援空白分隔多關鍵字交集搜尋）
+            </span>
+            {(cat !== "全部" || query.trim() !== "") && (
+              <button
+                type="button"
+                onClick={() => {
+                  setCat("全部");
+                  setQuery("");
+                }}
+                className="text-[11px] px-2 py-0.5 rounded-md surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-main)] font-semibold cursor-pointer"
+              >
+                重設篩選
+              </button>
+            )}
+          </div>
+        )}
         {!sectionLoading && !sectionError && libTab === "glossary" &&
           (filteredGlossary.length > 0 ? (
             filteredGlossary.map((item) => (

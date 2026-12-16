@@ -2,6 +2,19 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.94] — 2026-12-16 — 典籍百科與資料庫索引／分類／搜尋全面升級、術語庫擴充至 160 條並新收錄 8 項 GitHub 開源典籍與星曆專案
+- **典籍百科介面零橫向滑動與多維檢索升級（`GlossaryModal.tsx`）**：
+  - 全數移除 `GlossaryModal` 中 10 處 `overflow-x-auto` 橫向捲動條：頂部 10 座典籍庫於手機端改為 2 欄全展開網格（`grid-cols-2 sm:flex sm:flex-wrap`），熱門檢索與 6 組子分類篩選全面改為自動換行（`flex-wrap`），所有資料庫與分類一目了然。
+  - 跨庫即時搜尋升級為**依庫分組命中統計膠囊**（點擊即可直達該庫）搭配響應式雙欄命中清單；術語百科搜尋支援**空白分隔多關鍵字交集比對**與即時筆數統計／一鍵重設篩選。
+- **古籍書庫流派分類索引與原典檔頭（`GlossaryCanonsTab.tsx`）**：
+  - 為 14 部古典原典新增 6 大流派分類膠囊（全部 14、八字命學 4、紫微斗數 2、術數易占 3、風水堪輿 1、西洋・吠陀・卡巴拉 4），並於各書正文上方加入典籍編纂檔頭（書名、流派、時代作者與收錄規模）。
+- **資料庫總覽領域篩選與即時搜尋（`GlossaryVaultTab.tsx`）**：
+  - 於結構化典籍資料庫總覽新增領域分類膠囊與即時關鍵字篩選框，方便快速盤點各座資料庫。
+- **術語資料庫擴充（`src/lib/glossary.ts`：144 → 160 條）**：
+  - 新增 16 條東西方核心古典與現代術數條目：八字十二長生與《窮通寶鑑》調候用神、紫微欽天四化自化與來因宮、河洛理數元堂爻、大六壬三傳發用、奇門伏吟反吟與旬空填實、梅花易數體用互變、西洋占星十二分度（Dodecatemoria）／地理占星 ACG／逆行行星、印度吠陀阿什塔庫塔合婚、卡巴拉希伯來數秘 Gematria、基因天命三階頻譜、北歐複合綁定符文（Bindrune）與跨體系多派對拍校驗。
+- **GitHub 開源專案研究與知識庫同步（`scripts/sync-knowledge-db.mjs`）**：
+  - 深入研究並收錄 8 項高價值 2026 開源專案：`Rosmaryn-Dev/rosmaryn-open-data`（3,298 部公版神秘學古籍目錄＋10 萬筆人類圖出生統計）、`mdnm/kaabalah`（TS 卡巴拉／十二分度／法達／塔羅引擎）、`roxyapi/astrology-api-benchmark`（231/231 NASA JPL DE440 星曆基準）、`DaviRain-Su/classic_system`（周易知識圖譜）、`wangshuo159/classical-chinese-text-research`（古籍文獻考據技能）、`Linden-TR/ziwei-doushu-skill`（紫微四派跨流派驗證）、`ziweiknows/ziwei-chat`（確定性命盤 RAG）與 `NewosmosLiu/shijing-reader`（詩經 305 篇注析）。
+
 ## [v9.93] — 2026-12-16 — 人生專論六大領域選單全面改為全展開響應式網格，消除手機左右滑動遺漏
 - **六大人生專論選單零橫向捲動升級（`PersonalDossierPanel.tsx`）**：
   - 將原本行動端需左右滑動的 `flex overflow-x-auto`（單卡固定 `148px`）改為全展開響應式網格 `grid-cols-2 sm:grid-cols-3 xl:grid-cols-6`，手機端直接呈現 2×3 六宮格、平板 3×2、桌機 6×1，六大領域（性格操作手冊、事業與談薪、財富與風控、伴侶與關係、健康與精力、貴人與人際）一進頁面即全覽零遺漏。

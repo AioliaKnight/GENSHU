@@ -772,5 +772,15 @@ export async function run(ctx) {
       pdSrc.includes("grid-cols-2 sm:grid-cols-3 xl:grid-cols-6") && !pdSrc.includes("overflow-x-auto"),
       "PersonalDossierPanel 6-topic selector must display all 6 domains in a responsive grid without horizontal scrolling"
     );
+    const gmSrc = fs.readFileSync(path.join(SRC, "components", "common", "GlossaryModal.tsx"), "utf8");
+    assert.ok(
+      !gmSrc.includes("overflow-x-auto") && gmSrc.includes("groupedGlobalHits"),
+      "GlossaryModal must expose all library tabs/filters without horizontal scrolling and show grouped search hits"
+    );
+    const gcSrc = fs.readFileSync(path.join(SRC, "components", "common", "glossary", "GlossaryCanonsTab.tsx"), "utf8");
+    assert.ok(
+      gcSrc.includes("CANON_LINEAGES") && gcSrc.includes("activeBookMeta"),
+      "GlossaryCanonsTab must provide lineage filter pills and active book archival metadata header"
+    );
   });
 }
