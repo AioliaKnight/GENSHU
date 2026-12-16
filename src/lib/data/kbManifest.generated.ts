@@ -4,9 +4,9 @@
 
 export const KB_MANIFEST = {
   "syncedAt": "2026-12-15T15:16:00.051Z",
-  "dbFileCount": 64,
-  "totalKb": 2190.5,
-  "totalLines": 32829,
+  "dbFileCount": 65,
+  "totalKb": 2210.9,
+  "totalLines": 33321,
   "verifiedCanons": {
     "qiongtong120": 120,
     "sanmingRishi120": 120,

@@ -187,7 +187,7 @@ export async function run(ctx) {
     assert.ok(brandSrc.includes('enName: "GENSHU"'), "brand.ts must define official English brand name GENSHU");
     const pageSrc = fs.readFileSync("src/components/StudioAppClient.tsx", "utf-8");
     assert.ok(
-      pageSrc.includes("GENSHU") && pageSrc.includes("TaijiThemeToggle"),
+      (pageSrc.includes("GENSHU") || pageSrc.includes("BrandLockup")) && pageSrc.includes("TaijiThemeToggle"),
       "page.tsx must integrate GENSHU wordmark and TaijiThemeToggle"
     );
 

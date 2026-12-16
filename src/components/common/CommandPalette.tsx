@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { NAV_GROUPS, type TabKey } from "@/components/layout/MobileBottomNav";
+import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { useReadingLens, type ReadingLensMode } from "@/components/common/ReadingLensToggle";
 
 interface CommandPaletteProps {
@@ -129,7 +130,7 @@ export function CommandPalette({
         id: "action:glossary",
         group: "快捷指令・工作台操作",
         label: "開啟十脈典籍百科與名詞辭典",
-        desc: "即時檢索 64 座原典資料庫與白話術語對照（快捷鍵 ⌘/）",
+        desc: `即時檢索 ${KB_MANIFEST.dbFileCount} 座原典資料庫與白話術語對照（快捷鍵 ⌘/）`,
         keywords: "典籍 百科 辭典 名詞 術語 資料庫 glossary ⌘/".toLowerCase(),
         badge: "⌘/",
         icon: BookMarked,

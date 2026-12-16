@@ -85,6 +85,96 @@ export function BrandEmblem({
   );
 }
 
+
+export interface BrandLockupProps {
+  /** Lockup scale: sm (footer/compact), md (landing header/drawer), lg (studio masthead) */
+  size?: "sm" | "md" | "lg";
+  variant?: "seal" | "outline" | "gold";
+  badge?: string;
+  subtitle?: string;
+  interactive?: boolean;
+  className?: string;
+}
+
+/**
+ * GENSHU · 玄樞 — Official Horizontal Brand Lockup (CIS v6.2 Single Source of Truth)
+ *
+ * Unifies emblem scale, Cinzel uppercase wordmark (`GENSHU`), antique Tea-Gold middot (`·`),
+ * and Song serif CJK signature (`玄樞`) across Landing Page, Studio Masthead, Drawer, and Footers.
+ */
+export function BrandLockup({
+  size = "md",
+  variant = "seal",
+  badge,
+  subtitle,
+  interactive = false,
+  className = "",
+}: BrandLockupProps) {
+  const emblemSize = size === "lg" ? 36 : size === "sm" ? 22 : 30;
+  const enClass =
+    size === "lg"
+      ? "text-[15.5px] sm:text-[17.5px] tracking-[0.22em]"
+      : size === "sm"
+      ? "text-[11px] tracking-[0.22em]"
+      : "text-[14.5px] sm:text-[16px] tracking-[0.22em]";
+  const dotClass =
+    size === "lg"
+      ? "text-[13.5px]"
+      : size === "sm"
+      ? "text-[11px]"
+      : "text-[13px]";
+  const zhClass =
+    size === "lg"
+      ? "text-[14.5px] sm:text-[16px] tracking-[0.18em]"
+      : size === "sm"
+      ? "text-[11.5px] tracking-[0.14em]"
+      : "text-[13.5px] sm:text-[15px] tracking-[0.16em]";
+
+  return (
+    <span className={`inline-flex items-center gap-2.5 min-w-0 ${className}`}>
+      <BrandEmblem
+        size={emblemSize}
+        variant={variant}
+        className={`${size === "sm" ? "rounded-md" : "rounded-lg"} ${
+          interactive
+            ? "ring-1 ring-[var(--accent-gold)]/22 group-hover:scale-[1.04] group-active:scale-95 transition-transform"
+            : ""
+        }`}
+      />
+      <span className="min-w-0 flex flex-col">
+        <span className="inline-flex items-baseline gap-1.5 sm:gap-2 min-w-0">
+          <span
+            className={`font-display-latin font-bold uppercase text-[var(--text-main)] leading-none shrink-0 ${enClass}`}
+          >
+            GENSHU
+          </span>
+          <span
+            className={`tone-gold opacity-80 font-serif-editorial leading-none shrink-0 ${dotClass}`}
+            aria-hidden="true"
+          >
+            ·
+          </span>
+          <span
+            className={`font-serif-editorial font-semibold text-[var(--text-secondary)] leading-none truncate ${zhClass}`}
+          >
+            玄樞
+          </span>
+          {badge && (
+            <span className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded text-[9.5px] font-serif-editorial tracking-[0.12em] bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/25 leading-none self-center shrink-0">
+              {badge}
+            </span>
+          )}
+        </span>
+        {subtitle && (
+          <span className="text-[9.5px] sm:text-[10px] text-[var(--text-muted)] tracking-[0.08em] truncate mt-1 leading-none md:hidden">
+            {subtitle}
+          </span>
+        )}
+      </span>
+    </span>
+  );
+}
+
 /**
  * Pure Clean Sumi-e Ink & Flying-White (飛白) Backdrop
  * - Yang (陽・汝窯素宣): `/brand/sumi-ink-day.jpg` via pure `mix-blend-mode: multiply` (ZERO color-cast filter)

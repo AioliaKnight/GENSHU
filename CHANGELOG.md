@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.18] - 2026-12-16
+### Improved (Brand Identity Unification & Single-Source CIS Consistency)
+- **官方統一品牌鎖定組件 `BrandLockup`（`src/components/common/BrandEmblem.tsx`）**：將原本散落於首頁頁首、首頁頁尾、工作台頁首、工作台頁尾與手機抽屜的 5 種不同字距與比例的 `GENSHU · 玄樞` 標誌整合為單一 `BrandLockup`（統一 `Cinzel` 大寫字距 `0.22em`＋茶金中點 `·`＋宋體明朝「玄樞」與汝窯天青印章比例），並為首頁頁首補上與工作台一致的 `header-brand-hairline` 頂部品牌細線與頁尾 `/face` 入口。
+- **消除全站硬編碼數據漂移（`kbManifest.generated.ts`, `brand.ts`, `LandingPageClient.tsx`, `StudioAppClient.tsx`, `MobileBottomNav.tsx`, `CommandPalette.tsx`）**：同步 `KB_MANIFEST` 為實算 `65` 座原典資料庫（`2210.9 KB`, `33,321` 行），全面以動態 `KB_MANIFEST.dbFileCount` 與 `STUDIO_ROUTES.length`（`21` 專館）取代殘留的 `64 座`、`19 專館` 硬編碼文案，並更新七階哲學「七相」對應至最新 AI 面相觀氣工坊。
+- **社群預覽卡色票單一來源（`src/app/opengraph-image.tsx`）**：將 OG 封面圖中的硬編碼色碼統一改為引用 `GENSHU_PALETTE.yang.*` 標準宋瓷色票，確保網頁、印章與社群分享卡 100% 視覺一致。
+
 ## [v11.17] - 2026-12-16
 ### Changed (AI-First Physiognomy Algorithm Redesign — Zero Manual Controls & Rich Plain-Language Explanations)
 - **新增 100% 本機 AI 視覺擷取引擎（`src/lib/engines/faceAiVisionEngine.ts`）**：採用雙層自動辨識架構——主引擎於瀏覽器本機動態載入 Google MediaPipe `FaceLandmarker`（478 點 3D 臉部神經網格＋52 維 ARKit 微表情權重），離線或受限環境無縫切換至確定性電腦視覺備援（YCbCr 膚色分割＋水平投影＋對稱度＋CIELAB 氣色光譜），全程零影像上傳、零手動調參。

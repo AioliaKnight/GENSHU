@@ -24,12 +24,13 @@ import { OnboardingWelcomeBanner } from "@/components/common/OnboardingWelcomeBa
 import { PanelErrorBoundary } from "@/components/common/PanelErrorBoundary";
 import { RelatedModulesStrip } from "@/components/common/RelatedModulesStrip";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
-import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import { BrandEmblem, BrandLockup, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import { BrandShowcaseSection } from "@/components/common/BrandShowcaseSection";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { SECTION_PLAIN_GUIDES } from "@/lib/plainGuides";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { BRAND_IDENTITY } from "@/lib/brand";
+import { STUDIO_ROUTES } from "@/lib/seoRoutes";
 import { getPathForTab, getStudioRouteByTab, resolveTabFromLocation, SITE_BRAND } from "@/lib/seoRoutes";
 import type { CommercialTab } from "@/components/common/CommercialInfoModal";
 import { AppDialog } from "@/components/common/AppDialog";
@@ -792,33 +793,14 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
               onClick={() => handleNavigate("overview")}
               className="flex items-center gap-2.5 sm:gap-3 min-w-0 cursor-pointer group text-left"
             >
-              <BrandEmblem
-                size={36}
-                variant="seal"
-                className="ring-1 ring-[var(--accent-gold)]/22 group-hover:scale-[1.04] group-active:scale-95 transition-transform"
-              />
               <div className="flex items-center gap-3 min-w-0">
-                <div className="min-w-0">
-                  <div className="flex items-baseline gap-1.5 sm:gap-2">
-                    <span className="font-display-latin text-[15.5px] sm:text-[17.5px] font-bold tracking-[0.22em] uppercase text-[var(--text-main)] leading-none shrink-0">
-                      GENSHU
-                    </span>
-                    <span className="text-[var(--accent-gold)]/75 font-serif-editorial text-[13.5px] leading-none shrink-0" aria-hidden="true">
-                      ·
-                    </span>
-                    <span className="font-serif-editorial text-[14.5px] sm:text-[16px] font-semibold tracking-[0.18em] text-[var(--text-secondary)] leading-none truncate">
-                      玄樞
-                    </span>
-                    <span className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded text-[9.5px] font-serif-editorial tracking-[0.12em] bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/25 leading-none self-center">
-                      十脈典藏
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1.5 mt-1 leading-none md:hidden">
-                    <span className="text-[9.5px] sm:text-[10px] text-[var(--text-muted)] tracking-[0.08em] truncate">
-                      你的天賦出廠手冊 · 東西十脈映照
-                    </span>
-                  </div>
-                </div>
+                <BrandLockup
+                  size="lg"
+                  variant="seal"
+                  badge="十脈典藏"
+                  subtitle="你的天賦出廠手冊 · 東西十脈映照"
+                  interactive
+                />
                 <span className="hidden md:inline-block h-5 w-px bg-[var(--border-strong)]/80" />
                 <div className="hidden md:flex flex-col justify-center min-w-0">
                   <span className="text-[11.5px] tracking-[0.09em] text-[var(--text-secondary)] font-medium truncate leading-snug">
@@ -876,7 +858,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                 onClick={() => setShowCommandPalette(true)}
                 className="min-h-[40px] sm:min-h-[36px] w-[40px] sm:w-auto text-xs sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation font-semibold btn-tactile"
                 aria-label="開啟全域快速跳轉面板"
-                title="快速跳轉 19 專館與工作台指令（快捷鍵 ⌘K / Ctrl+K）"
+                title={`快速跳轉 ${STUDIO_ROUTES.length} 專館與工作台指令（快捷鍵 ⌘K / Ctrl+K）`}
               >
                 <Search className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[var(--text-secondary)]" />
                 <span className="hidden md:inline">快速跳轉</span>
@@ -1569,14 +1551,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
               {/* Archival Colophon & Commercial Trust Footer */}
               <footer className="pt-5 border-t border-[var(--border-subtle)] mt-8 text-[11.5px] text-[var(--text-muted)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <BrandEmblem size={22} variant="seal" className="rounded-md" />
-                  <span className="font-display-latin text-[11px] font-bold tracking-[0.22em] text-[var(--text-main)]">
-                    GENSHU
-                  </span>
-                  <span className="tone-gold opacity-75">·</span>
-                  <span className="font-serif-editorial font-semibold text-[var(--text-secondary)] tracking-[0.14em]">
-                    玄樞
-                  </span>
+                  <BrandLockup size="sm" variant="seal" />
                   <span className="opacity-40">·</span>
                   <span className="inline-flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5 tone-jade shrink-0" />

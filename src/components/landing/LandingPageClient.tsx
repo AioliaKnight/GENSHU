@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import { BrandLockup, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import {
   QuickBirthChartBar,
   type QuickBirthPreviewSnapshot,
@@ -92,7 +92,7 @@ const THREE_STEP_RITUAL = [
     step: "03",
     en: "DEEP DIVE",
     title: "按當下需求深鑽 20 卷專館與原典",
-    desc: "隨時深入八字、紫微、西洋星盤、人類圖、印度月宿或塔羅易占，並以 ⌘K 即時查閱 64 座原典與 160 條白話術語。",
+    desc: `隨時深入八字、紫微、西洋星盤、人類圖、印度月宿、塔羅易占與 AI 面相觀氣，並以 ⌘K 即時查閱 ${KB_MANIFEST.dbFileCount} 座原典與 160 條白話術語。`,
   },
 ] as const;
 
@@ -113,7 +113,7 @@ const PHILOSOPHY_EXTENSIONS = [
     code: "III",
     title: "咖啡桌旁古籍",
     en: "Living Canons",
-    body: "將 64 座東西方經典譯成聽得懂的生活白話，清楚標出加分亮點與煞車底線。",
+    body: `將 ${KB_MANIFEST.dbFileCount} 座東西方經典譯成聽得懂的生活白話，清楚標出加分亮點與煞車底線。`,
   },
   {
     code: "IV",
@@ -241,18 +241,10 @@ export function LandingPageClient() {
     <div className="min-h-[100dvh] flex flex-col relative">
       {/* 1. Minimal Architectural Gallery Header */}
       <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)]/80 bg-[var(--bg-page)]/88 backdrop-blur-xl">
+        <div className="header-brand-hairline w-full" aria-hidden="true" />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
-          <Link href="/" className="flex items-center gap-2.5 min-w-0 group">
-            <BrandEmblem size={28} variant="seal" className="rounded-lg shrink-0" />
-            <div className="flex items-baseline gap-1.5 min-w-0">
-              <span className="font-display-latin text-[15px] sm:text-base font-bold tracking-[0.2em] text-[var(--text-main)]">
-                GENSHU
-              </span>
-              <span className="tone-gold font-bold">·</span>
-              <span className="font-serif-editorial text-sm sm:text-[15px] font-bold tracking-[0.12em] text-[var(--text-main)]">
-                玄樞
-              </span>
-            </div>
+          <Link href="/" className="flex items-center min-w-0 group">
+            <BrandLockup size="md" variant="seal" interactive />
           </Link>
 
           <nav
@@ -967,7 +959,7 @@ export function LandingPageClient() {
                 先體驗核心價值，按需要選擇深度方案
               </h2>
               <p className="text-xs sm:text-sm text-[var(--text-muted)]">
-                免費版即可完整體驗原廠總論、基礎排盤、塔羅易占與 64 座原典百科檢索。
+                免費版即可完整體驗原廠總論、基礎排盤、塔羅易占與 {KB_MANIFEST.dbFileCount} 座原典百科檢索。
               </p>
             </div>
 
@@ -1153,11 +1145,9 @@ export function LandingPageClient() {
       {/* Minimal Architectural Footer */}
       <footer className="border-t border-[var(--border-subtle)]/80 py-8 pb-24 md:pb-8">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
-          <div className="flex items-center gap-2">
-            <span className="font-display-latin font-bold tracking-[0.16em] text-[var(--text-main)]">
-              GENSHU · 玄樞
-            </span>
-            <span>·</span>
+          <div className="flex items-center gap-2.5 flex-wrap justify-center sm:justify-start">
+            <BrandLockup size="sm" variant="seal" />
+            <span className="opacity-40">·</span>
             <span>天文實算 × 東西十脈自我覺察平台</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4">
@@ -1178,6 +1168,9 @@ export function LandingPageClient() {
             </Link>
             <Link href="/tarot" className="hover:text-[var(--text-main)]">
               偉特塔羅
+            </Link>
+            <Link href="/face" className="hover:text-[var(--text-main)]">
+              AI 面相
             </Link>
           </div>
         </div>

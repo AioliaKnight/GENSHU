@@ -167,7 +167,7 @@ export const BRAND_IDENTITY = {
       label: "七相",
       role: "神態氣色",
       tier: "修身自主",
-      genshuMapping: "五行內經養生・活盤脈搏紀錄・作息調候",
+      genshuMapping: "AI 面相觀氣（478 點 3D 網格＋CIELAB 氣色）・五行養生・作息調候",
       meaning: "外在儀表與精神面貌源自內在作息與情緒安定，把睡眠與身心餘裕養穩即是好相。",
     },
   ] as SevenDestinyStage[],
@@ -345,7 +345,7 @@ export const BRAND_IDENTITY = {
       code: "CHARTER 01",
       title: "有所本的真實",
       en: "Grounded in Fact",
-      promise: "每段解讀皆可回溯至實算星曆、四柱格局、紫微宮位或 64 座經典原典，不說空泛的漂亮話。",
+      promise: `每段解讀皆可回溯至實算星曆、四柱格局、紫微宮位或 ${KB_MANIFEST.dbFileCount} 座經典原典，不說空泛的漂亮話。`,
     },
     {
       code: "CHARTER 02",

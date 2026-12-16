@@ -4,7 +4,8 @@ import { scrollPageToTop } from "@/lib/urlSync";
 
 import React, { useEffect, useState } from "react";
 import { animate, m, useDragControls, useMotionValue, useTransform, type PanInfo } from "framer-motion";
-import { BrandEmblem } from "@/components/common/BrandEmblem";
+import { BrandEmblem, BrandLockup } from "@/components/common/BrandEmblem";
+import { STUDIO_ROUTES } from "@/lib/seoRoutes";
 import {
   Activity,
   ArrowRight,
@@ -559,22 +560,26 @@ export function MobileBottomNav({
               <span className="w-10 h-1 rounded-full bg-[var(--border-strong)]/85 mb-3" />
               <div className="w-full flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <BrandEmblem size={30} variant="seal" />
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <h3 className="font-serif-editorial font-bold text-[15px] tracking-[0.12em] text-[var(--text-main)] leading-none truncate">
-                        {activeSlot ? activeSlot.title : "GENSHU · 玄樞"}
-                      </h3>
-                      {!activeSlot && (
-                        <span className="text-[10.5px] font-display-latin tracking-[0.24em] uppercase tone-gold font-semibold shrink-0">
-                          GENSHU
-                        </span>
-                      )}
+                  {activeSlot ? (
+                    <>
+                      <BrandEmblem size={30} variant="seal" />
+                      <div className="min-w-0">
+                        <h3 className="font-serif-editorial font-bold text-[15px] tracking-[0.12em] text-[var(--text-main)] leading-none truncate">
+                          {activeSlot.title}
+                        </h3>
+                        <p className="text-[11px] text-[var(--text-muted)] mt-1 truncate">
+                          {activeSlot.subtitle}
+                        </p>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="min-w-0">
+                      <BrandLockup size="md" variant="seal" />
+                      <p className="text-[11px] text-[var(--text-muted)] mt-1 truncate">
+                        {`六層 ${STUDIO_ROUTES.length} 卷典籍工坊・向下滑動可收合`}
+                      </p>
                     </div>
-                    <p className="text-[11px] text-[var(--text-muted)] mt-1 truncate">
-                      {activeSlot ? activeSlot.subtitle : "六層十九卷典籍工坊・向下滑動可收合"}
-                    </p>
-                  </div>
+                  )}
                 </div>
                 <button
                   type="button"
@@ -598,7 +603,7 @@ export function MobileBottomNav({
                   className="w-full min-h-[42px] px-3 py-2 rounded-xl reading-well border border-[var(--border-subtle)] flex items-center gap-2 text-xs text-[var(--text-muted)] cursor-pointer touch-manipulation btn-tactile"
                 >
                   <Search className="w-3.5 h-3.5 tone-brand shrink-0" />
-                  <span className="truncate">快速搜尋 19 專館（骰子取名、八卦、紫微、塔羅…）</span>
+                  <span className="truncate">快速搜尋 {STUDIO_ROUTES.length} 專館（AI 面相、骰子取名、八卦、紫微、塔羅…）</span>
                 </button>
               )}
               {activeSlot ? (
