@@ -22,11 +22,13 @@ import {
 } from "@/lib/engines/dailyHoroscopeEngine";
 import {
   getNotificationPermissionStatus,
+  isAndroidDevice,
   loadDailyReminderSettings,
+  registerAndroidPeriodicDailySync,
   requestPwaNotificationPermission,
   resolveNotificationChannels,
   saveDailyReminderSettings,
-  sendLivingChartPwaNotification,
+  sendAppPwaNotification,
   syncBackgroundWebPushSubscription,
   type DailyNotificationChannels,
   type DailyReminderSettings,
@@ -58,6 +60,10 @@ export function PwaNotificationCenterModal({
   });
   const [feedback, setFeedback] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [isAndroid, setIsAndroid] = useState(false);
+  useEffect(() => {
+    setIsAndroid(isAndroidDevice());
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -180,17 +186,25 @@ export function PwaNotificationCenterModal({
         setFeedback("請先允許系統通知權限，才能發送今日實測通知。");
         return;
       }
-      const ok = await sendLivingChartPwaNotification({
+      void registerAndroidPeriodicDailySync();
+      const res = await sendAppPwaNotification({
         title: preview.title,
         body: preview.body,
         tag: `genshu-preview-${Date.now()}`,
         url: preview.url,
       });
-      if (ok) {
-        setFeedback("已送出今日實測通知，點擊通知即可直接跳轉至對應頁面。");
+      if (res.ok) {
+        setFeedback(
+          isAndroid
+            ? "已透過 Android 背景服務送出實測通知。若未看見橫幅，請檢查 Android「設定 → 應用程式 → GENSHU／Chrome → 通知」是否已開啟且未設為靜音。"
+            : "已送出今日實測通知，點擊通知即可直接跳轉至對應頁面。"
+        );
         toast.success("已發送今日實測通知");
       } else {
-        setFeedback("未能送出系統通知，請確認系統未開啟勿擾模式。");
+        setFeedback(
+          res.detail ||
+            "未能送出系統通知，請確認系統通知權限已開啟且未啟用勿擾模式。"
+        );
       }
     } finally {
       setBusy(false);
@@ -478,8 +492,10 @@ export function PwaNotificationCenterModal({
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-[var(--border-subtle)]">
-        <p className="text-[11px] text-[var(--text-muted)] max-w-[260px] leading-snug">
-          iPhone 請於 Safari 點「分享 → 加入主畫面」後開啟 APP 接收推播。
+        <p className="text-[11px] text-[var(--text-muted)] max-w-[280px] leading-snug">
+          {isAndroid
+            ? "Android 若未跳出通知橫幅，請確認「系統設定 → 應用程式通知」與 Chrome 網站通知皆已允許，並關閉省電限制。"
+            : "iPhone 請於 Safari 點「分享 → 加入主畫面」後開啟 APP 接收推播。"}
         </p>
         <button
           type="button"

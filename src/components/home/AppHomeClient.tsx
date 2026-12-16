@@ -386,18 +386,22 @@ export function AppHomeClient() {
   const isNotifActive = notifSettings.enabled && notifPerm === "granted";
 
   // Auto-dispatch morning horoscope/almanac notification once per day after scheduled morningTime
+  // Re-checks on Android/iOS PWA foreground resume (`visibilitychange` / `pageshow`).
   useEffect(() => {
     if (!hydrated || !isNotifActive) return;
     const channels = resolveNotificationChannels(notifSettings);
     if (!channels.horoscope && !channels.almanac) return;
-    if (notifSettings.lastMorningNotifiedDateKey === dailyBriefing.dateKey) return;
 
-    const now = new Date();
-    const [mh, mm] = (notifSettings.morningTime || "08:00").split(":").map(Number);
-    const nowMin = now.getHours() * 60 + now.getMinutes();
-    const targetMin = (mh || 8) * 60 + (mm || 0);
-    if (nowMin >= targetMin) {
-      const copy = buildDailyNotificationCopy(dailyBriefing, channels);
+    const tryDispatchMorning = () => {
+      const latest = loadDailyReminderSettings();
+      if (!latest.enabled || latest.lastMorningNotifiedDateKey === dailyBriefing.dateKey) return;
+      const now = new Date();
+      const [mh, mm] = (latest.morningTime || "08:00").split(":").map(Number);
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      const targetMin = (mh || 8) * 60 + (mm || 0);
+      if (nowMin < targetMin) return;
+
+      const copy = buildDailyNotificationCopy(dailyBriefing, resolveNotificationChannels(latest));
       void sendLivingChartPwaNotification({
         title: copy.title,
         body: copy.body,
@@ -406,12 +410,23 @@ export function AppHomeClient() {
       }).then((sent) => {
         if (sent) {
           saveDailyReminderSettings({
-            ...notifSettings,
+            ...latest,
             lastMorningNotifiedDateKey: dailyBriefing.dateKey,
           });
         }
       });
-    }
+    };
+
+    tryDispatchMorning();
+    const onVisible = () => {
+      if (document.visibilityState === "visible") tryDispatchMorning();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("pageshow", tryDispatchMorning);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("pageshow", tryDispatchMorning);
+    };
   }, [hydrated, isNotifActive, notifSettings, dailyBriefing]);
   const activeBirthSummary = activeForm
     ? `${activeForm.calendarType === "lunar" ? "農" : "陽"} ${activeForm.year}.${String(activeForm.month).padStart(2, "0")}.${String(activeForm.day).padStart(2, "0")}${

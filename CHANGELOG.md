@@ -2,6 +2,13 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.54] - 2026-12-17
+
+### Fixed — Android Chrome / WebAPK PWA Notification Delivery & Status-Bar Badge
+- **Bulletproof Android Service Worker Dispatch (`src/lib/pwaDailyReminder.ts`, `public/sw.js` v9)**: Added `ensureActiveServiceWorkerRegistration()` (auto-registers `/sw.js` if missing, wakes waiting workers with `SKIP_WAITING`, and bounds `ready` with a 6s timeout so Android never stalls or falls through to `new Notification()` which throws `Illegal constructor` on Android Chrome). Added `SHOW_LOCAL_NOTIFICATION` Service Worker message fallback, `periodicsync` (`genshu-daily-briefing`) registration & handler, and explicit Android notification options (`renotify: true`, `silent: false`, `vibrate: [120, 60, 120]`, `timestamp`).
+- **Android Monochrome Status-Bar Badge (`public/notification-badge.png`)**: Generated a 96×96 transparent monochrome white F6 Enso+Taiji silhouette icon so Android's status bar renders the brand mark crisply instead of a solid white square.
+- **Android Foreground Resume & Diagnostics (`AppHomeClient.tsx`, `PwaNotificationCenterModal.tsx`)**: Added `visibilitychange` and `pageshow` checks for suspended Android PWAs to dispatch due morning horoscope/almanac briefings on resume, plus Android-specific notification channel & battery-optimization troubleshooting copy.
+
 ## [v11.53] - 2026-12-17
 
 ### Fixed — App Home Navigation Context Preservation (Stop Jumping Back to Web Landing `/`)

@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v8";
+const CACHE_VERSION = "v9";
 const SHELL_CACHE = `mingli-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `mingli-static-${CACHE_VERSION}`;
 const MEDIA_CACHE = `mingli-media-${CACHE_VERSION}`;
@@ -17,6 +17,7 @@ const SHELL_ASSETS = [
   "/icon-192.png",
   "/icon-512.png",
   "/icon-512-maskable.png",
+  "/notification-badge.png",
   "/apple-touch-icon.png",
   "/favicon.svg",
 ];
@@ -99,6 +100,21 @@ self.addEventListener("message", (event) => {
   } else if (event.data.type === "CLEAR_CACHES") {
     event.waitUntil(
       caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+    );
+  } else if (event.data.type === "SHOW_LOCAL_NOTIFICATION" && event.data.payload) {
+    const p = event.data.payload;
+    event.waitUntil(
+      self.registration.showNotification(p.title || "GENSHU 玄樞・每日簡報", {
+        body: p.body || "點開查看今日星座運勢與黃曆宜忌。",
+        icon: "/icon-192.png",
+        badge: "/notification-badge.png",
+        tag: p.tag || `genshu-local-${Date.now()}`,
+        renotify: true,
+        silent: false,
+        vibrate: [120, 60, 120],
+        timestamp: Date.now(),
+        data: { url: p.url || "/home#daily-briefing" },
+      })
     );
   }
 });
@@ -299,13 +315,13 @@ self.addEventListener("fetch", (event) => {
   );
 });
 
-// Handle incoming Web Push background notifications even when PWA is closed
+// Handle incoming Web Push background notifications even when PWA is closed (Android & iOS hardened)
 self.addEventListener("push", (event) => {
   let data = {
-    title: "GENSHU 玄樞・今日 15 秒活盤微校準",
-    body: "今天的專屬輪替小問題已準備好，花 15 秒讓活盤更懂你。",
-    url: "/living-chart",
-    tag: "genshu-daily-ema-push",
+    title: "GENSHU 玄樞・今日星座運勢與黃曆晨報",
+    body: "今日運勢評分、財喜方位與 15 秒活盤校準已備妥，點開檢視。",
+    url: "/home#daily-briefing",
+    tag: `genshu-daily-push-${new Date().toISOString().slice(0, 10)}`,
   };
   try {
     if (event.data) {
@@ -321,9 +337,32 @@ self.addEventListener("push", (event) => {
     self.registration.showNotification(data.title, {
       body: data.body,
       icon: "/icon-192.png",
-      badge: "/icon-192.png",
+      badge: "/notification-badge.png",
       tag: data.tag,
-      data: { url: data.url || "/living-chart" },
+      renotify: true,
+      silent: false,
+      vibrate: [120, 60, 120],
+      timestamp: Date.now(),
+      data: { url: data.url || "/home#daily-briefing" },
+    })
+  );
+});
+
+// Handle Android Chrome Periodic Background Sync for installed PWAs
+self.addEventListener("periodicsync", (event) => {
+  if (event.tag !== "genshu-daily-briefing") return;
+  const todayKey = new Date().toISOString().slice(0, 10);
+  event.waitUntil(
+    self.registration.showNotification("GENSHU 玄樞・今日星座運勢與黃曆已更新", {
+      body: "點開 APP 首頁檢視今日四維運勢、幸運釉色與財喜方位。",
+      icon: "/icon-192.png",
+      badge: "/notification-badge.png",
+      tag: `genshu-periodic-${todayKey}`,
+      renotify: false,
+      silent: false,
+      vibrate: [100, 50, 100],
+      timestamp: Date.now(),
+      data: { url: "/home#daily-briefing" },
     })
   );
 });
