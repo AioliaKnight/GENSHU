@@ -54,6 +54,25 @@ export interface CrossSystemSummary {
 }
 
 export interface EastWestDimensionDialectic {
+  conclusionTitle?: string;
+  executiveConclusion?: string;
+  derivationChain?: {
+    step: string;
+    title: string;
+    campTag: "東方實算" | "西方實算" | "十脈仲裁";
+    summary: string;
+    keyAnchor: string;
+  }[];
+  stagedRoadmap?: {
+    phase: string;
+    horizon: string;
+    title: string;
+    narrative: string;
+    milestone: string;
+  }[];
+  immediateMoves?: string[];
+  pitfallsToAvoid?: string[];
+  decisionCheckQuestion?: string;
   eastLensTitle: string;
   westLensTitle: string;
   eastMethodology?: string;

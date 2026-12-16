@@ -1,3 +1,4 @@
+import { composeRichDimensionDialectic } from "../data/crossVerificationNarrativeDB";
 import { composeCrossDimPlainAction } from "../data/personalPlaybookDB";
 import {
   buildCrossVerificationSummaryVernacular,
@@ -517,26 +518,7 @@ export function buildCrossVerification(
 
     const eastCoherence = computeCampCoherence(eastVotes, baseWeights, eastAvg);
     const westCoherence = computeCampCoherence(westVotes, baseWeights, westAvg);
-    const sortedEast = [...eastVotes].sort((a, b) => b.score - a.score);
-    const sortedWest = [...westVotes].sort((a, b) => b.score - a.score);
-    const leadEast = sortedEast[0];
-    const leadWest = sortedWest[0];
     const lensMeta = DIMENSION_LENS_META[dimension];
-
-    const eastThesis = leadEast
-      ? `東方五脈針對「${lensMeta.eastFocus}」給出平均 ${eastAvg} 分（陣營一致度 ${eastCoherence}%）。訊號最強的是【${leadEast.system}（${leadEast.score}分）】：${leadEast.finding}${sortedEast.length > 1 ? `；而【${sortedEast[sortedEast.length - 1].system}（${sortedEast[sortedEast.length - 1].score}分）】則同步標出需要提防的細節：${sortedEast[sortedEast.length - 1].finding}` : ""}。`
-      : `東方系統針對「${lensMeta.eastFocus}」目前呈現平穩觀察（${eastAvg} 分）。`;
-
-    const westThesis = leadWest
-      ? `西方五脈針對「${lensMeta.westFocus}」給出平均 ${westAvg} 分（陣營一致度 ${westCoherence}%）。訊號最鮮明的是【${leadWest.system}（${leadWest.score}分）】：${leadWest.finding}${sortedWest.length > 1 ? `；同時【${sortedWest[sortedWest.length - 1].system}（${sortedWest[sortedWest.length - 1].score}分）】提醒你留意內在步調：${sortedWest[sortedWest.length - 1].finding}` : ""}。`
-      : `西方系統針對「${lensMeta.westFocus}」目前呈現平穩觀察（${westAvg} 分）。`;
-
-    const eastEvidenceBullets = sortedEast.map(
-      (v) => `【${v.system}｜${v.polarity} ${v.score} 分】依據「${v.basis}」：${v.finding}。`
-    );
-    const westEvidenceBullets = sortedWest.map(
-      (v) => `【${v.system}｜${v.polarity} ${v.score} 分】依據「${v.basis}」：${v.finding}。`
-    );
 
     const eastLifeScene =
       eastAvg >= 68
@@ -552,95 +534,31 @@ export function buildCrossVerification(
         ? lensMeta.westLowScene
         : lensMeta.westMidScene;
 
-    const coherenceNote =
-      eastCoherence >= 75 && westCoherence >= 75
-        ? `東方內部（一致度 ${eastCoherence}%）跟西方內部（一致度 ${westCoherence}%）各自看法都很統一，代表兩邊給出的生活訊號相當清楚，參考價值很高。`
-        : eastCoherence < 65 && westCoherence >= 75
-        ? `東方體系自己內部有不同聲音（一致度 ${eastCoherence}%），常見於「大環境有好機會，但部分細節或人際卡關」；西方這邊看法很集中（${westCoherence}%），建議多聽聽自己內心的節奏。`
-        : westCoherence < 65 && eastCoherence >= 75
-        ? `西方體系內部有一點拉扯（一致度 ${westCoherence}%），反映你心裡可能「既想往前衝、又擔心耗電太快」；東方這邊給的外部方向很明確（${eastCoherence}%），照著務實進度走就穩了。`
-        : `東西兩邊內部都同時出現正向與提醒訊號（東 ${eastCoherence}% / 西 ${westCoherence}%），代表這塊領域處於變動期，最適合邊做邊看、不要一次下滿注。`;
-
-    const ewGapAbs = Math.abs(eastAvg - westAvg);
-    const divergenceCause =
-      eastWestStatus === "東西同頻"
-        ? `兩邊分數只差 ${ewGapAbs} 分（東 ${eastAvg} vs 西 ${westAvg}），就像「外面剛好放晴，而你今天精神也剛好滿格」——外在機會跟你的內心步調完全對上，處理「${lensMeta.lifeExample}」時會順手很多。`
-        : eastWestStatus === "東強西緩"
-        ? `東方比西方高出 ${ewGapAbs} 分（東 ${eastAvg} vs 西 ${westAvg}），就像「舞台燈已經打亮了，但你還在後台深呼吸」——外面的機會比你感覺到的更好，只是你內心還沒完全暖機；面對「${lensMeta.lifeExample}」，先答應卡位再邊做邊調整最划算。`
-        : eastWestStatus === "西強東緩"
-        ? `西方比東方高出 ${ewGapAbs} 分（西 ${westAvg} vs 東 ${eastAvg}），就像「你已經練好一身功夫，只是外面的風還沒吹起來」——你內在很有想法與實力，但大環境窗口還在醞釀；處理「${lensMeta.lifeExample}」時先默默把作品做紮實，等時機一到就能直接起飛。`
-        : `東西兩邊出現 ${ewGapAbs} 分明顯落差（東 ${eastAvg} vs 西 ${westAvg}），就像「外面有一個看起來不錯的機會，但你心裡其實有點猶豫」——這是常見的外境與心境拔河期，面對「${lensMeta.lifeExample}」，先小規模試水溫比一次全押更聰明。`;
-
-    const sharedConsensus =
-      leadEast && leadWest
-        ? `東西兩大陣營共同指向的亮點在於：東方【${leadEast.system}（${leadEast.score}分）】與西方【${leadWest.system}（${leadWest.score}分）】同時為你在「${dimension}」提供正向籌碼——把時間集中在「${lensMeta.lifeExample}」最能放大複利。`
-        : `十脈整體共識偏向穩健累積，以【${topVote.system}（${topVote.score}分）】為今年最穩固的支撐點。`;
-
-    const keyDifference =
-      eastWestStatus === "東西同頻"
-        ? `兩邊方向高度一致（僅差 ${ewGapAbs} 分），主要差異在於切入角度：東方聚焦「${lensMeta.eastFocus}」，西方聚焦「${lensMeta.westFocus}」；兩者合看正好補齊外在執行與內心感受的完整拼圖。`
-        : eastWestStatus === "東強西緩"
-        ? `東方（${eastAvg} 分）看到現實舞台與時機正在打開，西方（${westAvg} 分）則提醒你內心還沒完全暖機或能量保留較多——先接住外部機會、再慢慢調整內在節奏最划算。`
-        : eastWestStatus === "西強東緩"
-        ? `西方（${westAvg} 分）顯示你的內在想法與潛能已經到位，東方（${eastAvg} 分）則指出外在環境還在醞釀期——先累積能帶走的作品與實力，等風口一到就能直接收割。`
-        : `東方（${eastAvg} 分）與西方（${westAvg} 分）出現 ${ewGapAbs} 分溫差，代表「外在現實條件」與「內心真實期待」暫時不同步；重大決定前務必核對【${bottomVote.system}】的提醒再出手。`;
-
-    const netBenefitUpside = `今年最能幫你加分的亮點來自「${topVote.system}（${topVote.score}分）」：${topVote.finding}，把時間優先投在這裡回報最高。`;
-    const netBenefitCost = `出手前先踩一下煞車——「${bottomVote.system}（${bottomVote.score}分）」提醒：${bottomVote.finding}，先設好底線就不會白白踩坑。`;
-    const synthesisProtocol =
-      eastWestStatus === "東西同頻" && weightedScore >= 66
-        ? `外在順風、內心也準備好了！針對【${dimension}】直接訂出未來 90 天具體目標，大膽推進，每月核對一次【${bottomVote.system}】提到的注意事項即可。`
-        : eastWestStatus === "東強西緩"
-        ? `機會已經在敲門，別等到 100% 有把握才出手。先用小步快跑接住外部機會，同時安排固定休息時間，讓心態慢慢跟上節奏。`
-        : eastWestStatus === "西強東緩"
-        ? `把你充沛的內在動力，拿來做「不用看別人臉色就能累積」的事（打磨作品、考證照、優化流程），等外在時勢轉旺時一次變現。`
-        : `遇到內外拉扯時，採「二八法則」最安心：只拿 20% 精力或預算去測試新可能，留住 80% 安全底盤，用真實回饋取代胡思亂想。`;
-
-    const actionSteps = [
-      {
-        step: "01",
-        title: "順風主攻點（放大優勢）",
-        detail: `優先借力【${topVote.system}（${topVote.score}分）】的順流勢能，將本季心力聚焦在「${lensMeta.lifeExample}」，順應本命喜用【${bazi.dayMaster.xiYong.join("、")}】屬性環境更能事半功倍。`,
-      },
-      {
-        step: "02",
-        title: "內外節奏校準（雙鏡平衡）",
-        detail:
-          eastWestStatus === "東強西緩"
-            ? `外部窗口已開，先答應卡位並拆解成每週小里程碑，同時用【${humanDesign?.authority.split("（")[0] || "內在直覺"}】幫自己保留喘息空檔。`
-            : eastWestStatus === "西強東緩"
-            ? `內在想法飽滿但外境尚在暖身，把時間投入打磨作品、深化人脈與建立系統，靜待流月順風窗口。`
-            : `拍板前同步核對東方現實條件與西方【${humanDesign?.authority.split("（")[0] || "內在直覺"}】，讓理性與直覺站在同一邊。`,
-      },
-      {
-        step: "03",
-        title: "預先踩煞車（守住底線）",
-        detail: `針對最低分警示【${bottomVote.system}（${bottomVote.score}分）】先立好檢查清單與停損門檻，遇到關鍵抉擇保留 20% 緩衝空間，就能穩穩避開無謂代價。`,
-      },
-    ];
-
-    const dialectic: EastWestDimensionDialectic = {
+    const dialectic: EastWestDimensionDialectic = composeRichDimensionDialectic({
+      dimension,
+      eastWestStatus,
+      signalType,
+      weightedScore,
+      eastAvg,
+      westAvg,
+      eastCoherence,
+      westCoherence,
+      eastVotes,
+      westVotes,
+      topVote,
+      bottomVote,
+      dmGan: bazi.dayMaster.gan,
+      xiYong: bazi.dayMaster.xiYong,
+      hdAuthority: humanDesign?.authority.split("（")[0] || "內在直覺",
+      targetYear,
       eastLensTitle: lensMeta.eastLensTitle,
       westLensTitle: lensMeta.westLensTitle,
       eastMethodology: lensMeta.eastMethodology,
       westMethodology: lensMeta.westMethodology,
-      eastThesis,
-      westThesis,
-      eastEvidenceBullets,
-      westEvidenceBullets,
       eastLifeScene,
       westLifeScene,
-      sharedConsensus,
-      keyDifference,
-      eastCoherence,
-      westCoherence,
-      coherenceNote,
-      divergenceCause,
-      netBenefitUpside,
-      netBenefitCost,
-      synthesisProtocol,
-      actionSteps,
-    };
+      lifeExample: lensMeta.lifeExample,
+    });
 
     return {
       dimension,

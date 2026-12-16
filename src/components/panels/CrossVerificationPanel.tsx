@@ -357,10 +357,17 @@ function DimensionCardV2({
           </div>
         </div>
 
-        {/* 2. Executive Consensus Verdict */}
-        <p className="editorial-prose text-[13.5px] leading-[1.75] text-[var(--text-main)]">
-          {item.consensusVerdict}
-        </p>
+        {/* 2. Domain-Specific Conclusion Title & Executive Verdict */}
+        <div className="space-y-1.5">
+          {item.dialectic?.conclusionTitle && (
+            <div className="text-[13.5px] font-bold tone-brand leading-snug">
+              {item.dialectic.conclusionTitle}
+            </div>
+          )}
+          <p className="editorial-prose text-[13px] leading-[1.75] text-[var(--text-main)]">
+            {item.consensusVerdict}
+          </p>
+        </div>
 
         {/* 3. Visible Structured East vs West Preview */}
         {item.dialectic && (
@@ -585,7 +592,11 @@ function SystemLeaderboardColumn({
 }
 
 /**
- * 4-Stage Structured East vs West Deep Dossier Body for Selected Dimension
+ * 4-Stage Structured East vs West Deep Dossier Body for Selected Dimension:
+ *   STAGE 01: Complete Executive Conclusion (完整分析結論)
+ *   STAGE 02: How This Conclusion Was Derived (結論推導鏈 × 東西完整實盤依據)
+ *   STAGE 03: Staged Lifecycle Narrative (三階段演變敘述：1M -> 3M -> 6M)
+ *   STAGE 04: Concrete Recommendations, Pitfalls & Decision Check (針對結論的實戰建議與避雷)
  */
 function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem }) {
   const d = activeDim.dialectic;
@@ -597,17 +608,19 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
   const wVotes = (activeDim.votes || []).filter((v) => v.camp === "西方");
 
   return (
-    <div className="space-y-5 pt-2">
-      {/* STAGE 01: Executive Synthesis + Shared Consensus vs Key Difference */}
+    <div className="space-y-6 pt-2">
+      {/* =================================================================
+          STAGE 01: COMPLETE EXECUTIVE CONCLUSION (完整分析結論)
+         ================================================================= */}
       <div className="rounded-2xl p-5 sm:p-6 surface-elevated border border-[var(--border-accent)] space-y-4">
-        <div className="flex items-start justify-between gap-3 flex-wrap pb-3 border-b border-[var(--border-subtle)]">
-          <div className="space-y-1">
+        <div className="flex items-start justify-between gap-3 flex-wrap pb-3.5 border-b border-[var(--border-subtle)]">
+          <div className="space-y-1.5 min-w-0 flex-1">
             <div className="text-[10.5px] font-mono tracking-[0.18em] uppercase tone-brand font-bold">
-              STAGE 01 · EXECUTIVE SYNTHESIS
+              STAGE 01 · COMPLETE CONCLUSION · 完整分析結論
             </div>
             <div className="flex items-center gap-2.5 flex-wrap">
-              <h4 className="font-serif-editorial font-bold text-xl text-[var(--text-main)]">
-                {activeDim.dimension}｜東西雙鏡總定調
+              <h4 className="font-serif-editorial font-bold text-xl sm:text-2xl text-[var(--text-main)] leading-snug">
+                {activeDim.dimension}｜{d?.conclusionTitle || "東西雙鏡總定調"}
               </h4>
               <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${plainBadge.pillClass}`}>
                 {plainBadge.label}
@@ -615,7 +628,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
             </div>
           </div>
 
-          <div className="flex items-center gap-4 font-mono">
+          <div className="flex items-center gap-4 font-mono shrink-0">
             <div className="text-center">
               <div className="text-[10px] text-[var(--text-muted)]">東方均分</div>
               <div className="text-lg font-bold tone-jade">{eAvg}</div>
@@ -631,73 +644,120 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
           </div>
         </div>
 
-        <p className="editorial-prose text-[14px] sm:text-[15px] leading-[1.85] text-[var(--text-main)]">
-          {activeDim.consensusVerdict}
-        </p>
+        {/* Rich Multi-Layer Executive Narrative */}
+        <div className="space-y-3">
+          <p className="editorial-prose text-[14px] sm:text-[15px] leading-[1.9] text-[var(--text-main)]">
+            {d?.executiveConclusion || activeDim.consensusVerdict}
+          </p>
+          {d?.executiveConclusion && (
+            <div className="rounded-xl px-4 py-3 surface-card border border-[var(--border-subtle)] text-[12.5px] leading-[1.8] text-[var(--text-secondary)]">
+              <strong className="text-[var(--text-main)]">十脈實盤定位：</strong>
+              {activeDim.consensusVerdict}
+            </div>
+          )}
+        </div>
 
         {d && (
-          <>
-            <div className="rounded-xl px-4 py-3 surface-card border border-[var(--border-subtle)] space-y-1.5">
-              <div className="text-[11.5px] font-bold tone-brand inline-flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5" />
-                生活比喻：為什麼兩邊會這樣說？
-              </div>
-              <p className="text-[13px] leading-[1.8] text-[var(--text-main)]">
-                {d.divergenceCause}
-              </p>
-              <p className="text-xs leading-relaxed text-[var(--text-muted)]">{d.coherenceNote}</p>
-            </div>
-
-            {(d.sharedConsensus || d.keyDifference) && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {d.sharedConsensus && (
-                  <div
-                    className="rounded-xl p-4 surface-card border-l-2 space-y-1.5"
-                    style={{ borderLeftColor: "var(--accent-jade)" }}
-                  >
-                    <div className="text-[11.5px] font-bold tone-jade">
-                      東西共通共識（兩邊都看到的優勢）
-                    </div>
-                    <p className="text-[12.5px] leading-[1.75] text-[var(--text-main)]">
-                      {d.sharedConsensus}
-                    </p>
-                  </div>
-                )}
-                {d.keyDifference && (
-                  <div
-                    className="rounded-xl p-4 surface-card border-l-2 space-y-1.5"
-                    style={{ borderLeftColor: "var(--accent-gold)" }}
-                  >
-                    <div className="text-[11.5px] font-bold tone-gold">
-                      東西觀點差異（為何兩邊切角不同）
-                    </div>
-                    <p className="text-[12.5px] leading-[1.75] text-[var(--text-main)]">
-                      {d.keyDifference}
-                    </p>
-                  </div>
-                )}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {d.sharedConsensus && (
+              <div
+                className="rounded-xl p-4 surface-card border-l-2 space-y-1.5"
+                style={{ borderLeftColor: "var(--accent-jade)" }}
+              >
+                <div className="text-[11.5px] font-bold tone-jade">
+                  東西共通共識（兩邊都看到的優勢）
+                </div>
+                <p className="text-[12.5px] leading-[1.8] text-[var(--text-main)]">
+                  {d.sharedConsensus}
+                </p>
               </div>
             )}
-          </>
+            {d.keyDifference && (
+              <div
+                className="rounded-xl p-4 surface-card border-l-2 space-y-1.5"
+                style={{ borderLeftColor: "var(--accent-gold)" }}
+              >
+                <div className="text-[11.5px] font-bold tone-gold">
+                  東西觀點差異（為何兩邊切角不同）
+                </div>
+                <p className="text-[12.5px] leading-[1.8] text-[var(--text-main)]">
+                  {d.keyDifference}
+                </p>
+              </div>
+            )}
+          </div>
         )}
       </div>
 
-      {/* STAGE 02: Full Side-by-Side Eastern vs Western Viewpoints & Evidence Chains */}
-      <div className="space-y-3">
+      {/* =================================================================
+          STAGE 02: HOW THIS CONCLUSION WAS DERIVED (結論如何而來 × 實盤證據)
+         ================================================================= */}
+      <div className="space-y-4">
         <div className="px-1 flex items-center justify-between gap-2 flex-wrap">
           <div>
             <div className="text-[10.5px] font-mono tracking-[0.18em] uppercase tone-brand font-bold">
-              STAGE 02 · EVIDENCE & METHODOLOGY
+              STAGE 02 · HOW IT WAS DERIVED · 這個結論如何而來
             </div>
             <h4 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
-              東方五脈實盤依據 × 西方五脈實盤依據（逐項完整對照）
+              三步透明推導鏈 × 東西十脈逐項實盤依據
             </h4>
           </div>
           <span className="text-xs text-[var(--text-muted)]">
-            每項觀點皆標註推算方法、星曜格局依據與日常體感
+            公開每套體系的權重、星曜格局依據與仲裁邏輯
           </span>
         </div>
 
+        {/* 3-Step Logical Derivation Chain */}
+        {d?.derivationChain && d.derivationChain.length > 0 && (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+            {d.derivationChain.map((node) => {
+              const pillCls =
+                node.campTag === "東方實算"
+                  ? "pill-jade"
+                  : node.campTag === "西方實算"
+                  ? "pill-gold"
+                  : "pill-indigo";
+              return (
+                <div
+                  key={node.step}
+                  className="surface-card rounded-2xl p-4 border border-[var(--border-subtle)] flex flex-col justify-between gap-3"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] font-bold tone-brand">
+                        STEP {node.step}
+                      </span>
+                      <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${pillCls}`}>
+                        {node.campTag}
+                      </span>
+                    </div>
+                    <h5 className="text-[13px] font-bold text-[var(--text-main)] leading-snug">
+                      {node.title}
+                    </h5>
+                    <p className="text-[12px] leading-[1.8] text-[var(--text-secondary)]">
+                      {node.summary}
+                    </p>
+                  </div>
+                  <div className="pt-2 border-t border-[var(--border-subtle)]/70 text-[11px] font-mono text-[var(--text-muted)]">
+                    關鍵依據：{node.keyAnchor}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {d?.coherenceNote && (
+          <div className="rounded-xl px-4 py-3 surface-elevated border border-[var(--border-subtle)] text-xs leading-relaxed text-[var(--text-secondary)] flex items-start gap-2">
+            <ShieldCheck className="w-4 h-4 tone-jade shrink-0 mt-0.5" />
+            <span>
+              <strong className="text-[var(--text-main)]">陣營內聚度說明：</strong>
+              {d.coherenceNote}
+            </span>
+          </div>
+        )}
+
+        {/* Full Side-by-Side Eastern vs Western Evidence Chains */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Eastern Deep Evidence Column */}
           <div
@@ -731,7 +791,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
 
             <div className="space-y-1">
               <div className="text-[11px] font-bold tone-jade">二、東方綜合判讀</div>
-              <p className="editorial-prose text-[13px] leading-[1.8] text-[var(--text-main)]">
+              <p className="editorial-prose text-[13px] leading-[1.85] text-[var(--text-main)]">
                 {d?.eastThesis || activeDim.consensusVerdict}
               </p>
             </div>
@@ -748,12 +808,12 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
                       className="surface-card rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] space-y-1"
                     >
                       <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-1.5 flex-wrap">
                           <span className="text-xs font-bold text-[var(--text-main)]">
                             {v.system}
                           </span>
                           <span className="text-[10px] font-mono px-1.5 py-0.5 rounded surface-elevated text-[var(--text-muted)]">
-                            {v.basis}
+                            {v.basis} · 比重 {v.weight}%
                           </span>
                         </div>
                         <span
@@ -819,7 +879,7 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
 
             <div className="space-y-1">
               <div className="text-[11px] font-bold tone-gold">二、西方綜合判讀</div>
-              <p className="editorial-prose text-[13px] leading-[1.8] text-[var(--text-main)]">
+              <p className="editorial-prose text-[13px] leading-[1.85] text-[var(--text-main)]">
                 {d?.westThesis || activeDim.consensusVerdict}
               </p>
             </div>
@@ -836,12 +896,12 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
                       className="surface-card rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] space-y-1"
                     >
                       <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-1.5 flex-wrap">
                           <span className="text-xs font-bold text-[var(--text-main)]">
                             {v.system}
                           </span>
                           <span className="text-[10px] font-mono px-1.5 py-0.5 rounded surface-elevated text-[var(--text-muted)]">
-                            {v.basis}
+                            {v.basis} · 比重 {v.weight}%
                           </span>
                         </div>
                         <span
@@ -877,25 +937,132 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
         </div>
       </div>
 
-      {/* STAGE 03: Net-Benefit Breakdown & 3-Step Action Playbook */}
+      {/* =================================================================
+          STAGE 03: STAGED LIFECYCLE NARRATIVE (三階段演變敘述)
+         ================================================================= */}
+      {d?.stagedRoadmap && d.stagedRoadmap.length > 0 && (
+        <div className="rounded-2xl p-5 sm:p-6 surface-elevated border border-[var(--border-subtle)] space-y-4">
+          <div className="flex items-end justify-between gap-2 flex-wrap">
+            <div className="space-y-1">
+              <div className="text-[10.5px] font-mono tracking-[0.18em] uppercase tone-brand font-bold">
+                STAGE 03 · STAGED PROGRESSION · 未來 1–6 個月三階段演變敘述
+              </div>
+              <h4 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
+                從當下破題、核心推進到檢核收網的階段節奏
+              </h4>
+            </div>
+            <span className="text-xs text-[var(--text-muted)]">
+              照階段推進，把抽象結論轉化為可驗證的生活進度
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            {d.stagedRoadmap.map((st, idx) => (
+              <div
+                key={st.phase}
+                className="surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] flex flex-col justify-between gap-3.5"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full pill-gold">
+                      0{idx + 1} · {st.phase}
+                    </span>
+                    <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                      {st.horizon}
+                    </span>
+                  </div>
+                  <h5 className="text-sm font-bold text-[var(--text-main)] leading-snug">
+                    {st.title}
+                  </h5>
+                  <p className="text-[12.5px] leading-[1.85] text-[var(--text-secondary)]">
+                    {st.narrative}
+                  </p>
+                </div>
+
+                <div className="rounded-xl px-3 py-2 surface-elevated border border-[var(--border-subtle)] text-[11.5px] leading-relaxed">
+                  <span className="font-bold tone-jade">檢核里程碑：</span>
+                  <span className="text-[var(--text-main)]">{st.milestone}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* =================================================================
+          STAGE 04: ACTION PLAYBOOK, PITFALLS & DECISION CHECK (針對結論的建議)
+         ================================================================= */}
       {d && (
         <div className="rounded-2xl p-5 sm:p-6 surface-elevated border border-[var(--border-subtle)] space-y-4">
           <div className="space-y-1">
             <div className="text-[10.5px] font-mono tracking-[0.18em] uppercase tone-brand font-bold">
-              STAGE 03 · ACTION PLAYBOOK
+              STAGE 04 · RECOMMENDATIONS & GUARDRAILS · 針對此結論的具體建議
             </div>
             <h4 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
-              淨收益、煞車線與本季三步實戰節奏
+              立刻能做的關鍵行動、避雷盲點與決策自檢
             </h4>
           </div>
 
+          {/* Immediate Moves vs Pitfalls to Avoid */}
+          {(d.immediateMoves || d.pitfallsToAvoid) && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+              {d.immediateMoves && d.immediateMoves.length > 0 && (
+                <div className="lg:col-span-7 rounded-2xl p-4 sm:p-5 surface-card border border-[var(--border-subtle)] space-y-3">
+                  <div className="flex items-center gap-1.5 text-xs font-bold tone-jade">
+                    <CheckCircle2 className="w-4 h-4 shrink-0" />
+                    <span>立刻能落實的 3 項具體建議</span>
+                  </div>
+                  <ol className="space-y-2.5">
+                    {d.immediateMoves.map((move, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2.5 text-[12.5px] leading-[1.8] text-[var(--text-main)]"
+                      >
+                        <span className="w-5 h-5 rounded-md pill-jade font-mono text-[10.5px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                          {idx + 1}
+                        </span>
+                        <span>{move}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+
+              {d.pitfallsToAvoid && d.pitfallsToAvoid.length > 0 && (
+                <div
+                  className="lg:col-span-5 rounded-2xl p-4 sm:p-5 surface-card border-l-2 space-y-3"
+                  style={{ borderLeftColor: "var(--accent-cinnabar)" }}
+                >
+                  <div className="flex items-center gap-1.5 text-xs font-bold tone-cinnabar">
+                    <AlertTriangle className="w-4 h-4 shrink-0" />
+                    <span>這個格局最易踩的 2 個盲點</span>
+                  </div>
+                  <ul className="space-y-2.5">
+                    {d.pitfallsToAvoid.map((pit, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2 text-[12.5px] leading-[1.8] text-[var(--text-secondary)]"
+                      >
+                        <span className="font-mono text-[11px] font-bold tone-cinnabar shrink-0 mt-0.5">
+                          !
+                        </span>
+                        <span>{pit}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Net-Benefit Upside vs Cost */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div
               className="rounded-xl p-4 surface-card border-l-2 space-y-1.5"
               style={{ borderLeftColor: "var(--accent-jade)" }}
             >
-              <div className="text-[11.5px] font-bold tone-jade">最大加分亮點（能贏到什麼）</div>
-              <p className="text-[12.5px] leading-[1.75] text-[var(--text-main)]">
+              <div className="text-[11.5px] font-bold tone-jade">本盤最大加分槓桿（能贏到什麼）</div>
+              <p className="text-[12.5px] leading-[1.8] text-[var(--text-main)]">
                 {d.netBenefitUpside}
               </p>
             </div>
@@ -903,36 +1070,27 @@ function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem 
               className="rounded-xl p-4 surface-card border-l-2 space-y-1.5"
               style={{ borderLeftColor: "var(--accent-cinnabar)" }}
             >
-              <div className="text-[11.5px] font-bold tone-cinnabar">預先踩煞車（風險與盲點）</div>
-              <p className="text-[12.5px] leading-[1.75] text-[var(--text-main)]">
+              <div className="text-[11.5px] font-bold tone-cinnabar">出手前必查煞車線（守住底線）</div>
+              <p className="text-[12.5px] leading-[1.8] text-[var(--text-main)]">
                 {d.netBenefitCost}
               </p>
             </div>
           </div>
 
-          {d.actionSteps && d.actionSteps.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
-              {d.actionSteps.map((st) => (
-                <div
-                  key={st.step}
-                  className="rounded-xl p-4 surface-card border border-[var(--border-subtle)] space-y-1.5"
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded pill-gold">
-                      {st.step}
-                    </span>
-                    <span className="text-xs font-bold text-[var(--text-main)]">{st.title}</span>
-                  </div>
-                  <p className="text-[12px] leading-[1.75] text-[var(--text-secondary)]">
-                    {st.detail}
-                  </p>
-                </div>
-              ))}
+          {/* Decision Check Question */}
+          {d.decisionCheckQuestion && (
+            <div className="rounded-xl px-4 py-3.5 antique-frame space-y-1">
+              <div className="text-[10.5px] font-mono tracking-[0.14em] uppercase tone-gold font-bold">
+                DECISION CHECK · 拍板前問自己這一句
+              </div>
+              <p className="font-serif-editorial text-sm sm:text-[15px] font-bold text-[var(--text-main)] leading-relaxed">
+                {d.decisionCheckQuestion}
+              </p>
             </div>
           )}
 
-          <div className="rounded-xl px-4 py-3.5 surface-card border border-[var(--border-accent)] text-[13px] leading-[1.8] text-[var(--text-main)]">
-            <strong className="tone-brand">十脈合參總結建議：</strong>
+          <div className="rounded-xl px-4 py-3.5 surface-card border border-[var(--border-accent)] text-[13px] leading-[1.85] text-[var(--text-main)]">
+            <strong className="tone-brand">十脈合參總結執行策略：</strong>
             {d.synthesisProtocol}
           </div>
         </div>

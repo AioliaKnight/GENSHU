@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v10.9] — 2026-12-16 — 東西驗證深度重構與第 60 座專屬敘事資料庫：完整結論 × 三步透明推導鏈 × 三階段演變敘述 × 具體實戰建議
+- **全新建立第 60 座專屬資料庫（`src/lib/data/crossVerificationNarrativeDB.ts`，同步更新 `kbManifest.generated.ts` 至 60 座典籍／2065.4 KB／30,943 行）**：
+  - 徹底消除過去六大生活領域共用同一套樣板句與重複比喻的問題，為 **6 大生活領域 × 4 種東西對齊態（共 24 組專屬深度檔案）** 逐一撰寫完全不重複的：**專屬結論標題（`conclusionTitle`）**、**多層次完整分析結論（`executiveConclusion`）**、**三步透明推導鏈（東方實算 → 西方實算 → 十脈仲裁）**、**未來 1–6 個月三階段演變敘述與檢核里程碑（`stagedRoadmap`）**、**3 項立刻能做的具體建議（`immediateMoves`）**、**2 個格局避雷盲點（`pitfallsToAvoid`）** 與 **決策前自我檢核問句（`decisionCheckQuestion`）**。
+  - 內建 **五行喜用實戰落實指南（`XIYONG_PRACTICAL_GUIDE`）** 與 **十大系統白話職責對照（`SYSTEM_PLAIN_ROLE`）**，將使用者的真實日主、喜用神、人類圖內在權威與各系統分數／權重自然織入結論與建議中。
+- **全面升級東西驗證工作台（`src/lib/types/synthesis.ts`、`crossVerificationEngine.ts`、`CrossVerificationPanel.tsx`）**：
+  - 重構 `DeepDialecticDossier` 四階段閱讀動線：**Stage 01 完整分析結論（專屬定調標題 × 多層次敘述 × 共通共識與觀點差異）→ Stage 02 這個結論如何而來（三步透明推導鏈 × 東西五脈逐項實盤依據與比重）→ Stage 03 未來 1–6 個月三階段演變敘述（破題定錨 → 核心推進 → 檢核收網）→ Stage 04 針對結論的具體建議、避雷清單與拍板自檢問句**。
+  - 同步於 Tab 2「六大領域總覽卡」置頂呈現各領域專屬結論標題，一眼就能看懂六大維度的差異化判讀。
+
 ## [v10.8] — 2026-12-16 — 首頁視覺全面對齊全站紙墨渾天儀美學 × 整合共用生辰起盤輸入列（支援姓名、農曆、民國直打與真太陽時出生地）
 - **首頁視覺與全站汝窯素宣／松煙墨硯風格徹底統一（`src/components/landing/LandingPageClient.tsx`、`src/lib/brand.ts`）**：
   - 移除與站內風格割裂的 3D 美術館展覽裝置主圖（`landing-art-day/night`）與浮動光暈，改採全站一致的 **宣紙墨韻 × 青瓷銅金渾天儀星軌（`landing-hero-day/night.jpg`）**、**`antique-frame` 裝幀卡片** 與 **`CelestialArchivalBackdrop` 水墨底紋**。
