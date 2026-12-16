@@ -3,7 +3,11 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BrandEmblem } from "@/components/common/BrandEmblem";
+import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import {
+  QuickBirthChartBar,
+  type QuickBirthPreviewSnapshot,
+} from "@/components/common/birth-profile/QuickBirthChartBar";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { NAV_GROUPS } from "@/components/layout/MobileBottomNav";
 import { BRAND_IDENTITY } from "@/lib/brand";
@@ -14,22 +18,13 @@ import { STORAGE_KEYS } from "@/lib/storage";
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
   Briefcase,
-  Calendar,
   Check,
   ChevronDown,
-  Compass,
-  GitCompare,
   HeartHandshake,
-  Layers,
-  Lock,
-  Orbit,
   Scale,
   ShieldCheck,
   Sparkles,
-  TrendingUp,
-  User,
   Wand2,
 } from "lucide-react";
 
@@ -122,9 +117,9 @@ const PHILOSOPHY_EXTENSIONS = [
   },
   {
     code: "IV",
-    title: "一人專屬展廳",
-    en: "Private Light Gallery",
-    body: "晝夜雙境美術館留白體驗，免註冊即用，生辰與檔案完全留在你的裝置裡。",
+    title: "一人專屬書房",
+    en: "Sovereign Study",
+    body: "汝窯素宣與松煙墨硯晝夜雙境，免註冊即用，生辰與檔案完全留在你的裝置裡。",
   },
 ] as const;
 
@@ -186,10 +181,15 @@ export function LandingPageClient() {
   const [isYin, setIsYin] = useState(false);
   const [showMobileDock, setShowMobileDock] = useState(false);
 
-  // Quick-Start Birth Bar state
-  const [quickDate, setQuickDate] = useState("1993-08-18");
-  const [quickTime, setQuickTime] = useState("09:30");
-  const [quickGender, setQuickGender] = useState<"male" | "female">("female");
+  // Live snapshot synced from QuickBirthChartBar to Hero preview card
+  const [previewSnapshot, setPreviewSnapshot] = useState<QuickBirthPreviewSnapshot>({
+    name: "",
+    gender: "female",
+    dateLabel: "陽曆 1993-08-18",
+    timeLabel: "09:30 巳時",
+    cityLabel: "台北",
+    hasSavedMemory: false,
+  });
 
   // Backward compatibility: auto-redirect legacy /?tab=xxx bookmarks to canonical routes
   useEffect(() => {
@@ -233,30 +233,7 @@ export function LandingPageClient() {
     }
   };
 
-  const handleQuickStart = (e: React.FormEvent) => {
-    e.preventDefault();
-    const [yStr, mStr, dStr] = quickDate.split("-");
-    const [hStr, minStr] = quickTime.split(":");
-    const draft = {
-      name: "緣主",
-      year: Number(yStr) || 1993,
-      month: Number(mStr) || 8,
-      day: Number(dStr) || 18,
-      hour: Number(hStr) || 9,
-      minute: Number(minStr) || 30,
-      gender: quickGender,
-      longitude: 121.5654,
-      latitude: 25.033,
-      timezoneOffset: 8,
-      targetYear: new Date().getFullYear(),
-    };
-    try {
-      window.localStorage.setItem(STORAGE_KEYS.LAST_FORM, JSON.stringify(draft));
-    } catch {
-      // ignore storage quota errors
-    }
-    router.push("/overview");
-  };
+
 
   const activeLayer = NAV_GROUPS[activeLayerIdx] ?? NAV_GROUPS[0];
 
@@ -310,21 +287,14 @@ export function LandingPageClient() {
       </header>
 
       <main id="main-content" className="flex-1">
-        {/* 2. Contemporary Art-Gallery Editorial Hero */}
+        {/* 2. Studio-Aligned Xuan-Paper & Armillary Hero */}
         <section className="relative overflow-hidden border-b border-[var(--border-subtle)]/80">
-          {/* Ambient James-Turrell-inspired Atmospheric Light Field */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 right-[-10%] w-[520px] h-[520px] rounded-full blur-3xl opacity-35"
-            style={{
-              background:
-                "radial-gradient(circle, var(--accent-brand) 0%, var(--accent-gold) 45%, transparent 72%)",
-            }}
-          />
+          {/* Subtle Sumi-e Ink Wash Backdrop matching Studio Pages */}
+          <CelestialArchivalBackdrop motif="sumi" className="opacity-35" />
 
-          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              {/* Left 7 Cols: Modern Editorial Typography & Metrics */}
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-18">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              {/* Left 7 Cols: Editorial Typography & Metrics */}
               <div className="lg:col-span-7 space-y-6 order-2 lg:order-1">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full surface-elevated border border-[var(--border-subtle)] text-[10.5px] font-mono tracking-[0.16em] uppercase text-[var(--text-muted)]">
                   <span
@@ -335,8 +305,8 @@ export function LandingPageClient() {
                 </div>
 
                 <div className="space-y-4">
-                  <h1 className="text-[32px] sm:text-5xl lg:text-[54px] font-bold tracking-[-0.02em] leading-[1.14] text-[var(--text-main)]">
-                    在光影與星曆之間
+                  <h1 className="text-[32px] sm:text-5xl lg:text-[52px] font-bold tracking-[-0.02em] leading-[1.15] text-[var(--text-main)]">
+                    在星曆與古籍之間
                     <span className="block mt-1.5 font-serif-editorial font-normal tone-brand text-[25px] sm:text-[36px] lg:text-[40px] tracking-[0.04em]">
                       讀懂你的本命盤與流年節律
                     </span>
@@ -347,15 +317,15 @@ export function LandingPageClient() {
                   </p>
                 </div>
 
-                {/* Primary & Secondary Modern Pill CTAs */}
+                {/* Primary & Secondary CTAs */}
                 <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <Link
-                    href="/overview"
+                  <a
+                    href="#quick-start-form"
                     className="btn-imperial btn-tactile px-6 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2"
                   >
-                    <span>{hasSavedProfile ? "回到我的專屬命盤" : "立即免費生成出廠手冊"}</span>
+                    <span>{hasSavedProfile ? "修改或續看我的命盤" : "立即輸入生辰起盤"}</span>
                     <ArrowRight className="w-4 h-4" />
-                  </Link>
+                  </a>
                   <Link
                     href="/cross"
                     className="btn-secondary btn-tactile px-5 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-1.5"
@@ -365,7 +335,7 @@ export function LandingPageClient() {
                   </Link>
                 </div>
 
-                {/* Swiss Architectural 4-Metric Hairline Strip */}
+                {/* Architectural 4-Metric Hairline Strip */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 pt-6 border-t border-[var(--border-subtle)]/80">
                   {[
                     { value: `${KB_MANIFEST.dbFileCount}`, unit: "座", label: "東西方古典原典" },
@@ -389,135 +359,83 @@ export function LandingPageClient() {
                 </div>
               </div>
 
-              {/* Right 5 Cols: Contemporary Art Gallery Sculpture Frame + Floating Frosted Specimen */}
+              {/* Right 5 Cols: Studio-Consistent Antique-Frame Armillary + Live Dossier Preview */}
               <div className="lg:col-span-5 order-1 lg:order-2">
-                <div className="relative rounded-2xl overflow-hidden border border-[var(--border-subtle)] surface-card">
-                  {/* Contemporary Art Light Installation (Auto Yang/Yin Swap) */}
-                  <div className="relative aspect-[16/11] sm:aspect-[16/10] lg:aspect-[4/5] w-full overflow-hidden">
+                <div className="antique-frame rounded-2xl overflow-hidden flex flex-col">
+                  {/* Authentic Xuan-Paper / Pine-Soot Armillary Sphere Visual (Auto Yang/Yin Swap) */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)]/80">
                     <img
-                      src="/brand/landing-art-day.jpg"
-                      alt="GENSHU 玄樞 — 當代美術館石雕與天文光影裝置（陽面）"
-                      className="w-full h-full object-cover object-center brand-backdrop-day"
+                      src="/brand/landing-hero-day.jpg"
+                      alt="GENSHU 玄樞 — 汝窯素宣與青瓷渾天儀星軌（陽面）"
+                      className="w-full h-full object-cover object-right brand-backdrop-day"
                     />
                     <img
-                      src="/brand/landing-art-night.jpg"
-                      alt="GENSHU 玄樞 — 當代夜墨星軌光影裝置（陰面）"
-                      className="w-full h-full object-cover object-center brand-backdrop-night"
+                      src="/brand/landing-hero-night.jpg"
+                      alt="GENSHU 玄樞 — 松煙墨硯與銅金渾天儀星軌（陰面）"
+                      className="w-full h-full object-cover object-right brand-backdrop-night"
                     />
-                    {/* Minimalist Top Exhibition Index Tag */}
-                    <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--bg-page)]/82 backdrop-blur-md border border-[var(--border-subtle)] text-[10px] font-mono tracking-[0.14em] uppercase text-[var(--text-main)]">
-                      <span>FIG. 01</span>
-                      <span className="opacity-40">/</span>
-                      <span>LIGHT × ORBIT</span>
+                    <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--bg-page)]/86 backdrop-blur-md border border-[var(--border-subtle)] text-[10px] font-mono tracking-[0.12em] uppercase text-[var(--text-main)]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)]" />
+                      <span>ASTROLABE · 真太陽時星曆</span>
+                    </div>
+                  </div>
+
+                  {/* Live Synchronized Dossier Specimen matching Studio BirthProfileForm */}
+                  <div className="p-4 sm:p-5 space-y-3 bg-[var(--bg-card)]/92">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div
+                          className={`w-9 h-9 rounded-xl flex items-center justify-center font-serif-editorial font-bold text-sm shrink-0 ${
+                            previewSnapshot.gender === "male"
+                              ? "monogram-seal-male"
+                              : "monogram-seal-female"
+                          }`}
+                        >
+                          {(previewSnapshot.name || "緣").slice(0, 1)}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5">
+                            <span className="font-serif-editorial text-sm font-bold text-[var(--text-main)] truncate">
+                              {previewSnapshot.name || "你的專屬命盤"}
+                            </span>
+                            <span className="text-[10px] px-1.5 py-0.5 rounded-md surface-elevated text-[var(--text-muted)] font-semibold">
+                              {previewSnapshot.gender === "male" ? "乾造" : "坤造"}
+                            </span>
+                          </div>
+                          <div className="text-[10.5px] font-mono text-[var(--text-muted)] truncate">
+                            {previewSnapshot.dateLabel} · {previewSnapshot.timeLabel} · {previewSnapshot.cityLabel}
+                          </div>
+                        </div>
+                      </div>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full pill-jade font-bold shrink-0">
+                        東西同頻 92%
+                      </span>
                     </div>
 
-                    {/* Floating Frosted-Glass Live Specimen Preview */}
-                    <div className="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 rounded-xl p-3.5 sm:p-4 bg-[var(--bg-page)]/86 backdrop-blur-xl border border-[var(--border-subtle)] space-y-2.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10.5px] font-mono tracking-[0.14em] uppercase tone-brand font-bold">
-                          SPECIMEN · 十脈本命合參預覽
-                        </span>
-                        <span className="text-[10.5px] font-mono px-2 py-0.5 rounded-full pill-jade font-bold">
-                          東西同頻 92%
-                        </span>
+                    <div className="grid grid-cols-2 gap-2 text-[11px]">
+                      <div className="rounded-xl px-3 py-2 surface-elevated border border-[var(--border-subtle)]">
+                        <div className="text-[10px] text-[var(--text-muted)]">東方五脈・外境時勢</div>
+                        <div className="font-mono font-bold tone-jade mt-0.5">84 分 · 內聚 88%</div>
                       </div>
-                      <div className="grid grid-cols-2 gap-2 text-[11px]">
-                        <div className="rounded-lg px-2.5 py-1.5 surface-card/90 border border-[var(--border-subtle)]">
-                          <div className="text-[10px] text-[var(--text-muted)]">東方五脈・外境時勢</div>
-                          <div className="font-mono font-bold tone-jade mt-0.5">84 分 · 內聚 88%</div>
-                        </div>
-                        <div className="rounded-lg px-2.5 py-1.5 surface-card/90 border border-[var(--border-subtle)]">
-                          <div className="text-[10px] text-[var(--text-muted)]">西方五脈・內在動能</div>
-                          <div className="font-mono font-bold tone-gold mt-0.5">79 分 · 內聚 85%</div>
-                        </div>
+                      <div className="rounded-xl px-3 py-2 surface-elevated border border-[var(--border-subtle)]">
+                        <div className="text-[10px] text-[var(--text-muted)]">西方五脈・內在動能</div>
+                        <div className="font-mono font-bold tone-gold mt-0.5">79 分 · 內聚 85%</div>
                       </div>
-                      <p className="text-[11px] leading-snug text-[var(--text-secondary)]">
-                        淨收益焦點：順勢放大核心代表作；煞車線：重大簽約前複核條款並保留安全底盤。
-                      </p>
                     </div>
+
+                    <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                      淨收益焦點：順勢放大核心代表作；煞車線：重大簽約前複核條款並保留安全底盤。
+                    </p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* 3. Architectural Quick-Start Birth Bar (Zero Friction, 16px Mobile Inputs) */}
-            <form
-              onSubmit={handleQuickStart}
-              className="mt-8 sm:mt-10 rounded-2xl p-4 sm:p-5 surface-card border border-[var(--border-subtle)] shadow-sm"
-            >
-              <div className="flex flex-col lg:flex-row lg:items-end gap-3.5">
-                <div className="lg:w-56 shrink-0 space-y-1">
-                  <div className="text-[10.5px] font-mono tracking-[0.16em] uppercase tone-brand font-bold">
-                    QUICK START · 免註冊即算
-                  </div>
-                  <div className="text-sm font-bold text-[var(--text-main)]">
-                    30 秒開啟你的十脈總覽
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
-                  <label className="space-y-1 block">
-                    <span className="text-[11px] font-medium text-[var(--text-muted)] inline-flex items-center gap-1">
-                      <Calendar className="w-3 h-3" /> 陽曆出生日期
-                    </span>
-                    <input
-                      id="qs-date"
-                      type="date"
-                      value={quickDate}
-                      onChange={(e) => setQuickDate(e.target.value)}
-                      className="w-full h-11 px-3 rounded-xl surface-elevated border border-[var(--border-subtle)] text-base sm:text-sm font-mono text-[var(--text-main)] focus:border-[var(--accent-brand)]"
-                      required
-                    />
-                  </label>
-
-                  <label className="space-y-1 block">
-                    <span className="text-[11px] font-medium text-[var(--text-muted)] inline-flex items-center gap-1">
-                      <Orbit className="w-3 h-3" /> 出生時間（可事後調）
-                    </span>
-                    <input
-                      id="qs-time"
-                      type="time"
-                      value={quickTime}
-                      onChange={(e) => setQuickTime(e.target.value)}
-                      className="w-full h-11 px-3 rounded-xl surface-elevated border border-[var(--border-subtle)] text-base sm:text-sm font-mono text-[var(--text-main)] focus:border-[var(--accent-brand)]"
-                    />
-                  </label>
-
-                  <div className="space-y-1">
-                    <span className="text-[11px] font-medium text-[var(--text-muted)] inline-flex items-center gap-1">
-                      <User className="w-3 h-3" /> 命造性別（大運順逆）
-                    </span>
-                    <div className="grid grid-cols-2 gap-1.5 h-11 p-1 rounded-xl surface-elevated border border-[var(--border-subtle)]">
-                      {(["female", "male"] as const).map((val) => {
-                        const active = quickGender === val;
-                        return (
-                          <button
-                            key={val}
-                            type="button"
-                            onClick={() => setQuickGender(val)}
-                            className={`rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                              active
-                                ? "btn-imperial"
-                                : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                            }`}
-                          >
-                            {val === "female" ? "女命" : "男命"}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  className="btn-imperial btn-tactile h-11 px-6 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer"
-                >
-                  <span>立即排盤</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </form>
+            {/* 3. Unified Quick-Start Birth Chart Bar (With Name, Calendar, Unknown-Time & City) */}
+            <QuickBirthChartBar
+              onLaunch={(path) => router.push(path)}
+              onSnapshotChange={setPreviewSnapshot}
+            />
           </div>
         </section>
 
@@ -798,7 +716,7 @@ export function LandingPageClient() {
                   </h3>
                 </div>
                 <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md leading-relaxed">
-                  把我們對真實、精準與私人留白的堅持，寫在展廳最顯眼的地方。
+                  把我們對真實、精準與私人留白的堅持，刻在玄樞的每一頁尺規裡。
                 </p>
               </div>
 
@@ -849,7 +767,7 @@ export function LandingPageClient() {
                   className="btn-secondary btn-tactile px-4 py-2.5 rounded-full text-xs font-semibold inline-flex items-center gap-2 self-start md:self-auto cursor-pointer shrink-0"
                 >
                   <Sparkles className="w-3.5 h-3.5 tone-gold" />
-                  <span>切換體驗：{isYin ? "陽・白日美術館" : "陰・深夜松煙墨"}</span>
+                  <span>切換體驗：{isYin ? "陽・汝窯素宣" : "陰・松煙墨硯"}</span>
                 </button>
               </div>
 
@@ -1173,8 +1091,10 @@ export function LandingPageClient() {
               })}
             </div>
 
-            {/* Minimal Closing Gallery Banner */}
-            <div className="rounded-2xl p-7 sm:p-10 surface-card border border-[var(--border-subtle)] text-center space-y-5">
+            {/* Studio-Aligned Closing Banner */}
+            <div className="relative overflow-hidden rounded-2xl p-7 sm:p-10 antique-frame text-center space-y-5">
+              <CelestialArchivalBackdrop motif="celestial" className="opacity-30" />
+              <div className="relative z-10 space-y-5">
               <div className="text-[10.5px] font-mono tracking-[0.22em] uppercase tone-gold font-bold">
                 GENSHU · 玄樞 · HTTPS://WWW.GENSHU.APP
               </div>
@@ -1199,6 +1119,7 @@ export function LandingPageClient() {
                   <Sparkles className="w-4 h-4 tone-gold" />
                   <span>先抽一張塔羅</span>
                 </Link>
+              </div>
               </div>
             </div>
           </div>

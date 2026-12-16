@@ -75,7 +75,7 @@ export const BRAND_IDENTITY = {
   legacyEnName: "MingLi Studio",
   fullName: "GENSHU · 玄樞",
   tagline: "GENSHU｜在光影與星曆之間，讀懂你的本命盤與流年節律",
-  shortSubtitle: "Architecture of Self · 東西十脈自我覺察展館",
+  shortSubtitle: "Architecture of Self · 東西十脈自我覺察平台",
   englishTagline: "GENSHU — Architecture of Self, Illuminated · East-West Dual-Mirror Synthesis",
   cisMotto: "一陰一陽之謂道，去繁存真謂之樞。",
   themeNames: {
@@ -83,12 +83,12 @@ export const BRAND_IDENTITY = {
     yin: "陰 · 松煙墨硯",
   },
   brandStory: {
-    eyebrow: "ABOUT GENSHU · 品牌策展序言",
+    eyebrow: "ABOUT GENSHU · 品牌序言",
     headline: "在光影與星曆之間，讀懂你的本命盤與流年節律。",
     subheadline:
-      "以四柱八字與紫微飛星觀測外在時勢，以西洋星盤與人類圖內在權威映照心境潮汐——GENSHU 為現代生活者打造的隨身自我覺察展館。",
+      "以四柱八字與紫微飛星觀測外在時勢，以西洋星盤與人類圖內在權威映照心境潮汐——GENSHU 為現代生活者打造的隨身星曆書房。",
     paragraphs: [
-      "每個人來到這個世界時，都帶著一張獨一無二的本命盤——如同每件當代雕塑各有紋理，每座建築各有採光角度。在快速運轉的日常裡，真正稀缺的是一段能安靜下來、看清自己此刻流年位置與五行氣場的留白時間。",
+      "每個人來到這個世界時，都帶著一張獨一無二的本命盤——如同每枚印章各有刻紋，每座建築各有採光角度。在快速運轉的日常裡，真正稀缺的是一段能安靜下來、看清自己此刻流年位置與五行氣場的留白時間。",
       `AI 時代為當代命理學帶來了跨體系整理與白話轉譯的新契機，而 GENSHU（玄樞）更進一步守住「零 AI 幻覺」的精密底線：以秒級真太陽時與實算天文星曆為建築骨架，將 ${KB_MANIFEST.dbFileCount} 座橫跨東西方的經典原典結構化，首次讓東方五脈（四柱八字、紫微斗數、姓名五格、奇門遁甲、玄空風水）與西方五脈（西洋星盤行運、人類圖、偉特塔羅、印度月宿、靈數盧恩）並肩站在同一道光束下十脈合參。`,
       "東方擅長描繪外在世界的季節更迭、喜用神旺衰與大運流年風向；西方擅長映照內心深處的心理原型、內在權威與能量潮汐。當兩面鏡子在 GENSHU 同時亮起，你的天賦主場會自然浮現，而外境與心境的時間差也變得一目了然。讀懂本命盤，就像翻開一本只為你印製的生活散文集——安靜、精準，且充滿向前的餘裕。",
     ],
@@ -198,16 +198,16 @@ export const BRAND_IDENTITY = {
       title: "十脈雙鏡合參｜當外在流年遇見內在潮汐",
       english: "Resonance & Divergence",
       summary:
-        "獨家將東方五脈（觀測外在流年時勢與格局承載）與西方五脈（映照心理原型、內在權威與能量電量）放進同一座展廳交叉印證，讓天賦主場與內外時間差一目了然。",
+        "獨家將東方五脈（觀測外在流年時勢與格局承載）與西方五脈（映照心理原型、內在權威與能量電量）並置於同一星曆座標交叉印證，讓天賦主場與內外時間差一目了然。",
       evidence: "東西十脈六維合參 × 生活化進退節奏",
     },
     {
       id: "manual",
-      code: "04 · PRIVATE LIGHT GALLERY",
-      title: "一人專屬展廳｜晝夜光影美學與絕對私密",
+      code: "04 · SOVEREIGN STUDY",
+      title: "一人專屬書房｜汝窯素宣、松煙墨硯與絕對私密",
       english: "Calm & Sovereign Privacy",
       summary:
-        "以瑞士建築細線與大尺度留白砌出陽（汝窯素宣）與陰（松煙墨硯）雙境空間；免註冊即可走進 GENSHU，本命檔案與覺察筆記完全留存在個人裝置本機。",
+        "以宋代汝窯素宣與深夜松煙墨硯砌出晝夜雙境閱讀空間；免註冊即可走進 GENSHU，本命檔案與覺察筆記完全留存在個人裝置本機。",
       evidence: "零廣告干擾・生辰資料僅存本機不外流",
     },
   ] as BrandPillar[],
@@ -257,7 +257,7 @@ export const BRAND_IDENTITY = {
         glyph: "GENSHU",
         roman: "PRIMARY WORDMARK",
         source: "Architecture of Self, Illuminated",
-        meaning: "代表這座隨身光影美術館的國際品牌識別——以克制清晰的碑銘字體，連結東西方十套本命與流年覺察傳統。",
+        meaning: "代表這座隨身星曆書房的國際品牌識別——以克制清晰的碑銘字體，連結東西方十套本命與流年覺察傳統。",
       },
       {
         glyph: "玄",
@@ -306,21 +306,21 @@ export const BRAND_IDENTITY = {
     },
   ] as BrandVowItem[],
   aestheticCharter: {
-    eyebrow: "AESTHETIC CHARTER · 策展美學主張",
-    title: "把自我探索，放進一座安靜的光影美術館",
-    subtitle: "我們相信，真正能幫助人冷靜思考的命理介面，應當像走進一座建築光影展廳——克制、清透、毫無壓迫感。",
+    eyebrow: "AESTHETIC CHARTER · 紙墨美學主張",
+    title: "把自我探索，放進一座安靜的星曆書房",
+    subtitle: "我們相信，真正能幫助人冷靜思考的命理介面，應當像攤開一卷宣紙古籍與精密渾天儀——克制、清透、毫無壓迫感。",
     principles: [
       {
         code: "A · SPACE",
         title: "留白即呼吸",
         en: "Architectural Breathing Room",
-        detail: "拿掉繁雜的彈窗與閃爍按鈕，以瑞士策展細線與大尺度留白，讓每一行本命與流年洞察都有被細讀的空間。",
+        detail: "拿掉繁雜的彈窗與閃爍按鈕，以克制細線與大尺度留白，讓每一行本命與流年洞察都有被細讀的空間。",
       },
       {
         code: "B · DUALITY",
         title: "晝夜陰陽雙境",
         en: "Yang & Yin Atmosphere",
-        detail: "白日呈現如美術館晨光般的汝窯素宣，夜間切換為深邃沉靜的松煙墨硯，陪你度過每一個深夜復盤與清晨起心動念。",
+        detail: "白日呈現溫潤清透的汝窯素宣，夜間切換為深邃沉靜的松煙墨硯，陪你度過每一個深夜復盤與清晨起心動念。",
       },
       {
         code: "C · SERENITY",

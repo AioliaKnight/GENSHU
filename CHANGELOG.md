@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v10.8] — 2026-12-16 — 首頁視覺全面對齊全站紙墨渾天儀美學 × 整合共用生辰起盤輸入列（支援姓名、農曆、民國直打與真太陽時出生地）
+- **首頁視覺與全站汝窯素宣／松煙墨硯風格徹底統一（`src/components/landing/LandingPageClient.tsx`、`src/lib/brand.ts`）**：
+  - 移除與站內風格割裂的 3D 美術館展覽裝置主圖（`landing-art-day/night`）與浮動光暈，改採全站一致的 **宣紙墨韻 × 青瓷銅金渾天儀星軌（`landing-hero-day/night.jpg`）**、**`antique-frame` 裝幀卡片** 與 **`CelestialArchivalBackdrop` 水墨底紋**。
+  - 首頁右側「命造合參預覽卡」與下方快速輸入列即時雙向連動，同步呈現與工作台一致的 `monogram-seal` 姓名印章、乾／坤造、日期時辰與出生地經度，並統一品牌書房語彙（`陽・汝窯素宣`／`陰・松煙墨硯`）。
+- **整合並優化首頁與工作台命盤輸入 UI（`src/components/common/birth-profile/QuickBirthChartBar.tsx`、`BirthProfileFormSteps.tsx`）**：
+  - 全新建立共用元件 `QuickBirthChartBar`，於首頁補齊 **姓名／稱呼（連動五格姓名學）**、**陽曆／農曆（含閏月）**、**鍵盤直打民國年／8 碼日期**、**時辰待定（三柱自適應）** 與 **42 城出生地真太陽時選擇**，並與 `STORAGE_KEYS.LAST_FORM` 完整 `BirthFormState` 雙向同步，支援一鍵進入 `/overview` 或直達 `/cross`。
+  - 同步優化站內 `BirthProfileFormSteps`：統一行動版 `16px` 防縮放輸入框字級，並將年代快跳與熱門城市改為清爽 `flex-wrap` 排列。
+
 ## [v10.7] — 2026-12-16 — 東西驗證頁面全面重構：四階段結構化深度論證工作台與完整東西實盤證據鏈
 - **擴充東西論證型別與實盤語料深度（`src/lib/types/synthesis.ts`、`src/lib/engines/crossVerificationEngine.ts`）**：
   - 為 `EastWestDimensionDialectic` 補齊完整的結構化剖析欄位：`eastMethodology` / `westMethodology`（東西方古典與星曆推算依據）、`eastEvidenceBullets` / `westEvidenceBullets`（逐系統實盤證據鏈）、`eastLifeScene` / `westLifeScene`（依分數區間校準的現實與內在體感）、`sharedConsensus`（兩邊共通共識）、`keyDifference`（兩邊觀點差異）與 `actionSteps`（三步驟實戰節奏）。

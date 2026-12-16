@@ -138,7 +138,7 @@ export function BirthProfileFormSteps({
               placeholder="例如：陳宇軒、林雅婷"
               value={state.name}
               onChange={(e) => onChange({ name: e.target.value })}
-              className="w-full rounded-xl px-3.5 py-2.5 text-sm mingli-field"
+              className="w-full rounded-xl px-3.5 py-2.5 text-base sm:text-sm mingli-field"
             />
           </div>
 
@@ -152,7 +152,7 @@ export function BirthProfileFormSteps({
               placeholder="選填（例：Leo、小軒）"
               value={state.formerName}
               onChange={(e) => onChange({ formerName: e.target.value })}
-              className="w-full rounded-xl px-3.5 py-2.5 text-sm mingli-field"
+              className="w-full rounded-xl px-3.5 py-2.5 text-base sm:text-sm mingli-field"
             />
           </div>
 
@@ -302,7 +302,7 @@ export function BirthProfileFormSteps({
               }}
               placeholder="輸入 1992-08-18、19920818 或 民81/8/18"
               aria-label="出生日期（可手動輸入或點右側日曆選取）"
-              className="flex-1 min-w-0 bg-transparent py-1 text-sm font-mono font-bold text-[var(--text-main)] focus:outline-none"
+              className="flex-1 min-w-0 bg-transparent py-1 text-base sm:text-sm font-mono font-bold text-[var(--text-main)] focus:outline-none"
             />
 
             {/* Live ROC / Lunar Reference Tag */}
@@ -435,7 +435,7 @@ export function BirthProfileFormSteps({
           )}
 
           {/* Decade Quick Jump Chips */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pt-0.5 pb-0.5 no-scrollbar text-[11px]">
+          <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px]">
             <span className="text-[var(--text-muted)] shrink-0 font-semibold">年代快跳：</span>
             {[1965, 1975, 1985, 1990, 1995, 2000, 2005].map((y) => (
               <button
@@ -550,7 +550,7 @@ export function BirthProfileFormSteps({
                     }}
                     placeholder="輸入 09:30 或 0930"
                     aria-label="出生時間（可手動輸入或點右側時鐘選取）"
-                    className="flex-1 min-w-0 bg-transparent py-1 text-sm font-mono font-bold text-[var(--text-main)] focus:outline-none"
+                    className="flex-1 min-w-0 bg-transparent py-1 text-base sm:text-sm font-mono font-bold text-[var(--text-main)] focus:outline-none"
                   />
 
                   {/* Integrated Native Time Picker Icon */}
@@ -681,7 +681,7 @@ export function BirthProfileFormSteps({
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar text-[11px]">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
             {hotCityItems.map((hc) => (
               <button
                 key={hc.label}
