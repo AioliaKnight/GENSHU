@@ -42,6 +42,7 @@ export * as VedicPanchangDB from "./vedicPanchangDB";
 // ==================== 人類圖、卡巴拉生命之樹與基因天命 (Human Design, Kabbalah & Gene Keys) ====================
 export * as HumanDesignChannelsDB from "./humanDesignChannelsDB";
 export * as HumanDesignBridgingDB from "./humanDesignBridgingDB";
+export * as HumanDesignCompositeDB from "./humanDesignCompositeDB";
 export * as KabbalahTreeDB from "./kabbalahTreeDB";
 export * as KabbalahGematriaLexiconDB from "./kabbalahGematriaLexiconDB";
 export * as KabbalahPlainGuideDB from "./kabbalahPlainGuideDB";

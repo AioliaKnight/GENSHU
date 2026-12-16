@@ -22,6 +22,8 @@ import { calculateBazi, ELEMENT_CONTROLS, ELEMENT_PRODUCES } from "./baziEngine"
 import { resolveSolarBirthInput } from "./birthInputResolver";
 import { calculateNatalChart } from "./natalChartEngine";
 import { calculateZiWei } from "./ziweiEngine";
+import { calculateHumanDesign } from "./humanDesignEngine";
+import { analyzeHumanDesignComposite } from "../data/humanDesignCompositeDB";
 
 // Compatibility Synastry (Three-System Deep Engine: BaZi + ZiWei 48-Palace Flying SiHua + Western 7-Planet 28-Pair Synastry + 3 Distinct Lenses)
 export function calculateCompatibility(personA: BirthInput, personB: BirthInput): CompatibilityResult {
@@ -29,6 +31,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
   const resolvedB = resolveSolarBirthInput(personB).resolved;
   const a = calculateBazi(resolvedA);
   const b = calculateBazi(resolvedB);
+  const hdComposite = analyzeHumanDesignComposite(calculateHumanDesign(resolvedA), calculateHumanDesign(resolvedB));
 
   const highlights: string[] = [];
   const cautions: string[] = [];
@@ -672,6 +675,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
         { title: "事業合夥與分工建議", tone: "gold", body: archetypeEntry.businessScript },
         { title: "財務觀念與共同理財", tone: "jade", body: archetypeEntry.moneyScript },
         { title: "吵架降溫與修復暗號", tone: "indigo", body: archetypeEntry.conflictResetScript },
+        { title: `人類圖合盤連線（${hdComposite.definitionProfile.ratioKey}）`, tone: "indigo", body: `${hdComposite.overallSummary} ${hdComposite.classicalNote}` },
         { title: "專業理法與典籍緣故", tone: "gold", body: classicalRationale },
       ],
       actionRules,
@@ -705,6 +709,11 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
           title: "情緒安全與依附需求",
           tone: "indigo",
           body: `月亮${ncA.moonSign}（甲）遇上月亮${ncB.moonSign}（乙）：${stemTraitA.romanceNeed}；而對方的核心安全感密碼是「${stemTraitB.romanceNeed}」。`,
+        },
+        {
+          title: `人類圖電磁與妥協通道（${hdComposite.definitionProfile.ratioKey}）`,
+          tone: "jade",
+          body: hdComposite.romanceSummary,
         },
         {
           title: "同居生活與日常公約",
@@ -768,6 +777,11 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
           title: "溝通效率與資金流控管",
           tone: "indigo",
           body: `${archetypeEntry.moneyScript}${topBizAsp ? ` 西洋比較盤【甲${topBizAsp.planetA}×乙${topBizAsp.planetB} ${topBizAsp.type}】進一步強化你們在策略與資源上的對齊。` : ""}`,
+        },
+        {
+          title: `人類圖合夥能量連線（${hdComposite.definitionProfile.ratioKey}）`,
+          tone: "indigo",
+          body: hdComposite.businessSummary,
         },
         {
           title: "合夥地雷與防火牆條款",

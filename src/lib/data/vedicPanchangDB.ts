@@ -181,6 +181,8 @@ export function computeVedicPanchangAndD9(params: {
   yoga: VedicYogaCanon;
   navamshaMoon: VedicNavamshaSignCanon;
   sadeSati: VedicSadeSatiCanon;
+  dasamsaSun: VedicDasamsaSignCanon;
+  karana: VedicKaranaCanon;
 } {
   const norm = (d: number) => ((d % 360) + 360) % 360;
   const siderealSun = norm(params.tropicalSunDeg - params.ayanamsa);
@@ -212,10 +214,98 @@ export function computeVedicPanchangAndD9(params: {
     else if (rel === 1) phase = "setting";
   }
 
+  const d10SunIdx = computeDasamsaSignIndex(siderealSun);
+  const dasamsaSun = VEDIC_DASAMSA_12_DB[d10SunIdx] || VEDIC_DASAMSA_12_DB[0];
+  const karana = computeVedicKarana(diffMoonSun);
+
   return {
     tithi,
     yoga,
     navamshaMoon,
     sadeSati: VEDIC_SADE_SATI_PHASES_DB[phase],
+    dasamsaSun,
+    karana,
   };
+}
+export interface VedicDasamsaSignCanon {
+  d10SignIndex: number;
+  signZh: string;
+  sanskrit: string;
+  careerArchetype: string;
+  executiveGuide: string;
+  classicalBasis: string;
+}
+
+export interface VedicKaranaCanon {
+  nameZh: string;
+  sanskrit: string;
+  category: "可動半月日（Chara）" | "固定半月日（Sthira）";
+  deity: string;
+  quality: "大吉" | "吉" | "中性" | "慎行";
+  plainGuide: string;
+}
+
+/**
+ * 印度吠陀占星 D10 十分盤（Dasamsa）十二星座事業成就典籍庫
+ * 參照開源專案 northtara/jyotishganit 與 VedAstro/VedAstro（★693），依《Brihat Parashara Hora Shastra》第 6 章法則精算。
+ */
+export const VEDIC_DASAMSA_12_DB: VedicDasamsaSignCanon[] = [
+  { d10SignIndex: 0, signZh: "牡羊座", sanskrit: "Mesha", careerArchetype: "開荒拓局・獨立領航", executiveGuide: "適合開創型事業、從零到一的新品線、創業主理或高自主權專案負責人。", classicalBasis: "《BPHS・Dasamsa》火星主宰 D10：事業貴在果斷開局與獨立擔當。" },
+  { d10SignIndex: 1, signZh: "金牛座", sanskrit: "Vrishabha", careerArchetype: "實業資產・美學變現", executiveGuide: "擅長打造高質感品牌、財務資產管理、實體供應鏈與長線穩定現金流。", classicalBasis: "《BPHS・Dasamsa》金星主宰 D10：事業以品味累積與實質財富見長。" },
+  { d10SignIndex: 2, signZh: "雙子座", sanskrit: "Mithuna", careerArchetype: "資訊樞紐・跨域溝通", executiveGuide: "適合媒體內容、商業談判、顧問教學、科技產品與多邊資源撮合。", classicalBasis: "《BPHS・Dasamsa》水星主宰 D10：事業勝在語言、資訊整合與彈性應變。" },
+  { d10SignIndex: 3, signZh: "巨蟹座", sanskrit: "Karka", careerArchetype: "群眾口碑・滋養照護", executiveGuide: "適合社群經營、健康照護、餐飲旅宿、空間美學或高黏著度會員服務。", classicalBasis: "《BPHS・Dasamsa》月亮主宰 D10：事業重心在人心共鳴與群眾信任。" },
+  { d10SignIndex: 4, signZh: "獅子座", sanskrit: "Simha", careerArchetype: "公眾領袖・權威舞台", executiveGuide: "具備天然台前領導力，適合高階管理、品牌代言、公眾演說與獨立策展。", classicalBasis: "《BPHS・Dasamsa》太陽主宰 D10：事業以名望、主導權與舞台影響力顯貴。" },
+  { d10SignIndex: 5, signZh: "處女座", sanskrit: "Kanya", careerArchetype: "精密系統・專業工藝", executiveGuide: "適合數據分析、工程研發、法務稽核、醫療精準服務與流程優化專家。", classicalBasis: "《BPHS・Dasamsa》水星土象 D10：事業靠細節精準度與不可替代的硬核技能立身。" },
+  { d10SignIndex: 6, signZh: "天秤座", sanskrit: "Tula", careerArchetype: "商務聯盟・平衡外交", executiveGuide: "適合合夥經營、商務拓展、公關協調、設計美學與高階客戶關係維護。", classicalBasis: "《BPHS・Dasamsa》金星風象 D10：事業藉平等合作、談判美學與口碑擴張。" },
+  { d10SignIndex: 7, signZh: "天蠍座", sanskrit: "Vrishchika", careerArchetype: "深度轉化・危機破局", executiveGuide: "擅長重整難題、投資研究、心理洞察、資安風控或幕後關鍵策略操盤。", classicalBasis: "《BPHS・Dasamsa》火星水象 D10：事業長於洞察底層真相與逆勢翻盤。" },
+  { d10SignIndex: 8, signZh: "射手座", sanskrit: "Dhanu", careerArchetype: "跨境遠見・知識傳道", executiveGuide: "適合國際市場、高等教育、出版顧問、策略規劃與理念型品牌輸出。", classicalBasis: "《BPHS・Dasamsa》木星主宰 D10：事業依託格局視野、師承口碑與長遠願景。" },
+  { d10SignIndex: 9, signZh: "摩羯座", sanskrit: "Makara", careerArchetype: "制度建築・長線權威", executiveGuide: "適合大型組織治理、基礎建設、金融風控與需要十年磨一劍的權威專業。", classicalBasis: "《BPHS・Dasamsa》土星土象 D10：事業大器晚成，以紀律與結構累積不可撼動地位。" },
+  { d10SignIndex: 10, signZh: "水瓶座", sanskrit: "Kumbha", careerArchetype: "前衛創新・社群網絡", executiveGuide: "適合科技創新、平台生態、開源社群、未來趨勢研究與跨界商業模式設計。", classicalBasis: "《BPHS・Dasamsa》土星風象 D10：事業貴在跳脫舊框架並連結大規模同頻網絡。" },
+  { d10SignIndex: 11, signZh: "雙魚座", sanskrit: "Meena", careerArchetype: "靈感創作・身心療癒", executiveGuide: "適合藝術創作、影像敘事、身心靈輔導、品牌故事與高同理心服務業。", classicalBasis: "《BPHS・Dasamsa》木星水象 D10：事業透過靈感、慈悲洞察與無形美感創造價值。" },
+];
+
+/**
+ * 印度吠陀 Panchanga 第五要素：11 半月日（Karana，每半個 Tithi = 6° 日月距）
+ */
+export const VEDIC_KARANA_11_DB: Record<string, VedicKaranaCanon> = {
+  Bava: { nameZh: "生發半月日（Bava）", sanskrit: "Bava", category: "可動半月日（Chara）", deity: "因陀羅 Indra", quality: "大吉", plainGuide: "利於開展新計畫、簽約啟動與長線布局，執行力穩健。" },
+  Balava: { nameZh: "健行半月日（Balava）", sanskrit: "Balava", category: "可動半月日（Chara）", deity: "梵天 Brahma", quality: "大吉", plainGuide: "適合進修學習、拜訪貴人、公益合作與建立正面口碑。" },
+  Kaulava: { nameZh: "親睦半月日（Kaulava）", sanskrit: "Kaulava", category: "可動半月日（Chara）", deity: "密特拉 Mitra", quality: "吉", plainGuide: "利於商務結盟、情感升溫、團隊聚會與促成雙方共識。" },
+  Taitila: { nameZh: "穩固半月日（Taitila）", sanskrit: "Taitila", category: "可動半月日（Chara）", deity: "阿底提 Aditi", quality: "吉", plainGuide: "適合處理房產、基礎設施、長期儲蓄與制度化建置。" },
+  Gara: { nameZh: "耕作半月日（Gara）", sanskrit: "Gara", category: "可動半月日（Chara）", deity: "大地女神 Vasudha", quality: "中性", plainGuide: "重在務實耕耘與日常交付，一步一腳印最能看見成果。" },
+  Vanija: { nameZh: "商貿半月日（Vanija）", sanskrit: "Vanija", category: "可動半月日（Chara）", deity: "吉祥天女 Lakshmi", quality: "大吉", plainGuide: "極利商業交易、報價談判、行銷推廣與資金周轉。" },
+  Vishti: { nameZh: "謹守半月日（Vishti / Bhadra）", sanskrit: "Vishti", category: "可動半月日（Chara）", deity: "閻摩 Yama", quality: "慎行", plainGuide: "古典曆法視為停看聽時段，宜清理舊務、校對合約，避免倉促大額啟動。" },
+  Shakuni: { nameZh: "飛鳥半月日（Shakuni）", sanskrit: "Shakuni", category: "固定半月日（Sthira）", deity: "卡莉 Kali", quality: "中性", plainGuide: "適合深度調研、身心調養與幕後策略檢視。" },
+  Chatushpada: { nameZh: "四足半月日（Chatushpada）", sanskrit: "Chatushpada", category: "固定半月日（Sthira）", deity: "濕婆 Rudra", quality: "中性", plainGuide: "宜照顧家庭長輩、整理資產底盤與收斂外務。" },
+  Naga: { nameZh: "龍蛇半月日（Naga）", sanskrit: "Naga", category: "固定半月日（Sthira）", deity: "那伽 Naga", quality: "慎行", plainGuide: "直覺敏銳但易起情緒暗湧，宜低調專注、避免捲入無謂口舌。" },
+  Kimstughna: { nameZh: "破曉半月日（Kimstughna）", sanskrit: "Kimstughna", category: "固定半月日（Sthira）", deity: "風神 Vayu", quality: "吉", plainGuide: "新月初始之氣，利於靜心立願、重整目標與展開全新週期。" },
+};
+
+/**
+ * Compute D10 Dasamsa sign index (0..11) from Sidereal longitude (0..360°).
+ * Classical Parashara BPHS rule:
+ * - Odd signs (0,2,4,6,8,10): count 10 parts (3° each) starting from the same sign
+ * - Even signs (1,3,5,7,9,11): count 10 parts (3° each) starting from the 9th sign from it ((rashi + 8) % 12)
+ */
+export function computeDasamsaSignIndex(siderealDeg: number): number {
+  const norm = ((siderealDeg % 360) + 360) % 360;
+  const rashi = Math.floor(norm / 30);
+  const part = Math.min(9, Math.floor((norm % 30) / 3));
+  const start = rashi % 2 === 0 ? rashi : (rashi + 8) % 12;
+  return (start + part) % 12;
+}
+
+/**
+ * Compute exact Vedic Karana (1..60 half-tithi cycle mapped to 11 Karanas).
+ */
+export function computeVedicKarana(diffMoonSunDeg: number): VedicKaranaCanon {
+  const norm = ((diffMoonSunDeg % 360) + 360) % 360;
+  const halfTithi = Math.min(59, Math.floor(norm / 6)) + 1; // 1..60
+  if (halfTithi === 1) return VEDIC_KARANA_11_DB.Kimstughna;
+  if (halfTithi === 58) return VEDIC_KARANA_11_DB.Shakuni;
+  if (halfTithi === 59) return VEDIC_KARANA_11_DB.Chatushpada;
+  if (halfTithi === 60) return VEDIC_KARANA_11_DB.Naga;
+  const movable = ["Bava", "Balava", "Kaulava", "Taitila", "Gara", "Vanija", "Vishti"];
+  const key = movable[(halfTithi - 2) % 7];
+  return VEDIC_KARANA_11_DB[key];
 }

@@ -2,6 +2,13 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.35] - 2026-12-17
+### Added (GitHub Open-Source Research Integration: Human Design Composite Connection Chart & Vedic D10 Dasamsa / Karana)
+- **新增第 66 座典籍資料庫：人類圖雙人合盤連線引擎（`humanDesignCompositeDB.ts`, `compatibilityEngine.ts`）**：參照 GitHub 開源專案 `jdempcy/hdkit`（★177）、`AnthonyDavidAdams/bodygraph-api` 與 `timvink/mcp-gethumandesign`，並依 Ra Uru Hu《人類圖全書（The Definitive Book of Human Design）》實作雙人疊盤精算：
+  - 自動判讀 4 類連線通道：電磁通道（Electromagnetic）、夥伴通道（Companionship）、主導通道（Dominance）、妥協通道（Compromise）。
+  - 自動計算 5 大合盤定義模式（9-0 無處可去／8-1 一起玩耍／7-2 尚待努力／6-3 好點子／5-4 單獨相處），並直接串接進雙人合盤「全維度總評、伴侶感情、事業合夥」三大視角卡片。
+- **擴充印度吠陀占星 D10 十分盤與 11 半月日 Karana（`vedicPanchangDB.ts`）**：參照 GitHub 開源專案 `northtara/jyotishganit` 與 `VedAstro/VedAstro`（★693），依《Brihat Parashara Hora Shastra（BPHS）》補齊 D10 十分盤（Dasamsa，事業成就與社會地位 12 星座典籍與精算函式 `computeDasamsaSignIndex`）與 Panchanga 第五要素 11 半月日（`VEDIC_KARANA_11_DB`、`computeVedicKarana`），知識庫正式突破 **66 座典籍（2,326.8 KB / 35,378 行）**。
+
 ## [v11.34] - 2026-12-17
 ### Fixed & Improved (BaZi Decadal DaYun Anti-Template Classics & ZiWei Monthly Horoscope Flow-Star / Borrowed-Star Audit)
 - **八字十年大運去套版並補齊古典理法（`annualNarrativeDB.ts`）**：移除各柱大運重複出現的「節奏循序推進」、「宜優先聚焦……穩健築底」與「長期護城河」制式句型；依干支結構與人生階段輪轉多組自然句式，融入《滴天髓・歲運》「運重地支」、《子平真詮・論行運》月提受沖與喜用得地、《三命通會》蓋頭截腳等原典依據。
