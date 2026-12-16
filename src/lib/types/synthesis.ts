@@ -1,4 +1,7 @@
 import type { OverviewPhaseDeepDossier, PersonalTopicDeepDossier } from "../data/studioDeepNarrativeDB";
+import type { SchoolConflictReport } from "../engines/schoolConflictGraphEngine";
+import type { FourActNarrativeDossier } from "../engines/narrativeComposerEngine";
+import type { TemporalLayerNarrative } from "../data/temporalLayerNarrativeDB";
 // Cross-system synthesis, Master Report, Personal Deep Profile, Compatibility & Unified API Response types
 
 import type { ConsistencyAuditSummary, ElementName } from "./core";
@@ -264,6 +267,9 @@ export interface MasterSynthesisReport {
     decisiveConclusion: string;
   };
   phaseDeepDossier?: OverviewPhaseDeepDossier;
+  schoolConflictReport?: SchoolConflictReport;
+  temporalLayerNarrative?: TemporalLayerNarrative;
+  fourActNarrative?: FourActNarrativeDossier;
   plainTextBrief: string;
 }
 

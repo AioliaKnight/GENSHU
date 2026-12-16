@@ -278,7 +278,7 @@ export const BRAND_IDENTITY = {
       code: "CHARTER 01",
       title: "有所本的真實",
       en: "Grounded in Fact",
-      promise: "每段解讀皆可回溯至實算星曆、四柱格局、紫微宮位或 61 座經典原典，不說空泛的漂亮話。",
+      promise: "每段解讀皆可回溯至實算星曆、四柱格局、紫微宮位或 64 座經典原典，不說空泛的漂亮話。",
     },
     {
       code: "CHARTER 02",

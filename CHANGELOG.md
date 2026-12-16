@@ -2,6 +2,18 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.0] — 2026-12-16 — 敘事策展引擎 × 跨派系衝突仲裁圖譜 × 三層時間縱深系統（Phase 1–3 全量整合）
+
+- **專案內部架構文件**：新增 `docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`，完整定義零 AI 幻覺前提下的確定性敘事架構、四大衝突類型仲裁協議與三層時間縱深模型。
+- **Phase 1 — 跨派系衝突仲裁圖譜（第 62 座 DB `schoolConflictArbitrationDB.ts` ＋ `schoolConflictGraphEngine.ts`）**：
+  - 建置 12 組具名派系衝突劇本，涵蓋東方內部（八字喜用 vs. 紫微化忌、日主身強 vs. 紫微高壓、喜用流年 vs. 地支刑沖）、流派法門（子平格局 vs. 窮通調候）、西方內部（星盤火象衝勁 vs. 人類圖等待權威、和諧與張力相位、太陽企圖 vs. 月亮安全感）及東西跨脈（外在紅利 vs. 心理過載、流年收斂 vs. 心智覺醒、事業高點 vs. 情感拉扯）。
+  - 即時計算全盤派系張力指數（0–100）、擷取真實命盤雙邊證據節點，於 `SchoolConflictArbitrationChamber` 元件同時整合進 `/overview` 與 `/cross`。
+- **Phase 2 — 確定性四幕敘事策展與五大聲線引擎（第 63 座 DB `narrativeVoiceAndMetaphorDB.ts` ＋ `narrativeComposerEngine.ts`）**：
+  - 建立五大五行命格敘事聲線（生木建築師、明火舞台家、厚土守成家、銳金策士、活水縱橫家），搭配命盤特徵確定性雜湊種子（`computeChartNarrativeSeed`），輸出四幕式連貫專論（現況破題 → 結構溯源 → 派系對話 → 破局劇本）與專屬收束金句，徹底消除跨命盤模板感。
+- **Phase 3 — 本命 × 大運 × 流年三層時間縱深敘事（第 64 座 DB `temporalLayerNarrativeDB.ts`）**：
+  - 建立 8 大生命時間原型（雙喜乘龍局、猛虎遇淺灘、順風借勢局、主動換軌窗、厚積破繭局、深水築牆局、蓄勢待發窗、穩健定錨期），串聯先天底盤、十年舞台與今年考題，於 `/overview` 提供跨年長線操作策略。
+- **知識庫清單同步**：同步更新至 64 座內建典藏資料庫，並同步 `README.md`、`BRAND_CIS.md`、`src/lib/brand.ts` 與首頁數據。
+
 ## [v10.10] — 2026-12-16 — 跨頁深度敘事與多樣性升級（個人六大專論 × 原廠總論 × 45 年運勢 K 線）
 
 - **新增第 61 座典藏知識庫 `src/lib/data/studioDeepNarrativeDB.ts`**：建立三大高頻核心頁面的非重複深度敘事與階段推演引擎，零套話、零對比句模板循環。

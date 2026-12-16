@@ -16,6 +16,9 @@ import {
   TEN_GOD_ANNUAL_DB,
 } from "../data/annualNarrativeDB";
 import { composeOverviewPhaseDeepDossier } from "../data/studioDeepNarrativeDB";
+import { buildSchoolConflictReport } from "./schoolConflictGraphEngine";
+import { composeFourActNarrative } from "./narrativeComposerEngine";
+import { composeTemporalLayerSynthesis } from "../data/temporalLayerNarrativeDB";
 import type {
   BaziResult,
   BirthRuneProfile,
@@ -868,6 +871,80 @@ export function buildMasterSynthesis(params: {
     cautionMonthText: cautionMonths.slice(0, 2).map((m) => `${m.monthName}(${m.ganZhi})`).join("、") || "守成調整月",
   });
 
+  // v11.0 Phase 1: Pairwise School Conflict Graph & Layered Arbitration
+  const eastAvgCalc =
+    crossDimensions.length > 0
+      ? Math.round(
+          crossDimensions.reduce((acc, d) => acc + (d.eastAvg ?? d.weightedScore ?? d.confidence), 0) /
+            crossDimensions.length
+        )
+      : overallScore;
+  const westAvgCalc =
+    crossDimensions.length > 0
+      ? Math.round(
+          crossDimensions.reduce((acc, d) => acc + (d.westAvg ?? d.weightedScore ?? d.confidence), 0) /
+            crossDimensions.length
+        )
+      : overallScore;
+
+  const schoolConflictReport = buildSchoolConflictReport({
+    bazi,
+    ziwei,
+    natalChart,
+    humanDesign,
+    nameology,
+    crossDimensions,
+    targetYear,
+    annualScore,
+    isJiYear,
+    pressureScore,
+    eastAvg: eastAvgCalc,
+    westAvg: westAvgCalc,
+    natalTriggers,
+  });
+
+  // v11.0 Phase 3: 3-Layer Temporal Depth Narrative (Natal x DaYun x Target Year)
+  const temporalLayerNarrative = composeTemporalLayerSynthesis({
+    dayMasterLabel: `${dm.gan}${dm.element}日主`,
+    patternName: dm.patternName,
+    ziweiPattern: ziwei.patternBadges[0] || ziwei.fiveElementsClass,
+    overallScore,
+    currentDaYunGanZhi: currentDaYun?.ganZhi || "本命",
+    currentDaYunAgeRange: currentDaYun ? `${currentDaYun.startAge}–${currentDaYun.endAge}歲` : "本命期",
+    daYunFavorability: currentDaYun?.favorability || "平穩",
+    targetYear,
+    annualGZ,
+    annualGanTenGod,
+    annualScore,
+    isJiYear,
+    hasNatalClash: natalTriggers.some((t) => t.includes("沖") || t.includes("刑")),
+    primaryXi: dm.xiYong[0] || dm.element,
+  });
+
+  // v11.0 Phase 2: Deterministic 5-Voice Four-Act Narrative Dossier
+  const fourActNarrative = composeFourActNarrative({
+    userName,
+    chartSignature: `${bazi.pillars[2].ganZhi}-${bazi.pillars[1].zhi}-${natalChart.sunSign}-${humanDesign.type}-${annualGZ}`,
+    primaryXi: dm.xiYong[0] || dm.element,
+    phaseTag: currentPhaseTag,
+    dayMasterLabel: `${dm.gan}${dm.element}日主`,
+    patternName: dm.patternName,
+    ziweiPattern: ziwei.patternBadges[0] || ziwei.fiveElementsClass,
+    sunSign: natalChart.sunSign,
+    moonSign: natalChart.moonSign,
+    ascendantSign: natalChart.ascendantSign,
+    hdType: humanDesign.type,
+    hdProfile: humanDesign.profile,
+    hdStrategy: humanDesign.strategy,
+    hdAuthorityShort: humanDesign.authority.split("（")[0],
+    targetYear,
+    annualGZ,
+    peakMonthsText: peakMonths.slice(0, 2).map((m) => `${m.monthName}(${m.ganZhi})`).join("、") || "喜用旺月",
+    cautionMonthsText: cautionMonths.slice(0, 2).map((m) => `${m.monthName}(${m.ganZhi})`).join("、") || "守成調整月",
+    conflictReport: schoolConflictReport,
+    temporalNarrative: temporalLayerNarrative,
+  });
+
   return {
     overallScore,
     overallGrade,
@@ -886,6 +963,9 @@ export function buildMasterSynthesis(params: {
     proStrategicDossier,
     honestVerdict,
     phaseDeepDossier,
+    schoolConflictReport,
+    temporalLayerNarrative,
+    fourActNarrative,
     plainTextBrief,
   };
 }

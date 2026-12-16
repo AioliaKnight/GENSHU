@@ -4,7 +4,7 @@
 *The Human Operating Manual — East-West Scientific & Classical Synthesis*  
 **正式官網**：[https://www.genshu.app/](https://www.genshu.app/)
 
-> **品牌核心宗旨**：**Architecture of Self, Illuminated.** **GENSHU（玄樞）**站在 AI 時代新命理學的交會點——以**「零 AI 幻覺」的秒級真太陽時與天文星曆實算**立骨，結合 **AI 時代跨體系知識工程**與 **61 座東西方古典原典**，讓東方五脈（四柱八字、紫微飛星、五行氣場與流年風向）與西方五脈（西洋星盤行運、人類圖內在權威與能量潮汐）展開十脈合參，並透過**活盤覺察（Living-Chart）**與 **MCP AI 就緒事實層**，打造兼顧零誤差精準、生活溫度與美術館質感的自我覺察展館。
+> **品牌核心宗旨**：**Architecture of Self, Illuminated.** **GENSHU（玄樞）**站在 AI 時代新命理學的交會點——以**「零 AI 幻覺」的秒級真太陽時與天文星曆實算**立骨，結合 **AI 時代跨體系知識工程**與 **64 座東西方古典原典**，讓東方五脈（四柱八字、紫微飛星、五行氣場與流年風向）與西方五脈（西洋星盤行運、人類圖內在權威與能量潮汐）展開十脈合參，並透過**活盤覺察（Living-Chart）**與 **MCP AI 就緒事實層**，打造兼顧零誤差精準、生活溫度與美術館質感的自我覺察展館。
 
 > **文件與規範中心**：[全倉文件總索引 (`docs/README.md`)](./docs/README.md) ｜ [AI 代理契約 (`AGENTS.md`)](./AGENTS.md) ｜ [AI 開發者全庫導覽 (`docs/AI_DEVELOPER_GUIDE.md`)](./docs/AI_DEVELOPER_GUIDE.md) ｜ [系統架構白皮書 (`ARCHITECTURE.md`)](./ARCHITECTURE.md) ｜ [品牌識別憲章 (`BRAND_CIS.md`)](./BRAND_CIS.md) ｜ [商業藍圖 (`docs/BUSINESS_BLUEPRINT.md`)](./docs/BUSINESS_BLUEPRINT.md) ｜ [12 頁募資簡報講稿 (`docs/PITCH_DECK_SCRIPT.md`)](./docs/PITCH_DECK_SCRIPT.md) ｜ [全平台演進規劃 (`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md) ｜ [協作規範 (`CONTRIBUTING.md`)](./CONTRIBUTING.md) ｜ [更新日誌 (`CHANGELOG.md`)](./CHANGELOG.md)
 
@@ -15,7 +15,7 @@
 | 目標受眾（TA） | 核心價值定位 | 代表使用場景 |
 | :--- | :--- | :--- |
 | **一般大眾自我探索者** | 看「總論」即刻讀懂原廠設定，零門檻了解自身性格與運勢節奏 | 朋友聚會互相交流東西方命理、趣味開運小工具 |
-| **命理愛好者與學習者** | 互動式「東西十脈百科全書」，透過白話轉譯理解古典原義與流派差異 | 61 座古籍原典與 160 條術語百科速查（⌘K）、白話導覽自學、東西方共通與分歧對照研究 |
+| **命理愛好者與學習者** | 互動式「東西十脈百科全書」，透過白話轉譯理解古典原義與流派差異 | 64 座古籍原典與 160 條術語百科速查（⌘K）、白話導覽自學、東西方共通與分歧對照研究 |
 | **專業命理師與諮詢顧問** | 零誤差天文確定性排盤、跨派交叉證據鏈與高附加價值客戶服務工具 | 多檔案命造金庫、顧問級命書報告匯出、未來「認證命理導師媒合網」入駐接案 |
 
 ---
@@ -28,7 +28,7 @@
 | **02 · 論證層** | 跨派交叉驗證與決策時機 | 東西十脈 6×10 交叉驗證與東西論點詳解（`/cross`）、45 年運勢 K 線（`kline`）、東西三脈雙人合盤（`compat`）、專屬黃曆擇吉（`timing`） |
 | **03 · 東方五脈** | 華夏古典實證與術數專館 | 子平八字（`bazi`）、紫微斗數（`ziwei`）、易經八卦×梅花×河洛理數（`iching`）、奇門遁甲×大六壬（`qimen`）、京房六爻（`liuyao`）、玄空飛星風水（`fengshui`） |
 | **04 · 西方五脈** | 西洋星曆、原型與神秘學 | NASA 西洋星盤×七政四餘×ACG（`/natal`）、人類圖×基因天命（`/humandesign`）、78 張實圖偉特塔羅（`tarot`）、3D 卡巴拉生命之樹（`kabbalah`）、古弗薩克盧恩×畢達哥拉斯靈數（`runes`） |
-| **05 · 典籍檢索** | 百科教育與工具總覽 | 全站 61 座古籍原典與 160 條術語百科速查（⌘K）、全卷工坊總覽（`tools`） |
+| **05 · 典籍檢索** | 百科教育與工具總覽 | 全站 64 座古籍原典與 160 條術語百科速查（⌘K）、全卷工坊總覽（`tools`） |
 | **06 · 命理小工具** | 高流量造物工坊與電商入口 | 開運水晶手串工坊（`crystal`）、東西合璧符印鎖屏與微刺青工坊（`bindrune`）、康熙五格與新生兒命名工坊（`naming`） |
 
 ---
@@ -82,3 +82,5 @@ npm run test:e2e
 - `NEXT_PUBLIC_PAYWALL_MODE=enforced`（啟用正式訂閱制分級攔截；未設定時為完整體驗／商業演示模式）
 - `STRIPE_SECRET_KEY` / `ECPAY_MERCHANT_ID` / `BINANCE_PAY_API_KEY`（接入正式訂閱與電商金流）
 - *(註：`OPENAI_API_KEY` 與「天機問事」LLM 串接已列為暫時停用／下線項目，核心產品全面回歸純確定性天文與古典原典推演。)*
+
+- 敘事策展引擎、跨派系衝突仲裁圖譜與三層時間縱深架構規格：[`docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`](./docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md)

@@ -34,6 +34,7 @@ import { EvidenceDrawerBadge } from "@/components/common/EvidenceDrawerBadge";
 import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import { ArchivalSpecStamp, EditorialTierRail } from "@/components/common/EditorialPrimitives";
 import { HumanManualCard } from "@/components/panels/overview/HumanManualCard";
+import { SchoolConflictArbitrationChamber } from "@/components/common/SchoolConflictArbitrationChamber";
 import { WuXingBadge, WuXingBalanceRibbon } from "@/components/common/WuXingGlazePrimitives";
 import {
   AlertTriangle,
@@ -875,6 +876,121 @@ export function MasterOverviewPanel({
             </div>
           )}
         </div>
+      )}
+
+      {/* 1C. v11.0 Four-Act Narrative Dossier (5-Voice Deterministic Story Arc) */}
+      {syn.fourActNarrative && (
+        <section className="surface-card rounded-xl p-5 sm:p-6 space-y-4 border border-[var(--border-strong)]/65">
+          <div className="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="w-7 h-7 rounded-lg seal-stamp inline-flex items-center justify-center font-serif-editorial text-xs font-bold shrink-0">
+                  敘事
+                </span>
+                <h3 className="font-serif-editorial text-base sm:text-lg font-bold tracking-[0.03em]">
+                  四幕深度敘事卷宗・{syn.fourActNarrative.voiceTitle}
+                </h3>
+              </div>
+              <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                {syn.fourActNarrative.voiceTagline}
+              </p>
+            </div>
+            <span className="tag-verdict pill-indigo">
+              喜用{syn.fourActNarrative.voiceElement}聲線
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+            {syn.fourActNarrative.acts.map((act) => (
+              <article
+                key={act.actNumber}
+                className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-2"
+              >
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded pill-brand">
+                      {act.actNumber}
+                    </span>
+                    <h4 className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
+                      {act.actTitle}
+                    </h4>
+                  </div>
+                  <span className="text-[10.5px] text-[var(--text-muted)]">{act.subtitle}</span>
+                </div>
+                <p className="text-[13px] leading-[1.85] text-[var(--text-main)]/92">
+                  {act.body}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          <div className="antique-frame rounded-xl px-4 py-3 text-[13.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
+            <span className="tone-brand mr-2">▸ 卷宗收束金句：</span>
+            「{syn.fourActNarrative.closingMotto}」
+          </div>
+        </section>
+      )}
+
+      {/* 1D. v11.0 3-Layer Temporal Depth Narrative (Natal x DaYun x Target Year) */}
+      {syn.temporalLayerNarrative && (
+        <section className="surface-card rounded-xl p-5 sm:p-6 space-y-4 border border-[var(--border-subtle)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)]">
+            <div className="space-y-0.5">
+              <div className="text-[11px] font-bold tracking-wider uppercase tone-gold">
+                本命 × 十年大運 × 流年・三層時間縱深
+              </div>
+              <h3 className="font-serif-editorial text-base sm:text-lg font-bold text-[var(--text-main)]">
+                {syn.temporalLayerNarrative.arcTitle}
+              </h3>
+            </div>
+            <span className="tag-verdict pill-gold">{syn.temporalLayerNarrative.arcTag}</span>
+          </div>
+
+          <p className="text-[13.5px] leading-[1.85] text-[var(--text-main)]/93">
+            {syn.temporalLayerNarrative.horizonSummary}
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {syn.temporalLayerNarrative.layers.map((ly) => (
+              <div
+                key={ly.layer}
+                className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)]">
+                    {ly.layer}
+                  </span>
+                  <span
+                    className={`text-[10.5px] px-2 py-0.5 rounded-full font-bold ${
+                      ly.statusTone === "jade"
+                        ? "pill-jade"
+                        : ly.statusTone === "cinnabar"
+                        ? "pill-cinnabar"
+                        : ly.statusTone === "indigo"
+                        ? "pill-indigo"
+                        : "pill-gold"
+                    }`}
+                  >
+                    {ly.label}
+                  </span>
+                </div>
+                <p className="text-[12.5px] leading-[1.76] text-[var(--text-secondary)]">
+                  {ly.narrative}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="editorial-callout callout-jade text-[13px] leading-[1.82] text-[var(--text-main)]/94">
+            <strong className="tone-jade font-bold mr-1.5">▸ 跨年長線操作策略：</strong>
+            {syn.temporalLayerNarrative.multiYearStrategy}
+          </div>
+        </section>
+      )}
+
+      {/* 1E. v11.0 Cross-School Conflict Graph & Arbitration Chamber */}
+      {syn.schoolConflictReport && (
+        <SchoolConflictArbitrationChamber report={syn.schoolConflictReport} />
       )}
 
       {/* 2. Overview 4-Tab Master Command Bar with Framer Motion Sliding Pill */}

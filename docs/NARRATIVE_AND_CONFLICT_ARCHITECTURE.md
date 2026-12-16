@@ -1,0 +1,89 @@
+# GENSHU · 玄樞 — 敘事策展引擎、跨派系衝突仲裁與三層時間縱深架構規格書（v11.0）
+
+本文件定義 **GENSHU · 玄樞（`mingli-studio`）** 從「高精準度命理檢索與欄位填詞（Slot-Filling）」全面升級為「**確定性敘事編排（Deterministic Narrative Composition）＋ 跨派系衝突仲裁圖譜（School Conflict Graph）＋ 三層時間縱深敘事（Temporal Layer Synthesis）**」的資料庫與演算法架構。
+
+---
+
+## 一、核心設計原則：零 AI 幻覺與高敘事密度的平衡
+
+1. **100% 確定性演算法（Deterministic & Reproducible）**
+   所有分析結論、衝突偵測、聲線選擇與段落變體皆由真實天文星曆、真太陽時八字、紫微四化、人類圖通道與固定特徵雜湊種子推導，不依賴隨機抽樣或自由生成模型。同一張命盤重算 100% 一致，徹底杜絕 AI 幻覺。
+2. **從「名詞替換」升級為「敘事弧線」**
+   傳統命理系統只把術語塞進固定模板；v11.0 改以四幕式敘事結構與五大命格聲線組織文章，讓使用者先感到「被看懂當下處境」，再看懂「底層結構與派系張力」，最後拿到「可執行的階段節奏」。
+3. **把「派系矛盾」轉化為最高價值的洞察**
+   多系統合參最容易讓使用者困惑的時刻，是兩個派系給出相反訊號（例如八字財旺但紫微財帛化忌、星盤火星想衝但人類圖權威要求等待）。本架構將衝突顯性化、量化強度並給出「分層仲裁規則」，讓矛盾成為精準避險與自我覺察的入口。
+4. **嚴格編輯紀律**
+   全站知識庫與引擎文字恪守：零「不是／並非……而是……」對比句模板循環、零圖片表情符號、零內部開發術語外洩，兼具古典底蘊與現代生活質感。
+
+---
+
+## 二、第一階段：跨派系衝突仲裁圖譜（School Conflict Graph）
+
+### 模組檔案
+- 知識庫（第 62 座）：`src/lib/data/schoolConflictArbitrationDB.ts`
+- 偵測與仲裁引擎：`src/lib/engines/schoolConflictGraphEngine.ts`
+
+### 四大衝突維度與 12 組具名規則
+| 衝突類別 | 規則代碼 | 對撞派系與現象 | 仲裁原則（分層裁決） |
+| :--- | :--- | :--- | :--- |
+| 東方內部衝突 | `EAST_BAZI_WEALTH_VS_ZIWEI_HUAJI` | 八字喜用進財 vs. 紫微財帛／流年化忌 | 八字定進帳引擎、紫微定守成破口，執行先賺後鎖分帳法 |
+| 流派法門差異 | `EAST_ZIPING_PATTERN_VS_QIONGTONG_CLIMATE` | 子平月令成格 vs. 窮通寒暖燥濕失衡 | 格局看社會成就高度、調候看體感幸福與續航成本 |
+| 東方內部衝突 | `EAST_BAZI_STRONG_VS_ZIWEI_PRESSURE` | 八字日主身強能扛 vs. 紫微流年高壓 | 能力無虞但外部瑣事過載，重在減法防耗而非自我懷疑 |
+| 東方內部衝突 | `EAST_DAYBRANCH_CLASH_VS_XIYONG_YEAR` | 流年喜用順風 vs. 日支／月令刑沖 | 屬於「動中求進」之局，主動設計換軌遠勝被動僵持 |
+| 西方內部衝突 | `WEST_ASTRO_FIRE_IMPULSE_VS_HD_WAIT` | 星盤火象衝勁 vs. 人類圖等待回應／邀請／情緒波 | 星盤是能量燃料、人類圖權威握有啟動否決權 |
+| 西方內部衝突 | `WEST_SATURN_TENSION_VS_JUPITER_EXPANSION` | 星盤張力相位限縮 vs. 和諧相位擴張 | 採雙軌節奏：大方向擴張，細節與合約用土星標準把關 |
+| 西方內部衝突 | `WEST_SUN_DRIVE_VS_MOON_SECURITY` | 太陽外顯企圖 vs. 月亮內在防禦 | 先安撫月亮安全感底盤，太陽的事業野心才能長久續航 |
+| 東西跨脈衝突 | `CROSS_EAST_OPPORTUNITY_VS_WEST_BURNOUT` | 東方流年紅利高 vs. 西方心理／精力承壓 | 外部舞台已開但內在過載，先補能縮線再接關鍵機會 |
+| 東西跨脈衝突 | `CROSS_EAST_TIGHT_VS_WEST_AWAKENING` | 東方流年忌神收斂 vs. 西方心智覺醒高檔 | 現實層面守穩現金流、內在層面完成認知升級與轉型準備 |
+| 東西跨脈衝突 | `CROSS_EAST_CAREER_PEAK_VS_WEST_LOVE_TENSION` | 事業官祿高分 vs. 情感人際拉扯 | 建立工作與親密關係的時段防火牆，勿把職場節奏帶進伴侶互動 |
+| 跨脈結構差異 | `CROSS_NAME_GAP_VS_NATAL_STRENGTH` | 本命底盤強 vs. 姓名外顯助力偏弱 | 實力紮實但外部識別度吃虧，適合透過品牌名、代表作補強能見度 |
+| 全盤同頻檢核 | `CROSS_HIGH_CONSENSUS_GUARD` | 東西多脈高度同頻無劇烈衝突 | 方向清晰可集中火力，同時設定反證停損點避免順風盲點 |
+
+### 演算法輸出規格（`SchoolConflictReport`）
+- `overallTensionIndex`（0–100）：全盤派系張力指數。
+- `dominantConflictType`：最主要的衝突軸線標籤。
+- `executiveArbitration`：總覽仲裁結論。
+- `conflicts[]`：依衝突強度排序的前 3–4 組具名衝突，每組包含甲乙派系實證節點（`evidenceA`、`evidenceB`）、雙派原聲觀點（`schoolAVoice`、`schoolBVoice`）、矛盾成因（`whyTheyDisagree`）、生活體感（`realLifeFeeling`）、分層裁決（`arbitrationRule`）與雙軌行動（`dualTrackAction`）。
+
+---
+
+## 三、第二階段：確定性敘事架構與五大聲線引擎（Narrative Composer）
+
+### 模組檔案
+- 知識庫（第 63 座）：`src/lib/data/narrativeVoiceAndMetaphorDB.ts`
+- 敘事組裝引擎：`src/lib/engines/narrativeComposerEngine.ts`
+
+### 三大核心機制
+1. **五大五行命格聲線（Voice & Metaphor Lens）**
+   依主用神與命盤氣質切換語氣骨架與隱喻系統：
+   - **木（生木建築師）**：成長曲線、深根拓土、長期架構隱喻。
+   - **火（明火舞台家）**：能見度、舞台節奏、控溫續航隱喻。
+   - **土（厚土守成家）**：信用底盤、護城河、複利沉澱隱喻。
+   - **金（銳金策士）**：精準切割、標準建立、停損效率隱喻。
+   - **水（活水縱橫家）**：水流借勢、資訊洞察、靈活穿行隱喻。
+2. **四幕式敘事弧線（Four-Act Story Arc）**
+   - **第一幕・現況破題（Life Mirror）**：先說中使用者此刻最真實的生活體感與推進狀態。
+   - **第二幕・結構溯源（Structural Origin）**：串聯八字日主格局、紫微命宮、西洋三星與人類圖設計，說明為何會形成此運作模式。
+   - **第三幕・張力對話（Tension Dialogue）**：直接接入第一階段 `SchoolConflictReport` 的頭號衝突，以對話口吻化解困惑。
+   - **第四幕・破局劇本（Turning Playbook）**：結合流年旺守月份與喜用五行，給出具體轉折節奏與聲線專屬收束金句。
+3. **確定性雜湊變體＋反重複去重（Deterministic Seed & Anti-Echo）**
+   透過 `computeChartNarrativeSeed`（由日柱、月令、太陽星座、人類圖類型、流年干支計算）確定性挑選句型與開場變體，並以 `MotifTracker` 防止同一組比喻在相鄰段落重複出現。
+
+---
+
+## 四、第三階段：本命 × 大運 × 流年三層時間縱深敘事（Temporal Layer Synthesis）
+
+### 模組檔案
+- 知識庫（第 64 座）：`src/lib/data/temporalLayerNarrativeDB.ts`
+- 引擎串接：`src/lib/engines/overallSynthesisEngine.ts`
+
+### 三層疊加矩陣（8 大生命時間原型）
+將「本命底盤（強底盤／穩底盤）」×「十年大運（喜用順運／歷練蓄能）」×「當下流年（順風進攻／結構轉折／防禦承壓）」組合成 8 套具時間縱深的連貫故事線（如 **雙喜乘龍局、猛虎遇淺灘、順風借勢局、主動換軌窗、厚積破繭局、深水築牆局、先抑後揚窗、蓄能定錨期**），明確區分「先天能力」、「十年舞台」與「今年考題」，避免使用者把單一流年的暫時低潮誤判成個人能力不足，或把大運順風紅利誤判為永恆常態。
+
+---
+
+## 五、介面整合與驗證清單
+
+- **`/overview`（`MasterOverviewPanel.tsx`）**：呈現「四幕敘事卷宗」、「三層時間縱深（本命 × 大運 × 流年）」與「跨派系衝突仲裁精華」。
+- **`/cross`（`CrossVerificationPanel.tsx`）**：呈現完整的「跨派系衝突圖譜與雙派對話仲裁室」，與既有 6×10 東西方深度驗證矩陣互補。
+- **品質驗證**：執行 `sync-knowledge-db.mjs --manifest-only`、`npm run kb:audit`、`npm run typecheck` 與 Suite 04 編輯守門測試全數通過。

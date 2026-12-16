@@ -13,6 +13,7 @@ import { hasFeatureAccess, type PlanTier } from "@/lib/entitlements";
 import { PaywallGate } from "@/components/common/PaywallGate";
 import { AppDialog } from "@/components/common/AppDialog";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
+import { SchoolConflictArbitrationChamber } from "@/components/common/SchoolConflictArbitrationChamber";
 import {
   AlertTriangle,
   ArrowRight,
@@ -2057,6 +2058,11 @@ export function CrossVerificationPanel({
       </div>
 
       {/* Cell Detail Dialog for Matrix Inspection */}
+      {/* v11.0 Cross-School Conflict Graph & Layered Arbitration Chamber */}
+      {data.masterSynthesis.schoolConflictReport && (
+        <SchoolConflictArbitrationChamber report={data.masterSynthesis.schoolConflictReport} />
+      )}
+
       <AppDialog
         open={Boolean(selectedCell)}
         onOpenChange={(open) => {
