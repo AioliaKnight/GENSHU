@@ -331,7 +331,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         if (!next) onClose();
       }}
       title={`十脈典籍百科與資料庫管理（${totalRecordCount.toLocaleString()}+ 條目）`}
-      description={`跨 ${tableCount} 座典籍庫伺服器按需檢索（${KB_MANIFEST.dbFileCount} 模組 · ${kangxiCharCount.toLocaleString()}+ 康熙字 · ${skillCount} Skills）`}
+      description={`跨 ${tableCount} 座典籍庫伺服器按需檢索（${KB_MANIFEST.dbFileCount} 模組 · ${kangxiCharCount.toLocaleString()}+ 康熙字 · ${skillCount} 套推演脈絡）`}
       icon={<BookMarked className="w-4 h-4" />}
       maxWidthClass="sm:max-w-4xl"
       contentClassName="max-h-[90dvh]"
@@ -351,7 +351,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
               ["iching", "64卦與閘門", Sparkles],
               ["jiazi", "六十甲子 (60)", Compass],
               ["numhd", "81數理・通道・星盤", BookMarked],
-              ["vault", `資料庫管理・${skillCount} Skills`, Database],
+              ["vault", `資料庫管理・${skillCount} 脈絡`, Database],
             ] as const
           ).map(([k, lbl, Icon]) => (
             <button

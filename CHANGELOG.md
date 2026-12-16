@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.39] - 2026-12-17
+### Cleaned (Purge Open-Source Project & Library Names Across All User-Facing Copy)
+- **清除全站面向使用者的開源專案、儲存庫代號與底層套件名稱**：
+  - `src/lib/glossary.ts`：淨化 11 處 `sourceBook` 中的 GitHub 專案路徑（`mdnm/kaabalah`、`katelouie/stellium`、`g-battaglia/kerykeion`、`cantian-ai/bazi-mcp`、`bazi-mingli`／`veritasian/colorlife`、`ZHENYI-ORG/Zhenyi-bazi`／`mystilight-8char`、`donma/LunarData`、`qianye-wuyu/yueyuan-bazi`／`HeiGeAi/HeiGe-SuanMing`），回歸純粹典籍篇目出處。
+  - `src/lib/data/humanDesignCompositeDB.ts`：移除雙人人類圖合盤結語中的「參照開源專案 `jdempcy/hdkit`、`AnthonyDavidAdams/bodygraph-api`」。
+  - `src/components/panels/NatalChartPanel.tsx`、`RunesPanel.tsx`、`GlossaryModal.tsx`、`GlossaryVaultTab.tsx`、`unifiedKnowledgeRegistry.ts`、`conventions.ts`、`activeInferenceCausalEngine.ts`、`llms.txt/route.ts`：移除 `Armillary / Kerykeion 法`、`Erilaz 古碑文字型`、`Three.js`、`DoWhy 概念`、`lunar-typescript`、`iztro`、`astronomy-engine` 與內部版本／`Skills` 字樣。
+- **新增自動化防復發守衛（`scripts/tests/04-editorial-guards.mjs` Test #70）**：強制攔截上述開源專案與底層套件名稱再次外洩至消費者介面與百科文案。
+
 ## [v11.38] - 2026-12-17
 ### Removed & Improved (Sunset Face Reading `/face` & CIS v6.2 Brand Identity / Studio UI/UX Refinement)
 - **移除面相相關全部模組與原典庫**：刪除 `FaceReadingStudioPage.tsx`、`faceAiVisionEngine.ts`、`physiognomyEngine.ts` 與 `physiognomyCanonDB.ts`，並自 `TabKey`、`seoRoutes.ts`、`plainGuides.ts`、`RelatedModulesStrip.tsx`、`StudioAppClient.tsx`、`MobileBottomNav.tsx`、`ArchivalBreadcrumb.tsx`、`LandingPageClient.tsx`、`manifest.ts` 與 `/llms.txt` 完整移除 `/face` 路由、導覽項目、FAQ 與捷徑。

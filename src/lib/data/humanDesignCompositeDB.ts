@@ -280,7 +280,7 @@ export function analyzeHumanDesignComposite(
       ? `人類圖合盤呈【${definitionProfile.titleZh}】：${electromagnetic.length > 0 ? `透過 ${emNames} 電磁互補能做出單打獨鬥做不到的專案綜效；` : ""}${dominance.length > 0 ? `${dominance.length} 條主導通道適合直接轉成明確分工權責；` : ""}${compromise.length > 0 ? `涉及 ${comprNames} 妥協通道的業務務必白紙黑字切開拍板權。` : "合作權責邊界相對清爽。"}`
       : `人類圖合盤屬【${definitionProfile.titleZh}】，${definitionProfile.relationalGuide}`;
 
-  const classicalNote = `${definitionProfile.classicalBasis}（參照開源專案 jdempcy/hdkit、AnthonyDavidAdams/bodygraph-api 與 Ra Uru Hu《人類圖全書》四類連線通道法則）。`;
+  const classicalNote = `${definitionProfile.classicalBasis}（依 Ra Uru Hu《人類圖全書》雙人連線圖四類通道互動法則推演）。`;
 
   return {
     definedCenterCount,

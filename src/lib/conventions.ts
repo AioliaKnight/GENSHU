@@ -25,7 +25,7 @@ export const CALCULATION_CONVENTIONS: CalculationConvention[] = [
     system: "子平八字 (BaZi)",
     parameter: "年柱與月柱分界",
     adoptedStandard: "嚴格依立春與二十四節氣精確交節時刻換年、換月（非農曆正月初一）",
-    scientificBasis: "lunar-typescript 節氣精確時刻表",
+    scientificBasis: "天文二十四節氣精確交節時刻表",
   },
   {
     system: "子平八字 (BaZi SiHe)",

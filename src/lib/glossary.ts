@@ -819,7 +819,7 @@ export const GLOSSARY_LIST: GlossaryEntry[] = [
   {
     term: "卡巴拉生命之樹（10 質點＋隱秘知識 Da'at × 22 路徑 × 四世界）",
     category: "星盤",
-    sourceBook: "赫密斯黃金黎明 × `mdnm/kaabalah` 拓撲體系",
+    sourceBook: "赫密斯黃金黎明 × 卡巴拉生命之樹拓撲體系",
     short: "由 10 個神聖質點（Sephiroth）、隱秘深淵 Da'at、22 條希伯來字母路徑（對應 22 張塔羅大牌）、三支柱與四世界構成的宇宙意識地圖。",
     detail:
       "四世界由上而下對應四花色：Atziluth 原型火界（權杖）、Briah 創造水界（聖杯）、Yetzirah 形塑風界（寶劍）、Assiah 物質土界（星幣）；能量沿「閃電下降徑（王冠→王國）」落地顯化，或沿「智慧之蛇上升徑（王國→王冠）」由經驗昇華覺察。",
@@ -828,7 +828,7 @@ export const GLOSSARY_LIST: GlossaryEntry[] = [
   {
     term: "西洋占星晝夜宗派（Hellenistic Sect：日生盤 vs 夜生盤）",
     category: "星盤",
-    sourceBook: "古典希臘占星 × `katelouie/stellium`",
+    sourceBook: "希臘古典占星《晝夜宗派法則》",
     short: "太陽落於地平線上方（7–12 宮）為「日生盤」，落於下方（1–6 宮）為「夜生盤」，決定命盤最順吉星與最須風控的凶星。",
     detail:
       "日生盤以太陽為主光、木星為最順大吉星、土星較能轉化為結構紀律，而火星較易過熱須疏導；夜生盤則以月亮為主光、金星為最順和諧吉星、火星較能化為果斷執行力，而土星壓力感較明顯。晝夜宗派亦同步決定希臘福點與法達星限的起運公式。",
@@ -837,7 +837,7 @@ export const GLOSSARY_LIST: GlossaryEntry[] = [
   {
     term: "行星先天尊貴、喜樂宮與入廟互容（Essential Dignities & Mutual Reception）",
     category: "星盤",
-    sourceBook: "托勒密《四書》× `mdnm/kaabalah` 古典尊貴評分",
+    sourceBook: "托勒密《四書 Tetrabiblos》古典尊貴評分",
     short: "量化七大古典行星在所落星座的得力程度：入廟 (+5)、旺相 (+4)、三分 (+3)、失勢 (-5)、落陷 (-4)，並檢核喜樂宮與兩星互容支援。",
     detail:
       "行星「入廟」如同回到自家主場、「旺相」如同貴賓禮遇；而「失勢／落陷」雖無慣性紅利，卻常鍛鍊出反共識的破局能力。若 A 星落在 B 星的廟宮、B 星又同時落在 A 星的廟宮，即構成罕見「入廟互容（Mutual Reception）」，兩宮資源可隨時互相接應解套。",
@@ -846,7 +846,7 @@ export const GLOSSARY_LIST: GlossaryEntry[] = [
   {
     term: "希臘古典阿拉伯點（福點 ⊗ Lot of Fortune × 精神點 ⊙ Lot of Spirit）",
     category: "星盤",
-    sourceBook: "希臘占星《保羅導論》× `mdnm/kaabalah/lots.ts`",
+    sourceBook: "希臘占星《保羅導論》古典阿拉伯點法則",
     short: "由上升點、太陽與月亮依晝夜宗派公式算出的兩大敏感交點：福點掌物質財富與順手好運，精神點掌主動志業與長遠成就。",
     detail:
       "日生盤福點為 `ASC + 月亮 − 太陽`、精神點為 `ASC + 太陽 − 月亮`；夜生盤兩者公式互換。福點所落宮位代表最容易自然匯聚資源與身體安泰之場域；精神點所落宮位則揭示你憑自主意志開創事業與社會影響力的核心賽道。",
@@ -855,7 +855,7 @@ export const GLOSSARY_LIST: GlossaryEntry[] = [
   {
     term: "波斯 75 年法達星限大運（Firdaria Planetary Periods）",
     category: "星盤",
-    sourceBook: "阿布·馬沙爾波斯占星 × `mdnm/kaabalah/firdaria.ts`",
+    sourceBook: "阿布·馬沙爾波斯占星《法達星限論》",
     short: "中世紀最權威的西方長週期大運系統，將 75 年人生劃分為九段行星主限（日生自太陽起運、夜生自月亮起運），每段再細分七小限。",
     detail:
       "法達星限宛如西洋版的「八字十年大運」：日生盤依序行太陽 (10年)→金星 (8年)→水星 (13年)→月亮 (9年)→土星 (11年)→木星 (12年)→火星 (7年)→北交 (3年)→南交 (2年)；夜生盤則由月亮起運。結合「希臘歲運主星」即可同時掌握十年大局與當年流年焦點。",
@@ -864,7 +864,7 @@ export const GLOSSARY_LIST: GlossaryEntry[] = [
   {
     term: "星盤幾何相位格局（大三角 Grand Trine・T 三角 T-Square・群星 Stellium）",
     category: "星盤",
-    sourceBook: "現代心理占星 × `g-battaglia/kerykeion`",
+    sourceBook: "現代心理占星 × 黃道幾何相位格局論",
     short: "多顆行星在黃道上串聯成的複合幾何迴路：大三角代表天賦順流、T 三角代表最強突破引擎、群星代表單一領域的超級重力場。",
     detail:
       "「大三角」讓三顆行星形成零摩擦循環，才華自然流露但須防安逸；「T 三角」將對分張力全部灌注於頂點行星，是成就高難度目標的推進器，最佳解壓出口在頂點正對宮；「群星（同星座或同宮 ≥3 星）」則意味著該領域是你此生最核心的聚焦主戰場。",
@@ -873,7 +873,7 @@ export const GLOSSARY_LIST: GlossaryEntry[] = [
   {
     term: "八字天干五合、地支三會方局與三刑六害",
     category: "八字",
-    sourceBook: "《淵海子平》《三命通會》× `cantian-ai/bazi-mcp`",
+    sourceBook: "《淵海子平》《三命通會》干支合會刑害篇",
     short: "除了六沖與六合外，原局四柱間的「天干五合、地支三會方局、三刑自刑與六害」會實質改變五行力量分佈與互動節奏。",
     detail:
       "地支「三會方局」（寅卯辰木、巳午未火、申酉戌金、亥子丑水）匯聚整季旺氣，其力量更勝三合局；「天干五合」顯示牽制或合化情意；「三刑（寅巳申、丑戌未、子卯）」與「六害」則提示合作條款、情緒內耗與節奏衝突的風險點。",
@@ -891,7 +891,7 @@ export const GLOSSARY_LIST: GlossaryEntry[] = [
   {
     term: "五行通關病藥與《黃帝內經》五臟體質養生",
     category: "八字",
-    sourceBook: "《黃帝內經·素問》× `bazi-mingli` / `veritasian/colorlife`",
+    sourceBook: "《黃帝內經·素問》× 子平五行通關病藥",
     short: "喜用神絕非「缺啥補啥」，遇兩強五行相戰（如金克木）時須以第三元素「通關化敵為友」（金生水→水生木），並對應五臟子午流注調養。",
     detail:
       "《子平》稱命局如「一鍋湯」，須視整體旺衰決定扶抑、調候與通關用神；同時依《黃帝內經》木肝、火心、土脾、金肺、水腎之藏象理論，結合五志「以情勝情」調節法（悲勝怒、恐勝喜、怒勝思、喜勝憂、思勝恐）與子午流注黃金作息，讓五行智慧真正落地於身心健康與產業選擇。",
@@ -900,7 +900,7 @@ export const GLOSSARY_LIST: GlossaryEntry[] = [
   {
     term: "八字三垣（胎元・胎息・命宮・身宮）與盲派做功",
     category: "八字",
-    sourceBook: "《淵海子平》《三命通會》× `ZHENYI-ORG/Zhenyi-bazi` / `mystilight-8char`",
+    sourceBook: "《淵海子平》《三命通會》三垣與盲派做功篇",
     short: "除了年月日時四柱外，古法必參「胎元（先天受氣）、胎息（內在元氣）、命宮（心性歸宿）、身宮（中晚年落腳處）」與盲派做功結構。",
     detail:
       "《淵海子平》言「神無廟無所歸，命無宮無所主」。胎元由月柱推演受胎先天氣機；命宮與身宮依生月生時定出終身精神與事業歸宿；盲派則透過「制用、化用、生用、合用」四種做功與地支「六穿」判讀命局把牌打成實績的效率。",
@@ -909,7 +909,7 @@ export const GLOSSARY_LIST: GlossaryEntry[] = [
   {
     term: "道教六十甲子太歲星君與五類犯太歲（值・沖・刑・害・破）",
     category: "八字",
-    sourceBook: "道教正統《太歲神譜》× `donma/LunarData`",
+    sourceBook: "道教正統《太歲神譜》× 六十甲子歲君錄",
     short: "六十甲子各有專屬值年太歲大將軍掌管流年氣運；出生年支與流年地支產生值、沖、刑、害、破時稱「犯太歲」，主變動與考驗。",
     detail:
       "「值太歲」為本命年、主自我審視與轉軌；「沖太歲」為六沖歲破、主顯著變動或換環境；「刑／害／破太歲」主契約是非、人際微耗或細節反覆。道家「安太歲」核心精神並非迷信恐懼，而在於敬天修心、降槓桿守底線、主動健檢行善應象化煞。",
@@ -936,7 +936,7 @@ export const GLOSSARY_LIST: GlossaryEntry[] = [
   {
     term: "《淵海子平》人元司令分野與《子平真詮》格局成敗相神",
     category: "八字",
-    sourceBook: "《淵海子平》《子平真詮》× `qianye-wuyu/yueyuan-bazi` / `HeiGeAi/HeiGe-SuanMing`",
+    sourceBook: "《淵海子平》《子平真詮》人元司令與格局成敗篇",
     short: "依出生日距離當月節令（立春／驚蟄／立秋等）之精確天數，鎖定月支內實際掌權的「司令用事人元」，並檢驗格局相神是否成格有救。",
     detail:
       "同生於申月，立秋後前 7 天由戊土餘氣司權、第 8–14 天由壬水中氣司權、第 15–30 天方由庚金本氣當令。配合《子平真詮》格局成敗法（如七殺格見印星為殺印相生、見食神為食神制殺、正官格見傷官須印星護官），可大幅提升旺衰與事業格局判讀精準度。",

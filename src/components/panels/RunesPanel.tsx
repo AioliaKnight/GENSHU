@@ -1204,7 +1204,7 @@ export function RunesPanel({
                 古弗薩克碑文考據、神話典故與字形補充
               </h4>
               <span className="text-[11px] text-[var(--text-muted)]">
-                字形考據溯源：Kylver 盧恩石・Gallehus 黃金角・Vadstena 金片・Erilaz 古碑文字型
+                字形考據溯源：Kylver 盧恩石・Gallehus 黃金角・Vadstena 金片・古北歐碑銘字形
               </span>
             </div>
 

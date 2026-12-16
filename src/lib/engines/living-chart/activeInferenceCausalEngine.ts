@@ -136,7 +136,7 @@ export function computeActiveInferenceCompass(
     },
     {
       code: "CAUSAL-REF-04",
-      system: "反事實因果反駁（DoWhy 概念）",
+      system: "反事實因果反駁檢驗",
       summary: `環境混雜 ${rawEnv}% vs. 個人行動槓桿 ${personalLeveragePct}%（Placebo Δ=${placeboRefutationDelta}）`,
     },
     {

@@ -670,6 +670,44 @@ export async function run(ctx) {
         assert.equal(uiSrc.includes(bad), false, `${uiFile} must not render meaningless developer code or stale copy: ${bad}`);
       }
     }
+    // 5c. Zero Open-Source Project / Repo Handle Leaks in Consumer-Facing Copy Guard (v11.39)
+    const forbiddenOpenSourceLeaks = [
+      "參照開源專案",
+      "jdempcy/hdkit",
+      "bodygraph-api",
+      "mdnm/kaabalah",
+      "katelouie/stellium",
+      "g-battaglia/kerykeion",
+      "cantian-ai/bazi-mcp",
+      "veritasian/colorlife",
+      "ZHENYI-ORG/Zhenyi-bazi",
+      "mystilight-8char",
+      "donma/LunarData",
+      "qianye-wuyu/yueyuan-bazi",
+      "HeiGeAi/HeiGe-SuanMing",
+      "Armillary / Kerykeion",
+      "DoWhy 概念",
+      "Three.js",
+      "lunar-typescript",
+    ];
+    for (const consumerFile of [
+      "src/lib/glossary.ts",
+      "src/lib/conventions.ts",
+      "src/components/panels/NatalChartPanel.tsx",
+      "src/components/panels/RunesPanel.tsx",
+      "src/components/common/GlossaryModal.tsx",
+      "src/components/common/glossary/GlossaryVaultTab.tsx",
+      "src/app/llms.txt/route.ts",
+    ]) {
+      const srcText = fs.readFileSync(path.join(process.cwd(), consumerFile), "utf8");
+      for (const bad of forbiddenOpenSourceLeaks) {
+        assert.equal(srcText.includes(bad), false, `${consumerFile} must not expose open-source repo/library name to users: ${bad}`);
+      }
+    }
+    const hdCompSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/data/humanDesignCompositeDB.ts"), "utf8");
+    assert.equal(hdCompSrc.includes("參照開源專案"), false, "humanDesignCompositeDB.ts must not expose open-source project references in classicalNote");
+    const activeInfSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/engines/living-chart/activeInferenceCausalEngine.ts"), "utf8");
+    assert.equal(activeInfSrc.includes("DoWhy 概念"), false, "activeInferenceCausalEngine.ts must not expose DoWhy package name in user-facing provenance");
     assert.ok(nextCfgSrc.includes("Content-Security-Policy") && nextCfgSrc.includes("frame-ancestors 'none'") && nextCfgSrc.includes("object-src 'none'"), "next.config.ts must enforce CSP with frame-ancestors 'none' and object-src 'none'");
     const mcpSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/mcp/manifest.ts"), "utf8");
     assert.ok(

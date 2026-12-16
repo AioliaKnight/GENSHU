@@ -513,7 +513,7 @@ export function GlossaryVaultTab({
                 <div className="flex items-center justify-between gap-1.5">
                   <span className="font-bold flex items-center gap-1 truncate">
                     <CheckCircle2 className="w-3 h-3 tone-jade shrink-0" />
-                    {sk.domain} · {sk.version}
+                    {sk.domain}
                   </span>
                   <span className="text-[10.5px] px-1.5 py-0.5 rounded surface-elevated text-[var(--text-muted)] shrink-0">
                     {sk.camp}

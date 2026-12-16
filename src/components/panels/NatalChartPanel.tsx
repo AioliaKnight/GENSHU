@@ -1181,7 +1181,7 @@ export function NatalChartPanel({
                         {annualProfection.lordActivationAdvice && (
                           <div className="rounded-xl p-3 surface-elevated border-l-2 border-[var(--accent-gold)] space-y-1">
                             <div className="flex items-center justify-between gap-2 flex-wrap text-[11px]">
-                              <span className="font-bold tone-gold">年度主星實盤定位（Armillary / Kerykeion 法）</span>
+                              <span className="font-bold tone-gold">年度主星實盤定位（希臘古典歲運推進法）</span>
                               {annualProfection.lordNatalHouse && annualProfection.lordNatalSign && (
                                 <span className="font-mono text-[10.5px] px-2 py-0.5 rounded-full pill-gold font-semibold">
                                   本命第 {annualProfection.lordNatalHouse} 宮 · {annualProfection.lordNatalSign}
