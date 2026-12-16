@@ -81,7 +81,7 @@ All endpoints are stateless, zero-LLM, and validated via `src/lib/apiGuard.ts`.
 | :--- | :--- | :--- |
 | `/api/analyze` | `POST` | Runs `runUnifiedAnalysis(input)` — full 10-system deterministic reading + 6×10 cross-verification + master synthesis. |
 | `/api/compat-timing` | `POST` | Dual mode (`action: "compat"` or `"timing"`): 3-lens East-West compatibility or 7/14/30-day personalized auspicious timing. |
-| `/api/kb` | `GET` | Server-side full-text search (`?q=`) and section browsing (`?section=`) across all 59 DBs with SWR caching. |
+| `/api/kb` | `GET` | Server-side full-text search (`?q=`) and section browsing (`?section=`) across all 64 DBs (`kbManifest.generated.ts`) with SWR caching. |
 | `/api/tarot` | `POST` | Deterministic / seeded 78-card Rider-Waite-Smith spreads + 3-axis pictorial interaction + Kabbalah projection. |
 | `/api/liuyao` | `POST` | Jingfang LiuYao NaJia hexagram casting, Six Relatives/Gods, YingQi timing, and Meihua Yishu. |
 | `/api/mcp` | `GET / POST` | Model Context Protocol (`2026-07-28`) JSON-RPC 2.0 tool discovery & deterministic execution endpoint. |

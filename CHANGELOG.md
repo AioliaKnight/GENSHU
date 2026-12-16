@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.8] — 2026-12-16 — 全倉演算法規格圖譜、Antigravity 規則與 GEO/AI 文件深度升級
+
+- **演算法規格圖譜升級（`docs/ALGORITHM_SPEC_ATLAS.md`）**：補齊 `v11.0–v11.7` 端對端管線與所有核心數學不變量，涵蓋港澳歷史夏令時、無漂移八字人生 K 線 AR(1) 與歲運並臨、紫微三層四化同星雙忌、東西驗證凸組合不變量、14 組派系衝突仲裁演算法、確定性四幕敘事去重引擎、三層時間縱深與共用底層／渲染器分層。
+- **Antigravity 常駐規則更新（`.agent/rules/genshu-core.md`）**：納入共用單一來源核心（`mathCore`／`astroCore`／`ganZhiCore`）強制複用規範、`engines/living-chart/` 與 `renderers/` 分層拓撲，以及雙軌閱讀視角與 `ProgressiveDrawer` 設計原則。
+- **全倉零文件漂移清掃（`ARCHITECTURE.md`、`docs/AI_DEVELOPER_GUIDE.md`、`README.md`、`public/llms.txt`）**：徹底清除殘留的舊版 `55`／`59` 座資料庫靜態數字，統一對齊 64 座知識庫與最新 v11.x 產品／架構能力，同步強化對外部 AI 代理與 GEO 檢索的精準描述。
+
 ## [v11.7] — 2026-12-16 — 引擎領域分類重整（Living-Chart／渲染器分層）與 AI 專案文件同步
 
 - **計算命理實驗室 14 支引擎子目錄化（`src/lib/engines/living-chart/`）**：將 `computationalMetaphysicsEngine`、`neuroSymbolicLabEngine`、`nsCmV8DecisionEngine`、`nsCmV9FrontierEngine`、`livingChartFacade` 等 14 支活盤／心理計量引擎集中歸類至 `engines/living-chart/` 並建立 `index.ts` 統一匯出；原路徑保留 1 行相容 re-export，確保全站零斷裂升級。

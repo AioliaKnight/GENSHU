@@ -14,7 +14,7 @@ BirthInput (raw)
   → sharedAnalysisCache.getOrCompute()       [src/lib/engines/analysisCache.ts · LRU deterministic key]
   → runUnifiedAnalysis(input)                [src/lib/engines/multiSystemEngine.ts]
       ├── resolveSolarBirthInput()           (Lunar→Solar conversion via lunar-typescript if calendarType="lunar")
-      ├── calculateTrueSolarTime()           [trueSolarTime.ts · Longitude offset + Equation of Time + 1986–1991 China DST]
+      ├── calculateTrueSolarTime()           [trueSolarTime.ts · Longitude offset + NASA EoT + TW/HK-Macau/CN historical DST]
       ├── Eastern 5 Systems:
       │     ├── calculateBazi()              [baziEngine.ts + baziClassicsAndRules.ts + baziShenShaEngine.ts + baziSiheEngine.ts + baziInteractionsEngine.ts]
       │     ├── calculateZiWei()             [ziweiEngine.ts + ziweiHoroscopeEngine.ts]
@@ -29,7 +29,7 @@ BirthInput (raw)
       │     └── calculateNatalTarot / Runes  [tarotEngine.ts / runesEngine.ts]
       ├── buildCrossVerification()           [crossVerificationEngine.ts · 6×10 weighted matrix + Smart Arbitration]
       ├── buildPersonalDeepProfile()         [personalProfileEngine.ts · 6 topics + Golden Decades]
-      └── buildMasterSynthesis()             [overallSynthesisEngine.ts · Human Operating Manual + 12-month panorama]
+      └── buildMasterSynthesis()             [overallSynthesisEngine.ts · schoolConflictGraphEngine + narrativeComposerEngine + temporalLayerNarrativeDB + 12-month panorama]
 ```
 
 ---
@@ -40,7 +40,7 @@ BirthInput (raw)
 - **Files**: `src/lib/engines/trueSolarTime.ts`, `src/lib/engines/multiSystemEngine.ts` (`resolveSolarBirthInput`)
 - **Formulas**:
   - `trueSolarMinutes = localClockMinutes + 4 * (longitude - timezoneOffset * 15) + equationOfTime(dayOfYear) - historicalDstCorrection`
-  - **Historical East Asia DST (Latitude-Aware)**: `detectHistoricalDst()` uses geographic bounding boxes (Taiwan `21.5°N–25.6°N` vs HK/Macau `22.0°N–22.6°N` vs Mainland China `>= 18°N`) so Shanghai/Hangzhou/Qingdao/Dalian (1986–1991) accurately receive `-60m` DST without misclassifying as Taiwan or applying to Singapore.
+  - **Historical East Asia DST (Latitude-Aware)**: `detectHistoricalDst()` uses geographic bounding boxes covering Taiwan (`1945–1961, 1974–1975, 1979`), Hong Kong/Macau (`1946–1976, 1979`, late April–mid-October), and Mainland China (`1986–1991`, `lat >= 18°N`, excluding TW/HK/SG), applying exact `-60m` rollback before EoT.
   - **Shichen Boundary Guard**: Flags births within ±5 minutes of odd-hour Shichen boundaries (`23:00`, `01:00`, ..., `21:00`) for adjacent Shichen comparison.
 - **Guard Tests**: Tests #1, #22, #43, #83 (`01-classic-engines.mjs`, `05-golden-and-fuzz.mjs`).
 
@@ -51,13 +51,14 @@ BirthInput (raw)
   - `src/lib/engines/baziShenShaEngine.ts` (56 ShenSha lookup tables, pillar-diversified readings, dynamic annual activation)
   - `src/lib/engines/baziSiheEngine.ts` (4-Factor YongShen Audit: Strength × Pattern × Climate × Flow)
   - `src/lib/engines/baziInteractionsEngine.ts` (8-type branch interactions: 六合/三合/三會/六沖/三刑/六害/六破/暗合)
-  - `src/lib/engines/klineQuantEngine.ts` (45-year Fortune K-Line MA5/MA10, Golden/Defense Cross, Volatility Index, Bull/Bear Streaks, 5-Regime Classification & Max Drawdown)
+  - `src/lib/engines/klineQuantEngine.ts` (45-year Fortune K-Line MA5/MA10, Golden/Defense Cross prioritized around `targetYear`, guaranteed Peak + Trough retention, `targetYear`-anchored `recentSpread`, Volatility Index, Bull/Bear Streaks, 5-Regime Classification & Max Drawdown)
 - **Hard Invariants**:
   1. **Exact 100% WuXing Normalization**: `normalizePctTo100` MUST use the Largest Remainder Method so `木 + 火 + 土 + 金 + 水 === 100` exactly (Test #81).
   2. **Zero XiYong / JiShen Contradiction**: `dayMaster.xiYong` and `dayMaster.jiShen` MUST be strictly disjoint; SiHe & TongGuan elements cannot simultaneously appear in `jiShen` (Test #81).
   3. **LiChun-Anchored Zodiac**: `bazi.zodiac` MUST derive from the LiChun-anchored `yearZhi` Traditional map (`子→鼠 ... 亥→豬`), NEVER `lunar.getYearShengXiao()`.
   4. **Traditional Chinese Before Scoring**: All `lunar-typescript` strings (`getMonthInChinese`, `getDayYi`, `getDayJi`, `getZhiXing`, `getPengZu*`, `getXiu`, `getDayPosition*`) MUST pass through `toTraditionalDaoistText()` before scoring or returning.
   5. **Unknown-Time Isolation**: When `unknownTime: true`, hour pillar is masked and hour-dependent ShenSha/interactions are isolated cleanly (Tests #10, #81).
+  6. **Zero-Drift K-Line AR(1) Equilibrium (v11.5)**: 45-year Fortune K-Line recurrence carries zero constant upward bias; adjustments derive strictly from DaYun favorability (with proper post-8th-DaYun & pre-DaYun bounds), 六沖/六合 branch interactions, and 歲運並臨 volatility.
 - **Guard Tests**: Tests #2, #10, #11, #17, #26, #43, #44, #72, #81, #82.
 
 ### 2.3 紫微斗數（Zi Wei Dou Shu）
@@ -65,6 +66,7 @@ BirthInput (raw)
 - **Core Rules**:
   - Powered by `iztro` astrolabe core + 36 classical verses (`ziweiClassicsCanonDB.ts`) + 48 Northern-School Flying-Star SiHua canons (`ziweiSiHuaFeiXingDB.ts`) + 70 contextual domain-star readings + 24 dual-star combos (`ziweiSynthesisDB.ts`, `ziweiSixDomainsDB.ts`).
   - **Classical Small Limit (小限)**: Strictly follows 《紫微斗數全書》 SanHe opposite start (`寅午戌起辰、申子辰起戌、巳酉丑起未、亥卯未起丑`), stepping by nominal age (`虛歲`, male clockwise / female counter-clockwise). Never approximate with `(mingIdx + year) % 12`.
+  - **Triple-Level SiHua Pressure & Alerts (v11.5)**: Detects all three cross-level double-Ji collisions (`本命忌 × 大限忌`, `大限忌 × 流年忌`, and `本命忌 × 流年忌` same-star resonance) alongside normalized 4-palace Flying-Star Self-Mutagen (`自化忌/自化祿`).
   - **12-Month Horoscope**: Combines palace domain context (`palaceAndTransitNarrativeDB.ts`), resident major stars, monthly SiHua activation (化祿/化忌), and flow stars (流祿/流羊/流陀/流馬).
 - **Guard Tests**: Tests #3, #11, #15, #71.
 
@@ -117,11 +119,12 @@ BirthInput (raw)
   - `src/lib/engines/overallSynthesisEngine.ts` & `src/lib/engines/personalProfileEngine.ts`
 - **Hard Invariants**:
   1. **Honest Score Dispersion (Anti-Inflation)**: Scores MUST NOT cluster artificially around 75–85; weak/clashing charts MUST drop genuinely (`< 58` for tough compat pairs) while harmonious charts score `>= 75` (Tests #31, #82).
-  2. **Genuine Cross-Chart Narrative Diversity (Anti-Boilerplate)**: Distinct birth charts MUST produce genuinely distinct narratives across overview, personal topics, cross-verification, compatibility, and 3 lenses, with zero `。。` artifacts (Tests #10, #16, #21, #24, #29, #36).
+  2. **Convex-Combination Invariant (v11.5)**: In `buildCrossVerification`, `eastAvg` and `westAvg` apply the identical variance-preserving affine transform as `weightedScore`, guaranteeing `min(eastAvg, westAvg) <= weightedScore <= max(eastAvg, westAvg)` across all 6 dimensions.
+  3. **Genuine Cross-Chart Narrative Diversity (Anti-Boilerplate)**: Distinct birth charts MUST produce genuinely distinct narratives across overview, personal topics, cross-verification, compatibility, and 3 lenses, with zero `。。` artifacts (Tests #10, #16, #21, #24, #29, #36).
 - **Guard Tests**: Tests #10, #16, #19, #21, #24, #29, #31, #36, #82.
 
 ### 2.10 計算玄學與貝氏活盤 v2.0（Computational Metaphysics / NS-CM v5–v10）
-- **Files**: `src/lib/engines/livingChartFacade.ts` (unified entry), `computationalMetaphysicsEngine.ts`, `neuroSymbolicLabEngine.ts`, `metaphysicalLivingCoreEngine.ts`, `nsCmV9FrontierEngine.ts`, `livingChartBackup.ts`
+- **Files**: Categorized under `src/lib/engines/living-chart/` (`index.ts` barrel + 14 modules incl. `livingChartFacade.ts`, `computationalMetaphysicsEngine.ts`, `neuroSymbolicLabEngine.ts`, `metaphysicalLivingCoreEngine.ts`, `nsCmV8DecisionEngine.ts`, `nsCmV9FrontierEngine.ts`, `livingChartBackup.ts`; root paths preserved as 1-line compatibility shims).
 - **Core Math**: See [`COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md`](./COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md) & [`MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md`](./MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md) for full derivations (6D Prior → Conjugate Normal Posterior, Prior-Initialized IRT/CAT, Cosinor OLS, SCM DoWhy Refutation, Conformal ACI, Page-Hinkley CPD, UCB1 Bandit, PCMCI+, BSTS, DML CATE, Pareto MVaR, Kuramoto Phase Trigger, CRPS+KOH).
 - **Guard Tests**: All 13 suites in `scripts/tests/02-living-chart.mjs` (Tests #49–#61).
 
@@ -129,3 +132,17 @@ BirthInput (raw)
 - **File**: `scripts/tests/05-golden-and-fuzz.mjs` (`npm run test:engines -- golden`)
 - **Test #83 (12-Case Extreme Golden Benchmark)**: Guards exact LiChun 2024 flip (`癸卯/兔` → `甲辰/龍`), Late Zi hour, Latitude-Aware China 1988 DST (Shanghai `-60m` vs Singapore `0m`), Lunar Leap & 12th Month `zh-TW` purity, Southern/High-Lat/Western hemispheres, HD 88.0000° convergence (`< 0.001°`), NASA Solar Return (`< 0.001°`), and ZiWei empty-palace SiHua non-duplication.
 - **Test #84 (100-Chart Property/Fuzz Audit 1930–2026)**: Deterministically audits 100 diverse global charts for exact `100` WuXing sum, disjoint `xiYong`/`jiShen`, finite calibrated scores (spread `>= 14`, stdDev `>= 3.0`), zero `zh-CN` / `。。` / `NaN` leaks, and strict repeat determinism.
+
+### 2.12 確定性敘事策展、跨派系衝突仲裁與三層時間縱深（v11.0–v11.5）
+- **Files**: `src/lib/engines/schoolConflictGraphEngine.ts`, `src/lib/engines/narrativeComposerEngine.ts`, `src/lib/data/schoolConflictArbitrationDB.ts`, `src/lib/data/narrativeVoiceAndMetaphorDB.ts`, `src/lib/data/temporalLayerNarrativeDB.ts`, `src/lib/data/studioDeepNarrativeDB.ts`
+- **Core Formulas & Invariants**:
+  - **14-Script Cross-School Conflict Graph (`schoolConflictGraphEngine.ts`)**: Evaluates Eastern-internal, Methodological (子平格局 vs. 窮通調候), Western-internal, and East-West clashes; computes peak-weighted tension index (`0.55 * maxSeverity + 0.45 * avgSeverity + dispersionAdjustment`), selects category-diverse top conflicts (`selectDiverseTopConflicts`), and dynamically extracts real `strongestVoice` / `sharpestDissent` evidence.
+  - **Deterministic Four-Act Narrative Composer (`narrativeComposerEngine.ts`)**: Uses `computeChartNarrativeSeed` across 5 WuXing voices + 3×3 structural skeletons + `createMotifTracker()` anti-echo deduplicator, outputting both a zero-jargon `everydayStory` letter for general readers and a 4-act structured dossier.
+  - **3-Layer Temporal Depth (`temporalLayerNarrativeDB.ts`)**: Synthesizes Natal (本命) × Current DaYun (十年大運) × Target Year (流年) into a unified multi-year strategy without losing single-year precision.
+
+### 2.13 共用單一來源底層與渲染器分層（v11.6–v11.7）
+- **Shared Pure Utilities (`src/lib/utils/`)**:
+  - `mathCore.ts`: Canonical `clamp` (NaN-safe), `round1` / `round2` / `round3`, `fnv1a32`, `mulberry32` — **never** re-declare local copies inside engines.
+  - `astroCore.ts`: Canonical `ZODIAC_SIGNS`, `norm360`, `CLASSICAL_RULER_ZH`, `CLASSICAL_RULER_KEY`.
+  - `ganZhiCore.ts`: Canonical `STEMS`, `BRANCHES`, `ZHI_MAIN_STEM`, `GAN_ELEMENT`, `ZHI_ELEMENT`, `computeTenGod`, and WuXing tables.
+- **Visual Renderers (`src/lib/renderers/`)**: `crystalBraceletRenderer.ts` and `shareCardRenderer.ts` live outside `src/lib/engines/` so computational engines remain 100% pure calculation modules.

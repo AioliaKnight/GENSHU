@@ -1,9 +1,10 @@
 # GENSHU · 玄樞 (The Human Operating Manual)
 
-> Zero-LLM, 100% deterministic East-West metaphysics, classical canon encyclopedia, and self-awareness platform powered by NASA VSOP87 astronomy, True Solar Time, and 55 structured classical & vernacular databases.
+> Zero-LLM, 100% deterministic East-West metaphysics, classical canon encyclopedia, and self-awareness platform powered by NASA VSOP87 astronomy, True Solar Time, and 64 structured classical & vernacular databases.
 
 ## Core Positioning
 - **Brand**: GENSHU · 玄樞 (never fatalistic, zero LLM hallucination, local-first privacy)
+- **Reading Experience**: Cross-page Dual-Lens Toggle (`生活敘事` everyday story letter vs. `雙軌全覽` vs. `專業訊號` practitioner telemetry deck), 14-script Cross-School Conflict Arbitration Chamber, deterministic 4-Act Narrative Composer, 3-Layer Temporal Depth (Natal × DaYun × Annual), and Progressive Disclosure UI.
 - **Methodology**: Synthesizes 5 Eastern systems (BaZi, Zi Wei Dou Shu, I-Ching / Meihua / Heluo Lishu, Qimen Dunjia / Da Liu Ren, Xuan Kong & BaZhai Feng Shui) and 5 Western/Vedic systems (NASA Western Natal / Qizheng / ACG, Human Design / Gene Keys, 78-Card Rider-Waite-Smith Tarot, Vedic Jyotish, Numerology / 24 Elder Futhark Runes / Kabbalah Tree of Life) in a 6×10 cross-verification matrix.
 
 ## Canonical Routes (6 Layers × 19 Modules)
@@ -23,7 +24,7 @@
 - `/kline` — 45 年人生運勢 K 線（MA5/MA10 量化訊號）
 - `/timing` — 個人化擇吉日曆與深度黃曆（相刑／六合／三合／二十八宿／喜財方位）
 - `/compat` — 東西三脈雙人合盤（八字 × 紫微四化互飛 × 西洋比較盤，含全盤／情感／合夥三鏡）
-- `/tools` — 55 座古籍原典百科總覽與全卷工具入口
+- `/tools` — 64 座古籍原典百科總覽與全卷工具入口
 - `/crystal` — 五行開運水晶手串訂製工坊
 - `/bindrune` — 東西五行合體盧恩符印與微刺青工坊
 - `/naming` — 康熙正字五格姓名學與字義／數理雙軸五行工坊
@@ -31,5 +32,5 @@
 ## Machine-Readable APIs & MCP 2026
 - `GET /api/mcp` — MCP `2026-07-28` discovery manifest, tool annotations (`readOnlyHint`, `idempotentHint`), and transparent calculation conventions
 - `POST /api/mcp` — JSON-RPC 2.0 deterministic tool execution (`mingli_analyze_full`, `mingli_bazi_sihe`, `mingli_compatibility`, `mingli_auspicious_days`, `mingli_kb_search`, `mingli_conventions`)
-- `GET /api/kb?q=<term>` — Full-text search across 55 structured classical & narrative canon databases
+- `GET /api/kb?q=<term>` — Full-text search across 64 structured classical & narrative canon databases
 - `GET /api/health` — Runtime health, knowledge base count, and MCP readiness
