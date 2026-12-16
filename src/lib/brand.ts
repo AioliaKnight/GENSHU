@@ -39,6 +39,27 @@ export interface BrandStory {
   closingMotto: string;
 }
 
+export interface BrandEtymologyItem {
+  glyph: string;
+  roman: string;
+  source: string;
+  meaning: string;
+}
+
+export interface BrandVowItem {
+  code: string;
+  title: string;
+  en: string;
+  promise: string;
+}
+
+export interface AestheticPrinciple {
+  code: string;
+  title: string;
+  en: string;
+  detail: string;
+}
+
 export const BRAND_IDENTITY = {
   zhName: "玄樞",
   legacyZhName: "天機玄樞",
@@ -187,4 +208,86 @@ export const BRAND_IDENTITY = {
     "演算法透明可回溯：公開節氣交節、真太陽時基準與陣營一致度，出生時辰待定時自動啟動 82% 自適應權重校準",
     "清醒理性、絕不恐嚇：所有解讀皆採淨收益與邊界提醒框架，永遠尊重使用者的獨立判斷與自由意志",
   ],
+  brandEtymology: {
+    eyebrow: "ETYMOLOGY · 名號溯源",
+    title: "一字為深微，一字為定軸",
+    lead: "玄樞二字取自華夏經典對宇宙秩序與心智定力的凝練，再以國際碑銘體 GENSHU 承載，讓古老座標在當代世界重新發聲。",
+    items: [
+      {
+        glyph: "玄",
+        roman: "GEN · PROFOUND",
+        source: "《道德經》「玄之又玄，眾妙之門」",
+        meaning: "代表幽微深遠的底層規律與尚未顯露的潛能，提醒我們在喧囂表象之外，保留向內凝視的深度。",
+      },
+      {
+        glyph: "樞",
+        roman: "SHU · THE PIVOT",
+        source: "《說文解字》「樞，戶樞也」・北斗天樞",
+        meaning: "代表門戶轉動的軸心與北辰定點。當流年與外境不斷變化，讀懂自己的天賦構造，就能穩住不動的支點。",
+      },
+      {
+        glyph: "GENSHU",
+        roman: "CONTEMPORARY WORDMARK",
+        source: "東方哲思 × 現代國際語彙",
+        meaning: "以克制清晰的拉丁字標與宋版明朝體並排，跨越語系邊界，連結東方干支氣數與西方星曆原型。",
+      },
+    ] as BrandEtymologyItem[],
+  },
+  brandVows: [
+    {
+      code: "VOW 01",
+      title: "絕不恐嚇焦慮",
+      en: "Zero Fear-Mongering",
+      promise: "永遠不販賣厄運或製造改運恐慌。每一項警示訊號都會轉譯為具體可執行的風險煞車線與應對清單。",
+    },
+    {
+      code: "VOW 02",
+      title: "絕不說模糊套話",
+      en: "Zero Barnum Fluff",
+      promise: "拒絕放諸四海皆準的空泛安慰。每一段論斷皆可追溯至實算星曆、四柱格局、紫微宮位或原典條目。",
+    },
+    {
+      code: "VOW 03",
+      title: "絕不隨機飄移",
+      en: "Zero AI Hallucination",
+      promise: "核心演算 100% 由確定性天文曆法與結構化知識庫驅動；相同生辰無論何時重算，結果始終精準一致。",
+    },
+    {
+      code: "VOW 04",
+      title: "絕不掩蓋分歧",
+      en: "Honest Dialectics",
+      promise: "當東方五脈與西方五脈出現不同步，我們主動揭露陣營內聚度與溫差成因，陪你看懂外境與心境的時間差。",
+    },
+    {
+      code: "VOW 05",
+      title: "絕不窺探隱私",
+      en: "Sovereign Privacy",
+      promise: "免註冊即可完整體驗核心功能，生辰與收藏檔案僅保存於你的個人裝置本機，絕不上傳販售或廣告追蹤。",
+    },
+  ] as BrandVowItem[],
+  aestheticCharter: {
+    eyebrow: "AESTHETIC CHARTER · 策展美學主張",
+    title: "把自我探索，放進一座安靜的光影美術館",
+    subtitle: "我們相信，真正能幫助人冷靜思考的介面，應當像走進一座建築光影展廳——克制、清透、毫無壓迫感。",
+    principles: [
+      {
+        code: "A · SPACE",
+        title: "留白即呼吸",
+        en: "Architectural Breathing Room",
+        detail: "拿掉傳統命理網站密密麻麻的紅黃彈窗與閃爍按鈕，以瑞士策展細線與大尺度留白，讓每一行洞察都有被細讀的空間。",
+      },
+      {
+        code: "B · DUALITY",
+        title: "晝夜陰陽雙境",
+        en: "Yang & Yin Atmosphere",
+        detail: "白日呈現如美術館晨光般的清朗素面，夜間切換為深邃沉靜的松煙夜墨，陪你度過每一個深夜復盤與清晨起心動念。",
+      },
+      {
+        code: "C · SERENITY",
+        title: "零干擾的專注感",
+        en: "Calm, Distraction-Free Craft",
+        detail: "零廣告插頁、零社群焦慮推播、零多餘社交按鈕。打開玄樞，就是一段完全屬於你與自己的安靜時間。",
+      },
+    ] as AestheticPrinciple[],
+  },
 } as const;

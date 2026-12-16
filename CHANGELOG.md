@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v10.1] — 2026-12-16 — 品牌故事與策展文案深度擴充（名號溯源、玄樞五誓、策展美學主張與五大生活瞬間）
+- **品牌單一事實源擴充（`src/lib/brand.ts`）**：
+  - 新增 `brandEtymology`（名號溯源：拆解「玄」「樞」古籍出處與國際字標 `GENSHU` 定位）、`brandVows`（玄樞五誓：絕不恐嚇焦慮、絕不說模糊套話、絕不隨機飄移、絕不掩蓋分歧、絕不窺探隱私）與 `aestheticCharter`（策展美學主張：留白即呼吸、晝夜陰陽雙境、零干擾專注感）。
+- **首頁品牌宇宙區塊全面升級（`src/components/landing/LandingPageClient.tsx`）**：
+  - 新增三座高品牌辨識度策展專章：「**名號溯源（玄 · 樞 · GENSHU）**」大字級碑銘展示、「**玄樞五誓**」瑞士細線承諾清單，以及「**策展美學主張 × 五大生活瞬間**」（內建一鍵切換陽／陰雙境互動體驗鈕），全面拉升旗艦品牌質感。
+
 ## [v10.0.1] — 2026-12-16 — 修復 Android 手機瀏覽端無法正常滑動捲動的根本問題
 - **消除 Chromium / Android WebView 雙層捲動鎖定（`src/app/globals.css`）**：
   - 將原本同時套用於 `html, body` 的 `overflow-x: hidden` 全面改為 **`overflow-x: clip`**（並明確設定 `body { overflow-y: visible; touch-action: pan-y pinch-zoom; }`），徹底解決 Android Chrome、Samsung Internet 與 App 內建瀏覽器因 `body` 被強制升級為巢狀捲動容器而導致滑動卡死、慣性失靈與 `position: sticky` 異常的問題。
