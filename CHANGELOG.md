@@ -2,6 +2,13 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v10.7] — 2026-12-16 — 東西驗證頁面全面重構：四階段結構化深度論證工作台與完整東西實盤證據鏈
+- **擴充東西論證型別與實盤語料深度（`src/lib/types/synthesis.ts`、`src/lib/engines/crossVerificationEngine.ts`）**：
+  - 為 `EastWestDimensionDialectic` 補齊完整的結構化剖析欄位：`eastMethodology` / `westMethodology`（東西方古典與星曆推算依據）、`eastEvidenceBullets` / `westEvidenceBullets`（逐系統實盤證據鏈）、`eastLifeScene` / `westLifeScene`（依分數區間校準的現實與內在體感）、`sharedConsensus`（兩邊共通共識）、`keyDifference`（兩邊觀點差異）與 `actionSteps`（三步驟實戰節奏）。
+- **重新設計東西驗證頁面為「四階段結構化論證工作台」（`src/components/panels/CrossVerificationPanel.tsx`）**：
+  - 將「**東西深度論證（4 階段剖析）**」設為預設主視圖：點選六大生活領域任一項，立即展開 **Stage 01（雙鏡總定調 × 共通共識 vs. 觀點差異）→ Stage 02（東方五脈四層實盤依據 × 西方五脈四層實盤依據並排對照）→ Stage 03（淨收益、煞車線與本季三步實戰節奏）→ Stage 04（6 題東西底層問答手風琴）**。
+  - 升級「**六大領域總覽卡**」，在每張卡片直接呈現「東方觀點 vs. 西方觀點」雙欄生活體感，並新增「**看完整東西論證 →**」一鍵跳轉功能直達該領域四階段工作台。
+
 ## [v10.6] — 2026-12-16 — 現代命理語彙 × 藝術生活感融合、五大長期護城河首頁落地與全倉內部文件同步
 - **品牌單一事實源深化（`src/lib/brand.ts`）**：
   - 在溫潤通俗的藝術生活語調中，自然融入具當代質感的命理學詞彙（**本命盤、流年節律、四柱八字、紫微飛星、星盤行運、五行氣場、喜用神、內在權威、十脈合參、活盤覺察**），達成「在通俗間更具質感」的品牌聲線。

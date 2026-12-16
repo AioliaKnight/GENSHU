@@ -56,8 +56,16 @@ export interface CrossSystemSummary {
 export interface EastWestDimensionDialectic {
   eastLensTitle: string;
   westLensTitle: string;
+  eastMethodology?: string;
+  westMethodology?: string;
   eastThesis: string;
   westThesis: string;
+  eastEvidenceBullets?: string[];
+  westEvidenceBullets?: string[];
+  eastLifeScene?: string;
+  westLifeScene?: string;
+  sharedConsensus?: string;
+  keyDifference?: string;
   eastCoherence: number; // 0-100 intra-camp weighted agreement
   westCoherence: number; // 0-100 intra-camp weighted agreement
   coherenceNote: string;
@@ -65,6 +73,7 @@ export interface EastWestDimensionDialectic {
   netBenefitUpside: string;
   netBenefitCost: string;
   synthesisProtocol: string;
+  actionSteps?: { step: string; title: string; detail: string }[];
 }
 
 export interface EastWestEpistemologyTopic {

@@ -65,49 +65,153 @@ const DIMENSION_LENS_META: Record<
     eastFocus: string;
     westFocus: string;
     lifeExample: string;
+    eastMethodology: string;
+    westMethodology: string;
+    eastHighScene: string;
+    eastMidScene: string;
+    eastLowScene: string;
+    westHighScene: string;
+    westMidScene: string;
+    westLowScene: string;
   }
 > = {
   事業官祿: {
-    eastLensTitle: "東方看「外面的舞台與升遷運」",
-    westLensTitle: "西方看「內心的衝勁與天賦發揮」",
-    eastFocus: "公司環境、主管貴人、升遷或轉職的外在機會",
-    westFocus: "你真正想做的角色、表達影響力與工作成就感",
-    lifeExample: "例如談加薪、接新專案或考慮換跑道",
+    eastLensTitle: "東方五脈・看外在舞台、格局與升遷時勢",
+    westLensTitle: "西方五脈・看天頂志業、表達動能與內在成就感",
+    eastFocus: "公司環境、主管貴人、升遷權責與流年事業舞台",
+    westFocus: "你真正想扛的角色、天賦發揮感與長期職涯熱忱",
+    lifeExample: "談加薪、接關鍵專案、跨部門升遷或評估換跑道",
+    eastMethodology:
+      "綜合四柱八字月令格局與大運喜忌、紫微官祿宮主星與飛星四化，同步核對姓名人格與奇門／玄空方位，檢驗現實舞台給不給力、資源是否到位。",
+    westMethodology:
+      "綜合西洋星盤天頂 MC 與行星尊貴度、人類圖職涯類型與喉輪／意志力中心、生命靈數與北歐盧恩原型，剖析你做這份工作是否順手且有長期續航力。",
+    eastHighScene:
+      "現實職場能見度高、外在舞台與資源正在向你靠攏，爭取關鍵專案或管理權責時特別容易被看見。",
+    eastMidScene:
+      "職場大環境平穩有序，適合靠穩定交付與建立不可替代的專業代表作，把根基扎深。",
+    eastLowScene:
+      "外在組織變動或考核壓力偏高，容易遇到資源受限或溝通成本上升，宜聚焦單一核心成果、少開無效副線。",
+    westHighScene:
+      "內在對職涯方向相當篤定，表達與推進動能飽滿，做自己認同的專業領域時幾乎不覺得累。",
+    westMidScene:
+      "心態處於務實校準期，會開始篩選哪些工作真正值得投入時間，避免把精力耗在沒意義的忙碌上。",
+    westLowScene:
+      "心理上對現有角色容易感到倦怠或拉扯，需要重新確認工作意義，別單靠硬撐扛下過多期待。",
   },
   財運累積: {
-    eastLensTitle: "東方看「賺錢管道與留財結構」",
-    westLensTitle: "西方看「理財心態與消費直覺」",
-    eastFocus: "正財偏財的進帳機會、守財能力與外在財運環境",
-    westFocus: "你對金錢的安全感、投資節奏與花錢習慣",
-    lifeExample: "例如存錢計畫、副業收入或大筆投資決定",
+    eastLensTitle: "東方五脈・看財庫結構、進帳管道與守財力",
+    westLensTitle: "西方五脈・看金錢安全感、投資節奏與消費直覺",
+    eastFocus: "正財偏財的進帳結構、大運財庫與流年破財防線",
+    westFocus: "你對金錢的掌控感、風險承受度與日常理財習慣",
+    lifeExample: "配置存款投資、經營副業現金流或評估大額支出",
+    eastMethodology:
+      "以八字日主身強弱與大運喜用判斷承財力，對照紫微財帛宮星曜祿忌與空劫、姓名總格蓄財結構，加上奇門生門與玄空八白／九紫財位。",
+    westMethodology:
+      "以西洋星盤土火實業元素與相位平衡檢視資源轉化能力，結合本命流年塔羅年度牌與九年個人流年數，觀察你的財務擴張期與保守收斂期。",
+    eastHighScene:
+      "進帳管道相對順暢，正財與專業變現能力皆具支撐，適合把盈餘系統化轉入長期複利資產。",
+    eastMidScene:
+      "財運走穩健累積路線，靠固定現金流與紀律儲蓄最能留住淨利，避免盲目跟風短線題材。",
+    eastLowScene:
+      "外在現金流波動或預期外開銷增加，投資切忌高槓桿與情緒加碼，先拉高緊急預備金水位最安心。",
+    westHighScene:
+      "對金錢與資源配置具清晰判斷力，能冷靜辨識高性價比投入，也敢為真正能放大身價的事買單。",
+    westMidScene:
+      "理財心態趨於審慎務實，會更重視每一筆花費是否換來長遠自由與生活品質。",
+    westLowScene:
+      "容易因壓力產生補償性消費或對財務前景過度緊繃，建議改用自動化分帳把決策摩擦降到最低。",
   },
   感情人際: {
-    eastLensTitle: "東方看「緣分時機與相處磨合」",
-    westLensTitle: "西方看「內心安全感與依附需求」",
-    eastFocus: "遇到對象的時機、伴侶互動起伏與人脈磁場",
-    westFocus: "你渴望被理解的方式、情緒界線與親密感節奏",
-    lifeExample: "例如感情升溫、伴侶溝通或篩選合作夥伴",
+    eastLensTitle: "東方五脈・看緣分時機、夫妻宮互動與人脈磁場",
+    westLensTitle: "西方五脈・看依附安全感、情緒界線與共鳴頻率",
+    eastFocus: "遇見契合對象的時機、伴侶磨合起伏與合作貴人緣",
+    westFocus: "你渴望被理解的方式、情緒界線與親密互動節奏",
+    lifeExample: "伴侶深度溝通、關係升溫、篩選合夥人或重整社交圈",
+    eastMethodology:
+      "核對八字日支夫妻宮與地支刑沖合害、紫微夫妻宮主星與祿科忌四化、姓名地格與外格人緣數理，檢視現實關係結構的穩定度與聚散節奏。",
+    westMethodology:
+      "解析西洋星盤月亮安全感與金星互動相位、人類圖人生角色與情緒中心定義、印度 27 月宿恆星月亮特質，看懂你的情感需求與界線訊號。",
+    eastHighScene:
+      "外在人際與感情磁場和諧，容易遇到能並肩成事的夥伴或願意雙向奔赴的對象，適合主動拓展優質圈子。",
+    eastMidScene:
+      "關係進入細水長流的日常磨合期，靠具體承諾與分工默契比浪漫口號更能讓感情升溫。",
+    eastLowScene:
+      "互動上容易因生活步調或外部壓力產生摩擦，重要對話別在疲累時硬碰硬，把話說清楚就能少走彎路。",
+    westHighScene:
+      "內在情緒穩定且願意真誠敞開，能自在表達需求也尊重彼此空間，親密感與信任度自然累積。",
+    westMidScene:
+      "正在重新拿捏付出與界線的比例，會更傾向把時間留給少數真正懂你、能安心相處的人。",
+    westLowScene:
+      "內心容易過度承接他人情緒或反覆猜測對方想法，記得先回到自己的情緒中心沉澱後再表態。",
   },
   壓力健康: {
-    eastLensTitle: "東方看「身體負擔與今年累不累」",
-    westLensTitle: "西方看「心理耗電速度與回血方式」",
-    eastFocus: "體質平衡、作息壓力與流年帶來的奔波程度",
-    westFocus: "情緒內耗訊號、神經緊繃點與最適合你的充電習慣",
-    lifeExample: "例如熬夜加班、睡眠品質或安排休假節奏",
+    eastLensTitle: "東方五脈・看五行流通、體質平衡與流年負荷",
+    westLensTitle: "西方五脈・看神經耗電速度、情緒訊號與回血方式",
+    eastFocus: "五行氣場通關平衡、作息負荷與流年奔波耗損程度",
+    westFocus: "內在焦慮觸發點、過勞非我警訊與專屬身心充電節律",
+    lifeExample: "調整熬夜加班節奏、安排深度休假、改善睡眠與減壓習慣",
+    eastMethodology:
+      "以《窮通寶鑑》寒暖調候與《滴天髓》五行流通通關評估體質底盤，結合紫微疾厄宮與流年壓力值、玄空流年五黃煞方，標出外在負荷來源。",
+    westMethodology:
+      "比對西洋星盤和諧與張力相位負荷、人類圖直覺／根部中心與非我警示、塔羅年度耗能牌與印度月宿情緒修復力，找出你最容易漏電的日常習慣。",
+    eastHighScene:
+      "體質流通與外在生活節奏相對平衡，只要維持規律作息與適度運動，整體抗壓餘裕相當充裕。",
+    eastMidScene:
+      "日常精力足夠應付主線任務，但遇到換季或密集趕工期仍須提早補眠，避免把小疲勞拖成慢性耗損。",
+    eastLowScene:
+      "今年外在任務密度或奔波負荷偏高，身體會比大腦更早發出緊繃訊號，請把睡眠與留白排進正式行程表。",
+    westHighScene:
+      "心理回血速度快，懂得在情緒累積前透過獨處、運動或創作排解壓力，身心節奏相當健康。",
+    westMidScene:
+      "情緒偶爾會隨工作進度起伏，建立固定下班切換儀式（散步、熱敷、離線半小時）就能迅速回穩。",
+    westLowScene:
+      "神經容易處於高張力待命狀態，特別要留意人類圖提醒的非我警訊——感到煩躁或苦澀時，立刻減法休息。",
   },
   流年轉折: {
-    eastLensTitle: "東方看「今年大環境順不順風」",
-    westLensTitle: "西方看「今年人生重心轉去哪」",
-    eastFocus: "今年現實生活中容易遇到的變動、機會與考驗月份",
-    westFocus: "今年心態成長的主題、最該把注意力放在哪個領域",
-    lifeExample: "例如規劃年度大目標、搬家或轉換生活型態",
+    eastLensTitle: "東方五脈・看今年大環境順逆風與關鍵轉折點",
+    westLensTitle: "西方五脈・看今年人生聚光燈與心智成長主題",
+    eastFocus: "今年現實事件起伏、流年 K 線趨勢與太歲節氣變動",
+    westFocus: "今年最該投入心力的宮位主題、行運週期與個人流年數",
+    lifeExample: "訂定年度主目標、搬家換環境、啟動新計畫或安排階段收尾",
+    eastMethodology:
+      "彙整八字流年運勢 K 線、太歲與節氣交接動能、紫微流年四化壓力與奇門值使開合，精準定位今年大環境是順風擴張還是築底盤整。",
+    westMethodology:
+      "結合古希臘年度小限啟動宮位與年度主星、印度吠陀大運週期、個人流年數（1–9 年循環）與年度塔羅牌，點亮今年最核心的成長課題。",
+    eastHighScene:
+      "大環境順風推力明顯，外部機會與貴人節點陸續出現，適合順勢啟動醞釀已久的計畫或跨出關鍵一步。",
+    eastMidScene:
+      "今年屬於穩步轉換期，一邊整理舊案、一邊替下一階段鋪路，按季度推進比急著一次到位更有效率。",
+    eastLowScene:
+      "外在變數較多、節奏容易臨時改道，與其硬闖新局，不如把重心放在守住核心盤與提升長期實力。",
+    westHighScene:
+      "內在視野正在打開，對今年想聚焦的人生領域充滿探索熱忱，很適合主動學習新技能或拓展跨界連結。",
+    westMidScene:
+      "心態處於沉澱與重新對焦階段，適合幫過去一年的經驗做總整理，把力氣收攏到真正重要的兩件事上。",
+    westLowScene:
+      "今年是深層蛻變與斷捨離的年度課題，放下不再適合自己的舊模式後，反而會迎來意想不到的輕盈感。",
   },
   天賦決策: {
-    eastLensTitle: "東方看「你在現實中最吃香的位置」",
-    westLensTitle: "西方看「拍板時最該相信的內在直覺」",
-    eastFocus: "你天生最容易拿到好結果的專長結構與性格底氣",
-    westFocus: "你做重大決定時不容易後悔的內在判斷指南針",
-    lifeExample: "例如挑選長期賽道、建立個人代表作",
+    eastLensTitle: "東方五脈・看先天格局骨架與現實最吃香的位置",
+    westLensTitle: "西方五脈・看內在決策權威、靈魂原型與直覺指南針",
+    eastFocus: "與生俱來的性格底氣、最容易拿到結果的優勢賽道",
+    westFocus: "重大拍板時最不容易後悔的決策機制與核心天賦原型",
+    lifeExample: "挑選長期深耕賽道、打造個人代表作或做人生重大拍板",
+    eastMethodology:
+      "綜合八字成格純度與喜用神結構、紫微命宮主星氣質與五行局、姓名五格契合度，勾勒出你在現實世界中最省力也最容易累積複利的優勢定位。",
+    westMethodology:
+      "整合人類圖內在權威與通道結構、西洋星盤太陽月亮上升與相位、本命靈魂塔羅牌、印度 27 月宿天賦與北歐盧恩原型，找出你專屬的決策指南針。",
+    eastHighScene:
+      "本命格局骨架清晰、喜用方向明確，只要站對賽道並持續輸出作品，非常容易建立他人難以複製的專業護城河。",
+    eastMidScene:
+      "天賦屬於多面兼容型，透過跨界整合與實戰打磨，能把多元經驗組合成極具辨識度的個人特色。",
+    eastLowScene:
+      "才華多元卻容易分散戰線，幫自己選定一條未來三年不輕易動搖的主軸，實力就能成倍放大。",
+    westHighScene:
+      "內在直覺與判斷力高度敏銳，只要信任自己專屬的決策權威、不被外界雜音牽著走，多數重大選擇都會走對。",
+    westMidScene:
+      "做決定時習慣兼顧理性分析與直覺感受，重大拍板前給自己 24 小時沉澱緩衝，決策品質會大幅提升。",
+    westLowScene:
+      "容易因顧慮他人眼光或資訊過載而舉棋不定，回到身體最真實的輕鬆／緊繃反應，往往就是最準的答案。",
   },
 };
 
@@ -420,12 +524,33 @@ export function buildCrossVerification(
     const lensMeta = DIMENSION_LENS_META[dimension];
 
     const eastThesis = leadEast
-      ? `東方五脈平均 ${eastAvg} 分，重點在看「${lensMeta.eastFocus}」。其中【${leadEast.system}（${leadEast.score}分）】訊號最明顯：${leadEast.finding}${sortedEast.length > 1 ? `；而【${sortedEast[sortedEast.length - 1].system}（${sortedEast[sortedEast.length - 1].score}分）】則幫你把關容易忽略的細節` : ""}。`
+      ? `東方五脈針對「${lensMeta.eastFocus}」給出平均 ${eastAvg} 分（陣營一致度 ${eastCoherence}%）。訊號最強的是【${leadEast.system}（${leadEast.score}分）】：${leadEast.finding}${sortedEast.length > 1 ? `；而【${sortedEast[sortedEast.length - 1].system}（${sortedEast[sortedEast.length - 1].score}分）】則同步標出需要提防的細節：${sortedEast[sortedEast.length - 1].finding}` : ""}。`
       : `東方系統針對「${lensMeta.eastFocus}」目前呈現平穩觀察（${eastAvg} 分）。`;
 
     const westThesis = leadWest
-      ? `西方五脈平均 ${westAvg} 分，重點在看「${lensMeta.westFocus}」。其中【${leadWest.system}（${leadWest.score}分）】最突出：${leadWest.finding}${sortedWest.length > 1 ? `；同時【${sortedWest[sortedWest.length - 1].system}（${sortedWest[sortedWest.length - 1].score}分）】提醒你照顧好內在步調` : ""}。`
+      ? `西方五脈針對「${lensMeta.westFocus}」給出平均 ${westAvg} 分（陣營一致度 ${westCoherence}%）。訊號最鮮明的是【${leadWest.system}（${leadWest.score}分）】：${leadWest.finding}${sortedWest.length > 1 ? `；同時【${sortedWest[sortedWest.length - 1].system}（${sortedWest[sortedWest.length - 1].score}分）】提醒你留意內在步調：${sortedWest[sortedWest.length - 1].finding}` : ""}。`
       : `西方系統針對「${lensMeta.westFocus}」目前呈現平穩觀察（${westAvg} 分）。`;
+
+    const eastEvidenceBullets = sortedEast.map(
+      (v) => `【${v.system}｜${v.polarity} ${v.score} 分】依據「${v.basis}」：${v.finding}。`
+    );
+    const westEvidenceBullets = sortedWest.map(
+      (v) => `【${v.system}｜${v.polarity} ${v.score} 分】依據「${v.basis}」：${v.finding}。`
+    );
+
+    const eastLifeScene =
+      eastAvg >= 68
+        ? lensMeta.eastHighScene
+        : eastAvg <= 52
+        ? lensMeta.eastLowScene
+        : lensMeta.eastMidScene;
+
+    const westLifeScene =
+      westAvg >= 68
+        ? lensMeta.westHighScene
+        : westAvg <= 52
+        ? lensMeta.westLowScene
+        : lensMeta.westMidScene;
 
     const coherenceNote =
       eastCoherence >= 75 && westCoherence >= 75
@@ -446,6 +571,20 @@ export function buildCrossVerification(
         ? `西方比東方高出 ${ewGapAbs} 分（西 ${westAvg} vs 東 ${eastAvg}），就像「你已經練好一身功夫，只是外面的風還沒吹起來」——你內在很有想法與實力，但大環境窗口還在醞釀；處理「${lensMeta.lifeExample}」時先默默把作品做紮實，等時機一到就能直接起飛。`
         : `東西兩邊出現 ${ewGapAbs} 分明顯落差（東 ${eastAvg} vs 西 ${westAvg}），就像「外面有一個看起來不錯的機會，但你心裡其實有點猶豫」——這是常見的外境與心境拔河期，面對「${lensMeta.lifeExample}」，先小規模試水溫比一次全押更聰明。`;
 
+    const sharedConsensus =
+      leadEast && leadWest
+        ? `東西兩大陣營共同指向的亮點在於：東方【${leadEast.system}（${leadEast.score}分）】與西方【${leadWest.system}（${leadWest.score}分）】同時為你在「${dimension}」提供正向籌碼——把時間集中在「${lensMeta.lifeExample}」最能放大複利。`
+        : `十脈整體共識偏向穩健累積，以【${topVote.system}（${topVote.score}分）】為今年最穩固的支撐點。`;
+
+    const keyDifference =
+      eastWestStatus === "東西同頻"
+        ? `兩邊方向高度一致（僅差 ${ewGapAbs} 分），主要差異在於切入角度：東方聚焦「${lensMeta.eastFocus}」，西方聚焦「${lensMeta.westFocus}」；兩者合看正好補齊外在執行與內心感受的完整拼圖。`
+        : eastWestStatus === "東強西緩"
+        ? `東方（${eastAvg} 分）看到現實舞台與時機正在打開，西方（${westAvg} 分）則提醒你內心還沒完全暖機或能量保留較多——先接住外部機會、再慢慢調整內在節奏最划算。`
+        : eastWestStatus === "西強東緩"
+        ? `西方（${westAvg} 分）顯示你的內在想法與潛能已經到位，東方（${eastAvg} 分）則指出外在環境還在醞釀期——先累積能帶走的作品與實力，等風口一到就能直接收割。`
+        : `東方（${eastAvg} 分）與西方（${westAvg} 分）出現 ${ewGapAbs} 分溫差，代表「外在現實條件」與「內心真實期待」暫時不同步；重大決定前務必核對【${bottomVote.system}】的提醒再出手。`;
+
     const netBenefitUpside = `今年最能幫你加分的亮點來自「${topVote.system}（${topVote.score}分）」：${topVote.finding}，把時間優先投在這裡回報最高。`;
     const netBenefitCost = `出手前先踩一下煞車——「${bottomVote.system}（${bottomVote.score}分）」提醒：${bottomVote.finding}，先設好底線就不會白白踩坑。`;
     const synthesisProtocol =
@@ -457,11 +596,42 @@ export function buildCrossVerification(
         ? `把你充沛的內在動力，拿來做「不用看別人臉色就能累積」的事（打磨作品、考證照、優化流程），等外在時勢轉旺時一次變現。`
         : `遇到內外拉扯時，採「二八法則」最安心：只拿 20% 精力或預算去測試新可能，留住 80% 安全底盤，用真實回饋取代胡思亂想。`;
 
+    const actionSteps = [
+      {
+        step: "01",
+        title: "順風主攻點（放大優勢）",
+        detail: `優先借力【${topVote.system}（${topVote.score}分）】的順流勢能，將本季心力聚焦在「${lensMeta.lifeExample}」，順應本命喜用【${bazi.dayMaster.xiYong.join("、")}】屬性環境更能事半功倍。`,
+      },
+      {
+        step: "02",
+        title: "內外節奏校準（雙鏡平衡）",
+        detail:
+          eastWestStatus === "東強西緩"
+            ? `外部窗口已開，先答應卡位並拆解成每週小里程碑，同時用【${humanDesign?.authority.split("（")[0] || "內在直覺"}】幫自己保留喘息空檔。`
+            : eastWestStatus === "西強東緩"
+            ? `內在想法飽滿但外境尚在暖身，把時間投入打磨作品、深化人脈與建立系統，靜待流月順風窗口。`
+            : `拍板前同步核對東方現實條件與西方【${humanDesign?.authority.split("（")[0] || "內在直覺"}】，讓理性與直覺站在同一邊。`,
+      },
+      {
+        step: "03",
+        title: "預先踩煞車（守住底線）",
+        detail: `針對最低分警示【${bottomVote.system}（${bottomVote.score}分）】先立好檢查清單與停損門檻，遇到關鍵抉擇保留 20% 緩衝空間，就能穩穩避開無謂代價。`,
+      },
+    ];
+
     const dialectic: EastWestDimensionDialectic = {
       eastLensTitle: lensMeta.eastLensTitle,
       westLensTitle: lensMeta.westLensTitle,
+      eastMethodology: lensMeta.eastMethodology,
+      westMethodology: lensMeta.westMethodology,
       eastThesis,
       westThesis,
+      eastEvidenceBullets,
+      westEvidenceBullets,
+      eastLifeScene,
+      westLifeScene,
+      sharedConsensus,
+      keyDifference,
       eastCoherence,
       westCoherence,
       coherenceNote,
@@ -469,6 +639,7 @@ export function buildCrossVerification(
       netBenefitUpside,
       netBenefitCost,
       synthesisProtocol,
+      actionSteps,
     };
 
     return {

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type {
   CrossSystemKey,
@@ -15,6 +15,7 @@ import { AppDialog } from "@/components/common/AppDialog";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import {
   AlertTriangle,
+  ArrowRight,
   BookOpen,
   Briefcase,
   CheckCircle2,
@@ -46,7 +47,7 @@ const MATRIX_SYSTEMS: { key: CrossSystemKey; short: string; camp: "東" | "西" 
   { key: "numerologyRunes", short: "靈數盧恩", camp: "西" },
 ];
 
-type CrossDeskTab = "dimensions" | "dialectics" | "matrix" | "systems";
+type CrossDeskTab = "dialectics" | "dimensions" | "matrix" | "systems";
 
 function getPlainStatusBadge(status?: CrossVerificationItem["eastWestStatus"]): {
   label: string;
@@ -58,13 +59,13 @@ function getPlainStatusBadge(status?: CrossVerificationItem["eastWestStatus"]): 
       return {
         label: "默契同頻",
         pillClass: "pill-jade",
-        hint: "外在機會與內心節奏一致",
+        hint: "外在時勢與內心節奏一致",
       };
     case "東強西緩":
       return {
         label: "機會先敲門",
         pillClass: "pill-gold",
-        hint: "外部條件成熟，先接住再暖機",
+        hint: "外部舞台已開，先接住再暖機",
       };
     case "西強東緩":
       return {
@@ -286,10 +287,16 @@ function SixDimRadarChart({ dimensions }: { dimensions: CrossVerificationItem[] 
 }
 
 /**
- * Decluttered, Progressive-Disclosure Dimension Card
- * Shows 4 scannable essentials up front; deep East/West breakdown & 10-system votes live in a clean drawer.
+ * Rich, Structured Overview Card for Tab 2 (Six-Dimension Gallery)
+ * Displays visible East vs West life-scene comparison + direct deep-dive jump + full votes drawer.
  */
-function DimensionCardV2({ item }: { item: CrossVerificationItem }) {
+function DimensionCardV2({
+  item,
+  onInspectDeep,
+}: {
+  item: CrossVerificationItem;
+  onInspectDeep: () => void;
+}) {
   const [expanded, setExpanded] = useState(false);
   const wScore = item.weightedScore ?? item.confidence;
   const eastAvg = item.eastAvg ?? wScore;
@@ -307,7 +314,7 @@ function DimensionCardV2({ item }: { item: CrossVerificationItem }) {
   return (
     <article className="surface-card rounded-xl p-5 flex flex-col justify-between gap-4 card-interactive">
       <div className="space-y-4">
-        {/* 1. Scannable Header: Title + Plain Status Badge + Score */}
+        {/* 1. Scannable Header */}
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
@@ -318,9 +325,7 @@ function DimensionCardV2({ item }: { item: CrossVerificationItem }) {
                 {badge.label}
               </span>
             </div>
-            <p className="text-[11.5px] text-[var(--text-muted)]">
-              {badge.hint}
-            </p>
+            <p className="text-[11.5px] text-[var(--text-muted)]">{badge.hint}</p>
           </div>
 
           <div className="text-right shrink-0">
@@ -332,7 +337,7 @@ function DimensionCardV2({ item }: { item: CrossVerificationItem }) {
           </div>
         </div>
 
-        {/* Clean Progress Bar + Plain East/West Comparison */}
+        {/* East vs West Score Bar */}
         <div className="space-y-2">
           <div className="h-2 rounded-full bar-track overflow-hidden">
             <div
@@ -352,20 +357,44 @@ function DimensionCardV2({ item }: { item: CrossVerificationItem }) {
           </div>
         </div>
 
-        {/* 2. One-Line Plain Verdict */}
+        {/* 2. Executive Consensus Verdict */}
         <p className="editorial-prose text-[13.5px] leading-[1.75] text-[var(--text-main)]">
           {item.consensusVerdict}
         </p>
 
-        {/* 3. Two Clear Everyday Takeaways: Do This + Watch Out */}
-        <div className="space-y-2.5">
+        {/* 3. Visible Structured East vs West Preview */}
+        {item.dialectic && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[12px] leading-relaxed">
+            <div
+              className="rounded-xl px-3 py-2.5 surface-elevated border-l-2 space-y-1"
+              style={{ borderLeftColor: "var(--accent-jade)" }}
+            >
+              <div className="text-[11px] font-bold tone-jade">東方觀點（外在時勢）</div>
+              <p className="text-[var(--text-secondary)]">
+                {item.dialectic.eastLifeScene || item.dialectic.eastThesis}
+              </p>
+            </div>
+            <div
+              className="rounded-xl px-3 py-2.5 surface-elevated border-l-2 space-y-1"
+              style={{ borderLeftColor: "var(--accent-gold)" }}
+            >
+              <div className="text-[11px] font-bold tone-gold">西方觀點（內心節奏）</div>
+              <p className="text-[var(--text-secondary)]">
+                {item.dialectic.westLifeScene || item.dialectic.westThesis}
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* 4. Actionable Takeaways */}
+        <div className="space-y-2">
           {(item.plainActionAdvice || item.dialectic?.synthesisProtocol) && (
-            <div className="rounded-xl px-3.5 py-3 surface-elevated border border-[var(--border-subtle)] space-y-1">
-              <div className="flex items-center gap-1.5 text-[11.5px] font-bold tone-jade">
+            <div className="rounded-xl px-3.5 py-2.5 surface-elevated border border-[var(--border-subtle)] space-y-1">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold tone-jade">
                 <Target className="w-3.5 h-3.5 shrink-0" />
                 <span>可以這樣做</span>
               </div>
-              <p className="text-[12.5px] leading-relaxed text-[var(--text-main)]">
+              <p className="text-[12px] leading-relaxed text-[var(--text-main)]">
                 {item.plainActionAdvice || item.dialectic?.synthesisProtocol}
               </p>
             </div>
@@ -389,21 +418,32 @@ function DimensionCardV2({ item }: { item: CrossVerificationItem }) {
         </div>
       </div>
 
-      {/* 4. Single Collapsed Drawer for Deep East/West Viewpoint + Individual Votes */}
-      <div className="pt-2 border-t border-[var(--border-subtle)]">
-        <button
-          type="button"
-          onClick={() => setExpanded((prev) => !prev)}
-          className="w-full flex items-center justify-between text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors py-1 cursor-pointer"
-          aria-expanded={expanded}
-        >
-          <span>
-            {expanded ? "收合" : "看更細："}東西方各自觀點與 {voteCount} 大系統評分
-          </span>
-          <ChevronDown
-            className={`w-4 h-4 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
-          />
-        </button>
+      {/* Footer Actions: Jump to Full Deep Dossier + Expand Votes */}
+      <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <button
+            type="button"
+            onClick={() => setExpanded((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors py-1 cursor-pointer"
+            aria-expanded={expanded}
+          >
+            <span>
+              {expanded ? "收合" : "展開"} {voteCount} 大系統評分明細
+            </span>
+            <ChevronDown
+              className={`w-3.5 h-3.5 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
+            />
+          </button>
+
+          <button
+            type="button"
+            onClick={onInspectDeep}
+            className="inline-flex items-center gap-1 text-xs font-semibold tone-brand hover:underline cursor-pointer"
+          >
+            <span>看完整東西論證</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
 
         <AnimatePresence initial={false}>
           {expanded && (
@@ -414,76 +454,52 @@ function DimensionCardV2({ item }: { item: CrossVerificationItem }) {
               transition={{ duration: 0.22, ease: "easeOut" }}
               className="overflow-hidden"
             >
-              <div className="space-y-3 pt-3">
-                {item.dialectic && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[12px] leading-relaxed">
-                    <div className="rounded-lg px-3 py-2.5 surface-elevated border border-[var(--border-subtle)] space-y-1">
-                      <div className="text-[11px] font-bold tone-jade">
-                        {item.dialectic.eastLensTitle}
-                      </div>
-                      <p className="text-[var(--text-muted)]">{item.dialectic.eastThesis}</p>
-                    </div>
-                    <div className="rounded-lg px-3 py-2.5 surface-elevated border border-[var(--border-subtle)] space-y-1">
-                      <div className="text-[11px] font-bold tone-gold">
-                        {item.dialectic.westLensTitle}
-                      </div>
-                      <p className="text-[var(--text-muted)]">{item.dialectic.westThesis}</p>
-                    </div>
-                  </div>
-                )}
-
-                <div className="space-y-1.5">
-                  <div className="text-[11px] font-semibold text-[var(--text-muted)]">
-                    各系統逐項評分明細
-                  </div>
-                  {item.votes && item.votes.length > 0
-                    ? item.votes.map((v, idx) => (
-                        <div
-                          key={`${v.systemKey}-${idx}`}
-                          className="surface-elevated rounded-xl px-3 py-2 text-xs space-y-1"
-                        >
-                          <div className="flex items-center justify-between gap-2 flex-wrap">
-                            <div className="flex items-center gap-1.5">
-                              <span className="font-bold text-[var(--text-main)]">{v.system}</span>
-                              <span className="text-[10px] px-1.5 py-0.5 rounded surface-card text-[var(--text-muted)] font-mono">
-                                比重 {v.weight}%
-                              </span>
-                            </div>
-                            <div className="flex items-center gap-1.5">
-                              <span
-                                className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
-                                  v.polarity === "利好"
-                                    ? "pill-jade"
-                                    : v.polarity === "警示"
-                                    ? "pill-cinnabar"
-                                    : "pill-gold"
-                                }`}
-                              >
-                                {v.polarity} {v.score}
-                              </span>
-                              <span className="text-[10.5px] text-[var(--text-muted)]">
-                                {v.basis}
-                              </span>
-                            </div>
+              <div className="space-y-1.5 pt-2">
+                {item.votes && item.votes.length > 0
+                  ? item.votes.map((v, idx) => (
+                      <div
+                        key={`${v.systemKey}-${idx}`}
+                        className="surface-elevated rounded-xl px-3 py-2 text-xs space-y-1"
+                      >
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <div className="flex items-center gap-1.5">
+                            <span className="font-bold text-[var(--text-main)]">{v.system}</span>
+                            <span className="text-[10px] px-1.5 py-0.5 rounded surface-card text-[var(--text-muted)] font-mono">
+                              比重 {v.weight}%
+                            </span>
                           </div>
-                          <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
-                            {v.finding}
-                          </p>
-                        </div>
-                      ))
-                    : item.evidences.map((ev, idx) => (
-                        <div
-                          key={idx}
-                          className="surface-elevated rounded-xl px-3 py-2 text-xs space-y-0.5"
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-bold text-[var(--text-main)]">{ev.system}</span>
-                            <span className="text-[10.5px] text-[var(--text-muted)]">{ev.basis}</span>
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                                v.polarity === "利好"
+                                  ? "pill-jade"
+                                  : v.polarity === "警示"
+                                  ? "pill-cinnabar"
+                                  : "pill-gold"
+                              }`}
+                            >
+                              {v.polarity} {v.score}
+                            </span>
+                            <span className="text-[10.5px] text-[var(--text-muted)]">{v.basis}</span>
                           </div>
-                          <p className="text-[11.5px] text-[var(--text-muted)]">{ev.finding}</p>
                         </div>
-                      ))}
-                </div>
+                        <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                          {v.finding}
+                        </p>
+                      </div>
+                    ))
+                  : item.evidences.map((ev, idx) => (
+                      <div
+                        key={idx}
+                        className="surface-elevated rounded-xl px-3 py-2 text-xs space-y-0.5"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-bold text-[var(--text-main)]">{ev.system}</span>
+                          <span className="text-[10.5px] text-[var(--text-muted)]">{ev.basis}</span>
+                        </div>
+                        <p className="text-[11.5px] text-[var(--text-muted)]">{ev.finding}</p>
+                      </div>
+                    ))}
               </div>
             </motion.div>
           )}
@@ -568,6 +584,363 @@ function SystemLeaderboardColumn({
   );
 }
 
+/**
+ * 4-Stage Structured East vs West Deep Dossier Body for Selected Dimension
+ */
+function DeepDialecticDossier({ activeDim }: { activeDim: CrossVerificationItem }) {
+  const d = activeDim.dialectic;
+  const plainBadge = getPlainStatusBadge(activeDim.eastWestStatus);
+  const wScore = activeDim.weightedScore ?? activeDim.confidence;
+  const eAvg = activeDim.eastAvg ?? wScore;
+  const wAvg = activeDim.westAvg ?? wScore;
+  const eVotes = (activeDim.votes || []).filter((v) => v.camp === "東方");
+  const wVotes = (activeDim.votes || []).filter((v) => v.camp === "西方");
+
+  return (
+    <div className="space-y-5 pt-2">
+      {/* STAGE 01: Executive Synthesis + Shared Consensus vs Key Difference */}
+      <div className="rounded-2xl p-5 sm:p-6 surface-elevated border border-[var(--border-accent)] space-y-4">
+        <div className="flex items-start justify-between gap-3 flex-wrap pb-3 border-b border-[var(--border-subtle)]">
+          <div className="space-y-1">
+            <div className="text-[10.5px] font-mono tracking-[0.18em] uppercase tone-brand font-bold">
+              STAGE 01 · EXECUTIVE SYNTHESIS
+            </div>
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <h4 className="font-serif-editorial font-bold text-xl text-[var(--text-main)]">
+                {activeDim.dimension}｜東西雙鏡總定調
+              </h4>
+              <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${plainBadge.pillClass}`}>
+                {plainBadge.label}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 font-mono">
+            <div className="text-center">
+              <div className="text-[10px] text-[var(--text-muted)]">東方均分</div>
+              <div className="text-lg font-bold tone-jade">{eAvg}</div>
+            </div>
+            <div className="text-center">
+              <div className="text-[10px] text-[var(--text-muted)]">西方均分</div>
+              <div className="text-lg font-bold tone-gold">{wAvg}</div>
+            </div>
+            <div className="text-center pl-3 border-l border-[var(--border-subtle)]">
+              <div className="text-[10px] text-[var(--text-muted)]">十脈綜合</div>
+              <div className="text-xl font-bold text-[var(--text-main)]">{wScore}</div>
+            </div>
+          </div>
+        </div>
+
+        <p className="editorial-prose text-[14px] sm:text-[15px] leading-[1.85] text-[var(--text-main)]">
+          {activeDim.consensusVerdict}
+        </p>
+
+        {d && (
+          <>
+            <div className="rounded-xl px-4 py-3 surface-card border border-[var(--border-subtle)] space-y-1.5">
+              <div className="text-[11.5px] font-bold tone-brand inline-flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5" />
+                生活比喻：為什麼兩邊會這樣說？
+              </div>
+              <p className="text-[13px] leading-[1.8] text-[var(--text-main)]">
+                {d.divergenceCause}
+              </p>
+              <p className="text-xs leading-relaxed text-[var(--text-muted)]">{d.coherenceNote}</p>
+            </div>
+
+            {(d.sharedConsensus || d.keyDifference) && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {d.sharedConsensus && (
+                  <div
+                    className="rounded-xl p-4 surface-card border-l-2 space-y-1.5"
+                    style={{ borderLeftColor: "var(--accent-jade)" }}
+                  >
+                    <div className="text-[11.5px] font-bold tone-jade">
+                      東西共通共識（兩邊都看到的優勢）
+                    </div>
+                    <p className="text-[12.5px] leading-[1.75] text-[var(--text-main)]">
+                      {d.sharedConsensus}
+                    </p>
+                  </div>
+                )}
+                {d.keyDifference && (
+                  <div
+                    className="rounded-xl p-4 surface-card border-l-2 space-y-1.5"
+                    style={{ borderLeftColor: "var(--accent-gold)" }}
+                  >
+                    <div className="text-[11.5px] font-bold tone-gold">
+                      東西觀點差異（為何兩邊切角不同）
+                    </div>
+                    <p className="text-[12.5px] leading-[1.75] text-[var(--text-main)]">
+                      {d.keyDifference}
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+          </>
+        )}
+      </div>
+
+      {/* STAGE 02: Full Side-by-Side Eastern vs Western Viewpoints & Evidence Chains */}
+      <div className="space-y-3">
+        <div className="px-1 flex items-center justify-between gap-2 flex-wrap">
+          <div>
+            <div className="text-[10.5px] font-mono tracking-[0.18em] uppercase tone-brand font-bold">
+              STAGE 02 · EVIDENCE & METHODOLOGY
+            </div>
+            <h4 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
+              東方五脈實盤依據 × 西方五脈實盤依據（逐項完整對照）
+            </h4>
+          </div>
+          <span className="text-xs text-[var(--text-muted)]">
+            每項觀點皆標註推算方法、星曜格局依據與日常體感
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {/* Eastern Deep Evidence Column */}
+          <div
+            className="rounded-2xl p-5 surface-elevated border-l-2 space-y-4"
+            style={{ borderLeftColor: "var(--accent-jade)" }}
+          >
+            <div className="flex items-center justify-between gap-2 flex-wrap pb-2.5 border-b border-[var(--border-subtle)]">
+              <div>
+                <div className="text-[10.5px] font-mono tracking-[0.14em] uppercase tone-jade font-bold">
+                  EASTERN CAMP · 東方五脈
+                </div>
+                <div className="text-sm font-bold text-[var(--text-main)] mt-0.5">
+                  {d?.eastLensTitle || "東方五脈・看外在時勢與格局結構"}
+                </div>
+              </div>
+              <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full pill-jade font-bold">
+                均分 {eAvg} · 一致度 {d?.eastCoherence ?? 80}%
+              </span>
+            </div>
+
+            {d?.eastMethodology && (
+              <div className="rounded-xl px-3.5 py-2.5 surface-card border border-[var(--border-subtle)] space-y-1">
+                <div className="text-[11px] font-bold text-[var(--text-muted)]">
+                  一、東方怎麼推算這一題（古典依據）
+                </div>
+                <p className="text-[12.5px] leading-[1.75] text-[var(--text-secondary)]">
+                  {d.eastMethodology}
+                </p>
+              </div>
+            )}
+
+            <div className="space-y-1">
+              <div className="text-[11px] font-bold tone-jade">二、東方綜合判讀</div>
+              <p className="editorial-prose text-[13px] leading-[1.8] text-[var(--text-main)]">
+                {d?.eastThesis || activeDim.consensusVerdict}
+              </p>
+            </div>
+
+            {eVotes.length > 0 && (
+              <div className="space-y-2">
+                <div className="text-[11px] font-bold text-[var(--text-muted)]">
+                  三、你的東方實盤證據鏈（{eVotes.length} 系統）
+                </div>
+                <div className="space-y-2">
+                  {eVotes.map((v, i) => (
+                    <div
+                      key={`${v.systemKey}-${i}`}
+                      className="surface-card rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] space-y-1"
+                    >
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-xs font-bold text-[var(--text-main)]">
+                            {v.system}
+                          </span>
+                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded surface-elevated text-[var(--text-muted)]">
+                            {v.basis}
+                          </span>
+                        </div>
+                        <span
+                          className={`text-[10.5px] font-mono px-2 py-0.5 rounded-full font-bold ${
+                            v.polarity === "利好"
+                              ? "pill-jade"
+                              : v.polarity === "警示"
+                              ? "pill-cinnabar"
+                              : "pill-gold"
+                          }`}
+                        >
+                          {v.polarity} {v.score}
+                        </span>
+                      </div>
+                      <p className="text-[12px] leading-relaxed text-[var(--text-secondary)]">
+                        {v.finding}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {d?.eastLifeScene && (
+              <div className="rounded-xl px-3.5 py-3 surface-card border border-[var(--border-subtle)] space-y-1">
+                <div className="text-[11px] font-bold tone-jade">四、落到現實生活的具體體感</div>
+                <p className="text-[12.5px] leading-[1.75] text-[var(--text-main)]">
+                  {d.eastLifeScene}
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Western Deep Evidence Column */}
+          <div
+            className="rounded-2xl p-5 surface-elevated border-l-2 space-y-4"
+            style={{ borderLeftColor: "var(--accent-gold)" }}
+          >
+            <div className="flex items-center justify-between gap-2 flex-wrap pb-2.5 border-b border-[var(--border-subtle)]">
+              <div>
+                <div className="text-[10.5px] font-mono tracking-[0.14em] uppercase tone-gold font-bold">
+                  WESTERN CAMP · 西方五脈
+                </div>
+                <div className="text-sm font-bold text-[var(--text-main)] mt-0.5">
+                  {d?.westLensTitle || "西方五脈・看心理原型與能量節律"}
+                </div>
+              </div>
+              <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full pill-gold font-bold">
+                均分 {wAvg} · 一致度 {d?.westCoherence ?? 80}%
+              </span>
+            </div>
+
+            {d?.westMethodology && (
+              <div className="rounded-xl px-3.5 py-2.5 surface-card border border-[var(--border-subtle)] space-y-1">
+                <div className="text-[11px] font-bold text-[var(--text-muted)]">
+                  一、西方怎麼推算這一題（星曆與原型依據）
+                </div>
+                <p className="text-[12.5px] leading-[1.75] text-[var(--text-secondary)]">
+                  {d.westMethodology}
+                </p>
+              </div>
+            )}
+
+            <div className="space-y-1">
+              <div className="text-[11px] font-bold tone-gold">二、西方綜合判讀</div>
+              <p className="editorial-prose text-[13px] leading-[1.8] text-[var(--text-main)]">
+                {d?.westThesis || activeDim.consensusVerdict}
+              </p>
+            </div>
+
+            {wVotes.length > 0 && (
+              <div className="space-y-2">
+                <div className="text-[11px] font-bold text-[var(--text-muted)]">
+                  三、你的西方與跨文化實盤證據鏈（{wVotes.length} 系統）
+                </div>
+                <div className="space-y-2">
+                  {wVotes.map((v, i) => (
+                    <div
+                      key={`${v.systemKey}-${i}`}
+                      className="surface-card rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] space-y-1"
+                    >
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-xs font-bold text-[var(--text-main)]">
+                            {v.system}
+                          </span>
+                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded surface-elevated text-[var(--text-muted)]">
+                            {v.basis}
+                          </span>
+                        </div>
+                        <span
+                          className={`text-[10.5px] font-mono px-2 py-0.5 rounded-full font-bold ${
+                            v.polarity === "利好"
+                              ? "pill-jade"
+                              : v.polarity === "警示"
+                              ? "pill-cinnabar"
+                              : "pill-gold"
+                          }`}
+                        >
+                          {v.polarity} {v.score}
+                        </span>
+                      </div>
+                      <p className="text-[12px] leading-relaxed text-[var(--text-secondary)]">
+                        {v.finding}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {d?.westLifeScene && (
+              <div className="rounded-xl px-3.5 py-3 surface-card border border-[var(--border-subtle)] space-y-1">
+                <div className="text-[11px] font-bold tone-gold">四、落到內在狀態的具體體感</div>
+                <p className="text-[12.5px] leading-[1.75] text-[var(--text-main)]">
+                  {d.westLifeScene}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* STAGE 03: Net-Benefit Breakdown & 3-Step Action Playbook */}
+      {d && (
+        <div className="rounded-2xl p-5 sm:p-6 surface-elevated border border-[var(--border-subtle)] space-y-4">
+          <div className="space-y-1">
+            <div className="text-[10.5px] font-mono tracking-[0.18em] uppercase tone-brand font-bold">
+              STAGE 03 · ACTION PLAYBOOK
+            </div>
+            <h4 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)]">
+              淨收益、煞車線與本季三步實戰節奏
+            </h4>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div
+              className="rounded-xl p-4 surface-card border-l-2 space-y-1.5"
+              style={{ borderLeftColor: "var(--accent-jade)" }}
+            >
+              <div className="text-[11.5px] font-bold tone-jade">最大加分亮點（能贏到什麼）</div>
+              <p className="text-[12.5px] leading-[1.75] text-[var(--text-main)]">
+                {d.netBenefitUpside}
+              </p>
+            </div>
+            <div
+              className="rounded-xl p-4 surface-card border-l-2 space-y-1.5"
+              style={{ borderLeftColor: "var(--accent-cinnabar)" }}
+            >
+              <div className="text-[11.5px] font-bold tone-cinnabar">預先踩煞車（風險與盲點）</div>
+              <p className="text-[12.5px] leading-[1.75] text-[var(--text-main)]">
+                {d.netBenefitCost}
+              </p>
+            </div>
+          </div>
+
+          {d.actionSteps && d.actionSteps.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+              {d.actionSteps.map((st) => (
+                <div
+                  key={st.step}
+                  className="rounded-xl p-4 surface-card border border-[var(--border-subtle)] space-y-1.5"
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded pill-gold">
+                      {st.step}
+                    </span>
+                    <span className="text-xs font-bold text-[var(--text-main)]">{st.title}</span>
+                  </div>
+                  <p className="text-[12px] leading-[1.75] text-[var(--text-secondary)]">
+                    {st.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="rounded-xl px-4 py-3.5 surface-card border border-[var(--border-accent)] text-[13px] leading-[1.8] text-[var(--text-main)]">
+            <strong className="tone-brand">十脈合參總結建議：</strong>
+            {d.synthesisProtocol}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function CrossVerificationPanel({
   data,
   tier,
@@ -579,7 +952,8 @@ export function CrossVerificationPanel({
 }) {
   const cv = data.crossVerification;
   const canExport = hasFeatureAccess(tier, "json_export");
-  const [deskTab, setDeskTab] = useState<CrossDeskTab>("dimensions");
+  const workbenchRef = useRef<HTMLDivElement>(null);
+  const [deskTab, setDeskTab] = useState<CrossDeskTab>("dialectics");
   const [activeDialecticIdx, setActiveDialecticIdx] = useState<number>(0);
   const [openQaId, setOpenQaId] = useState<string>(
     cv.eastWestEpistemology?.[0]?.id || "time-coordinate"
@@ -606,6 +980,12 @@ export function CrossVerificationPanel({
     URL.revokeObjectURL(url);
   };
 
+  const handleJumpToDimension = (dimIndex: number) => {
+    setActiveDialecticIdx(dimIndex);
+    setDeskTab("dialectics");
+    workbenchRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   const strongCount = cv.dimensions.filter((d) => d.signalType === "強共識信號").length;
   const divergentCount = cv.dimensions.filter(
     (d) => d.signalType === "矛盾信號" || d.eastWestStatus === "東西分歧"
@@ -616,7 +996,7 @@ export function CrossVerificationPanel({
   const eastWestDiff = Math.abs(eastScore - westScore);
   const eastWestComment =
     eastWestDiff <= 5
-      ? "外在機會（東方）和你的內心狀態（西方）剛好在同一個頻道上，看準目標可以直接放心推進。"
+      ? "外在流年機會（東方）與你的內心能量狀態（西方）剛好在同一個頻道上，看準目標可以直接放心推進。"
       : eastScore > westScore
       ? `外在時勢（東方）比內心節奏（西方）快了 ${eastWestDiff} 分：好機會已經在敲門，建議先卡位接住，再邊做邊調整心態。`
       : `內心能量（西方）比外在時勢（東方）高出 ${eastWestDiff} 分：你的想法與實力已經到位，現在最適合默默累積作品，等風一來就能起飛。`;
@@ -651,25 +1031,25 @@ export function CrossVerificationPanel({
 
   const deskTabs: { id: CrossDeskTab; label: string; icon: React.ReactNode; badge?: string }[] = [
     {
+      id: "dialectics",
+      label: "東西深度論證",
+      icon: <Scale className="w-3.5 h-3.5" />,
+      badge: "4 階段剖析",
+    },
+    {
       id: "dimensions",
-      label: "六大生活領域",
+      label: "六大領域總覽卡",
       icon: <Layers className="w-3.5 h-3.5" />,
       badge: `${cv.dimensions.length}`,
     },
     {
-      id: "dialectics",
-      label: "東西觀點白話對照",
-      icon: <Scale className="w-3.5 h-3.5" />,
-      badge: "6 題問答",
-    },
-    {
       id: "matrix",
-      label: "十脈評分總表",
+      label: "6×10 評分矩陣",
       icon: <Grid3X3 className="w-3.5 h-3.5" />,
     },
     {
       id: "systems",
-      label: "系統權重與檢核",
+      label: "十脈權重與檢核",
       icon: <ShieldCheck className="w-3.5 h-3.5" />,
       badge: cv.consistencyAudit
         ? `${cv.consistencyAudit.passedCount}/${cv.consistencyAudit.totalChecks}`
@@ -677,18 +1057,20 @@ export function CrossVerificationPanel({
     },
   ];
 
+  const activeDim = cv.dimensions[activeDialecticIdx] || cv.dimensions[0];
+
   return (
     <div className="space-y-6">
       {/* 1. Plain-Language Overview Hero */}
       <SongFolioHero
-        eyebrow="01 · EAST-WEST LIFE COMPASS"
+        eyebrow="01 · EAST-WEST CROSS VERIFICATION"
         sealLabel="卷二・十脈論證"
         title={
           cv.smartArbitration
             ? `今年最適合你的生活步調：${cv.smartArbitration.overallActionPosture}`
-            : "十脈交叉驗證總覽"
+            : "東西十脈交叉論證總覽"
         }
-        subtitle="把東西方 10 套系統放在一起對照，翻譯成聽得懂、馬上用得上的日常建議"
+        subtitle="完整並排呈現東方五脈（八字・紫微・姓名・奇門・風水）與西方五脈（星盤・人類圖・塔羅・月宿・靈數盧恩）的實盤依據、觀點差異與行動策略"
         actions={
           <button
             type="button"
@@ -699,11 +1081,7 @@ export function CrossVerificationPanel({
             {canExport ? "匯出完整 JSON" : "升級匯出 JSON"}
           </button>
         }
-        meta={
-          <span className="tier-meta-item">
-            東方 5 脈 × 西方 5 脈交叉校驗
-          </span>
-        }
+        meta={<span className="tier-meta-item">東方 5 脈 × 西方 5 脈交叉校驗</span>}
       >
         {data.meta.unknownTimeNotice && (
           <div className="editorial-callout callout-cinnabar text-xs flex items-start gap-2 leading-relaxed">
@@ -714,10 +1092,7 @@ export function CrossVerificationPanel({
 
         <div className="flex flex-col xl:flex-row items-center xl:items-stretch gap-6">
           <div className="flex items-center justify-center">
-            <ResonanceDualRingGauge
-              resonance={cv.overallResonanceScore}
-              eastWestSync={dimSync}
-            />
+            <ResonanceDualRingGauge resonance={cv.overallResonanceScore} eastWestSync={dimSync} />
           </div>
 
           <div className="flex-1 min-w-0 space-y-4 w-full flex flex-col justify-between">
@@ -730,17 +1105,17 @@ export function CrossVerificationPanel({
               <div className="flex items-center justify-between text-xs flex-wrap gap-2">
                 <span className="font-semibold text-[var(--text-main)] inline-flex items-center gap-1.5">
                   <Compass className="w-3.5 h-3.5 tone-brand" />
-                  外在環境（東方）vs. 內心節奏（西方）
+                  外在流年時勢（東方）vs. 內在能量節奏（西方）
                 </span>
                 <span className="font-mono text-[11px] tone-jade font-bold">
-                  兩邊默契度 {dimSync}%
+                  六維東西默契度 {dimSync}%
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <div className="flex justify-between text-[11.5px]">
-                    <span className="text-[var(--text-muted)]">東方五脈・看外在時勢與機會</span>
+                    <span className="text-[var(--text-muted)]">東方五脈・看外在舞台與流年風向</span>
                     <strong className="font-mono tone-jade">{eastScore} 分</strong>
                   </div>
                   <div className="h-2 rounded-full bar-track overflow-hidden">
@@ -752,7 +1127,7 @@ export function CrossVerificationPanel({
                 </div>
                 <div className="space-y-1">
                   <div className="flex justify-between text-[11.5px]">
-                    <span className="text-[var(--text-muted)]">西方五脈・看內心狀態與能量</span>
+                    <span className="text-[var(--text-muted)]">西方五脈・看心理原型與內在動能</span>
                     <strong className="font-mono tone-gold">{westScore} 分</strong>
                   </div>
                   <div className="h-2 rounded-full bar-track overflow-hidden">
@@ -780,9 +1155,7 @@ export function CrossVerificationPanel({
               </div>
               <div className="surface-elevated rounded-xl px-3 py-2.5 text-center border border-[var(--border-subtle)]">
                 <div className="text-[11px] text-[var(--text-muted)]">東西默契度</div>
-                <div className="text-lg font-mono font-bold tone-gold mt-0.5">
-                  {dimSync}%
-                </div>
+                <div className="text-lg font-mono font-bold tone-gold mt-0.5">{dimSync}%</div>
               </div>
               <div className="surface-elevated rounded-xl px-3 py-2.5 text-center border border-[var(--border-subtle)]">
                 <div className="text-[11px] text-[var(--text-muted)]">需要多留意</div>
@@ -798,16 +1171,16 @@ export function CrossVerificationPanel({
         </div>
       </SongFolioHero>
 
-      {/* 2. Action-First Highlight: Top Focus + Top Caution + 3 Practical Steps */}
+      {/* 2. Action-First Highlight + Collapsible Ten-System Life Book */}
       {cv.smartArbitration && (
         <section className="surface-card rounded-xl p-5 sm:p-6 space-y-5">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <h3 className="font-serif-editorial font-bold text-lg inline-flex items-center gap-2">
               <Zap className="w-4 h-4 tone-gold" />
-              先抓重點：今年最順手 vs. 最該留意
+              先抓大局：今年最順手的主戰場 vs. 最該留意的煞車點
             </h3>
             <span className="text-xs text-[var(--text-muted)]">
-              30 秒掌握今年該往哪裡用力、哪裡先踩煞車
+              由東西十脈實盤合參自動提煉
             </span>
           </div>
 
@@ -859,28 +1232,8 @@ export function CrossVerificationPanel({
             </div>
           )}
 
-          {/* Collapsible Full Life Synthesis Book (Prevents Wall-of-Text Fatigue Before Tabs) */}
           {cv.userLifeSynthesis && (
             <div className="pt-3 border-t border-[var(--border-subtle)] space-y-3">
-              {cv.userLifeSynthesis.quickCheckpoints.length > 0 && (
-                <div className="space-y-2">
-                  <div className="text-xs font-bold text-[var(--text-muted)]">
-                    看完就能直接照做的 4 個生活檢核點
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {cv.userLifeSynthesis.quickCheckpoints.map((cp, idx) => (
-                      <div
-                        key={idx}
-                        className="rounded-xl px-3.5 py-2.5 surface-elevated border border-[var(--border-subtle)] flex items-start gap-2 text-xs leading-relaxed text-[var(--text-main)]"
-                      >
-                        <CheckCircle2 className="w-3.5 h-3.5 tone-jade shrink-0 mt-0.5" />
-                        <span>{cp}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
               <button
                 type="button"
                 onClick={() => setLifeBookExpanded((prev) => !prev)}
@@ -891,10 +1244,10 @@ export function CrossVerificationPanel({
                   <BookOpen className="w-4 h-4 tone-gold shrink-0" />
                   <div className="min-w-0">
                     <div className="text-xs sm:text-sm font-bold text-[var(--text-main)]">
-                      閱讀完整《十脈白話生活全書》（4 章深度總解）
+                      展開完整《十脈白話生活全書》（4 章深度總解 ＋ 4 個檢核點）
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)] truncate">
-                      一次讀完你的核心底牌、事業財富、感情界線與年度身心節律
+                      整合八字、紫微、星盤、人類圖與流年節律的完整生活散文版
                     </div>
                   </div>
                 </div>
@@ -915,7 +1268,7 @@ export function CrossVerificationPanel({
                     animate={{ opacity: 1, height: "auto" }}
                     exit={{ opacity: 0, height: 0 }}
                     transition={{ duration: 0.24, ease: "easeOut" }}
-                    className="overflow-hidden"
+                    className="overflow-hidden space-y-4"
                   >
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
                       <div className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-2">
@@ -958,6 +1311,20 @@ export function CrossVerificationPanel({
                         </p>
                       </div>
                     </div>
+
+                    {cv.userLifeSynthesis.quickCheckpoints.length > 0 && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {cv.userLifeSynthesis.quickCheckpoints.map((cp, idx) => (
+                          <div
+                            key={idx}
+                            className="rounded-xl px-3.5 py-2.5 surface-elevated border border-[var(--border-subtle)] flex items-start gap-2 text-xs leading-relaxed text-[var(--text-main)]"
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5 tone-jade shrink-0 mt-0.5" />
+                            <span>{cp}</span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -966,13 +1333,13 @@ export function CrossVerificationPanel({
         </section>
       )}
 
-      {/* 3. Plain-Language 4-Tab Explorer */}
-      <div className="space-y-4">
+      {/* 3. 4-Tab Cross-Verification Studio */}
+      <div ref={workbenchRef} className="space-y-4 scroll-mt-20">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div
             className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg segmented-track"
             role="tablist"
-            aria-label="十脈論證切換分頁"
+            aria-label="東西十脈論證切換分頁"
           >
             {deskTabs.map((t) => {
               const active = deskTab === t.id;
@@ -1038,68 +1405,19 @@ export function CrossVerificationPanel({
           )}
         </div>
 
-        {/* TAB 1: Six Life Arenas (Decluttered Progressive-Disclosure Cards) */}
-        {deskTab === "dimensions" && (
-          <div className="space-y-5">
-            {freeDimensions.length === 0 && proDimensions.length === 0 ? (
-              <div className="surface-card rounded-xl p-8 text-center text-sm text-[var(--text-muted)]">
-                目前篩選條件下沒有符合的生活領域，切換回「全部」即可查看完整六大領域。
-              </div>
-            ) : (
-              <>
-                {freeDimensions.length > 0 && (
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    {freeDimensions.map((item) => (
-                      <DimensionCardV2 key={item.dimension} item={item} />
-                    ))}
-                  </div>
-                )}
-
-                {proDimensions.length > 0 && (
-                  <PaywallGate
-                    feature="cross_full_dimensions"
-                    tier={tier}
-                    onUpgradeClick={onUpgradeClick}
-                    title="解鎖其餘 3 大生活領域白話對照"
-                    description="升級專業版即可檢視壓力健康、流年轉折與天賦決策的完整東西對照與日常行動建議。"
-                    bullets={[
-                      "東方外在時勢與西方內心節奏雙向對照",
-                      "每個領域專屬白話行動建議與煞車提醒",
-                      "展開 10 大系統逐項評分與推算依據",
-                    ]}
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between text-xs text-[var(--text-muted)] px-1 flex-wrap gap-2">
-                        <span className="font-semibold">進階三大領域（健康 · 流年 · 天賦）</span>
-                        <span>點開卡片底部可查看東西觀點與十脈評分</span>
-                      </div>
-                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                        {proDimensions.map((item) => (
-                          <DimensionCardV2 key={item.dimension} item={item} />
-                        ))}
-                      </div>
-                    </div>
-                  </PaywallGate>
-                )}
-              </>
-            )}
-          </div>
-        )}
-
-        {/* TAB 2: Plain-Language East vs West Comparison + Interactive 6-Topic Q&A */}
+        {/* TAB 1 (DEFAULT): Deep 4-Stage East-West Verification Workbench */}
         {deskTab === "dialectics" && (
           <div className="space-y-6">
-            {/* Part A: 6-Dimension Side-by-Side Plain Comparison */}
             <section className="surface-card rounded-xl p-5 sm:p-6 space-y-5">
               <div className="space-y-1">
-                <div className="text-[11px] font-mono uppercase tracking-[0.18em] tone-brand">
-                  EAST VS. WEST · 白話對照室
+                <div className="text-[11px] font-mono uppercase tracking-[0.18em] tone-brand font-bold">
+                  EAST-WEST DEEP VERIFICATION · 東西十脈深度論證工作台
                 </div>
                 <h3 className="font-serif-editorial font-bold text-lg sm:text-xl">
-                  東方看外在時勢、西方看內心節奏：點選一個領域直接比較
+                  點選任一生活領域，完整拆解東西方推算依據、共識差異與三步實戰
                 </h3>
                 <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                  同一件事從不同角度看，常常會有意外收穫。選一個你現在最關心的生活領域，看看兩邊分別怎麼說、合起來怎麼做最划算。
+                  每個領域皆以四階段結構展開：總定調與共識差異 → 東方五脈實盤證據鏈 × 西方五脈實盤證據鏈 → 淨收益與三步行動節奏。
                 </p>
               </div>
 
@@ -1107,7 +1425,7 @@ export function CrossVerificationPanel({
               <div
                 className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"
                 role="tablist"
-                aria-label="選擇生活領域比較東西觀點"
+                aria-label="選擇生活領域檢視完整東西論證"
               >
                 {cv.dimensions.map((dim, idx) => {
                   const isActive = idx === activeDialecticIdx;
@@ -1121,15 +1439,18 @@ export function CrossVerificationPanel({
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveDialecticIdx(idx)}
-                      className={`rounded-xl px-3 py-2.5 text-left transition-all cursor-pointer border min-h-[76px] flex flex-col justify-between ${
+                      className={`rounded-xl px-3 py-2.5 text-left transition-all cursor-pointer border min-h-[78px] flex flex-col justify-between ${
                         isActive
                           ? "btn-imperial border-transparent shadow-sm"
                           : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-accent)]"
                       }`}
                     >
                       <div className="space-y-1">
-                        <div className="font-serif-editorial font-bold text-xs sm:text-[13px]">
-                          {dim.dimension}
+                        <div className="font-serif-editorial font-bold text-xs sm:text-[13px] flex items-center justify-between gap-1">
+                          <span>{dim.dimension}</span>
+                          {idx >= 3 && !hasFeatureAccess(tier, "cross_full_dimensions") && (
+                            <span className="text-[9px] font-mono opacity-80">PRO</span>
+                          )}
                         </div>
                         <span
                           className={`inline-block text-[10px] px-1.5 py-0.5 rounded font-semibold ${
@@ -1151,168 +1472,41 @@ export function CrossVerificationPanel({
                 })}
               </div>
 
-              {/* Selected Dimension Side-by-Side Plain View */}
-              {(() => {
-                const activeDim = cv.dimensions[activeDialecticIdx] || cv.dimensions[0];
-                if (!activeDim) return null;
-                const d = activeDim.dialectic;
-                const plainBadge = getPlainStatusBadge(activeDim.eastWestStatus);
-                const eVotes = (activeDim.votes || []).filter((v) => v.camp === "東方");
-                const wVotes = (activeDim.votes || []).filter((v) => v.camp === "西方");
-                return (
-                  <div className="space-y-4 pt-1">
-                    {/* Plain Translation First: Why do they agree or differ? */}
-                    {d && (
-                      <div className="rounded-xl p-4 sm:p-5 surface-elevated border border-[var(--border-accent)] space-y-2.5">
-                        <div className="flex items-center justify-between gap-2 flex-wrap">
-                          <span className="text-xs font-bold tone-brand inline-flex items-center gap-1.5">
-                            <Sparkles className="w-3.5 h-3.5" />
-                            白話翻譯：為什麼兩邊會這樣說？
-                          </span>
-                          <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${plainBadge.pillClass}`}>
-                            {plainBadge.label}
-                          </span>
-                        </div>
-                        <p className="editorial-prose text-[13.5px] leading-[1.8] text-[var(--text-main)]">
-                          {d.divergenceCause}
-                        </p>
-                        <p className="text-xs leading-relaxed text-[var(--text-muted)]">
-                          {d.coherenceNote}
-                        </p>
-                      </div>
-                    )}
-
-                    {/* East vs West Side-by-Side */}
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                      {/* Eastern Camp */}
-                      <div
-                        className="rounded-xl p-4 sm:p-5 surface-elevated border-l-2 space-y-3"
-                        style={{ borderLeftColor: "var(--accent-jade)" }}
-                      >
-                        <div className="flex items-center justify-between gap-2 flex-wrap">
-                          <span className="text-xs font-bold tone-jade">
-                            {d?.eastLensTitle || "東方怎麼看（外在環境與時勢）"}
-                          </span>
-                          <span className="text-[11px] font-mono px-2 py-0.5 rounded-full pill-jade font-bold">
-                            平均 {activeDim.eastAvg ?? activeDim.weightedScore} 分
-                          </span>
-                        </div>
-                        <p className="editorial-prose text-[13px] leading-[1.75] text-[var(--text-main)]">
-                          {d?.eastThesis || activeDim.consensusVerdict}
-                        </p>
-                        {eVotes.length > 0 && (
-                          <div className="space-y-1.5 pt-2 border-t border-[var(--border-subtle)]">
-                            <div className="text-[10.5px] font-semibold text-[var(--text-muted)]">
-                              東方系統參考依據（{eVotes.length} 項）
-                            </div>
-                            <div className="space-y-1">
-                              {eVotes.map((v, i) => (
-                                <div
-                                  key={`${v.systemKey}-${i}`}
-                                  className="text-[11.5px] flex items-start justify-between gap-2 surface-card rounded-lg px-2.5 py-1.5"
-                                >
-                                  <span className="text-[var(--text-main)] leading-snug">
-                                    <strong>{v.system}：</strong>
-                                    {v.finding}
-                                  </span>
-                                  <span className="font-mono font-bold shrink-0 tone-jade">
-                                    {v.score}
-                                  </span>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Western Camp */}
-                      <div
-                        className="rounded-xl p-4 sm:p-5 surface-elevated border-l-2 space-y-3"
-                        style={{ borderLeftColor: "var(--accent-gold)" }}
-                      >
-                        <div className="flex items-center justify-between gap-2 flex-wrap">
-                          <span className="text-xs font-bold tone-gold">
-                            {d?.westLensTitle || "西方怎麼看（內在心態與能量）"}
-                          </span>
-                          <span className="text-[11px] font-mono px-2 py-0.5 rounded-full pill-gold font-bold">
-                            平均 {activeDim.westAvg ?? activeDim.weightedScore} 分
-                          </span>
-                        </div>
-                        <p className="editorial-prose text-[13px] leading-[1.75] text-[var(--text-main)]">
-                          {d?.westThesis || activeDim.consensusVerdict}
-                        </p>
-                        {wVotes.length > 0 && (
-                          <div className="space-y-1.5 pt-2 border-t border-[var(--border-subtle)]">
-                            <div className="text-[10.5px] font-semibold text-[var(--text-muted)]">
-                              西方與跨文化系統依據（{wVotes.length} 項）
-                            </div>
-                            <div className="space-y-1">
-                              {wVotes.map((v, i) => (
-                                <div
-                                  key={`${v.systemKey}-${i}`}
-                                  className="text-[11.5px] flex items-start justify-between gap-2 surface-card rounded-lg px-2.5 py-1.5"
-                                >
-                                  <span className="text-[var(--text-main)] leading-snug">
-                                    <strong>{v.system}：</strong>
-                                    {v.finding}
-                                  </span>
-                                  <span className="font-mono font-bold shrink-0 tone-gold">
-                                    {v.score}
-                                  </span>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Upside + Risk + Combined Action */}
-                    {d && (
-                      <div className="space-y-3">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                          <div className="rounded-xl p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-1">
-                            <div className="text-[11.5px] font-bold tone-jade">
-                              能贏到什麼（最大加分點）
-                            </div>
-                            <p className="text-[12.5px] leading-relaxed text-[var(--text-main)]">
-                              {d.netBenefitUpside}
-                            </p>
-                          </div>
-                          <div className="rounded-xl p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-1">
-                            <div className="text-[11.5px] font-bold tone-cinnabar">
-                              風險在哪裡（先踩的煞車）
-                            </div>
-                            <p className="text-[12.5px] leading-relaxed text-[var(--text-main)]">
-                              {d.netBenefitCost}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="rounded-xl px-4 py-3.5 surface-elevated border border-[var(--border-accent)] text-[13px] leading-relaxed text-[var(--text-main)]">
-                          <strong className="tone-brand">合起來這樣做最划算：</strong>
-                          {d.synthesisProtocol}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              })()}
+              {/* 4-Stage Deep Dossier (First 3 Free, Last 3 PaywallGated) */}
+              {activeDim &&
+                (activeDialecticIdx < 3 ? (
+                  <DeepDialecticDossier activeDim={activeDim} />
+                ) : (
+                  <PaywallGate
+                    feature="cross_full_dimensions"
+                    tier={tier}
+                    onUpgradeClick={onUpgradeClick}
+                    title={`解鎖【${activeDim.dimension}】完整東西十脈深度論證`}
+                    description="升級專業版即可解鎖壓力健康、流年轉折與天賦決策的完整東西方實盤證據鏈、觀點差異與三步實戰節奏。"
+                    bullets={[
+                      "東方五脈古典推算依據 × 西方五脈星曆原型依據完整對照",
+                      "兩邊共通共識 vs. 觀點差異與生活具體體感",
+                      "專屬淨收益拆解、風險煞車線與本季三步實戰清單",
+                    ]}
+                  >
+                    <DeepDialecticDossier activeDim={activeDim} />
+                  </PaywallGate>
+                ))}
             </section>
 
-            {/* Part B: Interactive 6-Question Plain-Language Accordion */}
+            {/* STAGE 04: Interactive 6-Question Plain-Language Accordion */}
             {cv.eastWestEpistemology && cv.eastWestEpistemology.length > 0 && (
               <section className="surface-card rounded-xl p-5 sm:p-6 space-y-4">
                 <div className="space-y-1">
-                  <div className="text-[11px] font-mono uppercase tracking-[0.18em] tone-brand inline-flex items-center gap-1.5">
+                  <div className="text-[11px] font-mono uppercase tracking-[0.18em] tone-brand font-bold inline-flex items-center gap-1.5">
                     <HelpCircle className="w-3.5 h-3.5" />
-                    EAST-WEST Q&A · 新手也秒懂
+                    STAGE 04 · EAST-WEST METHODOLOGY Q&A
                   </div>
                   <h3 className="font-serif-editorial font-bold text-lg sm:text-xl">
-                    東西方命理 6 個最常見疑問（直接套用你的命盤回答）
+                    東西方命理 6 大底層差異問答（直接套用你的真實命盤）
                   </h3>
                   <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                    點選任何一題展開，用生活比喻看懂八字、紫微與星座、人類圖到底差在哪裡。
+                    點選任何一題展開，從曆法座標、性格天賦、流年觸發到分歧仲裁，一次看懂東方與西方如何互補。
                   </p>
                 </div>
 
@@ -1377,7 +1571,7 @@ export function CrossVerificationPanel({
                                       {topic.eastViewpoint.corePremise}
                                     </p>
                                     <div className="rounded-lg px-3 py-2 surface-elevated text-[11.5px] leading-relaxed text-[var(--text-main)]">
-                                      <strong className="tone-jade">對應你的命盤：</strong>
+                                      <strong className="tone-jade">對應你的本命盤：</strong>
                                       {topic.eastViewpoint.yourChartAnchor}
                                     </div>
                                   </div>
@@ -1398,7 +1592,7 @@ export function CrossVerificationPanel({
                                       {topic.westViewpoint.corePremise}
                                     </p>
                                     <div className="rounded-lg px-3 py-2 surface-elevated text-[11.5px] leading-relaxed text-[var(--text-main)]">
-                                      <strong className="tone-gold">對應你的命盤：</strong>
+                                      <strong className="tone-gold">對應你的本命盤：</strong>
                                       {topic.westViewpoint.yourChartAnchor}
                                     </div>
                                   </div>
@@ -1431,14 +1625,76 @@ export function CrossVerificationPanel({
           </div>
         )}
 
+        {/* TAB 2: Six-Dimension Structured Gallery */}
+        {deskTab === "dimensions" && (
+          <div className="space-y-5">
+            {freeDimensions.length === 0 && proDimensions.length === 0 ? (
+              <div className="surface-card rounded-xl p-8 text-center text-sm text-[var(--text-muted)]">
+                目前篩選條件下沒有符合的生活領域，切換回「全部」即可查看完整六大領域。
+              </div>
+            ) : (
+              <>
+                {freeDimensions.length > 0 && (
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    {freeDimensions.map((item) => {
+                      const origIdx = cv.dimensions.findIndex((d) => d.dimension === item.dimension);
+                      return (
+                        <DimensionCardV2
+                          key={item.dimension}
+                          item={item}
+                          onInspectDeep={() => handleJumpToDimension(Math.max(0, origIdx))}
+                        />
+                      );
+                    })}
+                  </div>
+                )}
+
+                {proDimensions.length > 0 && (
+                  <PaywallGate
+                    feature="cross_full_dimensions"
+                    tier={tier}
+                    onUpgradeClick={onUpgradeClick}
+                    title="解鎖其餘 3 大生活領域白話對照"
+                    description="升級專業版即可檢視壓力健康、流年轉折與天賦決策的完整東西對照與日常行動建議。"
+                    bullets={[
+                      "東方外在時勢與西方內心節奏雙向對照",
+                      "每個領域專屬白話行動建議與煞車提醒",
+                      "一鍵進入 4 階段深度論證與 10 大系統證據鏈",
+                    ]}
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between text-xs text-[var(--text-muted)] px-1 flex-wrap gap-2">
+                        <span className="font-semibold">進階三大領域（健康 · 流年 · 天賦）</span>
+                        <span>點選「看完整東西論證」可直接切換至該領域四階段詳解</span>
+                      </div>
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        {proDimensions.map((item) => {
+                          const origIdx = cv.dimensions.findIndex(
+                            (d) => d.dimension === item.dimension
+                          );
+                          return (
+                            <DimensionCardV2
+                              key={item.dimension}
+                              item={item}
+                              onInspectDeep={() => handleJumpToDimension(Math.max(0, origIdx))}
+                            />
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </PaywallGate>
+                )}
+              </>
+            )}
+          </div>
+        )}
+
         {/* TAB 3: 6x10 Interactive Score Table */}
         {deskTab === "matrix" && (
           <section className="surface-card rounded-xl p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div>
-                <h3 className="font-serif-editorial font-bold text-lg">
-                  6 × 10 十脈評分總表
-                </h3>
+                <h3 className="font-serif-editorial font-bold text-lg">6 × 10 十脈評分總表</h3>
                 <p className="text-xs text-[var(--text-muted)] mt-0.5">
                   點擊任意分數格，馬上查看該系統的白話解讀與計算依據
                 </p>
