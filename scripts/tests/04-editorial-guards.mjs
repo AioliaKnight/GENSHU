@@ -336,7 +336,7 @@ export async function run(ctx) {
     const p9Hits = searchUnifiedKnowledge("九運", 15);
     assert.ok(p9Hits.some((h) => h.id.startsWith("xk-p9-")), "Unified search must index Period-9 Xuan Kong 24 Mountains DB");
   });
-  await test("48. GENSHU CIS v6.1: Official SVG Brand Kit, SVG Favicon, Per-Module OG Images, Commercial Thesis & Complete BI/EI Guidelines", async () => {
+  await test("48. GENSHU CIS v6.2: Official SVG Brand Kit, SVG Favicon, Per-Module OG Images, Commercial Thesis & Complete BI/EI Guidelines", async () => {
     const requiredBrandAssets = [
       "public/favicon.svg",
       "public/brand/genshu-mark-yang.svg",
@@ -358,7 +358,7 @@ export async function run(ctx) {
       "public/fonts/Erilaz-Regular.woff2",
     ];
     for (const rel of requiredBrandAssets) {
-      assert.ok(fs.existsSync(path.join(process.cwd(), rel)), `Missing CIS v6.1 brand asset: ${rel}`);
+      assert.ok(fs.existsSync(path.join(process.cwd(), rel)), `Missing CIS v6.2 brand asset: ${rel}`);
     }
 
     // Verify OG images use the authentic Enso-Taiji SVG path rather than legacy single-char box
@@ -371,17 +371,17 @@ export async function run(ctx) {
     const layoutSrc = fs.readFileSync(path.join(process.cwd(), "src/app/layout.tsx"), "utf8");
     assert.ok(layoutSrc.includes("/favicon.svg"), "layout.tsx must register /favicon.svg");
 
-    // Verify BRAND_CIS.md includes CIS v6.1 Commercial Thesis, EI/BI & Cross-platform sections
+    // Verify BRAND_CIS.md includes CIS v6.2 Commercial Thesis, EI/BI & Cross-platform sections
     const cisSrc = fs.readFileSync(path.join(process.cwd(), "BRAND_CIS.md"), "utf8");
     assert.ok(
-      cisSrc.includes("CIS v6.1") &&
+      cisSrc.includes("CIS v6.2") &&
         cisSrc.includes("商業邏輯與投資價值主張") &&
         cisSrc.includes("EI 編輯與語調識別") &&
         cisSrc.includes("BI 行為與動效識別") &&
         cisSrc.includes("零 Emoji") &&
         cisSrc.includes("genshu-lockup-yang.svg") &&
         cisSrc.includes("Erilaz-Regular.woff2"),
-      "BRAND_CIS.md must include CIS v6.1 Commercial Thesis, EI/BI, Zero-Emoji & official SVG/font asset guidelines"
+      "BRAND_CIS.md must include CIS v6.2 Commercial Thesis, EI/BI, Zero-Emoji & official SVG/font asset guidelines"
     );
 
     // Verify PaywallGate & PricingModal CIS v5.0 alignment & zero-clipping layout
@@ -721,7 +721,7 @@ export async function run(ctx) {
     assert.ok(rmsSrc.includes("hidden sm:block") && rmsSrc.includes("col-span-2 sm:col-span-1"), "RelatedModulesStrip must use compact mobile 2-col layout & hide verbose copy on < sm");
     const pwaSrc = fs.readFileSync(path.join(SRC, "components", "layout", "PwaInstallBanner.tsx"), "utf8");
     assert.ok(pwaSrc.includes("hidden sm:block"), "PwaInstallBanner must stay single-row on mobile");
-    // 12. GENSHU · 玄樞 Side-by-Side Brand & CIS v6.1 Consistency Guard (v9.84)
+    // 12. GENSHU · 玄樞 Side-by-Side Brand & CIS v6.2 Consistency Guard (v9.84)
     const brandSrc = fs.readFileSync(path.join(SRC, "lib", "brand.ts"), "utf8");
     const seoSrc = fs.readFileSync(path.join(SRC, "lib", "seoRoutes.ts"), "utf8");
     assert.ok(brandSrc.includes('enName: "GENSHU"'), "BRAND_IDENTITY.enName must be GENSHU");

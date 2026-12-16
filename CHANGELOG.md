@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v9.86] — 2026-12-16 — AI 全權接管完整架構定版與「GENSHU 單品拆包 → 旗艦匯流」多應用藍圖
+- **內部架構與商業文件全線完備（AI Autonomous Takeover Ready）**：
+  - **`AGENTS.md`（§6）與 `docs/AI_DEVELOPER_GUIDE.md`（§7）**：建立完整的 AI 自動化接管契約，明確定義現行單倉驗證基準（`v9.86`）與未來 **Single-Core, Multi-App Monorepo**（`packages/core`、`packages/ui`、`packages/entitlements`、`apps/app-{tarot,bazi,ziwei}`、`apps/web-flagship`）之無縫抽離路徑與 `Test #66` 零污染不變量。
+  - **`ARCHITECTURE.md`（§7）與 `BRAND_CIS.md`（CIS v6.2）**：新增 `GENSHU` 國際化子品牌並排鎖定規範（`GENSHU · TAROT`、`GENSHU · BAZI`、`GENSHU · ZIWEI`、`GENSHU · 玄樞`）與單一核心多殼應用架構圖。
+  - **`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md` & `docs/BUSINESS_BLUEPRINT.md`**：將 `user_entitlements` PostgreSQL Schema 升級為支援多產品線之 `(user_id, product_id)` 複合唯一鍵與「旗艦版向下自動解鎖單品」授權契約，並對齊「垂直單品低門檻獲客 → Single GENSHU ID 跨品留存 → 旗艦十脈匯流變現」四階段路線。
+
 ## [v9.85] — 2026-12-16 — 全站品牌文案質感升級（「你的天賦出廠手冊 · 東西十脈映照」）
 - **行銷與編輯語調升級（Editorial Luxury Copywriting）**：
   - 將偏硬體教科書感的「人類原廠使用說明書 · 東西十脈論證」與偏論文答辯感的「科學與古典交叉論證平台」，全面升級為更溫潤且具當代策展質感的 **「你的天賦出廠手冊 · 東西十脈映照」** 與 **「你的天賦出廠手冊｜天文實算 × 東西十脈自我覺察平台」**。

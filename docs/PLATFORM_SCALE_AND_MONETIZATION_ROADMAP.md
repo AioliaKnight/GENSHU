@@ -1,17 +1,17 @@
 # GENSHU · 玄樞｜全平台架構演進、帳號登入、金流訂閱與台灣營運規劃書
 
-> **文件狀態**：規劃基準版（已同步至專案 `v9.83` 基準）  
+> **文件狀態**：規劃基準版（已同步至專案 `v9.86` 基準）  
 > **適用範圍**：Web（Next.js App Router PWA）＋ 未來雙系統 App（iOS / Android）之帳號體系、跨平台訂閱制、金流架構、前端演進與台灣營運主體決策參考。  
 > **文件導覽**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [AI 開發者圖譜 (`AI_DEVELOPER_GUIDE.md`)](./AI_DEVELOPER_GUIDE.md) ｜ [商業藍圖 (`BUSINESS_BLUEPRINT.md`)](./BUSINESS_BLUEPRINT.md)
 
-## 1. 現行系統基準（v9.83）與待解瓶頸
+## 1. 現行系統基準（v9.86）與待解瓶頸
 
-截至 `v9.83`，專案已完成以下關鍵地基：
+截至 `v9.86`，專案已完成以下關鍵地基：
 
 - **零外部 AI 依賴的確定性架構**：全站已完全移除天機顧問（`/api/consult`、`MasterConsultantModal`）與外部 LLM（`OPENAI_*`）串接；全站所有 `fetch()` 僅呼叫內部 `/api/*`，達成毫秒級確定性運算與零 Token 成本。
 - **多路由靜態 SEO 架構**：6 層 × 19 個核心模組（含 `/` 共 20 條正式路由、53 條靜態/SSG 預渲染頁面）具備獨立 Metadata、Canonical、動態 OG 圖、JSON-LD（`WebPage` + `BreadcrumbList`）與舊版 `/?tab=` 自動升級相容。
 - **API 層統一安全防護（`src/lib/apiGuard.ts`）**：10 支 API 路由全面接上 IP 滑動視窗限流（`429` + `Retry-After`）、Payload 容量上限（`413`）、安全 JSON 解析（`400`）、統一 `validateBirthInput` 與錯誤遮蔽；`/api/mcp` 支援選用 `MCP_API_KEY` Bearer 認證，另提供 `/api/mcp-export` 結構化匯出。
-- **高純度核心資產與已完成之模組化瘦身（v9.83）**：
+- **高純度核心資產與已完成之模組化瘦身（v9.86）**：
   - `src/lib/engines/`（64 支確定性引擎）與 `src/lib/data/`（59 座古典原典與實戰敘事庫，即時統計見 `kbManifest.generated.ts`）皆為純 TypeScript、零瀏覽器 DOM 依賴（Test #66 強制零跨層違規），可直接抽離為跨平台共用核心。
   - `src/lib/types.ts` 已拆分為 5 個領域模組（`src/lib/types/{core,eastern,western,tarotRunes,synthesis}.ts` + Barrel）；五大 2,000+ 行前端巨型面板（`TarotPanel`、`FengShuiLuopan`、`BaziPanel`、`GlossaryModal`、`BirthProfileForm`）已拆解為 20 個高內聚子元件。
   - 已建立 `npm run verify`（5 套模組化回歸／邊界／文件守衛／黃金基準與百盤壓測 + `tsc --noEmit`）與 `npm run test:e2e`（Playwright 20 路由 × Desktop/Mobile × Yang/Yin 實機瀏覽器煙霧測試）。
@@ -69,6 +69,12 @@
   - iOS（Apple IAP / StoreKit 2）與 Android（Google Play Billing）統一交由 **RevenueCat** 託管收據驗簽、續訂寬限期、退款與恢復購買。
   - 設定 RevenueCat Webhook 呼叫 `/api/webhooks/revenuecat`，寫入與 Web 金流**同一張 `user_entitlements` 表**，達成 Web / iOS / Android 三端權限即時同步。
 
+### 多產品線發版順序（Unbundle -> Rebundle 雙軌節奏）
+1. **Stage 1｜單一 GENSHU ID 與多 SKU 權益帳本**：先上線 Supabase Auth 與 `(user_id, product_id)` 複合權益表，確保所有單品與完整版共用同一份生辰檔案庫（`user_profiles`）。
+2. **Stage 2｜垂直單品出海驗證（`GENSHU · TAROT` → `BAZI` / `ZIWEI`）**：以單一功能輕量訂閱（低門檻月費）於 App Store / Google Play 驗證轉換率與留存；`GENSHU · TAROT` 以英語＋繁中雙語優先出海。
+3. **Stage 3｜Monorepo 核心抽離**：依 `ARCHITECTURE.md` §7 將 `src/lib/{data,utils,engines,types}` 抽為 `packages/core`，`common` 元件與 CIS v6.2 抽為 `packages/ui`。
+4. **Stage 4｜旗艦完整版匯流（`GENSHU · 玄樞`）**：將單品訂閱戶透過同帳號導流升級至十脈交叉映照旗艦版，並提供向下自動解鎖所有單品的家族權益。
+
 ## 3. 雲端資料庫核心 Schema 草案（PostgreSQL / Supabase）
 
 > **關鍵設計原則**：Apple ID 登入允許用戶啟用「隱藏我的電子郵件（`@privaterelay.appleid.com`）」，且僅於**首次登入**提供姓名。系統**絕不可將 `email` 作為主鍵**，一律使用內部 `UUID`（`auth.users.id`）關聯所有業務資料。
@@ -84,17 +90,21 @@ create table public.user_accounts (
   updated_at timestamptz not null default now()
 );
 
--- 2. 統一會員權益帳本（Web 金流與 iOS/Android IAP 匯流於此）
+-- 2. 多產品線統一會員權益帳本（支援單品訂閱 Unbundle 與旗艦全包 Rebundle 向下解鎖）
 create table public.user_entitlements (
-  user_id uuid primary key references public.user_accounts(id) on delete cascade,
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.user_accounts(id) on delete cascade,
+  product_id text not null check (product_id in ('tarot', 'bazi', 'ziwei', 'flagship')),
   tier text not null check (tier in ('free', 'pro', 'master')) default 'free',
   status text not null check (status in ('active', 'grace_period', 'canceled', 'expired')) default 'active',
   provider text check (provider in ('ecpay', 'newebpay', 'stripe', 'paddle', 'apple_iap', 'google_play', 'manual')),
   external_customer_id text,
   external_subscription_id text,
   current_period_end timestamptz,
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  unique (user_id, product_id)
 );
+-- 查詢契約：GET /api/me/entitlements 若查得 product_id = 'flagship' 且為 active pro/master，自動向下授權所有單品 App。
 
 -- 3. 金流與 IAP Webhook 冪等事件紀錄（防重複入帳與日後對帳）
 create table public.billing_events (

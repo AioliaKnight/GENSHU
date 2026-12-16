@@ -1,9 +1,9 @@
-# BRAND_CIS.md — GENSHU · 玄樞 品牌識別系統、美學憲章與商業化規範書（CIS v6.1）
+# BRAND_CIS.md — GENSHU · 玄樞 品牌識別系統、美學憲章與商業化規範書（CIS v6.2）
 
 > **「一陰一陽之謂道，去繁存真謂之樞。」**  
 > **GENSHU · 玄樞** — *The Human Operating Manual · Song Ru-Ware Celadon × Japanese Wabi-Sabi × Classical Latin Typography*
 
-本文件為 **GENSHU · 玄樞** 的最高品牌與商業美學憲章（演進自 CIS v4.0 色彩系統、v5.0 向量資產與 v5.1 減法層級，於 **CIS v6.1** 整合編輯純淨度、有機向量工藝與投資級商業化戰略）。凡產品介面、行銷素材、社群分享卡、募資簡報、認證導師專頁、實體文創包裝及 IP 品牌聯名，皆須遵循本規範。
+本文件為 **GENSHU · 玄樞** 的最高品牌與商業美學憲章（演進自 CIS v4.0 色彩系統、v5.0 向量資產與 v5.1 減法層級，於 **CIS v6.2** 整合編輯純淨度、有機向量工藝與投資級商業化戰略）。凡產品介面、行銷素材、社群分享卡、募資簡報、認證導師專頁、實體文創包裝及 IP 品牌聯名，皆須遵循本規範。
 
 ---
 
@@ -95,6 +95,20 @@
 | **Stage 1｜PMF 與台灣現金流閉環**（0–6 個月） | 驗證付費意願與自然分享係數 | 上線雲端帳號同步（Google / Apple OAuth + Supabase）、Web 金流訂閱（Pro / Master）與單次深度命書買斷；設立台灣公司主體取得統編與電子發票 | MAU 自然成長率、免費→Pro 轉換率（目標 ≥ 3%–5%）、年繳方案佔比（目標 ≥ 45%）、社群分享卡回流佔比 |
 | **Stage 2｜雙系統 App 與文創／導師閉環**（6–18 個月） | 拉升留存與 ARPU，打開高客單營收 | 上架 iOS / Android App（搭配每日節氣推播與桌面今日吉時 Widget、RevenueCat 三端權益匯流）；推出首批聯名五行水晶與精裝命書；啟動 20–50 位嚴選認證導師媒合 | D30 留存率、訂閱 LTV / CAC ≥ 3x、Master 顧問活躍數、實體與導師 GMV 佔總營收比重突破 25% |
 | **Stage 3｜跨語系出海與 B2B 基礎設施化**（18–36 個月） | 放大 TAM，躍升亞洲文化科技品牌 | 憑藉原生「東西雙語均衡美學＋星盤／塔羅／人類圖／卡巴拉／盧恩」基因，擴張日本、星馬與北美市場（英／日雙語本地化）；開放 `/api/mcp` 企業級 API 商業授權 | 海外營收佔比 ≥ 40%、跨區多語系 ARR、B2B API 合作客戶數與 NRR（淨營收留存率）≥ 110% |
+
+---
+
+### 2.2 國際化與子品牌產品矩陣規範（GENSHU Master Brand × Sub-Brands）
+為配合「先推垂直單品訂閱 App、後匯流旗艦完整版」的國際化產品路線，全產品線統一以 **英文全大寫 `GENSHU` 為主品牌**，採左右並排鎖定結構，共用同一套「宋代汝窯天青 × 陰陽宣紙松煙」視覺基因，僅在副標與商店徽章角標進行機能區隔：
+
+| 產品線 | 官方並排鎖定名稱 | 目標首發市場與語系 | 商店副標定位 |
+| :--- | :--- | :--- | :--- |
+| **旗艦完整版** | `GENSHU · 玄樞` | 全球華語 × 國際雙語 | 你的天賦出廠手冊 · 東西十脈映照 |
+| **塔羅單品 App** | `GENSHU · TAROT` | 歐美英語系 ＋ 繁中雙語 | *Deterministic Archetype Tarot & Daily Mirror* |
+| **八字單品 App** | `GENSHU · BAZI` | 台港新馬 ＋ 日韓 ＋ 英語 | 真太陽時子平四柱 · 四十五年節奏圖譜 |
+| **紫微單品 App** | `GENSHU · ZIWEI` | 台港新馬 ＋ 東南亞 | 十二宮四化飛星 · 流年流月行動羅盤 |
+
+- **視覺家族一致性**：所有子品牌 App 一律沿用 `Enso-Taiji` 圓相太極標誌與 `--bg-page` 宣紙／松煙畫布，確保用戶從單品 App 升級至 `GENSHU · 玄樞` 時具備無縫的精品家族信任感。
 
 ---
 
@@ -262,7 +276,7 @@
 | 品牌敘事、受眾與四支柱 | `src/lib/brand.ts` | Test #25（品牌定位、零舊稱與開源外洩守衛） |
 | 陰陽色票、五行宋瓷與字體 | `src/app/globals.css`、`src/lib/palette.ts`、`src/app/layout.tsx` | Test #35（跨觸點色票同步、零彩虹色盤、Flat Wabi-Sabi） |
 | 商業分級與權益契約 | `src/lib/entitlements.ts`、`src/app/api/checkout/route.ts` | Test #25 & #48（Free / Pro / Master 官方名稱與鎖封驗證） |
-| 官方 SVG 套件與 OG 分享卡 | `public/brand/*`、`src/app/**/opengraph-image.tsx` | Test #48（向量標誌、Favicon、OG 路徑與 CIS v6.1 規範檢查） |
+| 官方 SVG 套件與 OG 分享卡 | `public/brand/*`、`src/app/**/opengraph-image.tsx` | Test #48（向量標誌、Favicon、OG 路徑與 CIS v6.2 規範檢查） |
 | 編輯純淨度與語調規範 | 全站 `src/**/*.{ts,tsx}` | Test #23（零宿命恐嚇）、Test #62（零 Emoji）、Test #69（零 `U+16xx` 洩漏） |
 | 軟體分層與擴充邊界 | `src/lib/{data,utils,engines}` | Test #66（Clean Architecture 零跨層違規，確保核心可跨平台抽離） |
 | 專館功能選單全展開可見性 | `src/components/StudioAppClient.tsx`、`src/components/panels/**/*.tsx` | Test #70（禁止 `role="tablist"` 專館選單使用 `overflow-x-auto` 隱藏功能） |

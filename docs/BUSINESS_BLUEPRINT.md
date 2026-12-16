@@ -1,7 +1,7 @@
 # GENSHU · 玄樞｜完整商業藍圖、市場戰略與募資計畫書（Business Blueprint v1.0）
 
 > **文件定位**：面向創辦人決策、策略合作夥伴與早期投資人（Angel / Pre-Seed / Seed）之完整商業營運藍圖  
-> **對應基準**：GENSHU · 玄樞 `v9.83`（CIS v6.1｜64 確定性引擎｜59 古典與實戰原典庫｜19 SSG 靜態模組｜90 項自動化測試＋47 項 Playwright 實機驗證）  
+> **對應基準**：GENSHU · 玄樞 `v9.86`（CIS v6.2｜64 確定性引擎｜59 古典與實戰原典庫｜19 SSG 靜態模組｜90 項自動化測試＋47 項 Playwright 實機驗證）  
 > **關聯文件**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌識別憲章 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [12 頁募資簡報講稿 (`PITCH_DECK_SCRIPT.md`)](./PITCH_DECK_SCRIPT.md) ｜ [線上可列印簡報 (`public/pitch/index.html`)](../public/pitch/index.html) ｜ [技術架構總覽 (`ARCHITECTURE.md`)](../ARCHITECTURE.md) ｜ [全平台登入・金流・App 落地規劃 (`PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)
 
 ---
@@ -12,7 +12,7 @@
 
 ### 為什麼現在是投資 GENSHU 的最佳時間點？
 1. **已跨過最昂貴的產品與技術研發期（非對稱起點）**：
-   - 在尚未動用外部募資前，團隊已獨立建成 **64 支確定性 TypeScript 推演引擎**、**59 座結構化東西典籍與敘事資料庫（1.94 MB / 29,258 行）**、**6 層 × 19 個靜態預渲染（SSG）專館**、**活盤動態追蹤系統（Living-Chart）**與完整的 **CIS v6.1 品牌美學資產**，並以 90 項自動化回歸測試、47 項 Playwright 實機跨裝置測試與 Clean Architecture 零跨層違規守住工程品質。
+   - 在尚未動用外部募資前，團隊已獨立建成 **64 支確定性 TypeScript 推演引擎**、**59 座結構化東西典籍與敘事資料庫（1.94 MB / 29,258 行）**、**6 層 × 19 個靜態預渲染（SSG）專館**、**活盤動態追蹤系統（Living-Chart）**與完整的 **CIS v6.2 品牌美學資產**，並以 90 項自動化回歸測試、47 項 Playwright 實機跨裝置測試與 Clean Architecture 零跨層違規守住工程品質。
    - **投資資金無須用來賭「產品做不做得出來」**，而是直接投入商業收費閉環、增長飛輪與跨區規模化。
 2. **反共識的極致單位經濟（Zero-Token 92%–96% 軟體毛利）**：
    - 市場上湧現大量 AI 套殼算命 App，本質是 LLM Prompt 包裝：每百萬次推演都必須向模型大廠繳交高昂 Token 費用，且回答漂移幻覺、毫無典籍護城河。
@@ -60,9 +60,13 @@
 1. **技術與成本護城河（Deterministic Zero-Token Engine）**：64 支純 TypeScript 引擎含 NASA VSOP87 星曆、秒級真太陽時、歷史夏令時校準、河洛理數與紫微飛星四化，全離線毫秒級推演；單核心無 DOM 依賴，一套程式碼直出 Web / iOS / Android / MCP API。
 2. **結構化典籍與跨學派壁壘（59 Classical & Narrative DBs × East-West Synthesis）**：1.94 MB、29,258 行經人工考證與回歸測試驗證的東西方原典庫，獨創「共識（天賦確認）× 分歧（自由意志張力）」雙軌模型，非單純文字拼湊可複製。
 3. **時間複利與數據遷移壁壘（Living-Chart & Personal Vault）**：用戶累積親友合盤檔案、活盤心流軌跡、流年驗證紀錄與占卜覺察日誌後，平台成為其個人化的「長期自我探索檔案館」，留存率與遷移成本隨使用月數持續攀升。
-4. **品牌信任與文化溢價（CIS v6.1 Editorial Moat）**：嚴守「零宿命恐嚇 × 零 Emoji × 零開發黑話 × 隱私優先」，讓高淨值都市白領與專業諮詢師都願意將 GENSHU 視為體面、理性的專業品牌並主動背書。
+4. **品牌信任與文化溢價（CIS v6.2 Editorial Moat）**：嚴守「零宿命恐嚇 × 零 Emoji × 零開發黑話 × 隱私優先」，讓高淨值都市白領與專業諮詢師都願意將 GENSHU 視為體面、理性的專業品牌並主動背書。
 
 ---
+
+### 產品矩陣演進：單品拆包獲客（Unbundle）→ 旗艦十脈匯流（Rebundle）
+- **第一波（垂直單品訂閱切入）**：以英文主品牌 `GENSHU` 推出 `GENSHU · TAROT`（歐美＋全球英語先行）、`GENSHU · BAZI` 與 `GENSHU · ZIWEI`（華人＋日韓／東南亞），以精準商店關鍵字與低門檻單品月費降低獲客成本（CAC）。
+- **第二波（Single GENSHU ID 跨品留存與旗艦升級）**：全系列共用同一組雲端生辰檔案，當單品用戶需要「東西十脈交叉映照、雙人三脈合盤、45 年人生節奏圖譜」時，無痛升級為 `GENSHU · 玄樞` 旗艦會員並自動解鎖全系列單品。
 
 ## 4. 產品矩陣與四引擎複合變現模型（Product & Monetization Strategy）
 
@@ -179,7 +183,7 @@
 | :--- | :--- | :--- |
 | **Day 1–30｜收費閉環與智財啟動** | 1. 依 `PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md` 完成 Supabase Google 登入＋Web 藍新／Paddle 單次買斷與 Pro/Master 結帳。<br>2. 導入隱私友善事件追蹤（PostHog / Plausible），建立轉換漏斗與留存看板。<br>3. 送出 `GENSHU · 玄樞` 台灣商標註冊申請（第 9、14、41、42 類）。 | 可真實刷卡收費之正式上線網站、即時數據儀表板、商標受理憑證 |
 | **Day 31–60｜首批付費驗證與種子導師** | 1. 啟動 Threads / IG 每日策展帳號，測試 3 組爆款主題（東西反差、雙人合盤、節氣生存指南）。<br>2. 招募 20–30 位 Founding Master 顧問夥伴免費試用並產出署名命書案例。<br>3. 驗證首波 **100+ 付費用戶** 與 **20+ 用戶訪談證言**。 | 首 60 天真實交易報表、CAC / 轉換率 / D14 留存實測數據、顧問推薦背書 |
-| **Day 61–90｜Data Room 定稿與投資人路演** | 1. 依下方第 10 節架構製作 12 頁投資人 Pitch Deck（嚴守 CIS v6.1 汝窯天青視覺）。<br>2. 整理完整 Data Room（商業藍圖、財務試算表、CIS 憲章、技術架構、實測留存數據）。<br>3. 鎖定 25–40 位對口投資人（文化科技、Consumer SaaS、台日跨境天使基金與策略型品牌主）展開首輪約訪。 | 12 頁 Pitch Deck、互動式財務模型試算表、完整線上 Data Room |
+| **Day 61–90｜Data Room 定稿與投資人路演** | 1. 依下方第 10 節架構製作 12 頁投資人 Pitch Deck（嚴守 CIS v6.2 汝窯天青視覺）。<br>2. 整理完整 Data Room（商業藍圖、財務試算表、CIS 憲章、技術架構、實測留存數據）。<br>3. 鎖定 25–40 位對口投資人（文化科技、Consumer SaaS、台日跨境天使基金與策略型品牌主）展開首輪約訪。 | 12 頁 Pitch Deck、互動式財務模型試算表、完整線上 Data Room |
 
 ---
 

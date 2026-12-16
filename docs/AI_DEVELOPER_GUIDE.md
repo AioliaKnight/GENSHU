@@ -2,7 +2,7 @@
 
 > **Purpose**: High-signal, zero-fluff engineering reference designed for AI coding agents (Antigravity, Gemini, Claude Code, Cursor) and human contributors to navigate, extend, and verify `mingli-studio` without guesswork or regressions.
 > **Companion Specs**: [`docs/README.md`](./README.md) (Master Doc Hub) ｜ [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) (Formulas, Invariants & Engine-to-Test Map) ｜ [`skills/metaphysics-algorithms/SKILL.md`](../skills/metaphysics-algorithms/SKILL.md) (Algorithm TDD Playbook).
-> **Live Baseline (v9.83+)**: **6 Layers × 19 Canonical Pages (20 routes incl. `/`)** ｜ **10 Serverless API Routes** ｜ **59 Knowledge DBs · 64 Engines** ｜ **5 Modular Test Suites (incl. Golden Benchmark & 100-Chart Fuzz) + Playwright 20-Route Browser Smoke Suite (`npm run test:e2e`)**.
+> **Live Baseline (v9.86)**: **6 Layers × 19 Canonical Pages (20 routes incl. `/`)** ｜ **10 Serverless API Routes** ｜ **59 Knowledge DBs · 64 Engines** ｜ **5 Modular Test Suites (incl. Golden Benchmark & 100-Chart Fuzz) + Playwright 20-Route Browser Smoke Suite (`npm run test:e2e`)**.
 > **Single Source of Truth for Dynamic Counts**: Always check [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts) for live DB counts/sizes and run `npm run verify` for exact assertion counts rather than relying on static numbers in Markdown docs.
 
 ---
@@ -20,7 +20,7 @@ Layer 2 (Pure Engines)        src/lib/engines/*.ts       (Deterministic engines 
                                  ↓  (imported by)
 Layer 3 (API & Server)        src/app/api/*/route.ts     (10 stateless endpoints guarded by src/lib/apiGuard.ts)
                                  ↓  (fetched or called by)
-Layer 4 (Client UI & Shell)   src/components/**/*.tsx    (Modular panels & common shell; CIS v6.1 semantic CSS vars)
+Layer 4 (Client UI & Shell)   src/components/**/*.tsx    (Modular panels & common shell; CIS v6.2 semantic CSS vars)
 ```
 
 ### Modularized Type & UI Sub-Directories (v9.65)
@@ -125,7 +125,7 @@ Run all engine/architecture/editorial assertions via `npm run verify` (Node >= 2
 | `scripts/tests/01-classic-engines.mjs` | BaZi, True Solar Time, ZiWei, Natal Chart, Human Design, Qimen, LiuYao, Meihua, Heluo, Nameology, Tarot, Runes, FengShui, Kabbalah, Auspicious Timing, Compatibility. |
 | `scripts/tests/02-living-chart.mjs` | Computational Metaphysics Living-Chart v2.0, Active Inference, Adaptive Psychometrics, EMA Pulse, NS-CM v8/v9 engines, Local Vault backup/restore. |
 | `scripts/tests/03-api-and-routes.mjs` | API route schemas, `apiGuard.ts` validation, MCP 2026 manifest & export, 19-module SSG route & sitemap integrity, Client Bundle Decoupling (Test #32). |
-| `scripts/tests/04-editorial-guards.mjs` | CIS v6.1 palette/token purity, Zero-Emoji guard, 5-slot mobile dock partition (Test #28), Clean Layer Boundary import guard (Test #66), Zero-Jargon & anti-boilerplate checks, Inline `<script>` syntax & Doc-Drift Guard (Test #70). |
+| `scripts/tests/04-editorial-guards.mjs` | CIS v6.2 palette/token purity, Zero-Emoji guard, 5-slot mobile dock partition (Test #28), Clean Layer Boundary import guard (Test #66), Zero-Jargon & anti-boilerplate checks, Inline `<script>` syntax & Doc-Drift Guard (Test #70). |
 | `scripts/tests/05-golden-and-fuzz.mjs` | 12-case Extreme Astronomical/Calendar Golden Benchmark (LiChun, China DST lat-box, Leap Lunar, HD 88° & Solar Return `< 0.001°`, ZiWei SiHua) + 100-chart cross-century (1930–2026) property/fuzz invariant audit (Tests #83–#84). |
 | `scripts/smoke-e2e.mjs` (`npm run test:e2e`) | Real Playwright Chromium suite: 20 canonical routes × Desktop/Mobile × Yang/Yin (47 checks) + 5 interactive user journeys (birth submit → `/api/analyze`, sidebar nav, ⌘K `/api/kb` search, `/tarot` draw ritual, Yang/Yin theme toggle). |
 
@@ -150,3 +150,21 @@ Run all engine/architecture/editorial assertions via `npm run verify` (Node >= 2
 3. Ensure mobile touch targets are `>= 38–40px` (`min-h-[40px] touch-manipulation`).
 4. Wrap async fetches with `AbortController` and keep heavy sub-views lazy-loaded.
 5. Run `npm run verify`, `npm run build`, and `npm run test:e2e` before committing.
+
+---
+
+## 7. Target Evolution: Single-Core Multi-App Monorepo & AI Takeover Playbook
+
+To support the **Unbundle (Vertical Subscription Apps) -> Rebundle (Flagship 10-System Cross-Reflection)** commercialization roadmap without fragmenting logic:
+
+1. **Current Monolith -> Future Monorepo Mapping**:
+   - `packages/core`: Extract `src/lib/data/`, `src/lib/utils/`, `src/lib/engines/`, and `src/lib/types/`. Already 100% DOM-free and Next.js-free (enforced by Test #66).
+   - `packages/ui`: Extract `src/components/common/` (`BrandEmblem`, `EditorialPrimitives`, `AppDialog`, `PaywallGate`) + CIS v6.2 tokens (`palette.ts`, `globals.css`).
+   - `packages/entitlements`: Evolve `src/lib/entitlements.ts` from a single-tier enum into a **Multi-SKU × Tier matrix** (`tarot`, `bazi`, `ziwei`, `flagship`) where `flagship` (`pro`/`master`) automatically grants downward access to all vertical apps.
+   - `apps/app-tarot`, `apps/app-bazi`, `apps/app-ziwei`: Thin vertical shells mounting only their corresponding panel(s), vertical onboarding, daily retention widget, and RevenueCat/Auth SDKs.
+   - `apps/web-flagship`: Current 6-layer 19-page `GENSHU · 玄樞` Web/PWA flagship.
+2. **i18n Internationalization Contract (`GENSHU`-First)**:
+   - Keep `GENSHU` as the primary English display mark across all locales.
+   - When internationalizing a vertical app (starting with `GENSHU · TAROT`), introduce typed locale dictionaries (`en`, `zh-TW`, `ja`) in `packages/core/i18n/` rather than hardcoding inline UI strings.
+3. **AI Autonomous Verification Rule**:
+   - Before any PR or handoff, an AI agent must confirm zero violations across: `npm run kb:audit`, `npm run typecheck`, `npm run verify` (all 5 suites including Test #66 & Test #70), and `npm run build && npm run test:e2e` for UI/route changes.

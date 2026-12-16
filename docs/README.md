@@ -12,7 +12,7 @@
 | **回歸測試與架構守衛總數** | `npm run verify`（[`scripts/test-engines.mjs`](../scripts/test-engines.mjs)） | 即時執行五套模組化回歸與守衛測試（含黃金基準與百盤壓測）+ TypeScript 嚴格檢查 |
 | **實機瀏覽器與雙主題渲染驗證** | `npm run test:e2e`（[`scripts/smoke-e2e.mjs`](../scripts/smoke-e2e.mjs)） | Playwright 實測 20 條正式路由 × Desktop/Mobile × Yang/Yin |
 | **正式路由與 SEO Metadata 定義** | [`src/lib/seoRoutes.ts`](../src/lib/seoRoutes.ts) | 定義 `/` 與 19 個 `/[module]` 靜態路由與 JSON-LD |
-| **品牌色彩、字型與商品分級權益** | [`src/lib/palette.ts`](../src/lib/palette.ts) · [`src/lib/brand.ts`](../src/lib/brand.ts) · [`src/lib/entitlements.ts`](../src/lib/entitlements.ts) | CIS v6.1 程式端權威實作 |
+| **品牌色彩、字型與商品分級權益** | [`src/lib/palette.ts`](../src/lib/palette.ts) · [`src/lib/brand.ts`](../src/lib/brand.ts) · [`src/lib/entitlements.ts`](../src/lib/entitlements.ts) | CIS v6.2 程式端權威實作 |
 
 ---
 
@@ -22,7 +22,7 @@
 
 | 文件 | 職責與何時閱讀 |
 | :--- | :--- |
-| [`AGENTS.md`](../AGENTS.md) | **AI 代理最高契約**：不可違反的工程不變量、CIS v6.1 規則、變更路由對照表與歷史踩坑速查 |
+| [`AGENTS.md`](../AGENTS.md) | **AI 代理最高契約**：不可違反的工程不變量、CIS v6.2 規則、變更路由對照表與歷史踩坑速查 |
 | [`docs/AI_DEVELOPER_GUIDE.md`](./AI_DEVELOPER_GUIDE.md) | **完整程式碼圖譜與操作手冊**：5 層單向依賴、6 層 19 頁「UI ↔ Engine ↔ DB」對照矩陣、模組化 `types/` 與拆檔目錄、10 支 API 契約、Playbooks |
 | [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) | **確定性演算法與公式規格圖譜**：端對端運算管線、東西十脈＋活盤核心公式、硬性數學／古法不變量，以及每項演算法對應的回歸測試編號 |
 | [`ARCHITECTURE.md`](../ARCHITECTURE.md) | **系統與商業生態架構白皮書**：Mermaid 高階架構圖、目錄清單、CI/CD 閘門與里程碑演進 |
@@ -31,7 +31,7 @@
 | [`skills/mingli-unified/SKILL.md`](../skills/mingli-unified/SKILL.md) | **十脈推演領域 Skill**：確定性排盤原則、塔羅四層無衝突流派、MCP 與 API 操作規約 |
 | [`skills/metaphysics-algorithms/SKILL.md`](../skills/metaphysics-algorithms/SKILL.md) | **命理演算法工程與安全演進 Skill**：演算法修改 TDD 工作流、評分防膨脹校準、反套版規則與跨體系零衝突守則 |
 | [`skills/react-nextjs-perf/SKILL.md`](../skills/react-nextjs-perf/SKILL.md) | **Next.js 16 / React 19 效能與打包 Skill**：內化自 Vercel `vercel-react-best-practices`（Bundle 隔離、`LazyMotion`、`startTransition`、`.cv-auto`、零瀑布流） |
-| [`skills/cis-editorial-design/SKILL.md`](../skills/cis-editorial-design/SKILL.md) | **CIS v6.1 編輯美學與 A11y 驗證 Skill**：內化自 Anthropic `frontend-design` × Vercel `web-design-guidelines` × Superpowers 驗證紀律 |
+| [`skills/cis-editorial-design/SKILL.md`](../skills/cis-editorial-design/SKILL.md) | **CIS v6.2 編輯美學與 A11y 驗證 Skill**：內化自 Anthropic `frontend-design` × Vercel `web-design-guidelines` × Superpowers 驗證紀律 |
 | [`skills/mobile-ux-and-a11y/SKILL.md`](../skills/mobile-ux-and-a11y/SKILL.md) | 手機優先觸控 UX、零隱藏導覽與 WCAG 2.2 無障礙規範（整合 `vercel-labs/agent-skills` 與 `ui-ux-pro-max-skill`） |
 | [`skills/playwright-e2e-and-tdd/SKILL.md`](../skills/playwright-e2e-and-tdd/SKILL.md) | 系統化除錯、Playwright 20 路由 E2E 與防回歸 TDD 驗證階梯（整合 `obra/superpowers` 與 `playwright-skill`） |
 | [`skills/svg-craft/SKILL.md`](../skills/svg-craft/SKILL.md) | **有機向量與古碑 SVG Skill**：盧恩字型提取、`perfect-freehand` 雕刻輪廓與濾鏡規範 |
@@ -47,7 +47,7 @@
 
 | 文件 | 職責與何時閱讀 |
 | :--- | :--- |
-| [`BRAND_CIS.md`](../BRAND_CIS.md) | **CIS v6.1 品牌識別與美學憲章**：MI/BI/VI/EI 規範、汝窯天青與宣紙松煙色票、宋五窯五行色、書腰聯名規範 |
+| [`BRAND_CIS.md`](../BRAND_CIS.md) | **CIS v6.2 品牌識別與美學憲章**：MI/BI/VI/EI 規範、汝窯天青與宣紙松煙色票、宋五窯五行色、書腰聯名規範 |
 | [`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md) | **全平台帳號、金流、雙系統 App 與台灣營運落地規劃**：Supabase Auth Schema/RLS、藍新/綠界/Paddle/RevenueCat 匯流與台灣稅務主體評估 |
 | [`docs/BUSINESS_BLUEPRINT.md`](./BUSINESS_BLUEPRINT.md) | **完整商業藍圖與募資計畫書**：TAM/SAM/SOM、競品護城河、五級變現階梯、三年財測與 90 天募資衝刺計畫 |
 | [`docs/PITCH_DECK_SCRIPT.md`](./PITCH_DECK_SCRIPT.md) | **12 頁投資人募資簡報講稿與 Q&A 防線**：搭配 [`public/pitch/index.html`](../public/pitch/index.html) 使用 |

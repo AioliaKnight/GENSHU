@@ -48,7 +48,7 @@
 
 ---
 
-## 技術規格與品質稽核（CIS v6.1）
+## 技術規格與品質稽核（CIS v6.2）
 
 - **技術棧**：Next.js `16.5.1`（Turbopack）+ React `19` + TypeScript `5.8`（`strict: true`）+ Tailwind CSS `4.3` + Framer Motion `15` + Three.js + `perfect-freehand`。
 - **確定性引擎核心**：零外部資料庫依賴、零 LLM 幻覺風險；內建純確定性十脈與活盤推演引擎、離線古典原典與實戰敘事資料庫（即時統計見 [`kbManifest.generated.ts`](./src/lib/data/kbManifest.generated.ts)），以及五套自動化回歸／黃金基準／百盤壓測／分層邊界／CIS 測試與 Playwright 全路由瀏覽器煙霧測試。

@@ -1,4 +1,4 @@
-# AGENTS.md — AI Coding Agent & Brand Consistency Contract (CIS v6.1)
+# AGENTS.md — AI Coding Agent & Brand Consistency Contract (CIS v6.2 · Single-Core Multi-App Ready)
 
 This repository (**GENSHU · 玄樞**, repo `mingli-studio`) is a **zero-LLM, deterministic** East-West metaphysics, classical encyclopedia, and lifestyle studio platform built with **Next.js 16 (App Router + Turbopack)**, **React 19**, **TypeScript 5.8 (`strict: true`)**, and **Tailwind CSS v4.3**.
 
@@ -30,13 +30,13 @@ Read this contract together with [`docs/README.md`](./docs/README.md) (master do
 3. **6-Layer × 19-Page Information Architecture**:
    - Preserve the strictly disjoint 5-slot mobile bottom dock + drawer partition covering all 19 canonical pages (enforced by Test #28).
 4. **Commercialization & Co-Branding Readiness**:
-   - Keep subscription paywall gating cleanly centralized in `src/lib/entitlements.ts`.
+   - Keep subscription paywall gating cleanly centralized in `src/lib/entitlements.ts` (designed for Multi-SKU `tarot` / `bazi` / `ziwei` / `flagship` expansion with Flagship downward unlock).
    - Any future IP/celebrity co-branding banner or mentor/commerce card must strictly follow the **Gallery Exhibition Belly-Band** rules in `BRAND_CIS.md` §6.2 (no intrusive popups, no rainbow hues, no drop shadows).
 
 ---
 
-## 3. Core Engineering & CIS v6.1 Invariants
-1. **CIS v6.1 Single-Source-of-Truth Visual Purity**:
+## 3. Core Engineering & CIS v6.2 Invariants
+1. **CIS v6.2 Single-Source-of-Truth Visual Purity**:
    - Always use semantic CSS variables from `src/app/globals.css` and `src/lib/palette.ts` (`#e3dcd0` Yang canvas / `#11100e` Yin canvas, `#3c6e67` Ru-Ware Celadon brand accent, Song Five-Kiln `WUXING_SONG_GLAZE`).
    - **Never** hardcode Tailwind rainbow palette classes (`bg-amber-*`, `text-emerald-*`, `border-rose-*`, etc.) or introduce heavy drop shadows (`--shadow-card: none`). Enforced by Test #35.
    - **Never** reintroduce stale brand strings (`MingLi Studio`, `AI 命理`, fatalistic/fear-mongering copy, or internal changelog/version wording inside user-facing UI). Enforced by Tests #23, #25, #35.
@@ -77,3 +77,30 @@ For the full 19-page ownership matrix, API contracts, and step-by-step task play
 5. **Anti-Template & Zero-Jargon Copy**: No pictorial emojis in `src/`, no internal version badges (`v9.xx`) or library/storage names in UI copy, and avoid repetitive `不是……而是……` / `並非……而是……` template loops in narrative modules.
 6. **Planet/Aspect Symbol Normalization (`☉` / `℞`)**: Always strip astronomical glyphs and retrograde markers (`℞`) before matching planet names across Natal Chart, Aspect Patterns, and Kabbalah Tree engines (`astroPatternsEngine.ts`, `natalKabbalahEngine.ts`).
 7. **Zero Hidden Horizontal-Scroll Feature Menus & Zero Nested Scroll Traps**: Never hide studio feature menus, tablists (`role="tablist"`), mobile layer sub-switchers, or filter toolbars behind `overflow-x-auto` / `no-scrollbar` (enforced by Test #70); always use responsive multi-column grids (`grid-cols-2/3/4/5`) or `flex-wrap` so 100% of features remain visible at a glance. On mobile (`< lg`), never trap users inside tall `max-h-[...] overflow-y-auto` multi-row grids, and size search `<input>` at `text-base` (16px) to prevent iOS Safari focus zoom.
+
+---
+
+## 6. Target Multi-App Strategy (Unbundle -> Rebundle) & AI Autonomous Takeover Protocol
+
+### Strategic Direction (English-First `GENSHU` Internationalization)
+- **Phase A — Vertical Unbundling**: Launch focused, single-purpose subscription apps under the `GENSHU` master brand (`GENSHU · TAROT` for global English + `zh-TW`, `GENSHU · BAZI` and `GENSHU · ZIWEI` for East/Southeast Asia) to maximize ASO, App Store 4.2 compliance, and conversion.
+- **Phase B — Flagship Rebundling**: Converge single-app users via **Single GENSHU ID** (shared Supabase Auth + `user_profiles`) into the full 10-system cross-reflection flagship (`GENSHU · 玄樞`), where holding `flagship` automatically unlocks all vertical apps downward.
+
+### Target Monorepo Topology (Do NOT Fork Repos!)
+When extracting vertical apps, preserve **one codebase** using `pnpm` / Turborepo workspaces mapped directly from the current Test #66 Clean Architecture layers:
+```text
+packages/core/          <- src/lib/data/ + src/lib/utils/ + src/lib/engines/ + src/lib/types/ (ZERO DOM/Next.js imports)
+packages/ui/            <- src/components/common/ + CIS v6.2 tokens (globals.css, palette.ts, BrandEmblem, EditorialPrimitives)
+packages/entitlements/  <- src/lib/entitlements.ts (Multi-SKU matrix: product_id × tier + Flagship downward unlock)
+apps/web-flagship/      <- Current 6-layer 19-module GENSHU · 玄樞 web/PWA shell
+apps/app-tarot/         <- Vertical Tarot shell (TarotPanel + DailyTarotCard + i18n en/zh-TW)
+apps/app-bazi/          <- Vertical BaZi shell (BaziPanel + K-Line + Nameology)
+apps/app-ziwei/         <- Vertical ZiWei shell (ZiWeiGrid + SiHua + Horoscope)
+```
+
+### AI Autonomous Takeover Checklist (Mandatory Before Any Multi-File Task)
+1. **Verify Live Ground Truth**: Check `src/lib/data/kbManifest.generated.ts` (never hardcode DB counts) and `git status`.
+2. **Respect Clean Layer DAG (Test #66)**: `data/` -> `utils/` -> `engines/` -> `api/` & `components/` -> `app/`. Never import `engines/` inside `data/`, or `components/` inside `lib/`.
+3. **Preserve Multi-App Portability**: Keep all new calculations pure TypeScript in `src/lib/engines/` (no `window`, `document`, `localStorage`, or Next.js router imports) so `packages/core` extraction remains zero-rewrite.
+4. **Update All Touchpoints & Docs Together**: Code changes + `scripts/tests/01–04` assertions + `BRAND_CIS.md` / `ARCHITECTURE.md` / `docs/*` / `CHANGELOG.md` must stay 100% synchronized.
+5. **Run Mandatory Gates**: Always run `npm run kb:audit`, `npm run typecheck`, and `npm run verify` (plus `npm run build && npm run test:e2e` on UI/route changes).

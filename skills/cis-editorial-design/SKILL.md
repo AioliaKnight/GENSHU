@@ -1,21 +1,21 @@
 ---
 name: cis-editorial-design
 description: >-
-  GENSHU · 玄樞 CIS v6.1 Editorial Aesthetics, Web Design Guidelines & Verification Discipline Skill (v1.1.0).
+  GENSHU · 玄樞 CIS v6.2 Editorial Aesthetics, Web Design Guidelines & Verification Discipline Skill (v1.1.0).
   Synthesizes Anthropic frontend-design anti-AI-slop principles, Vercel web-design-guidelines A11y/UX rules,
-  and Superpowers verification-before-completion discipline tailored to GENSHU Song Ru-Ware Celadon CIS v6.1.
+  and Superpowers verification-before-completion discipline tailored to GENSHU Song Ru-Ware Celadon CIS v6.2.
   Use whenever creating or polishing UI components, typography, themes, copy, modals, or responsive layouts.
 metadata:
   version: "1.1.0"
 ---
 
-# GENSHU CIS v6.1 Editorial Design & Verification Skill (v1.1.0)
+# GENSHU CIS v6.2 Editorial Design & Verification Skill (v1.1.0)
 
 > Synthesizes `anthropics/skills` (`frontend-design`), `vercel-labs/agent-skills` (`web-design-guidelines`), and `obra/superpowers` (`verification-before-completion`) for `GENSHU · 玄樞`.
 
 ---
 
-## 1. Anti-"AI Slop" Aesthetic Identity (CIS v6.1)
+## 1. Anti-"AI Slop" Aesthetic Identity (CIS v6.2)
 
 Never generate generic SaaS gradients, purple-pink neon cards, glassmorphism drop shadows, or emoji-studded headings. Every screen must read like a **Song Dynasty Ru-Ware Celadon archival folio × Kyoto gallery monograph**:
 
