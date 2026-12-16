@@ -158,6 +158,10 @@ const NamingStudioPage = dynamic(
   () => import("@/components/panels/NamingStudioPage").then((m) => m.NamingStudioPage),
   { loading: () => <PanelLoadingSkeleton /> }
 );
+const FaceReadingStudioPage = dynamic(
+  () => import("@/components/panels/FaceReadingStudioPage").then((m) => m.FaceReadingStudioPage),
+  { loading: () => <PanelLoadingSkeleton /> }
+);
 const CompatAndTimingPanel = dynamic(
   () => import("@/components/panels/CrossAndToolsPanel").then((m) => m.CompatAndTimingPanel),
   { loading: () => <PanelLoadingSkeleton /> }
@@ -767,7 +771,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
 
   const tierLabel = tier === "master" ? "Master" : tier === "pro" ? "Pro" : "免費版";
   const inOverviewGroup = activeTab === "overview" || activeTab === "personal" || activeTab === "cross" || activeTab === "living-chart";
-  const inUtilityGroup = activeTab === "kline" || activeTab === "timing" || activeTab === "tarot" || activeTab === "runes" || activeTab === "liuyao" || activeTab === "compat" || activeTab === "tools" || activeTab === "crystal" || activeTab === "bindrune" || activeTab === "naming";
+  const inUtilityGroup = activeTab === "kline" || activeTab === "timing" || activeTab === "tarot" || activeTab === "runes" || activeTab === "liuyao" || activeTab === "compat" || activeTab === "tools" || activeTab === "crystal" || activeTab === "bindrune" || activeTab === "naming" || activeTab === "face";
   const activeTabMeta = DESKTOP_TABS.find((t) => t.key === activeTab);
 
   return (
@@ -1500,6 +1504,13 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   {activeTab === "naming" && (
                     <NamingStudioPage
                       primaryInput={currentInput}
+                      data={analysis}
+                    />
+                  )}
+                  {activeTab === "face" && (
+                    <FaceReadingStudioPage
+                      userName={currentInput.name}
+                      birthDate={currentInput.date}
                       data={analysis}
                     />
                   )}

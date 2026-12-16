@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.15] - 2026-12-16
+### Added (Face Reading & Seven-Pillars Physiognomy Studio — `/face`)
+- **古典相學原典資料庫（`src/lib/data/physiognomyCanonDB.ts`）**：整理《麻衣神相》《神相全編》《柳莊相法》與曾國藩《冰鑑》核心結構，收錄十二宮互動相圖座標與流年歲數、五官（保壽／監察／審辨／出納／採聽）、六種氣色五行對應及《冰鑑》神・骨・氣・色四綱。
+- **純本機面相分析引擎（`src/lib/engines/physiognomyEngine.ts`）**：複用 `facialBioSignalEngine.ts` 既有的 `computeCraniofacialSocialLens`（fWHR 與三停比例），擴充黃金比例（1.618）參考度、實歲對應三停與主司宮位、五官綜合解讀，以及連動八字喜用五行的氣色調養處方。
+- **面相觀氣工坊獨立頁面（`src/components/panels/FaceReadingStudioPage.tsx`, `/face`）**：參照 GitHub 開源面相專案（`darktaoist/aura` 零上傳隱私架構、`Rexaintreal/Eros` 三停與黃金比例幾何量測、`timerzz/kanxiang` 原圖引線標註視覺），提供四大平鋪視圖：十二宮互動 SVG 相圖、100% 瀏覽器本機照片三停校準疊層（不傳送伺服器）、免照片五官氣色自檢、以及《冰鑑》神骨氣色原典卡片；同步接入全站路由、行動端導覽抽屜、白話導讀與關聯模組互參列。
+
 ## [v11.14] - 2026-12-16
 ### Added & Improved (Brand Philosophy — Seven Pillars of Destiny & Human Agency)
 - **品牌核心哲學單一來源（`src/lib/brand.ts`）**：新增 `BRAND_IDENTITY.sevenPillarsOfDestiny` 七階結構，將「一命二運三風水，四積陰德五讀書，六名七相」完整對應至 GENSHU · 玄樞的三層演算法權重與自我覺察模組，並同步融入品牌故事序言與「天賦出廠手冊」核心隱喻。

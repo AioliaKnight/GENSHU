@@ -266,6 +266,18 @@ export const STUDIO_ROUTES: readonly StudioRouteConfig[] = [
     priority: 0.92,
     changeFrequency: "weekly",
   },
+  {
+    tab: "face",
+    slug: "face",
+    path: "/face",
+    name: "面相觀氣工坊",
+    title: "麻衣神相十二宮・本機零上傳三停量測與《冰鑑》七相工坊",
+    description:
+      "承襲《麻衣神相》《冰鑑》與開源幾何比例範式，提供互動十二宮相圖、100% 本機零上傳三停與 fWHR 校準、五官氣色自檢及本命八字喜用調候建議。",
+    keywords: ["面相學", "麻衣神相", "面相十二宮", "三停五眼", "冰鑑", "七相觀氣"],
+    priority: 0.88,
+    changeFrequency: "weekly",
+  },
 ] as const;
 
 const ROUTE_BY_TAB = new Map<TabKey, StudioRouteConfig>(

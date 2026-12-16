@@ -41,6 +41,7 @@ const DEFAULT_GUARDRAIL: Partial<Record<TabKey, string>> = {
   crystal: "配戴礦石重在呼應本命喜用與日常覺察，切忌同時混戴過多相沖五行反而分散專注力。",
   bindrune: "合體符印建議精簡在 2～3 枚核心符文內，意圖越單一清晰，越能成為有效的日常行動錨點。",
   naming: "命名切忌只追單一五格吉數而忽略八字喜用與生肖字根；四維均衡才能避免顧此失彼。",
+  face: "「七相」屬於後天動態回饋系統，切忌憑單一部位比例或暫時氣色下宿命定論；先觀神氣與睡眠節律，再合參八字喜用與大運。",
 };
 
 export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
@@ -262,6 +263,17 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
       { target: "bazi", title: "八字姓名", badge: "本命合參", reason: "檢視本人四柱原局、五行通關與現有本命姓名對照" },
       { target: "timing", title: "專屬擇吉", badge: "報戶口擇日", reason: "挑出最適合新生兒報戶口或正式更名啟用的吉日吉時" },
       { target: "crystal", title: "開運水晶", badge: "五行補運", reason: "搭配八字喜用挑選對應五行的隨身開運水晶手串" },
+    ],
+  },
+  face: {
+    eyebrow: "七階命運框架互參・七相觀氣 × 一命八字 × 二運紫微",
+    comparisonTitle: "面相觀氣工坊：將「七相」納入玄樞七階哲學，以本機三停量測與《冰鑑》神骨氣色輔助自我覺察",
+    comparisonNote:
+      "傳統五術講究「一命二運三風水，四積陰德五讀書，六名七相」：面相反映近年作息、心境與社交第一印象，與八字（命）及紫微（運）合參最能看清當下該修補的節律。",
+    links: [
+      { target: "bazi", title: "八字姓名", badge: "一命定軸", reason: "核對面相氣色處方所對齊的八字喜用五行與調候建議" },
+      { target: "ziwei", title: "紫微斗數", badge: "二運流年", reason: "對照面相三停流年區位與紫微大限、流年十二宮走勢" },
+      { target: "living-chart", title: "活盤校準", badge: "動態回饋", reason: "將每日精力與神氣觀察記錄進貝葉斯活盤模型持續校準" },
     ],
   },
 };

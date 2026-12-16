@@ -42,6 +42,7 @@ const TABS_WITH_HERO_GUIDE = new Set<TabKey>([
   "crystal",
   "bindrune",
   "naming",
+  "face",
 ]);
 
 /**

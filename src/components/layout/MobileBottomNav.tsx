@@ -25,6 +25,7 @@ import {
   Orbit,
   PenTool,
   Scale,
+  ScanFace,
   ScrollText,
   Search,
   Sparkles,
@@ -250,6 +251,13 @@ export const NAV_GROUPS: NavGroupConfig[] = [
         desc: "新生兒與個人命名分析・康熙五格三才・候選名綜合評比",
         icon: PenTool,
       },
+      {
+        key: "face",
+        label: "面相觀氣",
+        shortLabel: "面相",
+        desc: "麻衣神相十二宮・本機零上傳三停量測・五官氣色與《冰鑑》",
+        icon: ScanFace,
+      },
     ],
   },
 ];
@@ -340,7 +348,7 @@ const MOBILE_PRIMARY_TABS: MobileDockSlot[] = [
         code: "04–06",
         title: "東方占決・空間與命名",
         subtitle: "六爻納甲 × 奇門風水 × 新生兒取名",
-        keys: ["liuyao", "tools", "naming"],
+        keys: ["liuyao", "tools", "naming", "face"],
       },
     ],
   },
@@ -369,7 +377,7 @@ const MOBILE_PRIMARY_TABS: MobileDockSlot[] = [
 ];
 
 /** Strictly disjoint ownership for the 5th dock slot (Layer 06: 命理小工具・開運造物) so ONLY ONE dock tab ever lights up */
-const DRAWER_MATCH_KEYS: TabKey[] = ["crystal", "bindrune", "naming"];
+const DRAWER_MATCH_KEYS: TabKey[] = ["crystal", "bindrune", "naming", "face"];
 
 export function MobileBottomNav({
   activeTab,
