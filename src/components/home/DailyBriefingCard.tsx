@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { XuanHuMascot } from "@/components/common/XuanHuMascot";
+import { XuanHuRitualCinema } from "@/components/common/XuanHuRitualCinema";
 import {
   Bell,
   BellRing,
@@ -72,7 +73,7 @@ export function DailyBriefingCard({
     } catch {
       // ignore storage/vibrate errors
     }
-    window.setTimeout(() => setJustStamped(false), 1100);
+    window.setTimeout(() => setJustStamped(false), prefersReduced ? 900 : 2800);
   };
 
   const handleHoldStart = () => {
@@ -374,6 +375,34 @@ export function DailyBriefingCard({
                   </button>
                 </div>
               </div>
+
+              {/* P1 2.8s Celebratory Daily Cinnabar Seal Reveal Banner */}
+              <AnimatePresence>
+                {justStamped && (
+                  <motion.div
+                    initial={prefersReduced ? false : { opacity: 0, height: 0, y: -4 }}
+                    animate={{ opacity: 1, height: "auto", y: 0 }}
+                    exit={prefersReduced ? undefined : { opacity: 0, height: 0, y: -4 }}
+                    transition={{ duration: 0.34, ease: SONG_EASE }}
+                    className="overflow-hidden"
+                  >
+                    <div className="flex items-center gap-3 rounded-xl surface-elevated border border-[var(--accent-cinnabar)]/45 px-3 py-2.5">
+                      <XuanHuRitualCinema mode="celebration" size={56} className="shrink-0" />
+                      <div className="min-w-0 flex-1 space-y-0.5">
+                        <div className="flex items-center gap-1.5">
+                          <span className="seal-stamp seal-stamp-hanko text-[9px]">定心</span>
+                          <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)]">
+                            今日定心落印完成
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-[var(--text-secondary)] leading-snug">
+                          玄小狐已替你記下今日節奏，把專注留給最值得推進的那一件事。
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* 4-Cell Tactile Lucky Strip */}

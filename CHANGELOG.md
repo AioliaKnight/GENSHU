@@ -2,6 +2,13 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.59] - 2026-12-17
+
+### Changed — P1 Immersive 玄小狐 Ritual Cinema & Deliberately Paced Opening Calibration
+- **Circular Ritual Video / Motion Medallion (`src/components/common/XuanHuRitualCinema.tsx`)**: Created a Song-edition circular medallion player supporting silent looped MP4 playback (`/mascot/xuanhu-calibration.mp4`, `/mascot/xuanhu-celebrate.mp4`) with `poster` preloading and automatic zero-error fallback to a choreographed 4-stage Framer Motion玄小狐 sequence + floating tea-gold starlight motes (respecting `prefers-reduced-motion`).
+- **Immersive 5.4s Opening Calibration Ceremony (`RitualOnboardingClient.tsx`)**: Deliberately paced Phase 2 `CelestialCalibrationStage` to 5.4 seconds (`0ms → 1350ms → 2700ms → 4050ms → 5400ms`) with a 124px central `<XuanHuRitualCinema mode="calibration" />` framed inside the rotating 23.4° armillary dial, live stage-synced玄小狐 companion whispers, and an unobtrusive `排盤已就緒・提前揭卷` early-reveal escape hatch once `/api/analyze` returns.
+- **2.8s Daily Cinnabar Seal Celebration (`DailyBriefingCard.tsx`)**: Upgraded `長按定心落印` completion to unfold a 2.8-second Song-edition celebration banner featuring `<XuanHuRitualCinema mode="celebration" />`, a cinnabar `定心` hanko stamp, and a calm daily rhythm blessing.
+
 ## [v11.58] - 2026-12-17
 
 ### Added — Official Mascot 玄小狐 (Xuan-Hu) Character Bible, 6 Transparent Poses & Interactive Micro-Animations

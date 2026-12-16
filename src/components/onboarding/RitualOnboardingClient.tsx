@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { toast } from "sonner";
@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import { XuanHuMascot } from "@/components/common/XuanHuMascot";
+import { XuanHuRitualCinema } from "@/components/common/XuanHuRitualCinema";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { OnboardingArtCards } from "@/components/onboarding/OnboardingArtCards";
 import { CITY_PRESETS } from "@/lib/engines/trueSolarTime";
@@ -179,12 +180,23 @@ function DiurnalHorizonArc({ hour, minute }: { hour: number; minute: number }) {
  * Choreographed Celestial Armillary & Seal-Stamping Calibration Ceremony (渾天校時・落印成盤)
  * Turns deterministic chart calculation into a serene Song-edition astronomical ritual.
  */
+const XUANHU_CALIBRATION_WHISPERS = [
+  "玄小狐正在幫你展開星圖卷軸，對齊出生真太陽時…",
+  "翻閱六十五部東方古籍，核對四柱八字與紫微宮位…",
+  "茶金星環感應本命天象，串聯西方星盤與人類圖…",
+  "十脈交印完成，玄小狐準備替你蓋上專屬硃砂印！",
+] as const;
+
 function CelestialCalibrationStage({
   stageIndex,
   inscribedSummary,
+  canSkipEarly,
+  onSkipEarly,
 }: {
   stageIndex: number;
   inscribedSummary: string;
+  canSkipEarly: boolean;
+  onSkipEarly: () => void;
 }) {
   const prefersReduced = useReducedMotion();
   const stage = CALIBRATION_STAGES[Math.min(stageIndex, CALIBRATION_STAGES.length - 1)];
@@ -346,23 +358,23 @@ function CelestialCalibrationStage({
           />
         </motion.svg>
 
-        {/* Center Brand Seal Medallion */}
+        {/* Center 玄小狐 Circular Video / Motion Medallion */}
         <motion.div
-          className="relative z-10 w-20 h-20 rounded-full surface-card border border-[var(--border-strong)] flex items-center justify-center"
+          className="relative z-10 flex items-center justify-center"
           animate={
             prefersReduced
               ? undefined
               : isFinalStamp
-              ? { scale: [1, 1.09, 0.98, 1] }
-              : { scale: [0.97, 1.03, 0.97] }
+              ? { scale: [1, 1.08, 0.98, 1] }
+              : { scale: [0.98, 1.02, 0.98] }
           }
           transition={
             isFinalStamp
               ? { duration: 0.55, ease: SONG_EASE }
-              : { duration: 2.2, repeat: Infinity, ease: "easeInOut" }
+              : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }
           }
         >
-          <BrandEmblem size={44} kiln="flagship" />
+          <XuanHuRitualCinema mode="calibration" stageIndex={stageIndex} size={124} />
         </motion.div>
       </div>
 
@@ -407,9 +419,44 @@ function CelestialCalibrationStage({
         ))}
       </div>
 
+      {/*玄小狐 Live Companion Whisper */}
+      <div className="min-h-[26px] px-4">
+        <AnimatePresence mode="wait">
+          <motion.p
+            key={`whisper-${stageIndex}`}
+            initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.28, ease: SONG_EASE }}
+            className="text-xs font-serif-editorial text-[var(--text-secondary)]"
+          >
+            {XUANHU_CALIBRATION_WHISPERS[Math.min(stageIndex, XUANHU_CALIBRATION_WHISPERS.length - 1)]}
+          </motion.p>
+        </AnimatePresence>
+      </div>
+
       {/* Live Inscribed Coordinates Ledger */}
       <div className="px-3.5 py-1.5 rounded-full surface-card border border-[var(--border-subtle)] text-[10.5px] font-mono text-[var(--text-muted)] tracking-[0.06em]">
         {inscribedSummary}
+      </div>
+
+      {/* Subtle Early-Reveal Escape Hatch once API response is ready */}
+      <div className="min-h-[28px]">
+        <AnimatePresence>
+          {canSkipEarly && (
+            <motion.button
+              type="button"
+              initial={prefersReduced ? false : { opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              onClick={onSkipEarly}
+              className="text-[11px] font-serif-editorial text-[var(--text-muted)] hover:text-[var(--text-main)] underline underline-offset-4 cursor-pointer transition-colors"
+            >
+              排盤已就緒・提前揭卷
+            </motion.button>
+          )}
+        </AnimatePresence>
       </div>
     </motion.div>
   );
@@ -424,6 +471,8 @@ export function RitualOnboardingClient() {
   const [step, setStep] = useState<StepIndex>(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [calibrationStage, setCalibrationStage] = useState(0);
+  const [canSkipEarly, setCanSkipEarly] = useState(false);
+  const skipWaitResolveRef = useRef<(() => void) | null>(null);
 
   // Birth input state
   const [name, setName] = useState("");
@@ -576,13 +625,22 @@ export function RitualOnboardingClient() {
 
     setPhase("calibrating");
     setCalibrationStage(0);
+    setCanSkipEarly(false);
 
-    const t1 = window.setTimeout(() => setCalibrationStage(1), prefersReduced ? 100 : 620);
-    const t2 = window.setTimeout(() => setCalibrationStage(2), prefersReduced ? 200 : 1260);
-    const t3 = window.setTimeout(() => setCalibrationStage(3), prefersReduced ? 300 : 1900);
-    const minWait = new Promise<void>((resolve) =>
-      window.setTimeout(resolve, prefersReduced ? 420 : 2520)
-    );
+    // Deliberately paced 5.4s choreographed玄小狐 calibration ceremony (fast 420ms on reduced-motion)
+    const t1 = window.setTimeout(() => setCalibrationStage(1), prefersReduced ? 100 : 1350);
+    const t2 = window.setTimeout(() => setCalibrationStage(2), prefersReduced ? 200 : 2700);
+    const t3 = window.setTimeout(() => setCalibrationStage(3), prefersReduced ? 300 : 4050);
+
+    let waitTimer: number | null = null;
+    let skipRevealTimer: number | null = null;
+    const minWait = new Promise<void>((resolve) => {
+      skipWaitResolveRef.current = resolve;
+      waitTimer = window.setTimeout(() => {
+        skipWaitResolveRef.current = null;
+        resolve();
+      }, prefersReduced ? 420 : 5400);
+    });
 
     try {
       const fetchPromise = fetch("/api/analyze", {
@@ -592,6 +650,9 @@ export function RitualOnboardingClient() {
       }).then(async (res) => {
         const json = (await res.json()) as UnifiedAnalysisResponse & { error?: string };
         if (!res.ok) throw new Error(json.error || "排盤計算失敗，請檢查出生日期");
+        if (!prefersReduced) {
+          skipRevealTimer = window.setTimeout(() => setCanSkipEarly(true), 1900);
+        }
         return json;
       });
 
@@ -644,6 +705,10 @@ export function RitualOnboardingClient() {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
       window.clearTimeout(t3);
+      if (waitTimer) window.clearTimeout(waitTimer);
+      if (skipRevealTimer) window.clearTimeout(skipRevealTimer);
+      skipWaitResolveRef.current = null;
+      setCanSkipEarly(false);
     }
   };
 
@@ -1335,6 +1400,15 @@ export function RitualOnboardingClient() {
               <CelestialCalibrationStage
                 stageIndex={calibrationStage}
                 inscribedSummary={inscribedSummary}
+                canSkipEarly={canSkipEarly}
+                onSkipEarly={() => {
+                  setCalibrationStage(3);
+                  if (skipWaitResolveRef.current) {
+                    const resolve = skipWaitResolveRef.current;
+                    skipWaitResolveRef.current = null;
+                    resolve();
+                  }
+                }}
               />
             )}
 
