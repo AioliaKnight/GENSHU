@@ -803,23 +803,21 @@ function TopicReadingCard({
   showNarrative?: boolean;
   showProSignals?: boolean;
 }) {
+  const [subTab, setSubTab] = useState<"core" | "stages" | "actions">("core");
+
   return (
-    <article className="surface-card rounded-xl p-5 sm:p-6 space-y-5">
+    <article className="surface-card rounded-xl p-5 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b border-[var(--border-subtle)]">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2.5 flex-wrap">
             <h3 className="font-serif-editorial text-lg sm:text-xl font-bold tracking-[0.04em]">{topic.title}</h3>
-            <span className="tag-verdict pill-cinnabar">
-              {topic.archetypeBadge}
-            </span>
+            <span className="tag-verdict pill-cinnabar">{topic.archetypeBadge}</span>
           </div>
           <p className="text-xs text-[var(--text-muted)] tracking-wide">{topic.subtitle}</p>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="tag-metric pill-gold text-[13px] px-3 py-1 font-mono">
-            維度指數 {topic.score}/100
-          </span>
-        </div>
+        <span className="tag-metric pill-gold text-[13px] px-3 py-1 font-mono">
+          維度指數 {topic.score}/100
+        </span>
       </div>
 
       {/* TOPIC PRO SIGNAL STRIP (v11.2) */}
@@ -845,118 +843,127 @@ function TopicReadingCard({
         </div>
       )}
 
+      {/* Always-visible Executive Summary & Objective Verdict */}
       <div className="editorial-callout callout-cinnabar text-[14px] font-semibold leading-[1.82] text-[var(--text-main)]">
         {topic.summary}
       </div>
 
-      {/* Candid Balanced Pros / Cons / Decisive Verdict Ledger */}
-      {(topic.pros || topic.cons || topic.verdict) && (
-        <div className="space-y-3">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-[13px]">
-            {topic.pros && (
-              <div className="editorial-callout callout-jade space-y-1.5">
-                <div className="font-bold tone-jade flex items-center gap-1.5 text-xs tracking-wide">
-                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                  明牌優勢（好在哪裡）
-                </div>
-                <p className="leading-[1.85] text-[var(--text-main)]/92">{topic.pros}</p>
-              </div>
-            )}
-            {topic.cons && (
-              <div className="editorial-callout callout-cinnabar space-y-1.5">
-                <div className="font-bold tone-cinnabar flex items-center gap-1.5 text-xs tracking-wide">
-                  <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                  結構硬傷（壞在哪裡／真實盲區）
-                </div>
-                <p className="leading-[1.85] text-[var(--text-main)]/92">{topic.cons}</p>
-              </div>
-            )}
-          </div>
-          {topic.verdict && (
-            <div className="antique-frame rounded-xl px-4 py-3 text-[13.5px] font-semibold leading-[1.8] text-[var(--text-main)]">
-              <strong className="tone-cinnabar mr-1.5">▸ 客觀結論：</strong>
-              {topic.verdict.replace(/^直斷：/, "")}
-            </div>
-          )}
+      {topic.verdict && (
+        <div className="antique-frame rounded-xl px-4 py-2.5 text-[13.5px] font-semibold leading-[1.78] text-[var(--text-main)]">
+          <strong className="tone-cinnabar mr-1.5">▸ 客觀結論：</strong>
+          {topic.verdict.replace(/^直斷：/, "")}
         </div>
       )}
 
-      {showNarrative && (
-        <div className="editorial-prose pt-0.5">
-          {topic.deepParagraphs.map((p, idx) => (
-            <p key={idx}>{p}</p>
-          ))}
+      {/* 3-Tab Sub-Navigation (Eliminates vertical wall fatigue while preserving 100% depth!) */}
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div
+          role="tablist"
+          aria-label="專論內容分頁"
+          className="segmented-track inline-flex items-center gap-1 rounded-lg p-1 text-xs"
+        >
+          {(
+            [
+              { id: "core", label: "核心詳解與推導" },
+              { id: "stages", label: "三階段與生活情境" },
+              { id: "actions", label: "實戰 SOP 與避雷" },
+            ] as const
+          ).map((t) => {
+            const active = subTab === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSubTab(t.id)}
+                className={`px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer ${
+                  active
+                    ? "btn-imperial shadow-xs"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                {t.label}
+              </button>
+            );
+          })}
         </div>
-      )}
-
-      <div className="editorial-callout callout-jade text-[13.5px] font-bold tone-jade flex items-center gap-2">
-        <Sparkles className="w-4 h-4 shrink-0" />
-        <span>{topic.idealMatchOrTrack}</span>
+        <span className="text-[11px] text-[var(--text-muted)]">
+          分頁收納深度內容，閱讀更聚焦
+        </span>
       </div>
 
-      {/* Concrete Real-World Scenario SOP & Red Flags */}
-      {(topic.practicalScenario || (topic.redFlags && topic.redFlags.length > 0)) && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 pt-1">
-          {topic.practicalScenario && (
-            <div className="lg:col-span-7 editorial-callout callout-gold space-y-1.5">
-              <div className="text-xs font-bold tone-gold flex items-center gap-1.5 tracking-wide">
-                <Compass className="w-3.5 h-3.5" />
-                真實情境實戰 SOP（遇到狀況照這步做）
-              </div>
-              <p className="text-[13px] leading-[1.82] text-[var(--text-main)]/93">
-                {topic.practicalScenario}
-              </p>
+      {/* SUB-TAB 1: Core Pros/Cons + Deep Narrative + 3-Step Derivation */}
+      {subTab === "core" && (
+        <div className="space-y-4">
+          {(topic.pros || topic.cons) && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[13px]">
+              {topic.pros && (
+                <div className="editorial-callout callout-jade space-y-1">
+                  <div className="font-bold tone-jade flex items-center gap-1.5 text-xs tracking-wide">
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                    明牌優勢（好在哪裡）
+                  </div>
+                  <p className="leading-[1.82] text-[var(--text-main)]/92">{topic.pros}</p>
+                </div>
+              )}
+              {topic.cons && (
+                <div className="editorial-callout callout-cinnabar space-y-1">
+                  <div className="font-bold tone-cinnabar flex items-center gap-1.5 text-xs tracking-wide">
+                    <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                    結構硬傷（壞在哪裡／真實盲區）
+                  </div>
+                  <p className="leading-[1.82] text-[var(--text-main)]/92">{topic.cons}</p>
+                </div>
+              )}
             </div>
           )}
-          {topic.redFlags && topic.redFlags.length > 0 && (
-            <div className="lg:col-span-5 editorial-callout callout-cinnabar space-y-1.5">
-              <div className="text-xs font-bold tone-cinnabar flex items-center gap-1.5 tracking-wide">
-                <AlertTriangle className="w-3.5 h-3.5" />
-                高風險避坑紅線
+
+          {showNarrative && (
+            <div className="editorial-prose pt-0.5">
+              {topic.deepParagraphs.map((p, idx) => (
+                <p key={idx}>{p}</p>
+              ))}
+            </div>
+          )}
+
+          <div className="editorial-callout callout-jade text-[13.5px] font-bold tone-jade flex items-center gap-2">
+            <Sparkles className="w-4 h-4 shrink-0" />
+            <span>{topic.idealMatchOrTrack}</span>
+          </div>
+
+          {topic.deepDossier && (
+            <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)]">
+              <div className="section-kicker tone-indigo">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-indigo)]" />
+                結論推導脈絡（這個分數與判斷如何而來）
               </div>
-              <ul className="space-y-1.5 text-[12.5px] leading-[1.7] text-[var(--text-main)]/90">
-                {topic.redFlags.map((rf, i) => (
-                  <li key={i} className="flex items-start gap-1.5">
-                    <span className="tone-cinnabar font-bold shrink-0">✕</span>
-                    <span>{rf}</span>
-                  </li>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                {topic.deepDossier.derivationSteps.map((ds) => (
+                  <div
+                    key={ds.step}
+                    className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5"
+                  >
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--text-main)]">
+                      <span className="font-mono text-[10.5px] px-1.5 py-0.5 rounded pill-indigo shrink-0">
+                        {ds.step}
+                      </span>
+                      <span className="truncate">{ds.label}</span>
+                    </div>
+                    <p className="text-[12.5px] leading-[1.75] text-[var(--text-secondary)]">
+                      {ds.detail}
+                    </p>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
           )}
         </div>
       )}
 
-      {/* v10.10: Transparent 3-Step Derivation, 3-Stage 180-Day Roadmap & Real-Life Cases */}
-      {topic.deepDossier && (
-        <div className="space-y-4 pt-3 border-t border-[var(--border-subtle)]">
-          {/* A. Transparent 3-Step Derivation */}
-          <div className="space-y-2">
-            <div className="section-kicker tone-indigo">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-indigo)]" />
-              結論推導脈絡（這個分數與判斷如何而來）
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-              {topic.deepDossier.derivationSteps.map((ds) => (
-                <div
-                  key={ds.step}
-                  className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5"
-                >
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--text-main)]">
-                    <span className="font-mono text-[10.5px] px-1.5 py-0.5 rounded pill-indigo shrink-0">
-                      {ds.step}
-                    </span>
-                    <span className="truncate">{ds.label}</span>
-                  </div>
-                  <p className="text-[12.5px] leading-[1.75] text-[var(--text-secondary)]">
-                    {ds.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* B. 3-Stage Execution Rhythm (30D -> 90D -> 180D) */}
+      {/* SUB-TAB 2: 3-Stage 180-Day Roadmap + Real-Life Scenario Contrasts + Self-Check */}
+      {subTab === "stages" && topic.deepDossier && (
+        <div className="space-y-4">
           <div className="space-y-2">
             <div className="section-kicker tone-jade">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-jade)]" />
@@ -966,30 +973,27 @@ function TopicReadingCard({
               {topic.deepDossier.stagedRoadmap.map((st, idx) => (
                 <div
                   key={st.stage}
-                  className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5 flex flex-col justify-between"
+                  className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5"
                 >
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between gap-2 text-[11px]">
-                      <span className="font-serif-editorial font-bold text-[12.5px] tone-brand">
-                        {st.stage}
-                      </span>
-                      <span className="font-mono px-1.5 py-0.5 rounded surface-card text-[10px] text-[var(--text-muted)]">
-                        {st.timeframe}
-                      </span>
-                    </div>
-                    <div className="text-xs font-bold text-[var(--text-main)]">
-                      {idx + 1}. {st.focus}
-                    </div>
-                    <p className="text-[12.5px] leading-[1.72] text-[var(--text-secondary)]">
-                      {st.concreteAction}
-                    </p>
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <span className="font-serif-editorial font-bold text-[12.5px] tone-brand">
+                      {st.stage}
+                    </span>
+                    <span className="font-mono px-1.5 py-0.5 rounded surface-card text-[10px] text-[var(--text-muted)]">
+                      {st.timeframe}
+                    </span>
                   </div>
+                  <div className="text-xs font-bold text-[var(--text-main)]">
+                    {idx + 1}. {st.focus}
+                  </div>
+                  <p className="text-[12.5px] leading-[1.72] text-[var(--text-secondary)]">
+                    {st.concreteAction}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* C. Real-Life Scenario Contrasts (Common Trap vs Better Move) */}
           <div className="space-y-2">
             <div className="section-kicker tone-gold">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)]" />
@@ -1017,7 +1021,6 @@ function TopicReadingCard({
             </div>
           </div>
 
-          {/* D. One-Minute Self-Check Compass */}
           <div className="antique-frame rounded-xl px-4 py-3 text-[13px] leading-[1.8] text-[var(--text-main)]">
             <strong className="tone-brand font-serif-editorial mr-1.5">▸ 一分鐘決策自檢：</strong>
             「{topic.deepDossier.selfCheckQuestion}」
@@ -1025,30 +1028,65 @@ function TopicReadingCard({
         </div>
       )}
 
-      <div className="space-y-2.5 pt-3 border-t border-[var(--border-subtle)]">
-        <div className="section-kicker tone-gold">
-          <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)]" />
-          專屬實戰行動清單
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-          {topic.actionTips.map((tip, i) => (
-            <div key={i} className="surface-elevated rounded-xl p-3.5 text-[12.5px] leading-[1.75] flex items-start gap-2 border border-[var(--border-subtle)]/80">
-              <CheckCircle2 className="w-3.5 h-3.5 tone-jade shrink-0 mt-1" />
-              <span>{tip}</span>
+      {/* SUB-TAB 3: Practical SOP + Red Flags + Action Checklist + Citations */}
+      {subTab === "actions" && (
+        <div className="space-y-4">
+          {(topic.practicalScenario || (topic.redFlags && topic.redFlags.length > 0)) && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+              {topic.practicalScenario && (
+                <div className="lg:col-span-7 editorial-callout callout-gold space-y-1.5">
+                  <div className="text-xs font-bold tone-gold flex items-center gap-1.5 tracking-wide">
+                    <Compass className="w-3.5 h-3.5" />
+                    真實情境實戰 SOP（遇到狀況照這步做）
+                  </div>
+                  <p className="text-[13px] leading-[1.82] text-[var(--text-main)]/93">
+                    {topic.practicalScenario}
+                  </p>
+                </div>
+              )}
+              {topic.redFlags && topic.redFlags.length > 0 && (
+                <div className="lg:col-span-5 editorial-callout callout-cinnabar space-y-1.5">
+                  <div className="text-xs font-bold tone-cinnabar flex items-center gap-1.5 tracking-wide">
+                    <AlertTriangle className="w-3.5 h-3.5" />
+                    高風險避坑紅線
+                  </div>
+                  <ul className="space-y-1.5 text-[12.5px] leading-[1.7] text-[var(--text-main)]/90">
+                    {topic.redFlags.map((rf, i) => (
+                      <li key={i} className="flex items-start gap-1.5">
+                        <span className="tone-cinnabar font-bold shrink-0">✕</span>
+                        <span>{rf}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
-          ))}
-        </div>
-      </div>
+          )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--border-subtle)]">
-        <div className="flex flex-wrap gap-1.5">
-          {topic.citations.map((c) => (
-            <span key={c} className="tag-slip text-[10.5px] text-[var(--text-muted)]">
-              {c}
-            </span>
-          ))}
+          <div className="space-y-2.5">
+            <div className="section-kicker tone-gold">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)]" />
+              專屬實戰行動清單
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+              {topic.actionTips.map((tip, i) => (
+                <div key={i} className="surface-elevated rounded-xl p-3.5 text-[12.5px] leading-[1.75] flex items-start gap-2 border border-[var(--border-subtle)]/80">
+                  <CheckCircle2 className="w-3.5 h-3.5 tone-jade shrink-0 mt-1" />
+                  <span>{tip}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--border-subtle)]">
+            {topic.citations.map((c) => (
+              <span key={c} className="tag-slip text-[10.5px] text-[var(--text-muted)]">
+                {c}
+              </span>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </article>
   );
 }

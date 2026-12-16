@@ -50,7 +50,7 @@ const MATRIX_SYSTEMS: { key: CrossSystemKey; short: string; camp: "東" | "西" 
   { key: "numerologyRunes", short: "靈數盧恩", camp: "西" },
 ];
 
-type CrossDeskTab = "dialectics" | "dimensions" | "matrix" | "systems";
+type CrossDeskTab = "dialectics" | "conflicts" | "dimensions" | "matrix" | "systems";
 
 function getPlainStatusBadge(status?: CrossVerificationItem["eastWestStatus"]): {
   label: string;
@@ -1199,6 +1199,14 @@ export function CrossVerificationPanel({
       badge: "4 階段剖析",
     },
     {
+      id: "conflicts",
+      label: "派系仲裁與訊號",
+      icon: <Scale className="w-3.5 h-3.5" />,
+      badge: data.masterSynthesis.schoolConflictReport
+        ? `張力 ${data.masterSynthesis.schoolConflictReport.overallTensionIndex}`
+        : undefined,
+    },
+    {
       id: "dimensions",
       label: "六大領域總覽卡",
       icon: <Layers className="w-3.5 h-3.5" />,
@@ -1541,6 +1549,15 @@ export function CrossVerificationPanel({
             })}
           </div>
 
+          <ReadingLensToggle
+            lens={lens}
+            onChange={(next) => {
+              setLens(next);
+              if (next === "pro") setDeskTab("conflicts");
+            }}
+            compact
+          />
+
           {deskTab === "dimensions" && (
             <div className="flex items-center gap-1.5 flex-wrap">
               {(
@@ -1851,6 +1868,21 @@ export function CrossVerificationPanel({
           </div>
         )}
 
+        {/* TAB: Cross-School Conflict Graph & Pro Signal Telemetry (Consolidated into Studio Tabs) */}
+        {deskTab === "conflicts" && (
+          <div className="space-y-4">
+            {data.masterSynthesis.schoolConflictReport && (
+              <SchoolConflictArbitrationChamber report={data.masterSynthesis.schoolConflictReport} />
+            )}
+            {showProSignals && (
+              <ProSignalTelemetryDeck
+                data={data}
+                title="東西十脈交叉驗證・專業訊號核帳總表"
+              />
+            )}
+          </div>
+        )}
+
         {/* TAB 3: 6x10 Interactive Score Table */}
         {deskTab === "matrix" && (
           <section className="surface-card rounded-xl p-5 sm:p-6 space-y-4">
@@ -2061,26 +2093,6 @@ export function CrossVerificationPanel({
       </div>
 
       {/* Cell Detail Dialog for Matrix Inspection */}
-      {/* v11.2 Dual-Lens Switcher & Practitioner Signal Telemetry */}
-      <div className="flex flex-wrap items-center justify-between gap-2 surface-elevated rounded-xl px-4 py-2.5 border border-[var(--border-subtle)]">
-        <span className="text-xs text-[var(--text-secondary)]">
-          切換閱讀模式：一般使用者可選「生活敘事」，命理工作者可切至「專業訊號」檢視離散度與規則代碼。
-        </span>
-        <ReadingLensToggle lens={lens} onChange={setLens} compact />
-      </div>
-
-      {showProSignals && (
-        <ProSignalTelemetryDeck
-          data={data}
-          title="東西十脈交叉驗證・專業訊號核帳總表"
-        />
-      )}
-
-      {/* v11.0 Cross-School Conflict Graph & Layered Arbitration Chamber */}
-      {data.masterSynthesis.schoolConflictReport && (
-        <SchoolConflictArbitrationChamber report={data.masterSynthesis.schoolConflictReport} />
-      )}
-
       <AppDialog
         open={Boolean(selectedCell)}
         onOpenChange={(open) => {

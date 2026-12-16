@@ -177,6 +177,12 @@ export function MasterOverviewPanel({
   const ap = syn.annualPanorama;
   const [overviewTab, setOverviewTab] = useState<OverviewTabKey>("annual");
   const { lens, setLens, showNarrative, showProSignals, isProFocus } = useReadingLens("both");
+  const [execHubTab, setExecHubTab] = useState<"narrative" | "temporal" | "conflict" | "telemetry">("narrative");
+  const handleLensChange = (next: "narrative" | "both" | "pro") => {
+    setLens(next);
+    if (next === "pro") setExecHubTab("telemetry");
+    else if (next === "narrative") setExecHubTab("narrative");
+  };
   const [selectedAxisKey, setSelectedAxisKey] = useState<RadarAxisItem["key"]>("timing");
   const [modalChapterIdx, setModalChapterIdx] = useState<number | null>(null);
   const [modalMonthIdx, setModalMonthIdx] = useState<number | null>(null);
@@ -325,7 +331,7 @@ export function MasterOverviewPanel({
           <EditorialTierRail
             actions={
               <>
-                <ReadingLensToggle lens={lens} onChange={setLens} compact />
+                <ReadingLensToggle lens={lens} onChange={handleLensChange} compact />
                 {overviewGuide}
                 {audit && (
                   <button
@@ -580,14 +586,260 @@ export function MasterOverviewPanel({
         </div>
       </section>
 
-      {/* v11.2 Practitioner High-Signal Telemetry Deck (Top Priority in Pro Mode, Visible in Both Mode) */}
-      {showProSignals && (
-        <ProSignalTelemetryDeck
-          data={data}
-          title={isProFocus ? "專業工作者訊號總控台（置頂精準模式）" : "專業訊號核帳總表（Pro Telemetry）"}
-        />
+      {/* Lunar / Unknown-Time Notices */}
+      {(data.meta.calendarConvertedFrom || data.meta.unknownTimeNotice) && (
+        <div className="surface-elevated rounded-xl p-3.5 text-xs space-y-1 border border-[var(--border-strong)]">
+          {data.meta.calendarConvertedFrom && (
+            <div>
+              <strong className="tone-gold">農曆自動換算：</strong>
+              {data.meta.calendarConvertedFrom}
+            </div>
+          )}
+          {data.meta.unknownTimeNotice && (
+            <div className="tone-ochre font-semibold flex items-start gap-1.5">
+              <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+              <span>{data.meta.unknownTimeNotice}</span>
+            </div>
+          )}
+        </div>
       )}
 
+      {/* v11.3 Unified 4-Tab Executive Reading Hub (Replaces 7 Stacked Vertical Sections!) */}
+      <section className="surface-card rounded-xl p-4 sm:p-5 space-y-4 border border-[var(--border-strong)]/65">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-[var(--border-subtle)]">
+          <div
+            role="tablist"
+            aria-label="核心總覽策展分頁"
+            className="segmented-track inline-flex flex-wrap items-center gap-1 rounded-lg p-1 text-xs"
+          >
+            {([
+              {
+                id: "narrative",
+                label: "敘事總斷",
+                badge: syn.fourActNarrative ? `喜用${syn.fourActNarrative.voiceElement}` : undefined,
+              },
+              {
+                id: "temporal",
+                label: "時間縱深",
+                badge: syn.temporalLayerNarrative?.arcTag?.split(" × ")[0],
+              },
+              {
+                id: "conflict",
+                label: "派系仲裁",
+                badge: syn.schoolConflictReport ? `張力 ${syn.schoolConflictReport.overallTensionIndex}` : undefined,
+              },
+              {
+                id: "telemetry",
+                label: "專業訊號與十脈",
+                badge: "10脈",
+              },
+            ] as const).map((tab) => {
+              const active = execHubTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setExecHubTab(tab.id)}
+                  className={`px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                    active
+                      ? "btn-imperial shadow-xs"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  {tab.badge && (
+                    <span
+                      className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
+                        active ? "bg-black/20 text-[var(--btn-primary-text)]" : "surface-card text-[var(--text-muted)]"
+                      }`}
+                    >
+                      {tab.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          <span className="text-[11px] text-[var(--text-muted)]">
+            {isProFocus
+              ? "專業訊號視角已啟用：優先聚焦盤面參數與離散核帳"
+              : "點選上方四個視角，依序閱讀白話敘事、時間縱深、派系仲裁與專業訊號"}
+          </span>
+        </div>
+
+        {/* HUB TAB 1: Narrative & Honest Verdict */}
+        {execHubTab === "narrative" && (
+          <div className="space-y-4">
+            {syn.fourActNarrative?.everydayStory && showNarrative && (
+              <div className="editorial-callout callout-gold space-y-2">
+                <div className="font-serif-editorial text-sm font-bold tone-gold">
+                  {syn.fourActNarrative.everydayStory.headline}
+                </div>
+                <div className="space-y-2 text-[13.5px] leading-[1.88] text-[var(--text-main)]/94">
+                  {syn.fourActNarrative.everydayStory.paragraphs.map((p, idx) => (
+                    <p key={idx}>{p}</p>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {syn.honestVerdict && (
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-serif-editorial text-sm sm:text-base font-bold flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-md seal-stamp inline-flex items-center justify-center text-[11px] font-bold">直斷</span>
+                    十脈客觀總斷・好壞明講
+                  </h3>
+                  <span className="tag-verdict pill-gold">{syn.honestVerdict.stanceLabel}</span>
+                </div>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-[13px]">
+                  <div className="editorial-callout callout-jade space-y-1">
+                    <div className="font-serif-editorial font-bold text-xs tone-jade flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      明牌優勢（真正好在哪裡）
+                    </div>
+                    <p className="editorial-prose-compact">{syn.honestVerdict.brightSide}</p>
+                  </div>
+                  <div className="editorial-callout callout-cinnabar space-y-1">
+                    <div className="font-serif-editorial font-bold text-xs tone-cinnabar flex items-center gap-1.5">
+                      <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                      結構硬傷（必須正視的短板與代價）
+                    </div>
+                    <p className="editorial-prose-compact">{syn.honestVerdict.hardTruth}</p>
+                  </div>
+                </div>
+                <div className="editorial-callout callout-brand text-[13.5px] leading-[1.82] font-medium text-[var(--text-main)]">
+                  <strong className="font-serif-editorial font-bold tone-brand mr-1.5">▸ 最終定論：</strong>
+                  {syn.honestVerdict.decisiveConclusion.replace(/^最終總斷：/, "")}
+                </div>
+              </div>
+            )}
+
+            {syn.fourActNarrative && (
+              <div className="space-y-3 pt-2 border-t border-[var(--border-subtle)]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
+                    四幕深度敘事卷宗・{syn.fourActNarrative.voiceTitle}
+                  </div>
+                  <span className="text-[11px] text-[var(--text-muted)]">{syn.fourActNarrative.architectureVariant}</span>
+                </div>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                  {syn.fourActNarrative.acts.map((act) => (
+                    <article key={act.actNumber} className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded pill-brand">{act.actNumber}</span>
+                          <h4 className="font-serif-editorial text-[13px] font-bold text-[var(--text-main)]">{act.actTitle}</h4>
+                        </div>
+                        <span className="text-[10.5px] text-[var(--text-muted)]">{act.subtitle}</span>
+                      </div>
+                      <p className="text-[12.5px] leading-[1.82] text-[var(--text-main)]/92">{act.body}</p>
+                    </article>
+                  ))}
+                </div>
+                <div className="antique-frame rounded-xl px-4 py-2.5 text-[13px] font-serif-editorial font-semibold text-[var(--text-main)]">
+                  <span className="tone-brand mr-1.5">▸ 卷宗收束金句：</span>
+                  「{syn.fourActNarrative.closingMotto}」
+                </div>
+              </div>
+            )}
+
+            <HumanManualCard data={data} userName={userName} onJumpTab={onNavigate} />
+          </div>
+        )}
+
+        {/* HUB TAB 2: 3-Layer Temporal Depth + Annual Phase x WuXing Strategy */}
+        {execHubTab === "temporal" && (
+          <div className="space-y-5">
+            {syn.temporalLayerNarrative && (
+              <div className="space-y-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div className="text-[11px] font-bold tracking-wider uppercase tone-gold">本命 × 十年大運 × 流年・三層時間縱深</div>
+                    <h3 className="font-serif-editorial text-base font-bold text-[var(--text-main)]">{syn.temporalLayerNarrative.arcTitle}</h3>
+                  </div>
+                  <span className="tag-verdict pill-gold">{syn.temporalLayerNarrative.arcTag}</span>
+                </div>
+                <p className="text-[13.5px] leading-[1.85] text-[var(--text-main)]/93">{syn.temporalLayerNarrative.horizonSummary}</p>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  {syn.temporalLayerNarrative.layers.map((ly) => (
+                    <div key={ly.layer} className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)]">{ly.layer}</span>
+                        <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                          ly.statusTone === "jade" ? "pill-jade" : ly.statusTone === "cinnabar" ? "pill-cinnabar" : ly.statusTone === "indigo" ? "pill-indigo" : "pill-gold"
+                        }`}>{ly.label}</span>
+                      </div>
+                      <p className="text-[12.5px] leading-[1.76] text-[var(--text-secondary)]">{ly.narrative}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="editorial-callout callout-jade text-[13px] leading-[1.82] text-[var(--text-main)]/94">
+                  <strong className="tone-jade font-bold mr-1.5">▸ 跨年長線操作策略：</strong>
+                  {syn.temporalLayerNarrative.multiYearStrategy}
+                </div>
+              </div>
+            )}
+
+            {syn.phaseDeepDossier && (
+              <div className="pt-4 border-t border-[var(--border-subtle)] space-y-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div className="text-[11px] font-bold tracking-wider uppercase tone-brand">{data.meta.targetYear} 年度盤勢 × 喜用五行三階段策論</div>
+                    <h4 className="font-serif-editorial text-base font-bold text-[var(--text-main)]">{syn.phaseDeepDossier.phaseHeadline}</h4>
+                  </div>
+                  <span className="tag-neutral text-[11px] font-semibold">{syn.currentPhaseTag} × 喜用{syn.luckyElementsGuide.xiYong[0]}</span>
+                </div>
+                <div className="surface-elevated rounded-xl px-4 py-2.5 border border-[var(--border-subtle)] text-[12.5px] leading-[1.75] text-[var(--text-secondary)]">
+                  <strong className="text-[var(--text-main)] mr-1">盤勢推導依據：</strong>
+                  {syn.phaseDeepDossier.derivationBasis}
+                </div>
+                <div className="editorial-prose text-[13px] leading-[1.85] space-y-2 text-[var(--text-main)]/93">
+                  {syn.phaseDeepDossier.phaseEssay.map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))}
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                  {syn.phaseDeepDossier.stagedAnnualMilestones.map((m, i) => (
+                    <div key={m.stage} className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1">
+                      <div className="flex items-center justify-between gap-1.5">
+                        <span className="font-serif-editorial text-xs font-bold tone-brand">{m.stage}</span>
+                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded surface-card text-[var(--text-muted)]">{m.timeframe}</span>
+                      </div>
+                      <div className="text-xs font-bold text-[var(--text-main)]">{i + 1}. {m.objective}</div>
+                      <p className="text-[12px] leading-[1.7] text-[var(--text-secondary)]">{m.deliverable}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[12.5px]">
+                  <div className="editorial-callout callout-cinnabar space-y-1">
+                    <div className="font-bold tone-cinnabar text-xs">此盤勢最易忽略的盲點</div>
+                    <p className="leading-[1.75] text-[var(--text-main)]/90">{syn.phaseDeepDossier.blindspotAlert}</p>
+                  </div>
+                  <div className="editorial-callout callout-gold space-y-1">
+                    <div className="font-bold tone-gold text-xs">年度決策羅盤自檢</div>
+                    <p className="leading-[1.75] text-[var(--text-main)]/92 font-medium">「{syn.phaseDeepDossier.annualSelfCheck}」</p>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* HUB TAB 3: Cross-School Conflict Graph & Layered Arbitration */}
+        {execHubTab === "conflict" && syn.schoolConflictReport && (
+          <SchoolConflictArbitrationChamber report={syn.schoolConflictReport} />
+        )}
+
+        {/* HUB TAB 4: Pro Signal Telemetry Deck + Ten-System Panorama Matrix & Classics */}
+        {execHubTab === "telemetry" && (
+          <div className="space-y-4">
+            <ProSignalTelemetryDeck
+              data={data}
+              title={isProFocus ? "專業工作者訊號總控台（精準核帳模式）" : "專業訊號核帳總表（Pro Telemetry）"}
+            />
       {/* 1.5 Dedicated Ten-System Panorama Matrix & Classical Books Synthesis Plate (Breathing Space Outside Hero!) */}
       <section className="surface-card rounded-xl p-5 sm:p-6 space-y-5">
         {/* 10-System Interactive Panorama Dock (East 5 × West 5) */}
@@ -748,276 +1000,9 @@ export function MasterOverviewPanel({
         })()}
       </section>
 
-      {/* 1A. Brand Signature: Human Operating Manual (人類原廠使用說明書) */}
-      <HumanManualCard data={data} userName={userName} onJumpTab={onNavigate} />
-
-      {/* 1B. Candid & Balanced Executive Verdict (好壞明講・客觀直斷) */}
-      {syn.honestVerdict && (
-        <section className="surface-card rounded-xl p-5 sm:p-6 space-y-4 border border-[var(--border-strong)]/65">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)]">
-            <div className="flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg seal-stamp inline-flex items-center justify-center font-serif-editorial text-xs font-bold shrink-0">
-                直斷
-              </span>
-              <div>
-                <h3 className="font-serif-editorial text-base sm:text-lg font-bold leading-tight">
-                  十脈客觀總斷・好壞明講
-                </h3>
-                <p className="text-[11px] text-[var(--text-muted)]">
-                  不報喜不報憂，直接攤開這張命盤真正的贏面、真實硬傷與最終結論
-                </p>
-              </div>
-            </div>
-            <span className="tag-verdict pill-gold">
-              {syn.honestVerdict.stanceLabel}
-            </span>
           </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 text-[13px]">
-            <div className="editorial-callout callout-jade space-y-1.5">
-              <div className="font-serif-editorial font-bold text-sm tone-jade flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
-                明牌優勢（真正好在哪裡）
-              </div>
-              <p className="editorial-prose-compact">
-                {syn.honestVerdict.brightSide}
-              </p>
-            </div>
-
-            <div className="editorial-callout callout-cinnabar space-y-1.5">
-              <div className="font-serif-editorial font-bold text-sm tone-cinnabar flex items-center gap-1.5">
-                <AlertTriangle className="w-4 h-4 shrink-0" />
-                結構硬傷（必須正視的短板與代價）
-              </div>
-              <p className="editorial-prose-compact">
-                {syn.honestVerdict.hardTruth}
-              </p>
-            </div>
-          </div>
-
-          <div className="editorial-callout callout-brand text-[13.5px] leading-[1.85] font-medium text-[var(--text-main)]">
-            <strong className="font-serif-editorial font-bold tone-brand mr-1.5">
-              ▸ 最終定論：
-            </strong>
-            {syn.honestVerdict.decisiveConclusion.replace(/^最終總斷：/, "")}
-          </div>
-
-          {syn.phaseDeepDossier && (
-            <div className="pt-4 border-t border-[var(--border-subtle)] space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="space-y-0.5">
-                  <div className="text-[11px] font-bold tracking-wider uppercase tone-brand">
-                    {data.meta.targetYear} 年度盤勢 × 喜用五行深度策論
-                  </div>
-                  <h4 className="font-serif-editorial text-base sm:text-lg font-bold text-[var(--text-main)]">
-                    {syn.phaseDeepDossier.phaseHeadline}
-                  </h4>
-                </div>
-                <span className="tag-neutral text-[11px] font-semibold">
-                  {syn.currentPhaseTag} × 喜用{syn.luckyElementsGuide.xiYong[0]}
-                </span>
-              </div>
-
-              <div className="surface-elevated rounded-xl px-4 py-3 border border-[var(--border-subtle)] text-[12.5px] leading-[1.78] text-[var(--text-secondary)]">
-                <strong className="text-[var(--text-main)] mr-1">盤勢推導依據：</strong>
-                {syn.phaseDeepDossier.derivationBasis}
-              </div>
-
-              <div className="editorial-prose text-[13.5px] leading-[1.88] space-y-2.5 text-[var(--text-main)]/93">
-                {syn.phaseDeepDossier.phaseEssay.map((para, idx) => (
-                  <p key={idx}>{para}</p>
-                ))}
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                {syn.phaseDeepDossier.stagedAnnualMilestones.map((m, i) => (
-                  <div
-                    key={m.stage}
-                    className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5"
-                  >
-                    <div className="flex items-center justify-between gap-1.5">
-                      <span className="font-serif-editorial text-xs font-bold tone-brand">
-                        {m.stage}
-                      </span>
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded surface-card text-[var(--text-muted)]">
-                        {m.timeframe}
-                      </span>
-                    </div>
-                    <div className="text-xs font-bold text-[var(--text-main)]">
-                      {i + 1}. {m.objective}
-                    </div>
-                    <p className="text-[12px] leading-[1.7] text-[var(--text-secondary)]">
-                      {m.deliverable}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[12.5px]">
-                <div className="editorial-callout callout-cinnabar space-y-1">
-                  <div className="font-bold tone-cinnabar text-xs">此盤勢最易忽略的盲點</div>
-                  <p className="leading-[1.75] text-[var(--text-main)]/90">
-                    {syn.phaseDeepDossier.blindspotAlert}
-                  </p>
-                </div>
-                <div className="editorial-callout callout-gold space-y-1">
-                  <div className="font-bold tone-gold text-xs">年度決策羅盤自檢</div>
-                  <p className="leading-[1.75] text-[var(--text-main)]/92 font-medium">
-                    「{syn.phaseDeepDossier.annualSelfCheck}」
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
-        </section>
-      )}
-
-      {/* Lunar / Unknown-Time Notices */}
-      {(data.meta.calendarConvertedFrom || data.meta.unknownTimeNotice) && (
-        <div className="surface-elevated rounded-xl p-3.5 text-xs space-y-1 border border-[var(--border-strong)]">
-          {data.meta.calendarConvertedFrom && (
-            <div>
-              <strong className="tone-gold">農曆自動換算：</strong>
-              {data.meta.calendarConvertedFrom}
-            </div>
-          )}
-          {data.meta.unknownTimeNotice && (
-            <div className="tone-ochre font-semibold flex items-start gap-1.5">
-              <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-              <span>{data.meta.unknownTimeNotice}</span>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* 1C. v11.0 Four-Act Narrative Dossier (5-Voice Deterministic Story Arc) */}
-      {syn.fourActNarrative && showNarrative && (
-        <section className="surface-card rounded-xl p-5 sm:p-6 space-y-4 border border-[var(--border-strong)]/65">
-          <div className="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="w-7 h-7 rounded-lg seal-stamp inline-flex items-center justify-center font-serif-editorial text-xs font-bold shrink-0">
-                  敘事
-                </span>
-                <h3 className="font-serif-editorial text-base sm:text-lg font-bold tracking-[0.03em]">
-                  四幕深度敘事卷宗・{syn.fourActNarrative.voiceTitle}
-                </h3>
-              </div>
-              <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                {syn.fourActNarrative.voiceTagline}
-              </p>
-            </div>
-            <span className="tag-verdict pill-indigo">
-              喜用{syn.fourActNarrative.voiceElement}聲線
-            </span>
-          </div>
-
-          {/* Everyday Zero-Jargon Narrative Letter for General Users */}
-          {syn.fourActNarrative.everydayStory && (
-            <div className="editorial-callout callout-gold space-y-2">
-              <div className="font-serif-editorial text-sm font-bold tone-gold">
-                {syn.fourActNarrative.everydayStory.headline}
-              </div>
-              <div className="space-y-2 text-[13.5px] leading-[1.88] text-[var(--text-main)]/94">
-                {syn.fourActNarrative.everydayStory.paragraphs.map((p, idx) => (
-                  <p key={idx}>{p}</p>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
-            {syn.fourActNarrative.acts.map((act) => (
-              <article
-                key={act.actNumber}
-                className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-2"
-              >
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded pill-brand">
-                      {act.actNumber}
-                    </span>
-                    <h4 className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
-                      {act.actTitle}
-                    </h4>
-                  </div>
-                  <span className="text-[10.5px] text-[var(--text-muted)]">{act.subtitle}</span>
-                </div>
-                <p className="text-[13px] leading-[1.85] text-[var(--text-main)]/92">
-                  {act.body}
-                </p>
-              </article>
-            ))}
-          </div>
-
-          <div className="antique-frame rounded-xl px-4 py-3 text-[13.5px] font-serif-editorial font-semibold text-[var(--text-main)]">
-            <span className="tone-brand mr-2">▸ 卷宗收束金句：</span>
-            「{syn.fourActNarrative.closingMotto}」
-          </div>
-        </section>
-      )}
-
-      {/* 1D. v11.0 3-Layer Temporal Depth Narrative (Natal x DaYun x Target Year) */}
-      {syn.temporalLayerNarrative && (
-        <section className="surface-card rounded-xl p-5 sm:p-6 space-y-4 border border-[var(--border-subtle)]">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)]">
-            <div className="space-y-0.5">
-              <div className="text-[11px] font-bold tracking-wider uppercase tone-gold">
-                本命 × 十年大運 × 流年・三層時間縱深
-              </div>
-              <h3 className="font-serif-editorial text-base sm:text-lg font-bold text-[var(--text-main)]">
-                {syn.temporalLayerNarrative.arcTitle}
-              </h3>
-            </div>
-            <span className="tag-verdict pill-gold">{syn.temporalLayerNarrative.arcTag}</span>
-          </div>
-
-          <p className="text-[13.5px] leading-[1.85] text-[var(--text-main)]/93">
-            {syn.temporalLayerNarrative.horizonSummary}
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {syn.temporalLayerNarrative.layers.map((ly) => (
-              <div
-                key={ly.layer}
-                className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)]">
-                    {ly.layer}
-                  </span>
-                  <span
-                    className={`text-[10.5px] px-2 py-0.5 rounded-full font-bold ${
-                      ly.statusTone === "jade"
-                        ? "pill-jade"
-                        : ly.statusTone === "cinnabar"
-                        ? "pill-cinnabar"
-                        : ly.statusTone === "indigo"
-                        ? "pill-indigo"
-                        : "pill-gold"
-                    }`}
-                  >
-                    {ly.label}
-                  </span>
-                </div>
-                <p className="text-[12.5px] leading-[1.76] text-[var(--text-secondary)]">
-                  {ly.narrative}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="editorial-callout callout-jade text-[13px] leading-[1.82] text-[var(--text-main)]/94">
-            <strong className="tone-jade font-bold mr-1.5">▸ 跨年長線操作策略：</strong>
-            {syn.temporalLayerNarrative.multiYearStrategy}
-          </div>
-        </section>
-      )}
-
-      {/* 1E. v11.0 Cross-School Conflict Graph & Arbitration Chamber */}
-      {syn.schoolConflictReport && (
-        <SchoolConflictArbitrationChamber report={syn.schoolConflictReport} />
-      )}
+        )}
+      </section>
 
       {/* 2. Overview 4-Tab Master Command Bar with Framer Motion Sliding Pill */}
       <nav
