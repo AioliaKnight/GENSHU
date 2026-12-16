@@ -1,0 +1,406 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  Bell,
+  BellRing,
+  Calendar,
+  ChevronRight,
+  Compass,
+  Sparkles,
+} from "lucide-react";
+import {
+  ZODIAC_SIGNS,
+  type DailyHoroscopeBriefing,
+  type ZodiacSignId,
+} from "@/lib/engines/dailyHoroscopeEngine";
+
+interface DailyBriefingCardProps {
+  briefing: DailyHoroscopeBriefing;
+  selectedSignId: ZodiacSignId;
+  natalSignId: ZodiacSignId | null;
+  onSelectSign: (id: ZodiacSignId) => void;
+  notificationEnabled: boolean;
+  morningTime: string;
+  onOpenNotifications: () => void;
+}
+
+const SONG_EASE = [0.22, 1, 0.36, 1] as const;
+
+export function DailyBriefingCard({
+  briefing,
+  selectedSignId,
+  natalSignId,
+  onSelectSign,
+  notificationEnabled,
+  morningTime,
+  onOpenNotifications,
+}: DailyBriefingCardProps) {
+  const prefersReduced = useReducedMotion();
+  const [activeTab, setActiveTab] = useState<"horoscope" | "almanac">("horoscope");
+
+  // Circular score gauge geometry (radius 25, circumference ~157.08)
+  const radius = 25;
+  const circumference = 2 * Math.PI * radius;
+  const dashOffset = circumference * (1 - Math.max(0, Math.min(100, briefing.overallScore)) / 100);
+
+  const relationToneClass =
+    briefing.almanac.personalZodiacRelation.tone === "jade"
+      ? "pill-jade"
+      : briefing.almanac.personalZodiacRelation.tone === "cinnabar"
+        ? "pill-cinnabar"
+        : briefing.almanac.personalZodiacRelation.tone === "gold"
+          ? "pill-gold"
+          : "pill-indigo";
+
+  const dimensionBars = [
+    { label: "事業財運", value: briefing.scores.career, color: "var(--accent-brand)" },
+    { label: "感情人際", value: briefing.scores.love, color: "var(--accent-cinnabar)" },
+    { label: "身心節奏", value: briefing.scores.wellness, color: "var(--accent-gold)" },
+  ];
+
+  return (
+    <section
+      id="daily-briefing"
+      aria-label="今日運勢與黃曆簡報"
+      className="surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4"
+    >
+      {/* Header Row: Segmented Switcher + Date / Lunar Stamp */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div
+          role="tablist"
+          aria-label="今日簡報切換"
+          className="inline-grid grid-cols-2 p-0.5 rounded-xl surface-elevated border border-[var(--border-subtle)]"
+        >
+          {[
+            { id: "horoscope" as const, label: "今日星座運勢", icon: Sparkles },
+            { id: "almanac" as const, label: "今日黃曆宜忌", icon: Calendar },
+          ].map((tab) => {
+            const active = activeTab === tab.id;
+            const Icon = tab.icon;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveTab(tab.id)}
+                className={`relative px-3 py-1.5 rounded-[10px] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+                  active ? "text-[var(--text-main)]" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="home-daily-briefing-pill"
+                    transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                    className="absolute inset-0 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-subtle)]"
+                  />
+                )}
+                <span className="relative z-10 inline-flex items-center gap-1">
+                  <Icon className="w-3.5 h-3.5 tone-brand" />
+                  <span>{tab.label}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex items-center gap-1.5 text-[11px] font-mono text-[var(--text-muted)]">
+          <span>{briefing.dateLabel}</span>
+          <span aria-hidden="true">·</span>
+          <span>{briefing.almanac.dayGanZhi}日</span>
+          {briefing.solarTerm && (
+            <span className="px-1.5 py-0.5 rounded-[4px] pill-gold font-serif-editorial text-[10px] font-bold">
+              {briefing.solarTerm}
+            </span>
+          )}
+        </div>
+      </div>
+
+      <AnimatePresence mode="wait">
+        {activeTab === "horoscope" ? (
+          <motion.div
+            key={`horoscope-${selectedSignId}`}
+            initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.22, ease: SONG_EASE }}
+            className="space-y-3.5"
+          >
+            {/* 12-Zodiac Horizontal Tactile Selector Strip */}
+            <div
+              role="radiogroup"
+              aria-label="選擇星座檢視今日運勢"
+              className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-none"
+            >
+              {ZODIAC_SIGNS.map((z) => {
+                const isSelected = z.id === selectedSignId;
+                const isNatal = z.id === natalSignId;
+                return (
+                  <button
+                    key={z.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    onClick={() => onSelectSign(z.id)}
+                    className={`shrink-0 px-2.5 py-1.5 rounded-xl border text-xs font-serif-editorial font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors ${
+                      isSelected
+                        ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)] text-[var(--accent-brand)] font-bold"
+                        : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    <span aria-hidden="true" className="text-[12px] leading-none">
+                      {z.symbol}
+                    </span>
+                    <span>{z.shortName}</span>
+                    {isNatal && (
+                      <span
+                        title="依你的出生日期對應本命太陽星座"
+                        className="w-1.5 h-1.5 rounded-full bg-[var(--accent-cinnabar)] shrink-0"
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Score Gauge + Editorial Headline & Guidance */}
+            <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5 sm:p-4 space-y-3">
+              <div className="flex items-start gap-3.5">
+                {/* Song Celadon Circular Score Gauge */}
+                <div className="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                  <svg viewBox="0 0 60 60" className="w-16 h-16 -rotate-90" aria-hidden="true">
+                    <circle
+                      cx="30"
+                      cy="30"
+                      r={radius}
+                      fill="none"
+                      stroke="var(--border-subtle)"
+                      strokeWidth="4"
+                    />
+                    <circle
+                      cx="30"
+                      cy="30"
+                      r={radius}
+                      fill="none"
+                      stroke="var(--accent-brand)"
+                      strokeWidth="4"
+                      strokeLinecap="round"
+                      strokeDasharray={circumference}
+                      strokeDashoffset={dashOffset}
+                    />
+                  </svg>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
+                    <span className="font-mono text-lg font-bold text-[var(--text-main)] tabular-nums">
+                      {briefing.overallScore}
+                    </span>
+                    <span className="text-[9px] font-serif-editorial text-[var(--text-muted)] mt-0.5">
+                      綜合分
+                    </span>
+                  </div>
+                </div>
+
+                <div className="min-w-0 flex-1 space-y-1.5">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="seal-stamp seal-stamp-hanko">
+                      {briefing.focusTag}
+                    </span>
+                    <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                      {briefing.sign.name}
+                    </span>
+                    <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                      {briefing.sign.elementLabel} · {briefing.sign.ruler}
+                    </span>
+                  </div>
+                  <div className="font-serif-editorial font-bold text-[13.5px] text-[var(--text-main)] leading-snug">
+                    {briefing.headline}
+                  </div>
+                  <p className="text-[12px] text-[var(--text-secondary)] leading-[1.72]">
+                    {briefing.summary}
+                  </p>
+                </div>
+              </div>
+
+              {/* 3-Dimension Quantitative Bars */}
+              <div className="grid grid-cols-3 gap-2.5 pt-2 border-t border-[var(--border-subtle)]/80">
+                {dimensionBars.map((dim) => (
+                  <div key={dim.label} className="space-y-1">
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="text-[var(--text-muted)]">{dim.label}</span>
+                      <span className="font-mono font-bold text-[var(--text-main)] tabular-nums">
+                        {dim.value}
+                      </span>
+                    </div>
+                    <div className="h-1.5 rounded-full bg-[var(--bg-track)] overflow-hidden">
+                      <div
+                        className="h-full rounded-full transition-all duration-300"
+                        style={{ width: `${dim.value}%`, backgroundColor: dim.color }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Practical Advice Line */}
+              <div className="text-[11.5px] text-[var(--text-secondary)] bg-[var(--bg-card)]/75 rounded-lg px-3 py-2 border border-[var(--border-subtle)] leading-relaxed">
+                <span className="font-serif-editorial font-bold tone-brand mr-1.5">今日指引：</span>
+                {briefing.advice}
+              </div>
+            </div>
+
+            {/* 4-Cell Tactile Lucky Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2">
+                <div className="text-[10px] text-[var(--text-muted)]">幸運釉色</div>
+                <div className="mt-0.5 flex items-center gap-1.5 text-xs font-serif-editorial font-bold text-[var(--text-main)]">
+                  <span
+                    aria-hidden="true"
+                    className="w-2.5 h-2.5 rounded-full shrink-0 border border-black/15"
+                    style={{ backgroundColor: briefing.luckyColor.hex }}
+                  />
+                  <span className="truncate">{briefing.luckyColor.name}</span>
+                </div>
+              </div>
+              <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2">
+                <div className="text-[10px] text-[var(--text-muted)]">幸運數字</div>
+                <div className="mt-0.5 text-xs font-mono font-bold text-[var(--text-main)] tabular-nums">
+                  {briefing.luckyNumber}
+                </div>
+              </div>
+              <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2">
+                <div className="text-[10px] text-[var(--text-muted)]">貴人星座</div>
+                <div className="mt-0.5 text-xs font-serif-editorial font-bold text-[var(--text-main)] truncate">
+                  {briefing.compatibleSign.symbol} {briefing.compatibleSign.name}
+                </div>
+              </div>
+              <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2">
+                <div className="text-[10px] text-[var(--text-muted)]">今日財神方</div>
+                <div className="mt-0.5 text-xs font-serif-editorial font-bold tone-gold truncate">
+                  {briefing.almanac.caiShenDir}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="almanac"
+            initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.22, ease: SONG_EASE }}
+            className="space-y-3.5"
+          >
+            {/* Almanac Overview Strip */}
+            <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+              <div className="space-y-0.5">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                    {briefing.lunarDateLabel} · {briefing.almanac.dayGanZhi}日
+                  </span>
+                  <span className={`text-[10.5px] font-bold px-2 py-0.5 rounded-[5px] ${relationToneClass}`}>
+                    屬{briefing.almanac.personalZodiacRelation.userZodiac} · {briefing.almanac.personalZodiacRelation.status}
+                  </span>
+                </div>
+                <div className="text-[11px] text-[var(--text-muted)]">
+                  {briefing.moonPhase} · 二十八宿【{briefing.almanac.xiu28}・{briefing.almanac.xiuLuck}】
+                </div>
+              </div>
+              <Link
+                href="/timing"
+                className="text-[11.5px] font-semibold tone-brand hover:underline inline-flex items-center gap-0.5 shrink-0"
+              >
+                <span>十二時辰吉凶</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            {/* Yi & Ji Side-by-Side */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="editorial-callout callout-jade space-y-2">
+                <div className="font-serif-editorial font-bold text-xs tone-jade">今日宜行</div>
+                <div className="flex flex-wrap gap-1.5">
+                  {briefing.yiList.map((item) => (
+                    <span
+                      key={item}
+                      className="px-2 py-0.5 rounded-[5px] surface-card border border-[var(--border-subtle)] text-[11.5px] font-medium text-[var(--text-main)]"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="editorial-callout callout-cinnabar space-y-2">
+                <div className="font-serif-editorial font-bold text-xs tone-cinnabar">今日宜避</div>
+                <div className="flex flex-wrap gap-1.5">
+                  {briefing.jiList.map((item) => (
+                    <span
+                      key={item}
+                      className="px-2 py-0.5 rounded-[5px] surface-card border border-[var(--border-subtle)] text-[11.5px] font-medium text-[var(--text-main)]"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Auspicious Directions + PengZu */}
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                { label: "財神方位", val: briefing.almanac.caiShenDir, tone: "tone-gold" },
+                { label: "喜神方位", val: briefing.almanac.xiShenDir, tone: "tone-cinnabar" },
+                { label: "福神方位", val: briefing.almanac.fuShenDir, tone: "tone-jade" },
+              ].map((dir) => (
+                <div
+                  key={dir.label}
+                  className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2 text-center"
+                >
+                  <div className="text-[10px] text-[var(--text-muted)] inline-flex items-center gap-1">
+                    <Compass className="w-3 h-3" />
+                    <span>{dir.label}</span>
+                  </div>
+                  <div className={`mt-0.5 text-xs font-serif-editorial font-bold ${dir.tone}`}>
+                    {dir.val}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="text-[11px] text-[var(--text-muted)] px-1 leading-relaxed">
+              <span className="font-serif-editorial font-semibold text-[var(--text-secondary)] mr-1.5">
+                彭祖百忌：
+              </span>
+              {briefing.almanac.pengZuGan}・{briefing.almanac.pengZuZhi}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Bottom Hairline Notification Integration Bar */}
+      <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2.5 flex-wrap">
+        <div className="flex items-center gap-2 min-w-0 text-[11.5px] text-[var(--text-secondary)]">
+          {notificationEnabled ? (
+            <BellRing className="w-3.5 h-3.5 tone-brand shrink-0" />
+          ) : (
+            <Bell className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
+          )}
+          <span className="truncate">
+            {notificationEnabled
+              ? `每日 ${morningTime} 推播 ${briefing.sign.name}運勢與黃曆晨報`
+              : `開啟每日 ${briefing.sign.name}運勢與黃曆晨報推播`}
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={onOpenNotifications}
+          className="text-[11.5px] font-semibold tone-brand hover:underline inline-flex items-center gap-1 cursor-pointer shrink-0"
+        >
+          <span>{notificationEnabled ? "管理通知" : "設定提醒"}</span>
+          <ChevronRight className="w-3.5 h-3.5" />
+        </button>
+      </div>
+    </section>
+  );
+}

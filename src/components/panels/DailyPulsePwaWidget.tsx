@@ -347,20 +347,37 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
 
       {/* PWA Daily Notification Control */}
       {!compact && (
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
+        <div className="rounded-2xl surface-elevated border border-[var(--border-strong)]/70 p-4 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div className="flex items-start gap-2.5">
-              {reminder.enabled && permStatus === "granted" ? (
-                <BellRing className="h-4 w-4 text-[var(--accent-brand)] shrink-0 mt-0.5" />
-              ) : (
-                <Bell className="h-4 w-4 text-[var(--text-muted)] shrink-0 mt-0.5" />
-              )}
+            <div className="flex items-start gap-3">
+              <span
+                className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${
+                  reminder.enabled && permStatus === "granted"
+                    ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)]/35 tone-brand"
+                    : "surface-card border-[var(--border-subtle)] text-[var(--text-muted)]"
+                }`}
+              >
+                {reminder.enabled && permStatus === "granted" ? (
+                  <BellRing className="h-4 w-4" />
+                ) : (
+                  <Bell className="h-4 w-4" />
+                )}
+              </span>
               <div className="space-y-0.5">
-                <div className="text-xs font-bold text-[var(--text-main)]">
-                  每日一題溫柔提醒（純本機通知・零雲端追蹤）
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)]">
+                    玄樞每日通知・活盤脈搏與星座晨報同步
+                  </span>
+                  <span
+                    className={`text-[10px] font-bold px-1.5 py-0.5 rounded-[5px] whitespace-nowrap ${
+                      reminder.enabled && permStatus === "granted" ? "pill-jade" : "pill-gold"
+                    }`}
+                  >
+                    {reminder.enabled && permStatus === "granted" ? "運行中" : "未開啟"}
+                  </span>
                 </div>
                 <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
-                  設定你最輕鬆的時段，每天提醒你花 15 秒完成今日輪替校準。iPhone 請先於 Safari 點分享 →「加入主畫面」，從主畫面開啟即可接收每日提醒。
+                  與 APP 首頁「每日星座運勢・黃曆晨報」共用通知設定。iPhone 請於 Safari 點分享 →「加入主畫面」開啟即可接收推播。
                 </p>
               </div>
             </div>

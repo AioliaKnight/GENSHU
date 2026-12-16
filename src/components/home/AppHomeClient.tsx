@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
@@ -9,6 +9,8 @@ import { toast } from "sonner";
 import {
   Activity,
   ArrowUpRight,
+  Bell,
+  BellRing,
   BookOpen,
   Calendar,
   ChevronRight,
@@ -39,9 +41,32 @@ import {
 import type { BirthFormState, SavedProfileItem } from "@/components/common/BirthProfileForm";
 import { AccountStatusPill } from "@/components/common/AccountStatusPill";
 import { useAuthSession } from "@/lib/useAuthSession";
+import { DailyBriefingCard } from "@/components/home/DailyBriefingCard";
+import {
+  buildDailyNotificationCopy,
+  computeDailyBriefing,
+  resolveChineseZodiacFromYear,
+  resolveSunSignFromBirth,
+  type ZodiacSignId,
+} from "@/lib/engines/dailyHoroscopeEngine";
+import {
+  getNotificationPermissionStatus,
+  loadDailyReminderSettings,
+  resolveNotificationChannels,
+  saveDailyReminderSettings,
+  sendLivingChartPwaNotification,
+  subscribeDailyReminderChanges,
+  type DailyReminderSettings,
+  type PwaNotificationSupportStatus,
+} from "@/lib/pwaDailyReminder";
 
 const AccountCloudDialog = dynamic(
   () => import("@/components/common/AccountCloudDialog").then((m) => m.AccountCloudDialog),
+  { ssr: false }
+);
+
+const PwaNotificationCenterModal = dynamic(
+  () => import("@/components/home/PwaNotificationCenterModal").then((m) => m.PwaNotificationCenterModal),
   { ssr: false }
 );
 const PwaInstallBanner = dynamic(
@@ -209,6 +234,15 @@ export function AppHomeClient() {
   const [showAllLayers, setShowAllLayers] = useState(false);
 
   const [showCloudDialog, setShowCloudDialog] = useState(false);
+  const [showNotifModal, setShowNotifModal] = useState(false);
+  const [selectedSignId, setSelectedSignId] = useState<ZodiacSignId>("leo");
+  const [hasCustomSign, setHasCustomSign] = useState(false);
+  const [notifSettings, setNotifSettings] = useState<DailyReminderSettings>({
+    enabled: false,
+    reminderTime: "21:00",
+    morningTime: "08:00",
+  });
+  const [notifPerm, setNotifPerm] = useState<PwaNotificationSupportStatus>("default");
   const { session: authSession, refresh: refreshAuthSession } = useAuthSession();
 
   const refreshLocalState = useCallback(async () => {
@@ -312,6 +346,71 @@ export function AppHomeClient() {
   };
 
   const activeName = activeForm?.name?.trim() || "";
+  const natalSignId = useMemo<ZodiacSignId | null>(() => {
+    if (!hydrated || !activeForm?.month || !activeForm?.day) return null;
+    return resolveSunSignFromBirth(activeForm.month, activeForm.day);
+  }, [hydrated, activeForm?.month, activeForm?.day]);
+
+  const userChineseZodiac = useMemo(
+    () => (hydrated && activeForm?.year ? resolveChineseZodiacFromYear(activeForm.year) : "龍"),
+    [hydrated, activeForm?.year]
+  );
+
+  useEffect(() => {
+    if (natalSignId && !hasCustomSign) {
+      setSelectedSignId(natalSignId);
+    }
+  }, [natalSignId, hasCustomSign]);
+
+  useEffect(() => {
+    setNotifSettings(loadDailyReminderSettings());
+    setNotifPerm(getNotificationPermissionStatus());
+    const unsub = subscribeDailyReminderChanges((next) => {
+      setNotifSettings(next);
+      setNotifPerm(getNotificationPermissionStatus());
+    });
+    return unsub;
+  }, []);
+
+  const dailyBriefing = useMemo(
+    () =>
+      computeDailyBriefing({
+        signId: selectedSignId,
+        userChineseZodiac,
+      }),
+    [selectedSignId, userChineseZodiac]
+  );
+
+  const isNotifActive = notifSettings.enabled && notifPerm === "granted";
+
+  // Auto-dispatch morning horoscope/almanac notification once per day after scheduled morningTime
+  useEffect(() => {
+    if (!hydrated || !isNotifActive) return;
+    const channels = resolveNotificationChannels(notifSettings);
+    if (!channels.horoscope && !channels.almanac) return;
+    if (notifSettings.lastMorningNotifiedDateKey === dailyBriefing.dateKey) return;
+
+    const now = new Date();
+    const [mh, mm] = (notifSettings.morningTime || "08:00").split(":").map(Number);
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    const targetMin = (mh || 8) * 60 + (mm || 0);
+    if (nowMin >= targetMin) {
+      const copy = buildDailyNotificationCopy(dailyBriefing, channels);
+      void sendLivingChartPwaNotification({
+        title: copy.title,
+        body: copy.body,
+        tag: copy.tag,
+        url: copy.url,
+      }).then((sent) => {
+        if (sent) {
+          saveDailyReminderSettings({
+            ...notifSettings,
+            lastMorningNotifiedDateKey: dailyBriefing.dateKey,
+          });
+        }
+      });
+    }
+  }, [hydrated, isNotifActive, notifSettings, dailyBriefing]);
   const activeBirthSummary = activeForm
     ? `${activeForm.calendarType === "lunar" ? "農" : "陽"} ${activeForm.year}.${String(activeForm.month).padStart(2, "0")}.${String(activeForm.day).padStart(2, "0")}${
         activeForm.unknownTime
@@ -348,6 +447,31 @@ export function AppHomeClient() {
             </Link>
 
             <div className="flex items-center gap-1.5 shrink-0">
+              <motion.button
+                type="button"
+                whileTap={prefersReduced ? undefined : { scale: 0.94 }}
+                onClick={() => setShowNotifModal(true)}
+                className={`relative min-h-[38px] min-w-[38px] px-2.5 py-1.5 rounded-xl surface-card border text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+                  isNotifActive
+                    ? "border-[var(--accent-brand)]/45"
+                    : "border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+                }`}
+                aria-label={isNotifActive ? "管理每日運勢與提醒通知" : "開啟每日星座運勢與黃曆通知"}
+                title={isNotifActive ? `已開啟每日通知（晨報 ${notifSettings.morningTime || "08:00"}）` : "設定每日星座運勢與黃曆推播"}
+              >
+                {isNotifActive ? (
+                  <BellRing className="w-3.5 h-3.5 tone-brand" />
+                ) : (
+                  <Bell className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
+                )}
+                {isNotifActive && (
+                  <span
+                    aria-hidden="true"
+                    className="w-1.5 h-1.5 rounded-full bg-[var(--accent-jade)] shrink-0"
+                  />
+                )}
+              </motion.button>
+
               <motion.button
                 type="button"
                 whileTap={prefersReduced ? undefined : { scale: 0.94 }}
@@ -403,6 +527,14 @@ export function AppHomeClient() {
                     {timeMeta.shichen}
                   </span>
                   {timeMeta.dateLabel && <span className="truncate">{timeMeta.dateLabel}</span>}
+                  {hydrated && (
+                    <span className="hidden sm:inline-flex items-center gap-1 text-[10.5px] font-serif-editorial text-[var(--text-secondary)] shrink-0">
+                      <span>·</span>
+                      <span>{dailyBriefing.lunarDateLabel}</span>
+                      <span>·</span>
+                      <span>{dailyBriefing.almanac.dayGanZhi}日</span>
+                    </span>
+                  )}
                 </div>
 
                 <button
@@ -471,6 +603,22 @@ export function AppHomeClient() {
               </motion.div>
             </div>
           </motion.section>
+
+          {/* 1.5. East × West Daily Briefing (12-Zodiac Horoscope + Classical Almanac) */}
+          <motion.div {...fadeUp(0.04)}>
+            <DailyBriefingCard
+              briefing={dailyBriefing}
+              selectedSignId={selectedSignId}
+              natalSignId={natalSignId}
+              onSelectSign={(id) => {
+                setSelectedSignId(id);
+                setHasCustomSign(true);
+              }}
+              notificationEnabled={isNotifActive}
+              morningTime={notifSettings.morningTime || "08:00"}
+              onOpenNotifications={() => setShowNotifModal(true)}
+            />
+          </motion.div>
 
           {/* 2. Today's 3-Column Tactile Ritual Dock (Zero Prose Bloat) */}
           <motion.section {...fadeUp(0.06)} aria-label="今日三韻" className="grid grid-cols-3 gap-2.5 sm:gap-3">
@@ -972,6 +1120,18 @@ export function AppHomeClient() {
             session={authSession}
             onRefreshSession={refreshAuthSession}
             onVaultRestored={() => void refreshLocalState()}
+          />
+        )}
+
+        {showNotifModal && (
+          <PwaNotificationCenterModal
+            open={showNotifModal}
+            onClose={() => setShowNotifModal(false)}
+            briefing={dailyBriefing}
+            onSettingsChange={(next, perm) => {
+              setNotifSettings(next);
+              setNotifPerm(perm);
+            }}
           />
         )}
       </div>

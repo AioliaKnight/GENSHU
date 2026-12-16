@@ -2,6 +2,13 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.52] - 2026-12-17
+
+### Added & Redesigned — App Home Daily Horoscope & Almanac Briefing + Song-Edition PWA Notification Center
+- **Deterministic East × West Daily Briefing Engine (`src/lib/engines/dailyHoroscopeEngine.ts`)**: Inspired by offline-first open-source astrology & almanac architectures (`astrale`, `acer-almanac`, `dualring-365`), computes 100% deterministic daily 12-Zodiac horoscopes (overall score, career/love/wellness sub-scores, Song-kiln lucky color swatch, lucky number, compatible sign, editorial guidance) paired with real `lunar-typescript` Eastern Almanac data (lunar date, moon phase, day GanZhi, 28 Mansions, Yi/Ji, Cai/Xi/Fu directions, personal zodiac relation).
+- **App Home Daily Briefing Module (`src/components/home/DailyBriefingCard.tsx`, `src/components/home/AppHomeClient.tsx`)**: Added an animated segmented daily briefing card (`今日星座運勢` | `今日黃曆宜忌`) directly beneath the Hero on `/home`, with a 12-Zodiac quick-switch strip auto-aligned to the user's natal Sun Sign, circular celadon score gauge, mineral-glaze progress bars, and an inline notification status strip.
+- **Redesigned Song-Edition PWA Notification Center (`src/components/home/PwaNotificationCenterModal.tsx`, `src/lib/pwaDailyReminder.ts`, `src/components/panels/DailyPulsePwaWidget.tsx`)**: Added a header Bell control with live jade indicator on `/home`, a live OS lock-screen notification preview card that reflects real today's horoscope & almanac copy, 3-channel topic switches (`每日星座運勢晨報`, `今日黃曆・宜忌與吉時`, `活盤脈搏 15 秒晚間覺察`), dual morning/evening schedule pickers, deep-link routing (`/home#daily-briefing`, `/timing`, `/living-chart`), and 1-tap live Service Worker test notifications.
+
 ## [v11.51] - 2026-12-17
 
 ### Fixed — Zero-Flash Google Account Session Sync & Unified Header Account Pill

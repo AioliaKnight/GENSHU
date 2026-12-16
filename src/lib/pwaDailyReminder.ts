@@ -1,11 +1,16 @@
 "use client";
 
 /**
- * PWA Local Daily Check-In Notification Helper (v8.7)
+ * PWA Local & Web Push Daily Notification Helper (v11.52)
+ *
+ * Supports multi-channel App Home briefings:
+ * - Daily Horoscope Morning Brief (每日星座運勢晨報 -> `/home#daily-briefing`)
+ * - Daily Classical Almanac & Auspicious Hours (今日黃曆與吉時 -> `/timing`)
+ * - 15-Second Living Chart Evening Pulse (活盤脈搏晚間覺察 -> `/living-chart`)
  *
  * Uses standard Web Notifications API + active Service Worker registration
- * (`registration.showNotification`) so tapping a notification opens `/living-chart`.
- * 100% local-first: zero push servers or external tracking required.
+ * (`registration.showNotification`) with optional VAPID Web Push sync.
+ * 100% local-first by default: zero external tracking required.
  */
 
 export type PwaNotificationSupportStatus =
@@ -14,13 +19,39 @@ export type PwaNotificationSupportStatus =
   | "granted"
   | "denied";
 
+export interface DailyNotificationChannels {
+  horoscope: boolean;
+  almanac: boolean;
+  livingChart: boolean;
+}
+
 export interface DailyReminderSettings {
   enabled: boolean;
-  reminderTime: string; // "HH:MM", e.g. "21:00"
+  reminderTime: string; // Evening check-in "HH:MM", e.g. "21:00"
+  morningTime?: string; // Morning horoscope/almanac brief "HH:MM", e.g. "08:00"
+  channels?: DailyNotificationChannels;
   lastNotifiedDateKey?: string;
+  lastMorningNotifiedDateKey?: string;
 }
 
 const REMINDER_STORAGE_KEY = "genshu_living_chart_pwa_reminder_v1";
+const REMINDER_CHANGED_EVENT = "genshu:pwa-reminder-changed";
+
+export const DEFAULT_NOTIFICATION_CHANNELS: DailyNotificationChannels = {
+  horoscope: true,
+  almanac: true,
+  livingChart: true,
+};
+
+export function resolveNotificationChannels(
+  settings: DailyReminderSettings
+): DailyNotificationChannels {
+  return {
+    horoscope: settings.channels?.horoscope ?? true,
+    almanac: settings.channels?.almanac ?? true,
+    livingChart: settings.channels?.livingChart ?? true,
+  };
+}
 
 export function getNotificationPermissionStatus(): PwaNotificationSupportStatus {
   if (typeof window === "undefined" || !("Notification" in window)) {
@@ -31,7 +62,12 @@ export function getNotificationPermissionStatus(): PwaNotificationSupportStatus 
 
 export function loadDailyReminderSettings(): DailyReminderSettings {
   if (typeof window === "undefined") {
-    return { enabled: false, reminderTime: "21:00" };
+    return {
+      enabled: false,
+      reminderTime: "21:00",
+      morningTime: "08:00",
+      channels: { ...DEFAULT_NOTIFICATION_CHANNELS },
+    };
   }
   try {
     const raw = window.localStorage.getItem(REMINDER_STORAGE_KEY);
@@ -43,22 +79,55 @@ export function loadDailyReminderSettings(): DailyReminderSettings {
           typeof parsed.reminderTime === "string" && /^\d{2}:\d{2}$/.test(parsed.reminderTime)
             ? parsed.reminderTime
             : "21:00",
+        morningTime:
+          typeof parsed.morningTime === "string" && /^\d{2}:\d{2}$/.test(parsed.morningTime)
+            ? parsed.morningTime
+            : "08:00",
+        channels: {
+          horoscope: parsed.channels?.horoscope ?? true,
+          almanac: parsed.channels?.almanac ?? true,
+          livingChart: parsed.channels?.livingChart ?? true,
+        },
         lastNotifiedDateKey: parsed.lastNotifiedDateKey,
+        lastMorningNotifiedDateKey: parsed.lastMorningNotifiedDateKey,
       };
     }
   } catch {
     // Ignore storage errors
   }
-  return { enabled: false, reminderTime: "21:00" };
+  return {
+    enabled: false,
+    reminderTime: "21:00",
+    morningTime: "08:00",
+    channels: { ...DEFAULT_NOTIFICATION_CHANNELS },
+  };
 }
 
 export function saveDailyReminderSettings(settings: DailyReminderSettings): void {
   if (typeof window === "undefined") return;
+  const normalized: DailyReminderSettings = {
+    ...settings,
+    morningTime: settings.morningTime || "08:00",
+    channels: resolveNotificationChannels(settings),
+  };
   try {
-    window.localStorage.setItem(REMINDER_STORAGE_KEY, JSON.stringify(settings));
+    window.localStorage.setItem(REMINDER_STORAGE_KEY, JSON.stringify(normalized));
+    window.dispatchEvent(new CustomEvent(REMINDER_CHANGED_EVENT, { detail: normalized }));
   } catch {
     // Ignore storage errors
   }
+}
+
+export function subscribeDailyReminderChanges(
+  handler: (settings: DailyReminderSettings) => void
+): () => void {
+  if (typeof window === "undefined") return () => {};
+  const listener = (ev: Event) => {
+    const custom = ev as CustomEvent<DailyReminderSettings>;
+    handler(custom.detail || loadDailyReminderSettings());
+  };
+  window.addEventListener(REMINDER_CHANGED_EVENT, listener);
+  return () => window.removeEventListener(REMINDER_CHANGED_EVENT, listener);
 }
 
 export async function requestPwaNotificationPermission(): Promise<PwaNotificationSupportStatus> {
@@ -77,16 +146,18 @@ export async function sendLivingChartPwaNotification(payload: {
   title: string;
   body: string;
   tag?: string;
+  url?: string;
 }): Promise<boolean> {
   if (typeof window === "undefined" || !("Notification" in window)) return false;
   if (Notification.permission !== "granted") return false;
 
+  const targetUrl = payload.url || "/living-chart";
   const options: NotificationOptions = {
     body: payload.body,
     icon: "/icon-192.png",
     badge: "/icon-192.png",
     tag: payload.tag ?? "genshu-daily-ema-pulse",
-    data: { url: "/living-chart" },
+    data: { url: targetUrl },
   };
 
   try {
@@ -101,7 +172,7 @@ export async function sendLivingChartPwaNotification(payload: {
     const notif = new Notification(payload.title, options);
     notif.onclick = () => {
       window.focus();
-      window.location.href = "/living-chart";
+      window.location.href = targetUrl;
     };
     return true;
   } catch {
@@ -127,6 +198,10 @@ export interface WebPushSetupStatus {
 
 export async function syncBackgroundWebPushSubscription(
   reminderTime: string,
+  extra?: {
+    morningTime?: string;
+    channels?: DailyNotificationChannels;
+  }
 ): Promise<WebPushSetupStatus> {
   if (typeof window === "undefined" || !("serviceWorker" in navigator) || !("PushManager" in window)) {
     return {
@@ -161,7 +236,13 @@ export async function syncBackgroundWebPushSubscription(
     const postRes = await fetch("/api/push/subscribe", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ subscription: sub.toJSON(), reminderTime, timezone: tz }),
+      body: JSON.stringify({
+        subscription: sub.toJSON(),
+        reminderTime,
+        morningTime: extra?.morningTime || "08:00",
+        channels: extra?.channels || DEFAULT_NOTIFICATION_CHANNELS,
+        timezone: tz,
+      }),
     });
     const postJson = (await postRes.json()) as { ok?: boolean; message?: string };
     return {
