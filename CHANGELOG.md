@@ -2,6 +2,11 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.23] - 2026-12-16
+### Docs & Brand Governance (BRAND_CIS.md Optimization — Song Five-Kiln Same-Kiln Distinct-Glaze Family & Full Metric Sync)
+- **確立「宋代名窯・同窯異色（Same-Kiln, Distinct-Glaze）」子品牌色典與 App Icon 規範（`BRAND_CIS.md` §2.5, §6.4）**：正式定調旗艦 `GENSHU · 玄樞`（汝窯天青 `#3c6e67` ＋ 淡朱 `#d88a7d`）、`GENSHU · TAROT`（官窯深花青靛 `#284664` ＋ 古茶金 `#c9a66b` ＋ 塔羅牌框與月星圓相）、`GENSHU · BAZI`（鈞窯海棠暗朱 `#8f3b35`）、`GENSHU · ZIWEI`（紫檀星靛 `#463b57`）四大產品線的統一平面宋瓷工藝與色彩分軌。
+- **補齊七階哲學、統一鎖定元件與 WCAG 2.2 AA 對比度紀律（`BRAND_CIS.md` §1.2.2, §3.1, §3.2, §7.2）**：納入「一命二運三風水，四積陰德五讀書，六名七相」三層對應表、新增 `BrandLockup` 統一元件規範與陽版點綴色小字對比度守則，並同步修正殘留 `64 座／19 專館` 舊數值為最新 `65 座原典庫／20 卷專館（21 條標準路由）`、修復重複的 `2.2` 章節編號與補齊動態 `manifest.ts`／CSP／Playwright 無障礙治理對照表。
+
 ## [v11.22] - 2026-12-16
 ### Fixed (Playwright E2E CI 54/54 Green — Next.js Loopback `x-forwarded-for` Rate-Limit Bypass)
 - **修復 CI Playwright 行動端路由觸發 429（`src/lib/apiGuard.ts`）**：Next.js 16 `next start` 會自動為本機請求注入 `x-forwarded-for: 127.0.0.1`（或 `::1`／`::ffff:127.0.0.1`），導致原 `GENSHU_E2E_LOCAL_BYPASS=1 && ip === "anonymous"` 條件在測試連刷第 31 個請求時失效；已擴充為完整本機迴路位址集合（`anonymous` / `127.0.0.1` / `::1` / `::ffff:127.0.0.1` / `localhost`），外部公網 IP 與正式環境限流維持原強度不變。
