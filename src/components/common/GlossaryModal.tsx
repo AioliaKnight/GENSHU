@@ -335,7 +335,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
       icon={<BookMarked className="w-4 h-4" />}
       maxWidthClass="sm:max-w-4xl"
       contentClassName="max-h-[90dvh]"
-      bodyClassName="flex-1 flex flex-col overflow-hidden !pb-0"
+      bodyClassName="flex-1 min-h-0 flex flex-col overflow-hidden !pb-0"
     >
       {/* Top 10 Unified Library & Vault Tabs — Full Visibility Grid on Mobile, Wrap on Desktop */}
       <div className="px-4 sm:px-5 pt-2.5 pb-2 border-b border-[var(--border-subtle)] space-y-2.5 bg-[var(--bg-card)] shrink-0">
@@ -399,6 +399,10 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
           )}
         </div>
 
+      </div>
+
+      {/* Scrollable Content Area (Popular Chips, Cross-DB Quick Hits, Sub-Filters & All Entries) */}
+      <div className="flex-1 min-h-0 p-4 sm:p-5 overflow-y-auto overscroll-contain space-y-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
         {/* 1-Tap Popular Encyclopedia Search Chips (Full Wrap, Zero Horizontal Scroll) */}
         {!query && libTab !== "vault" && (
           <div className="flex flex-wrap items-center gap-1.5">
@@ -596,10 +600,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
             ))}
           </div>
         )}
-      </div>
-
-      {/* Scrollable Content Area */}
-      <div className="p-4 sm:p-5 overflow-y-auto space-y-3 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+        {/* Active Tab Results */}
         {libTab !== "vault" && sectionError && (
           <div className="surface-elevated rounded-xl p-5 text-center space-y-2.5 border border-[var(--accent-cinnabar)]/40">
             <p className="text-xs font-semibold tone-cinnabar">{sectionError}</p>

@@ -17,12 +17,15 @@ import { SUBSCRIPTION_COMPLIANCE_SUMMARY } from "@/lib/legal";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { getPathForTab, resolveTabFromLocation } from "@/lib/seoRoutes";
 import { STORAGE_KEYS } from "@/lib/storage";
+import { useIsStandalonePwa } from "@/lib/useIsStandalonePwa";
+import type { GoogleUserProfile } from "@/lib/auth/sessionCrypto";
 import {
   ArrowRight,
   ArrowUpRight,
   Briefcase,
   Check,
   ChevronDown,
+  Cloud,
   HeartHandshake,
   Scale,
   ShieldCheck,
@@ -203,6 +206,8 @@ export function LandingPageClient() {
   const [showMobileDock, setShowMobileDock] = useState(false);
   const [activeSection, setActiveSection] = useState<"top" | "guide" | "brand-story" | "modules" | "pricing">("top");
   const [showFullCharter, setShowFullCharter] = useState(false);
+  const [authUser, setAuthUser] = useState<GoogleUserProfile | null>(null);
+  const isStandalone = useIsStandalonePwa();
 
   // Live snapshot synced from QuickBirthChartBar to Hero preview card
   const [previewSnapshot, setPreviewSnapshot] = useState<QuickBirthPreviewSnapshot>({
@@ -233,6 +238,19 @@ export function LandingPageClient() {
     } catch {
       // ignore
     }
+
+    const ctrl = new AbortController();
+    fetch("/api/auth/session", { cache: "no-store", signal: ctrl.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!ctrl.signal.aborted && data?.authenticated && data?.user) {
+          setAuthUser(data.user as GoogleUserProfile);
+        }
+      })
+      .catch(() => {
+        // silent fallback for offline / unconfigured auth
+      });
+    return () => ctrl.abort();
   }, [router]);
 
   useEffect(() => {
@@ -318,18 +336,45 @@ export function LandingPageClient() {
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
-            <Link
-              href="/home"
-              className="hidden sm:inline-flex min-h-[36px] items-center px-3 py-1.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] transition-colors"
-            >
-              APP 首頁
-            </Link>
-            <Link
-              href="/login"
-              className="min-h-[36px] inline-flex items-center px-3 py-1.5 rounded-full border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] transition-colors"
-            >
-              登入
-            </Link>
+            {isStandalone && (
+              <Link
+                href="/home"
+                className="hidden sm:inline-flex min-h-[36px] items-center px-3 py-1.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] transition-colors"
+              >
+                APP 首頁
+              </Link>
+            )}
+            {authUser ? (
+              <Link
+                href="/login?returnTo=/"
+                title={`${authUser.name} (${authUser.email}) · 管理帳號與雲端同步`}
+                aria-label={`已登入 ${authUser.name}，管理帳號與雲端同步`}
+                className="min-h-[36px] inline-flex items-center gap-1.5 pl-1.5 pr-3 py-1 rounded-full surface-card border border-[var(--accent-brand)]/45 hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] transition-colors"
+              >
+                {authUser.picture ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={authUser.picture}
+                    alt={authUser.name}
+                    referrerPolicy="no-referrer"
+                    className="w-6 h-6 rounded-full object-cover border border-[var(--border-strong)] shrink-0"
+                  />
+                ) : (
+                  <span className="w-6 h-6 rounded-full bg-[var(--accent-brand-bg)] tone-brand flex items-center justify-center shrink-0">
+                    <Cloud className="w-3.5 h-3.5" />
+                  </span>
+                )}
+                <span className="hidden sm:inline max-w-[92px] truncate">{authUser.name}</span>
+                <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[var(--accent-jade)] shrink-0" />
+              </Link>
+            ) : (
+              <Link
+                href="/login?returnTo=/overview"
+                className="min-h-[36px] inline-flex items-center px-3 py-1.5 rounded-full border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] transition-colors"
+              >
+                登入
+              </Link>
+            )}
             <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
             <Link
               href="/overview"
@@ -1343,11 +1388,16 @@ export function LandingPageClient() {
             <span>東西方命理與自我覺察書房（僅供文化與生活參考，非醫療、法律或投資建議）</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link href="/home" className="hover:text-[var(--text-main)] font-medium">
-              APP 首頁
-            </Link>
-            <Link href="/login" className="hover:text-[var(--text-main)] font-medium">
-              帳號登入
+            {isStandalone && (
+              <Link href="/home" className="hover:text-[var(--text-main)] font-medium">
+                APP 首頁
+              </Link>
+            )}
+            <Link
+              href={authUser ? "/login?returnTo=/" : "/login?returnTo=/overview"}
+              className="hover:text-[var(--text-main)] font-medium"
+            >
+              {authUser ? "帳號與雲端同步" : "帳號登入"}
             </Link>
             <Link href="/overview" className="hover:text-[var(--text-main)]">
               個人總覽

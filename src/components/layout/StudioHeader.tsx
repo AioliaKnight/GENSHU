@@ -10,6 +10,7 @@ import { ScrollProgressBar } from "@/components/layout/ScrollProgressChrome";
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { STUDIO_ROUTES } from "@/lib/seoRoutes";
+import { useIsStandalonePwa } from "@/lib/useIsStandalonePwa";
 
 export interface StudioHeaderProps {
   formName: string;
@@ -47,6 +48,8 @@ export function StudioHeader({
   authUser,
   onToggleTheme,
 }: StudioHeaderProps) {
+  const isStandalone = useIsStandalonePwa();
+
   return (
     <header className="header-gallery sticky top-0 z-30 pt-[env(safe-area-inset-top)] backdrop-blur-xl [transform:translate3d(0,0,0)] border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/90 select-none no-print">
       <div className="header-brand-hairline w-full" aria-hidden="true" />
@@ -77,14 +80,16 @@ export function StudioHeader({
         </button>
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <Link
-            href="/home"
-            title="返回 GENSHU · 玄樞 APP 首頁"
-            className="hidden sm:inline-flex min-h-[36px] items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-transparent hover:border-[var(--border-subtle)] transition-colors btn-tactile"
-          >
-            <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
-            <span>APP 首頁</span>
-          </Link>
+          {isStandalone && (
+            <Link
+              href="/home"
+              title="返回 GENSHU · 玄樞 APP 首頁"
+              className="hidden sm:inline-flex min-h-[36px] items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-transparent hover:border-[var(--border-subtle)] transition-colors btn-tactile"
+            >
+              <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
+              <span>APP 首頁</span>
+            </Link>
+          )}
 
           {/* Tablet-only Quick Birth/Tour (Mobile uses the Archival Profile Ribbon & Bottom Sheet Drawer) */}
           <div className="hidden md:inline-flex lg:hidden items-center rounded-xl surface-card overflow-hidden">

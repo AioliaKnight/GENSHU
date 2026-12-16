@@ -2,6 +2,15 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.49] - 2026-12-17
+### Fixed & Improved (Desktop Web UX: Auth State Sync, Encyclopedia Scroll Fix & PWA-Scoped Navigation)
+- **修復首頁登入狀態不同步（`LandingPageClient.tsx`）**：首頁掛載時即時查詢 `/api/auth/session`；已登入 Google 帳號後，右上角不再顯示「登入」按鈕，改顯示使用者頭像、名稱與雲端同步綠點（點擊可管理帳號與雲端備份），頁尾同步切換為「帳號與雲端同步」。
+- **徹底修復桌機版典籍百科與彈窗下方內容截斷無法捲動（`AppDialog.tsx`, `GlossaryModal.tsx`, `CommercialInfoModal.tsx`, `TermExplain.tsx`）**：
+  - 於 `AppDialog` 主體與 `GlossaryModal`／`CommercialInfoModal` 補齊 Flexbox 關鍵 `min-h-0` 約束，消除 `overflow-hidden` 鎖死捲動高度的問題。
+  - 重構 `GlossaryModal` 頂部結構：僅將分類分頁與搜尋框固定於頂部，將熱門關鍵字、跨庫即時命中卡片與次級分類篩選移入主捲動區（`flex-1 min-h-0 overflow-y-auto overscroll-contain`），大幅釋放桌機閱讀高度，確保完整捲動到底部詳情。
+  - 升級行內白話百科 `TermExplain` Popover，綁定 Radix `--radix-popover-content-available-height` 動態最大高度與內部平滑捲動，避免貼近視窗下緣時截斷第三段實戰建議。
+- **網頁版移除無意義的「APP 首頁」按鈕並優化登入導向（`useIsStandalonePwa.ts`, `LandingPageClient.tsx`, `StudioHeader.tsx`, `LoginScreenClient.tsx`）**：新增 `useIsStandalonePwa()` 偵測 Hook，僅於實際安裝的 PWA 獨立模式顯示「APP 首頁」入口；一般桌機／手機瀏覽器網頁版保持清爽導覽，且 `/login` 頁的返回首頁與登入後「進入玄樞書房」自動依網頁／PWA 情境與 `returnTo` 精準導回 `/` 或 `/overview`。
+
 ## [v11.48] - 2026-12-17
 ### Added (Minimalist 4-Step Ritual Onboarding `/onboarding` & Collectible Art Typography Cards)
 - **極簡四步啟盤儀式（`/onboarding` · `RitualOnboardingClient.tsx`）**：借鏡當代報刊極簡儀式美學並融合宋瓷平塗規範（CIS v6.2），提供單題一步步推進的全螢幕引導體驗：

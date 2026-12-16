@@ -66,12 +66,12 @@ export function TermExplain({
           sideOffset={8}
           collisionPadding={14}
           onClick={(e) => e.stopPropagation()}
-          className="z-[120] w-[min(92vw,376px)] bg-[var(--bg-card)] text-[var(--text-main)] rounded-xl border border-[var(--border-strong)] overflow-hidden focus:outline-none animate-modal-fade"
+          className="z-[120] w-[min(92vw,376px)] max-h-[min(calc(var(--radix-popover-content-available-height)-16px),78vh)] flex flex-col bg-[var(--bg-card)] text-[var(--text-main)] rounded-xl border border-[var(--border-strong)] overflow-hidden focus:outline-none animate-modal-fade"
         >
           {/* Solid Song Celadon Top Hairline */}
-          <div className="h-[2px] w-full bg-[var(--accent-brand)]" />
+          <div className="h-[2px] w-full bg-[var(--accent-brand)] shrink-0" />
 
-          <div className="px-4 py-3 border-b border-[var(--border-subtle)] flex items-center justify-between gap-2">
+          <div className="px-4 py-3 border-b border-[var(--border-subtle)] flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2 min-w-0">
               <span className="tag-slip pill-cinnabar text-[10px] font-bold shrink-0">
                 {entry.category}
@@ -89,7 +89,7 @@ export function TermExplain({
             </Popover.Close>
           </div>
 
-          <div className="p-4 space-y-2.5 text-xs leading-relaxed max-h-[65vh] overflow-y-auto">
+          <div className="p-4 space-y-2.5 text-xs leading-relaxed flex-1 min-h-0 overflow-y-auto overscroll-contain">
             <div className="editorial-callout callout-gold !p-3 space-y-0.5">
               <div className="text-[10.5px] font-bold tone-gold flex items-center gap-1">
                 <BookOpen className="w-3 h-3" />
@@ -121,7 +121,7 @@ export function TermExplain({
             </div>
           </div>
 
-          <div className="px-4 py-2 border-t border-[var(--border-subtle)]/70 surface-elevated/60 flex items-center justify-between text-[10px] text-[var(--text-muted)]">
+          <div className="px-4 py-2 border-t border-[var(--border-subtle)]/70 surface-elevated/60 flex items-center justify-between text-[10px] text-[var(--text-muted)] shrink-0">
             <span>典籍考證 × 現代白話即時對照</span>
             <span>點擊外部或 ESC 關閉</span>
           </div>

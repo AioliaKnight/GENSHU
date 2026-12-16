@@ -150,7 +150,7 @@ export function AppDialog({
             </div>
 
             {/* Body */}
-            <div className={`${bodyClassName} ${footer ? "pb-3" : "pb-[max(1.25rem,env(safe-area-inset-bottom))]"}`}>
+            <div className={`min-h-0 ${bodyClassName} ${footer ? "pb-3" : "pb-[max(1.25rem,env(safe-area-inset-bottom))]"}`}>
               {children}
             </div>
 

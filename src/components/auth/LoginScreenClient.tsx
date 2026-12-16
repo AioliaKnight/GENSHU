@@ -23,6 +23,7 @@ import {
   readStorage,
   writeStorage,
 } from "@/lib/storage";
+import { useIsStandalonePwa } from "@/lib/useIsStandalonePwa";
 import type { GoogleUserProfile } from "@/lib/auth/sessionCrypto";
 import type { CloudBackupFileMeta } from "@/lib/auth/googleDriveVault";
 
@@ -152,7 +153,9 @@ export function LoginScreenClient() {
   const router = useRouter();
   const prefersReduced = useReducedMotion();
   const [isYin, setIsYin] = useState(false);
-  const [returnTo, setReturnTo] = useState("/home");
+  const isStandalone = useIsStandalonePwa();
+  const [returnTo, setReturnTo] = useState("/overview");
+  const [hasExplicitReturnTo, setHasExplicitReturnTo] = useState(false);
   const [noticeText, setNoticeText] = useState<string | null>(null);
   const [sessionLoaded, setSessionLoaded] = useState(false);
   const [configured, setConfigured] = useState(false);
@@ -203,6 +206,7 @@ export function LoginScreenClient() {
       const nextRaw = sp.get("returnTo");
       if (nextRaw && nextRaw.startsWith("/") && !nextRaw.startsWith("//")) {
         setReturnTo(nextRaw);
+        setHasExplicitReturnTo(true);
       }
       const authStatus = sp.get("auth");
       if (authStatus) {
@@ -225,6 +229,12 @@ export function LoginScreenClient() {
 
     void loadSessionAndCloud();
   }, [loadSessionAndCloud]);
+
+  useEffect(() => {
+    if (!hasExplicitReturnTo) {
+      setReturnTo(isStandalone ? "/home" : "/overview");
+    }
+  }, [isStandalone, hasExplicitReturnTo]);
 
   const handleToggleTheme = () => {
     const next = !isYin;
@@ -321,11 +331,11 @@ export function LoginScreenClient() {
         {/* Whisper-Quiet Top Bar */}
         <header className="relative z-20 pt-[max(1rem,env(safe-area-inset-top))] px-5 sm:px-8 flex items-center justify-between">
           <Link
-            href="/home"
+            href={isStandalone ? "/home" : "/"}
             className="min-h-[38px] px-3 py-1.5 rounded-full surface-card/80 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center gap-1.5 transition-colors"
           >
             <Home className="w-3.5 h-3.5 tone-brand" />
-            <span>首頁</span>
+            <span>{isStandalone ? "APP 首頁" : "返回首頁"}</span>
           </Link>
 
           <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
@@ -414,7 +424,7 @@ export function LoginScreenClient() {
                   </div>
 
                   <Link
-                    href="/home"
+                    href={returnTo}
                     className="w-full min-h-[48px] px-5 py-3 rounded-2xl btn-imperial text-sm font-bold inline-flex items-center justify-center gap-2 btn-tactile"
                   >
                     <span>進入玄樞書房</span>

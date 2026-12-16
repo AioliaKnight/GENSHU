@@ -82,7 +82,7 @@ export function CommercialInfoModal({
       icon={<ShieldCheck className="w-4 h-4" />}
       maxWidthClass="sm:max-w-3xl"
       contentClassName="max-h-[88dvh]"
-      bodyClassName="flex-1 flex flex-col overflow-hidden !pb-0"
+      bodyClassName="flex-1 min-h-0 flex flex-col overflow-hidden !pb-0"
     >
       <div className="px-5 pt-3 pb-2.5 border-b border-[var(--border-subtle)] bg-[var(--bg-card)] shrink-0">
         <div className="inline-flex flex-wrap gap-1 p-1 rounded-2xl segmented-track text-xs">
@@ -109,7 +109,7 @@ export function CommercialInfoModal({
         </div>
       </div>
 
-      <div className="p-5 overflow-y-auto flex-1 overscroll-contain space-y-4 text-xs leading-relaxed pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+      <div className="p-5 overflow-y-auto flex-1 min-h-0 overscroll-contain space-y-4 text-xs leading-relaxed pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           {tab === "brand" && (
             <div className="space-y-4">
               {/* 1. Brand Story */}
