@@ -2,6 +2,18 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.88] - 2026-12-17
+
+### Upgraded — Business Blueprint (`v2.0`), Competitive Benchmark, SWOT × TOWS Matrix & 2026–2029 Multi-Track Roadmap
+- **Commercial & Fundraising Blueprint (`docs/BUSINESS_BLUEPRINT.md` v2.0)**:
+  - **2025–2026 Verified Market Sizing (TAM / SAM / SOM)**: Grounded in MarkNtel Advisors 2026 (USD $8.28B broad / $1.29B core astrology apps, APAC 38.1% share, Freemium 45%) and Ken Research US Online Astrology 2025 ($1.365B → $2.766B by 2031, 12.5% CAGR, $44 blended ARPU).
+  - **7-Competitor Deep Benchmark Matrix**: Side-by-side comparison across Co-Star, CHANI ($832.5K/30d revenue), The Pattern, Nebula, 問真八字, 測測 App, and ChatGPT/Claude Wrapper Bots covering positioning, pricing, tech architecture, zero-hallucination verification, privacy, and strategic gaps.
+  - **Full SWOT Analysis & TOWS Strategic Action Matrix**: Detailed Strengths, Weaknesses, Opportunities, and Threats paired with actionable SO / ST / WO / WT counter-strategies.
+  - **Monetization, Unbundle → Rebundle & 3-Scenario Financial Model**: 5-tier value ladder (Free / Pro / Master / B2B MCP API / Physical Merch & Affiliates), Bear/Base/Bull sensitivity table, unit economics (LTV/CAC, payback), stepped fundraising plan (Pre-Seed → Seed → Pre-A) with allocation and DD defenses.
+  - **Clear 2026 Q4 – 2029 Q4 4-Track Roadmap + 90-Day Sprint**: Phase-gated milestones across Product & Engine, Platform & Native Apps, Commercial & Growth, and Ecosystem & Moat, each tied to hard Gate KPIs.
+- **Investor Pitch Deck Script (`docs/PITCH_DECK_SCRIPT.md` v2.0)**: Synchronized all 12 slides and Top 10 investor Q&A defenses with `BUSINESS_BLUEPRINT.md v2.0` (`v11.88`, 67 DBs, 3-tier `/home` × `/` × `/brand` architecture, 7 named competitors, SWOT highlight, and 4-phase Roadmap).
+- **Documentation Hub Sync (`docs/README.md`, `ARCHITECTURE.md`)**: Updated index descriptions and milestone span (`v11.69–v11.88`).
+
 ## [v11.87] - 2026-12-17
 
 ### Polished — Editorial Copy & Typographic Hierarchy Across APP Home (`/home`), Product Intro (`/`), and Brand Page (`/brand`)

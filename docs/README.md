@@ -58,8 +58,8 @@
 | [`BRAND_CIS.md`](../BRAND_CIS.md) | **CIS v6.2 品牌識別與美學憲章**：MI/BI/VI/EI 規範、汝窯天青與宣紙松煙色票、宋五窯五行色、書腰聯名規範 |
 | [`docs/APP_STORE_COMPLIANCE.md`](./APP_STORE_COMPLIANCE.md) | **雙平台 App 上線合規規範書（Apple App Store × Google Play）**：`/privacy`、`/terms`、`/support` 網址總表、Apple Privacy Nutrition Labels、Google Play Data Safety 填報基準與 3.1.2 / 5.1.1(v) 檢查清單 |
 | [`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md) | **全平台帳號、金流、雙系統 App 與台灣營運落地規劃**：Supabase Auth Schema/RLS、藍新/綠界/Paddle/RevenueCat 匯流與台灣稅務主體評估 |
-| [`docs/BUSINESS_BLUEPRINT.md`](./BUSINESS_BLUEPRINT.md) | **完整商業藍圖與募資計畫書**：TAM/SAM/SOM、競品護城河、五級變現階梯、三年財測與 90 天募資衝刺計畫 |
-| [`docs/PITCH_DECK_SCRIPT.md`](./PITCH_DECK_SCRIPT.md) | **12 頁投資人募資簡報講稿與 Q&A 防線**：搭配 [`public/pitch/index.html`](../public/pitch/index.html) 使用 |
+| [`docs/BUSINESS_BLUEPRINT.md`](./BUSINESS_BLUEPRINT.md) | **完整商業藍圖與募資計畫書（v2.0）**：2025–2026 全球市場規模（TAM/SAM/SOM）、7 大具名競品深度基準比較、完整 SWOT × TOWS 戰略矩陣、五級變現與單品拆包匯流模型、三情境財務敏感度、階梯募資與 2026–2029 四軌路線圖 |
+| [`docs/PITCH_DECK_SCRIPT.md`](./PITCH_DECK_SCRIPT.md) | **12 頁投資人募資簡報講稿與 Top 10 Q&A 防線（v2.0）**：全面對齊 `BUSINESS_BLUEPRINT.md v2.0`（2026 市場數據、7 大競品矩陣、SWOT 優勢與 2026–2029 四階段路線圖），搭配 [`public/pitch/index.html`](../public/pitch/index.html) 使用 |
 | [`README.md`](../README.md) | **專案對外首頁總覽**：快速產品導覽、6 層 20 專館＋APP 首頁／登入／法務頁一覽、本機安裝與 Vercel 部署說明 |
 
 ---
