@@ -28,6 +28,8 @@ import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { BrandEmblem, BrandLockup, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import { BrandShowcaseSection } from "@/components/common/BrandShowcaseSection";
 import { StudioHeader } from "@/components/layout/StudioHeader";
+import { TargetYearSwitcher } from "@/components/common/TargetYearSwitcher";
+import { getYearGanZhi } from "@/components/common/birth-profile/birthProfileHelpers";
 import { SECTION_PLAIN_GUIDES } from "@/lib/plainGuides";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { BRAND_IDENTITY } from "@/lib/brand";
@@ -739,6 +741,29 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
     setFormExpanded(false);
   };
 
+  const handleTargetYearChange = (nextYear: number) => {
+    const clamped = Math.max(1950, Math.min(2080, Math.round(nextYear)));
+    if (clamped === form.targetYear) return;
+    const nextForm: BirthFormState = { ...form, targetYear: clamped };
+    setForm(nextForm);
+    writeStorage(STORAGE_KEYS.LAST_FORM, nextForm);
+    const gz = getYearGanZhi(clamped);
+    runAnalysis(formStateToBirthInput(nextForm), false);
+    toast.success(`已切換至 ${clamped} ${gz.ganZhi}流年`);
+  };
+
+  const showAnnualYearStrip =
+    activeTab === "overview" ||
+    activeTab === "personal" ||
+    activeTab === "bazi" ||
+    activeTab === "ziwei" ||
+    activeTab === "natal" ||
+    activeTab === "cross" ||
+    activeTab === "kline" ||
+    activeTab === "tools" ||
+    activeTab === "timing" ||
+    activeTab === "living-chart";
+
   const handleNavigate = (tab: TabKey, options?: { replaceHistory?: boolean }) => {
     startTransition(() => {
       setActiveTab(tab);
@@ -886,6 +911,14 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                     <span>收藏 ({savedProfiles.length})</span>
                   </button>
                 </div>
+
+                {/* Instant Transit Year Switcher (Always Visible on Desktop) */}
+                <TargetYearSwitcher
+                  targetYear={form.targetYear}
+                  loading={loading}
+                  onChangeYear={handleTargetYearChange}
+                  variant="sidebar"
+                />
 
                 {sidebarQuickProfiles.length >= 2 && (
                   <div className="pt-1.5 border-t border-[var(--border-subtle)]/70 space-y-1">
@@ -1132,6 +1165,16 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                 </div>
               </div>
 
+              {/* Mobile & Tablet 1-Tap Annual Transit Year Ribbon */}
+              {showAnnualYearStrip && (
+                <TargetYearSwitcher
+                  targetYear={form.targetYear}
+                  loading={loading}
+                  onChangeYear={handleTargetYearChange}
+                  variant="mobile-ribbon"
+                />
+              )}
+
               {/* Tablet (md to lg) Horizontal Tab Strip */}
               <nav className="hidden md:flex lg:hidden flex-wrap gap-2 no-print" aria-label="平板功能分頁">
                 {DESKTOP_TABS.map(({ key, label, icon: Icon }) => {
@@ -1253,6 +1296,16 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   clientNote={currentClientNote}
                   onChangeClientNote={handleChangeClientNote}
                   onUpgradeClick={() => setShowPricing(true)}
+                />
+              )}
+
+              {/* Desktop Main-Canvas Annual Transit Year Quick-Switch Strip */}
+              {showAnnualYearStrip && analysis && (
+                <TargetYearSwitcher
+                  targetYear={form.targetYear}
+                  loading={loading}
+                  onChangeYear={handleTargetYearChange}
+                  variant="inline-strip"
                 />
               )}
 

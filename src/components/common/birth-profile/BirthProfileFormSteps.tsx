@@ -8,6 +8,8 @@ import {
   Clock,
   HelpCircle,
   MapPin,
+  RotateCcw,
+  Search,
   ShieldCheck,
   User,
 } from "lucide-react";
@@ -16,6 +18,7 @@ import {
   getBirthYears,
   getMaxBirthYear,
   getShichenIndex,
+  getYearGanZhi,
   LUNAR_MONTH_NAMES,
   MIN_BIRTH_YEAR,
   parseManualBirthDate,
@@ -52,6 +55,10 @@ export function BirthProfileFormSteps({
   const [manualTimeError, setManualTimeError] = useState<string | null>(null);
   const [showDateDropdowns, setShowDateDropdowns] = useState(false);
   const [showTimeDropdowns, setShowTimeDropdowns] = useState(false);
+  const [showOptionalIdentity, setShowOptionalIdentity] = useState(
+    Boolean(state.formerName?.trim() || state.note?.trim() || (state.profileTag && state.profileTag !== "本人"))
+  );
+  const [cityQuery, setCityQuery] = useState("");
   const nativeDateRef = useRef<HTMLInputElement | null>(null);
   const nativeTimeRef = useRef<HTMLInputElement | null>(null);
 
@@ -60,6 +67,14 @@ export function BirthProfileFormSteps({
   const currentYearNow = new Date().getFullYear();
   const maxBirthYear = getMaxBirthYear();
   const years = useMemo(() => getBirthYears(maxBirthYear), [maxBirthYear]);
+  const birthYearGz = getYearGanZhi(state.year);
+  const targetYearGz = getYearGanZhi(state.targetYear);
+  const filteredCityOptions = useMemo(() => {
+    const q = cityQuery.trim().toLowerCase();
+    return CITY_PRESETS.map((c, idx) => ({ c, idx })).filter(
+      ({ c, idx }) => !q || idx === state.cityIdx || c.name.toLowerCase().includes(q)
+    );
+  }, [cityQuery, state.cityIdx]);
 
   useEffect(() => {
     setManualDateInput(currentDateStr);
@@ -128,35 +143,21 @@ export function BirthProfileFormSteps({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-          <div className="sm:col-span-4 space-y-1">
+          <div className="sm:col-span-7 space-y-1">
             <label className="text-[11px] font-semibold text-[var(--text-muted)] flex items-center justify-between">
               <span>姓名 / 常用本名</span>
-              <span className="text-[10px]">五格姓名學連動</span>
+              <span className="text-[10px]">連動五格姓名學</span>
             </label>
             <input
               type="text"
               placeholder="例如：陳宇軒、林雅婷"
               value={state.name}
               onChange={(e) => onChange({ name: e.target.value })}
-              className="w-full rounded-xl px-3.5 py-2.5 text-base sm:text-sm mingli-field"
+              className="w-full rounded-xl px-3.5 py-2.5 text-base sm:text-sm mingli-field font-medium"
             />
           </div>
 
-          <div className="sm:col-span-4 space-y-1">
-            <label className="text-[11px] font-semibold text-[var(--text-muted)] flex items-center justify-between">
-              <span>曾用名 / 英文名（選填）</span>
-              <span className="text-[10px]">稱呼氣場參考</span>
-            </label>
-            <input
-              type="text"
-              placeholder="選填（例：Leo、小軒）"
-              value={state.formerName}
-              onChange={(e) => onChange({ formerName: e.target.value })}
-              className="w-full rounded-xl px-3.5 py-2.5 text-base sm:text-sm mingli-field"
-            />
-          </div>
-
-          <div className="sm:col-span-4 space-y-1">
+          <div className="sm:col-span-5 space-y-1">
             <label className="text-[11px] font-semibold text-[var(--text-muted)] block">
               性別（決定大運順逆）
             </label>
@@ -186,37 +187,78 @@ export function BirthProfileFormSteps({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center pt-0.5">
-          <div className="sm:col-span-7 flex flex-wrap items-center gap-1.5 text-[11px]">
-            <span className="text-[var(--text-muted)] font-semibold mr-0.5">關係標籤：</span>
-            {PROFILE_CATEGORY_TAGS.map((tag) => {
-              const active = (state.profileTag || "本人") === tag;
-              return (
-                <button
-                  key={tag}
-                  type="button"
-                  onClick={() => onChange({ profileTag: tag })}
-                  className={`px-2.5 py-1 rounded-lg font-bold cursor-pointer transition-all ${
-                    active
-                      ? PROFILE_TAG_PILL[tag]
-                      : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                  }`}
-                >
-                  {tag}
-                </button>
-              );
-            })}
-          </div>
-          <div className="sm:col-span-5">
-            <input
-              type="text"
-              maxLength={40}
-              placeholder={`簡短備註（選填，例：${currentYearNow} 轉職諮詢）`}
-              value={state.note || ""}
-              onChange={(e) => onChange({ note: e.target.value })}
-              className="w-full rounded-xl px-3 py-1.5 text-xs mingli-field"
-            />
-          </div>
+        {/* Collapsible Optional Identity Metadata (Keeps Primary Form Fast & Scannable) */}
+        <div className="pt-1 border-t border-[var(--border-subtle)]/60">
+          <button
+            type="button"
+            onClick={() => setShowOptionalIdentity((v) => !v)}
+            aria-expanded={showOptionalIdentity}
+            className="w-full flex items-center justify-between gap-2 py-1 text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+          >
+            <span className="flex items-center gap-1.5 flex-wrap">
+              <span>進階選項（關係標籤、曾用名／英文名、備註）</span>
+              <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${PROFILE_TAG_PILL[state.profileTag || "本人"]}`}>
+                {state.profileTag || "本人"}
+              </span>
+              {state.formerName?.trim() && (
+                <span className="px-1.5 py-0.5 rounded surface-elevated text-[10px]">{state.formerName.trim()}</span>
+              )}
+            </span>
+            <ChevronDown className={`w-3.5 h-3.5 shrink-0 transition-transform ${showOptionalIdentity ? "rotate-180" : ""}`} />
+          </button>
+
+          {showOptionalIdentity && (
+            <div className="pt-2.5 space-y-2.5 animate-modal-fade">
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span className="text-[var(--text-muted)] font-semibold mr-0.5">關係標籤：</span>
+                {PROFILE_CATEGORY_TAGS.map((tag) => {
+                  const active = (state.profileTag || "本人") === tag;
+                  return (
+                    <button
+                      key={tag}
+                      type="button"
+                      onClick={() => onChange({ profileTag: tag })}
+                      className={`px-2.5 py-1 rounded-lg font-bold cursor-pointer transition-all ${
+                        active
+                          ? PROFILE_TAG_PILL[tag]
+                          : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      {tag}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="space-y-1">
+                  <label className="text-[10.5px] font-semibold text-[var(--text-muted)] block">
+                    曾用名 / 英文名（選填）
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="選填（例：Leo、小軒）"
+                    value={state.formerName}
+                    onChange={(e) => onChange({ formerName: e.target.value })}
+                    className="w-full rounded-xl px-3 py-2 text-xs mingli-field"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-[10.5px] font-semibold text-[var(--text-muted)] block">
+                    簡短備註（選填）
+                  </label>
+                  <input
+                    type="text"
+                    maxLength={40}
+                    placeholder={`例：${currentYearNow} 轉職諮詢`}
+                    value={state.note || ""}
+                    onChange={(e) => onChange({ note: e.target.value })}
+                    className="w-full rounded-xl px-3 py-2 text-xs mingli-field"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -305,11 +347,11 @@ export function BirthProfileFormSteps({
               className="flex-1 min-w-0 bg-transparent py-1 text-base sm:text-sm font-mono font-bold text-[var(--text-main)] focus:outline-none"
             />
 
-            {/* Live ROC / Lunar Reference Tag */}
+            {/* Live ROC / Lunar + GanZhi Zodiac Reference Tag */}
             <span className="hidden xs:inline-flex items-center px-2 py-0.5 rounded-md surface-card border border-[var(--border-subtle)] text-[10.5px] font-semibold tone-gold shrink-0">
               {state.calendarType === "lunar"
-                ? `${state.isLeapMonth ? "閏" : ""}${LUNAR_MONTH_NAMES[state.month - 1]}${safeDay}日`
-                : `民${state.year - 1911}年`}
+                ? `${state.isLeapMonth ? "閏" : ""}${LUNAR_MONTH_NAMES[state.month - 1]}${safeDay}日 · ${birthYearGz.ganZhi}${birthYearGz.zodiac}`
+                : `民${state.year - 1911}年 · ${birthYearGz.ganZhi}${birthYearGz.zodiac}`}
             </span>
 
             {/* Integrated Native Calendar Picker Icon (Solar Mode) */}
@@ -698,55 +740,99 @@ export function BirthProfileFormSteps({
             ))}
           </div>
 
-          <select
-            value={state.cityIdx}
-            onChange={(e) => onChange({ cityIdx: Number(e.target.value) })}
-            className="w-full rounded-xl px-3 py-2.5 text-sm font-medium mingli-field"
-          >
-            {CITY_PRESETS.map((c, idx) => (
-              <option key={c.name} value={idx}>
-                {c.name}
-              </option>
-            ))}
-          </select>
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <div className="sm:col-span-5 relative">
+              <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={cityQuery}
+                onChange={(e) => setCityQuery(e.target.value)}
+                placeholder="快搜全球城市（如：東京、溫哥華）"
+                aria-label="搜尋出生地城市"
+                className="w-full rounded-xl pl-8 pr-3 py-2 text-xs mingli-field"
+              />
+            </div>
+            <div className="sm:col-span-7">
+              <select
+                value={state.cityIdx}
+                onChange={(e) => onChange({ cityIdx: Number(e.target.value) })}
+                aria-label="選擇出生地城市"
+                className="w-full rounded-xl px-3 py-2 text-xs sm:text-sm font-medium mingli-field"
+              >
+                {filteredCityOptions.map(({ c, idx }) => (
+                  <option key={c.name} value={idx}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Step 04: Target Annual Luck Focus */}
-      <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold leading-none flex items-center justify-center shrink-0">
-            04
-          </span>
-          <div>
-            <h4 className="text-xs sm:text-[13px] font-bold">推算流年焦點</h4>
-            <p className="text-[10.5px] text-[var(--text-muted)]">決定流年八字、紫微流年與十脈年度重點</p>
+      <section className="studio-step-card rounded-2xl p-3.5 sm:p-4 space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="w-6 h-6 rounded-lg pill-gold font-mono text-[11px] font-bold leading-none flex items-center justify-center shrink-0">
+              04
+            </span>
+            <div>
+              <h4 className="text-xs sm:text-[13px] font-bold flex items-center gap-1.5">
+                <span>推算流年焦點</span>
+                <span className="text-[10.5px] px-2 py-0.5 rounded-full pill-cinnabar font-mono font-bold">
+                  {state.targetYear} {targetYearGz.ganZhi}{targetYearGz.zodiac}年
+                </span>
+              </h4>
+              <p className="text-[10.5px] text-[var(--text-muted)]">
+                排盤後亦可直接在主畫面流年列一鍵切換年份，無須重開表單
+              </p>
+            </div>
           </div>
+
+          {state.targetYear !== currentYearNow && (
+            <button
+              type="button"
+              onClick={() => onChange({ targetYear: currentYearNow })}
+              className="px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[11px] font-semibold tone-brand inline-flex items-center gap-1 cursor-pointer"
+            >
+              <RotateCcw className="w-3 h-3" />
+              <span>回到今年</span>
+            </button>
+          )}
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
-          <div className="flex items-center gap-1 text-[11px]">
-            {[currentYearNow - 1, currentYearNow, currentYearNow + 1].map((yr) => (
-              <button
-                key={yr}
-                type="button"
-                onClick={() => onChange({ targetYear: yr })}
-                className={`px-2.5 py-1 rounded-lg font-mono font-bold cursor-pointer ${
-                  state.targetYear === yr
-                    ? "pill-cinnabar"
-                    : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                }`}
-              >
-                {yr}
-              </button>
-            ))}
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <div className="flex items-center gap-1.5 flex-wrap text-[11px]">
+            {[
+              { yr: currentYearNow - 1, tag: "去年" },
+              { yr: currentYearNow, tag: "今年" },
+              { yr: currentYearNow + 1, tag: "明年" },
+              { yr: currentYearNow + 2, tag: "後年" },
+            ].map(({ yr, tag }) => {
+              const yrGz = getYearGanZhi(yr);
+              return (
+                <button
+                  key={yr}
+                  type="button"
+                  onClick={() => onChange({ targetYear: yr })}
+                  className={`px-2.5 py-1.5 rounded-lg font-mono font-bold cursor-pointer transition-colors ${
+                    state.targetYear === yr
+                      ? "pill-cinnabar"
+                      : "surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                  }`}
+                >
+                  {yr} <span className="font-sans text-[10px] opacity-85">{yrGz.ganZhi}·{tag}</span>
+                </button>
+              );
+            })}
           </div>
 
           <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={() => onChange({ targetYear: Math.max(1950, state.targetYear - 1) })}
-              className="w-9 h-9 rounded-xl surface-elevated hover:border-[var(--border-strong)] font-bold cursor-pointer"
+              className="w-9 h-9 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] font-bold cursor-pointer"
               aria-label="減少流年"
             >
               −
@@ -762,7 +848,7 @@ export function BirthProfileFormSteps({
             <button
               type="button"
               onClick={() => onChange({ targetYear: Math.min(2080, state.targetYear + 1) })}
-              className="w-9 h-9 rounded-xl surface-elevated hover:border-[var(--border-strong)] font-bold cursor-pointer"
+              className="w-9 h-9 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] font-bold cursor-pointer"
               aria-label="增加流年"
             >
               +

@@ -2,6 +2,11 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v12.02] - 2026-12-17
+### Added / Enhanced
+- **全局流年年份快速切換系統 (`src/components/common/TargetYearSwitcher.tsx`、`StudioAppClient.tsx`)**：解決查看不同年份流年時難以找到切換入口的痛點。於桌面版左側固定欄、主閱讀區頂部流年列（十脈總覽、個人總卷、八字、紫微、西洋星盤、跨脈驗證、流年 K 線、羅盤、活盤）以及行動／平板端身分列下方，全面提供一鍵切換「去年／今年／明年／後年」、`← / →` 逐年微調與 `1950–2080` 干支年份下拉選單，切換後即時聯動全站排盤與流年快取。
+- **既有生辰輸入 UI 優化 (`BirthProfileForm.tsx`、`BirthProfileFormSteps.tsx`、`birthProfileHelpers.ts`)**：新增 `getYearGanZhi` 即時顯示民國年、干支生肖與虛歲預覽；Step 01 聚焦「姓名＋性別」並將關係標籤、曾用名與備註收折為進階選項以縮減首屏高度；Step 03 新增全球 42 城市即時搜尋過濾框；Step 04 強化干支流年快捷鈕與「回到今年」按鈕。
+
 ## [v12.01] - 2026-12-17
 ### Fixed
 - **Clean Architecture 層級解耦 (`src/lib/data/astroPlainReadingDB.ts`)**：移除資料層對引擎層 (`@/lib/engines/astroDeepAnalysisEngine`) 的型別匯入，改以本地結構型別 `AstroDignityStatusTag` 宣告，通過 Test #66 層級邊界守門檢查。

@@ -191,3 +191,16 @@ export function parseManualBirthTime(raw: string): { hour: number; minute: numbe
     normalized: `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`,
   };
 }
+
+const HEAVENLY_STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"] as const;
+const EARTHLY_BRANCHES = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"] as const;
+const ZODIAC_ANIMALS = ["鼠", "牛", "虎", "兔", "龍", "蛇", "馬", "羊", "猴", "雞", "狗", "豬"] as const;
+
+export function getYearGanZhi(year: number): { ganZhi: string; zodiac: string } {
+  const stemIdx = ((year - 4) % 10 + 10) % 10;
+  const branchIdx = ((year - 4) % 12 + 12) % 12;
+  return {
+    ganZhi: `${HEAVENLY_STEMS[stemIdx]}${EARTHLY_BRANCHES[branchIdx]}`,
+    zodiac: ZODIAC_ANIMALS[branchIdx],
+  };
+}

@@ -23,6 +23,7 @@ import {
 import {
   daysInMonth,
   formatShortCity,
+  getYearGanZhi,
   getMaxBirthYear,
   getShichenIndex,
   HOT_CITY_NAMES,
@@ -399,6 +400,7 @@ export function BirthProfileForm({
                     <span>
                       {state.calendarType === "lunar" ? `農曆${state.isLeapMonth ? "(閏)" : ""}` : "陽曆"}{" "}
                       {currentDateStr}
+                      {state.year >= 1912 ? `（民${state.year - 1911} · ${getYearGanZhi(state.year).ganZhi}${getYearGanZhi(state.year).zodiac}）` : ""}
                     </span>
                     <span>·</span>
                     <span>
@@ -409,7 +411,9 @@ export function BirthProfileForm({
                     <span>·</span>
                     <span>{formatShortCity(state.cityIdx)}</span>
                     <span>·</span>
-                    <span className="tone-gold font-bold">{state.targetYear} 流年</span>
+                    <span className="tone-cinnabar font-bold">
+                      {state.targetYear} {getYearGanZhi(state.targetYear).ganZhi}流年（虛歲 {Math.max(1, state.targetYear - state.year + 1)}）
+                    </span>
                   </div>
                 </div>
               </div>
