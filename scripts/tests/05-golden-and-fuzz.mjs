@@ -68,6 +68,51 @@ export async function run({ assert, test }) {
       targetYear: 2026,
     });
     assert.equal(lateZi.bazi.pillars.length, 4, "Late Zi hour must compute full 4 pillars cleanly");
+    const nextDayEarly = calculateBazi({
+      name: "次日早子對照",
+      calendarType: "solar",
+      date: "1995-05-21",
+      time: "00:15",
+      gender: "female",
+      longitude: 121.5654,
+      latitude: 25.033,
+      timezoneOffset: 8,
+      targetYear: 2026,
+    });
+    assert.equal(
+      lateZi.bazi.pillars[2].ganZhi,
+      nextDayEarly.pillars[2].ganZhi,
+      "BaziQA v2.3.0 Sect 1: Late Zi (23:30) day pillar must match next day early Zi (00:15)",
+    );
+
+    // BaziQA 2018_C5 historical timezone benchmark: Taiwan 1940 (UTC+9) & SG 1975 (UTC+7:30)
+    const tw1940 = calculateBazi({
+      name: "台灣1940歷史時區",
+      calendarType: "solar",
+      date: "1940-10-13",
+      time: "14:00",
+      gender: "female",
+      city: "台北",
+      longitude: 121.5654,
+      latitude: 25.033,
+      timezoneOffset: 8,
+      targetYear: 2026,
+    });
+    assert.equal(tw1940.trueSolar.dstApplied?.offsetMin, -60, "Pre-1945 Taiwan must apply -60m UTC+9 correction");
+
+    const sg1975 = calculateBazi({
+      name: "新加坡1975歷史時區",
+      calendarType: "solar",
+      date: "1975-06-15",
+      time: "12:00",
+      gender: "male",
+      city: "新加坡",
+      longitude: 103.8198,
+      latitude: 1.3521,
+      timezoneOffset: 8,
+      targetYear: 2026,
+    });
+    assert.equal(sg1975.trueSolar.dstApplied?.offsetMin, 30, "Pre-1982 Singapore must apply +30m UTC+7:30 correction");
 
     const chinaDst = runUnifiedAnalysis({
       name: "夏令時基準",

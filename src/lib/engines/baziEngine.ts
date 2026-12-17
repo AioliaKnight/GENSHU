@@ -111,6 +111,9 @@ export function calculateBazi(input: BirthInput): BaziResult {
   const solar = Solar.fromYmdHms(year, month, day, hour, minute, 0);
   const lunar = solar.getLunar();
   const ec = lunar.getEightChar();
+  // BaziQA v2.3.0 & iztro alignment: Sect 1 rolls day pillar over at 23:00 (子初換日)
+  // preventing day-pillar / hour-stem misalignment on late-Zi (23:00-23:59) charts.
+  ec.setSect(1);
 
   const yearGan = ec.getYearGan();
   const yearZhi = ec.getYearZhi();
@@ -633,7 +636,7 @@ export function calculateBazi(input: BirthInput): BaziResult {
     direction: `${yearGanIsYang ? "陽" : "陰"}${input.gender === "male" ? "男" : "女"}${yun.isForward() ? "順排" : "逆排"}`,
     startAgeText: `出生後 ${yun.getStartYear()} 歲 ${yun.getStartMonth()} 個月 ${yun.getStartDay()} 天起運`,
     startSolarDate: yun.getStartSolar().toYmd(),
-    paipanRule: "節氣真太陽時換柱（晚子時 Sect 2 基準）",
+    paipanRule: "節氣真太陽時換柱（晚子時 Sect 1 子初換日，對齊紫微）",
   };
   const rawDaYun = yun.getDaYun();
   const daYun: DaYunItem[] = [];

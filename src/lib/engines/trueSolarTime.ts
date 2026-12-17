@@ -124,6 +124,27 @@ export function detectHistoricalDst(
   // Hong Kong / Macau bounding box (did not adopt Mainland 1986–1991 DST)
   const isHkMacauBox = longitude >= 113.4 && longitude <= 114.6 && lat >= 22.0 && lat <= 22.6;
 
+  // Taiwan pre-1945 Japanese-era standard time (UTC+9, 60 min ahead of UTC+8)
+  if (isTaiwanBox && year < 1945) {
+    return {
+      active: true,
+      offsetMin: -60,
+      region: "台灣歷史時區（UTC+9）",
+      note: `${year} 年台灣當時採用東九區標準時（UTC+9），已自動將表定時間回撥 60 分鐘再計算真太陽時。`,
+    };
+  }
+
+  // Singapore / Peninsular Malaysia pre-1982 standard time (UTC+7:30, 30 min behind UTC+8)
+  const isSgMyBox = longitude >= 99.5 && longitude <= 105.0 && lat >= 1.0 && lat <= 6.8;
+  if (isSgMyBox && year < 1982) {
+    return {
+      active: true,
+      offsetMin: 30,
+      region: "馬新歷史時區（UTC+7:30）",
+      note: `${year} 年新加坡與馬來半島採用 UTC+7:30 標準時，已自動校正 +30 分鐘再計算真太陽時。`,
+    };
+  }
+
   // Taiwan historical DST (台灣日光節約時間)
   if (isTaiwanBox) {
     const twRanges: Record<number, [number, number]> = {

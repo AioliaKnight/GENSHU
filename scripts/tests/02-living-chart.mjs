@@ -843,6 +843,17 @@ export async function run(ctx) {
     const astroW = trainedHedge.tracks.find((t) => t.id === "astro").weightPct;
     assert.ok(baziW > astroW, `Accurate track bazi (${baziW}%) must outweigh inaccurate astro (${astroW}%)`);
     assert.equal(trainedHedge.bestTrack.id, "bazi");
+    const trimmedHedge = computeOnlineHedgeWeights({
+      v1: { outcome: "hit", recordedAt: "2026-12-01T00:00:00Z", trackProbs: { bazi: 0.9, ziwei: 0.85, astro: 0.8, rhythm: 0.8 } },
+      v2: { outcome: "hit", recordedAt: "2026-12-02T00:00:00Z", trackProbs: { bazi: 0.85, ziwei: 0.8, astro: 0.75, rhythm: 0.8 } },
+      v3: { outcome: "hit", recordedAt: "2026-12-03T00:00:00Z", trackProbs: { bazi: 0.88, ziwei: 0.82, astro: 0.78, rhythm: 0.79 } },
+      v4: { outcome: "hit", recordedAt: "2026-12-04T00:00:00Z", trackProbs: { bazi: 0.86, ziwei: 0.81, astro: 0.76, rhythm: 0.82 } },
+      v5: { outcome: "miss", recordedAt: "2026-12-05T00:00:00Z", trackProbs: { bazi: 0.95, ziwei: 0.95, astro: 0.95, rhythm: 0.95 } },
+    });
+    assert.ok(
+      trimmedHedge.trimmedAccuracyPct > trimmedHedge.overallAccuracyPct,
+      `Trimmed accuracy (${trimmedHedge.trimmedAccuracyPct}%) must resist single extreme miss vs raw (${trimmedHedge.overallAccuracyPct}%)`,
+    );
 
     const analysis = runUnifiedAnalysis(sampleInput);
     const prior = extractTenSystemPriorVector(analysis);

@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.33] - 2026-12-17
+### Fixed & Improved
+- **對齊 BaziQA v2.3.0 晚子時 `Sect 1` 子初換日（`baziEngine.ts`）**：補上 `ec.setSect(1)`，修正晚子時（23:00–23:59）原本預設 `Sect 2` 所造成的日柱停在當天、時柱天干跨日之錯位，並與 `iztro` 紫微引擎完全一致。
+- **補齊東亞歷史時區校正（`trueSolarTime.ts`）**：新增 1945 年前台灣（UTC+9，`-60m`）與 1982 年前新加坡／馬來半島（UTC+7:30，`+30m`）歷史標準時校正。
+- **新增競賽級「去極端值穩定準度」（`predictiveForecastEngine.ts`）**：於 `computeOnlineHedgeWeights` 實作 `trimmedAccuracyPct`（驗證滿 5 筆自動剔除最高與最低單筆誤差），防止單次偶發失誤扭曲整體預測準度評估。
+- **擴充黃金基準測試（`05-golden-and-fuzz.mjs` / `02-living-chart.mjs`）**：新增晚子時跨引擎日柱一致性、台灣 1940／新加坡 1975 歷史時區與 `trimmedAccuracyPct` 抗極端值斷言。
+
 ## [v12.32] - 2026-12-17
 ### Added
 - **補齊活盤新一代引擎回歸測試與路徑護欄（`scripts/tests/02-living-chart.mjs` / `04-editorial-guards.mjs`）**：

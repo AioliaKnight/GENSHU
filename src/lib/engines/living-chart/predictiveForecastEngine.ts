@@ -32,6 +32,7 @@ export interface OnlineHedgeState {
   bestTrack: TrackWeightItem;
   verifiedCount: number;
   overallAccuracyPct: number;
+  trimmedAccuracyPct: number; // Contest-style trimmed accuracy (drops highest & lowest Brier loss when N >= 5)
   brierScore: number; // lower is better (0..1)
 }
 
@@ -116,6 +117,7 @@ export function computeOnlineHedgeWeights(
   };
 
   let ensembleBrierSum = 0;
+  const ensembleLosses: number[] = [];
 
   for (const item of entries) {
     const y = item.outcome === "hit" ? 1 : item.outcome === "partial" ? 0.55 : 0;
@@ -125,7 +127,9 @@ export function computeOnlineHedgeWeights(
       lossSum[id] += (p - y) * (p - y);
       avgP += p * 0.25;
     }
-    ensembleBrierSum += (avgP - y) * (avgP - y);
+    const ensLoss = (avgP - y) * (avgP - y);
+    ensembleBrierSum += ensLoss;
+    ensembleLosses.push(ensLoss);
   }
 
   const rawWeights: Record<ForecastTrackId, number> = {
@@ -162,12 +166,21 @@ export function computeOnlineHedgeWeights(
   const brierScore =
     entries.length > 0 ? Number((ensembleBrierSum / entries.length).toFixed(3)) : 0.21;
   const overallAccuracyPct = Math.round(clamp((1 - brierScore) * 100, 42, 97));
+  // Contest-style trimmed Brier accuracy (inspired by Global Fortune-Teller Contest / BaziQA)
+  let trimmedBrier = brierScore;
+  if (ensembleLosses.length >= 5) {
+    const sortedLosses = [...ensembleLosses].sort((a, b) => a - b);
+    const trimmed = sortedLosses.slice(1, -1);
+    trimmedBrier = trimmed.reduce((acc, v) => acc + v, 0) / trimmed.length;
+  }
+  const trimmedAccuracyPct = Math.round(clamp((1 - trimmedBrier) * 100, 42, 97));
 
   return {
     tracks,
     bestTrack: sorted[0],
     verifiedCount: entries.length,
     overallAccuracyPct,
+    trimmedAccuracyPct,
     brierScore,
   };
 }
