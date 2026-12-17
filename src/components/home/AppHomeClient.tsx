@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
@@ -15,20 +15,17 @@ import {
   Calendar,
   ChevronRight,
   Cloud,
-  Compass,
   Grid2x2,
   HardDrive,
-  Home,
-  LogIn,
+  Search,
   ShieldCheck,
-  Sparkles,
   Star,
-  User,
   Wand2,
+  X,
 } from "lucide-react";
 import { BrandEmblem, BrandLockup } from "@/components/common/BrandEmblem";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
-import { NAV_GROUPS } from "@/components/layout/MobileBottomNav";
+import { DESKTOP_TABS, MobileBottomNav, NAV_GROUPS, type TabKey } from "@/components/layout/MobileBottomNav";
 import { getPathForTab } from "@/lib/seoRoutes";
 import {
   STORAGE_KEYS,
@@ -234,6 +231,30 @@ export function AppHomeClient() {
   const [shelfTab, setShelfTab] = useState<"profiles" | "logs">("profiles");
   const [activeLayerCode, setActiveLayerCode] = useState<string>(NAV_GROUPS[0]?.code ?? "01");
   const [showAllLayers, setShowAllLayers] = useState(false);
+  const [studioQuery, setStudioQuery] = useState("");
+  const studioSearchRef = useRef<HTMLInputElement | null>(null);
+  const studioSectionRef = useRef<HTMLElement | null>(null);
+
+  const normalizedStudioQuery = studioQuery.trim().toLowerCase();
+  const filteredStudioItems = useMemo(() => {
+    if (!normalizedStudioQuery) return [];
+    return DESKTOP_TABS.filter((item) => {
+      const hay = `${item.label} ${item.shortLabel ?? ""} ${item.desc} ${item.key}`.toLowerCase();
+      return hay.includes(normalizedStudioQuery);
+    });
+  }, [normalizedStudioQuery]);
+
+  const handleFocusStudioSearch = useCallback(() => {
+    studioSectionRef.current?.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+    window.setTimeout(() => studioSearchRef.current?.focus(), prefersReduced ? 30 : 280);
+  }, [prefersReduced]);
+
+  const handleNavigateStudioTab = useCallback(
+    (tab: TabKey) => {
+      router.push(getPathForTab(tab));
+    },
+    [router]
+  );
 
   const [showCloudDialog, setShowCloudDialog] = useState(false);
   const [showNotifModal, setShowNotifModal] = useState(false);
@@ -461,15 +482,50 @@ export function AppHomeClient() {
   return (
     <div className={isYin ? "theme-ink min-h-[100dvh]" : "min-h-[100dvh]"}>
       <div className="min-h-[100dvh] flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] relative overflow-x-clip pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-10">
-        {/* Minimal Sticky App Bar */}
+        {/* Unified Sticky App & Studio Navigation Bar */}
         <header className="sticky top-0 z-30 pt-[env(safe-area-inset-top)] border-b border-[var(--border-subtle)]/80 bg-[var(--bg-page)]/92 backdrop-blur-xl">
           <div className="header-brand-hairline w-full" aria-hidden="true" />
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
-            <Link href="/home" className="flex items-center min-w-0">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
+            <Link href="/home" className="flex items-center min-w-0 shrink-0">
               <BrandLockup size="sm" variant="seal" interactive />
             </Link>
 
+            {/* Desktop Unified Studio Quick Links (Bridges APP Home & Standard Web Version) */}
+            <nav
+              aria-label="桌面精選專館導覽"
+              className="hidden lg:flex items-center gap-1 min-w-0"
+            >
+              {[
+                { href: "/overview", label: "總論" },
+                { href: "/bazi", label: "八字" },
+                { href: "/ziwei", label: "紫微" },
+                { href: "/natal", label: "星盤" },
+                { href: "/tarot", label: "塔羅" },
+                { href: "/compat", label: "合盤" },
+                { href: "/", label: "品牌介紹" },
+              ].map((navItem) => (
+                <Link
+                  key={navItem.href}
+                  href={navItem.href}
+                  className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] transition-colors whitespace-nowrap"
+                >
+                  {navItem.label}
+                </Link>
+              ))}
+            </nav>
+
             <div className="flex items-center gap-1.5 shrink-0">
+              <motion.button
+                type="button"
+                whileTap={prefersReduced ? undefined : { scale: 0.94 }}
+                onClick={handleFocusStudioSearch}
+                className="min-h-[38px] min-w-[38px] px-2.5 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                aria-label="快速搜尋 20 座專館"
+                title="快速搜尋 20 座專館"
+              >
+                <Search className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
+                <span className="hidden sm:inline">專館快搜</span>
+              </motion.button>
               <motion.button
                 type="button"
                 whileTap={prefersReduced ? undefined : { scale: 0.94 }}
@@ -531,7 +587,7 @@ export function AppHomeClient() {
 
         <main
           id="main-content"
-          className="relative z-10 flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-7 space-y-5 sm:space-y-6"
+          className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-7 space-y-5 sm:space-y-6"
         >
           <PwaInstallBanner />
 
@@ -665,6 +721,9 @@ export function AppHomeClient() {
             />
           </motion.div>
 
+          {/* 2-4. Responsive Desktop 2-Column Utility Pairing (Single Column on Mobile) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+            <div className="lg:col-span-7 space-y-5 sm:space-y-6">
           {/* 2. Today's 3-Column Tactile Ritual Dock (Zero Prose Bloat) */}
           <motion.section {...fadeUp(0.06)} aria-label="今日三韻" className="grid grid-cols-3 gap-2.5 sm:gap-3">
             {[
@@ -762,10 +821,11 @@ export function AppHomeClient() {
             </div>
           </motion.section>
 
+            </div>
           {/* 4. Unified Personal Shelf (Animated Segmented Switcher: 收藏命造 | 近期日誌) */}
           <motion.section
             {...fadeUp(0.16)}
-            className="surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5"
+            className="lg:col-span-5 surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5"
           >
             <div className="flex items-center justify-between gap-2">
               <div
@@ -968,8 +1028,10 @@ export function AppHomeClient() {
             </AnimatePresence>
           </motion.section>
 
-          {/* 5. Interactive 6-Layer Studio Index (Clean Grid Switcher — Zero Scroll Wall) */}
-          <motion.section {...fadeUp(0.21)} className="space-y-3">
+          </div>
+
+          {/* 5. Interactive 6-Layer Studio Index + Instant 20-Studio Filter (Zero Scroll Wall) */}
+          <motion.section ref={studioSectionRef} {...fadeUp(0.21)} className="space-y-3 scroll-mt-20">
             <div className="flex items-center justify-between px-0.5">
               <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
                 全部專館
@@ -984,7 +1046,72 @@ export function AppHomeClient() {
               </button>
             </div>
 
-            {!showAllLayers ? (
+            {/* Inline 20-Studio Quick Search Bar */}
+            <div className="relative">
+              <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                ref={studioSearchRef}
+                type="search"
+                value={studioQuery}
+                onChange={(e) => setStudioQuery(e.target.value)}
+                placeholder="快搜 20 座專館（例：八字、紫微、水逆、塔羅、合盤、命名…）"
+                aria-label="快搜 20 座專館"
+                className="w-full min-h-[40px] pl-9 pr-9 py-2 rounded-xl surface-card border border-[var(--border-subtle)] focus:border-[var(--accent-brand)] focus:outline-none text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)] transition-colors"
+              />
+              {studioQuery && (
+                <button
+                  type="button"
+                  onClick={() => setStudioQuery("")}
+                  aria-label="清除搜尋字詞"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            {normalizedStudioQuery ? (
+              filteredStudioItems.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  {filteredStudioItems.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.key}
+                        href={getPathForTab(item.key)}
+                        className="surface-card rounded-xl px-3.5 py-3 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex items-start justify-between gap-2.5 group"
+                      >
+                        <div className="flex items-start gap-2.5 min-w-0">
+                          <span className="w-8 h-8 rounded-lg surface-elevated border border-[var(--border-subtle)] flex items-center justify-center shrink-0 mt-0.5">
+                            <Icon className="w-4 h-4 tone-brand" />
+                          </span>
+                          <div className="min-w-0">
+                            <div className="text-xs font-bold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate transition-colors">
+                              {item.label}
+                            </div>
+                            <div className="text-[11px] text-[var(--text-muted)] line-clamp-1 mt-0.5">
+                              {item.desc}
+                            </div>
+                          </div>
+                        </div>
+                        <ChevronRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-brand)] shrink-0 mt-1" />
+                      </Link>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="rounded-xl reading-well border border-[var(--border-subtle)] px-4 py-3 text-xs text-[var(--text-muted)] flex items-center justify-between gap-2">
+                  <span>找不到符合「{studioQuery}」的專館，試試八字、紫微、塔羅或合盤。</span>
+                  <button
+                    type="button"
+                    onClick={() => setStudioQuery("")}
+                    className="font-bold tone-brand hover:underline shrink-0 cursor-pointer"
+                  >
+                    重設
+                  </button>
+                </div>
+              )
+            ) : !showAllLayers ? (
               <div className="space-y-3">
                 {/* 6-Layer Wrapped Grid (Zero Horizontal Scroll) */}
                 <div
@@ -1123,49 +1250,14 @@ export function AppHomeClient() {
           </footer>
         </main>
 
-        {/* Native-Style Mobile Bottom Tab Bar */}
-        <nav
-          aria-label="APP 底部快速導覽"
-          className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border-subtle)] bg-[var(--bg-page)]/95 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]"
-        >
-          <div className="grid grid-cols-5 h-14 max-w-md mx-auto">
-            {[
-              { href: "/home", label: "首頁", icon: Home, active: true },
-              { href: "/overview", label: "總論", icon: Sparkles, active: false },
-              { href: "/bazi", label: "八字", icon: Compass, active: false },
-              { href: "/tarot", label: "塔羅", icon: Wand2, active: false },
-              {
-                href: "/login?returnTo=/home",
-                label: authSession.loaded && !authSession.authenticated ? "登入" : "帳號",
-                icon: User,
-                active: false,
-              },
-            ].map((slot) => {
-              const Icon = slot.icon;
-              return (
-                <Link
-                  key={slot.href}
-                  href={slot.href}
-                  aria-current={slot.active ? "page" : undefined}
-                  className={`relative flex flex-col items-center justify-center gap-0.5 text-[10.5px] font-semibold transition-colors active:scale-95 ${
-                    slot.active
-                      ? "tone-brand"
-                      : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                  }`}
-                >
-                  {slot.active && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-0 inset-x-5 h-[2px] rounded-full bg-[var(--accent-brand)]"
-                    />
-                  )}
-                  <Icon className="w-4 h-4" />
-                  <span>{slot.label}</span>
-                </Link>
-              );
-            })}
-          </div>
-        </nav>
+        {/* Unified Song-Edition Mobile Bottom Dock (Identical across APP Home & all 20 Studio Pages) */}
+        <MobileBottomNav
+          activeTab="home"
+          onChange={handleNavigateStudioTab}
+          onOpenCommandPalette={handleFocusStudioSearch}
+          onToggleTheme={handleToggleTheme}
+          isYin={isYin}
+        />
 
         {showCloudDialog && (
           <AccountCloudDialog

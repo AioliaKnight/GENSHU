@@ -268,7 +268,7 @@ export function findNavGroupByTab(tab: TabKey): NavGroupConfig {
   return NAV_GROUPS.find((g) => g.items.some((i) => i.key === tab)) || NAV_GROUPS[0];
 }
 
-type MobileDrawerId = "manual" | "verify" | "east" | "west" | "all";
+type MobileDrawerId = "manual" | "east" | "west" | "all";
 
 interface DrawerSection {
   code: string;
@@ -290,33 +290,17 @@ interface MobileDockSlot {
 const MOBILE_PRIMARY_TABS: MobileDockSlot[] = [
   {
     id: "manual",
-    shortLabel: "總論",
-    title: "原廠總覽・十脈定調",
-    subtitle: "先讀天賦出廠手冊與六大領域專論",
-    matchKeys: ["overview", "personal"],
+    shortLabel: "總覽",
+    title: "原廠總覽・論證行運",
+    subtitle: "天賦出廠手冊、十脈論證、45 年大運、擇吉與合盤",
+    matchKeys: ["overview", "cross", "personal", "kline", "timing", "compat"],
     icon: ScrollText,
     sections: [
       {
         code: "01",
         title: "天賦總覽・十脈映照",
-        subtitle: "核心規格書 × 人生行動清單",
-        keys: ["overview", "cross", "personal"],
-      },
-    ],
-  },
-  {
-    id: "verify",
-    shortLabel: "論證",
-    title: "東西論證・行運擇吉",
-    subtitle: "十脈交叉驗證、45 年大運、擇吉與雙人合盤",
-    matchKeys: ["cross", "kline", "timing", "compat"],
-    icon: Scale,
-    sections: [
-      {
-        code: "01",
-        title: "十脈交叉驗證",
-        subtitle: "6×10 共通與矛盾精校",
-        keys: ["cross", "personal"],
+        subtitle: "核心規格書 × 東西論證 × 活盤追蹤",
+        keys: ["overview", "cross", "personal", "living-chart"],
       },
       {
         code: "05",
@@ -384,7 +368,7 @@ export function MobileBottomNav({
   onToggleTheme,
   isYin = false,
 }: {
-  activeTab: TabKey;
+  activeTab: TabKey | "home";
   onChange: (tab: TabKey) => void;
   onOpenCommandPalette?: () => void;
   onOpenTour?: () => void;
@@ -398,10 +382,13 @@ export function MobileBottomNav({
   const dragControls = useDragControls();
   const sheetY = useMotionValue(0);
   const backdropOpacity = useTransform(sheetY, [0, 320], [1, 0]);
-  const activeDockId: MobileDrawerId =
+  const isHomeRoute = activeTab === "home";
+  const activeDockId: MobileDrawerId | "home" =
     openDrawer ??
-    MOBILE_PRIMARY_TABS.find((t) => t.matchKeys.includes(activeTab))?.id ??
-    (DRAWER_MATCH_KEYS.includes(activeTab) ? "all" : "all");
+    (isHomeRoute
+      ? "home"
+      : MOBILE_PRIMARY_TABS.find((t) => t.matchKeys.includes(activeTab))?.id ??
+        (DRAWER_MATCH_KEYS.includes(activeTab) ? "all" : "all"));
   const isMoreActive = activeDockId === "all";
 
   useEffect(() => {
@@ -591,16 +578,25 @@ export function MobileBottomNav({
 
             {/* Scrollable Body */}
             <div className="overflow-y-auto px-4 py-3 space-y-3.5 overscroll-contain">
-              {/* Thumb-Zone Home & Global Search Row */}
+              {/* Thumb-Zone Home / Standard Web & Global Search Row */}
               <div className="flex items-center gap-2">
                 <Link
-                  href={homeHref}
+                  href={isHomeRoute ? "/" : homeHref}
                   onClick={() => setOpenDrawer(null)}
                   className="min-h-[42px] px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-main)] shrink-0 touch-manipulation btn-tactile"
                 >
                   <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
-                  <span>{isAppContext ? "APP 首頁" : "首頁"}</span>
+                  <span>{isHomeRoute ? "品牌介紹頁" : isAppContext ? "APP 首頁" : "首頁"}</span>
                 </Link>
+                {!isHomeRoute && (
+                  <Link
+                    href="/"
+                    onClick={() => setOpenDrawer(null)}
+                    className="min-h-[42px] px-2.5 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] inline-flex items-center text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] shrink-0 touch-manipulation btn-tactile"
+                  >
+                    介紹頁
+                  </Link>
+                )}
                 {onOpenCommandPalette && (
                   <button
                     type="button"
@@ -722,6 +718,42 @@ export function MobileBottomNav({
         className="md:hidden fixed bottom-0 inset-x-0 z-40 mobile-dock-glass backdrop-blur-xl [transform:translate3d(0,0,0)] pb-[max(0.45rem,env(safe-area-inset-bottom))] no-print select-none"
       >
         <div className="grid grid-cols-5 gap-1 px-2 pt-1.5 pb-1">
+          {/* 1st Slot: Unified APP Home (/home) across both APP & Standard Studio */}
+          <Link
+            href="/home"
+            onClick={() => {
+              hapticTap();
+              setOpenDrawer(null);
+            }}
+            aria-current={activeDockId === "home" ? "page" : undefined}
+            className={`relative flex flex-col items-center justify-center min-h-[52px] py-1 rounded-xl gap-1 transition-colors cursor-pointer touch-manipulation [-webkit-tap-highlight-color:transparent] active:scale-95 ${
+              activeDockId === "home" ? "tone-brand font-bold" : "text-[var(--text-muted)]"
+            }`}
+          >
+            {activeDockId === "home" && (
+              <>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0.5 rounded-xl bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/25"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0.5 w-6 h-[2.5px] rounded-full bg-[var(--accent-brand)]"
+                />
+              </>
+            )}
+            <span className="relative z-10 flex items-center justify-center">
+              <Home
+                className={`w-[19px] h-[19px] transition-transform ${
+                  activeDockId === "home" ? "scale-105" : ""
+                }`}
+              />
+            </span>
+            <span className="relative z-10 font-serif-editorial text-[11px] leading-none tracking-[0.06em]">
+              首頁
+            </span>
+          </Link>
+
           {MOBILE_PRIMARY_TABS.map(({ id, shortLabel, icon: Icon }) => {
             const isThisDrawerOpen = openDrawer === id;
             const active = activeDockId === id;

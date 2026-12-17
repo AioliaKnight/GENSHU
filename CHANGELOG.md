@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.71] - 2026-12-17
+
+### Enhanced
+- **Unified APP Home & Standard Web Navigation (`MobileBottomNav.tsx`, `AppHomeClient.tsx`, `StudioHeader.tsx`)**:
+  - Unified the mobile 5-slot bottom dock across BOTH `/home` and all 20 studio pages (`首頁 | 總覽 | 東方 | 西方 | 全卷工坊`), merging `總論` + `論證` into `總覽` (strictly preserving all 19 disjoint `matchKeys`) so users get one-tap return to `/home` from any studio and full 20-studio bottom-sheet access directly from `/home`, plus seamless switching to the standard web landing page (`/`).
+  - Upgraded `AppHomeClient.tsx` desktop browsing from a narrow `max-w-3xl` column to a balanced `max-w-5xl` responsive layout with a sticky desktop quick-nav bar (`總論 · 八字 · 紫微 · 星盤 · 塔羅 · 合盤 · 品牌介紹`), a 2-column desktop utility pairing (`今日三韻 + 四大專館` beside `我的書房紀錄`), and an instant inline 20-studio search filter wired to both header and mobile drawer triggers.
+  - Added a visible `首頁` label beside the Home icon in `StudioHeader.tsx` on mobile viewports for instant clarity.
+
 ## [v11.70] - 2026-12-17
 
 ### Fixed
