@@ -2,6 +2,20 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.66] - 2026-12-17
+
+### Fixed & Optimized — Zero-Flicker Tarot Drawing Flow, Container-Only Rail Scrolling & Immersive Ritual Choreography
+- **Eliminated Card Hover Jitter & Touch Scroll-Snap Fighting (`TarotDeckPicker.tsx`)**:
+  - Separated stationary outer card hitboxes from GPU-accelerated inner lifted card faces (`translate3d` + `will-change-transform`) on the 78-card dual-arc view, eliminating pointer-edge enter/leave flicker loops.
+  - Switched shared `TAROT_CARD_BACK_IMG` sprites to `loading="eager" decoding="async" draggable={false}` to prevent lazy-decode flashing during horizontal scrolling.
+  - Replaced aggressive `snap-x` / `snap-center` on overlapping 78-card Silk Ribbon with smooth `overscroll-x-contain touch-pan-x` momentum scrolling, left/right velvet fade edges, desktop drag-to-scroll, and active section pill tracking (`前段 / 中段 / 後段`).
+  - Fixed target spread slot double-height flicker by keeping each `aspect-[2/3]` slot stationary and animating drawn cards cleanly as an absolute overlay (`inset-0`) with automatic horizontal centering.
+- **Eliminated Vertical Viewport Jumps & Race Timers (`TarotPanel.tsx`, `TarotSpreadTable.tsx`)**:
+  - Replaced `el.scrollIntoView()` on card selection, sequential reveal, and clarifier drawing with container-only `scrollRailElementToCenter` so horizontal rail centering never hijacks vertical page scrolling.
+  - Anchored the ritual altar with `ritualAnchorRef` (`scroll-mt-20`) and unified `min-h-[430px] sm:min-h-[470px]` stage height across Shuffling → 3-Pile Cut → Picking, plus tracked timer cleanup (`clearRitualTimers`) to prevent overlapping transitions on rapid re-shuffles.
+- **Upgraded Immersive Ritual Feel (`TarotDeckPicker.tsx`)**:
+  - Extended riffle shuffle to a 1.55s 7-card multi-wave orbital animation with celestial orbit ring, `GenshuMascotScene` (`tarot-shuffle` & `tarot-drawn`), golden draw progress bar, and subtle mobile haptic cues.
+
 ## [v11.65] - 2026-12-17
 
 ### Fixed & Optimized — Zodiac Switch Crash Fix, Tarot Page UI Refactor & APP Home Declutter

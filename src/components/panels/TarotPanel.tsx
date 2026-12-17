@@ -106,9 +106,46 @@ export function TarotPanel({
   const [question, setQuestion] = useState(SAMPLE_TAROT_QUESTIONS[0]);
   const [customSeed, setCustomSeed] = useState("");
   const [showSeedInput, setShowSeedInput] = useState(false);
+  const ritualAnchorRef = useRef<HTMLDivElement | null>(null);
   const tableRailRef = useRef<HTMLDivElement | null>(null);
   const cardElRefs = useRef<(HTMLDivElement | null)[]>([]);
   const clarifierElRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const stageTimerRef = useRef<number | null>(null);
+  const revealTimersRef = useRef<number[]>([]);
+
+  const clearRitualTimers = () => {
+    if (stageTimerRef.current !== null) {
+      window.clearTimeout(stageTimerRef.current);
+      stageTimerRef.current = null;
+    }
+    if (revealTimersRef.current.length > 0) {
+      revealTimersRef.current.forEach((id) => window.clearTimeout(id));
+      revealTimersRef.current = [];
+    }
+  };
+
+  const scrollToRitualAnchor = () => {
+    window.requestAnimationFrame(() => {
+      const anchor = ritualAnchorRef.current;
+      if (!anchor) return;
+      const rect = anchor.getBoundingClientRect();
+      // Only scroll gently if the altar header is out of comfortable view
+      if (rect.top < 40 || rect.top > window.innerHeight * 0.45) {
+        anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  };
+
+  const scrollRailElementToCenter = (el: HTMLDivElement | null) => {
+    const rail = tableRailRef.current;
+    if (!rail || !el) return;
+    if (rail.scrollWidth <= rail.clientWidth) return;
+    const targetLeft = el.offsetLeft - (rail.clientWidth - el.offsetWidth) / 2;
+    rail.scrollTo({
+      left: Math.max(0, Math.min(rail.scrollWidth - rail.clientWidth, targetLeft)),
+      behavior: "smooth",
+    });
+  };
 
   const scrollTableRail = (dir: -1 | 1) => {
     tableRailRef.current?.scrollBy({ left: dir * 240, behavior: "smooth" });
@@ -120,20 +157,12 @@ export function TarotPanel({
     }
     setSelectedClarifierIdx(null);
     setSelectedCardIdx(idx);
-    cardElRefs.current[idx]?.scrollIntoView({
-      behavior: "smooth",
-      inline: "center",
-      block: "nearest",
-    });
+    scrollRailElementToCenter(cardElRefs.current[idx]);
   };
 
   const focusAndScrollClarifier = (cIdx: number) => {
     setSelectedClarifierIdx(cIdx);
-    clarifierElRefs.current[cIdx]?.scrollIntoView({
-      behavior: "smooth",
-      inline: "center",
-      block: "nearest",
-    });
+    scrollRailElementToCenter(clarifierElRefs.current[cIdx]);
   };
 
   const [shuffledDeck, setShuffledDeck] = useState<ShuffledDeckSlot[]>([]);
@@ -153,7 +182,10 @@ export function TarotPanel({
   const [manualSlots, setManualSlots] = useState<{ cardId: string; isReversed: boolean }[]>([]);
   const [submittingManual, setSubmittingManual] = useState(false);
   const tarotAbortRef = useRef<AbortController | null>(null);
-  useEffect(() => () => tarotAbortRef.current?.abort(), []);
+  useEffect(() => () => {
+    tarotAbortRef.current?.abort();
+    clearRitualTimers();
+  }, []);
   const [showDeckAtlasModal, setShowDeckAtlasModal] = useState(false);
   const [journalNote, setJournalNote] = useState("");
   const [mounted, setMounted] = useState(false);
@@ -259,6 +291,7 @@ export function TarotPanel({
     setJournalNote(data.userNote || "");
     setReadingTab("summary");
     setStage("reading");
+    scrollToRitualAnchor();
     setHistory((prev) => {
       const next = [data, ...prev.filter((h) => h.castTime !== data.castTime)].slice(0, 24);
       writeStorage(STORAGE_KEYS.TAROT_HISTORY, next);
@@ -311,14 +344,17 @@ export function TarotPanel({
   };
 
   const startShuffleRitual = () => {
+    clearRitualTimers();
     const freshDeck = buildShuffledFullDeck(deckMode, allowReversed);
     setShuffledDeck(freshDeck);
     setPickedFanSlots([]);
     setCommittingPick(false);
     setStage("shuffling");
-    window.setTimeout(() => {
+    scrollToRitualAnchor();
+    stageTimerRef.current = window.setTimeout(() => {
+      stageTimerRef.current = null;
       setStage("cutting");
-    }, 980);
+    }, 1550);
   };
 
   const handleCutDeck = (pileIndex: 0 | 1 | 2) => {
@@ -385,11 +421,15 @@ export function TarotPanel({
   };
 
   const revealAllSequentially = (count: number) => {
+    revealTimersRef.current.forEach((id) => window.clearTimeout(id));
+    revealTimersRef.current = [];
     for (let i = 0; i < count; i++) {
-      setTimeout(() => {
+      const id = window.setTimeout(() => {
         setFlippedIndices((prev) => (prev.includes(i) ? prev : [...prev, i]));
+        scrollRailElementToCenter(cardElRefs.current[i]);
         if (i === count - 1) setSelectedCardIdx(count - 1);
-      }, i * 180);
+      }, i * 210);
+      revealTimersRef.current.push(id);
     }
   };
 
@@ -438,12 +478,8 @@ export function TarotPanel({
     setClarifierTargetIdx(targetIdx);
     toast.success(`已從剩餘牌堆補出「${enriched.name}（${enriched.isReversed ? "逆位" : "正位"}）」`);
 
-    setTimeout(() => {
-      clarifierElRefs.current[nextIdx]?.scrollIntoView({
-        behavior: "smooth",
-        inline: "center",
-        block: "nearest",
-      });
+    window.setTimeout(() => {
+      scrollRailElementToCenter(clarifierElRefs.current[nextIdx]);
     }, 80);
   };
 
@@ -612,7 +648,10 @@ export function TarotPanel({
       )}
 
       {/* 2. Sacred 4-Step Ritual Progress Bar */}
-      <div className="surface-card rounded-2xl px-4 sm:px-5 py-3 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2.5">
+      <div
+        ref={ritualAnchorRef}
+        className="scroll-mt-20 surface-card rounded-2xl px-4 sm:px-5 py-3 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2.5"
+      >
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-3 text-[11px]">
           {(
             [

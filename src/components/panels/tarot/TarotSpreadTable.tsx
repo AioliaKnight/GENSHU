@@ -84,7 +84,7 @@ export function TarotSpreadTable({
   return (
     <>
       {/* Sacred Tarot Table */}
-      <section className="antique-frame tarot-altar-glow rounded-xl p-4 sm:p-5 space-y-4">
+      <section className="antique-frame tarot-altar-glow rounded-2xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="min-w-0">
             <h4 className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2 flex-wrap">
@@ -207,7 +207,7 @@ export function TarotSpreadTable({
         <div className="space-y-2.5">
           <div
             ref={tableRailRef}
-            className={`flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-3.5 sm:gap-4 pt-1 pb-3 px-1 no-scrollbar ${
+            className={`flex flex-nowrap overflow-x-auto overscroll-x-contain touch-pan-x gap-3.5 sm:gap-4 pt-1 pb-3 px-1 no-scrollbar ${
               totalRailItems <= 2
                 ? "justify-center"
                 : totalRailItems <= 3
@@ -229,7 +229,7 @@ export function TarotSpreadTable({
                   ref={(el) => {
                     cardElRefs.current[idx] = el;
                   }}
-                  className={`${cardWidthClass} shrink-0 snap-center space-y-2 text-center animate-tarot-deal stagger-${Math.min(6, idx + 1)}`}
+                  className={`${cardWidthClass} shrink-0 space-y-2 text-center animate-tarot-deal stagger-${Math.min(6, idx + 1)}`}
                 >
                   <div className="space-y-0.5">
                     <div className="text-[11px] sm:text-xs font-bold tone-gold tracking-wider truncate">
@@ -258,6 +258,9 @@ export function TarotSpreadTable({
                         <img
                           src={TAROT_CARD_BACK_IMG}
                           alt="塔羅牌背"
+                          loading="eager"
+                          decoding="async"
+                          draggable={false}
                           className="w-full h-full object-cover"
                         />
                         <div className="absolute inset-x-0 bottom-2.5 flex justify-center px-1">
@@ -272,6 +275,9 @@ export function TarotSpreadTable({
                         <img
                           src={artSrc}
                           alt={c.name}
+                          loading="eager"
+                          decoding="async"
+                          draggable={false}
                           className={`w-full h-full object-cover transition-transform duration-500 ${
                             c.isReversed ? "rotate-180" : ""
                           }`}
