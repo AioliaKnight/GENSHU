@@ -307,6 +307,12 @@ export const MASCOT_JOKES_AND_ABSURD: Record<MascotId, readonly string[]> = {
     "嚶嗚～如果有人跟你說「明天再說」，你就回他：「本狐算過，明天黃曆寫宜立刻對自己好一點！」",
     "呼嚕嚕……本狐最近發明了新卦象叫「飽餐卦」：只要先吃頓熱呼呼的，九成煩惱自動解卦！",
     "咻咻！有一次我想學人類早睡早起，結果躺平五分鐘就開始思考：「茶金星環晚上到底要不要關機？」",
+    "嗷嗚！昨天去算自己為什麼老想睡覺，卦象顯示：『床的引力大於宇宙第一速度』，科學無法解釋！",
+    "咻咻～聽說人類只要說『我只滑五分鐘手機』，時間就會自動進入愛因斯坦相對論折疊區。",
+    "嚶嗚～本狐剛研發出一套『五行理財法』：看到想買的東西先深呼吸三秒——然後就發現特價快結束了，不行冷靜！",
+    "呼嚕嚕……為什麼狐狸從來不迷路？因為我走到哪裡都裝作『這裡本來就是我的目的地』！",
+    "嗷嗚！有人問我八字缺什麼最需要補？本狐一律回答：『缺一場不被鬧鐘打斷的十小時好覺』！",
+    "咻咻～書房今天流年大吉，唯一需要注意的凶星叫做『週一早上九點前的開會通知』！",
   ],
   shuhe: [
     "嘎咕～你知道仙鶴為什麼老是單腳站著嗎？因為如果兩隻腳都抬起來，我就會直接跌個狗吃屎啊！啾啾！",
@@ -349,6 +355,12 @@ export const MASCOT_JOKES_AND_ABSURD: Record<MascotId, readonly string[]> = {
     "噗嚕噗嚕！本鶴剛查完星象，確認今天最適合做的一件大事就是：「準時放過完美主義的自己」！",
     "嘎咕～昨天不小心把松子糖球藏在羅盤後面，結果整天指南針都指向點心櫃，害我迷路了十分鐘！",
     "啾啾！如果生活是一場長途飛行，本鶴就是你旁邊那隻一直喊「加油快到了前面有飲料店」的領航員！",
+    "啾啾！昨天想學人類寫待辦清單，第一條寫『寫待辦清單』，寫完立刻打勾覺得自己超有效率！嘎咕！",
+    "噗嚕噗嚕～有人問我怎麼練成單腳站著不會倒？秘訣就是把另一隻腳藏進羽毛裡假裝自己在浮空！",
+    "嘎咕！剛剛飛去問太陽今天幾點下班，太陽說它準時六點下山，叫你也別太晚還在看螢幕！啾啾！",
+    "咕嚕咕嚕……本鶴發現一個驚天秘密：只要把『拖延』改名叫『等待吉時』，心裡瞬間就踏實了呢！",
+    "唳～剛才不小心對著青瓷茶杯照鏡子，還以為書房裡來了另一隻更帥的小鶴，差點跟自己打招呼！",
+    "啾啾！科學證明，每當你覺得事情做不完的時候，喝一口溫水並不會讓事情變少，但會讓你比較不想翻桌！",
   ],
   yaoni: [
     "汪嗚！你知道瑞獸狻猊平常最喜歡做什麼嗎？坐在香爐上聞香味、翻肚皮，還有幫你把討厭的待辦事項咬成紙屑！",
@@ -391,6 +403,12 @@ export const MASCOT_JOKES_AND_ABSURD: Record<MascotId, readonly string[]> = {
     "嗚哇！剛剛嘗試用鼻子頂起青瓷聚寶珠，結果頂太高滾進茶杯裡，直接變成「珍珠青瓷烏龍」！",
     "汪嗚～如果有人說你今天效率不夠高，你就把小猊抱出去說：「沒辦法，瑞獸規定現在是充電時間！」",
     "呼嚕嚕……小猊雖然不會看複雜星盤，但我只要聞一聞空氣就知道：今天你的好運正在排隊進場喔！",
+    "嗷嗚！剛剛小猊認真減肥了三分鐘，覺得消耗了太多熱量，所以決定獎勵自己兩顆青瓷小麻糬！",
+    "哼唧～聽說人類只要一喊『好累喔』，沙發就會自動釋放強大磁場把人吸進去，小猊的肚皮也有同樣功能喔！",
+    "汪嗚！今天去幫玄小狐看門，結果有一隻蝴蝶飛過去太漂亮，小猊就跟著追了半條走廊才想起來自己在值班！",
+    "呼嚕嚕……如果煩惱可以稱重的話，小猊幫你算過了：每一公斤煩惱都可以用一碗熱湯麵完美抵銷！",
+    "嗚哇！小猊剛剛試著裝作很威嚴的石獅子坐了十秒鐘，結果肚子咕嚕叫了一聲直接破功，汪嗚！",
+    "嗷嗚～有人說瑞獸要會噴火才帥，小猊不會噴火，但很會對著你噴出滿滿的幸福呼嚕嚕泡泡！",
   ],
 };
 
@@ -830,34 +848,170 @@ export const TRIO_SKIT_DIALOGUES: readonly TrioSkitDialogue[] = [
 ];
 
 /**
- * Lv.3 Unlock — 18 Signature Trick Performance Lines (6 per mascot).
+ * Petting Combo Reactions (24 lines: 3 mascots × [x3 streak, x5 super-blush]).
  */
-export const MASCOT_SIGNATURE_TRICKS: Record<MascotId, readonly string[]> = {
+export const MASCOT_COMBO_REACTIONS: Record<
+  MascotId,
+  { x3: readonly string[]; x5: readonly string[] }
+> = {
+  xuanhu: {
+    x3: [
+      "嚶嗚！連摸三下犯規啦，本狐的青瓷耳朵都要紅到耳尖了！",
+      "呼嚕嚕……三連順毛太犯規了啦，高冷軍師人設正在急速崩塌中……",
+      "咻咻！你今天手速這麼溫柔，是不是偷偷練過專業撸狐術？",
+      "嗷嗚～三連擊命中尾巴開關！好吧，今天破例讓你多靠一下下。",
+    ],
+    x5: [
+      "嚶嗚嗚！！五連心動暴擊——本狐徹底繳械投降，整條大尾巴都借你抱啦！",
+      "呼嚕嚕嚕……五連摸頭直接把星環都摸成愛心形狀了，你給我負起責任喔！",
+      "嗷嗚！！嘴硬失敗！好啦我承認，被你一直摸的感覺比吃十塊桂花茶酥還幸福！",
+      "咻咻～五連心動達成！本狐宣布今天你擁有「玄樞書房最高優先寵愛權」！",
+    ],
+  },
+  shuhe: {
+    x3: [
+      "嘎咕咕！連摸三下翅膀會癢啦，差點原地起飛撞到書架！啾啾！",
+      "噗嚕噗嚕～三連撫羽太舒服了，頭頂丹頂紅冠都在發燙啦！",
+      "啾啾！你摸得這麼有節奏，本鶴都快忘記要報下一個時辰了啦！",
+      "咕嚕咕嚕……三連摸摸能量滿格，今天飛起來一定比平常快兩倍！",
+    ],
+    x5: [
+      "唳～五連暴擊開心到原地轉三圈！本鶴現在宣佈你是全天下最會疼幼鶴的主人！",
+      "嘎咕！！五連心動直接融化成一顆幸福小湯圓——欸不對，是蓬鬆仙鶴啦！啾啾！",
+      "噗嚕噗嚕！羽毛全部幸福地炸開了！這份滿分好運我現在立刻雙翼快遞回給你！",
+      "啾啾啾！五連摸摸讓我的茶金小羅盤指針都指向「你今天一定超級順心」！",
+    ],
+  },
+  yaoni: {
+    x3: [
+      "汪嗚嗚！三連揉肚皮直接啟動電風扇模式，捲雲尾巴停不下來啦！",
+      "呼嚕嚕……再多揉兩下小猊就要原地融化成青瓷小麻糬了啦，哼唧！",
+      "嗷嗚！三連擊正中下巴開關！小猊覺得自己現在可以一個人擋住一百個煩惱！",
+      "嗚哇～被連摸三下好幸福喔，小猊決定把最軟的雲紋圍領借你靠著！",
+    ],
+    x5: [
+      "汪嗚嗚嗚！！五連心動大暴走——小猊原地起跳撲進你懷裡，今天壞運通通退散！",
+      "呼嚕嚕嚕！五連摸摸把聚寶珠都點亮成太陽啦！主人你永遠是小猊的第一名！",
+      "嗷嗚！！幸福值爆表！小猊宣布從現在起進入「黏人小保鑣 24 小時貼貼模式」！",
+      "哼唧唧～五連擊太犯規了，小猊已經開心到四腳朝天打滾三圈停不下來啦！",
+    ],
+  },
+};
+
+export interface MysteryBoxOutcome {
+  id: string;
+  rarity: "大吉彩蛋" | "趣味驚喜" | "暖心小確幸";
+  bonusXp: 1 | 2 | 3;
+  title: string;
+  line: string;
+}
+
+export interface MascotMysteryBoxSpec {
+  boxName: string;
+  vesselName: string;
+  emblemSrc: string;
+  vesselLabels: readonly [string, string, string];
+  subtitle: string;
+}
+
+export const MASCOT_MYSTERY_BOX_SPEC: Record<MascotId, MascotMysteryBoxSpec> = {
+  xuanhu: {
+    boxName: "青瓷茶盞盲盒",
+    vesselName: "青瓷茶盞",
+    emblemSrc: "/mascot/emblems/mystery-teacup-celadon.svg",
+    vesselLabels: ["天青盞", "月白盞", "茶金盞"],
+    subtitle: "三盞溫茶裡藏著玄小狐的靈感彩蛋，點選一盞揭開今日驚喜",
+  },
+  shuhe: {
+    boxName: "茶金星箋盲盒",
+    vesselName: "茶金星箋",
+    emblemSrc: "/mascot/emblems/mystery-star-bookmark.svg",
+    vesselLabels: ["晨露箋", "星軌箋", "雲翼箋"],
+    subtitle: "三枚星曆書籤記錄今日風向，點選一枚讓樞小鶴為你拆封",
+  },
+  yaoni: {
+    boxName: "窯變聚寶珠盲盒",
+    vesselName: "窯變彩珠",
+    emblemSrc: "/mascot/emblems/mystery-kiln-bead.svg",
+    vesselLabels: ["青瓷珠", "硃砂珠", "暖金珠"],
+    subtitle: "三顆剛出窯的彩珠咕嚕嚕轉動中，點選一顆敲開小猊的寶藏",
+  },
+};
+
+/**
+ * 27 Interactive 3-Choice Mystery Box Outcomes (9 per mascot).
+ */
+export const MASCOT_MYSTERY_BOX_OUTCOMES: Record<MascotId, readonly MysteryBoxOutcome[]> = {
   xuanhu: [
-    "咻咻～看好了！青瓷折扇一轉、單眼一眨，今日所有水逆雜訊通通退散，嚶嗚！",
-    "嗷嗚！本狐壓箱底的「星環轉扇術」只在你面前施展喔——啪！清風與靈感同時到位！",
-    "呼嚕嚕……折扇劃過半圓，幫你把糾結的選項刪掉一半，剩下的那條路會越走越亮！",
-    "嚶嗚！看這招單爪轉扇不掉拍！聽說看完本狐轉扇的人，今天挑咖啡都不會踩雷！",
-    "咻咻～金線竹骨伴星環，本狐正式幫你把今日氣場調成「從容優雅、誰也吵不倒」！",
-    "嗷嗚！轉完三圈收扇落定——怎麼樣，這波帥氣又可愛的軍師氣勢值不值得加一塊茶酥？",
+    { id: "xh-1", rarity: "大吉彩蛋", bonusXp: 3, title: "茶底浮現星環紋", line: "嚶嗚！茶湯裡居然浮出雙星環——今天直覺準到嚇人，第一個冒出的好點子值得立刻動手！" },
+    { id: "xh-2", rarity: "大吉彩蛋", bonusXp: 3, title: "隱藏版桂花金露", line: "嗷嗚！你居然抽中本狐私藏的桂花金露茶，今日溝通談判自帶「溫和卻讓人無法拒絕」光環！" },
+    { id: "xh-3", rarity: "大吉彩蛋", bonusXp: 3, title: "單尾鴻運御茶", line: "咻咻～這盞茶冒出三縷筆直茶煙，代表卡了幾天的瑣事今天會突然出現漂亮轉機！" },
+    { id: "xh-4", rarity: "趣味驚喜", bonusXp: 2, title: "玄小狐的偷閒許可證", line: "呼嚕嚕……盞底寫著「今日合法發呆十五分鐘」，誰敢唸你，直接把本狐的名字報出來！" },
+    { id: "xh-5", rarity: "趣味驚喜", bonusXp: 2, title: "反水逆冷靜茶包", line: "嚶嗚～喝下這口虛擬冷靜茶，今天遇到急躁的人你只會微笑覺得對方很可愛，完全不被影響！" },
+    { id: "xh-6", rarity: "趣味驚喜", bonusXp: 2, title: "狐狸毒舌護身符", line: "嗷嗚！本狐幫你把今天容易踩的小坑先用紅筆圈掉了，出門與回訊息都會順手很多喔。" },
+    { id: "xh-7", rarity: "暖心小確幸", bonusXp: 1, title: "微溫烏龍一口暖", line: "呼嚕嚕……茶不燙口剛剛好，提醒你今天別太急，慢半拍反而看得最清楚。" },
+    { id: "xh-8", rarity: "暖心小確幸", bonusXp: 1, title: "案頭清風一縷", line: "咻咻～打開這盞沒有大道理，只有本狐送你的一句：你其實已經做得比想像中好太多了。" },
+    { id: "xh-9", rarity: "暖心小確幸", bonusXp: 1, title: "晚間好眠茶香", line: "嚶嗚～今晚適合提早關掉雜訊，讓腦袋像這盞靜止的茶面一樣安穩下來。" },
   ],
   shuhe: [
-    "嘎咕！請欣賞本鶴絕活「金雞單腳搖鈴舞」——叮鈴鈴！煩惱退散、好運速速集合！",
-    "啾啾～單腳站得比青瓷花瓶還穩，再搖三下茶金銅鈴，幫你把拖延症通通搖醒！",
-    "噗嚕噗嚕！左翼展開迎清風、右翼搖鈴報喜訊，今天的順心快遞已經準時發車啦！",
-    "唳～看好了！這一響喚醒專注力、第二響趕走小鬱悶、第三響召喚午後小確幸，嘎咕！",
-    "咕嚕咕嚕……搖完鈴剛好落地不晃動！這招可是本鶴在屋頂練了三百天的得意絕活喔！",
-    "啾啾！銅鈴餘韻繞書房，本鶴正式替你加持「準時收工、事半功倍」專屬光環！",
+    { id: "sh-1", rarity: "大吉彩蛋", bonusXp: 3, title: "金冠順風頭等箋", line: "唳～中頭獎啦！今日風向完全順著你的翅膀吹，拖延已久的關鍵任務今天做會特別順手！" },
+    { id: "sh-2", rarity: "大吉彩蛋", bonusXp: 3, title: "吉時快遞滿分章", line: "嘎咕！本鶴直接在你的時程表上蓋下特大硃砂印：今天遇見的貴人或好消息正在路上！" },
+    { id: "sh-3", rarity: "大吉彩蛋", bonusXp: 3, title: "星盤雙星並耀箋", line: "啾啾！這枚星箋閃閃發亮——代表今天靈感與執行力難得同步在線，快把好想法記下來！" },
+    { id: "sh-4", rarity: "趣味驚喜", bonusXp: 2, title: "準時下班護航令", line: "噗嚕噗嚕～本鶴派出一隊隱形小仙鶴替你盯緊時鐘，今天效率拉滿、準時收工！" },
+    { id: "sh-5", rarity: "趣味驚喜", bonusXp: 2, title: "松子糖球補給券", line: "嘎咕！抽中空中糧倉小補給，記得下午幫自己點一杯喜歡的好喝飲料犒賞一下！" },
+    { id: "sh-6", rarity: "趣味驚喜", bonusXp: 2, title: "單腳平衡穩心箋", line: "啾啾～哪怕行程突然改動也別慌，你比自己以為的更能從容應變喔！" },
+    { id: "sh-7", rarity: "暖心小確幸", bonusXp: 1, title: "抬頭看雲三秒鐘", line: "咕嚕咕嚕……今天最划算的投資，就是起身倒杯水、看一眼窗外的光影。" },
+    { id: "sh-8", rarity: "暖心小確幸", bonusXp: 1, title: "小步前進最長遠", line: "啾啾！不用一次飛越整片山谷，今天往前飛一小格就值得本鶴幫你鼓掌！" },
+    { id: "sh-9", rarity: "暖心小確幸", bonusXp: 1, title: "書房準時守候箋", line: "嘎咕～不管今天過得快或慢，回到書房永遠有一隻圓滾滾小鶴準時等你。" },
   ],
   yaoni: [
-    "汪嗚！接招吧——「硃砂翻肚聚寶滾」！四腳朝天頂起青瓷聚寶珠，壞運通通彈飛！",
-    "嗷嗚～看小猊用肉球穩穩轉動聚寶玉珠！轉一圈招好人緣、轉兩圈招好心情、轉三圈招財運！",
-    "嗚哇！肚皮朝上開懷大笑是最強的結界，只要看著小猊打滾三秒，緊繃就會立刻化開！",
-    "哼唧～這顆青瓷聚寶珠吸飽了書房暖氣，小猊現在一爪推過去，幫你把好運滾進口袋裡！",
-    "呼嚕嚕……滾完一圈剛剛好停在主人腳邊！今天的守護結界已升級成「滿分療癒版」，汪嗚！",
-    "汪嗚！聚寶玉珠亮晶晶，小猊宣布從現在起，你遇到的每個小轉彎背後都藏著善意與驚喜！",
+    { id: "yn-1", rarity: "大吉彩蛋", bonusXp: 3, title: "窯變金紋聚寶珠", line: "汪嗚！！敲出最稀有的窯變金紋珠啦！今天好心情跟好財氣一起咕嚕嚕滾進你口袋裡！" },
+    { id: "yn-2", rarity: "大吉彩蛋", bonusXp: 3, title: "硃砂百邪不侵珠", line: "嗷嗚！這顆彩珠自帶滿級守護結界，今天所有莫名其妙的壞情緒都會自動彈飛三公尺！" },
+    { id: "yn-3", rarity: "大吉彩蛋", bonusXp: 3, title: "雙倍麻糬好運珠", line: "嗚哇！珠子裡蹦出兩顆閃亮青瓷小麻糬，代表今天吃到的東西會特別美味、人緣也特別旺！" },
+    { id: "yn-4", rarity: "趣味驚喜", bonusXp: 2, title: "小猊翻肚減壓券", line: "哼唧～憑這顆珠子可以隨時命令小猊原地翻肚皮三秒，保證把你的緊繃瞬間清零！" },
+    { id: "yn-5", rarity: "趣味驚喜", bonusXp: 2, title: "暖呼呼午睡彩珠", line: "呼嚕嚕……這顆珠子溫溫熱熱的，暗示你今天中午很適合閉眼小憩十分鐘充飽電！" },
+    { id: "yn-6", rarity: "趣味驚喜", bonusXp: 2, title: "肉球推開水逆珠", line: "汪嗚！小猊剛才一爪把你今天的煩惱球拍到院子外頭了，剩下的都是輕鬆小事！" },
+    { id: "yn-7", rarity: "暖心小確幸", bonusXp: 1, title: "溫柔接住你彩珠", line: "哼唧～如果今天有一點點累，記得對自己溫柔一點，你已經非常努力了喔。" },
+    { id: "yn-8", rarity: "暖心小確幸", bonusXp: 1, title: "青瓷微光小燈珠", line: "呼嚕嚕……這顆珠子會安靜亮一整晚，陪你把心裡的毛線球慢慢理順。" },
+    { id: "yn-9", rarity: "暖心小確幸", bonusXp: 1, title: "門神小猊貼貼珠", line: "汪嗚！敲開沒有複雜任務，只是想提醒你：不管什麼時候，小猊都無條件挺你！" },
   ],
 };
+
+/**
+ * Mascot-Specific Level-Up Celebration Quotes (Lv.2 - Lv.5 × 3 mascots).
+ */
+export const MASCOT_LEVEL_UP_QUOTES: Record<MascotId, Record<number, string>> = {
+  xuanhu: {
+    2: "嚶嗚！玄小狐晉升「Lv.2 毒舌茶友」！三靈小劇場跟我的反差小地雷檔案正式為你敞開！",
+    3: "嗷嗚！玄小狐晉升「Lv.3 卦象軍師」！青瓷茶盞盲盒升級為每日 2 次，摸頭點心笑話配額全面 +1！",
+    4: "咻咻～玄小狐晉升「Lv.4 緋紅秘策」！宋窯旋轉星軌光環點亮，隨時來領本狐親批御守錦囊！",
+    5: "呼嚕嚕……玄小狐達成「Lv.5 九尾靈契」（還是驕傲的單尾精品）！千年私房話與全配額滿級已為你解鎖！",
+  },
+  shuhe: {
+    2: "嘎咕！樞小鶴晉升「Lv.2 記帳書童」！快來點開三靈小劇場，看看我是怎麼吐槽那隻臭屁狐狸的！",
+    3: "啾啾！樞小鶴晉升「Lv.3 星曆校官」！茶金星箋盲盒升級為每日 2 次，每日互動配額同步擴容！",
+    4: "唳～樞小鶴晉升「Lv.4 丹頂御史」！旋轉星軌光環已展開，本鶴的專屬御守錦囊隨時為你護航！",
+    5: "噗嚕噗嚕……樞小鶴達成「Lv.5 千年白鶴」！滿級尊榮印與千年私房話已解鎖，謝謝你一路準時相伴！",
+  },
+  yaoni: {
+    2: "汪嗚！窯小猊晉升「Lv.2 嗑糖球伴」！三靈小劇場和我的書房小秘密檔案全部解鎖給你看啦！",
+    3: "嗷嗚！窯小猊晉升「Lv.3 暖窯招財」！窯變聚寶珠盲盒升級每日 2 次，每天可以多揉小猊好幾下囉！",
+    4: "嗚哇！窯小猊晉升「Lv.4 青瓷瑞獸」！頭像周圍亮起旋轉星軌光環，小猊親批御守錦囊正式開張！",
+    5: "呼嚕嚕……窯小猊達成「Lv.5 鎮宅金猊」！千年私房話與全滿級配額啟動，小猊永遠當你的暖心保鑣！",
+  },
+};
+
+/**
+ * Xuan-Hu Passive Bonus: sharp humorous bonus reading appended on Fortune Slip draws.
+ */
+export const XUANHU_SLIP_BONUS_NOTES: readonly string[] = [
+  "【玄小狐直斷彩蛋】這支籤的言外之意：別幫別人的焦慮買單，先把自己的咖啡喝完。",
+  "【玄小狐直斷彩蛋】本狐補一刀：你心裡早就選好答案了，只是來找我幫你蓋同意章對吧？准了！",
+  "【玄小狐直斷彩蛋】古籍沒寫但本狐幫你補上：今天最適合「少解釋兩句、多留白十分鐘」。",
+  "【玄小狐直斷彩蛋】順風時別急著加碼承諾，留兩成體力給今晚的自己才叫真高手。",
+  "【玄小狐直斷彩蛋】遇到讓你猶豫超過三分鐘的雞毛蒜皮，直接選比較省心的那個就對了！",
+  "【玄小狐直斷彩蛋】星環剛閃了一下：這件事比你預想的溫和很多，放心去推進吧。",
+];
 
 /**
  * Lv.4 Unlock — 18 Mascot-Signed Blessing Talismans (靈獸親批御守錦囊, 6 per mascot).
@@ -932,19 +1086,19 @@ export const COMPANION_BOND_TIERS: readonly CompanionBondTier[] = [
     title: "初識書友",
     badgeTitle: "青瓷初契",
     minXp: 0,
-    nextXp: 20,
-    unlockSummary: "基礎書房陪伴、專屬點心姿勢與日常互動",
+    nextXp: 15,
+    unlockSummary: "基礎書房陪伴、撫摸連擊 Combo 與每日 1 次靈感盲盒",
     perks: [
-      "三靈獸自由切換、9 態姿勢預載與專屬點心投餵動作",
-      "基礎每日互動配額（上限 48 XP／日）與 120 則無厘頭冷笑話",
+      "解鎖「摸摸頭連擊 Combo」（x3／x5 觸發專屬害羞新動作圖與隱藏語錄）",
+      "解鎖「三選一靈感盲盒」（每日 1 次翻開宋窯器物抽彩蛋＋額外默契 XP）",
     ],
   },
   {
     level: 2,
     title: "案頭知己",
     badgeTitle: "知己茶緣",
-    minXp: 20,
-    nextXp: 60,
+    minXp: 15,
+    nextXp: 45,
     unlockSummary: "解鎖「三靈小劇場」與深層互相吐槽檔案",
     perks: [
       "解鎖「三靈小劇場」（18 齣三靈獸群聊搞笑短劇）",
@@ -954,12 +1108,12 @@ export const COMPANION_BOND_TIERS: readonly CompanionBondTier[] = [
   {
     level: 3,
     title: "靈犀伴讀",
-    badgeTitle: "靈犀才藝",
-    minXp: 60,
-    nextXp: 140,
-    unlockSummary: "解鎖專屬才藝新圖檔＋動畫與每日配額擴容",
+    badgeTitle: "靈犀盲盒",
+    minXp: 45,
+    nextXp: 100,
+    unlockSummary: "盲盒升級每日 2 次、被動加乘強化與每日配額擴容",
     perks: [
-      "解鎖「專屬才藝秀」全新 3 款動態圖檔（轉扇／搖鈴舞／翻肚聚寶）",
+      "「三選一靈感盲盒」升級為每日可開 2 次，雙倍驚喜彩蛋",
       "每日配額升級：摸摸頭 +1、餵點心 +1、聽笑話 +1（上限 54 XP／日）",
     ],
   },
@@ -967,8 +1121,8 @@ export const COMPANION_BOND_TIERS: readonly CompanionBondTier[] = [
     level: 4,
     title: "玄樞摯友",
     badgeTitle: "星軌摯友",
-    minXp: 140,
-    nextXp: 300,
+    minXp: 100,
+    nextXp: 220,
     unlockSummary: "解鎖「靈獸御守錦囊」與旋轉星軌氣場光環",
     perks: [
       "解鎖「靈獸親批御守錦囊」（18 則專屬行動錦囊與開運微動作）",
@@ -979,24 +1133,139 @@ export const COMPANION_BOND_TIERS: readonly CompanionBondTier[] = [
     level: 5,
     title: "千年靈契",
     badgeTitle: "千年靈契印",
-    minXp: 300,
-    nextXp: 500,
+    minXp: 220,
+    nextXp: 360,
     unlockSummary: "解鎖「千年私房話」、尊榮印記與配額全滿升級",
     perks: [
       "解鎖「千年私房話」（15 封三靈獸走心長信與檔案心底話）",
-      "陪伴閣點亮「千年靈契印」專屬稱號，抽籤／心情／定心每日配額再 +1（上限 62 XP／日）",
+      "點亮專屬滿級稱號印記，抽籤／心情／定心每日配額再 +1（上限 62 XP／日）",
     ],
   },
 ];
 
-export function resolveCompanionBondTier(xp: number): {
+/**
+ * Distinct Per-Mascot 5-Tier Progression Tables (三靈獸各自獨立等級稱號與專屬特權).
+ */
+export const MASCOT_INDIVIDUAL_TIERS: Record<MascotId, readonly CompanionBondTier[]> = {
+  xuanhu: [
+    {
+      ...COMPANION_BOND_TIERS[0],
+      title: "案頭小狐",
+      badgeTitle: "青瓷狐影",
+      perks: [
+        "被動「毒舌解籤直斷」：抽一言籤附帶玄小狐專屬解籤彩蛋",
+        "開放「摸摸頭連擊 Combo」與每日 1 次「青瓷茶盞盲盒」",
+      ],
+    },
+    {
+      ...COMPANION_BOND_TIERS[1],
+      title: "毒舌茶友",
+      badgeTitle: "茶友知音",
+    },
+    {
+      ...COMPANION_BOND_TIERS[2],
+      title: "卦象軍師",
+      badgeTitle: "卦象軍師",
+      perks: [
+        "「青瓷茶盞盲盒」升級每日可開 2 次，摸頭／點心／笑話每日配額 +1",
+        "持續享有玄小狐專屬解籤直斷與高階卦象茶友互動",
+      ],
+    },
+    {
+      ...COMPANION_BOND_TIERS[3],
+      title: "緋紅秘策",
+      badgeTitle: "緋紅秘策",
+    },
+    {
+      ...COMPANION_BOND_TIERS[4],
+      title: "九尾靈契",
+      badgeTitle: "九尾靈契印",
+    },
+  ],
+  shuhe: [
+    {
+      ...COMPANION_BOND_TIERS[0],
+      title: "青羽信使",
+      badgeTitle: "青羽報訊",
+      perks: [
+        "被動「星曆準時加分」：完成定心落印額外獲得 +1 星曆默契 XP",
+        "開放「摸摸頭連擊 Combo」與每日 1 次「茶金星箋盲盒」",
+      ],
+    },
+    {
+      ...COMPANION_BOND_TIERS[1],
+      title: "記帳書童",
+      badgeTitle: "書童同行",
+    },
+    {
+      ...COMPANION_BOND_TIERS[2],
+      title: "星曆校官",
+      badgeTitle: "星曆校官",
+      perks: [
+        "「茶金星箋盲盒」升級每日可開 2 次，摸頭／點心／笑話每日配額 +1",
+        "定心儀式持續享有樞小鶴星曆加分",
+      ],
+    },
+    {
+      ...COMPANION_BOND_TIERS[3],
+      title: "丹頂御史",
+      badgeTitle: "丹頂御史",
+    },
+    {
+      ...COMPANION_BOND_TIERS[4],
+      title: "千年白鶴",
+      badgeTitle: "千年白鶴印",
+    },
+  ],
+  yaoni: [
+    {
+      ...COMPANION_BOND_TIERS[0],
+      title: "爐邊小獸",
+      badgeTitle: "暖窯初護",
+      perks: [
+        "被動「吃貨元氣加倍」：餵食青瓷小麻糬額外獲得 +1 元氣默契 XP",
+        "開放「摸摸頭連擊 Combo」與每日 1 次「窯變聚寶珠盲盒」",
+      ],
+    },
+    {
+      ...COMPANION_BOND_TIERS[1],
+      title: "嗑糖球伴",
+      badgeTitle: "麻糬夥伴",
+    },
+    {
+      ...COMPANION_BOND_TIERS[2],
+      title: "暖窯招財",
+      badgeTitle: "暖窯招財",
+      perks: [
+        "「窯變聚寶珠盲盒」升級每日可開 2 次，摸頭／點心／笑話每日配額 +1",
+        "餵食點心持續享有窯小猊吃貨元氣加分",
+      ],
+    },
+    {
+      ...COMPANION_BOND_TIERS[3],
+      title: "青瓷瑞獸",
+      badgeTitle: "青瓷瑞獸",
+    },
+    {
+      ...COMPANION_BOND_TIERS[4],
+      title: "鎮宅金猊",
+      badgeTitle: "鎮宅金猊印",
+    },
+  ],
+};
+
+export function resolveCompanionBondTier(
+  xp: number,
+  mascotId?: MascotId
+): {
   tier: CompanionBondTier;
   progressPct: number;
   toNext: number;
 } {
   const safeXp = Math.max(0, Math.floor(xp));
-  let current = COMPANION_BOND_TIERS[0];
-  for (const t of COMPANION_BOND_TIERS) {
+  const table = mascotId ? MASCOT_INDIVIDUAL_TIERS[mascotId] : COMPANION_BOND_TIERS;
+  let current = table[0];
+  for (const t of table) {
     if (safeXp >= t.minXp) current = t;
   }
   const span = Math.max(1, current.nextXp - current.minXp);

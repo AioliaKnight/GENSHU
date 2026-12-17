@@ -47,7 +47,7 @@ export type MascotPoseKey =
   | "sleep"
   | "celebrate"
   | "snack"
-  | "trick";
+  | "blush";
 
 export interface MascotCharacterSpec {
   id: MascotId;
@@ -63,7 +63,7 @@ export interface MascotCharacterSpec {
   favoriteThings: readonly string[];
   quirk: string;
   petPeeve: string;
-  hiddenTalent: { name: string; desc: string };
+  passiveBonus: { name: string; desc: string };
   relationshipNotes: Record<MascotId, string>;
   innerVoice: string;
   poseSprites: Record<MascotPoseKey, string>;
@@ -86,9 +86,9 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
     favoriteThings: ["把唯一一條蓬鬆大尾巴梳到發亮", "深夜泡青瓷烏龍配古籍", "用冷笑話化解主人的焦慮"],
     quirk: "嘴上說自己是最冷靜的書房軍師，一被摸耳朵後面就會瞬間破功呼嚕嚕翻尾巴。",
     petPeeve: "最怕有人問「你怎麼沒有九條尾巴？」——會立刻炸毛強調單尾才是宋窯高訂精品。",
-    hiddenTalent: {
-      name: "星環轉扇術",
-      desc: "單爪流暢旋轉青瓷折扇同時眨眼放電，聽說轉滿三圈就能把水逆雜訊通通搧走。",
+    passiveBonus: {
+      name: "毒舌解籤直斷",
+      desc: "抽「一言籤」時附帶玄小狐專屬直斷彩蛋；Lv.3 升級「青瓷茶盞盲盒」每日可開 2 次。",
     },
     relationshipNotes: {
       xuanhu: "本狐照鏡子時常感嘆：怎麼會有聰明又蓬鬆的完美生物呢，嚶嗚。",
@@ -105,7 +105,7 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
       sleep: "/mascot/xuanhu-sleep-curl.png",
       celebrate: "/mascot/xuanhu-lantern-guide.png",
       snack: "/mascot/xuanhu-pastry-happy.png",
-      trick: "/mascot/xuanhu-fan-twirl.png",
+      blush: "/mascot/xuanhu-blush-combo.png",
     },
     traits: [
       "嚴格單尾設計：僅一條蓬鬆大尾，尾尖淡硃砂（#DC6046）",
@@ -129,9 +129,9 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
     favoriteThings: ["單腳站立假裝自己是青瓷雕像", "準時清晨拍翅膀快遞今日星訊", "炫耀天生不掉漆的丹頂紅冠"],
     quirk: "最在意別人說自己圓滾滾像湯圓，會立刻激動拍翅膀強調「這是羽毛蓬鬆不是胖啦嘎咕！」",
     petPeeve: "最怕狂風把頭頂那撮羽毛吹成雞冠頭，出門送信前一定要對著茶杯水面照三遍。",
-    hiddenTalent: {
-      name: "金雞單腳搖鈴舞",
-      desc: "單腳穩穩站立同時展翅搖響茶金小銅鈴，清脆鈴音專治賴床、拖延與選擇困難症。",
+    passiveBonus: {
+      name: "星曆準時加分",
+      desc: "完成每日定心落印時額外獲得 +1 星曆默契加分；Lv.3 升級「茶金星箋盲盒」每日可開 2 次。",
     },
     relationshipNotes: {
       xuanhu: "玄小狐嘴巴超愛虧我像白湯圓，結果上次我翅膀扭到，牠半夜偷偷幫我泡了兩壺熱薑茶。",
@@ -148,7 +148,7 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
       sleep: "/mascot/shuhe-sleep-puff.png",
       celebrate: "/mascot/shuhe-wing-flap.png",
       snack: "/mascot/shuhe-candy-happy.png",
-      trick: "/mascot/shuhe-bell-dance.png",
+      blush: "/mascot/shuhe-sparkle-gift.png",
     },
     traits: [
       "圓潤蓬鬆幼鶴體態，頭頂天然淡硃砂丹頂紅冠",
@@ -172,9 +172,9 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
     favoriteThings: ["抱著硃砂定心印當暖暖包", "四腳朝天翻肚皮討摸下巴", "陪主人敲木魚把雜念通通敲散"],
     quirk: "雖然自稱威風凜凜的宋代護案瑞獸，但只要聽到吃飯或被稱讚可愛就會立刻忘記威嚴、尾巴搖成電風扇。",
     petPeeve: "最怕看到主人對著螢幕嘆氣卻不肯摸牠——牠會一直用濕漉漉的鼻子輕頂你的手背直到你笑出來。",
-    hiddenTalent: {
-      name: "硃砂翻肚聚寶滾",
-      desc: "四腳朝天翻出軟呼呼肚皮並用肉球穩穩頂起青瓷聚寶玉珠，據說看過的人當天壞運自動彈飛。",
+    passiveBonus: {
+      name: "吃貨元氣加倍",
+      desc: "餵食青瓷小麻糬時額外獲得 +1 元氣默契加分；Lv.3 升級「窯變聚寶珠盲盒」每日可開 2 次。",
     },
     relationshipNotes: {
       xuanhu: "玄小狐超聰明！雖然牠常常碎念我太愛撒嬌，但其實每次我翻肚皮牠都會偷摸兩下！",
@@ -191,7 +191,7 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
       sleep: "/mascot/yaoni-big-yawn.png",
       celebrate: "/mascot/yaoni-seal-celebrate.png",
       snack: "/mascot/yaoni-mochi-happy.png",
-      trick: "/mascot/yaoni-lucky-roll.png",
+      blush: "/mascot/yaoni-happy-zoomies.png",
     },
     traits: [
       "融合幼犬親和與宋代青瓷香爐瑞獸（狻猊），青瓷捲雲紋圍領與垂耳尖",

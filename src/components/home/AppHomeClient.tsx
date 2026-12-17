@@ -48,7 +48,11 @@ import { SettlingAchievementsModal } from "@/components/home/SettlingAchievement
 import {
   DAILY_INTERACTION_XP,
   getEffectiveDailyLimits,
+  getEffectiveMysteryLimit,
   DEFAULT_COMPANION_STATS,
+  DEFAULT_MASCOT_BOND_XP,
+  loadMascotBondXpMap,
+  saveMascotBondXpMap,
   appendSettlingCheckin,
   buildRecentStampCalendar,
   computeSettlingMetrics,
@@ -65,11 +69,12 @@ import {
   saveUnlockedAchievementIds,
   type CompanionInteractionStats,
   type DailyCompanionQuota,
+  type MascotBondXpMap,
   type SettlingCheckinEntry,
   type SettlingModeId,
 } from "@/lib/mascot/companionAchievements";
 import type { MascotId } from "@/lib/mascot/genshuTrioProfile";
-import { resolveCompanionBondTier } from "@/lib/mascot/mascotCompanionBank";
+import { MASCOT_LEVEL_UP_QUOTES, resolveCompanionBondTier } from "@/lib/mascot/mascotCompanionBank";
 import { GenshuMascotScene } from "@/components/common/GenshuMascotScene";
 import {
   buildDailyNotificationCopy,
@@ -292,7 +297,8 @@ export function AppHomeClient() {
   const [showAchievementsModal, setShowAchievementsModal] = useState(false);
   const [achievementsModalTab, setAchievementsModalTab] = useState<"checkin" | "achievements">("checkin");
   const [activeMascot, setActiveMascot] = useState<MascotId>("yaoni");
-  const [bondXp, setBondXp] = useState<number>(6);
+  const [mascotBondXp, setMascotBondXp] = useState<MascotBondXpMap>({ ...DEFAULT_MASCOT_BOND_XP });
+  const bondXp = mascotBondXp.xuanhu + mascotBondXp.shuhe + mascotBondXp.yaoni;
   const [sealStreak, setSealStreak] = useState<number>(0);
   const [sealedToday, setSealedToday] = useState<boolean>(false);
   const [settlingLog, setSettlingLog] = useState<SettlingCheckinEntry[]>([]);
@@ -379,11 +385,17 @@ export function AppHomeClient() {
     void refreshAuthSession();
     try {
       const savedMascot = window.localStorage.getItem("genshu_active_mascot_v1");
-      if (savedMascot === "xuanhu" || savedMascot === "shuhe" || savedMascot === "yaoni") {
-        setActiveMascot(savedMascot);
-      }
-      const savedXp = Number(window.localStorage.getItem("genshu_companion_bond_xp_v1"));
-      if (Number.isFinite(savedXp) && savedXp >= 0) setBondXp(savedXp);
+      const resolvedMascot: MascotId =
+        savedMascot === "xuanhu" || savedMascot === "shuhe" || savedMascot === "yaoni"
+          ? savedMascot
+          : "yaoni";
+      setActiveMascot(resolvedMascot);
+      const savedLegacyXp = Number(window.localStorage.getItem("genshu_companion_bond_xp_v1"));
+      const xpMap = loadMascotBondXpMap(
+        Number.isFinite(savedLegacyXp) ? savedLegacyXp : undefined,
+        resolvedMascot
+      );
+      setMascotBondXp(xpMap);
       const rawStreak = window.localStorage.getItem("genshu_daily_seal_streak_v1");
       if (rawStreak) {
         const parsed = JSON.parse(rawStreak);
@@ -546,15 +558,21 @@ export function AppHomeClient() {
     }
   }, []);
 
-  const handleAddBondXp = useCallback((delta: number) => {
-    setBondXp((prev) => {
-      const next = prev + delta;
-      try {
-        window.localStorage.setItem("genshu_companion_bond_xp_v1", String(next));
-      } catch {
-        // ignore
+  const handleAddBondXp = useCallback((delta: number, targetMascot: MascotId) => {
+    setMascotBondXp((prev) => {
+      const beforeXp = prev[targetMascot] ?? 0;
+      const afterXp = beforeXp + delta;
+      const beforeLv = resolveCompanionBondTier(beforeXp, targetMascot).tier.level;
+      const afterTier = resolveCompanionBondTier(afterXp, targetMascot).tier;
+      const nextMap: MascotBondXpMap = { ...prev, [targetMascot]: afterXp };
+      saveMascotBondXpMap(nextMap);
+      if (afterTier.level > beforeLv) {
+        const msg =
+          MASCOT_LEVEL_UP_QUOTES[targetMascot]?.[afterTier.level] ??
+          `恭喜升級至 Lv.${afterTier.level} ${afterTier.title}！`;
+        toast.success(msg);
       }
-      return next;
+      return nextMap;
     });
   }, []);
 
@@ -565,12 +583,16 @@ export function AppHomeClient() {
           ? dailyQuotaRef.current
           : loadDailyCompanionQuota(dailyBriefing.dateKey);
 
-      const effectiveLimits = getEffectiveDailyLimits(resolveCompanionBondTier(bondXp).tier.level);
+      const activeMascotXp = mascotBondXp[activeMascot] ?? 0;
+      const effectiveLimits = getEffectiveDailyLimits(
+        resolveCompanionBondTier(activeMascotXp, activeMascot).tier.level
+      );
       if (curr[kind] >= effectiveLimits[kind]) {
         return false;
       }
 
-      const xpDelta = DAILY_INTERACTION_XP[kind];
+      const passiveBonus = activeMascot === "yaoni" && kind === "snack" ? 1 : 0;
+      const xpDelta = DAILY_INTERACTION_XP[kind] + passiveBonus;
       const draftQuota: DailyCompanionQuota = {
         ...curr,
         dateKey: dailyBriefing.dateKey,
@@ -585,7 +607,7 @@ export function AppHomeClient() {
       dailyQuotaRef.current = nextQuota;
       setDailyQuota(nextQuota);
       saveDailyCompanionQuota(nextQuota);
-      handleAddBondXp(xpDelta);
+      handleAddBondXp(xpDelta, activeMascot);
 
       setCompanionStats((prev) => {
         const visited = prev.mascotsVisited.includes(activeMascot)
@@ -606,7 +628,34 @@ export function AppHomeClient() {
       });
       return true;
     },
-    [activeMascot, bondXp, dailyBriefing.dateKey, handleAddBondXp]
+    [activeMascot, mascotBondXp, dailyBriefing.dateKey, handleAddBondXp]
+  );
+
+  const handleClaimMysteryBox = useCallback(
+    (bonusXp: number): boolean => {
+      const curr =
+        dailyQuotaRef.current.dateKey === dailyBriefing.dateKey
+          ? dailyQuotaRef.current
+          : loadDailyCompanionQuota(dailyBriefing.dateKey);
+      const activeMascotXp = mascotBondXp[activeMascot] ?? 0;
+      const activeLv = resolveCompanionBondTier(activeMascotXp, activeMascot).tier.level;
+      const mysteryLimit = getEffectiveMysteryLimit(activeLv);
+      if ((curr.mystery ?? 0) >= mysteryLimit) {
+        return false;
+      }
+      const nextQuota: DailyCompanionQuota = {
+        ...curr,
+        dateKey: dailyBriefing.dateKey,
+        mystery: (curr.mystery ?? 0) + 1,
+        xpEarnedToday: curr.xpEarnedToday + bonusXp,
+      };
+      dailyQuotaRef.current = nextQuota;
+      setDailyQuota(nextQuota);
+      saveDailyCompanionQuota(nextQuota);
+      handleAddBondXp(bonusXp, activeMascot);
+      return true;
+    },
+    [activeMascot, mascotBondXp, dailyBriefing.dateKey, handleAddBondXp]
   );
 
   const handleCompleteSettlingRitual = useCallback(
@@ -619,9 +668,13 @@ export function AppHomeClient() {
         dailyQuotaRef.current.dateKey === dailyBriefing.dateKey
           ? dailyQuotaRef.current
           : loadDailyCompanionQuota(dailyBriefing.dateKey);
-      const effectiveLimits = getEffectiveDailyLimits(resolveCompanionBondTier(bondXp).tier.level);
+      const activeMascotXp = mascotBondXp[activeMascot] ?? 0;
+      const effectiveLimits = getEffectiveDailyLimits(
+        resolveCompanionBondTier(activeMascotXp, activeMascot).tier.level
+      );
       const canEarnRitualXp = curr.ritualXp < effectiveLimits.ritualXp;
-      const xpDelta = canEarnRitualXp ? DAILY_INTERACTION_XP.ritual : 0;
+      const shuheBonus = activeMascot === "shuhe" ? 1 : 0;
+      const xpDelta = canEarnRitualXp ? DAILY_INTERACTION_XP.ritual + shuheBonus : 0;
 
       let justCompletedFullDay = false;
       let nextRitualXpCount = curr.ritualXp;
@@ -640,7 +693,7 @@ export function AppHomeClient() {
         dailyQuotaRef.current = nextQuota;
         setDailyQuota(nextQuota);
         saveDailyCompanionQuota(nextQuota);
-        handleAddBondXp(xpDelta);
+        handleAddBondXp(xpDelta, activeMascot);
       }
 
       setSettlingLog((prev) =>
@@ -692,7 +745,7 @@ export function AppHomeClient() {
         toast.success(`已完成「${modeLabel}」定心落印，打卡已記錄（今日定心默契額度已滿，隨時歡迎回來靜心）`);
       }
     },
-    [activeMascot, bondXp, dailyBriefing.dateKey, handleAddBondXp, sealedToday]
+    [activeMascot, mascotBondXp, dailyBriefing.dateKey, handleAddBondXp, sealedToday]
   );
 
   const isNotifActive = notifSettings.enabled && notifPerm === "granted";
@@ -1011,13 +1064,14 @@ export function AppHomeClient() {
             <CompanionDockCard
               activeMascot={activeMascot}
               onSelectMascot={handleSelectMascot}
-              bondXp={bondXp}
+              mascotBondXp={mascotBondXp}
               dailyQuota={dailyQuota}
               streakCount={settlingMetrics.currentStreak}
               sealedToday={sealedToday}
               onOpenSettlingRitual={() => setShowSettlingModal(true)}
               onOpenAchievements={handleOpenAchievements}
               onAttemptInteraction={handleAttemptCompanionInteraction}
+              onClaimMysteryBox={handleClaimMysteryBox}
               recent7Days={recent7Days}
               unlockedAchievementCount={unlockedAchievementCount}
               totalAchievementCount={evaluatedAchievements.length}

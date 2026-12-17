@@ -42,9 +42,60 @@ export interface DailyCompanionQuota {
   joke: number;
   slip: number;
   mood: number;
+  mystery: number;
   ritualXp: number;
   xpEarnedToday: number;
   fullDayRecorded: boolean;
+}
+
+export type MascotBondXpMap = Record<MascotId, number>;
+
+export const DEFAULT_MASCOT_BOND_XP: MascotBondXpMap = {
+  xuanhu: 2,
+  shuhe: 2,
+  yaoni: 2,
+};
+
+const MASCOT_XP_MAP_STORAGE_KEY = "genshu_mascot_bond_xp_map_v1";
+
+export function loadMascotBondXpMap(
+  legacyTotalXp?: number,
+  activeMascot: MascotId = "yaoni"
+): MascotBondXpMap {
+  if (typeof window === "undefined") return { ...DEFAULT_MASCOT_BOND_XP };
+  try {
+    const raw = window.localStorage.getItem(MASCOT_XP_MAP_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<MascotBondXpMap>;
+      return {
+        xuanhu: Number.isFinite(parsed.xuanhu) ? Math.max(0, Number(parsed.xuanhu)) : 2,
+        shuhe: Number.isFinite(parsed.shuhe) ? Math.max(0, Number(parsed.shuhe)) : 2,
+        yaoni: Number.isFinite(parsed.yaoni) ? Math.max(0, Number(parsed.yaoni)) : 2,
+      };
+    }
+  } catch {
+    // ignore
+  }
+  const migrated: MascotBondXpMap = { ...DEFAULT_MASCOT_BOND_XP };
+  if (typeof legacyTotalXp === "number" && Number.isFinite(legacyTotalXp) && legacyTotalXp > 6) {
+    migrated[activeMascot] = Math.max(migrated[activeMascot], Math.floor(legacyTotalXp));
+  }
+  return migrated;
+}
+
+export function saveMascotBondXpMap(map: MascotBondXpMap): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(MASCOT_XP_MAP_STORAGE_KEY, JSON.stringify(map));
+    const total = map.xuanhu + map.shuhe + map.yaoni;
+    window.localStorage.setItem("genshu_companion_bond_xp_v1", String(total));
+  } catch {
+    // ignore
+  }
+}
+
+export function getEffectiveMysteryLimit(mascotLevel: number): number {
+  return mascotLevel >= 3 ? 2 : 1;
 }
 
 export const DAILY_INTERACTION_LIMITS = {
@@ -147,6 +198,7 @@ export function createEmptyDailyQuota(dateKey: string): DailyCompanionQuota {
     joke: 0,
     slip: 0,
     mood: 0,
+    mystery: 0,
     ritualXp: 0,
     xpEarnedToday: 0,
     fullDayRecorded: false,
@@ -547,6 +599,7 @@ export function loadDailyCompanionQuota(todayKey: string): DailyCompanionQuota {
       joke: Math.max(0, Number(parsed.joke) || 0),
       slip: Math.max(0, Number(parsed.slip) || 0),
       mood: Math.max(0, Number(parsed.mood) || 0),
+      mystery: Math.max(0, Number(parsed.mystery) || 0),
       ritualXp: Math.max(0, Number(parsed.ritualXp) || 0),
       xpEarnedToday: Math.max(0, Number(parsed.xpEarnedToday) || 0),
       fullDayRecorded: Boolean(parsed.fullDayRecorded),

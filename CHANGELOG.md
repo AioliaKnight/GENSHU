@@ -2,6 +2,22 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.90] - 2026-12-17
+
+### Redesigned — Independent Per-Mascot Leveling, 3-Choice Mystery Box, Petting Combo, New Sprites/SVGs & Built-in Help Guide
+- **Independent Per-Mascot 5-Tier Leveling & Passive Bonuses (`mascotCompanionBank.ts`, `companionAchievements.ts`, `AppHomeClient.tsx`)**:
+  - Split shared XP into distinct per-mascot progression (`mascotBondXp: Record<MascotId, number>` with seamless legacy migration): **玄小狐** (案頭小狐 → 九尾靈契; passive: bonus sharp reading on Fortune Slips), **樞小鶴** (青羽信使 → 千年白鶴; passive: +1 bonus XP on Mind-Settling Rituals), and **窯小猊** (爐邊小獸 → 鎮宅金猊; passive: +1 bonus XP on Snack feeding).
+  - Switcher tabs now show each mascot's live `L1–L5` badge, and the expandable Bond Roadmap includes a side-by-side 3-mascot progress comparison strip.
+- **Removed Boring Performance System & Added Interactive 3-Choice Song-Kiln Mystery Box (`CompanionDockCard.tsx`)**:
+  - Removed the static `專屬才藝秀` (`MASCOT_SIGNATURE_TRICKS`) system completely.
+  - Replaced it with a tactile **「靈感盲盒」** 3-choice mini-game tailored to each mascot (**青瓷茶盞盲盒** / **茶金星箋盲盒** / **窯變聚寶珠盲盒**) featuring 27 outcomes (大吉彩蛋 +3 XP / 趣味驚喜 +2 XP / 暖心小確幸 +1 XP), shake-and-pop animations, and Lv.3 upgrade from 1 to 2 daily pulls.
+- **Petting Combo Meter (`x3` / `x5`), 3 New Transparent Mascot Poses (51 total) & 6 New Song-Kiln SVGs (18 total)**:
+  - Added `xuanhu-blush-combo.png`, `shuhe-sparkle-gift.png`, and `yaoni-happy-zoomies.png` (256×256 zero-white-rim transparent PNGs) mapped to the new `blush` pose, plus 6 new interactive SVGs (`mystery-teacup-celadon`, `mystery-star-bookmark`, `mystery-kiln-bead`, `combo-heart-seal`, `level-up-halo`, `study-guide-scroll`).
+  - Tapping the mascot or 「摸摸頭」 within 3.2s stacks `Combo x2/x3/x5`, triggering dedicated blush animations and 24 new Combo reaction lines (stays playable for fun even after daily XP quota is full).
+- **Expanded Quotes (+87 New Lines) & Built-in Gameplay Help Guide**:
+  - Added 24 Combo lines, 27 Mystery Box outcomes, 12 mascot-specific level-up celebration quotes, 6 Xuan-Hu slip bonus notes, and 18 new jokes (120 → 138 total jokes).
+  - Added an expandable **「說明」** (`HelpCircle` + `study-guide-scroll.svg`) gameplay guide directly inside `CompanionDockCard`.
+
 ## [v11.89] - 2026-12-17
 
 ### Optimized & Synchronized — Tech Stack Runtime Performance & Full Internal Documentation Alignment

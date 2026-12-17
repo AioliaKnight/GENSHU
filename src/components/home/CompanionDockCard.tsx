@@ -8,7 +8,9 @@ import {
   Check,
   ChevronRight,
   Flame,
+  Gift,
   Heart,
+  HelpCircle,
   Lock,
   MessageSquare,
   ScrollText,
@@ -16,7 +18,6 @@ import {
   Smile,
   Sparkles,
   Star,
-  Wand2,
   Wind,
 } from "lucide-react";
 import {
@@ -26,25 +27,29 @@ import {
   type MascotPoseKey,
 } from "@/lib/mascot/genshuTrioProfile";
 import {
-  COMPANION_BOND_TIERS,
   COMPANION_MOOD_OPTIONS,
   MASCOT_BLESSING_TALISMANS,
+  MASCOT_COMBO_REACTIONS,
   MASCOT_FAVORITE_SNACK,
+  MASCOT_INDIVIDUAL_TIERS,
   MASCOT_JOKES_AND_ABSURD,
   MASCOT_LEVEL_FIVE_WHISPERS,
   MASCOT_MOOD_RESPONSES,
+  MASCOT_MYSTERY_BOX_OUTCOMES,
+  MASCOT_MYSTERY_BOX_SPEC,
   MASCOT_PET_REACTIONS,
   MASCOT_QUOTA_FULL_LINES,
   MASCOT_SHICHEN_WHISPERS,
-  MASCOT_SIGNATURE_TRICKS,
   MASCOT_SNACK_REACTIONS,
   STUDY_FORTUNE_SLIPS,
   TRIO_SKIT_DIALOGUES,
+  XUANHU_SLIP_BONUS_NOTES,
   resolveCompanionBondTier,
   resolveShichenPeriod,
   type CompanionMoodId,
   type CompanionQuotaKind,
   type MascotBlessingTalisman,
+  type MysteryBoxOutcome,
   type StudyFortuneSlip,
   type TrioSkitDialogue,
 } from "@/lib/mascot/mascotCompanionBank";
@@ -52,10 +57,12 @@ import {
   DAILY_INTERACTION_XP,
   getEffectiveDailyLimits,
   getEffectiveMaxDailyBondXp,
+  getEffectiveMysteryLimit,
   getRemainingQuota,
   isFullDayRitualComplete,
   type CalendarStampDay,
   type DailyCompanionQuota,
+  type MascotBondXpMap,
 } from "@/lib/mascot/companionAchievements";
 
 const SONG_EASE = [0.22, 1, 0.36, 1] as const;
@@ -67,11 +74,12 @@ export type CompanionInteractionKind = CompanionQuotaKind;
 export interface CompanionDockCardProps {
   activeMascot: MascotId;
   onSelectMascot: (id: MascotId) => void;
-  bondXp: number;
+  mascotBondXp: MascotBondXpMap;
   streakCount: number;
   sealedToday: boolean;
   dailyQuota: DailyCompanionQuota;
   onAttemptInteraction: (kind: CompanionInteractionKind) => boolean;
+  onClaimMysteryBox: (bonusXp: number) => boolean;
   onOpenSettlingRitual: () => void;
   onOpenAchievements: (tab?: "checkin" | "achievements") => void;
   recent7Days: CalendarStampDay[];
@@ -83,11 +91,12 @@ export interface CompanionDockCardProps {
 export function CompanionDockCard({
   activeMascot,
   onSelectMascot,
-  bondXp,
+  mascotBondXp,
   streakCount,
   sealedToday,
   dailyQuota,
   onAttemptInteraction,
+  onClaimMysteryBox,
   onOpenSettlingRitual,
   onOpenAchievements,
   recent7Days,
@@ -98,37 +107,69 @@ export function CompanionDockCard({
   const prefersReduced = useReducedMotion();
   const mascot = GENSHU_MASCOT_TRIO[activeMascot];
   const favoriteSnack = MASCOT_FAVORITE_SNACK[activeMascot];
-  const { tier, progressPct, toNext } = resolveCompanionBondTier(bondXp);
+  const mysterySpec = MASCOT_MYSTERY_BOX_SPEC[activeMascot];
+
+  const activeMascotXp = mascotBondXp[activeMascot] ?? 0;
+  const activeTierList = MASCOT_INDIVIDUAL_TIERS[activeMascot];
+  const { tier, progressPct, toNext } = resolveCompanionBondTier(activeMascotXp, activeMascot);
   const effectiveLimits = getEffectiveDailyLimits(tier.level);
   const effectiveMaxXp = getEffectiveMaxDailyBondXp(tier.level);
+  const mysteryLimit = getEffectiveMysteryLimit(tier.level);
+  const mysteryLeft = Math.max(0, mysteryLimit - (dailyQuota.mystery ?? 0));
 
   const [poseKey, setPoseKey] = useState<MascotPoseKey>("idle");
   const [showDossier, setShowDossier] = useState(false);
   const [showBondPerks, setShowBondPerks] = useState(false);
+  const [showHelp, setShowHelp] = useState(false);
+  const [showMysteryStage, setShowMysteryStage] = useState(false);
+  const [shakingVesselIdx, setShakingVesselIdx] = useState<number | null>(null);
+  const [mysteryResult, setMysteryResult] = useState<{
+    vesselIdx: number;
+    outcome: MysteryBoxOutcome;
+    xpAwarded: boolean;
+  } | null>(null);
+
   const [speechTag, setSpeechTag] = useState("書房陪伴中");
-  const [speechLine, setSpeechLine] = useState<string>(
-    MASCOT_POKE_BANTER[activeMascot][0]
-  );
+  const [speechLine, setSpeechLine] = useState<string>(MASCOT_POKE_BANTER[activeMascot][0]);
   const [selectedMood, setSelectedMood] = useState<CompanionMoodId | null>(null);
-  const [drawnSlip, setDrawnSlip] = useState<StudyFortuneSlip | null>(null);
+  const [drawnSlip, setDrawnSlip] = useState<{
+    slip: StudyFortuneSlip;
+    xuanhuBonus?: string;
+  } | null>(null);
   const [activeSkit, setActiveSkit] = useState<TrioSkitDialogue | null>(null);
   const [activeTalisman, setActiveTalisman] = useState<MascotBlessingTalisman | null>(null);
   const [floatingFeedback, setFloatingFeedback] = useState<{ id: number; text: string } | null>(null);
+  const [comboCount, setComboCount] = useState<number>(0);
 
   const petCursorRef = useRef<Record<MascotId, number>>({ xuanhu: 0, shuhe: 0, yaoni: 0 });
+  const comboCursorRef = useRef<Record<MascotId, number>>({ xuanhu: 0, shuhe: 0, yaoni: 0 });
   const snackCursorRef = useRef<Record<MascotId, number>>({ xuanhu: 0, shuhe: 0, yaoni: 0 });
   const jokeCursorRef = useRef<Record<MascotId, number>>({ xuanhu: 0, shuhe: 0, yaoni: 0 });
-  const trickCursorRef = useRef<Record<MascotId, number>>({ xuanhu: 0, shuhe: 0, yaoni: 0 });
   const talismanCursorRef = useRef<Record<MascotId, number>>({ xuanhu: 0, shuhe: 0, yaoni: 0 });
   const lv5CursorRef = useRef<Record<MascotId, number>>({ xuanhu: 0, shuhe: 0, yaoni: 0 });
+  const mysteryCursorRef = useRef<Record<MascotId, number>>({
+    xuanhu: Math.floor(Date.now() / 60_000) % 9,
+    shuhe: Math.floor(Date.now() / 60_000) % 9,
+    yaoni: Math.floor(Date.now() / 60_000) % 9,
+  });
   const skitCursorRef = useRef<number>(Math.floor(Date.now() / 3_600_000) % TRIO_SKIT_DIALOGUES.length);
   const quotaCursorRef = useRef<Record<string, number>>({});
   const moodCursorRef = useRef<Record<string, number>>({});
   const slipCursorRef = useRef<number>(Math.floor(Date.now() / 86_400_000) % STUDY_FORTUNE_SLIPS.length);
+  const comboTimerRef = useRef<number | null>(null);
+  const mysteryTimerRef = useRef<number | null>(null);
   const feedbackIdRef = useRef(0);
   const spriteControls = useAnimationControls();
 
-  // Preload all 9 expressive poses (including snack & trick) for zero-flicker transitions
+  // Cleanup timers on unmount
+  useEffect(() => {
+    return () => {
+      if (comboTimerRef.current) window.clearTimeout(comboTimerRef.current);
+      if (mysteryTimerRef.current) window.clearTimeout(mysteryTimerRef.current);
+    };
+  }, []);
+
+  // Preload all 9 expressive poses (including snack & blush) for zero-flicker transitions
   useEffect(() => {
     if (typeof window === "undefined") return;
     Object.values(mascot.poseSprites).forEach((src) => {
@@ -137,22 +178,33 @@ export function CompanionDockCard({
     });
   }, [mascot.poseSprites]);
 
-  // Refresh greeting line with time-of-day Shichen whisper when switching active mascot
+  // Refresh greeting line & reset transient mini-stage when switching active mascot
   useEffect(() => {
     const period = resolveShichenPeriod();
     const whispers = MASCOT_SHICHEN_WHISPERS[period][activeMascot];
     const line = whispers[new Date().getDate() % whispers.length] || MASCOT_POKE_BANTER[activeMascot][0];
     setPoseKey("idle");
     setActiveTalisman(null);
-    setSpeechTag(`${mascot.nameZh} · ${mascot.species}`);
+    setMysteryResult(null);
+    setShakingVesselIdx(null);
+    setComboCount(0);
+    setSpeechTag(`${mascot.nameZh} · Lv.${tier.level} ${tier.title}`);
     setSpeechLine(line);
-  }, [activeMascot, mascot.nameZh, mascot.species]);
+  }, [activeMascot, mascot.nameZh, tier.level, tier.title]);
 
   const triggerBounce = (
-    style: "pet" | "snack" | "joke" | "slip" | "mood" | "full" | "trick" | "skit" | "talisman"
+    style: "pet" | "combo" | "snack" | "joke" | "slip" | "mood" | "full" | "mystery" | "skit" | "talisman"
   ) => {
     if (!prefersReduced) {
-      if (style === "pet") {
+      if (style === "combo") {
+        void spriteControls.start({
+          y: [0, -14, 0, -10, 0],
+          scaleX: [1, 1.15, 0.9, 1.09, 1],
+          scaleY: [1, 0.85, 1.14, 0.94, 1],
+          rotate: [0, -10, 10, -7, 5, 0],
+          transition: { duration: 0.62, ease: SONG_EASE },
+        });
+      } else if (style === "pet") {
         void spriteControls.start({
           y: [0, -11, 1, -4, 0],
           scaleX: [1, 1.12, 0.92, 1.04, 1],
@@ -167,30 +219,13 @@ export function CompanionDockCard({
           rotate: [0, 7, -6, 3, 0],
           transition: { duration: 0.54, ease: SONG_EASE },
         });
-      } else if (style === "trick") {
-        if (activeMascot === "xuanhu") {
-          void spriteControls.start({
-            y: [0, -14, -2, -9, 0],
-            rotate: [0, -10, 12, -5, 0],
-            scale: [1, 1.15, 0.96, 1.08, 1],
-            transition: { duration: 0.68, ease: SONG_EASE },
-          });
-        } else if (activeMascot === "shuhe") {
-          void spriteControls.start({
-            y: [0, -15, 0, -10, 0],
-            rotate: [0, -9, 9, -6, 6, 0],
-            scaleY: [1, 1.12, 0.92, 1.07, 1],
-            transition: { duration: 0.72, ease: SONG_EASE },
-          });
-        } else {
-          void spriteControls.start({
-            rotate: [0, -14, 14, -10, 8, 0],
-            y: [0, -8, 2, -6, 0],
-            scaleX: [1, 1.12, 0.94, 1.08, 1],
-            scaleY: [1, 0.9, 1.1, 0.95, 1],
-            transition: { duration: 0.72, ease: SONG_EASE },
-          });
-        }
+      } else if (style === "mystery") {
+        void spriteControls.start({
+          y: [0, -16, -2, -10, 0],
+          scale: [1, 1.16, 0.95, 1.08, 1],
+          rotate: [0, -8, 9, -4, 0],
+          transition: { duration: 0.64, ease: SONG_EASE },
+        });
       } else if (style === "joke" || style === "skit") {
         void spriteControls.start({
           rotate: [0, -8, 8, -5, 4, 0],
@@ -220,7 +255,7 @@ export function CompanionDockCard({
     }
     try {
       if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
-        navigator.vibrate(style === "trick" ? [12, 30, 14] : 10);
+        navigator.vibrate(style === "combo" || style === "mystery" ? [12, 26, 14] : 10);
       }
     } catch {
       // ignore
@@ -232,7 +267,7 @@ export function CompanionDockCard({
     setFloatingFeedback({ id, text });
     window.setTimeout(() => {
       setFloatingFeedback((cur) => (cur?.id === id ? null : cur));
-    }, 1250);
+    }, 1350);
   };
 
   const showQuotaFullFeedback = (kind: CompanionInteractionKind, label: string) => {
@@ -248,10 +283,10 @@ export function CompanionDockCard({
   };
 
   const showLockedPerkFeedback = (requiredLevel: number, perkName: string) => {
-    const targetTier = COMPANION_BOND_TIERS.find((t) => t.level === requiredLevel);
-    const needXp = Math.max(0, (targetTier?.minXp ?? 0) - bondXp);
+    const targetTier = activeTierList.find((t) => t.level === requiredLevel);
+    const needXp = Math.max(0, (targetTier?.minXp ?? 0) - activeMascotXp);
     setPoseKey("joke");
-    setSpeechTag(`Lv.${requiredLevel} ${targetTier?.title ?? ""}解鎖`);
+    setSpeechTag(`${mascot.nameZh} Lv.${requiredLevel} ${targetTier?.title ?? ""}解鎖`);
     const prefix =
       activeMascot === "xuanhu"
         ? "嚶嗚～"
@@ -259,14 +294,46 @@ export function CompanionDockCard({
         ? "嘎咕～"
         : "汪嗚～";
     setSpeechLine(
-      `${prefix}「${perkName}」要等到默契達 Lv.${requiredLevel}（還差 ${needXp} XP）才會正式開啟喔，多來摸摸頭或完成定心印就能很快解鎖！`
+      `${prefix}「${perkName}」需要${mascot.nameZh}個人默契達 Lv.${requiredLevel}（還差 ${needXp} XP）才會開啟喔，多來互動或開盲盒就能很快升級！`
     );
     triggerBounce("full");
     showToastBadge(`還差 ${needXp} XP`);
   };
 
   const handlePet = () => {
-    if (!onAttemptInteraction("pet")) {
+    const nextCombo = comboCount + 1;
+    setComboCount(nextCombo);
+    if (comboTimerRef.current) window.clearTimeout(comboTimerRef.current);
+    comboTimerRef.current = window.setTimeout(() => setComboCount(0), 3200);
+
+    const earnedXp = onAttemptInteraction("pet");
+
+    // Combo x5 super blush or x3 blush trigger — works even after quota full for pure interactive fun!
+    if (nextCombo >= 5 && nextCombo % 5 === 0) {
+      const pool = MASCOT_COMBO_REACTIONS[activeMascot].x5;
+      const idx = comboCursorRef.current[activeMascot] % pool.length;
+      comboCursorRef.current[activeMascot] += 1;
+      setPoseKey("blush");
+      setSpeechTag(`心動連擊 x${nextCombo} · 害羞暴擊`);
+      setSpeechLine(pool[idx]);
+      triggerBounce("combo");
+      showToastBadge(earnedXp ? `Combo x${nextCombo} · +${DAILY_INTERACTION_XP.pet} XP` : `Combo x${nextCombo} 心動！`);
+      return;
+    }
+
+    if (nextCombo === 3) {
+      const pool = MASCOT_COMBO_REACTIONS[activeMascot].x3;
+      const idx = comboCursorRef.current[activeMascot] % pool.length;
+      comboCursorRef.current[activeMascot] += 1;
+      setPoseKey("blush");
+      setSpeechTag(`心動連擊 x3 · ${mascot.nameZh}`);
+      setSpeechLine(pool[idx]);
+      triggerBounce("combo");
+      showToastBadge(earnedXp ? `Combo x3 · +${DAILY_INTERACTION_XP.pet} XP` : "Combo x3 害羞！");
+      return;
+    }
+
+    if (!earnedXp) {
       showQuotaFullFeedback("pet", "摸摸頭");
       return;
     }
@@ -274,10 +341,10 @@ export function CompanionDockCard({
     const idx = petCursorRef.current[activeMascot] % pool.length;
     petCursorRef.current[activeMascot] += 1;
     setPoseKey("happy");
-    setSpeechTag("摸摸頭");
+    setSpeechTag(nextCombo >= 2 ? `摸摸頭 · Combo x${nextCombo}` : "摸摸頭");
     setSpeechLine(pool[idx]);
     triggerBounce("pet");
-    showToastBadge(`默契 +${DAILY_INTERACTION_XP.pet}`);
+    showToastBadge(`${mascot.nameZh} +${DAILY_INTERACTION_XP.pet} XP`);
   };
 
   const handleFeedSnack = () => {
@@ -288,11 +355,16 @@ export function CompanionDockCard({
     const pool = MASCOT_SNACK_REACTIONS[activeMascot];
     const idx = snackCursorRef.current[activeMascot] % pool.length;
     snackCursorRef.current[activeMascot] += 1;
+    const bonus = activeMascot === "yaoni" ? 1 : 0;
     setPoseKey("snack");
-    setSpeechTag(`餵點心 · ${favoriteSnack.name}`);
+    setSpeechTag(
+      bonus > 0
+        ? `餵點心 · ${favoriteSnack.name}（吃貨加倍）`
+        : `餵點心 · ${favoriteSnack.name}`
+    );
     setSpeechLine(pool[idx]);
     triggerBounce("snack");
-    showToastBadge(`${favoriteSnack.name} +${DAILY_INTERACTION_XP.snack}`);
+    showToastBadge(`${favoriteSnack.name} +${DAILY_INTERACTION_XP.snack + bonus} XP`);
   };
 
   const handleJoke = () => {
@@ -307,7 +379,7 @@ export function CompanionDockCard({
     setSpeechTag("無厘頭冷笑話");
     setSpeechLine(pool[idx]);
     triggerBounce("joke");
-    showToastBadge(`笑意 +${DAILY_INTERACTION_XP.joke}`);
+    showToastBadge(`笑意 +${DAILY_INTERACTION_XP.joke} XP`);
   };
 
   const handleDrawSlip = () => {
@@ -315,11 +387,17 @@ export function CompanionDockCard({
       showQuotaFullFeedback("slip", "書房一言籤");
       return;
     }
-    const slip = STUDY_FORTUNE_SLIPS[slipCursorRef.current % STUDY_FORTUNE_SLIPS.length];
+    const slipIdx = slipCursorRef.current % STUDY_FORTUNE_SLIPS.length;
+    const slip = STUDY_FORTUNE_SLIPS[slipIdx];
     slipCursorRef.current += 1;
-    setDrawnSlip(slip);
+    const xuanhuBonus =
+      activeMascot === "xuanhu"
+        ? XUANHU_SLIP_BONUS_NOTES[slipIdx % XUANHU_SLIP_BONUS_NOTES.length]
+        : undefined;
+    setDrawnSlip({ slip, xuanhuBonus });
     setActiveSkit(null);
     setActiveTalisman(null);
+    setShowMysteryStage(false);
     setPoseKey("scroll");
     setSpeechTag(`書房一言籤 · ${slip.rank}`);
     const prefix =
@@ -330,12 +408,12 @@ export function CompanionDockCard({
         : "汪嗚！幫你叼出這支「";
     setSpeechLine(`${prefix}${slip.title}」：${slip.tip}`);
     triggerBounce("slip");
-    showToastBadge(`抽籤 +${DAILY_INTERACTION_XP.slip}`);
+    showToastBadge(`抽籤 +${DAILY_INTERACTION_XP.slip} XP`);
   };
 
   const handleSelectMood = (moodId: CompanionMoodId) => {
     setSelectedMood(moodId);
-    const moodMeta = COMPANION_MOOD_OPTIONS.find((m) => m.id === moodId);
+    const moodMeta = COMPANION_MOOD_OPTIONS.find((item) => item.id === moodId);
     if (!onAttemptInteraction("mood")) {
       showQuotaFullFeedback("mood", `心情回應 · ${moodMeta?.label ?? ""}`);
       return;
@@ -357,10 +435,49 @@ export function CompanionDockCard({
     setSpeechTag(`心情回應 · ${moodMeta?.label ?? ""}`);
     setSpeechLine(pool[idx]);
     triggerBounce("mood");
-    showToastBadge(`陪伴 +${DAILY_INTERACTION_XP.mood}`);
+    showToastBadge(`陪伴 +${DAILY_INTERACTION_XP.mood} XP`);
   };
 
-  // --- Level-Unlocked Interactive Perks (Lv.2 / Lv.3 / Lv.4 / Lv.5) ---
+  // --- Interactive 3-Choice Mystery Box (Replaces Boring Performance System) ---
+  const handleToggleMysteryBox = () => {
+    setShowMysteryStage((prev) => {
+      const next = !prev;
+      if (next) {
+        setActiveSkit(null);
+        setActiveTalisman(null);
+        setDrawnSlip(null);
+        setMysteryResult(null);
+      }
+      return next;
+    });
+  };
+
+  const handlePickMysteryVessel = (vesselIdx: number) => {
+    if (shakingVesselIdx !== null) return;
+    setShakingVesselIdx(vesselIdx);
+    if (mysteryTimerRef.current) window.clearTimeout(mysteryTimerRef.current);
+
+    mysteryTimerRef.current = window.setTimeout(() => {
+      const pool = MASCOT_MYSTERY_BOX_OUTCOMES[activeMascot];
+      const cursor = mysteryCursorRef.current[activeMascot];
+      const pickIdx = (cursor + vesselIdx * 3) % pool.length;
+      mysteryCursorRef.current[activeMascot] = cursor + 1;
+      const outcome = pool[pickIdx];
+      const xpAwarded = onClaimMysteryBox(outcome.bonusXp);
+
+      setShakingVesselIdx(null);
+      setMysteryResult({ vesselIdx, outcome, xpAwarded });
+      setPoseKey(outcome.rarity === "大吉彩蛋" ? "blush" : "celebrate");
+      setSpeechTag(`${mysterySpec.boxName} · ${outcome.rarity}`);
+      setSpeechLine(outcome.line);
+      triggerBounce("mystery");
+      showToastBadge(
+        xpAwarded ? `${outcome.rarity} +${outcome.bonusXp} XP` : `${outcome.rarity}（純趣味試玩）`
+      );
+    }, prefersReduced ? 60 : 380);
+  };
+
+  // --- Level-Unlocked Interactive Perks (Lv.2 / Lv.4 / Lv.5) ---
   const handlePlayTrioSkit = () => {
     if (tier.level < 2) {
       showLockedPerkFeedback(2, "三靈小劇場");
@@ -371,26 +488,12 @@ export function CompanionDockCard({
     setActiveSkit(skit);
     setDrawnSlip(null);
     setActiveTalisman(null);
+    setShowMysteryStage(false);
     setPoseKey("happy");
     setSpeechTag(`Lv.2 三靈小劇場 · ${skit.title}`);
     setSpeechLine(skit.lines[0]?.text ?? "");
     triggerBounce("skit");
     showToastBadge("劇場開演");
-  };
-
-  const handlePerformSignatureTrick = () => {
-    if (tier.level < 3) {
-      showLockedPerkFeedback(3, `${mascot.hiddenTalent.name}才藝秀`);
-      return;
-    }
-    const pool = MASCOT_SIGNATURE_TRICKS[activeMascot];
-    const idx = trickCursorRef.current[activeMascot] % pool.length;
-    trickCursorRef.current[activeMascot] += 1;
-    setPoseKey("trick");
-    setSpeechTag(`Lv.3 專屬才藝 · ${mascot.hiddenTalent.name}`);
-    setSpeechLine(pool[idx]);
-    triggerBounce("trick");
-    showToastBadge(mascot.hiddenTalent.name);
   };
 
   const handleDrawTalisman = () => {
@@ -405,6 +508,7 @@ export function CompanionDockCard({
     setActiveTalisman(talisman);
     setActiveSkit(null);
     setDrawnSlip(null);
+    setShowMysteryStage(false);
     setPoseKey("celebrate");
     setSpeechTag(`Lv.4 御守錦囊 · ${talisman.title}`);
     setSpeechLine(talisman.guidance);
@@ -421,10 +525,10 @@ export function CompanionDockCard({
     const idx = lv5CursorRef.current[activeMascot] % pool.length;
     lv5CursorRef.current[activeMascot] += 1;
     setPoseKey("zen");
-    setSpeechTag(`Lv.5 千年靈契 · ${mascot.nameZh}的心底話`);
+    setSpeechTag(`Lv.5 ${tier.title} · ${mascot.nameZh}的心底話`);
     setSpeechLine(pool[idx]);
     triggerBounce("mood");
-    showToastBadge("千年靈契");
+    showToastBadge(tier.badgeTitle);
   };
 
   const activeSpriteSrc = mascot.poseSprites[poseKey] || mascot.avatarSrc;
@@ -443,7 +547,7 @@ export function CompanionDockCard({
       aria-label="書房靈獸陪伴閣"
       className="surface-card rounded-2xl border border-[var(--border-subtle)] p-4 sm:p-5 space-y-3.5"
     >
-      {/* Header: Title + Interactive Bond Level Pill + Honorary Seal (Lv.5) + Mascot Trio Switcher */}
+      {/* Header: Title + Individual Mascot Level Pill + Switcher with Per-Mascot Levels + Dossier & Help */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-wrap">
           <h2 className="font-serif-editorial text-[14.5px] font-bold text-[var(--text-main)] tracking-[0.04em]">
@@ -451,9 +555,12 @@ export function CompanionDockCard({
           </h2>
           <button
             type="button"
-            onClick={() => setShowBondPerks((v) => !v)}
+            onClick={() => {
+              setShowBondPerks((v) => !v);
+              setShowHelp(false);
+            }}
             aria-expanded={showBondPerks}
-            title="檢視各等級解鎖獎勵與權益"
+            title={`檢視${mascot.nameZh}獨立等級解鎖獎勵與三靈養成總覽`}
             className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
               showBondPerks
                 ? "pill-gold border border-[var(--accent-gold)]/60"
@@ -461,7 +568,7 @@ export function CompanionDockCard({
             }`}
           >
             <span>
-              Lv.{tier.level} {tier.title}
+              {mascot.nameZh} Lv.{tier.level} {tier.title}
             </span>
             <Sparkles className="w-2.5 h-2.5" />
           </button>
@@ -483,24 +590,34 @@ export function CompanionDockCard({
           )}
         </div>
 
-        <div className="flex items-center gap-1.5">
-          {/* Mascot Trio Switcher */}
+        <div className="flex items-center gap-1.5 flex-wrap">
+          {/* Mascot Trio Switcher with Individual Live Levels */}
           <div className="inline-flex items-center gap-1 p-0.5 rounded-xl surface-elevated border border-[var(--border-subtle)]">
             {MASCOT_ORDER.map((id) => {
               const spec = GENSHU_MASCOT_TRIO[id];
               const isSelected = id === activeMascot;
+              const indivLv = resolveCompanionBondTier(mascotBondXp[id] ?? 0, id).tier.level;
               return (
                 <button
                   key={id}
                   type="button"
                   onClick={() => onSelectMascot(id)}
-                  className={`px-2 py-1 rounded-lg text-[11px] font-serif-editorial transition-colors cursor-pointer ${
+                  className={`px-2 py-1 rounded-lg text-[11px] font-serif-editorial inline-flex items-center gap-1 transition-colors cursor-pointer ${
                     isSelected
                       ? "bg-[var(--accent-brand)] text-white font-bold"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
                   }`}
                 >
-                  {spec.nameZh}
+                  <span>{spec.nameZh}</span>
+                  <span
+                    className={`text-[9px] font-mono px-1 rounded ${
+                      isSelected
+                        ? "bg-white/20 text-white"
+                        : "bg-[var(--bg-card)] text-[var(--text-muted)]"
+                    }`}
+                  >
+                    L{indivLv}
+                  </span>
                 </button>
               );
             })}
@@ -508,7 +625,10 @@ export function CompanionDockCard({
 
           <button
             type="button"
-            onClick={() => setShowDossier((v) => !v)}
+            onClick={() => {
+              setShowDossier((v) => !v);
+              setShowHelp(false);
+            }}
             aria-expanded={showDossier}
             className={`px-2 py-1 rounded-xl border text-[10.5px] font-serif-editorial inline-flex items-center gap-1 transition-colors cursor-pointer ${
               showDossier
@@ -519,10 +639,99 @@ export function CompanionDockCard({
             <BookOpen className="w-3 h-3" />
             <span className="hidden sm:inline">檔案</span>
           </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setShowHelp((v) => !v);
+              setShowDossier(false);
+              setShowBondPerks(false);
+            }}
+            aria-expanded={showHelp}
+            title="靈獸系統玩法與規則說明"
+            className={`px-2 py-1 rounded-xl border text-[10.5px] font-serif-editorial inline-flex items-center gap-1 transition-colors cursor-pointer ${
+              showHelp
+                ? "pill-brand border-[var(--accent-brand)]/60 font-bold"
+                : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+            }`}
+          >
+            <HelpCircle className="w-3 h-3" />
+            <span className="hidden sm:inline">說明</span>
+          </button>
         </div>
       </div>
 
-      {/* Expandable Bond Level Unlock Roadmap (Lv.1 -> Lv.5) */}
+      {/* Expandable Page Help & Gameplay Guide */}
+      <AnimatePresence>
+        {showHelp && (
+          <m.div
+            initial={prefersReduced ? false : { opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
+            transition={{ duration: 0.24, ease: SONG_EASE }}
+            className="overflow-hidden"
+          >
+            <div className="rounded-xl surface-elevated border border-[var(--accent-brand)]/40 p-3.5 space-y-2.5 text-[11px]">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <img
+                    src="/mascot/emblems/study-guide-scroll.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className="w-5 h-5 object-contain shrink-0 select-none"
+                  />
+                  <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
+                    書房靈獸系統玩法與升級說明
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowHelp(false)}
+                  className="text-[10px] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                >
+                  收合
+                </button>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5 space-y-1">
+                  <p className="font-serif-editorial font-bold text-[var(--text-main)]">
+                    01 · 三靈獨立等級與專屬被動
+                  </p>
+                  <p className="text-[10.5px] text-[var(--text-secondary)] leading-relaxed">
+                    玄小狐、樞小鶴、窯小猊各自獨立累積默契 XP 與 5 階稱號：玄小狐抽「一言籤」附帶毒舌解籤彩蛋、樞小鶴定心落印額外 +1 XP、窯小猊餵小麻糬額外 +1 XP。
+                  </p>
+                </div>
+                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5 space-y-1">
+                  <p className="font-serif-editorial font-bold text-[var(--text-main)]">
+                    02 · 摸摸頭連擊 Combo（x3 / x5）
+                  </p>
+                  <p className="text-[10.5px] text-[var(--text-secondary)] leading-relaxed">
+                    3 秒內連續點擊靈獸本體或「摸摸頭」可堆疊心動連擊，第 3 次與第 5 次會觸發專屬害羞新動作圖與隱藏反應（今日額滿後仍可無限連擊解壓）。
+                  </p>
+                </div>
+                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5 space-y-1">
+                  <p className="font-serif-editorial font-bold text-[var(--text-main)]">
+                    03 · 三選一靈感盲盒
+                  </p>
+                  <p className="text-[10.5px] text-[var(--text-secondary)] leading-relaxed">
+                    點擊下方「靈感盲盒」可從 3 件宋窯器物（茶盞／星箋／窯珠）任選其一敲開驚喜，最高獲得大吉彩蛋 +3 XP；靈獸達 Lv.3 後每日可開次數升級為 2 次。
+                  </p>
+                </div>
+                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5 space-y-1">
+                  <p className="font-serif-editorial font-bold text-[var(--text-main)]">
+                    04 · 每日配額、定心印與 20 項成就
+                  </p>
+                  <p className="text-[10.5px] text-[var(--text-secondary)] leading-relaxed">
+                    各項互動默契配額於每日午夜重置；完成每日五項互動可累積「書房日課滿貫」，搭配定心呼吸或木魚敲擊可點亮 14 日硃砂印曆與 20 枚成就徽章。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </m.div>
+        )}
+      </AnimatePresence>
+
+      {/* Expandable Individual Mascot Bond Level Roadmap + Trio Overview */}
       <AnimatePresence>
         {showBondPerks && (
           <m.div
@@ -532,19 +741,65 @@ export function CompanionDockCard({
             transition={{ duration: 0.24, ease: SONG_EASE }}
             className="overflow-hidden"
           >
-            <div className="rounded-xl surface-elevated border border-[var(--accent-brand)]/35 p-3.5 space-y-2.5 text-[11px]">
+            <div className="rounded-xl surface-elevated border border-[var(--accent-brand)]/35 p-3.5 space-y-3 text-[11px]">
+              {/* Side-by-side 3-Mascot Independent Level Comparison */}
+              <div className="grid grid-cols-3 gap-1.5">
+                {MASCOT_ORDER.map((id) => {
+                  const spec = GENSHU_MASCOT_TRIO[id];
+                  const xpVal = mascotBondXp[id] ?? 0;
+                  const info = resolveCompanionBondTier(xpVal, id);
+                  const isCur = id === activeMascot;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => onSelectMascot(id)}
+                      className={`rounded-lg border px-2 py-1.5 text-left transition-colors cursor-pointer ${
+                        isCur
+                          ? "bg-[var(--bg-card)] border-[var(--accent-brand)]/60"
+                          : "bg-[var(--bg-card)]/60 border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-serif-editorial font-bold text-[11px] text-[var(--text-main)] truncate">
+                          {spec.nameZh}
+                        </span>
+                        <span className="text-[9.5px] font-mono tone-brand font-bold">
+                          Lv.{info.tier.level}
+                        </span>
+                      </div>
+                      <p className="text-[9.5px] text-[var(--text-muted)] truncate mt-0.5">
+                        {info.tier.title} · {xpVal} XP
+                      </p>
+                      <div className="mt-1 h-1 rounded-full bg-[var(--border-subtle)] overflow-hidden">
+                        <div
+                          className="h-full bg-[var(--accent-brand)]"
+                          style={{ width: `${info.progressPct}%` }}
+                        />
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
-                  靈獸默契等級解鎖圖鑑
+                <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)] inline-flex items-center gap-1.5">
+                  <img
+                    src="/mascot/emblems/level-up-halo.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className="w-4 h-4 object-contain"
+                  />
+                  {mascot.nameZh}專屬 5 階成長圖鑑
                 </span>
                 <span className="text-[10px] font-mono text-[var(--text-muted)]">
                   {tier.level < 5
-                    ? `目前 ${bondXp} XP · 距 Lv.${tier.level + 1} 還差 ${toNext} XP`
-                    : `已達滿級 Lv.5（${bondXp} XP）· 全特權已解鎖`}
+                    ? `目前 ${activeMascotXp} XP · 距 Lv.${tier.level + 1} 還差 ${toNext} XP`
+                    : `已達滿級 Lv.5（${activeMascotXp} XP）· 全特權已解鎖`}
                 </span>
               </div>
               <div className="space-y-1.5">
-                {COMPANION_BOND_TIERS.map((t) => {
+                {activeTierList.map((t) => {
                   const unlocked = tier.level >= t.level;
                   const isCurrent = tier.level === t.level;
                   return (
@@ -633,16 +888,16 @@ export function CompanionDockCard({
                 {mascot.domain}
               </p>
               <p className="text-[var(--text-secondary)] leading-relaxed">
+                <span className="font-semibold text-[var(--text-main)]">專屬被動：</span>
+                {mascot.passiveBonus.name}——{mascot.passiveBonus.desc}
+              </p>
+              <p className="text-[var(--text-secondary)] leading-relaxed">
                 <span className="font-semibold text-[var(--text-main)]">最愛點心：</span>
                 {favoriteSnack.name}（{favoriteSnack.desc}）
               </p>
               <p className="text-[var(--text-secondary)] leading-relaxed">
                 <span className="font-semibold text-[var(--text-main)]">反差萌小秘密：</span>
                 {mascot.quirk}
-              </p>
-              <p className="text-[var(--text-secondary)] leading-relaxed">
-                <span className="font-semibold text-[var(--text-main)]">專屬才藝（Lv.3）：</span>
-                {mascot.hiddenTalent.name}——{mascot.hiddenTalent.desc}
               </p>
 
               {tier.level >= 2 ? (
@@ -656,7 +911,10 @@ export function CompanionDockCard({
                       對書房夥伴的真心吐槽：
                     </span>
                     {otherMascots.map((otherId) => (
-                      <p key={otherId} className="text-[11px] text-[var(--text-secondary)] pl-2 border-l-2 border-[var(--accent-brand)]/35">
+                      <p
+                        key={otherId}
+                        className="text-[11px] text-[var(--text-secondary)] pl-2 border-l-2 border-[var(--accent-brand)]/35"
+                      >
                         <strong className="text-[var(--text-main)]">
                           評 {GENSHU_MASCOT_TRIO[otherId].nameZh}：
                         </strong>
@@ -667,14 +925,14 @@ export function CompanionDockCard({
                 </div>
               ) : (
                 <p className="text-[10.5px] text-[var(--text-muted)] italic">
-                  默契升至 Lv.2 案頭知己，解鎖「小小地雷」與「三靈互相吐槽卷宗」。
+                  {mascot.nameZh}升至 Lv.2（{activeTierList[1]?.title}），解鎖「小小地雷」與「三靈互相吐槽卷宗」。
                 </p>
               )}
 
               {tier.level >= 5 ? (
                 <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--accent-gold)]/45 p-2.5 text-[11px] text-[var(--text-secondary)] leading-relaxed">
                   <span className="font-serif-editorial font-bold tone-gold block mb-0.5">
-                    千年靈契 · 給你的心底話
+                    {tier.title} · 給你的心底話
                   </span>
                   {mascot.innerVoice}
                 </div>
@@ -695,7 +953,7 @@ export function CompanionDockCard({
         )}
       </AnimatePresence>
 
-      {/* Mascot Multi-Pose Stage (9 Poses + Lv.4 Rotating Orbital Aura) + Live Speech Bubble */}
+      {/* Mascot Multi-Pose Stage (9 Poses incl. Blush Combo + Lv.4 Orbital Aura) + Live Speech Bubble */}
       <div className="flex items-start gap-3.5 rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5">
         <div className="relative shrink-0">
           {/* Lv.4+ Unlocked Song-Kiln Rotating Star-Orbit Aura Ring */}
@@ -734,7 +992,7 @@ export function CompanionDockCard({
           <button
             type="button"
             onClick={handlePet}
-            aria-label={`摸摸${mascot.nameZh}`}
+            aria-label={`摸摸${mascot.nameZh}（連點可觸發心動連擊）`}
             className="relative w-16 h-16 sm:w-[76px] sm:h-[76px] flex items-center justify-center cursor-pointer select-none focus:outline-none"
           >
             <m.img
@@ -745,7 +1003,29 @@ export function CompanionDockCard({
             />
           </button>
 
-          {/* Floating +XP / Trick Micro Badge */}
+          {/* Live Petting Combo Indicator Pill */}
+          <AnimatePresence>
+            {comboCount >= 2 && (
+              <m.div
+                key={`combo-${comboCount}`}
+                initial={{ opacity: 0, scale: 0.7 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.7 }}
+                transition={{ duration: 0.22, ease: SONG_EASE }}
+                className="pointer-events-none absolute -bottom-1.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-[var(--bg-card)] border border-[var(--accent-cinnabar)]/55 text-[9.5px] font-mono font-bold tone-cinnabar whitespace-nowrap"
+              >
+                <img
+                  src="/mascot/emblems/combo-heart-seal.svg"
+                  alt=""
+                  aria-hidden="true"
+                  className="w-3 h-3 object-contain"
+                />
+                <span>x{comboCount}</span>
+              </m.div>
+            )}
+          </AnimatePresence>
+
+          {/* Floating +XP / Combo Micro Badge */}
           <AnimatePresence>
             {floatingFeedback && (
               <m.span
@@ -770,7 +1050,7 @@ export function CompanionDockCard({
             <button
               type="button"
               onClick={() => setShowBondPerks((v) => !v)}
-              title="點擊查看等級解鎖圖鑑"
+              title={`點擊查看${mascot.nameZh}升級進度`}
               className="flex items-center gap-1.5 shrink-0 cursor-pointer"
             >
               <div className="w-16 h-1.5 rounded-full bg-[var(--border-subtle)] overflow-hidden">
@@ -780,7 +1060,7 @@ export function CompanionDockCard({
                 />
               </div>
               <span className="text-[9.5px] font-mono text-[var(--text-muted)]">
-                {bondXp}
+                {activeMascotXp} XP
               </span>
             </button>
           </div>
@@ -798,11 +1078,10 @@ export function CompanionDockCard({
             </m.p>
           </AnimatePresence>
 
-          {activeName && (
-            <p className="text-[10px] text-[var(--text-muted)]">
-              {mascot.nameZh}正陪著{activeName}在玄樞書房小憩，每日互動額度午夜重置。
-            </p>
-          )}
+          <p className="text-[10px] text-[var(--text-muted)] truncate">
+            {activeName ? `${mascot.nameZh}正陪著${activeName} · ` : ""}
+            專屬被動：{mascot.passiveBonus.name}
+          </p>
         </div>
       </div>
 
@@ -814,7 +1093,7 @@ export function CompanionDockCard({
           onClick={handlePet}
           className={`rounded-xl surface-elevated border py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer transition-colors ${
             petLeft === 0
-              ? "border-[var(--border-subtle)] opacity-70"
+              ? "border-[var(--border-subtle)] opacity-85"
               : "border-[var(--border-subtle)] hover:border-[var(--accent-cinnabar)]/60"
           }`}
         >
@@ -823,7 +1102,7 @@ export function CompanionDockCard({
             摸摸頭
           </span>
           <span className="text-[9px] font-mono text-[var(--text-muted)] leading-none">
-            {petLeft > 0 ? `${petLeft}/${effectiveLimits.pet}` : "已滿"}
+            {petLeft > 0 ? `${petLeft}/${effectiveLimits.pet}` : "可連擊"}
           </span>
         </m.button>
 
@@ -905,13 +1184,34 @@ export function CompanionDockCard({
             {sealedToday ? "再定心" : "定心印"}
           </span>
           <span className="text-[9px] font-mono opacity-80 leading-none">
-            {sealedToday ? "可續練" : "+5 XP"}
+            {sealedToday ? "可續練" : activeMascot === "shuhe" ? "+6 XP" : "+5 XP"}
           </span>
         </m.button>
       </div>
 
-      {/* Level-Unlocked Special Companion Perks Strip (Lv.2 / Lv.3 / Lv.4 / Lv.5) */}
+      {/* Special Interactive Strip: Mystery Box (Lv.1+) / Trio Skit (Lv.2) / Talisman (Lv.4) / Lv.5 Whisper */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+        <button
+          type="button"
+          onClick={handleToggleMysteryBox}
+          aria-expanded={showMysteryStage}
+          className={`rounded-xl border px-2.5 py-1.5 flex items-center justify-between gap-1.5 text-left transition-colors cursor-pointer ${
+            showMysteryStage
+              ? "pill-gold border-[var(--accent-gold)]/70"
+              : "surface-elevated border-[var(--accent-gold)]/45 hover:border-[var(--accent-gold)]"
+          }`}
+        >
+          <div className="flex items-center gap-1.5 min-w-0">
+            <Gift className="w-3.5 h-3.5 tone-gold shrink-0" />
+            <span className="text-[10.5px] font-serif-editorial font-bold text-[var(--text-main)] truncate">
+              靈感盲盒
+            </span>
+          </div>
+          <span className="text-[9px] font-mono tone-gold shrink-0">
+            {mysteryLeft}/{mysteryLimit}
+          </span>
+        </button>
+
         <button
           type="button"
           onClick={handlePlayTrioSkit}
@@ -929,26 +1229,6 @@ export function CompanionDockCard({
           </div>
           <span className="text-[9px] font-mono text-[var(--text-muted)] shrink-0 inline-flex items-center gap-0.5">
             {tier.level >= 2 ? "Lv.2" : <Lock className="w-2.5 h-2.5" />}
-          </span>
-        </button>
-
-        <button
-          type="button"
-          onClick={handlePerformSignatureTrick}
-          className={`rounded-xl border px-2.5 py-1.5 flex items-center justify-between gap-1.5 text-left transition-colors cursor-pointer ${
-            tier.level >= 3
-              ? "surface-elevated border-[var(--accent-gold)]/45 hover:border-[var(--accent-gold)]"
-              : "surface-elevated border-[var(--border-subtle)] opacity-70"
-          }`}
-        >
-          <div className="flex items-center gap-1.5 min-w-0">
-            <Wand2 className="w-3.5 h-3.5 tone-gold shrink-0" />
-            <span className="text-[10.5px] font-serif-editorial font-bold text-[var(--text-main)] truncate">
-              專屬才藝秀
-            </span>
-          </div>
-          <span className="text-[9px] font-mono text-[var(--text-muted)] shrink-0 inline-flex items-center gap-0.5">
-            {tier.level >= 3 ? "Lv.3" : <Lock className="w-2.5 h-2.5" />}
           </span>
         </button>
 
@@ -992,6 +1272,101 @@ export function CompanionDockCard({
           </span>
         </button>
       </div>
+
+      {/* Inline Interactive 3-Choice Song-Kiln Mystery Box Mini-Game */}
+      <AnimatePresence>
+        {showMysteryStage && (
+          <m.div
+            key={`mystery-${activeMascot}`}
+            initial={prefersReduced ? false : { opacity: 0, height: 0, y: -4 }}
+            animate={{ opacity: 1, height: "auto", y: 0 }}
+            exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
+            transition={{ duration: 0.26, ease: SONG_EASE }}
+            className="overflow-hidden"
+          >
+            <div className="rounded-xl surface-elevated border border-[var(--accent-gold)]/45 p-3.5 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span className="font-serif-editorial text-xs font-bold tone-gold">
+                    {mascot.nameZh} · {mysterySpec.boxName}
+                  </span>
+                  <p className="text-[10.5px] text-[var(--text-muted)] mt-0.5">
+                    {mysterySpec.subtitle}
+                  </p>
+                </div>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                  今日剩餘 {mysteryLeft}/{mysteryLimit} 次{tier.level < 3 ? "（Lv.3 升至 2 次）" : ""}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2">
+                {mysterySpec.vesselLabels.map((label, idx) => {
+                  const isShaking = shakingVesselIdx === idx;
+                  const isPicked = mysteryResult?.vesselIdx === idx;
+                  return (
+                    <m.button
+                      key={label}
+                      type="button"
+                      disabled={shakingVesselIdx !== null}
+                      onClick={() => handlePickMysteryVessel(idx)}
+                      whileHover={prefersReduced ? undefined : { y: -3, scale: 1.03 }}
+                      whileTap={prefersReduced ? undefined : { scale: 0.94 }}
+                      animate={
+                        isShaking && !prefersReduced
+                          ? { rotate: [-8, 8, -10, 10, -5, 5, 0], scale: [1, 1.08, 0.96, 1.06, 1] }
+                          : isPicked && !prefersReduced
+                          ? { scale: [0.95, 1.05, 1] }
+                          : undefined
+                      }
+                      transition={{ duration: 0.36, ease: SONG_EASE }}
+                      className={`rounded-xl border p-2.5 flex flex-col items-center gap-1.5 cursor-pointer transition-colors ${
+                        isPicked
+                          ? "bg-[var(--bg-card)] border-[var(--accent-gold)]"
+                          : "bg-[var(--bg-card)]/75 border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60"
+                      }`}
+                    >
+                      <img
+                        src={mysterySpec.emblemSrc}
+                        alt=""
+                        aria-hidden="true"
+                        className="w-9 h-9 object-contain select-none"
+                      />
+                      <span className="text-[11px] font-serif-editorial font-bold text-[var(--text-main)]">
+                        {label}
+                      </span>
+                      <span className="text-[9.5px] text-[var(--text-muted)]">
+                        {isShaking ? "開啟中…" : isPicked ? "已揭曉" : "點我翻開"}
+                      </span>
+                    </m.button>
+                  );
+                })}
+              </div>
+
+              {mysteryResult && (
+                <m.div
+                  initial={prefersReduced ? false : { opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.22, ease: SONG_EASE }}
+                  className="rounded-lg bg-[var(--bg-card)] border border-[var(--accent-gold)]/50 px-3 py-2 space-y-1"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)]">
+                      {mysteryResult.outcome.title}
+                    </span>
+                    <span className="px-1.5 py-0.5 rounded pill-cinnabar text-[9.5px] font-mono font-bold">
+                      {mysteryResult.outcome.rarity}
+                      {mysteryResult.xpAwarded ? ` +${mysteryResult.outcome.bonusXp} XP` : " · 試玩"}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                    {mysteryResult.outcome.line}
+                  </p>
+                </m.div>
+              )}
+            </div>
+          </m.div>
+        )}
+      </AnimatePresence>
 
       {/* Inline Lv.2 Trio Mini-Theater Card */}
       <AnimatePresence>
@@ -1082,11 +1457,11 @@ export function CompanionDockCard({
         )}
       </AnimatePresence>
 
-      {/* Inline Drawn Fortune Slip Card with Gold Fortune Tube Emblem */}
+      {/* Inline Drawn Fortune Slip Card with Gold Fortune Tube Emblem + Xuan-Hu Passive Bonus */}
       <AnimatePresence>
         {drawnSlip && (
           <m.div
-            key={drawnSlip.id}
+            key={drawnSlip.slip.id}
             initial={prefersReduced ? false : { opacity: 0, height: 0, y: -4 }}
             animate={{ opacity: 1, height: "auto", y: 0 }}
             exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
@@ -1102,22 +1477,27 @@ export function CompanionDockCard({
                   className="w-8 h-8 object-contain select-none"
                 />
                 <span className="px-1.5 py-0.5 rounded-md pill-cinnabar border border-[var(--accent-cinnabar)]/40 font-serif-editorial text-[10px] font-bold leading-none">
-                  {drawnSlip.rank}
+                  {drawnSlip.slip.rank}
                 </span>
               </div>
               <div className="min-w-0 flex-1 space-y-0.5">
                 <div className="flex items-center gap-1.5">
                   <Sparkles className="w-3 h-3 tone-gold shrink-0" />
                   <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)]">
-                    {drawnSlip.title}
+                    {drawnSlip.slip.title}
                   </span>
                 </div>
                 <p className="font-serif-editorial text-[11.5px] text-[var(--text-secondary)]">
-                  「{drawnSlip.verse}」
+                  「{drawnSlip.slip.verse}」
                 </p>
                 <p className="text-[11px] text-[var(--text-muted)] leading-snug">
-                  {drawnSlip.tip}
+                  {drawnSlip.slip.tip}
                 </p>
+                {drawnSlip.xuanhuBonus && (
+                  <p className="pt-1 text-[10.5px] tone-brand leading-snug font-serif-editorial">
+                    {drawnSlip.xuanhuBonus}
+                  </p>
+                )}
               </div>
             </div>
           </m.div>
@@ -1129,20 +1509,20 @@ export function CompanionDockCard({
         <span className="text-[10.5px] text-[var(--text-muted)] shrink-0 mr-0.5">
           此刻心情（剩 {moodLeft}/{effectiveLimits.mood}）：
         </span>
-        {COMPANION_MOOD_OPTIONS.map((m) => {
-          const active = selectedMood === m.id;
+        {COMPANION_MOOD_OPTIONS.map((moodOpt) => {
+          const active = selectedMood === moodOpt.id;
           return (
             <button
-              key={m.id}
+              key={moodOpt.id}
               type="button"
-              onClick={() => handleSelectMood(m.id)}
+              onClick={() => handleSelectMood(moodOpt.id)}
               className={`px-2.5 py-1 rounded-full border text-[10.5px] transition-colors cursor-pointer ${
                 active
                   ? "pill-brand border-[var(--accent-brand)] font-bold"
                   : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
               }`}
             >
-              {m.label}
+              {moodOpt.label}
             </button>
           );
         })}
