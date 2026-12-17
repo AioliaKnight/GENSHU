@@ -1702,7 +1702,7 @@ export async function run(ctx) {
     assert.equal(boundaryTst.conventionVariance?.hourPillarVaries, true, "Boundary-crossing birth must flag hourPillarVaries=true");
 
     // v12.37: Verify combined BaZi + ZiWei thick-chart pack (v2.2), palace-specific ZiWei self-hua & 3-layer overlay, and BaZi luck drilldown
-    assert.ok(jsonStr.includes('"genshu-ai-chart-pack/v2.3"'), "AI Export schema must be genshu-ai-chart-pack/v2.3");
+    assert.ok(jsonStr.includes('"genshu-ai-chart-pack/v2.4"'), "AI Export schema must be genshu-ai-chart-pack/v2.4");
     assert.ok(jsonStr.includes('"dayMasterDamping"'), "AI Export JSON must include dayMasterDamping profile");
     assert.ok(bundle.markdownPrompt.includes("日主阻尼校準"), "AI Export Markdown must include Day-Master Damping guidance");
     assert.equal(bundle.markdownPrompt.includes("[object Object]"), false, "AI Export Markdown must never emit [object Object]");
@@ -1755,6 +1755,32 @@ export async function run(ctx) {
     const hk1943 = detectHistoricalDst(1943, 8, 15, 114.17, 8, 22.32);
     assert.equal(hk1943.active, true, "Hong Kong 1943 wartime UTC+9/DST must be active");
     assert.equal(hk1943.offsetMin, -60, "Hong Kong 1943 wartime offset must be -60 min");
+
+    // v12.43: Verify dual-shichen ZiWei MingGong comparison (Clock vs True Solar) & dual-polarity Five-Element constitution prompt
+    assert.ok(bundle.markdownPrompt.includes("五行失衡雙向體質提示（非醫療）"), "AI Export Markdown must include dual-polarity Five-Element constitution hint");
+    assert.ok(jsonStr.includes('"realLifeCalibrationSummary"'), "AI Export JSON must include realLifeCalibrationSummary");
+    const sgCross = runUnifiedAnalysis({
+      date: "1993-04-08",
+      time: "23:34",
+      gender: "male",
+      longitude: 103.82,
+      latitude: 1.35,
+      timezoneOffset: 8,
+      targetYear: 2025,
+    });
+    const sgBundle = buildAiPromptBundle(sgCross, "CrossTest", "all", { includeExtendedEngines: false });
+    assert.ok(sgBundle.markdownPrompt.includes("紫微雙時辰對照（鐘錶時 vs 真太陽時）"), "Cross-shichen chart must emit dual ZiWei MingGong comparison");
+    assert.ok(Boolean(sgBundle.structuredJson.ziwei?.alternateClockZiWei), "Cross-shichen JSON must include ziwei.alternateClockZiWei");
+    const hkImbal = runUnifiedAnalysis({
+      date: "1956-09-03",
+      time: "18:00",
+      gender: "male",
+      longitude: 114.17,
+      latitude: 22.32,
+      timezoneOffset: 8,
+      targetYear: 2026,
+    });
+    assert.ok(hkImbal.masterSynthesis.realLifeCalibration.elementStress.wellnessPlainAdvice.includes("過旺主耗") && hkImbal.masterSynthesis.realLifeCalibration.elementStress.wellnessPlainAdvice.includes("偏枯受克"), "Imbalanced chart must output dual-polarity excess + deficiency constitution guidance");
     assert.ok(bundle.markdownPrompt.includes("紫微核心六宮三方四正會照"), "AI Export must include ZiWei tri-square thick layer");
     assert.ok(bundle.markdownPrompt.includes("紫微本命 × 大限 × 流年疊宮四化交會"), "AI Export must include ZiWei 3-layer SiHua overlay");
     const { analyzeZiWeiFlyingStarMaster } = await import("@/lib/engines/ziweiFlyingStarMasterEngine");

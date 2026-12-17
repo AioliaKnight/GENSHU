@@ -1,5 +1,16 @@
 # Changelog
 
+## [v12.43] - 2026-12-17
+### BaziQA 2025–2026 實測修補：紫微雙時辰命宮對照與五行失衡雙向體質提示（`genshu-ai-chart-pack/v2.4`）
+- **跨時辰邊界「紫微雙時辰命宮對照」（`aiChartExportEngine.ts`）**：
+  - 針對 BaziQA 2025–2026 盲測（16 盤中 7 盤跨時辰交界、紫微出題 20 題僅 30.0%，尤以馬來西亞 P006 晚子時切盤最為明顯），當 `conventionVariance` 偵測跨越時柱或日柱交界時，自動同步排算並並列「真太陽時盤（預設）」與「表定鐘錶時盤（港台／馬來西亞紫微實務常用）」兩組命宮地支、干支、主星（含空宮借星）、身宮與五行局，同步寫入 `structuredJson.ziwei.alternateClockZiWei`。
+- **五行失衡「過旺主耗 × 偏枯受克」雙向體質提示（`baziRealLifeCalibrationEngine.ts`、`aiChartExportEngine.ts`）**：
+  - 針對 2025–2026 健康題（16.7%）單邊推論盲點（如金 54% vs 木 0% 僅看缺木忽略過旺金氣），為 `ELEMENT_STRESS_MAP` 補齊傳統五行對應軸（肝膽與筋目疏泄／心脈與睡眠節律／脾胃與代謝消化／肺系呼吸與皮膚／腎系體力與恢復），並改為並列「過旺主耗」與「偏枯受克」雙向提醒（嚴格維持非醫療定位）。
+- **AI 命盤上下文包升級至 `genshu-ai-chart-pack/v2.4`**：
+  - Tier 1 新增「五行失衡雙向體質提示（非醫療）」與「紫微雙時辰對照」，並將 `realLifeCalibrationSummary` 同步寫入 `structuredJson`；Conditional SRP 第 3 階段新增雙時辰與雙向體質核對規範。
+- **回歸測試與內部文件同步（`scripts/tests/01-classic-engines.mjs`、`AGENTS.md`、`ARCHITECTURE.md`、`docs/AI_DEVELOPER_GUIDE.md`、`docs/README.md`）**：
+  - 於 Test #77 升級 schema 斷言至 `genshu-ai-chart-pack/v2.4`，並補齊跨時辰 `alternateClockZiWei` 與極端失衡盤雙向體質（過旺主耗／偏枯受克）自動化斷言。
+
 ## [v12.42] - 2026-12-17
 ### BaziQA v2.3.0 技術報告最後三塊拼圖：港澳戰時夏令時、旬空／十二長生白話導讀與平淡現實基準線
 - **補齊港澳 1941–1945 戰時 UTC+9／夏令時（`trueSolarTime.ts`）**：

@@ -11,21 +11,26 @@ import { detectVedicYogas } from "./vedicYogaAndCompatEngine";
 import { calculateQizhengSiyu } from "./qizhengAndAcgEngine";
 import { buildNatalKabbalahProfile } from "./natalKabbalahEngine";
 import { buildAstroDeepAnalysis } from "./astroDeepAnalysisEngine";
+import { astro } from "iztro";
+import { computeTenGod } from "../utils/ganZhiCore";
 import {
   computeDayMasterDampingProfile,
   evaluateMultiYearEventSignals,
   type DayMasterDampingProfile,
   type MultiYearEventReport,
 } from "./baziMultiYearEventEngine";
+import { buildRealLifeCalibrationReport } from "./baziRealLifeCalibrationEngine";
 
 /**
  * AI-Ready Structured Chart Context Pack Exporter (MCP / LLM Zero-Hallucination Prompt Pack)
  * Formats deterministic BaZi, ZiWei, Western Natal, Human Design, and auxiliary engines
  * into clean Markdown + JSON payloads ready for Claude / ChatGPT / Gemini / Cursor.
  *
- * v12.39 (genshu-ai-chart-pack/v2.3):
+ * v12.43 (genshu-ai-chart-pack/v2.4):
  * - Tiered Hierarchical Weighting (Tier 1 Core Chassis 65% > Tier 2 Personality Cross-Check 25% > Tier 3 Auxiliary Cap 10%)
  * - Deterministic Day-Master Pressure Damping (prevents over-assertive/entrepreneurial bias on weak/pressured Day Masters)
+ * - Cross-Shichen Dual ZiWei MingGong Comparison (Clock Time vs. True Solar Time for HK/TW/MY convention variance)
+ * - Dual-Polarity Five-Element Constitution & Stress Check (both excessive dominant & deficient/absent elements)
  * - Optional Multi-Year Candidate Pre-Computation (`candidateYears`: BaZi +rel. × ZiWei 3-Layer SiHua × K-Line × Heluo)
  */
 
@@ -43,6 +48,71 @@ export interface AiChartExportBundle {
   generatedAt: string;
   markdownPrompt: string;
   structuredJson: Record<string, unknown>;
+}
+
+export interface AlternateClockZiWeiSummary {
+  clockTime: string;
+  clockShichenName: string;
+  fiveElementsClass: string;
+  mingPalaceBranch: string;
+  mingPalaceStem: string;
+  shenPalaceName: string;
+  majorStars: string[];
+  borrowedFrom?: string;
+}
+
+function computeAlternateClockZiWei(
+  civilTime: string | undefined,
+  gender: "male" | "female"
+): AlternateClockZiWeiSummary | null {
+  if (!civilTime) return null;
+  const m = civilTime.match(/^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})/);
+  if (!m) return null;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  const hh = Number(m[4]);
+  const clockShichenIdx = hh === 0 ? 0 : hh === 23 ? 12 : Math.floor((hh + 1) / 2);
+  const shichenLabels = [
+    "早子時 (00:00-01:00)",
+    "丑時 (01:00-03:00)",
+    "寅時 (03:00-05:00)",
+    "卯時 (05:00-07:00)",
+    "辰時 (07:00-09:00)",
+    "巳時 (09:00-11:00)",
+    "午時 (11:00-13:00)",
+    "未時 (13:00-15:00)",
+    "申時 (15:00-17:00)",
+    "酉時 (17:00-19:00)",
+    "戌時 (19:00-21:00)",
+    "亥時 (21:00-23:00)",
+    "晚子時 (23:00-24:00)",
+  ];
+  try {
+    const astrolabe = astro.bySolar(`${year}-${month}-${day}`, clockShichenIdx, gender === "male" ? "男" : "女", true, "zh-TW");
+    const mingIdx = astrolabe.palaces.findIndex((p) => p.name === "命宮");
+    if (mingIdx < 0) return null;
+    const mingP = astrolabe.palaces[mingIdx];
+    const oppP = astrolabe.palaces[(mingIdx + 6) % 12];
+    const bodyP = astrolabe.palaces.find((p) => p.isBodyPalace);
+    const nativeStars = (mingP.majorStars || []).map((s) => `${s.name}${s.brightness || ""}${s.mutagen ? `(化${s.mutagen})` : ""}`);
+    const isEmpty = nativeStars.length === 0;
+    const borrowedStars = isEmpty && oppP?.majorStars?.length
+      ? oppP.majorStars.map((s) => `${s.name}${s.brightness || ""}${s.mutagen ? `(化${s.mutagen})` : ""}`)
+      : [];
+    return {
+      clockTime: civilTime,
+      clockShichenName: shichenLabels[clockShichenIdx] || "",
+      fiveElementsClass: astrolabe.fiveElementsClass,
+      mingPalaceBranch: mingP.earthlyBranch,
+      mingPalaceStem: mingP.heavenlyStem,
+      shenPalaceName: bodyP?.name || "—",
+      majorStars: isEmpty ? borrowedStars : nativeStars,
+      ...(isEmpty && oppP ? { borrowedFrom: oppP.name } : {}),
+    };
+  } catch {
+    return null;
+  }
 }
 
 export function buildAiPromptBundle(
@@ -103,6 +173,28 @@ export function buildAiPromptBundle(
     ziwei: zw,
     natalChart: natal,
     humanDesign: hd,
+  });
+
+  // Cross-shichen dual ZiWei MingGong comparison (Clock Time vs True Solar Time)
+  const alternateClockZiWei: AlternateClockZiWeiSummary | null =
+    convVar && (convVar.hourPillarVaries || convVar.dayPillarVaries)
+      ? computeAlternateClockZiWei(bazi.trueSolar?.civilTime, gender)
+      : null;
+
+  // Dual-polarity Five-Element constitution & stress summary (non-medical)
+  const annualGz = computeSexagenaryYearPillar(currentYear);
+  const branchMainStem: Record<string, string> = {
+    子: "癸", 丑: "己", 寅: "甲", 卯: "乙", 辰: "戊", 巳: "丙",
+    午: "丁", 未: "己", 申: "庚", 酉: "辛", 戌: "戊", 亥: "壬",
+  };
+  const rlcReport = buildRealLifeCalibrationReport({
+    bazi,
+    ziwei: zw,
+    targetYear: currentYear,
+    annualGanZhi: annualGz,
+    annualGanTenGod: computeTenGod(bazi.dayMaster.gan, annualGz[0] || "甲"),
+    annualZhiTenGod: computeTenGod(bazi.dayMaster.gan, branchMainStem[annualGz[1] || "子"] || "癸"),
+    gender,
   });
 
   // Optional Multi-Year Deterministic Pre-computation
@@ -201,6 +293,7 @@ export function buildAiPromptBundle(
         severity: ov.severity,
         layers: ov.layers,
       })),
+      ...(alternateClockZiWei ? { alternateClockZiWei } : {}),
     },
   };
 
@@ -226,7 +319,12 @@ export function buildAiPromptBundle(
   };
 
   const structuredJson: Record<string, unknown> = {
-    schema: "genshu-ai-chart-pack/v2.3",
+    schema: "genshu-ai-chart-pack/v2.4",
+    realLifeCalibrationSummary: {
+      elementStress: rlcReport.elementStress,
+      earlyOrigin: rlcReport.earlyOrigin.earlyDaYunSummary,
+      marriageQuadrant: rlcReport.marriageReality.quadrant,
+    },
     reasoningProtocol: "conditional-srp-3stage-tiered-damped",
     subject: userName,
     scope,
@@ -238,7 +336,7 @@ export function buildAiPromptBundle(
   };
 
   const mdLines: string[] = [
-    `# GENSHU · 玄樞｜${userName}・分層加權標準化精算命盤上下文包（v2.3，請直接引用以下確定性數據，勿自行重排）`,
+    `# GENSHU · 玄樞｜${userName}・分層加權標準化精算命盤上下文包（v2.4，請直接引用以下確定性數據，勿自行重排）`,
     "",
   ];
 
@@ -280,7 +378,17 @@ export function buildAiPromptBundle(
             }交界，分析時請優先核實出生記憶與相鄰時辰。`,
           ]
         : []),
+      `- **五行失衡雙向體質提示（非醫療）**：${rlcReport.elementStress.stressLevel}負荷（最旺 ${rlcReport.elementStress.dominantElement}／最弱 ${rlcReport.elementStress.weakestElement}）｜${rlcReport.elementStress.wellnessPlainAdvice}`,
       `- **紫微斗數**：${eastBlock.ziwei.fiveElementsClass}｜命宮地支：${eastBlock.ziwei.mingPalaceBranch}｜身宮：${eastBlock.ziwei.shenPalaceName}｜格局：${eastBlock.ziwei.patterns.join("、")}`,
+      ...(alternateClockZiWei && convVar
+        ? [
+            `- **紫微雙時辰對照（鐘錶時 vs 真太陽時）**：真太陽時盤（預設，${convVar.trueSolarShichenName}）命宮於【${eastBlock.ziwei.mingPalaceBranch}】｜表定鐘錶時盤（港台／馬來西亞紫微實務常用，${alternateClockZiWei.clockShichenName}）命宮於【${alternateClockZiWei.mingPalaceBranch}】（${alternateClockZiWei.mingPalaceStem}${alternateClockZiWei.mingPalaceBranch}・主星：${
+              alternateClockZiWei.borrowedFrom
+                ? `空宮借${alternateClockZiWei.borrowedFrom}[${alternateClockZiWei.majorStars.join("、")}]`
+                : alternateClockZiWei.majorStars.join("、") || "無主星"
+            }；身宮：${alternateClockZiWei.shenPalaceName}；${alternateClockZiWei.fiveElementsClass}）。`,
+          ]
+        : []),
       `- **本命四化**：${eastBlock.ziwei.natalSiHua.join("、")}`,
       `- **運限疊宮定位**：${zwFlying.decadalOverlayNote}`,
       ...(eastBlock.ziwei.selfHua.length > 0
@@ -336,11 +444,11 @@ export function buildAiPromptBundle(
   }
 
   mdLines.push(
-    "## 條件式三階段結構化推理與主從反過擬合協議（Conditional SRP × Tiered v2.3）",
+    "## 條件式三階段結構化推理與主從反過擬合協議（Conditional SRP × Tiered v2.4）",
     "- **主從權重鐵律**：Tier 1（八字日主強弱、喜忌、+rel. 沖刑、紫微四化疊宮）佔 65%；Tier 2（西洋星盤緊密相位、人類圖）佔 25%；Tier 3（吠陀／奇門／河洛／七政／卡巴拉）總計上限 10%。當 Tier 1 顯示身弱逢官殺或財多身弱時，嚴禁因 Tier 3 出現多個強勢格局而高估創業或冒險衝動。",
     "1. **量化掃描（Quantitative Scan）**：先核對日主強弱、阻尼係數、喜用忌神與大運流年切入點，同時對照紫微核心六宮三方四正與生年四化。",
     "2. **衝突定級與多年份疊宮鎖定（Severity & Multi-Year Overlay）**：優先鎖定第 2／3 級緊貼沖刑、伏吟、天剋地沖與紫微三代疊忌／雙祿共振，直接引用上方預計算數據，勿自行心算歷史干支。",
-    "3. **雙盤互證與平淡現實基準線（Anti-Drama Guardrail）**：若某論斷僅出現在 Tier 3 輔助體系卻與 Tier 1 日主阻尼相左，一律以 Tier 1 為主；若當年度無明顯 L2/L3 沖刑與高壓疊忌，優先採平淡寫實日常判斷，絕不因選項較長或故事戲劇化而過度腦補。",
+    "3. **雙盤互證、體質雙向核對與平淡現實基準線（Anti-Drama Guardrail）**：若某論斷僅出現在 Tier 3 輔助體系卻與 Tier 1 日主阻尼相左，一律以 Tier 1 為主；跨時辰邊界須同時核對「真太陽時」與「鐘錶時」兩組紫微命宮，切勿單邊鎖死；檢視健康／體質傾向時須並列「過旺主耗」與「偏枯受克」雙向五行軸，勿因單一平穩流年忽略原局長期失衡；若當年度無明顯 L2/L3 沖刑與高壓疊忌，優先採平淡寫實日常判斷，絕不因選項較長或故事戲劇化而過度腦補。",
   );
 
   return {

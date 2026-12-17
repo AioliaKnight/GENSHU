@@ -34,32 +34,38 @@ const ELEMENTS: ElementName[] = ["木", "火", "土", "金", "水"];
 const ELEMENT_STRESS_MAP: Record<
   ElementName,
   {
+    organAxis: string;
     excessNote: string;
     deficiencyNote: string;
     resetAction: string;
   }
 > = {
   木: {
+    organAxis: "肝膽與筋目疏泄",
     excessNote: "木氣偏旺時，念頭與企劃容易停不下來，也較常因直率或急躁產生摩擦。",
     deficiencyNote: "木氣偏弱時，容易缺乏推進動能或卡在反覆猶豫、難以踏出第一步。",
     resetAction: "安排規律戶外步行、拉伸放鬆肩頸，並把複雜目標拆成每週單一任務。",
   },
   火: {
+    organAxis: "心脈與睡眠節律",
     excessNote: "火氣偏旺時，情緒升溫快、神經容易緊繃，長期透支易出現睡眠淺與焦躁。",
     deficiencyNote: "火氣偏弱時，表達與熱情較慢熱，容易把疲倦或低落悶在心裡不說。",
     resetAction: "建立固定就寢時間、睡前降低螢幕刺激，白天多接觸自然光維持節律。",
   },
   土: {
+    organAxis: "脾胃與代謝消化",
     excessNote: "土氣偏旺時，思慮容易反覆打轉、把別人的責任往身上攬而造成沉重感。",
     deficiencyNote: "土氣偏弱時，生活與財務容易缺乏穩定支點，變動期間更易感到焦慮。",
     resetAction: "維持三餐與作息固定、定期整理居住與財務帳目，用可視秩序安撫思緒。",
   },
   金: {
+    organAxis: "肺系呼吸與皮膚",
     excessNote: "金氣偏旺時，標準過高、容易對自己與他人過度苛求，精神長期處於緊繃。",
     deficiencyNote: "金氣偏弱時，遇到取捨容易心軟拖延，難以果斷設立人際與時間邊界。",
     resetAction: "每週列出「停止清單」主動減負，並練習用溫和而明確的句型說不。",
   },
   水: {
+    organAxis: "腎系體力與恢復",
     excessNote: "水氣偏旺時，思緒流動過快、容易過度聯想未來風險，進而耗損專注與體力。",
     deficiencyNote: "水氣偏弱時，容易越忙越僵硬、忽略留白與補充精力，久了產生耗竭感。",
     resetAction: "保留每天 20 分鐘離線安靜時段，定期補水與進行低強度有氧活動。",
@@ -422,7 +428,12 @@ export function buildRealLifeCalibrationReport(params: {
       ? "中"
       : "低";
 
-  const stressInfo = ELEMENT_STRESS_MAP[maxPct >= 42 ? maxEl : minEl];
+  const domInfo = ELEMENT_STRESS_MAP[maxEl];
+  const weakInfo = ELEMENT_STRESS_MAP[minEl];
+  const dualPolaritySummary =
+    maxPct >= 42 || minPct <= 6
+      ? `雙向體質觀察（並列過旺與偏枯，勿單邊推論）——過旺主耗：${maxEl}（${Math.round(maxPct)}%，對應${domInfo.organAxis}）；偏枯受克：${minEl}（${Math.round(minPct)}%，對應${weakInfo.organAxis}）。`
+      : "";
   const elementStress: RealLifeElementStressAlert = {
     stressLevel,
     dominantElement: `${maxEl}（${Math.round(maxPct)}%）`,
@@ -432,12 +443,14 @@ export function buildRealLifeCalibrationReport(params: {
         ? triggerReasons.join("；")
         : "今年五行與流年張力均在平穩範圍內，無明顯偏枯引動。",
     wellnessPlainAdvice:
-      maxPct >= 42
-        ? `${stressInfo.excessNote} 建議：${stressInfo.resetAction}`
+      maxPct >= 42 && minPct <= 6
+        ? `${dualPolaritySummary}${domInfo.excessNote}${weakInfo.deficiencyNote} 建議：${domInfo.resetAction}`
+        : maxPct >= 42
+        ? `${dualPolaritySummary}${domInfo.excessNote} 建議：${domInfo.resetAction}`
         : minPct <= 6
-        ? `${stressInfo.deficiencyNote} 建議：${stressInfo.resetAction}`
-        : `整體五行結構相對均衡，${stressInfo.resetAction}`,
-    boundaryNote: "註：此為作息與情緒節律之非醫療提醒；若持續感到身心不適，請優先尋求合格醫療與心理專業協助。",
+        ? `${dualPolaritySummary}${weakInfo.deficiencyNote} 建議：${weakInfo.resetAction}`
+        : `整體五行結構相對均衡，${domInfo.resetAction}`,
+    boundaryNote: "註：此為傳統五行體質傾向與作息節律之非醫療提醒；若持續感到身心不適，請優先尋求合格醫療與心理專業協助。",
   };
 
   // --- 4. 4-Quadrant Marriage Reality Classifier ---
