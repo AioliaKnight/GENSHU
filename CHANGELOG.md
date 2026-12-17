@@ -2,6 +2,13 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.85.1] - 2026-12-17
+
+### Fixed — BaZi Studio Edge-Case Hardening
+- **Unknown-Time Isolation (`hourPillarExcluded`)**: Skips unknown hour pillar in `buildDaYunDrilldown` alerts, top/bottom stem-branch SVG arcs, and masks the hour row in `buildBaziAiMarkdownExport` to prevent false alerts or external LLM hallucination.
+- **Chart/Year Switch State Sync**: Added `useEffect` reset in `BaziLuckDrilldownCard.tsx` so switching birth charts or target year automatically re-focuses the active DaYun decade and target year.
+- **Clipboard Fallback & Timer Cleanup**: Added `document.execCommand("copy")` fallback and `useRef` unmount timer cleanup for the Hero "複製命盤給 AI" button in `BaziPanel.tsx`.
+
 ## [v11.85] - 2026-12-17
 
 ### Added & Enhanced — BaZi Studio GitHub 2026 Open-Source Benchmark Upgrade (`/bazi`)

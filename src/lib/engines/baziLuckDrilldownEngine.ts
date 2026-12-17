@@ -220,6 +220,7 @@ export function buildDaYunDrilldown(
     }
 
     for (const p of bazi.pillars) {
+      if (bazi.hourPillarExcluded && p.label === "時柱") continue;
       if (p.ganZhi === gz) {
         alerts.push({
           id: `fuyin-${p.label}-${year}`,
@@ -522,6 +523,9 @@ export function buildBaziAiMarkdownExport(
     "| 柱位 | 干支 | 天干十神 | 地支藏干（十神） | 納音 | 星運（十二長生） | 旬空 | 柱內神煞 |",
     "| --- | --- | --- | --- | --- | --- | --- | --- |",
     ...bazi.pillars.map((p) => {
+      if (bazi.hourPillarExcluded && p.label === "時柱") {
+        return "| 時柱（未定） | — | — | — | — | — | — | 出生時辰未定，已隔離排除 |";
+      }
       const hidden = p.hiddenStems.map((h) => `${h.gan}(${h.tenGod})`).join("、");
       const ss = (p.pillarShenSha || []).slice(0, 5).join("、") || "—";
       return `| ${p.label} | **${p.ganZhi}** | ${p.tenGod} | ${hidden} | ${p.naYin} | ${p.lifeStage} | ${p.kongWang} | ${ss} |`;

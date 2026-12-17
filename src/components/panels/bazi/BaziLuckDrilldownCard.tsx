@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import type { BaziResult } from "@/lib/types";
 import { buildDaYunDrilldown } from "@/lib/engines/baziLuckDrilldownEngine";
 import { EL_COLOR } from "@/components/panels/bazi/baziHelpers";
@@ -36,6 +36,11 @@ export function BaziLuckDrilldownCard({
   );
 
   const [selectedYear, setSelectedYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    setSelectedDaYunIdx(defaultDaYunIdx);
+    setSelectedYear(null);
+  }, [defaultDaYunIdx, bazi.solarText, activeYear]);
 
   const activeLiuNian = useMemo(() => {
     if (selectedYear !== null) {

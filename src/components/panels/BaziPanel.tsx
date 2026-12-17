@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
 import type { BaziResult, ElementName, NameologyResult } from "@/lib/types";
@@ -86,17 +86,49 @@ export function BaziPanel({
 
   const tongGuan = useMemo(() => analyzeWuXingTongGuan(bazi), [bazi]);
   const activeBridgeEl: ElementName = tongGuan.bridgeElement || dayMaster.xiYong[0] || "木";
-  const stemArcs = detectStemArcs(bazi.pillars.map((p) => p.gan));
-  const pillarArcs = detectPillarArcs(bazi.pillars.map((p) => p.zhi));
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  const activePillarsForArcs = bazi.hourPillarExcluded ? bazi.pillars.slice(0, 3) : bazi.pillars;
+  const stemArcs = detectStemArcs(activePillarsForArcs.map((p) => p.gan));
+  const pillarArcs = detectPillarArcs(activePillarsForArcs.map((p) => p.zhi));
 
   const handleCopyAiChart = async () => {
+    const md = buildBaziAiMarkdownExport(bazi, activeYear, activeBridgeEl);
+    let copied = false;
     try {
-      const md = buildBaziAiMarkdownExport(bazi, activeYear, activeBridgeEl);
-      await navigator.clipboard.writeText(md);
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        await navigator.clipboard.writeText(md);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+    if (!copied) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = md;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        copied = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch {
+        copied = false;
+      }
+    }
+    if (copied) {
       setCopiedAiPrompt(true);
       toast.success("已複製確定性八字命盤（含五階用神仲裁與大運流年），可直接貼給 AI 深度解讀");
-      setTimeout(() => setCopiedAiPrompt(false), 2200);
-    } catch {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopiedAiPrompt(false), 2200);
+    } else {
       toast.error("瀏覽器不支援自動複製，請手動確認剪貼簿權限");
     }
   };
