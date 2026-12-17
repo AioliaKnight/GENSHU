@@ -232,32 +232,32 @@ export function LivingChartMarketingLanding({
     summary: string;
   }> = [
     {
-      tab: "pulse",
+      tab: "radar",
       code: "01",
-      title: "01 · 今日打卡",
+      title: "01 · 未來預測",
+      count: 6,
+      summary: "30 天 3D 互動預測曲線、3 秒直覺問答、即時自學習權重與進階決策沙盤。",
+    },
+    {
+      tab: "pulse",
+      code: "02",
+      title: "02 · 每日驗證",
       count: 3,
       summary: "每天 15 秒一題微校準、28 天節氣能量牆與月度預測回顧對帳。",
     },
     {
       tab: "checkup",
-      code: "02",
-      title: "02 · 身心與心理測評",
+      code: "03",
+      title: "03 · 準度校準",
       count: 5,
-      summary: "三合一心理測驗（IPIP 五大、榮格八維、決策修復）、生時校準、五行紫微與 30 秒狀態快篩。",
+      summary: "3D 心理星圖互動測評（五大、榮格、決策）、生時校準、五行紫微與 30 秒狀態快篩。",
     },
     {
       tab: "explore",
-      code: "03",
-      title: "03 · 人生路線",
-      count: 5,
-      summary: "衝刺或守成指南、平行路線模擬、宜居城市配對、五運六氣與時辰定盤。",
-    },
-    {
-      tab: "radar",
       code: "04",
-      title: "04 · 專屬導航",
-      count: 7,
-      summary: "五行實測氣機、十神張力、四層用神切換、安全誤差範圍與今日調候方案。",
+      title: "04 · 路線模擬",
+      count: 5,
+      summary: "衝刺或守成指南、三條平行路線模擬、宜居城市配對、五運六氣與時辰定盤。",
     },
   ];
 

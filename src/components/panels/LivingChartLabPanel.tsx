@@ -58,7 +58,7 @@ import {
   restoreLivingChartBackupToBrowser,
   updateMetaphysicalLivingState,
 } from "@/lib/engines/livingChartFacade";
-import type { DailyEmaEntry } from "@/lib/engines/dailyEmaPulseEngine";
+import { getLocalDateKey, type DailyEmaEntry } from "@/lib/engines/dailyEmaPulseEngine";
 import {
   LabPillarFooterNav,
   LabPillarJumpBar,
@@ -137,7 +137,8 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
   const [activeTab, setActiveTab] = useState<UnifiedLabTab>("radar");
   const [showDeepForecastTools, setShowDeepForecastTools] = useState(false);
-  const [checkupSubTab, setCheckupSubTab] = useState<"structure" | "wellbeing" | "all">("all");
+  const [heroPulseSignal, setHeroPulseSignal] = useState(0);
+  const [checkupSubTab, setCheckupSubTab] = useState<"psych" | "structure" | "wellbeing" | "all">("psych");
   const [radarSubView, setRadarSubView] = useState<"overview" | "decisions" | "rhythm">("overview");
   const [showLegacyPsychLab, setShowLegacyPsychLab] = useState(false);
   const [backupNotice, setBackupNotice] = useState<string | null>(null);
@@ -196,8 +197,13 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
     anchorId: string,
   ) => {
     setActiveTab(tab);
-    if (tab === "checkup") setCheckupSubTab("all");
+    if (tab === "checkup") {
+      if (anchorId === "lab-mod-psych-suite") setCheckupSubTab("psych");
+      else if (anchorId === "lab-mod-psych-v4") setCheckupSubTab("wellbeing");
+      else setCheckupSubTab("structure");
+    }
     if (tab === "radar") {
+      setShowDeepForecastTools(true);
       if (anchorId === "lab-mod-nscm-v8" || anchorId === "lab-mod-nscm-v9") {
         setRadarSubView("decisions");
       } else if (anchorId === "lab-mod-cosinor" || anchorId === "lab-mod-scm") {
@@ -469,11 +475,16 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
     () => computeActiveInferenceCompass(analysis, living.posteriorVector),
     [analysis, living.posteriorVector],
   );
+  const todayPulseDone = useMemo(() => {
+    const today = getLocalDateKey();
+    return emaEntries.some((e) => e.dateKey === today);
+  }, [emaEntries]);
 
   return (
-    <div className="living-lab-stage relative space-y-5 pb-20 md:pb-6 overflow-x-clip">
+    <div className="living-lab-stage relative space-y-4 pb-20 md:pb-6 overflow-x-clip">
       <InteractiveCosmicField palette="auto" density={28} className="pointer-events-none absolute inset-0 w-full h-full opacity-45 z-0" />
       <LivingChart3DObservatoryHero
+        activeTab={activeTab}
         priorVector={prior.vector}
         posteriorVector={living.posteriorVector}
         confidencePct={living.overallConfidencePct}
@@ -481,8 +492,11 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         precisionGainPct={psychSuiteEval.irt.precisionGainPct}
         answeredPsychCount={psychSuiteEval.irt.answeredTotal}
         totalPsychCount={psychSuiteEval.irt.totalQuestions}
+        todayPulseDone={todayPulseDone}
         archetypeHeadline={psychSuiteEval.synthesisHeadline}
         statusLabel={statusLabel}
+        pulseSignal={heroPulseSignal}
+        onSelectTab={handleSelectTab}
         onJumpToPsychSuite={() => handleJumpToModule("checkup", "lab-mod-psych-suite")}
         onJumpToPulse={() => handleSelectTab("pulse")}
       />
@@ -535,16 +549,48 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       )}
 
       {activeTab === "checkup" && (
-        <div className="space-y-5">
-          <LabPillarJumpBar tab="checkup" />
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[11px] font-bold text-[var(--accent-brand)]">
+              03 · 準度校準
+            </span>
+            <div className="flex flex-wrap items-center gap-1">
+              {[
+                { id: "psych" as const, label: "3D 心理星圖" },
+                { id: "structure" as const, label: "生時 × 五行紫微" },
+                { id: "wellbeing" as const, label: "30 秒狀態快篩" },
+                { id: "all" as const, label: "全部展開" },
+              ].map((t) => {
+                const active = checkupSubTab === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setCheckupSubTab(t.id)}
+                    className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                      active
+                        ? "btn-imperial"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-          <LivingChartPsychSuiteCard
-            analysis={analysis}
-            answers={psychSuiteAnswers}
-            onChangeAnswers={handleChangePsychSuite}
-            evaluation={psychSuiteEval}
-          />
-
+          {(checkupSubTab === "psych" || checkupSubTab === "all") && (
+            <LivingChartPsychSuiteCard
+              analysis={analysis}
+              answers={psychSuiteAnswers}
+              onChangeAnswers={(next) => {
+                handleChangePsychSuite(next);
+                setHeroPulseSignal((n) => n + 1);
+              }}
+              evaluation={psychSuiteEval}
+            />
+          )}
 
           {(checkupSubTab === "structure" || checkupSubTab === "all") && (
             <NeuroSymbolicCheckupStage
@@ -583,6 +629,8 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         analysis={analysis}
         living={living}
         cosinor={cosinor}
+        onCalibrated={() => setHeroPulseSignal((n) => n + 1)}
+        onNextStep={() => handleSelectTab("pulse")}
       />
 
       {/* Progressive Disclosure Toggle: Keep primary view ultra-clean unless user requests deep cards */}

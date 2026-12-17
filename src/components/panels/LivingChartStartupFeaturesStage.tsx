@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import { ActiveInferenceCompassCard } from "@/components/panels/ActiveInferenceCompassCard";
-import { LabPillarJumpBar } from "@/components/panels/LivingChartWorkspaceNav";
 import type { AxisVector } from "@/lib/engines/computationalMetaphysicsEngine";
 import {
   computeAnthropologicalLifeStage,
@@ -41,8 +40,8 @@ export function LivingChartStartupFeaturesStage({
   livingVector: AxisVector;
   onNextStage: () => void;
 }) {
-  type ExploreFocus = "curve_compass" | "worldline_rect" | "culture_rhythm" | "all";
-  const [focus, setFocus] = useState<ExploreFocus>("all");
+  type ExploreFocus = "compass_worldline" | "culture_rhythm" | "all";
+  const [focus, setFocus] = useState<ExploreFocus>("compass_worldline");
   const [dilemma, setDilemma] = useState<WorldlineDilemmaId>("career_leap");
   const [cues, setCues] = useState<BirthRectificationCues>({
     majorChangeBefore30: "unsure",
@@ -76,25 +75,21 @@ export function LivingChartStartupFeaturesStage({
     [analysis, cues],
   );
 
-  const showCurve = focus === "curve_compass" || focus === "all";
-  const showWorldline = focus === "worldline_rect" || focus === "all";
+  const showCurve = focus === "compass_worldline" || focus === "all";
+  const showWorldline = focus === "compass_worldline" || focus === "all";
   const showCulture = focus === "culture_rhythm" || focus === "all";
 
   return (
-    <div className="space-y-5">
-      {/* Pillar 03 Jump Bar — all 5 modules visible by default with 1-click anchor jump */}
-      <LabPillarJumpBar tab="explore" />
-
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] px-1">
-        <span className="text-[var(--text-muted)]">
-          檢視篩選（預設顯示全部 5 個新創模組）：
+    <div className="space-y-4">
+      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <span className="font-mono text-[11px] font-bold text-[var(--accent-brand)]">
+          04 · 路線模擬
         </span>
         <div className="flex flex-wrap items-center gap-1">
           {[
-            { id: "all" as ExploreFocus, label: "全部顯示（5）" },
-            { id: "curve_compass" as ExploreFocus, label: "行動節奏指南針" },
-            { id: "worldline_rect" as ExploreFocus, label: "平行路線 × 時辰定盤" },
-            { id: "culture_rhythm" as ExploreFocus, label: "文化 × 五運六氣" },
+            { id: "compass_worldline" as ExploreFocus, label: "行動指南 × 平行路線" },
+            { id: "culture_rhythm" as ExploreFocus, label: "宜居城市 × 五運六氣" },
+            { id: "all" as ExploreFocus, label: "全部展開（5）" },
           ].map((tab) => {
             const active = focus === tab.id;
             return (
@@ -102,11 +97,11 @@ export function LivingChartStartupFeaturesStage({
                 key={tab.id}
                 type="button"
                 onClick={() => setFocus(tab.id)}
-                className="rounded-lg px-2.5 py-1 font-medium transition cursor-pointer"
-                style={{
-                  backgroundColor: active ? "rgba(60, 110, 103, 0.14)" : "transparent",
-                  color: active ? "var(--accent-brand)" : "var(--text-muted)",
-                }}
+                className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                  active
+                    ? "btn-imperial"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
+                }`}
               >
                 {tab.label}
               </button>
@@ -316,8 +311,8 @@ export function LivingChartStartupFeaturesStage({
               className="rounded-2xl border p-4 space-y-2.5 flex flex-col justify-between"
               style={{
                 backgroundColor: b.recommendedTag
-                  ? "rgba(60, 110, 103, 0.08)"
-                  : "rgba(255, 255, 255, 0.72)",
+                  ? "var(--accent-brand-bg)"
+                  : "var(--bg-card-elevated)",
                 borderColor: b.recommendedTag
                   ? "rgba(60, 110, 103, 0.45)"
                   : "var(--border-strong)",

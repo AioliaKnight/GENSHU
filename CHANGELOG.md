@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.30] - 2026-12-17
+### Changed
+- **次世代四步驟預測閉環與導覽統一（`LivingChartWorkspaceNav.tsx` / `LivingChartLabPanel.tsx` / `LivingChartExperimentalSections.tsx`）**：全面對齊主導覽、功能地圖、底部流轉與總覽為單一路徑 `01 · 未來預測 → 02 · 每日驗證 → 03 · 準度校準 → 04 · 路線模擬`，精簡置頂工具列，並為「03 · 準度校準」與「04 · 路線模擬」導入聚焦分段切換，消除長頁面堆疊疲勞與重複跳轉條。
+- **自適應 3D 預測指揮台（`LivingChart3DObservatoryHero.tsx`）**：主頁精簡為緊湊型雙欄 3D 晶體指揮台並內建四步驟引導進度軌與智慧下一步建議；切換至 02–04 分頁時自動收合為單行狀態列，讓主功能直接落於首屏。
+- **次世代 3D 視覺回饋引擎（`PureWhite3DForecastStage.tsx`）**：30 天 3D 預測緞帶新增懸停即時光束準星與浮動 HUD 數值標籤、立體透視／高空軌道 3D 視角切換、作答與驗證時雙環擴散脈衝＋礦彩粒子回饋，以及四軌自學習權重即時變化差值（`+X% / -X%`）與閉環引導按鈕。
+
 ## [v12.29] - 2026-12-17
 ### Removed
 - **刪除手繪人生起伏曲線（`LifeLineOverlayCard`）**：依使用者要求完整移除活盤實驗室中的「手繪人生起伏曲線 × 十年大運疊合圖」滑桿卡片（`src/components/panels/LifeLineOverlayCard.tsx`），同步清理 `LivingChartStartupFeaturesStage`、`LivingChartWorkspaceNav`、`LivingChartExperimentalSections` 與架構文件中的對應掛載、導覽項目與文案，讓「03 · 人生路線」聚焦於行動節奏指南針、平行路線模擬、宜居城市、五運六氣與時辰定盤。

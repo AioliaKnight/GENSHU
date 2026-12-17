@@ -43,13 +43,68 @@ export interface LabPillarCatalog {
   modules: LabModuleDirectoryItem[];
 }
 
+/**
+ * Unified 4-Step Next-Gen Predictive Loop Catalog:
+ * 01 未來預測 (radar) -> 02 每日驗證 (pulse) -> 03 準度校準 (checkup) -> 04 路線模擬 (explore)
+ */
 export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
   {
-    tab: "pulse",
+    tab: "radar",
     pillarCode: "01",
-    title: "今日打卡",
-    shortLabel: "今日打卡",
-    subtitle: "每天花 15 秒紀錄近況，讓系統越來越懂你、月底也能對帳驗證",
+    title: "未來預測",
+    shortLabel: "預測",
+    subtitle: "30 天 3D 互動趨勢曲線、3 秒直覺問答與即時自學習權重",
+    modules: [
+      {
+        id: "metaphysical-core",
+        anchorId: "lab-mod-metaphysical-core",
+        shortLabel: "命理本體活盤",
+        title: "實測五行氣機 × 十神張力 × 用神動態切換",
+        badge: "核心",
+      },
+      {
+        id: "radar-6d",
+        anchorId: "lab-mod-radar-6d",
+        shortLabel: "6D 性格稜柱",
+        title: "先天命盤 vs. 現在的你：6D 雙雷達",
+        badge: "雷達",
+      },
+      {
+        id: "cosinor",
+        anchorId: "lab-mod-cosinor",
+        shortLabel: "七日節律波形",
+        title: "生活里程碑紀錄 × 七日精力起伏波形",
+        badge: "週期",
+      },
+      {
+        id: "scm",
+        anchorId: "lab-mod-scm",
+        shortLabel: "決定前沙盤",
+        title: "重大決定前模擬（風險護欄與翻轉點）",
+        badge: "沙盤",
+      },
+      {
+        id: "nscm-v8",
+        anchorId: "lab-mod-nscm-v8",
+        shortLabel: "安全範圍與行動",
+        title: "安全誤差範圍 × 狀態轉折 × 今日推薦行動",
+        badge: "護欄",
+      },
+      {
+        id: "nscm-v9",
+        anchorId: "lab-mod-nscm-v9",
+        shortLabel: "因果與平衡點",
+        title: "誰在牽動明天 × 轉折對照 × 三項兼顧平衡點",
+        badge: "平衡",
+      },
+    ],
+  },
+  {
+    tab: "pulse",
+    pillarCode: "02",
+    title: "每日驗證",
+    shortLabel: "驗證",
+    subtitle: "15 秒微打卡、28 天節氣能量牆與月度預測實測對帳",
     modules: [
       {
         id: "daily-ema",
@@ -76,15 +131,15 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
   },
   {
     tab: "checkup",
-    pillarCode: "02",
-    title: "身心與心理測評",
-    shortLabel: "身心測評",
-    subtitle: "透過三合一心理測驗、生時穩健檢核與 30 秒快篩，精準校準活盤權重",
+    pillarCode: "03",
+    title: "準度校準",
+    shortLabel: "校準",
+    subtitle: "3D 心理星圖互動測評、生時穩健檢核與 30 秒狀態快篩",
     modules: [
       {
         id: "psych-suite",
         anchorId: "lab-mod-psych-suite",
-        shortLabel: "三合一心理測驗",
+        shortLabel: "3D 心理星圖",
         title: "五大人格 × 榮格認知 × 決策風格互動測驗",
         badge: "測評",
       },
@@ -120,10 +175,10 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
   },
   {
     tab: "explore",
-    pillarCode: "03",
-    title: "人生路線",
-    shortLabel: "人生路線",
-    subtitle: "往哪走最順？對照行動節奏、理想城市與三條平行選擇",
+    pillarCode: "04",
+    title: "路線模擬",
+    shortLabel: "路線",
+    subtitle: "衝刺守成指南針、三條平行路線模擬與宜居城市配對",
     modules: [
       {
         id: "active-inference",
@@ -135,7 +190,7 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
       {
         id: "worldline",
         anchorId: "lab-mod-worldline",
-        shortLabel: "平行世界線模擬",
+        shortLabel: "平行路線模擬",
         title: "平行路線模擬器（3 種策略比較）",
         badge: "模擬",
       },
@@ -162,64 +217,6 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
       },
     ],
   },
-  {
-    tab: "radar",
-    pillarCode: "04",
-    title: "專屬導航",
-    shortLabel: "專屬導航",
-    subtitle: "看看你的六大特質變化、誤差範圍，以及今天最值得做的小事",
-    modules: [
-      {
-        id: "metaphysical-core",
-        anchorId: "lab-mod-metaphysical-core",
-        shortLabel: "命理本體活盤",
-        title: "實測五行氣機 × 十神張力 × 用神動態切換",
-        badge: "核心",
-      },
-      {
-        id: "radar-6d",
-        anchorId: "lab-mod-radar-6d",
-        shortLabel: "6D 性格對比圖",
-        title: "先天命盤 vs. 現在的你：6D 雙雷達",
-        badge: "雷達",
-      },
-      {
-        id: "cat-ecrr",
-        anchorId: "lab-mod-cat-ecrr",
-        shortLabel: "深層互動測評",
-        title: "精選特質題庫 × 親密關係安全感測評",
-        badge: "測評",
-      },
-      {
-        id: "cosinor",
-        anchorId: "lab-mod-cosinor",
-        shortLabel: "七日節律曲線",
-        title: "生活里程碑紀錄 × 七日精力起伏曲線",
-        badge: "週期",
-      },
-      {
-        id: "scm",
-        anchorId: "lab-mod-scm",
-        shortLabel: "決定前模擬",
-        title: "重大決定前模擬（風險護欄與翻轉點）",
-        badge: "沙盤",
-      },
-      {
-        id: "nscm-v8",
-        anchorId: "lab-mod-nscm-v8",
-        shortLabel: "安全範圍與行動",
-        title: "安全誤差範圍 × 狀態轉折 × 今日推薦行動",
-        badge: "護欄",
-      },
-      {
-        id: "nscm-v9",
-        anchorId: "lab-mod-nscm-v9",
-        shortLabel: "因果與平衡點",
-        title: "誰在牽動明天 × 轉折對照 × 三項兼顧平衡點",
-        badge: "平衡",
-      },
-    ],
-  },
 ];
 
 const EMA_STORAGE_KEY = "genshu_daily_ema_entries_v1";
@@ -237,13 +234,12 @@ const PRIMARY_TABS: Array<{
   code: string;
   label: string;
   shortLabel: string;
-  count: number;
   icon: React.ComponentType<{ className?: string }>;
 }> = [
-  { id: "radar", code: "01", label: "未來預測", shortLabel: "預測", count: 7, icon: Radar },
-  { id: "pulse", code: "02", label: "每日驗證", shortLabel: "驗證", count: 3, icon: HeartPulse },
-  { id: "explore", code: "03", label: "路線預測", shortLabel: "路線", count: 6, icon: Rocket },
-  { id: "checkup", code: "04", label: "準度校準", shortLabel: "校準", count: 5, icon: Activity },
+  { id: "radar", code: "01", label: "未來預測", shortLabel: "預測", icon: Radar },
+  { id: "pulse", code: "02", label: "每日驗證", shortLabel: "驗證", icon: HeartPulse },
+  { id: "checkup", code: "03", label: "準度校準", shortLabel: "校準", icon: Activity },
+  { id: "explore", code: "04", label: "路線模擬", shortLabel: "路線", icon: Rocket },
 ];
 
 export function LivingChartWorkspaceNav({
@@ -277,102 +273,93 @@ export function LivingChartWorkspaceNav({
   }, [activeTab]);
 
   return (
-    <div className="space-y-4">
-      {/* Unified Flat Wabi-Sabi CIS v5.0 Sticky Navigation Bar */}
-      <nav
-        aria-label="活盤實驗室主導航"
-        className="sticky top-2 z-30 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)]/95 backdrop-blur-md px-3 py-2.5"
-      >
-        <div className="lab-holo-beam absolute inset-x-0 top-0 pointer-events-none" aria-hidden="true" />
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
-          {/* Primary 4 Pillars: Full-width 4-col grid on mobile (zero clipping), inline track on desktop */}
-          <div className="grid grid-cols-4 lg:inline-flex items-center gap-1 p-1 rounded-lg segmented-track">
-            {PRIMARY_TABS.map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => {
-                    setShowDirectory(false);
-                    onSelectTab(tab.id);
-                  }}
-                  className={`min-h-[38px] inline-flex items-center justify-center gap-1 sm:gap-1.5 rounded-md px-1.5 sm:px-3 py-1.5 text-[11.5px] sm:text-xs font-semibold transition-colors cursor-pointer touch-manipulation ${
-                    isActive
-                      ? "btn-imperial"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
-                  }`}
-                >
-                  <Icon className="h-3.5 w-3.5 shrink-0 hidden sm:inline" />
-                  <span className="truncate sm:hidden">{tab.shortLabel}</span>
-                  <span className="hidden sm:inline">{tab.label}</span>
-                  {tab.id === "pulse" && !todayDone && (
-                    <span
-                      className="h-1.5 w-1.5 rounded-full shrink-0"
-                      style={{
-                        backgroundColor: isActive
-                          ? "var(--btn-primary-text)"
-                          : "var(--accent-gold)",
-                      }}
-                      title="今日尚未完成 15 秒打卡"
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Right: Balanced utility controls (full-width 3-col on mobile, compact inline on desktop) */}
-          <div className="grid grid-cols-3 lg:flex items-center gap-1.5 border-t lg:border-t-0 border-[var(--border-subtle)] pt-2 lg:pt-0 shrink-0">
-            <button
-              type="button"
-              onClick={() => setShowDirectory((v) => !v)}
-              className={`inline-flex items-center justify-center gap-1.5 rounded-md border px-2 py-1.5 text-[11.5px] sm:text-xs font-semibold transition-colors cursor-pointer ${
-                showDirectory
-                  ? "btn-imperial border-transparent"
-                  : "border-[var(--accent-brand)]/45 bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] hover:border-[var(--accent-brand)]"
-              }`}
-            >
-              {showDirectory ? <X className="h-3.5 w-3.5 shrink-0" /> : <LayoutGrid className="h-3.5 w-3.5 shrink-0" />}
-              <span className="truncate">功能地圖</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setShowDirectory(false);
-                onSelectTab("landing");
-              }}
-              className={`inline-flex items-center justify-center gap-1 rounded-md border px-2 py-1.5 text-[11.5px] sm:text-xs font-medium transition-colors cursor-pointer ${
-                activeTab === "landing"
-                  ? "border-[var(--accent-brand)] bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] font-semibold"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
-              }`}
-            >
-              <Sparkles className="h-3.5 w-3.5 shrink-0" />
-              <span>導覽</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setShowDirectory(false);
-                onSelectTab("theory");
-              }}
-              className={`inline-flex items-center justify-center gap-1 rounded-md border px-2 py-1.5 text-[11.5px] sm:text-xs font-medium transition-colors cursor-pointer ${
-                activeTab === "theory"
-                  ? "border-[var(--accent-brand)] bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] font-semibold"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
-              }`}
-            >
-              <BookOpen className="h-3.5 w-3.5 shrink-0" />
-              <span>白皮書</span>
-            </button>
-          </div>
+    <nav
+      aria-label="活盤實驗室主導航"
+      className="sticky top-2 z-30 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)]/95 backdrop-blur-md px-3 py-2"
+    >
+      <div className="lab-holo-beam absolute inset-x-0 top-0 pointer-events-none" aria-hidden="true" />
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        {/* Primary 4-Step Predictive Loop */}
+        <div className="grid grid-cols-4 sm:inline-flex items-center gap-1 p-1 rounded-xl segmented-track">
+          {PRIMARY_TABS.map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  setShowDirectory(false);
+                  onSelectTab(tab.id);
+                }}
+                className={`min-h-[36px] inline-flex items-center justify-center gap-1.5 rounded-lg px-2 sm:px-3.5 py-1.5 text-[11.5px] sm:text-xs font-semibold transition-colors cursor-pointer touch-manipulation ${
+                  isActive
+                    ? "btn-imperial"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
+                }`}
+              >
+                <span className="hidden md:inline font-mono text-[10px] opacity-75">
+                  {tab.code}
+                </span>
+                <Icon className="h-3.5 w-3.5 shrink-0 hidden sm:inline" />
+                <span className="truncate sm:hidden">{tab.shortLabel}</span>
+                <span className="hidden sm:inline">{tab.label}</span>
+                {tab.id === "pulse" && !todayDone && (
+                  <span
+                    className="h-1.5 w-1.5 rounded-full shrink-0"
+                    style={{
+                      backgroundColor: isActive
+                        ? "var(--btn-primary-text)"
+                        : "var(--accent-gold)",
+                    }}
+                    title="今日尚未完成 15 秒驗證"
+                  />
+                )}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Expandable 17-Module Panorama Directory */}
-        {showDirectory && (
-          <div className="mt-3 pt-3 border-t border-[var(--border-subtle)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {/* Streamlined Utility Controls */}
+        <div className="flex items-center justify-end gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setShowDirectory((v) => !v)}
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11.5px] sm:text-xs font-semibold transition-colors cursor-pointer ${
+              showDirectory
+                ? "btn-imperial border-transparent"
+                : "border-[var(--accent-brand)]/40 bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] hover:border-[var(--accent-brand)]"
+            }`}
+          >
+            {showDirectory ? (
+              <X className="h-3.5 w-3.5 shrink-0" />
+            ) : (
+              <LayoutGrid className="h-3.5 w-3.5 shrink-0" />
+            )}
+            <span>功能地圖</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setShowDirectory(false);
+              onSelectTab("theory");
+            }}
+            className={`inline-flex items-center justify-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11.5px] sm:text-xs font-medium transition-colors cursor-pointer ${
+              activeTab === "theory"
+                ? "border-[var(--accent-brand)] bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] font-semibold"
+                : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+            }`}
+          >
+            <BookOpen className="h-3.5 w-3.5 shrink-0" />
+            <span>白皮書</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Expandable 4-Step Panorama Directory */}
+      {showDirectory && (
+        <div className="mt-3 pt-3 border-t border-[var(--border-subtle)] space-y-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {LAB_PILLAR_CATALOG.map((pillar) => (
               <div
                 key={pillar.tab}
@@ -417,14 +404,30 @@ export function LivingChartWorkspaceNav({
               </div>
             ))}
           </div>
-        )}
-      </nav>
-    </div>
+          <div className="flex items-center justify-between text-[11px] pt-1 border-t border-[var(--border-subtle)]">
+            <span className="text-[var(--text-muted)]">
+              想先看活盤實驗室完整功能總覽與設計理念？
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                setShowDirectory(false);
+                onSelectTab("landing");
+              }}
+              className="inline-flex items-center gap-1 font-semibold text-[var(--accent-brand)] hover:underline cursor-pointer"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>開啟總覽導覽</span>
+            </button>
+          </div>
+        </div>
+      )}
+    </nav>
   );
 }
 
 /**
- * In-pillar smooth-scroll anchor rail so ALL modules remain visible with 1-click jumps
+ * Compact in-pillar anchor rail
  */
 export function LabPillarJumpBar({ tab }: { tab: PrimaryLabPillar }) {
   const pillar = LAB_PILLAR_CATALOG.find((p) => p.tab === tab);
@@ -438,14 +441,14 @@ export function LabPillarJumpBar({ tab }: { tab: PrimaryLabPillar }) {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-      <div className="space-y-0.5">
-        <div className="editorial-eyebrow">
-          第 {pillar.pillarCode} 階段 · 共 {pillar.modules.length} 項工具
-        </div>
-        <div className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
-          {pillar.title} — {pillar.subtitle}
-        </div>
+    <div className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div className="flex items-center gap-2 min-w-0">
+        <span className="font-mono text-[11px] font-bold text-[var(--accent-brand)] shrink-0">
+          {pillar.pillarCode} · {pillar.title}
+        </span>
+        <span className="text-xs text-[var(--text-muted)] truncate hidden md:inline">
+          {pillar.subtitle}
+        </span>
       </div>
       <div className="flex flex-wrap items-center gap-1.5">
         {pillar.modules.map((mod) => (
@@ -453,7 +456,7 @@ export function LabPillarJumpBar({ tab }: { tab: PrimaryLabPillar }) {
             key={mod.id}
             type="button"
             onClick={() => scrollToAnchor(mod.anchorId)}
-            className="inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-main)] transition-colors cursor-pointer"
+            className="inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-main)] transition-colors cursor-pointer"
           >
             {mod.shortLabel}
           </button>
@@ -464,8 +467,7 @@ export function LabPillarJumpBar({ tab }: { tab: PrimaryLabPillar }) {
 }
 
 /**
- * Unmistakable Inter-Pillar Footer Navigation Bar placed at the bottom of EVERY Pillar.
- * Allows effortless Prev / Direct-Any-Pillar / Next transitions in CIS v5.0 styling.
+ * Synchronized Inter-Pillar Footer Navigation Bar following 01 -> 02 -> 03 -> 04
  */
 export function LabPillarFooterNav({
   currentTab,
@@ -484,86 +486,50 @@ export function LabPillarFooterNav({
   const currentPillar = LAB_PILLAR_CATALOG[idx] ?? LAB_PILLAR_CATALOG[0];
 
   return (
-    <div className="antique-frame rounded-xl p-4 sm:p-5 space-y-3.5">
-      {/* Peak-End Closure & Zero-Loss Reassurance */}
-      <div className="space-y-1">
-        <div className="font-serif-editorial text-sm sm:text-[15px] font-bold text-[var(--text-main)]">
-          已完成「{currentPillar.pillarCode}・{currentPillar.title}」檢視，順流前往下一步
-        </div>
-        <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-          你的每日打卡與實驗校準權重皆已自動安全保存在本機，切換分館或關閉頁面皆不會遺失。
-        </p>
-      </div>
-
-      {/* Row 1 (優先): 互動跳轉與主次導航按鈕 */}
+    <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-4 sm:p-5 space-y-3">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-        {prevPillar ? (
-          <button
-            type="button"
-            onClick={() => onSelectTab(prevPillar.tab)}
-            className="inline-flex items-center justify-center sm:justify-start gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-4 py-2.5 text-xs font-semibold text-[var(--text-main)] transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="h-4 w-4 text-[var(--accent-brand)]" />
-            <span>
-              返回 {prevPillar.pillarCode}・{prevPillar.title}
-            </span>
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={() => onSelectTab("landing")}
-            className="inline-flex items-center justify-center sm:justify-start gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-4 py-2.5 text-xs font-semibold text-[var(--text-main)] transition-colors cursor-pointer"
-          >
-            <Sparkles className="h-4 w-4 text-[var(--accent-gold)]" />
-            <span>檢視活盤總覽與說明</span>
-          </button>
-        )}
-
-        <button
-          type="button"
-          onClick={() => onSelectTab(nextPillar.tab)}
-          className="btn-imperial inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold cursor-pointer"
-        >
-          <span>
-            {idx === LAB_PILLAR_CATALOG.length - 1
-              ? `回到 ${nextPillar.pillarCode}・${nextPillar.title}`
-              : `前往下一館：${nextPillar.pillarCode}・${nextPillar.title}`}
-          </span>
-          <ArrowRight className="h-4 w-4" />
-        </button>
-      </div>
-
-      {/* Quick Pillar Pills + Row 3 Internal Flow Meta */}
-      <div className="tier-meta-row justify-between">
-        <div className="flex flex-wrap items-center gap-1.5">
-          {LAB_PILLAR_CATALOG.map((p) => {
-            const active = p.tab === currentTab;
-            return (
-              <button
-                key={p.tab}
-                type="button"
-                onClick={() => onSelectTab(p.tab)}
-                className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold transition-colors cursor-pointer ${
-                  active
-                    ? "border-[var(--accent-brand)] bg-[var(--accent-brand-bg)] text-[var(--accent-brand)]"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
-                }`}
-              >
-                {p.pillarCode} {p.shortLabel}
-              </button>
-            );
-          })}
+        <div className="space-y-0.5">
+          <div className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
+            {currentPillar.pillarCode} · {currentPillar.title} 已即時同步至本機活盤模型
+          </div>
+          <p className="text-xs text-[var(--text-muted)]">
+            所有打卡、問答與驗證權重皆保存在你的裝置中，切換階段不會遺失。
+          </p>
         </div>
-        <span className="tier-meta-item uppercase tracking-[0.1em]">
-          章節 {idx + 1} / {LAB_PILLAR_CATALOG.length}
-        </span>
+
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {prevPillar && (
+            <button
+              type="button"
+              onClick={() => onSelectTab(prevPillar.tab)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-3.5 py-2 text-xs font-semibold text-[var(--text-main)] transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
+              <span>
+                {prevPillar.pillarCode} · {prevPillar.title}
+              </span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => onSelectTab(nextPillar.tab)}
+            className="btn-imperial inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold cursor-pointer"
+          >
+            <span>
+              {idx === LAB_PILLAR_CATALOG.length - 1
+                ? `回到 ${nextPillar.pillarCode} · ${nextPillar.title}`
+                : `下一步：${nextPillar.pillarCode} · ${nextPillar.title}`}
+            </span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
       </div>
     </div>
   );
 }
 
 /**
- * Compact mobile bottom quick-switch bar (md:hidden) — 100% CIS v5.0 Dual-Theme
+ * Compact mobile bottom quick-switch bar (md:hidden)
  */
 export function LivingChartMobileBottomNav({
   activeTab,
