@@ -30,7 +30,11 @@ export type MascotMotionPreset =
   | "giggle-shake"
   | "happy-spin-hop"
   | "zen-ripple"
-  | "head-bob-wink";
+  | "head-bob-wink"
+  | "star-orbit-twirl"
+  | "crane-ballet-hop"
+  | "belly-bounce-roll"
+  | "aura-levitate";
 
 export type MascotAccent = "celadon" | "gold" | "cinnabar";
 
@@ -41,7 +45,9 @@ export type MascotPoseKey =
   | "scroll"
   | "zen"
   | "sleep"
-  | "celebrate";
+  | "celebrate"
+  | "snack"
+  | "trick";
 
 export interface MascotCharacterSpec {
   id: MascotId;
@@ -53,8 +59,13 @@ export interface MascotCharacterSpec {
   avatarSrc: string;
   verbalTics: readonly string[];
   signatureMotto: string;
+  archetypeTag: string;
   favoriteThings: readonly string[];
   quirk: string;
+  petPeeve: string;
+  hiddenTalent: { name: string; desc: string };
+  relationshipNotes: Record<MascotId, string>;
+  innerVoice: string;
   poseSprites: Record<MascotPoseKey, string>;
   traits: readonly string[];
   personality: string;
@@ -71,8 +82,20 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
     avatarSrc: "/mascot/xuanhu-front.png",
     verbalTics: ["嚶嗚", "嗷嗚", "咻咻", "呼嚕嚕"],
     signatureMotto: "「嚶嗚～天機不是用來嚇人的，是用來讓你走得更從容的！」",
+    archetypeTag: "嘴硬心軟的青瓷毒舌軍師",
     favoriteThings: ["把唯一一條蓬鬆大尾巴梳到發亮", "深夜泡青瓷烏龍配古籍", "用冷笑話化解主人的焦慮"],
     quirk: "嘴上說自己是最冷靜的書房軍師，一被摸耳朵後面就會瞬間破功呼嚕嚕翻尾巴。",
+    petPeeve: "最怕有人問「你怎麼沒有九條尾巴？」——會立刻炸毛強調單尾才是宋窯高訂精品。",
+    hiddenTalent: {
+      name: "星環轉扇術",
+      desc: "單爪流暢旋轉青瓷折扇同時眨眼放電，聽說轉滿三圈就能把水逆雜訊通通搧走。",
+    },
+    relationshipNotes: {
+      xuanhu: "本狐照鏡子時常感嘆：怎麼會有聰明又蓬鬆的完美生物呢，嚶嗚。",
+      shuhe: "那隻圓滾滾小鶴每天五點就準時拍翅膀叫起床，吵歸吵，但真的從來沒漏報過吉時。",
+      yaoni: "小猊雖然常常把我的茶酥偷吃掉半塊，但每次主人心情低落，都是牠第一個撲上去翻肚皮。",
+    },
+    innerVoice: "其實我每次裝作漫不經心講冷笑話，都是因為看見你眉頭皺著。你不用永遠表現得那麼堅強，在這裡，你可以放心當個會累也會迷惘的普通人。",
     poseSprites: {
       idle: "/mascot/xuanhu-front.png",
       happy: "/mascot/xuanhu-joy-hop.png",
@@ -81,6 +104,8 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
       zen: "/mascot/xuanhu-zen-tea.png",
       sleep: "/mascot/xuanhu-sleep-curl.png",
       celebrate: "/mascot/xuanhu-lantern-guide.png",
+      snack: "/mascot/xuanhu-pastry-happy.png",
+      trick: "/mascot/xuanhu-fan-twirl.png",
     },
     traits: [
       "嚴格單尾設計：僅一條蓬鬆大尾，尾尖淡硃砂（#DC6046）",
@@ -100,8 +125,20 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
     avatarSrc: "/mascot/shuhe-front.png",
     verbalTics: ["嘎咕", "啾啾", "咕嚕咕嚕", "噗嚕噗嚕", "唳"],
     signatureMotto: "「啾啾！好時辰我幫你盯著，你只管帶著好心情出門就行！」",
+    archetypeTag: "準時碎念又講義氣的圓滾滾快遞官",
     favoriteThings: ["單腳站立假裝自己是青瓷雕像", "準時清晨拍翅膀快遞今日星訊", "炫耀天生不掉漆的丹頂紅冠"],
     quirk: "最在意別人說自己圓滾滾像湯圓，會立刻激動拍翅膀強調「這是羽毛蓬鬆不是胖啦嘎咕！」",
+    petPeeve: "最怕狂風把頭頂那撮羽毛吹成雞冠頭，出門送信前一定要對著茶杯水面照三遍。",
+    hiddenTalent: {
+      name: "金雞單腳搖鈴舞",
+      desc: "單腳穩穩站立同時展翅搖響茶金小銅鈴，清脆鈴音專治賴床、拖延與選擇困難症。",
+    },
+    relationshipNotes: {
+      xuanhu: "玄小狐嘴巴超愛虧我像白湯圓，結果上次我翅膀扭到，牠半夜偷偷幫我泡了兩壺熱薑茶。",
+      shuhe: "嘎咕！全玄樞準時率百分之百的模範幼鶴就是本鶴本人，請給我掌聲！",
+      yaoni: "小猊是我最棒的點心搭檔，每次我把松子糖球滾到桌角，牠都會幫忙用鼻子頂回來。",
+    },
+    innerVoice: "我每天那麼努力準時報時、催你喝水、提醒你吉時，不是想給你壓力，而是希望你知道：無論這一天多混亂，永遠有一隻小鶴在準時等著你回家。",
     poseSprites: {
       idle: "/mascot/shuhe-front.png",
       happy: "/mascot/shuhe-happy-laugh.png",
@@ -110,6 +147,8 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
       zen: "/mascot/shuhe-tea-pour.png",
       sleep: "/mascot/shuhe-sleep-puff.png",
       celebrate: "/mascot/shuhe-wing-flap.png",
+      snack: "/mascot/shuhe-candy-happy.png",
+      trick: "/mascot/shuhe-bell-dance.png",
     },
     traits: [
       "圓潤蓬鬆幼鶴體態，頭頂天然淡硃砂丹頂紅冠",
@@ -129,8 +168,20 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
     avatarSrc: "/mascot/yaoni-front.png",
     verbalTics: ["汪嗚", "嗷嗚", "哼唧", "嗚哇", "呼嚕嚕"],
     signatureMotto: "「汪嗚！煩惱通通交給我擋在門外，你先揉我肚皮三秒消消氣！」",
+    archetypeTag: "威嚴三秒破功的護案大暖男",
     favoriteThings: ["抱著硃砂定心印當暖暖包", "四腳朝天翻肚皮討摸下巴", "陪主人敲木魚把雜念通通敲散"],
     quirk: "雖然自稱威風凜凜的宋代護案瑞獸，但只要聽到吃飯或被稱讚可愛就會立刻忘記威嚴、尾巴搖成電風扇。",
+    petPeeve: "最怕看到主人對著螢幕嘆氣卻不肯摸牠——牠會一直用濕漉漉的鼻子輕頂你的手背直到你笑出來。",
+    hiddenTalent: {
+      name: "硃砂翻肚聚寶滾",
+      desc: "四腳朝天翻出軟呼呼肚皮並用肉球穩穩頂起青瓷聚寶玉珠，據說看過的人當天壞運自動彈飛。",
+    },
+    relationshipNotes: {
+      xuanhu: "玄小狐超聰明！雖然牠常常碎念我太愛撒嬌，但其實每次我翻肚皮牠都會偷摸兩下！",
+      shuhe: "小鶴最講義氣了，每天早上都跟牠一起做早操，雖然我常常做到一半就變成原地打滾，汪嗚！",
+      yaoni: "小猊的志願很簡單：當全世界最會幫主人擋住壞情緒的圓圓青瓷小保鑣！",
+    },
+    innerVoice: "我聽不懂大人世界裡那些複雜的績效和比較，我只知道你已經很努力、很勇敢了。要是哪天真的撐不住了，就回來把臉埋進我的雲紋圍領裡吧，我永遠都在。",
     poseSprites: {
       idle: "/mascot/yaoni-front.png",
       happy: "/mascot/yaoni-beaming-smile.png",
@@ -139,6 +190,8 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
       zen: "/mascot/yaoni-zen-meditate.png",
       sleep: "/mascot/yaoni-big-yawn.png",
       celebrate: "/mascot/yaoni-seal-celebrate.png",
+      snack: "/mascot/yaoni-mochi-happy.png",
+      trick: "/mascot/yaoni-lucky-roll.png",
     },
     traits: [
       "融合幼犬親和與宋代青瓷香爐瑞獸（狻猊），青瓷捲雲紋圍領與垂耳尖",
@@ -172,6 +225,10 @@ export const MASCOT_POKE_BANTER: Record<MascotId, readonly string[]> = {
     "嗷嗚～如果你現在覺得有點無聊，我可以表演「原地盯著星環發呆三秒鐘」。",
     "咻咻！本狐剛偷瞄了一下明天，看起來比今天還要溫柔一點點喔。",
     "嚶嗚～偷偷塞一顆隱形小糖果給你，吃完記得把嘴角往上提兩公分！",
+    "嗷嗚！本狐的青瓷折扇剛剛感應到一陣清風，代表你卡住的小事快要轉彎囉。",
+    "咻咻～不要老是把所有責任都往自己肩上扛，分一半給本狐的大尾巴幫忙撐著吧。",
+    "呼嚕嚕……其實每次你點開書房，我的星環都會自動亮高兩度喔，不信你仔細看！",
+    "嚶嗚！剛才偷算了一卦，結論只有四個字：『你值得被好好對待』，結案！",
   ],
   shuhe: [
     "咕嚕咕嚕！不要戳我肚肚，我不是氣球，我只是羽毛比較蓬鬆！",
@@ -190,6 +247,10 @@ export const MASCOT_POKE_BANTER: Record<MascotId, readonly string[]> = {
     "嘎咕！誰說仙鶴一定要高冷？當你的專屬搞笑報時員才是最快樂的工作！",
     "啾啾～今天就算只完成了一件小事也很棒，本鶴直接幫你蓋上滿分章！",
     "噗嚕噗嚕！剛才和玄小狐猜拳贏了，所以今天由我負責逗你開心！嘎咕！",
+    "啾啾！剛飛過窗外看見雲長得像一顆鬆餅，趕緊回來提醒你今天別忘記好好吃飯喔。",
+    "嘎咕～本鶴的小羅盤轉了一圈，指針穩穩指向『順心如意』那一個刻度！",
+    "咕嚕咕嚕……要是有人催你快一點，你就把本鶴派出去對他單腳跳三圈轉移注意力！",
+    "唳～宣布一則緊急好消息：你今天已經比昨天的自己多撐過二十四小時，超厲害，啾啾！",
   ],
   yaoni: [
     "嗚哇，好癢好癢！再戳我就要直接就地翻肚皮給你看囉。",
@@ -208,6 +269,10 @@ export const MASCOT_POKE_BANTER: Record<MascotId, readonly string[]> = {
     "嗷嗚～不管外面風大雨大，小猊都會幫你守著這盞暖暖的書房小燈喔。",
     "哼唧！不開心就直接跟我講，我雖然不會寫程式，但我超會汪汪叫幫你出氣！",
     "汪嗚～再點一下我就要原地打兩個滾，再順便把好運滾進你口袋裡囉！",
+    "嗷嗚！小猊剛剛把書房地板擦得亮晶晶，專程鋪好紅毯歡迎你回來喘口氣！",
+    "哼唧～如果你現在心裡有一團打結的毛線，交給小猊的小爪子幫你慢慢拍鬆吧。",
+    "呼嚕嚕……今天的風有點大，記得把外套穿好，心也要暖呼呼的喔，汪嗚！",
+    "嗚哇！剛才夢到我們一起在青瓷茶園裡野餐，醒來第一眼就看到你，太幸福啦！",
   ],
 };
 

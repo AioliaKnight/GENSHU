@@ -141,6 +141,34 @@ function getMotionForPreset(preset: MascotMotionPreset, active: boolean): Target
         y: [0, -3, 0, -2, 0],
         transition: { duration: 2.3, repeat: Infinity, ease: "easeInOut" },
       };
+    case "star-orbit-twirl":
+      return {
+        y: [0, -10, -2, -7, 0],
+        rotate: [0, -7, 8, -4, 0],
+        scale: [1, 1.08, 0.97, 1.05, 1],
+        transition: { duration: active ? 1.0 : 1.9, repeat: Infinity, ease: "easeInOut" },
+      };
+    case "crane-ballet-hop":
+      return {
+        y: [0, -11, 0, -6, 0],
+        rotate: [-6, 6, -4, 4, -6],
+        scaleY: [1, 1.07, 0.94, 1.04, 1],
+        transition: { duration: active ? 0.95 : 1.75, repeat: Infinity, ease: "easeInOut" },
+      };
+    case "belly-bounce-roll":
+      return {
+        rotate: [-9, 9, -7, 7, -9],
+        y: [0, -5, 2, -4, 0],
+        scaleX: [1, 1.07, 0.95, 1.05, 1],
+        scaleY: [1, 0.94, 1.06, 0.96, 1],
+        transition: { duration: active ? 1.05 : 2.0, repeat: Infinity, ease: "easeInOut" },
+      };
+    case "aura-levitate":
+      return {
+        y: [0, -7, -2, -8, 0],
+        scale: [0.99, 1.04, 1.0, 1.04, 0.99],
+        transition: { duration: 3.4, repeat: Infinity, ease: "easeInOut" },
+      };
     case "float-breathe":
     default:
       return {

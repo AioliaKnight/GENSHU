@@ -14,7 +14,7 @@
 | **正式上線網域（Production Domain）** | `https://www.genshu.app/`（`.env.example` · `src/lib/seoRoutes.ts`） | 旗艦主站唯一權威網域（Canonical / Sitemap / Robots / OG / OAuth 基準） |
 | **正式路由、SEO 與雙平台法務定義** | [`src/lib/seoRoutes.ts`](../src/lib/seoRoutes.ts) · [`src/lib/legal.ts`](../src/lib/legal.ts) | 定義 `/` 首頁、20 個 `/[module]` 專館與 `/privacy`、`/terms`、`/support` 商店合規靜態路由 |
 | **品牌色彩、字型與商品分級權益** | [`src/lib/palette.ts`](../src/lib/palette.ts) · [`src/lib/brand.ts`](../src/lib/brand.ts) · [`src/lib/entitlements.ts`](../src/lib/entitlements.ts) | CIS v6.2 程式端權威實作 |
-| **書房三靈獸陪伴、宋窯器物圖檔與定心打卡成就** | [`src/lib/mascot/genshuTrioProfile.ts`](../src/lib/mascot/genshuTrioProfile.ts) · [`src/lib/mascot/mascotCompanionBank.ts`](../src/lib/mascot/mascotCompanionBank.ts) · [`src/lib/mascot/companionAchievements.ts`](../src/lib/mascot/companionAchievements.ts) · `public/mascot/emblems/` | 三靈獸 42 款動作圖、12 組宋窯器物 SVG、90 則笑話／36 餵點心語錄／48 一言籤／每日互動配額、3 模式定心儀式與 20 項成就唯一實作 |
+| **書房三靈獸陪伴、宋窯器物圖檔與定心打卡成就** | [`src/lib/mascot/genshuTrioProfile.ts`](../src/lib/mascot/genshuTrioProfile.ts) · [`src/lib/mascot/mascotCompanionBank.ts`](../src/lib/mascot/mascotCompanionBank.ts) · [`src/lib/mascot/companionAchievements.ts`](../src/lib/mascot/companionAchievements.ts) · `public/mascot/emblems/` | 三靈獸 48 款動作圖（9 態姿勢）、12 組宋窯器物 SVG、五階默契解鎖（18 劇場／18 才藝／18 御守／15 私房話）、120 則笑話／48 餵點心語錄／48 一言籤／等級擴容配額、3 模式定心儀式與 20 項成就唯一實作 |
 | **離線 PWA 與 Service Worker 升級機制** | [`public/sw.js`](../public/sw.js) · [`src/components/layout/PwaInstallBanner.tsx`](../src/components/layout/PwaInstallBanner.tsx) · [`src/components/layout/PwaServiceWorkerRegistrar.tsx`](../src/components/layout/PwaServiceWorkerRegistrar.tsx) | `v10` 離線快取策略、`SKIP_WAITING` 即時接管與休眠重載保底 |
 
 ---
@@ -30,7 +30,7 @@
 | [`docs/AI_DEVELOPER_GUIDE.md`](./AI_DEVELOPER_GUIDE.md) | **完整程式碼圖譜與操作手冊**：5 層單向依賴、6 層 20 頁「UI ↔ Engine ↔ DB」對照矩陣、模組化 `types/` 與拆檔目錄、15 支 API 契約、Playbooks |
 | [`docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`](./NARRATIVE_AND_CONFLICT_ARCHITECTURE.md) | **敘事策展 × 跨派系衝突仲裁 × 三層時間縱深規格**：確定性四幕敘事、14 組具名派系衝突裁決協議與本命／大運／流年三層模型 |
 | [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) | **確定性演算法與公式規格圖譜**：端對端運算管線、東西十脈＋活盤核心公式、硬性數學／古法不變量，以及每項演算法對應的回歸測試編號 |
-| [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./MASCOT_COMPANION_AND_RITUAL_SYSTEM.md) | **書房三靈獸陪伴與定心打卡成就規格書**：三靈獸角色聖經、零跨物種錯亂鎖定表、12 組宋窯器物圖檔、330+ 語錄／時辰問候／每日互動配額與 20 項本機成就 Schema |
+| [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./MASCOT_COMPANION_AND_RITUAL_SYSTEM.md) | **書房三靈獸陪伴與定心打卡成就規格書**：三靈獸角色聖經、零跨物種錯亂鎖定表、48 張靈獸動作圖、12 組宋窯器物圖檔、五階默契解鎖表、480+ 語錄與劇場／等級擴容配額與 20 項本機成就 Schema |
 | [`ARCHITECTURE.md`](../ARCHITECTURE.md) | **系統與商業生態架構白皮書**：Mermaid 高階架構圖、目錄清單、CI/CD 閘門與里程碑演進 |
 | [`CONTRIBUTING.md`](../CONTRIBUTING.md) | **協作與提交流程規範**：環境需求、必跑閘門、Conventional Commits、前端效能與雙主題規範 |
 | [`CHANGELOG.md`](../CHANGELOG.md) | **版本變更歷史**：按版本遞減記錄各階段重大功能、演算法升級與修復 |

@@ -153,8 +153,45 @@ export function createEmptyDailyQuota(dateKey: string): DailyCompanionQuota {
   };
 }
 
-export function getRemainingQuota(quota: DailyCompanionQuota, kind: CompanionQuotaKind): number {
-  return Math.max(0, DAILY_INTERACTION_LIMITS[kind] - (quota[kind] || 0));
+export function getEffectiveDailyLimits(bondLevel: number): {
+  pet: number;
+  snack: number;
+  joke: number;
+  slip: number;
+  mood: number;
+  ritualXp: number;
+} {
+  const lv3Boost = bondLevel >= 3 ? 1 : 0;
+  const lv5Boost = bondLevel >= 5 ? 1 : 0;
+  return {
+    pet: DAILY_INTERACTION_LIMITS.pet + lv3Boost,
+    snack: DAILY_INTERACTION_LIMITS.snack + lv3Boost,
+    joke: DAILY_INTERACTION_LIMITS.joke + lv3Boost,
+    slip: DAILY_INTERACTION_LIMITS.slip + lv5Boost,
+    mood: DAILY_INTERACTION_LIMITS.mood + lv5Boost,
+    ritualXp: DAILY_INTERACTION_LIMITS.ritualXp + lv5Boost,
+  };
+}
+
+export function getEffectiveMaxDailyBondXp(bondLevel: number): number {
+  const limits = getEffectiveDailyLimits(bondLevel);
+  return (
+    limits.pet * DAILY_INTERACTION_XP.pet +
+    limits.snack * DAILY_INTERACTION_XP.snack +
+    limits.joke * DAILY_INTERACTION_XP.joke +
+    limits.slip * DAILY_INTERACTION_XP.slip +
+    limits.mood * DAILY_INTERACTION_XP.mood +
+    limits.ritualXp * DAILY_INTERACTION_XP.ritual
+  );
+}
+
+export function getRemainingQuota(
+  quota: DailyCompanionQuota,
+  kind: CompanionQuotaKind,
+  bondLevel = 1
+): number {
+  const limits = getEffectiveDailyLimits(bondLevel);
+  return Math.max(0, limits[kind] - (quota[kind] || 0));
 }
 
 export function isFullDayRitualComplete(quota: DailyCompanionQuota): boolean {

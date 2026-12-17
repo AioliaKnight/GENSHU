@@ -6,8 +6,8 @@ import { Award, CalendarDays, Check, Flame, Sparkles, Wind, X } from "lucide-rea
 import { GENSHU_MASCOT_TRIO } from "@/lib/mascot/genshuTrioProfile";
 import { resolveCompanionBondTier } from "@/lib/mascot/mascotCompanionBank";
 import {
-  DAILY_INTERACTION_LIMITS,
-  MAX_DAILY_BOND_XP,
+  getEffectiveDailyLimits,
+  getEffectiveMaxDailyBondXp,
   buildRecentStampCalendar,
   type AchievementCategory,
   type DailyCompanionQuota,
@@ -87,6 +87,8 @@ export function SettlingAchievementsModal({
   }, [achievements, categoryFilter]);
 
   const { tier } = resolveCompanionBondTier(bondXp);
+  const effectiveLimits = getEffectiveDailyLimits(tier.level);
+  const effectiveMaxXp = getEffectiveMaxDailyBondXp(tier.level);
 
   return (
     <AnimatePresence>
@@ -226,19 +228,19 @@ export function SettlingAchievementsModal({
                         </span>
                       </div>
                       <span className="text-[10.5px] font-mono tone-brand font-bold">
-                        {dailyQuota.xpEarnedToday} / {MAX_DAILY_BOND_XP} XP
+                        {dailyQuota.xpEarnedToday} / {effectiveMaxXp} XP
                       </span>
                     </div>
 
                     <div className="grid grid-cols-3 gap-1.5 text-[10.5px]">
                       {(
                         [
-                          { label: "摸摸頭", used: dailyQuota.pet, max: DAILY_INTERACTION_LIMITS.pet },
-                          { label: "餵點心", used: dailyQuota.snack, max: DAILY_INTERACTION_LIMITS.snack },
-                          { label: "聽笑話", used: dailyQuota.joke, max: DAILY_INTERACTION_LIMITS.joke },
-                          { label: "一言籤", used: dailyQuota.slip, max: DAILY_INTERACTION_LIMITS.slip },
-                          { label: "此刻心情", used: dailyQuota.mood, max: DAILY_INTERACTION_LIMITS.mood },
-                          { label: "定心獎勵", used: dailyQuota.ritualXp, max: DAILY_INTERACTION_LIMITS.ritualXp },
+                          { label: "摸摸頭", used: dailyQuota.pet, max: effectiveLimits.pet },
+                          { label: "餵點心", used: dailyQuota.snack, max: effectiveLimits.snack },
+                          { label: "聽笑話", used: dailyQuota.joke, max: effectiveLimits.joke },
+                          { label: "一言籤", used: dailyQuota.slip, max: effectiveLimits.slip },
+                          { label: "此刻心情", used: dailyQuota.mood, max: effectiveLimits.mood },
+                          { label: "定心獎勵", used: dailyQuota.ritualXp, max: effectiveLimits.ritualXp },
                         ] as const
                       ).map((row) => {
                         const done = row.used >= row.max;

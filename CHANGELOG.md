@@ -2,6 +2,24 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.84] - 2026-12-17
+### 靈獸默契等級解鎖系統、6 張全新靈獸動作圖檔（總計 48 張）、4 組新動畫與 480+ 語錄劇場大擴充
+- **五階默契等級實質解鎖體系 (`mascotCompanionBank.ts` + `companionAchievements.ts` + `CompanionDockCard.tsx` + `AppHomeClient.tsx`)**：
+  - 於陪伴閣新增可展開 **「靈獸默契等級解鎖圖鑑」**（Lv.1–Lv.5）與專屬互動列，讓每次互動與定心累積的默契值都能解鎖明確、可玩的獎勵：
+    - **Lv.2 案頭知己（20 XP）**：解鎖 **「三靈小劇場」**（18 齣玄小狐／樞小鶴／窯小猊互相吐槽搞笑短劇）與檔案進階卷宗（小小地雷與三靈互相評語）。
+    - **Lv.3 靈犀伴讀（60 XP）**：解鎖 **「專屬才藝秀」**（3 款全新專屬動作圖檔與專屬編舞動畫）＋ **每日配額擴容**（摸摸頭／餵點心／聽笑話各 `+1`，每日上限升至 `54 XP`）。
+    - **Lv.4 玄樞摯友（140 XP）**：解鎖 **「靈獸親批御守錦囊」**（18 則專屬行動錦囊與今日開運微動作）＋ 靈獸頭像 **「宋窯旋轉星軌光環」** 動態特效。
+    - **Lv.5 千年靈契（300 XP）**：解鎖 **「千年靈契私房話」**（15 封三靈獸走心長信與檔案心底話）、陪伴閣 **「千年靈契印」** 尊榮稱號＋ 抽籤／心情／定心每日配額再 `+1`（每日上限升至 `62 XP`）。
+- **新增 6 張 256×256 零白邊透明靈獸動作圖檔（42 → 48 張，姿勢擴充至 9 態）**：
+  - **玄小狐**：`xuanhu-fan-twirl.png`（星環轉扇術眨眼放電）、`xuanhu-pastry-happy.png`（雙爪捧桂花茶酥幸福品嚐）。
+  - **樞小鶴**：`shuhe-bell-dance.png`（金雞單腳展翅搖茶金銅鈴）、`shuhe-candy-happy.png`（雙翼捧青瓷碟松子糖球）。
+  - **窯小猊**：`yaoni-lucky-roll.png`（翻肚滾圓肉球頂青瓷聚寶珠）、`yaoni-mochi-happy.png`（星眼捧青瓷小麻糬）。
+- **新增 4 組專屬動畫預設 (`GenshuMascotScene.tsx` + `CompanionDockCard.tsx`)**：新增 `star-orbit-twirl`、`crane-ballet-hop`、`belly-bounce-roll`、`aura-levitate` 動態編舞與三靈才藝專屬觸覺震動回饋。
+- **角色個性立體化與 480+ 語錄笑話庫 (`genshuTrioProfile.ts` + `mascotCompanionBank.ts`)**：
+  - 深化三靈獸角色聖經（新增 `archetypeTag`、`petPeeve`、`hiddenTalent`、`relationshipNotes` 互評吐槽與 `innerVoice`）。
+  - 冷笑話由 90 則擴充至 **120 則**（每隻靈獸 40 則）、摸摸頭 42 → **54 句**、餵點心 36 → **48 句**、全站戳戳閒聊 48 → **60 句**，加上 18 齣三靈小劇場、18 句才藝演出、18 則御守錦囊與 15 封千年私房話。
+- **同步全倉內部文件**：更新 `docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`、`README.md`、`ARCHITECTURE.md`、`BRAND_CIS.md` 與 `docs/README.md` 至 48 張靈獸動作圖、9 態姿勢、5 階解鎖與 480+ 語錄規模。
+
 ## [v11.83] - 2026-12-17
 ### 靈獸陪伴系統全面升級：新增 6 組專屬宋窯圖案、330+ 語錄庫、每日互動次數限制與 20 枚書房成就
 - **新增 6 組宋窯專屬器物圖檔 (`public/mascot/emblems/*.svg`，總計 12 組)**：

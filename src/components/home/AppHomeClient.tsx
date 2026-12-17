@@ -46,8 +46,8 @@ import {
 import { MindSettlingRitualModal } from "@/components/home/MindSettlingRitualModal";
 import { SettlingAchievementsModal } from "@/components/home/SettlingAchievementsModal";
 import {
-  DAILY_INTERACTION_LIMITS,
   DAILY_INTERACTION_XP,
+  getEffectiveDailyLimits,
   DEFAULT_COMPANION_STATS,
   appendSettlingCheckin,
   buildRecentStampCalendar,
@@ -69,6 +69,7 @@ import {
   type SettlingModeId,
 } from "@/lib/mascot/companionAchievements";
 import type { MascotId } from "@/lib/mascot/genshuTrioProfile";
+import { resolveCompanionBondTier } from "@/lib/mascot/mascotCompanionBank";
 import { GenshuMascotScene } from "@/components/common/GenshuMascotScene";
 import {
   buildDailyNotificationCopy,
@@ -564,7 +565,8 @@ export function AppHomeClient() {
           ? dailyQuotaRef.current
           : loadDailyCompanionQuota(dailyBriefing.dateKey);
 
-      if (curr[kind] >= DAILY_INTERACTION_LIMITS[kind]) {
+      const effectiveLimits = getEffectiveDailyLimits(resolveCompanionBondTier(bondXp).tier.level);
+      if (curr[kind] >= effectiveLimits[kind]) {
         return false;
       }
 
@@ -604,7 +606,7 @@ export function AppHomeClient() {
       });
       return true;
     },
-    [activeMascot, dailyBriefing.dateKey, handleAddBondXp]
+    [activeMascot, bondXp, dailyBriefing.dateKey, handleAddBondXp]
   );
 
   const handleCompleteSettlingRitual = useCallback(
@@ -617,7 +619,8 @@ export function AppHomeClient() {
         dailyQuotaRef.current.dateKey === dailyBriefing.dateKey
           ? dailyQuotaRef.current
           : loadDailyCompanionQuota(dailyBriefing.dateKey);
-      const canEarnRitualXp = curr.ritualXp < DAILY_INTERACTION_LIMITS.ritualXp;
+      const effectiveLimits = getEffectiveDailyLimits(resolveCompanionBondTier(bondXp).tier.level);
+      const canEarnRitualXp = curr.ritualXp < effectiveLimits.ritualXp;
       const xpDelta = canEarnRitualXp ? DAILY_INTERACTION_XP.ritual : 0;
 
       let justCompletedFullDay = false;
@@ -683,13 +686,13 @@ export function AppHomeClient() {
       }
       if (canEarnRitualXp) {
         toast.success(
-          `已完成「${modeLabel}」定心落印，打卡已記錄 · 默契 +${xpDelta}（今日計分 ${nextRitualXpCount}/${DAILY_INTERACTION_LIMITS.ritualXp}）`
+          `已完成「${modeLabel}」定心落印，打卡已記錄 · 默契 +${xpDelta}（今日計分 ${nextRitualXpCount}/${effectiveLimits.ritualXp}）`
         );
       } else {
         toast.success(`已完成「${modeLabel}」定心落印，打卡已記錄（今日定心默契額度已滿，隨時歡迎回來靜心）`);
       }
     },
-    [activeMascot, dailyBriefing.dateKey, handleAddBondXp, sealedToday]
+    [activeMascot, bondXp, dailyBriefing.dateKey, handleAddBondXp, sealedToday]
   );
 
   const isNotifActive = notifSettings.enabled && notifPerm === "granted";

@@ -19,7 +19,7 @@
 
 ## 2. 書房三靈獸角色聖經（Canonical Trio Character Bible）
 
-三靈獸定義於 `GENSHU_MASCOT_TRIO`（`src/lib/mascot/genshuTrioProfile.ts`），各自擁有獨立物種設定、專屬語助詞、最愛點心（附專屬 SVG 圖檔）、職責分工與 14 張高解析零白邊透明 PNG 姿勢圖（共 42 張，置於 `public/mascot/`）：
+三靈獸定義於 `GENSHU_MASCOT_TRIO`（`src/lib/mascot/genshuTrioProfile.ts`），各自擁有獨立物種設定、專屬語助詞、最愛點心（附專屬 SVG 圖檔）、職責分工與 16 張高解析零白邊透明 PNG 姿勢圖（共 48 張，置於 `public/mascot/`）：
 
 | 識別碼 | 中文名 / 英文名 | 物種與外觀特徵 | 專屬語助詞（Verbal Tics） | 專屬最愛點心（餵點心 +3 XP） | 書房專長職責 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -27,8 +27,8 @@
 | `shuhe` | **樞小鶴**<br>*Shu-He* | 丹頂銜卷小仙鶴，羽白似定窯、頂一點丹紅 | 嘎咕、啾啾、咕嚕咕嚕、噗嚕噗嚕、唳 | **松子糖球**（`pine-nut-candy.svg`） | 四步開卷儀式、晨昏報時、黃曆吉時派送、長文導讀 |
 | `yaoni` | **窯小猊**<br>*Yao-Ni* | 宋窯雲紋小瑞獸，獅犬混血圓潤體態、配青瓷雲紋圍領 | 汪嗚、嗷嗚、哼唧、嗚哇、呼嚕嚕 | **青瓷小麻糬**（`celadon-mochi.svg`） | 書房守護、硃砂定心落印、情緒陪伴、反內耗降噪 |
 
-### 2.1 七態零閃爍姿勢對照表（`poseSprites`）
-`CompanionDockCard.tsx` 於切換靈獸時自動預載該靈獸全 7 種姿勢（`idle` / `happy` / `joke` / `scroll` / `zen` / `sleep` / `celebrate`），確保每次點擊互動即時切換姿勢零閃爍：
+### 2.1 九態零閃爍姿勢對照表（`poseSprites`）
+`CompanionDockCard.tsx` 於切換靈獸時自動預載該靈獸全 9 種姿勢（`idle` / `happy` / `joke` / `scroll` / `zen` / `sleep` / `celebrate` / `snack` / `trick`），確保每次點擊互動即時切換姿勢零閃爍：
 - **摸摸頭** → `happy` 姿勢 + 彈性微躍動畫（每日限 5 次，每次默契 `+2`）
 - **餵點心** → `celebrate` 姿勢 + 歡喜跳躍動畫 + 專屬點心 SVG（每日限 3 次，每次默契 `+3`）
 - **聽笑話** → `joke` 姿勢 + `giggle-shake` 搖晃動畫（每日限 5 次，每次默契 `+1`）
@@ -47,7 +47,7 @@
 
 ---
 
-## 3. 十二組宋窯器物向量圖檔與 330+ 語錄資料庫規模
+## 3. 十二組宋窯器物向量圖檔與 480+ 語錄、劇場與御守資料庫規模
 
 ### 3.1 十二組宋窯器物徽章（`public/mascot/emblems/`）
 全組採純平面宋窯配色（汝窯天青、印泥朱砂、溫潤茶金、暖素宣箋）與零外陰影向量工藝，直接整合於定心儀式、靈獸陪伴閣與 20 枚成就徽章：
@@ -68,16 +68,25 @@
 | `study-tea-cup.svg` | 汝窯清茶盞 | 成就「心緒紀錄官」、「揉毛大宗師」 |
 
 ### 3.2 語錄、笑話、時辰問候與一言籤資料庫（`src/lib/mascot/mascotCompanionBank.ts`）
-- **無厘頭冷笑話（`MASCOT_JOKES_AND_ABSURD`）**：共 **90 則**（每隻靈獸 30 則），100% 帶物種語助詞。
-- **摸摸頭反應（`MASCOT_PET_REACTIONS`）**：共 **42 句**（每隻靈獸 14 句）。
-- **餵點心反應（`MASCOT_SNACK_REACTIONS`）**：共 **36 句**（每隻靈獸 12 句），對應專屬茶點名稱。
+- **無厘頭冷笑話（`MASCOT_JOKES_AND_ABSURD`）**：共 **120 則**（每隻靈獸 40 則），100% 帶物種語助詞。
+- **摸摸頭反應（`MASCOT_PET_REACTIONS`）**：共 **54 句**（每隻靈獸 18 句）。
+- **餵點心反應（`MASCOT_SNACK_REACTIONS`）**：共 **60 句**（每隻靈獸 20 句），對應專屬茶點名稱。
 - **每日額滿溫柔反應（`MASCOT_QUOTA_FULL_LINES`）**：共 **30 句**（3 靈獸 × 5 種互動 × 2 句），額度滿時以可愛語氣相約明日再續。
 - **四時辰問候語錄（`MASCOT_SHICHEN_WHISPERS`）**：共 **24 句**（3 靈獸 × 晨光／午間／傍晚／靜夜 4 時段 × 2 句），由 `resolveShichenPeriod()` 自動依系統時間切換。
 - **五心情共鳴（`MASCOT_MOOD_RESPONSES`）**：共 **45 句**（5 種心情 × 3 隻靈獸 × 3 句）。
 - **定心完成鼓勵（`MASCOT_SETTLE_PRAISE`）**：共 **24 句**（每隻靈獸 8 句）。
-- **全站戳戳閒聊（`MASCOT_POKE_BANTER`）**：共 **48 句**（每隻靈獸 16 句）。
+- **全站戳戳閒聊（`MASCOT_POKE_BANTER`）**：共 **60 句**（每隻靈獸 20 句）。
 - **書房一言籤（`STUDY_FORTUNE_SLIPS`）**：共 **48 支**（涵蓋大吉、上吉、中吉、小確幸、偷閒吉，附古典詩句與白話日常小提示）。
-- **靈獸默契等級（`COMPANION_BOND_TIERS`）**：5 階成長曲線——`Lv.1 初識書友 (0)` → `Lv.2 案頭知己 (20)` → `Lv.3 靈犀伴讀 (60)` → `Lv.4 玄樞摯友 (140)` → `Lv.5 千年靈契 (300+)`。
+- **三靈小劇場（`TRIO_SKIT_DIALOGUES`，Lv.2 解鎖）**：共 **18 齣**三靈獸群聊搞笑短劇。
+- **專屬才藝演出（`MASCOT_SIGNATURE_TRICKS`，Lv.3 解鎖）**：共 **18 句**（每隻靈獸 6 句，搭配 `xuanhu-fan-twirl.png`、`shuhe-bell-dance.png`、`yaoni-lucky-roll.png`）。
+- **靈獸親批御守錦囊（`MASCOT_BLESSING_TALISMANS`，Lv.4 解鎖）**：共 **18 則**（每隻靈獸 6 則，含行動錦囊與微動作）。
+- **千年靈契私房話（`MASCOT_LEVEL_FIVE_WHISPERS`，Lv.5 解鎖）**：共 **15 封**走心長信（每隻靈獸 5 封）。
+- **靈獸默契五階解鎖曲線（`COMPANION_BOND_TIERS`）**：
+  - `Lv.1 初識書友 (0 XP)`：9 態姿勢預載、專屬點心動作、基礎每日配額（48 XP／日）。
+  - `Lv.2 案頭知己 (20 XP)`：解鎖「三靈小劇場」與檔案進階卷宗（小小地雷＋三靈互評吐槽）。
+  - `Lv.3 靈犀伴讀 (60 XP)`：解鎖「專屬才藝秀」全新 3 款圖檔與編舞動畫，摸頭／點心／笑話每日配額各 +1（54 XP／日）。
+  - `Lv.4 玄樞摯友 (140 XP)`：解鎖「靈獸親批御守錦囊」與頭像「宋窯旋轉星軌光環」。
+  - `Lv.5 千年靈契 (300 XP)`：解鎖「千年靈契私房話」、陪伴閣「千年靈契印」稱號，抽籤／心情／定心每日配額再 +1（62 XP／日）。
 
 ---
 
