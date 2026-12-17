@@ -2,7 +2,7 @@
 
 This repository (**GENSHU · 玄樞**, production domain **`https://www.genshu.app/`**, repo `mingli-studio`) is a **zero-LLM, deterministic** East-West metaphysics, classical encyclopedia, and lifestyle studio platform built with **Next.js 16 (App Router + Turbopack)**, **React 19**, **TypeScript 5.8 (`strict: true`)**, and **Tailwind CSS v4.3**.
 
-Read this contract together with [`.agent/CATALOG.md`](./.agent/CATALOG.md) (Antigravity skill bundles & executable workflows), [`docs/README.md`](./docs/README.md) (master documentation index), [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELOPER_GUIDE.md) (complete 19-page codebase atlas, modular `types/` & panel map, and playbooks), [`docs/ALGORITHM_SPEC_ATLAS.md`](./docs/ALGORITHM_SPEC_ATLAS.md) (deterministic formulas, invariants & test guard map), [`BRAND_CIS.md`](./BRAND_CIS.md), [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`CONTRIBUTING.md`](./CONTRIBUTING.md), and [`skills/mingli-unified/SKILL.md`](./skills/mingli-unified/SKILL.md) before modifying code.
+Read this contract together with [`.agent/CATALOG.md`](./.agent/CATALOG.md) (Antigravity skill bundles & executable workflows), [`docs/README.md`](./docs/README.md) (master documentation index), [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELOPER_GUIDE.md) (complete 19-page codebase atlas, modular `types/` & panel map, and playbooks), [`docs/ALGORITHM_SPEC_ATLAS.md`](./docs/ALGORITHM_SPEC_ATLAS.md) (deterministic formulas, invariants & test guard map), [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md) (Mascot Trio character bible, zero species-swap contract & check-in achievements), [`BRAND_CIS.md`](./BRAND_CIS.md), [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`CONTRIBUTING.md`](./CONTRIBUTING.md), and [`skills/mingli-unified/SKILL.md`](./skills/mingli-unified/SKILL.md) before modifying code.
 
 ---
 
@@ -20,15 +20,15 @@ Read this contract together with [`.agent/CATALOG.md`](./.agent/CATALOG.md) (Ant
 
 ## 2. Product Direction & Commercialization Invariants
 1. **Pure Deterministic Core — No New LLM / AI Chat Wrappers**:
-   - The product strategy explicitly **sunsets 「天機問事」 and external LLM API integration (`OPENAI_API_KEY`)** in favor of 100% deterministic astronomical calculations, 65 classical & narrative canon DBs (live stats in `src/lib/data/kbManifest.generated.ts`), and future human mentor handoffs.
+   - The product strategy explicitly **sunsets 「天機問事」 and external LLM API integration (`OPENAI_API_KEY`)** in favor of 100% deterministic astronomical calculations, 67 classical & narrative canon DBs (live stats in `src/lib/data/kbManifest.generated.ts`), and future human mentor handoffs.
    - Do **not** introduce new LLM/chatbot dependencies or unverified generative copy into core reading flows.
 2. **Three-TA & Six-Scenario Product Fit**:
    - Every UI change must serve at least one of the 3 official TAs defined in `src/lib/brand.ts` & `BRAND_CIS.md`:
      1. **Everyday Explorers** (clear `overview`, social/Threads shareability, fun mini-tools).
      2. **Enthusiasts & Learners** (plain-language + classical-text side-by-side encyclopedia education).
      3. **Practitioners & Mentors** (multi-profile vault, cross-verification evidence, professional export, future Mentor Marketplace).
-3. **6-Layer × 19-Page Information Architecture**:
-   - Preserve the strictly disjoint 5-slot mobile bottom dock + drawer partition covering all 19 canonical pages (enforced by Test #28).
+3. **6-Layer × 20-Page Information Architecture**:
+   - Preserve the strictly disjoint 5-slot mobile bottom dock + drawer partition covering all 20 canonical studio pages + `/home` (enforced by Test #28).
 4. **Commercialization & Co-Branding Readiness**:
    - Keep subscription paywall gating cleanly centralized in `src/lib/entitlements.ts` (designed for Multi-SKU `tarot` / `bazi` / `ziwei` / `flagship` expansion with Flagship downward unlock).
    - Any future IP/celebrity co-branding banner or mentor/commerce card must strictly follow the **Gallery Exhibition Belly-Band** rules in `BRAND_CIS.md` §6.2 (no intrusive popups, no rainbow hues, no drop shadows).
@@ -78,6 +78,7 @@ For the full 19-page ownership matrix, API contracts, and step-by-step task play
 5. **Anti-Template & Zero-Jargon Copy**: No pictorial emojis in `src/`, no internal version badges (`v9.xx`) or library/storage names in UI copy, and avoid repetitive `不是……而是……` / `並非……而是……` template loops in narrative modules.
 6. **Planet/Aspect Symbol Normalization (`☉` / `℞`)**: Always strip astronomical glyphs and retrograde markers (`℞`) before matching planet names across Natal Chart, Aspect Patterns, and Kabbalah Tree engines (`astroPatternsEngine.ts`, `natalKabbalahEngine.ts`).
 7. **Zero Hidden Horizontal-Scroll Feature Menus & Zero Nested Scroll Traps**: Never hide studio feature menus, tablists (`role="tablist"`), mobile layer sub-switchers, or filter toolbars behind `overflow-x-auto` / `no-scrollbar` (enforced by Test #70); always use responsive multi-column grids (`grid-cols-2/3/4/5`) or `flex-wrap` so 100% of features remain visible at a glance. On mobile (`< lg`), never trap users inside tall `max-h-[...] overflow-y-auto` multi-row grids, and size search `<input>` at `text-base` (16px) to prevent iOS Safari focus zoom.
+8. **Zero Cross-Species Mascot Swaps & Single-Source `mathCore`**: Never swap mascot species mid-ritual (I-Ching/Tarot strictly `xuanhu`, Onboarding strictly `shuhe`, Mind-Settling Ritual strictly follows active companion). Never re-declare `fnv1a32` or `mulberry32` inside `src/lib/engines/` — import from `src/lib/utils/mathCore.ts` (Test #71).
 
 ---
 

@@ -142,7 +142,7 @@ BirthInput (raw)
 
 ### 2.13 共用單一來源底層與渲染器分層（v11.6–v11.7）
 - **Shared Pure Utilities (`src/lib/utils/`)**:
-  - `mathCore.ts`: Canonical `clamp` (NaN-safe), `round1` / `round2` / `round3`, `fnv1a32`, `mulberry32` — **never** re-declare local copies inside engines.
+  - `mathCore.ts`: Canonical `clamp` (NaN-safe), `round1` / `round2` / `round3`, `fnv1a32`, `mulberry32` — **never** re-declare local copies inside engines (strictly enforced by Suite 04 Test #71, including `companyNamingEngine.ts` and `dailyHoroscopeEngine.ts`).
   - `astroCore.ts`: Canonical `ZODIAC_SIGNS`, `norm360`, `CLASSICAL_RULER_ZH`, `CLASSICAL_RULER_KEY`.
   - `ganZhiCore.ts`: Canonical `STEMS`, `BRANCHES`, `ZHI_MAIN_STEM`, `GAN_ELEMENT`, `ZHI_ELEMENT`, `computeTenGod`, and WuXing tables.
 - **Visual Renderers (`src/lib/renderers/`)**: `crystalBraceletRenderer.ts` and `shareCardRenderer.ts` live outside `src/lib/engines/` so computational engines remain 100% pure calculation modules.
@@ -158,3 +158,15 @@ BirthInput (raw)
    - 完整保留同宮多顆年度流曜並自動檢出《紫微斗數全書》「流祿會流馬（祿馬交馳）」格局；空宮流月明確標示所借對宮與主星並附上五虎遁月干四化原典出處。
 4. **印度吠陀 D10 十分盤與 11 半月日 Karana（`vedicPanchangDB.ts`）**：
    - 參照 `northtara/jyotishganit` 與 `VedAstro/VedAstro`，依《Brihat Parashara Hora Shastra（BPHS）》實作 `computeDasamsaSignIndex`（陽宮起本宮、陰宮起第九宮，每 3° 一分）與 `computeVedicKarana`（60 半月日週期映射 7 可動＋4 固定半月日）。
+
+### 2.15 個人姓名與公司品牌命名反通膨演算法與萬字級資料庫（v11.72–v11.78.1）
+- **Files**: `src/lib/engines/nameologyEngine.ts`, `src/lib/engines/namePhoneticsEngine.ts`, `src/lib/engines/companyNamingEngine.ts`, `src/lib/data/kangxiAnd81DB.ts`, `src/lib/data/kangxiBig5Supplement.ts`, `src/lib/data/mandarinToneSupplement.ts`, `src/lib/data/namingLexiconDB.ts`
+- **萬字級繁體康熙與聲調資料庫規模**：
+  - `KANGXI_CHAR_DB`：**13,073 字** 驗證繁體康熙部首筆畫（核心精校表 ＋ `kangxiBig5Supplement.ts` 緊湊編碼補完），徹底消除罕見字查無筆畫退化。
+  - `TONE_MAP`：**13,040 字** 現代國語四聲調查表（核心表 ＋ `mandarinToneSupplement.ts`），確保全繁體常用與次常用字皆具精準平仄聲調。
+  - 命名精選詞庫：`NAMING_CHAR_LEXICON` **400 字**、`CLASSICAL_NAME_PAIR_DB` **185 組**、《公司與品牌命名選字庫》`COMPANY_BRAND_CHAR_LEXICON` **180 字**。
+- **反字數通膨與反 AI 高分膨脹雙重校準**：
+  1. **字數中立正規化（Character-Count Neutrality）**：個人與公司名稱評分改採「按字數取均值＋結構扣分」而非逐字累加，杜絕字數越多總分越高的結構偏差。
+  2. **凸冪次曲線 × 72%/28% 算術幾何混合評分**：以 `0.72 * arithmeticMean + 0.28 * geometricMean` 懲罰單一維度短板，再經凸冪次曲線壓縮虛高區間，將個人姓名實測均分校準至約 **64.3**、公司品牌實測均分校準至約 **68.6**，避免 AI 演算法常見的 80+ 分數擠堆。
+  3. **全仄多聲調音律校準（`namePhoneticsEngine.ts`）**：全同調組合（如三陰平「張家軒」）維持低分防膨脹（42 分 `< 60`）；具上聲與去聲聲調對比且尾音收束明快之「剛勁明快」組合（如「李品憲」）計入 `openTailBonus` 並校準至合理中上區間（62 分 `>= 60`）。
+- **Guard Tests**: Tests #6, #71, #74, #79, #80, #82, #83 (`01-classic-engines.mjs`, `04-editorial-guards.mjs`).

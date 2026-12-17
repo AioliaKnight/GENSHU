@@ -4,7 +4,7 @@
 *The Human Operating Manual — East-West Scientific & Classical Synthesis*  
 **正式官網**：[https://www.genshu.app/](https://www.genshu.app/)
 
-> **品牌核心宗旨**：**Architecture of Self, Illuminated.** **GENSHU（玄樞）**站在 AI 時代新命理學的交會點——以**「零 AI 幻覺」的秒級真太陽時與天文星曆實算**立骨，結合 **AI 時代跨體系知識工程**與 **65 座東西方古典原典**，讓東方五脈（四柱八字、紫微飛星、五行氣場與流年風向）與西方五脈（西洋星盤行運、人類圖內在權威與能量潮汐）展開十脈合參，並透過**活盤覺察（Living-Chart）**與 **MCP AI 就緒事實層**，打造兼顧零誤差精準、生活溫度與美術館質感的自我覺察展館。
+> **品牌核心宗旨**：**Architecture of Self, Illuminated.** **GENSHU（玄樞）**站在 AI 時代新命理學的交會點——以**「零 AI 幻覺」的秒級真太陽時與天文星曆實算**立骨，結合 **AI 時代跨體系知識工程**與 **67 座東西方古典原典**，讓東方五脈（四柱八字、紫微飛星、五行氣場與流年風向）與西方五脈（西洋星盤行運、人類圖內在權威與能量潮汐）展開十脈合參，並透過**活盤覺察（Living-Chart）**與 **MCP AI 就緒事實層**，打造兼顧零誤差精準、生活溫度與美術館質感的自我覺察展館。
 
 > **文件與規範中心**：[全倉文件總索引 (`docs/README.md`)](./docs/README.md) ｜ [AI 代理契約 (`AGENTS.md`)](./AGENTS.md) ｜ [AI 開發者全庫導覽 (`docs/AI_DEVELOPER_GUIDE.md`)](./docs/AI_DEVELOPER_GUIDE.md) ｜ [系統架構白皮書 (`ARCHITECTURE.md`)](./ARCHITECTURE.md) ｜ [品牌識別憲章 (`BRAND_CIS.md`)](./BRAND_CIS.md) ｜ [商業藍圖 (`docs/BUSINESS_BLUEPRINT.md`)](./docs/BUSINESS_BLUEPRINT.md) ｜ [12 頁募資簡報講稿 (`docs/PITCH_DECK_SCRIPT.md`)](./docs/PITCH_DECK_SCRIPT.md) ｜ [全平台演進規劃 (`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md) ｜ [協作規範 (`CONTRIBUTING.md`)](./CONTRIBUTING.md) ｜ [更新日誌 (`CHANGELOG.md`)](./CHANGELOG.md)
 
@@ -15,7 +15,7 @@
 | 目標受眾（TA） | 核心價值定位 | 代表使用場景 |
 | :--- | :--- | :--- |
 | **一般大眾自我探索者** | 看「總論」即刻讀懂原廠設定，零門檻了解自身性格與運勢節奏 | 朋友聚會互相交流東西方命理、趣味開運小工具 |
-| **命理愛好者與學習者** | 互動式「東西十脈百科全書」，透過白話轉譯理解古典原義與流派差異 | 65 座古籍原典與 160 條術語百科速查（⌘K）、白話導覽自學、東西方共通與分歧對照研究 |
+| **命理愛好者與學習者** | 互動式「東西十脈百科全書」，透過白話轉譯理解古典原義與流派差異 | 67 座古籍原典與 160 條術語百科速查（⌘K）、白話導覽自學、東西方共通與分歧對照研究 |
 | **專業命理師與諮詢顧問** | 零誤差天文確定性排盤、跨派交叉證據鏈與高附加價值客戶服務工具 | 多檔案命造金庫、顧問級命書報告匯出、未來「認證命理導師媒合網」入駐接案 |
 
 ---
@@ -28,8 +28,8 @@
 | **02 · 論證層** | 跨派交叉驗證與決策時機 | 東西十脈 6×10 交叉驗證與東西論點詳解（`/cross`）、45 年運勢 K 線（`/kline`）、東西三脈雙人合盤（`/compat`）、專屬黃曆擇吉（`/timing`） |
 | **03 · 東方五脈** | 華夏古典實證與術數專館 | 子平八字（`/bazi`）、紫微斗數（`/ziwei`）、易經八卦×梅花×河洛理數（`/iching`）、奇門遁甲×大六壬×玄空飛星（`/timing`）、京房六爻（`/liuyao`） |
 | **04 · 西方五脈** | 西洋星曆、原型與神秘學 | VSOP87 天文星盤×七政四餘×ACG（`/natal`）、人類圖×基因天命（`/humandesign`）、78 張實圖偉特塔羅（`/tarot`）、3D 卡巴拉生命之樹（`/kabbalah`）、古弗薩克盧恩×畢達哥拉斯靈數（`/runes`） |
-| **05 · 典籍檢索** | 百科教育與工具總覽 | 全站 65 座古籍原典與 160 條術語百科速查（⌘K）、全卷工坊總覽（`/tools`） |
-| **06 · 命理小工具** | 高流量造物工坊與電商入口 | 開運水晶手串工坊（`/crystal`）、東西合璧符印鎖屏與微刺青工坊（`/bindrune`）、康熙五格與新生兒命名工坊（`/naming`） |
+| **05 · 典籍檢索** | 百科教育與工具總覽 | 全站 67 座古籍原典與 160 條術語百科速查（⌘K）、全卷工坊總覽（`/tools`） |
+| **06 · 命理小工具** | 高流量造物工坊與電商入口 | 開運水晶手串工坊（`/crystal`）、東西合璧符印鎖屏與微刺青工坊（`/bindrune`）、萬字級康熙五格、反通膨新生兒與公司品牌命名工坊（`/naming`） |
 
 ---
 
@@ -52,10 +52,10 @@
 ## 技術規格與品質稽核（CIS v6.2）
 
 - **技術棧**：Next.js `16.5.1`（Turbopack）+ React `19` + TypeScript `5.8`（`strict: true`）+ Tailwind CSS `4.3` + Framer Motion `15` + Three.js + `perfect-freehand`。
-- **確定性引擎核心與潔淨分層**：零外部資料庫依賴、零 LLM 幻覺風險；核心分層為 `src/lib/utils/`（`mathCore`／`astroCore`／`ganZhiCore` 單一來源）、`src/lib/engines/`（含 `living-chart/` 計算命理子套件、跨派系衝突仲裁圖譜與四幕敘事策展引擎）、`src/lib/renderers/`（手串與古風印卡渲染層）與 65 座離線古典原典／實戰敘事資料庫（即時統計見 [`kbManifest.generated.ts`](./src/lib/data/kbManifest.generated.ts)）。
+- **確定性引擎核心與潔淨分層**：零外部資料庫依賴、零 LLM 幻覺風險；核心分層為 `src/lib/utils/`（`mathCore`／`astroCore`／`ganZhiCore` 單一來源）、`src/lib/engines/`（含 `living-chart/` 計算命理子套件、跨派系衝突仲裁圖譜與四幕敘事策展引擎）、`src/lib/renderers/`（手串與古風印卡渲染層）與 67 座離線古典原典／實戰敘事資料庫（即時統計見 [`kbManifest.generated.ts`](./src/lib/data/kbManifest.generated.ts)）。
 - **雙軌閱讀視角與漸進式降噪介面**：全站同步「生活敘事／雙軌全覽／專業訊號」三段視角切換，兼顧一般讀者的零術語白話年度長信與專業命理師的高信噪比 `SIG-*` 核帳總表，並透過 `ProgressiveDrawer` 宣紙摺頁控制視覺密度。
 - **視覺與字型規範**：宋代汝窯天青 × 日式侘寂四階古宣／松煙雙極系統（`Cinzel` + `Cormorant Garamond` + `Noto Serif TC` + 自託管 `Erilaz` 古盧恩碑文字型）。
-- **沉浸式儀式與三靈獸伴讀系統**：全站實裝 **玄小狐・樞小鶴・窯小猊** 42 款零白邊水彩動作圖與平滑轉場引擎、十二星座天文線條向量 SVG（全站零彩色 Emoji）、無閃爍 78 張偉特塔羅洗切抽翻儀式，以及 `v10` 離線 PWA 即時升級機制。
+- **沉浸式儀式與三靈獸陪伴打卡系統**：全站實裝 **玄小狐・樞小鶴・窯小猊** 42 款零白邊水彩動作圖、6 組宋窯器物向量徽章（`public/mascot/emblems/`）與零跨物種錯亂轉場引擎；APP 首頁內建「摸摸頭／餵點心／聽笑話（72 則）／一言籤（36 支）／三模式 Web Audio 定心儀式」與 14 日硃砂印曆、12 項成就解鎖系統（詳見 [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md)）。
 - **隱私優先**：生辰與客戶檔案預設採本機 `IndexedDB + localStorage` 雙軌留存，免註冊即可完整體驗；另提供選用 **Google 帳號（OAuth 2.0 + PKCE）** 備份至個人 Google Drive 隱藏空間（`appDataFolder`），並內建 `/privacy`、`/terms`、`/support` 雙平台上架合規專頁。
 
 ---
@@ -87,3 +87,4 @@ npm run test:e2e
 - *(註：`OPENAI_API_KEY` 與「天機問事」LLM 串接已列為暫時停用／下線項目，核心產品全面回歸純確定性天文與古典原典推演。)*
 
 - 敘事策展引擎、跨派系衝突仲裁圖譜與三層時間縱深架構規格：[`docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`](./docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md)
+- 書房三靈獸陪伴系統、宋窯器物圖檔與定心打卡成就規格：[`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md)

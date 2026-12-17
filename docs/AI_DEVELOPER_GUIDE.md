@@ -2,7 +2,7 @@
 
 > **Purpose**: High-signal, zero-fluff engineering reference designed for AI coding agents (Antigravity, Gemini, Claude Code, Cursor) and human contributors to navigate, extend, and verify `mingli-studio` without guesswork or regressions.
 > **Companion Specs**: [`docs/README.md`](./README.md) (Master Doc Hub) ｜ [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) (Formulas, Invariants & Engine-to-Test Map) ｜ [`skills/metaphysics-algorithms/SKILL.md`](../skills/metaphysics-algorithms/SKILL.md) (Algorithm TDD Playbook).
-> **Live Baseline (v11.68)**: **6 Layers × 20 Canonical Studio Pages + `/`, `/home`, `/login`, `/privacy`, `/terms`, `/support` (69 build routes)** ｜ **15 Serverless API Routes** ｜ **65 Knowledge DBs (`kbManifest.generated.ts`, 2,306.8 KB / 34,897 lines) · Categorized Engines (`engines/` + `engines/living-chart/` + `renderers/`)** ｜ **5 Modular Test Suites (92 tests) + Playwright 65-Check Browser Smoke Suite (`npm run test:e2e`)**.
+> **Live Baseline (v11.82)**: **6 Layers × 20 Canonical Studio Pages + `/`, `/home`, `/login`, `/privacy`, `/terms`, `/support` (69 build routes)** ｜ **15 Serverless API Routes** ｜ **67 Knowledge DBs (`kbManifest.generated.ts`, 2,449.4 KB / 35,656 lines, incl. 13,073 Kangxi chars & 13,040 Mandarin tones)** ｜ **Mascot Trio Companion & 12-Achievement Check-in System (`src/lib/mascot/` + `src/components/home/`)** ｜ **5 Modular Test Suites + Playwright 65-Check Browser Smoke Suite (`npm run test:e2e`)**.
 > **Single Source of Truth for Dynamic Counts**: Always check [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts) for live DB counts/sizes and run `npm run verify` for exact assertion counts rather than relying on static numbers in Markdown docs.
 
 ---
@@ -18,7 +18,7 @@ Layer 1 (Core Primitives)     src/lib/types/*.ts (+ types.ts), src/lib/utils/{ma
                                  ↓  (imported by)
 Layer 2 (Pure Engines & Viz)  src/lib/engines/*.ts (+ living-chart/) & src/lib/renderers/*.ts (Deterministic core; ZERO network/app imports)
                                  ↓  (imported by)
-Layer 3 (API & Server)        src/app/api/*/route.ts     (10 stateless endpoints guarded by src/lib/apiGuard.ts)
+Layer 3 (API & Server)        src/app/api/*/route.ts     (15 stateless endpoints guarded by src/lib/apiGuard.ts)
                                  ↓  (fetched or called by)
 Layer 4 (Client UI & Shell)   src/components/**/*.tsx    (Modular panels & common shell; CIS v6.2 semantic CSS vars)
 ```
@@ -37,7 +37,8 @@ Layer 4 (Client UI & Shell)   src/components/**/*.tsx    (Modular panels & commo
   - `src/components/panels/iching/`: `IchingStudioShared.tsx`, `IchingBaguaCompassTab.tsx`, `IchingHexagramQueryBar.tsx`, `IchingHexagramMatrix.tsx`, `IchingHexagramDossier.tsx`, `LiuYaoYingQiCard.tsx`.
   - `src/components/common/glossary/`: `GlossaryCanonsTab.tsx`, `GlossaryVaultTab.tsx`, `GlossaryCyclesAndSystemsTabs.tsx` (zero static heavy-DB imports; data passed from `/api/kb`).
   - `src/components/common/birth-profile/`: `birthProfileHelpers.ts`, `BirthProfileFormSteps.tsx`, `SavedProfileQuickEditBox.tsx`, `BirthProfileVaultTab.tsx`.
-  - **GEO & MCP Discovery**: `public/llms.txt` (`llmstxt.org` standard) + `/api/mcp` with `readOnlyHint`/`idempotentHint`/`openWorldHint` annotations.
+  - **Mascot Companion & Mind-Settling System (`src/lib/mascot/` + `src/components/home/`)**: `genshuTrioProfile.ts`, `mascotCompanionBank.ts` (72 jokes, 24 snack lines, 36 fortune slips), `companionAchievements.ts` (14-day stamp calendar & 12 unlockable achievements), `CompanionDockCard.tsx`, `MindSettlingRitualModal.tsx`, `SettlingAchievementsModal.tsx` (full spec: [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./MASCOT_COMPANION_AND_RITUAL_SYSTEM.md)).
+- **GEO & MCP Discovery**: Dynamic `src/app/llms.txt/route.ts` (`llmstxt.org` standard; never add static `public/llms.txt`) + `/api/mcp` with `readOnlyHint`/`idempotentHint`/`openWorldHint` annotations.
 
 ### Critical Bundle Isolation Rule
 - **Never** statically import large `src/lib/data/*` modules inside `"use client"` components when the data can be served via `/api/analyze` or `/api/kb`.
@@ -45,9 +46,9 @@ Layer 4 (Client UI & Shell)   src/components/**/*.tsx    (Modular panels & commo
 
 ---
 
-## 2. Six-Layer × 19-Page Ownership Matrix
+## 2. Six-Layer × 20-Page Ownership Matrix
 
-All 19 canonical modules render through `src/app/[module]/page.tsx` and `StudioAppClient.tsx` with strictly disjoint 5-slot mobile bottom dock + drawer routing (guarded by Test #28).
+All 20 canonical studio modules render through `src/app/[module]/page.tsx` and `StudioAppClient.tsx` with strictly disjoint 5-slot mobile bottom dock + drawer routing (guarded by Test #28).
 
 | Layer | Module Key (`/[module]`) | Primary UI Panel (`src/components/panels/`) | Core Engine(s) (`src/lib/engines/`) | Primary DB(s) (`src/lib/data/`) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -81,7 +82,7 @@ All endpoints are stateless, zero-LLM, and validated via `src/lib/apiGuard.ts`.
 | :--- | :--- | :--- |
 | `/api/analyze` | `POST` | Runs `runUnifiedAnalysis(input)` — full 10-system deterministic reading + 6×10 cross-verification + master synthesis. |
 | `/api/compat-timing` | `POST` | Dual mode (`action: "compat"` or `"timing"`): 3-lens East-West compatibility or 7/14/30-day personalized auspicious timing. |
-| `/api/kb` | `GET` | Server-side full-text search (`?q=`) and section browsing (`?section=`) across all 64 DBs (`kbManifest.generated.ts`) with SWR caching. |
+| `/api/kb` | `GET` | Server-side full-text search (`?q=`) and section browsing (`?section=`) across all 67 DBs (`kbManifest.generated.ts`) with SWR caching. |
 | `/api/tarot` | `POST` | Deterministic / seeded 78-card Rider-Waite-Smith spreads + 3-axis pictorial interaction + Kabbalah projection. |
 | `/api/liuyao` | `POST` | Jingfang LiuYao NaJia hexagram casting, Six Relatives/Gods, YingQi timing, and Meihua Yishu. |
 | `/api/mcp` | `GET / POST` | Model Context Protocol (`2026-07-28`) JSON-RPC 2.0 tool discovery & deterministic execution endpoint. |
@@ -89,6 +90,8 @@ All endpoints are stateless, zero-LLM, and validated via `src/lib/apiGuard.ts`.
 | `/api/push/subscribe` | `POST` | Daily 15-second EMA micro-calibration push notification subscription endpoint. |
 | `/api/checkout` | `POST` | Subscription tier checkout skeleton (`src/lib/entitlements.ts`). |
 | `/api/health` | `GET` | Lightweight runtime health check & build metadata. |
+| `/api/auth/google` · `/callback` · `/session` · `/logout` | `GET / POST` | Optional Google OAuth 2.0 (RFC 7636 PKCE + CSRF State), AES-256-GCM encrypted `HttpOnly` session, and logout revocation. |
+| `/api/cloud/backup` | `GET / POST / DELETE` | Personal Google Drive hidden `appDataFolder` cross-device vault backup, checksum-verified restore, and cloud wipe. |
 
 ---
 
@@ -117,6 +120,10 @@ These rules come directly from past production bugs and audits. Always check the
    - **Rule**: Never put studio feature menus, `role="tablist"` switchers, mobile layer sub-switchers, or filter toolbars inside `overflow-x-auto` / `no-scrollbar` (enforced by CI Test #70 — use responsive `grid-cols-2/3/4/5` or `flex-wrap` so every feature is immediately discoverable). Reserve `overflow-x-auto` strictly for wide data tables (`<table>`, K-line charts) and physical card fans (Tarot/Runes). Avoid tall `max-h-[...] overflow-y-auto` nested scroll boxes on `< lg` screens, and size search `<input>` at `text-base sm:text-[13px]` to prevent iOS Safari focus zoom.
 10. **ShuoGua Single Source of Truth (`ichingTenWingsDB.ts`)**:
     - **Rule**: Both the Bagua Compass (`IchingBaguaCompassTab.tsx`) and 64-Hexagram Canon (`IchingHexagramDossier.tsx` / `IchingReadingModals.tsx`) must read 《說卦傳》 passages from `SHUOGUA_BY_TRIGRAM` / `SHUOGUA_ARRANGEMENT_CANON` and stay bidirectionally synced via `IchingBaguaStudioPage.tsx`.
+11. **Zero Cross-Species Mascot Swaps & Single-Source `mathCore`**:
+    - **Rule**: Multi-step rituals MUST keep a single mascot species end-to-end (I-Ching & Tarot strictly `xuanhu`, Onboarding strictly `shuhe`, Mind-Settling Ritual strictly follows active companion). Never re-declare `fnv1a32` or `mulberry32` inside `src/lib/engines/` — always import from `src/lib/utils/mathCore.ts` (enforced by Test #71).
+12. **Naming Anti-Inflation & Character-Count Neutrality (`nameologyEngine.ts`, `companyNamingEngine.ts`)**:
+    - **Rule**: Normalize naming scores per character (zero length-inflation bias), apply the convex power-curve + 72%/28% arithmetic-geometric blend, and rely on `KANGXI_CHAR_DB` (13,073 chars) & `TONE_MAP` (13,040 chars) rather than fallback stroke guesses.
 
 ---
 

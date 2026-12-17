@@ -1,0 +1,111 @@
+# GENSHU · 玄樞 — 書房三靈獸陪伴系統與定心打卡成就架構規格書
+
+> **適用對象**：產品設計、前端工程師、AI 開發代理與品牌內容策展人。  
+> **單一程式碼事實來源**：[`src/lib/mascot/genshuTrioProfile.ts`](../src/lib/mascot/genshuTrioProfile.ts) · [`src/lib/mascot/mascotCompanionBank.ts`](../src/lib/mascot/mascotCompanionBank.ts) · [`src/lib/mascot/companionAchievements.ts`](../src/lib/mascot/companionAchievements.ts) · [`src/components/home/CompanionDockCard.tsx`](../src/components/home/CompanionDockCard.tsx) · [`src/components/home/MindSettlingRitualModal.tsx`](../src/components/home/MindSettlingRitualModal.tsx) · [`src/components/home/SettlingAchievementsModal.tsx`](../src/components/home/SettlingAchievementsModal.tsx)。  
+> **相關規範**：[品牌識別憲章 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [專案文件總索引 (`docs/README.md`)](./README.md) ｜ [AI 開發者全庫導覽 (`docs/AI_DEVELOPER_GUIDE.md`)](./AI_DEVELOPER_GUIDE.md)。
+
+---
+
+## 1. 系統定位與設計哲學（Companion-First Retention）
+
+傳統命理工具普遍面臨「排完一次盤就流失」的一次性使用痛點。**GENSHU · 玄樞**於 APP 首頁（`/home`）與全站儀式流程建立**書房三靈獸陪伴系統**，結合宋代汝窯青瓷美學、物種專屬語助詞幽默互動、Web Audio 沉浸式定心儀式與本機持久化打卡成就，將「偶爾算命」轉化為「每日安頓心神與陪伴閱讀的生活習慣」：
+
+1. **零跨物種錯亂原則（Strict Continuity Invariant）**：同一個儀式或互動流程中，從開場、進行中到揭曉／完成，**嚴禁中途突變為另一隻靈獸**。僅切換同一隻靈獸的表情與姿勢圖（7 種預載零閃爍姿勢），維持角色真實陪伴感。
+2. **零 Emoji 宋窯美學純度**：所有陪伴語錄、笑話、一言籤、儀式回饋與成就說明嚴格遵守全站 Zero-Emoji 規範（CI Test #62），以物種擬聲詞與宋窯向量器物圖檔取代繪文字。
+3. **本機優先零註冊門檻**：所有靈獸選擇、默契值（Bond XP）、定心打卡日誌與 12 項成就解鎖狀態皆即時持久化於本機 `localStorage`，無需登入即可完整體驗。
+
+---
+
+## 2. 書房三靈獸角色聖經（Canonical Trio Character Bible）
+
+三靈獸定義於 `GENSHU_MASCOT_TRIO`（`src/lib/mascot/genshuTrioProfile.ts`），各自擁有獨立物種設定、專屬語助詞、最愛點心、職責分工與 14 張高解析零白邊透明 PNG 姿勢圖（共 42 張，置於 `public/mascot/`）：
+
+| 識別碼 | 中文名 / 英文名 | 物種與外觀特徵 | 專屬語助詞（Verbal Tics） | 專屬最愛點心（餵點心 +3 XP） | 書房專長職責 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `xuanhu` | **玄小狐**<br>*Xuan-Hu* | 宋窯青瓷單尾靈狐，頭懸茶金星環、眸帶暖光 | 嚶嗚、嗷嗚、咻咻、呼嚕嚕 | **桂花茶酥**（茶香帶甜、入口即化） | 占卜解盤、六爻銅錢、塔羅洗切揭牌、星軌洞察 |
+| `shuhe` | **樞小鶴**<br>*Shu-He* | 丹頂銜卷小仙鶴，羽白似定窯、頂一點丹紅 | 嘎咕、啾啾、咕嚕咕嚕、噗嚕噗嚕、唳 | **松子糖球**（清脆回甘、空中補給） | 四步開卷儀式、晨昏報時、黃曆吉時派送、長文導讀 |
+| `yaoni` | **窯小猊**<br>*Yao-Ni* | 宋窯雲紋小瑞獸，獅犬混血圓潤體態、配青瓷雲紋圍領 | 汪嗚、嗷嗚、哼唧、嗚哇、呼嚕嚕 | **青瓷小麻糬**（軟糯 Q 彈、微溫不黏牙） | 書房守護、硃砂定心落印、情緒陪伴、反內耗降噪 |
+
+### 2.1 七態零閃爍姿勢對照表（`poseSprites`）
+`CompanionDockCard.tsx` 於切換靈獸時自動預載該靈獸全 7 種姿勢（`idle` / `happy` / `joke` / `scroll` / `zen` / `sleep` / `celebrate`），確保每次點擊互動即時切換姿勢零閃爍：
+- **摸摸頭** → `happy` 姿勢 + 彈性微躍動畫（默契 `+2`）
+- **餵點心** → `celebrate` 姿勢 + 歡喜跳躍動畫（默契 `+3`）
+- **聽笑話** → `joke` 姿勢 + `giggle-shake` 搖晃動畫（默契 `+1`）
+- **抽一言籤** → `scroll` 姿勢 + 亮卷微跳動畫（默契 `+2`）
+- **此刻心情** → 依 5 種情緒（`energetic` → `celebrate`、`calm` / `anxious` → `zen`、`tired` / `spaceout` → `sleep`）即時切換（默契 `+1`）
+
+### 2.2 全站儀式角色一致性鎖定表（Zero Species-Swap Matrix）
+為徹底杜絕 v11.80 前出現的「起卦是小狐、收尾突變小鶴」等跨物種錯亂，全站所有多步驟儀式強制鎖定單一靈獸：
+
+| 儀式流程 | 鎖定靈獸 | 場景狀態序列（`GenshuMascotScene` / Modal） |
+| :--- | :---: | :--- |
+| **京房六爻銅錢占卦** | `xuanhu`（玄小狐） | `iching-ready` → `iching-casting` → `iching-complete`（`xuanhu-joy-hop.png` + `happy-spin-hop`） |
+| **偉特塔羅洗切揭牌** | `xuanhu`（玄小狐） | `tarot-question` → `tarot-shuffle`（提燈引路） → `tarot-drawn`（星卷揭曉） |
+| **四步開卷啟盤儀式** | `shuhe`（樞小鶴） | `onboarding-step1` → `step2` → `step3` → `step4` → `calibrating` → `reveal` |
+| **書房定心儀式視窗** | 跟隨使用者當前選定靈獸 | `idle`（`poseSprites.idle`）→ 進行中（`zen` / `yaoni-seal-charge.png`）→ 完成（`poseSprites.happy`） |
+
+---
+
+## 3. 宋窯器物向量圖檔與語錄資料庫規模
+
+### 3.1 六組宋窯器物徽章（`public/mascot/emblems/`）
+全組採純平面宋窯配色（汝窯天青、印泥朱砂、溫潤茶金、暖素宣箋）與零外陰影向量工藝，直接整合於定心儀式與陪伴閣：
+
+| 檔名 | 視覺器物 | 整合位置 |
+| :--- | :--- | :--- |
+| `wooden-fish-celadon.svg` | 青瓷靜心木魚 | `MindSettlingRitualModal`（九響木魚模式中央敲擊核心）、成就「木魚禪音師」 |
+| `cinnabar-seal-hanko.svg` | 硃砂定心方印 | `MindSettlingRitualModal`（落印完成核心）、`SettlingAchievementsModal`（近 14 日印曆） |
+| `tea-snack-plate.svg` | 宋窯茶點小碟 | `CompanionDockCard`（「餵點心」互動按鈕）、成就「茶酥投餵官」 |
+| `fortune-tube-gold.svg` | 鎏金書房籤筒 | `CompanionDockCard`（抽出一言籤卡片左側徽章）、成就「籤筒藏詩客」 |
+| `celadon-lantern.svg` | 青瓷書房掌燈 | `SettlingAchievementsModal`（空狀態插畫與連續／互動類成就徽章） |
+| `achievement-medallion.svg` | 鎏金書房成就徽章 | `SettlingAchievementsModal`（標題徽章與高階里程碑成就） |
+
+### 3.2 語錄、笑話與一言籤資料庫（`src/lib/mascot/mascotCompanionBank.ts`）
+- **無厘頭冷笑話（`MASCOT_JOKES_AND_ABSURD`）**：共 **72 則**（每隻靈獸 24 則），100% 帶物種語助詞。
+- **餵點心反應（`MASCOT_SNACK_REACTIONS`）**：共 **24 句**（每隻靈獸 8 句），對應專屬茶點名稱。
+- **摸摸頭反應（`MASCOT_PET_REACTIONS`）**：共 **30 句**（每隻靈獸 10 句）。
+- **五心情共鳴（`MASCOT_MOOD_RESPONSES`）**：共 **45 句**（5 種心情 × 3 隻靈獸 × 3 句）。
+- **定心完成鼓勵（`MASCOT_SETTLE_PRAISE`）**：共 **24 句**（每隻靈獸 8 句）。
+- **全站戳戳閒聊（`MASCOT_POKE_BANTER`）**：共 **48 句**（每隻靈獸 16 句）。
+- **書房一言籤（`STUDY_FORTUNE_SLIPS`）**：共 **36 支**（涵蓋大吉、上吉、中吉、小確幸、偷閒吉，附古典詩句與白話日常小提示）。
+- **靈獸默契等級（`COMPANION_BOND_TIERS`）**：5 階成長曲線——`Lv.1 初識書友 (0)` → `Lv.2 案頭知己 (20)` → `Lv.3 靈犀伴讀 (60)` → `Lv.4 玄樞摯友 (140)` → `Lv.5 千年靈契 (300+)`。
+
+---
+
+## 4. 沉浸式定心儀式與本機打卡成就系統
+
+### 4.1 三模式定心儀式（`MindSettlingRitualModal.tsx`）
+1. **三息定心（`quick-breath`）**：3 輪 × `4-2-4` 秒呼吸引導（30 秒），適合日常快速降噪。
+2. **深沉歸息（`deep-breath`）**：4 輪 × `4-4-6` 秒深呼吸（56 秒），適合焦慮或睡前安神。
+3. **靜心木魚（`wooden-fish`）**：9 響手動敲擊青瓷木魚，每響浮現一字書法靜心字（`靜、緩、定、明、安、息、清、順、圓`）與青瓷擴散波紋。
+4. **純 Web Audio API 合成清音**：零外部音訊檔，即時合成空靈木魚敲擊聲（520→390Hz 雙泛音）、呼吸轉場 432Hz 輕音與完成頌缽和聲（396Hz + 594Hz），並支援一鍵靜音切換與觸覺震動回饋。
+
+### 4.2 本機持久化 Schema（`localStorage` 契約）
+所有鍵值由 `AppHomeClient.tsx` 與 `src/lib/mascot/companionAchievements.ts` 統一維護，不得任意變更鍵名以確保既有使用者資料無縫升級：
+
+| localStorage Key | 型別與用途 |
+| :--- | :--- |
+| `genshu_active_mascot_v1` | `"xuanhu" \| "shuhe" \| "yaoni"` — 當前陪伴靈獸選擇 |
+| `genshu_companion_bond_xp_v1` | `number` — 累計靈獸默契值 |
+| `genshu_daily_seal_streak_v1` | `{ lastDate: string; count: number }` — 舊版相容連續天數紀錄 |
+| `genshu_daily_attune_<YYYY-MM-DD>` | `"1"` — 當日是否已完成定心落印 |
+| `genshu_settling_log_v1` | `SettlingCheckinEntry[]`（上限保留最新 180 筆）— 完整定心打卡時間、模式與陪伴靈獸日誌 |
+| `genshu_companion_stats_v1` | `CompanionInteractionStats` — 累計摸頭、餵點心、聽笑話、抽籤、心情、木魚／呼吸次數與已互動靈獸集合 |
+| `genshu_unlocked_achievements_v1` | `string[]` — 已解鎖成就 ID 清單（用於即時比對新解鎖項目並彈出慶祝提示） |
+
+### 4.3 十二枚書房成就一覽（`COMPANION_ACHIEVEMENTS`）
+
+| 分類 | 成就 ID | 徽章名稱 | 解鎖條件 |
+| :--- | :--- | :--- | :--- |
+| **定心打卡** | `first_seal` | 初落定心印 | 累計完成 1 次書房定心儀式 |
+| **定心打卡** | `streak_3` | 三日靜心流 | 連續 3 天完成定心打卡 |
+| **定心打卡** | `streak_7` | 七日青瓷燈 | 連續 7 天完成定心打卡 |
+| **定心打卡** | `ritual_10` | 十回歸息者 | 累計完成 10 次書房定心儀式 |
+| **定心打卡** | `wooden_fish_3` | 木魚禪音師 | 完成 3 次「靜心敲木魚」九響儀式 |
+| **靈獸互動** | `pet_5` | 靈獸順毛手 | 摸摸頭累計 5 次 |
+| **靈獸互動** | `snack_3` | 茶酥投餵官 | 餵靈獸專屬點心累計 3 次 |
+| **靈獸互動** | `joke_5` | 書房笑點王 | 聽靈獸講笑話累計 5 次 |
+| **靈獸互動** | `all_three_mascots` | 三靈全制霸 | 先後與玄小狐、樞小鶴、窯小猊皆互動過 |
+| **書房雅趣** | `slip_5` | 籤筒藏詩客 | 抽出 5 支書房一言籤 |
+| **書房雅趣** | `mood_5` | 心緒紀錄官 | 分享此刻心情累計 5 次 |
+| **書房雅趣** | `bond_lv3` | 靈犀伴讀契 | 靈獸默契值累積達 60（升級至 Lv.3 靈犀伴讀） |

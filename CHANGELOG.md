@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.82] - 2026-12-17
+### 專案內部文件全面同步校準與 `docs/` 深度技術規格延伸
+- **新增書房三靈獸與定心打卡成就系統完整規格書 (`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`)**：完整建檔三靈獸角色聖經（玄小狐・樞小鶴・窯小猊）、7 態零閃爍姿勢對照、全站儀式零跨物種錯亂鎖定矩陣、6 組宋窯器物 SVG 資產清單、245+ 語錄笑話與 36 支一言籤規模、3 模式 Web Audio 定心儀式、7 組本機 `localStorage` 持久化 Schema 與 12 枚成就解鎖條件表。
+- **擴充演算法規格圖譜 (`docs/ALGORITHM_SPEC_ATLAS.md`)**：新增 **§2.15 個人姓名與公司品牌命名反通膨演算法與萬字級資料庫（v11.72–v11.78.1）**，收錄 13,073 康熙正字庫、13,040 聲調庫、字數中立正規化、凸冪次 × 72%/28% 算術幾何混合反膨脹模型、全仄多聲調音律校準與 `mathCore.ts` 單一來源防線。
+- **全倉核心與 `docs/` 文件去漂移同步 (`README.md`、`ARCHITECTURE.md`、`BRAND_CIS.md`、`AGENTS.md`、`docs/README.md`、`docs/AI_DEVELOPER_GUIDE.md`)**：
+  - 全面校準過時指標：65 座典籍 → **67 座古典與實戰敘事資料庫（2,449.4 KB / 35,656 行）**、19 卷 → **6 層 20 卷＋APP 首頁／登入／法務專頁**、10 支 API → **15 支無狀態 API（含 Google OAuth PKCE 與 Drive 雲端備份）**，修正 `ARCHITECTURE.md` 重複連結筆誤與 `AI_DEVELOPER_GUIDE.md` 動態 `src/app/llms.txt/route.ts` 路徑。
+  - 於 `BRAND_CIS.md` 增補 **§5.3 書房三靈獸陪伴與定心儀式體驗規範** 與 §7.1 官方靈獸／宋窯器物資產清冊；於 `AGENTS.md` 與 `AI_DEVELOPER_GUIDE.md` 補齊零跨物種錯亂、單一來源 `mathCore` 與命名反通膨防線守則。
+
 ## [v11.81] - 2026-12-17
 ### 新增 6 組宋窯器物圖檔、靈獸餵點心系統、語錄笑話擴充與定心打卡成就系統
 - **新增 6 組宋窯風格器物徽章圖檔 (`public/mascot/emblems/*.svg`)**：新增青瓷靜心木魚（`wooden-fish-celadon.svg`）、鎏金書房籤筒（`fortune-tube-gold.svg`）、硃砂定心方印（`cinnabar-seal-hanko.svg`）、宋窯茶點小碟（`tea-snack-plate.svg`）、青瓷書房掌燈（`celadon-lantern.svg`）與鎏金成就徽章（`achievement-medallion.svg`），全面整合至定心儀式、靈獸陪伴閣、一言籤卡與成就錄彈窗。
