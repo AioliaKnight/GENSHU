@@ -1724,6 +1724,17 @@ export async function run(ctx) {
     const multiBundle = buildAiPromptBundle(res, "緣主", "all", { candidateYears: [2024, 2025, 2026], includeExtendedEngines: true });
     assert.ok(multiBundle.markdownPrompt.includes("多年份確定性流年碰撞"), "Multi-year AI Export must include multi-year collision matrix");
     assert.equal(multiBundle.markdownPrompt.includes("[object Object]"), false, "Multi-year extended AI Export must never emit [object Object]");
+
+    // v12.40: Verify plain-language digest, 4 jargon translations, radar plainReason & 3-year eventActivationScore
+    const digest = res.masterSynthesis.plainLanguageDigest;
+    assert.ok(Boolean(digest), "masterSynthesis must include plainLanguageDigest");
+    assert.ok(digest.oneLineWhoYouAre.length > 20, "oneLineWhoYouAre must be a complete plain-language portrait");
+    assert.equal(digest.jargonTranslations.length, 4, "jargonTranslations must cover all 4 core terms");
+    assert.ok(res.masterSynthesis.radarAxes.every((ax) => Boolean(ax.plainReason && ax.plainReason.length > 15)), "Every radar axis must include plainReason");
+    const rm = res.masterSynthesis.proStrategicDossier?.threeYearRoadmap || [];
+    assert.equal(rm.length, 3, "threeYearRoadmap must have 3 years");
+    assert.ok(rm.every((yr) => typeof yr.eventActivationScore === "number" && yr.eventActivationScore >= 18 && yr.eventActivationScore <= 98 && Boolean(yr.plainYearStory)), "Each roadmap year must carry eventActivationScore and plainYearStory");
+    assert.equal(res.masterSynthesis.plainTextBrief.includes("。。"), false, "plainTextBrief must not contain double periods");
     assert.ok(bundle.markdownPrompt.includes("紫微核心六宮三方四正會照"), "AI Export must include ZiWei tri-square thick layer");
     assert.ok(bundle.markdownPrompt.includes("紫微本命 × 大限 × 流年疊宮四化交會"), "AI Export must include ZiWei 3-layer SiHua overlay");
     const { analyzeZiWeiFlyingStarMaster } = await import("@/lib/engines/ziweiFlyingStarMasterEngine");

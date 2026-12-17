@@ -147,6 +147,7 @@ export interface RadarAxisItem {
   score: number; // 0-100
   tag: string;
   reason: string;
+  plainReason?: string;
 }
 
 export interface MasterCommentaryChapter {
@@ -182,6 +183,9 @@ export interface ProThreeYearNode {
   zhiTenGod?: string;
   annualSignals?: string[];
   riskWatch?: string;
+  eventActivationScore?: number;
+  collisionBadge?: string;
+  plainYearStory?: string;
 }
 
 export interface ProQuarterWindow {
@@ -270,7 +274,39 @@ export interface MasterSynthesisReport {
   schoolConflictReport?: SchoolConflictReport;
   temporalLayerNarrative?: TemporalLayerNarrative;
   fourActNarrative?: FourActNarrativeDossier;
+  plainLanguageDigest?: PlainLanguageDigest;
   plainTextBrief: string;
+}
+
+export interface PlainJargonTranslation {
+  key: "dayMaster" | "xiYong" | "annualCollision" | "ziweiOverlay";
+  label: string;
+  yourChartValue: string;
+  plainMeaning: string;
+  dailyTip: string;
+}
+
+export interface PlainLanguageDigest {
+  oneLineWhoYouAre: string;
+  thisYearFeeling: string;
+  thisYearTurningPoint: string;
+  thisYearBestMove: string;
+  pacingCalibration: {
+    isDamped: boolean;
+    dampingFactor: number;
+    modeLabel: string;
+    headline: string;
+    plainAdvice: string;
+    tierNote: string;
+  };
+  jargonTranslations: PlainJargonTranslation[];
+  peakTransitionYear?: {
+    year: number;
+    ganZhi: string;
+    score: number;
+    badge: string;
+    plainSummary: string;
+  };
 }
 
 export interface MonthlyFortuneItem {

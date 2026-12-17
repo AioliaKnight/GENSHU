@@ -55,7 +55,7 @@ All 20 canonical studio modules render through `src/app/[module]/page.tsx` and `
 
 | Layer | Module Key (`/[module]`) | Primary UI Panel (`src/components/panels/`) | Core Engine(s) (`src/lib/engines/`) | Primary DB(s) (`src/lib/data/`) |
 | :--- | :--- | :--- | :--- | :--- |
-| **01 · 總論層** | `overview` | `OverviewPanel.tsx` | `overallSynthesisEngine.ts`, `multiSystemEngine.ts`, `baziMultiYearEventEngine.ts` | `vernacularNarrativeDB.ts`, `editorialCommentaryDB.ts`, `palaceAndTransitNarrativeDB.ts` |
+| **01 · 總論層** | `overview` | `MasterOverviewPanel.tsx`, `PlainNarrativeCompanionCard.tsx`, `HumanManualCard.tsx` | `overallSynthesisEngine.ts`, `multiSystemEngine.ts`, `baziMultiYearEventEngine.ts` | `vernacularNarrativeDB.ts`, `editorialCommentaryDB.ts`, `palaceAndTransitNarrativeDB.ts` |
 | **01 · 總論層** | `personal` | `PersonalProfilePanel.tsx` | `personalProfileEngine.ts`, `overallSynthesisEngine.ts` | `personalPlaybookDB.ts`, `vernacularNarrativeDB.ts` |
 | **02 · 論證層** | `cross` | `CrossVerificationPanel.tsx` | `crossVerificationEngine.ts` (6×10 weighted matrix), `multiSystemEngine.ts` | `annualNarrativeDB.ts`, `vernacularNarrativeDB.ts` |
 | **02 · 論證層** | `kline` | `FortuneKLineChart.tsx` | `baziEngine.ts`, `klineQuantEngine.ts` (MA5/MA10 + Regime/Volatility) | `baziSixtyJiazi.ts`, `annualNarrativeDB.ts`, `actionAndNarrativePlaybookDB.ts` |

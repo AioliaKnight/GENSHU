@@ -35,6 +35,7 @@ import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/Bran
 import { ArchivalSpecStamp, EditorialTierRail } from "@/components/common/EditorialPrimitives";
 import { SongFolioRunningLine } from "@/components/common/EditorialPrimitives";
 import { HumanManualCard } from "@/components/panels/overview/HumanManualCard";
+import { PlainNarrativeCompanionCard } from "@/components/panels/overview/PlainNarrativeCompanionCard";
 import { SchoolConflictArbitrationChamber } from "@/components/common/SchoolConflictArbitrationChamber";
 import { ReadingLensToggle, useReadingLens } from "@/components/common/ReadingLensToggle";
 import { ProSignalTelemetryDeck } from "@/components/common/ProSignalTelemetryDeck";
@@ -597,7 +598,18 @@ export function MasterOverviewPanel({
                   <span className="font-mono font-bold tone-cinnabar">{activeAxis.score} 分</span>
                 </div>
               </div>
-              <p className="text-[var(--text-muted)] leading-relaxed">{activeAxis.reason}</p>
+              <div className="space-y-1.5">
+                {activeAxis.plainReason && (
+                  <p className="text-[12.5px] text-[var(--text-main)]/92 leading-[1.78]">
+                    {activeAxis.plainReason}
+                  </p>
+                )}
+                {(showProSignals || !activeAxis.plainReason) && (
+                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                    {activeAxis.plainReason ? `推演依據：${activeAxis.reason}` : activeAxis.reason}
+                  </p>
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -689,6 +701,18 @@ export function MasterOverviewPanel({
         {/* HUB TAB 1: Narrative & Honest Verdict */}
         {execHubTab === "narrative" && (
           <div className="space-y-4">
+            {syn.plainLanguageDigest && showNarrative && (
+              <PlainNarrativeCompanionCard
+                digest={syn.plainLanguageDigest}
+                threeYearRoadmap={syn.proStrategicDossier?.threeYearRoadmap}
+                targetYear={ap?.year || new Date().getFullYear()}
+                userName={userName}
+                onJumpStrategy={() => {
+                  setOverviewTab("strategy");
+                  setStrategySubTab("roadmap");
+                }}
+              />
+            )}
             {syn.fourActNarrative?.everydayStory && showNarrative && (
               <div className="editorial-callout callout-gold space-y-2">
                 <div className="font-serif-editorial text-sm font-bold tone-gold">
@@ -1679,8 +1703,25 @@ export function MasterOverviewPanel({
                               ))}
                             </div>
                           )}
-                          <p className="text-xs leading-relaxed text-[var(--text-main)]/94">
-                            {yr.actionFocus}
+                          {(yr.collisionBadge || typeof yr.eventActivationScore === "number") && (
+                            <div className="flex items-center justify-between gap-2 text-[10.5px] px-2.5 py-1 rounded-lg surface-card border border-[var(--border-subtle)]">
+                              <span className="font-semibold tone-brand truncate">
+                                {yr.collisionBadge || "流年事件動能"}
+                              </span>
+                              {typeof yr.eventActivationScore === "number" && (
+                                <span className="font-mono font-bold tone-gold shrink-0">
+                                  事件動能 {yr.eventActivationScore}
+                                </span>
+                              )}
+                            </div>
+                          )}
+                          {yr.plainYearStory && (
+                            <p className="text-[12.5px] leading-[1.78] text-[var(--text-main)]/95">
+                              {yr.plainYearStory}
+                            </p>
+                          )}
+                          <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
+                            {yr.plainYearStory ? `進階脈絡：${yr.actionFocus}` : yr.actionFocus}
                           </p>
                         </div>
                         {yr.riskWatch && (

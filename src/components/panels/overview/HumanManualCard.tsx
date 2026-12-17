@@ -51,8 +51,8 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
 
   const hdEnv = humanDesign.variables?.environment?.name;
   const optimalEnvSummary = hdEnv
-    ? `五行喜用【${bazi.dayMaster.xiYong.join("、")}】搭配人類圖環境設定「${hdEnv}」，在對的空間與節奏裡做事最省力。`
-    : `八字喜用【${bazi.dayMaster.xiYong.join("、")}】為你的能量補給站，配合人類圖「${humanDesign.strategy}」的決策節奏最不易內耗。`;
+    ? `對你來說，最能快速充電的環境元素是【${bazi.dayMaster.xiYong.join("、")}】，搭配人類圖的「${hdEnv}」空間節奏，待在對的場域與人群裡，不用硬撐也能自然發揮實力。`
+    : `【${bazi.dayMaster.xiYong.join("、")}】是你的專屬充電座，搭配人類圖「${humanDesign.strategy}」的啟動步調，先把狀態養順再出手，比盲目加班省力得多。`;
 
   const displayName = userName?.trim() || "緣主";
   const modelCode = `${bazi.dayMaster.gan}${bazi.dayMaster.element} · ${mingStars} · ${natalChart.sunSign}/${natalChart.moonSign} · ${humanDesign.type}`;
@@ -143,9 +143,12 @@ export function HumanManualCard({ data, userName, onJumpTab }: HumanManualCardPr
             )}
           </div>
           <p className="type-body text-[13.5px] sm:text-[14px] leading-[1.88] text-[var(--text-secondary)]">
-            當偏離原廠節奏時，容易落入「{humanDesign.notSelf}」訊號
-            {lowestDim ? `，特別在「${lowestDim.dimension}（${Math.round(getScore(lowestDim))}分）」維度需設停損邊界` : ""}
-            。感到卡關時先回到忌神避雷（少碰過度{bazi.dayMaster.jiShen.join("、")}的消耗場景），再做決策。
+            當你開始感到「{humanDesign.notSelf}」，通常代表近期太違背自己的節奏了
+            {lowestDim ? `；其中「${lowestDim.dimension}（${Math.round(getScore(lowestDim))}分）」最容易出現疲勞或誤判，值得先設好停損底線` : ""}
+            。卡關時先暫停硬扛、遠離讓你過度消耗的【{bazi.dayMaster.jiShen.join("、")}】情境，等情緒與體力回穩再做重大決定。
+            {masterSynthesis.plainLanguageDigest?.pacingCalibration.isDamped
+              ? " 目前系統已啟動穩盤節奏提醒，優先顧好本業現金流與作息比冒險衝刺更划算。"
+              : ""}
           </p>
         </div>
 

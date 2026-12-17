@@ -1,5 +1,17 @@
 # Changelog
 
+## [v12.40] - 2026-12-17
+### 全盤白話敘事引擎升級、互動式術語白話翻譯與近三年轉折雷達元件
+- **全盤總覽引擎白話化與三年 `+rel.` 事件動能升級（`overallSynthesisEngine.ts`、`types/synthesis.ts`）**：
+  - 新增 `plainLanguageDigest` 結構化白話總綱：自動生成「一句話天生底色」、「今年整體體感／最容易有感的轉折點／今年最划算的一件事」、接入日主承壓阻尼的「節奏校準指南（`pacingCalibration`）」，以及 4 組個人化「本盤關鍵詞白話翻譯（日主強弱、喜用忌神、流年碰撞、紫微疊宮）」。
+  - 升級六維雷達每軸補齊 `plainReason` 白話直述（專業推演依據改為輔助顯示），並於 `threeYearRoadmap` 逐年接入 `+rel.` 流年逐柱碰撞實算，輸出 `eventActivationScore`、`collisionBadge` 與零術語 `plainYearStory`。
+- **新增「白話總覽與節奏校準」互動元件（`PlainNarrativeCompanionCard.tsx`）**：
+  - 於全盤總覽敘事中樞頂部呈現 30 秒白話導讀、日主承壓阻尼模式提醒、互動式四大術語白話翻譯切換卡與「近三年轉折強度雷達」一鍵跳轉條。
+- **優化既有解析元件文案與導讀（`MasterOverviewPanel.tsx`、`HumanManualCard.tsx`、`BaziInteractionsCard.tsx`）**：
+  - 六維雷達與三年戰略卡片全面改以白話敘事為主、專業脈絡為輔；「天賦出廠手冊」串聯穩盤阻尼提醒；八字「刑沖定級 × 流年逐柱碰撞 × 相鄰時辰對照」卡片新增三視角動態「白話怎麼看」導讀條。
+- **回歸測試同步（`scripts/tests/01-classic-engines.mjs`）**：
+  - 於 Test #77 新增 `plainLanguageDigest`、4 組術語翻譯、六維 `plainReason`、三年 `eventActivationScore`／`plainYearStory` 與零 `。。` 斷言。
+
 ## [v12.39] - 2026-12-17
 ### BaziQA 2022–2026 實證結論落地：無 LLM 多年份事件激發引擎、日主承壓阻尼與三層加權匯出（v2.3）
 - **新增零 LLM 多年份確定性事件激發與日主承壓阻尼引擎（`baziMultiYearEventEngine.ts`）**：

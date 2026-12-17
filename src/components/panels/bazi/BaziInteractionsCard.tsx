@@ -97,6 +97,18 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
         </div>
       </div>
 
+      {/* Plain-Language Quick Reading Guide */}
+      <div className="reading-well rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] text-[12px] leading-[1.75] text-[var(--text-secondary)]">
+        <strong className="font-serif-editorial font-semibold text-[var(--text-main)] mr-1.5">
+          白話怎麼看：
+        </strong>
+        {view === "interactions"
+          ? "「合」代表容易串聯與緩衝，「沖、刑」代表生活裡容易反覆拉扯或推著你改變的地方。L1 屬於有緩衝的小摩擦、L2 代表有感調整、L3 則是需要提前留備案的核心課題。"
+          : view === "transit"
+          ? "這裡把「今年流年」和「你的本命四柱」分開比對，只抓真正被今年點燃的柱位——年柱看大環境長輩、月柱看職場事業、日柱看親密關係與住居、時柱看作品與後輩。"
+          : "若出生時間剛好落在兩小時交界（或跨真太陽時邊界），切換相鄰時辰可直接確認命盤核心性格與晚年走勢是否跟著改道。"}
+      </div>
+
       {/* VIEW 1: 8 Classical Earthly Branch Interactions + 3-Tier Severity Grading */}
       {view === "interactions" && (
         <div className="space-y-4">
