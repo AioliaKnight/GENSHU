@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.35] - 2026-12-17
+### Added & Improved
+- **流年／流日 × 原局逐柱碰撞事實層（`baziInteractionsEngine.ts`）**：結合 BaziQA 2024–2026 真題實測（96.0% 年份題命中直接歲運碰撞）與 `arXiv:2611.13597v2`（*Compute the Interactions, Not the Attributes*）實證結論，新增精準儒略日干支計算 `computeSexagenaryDayPillar` 與完全隔離原局雜訊之 `computeTransitNatalCollisions`（逐柱輸出伏吟、天剋地沖、一字雙沖、天干五合／相沖、六沖、相刑、自刑、六害、相破、六合、半合與明確「無」空位）。
+- **AI 命盤匯出升級 `+rel.` 隔離事實層（`aiChartExportEngine.ts`）**：升級至 `genshu-ai-chart-pack/v2.1`，新增獨立「流年 × 原局逐柱碰撞事實層」與 `annualTransitCollisions` JSON 欄位，徹底阻斷 LLM 將原局自沖誤判為流年觸發的跨柱歸因錯誤。
+- **30 日活盤預測接入真實流日干支碰撞（`predictiveForecastEngine.ts`）**：為未來 30 天逐日計算真實天文干支日柱（`transitDayGanZhi`）與對原局四柱的衝突定級（`transitSeverityLevel`），在真正引動日柱／月柱六沖、伏吟或天剋地沖之日即時標示明確流日依據並校準摩擦與順風振幅。
+- **擴充實證基準回歸測試（`01-classic-engines.mjs` / `02-living-chart.mjs`）**：於 Test #43、#77 與 #86 新增 `1949-10-01=甲子`、`2009-09-22=庚午` 干支錨點、BaziQA 2026 實題雙沖定級、`+rel.` 隔離區塊與 30 天流日干支斷言。
+
 ## [v12.34] - 2026-12-17
 ### Added & Improved
 - **八字刑沖合害 3 級衝突定級演算法（`baziInteractionsEngine.ts`）**：導入 BaziQA v2.3.0 / arXiv:2602.12889 結構化推理協議之衝突定級（Severity Grading），將所有刑沖破害依「是否緊貼、是否受三會／三合／半合／六合緩衝、是否雙重沖刑疊加」分級為第 1 級（輕微可解）、第 2 級（中度半損）與第 3 級（嚴重無解），並輸出 `severitySummary`。

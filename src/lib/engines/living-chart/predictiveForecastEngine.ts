@@ -12,6 +12,8 @@ import type { UnifiedAnalysisResponse } from "@/lib/types";
 import { clamp, fnv1a32 } from "../../utils/mathCore";
 import {
   analyzeBaziBranchInteractions,
+  computeSexagenaryDayPillar,
+  computeTransitNatalCollisions,
   type ConflictSeveritySummary,
 } from "../baziInteractionsEngine";
 import type {
@@ -49,6 +51,8 @@ export interface ForecastDayPoint {
   frictionPct: number; // 5..95
   rechargePct: number; // 5..95
   resonanceIndex: number; // 0..100 Kuramoto cross-scale phase sync
+  transitDayGanZhi: string; // Exact astronomical Sexagenary Day Pillar (流日干支)
+  transitSeverityLevel: 0 | 1 | 2 | 3; // Daily transit × natal collision grade
   trackBreakthrough: Record<ForecastTrackId, number>;
   trackFriction: Record<ForecastTrackId, number>;
   trackRecharge: Record<ForecastTrackId, number>;
@@ -250,6 +254,32 @@ export function compute30DayHazardTimeline(params: {
     const dateLabel = `${dt.getMonth() + 1}/${dt.getDate()}`;
     const weekdayLabel = `週${WEEKDAYS_ZH[dt.getDay()]}`;
 
+    // Real astronomical Sexagenary Day Pillar × Natal Pillar-by-Pillar Collision (arXiv:2611.13597v2)
+    const transitDayGanZhi = computeSexagenaryDayPillar(
+      dt.getFullYear(),
+      dt.getMonth() + 1,
+      dt.getDate()
+    );
+    const dailyCollision = computeTransitNatalCollisions({
+      natalPillars: analysis.bazi.pillars.slice(0, 4).map((p) => ({
+        label: p.label,
+        ganZhi: p.ganZhi,
+      })),
+      dayMasterGan: analysis.bazi.dayMaster.gan,
+      transitGanZhi: transitDayGanZhi,
+      transitLabel: "流日",
+    });
+    const dailyFrictionBoost =
+      dailyCollision.severityLevel === 3
+        ? 11
+        : dailyCollision.severityLevel === 2
+          ? 5
+          : dailyCollision.harmonyCount > 0 && dailyCollision.tensionCount === 0
+            ? -3
+            : 0;
+    const dailyBreakthroughBoost =
+      dailyCollision.harmonyCount > 0 && dailyCollision.severityLevel <= 1 ? 6 : 0;
+
     // 4 multi-scale phase angles (radians)
     const phiBazi = seedBazi + (d / 15) * Math.PI; // ~30-day solar-term cycle
     const phiZiwei = seedZiwei + (d / 12) * Math.PI; // 12-palace flow cycle
@@ -266,7 +296,7 @@ export function compute30DayHazardTimeline(params: {
 
     // Per-track Breakthrough intensity (5..95)
     const tb: Record<ForecastTrackId, number> = {
-      bazi: clamp(50 + Math.sin(phiBazi) * 28 + (agency - 50) * 0.25, 10, 95),
+      bazi: clamp(50 + dailyBreakthroughBoost + Math.sin(phiBazi) * 28 + (agency - 50) * 0.25, 10, 95),
       ziwei: clamp(50 + Math.cos(phiZiwei) * 26 + (discipline - 50) * 0.22, 10, 95),
       astro: clamp(50 + Math.sin(phiAstro + 0.6) * 25 + kuramotoR * 14, 10, 95),
       rhythm: clamp(52 + Math.cos(phiRhythm) * 30 + (resilience - 50) * 0.2, 10, 95),
@@ -274,7 +304,7 @@ export function compute30DayHazardTimeline(params: {
 
     // Per-track Friction hazard (5..95)
     const tf: Record<ForecastTrackId, number> = {
-      bazi: clamp(44 + baziSeverityOffset + Math.cos(phiBazi * 1.3 + 1.1) * 27 - (stability - 50) * 0.22, 8, 92),
+      bazi: clamp(44 + baziSeverityOffset + dailyFrictionBoost + Math.cos(phiBazi * 1.3 + 1.1) * 27 - (stability - 50) * 0.22, 8, 92),
       ziwei: clamp(46 + Math.sin(phiZiwei * 1.4 - 0.5) * 28 - (relational - 50) * 0.2, 8, 92),
       astro: clamp(45 + Math.cos(phiAstro * 1.2 + 2.0) * 26 + (1 - kuramotoR) * 14, 8, 92),
       rhythm: clamp(42 - Math.cos(phiRhythm) * 24 + (50 - stability) * 0.2, 8, 92),
@@ -331,6 +361,8 @@ export function compute30DayHazardTimeline(params: {
       frictionPct,
       rechargePct,
       resonanceIndex,
+      transitDayGanZhi,
+      transitSeverityLevel: dailyCollision.severityLevel,
       trackBreakthrough: tb,
       trackFriction: tf,
       trackRecharge: tr,
@@ -342,7 +374,9 @@ export function compute30DayHazardTimeline(params: {
               ? "節奏平穩上升，適合穩紮穩打完成手邊關鍵里程碑。"
               : "外在推力較緩，先整理方向與籌碼，不必急著硬衝。",
         friction:
-          frictionPct >= 70
+          dailyCollision.severityLevel >= 2 && frictionPct >= 62
+            ? `${dailyCollision.primaryTrigger}，重要回覆與決策建議先緩衝 2 小時再送出。`
+            : frictionPct >= 70
             ? "溝通張力偏高，重要回覆建議先放 2 小時再送出。"
             : frictionPct >= 50
               ? "留意細節誤解，重要約定以文字再次確認最穩妥。"

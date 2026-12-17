@@ -1,5 +1,9 @@
 import type { UnifiedAnalysisResponse } from "../types";
-import { analyzeBaziBranchInteractions } from "./baziInteractionsEngine";
+import {
+  analyzeBaziBranchInteractions,
+  computeSexagenaryYearPillar,
+  computeTransitNatalCollisions,
+} from "./baziInteractionsEngine";
 
 /**
  * AI-Ready Structured Chart Context Pack Exporter (MCP / LLM Zero-Hallucination Prompt Pack)
@@ -43,6 +47,22 @@ export function buildAiPromptBundle(
     mitigatedBy: t.mitigatedBy ?? [],
   }));
   const convVar = bazi.trueSolar?.conventionVariance;
+  const currentDaYunGz =
+    bazi.daYun.find((d) => currentYear >= d.startYear && currentYear <= d.endYear)?.ganZhi ||
+    bazi.daYun[0]?.ganZhi ||
+    "";
+  const annualTransitCollisions = computeTransitNatalCollisions({
+    natalPillars: [
+      { label: "年柱", ganZhi: getPillar("年柱", 0)?.ganZhi || "" },
+      { label: "月柱", ganZhi: getPillar("月柱", 1)?.ganZhi || "" },
+      { label: "日柱", ganZhi: getPillar("日柱", 2)?.ganZhi || "" },
+      { label: "時柱", ganZhi: getPillar("時柱", 3)?.ganZhi || "" },
+    ],
+    dayMasterGan: bazi.dayMaster.gan,
+    transitGanZhi: computeSexagenaryYearPillar(currentYear),
+    transitLabel: `${currentYear}流年`,
+    daYunGanZhi: currentDaYunGz || undefined,
+  });
 
   const eastBlock = {
     bazi: {
@@ -63,6 +83,7 @@ export function buildAiPromptBundle(
         "",
       conflictSeverity: branchReport.severitySummary,
       gradedTensions,
+      annualTransitCollisions,
       ...(convVar ? { timeConventionVariance: convVar } : {}),
     },
     ziwei: {
@@ -98,7 +119,7 @@ export function buildAiPromptBundle(
   };
 
   const structuredJson: Record<string, unknown> = {
-    schema: "genshu-ai-chart-pack/v2",
+    schema: "genshu-ai-chart-pack/v2.1",
     reasoningProtocol: "conditional-srp-3stage",
     subject: userName,
     scope,
@@ -139,6 +160,9 @@ export function buildAiPromptBundle(
       `- **紫微斗數**：${eastBlock.ziwei.fiveElementsClass}｜命宮地支：${eastBlock.ziwei.mingPalaceBranch}｜身宮：${eastBlock.ziwei.shenPalaceName}｜格局：${eastBlock.ziwei.patterns.join("、")}`,
       `- **本命四化**：${eastBlock.ziwei.natalSiHua.join("、")}`,
       `- **流年運限（${eastBlock.ziwei.targetYear}）**：流年命宮 ${eastBlock.ziwei.yearlyPalace}｜大限宮位 ${eastBlock.ziwei.decadalPalace}`,
+      "",
+      `### ${currentYear} 流年 × 原局逐柱碰撞事實層（+rel. 確定性預算，勿與原局自沖混淆或自行重算）`,
+      ...annualTransitCollisions.promptLines,
       ""
     );
   }

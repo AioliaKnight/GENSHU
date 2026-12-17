@@ -872,6 +872,8 @@ export async function run(ctx) {
       assert.ok(day.frictionPct >= 5 && day.frictionPct <= 95);
       assert.ok(day.rechargePct >= 5 && day.rechargePct <= 95);
       assert.ok(day.resonanceIndex >= 0 && day.resonanceIndex <= 100);
+      assert.equal(day.transitDayGanZhi.length, 2, "Each forecast day must compute exact 2-char Sexagenary Day Pillar");
+      assert.ok(day.transitSeverityLevel >= 0 && day.transitSeverityLevel <= 3);
       assert.ok(day.cues.breakthrough.length > 0 && day.cues.friction.length > 0 && day.cues.recharge.length > 0);
     }
     assert.equal(bundle.forecasts.length, 3, "Must output exactly 3 falsifiable forecasts");

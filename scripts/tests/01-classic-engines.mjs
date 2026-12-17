@@ -1136,7 +1136,7 @@ export async function run(ctx) {
     assert.equal(warnings.size, 64, "All 64 blindspotWarnings must be unique");
   });
   await test("43. BaZi 8-Type Branch Interactions, Adjacent Shichen Comparator & Deterministic Daily Tarot Card (v7.0)", async () => {
-    const { analyzeBaziBranchInteractions, buildAdjacentShichenPreviews } = await import("@/lib/engines/baziInteractionsEngine");
+    const { analyzeBaziBranchInteractions, buildAdjacentShichenPreviews, computeSexagenaryDayPillar, computeTransitNatalCollisions } = await import("@/lib/engines/baziInteractionsEngine");
     const { drawDailyTarotCard } = await import("@/lib/engines/dailyTarotEngine");
     const { calculateBazi } = await import("@/lib/engines/baziEngine");
 
@@ -1155,6 +1155,22 @@ export async function run(ctx) {
     const distantReport = analyzeBaziBranchInteractions(["子", "寅", "午", "辰"]); // non-adjacent unmitigated 子午遙沖
     const distantClash = distantReport.tensions.find((t) => t.kind === "六沖");
     assert.equal(distantClash?.severityLevel, 2, "Non-adjacent unmitigated 六沖 (遙沖) must grade as Level 2 (中度半損)");
+    // arXiv:2611.13597v2 Sexagenary Day Pillar anchors & BaziQA 2026 Transit×Natal collision verification
+    assert.equal(computeSexagenaryDayPillar(1949, 10, 1), "甲子", "1949-10-01 must be 甲子");
+    assert.equal(computeSexagenaryDayPillar(2009, 9, 22), "庚午", "2009-09-22 must be 庚午");
+    const c3DoubleClash = computeTransitNatalCollisions({
+      natalPillars: [
+        { label: "年柱", ganZhi: "丙申" },
+        { label: "月柱", ganZhi: "丙申" },
+        { label: "日柱", ganZhi: "癸酉" },
+        { label: "時柱", ganZhi: "辛酉" },
+      ],
+      dayMasterGan: "癸",
+      transitGanZhi: "己卯",
+      transitLabel: "1999流年",
+    });
+    assert.equal(c3DoubleClash.severityLevel, 3, "BaziQA 2026_C3 1999 己卯 double-clash on 酉 must grade as Level 3");
+    assert.equal(c3DoubleClash.slots[0].displayText, "無", "Non-colliding pillar must explicitly render 無");
 
     // SanHui + SanHe detection
     const sanHuiReport = analyzeBaziBranchInteractions(["寅", "卯", "辰", "亥"]);
@@ -1675,6 +1691,11 @@ export async function run(ctx) {
       "AI Export Markdown must embed BaziQA Conditional 3-Stage SRP protocol"
     );
     assert.ok(jsonStr.includes('"conflictSeverity"'), "JSON bundle must include pre-graded conflictSeverity");
+    assert.ok(jsonStr.includes('"annualTransitCollisions"'), "JSON bundle must include query-filtered annualTransitCollisions");
+    assert.ok(
+      bundle.markdownPrompt.includes("流年 × 原局逐柱碰撞事實層"),
+      "AI Export Markdown must include strictly separated +rel. Transit×Natal collision block"
+    );
     // Verify Three-Convention Time Variance audit on a boundary-crossing birth (Hong Kong 114.17E -> -23.3m offset at 01:10 crosses 丑->早子)
     const { computeTrueSolarTime } = await import("@/lib/engines/trueSolarTime");
     const boundaryTst = computeTrueSolarTime("1991-10-18", "01:10", 114.17, 8, 22.32);
