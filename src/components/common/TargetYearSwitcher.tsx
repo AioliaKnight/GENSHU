@@ -2,7 +2,6 @@
 
 import React, { useMemo } from "react";
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, RefreshCw, RotateCcw } from "lucide-react";
-import { getYearGanZhi } from "@/components/common/birth-profile/birthProfileHelpers";
 
 const MIN_TARGET_YEAR = 1950;
 const MAX_TARGET_YEAR = 2080;
@@ -21,16 +20,10 @@ export function TargetYearSwitcher({
   variant,
 }: TargetYearSwitcherProps) {
   const currentYear = new Date().getFullYear();
-  const gz = getYearGanZhi(targetYear);
   const isCurrentYear = targetYear === currentYear;
 
   const quickYears = useMemo(
-    () => [
-      { year: currentYear - 1, tag: "去年" },
-      { year: currentYear, tag: "今年" },
-      { year: currentYear + 1, tag: "明年" },
-      { year: currentYear + 2, tag: "後年" },
-    ],
+    () => [currentYear - 1, currentYear, currentYear + 1, currentYear + 2],
     [currentYear]
   );
 
@@ -38,16 +31,15 @@ export function TargetYearSwitcher({
     () =>
       Array.from({ length: MAX_TARGET_YEAR - MIN_TARGET_YEAR + 1 }, (_, i) => {
         const y = MAX_TARGET_YEAR - i;
-        const yGz = getYearGanZhi(y);
         const rel =
           y === currentYear
-            ? " · 今年"
+            ? "（今年）"
             : y === currentYear + 1
-            ? " · 明年"
+            ? "（明年）"
             : y === currentYear - 1
-            ? " · 去年"
+            ? "（去年）"
             : "";
-        return { year: y, label: `${y} ${yGz.ganZhi}年${rel}` };
+        return { year: y, label: `${y}${rel}` };
       }),
     [currentYear]
   );
@@ -60,41 +52,49 @@ export function TargetYearSwitcher({
   if (variant === "compact-pill") {
     return (
       <div
-        className="relative inline-flex items-center h-8 rounded-lg pill-cinnabar border border-[var(--accent-cinnabar)]/30 shrink-0"
-        title={`目前推算 ${targetYear} ${gz.ganZhi}流年（點此快速切換年份）`}
+        className={`relative inline-flex items-center justify-center gap-1 h-8 px-2 rounded-lg border transition-colors shrink-0 ${
+          isCurrentYear
+            ? "reading-well border-[var(--border-subtle)] text-[var(--text-main)]"
+            : "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)]/35 tone-brand"
+        }`}
+        title={`流年 ${targetYear}（點擊切換年份）`}
       >
-        <CalendarDays className="w-3 h-3 ml-2 shrink-0 pointer-events-none opacity-85" />
+        <CalendarDays className="w-3 h-3 tone-brand shrink-0 pointer-events-none" />
+        <span className="text-[11.5px] font-mono font-semibold tabular-nums leading-none pointer-events-none">
+          {targetYear}
+        </span>
+        {loading ? (
+          <RefreshCw className="w-2.5 h-2.5 animate-spin opacity-75 shrink-0 pointer-events-none" />
+        ) : (
+          <ChevronDown className="w-3 h-3 text-[var(--text-muted)] shrink-0 pointer-events-none" />
+        )}
+        {/* Transparent native select prevents iOS 16px zoom/oversized layout while keeping native picker UX */}
         <select
           value={targetYear}
           disabled={loading}
           onChange={(e) => onChangeYear(Number(e.target.value))}
-          aria-label="切換推算流年年份"
-          className="appearance-none bg-transparent pl-1 pr-5 h-full text-[11px] font-mono font-bold text-current cursor-pointer focus:outline-none disabled:opacity-60"
+          aria-label="切換流年西元年"
+          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed"
         >
           {yearOptions.map((opt) => (
-            <option key={opt.year} value={opt.year} className="text-[var(--text-main)] bg-[var(--bg-card)]">
+            <option key={opt.year} value={opt.year}>
               {opt.label}
             </option>
           ))}
         </select>
-        {loading ? (
-          <RefreshCw className="w-3 h-3 animate-spin absolute right-1.5 pointer-events-none opacity-80" />
-        ) : (
-          <ChevronDown className="w-3 h-3 absolute right-1.5 pointer-events-none opacity-75" />
-        )}
       </div>
     );
   }
 
-  // "sidebar" variant inside Desktop Left Sticky Profile Card
+  // "sidebar" variant inside Desktop Left Sticky Profile Card (Song-Edition Celadon Palette)
   return (
     <div className="pt-2 border-t border-[var(--border-subtle)]/75 space-y-2">
       <div className="flex items-center justify-between gap-1.5">
         <span className="text-[10.5px] font-bold tracking-[0.06em] text-[var(--text-muted)] inline-flex items-center gap-1">
-          <CalendarDays className="w-3 h-3 tone-cinnabar shrink-0" />
+          <CalendarDays className="w-3 h-3 tone-brand shrink-0" />
           <span>流年年份</span>
         </span>
-        {!isCurrentYear ? (
+        {!isCurrentYear && (
           <button
             type="button"
             onClick={() => onChangeYear(currentYear)}
@@ -105,14 +105,10 @@ export function TargetYearSwitcher({
             <RotateCcw className="w-2.5 h-2.5" />
             <span>回今年</span>
           </button>
-        ) : (
-          <span className="text-[10px] font-mono tone-gold font-semibold">
-            {gz.ganZhi}{gz.zodiac}年
-          </span>
         )}
       </div>
 
-      {/* Stepper + Native Select (1950–2080) */}
+      {/* Stepper + Visual Year Pill with Transparent Native Select */}
       <div className="flex items-center gap-1">
         <button
           type="button"
@@ -125,13 +121,21 @@ export function TargetYearSwitcher({
           <ChevronLeft className="w-3.5 h-3.5" />
         </button>
 
-        <div className="relative flex-1 min-w-0">
+        <div className="relative flex-1 min-w-0 h-7 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] flex items-center justify-center gap-1 transition-colors">
+          <span className="text-[12px] font-mono font-bold tabular-nums text-[var(--text-main)] pointer-events-none">
+            {targetYear}
+          </span>
+          {loading ? (
+            <RefreshCw className="w-3 h-3 animate-spin tone-brand pointer-events-none" />
+          ) : (
+            <ChevronDown className="w-3 h-3 text-[var(--text-muted)] pointer-events-none" />
+          )}
           <select
             value={targetYear}
             disabled={loading}
             onChange={(e) => onChangeYear(Number(e.target.value))}
             aria-label="選擇推算流年年份"
-            className="w-full h-7 rounded-lg px-2 text-[11px] font-mono font-bold text-center mingli-field cursor-pointer disabled:opacity-60"
+            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed"
           >
             {yearOptions.map((opt) => (
               <option key={opt.year} value={opt.year}>
@@ -139,9 +143,6 @@ export function TargetYearSwitcher({
               </option>
             ))}
           </select>
-          {loading && (
-            <RefreshCw className="w-3 h-3 animate-spin tone-gold absolute right-2 top-2 pointer-events-none" />
-          )}
         </div>
 
         <button
@@ -156,9 +157,9 @@ export function TargetYearSwitcher({
         </button>
       </div>
 
-      {/* 1-Tap Quick Year Chips */}
+      {/* 1-Tap Quick Western Year Chips */}
       <div className="grid grid-cols-4 gap-1">
-        {quickYears.map(({ year, tag }) => {
+        {quickYears.map((year) => {
           const active = targetYear === year;
           return (
             <button
@@ -166,15 +167,14 @@ export function TargetYearSwitcher({
               type="button"
               disabled={loading}
               onClick={() => onChangeYear(year)}
-              className={`py-1 px-1 rounded-md text-[10px] font-mono font-bold transition-colors cursor-pointer disabled:opacity-50 ${
+              className={`py-1 px-1 rounded-md text-[10.5px] font-mono font-semibold tabular-nums transition-colors cursor-pointer disabled:opacity-50 ${
                 active
-                  ? "pill-cinnabar"
+                  ? "bg-[var(--accent-brand)] text-white"
                   : "surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
-              title={`切換至 ${year} ${getYearGanZhi(year).ganZhi}流年（${tag}）`}
+              title={`切換至 ${year} 流年`}
             >
-              {String(year).slice(-2)}
-              <span className="font-sans font-normal opacity-80 ml-0.5">{tag === "今年" ? "今" : ""}</span>
+              {year}
             </button>
           );
         })}
