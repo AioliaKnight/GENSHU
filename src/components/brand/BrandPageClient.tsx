@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { BrandEmblem, BrandLockup, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import { BrandEmblem, BrandLockup, CelestialArchivalBackdrop, SongColophonRule } from "@/components/common/BrandEmblem";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
@@ -10,6 +10,7 @@ import { GENSHU_MASCOT_TRIO, type MascotId } from "@/lib/mascot/genshuTrioProfil
 import { STORAGE_KEYS } from "@/lib/storage";
 import {
   ArrowRight,
+  ChevronDown,
   Compass,
   Home,
   Layers,
@@ -24,15 +25,45 @@ const BRAND_SECTIONS = [
   { id: "vows", label: "五大承諾" },
   { id: "aesthetics", label: "書房美學" },
   { id: "companions", label: "三靈獸文化" },
+  { id: "faq", label: "品牌問答" },
 ] as const;
 
 type BrandSectionId = (typeof BRAND_SECTIONS)[number]["id"];
 
 const MASCOT_IDS: MascotId[] = ["xuanhu", "shuhe", "yaoni"];
 
+const BRAND_FAQS = [
+  {
+    q: "為什麼命名為「GENSHU · 玄樞」？和一般算命網站有什麼本質差別？",
+    a: "「玄」代表幽微深遠的生命結構，「樞」是古代天文儀器與門戶轉動的軸心。我們把命理定位為理性清明的「天賦出廠手冊」，拒絕怪力亂神、焦慮推銷與含糊話術，以確定性天文曆法與典籍證據鏈陪伴你做出清醒的人生選擇。",
+  },
+  {
+    q: "為什麼介面堅持「純平面宋瓷美學」，不放炫目特效或開運彈窗？",
+    a: "閱讀自己的人生結構需要安靜的心理空間。我們取法北宋汝窯天青釉與日本侘寂紙面秩序，刻意移除外部陰影、刺眼霓虹與干擾式彈窗，並提供「陽・汝窯素宣」與「陰・松煙墨硯」雙極主題，讓長文閱讀像在私人書房翻閱典藏古籍一樣從容。",
+  },
+  {
+    q: "玄樞主張「不報喜不報憂、不諱言直斷」，會不會讓人越看越焦慮？",
+    a: "真正讓人焦慮的是模糊的恐嚇（「犯太歲必破財」），而非清楚的風險邊界。玄樞在指出八字忌神、紫微化忌或流年壓力點時，一定同時說明成因結構與具體的預防護欄，幫助你提前降速、預留緩衝，把不確定感轉化為可控的行動方案。",
+  },
+  {
+    q: "為什麼要同時整合東方五脈與西方五脈，而不是只做單一派別？",
+    a: "單一系統容易出現視角盲區：東方五脈（八字、紫微、易經、奇門、大六壬）長於描繪時運氣候與外在格局，西方五脈（星盤、人類圖、基因天命、卡巴拉、塔羅盧恩）長於照見心理動機與內在節奏。十脈同台交叉驗證，能讓共識處更篤定、分歧處更有啟發。",
+  },
+  {
+    q: "品牌強調的「零 AI 猜測排盤」與「AI 就緒事實層」是什麼意思？",
+    a: "所有干支、節氣、宮位、四化與行星度數 100% 由確定性程式碼與 NASA 等級星曆公式即時運算，絕不交給大語言模型憑記憶亂猜；在此精準事實層之上，我們也提供結構化 MCP 與典藏匯出格式，方便進階使用者安心交給外部 AI 進行深度延伸對話。",
+  },
+  {
+    q: "書房裡的三隻靈獸（玄狐、樞鶴、窯猊）和專業排盤是什麼關係？",
+    a: "我們採用「展廳層 × 書房層」雙語氣架構：主展廳與十脈排盤維持學者般的清醒嚴謹，而 APP 首頁書房裡的三隻靈獸則負責溫潤的日常陪伴、時辰問候與心定儀式，讓自我覺察既有深度也保有生活溫度。",
+  },
+] as const;
+
+
 export function BrandPageClient() {
   const [isYin, setIsYin] = useState(false);
   const [activeSection, setActiveSection] = useState<BrandSectionId>("etymology");
+  const [openBrandFaq, setOpenBrandFaq] = useState<number | null>(0);
 
   useEffect(() => {
     try {
@@ -544,8 +575,50 @@ export function BrandPageClient() {
               </div>
             </div>
 
+            {/* Brand FAQ Accordion */}
+            <div id="faq" className="scroll-mt-24 pt-6 space-y-5">
+              <div className="space-y-1.5">
+                <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
+                  07 · BRAND FAQ
+                </div>
+                <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold tracking-[0.04em] text-[var(--text-main)]">
+                  品牌理念常見問答
+                </h2>
+              </div>
+              <div className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+                {BRAND_FAQS.map((item, idx) => {
+                  const isOpen = openBrandFaq === idx;
+                  return (
+                    <div key={item.q} className="py-4">
+                      <button
+                        type="button"
+                        onClick={() => setOpenBrandFaq(isOpen ? null : idx)}
+                        aria-expanded={isOpen}
+                        className="w-full flex items-center justify-between gap-4 text-left cursor-pointer"
+                      >
+                        <span className="text-sm sm:text-[15px] font-semibold text-[var(--text-main)]">
+                          {item.q}
+                        </span>
+                        <ChevronDown
+                          className={`w-4 h-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200 ${
+                            isOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+                      {isOpen && (
+                        <p className="mt-3 text-xs sm:text-sm leading-[1.85] text-[var(--text-secondary)] pr-6">
+                          {item.a}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
             {/* Closing Navigation Bridge */}
-            <div className="surface-card rounded-2xl p-6 sm:p-8 border border-[var(--border-strong)]/60 text-center space-y-4">
+            <div className="relative overflow-hidden antique-frame archival-corner-frame rounded-2xl p-6 sm:p-8 text-center space-y-4">
+              <div className="song-hero-glaze" aria-hidden="true" />
               <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.18em] tone-gold font-bold">
                 <Compass className="w-3.5 h-3.5" />
                 <span>NEXT STEP</span>
@@ -579,7 +652,10 @@ export function BrandPageClient() {
       </main>
 
       {/* Unified Footer */}
-      <footer className="border-t border-[var(--border-subtle)]/80 py-8">
+      <footer className="py-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-6">
+          <SongColophonRule compact />
+        </div>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
           <div className="flex items-center gap-2.5 flex-wrap justify-center sm:justify-start">
             <BrandLockup size="sm" variant="seal" />

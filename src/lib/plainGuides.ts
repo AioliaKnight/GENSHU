@@ -808,6 +808,90 @@ export const PLAIN_TERM_DICTIONARY: Record<string, PlainTermEntry> = {
     plainTranslation: "除了看羅盤飛星，也能檢查「這個人住在家裡這個方位合不合名位」——得正則心安順遂，錯位則可透過空間微調化解。",
     practicalTip: "於「合盤・風水 → 奇門風水」中選擇家庭角色與房間方位，一鍵得出專屬六十四卦建議。",
   },
+  通關: {
+    term: "通關（五行橋樑）",
+    category: "八字",
+    classicalOrigin: "《淵海子平》論取用四法之一：「兩行交戰取通關之物」，藉居中相生之五行化對立為流通。",
+    plainTranslation: "當盤裡兩股強能量正面打架（例如金木交戰、水火相沖），中間那顆能同時承接並轉化的五行就是「溝通橋樑」。",
+    practicalTip: "遇到內耗拉鋸期，刻意引入對應通關五行的合作角色、流程或環境色調，能讓原本互相抵銷的力量重新順轉。",
+  },
+  梟印奪食: {
+    term: "梟印奪食",
+    category: "八字",
+    classicalOrigin: "《三命通會》以偏印克制食神為「梟印奪食」，屬食神格之典型結構考驗，主思路反覆或產出受阻。",
+    plainTranslation: "食神是穩定輸出與好心情，偏印是過度思考與警覺防禦；兩者相撞容易「想太多把行動卡住、臨時推翻計畫」。",
+    practicalTip: "破解關鍵是「用具體期限與小步成品（財星制梟）」取代無限空想，先交出 70 分版本再迭代。",
+  },
+  殺印相生: {
+    term: "殺印相生",
+    category: "八字",
+    classicalOrigin: "《子平真詮》謂「七殺有制化為權」，得正印承接轉化外部壓力，能把難題磨成專業權威。",
+    plainTranslation: "外部高壓與競爭（七殺）經過你的學習沉澱與方法論（正印）轉化，會直接變成你的專業護城河與話語權。",
+    practicalTip: "高壓專案結束後務必把經驗寫成可複製的 SOP 或框架，你處理過的難題越硬，長期身價越高。",
+  },
+  傷官見官: {
+    term: "傷官見官",
+    category: "八字",
+    classicalOrigin: "《子平真詮》論傷官克制正官易生制度衝突，然金水傷官或配印有情者，反主革新突破之才。",
+    plainTranslation: "你的破框思維與直白吐槽（傷官）正面撞上既有體制與規則（正官），容易在保守組織裡覺得束手束腳或引發口舌。",
+    practicalTip: "選對鼓勵創新、顧問或獨立專業的舞台，並用數據與書面證據包裝犀利建議，就能把摩擦轉成改革影響力。",
+  },
+  月令: {
+    term: "月令（提綱）",
+    category: "八字",
+    classicalOrigin: "《子平真詮》開宗明義「八字用神，專求月令」，以出生月份之節氣地支為全盤氣候與格局核心。",
+    plainTranslation: "月支就像你出生那個月的「季節大氣候」，決定了整個八字是偏冷、偏熱、偏燥或偏濕，也是判斷事業格局的第一起點。",
+    practicalTip: "看八字時先看月令當令五行與它有沒有透出天干，就能快速抓出這張盤的主旋律。",
+  },
+  晚子時: {
+    term: "晚子時（23:00–24:00）",
+    category: "八字",
+    classicalOrigin: "傳統曆法以 23:00 交子時，歷代衍生「夜子時日柱不換」與「23:00 即換次日柱」兩大主流口徑。",
+    plainTranslation: "晚上 11 點到 12 點之間出生的人，不同流派對日柱歸屬會有差異，這屬於正常的派別口徑分歧。",
+    practicalTip: "玄樞預設採真太陽時校準之夜子時口徑；若落在此區間，建議用流年切換器回測過去 2–3 個重大年份比對最準。",
+  },
+  自化: {
+    term: "北派飛星・自化",
+    category: "紫微",
+    classicalOrigin: "北派飛星系統中，某宮天干發動四化後落回本宮主星稱為「離心自化」，主該宮能量易自行散出或反覆變化。",
+    plainTranslation: "離心自化就像該宮位裝了「自動洩壓閥」——例如財帛自化忌提醒容易衝動消費或留不住閒錢，須靠自動儲蓄制度守住。",
+    practicalTip: "看到自化忌無須恐慌，透過預先建立合約、預算上限與自動化機制，就能穩穩留住資源。",
+  },
+  回測驗運: {
+    term: "回測驗運",
+    category: "交叉驗證",
+    classicalOrigin: "實戰命理首重「驗前事以定盤真」，透過已知過往關鍵年份反推格局與時辰可靠度。",
+    plainTranslation: "看未來之前，先切換頂部的西元年流年器，回頭查過去 2–3 個你記憶深刻的轉折年，看看盤面是否真的點出當時的課題。",
+    practicalTip: "一旦確認過去關鍵年高度吻合，再來規劃今年與明年的攻守節奏，判斷信心會大幅提升。",
+  },
+  活盤校準: {
+    term: "活盤校準",
+    category: "交叉驗證",
+    classicalOrigin: "結合先天靜態本命結構與後天每日真實行為回饋，透過節氣週期追蹤能量共振與決策準度。",
+    plainTranslation: "把每天的真實體感、睡眠、決策結果記錄下來，讓系統與你的本命／流日結構動態比對，把命盤變成會隨你進化的個人儀表板。",
+    practicalTip: "連續記錄 7 至 14 天日常狀態，就能看出你在哪些五行或行星過境日表現最穩、哪些日子最容易疲勞。",
+  },
+  本命與行運: {
+    term: "本命盤 vs. 行運盤",
+    category: "星盤",
+    classicalOrigin: "西洋占星分 Natal（出生瞬間行星定格）與 Transit（當下天空行星即時運行對本命形成的相位觸發）。",
+    plainTranslation: "本命盤是你的「先天性格藍圖」，行運盤則是「此時此刻天空正在幫你按下哪一顆開關」。",
+    practicalTip: "外行星（土星、木星、天王、海王、冥王）行運往往影響數月至數年，適合拿來做年度與跨年級的人生佈局。",
+  },
+  非定義中心: {
+    term: "人類圖・非定義（空白）中心",
+    category: "人類圖",
+    classicalOrigin: "人類圖九大能量中心未填色處稱為非定義中心，代表該處開放接收並放大外界能量，最容易產生「非我」制約。",
+    plainTranslation: "空白中心絕對代表高天賦感知力而非缺陷！你在那裡能像雷達一樣讀懂別人的情緒或壓力，只需提醒自己別把別人的焦慮當成自己的。",
+    practicalTip: "感到莫名緊繃時先獨處 15 分鐘，通常就能辨別這股壓力是自己真實的需求，還是從旁人身上放大吸收來的。",
+  },
+  淨收益思維: {
+    term: "歲運淨收益思維",
+    category: "交叉驗證",
+    classicalOrigin: "古籍實盤論歲運重「權衡利弊、趨利避害」，任何流年皆有吉凶並見，貴在衡量代價與窗口。",
+    plainTranslation: "沒有哪一年是 100% 零風險的完美年份；理性看盤的重點在於評估「這一步的長期淨收益是否大於短期代價」。",
+    practicalTip: "在順風月把資源集中推向高回報目標，在壓力月主動降低槓桿與承諾，就能把波動變成穩健複利。",
+  },
 };
 
 export interface SectionPlainGuide {
@@ -821,7 +905,7 @@ export interface SectionPlainGuide {
 }
 
 /**
- * Curated 30-second plain-language guides for ALL 11 functional modules across the 4-layer architecture.
+ * Curated 30-second plain-language guides for ALL 20 functional modules across the 6-layer architecture (100% coverage).
  */
 export const SECTION_PLAIN_GUIDES: Record<string, SectionPlainGuide> = {
   overview: {
@@ -862,6 +946,19 @@ export const SECTION_PLAIN_GUIDES: Record<string, SectionPlainGuide> = {
     ],
     avoidPitfall: "不必一次把六篇全部硬背下來，遇到對應的人生階段再回來重讀，往往會有截然不同的共鳴。",
     keyTerms: ["喜用神", "身強", "身弱", "內在權威"],
+  },
+  "living-chart": {
+    tabKey: "living-chart",
+    title: "活盤實驗室・白話看懂指引",
+    oneLiner: "把每天的真實體感、事件與決策回饋回寫進命盤，讓先天結構升級為可驗證的動態校準儀。",
+    analogy: "靜態命盤像「出廠規格書」，活盤實驗室則是「日常行車紀錄與保養數據」——幫你驗證哪些節氣與行運對你最有感。",
+    readingSteps: [
+      "先記錄今日精力、情緒與關鍵決策狀態，對照當日干支節氣與行運訊號。",
+      "檢視個人活盤慣性與回饋曲線，找出你最容易進入心流或過熱耗能的週期規律。",
+      "結合「回測驗運」與決策紀錄，逐步建立屬於自己的高勝率生活節奏表。",
+    ],
+    avoidPitfall: "不必追求每天完美打卡，只要在情緒大起大落或面臨關鍵決定時留下一筆真實紀錄，長期累積的自我洞察就極具價值。",
+    keyTerms: ["活盤校準", "回測驗運", "淨收益思維", "十脈共振"],
   },
   bazi: {
     tabKey: "bazi",

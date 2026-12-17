@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BrandEmblem, BrandLockup, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import { BrandEmblem, BrandLockup, SongColophonRule, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import {
   QuickBirthChartBar,
   type QuickBirthPreviewSnapshot,
@@ -179,23 +179,43 @@ const FLAGSHIP_TRIO = [
 const LANDING_FAQS = [
   {
     q: "不知道自己幾點出生，也能看盤嗎？",
-    a: "可以。只要勾選「不確定時辰」，系統會自動改用不需要出生時間的項目（如八字年月日、星座、生命靈數與塔羅等）綜合分析，依然能維持八成以上的準確度，不會硬湊結果。",
+    a: "可以。只要在輸入生辰時勾選「不確定時辰」，系統會自動改用不依賴精確時辰的項目（如八字年月日三柱、太陽與行星星座、生命靈數與即時塔羅占決）綜合分析，依然能保有高可靠度，絕不硬湊結果。",
   },
   {
     q: "這跟直接問一般生成式聊天機器人有什麼不同？",
-    a: `一般聊天機器人算八字或排星盤常常會算錯干支、每次回答前後不一。GENSHU 的所有排盤都由天文曆法公式直接計算，同樣的生日不論算幾次都 100% 一致；同時把 ${KB_MANIFEST.dbFileCount} 本古今典籍翻成好懂的生活白話，每一句建議都有實際命盤依據。`,
+    a: `一般聊天機器人常會排錯八字干支、漏算節氣交界，且同一題問兩次答案前後矛盾。GENSHU 的所有排盤皆由確定性天文曆法與星曆公式直接實算，相同生辰永遠 100% 一致；並結合 ${KB_MANIFEST.dbFileCount} 座東西方典籍與白話解讀庫，每一條建議都可回溯至具體命盤與原典依據。`,
   },
   {
     q: "八字、紫微跟星座、人類圖講法不太一樣時，該聽哪一邊？",
-    a: "東方命理比較像看「外在天氣與時機」，西方占星與人類圖比較像看「內在感受與步調」。在「東西方對照」頁面裡，系統會直接幫你比對兩邊一致的強項，並解釋看法不同的原因，讓你更完整地認識自己。",
+    a: "東方命理擅長描繪「外在環境氣候與流年時機」，西方占星與人類圖擅長刻畫「內在心理動機與身體決策步調」。在「東西論證」頁面裡，系統會自動標出十脈高度一致的天賦強項，並把分歧處拆解為實用的自我覺察課題。",
+  },
+  {
+    q: "算出來「身弱」「忌神」「化忌」或「空宮」，是不是代表命不好？",
+    a: "完全不是。玄樞嚴格反對宿命恐嚇：身弱代表你擅長借力聯盟與高敏銳度，忌神年提醒你先守現金流與降速練功，化忌標記你最在意且容易磨成深度的功課，空宮則代表極高的環境可塑性。所有風險提醒都附帶具體避雷邊界與行動建議。",
+  },
+  {
+    q: "什麼是「真太陽時」？為什麼排盤建議選擇出生城市？",
+    a: "我們手錶上的標準時區時間是以統一經線為準，但太陽實際經過各地天頂的時間會因經度而差上十幾分鐘到一小時以上。玄樞內建全球 42 座城市經度與歷史夏令時校準，自動換算出生地真實太陽時間，避免在時辰或節氣交界處排錯盤。",
+  },
+  {
+    q: "晚上 23:00 到 24:00 的「晚子時」出生，系統怎麼處理流派分歧？",
+    a: "命理界對晚子時是否換日向來有「夜子時日柱不換」與「23:00 即換次日柱」兩大口徑。玄樞預設採用真太陽時校準後的標準夜子時口徑，同時在典籍指引中透明說明差異，並建議你透過頂部西元年流年器「回測過去 2–3 個轉折年份」親自驗證。",
+  },
+  {
+    q: "可以切換年份提早看明年流年，或回測過去的關鍵年份嗎？",
+    a: "可以。無論手機或桌機，頁首與側欄都內建精簡西元年流年切換器，點擊即可瞬間切換去年、今年、明年或任一目標西元年，全站八字流年、紫微流年與運勢走勢會同步重算。",
   },
   {
     q: "輸入的生日與姓名會被上傳或用來投放廣告嗎？",
-    a: "完全不會。你可以免註冊直接使用，生日資料與收藏的親友命盤都只存在你自己的手機或電腦瀏覽器裡，絕不販售、不追蹤。",
+    a: "完全不會。你可以免註冊直接使用，所有生日資料、親友收藏庫、筆記與占卜紀錄預設只保存在你的個人裝置瀏覽器內，零廣告、不販售、不追蹤。",
+  },
+  {
+    q: "換手機或換電腦時，收藏的親友命盤怎麼安全轉移？",
+    a: "提供兩種完全由你掌控的方式：一是在設定中一鍵匯出本機 JSON 備份檔再於新裝置匯入；二是選用 Google 帳號登入，將資料加密備份至你自己 Google Drive 的私人隱藏空間（appDataFolder），平台本身無法讀取你的備份內容。",
   },
   {
     q: "手機可以像一般 App 一樣加到桌面使用嗎？",
-    a: "可以。用 iPhone Safari 點「分享 → 加入主畫面」，或 Android Chrome 點「安裝應用程式」，就能像獨立 App 一樣全螢幕開啟，沒網路時也能查閱白話百科。",
+    a: "可以。用 iPhone Safari 點「分享 → 加入主畫面」，或 Android Chrome 點「安裝應用程式」，就能以全螢幕獨立 App 形式開啟，並支援離線查閱白話百科與已存命盤。",
   },
 ] as const;
 
@@ -928,7 +948,8 @@ export function LandingPageClient() {
             </div>
 
             {/* Studio-Aligned Closing Banner */}
-            <div className="relative overflow-hidden rounded-2xl p-7 sm:p-10 antique-frame text-center space-y-5">
+            <div className="relative overflow-hidden rounded-2xl p-7 sm:p-10 antique-frame archival-corner-frame text-center space-y-5">
+              <div className="song-hero-glaze" aria-hidden="true" />
               <CelestialArchivalBackdrop motif="celestial" className="opacity-30" />
               <div className="relative z-10 space-y-5">
               <div className="text-[10.5px] font-mono tracking-[0.22em] uppercase tone-gold font-bold">
@@ -994,7 +1015,10 @@ export function LandingPageClient() {
       </div>
 
       {/* Minimal Architectural Footer */}
-      <footer className="border-t border-[var(--border-subtle)]/80 py-8 pb-24 md:pb-8">
+      <footer className="py-8 pb-24 md:pb-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-6">
+          <SongColophonRule compact />
+        </div>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
           <div className="flex items-center gap-2.5 flex-wrap justify-center sm:justify-start">
             <BrandLockup size="sm" variant="seal" />

@@ -118,6 +118,8 @@ const CURATED_REPOS = [
   { repo: "ai-freer/fortune-skill", domain: "八字紫微・雙時基與節氣／子時交界防護", camp: "東方古法", books: ["子平真詮", "紫微斗數全書"] },
   { repo: "Johnson-Jia/ziwei-bazi-reading", domain: "八字四參合定用（旺衰×格局×調候×流通）與正向轉化", camp: "跨體系演算法", books: ["子平真詮", "窮通寶鑑", "紫微斗數"] },
   { repo: "LouisLin0723/ziwei-bench", domain: "紫微斗數確定性排盤評測與流派慣例基準", camp: "東方古法", books: ["紫微斗數流派慣例"] },
+  { repo: "TheCrazyAnt/bazi-ziwei", domain: "八字×紫微確定性排盤與四步回測分析方法論", camp: "跨體系演算法", books: ["子平真詮", "紫微斗數全書", "回測驗運與淨收益方法論"] },
+  { repo: "mm7382/free-iching-bazi-ziwei-astrology-learning", domain: "易經六十四卦・八字・紫微與星盤白話學習資源庫", camp: "跨體系演算法", books: ["周易六十四卦白話註解", "東西方入門詞典"] },
   { repo: "jinjingzhong/ziwei-web", domain: "紫微斗數・四化互飛合盤與命格分享卡", camp: "東方古法", books: ["中州派紫微斗數", "四化飛星合盤"] },
   { repo: "ChiShengChen/bazaar-of-fates", domain: "十一脈統合・七政四餘與雙人合盤", camp: "跨體系演算法", books: ["果老星宗", "七政四餘", "紫微全空間驗證"] },
   { repo: "wolke/yijing-fengshui", domain: "易經陽宅・九宮名位六十四卦診斷", camp: "東方古法", books: ["易經陽宅學說", "八宅名位長幼有序"] },

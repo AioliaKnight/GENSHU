@@ -2,6 +2,18 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v12.11] - 2026-12-17
+### Added / Enhanced
+- **全站白話輔助與新手導覽 100% 覆蓋 (`plainGuides.ts`、`OnboardingGuide.tsx`)**：
+  1. 補齊 `SECTION_PLAIN_GUIDES` 最後缺口「活盤實驗室（`living-chart`）」，達成全站 20 座專館 100% 30 秒白話指引覆蓋。
+  2. 擴充 `PLAIN_TERM_DICTIONARY` 互動點詞白話詞典（102 → **114 條**），新增高頻艱澀術語與方法論條目：`通關`、`梟印奪食`、`殺印相生`、`傷官見官`、`月令`、`晚子時`、`自化`、`回測驗運`、`活盤校準`、`本命與行運`、`非定義中心`、`淨收益思維`。
+  3. 校正 `OnboardingGuide.tsx` 過時文案（「十九座專館／開運造物」→「二十座專館／生活造物」），新增「陸・活盤實驗室」快速探索入口與頁首西元年流年回測指引。
+- **產品介紹頁與品牌介紹頁升級與 FAQ 大幅擴充 (`LandingPageClient.tsx`、`BrandPageClient.tsx`)**：
+  1. 產品介紹頁（`/`）常見問題由 5 題擴充至 **10 題**，涵蓋身弱／忌神／化忌／空宮迷思、真太陽時、晚子時流派分歧、全域西元年流年回測與本機／Google Drive 換機備份。
+  2. 品牌介紹頁（`/brand`）新增專屬 **「07 · 品牌理念常見問答」6 題手風琴** 與頂部導覽錨點，並為兩頁收尾橫幅與頁尾全面套用宋版四角對位框、頂緣釉線與 `SongColophonRule`。
+- **研究開源專案並擴充古典讀盤方法論資料庫 (`classicalMethodologyDB.ts`、`sync-knowledge-db.mjs`、`kbManifest.generated.ts`)**：
+  1. 納入開源專案 `TheCrazyAnt/bazi-ziwei` 與 `mm7382/free-iching-bazi-ziwei-astrology-learning` 研究成果，新增第 **70 座** 稽核通過典籍資料庫 `classicalMethodologyDB.ts`（含四步結構化讀盤心法、六大流派口徑透明對照表與《子平真詮／淵海子平／三命通會／滴天髓》六大核心生克結構白話解碼）。
+
 ## [v12.10] - 2026-12-17
 ### Enhanced / Brand VI Design System Expansion
 - **全站宋版平面設計 VI 元件擴充與裝幀閉環 (`BrandEmblem.tsx`、`globals.css`、`AppDialog.tsx`、`ArchivalBreadcrumb.tsx`、`LegalPageShell.tsx`、`StudioAppClient.tsx`、`AppHomeClient.tsx`、`not-found.tsx`、`error.tsx`)**：以資深平面設計視角串聯全站「開卷 → 展卷 → 合卷」視覺敘事，嚴守純平面侘寂原則：
