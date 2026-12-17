@@ -14,7 +14,7 @@ flowchart TB
     Layer12["Layer 01–02 總論與論證\n全盤總覽 / 個人專論 / 十脈 6×10 驗證 / 45 年 K 線 / 三脈合盤 / 專屬擇吉 / 活盤實驗室"]
     Layer34["Layer 03–04 東西十脈專館\n八字 / 紫微 / 易經梅花河洛 / 奇門六壬 / 京房六爻 / 玄空風水\nNASA 星盤×七政×ACG / 人類圖×基因天命 / 78 實圖塔羅 / 3D 卡巴拉 / 古弗薩克盧恩×靈數"]
     Layer6["Layer 06 造物工坊與電商漏斗\n開運水晶手串 / Bindrune 合體符印×微刺青 / 康熙五格命名"]
-    Glossary["GlossaryModal (按需請求 /api/kb)\n67 座典籍與敘事百科 · 白話轉譯 · 本機命造金庫"]
+    Glossary["GlossaryModal (按需請求 /api/kb)\n69 座典籍與敘事百科 · 白話轉譯 · 本機命造金庫"]
     Vault["Hybrid Local Vault\nstorage.ts + vaultDB.ts\n(IndexedDB + localStorage + BroadcastChannel + JSON 校驗備份)"]
   end
 
@@ -66,7 +66,7 @@ flowchart TB
 | `src/lib/renderers/` | 純繪圖與印卡渲染層 | `crystalBraceletRenderer.ts`（手串 SVG/3D 幾何渲染）、`shareCardRenderer.ts`（宋代古風命格 PNG 印卡）；與純計算引擎職責分離 |
 | `src/lib/data/` | 離線典籍與敘事 DB + 自動生成清單 + `index.ts`（即時規模見 `kbManifest.generated.ts`） | 窮通寶鑑 120、三命通會 120、滴天髓、八字 56 神煞、紫微 36 古賦＋48 飛星四化、奇門 81 格、大六壬、周易 64 卦＋384 爻辭＋384 小象＋十翼、河洛理數、偉特 78 牌視覺與榮格原型、Erilaz 24 盧恩三次貝茲輪廓等；**嚴格純資料層，禁止匯入 `engines/`** |
 | `src/lib/utils/` | 共用底層單一來源核心 | `mathCore.ts`（`clamp`/`round1-3`/`fnv1a32`/`mulberry32`）、`astroCore.ts`（`ZODIAC_SIGNS`/`norm360`/古典守護星）、`ganZhiCore.ts`（干支十神五行）、`organicSvgStroke.ts`（`perfect-freehand` 向量筆觸） |
-| `src/lib/mascot/` | 書房三靈獸與打卡成就核心 | `genshuTrioProfile.ts`、`mascotCompanionBank.ts`（138 笑話／48 餵點心／48 一言籤／24 連擊語錄／27 盲盒獎池／三靈各自獨立五階等級與被動）、`companionAchievements.ts`（14 日印曆與 20 成就） |
+| `src/lib/mascot/` | 書房三靈獸與打卡成就核心 | `genshuTrioProfile.ts`、`mascotCompanionBank.ts`（138 笑話／48 餵點心／48 一言籤／24 連擊語錄／45 閒聊話匣／36 齣分類三靈小劇場／36 句時辰問候／三靈各自獨立五階等級與被動）、`companionAchievements.ts`（14 日印曆與 20 成就） |
 | `src/lib/mcp/` | MCP 2026 協議層 | JSON-RPC 2.0 規格宣告與執行器（`/api/mcp`） |
 | `public/` | 品牌套件 + 78 塔羅圖 + Erilaz 字型 + PWA | `brand/`、`tarot/`、`fonts/Erilaz-Regular.woff2`（含 `Erilaz-OFL.txt`）、`sw.js`、`manifest.webmanifest` |
 | `scripts/` | 稽核腳本 + 4 套模組化測試 + Playwright 煙霧實測 | `sync-knowledge-db.mjs`（KB 稽核與週期同步）、`test-engines.mjs` Orchestrator、`tests/01–04`、`smoke-e2e.mjs`（20 路由跨裝置／雙主題實測） |
@@ -87,7 +87,7 @@ src/lib/data/  ──(純資料，零反向依賴)──▶  src/lib/utils/  ─
 
 ### 2.5 現代技術棧與效能邊界矩陣（Tech Stack & Runtime Optimization Matrix）
 
-| 技術層 | 採用套件與版本 | 專案實戰應用與效能邊界（v11.89 基準） |
+| 技術層 | 採用套件與版本 | 專案實戰應用與效能邊界（v12.05 基準） |
 | :--- | :--- | :--- |
 | **應用框架與建置** | Next.js `16.5.1`（App Router + Turbopack） | SSG 預渲染 20 專館＋頂層 3 頁；`compiler.removeConsole` 自動清除正式環境日誌；`/fonts/*` 不可變 CDN 快取（1 年）與 `/tarot/*`・`/mascot/*` SWR 邊緣快取；`optimizePackageImports` 針對 6 大 UI 套件自動樹搖 |
 | **UI 引擎與型別** | React `19.1` + TypeScript `5.8`（`strict: true`） | 嚴格型別邊界（零 `any` 擴散）；`next/dynamic(..., { ssr: false })` 隔離重型 3D／次級面板；所有客戶端 `fetch` 皆強制 `AbortController` 清理 |
@@ -104,7 +104,7 @@ src/lib/data/  ──(純資料，零反向依賴)──▶  src/lib/utils/  ─
 ## 3. 核心產品定位：零 LLM 確定性引擎 × 商業化生態
 
 1. **純確定性推演核心（已全面移除外部 LLM / `/api/consult`）**
-   - 核心排盤與推演 100% 基於天文曆法（`astronomy-engine`、`lunar-typescript`、`iztro`）與 67 座離線古典原典與實戰敘事資料庫，零外部資料庫依賴、零 API 幻覺與成本風險。
+   - 核心排盤與推演 100% 基於天文曆法（`astronomy-engine`、`lunar-typescript`、`iztro`）與 69 座離線古典原典與實戰敘事資料庫，零外部資料庫依賴、零 API 幻覺與成本風險。
    - 支援完整離線 PWA 快取與本機加密校驗備份（`livingChartBackup.ts`）。
 2. **四大商業化引擎（集中控管於 `src/lib/entitlements.ts`）**
    - **分級訂閱制（Free / Pro / Master）**：Free 開放全盤總覽、基礎排盤、社群分享卡與小工具預覽；Pro 解鎖 19 卷深層原典與完整交叉論證；Master 提供專業命理師客戶金庫與署名命書匯出。
@@ -121,7 +121,7 @@ src/lib/data/  ──(純資料，零反向依賴)──▶  src/lib/utils/  ─
 | 端點 | 方法 | 職責 |
 | :--- | :---: | :--- |
 | `/api/analyze` | `POST` | 東西十脈完整確定性排盤、八字四參合、6×10 交叉驗證、個人六專論與全盤總論 |
-| `/api/kb` | `GET` | 67 座古典典籍與實戰語境全文檢索與百科分區按需載入（`s-maxage=3600, stale-while-revalidate=86400`） |
+| `/api/kb` | `GET` | 69 座古典典籍與實戰語境全文檢索與百科分區按需載入（`s-maxage=3600, stale-while-revalidate=86400`） |
 | `/api/tarot` | `POST` | 78 張偉特塔羅真隨機洗牌、10 大牌陣、四層無衝突流派與三軸實圖互動 |
 | `/api/liuyao` | `POST` | 京房八宮納甲六爻起卦與 64 卦大象傳／變卦對照 |
 | `/api/compat-timing` | `POST` | 東西三脈雙人合盤（八字 × 紫微四化互飛 × 西洋比較盤）與個人化擇吉 |
@@ -159,7 +159,8 @@ src/lib/data/  ──(純資料，零反向依賴)──▶  src/lib/utils/  ─
 - [x] **Milestone 2.3（已完成，v9.52–v9.83）**：CIS v6.2 商業藍圖與募資簡報定版；新增人類圖流日／合圖、紫微 38 雜曜＋48 十二神煞與來因宮、正統小限、玄空八宅宅盤、卡巴拉 72 聖名、K 線五大波段格局與 MA 量化訊號、星盤落座落宮與相位配對直斷修復、黃金基準與百盤壓測（Suite 05）；全站宋式卷軸工作台統一排版與 `palaceAndTransitNarrativeDB.ts`／`actionAndNarrativePlaybookDB.ts` 反套版語料庫擴充（59 資料庫模組、64 引擎模組）；`v9.71–v9.83` 接續修復卡巴拉逆行／相位符號漏配、動態化全站基準日、強化 `kb:sync` 防限流與 `--manifest-only` 離線同步、建立《說卦傳》單一事實來源與八卦羅盤↔64 卦全典雙向連動，並重構手機端零巢狀捲動、八卦羅盤兩步直覺組卦與 64 卦內嵌羅盤零跳頁檢索，於 `v9.78` 全面消除全站專館功能選單橫向隱藏捲動且寫入 CIS 與 CI Test #70 守衛，於 `v9.79–v9.80` 擴建 1,901 康熙正字 × 945 聲調 × 240 吉字 × 126 六大典籍詩詞名典與命理骰子隨機取名機，並於 `v9.81–v9.83` 導入 `⌘K` 零延遲全域快速跳轉指揮面板、防殘影太極主題切換、自訂緩動曲線、IME 防誤觸與手機端極簡首屏／拇指區搜尋減噪重構。
 - [x] **Milestone 2.4（已完成，v9.65）**：AI 全權接手友善化重構——`src/lib/types.ts` 依領域拆分為 5 個模組（`core`/`eastern`/`western`/`tarotRunes`/`synthesis`）並保留 Barrel；5 個 2,000+ 行超大型 UI 面板（`TarotPanel`、`FengShuiLuopan`、`BaziPanel`、`GlossaryModal`、`BirthProfileForm`）拆解為 20 個高內聚子模組；新增 `npm run test:e2e`（Playwright 20 路由 × Desktop/Mobile × Yang/Yin 煙霧實測）並修復 `layout.tsx` 內嵌防拷貝腳本語法錯誤；建立文件防漂移與內嵌腳本語法守衛測試。
 - [x] **Milestone 2.2（已完成，v9.26–v9.51）**：易經×六爻×梅花×河洛理數（384 爻辭＋384 小象＋完整十翼）融合專館；乾淨分層架構重構（Test #66 零違規）；24 盧恩 `Erilaz`（SIL OFL 1.1）三次貝茲雕刻輪廓＋自託管字型＋`perfect-freehand` 流線 Bindrune＋Sowilo `ᛋ` 考據定版；全站面向使用者文案去工程行話清理；CI 升級 Node 24。
-- [x] **Milestone 2.5（已完成，v11.69–v11.90）**：完成獨立 APP 首頁（`/home`）與統一五格底欄、Google OAuth 2.0 PKCE 登入與 Google Drive 個人雲端備份還原；擴建 **13,073 康熙正字 × 13,040 聲調** 萬字級資料庫並完成個人／公司命名反字數膨脹與反 AI 高分膨脹校準（67 座典籍模組）；全面落地**書房三靈獸陪伴系統**（48 張零白邊動作圖（9 態姿勢）、12 組宋窯器物 SVG、零跨物種錯亂鎖定、五階默契解鎖（三靈小劇場／才藝秀／御守錦囊／千年私房話／星軌光環與配額擴容）、專屬點心投餵、每日互動配額、120 則笑話、48 支一言籤、四時辰問候、3 模式 Web Audio 定心儀式與 14 日打卡＋20 枚成就系統）；並參考 2026 開源八字架構完成八字展館升級（大運→流年→流月三層穿透推演器、R-01 至 R-05 五階用神決策樹仲裁、天干地支雙軌弧線與一鍵複製確定性 AI 命盤）；完成三層頁面分流（`/home` APP 首頁 × `/` 產品介紹 × `/brand` 獨立品牌故事頁）與全站文案排版精修，並升級 `BUSINESS_BLUEPRINT.md` 與 `PITCH_DECK_SCRIPT.md` 至 v2.0（2025–2026 市場規模、7 大具名競品矩陣、SWOT × TOWS 策略與 2026–2029 四軌路線圖）。
+- [x] **Milestone 2.6（已完成，v11.91–v12.05）**：全路由品牌文案一致化與桌面單行導覽精修；移除靈感盲盒，升級 45 則「閒聊話匣」、Lv.1 解鎖 36 齣分類「三靈小劇場」與零裁切內嵌時辰語錄卡；完成西洋星盤資料同步稽核與 69 組行星對相位故事、20 組相位敘事變體及白話星盤解讀庫（`astroPlainReadingDB.ts`）倍增；新增「不諱言直斷」八字 × 紫微避雷資料庫（`baziZiweiDirectRiskDB.ts`，累計 69 座典籍模組 / 2,524.6 KB）；重設單列融合式青瓷西元年流年快切（`TargetYearSwitcher.tsx`）與精簡生辰輸入表單（含全球 42 城快搜與即時民國／干支生肖預覽）。
+- [x] **Milestone 2.5（已完成，v11.69–v11.90）**：完成獨立 APP 首頁（`/home`）與統一五格底欄、Google OAuth 2.0 PKCE 登入與 Google Drive 個人雲端備份還原；擴建 **13,073 康熙正字 × 13,040 聲調** 萬字級資料庫並完成個人／公司命名反字數膨脹與反 AI 高分膨脹校準（69 座典籍模組）；全面落地**書房三靈獸陪伴系統**（48 張零白邊動作圖（9 態姿勢）、12 組宋窯器物 SVG、零跨物種錯亂鎖定、五階默契解鎖（三靈小劇場／才藝秀／御守錦囊／千年私房話／星軌光環與配額擴容）、專屬點心投餵、每日互動配額、120 則笑話、48 支一言籤、四時辰問候、3 模式 Web Audio 定心儀式與 14 日打卡＋20 枚成就系統）；並參考 2026 開源八字架構完成八字展館升級（大運→流年→流月三層穿透推演器、R-01 至 R-05 五階用神決策樹仲裁、天干地支雙軌弧線與一鍵複製確定性 AI 命盤）；完成三層頁面分流（`/home` APP 首頁 × `/` 產品介紹 × `/brand` 獨立品牌故事頁）與全站文案排版精修，並升級 `BUSINESS_BLUEPRINT.md` 與 `PITCH_DECK_SCRIPT.md` 至 v2.0（2025–2026 市場規模、7 大具名競品矩陣、SWOT × TOWS 策略與 2026–2029 四軌路線圖）。
 - [ ] **Milestone 2.6（詳見 [`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`](./docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)）**：導入 Apple ID 登入、統一 `user_entitlements` 跨端權益帳本與雙軌金流 Webhook。
 - [ ] **Milestone 3–4（商業擴充）**：認證命理導師媒合網、造物工坊實體電商結帳與 `CuratedPartnerSlot` IP 聯名原生策展橫幅。
 

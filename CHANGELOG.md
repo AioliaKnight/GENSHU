@@ -2,6 +2,11 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v12.05] - 2026-12-17
+### Docs / Brand CIS Alignment
+- **品牌識別憲章同步 (`BRAND_CIS.md`)**：全面同步 69 座典籍與白話解讀資料庫規模、51 張靈獸 9 態圖檔與 18 組宋窯器物規格；於 EI 編輯語調鐵律明文納入「不報喜不報憂・不諱言直斷」避雷規範，並於導覽規範增補「單列融合與精簡西元年流年控制」準則。
+- **全倉內部文件去過時校正 (`README.md`、`ARCHITECTURE.md`、`docs/README.md`、`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`、`docs/AI_DEVELOPER_GUIDE.md`、`docs/BUSINESS_BLUEPRINT.md`、`docs/PITCH_DECK_SCRIPT.md`)**：全面清除已下線的「靈感盲盒 / Mystery Box」殘留描述，同步更新為 45 則閒聊話匣、Lv.1 解鎖 36 齣分類三靈小劇場、36 句時辰問候、69 座資料庫（2.52 MB / 36,843 行）、八字 × 紫微直斷避雷清單與單列西元年流年切換架構。
+
 ## [v12.04] - 2026-12-17
 ### Fixed / Enhanced
 - **品牌青瓷極簡西元年流年膠囊 (`TargetYearSwitcher.tsx`、`StudioAppClient.tsx`)**：修正行動端原生 `<select>` 受 iOS 16px 防縮放樣式影響而字體過大、過度撐寬並擠壓姓名與生辰的問題。改採透明原生 `<select>` 疊層於自繪品牌青瓷／羊皮紙膠囊上，視覺上只顯示精簡四碼西元年（如 `2027 ▾`，寬度約 64px），完整保留左側姓名與生辰清晰度，並統一三組操作按鈕高度、線框與青瓷色調以貼合 GENSHU CIS 識別。
