@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Brain, CheckCircle2, Compass, RotateCcw, Sparkles, Target } from "lucide-react";
+import { Brain, CheckCircle2, RotateCcw, Sparkles, Target } from "lucide-react";
+import { Pillar3DOrbBadge, Tilt3DGlassCard } from "./LivingChart3DPrimitives";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import {
   DECISION_ITEMS,
@@ -95,8 +96,9 @@ export function LivingChartPsychSuiteCard({
   return (
     <section
       id="lab-mod-psych-suite"
-      className="scroll-mt-24 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] overflow-hidden"
+      className="relative scroll-mt-24 rounded-2xl border border-teal-300/28 bg-[var(--bg-card)] overflow-hidden"
     >
+      <div className="lab-holo-beam w-full" aria-hidden="true" />
       {/* Top Neo-Lab Header */}
       <div
         className="px-4 py-4 sm:px-6 sm:py-5 border-b border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
@@ -107,7 +109,7 @@ export function LivingChartPsychSuiteCard({
       >
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.14em] text-[var(--accent-brand)] font-bold">
-            <Compass className="h-3.5 w-3.5" />
+            <Pillar3DOrbBadge active />
             <span>IRT-EAP 心理測評校準室・免手動滑桿</span>
           </div>
           <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
@@ -136,37 +138,34 @@ export function LivingChartPsychSuiteCard({
             const active = activeTest === tab.id;
             const complete = tab.done === tab.total;
             return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTest(tab.id)}
-                className={`text-left rounded-xl border p-3.5 transition-all cursor-pointer ${
-                  active
-                    ? "border-[var(--accent-brand)] bg-[var(--accent-brand-bg)]"
-                    : "border-[var(--border-strong)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)]/60"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--text-main)]">
-                    <Icon className="h-4 w-4 text-[var(--accent-brand)] shrink-0" />
-                    <span>{tab.title}</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[var(--accent-brand)]">
-                    {complete && <CheckCircle2 className="h-3.5 w-3.5" />}
-                    {tab.done}/{tab.total}
-                  </span>
-                </div>
-                <div className="text-[11px] text-[var(--text-muted)] mt-1">{tab.subtitle}</div>
-                <div className="mt-2 h-1 w-full rounded-full bg-[var(--border-subtle)] overflow-hidden">
-                  <div
-                    className="h-full rounded-full transition-all duration-300"
-                    style={{
-                      width: `${Math.round((tab.done / tab.total) * 100)}%`,
-                      backgroundColor: "var(--accent-brand)",
-                    }}
-                  />
-                </div>
-              </button>
+              <Tilt3DGlassCard key={tab.id} active={active} maxTiltDeg={4.5}>
+                <button
+                  type="button"
+                  onClick={() => setActiveTest(tab.id)}
+                  className="w-full h-full text-left p-3.5 cursor-pointer"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--text-main)]">
+                      <Icon className="h-4 w-4 text-[var(--accent-brand)] shrink-0" />
+                      <span>{tab.title}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[var(--accent-brand)]">
+                      {complete && <CheckCircle2 className="h-3.5 w-3.5" />}
+                      {tab.done}/{tab.total}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-[var(--text-muted)] mt-1">{tab.subtitle}</div>
+                  <div className="mt-2 h-1 w-full rounded-full bg-[var(--border-subtle)] overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-all duration-300"
+                      style={{
+                        width: `${Math.round((tab.done / tab.total) * 100)}%`,
+                        backgroundColor: "var(--accent-brand)",
+                      }}
+                    />
+                  </div>
+                </button>
+              </Tilt3DGlassCard>
             );
           })}
         </div>

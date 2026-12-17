@@ -20,6 +20,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { LivingChart3DObservatoryHero } from "@/components/panels/living-chart/LivingChart3DObservatoryHero";
+import { Radar3DHologramCanvas, QuantumWave3DCanvas } from "@/components/panels/living-chart/LivingChart3DPrimitives";
 import { LivingChartPsychSuiteCard } from "@/components/panels/living-chart/LivingChartPsychSuiteCard";
 import {
   PSYCH_SUITE_STORAGE_KEY,
@@ -122,199 +123,6 @@ const LIKERT_LABELS: Array<{ val: 1 | 2 | 3 | 4 | 5; label: string }> = [
   { val: 5, label: "非常符合" },
 ];
 
-function DualRadarSvg({
-  prior,
-  posterior,
-  selectedAxis,
-  onSelectAxis,
-}: {
-  prior: AxisVector;
-  posterior: AxisVector;
-  selectedAxis: BehaviorAxisId;
-  onSelectAxis: (id: BehaviorAxisId) => void;
-}) {
-  const cx = 170;
-  const cy = 152;
-  const maxR = 104;
-  const angles = BEHAVIOR_AXES.map((_, idx) => (-90 + idx * 60) * (Math.PI / 180));
-
-  const toPoints = (vec: AxisVector) =>
-    BEHAVIOR_AXES.map((ax, idx) => {
-      const r = (vec[ax.id] / 100) * maxR;
-      const x = cx + r * Math.cos(angles[idx]);
-      const y = cy + r * Math.sin(angles[idx]);
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    }).join(" ");
-
-  return (
-    <svg
-      viewBox="0 0 340 306"
-      className="w-full max-w-[340px] mx-auto select-none"
-      role="img"
-      aria-label="先天十脈先驗與貝氏活盤六維雷達對照圖"
-    >
-      {[25, 50, 75, 100].map((lvl) => {
-        const pts = angles
-          .map((ang) => {
-            const r = (lvl / 100) * maxR;
-            return `${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`;
-          })
-          .join(" ");
-        return (
-          <polygon
-            key={lvl}
-            points={pts}
-            fill="none"
-            stroke="var(--border-strong)"
-            strokeOpacity={lvl === 50 ? 0.55 : 0.28}
-            strokeDasharray={lvl === 50 ? "3 3" : undefined}
-            strokeWidth={1}
-          />
-        );
-      })}
-
-      {angles.map((ang, idx) => (
-        <line
-          key={BEHAVIOR_AXES[idx].id}
-          x1={cx}
-          y1={cy}
-          x2={cx + maxR * Math.cos(ang)}
-          y2={cy + maxR * Math.sin(ang)}
-          stroke="var(--border-strong)"
-          strokeOpacity={0.32}
-          strokeWidth={1}
-        />
-      ))}
-
-      <polygon
-        points={toPoints(prior)}
-        fill="var(--accent-gold)"
-        fillOpacity={0.11}
-        stroke="var(--accent-gold)"
-        strokeWidth={1.8}
-        strokeDasharray="5 3"
-      />
-      <polygon
-        points={toPoints(posterior)}
-        fill="var(--accent-brand)"
-        fillOpacity={0.22}
-        stroke="var(--accent-brand)"
-        strokeWidth={2.2}
-      />
-
-      {BEHAVIOR_AXES.map((ax, idx) => {
-        const ang = angles[idx];
-        const rPost = (posterior[ax.id] / 100) * maxR;
-        const px = cx + rPost * Math.cos(ang);
-        const py = cy + rPost * Math.sin(ang);
-        const lx = cx + (maxR + 26) * Math.cos(ang);
-        const ly = cy + (maxR + 22) * Math.sin(ang);
-        const active = selectedAxis === ax.id;
-
-        return (
-          <g key={ax.id} onClick={() => onSelectAxis(ax.id)} className="cursor-pointer">
-            <circle
-              cx={px}
-              cy={py}
-              r={active ? 5.5 : 3.8}
-              fill={active ? "var(--accent-brand)" : "var(--bg-card)"}
-              stroke="var(--accent-brand)"
-              strokeWidth={2}
-            />
-            <text
-              x={lx}
-              y={ly}
-              textAnchor="middle"
-              dominantBaseline="central"
-              fontSize={12}
-              fontWeight={active ? 700 : 500}
-              fill={active ? "var(--accent-brand)" : "var(--text-main)"}
-            >
-              {ax.label}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
-function CosinorWaveSvg({
-  cosinor,
-  checkins,
-}: {
-  cosinor: CosinorRhythmResult;
-  checkins: EnergyCheckinPoint[];
-}) {
-  const w = 360;
-  const h = 118;
-  const padL = 28;
-  const padR = 14;
-  const padT = 14;
-  const padB = 22;
-  const plotW = w - padL - padR;
-  const plotH = h - padT - padB;
-
-  const toX = (t: number) => padL + (Math.min(cosinor.periodDays, Math.max(0, t)) / cosinor.periodDays) * plotW;
-  const toY = (v: number) => padT + ((100 - Math.min(100, Math.max(0, v))) / 100) * plotH;
-
-  const pathD = cosinor.fittedCurve
-    .map((pt, idx) => `${idx === 0 ? "M" : "L"} ${toX(pt.t).toFixed(1)} ${toY(pt.value).toFixed(1)}`)
-    .join(" ");
-
-  const mesorY = toY(cosinor.mesor);
-
-  return (
-    <svg
-      viewBox={`0 0 ${w} ${h}`}
-      className="w-full h-auto select-none"
-      role="img"
-      aria-label="七日精力節律起伏曲線"
-    >
-      <line x1={padL} y1={padT} x2={padL} y2={h - padB} stroke="var(--border-strong)" strokeOpacity={0.45} strokeWidth={1} />
-      <line x1={padL} y1={h - padB} x2={w - padR} y2={h - padB} stroke="var(--border-strong)" strokeOpacity={0.45} strokeWidth={1} />
-      <line
-        x1={padL}
-        y1={mesorY}
-        x2={w - padR}
-        y2={mesorY}
-        stroke="var(--accent-gold)"
-        strokeOpacity={0.6}
-        strokeDasharray="4 3"
-        strokeWidth={1}
-      />
-      <path d={pathD} fill="none" stroke="var(--accent-brand)" strokeWidth={2.2} strokeLinecap="round" />
-
-      {checkins.map((pt) => {
-        const modDay = ((pt.dayIndex % cosinor.periodDays) + cosinor.periodDays) % cosinor.periodDays;
-        return (
-          <circle
-            key={pt.id}
-            cx={toX(modDay)}
-            cy={toY(pt.energy)}
-            r={3.5}
-            fill="var(--bg-card)"
-            stroke="var(--accent-gold)"
-            strokeWidth={1.8}
-          />
-        );
-      })}
-
-      <text x={padL - 4} y={padT + 4} textAnchor="end" fontSize={9} fill="var(--text-muted)">
-        100
-      </text>
-      <text x={padL - 4} y={h - padB} textAnchor="end" fontSize={9} fill="var(--text-muted)">
-        0
-      </text>
-      <text x={padL} y={h - 6} textAnchor="start" fontSize={9} fill="var(--text-muted)">
-        Day 0
-      </text>
-      <text x={w - padR} y={h - 6} textAnchor="end" fontSize={9} fill="var(--text-muted)">
-        Day {cosinor.periodDays}（波峰 D{cosinor.peakDayOfPeriod}）
-      </text>
-    </svg>
-  );
-}
 
 export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   const prior = useMemo(() => extractTenSystemPriorVector(analysis), [analysis]);
@@ -660,7 +468,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   );
 
   return (
-    <div className="space-y-5 pb-20 md:pb-4">
+    <div className="living-lab-stage relative rounded-3xl border border-teal-300/20 p-3 sm:p-5 space-y-5 pb-20 md:pb-6 overflow-x-clip">
       <LivingChart3DObservatoryHero
         priorVector={prior.vector}
         posteriorVector={living.posteriorVector}
@@ -891,7 +699,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-5 space-y-3">
-            <DualRadarSvg
+            <Radar3DHologramCanvas
               prior={living.priorVector}
               posterior={living.posteriorVector}
               selectedAxis={selectedAxis}
@@ -1425,7 +1233,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
             )}
           </div>
           <div className="lg:col-span-6 flex flex-col justify-center">
-            <CosinorWaveSvg cosinor={cosinor} checkins={energyCheckins} />
+            <QuantumWave3DCanvas cosinor={cosinor} checkins={energyCheckins} />
           </div>
         </div>
 

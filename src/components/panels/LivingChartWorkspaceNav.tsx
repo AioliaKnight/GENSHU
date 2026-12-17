@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import type { DailyEmaEntry } from "@/lib/engines/dailyEmaPulseEngine";
 import { getLocalDateKey } from "@/lib/engines/dailyEmaPulseEngine";
+import { Pillar3DOrbBadge, Tilt3DGlassCard } from "./living-chart/LivingChart3DPrimitives";
 
 export type UnifiedLabTab =
   | "pulse"
@@ -291,8 +292,9 @@ export function LivingChartWorkspaceNav({
       {/* Unified Flat Wabi-Sabi CIS v5.0 Sticky Navigation Bar */}
       <nav
         aria-label="活盤實驗室主導航"
-        className="sticky top-2 z-30 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-3 py-2.5"
+        className="sticky top-2 z-30 overflow-hidden rounded-2xl border border-teal-300/28 bg-[#07151b]/90 backdrop-blur-md px-3 py-2.5"
       >
+        <div className="lab-holo-beam absolute inset-x-0 top-0 pointer-events-none" aria-hidden="true" />
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
           {/* Primary 4 Pillars: Full-width 4-col grid on mobile (zero clipping), inline track on desktop */}
           <div className="grid grid-cols-4 lg:inline-flex items-center gap-1 p-1 rounded-lg segmented-track">
@@ -468,38 +470,36 @@ export function LivingChartWorkspaceNav({
           const Icon = tile.icon;
           const isActive = activeTab === tile.tab;
           return (
-            <button
-              key={tile.tab}
-              type="button"
-              onClick={() => onSelectTab(tile.tab)}
-              className={`text-left rounded-xl border p-3.5 transition-colors cursor-pointer flex flex-col justify-between gap-2 ${
-                isActive
-                  ? "border-[var(--accent-brand)] bg-[var(--accent-brand-bg)]"
-                  : "border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)]/65 hover:bg-[var(--bg-card-elevated)]"
-              }`}
-            >
-              <div className="space-y-1">
-                <div className="flex items-center justify-between gap-1 text-[11px]">
-                  <span className="font-mono font-bold text-[var(--accent-brand)]">
-                    {tile.code}
+            <Tilt3DGlassCard key={tile.tab} active={isActive} maxTiltDeg={5}>
+              <button
+                type="button"
+                onClick={() => onSelectTab(tile.tab)}
+                className="w-full h-full text-left p-3.5 cursor-pointer flex flex-col justify-between gap-2"
+              >
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between gap-1.5 text-[11px]">
+                    <span className="inline-flex items-center gap-1.5 font-mono font-bold text-[var(--accent-brand)]">
+                      <Pillar3DOrbBadge active={isActive} />
+                      <span>{tile.code}</span>
+                    </span>
+                    <Icon className="h-3.5 w-3.5 text-[var(--accent-gold)] shrink-0" />
+                  </div>
+                  <div className="font-serif-editorial text-sm sm:text-[15px] font-bold text-[var(--text-main)] leading-snug">
+                    {tile.headline}
+                  </div>
+                  <div className="text-[11px] text-[var(--text-muted)] truncate">
+                    {tile.meta}
+                  </div>
+                </div>
+                <div className="flex items-center justify-between pt-1.5 border-t border-[var(--border-subtle)] text-[11px] font-semibold">
+                  <span className="font-mono text-[var(--text-muted)]">{tile.count}</span>
+                  <span className="inline-flex items-center gap-1 text-[var(--accent-brand)]">
+                    {isActive ? "目前檢視中" : "進入本館"}
+                    {!isActive && <ArrowRight className="h-3 w-3" />}
                   </span>
-                  <Icon className="h-3.5 w-3.5 text-[var(--accent-brand)] shrink-0" />
                 </div>
-                <div className="font-serif-editorial text-sm sm:text-[15px] font-bold text-[var(--text-main)] leading-snug">
-                  {tile.headline}
-                </div>
-                <div className="text-[11px] text-[var(--text-muted)] truncate">
-                  {tile.meta}
-                </div>
-              </div>
-              <div className="flex items-center justify-between pt-1.5 border-t border-[var(--border-subtle)] text-[11px] font-semibold">
-                <span className="font-mono text-[var(--text-muted)]">{tile.count}</span>
-                <span className="inline-flex items-center gap-1 text-[var(--accent-brand)]">
-                  {isActive ? "目前檢視中" : "進入本館"}
-                  {!isActive && <ArrowRight className="h-3 w-3" />}
-                </span>
-              </div>
-            </button>
+              </button>
+            </Tilt3DGlassCard>
           );
         })}
       </div>
@@ -522,7 +522,7 @@ export function LabPillarJumpBar({ tab }: { tab: PrimaryLabPillar }) {
   };
 
   return (
-    <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+    <div className="relative overflow-hidden rounded-2xl border border-teal-300/24 bg-[#0b1f26]/86 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
       <div className="space-y-0.5">
         <div className="editorial-eyebrow">
           第 {pillar.pillarCode} 階段 · 共 {pillar.modules.length} 項工具
@@ -657,7 +657,7 @@ export function LivingChartMobileBottomNav({
   onSelectTab: (tab: UnifiedLabTab) => void;
 }) {
   return (
-    <div className="md:hidden fixed bottom-[calc(5.1rem+env(safe-area-inset-bottom))] left-2.5 right-2.5 z-30 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-1.5 py-1.5">
+    <div className="md:hidden fixed bottom-[calc(5.1rem+env(safe-area-inset-bottom))] left-2.5 right-2.5 z-30 rounded-2xl border border-teal-300/30 bg-[#07151b]/92 backdrop-blur-md px-1.5 py-1.5">
       <div className="grid grid-cols-4 gap-1">
         {PRIMARY_TABS.map((tab) => {
           const Icon = tab.icon;

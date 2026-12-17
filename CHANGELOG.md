@@ -1,5 +1,15 @@
 # Changelog — GENSHU · 玄樞
 
+## [v12.24] - 2026-12-17
+### Living-Chart Lab Unified Next-Gen Obsidian-Celadon UI & Interactive 3D Animation System
+- **Scoped Next-Gen Observatory Design System (`src/app/globals.css`, `LivingChartLabPanel.tsx`)**: Wrapped the entire `/living-chart` workspace in a strictly scoped `.living-lab-stage` token system (deep obsidian-celadon glass surfaces, luminous jade/gold hairlines, radial atmospheric mesh backdrop, and zero exterior `box-shadow` / `drop-shadow`) so all 4 pillars, 21 modules, overview landing, and theory whitepaper share cohesive visual identity with the 3D Observatory Hero without affecting any other route.
+- **Interactive 3D Primitives Library (`src/components/panels/living-chart/LivingChart3DPrimitives.tsx`)**: Added 4 reusable, reduced-motion-aware 3D components:
+  - `Tilt3DGlassCard`: cursor-tracked 3D perspective glass chamber with dynamic radial holographic sheen.
+  - `Pillar3DOrbBadge`: miniature CSS 3D dual-ring spinning gyroscope orb badge.
+  - `Radar3DHologramCanvas`: replaces static 2D `DualRadarSvg` with an animated 3D tilted holographic 6D radar prism featuring rotating compass ticks, vertical extruded light pillars, and click-to-select axis nodes.
+  - `QuantumWave3DCanvas`: replaces static 2D `CosinorWaveSvg` with a 3-layer depth-parallax animated harmonic bio-rhythm ribbon.
+- **Workspace Navigation & Psychometric Suite 3D Upgrade (`LivingChartWorkspaceNav.tsx`, `LivingChartPsychSuiteCard.tsx`)**: Elevated sticky navigation, mobile bottom capsule, in-pillar jump rail, 4-tile Live Command Dock, and 3-test IRT Psychometric selector cards with `Tilt3DGlassCard`, `Pillar3DOrbBadge`, and animated `.lab-holo-beam` top horizon shimmers.
+
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
 ## [v12.23] - 2026-12-17
