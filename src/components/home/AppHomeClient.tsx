@@ -956,7 +956,7 @@ export function AppHomeClient() {
                         {activeName || "四步啟盤儀式"}
                       </div>
                       <div className="text-[11px] font-mono text-[var(--text-muted)] truncate mt-0.5">
-                        {activeBirthSummary || "生成你的專屬天賦藝術字卡"}
+                        {activeBirthSummary || "30 秒輸入生辰，開啟專屬十脈命盤與每日運勢"}
                       </div>
                     </div>
                   </div>
@@ -971,7 +971,16 @@ export function AppHomeClient() {
           </motion.section>
 
           {/* 1.5. East × West Daily Briefing (12-Zodiac Horoscope + Classical Almanac) */}
-          <motion.div {...fadeUp(0.04)}>
+          <motion.div {...fadeUp(0.04)} className="space-y-2">
+            <div className="flex items-center justify-between px-0.5">
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-[10.5px] font-bold tone-gold tracking-[0.12em]">01</span>
+                <h2 className="font-serif-editorial text-[14.5px] font-bold text-[var(--text-main)] tracking-[0.04em]">
+                  今日氣運與星象摘要
+                </h2>
+              </div>
+              <span className="text-[10.5px] text-[var(--text-muted)]">每日自動更新</span>
+            </div>
             <DailyBriefingCard
               briefing={dailyBriefing}
               selectedSignId={selectedSignId}
@@ -989,7 +998,16 @@ export function AppHomeClient() {
           </motion.div>
 
           {/* 1.8. Interactive Mascot Trio Companion Dock (Pet, Jokes, Fortune Slip, Mood Empathy) */}
-          <motion.div {...fadeUp(0.05)}>
+          <motion.div {...fadeUp(0.05)} className="space-y-2">
+            <div className="flex items-center justify-between px-0.5">
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-[10.5px] font-bold tone-gold tracking-[0.12em]">02</span>
+                <h2 className="font-serif-editorial text-[14.5px] font-bold text-[var(--text-main)] tracking-[0.04em]">
+                  書房靈獸陪伴與定心儀式
+                </h2>
+              </div>
+              <span className="text-[10.5px] text-[var(--text-muted)]">玄小狐・樞小鶴・窯小猊</span>
+            </div>
             <CompanionDockCard
               activeMascot={activeMascot}
               onSelectMascot={handleSelectMascot}
@@ -1319,9 +1337,12 @@ export function AppHomeClient() {
           {/* 5. Interactive 6-Layer Studio Index + Instant 20-Studio Filter (Zero Scroll Wall) */}
           <motion.section ref={studioSectionRef} {...fadeUp(0.21)} className="space-y-3 scroll-mt-20">
             <div className="flex items-center justify-between px-0.5">
-              <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
-                全部專館
-              </h2>
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-[10.5px] font-bold tone-gold tracking-[0.12em]">03</span>
+                <h2 className="font-serif-editorial text-[14.5px] font-bold text-[var(--text-main)] tracking-[0.04em]">
+                  二十專館直達
+                </h2>
+              </div>
               <button
                 type="button"
                 onClick={() => setShowAllLayers((v) => !v)}

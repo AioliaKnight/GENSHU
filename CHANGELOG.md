@@ -2,6 +2,13 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.87] - 2026-12-17
+
+### Polished — Editorial Copy & Typographic Hierarchy Across APP Home (`/home`), Product Intro (`/`), and Brand Page (`/brand`)
+- **Brand Page (`/brand`) Editorial Upgrade (`BrandPageClient.tsx`)**: Added scroll-spy chapter highlighting, a 4-metric brand proof strip, refined gallery-folio typography spacing, and a new **06 · 書房三靈獸文化** section powered directly by `GENSHU_MASCOT_TRIO` (玄小狐・樞小鶴・窯小猊) with transparent mascot portraits.
+- **Product Intro (`/`) Copy Differentiation (`LandingPageClient.tsx`)**: Replaced duplicated brand subheadline copy in Hero with product-specific value messaging, labeled the specimen card clearly as `範例預覽`, and refined the Section 02 Brand Bridge card with motto seal & crisp CTA.
+- **APP Home (`/home`) Visual Rhythm (`AppHomeClient.tsx`)**: Added clean numbered section eyebrows (`01 今日氣運與星象摘要`, `02 書房靈獸陪伴與定心儀式`, `03 二十專館直達`) and sharpened newcomer onboarding prompt copy.
+
 ## [v11.86] - 2026-12-17
 
 ### Changed — Clean 3-Tier Information Architecture: APP Home (`/home`) vs Product Intro (`/`) vs Brand Book (`/brand`)

@@ -379,7 +379,7 @@ export function LandingPageClient() {
                     style={{ backgroundColor: "var(--accent-brand)" }}
                     aria-hidden="true"
                   />
-                  <span>GENSHU · 東西方命理與自我覺察書房</span>
+                  <span>PRODUCT OVERVIEW · 東西方十脈命理與自我覺察平台</span>
                 </div>
 
                 <div className="space-y-5">
@@ -391,7 +391,7 @@ export function LandingPageClient() {
                   </h1>
 
                   <p className="text-[14.5px] sm:text-[15.5px] text-[var(--text-secondary)] leading-[1.92] tracking-[0.01em] max-w-[54ch]">
-                    {BRAND_IDENTITY.brandStory.subheadline}
+                    輸入一次生日，即刻展開八字、紫微、西洋星盤、人類圖與塔羅十脈並觀。全由真太陽時與天文曆法實算，將古今原典轉譯為清晰可執行的年度節奏與生活指引。
                   </p>
                 </div>
 
@@ -492,7 +492,7 @@ export function LandingPageClient() {
                         </div>
                       </div>
                       <span className="text-[10px] font-mono px-2 py-0.5 rounded-full pill-jade font-bold shrink-0">
-                        東西方向一致 92%
+                        範例預覽 · 一致 92%
                       </span>
                     </div>
 
@@ -623,21 +623,26 @@ export function LandingPageClient() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="space-y-2 max-w-2xl">
-                <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
-                  02 · 品牌理念導讀
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-[11px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
+                    02 · 為什麼選擇玄樞
+                  </span>
+                  <span className="text-[10.5px] px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] font-serif-editorial">
+                    「{BRAND_IDENTITY.cisMotto}」
+                  </span>
                 </div>
                 <h2 className="font-serif-editorial text-xl sm:text-[28px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
                   {BRAND_IDENTITY.brandStory.headline}
                 </h2>
-                <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-[1.85]">
                   {BRAND_IDENTITY.brandStory.subheadline}
                 </p>
               </div>
               <Link
                 href="/brand"
-                className="btn-secondary btn-tactile px-4 py-2.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 self-start md:self-auto"
+                className="btn-secondary btn-tactile px-4.5 py-2.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 self-start md:self-auto"
               >
-                <span>閱讀完整品牌介紹（字源・七階命理觀・五大承諾）</span>
+                <span>走進完整品牌故事與命理觀</span>
                 <ArrowRight className="w-3.5 h-3.5 tone-brand" />
               </Link>
             </div>
