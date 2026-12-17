@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { NAV_GROUPS, type TabKey } from "@/components/layout/MobileBottomNav";
+import { BrandEmblem } from "@/components/common/BrandEmblem";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { useReadingLens, type ReadingLensMode } from "@/components/common/ReadingLensToggle";
 
@@ -331,11 +332,11 @@ export function CommandPalette({
       onKeyDown={handleKeyDown}
     >
       <div className="w-full max-w-xl rounded-2xl bg-[var(--bg-card)] text-[var(--text-main)] border border-[var(--border-strong)] overflow-hidden flex flex-col max-h-[78dvh] overscroll-contain">
-        {/* Single-Tone Song Celadon Top Hairline */}
-        <div className="h-[2px] w-full bg-[var(--accent-brand)] shrink-0" />
+        {/* Signature Song Ru-Celadon to Tea-Gold Glaze Hairline */}
+        <div className="header-brand-hairline w-full shrink-0" aria-hidden="true" />
 
         {/* Search Combobox Header */}
-        <div className="px-3.5 py-3 border-b border-[var(--border-subtle)] flex items-center gap-2.5 shrink-0">
+        <div className="song-dialog-header px-3.5 py-3 border-b border-[var(--accent-gold)]/20 flex items-center gap-2.5 shrink-0">
           <Search className="w-4 h-4 tone-brand shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
@@ -379,8 +380,10 @@ export function CommandPalette({
           className="overflow-y-auto flex-1 p-2 space-y-3 overscroll-contain"
         >
           {groupedSections.length === 0 ? (
-            <div className="py-10 px-4 text-center space-y-1.5">
-              <Sparkles className="w-5 h-5 tone-gold mx-auto opacity-75" />
+            <div className="py-10 px-4 text-center space-y-2">
+              <div className="flex justify-center">
+                <BrandEmblem size={34} variant="outline" className="opacity-80" />
+              </div>
               <div className="text-sm font-semibold text-[var(--text-main)]">
                 查無符合「{query}」的專館或快捷指令
               </div>

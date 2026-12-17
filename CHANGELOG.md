@@ -2,6 +2,11 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v12.13] - 2026-12-17
+### Enhanced / Brand VI Craft (Share Cards & Core Modals)
+- **對外分享 PNG 命格卡品牌視覺全面昇華 (`shareCardRenderer.ts`、`DestinyShareCardModal.tsx`)**：將 1080×1350 匯出 PNG 卡片對齊 CIS v6.2 實碼規範——導入四角宋版微距對位線、頂緣天青至茶金漸層釉線、與官方 SVG 完全一致的實心釉色徽章（陽 `#3a6d66`／陰 `#161817`）以及「天青起筆 × 茶金菱樞 × 漸隱界線」宋版分隔線；同步將預覽舞台升級為宋版展廳畫框。
+- **全站快捷面板與方案彈窗視覺一致化 (`CommandPalette.tsx`、`PricingModal.tsx`)**：將 `⌘K` 搜尋面板頂緣統一升級為天青至茶金漸層眉線（`.header-brand-hairline`）、宣紙青釉微暈搜尋列（`.song-dialog-header`）與 `BrandEmblem` 留白空態；為會員方案 `Pro` 與 `Master` 卡片導入宋版雙線框、四角對位線與頂緣釉線，嚴守零外部陰影純平面美學。
+
 ## [v12.12] - 2026-12-17
 ### Added / Engine & DB Upgrade
 - **新增第 71 座確定性敘事多樣化與古典結構變體資料庫 (`narrativeDiversificationDB.ts`、`kbManifest.generated.ts`)**：導入 FNV-1a 命盤指紋雜湊選取器（`hashNarrativeSeed`／`pickDiversifiedVariant`），在維持 100% 確定性可重現的前提下，讓不同命盤與卦象自動輸出差異化的開場白、古典生克詮釋與落地行動建議，消除機械式重複模板感。

@@ -232,15 +232,16 @@ export function PricingModal({
             return (
               <div
                 key={plan.tier}
-                className={`rounded-2xl p-5 flex flex-col justify-between gap-4 border transition-colors ${
+                className={`relative overflow-hidden rounded-2xl p-5 flex flex-col justify-between gap-4 border transition-colors ${
                   isPro
-                    ? "border-2 border-[var(--accent-brand)] bg-[var(--bg-card)] relative"
+                    ? "antique-frame archival-corner-frame border-2 border-[var(--accent-brand)] bg-[var(--bg-card)]"
                     : isMaster
-                    ? "border border-[var(--accent-gold)]/55 surface-card"
+                    ? "antique-frame border border-[var(--accent-gold)]/55"
                     : "surface-elevated border-[var(--border-subtle)]"
                 }`}
               >
-                <div className="space-y-3">
+                {(isPro || isMaster) && <div className="song-hero-glaze" aria-hidden="true" />}
+                <div className="relative z-10 space-y-3">
                   <div className="space-y-1.5">
                     <div className="min-h-[24px] flex items-center justify-between gap-2">
                       {plan.badge ? (

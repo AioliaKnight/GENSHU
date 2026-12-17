@@ -143,27 +143,49 @@ export function renderDestinyShareCardDataUrl(
   ctx.strokeStyle = isDark ? "rgba(215, 180, 114, 0.36)" : "rgba(145, 106, 46, 0.42)";
   ctx.stroke();
 
-  drawRoundedRect(ctx, 60, 60, W - 120, H - 120, 16);
+  drawRoundedRect(ctx, 62, 62, W - 124, H - 124, 16);
   ctx.lineWidth = 1;
   ctx.strokeStyle = pal.borderSubtle;
   ctx.stroke();
 
-  // Single-Tone Song Ru-Celadon Top Hairline (Zero Traffic-Light Stripes)
-  ctx.fillStyle = pal.jade;
-  ctx.fillRect(108, 92, 96, 3);
-  ctx.fillStyle = pal.borderSubtle;
-  ctx.fillRect(204, 93, W - 312, 1.5);
+  // 2B. Archival 4-Corner Song Micro-Registration Ticks (Matches .archival-corner-frame)
+  const tickInset = 76;
+  const tickLen = 22;
+  ctx.strokeStyle = isDark ? "rgba(142, 194, 184, 0.42)" : "rgba(58, 109, 102, 0.42)";
+  ctx.lineWidth = 1.6;
+  const corners: Array<[number, number, number, number]> = [
+    [tickInset, tickInset, 1, 1],
+    [W - tickInset, tickInset, -1, 1],
+    [tickInset, H - tickInset, 1, -1],
+    [W - tickInset, H - tickInset, -1, -1],
+  ];
+  for (const [cx, cy, dx, dy] of corners) {
+    ctx.beginPath();
+    ctx.moveTo(cx + dx * tickLen, cy);
+    ctx.lineTo(cx, cy);
+    ctx.lineTo(cx, cy + dy * tickLen);
+    ctx.stroke();
+  }
 
-  // 3. Top Header: GENSHU Enso-Taiji Seal + Bilingual Lockup
+  // 2C. Song Ru-Celadon to Tea-Gold Top Archival Glaze Hairline + Diamond Pivot
+  const topGlaze = ctx.createLinearGradient(108, 0, W - 108, 0);
+  topGlaze.addColorStop(0, isDark ? "#8ec2b8" : "#3a6d66");
+  topGlaze.addColorStop(0.36, pal.gold);
+  topGlaze.addColorStop(0.72, isDark ? "rgba(142, 194, 184, 0.28)" : "rgba(58, 109, 102, 0.24)");
+  topGlaze.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = topGlaze;
+  ctx.fillRect(108, 92, W - 216, 3);
+
+  // 3. Top Header: Authentic CIS v6.2 GENSHU Enso-Taiji Seal + Bilingual Lockup
   drawGenshuEmblem(
     ctx,
     108,
     126,
     72,
-    pal.primaryBg,
-    pal.primaryText,
-    pal.cinnabar,
-    pal.gold
+    isDark ? "#161817" : "#3a6d66",
+    isDark ? "#8ec2b8" : "#f8f5ee",
+    isDark ? "#dc6850" : "#dc6046",
+    isDark ? "rgba(215, 180, 114, 0.45)" : "rgba(58, 109, 102, 0.2)"
   );
 
   ctx.textAlign = "left";
@@ -187,13 +209,21 @@ export function renderDestinyShareCardDataUrl(
     236
   );
 
-  // Subtle horizontal rule
-  ctx.strokeStyle = pal.borderSubtle;
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(108, 260);
-  ctx.lineTo(W - 108, 260);
-  ctx.stroke();
+  // Song-Edition Architectural Divider (Celadon Lead + Rotated Tea-Gold Diamond + Trailing Rule)
+  ctx.fillStyle = isDark ? "#8ec2b8" : "#3a6d66";
+  ctx.fillRect(108, 259, 44, 2.5);
+  ctx.save();
+  ctx.translate(166, 260);
+  ctx.rotate(Math.PI / 4);
+  ctx.fillStyle = pal.gold;
+  ctx.fillRect(-4, -4, 8, 8);
+  ctx.restore();
+  const ruleGrad = ctx.createLinearGradient(182, 0, W - 108, 0);
+  ruleGrad.addColorStop(0, pal.gold);
+  ruleGrad.addColorStop(0.55, pal.borderSubtle);
+  ruleGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = ruleGrad;
+  ctx.fillRect(182, 259.5, W - 290, 1.5);
 
   // 4. Core Four-System Identity Book-Slips (with distinct mineral left spines)
   const sunSign = analysis.natalChart.sunSign || "—";

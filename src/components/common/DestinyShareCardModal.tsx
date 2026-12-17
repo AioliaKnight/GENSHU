@@ -127,7 +127,8 @@ export function DestinyShareCardModal({
           </button>
         </div>
 
-        <div className="rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-elevated)] flex items-center justify-center p-2">
+        <div className="relative antique-frame archival-corner-frame rounded-xl overflow-hidden flex items-center justify-center p-3">
+          <div className="song-hero-glaze" aria-hidden="true" />
           {previewUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
