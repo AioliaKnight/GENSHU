@@ -142,17 +142,20 @@ export function BrandPageClient() {
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <Link
               href="/"
-              className="inline-flex min-h-[36px] items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/80 transition-colors whitespace-nowrap"
+              className="hidden sm:inline-flex min-h-[36px] items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/80 transition-colors whitespace-nowrap"
             >
               <Layers className="w-3.5 h-3.5 tone-gold shrink-0" />
               <span>產品介紹</span>
             </Link>
             <Link
               href="/home"
+              aria-label="前往 APP 首頁"
+              title="前往 APP 首頁"
               className="inline-flex min-h-[36px] items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold btn-imperial whitespace-nowrap"
             >
               <Home className="w-3.5 h-3.5 shrink-0" />
-              <span>APP 首頁</span>
+              <span className="sm:hidden">APP</span>
+              <span className="hidden sm:inline">APP 首頁</span>
             </Link>
             <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
           </div>
@@ -164,7 +167,7 @@ export function BrandPageClient() {
         <section className="relative overflow-hidden border-b border-[var(--border-subtle)]/80 py-16 sm:py-24">
           <CelestialArchivalBackdrop motif="sumi" className="opacity-30" />
           <div className="relative max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-7">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full surface-card border border-[var(--border-subtle)] text-[11px] font-mono tracking-[0.18em] uppercase tone-gold font-bold">
+            <div className="inline-flex max-w-full items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full surface-card border border-[var(--border-subtle)] text-[10.5px] sm:text-[11px] font-mono tracking-[0.12em] sm:tracking-[0.18em] uppercase tone-gold font-bold">
               <BrandEmblem size={16} variant="seal" className="rounded" />
               <span>BRAND MANIFESTO · {BRAND_IDENTITY.fullName}</span>
             </div>
@@ -178,7 +181,7 @@ export function BrandPageClient() {
               </p>
             </div>
 
-            <blockquote className="inline-block reading-well rounded-xl px-6 py-3.5 border border-[var(--border-subtle)] text-sm sm:text-base font-serif-editorial tracking-[0.12em] text-[var(--text-main)]">
+            <blockquote className="inline-block max-w-full reading-well rounded-xl px-5 sm:px-6 py-3.5 border border-[var(--border-subtle)] text-sm sm:text-base font-serif-editorial tracking-[0.08em] sm:tracking-[0.12em] text-[var(--text-main)]">
               「{BRAND_IDENTITY.cisMotto}」
             </blockquote>
 

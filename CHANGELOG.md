@@ -2,6 +2,13 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v12.21] - 2026-12-17
+
+### Fixed — `/brand` Mobile (390px) Header Horizontal Overflow (`403px > 390px`)
+- **Responsive Header Compaction (`src/components/brand/BrandPageClient.tsx`)**:
+  - Hidden the redundant `產品介紹` header pill below `sm` (left `BrandLockup`, Hero CTA, and Footer already link to `/`) and shortened `APP 首頁` to `APP` below `sm` (matching `LandingPageClient.tsx`), reducing mobile header width from `403px` to `~296px` so Playwright Mobile·Yang (`390×844`) passes `71/71` with zero horizontal overflow.
+  - Added `max-w-full` and mobile-calibrated tracking to the Hero Manifesto eyebrow pill and motto blockquote.
+
 ## [v12.20] - 2026-12-17
 
 ### Fixed — Cross-Engine Hellenistic Profection Birthday-Cutoff Synchronization
