@@ -9,7 +9,7 @@
  */
 
 import type { NatalAspect, NatalPlanetPosition } from "@/lib/types";
-import type { PlanetDignityReport } from "@/lib/engines/astroDeepAnalysisEngine";
+export type AstroDignityStatusTag = "入廟" | "旺相" | "三分" | "遊走" | "落陷" | "失勢";
 
 export interface PlanetPlainVoice {
   /** Everyday-language role in 1 short sentence */
@@ -189,7 +189,7 @@ export const PLANET_PLAIN_VOICE: Record<string, PlanetPlainVoice> = {
       "剛開始踏入北交點領域時通常會有點笨拙或心虛，但只要願意跨出去，長期回報特別明顯。",
       "當你覺得舊習慣已經讓你原地打轉時，北交點就是提醒你升級人生劇本的指北針。",
       "每當某件事讓你既有點緊張又隱隱覺得「做了會很不一樣」，多半就踩在北交點的成長航道上。",
-      "回頭看人生幾次最大的蛻變，通常都不是待在最熟的領域，而是你鼓起勇氣嘗試北交點方向的時候。",
+      "回頭看人生幾次最大的蛻變，幾乎都發生在你暫時放下最熟的舊套路、鼓起勇氣嘗試北交點方向的時候。",
     ],
     growthTips: [
       "保留你原本就擅長的舊能力當後盾，但每次重要選擇刻意多往前跨一小步去試北交點的新方向。",
@@ -316,7 +316,7 @@ export const ASPECT_PLAIN_GUIDE: Record<NatalAspect["type"], { shortFeel: string
   },
 };
 
-const DIGNITY_PLAIN_BRIDGE: Record<PlanetDignityReport["statusTag"], string> = {
+const DIGNITY_PLAIN_BRIDGE: Record<AstroDignityStatusTag, string> = {
   入廟: "像回到自己最熟的主場，不太需要別人催就能發揮得很自然。",
   旺相: "像站上打光剛剛好的高台，這個特質特別容易被看見與放大。",
   三分: "像身處友善的盟友陣營，遇到關鍵時刻常能順勢借到助力。",
@@ -347,7 +347,7 @@ export interface DynamicPlanetPlainReading {
  */
 export function buildDynamicPlanetReading(
   planet: NatalPlanetPosition,
-  dignity?: PlanetDignityReport,
+  dignity?: { statusTag: AstroDignityStatusTag },
   isRetro = false
 ): DynamicPlanetPlainReading {
   const voice = PLANET_PLAIN_VOICE[planet.key] ?? PLANET_PLAIN_VOICE.Sun;
@@ -420,7 +420,7 @@ export const COMMENTARY_OPENERS = {
  * phrasing when multiple classical planets share the same dignity tier.
  */
 export const DIGNITY_COMMENT_VARIANTS: Record<
-  PlanetDignityReport["statusTag"],
+  AstroDignityStatusTag,
   readonly [string, string, string]
 > = {
   入廟: [
@@ -456,7 +456,7 @@ export const DIGNITY_COMMENT_VARIANTS: Record<
 };
 
 export function pickDignityComment(
-  statusTag: PlanetDignityReport["statusTag"],
+  statusTag: AstroDignityStatusTag,
   dispositorZh: string,
   seed: number,
   inJoy: boolean

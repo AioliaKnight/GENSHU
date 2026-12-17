@@ -2,6 +2,11 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v12.01] - 2026-12-17
+### Fixed
+- **Clean Architecture 層級解耦 (`src/lib/data/astroPlainReadingDB.ts`)**：移除資料層對引擎層 (`@/lib/engines/astroDeepAnalysisEngine`) 的型別匯入，改以本地結構型別 `AstroDignityStatusTag` 宣告，通過 Test #66 層級邊界守門檢查。
+- **反模板句型守門修正 (`src/lib/data/astroPlainReadingDB.ts`)**：改寫北交點日常場景中一處「不是……而是……」句型為自然白話敘事，全套 `npm run verify`（92/92 測試）通過。
+
 ## [v12.00] - 2026-12-17
 ### Added / Enhanced
 - **八字 × 紫微斗數不諱言直斷避雷資料庫 (`src/lib/data/baziZiweiDirectRiskDB.ts`)**：貫徹「不報喜不報憂」原則，針對八字（忌神五行、身強身弱極端失衡、地支刑沖破害、盲派穿絕、破格風險、流年沖剋）與紫微斗數（生年化忌、對宮沖忌、六煞星落宮、主星落陷、空宮借星波動、看似無煞之盲點）提供多樣化、白話且直指核心的「容易踩的坑」與「具體避雷法」敘事，依命盤結構確定性選句以減少重複感。
