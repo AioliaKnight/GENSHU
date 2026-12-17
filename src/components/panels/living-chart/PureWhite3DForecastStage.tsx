@@ -15,38 +15,118 @@ import {
 } from "@/lib/engines/living-chart/predictiveForecastEngine";
 
 const VERIFICATION_STORAGE_KEY = "genshu_forecast_verifications_v1";
+const QUICK_QA_STORAGE_KEY = "genshu_forecast_quick_qa_v1";
+
+interface QuickForecastQaState {
+  energy?: "high" | "steady" | "tense" | "low";
+  focus?: "career" | "relation" | "wealth" | "inner";
+  stance?: "push" | "observe" | "guard";
+}
+
+const QUICK_QA_ITEMS: Array<{
+  key: keyof QuickForecastQaState;
+  label: string;
+  options: Array<{ id: string; text: string; targetCat?: ForecastCategoryId }>;
+}> = [
+  {
+    key: "energy",
+    label: "此刻狀態",
+    options: [
+      { id: "high", text: "精力充沛", targetCat: "breakthrough" },
+      { id: "steady", text: "平穩專注", targetCat: "breakthrough" },
+      { id: "tense", text: "略感緊繃", targetCat: "friction" },
+      { id: "low", text: "需要充電", targetCat: "recharge" },
+    ],
+  },
+  {
+    key: "focus",
+    label: "近期焦點",
+    options: [
+      { id: "career", text: "事業推進" },
+      { id: "relation", text: "人際情感" },
+      { id: "wealth", text: "財務決策" },
+      { id: "inner", text: "內在安定" },
+    ],
+  },
+  {
+    key: "stance",
+    label: "面對變化",
+    options: [
+      { id: "push", text: "主動出擊" },
+      { id: "observe", text: "觀察後動" },
+      { id: "guard", text: "守穩底線" },
+    ],
+  },
+];
 
 const CATEGORY_TABS: Array<{
   id: ForecastCategoryId;
   label: string;
-  accent: string;
 }> = [
-  { id: "breakthrough", label: "順風突破", accent: "#2c6b63" },
-  { id: "friction", label: "人際摩擦", accent: "#9a7432" },
-  { id: "recharge", label: "能量低谷", accent: "#111111" },
+  { id: "breakthrough", label: "順風突破" },
+  { id: "friction", label: "人際摩擦" },
+  { id: "recharge", label: "能量低谷" },
 ];
 
-function getDayValue(day: ForecastDayPoint, cat: ForecastCategoryId): number {
-  if (cat === "breakthrough") return day.breakthroughPct;
-  if (cat === "friction") return day.frictionPct;
-  return day.rechargePct;
+function getDayValue(day: ForecastDayPoint, cat: ForecastCategoryId, qa: QuickForecastQaState): number {
+  let base =
+    cat === "breakthrough"
+      ? day.breakthroughPct
+      : cat === "friction"
+        ? day.frictionPct
+        : day.rechargePct;
+
+  // Modulate forecast intensity gently from live 3-second Q&A state
+  if (cat === "breakthrough") {
+    if (qa.energy === "high") base += 5;
+    if (qa.energy === "low") base -= 6;
+    if (qa.stance === "push") base += 3;
+  } else if (cat === "friction") {
+    if (qa.energy === "tense") base += 7;
+    if (qa.stance === "guard") base -= 4;
+  } else if (cat === "recharge") {
+    if (qa.energy === "low") base += 8;
+    if (qa.energy === "high") base -= 6;
+  }
+  return Math.max(8, Math.min(96, Math.round(base)));
+}
+
+function getQaFocusSuffix(qa: QuickForecastQaState, cat: ForecastCategoryId): string {
+  if (!qa.focus && !qa.stance) return "";
+  const focusMap: Record<NonNullable<QuickForecastQaState["focus"]>, string> = {
+    career: "事業與提案",
+    relation: "重要關係與溝通",
+    wealth: "財務與資源配置",
+    inner: "身心節奏與專注力",
+  };
+  const stanceMap: Record<NonNullable<QuickForecastQaState["stance"]>, string> = {
+    push: "適合趁順風主動敲定",
+    observe: "先觀察半步再出手更穩",
+    guard: "守住核心底線不急於加碼",
+  };
+  const parts: string[] = [];
+  if (qa.focus) parts.push(`聚焦「${focusMap[qa.focus]}」`);
+  if (qa.stance) parts.push(stanceMap[qa.stance]);
+  if (cat === "recharge" && qa.energy === "low") parts.push("優先安排減量與深層休養");
+  return parts.length > 0 ? `（${parts.join("・")}）` : "";
 }
 
 /**
- * Pure White Architectural 3D 30-Day Forecast Ribbon Canvas.
- * - Ultra-clean pure white sculptural 3D landscape of the next 30 days.
- * - Click or hover any day to inspect its exact forecast & cue; drag subtly to tilt perspective.
- * - Zero exterior box-shadow; reduced-motion compliant.
+ * GENSHU Brand Dual-Theme 3D 30-Day Forecast Ribbon Canvas.
+ * Dynamically adapts to Yang (Song Ru-Ware Celadon & Xuan Paper) and Yin (Pine-Soot Inkstone).
+ * Zero exterior box-shadow; reduced-motion compliant.
  */
 function Forecast30DayRibbon3DCanvas({
   timeline,
   category,
+  qa,
   selectedIdx,
   onSelectIdx,
   pulseKey,
 }: {
   timeline: ForecastDayPoint[];
   category: ForecastCategoryId;
+  qa: QuickForecastQaState;
   selectedIdx: number;
   onSelectIdx: (idx: number) => void;
   pulseKey: number;
@@ -74,13 +154,6 @@ function Forecast30DayRibbon3DCanvas({
     let rafId = 0;
     let phase = 0;
 
-    const accentColor =
-      category === "breakthrough"
-        ? "#2c6b63"
-        : category === "friction"
-          ? "#9a7432"
-          : "#111111";
-
     const render = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
@@ -92,6 +165,31 @@ function Forecast30DayRibbon3DCanvas({
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
+
+      const isYin =
+        typeof document !== "undefined" &&
+        document.documentElement.classList.contains("theme-ink");
+
+      const celadon = isYin ? "#87bcb2" : "#3c6e67";
+      const gold = isYin ? "#d1b582" : "#82602d";
+      const cinnabar = isYin ? "#e8847a" : "#b04038";
+      const inkRgb = isYin ? "240, 235, 226" : "33, 30, 27";
+      const celadonRgb = isYin ? "135, 188, 178" : "60, 110, 103";
+      const goldRgb = isYin ? "209, 181, 130" : "130, 96, 45";
+      const cinnabarRgb = isYin ? "232, 132, 122" : "176, 64, 56";
+
+      const accentColor =
+        category === "breakthrough"
+          ? celadon
+          : category === "friction"
+            ? cinnabar
+            : gold;
+      const accentRgb =
+        category === "breakthrough"
+          ? celadonRgb
+          : category === "friction"
+            ? cinnabarRgb
+            : goldRgb;
 
       if (!prefersReduced) {
         phase += 0.014;
@@ -110,28 +208,28 @@ function Forecast30DayRibbon3DCanvas({
       const depthShiftX = Math.sin(tiltRef.current.yaw) * 26;
       const depthShiftY = -Math.sin(tiltRef.current.pitch) * 24;
 
-      // Subtle architectural floor horizon planes
+      // Subtle architectural horizon lines
       for (const ratio of [0, 0.5, 1]) {
         const y = baseY - maxH * ratio;
         ctx.beginPath();
         ctx.moveTo(padL, y);
         ctx.lineTo(w - padR, y);
-        ctx.strokeStyle = ratio === 0 ? "rgba(17, 17, 17, 0.20)" : "rgba(17, 17, 17, 0.07)";
+        ctx.strokeStyle =
+          ratio === 0 ? `rgba(${inkRgb}, 0.20)` : `rgba(${inkRgb}, 0.08)`;
         ctx.setLineDash(ratio === 0.5 ? [3, 4] : []);
         ctx.lineWidth = 1;
         ctx.stroke();
       }
       ctx.setLineDash([]);
 
-      // Compute front & back 3D extruded ribbon vertices for all 30 days
       const frontPts: Array<{ x: number; y: number; val: number; idx: number }> = [];
       const backPts: Array<{ x: number; y: number }> = [];
       const hits: Array<{ idx: number; x: number }> = [];
 
       for (let i = 0; i < timeline.length; i++) {
         const t = i / Math.max(1, timeline.length - 1);
-        const val = getDayValue(timeline[i], category);
-        const waveMicro = prefersReduced ? 0 : Math.sin(phase + i * 0.35) * 2.2;
+        const val = getDayValue(timeline[i], category, qa);
+        const waveMicro = prefersReduced ? 0 : Math.sin(phase + i * 0.35) * 2.1;
         const pulseLift = pulseRef.current * 8;
         const x = padL + t * spanW;
         const y = baseY - ((val / 100) * maxH + waveMicro + pulseLift);
@@ -141,40 +239,32 @@ function Forecast30DayRibbon3DCanvas({
       }
       hitColsRef.current = hits;
 
-      // Back translucent porcelain depth ribbon
+      // Back translucent depth ribbon
       ctx.beginPath();
       backPts.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
       ctx.lineTo(backPts[backPts.length - 1].x, baseY + depthShiftY);
       ctx.lineTo(backPts[0].x, baseY + depthShiftY);
       ctx.closePath();
-      ctx.fillStyle = "rgba(17, 17, 17, 0.035)";
+      ctx.fillStyle = `rgba(${inkRgb}, ${isYin ? "0.05" : "0.04"})`;
       ctx.fill();
-      ctx.strokeStyle = "rgba(17, 17, 17, 0.14)";
+      ctx.strokeStyle = `rgba(${inkRgb}, 0.16)`;
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      // 3D extruded top roof plane (frosted pure white alabaster connecting front & back curves)
+      // 3D extruded top glaze plane
       ctx.beginPath();
       frontPts.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
       for (let i = backPts.length - 1; i >= 0; i--) {
         ctx.lineTo(backPts[i].x, backPts[i].y);
       }
       ctx.closePath();
-      ctx.fillStyle = "rgba(255, 255, 255, 0.82)";
+      ctx.fillStyle = isYin ? "rgba(37, 34, 29, 0.72)" : "rgba(247, 242, 232, 0.80)";
       ctx.fill();
 
-      // Front curtain fill (delicate celadon/gold architectural gradient)
+      // Front curtain fill in brand mineral glaze
       const grad = ctx.createLinearGradient(0, baseY - maxH, 0, baseY);
-      if (category === "breakthrough") {
-        grad.addColorStop(0, "rgba(44, 107, 99, 0.16)");
-        grad.addColorStop(1, "rgba(44, 107, 99, 0.01)");
-      } else if (category === "friction") {
-        grad.addColorStop(0, "rgba(154, 116, 50, 0.16)");
-        grad.addColorStop(1, "rgba(154, 116, 50, 0.01)");
-      } else {
-        grad.addColorStop(0, "rgba(17, 17, 17, 0.12)");
-        grad.addColorStop(1, "rgba(17, 17, 17, 0.01)");
-      }
+      grad.addColorStop(0, `rgba(${accentRgb}, ${isYin ? "0.26" : "0.18"})`);
+      grad.addColorStop(1, `rgba(${accentRgb}, 0.01)`);
       ctx.beginPath();
       frontPts.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
       ctx.lineTo(frontPts[frontPts.length - 1].x, baseY);
@@ -183,14 +273,13 @@ function Forecast30DayRibbon3DCanvas({
       ctx.fillStyle = grad;
       ctx.fill();
 
-      // Crisp front crest spline
+      // Crisp crest spline
       ctx.beginPath();
       frontPts.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
       ctx.strokeStyle = accentColor;
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.1;
       ctx.stroke();
 
-      // Fine vertical architectural ribs every 5 days + active selected day beacon
       ctx.font = "500 10px ui-monospace, SFMono-Regular, monospace";
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
@@ -202,29 +291,25 @@ function Forecast30DayRibbon3DCanvas({
           ctx.beginPath();
           ctx.moveTo(pt.x, baseY);
           ctx.lineTo(pt.x, pt.y);
-          ctx.strokeStyle = isSel ? accentColor : "rgba(17, 17, 17, 0.12)";
+          ctx.strokeStyle = isSel ? accentColor : `rgba(${inkRgb}, 0.14)`;
           ctx.lineWidth = isSel ? 1.8 : 0.85;
           ctx.stroke();
 
           if (i % 5 === 0) {
-            ctx.fillStyle = isSel ? "#111111" : "rgba(17, 17, 17, 0.45)";
+            ctx.fillStyle = isSel ? accentColor : `rgba(${inkRgb}, 0.55)`;
             ctx.fillText(timeline[i].dateLabel, pt.x, baseY + 8);
           }
         }
 
         if (isSel) {
-          // Expanding ring on selected day
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, 8 + pulseRef.current * 10, 0, Math.PI * 2);
-          ctx.strokeStyle =
-            category === "friction"
-              ? "rgba(154, 116, 50, 0.45)"
-              : "rgba(44, 107, 99, 0.42)";
-          ctx.lineWidth = 1.2;
+          ctx.strokeStyle = `rgba(${accentRgb}, 0.45)`;
+          ctx.lineWidth = 1.25;
           ctx.stroke();
 
           ctx.beginPath();
-          ctx.arc(pt.x, pt.y, 4.5, 0, Math.PI * 2);
+          ctx.arc(pt.x, pt.y, 4.6, 0, Math.PI * 2);
           ctx.fillStyle = accentColor;
           ctx.fill();
         }
@@ -237,7 +322,7 @@ function Forecast30DayRibbon3DCanvas({
 
     render();
     return () => window.cancelAnimationFrame(rafId);
-  }, [timeline, category, selectedIdx]);
+  }, [timeline, category, qa, selectedIdx]);
 
   const pickIndexFromClientX = (clientX: number, rect: DOMRect) => {
     const mx = clientX - rect.left;
@@ -254,11 +339,11 @@ function Forecast30DayRibbon3DCanvas({
   };
 
   return (
-    <div className="relative w-full h-[220px] sm:h-[245px] rounded-2xl border border-black/10 bg-[#fbfbfa] overflow-hidden select-none">
+    <div className="relative w-full h-[225px] sm:h-[250px] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] overflow-hidden select-none">
       <canvas
         ref={canvasRef}
         className="w-full h-full cursor-pointer touch-none"
-        aria-label="純白 3D 未來 30 天事件風險與順風趨勢波浪圖（點擊任一天檢視預測）"
+        aria-label="互動 3D 未來 30 天趨勢預測波浪圖（點擊或拖曳任一天檢視預測）"
         onPointerDown={(e) => {
           tiltRef.current.dragging = true;
           tiltRef.current.lastX = e.clientX;
@@ -278,7 +363,7 @@ function Forecast30DayRibbon3DCanvas({
           tiltRef.current.dragging = false;
         }}
       />
-      <div className="pointer-events-none absolute top-2.5 right-3 text-[10px] font-mono text-neutral-400">
+      <div className="pointer-events-none absolute top-2.5 right-3 text-[10px] font-mono text-[var(--text-muted)]">
         點擊或拖曳日期檢視 30 天預測
       </div>
     </div>
@@ -286,8 +371,8 @@ function Forecast30DayRibbon3DCanvas({
 }
 
 /**
- * Ultra-Simple Pure White 3D Forecast Console
- * Integrates: 30-Day 3D Ribbon + 3 One-Tap Verification Cards + Live System Weight Bars.
+ * GENSHU Brand-Unified Next-Gen 3D Forecast Console
+ * Combines: 3-Second Interactive Q&A + 30-Day 3D Ribbon + 3 One-Tap Verification Cards + Live System Weights.
  */
 export function PureWhite3DForecastStage({
   analysis,
@@ -301,6 +386,7 @@ export function PureWhite3DForecastStage({
   const [category, setCategory] = useState<ForecastCategoryId>("breakthrough");
   const [selectedIdx, setSelectedIdx] = useState<number>(3);
   const [verifications, setVerifications] = useState<StoredVerificationMap>({});
+  const [qa, setQa] = useState<QuickForecastQaState>({});
   const [pulseKey, setPulseKey] = useState(0);
 
   useEffect(() => {
@@ -308,9 +394,12 @@ export function PureWhite3DForecastStage({
       const raw = window.localStorage.getItem(VERIFICATION_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as StoredVerificationMap;
-        if (parsed && typeof parsed === "object") {
-          setVerifications(parsed);
-        }
+        if (parsed && typeof parsed === "object") setVerifications(parsed);
+      }
+      const rawQa = window.localStorage.getItem(QUICK_QA_STORAGE_KEY);
+      if (rawQa) {
+        const parsedQa = JSON.parse(rawQa) as QuickForecastQaState;
+        if (parsedQa && typeof parsedQa === "object") setQa(parsedQa);
       }
     } catch {
       // ignore storage errors
@@ -328,11 +417,29 @@ export function PureWhite3DForecastStage({
     [analysis, living, cosinor, verifications]
   );
 
-  // When switching category, jump smoothly to that category's peak day
   const handleSwitchCategory = (nextCat: ForecastCategoryId) => {
     setCategory(nextCat);
     setSelectedIdx(bundle.peaks[nextCat].dayOffset);
     setPulseKey((k) => k + 1);
+  };
+
+  const handleSelectQa = (
+    key: keyof QuickForecastQaState,
+    val: string,
+    targetCat?: ForecastCategoryId
+  ) => {
+    const next: QuickForecastQaState = { ...qa, [key]: val };
+    setQa(next);
+    setPulseKey((k) => k + 1);
+    if (targetCat) {
+      setCategory(targetCat);
+      setSelectedIdx(bundle.peaks[targetCat].dayOffset);
+    }
+    try {
+      window.localStorage.setItem(QUICK_QA_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore storage errors
+    }
   };
 
   const handleRecordOutcome = (
@@ -358,23 +465,22 @@ export function PureWhite3DForecastStage({
   };
 
   const activeDay = bundle.timeline[selectedIdx] ?? bundle.timeline[0];
-  const activeScore = getDayValue(activeDay, category);
+  const activeScore = getDayValue(activeDay, category, qa);
   const activeCategoryLabel =
     CATEGORY_TABS.find((c) => c.id === category)?.label ?? "順風突破";
+  const qaSuffix = getQaFocusSuffix(qa, category);
 
   return (
     <section
-      aria-label="未來 30 天純白 3D 預測主舞台"
-      className="rounded-3xl border border-black/12 bg-white p-4 sm:p-6 space-y-5"
+      aria-label="未來 30 天互動 3D 預測引擎"
+      className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-4 sm:p-6 space-y-5"
     >
-      {/* Minimal Header: Title + 3 Category Pills + Live Best System */}
+      {/* Header + 3 Forecast Mode Pills */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#9a7432] font-semibold">
-            30-DAY LIVE FORECAST · 未來趨勢預覽
-          </div>
-          <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[#111111] mt-0.5">
-            未來 30 天關鍵窗口
+          <div className="costar-kicker">30-DAY FORECAST ENGINE · 未來趨勢預測</div>
+          <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)] mt-0.5">
+            未來 30 天關鍵窗口與即時校準
           </h2>
         </div>
 
@@ -388,8 +494,8 @@ export function PureWhite3DForecastStage({
                 onClick={() => handleSwitchCategory(tab.id)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
                   active
-                    ? "border-[#111111] bg-[#111111] text-white"
-                    : "border-black/12 bg-[#f7f7f5] text-[#111111] hover:border-black/35"
+                    ? "btn-imperial border-transparent"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
                 }`}
               >
                 {tab.label}
@@ -399,38 +505,73 @@ export function PureWhite3DForecastStage({
         </div>
       </div>
 
-      {/* Pure White 3D 30-Day Ribbon Canvas */}
+      {/* 3-Second Inline Calibration Q&A — every tap immediately pulses & refines the 3D forecast */}
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3 sm:p-3.5 grid grid-cols-1 md:grid-cols-3 gap-3">
+        {QUICK_QA_ITEMS.map((item) => (
+          <div key={item.key} className="space-y-1.5">
+            <div className="text-[11px] font-semibold text-[var(--text-muted)]">
+              {item.label}
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {item.options.map((opt) => {
+                const selected = qa[item.key] === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => handleSelectQa(item.key, opt.id, opt.targetCat)}
+                    className={`rounded-lg px-2.5 py-1 text-[11px] font-medium border transition-colors cursor-pointer ${
+                      selected
+                        ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-[var(--btn-primary-text)] font-semibold"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--accent-brand)]/60 hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    {opt.text}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Brand-Unified Interactive 3D 30-Day Ribbon Canvas */}
       <Forecast30DayRibbon3DCanvas
         timeline={bundle.timeline}
         category={category}
+        qa={qa}
         selectedIdx={selectedIdx}
         onSelectIdx={setSelectedIdx}
         pulseKey={pulseKey}
       />
 
-      {/* Single Crisp Floating Day Insight Strip */}
+      {/* Crisp Single-Line Personalized Day Forecast Cue */}
       <div className="costar-quote-bar rounded-r-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div className="space-y-0.5">
-          <div className="text-[11px] font-mono text-neutral-500">
+          <div className="text-[11px] font-mono text-[var(--text-muted)]">
             {activeDay.dateLabel}（{activeDay.weekdayLabel}）· {activeCategoryLabel}強度{" "}
-            <strong className="text-[#111111]">{activeScore}%</strong>
+            <strong className="text-[var(--text-main)]">{activeScore}%</strong>
           </div>
-          <p className="font-serif-editorial text-sm font-bold text-[#111111]">
+          <p className="font-serif-editorial text-sm font-bold text-[var(--text-main)] leading-relaxed">
             {activeDay.cues[category]}
+            {qaSuffix && (
+              <span className="font-normal text-xs text-[var(--text-secondary)] ml-1">
+                {qaSuffix}
+              </span>
+            )}
           </p>
         </div>
-        <span className="shrink-0 font-mono text-[11px] text-[#2c6b63] font-semibold">
+        <span className="shrink-0 font-mono text-[11px] text-[var(--accent-brand)] font-semibold">
           多維同步 {activeDay.resonanceIndex}%
         </span>
       </div>
 
-      {/* Clean 2-Column Interactive Strip: 3 One-Tap Predictions + Live Self-Learning Weights */}
+      {/* Streamlined 2-Column Strip: 3 One-Tap Predictions + Live Self-Learning Weights */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1">
-        {/* Left: 3 Falsifiable Predictions with 1-Tap Verification */}
         <div className="lg:col-span-8 space-y-2.5">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-[#111111]">本月 3 條可驗證預測</span>
-            <span className="font-mono text-[11px] text-neutral-500">
+            <span className="font-semibold text-[var(--text-main)]">本月 3 條可驗證預測</span>
+            <span className="font-mono text-[11px] text-[var(--text-muted)]">
               點選實測結果，模型即時變準
             </span>
           </div>
@@ -444,21 +585,27 @@ export function PureWhite3DForecastStage({
                     setCategory(fc.category);
                     setSelectedIdx(fc.dayOffset);
                   }}
-                  className="rounded-2xl border border-black/10 bg-[#fafaf8] hover:border-black/25 p-3.5 flex flex-col justify-between gap-3 transition-colors cursor-pointer"
+                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)]/60 p-3.5 flex flex-col justify-between gap-3 transition-colors cursor-pointer"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-[10.5px] font-mono">
-                      <span className="text-[#2c6b63] font-semibold">{fc.categoryLabel}</span>
-                      <span className="text-[#111111] font-bold">{fc.probabilityPct}%</span>
+                      <span className="text-[var(--accent-brand)] font-semibold">
+                        {fc.categoryLabel}
+                      </span>
+                      <span className="text-[var(--text-main)] font-bold">
+                        {fc.probabilityPct}%
+                      </span>
                     </div>
-                    <div className="text-[11px] font-mono text-neutral-500">{fc.dateLabel}</div>
-                    <p className="text-xs text-[#111111] leading-relaxed font-medium">
+                    <div className="text-[11px] font-mono text-[var(--text-muted)]">
+                      {fc.dateLabel}
+                    </div>
+                    <p className="text-xs text-[var(--text-main)] leading-relaxed font-medium">
                       {fc.statement}
                     </p>
                   </div>
 
                   <div
-                    className="grid grid-cols-3 gap-1 pt-2 border-t border-black/8"
+                    className="grid grid-cols-3 gap-1 pt-2 border-t border-[var(--border-subtle)]"
                     onClick={(e) => e.stopPropagation()}
                   >
                     {(
@@ -476,8 +623,8 @@ export function PureWhite3DForecastStage({
                           onClick={() => handleRecordOutcome(fc.id, btn.id, fc.trackProbs)}
                           className={`rounded-lg py-1 text-[11px] font-semibold border transition-colors cursor-pointer ${
                             active
-                              ? "border-[#111111] bg-[#111111] text-white"
-                              : "border-black/10 bg-white text-neutral-600 hover:border-black/35 hover:text-[#111111]"
+                              ? "btn-imperial border-transparent"
+                              : "border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--accent-brand)] hover:text-[var(--text-main)]"
                           }`}
                         >
                           {btn.label}
@@ -491,18 +638,18 @@ export function PureWhite3DForecastStage({
           </div>
         </div>
 
-        {/* Right: Minimal Live Self-Learning Track Weights */}
-        <div className="lg:col-span-4 rounded-2xl border border-black/10 bg-[#fafaf8] p-4 flex flex-col justify-between gap-3">
+        {/* Minimal Self-Learning Weights */}
+        <div className="lg:col-span-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-neutral-500">
+              <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-[var(--text-muted)]">
                 SELF-LEARNING WEIGHTS
               </div>
-              <div className="text-sm font-serif-editorial font-bold text-[#111111]">
+              <div className="text-sm font-serif-editorial font-bold text-[var(--text-main)]">
                 目前最準：{bundle.hedge.bestTrack.label}
               </div>
             </div>
-            <span className="font-mono text-xs font-bold text-[#2c6b63]">
+            <span className="font-mono text-xs font-bold text-[var(--accent-brand)]">
               準度 {bundle.hedge.overallAccuracyPct}%
             </span>
           </div>
@@ -511,18 +658,20 @@ export function PureWhite3DForecastStage({
             {bundle.hedge.tracks.map((tr) => (
               <div key={tr.id} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-[#111111]">{tr.label}</span>
-                  <span className="font-mono text-[11px] text-neutral-600">
-                    權重 <strong className="text-[#111111]">{tr.weightPct}%</strong>
+                  <span className="font-medium text-[var(--text-main)]">{tr.label}</span>
+                  <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                    權重 <strong className="text-[var(--text-main)]">{tr.weightPct}%</strong>
                   </span>
                 </div>
-                <div className="h-1.5 w-full rounded-full bg-black/8 overflow-hidden">
+                <div className="h-1.5 w-full rounded-full bg-[var(--border-subtle)] overflow-hidden">
                   <div
                     className="h-full rounded-full transition-all duration-300"
                     style={{
                       width: `${tr.weightPct}%`,
                       backgroundColor:
-                        tr.id === bundle.hedge.bestTrack.id ? "#2c6b63" : "#111111",
+                        tr.id === bundle.hedge.bestTrack.id
+                          ? "var(--accent-brand)"
+                          : "var(--accent-gold)",
                     }}
                   />
                 </div>
@@ -530,10 +679,10 @@ export function PureWhite3DForecastStage({
             ))}
           </div>
 
-          <div className="text-[11px] text-neutral-500 pt-1 border-t border-black/8">
+          <div className="text-[11px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]">
             {bundle.hedge.verifiedCount > 0
-              ? `已根據你驗證的 ${bundle.hedge.verifiedCount} 筆實測自動調整權重。`
-              : "尚未驗證；點擊左側「準 / 偏 / 無」即可開始個人化學習。"}
+              ? `已依你驗證的 ${bundle.hedge.verifiedCount} 筆實測自動調整權重。`
+              : "點選左側「準 / 偏 / 無」即可開始個人化學習。"}
           </div>
         </div>
       </div>

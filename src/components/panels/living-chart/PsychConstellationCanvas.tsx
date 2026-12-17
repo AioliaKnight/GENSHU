@@ -150,7 +150,7 @@ export function PsychConstellationCanvas({
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
-        ctx.strokeStyle = "rgba(17, 17, 17, 0.26)";
+        ctx.strokeStyle = typeof document !== "undefined" && document.documentElement.classList.contains("theme-ink") ? "rgba(135, 188, 178, 0.34)" : "rgba(60, 110, 103, 0.28)";
         ctx.lineWidth = 0.95;
         ctx.stroke();
 
@@ -165,7 +165,7 @@ export function PsychConstellationCanvas({
       // Core focal point
       ctx.beginPath();
       ctx.arc(cx, cy, 3.2 + pulseRef.current * 2.4, 0, Math.PI * 2);
-      ctx.fillStyle = "#111111";
+      ctx.fillStyle = typeof document !== "undefined" && document.documentElement.classList.contains("theme-ink") ? "#87bcb2" : "#3c6e67";
       ctx.fill();
 
       projected.sort((a, b) => a.z - b.z);
@@ -196,7 +196,8 @@ export function PsychConstellationCanvas({
         ctx.fillStyle = fill;
         ctx.fill();
 
-        ctx.fillStyle = isSel ? "#9a7432" : `rgba(17, 17, 17, ${(alpha * 0.9).toFixed(2)})`;
+        const isYinMode = typeof document !== "undefined" && document.documentElement.classList.contains("theme-ink");
+        ctx.fillStyle = isSel ? (isYinMode ? "#d1b582" : "#82602d") : isYinMode ? `rgba(240, 235, 226, ${(alpha * 0.92).toFixed(2)})` : `rgba(33, 30, 27, ${(alpha * 0.9).toFixed(2)})`;
         ctx.fillText(`${pt.node.code} ${Math.round(pt.node.score)}`, pt.x, pt.y - dotR - 9);
         nextHits.push({ id: pt.node.id, x: pt.x, y: pt.y });
       }
@@ -212,20 +213,20 @@ export function PsychConstellationCanvas({
   }, [nodes, activeNode?.id]);
 
   return (
-    <div className="relative rounded-2xl border border-black/12 bg-[#fbfbfa] overflow-hidden select-none">
-      <div className="flex items-center justify-between gap-2 px-4 pt-3 pb-2 border-b border-black/10 bg-white">
+    <div className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] overflow-hidden select-none">
+      <div className="flex items-center justify-between gap-2 px-4 pt-3 pb-2 border-b border-[var(--border-subtle)] bg-[var(--bg-card)]">
         <div className="min-w-0">
-          <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#2c6b63] font-semibold">
+          <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[var(--accent-brand)] font-semibold">
             3D FORECAST CALIBRATION ORB · 拖曳旋轉星球
           </div>
-          <div className="font-serif-editorial text-sm font-bold text-[#111111] truncate mt-0.5">
+          <div className="font-serif-editorial text-sm font-bold text-[var(--text-main)] truncate mt-0.5">
             {headline}
           </div>
         </div>
         {activeNode && (
           <div className="shrink-0 text-right">
-            <div className="text-[10px] font-mono text-[#9a7432] font-semibold">{activeNode.label}</div>
-            <div className="text-sm font-mono font-bold text-[#111111]">
+            <div className="text-[10px] font-mono text-[var(--accent-gold)] font-semibold">{activeNode.label}</div>
+            <div className="text-sm font-mono font-bold text-[var(--text-main)]">
               {Math.round(activeNode.score)}
             </div>
           </div>
@@ -281,7 +282,7 @@ export function PsychConstellationCanvas({
         />
       </div>
 
-      <div className="px-4 py-2.5 border-t border-black/10 bg-white text-[11px] text-neutral-600 leading-relaxed">
+      <div className="px-4 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-card)] text-[11px] text-[var(--text-secondary)] leading-relaxed">
         {subline}
       </div>
     </div>

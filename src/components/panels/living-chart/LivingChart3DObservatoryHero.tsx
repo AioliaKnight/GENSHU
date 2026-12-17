@@ -39,11 +39,11 @@ function rotate3D(p: Vec3, rx: number, ry: number): Vec3 {
 }
 
 /**
- * Pure White Architectural 3D Porcelain Astrolabe & Future Forecast Polyhedron.
- * Crisp graphite hairlines, alabaster faceted sculpture, celadon/gold forecast peaks.
+ * GENSHU Brand Dual-Theme 3D Astrolabe & Future Forecast Crystal.
+ * Automatically renders in Song Ru-Ware Celadon & Xuan Paper (Yang) or Pine-Soot Inkstone (Yin).
  * Zero exterior box-shadow; 60fps Canvas 3D projection.
  */
-function PureWhiteForecastAstrolabe3D({
+function BrandForecastAstrolabe3D({
   priorVector,
   posteriorVector,
   pulseTick,
@@ -95,8 +95,8 @@ function PureWhiteForecastAstrolabe3D({
       [1, 2], [2, 3], [3, 4], [4, 1],
     ];
 
-    const nodes = Array.from({ length: 36 }, (_, i) => {
-      const phi = Math.acos(1 - (2 * (i + 0.5)) / 36);
+    const nodes = Array.from({ length: 34 }, (_, i) => {
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / 34);
       const theta = Math.PI * (1 + Math.sqrt(5)) * i;
       const r = 1.24 + (i % 4) * 0.14;
       return {
@@ -120,10 +120,19 @@ function PureWhiteForecastAstrolabe3D({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
+      const isYin =
+        typeof document !== "undefined" &&
+        document.documentElement.classList.contains("theme-ink");
+
+      const celadon = isYin ? "#87bcb2" : "#3c6e67";
+      const celadonRgb = isYin ? "135, 188, 178" : "60, 110, 103";
+      const goldRgb = isYin ? "209, 181, 130" : "130, 96, 45";
+      const inkRgb = isYin ? "240, 235, 226" : "33, 30, 27";
+
       if (!prefersReduced) {
         time += 0.007;
         if (!dragRef.current.active) {
-          dragRef.current.rotY += 0.004;
+          dragRef.current.rotY += 0.0042;
         }
       }
       if (pulseRef.current > 0.01) {
@@ -148,15 +157,14 @@ function PureWhiteForecastAstrolabe3D({
         };
       };
 
-      // Soft porcelain alabaster studio lighting halo
+      // Soft Song-Celadon radial halo
       const halo = ctx.createRadialGradient(cx, cy, 6, cx, cy, scale * 1.65);
-      halo.addColorStop(0, `rgba(44, 107, 99, ${(0.08 + pulseRef.current * 0.08).toFixed(3)})`);
-      halo.addColorStop(0.55, "rgba(17, 17, 17, 0.025)");
-      halo.addColorStop(1, "rgba(255, 255, 255, 0)");
+      halo.addColorStop(0, `rgba(${celadonRgb}, ${(isYin ? 0.16 : 0.11) + pulseRef.current * 0.1})`);
+      halo.addColorStop(0.55, `rgba(${goldRgb}, 0.04)`);
+      halo.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = halo;
       ctx.fillRect(0, 0, w, h);
 
-      // 3 Architectural White-Porcelain Orbital Rings
       const drawRing = (radius: number, tiltX: number, tiltZ: number, color: string, spin: number, dashed = false) => {
         ctx.beginPath();
         ctx.setLineDash(dashed ? [3, 5] : []);
@@ -179,21 +187,19 @@ function PureWhiteForecastAstrolabe3D({
         ctx.setLineDash([]);
       };
 
-      drawRing(1.34, 1.15, 0.25, "rgba(154, 116, 50, 0.38)", time * 0.4, false);
-      drawRing(1.16, 0.52, -0.78, "rgba(17, 17, 17, 0.24)", -time * 0.6, false);
-      drawRing(1.48, 1.48, 0.92, "rgba(44, 107, 99, 0.28)", time * 0.22, true);
+      drawRing(1.34, 1.15, 0.25, `rgba(${goldRgb}, 0.45)`, time * 0.4, false);
+      drawRing(1.16, 0.52, -0.78, `rgba(${inkRgb}, 0.24)`, -time * 0.6, false);
+      drawRing(1.48, 1.48, 0.92, `rgba(${celadonRgb}, 0.38)`, time * 0.22, true);
 
-      // Floating architectural micro-dots
       for (const s of nodes) {
         const sp = project(rotate3D(s, time * 0.1, -time * 0.15));
-        const alpha = Math.max(0.12, Math.min(0.45, (sp.depth - 0.55) * 0.8));
+        const alpha = Math.max(0.14, Math.min(0.52, (sp.depth - 0.55) * 0.9));
         ctx.beginPath();
         ctx.arc(sp.x, sp.y, s.size * sp.depth, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(17, 17, 17, ${alpha.toFixed(2)})`;
+        ctx.fillStyle = `rgba(${inkRgb}, ${alpha.toFixed(2)})`;
         ctx.fill();
       }
 
-      // Baseline (Champagne Gold Dashed) vs. Future Forecast Crystal (Porcelain White & Celadon)
       const priorPts = BEHAVIOR_AXES.map((ax, i) => {
         const mag = 0.34 + (priorVector[ax.id] / 100) * 0.72;
         return project({
@@ -213,19 +219,19 @@ function PureWhiteForecastAstrolabe3D({
         });
       });
 
-      // Baseline wireframe
+      // Baseline wireframe (Tea-Gold)
       ctx.beginPath();
       ctx.setLineDash([3, 4]);
       for (const [u, v] of edges) {
         ctx.moveTo(priorPts[u].x, priorPts[u].y);
         ctx.lineTo(priorPts[v].x, priorPts[v].y);
       }
-      ctx.strokeStyle = "rgba(154, 116, 50, 0.55)";
-      ctx.lineWidth = 1.05;
+      ctx.strokeStyle = `rgba(${goldRgb}, 0.62)`;
+      ctx.lineWidth = 1.1;
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Sculpted Pure-White Frosted Porcelain 3D Facets (Painter's algorithm)
+      // Translucent celadon-glaze 3D facets
       const faces: [number, number, number][] = [
         [0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 1],
         [5, 1, 2], [5, 2, 3], [5, 3, 4], [5, 4, 1],
@@ -243,23 +249,21 @@ function PureWhiteForecastAstrolabe3D({
         ctx.lineTo(postPts[f[1]].x, postPts[f[1]].y);
         ctx.lineTo(postPts[f[2]].x, postPts[f[2]].y);
         ctx.closePath();
-        // Pure white porcelain shading: front facets luminous alabaster, rear facets soft celadon-mist
-        const tint = Math.max(0.05, Math.min(0.18, 0.11 - z * 0.06));
-        ctx.fillStyle = z < 0 ? `rgba(255, 255, 255, 0.72)` : `rgba(44, 107, 99, ${tint.toFixed(2)})`;
+        const tint = Math.max(0.06, Math.min(0.22, 0.14 - z * 0.06));
+        ctx.fillStyle = `rgba(${celadonRgb}, ${tint.toFixed(2)})`;
         ctx.fill();
       }
 
-      // Crisp architectural ink & celadon crystal edges
+      // Crisp crystal edges
       ctx.beginPath();
       for (const [u, v] of edges) {
         ctx.moveTo(postPts[u].x, postPts[u].y);
         ctx.lineTo(postPts[v].x, postPts[v].y);
       }
-      ctx.strokeStyle = "rgba(17, 17, 17, 0.72)";
-      ctx.lineWidth = 1.35;
+      ctx.strokeStyle = celadon;
+      ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      // Axis vertices & stark editorial ink labels
       ctx.font = "600 10.5px ui-sans-serif, system-ui, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -267,7 +271,7 @@ function PureWhiteForecastAstrolabe3D({
         const pt = postPts[i];
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, 3.8 * pt.depth, 0, Math.PI * 2);
-        ctx.fillStyle = "#2c6b63";
+        ctx.fillStyle = celadon;
         ctx.fill();
 
         const labelPt = project({
@@ -275,7 +279,7 @@ function PureWhiteForecastAstrolabe3D({
           y: axisDirs[i].y * 1.24,
           z: axisDirs[i].z * 1.24,
         });
-        ctx.fillStyle = "#111111";
+        ctx.fillStyle = `rgba(${inkRgb}, 0.9)`;
         ctx.fillText(BEHAVIOR_AXES[i].label.slice(0, 2), labelPt.x, labelPt.y);
       }
 
@@ -289,11 +293,11 @@ function PureWhiteForecastAstrolabe3D({
   }, [priorVector, posteriorVector]);
 
   return (
-    <div className="relative w-full h-[250px] sm:h-[290px] select-none touch-none">
+    <div className="relative w-full h-[245px] sm:h-[285px] select-none touch-none">
       <canvas
         ref={canvasRef}
         className="w-full h-full cursor-grab active:cursor-grabbing"
-        aria-label="純白 3D 未來趨勢預兆儀（可拖曳旋轉檢視六維預測晶體）"
+        aria-label="互動式 3D 未來趨勢預兆儀（可拖曳旋轉檢視六維預測晶體）"
         onPointerDown={(e) => {
           dragRef.current.active = true;
           dragRef.current.lastX = e.clientX;
@@ -315,13 +319,13 @@ function PureWhiteForecastAstrolabe3D({
           dragRef.current.active = false;
         }}
       />
-      <div className="pointer-events-none absolute bottom-1.5 inset-x-0 flex items-center justify-center gap-4 text-[10px] font-mono tracking-[0.12em] text-neutral-500">
+      <div className="pointer-events-none absolute bottom-1.5 inset-x-0 flex items-center justify-center gap-4 text-[10px] font-mono tracking-[0.12em] text-[var(--text-muted)]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#9a7432]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-gold)]" />
           天生底色基準
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#2c6b63]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-brand)]" />
           未來趨勢 3D 晶體（拖曳旋轉）
         </span>
       </div>
@@ -351,7 +355,7 @@ export function LivingChart3DObservatoryHero({
 
   return (
     <section
-      className="relative overflow-hidden rounded-3xl border border-black/12 bg-white text-[#111111]"
+      className="relative overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-main)]"
       onMouseMove={(e) => {
         const rect = e.currentTarget.getBoundingClientRect();
         const nx = (e.clientX - rect.left) / rect.width - 0.5;
@@ -360,115 +364,100 @@ export function LivingChart3DObservatoryHero({
       }}
       onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
     >
-      {/* Ultra-fine pure-white architectural coordinate grid */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-60"
-        aria-hidden="true"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(17, 17, 17, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(17, 17, 17, 0.045) 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
-        }}
-      />
+      <div className="lab-holo-beam w-full" aria-hidden="true" />
 
-      <div className="relative z-10 p-5 sm:p-7 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        {/* Left: Pure White Editorial Forecast Command */}
+      <div className="relative z-10 p-5 sm:p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        {/* Left: Brand-Unified Forecast Command */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-mono tracking-[0.18em] uppercase">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-[#f7f7f5] px-3 py-0.5 text-[#111111] font-semibold">
-              <Orbit className="h-3.5 w-3.5 text-[#2c6b63]" />
-              <span>FUTURE FORECAST LAB</span>
+          <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-mono tracking-[0.16em] uppercase">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-2.5 py-0.5 text-[var(--accent-brand)] font-semibold">
+              <Orbit className="h-3.5 w-3.5" />
+              <span>玄樞活盤 · 未來趨勢預測引擎</span>
             </span>
-            <span className="rounded-full border border-[#2c6b63]/25 bg-[#2c6b63]/[0.06] px-2.5 py-0.5 text-[#2c6b63] font-semibold">
+            <span className="rounded-full border border-[var(--accent-gold)]/35 bg-[var(--accent-gold-bg)] px-2.5 py-0.5 text-[var(--accent-gold)] font-semibold">
               {statusLabel}
             </span>
           </div>
 
           <div className="space-y-2">
-            <h1 className="font-serif-editorial text-2xl sm:text-4xl font-bold tracking-[-0.01em] leading-tight text-[#111111]">
-              未來趨勢預測室
+            <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.02em] leading-tight text-[var(--text-main)]">
+              次世代命理預測實驗室
             </h1>
-            <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-xl">
-              以純白立體星象晶體預覽你接下來 7 日精力起伏、關鍵抉擇結果與十年順逆轉折。回答直覺小測驗與每日驗證，預測會隨你的真實狀態持續更準。
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed max-w-xl">
+              結合東西十脈與個人即時問答，以 3D 立體星象預覽未來 30 天順風窗口、人際張力與能量節奏；每一次實測驗證，系統都會自動學會哪一套模型對你最準。
             </p>
           </div>
 
-          {/* Editorial Forecast Mirror Strip */}
-          <div className="rounded-2xl border border-black/10 bg-[#fafaf8] px-4 py-3 flex items-center justify-between gap-3">
+          {/* Forecast Signature Strip */}
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-3.5 py-2.5 flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#9a7432] font-semibold">
-                CURRENT FORECAST SIGNATURE · 當下趨勢判讀
+              <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-[var(--accent-gold)] font-semibold">
+                LIVE FORECAST SIGNATURE · 當下趨勢判讀
               </div>
-              <div className="text-xs sm:text-sm font-serif-editorial font-bold text-[#111111] truncate mt-0.5">
+              <div className="text-xs sm:text-sm font-serif-editorial font-bold text-[var(--text-main)] truncate mt-0.5">
                 {archetypeHeadline}
               </div>
             </div>
-            <span className="shrink-0 font-mono text-xs font-semibold text-neutral-600">
+            <span className="shrink-0 font-mono text-xs font-semibold text-[var(--accent-brand)]">
               校準 {answeredPsychCount}/{totalPsychCount}
             </span>
           </div>
 
-          {/* Pure-White 3D Perspective Forecast KPI Row */}
+          {/* 3D Perspective Brand KPI Row */}
           <div
             className="grid grid-cols-3 gap-2.5 transition-transform duration-200 ease-out"
             style={{
               transform: `perspective(960px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
             }}
           >
-            <div className="rounded-2xl border border-black/10 bg-white/95 p-3 sm:p-3.5">
-              <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-neutral-500">
-                預測信心度
-              </div>
-              <div className="text-lg sm:text-2xl font-mono font-bold text-[#111111] mt-1">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-2.5 sm:p-3">
+              <div className="text-[10px] font-mono text-[var(--text-muted)]">預測信心度</div>
+              <div className="text-lg sm:text-xl font-mono font-bold text-[var(--accent-brand)] mt-0.5">
                 {confidencePct}%
               </div>
             </div>
-            <div className="rounded-2xl border border-black/10 bg-white/95 p-3 sm:p-3.5">
-              <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-neutral-500">
-                趨勢共識
-              </div>
-              <div className="text-lg sm:text-2xl font-mono font-bold text-[#2c6b63] mt-1">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-2.5 sm:p-3">
+              <div className="text-[10px] font-mono text-[var(--text-muted)]">多脈共識</div>
+              <div className="text-lg sm:text-xl font-mono font-bold text-[var(--accent-gold)] mt-0.5">
                 {consensusScore}
               </div>
             </div>
-            <div className="rounded-2xl border border-black/10 bg-white/95 p-3 sm:p-3.5">
-              <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-neutral-500">
-                準度加成
-              </div>
-              <div className="text-lg sm:text-2xl font-mono font-bold text-[#9a7432] mt-1">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-2.5 sm:p-3">
+              <div className="text-[10px] font-mono text-[var(--text-muted)]">問答準度加成</div>
+              <div className="text-lg sm:text-xl font-mono font-bold text-[var(--text-main)] mt-0.5">
                 +{precisionGainPct}%
               </div>
             </div>
           </div>
 
-          {/* Crisp Monochrome + Celadon Action Row */}
-          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+          {/* Primary Actions */}
+          <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
             <button
               type="button"
               onClick={onJumpToPsychSuite}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] hover:bg-[#2c6b63] text-white font-semibold px-4 py-2 text-xs sm:text-sm transition-colors cursor-pointer"
+              className="btn-imperial inline-flex items-center gap-1.5 rounded-full font-semibold px-4 py-2 text-xs sm:text-sm transition-colors cursor-pointer"
             >
               <Sparkles className="h-3.5 w-3.5" />
-              <span>做 1 分鐘測驗提升預測準度</span>
+              <span>做 1 分鐘問答提升預測準度</span>
             </button>
             <button
               type="button"
               onClick={onJumpToPulse}
-              className="inline-flex items-center gap-1.5 rounded-full border border-black/18 bg-white hover:bg-[#f5f5f2] text-[#111111] font-medium px-4 py-2 text-xs sm:text-sm transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] text-[var(--text-main)] font-medium px-3.5 py-2 text-xs sm:text-sm transition-colors cursor-pointer"
             >
-              <TrendingUp className="h-3.5 w-3.5 text-[#2c6b63]" />
+              <TrendingUp className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
               <span>今日預測驗證打卡</span>
             </button>
-            <span className="inline-flex items-center gap-1 text-[11px] text-neutral-500">
-              <Compass className="h-3.5 w-3.5 text-[#9a7432]" />
-              純白 3D 互動預測儀
+            <span className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)]">
+              <Compass className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
+              純本機演算・雙主題 3D 互動
             </span>
           </div>
         </div>
 
-        {/* Right: Pure White Porcelain 3D Astrolabe Stage */}
-        <div className="lg:col-span-5 rounded-3xl border border-black/10 bg-[#fbfbfa] p-2">
-          <PureWhiteForecastAstrolabe3D
+        {/* Right: Brand-Unified 3D Astrolabe Stage */}
+        <div className="lg:col-span-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] p-2">
+          <BrandForecastAstrolabe3D
             priorVector={priorVector}
             posteriorVector={posteriorVector}
             pulseTick={pulseTick}

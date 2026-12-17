@@ -471,8 +471,8 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   );
 
   return (
-    <div className="living-lab-stage relative rounded-3xl border border-black/12 bg-white p-3 sm:p-5 space-y-5 pb-20 md:pb-6 overflow-x-clip">
-      <InteractiveCosmicField palette="purewhite" density={32} className="pointer-events-none absolute inset-0 w-full h-full opacity-45 z-0" />
+    <div className="living-lab-stage relative space-y-5 pb-20 md:pb-6 overflow-x-clip">
+      <InteractiveCosmicField palette="auto" density={28} className="pointer-events-none absolute inset-0 w-full h-full opacity-45 z-0" />
       <LivingChart3DObservatoryHero
         priorVector={prior.vector}
         posteriorVector={living.posteriorVector}
@@ -590,7 +590,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         <button
           type="button"
           onClick={() => setShowDeepForecastTools((v) => !v)}
-          className="rounded-full border border-black/14 bg-white hover:border-black/35 px-4 py-1.5 text-xs font-medium text-[#111111] transition-colors cursor-pointer"
+          className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] px-4 py-1.5 text-xs font-medium text-[var(--text-main)] transition-colors cursor-pointer"
         >
           {showDeepForecastTools ? "收合進階深度分析" : "展開進階深度分析（6D 稜柱・七日波形・決策沙盤）"}
         </button>

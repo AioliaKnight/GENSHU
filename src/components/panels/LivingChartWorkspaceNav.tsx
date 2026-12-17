@@ -6,7 +6,6 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
-  Compass,
   HeartPulse,
   LayoutGrid,
   Radar,
@@ -16,7 +15,6 @@ import {
 } from "lucide-react";
 import type { DailyEmaEntry } from "@/lib/engines/dailyEmaPulseEngine";
 import { getLocalDateKey } from "@/lib/engines/dailyEmaPulseEngine";
-import { Pillar3DOrbBadge, Tilt3DGlassCard } from "./living-chart/LivingChart3DPrimitives";
 
 export type UnifiedLabTab =
   | "pulse"
@@ -259,7 +257,7 @@ export function LivingChartWorkspaceNav({
   activeTab,
   onSelectTab,
   onJumpToModule,
-  metrics,
+  metrics: _metrics,
 }: {
   activeTab: UnifiedLabTab;
   onSelectTab: (tab: UnifiedLabTab) => void;
@@ -267,7 +265,6 @@ export function LivingChartWorkspaceNav({
   metrics: LabCommandMetrics;
 }) {
   const [todayDone, setTodayDone] = useState(false);
-  const [totalPulseDays, setTotalPulseDays] = useState(0);
   const [showDirectory, setShowDirectory] = useState(false);
 
   useEffect(() => {
@@ -279,7 +276,6 @@ export function LivingChartWorkspaceNav({
           const valid = parsed.filter((e) => /^\d{4}-\d{2}-\d{2}$/.test(e.dateKey));
           const today = getLocalDateKey();
           setTodayDone(valid.some((e) => e.dateKey === today));
-          setTotalPulseDays(new Set(valid.map((e) => e.dateKey)).size);
         }
       }
     } catch {
@@ -292,7 +288,7 @@ export function LivingChartWorkspaceNav({
       {/* Unified Flat Wabi-Sabi CIS v5.0 Sticky Navigation Bar */}
       <nav
         aria-label="活盤實驗室主導航"
-        className="sticky top-2 z-30 overflow-hidden rounded-2xl border border-black/14 bg-white/94 backdrop-blur-md px-3 py-2.5"
+        className="sticky top-2 z-30 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)]/95 backdrop-blur-md px-3 py-2.5"
       >
         <div className="lab-holo-beam absolute inset-x-0 top-0 pointer-events-none" aria-hidden="true" />
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
@@ -430,79 +426,6 @@ export function LivingChartWorkspaceNav({
           </div>
         )}
       </nav>
-
-      {/* 4-Tile Live Command Dock (Desktop overview — hidden on mobile to avoid duplicate 4-tab switcher) */}
-      <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-3">
-        {[
-          {
-            tab: "radar" as PrimaryLabPillar,
-            code: "01 · 未來預測",
-            count: "7 項預測",
-            icon: Radar,
-            headline: `預測信心 ${metrics.confidencePct}%`,
-            meta: "3D 趨勢稜柱・七日精力・決定結果・風險護欄",
-          },
-          {
-            tab: "pulse" as PrimaryLabPillar,
-            code: "02 · 每日驗證",
-            count: "3 項工具",
-            icon: HeartPulse,
-            headline: todayDone ? "今日已完成預測驗證" : "今日待驗證（15 秒）",
-            meta: `累積驗證 ${totalPulseDays} 天 · 節氣能量・月度對帳`,
-          },
-          {
-            tab: "explore" as PrimaryLabPillar,
-            code: "03 · 路線預測",
-            count: "6 項模擬",
-            icon: Compass,
-            headline: `探索 ${metrics.epistemicPct}% · 深耕 ${metrics.pragmaticPct}%`,
-            meta: "十年大運・平行未來・宜居城市・時辰校對",
-          },
-          {
-            tab: "checkup" as PrimaryLabPillar,
-            code: "04 · 準度校準",
-            count: "5 項測驗",
-            icon: Activity,
-            headline: `趨勢共識 ${metrics.consensusScore}%`,
-            meta: `3D 心理測驗・生時穩健・五行流轉・${metrics.conflictLabel}`,
-          },
-        ].map((tile) => {
-          const Icon = tile.icon;
-          const isActive = activeTab === tile.tab;
-          return (
-            <Tilt3DGlassCard key={tile.tab} active={isActive} maxTiltDeg={5}>
-              <button
-                type="button"
-                onClick={() => onSelectTab(tile.tab)}
-                className="w-full h-full text-left p-3.5 cursor-pointer flex flex-col justify-between gap-2"
-              >
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between gap-1.5 text-[11px]">
-                    <span className="inline-flex items-center gap-1.5 font-mono font-bold text-[var(--accent-brand)]">
-                      <Pillar3DOrbBadge active={isActive} />
-                      <span>{tile.code}</span>
-                    </span>
-                    <Icon className="h-3.5 w-3.5 text-[var(--accent-gold)] shrink-0" />
-                  </div>
-                  <div className="font-serif-editorial text-sm sm:text-[15px] font-bold text-[var(--text-main)] leading-snug">
-                    {tile.headline}
-                  </div>
-                  <div className="text-[11px] text-[var(--text-muted)] truncate">
-                    {tile.meta}
-                  </div>
-                </div>
-                <div className="flex items-center justify-between pt-1.5 border-t border-[var(--border-subtle)] text-[11px] font-semibold">
-                  <span className="font-mono text-[var(--text-muted)]">{tile.count}</span>
-                  <span className="inline-flex items-center gap-1 text-[var(--accent-brand)]">
-                    {isActive ? "目前檢視中" : "進入本館"}
-                    {!isActive && <ArrowRight className="h-3 w-3" />}
-                  </span>
-                </div>
-              </button>
-            </Tilt3DGlassCard>
-          );
-        })}
-      </div>
     </div>
   );
 }
@@ -522,7 +445,7 @@ export function LabPillarJumpBar({ tab }: { tab: PrimaryLabPillar }) {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-black/12 bg-[#fafaf8] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+    <div className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
       <div className="space-y-0.5">
         <div className="editorial-eyebrow">
           第 {pillar.pillarCode} 階段 · 共 {pillar.modules.length} 項工具
@@ -657,7 +580,7 @@ export function LivingChartMobileBottomNav({
   onSelectTab: (tab: UnifiedLabTab) => void;
 }) {
   return (
-    <div className="md:hidden fixed bottom-[calc(5.1rem+env(safe-area-inset-bottom))] left-2.5 right-2.5 z-30 rounded-2xl border border-black/15 bg-white/95 backdrop-blur-md px-1.5 py-1.5">
+    <div className="md:hidden fixed bottom-[calc(5.1rem+env(safe-area-inset-bottom))] left-2.5 right-2.5 z-30 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)]/95 backdrop-blur-md px-1.5 py-1.5">
       <div className="grid grid-cols-4 gap-1">
         {PRIMARY_TABS.map((tab) => {
           const Icon = tab.icon;

@@ -139,7 +139,7 @@ export function LivingChartPsychSuiteCard({
   return (
     <section
       id="lab-mod-psych-suite"
-      className="relative scroll-mt-24 rounded-3xl border border-black/12 bg-white overflow-hidden"
+      className="relative scroll-mt-24 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] overflow-hidden"
     >
       <div className="lab-holo-beam w-full" aria-hidden="true" />
       {/* Top Neo-Lab Header */}
@@ -147,7 +147,7 @@ export function LivingChartPsychSuiteCard({
         className="px-4 py-4 sm:px-6 sm:py-5 border-b border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
         style={{
           background:
-            "linear-gradient(135deg, #ffffff 0%, #f8f9f8 55%, #faf8f4 100%)",
+            "linear-gradient(135deg, var(--accent-brand-bg) 0%, transparent 58%, var(--accent-gold-bg) 100%)",
         }}
       >
         <div className="space-y-1">

@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.28] - 2026-12-17
+### Brand-Unified Dual-Theme 3D Forecast Engine, Card De-Cluttering & 3-Second Inline Calibration Q&A
+- **100% GENSHU Brand Identity & Yang/Yin Dual-Theme Parity (`globals.css`, `LivingChartLabPanel.tsx`, `LivingChart3DObservatoryHero.tsx`, `PureWhite3DForecastStage.tsx`, `LivingChart3DPrimitives.tsx`, `PsychConstellationCanvas.tsx`, `LivingChartPsychSuiteCard.tsx`)**: Removed hardcoded light-only overrides so the entire Living-Chart Lab natively inherits GENSHU's signature Song Ru-Ware Celadon & Xuan Paper (Yang) and Pine-Soot Inkstone (Yin) palettes, with every 3D canvas dynamically adapting its celadon/tea-gold glaze rendering to the active theme.
+- **Streamlined Card Hierarchy (`LivingChartWorkspaceNav.tsx`)**: Removed the redundant 4-tile Desktop Command Dock beneath the sticky navigation bar so users flow cleanly from the 3D Brand Hero directly into the focused 3D Forecast Engine with zero duplicated navigation cards.
+- **Inline 3-Second Calibration Q&A (`PureWhite3DForecastStage.tsx`)**: Embedded a 3-tap intuition calibration strip (`此刻狀態` / `近期焦點` / `面對變化`) directly above the 3D 30-day forecast ribbon—every tap persists locally, fires a 3D resonance ripple, modulates live forecast intensity, and personalizes the single-line action cue.
+
 ## [v12.27] - 2026-12-17
 ### Predictive New Metaphysics Engine & Ultra-Minimal Pure White 3D Forecast Console
 - **3 Core Predictive Algorithms (`src/lib/engines/living-chart/predictiveForecastEngine.ts`)**:

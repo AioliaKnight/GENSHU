@@ -30,8 +30,8 @@ export function Tilt3DGlassCard({
     <div
       className={`relative overflow-hidden rounded-2xl border transition-[transform,border-color,background-color] duration-200 ease-out ${
         active
-          ? "border-[#111111] bg-white"
-          : "border-black/12 bg-white/95 hover:border-black/30"
+          ? "border-[var(--accent-brand)] bg-[var(--accent-brand-bg)]"
+          : "border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)]/65"
       } ${className}`}
       style={{
         transform: tilt.hovered
@@ -79,17 +79,17 @@ export function Pillar3DOrbBadge({ active = false }: { active?: boolean }) {
     >
       <span
         className={`absolute inset-0 rounded-full border ${
-          active ? "border-[#111111]" : "border-black/30"
+          active ? "border-[var(--accent-brand)]" : "border-[var(--border-strong)]"
         } lab-orbit-ring-a`}
       />
       <span
         className={`absolute inset-0.5 rounded-full border ${
-          active ? "border-[#2c6b63]" : "border-[#9a7432]/45"
+          active ? "border-[var(--accent-gold)]" : "border-[var(--accent-gold)]/55"
         } lab-orbit-ring-b`}
       />
       <span
         className={`h-1.5 w-1.5 rounded-full ${
-          active ? "bg-[#2c6b63]" : "bg-black/45"
+          active ? "bg-[var(--accent-brand)]" : "bg-[var(--text-muted)]"
         }`}
       />
     </span>
@@ -302,7 +302,7 @@ export function Radar3DHologramCanvas({
   }, [prior, posterior, selectedAxis]);
 
   return (
-    <div className="relative w-full h-[275px] sm:h-[305px] rounded-2xl border border-black/10 bg-[#fbfbfa] select-none">
+    <div className="relative w-full h-[275px] sm:h-[305px] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] select-none">
       <canvas
         ref={canvasRef}
         className="w-full h-full cursor-pointer"
@@ -323,13 +323,13 @@ export function Radar3DHologramCanvas({
           if (best) onSelectAxis(best);
         }}
       />
-      <div className="pointer-events-none absolute bottom-2 inset-x-0 flex items-center justify-center gap-4 text-[10px] font-mono text-neutral-500">
+      <div className="pointer-events-none absolute bottom-2 inset-x-0 flex items-center justify-center gap-4 text-[10px] font-mono text-[var(--text-muted)]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-1.5 w-3 rounded-full bg-[#9a7432]" />
+          <span className="h-1.5 w-3 rounded-full bg-[var(--accent-gold)]" />
           天生底色基準
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-1.5 w-3 rounded-full bg-[#111111]" />
+          <span className="h-1.5 w-3 rounded-full bg-[var(--accent-brand)]" />
           未來趨勢 3D 稜柱（點擊切換）
         </span>
       </div>
@@ -452,7 +452,7 @@ export function QuantumWave3DCanvas({
   }, [cosinor, checkins]);
 
   return (
-    <div className="relative w-full h-[132px] rounded-2xl border border-black/10 bg-[#fbfbfa] overflow-hidden">
+    <div className="relative w-full h-[132px] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] overflow-hidden">
       <canvas
         ref={canvasRef}
         className="w-full h-full"
