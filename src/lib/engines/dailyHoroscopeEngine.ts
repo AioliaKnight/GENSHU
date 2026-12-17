@@ -1,6 +1,7 @@
 import { Solar } from "lunar-typescript";
 import { computeDailyAlmanacDeep, type DailyAlmanacDeepInfo } from "./almanacDeepEngine";
 import { toTraditionalDaoistText } from "../data/daoistMetaphysicsDB";
+import { fnv1a32 } from "../utils/mathCore";
 
 /**
  * GENSHU · 玄樞 — Deterministic East × West Daily Briefing Engine (v11.52)
@@ -233,15 +234,6 @@ export function resolveChineseZodiacFromYear(year?: number): string {
   return animals[idx] || "龍";
 }
 
-function deterministicHash(seed: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < seed.length; i++) {
-    h ^= seed.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-
 function resolveMoonPhase(lunarDay: number): string {
   if (lunarDay === 1 || lunarDay >= 29) return "朔月・新月啟始";
   if (lunarDay <= 6) return "眉月・蓄勢萌芽";
@@ -297,10 +289,10 @@ export function computeDailyBriefing(params: {
   const elementBonus = harmonyPairs[sign.element].includes(seasonSign.element) ? 6 : 0;
 
   // Deterministic dimension scores (66..96)
-  const h1 = deterministicHash(`${dateKey}:${sign.id}:career`);
-  const h2 = deterministicHash(`${dateKey}:${sign.id}:love`);
-  const h3 = deterministicHash(`${dateKey}:${sign.id}:wellness`);
-  const hMeta = deterministicHash(`${dateKey}:${sign.id}:meta`);
+  const h1 = fnv1a32(`${dateKey}:${sign.id}:career`);
+  const h2 = fnv1a32(`${dateKey}:${sign.id}:love`);
+  const h3 = fnv1a32(`${dateKey}:${sign.id}:wellness`);
+  const hMeta = fnv1a32(`${dateKey}:${sign.id}:meta`);
 
   const career = Math.min(96, 68 + (h1 % 23) + elementBonus);
   const love = Math.min(96, 66 + (h2 % 25) + Math.floor(elementBonus / 2));

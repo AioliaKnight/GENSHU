@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.61] - 2026-12-17
+
+### Fixed — CI `npm run verify` 92/92 Regression Suite Pass
+- **Single-Source Core Hygiene (`src/lib/engines/dailyHoroscopeEngine.ts`)**: Replaced inline FNV-1a helper with shared `fnv1a32` from `src/lib/utils/mathCore.ts` (passes Test #71).
+- **App Home Auth Entry Guard (`scripts/tests/03-api-and-routes.mjs`)**: Updated Test #72 assertion to recognize `AppHomeClient.tsx`'s upgraded return-context `/login?returnTo=/home` entry wired via `AccountStatusPill` (passes Test #72).
+
 ## [v11.60] - 2026-12-17
 
 ### Changed — Locked Canonical Character Bible for 玄小狐 (`canonicalLock` & Single-Tail Guardrail)
