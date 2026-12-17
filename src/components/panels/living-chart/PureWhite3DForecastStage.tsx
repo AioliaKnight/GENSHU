@@ -788,9 +788,19 @@ export function PureWhite3DForecastStage({
       {/* Crisp Single-Line Personalized Day Forecast Cue */}
       <div className="costar-quote-bar rounded-r-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div className="space-y-0.5">
-          <div className="text-[11px] font-mono text-[var(--text-muted)]">
-            {activeDay.dateLabel}（{activeDay.weekdayLabel}）· {activeCategoryLabel}強度{" "}
-            <strong className="text-[var(--text-main)]">{activeScore}%</strong>
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-[var(--text-muted)]">
+            <span>
+              {activeDay.dateLabel}（{activeDay.weekdayLabel}）· {activeCategoryLabel}強度{" "}
+              <strong className="text-[var(--text-main)]">{activeScore}%</strong>
+            </span>
+            <span className="px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[10px] text-[var(--text-main)] font-semibold">
+              流日 {activeDay.transitDayGanZhi}
+            </span>
+            {activeDay.transitSeverityLevel >= 2 && (
+              <span className="px-1.5 py-0.5 rounded border border-[var(--wuxing-fire)]/40 text-[10px] font-bold text-[var(--wuxing-fire)]">
+                L{activeDay.transitSeverityLevel} 碰撞
+              </span>
+            )}
           </div>
           <p className="font-serif-editorial text-sm font-bold text-[var(--text-main)] leading-relaxed">
             {activeDay.cues[category]}
@@ -895,9 +905,16 @@ export function PureWhite3DForecastStage({
                 目前最準：{bundle.hedge.bestTrack.label}
               </div>
             </div>
-            <span className="font-mono text-xs font-bold text-[var(--accent-brand)]">
-              準度 {bundle.hedge.overallAccuracyPct}%
-            </span>
+            <div className="text-right">
+              <div className="font-mono text-xs font-bold text-[var(--accent-brand)]">
+                準度 {bundle.hedge.overallAccuracyPct}%
+              </div>
+              {bundle.hedge.verifiedCount >= 5 && (
+                <div className="font-mono text-[10px] text-[var(--text-muted)]">
+                  穩定準度 {bundle.hedge.trimmedAccuracyPct}%
+                </div>
+              )}
+            </div>
           </div>
 
           <div className="space-y-2.5">
@@ -941,10 +958,15 @@ export function PureWhite3DForecastStage({
             })}
           </div>
 
-          <div className="text-[11px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]">
-            {bundle.hedge.verifiedCount > 0
-              ? `已依你驗證的 ${bundle.hedge.verifiedCount} 筆實測自動調整權重。`
-              : "點選左側「準 / 偏 / 無」即可即時觀察權重演進。"}
+          <div className="text-[11px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 flex-wrap">
+            <span>
+              {bundle.hedge.verifiedCount > 0
+                ? `已依 ${bundle.hedge.verifiedCount} 筆實測自動校準權重。`
+                : "點選左側「準 / 偏 / 無」觀察權重演進。"}
+            </span>
+            <span className="font-mono text-[10.5px] text-[var(--text-secondary)]">
+              原局沖刑 L{bundle.natalConflictSeverity.maxLevel}
+            </span>
           </div>
         </div>
       </div>

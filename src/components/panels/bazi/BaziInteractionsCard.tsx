@@ -5,38 +5,59 @@ import type { BaziResult } from "@/lib/types";
 import {
   analyzeBaziBranchInteractions,
   buildAdjacentShichenPreviews,
+  computeSexagenaryYearPillar,
+  computeTransitNatalCollisions,
 } from "@/lib/engines/baziInteractionsEngine";
-import { Clock, GitCompare, Layers, Scale, Sparkles } from "lucide-react";
+import { Calendar, Clock, GitCompare, Layers, Scale, ShieldAlert, Sparkles } from "lucide-react";
 
 interface BaziInteractionsCardProps {
   bazi: BaziResult;
+  targetYear?: number;
 }
 
-export function BaziInteractionsCard({ bazi }: BaziInteractionsCardProps) {
-  const [view, setView] = useState<"interactions" | "shichen">("interactions");
+export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardProps) {
+  const baseYear = targetYear || new Date().getFullYear();
+  const [view, setView] = useState<"interactions" | "transit" | "shichen">("interactions");
+  const [selectedYear, setSelectedYear] = useState<number>(baseYear);
 
   const branches = useMemo(() => bazi.pillars.map((p) => p.zhi), [bazi.pillars]);
   const report = useMemo(() => analyzeBaziBranchInteractions(branches), [branches]);
   const shichenList = useMemo(() => buildAdjacentShichenPreviews(bazi), [bazi]);
 
+  const transitReport = useMemo(() => {
+    const activeDaYun =
+      bazi.daYun.find((d) => selectedYear >= d.startYear && selectedYear <= d.endYear)?.ganZhi ||
+      bazi.daYun[0]?.ganZhi;
+    return computeTransitNatalCollisions({
+      natalPillars: bazi.pillars.slice(0, 4).map((p) => ({
+        label: p.label,
+        ganZhi: p.ganZhi,
+      })),
+      dayMasterGan: bazi.dayMaster.gan,
+      transitGanZhi: computeSexagenaryYearPillar(selectedYear),
+      transitLabel: `${selectedYear}流年`,
+      daYunGanZhi: activeDaYun,
+    });
+  }, [bazi.pillars, bazi.dayMaster.gan, bazi.daYun, selectedYear]);
+
   return (
     <section
-      aria-label="四柱地支刑沖會合與相鄰時辰對照"
+      aria-label="四柱地支刑沖會合、流年逐柱碰撞與相鄰時辰對照"
       className="surface-card rounded-xl p-5 sm:p-6 space-y-4"
     >
-      {/* Header + Segmented Toggle */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-[var(--border-subtle)]">
+      {/* Header + 3-Tab Segmented Toggle */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3.5 border-b border-[var(--border-subtle)]">
         <div className="space-y-1">
           <div className="font-display-latin text-[10.5px] tracking-[0.18em] uppercase tone-gold">
-            BRANCH DYNAMICS & SHICHEN CHECK
+            BRANCH DYNAMICS, TRANSIT COLLISIONS & SHICHEN CHECK
           </div>
           <h3 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)] flex items-center gap-2">
             <GitCompare className="w-4 h-4 tone-brand shrink-0" />
-            四柱地支刑沖會合 × 相鄰時辰「一字之差」對照
+            四柱刑沖定級 × 流年逐柱碰撞 × 相鄰時辰對照
           </h3>
         </div>
 
-        <div className="inline-flex p-1 rounded-xl segmented-track text-xs self-start sm:self-center shrink-0">
+        <div className="inline-flex flex-wrap p-1 rounded-xl segmented-track text-xs self-start lg:self-center shrink-0 gap-1">
           <button
             type="button"
             onClick={() => setView("interactions")}
@@ -47,7 +68,19 @@ export function BaziInteractionsCard({ bazi }: BaziInteractionsCardProps) {
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
-            八類地支關係
+            原局八類定級
+          </button>
+          <button
+            type="button"
+            onClick={() => setView("transit")}
+            className={`px-3 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+              view === "transit"
+                ? "btn-imperial"
+                : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+            }`}
+          >
+            <Calendar className="w-3.5 h-3.5" />
+            流年逐柱碰撞
           </button>
           <button
             type="button"
@@ -64,9 +97,46 @@ export function BaziInteractionsCard({ bazi }: BaziInteractionsCardProps) {
         </div>
       </div>
 
-      {/* VIEW 1: 8 Classical Earthly Branch Interactions */}
+      {/* VIEW 1: 8 Classical Earthly Branch Interactions + 3-Tier Severity Grading */}
       {view === "interactions" && (
         <div className="space-y-4">
+          {/* 3-Tier Conflict Severity Summary Strip */}
+          <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div className="space-y-0.5">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-[11px] font-bold tone-brand inline-flex items-center gap-1">
+                  <ShieldAlert className="w-3.5 h-3.5" />
+                  3 級衝突定級總覽
+                </span>
+                <span
+                  className={`tag-slip text-[10px] font-bold ${
+                    report.severitySummary.maxLevel === 3
+                      ? "pill-cinnabar"
+                      : report.severitySummary.maxLevel === 2
+                        ? "pill-gold"
+                        : "pill-jade"
+                  }`}
+                >
+                  最高第 {report.severitySummary.maxLevel} 級
+                </span>
+              </div>
+              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                {report.severitySummary.headline}
+              </p>
+            </div>
+            <div className="flex items-center gap-2 text-[11px] font-mono shrink-0">
+              <span className="px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                L1 輕微 {report.severitySummary.level1Count}
+              </span>
+              <span className="px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                L2 中度 {report.severitySummary.level2Count}
+              </span>
+              <span className="px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-main)] font-bold">
+                L3 嚴重 {report.severitySummary.level3Count}
+              </span>
+            </div>
+          </div>
+
           <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-[1.8]">
             {report.summary}
           </p>
@@ -127,7 +197,7 @@ export function BaziInteractionsCard({ bazi }: BaziInteractionsCardProps) {
               )}
             </div>
 
-            {/* Tensions */}
+            {/* Tensions with 3-Tier Severity Badges */}
             <div className="reading-well rounded-xl p-4 space-y-2.5">
               <div className="flex items-center justify-between pb-2 border-b border-[var(--border-subtle)]">
                 <span className="text-xs font-bold tone-cinnabar flex items-center gap-1.5">
@@ -148,18 +218,38 @@ export function BaziInteractionsCard({ bazi }: BaziInteractionsCardProps) {
                   {report.tensions.map((item, idx) => (
                     <div
                       key={idx}
-                      className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1"
+                      className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1.5"
                     >
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
                           {item.title}
                         </span>
-                        <span className="tag-slip pill-cinnabar text-[10px]">{item.kind}</span>
+                        <div className="flex items-center gap-1.5">
+                          <span className="tag-slip pill-cinnabar text-[10px]">{item.kind}</span>
+                          {item.severityLevel && (
+                            <span
+                              className={`tag-slip text-[10px] font-mono font-bold ${
+                                item.severityLevel === 3
+                                  ? "pill-cinnabar"
+                                  : item.severityLevel === 2
+                                    ? "pill-gold"
+                                    : "pill-jade"
+                              }`}
+                            >
+                              L{item.severityLevel} {item.severityLabel}
+                            </span>
+                          )}
+                        </div>
                       </div>
                       <div className="text-[11px] font-medium tone-gold">{item.lifeDomain}</div>
                       <p className="text-[11.5px] text-[var(--text-secondary)] leading-[1.72]">
                         {item.plainInsight}
                       </p>
+                      {item.mitigatedBy && item.mitigatedBy.length > 0 && (
+                        <div className="text-[10.5px] tone-jade font-medium pt-0.5">
+                          合解緩衝：{item.mitigatedBy.join("、")}
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -169,7 +259,108 @@ export function BaziInteractionsCard({ bazi }: BaziInteractionsCardProps) {
         </div>
       )}
 
-      {/* VIEW 2: Adjacent Shichen Comparator (一字之差) */}
+      {/* VIEW 2: Isolated Query-Filtered Transit × Natal Pillar-by-Pillar Matrix (+rel.) */}
+      {view === "transit" && (
+        <div className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl surface-elevated border border-[var(--border-subtle)] p-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                  {selectedYear} 流年（{transitReport.transitGanZhi}）× 原局逐柱碰撞矩陣
+                </span>
+                <span className="tag-slip pill-gold text-[10.5px] font-bold">
+                  流年十神・{transitReport.transitTenGod}
+                </span>
+                <span
+                  className={`tag-slip text-[10.5px] font-mono font-bold ${
+                    transitReport.severityLevel === 3
+                      ? "pill-cinnabar"
+                      : transitReport.severityLevel === 2
+                        ? "pill-gold"
+                        : "pill-jade"
+                  }`}
+                >
+                  L{transitReport.severityLevel} {transitReport.severityLabel}
+                </span>
+              </div>
+              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                核心引動：{transitReport.primaryTrigger}。此表嚴格隔離原局自沖，僅呈現該流年對各柱的直接干支碰撞，避免跨柱誤判。
+              </p>
+            </div>
+
+            <div className="inline-flex rounded-lg p-0.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[11px] shrink-0 self-start sm:self-center">
+              {[baseYear, baseYear + 1].map((yr) => (
+                <button
+                  key={yr}
+                  type="button"
+                  onClick={() => setSelectedYear(yr)}
+                  className={`px-2.5 py-1 rounded-md font-mono font-bold cursor-pointer transition-colors ${
+                    selectedYear === yr
+                      ? "btn-imperial"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                  }`}
+                >
+                  {yr}（{computeSexagenaryYearPillar(yr)}）
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {transitReport.slots.map((slot) => {
+              const hasRel = slot.relations.length > 0;
+              const isHighTension = slot.relations.some((r) =>
+                ["天剋地沖", "伏吟", "六沖", "相刑", "自刑"].includes(r)
+              );
+              return (
+                <div
+                  key={slot.pillarLabel}
+                  className={`rounded-xl p-3.5 border space-y-2 ${
+                    isHighTension
+                      ? "border-[var(--accent-cinnabar)]/45 bg-[var(--bg-card)]"
+                      : hasRel
+                        ? "border-[var(--accent-brand)]/40 bg-[var(--bg-card)]"
+                        : "border-[var(--border-subtle)] surface-elevated"
+                  }`}
+                >
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="font-bold text-[var(--text-muted)]">{slot.pillarLabel}</span>
+                    <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                      {slot.pillarGanZhi}
+                    </span>
+                  </div>
+                  <div className="pt-1 border-t border-[var(--border-subtle)]">
+                    {hasRel ? (
+                      <div className="flex flex-wrap gap-1">
+                        {slot.relations.map((rel) => (
+                          <span
+                            key={rel}
+                            className={`tag-slip text-[10px] font-bold ${
+                              ["天剋地沖", "伏吟", "六沖", "相刑", "自刑", "六害", "相破", "天干相沖"].includes(
+                                rel
+                              )
+                                ? "pill-cinnabar"
+                                : "pill-jade"
+                            }`}
+                          >
+                            {rel}
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                        無直接碰撞
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* VIEW 3: Adjacent Shichen Comparator (一字之差) */}
       {view === "shichen" && (
         <div className="space-y-3.5">
           <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-[1.8]">

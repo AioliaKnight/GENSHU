@@ -97,6 +97,36 @@ const TRACK_META: Array<{ id: ForecastTrackId; label: string }> = [
 
 const WEEKDAYS_ZH = ["日", "一", "二", "三", "四", "五", "六"];
 
+const ELEMENT_BREAKTHROUGH_ANGLE: Record<string, string> = {
+  木: "展開新企劃、跨界連結或推進創意提案",
+  火: "主動曝光表達、主導簡報談判或放大影響力",
+  土: "敲定長期合約、整合資源架構或鞏固核心資產",
+  金: "做果斷決策、優化流程標準或推進關鍵談判",
+  水: "切入策略布局、靈活談條件或拓展跨區合作",
+};
+
+const ELEMENT_RECHARGE_TIP: Record<string, string> = {
+  木: "安排 20 分鐘戶外散步與早睡，先讓緊繃的神經與眼壓降溫",
+  火: "下午減少多工與過載訊息，保留 15 分鐘安靜留白重整節奏",
+  土: "簡化飲食與待辦清單，把心力收回到最重要的一件事",
+  金: "暫停過度自我要求，透過深呼吸與有氧伸展釋放肩背緊繃",
+  水: "守住深度睡眠並減少無效社交，獨處復盤最能快速回血",
+};
+
+const TENGOD_CUE_STYLE: Record<string, string> = {
+  正官: "制度與承諾放大",
+  七殺: "魄力與外部挑戰並至",
+  正財: "務實收成與現金流聚焦",
+  偏財: "跨界機會與人脈流動活絡",
+  食神: "輸出質感與從容節奏提升",
+  傷官: "靈感破框但言詞易直率",
+  正印: "貴人照拂與沉澱洞察增強",
+  偏印: "直覺敏銳、適合獨立深研",
+  比肩: "自主意識鮮明、宜平權協作",
+  劫財: "行動衝勁高、留意資源界線",
+};
+
+
 function stableSeed(input: string): number {
   return fnv1a32(input) / 4294967295;
 }
@@ -221,6 +251,10 @@ export function compute30DayHazardTimeline(params: {
   );
   const ziweiClass = analysis.ziwei.fiveElementsClass || "水二局";
   const sunSign = analysis.natalChart?.planets?.[0]?.sign || "Aries";
+  const dmElement = analysis.bazi.dayMaster.element || "木";
+  const xiYongPrimary = analysis.bazi.dayMaster.xiYong[0] || dmElement;
+  const btAngle = ELEMENT_BREAKTHROUGH_ANGLE[xiYongPrimary] || ELEMENT_BREAKTHROUGH_ANGLE[dmElement];
+  const rcTip = ELEMENT_RECHARGE_TIP[dmElement] || ELEMENT_RECHARGE_TIP["水"];
 
   const seedBazi = stableSeed(dayStem) * Math.PI * 2;
   const seedZiwei = stableSeed(ziweiClass) * Math.PI * 2;
@@ -369,24 +403,24 @@ export function compute30DayHazardTimeline(params: {
       cues: {
         breakthrough:
           breakthroughPct >= 72
-            ? "順風窗口開啟，適合主動提案、談判或推進卡關的決定。"
+            ? `流日${transitDayGanZhi}（${dailyCollision.transitTenGod}，${TENGOD_CUE_STYLE[dailyCollision.transitTenGod] || "氣機活絡"}），順風窗口開啟，適合${btAngle}。`
             : breakthroughPct >= 52
-              ? "節奏平穩上升，適合穩紮穩打完成手邊關鍵里程碑。"
-              : "外在推力較緩，先整理方向與籌碼，不必急著硬衝。",
+              ? `流日${transitDayGanZhi}（${dailyCollision.transitTenGod}）節奏平穩上升，適合穩紮穩打完成手邊關鍵里程碑。`
+              : `流日${transitDayGanZhi}外在推力較緩，先盤點方向與籌碼，把主力留給高同步窗口。`,
         friction:
-          dailyCollision.severityLevel >= 2 && frictionPct >= 62
+          dailyCollision.severityLevel >= 2
             ? `${dailyCollision.primaryTrigger}，重要回覆與決策建議先緩衝 2 小時再送出。`
             : frictionPct >= 70
-            ? "溝通張力偏高，重要回覆建議先放 2 小時再送出。"
-            : frictionPct >= 50
-              ? "留意細節誤解，重要約定以文字再次確認最穩妥。"
-              : "人際磁場和緩，適合展開坦誠對話與修補關係。",
+              ? `流日${transitDayGanZhi}（${dailyCollision.transitTenGod}）溝通張力偏高，關鍵訊息先放 2 小時再送出。`
+              : frictionPct >= 50
+                ? `流日${transitDayGanZhi}留意細節預期落差，重要約定以文字二次確認最穩妥。`
+                : `流日${transitDayGanZhi}人際磁場和緩，適合展開坦誠對話與修補關係。`,
         recharge:
           rechargePct >= 70
-            ? "精力進入低谷保護期，主動縮減非必要行程、提早休息。"
+            ? `流日${transitDayGanZhi}精力進入低谷保護期，建議${rcTip}。`
             : rechargePct >= 50
-              ? "電量中等，維持單線專注比多工更省力。"
-              : "身心電量充沛，可承接高強度創意或社交安排。",
+              ? `流日${transitDayGanZhi}電量中等，維持單線專注比多工切換更省力。`
+              : `流日${transitDayGanZhi}身心電量充沛，可承接高強度創意產出或重要社交。`,
       },
     });
   }
@@ -433,8 +467,8 @@ export function buildPredictiveForecastBundle(params: {
       dateLabel: `${peakBreakthrough.dateLabel}（${peakBreakthrough.weekdayLabel}）`,
       dayOffset: peakBreakthrough.dayOffset,
       probabilityPct: peakBreakthrough.breakthroughPct,
-      statement: `預計在 ${peakBreakthrough.dateLabel} 前後出現順風推進窗口，容易迎來靈感突破或合作進展。`,
-      actionTip: "把最重要的對話或提案排在這一天前後 24 小時。",
+      statement: `預計在 ${peakBreakthrough.dateLabel}（流日${peakBreakthrough.transitDayGanZhi}）前後迎來順風窗口，特別有利於${ELEMENT_BREAKTHROUGH_ANGLE[params.analysis.bazi.dayMaster.xiYong[0] || params.analysis.bazi.dayMaster.element] || "主動提案與推進關鍵合作"}。`,
+      actionTip: `將本週最關鍵的推進或對話安排在 ${peakBreakthrough.dateLabel} 前後 24 小時內。`,
       trackProbs: {
         bazi: peakBreakthrough.trackBreakthrough.bazi / 100,
         ziwei: peakBreakthrough.trackBreakthrough.ziwei / 100,
@@ -450,8 +484,8 @@ export function buildPredictiveForecastBundle(params: {
       dateLabel: `${peakFriction.dateLabel}（${peakFriction.weekdayLabel}）`,
       dayOffset: peakFriction.dayOffset,
       probabilityPct: peakFriction.frictionPct,
-      statement: `預計在 ${peakFriction.dateLabel} 前後溝通張力升高，容易出現預期落差或一時衝動回應。`,
-      actionTip: "當天遇到分歧先延後 2 小時再決定，能避開多數內耗。",
+      statement: `預計在 ${peakFriction.dateLabel}（流日${peakFriction.transitDayGanZhi}${peakFriction.transitSeverityLevel >= 2 ? `・L${peakFriction.transitSeverityLevel} 歲運碰撞` : ""}）前後溝通張力升高，容易出現預期落差或節奏拉扯。`,
+      actionTip: "當天遇到分歧或臨時變動先延後 2 小時再拍板，能避開多數內耗。",
       trackProbs: {
         bazi: peakFriction.trackFriction.bazi / 100,
         ziwei: peakFriction.trackFriction.ziwei / 100,
@@ -467,8 +501,8 @@ export function buildPredictiveForecastBundle(params: {
       dateLabel: `${peakRecharge.dateLabel}（${peakRecharge.weekdayLabel}）`,
       dayOffset: peakRecharge.dayOffset,
       probabilityPct: peakRecharge.rechargePct,
-      statement: `預計在 ${peakRecharge.dateLabel} 前後身心電量下滑，專注力變短且對雜訊特別敏感。`,
-      actionTip: "提早留出空白時段，別把硬仗排在電量最低點。",
+      statement: `預計在 ${peakRecharge.dateLabel}（流日${peakRecharge.transitDayGanZhi}）前後身心電量進入保護期，專注力易受雜訊消耗。`,
+      actionTip: `提早留出空白時段，${ELEMENT_RECHARGE_TIP[params.analysis.bazi.dayMaster.element] || "避免把硬仗排在電量最低點"}。`,
       trackProbs: {
         bazi: peakRecharge.trackRecharge.bazi / 100,
         ziwei: peakRecharge.trackRecharge.ziwei / 100,

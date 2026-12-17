@@ -163,6 +163,32 @@ const XIANG_PO: [string, string][] = [
   ["巳", "申"],
 ];
 
+const LIU_HE_INSIGHT: Record<string, string> = {
+  子丑六合土: "務實收斂與穩健落地之合，擅長把零散點子沉澱為長期資產與可靠制度。",
+  寅亥六合木: "生發啟蒙與貴人提攜之合，容易在跨領域學習、遠行或合作中遇到願意拉你一把的夥伴。",
+  卯戌六合火: "熱情共振與創意點燃之合，重視價值契合與情感溫度，一旦認同目標便能爆發極高投入度。",
+  辰酉六合金: "精密協作與標準化之合，擅長將混亂流程梳理成清晰架構，在專業分工中特別吃香。",
+  巳申六合水: "機敏變通與資源串聯之合，臨場反應快、善讀局勢，適合在動態談判與專案推進中掌舵。",
+  午未六合土: "明朗溫暖與聚人氣之合，自帶號召力與協調氣場，團隊凝聚與口碑累積往往事半功倍。",
+};
+
+const LIU_CHONG_INSIGHT: Record<string, string> = {
+  子午: "水火對沖，象徵感性直覺與理性決斷的強烈切換；最怕情緒拉扯，把衝突轉為快節奏執行與明確止損最見效。",
+  丑未: "四庫厚土相沖，代表原則堅持與資源重組的深層磨合；透過主動盤點資產與調整固著習慣，能把壓力化為突破契機。",
+  寅申: "驛馬奔波之沖，自帶開拓、出差、跨界與變動動能；與其守舊硬撐，不如主動走出舒適圈換取更大舞台。",
+  卯酉: "桃花門戶之沖，容易在審美標準、人際界線與情感期待上出現鮮明反差；保持溝通直率與邊界清晰即可化阻力為魅力。",
+  辰戌: "天羅地網庫沖，象徵舊結構鬆動與資產／事業賽道翻新；逢關鍵轉折宜果斷汰弱留強，切忌拖泥帶水。",
+  巳亥: "驛馬智謀之沖，思維跳躍且對環境變化高度敏感；適合用旅行、進修或切換視角釋放焦慮，忌過度內耗猜測。",
+};
+
+function getChongInsight(a: string, b: string, domain: string): string {
+  const key = LIU_CHONG_INSIGHT[`${a}${b}`] ? `${a}${b}` : `${b}${a}`;
+  const specific = LIU_CHONG_INSIGHT[key];
+  return specific
+    ? `在「${domain}」上呈現${specific}`
+    : `「${domain}」之間存在明顯的節奏反差與變動張力，宜建立清晰邊界而非硬碰硬。`;
+}
+
 const SELF_XING = new Set(["辰", "午", "酉", "亥"]);
 
 function samePair(a: string, b: string, target: [string, string]): boolean {
@@ -275,7 +301,7 @@ export function analyzeBaziBranchInteractions(branches: string[]): BaziBranchInt
           element: liuHe.element,
           title: `${pA}${a} × ${pB}${b}（${liuHe.label}）`,
           lifeDomain: domain,
-          plainInsight: `這兩個宮位天生容易產生默契與向心力，代表「${domain}」之間能互相支援，遇到變動時也較容易找到緩衝與貴人。`,
+          plainInsight: `「${domain}」之間呈現${LIU_HE_INSIGHT[liuHe.label] || "天生默契與向心力，遇到變動時較容易找到緩衝與貴人。"}`,
         });
         pillarHarmonies[i].push(liuHe.label);
         pillarHarmonies[j].push(liuHe.label);
@@ -306,7 +332,7 @@ export function analyzeBaziBranchInteractions(branches: string[]): BaziBranchInt
           branches: [a, b],
           title: `${pA}${a} × ${pB}${b}（${a}${b}相沖）`,
           lifeDomain: domain,
-          plainInsight: `「${domain}」之間存在明顯的節奏反差與變動張力。相沖並非壞事，它帶來破框與移動的動能，提醒你在這兩端之間建立清晰邊界而非硬碰硬。`,
+          plainInsight: getChongInsight(a, b, domain),
         };
         tensions.push(item);
         tensionMeta.push({ item, idxA: i, idxB: j });
@@ -440,7 +466,14 @@ export function analyzeBaziBranchInteractions(branches: string[]): BaziBranchInt
 
     item.severityLevel = level;
     item.severityLabel = SEVERITY_LABELS[level];
-    if (mitigators.length > 0) item.mitigatedBy = mitigators;
+    if (mitigators.length > 0) {
+      item.mitigatedBy = mitigators;
+      if (level === 1) {
+        item.plainInsight = `${item.plainInsight}（已有${mitigators.slice(0, 2).join("、")}緩衝，屬輕微可解之張力，無須過度放大。）`;
+      }
+    } else if (level === 3) {
+      item.plainInsight = `${item.plainInsight}（緊貼無解第 3 級主張力，逢歲運引動時最容易轉化為關鍵轉折點。）`;
+    }
 
     if (level === 1) level1Count += 1;
     else if (level === 2) level2Count += 1;

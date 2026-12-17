@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.36] - 2026-12-17
+### Added & Improved
+- **八字刑沖元件全面升級 3 級定級與流年逐柱碰撞矩陣（`BaziInteractionsCard.tsx`）**：新增「原局八類定級 / 流年逐柱碰撞 / 相鄰時辰對照」三頁籤切換，可視化呈現 `L0–L3` 衝突定級總覽條、單項 `L1 輕微可解／L2 中度半損／L3 嚴重無解` 標籤與合解緩衝提示，並支援今年／明年即時切換檢視隔離式 `+rel.` 流年逐柱碰撞矩陣。
+- **解盤與預測敘事去模板化與多樣化（`baziInteractionsEngine.ts` / `predictiveForecastEngine.ts`）**：為六組六合與六組六沖撰寫專屬白話意象與定級語境（區分水火對沖、驛馬奔波、桃花門戶、庫墓開合等）；30 日預測逐日提示與 3 條可驗證預測卡片全面結合日主五行、喜用神、真實流日干支與流日十神，消除跨命盤重複套話。
+- **總覽頁、活盤 3D 舞台與 AI 匯出卡片全面接通新指標（`MasterOverviewPanel.tsx` / `PureWhite3DForecastStage.tsx` / `AiChartExportCard.tsx`）**：總覽頂部自動顯示三口徑時辰跨界提醒（`conventionVariance`）；3D 預測讀數條即時顯示當日真實流日干支（`流日 XX`）、`L2/L3` 碰撞標記、去極端值穩定準度與原局沖刑定級；AI 匯出卡片同步標示 `v2.1` 隔離事實層與條件式三階段推理協議。
+- **補齊跨命盤敘事多樣性回歸測試（`02-living-chart.mjs`）**：於 Test #86 新增不同命盤之預測語句差異斷言，防護樣板話術回退。
+
 ## [v12.35] - 2026-12-17
 ### Added & Improved
 - **流年／流日 × 原局逐柱碰撞事實層（`baziInteractionsEngine.ts`）**：結合 BaziQA 2024–2026 真題實測（96.0% 年份題命中直接歲運碰撞）與 `arXiv:2611.13597v2`（*Compute the Interactions, Not the Attributes*）實證結論，新增精準儒略日干支計算 `computeSexagenaryDayPillar` 與完全隔離原局雜訊之 `computeTransitNatalCollisions`（逐柱輸出伏吟、天剋地沖、一字雙沖、天干五合／相沖、六沖、相刑、自刑、六害、相破、六合、半合與明確「無」空位）。

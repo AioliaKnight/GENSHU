@@ -885,6 +885,26 @@ export async function run(ctx) {
         bundle.natalConflictSeverity.weightedTensionScore >= 0,
       "Predictive forecast bundle must expose graded natalConflictSeverity"
     );
+    // Verify cross-chart forecast statement diversity (distinct Day Master / xiYong yields distinct copy)
+    const altAnalysis = runUnifiedAnalysis({
+      ...sampleInput,
+      date: "1986-03-14",
+      time: "15:20",
+      gender: "female",
+    });
+    const altPrior = extractTenSystemPriorVector(altAnalysis);
+    const altLiving = computeBayesianLivingChart(altPrior, {});
+    const altBundle = buildPredictiveForecastBundle({
+      analysis: altAnalysis,
+      living: altLiving,
+      cosinor,
+      verifications: {},
+    });
+    assert.notEqual(
+      bundle.forecasts.map((f) => f.statement).join("|"),
+      altBundle.forecasts.map((f) => f.statement).join("|"),
+      "Distinct natal charts must produce personalized, non-boilerplate forecast statements"
+    );
   });
 
   // Test #87: Psychometric Lab Suite (OCEAN + Jung8 + Decision -> IRT-EAP Precision Gain)

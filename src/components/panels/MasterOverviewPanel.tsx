@@ -407,7 +407,9 @@ export function MasterOverviewPanel({
           <div className="xl:col-span-7 flex flex-col justify-between gap-4">
             <div className="space-y-4">
               {(data.bazi.trueSolar.dstApplied?.active ||
-                data.bazi.trueSolar.boundaryGuard?.nearShichenBoundary) && (
+                data.bazi.trueSolar.boundaryGuard?.nearShichenBoundary ||
+                data.bazi.trueSolar.conventionVariance?.hourPillarVaries ||
+                data.bazi.trueSolar.conventionVariance?.dayPillarVaries) && (
                 <div className="rounded-xl surface-elevated border border-[var(--accent-gold)]/40 px-3.5 py-2.5 text-xs space-y-1">
                   {data.bazi.trueSolar.dstApplied?.active && (
                     <div className="flex items-start gap-1.5 text-[var(--text-main)]">
@@ -422,6 +424,15 @@ export function MasterOverviewPanel({
                     <div className="flex items-start gap-1.5 text-[var(--text-main)]">
                       <AlertTriangle className="w-3.5 h-3.5 tone-cinnabar shrink-0 mt-0.5" />
                       <span>{data.bazi.trueSolar.boundaryGuard.warning}</span>
+                    </div>
+                  )}
+                  {data.bazi.trueSolar.conventionVariance?.note && (
+                    <div className="flex items-start gap-1.5 text-[var(--text-main)]">
+                      <ShieldAlert className="w-3.5 h-3.5 tone-brand shrink-0 mt-0.5" />
+                      <span>
+                        <strong>三口徑時辰核對：</strong>
+                        {data.bazi.trueSolar.conventionVariance.note}
+                      </span>
                     </div>
                   )}
                 </div>
