@@ -86,17 +86,17 @@ function renderStructuredCommentary(raw: string) {
         const pillTone =
           tag.includes("優勢") || tag.includes("流運")
             ? "pill-jade"
-            : tag.includes("盲點") || tag.includes("代價") || tag.includes("張力")
+            : tag.includes("盲點") || tag.includes("課題") || tag.includes("代價") || tag.includes("張力")
             ? "pill-cinnabar"
-            : tag.includes("結論")
+            : tag.includes("建議") || tag.includes("結論")
             ? "pill-gold"
             : "pill-indigo";
         return (
-          <div key={`${tag}-${i}`} className="space-y-1">
+          <div key={`${tag}-${i}`} className="space-y-1.5">
             <span className={`inline-flex px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wider ${pillTone}`}>
               {tag}
             </span>
-            <p className="text-[12.5px] leading-[1.85] text-[var(--text-main)]/92">
+            <p className="text-[13px] leading-[1.9] text-[var(--text-main)]/92">
               {body.trim()}
             </p>
           </div>
@@ -205,7 +205,7 @@ export function NatalChartPanel({
         sealLabel="卷六・西洋星盤"
         title="西洋本命星盤"
         icon={<Orbit className="w-4 h-4" />}
-        subtitle={`命主 ${deep.chartRuler.planetName}（${deep.chartRuler.house}宮・${deep.chartRuler.dignityTag}）｜${deep.lunarPhase.name.split("（")[0]} · ${deep.lunarPhase.archetype}`}
+        subtitle={`掌舵命主星為${deep.chartRuler.planetName}（落第 ${deep.chartRuler.house} 宮・${deep.chartRuler.dignityTag}），本命月相屬於「${deep.lunarPhase.name.split("（")[0]} · ${deep.lunarPhase.archetype}」型`}
         actions={
           <>
             <InfoExplainer
@@ -583,8 +583,13 @@ export function NatalChartPanel({
 
           {/* All 11 Planetary Chips */}
           <div className="surface-card rounded-xl p-4 space-y-2.5">
-            <div className="text-xs font-bold text-[var(--text-muted)]">
-              十大行星與真北交點落位（點擊切換天文儀焦點）
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
+              <div className="text-xs font-bold text-[var(--text-muted)]">
+                十大行星與真北交點落位（點擊切換天文儀焦點）
+              </div>
+              <span className="text-[10px] text-[var(--text-muted)]/85">
+                新手三步：先看日月升 → 點行星看白話 → 下方八大頁籤看歲運
+              </span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {chart.planets.map((p) => {

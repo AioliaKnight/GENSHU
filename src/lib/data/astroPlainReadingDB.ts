@@ -281,3 +281,65 @@ export const COMMENTARY_OPENERS = {
     "執行節奏直接乾脆，適合開局與推進；搭配一位擅長覆盤的夥伴會更如虎添翼。",
   ],
 } as const;
+
+/**
+ * Varied plain-language dignity comments (3 per status tag) to eliminate repetitive
+ * phrasing when multiple classical planets share the same dignity tier.
+ */
+export const DIGNITY_COMMENT_VARIANTS: Record<
+  PlanetDignityReport["statusTag"],
+  readonly [string, string, string]
+> = {
+  入廟: [
+    "這顆星就像回到自己最熟悉的主場，不需要太多外力推動，就能自然展現穩定實力與掌控感。",
+    "在自家地盤上運作起來格外順手，面對相關課題時通常心裡很有底，不太容易被外界帶偏。",
+    "資源與主導權都在自己手上，屬於只要願意持續投入，就很難做差的核心優勢。",
+  ],
+  旺相: [
+    "像站上光線剛剛好的舞台，這項特質容易被看見與放大，關鍵時刻常有亮眼表現。",
+    "自帶一股讓人眼睛一亮的加成效果，在對應領域推進時特別容易累積口碑與代表作。",
+    "表現欲與能見度都在高檔，記得適時收斂節奏，就能把短期爆發轉成長期實力。",
+  ],
+  三分: [
+    "處在相對友善的支援環境裡，平時不太需要硬拚，關鍵時刻往往能順勢接到助力。",
+    "像帶著順風的同盟關係，和團隊協作或長期累積時，通常會比自己想像中順暢許多。",
+    "能量銜接起來很舒服，屬於細水長流型的好底子，穩定經營就能看見複利效果。",
+  ],
+  遊走: [
+    "既沒有天生主場紅利，也沒有明顯束縛，最後會發揮成什麼樣子，全看你後天怎麼培養與引導。",
+    "狀態比較中性靈活，像一張可塑性很高的白紙，跟著習慣與合作對象的節奏會有截然不同的表現。",
+    "這裡沒有既定劇本限制你，只要找到合適的環境與節奏，反而能走出很具個人特色的路線。",
+  ],
+  落陷: [
+    "剛接觸相關課題時容易覺得比別人吃力或委屈，但一旦跨過摸索期，往往會練出極深的洞察與韌性。",
+    "這顆星在陌生環境裡需要花比較多力氣適應，別拿別人的速成標準壓自己，走穩自己的節奏最重要。",
+    "前期容易有「明明很努力卻沒立刻看到回報」的挫折感，其實它正在替你磨出別人學不來的基本功。",
+  ],
+  失勢: [
+    "照著傳統方法做容易卡關，反而非常適合換條非典型路線，用創意或團隊互補來反客為主。",
+    "這裡比較像拿不趁手的工具解題，單靠硬撐會很累；學會借助其他優勢與夥伴，效果會好上很多。",
+    "天生不愛走制式套路，雖然早期摸索成本較高，但只要找到適合自己的解法，反而特別容易做出差異化。",
+  ],
+};
+
+export function pickDignityComment(
+  statusTag: PlanetDignityReport["statusTag"],
+  dispositorZh: string,
+  seed: number,
+  inJoy: boolean
+): string {
+  const variants = DIGNITY_COMMENT_VARIANTS[statusTag];
+  const base = variants[Math.abs(seed) % variants.length];
+  const joyTail = inJoy ? "再加上它剛好落在自己的「喜樂宮」，運作起來會更有如魚得水的輕鬆感。" : "";
+  const dispTail =
+    statusTag === "落陷" || statusTag === "失勢" || statusTag === "遊走"
+      ? `日常裡也可以多善用${dispositorZh}的長處來從旁支援。`
+      : "";
+  return `${base}${dispTail}${joyTail}`;
+}
+
+export const CAREER_BRIDGE_VARIANTS: readonly [string, string, string] = [
+  "換成白話來說，精神點告訴你「哪裡值得主動拼搏」，福點則指出「順勢接到好機會與回報的出口」。",
+  "實戰上可以把精神點當成你最該深耕的主戰場，而福點則是讓成果自然變現的舞台。",
+  "簡單記一個原則：先在精神點所在的領域把專業做紮實，福點自然會替你把資源與好運接進來。",
+];

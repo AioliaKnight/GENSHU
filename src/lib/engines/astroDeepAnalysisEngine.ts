@@ -18,7 +18,7 @@ import {
   describeWeakDignityCareerRisk,
 } from "../data/astroLotsAndHousesDB";
 import { norm360 } from "../utils/astroCore";
-import { COMMENTARY_OPENERS } from "../data/astroPlainReadingDB";
+import { CAREER_BRIDGE_VARIANTS, COMMENTARY_OPENERS, pickDignityComment } from "../data/astroPlainReadingDB";
 
 export type TraditionalPlanetKey =
   | "Sun"
@@ -460,16 +460,12 @@ export function buildAstroDeepAnalysis(
 
     const sectLabel = k === "Mercury" ? "中性雙棲" : inSect ? "得時順流" : "逆時磨練";
 
-    const plainComment =
-      statusTag === "入廟"
-        ? `在自家主場發揮自如（+${score}），資源自主性與穩定度極高${inJoy ? "，且入喜樂宮事半功倍" : ""}。`
-        : statusTag === "旺相"
-        ? `如獲貴賓禮遇（+${score}），外在能見度與爆發表現特別突出${inJoy ? "，且入喜樂宮加持" : ""}。`
-        : statusTag === "三分"
-        ? `獲同象元素奧援（+${score}），在團隊協作與長期運作中展現穩健助力。`
-        : statusTag === "失勢" || statusTag === "落陷"
-        ? `處於非典型位置（${score}），無法靠慣性躺贏，反而容易鍛鍊出反共識的獨特破局能力；須靠定位星【${PLANET_ZH_NAME[ruler]}】協作接應。`
-        : `能量中性靈活（${score}），表現高度仰賴定位星【${PLANET_ZH_NAME[ruler]}】與相位牽引${inJoy ? "（入喜樂宮加分）" : ""}。`;
+    const plainComment = pickDignityComment(
+      statusTag,
+      PLANET_ZH_NAME[ruler],
+      k.charCodeAt(0) + house + ZODIAC_ORDER.indexOf(sign as (typeof ZODIAC_ORDER)[number]),
+      inJoy
+    );
 
     return {
       key: k,
@@ -526,7 +522,7 @@ export function buildAstroDeepAnalysis(
     sign: crRep?.sign || chart.ascendantSign,
     house: chartRulerHouse,
     dignityTag: crRep?.statusTag || "遊走",
-    summary: `上升${chart.ascendantSign}的古典命主星為【${PLANET_ZH_NAME[chartRulerKey]}】（${crRep?.sign}・${crRep?.statusTag}／${crRep?.sectLabel}）。${CHART_RULER_HOUSE_DESC[chartRulerHouse] || ""}`,
+    summary: `你的上升落在${chart.ascendantSign}，整張星盤的掌舵主星是${PLANET_ZH_NAME[chartRulerKey]}，目前落在${crRep?.sign}、狀態為「${crRep?.statusTag}」（${crRep?.sectLabel}）。${CHART_RULER_HOUSE_DESC[chartRulerHouse] || ""}`,
   };
 
   // 5. Hellenistic Lots / Arabic Parts (mdnm/kaabalah lots.ts + stellium)
@@ -789,28 +785,29 @@ export function buildAstroDeepAnalysis(
       }`
     : `當令主限由交點軸線主導，此階段容易出現非預期際遇與賽道轉折，宜順勢汰舊換新。`;
 
+  const careerBridge = CAREER_BRIDGE_VARIANTS[(ascIdx + sData.house + fData.house) % CAREER_BRIDGE_VARIANTS.length];
   const masterCommentary = {
     archetypeHeadline: `${sect.type === "diurnal" ? "日生" : "夜生"}${chart.sunSign} × ${lunarPhase.archetype}（命主${chartRuler.planetName}落第${chartRuler.house}宮）`,
-    coreIdentity: `【優勢明牌】${chart.bigThreeSummary} 本命屬「${lunarPhase.name}」，${lunarPhase.insight} ${chartRuler.summary}${
-      finalDispositor ? ` 全盤能量收束於定位核心【${finalDispositor}】，目標感集中。` : ""
-    } 【結構盲點】月亮落【${chart.moonSign}】，${moonEd.moonTruth} 【直斷結論】${bigThreeVerdict}`,
-    careerAndWealth: `【優勢明牌】天頂落【${chart.midheavenSign} ${chart.midheavenDegree}°】，${mcCareerNote} 精神點 ⊙ 落第 ${sData.house} 宮（你最能主動發力的志業方向）、福點 ⊗ 落第 ${fData.house} 宮（最容易順勢接到資源與回報的地方）；先天尊貴最強的【${strongestDignity.symbol}${strongestDignity.name}（${strongestDignity.statusTag}・第 ${strongestDignity.house} 宮）】${
+    coreIdentity: `【核心優勢】${chart.bigThreeSummary} 如果用月相來看你的行事氣質，你屬於「${lunarPhase.name}」型——${lunarPhase.insight}${chartRuler.summary}${
+      finalDispositor ? ` 值得一提的是，整張盤的能量最後都收束在${finalDispositor}身上，代表你的內在動力其實很集中，一旦鎖定目標就很能貫徹。` : ""
+    } 【留意盲點】情緒與安全感這塊主要看落在${chart.moonSign}的月亮：${moonEd.moonTruth} 【生活建議】${bigThreeVerdict}`,
+    careerAndWealth: `【核心優勢】你的事業天頂落在${chart.midheavenSign} ${chart.midheavenDegree}°，${mcCareerNote} ${careerBridge} 你這張盤的精神點落在第 ${sData.house} 宮、福點落在第 ${fData.house} 宮；再加上全盤表現最強的${strongestDignity.symbol}${strongestDignity.name}（第 ${strongestDignity.house} 宮，${strongestDignity.statusTag}）${
       tightestHarmony
-        ? `搭配【${tightestHarmony.planetA} ${tightestHarmony.type} ${tightestHarmony.planetB}（容許度 ${tightestHarmony.orb}°）】——${COMMENTARY_OPENERS.harmony[(ascIdx + sData.house) % COMMENTARY_OPENERS.harmony.length]}`
-        : "是你最省力、最容易打出代表作的核心王牌。"
-    } 【結構代價】${weakCareerRisk} 【直斷結論】把主攻火力集中在第 ${sData.house} 宮累積專業，再從第 ${fData.house} 宮變現，少用自己的短板去跟別人的主場硬拚。`,
-    tensionAndBreakthrough: `【結構張力】${
+        ? `，以及最和諧的「${tightestHarmony.planetA}與${tightestHarmony.planetB}${tightestHarmony.type}（誤差 ${tightestHarmony.orb}°）」——${COMMENTARY_OPENERS.harmony[(ascIdx + sData.house) % COMMENTARY_OPENERS.harmony.length]}`
+        : "，就是你最省力、也最容易做出代表作的優勢組合。"
+    } 【留意盲點】${weakCareerRisk} 【生活建議】聰明的策略是把主力時間押在第 ${sData.house} 宮累積不可取代的專業，再順勢從第 ${fData.house} 宮把成果轉成收入與資源，不需要拿自己的短板去跟別人的主場硬拚。`,
+    tensionAndBreakthrough: `【內在課題】${
       tightestTension
-        ? `全盤最明顯的摩擦點落在【${tightestTension.planetA} ${tightestTension.type} ${tightestTension.planetB}（容許度 ${tightestTension.orb}°）】，${tightestTension.note}${COMMENTARY_OPENERS.tension[(ascIdx + fData.house) % COMMENTARY_OPENERS.tension.length]}`
-        : "全盤雖少劇烈刑沖，平時推進相對順暢；只要刻意為自己設定有挑戰性的里程碑，就不容易陷入舒適圈停滯。"
-    } 【逆行與宗派】${
+        ? `整張盤最值得看懂的一組互動是「${tightestTension.planetA}與${tightestTension.planetB}${tightestTension.type}（誤差 ${tightestTension.orb}°）」。${tightestTension.note}${COMMENTARY_OPENERS.tension[(ascIdx + fData.house) % COMMENTARY_OPENERS.tension.length]}`
+        : "你的星盤少有劇烈的硬碰硬衝突，平常做事相對順暢；只要偶爾刻意替自己設定一點有挑戰性的目標，就能避免在舒適圈裡停太久。"
+    } 【節奏特質】${
       retroPlanets.length > 0
-        ? `本命帶 ${retroPlanets.length} 顆逆行行星（${retroPlanets.join("、")}），${COMMENTARY_OPENERS.retroSome[(ascIdx + retroPlanets.length) % COMMENTARY_OPENERS.retroSome.length]}`
-        : `本命無逆行行星，${COMMENTARY_OPENERS.retroNone[(ascIdx + sData.house) % COMMENTARY_OPENERS.retroNone.length]}`
-    } 依${sect.type === "diurnal" ? "日生盤" : "夜生盤"}宗派法則，【${sect.maleficContrary}】是你最須先設好界線與緩衝的地方。【直斷結論】把內在拉鋸轉成有明確終點的專案目標，壓力就會直接變成你的護城河。`,
-    timingGuidance: `【流運定調】依波斯古典「法達星限（Firdaria）」，實歲約 ${currentAge} 歲正行【${currentMajor.symbol}${currentMajor.zhName}主限（${currentMajor.startAge}–${currentMajor.endAge} 歲）】${
-      currentSub ? `×【${currentSub.symbol}${currentSub.zhName}次限】` : ""
-    }，主旋律為「${currentMajor.theme}」。【本命實況】${firdariaConditionNote} 【直斷結論】交叉比對希臘年主星小限與印度吠陀大運，三者同向即放大攻勢，方向分歧則先小步試水。`,
+        ? `你本命有 ${retroPlanets.length} 顆逆行行星（${retroPlanets.join("、")}）。${COMMENTARY_OPENERS.retroSome[(ascIdx + retroPlanets.length) % COMMENTARY_OPENERS.retroSome.length]}`
+        : `你本命沒有逆行行星。${COMMENTARY_OPENERS.retroNone[(ascIdx + sData.house) % COMMENTARY_OPENERS.retroNone.length]}`
+    } 以${sect.type === "diurnal" ? "日生盤" : "夜生盤"}的法則來說，${sect.maleficContrary.replace("（", "是").replace("）", "")}，平常只要先留好緩衝與底線就能避開大半消耗。 【生活建議】別把內在的拉鋸當成缺點，幫它找到一個具體、有截止日的任務去發揮，那股壓力就會轉化成你最可靠的推動力。`,
+    timingGuidance: `【流運節奏】如果從波斯古典的「法達星限」來看，你實歲約 ${currentAge} 歲，這幾年正走在「${currentMajor.symbol}${currentMajor.zhName}主限」（${currentMajor.startAge}–${currentMajor.endAge} 歲）${
+      currentSub ? `搭配「${currentSub.symbol}${currentSub.zhName}次限」` : ""
+    }，人生主旋律偏向「${currentMajor.theme}」。 【本命底盤】${firdariaConditionNote} 【生活建議】看運勢不用只盯單一系統：你可以接著切到「歲運・印度月宿」分頁，把法達星限、希臘小限年主星和印度吠陀大運放在一起對照——三邊方向一致時放心放大投入，有分歧時就先小步測試、保留彈性。`,
   };
 
   return {

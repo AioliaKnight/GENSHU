@@ -2,6 +2,17 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.98] - 2026-12-17
+
+### Improved — Fluent Narrative Astrology Copy, Greater Diversity & Reading UX
+- **Diversified Plain-Language Dignity Commentary (`astroPlainReadingDB.ts`, `astroDeepAnalysisEngine.ts`)**:
+  - Added `DIGNITY_COMMENT_VARIANTS` (3 distinct warm Traditional Chinese narratives per dignity tier: 入廟/旺相/三分/遊走/落陷/失勢) and `pickDignityComment()` so planets sharing the same status read naturally and distinctly instead of repeating identical sentences.
+  - Added `CAREER_BRIDGE_VARIANTS` to vary how Lot of Spirit and Lot of Fortune are explained in everyday language.
+- **Rewrote Master Commentary & Chart Ruler Prose into Cohesive Stories (`astroDeepAnalysisEngine.ts`)**:
+  - Smoothed out stiff bracketed tokens (`【...】`), slashes, and robotic dashes in `coreIdentity`, `careerAndWealth`, `tensionAndBreakthrough`, `timingGuidance`, and `chartRuler.summary`, replacing them with warm, natural, complete narrative paragraphs readable by beginners and experienced readers alike.
+- **Refined Reading Rhythm & Onboarding Hint (`NatalChartPanel.tsx`)**:
+  - Refined the Hero subtitle into a full plain-language sentence, bumped commentary body rhythm to `13px / leading-[1.9]`, aligned pill tag tones (`建議` / `課題` / `核心優勢` / `留意盲點`), and added a concise 3-step reading guide above the planetary selector grid.
+
 ## [v11.97] - 2026-12-17
 
 ### Improved — Plain-Language Astrology Interpretations & Text Diversity
