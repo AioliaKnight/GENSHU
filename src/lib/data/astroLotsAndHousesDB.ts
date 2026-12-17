@@ -89,6 +89,12 @@ const SIGN_ELEMENT_FLAVOR: Record<string, string> = {
   水: "風格偏細膩直覺、重情感共鳴與深度洞察",
 };
 
+const LOT_CONNECTORS = [
+  "這個位置帶著",
+  "落在此處代表你的節奏偏向",
+  "在這個星座與宮位裡，你的發揮方式多半是",
+] as const;
+
 export function describeArabicLotDetailed(
   lotKey: ArabicLotKey,
   sign: string,
@@ -96,8 +102,9 @@ export function describeArabicLotDetailed(
   house: number
 ): string {
   const houseTxt = HOUSE_LOT_MEANINGS[lotKey]?.[house] || "此宮位為該阿拉伯點能量匯聚處。";
-  const elFlavor = SIGN_ELEMENT_FLAVOR[element] || "";
-  return `落【${sign}・第 ${house} 宮】（${elFlavor}）：${houseTxt}`;
+  const elFlavor = (SIGN_ELEMENT_FLAVOR[element] || "自有節奏").replace(/^風格偏/, "");
+  const conn = LOT_CONNECTORS[(house + lotKey.charCodeAt(0)) % LOT_CONNECTORS.length];
+  return `落在${sign}第 ${house} 宮，${conn}${elFlavor}。${houseTxt}`;
 }
 
 export function describeMarsStressPattern(marsSign: string, marsHouse: number): string {
@@ -163,6 +170,12 @@ const ELEMENT_EXPRESSION_STYLE: Record<string, string> = {
   水: "以敏銳共情、深層洞察與情感連結展現",
 };
 
+const RETRO_INLINE_VARIANTS = [
+  "因為本命處於逆行狀態，這股能量傾向先在內心反覆推演確認後才表露，步調雖慢半拍卻特別有獨立見解。",
+  "本命逆行讓這顆星更習慣向內校驗，別人看你可能反應較內斂，其實你心裡早已盤算過好幾輪。",
+  "帶著本命逆行的內化特質，早期也許需要多點時間摸索，但成熟後的判斷與續航力反而比同齡人更穩。",
+] as const;
+
 export function describePlanetPlacement(
   planetKey: string,
   signName: string,
@@ -173,11 +186,180 @@ export function describePlanetPlacement(
   const roleInfo = PLANET_ROLE_SHORT[planetKey] || { role: "行星能量", arena: "核心生命場域" };
   const style = ELEMENT_EXPRESSION_STYLE[signElement] || "以獨特節奏展現";
   const houseTxt = HOUSE_SHORT_ARENA[house] || `第 ${house} 宮`;
-  const retroNote = isRetrograde
-    ? "（本命逆行℞：能量偏向先向內反芻校驗再出手，獨立見解強、後發先至）"
+  const seed = (planetKey.charCodeAt(0) + house + signName.charCodeAt(0)) % 4;
+  const retroTail = isRetrograde
+    ? ` ${RETRO_INLINE_VARIANTS[(planetKey.charCodeAt(0) + house) % RETRO_INLINE_VARIANTS.length]}`
     : "";
-  return `掌管「${roleInfo.role}」，落【${signName}（${signElement}象）】${style}，實際聚焦在${houseTxt}${retroNote}。`;
+
+  const templates = [
+    `負責你的${roleInfo.role}，落在${signElement}象的${signName}，平常多半${style}，並且把重心放在${houseTxt}。`,
+    `這顆星牽動著${roleInfo.arena}；透過${signName}的${signElement}象氣質，你會${style}，在${houseTxt}特別有感。`,
+    `當你面對${roleInfo.arena}時，落在${signName}的這股能量會${style}，直接影響你在${houseTxt}的日常表現。`,
+    `掌管${roleInfo.role}，因安放在${signName}（${signElement}象）而${style}，人生舞台主要集中在${houseTxt}。`,
+  ];
+  return `${templates[seed]}${retroTail}`;
 }
+
+/**
+ * Curated everyday-language narratives for 22 high-frequency classical & personal planet pairs.
+ * Key format: sorted `${p1}|${p2}` so order never matters.
+ */
+const CURATED_ASPECT_PAIR_STORIES: Record<
+  string,
+  { harmony: string; tension: string; fusion: string }
+> = {
+  "Moon|Sun": {
+    harmony: "你的理性目標與內在情緒節奏高度同頻，想做的事通常也是心裡舒服的事，表裡一致讓人很好信任。",
+    tension: "心裡想要的安全感與外在想追求的成就常會互相拉扯，學會在衝刺與休息間切分界線，內耗就會大幅減少。",
+    fusion: "意志與情緒完全綁在一起運作，投入一件在意的事時專注度極高，但也需要刻意拉開距離聽聽旁人視角。",
+  },
+  "Mercury|Sun": {
+    harmony: "思考邏輯與個人立場一致，講出來的話很有說服力，也很容易把想法整理成別人聽得懂的觀點。",
+    tension: "想法很多但有時太堅持己見，重要討論時多留一點傾聽空間，你的好點子反而更容易被採納。",
+    fusion: "自我認同與思維表達緊密相連，腦袋轉得快、表達慾強，很適合靠寫作、策劃或演說建立個人品牌。",
+  },
+  "Sun|Venus": {
+    harmony: "自帶親切好感與自然審美，在合作與社交場合容易讓人覺得相處起來很舒服，人緣就是你的隱形助力。",
+    tension: "有時會為了維持表面和氣而稍微委屈自己的主張，守住底線後，你的溫柔與品味反而更有份量。",
+    fusion: "個人魅力與審美風格高度重合，只要展現真實的自己與好品味，就能自然吸引同頻的夥伴與機會。",
+  },
+  "Mars|Sun": {
+    harmony: "想到就敢動手、執行力與自信互相撐腰，面對競爭或挑戰時特別能把企圖心轉成實際成果。",
+    tension: "求勝心強、節奏又快，遇到拖延或意見不合時容易心急上火；把這股衝勁導向明確目標就是最強推進器。",
+    fusion: "核心意志與行動爆發力合而為一，做事直爽有魄力，開局速度極快，記得偶爾替自己安排冷卻緩衝。",
+  },
+  "Jupiter|Sun": {
+    harmony: "天生帶著樂觀格局與貴人磁場，敢看大局也願意分享資源，往往能在關鍵轉折點順勢放大舞台。",
+    tension: "眼界高、胃口大，有時容易低估執行細節或同時答應太多事；先做小步驗證再放大投入會更穩贏。",
+    fusion: "自信心與擴張動能同步放大，極具感染力與號召力，只要腳踏實地把代表作做出來，舞台自然越做越大。",
+  },
+  "Saturn|Sun": {
+    harmony: "自律與自我要求替你築起極穩的底盤，做事可靠有擔當，屬於越資深越值錢、靠時間複利勝出的類型。",
+    tension: "內心常有一把嚴格的尺盯著自己，總覺得還可以做得更好；學會肯定階段性成果，實力其實遠比你以為的強。",
+    fusion: "責任感與個人意志緊緊綁在一起，早年可能比別人早熟辛苦，但熬過打底期後會擁有極強的抗壓與權威感。",
+  },
+  "Pluto|Sun": {
+    harmony: "骨子裡帶著沉穩的掌控力與危機翻盤韌性，遇到複雜局面不但不慌，反而最能展現壓場氣度。",
+    tension: "對掌控權與真實度要求極高，面對不合拍的環境容易產生深層對抗；把這股專注力投入高門檻專業最能發光。",
+    fusion: "意志極度集中且不甘平庸，一旦認定方向就會徹底投入並自我重塑，人生常有幾次脫胎換骨的大躍進。",
+  },
+  "Mercury|Moon": {
+    harmony: "理性分析與情緒感受銜接得很流暢，既能說出心裡真正的想法，也能聽懂別人話背後的弦外之音。",
+    tension: "心裡覺得不對勁、腦袋卻想講道理，兩種聲音常在內心打架；把感受寫下來整理，思緒立刻會清晰許多。",
+    fusion: "思考帶著濃厚的直覺與記憶溫度，記憶力與共情表達都很強，特別擅長用有故事感的方式打動人心。",
+  },
+  "Moon|Venus": {
+    harmony: "情緒溫潤、懂生活也懂照顧人，在親密關係與美學品味上很有天分，能把日常過得舒服又有質感。",
+    tension: "對愛與被照顧的期待比較細膩，容易為了討好或一時情緒消費買單；先安頓自己的需求，關係反而更甜。",
+    fusion: "情感安全感與審美愉悅合二為一，待人真誠體貼，很自然就能營造讓人想靠近的溫暖氛圍。",
+  },
+  "Mars|Moon": {
+    harmony: "內心想保護的人事物會直接轉成行動力，做事有熱度也有魄力，保護欲與執行速度都很到位。",
+    tension: "情緒一上來行動就容易跟著衝，或是悶著生氣讓身體先累垮；先深呼吸或動一動身體再回應，能省下很多摩擦。",
+    fusion: "感受直接、反應乾脆，愛恨分明不愛拐彎抹角，把這股熱血放進創作或運動會讓你非常有活力。",
+  },
+  "Jupiter|Moon": {
+    harmony: "內心寬厚、情緒復原力強，遇到低潮很快就能轉念，也很容易透過溫暖大方吸引貴人與好機會。",
+    tension: "心情好時容易過度承諾或太快信任，心情悶時又容易靠吃喝玩樂過度補償；守住生活節制感就非常順。",
+    fusion: "情感豐沛且自帶正向感染力，對家人朋友極具包容與照顧心，是很能帶給身邊人安心感的暖流。",
+  },
+  "Moon|Saturn": {
+    harmony: "情緒穩定度高、遇事沉得住氣，在混亂時刻特別能讓人依靠，是經得起長跑考驗的可靠夥伴。",
+    tension: "習慣把脆弱和壓力往肚裡吞，總覺得要先扛好責任才配休息；練習向信任的人說出真實感受會輕鬆許多。",
+    fusion: "內在早熟而克制，對安全感與承諾看得很重，雖然慢熱，但一旦認定就會用長期行動默默守護到底。",
+  },
+  "Moon|Pluto": {
+    harmony: "情緒洞察力極深，一眼就能看穿氣氛背後的真實動機，經歷低谷後的心理修復與重生能力也非常強。",
+    tension: "對親密關係與安全感的感受特別強烈，容易在全心投入與防備緊抓間擺盪；建立穩定信任界線後力量驚人。",
+    fusion: "內心世界深邃而專注，不愛敷衍寒暄，渴望真正深刻的情感連結，也很適合從事心理、研究或療癒領域。",
+  },
+  "Mercury|Venus": {
+    harmony: "說話得體有分寸、文字帶著美感，在溝通談判、內容創作與品牌呈現上特別容易贏得好感。",
+    tension: "有時想兼顧道理與人情而猶豫不決，先把核心立場定下來，再用你的好語氣包裝會更有力量。",
+    fusion: "思維邏輯與審美直覺同步運作，講故事、寫文案、策展或商務公關都是你天生順手的強項。",
+  },
+  "Mars|Mercury": {
+    harmony: "腦袋轉得快、手腳也跟得上，從發想到落地的轉換效率極高，辯論與臨場反應都很俐落。",
+    tension: "思考一急說話容易太直接或不小心踩到別人痛點；重要對話前多停三秒，犀利觀點就能變成精準洞察。",
+    fusion: "思維像帶著引擎般高速運轉，表達一針見血、決策明快，非常適合快節奏專案、談判或策略攻堅。",
+  },
+  "Jupiter|Mercury": {
+    harmony: "學習力與整合視野俱佳，能把複雜概念用淺白又宏觀的方式講出來，教學、寫作與跨界溝通都很亮眼。",
+    tension: "腦中藍圖常常跑得比細節還快，偶爾會漏看小條款或同時開太多坑；配一份清單複核就能完美收尾。",
+    fusion: "思考格局開闊、好奇心旺盛，很擅長跨領域串聯靈感，常能說出讓人豁然開朗的獨到見解。",
+  },
+  "Mercury|Saturn": {
+    harmony: "邏輯嚴謹、講話算話，特別擅長把零散資訊整理成有條理的系統架構，專業公信力極高。",
+    tension: "思考時容易先看到風險或對自己的表達太苛求，別等想到一百分才開口，邊做邊修會順暢得多。",
+    fusion: "思維沉穩紮實、耐得住枯燥研究，適合做深度分析、制度設計、法律財務或長期知識累積。",
+  },
+  "Mars|Venus": {
+    harmony: "魅力與行動力配合得恰到好處，在感情裡既懂浪漫也敢主動，在工作上則能把好品味真正執行落地。",
+    tension: "想要和諧又想照自己節奏衝，關係裡常帶著強烈火花與拉扯；把這股張力導向共同創作會特別迷人。",
+    fusion: "審美熱情與行動魅力合而為一，對喜歡的人事物很有追求動力，個人風格鮮明且富有感染力。",
+  },
+  "Jupiter|Venus": {
+    harmony: "人緣、審美與資源運容易互相拉抬，待人慷慨大方，常在輕鬆愉快的交流中自然迎來好合作與財氣。",
+    tension: "享受生活與追求高質感的能力很強，但偶爾容易預算超支或太快給出過高期待；留點理財紀律就完美。",
+    fusion: "自帶豐盛優雅的親和氣場，懂享受也懂分享，在美學、品牌、社交與顧問領域特別容易如魚得水。",
+  },
+  "Saturn|Venus": {
+    harmony: "感情與合作都走細水長流路線，重品質不重熱鬧，雖然慢熱但承諾極有份量，財富也適合穩健累積。",
+    tension: "在感情與定價上容易過度謹慎或擔心自己不夠好；先相信自己的價值，你值得平等而舒服的對待。",
+    fusion: "審美偏經典耐看、關係講求真心與長久責任，寧缺勿濫的態度反而能替你篩出最可靠的長期夥伴。",
+  },
+  "Jupiter|Mars": {
+    harmony: "行動力遇上好格局，敢衝也能看準方向，非常適合開拓新市場、帶領專案突破或挑戰高成長目標。",
+    tension: "熱情上來時容易一口氣開太多戰線或步子邁太快；幫每次衝刺設好階段檢查點，爆發力會更持久。",
+    fusion: "企圖心與執行火力全面疊加，遇事不拖泥帶水、膽識過人，只要選對賽道就能跑出驚人加速度。",
+  },
+  "Mars|Saturn": {
+    harmony: "既有衝刺力又有煞車與耐力，能把長遠計畫一步步啃下來，是關鍵時刻最能扛壓成事的實幹派。",
+    tension: "常常一邊想立刻往前衝、一邊又覺得阻力重重像踩著煞車催油門；拆成小步驟穩定推進就能化阻為力。",
+    fusion: "爆發力被紀律濃縮成極高的專注耐力，雖然做事不走捷徑，但一旦出手就特別扎實、後勁驚人。",
+  },
+  "Jupiter|Saturn": {
+    harmony: "理想格局與現實落地取得絕佳平衡，既看得到大趨勢也算得清成本風險，很適合掌舵中長線事業版圖。",
+    tension: "內心常在「想大膽擴張」與「怕失控保守」之間拉鋸，用小規模試錯取代全押就能同時兼顧成長與安全。",
+    fusion: "把遠見落實成制度與長期資產的能力極強，每一步看似穩健，累積數年後往往能拉開極大差距。",
+  },
+};
+
+const ASPECT_FALLBACK_VARIANTS: Record<
+  "合相" | "六分相" | "四分刑" | "三分拱" | "二分沖",
+  readonly [string, string, string, string]
+> = {
+  合相: [
+    "{a}與{b}緊密疊加在一起，平常幾乎同時啟動，讓這兩股特質成為你最鮮明的個人招牌。",
+    "你的{a}和{b}綁成同一組開關，一發力就是雙倍聚焦，優點特別突出，也記得適時幫彼此留一點喘息空間。",
+    "{a}與{b}像站在同一個起跑點上並肩運作，思考與反應高度同步，給人的印象非常集中有記憶點。",
+    "這組結合讓{a}直接帶著{b}的色彩展現出來，能量集中度高，只要用對方向就特別容易做出個人特色。",
+  ],
+  三分拱: [
+    "{a}和{b}之間有條天生順暢的通道，兩邊幾乎不用刻意磨合就能互相助攻，是你最省力的原生天賦。",
+    "當你發揮{a}時，{b}往往會自然跟上支援，做起相關事情來特別順手，記得多累積作品把優勢變成實力。",
+    "這組和諧連動讓{a}與{b}相得益彰，平常不太需要用力硬撐就能運作得很流暢，是值得長期放大的長板。",
+    "{a}與{b}節奏合拍、彼此襯托，在對應的生活領域裡常有一種水到渠成的輕鬆感。",
+  ],
+  六分相: [
+    "{a}與{b}之間藏著一條好用的合作捷徑，只要你願意主動跨出第一步，兩股力量很快就能互相加分。",
+    "這組互動給了你很棒的彈性：把{a}的點子接上{b}的資源，往往能用相對省力的方式打開新局。",
+    "{a}和{b}屬於需要你主動點火的順手優勢，平時不張揚，關鍵時刻派上場卻特別靈光。",
+    "當你刻意結合{a}與{b}一起運用時，常常能激盪出比單打獨鬥更好的效果與人際助力。",
+  ],
+  四分刑: [
+    "{a}與{b}各自有不同步調，前期容易在選擇或節奏上互相拉扯，但一旦找到折衷規則，反而會練出極強的破局實力。",
+    "這組互動像一對互相督促的教練，讓{a}和{b}不能偷懶停在舒適圈；把摩擦拆解成具體行動，成長幅度最驚人。",
+    "平常偶爾會覺得{a}想要的和{b}能配合的不太一樣，別急著二選一，學會分時段滿足兩邊就會順暢很多。",
+    "{a}與{b}之間的張力會逼你長出解決複雜問題的手感，看似卡關的地方，其實正藏著你最有成就感的突破口。",
+  ],
+  二分沖: [
+    "{a}與{b}像天平的兩端隔空對話，你常會在兩種需求之間擺盪，或透過合作對象看見自己忽略的那一面。",
+    "這組對望提醒你在{a}和{b}之間找到動態平衡，不必委屈任何一邊，輪流照顧好兩端就能把視野拉得更開。",
+    "有時你會覺得{a}往左拉、{b}往右拉，這其實是在幫你練出兼顧全局的客觀度，站高一點看就能同時雙贏。",
+    "{a}與{b}互相照見彼此的盲點，學會欣賞這股拉鋸帶來的完整視角，人際與決策都會變得更成熟從容。",
+  ],
+};
 
 export function describeAspectPair(
   planetAKey: string,
@@ -185,22 +367,19 @@ export function describeAspectPair(
   aspectType: "合相" | "六分相" | "四分刑" | "三分拱" | "二分沖",
   nature: "和諧" | "張力" | "融合"
 ): string {
+  const pairKey = [planetAKey, planetBKey].sort().join("|");
+  const curated = CURATED_ASPECT_PAIR_STORIES[pairKey];
+  if (curated) {
+    if (aspectType === "合相" || nature === "融合") return curated.fusion;
+    if (nature === "和諧") return curated.harmony;
+    return curated.tension;
+  }
+
   const a = PLANET_ROLE_SHORT[planetAKey]?.role || "前星動能";
   const b = PLANET_ROLE_SHORT[planetBKey]?.role || "後星動能";
-
-  if (aspectType === "合相" || nature === "融合") {
-    return `「${a}」與「${b}」高度疊加共振，兩股特質幾乎同步啟動，表現力極為集中鮮明。`;
-  }
-  if (aspectType === "三分拱") {
-    return `「${a}」與「${b}」天然順流互助，兩者幾乎無阻力串聯，是最省力的原生優勢通道。`;
-  }
-  if (aspectType === "六分相") {
-    return `「${a}」與「${b}」具備良性協作契機，只要主動投入行動就能互相放大成果。`;
-  }
-  if (aspectType === "四分刑") {
-    return `「${a}」與「${b}」容易在節奏或標準上互相拉扯摩擦，刻意建立折衷規則後反而會轉為最強突破動能。`;
-  }
-  return `「${a}」與「${b}」呈現兩極對望，容易在兩端之間擺盪或透過他人投射體會，關鍵在於兼顧雙方而非偏廢一端。`;
+  const pool = ASPECT_FALLBACK_VARIANTS[aspectType] || ASPECT_FALLBACK_VARIANTS["二分沖"];
+  const seed = (planetAKey.charCodeAt(0) * 7 + planetBKey.charCodeAt(0) * 13 + aspectType.charCodeAt(0)) % pool.length;
+  return pool[seed].replace("{a}", a).replace("{b}", b);
 }
 
 const MC_CAREER_TRACK: Record<string, string> = {
@@ -240,5 +419,5 @@ export function describeWeakDignityCareerRisk(
     Saturn: "容易對長期責任感到壓力沉重或過度保守，把大目標拆成可驗證的季度節點最能穩步突破。",
   };
   const specific = riskByPlanet[planetKey] || "此星體處於非典型落位，推進相關事務時須刻意建立檢核清單與外部協作。";
-  return `尊貴偏弱的【${planetName}（${sign}・${statusTag}・第 ${house} 宮）】提醒：${specific}`;
+  return `需要多留心的是落在${sign}第 ${house} 宮、狀態屬「${statusTag}」的${planetName}：${specific}`;
 }

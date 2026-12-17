@@ -2,6 +2,16 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.99] - 2026-12-17
+
+### Added — Expanded Astrology Narrative Databases & Multi-Variant Synthesizers
+- **Curated 23 High-Frequency Planet-Pair Aspect Narratives (`src/lib/data/astroLotsAndHousesDB.ts`)**:
+  - Added `CURATED_ASPECT_PAIR_STORIES` (23 core Sun/Moon/Mercury/Venus/Mars/Jupiter/Saturn/Pluto pairs × 3 dynamics: `harmony`, `tension`, `fusion` = 69 tailored natural-language readings) replacing repetitive generic aspect templates.
+  - Added `ASPECT_FALLBACK_VARIANTS` (4 distinct narrative templates × 5 aspect types = 20 fallback phrasings) for outer-planet and North Node pairs, plus 4-variant `describePlanetPlacement`, 3-variant retrograde tails, and smoother `describeArabicLotDetailed` & `describeWeakDignityCareerRisk` phrasing.
+- **Expanded Plain-Language Astrology Reading Bank (`src/lib/data/astroPlainReadingDB.ts`)**:
+  - Doubled `PLANET_PLAIN_VOICE` coverage across all 11 celestial bodies to 4 varied daily-life scenes and 4 practical growth tips each (+44 new natural sentences).
+  - Doubled `HOUSE_PLAIN_ARENA` reflective prompts to 2 varied questions per house (+12 new prompts), expanded `COMMENTARY_OPENERS` to 20 natural openers and `CAREER_BRIDGE_VARIANTS` to 5 bridges, and added 3 varied `oneLineVerdict` sentence structures in `buildDynamicPlanetReading()`.
+
 ## [v11.98] - 2026-12-17
 
 ### Improved — Fluent Narrative Astrology Copy, Greater Diversity & Reading UX
