@@ -2,6 +2,16 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.94] - 2026-12-17
+
+### Fixed & Improved — Zero-Clip Mascot Speech Bubbles & Inline Hero Whisper Card
+- **Eliminated Hero Mascot Speech Bubble Clipping & Date Overlap (`AppHomeClient.tsx`, `GenshuMascotScene.tsx`)**:
+  - Replaced the overlapping `absolute bottom-full` bubble inside the App Home Hero greeting card with a dedicated zero-clip inline Song-edition whisper card positioned cleanly between the greeting row and the active profile card, with a subtle upward pointer caret aimed at the mascot and a one-tap dismiss button (`X`).
+  - Prevents the speech bubble from covering `未申時` / `12/17` / `雲端已連` or getting clipped by the Hero card's top border.
+- **Upgraded `GenshuMascotScene` Bubble Positioning & Visual Polish (`GenshuMascotScene.tsx`)**:
+  - Added `bubblePlacement` (`"top"` | `"bottom"`), `showFloatingBubble`, and `onBubbleChange` props for flexible container-safe rendering.
+  - Added directional hairline pointer carets, viewport-clamped `max-w-[min(248px,calc(100vw-3rem))]` width, and `z-50` elevation (strictly CIS v6.2 zero-shadow).
+
 ## [v11.93] - 2026-12-17
 
 ### Changed — Mascot Dialogue Expansion, 36-Episode Trio Mini-Theater & Mystery Box Removal

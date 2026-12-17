@@ -74,7 +74,7 @@ import {
 } from "@/lib/mascot/companionAchievements";
 import type { MascotId } from "@/lib/mascot/genshuTrioProfile";
 import { MASCOT_LEVEL_UP_QUOTES, resolveCompanionBondTier } from "@/lib/mascot/mascotCompanionBank";
-import { GenshuMascotScene } from "@/components/common/GenshuMascotScene";
+import { GenshuMascotScene, type MascotBubblePayload } from "@/components/common/GenshuMascotScene";
 import {
   buildDailyNotificationCopy,
   computeDailyBriefing,
@@ -296,6 +296,7 @@ export function AppHomeClient() {
   const [showAchievementsModal, setShowAchievementsModal] = useState(false);
   const [achievementsModalTab, setAchievementsModalTab] = useState<"checkin" | "achievements">("checkin");
   const [activeMascot, setActiveMascot] = useState<MascotId>("yaoni");
+  const [heroMascotWhisper, setHeroMascotWhisper] = useState<MascotBubblePayload | null>(null);
   const [mascotBondXp, setMascotBondXp] = useState<MascotBondXpMap>({ ...DEFAULT_MASCOT_BOND_XP });
   const bondXp = mascotBondXp.xuanhu + mascotBondXp.shuhe + mascotBondXp.yaoni;
   const [sealStreak, setSealStreak] = useState<number>(0);
@@ -953,9 +954,52 @@ export function AppHomeClient() {
                       : "home-dusk"
                   }
                   size={68}
-                  bubbleAlign="right"
+                  showFloatingBubble={false}
+                  onBubbleChange={setHeroMascotWhisper}
                 />
               </div>
+
+              {/* Zero-Clip Inline Hero Mascot Whisper Drawer */}
+              <AnimatePresence>
+                {heroMascotWhisper && (
+                  <m.div
+                    key={`hero-whisper-${heroMascotWhisper.mascotName}`}
+                    role="status"
+                    initial={prefersReduced ? false : { opacity: 0, height: 0, y: -4 }}
+                    animate={{ opacity: 1, height: "auto", y: 0 }}
+                    exit={prefersReduced ? undefined : { opacity: 0, height: 0, y: -4 }}
+                    transition={{ duration: 0.22, ease: SONG_EASE }}
+                    className="overflow-visible"
+                  >
+                    <div className="relative rounded-xl surface-elevated border border-[var(--accent-brand)]/40 px-3.5 py-2.5 flex items-start justify-between gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="absolute -top-1.5 right-7 w-2.5 h-2.5 rotate-45 bg-[var(--bg-card-elevated)] border-t border-l border-[var(--accent-brand)]/40"
+                      />
+                      <m.p
+                        key={heroMascotWhisper.seq}
+                        initial={prefersReduced ? false : { opacity: 0.45, y: 2 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.16, ease: SONG_EASE }}
+                        className="relative text-xs font-serif-editorial text-[var(--text-main)] leading-relaxed"
+                      >
+                        <span className="tone-brand font-bold mr-1">
+                          {heroMascotWhisper.mascotName}：
+                        </span>
+                        <span>{heroMascotWhisper.text}</span>
+                      </m.p>
+                      <button
+                        type="button"
+                        onClick={() => setHeroMascotWhisper(null)}
+                        aria-label="關閉靈獸對話"
+                        className="relative shrink-0 p-0.5 rounded-md text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors cursor-pointer"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </m.div>
+                )}
+              </AnimatePresence>
 
               {/* Compact Embedded Active Profile & Primary Action */}
               <m.div

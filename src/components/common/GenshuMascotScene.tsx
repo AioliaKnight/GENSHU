@@ -185,6 +185,12 @@ function accentColorVar(accent: MascotAccent): string {
   return "var(--accent-brand)";
 }
 
+export interface MascotBubblePayload {
+  mascotName: string;
+  text: string;
+  seq: number;
+}
+
 export interface GenshuMascotSceneProps {
   scene: MascotSceneId;
   /** Visual width/height in pixels (default 62) */
@@ -196,6 +202,12 @@ export interface GenshuMascotSceneProps {
   /** Enable click/tap bounce + haptic + speech bubble (default true) */
   interactive?: boolean;
   bubbleAlign?: "left" | "center" | "right";
+  /** Render the floating bubble above or below the mascot (default "top") */
+  bubblePlacement?: "top" | "bottom";
+  /** Render the built-in floating bubble (set false when host renders it inline) */
+  showFloatingBubble?: boolean;
+  /** Optional callback fired when tap dialogue opens, cycles, or auto-dismisses */
+  onBubbleChange?: (payload: MascotBubblePayload | null) => void;
   className?: string;
 }
 
@@ -212,6 +224,9 @@ export function GenshuMascotScene({
   whisper,
   interactive = true,
   bubbleAlign = "right",
+  bubblePlacement = "top",
+  showFloatingBubble = true,
+  onBubbleChange,
   className = "",
 }: GenshuMascotSceneProps) {
   const prefersReduced = useReducedMotion();
@@ -230,6 +245,8 @@ export function GenshuMascotScene({
   const tapCountRef = useRef(0);
   const timerRef = useRef<number | null>(null);
   const pokeControls = useAnimationControls();
+  const onBubbleChangeRef = useRef(onBubbleChange);
+  onBubbleChangeRef.current = onBubbleChange;
 
   // Keep whisper cursor fresh when scene switches
   useEffect(() => {
@@ -254,25 +271,31 @@ export function GenshuMascotScene({
 
     // Pick next dialogue: rotate across scene whispers, playful animal banter,
     // and goofy/absurd jokes so every tap feels lively, cute, and unpredictable.
+    let nextText = whisper || spec.whispers[0] || "";
     if (!whisper) {
       const slot = tapNum % 4;
       if (slot === 0 && jokePool.length > 0) {
-        const line = jokePool[jokeCursorRef.current % jokePool.length];
+        nextText = jokePool[jokeCursorRef.current % jokePool.length];
         jokeCursorRef.current += 1;
-        setActiveLine(line);
+        setActiveLine(nextText);
       } else if (slot === 2 && banterPool.length > 0) {
-        const line = banterPool[banterCursorRef.current % banterPool.length];
+        nextText = banterPool[banterCursorRef.current % banterPool.length];
         banterCursorRef.current += 1;
-        setActiveLine(line);
+        setActiveLine(nextText);
       } else {
-        const line = spec.whispers[sceneCursorRef.current % spec.whispers.length];
+        nextText = spec.whispers[sceneCursorRef.current % spec.whispers.length];
         sceneCursorRef.current += 1;
-        setActiveLine(line);
+        setActiveLine(nextText);
       }
     }
 
-    setLineSeq((s) => s + 1);
+    setLineSeq(tapNum);
     setShowBubble(true);
+    onBubbleChangeRef.current?.({
+      mascotName: character.nameZh,
+      text: nextText,
+      seq: tapNum,
+    });
 
     // Zero-flicker elastic squash-and-stretch hop (never unmounts <img> or dips opacity)
     if (!prefersReduced) {
@@ -295,7 +318,10 @@ export function GenshuMascotScene({
     }
 
     if (timerRef.current) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setShowBubble(false), 5200);
+    timerRef.current = window.setTimeout(() => {
+      setShowBubble(false);
+      onBubbleChangeRef.current?.(null);
+    }, 5600);
   };
 
   const bubbleAlignClass =
@@ -304,6 +330,21 @@ export function GenshuMascotScene({
       : bubbleAlign === "center"
       ? "left-1/2 -translate-x-1/2"
       : "right-0";
+
+  const bubblePlacementClass =
+    bubblePlacement === "bottom" ? "top-full mt-2.5" : "bottom-full mb-2.5";
+
+  const caretAlignClass =
+    bubbleAlign === "left"
+      ? "left-5"
+      : bubbleAlign === "center"
+      ? "left-1/2 -translate-x-1/2"
+      : "right-5";
+
+  const caretPlacementClass =
+    bubblePlacement === "bottom"
+      ? "-top-1 border-t border-l"
+      : "-bottom-1 border-b border-r";
 
   const motionProps = prefersReduced ? undefined : getMotionForPreset(spec.motion, active);
 
@@ -407,29 +448,43 @@ export function GenshuMascotScene({
       )}
 
       {/* Auto-Dismissing Song-Edition Whisper Bubble (stays mounted during rapid taps) */}
-      <AnimatePresence>
-        {showBubble && (
-          <m.div
-            role="status"
-            initial={prefersReduced ? false : { opacity: 0, y: 6, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={prefersReduced ? undefined : { opacity: 0, y: 4, scale: 0.95 }}
-            transition={{ duration: 0.22, ease: SONG_EASE }}
-            className={`absolute bottom-full mb-2 z-40 w-max max-w-[248px] px-3 py-2 rounded-xl surface-card border border-[var(--border-strong)] text-[11.5px] font-serif-editorial text-[var(--text-main)] leading-relaxed pointer-events-none ${bubbleAlignClass}`}
-          >
-            <m.span
-              key={lineSeq}
-              initial={prefersReduced ? false : { opacity: 0.45, y: 2 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.16, ease: SONG_EASE }}
-              className="block"
+      {showFloatingBubble && (
+        <AnimatePresence>
+          {showBubble && (
+            <m.div
+              role="status"
+              initial={
+                prefersReduced
+                  ? false
+                  : { opacity: 0, y: bubblePlacement === "bottom" ? -5 : 6, scale: 0.95 }
+              }
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={
+                prefersReduced
+                  ? undefined
+                  : { opacity: 0, y: bubblePlacement === "bottom" ? -4 : 4, scale: 0.96 }
+              }
+              transition={{ duration: 0.2, ease: SONG_EASE }}
+              className={`absolute z-50 w-max max-w-[min(248px,calc(100vw-3rem))] px-3 py-2 rounded-xl bg-[var(--bg-card-elevated)] border border-[var(--border-strong)] text-[11.5px] font-serif-editorial text-[var(--text-main)] leading-relaxed pointer-events-none ${bubblePlacementClass} ${bubbleAlignClass}`}
             >
-              <span className="tone-brand font-bold mr-1">{character.nameZh}：</span>
-              <span>{currentWhisper}</span>
-            </m.span>
-          </m.div>
-        )}
-      </AnimatePresence>
+              <span
+                aria-hidden="true"
+                className={`absolute w-2 h-2 rotate-45 bg-[var(--bg-card-elevated)] border-[var(--border-strong)] ${caretPlacementClass} ${caretAlignClass}`}
+              />
+              <m.span
+                key={lineSeq}
+                initial={prefersReduced ? false : { opacity: 0.45, y: 2 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.16, ease: SONG_EASE }}
+                className="relative block"
+              >
+                <span className="tone-brand font-bold mr-1">{character.nameZh}：</span>
+                <span>{currentWhisper}</span>
+              </m.span>
+            </m.div>
+          )}
+        </AnimatePresence>
+      )}
     </div>
   );
 }
