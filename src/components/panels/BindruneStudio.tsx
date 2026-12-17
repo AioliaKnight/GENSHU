@@ -640,7 +640,7 @@ export function BindruneStudio({
             >
               {previewBackdrop === "lockscreen" ? (
                 /* Realistic 9:16 Phone Lockscreen Live Mockup */
-                <div className="relative mx-auto w-[224px] sm:w-[244px] aspect-[9/16] rounded-[34px] p-[7px] bg-[#1a1816] border-[2px] border-[#c4aa80]/45 shadow-xl">
+                <div className="relative mx-auto w-[224px] sm:w-[244px] aspect-[9/16] rounded-[34px] p-[7px] bg-[#1a1816] border-[2px] border-[#c4aa80]/55">
                   <div className="relative w-full h-full rounded-[27px] overflow-hidden bg-[#0a0a10]">
                     <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-20 w-16 h-4 rounded-full bg-black/90" />
                     <div

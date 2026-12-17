@@ -10,7 +10,7 @@
 flowchart TB
   subgraph Client["Browser / PWA Client (Next.js 16.5 + React 19 + CIS v6.2)"]
     Routes["src/app/ · / × /home × /brand + 20 條 SSG 專館 + /login・法務頁 + 動態 OG 圖"]
-    Shell["StudioAppClient.tsx\n6 層 19 卷導覽 · 5 格互斥行動底欄 · 統一真太陽時生辰表單"]
+    Shell["StudioAppClient.tsx\n6 層 20 卷導覽 · 5 格互斥行動底欄 · 統一真太陽時生辰表單"]
     Layer12["Layer 01–02 總論與論證\n全盤總覽 / 個人專論 / 十脈 6×10 驗證 / 45 年 K 線 / 三脈合盤 / 專屬擇吉 / 活盤實驗室"]
     Layer34["Layer 03–04 東西十脈專館\n八字 / 紫微 / 易經梅花河洛 / 奇門六壬 / 京房六爻 / 玄空風水\nNASA 星盤×七政×ACG / 人類圖×基因天命 / 78 實圖塔羅 / 3D 卡巴拉 / 古弗薩克盧恩×靈數"]
     Layer6["Layer 06 造物工坊與電商漏斗\n開運水晶手串 / Bindrune 合體符印×微刺青 / 康熙五格命名"]

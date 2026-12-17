@@ -415,7 +415,7 @@ export function GenshuMascotScene({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReduced ? undefined : { opacity: 0, y: 4, scale: 0.95 }}
             transition={{ duration: 0.22, ease: SONG_EASE }}
-            className={`absolute bottom-full mb-2 z-40 w-max max-w-[248px] px-3 py-2 rounded-xl surface-card border border-[var(--border-strong)] shadow-sm text-[11.5px] font-serif-editorial text-[var(--text-main)] leading-relaxed pointer-events-none ${bubbleAlignClass}`}
+            className={`absolute bottom-full mb-2 z-40 w-max max-w-[248px] px-3 py-2 rounded-xl surface-card border border-[var(--border-strong)] text-[11.5px] font-serif-editorial text-[var(--text-main)] leading-relaxed pointer-events-none ${bubbleAlignClass}`}
           >
             <m.span
               key={lineSeq}
@@ -472,7 +472,7 @@ export function MascotTrioGalleryModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl max-h-[86dvh] flex flex-col rounded-2xl surface-card border border-[var(--border-strong)] shadow-xl overflow-hidden"
+        className="w-full max-w-3xl max-h-[86dvh] flex flex-col rounded-2xl surface-card border border-[var(--border-strong)] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

@@ -334,7 +334,7 @@ export function PwaNotificationCenterModal({
             即時依所選頻道生成
           </span>
         </div>
-        <div className="rounded-2xl surface-card border border-[var(--border-strong)]/80 p-3.5 shadow-sm">
+        <div className="rounded-2xl surface-card border border-[var(--border-strong)]/80 p-3.5">
           <div className="flex items-start gap-3">
             <div className="shrink-0 mt-0.5">
               <BrandEmblem size={36} kiln="flagship" />
@@ -404,7 +404,7 @@ export function PwaNotificationCenterModal({
                     checked ? "bg-[var(--accent-brand)] justify-end" : "bg-[var(--border-strong)]/60 justify-start"
                   }`}
                 >
-                  <span className="w-4.5 h-4.5 rounded-full bg-white shadow-sm block" />
+                  <span className="w-4.5 h-4.5 rounded-full bg-white border border-[var(--border-subtle)] block" />
                 </span>
               </button>
             );

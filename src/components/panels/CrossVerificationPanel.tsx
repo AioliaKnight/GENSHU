@@ -1643,7 +1643,7 @@ export function CrossVerificationPanel({
                       onClick={() => setActiveDialecticIdx(idx)}
                       className={`rounded-xl px-3 py-2.5 text-left transition-all cursor-pointer border min-h-[78px] flex flex-col justify-between ${
                         isActive
-                          ? "btn-imperial border-transparent shadow-sm"
+                          ? "btn-imperial border-transparent"
                           : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-accent)]"
                       }`}
                     >

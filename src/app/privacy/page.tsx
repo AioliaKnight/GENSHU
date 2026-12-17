@@ -11,7 +11,7 @@ import {
 import { SITE_URL } from "@/lib/seoRoutes";
 
 export const metadata: Metadata = {
-  title: `隱私權保護政策（Privacy Policy）｜${LEGAL_META.brandName}`,
+  title: "隱私權保護政策（Privacy Policy）",
   description:
     "GENSHU · 玄樞 隱私權保護政策：本機優先零追蹤架構、Apple App Store 與 Google Play 資料安全揭露、裝置權限說明、兒童隱私保護與一鍵資料刪除機制。",
   alternates: { canonical: "/privacy" },

@@ -277,7 +277,7 @@ export function InteractiveAstrolabeOrb({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReduced ? undefined : { opacity: 0, y: 4, scale: 0.95 }}
             transition={{ duration: 0.22, ease: SONG_EASE }}
-            className={`absolute bottom-full mb-2 z-40 w-max max-w-[200px] px-3 py-1.5 rounded-xl surface-card border border-[var(--border-strong)] shadow-sm text-[11px] font-serif-editorial text-[var(--text-main)] leading-snug pointer-events-none ${cueAlignClass}`}
+            className={`absolute bottom-full mb-2 z-40 w-max max-w-[200px] px-3 py-1.5 rounded-xl surface-card border border-[var(--border-strong)] text-[11px] font-serif-editorial text-[var(--text-main)] leading-snug pointer-events-none ${cueAlignClass}`}
           >
             {cue}
           </m.div>
@@ -410,7 +410,7 @@ export function CelestialCalibrationMandala({
             ? { duration: 0.65, ease: SONG_EASE }
             : { duration: 2.2, repeat: Infinity, ease: "easeInOut" }
         }
-        className="relative z-10 w-16 h-16 rounded-full surface-elevated border border-[var(--border-strong)]/80 flex items-center justify-center shadow-sm"
+        className="relative z-10 w-16 h-16 rounded-full surface-elevated border border-[var(--border-strong)]/80 flex items-center justify-center"
       >
         <BrandEmblem size={44} kiln="flagship" />
       </m.div>

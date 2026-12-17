@@ -9,7 +9,7 @@ import {
 import { SITE_URL } from "@/lib/seoRoutes";
 
 export const metadata: Metadata = {
-  title: `服務條款、訂閱規範與免責聲明（Terms of Service）｜${LEGAL_META.brandName}`,
+  title: "服務條款、訂閱規範與免責聲明（Terms of Service）",
   description:
     "GENSHU · 玄樞 服務條款、自動續訂與取消規範（符合 Apple App Store 3.1.2 與 Google Play 計費政策）、反宿命論免責聲明與智慧財產權條款。",
   alternates: { canonical: "/terms" },
@@ -98,7 +98,7 @@ export default function TermsOfServicePage() {
           四、智慧財產權與報告授權範圍
         </h2>
         <p>
-          本服務之介面設計、品牌標誌（`GENSHU · 玄樞` 圓相太極印記與宋代名窯視覺系統）、結構化古典白話譯文、十脈交叉演算法架構與專屬排版報告均受智慧財產權法保護：
+          本服務之介面設計、品牌標誌（GENSHU · 玄樞 圓相太極印記與宋代名窯視覺系統）、結構化古典白話譯文、十脈交叉演算法架構與專屬排版報告均受智慧財產權法保護：
         </p>
         <ul className="space-y-1.5 list-disc pl-5">
           <li>

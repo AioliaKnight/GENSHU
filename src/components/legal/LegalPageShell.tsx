@@ -61,17 +61,17 @@ export function LegalPageShell({
       <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/92 backdrop-blur-xl no-print">
         <div className="header-brand-hairline w-full" aria-hidden="true" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
-          <Link href="/" className="flex items-center min-w-0 group" title="返回 GENSHU · 玄樞品牌首頁">
+          <Link href="/" className="flex items-center min-w-0 group" title="返回 GENSHU · 玄樞產品介紹">
             <BrandLockup size="md" variant="seal" interactive />
           </Link>
 
           <div className="flex items-center gap-2 shrink-0">
             <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
             <Link
-              href="/overview"
+              href="/home"
               className="min-h-[40px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl btn-imperial btn-tactile text-xs font-semibold inline-flex items-center gap-1.5"
             >
-              <span>進入工作台</span>
+              <span>APP 首頁</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -86,7 +86,7 @@ export function LegalPageShell({
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>返回品牌首頁</span>
+            <span>返回產品介紹</span>
           </Link>
 
           <nav aria-label="法務與支援文件導覽" className="flex flex-wrap items-center gap-1.5">
@@ -145,6 +145,16 @@ export function LegalPageShell({
             <span>{LEGAL_META.operatorName}</span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
+            <Link href="/" className="hover:text-[var(--text-main)] font-medium">
+              產品介紹
+            </Link>
+            <Link href="/home" className="hover:text-[var(--text-main)] font-medium">
+              APP 首頁
+            </Link>
+            <Link href="/brand" className="hover:text-[var(--text-main)] font-medium">
+              品牌介紹
+            </Link>
+            <span className="opacity-30 hidden sm:inline" aria-hidden="true">|</span>
             <Link href="/privacy" className="hover:text-[var(--text-main)]">
               隱私權政策
             </Link>

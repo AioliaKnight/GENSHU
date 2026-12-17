@@ -91,7 +91,7 @@ export const BRAND_IDENTITY = {
     yin: "陰 · 松煙墨硯",
   },
   brandStory: {
-    eyebrow: "關於玄樞",
+    eyebrow: "關於 GENSHU · 玄樞",
     headline: "在忙碌的日常裡，留一面看清自己的鏡子。",
     subheadline:
       "結合八字、紫微、星座、人類圖與塔羅，把艱澀的命理古籍翻成聽得懂的生活白話。幫你看清現在適合衝刺還是沉澱，找到最省力的人生節奏。",
@@ -315,7 +315,7 @@ export const BRAND_IDENTITY = {
     "尊重自由意志：不恐嚇、不鐵口直斷，只提供清楚的機會分析與風險提醒，選擇權永遠屬於你",
   ],
   brandEtymology: {
-    eyebrow: "關於玄樞 GENSHU",
+    eyebrow: "關於 GENSHU · 玄樞",
     title: "為什麼取名為「玄樞」？",
     lead: "把古老的智慧凝練成現代人看得懂、用得上的生活參考，幫你在變動裡找到屬於自己的中心點。",
     items: [

@@ -230,7 +230,7 @@ export function TarotDeckPicker({
                 ease: SONG_EASE,
                 delay: Math.abs(offset) * 0.035,
               }}
-              className="absolute w-24 aspect-[2/3] rounded-xl overflow-hidden border-2 border-[var(--accent-gold)]/85 shadow-md will-change-transform"
+              className="absolute w-24 aspect-[2/3] rounded-xl overflow-hidden border-2 border-[var(--accent-gold)]/85 will-change-transform"
               style={{ zIndex: 12 - Math.abs(offset) }}
             >
               <img

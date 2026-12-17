@@ -7,7 +7,7 @@ import { DATA_DELETION_STEPS, LEGAL_META, SUPPORT_FAQS } from "@/lib/legal";
 import { SITE_URL } from "@/lib/seoRoutes";
 
 export const metadata: Metadata = {
-  title: `客服支援、常見問題與資料刪除中心（Support）｜${LEGAL_META.brandName}`,
+  title: "客服支援、常見問題與資料刪除中心（Support）",
   description:
     "GENSHU · 玄樞 官方支援中心：iOS App Store 與 Google Play 訂閱管理、回復購買指南、常見問題解答、客服信箱與一鍵本機資料永久刪除工具。",
   alternates: { canonical: "/support" },

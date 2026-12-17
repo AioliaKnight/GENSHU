@@ -18,7 +18,7 @@ export default function GlobalError({
 
   const handleHardReload = () => {
     if (typeof window !== "undefined") {
-      window.location.href = "/";
+      window.location.href = "/home";
     }
   };
 
@@ -56,11 +56,14 @@ export default function GlobalError({
             <button
               type="button"
               onClick={handleHardReload}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs sm:text-sm font-semibold cursor-pointer transition-colors"
+              className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs sm:text-sm font-semibold cursor-pointer transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              返回原廠總論
+              返回 APP 首頁
             </button>
+          </div>
+          <div className="pt-2 border-t border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)]">
+            GENSHU · 玄樞｜本機命造資料安全無虞
           </div>
         </div>
       </div>

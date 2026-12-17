@@ -19,37 +19,37 @@ export default function NotFound() {
               查無此命理章節頁面
             </h1>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-              此處卷軸暫時留白。請從下方快捷入口回到「天賦出廠手冊」十脈工作台。
+              此處卷軸暫時留白。請從下方入口返回 APP 首頁、原廠總論，或重新瀏覽產品介紹。
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
             <Link
-              href="/"
-              className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl btn-imperial font-bold"
+              href="/home"
+              className="min-h-[42px] flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl btn-imperial btn-tactile font-bold"
             >
               <Home className="w-3.5 h-3.5" />
+              APP 首頁
+            </Link>
+            <Link
+              href="/overview"
+              className="min-h-[42px] flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold transition-colors"
+            >
+              <Layers className="w-3.5 h-3.5 tone-indigo" />
               原廠總論
             </Link>
             <Link
-              href="/cross"
-              className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold transition-colors"
-            >
-              <Layers className="w-3.5 h-3.5 tone-indigo" />
-              東西十脈映照
-            </Link>
-            <Link
-              href="/compat"
-              className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold transition-colors"
+              href="/"
+              className="min-h-[42px] flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold transition-colors"
             >
               <HeartHandshake className="w-3.5 h-3.5 tone-cinnabar" />
-              雙人合盤工坊
+              產品介紹
             </Link>
           </div>
 
           <div className="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-center gap-1.5 text-[11px] text-[var(--text-muted)]">
             <Compass className="w-3.5 h-3.5 tone-gold" />
-            <span>GENSHU · 玄樞｜你的天賦出廠手冊</span>
+            <span>GENSHU · 玄樞｜東西方命理與自我覺察書房</span>
           </div>
         </div>
       </div>

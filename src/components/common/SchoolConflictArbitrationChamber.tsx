@@ -83,7 +83,7 @@ export function SchoolConflictArbitrationChamber({
                 onClick={() => setSelectedId(item.id)}
                 className={`rounded-xl p-3 text-left border transition-all cursor-pointer space-y-1.5 ${
                   isSel
-                    ? "btn-imperial border-transparent shadow-sm"
+                    ? "btn-imperial border-transparent"
                     : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45"
                 }`}
               >

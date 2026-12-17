@@ -2,6 +2,22 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.91] - 2026-12-17
+
+### Polished — Full-Route Brand Consistency, Metadata Hygiene, Cross-Page Navigation & CIS v6.2 Zero-Shadow UI/UX
+- **Route Metadata & SEO Hygiene (`brand/page.tsx`, `privacy/page.tsx`, `terms/page.tsx`, `support/page.tsx`, `seoRoutes.ts`)**:
+  - Removed duplicate `｜GENSHU · 玄樞` title suffixes on `/brand`, `/privacy`, `/terms`, and `/support` (where `layout.tsx` already applies `template: "%s｜GENSHU · 玄樞"`).
+  - Corrected `/kline` SEO metadata from `百年 / 100 年` to **`45 年人生運勢 K 線圖（OHLC 45 年走勢）`** to match `FortuneKLineChart`, `LandingPageClient`, and `brand.ts`.
+  - Updated `/bazi` and `/naming` SEO descriptions to accurately reflect v11.85 3-level DaYun-LiuNian-LiuYue drilldown, 5-step YongShen arbitration, and the 13,073 Kangxi × 13,040 tone lexicon.
+- **Brand Voice, Dynamic Counts & Clean Typography (`brand.ts`, `legal.ts`, `genshuTrioProfile.ts`, `unifiedKnowledgeRegistry.ts`, `terms/page.tsx`)**:
+  - Standardized all brand eyebrows to `關於 GENSHU · 玄樞` (`brand.ts`) and unified the login subtitle to `東西方命理與自我覺察書房` (`LoginScreenClient.tsx`).
+  - Replaced stale hardcoded counts (`65 座` → dynamic `${KB_MANIFEST.dbFileCount} 座` in `legal.ts`, `六十五部` → `六十七部` in `genshuTrioProfile.ts`, `1,185 實查字` → `13,073 康熙正字 × 13,040 聲調` in `unifiedKnowledgeRegistry.ts`).
+  - Removed stray literal Markdown backticks rendered on screen in `/terms` and `SUPPORT_FAQS`.
+- **Cross-Route Navigation, Error Boundaries & CIS v6.2 Zero-Shadow UI/UX (`not-found.tsx`, `error.tsx`, `LegalPageShell.tsx`, `LoginScreenClient.tsx`, `RitualOnboardingClient.tsx`, `StudioAppClient.tsx` + 9 UI components)**:
+  - Fixed route/label mismatches on `404` (`/home` APP 首頁 · `/overview` 原廠總論 · `/` 產品介紹) and Global Error boundary (`返回 APP 首頁` → `/home`), with consistent 40–42px mobile tap targets and brand colophons.
+  - Aligned top-bar CTAs, breadcrumbs, and footers across `LegalPageShell`, `LoginScreenClient`, `RitualOnboardingClient`, and `StudioAppClient` with the 3-tier IA (`/` 產品介紹 × `/home` APP 首頁 × `/brand` 品牌介紹).
+  - Eliminated all 12 remaining `shadow-sm/md/xl` classes across `GenshuMascotScene`, `BindruneStudio`, `TarotDeckPicker`, `SchoolConflictArbitrationChamber`, `InteractiveAstrolabeOrb`, `PersonalDossierPanel`, `CrossVerificationPanel`, `AstroTarotBridgeSection`, and `PwaNotificationCenterModal` for 100% CIS v6.2 flat-elevation compliance.
+
 ## [v11.90] - 2026-12-17
 
 ### Redesigned — Independent Per-Mascot Leveling, 3-Choice Mystery Box, Petting Combo, New Sprites/SVGs & Built-in Help Guide

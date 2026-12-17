@@ -370,7 +370,7 @@ export function LoginScreenClient() {
             className="min-h-[38px] px-3 py-1.5 rounded-full surface-card/80 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center gap-1.5 transition-colors"
           >
             <Home className="w-3.5 h-3.5 tone-brand" />
-            <span>{isAppContext ? "APP 首頁" : "返回首頁"}</span>
+            <span>{isAppContext ? "APP 首頁" : "產品介紹"}</span>
           </Link>
 
           <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
@@ -395,8 +395,8 @@ export function LoginScreenClient() {
               <h1 className="font-serif-editorial text-2xl sm:text-[28px] font-bold tracking-[0.14em] text-[var(--text-main)]">
                 GENSHU · 玄樞
               </h1>
-              <p className="text-xs tracking-[0.22em] text-[var(--text-muted)]">
-                東西方自我覺察書房
+              <p className="text-xs tracking-[0.18em] text-[var(--text-muted)]">
+                東西方命理與自我覺察書房
               </p>
             </div>
 
@@ -587,7 +587,11 @@ export function LoginScreenClient() {
 
         {/* Minimal Single-Line Legal Footer */}
         <footer className="relative z-20 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 px-5 text-center">
-          <div className="flex items-center justify-center gap-3 text-[11px] text-[var(--text-muted)]">
+          <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] text-[var(--text-muted)]">
+            <Link href="/brand" className="hover:text-[var(--text-main)] transition-colors">
+              品牌介紹
+            </Link>
+            <span aria-hidden="true" className="opacity-35">·</span>
             <Link href="/terms" className="hover:text-[var(--text-main)] transition-colors">
               服務條款
             </Link>

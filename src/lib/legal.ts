@@ -8,6 +8,8 @@
  * - GDPR / CCPA / Taiwan Personal Data Protection Act (個人資料保護法)
  */
 
+import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
+
 export const LEGAL_META = {
   brandName: "GENSHU · 玄樞",
   operatorName: "GENSHU · 玄樞產品團隊",
@@ -181,7 +183,7 @@ export const SUPPORT_FAQS = [
   },
   {
     q: "換新手機或重裝後，如何找回原本的命盤檔案與會員權益？",
-    a: "會員訂閱權益可於 App 內點擊「回復購買」並使用原訂購 Apple ID／Google 帳號自動恢復。命盤檔案與占卜日誌則提供兩種方式：一、於工作台右上角「帳號備份」登入 Google 帳號，一鍵備份至您個人的 Google Drive 專屬隱藏空間並在換機後還原；二、免登入直接下載 `.json` 離線備份檔，於新裝置匯入即可完整還原。",
+    a: "會員訂閱權益可於 App 內點擊「回復購買」並使用原訂購 Apple ID／Google 帳號自動恢復。命盤檔案與占卜日誌則提供兩種方式：一、於工作台右上角「帳號備份」登入 Google 帳號，一鍵備份至您個人的 Google Drive 專屬隱藏空間並在換機後還原；二、免登入直接下載 JSON 離線備份檔，於新裝置匯入即可完整還原。",
   },
   {
     q: "我不知道自己的精確出生時辰，結果會不準嗎？",
@@ -189,6 +191,6 @@ export const SUPPORT_FAQS = [
   },
   {
     q: "為什麼不需要註冊帳號也能免費使用？",
-    a: "我們秉持本機優先與最小化資料蒐集原則，讓您在不揭露電子郵件或手機號碼的前提下，也能安心排盤、查詢 65 座典籍百科與收藏親友檔案。",
+    a: `我們秉持本機優先與最小化資料蒐集原則，讓您在不揭露電子郵件或手機號碼的前提下，也能安心排盤、查詢 ${KB_MANIFEST.dbFileCount} 座典籍百科與收藏親友檔案。`,
   },
 ] as const;

@@ -336,7 +336,7 @@ export function AstroTarotBridgeSection({
                 }}
                 className={`text-left rounded-xl p-2.5 border transition-all cursor-pointer flex items-center justify-between gap-2 ${
                   isSel
-                    ? "surface-card border-[var(--accent-gold)] shadow-sm"
+                    ? "surface-card border-[var(--accent-gold)]"
                     : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                 }`}
               >

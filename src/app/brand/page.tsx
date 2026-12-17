@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/seoRoutes";
 import { BrandPageClient } from "@/components/brand/BrandPageClient";
 
 export const metadata: Metadata = {
-  title: `品牌介紹｜${BRAND_IDENTITY.fullName} — ${BRAND_IDENTITY.shortSubtitle}`,
+  title: `品牌介紹・${BRAND_IDENTITY.shortSubtitle}`,
   description: `${BRAND_IDENTITY.brandStory.headline} ${BRAND_IDENTITY.brandStory.subheadline}`,
   alternates: {
     canonical: `${SITE_URL}/brand`,

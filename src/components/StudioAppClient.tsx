@@ -1522,13 +1522,18 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   >
                     新手導覽
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setLegalTab("brand")}
-                    className="hover:text-[var(--accent-gold)] cursor-pointer font-semibold text-[var(--text-main)]"
+                  <Link
+                    href="/home"
+                    className="hover:text-[var(--accent-gold)] font-semibold text-[var(--text-main)]"
                   >
-                    關於我們
-                  </button>
+                    APP 首頁
+                  </Link>
+                  <Link
+                    href="/brand"
+                    className="hover:text-[var(--accent-gold)] font-semibold text-[var(--text-main)]"
+                  >
+                    品牌介紹
+                  </Link>
                   <button
                     type="button"
                     onClick={() => setLegalTab("faq")}

@@ -298,7 +298,7 @@ export function PersonalDossierPanel({
                 onClick={() => setActiveTopicKey(topic.key)}
                 className={`w-full min-h-[76px] rounded-xl p-2.5 sm:p-3 text-left transition-all cursor-pointer touch-manipulation border flex flex-col justify-between ${
                   active
-                    ? "btn-imperial border-transparent shadow-sm"
+                    ? "btn-imperial border-transparent"
                     : "surface-card border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 btn-tactile"
                 }`}
               >
