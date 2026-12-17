@@ -2,6 +2,17 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v12.19] - 2026-12-17
+
+### Refactored & Optimized — Same-Type Engine Consolidation & Classical Algorithm Upgrades
+- **Unified Hellenistic Annual Profection Core (`classicalConstants.ts`, `astroPatternsEngine.ts`, `fengShuiAndCyclesEngine.ts`)**:
+  - Consolidated duplicated Hellenistic Profection house/sign/ruler math into `resolveHellenisticProfectionCore` (backed by `astroCore.ts` `ZODIAC_SIGNS` / `CLASSICAL_RULER_ZH` / `CLASSICAL_RULER_KEY`), eliminating duplicated sign & ruler tables and `angularDiff` in `astroPatternsEngine.ts`.
+  - Fixed classical **birthday-cutoff age** in `astroPatternsEngine.ts` so pre-birthday queries in the current calendar year stay on the true active Solar Return profection house instead of prematurely advancing in January.
+  - Pre-indexed aspect adjacency in `detectChartAspectPatterns` into an O(1) `Set` lookup and added collision-free barrel exports (`detectChartAspectPatterns`, `calculateSolarReturn`, `calculateAnnualProfectionTimeline`) in `src/lib/engines/index.ts`.
+- **BaZi Branch Clash Mitigation Upgrade (`classicalConstants.ts`, `baziClassicalMechanismEngine.ts`)**:
+  - Added canonical `BAZI_THREE_HARMONIES` (`申子辰水`, `亥卯未木`, `寅午戌火`, `巳酉丑金`) to `classicalConstants.ts`.
+  - Upgraded `baziClassicalMechanismEngine.ts` to use an O(1) `Map` branch index and detect **both 六合解沖 and 三合全合／半合解沖（「貪合忘沖」）** when a six-clash coexists with a six-harmony or three-harmony group.
+
 ## [v12.18] - 2026-12-17
 
 ### Refactored — Engine Consolidation, Canonical Classical Constants & Full Barrel Alignment

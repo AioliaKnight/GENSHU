@@ -2,6 +2,7 @@ import {
   BAZI_SIX_CLASHES as SIX_CLASH,
   BAZI_SIX_HARMONIES as SIX_HARMONY,
   BAZI_STEM_FIVE_COMBINES as STEM_COMBINE_RULES,
+  BAZI_THREE_HARMONIES as THREE_HARMONY,
 } from "@/lib/engines/classicalConstants";
 /**
  * Deterministic BaZi Classical Mechanism & School-Divergence Engine
@@ -206,26 +207,56 @@ export function analyzeBaziClassicalMechanisms(bazi: BaziResult): BaziClassicalA
     }
   }
 
-  // 9. 地支「貪合忘沖」解沖檢核 (Branch Clash Mitigated by Six-Harmony)
+  // 9. 地支「貪合忘沖」解沖檢核 (O(1) Branch Index — Six-Harmony & Three-Harmony Clash Mitigation)
 
   const branchClashMitigations: BranchClashMitigationItem[] = [];
-  const zhiEntries = bazi.pillars.map((p, idx) => ({ idx, label: p.label, zhi: p.zhi }));
+  const zhiByChar = new Map<string, { idx: number; label: string; zhi: string }>();
+  bazi.pillars.forEach((p, idx) => {
+    if (p.zhi && !zhiByChar.has(p.zhi)) {
+      zhiByChar.set(p.zhi, { idx, label: p.label, zhi: p.zhi });
+    }
+  });
 
   for (const [c1, c2] of SIX_CLASH) {
-    const p1 = zhiEntries.find((z) => z.zhi === c1);
-    const p2 = zhiEntries.find((z) => z.zhi === c2);
+    const p1 = zhiByChar.get(c1);
+    const p2 = zhiByChar.get(c2);
     if (!p1 || !p2) continue;
+
+    let mitigated = false;
+    // 9a. 六合解沖
     for (const [h1, h2] of SIX_HARMONY) {
-      const hp1 = zhiEntries.find((z) => z.zhi === h1);
-      const hp2 = zhiEntries.find((z) => z.zhi === h2);
+      if (h1 !== c1 && h1 !== c2 && h2 !== c1 && h2 !== c2) continue;
+      const hp1 = zhiByChar.get(h1);
+      const hp2 = zhiByChar.get(h2);
       if (!hp1 || !hp2) continue;
-      if (h1 === c1 || h1 === c2 || h2 === c1 || h2 === c2) {
-        branchClashMitigations.push({
-          clashLabel: `${p1.label}${c1} × ${p2.label}${c2}（六沖）`,
-          harmonyLabel: `${hp1.label}${h1} × ${hp2.label}${h2}（六合）`,
-          reading: `原局雖見${c1}${c2}相沖，但同時有${h1}${h2}六合介入牽引，構成古典「貪合忘沖」：正面撞擊烈度被緩衝轉化為協調與資源折衝。`,
-        });
-        break;
+      branchClashMitigations.push({
+        clashLabel: `${p1.label}${c1} × ${p2.label}${c2}（六沖）`,
+        harmonyLabel: `${hp1.label}${h1} × ${hp2.label}${h2}（六合）`,
+        reading: `原局雖見${c1}${c2}相沖，但同時有${h1}${h2}六合介入牽引，構成古典「貪合忘沖」：正面撞擊烈度被緩衝轉化為協調與資源折衝。`,
+      });
+      mitigated = true;
+      break;
+    }
+
+    // 9b. 三合全合／半合解沖（若無六合介入，檢核三合局是否牽制沖支）
+    if (!mitigated) {
+      for (const triad of THREE_HARMONY) {
+        if (!triad.branches.includes(c1) && !triad.branches.includes(c2)) continue;
+        const present = triad.branches
+          .map((b) => zhiByChar.get(b))
+          .filter((entry): entry is { idx: number; label: string; zhi: string } => Boolean(entry));
+        // Full 3-branch triad or 2-branch half-harmony including the cardinal center branch
+        const hasCenter = zhiByChar.has(triad.branches[1]);
+        if (present.length === 3 || (present.length === 2 && hasCenter)) {
+          const isFull = present.length === 3;
+          const pairText = present.map((x) => `${x.label}${x.zhi}`).join("・");
+          branchClashMitigations.push({
+            clashLabel: `${p1.label}${c1} × ${p2.label}${c2}（六沖）`,
+            harmonyLabel: `${pairText}（${isFull ? triad.label : `三合半合${triad.element}局`}）`,
+            reading: `原局雖見${c1}${c2}相沖，但${pairText}組成${isFull ? triad.label : `三合半合${triad.element}局`}牽引沖支，依《子平真詮》「合能解沖」原理，將對沖動能匯流轉化為「${triad.element}」行聚合力。`,
+          });
+          break;
+        }
       }
     }
   }

@@ -36,6 +36,15 @@ export * from "./yangzhaiGuaEngine";
 // 3. Western & Cross-Tradition Astral / Energetic Systems
 export * from "./natalChartEngine";
 export * from "./astroDeepAnalysisEngine";
+export {
+  detectChartAspectPatterns,
+  calculateSolarReturn,
+  calculateAnnualProfectionTimeline,
+  type ChartAspectPattern,
+  type SolarReturnResult,
+  type AnnualProfectionYear,
+  type AnnualProfectionOverview,
+} from "./astroPatternsEngine";
 export * from "./astroTarotBridgeEngine";
 export * from "./vedicYogaAndCompatEngine";
 export * from "./qizhengAndAcgEngine";

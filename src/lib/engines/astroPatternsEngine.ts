@@ -1,5 +1,7 @@
 import * as Astronomy from "astronomy-engine";
 import type { NatalAspect, NatalPlanetPosition } from "../types";
+import { ZODIAC_SIGNS, norm360 } from "../utils/astroCore";
+import { computeAngularSeparationDeg, resolveHellenisticProfectionCore } from "./classicalConstants";
 
 /**
  * Western Chart Aspect Patterns (Grand Trine, T-Square, Grand Cross, Kite, Yod, Stellium),
@@ -43,26 +45,6 @@ export interface AnnualProfectionOverview {
   timeline: AnnualProfectionYear[];
 }
 
-const SIGNS_12 = [
-  "牡羊座", "金牛座", "雙子座", "巨蟹座", "獅子座", "處女座",
-  "天秤座", "天蠍座", "射手座", "摩羯座", "水瓶座", "雙魚座",
-] as const;
-
-const TRADITIONAL_RULER: Record<string, string> = {
-  牡羊座: "火星",
-  金牛座: "金星",
-  雙子座: "水星",
-  巨蟹座: "月亮",
-  獅子座: "太陽",
-  處女座: "水星",
-  天秤座: "金星",
-  天蠍座: "火星",
-  射手座: "木星",
-  摩羯座: "土星",
-  水瓶座: "土星",
-  雙魚座: "木星",
-};
-
 const HOUSE_PROFECTION_THEME: Record<number, string> = {
   1: "自我定位、個人形象、健康體能與全新週期啟動",
   2: "個人財庫、主動收入、資源定價與核心價值觀",
@@ -78,11 +60,6 @@ const HOUSE_PROFECTION_THEME: Record<number, string> = {
   12: "沉澱休整、幕後佈局、潛意識清理與舊課題收尾",
 };
 
-function angularDiff(a: number, b: number): number {
-  const raw = Math.abs(((a - b) % 360 + 360) % 360);
-  return raw > 180 ? 360 - raw : raw;
-}
-
 /**
  * Detects major geometric aspect patterns (Grand Trine, Kite, T-Square, Grand Cross, Yod)
  * and Stelliums (3+ planets in the same sign or house).
@@ -97,16 +74,19 @@ export function detectChartAspectPatterns(
   const normName = (raw: string) =>
     raw.replace(/[☉☽☿♀♂♃♄♅♆♇☊\uFE0E℞\s]/g, "");
 
-  // Build adjacency map by aspect type using normalized names
+  // Pre-index aspect adjacency into O(1) Set keyed by type + sorted normalized planet pair
+  const aspectIndex = new Set<string>();
+  for (const asp of aspects) {
+    const pA = normName(asp.planetA);
+    const pB = normName(asp.planetB);
+    const pairKey = pA < pB ? `${pA}|${pB}` : `${pB}|${pA}`;
+    aspectIndex.add(`${asp.type}:${pairKey}`);
+  }
   const hasAspect = (a: string, b: string, type: NatalAspect["type"]) => {
     const na = normName(a);
     const nb = normName(b);
-    return aspects.some((asp) => {
-      if (asp.type !== type) return false;
-      const pA = normName(asp.planetA);
-      const pB = normName(asp.planetB);
-      return (pA === na && pB === nb) || (pA === nb && pB === na);
-    });
+    const pairKey = na < nb ? `${na}|${nb}` : `${nb}|${na}`;
+    return aspectIndex.has(`${type}:${pairKey}`);
   };
 
   const corePlanets = planets.slice(0, 10);
@@ -210,8 +190,8 @@ export function detectChartAspectPatterns(
     if (!pA || !pB) continue;
     for (const apex of corePlanets) {
       if (apex.name === pA.name || apex.name === pB.name) continue;
-      const dA = Math.abs(angularDiff(apex.longitude, pA.longitude) - 150);
-      const dB = Math.abs(angularDiff(apex.longitude, pB.longitude) - 150);
+      const dA = Math.abs(computeAngularSeparationDeg(apex.longitude, pA.longitude) - 150);
+      const dB = Math.abs(computeAngularSeparationDeg(apex.longitude, pB.longitude) - 150);
       if (dA <= 3.5 && dB <= 3.5) {
         yodFound = true;
         patterns.push({
@@ -260,24 +240,28 @@ export function calculateAnnualProfection(
   ascSign: string,
   targetYear = new Date().getFullYear()
 ): AnnualProfectionOverview {
-  const birthYear = Number(birthDateStr.split("-")[0]) || 1995;
-  const baseSignIdx = Math.max(
-    0,
-    SIGNS_12.findIndex((s) => ascSign.includes(s.slice(0, 2)))
-  );
+  const parts = birthDateStr.split("-").map(Number);
+  const birthYear = parts[0] || 1995;
+  const birthMonth = Math.min(12, Math.max(1, parts[1] || 1));
+  const birthDay = Math.min(31, Math.max(1, parts[2] || 1));
+
+  // Classical Hellenistic Profection shifts strictly on the native's birthday (Solar Return)
+  const now = new Date();
+  const isBeforeBirthdayThisYear =
+    targetYear === now.getFullYear() &&
+    (now.getMonth() + 1 < birthMonth ||
+      (now.getMonth() + 1 === birthMonth && now.getDate() < birthDay));
+  const birthdayOffset = isBeforeBirthdayThisYear ? -1 : 0;
 
   const buildYear = (yr: number): AnnualProfectionYear => {
-    const age = Math.max(0, yr - birthYear);
-    const house = (age % 12) + 1;
-    const sign = SIGNS_12[(baseSignIdx + (house - 1)) % 12];
-    const timeLord = TRADITIONAL_RULER[sign] || "太陽";
+    const core = resolveHellenisticProfectionCore(yr - birthYear + birthdayOffset, ascSign);
     return {
       year: yr,
-      age,
-      house,
-      sign,
-      timeLord,
-      theme: HOUSE_PROFECTION_THEME[house],
+      age: core.age,
+      house: core.activatedHouse,
+      sign: core.profectedSign,
+      timeLord: core.timeLordZh,
+      theme: HOUSE_PROFECTION_THEME[core.activatedHouse],
       isCurrent: yr === targetYear,
     };
   };
@@ -296,6 +280,9 @@ export function calculateAnnualProfection(
   };
 }
 
+/** Canonical non-colliding alias for barrel export alongside fengShuiAndCyclesEngine.calculateAnnualProfection */
+export const calculateAnnualProfectionTimeline = calculateAnnualProfection;
+
 /**
  * Exact NASA VSOP87 Solar Return (太陽返照) Timestamp Solver.
  * Finds the exact UTC instant in `targetYear` when geocentric apparent Solar longitude
@@ -311,7 +298,6 @@ export function calculateSolarReturn(
   const birthMonth = Math.min(12, Math.max(1, parts[1] || 6));
   const birthDay = Math.min(28, Math.max(1, parts[2] || 15));
 
-  const norm360 = (d: number) => ((d % 360) + 360) % 360;
   const targetLon = norm360(natalSunLongitude);
   let guessMs = Date.UTC(targetYear, birthMonth - 1, birthDay, 12, 0, 0);
 
@@ -343,7 +329,7 @@ export function calculateSolarReturn(
   arcErrorDeg = Math.round(Math.abs(finalDiff) * 1_000_000) / 1_000_000;
 
   const signIdx = Math.floor(targetLon / 30) % 12;
-  const sunSign = SIGNS_12[signIdx];
+  const sunSign = ZODIAC_SIGNS[signIdx];
   const degreeInSign = Math.round((targetLon % 30) * 100) / 100;
   const age = Math.max(0, targetYear - birthYear);
 

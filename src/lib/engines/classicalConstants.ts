@@ -1,3 +1,5 @@
+import { CLASSICAL_RULER_KEY, CLASSICAL_RULER_ZH, ZODIAC_SIGNS } from "../utils/astroCore";
+
 /**
  * GENSHU · 玄樞 — Canonical Classical Metaphysics Constants & Pure Math Primitives
  * Single Source of Truth shared across BaZi, ZiWei, Compatibility, Astrology, and Living-Chart engines.
@@ -84,4 +86,52 @@ export const BAZI_SIX_HARMONIES: readonly (readonly [string, string])[] = [
 export function computeAngularSeparationDeg(lonA: number, lonB: number): number {
   const rawDiff = Math.abs(lonA - lonB) % 360;
   return Number((rawDiff > 180 ? 360 - rawDiff : rawDiff).toFixed(2));
+}
+
+/** 地支三合局標準對照表（生旺墓三合與五行化局） */
+export const BAZI_THREE_HARMONIES: readonly {
+  readonly branches: readonly [string, string, string];
+  readonly element: string;
+  readonly label: string;
+}[] = [
+  { branches: ["申", "子", "辰"], element: "水", label: "申子辰三合水局" },
+  { branches: ["亥", "卯", "未"], element: "木", label: "亥卯未三合木局" },
+  { branches: ["寅", "午", "戌"], element: "火", label: "寅午戌三合火局" },
+  { branches: ["巳", "酉", "丑"], element: "金", label: "巳酉丑三合金局" },
+];
+
+export interface HellenisticProfectionCore {
+  age: number;
+  activatedHouse: number;
+  profectedSign: string;
+  timeLordZh: string;
+  lordPlanetKey: string;
+}
+
+/**
+ * Canonical Hellenistic Annual Profection (希臘年主星小限法) core solver.
+ * Whole-sign progression: age 0 -> 1st house (ASC), cycling every 12 years.
+ */
+export function resolveHellenisticProfectionCore(
+  age: number,
+  ascendantSign: string
+): HellenisticProfectionCore {
+  const safeAge = Math.max(0, Math.floor(age));
+  const activatedHouse = (safeAge % 12) + 1;
+  const ascIdx = Math.max(
+    0,
+    ZODIAC_SIGNS.findIndex(
+      (s) => s === ascendantSign || ascendantSign.includes(s.slice(0, 2))
+    )
+  );
+  const profectedSign = ZODIAC_SIGNS[(ascIdx + activatedHouse - 1) % 12];
+  const timeLordZh = CLASSICAL_RULER_ZH[profectedSign] || "太陽";
+  const lordPlanetKey = CLASSICAL_RULER_KEY[profectedSign] || "sun";
+  return {
+    age: safeAge,
+    activatedHouse,
+    profectedSign,
+    timeLordZh,
+    lordPlanetKey,
+  };
 }
