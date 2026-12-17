@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v12.12] - 2026-12-17
+### Added / Engine & DB Upgrade
+- **新增第 71 座確定性敘事多樣化與古典結構變體資料庫 (`narrativeDiversificationDB.ts`、`kbManifest.generated.ts`)**：導入 FNV-1a 命盤指紋雜湊選取器（`hashNarrativeSeed`／`pickDiversifiedVariant`），在維持 100% 確定性可重現的前提下，讓不同命盤與卦象自動輸出差異化的開場白、古典生克詮釋與落地行動建議，消除機械式重複模板感。
+- **八字古籍生克結構自動偵測引擎上線 (`baziClassicalMechanismEngine.ts`、`BaziPanel.tsx`)**：依據四柱十神、藏干與五行權重即時確定性偵測《子平真詮》《淵海子平》《三命通會》《滴天髓》七大結構（`殺印相生`、`梟印奪食`、`傷官見官`、`食神制殺`、`財官印全`、`食傷生財`、`五行通關`），並於子時邊界與極弱從格交界自動顯示透明流派口徑提醒。
+- **六爻 × 大六壬同刻雙盤四維度互證引擎上線 (`liuyaoDaliurenCrossEngine.ts`、`LiuYaoPanel.tsx`)**：借鏡開源專案 `Crazycreate/liuyao` 設計哲學，於每次起卦時同步結合「六爻（個人心念抽樣）」與「大六壬（當下客觀天時盤）」，分「成敗傾向、應期節奏、方位與關鍵人物、風險性質與防護」四維度透明標註雙盤一致／互補／分歧（零偽精確百分比）並輸出具體行動方案；同步收錄 `Crazycreate/liuyao`、`MrJelly/QiMenDunJia`、`arc119226/qimen_dunjia` 至研究目錄。
+
 ## [v12.11] - 2026-12-17
 ### Added / Enhanced
 - **全站白話輔助與新手導覽 100% 覆蓋 (`plainGuides.ts`、`OnboardingGuide.tsx`)**：

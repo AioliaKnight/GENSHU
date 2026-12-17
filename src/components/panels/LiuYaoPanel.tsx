@@ -7,13 +7,14 @@ import { BronzeCoinCastRitual } from "@/components/panels/iching/BronzeCoinCastR
 
 import { readUrlSubTab, syncUrlSubTab } from "@/lib/urlSync";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { LiuYaoResult } from "@/lib/types";
 import {
   analyzeHexagramStructure,
   ZENGSHAN_BUYI_16_RULES,
 } from "@/lib/data/ichingClassicsCanonDB";
 import { computeIChingFourTransforms } from "@/lib/data/ichingTransformDB";
+import { computeLiuYaoDaLiuRenCross } from "@/lib/engines/liuyaoDaliurenCrossEngine";
 import {
   castDaLiuRenOracle,
   DALIUREN_12_GENERALS_DB,
@@ -63,6 +64,7 @@ export function LiuYaoPanel({
   const [daliurenResult, setDaliurenResult] = useState<DaLiuRenOracleResult | null>(null);
   const [history, setHistory] = useState<LiuYaoResult[]>([]);
   const [loading, setLoading] = useState(false);
+  const dualOracleCross = useMemo(() => (result ? computeLiuYaoDaLiuRenCross(result) : null), [result]);
 
   const runDaLiuRen = (overrideQ?: string) => {
     setDaliurenResult(castDaLiuRenOracle(overrideQ ?? question));
@@ -617,6 +619,68 @@ export function LiuYaoPanel({
       )}
 
       {/* Classical 《周易・大象傳》 × 錯綜互卦結構透視 × 《增刪卜易》應期法則 */}
+      {/* Same-Moment LiuYao × DaLiuRen 4-Dimension Dual-Oracle Cross-Verification */}
+      {dualOracleCross && (
+        <section className="surface-card rounded-xl p-4 sm:p-5 space-y-3.5 border border-[var(--accent-brand)]/28">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="space-y-0.5">
+              <h4 className="font-serif-editorial font-bold text-sm sm:text-base tone-brand flex items-center gap-2">
+                <Compass className="w-4 h-4 shrink-0" />
+                六爻 × 大六壬・同刻雙盤四維度互證
+              </h4>
+              <p className="text-[12px] text-[var(--text-secondary)] leading-[1.75]">
+                {dualOracleCross.opening}
+              </p>
+            </div>
+            <span
+              className={`text-[10.5px] px-2.5 py-0.5 rounded-full font-bold shrink-0 ${
+                dualOracleCross.overallAlignment === "高共識同頻" ? "pill-jade" : "pill-gold"
+              }`}
+            >
+              {dualOracleCross.overallAlignment} · {dualOracleCross.daliuren.method.name}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {dualOracleCross.dimensions.map((dim) => (
+              <div
+                key={dim.id}
+                className="rounded-lg p-3.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] space-y-1.5 text-xs"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-serif-editorial font-bold text-[13px] text-[var(--text-main)]">
+                    {dim.label}
+                  </span>
+                  <span
+                    className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                      dim.status === "雙盤一致"
+                        ? "pill-jade"
+                        : dim.status === "雙盤分歧"
+                        ? "pill-cinnabar"
+                        : "pill-indigo"
+                    }`}
+                  >
+                    {dim.status}
+                  </span>
+                </div>
+                <div className="text-[11px] text-[var(--text-muted)] space-y-0.5">
+                  <div>六爻（個人心念）：{dim.liuyaoSignal}</div>
+                  <div>六壬（客觀天時）：{dim.daliurenSignal}</div>
+                </div>
+                <p className="text-[12px] leading-[1.75] text-[var(--text-main)]/90 pt-1 border-t border-[var(--border-subtle)]/70">
+                  {dim.synthesis}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="reading-well-accent p-3 text-xs text-[var(--text-main)]/90">
+            <strong className="tone-brand">雙盤落地行動：</strong>
+            {dualOracleCross.concreteAction}
+          </div>
+        </section>
+      )}
+
       {result && (() => {
         const struct = analyzeHexagramStructure(result.baseHexagram.binary);
         if (!struct) return null;

@@ -50,6 +50,7 @@ import {
   type StudioTabKey,
 } from "@/components/panels/bazi/baziHelpers";
 import { buildBaziDirectRiskBrief } from "@/lib/data/baziZiweiDirectRiskDB";
+import { analyzeBaziClassicalMechanisms } from "@/lib/engines/baziClassicalMechanismEngine";
 import {
   AlertTriangle,
   ArrowRight,
@@ -88,6 +89,7 @@ export function BaziPanel({
 
   const tongGuan = useMemo(() => analyzeWuXingTongGuan(bazi), [bazi]);
   const directRiskBrief = useMemo(() => buildBaziDirectRiskBrief(bazi), [bazi]);
+  const classicalMechanisms = useMemo(() => analyzeBaziClassicalMechanisms(bazi), [bazi]);
   const activeBridgeEl: ElementName = tongGuan.bridgeElement || dayMaster.xiYong[0] || "木";
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
@@ -831,6 +833,98 @@ export function BaziPanel({
                     </div>
                   ))}
                 </div>
+              </section>
+            )}
+
+            {/* 3A.6 Classical Structural Mechanisms & School-Divergence Transparency */}
+            {(classicalMechanisms.mechanisms.length > 0 || classicalMechanisms.boundaryAdvisories.length > 0) && (
+              <section className="surface-card rounded-xl p-4 sm:p-5 space-y-3.5 border border-[var(--accent-gold)]/28">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div className="space-y-0.5">
+                    <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2 tone-brand">
+                      <BookOpen className="w-4 h-4 shrink-0" />
+                      古籍生克結構自動偵測 × 派別口徑透明提醒
+                    </h3>
+                    <p className="text-[12px] text-[var(--text-secondary)] leading-[1.75]">
+                      {classicalMechanisms.opening}
+                    </p>
+                  </div>
+                  <span className="text-[10.5px] px-2.5 py-0.5 rounded-full pill-gold font-bold shrink-0">
+                    原典實算 · {classicalMechanisms.mechanisms.length} 組結構
+                  </span>
+                </div>
+
+                {classicalMechanisms.mechanisms.length > 0 && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {classicalMechanisms.mechanisms.map((m) => (
+                      <div
+                        key={m.id}
+                        className="rounded-lg p-3.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] space-y-2"
+                      >
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <span className="font-serif-editorial font-bold text-[13px] text-[var(--text-main)]">
+                            {m.name}
+                          </span>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <span className="text-[10px] px-2 py-0.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-muted)] font-semibold">
+                              {m.sourceBook}
+                            </span>
+                            <span
+                              className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                                m.polarity === "助力結構"
+                                  ? "pill-jade"
+                                  : m.polarity === "轉化樞紐"
+                                  ? "pill-indigo"
+                                  : "pill-gold"
+                              }`}
+                            >
+                              {m.polarity}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="text-[11px] font-mono text-[var(--text-muted)]">
+                          命盤證據：{m.evidenceTag}
+                        </div>
+                        <p className="text-[11.5px] italic text-[var(--text-secondary)] pl-2.5 border-l-2 border-[var(--accent-gold)]/55">
+                          「{m.classicalQuote}」
+                        </p>
+                        <p className="text-[12px] leading-[1.78] text-[var(--text-main)]/90">
+                          {m.plainInsight}
+                        </p>
+                        <p className="text-[12px] leading-[1.76] text-[var(--text-main)]/90 pt-1 border-t border-[var(--border-subtle)]/70">
+                          <strong className="tone-brand">現代活用：</strong>
+                          {m.modernAction}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {classicalMechanisms.boundaryAdvisories.length > 0 && (
+                  <div className="space-y-2 pt-1">
+                    {classicalMechanisms.boundaryAdvisories.map((adv) => (
+                      <div
+                        key={adv.id}
+                        className="reading-well-accent p-3 text-[12px] space-y-1"
+                      >
+                        <div className="font-serif-editorial font-bold text-[var(--text-main)]">
+                          派別口徑透明提醒：{adv.topic}
+                        </div>
+                        <div className="text-[11.5px] text-[var(--text-secondary)]">
+                          {adv.schoolA.name}（{adv.schoolA.rule}）vs. {adv.schoolB.name}（{adv.schoolB.rule}）
+                        </div>
+                        <div className="text-[11.5px] text-[var(--text-main)]/90">
+                          <strong className="tone-gold">玄樞建議：</strong>
+                          {adv.plainGuidance}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <p className="text-[11.5px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]/70">
+                  {classicalMechanisms.closing}
+                </p>
               </section>
             )}
 
