@@ -927,4 +927,28 @@ export async function run(ctx) {
       "src/lib/engines/index.ts must export directly from ../renderers/ and ./living-chart/ (not root shims)"
     );
   });
+
+  // Test #72: Living-Chart 4-Step Predictive UX, Dual-Theme Parity & Retired-Card Guard (v12.32)
+  await test("72. Living-Chart UX Guard: 01->02->03->04 order, Yang/Yin CSS parity & retired cards absent", () => {
+    const navSrc = fs.readFileSync(path.join(SRC, "components", "panels", "LivingChartWorkspaceNav.tsx"), "utf8");
+    const tabMatches = [...navSrc.matchAll(/tab:\s*"(radar|pulse|checkup|explore)"/g)].map((m) => m[1]);
+    assert.deepEqual(
+      tabMatches.slice(0, 4),
+      ["radar", "pulse", "checkup", "explore"],
+      "LAB_PILLAR_CATALOG must preserve 01 radar -> 02 pulse -> 03 checkup -> 04 explore order",
+    );
+
+    const globalsCss = fs.readFileSync(path.join(SRC, "app", "globals.css"), "utf8");
+    const labBlock = globalsCss.match(/\.living-lab-stage\s*\{[^}]*\}/)?.[0] ?? "";
+    assert.ok(
+      !/#ffffff|#fff\b|#111111/i.test(labBlock),
+      ".living-lab-stage must inherit dual-theme CSS variables instead of hardcoded light-only colors",
+    );
+
+    assert.equal(
+      fs.existsSync(path.join(SRC, "components", "panels", "LifeLineOverlayCard.tsx")),
+      false,
+      "Retired LifeLineOverlayCard.tsx must stay removed",
+    );
+  });
 }

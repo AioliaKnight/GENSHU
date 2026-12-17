@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.32] - 2026-12-17
+### Added
+- **補齊活盤新一代引擎回歸測試與路徑護欄（`scripts/tests/02-living-chart.mjs` / `04-editorial-guards.mjs`）**：
+  - 新增 Test #86：驗證 `predictiveForecastEngine.ts` 的 Online Hedge 權重加總必為 100%、準確系統權重高於失準系統、30 天時間軸數值邊界與 3 條可驗證預測卡片。
+  - 新增 Test #87：驗證 `psychometricLabSuiteEngine.ts` 三合一測評計分完整性與 IRT-EAP 精準度增益單調遞增。
+  - 新增 Test #72：防護活盤實驗室四步驟路徑順序（`01 radar -> 02 pulse -> 03 checkup -> 04 explore`）、`.living-lab-stage` 雙主題色盤與已移除元件不回退。
+
 ## [v12.31] - 2026-12-17
 ### Fixed
 - **修復單一數學核心規範（Test #71 Single-Source Core Hygiene）**：移除 `src/lib/engines/living-chart/predictiveForecastEngine.ts` 內聯重複的 `clamp` 與 FNV-1a 雜湊實作，改由共用核心 `src/lib/utils/mathCore.ts` 匯入 `clamp` 與 `fnv1a32`，讓 `npm run verify`（92/92 引擎測試）全數通過。

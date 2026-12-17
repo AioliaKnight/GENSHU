@@ -811,4 +811,90 @@ export async function run(ctx) {
     const invalid = parseAndValidateLivingChartBackup(JSON.stringify(tampered));
     assert.equal(invalid.valid, false, "Tampered backup JSON must fail checksum verification");
   });
+
+  // Test #86: Predictive New Metaphysics Engine (Online Hedge + 30-Day Hazard + Falsifiable Forecasts)
+  await test("86. Predictive Forecast Engine: Online Hedge 100% sum, Brier shift, 30-day timeline & 3 falsifiable cards", async () => {
+    const { runUnifiedAnalysis } = await import("../../src/lib/engines/multiSystemEngine.ts");
+    const {
+      extractTenSystemPriorVector,
+      computeBayesianLivingChart,
+      fitCosinorRhythm,
+    } = await import("../../src/lib/engines/computationalMetaphysicsEngine.ts");
+    const {
+      computeOnlineHedgeWeights,
+      buildPredictiveForecastBundle,
+    } = await import("../../src/lib/engines/living-chart/predictiveForecastEngine.ts");
+
+    const baseHedge = computeOnlineHedgeWeights({});
+    assert.equal(baseHedge.verifiedCount, 0);
+    assert.equal(baseHedge.tracks.reduce((sum, t) => sum + t.weightPct, 0), 100, "Baseline Hedge weights must sum to 100%");
+
+    // Simulate one verified forecast where bazi was confident & right while astro was wrong
+    const trainedHedge = computeOnlineHedgeWeights({
+      f1: {
+        outcome: "hit",
+        recordedAt: "2026-12-17T12:00:00Z",
+        trackProbs: { bazi: 0.9, ziwei: 0.5, astro: 0.15, rhythm: 0.6 },
+      },
+    });
+    assert.equal(trainedHedge.verifiedCount, 1);
+    assert.equal(trainedHedge.tracks.reduce((sum, t) => sum + t.weightPct, 0), 100, "Updated Hedge weights must sum to 100%");
+    const baziW = trainedHedge.tracks.find((t) => t.id === "bazi").weightPct;
+    const astroW = trainedHedge.tracks.find((t) => t.id === "astro").weightPct;
+    assert.ok(baziW > astroW, `Accurate track bazi (${baziW}%) must outweigh inaccurate astro (${astroW}%)`);
+    assert.equal(trainedHedge.bestTrack.id, "bazi");
+
+    const analysis = runUnifiedAnalysis(sampleInput);
+    const prior = extractTenSystemPriorVector(analysis);
+    const living = computeBayesianLivingChart(prior, {});
+    const cosinor = fitCosinorRhythm([], 7, 68);
+    const bundle = buildPredictiveForecastBundle({
+      analysis,
+      living,
+      cosinor,
+      verifications: {},
+    });
+
+    assert.equal(bundle.timeline.length, 30, "Timeline must span exactly 30 days");
+    for (const day of bundle.timeline) {
+      assert.ok(day.breakthroughPct >= 5 && day.breakthroughPct <= 95);
+      assert.ok(day.frictionPct >= 5 && day.frictionPct <= 95);
+      assert.ok(day.rechargePct >= 5 && day.rechargePct <= 95);
+      assert.ok(day.resonanceIndex >= 0 && day.resonanceIndex <= 100);
+      assert.ok(day.cues.breakthrough.length > 0 && day.cues.friction.length > 0 && day.cues.recharge.length > 0);
+    }
+    assert.equal(bundle.forecasts.length, 3, "Must output exactly 3 falsifiable forecasts");
+    assert.ok(bundle.peaks.breakthrough && bundle.peaks.friction && bundle.peaks.recharge);
+  });
+
+  // Test #87: Psychometric Lab Suite (OCEAN + Jung8 + Decision -> IRT-EAP Precision Gain)
+  await test("87. Psychometric Lab Suite: 3-in-1 battery scoring & monotonic IRT-EAP precision gain", async () => {
+    const { runUnifiedAnalysis } = await import("../../src/lib/engines/multiSystemEngine.ts");
+    const {
+      OCEAN_ITEMS,
+      JUNG8_ITEMS,
+      DECISION_ITEMS,
+      evaluatePsychometricSuite,
+    } = await import("../../src/lib/engines/living-chart/psychometricLabSuiteEngine.ts");
+
+    const analysis = runUnifiedAnalysis(sampleInput);
+    const emptyEval = evaluatePsychometricSuite({ ocean: {}, jung8: {}, decision: {} }, analysis);
+    assert.equal(emptyEval.irt.answeredTotal, 0);
+    assert.equal(emptyEval.irt.precisionGainPct, 0);
+
+    const oceanAnswers = Object.fromEntries(OCEAN_ITEMS.map((item, idx) => [item.id, ((idx % 5) + 1)]));
+    const jungAnswers = Object.fromEntries(JUNG8_ITEMS.map((item, idx) => [item.id, idx % 2 === 0 ? "A" : "B"]));
+    const decisionAnswers = Object.fromEntries(DECISION_ITEMS.map((item, idx) => [item.id, ((idx % 4) + 1)]));
+
+    const fullEval = evaluatePsychometricSuite(
+      { ocean: oceanAnswers, jung8: jungAnswers, decision: decisionAnswers },
+      analysis,
+    );
+    assert.equal(fullEval.ocean.isComplete, true);
+    assert.equal(fullEval.jung8.isComplete, true);
+    assert.equal(fullEval.decision.isComplete, true);
+    assert.ok(fullEval.irt.answeredTotal === fullEval.irt.totalQuestions);
+    assert.ok(fullEval.irt.precisionGainPct > emptyEval.irt.precisionGainPct, "Answering items must raise IRT-EAP precision gain");
+    assert.ok(fullEval.synthesisHeadline.length > 0, "Must generate a synthesis headline");
+  });
 }
