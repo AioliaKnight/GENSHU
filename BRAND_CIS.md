@@ -69,6 +69,27 @@ GENSHU 嚴守傳統五術清醒位階——**「一命二運三風水，四積�
 5. **高回訪日常儀式與造物工具**：每日吉時與活盤微紀錄、本命五行水晶手串配珠、新生兒康熙五格命名 PK、塔羅／盧恩／六爻覺察日誌。
 6. **專業顧問實務交付與實體開運閉環**：諮詢師一鍵產出署名命書，或將自助讀者的深度需求導流至認證導師一對一諮詢與客製化實體開運品。
 
+### 1.5 對外品牌介紹標準話術（External Brand Messaging & Pitch Playbook）
+凡對外媒體受訪、社群自我介紹、App Store 商店頁、品牌聯名提案與投資人簡報，統一依場景選用以下四種標準口徑，確保「清醒、有據、無迷信、美術館品味」的單一品牌印象：
+
+1. **一句話版本（10 秒破冰／社群 Bio／名片落款）**
+   > **GENSHU · 玄樞** 是一本屬於現代人的「天賦出廠手冊」——輸入一次生辰，用零誤差天文實算同步對照東西十脈，不恐嚇、不灌雞湯，把你的天賦主場與人生避雷點一次講明白。
+
+2. **生活口語版本（30 秒對朋友、大眾與媒體介紹）**
+   > 我們做了一個叫 **GENSHU · 玄樞** 的東西方自我覺察平台。很多人想透過八字、紫微或占星更懂自己，但外面不是講得太玄、太宿命，就是只挑好聽的說。玄樞的做法很單純：只要輸入一次出生時間，系統會用真太陽時與真實天文星曆，同時跑完東方五脈（八字、紫微、易經、奇門、六爻）跟西方五脈（西洋星盤、人類圖、塔羅、卡巴拉、盧恩），把 69 座古今典籍翻成直接看得懂的白話——東方看外在時機與流年風向，西方看內心節奏與情緒張力，好處跟該避開的地雷都直接說清楚。免註冊就能用，資料也預設留在自己手機裡。
+
+3. **商業與合作版本（60 秒對投資人、品牌聯名與認證導師介紹）**
+   > **GENSHU · 玄樞** 定位為 AI 時代「零 AI 幻覺」的東西十脈自我覺察基礎設施。相較於依賴生成式模型、排盤易漂移且長期承擔 Token 成本的同業，我們全棧自研純 TypeScript 確定性天文與術數核心，結合 69 座結構化原典與白話敘事庫，在零 LLM 邊際成本下實現高毛利運作（目標 92%–96%），並以宋代汝窯青瓷 × 侘寂留白美學建立高辨識度。產品端透過「免費總論與日常靈獸定心陪伴」拉動自然留存，向上承接 Pro 個人訂閱、Master 顧問工作台、五行文創實體化與 `/api/mcp` 生態授權，打造從自我覺察到決策陪伴的完整商業閉環。
+
+4. **英文對外標準版（Global Press / App Store / Investor Bio）**
+   > **GENSHU** is *The Human Operating Manual* — a deterministic East-West self-awareness studio built with zero AI hallucination. From a single birth timestamp, GENSHU runs true-solar-time and NASA ephemeris calculations across ten classical Eastern and Western systems (BaZi, Zi Wei Dou Shu, Western Astrology, Human Design, Tarot, I Ching, Kabbalah, and Runes), translating 69 structured canons into clear, candid, everyday guidance — showing both your natural strengths and the blind spots to watch out for, inside a serene Song-dynasty celadon gallery interface.
+
+5. **對外溝通四大黃金錨點（Always Lead With）**
+   - **定位先行**：永遠稱自己為「天賦出廠手冊／東西十脈自我覺察平台」，避免自稱為「算命網站」或「AI 占卜」。
+   - **雙鏡互證**：用一句白話講清差異——「東方看外在時機與環境風向，西方看內在性格與能量潮汐」。
+   - **誠實直斷**：強調「不報喜不報憂、不宿命恐嚇、不含糊帶過」，把容易踩的坑與避雷做法說清楚。
+   - **隱私與實算**：點出「真太陽時與天文星曆確定性實算、免註冊、資料本機優先」，建立理性信任感。
+
 ---
 
 ## 2. 商業邏輯與投資價值主張（Business Model & Investor Thesis）
