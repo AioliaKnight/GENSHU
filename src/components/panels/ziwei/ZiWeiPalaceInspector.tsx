@@ -16,7 +16,8 @@ import {
   getPalacePureStrengthWatchout,
   getPureStarInPalaceReading,
 } from "@/lib/data/ziweiTwelvePalacesDB";
-import { ChevronLeft, ChevronRight, MessageCircle, Scale, X } from "lucide-react";
+import { buildZiWeiDirectRiskBrief } from "@/lib/data/baziZiweiDirectRiskDB";
+import { AlertTriangle, ChevronLeft, ChevronRight, MessageCircle, Scale, X } from "lucide-react";
 import {
   CLOCKWISE_SINGLE,
   PALACE_MEANING,
@@ -66,6 +67,10 @@ export function ZiWeiPalaceInspector({
   const activePureSW = useMemo(
     () => getPalacePureStrengthWatchout(ziwei, activePalace.index),
     [ziwei, activePalace.index]
+  );
+  const activeDirectRisk = useMemo(
+    () => buildZiWeiDirectRiskBrief(ziwei, activePalace),
+    [ziwei, activePalace]
   );
 
   const activeDecadalRole = CLOCKWISE_SINGLE[(activePalace.index - decadalMingIdx + 12) % 12];
@@ -208,6 +213,58 @@ export function ZiWeiPalaceInspector({
           {activeSynthesis.plainSummary}
         </p>
       </div>
+
+      {/* ①.5 DIRECT RISK & BLIND-SPOT BRIEFING (特別注意與避雷直斷) */}
+      {activeDirectRisk.items.length > 0 && (
+        <div className="rounded-xl p-3.5 bg-[var(--accent-cinnabar)]/[0.03] border border-[var(--accent-cinnabar)]/25 space-y-2.5 text-xs">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <strong className="text-[11.5px] tone-cinnabar flex items-center gap-1.5">
+              <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+              特別注意與避雷直斷【{normalizePalaceKey(activePalace.name)}】
+            </strong>
+            <span className="text-[10px] px-2 py-0.5 rounded-full pill-cinnabar font-bold">
+              不打圓場 · {activeDirectRisk.items.length} 項提醒
+            </span>
+          </div>
+          <p className="text-[11.5px] leading-[1.75] text-[var(--text-main)]/85">
+            {activeDirectRisk.opening}
+          </p>
+          <div className="space-y-2">
+            {activeDirectRisk.items.map((item) => (
+              <div
+                key={item.id}
+                className="rounded-lg p-2.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] space-y-1.5"
+              >
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="font-bold text-[12px] text-[var(--text-main)]">
+                    {item.title}
+                  </span>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="text-[9.5px] px-1.5 py-0.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-muted)] font-semibold">
+                      {item.badge}
+                    </span>
+                    <span
+                      className={`text-[9.5px] px-1.5 py-0.5 rounded-full font-bold ${
+                        item.severity === "高警戒" ? "pill-cinnabar" : "pill-gold"
+                      }`}
+                    >
+                      {item.severity}
+                    </span>
+                  </div>
+                </div>
+                <p className="text-[11.5px] leading-[1.75] text-[var(--text-main)]/90">
+                  <strong className="tone-cinnabar">容易踩的坑：</strong>
+                  {item.whatGoesWrong}
+                </p>
+                <p className="text-[11.5px] leading-[1.75] text-[var(--text-main)]/90 pt-1 border-t border-[var(--border-subtle)]/60">
+                  <strong className="tone-jade">具體避雷法：</strong>
+                  {item.howToAvoid}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* ② Domain-Tailored Major Stars Interpretation + Plain Brightness Badge */}
       {activePalace.majorStars.length > 0 && (

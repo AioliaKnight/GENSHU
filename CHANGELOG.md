@@ -2,6 +2,12 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v12.00] - 2026-12-17
+### Added / Enhanced
+- **八字 × 紫微斗數不諱言直斷避雷資料庫 (`src/lib/data/baziZiweiDirectRiskDB.ts`)**：貫徹「不報喜不報憂」原則，針對八字（忌神五行、身強身弱極端失衡、地支刑沖破害、盲派穿絕、破格風險、流年沖剋）與紫微斗數（生年化忌、對宮沖忌、六煞星落宮、主星落陷、空宮借星波動、看似無煞之盲點）提供多樣化、白話且直指核心的「容易踩的坑」與「具體避雷法」敘事，依命盤結構確定性選句以減少重複感。
+- **八字原局避雷清單 UI (`src/components/panels/BaziPanel.tsx`)**：於八字「原局結構」分頁四柱矩陣下方新增「不諱言直斷：原局特別注意與避雷清單」卡片，以「高警戒／須留意」分級呈現原局硬傷與具體避雷行動。
+- **紫微宮位避雷直斷 UI (`src/components/panels/ziwei/ZiWeiPalaceInspector.tsx`)**：於十二宮檢視器「白話看懂」下方新增「特別注意與避雷直斷」區塊，切換任何一宮皆直接點明該宮最須提防的化忌、對宮沖忌、六煞、落陷與空宮地雷。
+
 ## [v11.99] - 2026-12-17
 
 ### Added — Expanded Astrology Narrative Databases & Multi-Variant Synthesizers

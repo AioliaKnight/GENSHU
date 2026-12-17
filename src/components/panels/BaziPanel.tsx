@@ -49,7 +49,9 @@ import {
   STUDIO_TABS,
   type StudioTabKey,
 } from "@/components/panels/bazi/baziHelpers";
+import { buildBaziDirectRiskBrief } from "@/lib/data/baziZiweiDirectRiskDB";
 import {
+  AlertTriangle,
   ArrowRight,
   BookOpen,
   Check,
@@ -85,6 +87,7 @@ export function BaziPanel({
   const [copiedAiPrompt, setCopiedAiPrompt] = useState<boolean>(false);
 
   const tongGuan = useMemo(() => analyzeWuXingTongGuan(bazi), [bazi]);
+  const directRiskBrief = useMemo(() => buildBaziDirectRiskBrief(bazi), [bazi]);
   const activeBridgeEl: ElementName = tongGuan.bridgeElement || dayMaster.xiYong[0] || "木";
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
@@ -776,6 +779,60 @@ export function BaziPanel({
               onToggleExpandAllShenSha={() => setExpandAllPillarShenSha((v) => !v)}
               onExpandAllShenSha={() => setExpandAllPillarShenSha(true)}
             />
+
+            {/* 3A.5 Direct Risk & Blind-Spot Briefing (不諱言直斷：原局特別注意與避雷清單) */}
+            {directRiskBrief.items.length > 0 && (
+              <section className="surface-card rounded-xl p-4 sm:p-5 space-y-3.5 border border-[var(--accent-cinnabar)]/25 bg-[var(--accent-cinnabar)]/[0.02]">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div className="space-y-0.5">
+                    <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2 tone-cinnabar">
+                      <AlertTriangle className="w-4 h-4 shrink-0" />
+                      不諱言直斷：原局特別注意與避雷清單
+                    </h3>
+                    <p className="text-[12px] text-[var(--text-main)]/85 leading-[1.75]">
+                      {directRiskBrief.opening}
+                    </p>
+                  </div>
+                  <span className="text-[10.5px] px-2.5 py-0.5 rounded-full pill-cinnabar font-bold shrink-0">
+                    實話實說 · {directRiskBrief.items.length} 項提醒
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {directRiskBrief.items.map((item) => (
+                    <div
+                      key={item.id}
+                      className="rounded-lg p-3.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] space-y-2"
+                    >
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <span className="font-serif-editorial font-bold text-[13px] text-[var(--text-main)]">
+                          {item.title}
+                        </span>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <span className="text-[10px] px-2 py-0.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-muted)] font-semibold">
+                            {item.badge}
+                          </span>
+                          <span
+                            className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                              item.severity === "高警戒" ? "pill-cinnabar" : "pill-gold"
+                            }`}
+                          >
+                            {item.severity}
+                          </span>
+                        </div>
+                      </div>
+                      <p className="text-[12px] leading-[1.78] text-[var(--text-main)]/90">
+                        <strong className="tone-cinnabar">容易踩的坑：</strong>
+                        {item.whatGoesWrong}
+                      </p>
+                      <p className="text-[12px] leading-[1.78] text-[var(--text-main)]/90 pt-1 border-t border-[var(--border-subtle)]/70">
+                        <strong className="tone-jade">具體避雷法：</strong>
+                        {item.howToAvoid}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* 3B.0 Month Commander (人元司令分野) × Pattern Integrity & Classical Combinations */}
             {(bazi.monthCommander || bazi.patternAudit || (bazi.classicalCombos && bazi.classicalCombos.length > 0)) && (
