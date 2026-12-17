@@ -2,6 +2,13 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v12.09] - 2026-12-17
+### Enhanced / Visual Craft
+- **宋版古籍 × 汝瓷青釉視覺工藝全面昇華 (`EditorialPrimitives.tsx`、`globals.css`)**：嚴守 CIS v6.2 純平面侘寂原則（零外部投影、零視覺噪點），將全站核心卷首與區塊元件升級為更具策展藝術感的裝幀語彙：
+  1. **卷首版畫框與藏書水印 (`SongFolioHero`、`EmptyGalleryState`)**：啟用 `.archival-corner-frame` 四角宋版微距對位線，搭配頂緣 `2px` 天青至茶金漸層釉線（`.song-hero-glaze`）、精修「天青起筆 × 茶金菱樞 × 漸隱尾線」卷目眉行，並於桌面端右上留白處置入低調壓印式 `BrandEmblem` 藏書水印（`.song-folio-watermark`）。
+  2. **宋版建築分隔線 (`EditorialSectionHeader`)**：將 `ornament` 分隔線升級為 `.song-divider-rule`（天青起筆段＋茶金菱樞節點＋漸隱界線），統一全站章節節奏。
+  3. **紙面裝幀與細節潤飾 (`globals.css`)**：優化 `.antique-frame` 5px 內縮雙線界欄與對角天青／茶金微光紙暈、為行動端 `.mobile-dossier-ribbon` 補上頂緣 `1.5px` 書籤釉線，並潤飾 `.reading-well-accent` 左側天青釉邊與漸層底韻。
+
 ## [v12.08] - 2026-12-17
 ### Docs / Brand Consistency Audit
 - **品牌識別內部矛盾全面稽核與校正 (`BRAND_CIS.md`)**：

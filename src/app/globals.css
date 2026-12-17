@@ -391,9 +391,14 @@ td {
 }
 
 .reading-well-accent {
-  background-color: color-mix(in srgb, var(--accent-brand) 5.5%, var(--bg-reading-well));
-  border: 1px solid color-mix(in srgb, var(--accent-brand) 20%, var(--border-subtle));
-  border-left: 3px solid var(--accent-brand);
+  background-color: color-mix(in srgb, var(--accent-brand) 5%, var(--bg-reading-well));
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent-brand) 6.5%, transparent) 0%,
+    transparent 38%
+  );
+  border: 1px solid color-mix(in srgb, var(--accent-brand) 22%, var(--border-subtle));
+  border-left: 2.5px solid var(--accent-brand);
   border-radius: 0.625rem;
   color: var(--text-secondary);
   line-height: 1.88;
@@ -420,14 +425,31 @@ td {
 
 /* Mobile Archival Profile Ribbon & Luxury Bottom Dock */
 .mobile-dossier-ribbon {
+  position: relative;
+  overflow: hidden;
   background-color: var(--bg-card);
   background-image: linear-gradient(
     135deg,
-    color-mix(in srgb, var(--accent-brand) 5.5%, var(--bg-card)) 0%,
-    var(--bg-card) 58%,
-    color-mix(in srgb, var(--accent-gold) 4.5%, var(--bg-card)) 100%
+    color-mix(in srgb, var(--accent-brand) 6%, var(--bg-card)) 0%,
+    var(--bg-card) 56%,
+    color-mix(in srgb, var(--accent-gold) 5.5%, var(--bg-card)) 100%
   );
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 24%, var(--border-subtle));
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 28%, var(--border-subtle));
+}
+.mobile-dossier-ribbon::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  pointer-events: none;
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent-brand) 78%, transparent) 0%,
+    color-mix(in srgb, var(--accent-gold) 62%, transparent) 44%,
+    transparent 100%
+  );
 }
 
 .mobile-dock-glass {
@@ -554,23 +576,24 @@ td {
   position: relative;
   background-color: var(--bg-card);
   background-image:
-    radial-gradient(ellipse 58% 65% at 100% 0%, color-mix(in srgb, var(--accent-brand) 6%, transparent) 0%, transparent 70%),
+    radial-gradient(ellipse 56% 62% at 100% 0%, color-mix(in srgb, var(--accent-brand) 6.5%, transparent) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 52% at 0% 100%, color-mix(in srgb, var(--accent-gold) 5%, transparent) 0%, transparent 74%),
     linear-gradient(
       180deg,
       color-mix(in srgb, var(--accent-gold) 5.5%, var(--bg-card)) 0%,
       var(--bg-card) 100%
     );
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 34%, var(--border-subtle));
-  box-shadow: inset 0 1px 0 rgba(255, 253, 248, 0.72);
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 36%, var(--border-subtle));
+  box-shadow: inset 0 1px 0 rgba(255, 253, 248, 0.74);
   transition: border-color 0.22s ease;
 }
 
 .antique-frame::before {
   content: "";
   position: absolute;
-  inset: 4px;
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 13%, transparent);
-  border-radius: inherit;
+  inset: 5px;
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 16%, transparent);
+  border-radius: calc(0.75rem - 4px);
   pointer-events: none;
 }
 
@@ -654,19 +677,81 @@ td {
 .archival-corner-frame::after {
   content: "";
   position: absolute;
-  inset: 8px;
+  inset: 9px;
   pointer-events: none;
-  border-radius: calc(0.75rem - 4px);
+  border-radius: calc(0.75rem - 6px);
   background:
-    linear-gradient(to right, var(--accent-brand) 9px, transparent 9px) 0 0 / 100% 1px no-repeat,
-    linear-gradient(to bottom, var(--accent-brand) 9px, transparent 9px) 0 0 / 1px 100% no-repeat,
-    linear-gradient(to left, var(--accent-brand) 9px, transparent 9px) 100% 0 / 100% 1px no-repeat,
-    linear-gradient(to bottom, var(--accent-brand) 9px, transparent 9px) 100% 0 / 1px 100% no-repeat,
-    linear-gradient(to right, var(--accent-brand) 9px, transparent 9px) 0 100% / 100% 1px no-repeat,
-    linear-gradient(to top, var(--accent-brand) 9px, transparent 9px) 0 100% / 1px 100% no-repeat,
-    linear-gradient(to left, var(--accent-brand) 9px, transparent 9px) 100% 100% / 100% 1px no-repeat,
-    linear-gradient(to top, var(--accent-brand) 9px, transparent 9px) 100% 100% / 1px 100% no-repeat;
-  opacity: 0.45;
+    linear-gradient(to right, var(--accent-brand) 10px, transparent 10px) 0 0 / 100% 1px no-repeat,
+    linear-gradient(to bottom, var(--accent-brand) 10px, transparent 10px) 0 0 / 1px 100% no-repeat,
+    linear-gradient(to left, var(--accent-brand) 10px, transparent 10px) 100% 0 / 100% 1px no-repeat,
+    linear-gradient(to bottom, var(--accent-brand) 10px, transparent 10px) 100% 0 / 1px 100% no-repeat,
+    linear-gradient(to right, var(--accent-brand) 10px, transparent 10px) 0 100% / 100% 1px no-repeat,
+    linear-gradient(to top, var(--accent-brand) 10px, transparent 10px) 0 100% / 1px 100% no-repeat,
+    linear-gradient(to left, var(--accent-brand) 10px, transparent 10px) 100% 100% / 100% 1px no-repeat,
+    linear-gradient(to top, var(--accent-brand) 10px, transparent 10px) 100% 100% / 1px 100% no-repeat;
+  opacity: 0.36;
+}
+.theme-ink .archival-corner-frame::after {
+  opacity: 0.3;
+}
+
+/* Song-Edition Folio Top Glaze Hairline (宋瓷天青至茶金微光眉線 — Pure Flat) */
+.song-hero-glaze {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+  z-index: 2;
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent-brand) 82%, transparent) 0%,
+    color-mix(in srgb, var(--accent-gold) 68%, transparent) 34%,
+    color-mix(in srgb, var(--accent-brand) 32%, transparent) 66%,
+    transparent 100%
+  );
+}
+
+/* Song-Edition Architectural Section Divider (宋版界欄建築分隔線) */
+.song-divider-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.4375rem;
+  width: 100%;
+  padding-top: 0.125rem;
+}
+.song-divider-lead {
+  width: 1.5rem;
+  height: 1.5px;
+  flex-shrink: 0;
+  background-color: color-mix(in srgb, var(--accent-brand) 78%, transparent);
+}
+.song-divider-pivot {
+  width: 0.25rem;
+  height: 0.25rem;
+  flex-shrink: 0;
+  transform: rotate(45deg);
+  background-color: color-mix(in srgb, var(--accent-gold) 82%, transparent);
+}
+.song-divider-line {
+  flex: 1 1 auto;
+  height: 1px;
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent-gold) 44%, var(--border-subtle)) 0%,
+    color-mix(in srgb, var(--border-subtle) 85%, transparent) 55%,
+    transparent 100%
+  );
+}
+
+/* Whisper-Quiet Engraved Colophon Watermark (宋版卷首藏書印水印) */
+.song-folio-watermark {
+  opacity: 0.1;
+  transition: opacity 0.25s ease;
+}
+.theme-ink .song-folio-watermark {
+  opacity: 0.085;
 }
 
 /* Warm Pine-Soot Obsidian Stage for 3D Kabbalah, Bindrune & Astral Studios (Harmonized with Yin Theme) */

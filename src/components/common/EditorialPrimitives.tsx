@@ -57,7 +57,13 @@ export function EditorialSectionHeader({
         meta={meta}
       />
 
-      {ornament && <div className="border-t border-[var(--border-subtle)]/80" aria-hidden="true" />}
+      {ornament && (
+        <div className="song-divider-rule" aria-hidden="true">
+          <span className="song-divider-lead" />
+          <span className="song-divider-pivot" />
+          <span className="song-divider-line" />
+        </div>
+      )}
     </div>
   );
 }
@@ -312,16 +318,28 @@ export function SongFolioHero({
 
   return (
     <section
-      className={`relative antique-frame rounded-xl p-3.5 sm:p-6 overflow-hidden ${className}`}
+      className={`relative antique-frame archival-corner-frame rounded-xl p-3.5 sm:p-6 overflow-hidden ${className}`}
     >
+      <div className="song-hero-glaze" aria-hidden="true" />
       <CelestialArchivalBackdrop align={backdropAlign} motif={backdropMotif} />
+      <div
+        className="hidden sm:flex items-center justify-center absolute top-5 right-5 pointer-events-none select-none song-folio-watermark"
+        aria-hidden="true"
+      >
+        <BrandEmblem size={42} variant="outline" className="!bg-transparent border-[var(--accent-gold)]/35" />
+      </div>
       <div className="relative z-10 space-y-2.5 sm:space-y-4">
         {/* Graphic Typography Masthead: Quiet Song Running-Line + Pure Display Title */}
-        <div className="space-y-1.5 sm:space-y-2 min-w-0">
+        <div className="space-y-1.5 sm:space-y-2 min-w-0 sm:pr-12">
           {sealLabel && (
-            <div className="inline-flex items-center gap-2 text-[11px] font-serif-editorial font-semibold tracking-[0.14em] tone-gold">
-              <span className="w-4 h-[1.5px] bg-[var(--accent-gold)]/75 shrink-0" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 text-[11px] font-serif-editorial font-semibold tracking-[0.16em] tone-gold">
+              <span className="w-3.5 h-[1.5px] bg-[var(--accent-brand)]/75 shrink-0" aria-hidden="true" />
+              <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/85 shrink-0" aria-hidden="true" />
               <span>{sealLabel}</span>
+              <span
+                className="w-7 h-[1px] bg-gradient-to-r from-[var(--accent-gold)]/45 to-transparent shrink-0"
+                aria-hidden="true"
+              />
             </div>
           )}
           <h2 className="folio-title flex items-center gap-2 sm:gap-2.5 flex-wrap">
@@ -339,7 +357,7 @@ export function SongFolioHero({
         />
 
         {children && (
-          <div className="pt-3 sm:pt-4 border-t border-[var(--border-subtle)]/75 space-y-3 sm:space-y-4">
+          <div className="pt-3 sm:pt-4 border-t border-[var(--accent-gold)]/20 space-y-3 sm:space-y-4">
             {children}
           </div>
         )}
@@ -368,8 +386,9 @@ export function EmptyGalleryState({
 }: EmptyGalleryStateProps) {
   return (
     <div
-      className={`relative antique-frame rounded-xl p-6 sm:p-8 text-center space-y-3 overflow-hidden ${className}`}
+      className={`relative antique-frame archival-corner-frame rounded-xl p-6 sm:p-8 text-center space-y-3 overflow-hidden ${className}`}
     >
+      <div className="song-hero-glaze" aria-hidden="true" />
       <CelestialArchivalBackdrop align="center" />
       <div className="relative z-10 space-y-3">
         <div className="flex justify-center">
