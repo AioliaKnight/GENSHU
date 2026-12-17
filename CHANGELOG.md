@@ -2,6 +2,16 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v12.17] - 2026-12-17
+
+### Added — Master-Practitioner Classical Diagnostics Across BaZi, ZiWei & Hellenistic Astrology
+- **Hellenistic / Classical Solar Condition Engine (`astroDeepAnalysisEngine.ts`, `NatalChartPanel.tsx`)**:
+  - Computed exact angular separation from Sun for all 6 classical planets (`Moon`–`Saturn`), classifying `日心 Cazimi (≤ 0°17')`, `焦傷 Combust (≤ 8°30')`, `焦傷・在車中 Chariot` (domicile/exaltation protection), `日光下 Under the Sun's Beams (≤ 17°00')`, and `離日清朗`.
+- **ZiWei Northern-School 12-Palace Flying-Star Master Engine (`ziweiFlyingStarMasterEngine.ts`, `ZiWeiClassicsAndSiHuaSection.tsx`)**:
+  - Added full 12-palace deterministic detection for Outward Self-Hua (`離心自化祿/權/科/忌`), Inward Self-Hua (`向心自化祿/權/科/忌` from opposite palace), Same-Palace Lu-Ji Clash (`祿忌交戰／祿隨忌走`), and Core-Palace Double-Ji Bracketing (`雙忌夾宮`).
+- **BaZi Stem Five-Combination & Branch Clash Mitigation (`baziClassicalMechanismEngine.ts`, `BaziPanel.tsx`)**:
+  - Added deterministic `stemCombineAudits` (`甲己土`–`戊癸火` checking adjacency, month-branch transformation support `合化得令` vs `合而不化（羈絆）`, and `爭合妬合`) and `branchClashMitigations` (`貪合忘沖・合能解沖`).
+
 ## [v12.16] - 2026-12-17
 
 ### Polished — Unified 20-Volume Song Folio Mastheads (`卷一`–`卷二十`) Across All Module Routes

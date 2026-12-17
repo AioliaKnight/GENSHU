@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import type { ZiWeiResult } from "@/lib/types";
+import { analyzeZiWeiFlyingStarMaster } from "@/lib/engines/ziweiFlyingStarMasterEngine";
 import type { PlanTier } from "@/lib/entitlements";
 import { PaywallGate } from "@/components/common/PaywallGate";
 import { MotionStaggerGrid, MotionStaggerItem } from "@/components/common/MotionPrimitives";
@@ -69,6 +70,8 @@ export function ZiWeiClassicsAndSiHuaSection({
       yearly: ziwei.flyingSiHua?.yearly || null,
     };
   }, [ziwei.palaces, ziwei.flyingSiHua, decadalMingIdx, mingIdx]);
+
+  const flyingMaster = useMemo(() => analyzeZiWeiFlyingStarMaster(ziwei), [ziwei]);
 
   const activeFlyingData =
     flyingScope === "decadal"
@@ -349,6 +352,92 @@ export function ZiWeiClassicsAndSiHuaSection({
             ]}
             onUpgradeClick={onUpgradeClick}
           >
+            {/* Northern-School 12-Palace Self-Hua (離心/向心自化) + Lu-Ji Clash + Double-Ji Bracket */}
+            <div className="surface-card rounded-xl p-4 space-y-3 border border-[var(--accent-gold)]/30 mb-4">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <h5 className="font-serif-editorial font-bold text-sm tone-brand">
+                  北派飛星・十二宮離心／向心自化與祿忌夾制診斷
+                </h5>
+                <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                  {flyingMaster.summaryLine}
+                </span>
+              </div>
+
+              {(flyingMaster.luJiClashes.length > 0 || flyingMaster.doubleJiBrackets.length > 0) && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  {flyingMaster.luJiClashes.map((c) => (
+                    <div
+                      key={c.palaceName + c.pattern}
+                      className="surface-elevated rounded-xl p-3 space-y-1 border-l-3 border-[var(--accent-cinnabar)]"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <strong className="text-xs text-[var(--text-main)]">{c.palaceName}</strong>
+                        <span className="text-[10px] px-2 py-0.5 rounded pill-cinnabar font-bold">
+                          {c.pattern}
+                        </span>
+                      </div>
+                      <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                        {c.reading}
+                      </p>
+                    </div>
+                  ))}
+                  {flyingMaster.doubleJiBrackets.map((b) => (
+                    <div
+                      key={b.palaceName}
+                      className="surface-elevated rounded-xl p-3 space-y-1 border-l-3 border-[var(--accent-gold)]"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <strong className="text-xs text-[var(--text-main)]">
+                          雙忌夾{b.palaceName}
+                        </strong>
+                        <span className="text-[10px] px-2 py-0.5 rounded pill-gold font-bold">
+                          {b.leftPalace} × {b.rightPalace}
+                        </span>
+                      </div>
+                      <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                        {b.reading}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {(flyingMaster.outwardSelfHua.length > 0 || flyingMaster.inwardSelfHua.length > 0) && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                  {[...flyingMaster.outwardSelfHua, ...flyingMaster.inwardSelfHua].slice(0, 9).map((sh, idx) => (
+                    <button
+                      key={`${sh.direction}-${sh.palaceIndex}-${sh.star}-${sh.mutagen}-${idx}`}
+                      type="button"
+                      onClick={() => onJumpToPalaceAndFocus(sh.palaceIndex)}
+                      className="text-left surface-elevated hover:border-[var(--accent-brand)]/45 border border-[var(--border-subtle)] rounded-lg p-2.5 space-y-1 cursor-pointer transition-colors"
+                    >
+                      <div className="flex items-center justify-between gap-1.5">
+                        <span className="font-semibold text-[11.5px] text-[var(--text-main)]">
+                          {sh.palaceName} · {sh.star}
+                        </span>
+                        <span
+                          className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${
+                            sh.mutagen === "忌"
+                              ? "pill-cinnabar"
+                              : sh.mutagen === "祿"
+                              ? "pill-jade"
+                              : sh.mutagen === "權"
+                              ? "pill-gold"
+                              : "pill-indigo"
+                          }`}
+                        >
+                          {sh.direction}{sh.mutagen}
+                        </span>
+                      </div>
+                      <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                        {sh.reading}
+                      </p>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <div className="surface-card rounded-xl p-4 space-y-2.5 border border-[var(--border-subtle)]">
                 <h5 className="font-bold text-sm flex items-center gap-2">

@@ -175,6 +175,16 @@ export interface PlanetDignityReport {
   plainComment: string;
 }
 
+export interface SolarConditionItem {
+  planet: string;
+  name: string;
+  symbol: string;
+  distanceDeg: number;
+  status: "日心 Cazimi" | "焦傷 Combust" | "焦傷・在車中" | "日光下" | "離日清朗";
+  severity: "peak" | "caution" | "mild" | "clear";
+  insight: string;
+}
+
 export interface MutualReceptionItem {
   planetA: TraditionalPlanetKey;
   planetB: TraditionalPlanetKey;
@@ -248,6 +258,7 @@ export interface AstroDeepAnalysis {
   dignityMap: Record<string, PlanetDignityReport>;
   finalDispositor: string | null;
   mutualReceptions: MutualReceptionItem[];
+  solarConditions: SolarConditionItem[];
   lots: ArabicLotPoint[];
   patterns: ChartPatternItem[];
   firdaria: {
@@ -810,6 +821,54 @@ export function buildAstroDeepAnalysis(
     }，人生主旋律偏向「${currentMajor.theme}」。 【本命底盤】${firdariaConditionNote} 【生活建議】看運勢不用只盯單一系統：你可以接著切到「歲運・印度月宿」分頁，把法達星限、希臘小限年主星和印度吠陀大運放在一起對照——三邊方向一致時放心放大投入，有分歧時就先小步測試、保留彈性。`,
   };
 
+  // Classical Solar Condition (日心 Cazimi <= 0°17' / 焦傷 Combust <= 8°30' / 日光下 Under the Sun's Beams <= 17°00')
+  const solarConditions: SolarConditionItem[] = [];
+  const sunPlanet = chart.planets.find((p) => p.key === "Sun");
+  if (sunPlanet) {
+    const classicalSix = new Set(["Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn"]);
+    for (const p of chart.planets) {
+      if (!classicalSix.has(p.key)) continue;
+      const rawDiff = Math.abs(p.longitude - sunPlanet.longitude) % 360;
+      const dist = Number((rawDiff > 180 ? 360 - rawDiff : rawDiff).toFixed(2));
+      const dig = dignityMap[p.key];
+      const inChariot = Boolean(dig && (dig.statusTag === "入廟" || dig.statusTag === "旺相"));
+
+      let status: SolarConditionItem["status"] = "離日清朗";
+      let severity: SolarConditionItem["severity"] = "clear";
+      let insight = `距太陽 ${dist}°，脫離日光遮蔽，行星本質力量可完整外顯發揮。`;
+
+      if (dist <= 0.283) {
+        status = "日心 Cazimi";
+        severity = "peak";
+        insight = `距太陽僅 ${dist}°（≤ 0°17'），入古典占星最高榮耀「日心王座」，該星議題具備極罕見的精準掌控力與舞台加冕效應。`;
+      } else if (dist <= 8.5) {
+        if (inChariot) {
+          status = "焦傷・在車中";
+          severity = "mild";
+          insight = `距太陽 ${dist}° 雖落焦傷區間，但因處於「${dig?.statusTag}」構成古典「在車中（Chariot）」保護，能以自身實力承受強光、化壓力為幕後底氣。`;
+        } else {
+          status = "焦傷 Combust";
+          severity = "caution";
+          insight = `距太陽 ${dist}°（≤ 8°30'），屬古典「焦傷」狀態：此星事務容易被主觀意志遮蔽或轉入幕後發酵，對外展現前宜多經客觀複核。`;
+        }
+      } else if (dist <= 17.0) {
+        status = "日光下";
+        severity = "mild";
+        insight = `距太陽 ${dist}°（8°30'–17°），處於「日光下（Under the Sun's Beams）」：能量偏向內斂醞釀，適合低調佈局再逐步公開。`;
+      }
+
+      solarConditions.push({
+        planet: p.key,
+        name: p.name,
+        symbol: p.symbol,
+        distanceDeg: dist,
+        status,
+        severity,
+        insight,
+      });
+    }
+  }
+
   return {
     sect,
     chartRuler,
@@ -819,6 +878,7 @@ export function buildAstroDeepAnalysis(
     dignityMap,
     finalDispositor,
     mutualReceptions,
+    solarConditions,
     lots,
     patterns,
     firdaria: {

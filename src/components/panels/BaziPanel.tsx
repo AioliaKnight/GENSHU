@@ -837,7 +837,7 @@ export function BaziPanel({
             )}
 
             {/* 3A.6 Classical Structural Mechanisms & School-Divergence Transparency */}
-            {(classicalMechanisms.mechanisms.length > 0 || classicalMechanisms.boundaryAdvisories.length > 0) && (
+            {(classicalMechanisms.mechanisms.length > 0 || classicalMechanisms.boundaryAdvisories.length > 0 || classicalMechanisms.stemCombineAudits.length > 0 || classicalMechanisms.branchClashMitigations.length > 0) && (
               <section className="surface-card rounded-xl p-4 sm:p-5 space-y-3.5 border border-[var(--accent-gold)]/28">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div className="space-y-0.5">
@@ -894,6 +894,58 @@ export function BaziPanel({
                         <p className="text-[12px] leading-[1.76] text-[var(--text-main)]/90 pt-1 border-t border-[var(--border-subtle)]/70">
                           <strong className="tone-brand">現代活用：</strong>
                           {m.modernAction}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {(classicalMechanisms.stemCombineAudits.length > 0 || classicalMechanisms.branchClashMitigations.length > 0) && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
+                    {classicalMechanisms.stemCombineAudits.map((sc) => (
+                      <div
+                        key={sc.pairLabel + sc.pillars}
+                        className="surface-elevated rounded-xl p-3 space-y-1 border border-[var(--accent-brand)]/25"
+                      >
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
+                            天干五合：{sc.pairLabel}
+                          </span>
+                          <span
+                            className={`text-[10px] px-2 py-0.5 rounded font-bold ${
+                              sc.status === "合化得令"
+                                ? "pill-jade"
+                                : sc.status === "爭合妬合"
+                                ? "pill-cinnabar"
+                                : "pill-gold"
+                            }`}
+                          >
+                            {sc.status}
+                          </span>
+                        </div>
+                        <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                          {sc.reading}
+                        </p>
+                      </div>
+                    ))}
+                    {classicalMechanisms.branchClashMitigations.map((bc) => (
+                      <div
+                        key={bc.clashLabel + bc.harmonyLabel}
+                        className="surface-elevated rounded-xl p-3 space-y-1 border border-[var(--accent-jade)]/30"
+                      >
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
+                            貪合忘沖・合能解沖
+                          </span>
+                          <span className="text-[10px] px-2 py-0.5 rounded pill-jade font-bold">
+                            {bc.harmonyLabel}
+                          </span>
+                        </div>
+                        <div className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                          化解對象：{bc.clashLabel}
+                        </div>
+                        <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                          {bc.reading}
                         </p>
                       </div>
                     ))}

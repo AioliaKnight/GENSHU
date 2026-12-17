@@ -933,6 +933,48 @@ export function NatalChartPanel({
                         : " 全盤無單一入廟主星，屬於多核心分散運作、重視靈活整合的星盤結構。"}
                     </p>
                   </div>
+                  {deep.solarConditions && deep.solarConditions.length > 0 && (
+                    <div className="surface-elevated rounded-xl p-3.5 space-y-2 border-l-3 border-[var(--accent-gold)] md:col-span-2">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <div className="font-bold tone-gold">
+                          古典日光狀態（Cazimi 日心 / Combust 焦傷 / 日光下）
+                        </div>
+                        <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                          太陽距角實測 · 6 顆古典行星
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                        {deep.solarConditions.map((sc) => (
+                          <div
+                            key={sc.planet}
+                            className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5 space-y-1"
+                          >
+                            <div className="flex items-center justify-between gap-1.5">
+                              <span className="font-semibold text-[11.5px] text-[var(--text-main)]">
+                                {sc.symbol} {sc.name}
+                              </span>
+                              <span
+                                className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${
+                                  sc.severity === "peak"
+                                    ? "pill-jade"
+                                    : sc.severity === "caution"
+                                    ? "pill-cinnabar"
+                                    : sc.severity === "mild"
+                                    ? "pill-gold"
+                                    : "tag-neutral"
+                                }`}
+                              >
+                                {sc.status} · {sc.distanceDeg}°
+                              </span>
+                            </div>
+                            <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                              {sc.insight}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   <div className="surface-elevated rounded-xl p-3.5 space-y-1 border-l-3 border-[var(--accent-jade)]">
                     <div className="font-bold tone-jade">
                       古典行星互容（Mutual Reception · {deep.mutualReceptions.length} 組）

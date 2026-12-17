@@ -30,11 +30,27 @@ export interface DetectedClassicalMechanism {
   modernAction: string;
 }
 
+export interface StemCombineAuditItem {
+  pairLabel: string;
+  targetElement: string;
+  pillars: string;
+  status: "合化得令" | "合而不化（羈絆）" | "爭合妬合";
+  reading: string;
+}
+
+export interface BranchClashMitigationItem {
+  clashLabel: string;
+  harmonyLabel: string;
+  reading: string;
+}
+
 export interface BaziClassicalAnalysisReport {
   opening: string;
   closing: string;
   mechanisms: DetectedClassicalMechanism[];
   boundaryAdvisories: SchoolDivergenceEntry[];
+  stemCombineAudits: StemCombineAuditItem[];
+  branchClashMitigations: BranchClashMitigationItem[];
 }
 
 const CLASH_BRIDGE_TRIADS: readonly {
@@ -142,10 +158,90 @@ export function analyzeBaziClassicalMechanisms(bazi: BaziResult): BaziClassicalA
     if (followEntry) boundaryAdvisories.push(followEntry);
   }
 
+  // 8. 天干五合化氣真偽與爭合妬合檢核 (Stem Five-Combinations)
+  const STEM_COMBINE_RULES: Array<{ a: string; b: string; el: string; monthBranches: string[] }> = [
+    { a: "甲", b: "己", el: "土", monthBranches: ["辰", "戌", "丑", "未", "午"] },
+    { a: "乙", b: "庚", el: "金", monthBranches: ["申", "酉", "戌", "丑"] },
+    { a: "丙", b: "辛", el: "水", monthBranches: ["亥", "子", "申", "辰"] },
+    { a: "丁", b: "壬", el: "木", monthBranches: ["寅", "卯", "亥", "未"] },
+    { a: "戊", b: "癸", el: "火", monthBranches: ["巳", "午", "寅", "戌"] },
+  ];
+  const stemCombineAudits: StemCombineAuditItem[] = [];
+  const monthZhi = bazi.pillars[1]?.zhi || "";
+  const stemEntries = bazi.pillars.map((p, idx) => ({ idx, label: p.label, gan: p.gan }));
+
+  for (const rule of STEM_COMBINE_RULES) {
+    const aList = stemEntries.filter((s) => s.gan === rule.a);
+    const bList = stemEntries.filter((s) => s.gan === rule.b);
+    if (aList.length === 0 || bList.length === 0) continue;
+
+    const isCompeting = aList.length >= 2 || bList.length >= 2;
+    const isAdjacent = aList.some((x) => bList.some((y) => Math.abs(x.idx - y.idx) === 1));
+    const hasMonthSupport = rule.monthBranches.includes(monthZhi);
+    const involved = [...aList, ...bList].sort((x, y) => x.idx - y.idx).map((x) => `${x.label}${x.gan}`).join("・");
+
+    if (isCompeting) {
+      stemCombineAudits.push({
+        pairLabel: `${rule.a}${rule.b}爭合化${rule.el}`,
+        targetElement: rule.el,
+        pillars: involved,
+        status: "爭合妬合",
+        reading: `四柱見「${involved}」形成兩干爭合一干，古典稱爭合／妬合：人際或合作選擇常同時出現雙軌拉扯，宜定立單一主軸與清楚權責。`,
+      });
+    } else if (isAdjacent && hasMonthSupport) {
+      stemCombineAudits.push({
+        pairLabel: `${rule.a}${rule.b}合化${rule.el}`,
+        targetElement: rule.el,
+        pillars: involved,
+        status: "合化得令",
+        reading: `${involved}緊貼相合且得月令「${monthZhi}」引化，化氣成象度高，該組天干能量會大幅轉往「${rule.el}」行集中發力。`,
+      });
+    } else {
+      stemCombineAudits.push({
+        pairLabel: `${rule.a}${rule.b}合${rule.el}`,
+        targetElement: rule.el,
+        pillars: involved,
+        status: "合而不化（羈絆）",
+        reading: `${involved}${isAdjacent ? "雖緊貼但月令未透引化" : "隔柱遙合"}，依《子平真詮》作「合絆」論：雙方能量彼此牽制、難完全變質，遇歲運引動再解絆。`,
+      });
+    }
+  }
+
+  // 9. 地支「貪合忘沖」解沖檢核 (Branch Clash Mitigated by Six-Harmony)
+  const SIX_CLASH: Array<[string, string]> = [
+    ["子", "午"], ["丑", "未"], ["寅", "申"], ["卯", "酉"], ["辰", "戌"], ["巳", "亥"],
+  ];
+  const SIX_HARMONY: Array<[string, string]> = [
+    ["子", "丑"], ["寅", "亥"], ["卯", "戌"], ["辰", "酉"], ["巳", "申"], ["午", "未"],
+  ];
+  const branchClashMitigations: BranchClashMitigationItem[] = [];
+  const zhiEntries = bazi.pillars.map((p, idx) => ({ idx, label: p.label, zhi: p.zhi }));
+
+  for (const [c1, c2] of SIX_CLASH) {
+    const p1 = zhiEntries.find((z) => z.zhi === c1);
+    const p2 = zhiEntries.find((z) => z.zhi === c2);
+    if (!p1 || !p2) continue;
+    for (const [h1, h2] of SIX_HARMONY) {
+      const hp1 = zhiEntries.find((z) => z.zhi === h1);
+      const hp2 = zhiEntries.find((z) => z.zhi === h2);
+      if (!hp1 || !hp2) continue;
+      if (h1 === c1 || h1 === c2 || h2 === c1 || h2 === c2) {
+        branchClashMitigations.push({
+          clashLabel: `${p1.label}${c1} × ${p2.label}${c2}（六沖）`,
+          harmonyLabel: `${hp1.label}${h1} × ${hp2.label}${h2}（六合）`,
+          reading: `原局雖見${c1}${c2}相沖，但同時有${h1}${h2}六合介入牽引，構成古典「貪合忘沖」：正面撞擊烈度被緩衝轉化為協調與資源折衝。`,
+        });
+        break;
+      }
+    }
+  }
+
   return {
     opening: pickDiversifiedVariant(seed, BAZI_MECHANISM_OPENINGS, 0),
     closing: pickDiversifiedVariant(seed, BAZI_MECHANISM_CLOSINGS, 2),
     mechanisms: mechanisms.slice(0, 4),
     boundaryAdvisories,
+    stemCombineAudits,
+    branchClashMitigations,
   };
 }
