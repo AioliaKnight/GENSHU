@@ -1,15 +1,45 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { Flame, Sparkles } from "lucide-react";
 import type { BaziResult } from "@/lib/types";
+import {
+  analyzeBaziBranchInteractions,
+  computeSexagenaryYearPillar,
+  computeTransitNatalCollisions,
+} from "@/lib/engines/baziInteractionsEngine";
 
 export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
   const [selectedTenGodKey, setSelectedTenGodKey] = useState<string>(
     () =>
       [...(bazi.tenGodDistribution || [])].sort((a, b) => b.pct - a.pct)[0]?.key || "guanSha"
   );
+
+  const spouseCalibration = useMemo(() => {
+    const branchRep = analyzeBaziBranchInteractions(bazi.pillars.map((p) => p.zhi));
+    const dayZhi = bazi.pillars[2]?.zhi || "";
+    const natalDayTension = branchRep.tensions.find((t) => t.title.includes(dayZhi));
+    const yr = bazi.annualTransit?.year || new Date().getFullYear();
+    const dy = bazi.daYun.find((d) => yr >= d.startYear && yr <= d.endYear)?.ganZhi;
+    const transit = computeTransitNatalCollisions({
+      natalPillars: bazi.pillars.map((p) => ({ label: p.label, ganZhi: p.ganZhi })),
+      dayMasterGan: bazi.dayMaster.gan,
+      transitGanZhi: computeSexagenaryYearPillar(yr),
+      transitLabel: `${yr}流年`,
+      daYunGanZhi: dy,
+    });
+    const daySlot = transit.slots.find((sl) => sl.pillarLabel === "日柱");
+    const dayRels = daySlot ? daySlot.relations.filter((r) => r !== "無") : [];
+    return {
+      yr,
+      natalTensionLabel: natalDayTension
+        ? `原局日支 L${natalDayTension.severityLevel ?? 1} ${natalDayTension.title}`
+        : "原局日支無緊貼沖刑",
+      transitLabel: dayRels.length > 0 ? `${yr}流年感應：${dayRels.join("、")}` : `${yr}流年日支平順無沖`,
+      hasTension: Boolean(natalDayTension || dayRels.some((r) => /沖|刑|害|破|伏吟/.test(r))),
+    };
+  }, [bazi]);
 
   const activeTenGodCluster =
     (bazi.tenGodDistribution || []).find((c) => c.key === selectedTenGodKey) ||
@@ -142,6 +172,14 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                 </p>
                 <div className="text-[11px] px-2.5 py-1.5 rounded-lg pill-jade font-medium">
                   ▸ 相處密碼：{bazi.spousePalaceInsight.harmonyKey}
+                </div>
+                <div
+                  className={`text-[11px] px-2.5 py-1.5 rounded-lg leading-relaxed ${
+                    spouseCalibration.hasTension ? "pill-ochre" : "pill-indigo"
+                  }`}
+                >
+                  <strong>實盤夫妻宮校準：</strong>
+                  {spouseCalibration.natalTensionLabel}｜{spouseCalibration.transitLabel}。
                 </div>
               </div>
               {bazi.spousePalaceInsight.windows.length > 0 && (

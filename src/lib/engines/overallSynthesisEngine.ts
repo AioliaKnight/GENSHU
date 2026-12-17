@@ -18,6 +18,11 @@ import {
 import { composeOverviewPhaseDeepDossier } from "../data/studioDeepNarrativeDB";
 import { buildSchoolConflictReport } from "./schoolConflictGraphEngine";
 import { composeFourActNarrative } from "./narrativeComposerEngine";
+import {
+  analyzeBaziBranchInteractions,
+  computeTransitNatalCollisions,
+} from "./baziInteractionsEngine";
+import { analyzeZiWeiFlyingStarMaster } from "./ziweiFlyingStarMasterEngine";
 import { composeTemporalLayerSynthesis } from "../data/temporalLayerNarrativeDB";
 import type {
   BaziResult,
@@ -171,6 +176,26 @@ export function buildMasterSynthesis(params: {
   const zhiTgProfile = TEN_GOD_ANNUAL_DB[annualZhiTenGod] || TEN_GOD_ANNUAL_DB["正印"];
   const highPressure = pressureScore >= 65;
 
+  // BaziQA v2.3.0 Combined Thick-Chart signals (BaZi 3-tier severity + +rel. annual collision + ZiWei 3-layer SiHua overlay)
+  const branchReport = analyzeBaziBranchInteractions(bazi.pillars.map((p) => p.zhi));
+  const annualCollision = computeTransitNatalCollisions({
+    natalPillars: bazi.pillars.map((p) => ({ label: p.label, ganZhi: p.ganZhi })),
+    dayMasterGan: dm.gan,
+    transitGanZhi: annualGZ,
+    transitLabel: `${targetYear}流年`,
+    daYunGanZhi: currentDaYun?.ganZhi,
+  });
+  const zwFlying = analyzeZiWeiFlyingStarMaster(ziwei);
+  const spouseOverlay = zwFlying.layeredOverlays.find((o) => o.palaceName === "夫妻宮");
+  const spouseSelfJi = zwFlying.outwardSelfHua.some((x) => x.palaceName === "夫妻宮" && x.mutagen === "忌");
+  const daySlot = annualCollision.slots.find((sl) => sl.pillarLabel === "日柱");
+  const dayHasTension = Boolean(daySlot && daySlot.relations.some((r) => /沖|刑|害|破|伏吟/.test(r)));
+  const dayHasHarmony = Boolean(daySlot && daySlot.relations.some((r) => /合/.test(r)));
+  const topOverlay =
+    zwFlying.layeredOverlays.find((o) => o.severity === "高壓疊忌") ||
+    zwFlying.layeredOverlays.find((o) => o.severity === "雙祿共振") ||
+    zwFlying.layeredOverlays[0];
+
   // --- 1. Six-Dimension Radar Scores (0-100) — Strictly Aligned to Cross-Verification weightedScore! ---
   const talentCross = crossDimensions.find((d) => d.dimension === "天賦決策");
   const careerCross = crossDimensions.find((d) => d.dimension === "事業官祿");
@@ -230,7 +255,13 @@ export function buildMasterSynthesis(params: {
       shortLabel: "人際",
       score: relationshipScore,
       tag: getScoreTag(relationshipScore),
-      reason: `夫妻宮【${spouseStarsText}】配月亮【${natalChart.moonSign}】與日支【${bazi.pillars[2].zhi}】，重深層信任與清晰邊界。`,
+      reason: `夫妻宮【${spouseStarsText}】配月亮【${natalChart.moonSign}】與日支【${bazi.pillars[2].zhi}】，${
+        dayHasTension || spouseSelfJi || spouseOverlay?.severity === "高壓疊忌"
+          ? "今年日支或夫妻宮見沖忌張力，宜以具體生活節奏與清晰分工取代反覆試探。"
+          : dayHasHarmony || spouseOverlay?.severity === "雙祿共振"
+          ? "今年日支與夫妻宮得合祿共振，親密互動與核心合夥推進特別順暢。"
+          : "原局與流年關係結構平穩，重視日常默契、長線信任與共同節奏。"
+      }`,
     },
     {
       key: "resilience",
@@ -238,7 +269,7 @@ export function buildMasterSynthesis(params: {
       shortLabel: "抗壓",
       score: resilienceScore,
       tag: getScoreTag(resilienceScore),
-      reason: `${targetYear} 紫微流年壓力 ${pressureScore}/100、太歲【${bazi.daoistProfile?.taiSui.status || "平順安泰"}】，搭配【${humanDesign.authority.split("（")[0]}】可穩住內在節拍。`,
+      reason: `原局沖刑【${branchReport.severitySummary.headline}】，${targetYear} 紫微流年壓力 ${pressureScore}/100、太歲【${bazi.daoistProfile?.taiSui.status || "平順安泰"}】，搭配【${humanDesign.authority.split("（")[0]}】可穩住節拍。`,
     },
     {
       key: "timing",
@@ -246,7 +277,9 @@ export function buildMasterSynthesis(params: {
       shortLabel: "天時",
       score: timingScore,
       tag: getScoreTag(timingScore),
-      reason: `現行【${currentDaYun?.ganZhi || "本命"}】大運（${currentDaYun?.favorability || "中性"}）交會 ${targetYear}【${annualGZ}・${annualGanTenGod}】（流年 ${annualScore}分／K線 ${kClose}）。`,
+      reason: `現行【${currentDaYun?.ganZhi || "本命"}】大運交會 ${targetYear}【${annualGZ}・${annualGanTenGod}】（${
+        annualCollision.severityLevel >= 2 ? `觸發${annualCollision.primaryTrigger}` : `流年 ${annualScore}分`
+      }${topOverlay ? `；紫微${topOverlay.palaceName}${topOverlay.severity}` : ""}）。`,
     },
   ];
 
@@ -322,7 +355,10 @@ export function buildMasterSynthesis(params: {
     taiSuiTypes.length > 0
       ? `道教太歲偵測【${taiSuiTypes.join("・")}】（值年${taiSuiGeneral}）`
       : `值年【${taiSuiGeneral}】太歲平順無沖`,
-    `紫微流年命宮行至【${ziwei.targetYearInfo.yearlyPalace}】（壓力 ${pressureScore}/100${ziwei.targetYearInfo.yearlyMutagens.length ? `・${ziwei.targetYearInfo.yearlyMutagens.slice(0, 2).join("／")}` : ""}）`,
+    `紫微流年命宮行至【${ziwei.targetYearInfo.yearlyPalace}】（壓力 ${pressureScore}/100${ziwei.targetYearInfo.yearlyMutagens.length ? `・${ziwei.targetYearInfo.yearlyMutagens.slice(0, 2).join("／")}` : ""}${topOverlay ? `・三代疊宮【${topOverlay.palaceName}${topOverlay.severity}】` : ""}）`,
+    ...(annualCollision.severityLevel >= 2
+      ? [`八字流年逐柱碰撞鎖定【${annualCollision.primaryTrigger}】（L${annualCollision.severityLevel} ${annualCollision.severityLabel}）`]
+      : []),
   ];
   if (annualProfection) {
     tenSystemAnnualClauses.push(

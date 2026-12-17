@@ -2,6 +2,7 @@
 
 import React, { useMemo } from "react";
 import type { ZiWeiPalaceView, ZiWeiResult } from "@/lib/types";
+import { analyzeZiWeiFlyingStarMaster } from "@/lib/engines/ziweiFlyingStarMasterEngine";
 import { TermExplain } from "@/components/common/TermExplain";
 import { ZIWEI_STAR_PLAIN } from "@/lib/plainGuides";
 import { ZIWEI_PALACES_DB, ZIWEI_STARS_DB } from "@/lib/data/ziweiStarsDB";
@@ -71,6 +72,19 @@ export function ZiWeiPalaceInspector({
   const activeDirectRisk = useMemo(
     () => buildZiWeiDirectRiskBrief(ziwei, activePalace),
     [ziwei, activePalace]
+  );
+
+  const activeFlyingMaster = useMemo(() => analyzeZiWeiFlyingStarMaster(ziwei), [ziwei]);
+  const palaceSelfHuas = useMemo(
+    () =>
+      [...activeFlyingMaster.outwardSelfHua, ...activeFlyingMaster.inwardSelfHua].filter(
+        (sh) => sh.palaceIndex === activePalace.index
+      ),
+    [activeFlyingMaster, activePalace.index]
+  );
+  const palaceOverlay = useMemo(
+    () => activeFlyingMaster.layeredOverlays.find((ov) => ov.palaceIndex === activePalace.index) || null,
+    [activeFlyingMaster, activePalace.index]
   );
 
   const activeDecadalRole = CLOCKWISE_SINGLE[(activePalace.index - decadalMingIdx + 12) % 12];
@@ -175,6 +189,59 @@ export function ZiWeiPalaceInspector({
           )}
         </div>
       </div>
+
+      {/* Per-Palace BaziQA Thick-Chart Signals: 3-Layer SiHua Overlay & Palace-Specific Self-Hua */}
+      {(palaceOverlay || palaceSelfHuas.length > 0) && (
+        <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-2 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-1.5">
+            <span className="font-bold text-[11.5px] text-[var(--text-main)]">
+              本宮飛星自化 × 三代疊宮交會
+            </span>
+            {palaceOverlay && (
+              <span
+                className={`text-[10px] px-2 py-0.5 rounded font-bold ${
+                  palaceOverlay.severity === "高壓疊忌"
+                    ? "pill-cinnabar"
+                    : palaceOverlay.severity === "祿忌交戰"
+                    ? "pill-ochre"
+                    : palaceOverlay.severity === "雙祿共振"
+                    ? "pill-jade"
+                    : "pill-gold"
+                }`}
+              >
+                {palaceOverlay.severity}（{palaceOverlay.layers.join(" × ")}）
+              </span>
+            )}
+          </div>
+          {palaceOverlay && (
+            <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
+              {palaceOverlay.reading}
+            </p>
+          )}
+          {palaceSelfHuas.length > 0 && (
+            <div className="space-y-1.5 pt-1 border-t border-[var(--border-subtle)]/70">
+              {palaceSelfHuas.slice(0, 2).map((sh, i) => (
+                <div key={`${sh.direction}-${sh.star}-${sh.mutagen}-${i}`} className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                  <span
+                    className={`inline-block mr-1.5 text-[10px] px-1.5 py-0.2 rounded font-bold ${
+                      sh.mutagen === "忌"
+                        ? "pill-cinnabar"
+                        : sh.mutagen === "祿"
+                        ? "pill-jade"
+                        : sh.mutagen === "權"
+                        ? "pill-gold"
+                        : "pill-indigo"
+                    }`}
+                  >
+                    {sh.star} {sh.direction}{sh.mutagen}
+                  </span>
+                  {sh.reading}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Interactive SanFang SiZheng Quick-Jump Chips */}
       <div className="flex flex-wrap items-center gap-1 text-[10.5px]">
