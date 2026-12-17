@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.70] - 2026-12-17
+
+### Fixed
+- **Zero-Flicker Mascot Tap Physics (`GenshuMascotScene.tsx`)**: Removed `pokeTick` from the `<AnimatePresence>` wrapper `key` so clicking a mascot never unmounts or fades out the `<img>` (eliminating the blink/flash on every tap). Replaced with imperative `useAnimationControls()` squash-and-stretch elastic hop (`opacity` stays `1` continuously), `decoding="sync"`, `mode="popLayout"` for sprite switches, and `[-webkit-tap-highlight-color:transparent] touch-manipulation` to eliminate mobile browser tap-box flashes.
+
+### Enhanced
+- **Cute, Relaxed & Humorous Mascot Dialogue Expansion (`genshuTrioProfile.ts`, `GenshuMascotScene.tsx`)**: Upgraded all 38 mascot scenes from 2 formal lines to 5 playful, character-distinct Traditional Chinese lines each (190 scene lines) and added `MASCOT_POKE_BANTER` (24 multi-tap easter-egg lines across 玄小狐, 樞小鶴, and 窯小猊; 214 total Zero-Emoji dialogues). Repeated taps smoothly update text inside the persistent speech bubble without unmounting it and interleave witty banter every 3rd tap.
+
 ## [v11.69] - 2026-12-17
 
 ### Fixed — Direct Mobile Browser Access to APP Home (`/home`)

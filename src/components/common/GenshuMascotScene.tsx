@@ -1,10 +1,17 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion, type TargetAndTransition } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useAnimationControls,
+  useReducedMotion,
+  type TargetAndTransition,
+} from "framer-motion";
 import { X } from "lucide-react";
 import {
   GENSHU_MASCOT_TRIO,
+  MASCOT_POKE_BANTER,
   MASCOT_SCENES,
   MASCOT_SCENE_LIST,
   type MascotAccent,
@@ -137,9 +144,10 @@ export interface GenshuMascotSceneProps {
 }
 
 /**
- * Unified 60fps Animated Component for GENSHU's 3 Mascots × 36 Scenarios.
- * Renders edge-to-edge zero-white-rim transparent PNGs with bespoke Framer Motion
- * physics, contextual micro-particles, tap bounce, haptic feedback, and Zero-Emoji whispers.
+ * Unified 60fps Animated Component for GENSHU's 3 Mascots × 38 Scenarios.
+ * Renders edge-to-edge zero-white-rim transparent PNGs with zero-flicker
+ * imperative squash-and-stretch tap physics, contextual micro-particles,
+ * haptic feedback, and rich Zero-Emoji whispers + multi-poke banter.
  */
 export function GenshuMascotScene({
   scene,
@@ -151,12 +159,25 @@ export function GenshuMascotScene({
   className = "",
 }: GenshuMascotSceneProps) {
   const prefersReduced = useReducedMotion();
-  const spec = MASCOT_SCENES[scene];
+  const spec = MASCOT_SCENES[scene] ?? MASCOT_SCENES["home-morning"];
   const character = GENSHU_MASCOT_TRIO[spec.mascot];
-  const [whisperIdx, setWhisperIdx] = useState(0);
+  const banterPool = MASCOT_POKE_BANTER[spec.mascot];
+
+  const [activeLine, setActiveLine] = useState<string>(spec.whispers[0] ?? "");
+  const [lineSeq, setLineSeq] = useState(0);
   const [showBubble, setShowBubble] = useState(false);
-  const [pokeTick, setPokeTick] = useState(0);
+
+  const sceneCursorRef = useRef(0);
+  const banterCursorRef = useRef(0);
+  const tapCountRef = useRef(0);
   const timerRef = useRef<number | null>(null);
+  const pokeControls = useAnimationControls();
+
+  // Keep whisper cursor fresh when scene switches
+  useEffect(() => {
+    sceneCursorRef.current = 0;
+    setActiveLine(spec.whispers[0] ?? "");
+  }, [scene, spec.whispers]);
 
   useEffect(() => {
     return () => {
@@ -164,14 +185,44 @@ export function GenshuMascotScene({
     };
   }, []);
 
-  const currentWhisper = whisper || spec.whispers[whisperIdx % spec.whispers.length];
+  const currentWhisper = whisper || activeLine || spec.whispers[0] || "";
   const accentColor = accentColorVar(spec.accent);
 
   const handlePoke = () => {
     if (!interactive) return;
-    setPokeTick((t) => t + 1);
-    setWhisperIdx((i) => (i + 1) % spec.whispers.length);
+
+    tapCountRef.current += 1;
+    const tapNum = tapCountRef.current;
+
+    // Pick next dialogue: first 2 taps show scene-specific lines, then interleave
+    // witty character banter every 3rd tap so repeated poking stays fresh and funny.
+    if (!whisper) {
+      const useBanter = tapNum >= 3 && tapNum % 3 === 0 && banterPool.length > 0;
+      if (useBanter) {
+        const line = banterPool[banterCursorRef.current % banterPool.length];
+        banterCursorRef.current += 1;
+        setActiveLine(line);
+      } else {
+        const line = spec.whispers[sceneCursorRef.current % spec.whispers.length];
+        sceneCursorRef.current += 1;
+        setActiveLine(line);
+      }
+    }
+
+    setLineSeq((s) => s + 1);
     setShowBubble(true);
+
+    // Zero-flicker elastic squash-and-stretch hop (never unmounts <img> or dips opacity)
+    if (!prefersReduced) {
+      const tilt = tapNum % 2 === 0 ? 5.5 : -5.5;
+      void pokeControls.start({
+        y: [0, -7, 1, -2, 0],
+        scaleX: [1, 1.09, 0.94, 1.03, 1],
+        scaleY: [1, 0.9, 1.08, 0.98, 1],
+        rotate: [0, tilt, -tilt * 0.5, 0],
+        transition: { duration: 0.42, ease: SONG_EASE },
+      });
+    }
 
     try {
       if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
@@ -182,7 +233,7 @@ export function GenshuMascotScene({
     }
 
     if (timerRef.current) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setShowBubble(false), 3200);
+    timerRef.current = window.setTimeout(() => setShowBubble(false), 4400);
   };
 
   const bubbleAlignClass =
@@ -194,21 +245,54 @@ export function GenshuMascotScene({
 
   const motionProps = prefersReduced ? undefined : getMotionForPreset(spec.motion, active);
 
+  const spriteVisual = (
+    <motion.div
+      animate={pokeControls}
+      className="w-full h-full flex items-center justify-center pointer-events-none will-change-transform"
+    >
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.div
+          key={spec.imageSrc}
+          initial={prefersReduced ? false : { opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={prefersReduced ? undefined : { opacity: 0, scale: 0.95 }}
+          transition={{ duration: 0.16, ease: SONG_EASE }}
+          className="w-full h-full flex items-center justify-center pointer-events-none"
+        >
+          <motion.img
+            src={spec.imageSrc}
+            alt={`${character.nameZh}：${spec.title}`}
+            width={size}
+            height={size}
+            loading="eager"
+            decoding="sync"
+            draggable={false}
+            animate={motionProps}
+            className="w-full h-full object-contain pointer-events-none will-change-transform"
+          />
+        </motion.div>
+      </AnimatePresence>
+    </motion.div>
+  );
+
   return (
     <div
       className={`relative inline-flex items-center justify-center shrink-0 select-none ${className}`}
       style={{ width: size, height: size }}
     >
       {/* Contextual Ambient Micro-FX (Seal Ripple / Starlight Sparkle / Sleep Drift / Tea Steam) */}
-      {!prefersReduced && (spec.motion === "seal-pulse" || spec.motion === "seal-charge" || (active && spec.accent === "cinnabar")) && (
-        <motion.span
-          aria-hidden="true"
-          animate={{ scale: [0.82, 1.32], opacity: [0.55, 0] }}
-          transition={{ duration: 1.65, repeat: Infinity, ease: "easeOut" }}
-          className="pointer-events-none absolute inset-1 rounded-full border"
-          style={{ borderColor: accentColor }}
-        />
-      )}
+      {!prefersReduced &&
+        (spec.motion === "seal-pulse" ||
+          spec.motion === "seal-charge" ||
+          (active && spec.accent === "cinnabar")) && (
+          <motion.span
+            aria-hidden="true"
+            animate={{ scale: [0.82, 1.32], opacity: [0.55, 0] }}
+            transition={{ duration: 1.65, repeat: Infinity, ease: "easeOut" }}
+            className="pointer-events-none absolute inset-1 rounded-full border"
+            style={{ borderColor: accentColor }}
+          />
+        )}
 
       {!prefersReduced &&
         (spec.motion === "joy-bounce" ||
@@ -245,65 +329,22 @@ export function GenshuMascotScene({
         />
       )}
 
-      {/* Sprite Image (Edge-to-Edge Zero-White-Rim Transparent PNG with smooth crossfade) */}
+      {/* Sprite Image (Persistent DOM on tap -> zero flicker / zero mobile tap flash) */}
       {interactive ? (
-        <motion.button
+        <button
           type="button"
           onClick={handlePoke}
-          whileTap={prefersReduced ? undefined : { scale: 0.92 }}
           aria-label={`${character.nameZh}（${spec.title}）— 點擊互動`}
           title={`${character.nameZh} · ${spec.title}（點一下聽他說話）`}
-          className="relative w-full h-full flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)] rounded-2xl"
+          className="relative w-full h-full flex items-center justify-center cursor-pointer touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)] rounded-2xl"
         >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={`${spec.imageSrc}-${pokeTick}`}
-              initial={prefersReduced ? false : { opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={prefersReduced ? undefined : { opacity: 0, scale: 0.92 }}
-              transition={{ duration: 0.18, ease: SONG_EASE }}
-              className="w-full h-full flex items-center justify-center pointer-events-none"
-            >
-              <motion.img
-                src={spec.imageSrc}
-                alt={`${character.nameZh}：${spec.title}`}
-                width={size}
-                height={size}
-                loading="eager"
-                decoding="async"
-                draggable={false}
-                animate={motionProps}
-                className="w-full h-full object-contain pointer-events-none will-change-transform"
-              />
-            </motion.div>
-          </AnimatePresence>
-        </motion.button>
+          {spriteVisual}
+        </button>
       ) : (
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={spec.imageSrc}
-            initial={prefersReduced ? false : { opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={prefersReduced ? undefined : { opacity: 0, scale: 0.92 }}
-            transition={{ duration: 0.18, ease: SONG_EASE }}
-            className="w-full h-full flex items-center justify-center pointer-events-none"
-          >
-            <motion.img
-              src={spec.imageSrc}
-              alt={`${character.nameZh}：${spec.title}`}
-              width={size}
-              height={size}
-              loading="eager"
-              decoding="async"
-              draggable={false}
-              animate={motionProps}
-              className="w-full h-full object-contain pointer-events-none will-change-transform"
-            />
-          </motion.div>
-        </AnimatePresence>
+        spriteVisual
       )}
 
-      {/* Auto-Dismissing Song-Edition Whisper Bubble */}
+      {/* Auto-Dismissing Song-Edition Whisper Bubble (stays mounted during rapid taps) */}
       <AnimatePresence>
         {showBubble && (
           <motion.div
@@ -311,11 +352,19 @@ export function GenshuMascotScene({
             initial={prefersReduced ? false : { opacity: 0, y: 6, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReduced ? undefined : { opacity: 0, y: 4, scale: 0.95 }}
-            transition={{ duration: 0.24, ease: SONG_EASE }}
-            className={`absolute bottom-full mb-2 z-40 w-max max-w-[215px] px-3 py-1.5 rounded-xl surface-card border border-[var(--border-strong)] shadow-sm text-[11px] font-serif-editorial text-[var(--text-main)] leading-snug pointer-events-none ${bubbleAlignClass}`}
+            transition={{ duration: 0.22, ease: SONG_EASE }}
+            className={`absolute bottom-full mb-2 z-40 w-max max-w-[248px] px-3 py-2 rounded-xl surface-card border border-[var(--border-strong)] shadow-sm text-[11.5px] font-serif-editorial text-[var(--text-main)] leading-relaxed pointer-events-none ${bubbleAlignClass}`}
           >
-            <span className="tone-brand font-bold mr-1">{character.nameZh}：</span>
-            <span>{currentWhisper}</span>
+            <motion.span
+              key={lineSeq}
+              initial={prefersReduced ? false : { opacity: 0.45, y: 2 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.16, ease: SONG_EASE }}
+              className="block"
+            >
+              <span className="tone-brand font-bold mr-1">{character.nameZh}：</span>
+              <span>{currentWhisper}</span>
+            </motion.span>
           </motion.div>
         )}
       </AnimatePresence>
@@ -324,8 +373,8 @@ export function GenshuMascotScene({
 }
 
 /**
- * Interactive 36-Scene Gallery Dialog for GENSHU's 3 Finalized Mascots (玄小狐 · 樞小鶴 · 窯小猊)
- * Allows users to explore all 36 animated scenario applications live and tap any mascot to interact.
+ * Interactive 38-Scene Gallery Dialog for GENSHU's 3 Finalized Mascots (玄小狐 · 樞小鶴 · 窯小猊)
+ * Allows users to explore all animated scenario applications live and tap any mascot to interact.
  */
 export function MascotTrioGalleryModal({
   open,
@@ -356,7 +405,7 @@ export function MascotTrioGalleryModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="玄樞三靈獸・36 場景動態圖鑑"
+      aria-label="玄樞三靈獸・動態場景圖鑑"
       className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-5 bg-black/55 backdrop-blur-xs"
       onClick={onClose}
     >
@@ -370,7 +419,7 @@ export function MascotTrioGalleryModal({
             <div className="flex items-center gap-2">
               <span className="seal-stamp seal-stamp-hanko text-[9px]">靈獸</span>
               <h2 className="font-serif-editorial text-sm sm:text-base font-bold text-[var(--text-main)] truncate">
-                玄樞書房三靈獸・36 場景動態圖鑑
+                玄樞書房三靈獸・動態場景圖鑑
               </h2>
             </div>
             <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
@@ -391,10 +440,19 @@ export function MascotTrioGalleryModal({
         <div className="flex flex-wrap items-center gap-1.5 px-4 sm:px-5 py-2.5 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40">
           {(
             [
-              { id: "all", label: "全部 36 場景" },
-              { id: "xuanhu", label: "玄小狐（12）" },
-              { id: "shuhe", label: "樞小鶴（12）" },
-              { id: "yaoni", label: "窯小猊（12）" },
+              { id: "all", label: `全部 ${MASCOT_SCENE_LIST.length} 場景` },
+              {
+                id: "xuanhu",
+                label: `玄小狐（${MASCOT_SCENE_LIST.filter((s) => s.mascot === "xuanhu").length}）`,
+              },
+              {
+                id: "shuhe",
+                label: `樞小鶴（${MASCOT_SCENE_LIST.filter((s) => s.mascot === "shuhe").length}）`,
+              },
+              {
+                id: "yaoni",
+                label: `窯小猊（${MASCOT_SCENE_LIST.filter((s) => s.mascot === "yaoni").length}）`,
+              },
             ] as const
           ).map((tab) => {
             const active = filter === tab.id;
@@ -415,7 +473,7 @@ export function MascotTrioGalleryModal({
           })}
         </div>
 
-        {/* 36-Scene Animated Grid */}
+        {/* Animated Grid */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-5">
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
             {filteredScenes.map((item) => {
