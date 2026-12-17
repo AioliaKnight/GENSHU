@@ -93,6 +93,19 @@ function getMotionForPreset(preset: MascotMotionPreset, active: boolean): Target
         rotate: [-1.5, 1.5, -1.5],
         transition: { duration: 2.8, repeat: Infinity, ease: "easeInOut" },
       };
+    case "seal-charge":
+      return {
+        scale: [1, 1.07, 1.02, 1.09, 1],
+        y: [0, -3.5, -1, -4.5, 0],
+        rotate: [-2.2, 2.2, -1.8, 1.8, 0],
+        transition: { duration: 0.58, repeat: Infinity, ease: "easeInOut" },
+      };
+    case "lantern-sway":
+      return {
+        y: [0, -3, 0],
+        rotate: [-2.4, 2.4, -2.4],
+        transition: { duration: 3.1, repeat: Infinity, ease: "easeInOut" },
+      };
     case "float-breathe":
     default:
       return {
@@ -187,7 +200,7 @@ export function GenshuMascotScene({
       style={{ width: size, height: size }}
     >
       {/* Contextual Ambient Micro-FX (Seal Ripple / Starlight Sparkle / Sleep Drift / Tea Steam) */}
-      {!prefersReduced && (spec.motion === "seal-pulse" || (active && spec.accent === "cinnabar")) && (
+      {!prefersReduced && (spec.motion === "seal-pulse" || spec.motion === "seal-charge" || (active && spec.accent === "cinnabar")) && (
         <motion.span
           aria-hidden="true"
           animate={{ scale: [0.82, 1.32], opacity: [0.55, 0] }}
@@ -232,38 +245,52 @@ export function GenshuMascotScene({
         />
       )}
 
-      {/* Sprite Image (Edge-to-Edge Zero-White-Rim Transparent PNG) */}
+      {/* Sprite Image (Edge-to-Edge Zero-White-Rim Transparent PNG with smooth crossfade) */}
       {interactive ? (
         <motion.button
           type="button"
           onClick={handlePoke}
-          whileTap={prefersReduced ? undefined : { scale: 0.9 }}
+          whileTap={prefersReduced ? undefined : { scale: 0.92 }}
           aria-label={`${character.nameZh}（${spec.title}）— 點擊互動`}
           title={`${character.nameZh} · ${spec.title}（點一下聽他說話）`}
           className="relative w-full h-full flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)] rounded-2xl"
         >
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.img
+              key={`${spec.imageSrc}-${pokeTick}`}
+              src={spec.imageSrc}
+              alt={`${character.nameZh}：${spec.title}`}
+              width={size}
+              height={size}
+              loading="eager"
+              decoding="async"
+              draggable={false}
+              initial={prefersReduced ? false : { opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1, ...motionProps }}
+              exit={prefersReduced ? undefined : { opacity: 0, scale: 0.92 }}
+              transition={{ duration: 0.2, ease: SONG_EASE }}
+              className="w-full h-full object-contain pointer-events-none will-change-transform"
+            />
+          </AnimatePresence>
+        </motion.button>
+      ) : (
+        <AnimatePresence mode="wait" initial={false}>
           <motion.img
-            key={`${scene}-${pokeTick}`}
+            key={spec.imageSrc}
             src={spec.imageSrc}
             alt={`${character.nameZh}：${spec.title}`}
             width={size}
             height={size}
+            loading="eager"
+            decoding="async"
             draggable={false}
-            animate={motionProps}
-            className="w-full h-full object-contain pointer-events-none"
+            initial={prefersReduced ? false : { opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1, ...motionProps }}
+            exit={prefersReduced ? undefined : { opacity: 0, scale: 0.92 }}
+            transition={{ duration: 0.2, ease: SONG_EASE }}
+            className="w-full h-full object-contain pointer-events-none will-change-transform"
           />
-        </motion.button>
-      ) : (
-        <motion.img
-          key={scene}
-          src={spec.imageSrc}
-          alt={`${character.nameZh}：${spec.title}`}
-          width={size}
-          height={size}
-          draggable={false}
-          animate={motionProps}
-          className="w-full h-full object-contain pointer-events-none"
-        />
+        </AnimatePresence>
       )}
 
       {/* Auto-Dismissing Song-Edition Whisper Bubble */}

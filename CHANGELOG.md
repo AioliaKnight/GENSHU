@@ -2,6 +2,17 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.67] - 2026-12-17
+
+### Fixed & Added — Seamless Yao-Ni Daily Seal Continuity, 6 New Zero-White-Rim Action Sprites & Smooth Crossfade Motion
+- **Fixed APP Home 「長按定心落印」 Mascot Discontinuity (`DailyBriefingCard.tsx`, `genshuTrioProfile.ts`)**:
+  - Unified the entire Daily Briefing & Seal ritual lifecycle under **窯小猊 (Yao-Ni)** across all states — idle (`順風展顏 / 靜坐定氣 / 翻肚安撫`) → press-and-hold (`舉印蓄能` with `yaoni-seal-charge.png`) → stamp complete (`落印歡呼` with `yaoni-seal-celebrate.png`) → guarded (`定心護印` with `yaoni-seal-guard.png`) — eliminating jarring mid-action character swaps and removing the duplicate second mascot clone in the celebration banner.
+  - Preloaded the 3-stage Yao-Ni seal sprites on mount for instantaneous zero-flash feedback.
+- **6 New Zero-White-Rim 256×256 Transparent Mascot Poses (`public/mascot/`, total 42 poses)**:
+  - Added `yaoni-seal-charge.png`, `yaoni-seal-celebrate.png`, `xuanhu-lantern-guide.png` (single-tail dusk lantern guide), `xuanhu-star-scroll.png` (single-tail celestial scroll), `shuhe-tea-pour.png` (celadon teacup), and `shuhe-cloud-glide.png` (cloud glide), all verified zero-white-rim on dark Yin `#151A19` backgrounds.
+- **Upgraded Mascot Animation Engine (`GenshuMascotScene.tsx`)**:
+  - Wrapped sprite switches in `<AnimatePresence mode="wait" initial={false}>` with smooth 0.2s opacity/scale crossfades, added `seal-charge` & `lantern-sway` physics loops, and enabled `loading="eager" decoding="async"` for flicker-free transitions.
+
 ## [v11.66] - 2026-12-17
 
 ### Fixed & Optimized — Zero-Flicker Tarot Drawing Flow, Container-Only Rail Scrolling & Immersive Ritual Choreography

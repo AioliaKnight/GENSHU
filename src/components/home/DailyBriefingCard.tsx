@@ -55,6 +55,17 @@ export function DailyBriefingCard({
     } catch {
       setSealedToday(false);
     }
+    // Preload Yao-Ni seal sequence sprites for zero-flash hold -> stamp -> guard continuity
+    if (typeof window !== "undefined") {
+      [
+        "/mascot/yaoni-seal-charge.png",
+        "/mascot/yaoni-seal-celebrate.png",
+        "/mascot/yaoni-seal-guard.png",
+      ].forEach((src) => {
+        const pre = new window.Image();
+        pre.src = src;
+      });
+    }
     return () => {
       if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current);
     };
@@ -324,7 +335,11 @@ export function DailyBriefingCard({
                 <div className="flex items-center gap-2.5 flex-1 min-w-0">
                   <GenshuMascotScene
                     scene={
-                      sealedToday
+                      holdingSeal
+                        ? "briefing-charging"
+                        : justStamped
+                        ? "briefing-stamped"
+                        : sealedToday
                         ? "briefing-sealed"
                         : briefing.overallScore >= 85
                         ? "briefing-high"
@@ -332,8 +347,8 @@ export function DailyBriefingCard({
                         ? "briefing-low"
                         : "briefing-steady"
                     }
-                    size={48}
-                    active={justStamped}
+                    size={54}
+                    active={holdingSeal || justStamped}
                     bubbleAlign="left"
                   />
                   <div className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed flex-1 min-w-0">
@@ -406,13 +421,13 @@ export function DailyBriefingCard({
                     transition={{ duration: 0.34, ease: SONG_EASE }}
                     className="overflow-hidden"
                   >
-                    <div className="flex items-center gap-3 rounded-xl surface-elevated border border-[var(--accent-cinnabar)]/45 px-3 py-2.5">
-                      <GenshuMascotScene
-                        scene="briefing-sealed"
-                        size={54}
-                        active
-                        interactive={false}
-                      />
+                    <div className="flex items-center gap-3 rounded-xl surface-elevated border border-[var(--accent-cinnabar)]/45 px-3.5 py-2.5">
+                      <div
+                        aria-hidden="true"
+                        className="w-9 h-9 rounded-xl pill-cinnabar border border-[var(--accent-cinnabar)]/40 flex items-center justify-center shrink-0 font-serif-editorial font-bold text-xs tracking-widest"
+                      >
+                        定心
+                      </div>
                       <div className="min-w-0 flex-1 space-y-0.5">
                         <div className="flex items-center gap-1.5">
                           <span className="seal-stamp seal-stamp-hanko text-[9px]">定心</span>

@@ -24,7 +24,9 @@ export type MascotMotionPreset =
   | "roll-wiggle"
   | "compass-tilt"
   | "tea-steam"
-  | "orbit-gaze";
+  | "orbit-gaze"
+  | "seal-charge"
+  | "lantern-sway";
 
 export type MascotAccent = "celadon" | "gold" | "cinnabar";
 
@@ -97,6 +99,8 @@ export type MascotSceneId =
   | "briefing-high"
   | "briefing-steady"
   | "briefing-low"
+  | "briefing-charging"
+  | "briefing-stamped"
   | "briefing-sealed"
   | "briefing-almanac"
   | "briefing-notify"
@@ -205,23 +209,23 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   // === 2. 每日運勢與黃曆定心 (6) ===
   "briefing-high": {
     id: "briefing-high",
-    mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-joy-hop.png",
-    title: "順風開運跳",
+    mascot: "yaoni",
+    imageSrc: "/mascot/yaoni-beaming-smile.png",
+    title: "順風展顏待印",
     category: "每日簡報",
     motion: "joy-bounce",
     accent: "gold",
-    whispers: ["今日順風窗全開，把力氣放在最值得突破的目標。", "好節奏難得，主動出擊會有意外收穫。"],
+    whispers: ["今日順風窗全開，長按落印把這份好節奏定下來。", "好運氣難得，先定心再出手更能穩拿成果。"],
   },
   "briefing-steady": {
     id: "briefing-steady",
-    mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-star-compass.png",
-    title: "平穩羅盤",
+    mascot: "yaoni",
+    imageSrc: "/mascot/yaoni-zen-meditate.png",
+    title: "靜坐定氣待印",
     category: "每日簡報",
-    motion: "compass-tilt",
+    motion: "float-breathe",
     accent: "celadon",
-    whispers: ["節奏平穩有序，按表操課就能穩穩累積成果。", "守住既有步調，不急不躁最省心。"],
+    whispers: ["節奏平穩有序，長按右側印章陪你為今天定調。", "守住既有步調，不急不躁最省心。"],
   },
   "briefing-low": {
     id: "briefing-low",
@@ -231,7 +235,27 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
     category: "每日簡報",
     motion: "roll-wiggle",
     accent: "celadon",
-    whispers: ["能量偏低的日子，先翻個肚喘口氣也沒關係。", "風向雜亂時，少做重大決定就是好決定。"],
+    whispers: ["能量偏低的日子，先翻個肚喘口氣，落印守心就行。", "風向雜亂時，少做重大決定就是好決定。"],
+  },
+  "briefing-charging": {
+    id: "briefing-charging",
+    mascot: "yaoni",
+    imageSrc: "/mascot/yaoni-seal-charge.png",
+    title: "舉印蓄能定心",
+    category: "每日簡報",
+    motion: "seal-charge",
+    accent: "cinnabar",
+    whispers: ["深呼吸，茶金靈氣正在印面凝聚…", "穩住心神，馬上為今日落下硃砂定心印。"],
+  },
+  "briefing-stamped": {
+    id: "briefing-stamped",
+    mascot: "yaoni",
+    imageSrc: "/mascot/yaoni-seal-celebrate.png",
+    title: "落印歡呼禮成",
+    category: "每日簡報",
+    motion: "joy-bounce",
+    accent: "cinnabar",
+    whispers: ["落印禮成！今天這份專注由我替你鎮守。", "硃砂印記已定，安心照自己的步調前行吧。"],
   },
   "briefing-sealed": {
     id: "briefing-sealed",
@@ -288,7 +312,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "onboarding-step3": {
     id: "onboarding-step3",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-one-leg.png",
+    imageSrc: "/mascot/shuhe-tea-pour.png",
     title: "時辰校時",
     category: "開卷儀式",
     motion: "peek-sway",
@@ -308,7 +332,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "onboarding-calibrating": {
     id: "onboarding-calibrating",
     mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-three-quarter.png",
+    imageSrc: "/mascot/xuanhu-star-scroll.png",
     title: "十脈校準",
     category: "開卷儀式",
     motion: "orbit-gaze",
@@ -412,7 +436,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "astro-transit": {
     id: "astro-transit",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-three-quarter.png",
+    imageSrc: "/mascot/shuhe-cloud-glide.png",
     title: "西方行運星盤",
     category: "十脈工坊",
     motion: "compass-tilt",
