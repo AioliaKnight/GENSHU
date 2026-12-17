@@ -43,18 +43,18 @@ export interface ZodiacSignMeta {
 }
 
 export const ZODIAC_SIGNS: readonly ZodiacSignMeta[] = [
-  { id: "aries", name: "牡羊座", shortName: "牡羊", latin: "Aries", symbol: "♈", element: "fire", elementLabel: "火象", ruler: "火星", dateRange: "3/21–4/19", startMonth: 3, startDay: 21 },
-  { id: "taurus", name: "金牛座", shortName: "金牛", latin: "Taurus", symbol: "♉", element: "earth", elementLabel: "土象", ruler: "金星", dateRange: "4/20–5/20", startMonth: 4, startDay: 20 },
-  { id: "gemini", name: "雙子座", shortName: "雙子", latin: "Gemini", symbol: "♊", element: "air", elementLabel: "風象", ruler: "水星", dateRange: "5/21–6/21", startMonth: 5, startDay: 21 },
-  { id: "cancer", name: "巨蟹座", shortName: "巨蟹", latin: "Cancer", symbol: "♋", element: "water", elementLabel: "水象", ruler: "月亮", dateRange: "6/22–7/22", startMonth: 6, startDay: 22 },
-  { id: "leo", name: "獅子座", shortName: "獅子", latin: "Leo", symbol: "♌", element: "fire", elementLabel: "火象", ruler: "太陽", dateRange: "7/23–8/22", startMonth: 7, startDay: 23 },
-  { id: "virgo", name: "處女座", shortName: "處女", latin: "Virgo", symbol: "♍", element: "earth", elementLabel: "土象", ruler: "水星", dateRange: "8/23–9/22", startMonth: 8, startDay: 23 },
-  { id: "libra", name: "天秤座", shortName: "天秤", latin: "Libra", symbol: "♎", element: "air", elementLabel: "風象", ruler: "金星", dateRange: "9/23–10/23", startMonth: 9, startDay: 23 },
-  { id: "scorpio", name: "天蠍座", shortName: "天蠍", latin: "Scorpio", symbol: "♏", element: "water", elementLabel: "水象", ruler: "冥王星", dateRange: "10/24–11/22", startMonth: 10, startDay: 24 },
-  { id: "sagittarius", name: "射手座", shortName: "射手", latin: "Sagittarius", symbol: "♐", element: "fire", elementLabel: "火象", ruler: "木星", dateRange: "11/23–12/21", startMonth: 11, startDay: 23 },
-  { id: "capricorn", name: "摩羯座", shortName: "摩羯", latin: "Capricorn", symbol: "♑", element: "earth", elementLabel: "土象", ruler: "土星", dateRange: "12/22–1/19", startMonth: 12, startDay: 22 },
-  { id: "aquarius", name: "水瓶座", shortName: "水瓶", latin: "Aquarius", symbol: "♒", element: "air", elementLabel: "風象", ruler: "天王星", dateRange: "1/20–2/18", startMonth: 1, startDay: 20 },
-  { id: "pisces", name: "雙魚座", shortName: "雙魚", latin: "Pisces", symbol: "♓", element: "water", elementLabel: "水象", ruler: "海王星", dateRange: "2/19–3/20", startMonth: 2, startDay: 19 },
+  { id: "aries", name: "牡羊座", shortName: "牡羊", latin: "Aries", symbol: "♈\uFE0E", element: "fire", elementLabel: "火象", ruler: "火星", dateRange: "3/21–4/19", startMonth: 3, startDay: 21 },
+  { id: "taurus", name: "金牛座", shortName: "金牛", latin: "Taurus", symbol: "♉\uFE0E", element: "earth", elementLabel: "土象", ruler: "金星", dateRange: "4/20–5/20", startMonth: 4, startDay: 20 },
+  { id: "gemini", name: "雙子座", shortName: "雙子", latin: "Gemini", symbol: "♊\uFE0E", element: "air", elementLabel: "風象", ruler: "水星", dateRange: "5/21–6/21", startMonth: 5, startDay: 21 },
+  { id: "cancer", name: "巨蟹座", shortName: "巨蟹", latin: "Cancer", symbol: "♋\uFE0E", element: "water", elementLabel: "水象", ruler: "月亮", dateRange: "6/22–7/22", startMonth: 6, startDay: 22 },
+  { id: "leo", name: "獅子座", shortName: "獅子", latin: "Leo", symbol: "♌\uFE0E", element: "fire", elementLabel: "火象", ruler: "太陽", dateRange: "7/23–8/22", startMonth: 7, startDay: 23 },
+  { id: "virgo", name: "處女座", shortName: "處女", latin: "Virgo", symbol: "♍\uFE0E", element: "earth", elementLabel: "土象", ruler: "水星", dateRange: "8/23–9/22", startMonth: 8, startDay: 23 },
+  { id: "libra", name: "天秤座", shortName: "天秤", latin: "Libra", symbol: "♎\uFE0E", element: "air", elementLabel: "風象", ruler: "金星", dateRange: "9/23–10/23", startMonth: 9, startDay: 23 },
+  { id: "scorpio", name: "天蠍座", shortName: "天蠍", latin: "Scorpio", symbol: "♏\uFE0E", element: "water", elementLabel: "水象", ruler: "冥王星", dateRange: "10/24–11/22", startMonth: 10, startDay: 24 },
+  { id: "sagittarius", name: "射手座", shortName: "射手", latin: "Sagittarius", symbol: "♐\uFE0E", element: "fire", elementLabel: "火象", ruler: "木星", dateRange: "11/23–12/21", startMonth: 11, startDay: 23 },
+  { id: "capricorn", name: "摩羯座", shortName: "摩羯", latin: "Capricorn", symbol: "♑\uFE0E", element: "earth", elementLabel: "土象", ruler: "土星", dateRange: "12/22–1/19", startMonth: 12, startDay: 22 },
+  { id: "aquarius", name: "水瓶座", shortName: "水瓶", latin: "Aquarius", symbol: "♒\uFE0E", element: "air", elementLabel: "風象", ruler: "天王星", dateRange: "1/20–2/18", startMonth: 1, startDay: 20 },
+  { id: "pisces", name: "雙魚座", shortName: "雙魚", latin: "Pisces", symbol: "♓\uFE0E", element: "water", elementLabel: "水象", ruler: "海王星", dateRange: "2/19–3/20", startMonth: 2, startDay: 19 },
 ] as const;
 
 export interface SongKilnColor {

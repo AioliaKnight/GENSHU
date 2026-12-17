@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { GenshuMascotScene } from "@/components/common/GenshuMascotScene";
+import { ZodiacGlyphIcon } from "@/components/common/ZodiacGlyphIcon";
 import {
   Bell,
   BellRing,
@@ -104,10 +105,21 @@ export function DailyBriefingCard({
     setHoldingSeal(false);
   };
 
+  // Defensive guards so rapid sign switches can never throw on undefined properties
+  const safeSign = briefing?.sign ?? ZODIAC_SIGNS[4];
+  const safeCompatSign = briefing?.compatibleSign ?? ZODIAC_SIGNS[0];
+  const safeLuckyColor = briefing?.luckyColor ?? { name: "汝窯天青", hex: "#3A6D66" };
+  const safeOverallScore = Number.isFinite(briefing?.overallScore) ? briefing.overallScore : 78;
+  const safeScores = {
+    career: Number.isFinite(briefing?.scores?.career) ? briefing.scores.career : 78,
+    love: Number.isFinite(briefing?.scores?.love) ? briefing.scores.love : 76,
+    wellness: Number.isFinite(briefing?.scores?.wellness) ? briefing.scores.wellness : 80,
+  };
+
   // Circular score gauge geometry (radius 25, circumference ~157.08)
   const radius = 25;
   const circumference = 2 * Math.PI * radius;
-  const dashOffset = circumference * (1 - Math.max(0, Math.min(100, briefing.overallScore)) / 100);
+  const dashOffset = circumference * (1 - Math.max(0, Math.min(100, safeOverallScore)) / 100);
 
   const relationToneClass =
     briefing.almanac.personalZodiacRelation.tone === "jade"
@@ -119,9 +131,9 @@ export function DailyBriefingCard({
           : "pill-indigo";
 
   const dimensionBars = [
-    { label: "事業財運", value: briefing.scores.career, color: "var(--accent-brand)" },
-    { label: "感情人際", value: briefing.scores.love, color: "var(--accent-cinnabar)" },
-    { label: "身心節奏", value: briefing.scores.wellness, color: "var(--accent-gold)" },
+    { label: "事業財運", value: safeScores.career, color: "var(--accent-brand)" },
+    { label: "感情人際", value: safeScores.love, color: "var(--accent-cinnabar)" },
+    { label: "身心節奏", value: safeScores.wellness, color: "var(--accent-gold)" },
   ];
 
   return (
@@ -214,9 +226,10 @@ export function DailyBriefingCard({
                         : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
                     }`}
                   >
-                    <span aria-hidden="true" className="text-[12px] leading-none">
-                      {z.symbol}
-                    </span>
+                    <ZodiacGlyphIcon
+                      signId={z.id}
+                      className={`w-3.5 h-3.5 shrink-0 ${isSelected ? "tone-brand" : "opacity-80"}`}
+                    />
                     <span>{z.shortName}</span>
                     {isNatal && (
                       <span
@@ -230,13 +243,7 @@ export function DailyBriefingCard({
             </div>
 
             {/* Score Gauge + Editorial Headline & Guidance */}
-            <motion.div
-              key={selectedSignId}
-              initial={prefersReduced ? false : { opacity: 0.55, y: 3 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.2, ease: SONG_EASE }}
-              className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5 sm:p-4 space-y-3"
-            >
+            <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5 sm:p-4 space-y-3 transition-colors">
               <div className="flex items-start gap-3.5">
                 {/* Song Celadon Circular Score Gauge */}
                 <div className="relative w-16 h-16 shrink-0 flex items-center justify-center">
@@ -281,13 +288,14 @@ export function DailyBriefingCard({
                       </span>
                       <Link
                         href="/natal"
-                        title={`前往西洋本命星盤檢視 ${briefing.sign.name} 與行星相位`}
-                        className="font-serif-editorial font-bold text-sm text-[var(--text-main)] hover:text-[var(--accent-brand)] hover:underline underline-offset-2 transition-colors"
+                        title={`前往西洋本命星盤檢視 ${safeSign.name} 與行星相位`}
+                        className="inline-flex items-center gap-1 font-serif-editorial font-bold text-sm text-[var(--text-main)] hover:text-[var(--accent-brand)] hover:underline underline-offset-2 transition-colors"
                       >
-                        {briefing.sign.name}
+                        <ZodiacGlyphIcon signId={safeSign.id} className="w-3.5 h-3.5 tone-brand shrink-0" />
+                        <span>{safeSign.name}</span>
                       </Link>
                       <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
-                        {briefing.sign.elementLabel} · {briefing.sign.ruler}
+                        {safeSign.elementLabel} · {safeSign.ruler}
                       </span>
                     </div>
                     <Link
@@ -443,7 +451,7 @@ export function DailyBriefingCard({
                   </motion.div>
                 )}
               </AnimatePresence>
-            </motion.div>
+            </div>
 
             {/* 4-Cell Tactile Lucky Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -453,9 +461,9 @@ export function DailyBriefingCard({
                   <span
                     aria-hidden="true"
                     className="w-2.5 h-2.5 rounded-full shrink-0 border border-black/15"
-                    style={{ backgroundColor: briefing.luckyColor.hex }}
+                    style={{ backgroundColor: safeLuckyColor.hex }}
                   />
-                  <span className="truncate">{briefing.luckyColor.name}</span>
+                  <span className="truncate">{safeLuckyColor.name}</span>
                 </div>
               </div>
               <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2">
@@ -466,15 +474,16 @@ export function DailyBriefingCard({
               </div>
               <Link
                 href="/natal"
-                title={`前往西洋本命星盤檢視貴人星座 ${briefing.compatibleSign.name} 相位`}
+                title={`前往西洋本命星盤檢視貴人星座 ${safeCompatSign.name} 相位`}
                 className="group rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] px-3 py-2 transition-colors block"
               >
                 <div className="flex items-center justify-between text-[10px] text-[var(--text-muted)]">
                   <span>貴人星座</span>
                   <ChevronRight className="w-3 h-3 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
                 </div>
-                <div className="mt-0.5 text-xs font-serif-editorial font-bold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors truncate">
-                  {briefing.compatibleSign.symbol} {briefing.compatibleSign.name}
+                <div className="mt-0.5 flex items-center gap-1 text-xs font-serif-editorial font-bold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors truncate">
+                  <ZodiacGlyphIcon signId={safeCompatSign.id} className="w-3.5 h-3.5 tone-gold shrink-0" />
+                  <span className="truncate">{safeCompatSign.name}</span>
                 </div>
               </Link>
               <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2">

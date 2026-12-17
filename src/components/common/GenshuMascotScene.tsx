@@ -256,8 +256,39 @@ export function GenshuMascotScene({
           className="relative w-full h-full flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)] rounded-2xl"
         >
           <AnimatePresence mode="wait" initial={false}>
-            <motion.img
+            <motion.div
               key={`${spec.imageSrc}-${pokeTick}`}
+              initial={prefersReduced ? false : { opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={prefersReduced ? undefined : { opacity: 0, scale: 0.92 }}
+              transition={{ duration: 0.18, ease: SONG_EASE }}
+              className="w-full h-full flex items-center justify-center pointer-events-none"
+            >
+              <motion.img
+                src={spec.imageSrc}
+                alt={`${character.nameZh}：${spec.title}`}
+                width={size}
+                height={size}
+                loading="eager"
+                decoding="async"
+                draggable={false}
+                animate={motionProps}
+                className="w-full h-full object-contain pointer-events-none will-change-transform"
+              />
+            </motion.div>
+          </AnimatePresence>
+        </motion.button>
+      ) : (
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={spec.imageSrc}
+            initial={prefersReduced ? false : { opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={prefersReduced ? undefined : { opacity: 0, scale: 0.92 }}
+            transition={{ duration: 0.18, ease: SONG_EASE }}
+            className="w-full h-full flex items-center justify-center pointer-events-none"
+          >
+            <motion.img
               src={spec.imageSrc}
               alt={`${character.nameZh}：${spec.title}`}
               width={size}
@@ -265,31 +296,10 @@ export function GenshuMascotScene({
               loading="eager"
               decoding="async"
               draggable={false}
-              initial={prefersReduced ? false : { opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1, ...motionProps }}
-              exit={prefersReduced ? undefined : { opacity: 0, scale: 0.92 }}
-              transition={{ duration: 0.2, ease: SONG_EASE }}
+              animate={motionProps}
               className="w-full h-full object-contain pointer-events-none will-change-transform"
             />
-          </AnimatePresence>
-        </motion.button>
-      ) : (
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.img
-            key={spec.imageSrc}
-            src={spec.imageSrc}
-            alt={`${character.nameZh}：${spec.title}`}
-            width={size}
-            height={size}
-            loading="eager"
-            decoding="async"
-            draggable={false}
-            initial={prefersReduced ? false : { opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1, ...motionProps }}
-            exit={prefersReduced ? undefined : { opacity: 0, scale: 0.92 }}
-            transition={{ duration: 0.2, ease: SONG_EASE }}
-            className="w-full h-full object-contain pointer-events-none will-change-transform"
-          />
+          </motion.div>
         </AnimatePresence>
       )}
 

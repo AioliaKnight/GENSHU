@@ -2,6 +2,17 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.68] - 2026-12-17
+
+### Fixed & Updated — Bulletproof Zodiac Switch Stability, Custom Astronomical SVG Zodiac Icons & Full Docs Sync
+- **Eliminated APP Home Zodiac Switch Crash Vectors (`GenshuMascotScene.tsx`, `DailyBriefingCard.tsx`, `AppHomeClient.tsx`)**:
+  - Separated outer Framer Motion crossfade container (`opacity`/`scale`) from inner physics-loop `<motion.img>` in `GenshuMascotScene.tsx`, preventing scalar-vs-keyframe `scale` interpolation conflicts during rapid state/sign switches.
+  - Updated `DailyBriefingCard.tsx` to transition scores, dimension bars, and copy smoothly in place (removing the remounting `key={selectedSignId}` wrapper) with full defensive fallbacks, and wrapped `computeDailyBriefing` in `AppHomeClient.tsx` with a safe fallback guard.
+- **Replaced Zodiac OS Emojis with Custom Astronomical Line-Art SVG Icons (`src/components/common/ZodiacGlyphIcon.tsx`, `DailyBriefingCard.tsx`, `dailyHoroscopeEngine.ts`)**:
+  - Created 12 custom-crafted crisp SVG zodiac glyphs (`aries`–`pisces`, `stroke="currentColor"`) and deployed them across the 12-zodiac selector strip, active sign header, and 貴人星座 tile—eliminating inconsistent purple OS emoji squares across iOS/Android/Desktop; appended `\uFE0E` text variation selectors to plain-text engine symbols.
+- **Reorganized & Synchronized Internal Documentation (`README.md`, `docs/README.md`, `docs/AI_DEVELOPER_GUIDE.md`, `docs/BUSINESS_BLUEPRINT.md`)**:
+  - Updated live baselines to `v11.68`, corrected API count (`15 支 API`), and added authoritative SSOT entries in `docs/README.md` for the 3-Mascot 42-pose system, astronomical vector glyphs, and PWA v10 upgrade architecture while maintaining 100% Zero Doc-Drift Guard compliance.
+
 ## [v11.67] - 2026-12-17
 
 ### Fixed & Added — Seamless Yao-Ni Daily Seal Continuity, 6 New Zero-White-Rim Action Sprites & Smooth Crossfade Motion

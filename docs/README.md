@@ -14,6 +14,8 @@
 | **正式上線網域（Production Domain）** | `https://www.genshu.app/`（`.env.example` · `src/lib/seoRoutes.ts`） | 旗艦主站唯一權威網域（Canonical / Sitemap / Robots / OG / OAuth 基準） |
 | **正式路由、SEO 與雙平台法務定義** | [`src/lib/seoRoutes.ts`](../src/lib/seoRoutes.ts) · [`src/lib/legal.ts`](../src/lib/legal.ts) | 定義 `/` 首頁、20 個 `/[module]` 專館與 `/privacy`、`/terms`、`/support` 商店合規靜態路由 |
 | **品牌色彩、字型與商品分級權益** | [`src/lib/palette.ts`](../src/lib/palette.ts) · [`src/lib/brand.ts`](../src/lib/brand.ts) · [`src/lib/entitlements.ts`](../src/lib/entitlements.ts) | CIS v6.2 程式端權威實作 |
+| **書房三靈獸動畫、天文星盤與零 Emoji 向量圖標** | [`src/lib/mascot/genshuTrioProfile.ts`](../src/lib/mascot/genshuTrioProfile.ts) · [`src/components/common/GenshuMascotScene.tsx`](../src/components/common/GenshuMascotScene.tsx) · [`src/components/common/ZodiacGlyphIcon.tsx`](../src/components/common/ZodiacGlyphIcon.tsx) | 三靈獸 42 款零白邊動作圖、定心落印連貫動畫與十二星座天文線條 SVG 唯一實作 |
+| **離線 PWA 與 Service Worker 升級機制** | [`public/sw.js`](../public/sw.js) · [`src/components/layout/PwaInstallBanner.tsx`](../src/components/layout/PwaInstallBanner.tsx) · [`src/components/layout/PwaServiceWorkerRegistrar.tsx`](../src/components/layout/PwaServiceWorkerRegistrar.tsx) | `v10` 離線快取策略、`SKIP_WAITING` 即時接管與休眠重載保底 |
 
 ---
 
@@ -25,7 +27,7 @@
 | :--- | :--- |
 | [`.agent/CATALOG.md`](../.agent/CATALOG.md) · [`.agent/workflows/`](../.agent/workflows/) | **Google Antigravity 代理中樞**：12 套 Skill 角色套件包、`.agent/rules/genshu-core.md` 自動載入規則與 4 條可執行工作流（交付／演算法 TDD／單品拆包／資安稽核） |
 | [`AGENTS.md`](../AGENTS.md) | **AI 代理最高契約**：不可違反的工程不變量、CIS v6.2 規則、變更路由對照表與歷史踩坑速查 |
-| [`docs/AI_DEVELOPER_GUIDE.md`](./AI_DEVELOPER_GUIDE.md) | **完整程式碼圖譜與操作手冊**：5 層單向依賴、6 層 20 頁「UI ↔ Engine ↔ DB」對照矩陣、模組化 `types/` 與拆檔目錄、10 支 API 契約、Playbooks |
+| [`docs/AI_DEVELOPER_GUIDE.md`](./AI_DEVELOPER_GUIDE.md) | **完整程式碼圖譜與操作手冊**：5 層單向依賴、6 層 20 頁「UI ↔ Engine ↔ DB」對照矩陣、模組化 `types/` 與拆檔目錄、15 支 API 契約、Playbooks |
 | [`docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`](./NARRATIVE_AND_CONFLICT_ARCHITECTURE.md) | **敘事策展 × 跨派系衝突仲裁 × 三層時間縱深規格**：確定性四幕敘事、14 組具名派系衝突裁決協議與本命／大運／流年三層模型 |
 | [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) | **確定性演算法與公式規格圖譜**：端對端運算管線、東西十脈＋活盤核心公式、硬性數學／古法不變量，以及每項演算法對應的回歸測試編號 |
 | [`ARCHITECTURE.md`](../ARCHITECTURE.md) | **系統與商業生態架構白皮書**：Mermaid 高階架構圖、目錄清單、CI/CD 閘門與里程碑演進 |

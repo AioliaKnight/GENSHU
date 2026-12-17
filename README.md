@@ -55,6 +55,7 @@
 - **確定性引擎核心與潔淨分層**：零外部資料庫依賴、零 LLM 幻覺風險；核心分層為 `src/lib/utils/`（`mathCore`／`astroCore`／`ganZhiCore` 單一來源）、`src/lib/engines/`（含 `living-chart/` 計算命理子套件、跨派系衝突仲裁圖譜與四幕敘事策展引擎）、`src/lib/renderers/`（手串與古風印卡渲染層）與 65 座離線古典原典／實戰敘事資料庫（即時統計見 [`kbManifest.generated.ts`](./src/lib/data/kbManifest.generated.ts)）。
 - **雙軌閱讀視角與漸進式降噪介面**：全站同步「生活敘事／雙軌全覽／專業訊號」三段視角切換，兼顧一般讀者的零術語白話年度長信與專業命理師的高信噪比 `SIG-*` 核帳總表，並透過 `ProgressiveDrawer` 宣紙摺頁控制視覺密度。
 - **視覺與字型規範**：宋代汝窯天青 × 日式侘寂四階古宣／松煙雙極系統（`Cinzel` + `Cormorant Garamond` + `Noto Serif TC` + 自託管 `Erilaz` 古盧恩碑文字型）。
+- **沉浸式儀式與三靈獸伴讀系統**：全站實裝 **玄小狐・樞小鶴・窯小猊** 42 款零白邊水彩動作圖與平滑轉場引擎、十二星座天文線條向量 SVG（全站零彩色 Emoji）、無閃爍 78 張偉特塔羅洗切抽翻儀式，以及 `v10` 離線 PWA 即時升級機制。
 - **隱私優先**：生辰與客戶檔案預設採本機 `IndexedDB + localStorage` 雙軌留存，免註冊即可完整體驗；另提供選用 **Google 帳號（OAuth 2.0 + PKCE）** 備份至個人 Google Drive 隱藏空間（`appDataFolder`），並內建 `/privacy`、`/terms`、`/support` 雙平台上架合規專頁。
 
 ---

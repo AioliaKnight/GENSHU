@@ -375,14 +375,19 @@ export function AppHomeClient() {
     return unsub;
   }, []);
 
-  const dailyBriefing = useMemo(
-    () =>
-      computeDailyBriefing({
+  const dailyBriefing = useMemo(() => {
+    try {
+      return computeDailyBriefing({
         signId: selectedSignId,
         userChineseZodiac,
-      }),
-    [selectedSignId, userChineseZodiac]
-  );
+      });
+    } catch {
+      return computeDailyBriefing({
+        signId: "leo",
+        userChineseZodiac: "龍",
+      });
+    }
+  }, [selectedSignId, userChineseZodiac]);
 
   const isNotifActive = notifSettings.enabled && notifPerm === "granted";
 
