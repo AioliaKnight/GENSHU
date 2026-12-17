@@ -2,6 +2,13 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.86] - 2026-12-17
+
+### Changed — Clean 3-Tier Information Architecture: APP Home (`/home`) vs Product Intro (`/`) vs Brand Book (`/brand`)
+- **Dedicated Brand Story Route (`src/app/brand/page.tsx` & `src/components/brand/BrandPageClient.tsx`)**: Extracted the full brand universe (GENSHU/玄/樞 etymology, brand story & dual-mirror philosophy, 7 Pillars of Destiny, 5 vows & 5 core moats, Song-kiln aesthetic charter, privacy principles, and target audiences) into a serene standalone `/brand` route with canonical SEO metadata and `sitemap.ts` registration.
+- **Focused Product Intro Page (`LandingPageClient.tsx` at `/`)**: Replaced the 425-line embedded brand manifesto with a concise 4-card Brand Philosophy Bridge linking to `/brand`, keeping `/` laser-focused on quick birth-chart onboarding, 4 life scenarios, 20-module directory, pricing plans, and FAQ.
+- **Unified Global Navigation (`AppHomeClient.tsx`, `MobileBottomNav.tsx`, `StudioAppClient.tsx`, `BrandShowcaseSection.tsx`)**: Eliminated conflicting labels across headers, footers, and mobile drawers so every surface consistently distinguishes **APP 首頁 (`/home`)**, **產品介紹 (`/`)**, and **品牌介紹 (`/brand`)**.
+
 ## [v11.85.1] - 2026-12-17
 
 ### Fixed — BaZi Studio Edge-Case Hardening

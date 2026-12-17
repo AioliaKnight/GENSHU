@@ -1,0 +1,497 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { BrandEmblem, BrandLockup, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
+import { BRAND_IDENTITY } from "@/lib/brand";
+import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
+import { STORAGE_KEYS } from "@/lib/storage";
+import {
+  ArrowRight,
+  Compass,
+  Home,
+  Layers,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+
+const BRAND_SECTIONS = [
+  { id: "etymology", label: "命名與起源" },
+  { id: "story", label: "品牌故事" },
+  { id: "philosophy", label: "命理哲學" },
+  { id: "vows", label: "五大承諾" },
+  { id: "aesthetics", label: "書房美學" },
+] as const;
+
+export function BrandPageClient() {
+  const [isYin, setIsYin] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.THEME);
+      const dark = saved === "ink" || document.documentElement.classList.contains("theme-ink");
+      setIsYin(dark);
+    } catch {
+      setIsYin(false);
+    }
+  }, []);
+
+  const handleToggleTheme = () => {
+    const next = !isYin;
+    setIsYin(next);
+    try {
+      localStorage.setItem(STORAGE_KEYS.THEME, next ? "ink" : "paper");
+      document.documentElement.classList.toggle("theme-ink", next);
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  return (
+    <div id="top" className="min-h-[100dvh] flex flex-col relative bg-[var(--bg-page)] text-[var(--text-main)]">
+      {/* 1. Dedicated Brand Page Header (Clearly separated from Product Intro & APP Home) */}
+      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)]/80 bg-[var(--bg-page)]/90 backdrop-blur-xl">
+        <div className="header-brand-hairline w-full" aria-hidden="true" />
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
+          <div className="flex items-center gap-2.5 min-w-0 shrink-0">
+            <Link href="/" className="flex items-center shrink-0 group">
+              <BrandLockup size="md" variant="seal" interactive />
+            </Link>
+            <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-bold pill-gold whitespace-nowrap">
+              品牌介紹
+            </span>
+          </div>
+
+          <nav
+            aria-label="品牌介紹章節導覽"
+            className="hidden md:flex items-center gap-5 text-[12px] font-medium tracking-[0.06em] text-[var(--text-muted)]"
+          >
+            {BRAND_SECTIONS.map((sec) => (
+              <a
+                key={sec.id}
+                href={`#${sec.id}`}
+                className="py-1 hover:text-[var(--text-main)] transition-colors whitespace-nowrap"
+              >
+                {sec.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <Link
+              href="/"
+              className="inline-flex min-h-[36px] items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/80 transition-colors whitespace-nowrap"
+            >
+              <Layers className="w-3.5 h-3.5 tone-gold shrink-0" />
+              <span>產品介紹</span>
+            </Link>
+            <Link
+              href="/home"
+              className="inline-flex min-h-[36px] items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold btn-imperial whitespace-nowrap"
+            >
+              <Home className="w-3.5 h-3.5 shrink-0" />
+              <span>APP 首頁</span>
+            </Link>
+            <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
+          </div>
+        </div>
+      </header>
+
+      <main className="flex-1">
+        {/* 2. Brand Manifesto Hero */}
+        <section className="relative overflow-hidden border-b border-[var(--border-subtle)]/80 py-16 sm:py-24">
+          <CelestialArchivalBackdrop motif="sumi" className="opacity-30" />
+          <div className="relative max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-6">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full surface-card border border-[var(--border-subtle)] text-[11px] font-mono tracking-[0.18em] uppercase tone-gold font-bold">
+              <BrandEmblem size={16} variant="seal" className="rounded" />
+              <span>BRAND MANIFESTO · {BRAND_IDENTITY.fullName}</span>
+            </div>
+
+            <h1 className="font-serif-editorial text-3xl sm:text-5xl font-bold tracking-[0.04em] leading-[1.24] text-[var(--text-main)] text-balance max-w-3xl mx-auto">
+              {BRAND_IDENTITY.brandStory.headline}
+            </h1>
+
+            <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-[1.9] max-w-2xl mx-auto">
+              {BRAND_IDENTITY.brandStory.subheadline}
+            </p>
+
+            <blockquote className="inline-block reading-well rounded-xl px-5 py-3 border border-[var(--border-subtle)] text-sm sm:text-base font-serif-editorial tracking-[0.1em] text-[var(--text-main)]">
+              「{BRAND_IDENTITY.cisMotto}」
+            </blockquote>
+
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <Link
+                href="/home"
+                className="btn-imperial btn-tactile px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5"
+              >
+                <Home className="w-4 h-4" />
+                <span>前往 APP 首頁</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/"
+                className="btn-secondary btn-tactile px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5"
+              >
+                <Layers className="w-4 h-4 tone-gold" />
+                <span>瀏覽產品介紹與方案</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Section 01: Brand Etymology (GENSHU · 玄 · 樞) */}
+        <section id="etymology" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2 max-w-2xl">
+              <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
+                01 · {BRAND_IDENTITY.brandEtymology.eyebrow}
+              </div>
+              <h2 className="font-serif-editorial text-2xl sm:text-[34px] font-bold tracking-[0.03em] leading-snug">
+                {BRAND_IDENTITY.brandEtymology.title}
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md leading-relaxed">
+              {BRAND_IDENTITY.brandEtymology.lead}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 border-y border-[var(--border-subtle)] divide-y md:divide-y-0 md:divide-x divide-[var(--border-subtle)]">
+            {BRAND_IDENTITY.brandEtymology.items.map((item, idx) => (
+              <article
+                key={item.glyph}
+                className={`py-7 sm:py-8 flex flex-col justify-between gap-4 ${
+                  idx === 0 ? "md:pr-8" : idx === 1 ? "md:px-8" : "md:pl-8"
+                }`}
+              >
+                <div className="space-y-3">
+                  <div className="flex items-baseline justify-between gap-2 pb-2">
+                    <span
+                      className={
+                        item.glyph === "GENSHU"
+                          ? "font-display-latin text-2xl sm:text-[28px] font-bold tracking-[0.18em]"
+                          : "font-serif-editorial text-4xl sm:text-5xl font-bold leading-none"
+                      }
+                    >
+                      {item.glyph}
+                    </span>
+                    <span className="text-[10px] font-mono tracking-[0.16em] uppercase tone-gold font-bold">
+                      {item.roman}
+                    </span>
+                  </div>
+                  <div className="text-[11.5px] font-semibold tone-brand">{item.source}</div>
+                  <p className="text-xs sm:text-[13.5px] leading-[1.82] text-[var(--text-secondary)]">
+                    {item.meaning}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* 4. Section 02: Brand Story & Dual Mirror Pillars */}
+        <section id="story" className="scroll-mt-20 border-y border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-16 sm:py-20">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <div className="lg:col-span-7 space-y-6">
+                <div className="space-y-2">
+                  <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
+                    02 · {BRAND_IDENTITY.brandStory.eyebrow}
+                  </div>
+                  <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-[1.28]">
+                    {BRAND_IDENTITY.manifestoLead}
+                  </h2>
+                </div>
+                <div className="space-y-4 text-[14.5px] sm:text-[15.5px] leading-[1.95] text-[var(--text-secondary)] max-w-[60ch]">
+                  {BRAND_IDENTITY.brandStory.paragraphs.map((para, i) => (
+                    <p key={i}>{para}</p>
+                  ))}
+                  <p>{BRAND_IDENTITY.manifestoBody}</p>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 space-y-4">
+                <div className="rounded-2xl overflow-hidden border border-[var(--border-subtle)] surface-card">
+                  <img
+                    src="/brand/landing-dual-mirror.jpg"
+                    alt="東方羅經與西洋星盤雙鏡映照概念視覺"
+                    className="w-full aspect-[4/3] object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {BRAND_IDENTITY.pillars.map((pillar) => (
+                    <div
+                      key={pillar.id}
+                      className="rounded-xl p-3.5 surface-card border border-[var(--border-subtle)] space-y-1.5"
+                    >
+                      <div className="text-[10.5px] font-mono font-bold tone-gold">
+                        {pillar.code}
+                      </div>
+                      <div className="text-xs font-bold text-[var(--text-main)]">
+                        {pillar.title}
+                      </div>
+                      <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">
+                        {pillar.evidence}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. Section 03: Seven Pillars of Destiny */}
+        <section id="philosophy" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-8">
+          <div className="surface-card rounded-2xl p-6 sm:p-8 border border-[var(--border-subtle)] space-y-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]/80">
+              <div className="space-y-2">
+                <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
+                  03 · {BRAND_IDENTITY.coreMetaphor.label}
+                </div>
+                <h2 className="font-serif-editorial text-xl sm:text-[28px] font-bold tracking-[0.04em] leading-snug">
+                  {BRAND_IDENTITY.coreMetaphor.title}
+                </h2>
+              </div>
+              <p className="text-xs sm:text-[13.5px] text-[var(--text-muted)] max-w-md leading-[1.8]">
+                {BRAND_IDENTITY.coreMetaphor.description}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
+              {BRAND_IDENTITY.sevenPillarsOfDestiny.map((stage) => (
+                <div
+                  key={stage.label}
+                  className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] flex flex-col justify-between gap-2.5"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="font-serif-editorial text-base font-bold tone-cinnabar">
+                        {stage.label}
+                      </span>
+                      <span
+                        className={`text-[9.5px] px-1.5 py-0.5 rounded font-bold ${
+                          stage.tier === "先天主軸"
+                            ? "pill-cinnabar"
+                            : stage.tier === "後天調適"
+                            ? "pill-gold"
+                            : "pill-jade"
+                        }`}
+                      >
+                        {stage.tier}
+                      </span>
+                    </div>
+                    <div className="text-[11px] font-bold text-[var(--text-main)]">{stage.role}</div>
+                    <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                      {stage.meaning}
+                    </p>
+                  </div>
+                  <div className="pt-2 border-t border-[var(--border-subtle)]/60 text-[10px] text-[var(--text-muted)]">
+                    {stage.genshuMapping}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 6. Section 04: Five Vows & Five Core Moats */}
+        <section id="vows" className="scroll-mt-20 border-y border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/45 py-16 sm:py-20">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
+            <div className="space-y-2 max-w-2xl">
+              <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
+                04 · 品牌承諾與技術護城河
+              </div>
+              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug">
+                堅持天文曆法實算，把 {KB_MANIFEST.dbFileCount} 本原典轉譯為日常清晰感
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
+              {BRAND_IDENTITY.brandVows.map((vow) => (
+                <div
+                  key={vow.code}
+                  className="surface-card rounded-2xl p-4 border border-[var(--border-subtle)] space-y-2"
+                >
+                  <div className="text-[10.5px] font-mono font-bold tone-gold">{vow.code}</div>
+                  <h3 className="text-sm font-bold text-[var(--text-main)]">{vow.title}</h3>
+                  <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                    {vow.promise}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {BRAND_IDENTITY.brandMoats.map((moat) => (
+                <div
+                  key={moat.code}
+                  className="surface-elevated rounded-xl p-4 border border-[var(--border-subtle)] space-y-1.5"
+                >
+                  <div className="flex items-center justify-between text-[10px] font-mono text-[var(--text-muted)]">
+                    <span className="tone-brand font-bold">MOAT {moat.code}</span>
+                    <span>{moat.en}</span>
+                  </div>
+                  <div className="text-xs font-bold text-[var(--text-main)]">{moat.title}</div>
+                  <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">
+                    {moat.summary}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 7. Section 05: Aesthetic Charter, Privacy Standards & Target Audiences */}
+        <section id="aesthetics" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-14">
+          <div className="space-y-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
+                05 · {BRAND_IDENTITY.aestheticCharter.eyebrow}
+              </div>
+              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug">
+                {BRAND_IDENTITY.aestheticCharter.title}
+              </h2>
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                {BRAND_IDENTITY.aestheticCharter.subtitle}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {BRAND_IDENTITY.aestheticCharter.principles.map((pr) => (
+                <div
+                  key={pr.code}
+                  className="surface-card rounded-2xl p-5 border border-[var(--border-subtle)] space-y-2"
+                >
+                  <div className="flex items-center justify-between text-[11px] font-mono">
+                    <span className="tone-brand font-bold">{pr.code}</span>
+                    <span className="text-[var(--text-muted)]">{pr.en}</span>
+                  </div>
+                  <h3 className="text-base font-bold text-[var(--text-main)]">{pr.title}</h3>
+                  <p className="text-xs leading-relaxed text-[var(--text-secondary)]">{pr.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Commercial & Privacy Standards */}
+          <div className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-3">
+            <div className="flex items-center gap-2 font-serif-editorial font-bold text-sm sm:text-base">
+              <ShieldCheck className="w-4 h-4 tone-jade" />
+              <span>玄樞的三項基本準則</span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {BRAND_IDENTITY.commercialStandards.map((std, i) => (
+                <div
+                  key={i}
+                  className="surface-elevated rounded-xl p-3.5 text-xs leading-relaxed text-[var(--text-secondary)] border border-[var(--border-subtle)]/70"
+                >
+                  {std}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Target Audiences */}
+          <div className="space-y-5">
+            <div className="text-[11px] font-mono tracking-[0.2em] uppercase text-[var(--text-muted)]">
+              誰最適合使用玄樞？
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {BRAND_IDENTITY.targetAudiences.map((aud) => (
+                <div
+                  key={aud.id}
+                  className="surface-card rounded-2xl p-5 border border-[var(--border-subtle)] flex flex-col justify-between gap-4"
+                >
+                  <div className="space-y-2">
+                    <div className="text-[10px] font-mono tracking-[0.16em] uppercase tone-gold">
+                      {aud.english}
+                    </div>
+                    <h3 className="text-base font-bold text-[var(--text-main)]">{aud.label}</h3>
+                    <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {aud.promise}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--border-subtle)]/80">
+                    {aud.primaryModules.map((mod) => (
+                      <span
+                        key={mod}
+                        className="text-[10.5px] px-2 py-0.5 rounded-full tag-neutral"
+                      >
+                        {mod}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Closing Navigation Bridge */}
+          <div className="surface-card rounded-2xl p-6 sm:p-8 border border-[var(--border-strong)]/60 text-center space-y-4">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.18em] tone-gold font-bold">
+              <Compass className="w-3.5 h-3.5" />
+              <span>NEXT STEP</span>
+            </div>
+            <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold">
+              讀完理念，準備好打開屬於你的個人書房了嗎？
+            </h2>
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-lg mx-auto leading-relaxed">
+              你可以直接進入「APP 首頁」查看今日運勢與書房靈獸，或前往「產品介紹」體驗快速排盤與 20 項專館導覽。
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <Link
+                href="/home"
+                className="btn-imperial btn-tactile px-6 py-2.5 rounded-full text-sm font-semibold inline-flex items-center gap-2"
+              >
+                <Home className="w-4 h-4" />
+                <span>進入 APP 首頁</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/"
+                className="btn-secondary btn-tactile px-5 py-2.5 rounded-full text-sm font-semibold inline-flex items-center gap-1.5"
+              >
+                <Sparkles className="w-4 h-4 tone-gold" />
+                <span>查看產品介紹與方案</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Unified Footer */}
+      <footer className="border-t border-[var(--border-subtle)]/80 py-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
+          <div className="flex items-center gap-2.5 flex-wrap justify-center sm:justify-start">
+            <BrandLockup size="sm" variant="seal" />
+            <span className="opacity-40">·</span>
+            <span>東西方命理與自我覺察書房（僅供文化與生活參考，非醫療、法律或投資建議）</span>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link href="/home" className="hover:text-[var(--text-main)] font-medium">
+              APP 首頁
+            </Link>
+            <Link href="/" className="hover:text-[var(--text-main)] font-medium">
+              產品介紹
+            </Link>
+            <Link href="/brand" className="tone-brand font-semibold">
+              品牌介紹
+            </Link>
+            <span className="opacity-30 hidden sm:inline" aria-hidden="true">|</span>
+            <Link href="/privacy" className="hover:text-[var(--text-main)]">
+              隱私權政策
+            </Link>
+            <Link href="/terms" className="hover:text-[var(--text-main)]">
+              服務條款
+            </Link>
+            <Link href="/support" className="hover:text-[var(--text-main)]">
+              支援與資料刪除
+            </Link>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

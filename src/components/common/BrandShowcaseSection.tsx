@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { BrandEmblem } from "@/components/common/BrandEmblem";
@@ -65,14 +66,20 @@ export function BrandShowcaseSection({
           </blockquote>
 
           <div className="flex flex-wrap items-center gap-2 pt-1">
+            <Link
+              href="/brand"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md btn-secondary text-xs font-semibold"
+            >
+              <Compass className="w-3.5 h-3.5 tone-brand" />
+              前往品牌介紹頁
+              <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+            </Link>
             <button
               type="button"
               onClick={onOpenBrandModal}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md btn-secondary text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-gold)]/50 text-xs font-medium text-[var(--text-secondary)] cursor-pointer transition-colors"
             >
-              <Compass className="w-3.5 h-3.5 tone-brand" />
-              走進GENSHU · 玄樞的故事
-              <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+              快速摘要
             </button>
             <button
               type="button"

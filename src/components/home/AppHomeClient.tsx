@@ -787,7 +787,8 @@ export function AppHomeClient() {
                 { href: "/natal", label: "星盤" },
                 { href: "/tarot", label: "塔羅" },
                 { href: "/compat", label: "合盤" },
-                { href: "/", label: "品牌介紹" },
+                { href: "/", label: "產品介紹" },
+                { href: "/brand", label: "品牌介紹" },
               ].map((navItem) => (
                 <Link
                   key={navItem.href}
@@ -1520,7 +1521,10 @@ export function AppHomeClient() {
             <span>僅供自我覺察與文化參考</span>
             <div className="flex flex-wrap items-center justify-center gap-3.5">
               <Link href="/" className="hover:text-[var(--text-main)] transition-colors">
-                介紹頁
+                產品介紹
+              </Link>
+              <Link href="/brand" className="hover:text-[var(--text-main)] transition-colors">
+                品牌介紹
               </Link>
               <Link href="/privacy" className="hover:text-[var(--text-main)] transition-colors">
                 隱私

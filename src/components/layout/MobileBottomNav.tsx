@@ -580,23 +580,30 @@ export function MobileBottomNav({
             <div className="overflow-y-auto px-4 py-3 space-y-3.5 overscroll-contain">
               {/* Thumb-Zone Home / Standard Web & Global Search Row */}
               <div className="flex items-center gap-2">
-                <Link
-                  href={isHomeRoute ? "/" : homeHref}
-                  onClick={() => setOpenDrawer(null)}
-                  className="min-h-[42px] px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-main)] shrink-0 touch-manipulation btn-tactile"
-                >
-                  <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
-                  <span>{isHomeRoute ? "品牌介紹頁" : isAppContext ? "APP 首頁" : "首頁"}</span>
-                </Link>
                 {!isHomeRoute && (
                   <Link
-                    href="/"
+                    href="/home"
                     onClick={() => setOpenDrawer(null)}
-                    className="min-h-[42px] px-2.5 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] inline-flex items-center text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] shrink-0 touch-manipulation btn-tactile"
+                    className="min-h-[42px] px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-main)] shrink-0 touch-manipulation btn-tactile"
                   >
-                    介紹頁
+                    <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
+                    <span>APP 首頁</span>
                   </Link>
                 )}
+                <Link
+                  href="/"
+                  onClick={() => setOpenDrawer(null)}
+                  className="min-h-[42px] px-2.5 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] inline-flex items-center text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] shrink-0 touch-manipulation btn-tactile"
+                >
+                  產品介紹
+                </Link>
+                <Link
+                  href="/brand"
+                  onClick={() => setOpenDrawer(null)}
+                  className="min-h-[42px] px-2.5 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] inline-flex items-center text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] shrink-0 touch-manipulation btn-tactile"
+                >
+                  品牌介紹
+                </Link>
                 {onOpenCommandPalette && (
                   <button
                     type="button"
