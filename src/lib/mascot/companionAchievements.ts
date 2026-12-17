@@ -1,12 +1,14 @@
 /**
- * GENSHU · 玄樞 — Mind-Settling Check-in History & 12-Achievement Unlock System
+ * GENSHU · 玄樞 — Mind-Settling Check-in History, Daily Interaction Quotas & 20-Achievement System
  *
  * Pure local-first persistence (localStorage) with deterministic streak calculation,
- * 14-day cinnabar stamp calendar builder, and real-time achievement unlock tracking.
+ * daily anti-spam interaction quotas (reset at local midnight), 14-day cinnabar stamp
+ * calendar builder, and real-time 20-achievement unlock tracking.
  * Strictly Zero-Emoji editorial policy.
  */
 
 import type { MascotId } from "./genshuTrioProfile";
+import type { CompanionQuotaKind } from "./mascotCompanionBank";
 
 export type SettlingModeId = "quick-breath" | "deep-breath" | "wooden-fish";
 
@@ -28,8 +30,48 @@ export interface CompanionInteractionStats {
   totalRituals: number;
   woodenFishRituals: number;
   breathRituals: number;
+  deepBreathRituals: number;
+  fullDaysCompleted: number;
   mascotsVisited: MascotId[];
 }
+
+export interface DailyCompanionQuota {
+  dateKey: string;
+  pet: number;
+  snack: number;
+  joke: number;
+  slip: number;
+  mood: number;
+  ritualXp: number;
+  xpEarnedToday: number;
+  fullDayRecorded: boolean;
+}
+
+export const DAILY_INTERACTION_LIMITS = {
+  pet: 5,
+  snack: 3,
+  joke: 5,
+  slip: 3,
+  mood: 3,
+  ritualXp: 3,
+} as const;
+
+export const DAILY_INTERACTION_XP = {
+  pet: 2,
+  snack: 3,
+  joke: 1,
+  slip: 2,
+  mood: 1,
+  ritual: 5,
+} as const;
+
+export const MAX_DAILY_BOND_XP =
+  DAILY_INTERACTION_LIMITS.pet * DAILY_INTERACTION_XP.pet +
+  DAILY_INTERACTION_LIMITS.snack * DAILY_INTERACTION_XP.snack +
+  DAILY_INTERACTION_LIMITS.joke * DAILY_INTERACTION_XP.joke +
+  DAILY_INTERACTION_LIMITS.slip * DAILY_INTERACTION_XP.slip +
+  DAILY_INTERACTION_LIMITS.mood * DAILY_INTERACTION_XP.mood +
+  DAILY_INTERACTION_LIMITS.ritualXp * DAILY_INTERACTION_XP.ritual;
 
 export interface SettlingMetrics {
   totalSessions: number;
@@ -48,7 +90,7 @@ export interface CalendarStampDay {
   lastModeLabel: string | null;
 }
 
-export type AchievementCategory = "settling" | "companion" | "study";
+export type AchievementCategory = "settling" | "companion" | "study" | "milestone";
 
 export interface AchievementContext {
   metrics: SettlingMetrics;
@@ -79,6 +121,7 @@ export interface EvaluatedAchievement {
 const LOG_STORAGE_KEY = "genshu_settling_log_v1";
 const STATS_STORAGE_KEY = "genshu_companion_stats_v1";
 const UNLOCKED_STORAGE_KEY = "genshu_unlocked_achievements_v1";
+const DAILY_QUOTA_STORAGE_KEY = "genshu_companion_daily_quota_v1";
 
 const WEEKDAY_ZH = ["日", "一", "二", "三", "四", "五", "六"] as const;
 
@@ -91,10 +134,41 @@ export const DEFAULT_COMPANION_STATS: CompanionInteractionStats = {
   totalRituals: 0,
   woodenFishRituals: 0,
   breathRituals: 0,
+  deepBreathRituals: 0,
+  fullDaysCompleted: 0,
   mascotsVisited: ["yaoni"],
 };
 
+export function createEmptyDailyQuota(dateKey: string): DailyCompanionQuota {
+  return {
+    dateKey,
+    pet: 0,
+    snack: 0,
+    joke: 0,
+    slip: 0,
+    mood: 0,
+    ritualXp: 0,
+    xpEarnedToday: 0,
+    fullDayRecorded: false,
+  };
+}
+
+export function getRemainingQuota(quota: DailyCompanionQuota, kind: CompanionQuotaKind): number {
+  return Math.max(0, DAILY_INTERACTION_LIMITS[kind] - (quota[kind] || 0));
+}
+
+export function isFullDayRitualComplete(quota: DailyCompanionQuota): boolean {
+  return (
+    quota.pet >= 1 &&
+    quota.snack >= 1 &&
+    quota.joke >= 1 &&
+    quota.slip >= 1 &&
+    quota.ritualXp >= 1
+  );
+}
+
 export const COMPANION_ACHIEVEMENTS: readonly CompanionAchievementDef[] = [
+  // --- 定心打卡 (6) ---
   {
     id: "first_seal",
     title: "初落定心印",
@@ -129,15 +203,15 @@ export const COMPANION_ACHIEVEMENTS: readonly CompanionAchievementDef[] = [
     getProgress: ({ metrics }) => Math.max(metrics.currentStreak, metrics.bestStreak),
   },
   {
-    id: "ritual_10",
-    title: "十回歸息者",
-    desc: "累計完成 10 次書房定心儀式（呼吸或木魚皆計入）。",
+    id: "streak_14",
+    title: "半月澄明燈",
+    desc: "連續 14 天完成定心打卡，雙週印曆滿紙硃砂紅。",
     category: "settling",
     categoryLabel: "定心打卡",
-    target: 10,
-    unit: "次",
-    emblemSrc: "/mascot/emblems/cinnabar-seal-hanko.svg",
-    getProgress: ({ metrics }) => metrics.totalSessions,
+    target: 14,
+    unit: "天",
+    emblemSrc: "/mascot/emblems/incense-censer-celadon.svg",
+    getProgress: ({ metrics }) => Math.max(metrics.currentStreak, metrics.bestStreak),
   },
   {
     id: "wooden_fish_3",
@@ -151,6 +225,19 @@ export const COMPANION_ACHIEVEMENTS: readonly CompanionAchievementDef[] = [
     getProgress: ({ stats }) => stats.woodenFishRituals,
   },
   {
+    id: "deep_breath_5",
+    title: "深息養氣者",
+    desc: "完成 5 次「深沉歸息（56 秒 4-4-6）」深度呼吸引導。",
+    category: "settling",
+    categoryLabel: "定心打卡",
+    target: 5,
+    unit: "次",
+    emblemSrc: "/mascot/emblems/incense-censer-celadon.svg",
+    getProgress: ({ stats }) => stats.deepBreathRituals,
+  },
+
+  // --- 靈獸互動 (6) ---
+  {
     id: "pet_5",
     title: "靈獸順毛手",
     desc: "溫柔摸摸頭累計 5 次，獲得靈獸全體一致好評。",
@@ -159,6 +246,17 @@ export const COMPANION_ACHIEVEMENTS: readonly CompanionAchievementDef[] = [
     target: 5,
     unit: "次",
     emblemSrc: "/mascot/emblems/celadon-lantern.svg",
+    getProgress: ({ stats }) => stats.pets,
+  },
+  {
+    id: "pet_20",
+    title: "頂級擼獸大師",
+    desc: "溫柔摸摸頭累計 20 次，三靈獸見你便自動翻肚討摸。",
+    category: "companion",
+    categoryLabel: "靈獸互動",
+    target: 20,
+    unit: "次",
+    emblemSrc: "/mascot/emblems/celadon-mochi.svg",
     getProgress: ({ stats }) => stats.pets,
   },
   {
@@ -173,6 +271,17 @@ export const COMPANION_ACHIEVEMENTS: readonly CompanionAchievementDef[] = [
     getProgress: ({ stats }) => stats.snacks,
   },
   {
+    id: "snack_10",
+    title: "宋窯御膳總管",
+    desc: "投餵靈獸專屬點心累計 10 次，榮膺書房首席茶點官。",
+    category: "companion",
+    categoryLabel: "靈獸互動",
+    target: 10,
+    unit: "次",
+    emblemSrc: "/mascot/emblems/osmanthus-tea-pastry.svg",
+    getProgress: ({ stats }) => stats.snacks,
+  },
+  {
     id: "joke_5",
     title: "書房笑點王",
     desc: "向靈獸討教無厘頭笑話累計 5 次，笑口常開。",
@@ -180,20 +289,22 @@ export const COMPANION_ACHIEVEMENTS: readonly CompanionAchievementDef[] = [
     categoryLabel: "靈獸互動",
     target: 5,
     unit: "次",
-    emblemSrc: "/mascot/emblems/achievement-medallion.svg",
+    emblemSrc: "/mascot/emblems/pine-nut-candy.svg",
     getProgress: ({ stats }) => stats.jokes,
   },
   {
-    id: "all_three_mascots",
-    title: "三靈全制霸",
-    desc: "先後與玄小狐、樞小鶴、窯小猊三位書房靈獸都互動過。",
+    id: "joke_15",
+    title: "段子手知音",
+    desc: "累積聆聽 15 則靈獸冷笑話，連最冷的諧音梗都能接住。",
     category: "companion",
     categoryLabel: "靈獸互動",
-    target: 3,
-    unit: "位",
-    emblemSrc: "/mascot/emblems/achievement-medallion.svg",
-    getProgress: ({ stats }) => stats.mascotsVisited.length,
+    target: 15,
+    unit: "次",
+    emblemSrc: "/mascot/emblems/pine-nut-candy.svg",
+    getProgress: ({ stats }) => stats.jokes,
   },
+
+  // --- 書房雅趣 (4) ---
   {
     id: "slip_5",
     title: "籤筒藏詩客",
@@ -206,6 +317,17 @@ export const COMPANION_ACHIEVEMENTS: readonly CompanionAchievementDef[] = [
     getProgress: ({ stats }) => stats.slips,
   },
   {
+    id: "slip_15",
+    title: "滿卷籤詩錄",
+    desc: "累計抽出 15 支書房一言籤，收集滿滿案頭雅趣。",
+    category: "study",
+    categoryLabel: "書房雅趣",
+    target: 15,
+    unit: "支",
+    emblemSrc: "/mascot/emblems/celestial-scroll-seal.svg",
+    getProgress: ({ stats }) => stats.slips,
+  },
+  {
     id: "mood_5",
     title: "心緒紀錄官",
     desc: "向靈獸分享此刻心情累計 5 次，練習誠實看見情緒。",
@@ -213,18 +335,64 @@ export const COMPANION_ACHIEVEMENTS: readonly CompanionAchievementDef[] = [
     categoryLabel: "書房雅趣",
     target: 5,
     unit: "次",
-    emblemSrc: "/mascot/emblems/celadon-lantern.svg",
+    emblemSrc: "/mascot/emblems/study-tea-cup.svg",
     getProgress: ({ stats }) => stats.moods,
+  },
+  {
+    id: "daily_full_day",
+    title: "書房滿韻日",
+    desc: "單日完成摸頭、餵點心、聽笑話、抽籤與定心五項全勤互動。",
+    category: "study",
+    categoryLabel: "書房雅趣",
+    target: 1,
+    unit: "日",
+    emblemSrc: "/mascot/emblems/study-tea-cup.svg",
+    getProgress: ({ stats }) => stats.fullDaysCompleted,
+  },
+
+  // --- 養成里程碑 (4) ---
+  {
+    id: "all_three_mascots",
+    title: "三靈全制霸",
+    desc: "先後與玄小狐、樞小鶴、窯小猊三位書房靈獸都互動過。",
+    category: "milestone",
+    categoryLabel: "養成里程碑",
+    target: 3,
+    unit: "位",
+    emblemSrc: "/mascot/emblems/achievement-medallion.svg",
+    getProgress: ({ stats }) => stats.mascotsVisited.length,
+  },
+  {
+    id: "ritual_10",
+    title: "十回歸息者",
+    desc: "累計完成 10 次書房定心儀式（呼吸或木魚皆計入）。",
+    category: "milestone",
+    categoryLabel: "養成里程碑",
+    target: 10,
+    unit: "次",
+    emblemSrc: "/mascot/emblems/cinnabar-seal-hanko.svg",
+    getProgress: ({ metrics }) => metrics.totalSessions,
   },
   {
     id: "bond_lv3",
     title: "靈犀伴讀契",
     desc: "靈獸默契值累積達 60（升級至 Lv.3 靈犀伴讀）。",
-    category: "study",
-    categoryLabel: "書房雅趣",
+    category: "milestone",
+    categoryLabel: "養成里程碑",
     target: 60,
     unit: "XP",
     emblemSrc: "/mascot/emblems/achievement-medallion.svg",
+    getProgress: ({ bondXp }) => bondXp,
+  },
+  {
+    id: "bond_lv5",
+    title: "千年靈契成",
+    desc: "靈獸默契值累積達 300（晉升 Lv.5 千年靈契最高階）。",
+    category: "milestone",
+    categoryLabel: "養成里程碑",
+    target: 300,
+    unit: "XP",
+    emblemSrc: "/mascot/emblems/celestial-scroll-seal.svg",
     getProgress: ({ bondXp }) => bondXp,
   },
 ];
@@ -308,6 +476,8 @@ export function loadCompanionStats(): CompanionInteractionStats {
       totalRituals: Number(parsed.totalRituals) || 0,
       woodenFishRituals: Number(parsed.woodenFishRituals) || 0,
       breathRituals: Number(parsed.breathRituals) || 0,
+      deepBreathRituals: Number(parsed.deepBreathRituals) || 0,
+      fullDaysCompleted: Number(parsed.fullDaysCompleted) || 0,
       mascotsVisited: visited.length > 0 ? Array.from(new Set(visited)) : ["yaoni"],
     };
   } catch {
@@ -319,6 +489,40 @@ export function saveCompanionStats(stats: CompanionInteractionStats): void {
   if (typeof window === "undefined") return;
   try {
     window.localStorage.setItem(STATS_STORAGE_KEY, JSON.stringify(stats));
+  } catch {
+    // ignore
+  }
+}
+
+export function loadDailyCompanionQuota(todayKey: string): DailyCompanionQuota {
+  if (typeof window === "undefined") return createEmptyDailyQuota(todayKey);
+  try {
+    const raw = window.localStorage.getItem(DAILY_QUOTA_STORAGE_KEY);
+    if (!raw) return createEmptyDailyQuota(todayKey);
+    const parsed = JSON.parse(raw) as Partial<DailyCompanionQuota>;
+    if (!parsed || parsed.dateKey !== todayKey) {
+      return createEmptyDailyQuota(todayKey);
+    }
+    return {
+      dateKey: todayKey,
+      pet: Math.max(0, Number(parsed.pet) || 0),
+      snack: Math.max(0, Number(parsed.snack) || 0),
+      joke: Math.max(0, Number(parsed.joke) || 0),
+      slip: Math.max(0, Number(parsed.slip) || 0),
+      mood: Math.max(0, Number(parsed.mood) || 0),
+      ritualXp: Math.max(0, Number(parsed.ritualXp) || 0),
+      xpEarnedToday: Math.max(0, Number(parsed.xpEarnedToday) || 0),
+      fullDayRecorded: Boolean(parsed.fullDayRecorded),
+    };
+  } catch {
+    return createEmptyDailyQuota(todayKey);
+  }
+}
+
+export function saveDailyCompanionQuota(quota: DailyCompanionQuota): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(DAILY_QUOTA_STORAGE_KEY, JSON.stringify(quota));
   } catch {
     // ignore
   }
@@ -345,10 +549,6 @@ export function saveUnlockedAchievementIds(ids: string[]): void {
   }
 }
 
-/**
- * Compute deterministic streak & cumulative metrics from check-in history.
- * Falls back gracefully if legacy streakCount exists before v11.81 log was created.
- */
 export function computeSettlingMetrics(
   log: SettlingCheckinEntry[],
   todayKey: string,
@@ -374,7 +574,6 @@ export function computeSettlingMetrics(
     .map(parseDateKeyToUtcMs)
     .sort((a, b) => a - b);
 
-  // Best streak across all recorded dates
   let bestStreak = 1;
   let running = 1;
   for (let i = 1; i < sortedMs.length; i += 1) {
@@ -386,7 +585,6 @@ export function computeSettlingMetrics(
     }
   }
 
-  // Current streak ending at todayKey or yesterday
   const todayMs = parseDateKeyToUtcMs(todayKey);
   let anchorMs = uniqueSet.has(todayKey)
     ? todayMs
@@ -403,15 +601,15 @@ export function computeSettlingMetrics(
   return {
     totalSessions,
     uniqueDays,
-    currentStreak: Math.max(currentStreak, legacyStreakFallback > 0 && todayCount > 0 ? legacyStreakFallback : currentStreak),
+    currentStreak: Math.max(
+      currentStreak,
+      legacyStreakFallback > 0 && todayCount > 0 ? legacyStreakFallback : currentStreak
+    ),
     bestStreak: Math.max(bestStreak, legacyStreakFallback),
     todayCount,
   };
 }
 
-/**
- * Build the trailing N-day (default 14 days) cinnabar stamp calendar ending on todayKey.
- */
 export function buildRecentStampCalendar(
   log: SettlingCheckinEntry[],
   todayKey: string,

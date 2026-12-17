@@ -1,5 +1,5 @@
 /**
- * GENSHU · 玄樞 — Mascot Trio Rich Companion Dialogue, Jokes, Snacks, Mood Empathy & Study Fortune Slips
+ * GENSHU · 玄樞 — Mascot Trio Rich Companion Dialogue, Jokes, Snacks, Quota-Full Lines, Shichen Whispers & Fortune Slips
  *
  * Strictly Zero-Emoji editorial policy.
  * Each mascot speaks with its own species-specific animal vocalizations & verbal tics:
@@ -11,6 +11,8 @@
 import type { MascotId } from "./genshuTrioProfile";
 
 export type CompanionMoodId = "energetic" | "calm" | "tired" | "anxious" | "spaceout";
+export type CompanionQuotaKind = "pet" | "snack" | "joke" | "slip" | "mood";
+export type ShichenPeriodId = "morning" | "midday" | "dusk" | "night";
 
 export interface CompanionMoodOption {
   id: CompanionMoodId;
@@ -29,28 +31,179 @@ export const COMPANION_MOOD_OPTIONS: readonly CompanionMoodOption[] = [
 export interface MascotSnackSpec {
   name: string;
   desc: string;
+  emblemSrc: string;
 }
 
 /**
- * Species-specific favorite study snacks (for the interactive 餵點心 system).
+ * Species-specific favorite study snacks with dedicated Song-kiln SVG emblems.
  */
 export const MASCOT_FAVORITE_SNACK: Record<MascotId, MascotSnackSpec> = {
   xuanhu: {
     name: "桂花茶酥",
     desc: "茶香帶甜、入口即化，玄小狐最愛的案頭點心",
+    emblemSrc: "/mascot/emblems/osmanthus-tea-pastry.svg",
   },
   shuhe: {
     name: "松子糖球",
     desc: "清脆回甘、方便叼著飛，樞小鶴的空中補給品",
+    emblemSrc: "/mascot/emblems/pine-nut-candy.svg",
   },
   yaoni: {
     name: "青瓷小麻糬",
     desc: "軟糯Q彈、微溫不黏牙，窯小猊一口就能吞掉三顆",
+    emblemSrc: "/mascot/emblems/celadon-mochi.svg",
+  },
+};
+
+export function resolveShichenPeriod(hour?: number): ShichenPeriodId {
+  const h = typeof hour === "number" ? hour : new Date().getHours();
+  if (h >= 5 && h < 11) return "morning";
+  if (h >= 11 && h < 17) return "midday";
+  if (h >= 17 && h < 21) return "dusk";
+  return "night";
+}
+
+/**
+ * 24 Time-of-Day Companion Whispers (4 periods × 3 mascots × 2 lines).
+ */
+export const MASCOT_SHICHEN_WHISPERS: Record<ShichenPeriodId, Record<MascotId, readonly string[]>> = {
+  morning: {
+    xuanhu: [
+      "嚶嗚～早安！茶剛泡好、星曆剛翻頁，今天我們先輕鬆看一眼運勢再慢慢開工吧。",
+      "咻咻～晨光落在青瓷案頭上了，本狐已經幫你把今日吉時圈起來囉！",
+    ],
+    shuhe: [
+      "嘎咕！早安呀！本鶴剛剛繞書房飛了一圈，今天風向很順，適合先做一件最想推進的小事。",
+      "啾啾～晨露還沒散呢，先喝口溫水、伸個懶腰，再來抽支書房一言籤吧！",
+    ],
+    yaoni: [
+      "汪嗚！早安主人！小猊一早就把書房門口的瞌睡蟲趕跑了，今天也要一起順順過喔！",
+      "呼嚕嚕～醒來第一件事不用急著看訊息，先摸摸小猊的頭充個電再出發！",
+    ],
+  },
+  midday: {
+    xuanhu: [
+      "呼嚕嚕……日正當中的時候最容易分心，來摸兩下狐狸尾順便喘口氣再繼續吧。",
+      "嚶嗚～午餐吃飽了嗎？要是下午有點愛睏，本狐隨時待命講幾個無厘頭冷笑話幫你醒腦！",
+    ],
+    shuhe: [
+      "啾啾！忙碌半天辛苦囉，記得讓眼睛離開螢幕看遠方十秒，翅膀跟肩膀都要放鬆一下。",
+      "咕嚕咕嚕～午後容易雜訊爆表，隨時可以點一下「定心印」跟著我深呼吸三十秒喔。",
+    ],
+    yaoni: [
+      "嗷嗚～下午茶時間到了嗎？小猊已經搬好青瓷小板凳坐在旁邊等你餵小麻糬了！",
+      "汪嗚！工作做不完沒關係，先敲九下靜心木魚把節奏穩住，效率反而會變高喔。",
+    ],
+  },
+  dusk: {
+    xuanhu: [
+      "嚶嗚～暮色降臨，今天辛苦你撐過這麼多事了，剩下的待辦就留給明天的自己吧。",
+      "呼嚕嚕……傍晚最適合泡一盞熱茶，點一下此刻心情跟本狐聊聊今天過得怎麼樣。",
+    ],
+    shuhe: [
+      "嘎咕～夕陽把書房染成暖茶金色了，該收起工作羽毛、切換成下班自在模式囉！",
+      "噗嚕噗嚕～今天無論進度是百分之百還是百分之十，你已經做得很棒了，啾啾！",
+    ],
+    yaoni: [
+      "哼唧～晚風吹進書房啦，快把一整天的緊繃通通卸下來，小猊陪你一起放空發呆！",
+      "汪嗚！辛苦了一整天，今晚記得吃頓喜歡的好料，再回來蓋下今日硃砂定心印喔。",
+    ],
+  },
+  night: {
+    xuanhu: [
+      "呼嚕嚕……夜深了，星環轉得特別安靜。別再反覆想還沒發生的事，先安心睡個好覺吧。",
+      "嚶嗚～深夜還在書房嗎？來做一輪四四六深沉歸息，讓腦袋像靜水一樣沉下來。",
+    ],
+    shuhe: [
+      "咕嚕咕嚕……本鶴已經把小燈點亮陪你守夜了，等心靜下來就早點鑽進被窩吧，啾啾。",
+      "嘎咕～夜晚的思緒容易放大擔心，先把煩惱寫進風裡，明天太陽出來再交給我們處理。",
+    ],
+    yaoni: [
+      "嗚哇……夜深人靜的時候小猊會乖乖趴在床邊當你的守護瑞獸，祝你一夜好夢！",
+      "呼嚕嚕～睡前敲幾下靜心木魚，把整天的疲憊都變成輕煙散掉吧，晚安汪嗚。",
+    ],
   },
 };
 
 /**
- * 24 Snack Feeding Reactions (8 per mascot) with authentic animal vocalizations.
+ * 30 Warm, Humorous Daily Quota-Full Reactions (5 actions × 3 mascots × 2 lines).
+ * Shown when a user exceeds today's Bond-XP quota for an interaction (non-punitive & playful).
+ */
+export const MASCOT_QUOTA_FULL_LINES: Record<CompanionQuotaKind, Record<MascotId, readonly string[]>> = {
+  pet: {
+    xuanhu: [
+      "嚶嗚～今天被你摸了五次頭，毛都順到會反光啦！今天的摸頭默契額滿囉，明天再繼續幫我順毛！",
+      "呼嚕嚕……再摸下去本狐就要直接融化在宣紙上了啦，今天的默契已經收滿，明天見喔！",
+    ],
+    shuhe: [
+      "啾啾！羽毛今天已經被你順得像新燒好的定窯瓷器一樣亮了！今日摸頭額度滿囉，明天再來！",
+      "嘎咕～頭頂丹頂紅都害羞發燙啦，今天五次摸頭默契全數入袋，先去喝口茶歇會兒吧！",
+    ],
+    yaoni: [
+      "汪嗚～肚皮今天被揉得超滿足，四腳朝天進入省電模式！今天的摸頭默契滿額囉，明天繼續！",
+      "呼嚕嚕……再揉下去小猊要打呼睡著啦，今天的摸頭份量剛剛好，明天一早再討抱抱！",
+    ],
+  },
+  snack: {
+    xuanhu: [
+      "嚶嗚～三塊桂花茶酥下肚，尾巴都要撐圓啦！今天點心額度吃飽飽了，明天再請本狐吃茶點喔！",
+      "呼嚕嚕……嗝！桂花香氣滿到頭頂星環都在轉圈圈了，今天不能再貪吃啦，明天繼續投餵！",
+    ],
+    shuhe: [
+      "嘎咕～三顆松子糖球已經塞滿空中糧倉啦！再吃下去等等會飛不動的，明天再來餵本鶴喔！啾啾！",
+      "咕嚕咕嚕……吃太飽翅膀變重了啦，今天的點心額度圓滿達成，先留點胃口給明天吧！",
+    ],
+    yaoni: [
+      "汪嗚～肚子已經圓成一顆青瓷大麻糬啦！今天三顆小麻糬吃飽飽，明天再來餵小猊喔！",
+      "哼唧……打了一個軟糯的麻糬飽嗝！今天的點心額度已滿，現在我要趴著消化一下下！",
+    ],
+  },
+  joke: {
+    xuanhu: [
+      "嗷嗚！本狐今天的五則珍藏段子已經全部抖完啦，再講下去要把壓箱底的冷笑話都掏空了，明天再續！",
+      "嚶嗚～今天笑得夠開心了吧？本狐要去書架後面偷偷補寫新段子了，明天再來逗你笑！",
+    ],
+    shuhe: [
+      "嘎咕～喉嚨講笑話講到有點乾啦，先喝口書房清茶潤潤嗓，明天再繼續為你播報新笑話！",
+      "噗嚕噗嚕！今日五則仙鶴脫口秀圓滿落幕，感謝觀眾捧場，明天同時間再加演喔！",
+    ],
+    yaoni: [
+      "汪嗚！今天已經把五個搞笑絕活都演完啦，腦袋冒煙中，明天睡醒再想新的無厘頭笑話給你聽！",
+      "哼唧～今天的笑點庫存見底了啦，先跟我一起喝口清茶發個呆，明天再繼續搞笑！",
+    ],
+  },
+  slip: {
+    xuanhu: [
+      "嚶嗚～今天已經搖出三支書房一言籤囉，古人說「一日三籤，心誠則靈」，細細品味這三支就很夠味了！",
+      "咻咻～籤筒今天已經把最貼近你的三句詩都送出來囉，明天午夜過後再來搖新籤吧！",
+    ],
+    shuhe: [
+      "嘎咕～今日三支一言籤皆已妥善銜給你囉！貪多反而看花眼，把剛才那句提示放在心上就最靈驗！",
+      "啾啾！籤筒今天收工休息啦，明天晨光升起時本鶴再幫你搖出全新的好兆頭！",
+    ],
+    yaoni: [
+      "汪嗚！今天已經叼出三支好籤啦，小猊幫你把籤筒蓋好收進書架，明天再來抽新的驚喜喔！",
+      "呼嚕嚕～一天三支剛剛好，現在去實踐剛才籤文裡那個溫柔的小建議吧！",
+    ],
+  },
+  mood: {
+    xuanhu: [
+      "呼嚕嚕……今天已經聽你分享三次心緒囉，本狐都好好收進書房茶香裡了，隨時想靜心還是可以開定心儀式喔。",
+      "嚶嗚～今日的心情默契額度已經收滿了，不管接下來情緒怎麼起伏，本狐都在案頭陪著你。",
+    ],
+    shuhe: [
+      "咕嚕咕嚕～今天的三次心情紀錄我都幫你記在羽毛筆記裡了，若還覺得心煩，隨時來做個呼吸儀式吧。",
+      "啾啾！今日心情回饋默契已達上限，記得對自己溫柔一點，明天再繼續跟我說悄悄話喔。",
+    ],
+    yaoni: [
+      "哼唧～今天的心情抱抱額度都存滿啦，不過小猊的毛茸茸肚皮依然二十四小時借你靠著喔！",
+      "汪嗚！謝謝你今天願意三次向我坦白心情，現在先深吸一口氣，明天再一起聊聊天吧！",
+    ],
+  },
+};
+
+/**
+ * 36 Snack Feeding Reactions (12 per mascot) with authentic animal vocalizations.
  */
 export const MASCOT_SNACK_REACTIONS: Record<MascotId, readonly string[]> = {
   xuanhu: [
@@ -62,6 +215,10 @@ export const MASCOT_SNACK_REACTIONS: Record<MascotId, readonly string[]> = {
     "呼嚕嚕……嘴角沾到一點酥餅屑了嗎？別笑啦，這叫靈狐的美食勳章！",
     "嗷嗚！為了報答這盤桂花茶酥，本狐正式宣布今日幫你把所有小人運全部攔截！",
     "嚶嗚～一口茶酥配一口清茶，書房裡最奢侈的快樂就是跟你一起吃點心了。",
+    "咻咻！這塊桂花茶酥的火候跟宋窯天青一樣完美，本狐決定給大廚頒發滿分印章！",
+    "呼嚕嚕～吃完甜甜的茶酥，剛剛覺得棘手的事突然看起來沒那麼難纏了對吧？",
+    "嗷嗚～你每次投餵桂花茶酥，我頭頂的茶金星環就會偷偷多亮一格喔！",
+    "嚶嗚！本狐宣布今天是「桂花好運日」，吃完點心我們一起把好心情延續到晚上！",
   ],
   shuhe: [
     "嘎咕！松子糖球！本鶴直接從書架頂端帥氣俯衝接住，滿分降落！啾啾！",
@@ -72,6 +229,10 @@ export const MASCOT_SNACK_REACTIONS: Record<MascotId, readonly string[]> = {
     "嘎咕～偷偷留兩顆在卷軸旁邊，等下午三點你愛睏的時候我再叼出來提醒你休息！",
     "啾啾～為了這顆松子糖球，我願意單腳跳一段開運小鶴舞給你看！噗嚕噗嚕！",
     "咕嚕咕嚕……吃飽喝足的仙鶴最靈驗了，今天有什麼想問的儘管開口吧！",
+    "嘎咕！這顆松子糖球香脆不黏喙，簡直是仙鶴界米其林三星等級的御用茶點！",
+    "噗嚕噗嚕～吃完覺得翅膀輕飄飄的，現在一口氣飛過十座書齋都沒問題，啾啾！",
+    "啾啾～把一絲松子甜味分給你，希望你今天開口談的每件事都順順甜甜的！",
+    "嘎咕！謝謝主人投餵，本鶴已經在心裡把你列入「全宇宙最貼心夥伴」第一名啦！",
   ],
   yaoni: [
     "汪嗚！青瓷小麻糬！一口吞掉之後覺得整個人都變得軟呼呼的，嗷嗚～",
@@ -82,11 +243,15 @@ export const MASCOT_SNACK_REACTIONS: Record<MascotId, readonly string[]> = {
     "呼嚕嚕～嚼嚼嚼……如果煩惱也能像小麻糬一樣一口吃掉就好了，我一定幫你全部吃光！",
     "汪嗚！謝謝主人投餵！小猊充飽電了，今天書房的結界由我全權守護，誰都別想吵你！",
     "哼唧～嘴邊沾了一點白白糯米粉，現在我看起來是不是更有宋窯古董的氣質了？",
+    "嗚哇！雙顆小麻糬一次滿足！我決定今天晚上幫你把所有噩夢全部趕出窗外！",
+    "嗷嗚～每次吃到你給的小麻糬，就覺得待在玄樞書房裡是最幸福的事了！",
+    "呼嚕嚕……軟軟QQ的口感太療癒了，願你今天的步調也像小麻糬一樣柔軟又有彈性！",
+    "汪嗚！這份投餵心意小猊收到心坎裡了，下次你累的時候換我用大抱抱幫你充電！",
   ],
 };
 
 /**
- * 72 Goofy, Absurd & Punny Jokes (24 per mascot) with authentic animal vocalizations.
+ * 90 Goofy, Absurd & Punny Jokes (30 per mascot) with authentic animal vocalizations.
  */
 export const MASCOT_JOKES_AND_ABSURD: Record<MascotId, readonly string[]> = {
   xuanhu: [
@@ -114,6 +279,12 @@ export const MASCOT_JOKES_AND_ABSURD: Record<MascotId, readonly string[]> = {
     "呼嚕嚕……剛才我盯著羅盤看了十分鐘，才發現羅盤指針一直指著餅乾罐，原來是我自己肚子在發射磁場！",
     "嗷嗚！有人說早起的鳥兒有蟲吃，本狐覺得那沒關係，早起的狐狸可以繼續睡回籠覺等下午茶！",
     "嚶嗚～聽過最溫柔的玄學嗎？只要今天願意對自己笑一下，宇宙就會悄悄把你的好運進度條往前推一格喔！",
+    "咻咻！你知道狐狸開咖啡廳會賣什麼招牌嗎？「狐」塗拿鐵——喝完保證忘掉剛剛煩心的所有小事！",
+    "嚶嗚～剛剛我幫自己的午睡算了一個吉時，結果顯示「從現在到晚上六點皆宜」，天意不可違啊！",
+    "嗷嗚！有人問我為什麼星環從來不掉下來？因為我用滿滿的「自信磁場」跟一點點隱藏膠帶……不准說出去！",
+    "呼嚕嚕～昨晚夢到自己變成古代大哲學家，弟子問我人生意義是什麼，我莊嚴地回答：「先吃塊桂花茶酥再說。」",
+    "嚶嗚！聽說水星逆行的時候電子產品容易鬧脾氣，那我今天如果不小心打翻茶杯，也全部算在水星頭上好不好？",
+    "咻咻～本狐認證最強開運法則：把手機電量充飽、把肚子填飽、把睡眠睡飽，三飽合一百毒不侵！",
   ],
   shuhe: [
     "嘎咕～你知道仙鶴為什麼老是單腳站著嗎？因為如果兩隻腳都抬起來，我就會直接跌個狗吃屎啊！啾啾！",
@@ -140,6 +311,12 @@ export const MASCOT_JOKES_AND_ABSURD: Record<MascotId, readonly string[]> = {
     "噗嚕噗嚕～昨天窯小猊問我能不能載牠去天上兜風，我看了一眼牠圓滾滾的肚子，默默掛上「今日超重停飛」的牌子！",
     "嘎咕～聽說只要每天稱讚自己三句，腦袋就會自動切換成好運頻道，那本鶴先幫你稱讚第一句：你今天超有眼光選了我！",
     "啾啾！如果待會遇到讓你無語的事，就別硬回嘴了，在心裡默念三聲「嘎咕嘎咕」，優雅飄走才是仙鶴最高境界！",
+    "唳～剛剛我試著用翅膀幫你算了一下今日幸運色，結果我拍了三下只拍出三根白羽毛，看來今日幸運色是宣紙白！",
+    "嘎咕！你知道仙鶴去餐廳點餐最討厭聽到什麼嗎？「不好意思，我們沒有單腳高腳椅喔！」……啾啾，好冷！",
+    "噗嚕噗嚕～剛剛我在窗台練習優雅降落，結果不小心踩到一顆松子糖球滑了一公尺，但我立刻擺出定格姿勢假裝那是滑冰！",
+    "咕嚕咕嚕～有人問我嘴裡老是銜著卷軸不累嗎？其實裡面捲的不是天書，是我偷抄的附近好吃下午茶地圖，嘎咕！",
+    "啾啾！今天如果覺得進度卡卡的，記住仙鶴名言：「順風時展翅高飛，逆風時就先降落吃顆糖球再說！」",
+    "嘎咕～本鶴剛剛在雲端幫你預約了一份「今日無痛準時下班」的祝福，記得簽收喔！",
   ],
   yaoni: [
     "汪嗚！你知道瑞獸狻猊平常最喜歡做什麼嗎？坐在香爐上聞香味、翻肚皮，還有幫你把討厭的待辦事項咬成紙屑！",
@@ -166,11 +343,17 @@ export const MASCOT_JOKES_AND_ABSURD: Record<MascotId, readonly string[]> = {
     "嗚哇！聽說多看可愛的東西可以延長壽命，那你今天多看小猊幾眼，豈不是馬上就能延年益壽又心情變好！",
     "汪嗚！剛剛我把書房裡所有歪掉的筆都用鼻子推整齊了，雖然最後不小心把印泥盒推到地上，但精神可嘉對吧！哼唧！",
     "嗷嗚～不管今天外面刮風還是下雨，小猊的毛茸茸抱抱永遠二十四小時免排隊供應，隨時歡迎來領取喔！",
+    "哼唧！你知道為什麼瑞獸都不玩捉迷藏嗎？因為只要我聽到拆餅乾袋的聲音，尾巴就會自動敲地板暴露位置！汪嗚！",
+    "呼嚕嚕～剛剛我幫書房的wifi祈福了一下，現在連你的好運訊號都是滿格五條線喔！",
+    "嗚哇！有人問我青瓷雲紋圍領是在哪家精品店買的？這可是北宋官窯限量高訂款，全宇宙只有小猊這一件！",
+    "汪嗚～如果今天有人對你擺臭臉，你就想像他其實只是沒吃到青瓷小麻糬在鬧彆扭，瞬間就不生氣了對吧！",
+    "嗷嗚！剛剛試著學樞小鶴單腳站立，結果撐了零點五秒就直接側翻成滾地麻糬，但動作非常圓滑流暢！",
+    "呼嚕嚕……今天的任務清單其實只要完成「照顧好自己」這一條，小猊就直接給你蓋上特等大吉紅印！",
   ],
 };
 
 /**
- * 30 Warm & Cute Petting Reactions (10 per mascot) with animal vocalizations.
+ * 42 Warm & Cute Petting Reactions (14 per mascot) with animal vocalizations.
  */
 export const MASCOT_PET_REACTIONS: Record<MascotId, readonly string[]> = {
   xuanhu: [
@@ -184,6 +367,10 @@ export const MASCOT_PET_REACTIONS: Record<MascotId, readonly string[]> = {
     "嗷嗚～頭頂茶金星環微微發亮了，這是本狐給你的專屬「元氣加護」喔。",
     "呼嚕嚕……再摸下去我就要直接趴在案頭打盹了啦，嚶嗚～",
     "嚶嗚！收下你的溫柔拍拍，也回送你一個毛茸茸的狐狸抱抱！",
+    "咻咻～偷偷說，其實本狐最期待的就是每天你回來摸我頭的這一秒！",
+    "呼嚕嚕……被摸得心裡暖洋洋的，今天書房的茶香好像也變得更甜了呢。",
+    "嗷嗚～這麼溫柔的手勢，難怪連最挑剔的靈狐都對你毫無防備啦！",
+    "嚶嗚～好啦，准許你隨時覺得累的時候都來揉揉我毛茸茸的耳朵充電！",
   ],
   shuhe: [
     "啾啾！頭頂丹頂紅冠被摸得暖呼呼的，感覺今天可以一口氣飛過三座山！",
@@ -196,6 +383,10 @@ export const MASCOT_PET_REACTIONS: Record<MascotId, readonly string[]> = {
     "嘎咕～你手心好溫暖喔，本鶴決定今天幫你把所有好時辰都畫上重點線！",
     "噗嚕噗嚕～開心到原地轉了一圈！祝你今天走路生風、事事順手！",
     "啾啾～被摸得眼睛都瞇成一條線了，今天也要像我一樣輕盈自在喔。",
+    "咕嚕咕嚕……順著羽毛的方向輕輕拍拍，整個書房的空氣都變柔軟了呢！",
+    "嘎咕！收到你的滿分溫柔，本鶴回贈你一陣剛剛好吹散疲勞的清風！",
+    "啾啾～能這樣安安靜靜陪在你身邊當書童，真的是仙鶴最棒的差事了。",
+    "噗嚕噗嚕～今天要是遇到什麼開心的小事，記得回來再摸摸頭跟我分享喔！",
   ],
   yaoni: [
     "汪嗚！最喜歡被摸下巴了！直接四腳朝天翻肚皮任你揉三秒！",
@@ -208,6 +399,10 @@ export const MASCOT_PET_REACTIONS: Record<MascotId, readonly string[]> = {
     "哼唧～再多拍兩下嘛，我會乖乖幫你看住今天的硃砂定心印不亂跑！",
     "嗚哇～你摸我的時候，我也悄悄把一點點勇氣塞進你的口袋裡囉！",
     "汪嗚！今天滿分認證！你已經做得很棒了，剩下的就交給小猊陪你慢慢走。",
+    "呼嚕嚕……肉球開心到在空中輕輕踩奶了啦，主人你的手怎麼這麼有魔力！",
+    "嗷嗚～被溫柔對待的瑞獸，會把十倍的好運悄悄藏進你明天的日程裡喔！",
+    "哼唧～靠在你手邊聽著平靜的呼吸聲，覺得全世界的喧囂都離我們好遠。",
+    "汪嗚！謝謝你今天也抽空來看看我，小猊會一直一直在這裡等你回家喔！",
   ],
 };
 
@@ -347,7 +542,7 @@ export interface StudyFortuneSlip {
 }
 
 /**
- * 36 Curated Daily Study Fortune Slips (書房一言籤) — warm, witty, Zero-Emoji.
+ * 48 Curated Daily Study Fortune Slips (書房一言籤) — warm, witty, Zero-Emoji.
  */
 export const STUDY_FORTUNE_SLIPS: readonly StudyFortuneSlip[] = [
   { id: 1, rank: "大吉", title: "清風徐來", verse: "山高自有客行路，水深自有渡船人。", tip: "卡關的事別硬推，換個角度聊兩句就會出現轉機。" },
@@ -386,6 +581,18 @@ export const STUDY_FORTUNE_SLIPS: readonly StudyFortuneSlip[] = [
   { id: 34, rank: "偷閒吉", title: "半日浮雲", verse: "寵辱不驚看花落，去留無意望雲捲。", tip: "偶爾允許自己回訊息慢一點、效率低一點，世界依然會好好運轉。" },
   { id: 35, rank: "上吉", title: "破雲見月", verse: "撥開雲霧見青天，心鏡澄明自照人。", tip: "一直拿不定主意的事，今天突然會有一個關鍵細節讓你豁然開朗。" },
   { id: 36, rank: "大吉", title: "福澤綿長", verse: "積善之家必餘慶，定心之人自生光。", tip: "你曾默默付出的善意與耐心，正在悄悄轉化成接下來的好運回饋。" },
+  { id: 37, rank: "上吉", title: "墨韻生香", verse: "胸有丘壑自從容，筆底波瀾見真章。", tip: "把腦中零散的想法寫成三條條列，思緒一落紙就會立刻明朗。" },
+  { id: 38, rank: "小確幸", title: "晴窗暖陽", verse: "偷閒半刻看花影，日暖風輕好讀書。", tip: "找個有自然光的位置坐十分鐘，陽光能幫你快速把情緒調回高頻。" },
+  { id: 39, rank: "中吉", title: "曲徑通幽", verse: "曲徑通幽處，禪房花木深。", tip: "直路走不通時不妨繞個小彎，看似多走兩步其實更省力。" },
+  { id: 40, rank: "大吉", title: "魚躍龍門", verse: "一朝風起扶搖上，九萬里雲任君遊。", tip: "近期有跨出舒適圈的好契機，大膽舉手爭取會帶來驚喜回報。" },
+  { id: 41, rank: "偷閒吉", title: "茶涼添熱", verse: "莫把光陰全換忙，且留半盞敬清風。", tip: "工作每滿一小時就站起來倒杯水，這三分鐘比硬撐半小時更有效率。" },
+  { id: 42, rank: "上吉", title: "珠聯璧合", verse: "同聲相應氣相求，攜手同行事半功。", tip: "今天特別適合找搭檔討論或分工，一個好問題就能省下三天彎路。" },
+  { id: 43, rank: "小確幸", title: "微風過耳", verse: "聽風聽雨過清明，心靜自然萬事輕。", tip: "播一首喜歡的純音樂或輕爵士陪自己做事，煩躁感會立刻減半。" },
+  { id: 44, rank: "中吉", title: "盤石安穩", verse: "任憑風浪起，穩坐釣魚臺。", tip: "別被別人的急躁帶著跑，照自己原本排好的順序一步步來最穩當。" },
+  { id: 45, rank: "大吉", title: "吉星高照", verse: "紫氣東來滿書齋，順風順水好運開。", tip: "今天直覺特別敏銳，適合處理財務規劃、簽約確認或重要決策。" },
+  { id: 46, rank: "偷閒吉", title: "小猊打盹", verse: "日間莫負好春光，夜來安枕夢亦香。", tip: "午間閉眼養神十分鐘，下午的專注力與好心情會直接翻倍。" },
+  { id: 47, rank: "上吉", title: "逢凶化吉", verse: "塞翁失馬焉知福，轉念之間見坦途。", tip: "剛剛看似打亂節奏的小插曲，過兩天回頭看反而幫你避開了更大的坑。" },
+  { id: 48, rank: "小確幸", title: "歲月靜好", verse: "一盞青瓷盛明月，半室書香伴歸人。", tip: "睡前對自己說一句「今天辛苦了」，這就是最溫柔的日常開運儀式。" },
 ];
 
 export interface CompanionBondTier {

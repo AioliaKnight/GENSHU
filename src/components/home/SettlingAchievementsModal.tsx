@@ -6,8 +6,11 @@ import { Award, CalendarDays, Check, Flame, Sparkles, Wind, X } from "lucide-rea
 import { GENSHU_MASCOT_TRIO } from "@/lib/mascot/genshuTrioProfile";
 import { resolveCompanionBondTier } from "@/lib/mascot/mascotCompanionBank";
 import {
+  DAILY_INTERACTION_LIMITS,
+  MAX_DAILY_BOND_XP,
   buildRecentStampCalendar,
   type AchievementCategory,
+  type DailyCompanionQuota,
   type EvaluatedAchievement,
   type SettlingCheckinEntry,
   type SettlingMetrics,
@@ -21,6 +24,7 @@ export interface SettlingAchievementsModalProps {
   todayKey: string;
   log: SettlingCheckinEntry[];
   metrics: SettlingMetrics;
+  dailyQuota: DailyCompanionQuota;
   achievements: EvaluatedAchievement[];
   bondXp: number;
   sealedToday: boolean;
@@ -46,6 +50,7 @@ export function SettlingAchievementsModal({
   todayKey,
   log,
   metrics,
+  dailyQuota,
   achievements,
   bondXp,
   sealedToday,
@@ -54,11 +59,11 @@ export function SettlingAchievementsModal({
 }: SettlingAchievementsModalProps) {
   const prefersReduced = useReducedMotion();
   const [activeTab, setActiveTab] = useState<"checkin" | "achievements">(initialTab);
+  const [categoryFilter, setCategoryFilter] = useState<"all" | AchievementCategory>("all");
 
   useEffect(() => {
     if (open) setActiveTab(initialTab);
   }, [open, initialTab]);
-  const [categoryFilter, setCategoryFilter] = useState<"all" | AchievementCategory>("all");
 
   const unlockedCount = useMemo(
     () => achievements.filter((a) => a.unlocked).length,
@@ -75,7 +80,6 @@ export function SettlingAchievementsModal({
       categoryFilter === "all"
         ? achievements
         : achievements.filter((a) => a.def.category === categoryFilter);
-    // Sort unlocked first, then highest progress %
     return [...list].sort((a, b) => {
       if (a.unlocked !== b.unlocked) return a.unlocked ? -1 : 1;
       return b.progressPct - a.progressPct;
@@ -184,7 +188,7 @@ export function SettlingAchievementsModal({
                   }`}
                 >
                   <CalendarDays className="w-3.5 h-3.5" />
-                  <span>定心打卡紀錄</span>
+                  <span>定心打卡與額度</span>
                 </button>
                 <button
                   type="button"
@@ -207,6 +211,56 @@ export function SettlingAchievementsModal({
             <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
               {activeTab === "checkin" ? (
                 <>
+                  {/* Today's Interaction Quota Breakdown */}
+                  <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <img
+                          src="/mascot/emblems/study-tea-cup.svg"
+                          alt=""
+                          aria-hidden="true"
+                          className="w-4 h-4 object-contain select-none"
+                        />
+                        <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)]">
+                          今日互動默契額度（午夜重置）
+                        </span>
+                      </div>
+                      <span className="text-[10.5px] font-mono tone-brand font-bold">
+                        {dailyQuota.xpEarnedToday} / {MAX_DAILY_BOND_XP} XP
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-1.5 text-[10.5px]">
+                      {(
+                        [
+                          { label: "摸摸頭", used: dailyQuota.pet, max: DAILY_INTERACTION_LIMITS.pet },
+                          { label: "餵點心", used: dailyQuota.snack, max: DAILY_INTERACTION_LIMITS.snack },
+                          { label: "聽笑話", used: dailyQuota.joke, max: DAILY_INTERACTION_LIMITS.joke },
+                          { label: "一言籤", used: dailyQuota.slip, max: DAILY_INTERACTION_LIMITS.slip },
+                          { label: "此刻心情", used: dailyQuota.mood, max: DAILY_INTERACTION_LIMITS.mood },
+                          { label: "定心獎勵", used: dailyQuota.ritualXp, max: DAILY_INTERACTION_LIMITS.ritualXp },
+                        ] as const
+                      ).map((row) => {
+                        const done = row.used >= row.max;
+                        return (
+                          <div
+                            key={row.label}
+                            className={`rounded-lg border px-2 py-1.5 flex items-center justify-between ${
+                              done
+                                ? "pill-gold border-[var(--accent-gold)]/50"
+                                : "bg-[var(--bg-card)] border-[var(--border-subtle)]"
+                            }`}
+                          >
+                            <span className="text-[var(--text-secondary)]">{row.label}</span>
+                            <span className="font-mono font-bold text-[var(--text-main)]">
+                              {row.used}/{row.max}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
                   {/* 14-Day Cinnabar Stamp Calendar */}
                   <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
@@ -322,7 +376,7 @@ export function SettlingAchievementsModal({
                 </>
               ) : (
                 <>
-                  {/* Category Filter Pills */}
+                  {/* 4-Category Filter Pills */}
                   <div className="flex items-center gap-1.5 flex-wrap">
                     {(
                       [
@@ -330,6 +384,7 @@ export function SettlingAchievementsModal({
                         { id: "settling", label: "定心打卡" },
                         { id: "companion", label: "靈獸互動" },
                         { id: "study", label: "書房雅趣" },
+                        { id: "milestone", label: "養成里程碑" },
                       ] as const
                     ).map((cat) => {
                       const active = categoryFilter === cat.id;
@@ -402,7 +457,7 @@ export function SettlingAchievementsModal({
                             {item.def.desc}
                           </p>
 
-                          <div className="w-full h-1.5 rounded-full bg-[var(--border-subtle)] overflow-hidden pt-0">
+                          <div className="w-full h-1.5 rounded-full bg-[var(--border-subtle)] overflow-hidden">
                             <div
                               className={`h-full transition-all duration-300 ${
                                 item.unlocked

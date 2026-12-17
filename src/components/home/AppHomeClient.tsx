@@ -46,18 +46,25 @@ import {
 import { MindSettlingRitualModal } from "@/components/home/MindSettlingRitualModal";
 import { SettlingAchievementsModal } from "@/components/home/SettlingAchievementsModal";
 import {
+  DAILY_INTERACTION_LIMITS,
+  DAILY_INTERACTION_XP,
   DEFAULT_COMPANION_STATS,
   appendSettlingCheckin,
   buildRecentStampCalendar,
   computeSettlingMetrics,
+  createEmptyDailyQuota,
   detectNewlyUnlockedAchievements,
   evaluateAchievements,
+  isFullDayRitualComplete,
   loadCompanionStats,
+  loadDailyCompanionQuota,
   loadSettlingLog,
   loadUnlockedAchievementIds,
   saveCompanionStats,
+  saveDailyCompanionQuota,
   saveUnlockedAchievementIds,
   type CompanionInteractionStats,
+  type DailyCompanionQuota,
   type SettlingCheckinEntry,
   type SettlingModeId,
 } from "@/lib/mascot/companionAchievements";
@@ -289,6 +296,9 @@ export function AppHomeClient() {
   const [sealedToday, setSealedToday] = useState<boolean>(false);
   const [settlingLog, setSettlingLog] = useState<SettlingCheckinEntry[]>([]);
   const [companionStats, setCompanionStats] = useState<CompanionInteractionStats>(DEFAULT_COMPANION_STATS);
+  const [dailyQuota, setDailyQuota] = useState<DailyCompanionQuota>(() => createEmptyDailyQuota(""));
+  const dailyQuotaRef = useRef<DailyCompanionQuota>(dailyQuota);
+  dailyQuotaRef.current = dailyQuota;
   const unlockedIdsRef = useRef<string[]>([]);
   const [selectedSignId, setSelectedSignId] = useState<ZodiacSignId>("leo");
   const [hasCustomSign, setHasCustomSign] = useState(false);
@@ -463,6 +473,9 @@ export function AppHomeClient() {
   useEffect(() => {
     try {
       setSealedToday(window.localStorage.getItem(`genshu_daily_attune_${dailyBriefing.dateKey}`) === "1");
+      const loadedQuota = loadDailyCompanionQuota(dailyBriefing.dateKey);
+      dailyQuotaRef.current = loadedQuota;
+      setDailyQuota(loadedQuota);
     } catch {
       setSealedToday(false);
     }
@@ -544,8 +557,34 @@ export function AppHomeClient() {
     });
   }, []);
 
-  const handleRecordCompanionInteraction = useCallback(
-    (kind: CompanionInteractionKind) => {
+  const handleAttemptCompanionInteraction = useCallback(
+    (kind: CompanionInteractionKind): boolean => {
+      const curr =
+        dailyQuotaRef.current.dateKey === dailyBriefing.dateKey
+          ? dailyQuotaRef.current
+          : loadDailyCompanionQuota(dailyBriefing.dateKey);
+
+      if (curr[kind] >= DAILY_INTERACTION_LIMITS[kind]) {
+        return false;
+      }
+
+      const xpDelta = DAILY_INTERACTION_XP[kind];
+      const draftQuota: DailyCompanionQuota = {
+        ...curr,
+        dateKey: dailyBriefing.dateKey,
+        [kind]: curr[kind] + 1,
+        xpEarnedToday: curr.xpEarnedToday + xpDelta,
+      };
+      const justCompletedFullDay = !draftQuota.fullDayRecorded && isFullDayRitualComplete(draftQuota);
+      const nextQuota: DailyCompanionQuota = justCompletedFullDay
+        ? { ...draftQuota, fullDayRecorded: true }
+        : draftQuota;
+
+      dailyQuotaRef.current = nextQuota;
+      setDailyQuota(nextQuota);
+      saveDailyCompanionQuota(nextQuota);
+      handleAddBondXp(xpDelta);
+
       setCompanionStats((prev) => {
         const visited = prev.mascotsVisited.includes(activeMascot)
           ? prev.mascotsVisited
@@ -557,13 +596,15 @@ export function AppHomeClient() {
           jokes: prev.jokes + (kind === "joke" ? 1 : 0),
           slips: prev.slips + (kind === "slip" ? 1 : 0),
           moods: prev.moods + (kind === "mood" ? 1 : 0),
+          fullDaysCompleted: prev.fullDaysCompleted + (justCompletedFullDay ? 1 : 0),
           mascotsVisited: visited,
         };
         saveCompanionStats(next);
         return next;
       });
+      return true;
     },
-    [activeMascot]
+    [activeMascot, dailyBriefing.dateKey, handleAddBondXp]
   );
 
   const handleCompleteSettlingRitual = useCallback(
@@ -571,7 +612,33 @@ export function AppHomeClient() {
       const key = `genshu_daily_attune_${dailyBriefing.dateKey}`;
       const wasSealed = sealedToday;
       setSealedToday(true);
-      handleAddBondXp(5);
+
+      const curr =
+        dailyQuotaRef.current.dateKey === dailyBriefing.dateKey
+          ? dailyQuotaRef.current
+          : loadDailyCompanionQuota(dailyBriefing.dateKey);
+      const canEarnRitualXp = curr.ritualXp < DAILY_INTERACTION_LIMITS.ritualXp;
+      const xpDelta = canEarnRitualXp ? DAILY_INTERACTION_XP.ritual : 0;
+
+      let justCompletedFullDay = false;
+      let nextRitualXpCount = curr.ritualXp;
+      if (canEarnRitualXp) {
+        const draftQuota: DailyCompanionQuota = {
+          ...curr,
+          dateKey: dailyBriefing.dateKey,
+          ritualXp: curr.ritualXp + 1,
+          xpEarnedToday: curr.xpEarnedToday + xpDelta,
+        };
+        justCompletedFullDay = !draftQuota.fullDayRecorded && isFullDayRitualComplete(draftQuota);
+        const nextQuota: DailyCompanionQuota = justCompletedFullDay
+          ? { ...draftQuota, fullDayRecorded: true }
+          : draftQuota;
+        nextRitualXpCount = nextQuota.ritualXp;
+        dailyQuotaRef.current = nextQuota;
+        setDailyQuota(nextQuota);
+        saveDailyCompanionQuota(nextQuota);
+        handleAddBondXp(xpDelta);
+      }
 
       setSettlingLog((prev) =>
         appendSettlingCheckin(prev, {
@@ -591,6 +658,8 @@ export function AppHomeClient() {
           totalRituals: prev.totalRituals + 1,
           woodenFishRituals: prev.woodenFishRituals + (modeId === "wooden-fish" ? 1 : 0),
           breathRituals: prev.breathRituals + (modeId !== "wooden-fish" ? 1 : 0),
+          deepBreathRituals: prev.deepBreathRituals + (modeId === "deep-breath" ? 1 : 0),
+          fullDaysCompleted: prev.fullDaysCompleted + (justCompletedFullDay ? 1 : 0),
           mascotsVisited: visited,
         };
         saveCompanionStats(next);
@@ -612,7 +681,13 @@ export function AppHomeClient() {
       } catch {
         // ignore
       }
-      toast.success(`已完成「${modeLabel}」定心落印，打卡已記錄 · 默契 +5`);
+      if (canEarnRitualXp) {
+        toast.success(
+          `已完成「${modeLabel}」定心落印，打卡已記錄 · 默契 +${xpDelta}（今日計分 ${nextRitualXpCount}/${DAILY_INTERACTION_LIMITS.ritualXp}）`
+        );
+      } else {
+        toast.success(`已完成「${modeLabel}」定心落印，打卡已記錄（今日定心默契額度已滿，隨時歡迎回來靜心）`);
+      }
     },
     [activeMascot, dailyBriefing.dateKey, handleAddBondXp, sealedToday]
   );
@@ -915,12 +990,12 @@ export function AppHomeClient() {
               activeMascot={activeMascot}
               onSelectMascot={handleSelectMascot}
               bondXp={bondXp}
-              onAddBondXp={handleAddBondXp}
+              dailyQuota={dailyQuota}
               streakCount={settlingMetrics.currentStreak}
               sealedToday={sealedToday}
               onOpenSettlingRitual={() => setShowSettlingModal(true)}
               onOpenAchievements={handleOpenAchievements}
-              onRecordInteraction={handleRecordCompanionInteraction}
+              onAttemptInteraction={handleAttemptCompanionInteraction}
               recent7Days={recent7Days}
               unlockedAchievementCount={unlockedAchievementCount}
               totalAchievementCount={evaluatedAchievements.length}
@@ -1493,6 +1568,7 @@ export function AppHomeClient() {
           log={settlingLog}
           metrics={settlingMetrics}
           achievements={evaluatedAchievements}
+          dailyQuota={dailyQuota}
           bondXp={bondXp}
           sealedToday={sealedToday}
           onStartSettlingRitual={() => setShowSettlingModal(true)}

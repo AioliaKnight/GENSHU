@@ -55,7 +55,7 @@
 - **確定性引擎核心與潔淨分層**：零外部資料庫依賴、零 LLM 幻覺風險；核心分層為 `src/lib/utils/`（`mathCore`／`astroCore`／`ganZhiCore` 單一來源）、`src/lib/engines/`（含 `living-chart/` 計算命理子套件、跨派系衝突仲裁圖譜與四幕敘事策展引擎）、`src/lib/renderers/`（手串與古風印卡渲染層）與 67 座離線古典原典／實戰敘事資料庫（即時統計見 [`kbManifest.generated.ts`](./src/lib/data/kbManifest.generated.ts)）。
 - **雙軌閱讀視角與漸進式降噪介面**：全站同步「生活敘事／雙軌全覽／專業訊號」三段視角切換，兼顧一般讀者的零術語白話年度長信與專業命理師的高信噪比 `SIG-*` 核帳總表，並透過 `ProgressiveDrawer` 宣紙摺頁控制視覺密度。
 - **視覺與字型規範**：宋代汝窯天青 × 日式侘寂四階古宣／松煙雙極系統（`Cinzel` + `Cormorant Garamond` + `Noto Serif TC` + 自託管 `Erilaz` 古盧恩碑文字型）。
-- **沉浸式儀式與三靈獸陪伴打卡系統**：全站實裝 **玄小狐・樞小鶴・窯小猊** 42 款零白邊水彩動作圖、6 組宋窯器物向量徽章（`public/mascot/emblems/`）與零跨物種錯亂轉場引擎；APP 首頁內建「摸摸頭／餵點心／聽笑話（72 則）／一言籤（36 支）／三模式 Web Audio 定心儀式」與 14 日硃砂印曆、12 項成就解鎖系統（詳見 [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md)）。
+- **沉浸式儀式與三靈獸陪伴打卡系統**：全站實裝 **玄小狐・樞小鶴・窯小猊** 42 款零白邊水彩動作圖、12 組宋窯器物向量徽章（`public/mascot/emblems/`，含三靈獸專屬點心）與零跨物種錯亂轉場引擎；APP 首頁內建「摸摸頭／餵點心／聽笑話（90 則）／一言籤（48 支）／時辰問候／每日溫柔互動配額／三模式 Web Audio 定心儀式」與 14 日硃砂印曆、20 項成就解鎖系統（詳見 [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md)）。
 - **隱私優先**：生辰與客戶檔案預設採本機 `IndexedDB + localStorage` 雙軌留存，免註冊即可完整體驗；另提供選用 **Google 帳號（OAuth 2.0 + PKCE）** 備份至個人 Google Drive 隱藏空間（`appDataFolder`），並內建 `/privacy`、`/terms`、`/support` 雙平台上架合規專頁。
 
 ---
