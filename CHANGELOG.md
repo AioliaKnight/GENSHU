@@ -2,6 +2,18 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.65] - 2026-12-17
+
+### Fixed & Optimized — Zodiac Switch Crash Fix, Tarot Page UI Refactor & APP Home Declutter
+- **Fixed APP Home Zodiac Switch Crash (`src/lib/engines/dailyHoroscopeEngine.ts`, `DailyBriefingCard.tsx`)**:
+  - Replaced signed right-shifts (`hMeta >> 4/8/12`) on 32-bit unsigned `fnv1a32` hashes with unsigned right-shifts (`>>>`) plus safe array fallbacks, eliminating negative modulo indices (`luckyColor === undefined` / `compatibleSign === undefined`) that threw runtime exceptions into `src/app/error.tsx`（「排盤畫面暫時中斷」）when clicking other zodiac signs.
+  - Kept the 12-zodiac horizontal selector strip mounted across sign switches (`key="horoscope"` on tab container, per-sign crossfade only on the reading card) to preserve scroll position and prevent flicker.
+- **Removed Redundant Tarot Decision Spread Card & Optimized Tarot Page Layout (`TarotPanel.tsx`, `DailyTarotCard.tsx`, `TarotRitualStage.tsx`, deleted `TarotDecisionSpreadCard.tsx`)**:
+  - Removed the duplicate bottom `<TarotDecisionSpreadCard />` widget and unused component file (Two-Path Decision is already integrated natively inside the main 10-spread ritual altar).
+  - Promoted `TarotRitualStage` (primary question & spread altar) directly above `DailyTarotCard` during setup and unified Song-edition `rounded-2xl` card framing and vertical spacing across the Tarot page.
+- **Decluttered APP Home Hero (`AppHomeClient.tsx`)**:
+  - Removed the redundant 「書房三靈獸・36 場景動態圖鑑」 button and `MascotTrioGalleryModal` mount from APP Home while preserving the ambient Shichen mascot companion.
+
 ## [v11.64] - 2026-12-17
 
 ### Fixed & Optimized — PWA Upgrade Button Reliability, APP Home Zodiac-to-Natal Navigation & Modal Layer Polish

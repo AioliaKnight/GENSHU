@@ -43,7 +43,7 @@ import { AccountStatusPill } from "@/components/common/AccountStatusPill";
 import { useAuthSession } from "@/lib/useAuthSession";
 import { markAppHomeSession } from "@/lib/useIsStandalonePwa";
 import { DailyBriefingCard } from "@/components/home/DailyBriefingCard";
-import { GenshuMascotScene, MascotTrioGalleryModal } from "@/components/common/GenshuMascotScene";
+import { GenshuMascotScene } from "@/components/common/GenshuMascotScene";
 import {
   buildDailyNotificationCopy,
   computeDailyBriefing,
@@ -237,7 +237,6 @@ export function AppHomeClient() {
 
   const [showCloudDialog, setShowCloudDialog] = useState(false);
   const [showNotifModal, setShowNotifModal] = useState(false);
-  const [showMascotGallery, setShowMascotGallery] = useState(false);
   const [selectedSignId, setSelectedSignId] = useState<ZodiacSignId>("leo");
   const [hasCustomSign, setHasCustomSign] = useState(false);
   const [notifSettings, setNotifSettings] = useState<DailyReminderSettings>({
@@ -584,14 +583,6 @@ export function AppHomeClient() {
                   <p className="text-xs sm:text-[13px] text-[var(--text-secondary)]">
                     {timeMeta.cue}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setShowMascotGallery(true)}
-                    className="inline-flex items-center gap-1 pt-0.5 text-[10.5px] font-serif-editorial tone-brand hover:underline underline-offset-4 cursor-pointer"
-                  >
-                    <span>書房三靈獸・36 場景動態圖鑑</span>
-                    <ChevronRight className="w-3 h-3" />
-                  </button>
                 </div>
                 <GenshuMascotScene
                   scene={
@@ -1193,10 +1184,6 @@ export function AppHomeClient() {
           />
         )}
 
-        <MascotTrioGalleryModal
-          open={showMascotGallery}
-          onClose={() => setShowMascotGallery(false)}
-        />
       </div>
     </div>
   );

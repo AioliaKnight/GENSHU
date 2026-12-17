@@ -300,14 +300,16 @@ export function computeDailyBriefing(params: {
   const overall = Math.round(career * 0.36 + love * 0.32 + wellness * 0.32);
 
   const themes = FOCUS_THEMES[sign.element];
-  const theme = themes[hMeta % themes.length];
-  const luckyColor = SONG_LUCKY_COLORS[(hMeta >> 4) % SONG_LUCKY_COLORS.length];
-  const luckyNumber = ((hMeta >> 8) % 9) + 1;
+  const theme = themes[(hMeta >>> 0) % themes.length] ?? themes[0];
+  const luckyColor =
+    SONG_LUCKY_COLORS[(hMeta >>> 4) % SONG_LUCKY_COLORS.length] ?? SONG_LUCKY_COLORS[0];
+  const luckyNumber = ((hMeta >>> 8) % 9) + 1;
 
   // Compatible sign from harmonious element (prefer trine / sextile offset: +4, +8, +2)
   const compatOffsets = [4, 8, 2, 10];
-  const compatIdx = (signIdx + compatOffsets[(hMeta >> 12) % compatOffsets.length]) % 12;
-  const compatibleSign = ZODIAC_SIGNS[compatIdx];
+  const compatOffset = compatOffsets[(hMeta >>> 12) % compatOffsets.length] ?? 4;
+  const compatIdx = (((signIdx >= 0 ? signIdx : 0) + compatOffset) % 12 + 12) % 12;
+  const compatibleSign = ZODIAC_SIGNS[compatIdx] ?? ZODIAC_SIGNS[0];
 
   return {
     dateKey,

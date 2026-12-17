@@ -9,7 +9,6 @@ import { analyzeSpreadVisualAndArchetypes } from "@/lib/data/tarotVisualJungDB";
 import { analyzeKabbalahSpread, SEPHIROTH_MAP, PATH_BY_NUMBER } from "@/lib/data/kabbalahTreeDB";
 import { analyzePictorialInteractions } from "@/lib/data/tarotPictorialInteractionDB";
 import { TarotDeckPicker, type ShuffledDeckSlot } from "./TarotDeckPicker";
-import { TarotDecisionSpreadCard } from "./tarot/TarotDecisionSpreadCard";
 import {
   buildShuffledFullDeck,
   EL_PILL,
@@ -508,11 +507,11 @@ export function TarotPanel({
       : 3;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 sm:space-y-6">
       {/* 1. Compact Natal Tarot Soul Card & Annual Year Card Banner */}
       {natalTarot && (
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
-          <div className="lg:col-span-6 antique-frame rounded-xl p-3.5 sm:p-4 flex items-center gap-3.5 card-interactive">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4">
+          <div className="lg:col-span-6 antique-frame rounded-2xl p-4 sm:p-4.5 flex items-center gap-3.5 sm:gap-4 card-interactive">
             <button
               type="button"
               onClick={() =>
@@ -561,7 +560,7 @@ export function TarotPanel({
             </div>
           </div>
 
-          <div className="lg:col-span-6 surface-card rounded-xl p-3.5 sm:p-4 flex items-center gap-3.5 card-interactive">
+          <div className="lg:col-span-6 surface-card rounded-2xl p-4 sm:p-4.5 flex items-center gap-3.5 sm:gap-4 border border-[var(--border-subtle)] card-interactive">
             <button
               type="button"
               onClick={() =>
@@ -613,7 +612,7 @@ export function TarotPanel({
       )}
 
       {/* 2. Sacred 4-Step Ritual Progress Bar */}
-      <div className="surface-card rounded-xl px-3.5 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div className="surface-card rounded-2xl px-4 sm:px-5 py-3 border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-3 text-[11px]">
           {(
             [
@@ -682,12 +681,9 @@ export function TarotPanel({
         </div>
       </div>
 
-      {/* 3. PHASE 1: SETUP (Daily Card + Spread Visual Selector + Question + Deck Settings) */}
+      {/* 3. PHASE 1: SETUP (Primary Ritual Altar first + Daily Companion Card below) */}
       {stage === "setup" && (
-        <>
-          <DailyTarotCard
-            userSeed={`${natalTarot?.soulCard?.number ?? "0"}|${natalTarot?.yearCard?.number ?? "0"}|${natalChart?.sunSign ?? ""}`}
-          />
+        <div className="space-y-5">
           <TarotRitualStage
             spreadId={spreadId}
             onChangeSpreadId={setSpreadId}
@@ -708,7 +704,10 @@ export function TarotPanel({
             onStartShuffle={startShuffleRitual}
             onSelectHistory={handleSelectHistory}
           />
-        </>
+          <DailyTarotCard
+            userSeed={`${natalTarot?.soulCard?.number ?? "0"}|${natalTarot?.yearCard?.number ?? "0"}|${natalChart?.sunSign ?? ""}`}
+          />
+        </div>
       )}
 
       {/* 4 & 5. PHASE 2: FULL 78-CARD (OR 22-CARD) SHUFFLE, 3-PILE CUT & INTERACTIVE DECK PICKER */}
@@ -1169,7 +1168,6 @@ export function TarotPanel({
         onOpenLightbox={(c) => setLightboxCard(c)}
       />
 
-      <TarotDecisionSpreadCard />
 
       <TarotLineageDialog
         open={showLineageDialog}

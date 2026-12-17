@@ -174,7 +174,7 @@ export function DailyBriefingCard({
       <AnimatePresence mode="wait">
         {activeTab === "horoscope" ? (
           <motion.div
-            key={`horoscope-${selectedSignId}`}
+            key="horoscope"
             initial={prefersReduced ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
@@ -219,7 +219,13 @@ export function DailyBriefingCard({
             </div>
 
             {/* Score Gauge + Editorial Headline & Guidance */}
-            <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5 sm:p-4 space-y-3">
+            <motion.div
+              key={selectedSignId}
+              initial={prefersReduced ? false : { opacity: 0.55, y: 3 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.2, ease: SONG_EASE }}
+              className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5 sm:p-4 space-y-3"
+            >
               <div className="flex items-start gap-3.5">
                 {/* Song Celadon Circular Score Gauge */}
                 <div className="relative w-16 h-16 shrink-0 flex items-center justify-center">
@@ -422,7 +428,7 @@ export function DailyBriefingCard({
                   </motion.div>
                 )}
               </AnimatePresence>
-            </div>
+            </motion.div>
 
             {/* 4-Cell Tactile Lucky Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">

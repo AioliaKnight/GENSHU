@@ -68,7 +68,7 @@ export function TarotRitualStage({
   const questionReframe = useMemo(() => reframeTarotQuestion(question), [question]);
 
   return (
-    <section className="antique-frame archival-corner-frame tarot-altar-glow rounded-xl p-4 sm:p-6 space-y-5 animate-scroll-reveal">
+    <section className="antique-frame archival-corner-frame tarot-altar-glow rounded-2xl p-4 sm:p-6 space-y-5 animate-scroll-reveal">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <GenshuMascotScene scene="tarot-question" size={58} bubbleAlign="left" />
