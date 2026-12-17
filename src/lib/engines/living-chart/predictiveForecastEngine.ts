@@ -9,6 +9,7 @@
  */
 
 import type { UnifiedAnalysisResponse } from "@/lib/types";
+import { clamp, fnv1a32 } from "../../utils/mathCore";
 import type {
   CosinorRhythmResult,
   BayesianLivingChartResult,
@@ -86,17 +87,8 @@ const TRACK_META: Array<{ id: ForecastTrackId; label: string }> = [
 
 const WEEKDAYS_ZH = ["日", "一", "二", "三", "四", "五", "六"];
 
-function clamp(v: number, min: number, max: number): number {
-  return Math.max(min, Math.min(max, v));
-}
-
 function stableSeed(input: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < input.length; i++) {
-    h ^= input.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return (h >>> 0) / 4294967295;
+  return fnv1a32(input) / 4294967295;
 }
 
 function formatDateKey(d: Date): string {

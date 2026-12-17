@@ -1,5 +1,9 @@
 # Changelog
 
+## [v12.31] - 2026-12-17
+### Fixed
+- **修復單一數學核心規範（Test #71 Single-Source Core Hygiene）**：移除 `src/lib/engines/living-chart/predictiveForecastEngine.ts` 內聯重複的 `clamp` 與 FNV-1a 雜湊實作，改由共用核心 `src/lib/utils/mathCore.ts` 匯入 `clamp` 與 `fnv1a32`，讓 `npm run verify`（92/92 引擎測試）全數通過。
+
 ## [v12.30] - 2026-12-17
 ### Changed
 - **次世代四步驟預測閉環與導覽統一（`LivingChartWorkspaceNav.tsx` / `LivingChartLabPanel.tsx` / `LivingChartExperimentalSections.tsx`）**：全面對齊主導覽、功能地圖、底部流轉與總覽為單一路徑 `01 · 未來預測 → 02 · 每日驗證 → 03 · 準度校準 → 04 · 路線模擬`，精簡置頂工具列，並為「03 · 準度校準」與「04 · 路線模擬」導入聚焦分段切換，消除長頁面堆疊疲勞與重複跳轉條。
