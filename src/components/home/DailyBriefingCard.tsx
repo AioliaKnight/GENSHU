@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { InteractiveAstrolabeOrb } from "@/components/common/InteractiveAstrolabeOrb";
+import { GenshuMascotScene } from "@/components/common/GenshuMascotScene";
 import {
   Bell,
   BellRing,
@@ -300,11 +300,27 @@ export function DailyBriefingCard({
                 ))}
               </div>
 
-              {/* Practical Advice Line + Tactile Press-and-Hold Daily Seal Attunement */}
+              {/* Practical Advice Line + Trio Mood Companion + Tactile Daily Seal */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[var(--bg-card)]/75 rounded-lg px-3 py-2.5 border border-[var(--border-subtle)]">
-                <div className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed flex-1 min-w-0">
-                  <span className="font-serif-editorial font-bold tone-brand mr-1.5">今日指引：</span>
-                  {briefing.advice}
+                <div className="flex items-center gap-2.5 flex-1 min-w-0">
+                  <GenshuMascotScene
+                    scene={
+                      sealedToday
+                        ? "briefing-sealed"
+                        : briefing.overallScore >= 85
+                        ? "briefing-high"
+                        : briefing.overallScore < 72
+                        ? "briefing-low"
+                        : "briefing-steady"
+                    }
+                    size={48}
+                    active={justStamped}
+                    bubbleAlign="left"
+                  />
+                  <div className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed flex-1 min-w-0">
+                    <span className="font-serif-editorial font-bold tone-brand mr-1.5">今日指引：</span>
+                    {briefing.advice}
+                  </div>
                 </div>
 
                 <div className="relative shrink-0 self-end sm:self-center">
@@ -372,10 +388,9 @@ export function DailyBriefingCard({
                     className="overflow-hidden"
                   >
                     <div className="flex items-center gap-3 rounded-xl surface-elevated border border-[var(--accent-cinnabar)]/45 px-3 py-2.5">
-                      <InteractiveAstrolabeOrb
-                        variant="seal"
-                        size={52}
-                        glyph="定"
+                      <GenshuMascotScene
+                        scene="briefing-sealed"
+                        size={54}
                         active
                         interactive={false}
                       />

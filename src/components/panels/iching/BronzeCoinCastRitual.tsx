@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Coins, Hand, RotateCcw, Sparkles } from "lucide-react";
-import { InteractiveAstrolabeOrb } from "@/components/common/InteractiveAstrolabeOrb";
+import { GenshuMascotScene } from "@/components/common/GenshuMascotScene";
 
 const SONG_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -269,13 +269,17 @@ export function BronzeCoinCastRitual({
         {/* Left 7 cols: Tactile Bronze Coin Bowl + Bagua Resonance Astrolabe */}
         <div className="sm:col-span-7 flex flex-col items-center gap-3 rounded-xl bg-[var(--bg-card)]/85 border border-[var(--border-subtle)] p-4">
           <div className="flex items-center justify-center gap-3 sm:gap-4 py-1">
-            <InteractiveAstrolabeOrb
-              variant="bagua"
-              size={54}
-              glyph="卦"
+            <GenshuMascotScene
+              scene={
+                lines.length >= 6
+                  ? "iching-complete"
+                  : spinning || autoCasting
+                  ? "iching-casting"
+                  : "iching-ready"
+              }
+              size={60}
               active={spinning || autoCasting}
-              cue="一事一占・六爻成卦"
-              cueAlign="left"
+              bubbleAlign="left"
             />
             {activeFaces.map((face, idx) => (
               <div key={idx} className="flex flex-col items-center gap-1">

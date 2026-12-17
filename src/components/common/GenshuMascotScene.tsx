@@ -1,0 +1,403 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion, type TargetAndTransition } from "framer-motion";
+import { X } from "lucide-react";
+import {
+  GENSHU_MASCOT_TRIO,
+  MASCOT_SCENES,
+  MASCOT_SCENE_LIST,
+  type MascotAccent,
+  type MascotId,
+  type MascotMotionPreset,
+  type MascotSceneId,
+} from "@/lib/mascot/genshuTrioProfile";
+
+const SONG_EASE = [0.22, 1, 0.36, 1] as const;
+
+function getMotionForPreset(preset: MascotMotionPreset, active: boolean): TargetAndTransition {
+  switch (preset) {
+    case "joy-bounce":
+      return {
+        y: [0, active ? -9 : -6, 0],
+        scaleY: [1, 1.05, 0.96, 1],
+        rotate: [0, -2.5, 2.5, 0],
+        transition: { duration: active ? 0.88 : 1.7, repeat: Infinity, ease: "easeInOut" },
+      };
+    case "coin-shake":
+      return active
+        ? {
+            rotate: [-6, 6, -5, 5, 0],
+            y: [0, -4, 0, -3, 0],
+            scale: [1, 1.04, 1],
+            transition: { duration: 0.42, repeat: Infinity, ease: "easeInOut" },
+          }
+        : {
+            rotate: [-2.4, 2.4, -1.6, 1.6, 0],
+            y: [0, -2, 0],
+            transition: { duration: 2.1, repeat: Infinity, ease: "easeInOut" },
+          };
+    case "wing-flutter":
+      return {
+        y: [0, -5.5, -1.5, -6, 0],
+        rotate: [-2, 2.5, -1.8, 2, 0],
+        scale: [1, 1.03, 0.99, 1.03, 1],
+        transition: { duration: active ? 1.15 : 2.1, repeat: Infinity, ease: "easeInOut" },
+      };
+    case "bell-chime":
+      return {
+        rotate: [-4, 4, -3, 3, 0],
+        y: [0, -2.5, 0],
+        transition: { duration: 1.9, repeat: Infinity, ease: "easeInOut" },
+      };
+    case "seal-pulse":
+      return {
+        scale: [1, active ? 1.07 : 1.035, 1],
+        y: [0, -2, 0],
+        transition: { duration: active ? 1.2 : 2.5, repeat: Infinity, ease: "easeInOut" },
+      };
+    case "sleep-drift":
+      return {
+        scaleX: [1, 1.035, 1],
+        scaleY: [1, 0.97, 1],
+        rotate: [-1.2, 1.2, -1.2],
+        transition: { duration: 3.6, repeat: Infinity, ease: "easeInOut" },
+      };
+    case "peek-sway":
+      return {
+        y: [2, -2.5, 2],
+        rotate: [-1.8, 1.8, -1.8],
+        transition: { duration: 2.7, repeat: Infinity, ease: "easeInOut" },
+      };
+    case "roll-wiggle":
+      return {
+        rotate: [-5, 5, -4, 4, -5],
+        y: [0, -2, 1, -2, 0],
+        transition: { duration: 2.4, repeat: Infinity, ease: "easeInOut" },
+      };
+    case "compass-tilt":
+      return {
+        rotate: [-3.2, 3.2, -3.2],
+        y: [0, -2.5, 0],
+        transition: { duration: 3.0, repeat: Infinity, ease: "easeInOut" },
+      };
+    case "tea-steam":
+      return {
+        y: [0, -2, 0],
+        scale: [0.99, 1.02, 0.99],
+        transition: { duration: 3.2, repeat: Infinity, ease: "easeInOut" },
+      };
+    case "orbit-gaze":
+      return {
+        y: [0, -4, 0],
+        rotate: [-1.5, 1.5, -1.5],
+        transition: { duration: 2.8, repeat: Infinity, ease: "easeInOut" },
+      };
+    case "float-breathe":
+    default:
+      return {
+        y: [0, -3.5, 0],
+        scale: [0.99, 1.02, 0.99],
+        transition: { duration: 2.9, repeat: Infinity, ease: "easeInOut" },
+      };
+  }
+}
+
+function accentColorVar(accent: MascotAccent): string {
+  if (accent === "cinnabar") return "var(--accent-cinnabar)";
+  if (accent === "gold") return "var(--accent-gold)";
+  return "var(--accent-brand)";
+}
+
+export interface GenshuMascotSceneProps {
+  scene: MascotSceneId;
+  /** Visual width/height in pixels (default 62) */
+  size?: number;
+  /** Intensify motion & resonance when an associated ritual is active */
+  active?: boolean;
+  /** Optional custom whisper overriding the scene's built-in whispers */
+  whisper?: string;
+  /** Enable click/tap bounce + haptic + speech bubble (default true) */
+  interactive?: boolean;
+  bubbleAlign?: "left" | "center" | "right";
+  className?: string;
+}
+
+/**
+ * Unified 60fps Animated Component for GENSHU's 3 Mascots × 36 Scenarios.
+ * Renders edge-to-edge zero-white-rim transparent PNGs with bespoke Framer Motion
+ * physics, contextual micro-particles, tap bounce, haptic feedback, and Zero-Emoji whispers.
+ */
+export function GenshuMascotScene({
+  scene,
+  size = 62,
+  active = false,
+  whisper,
+  interactive = true,
+  bubbleAlign = "right",
+  className = "",
+}: GenshuMascotSceneProps) {
+  const prefersReduced = useReducedMotion();
+  const spec = MASCOT_SCENES[scene];
+  const character = GENSHU_MASCOT_TRIO[spec.mascot];
+  const [whisperIdx, setWhisperIdx] = useState(0);
+  const [showBubble, setShowBubble] = useState(false);
+  const [pokeTick, setPokeTick] = useState(0);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const currentWhisper = whisper || spec.whispers[whisperIdx % spec.whispers.length];
+  const accentColor = accentColorVar(spec.accent);
+
+  const handlePoke = () => {
+    if (!interactive) return;
+    setPokeTick((t) => t + 1);
+    setWhisperIdx((i) => (i + 1) % spec.whispers.length);
+    setShowBubble(true);
+
+    try {
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        navigator.vibrate(10);
+      }
+    } catch {
+      // ignore unsupported environments
+    }
+
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => setShowBubble(false), 3200);
+  };
+
+  const bubbleAlignClass =
+    bubbleAlign === "left"
+      ? "left-0"
+      : bubbleAlign === "center"
+      ? "left-1/2 -translate-x-1/2"
+      : "right-0";
+
+  const motionProps = prefersReduced ? undefined : getMotionForPreset(spec.motion, active);
+
+  return (
+    <div
+      className={`relative inline-flex items-center justify-center shrink-0 select-none ${className}`}
+      style={{ width: size, height: size }}
+    >
+      {/* Contextual Ambient Micro-FX (Seal Ripple / Starlight Sparkle / Sleep Drift / Tea Steam) */}
+      {!prefersReduced && (spec.motion === "seal-pulse" || (active && spec.accent === "cinnabar")) && (
+        <motion.span
+          aria-hidden="true"
+          animate={{ scale: [0.82, 1.32], opacity: [0.55, 0] }}
+          transition={{ duration: 1.65, repeat: Infinity, ease: "easeOut" }}
+          className="pointer-events-none absolute inset-1 rounded-full border"
+          style={{ borderColor: accentColor }}
+        />
+      )}
+
+      {!prefersReduced &&
+        (spec.motion === "joy-bounce" ||
+          spec.motion === "bell-chime" ||
+          spec.motion === "orbit-gaze" ||
+          (spec.motion === "coin-shake" && active)) && (
+          <motion.span
+            aria-hidden="true"
+            animate={{ opacity: [0.2, 0.9, 0.2], scale: [0.8, 1.25, 0.8], y: [2, -5, 2] }}
+            transition={{ duration: 1.7, repeat: Infinity, ease: "easeInOut" }}
+            className="pointer-events-none absolute -top-0.5 right-0.5 w-2 h-2 rounded-full"
+            style={{ backgroundColor: accentColor }}
+          />
+        )}
+
+      {!prefersReduced && spec.motion === "sleep-drift" && (
+        <motion.span
+          aria-hidden="true"
+          animate={{ y: [2, -9], opacity: [0, 0.78, 0] }}
+          transition={{ duration: 2.9, repeat: Infinity, ease: "easeOut" }}
+          className="pointer-events-none absolute -top-1 right-1 text-[9px] font-mono font-bold tone-brand"
+        >
+          z
+        </motion.span>
+      )}
+
+      {!prefersReduced && spec.motion === "tea-steam" && (
+        <motion.span
+          aria-hidden="true"
+          animate={{ y: [2, -8], opacity: [0, 0.65, 0], scaleX: [0.8, 1.2, 0.9] }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: "easeOut" }}
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-1.5 h-3 rounded-full blur-[1px]"
+          style={{ backgroundColor: accentColor }}
+        />
+      )}
+
+      {/* Sprite Image (Edge-to-Edge Zero-White-Rim Transparent PNG) */}
+      {interactive ? (
+        <motion.button
+          type="button"
+          onClick={handlePoke}
+          whileTap={prefersReduced ? undefined : { scale: 0.9 }}
+          aria-label={`${character.nameZh}（${spec.title}）— 點擊互動`}
+          title={`${character.nameZh} · ${spec.title}（點一下聽他說話）`}
+          className="relative w-full h-full flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)] rounded-2xl"
+        >
+          <motion.img
+            key={`${scene}-${pokeTick}`}
+            src={spec.imageSrc}
+            alt={`${character.nameZh}：${spec.title}`}
+            width={size}
+            height={size}
+            draggable={false}
+            animate={motionProps}
+            className="w-full h-full object-contain pointer-events-none"
+          />
+        </motion.button>
+      ) : (
+        <motion.img
+          key={scene}
+          src={spec.imageSrc}
+          alt={`${character.nameZh}：${spec.title}`}
+          width={size}
+          height={size}
+          draggable={false}
+          animate={motionProps}
+          className="w-full h-full object-contain pointer-events-none"
+        />
+      )}
+
+      {/* Auto-Dismissing Song-Edition Whisper Bubble */}
+      <AnimatePresence>
+        {showBubble && (
+          <motion.div
+            role="status"
+            initial={prefersReduced ? false : { opacity: 0, y: 6, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={prefersReduced ? undefined : { opacity: 0, y: 4, scale: 0.95 }}
+            transition={{ duration: 0.24, ease: SONG_EASE }}
+            className={`absolute bottom-full mb-2 z-40 w-max max-w-[215px] px-3 py-1.5 rounded-xl surface-card border border-[var(--border-strong)] shadow-sm text-[11px] font-serif-editorial text-[var(--text-main)] leading-snug pointer-events-none ${bubbleAlignClass}`}
+          >
+            <span className="tone-brand font-bold mr-1">{character.nameZh}：</span>
+            <span>{currentWhisper}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/**
+ * Interactive 36-Scene Gallery Dialog for GENSHU's 3 Finalized Mascots (玄小狐 · 樞小鶴 · 窯小猊)
+ * Allows users to explore all 36 animated scenario applications live and tap any mascot to interact.
+ */
+export function MascotTrioGalleryModal({
+  open,
+  onClose,
+}: {
+  open: boolean;
+  onClose: () => void;
+}) {
+  const [filter, setFilter] = useState<"all" | MascotId>("all");
+
+  if (!open) return null;
+
+  const filteredScenes =
+    filter === "all"
+      ? MASCOT_SCENE_LIST
+      : MASCOT_SCENE_LIST.filter((s) => s.mascot === filter);
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="玄樞三靈獸・36 場景動態圖鑑"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/55 backdrop-blur-xs"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-3xl max-h-[86dvh] flex flex-col rounded-2xl surface-card border border-[var(--border-strong)] shadow-xl overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-[var(--border-subtle)]">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="seal-stamp seal-stamp-hanko text-[9px]">靈獸</span>
+              <h2 className="font-serif-editorial text-sm sm:text-base font-bold text-[var(--text-main)] truncate">
+                玄樞書房三靈獸・36 場景動態圖鑑
+              </h2>
+            </div>
+            <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
+              點擊任一場景中的靈獸即可觸發互動回饋與專屬宋版伴讀短語
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="關閉圖鑑"
+            className="w-8 h-8 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer shrink-0"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Character Filter Tabs */}
+        <div className="flex flex-wrap items-center gap-1.5 px-4 sm:px-5 py-2.5 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40">
+          {(
+            [
+              { id: "all", label: "全部 36 場景" },
+              { id: "xuanhu", label: "玄小狐（12）" },
+              { id: "shuhe", label: "樞小鶴（12）" },
+              { id: "yaoni", label: "窯小猊（12）" },
+            ] as const
+          ).map((tab) => {
+            const active = filter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setFilter(tab.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-serif-editorial font-bold cursor-pointer transition-colors ${
+                  active
+                    ? "btn-imperial"
+                    : "surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* 36-Scene Animated Grid */}
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+            {filteredScenes.map((item) => {
+              const char = GENSHU_MASCOT_TRIO[item.mascot];
+              return (
+                <div
+                  key={item.id}
+                  className="rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60 p-3 flex flex-col items-center text-center gap-2 transition-colors"
+                >
+                  <GenshuMascotScene
+                    scene={item.id}
+                    size={76}
+                    bubbleAlign="center"
+                  />
+                  <div className="space-y-0.5">
+                    <div className="text-xs font-serif-editorial font-bold text-[var(--text-main)]">
+                      {item.title}
+                    </div>
+                    <div className="text-[10px] font-mono text-[var(--text-muted)]">
+                      {char.nameZh} · {item.category}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

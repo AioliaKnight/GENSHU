@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.63] - 2026-12-17
+
+### Added — Finalized 3-Mascot Trio (玄小狐 · 樞小鶴 · 窯小猊), 36 Zero-White-Rim Transparent Poses & 36 Animated Scenario Applications
+- **Canonical Trio Character Bible & 36-Scene Registry (`src/lib/mascot/genshuTrioProfile.ts`)**: Finalized all three official GENSHU studio companions — **玄小狐 (Xuan-Hu)**, **樞小鶴 (Shu-He)**, and **窯小猊 (Yao-Ni)** — with 36 distinct scenario-specific animated applications (`MASCOT_SCENES`, 12 per mascot) spanning Home Shichen companionship, Daily Horoscope & Almanac, 4-Step Opening Ritual, I-Ching & Tarot Divination, and Ten-System Studios.
+- **36 Edge-to-Edge Zero-White-Rim Transparent PNGs (`public/mascot/{xuanhu,shuhe,yaoni}-*.png`)**: Extracted 36 crisp 256×256 transparent sprites directly from the finalized hand-drawn ink & Song watercolor concept sheets with zero white sticker outline/halo on both dark Yin and light Yang themes.
+- **Unified 60fps Animated Scene Engine & Interactive 36-Scene Gallery (`src/components/common/GenshuMascotScene.tsx`)**: Built 12 bespoke Framer Motion physics loops (`joy-bounce`, `coin-shake`, `wing-flutter`, `bell-chime`, `seal-pulse`, `sleep-drift`, `peek-sway`, `roll-wiggle`, `compass-tilt`, `tea-steam`, `orbit-gaze`, `float-breathe`) + contextual micro-FX, tap bounce, mobile haptic, Zero-Emoji Song whispers, and an interactive **36-Scene Trio Gallery Modal** accessible directly from APP Home.
+- **Live Integration Across 5 Core Touchpoints (`AppHomeClient.tsx`, `DailyBriefingCard.tsx`, `RitualOnboardingClient.tsx`, `BronzeCoinCastRitual.tsx`, `TarotRitualStage.tsx`)**: Paired all three zero-white-rim animated mascots harmoniously alongside the 4-stage `CelestialCalibrationMandala`, bronze coin tossing, Tarot altar, and daily cinnabar seal celebration.
+
 ## [v11.62] - 2026-12-17
 
 ### Changed — Removed All Mascot Assets; Upgraded to Interactive Pure-SVG Celestial Astrolabe & Mandala Animations

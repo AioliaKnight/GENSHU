@@ -43,7 +43,7 @@ import { AccountStatusPill } from "@/components/common/AccountStatusPill";
 import { useAuthSession } from "@/lib/useAuthSession";
 import { markAppHomeSession } from "@/lib/useIsStandalonePwa";
 import { DailyBriefingCard } from "@/components/home/DailyBriefingCard";
-import { InteractiveAstrolabeOrb } from "@/components/common/InteractiveAstrolabeOrb";
+import { GenshuMascotScene, MascotTrioGalleryModal } from "@/components/common/GenshuMascotScene";
 import {
   buildDailyNotificationCopy,
   computeDailyBriefing,
@@ -237,6 +237,7 @@ export function AppHomeClient() {
 
   const [showCloudDialog, setShowCloudDialog] = useState(false);
   const [showNotifModal, setShowNotifModal] = useState(false);
+  const [showMascotGallery, setShowMascotGallery] = useState(false);
   const [selectedSignId, setSelectedSignId] = useState<ZodiacSignId>("leo");
   const [hasCustomSign, setHasCustomSign] = useState(false);
   const [notifSettings, setNotifSettings] = useState<DailyReminderSettings>({
@@ -574,7 +575,7 @@ export function AppHomeClient() {
                 </button>
               </div>
 
-              {/* Clean Greeting + Interactive Shichen Astrolabe Orb */}
+              {/* Clean Greeting + Shichen-Aware GENSHU Mascot Trio Companion */}
               <div className="flex items-center justify-between gap-3">
                 <div className="space-y-1 min-w-0">
                   <h1 className="font-serif-editorial text-2xl sm:text-[28px] font-bold tracking-[0.03em] text-[var(--text-main)] leading-snug">
@@ -583,13 +584,34 @@ export function AppHomeClient() {
                   <p className="text-xs sm:text-[13px] text-[var(--text-secondary)]">
                     {timeMeta.cue}
                   </p>
+                  <button
+                    type="button"
+                    onClick={() => setShowMascotGallery(true)}
+                    className="inline-flex items-center gap-1 pt-0.5 text-[10.5px] font-serif-editorial tone-brand hover:underline underline-offset-4 cursor-pointer"
+                  >
+                    <span>書房三靈獸・36 場景動態圖鑑</span>
+                    <ChevronRight className="w-3 h-3" />
+                  </button>
                 </div>
-                <InteractiveAstrolabeOrb
-                  variant="shichen"
-                  size={62}
-                  glyph={timeMeta.shichen.slice(0, 1)}
-                  cue={`今刻${timeMeta.shichen}・點擊校準當下星軌`}
-                  cueAlign="right"
+                <GenshuMascotScene
+                  scene={
+                    !activeForm
+                      ? "home-newcomer"
+                      : timeMeta.shichen === "亥時" ||
+                        timeMeta.shichen === "子時" ||
+                        timeMeta.shichen === "丑時" ||
+                        timeMeta.shichen === "寅時"
+                      ? "home-night"
+                      : timeMeta.shichen === "卯時" ||
+                        timeMeta.shichen === "辰時" ||
+                        timeMeta.shichen === "巳時"
+                      ? "home-morning"
+                      : timeMeta.shichen === "午時" || timeMeta.shichen === "未時"
+                      ? "home-midday"
+                      : "home-dusk"
+                  }
+                  size={68}
+                  bubbleAlign="right"
                 />
               </div>
 
@@ -855,8 +877,9 @@ export function AppHomeClient() {
                         </span>
                       </Link>
                     ) : (
-                      <div className="rounded-xl reading-well border border-[var(--border-subtle)] px-3.5 py-3 text-xs text-[var(--text-muted)]">
-                        完成上方開卷儀式後，你的個人與親友命造將自動收錄於此。
+                      <div className="flex items-center gap-3 rounded-xl reading-well border border-[var(--border-subtle)] px-3.5 py-2.5 text-xs text-[var(--text-muted)]">
+                        <GenshuMascotScene scene="home-empty-shelf" size={46} bubbleAlign="left" />
+                        <span>完成上方開卷儀式後，你的個人與親友命造將自動收錄於此。</span>
                       </div>
                     )
                   ) : (
@@ -1169,6 +1192,11 @@ export function AppHomeClient() {
             }}
           />
         )}
+
+        <MascotTrioGalleryModal
+          open={showMascotGallery}
+          onClose={() => setShowMascotGallery(false)}
+        />
       </div>
     </div>
   );

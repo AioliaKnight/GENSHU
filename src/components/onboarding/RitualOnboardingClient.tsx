@@ -17,7 +17,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
-import { CelestialCalibrationMandala, InteractiveAstrolabeOrb } from "@/components/common/InteractiveAstrolabeOrb";
+import { CelestialCalibrationMandala } from "@/components/common/InteractiveAstrolabeOrb";
+import { GenshuMascotScene } from "@/components/common/GenshuMascotScene";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { OnboardingArtCards } from "@/components/onboarding/OnboardingArtCards";
 import { CITY_PRESETS } from "@/lib/engines/trueSolarTime";
@@ -404,8 +405,22 @@ function CelestialCalibrationStage({
         ))}
       </div>
 
-      {/* Live Astronomical Telemetry Caption */}
-      <div className="min-h-[26px] px-4">
+      {/* Live Astronomical Telemetry Caption + Trio Calibration Companion */}
+      <div className="flex items-center justify-center gap-2.5 min-h-[44px] px-4">
+        <GenshuMascotScene
+          scene={
+            stageIndex === 0
+              ? "onboarding-step4"
+              : stageIndex === 1
+              ? "onboarding-calibrating"
+              : stageIndex === 2
+              ? "astro-transit"
+              : "onboarding-reveal"
+          }
+          size={44}
+          active
+          interactive={false}
+        />
         <AnimatePresence mode="wait">
           <motion.p
             key={`telemetry-${stageIndex}`}
@@ -413,7 +428,7 @@ function CelestialCalibrationStage({
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
             transition={{ duration: 0.28, ease: SONG_EASE }}
-            className="text-xs font-serif-editorial text-[var(--text-secondary)]"
+            className="text-xs font-serif-editorial text-[var(--text-secondary)] text-left"
           >
             {CALIBRATION_TELEMETRY_LINES[Math.min(stageIndex, CALIBRATION_TELEMETRY_LINES.length - 1)]}
           </motion.p>
@@ -895,11 +910,10 @@ export function RitualOnboardingClient() {
                             transition={{ duration: 0.48, ease: SONG_EASE }}
                             className="flex items-center justify-center"
                           >
-                            <InteractiveAstrolabeOrb
-                              variant="shichen"
-                              size={74}
-                              cue="四步開卷儀式・點擊觸發星軌共鳴"
-                              cueAlign="center"
+                            <GenshuMascotScene
+                              scene="onboarding-step1"
+                              size={76}
+                              bubbleAlign="center"
                             />
                           </motion.div>
 
@@ -1411,12 +1425,11 @@ export function RitualOnboardingClient() {
                   {/* Celebratory Cinnabar Seal Reveal Banner */}
                   <div className="flex items-center justify-between gap-3 rounded-xl surface-card border border-[var(--border-subtle)] px-3.5 py-2">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <InteractiveAstrolabeOrb
-                        variant="seal"
-                        size={42}
-                        glyph="印"
+                      <GenshuMascotScene
+                        scene="onboarding-reveal"
+                        size={48}
                         active
-                        interactive={false}
+                        bubbleAlign="left"
                       />
                       <div className="min-w-0">
                         <div className="text-xs font-serif-editorial font-bold text-[var(--text-main)] truncate">
