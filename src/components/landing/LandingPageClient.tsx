@@ -291,8 +291,8 @@ export function LandingPageClient() {
       {/* 1. Minimal Architectural Gallery Header */}
       <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)]/80 bg-[var(--bg-page)]/88 backdrop-blur-xl">
         <div className="header-brand-hairline w-full" aria-hidden="true" />
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
-          <Link href="/" className="flex items-center min-w-0 group">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
+          <Link href="/" className="flex items-center shrink-0 group">
             <BrandLockup size="md" variant="seal" interactive />
           </Link>
 
@@ -327,25 +327,28 @@ export function LandingPageClient() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <Link
               href="/home"
-              className="inline-flex min-h-[36px] items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/80 sm:border-transparent transition-colors"
+              aria-label="前往 APP 首頁"
+              title="前往 APP 首頁"
+              className="inline-flex min-h-[36px] items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/80 sm:border-transparent transition-colors whitespace-nowrap"
             >
               <Home className="w-3.5 h-3.5 tone-brand shrink-0" />
-              <span>APP 首頁</span>
+              <span className="sm:hidden">APP</span>
+              <span className="hidden sm:inline">APP 首頁</span>
             </Link>
             <AccountStatusPill
               loaded={authSession.loaded}
               user={authUser}
               accountHref="/login?returnTo=/"
-              loginHref="/login?returnTo=/overview"
+              loginHref="/login?returnTo=/"
               variant="pill"
             />
             <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
             <Link
               href={hasSavedProfile ? "/overview" : "/onboarding"}
-              className="btn-imperial btn-tactile px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5"
+              className="hidden sm:inline-flex btn-imperial btn-tactile px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold items-center gap-1.5 whitespace-nowrap"
             >
               <span>{hasSavedProfile ? "回到我的命盤" : "開始開卷"}</span>
               <ArrowRight className="w-3.5 h-3.5" />

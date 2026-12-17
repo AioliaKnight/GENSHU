@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { BookMarked, Cloud, HelpCircle, Home, Search, Star } from "lucide-react";
+import { BookMarked, HelpCircle, Home, LogIn, Search, Star } from "lucide-react";
 import type { GoogleUserProfile } from "@/lib/auth/sessionCrypto";
 import { BrandLockup } from "@/components/common/BrandEmblem";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
@@ -43,7 +43,7 @@ export function StudioHeader({
   onOpenOnboardingTour,
   onOpenCommandPalette,
   onOpenGlossary,
-  onOpenCloudAccount,
+  onOpenCloudAccount: _onOpenCloudAccount,
   authUser,
   onToggleTheme,
 }: StudioHeaderProps) {
@@ -86,11 +86,10 @@ export function StudioHeader({
             href="/home"
             title="前往 GENSHU · 玄樞 APP 首頁"
             aria-label="前往 APP 首頁"
-            className="inline-flex min-h-[36px] items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/70 sm:border-transparent hover:border-[var(--border-subtle)] transition-colors btn-tactile"
+            className="hidden md:inline-flex min-h-[36px] items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-transparent hover:border-[var(--border-subtle)] transition-colors btn-tactile whitespace-nowrap"
           >
             <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
-            <span className="sm:hidden">首頁</span>
-            <span className="hidden sm:inline">APP 首頁</span>
+            <span>APP 首頁</span>
           </Link>
 
           {/* Tablet-only Quick Birth/Tour (Mobile uses the Archival Profile Ribbon & Bottom Sheet Drawer) */}
@@ -160,43 +159,40 @@ export function StudioHeader({
             </kbd>
           </button>
 
-          {onOpenCloudAccount && (
-            <button
-              type="button"
-              onClick={onOpenCloudAccount}
-              className={`min-h-[40px] sm:min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center justify-center gap-1.5 text-xs cursor-pointer touch-manipulation font-semibold btn-tactile ${
-                authUser ? "border-[var(--accent-brand)]/45" : ""
-              }`}
-              aria-label={authUser ? `Google 帳號：${authUser.name}（管理雲端備份）` : "Google 帳號登入與資料備份還原"}
-              title={authUser ? `${authUser.name} (${authUser.email}) · 雲端備份與還原` : "Google 帳號登入與雲端／本機備份還原"}
-            >
-              {authUser?.picture && !avatarBroken ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={authUser.picture}
-                  alt={authUser.name}
-                  referrerPolicy="no-referrer"
-                  onError={() => setAvatarBroken(true)}
-                  className="w-5 h-5 rounded-full object-cover border border-[var(--border-strong)] shrink-0"
-                />
-              ) : authUser ? (
-                <span className="w-5 h-5 rounded-full bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/35 font-serif-editorial text-[10px] font-bold leading-none flex items-center justify-center shrink-0">
-                  {(authUser.name?.trim() || authUser.email?.trim() || "G").slice(0, 1).toUpperCase()}
-                </span>
-              ) : (
-                <Cloud className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0 text-[var(--text-secondary)]" />
-              )}
-              <span className="hidden md:inline max-w-[84px] truncate">
-                {authUser ? authUser.name : "帳號備份"}
+          <Link
+            href="/login?returnTo=/overview"
+            className={`min-h-[38px] sm:min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] inline-flex items-center justify-center gap-1.5 text-xs touch-manipulation font-semibold btn-tactile ${
+              authUser ? "border-[var(--accent-brand)]/45" : ""
+            }`}
+            aria-label={authUser ? `帳號與備份設定：${authUser.name}` : "帳號登入與資料備份"}
+            title={authUser ? `${authUser.name} (${authUser.email}) · 帳號與資料備份` : "登入帳號與管理資料備份"}
+          >
+            {authUser?.picture && !avatarBroken ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={authUser.picture}
+                alt={authUser.name}
+                referrerPolicy="no-referrer"
+                onError={() => setAvatarBroken(true)}
+                className="w-5 h-5 rounded-full object-cover border border-[var(--border-strong)] shrink-0"
+              />
+            ) : authUser ? (
+              <span className="w-5 h-5 rounded-full bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/35 font-serif-editorial text-[10px] font-bold leading-none flex items-center justify-center shrink-0">
+                {(authUser.name?.trim() || authUser.email?.trim() || "G").slice(0, 1).toUpperCase()}
               </span>
-              {authUser && (
-                <span
-                  aria-hidden="true"
-                  className="w-1.5 h-1.5 rounded-full bg-[var(--accent-jade)] shrink-0"
-                />
-              )}
-            </button>
-          )}
+            ) : (
+              <LogIn className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0 tone-brand" />
+            )}
+            <span className="hidden md:inline max-w-[84px] truncate">
+              {authUser ? authUser.name : "帳號"}
+            </span>
+            {authUser && (
+              <span
+                aria-hidden="true"
+                className="w-1.5 h-1.5 rounded-full bg-[var(--accent-jade)] shrink-0"
+              />
+            )}
+          </Link>
 
           <TaijiThemeToggle isYin={inkNightMode} onToggle={onToggleTheme} />
         </div>

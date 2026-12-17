@@ -14,7 +14,6 @@ import {
   BookOpen,
   Calendar,
   ChevronRight,
-  Cloud,
   Grid2x2,
   HardDrive,
   Search,
@@ -519,12 +518,12 @@ export function AppHomeClient() {
                 type="button"
                 whileTap={prefersReduced ? undefined : { scale: 0.94 }}
                 onClick={handleFocusStudioSearch}
-                className="min-h-[38px] min-w-[38px] px-2.5 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                className="hidden sm:inline-flex min-h-[38px] min-w-[38px] px-2.5 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-semibold items-center justify-center gap-1.5 cursor-pointer transition-colors"
                 aria-label="快速搜尋 20 座專館"
                 title="快速搜尋 20 座專館"
               >
                 <Search className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
-                <span className="hidden sm:inline">專館快搜</span>
+                <span>專館快搜</span>
               </motion.button>
               <motion.button
                 type="button"
@@ -549,27 +548,6 @@ export function AppHomeClient() {
                     className="w-1.5 h-1.5 rounded-full bg-[var(--accent-jade)] shrink-0"
                   />
                 )}
-              </motion.button>
-
-              <motion.button
-                type="button"
-                whileTap={prefersReduced ? undefined : { scale: 0.94 }}
-                onClick={() => setShowCloudDialog(true)}
-                className={`min-h-[38px] px-2.5 py-1.5 rounded-xl surface-card border text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
-                  authSession.authenticated
-                    ? "border-[var(--accent-brand)]/45"
-                    : "border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
-                }`}
-                aria-label="雲端與本機資料備份"
-              >
-                <Cloud
-                  className={`w-3.5 h-3.5 ${
-                    authSession.authenticated ? "tone-brand" : "text-[var(--text-secondary)]"
-                  }`}
-                />
-                <span className="hidden sm:inline">
-                  {authSession.authenticated ? "已同步" : "備份"}
-                </span>
               </motion.button>
 
               <AccountStatusPill

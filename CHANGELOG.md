@@ -2,6 +2,17 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.73] - 2026-12-17
+
+### 手機版頂部導航列淨空與品牌防遮擋優化（Clean Mobile Header & Account Backup Hub）
+- **修正手機版左上品牌英文字（`GENSHU`）被右側按鈕遮擋**：
+  - `LandingPageClient.tsx`：左側 `BrandLockup` 加上 `shrink-0` 保護寬度；手機版（`< sm`）隱藏頂部重複的「開始開卷／回到我的命盤」按鈕（Hero 區與底部懸浮列已完整提供），並將「APP 首頁」在窄螢幕精簡為 `APP`（桌面版維持完整「APP 首頁」），確保 360px 以上手機皆保有充裕留白、絕不擠壓或重疊品牌字樣。
+  - `BrandEmblem.tsx`：微調 `BrandLockup` 在 `< sm` 窄螢幕的字距與字級比例，兼顧宋版辨識度與窄螢幕排版餘裕。
+  - `StudioHeader.tsx`：移除 `< md` 手機版頂部重複的「首頁」按鈕（由底部 5 槽導航列統一承接），並將原本佔用頂部空間的「帳號備份」雲端按鈕改為俐落的帳號入口（導向 `/login`）。
+- **備份與還原功能集中至登入／帳號頁（`/login`）**：
+  - `AppHomeClient.tsx`：移除頂部導航列獨立的「備份／已同步」雲端按鈕與 `< sm` 重複搜尋鈕，讓 APP 首頁頂欄僅保留通知、帳號與太極主題切換三枚精簡控制項。
+  - `LoginScreenClient.tsx`：升級為統一的「帳號與資料備份中心」，不論已登入或訪客模式皆顯示本機命造筆數，完整整合 Google 雲端備份／還原與本機 JSON 匯出／匯入。
+
 ## [v11.72] - 2026-12-17
 
 ### Added

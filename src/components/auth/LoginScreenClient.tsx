@@ -10,6 +10,8 @@ import {
   CheckCircle2,
   CloudDownload,
   CloudUpload,
+  Download,
+  HardDrive,
   Home,
   LogOut,
   Upload,
@@ -163,6 +165,7 @@ export function LoginScreenClient() {
   const [user, setUser] = useState<GoogleUserProfile | null>(null);
   const [cloudMeta, setCloudMeta] = useState<CloudBackupFileMeta | null>(null);
   const [busy, setBusy] = useState<null | "backup" | "restore" | "logout">(null);
+  const [localProfileCount, setLocalProfileCount] = useState<number>(0);
   const [avatarBroken, setAvatarBroken] = useState(false);
   const importInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -197,6 +200,9 @@ export function LoginScreenClient() {
 
   useEffect(() => {
     try {
+      const savedProfiles = readStorage<unknown[]>(STORAGE_KEYS.SAVED_PROFILES, []);
+      setLocalProfileCount(Array.isArray(savedProfiles) ? savedProfiles.length : 0);
+
       const savedTheme = readStorage<"paper" | "ink" | null>(STORAGE_KEYS.THEME, null);
       if (savedTheme === "ink") {
         document.documentElement.classList.add("theme-ink");
@@ -287,6 +293,8 @@ export function LoginScreenClient() {
       }
       const imported = importMingliVault(JSON.stringify(data.snapshot), "merge");
       if (imported.ok) {
+        const refreshed = readStorage<unknown[]>(STORAGE_KEYS.SAVED_PROFILES, []);
+        setLocalProfileCount(Array.isArray(refreshed) ? refreshed.length : 0);
         toast.success("已從雲端還原");
       } else {
         toast.error(imported.message);
@@ -313,6 +321,26 @@ export function LoginScreenClient() {
     }
   };
 
+  const handleLocalExport = () => {
+    try {
+      const snapshot = exportMingliVault();
+      const json = JSON.stringify(snapshot, null, 2);
+      const blob = new Blob([json], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const stamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `genshu-vault-${stamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast.success("已匯出本機備份檔");
+    } catch {
+      toast.error("匯出本機備份失敗");
+    }
+  };
+
   const handleLocalImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = "";
@@ -320,6 +348,8 @@ export function LoginScreenClient() {
     const text = await file.text();
     const res = importMingliVault(text, "merge");
     if (res.ok) {
+      const refreshed = readStorage<unknown[]>(STORAGE_KEYS.SAVED_PROFILES, []);
+      setLocalProfileCount(Array.isArray(refreshed) ? refreshed.length : 0);
       toast.success("已還原本機備份");
       router.push(returnTo);
     } else {
@@ -437,25 +467,57 @@ export function LoginScreenClient() {
                     <ArrowRight className="w-4 h-4" />
                   </Link>
 
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <button
-                      type="button"
-                      disabled={busy !== null}
-                      onClick={handleBackupNow}
-                      className="min-h-[42px] px-3 py-2 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
-                    >
-                      <CloudUpload className="w-3.5 h-3.5 tone-brand" />
-                      <span>{busy === "backup" ? "備份中…" : "備份雲端"}</span>
-                    </button>
-                    <button
-                      type="button"
-                      disabled={busy !== null || !cloudMeta}
-                      onClick={handleRestoreMerge}
-                      className="min-h-[42px] px-3 py-2 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-                    >
-                      <CloudDownload className="w-3.5 h-3.5 tone-gold" />
-                      <span>{busy === "restore" ? "還原中…" : "雲端還原"}</span>
-                    </button>
+                  {/* Unified Cloud + Local Vault Backup Panel */}
+                  <div className="rounded-2xl surface-card border border-[var(--border-subtle)] p-3.5 space-y-2.5 text-left">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.06em] text-[var(--text-secondary)]">
+                        <HardDrive className="w-3.5 h-3.5 tone-brand" />
+                        <span>資料備份與還原</span>
+                      </span>
+                      <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                        本機 {localProfileCount} 筆命造
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        disabled={busy !== null}
+                        onClick={handleBackupNow}
+                        className="min-h-[40px] px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                      >
+                        <CloudUpload className="w-3.5 h-3.5 tone-brand" />
+                        <span>{busy === "backup" ? "備份中…" : "備份雲端"}</span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={busy !== null || !cloudMeta}
+                        onClick={handleRestoreMerge}
+                        className="min-h-[40px] px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                      >
+                        <CloudDownload className="w-3.5 h-3.5 tone-gold" />
+                        <span>{busy === "restore" ? "還原中…" : "雲端還原"}</span>
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 pt-0.5">
+                      <button
+                        type="button"
+                        onClick={handleLocalExport}
+                        className="min-h-[36px] px-2.5 py-1.5 rounded-xl border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[11.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>匯出本機檔</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => importInputRef.current?.click()}
+                        className="min-h-[36px] px-2.5 py-1.5 rounded-xl border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[11.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                      >
+                        <Upload className="w-3.5 h-3.5" />
+                        <span>匯入本機檔</span>
+                      </button>
+                    </div>
                   </div>
                 </>
               ) : (
@@ -473,34 +535,52 @@ export function LoginScreenClient() {
 
                   <Link
                     href={returnTo}
-                    className={`w-full min-h-[48px] px-5 py-3 rounded-2xl text-sm font-bold inline-flex items-center justify-center gap-2 btn-tactile ${
-                      configured
-                        ? "btn-imperial"
-                        : "btn-imperial"
-                    }`}
+                    className="w-full min-h-[48px] px-5 py-3 rounded-2xl btn-imperial text-sm font-bold inline-flex items-center justify-center gap-2 btn-tactile"
                   >
                     <span>先不登入・直接進入</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
 
-                  <button
-                    type="button"
-                    onClick={() => importInputRef.current?.click()}
-                    className="w-full min-h-[38px] text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
-                  >
-                    <Upload className="w-3.5 h-3.5" />
-                    <span>匯入本機備份檔</span>
-                  </button>
-
-                  <input
-                    ref={importInputRef}
-                    type="file"
-                    accept="application/json,.json"
-                    onChange={handleLocalImport}
-                    className="hidden"
-                  />
+                  {/* Local Vault Backup & Restore Card for Guest Users */}
+                  <div className="rounded-2xl surface-card border border-[var(--border-subtle)] p-3.5 space-y-2.5 text-left">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.06em] text-[var(--text-secondary)]">
+                        <HardDrive className="w-3.5 h-3.5 tone-gold" />
+                        <span>本機資料備份</span>
+                      </span>
+                      <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                        本機 {localProfileCount} 筆命造
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={handleLocalExport}
+                        className="min-h-[38px] px-2.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                      >
+                        <Download className="w-3.5 h-3.5 tone-brand" />
+                        <span>匯出本機檔</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => importInputRef.current?.click()}
+                        className="min-h-[38px] px-2.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                      >
+                        <Upload className="w-3.5 h-3.5 tone-gold" />
+                        <span>匯入本機檔</span>
+                      </button>
+                    </div>
+                  </div>
                 </>
               )}
+
+              <input
+                ref={importInputRef}
+                type="file"
+                accept="application/json,.json"
+                onChange={handleLocalImport}
+                className="hidden"
+              />
             </div>
           </motion.div>
         </main>

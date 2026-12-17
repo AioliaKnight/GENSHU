@@ -232,25 +232,25 @@ export function BrandLockup({
   const emblemSize = size === "lg" ? 36 : size === "sm" ? 22 : 30;
   const enClass =
     size === "lg"
-      ? "text-[15.5px] sm:text-[17.5px] tracking-[0.22em]"
+      ? "text-[13.5px] sm:text-[17.5px] tracking-[0.16em] sm:tracking-[0.22em]"
       : size === "sm"
-      ? "text-[11px] tracking-[0.22em]"
-      : "text-[14.5px] sm:text-[16px] tracking-[0.22em]";
+      ? "text-[11px] tracking-[0.18em] sm:tracking-[0.22em]"
+      : "text-[13px] sm:text-[16px] tracking-[0.15em] sm:tracking-[0.22em]";
   const dotClass =
     size === "lg"
-      ? "text-[13.5px]"
+      ? "text-[12.5px] sm:text-[13.5px]"
       : size === "sm"
       ? "text-[11px]"
-      : "text-[13px]";
+      : "text-[12px] sm:text-[13px]";
   const zhClass =
     size === "lg"
-      ? "text-[14.5px] sm:text-[16px] tracking-[0.18em]"
+      ? "text-[13px] sm:text-[16px] tracking-[0.12em] sm:tracking-[0.18em]"
       : size === "sm"
-      ? "text-[11.5px] tracking-[0.14em]"
-      : "text-[13.5px] sm:text-[15px] tracking-[0.16em]";
+      ? "text-[11.5px] tracking-[0.12em] sm:tracking-[0.14em]"
+      : "text-[12.5px] sm:text-[15px] tracking-[0.12em] sm:tracking-[0.16em]";
 
   return (
-    <span className={`inline-flex items-center gap-2.5 min-w-0 ${className}`}>
+    <span className={`inline-flex items-center gap-2 sm:gap-2.5 min-w-0 ${className}`}>
       <BrandEmblem
         size={emblemSize}
         variant={variant}
