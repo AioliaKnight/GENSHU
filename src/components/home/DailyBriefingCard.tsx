@@ -13,6 +13,7 @@ import {
   Check,
   Compass,
   Sparkles,
+  Wind,
 } from "lucide-react";
 import {
   ZODIAC_SIGNS,
@@ -28,6 +29,8 @@ interface DailyBriefingCardProps {
   notificationEnabled: boolean;
   morningTime: string;
   onOpenNotifications: () => void;
+  sealedTodayOverride?: boolean;
+  onOpenSettlingRitual?: () => void;
 }
 
 const SONG_EASE = [0.22, 1, 0.36, 1] as const;
@@ -40,6 +43,8 @@ export function DailyBriefingCard({
   notificationEnabled,
   morningTime,
   onOpenNotifications,
+  sealedTodayOverride,
+  onOpenSettlingRitual,
 }: DailyBriefingCardProps) {
   const prefersReduced = useReducedMotion();
   const [activeTab, setActiveTab] = useState<"horoscope" | "almanac">("horoscope");
@@ -49,6 +54,7 @@ export function DailyBriefingCard({
   const holdTimerRef = useRef<number | null>(null);
 
   const sealStorageKey = `genshu_daily_attune_${briefing.dateKey}`;
+  const effectiveSealed = sealedTodayOverride ?? sealedToday;
 
   useEffect(() => {
     try {
@@ -347,7 +353,7 @@ export function DailyBriefingCard({
                         ? "briefing-charging"
                         : justStamped
                         ? "briefing-stamped"
-                        : sealedToday
+                        : effectiveSealed
                         ? "briefing-sealed"
                         : briefing.overallScore >= 85
                         ? "briefing-high"
@@ -377,25 +383,30 @@ export function DailyBriefingCard({
                   )}
                   <button
                     type="button"
-                    onPointerDown={handleHoldStart}
-                    onPointerUp={handleHoldCancel}
-                    onPointerLeave={handleHoldCancel}
-                    onPointerCancel={handleHoldCancel}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        completeAttuneSeal();
-                      }
-                    }}
-                    aria-pressed={sealedToday}
-                    className={`relative overflow-hidden select-none touch-none px-3 py-1.5 rounded-xl border text-[11px] font-serif-editorial font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
-                      sealedToday
+                    onClick={onOpenSettlingRitual ? onOpenSettlingRitual : undefined}
+                    onPointerDown={onOpenSettlingRitual ? undefined : handleHoldStart}
+                    onPointerUp={onOpenSettlingRitual ? undefined : handleHoldCancel}
+                    onPointerLeave={onOpenSettlingRitual ? undefined : handleHoldCancel}
+                    onPointerCancel={onOpenSettlingRitual ? undefined : handleHoldCancel}
+                    onKeyDown={
+                      onOpenSettlingRitual
+                        ? undefined
+                        : (e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              completeAttuneSeal();
+                            }
+                          }
+                    }
+                    aria-pressed={effectiveSealed}
+                    className={`relative overflow-hidden select-none px-3 py-1.5 rounded-xl border text-[11px] font-serif-editorial font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                      effectiveSealed
                         ? "pill-cinnabar border-[var(--accent-cinnabar)]/55"
                         : "surface-elevated border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-[var(--text-main)]"
                     }`}
                   >
-                    {/* Press-and-Hold Celadon Fill Progress */}
-                    {holdingSeal && !sealedToday && (
+                    {/* Press-and-Hold Celadon Fill Progress (fallback when modal callback not supplied) */}
+                    {holdingSeal && !effectiveSealed && !onOpenSettlingRitual && (
                       <motion.span
                         aria-hidden="true"
                         initial={{ scaleX: 0 }}
@@ -406,10 +417,15 @@ export function DailyBriefingCard({
                       />
                     )}
                     <span className="relative z-10 inline-flex items-center gap-1">
-                      {sealedToday ? (
+                      {effectiveSealed ? (
                         <>
                           <Check className="w-3 h-3" />
-                          <span>今日已定心</span>
+                          <span>{onOpenSettlingRitual ? "已定心 · 再靜心" : "今日已定心"}</span>
+                        </>
+                      ) : onOpenSettlingRitual ? (
+                        <>
+                          <Wind className="w-3 h-3 tone-brand" />
+                          <span>開啟定心儀式</span>
                         </>
                       ) : (
                         <span>{holdingSeal ? "蓄能落印中…" : "長按定心落印"}</span>

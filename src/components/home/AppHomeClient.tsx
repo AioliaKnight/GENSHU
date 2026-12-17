@@ -39,6 +39,9 @@ import { AccountStatusPill } from "@/components/common/AccountStatusPill";
 import { useAuthSession } from "@/lib/useAuthSession";
 import { markAppHomeSession } from "@/lib/useIsStandalonePwa";
 import { DailyBriefingCard } from "@/components/home/DailyBriefingCard";
+import { CompanionDockCard } from "@/components/home/CompanionDockCard";
+import { MindSettlingRitualModal } from "@/components/home/MindSettlingRitualModal";
+import type { MascotId } from "@/lib/mascot/genshuTrioProfile";
 import { GenshuMascotScene } from "@/components/common/GenshuMascotScene";
 import {
   buildDailyNotificationCopy,
@@ -257,6 +260,11 @@ export function AppHomeClient() {
 
   const [showCloudDialog, setShowCloudDialog] = useState(false);
   const [showNotifModal, setShowNotifModal] = useState(false);
+  const [showSettlingModal, setShowSettlingModal] = useState(false);
+  const [activeMascot, setActiveMascot] = useState<MascotId>("yaoni");
+  const [bondXp, setBondXp] = useState<number>(6);
+  const [sealStreak, setSealStreak] = useState<number>(0);
+  const [sealedToday, setSealedToday] = useState<boolean>(false);
   const [selectedSignId, setSelectedSignId] = useState<ZodiacSignId>("leo");
   const [hasCustomSign, setHasCustomSign] = useState(false);
   const [notifSettings, setNotifSettings] = useState<DailyReminderSettings>({
@@ -333,6 +341,21 @@ export function AppHomeClient() {
 
     void refreshLocalState();
     void refreshAuthSession();
+    try {
+      const savedMascot = window.localStorage.getItem("genshu_active_mascot_v1");
+      if (savedMascot === "xuanhu" || savedMascot === "shuhe" || savedMascot === "yaoni") {
+        setActiveMascot(savedMascot);
+      }
+      const savedXp = Number(window.localStorage.getItem("genshu_companion_bond_xp_v1"));
+      if (Number.isFinite(savedXp) && savedXp >= 0) setBondXp(savedXp);
+      const rawStreak = window.localStorage.getItem("genshu_daily_seal_streak_v1");
+      if (rawStreak) {
+        const parsed = JSON.parse(rawStreak);
+        if (parsed && typeof parsed.count === "number") setSealStreak(parsed.count);
+      }
+    } catch {
+      // ignore
+    }
     setHydrated(true);
   }, [refreshLocalState, refreshAuthSession]);
 
@@ -408,6 +431,61 @@ export function AppHomeClient() {
       });
     }
   }, [selectedSignId, userChineseZodiac]);
+
+  useEffect(() => {
+    try {
+      setSealedToday(window.localStorage.getItem(`genshu_daily_attune_${dailyBriefing.dateKey}`) === "1");
+    } catch {
+      setSealedToday(false);
+    }
+  }, [dailyBriefing.dateKey]);
+
+  const handleSelectMascot = useCallback((id: MascotId) => {
+    setActiveMascot(id);
+    try {
+      window.localStorage.setItem("genshu_active_mascot_v1", id);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const handleAddBondXp = useCallback((delta: number) => {
+    setBondXp((prev) => {
+      const next = prev + delta;
+      try {
+        window.localStorage.setItem("genshu_companion_bond_xp_v1", String(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }, []);
+
+  const handleCompleteSettlingRitual = useCallback(
+    (modeLabel: string) => {
+      const key = `genshu_daily_attune_${dailyBriefing.dateKey}`;
+      const wasSealed = sealedToday;
+      setSealedToday(true);
+      handleAddBondXp(5);
+      try {
+        window.localStorage.setItem(key, "1");
+        if (!wasSealed) {
+          const raw = window.localStorage.getItem("genshu_daily_seal_streak_v1");
+          const prev = raw ? JSON.parse(raw) : { lastDate: "", count: 0 };
+          const nextCount = prev.lastDate === dailyBriefing.dateKey ? prev.count : (prev.count || 0) + 1;
+          setSealStreak(nextCount);
+          window.localStorage.setItem(
+            "genshu_daily_seal_streak_v1",
+            JSON.stringify({ lastDate: dailyBriefing.dateKey, count: nextCount })
+          );
+        }
+      } catch {
+        // ignore
+      }
+      toast.success(`已完成「${modeLabel}」定心落印，靈獸默契 +5`);
+    },
+    [dailyBriefing.dateKey, handleAddBondXp, sealedToday]
+  );
 
   const isNotifActive = notifSettings.enabled && notifPerm === "granted";
 
@@ -696,6 +774,22 @@ export function AppHomeClient() {
               notificationEnabled={isNotifActive}
               morningTime={notifSettings.morningTime || "08:00"}
               onOpenNotifications={() => setShowNotifModal(true)}
+              sealedTodayOverride={sealedToday}
+              onOpenSettlingRitual={() => setShowSettlingModal(true)}
+            />
+          </motion.div>
+
+          {/* 1.8. Interactive Mascot Trio Companion Dock (Pet, Jokes, Fortune Slip, Mood Empathy) */}
+          <motion.div {...fadeUp(0.05)}>
+            <CompanionDockCard
+              activeMascot={activeMascot}
+              onSelectMascot={handleSelectMascot}
+              bondXp={bondXp}
+              onAddBondXp={handleAddBondXp}
+              streakCount={sealStreak}
+              sealedToday={sealedToday}
+              onOpenSettlingRitual={() => setShowSettlingModal(true)}
+              activeName={activeName || undefined}
             />
           </motion.div>
 
@@ -1246,6 +1340,15 @@ export function AppHomeClient() {
             onVaultRestored={() => void refreshLocalState()}
           />
         )}
+
+        <MindSettlingRitualModal
+          open={showSettlingModal}
+          onClose={() => setShowSettlingModal(false)}
+          onComplete={handleCompleteSettlingRitual}
+          companionId={activeMascot}
+          streakCount={sealStreak}
+          sealedToday={sealedToday}
+        />
 
         {showNotifModal && (
           <PwaNotificationCenterModal

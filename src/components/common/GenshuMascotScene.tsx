@@ -19,6 +19,7 @@ import {
   type MascotMotionPreset,
   type MascotSceneId,
 } from "@/lib/mascot/genshuTrioProfile";
+import { MASCOT_JOKES_AND_ABSURD } from "@/lib/mascot/mascotCompanionBank";
 
 const SONG_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -162,6 +163,7 @@ export function GenshuMascotScene({
   const spec = MASCOT_SCENES[scene] ?? MASCOT_SCENES["home-morning"];
   const character = GENSHU_MASCOT_TRIO[spec.mascot];
   const banterPool = MASCOT_POKE_BANTER[spec.mascot];
+  const jokePool = MASCOT_JOKES_AND_ABSURD[spec.mascot];
 
   const [activeLine, setActiveLine] = useState<string>(spec.whispers[0] ?? "");
   const [lineSeq, setLineSeq] = useState(0);
@@ -169,6 +171,7 @@ export function GenshuMascotScene({
 
   const sceneCursorRef = useRef(0);
   const banterCursorRef = useRef(0);
+  const jokeCursorRef = useRef(0);
   const tapCountRef = useRef(0);
   const timerRef = useRef<number | null>(null);
   const pokeControls = useAnimationControls();
@@ -194,11 +197,15 @@ export function GenshuMascotScene({
     tapCountRef.current += 1;
     const tapNum = tapCountRef.current;
 
-    // Pick next dialogue: first 2 taps show scene-specific lines, then interleave
-    // witty character banter every 3rd tap so repeated poking stays fresh and funny.
+    // Pick next dialogue: rotate across scene whispers, playful animal banter,
+    // and goofy/absurd jokes so every tap feels lively, cute, and unpredictable.
     if (!whisper) {
-      const useBanter = tapNum >= 3 && tapNum % 3 === 0 && banterPool.length > 0;
-      if (useBanter) {
+      const slot = tapNum % 4;
+      if (slot === 0 && jokePool.length > 0) {
+        const line = jokePool[jokeCursorRef.current % jokePool.length];
+        jokeCursorRef.current += 1;
+        setActiveLine(line);
+      } else if (slot === 2 && banterPool.length > 0) {
         const line = banterPool[banterCursorRef.current % banterPool.length];
         banterCursorRef.current += 1;
         setActiveLine(line);
@@ -233,7 +240,7 @@ export function GenshuMascotScene({
     }
 
     if (timerRef.current) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setShowBubble(false), 4400);
+    timerRef.current = window.setTimeout(() => setShowBubble(false), 5200);
   };
 
   const bubbleAlignClass =
