@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from "framer-motion";
 import {
+  BookOpen,
   Flame,
   Heart,
   ScrollText,
@@ -14,6 +15,7 @@ import {
   GENSHU_MASCOT_TRIO,
   MASCOT_POKE_BANTER,
   type MascotId,
+  type MascotPoseKey,
 } from "@/lib/mascot/genshuTrioProfile";
 import {
   COMPANION_MOOD_OPTIONS,
@@ -29,12 +31,6 @@ import {
 const SONG_EASE = [0.22, 1, 0.36, 1] as const;
 
 const MASCOT_ORDER: readonly MascotId[] = ["xuanhu", "shuhe", "yaoni"];
-
-const MASCOT_ANIMAL_TAG: Record<MascotId, string> = {
-  xuanhu: "靈狐",
-  shuhe: "仙鶴",
-  yaoni: "瑞獸",
-};
 
 export interface CompanionDockCardProps {
   activeMascot: MascotId;
@@ -61,6 +57,8 @@ export function CompanionDockCard({
   const mascot = GENSHU_MASCOT_TRIO[activeMascot];
   const { tier, progressPct } = resolveCompanionBondTier(bondXp);
 
+  const [poseKey, setPoseKey] = useState<MascotPoseKey>("idle");
+  const [showDossier, setShowDossier] = useState(false);
   const [speechTag, setSpeechTag] = useState("書房陪伴中");
   const [speechLine, setSpeechLine] = useState<string>(
     MASCOT_POKE_BANTER[activeMascot][0]
@@ -77,24 +75,55 @@ export function CompanionDockCard({
   const feedbackIdRef = useRef(0);
   const spriteControls = useAnimationControls();
 
-  // Refresh greeting line when user switches active mascot
+  // Preload all 7 expressive poses for the active mascot for zero-flicker pose transitions
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    Object.values(mascot.poseSprites).forEach((src) => {
+      const img = new window.Image();
+      img.src = src;
+    });
+  }, [mascot.poseSprites]);
+
+  // Refresh greeting line & pose when user switches active mascot
   useEffect(() => {
     const pool = MASCOT_POKE_BANTER[activeMascot];
     const idx = banterCursorRef.current[activeMascot] % pool.length;
     banterCursorRef.current[activeMascot] += 1;
-    setSpeechTag(`${mascot.nameZh}報到`);
+    setPoseKey("idle");
+    setSpeechTag(`${mascot.nameZh} · ${mascot.species}`);
     setSpeechLine(pool[idx]);
-  }, [activeMascot, mascot.nameZh]);
+  }, [activeMascot, mascot.nameZh, mascot.species]);
 
-  const triggerBounce = (intense = false) => {
+  const triggerBounce = (style: "pet" | "joke" | "slip" | "mood") => {
     if (!prefersReduced) {
-      void spriteControls.start({
-        y: [0, intense ? -10 : -7, 1, -2, 0],
-        scaleX: [1, 1.1, 0.93, 1.03, 1],
-        scaleY: [1, 0.88, 1.08, 0.98, 1],
-        rotate: [0, intense ? -6 : 4.5, intense ? 5 : -3, 0],
-        transition: { duration: 0.44, ease: SONG_EASE },
-      });
+      if (style === "pet") {
+        void spriteControls.start({
+          y: [0, -11, 1, -4, 0],
+          scaleX: [1, 1.12, 0.92, 1.04, 1],
+          scaleY: [1, 0.87, 1.1, 0.97, 1],
+          rotate: [0, -6.5, 5.5, -2, 0],
+          transition: { duration: 0.48, ease: SONG_EASE },
+        });
+      } else if (style === "joke") {
+        void spriteControls.start({
+          rotate: [0, -8, 8, -5, 4, 0],
+          y: [0, -5, 0, -3, 0],
+          scale: [1, 1.05, 0.98, 1.03, 1],
+          transition: { duration: 0.52, ease: SONG_EASE },
+        });
+      } else if (style === "slip") {
+        void spriteControls.start({
+          y: [0, -9, 0, -5, 0],
+          scale: [1, 1.08, 0.96, 1.04, 1],
+          transition: { duration: 0.46, ease: SONG_EASE },
+        });
+      } else {
+        void spriteControls.start({
+          y: [0, -5, 0],
+          scale: [1, 1.05, 1],
+          transition: { duration: 0.36, ease: SONG_EASE },
+        });
+      }
     }
     try {
       if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
@@ -117,9 +146,10 @@ export function CompanionDockCard({
     const pool = MASCOT_PET_REACTIONS[activeMascot];
     const idx = petCursorRef.current[activeMascot] % pool.length;
     petCursorRef.current[activeMascot] += 1;
+    setPoseKey("happy");
     setSpeechTag("摸摸頭");
     setSpeechLine(pool[idx]);
-    triggerBounce(true);
+    triggerBounce("pet");
     onAddBondXp(2);
     showToastBadge("默契 +2");
   };
@@ -128,9 +158,10 @@ export function CompanionDockCard({
     const pool = MASCOT_JOKES_AND_ABSURD[activeMascot];
     const idx = jokeCursorRef.current[activeMascot] % pool.length;
     jokeCursorRef.current[activeMascot] += 1;
+    setPoseKey("joke");
     setSpeechTag("無厘頭冷笑話");
     setSpeechLine(pool[idx]);
-    triggerBounce(false);
+    triggerBounce("joke");
     onAddBondXp(1);
     showToastBadge("笑意 +1");
   };
@@ -139,6 +170,7 @@ export function CompanionDockCard({
     const slip = STUDY_FORTUNE_SLIPS[slipCursorRef.current % STUDY_FORTUNE_SLIPS.length];
     slipCursorRef.current += 1;
     setDrawnSlip(slip);
+    setPoseKey("scroll");
     setSpeechTag(`書房一言籤 · ${slip.rank}`);
     const prefix =
       activeMascot === "xuanhu"
@@ -147,7 +179,7 @@ export function CompanionDockCard({
         ? "嘎咕～銜來今日一言籤「"
         : "汪嗚！幫你叼出這支「";
     setSpeechLine(`${prefix}${slip.title}」：${slip.tip}`);
-    triggerBounce(true);
+    triggerBounce("slip");
     onAddBondXp(2);
     showToastBadge("抽籤 +2");
   };
@@ -159,21 +191,33 @@ export function CompanionDockCard({
     const idx = (moodCursorRef.current[key] ?? 0) % pool.length;
     moodCursorRef.current[key] = idx + 1;
     const moodMeta = COMPANION_MOOD_OPTIONS.find((m) => m.id === moodId);
+
+    const moodPose: MascotPoseKey =
+      moodId === "energetic"
+        ? "celebrate"
+        : moodId === "calm"
+        ? "zen"
+        : moodId === "tired" || moodId === "spaceout"
+        ? "sleep"
+        : "zen";
+    setPoseKey(moodPose);
     setSpeechTag(`心情回應 · ${moodMeta?.label ?? ""}`);
     setSpeechLine(pool[idx]);
-    triggerBounce(false);
+    triggerBounce("mood");
     onAddBondXp(1);
     showToastBadge("陪伴 +1");
   };
+
+  const activeSpriteSrc = mascot.poseSprites[poseKey] || mascot.avatarSrc;
 
   return (
     <section
       aria-label="書房靈獸陪伴閣"
       className="surface-card rounded-2xl border border-[var(--border-subtle)] p-4 sm:p-5 space-y-3.5"
     >
-      {/* Header: Title + Switchable Mascot Trio + Bond Tier */}
+      {/* Header: Title + Bond Tier + Switchable Mascot Trio + Character Dossier Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
+        <div className="flex items-center gap-2 min-w-0 flex-wrap">
           <h2 className="font-serif-editorial text-[14.5px] font-bold text-[var(--text-main)] tracking-[0.04em]">
             書房靈獸陪伴
           </h2>
@@ -188,41 +232,114 @@ export function CompanionDockCard({
           )}
         </div>
 
-        {/* Mascot Trio Switcher */}
-        <div className="inline-flex items-center gap-1 p-0.5 rounded-xl surface-elevated border border-[var(--border-subtle)]">
-          {MASCOT_ORDER.map((id) => {
-            const spec = GENSHU_MASCOT_TRIO[id];
-            const isSelected = id === activeMascot;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => onSelectMascot(id)}
-                className={`px-2 py-1 rounded-lg text-[11px] font-serif-editorial transition-colors cursor-pointer ${
-                  isSelected
-                    ? "bg-[var(--accent-brand)] text-white font-bold"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
-                }`}
-              >
-                {spec.nameZh}
-              </button>
-            );
-          })}
+        <div className="flex items-center gap-1.5">
+          {/* Mascot Trio Switcher */}
+          <div className="inline-flex items-center gap-1 p-0.5 rounded-xl surface-elevated border border-[var(--border-subtle)]">
+            {MASCOT_ORDER.map((id) => {
+              const spec = GENSHU_MASCOT_TRIO[id];
+              const isSelected = id === activeMascot;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => onSelectMascot(id)}
+                  className={`px-2 py-1 rounded-lg text-[11px] font-serif-editorial transition-colors cursor-pointer ${
+                    isSelected
+                      ? "bg-[var(--accent-brand)] text-white font-bold"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+                  }`}
+                >
+                  {spec.nameZh}
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowDossier((v) => !v)}
+            aria-expanded={showDossier}
+            className={`px-2 py-1 rounded-xl border text-[10.5px] font-serif-editorial inline-flex items-center gap-1 transition-colors cursor-pointer ${
+              showDossier
+                ? "pill-gold border-[var(--accent-gold)]/60 font-bold"
+                : "surface-elevated border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+            }`}
+          >
+            <BookOpen className="w-3 h-3" />
+            <span className="hidden sm:inline">檔案</span>
+          </button>
         </div>
       </div>
 
-      {/* Mascot Avatar + Live Speech Bubble */}
+      {/* Expandable Mascot Character Bible Dossier */}
+      <AnimatePresence>
+        {showDossier && (
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
+            transition={{ duration: 0.24, ease: SONG_EASE }}
+            className="overflow-hidden"
+          >
+            <div className="rounded-xl surface-elevated border border-[var(--accent-gold)]/35 p-3.5 space-y-2 text-[11.5px]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span className="font-serif-editorial font-bold text-[var(--text-main)] text-xs">
+                    {mascot.nameZh}（{mascot.nameEn}）
+                  </span>
+                  <span className="text-[var(--text-muted)] ml-1.5 text-[11px]">
+                    {mascot.epithet}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1 flex-wrap">
+                  {mascot.verbalTics.map((tic) => (
+                    <span
+                      key={tic}
+                      className="px-1.5 py-0.5 rounded-md pill-brand text-[10px] font-serif-editorial"
+                    >
+                      {tic}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <p className="font-serif-editorial tone-gold text-[11.5px]">
+                {mascot.signatureMotto}
+              </p>
+              <p className="text-[var(--text-secondary)] leading-relaxed">
+                <span className="font-semibold text-[var(--text-main)]">專長職責：</span>
+                {mascot.domain}
+              </p>
+              <p className="text-[var(--text-secondary)] leading-relaxed">
+                <span className="font-semibold text-[var(--text-main)]">反差萌小秘密：</span>
+                {mascot.quirk}
+              </p>
+              <div className="flex flex-wrap gap-1.5 pt-0.5">
+                {mascot.favoriteThings.map((fav) => (
+                  <span
+                    key={fav}
+                    className="px-2 py-0.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[10px] text-[var(--text-muted)]"
+                  >
+                    {fav}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Mascot Multi-Pose Stage + Live Speech Bubble */}
       <div className="flex items-start gap-3.5 rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5">
         <div className="relative shrink-0">
           <button
             type="button"
             onClick={handlePet}
             aria-label={`摸摸${mascot.nameZh}`}
-            className="relative w-16 h-16 sm:w-[70px] sm:h-[70px] flex items-center justify-center cursor-pointer select-none focus:outline-none"
+            className="relative w-16 h-16 sm:w-[74px] sm:h-[74px] flex items-center justify-center cursor-pointer select-none focus:outline-none"
           >
             <motion.img
-              src={mascot.avatarSrc}
-              alt={`${mascot.nameZh}（${MASCOT_ANIMAL_TAG[activeMascot]}）`}
+              src={activeSpriteSrc}
+              alt={`${mascot.nameZh}（${mascot.species}）`}
               animate={spriteControls}
               className="w-full h-full object-contain pointer-events-none select-none"
             />
@@ -278,7 +395,7 @@ export function CompanionDockCard({
 
           {activeName && (
             <p className="text-[10px] text-[var(--text-muted)]">
-              {mascot.nameZh}正陪著{activeName}在玄樞書房小憩，點下方按鈕互動或隨時來做定心呼吸。
+              {mascot.nameZh}正陪著{activeName}在玄樞書房小憩，點按鈕或直接戳牠都會變換不同姿勢喔。
             </p>
           )}
         </div>

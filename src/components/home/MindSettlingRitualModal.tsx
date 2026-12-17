@@ -12,11 +12,9 @@ import {
   Wind,
   X,
 } from "lucide-react";
-import { GenshuMascotScene } from "@/components/common/GenshuMascotScene";
 import {
   GENSHU_MASCOT_TRIO,
   type MascotId,
-  type MascotSceneId,
 } from "@/lib/mascot/genshuTrioProfile";
 import { MASCOT_SETTLE_PRAISE } from "@/lib/mascot/mascotCompanionBank";
 
@@ -340,16 +338,15 @@ export function MindSettlingRitualModal({
       : (cycleIndex + (phase === "inhale" ? 0.33 : phase === "hold" ? 0.66 : 0.95)) /
         breathCfg.cycles;
 
-  const mascotScene: MascotSceneId =
+  // Strictly keep the SAME companion across idle -> active -> complete (zero species-swap!)
+  const companionPoseSrc =
     phase === "complete"
-      ? "briefing-stamped"
+      ? companion.poseSprites.happy
       : phase !== "idle"
-      ? "briefing-charging"
-      : companionId === "xuanhu"
-      ? "home-dusk"
-      : companionId === "shuhe"
-      ? "zen-rest"
-      : "briefing-steady";
+      ? companionId === "yaoni"
+        ? "/mascot/yaoni-seal-charge.png"
+        : companion.poseSprites.zen
+      : companion.poseSprites.idle;
 
   const circumference = 2 * Math.PI * 82;
 
@@ -611,11 +608,29 @@ export function MindSettlingRitualModal({
 
             {/* Companion Presence Strip */}
             <div className="flex items-center gap-3 rounded-xl surface-elevated border border-[var(--border-subtle)] px-3.5 py-2.5">
-              <GenshuMascotScene
-                scene={mascotScene}
-                size={50}
-                active={phase !== "idle"}
-                interactive={false}
+              <motion.img
+                key={companionPoseSrc}
+                src={companionPoseSrc}
+                alt={companion.nameZh}
+                animate={
+                  prefersReduced
+                    ? undefined
+                    : phase === "complete"
+                    ? { y: [0, -7, 0], rotate: [-3, 3, 0], scale: [1, 1.07, 1] }
+                    : phase === "inhale"
+                    ? { scale: 1.08, y: -3 }
+                    : phase === "exhale"
+                    ? { scale: 0.96, y: 1 }
+                    : { y: [0, -3, 0] }
+                }
+                transition={
+                  phase === "complete"
+                    ? { duration: 0.7, ease: SONG_EASE }
+                    : phase === "inhale" || phase === "exhale"
+                    ? { duration: ringDuration, ease: "easeInOut" }
+                    : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }
+                }
+                className="w-14 h-14 object-contain shrink-0 select-none pointer-events-none"
               />
               <div className="min-w-0 flex-1 space-y-0.5">
                 <div className="flex items-center gap-1.5 text-[11px]">

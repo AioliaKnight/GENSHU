@@ -26,17 +26,36 @@ export type MascotMotionPreset =
   | "tea-steam"
   | "orbit-gaze"
   | "seal-charge"
-  | "lantern-sway";
+  | "lantern-sway"
+  | "giggle-shake"
+  | "happy-spin-hop"
+  | "zen-ripple"
+  | "head-bob-wink";
 
 export type MascotAccent = "celadon" | "gold" | "cinnabar";
+
+export type MascotPoseKey =
+  | "idle"
+  | "happy"
+  | "joke"
+  | "scroll"
+  | "zen"
+  | "sleep"
+  | "celebrate";
 
 export interface MascotCharacterSpec {
   id: MascotId;
   nameZh: string;
   nameEn: string;
+  species: string;
   epithet: string;
   domain: string;
   avatarSrc: string;
+  verbalTics: readonly string[];
+  signatureMotto: string;
+  favoriteThings: readonly string[];
+  quirk: string;
+  poseSprites: Record<MascotPoseKey, string>;
   traits: readonly string[];
   personality: string;
 }
@@ -46,46 +65,88 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
     id: "xuanhu",
     nameZh: "玄小狐",
     nameEn: "Xuan-Hu",
+    species: "宋窯青瓷單尾靈狐",
     epithet: "宋窯青瓷・單尾伴讀靈狐",
-    domain: "推演、六爻占卦、塔羅問事與星軌洞察",
+    domain: "六爻占卦、塔羅問事、八字紫微與星軌洞察",
     avatarSrc: "/mascot/xuanhu-front.png",
+    verbalTics: ["嚶嗚", "嗷嗚", "咻咻", "呼嚕嚕"],
+    signatureMotto: "「嚶嗚～天機不是用來嚇人的，是用來讓你走得更從容的！」",
+    favoriteThings: ["把唯一一條蓬鬆大尾巴梳到發亮", "深夜泡青瓷烏龍配古籍", "用冷笑話化解主人的焦慮"],
+    quirk: "嘴上說自己是最冷靜的書房軍師，一被摸耳朵後面就會瞬間破功呼嚕嚕翻尾巴。",
+    poseSprites: {
+      idle: "/mascot/xuanhu-front.png",
+      happy: "/mascot/xuanhu-joy-hop.png",
+      joke: "/mascot/xuanhu-head-tilt.png",
+      scroll: "/mascot/xuanhu-star-scroll.png",
+      zen: "/mascot/xuanhu-zen-tea.png",
+      sleep: "/mascot/xuanhu-sleep-curl.png",
+      celebrate: "/mascot/xuanhu-lantern-guide.png",
+    },
     traits: [
       "嚴格單尾設計：僅一條蓬鬆大尾，尾尖淡硃砂（#DC6046）",
       "雙耳內側施汝窯青瓷釉色（#3A6D66），頸繫青瓷緞帶領結",
       "額心淡硃砂印、頭頂懸浮古茶金細星環（#82602d）",
     ],
     personality:
-      "機敏好奇、愛護自己蓬鬆大尾巴的書房參謀，講求理性印證、絕不宿命恐嚇，偶爾會用輕鬆冷幽默化解焦慮。",
+      "機敏毒舌中帶著滿滿溫柔的書房參謀，講求多脈交叉印證、絕不宿命恐嚇；平常愛擺高深架子，其實最愛講狐狸諧音梗哄你笑。",
   },
   shuhe: {
     id: "shuhe",
     nameZh: "樞小鶴",
     nameEn: "Shu-He",
+    species: "丹頂銜卷小仙鶴",
     epithet: "丹頂銜卷・天時報訊幼鶴",
-    domain: "開卷儀式、晨間黃曆、節氣星訊與知識導覽",
+    domain: "開卷四步儀式、晨間黃曆、節氣星訊與知識導覽",
     avatarSrc: "/mascot/shuhe-front.png",
+    verbalTics: ["嘎咕", "啾啾", "咕嚕咕嚕", "噗嚕噗嚕", "唳"],
+    signatureMotto: "「啾啾！好時辰我幫你盯著，你只管帶著好心情出門就行！」",
+    favoriteThings: ["單腳站立假裝自己是青瓷雕像", "準時清晨拍翅膀快遞今日星訊", "炫耀天生不掉漆的丹頂紅冠"],
+    quirk: "最在意別人說自己圓滾滾像湯圓，會立刻激動拍翅膀強調「這是羽毛蓬鬆不是胖啦嘎咕！」",
+    poseSprites: {
+      idle: "/mascot/shuhe-front.png",
+      happy: "/mascot/shuhe-happy-laugh.png",
+      joke: "/mascot/shuhe-one-leg.png",
+      scroll: "/mascot/shuhe-scroll-carry.png",
+      zen: "/mascot/shuhe-tea-pour.png",
+      sleep: "/mascot/shuhe-sleep-puff.png",
+      celebrate: "/mascot/shuhe-wing-flap.png",
+    },
     traits: [
       "圓潤蓬鬆幼鶴體態，頭頂天然淡硃砂丹頂紅冠",
       "雙翼與尾羽末梢暈染汝窯青瓷，輕拍翅膀時靈動俏皮",
       "頸間懸掛古茶金袖珍星盤羅盤，常銜古卷報訊",
     ],
     personality:
-      "準時熱忱、有點小碎念又超講義氣的報時小管家，擅長把複雜星象講成白話小抄，陪新手輕鬆開卷。",
+      "準時熱忱、愛碎念又超講義氣的報時小管家，擅長把複雜天文黃曆翻成三秒看懂的白話小抄，陪新手零壓力開卷。",
   },
   yaoni: {
     id: "yaoni",
     nameZh: "窯小猊",
     nameEn: "Yao-Ni",
+    species: "宋窯雲紋小瑞獸",
     epithet: "宋窯雲紋・護案定心小瑞獸",
-    domain: "每日定心落印、低潮安撫、合盤守護與靜心留白",
+    domain: "每日定心儀式、靜心木魚、低潮安撫與合盤守護",
     avatarSrc: "/mascot/yaoni-front.png",
+    verbalTics: ["汪嗚", "嗷嗚", "哼唧", "嗚哇", "呼嚕嚕"],
+    signatureMotto: "「汪嗚！煩惱通通交給我擋在門外，你先揉我肚皮三秒消消氣！」",
+    favoriteThings: ["抱著硃砂定心印當暖暖包", "四腳朝天翻肚皮討摸下巴", "陪主人敲木魚把雜念通通敲散"],
+    quirk: "雖然自稱威風凜凜的宋代護案瑞獸，但只要聽到吃飯或被稱讚可愛就會立刻忘記威嚴、尾巴搖成電風扇。",
+    poseSprites: {
+      idle: "/mascot/yaoni-front.png",
+      happy: "/mascot/yaoni-beaming-smile.png",
+      joke: "/mascot/yaoni-paws-up.png",
+      scroll: "/mascot/yaoni-orb-hug.png",
+      zen: "/mascot/yaoni-zen-meditate.png",
+      sleep: "/mascot/yaoni-big-yawn.png",
+      celebrate: "/mascot/yaoni-seal-celebrate.png",
+    },
     traits: [
       "融合幼犬親和與宋代青瓷香爐瑞獸（狻猊），青瓷捲雲紋圍領與垂耳尖",
       "單一捲雲小尾、額心淡硃砂印與頭頂懸浮古茶金小環",
       "情緒飽滿，會舉爪、翻肚打滾、捂嘴打哈欠並忠誠守護硃砂印",
     ],
     personality:
-      "忠誠療癒又帶反差萌的案頭守護者，順風時陪你歡呼，累的時候直接翻肚討拍，幫你把煩惱擋在門外。",
+      "忠誠療癒又帶反差萌的案頭小保鑣，順風時比你還開心、低潮時直接翻肚貼貼，永遠無條件站在你這邊。",
   },
 };
 
@@ -437,97 +498,85 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "onboarding-step1": {
     id: "onboarding-step1",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-front.png",
+    imageSrc: "/mascot/shuhe-three-quarter.png",
     title: "立名定儀",
     category: "開卷儀式",
-    motion: "float-breathe",
+    motion: "wing-flutter",
     accent: "celadon",
     whispers: [
-      "先告訴我怎麼稱呼你吧！寫本名、暱稱，甚至江湖名號都可以喔。",
-      "想保持神祕留白也沒問題，我會恭恭敬敬叫你一聲「緣主」。",
-      "這個名字會印在你的專屬典藏字卡上，寫一個看了會開心稱呼吧！",
-      "紙筆都鋪平了，只等你落下第一筆名號就正式開卷囉。",
-      "放心，你的資料都安安靜靜待在你的裝置裡，我嘴巴很緊的。",
+      "啾啾！歡迎來到玄樞書房，先告訴本鶴怎麼稱呼你吧，小名或英文名都可以喔。",
+      "嘎咕～你的名字會刻進專屬命書扉頁，本鶴已經把毛筆跟卷軸都準備好啦！",
+      "噗嚕噗嚕！一筆落名，十脈檔案就準備為你展開囉。",
     ],
   },
   "onboarding-step2": {
     id: "onboarding-step2",
-    mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-head-tilt.png",
+    mascot: "shuhe",
+    imageSrc: "/mascot/shuhe-scroll-peek.png",
     title: "生辰推演",
     category: "開卷儀式",
-    motion: "compass-tilt",
+    motion: "head-bob-wink",
     accent: "gold",
     whispers: [
-      "國曆農曆我都會自動換算，不用自己翻萬年曆翻到眼花喔。",
-      "出生那天的星光排列，藏著你與生俱來的天賦小外掛。",
-      "歪頭思考中……只要填好年月日，十套東西方系統就會同時動起來！",
-      "放心填，我絕對不會把你的年齡拿去到處廣播的，這點狐格我還有。",
-      "每一組生日都是獨一無二的密碼，來看看你的先天底色長怎樣吧。",
+      "嘎咕～這一天就是你與宇宙星軌簽約的起點，國曆或農曆本鶴都能精準換算！",
+      "啾啾！出生日期填好之後，干支節氣跟星盤位置馬上就會就定位喔。",
+      "咕嚕咕嚕，連潤月跟二十四節氣交接點本鶴都有特別檢查，放心交給我！",
     ],
   },
   "onboarding-step3": {
     id: "onboarding-step3",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-tea-pour.png",
+    imageSrc: "/mascot/shuhe-star-compass.png",
     title: "時辰校時",
     category: "開卷儀式",
-    motion: "peek-sway",
-    accent: "gold",
+    motion: "compass-tilt",
+    accent: "celadon",
     whispers: [
-      "忘記幾點出生也沒關係！開啟「未知時辰模式」一樣算得超精準。",
-      "先喝口茶慢慢想，晝夜天光弧會即時幫你對照古典十二時辰喔。",
-      "如果只記得「大概吃飯時間」或「半夜」，也能先選個接近的區間。",
-      "時辰決定了你與世界互動的微調濾鏡，就算不知道也不會被扣分啦。",
-      "我邊倒茶邊等你，完全不用趕，選到最安心的選項再往下一步就好。",
+      "啾啾！不知道確切出生時間也完全沒關係，勾選「不確定時辰」就能安全切換三柱模式喔。",
+      "嘎咕～有時辰的話就能進一步算出上升星座、紫微命宮與真太陽時精確校準！",
+      "噗嚕噗嚕，本鶴頸上的茶金星盤正在對時中，一步一步來別緊張。",
     ],
   },
   "onboarding-step4": {
     id: "onboarding-step4",
-    mascot: "yaoni",
-    imageSrc: "/mascot/yaoni-floor-peek.png",
+    mascot: "shuhe",
+    imageSrc: "/mascot/shuhe-cloud-glide.png",
     title: "經緯定盤",
     category: "開卷儀式",
-    motion: "peek-sway",
+    motion: "float-breathe",
     accent: "celadon",
     whispers: [
-      "偷偷探頭看！選好出生城市，真太陽時跟星盤宮位就全部對齊囉。",
-      "最後一步啦！選完地點馬上就能揭開你的專屬天賦字卡，超期待！",
-      "不同經緯度的太陽角度都不一樣，我們連這點小細節都幫你算進去了。",
-      "找不到小鎮的話，選最近的大城市就完全夠準囉！",
-      "我已經把硃砂印準備好了，就等這一步按下去幫你蓋章開盤！",
+      "唳～選好出生城市，本鶴飛過去幫你校準當地經度與真太陽時差！",
+      "嘎咕～就差最後這一步囉，選完馬上替你把十脈大門推開！",
+      "啾啾！不管你出生在台北、東京還是地球另一端，星盤都能精準對位。",
     ],
   },
   "onboarding-calibrating": {
     id: "onboarding-calibrating",
-    mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-star-scroll.png",
+    mascot: "shuhe",
+    imageSrc: "/mascot/shuhe-wing-flap.png",
     title: "十脈校準",
     category: "開卷儀式",
-    motion: "orbit-gaze",
+    motion: "wing-flutter",
     accent: "gold",
     whispers: [
-      "東西方十套系統同步開機中！我爪子敲算盤的速度已經冒煙了。",
-      "真太陽時校準、NASA 星曆比對、六十五部典籍檢索……馬上好！",
-      "這些全都是嚴謹的確定性天文與古典演算法，絕不是隨便亂抽籤喔。",
-      "眨個眼的工夫，你的專屬人生原廠手冊就要熱騰騰出爐囉。",
-      "星軌對齊中，請稍候三秒，好戲立刻登場！",
+      "噗嚕噗嚕！正在同步演算八字、紫微、西洋星盤、人類圖與基因天命，快好啦！",
+      "啾啾！六十七部古籍知識庫全速運轉中，本鶴翅膀都快拍出殘影了！",
+      "嘎咕～再給我兩秒鐘，正在把你的專屬天賦亮點裝訂成冊！",
     ],
   },
   "onboarding-reveal": {
     id: "onboarding-reveal",
-    mascot: "yaoni",
-    imageSrc: "/mascot/yaoni-orb-hug.png",
+    mascot: "shuhe",
+    imageSrc: "/mascot/shuhe-happy-laugh.png",
     title: "揭盤賀喜",
     category: "開卷儀式",
-    motion: "joy-bounce",
+    motion: "happy-spin-hop",
     accent: "cinnabar",
     whispers: [
-      "登登登登！專屬典藏字卡鐫刻完成，快存起來炫耀一下吧！",
-      "恭喜正式成為玄樞書房的貴賓，三隻靈獸以後就跟你混啦。",
-      "這張字卡超級適合截圖收藏，點下方按鈕就能看完整十脈總論喔。",
-      "開盤大吉！原來你的天賦組合這麼有意思，我都忍不住多看兩眼。",
-      "第一頁翻開囉，接下來就讓我們陪你把人生劇本讀得更輕鬆吧！",
+      "啾啾！大功告成！這就是專屬於你的十脈天賦總覽，快來認識閃閃發亮的自己！",
+      "嘎咕～歡迎正式入住玄樞書房！以後每天早上的星訊跟黃曆都包在本鶴身上！",
+      "噗嚕噗嚕！本鶴跟玄小狐、窯小猊一起替你歡呼，開卷大吉！",
     ],
   },
 
@@ -566,18 +615,16 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   },
   "iching-complete": {
     id: "iching-complete",
-    mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-happy-laugh.png",
+    mascot: "xuanhu",
+    imageSrc: "/mascot/xuanhu-joy-hop.png",
     title: "六爻成卦",
     category: "占卜儀式",
-    motion: "joy-bounce",
-    accent: "gold",
+    motion: "happy-spin-hop",
+    accent: "cinnabar",
     whispers: [
-      "六爻成卦啦！世應關係跟三十日應期小抄我都幫你畫好重點了。",
-      "有動爻的地方就是破局關鍵，快去看看爻辭給了什麼神助攻！",
-      "卦象展開囉，不管吉凶，看懂下一步怎麼出牌才是最賺的。",
-      "辛苦搖了六次，手痠了嗎？答案已經乖乖排隊等你翻閱啦！",
-      "這卦很有意思呢，記得順便對照一下變卦的後續走向喔。",
+      "嗷嗚！六爻已成！本狐馬上幫你把本卦、變卦跟用神世應拆解得清清楚楚！",
+      "嚶嗚～銅錢落定囉！快來看看這支卦象藏了什麼關鍵轉機與行動提示。",
+      "咻咻～大尾巴一甩，六爻排盤完成！好壞都是提醒，重點在怎麼順勢而為。",
     ],
   },
   "tarot-question": {
@@ -599,33 +646,29 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "tarot-shuffle": {
     id: "tarot-shuffle",
     mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-side.png",
+    imageSrc: "/mascot/xuanhu-lantern-guide.png",
     title: "洗牌定念",
     category: "占卜儀式",
-    motion: "float-breathe",
+    motion: "lantern-sway",
     accent: "gold",
     whispers: [
-      "刷刷刷……深呼吸三次，等一下第一眼看順眼的那張牌就是它！",
-      "洗牌時放輕鬆，不要太用力盯著牌背，直覺喜歡輕鬆的氣氛。",
-      "七十八張牌正在重新排隊，屬於此刻的鏡像馬上就會浮出來。",
-      "心靜下來，雜念交給我用尾巴掃到旁邊去。",
-      "好了好了，牌組充滿能量了，準備交給你的手指做決定！",
+      "呼嚕嚕……本狐提著小燈幫你照亮牌背，跟著直覺挑最有感覺的那幾張吧。",
+      "嚶嗚～別用邏輯硬算要選哪一張，第一眼吸住你目光的那張通常最準喔。",
+      "咻咻，心裡默念你的問題三次，選牌的時候放輕鬆就好。",
     ],
   },
   "tarot-drawn": {
     id: "tarot-drawn",
-    mascot: "yaoni",
-    imageSrc: "/mascot/yaoni-paws-up.png",
+    mascot: "xuanhu",
+    imageSrc: "/mascot/xuanhu-star-scroll.png",
     title: "牌陣揭曉",
     category: "占卜儀式",
-    motion: "joy-bounce",
+    motion: "happy-spin-hop",
     accent: "cinnabar",
     whispers: [
-      "雙爪舉高高！牌陣揭曉囉，元素尊貴跟心理洞察都熱騰騰端上來了！",
-      "抽到逆位先別嚇到喔，逆位通常只是能量還在內心慢慢發酵啦。",
-      "哇，這組牌面的互動好有故事感，快點開牌義慢慢品嚐！",
-      "每張牌都是一面溫柔的小鏡子，照見你現在最需要聽見的話。",
-      "選得超有靈感！看完解讀後，選一個最小也最容易做的行動試試吧。",
+      "嗷嗚！牌面揭曉啦！本狐幫你把正逆位牌義、元素流向跟現實建議通通整理好了。",
+      "嚶嗚～就算抽到逆位也別緊張，逆位往往只是提醒你換個節奏或補好細節喔。",
+      "咻咻～來看看這組牌陣怎麼映照你心裡早就隱約知道的答案吧！",
     ],
   },
 
@@ -649,7 +692,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "ziwei-palace": {
     id: "ziwei-palace",
     mascot: "xuanhu",
-    imageSrc: "/mascot/xuanhu-back.png",
+    imageSrc: "/mascot/xuanhu-three-quarter.png",
     title: "紫微十二宮",
     category: "十脈工坊",
     motion: "orbit-gaze",
@@ -681,7 +724,7 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
   "qimen-plate": {
     id: "qimen-plate",
     mascot: "shuhe",
-    imageSrc: "/mascot/shuhe-side.png",
+    imageSrc: "/mascot/shuhe-one-leg.png",
     title: "奇門遁甲盤",
     category: "十脈工坊",
     motion: "compass-tilt",

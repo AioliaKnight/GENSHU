@@ -114,6 +114,33 @@ function getMotionForPreset(preset: MascotMotionPreset, active: boolean): Target
         rotate: [-2.4, 2.4, -2.4],
         transition: { duration: 3.1, repeat: Infinity, ease: "easeInOut" },
       };
+    case "giggle-shake":
+      return {
+        y: [0, -3.5, 0, -2.5, 0],
+        rotate: [-3.5, 3.5, -2.5, 2.5, 0],
+        scale: [1, 1.04, 0.98, 1.03, 1],
+        transition: { duration: active ? 0.95 : 1.8, repeat: Infinity, ease: "easeInOut" },
+      };
+    case "happy-spin-hop":
+      return {
+        y: [0, -9, 1, -4, 0],
+        scaleX: [1, 0.94, 1.07, 0.98, 1],
+        scaleY: [1, 1.08, 0.93, 1.03, 1],
+        rotate: [0, -4, 4, -2, 0],
+        transition: { duration: active ? 0.95 : 1.75, repeat: Infinity, ease: "easeInOut" },
+      };
+    case "zen-ripple":
+      return {
+        scale: [0.97, 1.045, 0.97],
+        y: [0, -3, 0],
+        transition: { duration: 3.8, repeat: Infinity, ease: "easeInOut" },
+      };
+    case "head-bob-wink":
+      return {
+        rotate: [-4.5, 4.5, -2.5, 2.5, -4.5],
+        y: [0, -3, 0, -2, 0],
+        transition: { duration: 2.3, repeat: Infinity, ease: "easeInOut" },
+      };
     case "float-breathe":
     default:
       return {

@@ -2,6 +2,16 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.80] - 2026-12-17
+### 三靈獸流程一致性全面修復、42 張全姿勢啟用與角色個性立體化升級
+- **跨頁面與儀式吉祥物錯亂全面歸零 (`genshuTrioProfile.ts` + `MindSettlingRitualModal.tsx`)**：
+  - **六爻銅錢占卦**（`iching-ready` → `iching-casting` → `iching-complete`）：統一全程由 **玄小狐** 主持，修正原本最後一幕突變為樞小鶴的錯亂，改採 `xuanhu-joy-hop.png` 與 `happy-spin-hop` 動畫及靈狐專屬語氣。
+  - **塔羅牌陣儀式**（`tarot-question` → `tarot-shuffle` → `tarot-drawn`）：統一全程由 **玄小狐** 主持，洗牌升級為提燈引路（`xuanhu-lantern-guide.png`），揭牌修正為星卷揭曉（`xuanhu-star-scroll.png`），不再於最後突變為窯小猊。
+  - **開卷四步儀式**（`onboarding-step1..4` → `calibrating` → `reveal`）：統一全程由開卷主司 **樞小鶴** 引導，串聯銜卷、窺卷、星盤校時、滑翔定盤、振翅校準與歡笑賀喜，杜絕三靈獸隨機跳轉。
+  - **定心儀式視窗**：全程嚴格跟隨使用者選定的陪伴靈獸切換靜心、吐納與慶祝姿勢，零跨物種突變。
+- **新增 4 組專屬動態預設與多姿勢即時切換 (`GenshuMascotScene.tsx` + `CompanionDockCard.tsx`)**：新增 `giggle-shake`、`happy-spin-hop`、`zen-ripple`、`head-bob-wink` 動畫；靈獸陪伴閣升級為 7 種預載零閃爍姿勢（`idle / happy / joke / scroll / zen / sleep / celebrate`），每次摸頭、講笑話、抽籤與心情回饋皆同步切換對應姿勢與動作。
+- **角色設定與 UI 立體化**：擴充 `GENSHU_MASCOT_TRIO` 完整角色檔案（物種、專屬語助詞標籤、座右銘、喜好清單與反差萌小秘密），並於陪伴閣內建可展開「靈獸檔案」小卡。
+
 ## [v11.79] - 2026-12-17
 ### APP 首頁靈獸陪伴互動升級、150+ 動物語助詞搞笑語錄擴充與沉浸式定心儀式
 - **沉浸式定心儀式視窗 (`MindSettlingRitualModal.tsx` + `DailyBriefingCard.tsx`)**：取代原本長按 0.62 秒即結束的單薄落印，升級為支援 **3 種互動模式** 的書房定心儀式——「三息定心（30 秒 4-2-4 呼吸）」、「深沉歸息（56 秒 4-4-6 呼吸）」與「靜心木魚（9 響互動敲擊，搭配浮現書法靜字與青瓷擴散波紋）」，內建純 Web Audio API 頌缽／木魚清音（可靜音切換）、同步呼吸光環動畫、連續定心天數紀錄與硃砂落印慶祝，且當日落印後仍可隨時重複練習。
