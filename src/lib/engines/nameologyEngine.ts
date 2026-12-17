@@ -328,26 +328,51 @@ export function analyzeNameology(
     25
   );
 
-  // Pillar 3: 八字喜用補益 (Max 30 pts)
+  // Pillar 3: 八字喜用補益 (Max 30 pts — length-normalized so 2/3/4-char names compete fairly)
   let baziFitRaw = 16; // neutral midpoint
   const charHitsXi: ElementName[] = [];
   const gridHitsXi: ElementName[] = [];
   const hitsXiYong: ElementName[] = [];
   const hitsJiShen: ElementName[] = [];
 
+  let surnameDeltaSum = 0;
+  let surnameCharTotal = 0;
+  let givenDeltaSum = 0;
+  let givenCharTotal = 0;
+
   profiles.forEach((p, idx) => {
     const isSurnameChar = idx < surnameCount;
-    if (xiYong.includes(p.element)) {
-      const isPrimary = xiYong[0] === p.element;
-      baziFitRaw += isSurnameChar ? 2 : isPrimary ? 5.5 : 4;
-      if (!charHitsXi.includes(p.element)) charHitsXi.push(p.element);
-      if (!hitsXiYong.includes(p.element)) hitsXiYong.push(p.element);
-    } else if (jiShen.includes(p.element)) {
-      // Do NOT harshly penalize immutable ancestral surname characters
-      baziFitRaw -= isSurnameChar ? 0.5 : 3.5;
-      if (!hitsJiShen.includes(p.element)) hitsJiShen.push(p.element);
+    if (isSurnameChar) {
+      surnameCharTotal += 1;
+      if (xiYong.includes(p.element)) {
+        surnameDeltaSum += 2.0;
+        if (!charHitsXi.includes(p.element)) charHitsXi.push(p.element);
+        if (!hitsXiYong.includes(p.element)) hitsXiYong.push(p.element);
+      } else if (jiShen.includes(p.element)) {
+        // Do NOT harshly penalize immutable ancestral surname characters
+        surnameDeltaSum -= 0.5;
+        if (!hitsJiShen.includes(p.element)) hitsJiShen.push(p.element);
+      }
+    } else {
+      givenCharTotal += 1;
+      if (xiYong.includes(p.element)) {
+        const isPrimary = xiYong[0] === p.element;
+        givenDeltaSum += isPrimary ? 10.0 : 7.5;
+        if (!charHitsXi.includes(p.element)) charHitsXi.push(p.element);
+        if (!hitsXiYong.includes(p.element)) hitsXiYong.push(p.element);
+      } else if (jiShen.includes(p.element)) {
+        givenDeltaSum -= 7.5;
+        if (!hitsJiShen.includes(p.element)) hitsJiShen.push(p.element);
+      }
     }
   });
+
+  if (surnameCharTotal > 0) {
+    baziFitRaw += surnameDeltaSum / surnameCharTotal;
+  }
+  if (givenCharTotal > 0) {
+    baziFitRaw += givenDeltaSum / givenCharTotal;
+  }
 
   // Grid WuXing alignment (TianGe gets bonus if matching XiYong, zero penalty for JiShen!)
   const gridWeights: { label: string; el: ElementName; gain: number; penalty: number }[] = [
@@ -367,7 +392,7 @@ export function analyzeNameology(
       if (!hitsJiShen.includes(gw.el)) hitsJiShen.push(gw.el);
     }
   }
-  const baziFitScore = clamp(baziFitRaw, 4, 30);
+  const baziFitScore = clamp(Math.round(baziFitRaw), 4, 30);
 
   // Pillar 4: 生肖字根實查 (Max 15 pts)
   const zodiacScore = zodiacAudit ? zodiacAudit.fitScore : 10;

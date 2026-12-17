@@ -407,10 +407,12 @@ export function evaluateZodiacNameFit(
     }
   }
 
-  let fitScore = 10; // Neutral baseline out of 15
-  fitScore += matchedGoodChars.length * 2.5;
-  fitScore -= matchedBadChars.length * 3.5;
-  fitScore = Math.min(15, Math.max(3, Math.round(fitScore)));
+  // Length-normalized ratio scoring so 1-char, 2-char & 3-char given names share the exact same 3..15 scale
+  const totalGiven = Math.max(1, givenChars.length);
+  const goodRatio = matchedGoodChars.length / totalGiven;
+  const badRatio = matchedBadChars.length / totalGiven;
+  let fitScore = Math.round(10 + goodRatio * 5 - badRatio * 7);
+  fitScore = Math.min(15, Math.max(3, fitScore));
 
   const grade: ZodiacNameEvaluation["grade"] =
     fitScore >= 13

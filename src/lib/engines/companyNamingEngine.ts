@@ -201,34 +201,39 @@ function getElementRelation(
 } {
   if (brandEls.length === 0) return { relation: "互補調和", score: 70 };
   let points = 0;
-  let hasGen = false;
-  let hasSame = false;
-  let hasClash = false;
+  let genCount = 0;
+  let sameCount = 0;
+  let clashCount = 0;
 
   for (const el of brandEls) {
     if (el === targetPrimary || el === targetSecondary) {
       points += 26;
-      hasSame = true;
+      sameCount += 1;
     } else if (
       ELEMENT_GENERATES[el] === targetPrimary ||
       ELEMENT_GENERATES[targetPrimary] === el ||
       ELEMENT_GENERATES[el] === targetSecondary
     ) {
       points += 28;
-      hasGen = true;
+      genCount += 1;
     } else if (ELEMENT_CONTROLS[el] === targetPrimary) {
       points += 10;
-      hasClash = true;
+      clashCount += 1;
     } else {
       points += 18;
     }
   }
 
-  const avg = Math.min(100, Math.round((points / brandEls.length) * 3.45));
-  if (hasGen && !hasClash) return { relation: "相生旺業", score: Math.max(82, avg) };
-  if (hasSame && !hasClash) return { relation: "五行比和", score: Math.max(78, avg) };
-  if (hasClash && !hasGen && !hasSame) return { relation: "需防剋耗", score: Math.min(62, avg) };
-  return { relation: "互補調和", score: Math.max(70, avg) };
+  const total = brandEls.length;
+  const genRatio = genCount / total;
+  const posRatio = (genCount + sameCount) / total;
+  const clashRatio = clashCount / total;
+  const avg = Math.min(100, Math.max(46, Math.round((points / total) * 3.45)));
+
+  if (clashRatio > 0 && posRatio === 0) return { relation: "需防剋耗", score: Math.min(60, avg) };
+  if (genRatio >= 0.45 && clashRatio === 0) return { relation: "相生旺業", score: Math.max(80, avg) };
+  if (posRatio >= 0.5 && clashRatio === 0) return { relation: "五行比和", score: Math.max(76, avg) };
+  return { relation: "互補調和", score: avg };
 }
 
 export function analyzeCompanyName({
@@ -302,26 +307,20 @@ export function analyzeCompanyName({
   if (alignFounder && founderXiYong.length > 0) {
     const hitXi = brandEls.filter((el) => founderXiYong.includes(el)).length;
     const hitJi = brandEls.filter((el) => founderJiShen.includes(el)).length;
-    if (hitXi > 0 && hitJi === 0) {
-      wuxing = Math.min(100, wuxing + 10);
-      founderAligned = true;
-    } else if (hitXi > hitJi) {
-      wuxing = Math.min(96, wuxing + 5);
-      founderAligned = true;
-    } else if (hitJi > 0 && hitXi === 0) {
-      wuxing = Math.max(48, wuxing - 12);
-      founderAligned = false;
-    } else {
-      founderAligned = true;
-    }
+    const xiRatio = hitXi / brandEls.length;
+    const jiRatio = hitJi / brandEls.length;
+    const founderDelta = Math.max(-12, Math.min(10, Math.round(xiRatio * 12 - jiRatio * 14)));
+    wuxing = Math.max(45, Math.min(100, wuxing + founderDelta));
+    founderAligned = jiRatio > xiRatio ? false : true;
   }
 
-  // 3. Phonetics & memorability score (20%)
+  // 3. Phonetics & memorability score (20% — favors concise 2–3 char brand marks, penalizes verbosity)
   const uniqueCharCount = new Set(chars.map((c) => c.char)).size;
   let phonetics = 82;
   if (chars.length === 2 || chars.length === 3) phonetics += 10;
-  else if (chars.length === 4) phonetics += 4;
-  else if (chars.length === 1 || chars.length > 5) phonetics -= 14;
+  else if (chars.length === 4) phonetics += 2;
+  else if (chars.length === 5) phonetics -= 8;
+  else if (chars.length === 1 || chars.length > 5) phonetics -= 16;
   if (uniqueCharCount < chars.length) phonetics -= 8;
   phonetics = Math.max(45, Math.min(98, phonetics));
 
@@ -334,6 +333,7 @@ export function analyzeCompanyName({
   else if (avgStrokes > 19 || avgStrokes < 5) visual -= 14;
   if (strokeSpread <= 8) visual += 4;
   else if (strokeSpread >= 14) visual -= 10;
+  if (coreStrokes > 68) visual -= 6;
   visual = Math.max(48, Math.min(98, visual));
 
   const totalScore = Math.round(

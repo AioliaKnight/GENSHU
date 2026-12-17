@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.74] - 2026-12-17
+
+### 消除姓名學與公司命名「字數越多分數越高」演算法偏誤（Length-Invariant Scoring Calibration）
+- **個人姓名學八字喜用補益正規化（`nameologyEngine.ts`）**：將原本逐字累加的單字喜用／忌神權重（導致單名上限偏低、四字名膨脹）全面改為「姓氏平均＋名字平均」的長度無偏模型，確保單名、雙名與複姓四字名在同等喜用命中比例下獲得完全公平的評分。
+- **生肖字根契合比例化（`nameologyDeepDB.ts`）**：`evaluateZodiacNameFit` 改採命中比例（`matchedGoodChars / givenChars.length`）計分，修正單字名即使 100% 命中生肖喜字也無法拿滿 15 分、而長名字容易靠數量堆高分數的偏誤。
+- **公司／品牌命名五行與長度校正（`companyNamingEngine.ts`）**：`getElementRelation` 改以五行相生／比和比例判級（取消單字存在即拉高保底 82 分的膨脹），創辦人本命喜用加分改採比例加權（`xiRatio` / `jiRatio`），並加強 5 字以上冗長商號的記憶度與總筆畫視覺扣分。
+- **姓名音律多樣性正規化（`namePhoneticsEngine.ts`）**：改以 `uniqueTones / Math.min(chars.length, 4)` 比例、平仄均衡度與相鄰重調比率評分，消除四字名比三字名更容易觸發高分門檻的結構偏誤。
+
 ## [v11.73] - 2026-12-17
 
 ### 手機版頂部導航列淨空與品牌防遮擋優化（Clean Mobile Header & Account Backup Hub）

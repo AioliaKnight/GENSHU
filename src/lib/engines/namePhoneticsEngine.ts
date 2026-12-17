@@ -238,6 +238,11 @@ export function evaluateNamePhoneticsAndRecommendations(
   for (let i = 1; i < chars.length; i++) {
     if (chars[i].toneNum === chars[i - 1].toneNum) adjSameCount += 1;
   }
+  const adjSameRate = chars.length > 1 ? adjSameCount / (chars.length - 1) : 0;
+  const toneDiversityRatio =
+    chars.length > 0 ? uniqueTones / Math.min(chars.length, 4) : 0;
+  const pingRatio = chars.length > 0 ? pingCount / chars.length : 0.5;
+  const isBalancedPingZe = pingRatio >= 0.25 && pingRatio <= 0.75;
   const tailTone = chars[chars.length - 1]?.toneNum ?? 2;
   const openTailBonus = tailTone === 1 || tailTone === 2 || tailTone === 4 ? 3 : 0;
 
@@ -245,20 +250,31 @@ export function evaluateNamePhoneticsAndRecommendations(
   let cadenceLabel: NamePhoneticsResult["cadenceLabel"] = "抑揚頓挫";
   let analysis = "聲調平仄交錯自然，念起來朗朗上口且尾音收束得宜，具備良好的聽覺辨識度。";
 
-  if (pingCount > 0 && zeCount > 0 && uniqueTones >= Math.min(chars.length, 3)) {
-    harmonyScore = Math.min(92, 84 + openTailBonus - adjSameCount * 5);
+  if (
+    pingCount > 0 &&
+    zeCount > 0 &&
+    isBalancedPingZe &&
+    (toneDiversityRatio >= 0.99 || (toneDiversityRatio >= 0.75 && adjSameCount === 0))
+  ) {
+    harmonyScore = Math.min(
+      92,
+      Math.round(84 + openTailBonus - adjSameRate * 12)
+    );
     cadenceLabel = "抑揚頓挫";
     analysis = `聲調組合為「${pattern}」，平仄互濟且音高起伏層次分明，在自我介紹與品牌稱呼上都特別順耳有力。`;
   } else if (pingCount > 0 && zeCount > 0) {
-    harmonyScore = Math.max(58, 72 + openTailBonus - adjSameCount * 6);
+    harmonyScore = Math.max(
+      58,
+      Math.round(72 + openTailBonus - adjSameRate * 14)
+    );
     cadenceLabel = "溫潤清雅";
     analysis = `聲調組合為「${pattern}」，兼具平聲舒展與仄聲力道，節奏平衡穩重${adjSameCount > 0 ? "（相鄰重調略平，日常稱呼可稍作斷句提氣）" : ""}。`;
   } else if (zeCount === chars.length) {
-    harmonyScore = uniqueTones >= 2 ? Math.max(60, 64 - Math.max(0, adjSameCount - 1) * 4) : 52;
+    harmonyScore = uniqueTones >= 2 ? Math.max(58, Math.round(64 - adjSameRate * 8)) : 52;
     cadenceLabel = "剛勁明快";
     analysis = `全名屬「${pattern}」全仄結構，氣勢果斷俐落，若未來取字號或品牌名可搭配平聲字增添柔和餘韻。`;
   } else {
-    harmonyScore = uniqueTones >= 2 ? Math.max(58, 62 - Math.max(0, adjSameCount - 1) * 4) : 50;
+    harmonyScore = uniqueTones >= 2 ? Math.max(56, Math.round(62 - adjSameRate * 8)) : 50;
     cadenceLabel = "聲調偏平";
     analysis = `全名屬「${pattern}」全平結構，聽感溫和順暢，若搭配一個上聲或去聲字更能拉出記憶點。`;
   }
