@@ -114,7 +114,7 @@ export function ActiveInferenceCompassCard({
       <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="text-xs font-bold text-[var(--text-main)]">
-            反事實因果拆解：環境順逆風 vs. 自身行動槓桿
+            時機拆解：外在環境風向 vs. 自身行動槓桿
           </div>
           <span
             className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"

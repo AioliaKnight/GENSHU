@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { LivingChart3DObservatoryHero } from "@/components/panels/living-chart/LivingChart3DObservatoryHero";
 import { Radar3DHologramCanvas, QuantumWave3DCanvas } from "@/components/panels/living-chart/LivingChart3DPrimitives";
+import { InteractiveCosmicField } from "@/components/common/InteractiveCosmicField";
 import { LivingChartPsychSuiteCard } from "@/components/panels/living-chart/LivingChartPsychSuiteCard";
 import {
   PSYCH_SUITE_STORAGE_KEY,
@@ -459,7 +460,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       ? "多維度活盤校準完成"
       : living.calibrationStatus === "psychometric_calibrated"
         ? "已套用真實觀測校準"
-        : "先天十脈先驗模式";
+        : "天生底色模式";
 
   const dsSummary = useMemo(() => computeDempsterShaferFusion(analysis), [analysis]);
   const compassSummary = useMemo(
@@ -468,7 +469,8 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   );
 
   return (
-    <div className="living-lab-stage relative rounded-3xl border border-teal-300/20 p-3 sm:p-5 space-y-5 pb-20 md:pb-6 overflow-x-clip">
+    <div className="living-lab-stage relative rounded-3xl border border-teal-300/22 p-3 sm:p-5 space-y-5 pb-20 md:pb-6 overflow-x-clip">
+      <InteractiveCosmicField palette="observatory" density={36} className="pointer-events-none absolute inset-0 w-full h-full opacity-55 z-0" />
       <LivingChart3DObservatoryHero
         priorVector={prior.vector}
         posteriorVector={living.posteriorVector}
@@ -708,11 +710,11 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
             <div className="flex items-center justify-center gap-5 text-xs text-[var(--text-muted)]">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-4 h-0.5 border-t-2 border-dashed border-[var(--accent-gold)]" />
-                先天十脈先驗 μ₀
+                天生性格底色
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-4 h-0.5 bg-[var(--accent-brand)]" />
-                貝氏活盤後驗 Θₜ
+                此刻的你
               </span>
             </div>
           </div>
@@ -754,7 +756,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                 </div>
                 <div className="text-right">
                   <div className="text-xs text-[var(--text-muted)]">
-                    先驗 {activePostAxis.priorMean} ± {activePostAxis.priorStd} → 後驗{" "}
+                    天生底色 {activePostAxis.priorMean} → 此刻狀態{" "}
                     <strong className="text-[var(--accent-brand)] text-sm">
                       {activePostAxis.posteriorMean}
                     </strong>
@@ -1031,7 +1033,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
           {events.length === 0 ? (
             <div className="rounded-xl border border-dashed border-[var(--border-strong)] px-4 py-5 text-center text-xs text-[var(--text-muted)]">
-              尚未記錄人生里程碑；新增 1–3 筆關鍵年份事件後，貝氏活盤將自動納入縱貫校準。
+              尚未記錄人生里程碑；新增 1–3 筆重要年份事件後，系統將自動為你對齊大運節奏。
             </div>
           ) : (
             <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
@@ -1237,23 +1239,12 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           </div>
         </div>
 
-        {/* SCM DAG & Explicit Assumptions (DoWhy Discipline) */}
-        <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-2.5 text-xs">
-          <div className="font-mono text-[11px] text-[var(--accent-brand)] bg-[var(--accent-brand)]/10 rounded-lg px-3 py-1.5">
-            推演路徑：{scmReport.dagEquation}
-          </div>
-          <div className="font-semibold text-[var(--text-main)]">模擬前提說明（先說清楚假設，再看結果）：</div>
-          <ul className="list-disc pl-5 space-y-1 text-[var(--text-muted)]">
-            {scmReport.assumptions.map((a, i) => (
-              <li key={i}>{a}</li>
-            ))}
-          </ul>
-        </div>
+
 
         {/* SCM KPI Cards: Posture, ATE Uplift, Refutation Sensitivity */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
-            <div className="text-[11px] text-[var(--text-muted)]">雙軌共振定調</div>
+            <div className="text-[11px] text-[var(--text-muted)]">當下行動節奏</div>
             <div className="text-xl font-serif font-bold text-[var(--accent-brand)] mt-1">
               {scmReport.posture}
             </div>
@@ -1263,9 +1254,9 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           </div>
 
           <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
-            <div className="text-[11px] text-[var(--text-muted)]">加上保護護欄後的預期改善</div>
+            <div className="text-[11px] text-[var(--text-muted)]">設好界線後的順流幅度</div>
             <div className="text-xl font-mono font-bold text-[var(--accent-brand)] mt-1">
-              +{scmReport.ateWithGuardrail} pts
+              +{scmReport.ateWithGuardrail} 分
             </div>
             <div className="text-xs text-[var(--text-muted)] mt-1">
               衝動期望 {scmReport.expectedOutcomeImpulse} → 護欄期望{" "}
@@ -1276,10 +1267,10 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4">
             <div className="text-[11px] text-[var(--text-muted)] flex items-center gap-1">
               <ShieldAlert className="w-3.5 h-3.5 text-[var(--accent-gold)]" />
-              外部變數影響翻轉門檻
+              變數翻轉警戒線
             </div>
             <div className="text-xl font-mono font-bold text-[var(--accent-gold)] mt-1">
-              {scmReport.unobservedConfounderFlipThreshold} pts
+              {scmReport.unobservedConfounderFlipThreshold} 分
             </div>
             <div className="text-xs text-[var(--text-muted)] mt-1">{scmReport.refutationVerdict}</div>
           </div>
@@ -1288,7 +1279,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-2.5 text-xs">
           <div className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-[var(--accent-gold)]" />
-            反駁敏感度與盲點護欄（{scmReport.scenarioTitle} · 盲點風險 {scmReport.blindSpotRiskPct}%）
+            盲點提醒與保護護欄（{scmReport.scenarioTitle} · 盲點風險 {scmReport.blindSpotRiskPct}%）
           </div>
           <p className="text-[var(--text-muted)] leading-relaxed">{scmReport.refutationSummary}</p>
           <p className="text-[var(--text-main)] leading-relaxed">{scmReport.primaryBlindSpot}</p>

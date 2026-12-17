@@ -3004,3 +3004,22 @@ body {
     animation: none !important;
   }
 }
+
+/* Co-Star Editorial Minimalism × GENSHU Brand Identity Extensions (Scoped to .living-lab-stage) */
+.living-lab-stage .costar-kicker {
+  font-size: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(223, 186, 116, 0.85);
+}
+
+.living-lab-stage .costar-quote-bar {
+  border-left: 2px solid #5ed6c2;
+  background: linear-gradient(90deg, rgba(94, 214, 194, 0.09) 0%, rgba(223, 186, 116, 0.03) 65%, transparent 100%);
+}
+
+.living-lab-stage section,
+.living-lab-stage article {
+  backdrop-filter: blur(8px);
+}

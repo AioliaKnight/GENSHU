@@ -274,7 +274,7 @@ export function LivingChartMarketingLanding({
             </h2>
 
             <p className="text-sm sm:text-base leading-relaxed text-[var(--text-muted)]">
-              《活盤實驗室》以<strong>五行氣機、十神體用與四層用神流轉</strong>作為核心骨架，並把<strong>每日 15 秒打卡</strong>、<strong>三合一心理測評（IRT 自動校準）</strong>與<strong>過往大事驗證</strong>當成現實觀測器——讓傳統命盤能隨真實體感動態校正用神與調候方向，越來越貼近你的現實人生。
+              《活盤實驗室》以<strong>五行氣機、十神體用與四層用神流轉</strong>作為核心骨架，並把<strong>每日 15 秒打卡</strong>、<strong>三合一自我探索測驗</strong>與<strong>過往大事驗證</strong>當成現實觀測器——讓傳統命盤能隨真實體感動態校正用神與調候方向，越來越貼近你的現實人生。
             </p>
 
             {/* Row 1: Primary Interactive Actions */}
@@ -1289,7 +1289,7 @@ export function LivingChartTheoryWhitepaper({
       code: "第 3 層",
       name: "15 秒每日打卡 × 氣色與倦怠快篩",
       plain: "每天只挑最能認識你的一小題，搭配 IPIP 五大與榮格八維情境問答，把「最近太累」跟「長期性格」分開。",
-      tags: ["每日微校準", "IRT 心理測評"],
+      tags: ["每日 15 秒", "心理測驗"],
     },
     {
       code: "第 4 層",
@@ -1436,7 +1436,7 @@ export function LivingChartTheoryWhitepaper({
         "從你的連續紀錄找出跨日牽動箭頭、對照重大轉折前後的真實變化，並在三大目標間挑出最抗波動的平衡點。",
     },
     {
-      badge: "原理 11・IRT-EAP 心理測評與榮格八維餘弦校準",
+      badge: "心理測評與性格光譜印證",
       group: "psych",
       humanTitle: "免拖拉手動滑桿，用三套心理測驗自動校準活盤六維權重",
       metaphor:
@@ -1444,7 +1444,7 @@ export function LivingChartTheoryWhitepaper({
       problem:
         "手動拖拉分數滑桿容易受主觀印象偏差影響，且單純靜態命盤無法即時反映你歷經歲月後的真實進化。",
       howItWorks:
-        "整合 IPIP 五大人格反向題計分、榮格八維 8D 向量餘弦匹配與項目反應理論（IRT 2PL EAP）資訊增益，全程本機計算並自動融合至活盤 3D 共振模型。",
+        "整合五大人格、榮格認知偏好與決策風格三組直覺問答，全程在你的裝置即時運算並映照於 3D 星象晶體。",
     },
   ];
 

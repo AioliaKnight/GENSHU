@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { Brain, CheckCircle2, RotateCcw, Sparkles, Target } from "lucide-react";
 import { Pillar3DOrbBadge, Tilt3DGlassCard } from "./LivingChart3DPrimitives";
+import { PsychConstellationCanvas, type PsychConstellationNode } from "./PsychConstellationCanvas";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import {
   DECISION_ITEMS,
@@ -36,6 +37,7 @@ export function LivingChartPsychSuiteCard({
   evaluation,
 }: LivingChartPsychSuiteCardProps) {
   const [activeTest, setActiveTest] = useState<PsychTestId>("ocean");
+  const [pulseKey, setPulseKey] = useState(0);
   const [stepIndex, setStepIndex] = useState<Record<PsychTestId, number>>({
     ocean: 0,
     jung8: 0,
@@ -58,7 +60,7 @@ export function LivingChartPsychSuiteCard({
     {
       id: "ocean",
       title: "IPIP 五大人格",
-      subtitle: "反向題校準・OCEAN 光譜",
+      subtitle: "五大人格底色與天賦光譜",
       done: evalResult.ocean.completedCount,
       total: evalResult.ocean.totalCount,
       icon: Sparkles,
@@ -66,7 +68,7 @@ export function LivingChartPsychSuiteCard({
     {
       id: "jung8",
       title: "榮格八維認知",
-      subtitle: "8D 餘弦匹配・壓力反噬軸",
+      subtitle: "思維習慣與壓力反噬盲點",
       done: evalResult.jung8.completedCount,
       total: evalResult.jung8.totalCount,
       icon: Brain,
@@ -74,7 +76,7 @@ export function LivingChartPsychSuiteCard({
     {
       id: "decision",
       title: "決策與修復原型",
-      subtitle: "情境選擇・取代手動滑桿",
+      subtitle: "面對抉擇與低潮的真實反應",
       done: evalResult.decision.completedCount,
       total: evalResult.decision.totalCount,
       icon: Target,
@@ -93,6 +95,47 @@ export function LivingChartPsychSuiteCard({
   const currentJungIdx = Math.min(stepIndex.jung8, JUNG8_ITEMS.length - 1);
   const currentDecIdx = Math.min(stepIndex.decision, DECISION_ITEMS.length - 1);
 
+  const constellationNodes = useMemo<PsychConstellationNode[]>(() => {
+    if (activeTest === "ocean") {
+      return evalResult.ocean.domains.map((d) => ({
+        id: d.domain,
+        code: d.domain,
+        label: d.label,
+        score: d.score,
+        accent: d.level === "high" ? "jade" : "gold",
+      }));
+    }
+    if (activeTest === "jung8") {
+      return (Object.entries(evalResult.jung8.functionScores) as Array<[string, number]>).map(([fn, score]) => ({
+        id: fn,
+        code: fn,
+        label: `認知功能 ${fn}`,
+        score,
+        accent: score >= 65 ? "jade" : "violet",
+      }));
+    }
+    return [
+      { id: "risk", code: "風險", label: "風險承受度", score: evalResult.decision.riskScore, accent: "gold" },
+      { id: "horizon", code: "格局", label: "長期佈局格局", score: evalResult.decision.horizonScore, accent: "jade" },
+      { id: "autonomy", code: "自主", label: "自主掌控需求", score: evalResult.decision.autonomyScore, accent: "violet" },
+      { id: "recovery", code: "韌性", label: "抗壓回彈韌性", score: evalResult.decision.recoveryScore, accent: "jade" },
+    ];
+  }, [activeTest, evalResult]);
+
+  const constellationHeadline =
+    activeTest === "ocean"
+      ? evalResult.ocean.archetypeTitle
+      : activeTest === "jung8"
+        ? `${evalResult.jung8.topMatches[0]?.code ?? ""} · ${evalResult.jung8.topMatches[0]?.title ?? "榮格認知原型"}`
+        : evalResult.decision.archetypeTitle;
+
+  const constellationSubline =
+    activeTest === "ocean"
+      ? evalResult.ocean.eastWestResonance
+      : activeTest === "jung8"
+        ? evalResult.jung8.eastWestResonance
+        : evalResult.decision.eastWestResonance;
+
   return (
     <section
       id="lab-mod-psych-suite"
@@ -110,10 +153,10 @@ export function LivingChartPsychSuiteCard({
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.14em] text-[var(--accent-brand)] font-bold">
             <Pillar3DOrbBadge active />
-            <span>IRT-EAP 心理測評校準室・免手動滑桿</span>
+            <span>自我探索互動測驗室</span>
           </div>
           <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
-            三套心理測驗 × 命盤交叉印證，精準校準你的活盤權重
+            透過三個直覺小測驗，看見更立體的自己
           </h2>
           <p className="text-xs text-[var(--text-muted)] leading-relaxed">
             {evalResult.synthesisBody}
@@ -122,9 +165,9 @@ export function LivingChartPsychSuiteCard({
 
         <div className="flex items-center gap-2 shrink-0">
           <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-3 py-2 text-right">
-            <div className="text-[10px] font-mono text-[var(--text-muted)]">Fisher 資訊增益</div>
+            <div className="text-[10px] font-mono text-[var(--text-muted)]">洞察清晰度</div>
             <div className="text-sm font-mono font-bold text-[var(--accent-brand)]">
-              I(θ) = {evalResult.irt.fisherInformationTotal.toFixed(1)} · +{evalResult.irt.precisionGainPct}%
+              +{evalResult.irt.precisionGainPct}% · {evalResult.irt.answeredTotal}/{evalResult.irt.totalQuestions} 題
             </div>
           </div>
         </div>
@@ -170,6 +213,22 @@ export function LivingChartPsychSuiteCard({
           })}
         </div>
 
+        {/* Interactive 3D Psychometric Constellation Stage — reacts live to every tap */}
+        <PsychConstellationCanvas
+          nodes={constellationNodes}
+          pulseKey={pulseKey}
+          headline={constellationHeadline}
+          subline={constellationSubline}
+        />
+
+        {/* Co-Star Editorial Biting-Truth Insight Banner */}
+        <div className="costar-quote-bar rounded-r-xl px-4 py-3 space-y-1">
+          <div className="costar-kicker">TODAY&apos;S MIRROR · 當下自我映照</div>
+          <p className="font-serif-editorial text-sm sm:text-[15px] text-[var(--text-main)] leading-relaxed">
+            {evalResult.synthesisHeadline} — {constellationSubline}
+          </p>
+        </div>
+
         {/* TEST 1: IPIP-OCEAN */}
         {activeTest === "ocean" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -205,6 +264,7 @@ export function LivingChartPsychSuiteCard({
                         key={opt.val}
                         type="button"
                         onClick={() => {
+                          setPulseKey((k) => k + 1);
                           onChangeAnswers({
                             ...answers,
                             ocean: { ...answers.ocean, [itemId]: opt.val },
@@ -261,7 +321,7 @@ export function LivingChartPsychSuiteCard({
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <div className="text-[10.5px] font-mono uppercase tracking-[0.12em] text-[var(--accent-gold)] font-bold">
-                    IPIP-OCEAN 即時剖析
+                    五大人格即時側寫
                   </div>
                   <div className="font-serif-editorial text-base font-bold text-[var(--text-main)]">
                     主導原型：{evalResult.ocean.archetypeTitle}
@@ -339,6 +399,7 @@ export function LivingChartPsychSuiteCard({
                         key={choice}
                         type="button"
                         onClick={() => {
+                          setPulseKey((k) => k + 1);
                           onChangeAnswers({
                             ...answers,
                             jung8: { ...answers.jung8, [item.id]: choice },
@@ -398,7 +459,7 @@ export function LivingChartPsychSuiteCard({
 
             <div className="lg:col-span-6 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-3.5">
               <div className="text-[10.5px] font-mono uppercase tracking-[0.12em] text-[var(--accent-gold)] font-bold">
-                8D 向量餘弦匹配結果（TOP 3 原型）
+                最貼近你的三大思維原型
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -465,6 +526,7 @@ export function LivingChartPsychSuiteCard({
                         key={opt.value}
                         type="button"
                         onClick={() => {
+                          setPulseKey((k) => k + 1);
                           onChangeAnswers({
                             ...answers,
                             decision: { ...answers.decision, [itemId]: opt.value },

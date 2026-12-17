@@ -87,7 +87,7 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
         id: "psych-suite",
         anchorId: "lab-mod-psych-suite",
         shortLabel: "三合一心理測驗",
-        title: "IPIP 五大人格 × 榮格八維 × 決策修復原型（IRT 自動校準）",
+        title: "五大人格 × 榮格認知 × 決策風格互動測驗",
         badge: "測評",
       },
       {
@@ -137,7 +137,7 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
       {
         id: "active-inference",
         anchorId: "lab-mod-active-inference",
-        shortLabel: "主動推論指南針",
+        shortLabel: "行動節奏指南針",
         title: "現在該衝刺還是守成？行動指南針",
         badge: "指南",
       },
@@ -447,7 +447,7 @@ export function LivingChartWorkspaceNav({
             code: "02 · 身心與測評",
             count: "5 模組",
             icon: Activity,
-            headline: `跨脈共識 ${metrics.consensusScore} 分`,
+            headline: `多維印證 ${metrics.consensusScore}%`,
             meta: `心理測評・生時・五行・${metrics.conflictLabel}`,
           },
           {
@@ -455,7 +455,7 @@ export function LivingChartWorkspaceNav({
             code: "03 · 人生路線",
             count: "6 模組",
             icon: Compass,
-            headline: `探索 ${metrics.epistemicPct}% / 收割 ${metrics.pragmaticPct}%`,
+            headline: `探索 ${metrics.epistemicPct}% · 深耕 ${metrics.pragmaticPct}%`,
             meta: "人生曲線・平行路線・宜居城市・定盤",
           },
           {
@@ -639,7 +639,7 @@ export function LabPillarFooterNav({
           })}
         </div>
         <span className="tier-meta-item uppercase tracking-[0.1em]">
-          WORKSPACE FLOW · {idx + 1} / {LAB_PILLAR_CATALOG.length}
+          章節 {idx + 1} / {LAB_PILLAR_CATALOG.length}
         </span>
       </div>
     </div>

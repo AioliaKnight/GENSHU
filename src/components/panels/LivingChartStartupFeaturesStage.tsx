@@ -93,8 +93,8 @@ export function LivingChartStartupFeaturesStage({
         <div className="flex flex-wrap items-center gap-1">
           {[
             { id: "all" as ExploreFocus, label: "全部顯示（6）" },
-            { id: "curve_compass" as ExploreFocus, label: "曲線 × 主動推論" },
-            { id: "worldline_rect" as ExploreFocus, label: "世界線 × 貝氏定盤" },
+            { id: "curve_compass" as ExploreFocus, label: "人生曲線 × 行動節奏" },
+            { id: "worldline_rect" as ExploreFocus, label: "平行路線 × 時辰定盤" },
             { id: "culture_rhythm" as ExploreFocus, label: "文化 × 五運六氣" },
           ].map((tab) => {
             const active = focus === tab.id;
@@ -285,7 +285,7 @@ export function LivingChartStartupFeaturesStage({
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
               <GitFork className="h-4 w-4" />
-              <span>新創模組四・貝氏世界線分支模擬器（易經 5D 觀測概念）</span>
+              <span>平行路線模擬器・預覽三種選擇的走向</span>
             </div>
             <h3 className="font-serif text-xl font-bold text-[var(--text-main)]">
               如果現在走到人生十字路口，三條平行世界線會怎麼展開？
@@ -390,7 +390,7 @@ export function LivingChartStartupFeaturesStage({
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">
             <Clock className="h-4 w-4" />
-            <span>新創模組五・過往大事「貝氏定盤」小工具（不確定生時專用）</span>
+            <span>過往大事時辰校對・不確定出生時間專用</span>
           </div>
           <h3 className="font-serif text-xl font-bold text-[var(--text-main)]">
             回答三個生活線索，幫你反推最可能吻合的出生時辰

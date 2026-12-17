@@ -312,7 +312,7 @@ function CelestialArmillary3DCanvas({
       <div className="pointer-events-none absolute bottom-1.5 inset-x-0 flex items-center justify-center gap-3 text-[10px] font-mono tracking-[0.12em] text-teal-200/75">
         <span className="inline-flex items-center gap-1">
           <span className="h-1.5 w-1.5 rounded-full bg-amber-300/80" />
-          先天十脈先驗
+          天生性格底色
         </span>
         <span className="inline-flex items-center gap-1">
           <span className="h-1.5 w-1.5 rounded-full bg-teal-300" />
@@ -388,7 +388,7 @@ export function LivingChart3DObservatoryHero({
               次世代活盤實驗室・3D 命理共振儀
             </h1>
             <p className="text-xs sm:text-sm text-slate-300/90 leading-relaxed max-w-xl">
-              捨棄繁瑣手動滑桿，改以「IPIP 五大人格 × 榮格八維餘弦 × 決策情境問答」與 IRT 貝氏演算法即時校準你的先天十脈模型，在 3D 星象晶體中看見最真實的自己。
+              不必調整繁瑣滑桿。透過三組直覺小測驗與每日 15 秒微記錄，在 3D 星象晶體中即時照見此刻最真實的自己。
             </p>
           </div>
 
@@ -427,7 +427,7 @@ export function LivingChart3DObservatoryHero({
               </div>
             </div>
             <div className="rounded-xl border border-white/12 bg-white/[0.04] backdrop-blur-md p-2.5 sm:p-3">
-              <div className="text-[10px] font-mono text-slate-400">IRT 精度增益</div>
+              <div className="text-[10px] font-mono text-slate-400">洞察清晰度</div>
               <div className="text-lg sm:text-xl font-mono font-bold text-indigo-300 mt-0.5">
                 +{precisionGainPct}%
               </div>

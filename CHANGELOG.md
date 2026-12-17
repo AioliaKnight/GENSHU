@@ -1,4 +1,11 @@
-# Changelog — GENSHU · 玄樞
+# Changelog
+
+## [v12.25] - 2026-12-17
+### Living-Chart Lab Co-Star Editorial × GENSHU Brand 3D Overhaul & Technical Jargon Purge
+- **Co-Star Editorial Minimalism × GENSHU Brand Palette (`src/app/globals.css`, `LivingChartLabPanel.tsx`)**: Strictly scoped to `.living-lab-stage` (zero impact on other routes), fusing Co-Star Astrology's crisp architectural hairlines, stark editorial typography, and generous breathing room with GENSHU's signature Ru-Ware Celadon (`#5ed6c2`) & Editorial Tea-Gold (`#dfba74`) 3D observatory aesthetic.
+- **Immersive Brand-Colored Interactive Cosmic Field (`src/components/common/InteractiveCosmicField.tsx`)**: Embedded a 60fps pointer-reactive Celadon & Tea-Gold starlight constellation backdrop across the entire Living-Chart Lab stage (`prefers-reduced-motion` compliant, zero exterior `box-shadow`).
+- **Interactive 3D Psychometric Constellation & Editorial Mirror (`src/components/panels/living-chart/PsychConstellationCanvas.tsx`, `LivingChartPsychSuiteCard.tsx`)**: Added a draggable, clickable 3D Fibonacci-sphere psychological constellation inside the psychometric suite that emits a luminous celadon resonance pulse wave and morphs node geometry on every single answer across Big Five, Jung 8D, and Decision/Recovery quizzes, paired with a live Co-Star-style editorial insight mirror bar.
+- **Complete Living-Chart Technical Jargon Purge (`LivingChart3DObservatoryHero.tsx`, `LivingChartLabPanel.tsx`, `LivingChartPsychSuiteCard.tsx`, `LivingChartWorkspaceNav.tsx`, `LivingChartExperimentalSections.tsx`, `LivingChartStartupFeaturesStage.tsx`, `ActiveInferenceCompassCard.tsx`, `NsCmV9FrontierCard.tsx`)**: Removed academic/developer terminology (`IRT-EAP`, `Fisher I(θ)`, `SCM DAG / DoWhy`, `先驗 μ₀ / 後驗 Θₜ`, `反事實因果拆解`, `主動推論`, `貝氏定盤`, `WORKSPACE FLOW`) across every Living-Chart tab in favor of clear, poetic, human-first insights.
 
 ## [v12.24] - 2026-12-17
 ### Living-Chart Lab Unified Next-Gen Obsidian-Celadon UI & Interactive 3D Animation System

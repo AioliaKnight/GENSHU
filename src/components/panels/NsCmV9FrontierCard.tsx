@@ -527,7 +527,7 @@ export function NsCmV9FrontierCard({
               <span className="font-semibold text-[var(--text-main)]">
                 {causalGraph.mode === "empirical_stream"
                   ? `已啟用真實 ${causalGraph.dayCount} 天脈搏序列`
-                  : `先驗模擬預覽（實測 ${causalGraph.dayCount}/7 天）`}
+                  : `預設預覽（已記錄 ${causalGraph.dayCount}/7 天）`}
               </span>
               <span className="font-mono text-[11px] text-[var(--accent-brand)]">
                 {causalGraph.dayCount} 天脈搏追蹤
