@@ -1,5 +1,9 @@
 # Changelog
 
+## [v12.29] - 2026-12-17
+### Removed
+- **刪除手繪人生起伏曲線（`LifeLineOverlayCard`）**：依使用者要求完整移除活盤實驗室中的「手繪人生起伏曲線 × 十年大運疊合圖」滑桿卡片（`src/components/panels/LifeLineOverlayCard.tsx`），同步清理 `LivingChartStartupFeaturesStage`、`LivingChartWorkspaceNav`、`LivingChartExperimentalSections` 與架構文件中的對應掛載、導覽項目與文案，讓「03 · 人生路線」聚焦於行動節奏指南針、平行路線模擬、宜居城市、五運六氣與時辰定盤。
+
 ## [v12.28] - 2026-12-17
 ### Brand-Unified Dual-Theme 3D Forecast Engine, Card De-Cluttering & 3-Second Inline Calibration Q&A
 - **100% GENSHU Brand Identity & Yang/Yin Dual-Theme Parity (`globals.css`, `LivingChartLabPanel.tsx`, `LivingChart3DObservatoryHero.tsx`, `PureWhite3DForecastStage.tsx`, `LivingChart3DPrimitives.tsx`, `PsychConstellationCanvas.tsx`, `LivingChartPsychSuiteCard.tsx`)**: Removed hardcoded light-only overrides so the entire Living-Chart Lab natively inherits GENSHU's signature Song Ru-Ware Celadon & Xuan Paper (Yang) and Pine-Soot Inkstone (Yin) palettes, with every 3D canvas dynamically adapting its celadon/tea-gold glaze rendering to the active theme.

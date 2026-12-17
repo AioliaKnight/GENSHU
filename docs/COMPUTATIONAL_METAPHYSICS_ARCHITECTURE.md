@@ -147,7 +147,7 @@ $$A = \sqrt{\beta^2 + \gamma^2}, \qquad \phi = \text{atan2}(\gamma, \beta) \bmod
 
 1. **L1 雙重差分確定性底座（Deterministic & Provenance Core）**：確保天文曆法、干支、紫微飛星與五運六氣之計算可完全重現，並將規則出處編號顯式暴露於 UI 卡片。
 2. **L2 連續潛在特質與 IRT 自適應每日脈搏（Dimensional IRT-EMA）**：在 21 天輪替微題庫上引入 2PL Fisher Information $I_i(	heta) = a_i^2 P_i(	heta)(1-P_i(	heta))$ 與軸線樣本不確定度加權，優先挑選資訊增益最高之題目，顯著加速個人後驗分佈收斂。
-3. **L3 雙時序個人生命軌跡（Bi-Temporal Life Graph & Idiographic Inertia）**：整合手繪人生起伏曲線（`LifeLineOverlayCard`）、近 28 天節氣能量像素牆與連續時間情緒慣性半衰期（`idiographicDynamicsEngine.ts`），區分事件真實發生區間與打卡更新時間，防止過期狀態污染當下模型。
+3. **L3 雙時序個人生命軌跡（Bi-Temporal Life Graph & Idiographic Inertia）**：整合近 28 天節氣能量像素牆與連續時間情緒慣性半衰期（`idiographicDynamicsEngine.ts`），區分事件真實發生區間與打卡更新時間，防止過期狀態污染當下模型。
 4. **L4 主動推論行動配比 × 反事實因果反駁（Active Inference × Causal Refutation）**：
    - 以預期自由能（Expected Free Energy）將流年波動、跨系統衝突質量 $K$ 與個人情緒恢復半衰期轉譯為 **認知探索（Epistemic %）** 與 **務實收割（Pragmatic %）** 黃金配比。
    - 以反事實因果框架拆分 **環境順逆風（Confounder）** 與 **個人策略槓桿（Treatment）**，附帶安慰劑反駁偏移量 $\Delta$ 與策略翻轉臨界點。
@@ -187,7 +187,7 @@ $$A = \sqrt{\beta^2 + \gamma^2}, \qquad \phi = \text{atan2}(\gamma, \beta) \bmod
    - 針對個人情緒與流年之非平穩（Non-Exchangeable）特性，依 ACI 規則迭代更新 $\alpha_{t+1} = \text{clamp}\bigl(\alpha_t + \gamma(\alpha - \mathbf{1}[r_t > q_{1-\alpha_t}]), 0.02, 0.35\bigr)$；一旦檢出節律飄移，自動展寬區間並標註「節律飄移・區間已自動加寬」。
 2. **線上相變與大運拐點對照（`CPD-PH-02`）**：
    - 雙邊 Page-Hinkley 統計量追蹤每日脈搏累積偏移：$U_T^+ = \sum_{t=1}^T (x_t - \bar{x}_T - \delta)$，當 $U_T^+ - \min_{k \le T} U_k^+ > \lambda$ 或反向統計量突破 $\lambda$ 時觸發結構相變警示。
-   - 輔以 ADWIN 切分視窗檢驗，並同步掃描手繪人生曲線與八字十年大運斜率，標定「體感與大運同向抬升／轉折」或「體感與大運反向分化」之關鍵年齡節點。
+   - 輔以 ADWIN 切分視窗檢驗，並同步掃描八字十年大運斜率，標定「體感與大運同向抬升／轉折」或「體感與大運反向分化」之關鍵年齡節點。
 3. **情境多臂賭博機個人化處方（`MAB-UCB-03`）**：
    - 依當下 Dempster-Shafer 衝突質量 $K$ 與主動推論配比，將狀態分類為三種情境 $c \in \{\text{順風推進窗}, \text{穩態深耕窗}, \text{高張力防禦窗}\}$。
    - 在 5 項具體微行動臂（深度獨處、節律體能降載、結構化覆盤、關鍵夥伴對齊、低風險小步實驗）中，以共軛 Beta 後驗均值結合 Contextual UCB1 探索加權：

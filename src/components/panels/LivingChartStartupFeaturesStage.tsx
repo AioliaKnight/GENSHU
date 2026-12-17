@@ -11,7 +11,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
-import { LifeLineOverlayCard } from "@/components/panels/LifeLineOverlayCard";
 import { ActiveInferenceCompassCard } from "@/components/panels/ActiveInferenceCompassCard";
 import { LabPillarJumpBar } from "@/components/panels/LivingChartWorkspaceNav";
 import type { AxisVector } from "@/lib/engines/computationalMetaphysicsEngine";
@@ -83,17 +82,17 @@ export function LivingChartStartupFeaturesStage({
 
   return (
     <div className="space-y-5">
-      {/* Pillar 03 Jump Bar — all 6 modules visible by default with 1-click anchor jump */}
+      {/* Pillar 03 Jump Bar — all 5 modules visible by default with 1-click anchor jump */}
       <LabPillarJumpBar tab="explore" />
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] px-1">
         <span className="text-[var(--text-muted)]">
-          檢視篩選（預設顯示全部 6 個新創模組）：
+          檢視篩選（預設顯示全部 5 個新創模組）：
         </span>
         <div className="flex flex-wrap items-center gap-1">
           {[
-            { id: "all" as ExploreFocus, label: "全部顯示（6）" },
-            { id: "curve_compass" as ExploreFocus, label: "人生曲線 × 行動節奏" },
+            { id: "all" as ExploreFocus, label: "全部顯示（5）" },
+            { id: "curve_compass" as ExploreFocus, label: "行動節奏指南針" },
             { id: "worldline_rect" as ExploreFocus, label: "平行路線 × 時辰定盤" },
             { id: "culture_rhythm" as ExploreFocus, label: "文化 × 五運六氣" },
           ].map((tab) => {
@@ -116,12 +115,9 @@ export function LivingChartStartupFeaturesStage({
         </div>
       </div>
 
-      {/* Focus 1: Hand-Drawn Life-Line + Active Inference Compass */}
+      {/* Focus 1: Active Inference Compass */}
       {showCurve && (
         <div className="space-y-5">
-          <div id="lab-mod-lifeline" className="scroll-mt-24">
-            <LifeLineOverlayCard analysis={analysis} />
-          </div>
           <div id="lab-mod-active-inference" className="scroll-mt-24">
             <ActiveInferenceCompassCard analysis={analysis} livingVector={livingVector} />
           </div>

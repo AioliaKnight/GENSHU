@@ -249,8 +249,8 @@ export function LivingChartMarketingLanding({
       tab: "explore",
       code: "03",
       title: "03 · 人生路線",
-      count: 6,
-      summary: "手繪人生曲線對照大運、衝刺或守成指南、平行路線與宜居城市配對。",
+      count: 5,
+      summary: "衝刺或守成指南、平行路線模擬、宜居城市配對、五運六氣與時辰定盤。",
     },
     {
       tab: "radar",
@@ -305,7 +305,7 @@ export function LivingChartMarketingLanding({
             {/* Row 2: Static Semantic Highlight Pills */}
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="tier-tag-static pill-brand font-medium">
-                四個階段・21 項實用工具
+                四個階段・20 項實用工具
               </span>
               <span className="tier-tag-static pill-gold font-medium">
                 安全誤差範圍 × 近況轉折提醒
@@ -400,7 +400,7 @@ export function LivingChartMarketingLanding({
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <span className="text-xs font-semibold text-[var(--accent-brand)]">
-              四個階段導覽（共 21 項工具）
+              四個階段導覽（共 20 項工具）
             </span>
             <h3 className="font-serif text-xl font-bold text-[var(--text-main)] mt-0.5">
               從 15 秒每日打卡到重大決定模擬，照你的節奏一步步體驗
@@ -528,9 +528,9 @@ export function LivingChartMarketingLanding({
               desc: "幫你評估現階段適合多探索試錯還是專注收割成果，並拆解「環境順逆風」與「自己努力能改變多少」。",
             },
             {
-              tag: "05・手繪人生曲線與宜居城市",
-              title: "「我的真實體感跟十年大運吻合嗎？適合哪裡？」",
-              desc: "親手拉出你的真實高低谷曲線跟十年大運比對，並看看自己適合哪種城市氛圍、正處在人生哪個階段。",
+              tag: "05・宜居城市與生命階段",
+              title: "「我適合哪種城市氛圍？目前處在什麼階段？」",
+              desc: "對照全球 12 城市生活與職場文化土壤，並定位你當下所處的生命階段與五運六氣節律。",
             },
             {
               tag: "06・30 秒身心快篩與隱私保護",

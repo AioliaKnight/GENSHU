@@ -123,15 +123,8 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
     pillarCode: "03",
     title: "人生路線",
     shortLabel: "人生路線",
-    subtitle: "往哪走最順？對照十年大運、理想城市與三條平行選擇",
+    subtitle: "往哪走最順？對照行動節奏、理想城市與三條平行選擇",
     modules: [
-      {
-        id: "lifeline",
-        anchorId: "lab-mod-lifeline",
-        shortLabel: "手繪人生曲線",
-        title: "手繪人生起伏曲線 × 十年大運對照",
-        badge: "大運",
-      },
       {
         id: "active-inference",
         anchorId: "lab-mod-active-inference",
