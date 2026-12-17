@@ -331,24 +331,27 @@ export function analyzeCompanyName({
   if (uniqueCharCount < chars.length) phonetics -= 10;
   phonetics = Math.max(35, Math.min(96, Math.round(phonetics)));
 
-  // 4. Visual balance & logo legibility score (15% — honest baseline 78, penalizes density & spread)
+  // 4. Visual balance & logo legibility score (15% — honest baseline 70, penalizes density & spread)
   const avgStrokes = Number((coreStrokes / chars.length).toFixed(1));
   const strokeSpread =
     Math.max(...chars.map((c) => c.strokes)) - Math.min(...chars.map((c) => c.strokes));
   const unverifiedChars = chars.length - verifiedCount;
-  let visual = 78;
-  if (avgStrokes >= 7 && avgStrokes <= 15) visual += 10;
+  let visual = 70;
+  if (avgStrokes >= 7 && avgStrokes <= 15) visual += 8;
   else if (avgStrokes > 18 || avgStrokes < 5) visual -= 16;
   if (strokeSpread <= 6) visual += 6;
   else if (strokeSpread <= 10) visual += 2;
   else if (strokeSpread >= 14) visual -= 12;
   if (coreStrokes > 64) visual -= 8;
   if (unverifiedChars > 0) visual -= Math.min(12, unverifiedChars * 4);
-  visual = Math.max(38, Math.min(94, visual));
+  visual = Math.max(36, Math.min(90, visual));
 
-  const totalScore = Math.round(
+  const rawTotalScore = Math.round(
     numerology * 0.35 + wuxing * 0.3 + phonetics * 0.2 + visual * 0.15
   );
+  // Hard-flaw ceiling guard: a company name with 平慎 81-numerology or clashing industry WuXing cannot exceed 71
+  const hasCoreFlaw = coreNum81.luck === "平慎" || indEval.relation === "需防剋耗";
+  const totalScore = hasCoreFlaw ? Math.min(71, rawTotalScore) : rawTotalScore;
 
   const grade: CompanyNameAnalysis["grade"] =
     totalScore >= 84

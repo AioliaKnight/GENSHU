@@ -179,11 +179,11 @@ const LUCK_TO_GRADE: Record<SanCaiClassicalLuck, SanCaiGrade> = {
 };
 
 const LUCK_TO_SCORE: Record<SanCaiClassicalLuck, number> = {
-  大吉: 24,
-  中吉: 20,
-  吉: 18,
-  平: 13,
-  凶: 7,
+  大吉: 21,
+  中吉: 17,
+  吉: 14,
+  平: 10,
+  凶: 5,
 };
 
 export const SANCAI_125_DB: Record<string, SanCai125Entry> = (() => {
@@ -407,19 +407,19 @@ export function evaluateZodiacNameFit(
     }
   }
 
-  // Length-normalized ratio scoring so 1-char, 2-char & 3-char given names share the exact same 3..15 scale
+  // Length-normalized & anti-inflation ratio scoring (neutral baseline 8/15, full match 15/15, full clash 2/15)
   const totalGiven = Math.max(1, givenChars.length);
   const goodRatio = matchedGoodChars.length / totalGiven;
   const badRatio = matchedBadChars.length / totalGiven;
-  let fitScore = Math.round(10 + goodRatio * 5 - badRatio * 7);
-  fitScore = Math.min(15, Math.max(3, fitScore));
+  let fitScore = Math.round(8 + goodRatio * 7 - badRatio * 6);
+  fitScore = Math.min(15, Math.max(2, fitScore));
 
   const grade: ZodiacNameEvaluation["grade"] =
-    fitScore >= 13
+    fitScore >= 12
       ? "生肖大合"
-      : fitScore >= 11
+      : fitScore >= 10
       ? "生肖偏吉"
-      : fitScore >= 8
+      : fitScore >= 7
       ? "生肖中和"
       : "生肖須調";
 

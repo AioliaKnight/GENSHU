@@ -41,9 +41,9 @@ function get81LuckText(n: number): string {
 }
 
 function luckWeight(luck: "大吉" | "半吉" | "平慎", maxWeight: number): number {
-  if (luck === "大吉") return maxWeight;
-  if (luck === "半吉") return maxWeight * 0.62;
-  return maxWeight * 0.22;
+  if (luck === "大吉") return maxWeight * 0.92;
+  if (luck === "半吉") return maxWeight * 0.54;
+  return maxWeight * 0.16;
 }
 
 // Distinct Traditional-only target characters (used for accurate Simplified vs Traditional detection)
@@ -308,28 +308,45 @@ export function analyzeNameology(
   // Transparent 4-Pillar 100-Point Nameology Scoring (Auditable, Zero-Bias)
   // =========================================================================
 
-  // Pillar 1: 五格 81 數理 (Max 30 pts) — TianGe is ancestral/immutable so NOT penalized!
+  // Pillar 1: 五格 81 數理 (Max 30 pts — all-4 大吉 earns full 30; core grid 平慎 penalized)
+  const allFourDaJi =
+    r81.luck === "大吉" && z81.luck === "大吉" && d81.luck === "大吉" && w81.luck === "大吉";
+  const coreGridBadPenalty =
+    (r81.luck === "平慎" ? 2.5 : 0) + (z81.luck === "平慎" ? 2.0 : 0);
   const wugeScoreRaw =
     luckWeight(r81.luck, 10) +
     luckWeight(z81.luck, 9) +
     luckWeight(d81.luck, 7) +
-    luckWeight(w81.luck, 4);
-  const wugeScore = clamp(Math.round(wugeScoreRaw), 6, 30);
+    luckWeight(w81.luck, 4) +
+    (allFourDaJi ? 2.4 : 0) -
+    coreGridBadPenalty;
+  const wugeScore = clamp(Math.round(wugeScoreRaw), 3, 30);
 
-  // Pillar 2: 三才配置 125 格局 (Max 25 pts)
+  // Pillar 2: 三才配置 125 格局 (Max 25 pts — requires BaZi XiYong resonance to reach top 23–25)
   const noClashSanCai =
     ELEMENT_CONTROLS[tianEl] !== renEl &&
     ELEMENT_CONTROLS[renEl] !== tianEl &&
     ELEMENT_CONTROLS[renEl] !== diEl &&
     ELEMENT_CONTROLS[diEl] !== renEl;
+  const sanCaiMatchesXi = xiYong.includes(renEl) || xiYong.includes(diEl);
+  const sanCaiBothJi = jiShen.includes(renEl) && jiShen.includes(diEl);
+  const sanCaiBonus =
+    sanCai125.luck === "大吉" && noClashSanCai
+      ? sanCaiMatchesXi
+        ? 3
+        : 1
+      : sanCai125.luck === "中吉" && sanCaiMatchesXi
+      ? 1
+      : 0;
+  const sanCaiJiPenalty = sanCaiBothJi ? 3 : 0;
   const sanCaiScore = clamp(
-    sanCai125.score + (sanCai125.luck === "大吉" && noClashSanCai ? 1 : 0),
-    6,
+    sanCai125.score + sanCaiBonus - sanCaiJiPenalty,
+    4,
     25
   );
 
-  // Pillar 3: 八字喜用補益 (Max 30 pts — length-normalized so 2/3/4-char names compete fairly)
-  let baziFitRaw = 16; // neutral midpoint
+  // Pillar 3: 八字喜用補益 (Max 30 pts — length-normalized & anti-saturation: neutral=13, max raw~32)
+  let baziFitRaw = 13; // honest neutral baseline (no free high padding)
   const charHitsXi: ElementName[] = [];
   const gridHitsXi: ElementName[] = [];
   const hitsXiYong: ElementName[] = [];
@@ -345,7 +362,7 @@ export function analyzeNameology(
     if (isSurnameChar) {
       surnameCharTotal += 1;
       if (xiYong.includes(p.element)) {
-        surnameDeltaSum += 2.0;
+        surnameDeltaSum += 1.5;
         if (!charHitsXi.includes(p.element)) charHitsXi.push(p.element);
         if (!hitsXiYong.includes(p.element)) hitsXiYong.push(p.element);
       } else if (jiShen.includes(p.element)) {
@@ -357,7 +374,7 @@ export function analyzeNameology(
       givenCharTotal += 1;
       if (xiYong.includes(p.element)) {
         const isPrimary = xiYong[0] === p.element;
-        givenDeltaSum += isPrimary ? 10.0 : 7.5;
+        givenDeltaSum += isPrimary ? 8.0 : 5.5;
         if (!charHitsXi.includes(p.element)) charHitsXi.push(p.element);
         if (!hitsXiYong.includes(p.element)) hitsXiYong.push(p.element);
       } else if (jiShen.includes(p.element)) {
@@ -376,11 +393,11 @@ export function analyzeNameology(
 
   // Grid WuXing alignment (TianGe gets bonus if matching XiYong, zero penalty for JiShen!)
   const gridWeights: { label: string; el: ElementName; gain: number; penalty: number }[] = [
-    { label: "天格", el: tianEl, gain: 1.5, penalty: 0 },
-    { label: "人格", el: renEl, gain: 4.5, penalty: 3.5 },
-    { label: "地格", el: diEl, gain: 3.0, penalty: 2.5 },
-    { label: "外格", el: waiEl, gain: 1.5, penalty: 1.0 },
-    { label: "總格", el: zongEl, gain: 4.0, penalty: 3.0 },
+    { label: "天格", el: tianEl, gain: 1.0, penalty: 0 },
+    { label: "人格", el: renEl, gain: 3.0, penalty: 3.0 },
+    { label: "地格", el: diEl, gain: 2.0, penalty: 2.5 },
+    { label: "外格", el: waiEl, gain: 1.0, penalty: 1.0 },
+    { label: "總格", el: zongEl, gain: 2.5, penalty: 3.0 },
   ];
   for (const gw of gridWeights) {
     if (xiYong.includes(gw.el)) {
@@ -394,8 +411,8 @@ export function analyzeNameology(
   }
   const baziFitScore = clamp(Math.round(baziFitRaw), 4, 30);
 
-  // Pillar 4: 生肖字根實查 (Max 15 pts)
-  const zodiacScore = zodiacAudit ? zodiacAudit.fitScore : 10;
+  // Pillar 4: 生肖字根實查 (Max 15 pts — honest neutral baseline 8/15)
+  const zodiacScore = zodiacAudit ? zodiacAudit.fitScore : 8;
 
   // Exact arithmetic sum of the 4 independently clamped pillars (range 20..100, zero audit discrepancy)
   const totalScore = wugeScore + sanCaiScore + baziFitScore + zodiacScore;
@@ -551,7 +568,7 @@ export function analyzeNameology(
   ];
 
   // Independent, Honest 4-Facet Scores (No artificial 55 floor or cloning of overall score)
-  const luckBase = (l: "大吉" | "半吉" | "平慎") => (l === "大吉" ? 84 : l === "半吉" ? 68 : 48);
+  const luckBase = (l: "大吉" | "半吉" | "平慎") => (l === "大吉" ? 78 : l === "半吉" ? 62 : 42);
 
   const careerFacetScore = clamp(
     Math.round(
