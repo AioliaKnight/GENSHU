@@ -526,7 +526,7 @@ export function updateMetaphysicalLivingState(
     const postPct = Math.round((m.raw / adjTotal) * 100);
     let triggerEvidence = m.triggerEvidence;
     if (m.id === "tiaoHou" && modeAdjust.tiaoHou > 0) {
-      triggerEvidence = "鏡頭與體感偵測到緊繃升溫，系統自動拉高「調候降噪」優先權。";
+      triggerEvidence = "近況體感與心理狀態顯示緊繃升溫，系統自動拉高「調候降噪」優先權。";
     } else if (m.id === "fuYi" && modeAdjust.fuYi > 0) {
       triggerEvidence = "近況承壓與疲勞累積偏高，目前首重「扶抑補氣、減少消耗」。";
     } else if (m.id === "geJu" && modeAdjust.geJu > 0) {
@@ -571,7 +571,7 @@ export function updateMetaphysicalLivingState(
     qiConditionSummary = `現實壓力（官殺 ${guanshaLive}）高於修復護持（印綬 ${yinxingLive}），盤面上「${strongestEl.element}」氣累積過多而缺乏「${weakestEl.element}」氣緩衝，當務之急是先降載護神，再談衝刺。`;
   } else if (facial && facial.eyeFatiguePct >= 52) {
     qiConditionBadge = "氣虛神疲・先養元氣";
-    qiConditionSummary = `鏡頭與近況顯示精力正在透支，盤面優先啟動「${activeYongShen.label}」，建議把多餘輸出收回，優先補回「${weakestEl.element}」對應的日常修復節奏。`;
+    qiConditionSummary = `近況打卡顯示精力正在透支，盤面優先啟動「${activeYongShen.label}」，建議把多餘輸出收回，優先補回「${weakestEl.element}」對應的日常修復節奏。`;
   }
 
   const dayMasterShiftNote =
@@ -588,7 +588,7 @@ export function updateMetaphysicalLivingState(
   const sensorConfirmation =
     sensorParts.length > 0
       ? `觀測依據：${sensorParts.join("、")}。`
-      : "目前僅依先天命盤推算，完成今日打卡或鏡頭氣色感測後，用神與五行餘氣會立即依實況校正。";
+      : "目前僅依先天命盤推算，完成今日打卡或心理測評校準後，用神與五行餘氣會立即依實況校正。";
 
   const elementPracticeMap: Record<ElementName, { doText: string; avoidText: string }> = {
     木: {

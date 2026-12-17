@@ -2,6 +2,13 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v12.23] - 2026-12-17
+
+### Removed — Camera / Photo Facial Bio-Scan Feature
+- **Removed `FacialBioScanCard.tsx` & All `getUserMedia` Camera Access**:
+  - Deleted `src/components/panels/FacialBioScanCard.tsx` and unmounted it from `LivingChartLabPanel.tsx` and `LivingChartWorkspaceNav.tsx`.
+  - Updated Living-Chart copy (`LivingChartExperimentalSections.tsx`, `metaphysicalLivingCoreEngine.ts`, `metaphysicalV2Modules.ts`), privacy disclosures (`src/lib/legal.ts`), and CI route guard (`scripts/tests/03-api-and-routes.mjs`) to reflect zero camera/photo usage.
+
 ## [v12.22] - 2026-12-17
 
 ### Redesigned & Upgraded — Next-Gen 3D Living-Chart Observatory, Zero-Slider Q&A & Open-Source Psychometric Suite

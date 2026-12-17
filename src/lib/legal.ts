@@ -56,14 +56,6 @@ export const DATA_SAFETY_MATRIX: DataSafetyRow[] = [
     sharedOrSold: "絕不共享、絕不出售",
   },
   {
-    category: "選用裝置權限：相機（活盤氣色光學體驗）",
-    examples: "僅在您主動點擊活盤實驗室之氣色掃描按鈕並授權後，讀取 8 秒即時畫面平均亮度訊號",
-    purpose: "於本機即時估算疲勞與節律指標",
-    storageAndRetention: "全程於裝置記憶體即時運算並立即銷毀畫面，絕不存檔、絕不上傳任何照片或影像",
-    linkedToIdentity: "不留存、不綁定",
-    sharedOrSold: "絕不傳輸至任何伺服器或第三方",
-  },
-  {
     category: "選用裝置權限：系統推播通知",
     examples: "裝置推播訂閱權杖（僅於您主動開啟每日節氣／吉時提醒時建立）",
     purpose: "傳送您所選擇的節氣提醒或日常覺察通知",
@@ -98,11 +90,6 @@ export const DATA_SAFETY_MATRIX: DataSafetyRow[] = [
 ];
 
 export const PERMISSION_DISCLOSURES = [
-  {
-    permission: "相機權限（選用）",
-    scope: "僅於「活盤實驗室」主動啟動即時氣色掃描時請求；不授權仍可完整使用全站 20 項核心排盤與模擬體驗。",
-    handling: "僅於本機記憶體讀取光學亮度變化，掃描結束或關閉頁面即自動釋放鏡頭並銷毀暫存資料，絕不留存或上傳任何照片與影片。",
-  },
   {
     permission: "通知權限（選用）",
     scope: "僅於您主動開啟節氣提醒或日常覺察通知時請求。",
@@ -148,7 +135,7 @@ export const DATA_DELETION_STEPS = [
     step: "02",
     title: "撤銷通知與裝置權限（立即生效）",
     detail:
-      "若曾開啟推播通知或相機權限，請同步於 iOS／Android 系統設定或瀏覽器網站設定中關閉權限，或直接解除安裝應用程式以釋放全部本機暫存空間。",
+      "若曾開啟推播通知權限，請同步於 iOS／Android 系統設定或瀏覽器網站設定中關閉權限，或直接解除安裝應用程式以釋放全部本機暫存空間。",
   },
   {
     step: "03",

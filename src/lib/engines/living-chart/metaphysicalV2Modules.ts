@@ -414,7 +414,7 @@ export function computeCrpsAndKohCalibration(params: {
       kohDiscrepancyDelta: null,
       lifestyleNoiseSharePct: 0,
       chartParamSharePct: 100,
-      humilityNote: "完成今日體感打卡或鏡頭氣色掃描後，系統會自動計算連續預測準確度並分離「命盤趨勢 vs. 現代作息干擾」。",
+      humilityNote: "完成今日體感打卡或心理測評校準後，系統會自動計算連續預測準確度並分離「命盤趨勢 vs. 現代作息干擾」。",
     };
   }
 

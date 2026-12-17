@@ -78,9 +78,9 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
   {
     tab: "checkup",
     pillarCode: "02",
-    title: "身心與氣色",
-    shortLabel: "身心氣色",
-    subtitle: "先確認出生時辰穩不穩，再用氣色與 30 秒快篩看穿有沒有硬撐",
+    title: "身心與心理測評",
+    shortLabel: "身心測評",
+    subtitle: "透過三合一心理測驗、生時穩健檢核與 30 秒快篩，精準校準活盤權重",
     modules: [
       {
         id: "psych-suite",
@@ -116,13 +116,6 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
         shortLabel: "30 秒狀態快篩",
         title: "你是太累還是走低潮？30 秒揪出內耗根源",
         badge: "快篩",
-      },
-      {
-        id: "facial-scan",
-        anchorId: "lab-mod-facial-scan",
-        shortLabel: "氣色與節律互動",
-        title: "鏡頭氣色印象 × 眉眼狀態 × 8 秒光影節律參考（非醫療）",
-        badge: "氣色",
       },
     ],
   },
@@ -256,7 +249,7 @@ const PRIMARY_TABS: Array<{
   icon: React.ComponentType<{ className?: string }>;
 }> = [
   { id: "pulse", code: "01", label: "今日打卡", shortLabel: "打卡", count: 3, icon: HeartPulse },
-  { id: "checkup", code: "02", label: "身心與氣色", shortLabel: "身心", count: 5, icon: Activity },
+  { id: "checkup", code: "02", label: "身心與測評", shortLabel: "身心", count: 5, icon: Activity },
   { id: "explore", code: "03", label: "人生路線", shortLabel: "路線", count: 6, icon: Rocket },
   { id: "radar", code: "04", label: "專屬導航", shortLabel: "導航", count: 7, icon: Radar },
 ];
@@ -449,11 +442,11 @@ export function LivingChartWorkspaceNav({
           },
           {
             tab: "checkup" as PrimaryLabPillar,
-            code: "02 · 身心與氣色",
+            code: "02 · 身心與測評",
             count: "5 模組",
             icon: Activity,
             headline: `跨脈共識 ${metrics.consensusScore} 分`,
-            meta: `生時・氣色・五行・${metrics.conflictLabel}`,
+            meta: `心理測評・生時・五行・${metrics.conflictLabel}`,
           },
           {
             tab: "explore" as PrimaryLabPillar,

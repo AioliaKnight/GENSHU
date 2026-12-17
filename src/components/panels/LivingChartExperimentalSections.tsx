@@ -241,9 +241,9 @@ export function LivingChartMarketingLanding({
     {
       tab: "checkup",
       code: "02",
-      title: "02 · 身心與氣色",
+      title: "02 · 身心與心理測評",
       count: 5,
-      summary: "出生時辰校準、五行紫微、30 秒狀態快篩，以及鏡頭氣色與光影節律互動（非醫療）。",
+      summary: "三合一心理測驗（IPIP 五大、榮格八維、決策修復）、生時校準、五行紫微與 30 秒狀態快篩。",
     },
     {
       tab: "explore",
@@ -274,7 +274,7 @@ export function LivingChartMarketingLanding({
             </h2>
 
             <p className="text-sm sm:text-base leading-relaxed text-[var(--text-muted)]">
-              《活盤實驗室》以<strong>五行氣機、十神體用與四層用神流轉</strong>作為核心骨架，並把<strong>每日 15 秒打卡</strong>、<strong>鏡頭氣色與光影節律參考</strong>與<strong>過往大事驗證</strong>當成現實觀測器——讓傳統命盤能隨真實體感動態校正用神與調候方向，越來越貼近你的現實人生。
+              《活盤實驗室》以<strong>五行氣機、十神體用與四層用神流轉</strong>作為核心骨架，並把<strong>每日 15 秒打卡</strong>、<strong>三合一心理測評（IRT 自動校準）</strong>與<strong>過往大事驗證</strong>當成現實觀測器——讓傳統命盤能隨真實體感動態校正用神與調候方向，越來越貼近你的現實人生。
             </p>
 
             {/* Row 1: Primary Interactive Actions */}
@@ -1288,8 +1288,8 @@ export function LivingChartTheoryWhitepaper({
     {
       code: "第 3 層",
       name: "15 秒每日打卡 × 氣色與倦怠快篩",
-      plain: "每天只挑最能認識你的一小題，搭配鏡頭氣色與身心狀態快篩，把「最近太累」跟「長期性格」分開。",
-      tags: ["每日微校準", "鏡頭氣色"],
+      plain: "每天只挑最能認識你的一小題，搭配 IPIP 五大與榮格八維情境問答，把「最近太累」跟「長期性格」分開。",
+      tags: ["每日微校準", "IRT 心理測評"],
     },
     {
       code: "第 4 層",
@@ -1436,15 +1436,15 @@ export function LivingChartTheoryWhitepaper({
         "從你的連續紀錄找出跨日牽動箭頭、對照重大轉折前後的真實變化，並在三大目標間挑出最抗波動的平衡點。",
     },
     {
-      badge: "原理 11・鏡頭氣色與光影節律互動",
+      badge: "原理 11・IRT-EAP 心理測評與榮格八維餘弦校準",
       group: "psych",
-      humanTitle: "從眉眼狀態與光影節律，覺察自己是不是「嘴上說沒事、其實太累了」",
+      humanTitle: "免拖拉手動滑桿，用三套心理測驗自動校準活盤六維權重",
       metaphor:
-        "像經驗老到的教練一眼看出你眼神已經累了，所有分析都在你的裝置記憶體裡完成，畫面拍完即丟、絕不上傳。",
+        "像經驗豐富的心理測評師，用幾道貼近日常的情境選擇題，就能精準抓出你的行為慣性與壓力盲區。",
       problem:
-        "純靠問卷自評容易受「想表現得很好」的偏差影響，而傳統看相又常流於沒有根據的標籤。",
+        "手動拖拉分數滑桿容易受主觀印象偏差影響，且單純靜態命盤無法即時反映你歷經歲月後的真實進化。",
       howItWorks:
-        "透過裝置相機在本機分析眉眼疲勞度、氣色印象與非接觸式光影呼吸節律參考（僅供日常覺察，非醫療器材或診斷），若沒開相機也能用情境範例體驗。",
+        "整合 IPIP 五大人格反向題計分、榮格八維 8D 向量餘弦匹配與項目反應理論（IRT 2PL EAP）資訊增益，全程本機計算並自動融合至活盤 3D 共振模型。",
     },
   ];
 
@@ -1454,7 +1454,7 @@ export function LivingChartTheoryWhitepaper({
   const filterButtons: Array<{ id: "all" | "classical" | "psych" | "decision"; label: string }> = [
     { id: "all", label: "全部 11 項原理" },
     { id: "classical", label: "傳統命盤升級（01–03）" },
-    { id: "psych", label: "心理與氣色（04–06, 11）" },
+    { id: "psych", label: "心理測評與狀態（04–06, 11）" },
     { id: "decision", label: "日常校準與決策（07–10）" },
   ];
 

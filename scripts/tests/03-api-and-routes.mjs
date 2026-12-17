@@ -112,8 +112,7 @@ export async function run(ctx) {
     const checkoutSrc = fs.readFileSync("src/app/api/checkout/route.ts", "utf-8");
     assert.equal(/binance_pay|商業演示模式|STRIPE_SECRET_KEY \/ ECPAY/.test(checkoutSrc), false, "Checkout API must not expose crypto providers or raw developer jargon to consumers");
 
-    const facialScanSrc = fs.readFileSync("src/components/panels/FacialBioScanCard.tsx", "utf-8");
-    assert.ok(facialScanSrc.includes("非醫療聲明") && facialScanSrc.includes("並非醫療器材"), "FacialBioScanCard must include an explicit non-medical disclaimer (Apple 1.4.1 / Google Play Health)");
+    assert.equal(fs.existsSync("src/components/panels/FacialBioScanCard.tsx"), false, "Camera/photo FacialBioScanCard must remain removed");
 
     const livingExpSrc = fs.readFileSync("src/components/panels/LivingChartExperimentalSections.tsx", "utf-8");
     assert.equal(/搶先體驗|・Beta/.test(livingExpSrc), false, "Production UI must not display Beta / early-access badges (Apple 2.2)");

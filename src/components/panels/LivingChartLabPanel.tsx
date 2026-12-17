@@ -49,14 +49,11 @@ import { SolarTermPixelAndInertiaCard } from "@/components/panels/SolarTermPixel
 import { ForecastAuditLedgerCard } from "@/components/panels/ForecastAuditLedgerCard";
 import { NsCmV8IntelligenceCard } from "@/components/panels/NsCmV8IntelligenceCard";
 import { NsCmV9FrontierCard } from "@/components/panels/NsCmV9FrontierCard";
-import { FacialBioScanCard } from "@/components/panels/FacialBioScanCard";
 import { MetaphysicalLivingCoreCard } from "@/components/panels/MetaphysicalLivingCoreCard";
 import {
-  FACIAL_SCAN_STORAGE_KEY,
   exportLivingChartBackupFromBrowser,
   restoreLivingChartBackupToBrowser,
   updateMetaphysicalLivingState,
-  type StoredFacialScanSnapshot,
 } from "@/lib/engines/livingChartFacade";
 import type { DailyEmaEntry } from "@/lib/engines/dailyEmaPulseEngine";
 import {
@@ -371,7 +368,6 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
     }
   };
   const [emaEntries, setEmaEntries] = useState<DailyEmaEntry[]>([]);
-  const [facialScan, setFacialScan] = useState<StoredFacialScanSnapshot | null>(null);
   const workspaceTopRef = React.useRef<HTMLDivElement | null>(null);
 
   const handleSelectTab = (tab: UnifiedLabTab) => {
@@ -480,13 +476,6 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           const parsed = JSON.parse(rawEma);
           if (Array.isArray(parsed)) setEmaEntries(parsed);
         }
-        const rawFace = window.localStorage.getItem(FACIAL_SCAN_STORAGE_KEY);
-        if (rawFace) {
-          const parsedFace = JSON.parse(rawFace) as StoredFacialScanSnapshot;
-          if (parsedFace && typeof parsedFace.heartRateBpm === "number") {
-            setFacialScan(parsedFace);
-          }
-        }
       } catch {
         // Ignore storage read errors
       }
@@ -580,10 +569,9 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
     () =>
       updateMetaphysicalLivingState(analysis, {
         emaEntries,
-        facialScan,
         milestoneEvents: events,
       }),
-    [analysis, emaEntries, facialScan, events],
+    [analysis, emaEntries, events],
   );
 
   const scmReport = useMemo(
@@ -762,7 +750,6 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
             />
           )}
 
-          <FacialBioScanCard living={living} />
           <LabPillarFooterNav currentTab="checkup" onSelectTab={handleSelectTab} />
         </div>
       )}
