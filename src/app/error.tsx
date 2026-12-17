@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import { BrandEmblem, CelestialArchivalBackdrop, SongColophonRule } from "@/components/common/BrandEmblem";
 import { RefreshCw, RotateCcw } from "lucide-react";
 
 export default function GlobalError({
@@ -25,6 +25,7 @@ export default function GlobalError({
   return (
     <div className="min-h-[75dvh] flex items-center justify-center p-4 sm:p-6">
       <div className="relative antique-frame archival-corner-frame rounded-xl max-w-md w-full p-6 sm:p-8 space-y-4 text-center overflow-hidden">
+        <div className="song-hero-glaze" aria-hidden="true" />
         <CelestialArchivalBackdrop align="center" />
         <div className="relative z-10 space-y-4">
           <div className="flex justify-center">
@@ -62,8 +63,8 @@ export default function GlobalError({
               返回 APP 首頁
             </button>
           </div>
-          <div className="pt-2 border-t border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)]">
-            GENSHU · 玄樞｜本機命造資料安全無虞
+          <div className="pt-2">
+            <SongColophonRule caption="GENSHU · 玄樞｜本機命造資料安全無虞" />
           </div>
         </div>
       </div>

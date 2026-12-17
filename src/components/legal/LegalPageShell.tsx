@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, FileText, HelpCircle, ShieldCheck } from "lucide-react";
-import { BrandLockup } from "@/components/common/BrandEmblem";
+import { BrandEmblem, BrandLockup, SongColophonRule, SongHankoStamp } from "@/components/common/BrandEmblem";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { LEGAL_META } from "@/lib/legal";
 import { STORAGE_KEYS } from "@/lib/storage";
@@ -112,10 +112,21 @@ export function LegalPageShell({
         </div>
 
         {/* Archival Title Masthead */}
-        <section className="antique-frame rounded-2xl p-5 sm:p-8 space-y-3">
-          <div className="inline-flex items-center gap-2 text-[11px] font-display-latin font-semibold tracking-[0.16em] uppercase tone-gold">
-            <span className="w-5 h-[1.5px] bg-[var(--accent-gold)]/75 shrink-0" aria-hidden="true" />
-            <span>{eyebrow}</span>
+        <section className="relative antique-frame archival-corner-frame rounded-2xl p-5 sm:p-8 space-y-3 overflow-hidden">
+          <div className="song-hero-glaze" aria-hidden="true" />
+          <div
+            className="hidden sm:flex items-center justify-center absolute top-6 right-6 pointer-events-none select-none song-folio-watermark"
+            aria-hidden="true"
+          >
+            <BrandEmblem size={44} variant="outline" className="!bg-transparent border-[var(--accent-gold)]/35" />
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5 sm:pr-12">
+            <div className="inline-flex items-center gap-2 text-[11px] font-display-latin font-semibold tracking-[0.16em] uppercase tone-gold">
+              <span className="w-3.5 h-[1.5px] bg-[var(--accent-brand)]/75 shrink-0" aria-hidden="true" />
+              <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/85 shrink-0" aria-hidden="true" />
+              <span>{eyebrow}</span>
+            </div>
+            <SongHankoStamp label="典藏規章" tone="celadon" />
           </div>
           <h1 className="font-serif-editorial text-2xl sm:text-[34px] font-bold tracking-[0.03em] leading-[1.28] text-[var(--text-main)]">
             {title}
@@ -137,7 +148,10 @@ export function LegalPageShell({
       </main>
 
       {/* Clean Store-Compliant Footer */}
-      <footer className="border-t border-[var(--border-subtle)]/80 py-7 mt-8">
+      <footer className="py-7 mt-8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 mb-5">
+          <SongColophonRule compact />
+        </div>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
           <div className="flex items-center gap-2.5 flex-wrap">
             <BrandLockup size="sm" variant="seal" />

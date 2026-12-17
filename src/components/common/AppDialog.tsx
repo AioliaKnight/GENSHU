@@ -102,8 +102,8 @@ export function AppDialog({
               onDragEnd={isMobileSheet ? handleDragEnd : undefined}
               className={`pointer-events-auto relative w-full ${maxWidthClass} ${contentClassName} bg-[var(--bg-card)] text-[var(--text-main)] rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] overflow-hidden flex flex-col focus:outline-none animate-modal-spring overscroll-contain will-change-transform`}
             >
-              {/* Single-Tone Song Ru-Celadon Top Hairline (Zero Traffic-Light Stripes) */}
-              <div className="h-[2px] w-full bg-[var(--accent-brand)] shrink-0" />
+              {/* Signature Song Ru-Celadon to Tea-Gold Glaze Hairline */}
+              <div className="header-brand-hairline w-full shrink-0" aria-hidden="true" />
               <div
                 onPointerDown={(e) => {
                   if (isMobileSheet) dragControls.start(e);
@@ -118,7 +118,7 @@ export function AppDialog({
                 onPointerDown={(e) => {
                   if (isMobileSheet) dragControls.start(e);
                 }}
-                className="px-4 py-3 sm:px-5 sm:py-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-2.5 sm:gap-3 shrink-0 touch-none sm:touch-auto"
+                className="song-dialog-header px-4 py-3 sm:px-5 sm:py-4 border-b border-[var(--accent-gold)]/20 flex items-center justify-between gap-2.5 sm:gap-3 shrink-0 touch-none sm:touch-auto"
               >
               <div className="flex items-center gap-2.5 min-w-0">
                 {icon && (

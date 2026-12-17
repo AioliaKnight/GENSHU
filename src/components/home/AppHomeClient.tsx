@@ -22,7 +22,7 @@ import {
   Wand2,
   X,
 } from "lucide-react";
-import { BrandEmblem, BrandLockup } from "@/components/common/BrandEmblem";
+import { BrandEmblem, BrandLockup, SongColophonRule } from "@/components/common/BrandEmblem";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { DESKTOP_TABS, MobileBottomNav, NAV_GROUPS, type TabKey } from "@/components/layout/MobileBottomNav";
 import { getPathForTab } from "@/lib/seoRoutes";
@@ -1607,7 +1607,9 @@ export function AppHomeClient() {
           </m.section>
 
           {/* Whisper-Quiet Legal Footer */}
-          <footer className="pt-4 border-t border-[var(--border-subtle)]/70 text-[11px] text-[var(--text-muted)] flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">
+          <footer className="pt-3 space-y-3.5">
+            <SongColophonRule compact />
+            <div className="text-[11px] text-[var(--text-muted)] flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">
             <span>僅供自我覺察與文化參考</span>
             <div className="flex flex-wrap items-center justify-center gap-3.5">
               <Link href="/" className="hover:text-[var(--text-main)] transition-colors">
@@ -1626,6 +1628,7 @@ export function AppHomeClient() {
                 支援
               </Link>
             </div>
+                      </div>
           </footer>
         </main>
 

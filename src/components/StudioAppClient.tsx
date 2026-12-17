@@ -25,7 +25,7 @@ import { OnboardingWelcomeBanner } from "@/components/common/OnboardingWelcomeBa
 import { PanelErrorBoundary } from "@/components/common/PanelErrorBoundary";
 import { RelatedModulesStrip } from "@/components/common/RelatedModulesStrip";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
-import { BrandEmblem, BrandLockup, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
+import { BrandEmblem, BrandLockup, SongColophonRule, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import { BrandShowcaseSection } from "@/components/common/BrandShowcaseSection";
 import { StudioHeader } from "@/components/layout/StudioHeader";
 import { TargetYearSwitcher } from "@/components/common/TargetYearSwitcher";
@@ -1543,7 +1543,9 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
               )}
 
               {/* Archival Colophon & Commercial Trust Footer */}
-              <footer className="pt-5 border-t border-[var(--border-subtle)] mt-8 text-[11.5px] text-[var(--text-muted)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <footer className="pt-4 mt-8 space-y-4">
+                <SongColophonRule compact />
+                <div className="text-[11.5px] text-[var(--text-muted)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2 flex-wrap">
                   <BrandLockup size="sm" variant="seal" />
                   <span className="opacity-40">·</span>
@@ -1619,6 +1621,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                     會員方案
                   </button>
                 </div>
+                              </div>
               </footer>
             </main>
           </div>

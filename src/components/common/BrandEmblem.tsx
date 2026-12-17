@@ -364,3 +364,71 @@ export function CelestialArchivalBackdrop({
     </div>
   );
 }
+/**
+ * Song-Edition Engraved Hanko Stamp (宋版藏書印記標章 — Pure Flat Double-Rule)
+ */
+export function SongHankoStamp({
+  label,
+  tone = "celadon",
+  className = "",
+}: {
+  label: string;
+  tone?: "celadon" | "gold" | "cinnabar";
+  className?: string;
+}) {
+  const toneClass =
+    tone === "cinnabar"
+      ? "tone-cinnabar border-[var(--accent-cinnabar)]/45 bg-[var(--accent-cinnabar-bg)]"
+      : tone === "gold"
+      ? "tone-gold border-[var(--accent-gold)]/45 bg-[var(--accent-gold-bg)]"
+      : "tone-brand border-[var(--accent-brand)]/45 bg-[var(--accent-brand-bg)]";
+
+  return (
+    <span
+      className={`song-hanko-stamp px-2 py-0.5 text-[10px] font-semibold border ${toneClass} ${className}`}
+    >
+      {label}
+    </span>
+  );
+}
+
+/**
+ * Song-Edition Closing Colophon Rule (宋版卷末牌記收束線)
+ * Unifies the closing cadence across Studio, Home, Legal, 404, and Error pages.
+ */
+export function SongColophonRule({
+  caption,
+  compact = false,
+  className = "",
+}: {
+  caption?: string;
+  compact?: boolean;
+  className?: string;
+}) {
+  return (
+    <div className={`song-colophon-rule ${className}`} aria-hidden={!caption}>
+      <span className="song-colophon-line-left" aria-hidden="true" />
+      <span
+        className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/70 shrink-0"
+        aria-hidden="true"
+      />
+      <span className="inline-flex items-center gap-1.5 shrink-0">
+        <BrandEmblem
+          size={compact ? 16 : 18}
+          variant="outline"
+          className="rounded-[5px] border-[var(--accent-gold)]/35"
+        />
+        {caption && (
+          <span className="text-[10.5px] sm:text-[11px] font-serif-editorial tracking-[0.12em] text-[var(--text-muted)]">
+            {caption}
+          </span>
+        )}
+      </span>
+      <span
+        className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/70 shrink-0"
+        aria-hidden="true"
+      />
+      <span className="song-colophon-line-right" aria-hidden="true" />
+    </div>
+  );
+}

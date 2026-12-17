@@ -754,6 +754,73 @@ td {
   opacity: 0.085;
 }
 
+/* Song-Edition Closing Colophon Rule (宋版卷末牌記收束線 — Pure Flat) */
+.song-colophon-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 100%;
+}
+.song-colophon-line-left {
+  flex: 1 1 auto;
+  height: 1px;
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--border-subtle) 85%, transparent) 45%,
+    color-mix(in srgb, var(--accent-gold) 48%, var(--border-subtle)) 100%
+  );
+}
+.song-colophon-line-right {
+  flex: 1 1 auto;
+  height: 1px;
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent-gold) 48%, var(--border-subtle)) 0%,
+    color-mix(in srgb, var(--border-subtle) 85%, transparent) 55%,
+    transparent 100%
+  );
+}
+
+/* Song-Edition Dialog Archival Header Wash (彈窗頁首宣紙青釉微暈 — Zero Drop Shadow) */
+.song-dialog-header {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent-brand) 4.5%, var(--bg-card)) 0%,
+    var(--bg-card) 100%
+  );
+}
+.theme-ink .song-dialog-header {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent-brand) 7%, var(--bg-card)) 0%,
+    var(--bg-card) 100%
+  );
+}
+
+/* Song-Edition Engraved Hanko Colophon Stamp (宋版藏書方印標章 — Pure Flat Double-Rule) */
+.song-hanko-stamp {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif), "Noto Serif TC", "Songti TC", Georgia, serif;
+  letter-spacing: 0.14em;
+  line-height: 1.15;
+  white-space: nowrap;
+  border-radius: 0.375rem;
+}
+.song-hanko-stamp::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: calc(0.375rem - 1.5px);
+  border: 1px solid currentColor;
+  opacity: 0.24;
+  pointer-events: none;
+}
+
 /* Warm Pine-Soot Obsidian Stage for 3D Kabbalah, Bindrune & Astral Studios (Harmonized with Yin Theme) */
 .gallery-stage-dark {
   position: relative;

@@ -2,6 +2,13 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v12.10] - 2026-12-17
+### Enhanced / Brand VI Design System Expansion
+- **全站宋版平面設計 VI 元件擴充與裝幀閉環 (`BrandEmblem.tsx`、`globals.css`、`AppDialog.tsx`、`ArchivalBreadcrumb.tsx`、`LegalPageShell.tsx`、`StudioAppClient.tsx`、`AppHomeClient.tsx`、`not-found.tsx`、`error.tsx`)**：以資深平面設計視角串聯全站「開卷 → 展卷 → 合卷」視覺敘事，嚴守純平面侘寂原則：
+  1. **新增兩組可重用品牌 VI 視覺元件**：於 `BrandEmblem.tsx` 封裝 **`SongColophonRule`（宋版卷末牌記收束線）** 與 **`SongHankoStamp`（宋版藏書雙線方印）**，搭配 `globals.css` 專屬 `.song-colophon-rule`、`.song-dialog-header`、`.song-hanko-stamp` 樣式。
+  2. **全站頁尾卷末牌記統一收束**：將主工坊（`StudioAppClient`）、APP 首頁（`AppHomeClient`）、法務頁（`LegalPageShell`）以及 `404`／錯誤邊界頁全面換上 `SongColophonRule` 收尾，消除一般系統細線的廉價感。
+  3. **彈窗與次級導覽工藝一致化**：將全站 `AppDialog` 頂緣統一升級為天青至茶金漸層眉線（`.header-brand-hairline`）與宣紙青釉微暈標題列（`.song-dialog-header`）；將 20 專館麵包屑（`ArchivalBreadcrumb`）的 ASCII `/` 分隔符升級為 `4px` 茶金微菱樞節點；為 `LegalPageShell`、`not-found.tsx` 與 `error.tsx` 全面補齊宋版頂緣釉線、四角微距對位線、藏書水印與方印落款。
+
 ## [v12.09] - 2026-12-17
 ### Enhanced / Visual Craft
 - **宋版古籍 × 汝瓷青釉視覺工藝全面昇華 (`EditorialPrimitives.tsx`、`globals.css`)**：嚴守 CIS v6.2 純平面侘寂原則（零外部投影、零視覺噪點），將全站核心卷首與區塊元件升級為更具策展藝術感的裝幀語彙：

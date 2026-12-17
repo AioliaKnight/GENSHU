@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
-import { Compass, HeartHandshake, Home, Layers } from "lucide-react";
+import { BrandEmblem, CelestialArchivalBackdrop, SongColophonRule } from "@/components/common/BrandEmblem";
+import { HeartHandshake, Home, Layers } from "lucide-react";
 
 export default function NotFound() {
   return (
     <div className="min-h-[75dvh] flex items-center justify-center p-4 sm:p-6">
       <div className="relative antique-frame archival-corner-frame rounded-xl max-w-lg w-full p-6 sm:p-8 space-y-5 text-center overflow-hidden">
+        <div className="song-hero-glaze" aria-hidden="true" />
         <CelestialArchivalBackdrop align="center" />
         <div className="relative z-10 space-y-5">
           <div className="flex justify-center">
@@ -47,9 +48,8 @@ export default function NotFound() {
             </Link>
           </div>
 
-          <div className="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-center gap-1.5 text-[11px] text-[var(--text-muted)]">
-            <Compass className="w-3.5 h-3.5 tone-gold" />
-            <span>GENSHU · 玄樞｜東西方命理與自我覺察書房</span>
+          <div className="pt-2">
+            <SongColophonRule caption="GENSHU · 玄樞｜東西十脈自我覺察書房" />
           </div>
         </div>
       </div>

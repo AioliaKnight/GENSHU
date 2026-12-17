@@ -116,7 +116,7 @@ export function ArchivalBreadcrumb({
           </Link>
         </li>
 
-        <li aria-hidden="true" className="text-[var(--text-muted)]/45 select-none px-0.5">/</li>
+        <li aria-hidden="true" className="inline-flex items-center px-1 select-none"><span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/55" /></li>
 
         {/* Interactive Layer Dropdown */}
         <li className="relative shrink-0">
@@ -188,7 +188,7 @@ export function ArchivalBreadcrumb({
           )}
         </li>
 
-        <li aria-hidden="true" className="text-[var(--text-muted)]/45 select-none px-0.5">/</li>
+        <li aria-hidden="true" className="inline-flex items-center px-1 select-none"><span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/55" /></li>
 
         {/* Current Folio Crumb (Interactive Sibling Dropdown) */}
         <li className="relative min-w-0">
