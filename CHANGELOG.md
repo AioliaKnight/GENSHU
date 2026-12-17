@@ -1,5 +1,16 @@
 # Changelog
 
+## [v12.42] - 2026-12-17
+### BaziQA v2.3.0 技術報告最後三塊拼圖：港澳戰時夏令時、旬空／十二長生白話導讀與平淡現實基準線
+- **補齊港澳 1941–1945 戰時 UTC+9／夏令時（`trueSolarTime.ts`）**：
+  - 對齊 `BaziQA/paipan/timeconv.py` 歷史時區口徑，補上香港／澳門 `1941-06-15` 至 `1945-09-15` `-60m` 自動回撥，完整覆蓋東亞跨世代歷史夏令時與標準時變動。
+- **「十二長生 × 日柱旬空 × 身宮」白話導讀與 Tier 1 匯出補齊（`BaziPillarMatrixSection.tsx`、`aiChartExportEngine.ts`）**：
+  - 於八字四柱三垣卡片新增零術語白話導讀，將日柱十二長生全 12 態、原局旬空落柱判定與身宮歸宿翻譯為日常語言；同步於 `genshu-ai-chart-pack/v2.3` Tier 1 補齊四柱十二長生、日柱旬空與胎命身欄位。
+- **平淡現實基準線（Anti-Drama Guardrail，`baziRealLifeCalibrationEngine.ts`、`RealLifeCalibrationCard.tsx`、`aiChartExportEngine.ts`）**：
+  - 吸收 `BaziQA v2.3.0` 技術報告「長選項／戲劇化偏誤（`+13.1` pp）」實證教訓，新增 `isCalmBaselineYear` 與 `antiDramaNote`：當流年無 L2/L3 硬沖與紫微高壓疊忌時明確標示為「平順日常基準年」，防止無事件年份過度戲劇化解讀。
+- **回歸測試同步（`scripts/tests/01-classic-engines.mjs`）**：
+  - 於 Test #77 補齊 `isCalmBaselineYear`、`antiDramaNote`、`十二長生與旬空`、`平淡現實基準線` 與香港 1943 戰時夏令時（`-60m`）斷言。
+
 ## [v12.41] - 2026-12-17
 ### BaziQA 2022–2026 全量 200 題深度落地：流年事件領域逆向推演、早年大運學歷、婚姻四型與五行偏枯預警
 - **新增確定性現實校準引擎（`baziRealLifeCalibrationEngine.ts`、`types/synthesis.ts`）**：

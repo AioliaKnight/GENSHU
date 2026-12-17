@@ -509,9 +509,17 @@ export function buildRealLifeCalibrationReport(params: {
     ],
   };
 
+  const hasHighOverlay = zwFlying.layeredOverlays.some((o) => o.severity === "高壓疊忌");
+  const isCalmBaselineYear = annualCollision.severityLevel < 2 && !hasHighOverlay;
+  const antiDramaNote = isCalmBaselineYear
+    ? `${targetYear}（${annualGanZhi}）屬於「平順日常基準年」——八字原局未見劇烈 L2/L3 硬沖、紫微三代亦無高壓疊忌，多數變化來自日常累積與自主選擇，不必為自己腦補戲劇化危機，專心顧好本業、現金流與作息就是最穩的贏法。`
+    : `${targetYear}（${annualGanZhi}）確有明確歲運引動訊號（八字 L${annualCollision.severityLevel}${hasHighOverlay ? " × 紫微高壓疊忌" : ""}），上方排序最前的領域值得提前做現實預案，其餘未上榜領域則維持平常心即可。`;
+
   return {
     targetYear,
     annualGanZhi,
+    isCalmBaselineYear,
+    antiDramaNote,
     topTriggeredDomains: sortedDomains.slice(0, 3),
     allDomains: sortedDomains,
     earlyOrigin,

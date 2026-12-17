@@ -353,6 +353,7 @@ export interface BaziResult {
   trueSolar: TrueSolarTimeResult;
   pillars: PillarDetail[];
   threePillarsExtra?: ThreeYuanPillar[];
+  dayXunKong?: [string, string];
   mangPaiWork?: {
     primaryType: string;
     mechanism: string;

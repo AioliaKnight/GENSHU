@@ -1745,6 +1745,16 @@ export async function run(ctx) {
     assert.ok(["務實互助型", "獨立晚婚型", "現實磨合型", "高張力分合防線"].includes(rlc.marriageReality.quadrant), "Invalid marriage quadrant");
     assert.ok(["高", "中", "低"].includes(rlc.elementStress.stressLevel), "Invalid element stress level");
     assert.ok(rlc.earlyOrigin.learningPlainSummary.length > 20, "earlyOrigin learning summary must be substantive");
+
+    // v12.42: Verify Anti-Drama baseline flag, Tier 1 十二長生/旬空 export, and HK 1941–1945 wartime DST
+    assert.equal(typeof rlc.isCalmBaselineYear, "boolean", "realLifeCalibration must expose isCalmBaselineYear");
+    assert.ok(rlc.antiDramaNote.length > 20, "realLifeCalibration must expose antiDramaNote");
+    assert.ok(bundle.markdownPrompt.includes("十二長生與旬空"), "AI Export Markdown must include 十二長生與旬空");
+    assert.ok(bundle.markdownPrompt.includes("平淡現實基準線"), "AI Export Markdown must include Anti-Drama Guardrail");
+    const { detectHistoricalDst } = await import("@/lib/engines/trueSolarTime");
+    const hk1943 = detectHistoricalDst(1943, 8, 15, 114.17, 8, 22.32);
+    assert.equal(hk1943.active, true, "Hong Kong 1943 wartime UTC+9/DST must be active");
+    assert.equal(hk1943.offsetMin, -60, "Hong Kong 1943 wartime offset must be -60 min");
     assert.ok(bundle.markdownPrompt.includes("紫微核心六宮三方四正會照"), "AI Export must include ZiWei tri-square thick layer");
     assert.ok(bundle.markdownPrompt.includes("紫微本命 × 大限 × 流年疊宮四化交會"), "AI Export must include ZiWei 3-layer SiHua overlay");
     const { analyzeZiWeiFlyingStarMaster } = await import("@/lib/engines/ziweiFlyingStarMasterEngine");

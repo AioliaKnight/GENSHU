@@ -466,6 +466,10 @@ export function calculateBazi(input: BirthInput): BaziResult {
   });
 
   // Authentic Three-Yuan Extra Pillars (《淵海子平》《三命通會》& ZHENYI-ORG/Zhenyi-bazi 胎元・胎息・命宮・身宮)
+  const rawDayXK = toTraditionalDaoistText(ec.getDayXunKong() || "");
+  const xkChars = Array.from(rawDayXK).filter((ch) => "子丑寅卯辰巳午未申酉戌亥".includes(ch));
+  const dayXunKong: [string, string] | undefined =
+    xkChars.length >= 2 ? [xkChars[0], xkChars[1]] : undefined;
   const taiYuanGZ = ec.getTaiYuan();
   const taiXiGZ = ec.getTaiXi();
   const mingGongGZ = ec.getMingGong();
@@ -1143,6 +1147,7 @@ export function calculateBazi(input: BirthInput): BaziResult {
     trueSolar,
     pillars,
     threePillarsExtra,
+    dayXunKong,
     mangPaiWork,
     daoistProfile,
     tenGodDistribution,

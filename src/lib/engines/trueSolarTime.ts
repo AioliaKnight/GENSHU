@@ -181,6 +181,21 @@ export function detectHistoricalDst(
     }
   }
 
+  // Hong Kong / Macau wartime DST & UTC+9 occupation period (1941-06-15 to 1945-09-15)
+  if (
+    isHkMacauBox &&
+    ((year === 1941 && md >= 615) ||
+      (year >= 1942 && year <= 1944) ||
+      (year === 1945 && md <= 915))
+  ) {
+    return {
+      active: true,
+      offsetMin: -60,
+      region: "港澳歷史夏令／戰時時區（UTC+9）",
+      note: `${year} 年香港／澳門實施夏令時與戰時東九區標準時（UTC+9），已自動將表定時間回撥 60 分鐘再計算真太陽時。`,
+    };
+  }
+
   // Hong Kong / Macau historical DST (1946–1976, 1979: late April to mid-October)
   if (isHkMacauBox && ((year >= 1946 && year <= 1976) || year === 1979)) {
     const hkStart = year === 1979 ? 513 : 420;

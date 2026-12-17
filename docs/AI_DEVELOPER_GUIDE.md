@@ -32,7 +32,7 @@ Layer 4 (Client UI & Shell)   src/components/**/*.tsx    (Modular panels & commo
 - **Decomposed Heavy Panels**:
   - `src/components/panels/tarot/`: `tarotHelpers.tsx`, `TarotRitualStage.tsx`, `TarotSpreadTable.tsx`, `TarotCardInspector.tsx`, `TarotReadingTabs.tsx` (+ existing atlas/dialog/decision/daily cards).
   - `src/components/panels/fengshui/`: `luopanGeometry.ts`, `LuopanCompassDial.tsx`, `LuopanInsightTabs.tsx`, `LuopanSensorModal.tsx`, `XuanKongBaZhaiCard.tsx`.
-  - `src/components/panels/bazi/`: `baziHelpers.ts` (incl. `detectStemArcs`), `BaziPillarMatrixSection.tsx`, `BaziTenGodAndFacetsSection.tsx`, `BaziClassicalBooksCard.tsx`, `BaziLuckDrilldownCard.tsx` (DaYun→LiuNian→LiuYue 3-level drilldown), `BaziYongShenTreeCard.tsx` (`R-01`–`R-05` arbitration + WuXing guide).
+  - `src/components/panels/bazi/`: `baziHelpers.ts` (incl. `detectStemArcs`), `BaziPillarMatrixSection.tsx` (incl. 十二長生×旬空×身宮白話導讀), `BaziTenGodAndFacetsSection.tsx`, `BaziClassicalBooksCard.tsx`, `BaziLuckDrilldownCard.tsx` (DaYun→LiuNian→LiuYue 3-level drilldown), `BaziYongShenTreeCard.tsx` (`R-01`–`R-05` arbitration + WuXing guide).
   - `src/components/panels/ziwei/`: `ziweiHelpers.ts`, `ZiWeiPalaceCells.tsx`, `ZiWeiPalaceInspector.tsx`, `ZiWeiClassicsAndSiHuaSection.tsx`, `ZiWeiMonthlyHoroscopeCard.tsx`.
   - `src/components/panels/iching/`: `IchingStudioShared.tsx`, `IchingBaguaCompassTab.tsx`, `IchingHexagramQueryBar.tsx`, `IchingHexagramMatrix.tsx`, `IchingHexagramDossier.tsx`, `LiuYaoYingQiCard.tsx`.
   - `src/components/common/glossary/`: `GlossaryCanonsTab.tsx`, `GlossaryVaultTab.tsx`, `GlossaryCyclesAndSystemsTabs.tsx` (zero static heavy-DB imports; data passed from `/api/kb`).

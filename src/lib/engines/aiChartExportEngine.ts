@@ -266,6 +266,11 @@ export function buildAiPromptBundle(
       "## Tier 1：核心底盤（八字 × 紫微斗數厚盤・最高權重 65%）",
       `- **八字四柱**：年柱 ${eastBlock.bazi.fourPillars.year} / 月柱 ${eastBlock.bazi.fourPillars.month} / 日柱 ${eastBlock.bazi.fourPillars.day} / 時柱 ${eastBlock.bazi.fourPillars.hour}（生肖：${eastBlock.bazi.zodiac}）`,
       `- **日主與喜忌**：${eastBlock.bazi.dayMaster}｜喜用神：${eastBlock.bazi.xiYong.join("、")}｜忌神：${eastBlock.bazi.jiShen.join("、")}｜格局：${eastBlock.bazi.pattern}`,
+      `- **十二長生與旬空**：年${bazi.pillars[0]?.lifeStage || "—"}／月${bazi.pillars[1]?.lifeStage || "—"}／日${bazi.pillars[2]?.lifeStage || "—"}／時${bazi.pillars[3]?.lifeStage || "—"}｜日柱旬空：${bazi.dayXunKong?.join("、") || "無"}${
+        bazi.threePillarsExtra && bazi.threePillarsExtra.length >= 3
+          ? `｜${bazi.threePillarsExtra.filter((e) => e.label !== "胎息").map((e) => `${e.label}${e.ganZhi}`).join("・")}`
+          : ""
+      }`,
       `- **日主阻尼校準**：${dampingProfile.antiOverfitAdvisory}`,
       `- **刑沖合害定級（3 級制）**：${branchReport.severitySummary.headline}（明細：${highSeverityText}）`,
       ...(convVar && (convVar.hourPillarVaries || convVar.dayPillarVaries)
@@ -335,7 +340,7 @@ export function buildAiPromptBundle(
     "- **主從權重鐵律**：Tier 1（八字日主強弱、喜忌、+rel. 沖刑、紫微四化疊宮）佔 65%；Tier 2（西洋星盤緊密相位、人類圖）佔 25%；Tier 3（吠陀／奇門／河洛／七政／卡巴拉）總計上限 10%。當 Tier 1 顯示身弱逢官殺或財多身弱時，嚴禁因 Tier 3 出現多個強勢格局而高估創業或冒險衝動。",
     "1. **量化掃描（Quantitative Scan）**：先核對日主強弱、阻尼係數、喜用忌神與大運流年切入點，同時對照紫微核心六宮三方四正與生年四化。",
     "2. **衝突定級與多年份疊宮鎖定（Severity & Multi-Year Overlay）**：優先鎖定第 2／3 級緊貼沖刑、伏吟、天剋地沖與紫微三代疊忌／雙祿共振，直接引用上方預計算數據，勿自行心算歷史干支。",
-    "3. **應象映射與反戲劇化校準（Event Mapping & Anti-Dramatic Grounding）**：避免偏向最長、最具戲劇性或過度強勢的選項，優先給出貼合現實生活節奏與日主承載力的精準判斷。"
+    "3. **雙盤互證與平淡現實基準線（Anti-Drama Guardrail）**：若某論斷僅出現在 Tier 3 輔助體系卻與 Tier 1 日主阻尼相左，一律以 Tier 1 為主；若當年度無明顯 L2/L3 沖刑與高壓疊忌，優先採平淡寫實日常判斷，絕不因選項較長或故事戲劇化而過度腦補。",
   );
 
   return {

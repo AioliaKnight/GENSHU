@@ -79,9 +79,18 @@ export function RealLifeCalibrationCard({ report }: RealLifeCalibrationCardProps
       {/* VIEW 1: Event-Given-Year Ranked Real-Life Domains */}
       {view === "events" && (
         <div className="space-y-3">
-          <p className="text-[12px] text-[var(--text-muted)] leading-relaxed">
-            把今年流年干支與你的原局四柱、紫微三代疊宮交叉比對後，依「最容易實際有感」排序：每項均採「現象 → 觸發原因 → 具體做法」白話呈現。
-          </p>
+          <div
+            className={`reading-well rounded-xl px-3.5 py-2.5 border text-[12px] leading-[1.78] ${
+              report.isCalmBaselineYear
+                ? "border-[var(--accent-jade)]/40 text-[var(--text-secondary)]"
+                : "border-[var(--accent-gold)]/40 text-[var(--text-secondary)]"
+            }`}
+          >
+            <strong className="font-serif-editorial font-semibold text-[var(--text-main)] mr-1.5">
+              {report.isCalmBaselineYear ? "平淡現實校準：" : "重點引動校準："}
+            </strong>
+            {report.antiDramaNote}
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {report.topTriggeredDomains.map((dom, idx) => (
               <article

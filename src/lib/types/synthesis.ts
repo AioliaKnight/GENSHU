@@ -601,6 +601,8 @@ export interface RealLifeMarriageQuadrantProfile {
 export interface RealLifeCalibrationReport {
   targetYear: number;
   annualGanZhi: string;
+  isCalmBaselineYear: boolean;
+  antiDramaNote: string;
   topTriggeredDomains: RealLifeAnnualDomainItem[];
   allDomains: RealLifeAnnualDomainItem[];
   earlyOrigin: RealLifeEarlyOriginProfile;
