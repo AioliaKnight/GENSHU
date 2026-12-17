@@ -1,4 +1,5 @@
 import type { ElementName } from "../types";
+import { mulberry32 } from "../utils/mathCore";
 import {
   KANGXI_CHAR_DB,
   SIMPLIFIED_TO_TRADITIONAL_NAME_MAP,
@@ -435,16 +436,6 @@ export function analyzeCompanyName({
   };
 }
 
-function mulberry32(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a |= 0;
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 /**
  * 智慧商號與公司名稱批量產生器（強制篩選 81 數理吉數 × 產業五行相生 × 創辦人喜用）

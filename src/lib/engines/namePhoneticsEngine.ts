@@ -337,7 +337,7 @@ export function evaluateNamePhoneticsAndRecommendations(
     cadenceLabel = "溫潤清雅";
     analysis = `聲調組合為「${pattern}」，兼具平聲舒展與仄聲力道，節奏平衡穩重${adjSameCount > 0 ? "（相鄰重調略平，日常稱呼可稍作斷句提氣）" : ""}。`;
   } else if (zeCount === chars.length) {
-    harmonyScore = uniqueTones >= 2 ? Math.max(48, Math.round(56 - adjSameRate * 10)) : 44;
+    harmonyScore = uniqueTones >= 2 ? Math.max(54, Math.round(64 + openTailBonus - adjSameRate * 10)) : 44;
     cadenceLabel = "剛勁明快";
     analysis = `全名屬「${pattern}」全仄結構，氣勢果斷俐落，若未來取字號或品牌名可搭配平聲字增添柔和餘韻。`;
   } else {

@@ -2,6 +2,11 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.78.1] - 2026-12-17
+### CI 回歸測試全綠修復（單一核心雜湊匯入與多聲調全仄音律校準）
+- **單一核心衛生修復 (`companyNamingEngine.ts`)**：移除行內 `mulberry32` 實作，統一自 `src/lib/utils/mathCore.ts` 匯入共用確定性 PRNG，通過 Suite 04 Test 71 單一來源架構防線。
+- **全仄多聲調音律校準 (`namePhoneticsEngine.ts`)**：保留全同調低分防膨脹機制（如三陰平「張家軒」維持 42 分），針對具備上聲與去聲聲調對比且尾音收束得宜的「剛勁明快」組合（如「李品憲」）計入 `openTailBonus` 並校準基準至 64，實測 62 分，同時通過 Test 74 與 Test 82 反通膨雙重回歸契約。
+
 ## [v11.78] - 2026-12-17
 ### 破萬字正體康熙字典、國語四聲字典與精選命名資料庫大擴充
 - **康熙字典正體字庫突破 13,000 字 (`kangxiBig5Supplement.ts` + `kangxiAnd81DB.ts`)**：整合台灣標準 Big5 / CNS 11643 正體字集（Unicode Unihan `kBigFive`、`kRSKangXi`）與 MIT 授權 `breezyreeds/kangxi-strokecount` 康熙 214 部首實查筆畫，採緊湊分桶格式（僅 34 KB）新增 **10,411** 筆正體康熙漢字，`KANGXI_CHAR_DB` 總收錄達 **13,073 字**；完整保留原有 2,665 筆核心手校字與嚴格排除簡體鍵值，確保繁簡自動轉換零衝突。
