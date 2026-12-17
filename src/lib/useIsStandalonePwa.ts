@@ -60,12 +60,13 @@ export function markAppHomeSession(active: boolean): void {
 
 /**
  * Resolve the canonical home route for the current browsing context:
- * - Standalone PWA OR session entered via `/home` -> `"/home"`
- * - Regular web browser entered via `/` -> `"/"`
+ * - Standalone PWA, mobile browser viewport (<768px), OR session entered via `/home` -> `"/home"`
+ * - Regular desktop web browser entered via `/` -> `"/"`
  */
 export function usePreferredHomeHref(): { homeHref: "/home" | "/"; isAppContext: boolean } {
   const isStandalone = useIsStandalonePwa();
   const [fromAppHome, setFromAppHome] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -74,9 +75,17 @@ export function usePreferredHomeHref(): { homeHref: "/home" | "/"; isAppContext:
     } catch {
       setFromAppHome(false);
     }
+
+    const mqMobile = window.matchMedia?.("(max-width: 767px)");
+    const updateMobile = () => setIsMobileViewport(Boolean(mqMobile?.matches));
+    updateMobile();
+    mqMobile?.addEventListener?.("change", updateMobile);
+    return () => {
+      mqMobile?.removeEventListener?.("change", updateMobile);
+    };
   }, []);
 
-  const isAppContext = isStandalone || fromAppHome;
+  const isAppContext = isStandalone || fromAppHome || isMobileViewport;
   return {
     homeHref: isAppContext ? "/home" : "/",
     isAppContext,

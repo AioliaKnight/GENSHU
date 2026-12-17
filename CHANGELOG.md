@@ -2,6 +2,15 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.69] - 2026-12-17
+
+### Fixed — Direct Mobile Browser Access to APP Home (`/home`)
+- **Removed Standalone-PWA & Desktop-Only Gates on `/` (`LandingPageClient.tsx`)**:
+  - Exposed **「APP 首頁」** (`/home`) across the top header (visible on both mobile and desktop), Hero primary action row (**「進入 APP 首頁」**), mobile sticky thumb-zone CTA bar, and footer—eliminating the previous `isStandalone && hidden sm:inline-flex` lock that prevented regular mobile browsers (iOS Safari / Android Chrome) from entering APP Home.
+- **Mobile Browser App-Context Routing (`useIsStandalonePwa.ts`, `StudioHeader.tsx`)**:
+  - Updated `usePreferredHomeHref()` so mobile browser viewports (`max-width: 767px`) automatically resolve `homeHref` to `"/home"`, keeping `MobileBottomNav` and `ArchivalBreadcrumb` anchored to APP Home on phones.
+  - Always display the `APP 首頁` (`/home`) shortcut in `StudioHeader` across all 20 studio pages on both mobile and desktop browsers.
+
 ## [v11.68] - 2026-12-17
 
 ### Fixed & Updated — Bulletproof Zodiac Switch Stability, Custom Astronomical SVG Zodiac Icons & Full Docs Sync

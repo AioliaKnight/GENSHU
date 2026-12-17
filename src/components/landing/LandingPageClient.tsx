@@ -17,7 +17,7 @@ import { SUBSCRIPTION_COMPLIANCE_SUMMARY } from "@/lib/legal";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { getPathForTab, resolveTabFromLocation } from "@/lib/seoRoutes";
 import { STORAGE_KEYS } from "@/lib/storage";
-import { markAppHomeSession, useIsStandalonePwa } from "@/lib/useIsStandalonePwa";
+import { markAppHomeSession } from "@/lib/useIsStandalonePwa";
 import { useAuthSession } from "@/lib/useAuthSession";
 import { AccountStatusPill } from "@/components/common/AccountStatusPill";
 import {
@@ -28,6 +28,7 @@ import {
   ChevronDown,
   Cloud,
   HeartHandshake,
+  Home,
   Scale,
   ShieldCheck,
   Sparkles,
@@ -209,7 +210,6 @@ export function LandingPageClient() {
   const [showFullCharter, setShowFullCharter] = useState(false);
   const { session: authSession } = useAuthSession();
   const authUser = authSession.user;
-  const isStandalone = useIsStandalonePwa();
 
   // Live snapshot synced from QuickBirthChartBar to Hero preview card
   const [previewSnapshot, setPreviewSnapshot] = useState<QuickBirthPreviewSnapshot>({
@@ -328,14 +328,13 @@ export function LandingPageClient() {
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
-            {isStandalone && (
-              <Link
-                href="/home"
-                className="hidden sm:inline-flex min-h-[36px] items-center px-3 py-1.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] transition-colors"
-              >
-                APP 首頁
-              </Link>
-            )}
+            <Link
+              href="/home"
+              className="inline-flex min-h-[36px] items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/80 sm:border-transparent transition-colors"
+            >
+              <Home className="w-3.5 h-3.5 tone-brand shrink-0" />
+              <span>APP 首頁</span>
+            </Link>
             <AccountStatusPill
               loaded={authSession.loaded}
               user={authUser}
@@ -397,8 +396,15 @@ export function LandingPageClient() {
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
-                    href="/cross"
+                    href="/home"
                     className="btn-secondary btn-tactile px-5 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-1.5"
+                  >
+                    <Home className="w-4 h-4 tone-brand" />
+                    <span>進入 APP 首頁</span>
+                  </Link>
+                  <Link
+                    href="/cross"
+                    className="hidden sm:inline-flex btn-secondary btn-tactile px-5 py-3.5 rounded-full text-sm font-semibold items-center gap-1.5"
                   >
                     <Scale className="w-4 h-4 tone-brand" />
                     <span>先看東西方怎麼互看</span>
@@ -1338,8 +1344,15 @@ export function LandingPageClient() {
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
           <Link
+            href="/home"
+            className="btn-secondary btn-tactile px-3.5 py-3 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1 shrink-0"
+          >
+            <Home className="w-3.5 h-3.5 tone-brand" />
+            <span>APP 首頁</span>
+          </Link>
+          <Link
             href="/tarot"
-            className="btn-secondary btn-tactile px-4 py-3 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1"
+            className="btn-secondary btn-tactile px-3.5 py-3 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1 shrink-0"
           >
             <Wand2 className="w-3.5 h-3.5 tone-gold" />
             <span>塔羅</span>
@@ -1356,11 +1369,9 @@ export function LandingPageClient() {
             <span>東西方命理與自我覺察書房（僅供文化與生活參考，非醫療、法律或投資建議）</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            {isStandalone && (
-              <Link href="/home" className="hover:text-[var(--text-main)] font-medium">
-                APP 首頁
-              </Link>
-            )}
+            <Link href="/home" className="hover:text-[var(--text-main)] font-medium">
+              APP 首頁
+            </Link>
             <Link
               href={authUser ? "/login?returnTo=/" : "/login?returnTo=/overview"}
               className="hover:text-[var(--text-main)] font-medium"

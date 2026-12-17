@@ -10,7 +10,6 @@ import { ScrollProgressBar } from "@/components/layout/ScrollProgressChrome";
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { STUDIO_ROUTES } from "@/lib/seoRoutes";
-import { usePreferredHomeHref } from "@/lib/useIsStandalonePwa";
 
 export interface StudioHeaderProps {
   formName: string;
@@ -48,7 +47,6 @@ export function StudioHeader({
   authUser,
   onToggleTheme,
 }: StudioHeaderProps) {
-  const { isAppContext } = usePreferredHomeHref();
   const [avatarBroken, setAvatarBroken] = useState(false);
   useEffect(() => {
     setAvatarBroken(false);
@@ -84,17 +82,15 @@ export function StudioHeader({
         </button>
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {isAppContext && (
-            <Link
-              href="/home"
-              title="返回 GENSHU · 玄樞 APP 首頁"
-              aria-label="返回 APP 首頁"
-              className="inline-flex min-h-[36px] items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/70 sm:border-transparent hover:border-[var(--border-subtle)] transition-colors btn-tactile"
-            >
-              <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
-              <span className="hidden sm:inline">APP 首頁</span>
-            </Link>
-          )}
+          <Link
+            href="/home"
+            title="前往 GENSHU · 玄樞 APP 首頁"
+            aria-label="前往 APP 首頁"
+            className="inline-flex min-h-[36px] items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/70 sm:border-transparent hover:border-[var(--border-subtle)] transition-colors btn-tactile"
+          >
+            <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
+            <span className="hidden sm:inline">APP 首頁</span>
+          </Link>
 
           {/* Tablet-only Quick Birth/Tour (Mobile uses the Archival Profile Ribbon & Bottom Sheet Drawer) */}
           <div className="hidden md:inline-flex lg:hidden items-center rounded-xl surface-card overflow-hidden">
