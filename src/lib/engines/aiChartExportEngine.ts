@@ -4,15 +4,17 @@ import {
   computeSexagenaryYearPillar,
   computeTransitNatalCollisions,
 } from "./baziInteractionsEngine";
+import { analyzeZiWeiFlyingStarMaster } from "./ziweiFlyingStarMasterEngine";
 
 /**
  * AI-Ready Structured Chart Context Pack Exporter (MCP / LLM Zero-Hallucination Prompt Pack)
  * Formats deterministic BaZi, ZiWei, Western Natal, Human Design & Qimen results
  * into clean Markdown + JSON payloads ready for Claude / ChatGPT / Gemini / Cursor.
  *
- * v12.34: Integrates BaziQA v2.3.0 / arXiv:2602.12889 Conditional 3-Stage Structured
- * Reasoning Protocol (Quantitative Scan -> Severity Grading -> Event Mapping),
- * pre-graded conflict severity levels, and three-convention time variance flags.
+ * v12.34–v12.37: Integrates BaziQA v2.3.0 / arXiv:2602.12889 & arXiv:2611.13597v2:
+ * - Conditional 3-Stage Structured Reasoning Protocol + Anti-Dramatic Grounding
+ * - Pre-graded 3-tier BaZi conflict severity + isolated +rel. transit-natal collision matrix
+ * - Combined BaZi × ZiWei Thick-Chart layer (三方四正、宮干自化、本命×大限×流年疊宮四化交會)
  */
 
 export type AiExportScope = "all" | "east" | "west";
@@ -64,6 +66,8 @@ export function buildAiPromptBundle(
     daYunGanZhi: currentDaYunGz || undefined,
   });
 
+  const zwFlying = analyzeZiWeiFlyingStarMaster(zw);
+
   const eastBlock = {
     bazi: {
       fourPillars: {
@@ -77,10 +81,7 @@ export function buildAiPromptBundle(
       xiYong: bazi.dayMaster.xiYong,
       jiShen: bazi.dayMaster.jiShen,
       pattern: bazi.dayMaster.patternName,
-      currentDaYun:
-        bazi.daYun.find((d) => currentYear >= d.startYear && currentYear <= d.endYear)?.ganZhi ||
-        bazi.daYun[0]?.ganZhi ||
-        "",
+      currentDaYun: currentDaYunGz,
       conflictSeverity: branchReport.severitySummary,
       gradedTensions,
       annualTransitCollisions,
@@ -95,6 +96,16 @@ export function buildAiPromptBundle(
       targetYear: zw.targetYearInfo.year,
       yearlyPalace: zw.targetYearInfo.yearlyPalace,
       decadalPalace: zw.targetYearInfo.decadalPalace,
+      decadalOverlayNote: zwFlying.decadalOverlayNote,
+      triSquareLines: zwFlying.triSquareLines,
+      selfHua: [...zwFlying.outwardSelfHua, ...zwFlying.inwardSelfHua].map(
+        (sh) => `${sh.palaceName}${sh.direction}${sh.mutagen}(${sh.star})`
+      ),
+      layeredOverlays: zwFlying.layeredOverlays.map((ov) => ({
+        palace: ov.palaceName,
+        severity: ov.severity,
+        layers: ov.layers,
+      })),
     },
   };
 
@@ -119,8 +130,8 @@ export function buildAiPromptBundle(
   };
 
   const structuredJson: Record<string, unknown> = {
-    schema: "genshu-ai-chart-pack/v2.1",
-    reasoningProtocol: "conditional-srp-3stage",
+    schema: "genshu-ai-chart-pack/v2.2",
+    reasoningProtocol: "conditional-srp-3stage-combined",
     subject: userName,
     scope,
     ...(scope === "all" || scope === "east" ? eastBlock : {}),
@@ -128,7 +139,7 @@ export function buildAiPromptBundle(
   };
 
   const mdLines: string[] = [
-    `# GENSHU · 玄樞｜${userName}・標準化精算命盤上下文包（請直接引用以下已驗證數據，勿自行重排干支與星盤）`,
+    `# GENSHU · 玄樞｜${userName}・標準化精算命盤上下文包（八字 × 紫微雙盤合推厚盤，請直接引用以下確定性數據，勿自行重排）`,
     "",
   ];
 
@@ -145,8 +156,15 @@ export function buildAiPromptBundle(
             .join("；")
         : "無刑沖破害（0 級）";
 
+    const layeredOverlayLines =
+      zwFlying.layeredOverlays.length > 0
+        ? zwFlying.layeredOverlays.map(
+            (ov) => `- **${ov.palaceName}［${ov.severity}］**：${ov.layers.join(" × ")} — ${ov.reading}`
+          )
+        : ["- 本年度三代（生年／大限／流年）四化未見同宮重疊沖忌，整體運限節奏平穩。"];
+
     mdLines.push(
-      "## 東方體系（八字 × 紫微斗數）",
+      "## 東方體系（八字 × 紫微斗數厚盤）",
       `- **八字四柱**：年柱 ${eastBlock.bazi.fourPillars.year} / 月柱 ${eastBlock.bazi.fourPillars.month} / 日柱 ${eastBlock.bazi.fourPillars.day} / 時柱 ${eastBlock.bazi.fourPillars.hour}（生肖：${eastBlock.bazi.zodiac}）`,
       `- **日主與喜忌**：${eastBlock.bazi.dayMaster}｜喜用神：${eastBlock.bazi.xiYong.join("、")}｜忌神：${eastBlock.bazi.jiShen.join("、")}｜格局：${eastBlock.bazi.pattern}`,
       `- **刑沖合害定級（3 級制）**：${branchReport.severitySummary.headline}（明細：${highSeverityText}）`,
@@ -159,10 +177,19 @@ export function buildAiPromptBundle(
         : []),
       `- **紫微斗數**：${eastBlock.ziwei.fiveElementsClass}｜命宮地支：${eastBlock.ziwei.mingPalaceBranch}｜身宮：${eastBlock.ziwei.shenPalaceName}｜格局：${eastBlock.ziwei.patterns.join("、")}`,
       `- **本命四化**：${eastBlock.ziwei.natalSiHua.join("、")}`,
-      `- **流年運限（${eastBlock.ziwei.targetYear}）**：流年命宮 ${eastBlock.ziwei.yearlyPalace}｜大限宮位 ${eastBlock.ziwei.decadalPalace}`,
+      `- **運限疊宮定位**：${zwFlying.decadalOverlayNote}`,
+      ...(eastBlock.ziwei.selfHua.length > 0
+        ? [`- **十二宮自化摘要**：${eastBlock.ziwei.selfHua.slice(0, 8).join("；")}`]
+        : []),
       "",
-      `### ${currentYear} 流年 × 原局逐柱碰撞事實層（+rel. 確定性預算，勿與原局自沖混淆或自行重算）`,
+      `### ${currentYear} 八字流年 × 原局逐柱碰撞事實層（+rel. 確定性預算，勿與原局自沖混淆或自行重算）`,
       ...annualTransitCollisions.promptLines,
+      "",
+      `### 紫微核心六宮三方四正會照（含空宮借星）`,
+      ...zwFlying.triSquareLines.map((line) => `- ${line}`),
+      "",
+      `### ${currentYear} 紫微本命 × 大限 × 流年疊宮四化交會`,
+      ...layeredOverlayLines,
       ""
     );
   }
@@ -179,11 +206,11 @@ export function buildAiPromptBundle(
   }
 
   mdLines.push(
-    "## 條件式三階段結構化推理協議（Conditional SRP）",
+    "## 條件式三階段結構化推理協議與雙盤互證（Conditional SRP × Combined）",
     "- **觸發條件**：若提問涉及「流年運勢、大運轉折、學業／考試／升遷時機或重大決策」，請完整執行以下三階段；若僅屬靜態性格或基礎六親印象，請保持簡潔直觀，避免過度套用刑沖雜訊。",
-    "1. **量化掃描（Quantitative Scan）**：先核對日主強弱、五行分佈、喜用忌神與大運流年切入點，不憑單一神煞驟下結論。",
-    "2. **衝突定級（Severity Grading）**：依上述 3 級制權衡刑沖合害——第 1 級（輕微可解）不作為重大災變依據，優先鎖定第 2 級（中度半損）與第 3 級（嚴重無解）之緊貼沖刑。",
-    "3. **應象映射（Event Mapping）**：將高權重訊號對應至「十神六親 × 四柱宮位（年祖輩、月父母／職場、日自我／配偶、時子女／成果）」，並與紫微四化、星盤相位或人類圖通道交叉印證，標明具體依據。"
+    "1. **量化掃描（Quantitative Scan）**：先核對日主強弱、喜用忌神與大運流年切入點，同時對照紫微核心六宮三方四正與生年四化，不憑單一神煞驟下結論。",
+    "2. **衝突定級與疊宮鎖定（Severity & Overlay）**：八字優先鎖定第 2／3 級緊貼沖刑與流年一字雙沖／伏吟；紫微優先鎖定三代疊忌與祿忌交戰宮位。",
+    "3. **應象映射、雙盤互證與反戲劇化校準（Event Mapping × Cross-Verification）**：八字與紫微結論一致時提高採信度；分歧時比較何者證據更直接具體。避免偏向最長、最具戲劇性的極端推論，優先給出貼合現實生活節奏的精準判斷。"
   );
 
   return {

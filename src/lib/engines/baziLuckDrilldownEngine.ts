@@ -18,6 +18,9 @@ export interface LuckInteractionAlert {
     | "歲運並臨"
     | "伏吟"
     | "反吟・天克地沖"
+    | "一字雙沖"
+    | "流年自刑"
+    | "流年相刑"
     | "沖月令提綱"
     | "夫妻宮感應"
     | "地支六合";
@@ -163,18 +166,121 @@ function getBranchCombine(a: string, b: string): string | null {
   return hit ? `${a}${b}${hit[2]}` : null;
 }
 
-const TEN_GOD_MONTH_FOCUS: Record<string, string> = {
-  比肩: "適合與同儕並肩推進專案，留意利益分工與資源重疊，避免意氣之爭。",
-  劫財: "人脈往來熱絡但開銷易增，投資與合夥務必白紙黑字、預留現金緩衝。",
-  食神: "靈感與表達順暢，利於作品產出、品牌累積與身心休養，宜穩紮穩打。",
-  傷官: "思維敏銳且突破欲強，適合創意提案與技術攻堅，對上溝通宜留轉圜餘地。",
-  偏財: "跨界機會與流動資源浮現，利於商業談判與副業拓展，忌盲目加槓桿。",
-  正財: "務實經營見真章，適合優化本業現金流、報價與長期理財配置。",
-  七殺: "外在壓力與KPI升溫，把挑戰轉化為明確里程碑，適合果斷除舊佈新。",
-  正官: "名譽、升遷與制度檢核期，守規則重承諾能累積關鍵貴人信任。",
-  偏印: "適合深度研究、轉換賽道或進修冷門專業，防過度內耗與鑽牛角尖。",
-  正印: "貴人提攜與學養沉澱期，利於考證、簽約、整合資源與修復身心。",
+const SELF_PUNISH_BRANCHES = new Set(["辰", "午", "酉", "亥"]);
+const PUNISH_PAIRS: Array<[string, string, string]> = [
+  ["子", "卯", "無禮之刑（子卯）"],
+  ["寅", "巳", "恃勢之刑（寅巳）"],
+  ["巳", "申", "恃勢之刑（巳申）"],
+  ["寅", "申", "恃勢之刑（寅申）"],
+  ["丑", "戌", "無恩之刑（丑戌）"],
+  ["戌", "未", "無恩之刑（戌未）"],
+  ["丑", "未", "無恩之刑（丑未）"],
+];
+
+function getBranchPunishLabel(a: string, b: string): string | null {
+  const hit = PUNISH_PAIRS.find(([x, y]) => (a === x && b === y) || (a === y && b === x));
+  return hit ? hit[2] : null;
+}
+
+const PILLAR_ARENA_DETAIL: Record<string, { arena: string; fuyinTip: string; tkdcTip: string }> = {
+  年柱: {
+    arena: "祖業長輩、出身根基與外部大環境",
+    fuyinTip: "留意家中長輩健康、原生地事務或長期累積的舊結構需要重新整理。",
+    tkdcTip: "容易出現外環境切換、異地移動或家庭長輩事務的重大轉折，宜提前規劃預案。",
+  },
+  月柱: {
+    arena: "事業提綱、職場團隊與父母門戶",
+    fuyinTip: "職場角色與核心業務容易出現階段性盤整或重複審核，宜趁勢升級方法論。",
+    tkdcTip: "主職務異動、團隊改組或居住／工作主軸切換，主動轉型比被動承壓更有利。",
+  },
+  日柱: {
+    arena: "自身核心節奏、配偶宮與親密關係",
+    fuyinTip: "內在思緒與伴侶／核心合夥容易反覆對話舊課題，放慢語速、攤開期待更能解套。",
+    tkdcTip: "個人生活重心與親密關係迎來高強度檢驗，重大承諾宜多留緩衝並重視定期體檢。",
+  },
+  時柱: {
+    arena: "子女晚輩、專案成果與個人門戶",
+    fuyinTip: "長期孵化的作品、副業或教養規劃進入反覆打磨期，忌急於求成。",
+    tkdcTip: "專案交付、下屬協作或出行節奏變動加速，宜壓實里程碑並保留 20% 緩衝期。",
+  },
 };
+
+const TEN_GOD_FOCUS_BY_FAVOR: Record<string, { favorable: string; neutral: string; unfavorable: string }> = {
+  比肩: {
+    favorable: "喜用比肩助身：同儕助力與合夥默契到位，適合結盟搶攻目標與並肩交付。",
+    neutral: "比肩平穩互動：適合與同儕並肩推進專案，留意利益分工與資源重疊。",
+    unfavorable: "忌神比肩爭奪：易遇同業內捲、意見拉鋸或額外分潤壓力，重大決策宜保有獨立底牌。",
+  },
+  劫財: {
+    favorable: "喜用劫財聚氣：人脈串聯與跨界破冰效率高，適合借力團隊打通僵局。",
+    neutral: "劫財往來熱絡：社交與協作機會增加，投資與合夥務必白紙黑字、預留現金緩衝。",
+    unfavorable: "忌神劫財耗財：人情開支、臨時破費或合夥風險升溫，切忌擔保借貸與高槓桿追高。",
+  },
+  食神: {
+    favorable: "喜用食神吐秀：創意、口碑與實質變現同步順暢，適合發表代表作與深耕品牌。",
+    neutral: "食神溫潤產出：靈感與表達平順，利於作品累積與身心休養，宜穩紮穩打。",
+    unfavorable: "忌神食神洩氣：體力與專注力易被瑣事分散，宜減少多線開工並避免過度安逸拖延。",
+  },
+  傷官: {
+    favorable: "喜用傷官破局：思維敏銳、技術攻堅與跨界創新特別亮眼，適合主動提案領跑。",
+    neutral: "傷官突破欲強：適合創意發想與流程優化，對上溝通宜留轉圜餘地。",
+    unfavorable: "忌神傷官見鋒：言語直率易與體制或主管擦槍走火，重要表態先冷卻 24 小時再送出。",
+  },
+  偏財: {
+    favorable: "喜用偏財拓局：跨界商機、流動財源與談判籌碼同步放大，宜主動出手收割。",
+    neutral: "偏財機會浮現：利於商業洽談與副業試點，但仍須控管倉位、忌盲目加槓桿。",
+    unfavorable: "忌神偏財浮動：看似誘人的快錢或高波動標的暗藏回撤風險，先守住現金流底線。",
+  },
+  正財: {
+    favorable: "喜用正財落袋：本業報價、長期合約與穩定回款見真章，適合紮實擴大儲蓄與資產。",
+    neutral: "正財務實經營：適合優化本業現金流、核對預算與穩健理財配置。",
+    unfavorable: "忌神正財承壓：繁瑣帳務、固定開銷或過度計較細節易拖慢節奏，宜抓大放小。",
+  },
+  七殺: {
+    favorable: "喜用七殺掌權：權責升級與高難度破局窗口打開，越具挑戰的任務越能奠定江湖地位。",
+    neutral: "七殺節奏加快：外在目標與 KPI 升溫，把壓力拆解為明確里程碑更能穩步過關。",
+    unfavorable: "忌神七殺壓境：職場競合、突發指標與身心負荷驟增，宜守住健康底線、忌硬碰硬。",
+  },
+  正官: {
+    favorable: "喜用正官顯榮：升遷評核、名譽背書與體制貴人運佳，守承諾即可換取長線信任。",
+    neutral: "正官制度檢核：適合整理合規流程、履約交付並穩步累積專業信譽。",
+    unfavorable: "忌神正官掣肘：規範條文與上級期待偏嚴苛，凡事留痕備查、避免情緒化對抗。",
+  },
+  偏印: {
+    favorable: "喜用偏印洞見：適合冷門專業深造、底層架構重構與跨維度研究，直覺判斷準度高。",
+    neutral: "偏印沉潛思考：適合獨立研究與轉換視角，適度與外界對齊可防過度內耗。",
+    unfavorable: "忌神偏印多慮：容易陷入反覆自我懷疑、作息失衡或與人疏離，宜用具體小步行動破冰。",
+  },
+  正印: {
+    favorable: "喜用正印護持：貴人提攜、考證簽約與資源整合水到渠成，亦是修復身心的黃金期。",
+    neutral: "正印學養沉澱：利於進修、盤點資產與穩固長期合作關係。",
+    unfavorable: "忌神正印過重：容易因想太多或依賴舊經驗而錯失行動窗口，宜設定明確截止日推進。",
+  },
+};
+
+function buildTenGodMonthFocus(
+  tenGod: string,
+  ganElement: ElementName,
+  zhiElement: ElementName,
+  xiYong: ElementName[],
+  jiShen: ElementName[],
+  mAlerts: string[]
+): string {
+  const entry = TEN_GOD_FOCUS_BY_FAVOR[tenGod];
+  const isFavorable = xiYong.includes(ganElement) || xiYong.includes(zhiElement);
+  const isUnfavorable = jiShen.includes(ganElement) && !isFavorable;
+  const base = entry
+    ? isFavorable
+      ? entry.favorable
+      : isUnfavorable
+      ? entry.unfavorable
+      : entry.neutral
+    : "保持節奏穩定，順應喜用方向推進。";
+  if (mAlerts.length > 0) {
+    return `${base}（本月觸發 ${mAlerts.slice(0, 2).join("、")}，重大安排宜預留彈性。）`;
+  }
+  return base;
+}
 
 export function buildDaYunDrilldown(
   bazi: BaziResult,
@@ -219,16 +325,22 @@ export function buildDaYunDrilldown(
       });
     }
 
-    for (const p of bazi.pillars) {
-      if (bazi.hourPillarExcluded && p.label === "時柱") continue;
+    const activePillars = bazi.pillars.filter((p) => !(bazi.hourPillarExcluded && p.label === "時柱"));
+    const clashTargets: string[] = [];
+
+    for (const p of activePillars) {
+      const pArena = PILLAR_ARENA_DETAIL[p.label] || PILLAR_ARENA_DETAIL["日柱"];
+      if (isBranchClash(zhi, p.zhi)) {
+        clashTargets.push(`${p.label}(${p.zhi})`);
+      }
       if (p.ganZhi === gz) {
         alerts.push({
           id: `fuyin-${p.label}-${year}`,
           level: p.label === "日柱" || p.label === "月柱" ? "高壓警訊" : "重要變動",
           label: `伏吟${p.label}（${gz}）`,
           scope: "伏吟",
-          detail: `流年與原局${p.label}「${p.ganZhi}」干支完全相同，容易在該宮位對應領域出現反覆思量、舊事重演或階段性重整。`,
-          advice: "面對重複出現的課題宜徹底清理根因，不宜倉促逃避，放慢節奏更能看清結構。",
+          detail: `流年與原局${p.label}「${p.ganZhi}」（${pArena.arena}）干支完全相同，該領域易出現舊事重演、反覆校對或階段性盤整。`,
+          advice: pArena.fuyinTip,
         });
       } else if (isStemClash(gan, p.gan) && isBranchClash(zhi, p.zhi)) {
         alerts.push({
@@ -236,10 +348,42 @@ export function buildDaYunDrilldown(
           level: "高壓警訊",
           label: `天克地沖${p.label}（${gz}沖${p.ganZhi}）`,
           scope: "反吟・天克地沖",
-          detail: `流年與原局${p.label}形成天干相沖、地支六沖的雙重震盪，通常代表環境轉換、職務異動或重大決策轉折。`,
-          advice: "主動規劃變動（如搬遷、專案轉型或體檢）可有效釋放沖力，避免被動承壓。",
+          detail: `流年與原局${p.label}（${pArena.arena}）形成天干相沖、地支六沖的雙重震盪，是當年最具指標性的現實轉折點。`,
+          advice: pArena.tkdcTip,
         });
+      } else if (zhi === p.zhi && SELF_PUNISH_BRANCHES.has(zhi)) {
+        alerts.push({
+          id: `zixing-${p.label}-${year}`,
+          level: p.label === "日柱" || p.label === "月柱" ? "高壓警訊" : "重要變動",
+          label: `流年自刑${p.label}（${zhi}${zhi}自刑）`,
+          scope: "流年自刑",
+          detail: `流年地支「${zhi}」引動原局${p.label}（${pArena.arena}）形成自刑，壓力往往源於自我要求過高或反覆糾結舊選擇。`,
+          advice: "設定明確決策截止點並適度聽取外部客觀意見，避免因執念放大內部摩擦。",
+        });
+      } else {
+        const punishLabel = getBranchPunishLabel(zhi, p.zhi);
+        if (punishLabel && !isBranchClash(zhi, p.zhi)) {
+          alerts.push({
+            id: `xing-${p.label}-${year}`,
+            level: "重要變動",
+            label: `流年相刑${p.label}（${punishLabel}）`,
+            scope: "流年相刑",
+            detail: `流年「${zhi}」與原局${p.label}「${p.zhi}」（${pArena.arena}）構成${punishLabel}，容易在細節條文、人際默契或流程磨合上出現卡頓。`,
+            advice: "重要合作與溝通以書面確認為主，減少口頭模糊地帶即可大幅降低摩擦。",
+          });
+        }
       }
+    }
+
+    if (clashTargets.length >= 2) {
+      alerts.unshift({
+        id: `double-clash-${year}`,
+        level: "高壓警訊",
+        label: `一字雙沖（流年${zhi}同時沖${clashTargets.join("與")}）`,
+        scope: "一字雙沖",
+        detail: `流年地支「${zhi}」一次連動原局多柱（${clashTargets.join("、")}），在 BaziQA 真題實證中屬高顯著度的年度變動樞紐，容易牽動多線節奏同步調整。`,
+        advice: "當年切忌同時開啟過多高風險戰線，優先穩住核心現金流、健康作息與關鍵關係。",
+      });
     }
 
     if (monthPillar && isBranchClash(zhi, monthPillar.zhi) && !alerts.some((a) => a.id === `tkdc-月柱-${year}`)) {
@@ -340,7 +484,7 @@ export function buildDaYunDrilldown(
         score: mScore,
         favorability: mFavor,
         alerts: mAlerts,
-        focus: TEN_GOD_MONTH_FOCUS[mTenGod] || "保持節奏穩定，順應喜用方向推進。",
+        focus: buildTenGodMonthFocus(mTenGod, GAN_ELEMENT[mGan] || "木", ZHI_ELEMENT[mZhi] || "木", xiYong, jiShen, mAlerts),
       });
     }
 

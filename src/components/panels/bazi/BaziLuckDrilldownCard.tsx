@@ -66,7 +66,7 @@ export function BaziLuckDrilldownCard({
             大運 → 流年 → 流月 三層穿透互動推演器
           </h3>
           <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-            點擊任一十年大運，即時展開該步大運 10 年流年與「歲運並臨／伏吟／天克地沖／沖月令／夫妻宮感應」警訊，再點擊流年穿透十二節氣流月。
+            點擊任一十年大運，即時展開該步大運 10 年流年與「歲運並臨／一字雙沖／伏吟／天克地沖／自刑相刑／夫妻宮感應」警訊，再點擊流年穿透十二節氣喜忌流月。
           </p>
         </div>
         <div className="flex items-center gap-1.5 text-[11px] font-semibold">

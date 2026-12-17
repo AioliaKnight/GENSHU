@@ -59,7 +59,7 @@ export function AiChartExportCard({
             內建確定性天文四柱、3 級衝突定級、隔離式「流年 × 原局逐柱碰撞事實層（+rel.）」與條件式三階段推理協議，方便歸檔或做深度交叉研究。
           </p>
           <div className="flex flex-wrap gap-1.5 pt-0.5">
-            <span className="tag-slip pill-gold text-[10px] font-mono">v2.1 隔離事實層</span>
+            <span className="tag-slip pill-gold text-[10px] font-mono">v2.2 八字×紫微合推厚盤</span>
             <span className="tag-slip pill-jade text-[10px]">3 級衝突定級</span>
             <span className="tag-slip text-[10px] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
               條件式三階段推理協議

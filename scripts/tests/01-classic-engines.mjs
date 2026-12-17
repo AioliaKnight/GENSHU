@@ -1700,6 +1700,25 @@ export async function run(ctx) {
     const { computeTrueSolarTime } = await import("@/lib/engines/trueSolarTime");
     const boundaryTst = computeTrueSolarTime("1991-10-18", "01:10", 114.17, 8, 22.32);
     assert.equal(boundaryTst.conventionVariance?.hourPillarVaries, true, "Boundary-crossing birth must flag hourPillarVaries=true");
+
+    // v12.37: Verify combined BaZi + ZiWei thick-chart pack (v2.2), palace-specific ZiWei self-hua & 3-layer overlay, and BaZi luck drilldown
+    assert.ok(jsonStr.includes('"genshu-ai-chart-pack/v2.2"'), "AI Export schema must be genshu-ai-chart-pack/v2.2");
+    assert.ok(bundle.markdownPrompt.includes("紫微核心六宮三方四正會照"), "AI Export must include ZiWei tri-square thick layer");
+    assert.ok(bundle.markdownPrompt.includes("紫微本命 × 大限 × 流年疊宮四化交會"), "AI Export must include ZiWei 3-layer SiHua overlay");
+    const { analyzeZiWeiFlyingStarMaster } = await import("@/lib/engines/ziweiFlyingStarMasterEngine");
+    const zwMaster = analyzeZiWeiFlyingStarMaster(res.ziwei);
+    assert.equal(zwMaster.triSquareLines.length, 6, "ZiWei thick-chart must output 6 core palace tri-square lines");
+    assert.ok(zwMaster.decadalOverlayNote.length > 10, "ZiWei must emit decadal/annual overlay定位 note");
+    const selfHuaAll = [...zwMaster.outwardSelfHua, ...zwMaster.inwardSelfHua];
+    if (selfHuaAll.length >= 2) {
+      assert.ok(new Set(selfHuaAll.map((x) => x.reading)).size >= 2, "ZiWei self-hua readings must be palace-specific, not generic boilerplate");
+    }
+    const { buildDaYunDrilldown } = await import("@/lib/engines/baziLuckDrilldownEngine");
+    if (res.bazi.daYun.length > 0) {
+      const drill = buildDaYunDrilldown(res.bazi, res.bazi.daYun[0]);
+      assert.ok(drill.length >= 1 && drill[0].months.length === 12, "BaZi luck drilldown must emit 12 LiuYue months");
+      assert.ok(new Set(drill[0].months.map((m) => m.focus)).size >= 6, "LiuYue Ten-God focus narratives must vary across months & favorability");
+    }
   });
 
   await test("78. Tarot Two-Path Decision Spread (A vs B) & 78-Card Element/Court Diagnostics", async () => {

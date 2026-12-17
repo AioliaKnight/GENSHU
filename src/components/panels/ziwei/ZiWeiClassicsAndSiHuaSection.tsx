@@ -402,6 +402,63 @@ export function ZiWeiClassicsAndSiHuaSection({
                 </div>
               )}
 
+              {flyingMaster.decadalOverlayNote && (
+                <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-bold text-xs text-[var(--text-main)]">
+                      本命 × 大限 × 流年 三代疊宮四化交會（BaziQA 厚盤模型）
+                    </span>
+                    <span className="text-[10px] px-2 py-0.5 rounded pill-indigo font-semibold">
+                      交會 {flyingMaster.layeredOverlays.length} 處
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                    {flyingMaster.decadalOverlayNote}
+                  </p>
+                  {flyingMaster.layeredOverlays.length > 0 ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                      {flyingMaster.layeredOverlays.map((ov, ovIdx) => (
+                        <button
+                          key={`ov-${ov.palaceIndex}-${ov.severity}-${ovIdx}`}
+                          type="button"
+                          onClick={() => onJumpToPalaceAndFocus(ov.palaceIndex)}
+                          className="text-left surface-card hover:border-[var(--accent-brand)]/45 border border-[var(--border-subtle)] rounded-lg p-2.5 space-y-1 cursor-pointer transition-colors"
+                        >
+                          <div className="flex items-center justify-between gap-1.5">
+                            <span className="font-semibold text-[11.5px] text-[var(--text-main)]">
+                              {ov.palaceName}
+                            </span>
+                            <span
+                              className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${
+                                ov.severity === "高壓疊忌"
+                                  ? "pill-cinnabar"
+                                  : ov.severity === "祿忌交戰"
+                                  ? "pill-ochre"
+                                  : ov.severity === "雙祿共振"
+                                  ? "pill-jade"
+                                  : "pill-gold"
+                              }`}
+                            >
+                              {ov.severity}
+                            </span>
+                          </div>
+                          <div className="text-[10.5px] font-medium text-[var(--text-muted)]">
+                            {ov.layers.join(" × ")}
+                          </div>
+                          <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                            {ov.reading}
+                          </p>
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-[11px] text-[var(--text-secondary)]">
+                      本年度三代四化未見同宮重疊沖忌，整體運限結構相對平順。
+                    </p>
+                  )}
+                </div>
+              )}
+
               {(flyingMaster.outwardSelfHua.length > 0 || flyingMaster.inwardSelfHua.length > 0) && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                   {[...flyingMaster.outwardSelfHua, ...flyingMaster.inwardSelfHua].slice(0, 9).map((sh, idx) => (
