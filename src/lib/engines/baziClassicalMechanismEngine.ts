@@ -1,3 +1,8 @@
+import {
+  BAZI_SIX_CLASHES as SIX_CLASH,
+  BAZI_SIX_HARMONIES as SIX_HARMONY,
+  BAZI_STEM_FIVE_COMBINES as STEM_COMBINE_RULES,
+} from "@/lib/engines/classicalConstants";
 /**
  * Deterministic BaZi Classical Mechanism & School-Divergence Engine
  *
@@ -159,13 +164,7 @@ export function analyzeBaziClassicalMechanisms(bazi: BaziResult): BaziClassicalA
   }
 
   // 8. 天干五合化氣真偽與爭合妬合檢核 (Stem Five-Combinations)
-  const STEM_COMBINE_RULES: Array<{ a: string; b: string; el: string; monthBranches: string[] }> = [
-    { a: "甲", b: "己", el: "土", monthBranches: ["辰", "戌", "丑", "未", "午"] },
-    { a: "乙", b: "庚", el: "金", monthBranches: ["申", "酉", "戌", "丑"] },
-    { a: "丙", b: "辛", el: "水", monthBranches: ["亥", "子", "申", "辰"] },
-    { a: "丁", b: "壬", el: "木", monthBranches: ["寅", "卯", "亥", "未"] },
-    { a: "戊", b: "癸", el: "火", monthBranches: ["巳", "午", "寅", "戌"] },
-  ];
+
   const stemCombineAudits: StemCombineAuditItem[] = [];
   const monthZhi = bazi.pillars[1]?.zhi || "";
   const stemEntries = bazi.pillars.map((p, idx) => ({ idx, label: p.label, gan: p.gan }));
@@ -208,12 +207,7 @@ export function analyzeBaziClassicalMechanisms(bazi: BaziResult): BaziClassicalA
   }
 
   // 9. 地支「貪合忘沖」解沖檢核 (Branch Clash Mitigated by Six-Harmony)
-  const SIX_CLASH: Array<[string, string]> = [
-    ["子", "午"], ["丑", "未"], ["寅", "申"], ["卯", "酉"], ["辰", "戌"], ["巳", "亥"],
-  ];
-  const SIX_HARMONY: Array<[string, string]> = [
-    ["子", "丑"], ["寅", "亥"], ["卯", "戌"], ["辰", "酉"], ["巳", "申"], ["午", "未"],
-  ];
+
   const branchClashMitigations: BranchClashMitigationItem[] = [];
   const zhiEntries = bazi.pillars.map((p, idx) => ({ idx, label: p.label, zhi: p.zhi }));
 

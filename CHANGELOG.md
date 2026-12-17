@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v12.18] - 2026-12-17
+
+### Refactored — Engine Consolidation, Canonical Classical Constants & Full Barrel Alignment
+- **Single Source of Truth for Classical Tables (`src/lib/engines/classicalConstants.ts`)**:
+  - Consolidated 5 duplicated copies of the Zhongzhou/Quanshu Ten-Stem ZiWei SiHua tables (`ziweiEngine.ts`, `ziweiFlyingStarMasterEngine.ts`, `ziweiHoroscopeEngine.ts`, `compatibilityEngine.ts`, `living-chart/neuroSymbolicLabEngine.ts`), BaZi Stem Five-Combine / Six-Clash / Six-Harmony tables (`baziClassicalMechanismEngine.ts`), and ecliptic angular separation math (`astroDeepAnalysisEngine.ts`) into one DOM-free module.
+- **Unified Domain Engine Barrel (`src/lib/engines/index.ts`)**:
+  - Added missing canonical exports for `classicalConstants`, `baziClassicalMechanismEngine`, `baziLuckDrilldownEngine`, `baziShenShaEngine`, `ziweiFlyingStarMasterEngine`, `ziweiHoroscopeEngine`, `liuyaoDaliurenCrossEngine`, `astroPatternsEngine`, `astroTarotBridgeEngine`, `vedicYogaAndCompatEngine`, `xuankongAndBazhaiEngine`, `companyNamingEngine`, and `compatibilityEngine`.
+
 ## [v12.17] - 2026-12-17
 
 ### Added — Master-Practitioner Classical Diagnostics Across BaZi, ZiWei & Hellenistic Astrology

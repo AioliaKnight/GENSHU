@@ -1,3 +1,4 @@
+import { computeAngularSeparationDeg } from "@/lib/engines/classicalConstants";
 /**
  * Western Astrology Deep Classical & Modern Analysis Engine
  *
@@ -828,8 +829,7 @@ export function buildAstroDeepAnalysis(
     const classicalSix = new Set(["Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn"]);
     for (const p of chart.planets) {
       if (!classicalSix.has(p.key)) continue;
-      const rawDiff = Math.abs(p.longitude - sunPlanet.longitude) % 360;
-      const dist = Number((rawDiff > 180 ? 360 - rawDiff : rawDiff).toFixed(2));
+      const dist = computeAngularSeparationDeg(p.longitude, sunPlanet.longitude);
       const dig = dignityMap[p.key];
       const inChariot = Boolean(dig && (dig.statusTag === "入廟" || dig.statusTag === "旺相"));
 

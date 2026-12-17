@@ -5,19 +5,7 @@ import { formatZiWeiPalaceName } from "../data/ziweiSynthesisDB";
 import type { BirthInput, ZiWeiPalaceView, ZiWeiResult } from "../types";
 import { computeTrueSolarTime } from "./trueSolarTime";
 
-// Canonical Ten-Stem ZiWei Flying SiHua table (中州/三合標準十干四化表: 祿, 權, 科, 忌)
-const TEN_STEM_SIHUA: Record<string, [string, string, string, string]> = {
-  甲: ["廉貞", "破軍", "武曲", "太陽"],
-  乙: ["天機", "天梁", "紫微", "太陰"],
-  丙: ["天同", "天機", "文昌", "廉貞"],
-  丁: ["太陰", "天同", "天機", "巨門"],
-  戊: ["貪狼", "太陰", "右弼", "天機"],
-  己: ["武曲", "貪狼", "天梁", "文曲"],
-  庚: ["太陽", "武曲", "太陰", "天同"],
-  辛: ["巨門", "太陽", "文曲", "文昌"],
-  壬: ["天梁", "紫微", "左輔", "武曲"],
-  癸: ["破軍", "巨門", "太陰", "貪狼"],
-};
+import { ZIWEI_SIHUA_ZHONGZHOU as TEN_STEM_SIHUA } from "@/lib/engines/classicalConstants";
 
 export function calculateZiWei(input: BirthInput): ZiWeiResult {
   const trueSolar = computeTrueSolarTime(

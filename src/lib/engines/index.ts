@@ -3,27 +3,41 @@
  * Organized by domain boundary for clean architecture & discoverability.
  */
 
+// 0. Canonical Classical Constants & Pure Math Primitives
+export * from "./classicalConstants";
+
 // 1. Time & Astronomical Normalization
 export * from "./trueSolarTime";
+export * from "./birthInputResolver";
 
-// 2. Eastern Classical Metaphysics
+// 2. Eastern Classical Metaphysics (BaZi, ZiWei, IChing, LiuYao, Qimen, FengShui, Nameology)
 export * from "./baziEngine";
 export * from "./baziSiheEngine";
 export * from "./baziInteractionsEngine";
+export * from "./baziClassicalMechanismEngine";
+export * from "./baziLuckDrilldownEngine";
+export * from "./baziShenShaEngine";
 export * from "./ziweiEngine";
+export * from "./ziweiFlyingStarMasterEngine";
+export * from "./ziweiHoroscopeEngine";
 export * from "./nameologyEngine";
+export * from "./companyNamingEngine";
 export * from "./liuyaoEngine";
+export * from "./liuyaoDaliurenCrossEngine";
 export * from "./meihuaTiYongEngine";
 export * from "./ichingStructureEngine";
 export * from "./heluoLishuEngine";
 export * from "./meihuaEngine";
 export * from "./qimenLiveEngine";
 export * from "./fengShuiAndCyclesEngine";
+export * from "./xuankongAndBazhaiEngine";
 export * from "./yangzhaiGuaEngine";
 
 // 3. Western & Cross-Tradition Astral / Energetic Systems
 export * from "./natalChartEngine";
 export * from "./astroDeepAnalysisEngine";
+export * from "./astroTarotBridgeEngine";
+export * from "./vedicYogaAndCompatEngine";
 export * from "./qizhengAndAcgEngine";
 export * from "./humanDesignEngine";
 export * from "./tarotEngine";
@@ -33,12 +47,13 @@ export * from "./bindruneEngine";
 export * from "./kabbalahGematriaEngine";
 export * from "./natalKabbalahEngine";
 
-// 4. Multi-System Synthesis, Narrative, Quant K-Line & Transits
+// 4. Multi-System Synthesis, Narrative, Quant K-Line, Compatibility & Transits
 export * from "./multiSystemEngine";
 export * from "./overallSynthesisEngine";
 export * from "./personalProfileEngine";
 export * from "./monthlyTransitEngine";
 export * from "./crossVerificationEngine";
+export * from "./compatibilityEngine";
 export * from "./klineQuantEngine";
 export * from "./schoolConflictGraphEngine";
 export * from "./narrativeComposerEngine";
