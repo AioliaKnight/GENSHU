@@ -1116,12 +1116,13 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
 
             {/* Main Reading & Analysis Column */}
             <main id="main-content" className="min-w-0 space-y-3.5 sm:space-y-5">
-              {/* Streamlined Mobile/Tablet Identity Bar (Compact, Calm & Zero Visual Overload) */}
-              <div className="lg:hidden w-full mobile-dossier-ribbon rounded-xl px-3 py-2 flex items-center justify-between gap-2 no-print">
+              {/* Unified Single-Row Mobile/Tablet Identity & Transit Year Ribbon (Zero Extra Vertical Bloat) */}
+              <div className="lg:hidden w-full mobile-dossier-ribbon rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 no-print">
                 <button
                   type="button"
                   onClick={() => openBirthStudio("create")}
                   className="flex items-center gap-2 min-w-0 flex-1 text-left cursor-pointer touch-manipulation group"
+                  title="點擊編輯生辰或切換命盤"
                 >
                   <div
                     className={`w-8 h-8 rounded-lg flex items-center justify-center font-serif-editorial font-bold text-[13px] shrink-0 ${
@@ -1136,20 +1137,29 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                         {form.name || "緣主"}
                       </span>
                       <span className="hidden sm:inline text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] text-[var(--text-secondary)] shrink-0">
-                        {form.gender === "male" ? "乾造" : "坤造"} · {form.targetYear}
+                        {form.gender === "male" ? "乾造" : "坤造"}
                       </span>
                     </div>
-                    <div className="text-[11px] font-mono tabular-nums text-[var(--text-muted)] truncate">
+                    <div className="text-[10.5px] font-mono tabular-nums text-[var(--text-muted)] truncate">
                       {form.year}/{pad2(form.month)}/{pad2(form.day)} · {form.unknownTime ? "時辰待定" : `${pad2(form.hour)}:${pad2(form.minute)}`}
                     </div>
                   </div>
                 </button>
-                <div className="flex items-center gap-1.5 shrink-0">
+                <div className="flex items-center gap-1 shrink-0">
+                  {showAnnualYearStrip && (
+                    <TargetYearSwitcher
+                      targetYear={form.targetYear}
+                      loading={loading}
+                      onChangeYear={handleTargetYearChange}
+                      variant="compact-pill"
+                    />
+                  )}
                   <button
                     type="button"
                     onClick={() => openBirthStudio("saved")}
-                    className="min-h-[40px] px-2.5 py-1 rounded-xl reading-well text-[11px] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation btn-tactile text-[var(--text-main)]"
+                    className="h-8 px-2 rounded-lg reading-well text-[11px] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation btn-tactile text-[var(--text-main)]"
                     aria-label="開啟命造收藏庫"
+                    title="命造收藏庫"
                   >
                     <Star className="w-3.5 h-3.5 tone-gold" />
                     <span className="font-mono tabular-nums">{savedProfiles.length}</span>
@@ -1157,23 +1167,15 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <button
                     type="button"
                     onClick={() => openBirthStudio("create")}
-                    className="min-h-[40px] px-3 py-1 rounded-xl btn-secondary text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer touch-manipulation btn-tactile"
+                    className="h-8 w-8 sm:w-auto sm:px-2.5 rounded-lg btn-secondary text-[11px] font-semibold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation btn-tactile"
+                    aria-label={isDefaultDemo ? "輸入生辰" : "編輯生辰或切換命盤"}
+                    title={isDefaultDemo ? "輸入生辰" : "換命盤"}
                   >
                     <SlidersHorizontal className="w-3.5 h-3.5 tone-brand" />
-                    <span>{isDefaultDemo ? "輸生辰" : "換命盤"}</span>
+                    <span className="hidden sm:inline">{isDefaultDemo ? "輸生辰" : "換盤"}</span>
                   </button>
                 </div>
               </div>
-
-              {/* Mobile & Tablet 1-Tap Annual Transit Year Ribbon */}
-              {showAnnualYearStrip && (
-                <TargetYearSwitcher
-                  targetYear={form.targetYear}
-                  loading={loading}
-                  onChangeYear={handleTargetYearChange}
-                  variant="mobile-ribbon"
-                />
-              )}
 
               {/* Tablet (md to lg) Horizontal Tab Strip */}
               <nav className="hidden md:flex lg:hidden flex-wrap gap-2 no-print" aria-label="平板功能分頁">
@@ -1296,16 +1298,6 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   clientNote={currentClientNote}
                   onChangeClientNote={handleChangeClientNote}
                   onUpgradeClick={() => setShowPricing(true)}
-                />
-              )}
-
-              {/* Desktop Main-Canvas Annual Transit Year Quick-Switch Strip */}
-              {showAnnualYearStrip && analysis && (
-                <TargetYearSwitcher
-                  targetYear={form.targetYear}
-                  loading={loading}
-                  onChangeYear={handleTargetYearChange}
-                  variant="inline-strip"
                 />
               )}
 
