@@ -59,6 +59,7 @@ BirthInput (raw)
   4. **Traditional Chinese Before Scoring**: All `lunar-typescript` strings (`getMonthInChinese`, `getDayYi`, `getDayJi`, `getZhiXing`, `getPengZu*`, `getXiu`, `getDayPosition*`) MUST pass through `toTraditionalDaoistText()` before scoring or returning.
   5. **Unknown-Time Isolation**: When `unknownTime: true`, hour pillar is masked and hour-dependent ShenSha/interactions are isolated cleanly (Tests #10, #81).
   6. **Zero-Drift K-Line AR(1) Equilibrium (v11.5)**: 45-year Fortune K-Line recurrence carries zero constant upward bias; adjustments derive strictly from DaYun favorability (with proper post-8th-DaYun & pre-DaYun bounds), 六沖/六合 branch interactions, and 歲運並臨 volatility.
+  7. **3-Level DaYun → LiuNian → LiuYue Drill-Down & 5-Step YongShen Arbitration (v11.85)** (`src/lib/engines/baziLuckDrilldownEngine.ts`): Deterministically expands each 10-year DaYun into 10 LiuNian (with real-time 歲運並臨, 伏吟, 天克地沖/反吟, 沖月令提綱, and 夫妻宮感應 alerts) and 12 solar-term LiuYue via Five-Tiger Method (五虎遁月法), provides rule-ID traceable `R-01`–`R-05` YongShen arbitration + WuXing lifestyle myth-busting, and exports a zero-hallucination Markdown chart bundle for external LLMs.
 - **Guard Tests**: Tests #2, #10, #11, #17, #26, #43, #44, #72, #81, #82.
 
 ### 2.3 紫微斗數（Zi Wei Dou Shu）

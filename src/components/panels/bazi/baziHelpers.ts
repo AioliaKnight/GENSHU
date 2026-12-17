@@ -9,10 +9,10 @@ export const STUDIO_TABS: {
   sub: string;
   icon: "layers" | "flame" | "type" | "book";
 }[] = [
-  { key: "natal", label: "原局詳盤・六面向", sub: "古法總表・柱內神煞・十神", icon: "layers" },
+  { key: "natal", label: "原局詳盤・六面向", sub: "古法總表・五階用神・神煞", icon: "layers" },
   { key: "wuxing", label: "五行通關・養生・產業", sub: "生克羅盤・內經開運", icon: "flame" },
   { key: "nameology", label: "五格姓名・補運選字", sub: "三才流向・康熙吉字", icon: "type" },
-  { key: "classics_dayun", label: "道統檔案・九典・大運", sub: "太歲北斗・流月・十年運", icon: "book" },
+  { key: "classics_dayun", label: "道統檔案・九典・大運", sub: "三層歲運穿透・太歲北斗", icon: "book" },
 ];
 
 export const EL_COLOR: Record<ElementName, string> = {
@@ -62,6 +62,41 @@ export function getPillarShenShaList(p: PillarDetail, bazi: BaziResult): string[
   const fromPillar = Array.isArray(p.pillarShenSha) ? p.pillarShenSha : [];
   const merged = Array.from(new Set([...fromPillar, ...fromGlobal]));
   return merged.sort((a, b) => getShenShaSortRank(a) - getShenShaSortRank(b));
+}
+
+export const STEM_COMBINE_PAIRS: [string, string, string][] = [
+  ["甲", "己", "合土"],
+  ["乙", "庚", "合金"],
+  ["丙", "辛", "合水"],
+  ["丁", "壬", "合木"],
+  ["戊", "癸", "合火"],
+];
+
+export const STEM_CLASH_PAIRS: [string, string][] = [
+  ["甲", "庚"],
+  ["乙", "辛"],
+  ["丙", "壬"],
+  ["丁", "癸"],
+];
+
+export function detectStemArcs(stems: string[]) {
+  const arcs: { i: number; j: number; label: string; kind: "clash" | "combine" }[] = [];
+  for (let i = 0; i < stems.length; i++) {
+    for (let j = i + 1; j < stems.length; j++) {
+      const a = stems[i];
+      const b = stems[j];
+      const comb = STEM_COMBINE_PAIRS.find(([x, y]) => (a === x && b === y) || (a === y && b === x));
+      if (comb) {
+        arcs.push({ i, j, label: `${a}${b}${comb[2]}`, kind: "combine" });
+        continue;
+      }
+      const clash = STEM_CLASH_PAIRS.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
+      if (clash) {
+        arcs.push({ i, j, label: `${a}${b}相沖`, kind: "clash" });
+      }
+    }
+  }
+  return arcs;
 }
 
 export const SIX_CLASH_PAIRS: [string, string][] = [

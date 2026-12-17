@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.85] - 2026-12-17
+
+### Added & Enhanced — BaZi Studio GitHub 2026 Open-Source Benchmark Upgrade (`/bazi`)
+- **3-Level Interactive Luck Drill-Down Explorer (`baziLuckDrilldownEngine.ts` & `BaziLuckDrilldownCard.tsx`)**: Click any 10-year DaYun decade to expand all 10 LiuNian annual cards with real-time **原局 × 大運 × 流年** event alerts (**歲運並臨**, **伏吟**, **反吟・天克地沖**, **沖月令提綱**, **夫妻宮感應**, **歲運六合**), and click any LiuNian to inspect all 12 solar-term LiuYue months computed via Five-Tiger Method (五虎遁月法) with Ten-God, 12-stage, score, and monthly action focus.
+- **Auditable 5-Step YongShen Arbitration Tree (`BaziYongShenTreeCard.tsx`)**: Transparent rule-ID traceable decision ladder (`R-01` 從格／專旺檢核 → `R-02` 《窮通寶鑑》急調候檢核 → `R-03` 《滴天髓》扶抑中和定向 → `R-04` 《子平真詮》月令格局護格 → `R-05` 《神峰通考》病藥通關校驗) paired with a WuXing daily lifestyle guide that explicitly debunks the "缺啥補啥" myth.
+- **One-Click "Copy Chart for AI" Markdown Export (`buildBaziAiMarkdownExport`)**: Added a Hero action button in `BaziPanel.tsx` that copies a deterministic, zero-hallucination Markdown chart pack (True Solar Time, 4 Pillars + Hidden Stems + NaYin + 12 Stages + KongWang + ShenSha, 5-Element %, `R-01`–`R-05` YongShen Arbitration, DaYun timeline, and target year 12-month LiuYue) prefaced with a strict anti-recalculation lock for ChatGPT/Claude/Gemini/DeepSeek workflows.
+- **Dual Heavenly-Stem & Earthly-Branch Architectural Arcs (`detectStemArcs` in `baziHelpers.ts`)**: Added top SVG arcs for **天干五合／天干四沖** above the 4-pillar ribbon in `BaziPanel.tsx` to complement the bottom earthly-branch interaction arcs.
+
 ## [v11.84] - 2026-12-17
 ### 靈獸默契等級解鎖系統、6 張全新靈獸動作圖檔（總計 48 張）、4 組新動畫與 480+ 語錄劇場大擴充
 - **五階默契等級實質解鎖體系 (`mascotCompanionBank.ts` + `companionAchievements.ts` + `CompanionDockCard.tsx` + `AppHomeClient.tsx`)**：

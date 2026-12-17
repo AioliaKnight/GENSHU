@@ -35,8 +35,13 @@ const BaziInteractionsCard = dynamic(
 import { BaziPillarMatrixSection } from "@/components/panels/bazi/BaziPillarMatrixSection";
 import { BaziTenGodAndFacetsSection } from "@/components/panels/bazi/BaziTenGodAndFacetsSection";
 import { BaziClassicalBooksCard } from "@/components/panels/bazi/BaziClassicalBooksCard";
+import { BaziYongShenTreeCard } from "@/components/panels/bazi/BaziYongShenTreeCard";
+import { BaziLuckDrilldownCard } from "@/components/panels/bazi/BaziLuckDrilldownCard";
+import { buildBaziAiMarkdownExport } from "@/lib/engines/baziLuckDrilldownEngine";
+import { toast } from "sonner";
 import {
   detectPillarArcs,
+  detectStemArcs,
   EL_BAR_COLOR,
   EL_COLOR,
   getPillarShenShaList,
@@ -47,9 +52,12 @@ import {
 import {
   ArrowRight,
   BookOpen,
+  Check,
   Clock,
   Compass,
+  Copy,
   Flame,
+  GitBranch,
   Layers,
   Scale,
   Sparkles,
@@ -74,10 +82,24 @@ export function BaziPanel({
   const [studioTab, setStudioTab] = useState<StudioTabKey>("natal");
   const [expandAllPillarShenSha, setExpandAllPillarShenSha] = useState<boolean>(false);
   const [focusedPillarIdx, setFocusedPillarIdx] = useState<number>(2); // default 日柱
+  const [copiedAiPrompt, setCopiedAiPrompt] = useState<boolean>(false);
 
   const tongGuan = useMemo(() => analyzeWuXingTongGuan(bazi), [bazi]);
   const activeBridgeEl: ElementName = tongGuan.bridgeElement || dayMaster.xiYong[0] || "木";
+  const stemArcs = detectStemArcs(bazi.pillars.map((p) => p.gan));
   const pillarArcs = detectPillarArcs(bazi.pillars.map((p) => p.zhi));
+
+  const handleCopyAiChart = async () => {
+    try {
+      const md = buildBaziAiMarkdownExport(bazi, activeYear, activeBridgeEl);
+      await navigator.clipboard.writeText(md);
+      setCopiedAiPrompt(true);
+      toast.success("已複製確定性八字命盤（含五階用神仲裁與大運流年），可直接貼給 AI 深度解讀");
+      setTimeout(() => setCopiedAiPrompt(false), 2200);
+    } catch {
+      toast.error("瀏覽器不支援自動複製，請手動確認剪貼簿權限");
+    }
+  };
   const focusedPillar = bazi.pillars[focusedPillarIdx] || bazi.pillars[2];
   const focusedPillarShenSha = getPillarShenShaList(focusedPillar, bazi);
   const strengthScore = Math.min(100, Math.max(0, dayMaster.strengthScore));
@@ -92,9 +114,23 @@ export function BaziPanel({
         title={`子平四柱原局 · ${dayMaster.patternName}`}
         subtitle={`${bazi.lunarText}（生肖：${bazi.zodiac}）｜${bazi.jieQiContext}`}
         actions={
-          <InfoExplainer
-            compact
-            label="看盤要訣"
+          <div className="flex items-center gap-2 flex-wrap">
+            <button
+              type="button"
+              onClick={handleCopyAiChart}
+              className="btn-secondary text-xs px-2.5 py-1.5 rounded-lg font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+              title="複製確定性四柱、五階用神決策樹與大運流年 Markdown，貼給任何 AI 對話防幻覺重算"
+            >
+              {copiedAiPrompt ? (
+                <Check className="w-3.5 h-3.5 tone-jade" />
+              ) : (
+                <Copy className="w-3.5 h-3.5 tone-gold" />
+              )}
+              <span>{copiedAiPrompt ? "已複製 AI 命盤" : "複製命盤給 AI"}</span>
+            </button>
+            <InfoExplainer
+              compact
+              label="看盤要訣"
             title="如何同頁合參「子平八字 × 五行通關 × 康熙五格姓名」？"
             summary="八字定先天格局（扶抑喜用 × 調候寒暖 × 通關橋樑 × 柱內神煞），五行羅盤對應身體養生與現代產業，姓名五格檢驗後天三才與字義五行是否精準補益你的喜用神。"
             details={[
@@ -103,6 +139,7 @@ export function BaziPanel({
               "點擊柱內任一神煞徽章即可展開原典白話釋義（松石＝吉神護佑、青藍＝動能魅力、硃砂＝張力提醒）。",
             ]}
           />
+          </div>
         }
         tags={
           <>
@@ -117,8 +154,72 @@ export function BaziPanel({
           {/* Left Core: BaZi Natal Summary + True Solar Time */}
           <div className="xl:col-span-7 flex flex-col justify-between gap-4">
             <div className="space-y-3">
-              {/* Four Pillars Compact Classical Ribbon (Clickable + Per-Pillar ShenSha Chips + Architectural Arcs) */}
+              {/* Four Pillars Compact Classical Ribbon (Clickable + Per-Pillar ShenSha Chips + Top/Bottom Dual Architectural Arcs) */}
               <div className="space-y-1.5">
+                {/* Top Heavenly Stem Arcs (天干五合 / 天干四沖) */}
+                {stemArcs.length > 0 && (() => {
+                  const centers = [50, 150, 250, 350];
+                  const shown = stemArcs.slice(0, 3);
+                  const h = 14 + shown.length * 16;
+                  return (
+                    <div className="w-full -mb-0.5 select-none" aria-label="天干五合相沖圖譜">
+                      <svg
+                        viewBox={`0 0 400 ${h}`}
+                        className="w-full overflow-visible"
+                        style={{ height: `${h}px` }}
+                      >
+                        {shown.map((arc, k) => {
+                          const x1 = centers[arc.i];
+                          const x2 = centers[arc.j];
+                          const mx = (x1 + x2) / 2;
+                          const laneY = h - (10 + k * 15);
+                          const stroke =
+                            arc.kind === "clash"
+                              ? "var(--accent-cinnabar)"
+                              : "var(--accent-jade)";
+                          const pathD = `M ${x1} ${h - 2.5} C ${x1} ${laneY}, ${x2} ${laneY}, ${x2} ${h - 2.5}`;
+                          return (
+                            <g key={`stem-${arc.i}-${arc.j}`}>
+                              <motion.path
+                                d={pathD}
+                                fill="none"
+                                stroke={stroke}
+                                strokeWidth="1.4"
+                                strokeOpacity="0.82"
+                                strokeDasharray={arc.kind === "clash" ? "4 2.5" : undefined}
+                                initial={{ pathLength: 0, opacity: 0 }}
+                                animate={{ pathLength: 1, opacity: 0.85 }}
+                                transition={{ duration: 0.5, delay: 0.08 * k, ease: "easeOut" }}
+                              />
+                              <circle cx={x1} cy={h - 2.5} r="2.2" fill={stroke} />
+                              <circle cx={x2} cy={h - 2.5} r="2.2" fill={stroke} />
+                              <rect
+                                x={mx - 31}
+                                y={laneY - 7.5}
+                                width={62}
+                                height={15}
+                                rx={7.5}
+                                fill="var(--bg-card)"
+                                stroke={stroke}
+                                strokeWidth="1"
+                              />
+                              <text
+                                x={mx}
+                                y={laneY + 3}
+                                textAnchor="middle"
+                                fontSize="8.8"
+                                fontWeight="bold"
+                                fill={stroke}
+                              >
+                                {arc.label}
+                              </text>
+                            </g>
+                          );
+                        })}
+                      </svg>
+                    </div>
+                  );
+                })()}
                 <div className="grid grid-cols-4 gap-1.5 sm:gap-2 text-center">
                   {bazi.pillars.map((p, idx) => {
                     const isDay = p.label === "日柱";
@@ -405,6 +506,20 @@ export function BaziPanel({
                   title="點擊切換至五行通關與養生羅盤"
                 >
                   通關：{activeBridgeEl}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStudioTab("classics_dayun");
+                    setTimeout(() => {
+                      document.getElementById("bazi-luck-drilldown")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }, 80);
+                  }}
+                  className="px-2.5 py-0.5 rounded-md btn-secondary font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                  title="點擊展開大運 → 流年 → 流月三層互動推演器"
+                >
+                  <GitBranch className="w-3 h-3 tone-cinnabar" />
+                  三層歲運穿透
                 </button>
                 {bazi.daoistProfile?.boneWeight && (
                   <button
@@ -978,6 +1093,9 @@ export function BaziPanel({
               </div>
             </section>
 
+            {/* 3B-1.5. 5-Step Auditable YongShen Arbitration Tree (R-01 ~ R-05) & WuXing Lifestyle Guide */}
+            <BaziYongShenTreeCard bazi={bazi} bridgeElement={activeBridgeEl} />
+
             {/* 3B-2. Interactive 56-Star BaZi ShenSha Encyclopedia & Dialectical Canon Decoder */}
             <div id="bazi-shensha-encyclopedia" className="scroll-mt-20">
               <BaziShenShaExplorer
@@ -1029,7 +1147,9 @@ export function BaziPanel({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
+            className="space-y-6"
           >
+            <BaziLuckDrilldownCard bazi={bazi} activeYear={activeYear} />
             <BaziDaoistLuckTab
               bazi={bazi}
               activeYear={activeYear}
