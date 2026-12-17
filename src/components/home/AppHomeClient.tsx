@@ -43,7 +43,7 @@ import { AccountStatusPill } from "@/components/common/AccountStatusPill";
 import { useAuthSession } from "@/lib/useAuthSession";
 import { markAppHomeSession } from "@/lib/useIsStandalonePwa";
 import { DailyBriefingCard } from "@/components/home/DailyBriefingCard";
-import { XuanHuMascot } from "@/components/common/XuanHuMascot";
+import { InteractiveAstrolabeOrb } from "@/components/common/InteractiveAstrolabeOrb";
 import {
   buildDailyNotificationCopy,
   computeDailyBriefing,
@@ -574,7 +574,7 @@ export function AppHomeClient() {
                 </button>
               </div>
 
-              {/* Clean Greeting + Time-Aware 玄小狐 Companion */}
+              {/* Clean Greeting + Interactive Shichen Astrolabe Orb */}
               <div className="flex items-center justify-between gap-3">
                 <div className="space-y-1 min-w-0">
                   <h1 className="font-serif-editorial text-2xl sm:text-[28px] font-bold tracking-[0.03em] text-[var(--text-main)] leading-snug">
@@ -584,18 +584,12 @@ export function AppHomeClient() {
                     {timeMeta.cue}
                   </p>
                 </div>
-                <XuanHuMascot
-                  pose={
-                    timeMeta.shichen === "亥時" ||
-                    timeMeta.shichen === "子時" ||
-                    timeMeta.shichen === "丑時"
-                      ? "sleep-bubble"
-                      : !activeForm
-                      ? "hug-tail"
-                      : "peek-tail"
-                  }
-                  size={64}
-                  bubbleAlign="right"
+                <InteractiveAstrolabeOrb
+                  variant="shichen"
+                  size={62}
+                  glyph={timeMeta.shichen.slice(0, 1)}
+                  cue={`今刻${timeMeta.shichen}・點擊校準當下星軌`}
+                  cueAlign="right"
                 />
               </div>
 
@@ -861,9 +855,8 @@ export function AppHomeClient() {
                         </span>
                       </Link>
                     ) : (
-                      <div className="flex items-center gap-3 rounded-xl reading-well border border-[var(--border-subtle)] px-3.5 py-2.5 text-xs text-[var(--text-muted)]">
-                        <XuanHuMascot pose="mochi-melt" size={44} bubbleAlign="left" />
-                        <span>完成上方開卷儀式後，你的個人與親友命造將自動收錄於此。</span>
+                      <div className="rounded-xl reading-well border border-[var(--border-subtle)] px-3.5 py-3 text-xs text-[var(--text-muted)]">
+                        完成上方開卷儀式後，你的個人與親友命造將自動收錄於此。
                       </div>
                     )
                   ) : (

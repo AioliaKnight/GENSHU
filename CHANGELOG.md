@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.62] - 2026-12-17
+
+### Changed — Removed All Mascot Assets; Upgraded to Interactive Pure-SVG Celestial Astrolabe & Mandala Animations
+- **Complete Mascot Removal**: Deleted `public/mascot/`, `src/lib/mascot/`, `XuanHuMascot.tsx`, and `XuanHuRitualCinema.tsx` to preserve pure Song-edition astronomical restraint and zero raster overhead.
+- **Interactive Celestial Astrolabe & Meridian Orb (`src/components/common/InteractiveAstrolabeOrb.tsx`)**: Built a 60fps pure-SVG tactile astronomical instrument with four specialized visual modes (`shichen`, `bagua`, `tarot`, `seal`), supporting pointer/tap cinnabar meridian ripple waves, rotational resonance boost, haptic feedback (`navigator.vibrate(12)`), and `prefers-reduced-motion` safety.
+- **4-Stage Morphing Celestial Calibration Mandala (`RitualOnboardingClient.tsx`)**: Upgraded the 5.4s opening calibration ritual with `CelestialCalibrationMandala` — progressing cleanly from solar-time meridian crosshair lock (`經緯`) → 12 Earthly Branch node illumination (`東方`) → animated SVG `pathLength` constellation starlight geometry (`西方`) → sculptural F6 `BrandEmblem` settle with expanding cinnabar ink-seal shockwaves (`落印`).
+- **Tactile Ritual Visual Resonance (`AppHomeClient.tsx`, `DailyBriefingCard.tsx`, `BronzeCoinCastRitual.tsx`, `TarotRitualStage.tsx`)**: Wired interactive Shichen astrolabe orb in APP Home Hero, 2.8s cinnabar ink-bloom seal ceremony on `長按定心落印`, active Bagua resonance orb synced with bronze coin tossing, and tilted ecliptic celestial orb on the Tarot Altar.
+
 ## [v11.61] - 2026-12-17
 
 ### Fixed — CI `npm run verify` 92/92 Regression Suite Pass

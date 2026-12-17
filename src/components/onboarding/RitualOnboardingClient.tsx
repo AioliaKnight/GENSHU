@@ -17,8 +17,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
-import { XuanHuMascot } from "@/components/common/XuanHuMascot";
-import { XuanHuRitualCinema } from "@/components/common/XuanHuRitualCinema";
+import { CelestialCalibrationMandala, InteractiveAstrolabeOrb } from "@/components/common/InteractiveAstrolabeOrb";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import { OnboardingArtCards } from "@/components/onboarding/OnboardingArtCards";
 import { CITY_PRESETS } from "@/lib/engines/trueSolarTime";
@@ -180,11 +179,11 @@ function DiurnalHorizonArc({ hour, minute }: { hour: number; minute: number }) {
  * Choreographed Celestial Armillary & Seal-Stamping Calibration Ceremony (渾天校時・落印成盤)
  * Turns deterministic chart calculation into a serene Song-edition astronomical ritual.
  */
-const XUANHU_CALIBRATION_WHISPERS = [
-  "玄小狐正在幫你展開星圖卷軸，對齊出生真太陽時…",
-  "翻閱六十五部東方古籍，核對四柱八字與紫微宮位…",
-  "茶金星環感應本命天象，串聯西方星盤與人類圖…",
-  "十脈交印完成，玄小狐準備替你蓋上專屬硃砂印！",
+const CALIBRATION_TELEMETRY_LINES = [
+  "校準出生地經緯座標與真太陽時差…",
+  "核對東方四柱八字、紫微十二宮與神煞典籍…",
+  "計算西方行星黃經度數、人類圖閘門與星軌共振…",
+  "十脈星軌交印完成，正在落款鐫刻專屬典藏字卡…",
 ] as const;
 
 function CelestialCalibrationStage({
@@ -358,24 +357,10 @@ function CelestialCalibrationStage({
           />
         </motion.svg>
 
-        {/* Center 玄小狐 Circular Video / Motion Medallion */}
-        <motion.div
-          className="relative z-10 flex items-center justify-center"
-          animate={
-            prefersReduced
-              ? undefined
-              : isFinalStamp
-              ? { scale: [1, 1.08, 0.98, 1] }
-              : { scale: [0.98, 1.02, 0.98] }
-          }
-          transition={
-            isFinalStamp
-              ? { duration: 0.55, ease: SONG_EASE }
-              : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }
-          }
-        >
-          <XuanHuRitualCinema mode="calibration" stageIndex={stageIndex} size={124} />
-        </motion.div>
+        {/* Center 4-Stage Morphing Celestial Armillary & Constellation Mandala */}
+        <div className="relative z-10 flex items-center justify-center">
+          <CelestialCalibrationMandala stageIndex={stageIndex} size={132} />
+        </div>
       </div>
 
       {/* Animated Calibration Caption */}
@@ -419,18 +404,18 @@ function CelestialCalibrationStage({
         ))}
       </div>
 
-      {/*玄小狐 Live Companion Whisper */}
+      {/* Live Astronomical Telemetry Caption */}
       <div className="min-h-[26px] px-4">
         <AnimatePresence mode="wait">
           <motion.p
-            key={`whisper-${stageIndex}`}
+            key={`telemetry-${stageIndex}`}
             initial={prefersReduced ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
             transition={{ duration: 0.28, ease: SONG_EASE }}
             className="text-xs font-serif-editorial text-[var(--text-secondary)]"
           >
-            {XUANHU_CALIBRATION_WHISPERS[Math.min(stageIndex, XUANHU_CALIBRATION_WHISPERS.length - 1)]}
+            {CALIBRATION_TELEMETRY_LINES[Math.min(stageIndex, CALIBRATION_TELEMETRY_LINES.length - 1)]}
           </motion.p>
         </AnimatePresence>
       </div>
@@ -627,7 +612,7 @@ export function RitualOnboardingClient() {
     setCalibrationStage(0);
     setCanSkipEarly(false);
 
-    // Deliberately paced 5.4s choreographed玄小狐 calibration ceremony (fast 420ms on reduced-motion)
+    // Deliberately paced 5.4s choreographed celestial calibration ceremony (fast 420ms on reduced-motion)
     const t1 = window.setTimeout(() => setCalibrationStage(1), prefersReduced ? 100 : 1350);
     const t2 = window.setTimeout(() => setCalibrationStage(2), prefersReduced ? 200 : 2700);
     const t3 = window.setTimeout(() => setCalibrationStage(3), prefersReduced ? 300 : 4050);
@@ -902,19 +887,20 @@ export function RitualOnboardingClient() {
                         transition={{ duration: 0.34, ease: SONG_EASE }}
                         className="space-y-7 text-center"
                       >
-                        {/* Opening 玄小狐 Welcome Medallion */}
+                        {/* Opening Interactive Celadon Astrolabe Medallion */}
                         <div className="flex flex-col items-center gap-3">
                           <motion.div
                             initial={prefersReduced ? false : { opacity: 0, scale: 0.88 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.48, ease: SONG_EASE }}
-                            className="relative w-20 h-20 flex items-center justify-center"
+                            className="flex items-center justify-center"
                           >
-                            <span
-                              aria-hidden="true"
-                              className="absolute inset-0 rounded-full border border-dashed border-[var(--accent-gold)]/45 genshu-loader-orbit"
+                            <InteractiveAstrolabeOrb
+                              variant="shichen"
+                              size={74}
+                              cue="四步開卷儀式・點擊觸發星軌共鳴"
+                              cueAlign="center"
                             />
-                            <XuanHuMascot pose="hug-tail" size={72} bubbleAlign="center" />
                           </motion.div>
 
                           <div className="space-y-2">
@@ -1422,16 +1408,22 @@ export function RitualOnboardingClient() {
                 className="flex-1 flex flex-col justify-between gap-5 py-1"
               >
                 <div className="space-y-4">
-                  {/* Celebratory Reveal Banner with 玄小狐 */}
+                  {/* Celebratory Cinnabar Seal Reveal Banner */}
                   <div className="flex items-center justify-between gap-3 rounded-xl surface-card border border-[var(--border-subtle)] px-3.5 py-2">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <XuanHuMascot pose="joy-jump" size={44} active bubbleAlign="left" />
+                      <InteractiveAstrolabeOrb
+                        variant="seal"
+                        size={42}
+                        glyph="印"
+                        active
+                        interactive={false}
+                      />
                       <div className="min-w-0">
                         <div className="text-xs font-serif-editorial font-bold text-[var(--text-main)] truncate">
                           專屬天賦字卡已鐫刻完成
                         </div>
                         <div className="text-[10.5px] text-[var(--text-muted)] truncate">
-                          點一下玄小狐聽他說話，或左右切換三幅典藏字卡
+                          可切換三幅典藏字卡樣式，或直接存成 9:16 高解析圖卡
                         </div>
                       </div>
                     </div>

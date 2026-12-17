@@ -3,8 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { XuanHuMascot } from "@/components/common/XuanHuMascot";
-import { XuanHuRitualCinema } from "@/components/common/XuanHuRitualCinema";
+import { InteractiveAstrolabeOrb } from "@/components/common/InteractiveAstrolabeOrb";
 import {
   Bell,
   BellRing,
@@ -301,25 +300,11 @@ export function DailyBriefingCard({
                 ))}
               </div>
 
-              {/* Practical Advice Line + 玄小狐 Mood Companion + Tactile Daily Seal */}
+              {/* Practical Advice Line + Tactile Press-and-Hold Daily Seal Attunement */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[var(--bg-card)]/75 rounded-lg px-3 py-2.5 border border-[var(--border-subtle)]">
-                <div className="flex items-center gap-2.5 flex-1 min-w-0">
-                  <XuanHuMascot
-                    pose={
-                      sealedToday
-                        ? "joy-jump"
-                        : briefing.overallScore < 72
-                        ? "mochi-melt"
-                        : "peek-tail"
-                    }
-                    size={44}
-                    active={justStamped}
-                    bubbleAlign="left"
-                  />
-                  <div className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed flex-1 min-w-0">
-                    <span className="font-serif-editorial font-bold tone-brand mr-1.5">今日指引：</span>
-                    {briefing.advice}
-                  </div>
+                <div className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed flex-1 min-w-0">
+                  <span className="font-serif-editorial font-bold tone-brand mr-1.5">今日指引：</span>
+                  {briefing.advice}
                 </div>
 
                 <div className="relative shrink-0 self-end sm:self-center">
@@ -376,7 +361,7 @@ export function DailyBriefingCard({
                 </div>
               </div>
 
-              {/* P1 2.8s Celebratory Daily Cinnabar Seal Reveal Banner */}
+              {/* 2.8s Celebratory Daily Cinnabar Seal Ink-Bloom Banner */}
               <AnimatePresence>
                 {justStamped && (
                   <motion.div
@@ -387,7 +372,13 @@ export function DailyBriefingCard({
                     className="overflow-hidden"
                   >
                     <div className="flex items-center gap-3 rounded-xl surface-elevated border border-[var(--accent-cinnabar)]/45 px-3 py-2.5">
-                      <XuanHuRitualCinema mode="celebration" size={56} className="shrink-0" />
+                      <InteractiveAstrolabeOrb
+                        variant="seal"
+                        size={52}
+                        glyph="定"
+                        active
+                        interactive={false}
+                      />
                       <div className="min-w-0 flex-1 space-y-0.5">
                         <div className="flex items-center gap-1.5">
                           <span className="seal-stamp seal-stamp-hanko text-[9px]">定心</span>
@@ -396,7 +387,7 @@ export function DailyBriefingCard({
                           </span>
                         </div>
                         <p className="text-[11px] text-[var(--text-secondary)] leading-snug">
-                          玄小狐已替你記下今日節奏，把專注留給最值得推進的那一件事。
+                          硃砂印記已落定，把專注留給今日最值得推進的那一件事。
                         </p>
                       </div>
                     </div>

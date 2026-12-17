@@ -21,7 +21,7 @@ import {
 } from "@/lib/engines/tarotEngine";
 import type { TarotSpreadId, TarotSpreadResult } from "@/lib/types";
 import { SAMPLE_TAROT_QUESTIONS, SpreadMiniDiagram } from "./tarotHelpers";
-import { XuanHuMascot } from "@/components/common/XuanHuMascot";
+import { InteractiveAstrolabeOrb } from "@/components/common/InteractiveAstrolabeOrb";
 
 export interface TarotRitualStageProps {
   spreadId: TarotSpreadId;
@@ -71,7 +71,7 @@ export function TarotRitualStage({
     <section className="antique-frame archival-corner-frame tarot-altar-glow rounded-xl p-4 sm:p-6 space-y-5 animate-scroll-reveal">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <XuanHuMascot pose="peek-tail" size={52} bubbleAlign="left" />
+          <InteractiveAstrolabeOrb variant="tarot" size={50} cue="靜心聚焦問題・點擊校準牌陣星軌" cueAlign="left" />
           <div className="space-y-1 min-w-0">
             <div className="editorial-eyebrow">04 · RIDER-WAITE TAROT ALTAR</div>
             <h3 className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2">
