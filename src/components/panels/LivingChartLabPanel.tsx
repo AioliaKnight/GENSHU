@@ -16,11 +16,16 @@ import {
   ShieldAlert,
   ShieldCheck,
   Upload,
-  SlidersHorizontal,
   Sparkles,
   Trash2,
 } from "lucide-react";
-import { SongFolioHero } from "@/components/common/EditorialPrimitives";
+import { LivingChart3DObservatoryHero } from "@/components/panels/living-chart/LivingChart3DObservatoryHero";
+import { LivingChartPsychSuiteCard } from "@/components/panels/living-chart/LivingChartPsychSuiteCard";
+import {
+  PSYCH_SUITE_STORAGE_KEY,
+  evaluatePsychometricSuite,
+  type PsychSuiteAnswers,
+} from "@/lib/engines/living-chart/psychometricLabSuiteEngine";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import {
   BEHAVIOR_AXES,
@@ -401,9 +406,13 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       }
     }, 80);
   };
-  const [calMode, setCalMode] = useState<"cat" | "sliders">("cat");
   const [catResponses, setCatResponses] = useState<CatResponseRecord[]>([]);
   const [manualPsyScores, setManualPsyScores] = useState<Partial<AxisVector>>({});
+  const [psychSuiteAnswers, setPsychSuiteAnswers] = useState<PsychSuiteAnswers>({
+    ocean: {},
+    jung8: {},
+    decision: {},
+  });
   const [attachmentAnswers, setAttachmentAnswers] = useState<Record<string, 1 | 2 | 3 | 4 | 5>>({});
   const [events, setEvents] = useState<MilestoneResonanceEvent[]>([]);
   const [energyCheckins, setEnergyCheckins] = useState<EnergyCheckinPoint[]>([]);
@@ -443,6 +452,19 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         setEvents([]);
         setEnergyCheckins([]);
         setMicroEnergy(68);
+      }
+    } catch {
+      // Ignore storage read errors
+    }
+    try {
+      const rawPsych = window.localStorage.getItem(PSYCH_SUITE_STORAGE_KEY);
+      if (rawPsych) {
+        const parsedPsych = JSON.parse(rawPsych) as Partial<PsychSuiteAnswers>;
+        setPsychSuiteAnswers({
+          ocean: parsedPsych.ocean || {},
+          jung8: parsedPsych.jung8 || {},
+          decision: parsedPsych.decision || {},
+        });
       }
     } catch {
       // Ignore storage read errors
@@ -501,18 +523,43 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
     [prior, catResponses]
   );
 
+  const handleChangePsychSuite = (next: PsychSuiteAnswers) => {
+    setPsychSuiteAnswers(next);
+    try {
+      window.localStorage.setItem(PSYCH_SUITE_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage quota errors
+    }
+  };
+
+  const psychSuiteEval = useMemo(
+    () => evaluatePsychometricSuite(psychSuiteAnswers, analysis),
+    [psychSuiteAnswers, analysis]
+  );
+
   const effectivePsyScores = useMemo<Partial<AxisVector>>(() => {
-    if (catResponses.length > 0 && calMode === "cat") {
-      const out: Partial<AxisVector> = {};
+    const merged: Partial<AxisVector> = { ...manualPsyScores };
+    // Layer 1: IRT-EAP Psychometric Suite automatic calibration (zero manual sliders)
+    for (const ax of BEHAVIOR_AXES) {
+      const suiteVal = psychSuiteEval.irt.calibratedVector[ax.id];
+      if (typeof suiteVal === "number") {
+        merged[ax.id] = suiteVal;
+      }
+    }
+    // Layer 2: Blend CAT responses if answered
+    if (catResponses.length > 0) {
       for (const ax of BEHAVIOR_AXES) {
         if (catSession.axes[ax.id].answeredCount > 0) {
-          out[ax.id] = catSession.axes[ax.id].score0to100;
+          const catVal = catSession.axes[ax.id].score0to100;
+          merged[ax.id] =
+            typeof merged[ax.id] === "number"
+              ? Math.round((merged[ax.id]! + catVal) / 2)
+              : catVal;
         }
       }
-      return out;
     }
-    return manualPsyScores;
-  }, [catResponses.length, calMode, catSession, manualPsyScores]);
+    return merged;
+  }, [catResponses.length, catSession, manualPsyScores, psychSuiteEval]);
 
   const living = useMemo(
     () =>
@@ -626,30 +673,18 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
   return (
     <div className="space-y-5 pb-20 md:pb-4">
-      <SongFolioHero
-        eyebrow="GENSHU EXPERIMENTAL LAB"
-        title="活盤實驗室・會隨你成長的人生導航儀"
-        subtitle="以五行氣機、十神體用與四層用神為主軸，並用每日 15 秒打卡與鏡頭氣色驗證現實應驗度，讓命盤隨你的真實生活動態校準。"
-        sealLabel="卷四・活盤導航"
-        backdropMotif="celestial"
-        tags={
-          <>
-            <span className="tier-tag-static pill-brand font-medium">
-              {statusLabel}
-            </span>
-            <span className="tier-tag-static pill-gold font-medium">
-              活盤信心 {living.overallConfidencePct}%
-            </span>
-            <span className="tier-tag-static">
-              隔離實驗艙（不影響經典排盤）
-            </span>
-          </>
-        }
-        meta={
-          <span className="tier-meta-item">
-            純本機運算 · 獨立隔離實驗艙
-          </span>
-        }
+      <LivingChart3DObservatoryHero
+        priorVector={prior.vector}
+        posteriorVector={living.posteriorVector}
+        confidencePct={living.overallConfidencePct}
+        consensusScore={prior.consensusScore}
+        precisionGainPct={psychSuiteEval.irt.precisionGainPct}
+        answeredPsychCount={psychSuiteEval.irt.answeredTotal}
+        totalPsychCount={psychSuiteEval.irt.totalQuestions}
+        archetypeHeadline={psychSuiteEval.synthesisHeadline}
+        statusLabel={statusLabel}
+        onJumpToPsychSuite={() => handleJumpToModule("checkup", "lab-mod-psych-suite")}
+        onJumpToPulse={() => handleSelectTab("pulse")}
       />
 
       <div ref={workspaceTopRef} className="scroll-mt-4" />
@@ -702,6 +737,13 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       {activeTab === "checkup" && (
         <div className="space-y-5">
           <LabPillarJumpBar tab="checkup" />
+
+          <LivingChartPsychSuiteCard
+            analysis={analysis}
+            answers={psychSuiteAnswers}
+            onChangeAnswers={handleChangePsychSuite}
+            evaluation={psychSuiteEval}
+          />
 
 
           {(checkupSubTab === "structure" || checkupSubTab === "all") && (
@@ -975,33 +1017,17 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
             </h2>
           </div>
 
-          <div className="inline-flex rounded-full border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-0.5 text-xs">
-            <button
-              type="button"
-              onClick={() => setCalMode("cat")}
-              className={`rounded-full px-3 py-1 font-medium transition-colors ${
-                calMode === "cat"
-                  ? "bg-[var(--accent-brand)] text-white"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-              }`}
-            >
-              智慧精選題庫
-            </button>
-            <button
-              type="button"
-              onClick={() => setCalMode("sliders")}
-              className={`rounded-full px-3 py-1 font-medium transition-colors ${
-                calMode === "sliders"
-                  ? "bg-[var(--accent-brand)] text-white"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-              }`}
-            >
-              6 軸快速滑桿
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => handleJumpToModule("checkup", "lab-mod-psych-suite")}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-brand)]/40 bg-[var(--accent-brand-bg)] px-3 py-1 text-xs font-semibold text-[var(--accent-brand)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>前往三合一心理測驗 ({psychSuiteEval.irt.answeredTotal}/{psychSuiteEval.irt.totalQuestions})</span>
+          </button>
         </div>
 
-        {calMode === "cat" ? (
+        {true ? (
           <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="text-[var(--text-muted)]">
@@ -1066,45 +1092,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
               </div>
             )}
           </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {BEHAVIOR_AXES.map((ax) => {
-              const currentVal = manualPsyScores[ax.id] ?? Math.round(prior.vector[ax.id]);
-              const isSet = typeof manualPsyScores[ax.id] === "number";
-              return (
-                <div
-                  key={ax.id}
-                  className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-2"
-                >
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
-                      <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
-                      {ax.label}
-                    </span>
-                    <span className="font-mono text-[var(--accent-brand)]">
-                      {isSet ? `自評 ${currentVal}` : `先天 ${Math.round(prior.vector[ax.id])}`}
-                    </span>
-                  </div>
-                  <input
-                    type="range"
-                    min={10}
-                    max={95}
-                    value={currentVal}
-                    aria-label={`${ax.label}自我校準分數`}
-                    onChange={(e) =>
-                      setManualPsyScores((prev) => ({ ...prev, [ax.id]: Number(e.target.value) }))
-                    }
-                    className="w-full accent-[var(--accent-brand)] cursor-pointer"
-                  />
-                  <div className="flex justify-between text-[10px] text-[var(--text-muted)]">
-                    <span>{ax.lowPole}</span>
-                    <span>{ax.highPole}</span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
+        ) : null}
 
         {/* ECR-R 6-Item Attachment Mini-Battery */}
         <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 space-y-3">
@@ -1419,20 +1407,33 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
             </form>
             <p className="text-xs text-[var(--text-muted)] leading-relaxed">{cosinor.summary}</p>
             {cosinor.status !== "fitted" && (
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <div className="flex justify-between text-[11px] text-[var(--text-muted)]">
-                  <span>單點微觀精力估計</span>
+                  <span>快速選擇當下精力狀態（免滑桿）</span>
                   <span className="font-mono font-bold text-[var(--accent-brand)]">{microEnergy} / 100</span>
                 </div>
-                <input
-                  type="range"
-                  min={15}
-                  max={98}
-                  value={microEnergy}
-                  aria-label="當下微觀精力分數"
-                  onChange={(e) => setMicroEnergy(Number(e.target.value))}
-                  className="w-full accent-[var(--accent-brand)] cursor-pointer"
-                />
+                <div className="grid grid-cols-5 gap-1.5">
+                  {[
+                    { val: 25, label: "低谷" },
+                    { val: 45, label: "微疲" },
+                    { val: 65, label: "平穩" },
+                    { val: 82, label: "順流" },
+                    { val: 95, label: "巔峰" },
+                  ].map((opt) => (
+                    <button
+                      key={opt.val}
+                      type="button"
+                      onClick={() => setMicroEnergy(opt.val)}
+                      className={`rounded-lg border py-1.5 text-[11px] font-semibold transition-colors cursor-pointer ${
+                        Math.abs(microEnergy - opt.val) <= 8
+                          ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white"
+                          : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent-brand)]"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
           </div>

@@ -83,6 +83,13 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
     subtitle: "先確認出生時辰穩不穩，再用氣色與 30 秒快篩看穿有沒有硬撐",
     modules: [
       {
+        id: "psych-suite",
+        anchorId: "lab-mod-psych-suite",
+        shortLabel: "三合一心理測驗",
+        title: "IPIP 五大人格 × 榮格八維 × 決策修復原型（IRT 自動校準）",
+        badge: "測評",
+      },
+      {
         id: "birth-sens",
         anchorId: "lab-mod-birth-sens",
         shortLabel: "生時穩健檢核",

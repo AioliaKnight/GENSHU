@@ -1081,28 +1081,36 @@ export function ModernPsychologyWellbeingStage({
               </div>
             </div>
 
-            <div className="space-y-1.5">
-              <div className="flex justify-between text-xs">
-                <span className="font-semibold text-[var(--text-main)]">
-                  2. 你的合作與信任風格（務實策略 ←→ 重視公平透明）
-                </span>
-                <span className="font-mono font-bold text-[var(--accent-brand)]">
-                  {honestyHumility} 分
-                </span>
+            <div className="space-y-2">
+              <div className="text-sm font-semibold text-[var(--text-main)]">
+                2. 你的合作與信任風格偏向哪一種？
               </div>
-              <input
-                type="range"
-                min={10}
-                max={95}
-                value={honestyHumility}
-                onChange={(e) => setHonestyHumility(Number(e.target.value))}
-                className="w-full accent-[var(--accent-brand)]"
-              />
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {[
+                  { val: 28, label: "務實結果導向" },
+                  { val: 52, label: "彈性策略互惠" },
+                  { val: 74, label: "誠信原則優先" },
+                  { val: 90, label: "高度公平透明" },
+                ].map((opt) => (
+                  <button
+                    key={opt.val}
+                    type="button"
+                    onClick={() => setHonestyHumility(opt.val)}
+                    className={`rounded-xl border px-2.5 py-2 text-xs font-semibold transition cursor-pointer ${
+                      Math.abs(honestyHumility - opt.val) <= 10
+                        ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white"
+                        : "border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-main)] hover:border-[var(--accent-brand)]"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="space-y-3 pt-1">
               <div className="text-sm font-semibold text-[var(--text-main)]">
-                3. 誠實給自己這兩週的身心狀態打分（1 最低 ～ 5 最高）
+                3. 點選你這兩週的身心狀態（1 最低 ～ 5 最高）
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {[
@@ -1112,22 +1120,30 @@ export function ModernPsychologyWellbeingStage({
                 ].map((ctrl) => (
                   <div
                     key={ctrl.label}
-                    className="rounded-xl border border-[var(--border-subtle)] bg-black/[0.02] p-3 space-y-1.5"
+                    className="rounded-xl border border-[var(--border-subtle)] bg-black/[0.02] p-3 space-y-2"
                   >
                     <div className="flex justify-between text-xs text-[var(--text-main)]">
                       <span>{ctrl.label}</span>
                       <span className="font-mono font-bold text-[var(--accent-brand)]">
-                        {ctrl.val}
+                        {ctrl.val} / 5
                       </span>
                     </div>
-                    <input
-                      type="range"
-                      min={1}
-                      max={5}
-                      value={ctrl.val}
-                      onChange={(e) => ctrl.set(Number(e.target.value))}
-                      className="w-full accent-[var(--accent-gold)]"
-                    />
+                    <div className="grid grid-cols-5 gap-1">
+                      {[1, 2, 3, 4, 5].map((n) => (
+                        <button
+                          key={n}
+                          type="button"
+                          onClick={() => ctrl.set(n)}
+                          className={`rounded-md py-1 text-xs font-mono font-semibold border transition cursor-pointer ${
+                            ctrl.val === n
+                              ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white"
+                              : "border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--accent-brand)]"
+                          }`}
+                        >
+                          {n}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 ))}
               </div>

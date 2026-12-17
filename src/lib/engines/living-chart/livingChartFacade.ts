@@ -45,3 +45,25 @@ export {
   type LivingChartBackupPayload,
   type LivingChartRestoreResult,
 } from "./livingChartBackup";
+
+export {
+  DECISION_ITEMS,
+  JUNG8_ITEMS,
+  OCEAN_ITEMS,
+  PSYCH_SUITE_STORAGE_KEY,
+  evaluatePsychometricSuite,
+  type DecisionScenarioItem,
+  type DecisionTestResult,
+  type IrtCalibrationSummary,
+  type JungFunction,
+  type JungScenarioItem,
+  type JungStackMatch,
+  type JungTestResult,
+  type OceanDomain,
+  type OceanDomainScore,
+  type OceanItem,
+  type OceanTestResult,
+  type PsychSuiteAnswers,
+  type PsychSuiteEvaluation,
+  type PsychTestId,
+} from "./psychometricLabSuiteEngine";

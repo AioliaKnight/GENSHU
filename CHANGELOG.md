@@ -2,6 +2,17 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v12.22] - 2026-12-17
+
+### Redesigned & Upgraded — Next-Gen 3D Living-Chart Observatory, Zero-Slider Q&A & Open-Source Psychometric Suite
+- **Interactive 3D Celestial Armillary & Resonance Crystal Hero (`LivingChart3DObservatoryHero.tsx`)**:
+  - Re-architected the Living-Chart Lab identity with an avant-garde obsidian-celadon observatory stage featuring a real-time 60fps HTML5 3D perspective-projected Armillary & 6D Octahedral Crystal (drag-to-orbit, dual Natal Prior vs. Live Calibrated Posterior polyhedra, orbital particles, and CSS 3D perspective telemetry HUD).
+- **Open-Source Psychometric & IRT-EAP Calibration Engine (`psychometricLabSuiteEngine.ts`, `LivingChartPsychSuiteCard.tsx`)**:
+  - Added three interactive psychological assessments with East × West natal chart cross-resonance: **IPIP-OCEAN Five-Factor Quick Inventory** (reverse-keyed, 0–100 bands, adapted from `KatherineGuoGuo/bigfive-open`), **Jungian 8-Cognitive Function 8D Cosine Stack Matcher** (adapted from `Chrstm/mbti-jung` & `felmonon/jungian-typology-assessment`), and **Decision & Stress Recovery Scenario Battery**.
+  - Implemented **IRT 2PL Expected A Posteriori (EAP)** latent trait estimation & **Fisher Information** gain (adapted from `geekie/irt-js`) to automatically feed calibrated 6D weights into the Bayesian Living Chart without manual slider tuning.
+- **Zero-Slider Streamlined Lab UX (`LivingChartLabPanel.tsx`, `LivingChartExperimentalSections.tsx`)**:
+  - Removed the 6 manual personality sliders, the single-point energy slider, and the 4 manual wellbeing sliders in favor of crisp tactile Q&A cards and quick-tap state pills.
+
 ## [v12.21] - 2026-12-17
 
 ### Fixed — `/brand` Mobile (390px) Header Horizontal Overflow (`403px > 390px`)
