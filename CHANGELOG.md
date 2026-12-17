@@ -2,6 +2,17 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.75] - 2026-12-17
+
+### 命名評分演算法深度校準（Real Tone Phonetics, Honest Differentiation & Integer Precision）
+- **公司／品牌命名接入真實聲調平仄與去膨脹校準（`companyNamingEngine.ts`）**：
+  - 音律維度正式串接 `evaluateNamePhoneticsAndRecommendations` 真實國語四聲平仄起伏分析（取代原本固定 82 起跳的假音律基準），搭配商號長度與重複字扣分，讓抑揚頓挫與全平／全仄商號拉開真實差距。
+  - 移除 `getElementRelation` 的 80／76 人為保底高分與視覺辨識度 86 過高基準，改採連續比例映射（36..94）與誠實評級門檻（84／72／58），消除所有名稱擠在 85–95 分區間的失真現象。
+- **個人姓名學整數精度與五行分布無偏化（`nameologyEngine.ts`）**：
+  - `wugeScore` 與四大維度分數（事業名望、財富聚氣、人際感情、補運命名）全面加上 `Math.round` 整數校準，杜絕小數殘值與四柱加總誤差。
+  - `elementDistribution` 改採固定字義總權重 `4.5 / profiles.length` 與四格權重 `4.0`（恆定 53%／47% 比例），避免字數不同造成五行圓餅比例偏移。
+- **命理骰子排序穩定度優化（`nameDiceEngine.ts`）**：收斂隨機擾動幅度（`smart` 模式降為 `0–3`），避免低分候選名因隨機值擠掉高分佳名。
+
 ## [v11.74] - 2026-12-17
 
 ### 消除姓名學與公司命名「字數越多分數越高」演算法偏誤（Length-Invariant Scoring Calibration）

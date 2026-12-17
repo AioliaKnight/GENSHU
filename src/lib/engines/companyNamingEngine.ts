@@ -12,6 +12,7 @@ import {
   type CompanyBrandStyle,
   type CompanyIndustrySpec,
 } from "../data/namingLexiconDB";
+import { evaluateNamePhoneticsAndRecommendations } from "./namePhoneticsEngine";
 
 /**
  * 商業特吉財旺數（熊崎氏 81 數理中特別利於企業品牌、聚財擴張與商譽長青之吉數）
@@ -228,12 +229,14 @@ function getElementRelation(
   const genRatio = genCount / total;
   const posRatio = (genCount + sameCount) / total;
   const clashRatio = clashCount / total;
-  const avg = Math.min(100, Math.max(46, Math.round((points / total) * 3.45)));
+  // Continuous ratio-based mapping (10..28 raw avg -> 36..94 score, zero artificial high floor)
+  const rawAvg = points / total;
+  const score = Math.min(94, Math.max(36, Math.round(36 + ((rawAvg - 10) / 18) * 58)));
 
-  if (clashRatio > 0 && posRatio === 0) return { relation: "需防剋耗", score: Math.min(60, avg) };
-  if (genRatio >= 0.45 && clashRatio === 0) return { relation: "相生旺業", score: Math.max(80, avg) };
-  if (posRatio >= 0.5 && clashRatio === 0) return { relation: "五行比和", score: Math.max(76, avg) };
-  return { relation: "互補調和", score: avg };
+  if (clashRatio > 0 && posRatio === 0) return { relation: "需防剋耗", score: Math.min(54, score) };
+  if (genRatio >= 0.45 && clashRatio === 0) return { relation: "相生旺業", score };
+  if (posRatio >= 0.5 && clashRatio === 0) return { relation: "五行比和", score };
+  return { relation: "互補調和", score };
 }
 
 export function analyzeCompanyName({
@@ -283,22 +286,22 @@ export function analyzeCompanyName({
     .sort((a, b) => b[1] - a[1])
     .map(([el]) => el);
 
-  // 1. Numerology score (35%)
+  // 1. Numerology score (35% — honest spread 38..98 without artificial mid-high floor)
   let numerology = 60;
   if (coreNum81.luck === "大吉") {
-    numerology = isWealthStar ? 96 : 89;
+    numerology = isWealthStar ? 94 : 85;
   } else if (coreNum81.luck === "半吉") {
-    numerology = 74;
+    numerology = 68;
   } else {
-    numerology = 50;
+    numerology = 42;
   }
   if (suffix && fullNum81.luck === "大吉") {
-    numerology = Math.min(100, numerology + 4);
+    numerology = Math.min(98, numerology + 4);
   } else if (suffix && fullNum81.luck === "平慎") {
-    numerology = Math.max(44, numerology - 5);
+    numerology = Math.max(36, numerology - 6);
   }
 
-  // 2. WuXing score (30%): Industry + optional Founder XiYong alignment
+  // 2. WuXing score (30%): Industry ratio + optional Founder XiYong ratio alignment
   const brandEls = chars.map((c) => c.element);
   const indEval = getElementRelation(brandEls, industry.primaryElement, industry.secondaryElement);
   let wuxing = indEval.score;
@@ -309,43 +312,50 @@ export function analyzeCompanyName({
     const hitJi = brandEls.filter((el) => founderJiShen.includes(el)).length;
     const xiRatio = hitXi / brandEls.length;
     const jiRatio = hitJi / brandEls.length;
-    const founderDelta = Math.max(-12, Math.min(10, Math.round(xiRatio * 12 - jiRatio * 14)));
-    wuxing = Math.max(45, Math.min(100, wuxing + founderDelta));
+    const founderDelta = Math.max(-14, Math.min(10, Math.round(xiRatio * 12 - jiRatio * 15)));
+    wuxing = Math.max(34, Math.min(96, wuxing + founderDelta));
     founderAligned = jiRatio > xiRatio ? false : true;
   }
 
-  // 3. Phonetics & memorability score (20% — favors concise 2–3 char brand marks, penalizes verbosity)
+  // 3. Phonetics & memorability score (20% — real Mandarin Ping-Ze tone cadence + concise brand length)
+  const phoneticsEval = evaluateNamePhoneticsAndRecommendations(
+    coreName,
+    [industry.primaryElement, industry.secondaryElement]
+  );
   const uniqueCharCount = new Set(chars.map((c) => c.char)).size;
-  let phonetics = 82;
-  if (chars.length === 2 || chars.length === 3) phonetics += 10;
-  else if (chars.length === 4) phonetics += 2;
-  else if (chars.length === 5) phonetics -= 8;
-  else if (chars.length === 1 || chars.length > 5) phonetics -= 16;
-  if (uniqueCharCount < chars.length) phonetics -= 8;
-  phonetics = Math.max(45, Math.min(98, phonetics));
+  let phonetics = phoneticsEval.harmonyScore;
+  if (chars.length === 2 || chars.length === 3) phonetics += 6;
+  else if (chars.length === 4) phonetics += 0;
+  else if (chars.length === 5) phonetics -= 10;
+  else if (chars.length === 1 || chars.length > 5) phonetics -= 18;
+  if (uniqueCharCount < chars.length) phonetics -= 10;
+  phonetics = Math.max(35, Math.min(96, Math.round(phonetics)));
 
-  // 4. Visual balance & logo legibility score (15%)
+  // 4. Visual balance & logo legibility score (15% — honest baseline 78, penalizes density & spread)
   const avgStrokes = Number((coreStrokes / chars.length).toFixed(1));
   const strokeSpread =
     Math.max(...chars.map((c) => c.strokes)) - Math.min(...chars.map((c) => c.strokes));
-  let visual = 86;
-  if (avgStrokes >= 7 && avgStrokes <= 15.5) visual += 10;
-  else if (avgStrokes > 19 || avgStrokes < 5) visual -= 14;
-  if (strokeSpread <= 8) visual += 4;
-  else if (strokeSpread >= 14) visual -= 10;
-  if (coreStrokes > 68) visual -= 6;
-  visual = Math.max(48, Math.min(98, visual));
+  const unverifiedChars = chars.length - verifiedCount;
+  let visual = 78;
+  if (avgStrokes >= 7 && avgStrokes <= 15) visual += 10;
+  else if (avgStrokes > 18 || avgStrokes < 5) visual -= 16;
+  if (strokeSpread <= 6) visual += 6;
+  else if (strokeSpread <= 10) visual += 2;
+  else if (strokeSpread >= 14) visual -= 12;
+  if (coreStrokes > 64) visual -= 8;
+  if (unverifiedChars > 0) visual -= Math.min(12, unverifiedChars * 4);
+  visual = Math.max(38, Math.min(94, visual));
 
   const totalScore = Math.round(
     numerology * 0.35 + wuxing * 0.3 + phonetics * 0.2 + visual * 0.15
   );
 
   const grade: CompanyNameAnalysis["grade"] =
-    totalScore >= 86
+    totalScore >= 84
       ? "商號上選"
-      : totalScore >= 76
+      : totalScore >= 72
       ? "吉象穩健"
-      : totalScore >= 64
+      : totalScore >= 58
       ? "可用待微調"
       : "建議優化";
 

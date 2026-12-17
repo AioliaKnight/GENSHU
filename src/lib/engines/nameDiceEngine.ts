@@ -263,13 +263,13 @@ export function rollDiceNameBatch(options: DiceRollOptions): DiceRollBatchResult
       dieFace: rollDie(rng),
     };
 
-    const sanCaiBonus = sanCaiLuck === "大吉" ? 6 : sanCaiLuck === "中吉" || sanCaiLuck === "吉" ? 3 : 0;
+    const sanCaiBonus = sanCaiLuck === "大吉" ? 5 : sanCaiLuck === "中吉" || sanCaiLuck === "吉" ? 2.5 : 0;
     const corpusLockBonus = corpus !== "all" && cand.classical?.corpus === corpus ? 26 : 0;
-    const poeticBonus = cand.classical ? (strategy === "poetic" ? 14 : 4) : 0;
-    const jitter = strategy === "poetic" ? rng() * 14 : rng() * 6;
+    const poeticBonus = cand.classical ? (strategy === "poetic" ? 12 : 3.5) : 0;
+    const jitter = strategy === "poetic" ? rng() * 8 : rng() * 3;
     const rankWeight =
-      analysis.baziMatchScore * 0.72 +
-      phonetics.harmonyScore * 0.28 +
+      analysis.baziMatchScore * 0.74 +
+      phonetics.harmonyScore * 0.26 +
       sanCaiBonus +
       corpusLockBonus +
       poeticBonus +

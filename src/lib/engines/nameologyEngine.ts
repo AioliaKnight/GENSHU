@@ -314,7 +314,7 @@ export function analyzeNameology(
     luckWeight(z81.luck, 9) +
     luckWeight(d81.luck, 7) +
     luckWeight(w81.luck, 4);
-  const wugeScore = clamp(wugeScoreRaw, 6, 30);
+  const wugeScore = clamp(Math.round(wugeScoreRaw), 6, 30);
 
   // Pillar 2: 三才配置 125 格局 (Max 25 pts)
   const noClashSanCai =
@@ -554,32 +554,38 @@ export function analyzeNameology(
   const luckBase = (l: "大吉" | "半吉" | "平慎") => (l === "大吉" ? 84 : l === "半吉" ? 68 : 48);
 
   const careerFacetScore = clamp(
-    luckBase(r81.luck) +
-      (ELEMENT_PRODUCES[tianEl] === renEl || ELEMENT_PRODUCES[renEl] === tianEl ? 8 : ELEMENT_CONTROLS[tianEl] === renEl || ELEMENT_CONTROLS[renEl] === tianEl ? -10 : 2) +
-      (xiYong.includes(renEl) ? 6 : jiShen.includes(renEl) ? -6 : 0),
+    Math.round(
+      luckBase(r81.luck) +
+        (ELEMENT_PRODUCES[tianEl] === renEl || ELEMENT_PRODUCES[renEl] === tianEl ? 8 : ELEMENT_CONTROLS[tianEl] === renEl || ELEMENT_CONTROLS[renEl] === tianEl ? -10 : 2) +
+        (xiYong.includes(renEl) ? 6 : jiShen.includes(renEl) ? -6 : 0)
+    ),
     35,
     98
   );
 
   const wealthFacetScore = clamp(
-    luckBase(z81.luck) * 0.72 +
-      luckBase(d81.luck) * 0.28 +
-      (xiYong.includes(zongEl) ? 9 : jiShen.includes(zongEl) ? -8 : 1) +
-      (sanCai125.luck === "大吉" ? 4 : sanCai125.luck === "凶" ? -6 : 0),
+    Math.round(
+      luckBase(z81.luck) * 0.72 +
+        luckBase(d81.luck) * 0.28 +
+        (xiYong.includes(zongEl) ? 9 : jiShen.includes(zongEl) ? -8 : 1) +
+        (sanCai125.luck === "大吉" ? 4 : sanCai125.luck === "凶" ? -6 : 0)
+    ),
     35,
     98
   );
 
   const relationFacetScore = clamp(
-    (luckBase(w81.luck) + luckBase(d81.luck)) / 2 +
-      (ELEMENT_PRODUCES[renEl] === diEl || ELEMENT_PRODUCES[diEl] === renEl ? 9 : ELEMENT_CONTROLS[renEl] === diEl || ELEMENT_CONTROLS[diEl] === renEl ? -10 : 2) +
-      (zodiacAudit ? (zodiacAudit.fitScore - 10) * 1.2 : 0),
+    Math.round(
+      (luckBase(w81.luck) + luckBase(d81.luck)) / 2 +
+        (ELEMENT_PRODUCES[renEl] === diEl || ELEMENT_PRODUCES[diEl] === renEl ? 9 : ELEMENT_CONTROLS[renEl] === diEl || ELEMENT_CONTROLS[diEl] === renEl ? -10 : 2) +
+        (zodiacAudit ? (zodiacAudit.fitScore - 10) * 1.2 : 0)
+    ),
     35,
     98
   );
 
   const namingFitFacetScore = clamp(
-    (baziFitScore / 30) * 62 + (zodiacScore / 15) * 38,
+    Math.round((baziFitScore / 30) * 62 + (zodiacScore / 15) * 38),
     35,
     98
   );
@@ -642,10 +648,11 @@ export function analyzeNameology(
 
   const zodiacHint = zodiacAudit ? `${zodiacAudit.summary}（${zodiacAudit.tip}）` : undefined;
 
-  // Dual-axis WuXing distribution combining character semantic elements (1.5x) + 4 active grids (1.0x)
+  // Length-normalized dual-axis WuXing distribution: fixed 4.5 total semantic weight + 4.0 grid weight (53%/47% invariant)
   const rawDist: Record<ElementName, number> = { 木: 0, 火: 0, 土: 0, 金: 0, 水: 0 };
+  const charDistWeight = profiles.length > 0 ? 4.5 / profiles.length : 1.5;
   for (const p of profiles) {
-    rawDist[p.element] += 1.5;
+    rawDist[p.element] += charDistWeight;
   }
   for (const el of [renEl, diEl, waiEl, zongEl]) {
     rawDist[el] += 1.0;
