@@ -10,8 +10,8 @@ import {
 } from "@/lib/engines/computationalMetaphysicsEngine";
 
 /**
- * Interactive 3D Perspective Glass Chamber Card with cursor-tracked specular sheen.
- * Strictly flat-border luminous glass (zero exterior box-shadow).
+ * Pure White Architectural 3D Perspective Glass Card with cursor-tracked pearl sheen.
+ * Strictly flat hairline borders (zero exterior box-shadow).
  */
 export function Tilt3DGlassCard({
   children,
@@ -30,8 +30,8 @@ export function Tilt3DGlassCard({
     <div
       className={`relative overflow-hidden rounded-2xl border transition-[transform,border-color,background-color] duration-200 ease-out ${
         active
-          ? "border-teal-300/60 bg-teal-400/[0.09]"
-          : "border-teal-300/20 bg-[#0b1b20]/82 hover:border-teal-300/45"
+          ? "border-[#111111] bg-white"
+          : "border-black/12 bg-white/95 hover:border-black/30"
       } ${className}`}
       style={{
         transform: tilt.hovered
@@ -53,13 +53,13 @@ export function Tilt3DGlassCard({
       }}
       onMouseLeave={() => setTilt({ rx: 0, ry: 0, gx: 50, gy: 50, hovered: false })}
     >
-      {/* Dynamic cursor-tracked holographic specular sheen */}
+      {/* Subtle porcelain-celadon specular reflection */}
       <div
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         aria-hidden="true"
         style={{
           opacity: tilt.hovered ? 0.9 : 0.25,
-          background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(94, 214, 194, 0.16), transparent 58%)`,
+          background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(44, 107, 99, 0.08), transparent 58%)`,
         }}
       />
       <div className="relative z-10">{children}</div>
@@ -68,7 +68,7 @@ export function Tilt3DGlassCard({
 }
 
 /**
- * Miniature CSS 3D Spinning Gyroscope Orb Badge for Observatory Chambers.
+ * Miniature Pure-White Porcelain CSS 3D Spinning Gyroscope Orb Badge.
  */
 export function Pillar3DOrbBadge({ active = false }: { active?: boolean }) {
   return (
@@ -79,17 +79,17 @@ export function Pillar3DOrbBadge({ active = false }: { active?: boolean }) {
     >
       <span
         className={`absolute inset-0 rounded-full border ${
-          active ? "border-teal-300/90" : "border-teal-300/45"
+          active ? "border-[#111111]" : "border-black/30"
         } lab-orbit-ring-a`}
       />
       <span
         className={`absolute inset-0.5 rounded-full border ${
-          active ? "border-amber-300/85" : "border-amber-300/35"
+          active ? "border-[#2c6b63]" : "border-[#9a7432]/45"
         } lab-orbit-ring-b`}
       />
       <span
         className={`h-1.5 w-1.5 rounded-full ${
-          active ? "bg-teal-300" : "bg-teal-200/70"
+          active ? "bg-[#2c6b63]" : "bg-black/45"
         }`}
       />
     </span>
@@ -97,8 +97,8 @@ export function Pillar3DOrbBadge({ active = false }: { active?: boolean }) {
 }
 
 /**
- * Interactive 3D Tilted Holographic 6D Radar Prism (replaces static 2D DualRadarSvg).
- * Projects Natal Prior (gold orbital ring) & Live Posterior (jade 3D extruded light-pillar prism).
+ * Pure White Architectural 3D Tilted 6D Forecast Prism.
+ * Projects Baseline (gold floor wireframe) & Live Forecast (frosted porcelain extruded 3D prism).
  */
 export function Radar3DHologramCanvas({
   prior,
@@ -121,6 +121,11 @@ export function Radar3DHologramCanvas({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     let rafId = 0;
 
     const render = () => {
@@ -136,38 +141,40 @@ export function Radar3DHologramCanvas({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      spinRef.current += 0.0045;
+      if (!prefersReduced) {
+        spinRef.current += 0.004;
+      }
       const cx = w / 2;
       const cy = h * 0.56;
       const rx = Math.min(w * 0.36, 130);
-      const ry = rx * 0.54; // 3D isometric tilt squash
+      const ry = rx * 0.54;
       const maxPillarH = Math.min(h * 0.34, 92);
 
-      // Ambient holographic base glow
+      // Soft alabaster studio glow
       const bg = ctx.createRadialGradient(cx, cy, 8, cx, cy, rx * 1.35);
-      bg.addColorStop(0, "rgba(94, 214, 194, 0.16)");
-      bg.addColorStop(0.6, "rgba(14, 34, 42, 0.06)");
-      bg.addColorStop(1, "rgba(6, 16, 19, 0)");
+      bg.addColorStop(0, "rgba(44, 107, 99, 0.08)");
+      bg.addColorStop(0.65, "rgba(17, 17, 17, 0.02)");
+      bg.addColorStop(1, "rgba(255, 255, 255, 0)");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
-      // Concentric 3D tilted holographic rings
+      // Concentric architectural 3D floor rings
       for (const lvl of [0.25, 0.5, 0.75, 1]) {
         ctx.beginPath();
         ctx.ellipse(cx, cy, rx * lvl, ry * lvl, 0, 0, Math.PI * 2);
         ctx.strokeStyle =
           lvl === 1
-            ? "rgba(94, 214, 194, 0.36)"
+            ? "rgba(17, 17, 17, 0.24)"
             : lvl === 0.5
-              ? "rgba(223, 186, 116, 0.28)"
-              : "rgba(94, 214, 194, 0.16)";
+              ? "rgba(154, 116, 50, 0.28)"
+              : "rgba(17, 17, 17, 0.10)";
         ctx.setLineDash(lvl === 0.5 ? [4, 4] : []);
-        ctx.lineWidth = lvl === 1 ? 1.3 : 1;
+        ctx.lineWidth = lvl === 1 ? 1.2 : 0.9;
         ctx.stroke();
       }
       ctx.setLineDash([]);
 
-      // Slowly rotating outer compass ticks
+      // Rotating compass ticks
       for (let i = 0; i < 24; i++) {
         const ang = (i / 24) * Math.PI * 2 + spinRef.current * 0.35;
         const x1 = cx + Math.cos(ang) * (rx * 1.03);
@@ -177,24 +184,25 @@ export function Radar3DHologramCanvas({
         ctx.beginPath();
         ctx.moveTo(x1, y1);
         ctx.lineTo(x2, y2);
-        ctx.strokeStyle = i % 4 === 0 ? "rgba(223, 186, 116, 0.55)" : "rgba(94, 214, 194, 0.25)";
-        ctx.lineWidth = i % 4 === 0 ? 1.4 : 1;
+        ctx.strokeStyle = i % 4 === 0 ? "rgba(154, 116, 50, 0.55)" : "rgba(17, 17, 17, 0.16)";
+        ctx.lineWidth = i % 4 === 0 ? 1.3 : 0.9;
         ctx.stroke();
       }
 
-      const angles = BEHAVIOR_AXES.map((_, idx) => -Math.PI / 2 + idx * (Math.PI / 3) + Math.sin(spinRef.current * 0.5) * 0.06);
+      const angles = BEHAVIOR_AXES.map(
+        (_, idx) => -Math.PI / 2 + idx * (Math.PI / 3) + Math.sin(spinRef.current * 0.5) * 0.05
+      );
 
-      // Axis spoke lines
       angles.forEach((ang) => {
         ctx.beginPath();
         ctx.moveTo(cx, cy);
         ctx.lineTo(cx + Math.cos(ang) * rx, cy + Math.sin(ang) * ry);
-        ctx.strokeStyle = "rgba(94, 214, 194, 0.2)";
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = "rgba(17, 17, 17, 0.11)";
+        ctx.lineWidth = 0.9;
         ctx.stroke();
       });
 
-      // Prior polygon (Golden baseline on floor plane)
+      // Baseline polygon (Champagne Gold floor reference)
       const priorPts = BEHAVIOR_AXES.map((ax, idx) => {
         const ratio = prior[ax.id] / 100;
         return {
@@ -206,15 +214,15 @@ export function Radar3DHologramCanvas({
       ctx.beginPath();
       priorPts.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
       ctx.closePath();
-      ctx.fillStyle = "rgba(223, 186, 116, 0.12)";
+      ctx.fillStyle = "rgba(154, 116, 50, 0.08)";
       ctx.fill();
       ctx.setLineDash([4, 3]);
-      ctx.strokeStyle = "rgba(223, 186, 116, 0.72)";
-      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "rgba(154, 116, 50, 0.72)";
+      ctx.lineWidth = 1.35;
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Posterior 3D extruded prism (base + elevated light-pillar peaks)
+      // Extruded Pure-White Frosted Forecast 3D Prism
       const postBase = BEHAVIOR_AXES.map((ax, idx) => {
         const ratio = posterior[ax.id] / 100;
         return {
@@ -227,7 +235,7 @@ export function Radar3DHologramCanvas({
         };
       });
 
-      // Translucent vertical walls connecting floor to elevated holographic crown
+      // Translucent alabaster vertical walls
       for (let i = 0; i < postBase.length; i++) {
         const a = postBase[i];
         const b = postBase[(i + 1) % postBase.length];
@@ -237,23 +245,23 @@ export function Radar3DHologramCanvas({
         ctx.lineTo(b.x, b.y - b.elev);
         ctx.lineTo(a.x, a.y - a.elev);
         ctx.closePath();
-        ctx.fillStyle = "rgba(94, 214, 194, 0.11)";
+        ctx.fillStyle = "rgba(44, 107, 99, 0.08)";
         ctx.fill();
       }
 
-      // Elevated holographic crown polygon
+      // Elevated porcelain crown polygon
       ctx.beginPath();
       postBase.forEach((pt, idx) =>
         idx === 0 ? ctx.moveTo(pt.x, pt.y - pt.elev) : ctx.lineTo(pt.x, pt.y - pt.elev)
       );
       ctx.closePath();
-      ctx.fillStyle = "rgba(94, 214, 194, 0.24)";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
       ctx.fill();
-      ctx.strokeStyle = "rgba(128, 240, 222, 0.92)";
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#111111";
+      ctx.lineWidth = 1.6;
       ctx.stroke();
 
-      // Light pillars, nodes & clickable labels
+      // Architectural vertical columns, peak nodes & clickable ink labels
       const nextHits: Array<{ id: BehaviorAxisId; x: number; y: number }> = [];
       ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
       ctx.textAlign = "center";
@@ -263,42 +271,42 @@ export function Radar3DHologramCanvas({
         const active = pt.id === selectedAxis;
         const topY = pt.y - pt.elev;
 
-        // Vertical beam
         ctx.beginPath();
         ctx.moveTo(pt.x, pt.y);
         ctx.lineTo(pt.x, topY);
-        ctx.strokeStyle = active ? "rgba(223, 186, 116, 0.95)" : "rgba(128, 240, 222, 0.55)";
-        ctx.lineWidth = active ? 2.2 : 1.3;
+        ctx.strokeStyle = active ? "#9a7432" : "rgba(44, 107, 99, 0.55)";
+        ctx.lineWidth = active ? 2.1 : 1.2;
         ctx.stroke();
 
-        // Peak node
         ctx.beginPath();
         ctx.arc(pt.x, topY, active ? 5.2 : 3.6, 0, Math.PI * 2);
-        ctx.fillStyle = active ? "#f3cf86" : "#8cf0de";
+        ctx.fillStyle = active ? "#9a7432" : "#2c6b63";
         ctx.fill();
 
         const lx = cx + Math.cos(angles[idx]) * (rx * 1.2);
         const ly = cy + Math.sin(angles[idx]) * (ry * 1.25) - (angles[idx] < 0 ? 18 : -4);
-        ctx.fillStyle = active ? "#f3cf86" : "rgba(226, 244, 240, 0.88)";
+        ctx.fillStyle = active ? "#9a7432" : "#111111";
         ctx.fillText(`${pt.label} ${pt.val}`, lx, ly);
         nextHits.push({ id: pt.id, x: pt.x, y: topY });
         nextHits.push({ id: pt.id, x: lx, y: ly });
       });
 
       hitNodesRef.current = nextHits;
-      rafId = window.requestAnimationFrame(render);
+      if (!prefersReduced) {
+        rafId = window.requestAnimationFrame(render);
+      }
     };
 
-    rafId = window.requestAnimationFrame(render);
+    render();
     return () => window.cancelAnimationFrame(rafId);
   }, [prior, posterior, selectedAxis]);
 
   return (
-    <div className="relative w-full h-[275px] sm:h-[305px] select-none">
+    <div className="relative w-full h-[275px] sm:h-[305px] rounded-2xl border border-black/10 bg-[#fbfbfa] select-none">
       <canvas
         ref={canvasRef}
         className="w-full h-full cursor-pointer"
-        aria-label="3D 全息六維活盤雷達稜柱圖（點擊節點切換維度）"
+        aria-label="純白 3D 六維趨勢預測稜柱圖（點擊節點切換維度）"
         onClick={(e) => {
           const rect = e.currentTarget.getBoundingClientRect();
           const mx = e.clientX - rect.left;
@@ -315,14 +323,14 @@ export function Radar3DHologramCanvas({
           if (best) onSelectAxis(best);
         }}
       />
-      <div className="pointer-events-none absolute bottom-1 inset-x-0 flex items-center justify-center gap-4 text-[10px] font-mono text-teal-200/75">
-        <span className="inline-flex items-center gap-1">
-          <span className="h-1.5 w-3 rounded-full bg-amber-300/75" />
-          先天十脈基準面
+      <div className="pointer-events-none absolute bottom-2 inset-x-0 flex items-center justify-center gap-4 text-[10px] font-mono text-neutral-500">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-1.5 w-3 rounded-full bg-[#9a7432]" />
+          天生底色基準
         </span>
-        <span className="inline-flex items-center gap-1">
-          <span className="h-1.5 w-3 rounded-full bg-teal-300" />
-          活盤 3D 全息稜柱（點擊切換維度）
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-1.5 w-3 rounded-full bg-[#111111]" />
+          未來趨勢 3D 稜柱（點擊切換）
         </span>
       </div>
     </div>
@@ -330,7 +338,7 @@ export function Radar3DHologramCanvas({
 }
 
 /**
- * Animated 3D Depth-Layered Bio-Rhythm Harmonic Ribbon Canvas (replaces static 2D CosinorWaveSvg).
+ * Pure White Architectural 3D Depth-Layered 7-Day Forecast Wave Canvas.
  */
 export function QuantumWave3DCanvas({
   cosinor,
@@ -346,6 +354,11 @@ export function QuantumWave3DCanvas({
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let rafId = 0;
     let phaseShift = 0;
@@ -363,19 +376,20 @@ export function QuantumWave3DCanvas({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      phaseShift += 0.018;
+      if (!prefersReduced) {
+        phaseShift += 0.016;
+      }
       const padX = 18;
       const padY = 16;
       const plotW = w - padX * 2;
       const plotH = h - padY * 2;
 
-      // Perspective horizon grid lines
       for (const ratio of [0.2, 0.5, 0.8]) {
         const y = padY + plotH * ratio;
         ctx.beginPath();
         ctx.moveTo(padX, y);
         ctx.lineTo(w - padX, y);
-        ctx.strokeStyle = ratio === 0.5 ? "rgba(223, 186, 116, 0.25)" : "rgba(94, 214, 194, 0.14)";
+        ctx.strokeStyle = ratio === 0.5 ? "rgba(154, 116, 50, 0.28)" : "rgba(17, 17, 17, 0.09)";
         ctx.setLineDash(ratio === 0.5 ? [4, 4] : []);
         ctx.lineWidth = 1;
         ctx.stroke();
@@ -386,11 +400,11 @@ export function QuantumWave3DCanvas({
       const amp = Math.max(6, cosinor.amplitude || 12);
       const mesor = cosinor.mesor || 65;
 
-      // 3 depth-layered harmonic ribbons for 3D parallax wave motion
+      // 3 depth-layered alabaster/ink/celadon forecast curves
       const layers = [
-        { offsetY: -8, alpha: 0.22, color: "rgba(139, 149, 255, 0.55)", speed: 0.65, width: 1.1 },
-        { offsetY: 6, alpha: 0.28, color: "rgba(223, 186, 116, 0.62)", speed: -0.45, width: 1.2 },
-        { offsetY: 0, alpha: 0.92, color: "rgba(116, 236, 216, 0.95)", speed: 1.0, width: 2.2 },
+        { offsetY: -8, color: "rgba(17, 17, 17, 0.16)", speed: 0.65, width: 1.0 },
+        { offsetY: 6, color: "rgba(154, 116, 50, 0.42)", speed: -0.45, width: 1.15 },
+        { offsetY: 0, color: "#111111", speed: 1.0, width: 2.0 },
       ];
 
       for (const layer of layers) {
@@ -403,7 +417,8 @@ export function QuantumWave3DCanvas({
             mesor +
             amp *
               Math.cos(
-                ((2 * Math.PI) / period) * day + (cosinor.acrophaseRad || 0) +
+                ((2 * Math.PI) / period) * day +
+                  (cosinor.acrophaseRad || 0) +
                   phaseShift * layer.speed * 0.4
               );
           const norm = Math.max(0.05, Math.min(0.95, val / 100));
@@ -416,30 +431,32 @@ export function QuantumWave3DCanvas({
         ctx.stroke();
       }
 
-      // Check-in glowing beacons
+      // Verified check-in points
       for (const pt of checkins.slice(-14)) {
         const x = padX + ((pt.dayIndex % period) / period) * plotW;
         const norm = Math.max(0.05, Math.min(0.95, pt.energy / 100));
         const y = padY + (1 - norm) * plotH;
         ctx.beginPath();
         ctx.arc(x, y, 4.2, 0, Math.PI * 2);
-        ctx.fillStyle = "#f3cf86";
+        ctx.fillStyle = "#2c6b63";
         ctx.fill();
       }
 
-      rafId = window.requestAnimationFrame(render);
+      if (!prefersReduced) {
+        rafId = window.requestAnimationFrame(render);
+      }
     };
 
-    rafId = window.requestAnimationFrame(render);
+    render();
     return () => window.cancelAnimationFrame(rafId);
   }, [cosinor, checkins]);
 
   return (
-    <div className="relative w-full h-[132px] rounded-xl border border-teal-300/20 bg-black/25 overflow-hidden">
+    <div className="relative w-full h-[132px] rounded-2xl border border-black/10 bg-[#fbfbfa] overflow-hidden">
       <canvas
         ref={canvasRef}
         className="w-full h-full"
-        aria-label="3D 量子節律餘弦波浪動畫圖"
+        aria-label="純白 3D 七日未來精力預測波形圖"
       />
     </div>
   );

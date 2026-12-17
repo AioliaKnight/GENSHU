@@ -24,7 +24,7 @@ export function InteractiveCosmicField({
 }: {
   className?: string;
   density?: number;
-  palette?: "auto" | "observatory";
+  palette?: "auto" | "observatory" | "purewhite";
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const pointerRef = useRef<{ x: number; y: number; active: boolean }>({
@@ -105,11 +105,27 @@ export function InteractiveCosmicField({
       t += 0.015;
 
       const isYin =
-        palette === "observatory" ||
-        (typeof document !== "undefined" &&
-          document.documentElement.classList.contains("theme-ink"));
-      const starRgb = palette === "observatory" ? "223, 186, 116" : isYin ? "244, 243, 239" : "24, 24, 27";
-      const accentRgb = palette === "observatory" ? "94, 214, 194" : isYin ? "110, 231, 212" : "31, 92, 85";
+        palette === "purewhite"
+          ? false
+          : palette === "observatory" ||
+            (typeof document !== "undefined" &&
+              document.documentElement.classList.contains("theme-ink"));
+      const starRgb =
+        palette === "purewhite"
+          ? "17, 17, 17"
+          : palette === "observatory"
+            ? "223, 186, 116"
+            : isYin
+              ? "244, 243, 239"
+              : "24, 24, 27";
+      const accentRgb =
+        palette === "purewhite"
+          ? "44, 107, 99"
+          : palette === "observatory"
+            ? "94, 214, 194"
+            : isYin
+              ? "110, 231, 212"
+              : "31, 92, 85";
 
       const ptr = pointerRef.current;
 

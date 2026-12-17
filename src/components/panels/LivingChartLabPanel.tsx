@@ -134,7 +134,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
     return `genshu_living_chart_${LIVING_CHART_INSTRUMENT_VERSION}_${sig}`;
   }, [analysis.bazi]);
 
-  const [activeTab, setActiveTab] = useState<UnifiedLabTab>("pulse");
+  const [activeTab, setActiveTab] = useState<UnifiedLabTab>("radar");
   const [checkupSubTab, setCheckupSubTab] = useState<"structure" | "wellbeing" | "all">("all");
   const [radarSubView, setRadarSubView] = useState<"overview" | "decisions" | "rhythm">("overview");
   const [showLegacyPsychLab, setShowLegacyPsychLab] = useState(false);
@@ -469,8 +469,8 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   );
 
   return (
-    <div className="living-lab-stage relative rounded-3xl border border-teal-300/22 p-3 sm:p-5 space-y-5 pb-20 md:pb-6 overflow-x-clip">
-      <InteractiveCosmicField palette="observatory" density={36} className="pointer-events-none absolute inset-0 w-full h-full opacity-55 z-0" />
+    <div className="living-lab-stage relative rounded-3xl border border-black/12 bg-white p-3 sm:p-5 space-y-5 pb-20 md:pb-6 overflow-x-clip">
+      <InteractiveCosmicField palette="purewhite" density={32} className="pointer-events-none absolute inset-0 w-full h-full opacity-45 z-0" />
       <LivingChart3DObservatoryHero
         priorVector={prior.vector}
         posteriorVector={living.posteriorVector}

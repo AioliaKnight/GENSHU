@@ -1,5 +1,14 @@
 # Changelog
 
+## [v12.26] - 2026-12-17
+### Living-Chart Lab Complete Rebuild: Prediction-First Architecture & Pure White Architectural 3D UI
+- **Pure White Architectural 3D Stage (`src/app/globals.css`, `LivingChartLabPanel.tsx`, `InteractiveCosmicField.tsx`)**: Rebuilt `.living-lab-stage` into a museum-grade pure white porcelain & frosted alabaster 3D environment (`#ffffff` pure white canvas, `#f7f7f5` sculpted surfaces, `#111111` ink-black editorial typography, crisp `1px` architectural hairlines, surgical `#2c6b63` celadon & `#9a7432` champagne-gold focal accents, zero exterior `box-shadow`, zero impact on other routes).
+- **Prediction-First Information Architecture (`LivingChartLabPanel.tsx`, `LivingChartWorkspaceNav.tsx`)**: Promoted `01 · 未來預測` (`radar`) to the default landing pillar so users immediately open onto their live 3D trend prism, 7-day energy forecast wave, decision outcome simulation, and risk guardrails, followed by `02 · 每日驗證`, `03 · 路線預測`, and `04 · 準度校準`.
+- **All 3D Interactive Canvases Rebuilt in Pure White 3D (`LivingChart3DObservatoryHero.tsx`, `LivingChart3DPrimitives.tsx`, `PsychConstellationCanvas.tsx`, `LivingChartPsychSuiteCard.tsx`)**:
+  - `PureWhiteForecastAstrolabe3D`: draggable frosted-porcelain 3D astrolabe & future trajectory crystal on pure white.
+  - `Radar3DHologramCanvas` & `QuantumWave3DCanvas`: sculpted pure-white 3D extruded forecast prism & 3-layer 7-day harmonic forecast wave.
+  - `PsychConstellationCanvas`: pure-white draggable 3D psychological calibration orb emitting real-time celadon resonance waves on every quiz answer.
+
 ## [v12.25] - 2026-12-17
 ### Living-Chart Lab Co-Star Editorial × GENSHU Brand 3D Overhaul & Technical Jargon Purge
 - **Co-Star Editorial Minimalism × GENSHU Brand Palette (`src/app/globals.css`, `LivingChartLabPanel.tsx`)**: Strictly scoped to `.living-lab-stage` (zero impact on other routes), fusing Co-Star Astrology's crisp architectural hairlines, stark editorial typography, and generous breathing room with GENSHU's signature Ru-Ware Celadon (`#5ed6c2`) & Editorial Tea-Gold (`#dfba74`) 3D observatory aesthetic.

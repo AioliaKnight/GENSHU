@@ -11,10 +11,10 @@ export interface PsychConstellationNode {
 }
 
 /**
- * Interactive 3D Psychometric Constellation Orb.
- * - Real-time reactive 3D projection: every quiz answer sends a luminous pulse ring
- *   and smoothly morphs each node's orbital radius & constellation web.
- * - Pointer drag rotates the 3D sphere; clicking a star selects it for live readout.
+ * Pure White Architectural 3D Psychometric Constellation Orb.
+ * - Real-time reactive 3D projection on pure alabaster white: every quiz answer emits a crisp
+ *   celadon-ink resonance pulse ring and morphs each node's 3D orbital radius.
+ * - Pointer drag rotates the 3D sphere; clicking a node inspects its live score.
  * - Zero exterior box-shadow; reduced-motion compliant.
  */
 export function PsychConstellationCanvas({
@@ -35,7 +35,6 @@ export function PsychConstellationCanvas({
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   useEffect(() => {
-    // Trigger luminous resonance wave whenever the user answers a question
     if (pulseKey > 0) {
       pulseRef.current = 1.0;
     }
@@ -89,11 +88,11 @@ export function PsychConstellationCanvas({
       const cosP = Math.cos(pitch);
       const sinP = Math.sin(pitch);
 
-      // Ambient radial aura
+      // Subtle porcelain studio aura
       const aura = ctx.createRadialGradient(cx, cy, 4, cx, cy, baseR * 1.45);
-      aura.addColorStop(0, `rgba(110, 231, 212, ${(0.14 + pulseRef.current * 0.16).toFixed(3)})`);
-      aura.addColorStop(0.55, "rgba(223, 186, 116, 0.05)");
-      aura.addColorStop(1, "rgba(6, 10, 14, 0)");
+      aura.addColorStop(0, `rgba(44, 107, 99, ${(0.07 + pulseRef.current * 0.1).toFixed(3)})`);
+      aura.addColorStop(0.55, "rgba(17, 17, 17, 0.02)");
+      aura.addColorStop(1, "rgba(255, 255, 255, 0)");
       ctx.fillStyle = aura;
       ctx.fillRect(0, 0, w, h);
 
@@ -102,22 +101,21 @@ export function PsychConstellationCanvas({
         const waveR = baseR * (0.45 + (1 - pulseRef.current) * 1.15);
         ctx.beginPath();
         ctx.arc(cx, cy, waveR, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(110, 231, 212, ${(pulseRef.current * 0.72).toFixed(3)})`;
-        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = `rgba(44, 107, 99, ${(pulseRef.current * 0.65).toFixed(3)})`;
+        ctx.lineWidth = 1.5;
         ctx.stroke();
       }
 
-      // Minimalist Co-Star celestial hairline rings
+      // Crisp architectural orbital rings on pure white
       for (const scale of [0.52, 0.84, 1.08]) {
         ctx.beginPath();
         ctx.ellipse(cx, cy, baseR * scale, baseR * scale * 0.44, yaw * 0.25, 0, Math.PI * 2);
         ctx.strokeStyle =
-          scale === 1.08 ? "rgba(244, 243, 239, 0.16)" : "rgba(110, 231, 212, 0.18)";
+          scale === 1.08 ? "rgba(17, 17, 17, 0.14)" : "rgba(44, 107, 99, 0.20)";
         ctx.lineWidth = 0.85;
         ctx.stroke();
       }
 
-      // Project nodes onto Fibonacci sphere scaled by each trait score
       const count = Math.max(1, nodes.length);
       const goldenAngle = Math.PI * (3 - Math.sqrt(5));
       const projected = nodes.map((node, i) => {
@@ -129,7 +127,6 @@ export function PsychConstellationCanvas({
         const y0 = yUnit * baseR * radScale * 0.88;
         const z0 = Math.sin(theta) * radiusAtY * baseR * radScale;
 
-        // Rotate Y then X
         const x1 = x0 * cosY - z0 * sinY;
         const z1 = x0 * sinY + z0 * cosY;
         const y2 = y0 * cosP - z1 * sinP;
@@ -146,33 +143,31 @@ export function PsychConstellationCanvas({
         };
       });
 
-      // Draw constellation wireframe connecting adjacent & high-resonance nodes
+      // Architectural constellation wireframe
       for (let i = 0; i < projected.length; i++) {
         const a = projected[i];
         const b = projected[(i + 1) % projected.length];
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
-        ctx.strokeStyle = "rgba(110, 231, 212, 0.34)";
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = "rgba(17, 17, 17, 0.26)";
+        ctx.lineWidth = 0.95;
         ctx.stroke();
 
-        // Cross chord to center core
         ctx.beginPath();
         ctx.moveTo(cx, cy);
         ctx.lineTo(a.x, a.y);
-        ctx.strokeStyle = "rgba(223, 186, 116, 0.16)";
-        ctx.lineWidth = 0.8;
+        ctx.strokeStyle = "rgba(154, 116, 50, 0.20)";
+        ctx.lineWidth = 0.75;
         ctx.stroke();
       }
 
-      // Draw core singularity point
+      // Core focal point
       ctx.beginPath();
-      ctx.arc(cx, cy, 3.2 + pulseRef.current * 2.5, 0, Math.PI * 2);
-      ctx.fillStyle = "#f4f3ef";
+      ctx.arc(cx, cy, 3.2 + pulseRef.current * 2.4, 0, Math.PI * 2);
+      ctx.fillStyle = "#111111";
       ctx.fill();
 
-      // Depth-sort stars back-to-front
       projected.sort((a, b) => a.z - b.z);
       const nextHits: Array<{ id: string; x: number; y: number }> = [];
       ctx.font = "600 10.5px ui-monospace, SFMono-Regular, monospace";
@@ -181,19 +176,17 @@ export function PsychConstellationCanvas({
 
       for (const pt of projected) {
         const isSel = activeNode?.id === pt.node.id;
-        const alpha = Math.max(0.45, Math.min(1, (pt.z + baseR) / (2 * baseR) + 0.35));
+        const alpha = Math.max(0.48, Math.min(1, (pt.z + baseR) / (2 * baseR) + 0.38));
         const dotR = (isSel ? 5.6 : 3.4 + (pt.node.score / 100) * 1.8) * pt.persp;
         const fill =
           isSel || pt.node.accent === "gold"
-            ? `rgba(223, 186, 116, ${alpha.toFixed(2)})`
-            : pt.node.accent === "violet"
-              ? `rgba(167, 139, 250, ${alpha.toFixed(2)})`
-              : `rgba(110, 231, 212, ${alpha.toFixed(2)})`;
+            ? `rgba(154, 116, 50, ${alpha.toFixed(2)})`
+            : `rgba(44, 107, 99, ${alpha.toFixed(2)})`;
 
         if (isSel) {
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, dotR + 5, 0, Math.PI * 2);
-          ctx.strokeStyle = "rgba(223, 186, 116, 0.65)";
+          ctx.strokeStyle = "rgba(154, 116, 50, 0.55)";
           ctx.lineWidth = 1;
           ctx.stroke();
         }
@@ -203,36 +196,36 @@ export function PsychConstellationCanvas({
         ctx.fillStyle = fill;
         ctx.fill();
 
-        ctx.fillStyle = isSel
-          ? "#f3cf86"
-          : `rgba(233, 246, 243, ${(alpha * 0.92).toFixed(2)})`;
+        ctx.fillStyle = isSel ? "#9a7432" : `rgba(17, 17, 17, ${(alpha * 0.9).toFixed(2)})`;
         ctx.fillText(`${pt.node.code} ${Math.round(pt.node.score)}`, pt.x, pt.y - dotR - 9);
         nextHits.push({ id: pt.node.id, x: pt.x, y: pt.y });
       }
 
       hitRef.current = nextHits;
-      rafId = window.requestAnimationFrame(render);
+      if (!prefersReduced) {
+        rafId = window.requestAnimationFrame(render);
+      }
     };
 
-    rafId = window.requestAnimationFrame(render);
+    render();
     return () => window.cancelAnimationFrame(rafId);
   }, [nodes, activeNode?.id]);
 
   return (
-    <div className="relative rounded-2xl border border-teal-300/22 bg-[#060b0f]/90 overflow-hidden select-none">
-      <div className="flex items-center justify-between gap-2 px-4 pt-3 pb-1 border-b border-white/10">
+    <div className="relative rounded-2xl border border-black/12 bg-[#fbfbfa] overflow-hidden select-none">
+      <div className="flex items-center justify-between gap-2 px-4 pt-3 pb-2 border-b border-black/10 bg-white">
         <div className="min-w-0">
-          <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-teal-300/80">
-            LIVE PSYCHOLOGICAL CONSTELLATION · 拖曳旋轉星盤
+          <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#2c6b63] font-semibold">
+            3D FORECAST CALIBRATION ORB · 拖曳旋轉星球
           </div>
-          <div className="font-serif-editorial text-sm font-bold text-[#f4f3ef] truncate mt-0.5">
+          <div className="font-serif-editorial text-sm font-bold text-[#111111] truncate mt-0.5">
             {headline}
           </div>
         </div>
         {activeNode && (
           <div className="shrink-0 text-right">
-            <div className="text-[10px] font-mono text-amber-300/90">{activeNode.label}</div>
-            <div className="text-sm font-mono font-bold text-[#f4f3ef]">
+            <div className="text-[10px] font-mono text-[#9a7432] font-semibold">{activeNode.label}</div>
+            <div className="text-sm font-mono font-bold text-[#111111]">
               {Math.round(activeNode.score)}
             </div>
           </div>
@@ -243,7 +236,7 @@ export function PsychConstellationCanvas({
         <canvas
           ref={canvasRef}
           className="w-full h-full cursor-grab active:cursor-grabbing touch-none"
-          aria-label="互動 3D 心理測驗星象球（可拖曳旋轉或點擊星點檢視特質分數）"
+          aria-label="純白互動 3D 心理測驗星象球（可拖曳旋轉或點擊星點檢視特質分數）"
           onPointerDown={(e) => {
             rotRef.current.dragging = true;
             rotRef.current.lastX = e.clientX;
@@ -288,7 +281,7 @@ export function PsychConstellationCanvas({
         />
       </div>
 
-      <div className="px-4 py-2.5 border-t border-white/10 text-[11px] text-teal-100/75 leading-relaxed">
+      <div className="px-4 py-2.5 border-t border-black/10 bg-white text-[11px] text-neutral-600 leading-relaxed">
         {subline}
       </div>
     </div>

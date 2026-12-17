@@ -249,10 +249,10 @@ const PRIMARY_TABS: Array<{
   count: number;
   icon: React.ComponentType<{ className?: string }>;
 }> = [
-  { id: "pulse", code: "01", label: "今日打卡", shortLabel: "打卡", count: 3, icon: HeartPulse },
-  { id: "checkup", code: "02", label: "身心與測評", shortLabel: "身心", count: 5, icon: Activity },
-  { id: "explore", code: "03", label: "人生路線", shortLabel: "路線", count: 6, icon: Rocket },
-  { id: "radar", code: "04", label: "專屬導航", shortLabel: "導航", count: 7, icon: Radar },
+  { id: "radar", code: "01", label: "未來預測", shortLabel: "預測", count: 7, icon: Radar },
+  { id: "pulse", code: "02", label: "每日驗證", shortLabel: "驗證", count: 3, icon: HeartPulse },
+  { id: "explore", code: "03", label: "路線預測", shortLabel: "路線", count: 6, icon: Rocket },
+  { id: "checkup", code: "04", label: "準度校準", shortLabel: "校準", count: 5, icon: Activity },
 ];
 
 export function LivingChartWorkspaceNav({
@@ -292,7 +292,7 @@ export function LivingChartWorkspaceNav({
       {/* Unified Flat Wabi-Sabi CIS v5.0 Sticky Navigation Bar */}
       <nav
         aria-label="活盤實驗室主導航"
-        className="sticky top-2 z-30 overflow-hidden rounded-2xl border border-teal-300/28 bg-[#07151b]/90 backdrop-blur-md px-3 py-2.5"
+        className="sticky top-2 z-30 overflow-hidden rounded-2xl border border-black/14 bg-white/94 backdrop-blur-md px-3 py-2.5"
       >
         <div className="lab-holo-beam absolute inset-x-0 top-0 pointer-events-none" aria-hidden="true" />
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
@@ -435,36 +435,36 @@ export function LivingChartWorkspaceNav({
       <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-3">
         {[
           {
-            tab: "pulse" as PrimaryLabPillar,
-            code: "01 · 今日打卡",
-            count: "3 模組",
-            icon: HeartPulse,
-            headline: todayDone ? "已完成今日打卡" : "今日待校準（15 秒）",
-            meta: `累積 ${totalPulseDays} 天 · 節氣能量・月度驗證`,
+            tab: "radar" as PrimaryLabPillar,
+            code: "01 · 未來預測",
+            count: "7 項預測",
+            icon: Radar,
+            headline: `預測信心 ${metrics.confidencePct}%`,
+            meta: "3D 趨勢稜柱・七日精力・決定結果・風險護欄",
           },
           {
-            tab: "checkup" as PrimaryLabPillar,
-            code: "02 · 身心與測評",
-            count: "5 模組",
-            icon: Activity,
-            headline: `多維印證 ${metrics.consensusScore}%`,
-            meta: `心理測評・生時・五行・${metrics.conflictLabel}`,
+            tab: "pulse" as PrimaryLabPillar,
+            code: "02 · 每日驗證",
+            count: "3 項工具",
+            icon: HeartPulse,
+            headline: todayDone ? "今日已完成預測驗證" : "今日待驗證（15 秒）",
+            meta: `累積驗證 ${totalPulseDays} 天 · 節氣能量・月度對帳`,
           },
           {
             tab: "explore" as PrimaryLabPillar,
-            code: "03 · 人生路線",
-            count: "6 模組",
+            code: "03 · 路線預測",
+            count: "6 項模擬",
             icon: Compass,
             headline: `探索 ${metrics.epistemicPct}% · 深耕 ${metrics.pragmaticPct}%`,
-            meta: "人生曲線・平行路線・宜居城市・定盤",
+            meta: "十年大運・平行未來・宜居城市・時辰校對",
           },
           {
-            tab: "radar" as PrimaryLabPillar,
-            code: "04 · 專屬導航",
-            count: "7 模組",
-            icon: Radar,
-            headline: `活盤信心 ${metrics.confidencePct}%`,
-            meta: "雙雷達・安全誤差・今日行動・因果平衡",
+            tab: "checkup" as PrimaryLabPillar,
+            code: "04 · 準度校準",
+            count: "5 項測驗",
+            icon: Activity,
+            headline: `趨勢共識 ${metrics.consensusScore}%`,
+            meta: `3D 心理測驗・生時穩健・五行流轉・${metrics.conflictLabel}`,
           },
         ].map((tile) => {
           const Icon = tile.icon;
@@ -522,7 +522,7 @@ export function LabPillarJumpBar({ tab }: { tab: PrimaryLabPillar }) {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-teal-300/24 bg-[#0b1f26]/86 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+    <div className="relative overflow-hidden rounded-2xl border border-black/12 bg-[#fafaf8] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
       <div className="space-y-0.5">
         <div className="editorial-eyebrow">
           第 {pillar.pillarCode} 階段 · 共 {pillar.modules.length} 項工具
@@ -657,7 +657,7 @@ export function LivingChartMobileBottomNav({
   onSelectTab: (tab: UnifiedLabTab) => void;
 }) {
   return (
-    <div className="md:hidden fixed bottom-[calc(5.1rem+env(safe-area-inset-bottom))] left-2.5 right-2.5 z-30 rounded-2xl border border-teal-300/30 bg-[#07151b]/92 backdrop-blur-md px-1.5 py-1.5">
+    <div className="md:hidden fixed bottom-[calc(5.1rem+env(safe-area-inset-bottom))] left-2.5 right-2.5 z-30 rounded-2xl border border-black/15 bg-white/95 backdrop-blur-md px-1.5 py-1.5">
       <div className="grid grid-cols-4 gap-1">
         {PRIMARY_TABS.map((tab) => {
           const Icon = tab.icon;

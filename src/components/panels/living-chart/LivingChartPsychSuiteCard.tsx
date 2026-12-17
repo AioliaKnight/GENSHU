@@ -139,7 +139,7 @@ export function LivingChartPsychSuiteCard({
   return (
     <section
       id="lab-mod-psych-suite"
-      className="relative scroll-mt-24 rounded-2xl border border-teal-300/28 bg-[var(--bg-card)] overflow-hidden"
+      className="relative scroll-mt-24 rounded-3xl border border-black/12 bg-white overflow-hidden"
     >
       <div className="lab-holo-beam w-full" aria-hidden="true" />
       {/* Top Neo-Lab Header */}
@@ -147,7 +147,7 @@ export function LivingChartPsychSuiteCard({
         className="px-4 py-4 sm:px-6 sm:py-5 border-b border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
         style={{
           background:
-            "linear-gradient(135deg, rgba(60, 110, 103, 0.12), rgba(99, 102, 241, 0.08), rgba(182, 146, 86, 0.08))",
+            "linear-gradient(135deg, #ffffff 0%, #f8f9f8 55%, #faf8f4 100%)",
         }}
       >
         <div className="space-y-1">
@@ -156,7 +156,7 @@ export function LivingChartPsychSuiteCard({
             <span>自我探索互動測驗室</span>
           </div>
           <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
-            透過三個直覺小測驗，看見更立體的自己
+            透過三個直覺小測驗，讓未來預測更貼近真實的你
           </h2>
           <p className="text-xs text-[var(--text-muted)] leading-relaxed">
             {evalResult.synthesisBody}

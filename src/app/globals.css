@@ -2909,52 +2909,53 @@ body {
 }
 
 /* ============================================================================
- * Living-Chart Lab v12.24 — Scoped Next-Gen Obsidian-Celadon Observatory Stage
+ * Living-Chart Lab v12.26 — Pure White Architectural 3D Forecast Observatory
  * Strictly isolated to .living-lab-stage (zero impact on other routes).
- * Flat-border luminous glass aesthetic (zero box-shadow / drop-shadow).
+ * Pure alabaster white, crisp graphite hairlines, zero box-shadow / drop-shadow.
  * ============================================================================ */
 .living-lab-stage {
-  --bg-page: #050f13;
-  --bg-card: rgba(9, 24, 29, 0.86);
-  --bg-card-elevated: rgba(13, 33, 40, 0.82);
-  --bg-reading-well: rgba(7, 19, 24, 0.9);
-  --border-subtle: rgba(94, 214, 194, 0.16);
-  --border-strong: rgba(94, 214, 194, 0.30);
-  --text-main: #e9f6f3;
-  --text-secondary: #b7d7d0;
-  --text-muted: #7da69e;
-  --accent-brand: #5ed6c2;
-  --accent-brand-bg: rgba(94, 214, 194, 0.14);
-  --accent-gold: #dfba74;
-  --accent-gold-bg: rgba(223, 186, 116, 0.14);
-  --btn-primary-bg: #2f9b8c;
-  --btn-primary-text: #041317;
+  color-scheme: light;
+  --bg-page: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-elevated: #f7f7f5;
+  --bg-reading-well: #fafaf8;
+  --border-subtle: rgba(17, 17, 17, 0.10);
+  --border-strong: rgba(17, 17, 17, 0.22);
+  --text-main: #111111;
+  --text-secondary: #373737;
+  --text-muted: #6b7280;
+  --accent-brand: #2c6b63;
+  --accent-brand-bg: rgba(44, 107, 99, 0.08);
+  --accent-gold: #9a7432;
+  --accent-gold-bg: rgba(154, 116, 50, 0.08);
+  --btn-primary-bg: #111111;
+  --btn-primary-text: #ffffff;
   color: var(--text-main);
   background:
-    radial-gradient(circle at 14% 4%, rgba(94, 214, 194, 0.15), transparent 36%),
-    radial-gradient(circle at 88% 12%, rgba(223, 186, 116, 0.11), transparent 32%),
-    radial-gradient(circle at 52% 96%, rgba(99, 102, 241, 0.10), transparent 44%),
-    linear-gradient(168deg, #050f13 0%, #08181e 50%, #061218 100%);
+    radial-gradient(circle at 14% 4%, rgba(44, 107, 99, 0.045), transparent 38%),
+    radial-gradient(circle at 86% 10%, rgba(154, 116, 50, 0.04), transparent 34%),
+    #ffffff;
 }
 
 .living-lab-stage .segmented-track {
-  background: rgba(5, 15, 19, 0.78);
-  border: 1px solid rgba(94, 214, 194, 0.22);
+  background: #f5f5f3;
+  border: 1px solid rgba(17, 17, 17, 0.10);
 }
 
 .living-lab-stage .antique-frame {
-  background: linear-gradient(155deg, rgba(11, 29, 35, 0.90), rgba(7, 18, 23, 0.92));
-  border-color: rgba(94, 214, 194, 0.28);
+  background: #ffffff;
+  border-color: rgba(17, 17, 17, 0.14);
 }
 
 .living-lab-stage .btn-imperial {
-  background: linear-gradient(135deg, #42b8a6 0%, #2a8579 100%);
-  color: #041317;
-  border: 1px solid rgba(138, 244, 226, 0.55);
+  background: #111111;
+  color: #ffffff;
+  border: 1px solid #111111;
 }
 
 .living-lab-stage .btn-imperial:hover {
-  background: linear-gradient(135deg, #56ccba 0%, #349b8d 100%);
+  background: #2c6b63;
+  border-color: #2c6b63;
 }
 
 @keyframes labOrbitSpinA {
@@ -2988,13 +2989,26 @@ body {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(94, 214, 194, 0.72) 28%,
-    rgba(223, 186, 116, 0.82) 52%,
-    rgba(139, 149, 255, 0.65) 76%,
+    rgba(17, 17, 17, 0.28) 28%,
+    rgba(44, 107, 99, 0.65) 52%,
+    rgba(154, 116, 50, 0.55) 76%,
     transparent 100%
   );
   background-size: 220% 100%;
   animation: labHoloSweep 6.5s ease-in-out infinite;
+}
+
+.living-lab-stage .costar-kicker {
+  font-size: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9a7432;
+}
+
+.living-lab-stage .costar-quote-bar {
+  border-left: 2px solid #111111;
+  background: linear-gradient(90deg, rgba(17, 17, 17, 0.04) 0%, rgba(44, 107, 99, 0.03) 65%, transparent 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3003,23 +3017,4 @@ body {
   .lab-holo-beam {
     animation: none !important;
   }
-}
-
-/* Co-Star Editorial Minimalism × GENSHU Brand Identity Extensions (Scoped to .living-lab-stage) */
-.living-lab-stage .costar-kicker {
-  font-size: 10px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(223, 186, 116, 0.85);
-}
-
-.living-lab-stage .costar-quote-bar {
-  border-left: 2px solid #5ed6c2;
-  background: linear-gradient(90deg, rgba(94, 214, 194, 0.09) 0%, rgba(223, 186, 116, 0.03) 65%, transparent 100%);
-}
-
-.living-lab-stage section,
-.living-lab-stage article {
-  backdrop-filter: blur(8px);
 }
