@@ -3,7 +3,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { AppDialog } from "@/components/common/AppDialog";
-import { SW_UPDATE_READY_EVENT } from "@/components/layout/PwaServiceWorkerRegistrar";
+import {
+  SW_UPDATE_READY_EVENT,
+  SW_UPGRADE_REQUESTED_EVENT,
+} from "@/components/layout/PwaServiceWorkerRegistrar";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import {
   Download,
@@ -34,6 +37,7 @@ export function PwaInstallBanner() {
   const [showIosGuide, setShowIosGuide] = useState(false);
   const [isOffline, setIsOffline] = useState(false);
   const [updateWaiting, setUpdateWaiting] = useState(false);
+  const [applyingUpdate, setApplyingUpdate] = useState(false);
   const waitingWorkerRef = useRef<ServiceWorker | null>(null);
 
   useEffect(() => {
@@ -158,32 +162,56 @@ export function PwaInstallBanner() {
     }
   };
 
-  const handleApplyUpdate = () => {
-    if (waitingWorkerRef.current) {
-      waitingWorkerRef.current.postMessage({ type: "SKIP_WAITING" });
-      return;
+  const handleApplyUpdate = async () => {
+    if (applyingUpdate) return;
+    setApplyingUpdate(true);
+
+    try {
+      window.dispatchEvent(new Event(SW_UPGRADE_REQUESTED_EVENT));
+    } catch {
+      // ignore event dispatch errors
     }
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker
-        .getRegistration()
-        .then((reg) => {
-          if (reg?.waiting) {
-            reg.waiting.postMessage({ type: "SKIP_WAITING" });
-          } else {
-            window.location.reload();
-          }
-        })
-        .catch(() => window.location.reload());
-    } else {
-      window.location.reload();
+
+    // Safety fallback: guarantee reload within 1.2s even if iOS/Android WebAPK suspends controllerchange
+    const fallbackTimer = window.setTimeout(() => {
+      if (typeof caches !== "undefined") {
+        caches
+          .keys()
+          .then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+          .catch(() => {})
+          .finally(() => window.location.reload());
+      } else {
+        window.location.reload();
+      }
+    }, 1200);
+
+    try {
+      if ("serviceWorker" in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        const liveWaiting =
+          reg?.waiting ||
+          (waitingWorkerRef.current && waitingWorkerRef.current.state === "installed"
+            ? waitingWorkerRef.current
+            : null);
+
+        if (liveWaiting) {
+          liveWaiting.postMessage({ type: "SKIP_WAITING" });
+          return;
+        }
+      }
+    } catch {
+      // fall through to direct reload
     }
+
+    window.clearTimeout(fallbackTimer);
+    window.location.reload();
   };
 
   const showInstallCard = !isStandalone && !dismissed && (Boolean(deferredPrompt) || isIos);
   if (!isOffline && !updateWaiting && !showInstallCard) return null;
 
   return (
-    <div className="space-y-2 no-print">
+    <div className="relative z-30 space-y-2 no-print">
       {/* Live Offline Status Pill */}
       {isOffline && (
         <div className="surface-card rounded-xl px-3.5 py-2.5 border border-[var(--accent-gold)]/55 flex items-center justify-between gap-2 text-xs">
@@ -203,21 +231,24 @@ export function PwaInstallBanner() {
 
       {/* Live Service Worker Update Ready Bar */}
       {updateWaiting && (
-        <div className="antique-frame rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 min-w-0">
+        <div className="relative z-30 antique-frame rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-xs">
+          <div className="relative z-10 flex items-center gap-2 min-w-0">
             <span className="w-7 h-7 rounded-lg pill-jade flex items-center justify-center shrink-0">
-              <RefreshCw className="w-3.5 h-3.5" />
+              <RefreshCw className={`w-3.5 h-3.5 ${applyingUpdate ? "animate-spin" : ""}`} />
             </span>
             <span className="font-semibold truncate">
-              偵測到新版 GENSHU · 玄樞典籍與功能已就緒，點擊立即無縫更新
+              {applyingUpdate
+                ? "正在無縫切換至新版 GENSHU · 玄樞…"
+                : "偵測到新版 GENSHU · 玄樞典籍與功能已就緒，點擊立即無縫更新"}
             </span>
           </div>
           <button
             type="button"
-            onClick={handleApplyUpdate}
-            className="text-[11px] px-3 py-1.5 rounded-lg btn-imperial font-bold shrink-0 cursor-pointer"
+            disabled={applyingUpdate}
+            onClick={() => void handleApplyUpdate()}
+            className="relative z-10 min-h-[38px] text-[11.5px] px-3.5 py-1.5 rounded-lg btn-imperial font-bold shrink-0 cursor-pointer touch-manipulation disabled:opacity-75 whitespace-nowrap"
           >
-            立即升級
+            {applyingUpdate ? "升級中…" : "立即升級"}
           </button>
         </div>
       )}

@@ -257,16 +257,29 @@ export function DailyBriefingCard({
                 </div>
 
                 <div className="min-w-0 flex-1 space-y-1.5">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="seal-stamp seal-stamp-hanko">
-                      {briefing.focusTag}
-                    </span>
-                    <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
-                      {briefing.sign.name}
-                    </span>
-                    <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
-                      {briefing.sign.elementLabel} · {briefing.sign.ruler}
-                    </span>
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="seal-stamp seal-stamp-hanko">
+                        {briefing.focusTag}
+                      </span>
+                      <Link
+                        href="/natal"
+                        title={`前往西洋本命星盤檢視 ${briefing.sign.name} 與行星相位`}
+                        className="font-serif-editorial font-bold text-sm text-[var(--text-main)] hover:text-[var(--accent-brand)] hover:underline underline-offset-2 transition-colors"
+                      >
+                        {briefing.sign.name}
+                      </Link>
+                      <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                        {briefing.sign.elementLabel} · {briefing.sign.ruler}
+                      </span>
+                    </div>
+                    <Link
+                      href="/natal"
+                      className="inline-flex items-center gap-0.5 text-[11px] font-semibold tone-brand hover:underline underline-offset-2 shrink-0"
+                    >
+                      <span>查看本命星盤</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </Link>
                   </div>
                   <div className="font-serif-editorial font-bold text-[13.5px] text-[var(--text-main)] leading-snug">
                     {briefing.headline}
@@ -430,12 +443,19 @@ export function DailyBriefingCard({
                   {briefing.luckyNumber}
                 </div>
               </div>
-              <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2">
-                <div className="text-[10px] text-[var(--text-muted)]">貴人星座</div>
-                <div className="mt-0.5 text-xs font-serif-editorial font-bold text-[var(--text-main)] truncate">
+              <Link
+                href="/natal"
+                title={`前往西洋本命星盤檢視貴人星座 ${briefing.compatibleSign.name} 相位`}
+                className="group rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] px-3 py-2 transition-colors block"
+              >
+                <div className="flex items-center justify-between text-[10px] text-[var(--text-muted)]">
+                  <span>貴人星座</span>
+                  <ChevronRight className="w-3 h-3 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                </div>
+                <div className="mt-0.5 text-xs font-serif-editorial font-bold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors truncate">
                   {briefing.compatibleSign.symbol} {briefing.compatibleSign.name}
                 </div>
-              </div>
+              </Link>
               <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2">
                 <div className="text-[10px] text-[var(--text-muted)]">今日財神方</div>
                 <div className="mt-0.5 text-xs font-serif-editorial font-bold tone-gold truncate">

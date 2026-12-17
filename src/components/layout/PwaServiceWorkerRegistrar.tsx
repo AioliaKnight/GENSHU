@@ -4,6 +4,7 @@ import { useEffect } from "react";
 
 const CHUNK_RELOAD_GUARD_KEY = "mingli_chunk_reload_at";
 export const SW_UPDATE_READY_EVENT = "genshu:sw-update-ready";
+export const SW_UPGRADE_REQUESTED_EVENT = "genshu:sw-upgrade-requested";
 
 /**
  * Global PWA Service Worker Registrar (mounted once in RootLayout)
@@ -78,7 +79,8 @@ export function PwaServiceWorkerRegistrar() {
 
     let swReg: ServiceWorkerRegistration | null = null;
     let reloading = false;
-    const hadController = Boolean(navigator.serviceWorker.controller);
+    let hasController = Boolean(navigator.serviceWorker.controller);
+    let userRequestedUpgrade = false;
 
     const notifyWaitingWorker = (worker: ServiceWorker) => {
       window.dispatchEvent(
@@ -98,15 +100,21 @@ export function PwaServiceWorkerRegistrar() {
         swReg.update().catch(() => {});
       }
     };
+    const onUpgradeRequested = () => {
+      userRequestedUpgrade = true;
+    };
     const onControllerChange = () => {
-      if (hadController && !reloading) {
+      if ((hasController || userRequestedUpgrade) && !reloading) {
         reloading = true;
         window.location.reload();
+        return;
       }
+      hasController = true;
     };
 
     document.addEventListener("visibilitychange", onVisibilityChange);
     window.addEventListener("pageshow", onPageShow);
+    window.addEventListener(SW_UPGRADE_REQUESTED_EVENT, onUpgradeRequested);
     navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
 
     navigator.serviceWorker
@@ -132,6 +140,7 @@ export function PwaServiceWorkerRegistrar() {
     return () => {
       document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("pageshow", onPageShow);
+      window.removeEventListener(SW_UPGRADE_REQUESTED_EVENT, onUpgradeRequested);
       navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
       window.removeEventListener("error", onWindowError);
       window.removeEventListener("unhandledrejection", onUnhandledRejection);

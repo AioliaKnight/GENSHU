@@ -2,6 +2,17 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.64] - 2026-12-17
+
+### Fixed & Optimized — PWA Upgrade Button Reliability, APP Home Zodiac-to-Natal Navigation & Modal Layer Polish
+- **PWA 「立即升級」 Button & Service Worker Activation (`PwaInstallBanner.tsx`, `PwaServiceWorkerRegistrar.tsx`, `public/sw.js`)**:
+  - Replaced stale `waitingWorkerRef` dependency with live `navigator.serviceWorker.getRegistration()` lookup and explicit `SW_UPGRADE_REQUESTED_EVENT` signaling so clicking **「立即升級」** always triggers `controllerchange` → `window.location.reload()`, even when the waiting worker was already recycled or initially unregistered.
+  - Added `applyingUpdate` spinner state (`升級中…`), `relative z-30` banner stacking + `min-h-[38px] touch-manipulation` button ergonomics, `event.waitUntil(self.skipWaiting())` in `public/sw.js` (`CACHE_VERSION = "v10"`), and a 1.2s cache-clear + reload safety fallback for suspended iOS/Android standalone PWAs.
+- **APP Home Zodiac → Western Natal Star Chart Navigation (`DailyBriefingCard.tsx`)**:
+  - Wired the active Zodiac sign title (`briefing.sign.name`), a dedicated **「查看本命星盤 ›」** header action (matching the Almanac tab's `十二時辰吉凶 ›` affordance), and the **「貴人星座」** tile directly to `/natal` (`西洋本命星盤`).
+- **Layer & Keyboard Conflict Polish (`GenshuMascotScene.tsx`)**:
+  - Elevated `MascotTrioGalleryModal` to `z-[60]` above sticky headers/PWA banners and added `Escape` key dismissal.
+
 ## [v11.63] - 2026-12-17
 
 ### Added — Finalized 3-Mascot Trio (玄小狐 · 樞小鶴 · 窯小猊), 36 Zero-White-Rim Transparent Poses & 36 Animated Scenario Applications

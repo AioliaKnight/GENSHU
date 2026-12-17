@@ -299,6 +299,15 @@ export function MascotTrioGalleryModal({
 }) {
   const [filter, setFilter] = useState<"all" | MascotId>("all");
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   const filteredScenes =
@@ -311,7 +320,7 @@ export function MascotTrioGalleryModal({
       role="dialog"
       aria-modal="true"
       aria-label="玄樞三靈獸・36 場景動態圖鑑"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/55 backdrop-blur-xs"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-5 bg-black/55 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
