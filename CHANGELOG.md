@@ -2,6 +2,20 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.72] - 2026-12-17
+
+### Added
+- **Company & Brand Naming Studio (`companyNamingEngine.ts`, `CompanyNamingWorkspace.tsx`, `NamingStudioPage.tsx`)**:
+  - Added a dedicated **公司／品牌取名（商號）** mode inside `/naming` supporting 16 major modern & traditional industries (`COMPANY_INDUSTRY_WUXING_DB`) with primary/secondary WuXing mapping and 125 verified commercial brand characters (`COMPANY_BRAND_CHAR_LEXICON`).
+  - Built `analyzeCompanyName` with automatic trade-name vs. legal-suffix separation, dual 81-numerology evaluation (core trade name + full registered title + commercial wealth-star detection), Industry × Founder BaZi XiYong synergy check, 4-dimension transparent scoring (81 Numerology 35% / WuXing 30% / Phonetics 20% / Signage Visual Balance 15%), and stroke-by-stroke Kangxi cards.
+  - Built `generateCompanyNames` deterministic batch generator with brand style filters (`科技前沿 / 人文美學 / 穩健大器 / 親和生活`), 2–4 character length selector, optional fixed character lock, and persistent localStorage PK shortlist.
+
+### Enhanced
+- **Kangxi & Naming Lexicon DB Expansion (`kangxiAnd81DB.ts`, `namingLexiconDB.ts`)**:
+  - Expanded `KANGXI_CHAR_DB` from 1,901 to **2,145 verified Traditional Kangxi characters** (+244 commercial, tech, architecture, nature, and literary characters, zero `SIMPLIFIED_TO_TRADITIONAL_NAME_MAP` conflicts).
+  - Expanded `NAMING_CHAR_LEXICON` from 240 to **284 categorized personal naming characters** (100% element-aligned with `KANGXI_CHAR_DB`) and `CLASSICAL_NAME_PAIR_DB` from 126 to **150 classical poetic pairs**.
+  - Streamlined `NamingStudioPage.tsx` with a 3-mode studio switcher and live verified database telemetry strip.
+
 ## [v11.71] - 2026-12-17
 
 ### Enhanced

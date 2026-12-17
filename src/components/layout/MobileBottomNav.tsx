@@ -251,7 +251,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
         key: "naming",
         label: "命名工坊",
         shortLabel: "命名",
-        desc: "新生兒或改名參考・姓名五行評分與多組候選名比較",
+        desc: "新生兒、改名與公司品牌取名・2,145 康熙正字與 81 商業數理",
         icon: PenTool,
       },
     ],

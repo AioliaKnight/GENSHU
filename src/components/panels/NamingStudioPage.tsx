@@ -19,12 +19,16 @@ import {
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import { NamePhoneticsAndRecCard } from "@/components/panels/naming/NamePhoneticsAndRecCard";
 import { NameDiceRollerCard } from "@/components/panels/naming/NameDiceRollerCard";
+import { CompanyNamingWorkspace } from "@/components/panels/naming/CompanyNamingWorkspace";
+import { KANGXI_CHAR_DB } from "@/lib/data/kangxiAnd81DB";
+import { CLASSICAL_NAME_PAIR_DB, COMPANY_INDUSTRY_WUXING_DB, NAMING_CHAR_LEXICON } from "@/lib/data/namingLexiconDB";
 import { rollDiceNameBatch, type DiceNameSuggestion } from "@/lib/engines/nameDiceEngine";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import {
   Award,
   Baby,
   BookmarkPlus,
+  Building2,
   Check,
   Dices,
   PenTool,
@@ -56,12 +60,12 @@ const SCRIPT_MODE_OPTIONS: { key: NameScriptMode; label: string; desc: string }[
   { key: "simplified", label: "簡體輸入", desc: "簡體姓名轉康熙正字並提供一簡多繁切換" },
 ];
 
-type NamingMode = "baby" | "self";
+type NamingMode = "baby" | "self" | "company";
 
 interface SavedCandidate {
   id: string;
   fullName: string;
-  mode: NamingMode;
+  mode: "baby" | "self";
   zodiac: string;
   xiYong: ElementName[];
   score: number;
@@ -263,11 +267,12 @@ export function NamingStudioPage({
   };
 
   const handleSaveDiceSuggestion = (s: DiceNameSuggestion) => {
-    const id = `${mode}:${s.fullName}:${activeZodiac}`;
+    const personalMode: "baby" | "self" = mode === "self" ? "self" : "baby";
+    const id = `${personalMode}:${s.fullName}:${activeZodiac}`;
     const entry: SavedCandidate = {
       id,
       fullName: s.fullName,
-      mode,
+      mode: personalMode,
       zodiac: activeZodiac,
       xiYong: activeXiYong,
       score: s.score,
@@ -305,11 +310,12 @@ export function NamingStudioPage({
   };
 
   const handleSaveCandidate = () => {
-    const id = `${mode}:${activeFullName}:${activeZodiac}`;
+    const personalMode: "baby" | "self" = mode === "self" ? "self" : "baby";
+    const id = `${personalMode}:${activeFullName}:${activeZodiac}`;
     const entry: SavedCandidate = {
       id,
       fullName: analysis.normalizedTraditionalName || activeFullName,
-      mode,
+      mode: personalMode,
       zodiac: activeZodiac,
       xiYong: activeXiYong,
       score: analysis.baziMatchScore,
@@ -359,53 +365,84 @@ export function NamingStudioPage({
   return (
     <div className="space-y-5 animate-tab-enter">
       <SongFolioHero
-        eyebrow="06 · KANGXI NAMING & BABY NAME ATELIER"
+        eyebrow="06 · KANGXI NAMING, BABY & COMPANY BRAND ATELIER"
         sealLabel="卷十九・命名工坊"
-        title="康熙五格命名工坊・新生兒取名與改名評測"
-        subtitle="整合八字四參合喜用神、康熙字典正字筆畫、熊崎氏五格 81 數理、125 格三才配置與 12 生肖字根，支援替新生兒／小孩取名配字、個人改名／藝名測試與多組候選名即時綜合評比。"
+        title="康熙五格與公司品牌命名工坊"
+        subtitle="整合八字喜用神、康熙字典實查正字、熊崎氏五格 81 數理、125 格三才配置、12 生肖字根與 16 大產業五行商號庫，一站式支援新生兒取名、個人改名／藝名與公司品牌命名診斷。"
         icon={<PenTool className="w-4 h-4 tone-brand" />}
         actions={
           <InfoExplainer
             compact
             label="命名要訣"
-            title="新生兒取名與成人改名評測四維標準"
-            summary="本工坊同時校驗「五格 81 數理（30%）」、「八字喜用補益（30%）」、「125 格三才配置（25%）」與「12 生肖喜忌字根（15%）」，四維百分公開核帳（天格為祖姓定數不扣分），替你排除單一派別盲點。"
+            title="個人姓名與公司商號雙軌評測標準"
+            summary="個人命名校驗五格 81 數理（30%）、八字喜用（30%）、125 三才（25%）與 12 生肖字根（15%）；公司命名校驗商號 81 商業吉數（35%）、產業×創辦人五行（30%）、聲韻易記（20%）與招牌視覺平衡（15%）。"
             details={[
-              "替新生兒取名時，輸入寶寶的出生日期與時間後，系統會即時精算寶寶專屬八字四柱、喜用五行與生肖，並自動濾除犯生肖沖害的字根。",
-              "若在測試成人改名、藝名或筆名，切換至「改名／藝名評測」模式即可直接承接你的本命八字喜忌，並顯示與原名的分數增減對照。",
-              "將心儀的候選名字加入下方「候選姓名評比榜」，即可一覽綜合分排名、三才古評與五格吉數，方便與家人討論定案。",
+              "新生兒取名：輸入寶寶出生日期與時辰，自動精算八字喜用五行與生肖喜忌，並支援骰子批量靈感與詩詞名組。",
+              "本人改名／藝名：直接承接目前本命八字喜忌，即時顯示與原名的分數增減對照。",
+              "公司／品牌取名：自動拆解商號核心與公司組織後綴，比對 16 大產業五行、81 財旺數理與創辦人八字，並可一鍵生成高分商號靈感與 PK 評比。",
             ]}
           />
         }
       >
-        <div className="segmented-track rounded-lg p-1 grid grid-cols-1 sm:grid-cols-2 gap-1">
-          <button
-            type="button"
-            onClick={() => setMode("baby")}
-            className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
-              mode === "baby"
-                ? "btn-imperial"
-                : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-            }`}
-          >
-            <Baby className="w-4 h-4 shrink-0" />
-            新生兒／小孩取名分析
-          </button>
-          <button
-            type="button"
-            onClick={() => setMode("self")}
-            className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
-              mode === "self"
-                ? "btn-imperial"
-                : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-            }`}
-          >
-            <UserCheck className="w-4 h-4 shrink-0" />
-            本人改名／藝名／別名評測
-          </button>
+        <div className="space-y-3">
+          <div className="segmented-track rounded-xl p-1 grid grid-cols-1 sm:grid-cols-3 gap-1">
+            <button
+              type="button"
+              onClick={() => setMode("baby")}
+              className={`py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
+                mode === "baby"
+                  ? "btn-imperial"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+              }`}
+            >
+              <Baby className="w-4 h-4 shrink-0" />
+              新生兒／小孩取名
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("self")}
+              className={`py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
+                mode === "self"
+                  ? "btn-imperial"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+              }`}
+            >
+              <UserCheck className="w-4 h-4 shrink-0" />
+              個人改名／藝名
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("company")}
+              className={`py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
+                mode === "company"
+                  ? "btn-imperial"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+              }`}
+            >
+              <Building2 className="w-4 h-4 shrink-0" />
+              <span>公司／品牌取名</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[var(--accent-gold)]/18 text-[var(--accent-gold)] font-bold">
+                商號
+              </span>
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[var(--text-muted)] px-0.5">
+            <span>
+              康熙實查字庫 {Object.keys(KANGXI_CHAR_DB).length.toLocaleString()} 字 · 個人雅字 {NAMING_CHAR_LEXICON.length} 字 · 詩詞名組 {CLASSICAL_NAME_PAIR_DB.length} 組 · {COMPANY_INDUSTRY_WUXING_DB.length} 大產業商號庫
+            </span>
+          </div>
         </div>
       </SongFolioHero>
 
+      {mode === "company" ? (
+        <CompanyNamingWorkspace
+          founderName={primaryInput.name}
+          founderXiYong={data.bazi.dayMaster.xiYong}
+          founderJiShen={data.bazi.dayMaster.jiShen}
+        />
+      ) : (
+        <>
       {/* Input & Live BaZi Calibration Card */}
       <section className="surface-card rounded-xl p-4 sm:p-5 space-y-4">
         {mode === "baby" ? (
@@ -1003,6 +1040,8 @@ export function NamingStudioPage({
         zodiac={activeZodiac}
         onPickChar={handlePickChar}
       />
+        </>
+      )}
     </div>
   );
 }
