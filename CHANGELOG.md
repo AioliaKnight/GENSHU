@@ -2,6 +2,16 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.81] - 2026-12-17
+### 新增 6 組宋窯器物圖檔、靈獸餵點心系統、語錄笑話擴充與定心打卡成就系統
+- **新增 6 組宋窯風格器物徽章圖檔 (`public/mascot/emblems/*.svg`)**：新增青瓷靜心木魚（`wooden-fish-celadon.svg`）、鎏金書房籤筒（`fortune-tube-gold.svg`）、硃砂定心方印（`cinnabar-seal-hanko.svg`）、宋窯茶點小碟（`tea-snack-plate.svg`）、青瓷書房掌燈（`celadon-lantern.svg`）與鎏金成就徽章（`achievement-medallion.svg`），全面整合至定心儀式、靈獸陪伴閣、一言籤卡與成就錄彈窗。
+- **靈獸陪伴互動升級 (`CompanionDockCard.tsx` + `mascotCompanionBank.ts`)**：
+  - 新增 **「餵點心」** 專屬互動（玄小狐「桂花茶酥」、樞小鶴「松子糖球」、窯小猊「青瓷小麻糬」），投餵即觸發慶祝姿勢、彈跳動畫與默契 +3。
+  - **無厘頭笑話庫** 由 42 則大幅擴充至 **72 則**（每隻靈獸 24 則，全程保留物種專屬語助詞）；新增 **24 句餵點心專屬反應**；**書房一言籤** 由 24 支擴充至 **36 支**。
+- **定心打卡紀錄與 12 項成就解鎖系統 (`companionAchievements.ts` + `SettlingAchievementsModal.tsx` + `AppHomeClient.tsx`)**：
+  - 建立本機持久化定心打卡日誌與互動統計，於靈獸陪伴閣底部新增 **近七日硃砂印條** 與 **打卡與成就 (X/12)** 快捷入口。
+  - 推出「定心打卡與成就錄」雙頁籤彈窗：包含近 14 日硃砂定心印曆、目前連續／最佳連續／累計定心 KPI、最近定心留痕清單，以及橫跨定心打卡、靈獸互動與書房雅趣的 **12 枚可解鎖徽章**（搭配進度條與即時解鎖慶祝提示）。
+
 ## [v11.80] - 2026-12-17
 ### 三靈獸流程一致性全面修復、42 張全姿勢啟用與角色個性立體化升級
 - **跨頁面與儀式吉祥物錯亂全面歸零 (`genshuTrioProfile.ts` + `MindSettlingRitualModal.tsx`)**：

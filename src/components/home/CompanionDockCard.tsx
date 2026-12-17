@@ -3,7 +3,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from "framer-motion";
 import {
+  Award,
   BookOpen,
+  ChevronRight,
   Flame,
   Heart,
   ScrollText,
@@ -19,18 +21,23 @@ import {
 } from "@/lib/mascot/genshuTrioProfile";
 import {
   COMPANION_MOOD_OPTIONS,
+  MASCOT_FAVORITE_SNACK,
   MASCOT_JOKES_AND_ABSURD,
   MASCOT_MOOD_RESPONSES,
   MASCOT_PET_REACTIONS,
+  MASCOT_SNACK_REACTIONS,
   STUDY_FORTUNE_SLIPS,
   resolveCompanionBondTier,
   type CompanionMoodId,
   type StudyFortuneSlip,
 } from "@/lib/mascot/mascotCompanionBank";
+import type { CalendarStampDay } from "@/lib/mascot/companionAchievements";
 
 const SONG_EASE = [0.22, 1, 0.36, 1] as const;
 
 const MASCOT_ORDER: readonly MascotId[] = ["xuanhu", "shuhe", "yaoni"];
+
+export type CompanionInteractionKind = "pet" | "snack" | "joke" | "slip" | "mood";
 
 export interface CompanionDockCardProps {
   activeMascot: MascotId;
@@ -40,6 +47,11 @@ export interface CompanionDockCardProps {
   streakCount: number;
   sealedToday: boolean;
   onOpenSettlingRitual: () => void;
+  onOpenAchievements: (tab?: "checkin" | "achievements") => void;
+  onRecordInteraction?: (kind: CompanionInteractionKind) => void;
+  recent7Days: CalendarStampDay[];
+  unlockedAchievementCount: number;
+  totalAchievementCount: number;
   activeName?: string;
 }
 
@@ -51,10 +63,16 @@ export function CompanionDockCard({
   streakCount,
   sealedToday,
   onOpenSettlingRitual,
+  onOpenAchievements,
+  onRecordInteraction,
+  recent7Days,
+  unlockedAchievementCount,
+  totalAchievementCount,
   activeName,
 }: CompanionDockCardProps) {
   const prefersReduced = useReducedMotion();
   const mascot = GENSHU_MASCOT_TRIO[activeMascot];
+  const favoriteSnack = MASCOT_FAVORITE_SNACK[activeMascot];
   const { tier, progressPct } = resolveCompanionBondTier(bondXp);
 
   const [poseKey, setPoseKey] = useState<MascotPoseKey>("idle");
@@ -68,6 +86,7 @@ export function CompanionDockCard({
   const [floatingFeedback, setFloatingFeedback] = useState<{ id: number; text: string } | null>(null);
 
   const petCursorRef = useRef<Record<MascotId, number>>({ xuanhu: 0, shuhe: 0, yaoni: 0 });
+  const snackCursorRef = useRef<Record<MascotId, number>>({ xuanhu: 0, shuhe: 0, yaoni: 0 });
   const jokeCursorRef = useRef<Record<MascotId, number>>({ xuanhu: 0, shuhe: 0, yaoni: 0 });
   const banterCursorRef = useRef<Record<MascotId, number>>({ xuanhu: 1, shuhe: 1, yaoni: 1 });
   const moodCursorRef = useRef<Record<string, number>>({});
@@ -94,7 +113,7 @@ export function CompanionDockCard({
     setSpeechLine(pool[idx]);
   }, [activeMascot, mascot.nameZh, mascot.species]);
 
-  const triggerBounce = (style: "pet" | "joke" | "slip" | "mood") => {
+  const triggerBounce = (style: "pet" | "snack" | "joke" | "slip" | "mood") => {
     if (!prefersReduced) {
       if (style === "pet") {
         void spriteControls.start({
@@ -103,6 +122,13 @@ export function CompanionDockCard({
           scaleY: [1, 0.87, 1.1, 0.97, 1],
           rotate: [0, -6.5, 5.5, -2, 0],
           transition: { duration: 0.48, ease: SONG_EASE },
+        });
+      } else if (style === "snack") {
+        void spriteControls.start({
+          y: [0, -13, 0, -7, 0],
+          scale: [1, 1.14, 0.94, 1.07, 1],
+          rotate: [0, 7, -6, 3, 0],
+          transition: { duration: 0.54, ease: SONG_EASE },
         });
       } else if (style === "joke") {
         void spriteControls.start({
@@ -151,7 +177,21 @@ export function CompanionDockCard({
     setSpeechLine(pool[idx]);
     triggerBounce("pet");
     onAddBondXp(2);
+    onRecordInteraction?.("pet");
     showToastBadge("默契 +2");
+  };
+
+  const handleFeedSnack = () => {
+    const pool = MASCOT_SNACK_REACTIONS[activeMascot];
+    const idx = snackCursorRef.current[activeMascot] % pool.length;
+    snackCursorRef.current[activeMascot] += 1;
+    setPoseKey("celebrate");
+    setSpeechTag(`餵點心 · ${favoriteSnack.name}`);
+    setSpeechLine(pool[idx]);
+    triggerBounce("snack");
+    onAddBondXp(3);
+    onRecordInteraction?.("snack");
+    showToastBadge(`${favoriteSnack.name} +3`);
   };
 
   const handleJoke = () => {
@@ -163,6 +203,7 @@ export function CompanionDockCard({
     setSpeechLine(pool[idx]);
     triggerBounce("joke");
     onAddBondXp(1);
+    onRecordInteraction?.("joke");
     showToastBadge("笑意 +1");
   };
 
@@ -181,6 +222,7 @@ export function CompanionDockCard({
     setSpeechLine(`${prefix}${slip.title}」：${slip.tip}`);
     triggerBounce("slip");
     onAddBondXp(2);
+    onRecordInteraction?.("slip");
     showToastBadge("抽籤 +2");
   };
 
@@ -205,6 +247,7 @@ export function CompanionDockCard({
     setSpeechLine(pool[idx]);
     triggerBounce("mood");
     onAddBondXp(1);
+    onRecordInteraction?.("mood");
     showToastBadge("陪伴 +1");
   };
 
@@ -225,10 +268,14 @@ export function CompanionDockCard({
             Lv.{tier.level} {tier.title}
           </span>
           {streakCount > 0 && (
-            <span className="hidden sm:inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md pill-cinnabar text-[10px] font-mono font-bold">
+            <button
+              type="button"
+              onClick={() => onOpenAchievements("checkin")}
+              className="hidden sm:inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md pill-cinnabar text-[10px] font-mono font-bold cursor-pointer"
+            >
               <Flame className="w-2.5 h-2.5" />
               定心 {streakCount} 天
-            </span>
+            </button>
           )}
         </div>
 
@@ -308,6 +355,10 @@ export function CompanionDockCard({
               <p className="text-[var(--text-secondary)] leading-relaxed">
                 <span className="font-semibold text-[var(--text-main)]">專長職責：</span>
                 {mascot.domain}
+              </p>
+              <p className="text-[var(--text-secondary)] leading-relaxed">
+                <span className="font-semibold text-[var(--text-main)]">最愛點心：</span>
+                {favoriteSnack.name}（{favoriteSnack.desc}）
               </p>
               <p className="text-[var(--text-secondary)] leading-relaxed">
                 <span className="font-semibold text-[var(--text-main)]">反差萌小秘密：</span>
@@ -395,22 +446,22 @@ export function CompanionDockCard({
 
           {activeName && (
             <p className="text-[10px] text-[var(--text-muted)]">
-              {mascot.nameZh}正陪著{activeName}在玄樞書房小憩，點按鈕或直接戳牠都會變換不同姿勢喔。
+              {mascot.nameZh}正陪著{activeName}在玄樞書房小憩，摸頭、餵{favoriteSnack.name}或聽笑話都會變換不同姿勢喔。
             </p>
           )}
         </div>
       </div>
 
-      {/* 4 Tactile Companion Action Buttons */}
-      <div className="grid grid-cols-4 gap-2">
+      {/* 5 Tactile Companion Action Buttons */}
+      <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
         <motion.button
           type="button"
           whileTap={prefersReduced ? undefined : { scale: 0.94 }}
           onClick={handlePet}
-          className="rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-cinnabar)]/60 py-2 px-1.5 flex flex-col items-center gap-1 cursor-pointer transition-colors"
+          className="rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-cinnabar)]/60 py-2 px-1 flex flex-col items-center gap-1 cursor-pointer transition-colors"
         >
           <Heart className="w-3.5 h-3.5 tone-cinnabar" />
-          <span className="text-[11px] font-serif-editorial font-bold text-[var(--text-main)]">
+          <span className="text-[10.5px] sm:text-[11px] font-serif-editorial font-bold text-[var(--text-main)]">
             摸摸頭
           </span>
         </motion.button>
@@ -418,11 +469,29 @@ export function CompanionDockCard({
         <motion.button
           type="button"
           whileTap={prefersReduced ? undefined : { scale: 0.94 }}
+          onClick={handleFeedSnack}
+          title={`請${mascot.nameZh}吃${favoriteSnack.name}`}
+          className="rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/70 py-2 px-1 flex flex-col items-center gap-1 cursor-pointer transition-colors"
+        >
+          <img
+            src="/mascot/emblems/tea-snack-plate.svg"
+            alt=""
+            aria-hidden="true"
+            className="w-4 h-4 object-contain select-none"
+          />
+          <span className="text-[10.5px] sm:text-[11px] font-serif-editorial font-bold text-[var(--text-main)]">
+            餵點心
+          </span>
+        </motion.button>
+
+        <motion.button
+          type="button"
+          whileTap={prefersReduced ? undefined : { scale: 0.94 }}
           onClick={handleJoke}
-          className="rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/70 py-2 px-1.5 flex flex-col items-center gap-1 cursor-pointer transition-colors"
+          className="rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/70 py-2 px-1 flex flex-col items-center gap-1 cursor-pointer transition-colors"
         >
           <Smile className="w-3.5 h-3.5 tone-gold" />
-          <span className="text-[11px] font-serif-editorial font-bold text-[var(--text-main)]">
+          <span className="text-[10.5px] sm:text-[11px] font-serif-editorial font-bold text-[var(--text-main)]">
             聽笑話
           </span>
         </motion.button>
@@ -431,11 +500,11 @@ export function CompanionDockCard({
           type="button"
           whileTap={prefersReduced ? undefined : { scale: 0.94 }}
           onClick={handleDrawSlip}
-          className="rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] py-2 px-1.5 flex flex-col items-center gap-1 cursor-pointer transition-colors"
+          className="rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] py-2 px-1 flex flex-col items-center gap-1 cursor-pointer transition-colors"
         >
           <ScrollText className="w-3.5 h-3.5 tone-brand" />
-          <span className="text-[11px] font-serif-editorial font-bold text-[var(--text-main)]">
-            抽一言籤
+          <span className="text-[10.5px] sm:text-[11px] font-serif-editorial font-bold text-[var(--text-main)]">
+            一言籤
           </span>
         </motion.button>
 
@@ -443,20 +512,20 @@ export function CompanionDockCard({
           type="button"
           whileTap={prefersReduced ? undefined : { scale: 0.94 }}
           onClick={onOpenSettlingRitual}
-          className={`rounded-xl border py-2 px-1.5 flex flex-col items-center gap-1 cursor-pointer transition-colors ${
+          className={`rounded-xl border py-2 px-1 flex flex-col items-center gap-1 cursor-pointer transition-colors ${
             sealedToday
               ? "pill-cinnabar border-[var(--accent-cinnabar)]/50"
               : "surface-elevated border-[var(--border-strong)] hover:border-[var(--accent-brand)]"
           }`}
         >
           <Wind className={`w-3.5 h-3.5 ${sealedToday ? "" : "tone-jade"}`} />
-          <span className="text-[11px] font-serif-editorial font-bold">
-            {sealedToday ? "再定心" : "定心儀式"}
+          <span className="text-[10.5px] sm:text-[11px] font-serif-editorial font-bold">
+            {sealedToday ? "再定心" : "定心印"}
           </span>
         </motion.button>
       </div>
 
-      {/* Inline Drawn Fortune Slip Card */}
+      {/* Inline Drawn Fortune Slip Card with Gold Fortune Tube Emblem */}
       <AnimatePresence>
         {drawnSlip && (
           <motion.div
@@ -468,11 +537,16 @@ export function CompanionDockCard({
             className="overflow-hidden"
           >
             <div className="rounded-xl surface-elevated border border-[var(--accent-gold)]/45 px-3.5 py-2.5 flex items-start gap-3">
-              <div className="shrink-0 px-2 py-1 rounded-lg pill-cinnabar border border-[var(--accent-cinnabar)]/40 text-center">
-                <div className="text-[9.5px] font-mono opacity-85">一言籤</div>
-                <div className="font-serif-editorial text-xs font-bold leading-tight">
+              <div className="shrink-0 flex flex-col items-center gap-1">
+                <img
+                  src="/mascot/emblems/fortune-tube-gold.svg"
+                  alt=""
+                  aria-hidden="true"
+                  className="w-8 h-8 object-contain select-none"
+                />
+                <span className="px-1.5 py-0.5 rounded-md pill-cinnabar border border-[var(--accent-cinnabar)]/40 font-serif-editorial text-[10px] font-bold leading-none">
                   {drawnSlip.rank}
-                </div>
+                </span>
               </div>
               <div className="min-w-0 flex-1 space-y-0.5">
                 <div className="flex items-center gap-1.5">
@@ -515,6 +589,51 @@ export function CompanionDockCard({
             </button>
           );
         })}
+      </div>
+
+      {/* Compact 7-Day Cinnabar Check-in Strip + Achievements Launcher */}
+      <div className="pt-2.5 border-t border-[var(--border-subtle)]/70 flex flex-wrap items-center justify-between gap-2.5">
+        <button
+          type="button"
+          onClick={() => onOpenAchievements("checkin")}
+          className="flex items-center gap-2 min-w-0 cursor-pointer group"
+        >
+          <span className="text-[10.5px] font-serif-editorial font-bold text-[var(--text-secondary)] group-hover:text-[var(--text-main)] shrink-0">
+            近七日定心印
+          </span>
+          <div className="flex items-center gap-1">
+            {recent7Days.map((day) => {
+              const stamped = day.count > 0;
+              return (
+                <span
+                  key={day.dateKey}
+                  title={`${day.dateKey}${stamped ? ` · 已定心 ${day.count} 次` : " · 未打卡"}`}
+                  className={`w-5 h-5 rounded-md border flex items-center justify-center text-[9px] font-mono transition-colors ${
+                    stamped
+                      ? "bg-[var(--accent-cinnabar)] border-[var(--accent-cinnabar)] text-white font-bold"
+                      : day.isToday
+                      ? "surface-elevated border-[var(--accent-brand)] border-dashed text-[var(--accent-brand)]"
+                      : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)]"
+                  }`}
+                >
+                  {stamped ? "印" : day.weekdayLabel}
+                </span>
+              );
+            })}
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onOpenAchievements("achievements")}
+          className="px-2.5 py-1 rounded-xl pill-gold border border-[var(--accent-gold)]/50 hover:border-[var(--accent-gold)] text-[11px] font-serif-editorial font-bold inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0"
+        >
+          <Award className="w-3.5 h-3.5" />
+          <span>
+            打卡與成就 ({unlockedAchievementCount}/{totalAchievementCount})
+          </span>
+          <ChevronRight className="w-3 h-3 opacity-80" />
+        </button>
       </div>
     </section>
   );

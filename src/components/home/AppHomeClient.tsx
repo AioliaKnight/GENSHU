@@ -39,8 +39,28 @@ import { AccountStatusPill } from "@/components/common/AccountStatusPill";
 import { useAuthSession } from "@/lib/useAuthSession";
 import { markAppHomeSession } from "@/lib/useIsStandalonePwa";
 import { DailyBriefingCard } from "@/components/home/DailyBriefingCard";
-import { CompanionDockCard } from "@/components/home/CompanionDockCard";
+import {
+  CompanionDockCard,
+  type CompanionInteractionKind,
+} from "@/components/home/CompanionDockCard";
 import { MindSettlingRitualModal } from "@/components/home/MindSettlingRitualModal";
+import { SettlingAchievementsModal } from "@/components/home/SettlingAchievementsModal";
+import {
+  DEFAULT_COMPANION_STATS,
+  appendSettlingCheckin,
+  buildRecentStampCalendar,
+  computeSettlingMetrics,
+  detectNewlyUnlockedAchievements,
+  evaluateAchievements,
+  loadCompanionStats,
+  loadSettlingLog,
+  loadUnlockedAchievementIds,
+  saveCompanionStats,
+  saveUnlockedAchievementIds,
+  type CompanionInteractionStats,
+  type SettlingCheckinEntry,
+  type SettlingModeId,
+} from "@/lib/mascot/companionAchievements";
 import type { MascotId } from "@/lib/mascot/genshuTrioProfile";
 import { GenshuMascotScene } from "@/components/common/GenshuMascotScene";
 import {
@@ -261,10 +281,15 @@ export function AppHomeClient() {
   const [showCloudDialog, setShowCloudDialog] = useState(false);
   const [showNotifModal, setShowNotifModal] = useState(false);
   const [showSettlingModal, setShowSettlingModal] = useState(false);
+  const [showAchievementsModal, setShowAchievementsModal] = useState(false);
+  const [achievementsModalTab, setAchievementsModalTab] = useState<"checkin" | "achievements">("checkin");
   const [activeMascot, setActiveMascot] = useState<MascotId>("yaoni");
   const [bondXp, setBondXp] = useState<number>(6);
   const [sealStreak, setSealStreak] = useState<number>(0);
   const [sealedToday, setSealedToday] = useState<boolean>(false);
+  const [settlingLog, setSettlingLog] = useState<SettlingCheckinEntry[]>([]);
+  const [companionStats, setCompanionStats] = useState<CompanionInteractionStats>(DEFAULT_COMPANION_STATS);
+  const unlockedIdsRef = useRef<string[]>([]);
   const [selectedSignId, setSelectedSignId] = useState<ZodiacSignId>("leo");
   const [hasCustomSign, setHasCustomSign] = useState(false);
   const [notifSettings, setNotifSettings] = useState<DailyReminderSettings>({
@@ -353,6 +378,9 @@ export function AppHomeClient() {
         const parsed = JSON.parse(rawStreak);
         if (parsed && typeof parsed.count === "number") setSealStreak(parsed.count);
       }
+      setSettlingLog(loadSettlingLog());
+      setCompanionStats(loadCompanionStats());
+      unlockedIdsRef.current = loadUnlockedAchievementIds();
     } catch {
       // ignore
     }
@@ -440,8 +468,63 @@ export function AppHomeClient() {
     }
   }, [dailyBriefing.dateKey]);
 
+  const settlingMetrics = useMemo(
+    () => computeSettlingMetrics(settlingLog, dailyBriefing.dateKey, sealStreak),
+    [settlingLog, dailyBriefing.dateKey, sealStreak]
+  );
+
+  const recent7Days = useMemo(
+    () => buildRecentStampCalendar(settlingLog, dailyBriefing.dateKey, 7),
+    [settlingLog, dailyBriefing.dateKey]
+  );
+
+  const evaluatedAchievements = useMemo(
+    () =>
+      evaluateAchievements({
+        metrics: settlingMetrics,
+        stats: companionStats,
+        bondXp,
+      }),
+    [settlingMetrics, companionStats, bondXp]
+  );
+
+  const unlockedAchievementCount = useMemo(
+    () => evaluatedAchievements.filter((a) => a.unlocked).length,
+    [evaluatedAchievements]
+  );
+
+  // Detect newly unlocked achievements & celebrate with instant toast
+  useEffect(() => {
+    if (!hydrated) return;
+    const newlyUnlocked = detectNewlyUnlockedAchievements(
+      evaluatedAchievements,
+      unlockedIdsRef.current
+    );
+    if (newlyUnlocked.length > 0) {
+      const allUnlockedIds = evaluatedAchievements
+        .filter((a) => a.unlocked)
+        .map((a) => a.def.id);
+      unlockedIdsRef.current = allUnlockedIds;
+      saveUnlockedAchievementIds(allUnlockedIds);
+      newlyUnlocked.slice(0, 2).forEach((item) => {
+        toast.success(`解鎖書房成就「${item.def.title}」：${item.def.desc}`);
+      });
+    }
+  }, [hydrated, evaluatedAchievements]);
+
+  const handleOpenAchievements = useCallback((tab: "checkin" | "achievements" = "checkin") => {
+    setAchievementsModalTab(tab);
+    setShowAchievementsModal(true);
+  }, []);
+
   const handleSelectMascot = useCallback((id: MascotId) => {
     setActiveMascot(id);
+    setCompanionStats((prev) => {
+      if (prev.mascotsVisited.includes(id)) return prev;
+      const next = { ...prev, mascotsVisited: [...prev.mascotsVisited, id] };
+      saveCompanionStats(next);
+      return next;
+    });
     try {
       window.localStorage.setItem("genshu_active_mascot_v1", id);
     } catch {
@@ -461,12 +544,59 @@ export function AppHomeClient() {
     });
   }, []);
 
+  const handleRecordCompanionInteraction = useCallback(
+    (kind: CompanionInteractionKind) => {
+      setCompanionStats((prev) => {
+        const visited = prev.mascotsVisited.includes(activeMascot)
+          ? prev.mascotsVisited
+          : [...prev.mascotsVisited, activeMascot];
+        const next: CompanionInteractionStats = {
+          ...prev,
+          pets: prev.pets + (kind === "pet" ? 1 : 0),
+          snacks: prev.snacks + (kind === "snack" ? 1 : 0),
+          jokes: prev.jokes + (kind === "joke" ? 1 : 0),
+          slips: prev.slips + (kind === "slip" ? 1 : 0),
+          moods: prev.moods + (kind === "mood" ? 1 : 0),
+          mascotsVisited: visited,
+        };
+        saveCompanionStats(next);
+        return next;
+      });
+    },
+    [activeMascot]
+  );
+
   const handleCompleteSettlingRitual = useCallback(
-    (modeLabel: string) => {
+    (modeLabel: string, modeId: SettlingModeId) => {
       const key = `genshu_daily_attune_${dailyBriefing.dateKey}`;
       const wasSealed = sealedToday;
       setSealedToday(true);
       handleAddBondXp(5);
+
+      setSettlingLog((prev) =>
+        appendSettlingCheckin(prev, {
+          dateKey: dailyBriefing.dateKey,
+          modeId,
+          modeLabel,
+          mascotId: activeMascot,
+        })
+      );
+
+      setCompanionStats((prev) => {
+        const visited = prev.mascotsVisited.includes(activeMascot)
+          ? prev.mascotsVisited
+          : [...prev.mascotsVisited, activeMascot];
+        const next: CompanionInteractionStats = {
+          ...prev,
+          totalRituals: prev.totalRituals + 1,
+          woodenFishRituals: prev.woodenFishRituals + (modeId === "wooden-fish" ? 1 : 0),
+          breathRituals: prev.breathRituals + (modeId !== "wooden-fish" ? 1 : 0),
+          mascotsVisited: visited,
+        };
+        saveCompanionStats(next);
+        return next;
+      });
+
       try {
         window.localStorage.setItem(key, "1");
         if (!wasSealed) {
@@ -482,9 +612,9 @@ export function AppHomeClient() {
       } catch {
         // ignore
       }
-      toast.success(`已完成「${modeLabel}」定心落印，靈獸默契 +5`);
+      toast.success(`已完成「${modeLabel}」定心落印，打卡已記錄 · 默契 +5`);
     },
-    [dailyBriefing.dateKey, handleAddBondXp, sealedToday]
+    [activeMascot, dailyBriefing.dateKey, handleAddBondXp, sealedToday]
   );
 
   const isNotifActive = notifSettings.enabled && notifPerm === "granted";
@@ -786,9 +916,14 @@ export function AppHomeClient() {
               onSelectMascot={handleSelectMascot}
               bondXp={bondXp}
               onAddBondXp={handleAddBondXp}
-              streakCount={sealStreak}
+              streakCount={settlingMetrics.currentStreak}
               sealedToday={sealedToday}
               onOpenSettlingRitual={() => setShowSettlingModal(true)}
+              onOpenAchievements={handleOpenAchievements}
+              onRecordInteraction={handleRecordCompanionInteraction}
+              recent7Days={recent7Days}
+              unlockedAchievementCount={unlockedAchievementCount}
+              totalAchievementCount={evaluatedAchievements.length}
               activeName={activeName || undefined}
             />
           </motion.div>
@@ -1345,9 +1480,23 @@ export function AppHomeClient() {
           open={showSettlingModal}
           onClose={() => setShowSettlingModal(false)}
           onComplete={handleCompleteSettlingRitual}
+          onOpenAchievements={() => handleOpenAchievements("checkin")}
           companionId={activeMascot}
-          streakCount={sealStreak}
+          streakCount={settlingMetrics.currentStreak}
           sealedToday={sealedToday}
+        />
+
+        <SettlingAchievementsModal
+          open={showAchievementsModal}
+          onClose={() => setShowAchievementsModal(false)}
+          todayKey={dailyBriefing.dateKey}
+          log={settlingLog}
+          metrics={settlingMetrics}
+          achievements={evaluatedAchievements}
+          bondXp={bondXp}
+          sealedToday={sealedToday}
+          onStartSettlingRitual={() => setShowSettlingModal(true)}
+          initialTab={achievementsModalTab}
         />
 
         {showNotifModal && (

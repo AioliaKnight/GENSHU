@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
+  Award,
   Check,
   Flame,
   RotateCcw,
@@ -17,10 +18,11 @@ import {
   type MascotId,
 } from "@/lib/mascot/genshuTrioProfile";
 import { MASCOT_SETTLE_PRAISE } from "@/lib/mascot/mascotCompanionBank";
+import type { SettlingModeId } from "@/lib/mascot/companionAchievements";
 
 const SONG_EASE = [0.22, 1, 0.36, 1] as const;
 
-type RitualMode = "quick-breath" | "deep-breath" | "wooden-fish";
+type RitualMode = SettlingModeId;
 type BreathPhase = "idle" | "inhale" | "hold" | "exhale" | "complete";
 
 interface BreathConfig {
@@ -71,7 +73,6 @@ function playZenTone(
     const now = ctx.currentTime;
 
     if (kind === "wood") {
-      // Hollow resonant wooden-fish knock (two warm pitched partials, rapid decay)
       const osc1 = ctx.createOscillator();
       const osc2 = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -95,7 +96,6 @@ function playZenTone(
     }
 
     if (kind === "breath") {
-      // Soft phase-transition harmonic chime
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = "sine";
@@ -110,7 +110,6 @@ function playZenTone(
       return;
     }
 
-    // Singing-bowl completion chord (fundamental + fifth overtone)
     [396, 594].forEach((freq, idx) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -132,7 +131,8 @@ function playZenTone(
 export interface MindSettlingRitualModalProps {
   open: boolean;
   onClose: () => void;
-  onComplete: (modeLabel: string) => void;
+  onComplete: (modeLabel: string, modeId: SettlingModeId) => void;
+  onOpenAchievements?: () => void;
   companionId?: MascotId;
   streakCount?: number;
   sealedToday?: boolean;
@@ -142,6 +142,7 @@ export function MindSettlingRitualModal({
   open,
   onClose,
   onComplete,
+  onOpenAchievements,
   companionId = "yaoni",
   streakCount = 0,
   sealedToday = false,
@@ -150,12 +151,10 @@ export function MindSettlingRitualModal({
   const [mode, setMode] = useState<RitualMode>("quick-breath");
   const [soundEnabled, setSoundEnabled] = useState(true);
 
-  // Breathing state
   const [phase, setPhase] = useState<BreathPhase>("idle");
   const [cycleIndex, setCycleIndex] = useState(0);
   const [phaseSecondsLeft, setPhaseSecondsLeft] = useState(0);
 
-  // Wooden fish state
   const [tapCount, setTapCount] = useState(0);
   const [ripples, setRipples] = useState<{ id: number; word: string }[]>([]);
   const [praiseLine, setPraiseLine] = useState("");
@@ -181,7 +180,7 @@ export function MindSettlingRitualModal({
   }, [open, resetRitual]);
 
   const finishRitual = useCallback(
-    (modeLabel: string) => {
+    (modeLabel: string, completedMode: SettlingModeId) => {
       setPhase("complete");
       const pool = MASCOT_SETTLE_PRAISE[companionId];
       const line = pool[praiseCursorRef.current % pool.length];
@@ -195,7 +194,7 @@ export function MindSettlingRitualModal({
       } catch {
         // ignore
       }
-      onComplete(modeLabel);
+      onComplete(modeLabel, completedMode);
     },
     [companionId, onComplete, soundEnabled]
   );
@@ -221,7 +220,7 @@ export function MindSettlingRitualModal({
       } else if (phase === "exhale") {
         const nextCycle = cycleIndex + 1;
         if (nextCycle >= cfg.cycles) {
-          finishRitual(cfg.label);
+          finishRitual(cfg.label, mode);
         } else {
           setCycleIndex(nextCycle);
           setPhase("inhale");
@@ -272,7 +271,7 @@ export function MindSettlingRitualModal({
 
     if (next >= WOODEN_FISH_WORDS.length) {
       window.setTimeout(() => {
-        finishRitual("靜心敲木魚");
+        finishRitual("靜心敲木魚", "wooden-fish");
       }, 360);
     }
   };
@@ -282,7 +281,6 @@ export function MindSettlingRitualModal({
     resetRitual();
   };
 
-  // Visual ring scale & copy for breathing
   const breathCfg = mode === "wooden-fish" ? BREATH_CONFIGS["quick-breath"] : BREATH_CONFIGS[mode];
   const ringScale =
     phase === "inhale"
@@ -323,7 +321,7 @@ export function MindSettlingRitualModal({
       : phase === "exhale"
       ? "把心裡的雜訊與緊繃緩緩吐出去"
       : phase === "complete"
-      ? "硃砂印已落定，願今日從容安穩"
+      ? "硃砂印已落定，打卡紀錄與成就進度已自動更新"
       : mode === "wooden-fish"
       ? "輕點中央青瓷木魚九響，每一下皆是一次歸心"
       : `跟著光環完成 ${breathCfg.cycles} 輪呼吸，最後落下今日硃砂定心印`;
@@ -539,18 +537,20 @@ export function MindSettlingRitualModal({
                   />
                 </svg>
 
-                {/* Center Interactive Core */}
+                {/* Center Interactive Core with Song-Kiln SVG Emblems */}
                 {phase === "complete" ? (
                   <motion.div
                     initial={prefersReduced ? false : { scale: 1.7, rotate: -10, opacity: 0 }}
                     animate={{ scale: 1, rotate: 0, opacity: 1 }}
                     transition={{ type: "spring", stiffness: 280, damping: 18 }}
-                    className="relative z-10 w-24 h-24 rounded-2xl pill-cinnabar border-2 border-[var(--accent-cinnabar)] flex flex-col items-center justify-center"
+                    className="relative z-10 w-28 h-28 rounded-2xl pill-cinnabar border-2 border-[var(--accent-cinnabar)] flex flex-col items-center justify-center gap-0.5"
                   >
-                    <span className="font-serif-editorial text-2xl font-bold tracking-[0.25em] pl-1">
-                      定心
-                    </span>
-                    <span className="text-[10px] font-mono mt-0.5 opacity-85 inline-flex items-center gap-0.5">
+                    <img
+                      src="/mascot/emblems/cinnabar-seal-hanko.svg"
+                      alt="定心落印"
+                      className="w-14 h-14 object-contain select-none"
+                    />
+                    <span className="text-[10.5px] font-mono font-bold opacity-95 inline-flex items-center gap-0.5">
                       <Check className="w-3 h-3" />
                       已落印
                     </span>
@@ -560,11 +560,13 @@ export function MindSettlingRitualModal({
                     type="button"
                     whileTap={prefersReduced ? undefined : { scale: 0.9 }}
                     onClick={handleWoodenFishTap}
-                    className="relative z-10 w-32 h-32 rounded-full surface-elevated border-2 border-[var(--accent-brand)]/70 hover:border-[var(--accent-brand)] flex flex-col items-center justify-center gap-1 cursor-pointer select-none touch-manipulation"
+                    className="relative z-10 w-32 h-32 rounded-full surface-elevated border-2 border-[var(--accent-brand)]/70 hover:border-[var(--accent-brand)] flex flex-col items-center justify-center gap-0.5 cursor-pointer select-none touch-manipulation"
                   >
-                    <span className="font-serif-editorial text-2xl font-bold text-[var(--text-main)]">
-                      {WOODEN_FISH_WORDS[Math.min(tapCount, WOODEN_FISH_WORDS.length - 1)]}
-                    </span>
+                    <img
+                      src="/mascot/emblems/wooden-fish-celadon.svg"
+                      alt="青瓷靜心木魚"
+                      className="w-12 h-12 object-contain pointer-events-none select-none"
+                    />
                     <span className="text-[11px] font-mono tone-brand font-bold">
                       {tapCount} / {WOODEN_FISH_WORDS.length} 響
                     </span>
@@ -655,21 +657,36 @@ export function MindSettlingRitualModal({
             </div>
 
             {/* Footer Actions */}
-            <div className="flex items-center justify-between gap-2 pt-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
               {phase === "complete" ? (
                 <>
-                  <button
-                    type="button"
-                    onClick={resetRitual}
-                    className="px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                    <span>再靜心一次</span>
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={resetRitual}
+                      className="px-2.5 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer transition-colors"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>再靜心</span>
+                    </button>
+                    {onOpenAchievements && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onClose();
+                          onOpenAchievements();
+                        }}
+                        className="px-2.5 py-2 rounded-xl pill-gold border border-[var(--accent-gold)]/55 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                      >
+                        <Award className="w-3.5 h-3.5" />
+                        <span>看打卡與成就</span>
+                      </button>
+                    )}
+                  </div>
                   <button
                     type="button"
                     onClick={onClose}
-                    className="px-4 py-2 rounded-xl btn-imperial text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-2 rounded-xl btn-imperial text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Flame className="w-3.5 h-3.5" />
                     <span>帶著平靜出發</span>
