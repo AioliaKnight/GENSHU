@@ -16,6 +16,7 @@ export * from "./baziSiheEngine";
 export * from "./baziInteractionsEngine";
 export * from "./baziClassicalMechanismEngine";
 export * from "./baziLuckDrilldownEngine";
+export * from "./baziMultiYearEventEngine";
 export * from "./baziShenShaEngine";
 export * from "./ziweiEngine";
 export * from "./ziweiFlyingStarMasterEngine";
@@ -59,6 +60,7 @@ export * from "./natalKabbalahEngine";
 // 4. Multi-System Synthesis, Narrative, Quant K-Line, Compatibility & Transits
 export * from "./multiSystemEngine";
 export * from "./overallSynthesisEngine";
+export * from "./aiChartExportEngine";
 export * from "./personalProfileEngine";
 export * from "./monthlyTransitEngine";
 export * from "./crossVerificationEngine";

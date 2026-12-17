@@ -5,19 +5,38 @@ import {
   computeTransitNatalCollisions,
 } from "./baziInteractionsEngine";
 import { analyzeZiWeiFlyingStarMaster } from "./ziweiFlyingStarMasterEngine";
+import { analyzeBaziClassicalMechanisms } from "./baziClassicalMechanismEngine";
+import { calculateHeluoLishu } from "./heluoLishuEngine";
+import { detectVedicYogas } from "./vedicYogaAndCompatEngine";
+import { calculateQizhengSiyu } from "./qizhengAndAcgEngine";
+import { buildNatalKabbalahProfile } from "./natalKabbalahEngine";
+import { buildAstroDeepAnalysis } from "./astroDeepAnalysisEngine";
+import {
+  computeDayMasterDampingProfile,
+  evaluateMultiYearEventSignals,
+  type DayMasterDampingProfile,
+  type MultiYearEventReport,
+} from "./baziMultiYearEventEngine";
 
 /**
  * AI-Ready Structured Chart Context Pack Exporter (MCP / LLM Zero-Hallucination Prompt Pack)
- * Formats deterministic BaZi, ZiWei, Western Natal, Human Design & Qimen results
+ * Formats deterministic BaZi, ZiWei, Western Natal, Human Design, and auxiliary engines
  * into clean Markdown + JSON payloads ready for Claude / ChatGPT / Gemini / Cursor.
  *
- * v12.34–v12.37: Integrates BaziQA v2.3.0 / arXiv:2602.12889 & arXiv:2611.13597v2:
- * - Conditional 3-Stage Structured Reasoning Protocol + Anti-Dramatic Grounding
- * - Pre-graded 3-tier BaZi conflict severity + isolated +rel. transit-natal collision matrix
- * - Combined BaZi × ZiWei Thick-Chart layer (三方四正、宮干自化、本命×大限×流年疊宮四化交會)
+ * v12.39 (genshu-ai-chart-pack/v2.3):
+ * - Tiered Hierarchical Weighting (Tier 1 Core Chassis 65% > Tier 2 Personality Cross-Check 25% > Tier 3 Auxiliary Cap 10%)
+ * - Deterministic Day-Master Pressure Damping (prevents over-assertive/entrepreneurial bias on weak/pressured Day Masters)
+ * - Optional Multi-Year Candidate Pre-Computation (`candidateYears`: BaZi +rel. × ZiWei 3-Layer SiHua × K-Line × Heluo)
  */
 
 export type AiExportScope = "all" | "east" | "west";
+
+export interface AiPromptBundleOptions {
+  /** Additional historical or future years to pre-compute deterministic +rel. & ZiWei 3-layer overlays for. */
+  candidateYears?: number[];
+  /** Include Tier-3 auxiliary engine summaries (Classical BaZi, Heluo, Vedic, Qizheng, Kabbalah, Astro Deep, Qimen). Default true for scope="all". */
+  includeExtendedEngines?: boolean;
+}
 
 export interface AiChartExportBundle {
   scope: AiExportScope;
@@ -29,7 +48,8 @@ export interface AiChartExportBundle {
 export function buildAiPromptBundle(
   data: UnifiedAnalysisResponse,
   userName = "緣主",
-  scope: AiExportScope = "all"
+  scope: AiExportScope = "all",
+  options?: AiPromptBundleOptions
 ): AiChartExportBundle {
   const bazi = data.bazi;
   const zw = data.ziwei;
@@ -39,6 +59,17 @@ export function buildAiPromptBundle(
   const getPillar = (label: string, idx: number) =>
     bazi.pillars.find((p) => p.label === label) || bazi.pillars[idx];
   const currentYear = zw.targetYearInfo.year || new Date().getFullYear();
+  const sd = bazi.trueSolar?.solarDate;
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const birthYear = sd?.year || currentYear - 30;
+  const gender: "male" | "female" = bazi.daoistProfile?.boneWeight?.genderMode === "坤造（女命版）" ? "female" : "male";
+  const reconstructedInput = {
+    date: sd ? `${sd.year}-${pad(sd.month)}-${pad(sd.day)}` : `${birthYear}-06-15`,
+    time: sd ? `${pad(sd.hour)}:${pad(sd.minute)}` : "12:00",
+    gender,
+    timezoneOffset: 8,
+    targetYear: currentYear,
+  };
 
   const branchReport = analyzeBaziBranchInteractions(bazi.pillars.map((p) => p.zhi));
   const gradedTensions = branchReport.tensions.map((t) => ({
@@ -67,6 +98,69 @@ export function buildAiPromptBundle(
   });
 
   const zwFlying = analyzeZiWeiFlyingStarMaster(zw);
+  const dampingProfile: DayMasterDampingProfile = computeDayMasterDampingProfile({
+    bazi,
+    ziwei: zw,
+    natalChart: natal,
+    humanDesign: hd,
+  });
+
+  // Optional Multi-Year Deterministic Pre-computation
+  const multiYearReport: MultiYearEventReport | null =
+    options?.candidateYears && options.candidateYears.length > 0
+      ? evaluateMultiYearEventSignals(data, options.candidateYears)
+      : null;
+
+  // Optional Tier-3 Extended Engines (strictly capped at 10% weight, clean plain strings)
+  const includeExtended = options?.includeExtendedEngines ?? scope === "all";
+  let extendedBlock: Record<string, string> | null = null;
+  if (includeExtended && scope === "all") {
+    const ext: Record<string, string> = {};
+    try {
+      const cl = analyzeBaziClassicalMechanisms(bazi);
+      ext.classicalBazi =
+        (cl.mechanisms || []).map((m) => `${m.name}[${m.polarity}]`).join("、") || "結構平和無極端偏格";
+    } catch {
+      ext.classicalBazi = "未檢出特殊偏格";
+    }
+    try {
+      const hl = calculateHeluoLishu(bazi, gender, birthYear, currentYear);
+      const xtYao = hl.xiantianYuanTangYaoCi?.text || "";
+      const htYao = hl.houtianYuanTangYaoCi?.text || "";
+      ext.heluoLishu = `先天【${hl.xiantianHexagram?.name || ""}】(${hl.yuanTangLabel}${xtYao ? `：${xtYao.slice(0, 28)}` : ""})｜後天【${hl.houtianHexagram?.name || ""}】(${hl.houtianYuanTangLabel}${htYao ? `：${htYao.slice(0, 28)}` : ""})`;
+    } catch {
+      ext.heluoLishu = "未計算";
+    }
+    try {
+      const vd = detectVedicYogas(natal);
+      const yogas = (vd.yogas || []).slice(0, 4).map((y) => `${y.nameZh}(${y.category})`).join("、");
+      ext.vedicAstro = `恆星上升${vd.siderealLagnaSign}・恆星月${vd.siderealMoonSign}｜格局：${yogas || "無顯著偏格"}`;
+    } catch {
+      ext.vedicAstro = "未計算";
+    }
+    try {
+      const qz = calculateQizhengSiyu(reconstructedInput, natal);
+      ext.qizhengSiyu = `命宮${qz.mingGongSign}・命度${qz.mingDuMansion}(${qz.mingDuGroup})｜${qz.regime}`;
+    } catch {
+      ext.qizhengSiyu = "未計算";
+    }
+    try {
+      const kb = buildNatalKabbalahProfile(data);
+      ext.natalKabbalah = `核心質點【${kb.dominantSephirah?.sephirah?.zhName || ""}】｜修正課題：${kb.tikkunTitle || ""}`;
+    } catch {
+      ext.natalKabbalah = "未計算";
+    }
+    try {
+      const ad = buildAstroDeepAnalysis(natal, Math.max(1, currentYear - birthYear));
+      ext.astroDeep = `${ad.sect?.label || ""}｜命主星落${ad.chartRuler?.sign || ""}第${ad.chartRuler?.house || ""}宮`;
+    } catch {
+      ext.astroDeep = "未計算";
+    }
+    if (data.qimen) {
+      ext.qimenNatal = `${data.qimen.dunType}${data.qimen.juNumber}局・值符【${data.qimen.zhiFuStar}】・值使【${data.qimen.zhiShiDoor}】`;
+    }
+    extendedBlock = ext;
+  }
 
   const eastBlock = {
     bazi: {
@@ -85,6 +179,7 @@ export function buildAiPromptBundle(
       conflictSeverity: branchReport.severitySummary,
       gradedTensions,
       annualTransitCollisions,
+      dayMasterDamping: dampingProfile,
       ...(convVar ? { timeConventionVariance: convVar } : {}),
     },
     ziwei: {
@@ -117,6 +212,7 @@ export function buildAiPromptBundle(
       midheavenSign: natal.midheavenSign,
       elementsBalance: natal.elementsBalance,
       majorAspects: natal.aspects.slice(0, 8).map((a) => `${a.planetA}${a.type}${a.planetB}(orb ${a.orb}°)`),
+      tightHardAspects: dampingProfile.tightHardWestAspects,
     },
     humanDesign: {
       type: hd.type,
@@ -130,16 +226,19 @@ export function buildAiPromptBundle(
   };
 
   const structuredJson: Record<string, unknown> = {
-    schema: "genshu-ai-chart-pack/v2.2",
-    reasoningProtocol: "conditional-srp-3stage-combined",
+    schema: "genshu-ai-chart-pack/v2.3",
+    reasoningProtocol: "conditional-srp-3stage-tiered-damped",
     subject: userName,
     scope,
+    tierWeights: dampingProfile.tierWeights,
     ...(scope === "all" || scope === "east" ? eastBlock : {}),
     ...(scope === "all" || scope === "west" ? westBlock : {}),
+    ...(extendedBlock ? { tier3AuxiliaryEngines: extendedBlock } : {}),
+    ...(multiYearReport ? { multiYearEventSignals: multiYearReport } : {}),
   };
 
   const mdLines: string[] = [
-    `# GENSHU · 玄樞｜${userName}・標準化精算命盤上下文包（八字 × 紫微雙盤合推厚盤，請直接引用以下確定性數據，勿自行重排）`,
+    `# GENSHU · 玄樞｜${userName}・分層加權標準化精算命盤上下文包（v2.3，請直接引用以下確定性數據，勿自行重排）`,
     "",
   ];
 
@@ -164,9 +263,10 @@ export function buildAiPromptBundle(
         : ["- 本年度三代（生年／大限／流年）四化未見同宮重疊沖忌，整體運限節奏平穩。"];
 
     mdLines.push(
-      "## 東方體系（八字 × 紫微斗數厚盤）",
+      "## Tier 1：核心底盤（八字 × 紫微斗數厚盤・最高權重 65%）",
       `- **八字四柱**：年柱 ${eastBlock.bazi.fourPillars.year} / 月柱 ${eastBlock.bazi.fourPillars.month} / 日柱 ${eastBlock.bazi.fourPillars.day} / 時柱 ${eastBlock.bazi.fourPillars.hour}（生肖：${eastBlock.bazi.zodiac}）`,
       `- **日主與喜忌**：${eastBlock.bazi.dayMaster}｜喜用神：${eastBlock.bazi.xiYong.join("、")}｜忌神：${eastBlock.bazi.jiShen.join("、")}｜格局：${eastBlock.bazi.pattern}`,
+      `- **日主阻尼校準**：${dampingProfile.antiOverfitAdvisory}`,
       `- **刑沖合害定級（3 級制）**：${branchReport.severitySummary.headline}（明細：${highSeverityText}）`,
       ...(convVar && (convVar.hourPillarVaries || convVar.dayPillarVaries)
         ? [
@@ -196,21 +296,46 @@ export function buildAiPromptBundle(
 
   if (scope === "all" || scope === "west") {
     mdLines.push(
-      "## 西方體系（西洋星盤 × 人類圖）",
+      "## Tier 2：性格動機與人際交叉印證（西洋星盤 × 人類圖・權重 25%）",
       `- **西洋三主軸**：太陽 ${westBlock.natalChart.sunSign}｜月亮 ${westBlock.natalChart.moonSign}｜上升 ${westBlock.natalChart.ascendantSign}｜天頂 ${westBlock.natalChart.midheavenSign}`,
       `- **主要相位**：${westBlock.natalChart.majorAspects.join("；")}`,
+      ...(westBlock.natalChart.tightHardAspects.length > 0
+        ? [`- **高張力緊密硬相位（orb <= 2.5°）**：${westBlock.natalChart.tightHardAspects.join("；")}`]
+        : []),
       `- **人類圖配置**：${westBlock.humanDesign.type}｜人生角色 ${westBlock.humanDesign.profile}｜內在權威 ${westBlock.humanDesign.authority}｜策略 ${westBlock.humanDesign.strategy}`,
       `- **輪迴交叉與通道**：${westBlock.humanDesign.incarnationCross}｜已接通通道：${westBlock.humanDesign.channels.join("、") || "無固定通道"}`,
       ""
     );
   }
 
+  if (extendedBlock) {
+    mdLines.push(
+      "## Tier 3：多系輔助佐證（權重上限 10%，僅作共鳴驗證，嚴禁蓋過 Tier 1 日主強弱與阻尼底盤）",
+      `- **古典八字機制**：${extendedBlock.classicalBazi}`,
+      `- **河洛理數**：${extendedBlock.heluoLishu}`,
+      `- **印度吠陀占星**：${extendedBlock.vedicAstro}`,
+      `- **七政四餘**：${extendedBlock.qizhengSiyu}`,
+      `- **本命卡巴拉**：${extendedBlock.natalKabbalah}`,
+      `- **西洋深度占星**：${extendedBlock.astroDeep}`,
+      ...(extendedBlock.qimenNatal ? [`- **奇門本命局**：${extendedBlock.qimenNatal}`] : []),
+      ""
+    );
+  }
+
+  if (multiYearReport && multiYearReport.promptSummaryLines.length > 0) {
+    mdLines.push(
+      `## 多年份確定性流年碰撞 × 紫微三層疊宮預計算（${multiYearReport.candidateYears.join("、")}）`,
+      ...multiYearReport.promptSummaryLines,
+      ""
+    );
+  }
+
   mdLines.push(
-    "## 條件式三階段結構化推理協議與雙盤互證（Conditional SRP × Combined）",
-    "- **觸發條件**：若提問涉及「流年運勢、大運轉折、學業／考試／升遷時機或重大決策」，請完整執行以下三階段；若僅屬靜態性格或基礎六親印象，請保持簡潔直觀，避免過度套用刑沖雜訊。",
-    "1. **量化掃描（Quantitative Scan）**：先核對日主強弱、喜用忌神與大運流年切入點，同時對照紫微核心六宮三方四正與生年四化，不憑單一神煞驟下結論。",
-    "2. **衝突定級與疊宮鎖定（Severity & Overlay）**：八字優先鎖定第 2／3 級緊貼沖刑與流年一字雙沖／伏吟；紫微優先鎖定三代疊忌與祿忌交戰宮位。",
-    "3. **應象映射、雙盤互證與反戲劇化校準（Event Mapping × Cross-Verification）**：八字與紫微結論一致時提高採信度；分歧時比較何者證據更直接具體。避免偏向最長、最具戲劇性的極端推論，優先給出貼合現實生活節奏的精準判斷。"
+    "## 條件式三階段結構化推理與主從反過擬合協議（Conditional SRP × Tiered v2.3）",
+    "- **主從權重鐵律**：Tier 1（八字日主強弱、喜忌、+rel. 沖刑、紫微四化疊宮）佔 65%；Tier 2（西洋星盤緊密相位、人類圖）佔 25%；Tier 3（吠陀／奇門／河洛／七政／卡巴拉）總計上限 10%。當 Tier 1 顯示身弱逢官殺或財多身弱時，嚴禁因 Tier 3 出現多個強勢格局而高估創業或冒險衝動。",
+    "1. **量化掃描（Quantitative Scan）**：先核對日主強弱、阻尼係數、喜用忌神與大運流年切入點，同時對照紫微核心六宮三方四正與生年四化。",
+    "2. **衝突定級與多年份疊宮鎖定（Severity & Multi-Year Overlay）**：優先鎖定第 2／3 級緊貼沖刑、伏吟、天剋地沖與紫微三代疊忌／雙祿共振，直接引用上方預計算數據，勿自行心算歷史干支。",
+    "3. **應象映射與反戲劇化校準（Event Mapping & Anti-Dramatic Grounding）**：避免偏向最長、最具戲劇性或過度強勢的選項，優先給出貼合現實生活節奏與日主承載力的精準判斷。"
   );
 
   return {

@@ -1,5 +1,18 @@
 # Changelog
 
+## [v12.39] - 2026-12-17
+### BaziQA 2022–2026 實證結論落地：無 LLM 多年份事件激發引擎、日主承壓阻尼與三層加權匯出（v2.3）
+- **新增零 LLM 多年份確定性事件激發與日主承壓阻尼引擎（`baziMultiYearEventEngine.ts`）**：
+  - 依 `BaziQA 2022–2023` 開發集特徵實證（真實事件年 `sev` 高 `+0.312`、L3 天剋地沖／伏吟／三刑達 `2.16×`、流年 `+rel.` 碰撞數高 `+0.342`、紫微高壓疊忌高 `+0.085`，確立「無沖不動、疊忌引事」物理原則），實作 `evaluateMultiYearEventSignals` 逐年預計算八字 `+rel.` 碰撞、3 級衝突定級、紫微三代疊宮四化、運勢 K 線與河洛流年卦，輸出統一 `eventActivationScore`（0–100）與七大領域分數（以 `0.80 × eventActivationScore` 為主軸骨架搭配領域微調）。
+  - 盲測驗證（完全未見之 `BaziQA 2024–2026` 保留集 26 題年份事件題）：無 LLM 確定性年份鎖定準確率由舊版基準 `28.0%`（`7/25`）提升至 **`38.5%`（`10/26`，`+10.5` 個百分點）**；跨 `2022–2026` 全量 53 題年份題達 **`32.1%`（`17/53`）**。
+  - 實作 `computeDayMasterDampingProfile` 日主承壓阻尼（`dampingFactor` `0.72–1.00`）與三層權重鎖定（Tier 1 八字×紫微底盤 `65%`／Tier 2 星盤緊硬相位×人類圖 `25%`／Tier 3 多系輔助上限 `10%`），於 `BaziQA 2022–2026` 40 份真實命盤中觸發 `19/40`（`47.5%`）承壓防過擬合校準。
+- **全盤解析引擎接入日主承壓阻尼（`overallSynthesisEngine.ts`）**：
+  - `buildMasterSynthesis` 正式接入 `computeDayMasterDampingProfile`，身弱承壓或官殺／財洩／原局 L3 沖刑過重時自動對事業推進分套用阻尼係數，並於 `honestVerdict.hardTruth` 附掛具名校準提醒，消除「過於強硬創業／領導」偏誤。
+- **AI 命盤上下文匯出升級 `genshu-ai-chart-pack/v2.3`（`aiChartExportEngine.ts`、`AiChartExportCard.tsx`）**：
+  - 導入 `conditional-srp-3stage-tiered-damped` 協議，明確分離 Tier 1（65%＋日主阻尼）、Tier 2（25%＋容許度 ≤ 2.5° 緊硬相位）與 Tier 3（10% 上限：古典八字、河洛、吠陀、七政、卡巴拉、深度占星、奇門，純文字清洗零 `[object Object]`），並支援選填 `candidateYears[]` 自動輸出多年份逐柱碰撞與紫微三層疊宮預計算矩陣。
+- **補齊回歸測試與匯出索引（`index.ts`、`01-classic-engines.mjs`）**：
+  - 於 `src/lib/engines/index.ts` 匯出 `baziMultiYearEventEngine` 與 `aiChartExportEngine`，並於 Test #77 補齊 `v2.3` Schema、日主承壓阻尼、多年份事件激發與零 `[object Object]` 斷言。
+
 ## [v12.38] - 2026-12-17
 ### BaziQA 2024–2026 實盤基準檢核、全盤解析整合與八字／紫微宮位檢視器升級
 - **BaziQA 2024–2026 真實命盤實測基準（24 命例、120 真題）**：

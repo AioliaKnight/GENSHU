@@ -55,7 +55,7 @@ All 20 canonical studio modules render through `src/app/[module]/page.tsx` and `
 
 | Layer | Module Key (`/[module]`) | Primary UI Panel (`src/components/panels/`) | Core Engine(s) (`src/lib/engines/`) | Primary DB(s) (`src/lib/data/`) |
 | :--- | :--- | :--- | :--- | :--- |
-| **01 · 總論層** | `overview` | `OverviewPanel.tsx` | `overallSynthesisEngine.ts`, `multiSystemEngine.ts` | `vernacularNarrativeDB.ts`, `editorialCommentaryDB.ts`, `palaceAndTransitNarrativeDB.ts` |
+| **01 · 總論層** | `overview` | `OverviewPanel.tsx` | `overallSynthesisEngine.ts`, `multiSystemEngine.ts`, `baziMultiYearEventEngine.ts` | `vernacularNarrativeDB.ts`, `editorialCommentaryDB.ts`, `palaceAndTransitNarrativeDB.ts` |
 | **01 · 總論層** | `personal` | `PersonalProfilePanel.tsx` | `personalProfileEngine.ts`, `overallSynthesisEngine.ts` | `personalPlaybookDB.ts`, `vernacularNarrativeDB.ts` |
 | **02 · 論證層** | `cross` | `CrossVerificationPanel.tsx` | `crossVerificationEngine.ts` (6×10 weighted matrix), `multiSystemEngine.ts` | `annualNarrativeDB.ts`, `vernacularNarrativeDB.ts` |
 | **02 · 論證層** | `kline` | `FortuneKLineChart.tsx` | `baziEngine.ts`, `klineQuantEngine.ts` (MA5/MA10 + Regime/Volatility) | `baziSixtyJiazi.ts`, `annualNarrativeDB.ts`, `actionAndNarrativePlaybookDB.ts` |
@@ -89,7 +89,7 @@ All endpoints are stateless, zero-LLM, and validated via `src/lib/apiGuard.ts`.
 | `/api/tarot` | `POST` | Deterministic / seeded 78-card Rider-Waite-Smith spreads + 3-axis pictorial interaction + Kabbalah projection. |
 | `/api/liuyao` | `POST` | Jingfang LiuYao NaJia hexagram casting, Six Relatives/Gods, YingQi timing, and Meihua Yishu. |
 | `/api/mcp` | `GET / POST` | Model Context Protocol (`2026-07-28`) JSON-RPC 2.0 tool discovery & deterministic execution endpoint. |
-| `/api/mcp-export` | `POST` | Structured Markdown / JSON chart export formatted for external AI assistants (`aiChartExportEngine.ts`). |
+| `/api/mcp-export` | `POST` | Structured Markdown / JSON chart export (`genshu-ai-chart-pack/v2.3`: Tier 1/2/3 weighting, Day-Master damping & optional multi-year `+rel.` matrix via `aiChartExportEngine.ts` & `baziMultiYearEventEngine.ts`). |
 | `/api/push/subscribe` | `POST` | Daily 15-second EMA micro-calibration push notification subscription endpoint. |
 | `/api/checkout` | `POST` | Subscription tier checkout skeleton (`src/lib/entitlements.ts`). |
 | `/api/health` | `GET` | Lightweight runtime health check & build metadata. |

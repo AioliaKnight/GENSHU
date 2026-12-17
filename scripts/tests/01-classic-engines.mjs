@@ -1702,7 +1702,28 @@ export async function run(ctx) {
     assert.equal(boundaryTst.conventionVariance?.hourPillarVaries, true, "Boundary-crossing birth must flag hourPillarVaries=true");
 
     // v12.37: Verify combined BaZi + ZiWei thick-chart pack (v2.2), palace-specific ZiWei self-hua & 3-layer overlay, and BaZi luck drilldown
-    assert.ok(jsonStr.includes('"genshu-ai-chart-pack/v2.2"'), "AI Export schema must be genshu-ai-chart-pack/v2.2");
+    assert.ok(jsonStr.includes('"genshu-ai-chart-pack/v2.3"'), "AI Export schema must be genshu-ai-chart-pack/v2.3");
+    assert.ok(jsonStr.includes('"dayMasterDamping"'), "AI Export JSON must include dayMasterDamping profile");
+    assert.ok(bundle.markdownPrompt.includes("日主阻尼校準"), "AI Export Markdown must include Day-Master Damping guidance");
+    assert.equal(bundle.markdownPrompt.includes("[object Object]"), false, "AI Export Markdown must never emit [object Object]");
+
+    // v12.39: Verify deterministic Zero-LLM multi-year event activation & Day-Master pressure damping
+    const { computeDayMasterDampingProfile, evaluateMultiYearEventSignals } = await import("@/lib/engines/baziMultiYearEventEngine");
+    const damping = computeDayMasterDampingProfile(res);
+    assert.ok(damping.dampingFactor >= 0.72 && damping.dampingFactor <= 1.0, "dampingFactor must stay in [0.72, 1.00]");
+    assert.equal(damping.tierWeights.tier1Chassis, 0.65, "Tier 1 chassis weight must be 0.65");
+    assert.equal(damping.tierWeights.tier2CrossCheck, 0.25, "Tier 2 cross-check weight must be 0.25");
+    assert.equal(damping.tierWeights.tier3AuxiliaryCap, 0.10, "Tier 3 auxiliary cap must be 0.10");
+
+    const multiYear = evaluateMultiYearEventSignals(res, [2024, 2025, 2026]);
+    assert.equal(multiYear.rows.length, 3, "Multi-year evaluator must return 3 year rows");
+    assert.ok(Boolean(multiYear.topActivatedYear && [2024, 2025, 2026].includes(multiYear.topActivatedYear.year)), "topActivatedYear must be one of candidateYears");
+    for (const yr of multiYear.rows) {
+      assert.ok(yr.eventActivationScore >= 0 && yr.eventActivationScore <= 100, "eventActivationScore must be in 0..100");
+    }
+    const multiBundle = buildAiPromptBundle(res, "緣主", "all", { candidateYears: [2024, 2025, 2026], includeExtendedEngines: true });
+    assert.ok(multiBundle.markdownPrompt.includes("多年份確定性流年碰撞"), "Multi-year AI Export must include multi-year collision matrix");
+    assert.equal(multiBundle.markdownPrompt.includes("[object Object]"), false, "Multi-year extended AI Export must never emit [object Object]");
     assert.ok(bundle.markdownPrompt.includes("紫微核心六宮三方四正會照"), "AI Export must include ZiWei tri-square thick layer");
     assert.ok(bundle.markdownPrompt.includes("紫微本命 × 大限 × 流年疊宮四化交會"), "AI Export must include ZiWei 3-layer SiHua overlay");
     const { analyzeZiWeiFlyingStarMaster } = await import("@/lib/engines/ziweiFlyingStarMasterEngine");

@@ -23,6 +23,7 @@ import {
   computeTransitNatalCollisions,
 } from "./baziInteractionsEngine";
 import { analyzeZiWeiFlyingStarMaster } from "./ziweiFlyingStarMasterEngine";
+import { computeDayMasterDampingProfile } from "./baziMultiYearEventEngine";
 import { composeTemporalLayerSynthesis } from "../data/temporalLayerNarrativeDB";
 import type {
   BaziResult,
@@ -186,6 +187,12 @@ export function buildMasterSynthesis(params: {
     daYunGanZhi: currentDaYun?.ganZhi,
   });
   const zwFlying = analyzeZiWeiFlyingStarMaster(ziwei);
+  const dampingProfile = computeDayMasterDampingProfile({
+    bazi,
+    ziwei,
+    natalChart,
+    humanDesign,
+  });
   const spouseOverlay = zwFlying.layeredOverlays.find((o) => o.palaceName === "夫妻宮");
   const spouseSelfJi = zwFlying.outwardSelfHua.some((x) => x.palaceName === "夫妻宮" && x.mutagen === "忌");
   const daySlot = annualCollision.slots.find((sl) => sl.pillarLabel === "日柱");
@@ -210,7 +217,10 @@ export function buildMasterSynthesis(params: {
         (dm.strengthScore >= 35 && dm.strengthScore <= 72 ? 14 : 6) +
         (ziwei.patternBadges.length >= 2 ? 8 : 4))
   );
-  const careerScore = clamp(careerCross?.weightedScore ?? 70);
+  const rawCareerScore = clamp(careerCross?.weightedScore ?? 70);
+  const careerScore = dampingProfile.isDamped
+    ? clamp(Math.round(rawCareerScore * (0.55 + 0.45 * dampingProfile.dampingFactor)))
+    : rawCareerScore;
   const wealthScore = clamp(wealthCross?.weightedScore ?? 68);
   const relationshipScore = clamp(relCross?.weightedScore ?? 68);
   const resilienceScore = clamp(
@@ -463,7 +473,7 @@ export function buildMasterSynthesis(params: {
         ? "中立直斷：機會與摩擦並存（須控風險）"
         : "中立直斷：潛力紮實、勝負全看紀律",
     brightSide: `真正能幫你拉開差距的明牌有兩張：一是【${dm.gan}${dm.element}・${dmEd.archetype}】搭【${dm.patternName}】與紫微【${ziwei.patternBadges[0]}】——${patEd.upside} 二是 ${targetYear} 年在【${peakMonths.slice(0, 2).map((m) => `${m.monthName}${m.ganZhi}`).join("、") || "喜用旺月"}】能量高度集中，搭配人類圖【${humanDesign.type}】策略，能打出高溢價代表作。`,
-    hardTruth: `但把醜話說在前面：${dmEd.shadow} 加上格局本身暗傷——${patEd.downside} 今年（${targetYear}）還要直面忌神【${dm.jiShen.join("、")}】與紫微壓力 ${pressureScore}/100${taiSuiTypes.length ? `（並逢${taiSuiTypes[0]}）` : ""}${divergentCount > 0 ? `、以及跨體系 ${divergentCount} 項矛盾拉扯` : ""}；若順風時貪快擴張或在守成月硬扛，前功很容易吐回一半。`,
+    hardTruth: `但把醜話說在前面：${dmEd.shadow} 加上格局本身暗傷——${patEd.downside} 今年（${targetYear}）還要直面忌神【${dm.jiShen.join("、")}】與紫微壓力 ${pressureScore}/100${taiSuiTypes.length ? `（並逢${taiSuiTypes[0]}）` : ""}${divergentCount > 0 ? `、以及跨體系 ${divergentCount} 項矛盾拉扯` : ""}；若順風時貪快擴張或在守成月硬扛，前功很容易吐回一半。${dampingProfile.isDamped ? ` 另經主從阻尼校準（${dampingProfile.calibratedTemperamentTag}）：${dampingProfile.pressureFlags.slice(0, 2).join("、")}，切忌因局部強勢星象而盲目放大風險或強行創業。` : ""}`,
     decisiveConclusion: `最終總斷：${patEd.verdict.replace(/^直斷：/, "")} ${targetYear} 年定性為【${currentPhaseTag}】——${
       currentPhaseTag === "順風擴張期"
         ? "該攻就攻、主戰場別手軟，但每次獲利立刻抽三成落袋鎖利。"
