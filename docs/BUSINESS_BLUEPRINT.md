@@ -2,7 +2,7 @@
 
 > **文件定位**：面向創辦人戰略決策、策略合作夥伴與早期投資人（Angel / Pre-Seed / Seed）之機構級商業營運與募資計畫書  
 > **對應基準**：GENSHU · 玄樞 `v12.05`（CIS v6.2｜確定性天文引擎｜69 座古典與實戰原典庫 2.52 MB / 36,843 行｜13,073 康熙正字庫｜三頁分層架構 `/home` × `/` × `/brand`｜書房三靈獸陪伴與定心打卡系統｜八字三層歲運穿透與五階用神決策樹）  
-> **關聯文件**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌識別憲章 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [12 頁募資簡報講稿 (`PITCH_DECK_SCRIPT.md`)](./PITCH_DECK_SCRIPT.md) ｜ [線上可列印簡報 (`public/pitch/index.html`)](../public/pitch/index.html) ｜ [技術架構總覽 (`ARCHITECTURE.md`)](../ARCHITECTURE.md) ｜ [全平台登入・金流・App 落地規劃 (`PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)
+> **關聯文件**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌識別指南 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [12 頁募資簡報講稿 (`PITCH_DECK_SCRIPT.md`)](./PITCH_DECK_SCRIPT.md) ｜ [線上可列印簡報 (`public/pitch/index.html`)](../public/pitch/index.html) ｜ [技術架構總覽 (`ARCHITECTURE.md`)](../ARCHITECTURE.md) ｜ [全平台登入・金流・App 落地規劃 (`PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)
 
 ---
 
@@ -230,7 +230,7 @@
 | :--- | :--- | :--- |
 | **Day 1–30**<br>收費閉環與智財啟動 | 1. 依 `PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md` 接通 Supabase 登入＋藍新／Paddle 結帳。<br>2. 建立 PostHog / Plausible 轉換漏斗（訪問 → 排盤 → 破冰買斷 → Pro 訂閱 → D14/D30 留存）。<br>3. 送出 `GENSHU · 玄樞` 台灣商標註冊申請。 | 可真實刷卡收費之正式上線網站、即時數據儀表板、商標受理憑證 |
 | **Day 31–60**<br>首批付費與種子導師 | 1. 啟動 Threads / IG 日更策展，測試 3 組主題（東西反差、雙人合盤、節氣生存指南）。<br>2. 招募 20–30 位 Founding Master 免費試用並產出署名命書案例。<br>3. 跑出首波 **100+ 真實付費用戶**與 20+ 深度用戶證言。 | 首 60 天真實交易流水報表、實測 CAC / 轉換率 / D14 留存曲線、顧問推薦背書 |
-| **Day 61–90**<br>Data Room 定稿與路演 | 1. 更新 12 頁 Pitch Deck 與 `public/pitch/index.html` 納入前 60 天實測數據。<br>2. 整理完整線上 Data Room（本藍圖、財務試算表、CIS 憲章、技術架構、實測數據）。<br>3. 鎖定 25–40 位對口投資人（文化科技、Consumer SaaS、台日跨境天使基金）展開首輪路演。 | 12 頁投資人簡報、動態財務模型試算表、完整 Data Room 連結 |
+| **Day 61–90**<br>Data Room 定稿與路演 | 1. 更新 12 頁 Pitch Deck 與 `public/pitch/index.html` 納入前 60 天實測數據。<br>2. 整理完整線上 Data Room（本藍圖、財務試算表、CIS 品牌識別指南、技術架構、實測數據）。<br>3. 鎖定 25–40 位對口投資人（文化科技、Consumer SaaS、台日跨境天使基金）展開首輪路演。 | 12 頁投資人簡報、動態財務模型試算表、完整 Data Room 連結 |
 
 ---
 

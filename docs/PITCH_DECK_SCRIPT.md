@@ -1,7 +1,7 @@
 # GENSHU · 玄樞｜12 頁投資人募資簡報完整文案與口語講稿（Pre-Seed / Angel Pitch Deck v2.0）
 
 > **搭配線上可列印簡報**：[`public/pitch/index.html`](../public/pitch/index.html)（部署後可私密瀏覽 `/pitch/index.html`，支援鍵盤翻頁、`N` 鍵展開講者備忘、陽／陰雙主題切換，以及 `Cmd + P` 輸出 16:9 橫式 PDF）  
-> **核心數據來源**：[完整商業藍圖 v2.0 (`BUSINESS_BLUEPRINT.md`)](./BUSINESS_BLUEPRINT.md) ｜ [品牌識別憲章 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [全倉文件總索引 (`docs/README.md`)](./README.md)  
+> **核心數據來源**：[完整商業藍圖 v2.0 (`BUSINESS_BLUEPRINT.md`)](./BUSINESS_BLUEPRINT.md) ｜ [品牌識別指南 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [全倉文件總索引 (`docs/README.md`)](./README.md)  
 > **建議簡報節奏**：Demo Day 快速路演 **5 分鐘**（每頁約 25 秒）；一對一合夥人會議 **12 分鐘**（每頁約 55 秒＋預留 15–20 分鐘深度 Q&A）。
 
 ---

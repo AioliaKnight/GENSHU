@@ -2,6 +2,11 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v12.07] - 2026-12-17
+### Docs / Brand Guidelines Overhaul
+- **全面改寫與升級《品牌識別指南與設計系統》(`BRAND_CIS.md`)**：以資深品牌規劃與視覺指導視角重整全篇語氣，全面去除「憲章」、「鐵律」等生硬語彙並統一改稱「品牌識別指南」、「設計原則」與「視覺準則」；增補「品牌語氣四維光譜（清醒而不冷漠／直白而不宿命／博學而不賣弄／克制而不空洞）」、「插畫與品牌形象攝影藝術指導（Art Direction）」、「對外品牌溝通標準話術（10s／30s／60s／EN）」與「單列融合西元年流年控制」規範。
+- **全倉文件命名一致化**：同步將 `README.md`、`docs/README.md`、`docs/BUSINESS_BLUEPRINT.md`、`docs/PITCH_DECK_SCRIPT.md`、`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md` 中之「品牌識別憲章／CIS 憲章」全面更正為「品牌識別指南」。
+
 ## [v12.06] - 2026-12-17
 ### Docs / Brand CIS
 - **新增對外品牌介紹標準話術 (`BRAND_CIS.md` §1.5)**：正式納入 10 秒一句話破冰版、30 秒生活口語與媒體版、60 秒投資人／商業合作版、英文國際標準版及四大對外溝通黃金錨點，統一全通路對外品牌口徑。

@@ -2,7 +2,7 @@
 
 > **適用對象**：產品設計、前端工程師、AI 開發代理與品牌內容策展人。  
 > **單一程式碼事實來源**：[`src/lib/mascot/genshuTrioProfile.ts`](../src/lib/mascot/genshuTrioProfile.ts) · [`src/lib/mascot/mascotCompanionBank.ts`](../src/lib/mascot/mascotCompanionBank.ts) · [`src/lib/mascot/companionAchievements.ts`](../src/lib/mascot/companionAchievements.ts) · [`src/components/home/CompanionDockCard.tsx`](../src/components/home/CompanionDockCard.tsx) · [`src/components/home/MindSettlingRitualModal.tsx`](../src/components/home/MindSettlingRitualModal.tsx) · [`src/components/home/SettlingAchievementsModal.tsx`](../src/components/home/SettlingAchievementsModal.tsx)。  
-> **相關規範**：[品牌識別憲章 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [專案文件總索引 (`docs/README.md`)](./README.md) ｜ [AI 開發者全庫導覽 (`docs/AI_DEVELOPER_GUIDE.md`)](./AI_DEVELOPER_GUIDE.md)。
+> **相關規範**：[品牌識別指南 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [專案文件總索引 (`docs/README.md`)](./README.md) ｜ [AI 開發者全庫導覽 (`docs/AI_DEVELOPER_GUIDE.md`)](./AI_DEVELOPER_GUIDE.md)。
 
 ---
 
