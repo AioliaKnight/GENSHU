@@ -36,6 +36,7 @@ import { ArchivalSpecStamp, EditorialTierRail } from "@/components/common/Editor
 import { SongFolioRunningLine } from "@/components/common/EditorialPrimitives";
 import { HumanManualCard } from "@/components/panels/overview/HumanManualCard";
 import { PlainNarrativeCompanionCard } from "@/components/panels/overview/PlainNarrativeCompanionCard";
+import { RealLifeCalibrationCard } from "@/components/panels/overview/RealLifeCalibrationCard";
 import { SchoolConflictArbitrationChamber } from "@/components/common/SchoolConflictArbitrationChamber";
 import { ReadingLensToggle, useReadingLens } from "@/components/common/ReadingLensToggle";
 import { ProSignalTelemetryDeck } from "@/components/common/ProSignalTelemetryDeck";
@@ -712,6 +713,9 @@ export function MasterOverviewPanel({
                   setStrategySubTab("roadmap");
                 }}
               />
+            )}
+            {syn.realLifeCalibration && showNarrative && (
+              <RealLifeCalibrationCard report={syn.realLifeCalibration} />
             )}
             {syn.fourActNarrative?.everydayStory && showNarrative && (
               <div className="editorial-callout callout-gold space-y-2">

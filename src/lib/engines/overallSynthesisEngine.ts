@@ -24,6 +24,7 @@ import {
 } from "./baziInteractionsEngine";
 import { analyzeZiWeiFlyingStarMaster } from "./ziweiFlyingStarMasterEngine";
 import { computeDayMasterDampingProfile } from "./baziMultiYearEventEngine";
+import { buildRealLifeCalibrationReport } from "./baziRealLifeCalibrationEngine";
 import { composeTemporalLayerSynthesis } from "../data/temporalLayerNarrativeDB";
 import type {
   BaziResult,
@@ -1222,6 +1223,15 @@ export function buildMasterSynthesis(params: {
       : undefined,
   };
 
+  const realLifeCalibration = buildRealLifeCalibrationReport({
+    bazi,
+    ziwei,
+    targetYear,
+    annualGanZhi: annualGZ,
+    annualGanTenGod,
+    annualZhiTenGod,
+  });
+
   return {
     overallScore,
     overallGrade,
@@ -1244,6 +1254,7 @@ export function buildMasterSynthesis(params: {
     temporalLayerNarrative,
     fourActNarrative,
     plainLanguageDigest,
+    realLifeCalibration,
     plainTextBrief: enrichedPlainTextBrief.replace(/。。+/g, "。"),
   };
 }

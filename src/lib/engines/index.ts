@@ -77,3 +77,4 @@ export * from "../renderers/shareCardRenderer";
 // 6. Living-Chart & Metaphysics-First v2.0 Unified Facade (direct canonical exports)
 export * from "./living-chart/livingChartFacade";
 export * from "./living-chart/livingChartBackup";
+export * from "./baziRealLifeCalibrationEngine";

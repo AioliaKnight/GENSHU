@@ -1735,6 +1735,16 @@ export async function run(ctx) {
     assert.equal(rm.length, 3, "threeYearRoadmap must have 3 years");
     assert.ok(rm.every((yr) => typeof yr.eventActivationScore === "number" && yr.eventActivationScore >= 18 && yr.eventActivationScore <= 98 && Boolean(yr.plainYearStory)), "Each roadmap year must carry eventActivationScore and plainYearStory");
     assert.equal(res.masterSynthesis.plainTextBrief.includes("。。"), false, "plainTextBrief must not contain double periods");
+
+    // v12.41: Verify BaziQA 2022–2026 real-life calibration engine (event-given-year domains, early-life origin, element stress & marriage 4-quadrant)
+    const rlc = res.masterSynthesis.realLifeCalibration;
+    assert.ok(Boolean(rlc), "masterSynthesis must include realLifeCalibration");
+    assert.equal(rlc.topTriggeredDomains.length, 3, "topTriggeredDomains must return top 3 ranked domains");
+    assert.equal(rlc.allDomains.length, 5, "allDomains must score all 5 real-life domains");
+    assert.ok(rlc.allDomains[0].score >= rlc.allDomains[4].score, "allDomains must be sorted descending by score");
+    assert.ok(["務實互助型", "獨立晚婚型", "現實磨合型", "高張力分合防線"].includes(rlc.marriageReality.quadrant), "Invalid marriage quadrant");
+    assert.ok(["高", "中", "低"].includes(rlc.elementStress.stressLevel), "Invalid element stress level");
+    assert.ok(rlc.earlyOrigin.learningPlainSummary.length > 20, "earlyOrigin learning summary must be substantive");
     assert.ok(bundle.markdownPrompt.includes("紫微核心六宮三方四正會照"), "AI Export must include ZiWei tri-square thick layer");
     assert.ok(bundle.markdownPrompt.includes("紫微本命 × 大限 × 流年疊宮四化交會"), "AI Export must include ZiWei 3-layer SiHua overlay");
     const { analyzeZiWeiFlyingStarMaster } = await import("@/lib/engines/ziweiFlyingStarMasterEngine");

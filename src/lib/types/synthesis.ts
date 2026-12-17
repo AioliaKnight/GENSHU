@@ -275,6 +275,7 @@ export interface MasterSynthesisReport {
   temporalLayerNarrative?: TemporalLayerNarrative;
   fourActNarrative?: FourActNarrativeDossier;
   plainLanguageDigest?: PlainLanguageDigest;
+  realLifeCalibration?: RealLifeCalibrationReport;
   plainTextBrief: string;
 }
 
@@ -554,4 +555,55 @@ export interface CompatibilityResult {
     summary: string;
   };
   overallAdvice?: string;
+}
+
+export interface RealLifeAnnualDomainItem {
+  key: "marriageHome" | "familyElders" | "wealthDebtRisk" | "healthMoodStress" | "careerMobility";
+  label: string;
+  score: number;
+  level: "高度有感" | "中度牽動" | "平穩觀察";
+  phenomenon: string;
+  trigger: string;
+  action: string;
+}
+
+export interface RealLifeEarlyOriginProfile {
+  earlyDaYunSummary: string;
+  learningTag:
+    | "早熟務實・易受環境牽動"
+    | "聰敏實作型（不喜死背）"
+    | "體系深耕型（利證照與進修）"
+    | "均衡實務型";
+  learningPlainSummary: string;
+  originSupportLevel: "穩定托底型" | "早年自力型" | "普通磨練型";
+  originPlainSummary: string;
+  familyStarNote: string;
+}
+
+export interface RealLifeElementStressAlert {
+  stressLevel: "高" | "中" | "低";
+  dominantElement: string;
+  weakestElement: string;
+  triggerSummary: string;
+  wellnessPlainAdvice: string;
+  boundaryNote: string;
+}
+
+export interface RealLifeMarriageQuadrantProfile {
+  quadrant: "務實互助型" | "獨立晚婚型" | "現實磨合型" | "高張力分合防線";
+  tensionScore: number;
+  realitySummary: string;
+  keyPitfall: string;
+  bestAction: string;
+  basisTags: string[];
+}
+
+export interface RealLifeCalibrationReport {
+  targetYear: number;
+  annualGanZhi: string;
+  topTriggeredDomains: RealLifeAnnualDomainItem[];
+  allDomains: RealLifeAnnualDomainItem[];
+  earlyOrigin: RealLifeEarlyOriginProfile;
+  elementStress: RealLifeElementStressAlert;
+  marriageReality: RealLifeMarriageQuadrantProfile;
 }
