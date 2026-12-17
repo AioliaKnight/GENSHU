@@ -1,4 +1,5 @@
 import type { ElementName } from "../types";
+import { MANDARIN_TONE_SUPPLEMENT } from "../data/mandarinToneSupplement";
 import {
   KANGXI_CHAR_DB,
   SIMPLIFIED_TO_TRADITIONAL_NAME_MAP,
@@ -175,6 +176,15 @@ const TONE_MAP: Record<string, 1 | 2 | 3 | 4> = {
   濯: 2, 濰: 2, 瀑: 4, 瀏: 2, 濾: 4, 瀉: 4, 瀋: 3, 瀆: 2, 瀛: 2, 瀝: 4, 瀟: 1, 瀨: 4, 瀧: 2, 灌: 4, 灑: 3, 灘: 1,
   灣: 1, 灤: 2, 霤: 4, 霧: 4, 霪: 2, 霸: 4, 霹: 1, 霾: 2, 靂: 4, 靉: 4, 靆: 4,
 };
+
+// 合併 11,252 字 Unicode Unihan 國語四聲擴充字典（保留手校 1,788 字優先權，總計 13,040 字）
+for (const tone of [1, 2, 3, 4] as const) {
+  for (const ch of MANDARIN_TONE_SUPPLEMENT[tone]) {
+    if (!TONE_MAP[ch]) {
+      TONE_MAP[ch] = tone;
+    }
+  }
+}
 
 // 10 verified Kangxi characters per element (100% matching KANGXI_CHAR_DB element)
 // Expanded pool guarantees 6 conflict-free recommendations even after filtering out Zodiac taboos!
