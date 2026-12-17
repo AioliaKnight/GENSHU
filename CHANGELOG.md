@@ -1,5 +1,13 @@
 # Changelog
 
+## [v12.27] - 2026-12-17
+### Predictive New Metaphysics Engine & Ultra-Minimal Pure White 3D Forecast Console
+- **3 Core Predictive Algorithms (`src/lib/engines/living-chart/predictiveForecastEngine.ts`)**:
+  - **Online Hedge / Multiplicative Weights Meta-Learner (`computeOnlineHedgeWeights`)**: Tracks proper Brier quadratic loss across 4 forecasting tracks (BaZi, ZiWei, Western Transits, Personal Rhythm) from verified outcomes and dynamically evolves personalized system weights.
+  - **30-Day Multi-Scale Event Hazard & Kuramoto Phase Resonance Timeline (`compute30DayHazardTimeline`)**: Computes continuous 30-day probabilities across 3 actionable domains (`順風突破`, `人際摩擦`, `能量低谷`) weighted by live Online Hedge weights and cross-scale Kuramoto synchronization.
+  - **Falsifiable Forecast Verification Loop (`buildPredictiveForecastBundle`)**: Generates 3 concrete, dated short-term predictions with 1-tap `準 / 偏 / 無` verification that persists locally and immediately updates system weights and accuracy metrics.
+- **Ultra-Minimal Pure White 3D Forecast Console (`src/components/panels/living-chart/PureWhite3DForecastStage.tsx`, `LivingChartLabPanel.tsx`)**: Mounted at the top of `01 · 未來預測` with a sculpted pure-white 3D 30-day interactive ribbon (click/drag any day to inspect forecast & cue), 3 one-tap verification cards, and 4 live self-learning system weight bars, while tucking legacy deep analytical cards behind a clean progressive-disclosure toggle to eliminate visual clutter.
+
 ## [v12.26] - 2026-12-17
 ### Living-Chart Lab Complete Rebuild: Prediction-First Architecture & Pure White Architectural 3D UI
 - **Pure White Architectural 3D Stage (`src/app/globals.css`, `LivingChartLabPanel.tsx`, `InteractiveCosmicField.tsx`)**: Rebuilt `.living-lab-stage` into a museum-grade pure white porcelain & frosted alabaster 3D environment (`#ffffff` pure white canvas, `#f7f7f5` sculpted surfaces, `#111111` ink-black editorial typography, crisp `1px` architectural hairlines, surgical `#2c6b63` celadon & `#9a7432` champagne-gold focal accents, zero exterior `box-shadow`, zero impact on other routes).

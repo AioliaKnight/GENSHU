@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { LivingChart3DObservatoryHero } from "@/components/panels/living-chart/LivingChart3DObservatoryHero";
 import { Radar3DHologramCanvas, QuantumWave3DCanvas } from "@/components/panels/living-chart/LivingChart3DPrimitives";
+import { PureWhite3DForecastStage } from "@/components/panels/living-chart/PureWhite3DForecastStage";
 import { InteractiveCosmicField } from "@/components/common/InteractiveCosmicField";
 import { LivingChartPsychSuiteCard } from "@/components/panels/living-chart/LivingChartPsychSuiteCard";
 import {
@@ -135,6 +136,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   }, [analysis.bazi]);
 
   const [activeTab, setActiveTab] = useState<UnifiedLabTab>("radar");
+  const [showDeepForecastTools, setShowDeepForecastTools] = useState(false);
   const [checkupSubTab, setCheckupSubTab] = useState<"structure" | "wellbeing" | "all">("all");
   const [radarSubView, setRadarSubView] = useState<"overview" | "decisions" | "rhythm">("overview");
   const [showLegacyPsychLab, setShowLegacyPsychLab] = useState(false);
@@ -576,6 +578,25 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       )}
 
       {activeTab === "radar" && (
+        <div className="space-y-5">
+      <PureWhite3DForecastStage
+        analysis={analysis}
+        living={living}
+        cosinor={cosinor}
+      />
+
+      {/* Progressive Disclosure Toggle: Keep primary view ultra-clean unless user requests deep cards */}
+      <div className="flex justify-center">
+        <button
+          type="button"
+          onClick={() => setShowDeepForecastTools((v) => !v)}
+          className="rounded-full border border-black/14 bg-white hover:border-black/35 px-4 py-1.5 text-xs font-medium text-[#111111] transition-colors cursor-pointer"
+        >
+          {showDeepForecastTools ? "收合進階深度分析" : "展開進階深度分析（6D 稜柱・七日波形・決策沙盤）"}
+        </button>
+      </div>
+
+      {showDeepForecastTools && (
         <div className="space-y-6">
       <LabPillarJumpBar tab="radar" />
       {/* Privacy & Sub-View Focus Switcher */}
@@ -1306,6 +1327,9 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       <NsCmV9FrontierCard analysis={analysis} living={living} />
 
       </div>
+      )}
+
+        </div>
       )}
 
           <LabPillarFooterNav currentTab="radar" onSelectTab={handleSelectTab} />
