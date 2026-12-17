@@ -4,6 +4,7 @@ import { scrollPageToTop } from "@/lib/urlSync";
 
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { animate, m, useDragControls, useMotionValue, useTransform, type PanInfo } from "framer-motion";
 import { BrandEmblem, BrandLockup } from "@/components/common/BrandEmblem";
 import { STUDIO_ROUTES } from "@/lib/seoRoutes";
@@ -378,6 +379,11 @@ export function MobileBottomNav({
 }) {
   const { homeHref, isAppContext } = usePreferredHomeHref();
   const [openDrawer, setOpenDrawer] = useState<MobileDrawerId | null>(null);
+  const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
+
+  useEffect(() => {
+    setPortalTarget(document.body);
+  }, []);
   const isAllDrawerOpen = openDrawer === "all";
   const dragControls = useDragControls();
   const sheetY = useMotionValue(0);
@@ -505,7 +511,7 @@ export function MobileBottomNav({
     );
   };
 
-  return (
+  const dockContent = (
     <>
       {/* Native App-Style GENSHU Bottom-Sheet Sub-Navigation Drawer (Vaul-Inspired Physics Swipe-to-Dismiss) */}
       {openDrawer && (
@@ -722,7 +728,7 @@ export function MobileBottomNav({
       {/* Bespoke 5-Column Song Archival Bottom Dock — ALL 5 Slots Open Sub-Navigation Drawers */}
       <nav
         aria-label="手機底部導覽列"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 mobile-dock-glass backdrop-blur-xl [transform:translate3d(0,0,0)] pb-[max(0.45rem,env(safe-area-inset-bottom))] no-print select-none"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 mobile-dock-glass backdrop-blur-xl pb-[max(0.45rem,env(safe-area-inset-bottom))] no-print select-none"
       >
         <div className="grid grid-cols-5 gap-1 px-2 pt-1.5 pb-1">
           {/* 1st Slot: Unified APP Home (/home) across both APP & Standard Studio */}
@@ -840,4 +846,6 @@ export function MobileBottomNav({
       </nav>
     </>
   );
+
+  return portalTarget ? createPortal(dockContent, portalTarget) : dockContent;
 }

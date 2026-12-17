@@ -963,8 +963,8 @@ export function LandingPageClient() {
 
       {/* Mobile Sticky Thumb-Zone CTA Bar */}
       <div
-        className={`md:hidden fixed inset-x-0 bottom-0 z-40 px-4 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] bg-[var(--bg-page)]/92 backdrop-blur-xl border-t border-[var(--border-subtle)] transition-transform duration-300 ${
-          showMobileDock ? "translate-y-0" : "translate-y-full"
+        className={`md:hidden fixed inset-x-0 bottom-0 z-40 px-4 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] mobile-dock-glass backdrop-blur-xl transition-transform duration-300 ${
+          showMobileDock ? "" : "translate-y-full pointer-events-none"
         }`}
       >
         <div className="flex items-center gap-2.5 max-w-md mx-auto">

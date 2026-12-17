@@ -2,6 +2,16 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.92] - 2026-12-17
+
+### Fixed — iOS Safari Floating Bottom Dock Gap & Mobile Fixed-Layer Compositing
+- **Eliminated iOS Safari Floating Bottom Navigation Gap (`MobileBottomNav.tsx`, `globals.css`)**:
+  - Portaled `MobileBottomNav` directly to `document.body` so ancestor `overflow-x: clip` wrappers in `AppHomeClient` and `StudioAppClient` never interfere with WebKit's native fixed-bottom viewport anchoring.
+  - Removed forced `[transform:translate3d(0,0,0)]` on fixed bottom elements (`MobileBottomNav.tsx`, `ScrollProgressChrome.tsx`) and active `translate-y-0` on `LandingPageClient`'s sticky CTA bar so iOS Safari's dynamic address bar (including Liquid Glass floating pill) keeps the bottom dock flush to the true visual viewport bottom.
+  - Added a `120px` downward `.mobile-dock-glass::after` bleed skirt matching the dock surface (Yang/Yin) to prevent raw background flashes during iOS rubber-band overscroll, and scoped `body { background-attachment: fixed }` to desktop (`>= 768px`) to prevent mobile Safari fixed-layer jank.
+- **Fixed Living Chart Mobile Sub-Nav Overlap (`LivingChartWorkspaceNav.tsx`)**:
+  - Lifted `LivingChartMobileBottomNav` to `bottom-[calc(4.65rem+env(safe-area-inset-bottom))]` so it sits cleanly above the 5-slot `MobileBottomNav` without overlapping.
+
 ## [v11.91] - 2026-12-17
 
 ### Polished — Full-Route Brand Consistency, Metadata Hygiene, Cross-Page Navigation & CIS v6.2 Zero-Shadow UI/UX

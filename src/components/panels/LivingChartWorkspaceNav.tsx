@@ -657,7 +657,7 @@ export function LivingChartMobileBottomNav({
   onSelectTab: (tab: UnifiedLabTab) => void;
 }) {
   return (
-    <div className="md:hidden fixed bottom-2.5 left-2.5 right-2.5 z-40 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-1.5 py-1.5">
+    <div className="md:hidden fixed bottom-[calc(4.65rem+env(safe-area-inset-bottom))] left-2.5 right-2.5 z-30 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-1.5 py-1.5">
       <div className="grid grid-cols-4 gap-1">
         {PRIMARY_TABS.map((tab) => {
           const Icon = tab.icon;

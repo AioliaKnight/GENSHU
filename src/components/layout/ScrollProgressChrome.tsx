@@ -111,7 +111,7 @@ export function MobileBackToTopButton() {
       onClick={handleScrollTop}
       aria-label="回到頂部"
       title="回到頁面頂部"
-      className="fixed right-3.5 bottom-[calc(5.35rem+env(safe-area-inset-bottom))] md:right-6 md:bottom-6 z-30 w-11 h-11 md:w-auto md:h-10 md:px-3.5 rounded-full surface-card border border-[var(--accent-brand)]/45 hover:border-[var(--accent-brand)] flex items-center justify-center gap-1.5 tone-brand cursor-pointer touch-manipulation btn-tactile [transform:translate3d(0,0,0)] no-print"
+      className="fixed right-3.5 bottom-[calc(5.35rem+env(safe-area-inset-bottom))] md:right-6 md:bottom-6 z-30 w-11 h-11 md:w-auto md:h-10 md:px-3.5 rounded-full surface-card border border-[var(--accent-brand)]/45 hover:border-[var(--accent-brand)] flex items-center justify-center gap-1.5 tone-brand cursor-pointer touch-manipulation btn-tactile no-print"
     >
       <span className="relative inline-flex items-center justify-center w-6 h-6 shrink-0">
         <svg className="w-6 h-6 -rotate-90" viewBox="0 0 24 24" aria-hidden="true">
