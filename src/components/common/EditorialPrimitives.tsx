@@ -268,7 +268,7 @@ export interface SongFolioHeroProps {
   subtitle?: React.ReactNode;
   /** Optional leading icon element */
   icon?: React.ReactNode;
-  /** Optional classical folio colophon label (e.g., "卷四・子平八字", placed in Row 3) */
+  /** Optional classical folio colophon label (e.g., "卷五・子平八字", placed in Row 3) */
   sealLabel?: string;
   /**
    * Row 1 (優先・第一排): Interactive controls — expandable explainers (InfoExplainer),
@@ -299,6 +299,31 @@ export interface SongFolioHeroProps {
  *   Row 2: Pure Static Tags (`tags`)
  *   Row 3: Internal Reference Provenance (`sealLabel` · `eyebrow` · `meta`, auto-hidden on < 640px)
  */
+/**
+ * Canonical Song-edition running folio colophon line (卷一至卷二十統一眉標).
+ */
+export function SongFolioRunningLine({
+  label,
+  className = "",
+}: {
+  label: string;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`inline-flex items-center gap-2 text-[11px] font-serif-editorial font-semibold tracking-[0.16em] tone-gold ${className}`}
+    >
+      <span className="w-3.5 h-[1.5px] bg-[var(--accent-brand)]/75 shrink-0" aria-hidden="true" />
+      <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/85 shrink-0" aria-hidden="true" />
+      <span>{label}</span>
+      <span
+        className="w-7 h-[1px] bg-gradient-to-r from-[var(--accent-gold)]/45 to-transparent shrink-0"
+        aria-hidden="true"
+      />
+    </div>
+  );
+}
+
 export function SongFolioHero({
   eyebrow,
   title,
@@ -318,7 +343,7 @@ export function SongFolioHero({
 
   return (
     <section
-      className={`relative antique-frame archival-corner-frame rounded-xl p-3.5 sm:p-6 overflow-hidden ${className}`}
+      className={`relative antique-frame archival-corner-frame rounded-xl p-4 sm:p-6 overflow-hidden ${className}`}
     >
       <div className="song-hero-glaze" aria-hidden="true" />
       <CelestialArchivalBackdrop align={backdropAlign} motif={backdropMotif} />
@@ -331,17 +356,7 @@ export function SongFolioHero({
       <div className="relative z-10 space-y-2.5 sm:space-y-4">
         {/* Graphic Typography Masthead: Quiet Song Running-Line + Pure Display Title */}
         <div className="space-y-1.5 sm:space-y-2 min-w-0 sm:pr-12">
-          {sealLabel && (
-            <div className="inline-flex items-center gap-2 text-[11px] font-serif-editorial font-semibold tracking-[0.16em] tone-gold">
-              <span className="w-3.5 h-[1.5px] bg-[var(--accent-brand)]/75 shrink-0" aria-hidden="true" />
-              <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/85 shrink-0" aria-hidden="true" />
-              <span>{sealLabel}</span>
-              <span
-                className="w-7 h-[1px] bg-gradient-to-r from-[var(--accent-gold)]/45 to-transparent shrink-0"
-                aria-hidden="true"
-              />
-            </div>
-          )}
+          {sealLabel && <SongFolioRunningLine label={sealLabel} />}
           <h2 className="folio-title flex items-center gap-2 sm:gap-2.5 flex-wrap">
             {icon && <span className="tone-brand shrink-0 inline-flex items-center">{icon}</span>}
             <span>{title}</span>

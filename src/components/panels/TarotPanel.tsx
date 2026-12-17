@@ -1,5 +1,6 @@
 "use client";
 
+import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
@@ -544,6 +545,15 @@ export function TarotPanel({
 
   return (
     <div className="space-y-5 sm:space-y-6">
+      {/* 0. Unified Song-Edition Folio Masthead (卷十一・偉特塔羅) */}
+      <SongFolioHero
+        eyebrow="11 · RIDER-WAITE-SMITH TAROT"
+        sealLabel="卷十一・偉特塔羅"
+        title="偉特塔羅親手抽牌 × 實圖三軸互動"
+        subtitle="融合 1910 偉特原典、黃金黎明 36 旬度、78 張原畫視線與面向互動，以及榮格心理原型解碼。"
+        backdropMotif="celestial"
+      />
+
       {/* 1. Compact Natal Tarot Soul Card & Annual Year Card Banner */}
       {natalTarot && (
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4">

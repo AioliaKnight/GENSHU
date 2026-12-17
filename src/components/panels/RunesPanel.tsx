@@ -354,7 +354,7 @@ export function RunesPanel({
         <SongFolioHero
           backdropMotif="tarot"
           eyebrow="04 · ELDER FUTHARK BIRTH RUNE"
-          sealLabel="卷九・盧恩靈數"
+          sealLabel="卷十二・盧恩符文"
           title={`${birthRune.rune.glyph} ${birthRune.rune.nameEn} · ${birthRune.rune.nameZh}`}
           subtitle={`當令半月 ${birthRune.solarWindow} · ${birthRune.rune.aett} · ${birthRune.rune.element}象`}
           actions={

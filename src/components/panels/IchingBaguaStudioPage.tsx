@@ -1,5 +1,7 @@
 "use client";
 
+import { SongFolioRunningLine } from "@/components/common/EditorialPrimitives";
+import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { readUrlSubTab, syncUrlSubTab } from "@/lib/urlSync";
 import {
@@ -508,21 +510,25 @@ export function IchingBaguaStudioPage({
 
   return (
     <div className="space-y-5 animate-tab-enter">
-      {/* Unified Zhouyi & Divination Studio Masthead */}
-      <section className="antique-frame archival-corner-frame rounded-xl p-4 sm:p-5 space-y-3.5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="space-y-1 min-w-0">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="tier-tag-static font-serif-editorial text-[11px] tracking-[0.08em]">
-                周易占卜與六爻專館
-              </span>
-              <span className="text-[11px] text-[var(--text-muted)]">
-                六爻納甲 · 河洛理數 · 梅花易數 · 64 卦全典 · 八卦羅盤
-              </span>
-            </div>
-            <h2 className="type-heading text-lg sm:text-xl text-[var(--text-main)]">
+      {/* Unified Song-Edition Zhouyi & Divination Studio Masthead (卷七・周易八卦) */}
+      <section className="relative antique-frame archival-corner-frame rounded-xl p-4 sm:p-6 space-y-3.5 overflow-hidden">
+        <div className="song-hero-glaze" aria-hidden="true" />
+        <CelestialArchivalBackdrop align="right" motif="sumi" />
+        <div
+          className="hidden sm:flex items-center justify-center absolute top-5 right-5 pointer-events-none select-none song-folio-watermark"
+          aria-hidden="true"
+        >
+          <BrandEmblem size={42} variant="outline" className="!bg-transparent border-[var(--accent-gold)]/35" />
+        </div>
+        <div className="relative z-10 flex flex-wrap items-start justify-between gap-3 sm:pr-12">
+          <div className="space-y-1.5 min-w-0">
+            <SongFolioRunningLine label="卷七・周易八卦" />
+            <h2 className="folio-title">
               東方易占整合工坊
             </h2>
+            <div className="text-[11.5px] text-[var(--text-muted)]">
+              六爻納甲 · 河洛理數 · 梅花易數 · 64 卦全典 · 八卦羅盤
+            </div>
           </div>
           <button
             type="button"

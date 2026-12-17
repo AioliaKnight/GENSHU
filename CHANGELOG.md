@@ -2,6 +2,15 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v12.16] - 2026-12-17
+
+### Polished — Unified 20-Volume Song Folio Mastheads (`卷一`–`卷二十`) Across All Module Routes
+- **Unified First-Card Masthead Architecture (`EditorialPrimitives.tsx` + all 20 module panels)**:
+  - Exported canonical `SongFolioRunningLine` and standardized `SongFolioHero` padding (`p-4 sm:p-6`), top `.song-hero-glaze`, 4-corner `archival-corner-frame` ticks, quiet top-right `BrandEmblem` watermark, and `.folio-title` / `.folio-subtitle` hierarchy across all 20 routes.
+  - Upgraded the 5 previously non-conforming panels (`MasterOverviewPanel`, `IchingBaguaStudioPage`, `KabbalahStudioPage`, `TarotPanel`, `CrossAndToolsPanel`) to the exact same Song-edition masthead grammar.
+- **Continuous 20-Volume Folio Sequence (`卷一` → `卷二十`, 1-to-1 with `seoRoutes.ts`)**:
+  - Eliminated skipped volumes (`卷十二`, `卷十六`), missing volume labels (`/living-chart`, `/iching`, `/kabbalah`, `/tarot`), full-width typography typo (`卷八・運勢Ｋ線` → `卷十四・運勢K線`), and CIS v6.2 anti-superstition copy (`卷十七・開運水晶` → `卷十八・五行礦石`).
+
 ## [v12.15] - 2026-12-17
 
 ### Performance & Engineering Standards — Self-Hosted CJK Fonts, `/home` Code-Splitting, Lazy Media & Perf Playbook

@@ -33,6 +33,7 @@ import { OverviewChapterModal, OverviewClassicDossierModal } from "@/components/
 import { EvidenceDrawerBadge } from "@/components/common/EvidenceDrawerBadge";
 import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import { ArchivalSpecStamp, EditorialTierRail } from "@/components/common/EditorialPrimitives";
+import { SongFolioRunningLine } from "@/components/common/EditorialPrimitives";
 import { HumanManualCard } from "@/components/panels/overview/HumanManualCard";
 import { SchoolConflictArbitrationChamber } from "@/components/common/SchoolConflictArbitrationChamber";
 import { ReadingLensToggle, useReadingLens } from "@/components/common/ReadingLensToggle";
@@ -312,20 +313,30 @@ export function MasterOverviewPanel({
 
   return (
     <div className="space-y-6">
-      {/* 1. Grand Imperial Command Hero: CIS v5.1 Subtraction + Strict 3-Tier Masthead */}
-      <section className="relative antique-frame rounded-xl p-5 sm:p-7 space-y-5 overflow-hidden">
+      {/* 1. Grand Imperial Command Hero: Unified Song-Edition Folio Masthead (卷一・玄樞總論) */}
+      <section className="relative antique-frame archival-corner-frame rounded-xl p-4 sm:p-6 space-y-5 overflow-hidden">
+        <div className="song-hero-glaze" aria-hidden="true" />
         <CelestialArchivalBackdrop />
-        {/* Top Masthead: Crisp Graphic Title + 3-Tier Action / Tag / Provenance Rail */}
-        <div className="relative z-10 space-y-4 pb-4 border-b border-[var(--border-subtle)]">
-          <div className="flex items-start gap-3">
-            <BrandEmblem size={34} variant="seal" className="shrink-0 mt-0.5" />
-            <div className="space-y-1 min-w-0">
-              <h2 className="type-display leading-snug">
-                {syn.archetypeTitle}
-              </h2>
-              <p className="folio-subtitle">
-                命造：<strong className="text-[var(--text-main)]">{userName}</strong> ｜ {syn.currentDaYunBrief} ｜ {data.meta.targetYear} {ap?.ganZhi || ""} 流年卷
-              </p>
+        <div
+          className="hidden sm:flex items-center justify-center absolute top-5 right-5 pointer-events-none select-none song-folio-watermark"
+          aria-hidden="true"
+        >
+          <BrandEmblem size={42} variant="outline" className="!bg-transparent border-[var(--accent-gold)]/35" />
+        </div>
+        {/* Top Masthead: Unified Song Running-Line + Crisp Graphic Title + 3-Tier Rail */}
+        <div className="relative z-10 space-y-3.5 sm:space-y-4 pb-4 border-b border-[var(--border-subtle)]">
+          <div className="space-y-1.5 sm:space-y-2 min-w-0 sm:pr-12">
+            <SongFolioRunningLine label="卷一・玄樞總論" />
+            <div className="flex items-start gap-2.5 sm:gap-3">
+              <BrandEmblem size={32} variant="seal" className="shrink-0 mt-0.5" />
+              <div className="space-y-1 min-w-0">
+                <h2 className="folio-title leading-snug">
+                  {syn.archetypeTitle}
+                </h2>
+                <p className="folio-subtitle">
+                  命造：<strong className="text-[var(--text-main)]">{userName}</strong> ｜ {syn.currentDaYunBrief} ｜ {data.meta.targetYear} {ap?.ganZhi || ""} 流年卷
+                </p>
+              </div>
             </div>
           </div>
 
@@ -383,15 +394,9 @@ export function MasterOverviewPanel({
               </>
             }
             meta={
-              <>
-                <span className="font-serif-editorial font-semibold tracking-[0.08em] text-[var(--text-secondary)]">
-                  卷一・玄樞總論
-                </span>
-                <span className="tier-meta-sep" aria-hidden="true">·</span>
-                <span className="tier-meta-item">
-                  真太陽時 {data.bazi.trueSolar.trueSolarTime}
-                </span>
-              </>
+              <span className="tier-meta-item">
+                真太陽時 {data.bazi.trueSolar.trueSolarTime}
+              </span>
             }
           />
         </div>

@@ -202,7 +202,7 @@ export function NatalChartPanel({
       <SongFolioHero
           backdropMotif="celestial"
         eyebrow="03 · CELESTIAL ASTROLABE FOLIO"
-        sealLabel="卷六・西洋星盤"
+        sealLabel="卷八・西洋星盤"
         title="西洋本命星盤"
         icon={<Orbit className="w-4 h-4" />}
         subtitle={`掌舵命主星為${deep.chartRuler.planetName}（落第 ${deep.chartRuler.house} 宮・${deep.chartRuler.dignityTag}），本命月相屬於「${deep.lunarPhase.name.split("（")[0]} · ${deep.lunarPhase.archetype}」型`}

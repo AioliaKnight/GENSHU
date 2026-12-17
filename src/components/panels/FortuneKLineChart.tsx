@@ -104,7 +104,7 @@ export function FortuneKLineChart({
         <SongFolioHero
           backdropMotif="celestial"
           eyebrow="04 · 45-YEAR FORTUNE K-LINE"
-          sealLabel="卷八・運勢Ｋ線"
+          sealLabel="卷十四・運勢K線"
           title="人生運勢 K 線圖（OHLC 45 年走勢）"
           icon={<TrendingUp className="w-4 h-4" />}
           subtitle={`金框標註為當前設定的「${targetYear} 推算流年」；點擊任一根年份 K 棒展開流年深度解析。`}

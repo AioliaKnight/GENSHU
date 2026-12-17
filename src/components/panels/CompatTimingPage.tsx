@@ -103,7 +103,7 @@ export function CompatTimingPage({
       <SongFolioHero
           backdropMotif="fengshui"
         eyebrow="05 · THREE-SYSTEM COMPATIBILITY"
-        sealLabel="卷十五・雙人合盤"
+        sealLabel="卷十六・雙人合盤"
         title="三脈雙人深度合盤"
         subtitle="融合東方八字五行互補、紫微斗數四化互飛與西洋比較盤相位，支援「全維度／伴侶感情／事業合夥」三種鏡頭交叉檢驗雙方默契與磨合機制。"
         icon={<HeartHandshake className="w-4 h-4 tone-brand" />}

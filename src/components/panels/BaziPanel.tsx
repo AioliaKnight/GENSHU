@@ -147,7 +147,7 @@ export function BaziPanel({
       <SongFolioHero
           backdropMotif="iching"
         eyebrow="02 · BAZI & NAMEOLOGY FOLIO"
-        sealLabel="卷四・子平八字"
+        sealLabel="卷五・子平八字"
         title={`子平四柱原局 · ${dayMaster.patternName}`}
         subtitle={`${bazi.lunarText}（生肖：${bazi.zodiac}）｜${bazi.jieQiContext}`}
         actions={

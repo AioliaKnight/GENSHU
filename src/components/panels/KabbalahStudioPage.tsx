@@ -1,5 +1,7 @@
 "use client";
 
+import { SongFolioRunningLine } from "@/components/common/EditorialPrimitives";
+import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import React, { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { scrollPageToTop, syncUrlSubTab } from "@/lib/urlSync";
@@ -212,20 +214,23 @@ export function KabbalahStudioPage({
 
   return (
     <div className="space-y-5 animate-tab-enter">
-      {/* Compact Song-Edition Studio Masthead */}
-      <section className="antique-frame archival-corner-frame rounded-xl p-4 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]/75">
-          <div className="space-y-1 min-w-0">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="editorial-eyebrow">03 · ETZ CHAIM · KABBALAH TREE OF LIFE</span>
-              <span className="tag-neutral font-serif-editorial text-[10.5px] tracking-[0.14em] px-2 py-0.5 rounded">
-                卡巴拉生命之樹・典籍工坊
-              </span>
-            </div>
-            <h2 className="font-serif-editorial font-bold text-lg sm:text-xl text-[var(--text-main)]">
+      {/* Unified Song-Edition Studio Masthead (卷十・卡巴拉樹) */}
+      <section className="relative antique-frame archival-corner-frame rounded-xl p-4 sm:p-6 space-y-4 overflow-hidden">
+        <div className="song-hero-glaze" aria-hidden="true" />
+        <CelestialArchivalBackdrop align="right" motif="celestial" />
+        <div
+          className="hidden sm:flex items-center justify-center absolute top-5 right-5 pointer-events-none select-none song-folio-watermark"
+          aria-hidden="true"
+        >
+          <BrandEmblem size={42} variant="outline" className="!bg-transparent border-[var(--accent-gold)]/35" />
+        </div>
+        <div className="relative z-10 flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]/75 sm:pr-12">
+          <div className="space-y-1.5 min-w-0">
+            <SongFolioRunningLine label="卷十・卡巴拉樹" />
+            <h2 className="folio-title">
               {userName} 的卡巴拉生命之樹 × Liber 777 四界光譜
             </h2>
-            <p className="text-[12.5px] sm:text-[13px] leading-[1.82] text-[var(--text-secondary)]">
+            <p className="folio-subtitle">
               一座星圖整合本命星盤與塔羅牌陣投影，支援 2D 典籍星圖與 3D 星際光柱無縫切換，依《Liber 777》四色階與盧里亞器皿修復即時解碼。
             </p>
           </div>

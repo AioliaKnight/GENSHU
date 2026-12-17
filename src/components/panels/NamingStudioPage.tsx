@@ -366,7 +366,7 @@ export function NamingStudioPage({
     <div className="space-y-5 animate-tab-enter">
       <SongFolioHero
         eyebrow="06 · KANGXI NAMING, BABY & COMPANY BRAND ATELIER"
-        sealLabel="卷十九・命名工坊"
+        sealLabel="卷二十・命名工坊"
         title="康熙五格與公司品牌命名工坊"
         subtitle="整合八字喜用神、康熙字典實查正字、熊崎氏五格 81 數理、125 格三才配置、12 生肖字根與 16 大產業五行商號庫，一站式支援新生兒取名、個人改名／藝名與公司品牌命名診斷。"
         icon={<PenTool className="w-4 h-4 tone-brand" />}

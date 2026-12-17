@@ -1,5 +1,7 @@
 "use client";
 
+import { SongFolioRunningLine } from "@/components/common/EditorialPrimitives";
+import { BrandEmblem, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
 import React, { useState } from "react";
 import { readUrlSubTab, syncUrlSubTab } from "@/lib/urlSync";
 import type {
@@ -76,13 +78,21 @@ export function CompatAndTimingPanel({
       {toolsSubTab === "luopan" ? (
         <div className="space-y-4 animate-tab-enter">
           {fengShui && (
-            <section className="antique-frame archival-corner-frame rounded-xl p-4 sm:p-6 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]/75">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="editorial-eyebrow">05 · FENGSHUI 24-MOUNTAIN LUOPAN</span>
-                  <span className="hidden sm:inline-block tag-neutral font-serif-editorial text-[10.5px] tracking-[0.14em] px-2 py-0.5 rounded">
-                    卷十三・奇門風水
-                  </span>
+            <section className="relative antique-frame archival-corner-frame rounded-xl p-4 sm:p-6 space-y-4 overflow-hidden">
+              <div className="song-hero-glaze" aria-hidden="true" />
+              <CelestialArchivalBackdrop align="right" motif="sumi" />
+              <div
+                className="hidden sm:flex items-center justify-center absolute top-5 right-5 pointer-events-none select-none song-folio-watermark"
+                aria-hidden="true"
+              >
+                <BrandEmblem size={42} variant="outline" className="!bg-transparent border-[var(--accent-gold)]/35" />
+              </div>
+              <div className="relative z-10 flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]/75 sm:pr-12">
+                <div className="space-y-1.5 min-w-0">
+                  <SongFolioRunningLine label="卷十七・奇門風水" />
+                  <h2 className="folio-title">
+                    二十四山玄空飛星羅盤 × 九運方位
+                  </h2>
                 </div>
                 <span className="text-[11px] font-mono text-[var(--text-muted)]">
                   {fengShui.kuaName} · 旺 {fengShui.annualHighlights.topProsperityDir.split("（")[0]}

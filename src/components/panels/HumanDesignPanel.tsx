@@ -589,7 +589,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
       <SongFolioHero
           backdropMotif="celestial"
         eyebrow="03 · HUMAN DESIGN BODYGRAPH"
-        sealLabel="卷七・人類圖譜"
+        sealLabel="卷九・人類圖譜"
         title="人類圖原廠能量藍圖 · Human Design"
         icon={<Fingerprint className="w-4 h-4" />}
         subtitle="依據出生時刻與出生前 88° 太陽弧度星曆，繪製個人能量類型、人生策略與內在決策權威。"

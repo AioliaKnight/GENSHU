@@ -177,7 +177,7 @@ export function LiuYaoPanel({
           <SongFolioHero
           backdropMotif="iching"
             eyebrow="04 · DA LIU REN ORACLE"
-            sealLabel="卷十・大六壬課"
+            sealLabel="卷十三・大六壬課"
             title="《大六壬指南》即時月將三傳起課"
             icon={<Shield className="w-4 h-4" />}
             subtitle="結合當下節氣月將、占時與問事活時起課，自動定出九宗門課體與三傳十二將斷語。"
@@ -344,7 +344,7 @@ export function LiuYaoPanel({
       <SongFolioHero
           backdropMotif="iching"
         eyebrow="04 · LIU YAO HEXAGRAM ORACLE"
-        sealLabel="卷十・京房六爻"
+        sealLabel="卷十三・京房六爻"
         title="京房八宮傳統六爻（納甲筮法）"
         icon={<Coins className="w-4 h-4" />}
         subtitle="自動完成京房八宮定世應、納甲地支、六親、六神、旬空與動變推算。"

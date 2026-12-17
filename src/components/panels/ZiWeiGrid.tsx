@@ -247,7 +247,7 @@ export function ZiWeiGrid({
       <SongFolioHero
         backdropMotif="celestial"
         eyebrow="02 · ZIWEI ASTROLABE FOLIO"
-        sealLabel="卷五・紫微斗數"
+        sealLabel="卷六・紫微斗數"
         title={`紫微十二宮星儀（${ziwei.fiveElementsClass}）`}
         icon={<Layers className="w-4 h-4" />}
         subtitle={`命主${ziwei.soulMaster} · 身主${ziwei.bodyMaster} · 身宮${ziwei.shenPalaceName}`}

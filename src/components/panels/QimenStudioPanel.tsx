@@ -142,7 +142,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
       <SongFolioHero
           backdropMotif="fengshui"
         eyebrow="04 · QIMEN DUNJIA NINE-PALACE"
-        sealLabel="卷十一・奇門九宮"
+        sealLabel="卷十七・奇門九宮"
         title={`時家轉盤奇門遁甲（${board.dunType}${board.juNumber}局）`}
         icon={<Compass className="w-4 h-4" />}
         subtitle="以日干落宮看自身、時干落宮看所問之事，合參八門、九星、八神與 81 剋應。"

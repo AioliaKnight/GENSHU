@@ -630,7 +630,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         eyebrow="GENSHU EXPERIMENTAL LAB"
         title="活盤實驗室・會隨你成長的人生導航儀"
         subtitle="以五行氣機、十神體用與四層用神為主軸，並用每日 15 秒打卡與鏡頭氣色驗證現實應驗度，讓命盤隨你的真實生活動態校準。"
-        sealLabel="實驗・活盤導航"
+        sealLabel="卷四・活盤導航"
         backdropMotif="celestial"
         tags={
           <>
