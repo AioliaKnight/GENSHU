@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BrandEmblem, BrandLockup, SongColophonRule, CelestialArchivalBackdrop } from "@/components/common/BrandEmblem";
@@ -226,6 +227,7 @@ export function LandingPageClient() {
   const [hasSavedProfile, setHasSavedProfile] = useState(false);
   const [isYin, setIsYin] = useState(false);
   const [showMobileDock, setShowMobileDock] = useState(false);
+  const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
   const [activeSection, setActiveSection] = useState<"top" | "guide" | "modules" | "pricing" | "faq">("top");
   const { session: authSession } = useAuthSession();
   const authUser = authSession.user;
@@ -267,9 +269,11 @@ export function LandingPageClient() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const sectionIds = ["guide", "modules", "pricing", "faq"] as const;
+    setPortalTarget(document.body);
     const onScroll = () => {
       const y = window.scrollY;
-      setShowMobileDock(y > 360);
+      const distFromBottom = document.documentElement.scrollHeight - (y + window.innerHeight);
+      setShowMobileDock(y > 360 && distFromBottom > 340);
       if (y < 280) {
         setActiveSection("top");
         return;
@@ -983,39 +987,40 @@ export function LandingPageClient() {
         </section>
       </main>
 
-      {/* Mobile Sticky Thumb-Zone CTA Bar */}
-      <div
-        className={`md:hidden fixed inset-x-0 bottom-0 z-40 px-4 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] mobile-dock-glass backdrop-blur-xl transition-transform duration-300 ${
-          showMobileDock ? "" : "translate-y-full pointer-events-none"
-        }`}
-      >
-        <div className="flex items-center gap-2.5 max-w-md mx-auto">
-          <Link
-            href={hasSavedProfile ? "/overview" : "/onboarding"}
-            className="flex-1 btn-imperial btn-tactile py-3 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1.5"
-          >
-            <span>{hasSavedProfile ? "回到我的命盤" : "免費開啟開卷儀式"}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-          <Link
-            href="/home"
-            className="btn-secondary btn-tactile px-3.5 py-3 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1 shrink-0"
-          >
-            <Home className="w-3.5 h-3.5 tone-brand" />
-            <span>APP 首頁</span>
-          </Link>
-          <Link
-            href="/tarot"
-            className="btn-secondary btn-tactile px-3.5 py-3 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1 shrink-0"
-          >
-            <Wand2 className="w-3.5 h-3.5 tone-gold" />
-            <span>塔羅</span>
-          </Link>
-        </div>
-      </div>
+      {/* Mobile Floating Song Capsule CTA Bar (Portaled to body, auto-hides near closing banner/footer to prevent iOS 26 Safari fixed-bottom gap) */}
+      {showMobileDock &&
+        portalTarget &&
+        createPortal(
+          <div className="md:hidden fixed inset-x-3 bottom-[calc(0.65rem+env(safe-area-inset-bottom))] z-40 px-2.5 py-2 rounded-2xl mobile-dock-glass no-print select-none">
+            <div className="flex items-center gap-2 max-w-md mx-auto">
+              <Link
+                href={hasSavedProfile ? "/overview" : "/onboarding"}
+                className="flex-1 btn-imperial btn-tactile py-2.5 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1.5"
+              >
+                <span>{hasSavedProfile ? "回到我的命盤" : "免費開啟開卷儀式"}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/home"
+                className="btn-secondary btn-tactile px-3 py-2.5 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1 shrink-0"
+              >
+                <Home className="w-3.5 h-3.5 tone-brand" />
+                <span>APP 首頁</span>
+              </Link>
+              <Link
+                href="/tarot"
+                className="btn-secondary btn-tactile px-3 py-2.5 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1 shrink-0"
+              >
+                <Wand2 className="w-3.5 h-3.5 tone-gold" />
+                <span>塔羅</span>
+              </Link>
+            </div>
+          </div>,
+          portalTarget
+        )}
 
       {/* Minimal Architectural Footer */}
-      <footer className="py-8 pb-24 md:pb-8">
+      <footer className="py-8 pb-10 md:pb-8">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-6">
           <SongColophonRule compact />
         </div>

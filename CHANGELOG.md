@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v12.14] - 2026-12-17
+
+### Fixed — iOS 26 Safari Liquid Glass Bottom Dock Floating Gap (True Root Cause Resolution)
+- **Eliminated Edge-to-Edge Floating Gap on iOS 26 Safari (`LandingPageClient.tsx`, `MobileBottomNav.tsx`, `globals.css`)**:
+  - Removed the ineffective `120px` `.mobile-dock-glass::after` bleed skirt (which iOS 26 WebKit clips at the fixed-layer viewport boundary behind the Liquid Glass floating pill) and dropped `overflow-x: clip` from `html` (retaining it on `body`) so WebKit dynamic viewport propagation is not obstructed.
+  - Portaled `LandingPageClient.tsx`'s mobile CTA bar to `document.body`, removed `backdrop-blur-xl` and `transition-transform` compositing locks, and auto-hid the bar within `340px` of the document bottom where the closing CTA banner and footer already sit (reducing mobile footer padding from `pb-24` to `pb-10`).
+  - Upgraded both `LandingPageClient.tsx` and `MobileBottomNav.tsx` from edge-to-edge full-bleed `bottom-0` bars into CIS v6.2 pure-flat Song floating capsules (`rounded-2xl`, `inset-x-2.5` / `inset-x-3`, `bottom-[calc(0.5rem+env(safe-area-inset-bottom))]`) and updated clearance offsets in `LivingChartWorkspaceNav.tsx` and `ScrollProgressChrome.tsx`.
+
 ## [v12.13] - 2026-12-17
 ### Enhanced / Brand VI Craft (Share Cards & Core Modals)
 - **對外分享 PNG 命格卡品牌視覺全面昇華 (`shareCardRenderer.ts`、`DestinyShareCardModal.tsx`)**：將 1080×1350 匯出 PNG 卡片對齊 CIS v6.2 實碼規範——導入四角宋版微距對位線、頂緣天青至茶金漸層釉線、與官方 SVG 完全一致的實心釉色徽章（陽 `#3a6d66`／陰 `#161817`）以及「天青起筆 × 茶金菱樞 × 漸隱界線」宋版分隔線；同步將預覽舞台升級為宋版展廳畫框。

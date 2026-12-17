@@ -188,7 +188,6 @@
 }
 
 html {
-  overflow-x: clip;
   max-width: 100%;
   -webkit-tap-highlight-color: transparent;
   overflow-anchor: none;
@@ -453,27 +452,14 @@ td {
 }
 
 .mobile-dock-glass {
-  background-color: color-mix(in srgb, var(--bg-card) 94%, transparent);
-  border-top: 1px solid color-mix(in srgb, var(--accent-gold) 28%, var(--border-subtle));
-  box-shadow: none;
-}
-.mobile-dock-glass::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 100%;
-  height: 120px;
   background-color: color-mix(in srgb, var(--bg-card) 96%, transparent);
-  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 32%, var(--border-subtle));
+  box-shadow: none;
 }
 .theme-ink .mobile-dock-glass {
-  background-color: color-mix(in srgb, var(--bg-card) 95%, transparent);
-  border-top: 1px solid color-mix(in srgb, var(--accent-brand) 28%, var(--border-subtle));
+  background-color: color-mix(in srgb, var(--bg-card) 96%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-brand) 32%, var(--border-subtle));
   box-shadow: none;
-}
-.theme-ink .mobile-dock-glass::after {
-  background-color: color-mix(in srgb, var(--bg-card) 97%, transparent);
 }
 @media (min-width: 768px) {
   body {
@@ -2755,7 +2741,7 @@ body {
 
 /* === GENSHU · 玄樞 v11.12 Mobile Touch-Target, Scroll-Fade & Safe-Area Ergonomics === */
 :root {
-  --mobile-dock-clearance: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  --mobile-dock-clearance: calc(5.25rem + env(safe-area-inset-bottom, 0px));
 }
 .mobile-scroll-fade {
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 18px), transparent 100%);
