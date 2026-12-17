@@ -42,6 +42,15 @@ export interface TrueSolarTimeResult {
     adjacentShichen?: string;
     warning?: string;
   };
+  /** Three-convention time variance audit (raw civil clock vs DST/historical TZ vs true solar time) */
+  conventionVariance?: {
+    hourPillarVaries: boolean;
+    dayPillarVaries: boolean;
+    clockShichenName: string;
+    dstAdjustedShichenName: string;
+    trueSolarShichenName: string;
+    note?: string;
+  };
 }
 
 export interface ClassicalCitation {

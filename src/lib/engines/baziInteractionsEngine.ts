@@ -14,6 +14,15 @@ export type BranchInteractionKind =
 
 export type BranchInteractionPolarity = "harmony" | "tension";
 
+/**
+ * 3-Tier Conflict Severity Level (aligned with BaziQA v2.3.0 / arXiv:2602.12889 SRP Severity Grading):
+ * - 1 (輕微可解): Mitigated by harmony/合解 (三會/三合/半三合/六合), or minor 六害/相破 without compounding clash
+ * - 2 (中度半損): Unmitigated 相刑 or non-adjacent 六沖 (遙沖減力), or mitigated double-strike
+ * - 3 (嚴重無解): Adjacent unmitigated 六沖 (緊貼無解) or compounding double-clash / clash+punishment without harmony buffer
+ */
+export type ConflictSeverityLevel = 1 | 2 | 3;
+export type ConflictSeverityLabel = "輕微可解" | "中度半損" | "嚴重無解";
+
 export interface BranchInteractionItem {
   kind: BranchInteractionKind;
   polarity: BranchInteractionPolarity;
@@ -23,6 +32,18 @@ export interface BranchInteractionItem {
   title: string;
   lifeDomain: string;
   plainInsight: string;
+  severityLevel?: ConflictSeverityLevel;
+  severityLabel?: ConflictSeverityLabel;
+  mitigatedBy?: string[];
+}
+
+export interface ConflictSeveritySummary {
+  maxLevel: 0 | 1 | 2 | 3;
+  level1Count: number;
+  level2Count: number;
+  level3Count: number;
+  weightedTensionScore: number; // 0..100 normalized severity pressure
+  headline: string;
 }
 
 export interface SamePillarTensionNote {
@@ -37,6 +58,7 @@ export interface BaziBranchInteractionsReport {
   harmonies: BranchInteractionItem[];
   tensions: BranchInteractionItem[];
   samePillarDuals: SamePillarTensionNote[];
+  severitySummary: ConflictSeveritySummary;
   summary: string;
 }
 
@@ -52,8 +74,6 @@ export interface AdjacentShichenItem {
   hourInteractionsWithNatal: string[];
   plainContrast: string;
 }
-
-
 
 const SHICHEN_META: Record<string, { name: string; range: string }> = {
   子: { name: "子時", range: "23:00–00:59" },
@@ -71,6 +91,12 @@ const SHICHEN_META: Record<string, { name: string; range: string }> = {
 };
 
 const PILLAR_LABELS = ["年支", "月支", "日支", "時支"] as const;
+
+const SEVERITY_LABELS: Record<ConflictSeverityLevel, ConflictSeverityLabel> = {
+  1: "輕微可解",
+  2: "中度半損",
+  3: "嚴重無解",
+};
 
 const PAIR_DOMAIN_MAP: Record<string, string> = {
   "年支-月支": "原生家庭背景與青年職涯舞台",
@@ -149,7 +175,8 @@ function getDomain(p1: string, p2: string): string {
 
 /**
  * Analyzes all 8 classical Earthly Branch interactions across the 4 BaZi pillars,
- * including same-pillar convergence & clash (同柱合沖並見) per《子平真詮》.
+ * including same-pillar convergence & clash (同柱合沖並見) per《子平真詮》
+ * and 3-tier Conflict Severity Grading (輕微可解 / 中度半損 / 嚴重無解).
  */
 export function analyzeBaziBranchInteractions(branches: string[]): BaziBranchInteractionsReport {
   const safeBranches = branches.slice(0, 4);
@@ -157,13 +184,19 @@ export function analyzeBaziBranchInteractions(branches: string[]): BaziBranchInt
   const tensions: BranchInteractionItem[] = [];
 
   const branchSet = new Set(safeBranches);
+  const pillarHarmonies: Record<number, string[]> = { 0: [], 1: [], 2: [], 3: [] };
+  const pillarMitigators: Record<number, string[]> = { 0: [], 1: [], 2: [], 3: [] };
+  const pillarClashes: Record<number, string[]> = { 0: [], 1: [], 2: [], 3: [] };
+  const pillarTensionCount: Record<number, number> = { 0: 0, 1: 0, 2: 0, 3: 0 };
 
   // 1. 三會方局
   for (const sh of SAN_HUI) {
     if (sh.branches.every((b) => branchSet.has(b))) {
-      const involvedPillars = safeBranches
-        .map((b, idx) => (sh.branches.includes(b) ? PILLAR_LABELS[idx] : null))
-        .filter((x): x is (typeof PILLAR_LABELS)[number] => Boolean(x));
+      const involvedIndices = safeBranches
+        .map((b, idx) => (sh.branches.includes(b) ? idx : -1))
+        .filter((idx) => idx >= 0);
+      const involvedPillars = involvedIndices.map((idx) => PILLAR_LABELS[idx]);
+      for (const idx of involvedIndices) pillarMitigators[idx].push(sh.title);
       harmonies.push({
         kind: "三會方局",
         polarity: "harmony",
@@ -184,9 +217,11 @@ export function analyzeBaziBranchInteractions(branches: string[]): BaziBranchInt
     const has2 = branchSet.has(b2);
     const has3 = branchSet.has(b3);
     if (has1 && has2 && has3) {
-      const involvedPillars = safeBranches
-        .map((b, idx) => (sh.branches.includes(b) ? PILLAR_LABELS[idx] : null))
-        .filter((x): x is (typeof PILLAR_LABELS)[number] => Boolean(x));
+      const involvedIndices = safeBranches
+        .map((b, idx) => (sh.branches.includes(b) ? idx : -1))
+        .filter((idx) => idx >= 0);
+      const involvedPillars = involvedIndices.map((idx) => PILLAR_LABELS[idx]);
+      for (const idx of involvedIndices) pillarMitigators[idx].push(sh.title);
       harmonies.push({
         kind: "三合局",
         polarity: "harmony",
@@ -199,16 +234,19 @@ export function analyzeBaziBranchInteractions(branches: string[]): BaziBranchInt
       });
     } else if (has2 && (has1 || has3)) {
       const subBranches = has1 ? [b1, b2] : [b2, b3];
-      const involvedPillars = safeBranches
-        .map((b, idx) => (subBranches.includes(b) ? PILLAR_LABELS[idx] : null))
-        .filter((x): x is (typeof PILLAR_LABELS)[number] => Boolean(x));
+      const title = `${subBranches.join("")}半合${sh.element}局`;
+      const involvedIndices = safeBranches
+        .map((b, idx) => (subBranches.includes(b) ? idx : -1))
+        .filter((idx) => idx >= 0);
+      const involvedPillars = involvedIndices.map((idx) => PILLAR_LABELS[idx]);
+      for (const idx of involvedIndices) pillarMitigators[idx].push(title);
       harmonies.push({
         kind: "半三合",
         polarity: "harmony",
         pillars: involvedPillars,
         branches: subBranches,
         element: sh.element,
-        title: `${subBranches.join("")}半合${sh.element}局`,
+        title,
         lifeDomain: "雙宮協作・逢歲運補齊成局",
         plainInsight: `已具三合核心中神「${b2}」，平時即有良好的${sh.element}氣助力；逢大運或流年補齊第三支時，往往會引動顯著的資源爆發。`,
       });
@@ -216,8 +254,7 @@ export function analyzeBaziBranchInteractions(branches: string[]): BaziBranchInt
   }
 
   // 3–8. Pairwise relationships across the 6 pillar pairs
-  const pillarHarmonies: Record<number, string[]> = { 0: [], 1: [], 2: [], 3: [] };
-  const pillarClashes: Record<number, string[]> = { 0: [], 1: [], 2: [], 3: [] };
+  const tensionMeta: Array<{ item: BranchInteractionItem; idxA: number; idxB: number }> = [];
 
   for (let i = 0; i < safeBranches.length; i++) {
     for (let j = i + 1; j < safeBranches.length; j++) {
@@ -242,6 +279,8 @@ export function analyzeBaziBranchInteractions(branches: string[]): BaziBranchInt
         });
         pillarHarmonies[i].push(liuHe.label);
         pillarHarmonies[j].push(liuHe.label);
+        pillarMitigators[i].push(liuHe.label);
+        pillarMitigators[j].push(liuHe.label);
       }
 
       // 暗合
@@ -260,7 +299,7 @@ export function analyzeBaziBranchInteractions(branches: string[]): BaziBranchInt
 
       // 六沖
       if (LIU_CHONG.some((pair) => samePair(a, b, pair))) {
-        tensions.push({
+        const item: BranchInteractionItem = {
           kind: "六沖",
           polarity: "tension",
           pillars: [pA, pB],
@@ -268,14 +307,18 @@ export function analyzeBaziBranchInteractions(branches: string[]): BaziBranchInt
           title: `${pA}${a} × ${pB}${b}（${a}${b}相沖）`,
           lifeDomain: domain,
           plainInsight: `「${domain}」之間存在明顯的節奏反差與變動張力。相沖並非壞事，它帶來破框與移動的動能，提醒你在這兩端之間建立清晰邊界而非硬碰硬。`,
-        });
+        };
+        tensions.push(item);
+        tensionMeta.push({ item, idxA: i, idxB: j });
         pillarClashes[i].push(`${a}${b}沖`);
         pillarClashes[j].push(`${a}${b}沖`);
+        pillarTensionCount[i] += 1;
+        pillarTensionCount[j] += 1;
       }
 
       // 相刑
       if (a === b && SELF_XING.has(a)) {
-        tensions.push({
+        const item: BranchInteractionItem = {
           kind: "相刑",
           polarity: "tension",
           pillars: [pA, pB],
@@ -283,9 +326,13 @@ export function analyzeBaziBranchInteractions(branches: string[]): BaziBranchInt
           title: `${pA}${a} × ${pB}${b}（${a}${b}自刑）`,
           lifeDomain: domain,
           plainInsight: `同字重複引發自我較勁與過度完美主義，在「${domain}」容易自己給自己設門檻，學會適度鬆手反而表現更好。`,
-        });
+        };
+        tensions.push(item);
+        tensionMeta.push({ item, idxA: i, idxB: j });
+        pillarTensionCount[i] += 1;
+        pillarTensionCount[j] += 1;
       } else if (samePair(a, b, ["子", "卯"])) {
-        tensions.push({
+        const item: BranchInteractionItem = {
           kind: "相刑",
           polarity: "tension",
           pillars: [pA, pB],
@@ -293,7 +340,11 @@ export function analyzeBaziBranchInteractions(branches: string[]): BaziBranchInt
           title: `${pA}${a} × ${pB}${b}（子卯相刑）`,
           lifeDomain: domain,
           plainInsight: `在「${domain}」互動時容易因溝通太直接或界線感不同而產生小摩擦，保持分寸與禮節即可化解。`,
-        });
+        };
+        tensions.push(item);
+        tensionMeta.push({ item, idxA: i, idxB: j });
+        pillarTensionCount[i] += 1;
+        pillarTensionCount[j] += 1;
       } else if (
         samePair(a, b, ["寅", "巳"]) ||
         samePair(a, b, ["巳", "申"]) ||
@@ -306,7 +357,7 @@ export function analyzeBaziBranchInteractions(branches: string[]): BaziBranchInt
           ["寅", "巳", "申"].includes(a) && ["寅", "巳", "申"].includes(b)
             ? `${a}${b}寅巳申刑`
             : `${a}${b}丑戌未刑`;
-        tensions.push({
+        const item: BranchInteractionItem = {
           kind: "相刑",
           polarity: "tension",
           pillars: [pA, pB],
@@ -314,12 +365,16 @@ export function analyzeBaziBranchInteractions(branches: string[]): BaziBranchInt
           title: `${pA}${a} × ${pB}${b}（${xingName}）`,
           lifeDomain: domain,
           plainInsight: `在「${domain}」容易有責任壓力、觀念拉扯或反覆修正的過程，把這份磨合轉化為制度與契約，就能化壓力為專業護城河。`,
-        });
+        };
+        tensions.push(item);
+        tensionMeta.push({ item, idxA: i, idxB: j });
+        pillarTensionCount[i] += 1;
+        pillarTensionCount[j] += 1;
       }
 
       // 六害
       if (LIU_HAI.some((pair) => samePair(a, b, pair))) {
-        tensions.push({
+        const item: BranchInteractionItem = {
           kind: "六害",
           polarity: "tension",
           pillars: [pA, pB],
@@ -327,12 +382,16 @@ export function analyzeBaziBranchInteractions(branches: string[]): BaziBranchInt
           title: `${pA}${a} × ${pB}${b}（${a}${b}相害）`,
           lifeDomain: domain,
           plainInsight: `「${domain}」之間容易出現期待落差或無心誤解，重要事情建議白紙黑字講清楚，別靠猜測。`,
-        });
+        };
+        tensions.push(item);
+        tensionMeta.push({ item, idxA: i, idxB: j });
+        pillarTensionCount[i] += 1;
+        pillarTensionCount[j] += 1;
       }
 
       // 相破
       if (XIANG_PO.some((pair) => samePair(a, b, pair))) {
-        tensions.push({
+        const item: BranchInteractionItem = {
           kind: "相破",
           polarity: "tension",
           pillars: [pA, pB],
@@ -340,10 +399,75 @@ export function analyzeBaziBranchInteractions(branches: string[]): BaziBranchInt
           title: `${pA}${a} × ${pB}${b}（${a}${b}相破）`,
           lifeDomain: domain,
           plainInsight: `在「${domain}」容易因細節疏忽或臨時插曲打亂原訂節奏，預留 15% 緩衝時間最能保持從容。`,
-        });
+        };
+        tensions.push(item);
+        tensionMeta.push({ item, idxA: i, idxB: j });
+        pillarTensionCount[i] += 1;
+        pillarTensionCount[j] += 1;
       }
     }
   }
+
+  // Assign 3-Tier Conflict Severity Grading (BaziQA SRP Stage 2)
+  let level1Count = 0;
+  let level2Count = 0;
+  let level3Count = 0;
+
+  for (const { item, idxA, idxB } of tensionMeta) {
+    const isAdjacent = Math.abs(idxA - idxB) === 1;
+    const mitigators = Array.from(
+      new Set([...pillarMitigators[idxA], ...pillarMitigators[idxB]])
+    );
+    const hasMitigation = mitigators.length > 0;
+    const isDoubleStrike =
+      pillarClashes[idxA].length >= 2 ||
+      pillarClashes[idxB].length >= 2 ||
+      (item.kind === "六沖" && (pillarTensionCount[idxA] >= 2 || pillarTensionCount[idxB] >= 2));
+
+    let level: ConflictSeverityLevel = 1;
+    if (item.kind === "六沖") {
+      if (!hasMitigation && (isAdjacent || isDoubleStrike)) level = 3;
+      else if (!hasMitigation || isDoubleStrike) level = 2;
+      else level = 1;
+    } else if (item.kind === "相刑") {
+      if (!hasMitigation && isAdjacent && isDoubleStrike) level = 3;
+      else if (!hasMitigation) level = 2;
+      else level = 1;
+    } else {
+      // 六害 / 相破
+      level = !hasMitigation && isAdjacent && isDoubleStrike ? 2 : 1;
+    }
+
+    item.severityLevel = level;
+    item.severityLabel = SEVERITY_LABELS[level];
+    if (mitigators.length > 0) item.mitigatedBy = mitigators;
+
+    if (level === 1) level1Count += 1;
+    else if (level === 2) level2Count += 1;
+    else level3Count += 1;
+  }
+
+  const maxLevel: 0 | 1 | 2 | 3 =
+    level3Count > 0 ? 3 : level2Count > 0 ? 2 : level1Count > 0 ? 1 : 0;
+  const weightedTensionScore = Math.min(
+    100,
+    level1Count * 10 + level2Count * 24 + level3Count * 42
+  );
+  const severitySummary: ConflictSeveritySummary = {
+    maxLevel,
+    level1Count,
+    level2Count,
+    level3Count,
+    weightedTensionScore,
+    headline:
+      maxLevel === 0
+        ? "四柱地支無刑沖破害（衝突定級 0 級），底層結構清純平穩。"
+        : maxLevel === 3
+          ? `檢出 ${level3Count} 處第 3 級（嚴重無解）緊貼沖刑，為歲運引動變動的首要高權重訊號。`
+          : maxLevel === 2
+            ? `最高為第 2 級（中度半損，共 ${level2Count} 處），屬有餘氣或間隔緩衝之張力，宜以制度與節奏管理消化。`
+            : `所有張力皆為第 1 級（輕微可解，共 ${level1Count} 處），已有合局緩衝或屬輕度磨合，無須過度解讀。`,
+  };
 
   // Detect Same-Pillar Dual (同柱合沖並見) per《子平真詮・論刑沖會合解法》
   const samePillarDuals: SamePillarTensionNote[] = [];
@@ -362,11 +486,11 @@ export function analyzeBaziBranchInteractions(branches: string[]): BaziBranchInt
   const summary =
     harmonies.length === 0 && tensions.length === 0
       ? "四柱地支清純平穩，沒有劇烈的刑沖合害干擾，性格與人生節奏相對獨立自主、少受外境拉扯。"
-      : `四柱地支共檢出 ${harmonies.length} 組「相合助力」與 ${tensions.length} 組「張力修煉」${
-          samePillarDuals.length > 0 ? `（含 ${samePillarDuals.length} 處同柱合沖並見）` : ""
-        }。相合處是你借力省力的貴人通道，張力處則是推動你破框升級的成長動能。`;
+      : `四柱地支共檢出 ${harmonies.length} 組「相合助力」與 ${tensions.length} 組「張力修煉」（最高定級：第 ${maxLevel} 級${
+          samePillarDuals.length > 0 ? `，含 ${samePillarDuals.length} 處同柱合沖並見` : ""
+        }）。相合處是你借力省力的貴人通道，張力處則是推動你破框升級的成長動能。`;
 
-  return { harmonies, tensions, samePillarDuals, summary };
+  return { harmonies, tensions, samePillarDuals, severitySummary, summary };
 }
 
 /**

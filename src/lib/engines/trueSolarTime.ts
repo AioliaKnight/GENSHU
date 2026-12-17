@@ -73,6 +73,25 @@ const SHICHEN_NAMES = [
   "晚子時 (23:00-24:00)",
 ];
 
+function hourToShichenIndex(hour: number): number {
+  if (hour === 0) return 0;
+  if (hour === 23) return 12;
+  return Math.floor((hour + 1) / 2);
+}
+
+/**
+ * Computes effective BaZi day key under Sect 1 (23:00 late-Zi advances to next day),
+ * matching BaziQA v2.3.0 & iztro ZiWei convention.
+ */
+function effectiveSect1DayKey(utcMs: number): string {
+  const dt = new Date(utcMs);
+  const effective = dt.getUTCHours() >= 23 ? new Date(utcMs + 3600 * 1000) : dt;
+  const y = effective.getUTCFullYear();
+  const m = String(effective.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(effective.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
 /**
  * Exact Astronomical Equation of Time (均時差, in minutes) computed via NASA-grade astronomy-engine:
  * EoT = (Apparent Solar Time - Mean Solar Time) = (GAST - Sun_Apparent_RA - UT_hours + 12h) * 60
@@ -94,15 +113,12 @@ export function equationOfTimeMinutes(utcDate: Date): number {
 }
 
 /**
- * Converts civil clock time into True Solar Time (真太陽時) using longitude and exact astronomical EoT.
- * Standard meridian = timezoneOffset * 15°. Each 1° east adds +4 minutes.
- */
-/**
  * Historical Daylight Saving Time (歷史夏令時 / 日光節約時間) detector for East Asia (UTC+8 regions):
- * - Taiwan (119.5°E–122.5°E): 1945–1961, 1974–1975, 1979 (typical summer months)
+ * - Taiwan (119.5°E–122.5°E): pre-1945 UTC+9; 1945–1961, 1974–1975, 1979 DST
+ * - Singapore / Peninsular Malaysia: pre-1982 UTC+7:30
  * - Mainland China (100°E–135°E, excluding TW/HK): 1986–1991 (mid-April to mid-September)
  * - Hong Kong / Macau (113°E–115°E): 1946–1976, 1979 (late April to mid-October)
- * Reference: openfate-ai/bazi-engine & ai-freer/fortune-skill IANA historical DST rules
+ * Reference: BaziQA v2.3.0 / openfate-ai/bazi-engine IANA historical timezone & DST rules
  */
 export function detectHistoricalDst(
   year: number,
@@ -214,8 +230,9 @@ export function computeTrueSolarTime(
 
   // Compute exact UTC timestamp for civil time so EoT evaluates at the exact birth instant
   const civilAsUtcMs = Date.UTC(y, m - 1, d, hh, mm, 0);
+  const dstAdjustedMs = civilAsUtcMs + dstApplied.offsetMin * 60 * 1000;
   const actualUtcDate = new Date(
-    civilAsUtcMs + dstApplied.offsetMin * 60 * 1000 - Math.round(timezoneOffset * 3600 * 1000)
+    dstAdjustedMs - Math.round(timezoneOffset * 3600 * 1000)
   );
   const eotMin = equationOfTimeMinutes(actualUtcDate);
   const totalOffsetMin = dstApplied.offsetMin + longitudeOffsetMin + eotMin;
@@ -232,10 +249,34 @@ export function computeTrueSolarTime(
 
   const pad = (n: number) => String(n).padStart(2, "0");
   // iztro time index convention: 0=早子(00), 1=丑(01-02), ..., 11=亥(21-22), 12=晚子(23)
-  let shichenIndex = 0;
-  if (sh === 0) shichenIndex = 0;
-  else if (sh === 23) shichenIndex = 12;
-  else shichenIndex = Math.floor((sh + 1) / 2);
+  const shichenIndex = hourToShichenIndex(sh);
+
+  // Three-Convention Time Variance Audit (BaziQA v2.3.0: raw civil clock vs DST/historical TZ vs true solar)
+  const clockShichenIdx = hourToShichenIndex(hh);
+  const dstAdjDate = new Date(dstAdjustedMs);
+  const dstShichenIdx = hourToShichenIndex(dstAdjDate.getUTCHours());
+  const toBranchIdx = (idx: number) => (idx === 12 ? 0 : idx);
+  const hourPillarVaries =
+    new Set([toBranchIdx(clockShichenIdx), toBranchIdx(dstShichenIdx), toBranchIdx(shichenIndex)]).size > 1;
+  const dayPillarVaries =
+    new Set([
+      effectiveSect1DayKey(civilAsUtcMs),
+      effectiveSect1DayKey(dstAdjustedMs),
+      effectiveSect1DayKey(adjustedUtc),
+    ]).size > 1;
+  const conventionVariance = {
+    hourPillarVaries,
+    dayPillarVaries,
+    clockShichenName: SHICHEN_NAMES[clockShichenIdx],
+    dstAdjustedShichenName: SHICHEN_NAMES[dstShichenIdx],
+    trueSolarShichenName: SHICHEN_NAMES[shichenIndex],
+    note:
+      hourPillarVaries || dayPillarVaries
+        ? `表定鐘錶時間（${SHICHEN_NAMES[clockShichenIdx]}）與真太陽時（${SHICHEN_NAMES[shichenIndex]}）跨越${
+            dayPillarVaries ? "日柱與時柱交界" : "時柱交界"
+          }，目前以真太陽時排盤；若流派或個人經驗偏向鐘錶時，建議同步對照相鄰時辰。`
+        : undefined,
+  };
 
   // Boundary Guard: detect ±5 min near any odd-hour Shichen switch or 00:00/23:00 midnight switch
   const totalMins = sh * 60 + smin;
@@ -276,5 +317,6 @@ export function computeTrueSolarTime(
     solarDate: { year: sy, month: sm, day: sd, hour: sh, minute: smin },
     dstApplied,
     boundaryGuard,
+    conventionVariance,
   };
 }

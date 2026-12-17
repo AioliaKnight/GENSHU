@@ -1,9 +1,14 @@
 import type { UnifiedAnalysisResponse } from "../types";
+import { analyzeBaziBranchInteractions } from "./baziInteractionsEngine";
 
 /**
  * AI-Ready Structured Chart Context Pack Exporter (MCP / LLM Zero-Hallucination Prompt Pack)
  * Formats deterministic BaZi, ZiWei, Western Natal, Human Design & Qimen results
  * into clean Markdown + JSON payloads ready for Claude / ChatGPT / Gemini / Cursor.
+ *
+ * v12.34: Integrates BaziQA v2.3.0 / arXiv:2602.12889 Conditional 3-Stage Structured
+ * Reasoning Protocol (Quantitative Scan -> Severity Grading -> Event Mapping),
+ * pre-graded conflict severity levels, and three-convention time variance flags.
  */
 
 export type AiExportScope = "all" | "east" | "west";
@@ -29,6 +34,16 @@ export function buildAiPromptBundle(
     bazi.pillars.find((p) => p.label === label) || bazi.pillars[idx];
   const currentYear = zw.targetYearInfo.year || new Date().getFullYear();
 
+  const branchReport = analyzeBaziBranchInteractions(bazi.pillars.map((p) => p.zhi));
+  const gradedTensions = branchReport.tensions.map((t) => ({
+    title: t.title,
+    kind: t.kind,
+    severityLevel: t.severityLevel ?? 1,
+    severityLabel: t.severityLabel ?? "輕微可解",
+    mitigatedBy: t.mitigatedBy ?? [],
+  }));
+  const convVar = bazi.trueSolar?.conventionVariance;
+
   const eastBlock = {
     bazi: {
       fourPillars: {
@@ -46,6 +61,9 @@ export function buildAiPromptBundle(
         bazi.daYun.find((d) => currentYear >= d.startYear && currentYear <= d.endYear)?.ganZhi ||
         bazi.daYun[0]?.ganZhi ||
         "",
+      conflictSeverity: branchReport.severitySummary,
+      gradedTensions,
+      ...(convVar ? { timeConventionVariance: convVar } : {}),
     },
     ziwei: {
       fiveElementsClass: zw.fiveElementsClass,
@@ -80,7 +98,8 @@ export function buildAiPromptBundle(
   };
 
   const structuredJson: Record<string, unknown> = {
-    schema: "genshu-ai-chart-pack/v1",
+    schema: "genshu-ai-chart-pack/v2",
+    reasoningProtocol: "conditional-srp-3stage",
     subject: userName,
     scope,
     ...(scope === "all" || scope === "east" ? eastBlock : {}),
@@ -93,10 +112,30 @@ export function buildAiPromptBundle(
   ];
 
   if (scope === "all" || scope === "east") {
+    const highSeverityText =
+      gradedTensions.length > 0
+        ? gradedTensions
+            .map(
+              (t) =>
+                `L${t.severityLevel} ${t.severityLabel}：${t.title}${
+                  t.mitigatedBy.length > 0 ? `（受${t.mitigatedBy.join("／")}緩衝）` : ""
+                }`
+            )
+            .join("；")
+        : "無刑沖破害（0 級）";
+
     mdLines.push(
       "## 東方體系（八字 × 紫微斗數）",
       `- **八字四柱**：年柱 ${eastBlock.bazi.fourPillars.year} / 月柱 ${eastBlock.bazi.fourPillars.month} / 日柱 ${eastBlock.bazi.fourPillars.day} / 時柱 ${eastBlock.bazi.fourPillars.hour}（生肖：${eastBlock.bazi.zodiac}）`,
       `- **日主與喜忌**：${eastBlock.bazi.dayMaster}｜喜用神：${eastBlock.bazi.xiYong.join("、")}｜忌神：${eastBlock.bazi.jiShen.join("、")}｜格局：${eastBlock.bazi.pattern}`,
+      `- **刑沖合害定級（3 級制）**：${branchReport.severitySummary.headline}（明細：${highSeverityText}）`,
+      ...(convVar && (convVar.hourPillarVaries || convVar.dayPillarVaries)
+        ? [
+            `- **時辰口徑提醒**：表定鐘錶時（${convVar.clockShichenName}）與真太陽時（${convVar.trueSolarShichenName}）跨${
+              convVar.dayPillarVaries ? "日柱與時柱" : "時柱"
+            }交界，分析時請優先核實出生記憶與相鄰時辰。`,
+          ]
+        : []),
       `- **紫微斗數**：${eastBlock.ziwei.fiveElementsClass}｜命宮地支：${eastBlock.ziwei.mingPalaceBranch}｜身宮：${eastBlock.ziwei.shenPalaceName}｜格局：${eastBlock.ziwei.patterns.join("、")}`,
       `- **本命四化**：${eastBlock.ziwei.natalSiHua.join("、")}`,
       `- **流年運限（${eastBlock.ziwei.targetYear}）**：流年命宮 ${eastBlock.ziwei.yearlyPalace}｜大限宮位 ${eastBlock.ziwei.decadalPalace}`,
@@ -116,8 +155,11 @@ export function buildAiPromptBundle(
   }
 
   mdLines.push(
-    "## 提問指引",
-    "請根據以上已精算之命盤數據，針對我接下來提出的人生決策、事業轉折或關係問題進行交叉比對分析，並標明具體依據的柱位、宮位或通道。"
+    "## 條件式三階段結構化推理協議（Conditional SRP）",
+    "- **觸發條件**：若提問涉及「流年運勢、大運轉折、學業／考試／升遷時機或重大決策」，請完整執行以下三階段；若僅屬靜態性格或基礎六親印象，請保持簡潔直觀，避免過度套用刑沖雜訊。",
+    "1. **量化掃描（Quantitative Scan）**：先核對日主強弱、五行分佈、喜用忌神與大運流年切入點，不憑單一神煞驟下結論。",
+    "2. **衝突定級（Severity Grading）**：依上述 3 級制權衡刑沖合害——第 1 級（輕微可解）不作為重大災變依據，優先鎖定第 2 級（中度半損）與第 3 級（嚴重無解）之緊貼沖刑。",
+    "3. **應象映射（Event Mapping）**：將高權重訊號對應至「十神六親 × 四柱宮位（年祖輩、月父母／職場、日自我／配偶、時子女／成果）」，並與紫微四化、星盤相位或人類圖通道交叉印證，標明具體依據。"
   );
 
   return {

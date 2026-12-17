@@ -1,5 +1,13 @@
 # Changelog
 
+## [v12.34] - 2026-12-17
+### Added & Improved
+- **八字刑沖合害 3 級衝突定級演算法（`baziInteractionsEngine.ts`）**：導入 BaziQA v2.3.0 / arXiv:2602.12889 結構化推理協議之衝突定級（Severity Grading），將所有刑沖破害依「是否緊貼、是否受三會／三合／半合／六合緩衝、是否雙重沖刑疊加」分級為第 1 級（輕微可解）、第 2 級（中度半損）與第 3 級（嚴重無解），並輸出 `severitySummary`。
+- **30 日動態預測衝突校準（`predictiveForecastEngine.ts`）**：以本命 3 級衝突定級校準八字摩擦風險基準線——第 2–3 級無解沖刑適度提高警戒權重，第 1 級有合局緩衝者柔和降噪，避免單一刑沖造成誤報，並於回傳物件揭露 `natalConflictSeverity`。
+- **AI 精算命盤匯出導入「條件式三階段推理協議」（`aiChartExportEngine.ts`）**：升級至 `genshu-ai-chart-pack/v2`，內嵌量化掃描 → 衝突定級 → 宮位十神應象映射三階段提示詞（明訂僅於流年、大運與關鍵時機決策完整展開，靜態特質保持精簡防雜訊），並自動附帶 3 級衝突明細與跨口徑時辰提醒。
+- **三口徑時辰與日柱交界差異偵測（`trueSolarTime.ts` / `types/core.ts`）**：新增 `conventionVariance`（比對表定鐘錶時、歷史時區／夏令時與真太陽時之時柱與 Sect 1 日柱是否跨界），自動標記 `hourPillarVaries` 與 `dayPillarVaries`。
+- **補齊回歸測試（`01-classic-engines.mjs` / `02-living-chart.mjs`）**：於 Test #43、#77 與 #86 新增 3 級衝突定級、條件式 SRP 匯出、跨口徑時辰旗標與預測衝突校準斷言。
+
 ## [v12.33] - 2026-12-17
 ### Fixed & Improved
 - **對齊 BaziQA v2.3.0 晚子時 `Sect 1` 子初換日（`baziEngine.ts`）**：補上 `ec.setSect(1)`，修正晚子時（23:00–23:59）原本預設 `Sect 2` 所造成的日柱停在當天、時柱天干跨日之錯位，並與 `iztro` 紫微引擎完全一致。

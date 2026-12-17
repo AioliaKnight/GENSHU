@@ -10,6 +10,10 @@
 
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import { clamp, fnv1a32 } from "../../utils/mathCore";
+import {
+  analyzeBaziBranchInteractions,
+  type ConflictSeveritySummary,
+} from "../baziInteractionsEngine";
 import type {
   CosinorRhythmResult,
   BayesianLivingChartResult,
@@ -77,6 +81,7 @@ export interface PredictiveForecastBundle {
   timeline: ForecastDayPoint[];
   forecasts: FalsifiableForecastCard[];
   peaks: Record<ForecastCategoryId, ForecastDayPoint>;
+  natalConflictSeverity: ConflictSeveritySummary;
 }
 
 const TRACK_META: Array<{ id: ForecastTrackId; label: string }> = [
@@ -198,6 +203,18 @@ export function compute30DayHazardTimeline(params: {
   const { analysis, living, cosinor, hedge, baseDate = new Date() } = params;
 
   const dayStem = analysis.bazi.pillars[2]?.ganZhi || "甲子";
+  const branchSeverity = analyzeBaziBranchInteractions(
+    analysis.bazi.pillars.map((p) => p.zhi)
+  ).severitySummary;
+  // BaziQA SRP Severity Calibration: only Level 2–3 unmitigated conflicts raise BaZi friction hazard;
+  // Level 1 harmony-mitigated tensions gently buffer false-positive spikes.
+  const baziSeverityOffset = clamp(
+    branchSeverity.level3Count * 6 +
+      branchSeverity.level2Count * 2.5 -
+      branchSeverity.level1Count * 2,
+    -6,
+    12
+  );
   const ziweiClass = analysis.ziwei.fiveElementsClass || "水二局";
   const sunSign = analysis.natalChart?.planets?.[0]?.sign || "Aries";
 
@@ -257,7 +274,7 @@ export function compute30DayHazardTimeline(params: {
 
     // Per-track Friction hazard (5..95)
     const tf: Record<ForecastTrackId, number> = {
-      bazi: clamp(44 + Math.cos(phiBazi * 1.3 + 1.1) * 27 - (stability - 50) * 0.22, 8, 92),
+      bazi: clamp(44 + baziSeverityOffset + Math.cos(phiBazi * 1.3 + 1.1) * 27 - (stability - 50) * 0.22, 8, 92),
       ziwei: clamp(46 + Math.sin(phiZiwei * 1.4 - 0.5) * 28 - (relational - 50) * 0.2, 8, 92),
       astro: clamp(45 + Math.cos(phiAstro * 1.2 + 2.0) * 26 + (1 - kuramotoR) * 14, 8, 92),
       rhythm: clamp(42 - Math.cos(phiRhythm) * 24 + (50 - stability) * 0.2, 8, 92),
@@ -427,6 +444,10 @@ export function buildPredictiveForecastBundle(params: {
     },
   ];
 
+  const natalConflictSeverity = analyzeBaziBranchInteractions(
+    params.analysis.bazi.pillars.map((p) => p.zhi)
+  ).severitySummary;
+
   return {
     hedge,
     timeline,
@@ -436,5 +457,6 @@ export function buildPredictiveForecastBundle(params: {
       friction: peakFriction,
       recharge: peakRecharge,
     },
+    natalConflictSeverity,
   };
 }

@@ -876,6 +876,13 @@ export async function run(ctx) {
     }
     assert.equal(bundle.forecasts.length, 3, "Must output exactly 3 falsifiable forecasts");
     assert.ok(bundle.peaks.breakthrough && bundle.peaks.friction && bundle.peaks.recharge);
+    assert.ok(
+      bundle.natalConflictSeverity &&
+        bundle.natalConflictSeverity.maxLevel >= 0 &&
+        bundle.natalConflictSeverity.maxLevel <= 3 &&
+        bundle.natalConflictSeverity.weightedTensionScore >= 0,
+      "Predictive forecast bundle must expose graded natalConflictSeverity"
+    );
   });
 
   // Test #87: Psychometric Lab Suite (OCEAN + Jung8 + Decision -> IRT-EAP Precision Gain)

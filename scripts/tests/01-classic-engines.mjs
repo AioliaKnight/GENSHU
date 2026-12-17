@@ -1145,6 +1145,16 @@ export async function run(ctx) {
     assert.ok(dualReport.harmonies.some((h) => h.kind === "六合"), "Must detect 卯戌六合");
     assert.ok(dualReport.tensions.some((t) => t.kind === "六沖"), "Must detect 卯酉六沖");
     assert.ok(dualReport.samePillarDuals.length >= 1, "Must detect same-pillar 合沖並見 per 子平真詮");
+    // BaziQA SRP 3-Tier Conflict Severity Grading assertions
+    const mitigatedClash = dualReport.tensions.find((t) => t.kind === "六沖");
+    assert.ok(mitigatedClash && mitigatedClash.severityLevel <= 2, "Harmony-mitigated clash must not escalate to Level 3 when mitigated");
+    const severeReport = analyzeBaziBranchInteractions(["子", "午", "寅", "辰"]); // adjacent unmitigated 子午六沖
+    const severeClash = severeReport.tensions.find((t) => t.kind === "六沖");
+    assert.equal(severeClash?.severityLevel, 3, "Adjacent unmitigated 六沖 must grade as Level 3 (嚴重無解)");
+    assert.equal(severeReport.severitySummary.maxLevel, 3);
+    const distantReport = analyzeBaziBranchInteractions(["子", "寅", "午", "辰"]); // non-adjacent unmitigated 子午遙沖
+    const distantClash = distantReport.tensions.find((t) => t.kind === "六沖");
+    assert.equal(distantClash?.severityLevel, 2, "Non-adjacent unmitigated 六沖 (遙沖) must grade as Level 2 (中度半損)");
 
     // SanHui + SanHe detection
     const sanHuiReport = analyzeBaziBranchInteractions(["寅", "卯", "辰", "亥"]);
@@ -1658,6 +1668,17 @@ export async function run(ctx) {
     assert.ok(bundle.markdownPrompt.includes("GENSHU · 玄樞"), "Markdown bundle must include studio header");
     const jsonStr = JSON.stringify(bundle.structuredJson);
     assert.ok(jsonStr.includes('"bazi"') && jsonStr.includes('"ziwei"'), "JSON bundle must carry structured system blocks");
+    assert.ok(
+      bundle.markdownPrompt.includes("條件式三階段結構化推理協議") &&
+        bundle.markdownPrompt.includes("衝突定級") &&
+        bundle.markdownPrompt.includes("應象映射"),
+      "AI Export Markdown must embed BaziQA Conditional 3-Stage SRP protocol"
+    );
+    assert.ok(jsonStr.includes('"conflictSeverity"'), "JSON bundle must include pre-graded conflictSeverity");
+    // Verify Three-Convention Time Variance audit on a boundary-crossing birth (Hong Kong 114.17E -> -23.3m offset at 01:10 crosses 丑->早子)
+    const { computeTrueSolarTime } = await import("@/lib/engines/trueSolarTime");
+    const boundaryTst = computeTrueSolarTime("1991-10-18", "01:10", 114.17, 8, 22.32);
+    assert.equal(boundaryTst.conventionVariance?.hourPillarVaries, true, "Boundary-crossing birth must flag hourPillarVaries=true");
   });
 
   await test("78. Tarot Two-Path Decision Spread (A vs B) & 78-Card Element/Court Diagnostics", async () => {
