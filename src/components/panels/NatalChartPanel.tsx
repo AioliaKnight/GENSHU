@@ -87,6 +87,12 @@ export function NatalChartPanel({
 }) {
   const [selectedPlanet, setSelectedPlanet] = useState<NatalPlanetPosition>(chart.planets[0]);
   const [aspectFilter, setAspectFilter] = useState<AspectFilter>("all");
+
+  // Keep Focused Planet Inspector synchronized whenever the active natal chart changes
+  useEffect(() => {
+    setSelectedPlanet((prev) => chart.planets.find((pl) => pl.key === prev?.key) ?? chart.planets[0]);
+    setFocusedAspectIdx(null);
+  }, [chart]);
   const [focusedAspectIdx, setFocusedAspectIdx] = useState<number | null>(null);
   const [deskTab, setDeskTab] = useState<AstroDeskTab>("commentary");
   const [showLotsOnWheel, setShowLotsOnWheel] = useState(true);
@@ -126,10 +132,11 @@ export function NatalChartPanel({
 
   const totalEl = Object.values(chart.elementsBalance).reduce((a, b) => a + b, 0) || 1;
 
-  // Compute Modality Balance (開創 / 固定 / 變動) from planets
+  // Compute Modality Balance (開創 / 固定 / 變動) from the 10 planets (excluding NorthNode, matching elementsBalance)
   const modalityBalance = useMemo(() => {
     const counts = { 開創: 0, 固定: 0, 變動: 0 };
     for (const p of chart.planets) {
+      if (p.key === "NorthNode") continue;
       const signInfo = ASTRO_SIGNS_DB[p.sign];
       if (signInfo) counts[signInfo.modality] += 1;
     }
@@ -530,7 +537,7 @@ export function NatalChartPanel({
         </div>
       </div>
 
-      {/* 5-Tab Comprehensive Astrology Deep Analysis & Commentary Desk */}
+      {/* 8-Tab Comprehensive Astrology Deep Analysis & Commentary Desk */}
       <section className="surface-card rounded-xl p-4 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
           <div>
@@ -543,7 +550,7 @@ export function NatalChartPanel({
             </p>
           </div>
           <span className="text-[10.5px] px-2.5 py-1 rounded-full pill-indigo font-semibold">
-            七大模組分頁精讀
+            八大模組分頁精讀
           </span>
         </div>
 
@@ -698,6 +705,9 @@ export function NatalChartPanel({
                       ))}
                     </div>
                     <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{chart.dominantElementNote}</p>
+                    <p className="text-[10px] text-[var(--text-muted)]/80 leading-relaxed">
+                      計算口徑：四元素採十大行星（太陽、月亮加權 ×2，不含北交點）；三模式採十大行星各計 1。
+                    </p>
                   </div>
 
                   <div className="lg:col-span-6 surface-elevated rounded-xl p-4 space-y-3.5">
@@ -755,20 +765,20 @@ export function NatalChartPanel({
                           <Award className="w-4 h-4 tone-gold" />
                           古典七政先天尊貴度（廟旺陷落）× 希臘福點與精神點
                         </div>
-                        <span className="tag-metric">{classicalAudit.sect}</span>
+                        <span className="tag-metric">
+                          {deep.sect.type === "diurnal" ? "日生盤 (Day Chart)" : "夜生盤 (Night Chart)"}
+                        </span>
                       </div>
 
-                      {/* 7 Classical Planets Dignity Strip */}
+                      {/* 7 Classical Planets Dignity Strip (Unified with deep.dignities scores & tags) */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-                        {classicalAudit.dignities.map((d) => {
+                        {deep.dignities.map((d) => {
                           const pillCls =
-                            d.tone === "jade"
+                            d.score >= 3
                               ? "pill-jade"
-                              : d.tone === "gold"
-                              ? "pill-gold"
-                              : d.tone === "cinnabar"
+                              : d.score < 0
                               ? "pill-cinnabar"
-                              : "pill-indigo";
+                              : "pill-gold";
                           return (
                             <div
                               key={d.key}
@@ -776,14 +786,14 @@ export function NatalChartPanel({
                             >
                               <div className="flex items-center justify-between gap-1">
                                 <span className="font-bold text-[var(--text-main)]">
-                                  {d.symbol} {d.name} · {d.sign}
+                                  {d.symbol} {d.name} · {d.sign.replace("座", "")}
                                 </span>
                                 <span className={`tag-slip font-bold ${pillCls}`}>
-                                  {d.status.split(" ")[0]}
+                                  {d.statusTag} {d.score >= 0 ? `+${d.score}` : d.score}
                                 </span>
                               </div>
                               <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
-                                {d.plainMeaning}
+                                {d.plainComment}
                               </p>
                             </div>
                           );
@@ -1307,26 +1317,18 @@ export function NatalChartPanel({
                 )}
               </div>
             )}
-          </m.div>
+            {/* TAB: Qizheng Siyu & Astrocartography */}
             {deskTab === "qizheng_acg" && (
-              <m.div
-                key="qizheng_acg"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.22 }}
-              >
-                <QizhengAcgSection
-                  qizhengSiyu={chart.qizhengSiyu}
-                  astrocartography={chart.astrocartography}
-                />
-              </m.div>
+              <QizhengAcgSection
+                qizhengSiyu={chart.qizhengSiyu}
+                astrocartography={chart.astrocartography}
+              />
             )}
-        </AnimatePresence>
-      </section>
 
-      {/* TAB 8: 36 Hellenistic Decans × 15 Medieval Behenian Fixed Stars × Vimshottari & 5-Year Profections */}
-      {deskTab === "classics_patterns" && (() => {
+            {/* TAB: 36 Hellenistic Decans × 15 Medieval Behenian Fixed Stars × Vimshottari & 5-Year Profections */}
+            {deskTab === "classics_patterns" && (
+              <div className="space-y-4">
+                {(() => {
         const classics = analyzeAstroClassics({
           planets: chart.planets,
           ascendantSign: chart.ascendantSign,
@@ -1341,7 +1343,7 @@ export function NatalChartPanel({
         if (decanCards.length === 0 && classics.fixedStarHits.length === 0) return null;
 
         return (
-          <section className="antique-frame rounded-xl p-4 sm:p-5 space-y-4">
+          <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h4 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
@@ -1500,9 +1502,14 @@ export function NatalChartPanel({
                 </div>
               );
             })()}
-          </section>
+          </div>
         );
       })()}
+              </div>
+            )}
+          </m.div>
+        </AnimatePresence>
+      </section>
 
       {/* Western Aspect Patterns, Vedic Classical Yogas & Hellenistic Annual Profections */}
       {deskTab === "classics_patterns" && (

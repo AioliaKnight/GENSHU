@@ -2,6 +2,18 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.96] - 2026-12-17
+
+### Fixed — Astrology Chart Data Sync, Unified Dignity Scoring & Tab Consistency
+- **Synced Focused Planet Inspector on Profile Switch (`NatalChartPanel.tsx`)**:
+  - Added a `useEffect` hook synchronizing `selectedPlanet` and resetting `focusedAspectIdx` whenever `chart` changes, preventing the inspector card from displaying stale planet signs, degrees, houses, or Tarot correspondences from a previously viewed profile.
+- **Unified Classical Dignity Scores & Sect Labels (`NatalChartPanel.tsx`)**:
+  - Unified Tab 1 (`全盤深度總評`) classical 7-planet dignity strip and sect badge to read directly from `deep.dignities` and `deep.sect`, eliminating contradictory status tags and scores between Tab 1 (`astroDignitySectDB`) and Tab 3 (`astroDeepAnalysisEngine`).
+- **Aligned Elements & Modality Calculation Disclosure (`NatalChartPanel.tsx`)**:
+  - Excluded `NorthNode` from `modalityBalance` to match `elementsBalance`'s 10-planet basis and added a clear calculation methodology caption (`四元素採十大行星（太陽、月亮加權 ×2，不含北交點）；三模式採十大行星各計 1`).
+- **Fixed Tab Count Label & Tab Container Nesting (`NatalChartPanel.tsx`)**:
+  - Updated stale badge text from `七大模組分頁精讀` to `八大模組分頁精讀` and moved both `qizheng_acg` and `classics_patterns` cleanly inside the tab panel `<m.div>` container so switching tabs never renders an empty card gap.
+
 ## [v11.95] - 2026-12-17
 
 ### Fixed & Improved — Single-Line Responsive Navigation Header
