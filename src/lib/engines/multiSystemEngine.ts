@@ -128,7 +128,7 @@ export function runUnifiedAnalysis(input: BirthInput): UnifiedAnalysisResponse {
   const fengShui = calculateFengShui(birthY, birthM, birthD, normalizedInput.gender, targetYear);
   const latinCandidate = /[A-Za-z]{2,}/.test(normalizedInput.formerName || "") ? normalizedInput.formerName : normalizedInput.name;
   const numerology = calculateNumerology(normalizedInput.date, targetYear, latinCandidate);
-  const annualProfection = calculateAnnualProfection(birthY, targetYear, natalChart.ascendantSign, natalChart);
+  const annualProfection = calculateAnnualProfection(birthY, targetYear, natalChart.ascendantSign, natalChart, birthM, birthD);
   const vedicNakshatra = calculateVedicNakshatra(natalChart, birthY, targetYear);
   const birthRune = calculateBirthRune(normalizedInput.date);
   const crossVerification = buildCrossVerification(

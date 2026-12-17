@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v12.20] - 2026-12-17
+
+### Fixed — Cross-Engine Hellenistic Profection Birthday-Cutoff Synchronization
+- **Shared Birthday-Cutoff Helper (`classicalConstants.ts`)**:
+  - Extracted `computeProfectionBirthdayOffset(targetYear, birthMonth?, birthDay?, referenceDate?)` as a single canonical helper shared by both `astroPatternsEngine.ts` and `fengShuiAndCyclesEngine.ts`.
+- **Full Pre-Birthday Parity (`fengShuiAndCyclesEngine.ts`, `multiSystemEngine.ts`)**:
+  - Extended `calculateAnnualProfection` with backward-compatible optional `birthMonth` and `birthDay` parameters and wired `birthM, birthD` from `runUnifiedAnalysis`, guaranteeing 100% identical Profection age, house, sign, and Time Lord across overview and astro pattern cards even before the user's Solar Return birthday.
+
 ## [v12.19] - 2026-12-17
 
 ### Refactored & Optimized — Same-Type Engine Consolidation & Classical Algorithm Upgrades

@@ -1,7 +1,7 @@
 import * as Astronomy from "astronomy-engine";
 import type { NatalAspect, NatalPlanetPosition } from "../types";
 import { ZODIAC_SIGNS, norm360 } from "../utils/astroCore";
-import { computeAngularSeparationDeg, resolveHellenisticProfectionCore } from "./classicalConstants";
+import { computeAngularSeparationDeg, computeProfectionBirthdayOffset, resolveHellenisticProfectionCore } from "./classicalConstants";
 
 /**
  * Western Chart Aspect Patterns (Grand Trine, T-Square, Grand Cross, Kite, Yod, Stellium),
@@ -246,12 +246,7 @@ export function calculateAnnualProfection(
   const birthDay = Math.min(31, Math.max(1, parts[2] || 1));
 
   // Classical Hellenistic Profection shifts strictly on the native's birthday (Solar Return)
-  const now = new Date();
-  const isBeforeBirthdayThisYear =
-    targetYear === now.getFullYear() &&
-    (now.getMonth() + 1 < birthMonth ||
-      (now.getMonth() + 1 === birthMonth && now.getDate() < birthDay));
-  const birthdayOffset = isBeforeBirthdayThisYear ? -1 : 0;
+  const birthdayOffset = computeProfectionBirthdayOffset(targetYear, birthMonth, birthDay);
 
   const buildYear = (yr: number): AnnualProfectionYear => {
     const core = resolveHellenisticProfectionCore(yr - birthYear + birthdayOffset, ascSign);

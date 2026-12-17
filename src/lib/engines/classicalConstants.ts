@@ -135,3 +135,21 @@ export function resolveHellenisticProfectionCore(
     lordPlanetKey,
   };
 }
+
+/**
+ * Classical Hellenistic Profection birthday-cutoff offset.
+ * Returns -1 when querying the current calendar year before the native's Solar Return birthday,
+ * otherwise 0.
+ */
+export function computeProfectionBirthdayOffset(
+  targetYear: number,
+  birthMonth?: number,
+  birthDay?: number,
+  referenceDate: Date = new Date()
+): number {
+  if (!birthMonth || !birthDay) return 0;
+  if (targetYear !== referenceDate.getFullYear()) return 0;
+  const curMonth = referenceDate.getMonth() + 1;
+  const curDay = referenceDate.getDate();
+  return curMonth < birthMonth || (curMonth === birthMonth && curDay < birthDay) ? -1 : 0;
+}

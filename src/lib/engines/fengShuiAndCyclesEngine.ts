@@ -18,7 +18,7 @@ import {
 import { computeVedicPanchangAndD9 } from "../data/vedicPanchangDB";
 import { buildFengShuiPalaceAction } from "../data/actionAndNarrativePlaybookDB";
 import { ZODIAC_SIGNS } from "../utils/astroCore";
-import { resolveHellenisticProfectionCore } from "./classicalConstants";
+import { computeProfectionBirthdayOffset, resolveHellenisticProfectionCore } from "./classicalConstants";
 
 // =============================================================================
 // 1. 玄空流年九宮飛星 × 個人本命八宅命卦 (Xuan Kong Flying Stars + BaZhai MingGua)
@@ -394,9 +394,12 @@ export function calculateAnnualProfection(
   birthYear: number,
   targetYear: number,
   ascendantSign: string,
-  natalChart?: NatalChartResult
+  natalChart?: NatalChartResult,
+  birthMonth?: number,
+  birthDay?: number
 ): HellenisticProfection {
-  const core = resolveHellenisticProfectionCore(targetYear - birthYear, ascendantSign);
+  const birthdayOffset = computeProfectionBirthdayOffset(targetYear, birthMonth, birthDay);
+  const core = resolveHellenisticProfectionCore(targetYear - birthYear + birthdayOffset, ascendantSign);
   const { age, activatedHouse, profectedSign, lordPlanetKey } = core;
   const timeLord = CLASSICAL_RULER[profectedSign] || core.timeLordZh;
   const info = HELLENISTIC_PROFECTIONS_12_DB[activatedHouse] || HELLENISTIC_PROFECTIONS_12_DB[1];
