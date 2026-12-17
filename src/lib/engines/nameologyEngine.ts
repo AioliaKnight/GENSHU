@@ -46,6 +46,17 @@ function luckWeight(luck: "大吉" | "半吉" | "平慎", maxWeight: number): nu
   return maxWeight * 0.16;
 }
 
+/**
+ * Convex anti-inflation scaling (power > 1):
+ * Compresses mediocre/average raw scores down toward an honest bell-curve mean (~56–62)
+ * while preserving the full ceiling for genuinely rare all-round matches.
+ */
+function convexScale(raw: number, min: number, max: number, power = 1.24): number {
+  const clamped = clamp(raw, min, max);
+  const t = (clamped - min) / Math.max(1, max - min);
+  return clamp(Math.round(min + (max - min) * Math.pow(t, power)), min, max);
+}
+
 // Distinct Traditional-only target characters (used for accurate Simplified vs Traditional detection)
 const TRADITIONAL_ONLY_SET = new Set<string>(
   Object.entries(SIMPLIFIED_TO_TRADITIONAL_NAME_MAP)
@@ -320,7 +331,7 @@ export function analyzeNameology(
     luckWeight(w81.luck, 4) +
     (allFourDaJi ? 2.4 : 0) -
     coreGridBadPenalty;
-  const wugeScore = clamp(Math.round(wugeScoreRaw), 3, 30);
+  const wugeScore = convexScale(wugeScoreRaw, 3, 30, 1.22);
 
   // Pillar 2: 三才配置 125 格局 (Max 25 pts — requires BaZi XiYong resonance to reach top 23–25)
   const noClashSanCai =
@@ -339,10 +350,11 @@ export function analyzeNameology(
       ? 1
       : 0;
   const sanCaiJiPenalty = sanCaiBothJi ? 3 : 0;
-  const sanCaiScore = clamp(
+  const sanCaiScore = convexScale(
     sanCai125.score + sanCaiBonus - sanCaiJiPenalty,
     4,
-    25
+    25,
+    1.18
   );
 
   // Pillar 3: 八字喜用補益 (Max 30 pts — length-normalized & anti-saturation: neutral=13, max raw~32)
@@ -409,7 +421,7 @@ export function analyzeNameology(
       if (!hitsJiShen.includes(gw.el)) hitsJiShen.push(gw.el);
     }
   }
-  const baziFitScore = clamp(Math.round(baziFitRaw), 4, 30);
+  const baziFitScore = convexScale(baziFitRaw, 4, 30, 1.24);
 
   // Pillar 4: 生肖字根實查 (Max 15 pts — honest neutral baseline 8/15)
   const zodiacScore = zodiacAudit ? zodiacAudit.fitScore : 8;
@@ -570,41 +582,39 @@ export function analyzeNameology(
   // Independent, Honest 4-Facet Scores (No artificial 55 floor or cloning of overall score)
   const luckBase = (l: "大吉" | "半吉" | "平慎") => (l === "大吉" ? 78 : l === "半吉" ? 62 : 42);
 
-  const careerFacetScore = clamp(
-    Math.round(
-      luckBase(r81.luck) +
-        (ELEMENT_PRODUCES[tianEl] === renEl || ELEMENT_PRODUCES[renEl] === tianEl ? 8 : ELEMENT_CONTROLS[tianEl] === renEl || ELEMENT_CONTROLS[renEl] === tianEl ? -10 : 2) +
-        (xiYong.includes(renEl) ? 6 : jiShen.includes(renEl) ? -6 : 0)
-    ),
-    35,
-    98
+  const careerFacetScore = convexScale(
+    luckBase(r81.luck) +
+      (ELEMENT_PRODUCES[tianEl] === renEl || ELEMENT_PRODUCES[renEl] === tianEl ? 8 : ELEMENT_CONTROLS[tianEl] === renEl || ELEMENT_CONTROLS[renEl] === tianEl ? -10 : 2) +
+      (xiYong.includes(renEl) ? 6 : jiShen.includes(renEl) ? -6 : 0),
+    30,
+    96,
+    1.16
   );
 
-  const wealthFacetScore = clamp(
-    Math.round(
-      luckBase(z81.luck) * 0.72 +
-        luckBase(d81.luck) * 0.28 +
-        (xiYong.includes(zongEl) ? 9 : jiShen.includes(zongEl) ? -8 : 1) +
-        (sanCai125.luck === "大吉" ? 4 : sanCai125.luck === "凶" ? -6 : 0)
-    ),
-    35,
-    98
+  const wealthFacetScore = convexScale(
+    luckBase(z81.luck) * 0.72 +
+      luckBase(d81.luck) * 0.28 +
+      (xiYong.includes(zongEl) ? 9 : jiShen.includes(zongEl) ? -8 : 1) +
+      (sanCai125.luck === "大吉" ? 4 : sanCai125.luck === "凶" ? -6 : 0),
+    30,
+    96,
+    1.16
   );
 
-  const relationFacetScore = clamp(
-    Math.round(
-      (luckBase(w81.luck) + luckBase(d81.luck)) / 2 +
-        (ELEMENT_PRODUCES[renEl] === diEl || ELEMENT_PRODUCES[diEl] === renEl ? 9 : ELEMENT_CONTROLS[renEl] === diEl || ELEMENT_CONTROLS[diEl] === renEl ? -10 : 2) +
-        (zodiacAudit ? (zodiacAudit.fitScore - 10) * 1.2 : 0)
-    ),
-    35,
-    98
+  const relationFacetScore = convexScale(
+    (luckBase(w81.luck) + luckBase(d81.luck)) / 2 +
+      (ELEMENT_PRODUCES[renEl] === diEl || ELEMENT_PRODUCES[diEl] === renEl ? 9 : ELEMENT_CONTROLS[renEl] === diEl || ELEMENT_CONTROLS[diEl] === renEl ? -10 : 2) +
+      (zodiacAudit ? (zodiacAudit.fitScore - 8) * 1.4 : 0),
+    30,
+    96,
+    1.16
   );
 
-  const namingFitFacetScore = clamp(
-    Math.round((baziFitScore / 30) * 62 + (zodiacScore / 15) * 38),
-    35,
-    98
+  const namingFitFacetScore = convexScale(
+    (baziFitScore / 30) * 62 + (zodiacScore / 15) * 38,
+    30,
+    96,
+    1.12
   );
 
   const facets: NameologyFacet[] = [

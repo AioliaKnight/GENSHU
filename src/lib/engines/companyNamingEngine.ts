@@ -346,19 +346,28 @@ export function analyzeCompanyName({
   if (unverifiedChars > 0) visual -= Math.min(12, unverifiedChars * 4);
   visual = Math.max(36, Math.min(90, visual));
 
-  const rawTotalScore = Math.round(
-    numerology * 0.35 + wuxing * 0.3 + phonetics * 0.2 + visual * 0.15
+  // Weighted Arithmetic + Geometric Mean (木桶效應 bottleneck drag) + Convex Calibration (p=1.15)
+  const arithScore =
+    numerology * 0.35 + wuxing * 0.3 + phonetics * 0.2 + visual * 0.15;
+  const geomScore =
+    Math.pow(Math.max(1, numerology), 0.35) *
+    Math.pow(Math.max(1, wuxing), 0.3) *
+    Math.pow(Math.max(1, phonetics), 0.2) *
+    Math.pow(Math.max(1, visual), 0.15);
+  const blendedScore = arithScore * 0.72 + geomScore * 0.28;
+  const calibratedScore = Math.round(
+    100 * Math.pow(Math.max(0, Math.min(1, blendedScore / 100)), 1.15)
   );
-  // Hard-flaw ceiling guard: a company name with 平慎 81-numerology or clashing industry WuXing cannot exceed 71
+  // Hard-flaw ceiling guard: a company name with 平慎 81-numerology or clashing industry WuXing cannot exceed 68
   const hasCoreFlaw = coreNum81.luck === "平慎" || indEval.relation === "需防剋耗";
-  const totalScore = hasCoreFlaw ? Math.min(71, rawTotalScore) : rawTotalScore;
+  const totalScore = hasCoreFlaw ? Math.min(68, calibratedScore) : calibratedScore;
 
   const grade: CompanyNameAnalysis["grade"] =
-    totalScore >= 84
+    totalScore >= 82
       ? "商號上選"
-      : totalScore >= 72
+      : totalScore >= 70
       ? "吉象穩健"
-      : totalScore >= 58
+      : totalScore >= 56
       ? "可用待微調"
       : "建議優化";
 
