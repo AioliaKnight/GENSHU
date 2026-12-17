@@ -8,7 +8,7 @@
  * - 窯小猊 (yaoni  / 瑞獸幼犬): 汪嗚、嗷嗚、哼唧、嗚哇、呼嚕嚕
  */
 
-import type { MascotId } from "./genshuTrioProfile";
+import type { MascotId, MascotPoseKey } from "./genshuTrioProfile";
 
 export type CompanionMoodId = "energetic" | "calm" | "tired" | "anxious" | "spaceout";
 export type CompanionQuotaKind = "pet" | "snack" | "joke" | "slip" | "mood";
@@ -71,56 +71,68 @@ export const MASCOT_SHICHEN_WHISPERS: Record<ShichenPeriodId, Record<MascotId, r
     xuanhu: [
       "嚶嗚～早安！茶剛泡好、星曆剛翻頁，今天我們先輕鬆看一眼運勢再慢慢開工吧。",
       "咻咻～晨光落在青瓷案頭上了，本狐已經幫你把今日吉時圈起來囉！",
+      "呼嚕嚕……早起第一步別急著焦慮，先聽本狐說一句：你今天的底氣比咖啡還濃！",
     ],
     shuhe: [
       "嘎咕！早安呀！本鶴剛剛繞書房飛了一圈，今天風向很順，適合先做一件最想推進的小事。",
       "啾啾～晨露還沒散呢，先喝口溫水、伸個懶腰，再來抽支書房一言籤吧！",
+      "噗嚕噗嚕～今日晨光簽到成功！本鶴已經把你的幸運航道掃得一乾二淨囉。",
     ],
     yaoni: [
       "汪嗚！早安主人！小猊一早就把書房門口的瞌睡蟲趕跑了，今天也要一起順順過喔！",
       "呼嚕嚕～醒來第一件事不用急著看訊息，先摸摸小猊的頭充個電再出發！",
+      "嗷嗚～早餐記得吃熱呼呼的東西喔，肚子暖暖的，整天心情就會像小麻糬一樣軟Q！",
     ],
   },
   midday: {
     xuanhu: [
       "呼嚕嚕……日正當中的時候最容易分心，來摸兩下狐狸尾順便喘口氣再繼續吧。",
       "嚶嗚～午餐吃飽了嗎？要是下午有點愛睏，本狐隨時待命講幾個無厘頭冷笑話幫你醒腦！",
+      "咻咻～中午茶煙正好，點一下「閒聊話匣」跟本狐偷渡五分鐘輕鬆話題吧。",
     ],
     shuhe: [
       "啾啾！忙碌半天辛苦囉，記得讓眼睛離開螢幕看遠方十秒，翅膀跟肩膀都要放鬆一下。",
       "咕嚕咕嚕～午後容易雜訊爆表，隨時可以點一下「定心印」跟著我深呼吸三十秒喔。",
+      "嘎咕～下午兩點最需要防瞌睡護盾，來聽一齣「三靈小劇場」幫腦袋重新開機吧！",
     ],
     yaoni: [
       "嗷嗚～下午茶時間到了嗎？小猊已經搬好青瓷小板凳坐在旁邊等你餵小麻糬了！",
       "汪嗚！工作做不完沒關係，先敲九下靜心木魚把節奏穩住，效率反而會變高喔。",
+      "哼唧～如果剛剛被瑣事煩到，快來揉揉小猊的肚皮把壞情緒通通吸走！",
     ],
   },
   dusk: {
     xuanhu: [
       "嚶嗚～暮色降臨，今天辛苦你撐過這麼多事了，剩下的待辦就留給明天的自己吧。",
       "呼嚕嚕……傍晚最適合泡一盞熱茶，點一下此刻心情跟本狐聊聊今天過得怎麼樣。",
+      "嗷嗚～夕陽都下班了，你也該把緊繃的肩膀放下來囉，今晚我們只聊開心的事。",
     ],
     shuhe: [
       "嘎咕～夕陽把書房染成暖茶金色了，該收起工作羽毛、切換成下班自在模式囉！",
       "噗嚕噗嚕～今天無論進度是百分之百還是百分之十，你已經做得很棒了，啾啾！",
+      "啾啾～傍晚風很溫柔，點開三靈小劇場笑一下，把白天的疲憊通通吹走吧！",
     ],
     yaoni: [
       "哼唧～晚風吹進書房啦，快把一整天的緊繃通通卸下來，小猊陪你一起放空發呆！",
       "汪嗚！辛苦了一整天，今晚記得吃頓喜歡的好料，再回來蓋下今日硃砂定心印喔。",
+      "呼嚕嚕～傍晚的小猊最黏人了，快來跟我聊兩句今天有沒有遇到什麼有趣的事！",
     ],
   },
   night: {
     xuanhu: [
       "呼嚕嚕……夜深了，星環轉得特別安靜。別再反覆想還沒發生的事，先安心睡個好覺吧。",
       "嚶嗚～深夜還在書房嗎？來做一輪四四六深沉歸息，讓腦袋像靜水一樣沉下來。",
+      "咻咻～深夜想找人說說話卻不想回訊息？點開「閒聊話匣」，本狐安靜陪你聊。",
     ],
     shuhe: [
       "咕嚕咕嚕……本鶴已經把小燈點亮陪你守夜了，等心靜下來就早點鑽進被窩吧，啾啾。",
       "嘎咕～夜晚的思緒容易放大擔心，先把煩惱寫進風裡，明天太陽出來再交給我們處理。",
+      "啾啾～別再滑手機數待辦啦，明天吉時本鶴會準時幫你盯著，現在只管安心休息！",
     ],
     yaoni: [
       "嗚哇……夜深人靜的時候小猊會乖乖趴在床邊當你的守護瑞獸，祝你一夜好夢！",
       "呼嚕嚕～睡前敲幾下靜心木魚，把整天的疲憊都變成輕煙散掉吧，晚安汪嗚。",
+      "哼唧～如果睡前腦袋還轉個不停，就讓三靈小劇場陪你笑著把念頭放輕吧。",
     ],
   },
 };
@@ -667,8 +679,11 @@ export const STUDY_FORTUNE_SLIPS: readonly StudyFortuneSlip[] = [
   { id: 48, rank: "小確幸", title: "歲月靜好", verse: "一盞青瓷盛明月，半室書香伴歸人。", tip: "睡前對自己說一句「今天辛苦了」，這就是最溫柔的日常開運儀式。" },
 ];
 
+export type TrioSkitCategory = "日常" | "搞笑" | "暖心" | "星象";
+
 export interface TrioSkitDialogue {
   id: number;
+  category: TrioSkitCategory;
   title: string;
   lines: readonly { speaker: MascotId; text: string }[];
 }
@@ -685,6 +700,7 @@ export interface MascotBlessingTalisman {
 export const TRIO_SKIT_DIALOGUES: readonly TrioSkitDialogue[] = [
   {
     id: 1,
+    category: "搞笑",
     title: "誰偷吃了桂花茶酥",
     lines: [
       { speaker: "xuanhu", text: "嚶嗚！盤子裡原本有三塊桂花茶酥，怎麼只剩下一塊還多了個梅花爪印？" },
@@ -694,6 +710,7 @@ export const TRIO_SKIT_DIALOGUES: readonly TrioSkitDialogue[] = [
   },
   {
     id: 2,
+    category: "搞笑",
     title: "圓滾滾大辯論",
     lines: [
       { speaker: "xuanhu", text: "咻咻～樞小鶴，你今天飛過書架的時候，怎麼看起來像一顆會轉彎的元宵？" },
@@ -703,6 +720,7 @@ export const TRIO_SKIT_DIALOGUES: readonly TrioSkitDialogue[] = [
   },
   {
     id: 3,
+    category: "日常",
     title: "單尾與九尾的尊嚴",
     lines: [
       { speaker: "shuhe", text: "啾啾～小狐，外面書友問你為什麼只有一條尾巴，不是傳說中九尾狐？" },
@@ -712,6 +730,7 @@ export const TRIO_SKIT_DIALOGUES: readonly TrioSkitDialogue[] = [
   },
   {
     id: 4,
+    category: "搞笑",
     title: "清晨五點的鬧鐘之爭",
     lines: [
       { speaker: "shuhe", text: "嘎咕！卯時三刻到了！全體書房靈獸起立做展翅早操，準備派送晨報！" },
@@ -721,6 +740,7 @@ export const TRIO_SKIT_DIALOGUES: readonly TrioSkitDialogue[] = [
   },
   {
     id: 5,
+    category: "日常",
     title: "誰最會哄主人笑",
     lines: [
       { speaker: "xuanhu", text: "咻咻～論冷笑話庫存量，本狐可是書房第一把交椅，一開口就能讓煩惱瞬間結凍！" },
@@ -730,6 +750,7 @@ export const TRIO_SKIT_DIALOGUES: readonly TrioSkitDialogue[] = [
   },
   {
     id: 6,
+    category: "搞笑",
     title: "羅盤失靈事件",
     lines: [
       { speaker: "shuhe", text: "嘎咕！奇怪，我的茶金小羅盤今天怎麼一直死死指向書房東南角？" },
@@ -739,6 +760,7 @@ export const TRIO_SKIT_DIALOGUES: readonly TrioSkitDialogue[] = [
   },
   {
     id: 7,
+    category: "日常",
     title: "靜心木魚誰來敲",
     lines: [
       { speaker: "yaoni", text: "汪嗚！今天輪到我幫主人敲靜心木魚，叩、叩、叩……怎麼越敲越像在打拍子？" },
@@ -748,6 +770,7 @@ export const TRIO_SKIT_DIALOGUES: readonly TrioSkitDialogue[] = [
   },
   {
     id: 8,
+    category: "星象",
     title: "水逆退散作戰會議",
     lines: [
       { speaker: "xuanhu", text: "嗷嗚！緊急開會！聽說主人今天覺得事情有點卡卡的，我們怎麼應對？" },
@@ -757,6 +780,7 @@ export const TRIO_SKIT_DIALOGUES: readonly TrioSkitDialogue[] = [
   },
   {
     id: 9,
+    category: "星象",
     title: "星環的隱藏功能",
     lines: [
       { speaker: "yaoni", text: "哼唧～小狐，我們頭頂這兩個茶金小星環，晚上關燈的時候會不會發光啊？" },
@@ -766,6 +790,7 @@ export const TRIO_SKIT_DIALOGUES: readonly TrioSkitDialogue[] = [
   },
   {
     id: 10,
+    category: "搞笑",
     title: "午休偷閒合法化",
     lines: [
       { speaker: "shuhe", text: "咕嚕咕嚕……根據本鶴長期觀察，下午兩點是人類靈魂最容易飄出窗外的時段。" },
@@ -775,6 +800,7 @@ export const TRIO_SKIT_DIALOGUES: readonly TrioSkitDialogue[] = [
   },
   {
     id: 11,
+    category: "日常",
     title: "誰的羽毛跟毛最好摸",
     lines: [
       { speaker: "xuanhu", text: "嚶嗚～摸我的大尾巴像摸雲朵，手感滑順還帶淡淡烏龍茶香。" },
@@ -784,6 +810,7 @@ export const TRIO_SKIT_DIALOGUES: readonly TrioSkitDialogue[] = [
   },
   {
     id: 12,
+    category: "暖心",
     title: "書房天氣預報",
     lines: [
       { speaker: "shuhe", text: "唳～報告！今日室外可能有陣雨，但玄樞書房室內恆溫二十四度、晴朗無雲！" },
@@ -793,6 +820,7 @@ export const TRIO_SKIT_DIALOGUES: readonly TrioSkitDialogue[] = [
   },
   {
     id: 13,
+    category: "星象",
     title: "古籍大掃除日",
     lines: [
       { speaker: "xuanhu", text: "嗷嗚！六十七座典籍資料庫剛做完健康檢查，一字不差全數通過稽核！" },
@@ -802,6 +830,7 @@ export const TRIO_SKIT_DIALOGUES: readonly TrioSkitDialogue[] = [
   },
   {
     id: 14,
+    category: "暖心",
     title: "加班警報解除",
     lines: [
       { speaker: "yaoni", text: "嗚哇！都這麼晚了，主人怎麼還在看事情？小猊要去把滑鼠輕輕壓住！" },
@@ -811,6 +840,7 @@ export const TRIO_SKIT_DIALOGUES: readonly TrioSkitDialogue[] = [
   },
   {
     id: 15,
+    category: "暖心",
     title: "抽籤前的默契儀式",
     lines: [
       { speaker: "shuhe", text: "啾啾！每次主人搖籤筒前，我都超緊張，一直在心裡偷偷幫他喊大吉！" },
@@ -820,6 +850,7 @@ export const TRIO_SKIT_DIALOGUES: readonly TrioSkitDialogue[] = [
   },
   {
     id: 16,
+    category: "日常",
     title: "青瓷折扇的秘密",
     lines: [
       { speaker: "yaoni", text: "嗷嗚！小狐你那把青瓷折扇上面畫的金色雲紋好漂亮，借我搧兩下好不好？" },
@@ -829,6 +860,7 @@ export const TRIO_SKIT_DIALOGUES: readonly TrioSkitDialogue[] = [
   },
   {
     id: 17,
+    category: "日常",
     title: "三靈的週末提案",
     lines: [
       { speaker: "xuanhu", text: "呼嚕嚕……這週末建議挑一間安靜的小茶館，什麼計畫都不排，純粹看書發呆。" },
@@ -838,11 +870,195 @@ export const TRIO_SKIT_DIALOGUES: readonly TrioSkitDialogue[] = [
   },
   {
     id: 18,
+    category: "暖心",
     title: "書房永遠為你留一盞燈",
     lines: [
       { speaker: "xuanhu", text: "嚶嗚～無論你今天是得意滿滿還是疲憊不堪，書房案頭這盞茶永遠溫熱著。" },
       { speaker: "shuhe", text: "啾啾～迷路的時候我幫你指時辰，想笑的時候我們三個輪流逗你開心。" },
       { speaker: "yaoni", text: "汪嗚！我們三隻靈獸已經簽好千年伴讀契啦，未來的每一天都一起順順過吧！" },
+    ],
+  },
+  {
+    id: 19,
+    category: "搞笑",
+    title: "週一症候群急救隊",
+    lines: [
+      { speaker: "yaoni", text: "嗚哇！拉警報！偵測到主人週一早上靈魂只開機了百分之十二！" },
+      { speaker: "xuanhu", text: "嚶嗚～別慌，按照古法急救流程：先灌一口熱咖啡，再默唸「再撐五天就週末」。" },
+      { speaker: "shuhe", text: "嘎咕！本鶴立刻宣布今天第一小時屬於「合法暖機時段」，只回簡單訊息不接硬仗！" },
+      { speaker: "yaoni", text: "汪嗚！急救完成，現在附贈小猊軟肚皮抱抱一組，週一沒什麼好怕的！" },
+    ],
+  },
+  {
+    id: 20,
+    category: "搞笑",
+    title: "誰偷吃了最後一顆麻糬",
+    lines: [
+      { speaker: "yaoni", text: "嗷嗚！！大事不好！案頭碟子裡最後一顆青瓷小麻糬神秘失蹤了！" },
+      { speaker: "xuanhu", text: "咻咻……別看我，本狐向來只吃桂花茶酥，對糯米製品毫無興趣。" },
+      { speaker: "shuhe", text: "嘎咕……（嘴角沾著一粒白粉）那個，本鶴剛剛只是怕它著涼，幫它找個溫暖的地方收著……" },
+      { speaker: "yaoni", text: "哼唧！收進你肚子裡了吧！罰你明天陪我多飛兩圈去買雙倍份量回來！" },
+    ],
+  },
+  {
+    id: 21,
+    category: "星象",
+    title: "水逆背鍋協會年會",
+    lines: [
+      { speaker: "shuhe", text: "唳～歡迎來到本年度水逆背鍋大會！先澄清一下，今天其實根本沒有水星逆行喔！" },
+      { speaker: "xuanhu", text: "呼嚕嚕……沒關係啦小鶴，人類偶爾就是需要一個宇宙級藉口來原諒自己不小心手滑。" },
+      { speaker: "yaoni", text: "汪嗚！沒錯！要是水星不肯背鍋，小猊願意借圓滾滾的背幫忙扛一下，反正不重！" },
+    ],
+  },
+  {
+    id: 22,
+    category: "搞笑",
+    title: "熬夜滑手機現行犯",
+    lines: [
+      { speaker: "xuanhu", text: "嚶嗚……都凌晨一點了，剛剛是誰說「再看最後一則短影音就睡覺」的？" },
+      { speaker: "yaoni", text: "嗚哇！我已經幫忙數到第七個「最後一則」了，主人眼皮都在抗議啦！" },
+      { speaker: "shuhe", text: "嘎咕！本鶴以星曆校官名義宣告：現在立刻放下手機，明天氣色自動加二十分！" },
+      { speaker: "xuanhu", text: "呼嚕嚕……乖，關燈前先來摸我們一下當晚安印章，明天我們準時叫你。" },
+    ],
+  },
+  {
+    id: 23,
+    category: "星象",
+    title: "塔羅逆位大烏龍",
+    lines: [
+      { speaker: "yaoni", text: "嗷嗚！小狐快看！我剛剛不小心把整疊塔羅牌拿反了，抽出來全部都是逆位怎麼辦！" },
+      { speaker: "xuanhu", text: "嚶嗚……笨蛋，整疊倒著拿就不是逆位，是你把牌面上下拿反了啦！" },
+      { speaker: "shuhe", text: "噗嚕噗嚕～不過話說回來，逆位也不是壞事喔，只是提醒你換個角度先整理內在而已，啾啾！" },
+    ],
+  },
+  {
+    id: 24,
+    category: "日常",
+    title: "咖啡續命大作戰",
+    lines: [
+      { speaker: "shuhe", text: "啾啾！偵測到書房空氣中飄來濃郁烘焙香氣，主人是不是剛泡好今天的續命咖啡？" },
+      { speaker: "xuanhu", text: "呼嚕嚕……喝咖啡配本狐的冷笑話最提神了，但記得也要喝兩口白開水平衡一下五行水氣喔。" },
+      { speaker: "yaoni", text: "汪嗚！如果下午四點後還想喝，小猊建議換成無咖啡因熱花茶，晚上才不會瞪著天花板數羊！" },
+    ],
+  },
+  {
+    id: 25,
+    category: "搞笑",
+    title: "選擇困難症候群",
+    lines: [
+      { speaker: "yaoni", text: "哼唧……主人已經盯著外送選單十五分鐘了，拉麵跟便當到底要選哪一個啊？" },
+      { speaker: "xuanhu", text: "嚶嗚～這種千古難題，直接用梅花易數起一卦……欸不對，聽我的：想喝湯就拉麵，想吃飽就便當！" },
+      { speaker: "shuhe", text: "嘎咕！或者今天吃拉麵、明天吃便當，兩邊都不得罪，本鶴封你為時間管理大師！" },
+    ],
+  },
+  {
+    id: 26,
+    category: "暖心",
+    title: "已讀不回的腦內小劇場",
+    lines: [
+      { speaker: "yaoni", text: "嗚哇……傳完訊息十分鐘對方還沒回，主人是不是開始在腦內演八點檔了？" },
+      { speaker: "xuanhu", text: "呼嚕嚕……百分之九十的機率，對方只是剛好去倒水、開會，或者看到忘記按送出。" },
+      { speaker: "shuhe", text: "啾啾！別讓還沒發生的猜測偷走你現在的好心情，先回書房喝口茶，等通知自己叮咚吧！" },
+    ],
+  },
+  {
+    id: 27,
+    category: "日常",
+    title: "雨天書房聽雨會",
+    lines: [
+      { speaker: "xuanhu", text: "呼嚕嚕……外面滴滴答答在下雨，這種天氣最適合把燈調暖一點，在書房裡聽雨泡茶。" },
+      { speaker: "shuhe", text: "咕嚕咕嚕～我的羽毛最怕淋濕了，還好書房有青瓷屋簷替大家擋雨，啾啾。" },
+      { speaker: "yaoni", text: "汪嗚！雨天就是老天爺發出的「合法慢步調通知書」，今天不用趕，慢慢來就好！" },
+    ],
+  },
+  {
+    id: 28,
+    category: "星象",
+    title: "八字喜用穿衣指南",
+    lines: [
+      { speaker: "shuhe", text: "嘎咕！早上站在衣櫃前發呆嗎？不如參考一下自己的八字喜用五行配色！" },
+      { speaker: "xuanhu", text: "嚶嗚～喜木配青翠、喜火點硃砂、喜土選茶金、喜金搭月白、喜水用深墨——宋窯色系全包了。" },
+      { speaker: "yaoni", text: "嗷嗚！如果今天懶得配顏色，穿最舒服軟綿綿的那件就自帶滿分開運氣場啦！" },
+    ],
+  },
+  {
+    id: 29,
+    category: "搞笑",
+    title: "薪水入帳五分鐘",
+    lines: [
+      { speaker: "yaoni", text: "汪嗚！！快看！聽說發薪日到了，小猊的聚寶珠閃得像探照燈一樣亮！" },
+      { speaker: "xuanhu", text: "嚶嗚……冷靜一點，房租、帳單跟購物車已經在門口排隊領號碼牌了。" },
+      { speaker: "shuhe", text: "噗嚕噗嚕～記得先存下一小筆「快樂基金」，留給自己吃頓好料，錢錢才會更喜歡流回來喔！" },
+    ],
+  },
+  {
+    id: 30,
+    category: "搞笑",
+    title: "減肥永遠從明天開始",
+    lines: [
+      { speaker: "yaoni", text: "哼唧……主人剛剛摸著肚子說「明天開始戒宵夜」，但桌上那袋鹽酥雞好香喔……" },
+      { speaker: "xuanhu", text: "呼嚕嚕……古人云「明日復明日」，宵夜這種事，吃的時候開心才不會長成愧疚感。" },
+      { speaker: "shuhe", text: "嘎咕！本鶴折衷一下：今晚開開心心吃三口，明天本鶴陪你多走兩千步抵銷，完美！" },
+    ],
+  },
+  {
+    id: 31,
+    category: "星象",
+    title: "紫微飛星八卦社",
+    lines: [
+      { speaker: "shuhe", text: "啾啾！今天有人問「化忌是不是很可怕」，本鶴趕快飛過來澄清！" },
+      { speaker: "xuanhu", text: "嚶嗚～化忌哪裡可怕了，它其實就是你人生裡最執著、最在乎、最容易修出真功夫的地方。" },
+      { speaker: "yaoni", text: "汪嗚！就像小猊對青瓷小麻糬的執著一樣，用對地方就變成超強專注力啦！" },
+    ],
+  },
+  {
+    id: 32,
+    category: "暖心",
+    title: "你不需要每天都滿分",
+    lines: [
+      { speaker: "xuanhu", text: "呼嚕嚕……我看你今天眉頭有點皺，是不是又覺得自己哪裡做得不夠完美？" },
+      { speaker: "shuhe", text: "啾啾～連月亮都有上弦下弦，不可能每天都是滿月呀，偶爾只有六十分也很迷人喔。" },
+      { speaker: "yaoni", text: "汪嗚！在我們三隻靈獸眼裡，願意好好過完今天的你，永遠都是一百分！" },
+    ],
+  },
+  {
+    id: 33,
+    category: "日常",
+    title: "深夜突發奇想靈感",
+    lines: [
+      { speaker: "shuhe", text: "唳～快拿紙筆！剛剛是不是有個超棒的點子像流星一樣劃過你腦袋？" },
+      { speaker: "xuanhu", text: "咻咻～別相信「我明天早上一定會記得」這種鬼話，快花十秒記下來再睡！" },
+      { speaker: "yaoni", text: "嗷嗚！記完就可以安心交給明天的自己去發光，今晚先收工蓋被被！" },
+    ],
+  },
+  {
+    id: 34,
+    category: "日常",
+    title: "三靈的書房背景音樂",
+    lines: [
+      { speaker: "xuanhu", text: "嚶嗚～今天書房該放什麼音樂好呢？我投古琴配輕雨聲一票，最有茶館意境。" },
+      { speaker: "shuhe", text: "嘎咕！我覺得輕快的爵士鋼琴也很適合工作專注，翅膀會忍不住跟著打節拍！" },
+      { speaker: "yaoni", text: "呼嚕嚕……只要節奏穩穩的，配著木魚叩叩叩，小猊聽三分鐘就能幫大家招來好運！" },
+    ],
+  },
+  {
+    id: 35,
+    category: "搞笑",
+    title: "連假倒數計時器",
+    lines: [
+      { speaker: "yaoni", text: "汪嗚！報告！距離下一個放假日又拉近了一整天，尾巴開心到快變螺旋槳了！" },
+      { speaker: "shuhe", text: "噗嚕噗嚕～小猊你冷靜點，差點把桌上的宣紙吹飛啦！啾啾！" },
+      { speaker: "xuanhu", text: "呼嚕嚕……有期待就是最好的推進器，把眼前的事優雅收尾，就能無痛奔向假期囉。" },
+    ],
+  },
+  {
+    id: 36,
+    category: "暖心",
+    title: "比想像中更有底氣的你",
+    lines: [
+      { speaker: "shuhe", text: "啾啾～回頭看看半年前擔心的那些事，是不是幾乎全都平安渡過了？" },
+      { speaker: "xuanhu", text: "嚶嗚～每個人都容易低估自己的韌性，但你的命盤跟走過的路早就證明你很可靠。" },
+      { speaker: "yaoni", text: "汪嗚！接下來不管遇到什麼新關卡，記得身後永遠有我們三隻靈獸幫你撐腰！" },
     ],
   },
 ];
@@ -898,82 +1114,69 @@ export const MASCOT_COMBO_REACTIONS: Record<
   },
 };
 
-export interface MysteryBoxOutcome {
+export type MascotChatTag = "日常吐槽" | "暖心拍拍" | "命理趣聞" | "深夜小聊";
+
+export interface MascotChatDialogue {
   id: string;
-  rarity: "大吉彩蛋" | "趣味驚喜" | "暖心小確幸";
-  bonusXp: 1 | 2 | 3;
-  title: string;
+  tag: MascotChatTag;
+  pose: MascotPoseKey;
   line: string;
 }
 
-export interface MascotMysteryBoxSpec {
-  boxName: string;
-  vesselName: string;
-  emblemSrc: string;
-  vesselLabels: readonly [string, string, string];
-  subtitle: string;
-}
-
-export const MASCOT_MYSTERY_BOX_SPEC: Record<MascotId, MascotMysteryBoxSpec> = {
-  xuanhu: {
-    boxName: "青瓷茶盞盲盒",
-    vesselName: "青瓷茶盞",
-    emblemSrc: "/mascot/emblems/mystery-teacup-celadon.svg",
-    vesselLabels: ["天青盞", "月白盞", "茶金盞"],
-    subtitle: "三盞溫茶裡藏著玄小狐的靈感彩蛋，點選一盞揭開今日驚喜",
-  },
-  shuhe: {
-    boxName: "茶金星箋盲盒",
-    vesselName: "茶金星箋",
-    emblemSrc: "/mascot/emblems/mystery-star-bookmark.svg",
-    vesselLabels: ["晨露箋", "星軌箋", "雲翼箋"],
-    subtitle: "三枚星曆書籤記錄今日風向，點選一枚讓樞小鶴為你拆封",
-  },
-  yaoni: {
-    boxName: "窯變聚寶珠盲盒",
-    vesselName: "窯變彩珠",
-    emblemSrc: "/mascot/emblems/mystery-kiln-bead.svg",
-    vesselLabels: ["青瓷珠", "硃砂珠", "暖金珠"],
-    subtitle: "三顆剛出窯的彩珠咕嚕嚕轉動中，點選一顆敲開小猊的寶藏",
-  },
-};
-
 /**
- * 27 Interactive 3-Choice Mystery Box Outcomes (9 per mascot).
+ * 45 Rich 1-on-1 Conversational Dialogues (15 per mascot across 4 tags) for 「閒聊話匣」.
  */
-export const MASCOT_MYSTERY_BOX_OUTCOMES: Record<MascotId, readonly MysteryBoxOutcome[]> = {
+export const MASCOT_CHAT_DIALOGUES: Record<MascotId, readonly MascotChatDialogue[]> = {
   xuanhu: [
-    { id: "xh-1", rarity: "大吉彩蛋", bonusXp: 3, title: "茶底浮現星環紋", line: "嚶嗚！茶湯裡居然浮出雙星環——今天直覺準到嚇人，第一個冒出的好點子值得立刻動手！" },
-    { id: "xh-2", rarity: "大吉彩蛋", bonusXp: 3, title: "隱藏版桂花金露", line: "嗷嗚！你居然抽中本狐私藏的桂花金露茶，今日溝通談判自帶「溫和卻讓人無法拒絕」光環！" },
-    { id: "xh-3", rarity: "大吉彩蛋", bonusXp: 3, title: "單尾鴻運御茶", line: "咻咻～這盞茶冒出三縷筆直茶煙，代表卡了幾天的瑣事今天會突然出現漂亮轉機！" },
-    { id: "xh-4", rarity: "趣味驚喜", bonusXp: 2, title: "玄小狐的偷閒許可證", line: "呼嚕嚕……盞底寫著「今日合法發呆十五分鐘」，誰敢唸你，直接把本狐的名字報出來！" },
-    { id: "xh-5", rarity: "趣味驚喜", bonusXp: 2, title: "反水逆冷靜茶包", line: "嚶嗚～喝下這口虛擬冷靜茶，今天遇到急躁的人你只會微笑覺得對方很可愛，完全不被影響！" },
-    { id: "xh-6", rarity: "趣味驚喜", bonusXp: 2, title: "狐狸毒舌護身符", line: "嗷嗚！本狐幫你把今天容易踩的小坑先用紅筆圈掉了，出門與回訊息都會順手很多喔。" },
-    { id: "xh-7", rarity: "暖心小確幸", bonusXp: 1, title: "微溫烏龍一口暖", line: "呼嚕嚕……茶不燙口剛剛好，提醒你今天別太急，慢半拍反而看得最清楚。" },
-    { id: "xh-8", rarity: "暖心小確幸", bonusXp: 1, title: "案頭清風一縷", line: "咻咻～打開這盞沒有大道理，只有本狐送你的一句：你其實已經做得比想像中好太多了。" },
-    { id: "xh-9", rarity: "暖心小確幸", bonusXp: 1, title: "晚間好眠茶香", line: "嚶嗚～今晚適合提早關掉雜訊，讓腦袋像這盞靜止的茶面一樣安穩下來。" },
+    { id: "xh-c1", tag: "日常吐槽", pose: "joke", line: "嚶嗚～剛才幫你看了一眼桌面氣場：不是你效率低，是今天空氣裡「想放假」的濃度太高了。" },
+    { id: "xh-c2", tag: "日常吐槽", pose: "scroll", line: "呼嚕嚕……大人世界最神奇的魔法，就是嘴上說「再看一下下」，結果一轉眼兩小時就消失了。" },
+    { id: "xh-c3", tag: "日常吐槽", pose: "happy", line: "嗷嗚！本狐剛研究完今天的星象，結論只有四個字：宜喝飲料，忌幫別人的急事慌張。" },
+    { id: "xh-c4", tag: "日常吐槽", pose: "joke", line: "咻咻～別再跟自己過不去啦，連本狐這麼挑剔的軍師都覺得你今天已經夠認真了。" },
+    { id: "xh-c5", tag: "暖心拍拍", pose: "blush", line: "嚶嗚……其實你不用每次都把情緒藏得那麼好，在玄樞書房裡，承認有點累是完全被允許的。" },
+    { id: "xh-c6", tag: "暖心拍拍", pose: "zen", line: "呼嚕嚕……有時候卡住並不是走錯路，只是靈魂在提醒你：這裡需要換一口氣再轉彎。" },
+    { id: "xh-c7", tag: "暖心拍拍", pose: "happy", line: "嗷嗚～如果今天沒有人誇你，那就由本狐代表六十七座古籍正式宣布：你超棒的！" },
+    { id: "xh-c8", tag: "暖心拍拍", pose: "blush", line: "咻咻～把焦慮交給我的大尾巴幫你掃一掃，你只要專心把眼前最小的那一步走穩就好。" },
+    { id: "xh-c9", tag: "命理趣聞", pose: "scroll", line: "嚶嗚～你知道嗎？《窮通寶鑑》最迷人的地方不是算輸贏，而是教你「寒時取暖、燥時求潤」的生活智慧。" },
+    { id: "xh-c10", tag: "命理趣聞", pose: "joke", line: "呼嚕嚕……很多人怕八字裡有「沖」，其實逢沖往往代表舊框框鬆動，正是換跑道的好契機喔。" },
+    { id: "xh-c11", tag: "命理趣聞", pose: "happy", line: "嗷嗚！真太陽時差個十幾分鐘有時候就會跨時辰，所以我們堅持用天文公式實算，絕不靠猜！" },
+    { id: "xh-c12", tag: "命理趣聞", pose: "scroll", line: "咻咻～東方命理看天時環境，西方星盤看內在渴望，兩面鏡子一起照才不會只看到一半的自己。" },
+    { id: "xh-c13", tag: "深夜小聊", pose: "zen", line: "呼嚕嚕……夜裡萬物靜止的時候，直覺反而最乾淨。別逼自己今晚想出所有答案，交給明早的清醒吧。" },
+    { id: "xh-c14", tag: "深夜小聊", pose: "blush", line: "嚶嗚～睡不著的話不用硬數羊，就讓本狐陪你安靜發呆三分鐘，茶溫剛好、燈也剛剛好。" },
+    { id: "xh-c15", tag: "深夜小聊", pose: "zen", line: "咻咻～今天已經圓滿落幕囉，把還沒做完的事折成小紙船放進明天，現在只管好好休息。" },
   ],
   shuhe: [
-    { id: "sh-1", rarity: "大吉彩蛋", bonusXp: 3, title: "金冠順風頭等箋", line: "唳～中頭獎啦！今日風向完全順著你的翅膀吹，拖延已久的關鍵任務今天做會特別順手！" },
-    { id: "sh-2", rarity: "大吉彩蛋", bonusXp: 3, title: "吉時快遞滿分章", line: "嘎咕！本鶴直接在你的時程表上蓋下特大硃砂印：今天遇見的貴人或好消息正在路上！" },
-    { id: "sh-3", rarity: "大吉彩蛋", bonusXp: 3, title: "星盤雙星並耀箋", line: "啾啾！這枚星箋閃閃發亮——代表今天靈感與執行力難得同步在線，快把好想法記下來！" },
-    { id: "sh-4", rarity: "趣味驚喜", bonusXp: 2, title: "準時下班護航令", line: "噗嚕噗嚕～本鶴派出一隊隱形小仙鶴替你盯緊時鐘，今天效率拉滿、準時收工！" },
-    { id: "sh-5", rarity: "趣味驚喜", bonusXp: 2, title: "松子糖球補給券", line: "嘎咕！抽中空中糧倉小補給，記得下午幫自己點一杯喜歡的好喝飲料犒賞一下！" },
-    { id: "sh-6", rarity: "趣味驚喜", bonusXp: 2, title: "單腳平衡穩心箋", line: "啾啾～哪怕行程突然改動也別慌，你比自己以為的更能從容應變喔！" },
-    { id: "sh-7", rarity: "暖心小確幸", bonusXp: 1, title: "抬頭看雲三秒鐘", line: "咕嚕咕嚕……今天最划算的投資，就是起身倒杯水、看一眼窗外的光影。" },
-    { id: "sh-8", rarity: "暖心小確幸", bonusXp: 1, title: "小步前進最長遠", line: "啾啾！不用一次飛越整片山谷，今天往前飛一小格就值得本鶴幫你鼓掌！" },
-    { id: "sh-9", rarity: "暖心小確幸", bonusXp: 1, title: "書房準時守候箋", line: "嘎咕～不管今天過得快或慢，回到書房永遠有一隻圓滾滾小鶴準時等你。" },
+    { id: "sh-c1", tag: "日常吐槽", pose: "joke", line: "嘎咕！剛剛繞書房巡邏一圈發現：人類只要一坐下來想認真工作，突然就會很想整理桌面！" },
+    { id: "sh-c2", tag: "日常吐槽", pose: "happy", line: "噗嚕噗嚕～別小看這五分鐘的伸展，翅膀跟肩膀鬆開之後，靈感飛進來的速度會快兩倍喔！" },
+    { id: "sh-c3", tag: "日常吐槽", pose: "scroll", line: "啾啾！為什麼每次想準時下班，下午五點半就會突然冒出一封「方便看一下嗎」的訊息呢？" },
+    { id: "sh-c4", tag: "日常吐槽", pose: "celebrate", line: "嘎咕～本鶴剛剛用羅盤測了一下，你今天距離一杯好喝飲料只差一個點頭的距離！" },
+    { id: "sh-c5", tag: "暖心拍拍", pose: "happy", line: "啾啾～飛太久的時候偶爾也要收起翅膀順風滑行，休息本身就是航程裡最重要的一段。" },
+    { id: "sh-c6", tag: "暖心拍拍", pose: "zen", line: "咕嚕咕嚕……你已經比昨天的自己多走了好幾步了，別總盯著還沒到的山頂，回頭看看風景吧。" },
+    { id: "sh-c7", tag: "暖心拍拍", pose: "blush", line: "嘎咕～不管外頭節奏多趕，回到這裡永遠有一隻圓滾滾小仙鶴準時幫你加油打氣！" },
+    { id: "sh-c8", tag: "暖心拍拍", pose: "happy", line: "噗嚕噗嚕～就算今天只是把一件拖延很久的小事往前推了一公分，本鶴也給你蓋滿分印章！" },
+    { id: "sh-c9", tag: "命理趣聞", pose: "scroll", line: "唳～古人把一天分成十二時辰，其實就是最早的生理節律提醒：什麼時段該衝、什麼時段該養神。" },
+    { id: "sh-c10", tag: "命理趣聞", pose: "joke", line: "啾啾！紫微斗數裡的三方四正像一張立體網，看事情不能只看單一宮位，要看整個支援系統喔。" },
+    { id: "sh-c11", tag: "命理趣聞", pose: "happy", line: "嘎咕！人類圖的「內在權威」超有趣，有人適合聽直覺、有人適合睡一覺再決定，你屬於哪一種呢？" },
+    { id: "sh-c12", tag: "命理趣聞", pose: "scroll", line: "咕嚕咕嚕～24 節氣其實是太陽在黃道上每走 15 度的天文刻度，所以精準交節時間每年都會微調喔。" },
+    { id: "sh-c13", tag: "深夜小聊", pose: "zen", line: "啾啾……夜風吹過屋簷的聲音好舒服，今晚就把白天的待辦清單捲起來收進書架吧。" },
+    { id: "sh-c14", tag: "深夜小聊", pose: "blush", line: "嘎咕～晚安前想跟你說一聲謝謝，每次看到你回來書房，本鶴的羽毛都會開心到發亮呢。" },
+    { id: "sh-c15", tag: "深夜小聊", pose: "zen", line: "咕嚕咕嚕……好好睡一覺是最強大的轉運儀式，明天晨光亮起時我再準時替你報喜訊！" },
   ],
   yaoni: [
-    { id: "yn-1", rarity: "大吉彩蛋", bonusXp: 3, title: "窯變金紋聚寶珠", line: "汪嗚！！敲出最稀有的窯變金紋珠啦！今天好心情跟好財氣一起咕嚕嚕滾進你口袋裡！" },
-    { id: "yn-2", rarity: "大吉彩蛋", bonusXp: 3, title: "硃砂百邪不侵珠", line: "嗷嗚！這顆彩珠自帶滿級守護結界，今天所有莫名其妙的壞情緒都會自動彈飛三公尺！" },
-    { id: "yn-3", rarity: "大吉彩蛋", bonusXp: 3, title: "雙倍麻糬好運珠", line: "嗚哇！珠子裡蹦出兩顆閃亮青瓷小麻糬，代表今天吃到的東西會特別美味、人緣也特別旺！" },
-    { id: "yn-4", rarity: "趣味驚喜", bonusXp: 2, title: "小猊翻肚減壓券", line: "哼唧～憑這顆珠子可以隨時命令小猊原地翻肚皮三秒，保證把你的緊繃瞬間清零！" },
-    { id: "yn-5", rarity: "趣味驚喜", bonusXp: 2, title: "暖呼呼午睡彩珠", line: "呼嚕嚕……這顆珠子溫溫熱熱的，暗示你今天中午很適合閉眼小憩十分鐘充飽電！" },
-    { id: "yn-6", rarity: "趣味驚喜", bonusXp: 2, title: "肉球推開水逆珠", line: "汪嗚！小猊剛才一爪把你今天的煩惱球拍到院子外頭了，剩下的都是輕鬆小事！" },
-    { id: "yn-7", rarity: "暖心小確幸", bonusXp: 1, title: "溫柔接住你彩珠", line: "哼唧～如果今天有一點點累，記得對自己溫柔一點，你已經非常努力了喔。" },
-    { id: "yn-8", rarity: "暖心小確幸", bonusXp: 1, title: "青瓷微光小燈珠", line: "呼嚕嚕……這顆珠子會安靜亮一整晚，陪你把心裡的毛線球慢慢理順。" },
-    { id: "yn-9", rarity: "暖心小確幸", bonusXp: 1, title: "門神小猊貼貼珠", line: "汪嗚！敲開沒有複雜任務，只是想提醒你：不管什麼時候，小猊都無條件挺你！" },
+    { id: "yn-c1", tag: "日常吐槽", pose: "joke", line: "汪嗚！小猊剛才偷瞄了一下時鐘，覺得今天的工作量對可愛的主人來說有點超標，建議立刻喝口茶！" },
+    { id: "yn-c2", tag: "日常吐槽", pose: "happy", line: "嗷嗚～如果煩惱可以稱重的話，小猊一定幫你拿去換成等重的青瓷小麻糬，這樣煩惱越多越賺！" },
+    { id: "yn-c3", tag: "日常吐槽", pose: "scroll", line: "哼唧……為什麼人類一到下午三點就會同時想睡覺、想吃甜食、又想訂機票去旅行呢？" },
+    { id: "yn-c4", tag: "日常吐槽", pose: "celebrate", line: "嗚哇！小猊剛剛原地轉了三圈幫你測試今日氣場——結論是：適合多笑兩聲、少皺眉頭！" },
+    { id: "yn-c5", tag: "暖心拍拍", pose: "blush", line: "汪嗚……不管今天過得順不順利，你平安撐到現在就已經超級厲害了，快來讓小猊蹭蹭充電！" },
+    { id: "yn-c6", tag: "暖心拍拍", pose: "zen", line: "呼嚕嚕……心裡毛毛躁躁的時候不用急著講道理，把頭靠過來，小猊陪你一起把呼吸放慢。" },
+    { id: "yn-c7", tag: "暖心拍拍", pose: "happy", line: "哼唧～誰說大人就不能被哄呢？在小猊的書房裡，你永遠可以當被無條件偏愛的那一個！" },
+    { id: "yn-c8", tag: "暖心拍拍", pose: "blush", line: "嗷嗚！小猊已經用青瓷結界把門外所有囉嗦的雜音都隔開了，這裡只剩下安穩跟溫暖喔。" },
+    { id: "yn-c9", tag: "命理趣聞", pose: "scroll", line: "汪嗚！聽說古時候的瑞獸狻猊最愛香煙繚繞跟安靜的書齋，所以我天生就是來陪你定心的呀！" },
+    { id: "yn-c10", tag: "命理趣聞", pose: "happy", line: "嗷嗚！命理裡講「一命二運三風水，四積陰德五讀書」，所以好好吃飯睡覺就是最棒的改運！" },
+    { id: "yn-c11", tag: "命理趣聞", pose: "joke", line: "哼唧～康熙字典裡收了一萬三千多個正字，但小猊覺得裡面最幸運的兩個字就是「順心」！" },
+    { id: "yn-c12", tag: "命理趣聞", pose: "scroll", line: "呼嚕嚕……塔羅牌裡的愚者其實是在鼓勵我們：帶著一點赤子之心出發，很多路會越走越開闊喔。" },
+    { id: "yn-c13", tag: "深夜小聊", pose: "zen", line: "嗚哇……夜深了，小猊已經巡完書房四個角落，確認沒有壞夢躲在床底，安心睡吧汪嗚！" },
+    { id: "yn-c14", tag: "深夜小聊", pose: "blush", line: "呼嚕嚕……睡前別再檢討今天哪句話沒說好了，你已經盡力了，明天的太陽會幫你翻新的一頁。" },
+    { id: "yn-c15", tag: "深夜小聊", pose: "zen", line: "哼唧～蓋好被子、放鬆眉心，小猊會整晚乖乖守在案頭等你明天再來摸摸頭喔。" },
   ],
 };
 
@@ -982,20 +1185,20 @@ export const MASCOT_MYSTERY_BOX_OUTCOMES: Record<MascotId, readonly MysteryBoxOu
  */
 export const MASCOT_LEVEL_UP_QUOTES: Record<MascotId, Record<number, string>> = {
   xuanhu: {
-    2: "嚶嗚！玄小狐晉升「Lv.2 毒舌茶友」！三靈小劇場跟我的反差小地雷檔案正式為你敞開！",
-    3: "嗷嗚！玄小狐晉升「Lv.3 卦象軍師」！青瓷茶盞盲盒升級為每日 2 次，摸頭點心笑話配額全面 +1！",
+    2: "嚶嗚！玄小狐晉升「Lv.2 毒舌茶友」！我的反差小地雷與三靈互虧秘密檔案正式為你敞開！",
+    3: "嗷嗚！玄小狐晉升「Lv.3 卦象軍師」！摸頭、點心、笑話每日配額全面 +1，天天多陪你聊幾回！",
     4: "咻咻～玄小狐晉升「Lv.4 緋紅秘策」！宋窯旋轉星軌光環點亮，隨時來領本狐親批御守錦囊！",
     5: "呼嚕嚕……玄小狐達成「Lv.5 九尾靈契」（還是驕傲的單尾精品）！千年私房話與全配額滿級已為你解鎖！",
   },
   shuhe: {
-    2: "嘎咕！樞小鶴晉升「Lv.2 記帳書童」！快來點開三靈小劇場，看看我是怎麼吐槽那隻臭屁狐狸的！",
-    3: "啾啾！樞小鶴晉升「Lv.3 星曆校官」！茶金星箋盲盒升級為每日 2 次，每日互動配額同步擴容！",
+    2: "嘎咕！樞小鶴晉升「Lv.2 記帳書童」！快來翻開我的進階檔案，看看我是怎麼吐槽那隻臭屁狐狸的！",
+    3: "啾啾！樞小鶴晉升「Lv.3 星曆校官」！每日互動配額全面擴容，定心落印持續享有星曆加分！",
     4: "唳～樞小鶴晉升「Lv.4 丹頂御史」！旋轉星軌光環已展開，本鶴的專屬御守錦囊隨時為你護航！",
     5: "噗嚕噗嚕……樞小鶴達成「Lv.5 千年白鶴」！滿級尊榮印與千年私房話已解鎖，謝謝你一路準時相伴！",
   },
   yaoni: {
-    2: "汪嗚！窯小猊晉升「Lv.2 嗑糖球伴」！三靈小劇場和我的書房小秘密檔案全部解鎖給你看啦！",
-    3: "嗷嗚！窯小猊晉升「Lv.3 暖窯招財」！窯變聚寶珠盲盒升級每日 2 次，每天可以多揉小猊好幾下囉！",
+    2: "汪嗚！窯小猊晉升「Lv.2 嗑糖球伴」！我的書房小秘密與三靈互虧檔案全部解鎖給你看啦！",
+    3: "嗷嗚！窯小猊晉升「Lv.3 暖窯招財」！每日互動配額全面 +1，每天可以多揉小猊、多餵麻糬囉！",
     4: "嗚哇！窯小猊晉升「Lv.4 青瓷瑞獸」！頭像周圍亮起旋轉星軌光環，小猊親批御守錦囊正式開張！",
     5: "呼嚕嚕……窯小猊達成「Lv.5 鎮宅金猊」！千年私房話與全滿級配額啟動，小猊永遠當你的暖心保鑣！",
   },
@@ -1087,10 +1290,10 @@ export const COMPANION_BOND_TIERS: readonly CompanionBondTier[] = [
     badgeTitle: "青瓷初契",
     minXp: 0,
     nextXp: 15,
-    unlockSummary: "基礎書房陪伴、撫摸連擊 Combo 與每日 1 次靈感盲盒",
+    unlockSummary: "基礎書房陪伴、閒聊話匣、36 齣三靈小劇場與撫摸連擊 Combo",
     perks: [
       "解鎖「摸摸頭連擊 Combo」（x3／x5 觸發專屬害羞新動作圖與隱藏語錄）",
-      "解鎖「三選一靈感盲盒」（每日 1 次翻開宋窯器物抽彩蛋＋額外默契 XP）",
+      "開放「閒聊話匣」（45 則專屬對話）與「三靈小劇場」（36 齣分類搞笑暖心短劇）",
     ],
   },
   {
@@ -1099,21 +1302,21 @@ export const COMPANION_BOND_TIERS: readonly CompanionBondTier[] = [
     badgeTitle: "知己茶緣",
     minXp: 15,
     nextXp: 45,
-    unlockSummary: "解鎖「三靈小劇場」與深層互相吐槽檔案",
+    unlockSummary: "解鎖靈獸立體反差檔案與三靈互相吐槽卷宗",
     perks: [
-      "解鎖「三靈小劇場」（18 齣三靈獸群聊搞笑短劇）",
+      "解鎖三靈獸深層性格秘密、反差小地雷與書房幕後花絮",
       "解鎖靈獸立體檔案進階卷宗（反差小地雷與三靈互相吐槽）",
     ],
   },
   {
     level: 3,
     title: "靈犀伴讀",
-    badgeTitle: "靈犀盲盒",
+    badgeTitle: "靈犀伴讀",
     minXp: 45,
     nextXp: 100,
-    unlockSummary: "盲盒升級每日 2 次、被動加乘強化與每日配額擴容",
+    unlockSummary: "每日互動配額全面擴容與角色被動加乘強化",
     perks: [
-      "「三選一靈感盲盒」升級為每日可開 2 次，雙倍驚喜彩蛋",
+      "每日互動更耐玩：暢享角色專屬被動加乘與全主題小劇場無限制連播",
       "每日配額升級：摸摸頭 +1、餵點心 +1、聽笑話 +1（上限 54 XP／日）",
     ],
   },
@@ -1154,7 +1357,7 @@ export const MASCOT_INDIVIDUAL_TIERS: Record<MascotId, readonly CompanionBondTie
       badgeTitle: "青瓷狐影",
       perks: [
         "被動「毒舌解籤直斷」：抽一言籤附帶玄小狐專屬解籤彩蛋",
-        "開放「摸摸頭連擊 Combo」與每日 1 次「青瓷茶盞盲盒」",
+        "開放「摸摸頭連擊 Combo」、「閒聊話匣」與 36 齣「三靈小劇場」",
       ],
     },
     {
@@ -1167,7 +1370,7 @@ export const MASCOT_INDIVIDUAL_TIERS: Record<MascotId, readonly CompanionBondTie
       title: "卦象軍師",
       badgeTitle: "卦象軍師",
       perks: [
-        "「青瓷茶盞盲盒」升級每日可開 2 次，摸頭／點心／笑話每日配額 +1",
+        "摸頭／點心／笑話每日配額全面 +1（上限 54 XP／日）",
         "持續享有玄小狐專屬解籤直斷與高階卦象茶友互動",
       ],
     },
@@ -1189,7 +1392,7 @@ export const MASCOT_INDIVIDUAL_TIERS: Record<MascotId, readonly CompanionBondTie
       badgeTitle: "青羽報訊",
       perks: [
         "被動「星曆準時加分」：完成定心落印額外獲得 +1 星曆默契 XP",
-        "開放「摸摸頭連擊 Combo」與每日 1 次「茶金星箋盲盒」",
+        "開放「摸摸頭連擊 Combo」、「閒聊話匣」與 36 齣「三靈小劇場」",
       ],
     },
     {
@@ -1202,7 +1405,7 @@ export const MASCOT_INDIVIDUAL_TIERS: Record<MascotId, readonly CompanionBondTie
       title: "星曆校官",
       badgeTitle: "星曆校官",
       perks: [
-        "「茶金星箋盲盒」升級每日可開 2 次，摸頭／點心／笑話每日配額 +1",
+        "摸頭／點心／笑話每日配額全面 +1（上限 54 XP／日）",
         "定心儀式持續享有樞小鶴星曆加分",
       ],
     },
@@ -1224,7 +1427,7 @@ export const MASCOT_INDIVIDUAL_TIERS: Record<MascotId, readonly CompanionBondTie
       badgeTitle: "暖窯初護",
       perks: [
         "被動「吃貨元氣加倍」：餵食青瓷小麻糬額外獲得 +1 元氣默契 XP",
-        "開放「摸摸頭連擊 Combo」與每日 1 次「窯變聚寶珠盲盒」",
+        "開放「摸摸頭連擊 Combo」、「閒聊話匣」與 36 齣「三靈小劇場」",
       ],
     },
     {
@@ -1237,7 +1440,7 @@ export const MASCOT_INDIVIDUAL_TIERS: Record<MascotId, readonly CompanionBondTie
       title: "暖窯招財",
       badgeTitle: "暖窯招財",
       perks: [
-        "「窯變聚寶珠盲盒」升級每日可開 2 次，摸頭／點心／笑話每日配額 +1",
+        "摸頭／點心／笑話每日配額全面 +1（上限 54 XP／日）",
         "餵食點心持續享有窯小猊吃貨元氣加分",
       ],
     },

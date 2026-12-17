@@ -2,6 +2,18 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.93] - 2026-12-17
+
+### Changed — Mascot Dialogue Expansion, 36-Episode Trio Mini-Theater & Mystery Box Removal
+- **Removed `靈感盲盒` (Mystery Box) System (`mascotCompanionBank.ts`, `companionAchievements.ts`, `genshuTrioProfile.ts`, `AppHomeClient.tsx`, `CompanionDockCard.tsx`)**:
+  - Deleted all repetitive 3-choice vessel mystery box state, quota fields (`mystery`), `getEffectiveMysteryLimit`, `handleClaimMysteryBox`, and UI drawers across the mascot subsystem.
+- **Added 「閒聊話匣」 1-on-1 Mascot Dialogue Bank (`mascotCompanionBank.ts`, `CompanionDockCard.tsx`)**:
+  - Authored **45 new mascot-voiced dialogues** (15 each for 玄小狐, 樞小鶴, and 窯小猊) tagged across `日常吐槽`, `暖心拍拍`, `命理趣聞`, and `深夜小聊` with matching expressive poses (`happy`, `joke`, `scroll`, `blush`, `zen`, `celebrate`), playable freely at Lv.1.
+- **Expanded 「三靈小劇場」 from 18 to 36 Categorized Episodes (`mascotCompanionBank.ts`, `CompanionDockCard.tsx`)**:
+  - Unlocked 「三靈小劇場」 immediately at **Lv.1** (removing the Lv.2 gate), categorized all 36 episodes into `日常`, `搞笑`, `暖心`, and `星象`, and upgraded the inline theater card with category filter pills (`全部` / `日常` / `搞笑` / `暖心` / `星象`), episode counter (`第 X/36 齣`), staggered animated chat bubbles, and `換一齣` / `收合` controls.
+- **Expanded Time-of-Day Whispers (`mascotCompanionBank.ts`)**:
+  - Expanded `MASCOT_SHICHEN_WHISPERS` from 24 to **36 lines** (+12 new shichen greetings across all 4 periods).
+
 ## [v11.92] - 2026-12-17
 
 ### Fixed — iOS Safari Floating Bottom Dock Gap & Mobile Fixed-Layer Compositing

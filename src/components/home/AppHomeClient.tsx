@@ -48,7 +48,6 @@ import { SettlingAchievementsModal } from "@/components/home/SettlingAchievement
 import {
   DAILY_INTERACTION_XP,
   getEffectiveDailyLimits,
-  getEffectiveMysteryLimit,
   DEFAULT_COMPANION_STATS,
   DEFAULT_MASCOT_BOND_XP,
   loadMascotBondXpMap,
@@ -631,33 +630,6 @@ export function AppHomeClient() {
     [activeMascot, mascotBondXp, dailyBriefing.dateKey, handleAddBondXp]
   );
 
-  const handleClaimMysteryBox = useCallback(
-    (bonusXp: number): boolean => {
-      const curr =
-        dailyQuotaRef.current.dateKey === dailyBriefing.dateKey
-          ? dailyQuotaRef.current
-          : loadDailyCompanionQuota(dailyBriefing.dateKey);
-      const activeMascotXp = mascotBondXp[activeMascot] ?? 0;
-      const activeLv = resolveCompanionBondTier(activeMascotXp, activeMascot).tier.level;
-      const mysteryLimit = getEffectiveMysteryLimit(activeLv);
-      if ((curr.mystery ?? 0) >= mysteryLimit) {
-        return false;
-      }
-      const nextQuota: DailyCompanionQuota = {
-        ...curr,
-        dateKey: dailyBriefing.dateKey,
-        mystery: (curr.mystery ?? 0) + 1,
-        xpEarnedToday: curr.xpEarnedToday + bonusXp,
-      };
-      dailyQuotaRef.current = nextQuota;
-      setDailyQuota(nextQuota);
-      saveDailyCompanionQuota(nextQuota);
-      handleAddBondXp(bonusXp, activeMascot);
-      return true;
-    },
-    [activeMascot, mascotBondXp, dailyBriefing.dateKey, handleAddBondXp]
-  );
-
   const handleCompleteSettlingRitual = useCallback(
     (modeLabel: string, modeId: SettlingModeId) => {
       const key = `genshu_daily_attune_${dailyBriefing.dateKey}`;
@@ -1071,7 +1043,6 @@ export function AppHomeClient() {
               onOpenSettlingRitual={() => setShowSettlingModal(true)}
               onOpenAchievements={handleOpenAchievements}
               onAttemptInteraction={handleAttemptCompanionInteraction}
-              onClaimMysteryBox={handleClaimMysteryBox}
               recent7Days={recent7Days}
               unlockedAchievementCount={unlockedAchievementCount}
               totalAchievementCount={evaluatedAchievements.length}

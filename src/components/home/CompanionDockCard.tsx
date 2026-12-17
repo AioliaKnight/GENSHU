@@ -8,8 +8,8 @@ import {
   Check,
   ChevronRight,
   Flame,
-  Gift,
   Heart,
+  MessageCircle,
   HelpCircle,
   Lock,
   MessageSquare,
@@ -34,9 +34,8 @@ import {
   MASCOT_INDIVIDUAL_TIERS,
   MASCOT_JOKES_AND_ABSURD,
   MASCOT_LEVEL_FIVE_WHISPERS,
+  MASCOT_CHAT_DIALOGUES,
   MASCOT_MOOD_RESPONSES,
-  MASCOT_MYSTERY_BOX_OUTCOMES,
-  MASCOT_MYSTERY_BOX_SPEC,
   MASCOT_PET_REACTIONS,
   MASCOT_QUOTA_FULL_LINES,
   MASCOT_SHICHEN_WHISPERS,
@@ -49,15 +48,14 @@ import {
   type CompanionMoodId,
   type CompanionQuotaKind,
   type MascotBlessingTalisman,
-  type MysteryBoxOutcome,
   type StudyFortuneSlip,
+  type TrioSkitCategory,
   type TrioSkitDialogue,
 } from "@/lib/mascot/mascotCompanionBank";
 import {
   DAILY_INTERACTION_XP,
   getEffectiveDailyLimits,
   getEffectiveMaxDailyBondXp,
-  getEffectiveMysteryLimit,
   getRemainingQuota,
   isFullDayRitualComplete,
   type CalendarStampDay,
@@ -79,7 +77,6 @@ export interface CompanionDockCardProps {
   sealedToday: boolean;
   dailyQuota: DailyCompanionQuota;
   onAttemptInteraction: (kind: CompanionInteractionKind) => boolean;
-  onClaimMysteryBox: (bonusXp: number) => boolean;
   onOpenSettlingRitual: () => void;
   onOpenAchievements: (tab?: "checkin" | "achievements") => void;
   recent7Days: CalendarStampDay[];
@@ -96,7 +93,6 @@ export function CompanionDockCard({
   sealedToday,
   dailyQuota,
   onAttemptInteraction,
-  onClaimMysteryBox,
   onOpenSettlingRitual,
   onOpenAchievements,
   recent7Days,
@@ -107,27 +103,18 @@ export function CompanionDockCard({
   const prefersReduced = useReducedMotion();
   const mascot = GENSHU_MASCOT_TRIO[activeMascot];
   const favoriteSnack = MASCOT_FAVORITE_SNACK[activeMascot];
-  const mysterySpec = MASCOT_MYSTERY_BOX_SPEC[activeMascot];
 
   const activeMascotXp = mascotBondXp[activeMascot] ?? 0;
   const activeTierList = MASCOT_INDIVIDUAL_TIERS[activeMascot];
   const { tier, progressPct, toNext } = resolveCompanionBondTier(activeMascotXp, activeMascot);
   const effectiveLimits = getEffectiveDailyLimits(tier.level);
   const effectiveMaxXp = getEffectiveMaxDailyBondXp(tier.level);
-  const mysteryLimit = getEffectiveMysteryLimit(tier.level);
-  const mysteryLeft = Math.max(0, mysteryLimit - (dailyQuota.mystery ?? 0));
 
   const [poseKey, setPoseKey] = useState<MascotPoseKey>("idle");
   const [showDossier, setShowDossier] = useState(false);
   const [showBondPerks, setShowBondPerks] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
-  const [showMysteryStage, setShowMysteryStage] = useState(false);
-  const [shakingVesselIdx, setShakingVesselIdx] = useState<number | null>(null);
-  const [mysteryResult, setMysteryResult] = useState<{
-    vesselIdx: number;
-    outcome: MysteryBoxOutcome;
-    xpAwarded: boolean;
-  } | null>(null);
+  const [skitCategory, setSkitCategory] = useState<"全部" | TrioSkitCategory>("全部");
 
   const [speechTag, setSpeechTag] = useState("書房陪伴中");
   const [speechLine, setSpeechLine] = useState<string>(MASCOT_POKE_BANTER[activeMascot][0]);
@@ -147,17 +134,16 @@ export function CompanionDockCard({
   const jokeCursorRef = useRef<Record<MascotId, number>>({ xuanhu: 0, shuhe: 0, yaoni: 0 });
   const talismanCursorRef = useRef<Record<MascotId, number>>({ xuanhu: 0, shuhe: 0, yaoni: 0 });
   const lv5CursorRef = useRef<Record<MascotId, number>>({ xuanhu: 0, shuhe: 0, yaoni: 0 });
-  const mysteryCursorRef = useRef<Record<MascotId, number>>({
-    xuanhu: Math.floor(Date.now() / 60_000) % 9,
-    shuhe: Math.floor(Date.now() / 60_000) % 9,
-    yaoni: Math.floor(Date.now() / 60_000) % 9,
+  const chatCursorRef = useRef<Record<MascotId, number>>({
+    xuanhu: Math.floor(Date.now() / 60_000) % 15,
+    shuhe: Math.floor(Date.now() / 60_000) % 15,
+    yaoni: Math.floor(Date.now() / 60_000) % 15,
   });
   const skitCursorRef = useRef<number>(Math.floor(Date.now() / 3_600_000) % TRIO_SKIT_DIALOGUES.length);
   const quotaCursorRef = useRef<Record<string, number>>({});
   const moodCursorRef = useRef<Record<string, number>>({});
   const slipCursorRef = useRef<number>(Math.floor(Date.now() / 86_400_000) % STUDY_FORTUNE_SLIPS.length);
   const comboTimerRef = useRef<number | null>(null);
-  const mysteryTimerRef = useRef<number | null>(null);
   const feedbackIdRef = useRef(0);
   const spriteControls = useAnimationControls();
 
@@ -165,7 +151,6 @@ export function CompanionDockCard({
   useEffect(() => {
     return () => {
       if (comboTimerRef.current) window.clearTimeout(comboTimerRef.current);
-      if (mysteryTimerRef.current) window.clearTimeout(mysteryTimerRef.current);
     };
   }, []);
 
@@ -185,15 +170,13 @@ export function CompanionDockCard({
     const line = whispers[new Date().getDate() % whispers.length] || MASCOT_POKE_BANTER[activeMascot][0];
     setPoseKey("idle");
     setActiveTalisman(null);
-    setMysteryResult(null);
-    setShakingVesselIdx(null);
     setComboCount(0);
     setSpeechTag(`${mascot.nameZh} · Lv.${tier.level} ${tier.title}`);
     setSpeechLine(line);
   }, [activeMascot, mascot.nameZh, tier.level, tier.title]);
 
   const triggerBounce = (
-    style: "pet" | "combo" | "snack" | "joke" | "slip" | "mood" | "full" | "mystery" | "skit" | "talisman"
+    style: "pet" | "combo" | "snack" | "joke" | "slip" | "mood" | "full" | "chat" | "skit" | "talisman"
   ) => {
     if (!prefersReduced) {
       if (style === "combo") {
@@ -219,12 +202,12 @@ export function CompanionDockCard({
           rotate: [0, 7, -6, 3, 0],
           transition: { duration: 0.54, ease: SONG_EASE },
         });
-      } else if (style === "mystery") {
+      } else if (style === "chat") {
         void spriteControls.start({
-          y: [0, -16, -2, -10, 0],
-          scale: [1, 1.16, 0.95, 1.08, 1],
-          rotate: [0, -8, 9, -4, 0],
-          transition: { duration: 0.64, ease: SONG_EASE },
+          y: [0, -8, 0, -3, 0],
+          scale: [1, 1.07, 0.98, 1.03, 1],
+          rotate: [0, -4, 4, 0],
+          transition: { duration: 0.44, ease: SONG_EASE },
         });
       } else if (style === "joke" || style === "skit") {
         void spriteControls.start({
@@ -255,7 +238,7 @@ export function CompanionDockCard({
     }
     try {
       if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
-        navigator.vibrate(style === "combo" || style === "mystery" ? [12, 26, 14] : 10);
+        navigator.vibrate(style === "combo" ? [12, 26, 14] : 10);
       }
     } catch {
       // ignore
@@ -294,7 +277,7 @@ export function CompanionDockCard({
         ? "嘎咕～"
         : "汪嗚～";
     setSpeechLine(
-      `${prefix}「${perkName}」需要${mascot.nameZh}個人默契達 Lv.${requiredLevel}（還差 ${needXp} XP）才會開啟喔，多來互動或開盲盒就能很快升級！`
+      `${prefix}「${perkName}」需要${mascot.nameZh}個人默契達 Lv.${requiredLevel}（還差 ${needXp} XP）才會開啟喔，多來摸摸頭、餵點心或完成定心印就能很快升級！`
     );
     triggerBounce("full");
     showToastBadge(`還差 ${needXp} XP`);
@@ -397,7 +380,6 @@ export function CompanionDockCard({
     setDrawnSlip({ slip, xuanhuBonus });
     setActiveSkit(null);
     setActiveTalisman(null);
-    setShowMysteryStage(false);
     setPoseKey("scroll");
     setSpeechTag(`書房一言籤 · ${slip.rank}`);
     const prefix =
@@ -438,64 +420,50 @@ export function CompanionDockCard({
     showToastBadge(`陪伴 +${DAILY_INTERACTION_XP.mood} XP`);
   };
 
-  // --- Interactive 3-Choice Mystery Box (Replaces Boring Performance System) ---
-  const handleToggleMysteryBox = () => {
-    setShowMysteryStage((prev) => {
-      const next = !prev;
-      if (next) {
-        setActiveSkit(null);
-        setActiveTalisman(null);
-        setDrawnSlip(null);
-        setMysteryResult(null);
-      }
-      return next;
-    });
-  };
-
-  const handlePickMysteryVessel = (vesselIdx: number) => {
-    if (shakingVesselIdx !== null) return;
-    setShakingVesselIdx(vesselIdx);
-    if (mysteryTimerRef.current) window.clearTimeout(mysteryTimerRef.current);
-
-    mysteryTimerRef.current = window.setTimeout(() => {
-      const pool = MASCOT_MYSTERY_BOX_OUTCOMES[activeMascot];
-      const cursor = mysteryCursorRef.current[activeMascot];
-      const pickIdx = (cursor + vesselIdx * 3) % pool.length;
-      mysteryCursorRef.current[activeMascot] = cursor + 1;
-      const outcome = pool[pickIdx];
-      const xpAwarded = onClaimMysteryBox(outcome.bonusXp);
-
-      setShakingVesselIdx(null);
-      setMysteryResult({ vesselIdx, outcome, xpAwarded });
-      setPoseKey(outcome.rarity === "大吉彩蛋" ? "blush" : "celebrate");
-      setSpeechTag(`${mysterySpec.boxName} · ${outcome.rarity}`);
-      setSpeechLine(outcome.line);
-      triggerBounce("mystery");
-      showToastBadge(
-        xpAwarded ? `${outcome.rarity} +${outcome.bonusXp} XP` : `${outcome.rarity}（純趣味試玩）`
-      );
-    }, prefersReduced ? 60 : 380);
-  };
-
-  // --- Level-Unlocked Interactive Perks (Lv.2 / Lv.4 / Lv.5) ---
-  const handlePlayTrioSkit = () => {
-    if (tier.level < 2) {
-      showLockedPerkFeedback(2, "三靈小劇場");
-      return;
-    }
-    const skit = TRIO_SKIT_DIALOGUES[skitCursorRef.current % TRIO_SKIT_DIALOGUES.length];
-    skitCursorRef.current += 1;
-    setActiveSkit(skit);
+  // --- Free-Play 1-on-1 Casual Chat (45 Dialogues, 15 per Mascot) ---
+  const handleCasualChat = () => {
+    const pool = MASCOT_CHAT_DIALOGUES[activeMascot];
+    const idx = chatCursorRef.current[activeMascot] % pool.length;
+    chatCursorRef.current[activeMascot] = idx + 1;
+    const item = pool[idx];
+    setActiveSkit(null);
     setDrawnSlip(null);
     setActiveTalisman(null);
-    setShowMysteryStage(false);
-    setPoseKey("happy");
-    setSpeechTag(`Lv.2 三靈小劇場 · ${skit.title}`);
-    setSpeechLine(skit.lines[0]?.text ?? "");
-    triggerBounce("skit");
-    showToastBadge("劇場開演");
+    setPoseKey(item.pose);
+    setSpeechTag(`閒聊話匣 · ${item.tag}`);
+    setSpeechLine(item.line);
+    triggerBounce("chat");
+    showToastBadge(item.tag);
   };
 
+  // --- Lv.1-Unlocked Categorized Trio Mini-Theater (36 Episodes) ---
+  const handlePlayTrioSkit = (forcedCategory?: "全部" | TrioSkitCategory) => {
+    const targetCategory = forcedCategory ?? skitCategory;
+    if (forcedCategory) {
+      setSkitCategory(forcedCategory);
+    }
+    const filtered =
+      targetCategory === "全部"
+        ? TRIO_SKIT_DIALOGUES
+        : TRIO_SKIT_DIALOGUES.filter((item) => item.category === targetCategory);
+    const pool = filtered.length > 0 ? filtered : TRIO_SKIT_DIALOGUES;
+    let nextSkit = pool[skitCursorRef.current % pool.length];
+    skitCursorRef.current += 1;
+    if (activeSkit && pool.length > 1 && nextSkit.id === activeSkit.id) {
+      nextSkit = pool[skitCursorRef.current % pool.length];
+      skitCursorRef.current += 1;
+    }
+    setActiveSkit(nextSkit);
+    setDrawnSlip(null);
+    setActiveTalisman(null);
+    setPoseKey("happy");
+    setSpeechTag(`三靈小劇場 · ${nextSkit.category} · ${nextSkit.title}`);
+    setSpeechLine(nextSkit.lines[0]?.text ?? "");
+    triggerBounce("skit");
+    showToastBadge(`第 ${nextSkit.id} 齣開演`);
+  };
+
+  // --- Level-Unlocked Interactive Perks (Lv.4 / Lv.5) ---
   const handleDrawTalisman = () => {
     if (tier.level < 4) {
       showLockedPerkFeedback(4, "靈獸御守錦囊");
@@ -508,7 +476,6 @@ export function CompanionDockCard({
     setActiveTalisman(talisman);
     setActiveSkit(null);
     setDrawnSlip(null);
-    setShowMysteryStage(false);
     setPoseKey("celebrate");
     setSpeechTag(`Lv.4 御守錦囊 · ${talisman.title}`);
     setSpeechLine(talisman.guidance);
@@ -711,10 +678,10 @@ export function CompanionDockCard({
                 </div>
                 <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5 space-y-1">
                   <p className="font-serif-editorial font-bold text-[var(--text-main)]">
-                    03 · 三選一靈感盲盒
+                    03 · 閒聊話匣與 36 齣三靈小劇場
                   </p>
                   <p className="text-[10.5px] text-[var(--text-secondary)] leading-relaxed">
-                    點擊下方「靈感盲盒」可從 3 件宋窯器物（茶盞／星箋／窯珠）任選其一敲開驚喜，最高獲得大吉彩蛋 +3 XP；靈獸達 Lv.3 後每日可開次數升級為 2 次。
+                    Lv.1 即刻暢玩無門檻！點擊「閒聊話匣」可與當值靈獸無限暢聊 45 則專屬對話（日常吐槽／暖心拍拍／命理趣聞／深夜小聊）；點擊「三靈小劇場」可依分類切換欣賞 36 齣三隻靈獸的互嗆與暖心短劇。
                   </p>
                 </div>
                 <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5 space-y-1">
@@ -1189,36 +1156,32 @@ export function CompanionDockCard({
         </m.button>
       </div>
 
-      {/* Special Interactive Strip: Mystery Box (Lv.1+) / Trio Skit (Lv.2) / Talisman (Lv.4) / Lv.5 Whisper */}
+      {/* Special Interactive Strip: Casual Chat (Lv.1+) / Trio Skit (Lv.1+) / Talisman (Lv.4) / Lv.5 Whisper */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
         <button
           type="button"
-          onClick={handleToggleMysteryBox}
-          aria-expanded={showMysteryStage}
-          className={`rounded-xl border px-2.5 py-1.5 flex items-center justify-between gap-1.5 text-left transition-colors cursor-pointer ${
-            showMysteryStage
-              ? "pill-gold border-[var(--accent-gold)]/70"
-              : "surface-elevated border-[var(--accent-gold)]/45 hover:border-[var(--accent-gold)]"
-          }`}
+          onClick={handleCasualChat}
+          className="rounded-xl border px-2.5 py-1.5 flex items-center justify-between gap-1.5 text-left transition-colors cursor-pointer surface-elevated border-[var(--accent-gold)]/45 hover:border-[var(--accent-gold)]"
         >
           <div className="flex items-center gap-1.5 min-w-0">
-            <Gift className="w-3.5 h-3.5 tone-gold shrink-0" />
+            <MessageCircle className="w-3.5 h-3.5 tone-gold shrink-0" />
             <span className="text-[10.5px] font-serif-editorial font-bold text-[var(--text-main)] truncate">
-              靈感盲盒
+              閒聊話匣
             </span>
           </div>
           <span className="text-[9px] font-mono tone-gold shrink-0">
-            {mysteryLeft}/{mysteryLimit}
+            {MASCOT_CHAT_DIALOGUES[activeMascot].length} 則
           </span>
         </button>
 
         <button
           type="button"
-          onClick={handlePlayTrioSkit}
+          onClick={() => handlePlayTrioSkit()}
+          aria-expanded={Boolean(activeSkit)}
           className={`rounded-xl border px-2.5 py-1.5 flex items-center justify-between gap-1.5 text-left transition-colors cursor-pointer ${
-            tier.level >= 2
-              ? "surface-elevated border-[var(--accent-brand)]/40 hover:border-[var(--accent-brand)]"
-              : "surface-elevated border-[var(--border-subtle)] opacity-70"
+            activeSkit
+              ? "pill-brand border-[var(--accent-brand)]/70"
+              : "surface-elevated border-[var(--accent-brand)]/40 hover:border-[var(--accent-brand)]"
           }`}
         >
           <div className="flex items-center gap-1.5 min-w-0">
@@ -1227,8 +1190,8 @@ export function CompanionDockCard({
               三靈小劇場
             </span>
           </div>
-          <span className="text-[9px] font-mono text-[var(--text-muted)] shrink-0 inline-flex items-center gap-0.5">
-            {tier.level >= 2 ? "Lv.2" : <Lock className="w-2.5 h-2.5" />}
+          <span className="text-[9px] font-mono tone-brand shrink-0">
+            {TRIO_SKIT_DIALOGUES.length} 齣
           </span>
         </button>
 
@@ -1273,134 +1236,82 @@ export function CompanionDockCard({
         </button>
       </div>
 
-      {/* Inline Interactive 3-Choice Song-Kiln Mystery Box Mini-Game */}
-      <AnimatePresence>
-        {showMysteryStage && (
-          <m.div
-            key={`mystery-${activeMascot}`}
-            initial={prefersReduced ? false : { opacity: 0, height: 0, y: -4 }}
-            animate={{ opacity: 1, height: "auto", y: 0 }}
-            exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
-            transition={{ duration: 0.26, ease: SONG_EASE }}
-            className="overflow-hidden"
-          >
-            <div className="rounded-xl surface-elevated border border-[var(--accent-gold)]/45 p-3.5 space-y-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <span className="font-serif-editorial text-xs font-bold tone-gold">
-                    {mascot.nameZh} · {mysterySpec.boxName}
-                  </span>
-                  <p className="text-[10.5px] text-[var(--text-muted)] mt-0.5">
-                    {mysterySpec.subtitle}
-                  </p>
-                </div>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
-                  今日剩餘 {mysteryLeft}/{mysteryLimit} 次{tier.level < 3 ? "（Lv.3 升至 2 次）" : ""}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-3 gap-2">
-                {mysterySpec.vesselLabels.map((label, idx) => {
-                  const isShaking = shakingVesselIdx === idx;
-                  const isPicked = mysteryResult?.vesselIdx === idx;
-                  return (
-                    <m.button
-                      key={label}
-                      type="button"
-                      disabled={shakingVesselIdx !== null}
-                      onClick={() => handlePickMysteryVessel(idx)}
-                      whileHover={prefersReduced ? undefined : { y: -3, scale: 1.03 }}
-                      whileTap={prefersReduced ? undefined : { scale: 0.94 }}
-                      animate={
-                        isShaking && !prefersReduced
-                          ? { rotate: [-8, 8, -10, 10, -5, 5, 0], scale: [1, 1.08, 0.96, 1.06, 1] }
-                          : isPicked && !prefersReduced
-                          ? { scale: [0.95, 1.05, 1] }
-                          : undefined
-                      }
-                      transition={{ duration: 0.36, ease: SONG_EASE }}
-                      className={`rounded-xl border p-2.5 flex flex-col items-center gap-1.5 cursor-pointer transition-colors ${
-                        isPicked
-                          ? "bg-[var(--bg-card)] border-[var(--accent-gold)]"
-                          : "bg-[var(--bg-card)]/75 border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60"
-                      }`}
-                    >
-                      <img
-                        src={mysterySpec.emblemSrc}
-                        alt=""
-                        aria-hidden="true"
-                        className="w-9 h-9 object-contain select-none"
-                      />
-                      <span className="text-[11px] font-serif-editorial font-bold text-[var(--text-main)]">
-                        {label}
-                      </span>
-                      <span className="text-[9.5px] text-[var(--text-muted)]">
-                        {isShaking ? "開啟中…" : isPicked ? "已揭曉" : "點我翻開"}
-                      </span>
-                    </m.button>
-                  );
-                })}
-              </div>
-
-              {mysteryResult && (
-                <m.div
-                  initial={prefersReduced ? false : { opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.22, ease: SONG_EASE }}
-                  className="rounded-lg bg-[var(--bg-card)] border border-[var(--accent-gold)]/50 px-3 py-2 space-y-1"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)]">
-                      {mysteryResult.outcome.title}
-                    </span>
-                    <span className="px-1.5 py-0.5 rounded pill-cinnabar text-[9.5px] font-mono font-bold">
-                      {mysteryResult.outcome.rarity}
-                      {mysteryResult.xpAwarded ? ` +${mysteryResult.outcome.bonusXp} XP` : " · 試玩"}
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
-                    {mysteryResult.outcome.line}
-                  </p>
-                </m.div>
-              )}
-            </div>
-          </m.div>
-        )}
-      </AnimatePresence>
-
-      {/* Inline Lv.2 Trio Mini-Theater Card */}
-      <AnimatePresence>
+      {/* Inline Categorized Trio Mini-Theater Card (36 Episodes, Lv.1 Unlocked) */}
+      <AnimatePresence mode="wait">
         {activeSkit && (
           <m.div
             key={`skit-${activeSkit.id}`}
             initial={prefersReduced ? false : { opacity: 0, height: 0, y: -4 }}
             animate={{ opacity: 1, height: "auto", y: 0 }}
             exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
-            transition={{ duration: 0.28, ease: SONG_EASE }}
+            transition={{ duration: 0.26, ease: SONG_EASE }}
             className="overflow-hidden"
           >
-            <div className="rounded-xl surface-elevated border border-[var(--accent-brand)]/45 p-3 space-y-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-serif-editorial text-xs font-bold tone-brand">
-                  三靈小劇場 · {activeSkit.title}
-                </span>
-                <button
-                  type="button"
-                  onClick={handlePlayTrioSkit}
-                  className="text-[10px] font-serif-editorial font-bold tone-gold hover:underline cursor-pointer"
-                >
-                  再看下一齣
-                </button>
+            <div className="rounded-xl surface-elevated border border-[var(--accent-brand)]/45 p-3.5 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <span className="px-1.5 py-0.5 rounded pill-brand text-[9.5px] font-mono font-bold shrink-0">
+                    第 {activeSkit.id}/{TRIO_SKIT_DIALOGUES.length} 齣 · {activeSkit.category}
+                  </span>
+                  <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)] truncate">
+                    {activeSkit.title}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handlePlayTrioSkit()}
+                    className="text-[10.5px] font-serif-editorial font-bold tone-gold hover:underline cursor-pointer"
+                  >
+                    換一齣
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveSkit(null)}
+                    className="text-[10.5px] font-serif-editorial text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                  >
+                    收合
+                  </button>
+                </div>
               </div>
-              <div className="space-y-1.5">
+
+              {/* Category Filter Pills */}
+              <div className="flex flex-wrap items-center gap-1.5">
+                {(["全部", "日常", "搞笑", "暖心", "星象"] as const).map((cat) => {
+                  const isActiveCat = skitCategory === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => handlePlayTrioSkit(cat)}
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-serif-editorial border transition-colors cursor-pointer ${
+                        isActiveCat
+                          ? "pill-brand border-[var(--accent-brand)]/65 font-bold"
+                          : "bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)]/45"
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Staggered Animated Dialogue Bubbles */}
+              <div className="space-y-2">
                 {activeSkit.lines.map((line, idx) => {
                   const sp = GENSHU_MASCOT_TRIO[line.speaker];
                   return (
-                    <div key={`${activeSkit.id}-${idx}`} className="flex items-start gap-2 text-[11.5px]">
+                    <m.div
+                      key={`${activeSkit.id}-${idx}`}
+                      initial={prefersReduced ? false : { opacity: 0, x: -6 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.22, delay: prefersReduced ? 0 : idx * 0.08, ease: SONG_EASE }}
+                      className="flex items-start gap-2 text-[11.5px] rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] px-2.5 py-2"
+                    >
                       <img
                         src={sp.avatarSrc}
                         alt={sp.nameZh}
-                        className="w-6 h-6 rounded-full object-contain bg-[var(--bg-card)] border border-[var(--border-subtle)] shrink-0 mt-0.5"
+                        className="w-6 h-6 rounded-full object-contain bg-[var(--bg-surface)] border border-[var(--border-subtle)] shrink-0 mt-0.5"
                       />
                       <div className="min-w-0 leading-relaxed text-[var(--text-secondary)]">
                         <strong className="font-serif-editorial text-[var(--text-main)] mr-1">
@@ -1408,7 +1319,7 @@ export function CompanionDockCard({
                         </strong>
                         {line.text}
                       </div>
-                    </div>
+                    </m.div>
                   );
                 })}
               </div>

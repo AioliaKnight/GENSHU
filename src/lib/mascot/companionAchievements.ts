@@ -42,7 +42,6 @@ export interface DailyCompanionQuota {
   joke: number;
   slip: number;
   mood: number;
-  mystery: number;
   ritualXp: number;
   xpEarnedToday: number;
   fullDayRecorded: boolean;
@@ -92,10 +91,6 @@ export function saveMascotBondXpMap(map: MascotBondXpMap): void {
   } catch {
     // ignore
   }
-}
-
-export function getEffectiveMysteryLimit(mascotLevel: number): number {
-  return mascotLevel >= 3 ? 2 : 1;
 }
 
 export const DAILY_INTERACTION_LIMITS = {
@@ -198,7 +193,6 @@ export function createEmptyDailyQuota(dateKey: string): DailyCompanionQuota {
     joke: 0,
     slip: 0,
     mood: 0,
-    mystery: 0,
     ritualXp: 0,
     xpEarnedToday: 0,
     fullDayRecorded: false,
@@ -599,7 +593,6 @@ export function loadDailyCompanionQuota(todayKey: string): DailyCompanionQuota {
       joke: Math.max(0, Number(parsed.joke) || 0),
       slip: Math.max(0, Number(parsed.slip) || 0),
       mood: Math.max(0, Number(parsed.mood) || 0),
-      mystery: Math.max(0, Number(parsed.mystery) || 0),
       ritualXp: Math.max(0, Number(parsed.ritualXp) || 0),
       xpEarnedToday: Math.max(0, Number(parsed.xpEarnedToday) || 0),
       fullDayRecorded: Boolean(parsed.fullDayRecorded),

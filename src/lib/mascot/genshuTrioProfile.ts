@@ -88,7 +88,7 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
     petPeeve: "最怕有人問「你怎麼沒有九條尾巴？」——會立刻炸毛強調單尾才是宋窯高訂精品。",
     passiveBonus: {
       name: "毒舌解籤直斷",
-      desc: "抽「一言籤」時附帶玄小狐專屬直斷彩蛋；Lv.3 升級「青瓷茶盞盲盒」每日可開 2 次。",
+      desc: "抽「一言籤」時附帶玄小狐專屬毒舌直斷彩蛋；Lv.3 每日摸頭／點心／笑話配額全面 +1。",
     },
     relationshipNotes: {
       xuanhu: "本狐照鏡子時常感嘆：怎麼會有聰明又蓬鬆的完美生物呢，嚶嗚。",
@@ -131,7 +131,7 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
     petPeeve: "最怕狂風把頭頂那撮羽毛吹成雞冠頭，出門送信前一定要對著茶杯水面照三遍。",
     passiveBonus: {
       name: "星曆準時加分",
-      desc: "完成每日定心落印時額外獲得 +1 星曆默契加分；Lv.3 升級「茶金星箋盲盒」每日可開 2 次。",
+      desc: "完成每日定心落印時額外獲得 +1 星曆默契加分；Lv.3 每日摸頭／點心／笑話配額全面 +1。",
     },
     relationshipNotes: {
       xuanhu: "玄小狐嘴巴超愛虧我像白湯圓，結果上次我翅膀扭到，牠半夜偷偷幫我泡了兩壺熱薑茶。",
@@ -174,7 +174,7 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
     petPeeve: "最怕看到主人對著螢幕嘆氣卻不肯摸牠——牠會一直用濕漉漉的鼻子輕頂你的手背直到你笑出來。",
     passiveBonus: {
       name: "吃貨元氣加倍",
-      desc: "餵食青瓷小麻糬時額外獲得 +1 元氣默契加分；Lv.3 升級「窯變聚寶珠盲盒」每日可開 2 次。",
+      desc: "餵食青瓷小麻糬時額外獲得 +1 元氣默契加分；Lv.3 每日摸頭／點心／笑話配額全面 +1。",
     },
     relationshipNotes: {
       xuanhu: "玄小狐超聰明！雖然牠常常碎念我太愛撒嬌，但其實每次我翻肚皮牠都會偷摸兩下！",
