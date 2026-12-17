@@ -369,8 +369,7 @@ export function TarotSpreadTable({
                           alt={cl.name}
                           className={`w-full h-full object-cover transition-transform duration-500 ${
                             cl.isReversed ? "rotate-180" : ""
-                          }`}
-                        />
+                          }`} loading="lazy" decoding="async" />
                         <div className="absolute top-1.5 sm:top-2 inset-x-1.5 sm:inset-x-2 flex items-center justify-between gap-1">
                           <span className="text-[10px] sm:text-[10.5px] font-bold px-1.5 py-0.5 rounded-md bg-[#8e241b]/92 text-[#ece7de] border border-[#f2d08b]/60">
                             補牌 · {cl.roman}

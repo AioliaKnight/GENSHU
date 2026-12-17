@@ -429,8 +429,7 @@ export function LoginScreenClient() {
                           alt={user.name}
                           referrerPolicy="no-referrer"
                           onError={() => setAvatarBroken(true)}
-                          className="w-9 h-9 rounded-full border border-[var(--border-strong)] object-cover shrink-0"
-                        />
+                          className="w-9 h-9 rounded-full border border-[var(--border-strong)] object-cover shrink-0" loading="lazy" decoding="async" />
                       ) : (
                         <div className="w-9 h-9 rounded-full bg-[var(--accent-brand-bg)] tone-brand font-serif-editorial font-bold flex items-center justify-center text-sm shrink-0">
                           {(user.name || "G").slice(0, 1)}

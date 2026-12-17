@@ -147,8 +147,7 @@ export function TarotPictorialInteractionDeck({
                     <img
                       src={getTarotArtworkPath(card.cardId)}
                       alt={card.name}
-                      className={`w-full h-full object-cover ${card.isReversed ? "rotate-180" : ""}`}
-                    />
+                      className={`w-full h-full object-cover ${card.isReversed ? "rotate-180" : ""}`} loading="lazy" decoding="async" />
                     {meta.isSplitVector && (
                       <span className="absolute top-1 left-1 bg-[#9c3d32]/90 text-[#fff6e4] text-[10.5px] font-bold px-1.5 py-0.5 rounded inline-flex items-center gap-0.5">
                         <Zap className="w-2.5 h-2.5" />

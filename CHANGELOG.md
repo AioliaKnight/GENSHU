@@ -2,6 +2,18 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v12.15] - 2026-12-17
+
+### Performance & Engineering Standards — Self-Hosted CJK Fonts, `/home` Code-Splitting, Lazy Media & Perf Playbook
+- **Eliminated Render-Blocking External Google Fonts (`layout.tsx`, `globals.css`)**:
+  - Migrated `Noto Sans TC` and `Noto Serif TC` from external `<link rel="stylesheet">` to self-hosted `next/font/google` (`preload: false`, `display: "swap"`) wired into `--font-sans-tc` / `--font-serif`.
+- **Code-Split Heavy `/home` Chunks (`AppHomeClient.tsx`)**:
+  - Converted `CompanionDockCard`, `MindSettlingRitualModal`, and `SettlingAchievementsModal` to `next/dynamic(..., { ssr: false })` with fixed-height skeleton fallback to trim `/home` initial critical JS.
+- **Snappier Mobile First-Visit & Async Image Decoding (`MobileSplashLoader.tsx`, `src/components/**`)**:
+  - Reduced mobile first-session splash exit trigger from `880ms/1260ms` to `460ms/760ms` (-500ms perceived delay) and added `loading="lazy" decoding="async"` across all below-the-fold `<img>` elements.
+- **Documented Performance Standards (`docs/AI_DEVELOPER_GUIDE.md`)**:
+  - Added Section 8 codifying the 28-page SSG route matrix, Gzip JS/CSS/HTML budgets, font/code-splitting/image standards, and iOS 26 Safari floating dock discipline.
+
 ## [v12.14] - 2026-12-17
 
 ### Fixed — iOS 26 Safari Liquid Glass Bottom Dock Floating Gap (True Root Cause Resolution)

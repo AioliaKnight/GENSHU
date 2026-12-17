@@ -134,8 +134,7 @@ export function DestinyShareCardModal({
             <img
               src={previewUrl}
               alt="GENSHU · 玄樞命格金句分享卡預覽"
-              className="w-full max-w-[340px] rounded-lg border border-[var(--border-subtle)]"
-            />
+              className="w-full max-w-[340px] rounded-lg border border-[var(--border-subtle)]" loading="lazy" decoding="async" />
           ) : (
             <div className="h-[360px] flex items-center justify-center text-xs text-[var(--text-muted)]">
               正在繪製高解析卡片…

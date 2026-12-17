@@ -477,13 +477,11 @@ export function LandingPageClient() {
                     <img
                       src="/brand/landing-hero-day.jpg"
                       alt="GENSHU 玄樞 — 汝窯素宣與青瓷渾天儀星軌（陽面）"
-                      className="w-full h-full object-cover object-right brand-backdrop-day"
-                    />
+                      className="w-full h-full object-cover object-right brand-backdrop-day" loading="lazy" decoding="async" />
                     <img
                       src="/brand/landing-hero-night.jpg"
                       alt="GENSHU 玄樞 — 松煙墨硯與銅金渾天儀星軌（陰面）"
-                      className="w-full h-full object-cover object-right brand-backdrop-night"
-                    />
+                      className="w-full h-full object-cover object-right brand-backdrop-night" loading="lazy" decoding="async" />
                     <div className="absolute top-0 left-0 px-3 py-1.5 bg-[var(--bg-page)]/94 border-r border-b border-[var(--border-subtle)] rounded-br-lg text-[10px] font-mono tracking-[0.1em] text-[var(--text-secondary)]">
                       依出生地自動校準太陽時間
                     </div>

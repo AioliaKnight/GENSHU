@@ -8,7 +8,7 @@ const SPLASH_SESSION_KEY = "genshu_mobile_splash_v2";
 
 /**
  * GENSHU · 玄樞 — Two-Layer Opening Ritual & Route Loading Experience (CIS v6.3)
- * - Layer A: Mobile first-session Song-edition F6 Celadon Enso-Taiji seal-unfolding ritual (~940ms, zero SSR blocking).
+ * - Layer A: Mobile first-session Song-edition F6 Celadon Enso-Taiji seal-unfolding ritual (~460ms exit / 760ms total, zero SSR blocking).
  * - Layer B: Ultra-thin 2.5px tea-gold-to-celadon top route progress line on internal navigation.
  */
 export function MobileSplashLoader() {
@@ -36,8 +36,8 @@ export function MobileSplashLoader() {
     }
 
     setSplashState("visible");
-    const exitTimer = window.setTimeout(() => setSplashState("exiting"), 880);
-    const doneTimer = window.setTimeout(() => setSplashState("idle"), 1260);
+    const exitTimer = window.setTimeout(() => setSplashState("exiting"), 460);
+    const doneTimer = window.setTimeout(() => setSplashState("idle"), 760);
 
     return () => {
       window.clearTimeout(exitTimer);

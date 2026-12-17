@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Cormorant_Garamond, Inter } from "next/font/google";
+import { Cinzel, Cormorant_Garamond, Inter, Noto_Sans_TC, Noto_Serif_TC } from "next/font/google";
 import { Toaster } from "sonner";
 import { AppMotionProvider } from "@/components/common/MotionPrimitives";
 import { MobileSplashLoader } from "@/components/common/MobileSplashLoader";
@@ -26,6 +26,20 @@ const cinzel = Cinzel({
   weight: ["500", "600", "700"],
   variable: "--font-latin-display",
   display: "swap",
+});
+
+const notoSansTc = Noto_Sans_TC({
+  weight: ["400", "500", "700"],
+  variable: "--font-noto-sans-tc",
+  display: "swap",
+  preload: false,
+});
+
+const notoSerifTc = Noto_Serif_TC({
+  weight: ["500", "600", "700", "900"],
+  variable: "--font-noto-serif-tc",
+  display: "swap",
+  preload: false,
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.genshu.app";
@@ -156,14 +170,8 @@ const ANTI_COPY_GUARD = `(function(){try{function isEditable(el){if(!el||el.node
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="zh-Hant" className={`${inter.variable} ${cormorant.variable} ${cinzel.variable}`}>
+    <html lang="zh-Hant" className={`${inter.variable} ${cormorant.variable} ${cinzel.variable} ${notoSansTc.variable} ${notoSerifTc.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap"
-        />
         <script dangerouslySetInnerHTML={{ __html: PWA_BOOT_GUARD }} />
         <script dangerouslySetInnerHTML={{ __html: ANTI_COPY_GUARD }} />
       </head>

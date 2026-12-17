@@ -120,8 +120,7 @@ export function SettlingAchievementsModal({
                   src="/mascot/emblems/achievement-medallion.svg"
                   alt=""
                   aria-hidden="true"
-                  className="w-9 h-9 object-contain shrink-0 select-none"
-                />
+                  className="w-9 h-9 object-contain shrink-0 select-none" loading="lazy" decoding="async" />
                 <div className="min-w-0">
                   <h2 className="font-serif-editorial text-base font-bold text-[var(--text-main)] leading-tight">
                     定心打卡與成就錄
@@ -221,8 +220,7 @@ export function SettlingAchievementsModal({
                           src="/mascot/emblems/study-tea-cup.svg"
                           alt=""
                           aria-hidden="true"
-                          className="w-4 h-4 object-contain select-none"
-                        />
+                          className="w-4 h-4 object-contain select-none" loading="lazy" decoding="async" />
                         <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)]">
                           今日互動默契額度（午夜重置）
                         </span>
@@ -300,8 +298,7 @@ export function SettlingAchievementsModal({
                               <img
                                 src="/mascot/emblems/cinnabar-seal-hanko.svg"
                                 alt="已落印"
-                                className="w-6 h-6 object-contain select-none"
-                              />
+                                className="w-6 h-6 object-contain select-none" loading="lazy" decoding="async" />
                             ) : (
                               <span className="w-6 h-6 rounded-md border border-[var(--border-subtle)]/80 flex items-center justify-center text-[10px] font-mono text-[var(--text-muted)]">
                                 {day.dayNum}
@@ -333,8 +330,7 @@ export function SettlingAchievementsModal({
                           src="/mascot/emblems/celadon-lantern.svg"
                           alt=""
                           aria-hidden="true"
-                          className="w-10 h-10 mx-auto object-contain opacity-85"
-                        />
+                          className="w-10 h-10 mx-auto object-contain opacity-85" loading="lazy" decoding="async" />
                         <p className="text-xs font-medium text-[var(--text-secondary)]">
                           尚未留下定心打卡紀錄
                         </p>
@@ -355,8 +351,7 @@ export function SettlingAchievementsModal({
                                 <img
                                   src={mascot.avatarSrc}
                                   alt={mascot.nameZh}
-                                  className="w-8 h-8 object-contain shrink-0 select-none"
-                                />
+                                  className="w-8 h-8 object-contain shrink-0 select-none" loading="lazy" decoding="async" />
                                 <div className="min-w-0">
                                   <div className="text-xs font-bold text-[var(--text-main)] truncate">
                                     {entry.modeLabel}
@@ -429,8 +424,7 @@ export function SettlingAchievementsModal({
                             src={item.def.emblemSrc}
                             alt=""
                             aria-hidden="true"
-                            className="w-7 h-7 object-contain select-none"
-                          />
+                            className="w-7 h-7 object-contain select-none" loading="lazy" decoding="async" />
                         </div>
 
                         <div className="min-w-0 flex-1 space-y-1">

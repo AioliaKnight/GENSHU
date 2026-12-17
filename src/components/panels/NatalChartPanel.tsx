@@ -509,8 +509,7 @@ export function NatalChartPanel({
                     <img
                       src={selectedPlanetTarot.decanCardArt}
                       alt={selectedPlanetTarot.decanCard.name}
-                      className="w-8 h-12 rounded object-cover border border-[var(--border-strong)] shrink-0"
-                    />
+                      className="w-8 h-12 rounded object-cover border border-[var(--border-strong)] shrink-0" loading="lazy" decoding="async" />
                     <div className="min-w-0">
                       <div className="text-[9.5px] text-[var(--text-muted)]">
                         {selectedPlanetTarot.decan.signZh}第{selectedPlanetTarot.decan.decanNum}旬 · {selectedPlanetTarot.decan.chaldeanRulerZh}
@@ -527,8 +526,7 @@ export function NatalChartPanel({
                     <img
                       src={selectedPlanetTarot.signMajorArt}
                       alt={selectedPlanetTarot.signMajorCard.name}
-                      className="w-8 h-12 rounded object-cover border border-[var(--border-strong)] shrink-0"
-                    />
+                      className="w-8 h-12 rounded object-cover border border-[var(--border-strong)] shrink-0" loading="lazy" decoding="async" />
                     <div className="min-w-0">
                       <div className="text-[9.5px] text-[var(--text-muted)]">
                         星座大牌{selectedPlanetTarot.planetMajorCard ? ` · 主星 ${selectedPlanetTarot.planetMajorCard.name}` : ""}

@@ -252,8 +252,7 @@ export function TarotAstroResonanceTab({
                     alt={hit.card.name}
                     className={`w-11 h-18 rounded-md object-cover border border-[var(--border-strong)] shrink-0 ${
                       hit.isReversed ? "rotate-180" : ""
-                    }`}
-                  />
+                    }`} loading="lazy" decoding="async" />
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex items-center justify-between gap-1.5 flex-wrap">
                       <span className="text-xs font-bold text-[var(--text-main)]">
@@ -295,8 +294,7 @@ export function TarotAstroResonanceTab({
                     alt={drawn.name}
                     className={`w-11 h-18 rounded-md object-cover border border-[var(--border-strong)] shrink-0 ${
                       drawn.isReversed ? "rotate-180" : ""
-                    }`}
-                  />
+                    }`} loading="lazy" decoding="async" />
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="text-xs font-bold text-[var(--text-main)]">
                       {drawn.positionLabel} · {drawn.name}

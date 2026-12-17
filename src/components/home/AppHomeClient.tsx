@@ -39,12 +39,7 @@ import { AccountStatusPill } from "@/components/common/AccountStatusPill";
 import { useAuthSession } from "@/lib/useAuthSession";
 import { markAppHomeSession } from "@/lib/useIsStandalonePwa";
 import { DailyBriefingCard } from "@/components/home/DailyBriefingCard";
-import {
-  CompanionDockCard,
-  type CompanionInteractionKind,
-} from "@/components/home/CompanionDockCard";
-import { MindSettlingRitualModal } from "@/components/home/MindSettlingRitualModal";
-import { SettlingAchievementsModal } from "@/components/home/SettlingAchievementsModal";
+import type { CompanionInteractionKind } from "@/components/home/CompanionDockCard";
 import {
   DAILY_INTERACTION_XP,
   getEffectiveDailyLimits,
@@ -104,6 +99,23 @@ const PwaNotificationCenterModal = dynamic(
 );
 const PwaInstallBanner = dynamic(
   () => import("@/components/layout/PwaInstallBanner").then((m) => m.PwaInstallBanner),
+  { ssr: false }
+);
+const CompanionDockCard = dynamic(
+  () => import("@/components/home/CompanionDockCard").then((m) => m.CompanionDockCard),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="h-56 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] skeleton-shimmer" />
+    ),
+  }
+);
+const MindSettlingRitualModal = dynamic(
+  () => import("@/components/home/MindSettlingRitualModal").then((m) => m.MindSettlingRitualModal),
+  { ssr: false }
+);
+const SettlingAchievementsModal = dynamic(
+  () => import("@/components/home/SettlingAchievementsModal").then((m) => m.SettlingAchievementsModal),
   { ssr: false }
 );
 

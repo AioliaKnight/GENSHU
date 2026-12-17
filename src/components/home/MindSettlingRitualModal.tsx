@@ -548,8 +548,7 @@ export function MindSettlingRitualModal({
                     <img
                       src="/mascot/emblems/cinnabar-seal-hanko.svg"
                       alt="定心落印"
-                      className="w-14 h-14 object-contain select-none"
-                    />
+                      className="w-14 h-14 object-contain select-none" loading="lazy" decoding="async" />
                     <span className="text-[10.5px] font-mono font-bold opacity-95 inline-flex items-center gap-0.5">
                       <Check className="w-3 h-3" />
                       已落印
@@ -565,8 +564,7 @@ export function MindSettlingRitualModal({
                     <img
                       src="/mascot/emblems/wooden-fish-celadon.svg"
                       alt="青瓷靜心木魚"
-                      className="w-12 h-12 object-contain pointer-events-none select-none"
-                    />
+                      className="w-12 h-12 object-contain pointer-events-none select-none" loading="lazy" decoding="async" />
                     <span className="text-[11px] font-mono tone-brand font-bold">
                       {tapCount} / {WOODEN_FISH_WORDS.length} 響
                     </span>

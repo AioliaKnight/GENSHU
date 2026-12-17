@@ -298,8 +298,7 @@ export function BrandPageClient() {
                     src="/brand/landing-dual-mirror.jpg"
                     alt="東方羅經與西洋星盤雙鏡映照概念視覺"
                     className="w-full aspect-[4/3] object-cover"
-                    loading="lazy"
-                  />
+                    loading="lazy" decoding="async" />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {BRAND_IDENTITY.pillars.map((pillar) => (
@@ -515,8 +514,7 @@ export function BrandPageClient() {
                             src={m.avatarSrc}
                             alt={`${m.nameZh}（${m.species}）`}
                             className="w-full h-full object-contain"
-                            loading="lazy"
-                          />
+                            loading="lazy" decoding="async" />
                         </div>
                         <div className="min-w-0 space-y-0.5">
                           <div className="flex items-center gap-2">

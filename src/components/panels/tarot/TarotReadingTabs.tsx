@@ -472,8 +472,7 @@ export function TarotReadingTabs({
               <img
                 src={getTarotArtworkPath(result.shadowCard.cardId)}
                 alt={result.shadowCard.name}
-                className="w-full h-full object-cover"
-              />
+                className="w-full h-full object-cover" loading="lazy" decoding="async" />
             </button>
             <div className="space-y-1 min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap">
@@ -511,8 +510,7 @@ export function TarotReadingTabs({
               <img
                 src={getTarotArtworkPath(result.quintessenceCard.cardId)}
                 alt={result.quintessenceCard.name}
-                className="w-full h-full object-cover"
-              />
+                className="w-full h-full object-cover" loading="lazy" decoding="async" />
             </button>
             <div className="space-y-1 min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap">

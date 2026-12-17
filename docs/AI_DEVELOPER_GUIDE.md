@@ -182,3 +182,30 @@ To support the **Unbundle (Vertical Subscription Apps) -> Rebundle (Flagship 10-
    - When internationalizing a vertical app (starting with `GENSHU · TAROT`), introduce typed locale dictionaries (`en`, `zh-TW`, `ja`) in `packages/core/i18n/` rather than hardcoding inline UI strings.
 3. **AI Autonomous Verification Rule**:
    - Before any PR or handoff, an AI agent must confirm zero violations across: `npm run kb:audit`, `npm run typecheck`, `npm run verify` (all 5 suites including Test #66 & Test #70), and `npm run build && npm run test:e2e` for UI/route changes.
+
+---
+
+## 8. Routing, Bundle Budgets & Frontend Performance Standards (`v12.15`)
+
+All 28 public page routes (8 core/legal routes + 20 module routes generated via `src/app/[module]/page.tsx` `generateStaticParams` with `dynamicParams = false`, plus 1 permanent `308` redirect `/hd -> /humandesign` and 16 `/api/*` routes) must stay pre-rendered (`x-nextjs-prerender: 1`) and adhere to the following engineering guardrails:
+
+### A. Hard Performance Budgets (Gzip Transfer)
+- **Brand Landing (`/`)**: HTML `<= 30 KB`, First-Load JS `<= 350 KB`, First-Load CSS `<= 40 KB`.
+- **APP Home (`/home`) & Studio Modules (`/[module]`)**: HTML `<= 35 KB`, First-Load JS `<= 440 KB`, First-Load CSS `<= 40 KB`.
+- **Edge TTFB**: Cached static routes (`x-vercel-cache: HIT`) should respond within `<= 600ms`.
+
+### B. Zero Render-Blocking External Fonts
+- **Mandatory `next/font/google`**: Never add `<link rel="stylesheet" href="https://fonts.googleapis.com/...">` in `src/app/layout.tsx`. Load all Latin and CJK webfonts (`Inter`, `Cormorant_Garamond`, `Cinzel`, `Noto_Sans_TC`, `Noto_Serif_TC`) through `next/font/google` with `display: "swap"`, setting `preload: false` on CJK fonts so Next.js self-hosts unicode slices without blocking FCP/LCP.
+
+### C. Mandatory Code-Splitting (`next/dynamic`)
+- **Closed-by-default Modals & Drawers**: Every modal, dialog, achievement sheet, or ritual overlay (`MindSettlingRitualModal`, `SettlingAchievementsModal`, `AccountCloudDialog`, `PwaNotificationCenterModal`, `PricingModal`, etc.) MUST be dynamically imported via `next/dynamic(..., { ssr: false })`.
+- **Heavy Below-the-Fold Widgets & Panels**: Any interactive feature card exceeding `~40 KB` (e.g., `CompanionDockCard`, 26 sub-panels in `StudioAppClient`) must use `next/dynamic` with a fixed-height `skeleton-shimmer` placeholder to prevent CLS.
+- **Large Classical DB Modules (`src/lib/data/*`)**: Do not statically import `> 60 KB` data modules into shared layout shells (`layout.tsx`, `StudioAppClient.tsx`, `AppHomeClient.tsx`, `LandingPageClient.tsx`). Keep them scoped to lazy-loaded panels or on-demand `import()` handlers.
+
+### D. Image & Asset Hygiene
+- **Prefer `next/image`** for new high-resolution artwork (`next.config.ts` already enables `["image/avif", "image/webp"]`).
+- **Mandatory `loading="lazy" decoding="async"`**: Every non-hero `<img>` tag across `src/components/` MUST include `loading="lazy"` and `decoding="async"` so large Tarot JPGs (`260–407 KB`) and mascot sprites never contend with initial paint. Keep new static assets under `120 KB` (WebP/AVIF preferred).
+
+### E. Perceived Speed & iOS 26 Safari Fixed-Dock Discipline
+- **Opening Ritual Cap**: `MobileSplashLoader` first-session animation must stay `<= 500ms` before fade-out (`<= 800ms` total) and remain strictly non-blocking for SSR and repeat pageviews.
+- **iOS 26 Safari Liquid Glass Compatibility**: Mobile bottom navigation docks (`MobileBottomNav`, `LandingPageClient` CTA bar) must render as `document.body`-portaled CIS v6.2 floating Song capsules (`rounded-2xl`, `inset-x-2.5/3`) without `backdrop-blur-xl` or `transition-transform` compositing locks, and `html` must never carry `overflow-x: clip` (keep `overflow-x: clip` on `body` only).

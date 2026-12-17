@@ -174,8 +174,7 @@ export function StudioHeader({
                 alt={authUser.name}
                 referrerPolicy="no-referrer"
                 onError={() => setAvatarBroken(true)}
-                className="w-5 h-5 rounded-full object-cover border border-[var(--border-strong)] shrink-0"
-              />
+                className="w-5 h-5 rounded-full object-cover border border-[var(--border-strong)] shrink-0" loading="lazy" decoding="async" />
             ) : authUser ? (
               <span className="w-5 h-5 rounded-full bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/35 font-serif-editorial text-[10px] font-bold leading-none flex items-center justify-center shrink-0">
                 {(authUser.name?.trim() || authUser.email?.trim() || "G").slice(0, 1).toUpperCase()}

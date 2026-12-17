@@ -79,8 +79,7 @@ export function DailyTarotCard({ userSeed }: DailyTarotCardProps) {
             <img
               src={TAROT_CARD_BACK_IMG}
               alt="偉特塔羅牌背"
-              className="w-full h-full object-cover"
-            />
+              className="w-full h-full object-cover" loading="lazy" decoding="async" />
           </button>
           <div className="space-y-2 text-center sm:text-left flex-1">
             <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
@@ -107,8 +106,7 @@ export function DailyTarotCard({ userSeed }: DailyTarotCardProps) {
               alt={reading.card.name}
               className={`w-full h-full object-cover transition-transform duration-500 ${
                 isReversed ? "rotate-180" : ""
-              }`}
-            />
+              }`} loading="lazy" decoding="async" />
           </div>
 
           <div className="flex-1 space-y-2.5 min-w-0">

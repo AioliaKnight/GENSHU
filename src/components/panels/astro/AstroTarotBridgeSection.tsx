@@ -173,8 +173,7 @@ export function AstroTarotBridgeSection({
                   <img
                     src={pillar.majorArt}
                     alt={pillar.majorCard.name}
-                    className="w-10 h-16 rounded object-cover border border-[var(--border-strong)] shrink-0"
-                  />
+                    className="w-10 h-16 rounded object-cover border border-[var(--border-strong)] shrink-0" loading="lazy" decoding="async" />
                   <div className="min-w-0 space-y-0.5">
                     <div className="text-[10px] text-[var(--text-muted)]">星座大牌</div>
                     <div className="text-xs font-serif-editorial font-bold tone-gold truncate">
@@ -191,8 +190,7 @@ export function AstroTarotBridgeSection({
                   <img
                     src={pillar.decanArt}
                     alt={pillar.decanCard.name}
-                    className="w-10 h-16 rounded object-cover border border-[var(--border-strong)] shrink-0"
-                  />
+                    className="w-10 h-16 rounded object-cover border border-[var(--border-strong)] shrink-0" loading="lazy" decoding="async" />
                   <div className="min-w-0 space-y-0.5">
                     <div className="text-[10px] text-[var(--text-muted)]">10° 旬度小牌</div>
                     <div className="text-xs font-serif-editorial font-bold tone-cinnabar truncate">
@@ -275,8 +273,7 @@ export function AstroTarotBridgeSection({
                     alt={hit.card.name}
                     className={`w-10 h-16 rounded object-cover border border-[var(--border-strong)] shrink-0 ${
                       hit.isReversed ? "rotate-180" : ""
-                    }`}
-                  />
+                    }`} loading="lazy" decoding="async" />
                   <div className="min-w-0 space-y-1 flex-1">
                     <div className="flex items-center justify-between gap-1 flex-wrap">
                       <span className="text-xs font-bold text-[var(--text-main)]">
@@ -356,8 +353,7 @@ export function AstroTarotBridgeSection({
                 <img
                   src={item.decanCardArt}
                   alt={item.decanCard.name}
-                  className="w-7 h-11 rounded object-cover border border-[var(--border-strong)] shrink-0"
-                />
+                  className="w-7 h-11 rounded object-cover border border-[var(--border-strong)] shrink-0" loading="lazy" decoding="async" />
               </button>
             );
           })}

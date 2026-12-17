@@ -70,8 +70,7 @@ export function TarotCardInspector({
                 alt={activeCard.name}
                 className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ${
                   activeCard.isReversed ? "rotate-180" : ""
-                }`}
-              />
+                }`} loading="lazy" decoding="async" />
               <div className="absolute top-2 right-2 p-1.5 rounded-full bg-black/60 text-[#ece7de] opacity-85 group-hover:opacity-100">
                 <ZoomIn className="w-3.5 h-3.5" />
               </div>

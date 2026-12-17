@@ -645,8 +645,7 @@ export function CompanionDockCard({
                     src="/mascot/emblems/study-guide-scroll.svg"
                     alt=""
                     aria-hidden="true"
-                    className="w-5 h-5 object-contain shrink-0 select-none"
-                  />
+                    className="w-5 h-5 object-contain shrink-0 select-none" loading="lazy" decoding="async" />
                   <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
                     書房靈獸系統玩法與升級說明
                   </span>
@@ -755,8 +754,7 @@ export function CompanionDockCard({
                     src="/mascot/emblems/level-up-halo.svg"
                     alt=""
                     aria-hidden="true"
-                    className="w-4 h-4 object-contain"
-                  />
+                    className="w-4 h-4 object-contain" loading="lazy" decoding="async" />
                   {mascot.nameZh}專屬 5 階成長圖鑑
                 </span>
                 <span className="text-[10px] font-mono text-[var(--text-muted)]">
@@ -985,8 +983,7 @@ export function CompanionDockCard({
                   src="/mascot/emblems/combo-heart-seal.svg"
                   alt=""
                   aria-hidden="true"
-                  className="w-3 h-3 object-contain"
-                />
+                  className="w-3 h-3 object-contain" loading="lazy" decoding="async" />
                 <span>x{comboCount}</span>
               </m.div>
             )}
@@ -1088,8 +1085,7 @@ export function CompanionDockCard({
             src={favoriteSnack.emblemSrc}
             alt=""
             aria-hidden="true"
-            className="w-4 h-4 object-contain select-none"
-          />
+            className="w-4 h-4 object-contain select-none" loading="lazy" decoding="async" />
           <span className="text-[10.5px] sm:text-[11px] font-serif-editorial font-bold text-[var(--text-main)]">
             餵點心
           </span>
@@ -1311,8 +1307,7 @@ export function CompanionDockCard({
                       <img
                         src={sp.avatarSrc}
                         alt={sp.nameZh}
-                        className="w-6 h-6 rounded-full object-contain bg-[var(--bg-surface)] border border-[var(--border-subtle)] shrink-0 mt-0.5"
-                      />
+                        className="w-6 h-6 rounded-full object-contain bg-[var(--bg-surface)] border border-[var(--border-subtle)] shrink-0 mt-0.5" loading="lazy" decoding="async" />
                       <div className="min-w-0 leading-relaxed text-[var(--text-secondary)]">
                         <strong className="font-serif-editorial text-[var(--text-main)] mr-1">
                           {sp.nameZh}：
@@ -1344,8 +1339,7 @@ export function CompanionDockCard({
                 src="/mascot/emblems/celestial-scroll-seal.svg"
                 alt=""
                 aria-hidden="true"
-                className="w-8 h-8 object-contain shrink-0 mt-0.5 select-none"
-              />
+                className="w-8 h-8 object-contain shrink-0 mt-0.5 select-none" loading="lazy" decoding="async" />
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-serif-editorial text-xs font-bold tone-cinnabar">
@@ -1385,8 +1379,7 @@ export function CompanionDockCard({
                   src="/mascot/emblems/fortune-tube-gold.svg"
                   alt=""
                   aria-hidden="true"
-                  className="w-8 h-8 object-contain select-none"
-                />
+                  className="w-8 h-8 object-contain select-none" loading="lazy" decoding="async" />
                 <span className="px-1.5 py-0.5 rounded-md pill-cinnabar border border-[var(--accent-cinnabar)]/40 font-serif-editorial text-[10px] font-bold leading-none">
                   {drawnSlip.slip.rank}
                 </span>
@@ -1446,8 +1439,7 @@ export function CompanionDockCard({
             src="/mascot/emblems/study-tea-cup.svg"
             alt=""
             aria-hidden="true"
-            className="w-5 h-5 object-contain shrink-0 select-none"
-          />
+            className="w-5 h-5 object-contain shrink-0 select-none" loading="lazy" decoding="async" />
           <span className="text-[var(--text-secondary)] truncate">
             今日書房默契{" "}
             <strong className="font-mono text-[var(--text-main)]">

@@ -333,8 +333,7 @@ export function AccountCloudDialog({
                       src={session.user.picture}
                       alt={session.user.name}
                       referrerPolicy="no-referrer"
-                      className="w-10 h-10 rounded-full border border-[var(--border-strong)] object-cover shrink-0"
-                    />
+                      className="w-10 h-10 rounded-full border border-[var(--border-strong)] object-cover shrink-0" loading="lazy" decoding="async" />
                   ) : (
                     <div className="w-10 h-10 rounded-full bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/40 tone-brand font-serif-editorial font-bold flex items-center justify-center text-sm shrink-0">
                       {(session.user.name || "G").slice(0, 1)}

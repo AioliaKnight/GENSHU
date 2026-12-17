@@ -22,8 +22,8 @@
    ========================================================================= */
 :root {
   color-scheme: light;
-  --font-sans-tc: "Erilaz", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-  --font-serif: "Erilaz", var(--font-latin-serif), "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --font-sans-tc: "Erilaz", var(--font-noto-sans-tc), "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-serif: "Erilaz", var(--font-latin-serif), var(--font-noto-serif-tc), "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
   --font-display-latin: var(--font-latin-display), var(--font-latin-serif), Georgia, serif;
   --bg-page: #e3dcd0;             /* 溫潤古宣 Warm Unbleached Archival Xuan Paper (Tier 0 Canvas) */
   --bg-glow: radial-gradient(ellipse 68% 46% at 92% 4%, rgba(52, 46, 38, 0.055) 0%, transparent 62%),
