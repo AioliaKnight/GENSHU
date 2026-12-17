@@ -290,14 +290,14 @@ export function LandingPageClient() {
       {/* 1. Minimal Architectural Gallery Header */}
       <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)]/80 bg-[var(--bg-page)]/88 backdrop-blur-xl">
         <div className="header-brand-hairline w-full" aria-hidden="true" />
-        <div className="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3 xl:gap-4">
           <Link href="/" className="flex items-center shrink-0 group">
             <BrandLockup size="md" variant="seal" interactive />
           </Link>
 
           <nav
             aria-label="首頁區塊導覽"
-            className="hidden md:flex items-center gap-5 lg:gap-6 text-[12px] font-medium tracking-[0.06em] text-[var(--text-muted)]"
+            className="hidden lg:flex items-center gap-4 xl:gap-5 text-[12px] font-medium tracking-[0.04em] xl:tracking-[0.05em] text-[var(--text-muted)] shrink-0"
           >
             {(
               [
@@ -314,9 +314,9 @@ export function LandingPageClient() {
                   key={navItem.id}
                   href={`#${navItem.id}`}
                   aria-current={isActive ? "location" : undefined}
-                  className={`relative py-1 transition-colors ${
+                  className={`relative py-1 whitespace-nowrap shrink-0 transition-colors ${
                     isActive
-                      ? "tone-brand font-semibold after:content-[''] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:rounded-full after:bg-[var(--accent-brand)]"
+                      ? "tone-brand font-semibold after:content-[''] after:absolute after:inset-x-0 after:-bottom-1 after:h-[1.5px] after:rounded-full after:bg-[var(--accent-brand)]"
                       : "hover:text-[var(--text-main)]"
                   }`}
                 >
@@ -324,10 +324,10 @@ export function LandingPageClient() {
                 </a>
               );
             })}
-            <span className="opacity-30" aria-hidden="true">|</span>
+            <span className="h-3.5 w-px bg-[var(--border-subtle)] shrink-0" aria-hidden="true" />
             <Link
               href="/brand"
-              className="py-1 text-[var(--text-secondary)] hover:text-[var(--text-main)] font-semibold transition-colors whitespace-nowrap"
+              className="py-1 text-[var(--text-secondary)] hover:text-[var(--text-main)] font-semibold transition-colors whitespace-nowrap shrink-0"
             >
               品牌介紹
             </Link>
@@ -338,11 +338,11 @@ export function LandingPageClient() {
               href="/home"
               aria-label="前往 APP 首頁"
               title="前往 APP 首頁"
-              className="inline-flex min-h-[36px] items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/80 sm:border-transparent transition-colors whitespace-nowrap"
+              className="inline-flex min-h-[36px] items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/80 xl:border-transparent transition-colors whitespace-nowrap shrink-0"
             >
               <Home className="w-3.5 h-3.5 tone-brand shrink-0" />
-              <span className="sm:hidden">APP</span>
-              <span className="hidden sm:inline">APP 首頁</span>
+              <span className="xl:hidden">APP</span>
+              <span className="hidden xl:inline">APP 首頁</span>
             </Link>
             <AccountStatusPill
               loaded={authSession.loaded}
@@ -350,11 +350,12 @@ export function LandingPageClient() {
               accountHref="/login?returnTo=/"
               loginHref="/login?returnTo=/"
               variant="pill"
+              compactNameBelowXl
             />
             <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
             <Link
               href={hasSavedProfile ? "/overview" : "/onboarding"}
-              className="hidden sm:inline-flex btn-imperial btn-tactile px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold items-center gap-1.5 whitespace-nowrap"
+              className="hidden sm:inline-flex btn-imperial btn-tactile px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold items-center gap-1.5 whitespace-nowrap shrink-0"
             >
               <span>{hasSavedProfile ? "回到我的命盤" : "開始開卷"}</span>
               <ArrowRight className="w-3.5 h-3.5" />

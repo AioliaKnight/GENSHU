@@ -12,6 +12,8 @@ interface AccountStatusPillProps {
   loginHref: string;
   /** "pill" for Landing Page rounded-full header; "studio" for App Home rounded-xl header */
   variant?: "pill" | "studio";
+  /** Keep pill compact (avatar + status dot) below xl breakpoint on crowded nav headers */
+  compactNameBelowXl?: boolean;
 }
 
 /**
@@ -26,6 +28,7 @@ export function AccountStatusPill({
   accountHref,
   loginHref,
   variant = "pill",
+  compactNameBelowXl = false,
 }: AccountStatusPillProps) {
   const [avatarBroken, setAvatarBroken] = useState(false);
 
@@ -59,7 +62,11 @@ export function AccountStatusPill({
             {initial}
           </span>
         )}
-        <span className="hidden sm:inline max-w-[92px] truncate">{user.name}</span>
+        <span
+          className={`${compactNameBelowXl ? "hidden xl:inline" : "hidden sm:inline"} max-w-[92px] truncate`}
+        >
+          {user.name}
+        </span>
         <span
           aria-hidden="true"
           className="w-1.5 h-1.5 rounded-full bg-[var(--accent-jade)] shrink-0"

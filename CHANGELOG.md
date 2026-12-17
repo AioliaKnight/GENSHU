@@ -2,6 +2,14 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.95] - 2026-12-17
+
+### Fixed & Improved — Single-Line Responsive Navigation Header
+- **Eliminated Multi-Line Navigation Wrapping (`LandingPageClient.tsx`, `AccountStatusPill.tsx`)**:
+  - Enforced `whitespace-nowrap shrink-0` on every navigation link (`快速開始`, `使用情境`, `全部功能`, `方案介紹`, `常見問題`, `品牌介紹`) so Chinese labels never break awkwardly across two lines.
+  - Raised center `<nav>` visibility breakpoint from `hidden md:flex` to `hidden lg:flex` with balanced spacing (`gap-4 xl:gap-5`) and replaced the text pipe divider with a crisp `1px` hairline rule.
+  - Added optional `compactNameBelowXl` on `AccountStatusPill` and shortened `APP 首頁` to `APP` below `xl`, ensuring generous breathing room between the brand lockup, navigation links, and right action controls at `1024px–1279px` as well as full desktop widths.
+
 ## [v11.94] - 2026-12-17
 
 ### Fixed & Improved — Zero-Clip Mascot Speech Bubbles & Inline Hero Whisper Card
