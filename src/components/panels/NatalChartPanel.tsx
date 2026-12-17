@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import type {
   HellenisticProfection,
   NatalAspect,
@@ -314,7 +314,7 @@ export function NatalChartPanel({
         {/* Right: Focused Planet Deep Inspector + Planetary Placement Matrix */}
         <div className="lg:col-span-6 space-y-4">
           <AnimatePresence initial={false}>
-            <motion.div
+            <m.div
               key={selectedPlanet.key}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
@@ -485,7 +485,7 @@ export function NatalChartPanel({
                 </div>
               </div>
             )}
-            </motion.div>
+            </m.div>
           </AnimatePresence>
 
           {/* All 11 Planetary Chips */}
@@ -580,7 +580,7 @@ export function NatalChartPanel({
                 }`}
               >
                 {active && (
-                  <motion.span
+                  <m.span
                     layoutId="astroDeskTabPill"
                     transition={{ type: "spring", stiffness: 420, damping: 32 }}
                     className="absolute inset-0 rounded-xl btn-imperial "
@@ -594,7 +594,7 @@ export function NatalChartPanel({
         </div>
 
         <AnimatePresence initial={false}>
-          <motion.div
+          <m.div
             key={deskTab}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -1307,9 +1307,9 @@ export function NatalChartPanel({
                 )}
               </div>
             )}
-          </motion.div>
+          </m.div>
             {deskTab === "qizheng_acg" && (
-              <motion.div
+              <m.div
                 key="qizheng_acg"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -1320,7 +1320,7 @@ export function NatalChartPanel({
                   qizhengSiyu={chart.qizhengSiyu}
                   astrocartography={chart.astrocartography}
                 />
-              </motion.div>
+              </m.div>
             )}
         </AnimatePresence>
       </section>

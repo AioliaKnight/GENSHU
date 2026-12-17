@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import type {
   CrossSystemKey,
   CrossSystemSummary,
@@ -476,7 +476,7 @@ function DimensionCardV2({
 
         <AnimatePresence initial={false}>
           {expanded && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
@@ -530,7 +530,7 @@ function DimensionCardV2({
                       </div>
                     ))}
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>
@@ -1456,7 +1456,7 @@ export function CrossVerificationPanel({
 
               <AnimatePresence initial={false}>
                 {lifeBookExpanded && (
-                  <motion.div
+                  <m.div
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: "auto" }}
                     exit={{ opacity: 0, height: 0 }}
@@ -1518,7 +1518,7 @@ export function CrossVerificationPanel({
                         ))}
                       </div>
                     )}
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>
@@ -1548,7 +1548,7 @@ export function CrossVerificationPanel({
                   }`}
                 >
                   {active && (
-                    <motion.span
+                    <m.span
                       layoutId="crossDeskTabPill"
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
                       className="absolute inset-0 rounded-md btn-imperial"
@@ -1748,7 +1748,7 @@ export function CrossVerificationPanel({
 
                         <AnimatePresence initial={false}>
                           {isOpen && (
-                            <motion.div
+                            <m.div
                               initial={{ opacity: 0, height: 0 }}
                               animate={{ opacity: 1, height: "auto" }}
                               exit={{ opacity: 0, height: 0 }}
@@ -1815,7 +1815,7 @@ export function CrossVerificationPanel({
                                   </div>
                                 </div>
                               </div>
-                            </motion.div>
+                            </m.div>
                           )}
                         </AnimatePresence>
                       </article>
@@ -2067,7 +2067,7 @@ export function CrossVerificationPanel({
 
                 <AnimatePresence initial={false}>
                   {auditExpanded && (
-                    <motion.div
+                    <m.div
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
@@ -2099,7 +2099,7 @@ export function CrossVerificationPanel({
                           </div>
                         ))}
                       </div>
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
 

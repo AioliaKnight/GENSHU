@@ -2,6 +2,19 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.89] - 2026-12-17
+
+### Optimized & Synchronized — Tech Stack Runtime Performance & Full Internal Documentation Alignment
+- **Framer Motion Async `LazyMotion (domMax, strict)` & 100% `m.*` Migration (`MotionPrimitives.tsx` + 20 Components)**:
+  - Upgraded `AppMotionProvider` from synchronous `domAnimation` to an asynchronous `domMax` feature loader (`() => import("framer-motion").then((mod) => mod.domMax)`) with `strict` enforcement, moving ~25–30 KB of animation runtime out of the critical hydration bundle while enabling full `drag` + `layout` support for `m.*` components.
+  - Migrated all 20 remaining client components from `motion.*` to `m.*`, eliminating 100% of synchronous `motion` bundle leaks across all 34 animated components.
+- **Next.js 16 Edge Asset Caching & Production Console Stripping (`next.config.ts`)**:
+  - Enabled `compiler.removeConsole` in production (preserving `error` and `warn`) and added long-lived CDN `Cache-Control` headers for `/fonts/*` (`immutable`, 1 year) and `/tarot/*`・`/mascot/*` (`stale-while-revalidate`).
+- **GEO `/llms.txt` & Playwright E2E `/brand` Coverage (`src/app/llms.txt/route.ts`, `scripts/smoke-e2e.mjs`)**:
+  - Updated `/llms.txt` to expose the 3-tier top-level routes (`/` Product Intro, `/home` APP Home, `/brand` Brand Story) and added `/brand` to Playwright E2E Desktop/Mobile × Yang/Yin matrices.
+- **Internal Documentation Synchronization (`ARCHITECTURE.md`, `AGENTS.md`, `docs/AI_DEVELOPER_GUIDE.md`, `docs/README.md`, `README.md`, `CONTRIBUTING.md`, `.agent/rules/genshu-core.md`)**:
+  - Added §2.5 Tech Stack & Runtime Optimization Matrix in `ARCHITECTURE.md`, corrected stale asset/route counts (48 mascot PNGs + 12 Song-kiln SVGs, 20 achievements, 12 Skills, 15 APIs, `/brand` route), and codified `LazyMotion strict` (`m.*` only) across all contributor and AI agent contracts.
+
 ## [v11.88] - 2026-12-17
 
 ### Upgraded — Business Blueprint (`v2.0`), Competitive Benchmark, SWOT × TOWS Matrix & 2026–2029 Multi-Track Roadmap

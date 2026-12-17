@@ -15,7 +15,7 @@ npm run verify   # 1) kb:audit（離線典籍與敘事庫完整性稽核；即�
                  # 2) test:engines（跨四套模組化回歸、分層邊界與文件防漂移守衛測試）
                  # 3) tsc --noEmit（嚴格型別檢查）
 npm run build    # Next.js 正式環境編譯與路由打包驗證
-npm run test:e2e # Playwright 20 條正式路由跨裝置（Desktop/Mobile）與雙主題（Yang/Yin）煙霧實測
+npm run test:e2e # Playwright 全站路由（含 /、/home、/brand 與 20 專館）跨裝置與雙主題煙霧實測
 ```
 
 ## 3. Git 分支與 Commit 規範
@@ -41,6 +41,7 @@ npm run test:e2e # Playwright 20 條正式路由跨裝置（Desktop/Mobile）與
 3. **前端效能邊界**：
    - 避免在 `"use client"` 元件新增大型典籍資料庫的靜態匯入，優先改由 `/api/analyze` 或 `/api/kb` 伺服器端提供。
    - 次級 Tab、互動工坊與大型 Modal 建議使用 `next/dynamic(..., { ssr: false })` 懶載入。
+   - 動畫元件一律從 `framer-motion` 匯入輕量 `m`（禁止直接匯入 `motion`），以配合 `AppMotionProvider` 的非同步 `LazyMotion (domMax, strict)` 代碼分割。
 4. **雙主題與無障礙（A11y）**：
    - 優先使用 `src/app/globals.css` 定義的語意 CSS 變數（`--bg-card`, `--text-main`, `--accent-gold`, `--accent-cinnabar` 等），確保日間「宣紙墨韻」與夜間「墨玉金箋（`.theme-ink`）」雙主題皆具清晰對比度。
    - 互動元件須保留鍵盤 `:focus-visible` 樣式，動態效果須尊重 `prefers-reduced-motion`。

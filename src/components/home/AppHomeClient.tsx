@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { toast } from "sonner";
 import {
   Activity,
@@ -193,7 +193,7 @@ function ShichenCelestialHalo() {
       aria-hidden="true"
       className="pointer-events-none select-none absolute -top-10 -right-10 sm:-top-8 sm:-right-6 w-48 h-48 sm:w-56 sm:h-56 opacity-65"
     >
-      <motion.div
+      <m.div
         className="absolute inset-6 rounded-full"
         style={{
           background:
@@ -202,7 +202,7 @@ function ShichenCelestialHalo() {
         animate={prefersReduced ? undefined : { scale: [0.95, 1.06, 0.95], opacity: [0.55, 0.95, 0.55] }}
         transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
       />
-      <motion.svg
+      <m.svg
         viewBox="0 0 220 220"
         className="absolute inset-0 w-full h-full"
         animate={prefersReduced ? undefined : { rotate: 360 }}
@@ -218,8 +218,8 @@ function ShichenCelestialHalo() {
           strokeDasharray="3 6"
         />
         <circle cx="110" cy="12" r="2.8" fill="var(--accent-gold)" />
-      </motion.svg>
-      <motion.svg
+      </m.svg>
+      <m.svg
         viewBox="0 0 220 220"
         className="absolute inset-0 w-full h-full"
         animate={prefersReduced ? undefined : { rotate: -360 }}
@@ -236,7 +236,7 @@ function ShichenCelestialHalo() {
           strokeDasharray="20 12 4 12"
         />
         <circle cx="178" cy="110" r="2.3" fill="var(--accent-cinnabar)" />
-      </motion.svg>
+      </m.svg>
     </div>
   );
 }
@@ -801,7 +801,7 @@ export function AppHomeClient() {
             </nav>
 
             <div className="flex items-center gap-1.5 shrink-0">
-              <motion.button
+              <m.button
                 type="button"
                 whileTap={prefersReduced ? undefined : { scale: 0.94 }}
                 onClick={handleFocusStudioSearch}
@@ -811,8 +811,8 @@ export function AppHomeClient() {
               >
                 <Search className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
                 <span>專館快搜</span>
-              </motion.button>
-              <motion.button
+              </m.button>
+              <m.button
                 type="button"
                 whileTap={prefersReduced ? undefined : { scale: 0.94 }}
                 onClick={() => setShowNotifModal(true)}
@@ -835,7 +835,7 @@ export function AppHomeClient() {
                     className="w-1.5 h-1.5 rounded-full bg-[var(--accent-jade)] shrink-0"
                   />
                 )}
-              </motion.button>
+              </m.button>
 
               <AccountStatusPill
                 loaded={authSession.loaded}
@@ -857,7 +857,7 @@ export function AppHomeClient() {
           <PwaInstallBanner />
 
           {/* 1. Unified Celestial Shichen Hero & Active Profile Card */}
-          <motion.section
+          <m.section
             {...fadeUp(0)}
             className="relative antique-frame rounded-2xl p-5 sm:p-6 overflow-hidden"
           >
@@ -933,7 +933,7 @@ export function AppHomeClient() {
               </div>
 
               {/* Compact Embedded Active Profile & Primary Action */}
-              <motion.div
+              <m.div
                 whileTap={prefersReduced ? undefined : { scale: 0.985 }}
                 transition={{ duration: 0.14 }}
               >
@@ -966,12 +966,12 @@ export function AppHomeClient() {
                     <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </Link>
-              </motion.div>
+              </m.div>
             </div>
-          </motion.section>
+          </m.section>
 
           {/* 1.5. East × West Daily Briefing (12-Zodiac Horoscope + Classical Almanac) */}
-          <motion.div {...fadeUp(0.04)} className="space-y-2">
+          <m.div {...fadeUp(0.04)} className="space-y-2">
             <div className="flex items-center justify-between px-0.5">
               <div className="flex items-center gap-2">
                 <span className="font-mono text-[10.5px] font-bold tone-gold tracking-[0.12em]">01</span>
@@ -995,10 +995,10 @@ export function AppHomeClient() {
               sealedTodayOverride={sealedToday}
               onOpenSettlingRitual={() => setShowSettlingModal(true)}
             />
-          </motion.div>
+          </m.div>
 
           {/* 1.8. Interactive Mascot Trio Companion Dock (Pet, Jokes, Fortune Slip, Mood Empathy) */}
-          <motion.div {...fadeUp(0.05)} className="space-y-2">
+          <m.div {...fadeUp(0.05)} className="space-y-2">
             <div className="flex items-center justify-between px-0.5">
               <div className="flex items-center gap-2">
                 <span className="font-mono text-[10.5px] font-bold tone-gold tracking-[0.12em]">02</span>
@@ -1023,13 +1023,13 @@ export function AppHomeClient() {
               totalAchievementCount={evaluatedAchievements.length}
               activeName={activeName || undefined}
             />
-          </motion.div>
+          </m.div>
 
           {/* 2-4. Responsive Desktop 2-Column Utility Pairing (Single Column on Mobile) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
             <div className="lg:col-span-7 space-y-5 sm:space-y-6">
           {/* 2. Today's 3-Column Tactile Ritual Dock (Zero Prose Bloat) */}
-          <motion.section {...fadeUp(0.06)} aria-label="今日三韻" className="grid grid-cols-3 gap-2.5 sm:gap-3">
+          <m.section {...fadeUp(0.06)} aria-label="今日三韻" className="grid grid-cols-3 gap-2.5 sm:gap-3">
             {[
               {
                 href: "/tarot",
@@ -1055,7 +1055,7 @@ export function AppHomeClient() {
             ].map((item) => {
               const Icon = item.icon;
               return (
-                <motion.div
+                <m.div
                   key={item.href}
                   whileTap={prefersReduced ? undefined : { scale: 0.95 }}
                   transition={{ type: "spring", stiffness: 420, damping: 28 }}
@@ -1076,13 +1076,13 @@ export function AppHomeClient() {
                       </div>
                     </div>
                   </Link>
-                </motion.div>
+                </m.div>
               );
             })}
-          </motion.section>
+          </m.section>
 
           {/* 3. Four-Kiln Signature Grid (2×2 Mobile / 4-Col Desktop) */}
-          <motion.section {...fadeUp(0.11)} className="space-y-2.5">
+          <m.section {...fadeUp(0.11)} className="space-y-2.5">
             <div className="flex items-center justify-between px-0.5">
               <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
                 四大專館
@@ -1098,7 +1098,7 @@ export function AppHomeClient() {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
               {FLAGSHIP_TILES.map((tile) => (
-                <motion.div
+                <m.div
                   key={tile.href}
                   whileTap={prefersReduced ? undefined : { scale: 0.96 }}
                   transition={{ type: "spring", stiffness: 420, damping: 28 }}
@@ -1120,14 +1120,14 @@ export function AppHomeClient() {
                       </div>
                     </div>
                   </Link>
-                </motion.div>
+                </m.div>
               ))}
             </div>
-          </motion.section>
+          </m.section>
 
             </div>
           {/* 4. Unified Personal Shelf (Animated Segmented Switcher: 收藏命造 | 近期日誌) */}
-          <motion.section
+          <m.section
             {...fadeUp(0.16)}
             className="lg:col-span-5 surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5"
           >
@@ -1165,7 +1165,7 @@ export function AppHomeClient() {
                       }`}
                     >
                       {active && (
-                        <motion.span
+                        <m.span
                           layoutId="home-shelf-pill"
                           transition={{ type: "spring", stiffness: 460, damping: 34 }}
                           className="absolute inset-0 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-subtle)]"
@@ -1215,7 +1215,7 @@ export function AppHomeClient() {
 
             <AnimatePresence mode="wait" initial={false}>
               {shelfTab === "profiles" ? (
-                <motion.div
+                <m.div
                   key="profiles"
                   initial={prefersReduced ? false : { opacity: 0, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -1245,7 +1245,7 @@ export function AppHomeClient() {
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {pinnedProfiles.map((p) => (
-                        <motion.button
+                        <m.button
                           key={p.id}
                           type="button"
                           whileTap={prefersReduced ? undefined : { scale: 0.97 }}
@@ -1270,13 +1270,13 @@ export function AppHomeClient() {
                             </div>
                           </div>
                           <ChevronRight className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
-                        </motion.button>
+                        </m.button>
                       ))}
                     </div>
                   )}
-                </motion.div>
+                </m.div>
               ) : (
-                <motion.div
+                <m.div
                   key="logs"
                   initial={prefersReduced ? false : { opacity: 0, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -1327,15 +1327,15 @@ export function AppHomeClient() {
                       ))}
                     </div>
                   )}
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
-          </motion.section>
+          </m.section>
 
           </div>
 
           {/* 5. Interactive 6-Layer Studio Index + Instant 20-Studio Filter (Zero Scroll Wall) */}
-          <motion.section ref={studioSectionRef} {...fadeUp(0.21)} className="space-y-3 scroll-mt-20">
+          <m.section ref={studioSectionRef} {...fadeUp(0.21)} className="space-y-3 scroll-mt-20">
             <div className="flex items-center justify-between px-0.5">
               <div className="flex items-center gap-2">
                 <span className="font-mono text-[10.5px] font-bold tone-gold tracking-[0.12em]">03</span>
@@ -1442,7 +1442,7 @@ export function AppHomeClient() {
                         }`}
                       >
                         {active && (
-                          <motion.span
+                          <m.span
                             layoutId="home-layer-pill"
                             transition={{ type: "spring", stiffness: 460, damping: 34 }}
                             className="absolute inset-0 rounded-xl surface-elevated"
@@ -1459,7 +1459,7 @@ export function AppHomeClient() {
 
                 {/* Selected Layer Tiles */}
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
+                  <m.div
                     key={selectedLayer.code}
                     initial={prefersReduced ? false : { opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -1470,7 +1470,7 @@ export function AppHomeClient() {
                     {selectedLayer.items.map((item) => {
                       const Icon = item.icon;
                       return (
-                        <motion.div
+                        <m.div
                           key={item.key}
                           whileTap={prefersReduced ? undefined : { scale: 0.97 }}
                         >
@@ -1488,14 +1488,14 @@ export function AppHomeClient() {
                             </div>
                             <ChevronRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-brand)] shrink-0 transition-transform group-hover:translate-x-0.5" />
                           </Link>
-                        </motion.div>
+                        </m.div>
                       );
                     })}
-                  </motion.div>
+                  </m.div>
                 </AnimatePresence>
               </div>
             ) : (
-              <motion.div
+              <m.div
                 initial={prefersReduced ? false : { opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.22 }}
@@ -1533,9 +1533,9 @@ export function AppHomeClient() {
                     </div>
                   </div>
                 ))}
-              </motion.div>
+              </m.div>
             )}
-          </motion.section>
+          </m.section>
 
           {/* Whisper-Quiet Legal Footer */}
           <footer className="pt-4 border-t border-[var(--border-subtle)]/70 text-[11px] text-[var(--text-muted)] flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">

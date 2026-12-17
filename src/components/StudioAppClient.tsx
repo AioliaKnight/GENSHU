@@ -3,7 +3,7 @@
 import Link from "next/link";
 import React, { startTransition, useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { toast } from "sonner";
 import { MotionTabStage } from "@/components/common/MotionPrimitives";
 import { scrollPageToTop } from "@/lib/urlSync";
@@ -983,12 +983,12 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                             >
                               {active && (
                                 <>
-                                  <motion.span
+                                  <m.span
                                     layoutId="sidebar-active-pill"
                                     transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
                                     className="absolute inset-0 rounded-lg bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/30"
                                   />
-                                  <motion.span
+                                  <m.span
                                     layoutId="sidebar-active-bar"
                                     transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
                                     className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-[var(--accent-brand)]"

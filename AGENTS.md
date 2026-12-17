@@ -2,7 +2,7 @@
 
 This repository (**GENSHU · 玄樞**, production domain **`https://www.genshu.app/`**, repo `mingli-studio`) is a **zero-LLM, deterministic** East-West metaphysics, classical encyclopedia, and lifestyle studio platform built with **Next.js 16 (App Router + Turbopack)**, **React 19**, **TypeScript 5.8 (`strict: true`)**, and **Tailwind CSS v4.3**.
 
-Read this contract together with [`.agent/CATALOG.md`](./.agent/CATALOG.md) (Antigravity skill bundles & executable workflows), [`docs/README.md`](./docs/README.md) (master documentation index), [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELOPER_GUIDE.md) (complete 19-page codebase atlas, modular `types/` & panel map, and playbooks), [`docs/ALGORITHM_SPEC_ATLAS.md`](./docs/ALGORITHM_SPEC_ATLAS.md) (deterministic formulas, invariants & test guard map), [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md) (Mascot Trio character bible, zero species-swap contract & check-in achievements), [`BRAND_CIS.md`](./BRAND_CIS.md), [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`CONTRIBUTING.md`](./CONTRIBUTING.md), and [`skills/mingli-unified/SKILL.md`](./skills/mingli-unified/SKILL.md) before modifying code.
+Read this contract together with [`.agent/CATALOG.md`](./.agent/CATALOG.md) (Antigravity skill bundles & executable workflows), [`docs/README.md`](./docs/README.md) (master documentation index), [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELOPER_GUIDE.md) (complete 20-module + 3-tier top-level codebase atlas, modular `types/` & panel map, and playbooks), [`docs/ALGORITHM_SPEC_ATLAS.md`](./docs/ALGORITHM_SPEC_ATLAS.md) (deterministic formulas, invariants & test guard map), [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md) (Mascot Trio character bible, zero species-swap contract & check-in achievements), [`BRAND_CIS.md`](./BRAND_CIS.md), [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`CONTRIBUTING.md`](./CONTRIBUTING.md), and [`skills/mingli-unified/SKILL.md`](./skills/mingli-unified/SKILL.md) before modifying code.
 
 ---
 
@@ -28,7 +28,7 @@ Read this contract together with [`.agent/CATALOG.md`](./.agent/CATALOG.md) (Ant
      2. **Enthusiasts & Learners** (plain-language + classical-text side-by-side encyclopedia education).
      3. **Practitioners & Mentors** (multi-profile vault, cross-verification evidence, professional export, future Mentor Marketplace).
 3. **6-Layer × 20-Page Information Architecture**:
-   - Preserve the strictly disjoint 5-slot mobile bottom dock + drawer partition covering all 20 canonical studio pages + `/home` (enforced by Test #28).
+   - Preserve the strictly disjoint 5-slot mobile bottom dock + drawer partition covering all 20 canonical studio pages alongside the clean 3-tier top-level architecture (`/` Product Intro × `/home` APP Home × `/brand` Brand Book, enforced by Test #28).
 4. **Commercialization & Co-Branding Readiness**:
    - Keep subscription paywall gating cleanly centralized in `src/lib/entitlements.ts` (designed for Multi-SKU `tarot` / `bazi` / `ziwei` / `flagship` expansion with Flagship downward unlock).
    - Any future IP/celebrity co-branding banner or mentor/commerce card must strictly follow the **Gallery Exhibition Belly-Band** rules in `BRAND_CIS.md` §6.2 (no intrusive popups, no rainbow hues, no drop shadows).
@@ -48,6 +48,7 @@ Read this contract together with [`.agent/CATALOG.md`](./.agent/CATALOG.md) (Ant
 4. **Client Bundle Hygiene**:
    - Do **not** statically import large `src/lib/data/*` files into `"use client"` components when data can be served via `/api/analyze` or `GET /api/kb` (Test #32).
    - Wrap heavy secondary tabs, 3D canvases, studios, and modals in `next/dynamic(..., { ssr: false })`.
+   - **Strict Framer Motion `LazyMotion`**: `AppMotionProvider` uses async `domMax` with `strict` mode; ALWAYS import `m` (never `motion`) from `framer-motion` across all client components to keep the animation feature runtime out of the initial hydration bundle.
 5. **Local-First Privacy, Dual-Store Compliance & API Safety**:
    - Never persist personal birth inputs on the server without explicit future account auth; client persistence belongs in `src/lib/storage.ts` + `src/lib/vaultDB.ts`.
    - Maintain public standalone `/privacy`, `/terms`, and `/support` pages backed by `src/lib/legal.ts` (never modal-only policies; never reintroduce unapproved external crypto payment names in consumer modals; preserve 2-step `LocalDataEraserCard` for Apple 5.1.1(v) & Google Play Data Deletion compliance — see `docs/APP_STORE_COMPLIANCE.md`).

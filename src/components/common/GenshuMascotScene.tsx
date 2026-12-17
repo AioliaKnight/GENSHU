@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
-  motion,
+  m,
   useAnimationControls,
   useReducedMotion,
   type TargetAndTransition,
@@ -308,12 +308,12 @@ export function GenshuMascotScene({
   const motionProps = prefersReduced ? undefined : getMotionForPreset(spec.motion, active);
 
   const spriteVisual = (
-    <motion.div
+    <m.div
       animate={pokeControls}
       className="w-full h-full flex items-center justify-center pointer-events-none will-change-transform"
     >
       <AnimatePresence mode="popLayout" initial={false}>
-        <motion.div
+        <m.div
           key={spec.imageSrc}
           initial={prefersReduced ? false : { opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -321,7 +321,7 @@ export function GenshuMascotScene({
           transition={{ duration: 0.16, ease: SONG_EASE }}
           className="w-full h-full flex items-center justify-center pointer-events-none"
         >
-          <motion.img
+          <m.img
             src={spec.imageSrc}
             alt={`${character.nameZh}：${spec.title}`}
             width={size}
@@ -332,9 +332,9 @@ export function GenshuMascotScene({
             animate={motionProps}
             className="w-full h-full object-contain pointer-events-none will-change-transform"
           />
-        </motion.div>
+        </m.div>
       </AnimatePresence>
-    </motion.div>
+    </m.div>
   );
 
   return (
@@ -347,7 +347,7 @@ export function GenshuMascotScene({
         (spec.motion === "seal-pulse" ||
           spec.motion === "seal-charge" ||
           (active && spec.accent === "cinnabar")) && (
-          <motion.span
+          <m.span
             aria-hidden="true"
             animate={{ scale: [0.82, 1.32], opacity: [0.55, 0] }}
             transition={{ duration: 1.65, repeat: Infinity, ease: "easeOut" }}
@@ -361,7 +361,7 @@ export function GenshuMascotScene({
           spec.motion === "bell-chime" ||
           spec.motion === "orbit-gaze" ||
           (spec.motion === "coin-shake" && active)) && (
-          <motion.span
+          <m.span
             aria-hidden="true"
             animate={{ opacity: [0.2, 0.9, 0.2], scale: [0.8, 1.25, 0.8], y: [2, -5, 2] }}
             transition={{ duration: 1.7, repeat: Infinity, ease: "easeInOut" }}
@@ -371,18 +371,18 @@ export function GenshuMascotScene({
         )}
 
       {!prefersReduced && spec.motion === "sleep-drift" && (
-        <motion.span
+        <m.span
           aria-hidden="true"
           animate={{ y: [2, -9], opacity: [0, 0.78, 0] }}
           transition={{ duration: 2.9, repeat: Infinity, ease: "easeOut" }}
           className="pointer-events-none absolute -top-1 right-1 text-[9px] font-mono font-bold tone-brand"
         >
           z
-        </motion.span>
+        </m.span>
       )}
 
       {!prefersReduced && spec.motion === "tea-steam" && (
-        <motion.span
+        <m.span
           aria-hidden="true"
           animate={{ y: [2, -8], opacity: [0, 0.65, 0], scaleX: [0.8, 1.2, 0.9] }}
           transition={{ duration: 2.4, repeat: Infinity, ease: "easeOut" }}
@@ -409,7 +409,7 @@ export function GenshuMascotScene({
       {/* Auto-Dismissing Song-Edition Whisper Bubble (stays mounted during rapid taps) */}
       <AnimatePresence>
         {showBubble && (
-          <motion.div
+          <m.div
             role="status"
             initial={prefersReduced ? false : { opacity: 0, y: 6, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -417,7 +417,7 @@ export function GenshuMascotScene({
             transition={{ duration: 0.22, ease: SONG_EASE }}
             className={`absolute bottom-full mb-2 z-40 w-max max-w-[248px] px-3 py-2 rounded-xl surface-card border border-[var(--border-strong)] shadow-sm text-[11.5px] font-serif-editorial text-[var(--text-main)] leading-relaxed pointer-events-none ${bubbleAlignClass}`}
           >
-            <motion.span
+            <m.span
               key={lineSeq}
               initial={prefersReduced ? false : { opacity: 0.45, y: 2 }}
               animate={{ opacity: 1, y: 0 }}
@@ -426,8 +426,8 @@ export function GenshuMascotScene({
             >
               <span className="tone-brand font-bold mr-1">{character.nameZh}：</span>
               <span>{currentWhisper}</span>
-            </motion.span>
-          </motion.div>
+            </m.span>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

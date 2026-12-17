@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import type { BaziResult, ElementName, NameologyResult } from "@/lib/types";
 import type { PlanTier } from "@/lib/entitlements";
 import { PILLAR_LIFE_STAGE } from "@/lib/plainGuides";
@@ -212,7 +212,7 @@ export function BaziPanel({
                           const pathD = `M ${x1} ${h - 2.5} C ${x1} ${laneY}, ${x2} ${laneY}, ${x2} ${h - 2.5}`;
                           return (
                             <g key={`stem-${arc.i}-${arc.j}`}>
-                              <motion.path
+                              <m.path
                                 d={pathD}
                                 fill="none"
                                 stroke={stroke}
@@ -342,7 +342,7 @@ export function BaziPanel({
                           const pathD = `M ${x1} 2 L ${x1} ${laneY - r} Q ${x1} ${laneY} ${x1 + r} ${laneY} L ${x2 - r} ${laneY} Q ${x2} ${laneY} ${x2} ${laneY - r} L ${x2} 2`;
                           return (
                             <g key={`${arc.i}-${arc.j}`}>
-                              <motion.path
+                              <m.path
                                 d={pathD}
                                 fill="none"
                                 stroke={stroke}
@@ -355,7 +355,7 @@ export function BaziPanel({
                               />
                               <circle cx={x1} cy={2.5} r="2.2" fill={stroke} />
                               <circle cx={x2} cy={2.5} r="2.2" fill={stroke} />
-                              <motion.g
+                              <m.g
                                 initial={{ opacity: 0, scale: 0.88 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 transition={{ duration: 0.3, delay: 0.2 + 0.08 * k }}
@@ -380,7 +380,7 @@ export function BaziPanel({
                                 >
                                   {arc.label}
                                 </text>
-                              </motion.g>
+                              </m.g>
                             </g>
                           );
                         })}
@@ -482,7 +482,7 @@ export function BaziPanel({
                 </div>
                 <div className="relative h-2 rounded-full overflow-hidden bg-[var(--bg-track)] border border-[var(--border-subtle)]">
                   <div className="absolute inset-y-0 left-[44%] right-[42%] bg-[var(--accent-jade)]/25 border-x border-[var(--accent-jade)]/40" />
-                  <motion.div
+                  <m.div
                     className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[var(--accent-cinnabar)] border-2 border-[var(--bg-card)] "
                     initial={{ left: "50%" }}
                     animate={{ left: `${Math.min(96, Math.max(4, strengthScore))}%` }}
@@ -668,7 +668,7 @@ export function BaziPanel({
                   )}
                 </div>
                 <div className="h-2 rounded-full bar-track overflow-hidden">
-                  <motion.div
+                  <m.div
                     className="h-full rounded-full"
                     initial={{ width: 0 }}
                     animate={{ width: `${nameology.baziMatchScore}%` }}
@@ -736,7 +736,7 @@ export function BaziPanel({
               }`}
             >
               {isActive && (
-                <motion.span
+                <m.span
                   layoutId="baziStudioTabIndicator"
                   transition={{ type: "spring", stiffness: 360, damping: 32 }}
                   className="absolute inset-0 rounded-md bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/35"
@@ -759,7 +759,7 @@ export function BaziPanel({
       {/* 3. Animated 4-Tab Master Studio Content */}
       <AnimatePresence initial={false}>
         {studioTab === "natal" && (
-          <motion.div
+          <m.div
             key="tab-natal"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -1145,11 +1145,11 @@ export function BaziPanel({
 
             {/* Classical Books 3-Tab Interactive Reader: 《窮通寶鑑》120 調候 × 《三命通會》120 論日時 × 《滴天髓》十干真義 */}
             <BaziClassicalBooksCard bazi={bazi} />
-          </motion.div>
+          </m.div>
         )}
 
         {studioTab === "wuxing" && (
-          <motion.div
+          <m.div
             key="tab-wuxing"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -1157,11 +1157,11 @@ export function BaziPanel({
             transition={{ duration: 0.22, ease: "easeOut" }}
           >
             <WuXingSynergyWheel bazi={bazi} nameology={nameology} />
-          </motion.div>
+          </m.div>
         )}
 
         {studioTab === "nameology" && (
-          <motion.div
+          <m.div
             key="tab-nameology"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -1169,11 +1169,11 @@ export function BaziPanel({
             transition={{ duration: 0.22, ease: "easeOut" }}
           >
             <BaziNameologyTab bazi={bazi} nameology={nameology} />
-          </motion.div>
+          </m.div>
         )}
 
         {studioTab === "classics_dayun" && (
-          <motion.div
+          <m.div
             key="tab-classics-dayun"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -1188,7 +1188,7 @@ export function BaziPanel({
               tier={tier}
               onUpgradeClick={onUpgradeClick}
             />
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

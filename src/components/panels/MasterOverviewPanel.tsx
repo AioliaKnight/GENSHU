@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import {
   Bar,
   BarChart,
@@ -1046,7 +1046,7 @@ export function MasterOverviewPanel({
               }`}
             >
               {isActive && (
-                <motion.div
+                <m.div
                   layoutId="overview-studio-tab"
                   transition={{ type: "spring", stiffness: 360, damping: 32 }}
                   className="absolute inset-0 rounded-md bg-[var(--accent-brand-bg)] border border-[var(--accent-brand)]/35"
@@ -1068,7 +1068,7 @@ export function MasterOverviewPanel({
       <AnimatePresence initial={false}>
         {/* TAB 1: Annual 10-System Panorama & Interactive 12-Month Pulse */}
         {overviewTab === "annual" && (
-          <motion.div
+          <m.div
             key="ov-annual"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -1400,12 +1400,12 @@ export function MasterOverviewPanel({
                 </button>
               </div>
             </section>
-          </motion.div>
+          </m.div>
         )}
 
         {/* TAB 2: Four Master Chapters Split Reader + SWOT Strategic Matrix */}
         {overviewTab === "chapters" && (
-          <motion.div
+          <m.div
             key="ov-chapters"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -1549,12 +1549,12 @@ export function MasterOverviewPanel({
                 </div>
               </div>
             </section>
-          </motion.div>
+          </m.div>
         )}
 
         {/* TAB 3: 3-Year Unique Strategic Roadmap + Monthly-Synced 4-Season Calendar + Wealth Matrix */}
         {overviewTab === "strategy" && syn.proStrategicDossier && (
-          <motion.div
+          <m.div
             key="ov-strategy"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -1786,12 +1786,12 @@ export function MasterOverviewPanel({
                 )}
               </div>
             </PaywallGate>
-          </motion.div>
+          </m.div>
         )}
 
         {/* TAB 4: Year-Specific 4-Domain Action Playbook + Lucky Blueprint + Inline East-vs-West Bar Chart */}
         {overviewTab === "playbook" && (
-          <motion.div
+          <m.div
             key="ov-playbook"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -1962,7 +1962,7 @@ export function MasterOverviewPanel({
                 </div>
               </div>
             </section>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 

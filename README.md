@@ -20,11 +20,11 @@
 
 ---
 
-## 六層二十卷產品架構（6 Layers × 20 Studio Modules + `/home`・`/login`・`/privacy`・`/terms`・`/support`）
+## 三層入口 × 六層二十卷產品架構（`/`・`/home`・`/brand` + 20 Studio Modules + `/login`・`/privacy`・`/terms`・`/support`）
 
 | 層級 | 模組定位 | 包含頁面與核心功能 |
 | :--- | :--- | :--- |
-| **01 · 總論層** | 大眾入門與原廠說明書 | 品牌首頁（`/`）、APP 首頁（`/home`）、登入與同步（`/login`）→ 原廠總論（`/overview`）、個人六大專論檔案（`/personal`）、貝氏活盤實驗室（`/living-chart`） |
+| **01 · 總論層** | 大眾入門與原廠說明書 | 產品介紹（`/`）、APP 首頁（`/home`）、品牌故事專頁（`/brand`）、登入與同步（`/login`）→ 原廠總論（`/overview`）、個人六大專論檔案（`/personal`）、貝氏活盤實驗室（`/living-chart`） |
 | **02 · 論證層** | 跨派交叉驗證與決策時機 | 東西十脈 6×10 交叉驗證與東西論點詳解（`/cross`）、45 年運勢 K 線（`/kline`）、東西三脈雙人合盤（`/compat`）、專屬黃曆擇吉（`/timing`） |
 | **03 · 東方五脈** | 華夏古典實證與術數專館 | 子平八字（`/bazi`）、紫微斗數（`/ziwei`）、易經八卦×梅花×河洛理數（`/iching`）、奇門遁甲×大六壬×玄空飛星（`/timing`）、京房六爻（`/liuyao`） |
 | **04 · 西方五脈** | 西洋星曆、原型與神秘學 | VSOP87 天文星盤×七政四餘×ACG（`/natal`）、人類圖×基因天命（`/humandesign`）、78 張實圖偉特塔羅（`/tarot`）、3D 卡巴拉生命之樹（`/kabbalah`）、古弗薩克盧恩×畢達哥拉斯靈數（`/runes`） |
@@ -51,7 +51,7 @@
 
 ## 技術規格與品質稽核（CIS v6.2）
 
-- **技術棧**：Next.js `16.5.1`（Turbopack）+ React `19` + TypeScript `5.8`（`strict: true`）+ Tailwind CSS `4.3` + Framer Motion `15` + Three.js + `perfect-freehand`。
+- **技術棧**：Next.js `16.5.1`（App Router + Turbopack + Edge SWR Caching）+ React `19.1` + TypeScript `5.8`（`strict: true`）+ Tailwind CSS `4.3`（Oxide）+ Framer Motion `15`（Async `LazyMotion` `domMax` + `strict` 全站 `m.*` 零冗餘打包）+ Recharts `3` + Three.js `0.187` + Radix UI + `astronomy-engine`／`iztro`／`lunar-typescript`／`perfect-freehand`。
 - **確定性引擎核心與潔淨分層**：零外部資料庫依賴、零 LLM 幻覺風險；核心分層為 `src/lib/utils/`（`mathCore`／`astroCore`／`ganZhiCore` 單一來源）、`src/lib/engines/`（含 `living-chart/` 計算命理子套件、跨派系衝突仲裁圖譜與四幕敘事策展引擎）、`src/lib/renderers/`（手串與古風印卡渲染層）與 67 座離線古典原典／實戰敘事資料庫（即時統計見 [`kbManifest.generated.ts`](./src/lib/data/kbManifest.generated.ts)）。
 - **雙軌閱讀視角與漸進式降噪介面**：全站同步「生活敘事／雙軌全覽／專業訊號」三段視角切換，兼顧一般讀者的零術語白話年度長信與專業命理師的高信噪比 `SIG-*` 核帳總表，並透過 `ProgressiveDrawer` 宣紙摺頁控制視覺密度。
 - **視覺與字型規範**：宋代汝窯天青 × 日式侘寂四階古宣／松煙雙極系統（`Cinzel` + `Cormorant Garamond` + `Noto Serif TC` + 自託管 `Erilaz` 古盧恩碑文字型）。

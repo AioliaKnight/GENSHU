@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Award, CalendarDays, Check, Flame, Sparkles, Wind, X } from "lucide-react";
 import { GENSHU_MASCOT_TRIO } from "@/lib/mascot/genshuTrioProfile";
 import { resolveCompanionBondTier } from "@/lib/mascot/mascotCompanionBank";
@@ -93,7 +93,7 @@ export function SettlingAchievementsModal({
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           role="dialog"
           aria-modal="true"
           aria-label="定心打卡紀錄與書房成就"
@@ -106,7 +106,7 @@ export function SettlingAchievementsModal({
             if (e.target === e.currentTarget) onClose();
           }}
         >
-          <motion.div
+          <m.div
             initial={prefersReduced ? false : { opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={prefersReduced ? undefined : { opacity: 0, scale: 0.96, y: 8 }}
@@ -505,8 +505,8 @@ export function SettlingAchievementsModal({
                 <span>{sealedToday ? "再靜心一次" : "開啟今日定心"}</span>
               </button>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

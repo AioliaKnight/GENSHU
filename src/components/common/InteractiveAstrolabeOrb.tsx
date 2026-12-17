@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { BrandEmblem } from "@/components/common/BrandEmblem";
 
 const SONG_EASE = [0.22, 1, 0.36, 1] as const;
@@ -97,7 +97,7 @@ export function InteractiveAstrolabeOrb({
     <div className="relative w-full h-full flex items-center justify-center">
       {/* Tap / Active Cinnabar Meridian Ripple Wave */}
       {!prefersReduced && (pulseTick > 0 || (isSeal && active)) && (
-        <motion.span
+        <m.span
           key={`ripple-${pulseTick}-${active ? "on" : "off"}`}
           aria-hidden="true"
           initial={{ scale: 0.75, opacity: 0.85 }}
@@ -108,7 +108,7 @@ export function InteractiveAstrolabeOrb({
       )}
 
       {/* Ambient Celadon Aura */}
-      <motion.span
+      <m.span
         aria-hidden="true"
         animate={
           prefersReduced
@@ -127,7 +127,7 @@ export function InteractiveAstrolabeOrb({
       />
 
       {/* Rotating Outer Meridian Dial */}
-      <motion.svg
+      <m.svg
         viewBox="0 0 100 100"
         aria-hidden="true"
         className="absolute inset-0 w-full h-full"
@@ -177,10 +177,10 @@ export function InteractiveAstrolabeOrb({
           r="2.8"
           fill={isSeal ? "var(--accent-cinnabar)" : "var(--accent-gold)"}
         />
-      </motion.svg>
+      </m.svg>
 
       {/* Counter-Rotating Tilted Ecliptic / Resonance Ring */}
-      <motion.svg
+      <m.svg
         viewBox="0 0 100 100"
         aria-hidden="true"
         className="absolute inset-0 w-full h-full"
@@ -218,10 +218,10 @@ export function InteractiveAstrolabeOrb({
             strokeDasharray={isBagua ? "6 4" : "14 6 3 6"}
           />
         )}
-      </motion.svg>
+      </m.svg>
 
       {/* Center Sculptural Core */}
-      <motion.div
+      <m.div
         key={`core-${pulseTick}`}
         initial={prefersReduced || pulseTick === 0 ? false : { scale: 0.86, rotate: -14 }}
         animate={{ scale: 1, rotate: 0 }}
@@ -245,7 +245,7 @@ export function InteractiveAstrolabeOrb({
         ) : (
           <BrandEmblem size={Math.round(size * 0.38)} kiln="flagship" />
         )}
-      </motion.div>
+      </m.div>
     </div>
   );
 
@@ -255,7 +255,7 @@ export function InteractiveAstrolabeOrb({
       style={{ width: size, height: size }}
     >
       {interactive ? (
-        <motion.button
+        <m.button
           type="button"
           onClick={handleTap}
           whileTap={prefersReduced ? undefined : { scale: 0.92 }}
@@ -264,14 +264,14 @@ export function InteractiveAstrolabeOrb({
           className="relative w-full h-full flex items-center justify-center cursor-pointer rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)]"
         >
           {content}
-        </motion.button>
+        </m.button>
       ) : (
         content
       )}
 
       <AnimatePresence>
         {showCue && cue && (
-          <motion.div
+          <m.div
             role="status"
             initial={prefersReduced ? false : { opacity: 0, y: 6, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -280,7 +280,7 @@ export function InteractiveAstrolabeOrb({
             className={`absolute bottom-full mb-2 z-40 w-max max-w-[200px] px-3 py-1.5 rounded-xl surface-card border border-[var(--border-strong)] shadow-sm text-[11px] font-serif-editorial text-[var(--text-main)] leading-snug pointer-events-none ${cueAlignClass}`}
           >
             {cue}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>
@@ -324,14 +324,14 @@ export function CelestialCalibrationMandala({
       {/* Expanding Cinnabar Ink-Seal Shockwave on Final Stage */}
       {isFinal && !prefersReduced && (
         <>
-          <motion.span
+          <m.span
             aria-hidden="true"
             initial={{ scale: 0.8, opacity: 0.9 }}
             animate={{ scale: 1.55, opacity: 0 }}
             transition={{ duration: 0.95, ease: SONG_EASE }}
             className="pointer-events-none absolute inset-0 rounded-full border-2 border-[var(--accent-cinnabar)]"
           />
-          <motion.span
+          <m.span
             aria-hidden="true"
             initial={{ scale: 0.88, opacity: 0.65 }}
             animate={{ scale: 1.35, opacity: 0 }}
@@ -344,7 +344,7 @@ export function CelestialCalibrationMandala({
       {/* Stage-Reactive SVG Celestial Geometry */}
       <svg viewBox="0 0 120 120" className="absolute inset-0 w-full h-full" aria-hidden="true">
         {/* Stage 0+: Meridian Crosshair & Equatorial Circle */}
-        <motion.g
+        <m.g
           initial={prefersReduced ? false : { opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.45, ease: SONG_EASE }}
@@ -363,12 +363,12 @@ export function CelestialCalibrationMandala({
           <line x1="60" y1="96" x2="60" y2="112" stroke="var(--accent-gold)" strokeWidth="1.2" />
           <line x1="8" y1="60" x2="24" y2="60" stroke="var(--accent-gold)" strokeWidth="1.2" />
           <line x1="96" y1="60" x2="112" y2="60" stroke="var(--accent-gold)" strokeWidth="1.2" />
-        </motion.g>
+        </m.g>
 
         {/* Stage 1+: 12 Earthly Branch Nodes Illuminating */}
         {stageIndex >= 1 &&
           branchNodes.map((n, idx) => (
-            <motion.circle
+            <m.circle
               key={idx}
               cx={n.cx}
               cy={n.cy}
@@ -382,7 +382,7 @@ export function CelestialCalibrationMandala({
 
         {/* Stage 2+: Animated Constellation Starlight Lines */}
         {stageIndex >= 2 && (
-          <motion.path
+          <m.path
             d={constellationPath}
             fill="none"
             stroke="var(--accent-gold)"
@@ -397,7 +397,7 @@ export function CelestialCalibrationMandala({
       </svg>
 
       {/* Center F6 Sculptural Emblem */}
-      <motion.div
+      <m.div
         animate={
           prefersReduced
             ? undefined
@@ -413,7 +413,7 @@ export function CelestialCalibrationMandala({
         className="relative z-10 w-16 h-16 rounded-full surface-elevated border border-[var(--border-strong)]/80 flex items-center justify-center shadow-sm"
       >
         <BrandEmblem size={44} kiln="flagship" />
-      </motion.div>
+      </m.div>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useAnimationControls, useReducedMotion } from "framer-motion";
 import {
   Award,
   BookOpen,
@@ -525,7 +525,7 @@ export function CompanionDockCard({
       {/* Expandable Bond Level Unlock Roadmap (Lv.1 -> Lv.5) */}
       <AnimatePresence>
         {showBondPerks && (
-          <motion.div
+          <m.div
             initial={prefersReduced ? false : { opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
@@ -590,14 +590,14 @@ export function CompanionDockCard({
                 })}
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       {/* Expandable Deepened Mascot Character Bible Dossier */}
       <AnimatePresence>
         {showDossier && (
-          <motion.div
+          <m.div
             initial={prefersReduced ? false : { opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
@@ -691,7 +691,7 @@ export function CompanionDockCard({
                 ))}
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
@@ -700,7 +700,7 @@ export function CompanionDockCard({
         <div className="relative shrink-0">
           {/* Lv.4+ Unlocked Song-Kiln Rotating Star-Orbit Aura Ring */}
           {tier.level >= 4 && (
-            <motion.svg
+            <m.svg
               aria-hidden="true"
               viewBox="0 0 88 88"
               animate={prefersReduced ? undefined : { rotate: 360 }}
@@ -728,7 +728,7 @@ export function CompanionDockCard({
                 r="2.4"
                 fill={tier.level >= 5 ? "var(--accent-cinnabar)" : "var(--accent-gold)"}
               />
-            </motion.svg>
+            </m.svg>
           )}
 
           <button
@@ -737,7 +737,7 @@ export function CompanionDockCard({
             aria-label={`摸摸${mascot.nameZh}`}
             className="relative w-16 h-16 sm:w-[76px] sm:h-[76px] flex items-center justify-center cursor-pointer select-none focus:outline-none"
           >
-            <motion.img
+            <m.img
               src={activeSpriteSrc}
               alt={`${mascot.nameZh}（${mascot.species}）`}
               animate={spriteControls}
@@ -748,7 +748,7 @@ export function CompanionDockCard({
           {/* Floating +XP / Trick Micro Badge */}
           <AnimatePresence>
             {floatingFeedback && (
-              <motion.span
+              <m.span
                 key={floatingFeedback.id}
                 initial={{ opacity: 0, y: 4, scale: 0.85 }}
                 animate={{ opacity: 1, y: -16, scale: 1 }}
@@ -757,7 +757,7 @@ export function CompanionDockCard({
                 className="pointer-events-none absolute -top-1 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded-full pill-cinnabar text-[10px] font-mono font-bold"
               >
                 {floatingFeedback.text}
-              </motion.span>
+              </m.span>
             )}
           </AnimatePresence>
         </div>
@@ -786,7 +786,7 @@ export function CompanionDockCard({
           </div>
 
           <AnimatePresence mode="wait">
-            <motion.p
+            <m.p
               key={`${activeMascot}-${speechLine}`}
               initial={prefersReduced ? false : { opacity: 0, y: 3 }}
               animate={{ opacity: 1, y: 0 }}
@@ -795,7 +795,7 @@ export function CompanionDockCard({
               className="text-xs sm:text-[12.5px] text-[var(--text-main)] leading-relaxed"
             >
               {speechLine}
-            </motion.p>
+            </m.p>
           </AnimatePresence>
 
           {activeName && (
@@ -808,7 +808,7 @@ export function CompanionDockCard({
 
       {/* 5 Tactile Companion Action Buttons with Level-Aware Remaining Quota & Species Snack Emblem */}
       <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
-        <motion.button
+        <m.button
           type="button"
           whileTap={prefersReduced ? undefined : { scale: 0.94 }}
           onClick={handlePet}
@@ -825,9 +825,9 @@ export function CompanionDockCard({
           <span className="text-[9px] font-mono text-[var(--text-muted)] leading-none">
             {petLeft > 0 ? `${petLeft}/${effectiveLimits.pet}` : "已滿"}
           </span>
-        </motion.button>
+        </m.button>
 
-        <motion.button
+        <m.button
           type="button"
           whileTap={prefersReduced ? undefined : { scale: 0.94 }}
           onClick={handleFeedSnack}
@@ -850,9 +850,9 @@ export function CompanionDockCard({
           <span className="text-[9px] font-mono text-[var(--text-muted)] leading-none">
             {snackLeft > 0 ? `${snackLeft}/${effectiveLimits.snack}` : "吃飽"}
           </span>
-        </motion.button>
+        </m.button>
 
-        <motion.button
+        <m.button
           type="button"
           whileTap={prefersReduced ? undefined : { scale: 0.94 }}
           onClick={handleJoke}
@@ -869,9 +869,9 @@ export function CompanionDockCard({
           <span className="text-[9px] font-mono text-[var(--text-muted)] leading-none">
             {jokeLeft > 0 ? `${jokeLeft}/${effectiveLimits.joke}` : "已滿"}
           </span>
-        </motion.button>
+        </m.button>
 
-        <motion.button
+        <m.button
           type="button"
           whileTap={prefersReduced ? undefined : { scale: 0.94 }}
           onClick={handleDrawSlip}
@@ -888,9 +888,9 @@ export function CompanionDockCard({
           <span className="text-[9px] font-mono text-[var(--text-muted)] leading-none">
             {slipLeft > 0 ? `${slipLeft}/${effectiveLimits.slip}` : "已滿"}
           </span>
-        </motion.button>
+        </m.button>
 
-        <motion.button
+        <m.button
           type="button"
           whileTap={prefersReduced ? undefined : { scale: 0.94 }}
           onClick={onOpenSettlingRitual}
@@ -907,7 +907,7 @@ export function CompanionDockCard({
           <span className="text-[9px] font-mono opacity-80 leading-none">
             {sealedToday ? "可續練" : "+5 XP"}
           </span>
-        </motion.button>
+        </m.button>
       </div>
 
       {/* Level-Unlocked Special Companion Perks Strip (Lv.2 / Lv.3 / Lv.4 / Lv.5) */}
@@ -996,7 +996,7 @@ export function CompanionDockCard({
       {/* Inline Lv.2 Trio Mini-Theater Card */}
       <AnimatePresence>
         {activeSkit && (
-          <motion.div
+          <m.div
             key={`skit-${activeSkit.id}`}
             initial={prefersReduced ? false : { opacity: 0, height: 0, y: -4 }}
             animate={{ opacity: 1, height: "auto", y: 0 }}
@@ -1038,14 +1038,14 @@ export function CompanionDockCard({
                 })}
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       {/* Inline Lv.4 Mascot-Signed Blessing Talisman Card */}
       <AnimatePresence>
         {activeTalisman && (
-          <motion.div
+          <m.div
             key={`talisman-${activeTalisman.title}`}
             initial={prefersReduced ? false : { opacity: 0, height: 0, y: -4 }}
             animate={{ opacity: 1, height: "auto", y: 0 }}
@@ -1078,14 +1078,14 @@ export function CompanionDockCard({
                 </p>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       {/* Inline Drawn Fortune Slip Card with Gold Fortune Tube Emblem */}
       <AnimatePresence>
         {drawnSlip && (
-          <motion.div
+          <m.div
             key={drawnSlip.id}
             initial={prefersReduced ? false : { opacity: 0, height: 0, y: -4 }}
             animate={{ opacity: 1, height: "auto", y: 0 }}
@@ -1120,7 +1120,7 @@ export function CompanionDockCard({
                 </p>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Coins, Hand, RotateCcw, Sparkles } from "lucide-react";
 import { GenshuMascotScene } from "@/components/common/GenshuMascotScene";
 
@@ -59,7 +59,7 @@ function AntiqueBronzeCoinSvg({
   const isYang = face === 3;
 
   return (
-    <motion.div
+    <m.div
       animate={
         spinning && !prefersReduced
           ? {
@@ -134,7 +134,7 @@ function AntiqueBronzeCoinSvg({
           </g>
         )}
       </svg>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -292,7 +292,7 @@ export function BronzeCoinCastRitual({
           </div>
 
           <div className="w-full flex flex-wrap items-center justify-center gap-2 pt-1">
-            <motion.button
+            <m.button
               type="button"
               disabled={spinning || autoCasting || loading}
               whileTap={prefersReduced ? undefined : { scale: 0.96 }}
@@ -305,9 +305,9 @@ export function BronzeCoinCastRitual({
                   ? "重新逐爻搖卦（初爻）"
                   : `親手搖出 ${YAO_POSITIONS[lines.length]}（${lines.length}/6）`}
               </span>
-            </motion.button>
+            </m.button>
 
-            <motion.button
+            <m.button
               type="button"
               disabled={spinning || autoCasting || loading}
               whileTap={prefersReduced ? undefined : { scale: 0.96 }}
@@ -316,7 +316,7 @@ export function BronzeCoinCastRitual({
             >
               <Sparkles className="w-3.5 h-3.5 tone-gold" />
               <span>{autoCasting ? "連搖成卦中…" : "靜心六次連搖"}</span>
-            </motion.button>
+            </m.button>
           </div>
         </div>
 
@@ -343,7 +343,7 @@ export function BronzeCoinCastRitual({
                   <div className="flex-1 flex items-center">
                     <AnimatePresence mode="wait">
                       {meta ? (
-                        <motion.div
+                        <m.div
                           key={`${pos}-${rec.sum}`}
                           initial={prefersReduced ? false : { scaleX: 0, opacity: 0 }}
                           animate={{ scaleX: 1, opacity: 1 }}
@@ -377,7 +377,7 @@ export function BronzeCoinCastRitual({
                               />
                             </span>
                           )}
-                        </motion.div>
+                        </m.div>
                       ) : (
                         <span className="block h-[2px] w-full rounded-full border-b border-dashed border-[var(--border-strong)]/45" />
                       )}

@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { toast } from "sonner";
 import {
   ArrowRight,
@@ -65,7 +65,7 @@ function CelestialLoginMedallion() {
   return (
     <div className="relative w-44 h-44 sm:w-52 sm:h-52 mx-auto flex items-center justify-center select-none">
       {/* Outer Soft Breathing Aura */}
-      <motion.div
+      <m.div
         aria-hidden="true"
         className="absolute inset-4 rounded-full pointer-events-none"
         style={{
@@ -77,7 +77,7 @@ function CelestialLoginMedallion() {
       />
 
       {/* Outer Slow-Orbit Armillary Ring */}
-      <motion.svg
+      <m.svg
         aria-hidden="true"
         viewBox="0 0 220 220"
         className="absolute inset-0 w-full h-full pointer-events-none"
@@ -100,10 +100,10 @@ function CelestialLoginMedallion() {
         <line x1="207" y1="110" x2="217" y2="110" stroke="var(--accent-gold)" strokeWidth="1.2" />
         {/* Tea-Gold Solar Orbital Node */}
         <circle cx="110" cy="8" r="3.4" fill="var(--accent-gold)" />
-      </motion.svg>
+      </m.svg>
 
       {/* Inner Counter-Rotating Ru-Celadon Orbit */}
-      <motion.svg
+      <m.svg
         aria-hidden="true"
         viewBox="0 0 220 220"
         className="absolute inset-0 w-full h-full pointer-events-none"
@@ -122,10 +122,10 @@ function CelestialLoginMedallion() {
         />
         {/* Cinnabar Nodal Dot */}
         <circle cx="186" cy="110" r="2.8" fill="var(--accent-cinnabar)" />
-      </motion.svg>
+      </m.svg>
 
       {/* Center Medallion & Official Enso-Taiji Emblem */}
-      <motion.div
+      <m.div
         className="relative z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-full surface-card border border-[var(--border-strong)] flex items-center justify-center"
         animate={prefersReduced ? undefined : { y: [0, -3.5, 0] }}
         transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut" }}
@@ -135,7 +135,7 @@ function CelestialLoginMedallion() {
           className="absolute inset-1.5 rounded-full border border-[var(--border-subtle)] pointer-events-none"
         />
         <BrandEmblem size={56} kiln="flagship" />
-      </motion.div>
+      </m.div>
     </div>
   );
 }
@@ -381,7 +381,7 @@ export function LoginScreenClient() {
           id="main-content"
           className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-8"
         >
-          <motion.div
+          <m.div
             initial={prefersReduced ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: SONG_EASE }}
@@ -582,7 +582,7 @@ export function LoginScreenClient() {
                 className="hidden"
               />
             </div>
-          </motion.div>
+          </m.div>
         </main>
 
         {/* Minimal Single-Line Legal Footer */}

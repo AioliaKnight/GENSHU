@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { BrandEmblem } from "@/components/common/BrandEmblem";
 import { TactileFolioCard } from "@/components/common/TactileFolioCard";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
@@ -47,7 +47,7 @@ function StippleCelestialGlyph({
   });
 
   return (
-    <motion.svg
+    <m.svg
       aria-hidden="true"
       viewBox="0 0 200 200"
       width={size}
@@ -101,7 +101,7 @@ function StippleCelestialGlyph({
       <line x1="100" y1="182" x2="100" y2="194" stroke="var(--accent-gold)" strokeWidth="1" />
       <line x1="6" y1="100" x2="18" y2="100" stroke="var(--accent-gold)" strokeWidth="1" />
       <line x1="182" y1="100" x2="194" y2="100" stroke="var(--accent-gold)" strokeWidth="1" />
-    </motion.svg>
+    </m.svg>
   );
 }
 
@@ -181,7 +181,7 @@ function HarmonicConstellationSvg({
         const ly = cy + Math.sin(angle) * (maxR + 18);
         return (
           <g key={d.key}>
-            <motion.circle
+            <m.circle
               cx={px}
               cy={py}
               r="3.2"
@@ -195,7 +195,7 @@ function HarmonicConstellationSvg({
               }}
               style={{ transformOrigin: `${px}px ${py}px` }}
             />
-            <motion.text
+            <m.text
               x={lx}
               y={ly}
               textAnchor="middle"
@@ -210,7 +210,7 @@ function HarmonicConstellationSvg({
               className="fill-[var(--text-main)] text-[10px] font-semibold"
             >
               {d.shortLabel}
-            </motion.text>
+            </m.text>
           </g>
         );
       })}
@@ -243,7 +243,7 @@ export function OnboardingArtCards({
   return (
     <TactileFolioCard maxTilt={3.2}>
     <AnimatePresence mode="wait" initial={false}>
-      <motion.article
+      <m.article
         key={variant}
         initial={prefersReduced ? false : { opacity: 0, y: 14, scale: 0.985 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -252,7 +252,7 @@ export function OnboardingArtCards({
         className="relative antique-frame ritual-corner-frame rounded-2xl overflow-hidden bg-[var(--bg-card)]"
       >
         {/* Top Celadon Editorial Hairline Sweep */}
-        <motion.div
+        <m.div
           aria-hidden="true"
           initial={prefersReduced ? false : { scaleX: 0 }}
           animate={{ scaleX: 1 }}
@@ -284,24 +284,24 @@ export function OnboardingArtCards({
                   <StippleCelestialGlyph size={190} />
                 </div>
                 <div className="relative z-10 space-y-1.5">
-                  <motion.div
+                  <m.div
                     initial={prefersReduced ? false : { opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: 0.08, ease: SONG_EASE }}
                     className="text-[10px] font-mono tracking-[0.22em] text-[var(--text-muted)] uppercase"
                   >
                     {elMeta.latin}
-                  </motion.div>
+                  </m.div>
                   <div className="relative inline-flex items-start justify-center">
-                    <motion.span
+                    <m.span
                       initial={prefersReduced ? false : { opacity: 0, y: 10, filter: "blur(4px)" }}
                       animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                       transition={{ duration: 0.55, delay: 0.14, ease: SONG_EASE }}
                       className="font-serif-editorial text-6xl sm:text-7xl font-bold tracking-[0.06em] text-[var(--text-main)] leading-none"
                     >
                       {dayMasterFull}
-                    </motion.span>
-                    <motion.span
+                    </m.span>
+                    <m.span
                       aria-hidden="true"
                       initial={prefersReduced ? false : { opacity: 0, scale: 2.1 }}
                       animate={{ opacity: 1, scale: 1 }}
@@ -314,25 +314,25 @@ export function OnboardingArtCards({
                       className="w-2.5 h-2.5 rounded-full bg-[var(--accent-cinnabar)] mt-1 ml-1"
                     />
                   </div>
-                  <motion.div
+                  <m.div
                     initial={prefersReduced ? false : { opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.42, delay: 0.24, ease: SONG_EASE }}
                     className="font-serif-editorial text-sm sm:text-base font-bold tone-brand pt-1"
                   >
                     {analysis.masterSynthesis.archetypeTitle || elMeta.motto}
-                  </motion.div>
+                  </m.div>
                 </div>
               </div>
 
-              <motion.p
+              <m.p
                 initial={prefersReduced ? false : { opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.42, delay: 0.3, ease: SONG_EASE }}
                 className="font-serif-editorial text-xs sm:text-[13.5px] text-[var(--text-secondary)] leading-relaxed max-w-[34ch] mx-auto"
               >
                 {analysis.personalProfile.personaTagline || couplet.join("，")}
-              </motion.p>
+              </m.p>
 
               {/* 3-Column Hairline Seal Strip (Staggered Reveal) */}
               <div className="grid grid-cols-3 divide-x divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] py-3.5 text-center">
@@ -353,7 +353,7 @@ export function OnboardingArtCards({
                     sub: `月${analysis.natalChart.moonSign} · 升${analysis.natalChart.ascendantSign}`,
                   },
                 ].map((col, idx) => (
-                  <motion.div
+                  <m.div
                     key={col.label}
                     initial={prefersReduced ? false : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -373,7 +373,7 @@ export function OnboardingArtCards({
                     <div className="text-[10px] text-[var(--text-muted)] truncate">
                       {col.sub}
                     </div>
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
             </div>
@@ -383,36 +383,36 @@ export function OnboardingArtCards({
           {variant === "axiom" && (
             <div className="space-y-5 text-left">
               <div className="space-y-2.5 pt-1">
-                <motion.div
+                <m.div
                   initial={prefersReduced ? false : { opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.35, ease: SONG_EASE }}
                   className="text-[10.5px] font-mono tracking-[0.16em] tone-brand font-bold"
                 >
                   {userName} · {analysis.masterSynthesis.currentPhaseTag}
-                </motion.div>
+                </m.div>
                 <blockquote className="font-serif-editorial text-xl sm:text-2xl font-bold tracking-[0.03em] text-[var(--text-main)] leading-[1.58]">
-                  <motion.span
+                  <m.span
                     initial={prefersReduced ? false : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.42, delay: 0.08, ease: SONG_EASE }}
                     className="block"
                   >
                     「{couplet[0]}，
-                  </motion.span>
-                  <motion.span
+                  </m.span>
+                  <m.span
                     initial={prefersReduced ? false : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.42, delay: 0.18, ease: SONG_EASE }}
                     className="block"
                   >
                     {couplet[1]}。」
-                  </motion.span>
+                  </m.span>
                 </blockquote>
               </div>
 
               <div className="grid grid-cols-2 divide-x divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] py-4">
-                <motion.div
+                <m.div
                   initial={prefersReduced ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.38, delay: 0.24, ease: SONG_EASE }}
@@ -431,9 +431,9 @@ export function OnboardingArtCards({
                       )
                     )}
                   </ul>
-                </motion.div>
+                </m.div>
 
-                <motion.div
+                <m.div
                   initial={prefersReduced ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.38, delay: 0.32, ease: SONG_EASE }}
@@ -452,7 +452,7 @@ export function OnboardingArtCards({
                       )
                     )}
                   </ul>
-                </motion.div>
+                </m.div>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[var(--text-muted)]">
@@ -469,7 +469,7 @@ export function OnboardingArtCards({
             <div className="space-y-4 text-center">
               <HarmonicConstellationSvg axes={analysis.masterSynthesis.radarAxes} />
 
-              <motion.div
+              <m.div
                 initial={prefersReduced ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.24, ease: SONG_EASE }}
@@ -486,12 +486,12 @@ export function OnboardingArtCards({
                   {analysis.crossVerification.smartArbitration?.overallActionPosture ||
                     analysis.masterSynthesis.overallGrade}
                 </div>
-              </motion.div>
+              </m.div>
 
               {keywords.length > 0 && (
                 <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1">
                   {keywords.map((kw, idx) => (
-                    <motion.span
+                    <m.span
                       key={kw}
                       initial={prefersReduced ? false : { opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -503,7 +503,7 @@ export function OnboardingArtCards({
                       className="text-[11px] px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[var(--text-secondary)] font-medium"
                     >
                       {kw}
-                    </motion.span>
+                    </m.span>
                   ))}
                 </div>
               )}
@@ -528,7 +528,7 @@ export function OnboardingArtCards({
             </span>
           </div>
         </div>
-      </motion.article>
+      </m.article>
     </AnimatePresence>
     </TactileFolioCard>
   );

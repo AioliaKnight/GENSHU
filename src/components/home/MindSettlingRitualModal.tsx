@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import {
   Award,
   Check,
@@ -351,7 +351,7 @@ export function MindSettlingRitualModal({
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           role="dialog"
           aria-modal="true"
           aria-label="玄樞定心儀式"
@@ -364,7 +364,7 @@ export function MindSettlingRitualModal({
             if (e.target === e.currentTarget) onClose();
           }}
         >
-          <motion.div
+          <m.div
             initial={prefersReduced ? false : { opacity: 0, scale: 0.95, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={prefersReduced ? undefined : { opacity: 0, scale: 0.96, y: 8 }}
@@ -442,7 +442,7 @@ export function MindSettlingRitualModal({
             <div className="relative flex flex-col items-center justify-center py-4">
               <div className="relative w-52 h-52 flex items-center justify-center">
                 {/* Ambient Breathing Halo */}
-                <motion.div
+                <m.div
                   aria-hidden="true"
                   animate={
                     prefersReduced
@@ -464,7 +464,7 @@ export function MindSettlingRitualModal({
                 />
 
                 {/* Secondary Outer Pulse Ring */}
-                <motion.div
+                <m.div
                   aria-hidden="true"
                   animate={
                     prefersReduced
@@ -487,7 +487,7 @@ export function MindSettlingRitualModal({
                 <AnimatePresence>
                   {ripples.map((r) => (
                     <React.Fragment key={r.id}>
-                      <motion.span
+                      <m.span
                         aria-hidden="true"
                         initial={{ scale: 0.65, opacity: 0.85 }}
                         animate={{ scale: 1.55, opacity: 0 }}
@@ -495,7 +495,7 @@ export function MindSettlingRitualModal({
                         transition={{ duration: 0.85, ease: SONG_EASE }}
                         className="pointer-events-none absolute w-36 h-36 rounded-full border-2 border-[var(--accent-brand)]"
                       />
-                      <motion.span
+                      <m.span
                         aria-hidden="true"
                         initial={{ y: -8, opacity: 0, scale: 0.8 }}
                         animate={{ y: -74, opacity: [0, 1, 0], scale: 1.15 }}
@@ -504,7 +504,7 @@ export function MindSettlingRitualModal({
                         className="pointer-events-none absolute font-serif-editorial text-lg font-bold tone-gold"
                       >
                         {r.word}
-                      </motion.span>
+                      </m.span>
                     </React.Fragment>
                   ))}
                 </AnimatePresence>
@@ -523,7 +523,7 @@ export function MindSettlingRitualModal({
                     stroke="var(--border-subtle)"
                     strokeWidth="3"
                   />
-                  <motion.circle
+                  <m.circle
                     cx="92"
                     cy="92"
                     r="82"
@@ -539,7 +539,7 @@ export function MindSettlingRitualModal({
 
                 {/* Center Interactive Core with Song-Kiln SVG Emblems */}
                 {phase === "complete" ? (
-                  <motion.div
+                  <m.div
                     initial={prefersReduced ? false : { scale: 1.7, rotate: -10, opacity: 0 }}
                     animate={{ scale: 1, rotate: 0, opacity: 1 }}
                     transition={{ type: "spring", stiffness: 280, damping: 18 }}
@@ -554,9 +554,9 @@ export function MindSettlingRitualModal({
                       <Check className="w-3 h-3" />
                       已落印
                     </span>
-                  </motion.div>
+                  </m.div>
                 ) : mode === "wooden-fish" ? (
-                  <motion.button
+                  <m.button
                     type="button"
                     whileTap={prefersReduced ? undefined : { scale: 0.9 }}
                     onClick={handleWoodenFishTap}
@@ -571,9 +571,9 @@ export function MindSettlingRitualModal({
                       {tapCount} / {WOODEN_FISH_WORDS.length} 響
                     </span>
                     <span className="text-[9.5px] text-[var(--text-muted)]">輕敲定心</span>
-                  </motion.button>
+                  </m.button>
                 ) : phase === "idle" ? (
-                  <motion.button
+                  <m.button
                     type="button"
                     whileTap={prefersReduced ? undefined : { scale: 0.94 }}
                     onClick={handleStartBreathing}
@@ -584,7 +584,7 @@ export function MindSettlingRitualModal({
                       開始呼吸
                     </span>
                     <span className="text-[10px] opacity-85">{breathCfg.sub}</span>
-                  </motion.button>
+                  </m.button>
                 ) : (
                   <div className="relative z-10 flex flex-col items-center justify-center text-center">
                     <span className="font-serif-editorial text-lg font-bold text-[var(--text-main)]">
@@ -610,7 +610,7 @@ export function MindSettlingRitualModal({
 
             {/* Companion Presence Strip */}
             <div className="flex items-center gap-3 rounded-xl surface-elevated border border-[var(--border-subtle)] px-3.5 py-2.5">
-              <motion.img
+              <m.img
                 key={companionPoseSrc}
                 src={companionPoseSrc}
                 alt={companion.nameZh}
@@ -718,8 +718,8 @@ export function MindSettlingRitualModal({
                 </div>
               )}
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

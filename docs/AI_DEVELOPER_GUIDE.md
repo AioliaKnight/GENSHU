@@ -2,7 +2,7 @@
 
 > **Purpose**: High-signal, zero-fluff engineering reference designed for AI coding agents (Antigravity, Gemini, Claude Code, Cursor) and human contributors to navigate, extend, and verify `mingli-studio` without guesswork or regressions.
 > **Companion Specs**: [`docs/README.md`](./README.md) (Master Doc Hub) ｜ [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) (Formulas, Invariants & Engine-to-Test Map) ｜ [`skills/metaphysics-algorithms/SKILL.md`](../skills/metaphysics-algorithms/SKILL.md) (Algorithm TDD Playbook).
-> **Live Baseline (v11.82)**: **6 Layers × 20 Canonical Studio Pages + `/`, `/home`, `/login`, `/privacy`, `/terms`, `/support` (69 build routes)** ｜ **15 Serverless API Routes** ｜ **67 Knowledge DBs (`kbManifest.generated.ts`, 2,449.4 KB / 35,656 lines, incl. 13,073 Kangxi chars & 13,040 Mandarin tones)** ｜ **Mascot Trio Companion & 12-Achievement Check-in System (`src/lib/mascot/` + `src/components/home/`)** ｜ **5 Modular Test Suites + Playwright 65-Check Browser Smoke Suite (`npm run test:e2e`)**.
+> **Live Baseline (v11.89)**: **3-Tier Top-Level Architecture (`/` Product Intro × `/home` APP Home × `/brand` Brand Story) + 6 Layers × 20 Canonical Studio Pages + `/login`, `/privacy`, `/terms`, `/support`** ｜ **15 Serverless API Routes** ｜ **67 Knowledge DBs (`kbManifest.generated.ts`, 2,449.4 KB / 35,656 lines, incl. 13,073 Kangxi chars & 13,040 Mandarin tones)** ｜ **Mascot Trio Companion (48 PNGs / 12 Song-Kiln SVGs / 5-Tier Bonding / 20 Achievements)** ｜ **BaZi 3-Level Luck Drilldown + `R-01`–`R-05` YongShen Tree + AI Chart Export** ｜ **Async `LazyMotion (domMax, strict)` (`m.*` only) + Edge Asset Caching** ｜ **5 Modular Test Suites + Playwright Browser Smoke Suite (`npm run test:e2e`)**.
 > **Single Source of Truth for Dynamic Counts**: Always check [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts) for live DB counts/sizes and run `npm run verify` for exact assertion counts rather than relying on static numbers in Markdown docs.
 
 ---
@@ -32,17 +32,20 @@ Layer 4 (Client UI & Shell)   src/components/**/*.tsx    (Modular panels & commo
 - **Decomposed Heavy Panels**:
   - `src/components/panels/tarot/`: `tarotHelpers.tsx`, `TarotRitualStage.tsx`, `TarotSpreadTable.tsx`, `TarotCardInspector.tsx`, `TarotReadingTabs.tsx` (+ existing atlas/dialog/decision/daily cards).
   - `src/components/panels/fengshui/`: `luopanGeometry.ts`, `LuopanCompassDial.tsx`, `LuopanInsightTabs.tsx`, `LuopanSensorModal.tsx`, `XuanKongBaZhaiCard.tsx`.
-  - `src/components/panels/bazi/`: `baziHelpers.ts`, `BaziPillarMatrixSection.tsx`, `BaziTenGodAndFacetsSection.tsx`, `BaziClassicalBooksCard.tsx` (+ existing dynamic tabs).
+  - `src/components/panels/bazi/`: `baziHelpers.ts` (incl. `detectStemArcs`), `BaziPillarMatrixSection.tsx`, `BaziTenGodAndFacetsSection.tsx`, `BaziClassicalBooksCard.tsx`, `BaziLuckDrilldownCard.tsx` (DaYun→LiuNian→LiuYue 3-level drilldown), `BaziYongShenTreeCard.tsx` (`R-01`–`R-05` arbitration + WuXing guide).
   - `src/components/panels/ziwei/`: `ziweiHelpers.ts`, `ZiWeiPalaceCells.tsx`, `ZiWeiPalaceInspector.tsx`, `ZiWeiClassicsAndSiHuaSection.tsx`, `ZiWeiMonthlyHoroscopeCard.tsx`.
   - `src/components/panels/iching/`: `IchingStudioShared.tsx`, `IchingBaguaCompassTab.tsx`, `IchingHexagramQueryBar.tsx`, `IchingHexagramMatrix.tsx`, `IchingHexagramDossier.tsx`, `LiuYaoYingQiCard.tsx`.
   - `src/components/common/glossary/`: `GlossaryCanonsTab.tsx`, `GlossaryVaultTab.tsx`, `GlossaryCyclesAndSystemsTabs.tsx` (zero static heavy-DB imports; data passed from `/api/kb`).
   - `src/components/common/birth-profile/`: `birthProfileHelpers.ts`, `BirthProfileFormSteps.tsx`, `SavedProfileQuickEditBox.tsx`, `BirthProfileVaultTab.tsx`.
-  - **Mascot Companion & Mind-Settling System (`src/lib/mascot/` + `src/components/home/`)**: `genshuTrioProfile.ts`, `mascotCompanionBank.ts` (72 jokes, 24 snack lines, 36 fortune slips), `companionAchievements.ts` (14-day stamp calendar & 12 unlockable achievements), `CompanionDockCard.tsx`, `MindSettlingRitualModal.tsx`, `SettlingAchievementsModal.tsx` (full spec: [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./MASCOT_COMPANION_AND_RITUAL_SYSTEM.md)).
+  - **Mascot Companion & Mind-Settling System (`src/lib/mascot/` + `src/components/home/`)**: `genshuTrioProfile.ts`, `mascotCompanionBank.ts` (48 PNG poses, 12 Song-kiln SVGs, 120 jokes, 48 snack lines, 48 fortune slips, 5-tier bonding unlocks: 18 skits / 18 talents / 18 talismans / 15 letters), `companionAchievements.ts` (14-day stamp calendar & 20 unlockable achievements), `CompanionDockCard.tsx`, `MindSettlingRitualModal.tsx`, `SettlingAchievementsModal.tsx` (full spec: [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./MASCOT_COMPANION_AND_RITUAL_SYSTEM.md)).
+- **Dedicated Brand Story Page (`src/app/brand/page.tsx` + `src/components/brand/BrandPageClient.tsx`)**: Standalone brand philosophy, 7 Pillars of Destiny, Song-kiln aesthetic charter & `06 · 書房三靈獸文化` showcase cleanly decoupled from `/` Product Intro and `/home` APP Home.
 - **GEO & MCP Discovery**: Dynamic `src/app/llms.txt/route.ts` (`llmstxt.org` standard; never add static `public/llms.txt`) + `/api/mcp` with `readOnlyHint`/`idempotentHint`/`openWorldHint` annotations.
 
 ### Critical Bundle Isolation Rule
 - **Never** statically import large `src/lib/data/*` modules inside `"use client"` components when the data can be served via `/api/analyze` or `/api/kb`.
 - Secondary tabs, 3D WebGL visualizers (`KabbalahTreeVisualizer.tsx`), and heavy modals must stay lazy-loaded with `next/dynamic(..., { ssr: false })` and wrapped in `PanelErrorBoundary`.
+- **Framer Motion `LazyMotion` Strict Rule**: `AppMotionProvider` (`src/components/common/MotionPrimitives.tsx`) asynchronously code-splits `domMax` with `strict` mode. Always import `m` (never `motion`) from `framer-motion` in all components so the full motion runtime never leaks into the initial JS chunk.
+- **Next.js 16 Edge Caching & Prod Stripping (`next.config.ts`)**: Production builds strip `console.log`/`console.debug` (preserving `error`/`warn`), tree-shake UI libs via `optimizePackageImports`, and serve `/fonts/*` (`immutable`) plus `/tarot/*` & `/mascot/*` (`stale-while-revalidate`) at the edge.
 
 ---
 

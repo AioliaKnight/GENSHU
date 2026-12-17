@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { AppDialog } from "@/components/common/AppDialog";
 import { TermExplain } from "@/components/common/TermExplain";
 import type { TabKey } from "@/components/layout/MobileBottomNav";
@@ -254,7 +254,7 @@ export function OnboardingTourDialog({
         <AnimatePresence mode="wait" initial={false}>
           {/* MODE 1: INTENT-BASED QUICK-START ROUTER */}
           {mode === "intent" && (
-            <motion.div
+            <m.div
               key="mode-intent"
               initial={prefersReduced ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
@@ -297,7 +297,7 @@ export function OnboardingTourDialog({
                 {INTENT_QUICK_ROUTES.map((item, idx) => {
                   const ItemIcon = item.icon;
                   return (
-                    <motion.button
+                    <m.button
                       key={item.id}
                       type="button"
                       initial={prefersReduced ? false : { opacity: 0, y: 8 }}
@@ -335,7 +335,7 @@ export function OnboardingTourDialog({
                         </div>
                       </div>
                       <ArrowRight className="w-4 h-4 tone-gold shrink-0 group-hover:translate-x-0.5 transition-transform" />
-                    </motion.button>
+                    </m.button>
                   );
                 })}
               </div>
@@ -368,12 +368,12 @@ export function OnboardingTourDialog({
                   </button>
                 )}
               </div>
-            </motion.div>
+            </m.div>
           )}
 
           {/* MODE 2: 4-STEP INTERACTIVE TOUR */}
           {mode === "tour" && (
-            <motion.div
+            <m.div
               key="mode-tour"
               initial={prefersReduced ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
@@ -383,7 +383,7 @@ export function OnboardingTourDialog({
             >
               {/* Animated Celadon Progress Hairline */}
               <div className="h-[2px] w-full rounded-full bg-[var(--border-subtle)] overflow-hidden">
-                <motion.div
+                <m.div
                   className="h-full bg-[var(--accent-brand)]"
                   initial={false}
                   animate={{ width: `${((stepIdx + 1) / TOUR_STEPS.length) * 100}%` }}
@@ -423,7 +423,7 @@ export function OnboardingTourDialog({
 
               {/* Active Step Card with Folio Cross-Fade */}
               <AnimatePresence mode="wait" initial={false}>
-                <motion.div
+                <m.div
                   key={current.step}
                   initial={prefersReduced ? false : { opacity: 0, x: 12 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -460,7 +460,7 @@ export function OnboardingTourDialog({
                       <TermExplain term="紫微四化互飛" variant="chip" />
                     </div>
                   )}
-                </motion.div>
+                </m.div>
               </AnimatePresence>
 
               {/* Footer Controls */}
@@ -496,7 +496,7 @@ export function OnboardingTourDialog({
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>

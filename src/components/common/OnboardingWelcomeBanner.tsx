@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { BrandEmblem } from "@/components/common/BrandEmblem";
 import type { TabKey } from "@/components/layout/MobileBottomNav";
 import { Compass, SlidersHorizontal, Sparkles, X } from "lucide-react";
@@ -38,7 +38,7 @@ export function OnboardingWelcomeBanner({
   const prefersReduced = useReducedMotion();
 
   return (
-    <motion.section
+    <m.section
       aria-label="快速開始導覽"
       initial={prefersReduced ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
@@ -154,6 +154,6 @@ export function OnboardingWelcomeBanner({
           <span>即時占卜・雙人合盤・開運造物</span>
         </button>
       </div>
-    </motion.section>
+    </m.section>
   );
 }

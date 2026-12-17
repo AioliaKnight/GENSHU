@@ -29,7 +29,9 @@ export function GET() {
 - **100% Privacy-First Local Architecture**: Birth profiles and personal vaults stay strictly in local browser storage with zero cloud account tracking or server-side birth-data persistence.
 
 ## Canonical Studio Routes (${STUDIO_ROUTES.length} Modules)
-- [Brand Home](${SITE_ORIGIN}/): Editorial overview, quick birth-chart preview, and Seven Pillars philosophy.
+- [Product Intro](${SITE_ORIGIN}/): Quick birth-chart onboarding, 4 life scenarios, 20-module directory, pricing & FAQ.
+- [APP Home](${SITE_ORIGIN}/home): Personal study launcher, daily almanac & zodiac briefing, Mascot Trio companion & mind-settling ritual.
+- [Brand Story & Philosophy](${SITE_ORIGIN}/brand): GENSHU etymology, Seven Pillars of Destiny, Song-kiln aesthetic charter & Mascot Trio culture.
 ${routeLines}
 
 ## Legal, Privacy & App Support (iOS App Store & Google Play Compliant)

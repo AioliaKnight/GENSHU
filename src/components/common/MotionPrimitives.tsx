@@ -1,13 +1,15 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { LazyMotion, MotionConfig, domAnimation, m, useSpring, useTransform } from "framer-motion";
+import { LazyMotion, MotionConfig, m, useSpring, useTransform } from "framer-motion";
+
+const loadMotionFeatures = () => import("framer-motion").then((mod) => mod.domMax);
 
 const LUXURY_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function AppMotionProvider({ children }: { children: React.ReactNode }) {
   return (
-    <LazyMotion features={domAnimation}>
+    <LazyMotion features={loadMotionFeatures} strict>
       <MotionConfig
         reducedMotion="user"
         transition={{ duration: 0.16, ease: LUXURY_EASE }}

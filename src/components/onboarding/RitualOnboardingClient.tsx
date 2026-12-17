@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { toast } from "sonner";
 import {
   ArrowLeft,
@@ -151,7 +151,7 @@ function DiurnalHorizonArc({ hour, minute }: { hour: number; minute: number }) {
         {isDay ? "酉" : "卯"}
       </text>
       {/* Orbiting Solar or Lunar Celestial Node */}
-      <motion.g
+      <m.g
         animate={{ x: nx - cx, y: ny - cy }}
         transition={{ type: "spring", stiffness: 220, damping: 24 }}
       >
@@ -171,7 +171,7 @@ function DiurnalHorizonArc({ hour, minute }: { hour: number; minute: number }) {
         {!isDay && (
           <circle cx={cx + 1.8} cy={cy - 1.1} r="3.1" fill="var(--bg-page)" />
         )}
-      </motion.g>
+      </m.g>
     </svg>
   );
 }
@@ -219,7 +219,7 @@ function CelestialCalibrationStage({
   });
 
   return (
-    <motion.div
+    <m.div
       key="calibrating"
       initial={prefersReduced ? false : { opacity: 0, scale: 0.97 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -229,7 +229,7 @@ function CelestialCalibrationStage({
     >
       <div className="relative w-60 h-60 sm:w-68 sm:h-68 flex items-center justify-center select-none">
         {/* Soft Celadon Breathing Aura */}
-        <motion.div
+        <m.div
           aria-hidden="true"
           className="absolute inset-8 rounded-full"
           style={{
@@ -246,7 +246,7 @@ function CelestialCalibrationStage({
 
         {/* Final Stage Cinnabar Seal Pulse Ring */}
         {isFinalStamp && !prefersReduced && (
-          <motion.div
+          <m.div
             aria-hidden="true"
             initial={{ scale: 0.72, opacity: 0.8 }}
             animate={{ scale: 1.24, opacity: 0 }}
@@ -256,7 +256,7 @@ function CelestialCalibrationStage({
         )}
 
         {/* Outer 24-Solar-Term Graduated Dial */}
-        <motion.svg
+        <m.svg
           aria-hidden="true"
           viewBox="0 0 240 240"
           className="absolute inset-0 w-full h-full"
@@ -291,10 +291,10 @@ function CelestialCalibrationStage({
           ))}
           {/* Solar Node */}
           <circle cx="120" cy="12" r="3.8" fill="var(--accent-gold)" />
-        </motion.svg>
+        </m.svg>
 
         {/* Tilted 23.4° Elliptical Ecliptic Orbit */}
-        <motion.svg
+        <m.svg
           aria-hidden="true"
           viewBox="0 0 240 240"
           className="absolute inset-0 w-full h-full"
@@ -316,10 +316,10 @@ function CelestialCalibrationStage({
             <circle cx="208" cy="120" r="2.8" fill="var(--accent-cinnabar)" />
             <circle cx="32" cy="120" r="2.4" fill="var(--accent-brand)" />
           </g>
-        </motion.svg>
+        </m.svg>
 
         {/* Middle Counter-Rotating Ru-Ware Celadon Ring */}
-        <motion.svg
+        <m.svg
           aria-hidden="true"
           viewBox="0 0 240 240"
           className="absolute inset-0 w-full h-full"
@@ -337,10 +337,10 @@ function CelestialCalibrationStage({
             strokeDasharray="30 10 5 10"
           />
           <circle cx="194" cy="120" r="3.1" fill="var(--accent-cinnabar)" />
-        </motion.svg>
+        </m.svg>
 
         {/* Inner Stipple Meridian Ring */}
-        <motion.svg
+        <m.svg
           aria-hidden="true"
           viewBox="0 0 240 240"
           className="absolute inset-0 w-full h-full"
@@ -356,7 +356,7 @@ function CelestialCalibrationStage({
             strokeWidth="1"
             strokeDasharray="2 6"
           />
-        </motion.svg>
+        </m.svg>
 
         {/* Center 4-Stage Morphing Celestial Armillary & Constellation Mandala */}
         <div className="relative z-10 flex items-center justify-center">
@@ -367,7 +367,7 @@ function CelestialCalibrationStage({
       {/* Animated Calibration Caption */}
       <div className="min-h-[76px] flex flex-col items-center justify-center">
         <AnimatePresence mode="wait">
-          <motion.div
+          <m.div
             key={stage.code}
             initial={prefersReduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -385,7 +385,7 @@ function CelestialCalibrationStage({
               {stage.title}
             </div>
             <div className="text-xs text-[var(--text-muted)]">{stage.sub}</div>
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
 
@@ -422,7 +422,7 @@ function CelestialCalibrationStage({
           interactive={false}
         />
         <AnimatePresence mode="wait">
-          <motion.p
+          <m.p
             key={`telemetry-${stageIndex}`}
             initial={prefersReduced ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
@@ -431,7 +431,7 @@ function CelestialCalibrationStage({
             className="text-xs font-serif-editorial text-[var(--text-secondary)] text-left"
           >
             {CALIBRATION_TELEMETRY_LINES[Math.min(stageIndex, CALIBRATION_TELEMETRY_LINES.length - 1)]}
-          </motion.p>
+          </m.p>
         </AnimatePresence>
       </div>
 
@@ -444,7 +444,7 @@ function CelestialCalibrationStage({
       <div className="min-h-[28px]">
         <AnimatePresence>
           {canSkipEarly && (
-            <motion.button
+            <m.button
               type="button"
               initial={prefersReduced ? false : { opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
@@ -454,11 +454,11 @@ function CelestialCalibrationStage({
               className="text-[11px] font-serif-editorial text-[var(--text-muted)] hover:text-[var(--text-main)] underline underline-offset-4 cursor-pointer transition-colors"
             >
               排盤已就緒・提前揭卷
-            </motion.button>
+            </m.button>
           )}
         </AnimatePresence>
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -763,7 +763,7 @@ export function RitualOnboardingClient() {
             aria-hidden="true"
             className="pointer-events-none fixed inset-0 flex items-center justify-center overflow-hidden z-0"
           >
-            <motion.svg
+            <m.svg
               viewBox="0 0 420 420"
               className="w-[380px] h-[380px] sm:w-[480px] sm:h-[480px] opacity-[0.22]"
               animate={prefersReduced ? undefined : { rotate: step * 90 }}
@@ -792,7 +792,7 @@ export function RitualOnboardingClient() {
               <line x1="6" y1="210" x2="24" y2="210" stroke="var(--accent-gold)" strokeWidth="1.2" />
               <line x1="396" y1="210" x2="414" y2="210" stroke="var(--accent-gold)" strokeWidth="1.2" />
               <circle cx="210" cy="14" r="3" fill="var(--accent-brand)" />
-            </motion.svg>
+            </m.svg>
           </div>
         )}
 
@@ -849,7 +849,7 @@ export function RitualOnboardingClient() {
                       </button>
                       {idx < WIZARD_SEALS.length - 1 && (
                         <div className="flex-1 h-[1.5px] mx-1 bg-[var(--border-subtle)] overflow-hidden rounded-full">
-                          <motion.div
+                          <m.div
                             className="h-full bg-[var(--accent-brand)]"
                             initial={false}
                             animate={{ scaleX: idx < step ? 1 : 0 }}
@@ -880,7 +880,7 @@ export function RitualOnboardingClient() {
           <AnimatePresence mode="wait">
             {/* PHASE 1: FOUR-STEP SONG-EDITION RITUAL WIZARD */}
             {phase === "wizard" && (
-              <motion.div
+              <m.div
                 key="wizard-stage"
                 initial={prefersReduced ? false : { opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -892,7 +892,7 @@ export function RitualOnboardingClient() {
                   <AnimatePresence mode="wait" custom={direction} initial={false}>
                     {/* STEP 01: NAME & POLARITY */}
                     {step === 0 && (
-                      <motion.section
+                      <m.section
                         key="step-0"
                         custom={direction}
                         variants={slideVariants}
@@ -904,7 +904,7 @@ export function RitualOnboardingClient() {
                       >
                         {/* Opening Interactive Celadon Astrolabe Medallion */}
                         <div className="flex flex-col items-center gap-3">
-                          <motion.div
+                          <m.div
                             initial={prefersReduced ? false : { opacity: 0, scale: 0.88 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.48, ease: SONG_EASE }}
@@ -915,7 +915,7 @@ export function RitualOnboardingClient() {
                               size={76}
                               bubbleAlign="center"
                             />
-                          </motion.div>
+                          </m.div>
 
                           <div className="space-y-2">
                             <div className="inline-flex items-center gap-2 text-[10.5px] font-mono tracking-[0.22em] tone-gold font-bold">
@@ -970,7 +970,7 @@ export function RitualOnboardingClient() {
                                   }`}
                                 >
                                   {active && (
-                                    <motion.span
+                                    <m.span
                                       layoutId="onboarding-gender-pill"
                                       transition={{ type: "spring", stiffness: 460, damping: 34 }}
                                       className="absolute inset-0 rounded-lg surface-elevated border border-[var(--border-strong)]/60"
@@ -982,12 +982,12 @@ export function RitualOnboardingClient() {
                             })}
                           </div>
                         </div>
-                      </motion.section>
+                      </m.section>
                     )}
 
                     {/* STEP 02: DATE OF BIRTH */}
                     {step === 1 && (
-                      <motion.section
+                      <m.section
                         key="step-1"
                         custom={direction}
                         variants={slideVariants}
@@ -1026,7 +1026,7 @@ export function RitualOnboardingClient() {
                                   }`}
                                 >
                                   {active && (
-                                    <motion.span
+                                    <m.span
                                       layoutId="onboarding-cal-pill"
                                       transition={{ type: "spring", stiffness: 460, damping: 34 }}
                                       className="absolute inset-0 rounded-lg surface-elevated border border-[var(--border-strong)]/60"
@@ -1120,12 +1120,12 @@ export function RitualOnboardingClient() {
                             </select>
                           </label>
                         </div>
-                      </motion.section>
+                      </m.section>
                     )}
 
                     {/* STEP 03: EXACT BIRTH TIME + DIURNAL HORIZON ARC */}
                     {step === 2 && (
-                      <motion.section
+                      <m.section
                         key="step-2"
                         custom={direction}
                         variants={slideVariants}
@@ -1159,7 +1159,7 @@ export function RitualOnboardingClient() {
                               </div>
                               <div className="min-h-[22px] flex items-center justify-center">
                                 <AnimatePresence mode="wait">
-                                  <motion.span
+                                  <m.span
                                     key={poeticShichen}
                                     initial={prefersReduced ? false : { opacity: 0, y: 4 }}
                                     animate={{ opacity: 1, y: 0 }}
@@ -1168,7 +1168,7 @@ export function RitualOnboardingClient() {
                                     className="text-xs font-serif-editorial tone-brand font-semibold tracking-[0.12em]"
                                   >
                                     {poeticShichen}
-                                  </motion.span>
+                                  </m.span>
                                 </AnimatePresence>
                               </div>
                             </div>
@@ -1249,12 +1249,12 @@ export function RitualOnboardingClient() {
                             {unknownTime ? "我想輸入精準出生時間" : "不確定出生時間，先以三柱排盤"}
                           </span>
                         </button>
-                      </motion.section>
+                      </m.section>
                     )}
 
                     {/* STEP 04: ORIGIN CITY & COORDINATES */}
                     {step === 3 && (
-                      <motion.section
+                      <m.section
                         key="step-3"
                         custom={direction}
                         variants={slideVariants}
@@ -1330,7 +1330,7 @@ export function RitualOnboardingClient() {
                             {hotCities.map((c) => {
                               const active = c.idx === cityIdx;
                               return (
-                                <motion.button
+                                <m.button
                                   key={c.shortName}
                                   type="button"
                                   whileTap={prefersReduced ? undefined : { scale: 0.96 }}
@@ -1342,7 +1342,7 @@ export function RitualOnboardingClient() {
                                   }`}
                                 >
                                   {c.shortName}
-                                </motion.button>
+                                </m.button>
                               );
                             })}
                           </div>
@@ -1355,14 +1355,14 @@ export function RitualOnboardingClient() {
                             {inscribedSummary}
                           </div>
                         </div>
-                      </motion.section>
+                      </m.section>
                     )}
                   </AnimatePresence>
                 </div>
 
                 {/* Bottom Action Button */}
                 <div className="space-y-3 pt-2">
-                  <motion.button
+                  <m.button
                     type="button"
                     whileTap={prefersReduced ? undefined : { scale: 0.98 }}
                     onClick={goNext}
@@ -1379,7 +1379,7 @@ export function RitualOnboardingClient() {
                         <ArrowRight className="w-4 h-4" />
                       </>
                     )}
-                  </motion.button>
+                  </m.button>
 
                   {step === 0 && (
                     <div className="text-center">
@@ -1392,7 +1392,7 @@ export function RitualOnboardingClient() {
                     </div>
                   )}
                 </div>
-              </motion.div>
+              </m.div>
             )}
 
             {/* PHASE 2: CHOREOGRAPHED CELESTIAL ARMILLARY CALIBRATION */}
@@ -1414,7 +1414,7 @@ export function RitualOnboardingClient() {
 
             {/* PHASE 3: COLLECTIBLE ART-EDITORIAL TYPOGRAPHY CARDS REVEAL */}
             {phase === "reveal" && analysis && (
-              <motion.div
+              <m.div
                 key="reveal-stage"
                 initial={prefersReduced ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -1465,7 +1465,7 @@ export function RitualOnboardingClient() {
                             }`}
                           >
                             {active && (
-                              <motion.span
+                              <m.span
                                 layoutId="onboarding-card-tab"
                                 transition={{ type: "spring", stiffness: 460, damping: 34 }}
                                 className="absolute inset-0 rounded-[10px] surface-elevated border border-[var(--border-strong)]/60"
@@ -1503,7 +1503,7 @@ export function RitualOnboardingClient() {
 
                 {/* Reveal Footer Actions */}
                 <div className="space-y-2.5 pt-1">
-                  <motion.div whileTap={prefersReduced ? undefined : { scale: 0.985 }}>
+                  <m.div whileTap={prefersReduced ? undefined : { scale: 0.985 }}>
                     <Link
                       href="/overview"
                       className="w-full min-h-[48px] px-5 py-3 rounded-xl btn-imperial text-sm font-bold inline-flex items-center justify-center gap-2"
@@ -1511,10 +1511,10 @@ export function RitualOnboardingClient() {
                       <span>進入完整十脈總論</span>
                       <ArrowRight className="w-4 h-4" />
                     </Link>
-                  </motion.div>
+                  </m.div>
 
                   <div className="grid grid-cols-2 gap-2.5">
-                    <motion.button
+                    <m.button
                       type="button"
                       disabled={exportingPng}
                       whileTap={prefersReduced ? undefined : { scale: 0.97 }}
@@ -1523,7 +1523,7 @@ export function RitualOnboardingClient() {
                     >
                       <Download className="w-3.5 h-3.5 tone-brand" />
                       <span>{exportingPng ? "生成中…" : "存成典藏字卡"}</span>
-                    </motion.button>
+                    </m.button>
 
                     <Link
                       href={homeHref}
@@ -1534,7 +1534,7 @@ export function RitualOnboardingClient() {
                     </Link>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </main>

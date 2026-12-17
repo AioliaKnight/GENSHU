@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { m, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 
 interface TactileFolioCardProps {
   children: React.ReactNode;
@@ -64,7 +64,7 @@ export function TactileFolioCard({
 
   return (
     <div style={{ perspective: 1000 }} className="w-full">
-      <motion.div
+      <m.div
         ref={ref}
         onPointerMove={handlePointerMove}
         onPointerEnter={handlePointerEnter}
@@ -84,7 +84,7 @@ export function TactileFolioCard({
 
         {/* Subtle Raking Mineral-Glaze Sheen on Desktop Pointer Hover */}
         {!prefersReduced && (
-          <motion.div
+          <m.div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 rounded-[inherit] z-20 transition-opacity duration-300"
             style={{
@@ -93,7 +93,7 @@ export function TactileFolioCard({
             }}
           />
         )}
-      </motion.div>
+      </m.div>
     </div>
   );
 }

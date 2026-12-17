@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { BookOpen } from "lucide-react";
 import type { BaziResult } from "@/lib/types";
 import { auditQiongtongAndDitiansui } from "@/lib/data/baziQiongtongDitiansuiDB";
@@ -64,7 +64,7 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
               }`}
             >
               {active && (
-                <motion.span
+                <m.span
                   layoutId="bazi-classic-book-pill"
                   transition={{ type: "spring", stiffness: 400, damping: 32 }}
                   className="absolute inset-0 rounded-lg btn-imperial "
@@ -77,7 +77,7 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
       </div>
 
       <AnimatePresence initial={false}>
-        <motion.div
+        <m.div
           key={`bazi-book-${classicalBookTab}`}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -193,7 +193,7 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
               </p>
             </div>
           )}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </section>
   );

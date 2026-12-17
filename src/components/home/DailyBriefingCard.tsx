@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { GenshuMascotScene } from "@/components/common/GenshuMascotScene";
 import { ZodiacGlyphIcon } from "@/components/common/ZodiacGlyphIcon";
 import {
@@ -173,7 +173,7 @@ export function DailyBriefingCard({
                 }`}
               >
                 {active && (
-                  <motion.span
+                  <m.span
                     layoutId="home-daily-briefing-pill"
                     transition={{ type: "spring", stiffness: 460, damping: 34 }}
                     className="absolute inset-0 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-subtle)]"
@@ -202,7 +202,7 @@ export function DailyBriefingCard({
 
       <AnimatePresence mode="wait">
         {activeTab === "horoscope" ? (
-          <motion.div
+          <m.div
             key="horoscope"
             initial={prefersReduced ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
@@ -262,7 +262,7 @@ export function DailyBriefingCard({
                       stroke="var(--border-subtle)"
                       strokeWidth="4"
                     />
-                    <motion.circle
+                    <m.circle
                       cx="30"
                       cy="30"
                       r={radius}
@@ -332,7 +332,7 @@ export function DailyBriefingCard({
                       </span>
                     </div>
                     <div className="h-1.5 rounded-full bg-[var(--bg-track)] overflow-hidden">
-                      <motion.div
+                      <m.div
                         className="h-full rounded-full"
                         initial={prefersReduced ? false : { width: "0%" }}
                         animate={{ width: `${dim.value}%` }}
@@ -373,7 +373,7 @@ export function DailyBriefingCard({
 
                 <div className="relative shrink-0 self-end sm:self-center">
                   {justStamped && !prefersReduced && (
-                    <motion.span
+                    <m.span
                       aria-hidden="true"
                       initial={{ scale: 0.85, opacity: 0.8 }}
                       animate={{ scale: 1.55, opacity: 0 }}
@@ -407,7 +407,7 @@ export function DailyBriefingCard({
                   >
                     {/* Press-and-Hold Celadon Fill Progress (fallback when modal callback not supplied) */}
                     {holdingSeal && !effectiveSealed && !onOpenSettlingRitual && (
-                      <motion.span
+                      <m.span
                         aria-hidden="true"
                         initial={{ scaleX: 0 }}
                         animate={{ scaleX: 1 }}
@@ -438,7 +438,7 @@ export function DailyBriefingCard({
               {/* 2.8s Celebratory Daily Cinnabar Seal Ink-Bloom Banner */}
               <AnimatePresence>
                 {justStamped && (
-                  <motion.div
+                  <m.div
                     initial={prefersReduced ? false : { opacity: 0, height: 0, y: -4 }}
                     animate={{ opacity: 1, height: "auto", y: 0 }}
                     exit={prefersReduced ? undefined : { opacity: 0, height: 0, y: -4 }}
@@ -464,7 +464,7 @@ export function DailyBriefingCard({
                         </p>
                       </div>
                     </div>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>
@@ -509,9 +509,9 @@ export function DailyBriefingCard({
                 </div>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         ) : (
-          <motion.div
+          <m.div
             key="almanac"
             initial={prefersReduced ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
@@ -601,7 +601,7 @@ export function DailyBriefingCard({
               </span>
               {briefing.almanac.pengZuGan}・{briefing.almanac.pengZuZhi}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 

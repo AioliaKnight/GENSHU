@@ -10,9 +10,9 @@
 | :--- | :--- | :--- |
 | **典籍模組數、總容量、條目稽核與開源 Repo 目錄** | [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts)<br>[`src/lib/data/githubResearchCatalog.generated.ts`](../src/lib/data/githubResearchCatalog.generated.ts) | 由 `npm run kb:sync`、`node scripts/sync-knowledge-db.mjs --manifest-only` 與 `npm run kb:audit` 自動生成與稽核，禁止手改 |
 | **回歸測試與架構守衛總數** | `npm run verify`（[`scripts/test-engines.mjs`](../scripts/test-engines.mjs)） | 即時執行五套模組化回歸與守衛測試（含黃金基準與百盤壓測）+ TypeScript 嚴格檢查 |
-| **實機瀏覽器與雙主題渲染驗證** | `npm run test:e2e`（[`scripts/smoke-e2e.mjs`](../scripts/smoke-e2e.mjs)） | Playwright 實測 20 個 `/[module]` 專館 ＋ `/` 首頁 ＋ `/privacy`・`/terms`・`/support` 雙平台合規頁 × Desktop/Mobile × Yang/Yin |
+| **實機瀏覽器與雙主題渲染驗證** | `npm run test:e2e`（[`scripts/smoke-e2e.mjs`](../scripts/smoke-e2e.mjs)） | Playwright 實測 20 個 `/[module]` 專館 ＋ `/`・`/home`・`/brand` 三層入口 ＋ `/privacy`・`/terms`・`/support` 雙平台合規頁 × Desktop/Mobile × Yang/Yin |
 | **正式上線網域（Production Domain）** | `https://www.genshu.app/`（`.env.example` · `src/lib/seoRoutes.ts`） | 旗艦主站唯一權威網域（Canonical / Sitemap / Robots / OG / OAuth 基準） |
-| **正式路由、SEO 與雙平台法務定義** | [`src/lib/seoRoutes.ts`](../src/lib/seoRoutes.ts) · [`src/lib/legal.ts`](../src/lib/legal.ts) | 定義 `/` 首頁、20 個 `/[module]` 專館與 `/privacy`、`/terms`、`/support` 商店合規靜態路由 |
+| **正式路由、SEO 與雙平台法務定義** | [`src/lib/seoRoutes.ts`](../src/lib/seoRoutes.ts) · [`src/lib/legal.ts`](../src/lib/legal.ts) | 定義 `/` 產品介紹、`/home` APP 首頁、`/brand` 品牌頁、20 個 `/[module]` 專館與 `/privacy`、`/terms`、`/support` 商店合規靜態路由 |
 | **品牌色彩、字型與商品分級權益** | [`src/lib/palette.ts`](../src/lib/palette.ts) · [`src/lib/brand.ts`](../src/lib/brand.ts) · [`src/lib/entitlements.ts`](../src/lib/entitlements.ts) | CIS v6.2 程式端權威實作 |
 | **書房三靈獸陪伴、宋窯器物圖檔與定心打卡成就** | [`src/lib/mascot/genshuTrioProfile.ts`](../src/lib/mascot/genshuTrioProfile.ts) · [`src/lib/mascot/mascotCompanionBank.ts`](../src/lib/mascot/mascotCompanionBank.ts) · [`src/lib/mascot/companionAchievements.ts`](../src/lib/mascot/companionAchievements.ts) · `public/mascot/emblems/` | 三靈獸 48 款動作圖（9 態姿勢）、12 組宋窯器物 SVG、五階默契解鎖（18 劇場／18 才藝／18 御守／15 私房話）、120 則笑話／48 餵點心語錄／48 一言籤／等級擴容配額、3 模式定心儀式與 20 項成就唯一實作 |
 | **離線 PWA 與 Service Worker 升級機制** | [`public/sw.js`](../public/sw.js) · [`src/components/layout/PwaInstallBanner.tsx`](../src/components/layout/PwaInstallBanner.tsx) · [`src/components/layout/PwaServiceWorkerRegistrar.tsx`](../src/components/layout/PwaServiceWorkerRegistrar.tsx) | `v10` 離線快取策略、`SKIP_WAITING` 即時接管與休眠重載保底 |
@@ -60,7 +60,7 @@
 | [`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md) | **全平台帳號、金流、雙系統 App 與台灣營運落地規劃**：Supabase Auth Schema/RLS、藍新/綠界/Paddle/RevenueCat 匯流與台灣稅務主體評估 |
 | [`docs/BUSINESS_BLUEPRINT.md`](./BUSINESS_BLUEPRINT.md) | **完整商業藍圖與募資計畫書（v2.0）**：2025–2026 全球市場規模（TAM/SAM/SOM）、7 大具名競品深度基準比較、完整 SWOT × TOWS 戰略矩陣、五級變現與單品拆包匯流模型、三情境財務敏感度、階梯募資與 2026–2029 四軌路線圖 |
 | [`docs/PITCH_DECK_SCRIPT.md`](./PITCH_DECK_SCRIPT.md) | **12 頁投資人募資簡報講稿與 Top 10 Q&A 防線（v2.0）**：全面對齊 `BUSINESS_BLUEPRINT.md v2.0`（2026 市場數據、7 大競品矩陣、SWOT 優勢與 2026–2029 四階段路線圖），搭配 [`public/pitch/index.html`](../public/pitch/index.html) 使用 |
-| [`README.md`](../README.md) | **專案對外首頁總覽**：快速產品導覽、6 層 20 專館＋APP 首頁／登入／法務頁一覽、本機安裝與 Vercel 部署說明 |
+| [`README.md`](../README.md) | **專案對外首頁總覽**：快速產品導覽、三層首頁分流（`/`・`/home`・`/brand`）＋6 層 20 專館／登入／法務頁與技術棧一覽、本機安裝與 Vercel 部署說明 |
 
 ---
 
