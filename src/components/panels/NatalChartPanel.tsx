@@ -11,6 +11,7 @@ import type {
   VedicNakshatraInfo,
 } from "@/lib/types";
 import { ASTRO_HOUSES_DB, ASTRO_SIGNS_DB } from "@/lib/data/astroAndHumanDesignDB";
+import { ASPECT_PLAIN_GUIDE, buildDynamicPlanetReading } from "@/lib/data/astroPlainReadingDB";
 import { analyzeAstroClassics } from "@/lib/data/astroClassicsCanonDB";
 import { evaluateClassicalAstroDignities } from "@/lib/data/astroDignitySectDB";
 import { calculateVimshottariTimeline } from "@/lib/data/vedicDasha9DB";
@@ -63,6 +64,47 @@ const EL_PILL: Record<"火" | "土" | "風" | "水", string> = {
 
 type AspectFilter = "all" | "focused" | "harmony" | "tension";
 type AstroDeskTab = "commentary" | "tarot_bridge" | "dignities" | "patterns" | "lots_firdaria" | "timing" | "classics_patterns" | "qizheng_acg";
+
+/** Splits bracketed editorial tags like `【優勢明牌】...` into scannable pill blocks */
+function renderStructuredCommentary(raw: string) {
+  const parts = raw.split(/(?=【[^】]+】)/).map((s) => s.trim()).filter(Boolean);
+  if (parts.length <= 1) {
+    return <p className="editorial-prose text-[var(--text-main)]/92">{raw}</p>;
+  }
+  return (
+    <div className="space-y-2">
+      {parts.map((seg, i) => {
+        const match = seg.match(/^【([^】]+)】([\s\S]*)$/);
+        if (!match) {
+          return (
+            <p key={i} className="editorial-prose text-[var(--text-main)]/92">
+              {seg}
+            </p>
+          );
+        }
+        const [, tag, body] = match;
+        const pillTone =
+          tag.includes("優勢") || tag.includes("流運")
+            ? "pill-jade"
+            : tag.includes("盲點") || tag.includes("代價") || tag.includes("張力")
+            ? "pill-cinnabar"
+            : tag.includes("結論")
+            ? "pill-gold"
+            : "pill-indigo";
+        return (
+          <div key={`${tag}-${i}`} className="space-y-1">
+            <span className={`inline-flex px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wider ${pillTone}`}>
+              {tag}
+            </span>
+            <p className="text-[12.5px] leading-[1.85] text-[var(--text-main)]/92">
+              {body.trim()}
+            </p>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 const ASPECT_SHORT_GLYPH: Record<NatalAspect["type"], { glyph: string; tone: string }> = {
   合相: { glyph: "☌", tone: "tone-gold" },
@@ -149,6 +191,10 @@ export function NatalChartPanel({
   }, [chart.planets]);
 
   const isSelectedRetro = selectedPlanet.name.includes("℞");
+  const plainReading = useMemo(
+    () => buildDynamicPlanetReading(selectedPlanet, selectedDignity, isSelectedRetro),
+    [selectedPlanet, selectedDignity, isSelectedRetro]
+  );
 
   return (
     <div className="space-y-5">
@@ -374,10 +420,25 @@ export function NatalChartPanel({
               </span>
             </div>
 
+            {/* Plain-Language One-Line Summary */}
+            <div className="rounded-xl surface-elevated border border-[var(--accent-brand)]/35 px-3.5 py-2.5 space-y-1">
+              <div className="text-[10.5px] font-bold tone-brand tracking-wider">一句白話看懂</div>
+              <p className="text-xs sm:text-[13px] leading-[1.8] text-[var(--text-main)]">
+                {plainReading.oneLineVerdict}
+              </p>
+            </div>
+
             {selectedDignity && (
               <div className="text-[11.5px] leading-relaxed surface-elevated rounded-xl px-3 py-2 border-l-2 border-[var(--accent-gold)]">
                 <strong className="tone-gold">古典尊貴判讀：</strong>
                 {selectedDignity.plainComment}
+              </div>
+            )}
+
+            {plainReading.retroNote && (
+              <div className="text-[11.5px] leading-relaxed surface-elevated rounded-xl px-3 py-2 border-l-2 border-[var(--accent-cinnabar)]">
+                <strong className="tone-cinnabar">逆行（℞）白話翻譯：</strong>
+                {plainReading.retroNote}
               </div>
             )}
 
@@ -386,14 +447,30 @@ export function NatalChartPanel({
               {selectedPlanet.plainMeaning}
             </p>
 
-            <div className="text-xs text-[var(--text-muted)] leading-relaxed surface-elevated rounded-xl p-3">
-              <strong className="text-[var(--text-main)]">第 {selectedPlanet.house} 宮場景：</strong>
-              {ASTRO_HOUSES_DB[selectedPlanet.house]?.domain}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11.5px]">
+              <div className="surface-elevated rounded-xl p-2.5 space-y-1 border border-[var(--border-subtle)]">
+                <div className="font-bold tone-indigo text-[10.5px]">日常感受場景</div>
+                <p className="leading-[1.75] text-[var(--text-secondary)]">{plainReading.dailyScene}</p>
+              </div>
+              <div className="surface-elevated rounded-xl p-2.5 space-y-1 border border-[var(--border-subtle)]">
+                <div className="font-bold tone-jade text-[10.5px]">順手微調建議</div>
+                <p className="leading-[1.75] text-[var(--text-secondary)]">{plainReading.growthTip}</p>
+              </div>
+            </div>
+
+            <div className="text-xs text-[var(--text-muted)] leading-relaxed surface-elevated rounded-xl p-3 space-y-1">
+              <div>
+                <strong className="text-[var(--text-main)]">第 {selectedPlanet.house} 宮場景（{plainReading.houseScene}）：</strong>
+                {ASTRO_HOUSES_DB[selectedPlanet.house]?.domain}
+              </div>
               {ASTRO_HOUSES_DB[selectedPlanet.house]?.practicalNote && (
-                <span className="block mt-1 opacity-90">
+                <span className="block opacity-90">
                   ▸ {ASTRO_HOUSES_DB[selectedPlanet.house].practicalNote}
                 </span>
               )}
+              <div className="pt-1 text-[11px] tone-gold font-medium">
+                自我檢核問句：{plainReading.houseQuestion}
+              </div>
             </div>
 
             {ASTRO_SIGNS_DB[selectedPlanet.sign] && (
@@ -471,24 +548,33 @@ export function NatalChartPanel({
             {/* Live Connected Aspects for Selected Planet */}
             {selectedPlanetAspects.length > 0 && (
               <div className="pt-2 border-t border-[var(--border-subtle)] space-y-1.5">
-                <div className="text-[11px] font-bold tone-gold">
-                  與【{selectedPlanet.name}】相連的相位（{selectedPlanetAspects.length} 組）
+                <div className="flex flex-wrap items-center justify-between gap-1">
+                  <div className="text-[11px] font-bold tone-gold">
+                    與【{selectedPlanet.name}】相連的相位（{selectedPlanetAspects.length} 組）
+                  </div>
+                  <span className="text-[10px] text-[var(--text-muted)]">
+                    合＝放大｜三分／六分＝順手｜四分／二分＝磨練
+                  </span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  {selectedPlanetAspects.map((asp, i) => (
-                    <span
-                      key={i}
-                      className={`text-[10.5px] px-2 py-0.5 rounded-full font-semibold ${
-                        asp.nature === "和諧"
-                          ? "pill-jade"
-                          : asp.nature === "張力"
-                          ? "pill-cinnabar"
-                          : "pill-gold"
-                      }`}
-                    >
-                      {asp.planetA} {asp.type} {asp.planetB}（{asp.orb}°）
-                    </span>
-                  ))}
+                  {selectedPlanetAspects.map((asp, i) => {
+                    const guide = ASPECT_PLAIN_GUIDE[asp.type];
+                    return (
+                      <span
+                        key={i}
+                        title={`${asp.type}：${guide.shortFeel} — ${guide.tip}`}
+                        className={`text-[10.5px] px-2 py-0.5 rounded-full font-semibold ${
+                          asp.nature === "和諧"
+                            ? "pill-jade"
+                            : asp.nature === "張力"
+                            ? "pill-cinnabar"
+                            : "pill-gold"
+                        }`}
+                      >
+                        {asp.planetA} {asp.type} {asp.planetB}（{asp.orb}° · {guide.shortFeel}）
+                      </span>
+                    );
+                  })}
                 </div>
               </div>
             )}
@@ -633,33 +719,25 @@ export function NatalChartPanel({
                     <div className="font-serif-editorial font-bold text-sm tone-cinnabar">
                       壹 · 命盤定調與核心人格架構
                     </div>
-                    <p className="editorial-prose text-[var(--text-main)]/92">
-                      {deep.masterCommentary.coreIdentity}
-                    </p>
+                    {renderStructuredCommentary(deep.masterCommentary.coreIdentity)}
                   </div>
                   <div className="antique-frame rounded-xl p-4 space-y-1.5">
                     <div className="font-serif-editorial font-bold text-sm tone-gold">
                       貳 · 事業變現與福點天賦賽道
                     </div>
-                    <p className="editorial-prose text-[var(--text-main)]/92">
-                      {deep.masterCommentary.careerAndWealth}
-                    </p>
+                    {renderStructuredCommentary(deep.masterCommentary.careerAndWealth)}
                   </div>
                   <div className="antique-frame rounded-xl p-4 space-y-1.5">
                     <div className="font-serif-editorial font-bold text-sm tone-indigo">
                       參 · 內在張力與破局防禦開關
                     </div>
-                    <p className="editorial-prose text-[var(--text-main)]/92">
-                      {deep.masterCommentary.tensionAndBreakthrough}
-                    </p>
+                    {renderStructuredCommentary(deep.masterCommentary.tensionAndBreakthrough)}
                   </div>
                   <div className="antique-frame rounded-xl p-4 space-y-1.5">
                     <div className="font-serif-editorial font-bold text-sm tone-jade">
                       肆 · 當前法達星限 × 流年運勢校準
                     </div>
-                    <p className="editorial-prose text-[var(--text-main)]/92">
-                      {deep.masterCommentary.timingGuidance}
-                    </p>
+                    {renderStructuredCommentary(deep.masterCommentary.timingGuidance)}
                   </div>
                 </div>
 

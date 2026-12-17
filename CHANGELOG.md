@@ -2,6 +2,17 @@
 
 本專案遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 規範與語意化版本精神，記錄所有重大架構演進、資料庫擴充、UI/UX 升級與修復。
 
+## [v11.97] - 2026-12-17
+
+### Improved — Plain-Language Astrology Interpretations & Text Diversity
+- **Added Plain-Language Astrology Reading Bank (`src/lib/data/astroPlainReadingDB.ts`)**:
+  - Added everyday-language Traditional Chinese explanations for all 10 planets + True North Node (2 varied daily-life scenes, 2 practical growth tips, and tailored retrograde notes each), 12 houses (short everyday arena + self-reflection question), 5 major aspects, dignity metaphors, and varied master-commentary opening pools.
+  - Added deterministic `buildDynamicPlanetReading(planet, dignity, isRetro)` synthesizer so every planet inspection card blends sign element, house arena, dignity tier, and retrograde state with natural textual variety.
+- **Upgraded Focused Planet Inspector & Aspect Chips (`NatalChartPanel.tsx`)**:
+  - Added a dedicated 「一句白話看懂」 summary callout, a 2-column 「日常感受場景／順手微調建議」 block, retrograde (℞) plain-language translation, house self-check question, and inline aspect intuition tags (e.g., `兩股力量綁在一起放大`, `天生順手通道`, `兩邊互拉產生的推進力`).
+- **Enhanced Master Commentary Readability & Diversity (`astroDeepAnalysisEngine.ts`, `NatalChartPanel.tsx`)**:
+  - Split inline bracketed commentary sections (`【優勢明牌】`, `【結構盲點】`, `【結構代價】`, `【結構張力】`, `【直斷結論】`) into scannable pill-tagged blocks and rotated opening phrases deterministically by chart coordinates to reduce repetitive phrasing.
+
 ## [v11.96] - 2026-12-17
 
 ### Fixed — Astrology Chart Data Sync, Unified Dignity Scoring & Tab Consistency

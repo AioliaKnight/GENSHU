@@ -18,6 +18,7 @@ import {
   describeWeakDignityCareerRisk,
 } from "../data/astroLotsAndHousesDB";
 import { norm360 } from "../utils/astroCore";
+import { COMMENTARY_OPENERS } from "../data/astroPlainReadingDB";
 
 export type TraditionalPlanetKey =
   | "Sun"
@@ -793,20 +794,20 @@ export function buildAstroDeepAnalysis(
     coreIdentity: `【優勢明牌】${chart.bigThreeSummary} 本命屬「${lunarPhase.name}」，${lunarPhase.insight} ${chartRuler.summary}${
       finalDispositor ? ` 全盤能量收束於定位核心【${finalDispositor}】，目標感集中。` : ""
     } 【結構盲點】月亮落【${chart.moonSign}】，${moonEd.moonTruth} 【直斷結論】${bigThreeVerdict}`,
-    careerAndWealth: `【優勢明牌】天頂落【${chart.midheavenSign} ${chart.midheavenDegree}°】，${mcCareerNote} 精神點 ⊙ 落第 ${sData.house} 宮、福點 ⊗ 落第 ${fData.house} 宮；先天尊貴最強的【${strongestDignity.symbol}${strongestDignity.name}（${strongestDignity.statusTag}・第 ${strongestDignity.house} 宮）】${
+    careerAndWealth: `【優勢明牌】天頂落【${chart.midheavenSign} ${chart.midheavenDegree}°】，${mcCareerNote} 精神點 ⊙ 落第 ${sData.house} 宮（你最能主動發力的志業方向）、福點 ⊗ 落第 ${fData.house} 宮（最容易順勢接到資源與回報的地方）；先天尊貴最強的【${strongestDignity.symbol}${strongestDignity.name}（${strongestDignity.statusTag}・第 ${strongestDignity.house} 宮）】${
       tightestHarmony
-        ? `配【${tightestHarmony.planetA} ${tightestHarmony.type} ${tightestHarmony.planetB}（容許度 ${tightestHarmony.orb}°）】`
-        : ""
-    }是你最省力的核心武器。【結構代價】${weakCareerRisk} 【直斷結論】把主攻火力集中在第 ${sData.house} 宮專業輸出，並從第 ${fData.house} 宮變現，切忌用短板去跟別人硬拚。`,
+        ? `搭配【${tightestHarmony.planetA} ${tightestHarmony.type} ${tightestHarmony.planetB}（容許度 ${tightestHarmony.orb}°）】——${COMMENTARY_OPENERS.harmony[(ascIdx + sData.house) % COMMENTARY_OPENERS.harmony.length]}`
+        : "是你最省力、最容易打出代表作的核心王牌。"
+    } 【結構代價】${weakCareerRisk} 【直斷結論】把主攻火力集中在第 ${sData.house} 宮累積專業，再從第 ${fData.house} 宮變現，少用自己的短板去跟別人的主場硬拚。`,
     tensionAndBreakthrough: `【結構張力】${
       tightestTension
-        ? `全盤最真實的摩擦點落在【${tightestTension.planetA} ${tightestTension.type} ${tightestTension.planetB}（容許度 ${tightestTension.orb}°）】，${tightestTension.note}這正是你人生反覆觸發的核心慣性劇本，看懂就能提早改寫。`
-        : "全盤雖少劇烈刑沖，反面代價則是容易因順遂而缺少危機感，主動設定挑戰目標反而更能激發潛能。"
+        ? `全盤最明顯的摩擦點落在【${tightestTension.planetA} ${tightestTension.type} ${tightestTension.planetB}（容許度 ${tightestTension.orb}°）】，${tightestTension.note}${COMMENTARY_OPENERS.tension[(ascIdx + fData.house) % COMMENTARY_OPENERS.tension.length]}`
+        : "全盤雖少劇烈刑沖，平時推進相對順暢；只要刻意為自己設定有挑戰性的里程碑，就不容易陷入舒適圈停滯。"
     } 【逆行與宗派】${
       retroPlanets.length > 0
-        ? `本命帶 ${retroPlanets.length} 顆逆行行星（${retroPlanets.join("、")}），好處是思想獨立不隨波逐流，代價是前期常因反覆校驗而慢半拍。`
-        : "本命無逆行行星，好處是決斷快、行動直爽，代價是容易少了二次複核就衝太快。"
-    } 依${sect.type === "diurnal" ? "日生盤" : "夜生盤"}宗派法則，【${sect.maleficContrary}】是你最須設停損線的凶星破口。【直斷結論】把這組刑沖張力導入具挑戰性的高難度專案，能直接轉化為長期成就引擎。`,
+        ? `本命帶 ${retroPlanets.length} 顆逆行行星（${retroPlanets.join("、")}），${COMMENTARY_OPENERS.retroSome[(ascIdx + retroPlanets.length) % COMMENTARY_OPENERS.retroSome.length]}`
+        : `本命無逆行行星，${COMMENTARY_OPENERS.retroNone[(ascIdx + sData.house) % COMMENTARY_OPENERS.retroNone.length]}`
+    } 依${sect.type === "diurnal" ? "日生盤" : "夜生盤"}宗派法則，【${sect.maleficContrary}】是你最須先設好界線與緩衝的地方。【直斷結論】把內在拉鋸轉成有明確終點的專案目標，壓力就會直接變成你的護城河。`,
     timingGuidance: `【流運定調】依波斯古典「法達星限（Firdaria）」，實歲約 ${currentAge} 歲正行【${currentMajor.symbol}${currentMajor.zhName}主限（${currentMajor.startAge}–${currentMajor.endAge} 歲）】${
       currentSub ? `×【${currentSub.symbol}${currentSub.zhName}次限】` : ""
     }，主旋律為「${currentMajor.theme}」。【本命實況】${firdariaConditionNote} 【直斷結論】交叉比對希臘年主星小限與印度吠陀大運，三者同向即放大攻勢，方向分歧則先小步試水。`,
