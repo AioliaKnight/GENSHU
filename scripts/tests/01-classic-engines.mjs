@@ -1696,9 +1696,9 @@ export async function run(ctx) {
       bundle.markdownPrompt.includes("流年 × 原局逐柱碰撞事實層"),
       "AI Export Markdown must include strictly separated +rel. Transit×Natal collision block"
     );
-    // Verify Three-Convention Time Variance audit on a boundary-crossing birth (Hong Kong 114.17E -> -23.3m offset at 01:10 crosses 丑->早子)
+    // Verify Three-Convention Time Variance audit on a boundary-crossing birth (Hong Kong 114.17E -> -23.3m lon + 14.7m EoT = -8.6m net offset at 01:05 crosses 丑->早子)
     const { computeTrueSolarTime } = await import("@/lib/engines/trueSolarTime");
-    const boundaryTst = computeTrueSolarTime("1991-10-18", "01:10", 114.17, 8, 22.32);
+    const boundaryTst = computeTrueSolarTime("1991-10-18", "01:05", 114.17, 8, 22.32);
     assert.equal(boundaryTst.conventionVariance?.hourPillarVaries, true, "Boundary-crossing birth must flag hourPillarVaries=true");
 
     // v12.37: Verify combined BaZi + ZiWei thick-chart pack (v2.2), palace-specific ZiWei self-hua & 3-layer overlay, and BaZi luck drilldown
