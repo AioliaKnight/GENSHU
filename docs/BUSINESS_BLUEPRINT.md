@@ -1,7 +1,7 @@
 # GENSHU · 玄樞｜完整商業藍圖、全站架構盤點、市場競品與募資計畫書（Business Blueprint v3.0）
 
 > **文件定位**：面向創辦人戰略決策、策略合作夥伴與早期投資人（Angel / Pre-Seed / Seed）之機構級商業營運、產品架構與募資計畫書  
-> **對應基準**：GENSHU · 玄樞 `v12.107`（`package.json 12.1.97`｜Next.js 16.5.1 × React 19.1 × TypeScript 5.8 × Tailwind CSS 4.3｜**96 座確定性推演引擎**｜**98 座已稽核古典與白話詞庫模組 3,183.0 KB / 48,723 行**｜**117 座介面面板元件**｜**27 個公開 SEO/GEO 路由 × 16 個 API 端點**｜**活盤實驗室 40 題沉浸式心理校準儀式**｜**全站宋瓷四窯旗艦包裝與白話術語轉譯系統**）  
+> **對應基準**：GENSHU · 玄樞 `v12.115`（`package.json 12.1.105`｜Next.js 16.5.1 × React 19.1 × TypeScript 5.8 × Tailwind CSS 4.3｜**96 座確定性推演引擎**｜**98 座已稽核古典與白話詞庫模組 3,183.0 KB / 48,723 行**｜**117 座介面面板元件**｜**27 個公開 SEO/GEO 路由 × 16 個 API 端點**｜**活盤實驗室 40 題沉浸式心理校準儀式**｜**全站宋瓷四窯旗艦包裝與白話術語轉譯系統**）  
 > **關聯文件**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌識別指南 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [活盤理論與模型架構 (`LIVING_CHART_THEORY_AND_ARCHITECTURE.md`)](./LIVING_CHART_THEORY_AND_ARCHITECTURE.md) ｜ [12 頁募資簡報講稿 (`PITCH_DECK_SCRIPT.md`)](./PITCH_DECK_SCRIPT.md) ｜ [技術架構總覽 (`ARCHITECTURE.md`)](../ARCHITECTURE.md) ｜ [全平台登入・金流・App 落地規劃 (`PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)
 
 ---
@@ -13,7 +13,7 @@
 ### 為什麼現在是投資 GENSHU 的非對稱時間點？
 
 1. **零融資即完成機構級全棧資產（已跨過最昂貴的研發驗證期）**：
-   - 在尚未動用外部資金前，團隊已獨立建成完整純 TypeScript 確定性運算底座：**96 座推演引擎**、**98 座已通過離線稽核的原典與詞庫模組（3,183.0 KB、48,723 行）**、**117 座模組化面板元件**、**27 個公開靜態／混合路由（含 20 座 canonical 專館）**、**16 個後端與機器可讀 API（含 `/api/mcp`、`/llms.txt`、`/llms-full.txt`）**。
+   - 在尚未動用外部資金前，團隊已獨立建成完整純 TypeScript 確定性運算底座：**96 座推演引擎**、**98 座已通過離線稽核的原典與詞庫模組（3,183.0 KB、48,723 行）**、**118 座模組化面板元件**、**27 個公開靜態／混合路由（含 20 座 canonical 專館）**、**16 個後端與機器可讀 API（含 `/api/mcp`、`/llms.txt`、`/llms-full.txt`）**。
    - **本輪募資無須拿來賭「產品做不做得出來」**，而是 100% 投入收費閉環、用戶增長飛輪、雙平台原生 App 與跨區規模化。
 2. **反共識的極致單位經濟（Zero-Token 92%–96% 軟體毛利）**：
    - 市面湧現大量 AI 套殼算命 App，本質為 LLM Prompt 包裝：每百萬次推演皆須向模型大廠支付高昂 Token 成本，且同一生辰反覆詢問常出現干支算錯、節氣漂移與前後矛盾。

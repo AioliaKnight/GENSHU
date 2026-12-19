@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.115] - 2026-12-20
+### Brand Tone Alignment & Internal Documentation Synchronization
+- **Unified User-First Brand Tone (`BRAND_CIS.md`, `README.md`)**: Aligned brand positioning, archetype (`清醒的同行者 × 古典白話翻譯者`), tagline (`把千年曆法，整理成一本讀得懂的人生參照`), and editorial voice spectrum around practical real-life value and East × West clarity rather than aesthetics self-praise, and codified the UI Copy Declutter & Anti-Jargon policy.
+- **Full Internal Docs Ground-Truth Sync (`AGENTS.md`, `docs/AI_DEVELOPER_GUIDE.md`, `docs/BUSINESS_BLUEPRINT.md`, `docs/PITCH_DECK_SCRIPT.md`, `docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`)**: Synchronized all internal specs to `v12.115` (`package.json 12.1.105`, 96 engines, 98 audited DBs / `3,183.0 KB` / `48,723 lines`, 118 panels, 27 public SEO/GEO routes), replaced stale DB counts (`67`/`69`/`76` → `98`), and documented `v12.108–v12.114` milestones (WuXing Kinetic Observatory, Spirit Companion cross-page sync, Mobile `dvh`/sub-dock ergonomics, and UI copy declutter).
+
 ## [v12.114] - 2026-12-20
 ### Brand Page User-Value Content Upgrade
 - **Replaced Aesthetics Section with Practical Value (`src/components/brand/BrandPageClient.tsx`)**: Replaced Section 05 (`設計語言`) with `05 · 實際用途` showcasing 5 concrete everyday scenarios (`BRAND_IDENTITY.lifestyleMoments`: career crossroads, understanding partners/colleagues, evening reflection, learning metaphysics, daily rituals) plus a clear side-by-side breakdown of what Eastern 5 systems (timing, life cycles, spatial context) vs. Western 5 systems (inner motivation, energy cadence, emotional clarity) actually answer for users.

@@ -1,6 +1,6 @@
 # GENSHU · 玄樞
 
-**人類原廠使用說明書｜東西十脈科學與古典交叉論證平台**  
+**把千年曆法，整理成一本讀得懂的人生參照｜天文實算 × 東西十脈自我覺察平台**  
 *The Human Operating Manual — East-West Scientific & Classical Synthesis*  
 **正式官網**：[https://www.genshu.app/](https://www.genshu.app/)
 

@@ -9,7 +9,7 @@
 
 ## 0. 品牌宣言與差異化定位（Brand Manifesto & Positioning）
 
-在演算法與資訊過載的時代，人們並不缺少更多預測，而是缺少一面能讓自己安靜下來、看清此刻位置的鏡子。**GENSHU · 玄樞**以「**零 AI 幻覺（Zero AI Hallucination）**」的確定性天文實算為骨、以當代策展設計與跨文化知識工程為翼，重新定義新世代的自我覺察體驗：
+**GENSHU · 玄樞**把千年天文曆法與東西方十套命理體系，整理成一本現代人真正讀得懂、用得上的人生參照。我們以「**零 AI 幻覺（Zero AI Hallucination）**」的確定性天文實算為骨，將實際生活場景（轉職抉擇、關係合盤、流年節奏與自我校準）放在視覺美學之前，重新定義新世代的自我覺察體驗：
 
 1. **零 AI 幻覺的確定性天文底座（Zero-Hallucination Deterministic Core）**：以純 TypeScript 運算核心結合 NASA VSOP87 星曆、秒級真太陽時與歷史夏令時校準，毫秒級推演本命盤、四柱八字、紫微飛星與星盤行運；相同生辰無論何時重逢皆 100% 一致重現，且單次推演邊際成本趨近於零。
 2. **東西十脈 × 98 座跨文化原典語意體系**：完整結構化 98 座東西方經典與白話解讀庫（即時統計見 `src/lib/data/kbManifest.generated.ts`），將喜用神、五行氣場、飛星四化、行星相位與人類圖內在權威，轉譯為直白、有分寸且能落實於日常的現代語言，兼具繁中、英、日跨語系延展潛力。
@@ -26,14 +26,14 @@
 - **主從結構（左右並排式）**：英文 `GENSHU` 為主（全大寫 `Cinzel` 碑銘體）、中文 `玄樞` 為輔（`Noto Serif TC` 宋版明朝體），中間以茶金細點 `·` 銜接；歷史名稱 `天機玄樞` 僅保留於檢索別名與歷史紀錄。
 - **正式品牌網域（Official Domain）**：`https://www.genshu.app/`（旗艦完整版主站；單品垂直應用預留子網域 `tarot.genshu.app`、`bazi.genshu.app`、`ziwei.genshu.app`）。
 - **對外命名紀律**：所有消費者介面、行銷素材、簡報與應用程式商店一律使用 `GENSHU · 玄樞` 或 `GENSHU`，不對外露出舊開發代號 `MingLi Studio`（僅保留於既有程式碼儲存庫名稱）。
-- **核心標語（Tagline）**：GENSHU｜在光影與星曆之間，讀懂你的天賦出廠手冊
+- **核心標語（Tagline）**：GENSHU｜把千年曆法，整理成一本讀得懂的人生參照
 - **英文副標**：*Architecture of Self, Illuminated — East-West Dual-Mirror Synthesis*
-- **品牌原型（Brand Archetype）**：**智者（The Sage）× 策展工匠（The Artisan Curator）**——清醒、克制、溫潤、有據可查。我們不扮演神祕莫測的算命師，也不迎合速食流量的綜藝占卜，而是站在平視的角度陪使用者讀懂自己的結構與節奏。
+- **品牌原型（Brand Archetype）**：**清醒的同行者（The Candid Peer）× 古典翻譯者（The Modern Interpreter）**——平實、有據、實用、不賣弄。我們不扮演神祕莫測的算命師，也不在對外溝通中過度自誇排版美學，而是把焦點放在「幫使用者看懂自己的底色、時機與選擇」。
 
 ### 1.2 品牌故事與核心隱喻
-> 每個人來到這個世界時，都帶著一組獨一無二的出廠參數——如同每件器物各有釉色紋理，每座建築各有採光角度。在高速運轉的日常裡，真正稀缺的從來是多餘雜訊之外，一段能安靜下來、看清自己此刻位置的留白。
+> 每個人出生時，都帶著各自不同的性格質地與能量步調。當生活迎來轉職、感情、合作或低潮的轉折點，我們真正想找的，不是一句武斷的預言，而是一份能幫自己看清現況與方向的實用參照。
 >
-> **GENSHU（玄樞）**是一座為現代生活者打造的隨身光影美術館。我們以秒級真太陽時與實算天文星曆為骨架，將 98 座東西方經典化為清澈溫潤的當代語言，讓東方五脈（外在季節與環境風向）與西方五脈（內在潮汐與能量狀態）並肩置於同一道光束下。**你的出生時刻，就像一件精密器物隨附的天賦出廠手冊**——讀懂自己，就像翻開一本只為你印製的生活散文集。
+> **GENSHU（玄樞）**以秒級真太陽時與實算天文星曆為基礎，將 98 座東西方經典轉寫成自然流暢的現代白話——東方五脈幫你看清外在時機與格局，西方五脈幫你照見內在需求與心理節奏，再透過活盤實驗室隨你的真實生活持續校準。命盤替你看清起點與風向，而真正的選擇權始終握在你手裡。
 
 ### 1.2.1 五大品牌核心主張（Five Philosophy Pillars）
 1. **時間的精密刻度（Astronomical Precision）**：以秒級真太陽時、歷史夏令時與實算星曆為底盤，確保相同生辰在任何時間與裝置皆精準一致。
@@ -80,7 +80,7 @@ GENSHU 尊重傳統五術的清醒位階——**「一命二運三風水，四�
    > **GENSHU · 玄樞** 定位為 AI 時代「零 AI 幻覺」的東西十脈自我覺察基礎設施。相較於依賴生成式模型、排盤易漂移且長期承擔 Token 成本的同業，我們全棧自研純 TypeScript 確定性天文與術數核心，結合 98 座結構化原典與白話敘事庫，在零 LLM 邊際成本下實現高毛利運作（目標 92%–96%），並以宋代汝窯青瓷 × 侘寂留白美學建立高辨識度。產品端透過免費總論與日常靈獸定心陪伴拉動留存，向上承接 Pro 個人訂閱、Master 顧問工作台、五行文創實體化與 `/api/mcp` 生態授權，打造從自我覺察到決策陪伴的完整商業閉環。
 
 4. **英文國際標準版（Global Press / App Store / Investor Bio）**
-   > **GENSHU** is *The Human Operating Manual* — a deterministic East-West self-awareness studio built with zero AI hallucination. From a single birth timestamp, GENSHU runs true-solar-time and NASA ephemeris calculations across ten classical Eastern and Western systems (BaZi, Zi Wei Dou Shu, Western Astrology, Human Design, Tarot, I Ching, Kabbalah, and Runes), translating 69 structured canons into clear, candid, everyday guidance — illuminating both your natural strengths and the blind spots to watch out for, inside a serene Song-dynasty celadon gallery interface.
+   > **GENSHU** is *The Human Operating Manual* — a deterministic East-West self-awareness studio built with zero AI hallucination. From a single birth timestamp, GENSHU runs true-solar-time and NASA ephemeris calculations across ten classical Eastern and Western systems (BaZi, Zi Wei Dou Shu, Western Astrology, Human Design, Tarot, I Ching, Kabbalah, and Runes), translating 98 structured canons into clear, candid, everyday guidance — illuminating both your natural strengths and the blind spots to watch out for, with complete on-device privacy.
 
 5. **對外溝通四大核心錨點（Always Lead With）**
    - **定位先行**：永遠以「天賦出廠手冊／東西十脈自我覺察平台」自我介紹，不稱呼自己為「算命網站」或「AI 占卜」。
@@ -243,7 +243,9 @@ GENSHU 尊重傳統五術的清醒位階——**「一命二運三風水，四�
 ## 4. EI 編輯與語調識別（Editorial & Voice Identity）
 
 ### 4.1 品牌語氣光譜（Voice & Tone Spectrum）
-**當代美術館策展人 × 溫潤古典學者 × 清醒專業顧問**（Warm Peer × Editorial Authority）：
+**清醒的同行者 × 古典白話翻譯者 × 實用決策參照**（Candid Peer × Practical Clarity）：
+- **用途優先於美學自述**：面向使用者的品牌介紹與產品文案，永遠先講「能幫你解決什麼真實問題（轉職、合盤、流年節奏、自我校準）」與「東方五脈 × 西方五脈各自回答什麼」，不以「為什麼這裡這麼安靜」或過度渲染介面美學作為對外賣點。
+- **介面文案減法與零雜訊紀律（v12.112+）**：消費端介面不曝光無關的內部數據與系統規格（例如靈獸小劇場 36 齣／閒聊 45 則數量、心情剩餘配額分數、確定性引擎、貝氏校準、Confounder、MOAT／技術護城河等內部術語），讓閱讀與對話保持乾淨直覺。
 - **清醒而不冷漠**：客觀呈現結構與趨勢，同時理解讀者在現實生活裡的壓力與掙扎。
 - **直白而不宿命**：好處講得有根據，缺點與地雷講得夠明白，並永遠給出具體可執行的避雷做法。
 - **博學而不賣弄**：背後站著 98 座古典原典，端到讀者眼前的始終是流暢易讀的當代白話。

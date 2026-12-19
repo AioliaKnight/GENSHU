@@ -156,3 +156,12 @@
 | **養成里程碑** | `daily_full_day` | 書房日課滿貫 | 單日完成摸頭、點心、笑話、抽籤與定心儀式各至少 1 次 |
 | **養成里程碑** | `bond_lv3` | 靈犀伴讀契 | 靈獸默契值累積達 60（升級至 Lv.3 靈犀伴讀） |
 | **養成里程碑** | `bond_lv5` | 千年靈契成 | 靈獸默契值累積達 300（滿級 Lv.5 千年靈契） |
+
+---
+
+## 7. 跨頁同步、出現位置配置與介面減法規範（v12.110 – v12.115）
+
+1. **單一主角配置（消除 `/home` 雙重靈獸衝突）**：`/home` 由 `CompanionDockCard`（錨點 `#spirit-sanctuary`）擔任唯一主要靈獸互動席，搭配 Hero 區同步顯示當值靈獸；`DailyBriefingCard.tsx` 移除重複靈獸插畫，改為低干擾羅盤印章徽記。
+2. **跨頁選擇即時同步**：`GenshuMascotScene.tsx` 支援 `preferredMascot?: MascotId`；`AppHomeClient.tsx` 切換靈獸時同步寫入 `genshu_active_mascot_v1` 並派發 `genshu:mascot-sync` 自訂事件。
+3. **活盤實驗室低干擾陪伴條（`LivingChartSpiritStrip.tsx`）**：掛載於 `/living-chart` 頁尾導覽內，依四大階段（`radar` / `pulse` / `checkup` / `explore`）提供對應陪伴語、持久化收合狀態（`genshu_living_spirit_collapsed_v1`）與返回 `/home#spirit-sanctuary` 連結。
+4. **對話介面減法紀律**：按鈕與小劇場卡片禁止露出內部題庫／對話數量（如 `45 則`、`36 齣`、`第 X/36 齣`）或心情剩餘配額分數，讓對話氣泡與陪伴感維持清爽直覺。
