@@ -2,6 +2,10 @@ import { NextResponse } from "next/server";
 import { runUnifiedAnalysis } from "@/lib/engines";
 import { buildAiPromptBundle, type AiExportScope } from "@/lib/engines/aiChartExportEngine";
 import {
+  rectifyBirthShichenByEvents,
+  resolveSolarDatesFromFourPillars,
+} from "@/lib/engines/baziReverseAndRectifyEngine";
+import {
   apiErrorResponse,
   checkRateLimit,
   parseJsonBody,
@@ -27,6 +31,33 @@ export async function POST(request: Request) {
   }
 
   const body = parsed.data;
+
+  // Optional taibu-style deterministic sub-tool modes
+  if (body.mode === "pillars-resolve") {
+    const res = resolveSolarDatesFromFourPillars({
+      yearGZ: String(body.yearGZ || ""),
+      monthGZ: String(body.monthGZ || ""),
+      dayGZ: String(body.dayGZ || ""),
+      hourGZ: String(body.hourGZ || ""),
+      startYear: typeof body.startYear === "number" ? body.startYear : 1900,
+      endYear: typeof body.endYear === "number" ? body.endYear : 2100,
+    });
+    return NextResponse.json(res, { headers: rl.headers });
+  }
+
+  if (body.mode === "rectify-shichen") {
+    const date = String(body.date || "").trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      return apiErrorResponse(400, "定盤模式需提供 YYYY-MM-DD 格式出生日期", rl.headers);
+    }
+    const gender = body.gender === "female" ? "female" : "male";
+    const eventYears = Array.isArray(body.eventYears)
+      ? body.eventYears.map((y: unknown) => Number(y)).filter((n: number) => Number.isFinite(n))
+      : [];
+    const report = rectifyBirthShichenByEvents({ date, gender, eventYears });
+    return NextResponse.json(report, { headers: rl.headers });
+  }
+
   const valid = validateBirthInput(body.birthInput ?? body);
   if (!valid.ok) {
     return apiErrorResponse(400, `生辰輸入無效：${valid.error}`, rl.headers);

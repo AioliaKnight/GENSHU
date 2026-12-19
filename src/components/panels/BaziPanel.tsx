@@ -37,6 +37,7 @@ const BaziInteractionsCard = dynamic(
 import { BaziPillarMatrixSection } from "@/components/panels/bazi/BaziPillarMatrixSection";
 import { BaziTenGodAndFacetsSection } from "@/components/panels/bazi/BaziTenGodAndFacetsSection";
 import { BaziClassicalBooksCard } from "@/components/panels/bazi/BaziClassicalBooksCard";
+import { BaziReverseAndRectifyCard } from "@/components/panels/bazi/BaziReverseAndRectifyCard";
 import { BaziYongShenTreeCard } from "@/components/panels/bazi/BaziYongShenTreeCard";
 import { BaziFiveSchoolAuditCard } from "@/components/panels/bazi/BaziFiveSchoolAuditCard";
 import { BaziBenchmarkDomainLedgerCard } from "@/components/panels/bazi/BaziBenchmarkDomainLedgerCard";
@@ -1554,6 +1555,9 @@ export function BaziPanel({
 
             {/* Classical Books 3-Tab Interactive Reader: 《窮通寶鑑》120 調候 × 《三命通會》120 論日時 × 《滴天髓》十干真義 */}
             <BaziClassicalBooksCard bazi={bazi} />
+
+            {/* Four-Pillar Reverse Date Lookup & 12-Shichen Event Rectifier Workbench */}
+            <BaziReverseAndRectifyCard bazi={bazi} />
               </div>
             )}
           </m.div>

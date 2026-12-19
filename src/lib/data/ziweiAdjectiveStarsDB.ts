@@ -735,9 +735,41 @@ export const ZIWEI_SUIQIAN_12_DB: Record<string, ZiWeiTwelveGodEntry> = {
   病符: { name: "病符", group: "歲前十二神", polarity: "煞", tone: "indigo", shortTag: "作息調理", classicalEssence: "主精力滑坡與作息失衡提醒。", plainMeaning: "提醒別把日程塞到爆滿，維持規律睡眠、飲食清淡與適度運動最能穩住戰力。", actionTip: "拒絕超負荷排程，優先守住睡眠品質、飲食節制與每週運動量。" },
 };
 
+/**
+ * Classical 12-Branch Brightness Table for High-Impact ZiWei Adjective Stars
+ * (天姚、天刑、天喜、紅鸞、大耗、解神、截空、旬空、孤辰、寡宿、華蓋、咸池 十二宮廟旺平陷表)
+ * Branch order: 子、丑、寅、卯、辰、巳、午、未、申、酉、戌、亥
+ */
+const BRANCH_ORDER_12 = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"] as const;
+
+export const ZIWEI_ADJECTIVE_BRIGHTNESS_DB: Record<string, readonly string[]> = {
+  天姚: ["平", "平", "旺", "廟", "平", "陷", "平", "平", "旺", "廟", "平", "陷"],
+  天刑: ["平", "陷", "廟", "旺", "平", "陷", "平", "陷", "廟", "旺", "平", "陷"],
+  天喜: ["旺", "平", "廟", "旺", "平", "平", "旺", "平", "廟", "旺", "平", "平"],
+  紅鸞: ["廟", "平", "旺", "廟", "平", "平", "廟", "平", "旺", "廟", "平", "平"],
+  大耗: ["平", "陷", "平", "平", "陷", "平", "旺", "陷", "平", "平", "陷", "平"],
+  解神: ["旺", "平", "廟", "旺", "平", "平", "旺", "平", "廟", "旺", "平", "平"],
+  截空: ["平", "陷", "平", "平", "陷", "平", "平", "陷", "平", "平", "陷", "平"],
+  截路: ["平", "陷", "平", "平", "陷", "平", "平", "陷", "平", "平", "陷", "平"],
+  旬空: ["平", "平", "旺", "平", "平", "陷", "平", "平", "旺", "平", "平", "陷"],
+  孤辰: ["平", "平", "旺", "平", "陷", "平", "平", "平", "旺", "平", "陷", "平"],
+  寡宿: ["平", "陷", "平", "平", "平", "旺", "平", "陷", "平", "平", "平", "旺"],
+  華蓋: ["旺", "廟", "平", "平", "廟", "平", "平", "廟", "旺", "平", "廟", "平"],
+  咸池: ["旺", "平", "平", "旺", "平", "平", "旺", "平", "平", "旺", "平", "平"],
+};
+
+export function getAdjectiveStarBrightness(starName: string, earthlyBranch?: string): string | undefined {
+  if (!earthlyBranch) return undefined;
+  const row = ZIWEI_ADJECTIVE_BRIGHTNESS_DB[starName];
+  if (!row) return undefined;
+  const idx = BRANCH_ORDER_12.indexOf(earthlyBranch as (typeof BRANCH_ORDER_12)[number]);
+  return idx >= 0 ? row[idx] : undefined;
+}
+
 export interface PalaceAdjectiveDetail {
   entry: ZiWeiAdjectiveStarEntry;
   contextualReading: string;
+  brightness?: string;
 }
 
 export interface PalaceAdjectiveAndGodsSynthesis {
@@ -783,7 +815,8 @@ export function synthesizePalaceAdjectiveAndGods(
   const stars: PalaceAdjectiveDetail[] = (palace.adjectiveStars || []).map((name) => {
     const entry = getZiWeiAdjectiveMeta(name);
     const contextualReading = entry.palaceFocus?.[palaceKey] || entry.plainMeaning;
-    return { entry, contextualReading };
+    const brightness = getAdjectiveStarBrightness(name, palace.earthlyBranch);
+    return { entry, contextualReading, brightness };
   });
 
   const byCategory: Record<ZiWeiAdjectiveCategory, PalaceAdjectiveDetail[]> = {

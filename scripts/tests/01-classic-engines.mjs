@@ -2599,4 +2599,63 @@ export async function run(ctx) {
     }
     assert.equal(summaries.size, 12, "All 12 palaces must produce 12 distinct plainSummary readings");
   });
+
+  await test("88. Four-Pillar Reverse Date Lookup, 12-Shichen Event Rectifier, Pure-Fact Synastry & Adjective Brightness (v12.143)", async () => {
+    const {
+      resolveSolarDatesFromFourPillars,
+      rectifyBirthShichenByEvents,
+      analyzePureFactDualSynastry,
+    } = await import("@/lib/engines/baziReverseAndRectifyEngine");
+    const { getAdjectiveStarBrightness } = await import("@/lib/data/ziweiAdjectiveStarsDB");
+    const { calculateBazi } = await import("@/lib/engines/baziEngine");
+    const { calculateZiWei } = await import("@/lib/engines/ziweiEngine");
+
+    // 1. Reverse lookup for 1991-10-18 06:00 (辛未 戊戌 丁酉 癸卯)
+    const rev = resolveSolarDatesFromFourPillars({
+      yearGZ: "辛未",
+      monthGZ: "戊戌",
+      dayGZ: "丁酉",
+      hourGZ: "癸卯",
+      startYear: 1950,
+      endYear: 2050,
+    });
+    assert.equal(rev.isValidCombination, true);
+    assert.ok(rev.matches.some((m) => m.solarDate === "1991-10-18"), "Must recover 1991-10-18 from 辛未戊戌丁酉癸卯");
+
+    const badRev = resolveSolarDatesFromFourPillars({
+      yearGZ: "辛未",
+      monthGZ: "甲戌",
+      dayGZ: "丁酉",
+      hourGZ: "癸卯",
+    });
+    assert.equal(badRev.isValidCombination, false, "Invalid 五虎遁 month stem must be rejected");
+
+    // 2. 12-shichen event rectifier
+    const rect = rectifyBirthShichenByEvents({
+      date: "1991-10-18",
+      gender: "male",
+      eventYears: [2020, 2024],
+    });
+    assert.equal(rect.candidates.length, 12, "Must evaluate all 12 shichen");
+    assert.ok(rect.candidates.every((c) => c.eventSignals.length === 2 && c.ziweiMingBranch.length === 1));
+
+    // 3. Pure-fact BaZi × ZiWei dual synastry
+    const bA = calculateBazi(sampleInput);
+    const zA = calculateZiWei(sampleInput);
+    const inputB = { ...sampleInput, name: "合盤測試B", date: "1993-04-12", time: "14:20", gender: "female" };
+    const bB = calculateBazi(inputB);
+    const zB = calculateZiWei(inputB);
+    const syn = analyzePureFactDualSynastry(
+      { name: "甲", bazi: bA, ziwei: zA },
+      { name: "乙", bazi: bB, ziwei: zB }
+    );
+    assert.ok(syn.baziFacts.aSeesBDayMaster.includes("見乙"));
+    assert.equal(syn.ziweiMutualFlying.aMingToB.length, 4, "Must compute all 4 mutual flying SiHua A->B");
+    assert.equal(syn.ziweiMutualFlying.bMingToA.length, 4, "Must compute all 4 mutual flying SiHua B->A");
+
+    // 4. ZiWei adjective star brightness table
+    assert.equal(getAdjectiveStarBrightness("天姚", "卯"), "廟");
+    assert.equal(getAdjectiveStarBrightness("天刑", "寅"), "廟");
+    assert.equal(getAdjectiveStarBrightness("解神", "申"), "廟");
+  });
 }

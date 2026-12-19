@@ -45,6 +45,8 @@ const CURATED_REPOS = [
   { repo: "ziweiknows/ziwei-chart", domain: "紫微真太陽時排盤", camp: "東方古法", books: ["紫微斗數", "真太陽時"] },
   { repo: "jinchenma94/bazi-skill", domain: "八字經典典籍庫", camp: "東方古法", books: ["窮通寶鑑", "滴天髓", "三命通會", "淵海子平", "子平真詮"] },
   { repo: "DestinyLinker/MingLi-Bench", domain: "八字紫微評測基準", camp: "跨體系演算法", books: ["四柱八字", "紫微斗數"] },
+  { repo: "ChenJiangxi/BaziQA", domain: "17屆全球算命師大賽555題八字紫微評測基準（arXiv:2602.12889）", camp: "跨體系演算法", books: ["八字紫微合推基準", "23:00晚子時口徑"] },
+  { repo: "hhszzzz/taibu", domain: "太卜多術數確定性核心與細粒度 MCP（四柱反推・時辰定盤・純事實合盤）", camp: "跨體系演算法", books: ["四柱反推公曆", "十二時辰往事定盤", "純事實合盤"] },
   { repo: "hhszzzz/taibu", domain: "多術數排盤與占決", camp: "東方古法", books: ["六爻", "梅花易數", "奇門遁甲", "大六壬"] },
   { repo: "Brhiza/mingyu", domain: "全術數結構化引擎", camp: "東方古法", books: ["八字", "紫微", "奇門", "小六壬"] },
   { repo: "Horace-Maxwell/horosa-skill", domain: "玄學術數綜合工具", camp: "跨體系演算法", books: ["傳統術數體系"] },
