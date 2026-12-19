@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.116] - 2026-12-20
+### Official GENSHU Dual-Track Brand Voice System (Version C Core × Whimsical Warm Companions)
+- **Brand Voice Playbook (`docs/BRAND_VOICE_AND_TONE.md`, `BRAND_CIS.md`, `docs/README.md`, `docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`)**: Established GENSHU's official Dual-Track Voice Architecture — **Version C (Monocle 45% × Aesop 35% × O'right/Oringo 10% × CHANI 10%)** for brand, charts, living-chart analysis, subscriptions, and external media, paired with **Cute, Whimsical-Funny & Warm Companionship** for the Bookroom Spirit Trio.
+- **Live Copy Upgrade (`src/lib/brand.ts`, `src/components/brand/BrandPageClient.tsx`, `src/components/panels/living-chart/LivingChartSpiritStrip.tsx`)**: Upgraded core tagline & brand hero to crisp Version C (`準確的時間座標，決定你怎麼讀懂自己。`), reframed the `/brand` Spirit Trio intro around the deliberate calm-vs-quirky contrast, and rewrote the 4 `/living-chart` Spirit Strip whispers into playful, whimsical, warm companion lines.
+
 ## [v12.115] - 2026-12-20
 ### Brand Tone Alignment & Internal Documentation Synchronization
 - **Unified User-First Brand Tone (`BRAND_CIS.md`, `README.md`)**: Aligned brand positioning, archetype (`清醒的同行者 × 古典白話翻譯者`), tagline (`把千年曆法，整理成一本讀得懂的人生參照`), and editorial voice spectrum around practical real-life value and East × West clarity rather than aesthetics self-praise, and codified the UI Copy Declutter & Anti-Jargon policy.

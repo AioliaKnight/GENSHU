@@ -26,9 +26,9 @@
 - **主從結構（左右並排式）**：英文 `GENSHU` 為主（全大寫 `Cinzel` 碑銘體）、中文 `玄樞` 為輔（`Noto Serif TC` 宋版明朝體），中間以茶金細點 `·` 銜接；歷史名稱 `天機玄樞` 僅保留於檢索別名與歷史紀錄。
 - **正式品牌網域（Official Domain）**：`https://www.genshu.app/`（旗艦完整版主站；單品垂直應用預留子網域 `tarot.genshu.app`、`bazi.genshu.app`、`ziwei.genshu.app`）。
 - **對外命名紀律**：所有消費者介面、行銷素材、簡報與應用程式商店一律使用 `GENSHU · 玄樞` 或 `GENSHU`，不對外露出舊開發代號 `MingLi Studio`（僅保留於既有程式碼儲存庫名稱）。
-- **核心標語（Tagline）**：GENSHU｜把千年曆法，整理成一本讀得懂的人生參照
+- **核心標語（Tagline）**：GENSHU｜準確的時間座標，決定你怎麼讀懂自己
 - **英文副標**：*Architecture of Self, Illuminated — East-West Dual-Mirror Synthesis*
-- **品牌原型（Brand Archetype）**：**清醒的同行者（The Candid Peer）× 古典翻譯者（The Modern Interpreter）**——平實、有據、實用、不賣弄。我們不扮演神祕莫測的算命師，也不在對外溝通中過度自誇排版美學，而是把焦點放在「幫使用者看懂自己的底色、時機與選擇」。
+- **品牌原型（Brand Archetype）**：雙軌反差架構——主站與分析層採 **版本 C「見識廣博的國際專欄主編（Monocle 45% × Aesop 35% × 歐萊德／林果 10% × CHANI 10%）」**（克制、俐落、知性、有觀點）；書房三靈獸層採 **「可愛無厘頭搞笑 × 溫暖陪伴」** 形成反差萌。完整規範與場景範例見 [`docs/BRAND_VOICE_AND_TONE.md`](./docs/BRAND_VOICE_AND_TONE.md)。
 
 ### 1.2 品牌故事與核心隱喻
 > 每個人出生時，都帶著各自不同的性格質地與能量步調。當生活迎來轉職、感情、合作或低潮的轉折點，我們真正想找的，不是一句武斷的預言，而是一份能幫自己看清現況與方向的實用參照。

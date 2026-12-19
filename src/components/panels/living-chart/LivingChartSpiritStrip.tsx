@@ -18,23 +18,23 @@ const PILLAR_SPIRIT_MAP: Record<
 > = {
   radar: {
     scene: "home-morning",
-    label: "未來預測陪伴",
-    whisper: "曲線有高低很正常，把變動提醒當作提前帶傘的天氣預報就好。",
+    label: "未來天氣播報",
+    whisper: "曲線偶爾往下掉不是世界末日，頂多提醒你出門帶把傘、順便多帶一塊麻糬壓壓驚。",
   },
   pulse: {
     scene: "home-midday",
-    label: "每日驗證陪伴",
-    whisper: "花十五秒誠實記下今天的手感，活盤會越懂你的真實節奏。",
+    label: "今日手感紀錄",
+    whisper: "老實招來，今天是順風起飛還是只想當一顆會呼吸的馬鈴薯？記下來我幫你算準一點。",
   },
   checkup: {
     scene: "home-dusk",
-    label: "準度校準陪伴",
-    whisper: "這組心理問答沒有標準答案，選最像平常的自己就對了。",
+    label: "靈魂校準時間",
+    whisper: "這題沒有標準答案也不會打分數，挑那個最像平常賴床的自己就對了。",
   },
   explore: {
     scene: "home-night",
-    label: "路線模擬陪伴",
-    whisper: "先把三條路線攤開比較，心裡有底，走哪一條都從容。",
+    label: "平行宇宙試走",
+    whisper: "先在這裡把幾條路都偷走一遍，省得現實裡走錯巷子還要假裝只是路過。",
   },
 };
 

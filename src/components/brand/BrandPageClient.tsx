@@ -519,11 +519,11 @@ export function BrandPageClient() {
                     06 · 書房三靈獸
                   </div>
                   <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug">
-                    讓嚴謹的命理書房，多一份日常溫度
+                    冷靜專業之外，留三個可愛又無厘頭的小夥伴
                   </h2>
                 </div>
                 <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md leading-[1.85]">
-                  三位以宋瓷器物為意象的靈獸，各自守候不同時辰與主題，陪你讀盤、定心，也偶爾說幾句輕鬆的話。
+                  主站維持克制俐落的理性分析；書房裡的玄小狐、樞小鶴與窯小猊則負責吐槽、講冷笑話與無厘頭暖心陪伴，讓看盤這件事多一點笑聲與人味。
                 </p>
               </div>
 

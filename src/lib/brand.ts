@@ -82,7 +82,7 @@ export const BRAND_IDENTITY = {
   enName: "GENSHU",
   legacyEnName: "MingLi Studio",
   fullName: "GENSHU · 玄樞",
-  tagline: "GENSHU｜看懂先天底色，掌握時間節奏，讓每個選擇更有底氣",
+  tagline: "GENSHU｜準確的時間座標，決定你怎麼讀懂自己",
   shortSubtitle: "天文曆法實算 × 東西十脈並觀 × 自我覺察書房",
   englishTagline: "GENSHU — Architecture of Self, Illuminated · East-West Dual-Mirror Synthesis",
   cisMotto: "一陰一陽之謂道，去繁存真謂之樞。",
@@ -92,9 +92,9 @@ export const BRAND_IDENTITY = {
   },
   brandStory: {
     eyebrow: "關於 GENSHU · 玄樞",
-    headline: "把千年曆法，整理成一本讀得懂的人生參照。",
+    headline: "準確的時間座標，決定你怎麼讀懂自己。",
     subheadline:
-      "GENSHU（玄樞）結合精準天文曆法與東西方十套命理體系，以清楚、克制的現代白話，陪你看懂自己的性格底色與時間節奏。",
+      "GENSHU（玄樞）以真太陽時與東西方十套古典體系為底，把複雜命盤整理成一份克制、可查證的人生參照。",
     paragraphs: [
       "每個人出生時，都帶著各自不同的性格質地與能量步調。當生活來到轉職、感情、合作或低潮的轉折點，我們真正想找的，往往不是一句武斷的預言，而是一份能幫自己看清現況與方向的參考。",
       "過去查命盤總得在多個網站與艱澀術語之間來回切換，直接詢問聊天機器人又常排錯干支、前後矛盾。玄樞從底層做起：所有排盤皆以天文曆法與星曆公式直接運算，並把橫跨東西方的古典典籍轉寫成清晰好讀的現代白話；同時透過「活盤實驗室」的日常回饋，讓盤面隨你的真實生活持續校準。",
@@ -103,7 +103,7 @@ export const BRAND_IDENTITY = {
     closingMotto: "一陰一陽之謂道，去繁存真謂之樞。",
   } as BrandStory,
   manifestoLead:
-    "命理不該是令人不安的預言，而是幫你讀懂自己的地圖。",
+    "命理不該是含糊的預言，而是能反覆驗證的自我座標。",
   manifestoBody:
     "當東方命理與西方占星在同一畫面並排呈現，共通處能幫你確認與生俱來的優勢；彼此的差異，則如實映照外在時機與內心步調的落差，讓每一次決定都有所依據。",
   coreMetaphor: {
