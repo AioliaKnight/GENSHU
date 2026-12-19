@@ -10,6 +10,7 @@ import { ZiWeiMonthlyHoroscopeCard } from "@/components/panels/ziwei/ZiWeiMonthl
 import { ZiWeiGridCell, ZiWeiMobilePalaceCard } from "@/components/panels/ziwei/ZiWeiPalaceCells";
 import { ZiWeiPalaceInspector } from "@/components/panels/ziwei/ZiWeiPalaceInspector";
 import { ZiWeiClassicsAndSiHuaSection } from "@/components/panels/ziwei/ZiWeiClassicsAndSiHuaSection";
+import { ZiWeiChartPostureCard } from "@/components/panels/ziwei/ZiWeiChartPostureCard";
 import {
   BRANCH_ANCHOR,
   HIGHLIGHT_FILTER_OPTIONS,
@@ -708,6 +709,20 @@ export function ZiWeiGrid({
                   className="pointer-events-none absolute inset-0 w-full h-full z-20"
                   aria-hidden="true"
                 >
+                  <defs>
+                    <marker id="zw-arrow-lu" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
+                      <path d="M 0 1 L 7 4 L 0 7 z" fill="var(--accent-jade)" />
+                    </marker>
+                    <marker id="zw-arrow-quan" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="4.0" markerHeight="4.0" orient="auto-start-reverse">
+                      <path d="M 0 1 L 7 4 L 0 7 z" fill="var(--accent-gold)" />
+                    </marker>
+                    <marker id="zw-arrow-ke" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="4.0" markerHeight="4.0" orient="auto-start-reverse">
+                      <path d="M 0 1 L 7 4 L 0 7 z" fill="var(--accent-cyan)" />
+                    </marker>
+                    <marker id="zw-arrow-ji" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
+                      <path d="M 0 1 L 7 4 L 0 7 z" fill="var(--accent-cinnabar)" />
+                    </marker>
+                  </defs>
                   <line
                     x1={sanFangLines.aSelf.x}
                     y1={sanFangLines.aSelf.y}
@@ -747,10 +762,20 @@ export function ZiWeiGrid({
                   )}
                   {showFlyingStars &&
                     flyingStarData.summary
-                      .filter((item) => !item.isSelf && (item.mutagen === "祿" || item.mutagen === "忌"))
+                      .filter((item) => !item.isSelf)
                       .map((item) => {
                         const targetAnchor = BRANCH_ANCHOR[item.targetBranch];
                         if (!targetAnchor) return null;
+                        const styleMap: Record<
+                          "祿" | "權" | "科" | "忌",
+                          { stroke: string; marker: string; width: string; dash?: string; opacity: string }
+                        > = {
+                          祿: { stroke: "var(--accent-jade)", marker: "url(#zw-arrow-lu)", width: "0.9", opacity: "0.82" },
+                          權: { stroke: "var(--accent-gold)", marker: "url(#zw-arrow-quan)", width: "0.75", dash: "2.6 1.2", opacity: "0.72" },
+                          科: { stroke: "var(--accent-cyan)", marker: "url(#zw-arrow-ke)", width: "0.72", dash: "1.8 1.2", opacity: "0.68" },
+                          忌: { stroke: "var(--accent-cinnabar)", marker: "url(#zw-arrow-ji)", width: "0.95", opacity: "0.86" },
+                        };
+                        const st = styleMap[item.mutagen];
                         return (
                           <line
                             key={`fly-${item.mutagen}`}
@@ -758,13 +783,27 @@ export function ZiWeiGrid({
                             y1={sanFangLines.aSelf.y}
                             x2={targetAnchor.x}
                             y2={targetAnchor.y}
-                            stroke={item.mutagen === "祿" ? "var(--accent-jade)" : "var(--accent-cinnabar)"}
-                            strokeWidth="0.85"
-                            strokeOpacity="0.72"
-                            strokeDasharray="2.2 1.2"
+                            stroke={st.stroke}
+                            strokeWidth={st.width}
+                            strokeOpacity={st.opacity}
+                            strokeDasharray={st.dash}
+                            markerEnd={st.marker}
                           />
                         );
                       })}
+                  {showFlyingStars &&
+                    flyingStarData.summary.some((item) => item.isSelf) && (
+                      <circle
+                        cx={sanFangLines.aSelf.x}
+                        cy={sanFangLines.aSelf.y}
+                        r={3.2}
+                        fill="none"
+                        stroke="var(--accent-gold)"
+                        strokeWidth="0.65"
+                        strokeDasharray="1.4 1.0"
+                        strokeOpacity="0.88"
+                      />
+                    )}
                 </svg>
               )}
 
@@ -898,18 +937,40 @@ export function ZiWeiGrid({
 
                   <div className="hidden md:flex items-center justify-between text-[11px] px-2 py-1 rounded-lg surface-elevated text-[var(--text-muted)]">
                     <span className="truncate">
-                      身宮 <strong className="tone-gold">{ziwei.shenPalaceName}</strong>（35歲後重心）
+                      身宮 <strong className="tone-gold">{ziwei.shenPalaceName}</strong>
+                      {(() => {
+                        const ly = ziwei.palaces.find((p) => p.isOriginalPalace);
+                        return ly ? (
+                          <span className="ml-1.5 text-[var(--text-muted)]">
+                            ・來因 <strong className="tone-cinnabar">{ly.name}</strong>
+                          </span>
+                        ) : null;
+                      })()}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const shen = ziwei.palaces.find((p) => p.isBodyPalace);
-                        if (shen) setActiveIdx(shen.index);
-                      }}
-                      className="tone-cinnabar font-bold hover:underline cursor-pointer shrink-0 ml-2"
-                    >
-                      定位身宮 ▸
-                    </button>
+                    <span className="flex items-center gap-2 shrink-0 ml-2">
+                      {(() => {
+                        const ly = ziwei.palaces.find((p) => p.isOriginalPalace);
+                        return ly ? (
+                          <button
+                            type="button"
+                            onClick={() => setActiveIdx(ly.index)}
+                            className="tone-gold font-bold hover:underline cursor-pointer"
+                          >
+                            來因 ▸
+                          </button>
+                        ) : null;
+                      })()}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const shen = ziwei.palaces.find((p) => p.isBodyPalace);
+                          if (shen) setActiveIdx(shen.index);
+                        }}
+                        className="tone-cinnabar font-bold hover:underline cursor-pointer"
+                      >
+                        身宮 ▸
+                      </button>
+                    </span>
                   </div>
                 </div>
 
@@ -1002,6 +1063,9 @@ export function ZiWeiGrid({
           </div>
         </div>
       </div>
+
+      {/* WHOLE-CHART STRUCTURAL POSTURE & 3-AXIS DIAGNOSTIC SUMMARY */}
+      <ZiWeiChartPostureCard ziwei={ziwei} onSelectPalace={jumpToPalaceAndFocus} />
 
       {/* UNIFIED 3-TAB DEEP ZIWEI RESEARCH WORKBENCH (Zero Redundancy, Clean IA) */}
       <ZiWeiClassicsAndSiHuaSection

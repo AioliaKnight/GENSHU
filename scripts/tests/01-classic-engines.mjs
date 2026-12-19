@@ -2658,4 +2658,27 @@ export async function run(ctx) {
     assert.equal(getAdjectiveStarBrightness("天刑", "寅"), "廟");
     assert.equal(getAdjectiveStarBrightness("解神", "申"), "廟");
   });
+
+  await test("89. ZiWei Whole-Chart Structural Posture Engine (Archetype, LaiYin, Shen Transition, 3 Axes & Annual Stance) (v12.144)", async () => {
+    const { calculateZiWei } = await import("@/lib/engines/ziweiEngine");
+    const { analyzeZiWeiChartPosture } = await import("@/lib/engines/ziweiChartPostureEngine");
+
+    const zw = calculateZiWei(sampleInput);
+    const posture = analyzeZiWeiChartPosture(zw);
+
+    assert.ok(posture.archetype.name.length > 0 && posture.archetype.classicalBasis.length > 0, "Must classify macro chart archetype with classical basis");
+    assert.ok(posture.archetype.strategy.length > 0, "Must provide archetype strategy");
+    assert.ok(posture.laiYinPalace !== null && posture.laiYinPalace.palaceIndex >= 0, "Must locate Qintian SiHua LaiYin palace");
+    assert.ok(posture.shenTransition.palaceIndex >= 0 && posture.shenTransition.guidance.length > 0, "Must synthesize Shen palace post-35 transition");
+    assert.equal(posture.axes.length, 3, "Must diagnose all 3 primary opposite-palace axes (命遷/夫官/財福)");
+    const axisKeys = posture.axes.map((a) => a.axisKey);
+    assert.deepEqual(axisKeys, ["命遷線", "夫官線", "財福線"]);
+    for (const ax of posture.axes) {
+      assert.ok(ax.score >= 0 && ax.score <= 100, `Axis ${ax.axisKey} score out of range`);
+      assert.ok(["強勢主軸", "穩健平衡", "張力修煉"].includes(ax.status));
+      assert.ok(ax.palaceAIndex >= 0 && ax.palaceBIndex >= 0);
+    }
+    assert.ok(["順勢擴張", "穩中求進", "結構轉型", "先守後攻"].includes(posture.annualStance.stance));
+    assert.ok(posture.annualStance.actionLine.length > 0);
+  });
 }
