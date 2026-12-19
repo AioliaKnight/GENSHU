@@ -654,7 +654,7 @@ export function MasterOverviewPanel({
         </div>
       )}
 
-      {/* v12.72 CHANI-Inspired Daily Sky, Box Breathing & Local Grounding Journal */}
+      {/* v12.72 Daily Sky, Box Breathing & Local Grounding Journal */}
       <DailySkyRitualCard
         data={data}
         onNavigate={onNavigate}

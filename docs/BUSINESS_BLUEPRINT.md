@@ -1,7 +1,7 @@
 # GENSHU · 玄樞｜完整商業藍圖、全站架構盤點、市場競品與募資計畫書（Business Blueprint v3.0）
 
 > **文件定位**：面向創辦人戰略決策、策略合作夥伴與早期投資人（Angel / Pre-Seed / Seed）之機構級商業營運、產品架構與募資計畫書  
-> **對應基準**：GENSHU · 玄樞 `v12.117`（`package.json 12.1.107`｜Next.js 16.5.1 × React 19.1 × TypeScript 5.8 × Tailwind CSS 4.3｜**96 座確定性推演引擎**｜**98 座已稽核古典與白話詞庫模組 3,183.0 KB / 48,723 行**｜**118 座介面面板元件**｜**27 個公開 SEO/GEO 路由 × 16 個 API 端點**｜**活盤實驗室動態心理校準儀式**｜**版本 C 核心 × 可愛無厘頭靈獸雙軌品牌口吻系統**）  
+> **對應基準**：GENSHU · 玄樞 `v12.119`（`package.json 12.1.109`｜Next.js 16.5.1 × React 19.1 × TypeScript 5.8 × Tailwind CSS 4.3｜**96 座確定性推演引擎**｜**98 座已稽核古典與白話詞庫模組 3,183.0 KB / 48,723 行**｜**118 座介面面板元件**｜**27 個公開 SEO/GEO 路由 × 16 個 API 端點**｜**活盤實驗室動態心理校準儀式**｜**玄樞雙軌品牌口吻與定心陪伴系統**）  
 > **關聯文件**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌口吻與調性準則 (`BRAND_VOICE_AND_TONE.md`)](./BRAND_VOICE_AND_TONE.md) ｜ [品牌識別指南 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [活盤理論與模型架構 (`LIVING_CHART_THEORY_AND_ARCHITECTURE.md`)](./LIVING_CHART_THEORY_AND_ARCHITECTURE.md) ｜ [12 頁募資簡報講稿 (`PITCH_DECK_SCRIPT.md`)](./PITCH_DECK_SCRIPT.md) ｜ [技術架構總覽 (`ARCHITECTURE.md`)](../ARCHITECTURE.md) ｜ [全平台登入・金流・App 落地規劃 (`PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)
 
 ---
@@ -162,7 +162,7 @@
 - **風險本質與真實邊界**：
   - 既有頭部具備資金與既有流量，但同時受困於**「創新者窘境（Innovator's Dilemma）」**：(1) **測測**營收高度綁定中國市場語音通話抽成與重客服體系，若轉向「零干擾宋窯留白、去焦慮自我覺察」將直接侵蝕既有高抽成語音盤；(2) **Co-Star / Nebula** 缺乏繁體中文與東方十脈古典文獻根基（真太陽時八字、紫微 48 飛星、奇門、梅花、河洛、98 座原典考證），外包拼湊極易出現曆法與門派失真，亦難複製深植東亞當代美學的克制品牌氣質。
 - **四層可執行解決方案**：
-  1. **「文化審美 × 學術原典」高辨識度品牌心智（Brand Equity）**：嚴守 `BRAND_CIS.md` 宋瓷五窯（天青、紙白、月白、官靛、古墨）、零 Emoji、零喧囂彈窗、13,073 康熙正字庫與 98 座原典考證，建立等同「東方版 Aesop × Monocle」的高質感定位；競品可抄表層功能，卻難以在舊有重行銷與焦慮推播體系中複製這份「安靜、理性、可信賴」的品牌心智。
+  1. **「文化審美 × 學術原典」高辨識度品牌心智（Brand Equity）**：嚴守 `BRAND_CIS.md` 宋瓷五窯（天青、紙白、月白、官靛、古墨）、零 Emoji、零喧囂彈窗、13,073 康熙正字庫與 98 座原典考證，建立高度辨識的當代東方靜謐高質感定位；競品可抄表層功能，卻難以在舊有重行銷與焦慮推播體系中複製這份「安靜、理性、可信賴」的品牌心智。
   2. **東西方底層辯證融合（Dialectical Synthesis，超越表面拼盤）**：競品跨界多停留在「新增一個八字分頁」的拼貼層次；GENSHU 已於 `livingChartEngine` 與 `crossSystemSynthesis` 落地**「東方外境風向（八字／紫微）× 西方內在潮汐（星盤／人類圖）× 40 題心理量表」**的統一張力場與衝突仲裁模型，形成跨學科演算法與個人數據雙重代差。
   3. **宋瓷四窯單品矩陣搶佔細分品類前排（Unbundle → Rebundle）**：以 `GENSHU · LIVING` / `TAROT` / `BAZI` / `ZIWEI` 四款高專注單品率先卡位雙商店關鍵字與垂直社群，建立單點口碑後再由 Single GENSHU ID 匯流至十脈旗艦，壓縮大廠跨界切入窗口。
   4. **率先鎖定理性派 B2P 創始導師生態**：透過 Master 專業工作站（署名命書 PDF、五派共識檢核、客戶檔案庫）綁定台／港／日 30–100 位新一代理性派顧問，將專業意見領袖轉化為長期品牌同盟，顯著拉高競品挖角與市場複製門檻。

@@ -13,7 +13,7 @@ interface StarNode {
 }
 
 /**
- * Co-Star-inspired minimalist interactive celestial starfield & cursor constellation.
+ * Minimalist interactive celestial starfield & cursor constellation.
  * Subtly adapts to Yang (light alabaster) and Yin (celestial obsidian) modes.
  * Zero exterior box-shadow; fully respects prefers-reduced-motion.
  */

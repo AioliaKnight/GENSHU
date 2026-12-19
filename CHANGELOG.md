@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.119] - 2026-12-20
+### Brand Voice Independence & Frontend Meta-Label Cleanup
+- **Original Brand Voice Definitions (`docs/BRAND_VOICE_AND_TONE.md` v2.1, `BRAND_CIS.md`, `docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`, `docs/AI_DEVELOPER_GUIDE.md`, `docs/README.md`, `docs/BUSINESS_BLUEPRINT.md`, `docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`)**: Removed all third-party brand names from GENSHU's own brand voice and positioning specifications, expressing GENSHU's five-dimension tone and companion system purely in native GENSHU language and codifying the frontend "Show, Don't Tell" no-self-labeling rule.
+- **Frontend Copy & Comment Polish (`src/components/brand/BrandPageClient.tsx`, `src/components/home/CompanionDockCard.tsx`, `src/lib/mascot/genshuTrioProfile.ts`, `src/lib/mascot/mascotCompanionBank.ts`, `src/lib/mascot/companionAchievements.ts`, plus internal code comments)**: Removed all user-visible meta-labels (`無厘頭`, `反差萌`, `搞笑`) and leftover dialogue counts (`45 則`/`36 齣`) from `/brand`, `/home` spirit tags, skit filter pills, mascot bios, and achievement descriptions, and cleaned third-party references from frontend source comments.
+
 ## [v12.118] - 2026-12-20
 ### Brand Voice v2.0 — CHANI × Co-Star Copywriting Strengths Integrated
 - **Brand Voice Playbook v2.0 (`docs/BRAND_VOICE_AND_TONE.md`, `BRAND_CIS.md`, `docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`)**: Upgraded GENSHU's official Main Track voice to **Version C+ (Monocle 35% × CHANI 25% × Aesop 15% × Co-Star 15% × O'right/Oringo 10%)** — combining Monocle/Aesop editorial restraint with **CHANI's compassionate somatic & boundary grounding** and **Co-Star's hyper-specific, deadpan modern one-liners**, while enriching the Spirit Companion Trio with Co-Star comedic timing and CHANI soft emotional landings.

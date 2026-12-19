@@ -249,7 +249,7 @@ export function LivingChartPsychSuiteCard({
           subline={constellationSubline}
         />
 
-        {/* Co-Star Editorial Biting-Truth Insight Banner */}
+        {/* Editorial Direct-Truth Insight Banner */}
         <div className="costar-quote-bar rounded-r-xl px-4 py-3 space-y-1">
           <div className="costar-kicker">TODAY&apos;S MIRROR · 當下自我映照</div>
           <p className="font-serif-editorial text-sm sm:text-[15px] text-[var(--text-main)] leading-relaxed">

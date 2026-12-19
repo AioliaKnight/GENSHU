@@ -165,4 +165,4 @@
 2. **跨頁選擇即時同步**：`GenshuMascotScene.tsx` 支援 `preferredMascot?: MascotId`；`AppHomeClient.tsx` 切換靈獸時同步寫入 `genshu_active_mascot_v1` 並派發 `genshu:mascot-sync` 自訂事件。
 3. **活盤實驗室低干擾陪伴條（`LivingChartSpiritStrip.tsx`）**：掛載於 `/living-chart` 頁尾導覽內，依四大階段（`radar` / `pulse` / `checkup` / `explore`）提供對應陪伴語、持久化收合狀態（`genshu_living_spirit_collapsed_v1`）與返回 `/home#spirit-sanctuary` 連結。
 4. **對話介面減法紀律**：按鈕與小劇場卡片禁止露出內部題庫／對話數量（如 `45 則`、`36 齣`、`第 X/36 齣`）或心情剩餘配額分數，讓對話氣泡與陪伴感維持清爽直覺。
-5. **反差萌語氣定調（v12.118）**：與主站冷靜俐落的「版本 C+（Monocle × CHANI × Aesop × Co-Star）」形成鮮明對比，靈獸系統全面走**可愛、無厘頭搞笑、溫暖陪伴**路線，融合 Co-Star 式精準抓包日常小劇場與 CHANI 式零壓力溫暖接住（見 `docs/BRAND_VOICE_AND_TONE.md` §3）。
+5. **書房陪伴語氣定調（v12.119）**：與主站冷靜俐落的當代編輯分析語氣互補，靈獸系統透過台詞自然呈現**可愛、機智、略帶冷幽默的溫暖陪伴**，精準點破日常小劇場並給予零壓力的心理接住；前台介面與品牌頁嚴禁出現「無厘頭」「反差萌」「搞笑」等後台自貼標籤（見 `docs/BRAND_VOICE_AND_TONE.md` §1、§3）。

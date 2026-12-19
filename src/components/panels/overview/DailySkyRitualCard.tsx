@@ -305,7 +305,7 @@ export function DailySkyRitualCard({
         </div>
       </div>
 
-      {/* Expandable CHANI-Style Mindful Ritual Drawer: Box Breathing + Daily Journal + Mood Check-in */}
+      {/* Expandable Mindful Sky Ritual Drawer: Box Breathing + Daily Journal + Mood Check-in */}
       {expanded && (
         <div className="pt-3 border-t border-[var(--border-subtle)] grid grid-cols-1 lg:grid-cols-12 gap-4 animate-tab-enter">
           {/* Left: 60-Second Box Breathing Grounding Anchor */}

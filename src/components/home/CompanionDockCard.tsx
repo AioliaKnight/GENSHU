@@ -453,14 +453,14 @@ export function CompanionDockCard({
 
   const handleJoke = () => {
     if (!onAttemptInteraction("joke")) {
-      showQuotaFullFeedback("joke", "無厘頭冷笑話");
+      showQuotaFullFeedback("joke", "輕鬆一下");
       return;
     }
     const pool = MASCOT_JOKES_AND_ABSURD[activeMascot];
     const idx = jokeCursorRef.current[activeMascot] % pool.length;
     jokeCursorRef.current[activeMascot] += 1;
     setPoseKey("joke");
-    setSpeechTag("無厘頭冷笑話");
+    setSpeechTag("輕鬆一下");
     setSpeechLine(pool[idx]);
     triggerBounce("joke");
     showToastBadge(`笑意 +${DAILY_INTERACTION_XP.joke} XP`);
@@ -1042,7 +1042,7 @@ export function CompanionDockCard({
                 {favoriteSnack.name}（{favoriteSnack.desc}）
               </p>
               <p className="text-[var(--text-secondary)] leading-relaxed">
-                <span className="font-semibold text-[var(--text-main)]">反差萌小秘密：</span>
+                <span className="font-semibold text-[var(--text-main)]">私下小習慣：</span>
                 {mascot.quirk}
               </p>
 
@@ -1556,7 +1556,7 @@ export function CompanionDockCard({
                           : "bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)]/45"
                       }`}
                     >
-                      {cat}
+                      {cat === "搞笑" ? "輕鬆" : cat}
                     </button>
                   );
                 })}

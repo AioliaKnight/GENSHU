@@ -487,7 +487,7 @@ export const COMPANION_ACHIEVEMENTS: readonly CompanionAchievementDef[] = [
   {
     id: "joke_5",
     title: "書房笑點王",
-    desc: "向靈獸討教無厘頭笑話累計 5 次，笑口常開。",
+    desc: "聽靈獸講笑話累計 5 次，笑口常開。",
     category: "companion",
     categoryLabel: "靈獸互動",
     target: 5,
