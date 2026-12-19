@@ -1,5 +1,19 @@
 # Changelog
 
+## [v12.90] (package 12.1.80) - 2026-12-19
+
+### 靈獸陪伴系統全面升級（全新插畫姿態・動態編排・語錄與劇場擴充）
+- **全新三靈主題插畫（`public/mascot/` 256x256 RGBA 透明去背）**：
+  - 新增 `xuanhu-moon-brush.png`（玄小狐・月下揮毫）、`shuhe-lantern-flight.png`（樞小鶴・提燈凌風）、`yaoni-drum-cheer.png`（窯小猊・擊鼓應援），正式接入 `MascotPoseKey` 第 10 組表情姿態 `inspire`（全書房立繪資產擴充至 54 張）。
+- **全新動畫預設與 41 組場景系統（`GenshuMascotScene.tsx` & `genshuTrioProfile.ts`）**：
+  - 新增 4 組 Framer Motion 動態預設：`brush-swirl`（揮毫游雲）、`lantern-glide`（提燈滑翔）、`drum-cheer-bounce`（擊鼓雙拍彈跳）、`celestial-twirl`（星輝回旋），動態預設由 22 組擴充至 26 組。
+  - 新增 3 組書房靈感場景（`study-brush-inspire`、`night-lantern-escort`、`drum-cheer-boost`），全站靈獸場景由 38 組擴充至 41 組。
+  - 於 `CompanionDockCard.tsx` 實作三靈專屬 `inspire` 互動彈跳編排與「換姿態」一鍵切換十款動態姿態體驗，並於閒聊話匣與三靈小劇場中自然輪播新插畫。
+- **零表情符號語錄與劇場大幅擴充（`mascotCompanionBank.ts` & `genshuTrioProfile.ts`）**：
+  - 「閒聊話匣」由 45 則擴充至 **69 則**（每隻靈獸 23 則，涵蓋日常吐槽、暖心拍拍、命理趣聞與深夜小聊，完整搭配新姿態演出）。
+  - 「三靈小劇場」由 36 齣擴充至 **48 齣**（新增 12 齣月下揮毫、提燈夜飛、應援鼓隊與 86 部古籍點名等互動劇目）。
+  - 同步擴充書房一言籤（48 -> **60 支**）、摸頭互動反應（42 -> **54 則**）、無厘頭冷笑話（+12 則）與戳戳吐槽台詞（60 -> **72 則**）。
+
 ## [v12.89] - 2026-12-20 (`package.json` `12.1.79`)
 ### Improved — 全站專業 UI/UX 資訊架構分層與漸進式揭露（Progressive Disclosure）優化
 - **占星深層解讀 3 層分頁（`AstroPatternsAndProfectionCard.tsx`）**：將原本垂直堆疊的 5 大古占模組收斂為「幾何格局與小限｜三時期與飛宮鏈｜吠陀格局與角色星」三層漸進切換，單次視窗閱讀負擔大幅降低並保留即時命中計數。

@@ -1,5 +1,5 @@
 /**
- * GENSHU · 玄樞 — Official Mascot Trio Character Bible & 38 Animated Scene Registry
+ * GENSHU · 玄樞 — Official Mascot Trio Character Bible & 41 Animated Scene Registry
  *
  * Canonical 3-Mascot Cast (玄樞書房三靈獸):
  * 1. 玄小狐 (Xuan-Hu)  — 宋窯青瓷單尾靈狐 · 推演、占卦、星軌與洞察
@@ -34,7 +34,11 @@ export type MascotMotionPreset =
   | "star-orbit-twirl"
   | "crane-ballet-hop"
   | "belly-bounce-roll"
-  | "aura-levitate";
+  | "aura-levitate"
+  | "brush-swirl"
+  | "lantern-glide"
+  | "drum-cheer-bounce"
+  | "celestial-twirl";
 
 export type MascotAccent = "celadon" | "gold" | "cinnabar";
 
@@ -47,7 +51,8 @@ export type MascotPoseKey =
   | "sleep"
   | "celebrate"
   | "snack"
-  | "blush";
+  | "blush"
+  | "inspire";
 
 export interface MascotCharacterSpec {
   id: MascotId;
@@ -106,6 +111,7 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
       celebrate: "/mascot/xuanhu-lantern-guide.png",
       snack: "/mascot/xuanhu-pastry-happy.png",
       blush: "/mascot/xuanhu-blush-combo.png",
+      inspire: "/mascot/xuanhu-moon-brush.png",
     },
     traits: [
       "嚴格單尾設計：僅一條蓬鬆大尾，尾尖淡硃砂（#DC6046）",
@@ -149,6 +155,7 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
       celebrate: "/mascot/shuhe-wing-flap.png",
       snack: "/mascot/shuhe-candy-happy.png",
       blush: "/mascot/shuhe-sparkle-gift.png",
+      inspire: "/mascot/shuhe-lantern-flight.png",
     },
     traits: [
       "圓潤蓬鬆幼鶴體態，頭頂天然淡硃砂丹頂紅冠",
@@ -192,6 +199,7 @@ export const GENSHU_MASCOT_TRIO: Record<MascotId, MascotCharacterSpec> = {
       celebrate: "/mascot/yaoni-seal-celebrate.png",
       snack: "/mascot/yaoni-mochi-happy.png",
       blush: "/mascot/yaoni-happy-zoomies.png",
+      inspire: "/mascot/yaoni-drum-cheer.png",
     },
     traits: [
       "融合幼犬親和與宋代青瓷香爐瑞獸（狻猊），青瓷捲雲紋圍領與垂耳尖",
@@ -229,6 +237,10 @@ export const MASCOT_POKE_BANTER: Record<MascotId, readonly string[]> = {
     "咻咻～不要老是把所有責任都往自己肩上扛，分一半給本狐的大尾巴幫忙撐著吧。",
     "呼嚕嚕……其實每次你點開書房，我的星環都會自動亮高兩度喔，不信你仔細看！",
     "嚶嗚！剛才偷算了一卦，結論只有四個字：『你值得被好好對待』，結案！",
+    "咻咻～本狐剛提毛筆在月下幫你批了兩個字：『順遂』，墨香都還沒乾呢！",
+    "嗷嗚！書房八十六部古籍我都重新校對過了，你今天的運勢走的是溫柔上坡路喔。",
+    "呼嚕嚕……剛寫完一張書法小箋手腕有點酸，再戳我一下就要你幫我揉耳朵補償！",
+    "嚶嗚～月光跟青瓷墨硯都準備好了，有什麼想寫進明天的心願，快跟本狐說說！",
   ],
   shuhe: [
     "咕嚕咕嚕！不要戳我肚肚，我不是氣球，我只是羽毛比較蓬鬆！",
@@ -251,6 +263,10 @@ export const MASCOT_POKE_BANTER: Record<MascotId, readonly string[]> = {
     "嘎咕～本鶴的小羅盤轉了一圈，指針穩穩指向『順心如意』那一個刻度！",
     "咕嚕咕嚕……要是有人催你快一點，你就把本鶴派出去對他單腳跳三圈轉移注意力！",
     "唳～宣布一則緊急好消息：你今天已經比昨天的自己多撐過二十四小時，超厲害，啾啾！",
+    "嘎咕！本鶴剛銜著青瓷小燈籠飛過屋簷，確認今晚的風向特別溫柔好睡喔！",
+    "啾啾～別怕黑也別怕迷路，我的竹枝燈籠永遠為你留著一盞暖暖的導航光！",
+    "噗嚕噗嚕～提燈夜飛的時候羽毛都會泛著淡淡金光，本鶴自己都覺得超帥氣的啦！",
+    "咕嚕咕嚕……剛順路幫你把明天的晴天快遞預訂好了，記得帶著微笑出門簽收喔！",
   ],
   yaoni: [
     "嗚哇，好癢好癢！再戳我就要直接就地翻肚皮給你看囉。",
@@ -273,6 +289,10 @@ export const MASCOT_POKE_BANTER: Record<MascotId, readonly string[]> = {
     "哼唧～如果你現在心裡有一團打結的毛線，交給小猊的小爪子幫你慢慢拍鬆吧。",
     "呼嚕嚕……今天的風有點大，記得把外套穿好，心也要暖呼呼的喔，汪嗚！",
     "嗚哇！剛才夢到我們一起在青瓷茶園裡野餐，醒來第一眼就看到你，太幸福啦！",
+    "汪嗚！咚咚咚——小猊把宋代好運小木鼓搬出來了，專程替你敲三聲必勝應援鼓！",
+    "嗷嗚～聽見小木鼓的節奏了嗎？每一聲『咚』都是在把你的壓力通通震飛喔！",
+    "哼唧！只要你說一聲需要打氣，小猊立刻原地跳起來雙槌連擊為你熱血應援！",
+    "呼嚕嚕……敲完應援鼓肚子有點餓了，等等可以順便跟主人討一顆青瓷小麻糬嗎，汪嗚！",
   ],
 };
 
@@ -314,7 +334,10 @@ export type MascotSceneId =
   | "fengshui-compass"
   | "naming-atelier"
   | "kline-surge"
-  | "zen-rest";
+  | "zen-rest"
+  | "study-brush-inspire"
+  | "night-lantern-escort"
+  | "drum-cheer-boost";
 
 export interface MascotSceneSpec {
   id: MascotSceneId;
@@ -928,6 +951,54 @@ export const MASCOT_SCENES: Record<MascotSceneId, MascotSceneSpec> = {
       "玄樞書房二十四小時不打烊，三隻靈獸隨時都在這裡等你串門子。",
       "不用急著把所有問題今天都想通，休息過後的靈感通常更亮眼。",
       "深呼吸，放輕鬆，世界不會因為你歇口氣就亂掉的。",
+    ],
+  },
+  "study-brush-inspire": {
+    id: "study-brush-inspire",
+    mascot: "xuanhu",
+    imageSrc: "/mascot/xuanhu-moon-brush.png",
+    title: "月下揮毫點津",
+    category: "書房靈感",
+    motion: "brush-swirl",
+    accent: "celadon",
+    whispers: [
+      "嚶嗚～月色剛好、墨香正濃，本狐替你把凌亂思緒揮毫理成三條清晰主線！",
+      "咻咻！落筆不用追求一次完美，先把腦中第一個閃光念頭寫下來就贏一半了。",
+      "嗷嗚～八十六部古籍都翻過了，最厲害的章法往往就藏在你最順手的那一步。",
+      "呼嚕嚕……寫完這段就一起喝口溫茶吧，靈感最喜歡在從容的時候自己敲門。",
+      "嚶嗚！本狐這支青瓷毛筆已經幫你沾滿好運墨水，今天下筆絕對行雲流水！",
+    ],
+  },
+  "night-lantern-escort": {
+    id: "night-lantern-escort",
+    mascot: "shuhe",
+    imageSrc: "/mascot/shuhe-lantern-flight.png",
+    title: "提燈凌風護航",
+    category: "書房靈感",
+    motion: "lantern-glide",
+    accent: "gold",
+    whispers: [
+      "嘎咕！本鶴銜著青瓷小燈籠來幫你照路囉，前方的轉彎處清清楚楚不用慌！",
+      "啾啾～就算天色暗了也別擔心，這盞小燈籠會陪你穩穩走到下一個亮處。",
+      "噗嚕噗嚕～順著晚風慢慢滑行最省力，把節奏放穩，遠方反而比想像中更近喔。",
+      "咕嚕咕嚕……剛從高空幫你瞄了一眼，明天的雲層後面已經藏好一道晴光啦！",
+      "唳～星羅盤與青瓷燈雙雙點亮，今晚只管安心前行，迷霧通通交給本鶴撥開！",
+    ],
+  },
+  "drum-cheer-boost": {
+    id: "drum-cheer-boost",
+    mascot: "yaoni",
+    imageSrc: "/mascot/yaoni-drum-cheer.png",
+    title: "擊鼓元氣應援",
+    category: "書房靈感",
+    motion: "drum-cheer-bounce",
+    accent: "cinnabar",
+    whispers: [
+      "汪嗚！咚咚咚——小猊的宋窯好運小鼓開敲囉，替你把拖延跟猶豫通通震散！",
+      "嗷嗚！每一聲鼓點都是在幫你加滿勇氣值，今天這關你一定能漂亮過關！",
+      "哼唧～累的時候聽小猊敲兩下開心節拍，深吸一口氣，我們再笑著出發吧！",
+      "呼嚕嚕……誰說打氣一定要很嚴肅？小猊用滿分笑容配雙槌連擊幫你開路！",
+      "嗚哇！好運鼓聲已經傳遍整座玄樞書房啦，快收下小猊滿滿的熱血應援，汪嗚！",
     ],
   },
 };

@@ -212,7 +212,7 @@ export function CompanionDockCard({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeMascot, tier.level, tier.title, tier.unlockSummary, mascot.nameZh]);
 
-  // Preload all 9 expressive poses (including snack & blush) for zero-flicker transitions
+  // Preload all 10 expressive poses (including inspire, snack & blush) for zero-flicker transitions
   useEffect(() => {
     if (typeof window === "undefined") return;
     Object.values(mascot.poseSprites).forEach((src) => {
@@ -234,7 +234,7 @@ export function CompanionDockCard({
   }, [activeMascot, mascot.nameZh, tier.level, tier.title]);
 
   const triggerBounce = (
-    style: "pet" | "combo" | "snack" | "joke" | "slip" | "mood" | "full" | "chat" | "skit" | "talisman"
+    style: "pet" | "combo" | "snack" | "joke" | "slip" | "mood" | "full" | "chat" | "skit" | "talisman" | "inspire"
   ) => {
     if (!prefersReduced) {
       if (style === "combo") {
@@ -260,6 +260,32 @@ export function CompanionDockCard({
           rotate: [0, 7, -6, 3, 0],
           transition: { duration: 0.54, ease: SONG_EASE },
         });
+      } else if (style === "inspire") {
+        if (activeMascot === "xuanhu") {
+          void spriteControls.start({
+            x: [0, 5, -4, 3, 0],
+            y: [0, -9, -2, -6, 0],
+            rotate: [0, -6, 7, -3, 0],
+            scale: [1, 1.09, 0.97, 1.05, 1],
+            transition: { duration: 0.62, ease: SONG_EASE },
+          });
+        } else if (activeMascot === "shuhe") {
+          void spriteControls.start({
+            x: [0, -6, 6, -3, 0],
+            y: [0, -12, -5, -9, 0],
+            rotate: [0, -5, 4, -2, 0],
+            scale: [1, 1.07, 1.02, 1.05, 1],
+            transition: { duration: 0.68, ease: SONG_EASE },
+          });
+        } else {
+          void spriteControls.start({
+            y: [0, -13, 1, -10, 0],
+            scaleX: [1, 0.92, 1.12, 0.94, 1],
+            scaleY: [1, 1.11, 0.89, 1.08, 1],
+            rotate: [0, -7, 7, -5, 4, 0],
+            transition: { duration: 0.58, ease: SONG_EASE },
+          });
+        }
       } else if (style === "chat") {
         void spriteControls.start({
           y: [0, -8, 0, -3, 0],
@@ -509,8 +535,66 @@ export function CompanionDockCard({
     setPoseKey(item.pose);
     setSpeechTag(`閒聊話匣 · ${item.tag}`);
     setSpeechLine(item.line);
-    triggerBounce("chat");
-    showToastBadge(item.tag);
+    triggerBounce(item.pose === "inspire" ? "inspire" : "chat");
+    showToastBadge(item.tag, item.pose === "inspire" ? "gold" : "cinnabar");
+  };
+
+  // --- Interactive 10-Pose Showcase Cycler (Highlights new Moon Brush / Lantern Flight / Drum Cheer poses) ---
+  const POSE_SHOWCASE_ORDER: readonly MascotPoseKey[] = [
+    "inspire",
+    "happy",
+    "celebrate",
+    "scroll",
+    "joke",
+    "zen",
+    "snack",
+    "blush",
+    "sleep",
+    "idle",
+  ];
+  const POSE_LABELS: Record<MascotPoseKey, string> = {
+    inspire:
+      activeMascot === "xuanhu"
+        ? "月下揮毫"
+        : activeMascot === "shuhe"
+        ? "提燈凌風"
+        : "擊鼓應援",
+    happy: "開懷雀躍",
+    celebrate: "歡慶報喜",
+    scroll: "展開古卷",
+    joke: "俏皮眨眼",
+    zen: "靜心品茗",
+    snack: "點心滿足",
+    blush: "害羞心動",
+    sleep: "書房小憩",
+    idle: "案頭守候",
+  };
+
+  const handleCyclePose = () => {
+    const curIdx = POSE_SHOWCASE_ORDER.indexOf(poseKey);
+    const nextPose = POSE_SHOWCASE_ORDER[(curIdx + 1) % POSE_SHOWCASE_ORDER.length];
+    const nextLabel = POSE_LABELS[nextPose];
+    setPoseKey(nextPose);
+    setSpeechTag(`靈獸姿態 · ${nextLabel}`);
+    if (nextPose === "inspire") {
+      const inspireLine =
+        activeMascot === "xuanhu"
+          ? "嚶嗚～月下揮毫新姿態登場！本狐替你把今日思緒寫得清朗又順手！"
+          : activeMascot === "shuhe"
+          ? "嘎咕！提燈凌風新姿態就位！青瓷小燈籠幫你把前方小路照得暖暖亮亮！"
+          : "汪嗚！咚咚咚——擊鼓應援新姿態開敲！小猊替你把今天的好運跟幹勁通通敲滿！";
+      setSpeechLine(inspireLine);
+      const burst = createActionSparkBurst("slip");
+      spawnBurst(burst.particles, burst.ripples);
+      triggerBounce("inspire");
+      showToastBadge(`新姿態 · ${nextLabel}`, "gold");
+    } else {
+      const pool = MASCOT_POKE_BANTER[activeMascot];
+      const idx = (curIdx + 1 + new Date().getMinutes()) % pool.length;
+      setSpeechLine(pool[idx]);
+      triggerBounce(nextPose === "blush" ? "combo" : nextPose === "snack" ? "snack" : "chat");
+      showToastBadge(nextLabel, "brand");
+    }
   };
 
   // --- Lv.1-Unlocked Categorized Trio Mini-Theater (36 Episodes) ---
@@ -533,10 +617,11 @@ export function CompanionDockCard({
     setActiveSkit(nextSkit);
     setDrawnSlip(null);
     setActiveTalisman(null);
-    setPoseKey("happy");
+    const useInspirePose = nextSkit.id % 2 === 1;
+    setPoseKey(useInspirePose ? "inspire" : "happy");
     setSpeechTag(`三靈小劇場 · ${nextSkit.category} · ${nextSkit.title}`);
     setSpeechLine(nextSkit.lines[0]?.text ?? "");
-    triggerBounce("skit");
+    triggerBounce(useInspirePose ? "inspire" : "skit");
     showToastBadge(`第 ${nextSkit.id} 齣開演`);
   };
 
@@ -1052,7 +1137,7 @@ export function CompanionDockCard({
         )}
       </AnimatePresence>
 
-      {/* Mascot Multi-Pose Stage (9 Poses incl. Blush Combo + Heart Burst Engine + Lv.4 Orbital Aura) + Live Speech Bubble */}
+      {/* Mascot Multi-Pose Stage (10 Poses incl. Inspire & Blush Combo + Heart Burst Engine + Lv.4 Orbital Aura) + Live Speech Bubble */}
       <div className="flex items-start gap-3.5 rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5">
         <div className="relative shrink-0">
           {/* Lv.4+ Unlocked Song-Kiln Rotating Star-Orbit Aura Ring */}
@@ -1201,20 +1286,30 @@ export function CompanionDockCard({
               {activeName ? `${mascot.nameZh}正陪著${activeName} · ` : ""}
               專屬被動：{mascot.passiveBonus.name}
             </p>
-            <span
-              title={vitality.sub}
-              className={`px-1.5 py-0.5 rounded-md text-[11.5px] font-serif-editorial font-bold shrink-0 ${
-                vitality.tone === "gold"
-                  ? "pill-gold"
-                  : vitality.tone === "cinnabar"
-                  ? "pill-cinnabar"
-                  : vitality.tone === "brand"
-                  ? "pill-brand"
-                  : "bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)]"
-              }`}
-            >
-              {vitality.label}
-            </span>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={handleCyclePose}
+                title={`切換${mascot.nameZh}十款動態姿態（含全新主題插畫）`}
+                className="px-2 py-0.5 rounded-md surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11.5px] font-serif-editorial font-bold text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors cursor-pointer"
+              >
+                換姿態 · {POSE_LABELS[poseKey]}
+              </button>
+              <span
+                title={vitality.sub}
+                className={`px-1.5 py-0.5 rounded-md text-[11.5px] font-serif-editorial font-bold shrink-0 ${
+                  vitality.tone === "gold"
+                    ? "pill-gold"
+                    : vitality.tone === "cinnabar"
+                    ? "pill-cinnabar"
+                    : vitality.tone === "brand"
+                    ? "pill-brand"
+                    : "bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)]"
+                }`}
+              >
+                {vitality.label}
+              </span>
+            </div>
           </div>
         </div>
       </div>

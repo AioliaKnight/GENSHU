@@ -169,6 +169,37 @@ function getMotionForPreset(preset: MascotMotionPreset, active: boolean): Target
         scale: [0.99, 1.04, 1.0, 1.04, 0.99],
         transition: { duration: 3.4, repeat: Infinity, ease: "easeInOut" },
       };
+    case "brush-swirl":
+      return {
+        x: [0, 3.5, 0, -3.5, 0],
+        y: [0, -5, -1.5, -6, 0],
+        rotate: [-2.8, 3.6, -1.8, 2.8, -2.8],
+        scale: [1, 1.04, 0.99, 1.04, 1],
+        transition: { duration: active ? 1.35 : 2.5, repeat: Infinity, ease: "easeInOut" },
+      };
+    case "lantern-glide":
+      return {
+        x: [-4, 4, -4],
+        y: [0, -7, -2, -6, 0],
+        rotate: [-3.5, 2.5, -3.5],
+        scale: [0.99, 1.03, 0.99],
+        transition: { duration: active ? 1.6 : 2.9, repeat: Infinity, ease: "easeInOut" },
+      };
+    case "drum-cheer-bounce":
+      return {
+        y: [0, -9, 1, -7, 0],
+        scaleX: [1, 0.94, 1.08, 0.95, 1],
+        scaleY: [1, 1.08, 0.92, 1.06, 1],
+        rotate: [-4.5, 4.5, -3.5, 3.5, -4.5],
+        transition: { duration: active ? 0.78 : 1.45, repeat: Infinity, ease: "easeInOut" },
+      };
+    case "celestial-twirl":
+      return {
+        y: [0, -8, -3, -9, 0],
+        rotate: [-5, 5, -3, 4, -5],
+        scale: [0.98, 1.06, 1.0, 1.05, 0.98],
+        transition: { duration: active ? 1.2 : 2.4, repeat: Infinity, ease: "easeInOut" },
+      };
     case "float-breathe":
     default:
       return {
@@ -212,7 +243,7 @@ export interface GenshuMascotSceneProps {
 }
 
 /**
- * Unified 60fps Animated Component for GENSHU's 3 Mascots × 38 Scenarios.
+ * Unified 60fps Animated Component for GENSHU's 3 Mascots × 41 Scenarios.
  * Renders edge-to-edge zero-white-rim transparent PNGs with zero-flicker
  * imperative squash-and-stretch tap physics, contextual micro-particles,
  * haptic feedback, and rich Zero-Emoji whispers + multi-poke banter.
