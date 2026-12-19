@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.127] - 2026-12-20
+### Fresh Brand Perspectives Rewrite & 60 Daily-Rotating Shichen Greetings
+- **Brand Perspectives & Sections Rewrite (`src/lib/brand.ts`, `src/components/brand/BrandPageClient.tsx`)**: Refreshed `coreMetaphor` (`命盤畫出地形圖，怎麼走始終由你決定`), all 7 `sevenPillarsOfDestiny` stages, all 5 `brandVows`, all 5 `lifestyleMoments`, all 3 `targetAudiences`, and all 6 `BRAND_FAQS` with sharper, fresher contemporary perspectives aligned to GENSHU's native voice and AI-era metaphysics vision.
+- **60 Daily-Rotating Shichen Greetings (`src/components/home/AppHomeClient.tsx`)**: Upgraded `SHICHEN_GREETINGS` from 8 static slots to all **12 authentic Shichen (`子時`–`亥時`) × 5 daily-rotating greeting & cue variants (60 unique entries)** with deterministic day-of-year rotation, also fixing exact 12-Shichen matching for `GenshuMascotScene`.
+
 ## [v12.126] - 2026-12-20
 ### Brand Page (/brand) & APP Home (/home) Copy Tightening & Visual Polish
 - **Brand Page (`/brand`, `BrandPageClient.tsx`, `src/lib/brand.ts`)**: Removed the redundant 4-box Hero proof strip (eliminating duplication with the `#story` pillar cards) in favor of a serene editorial hairline motto frame, tightened the 3 brand story paragraphs, elevated the dual-mirror figure with exhibition shadow & Yin-mode luminance balance, and trimmed the closing CTA and footer text.
