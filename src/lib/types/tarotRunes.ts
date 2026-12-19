@@ -103,6 +103,20 @@ export interface TarotPositionReading {
   axisContextNote?: string;
 }
 
+export interface TarotFullSpreadSection {
+  title: string;
+  badge: string;
+  cardRefs: string[];
+  narrative: string;
+}
+
+export interface TarotFullSpreadReading {
+  spreadArchitectureTitle: string;
+  openingOverview: string;
+  structuralSections: TarotFullSpreadSection[];
+  closingSynthesis: string;
+}
+
 export interface DrawnTarotCard {
   positionIndex: number;
   positionLabel: string;
@@ -345,6 +359,7 @@ export interface TarotSpreadResult {
   pictorialInteraction?: TarotPictorialInteractionReport;
   eastWestLinkNote: string;
   actionChecklist: string[];
+  fullSpreadReading?: TarotFullSpreadReading;
 }
 
 export type RuneAett = "弗雷亞之組" | "海姆達爾之組" | "提爾之組";

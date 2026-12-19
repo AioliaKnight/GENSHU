@@ -21,7 +21,12 @@ import {
 } from "./tarot/tarotHelpers";
 import { TarotRitualStage } from "./tarot/TarotRitualStage";
 import { TarotSpreadTable } from "./tarot/TarotSpreadTable";
+import {
+  buildFullSpreadReading,
+  buildSpreadPositionReadings,
+} from "@/lib/data/tarotPositionReadingDB";
 import { TarotCardInspector } from "./tarot/TarotCardInspector";
+import { TarotFullSpreadReadingCard } from "./tarot/TarotFullSpreadReadingCard";
 import { TarotReadingTabs } from "./tarot/TarotReadingTabs";
 
 const KabbalahTreeVisualizer = dynamic(
@@ -494,6 +499,30 @@ export function TarotPanel({
     [result]
   );
 
+  const livePositionReadings = useMemo(() => {
+    if (!result?.cards?.length) return [];
+    const hasAll = result.cards.every((c) => Boolean(c.positionReading));
+    if (hasAll) return result.cards.map((c) => c.positionReading!);
+    return buildSpreadPositionReadings(
+      result.spreadId,
+      result.cards,
+      result.seed || result.castTime || "tarot"
+    );
+  }, [result]);
+
+  const liveFullSpreadReading = useMemo(() => {
+    if (!result?.cards?.length) return null;
+    if (result.fullSpreadReading) return result.fullSpreadReading;
+    return buildFullSpreadReading(
+      result.spreadId,
+      result.spreadName,
+      result.question,
+      result.cards,
+      livePositionReadings,
+      result.seed || result.castTime || "tarot"
+    );
+  }, [result, livePositionReadings]);
+
   const handleCardClick = (idx: number) => {
     if (!flippedIndices.includes(idx)) {
       setFlippedIndices((prev) => [...prev, idx]);
@@ -517,13 +546,21 @@ export function TarotPanel({
   const allFlipped = Boolean(result && flippedIndices.length >= result.cards.length);
   const activeClarifier: TarotClarifierCard | undefined =
     selectedClarifierIdx !== null ? drawnClarifiers[selectedClarifierIdx] : undefined;
-  const activeCard: (DrawnTarotCard & Partial<TarotClarifierCard>) | undefined = activeClarifier
+  const resolvedCardIdx =
+    result && flippedIndices.includes(selectedCardIdx)
+      ? selectedCardIdx
+      : result && flippedIndices.length > 0
+      ? flippedIndices[flippedIndices.length - 1]
+      : -1;
+  const rawActiveCard: (DrawnTarotCard & Partial<TarotClarifierCard>) | undefined = activeClarifier
     ? activeClarifier
-    : result && flippedIndices.includes(selectedCardIdx)
-    ? result.cards[selectedCardIdx]
-    : result && flippedIndices.length > 0
-    ? result.cards[flippedIndices[flippedIndices.length - 1]]
+    : result && resolvedCardIdx >= 0
+    ? result.cards[resolvedCardIdx]
     : undefined;
+  const activeCard: (DrawnTarotCard & Partial<TarotClarifierCard>) | undefined =
+    rawActiveCard && !rawActiveCard.clarifierIndex && !rawActiveCard.positionReading && resolvedCardIdx >= 0
+      ? { ...rawActiveCard, positionReading: livePositionReadings[resolvedCardIdx] }
+      : rawActiveCard;
 
   const tendencyPill =
     result?.overallTendency === "順風顯化"
@@ -806,6 +843,10 @@ export function TarotPanel({
           {activeCard && (
             <TarotCardInspector
               activeCard={activeCard}
+              spreadCards={result.cards}
+              flippedIndices={flippedIndices}
+              selectedCardIdx={resolvedCardIdx}
+              onSelectCardIndex={(idx) => handleCardClick(idx)}
               cardInspectorTab={cardInspectorTab}
               onChangeTab={setCardInspectorTab}
               allFlipped={allFlipped}
@@ -959,6 +1000,18 @@ export function TarotPanel({
                         {result.honestVerdict.decisiveConclusion}
                       </div>
                     </div>
+                  )}
+
+                  {/* Full-Spread Structural Synthesis & All-Positions Reading Walkthrough */}
+                  {liveFullSpreadReading && (
+                    <TarotFullSpreadReadingCard
+                      spreadName={result.spreadName}
+                      cards={result.cards}
+                      positionReadings={livePositionReadings}
+                      fullSpreadReading={liveFullSpreadReading}
+                      selectedCardIdx={resolvedCardIdx}
+                      onSelectCard={(idx) => focusAndScrollCard(idx)}
+                    />
                   )}
 
                   <div className="editorial-callout callout-gold editorial-prose">

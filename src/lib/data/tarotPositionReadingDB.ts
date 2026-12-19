@@ -1,5 +1,7 @@
 import type {
   DrawnTarotCard,
+  TarotFullSpreadReading,
+  TarotFullSpreadSection,
   TarotPositionReading,
   TarotSpreadId,
 } from "../types/tarotRunes";
@@ -1390,4 +1392,316 @@ export function buildSpreadPositionReadings(
       axisContextNote: buildAxisContextNote(spreadId, card, cards),
     };
   });
+}
+function cardTag(c: DrawnTarotCard): string {
+  return `#${c.positionIndex} ${c.positionLabel}・${c.name}${c.isReversed ? "（逆）" : ""}`;
+}
+
+function cardPhrase(c: DrawnTarotCard): string {
+  return `【${c.name}${c.isReversed ? "逆位" : "正位"}】`;
+}
+
+function kwBrief(c: DrawnTarotCard): string {
+  return c.keywords.slice(0, 2).join("、") || c.name;
+}
+
+/**
+ * Generates a complete, spread-geometry-aware whole-spread interpretation
+ * covering all 10 spreads with FNV-1a narrative diversity.
+ */
+export function buildFullSpreadReading(
+  spreadId: TarotSpreadId,
+  spreadName: string,
+  question: string,
+  cards: DrawnTarotCard[],
+  positionReadings: TarotPositionReading[],
+  seed: string
+): TarotFullSpreadReading {
+  const total = cards.length;
+  const revCount = cards.filter((c) => c.isReversed).length;
+  const majorCount = cards.filter((c) => c.isMajor).length;
+  const elCounts: Record<TarotElement, number> = { 火: 0, 水: 0, 風: 0, 土: 0 };
+  cards.forEach((c) => {
+    elCounts[c.element] += 1;
+  });
+  const dominantEl = (Object.entries(elCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || "火") as TarotElement;
+  const qShort = question.length > 28 ? `${question.slice(0, 28)}…` : question;
+  const baseKey = `${seed}|${spreadId}|full`;
+
+  const toneNote =
+    revCount === 0
+      ? pickVariant(`${baseKey}|tn-0`, [
+          "全盤正位展開，能量流動直白順暢，重點在於主動把握節奏而非過度顧慮。",
+          "本次抽出的牌全數正位，訊號清晰不繞彎，關鍵在於能否趁勢把想法落實。",
+        ])
+      : revCount >= Math.ceil(total * 0.6)
+      ? pickVariant(`${baseKey}|tn-hi`, [
+          `盤面共見 ${revCount}/${total} 張逆位，顯示這件事正處於「先排雷、後加速」的校準期，急推不如先理順內在與條件。`,
+          `本局逆位佔比較高（${revCount}/${total} 張），提醒多處環節存在隱性卡點或延遲，放慢半拍拆解反而勝率更高。`,
+        ])
+      : pickVariant(`${baseKey}|tn-mid`, [
+          `盤面呈 ${total - revCount} 正 ${revCount} 逆的拉鋸結構，代表順風條件與現實門檻並存，成敗取決於如何調度資源。`,
+          `正逆交錯（${total - revCount} 正／${revCount} 逆）勾勒出真實的動態平衡：有可借力的順風口，也有必須正視的摩擦點。`,
+        ]);
+
+  const majorNote =
+    majorCount >= Math.ceil(total * 0.5) && total >= 3
+      ? `此外大阿爾克那佔 ${majorCount} 張，說明此題牽動較長週期的格局轉折，不只是短期日常小事。`
+      : majorCount > 0 && total >= 3
+      ? `盤中夾帶 ${majorCount} 張大阿爾克那，標記出整件事最不可輕忽的關鍵轉折點。`
+      : total >= 3
+      ? "全陣以小牌為主，意味著主導權高度掌握在你日常的具體決策與執行細節裡。"
+      : "";
+
+  const openingOverview = cleanPunctuation(
+    pickVariant(`${baseKey}|open`, [
+      `針對「${qShort}」展開【${spreadName}】，全陣以${dominantEl}象（${elCounts[dominantEl]} 張）為主要氣場底色。${toneNote}${majorNote}`,
+      `本次【${spreadName}】回應「${qShort}」，盤面氣流由${dominantEl}象（${elCounts[dominantEl]} 張）領銜。${toneNote}${majorNote}`,
+      `回看整組【${spreadName}】對「${qShort}」的回應，全盤能量聚焦在${dominantEl}象（${elCounts[dominantEl]} 張）。${toneNote}${majorNote}`,
+    ])
+  );
+
+  const structuralSections: TarotFullSpreadSection[] = [];
+  let spreadArchitectureTitle = `${spreadName}・全牌陣整合解盤`;
+
+  if (spreadId === "simple_cross" && cards.length >= 5) {
+    spreadArchitectureTitle = "五張小十字陣・橫縱雙軸全盤解讀";
+    const [core, left, right, root, top] = cards;
+    structuralSections.push(
+      {
+        title: "橫軸外緣張力（左阻力 ↔ 核心 ↔ 右助力）",
+        badge: "橫軸對位",
+        cardRefs: [cardTag(left), cardTag(core), cardTag(right)],
+        narrative: cleanPunctuation(
+          pickVariant(`${baseKey}|sc-h`, [
+            `十字中心由${cardPhrase(core)}定錨（${kwBrief(core)}），左側遭遇${cardPhrase(left)}帶來的「${kwBrief(left)}」拉扯，右側則有${cardPhrase(right)}提供「${kwBrief(right)}」支援。橫軸解盤關鍵在於：先用右側「${right.keywords[0]}」的現成籌碼去對沖左側「${left.keywords[0]}」的摩擦，中央核心就能順勢站穩。`,
+            `沿橫軸看去，核心${cardPhrase(core)}正夾在左翼${cardPhrase(left)}與右翼${cardPhrase(right)}之間：左方卡點聚焦「${kwBrief(left)}」，右方破口落在「${kwBrief(right)}」。別和阻力硬碰硬，把力氣調到右翼優勢上借力使力，就能把橫向拉扯轉成推進動能。`,
+          ])
+        ),
+      },
+      {
+        title: "縱軸因果演進（下根潛因 → 核心 → 上頂趨勢）",
+        badge: "縱軸推演",
+        cardRefs: [cardTag(root), cardTag(core), cardTag(top)],
+        narrative: cleanPunctuation(
+          pickVariant(`${baseKey}|sc-v`, [
+            `從縱軸底層向上觀察：下根${cardPhrase(root)}以「${kwBrief(root)}」支撐著中央${cardPhrase(core)}，並一路向上投射出上頂${cardPhrase(top)}的「${kwBrief(top)}」走向。${top.isReversed ? "上頂逆位提醒目前慣性軌道仍有延滯風險，回頭穩住下根與橫軸助力就能改寫收尾。" : "上頂正位顯示只要底層基礎不散，這條縱向脈絡具備相當清晰的顯化落點。"}`,
+            `縱軸揭開了這件事的底層脈絡：${cardPhrase(root)}構成真實動機與底盤，經由當下${cardPhrase(core)}轉化後，正朝${cardPhrase(top)}（${kwBrief(top)}）的方向收束。${root.isReversed ? "留意下根逆位顯示地基尚待補強，先把基本盤打穩再拉高預期。" : "下根正位紮實，為上頂趨勢提供了可靠承托。"}`,
+          ])
+        ),
+      }
+    );
+  } else if (spreadId === "celtic_cross" && cards.length >= 10) {
+    spreadArchitectureTitle = "凱爾特十字全景陣・十字中樞 × 權杖柱全盤解讀";
+    const [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10] = cards;
+    structuralSections.push(
+      {
+        title: "十字中心交鋒（核心現況 × 交叉考驗）",
+        badge: "中樞張力",
+        cardRefs: [cardTag(c1), cardTag(c2)],
+        narrative: cleanPunctuation(
+          `整場全景的起爆點在於${cardPhrase(c1)}（${kwBrief(c1)}）正面迎上橫跨其上的${cardPhrase(c2)}（${kwBrief(c2)}）。這兩張牌構成當下最無法迴避的核心課題：既要穩住「${c1.keywords[0]}」的主體節奏，又必須直面「${c2.keywords[0]}」帶來的即時考驗。`
+        ),
+      },
+      {
+        title: "縱橫意識與時間軸（目標／根基 × 過去／未來）",
+        badge: "內外時空",
+        cardRefs: [cardTag(c3), cardTag(c4), cardTag(c5), cardTag(c6)],
+        narrative: cleanPunctuation(
+          `縱向上，你頭頂明確追求的是${cardPhrase(c3)}（${kwBrief(c3)}），腳下潛意識根基卻由${cardPhrase(c4)}（${kwBrief(c4)}）驅動；橫向上，剛淡出的${cardPhrase(c5)}正把節奏交棒給即將浮現的${cardPhrase(c6)}（${kwBrief(c6)}）。核對理想目標與底層動能是否同頻，就能順暢接住近期新契機。`
+        ),
+      },
+      {
+        title: "權杖柱落地軌跡（自我 → 環境 → 心念 → 最終歸宿）",
+        badge: "終局收束",
+        cardRefs: [cardTag(c7), cardTag(c8), cardTag(c9), cardTag(c10)],
+        narrative: cleanPunctuation(
+          `右側權杖柱由下而上串起完整落點：你帶著${cardPhrase(c7)}的姿態進入${cardPhrase(c8)}所代表的外部環境，內心在${cardPhrase(c9)}（${kwBrief(c9)}）之間反覆權衡，最終全部因果收束於壓軸位${cardPhrase(c10)}（${kwBrief(c10)}）。${c10.isReversed ? "終局逆位提醒長線仍可透過調整自我姿態與篩選環境雜訊主動改寫。" : "終局正位明朗，沿著這條脈絡穩步落實即可把長線成果收進口袋。"}`
+        ),
+      }
+    );
+  } else if (spreadId === "three_time" && cards.length >= 3) {
+    spreadArchitectureTitle = "聖三角時間流・過去 → 現在 → 未來因果解盤";
+    const [p1, p2, p3] = cards;
+    structuralSections.push(
+      {
+        title: "前因鋪墊與當下聚焦（過去 → 現在）",
+        badge: "因果承接",
+        cardRefs: [cardTag(p1), cardTag(p2)],
+        narrative: cleanPunctuation(
+          `這件事由過去位的${cardPhrase(p1)}（${kwBrief(p1)}）一路發酵至今，推動你在現在核心站上${cardPhrase(p2)}（${kwBrief(p2)}）的節點。看懂過往累積如何造就眼下局面，就能分辨哪些慣性該保留、哪些該果斷換檔。`
+        ),
+      },
+      {
+        title: "當下轉化與未來落點（現在 → 未來）",
+        badge: "趨勢推演",
+        cardRefs: [cardTag(p2), cardTag(p3)],
+        narrative: cleanPunctuation(
+          `只要從現在的${cardPhrase(p2)}順勢推進，後續軌跡將自然導向${cardPhrase(p3)}（${kwBrief(p3)}）。${p3.isReversed ? "未來位呈逆位，代表現在正是微調做法、提前排雷的最佳窗口。" : "未來位正位清朗，趁當下動能把關鍵步驟做實即可迎來正向回響。"}`
+        ),
+      }
+    );
+  } else if (spreadId === "choice_two" && cards.length >= 5) {
+    spreadArchitectureTitle = "二選一抉擇陣・雙路徑權衡與定調解盤";
+    const [core, optA, optB, hidden, advice] = cards;
+    structuralSections.push(
+      {
+        title: "起點立場與 A / B 雙路徑對照",
+        badge: "雙軌比較",
+        cardRefs: [cardTag(core), cardTag(optA), cardTag(optB)],
+        narrative: cleanPunctuation(
+          `站在核心現況${cardPhrase(core)}（${kwBrief(core)}）的起點向外看：選項 A 呈現${cardPhrase(optA)}（${kwBrief(optA)}），選項 B 則展開為${cardPhrase(optB)}（${kwBrief(optB)}）。兩條路的氣質與代價截然不同，先對照哪一邊更貼合你現階段的真實籌碼。`
+        ),
+      },
+      {
+        title: "隱藏變數校驗與最終決策錨點",
+        badge: "拍板準則",
+        cardRefs: [cardTag(hidden), cardTag(advice)],
+        narrative: cleanPunctuation(
+          `拍板前務必把盲點位${cardPhrase(hidden)}（${kwBrief(hidden)}）納入計算，避免漏算檯面下的關鍵變數；最終建議位${cardPhrase(advice)}給出定調原則——以「${kwBrief(advice)}」作為篩選標準，就能在兩難中做出最不後悔的決定。`
+        ),
+      }
+    );
+  } else if (spreadId === "love_bond" && cards.length >= 5) {
+    spreadArchitectureTitle = "關係合拍深度陣・雙向狀態 × 課題與走向解盤";
+    const [selfC, otherC, bondC, lessonC, futC] = cards;
+    structuralSections.push(
+      {
+        title: "雙向心態鏡像（你的狀態 × 對方狀態）",
+        badge: "雙方頻道",
+        cardRefs: [cardTag(selfC), cardTag(otherC)],
+        narrative: cleanPunctuation(
+          `你在這段互動裡帶著${cardPhrase(selfC)}（${kwBrief(selfC)}）的期待進場，而對方目前落在${cardPhrase(otherC)}（${kwBrief(otherC)}）的節奏裡。${selfC.isReversed !== otherC.isReversed ? "一正一逆顯示雙方當下的敞開度與推進步調略有落差，溝通時宜先對齊彼此的真實顧慮。" : "雙方正逆步調相近，較容易讀懂彼此當下的真實反應。"}`
+        ),
+      },
+      {
+        title: "關係場域、核心課題與未來走向",
+        badge: "關係演化",
+        cardRefs: [cardTag(bondC), cardTag(lessonC), cardTag(futC)],
+        narrative: cleanPunctuation(
+          `兩人交會出的當下張力為${cardPhrase(bondC)}（${kwBrief(bondC)}），能否再往深處推進取決於核心課題${cardPhrase(lessonC)}（${kwBrief(lessonC)}）是否修通；順著這條軸線發展，近期走向指向${cardPhrase(futC)}（${kwBrief(futC)}）。`
+        ),
+      }
+    );
+  } else if (spreadId === "career_wealth" && cards.length >= 5) {
+    spreadArchitectureTitle = "事業與現實突破陣・底盤 × 阻助 × 破局落地解盤";
+    const [root, res, sup, act, out] = cards;
+    structuralSections.push(
+      {
+        title: "現實底盤與阻助對沖（根基 × 阻力 × 資源）",
+        badge: "盤勢診斷",
+        cardRefs: [cardTag(root), cardTag(res), cardTag(sup)],
+        narrative: cleanPunctuation(
+          `目前事業／現實底盤由${cardPhrase(root)}（${kwBrief(root)}）撐起，卡住進度的最大阻力在${cardPhrase(res)}（${kwBrief(res)}），但你同時握有${cardPhrase(sup)}（${kwBrief(sup)}）這項隱藏資源。與其悶頭硬撐，先把資源位的優勢調動出來拆解阻力。`
+        ),
+      },
+      {
+        title: "破局動作與階段收成（策略 → 結果）",
+        badge: "實戰落地",
+        cardRefs: [cardTag(act), cardTag(out)],
+        narrative: cleanPunctuation(
+          `實戰切入點直指${cardPhrase(act)}（${kwBrief(act)}）——把這步關鍵動作落實到位後，未來 1–3 個月階段結果將朝${cardPhrase(out)}（${kwBrief(out)}）成形。`
+        ),
+      }
+    );
+  } else if (spreadId === "moon_cycle" && cards.length >= 4) {
+    spreadArchitectureTitle = "月相週期陣・播種 → 推進 → 顯化 → 釋放全週期解盤";
+    const [m1, m2, m3, m4] = cards;
+    structuralSections.push(
+      {
+        title: "前半週期：啟動與突破（新月 → 上弦）",
+        badge: "生發蓄勢",
+        cardRefs: [cardTag(m1), cardTag(m2)],
+        narrative: cleanPunctuation(
+          `本週期以${cardPhrase(m1)}（${kwBrief(m1)}）播下新意圖，進入上弦後須透過${cardPhrase(m2)}（${kwBrief(m2)}）跨出關鍵一步，讓想法真正轉入行動軌道。`
+        ),
+      },
+      {
+        title: "後半週期：顯化與清理（滿月 → 下弦）",
+        badge: "驗收斷捨離",
+        cardRefs: [cardTag(m3), cardTag(m4)],
+        narrative: cleanPunctuation(
+          `高峰期將由${cardPhrase(m3)}（${kwBrief(m3)}）照亮階段成果或真相，隨後在下弦位藉${cardPhrase(m4)}（${kwBrief(m4)}）果斷釋放超時包袱，替下一輪週期騰出乾淨空間。`
+        ),
+      }
+    );
+  } else if (spreadId === "shadow_work" && cards.length >= 4) {
+    spreadArchitectureTitle = "陰影療癒探索陣・面具 × 陰影 → 金礦 × 整合解盤";
+    const [s1, s2, s3, s4] = cards;
+    structuralSections.push(
+      {
+        title: "表裡覺察：外顯面具與潛意識陰影",
+        badge: "深層對照",
+        cardRefs: [cardTag(s1), cardTag(s2)],
+        narrative: cleanPunctuation(
+          `你在表層習慣以${cardPhrase(s1)}（${kwBrief(s1)}）應對世界，但在意識死角裡，真正悄悄拉扯情緒的是${cardPhrase(s2)}（${kwBrief(s2)}）。看見表層姿態與深層恐懼之間的張力，療癒就已經開始。`
+        ),
+      },
+      {
+        title: "潛能喚醒與整合出口（金礦 → 療癒）",
+        badge: "轉化整合",
+        cardRefs: [cardTag(s3), cardTag(s4)],
+        narrative: cleanPunctuation(
+          `藏在陰影背後的內在金礦是${cardPhrase(s3)}（${kwBrief(s3)}），只要透過整合位${cardPhrase(s4)}（${kwBrief(s4)}）跨出具體一步，就能把原本耗損的能量轉化成真實底氣。`
+        ),
+      }
+    );
+  } else if (spreadId === "horseshoe" && cards.length >= 7) {
+    spreadArchitectureTitle = "馬蹄形時空陣・七牌全時空脈絡解盤";
+    const [h1, h2, h3, h4, h5, h6, h7] = cards;
+    structuralSections.push(
+      {
+        title: "前導時間軸（遠期根源 → 近期脈動 → 當下焦點）",
+        badge: "脈絡演進",
+        cardRefs: [cardTag(h1), cardTag(h2), cardTag(h3)],
+        narrative: cleanPunctuation(
+          `從遠因${cardPhrase(h1)}一路延展至剛發生的${cardPhrase(h2)}，如今能量已匯聚到當下焦點${cardPhrase(h3)}（${kwBrief(h3)}），顯示整件事正進入最關鍵的收斂期。`
+        ),
+      },
+      {
+        title: "外緣檢驗（隱藏考驗 × 外界環境）",
+        badge: "內外變數",
+        cardRefs: [cardTag(h4), cardTag(h5)],
+        narrative: cleanPunctuation(
+          `推進過程中須提前拆解${cardPhrase(h4)}（${kwBrief(h4)}）的隱藏變數，同時善讀外界環境${cardPhrase(h5)}（${kwBrief(h5)}）傳遞出的風向與他人態度。`
+        ),
+      },
+      {
+        title: "實戰切入與最終收官（最佳行動 → 最終走向）",
+        badge: "行動落點",
+        cardRefs: [cardTag(h6), cardTag(h7)],
+        narrative: cleanPunctuation(
+          `照著最佳行動位${cardPhrase(h6)}（${kwBrief(h6)}）執行後，階段性最終走向將落於${cardPhrase(h7)}（${kwBrief(h7)}），整體因果清晰可循。`
+        ),
+      }
+    );
+  } else if (cards.length >= 1) {
+    const c = cards[0];
+    spreadArchitectureTitle = `${spreadName}・核心直斷解盤`;
+    structuralSections.push({
+      title: `單牌全景聚焦（${c.positionLabel}）`,
+      badge: `${c.element}象主調`,
+      cardRefs: [cardTag(c)],
+      narrative: cleanPunctuation(
+        positionReadings[0]?.contextualMeaning ||
+          `本次單牌直出${cardPhrase(c)}，聚焦「${kwBrief(c)}」，順勢把握此刻訊號即可。`
+      ),
+    });
+  }
+
+  const finalCard = cards[cards.length - 1];
+  const finalTip = positionReadings[cards.length - 1]?.positionActionTip;
+  const closingSynthesis = cleanPunctuation(
+    pickVariant(`${baseKey}|close`, [
+      `全盤收束於【${finalCard.positionLabel}：${finalCard.name}${finalCard.isReversed ? "逆位" : "正位"}】——${finalTip || `聚焦「${kwBrief(finalCard)}」落實具體第一步。`}`,
+      `綜合全陣結構，最終落點指向【${finalCard.name}${finalCard.isReversed ? "（逆）" : "（正）"}】：${finalTip || `圍繞「${kwBrief(finalCard)}」穩步推進即可把盤面優勢轉成實質結果。`}`,
+    ])
+  );
+
+  return {
+    spreadArchitectureTitle,
+    openingOverview,
+    structuralSections,
+    closingSynthesis,
+  };
 }

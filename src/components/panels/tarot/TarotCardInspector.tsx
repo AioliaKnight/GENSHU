@@ -12,6 +12,10 @@ import { EL_PILL, type TarotLightboxCard } from "./tarotHelpers";
 
 export interface TarotCardInspectorProps {
   activeCard: DrawnTarotCard & Partial<TarotClarifierCard>;
+  spreadCards?: DrawnTarotCard[];
+  flippedIndices?: number[];
+  selectedCardIdx?: number;
+  onSelectCardIndex?: (idx: number) => void;
   cardInspectorTab: "meaning" | "pictorial" | "esoteric";
   onChangeTab: (tab: "meaning" | "pictorial" | "esoteric") => void;
   allFlipped: boolean;
@@ -23,6 +27,10 @@ export interface TarotCardInspectorProps {
 
 export function TarotCardInspector({
   activeCard,
+  spreadCards,
+  flippedIndices,
+  selectedCardIdx,
+  onSelectCardIndex,
   cardInspectorTab,
   onChangeTab,
   allFlipped,
@@ -41,7 +49,35 @@ export function TarotCardInspector({
   const vj = TAROT_78_VISUAL_JUNG_DB[activeCard.cardId];
 
   return (
-    <section className="antique-frame rounded-xl p-4 sm:p-5 overflow-hidden">
+    <section className="antique-frame rounded-xl p-4 sm:p-5 overflow-hidden space-y-3.5">
+      {spreadCards && spreadCards.length > 1 && onSelectCardIndex && (
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-2.5 border-b border-[var(--border-subtle)]/80">
+          <span className="text-[11px] font-bold text-[var(--text-muted)] shrink-0 mr-0.5">
+            切換牌位解讀：
+          </span>
+          {spreadCards.map((sc, idx) => {
+            const isFlipped = !flippedIndices || flippedIndices.includes(idx);
+            const isCurrent = !activeCard.clarifierIndex && selectedCardIdx === idx;
+            return (
+              <button
+                key={`${sc.cardId}-${sc.positionIndex}`}
+                type="button"
+                onClick={() => onSelectCardIndex(idx)}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 cursor-pointer transition-all ${
+                  isCurrent
+                    ? "btn-imperial"
+                    : isFlipped
+                    ? "surface-elevated border border-[var(--border-subtle)] text-[var(--text-main)] hover:border-[var(--accent-gold)]"
+                    : "surface-card border border-[var(--border-subtle)]/60 text-[var(--text-muted)] opacity-70 hover:opacity-100"
+                }`}
+              >
+                #{sc.positionIndex} {sc.positionLabel}
+                {isFlipped ? ` · ${sc.name}${sc.isReversed ? "逆" : ""}` : " · 待翻牌"}
+              </button>
+            );
+          })}
+        </div>
+      )}
       <AnimatePresence initial={false}>
         <m.div
           key={`active-card-${activeCard.cardId}-${activeCard.positionIndex}`}
