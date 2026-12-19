@@ -46,11 +46,11 @@ import {
 const GUIDED_SCENARIOS = [
   {
     code: "01",
-    eyebrow: "職涯與時機",
-    title: "轉職、談薪或創業，今年適合衝刺還是先觀望？",
-    desc: "結合八字、紫微與未來 45 年運勢曲線，幫你找出今年最順風的月份，以及適合保守蓄力的時間點。",
-    primaryLabel: "看職涯建議",
-    primaryHref: "/personal",
+    eyebrow: "時機與活盤預測",
+    title: "轉職、談薪或創業，近 30 天與今年適合衝刺還是觀望？",
+    desc: "結合八字、紫微與活盤 30 天 3D 預測曲線，標出近期順風突破窗與變動提醒日，幫你把力氣花在勝率最高的時機。",
+    primaryLabel: "體驗活盤實驗室",
+    primaryHref: "/living-chart",
     secondaryLabel: "看 45 年運勢線",
     secondaryHref: "/kline",
     icon: Briefcase,
@@ -109,9 +109,9 @@ const THREE_STEP_RITUAL = [
   },
   {
     step: "03",
-    en: "按需深讀",
-    title: "有興趣再深入 20 項專題與白話百科",
-    desc: `想看八字、紫微、星盤、人類圖或塔羅，隨時切換；看不懂的術語按 ⌘K 就能秒查 ${KB_MANIFEST.dbFileCount} 本白話百科。`,
+    en: "活盤校準",
+    title: "用心理選擇題與 15 秒打卡升級成專屬活盤",
+    desc: `想深入 20 座東西方專館隨時切換，還能進入活盤實驗室完成 40 題情境心理校準，讓未來 30 天預測越用越貼近你的真實步調。`,
   },
 ] as const;
 
@@ -145,16 +145,16 @@ const PHILOSOPHY_EXTENSIONS = [
 const FLAGSHIP_TRIO = [
   {
     code: "APP 01",
-    kiln: "tarot" as const,
-    brand: SUB_BRAND_KILN_PALETTE.tarot.lockupName,
-    kilnName: SUB_BRAND_KILN_PALETTE.tarot.kilnName,
-    swatchHex: SUB_BRAND_KILN_PALETTE.tarot.tileHex,
-    pillClass: "pill-starlight",
-    toneClass: "tone-starlight",
-    title: "78 張經典偉特塔羅",
-    desc: "免生日即可抽牌，亦支援實體桌牌錄入與榮格原型解析，迅速收斂具體行動建議。",
-    href: "/tarot",
-    tag: "免生日即抽",
+    kiln: "flagship" as const,
+    brand: "GENSHU · LIVING",
+    kilnName: SUB_BRAND_KILN_PALETTE.flagship.kilnName,
+    swatchHex: SUB_BRAND_KILN_PALETTE.flagship.tileHex,
+    pillClass: "pill-jade",
+    toneClass: "tone-brand",
+    title: "活盤實驗室・30 天預測",
+    desc: "融合十脈本命底圖、40 題心理量表與每日 15 秒體感驗證，打造越用越懂你的 3D 動態節律曲線。",
+    href: "/living-chart",
+    tag: "獨家動態活盤",
   },
   {
     code: "APP 02",
@@ -165,7 +165,7 @@ const FLAGSHIP_TRIO = [
     pillClass: "pill-cinnabar",
     toneClass: "tone-cinnabar",
     title: "真太陽時・子平八字",
-    desc: "依出生地自動校準真太陽時，整合五派古法共識校驗與未來 45 年運勢起伏。",
+    desc: "依出生地自動校準真太陽時，整合五派古法共識校驗、白話變動提醒與未來 45 年運勢起伏。",
     href: "/bazi",
     tag: "最多人使用",
   },
@@ -182,9 +182,26 @@ const FLAGSHIP_TRIO = [
     href: "/ziwei",
     tag: "年度運勢必看",
   },
+  {
+    code: "APP 04",
+    kiln: "tarot" as const,
+    brand: SUB_BRAND_KILN_PALETTE.tarot.lockupName,
+    kilnName: SUB_BRAND_KILN_PALETTE.tarot.kilnName,
+    swatchHex: SUB_BRAND_KILN_PALETTE.tarot.tileHex,
+    pillClass: "pill-starlight",
+    toneClass: "tone-starlight",
+    title: "78 張經典偉特塔羅",
+    desc: "免生日即可抽牌，亦支援實體桌牌錄入與榮格原型解析，迅速收斂具體行動建議。",
+    href: "/tarot",
+    tag: "免生日即抽",
+  },
 ] as const;
 
 const LANDING_FAQS = [
+  {
+    q: "什麼是「活盤實驗室」？跟一般靜態命盤差在哪裡？",
+    a: "一般排盤只停留在出生當下的靜態結論；活盤實驗室先以你的十脈本命作底圖，再結合 40 題五大人格、榮格認知與決策情境測驗，加上每日 15 秒體感驗證，動態校準未來 30 天的 3D 順風、溝通與休養曲線，並由你親自核對預測準確率。",
+  },
   {
     q: "不知道自己幾點出生，也能看盤嗎？",
     a: "可以。只要在輸入生辰時勾選「不確定時辰」，系統會自動改用不依賴精確時辰的項目（如八字年月日三柱、太陽與行星星座、生命靈數與即時塔羅占決）綜合分析，依然能保有高可靠度，絕不硬湊結果。",
@@ -412,7 +429,7 @@ export function LandingPageClient() {
                     style={{ backgroundColor: "var(--accent-brand)" }}
                     aria-hidden="true"
                   />
-                  <span>PRODUCT OVERVIEW · 東西方十脈命理與自我覺察平台</span>
+                  <span>GENSHU · 玄樞｜天文實算 × 十脈並觀 × 活盤動態校準</span>
                 </div>
 
                 <div className="space-y-5">
@@ -424,7 +441,7 @@ export function LandingPageClient() {
                   </h1>
 
                   <p className="editorial-prose text-[14.5px] sm:text-[15.5px] text-[var(--text-secondary)] max-w-[54ch]">
-                    輸入一次生日，即刻展開八字、紫微、西洋星盤、人類圖與塔羅十脈並觀。全由真太陽時與天文曆法實算，將古今原典轉譯為清晰可執行的年度節奏與生活指引。
+                    輸入一次生日，即刻展開八字、紫微、西洋星盤、人類圖與塔羅十脈並觀；再透過 40 題情境心理校準與 30 天 3D 預測曲線，把靜態命盤升級成越用越懂你的個人活盤。
                   </p>
                 </div>
 
@@ -449,10 +466,10 @@ export function LandingPageClient() {
                 {/* Architectural 4-Metric Hairline Strip */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 pt-6 border-t border-[var(--border-subtle)]/80">
                   {[
-                    { value: `${KB_MANIFEST.dbFileCount}`, unit: "本", label: "古今典籍白話轉譯" },
-                    { value: "10", unit: "套", label: "東西方體系一次對照" },
-                    { value: "100", unit: "%", label: "天文實算・零隨機幻覺" },
-                    { value: "100", unit: "%", label: "免註冊・資料只留本機" },
+                    { value: `${KB_MANIFEST.dbFileCount}`, unit: "座", label: "古今原典白話轉譯" },
+                    { value: "10", unit: "脈", label: "東西方體系同頁對照" },
+                    { value: "40", unit: "題", label: "情境心理動態活盤校準" },
+                    { value: "100", unit: "%", label: "天文實算・資料留存本機" },
                   ].map((m, idx) => (
                     <div
                       key={m.label}
@@ -700,15 +717,15 @@ export function LandingPageClient() {
               03 · 全部功能一覽
             </div>
             <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
-              三大熱門入口 × 20 項深度功能
+              四大旗艦入口 × 20 項深度功能
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-              可以先從最熟悉的塔羅、八字或紫微開始，也能隨時探索其他東西方工具。
+              可以從獨家「活盤實驗室」看未來 30 天節奏，或從最熟悉的八字、紫微與偉特塔羅出發，隨時切換全部東西方專館。
             </p>
           </div>
 
-          {/* Flagship Trio — Song Five-Kiln Same-Kiln Distinct-Glaze Family */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {/* Flagship Quartet — Song Five-Kiln Same-Kiln Distinct-Glaze Family */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {FLAGSHIP_TRIO.map((item) => (
               <Link
                 key={item.brand}

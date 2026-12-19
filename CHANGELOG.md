@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.105] - 2026-12-20
+### 全站產品介紹、品牌故事與行銷整體包裝升級
+- **品牌核心敘事升級 (`src/lib/brand.ts`)**：重塑副標、品牌宣言與核心護城河文案，串連「天文實算零幻覺」「98 座東西方原典白話轉譯」「活盤實驗室 40 題心理與 30 天動態校準」與「本機優先安靜私密」四大品牌支柱。
+- **首頁行銷包裝與四大旗艦入口 (`src/components/landing/LandingPageClient.tsx`)**：將三大熱門入口升級為「四大旗艦入口（宋瓷四窯色系）」，把獨家「活盤實驗室 · 30 天預測（汝窯天青）」推上首頁主舞台，並同步翻新 Hero 主副標、四項關鍵數據條、情境導引、三步驟儀式與活盤專屬 FAQ。
+- **品牌介紹頁敘事補完 (`src/components/brand/BrandPageClient.tsx`)**：更新品牌宣言數據條並新增「傳統古法 × 現代心理活盤分層校準」權威問答，完整傳達玄樞「去繁存真、反宿命恐嚇」的當代書房定位。
+
 ## [v12.104] - 2026-12-20
 ### 全站 SEO 與 GEO（生成式引擎優化）架構升級
 - **AI 搜尋爬蟲友善與語系標記 (`robots.ts`、`sitemap.ts`)**：於 `robots.ts` 明確放行 `OAI-SearchBot`、`GPTBot`、`ChatGPT-User`、`PerplexityBot`、`ClaudeBot`、`anthropic-ai`、`Google-Extended` 與 `Applebot-Extended` 存取公開頁面與 `/llms.txt`、`/llms-full.txt`，同時隔離 `/api/` 與 `/login`；`sitemap.ts` 全路由補齊 `zh-Hant` / `zh-TW` `alternates.languages`。
