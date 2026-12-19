@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { GenshuMascotScene } from "@/components/common/GenshuMascotScene";
 import { ZodiacGlyphIcon } from "@/components/common/ZodiacGlyphIcon";
 import {
   Bell,
@@ -347,24 +346,16 @@ export function DailyBriefingCard({
               {/* Practical Advice Line + Trio Mood Companion + Tactile Daily Seal */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[var(--bg-card)]/75 rounded-lg px-3 py-2.5 border border-[var(--border-subtle)]">
                 <div className="flex items-center gap-2.5 flex-1 min-w-0">
-                  <GenshuMascotScene
-                    scene={
-                      holdingSeal
-                        ? "briefing-charging"
-                        : justStamped
-                        ? "briefing-stamped"
-                        : effectiveSealed
-                        ? "briefing-sealed"
-                        : briefing.overallScore >= 85
-                        ? "briefing-high"
-                        : briefing.overallScore < 72
-                        ? "briefing-low"
-                        : "briefing-steady"
-                    }
-                    size={54}
-                    active={holdingSeal || justStamped}
-                    bubbleAlign="left"
-                  />
+                  <div
+                    className={`w-9 h-9 rounded-full shrink-0 flex items-center justify-center border transition-colors ${
+                      effectiveSealed
+                        ? "pill-jade border-transparent"
+                        : "bg-[var(--bg-reading-well)] border-[var(--border-subtle)] text-[var(--accent-brand)]"
+                    }`}
+                    aria-hidden="true"
+                  >
+                    <Compass className="w-4 h-4" />
+                  </div>
                   <div className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed flex-1 min-w-0">
                     <span className="font-serif-editorial font-bold tone-brand mr-1.5">今日指引：</span>
                     {briefing.advice}

@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import type { DailyEmaEntry } from "@/lib/engines/dailyEmaPulseEngine";
 import { getLocalDateKey } from "@/lib/engines/dailyEmaPulseEngine";
+import { LivingChartSpiritStrip } from "./living-chart/LivingChartSpiritStrip";
 
 export type UnifiedLabTab =
   | "pulse"
@@ -651,6 +652,9 @@ export function LabPillarFooterNav({
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
+      </div>
+      <div className="mt-3">
+        <LivingChartSpiritStrip activeTab={currentTab} />
       </div>
     </div>
   );

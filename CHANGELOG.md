@@ -1,5 +1,13 @@
 # Changelog
 
+## [v12.110] - 2026-12-20 (`12.1.100`)
+### 靈獸系統全域同步與跨頁面出現位置重新佈局
+- **消除 `/home` 靈獸視覺重複（`DailyBriefingCard.tsx` × `AppHomeClient.tsx`）**：
+  - 移除 `DailyBriefingCard` 內部重複出現的 `GenshuMascotScene`（改以宋瓷圓印指南針徽章呈現），避免雙區展開時與相鄰 `CompanionDockCard` 產生兩隻靈獸並排干擾，將 `/home` 靈獸互動主場集中於 `#spirit-sanctuary`。
+  - 頂部問候區 `GenshuMascotScene` 同步綁定使用者選定的 `activeMascot`，切換靈獸時透過 `genshu:mascot-sync` 事件即時跨元件同步。
+- **跨頁靈獸一致跟隨（`src/components/common/GenshuMascotScene.tsx`）**：新增 `preferredMascot` 屬性，能自動對應使用者選定的本命靈獸（玄狐／書鶴／窯猊）圖素同時保留原場景動作與語錄。
+- **活盤實驗室專屬可收合靈獸陪伴條（`LivingChartSpiritStrip.tsx` × `LivingChartWorkspaceNav.tsx`）**：於活盤四大支柱底部過場區新增低干擾靈獸陪伴條，依目前分頁（未來預測／每日驗證／準度校準／路線模擬）提供情境陪跑語錄，支援一鍵「收合／喚出」記憶與直達 `/home#spirit-sanctuary`。
+
 ## [v12.109] - 2026-12-20 (`12.1.99`)
 ### 宋瓷動態五行流轉儀 UI 重新設計與微動效視覺升級
 - **五行生克總控台重構（`src/components/panels/WuXingSynergyWheel.tsx`）**：

@@ -224,6 +224,8 @@ export interface MascotBubblePayload {
 
 export interface GenshuMascotSceneProps {
   scene: MascotSceneId;
+  /** Optional preferred mascot override synced across pages */
+  preferredMascot?: MascotId;
   /** Visual width/height in pixels (default 62) */
   size?: number;
   /** Intensify motion & resonance when an associated ritual is active */
@@ -250,6 +252,7 @@ export interface GenshuMascotSceneProps {
  */
 export function GenshuMascotScene({
   scene,
+  preferredMascot,
   size = 62,
   active = false,
   whisper,
@@ -261,7 +264,19 @@ export function GenshuMascotScene({
   className = "",
 }: GenshuMascotSceneProps) {
   const prefersReduced = useReducedMotion();
-  const spec = MASCOT_SCENES[scene] ?? MASCOT_SCENES["home-morning"];
+  const baseSpec = MASCOT_SCENES[scene] ?? MASCOT_SCENES["home-morning"];
+  const matchedSpec =
+    preferredMascot && preferredMascot !== baseSpec.mascot
+      ? MASCOT_SCENE_LIST.find(
+          (item) => item.mascot === preferredMascot && item.motion === baseSpec.motion
+        ) ??
+        MASCOT_SCENE_LIST.find((item) => item.mascot === preferredMascot) ??
+        baseSpec
+      : baseSpec;
+  const spec =
+    preferredMascot && preferredMascot !== baseSpec.mascot
+      ? { ...baseSpec, mascot: matchedSpec.mascot, imageSrc: matchedSpec.imageSrc }
+      : baseSpec;
   const character = GENSHU_MASCOT_TRIO[spec.mascot];
   const banterPool = MASCOT_POKE_BANTER[spec.mascot];
   const jokePool = MASCOT_JOKES_AND_ABSURD[spec.mascot];

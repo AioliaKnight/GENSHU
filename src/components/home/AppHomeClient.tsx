@@ -585,6 +585,7 @@ export function AppHomeClient() {
     });
     try {
       window.localStorage.setItem("genshu_active_mascot_v1", id);
+      window.dispatchEvent(new CustomEvent("genshu:mascot-sync", { detail: id }));
     } catch {
       // ignore
     }
@@ -1021,7 +1022,8 @@ export function AppHomeClient() {
                       ? "home-midday"
                       : "home-dusk"
                   }
-                  size={68}
+                  preferredMascot={activeMascot}
+                  size={64}
                   showFloatingBubble={false}
                   onBubbleChange={setHeroMascotWhisper}
                 />
@@ -1279,6 +1281,7 @@ export function AppHomeClient() {
                   sealedTodayOverride={sealedToday}
                   onOpenSettlingRitual={() => setShowSettlingModal(true)}
                 />
+                <div id="spirit-sanctuary" className="scroll-mt-20">
                 <CompanionDockCard
                   activeMascot={activeMascot}
                   onSelectMascot={handleSelectMascot}
@@ -1295,6 +1298,7 @@ export function AppHomeClient() {
                   totalAchievementCount={evaluatedAchievements.length}
                   activeName={activeName || undefined}
                 />
+                </div>
               </div>
             ) : (
               <AnimatePresence mode="wait">
