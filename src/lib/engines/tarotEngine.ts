@@ -740,6 +740,25 @@ function matchesUserXiYong(tarotEl: TarotElement, xiYong?: ElementName[]): boole
 /**
  * Generates an anti-Barnum Clarifier insight linking a Clarifier card to its target card.
  */
+type TarotQuestionDomain = "love" | "career" | "choice" | "inner" | "general";
+
+function detectQuestionDomain(question: string, spreadId: TarotSpreadId): TarotQuestionDomain {
+  const q = question.trim();
+  if (spreadId === "love_bond" || /感情|愛情|對象|伴侶|喜歡|復合|曖昧|婚姻|分手|交往|人際|關係/.test(q)) {
+    return "love";
+  }
+  if (spreadId === "career_wealth" || /工作|事業|轉職|創業|升遷|財運|專案|業績|加薪|副業|學業|考試|面試|合作|投資|錢/.test(q)) {
+    return "career";
+  }
+  if (spreadId === "choice_two" || /還是|或者|二選一|選項\s*[abAB]|留任|跳槽|哪個好|vs|VS|要.*不要/.test(q)) {
+    return "choice";
+  }
+  if (spreadId === "shadow_work" || /內耗|焦慮|陰影|盲點|害怕|卡關|療癒|自我|心情|壓力|迷惘/.test(q)) {
+    return "inner";
+  }
+  return "general";
+}
+
 export function buildClarifierInsight(
   clarifier: DrawnTarotCard,
   targetCard?: DrawnTarotCard,
@@ -750,11 +769,28 @@ export function buildClarifierInsight(
     customTargetLabel ||
     (targetCard ? `第 ${targetCard.positionIndex} 位【${targetCard.positionLabel}】` : "最終破局建議位");
 
+  const pickC = (salt: string, list: string[]) => {
+    const key = `${clarifier.cardId}|${targetCard?.cardId || "none"}|${salt}`;
+    let h = 0x811c9dc5;
+    for (let i = 0; i < key.length; i++) {
+      h ^= key.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return list[(h >>> 0) % list.length];
+  };
+
+  const kw1 = clarifier.keywords[0] || "核心關鍵";
+  const kw2 = clarifier.keywords.slice(0, 2).join("、") || kw1;
+  const practicalTip =
+    clarifier.isReversed && clarifier.remediationKey
+      ? clarifier.remediationKey
+      : clarifier.interpretation;
+
   if (!targetCard) {
     return {
       targetLabel,
       dignityWithTarget: `${clarifier.element}象單張補強`,
-      clarifierInsight: `單張補牌抽出【${clarifier.roman}. ${clarifier.name}（${clarifier.isReversed ? "逆位" : "正位"}）】：為整局補上一把具體鑰匙——聚焦「${clarifier.keywords.slice(0, 2).join("、")}」，${clarifier.isReversed && clarifier.remediationKey ? clarifier.remediationKey : clarifier.interpretation}`,
+      clarifierInsight: `補牌抽出【${clarifier.roman}. ${clarifier.name}（${clarifier.isReversed ? "逆位" : "正位"}）】：為整副牌補上一把實際解鎖鑰匙——重點落在「${kw2}」。${practicalTip}`,
     };
   }
 
@@ -763,24 +799,40 @@ export function buildClarifierInsight(
     return {
       targetLabel,
       dignityWithTarget: `${clarifier.element}象細探補充`,
-      clarifierInsight: `針對 ${targetLabel}（${targetCard.name}）限量補抽 1 張【${clarifier.roman}. ${clarifier.name}（${clarifier.isReversed ? "逆位" : "正位"}）】：此牌補充了該牌位背後的具體細節——聚焦「${clarifier.keywords.slice(0, 2).join("、")}」，${clarifier.isReversed && clarifier.remediationKey ? clarifier.remediationKey : clarifier.interpretation}`,
+      clarifierInsight: `針對 ${targetLabel}（${targetCard.name}）補抽【${clarifier.roman}. ${clarifier.name}（${clarifier.isReversed ? "逆位" : "正位"}）】：這張牌補充了背後的具體做法——先抓住「${kw2}」。${practicalTip}`,
     };
   }
 
   const dig = evaluateElementalDignity(targetCard.element, clarifier.element);
   const relationAction =
     dig.dignity === "相生助力"
-      ? `與原牌【${targetCard.name}】形成黃金黎明「${dig.label}」，代表此方向獲得額外順風助力，可放心聚焦「${clarifier.keywords[0]}」推進。`
+      ? pickC("boost", [
+          `與原牌【${targetCard.name}】形成「${dig.label}」加分互動，代表這條路有實質順風助力，放心聚焦「${kw1}」往外推進。`,
+          `和【${targetCard.name}】彼此相生（${dig.label}），說明只要把「${kw2}」補到位，原本的進展就會明顯加速。`,
+          `對【${targetCard.name}】帶來「${dig.label}」的支撐效果，是明確的加碼訊號——下一步直接從「${kw1}」切入最有效。`,
+        ])
       : dig.dignity === "相克張力"
-      ? `與原牌【${targetCard.name}】形成黃金黎明「${dig.label}」，提醒這條路存在隱藏拉扯或代價，必須先處理「${clarifier.keywords[0]}」再加碼投入。`
+      ? pickC("clash", [
+          `與原牌【${targetCard.name}】形成「${dig.label}」拉扯，提醒這條路暗藏代價或衝突——務必先處理「${kw1}」再繼續加碼。`,
+          `和【${targetCard.name}】出現能量摩擦（${dig.label}），代表不能用單一蠻力硬過，須先把「${kw2}」的風險條件談清楚。`,
+          `對【${targetCard.name}】亮起「${dig.label}」警示，點出背後容易被忽略的牽制點——先修正「${kw1}」就能大幅降低耗損。`,
+        ])
       : dig.dignity === "同象強化"
-      ? `與原牌【${targetCard.name}】形成黃金黎明「${dig.label}」，訊號雙倍放大——核心關鍵高度鎖定在「${clarifier.keywords.slice(0, 2).join("、")}」。`
-      : `與原牌【${targetCard.name}】形成黃金黎明「${dig.label}」，建議用「${clarifier.keywords[0]}」作為橋樑，把原本卡住的局面轉化落地。`;
+      ? pickC("amp", [
+          `與原牌【${targetCard.name}】同屬${clarifier.element}象（${dig.label}），訊號雙倍放大——整件事的核心幾乎完全鎖定在「${kw2}」。`,
+          `和【${targetCard.name}】同頻共振（${dig.label}），代表這個方向的力道非常集中，順著「${kw1}」做深、做透就對了。`,
+          `兩張同象牌疊加（${dig.label}），把原本的重點再畫一次紅線：別再分心旁枝，專注落地「${kw2}」。`,
+        ])
+      : pickC("bridge", [
+          `與原牌【${targetCard.name}】呈中性互補（${dig.label}），建議拿「${kw1}」當過渡橋樑，把原本卡住的局面平順打開。`,
+          `和【${targetCard.name}】形成穩定銜接（${dig.label}），不急著大動作翻盤，先把「${kw2}」這一步踏實走完就會見效。`,
+          `為【${targetCard.name}】補上務實緩衝（${dig.label}）：透過調整「${kw1}」的節奏，就能讓局面從觀望轉為可控。`,
+        ]);
 
   return {
     targetLabel,
-    dignityWithTarget: `黃金黎明・${dig.label}`,
-    clarifierInsight: `針對 ${targetLabel} 限量補抽 1 張【${clarifier.roman}. ${clarifier.name}（${clarifier.isReversed ? "逆位" : "正位"}）】：${relationAction}`,
+    dignityWithTarget: `元素互動・${dig.label}`,
+    clarifierInsight: `針對 ${targetLabel} 補抽【${clarifier.roman}. ${clarifier.name}（${clarifier.isReversed ? "逆位" : "正位"}）】：${relationAction}${clarifier.isReversed && clarifier.remediationKey ? `（逆位修正：${clarifier.remediationKey}）` : ""}`,
   };
 }
 
@@ -1228,7 +1280,7 @@ export function drawTarotSpread(input: DrawTarotInput): TarotSpreadResult {
   const firstCard = cards[0];
   const midCard = cards[Math.floor(cards.length / 2)];
   const finalCard = cards[cards.length - 1];
-  const yesNoSignal = evaluateYesNoPolarity(finalCard, cards);
+  const yesNoSignal = evaluateYesNoPolarity(finalCard, cards, seed);
   const timingEstimate = estimateTarotTiming(finalCard);
 
   const tarotHash = (s: string) => {
@@ -1358,47 +1410,94 @@ export function drawTarotSpread(input: DrawTarotInput): TarotSpreadResult {
     `終局核心落點在【${finalCard.positionLabel}：${finalCard.name}（${finalCard.isReversed ? "逆位" : "正位"}｜占星${finalCard.astro}）】，參考流速為「${timingEstimate.windowLabel}」：${finalCard.interpretation}`;
 
   // Candid Balanced Honest Verdict (好壞明講・不報喜不報憂・必有結論)
+  const questionDomain = detectQuestionDomain(cleanQuestion, spread.id);
   const uprightCards = cards.filter((c) => !c.isReversed);
   const reversedCards = cards.filter((c) => c.isReversed);
+  const uprightPairText = uprightCards.slice(0, 2).map((c) => `${c.positionLabel}・${c.name}`).join("、");
+  const reversedPairText = reversedCards.slice(0, 2).map((c) => `${c.positionLabel}・${c.name}逆`).join("、");
+  const primaryRev = reversedCards[0];
+
   const honestVerdict = {
     stanceLabel:
       overallTendency === "順風顯化"
-        ? "中立直斷：優勢明顯，但防自滿與疏漏"
+        ? pickT("hv-st-go", [
+            "中立直斷：優勢明顯，但防自滿與疏漏",
+            "中立直斷：順風窗口已開，重在把握時效落地",
+            "中立直斷：條件站在你這邊，別因想太多錯過節奏",
+          ])
         : overallTendency === "防風控險"
-        ? "中立直斷：阻力大於推力，先止血再談進攻"
+        ? pickT("hv-st-risk", [
+            "中立直斷：阻力大於推力，先止血再談進攻",
+            "中立直斷：盤面亮起減速燈，先排雷比硬衝划算",
+            "中立直斷：現階段耗損偏高，保守校準勝過冒進",
+          ])
         : overallTendency === "轉折契機"
-        ? "中立直斷：好壞並陳，成敗全看關鍵抉擇"
-        : "中立直斷：節奏放緩，宜沉澱校準莫硬衝",
-    brightSide:
+        ? pickT("hv-st-turn", [
+            "中立直斷：好壞並陳，成敗全看關鍵抉擇",
+            "中立直斷：局勢正處換檔期，主動調整就能翻盤",
+            "中立直斷：機會與摩擦並存，抓準切入點最關鍵",
+          ])
+        : pickT("hv-st-calm", [
+            "中立直斷：節奏放緩，宜沉澱校準莫硬衝",
+            "中立直斷：仍在蘊釀打底，先把細節磨穩再加速",
+            "中立直斷：局勢偏溫和觀望，小步試探優於一次押注",
+          ]),
+    brightSide: cleanT(
       `${
         uprightCards.length > 0
-          ? `盤面正位亮點集中在【${uprightCards.slice(0, 2).map((c) => `${c.positionLabel}・${c.name}`).join("、")}】（關鍵動能：${uprightCards[0].keywords.slice(0, 2).join("、")}）。`
-          : `雖全陣逆位壓力較重，但這正是迫使你停下檢視、重整節奏與看清真相的轉機。`
-      }${pictorialInteraction.honestGood}`,
-    hardTruth:
+          ? pickT("hv-good-up", [
+              `盤面正位亮點集中在【${uprightPairText}】，可善用「${uprightCards[0].keywords.slice(0, 2).join("、")}」作為突破起手式。`,
+              `你手上最強的籌碼在【${uprightPairText}】——只要圍繞「${uprightCards[0].keywords.slice(0, 2).join("、")}」推進，阻力就會小很多。`,
+              `【${uprightPairText}】呈正位暢通，代表「${uprightCards[0].keywords.slice(0, 2).join("、")}」是目前最穩固的加分項。`,
+              `有利動能落在【${uprightPairText}】，意味著把心力聚焦在「${uprightCards[0].keywords.slice(0, 2).join("、")}」最容易換出實質進展。`,
+            ])
+          : pickT("hv-good-allrev", [
+              `雖全陣逆位壓力較重，但這正是迫使你停下檢視、重整節奏與看清真相的轉機。`,
+              `全盤逆位把平常容易忽略的暗傷一次攤開，反而讓你有明確清單可以逐項止損修正。`,
+              `現在的停滯不是白費，而是幫你避開草率決策的保護機制——看清卡點後再出發會穩得多。`,
+            ])
+      }${pictorialInteraction.honestGood}`
+    ),
+    hardTruth: cleanT(
       `${
         reversedCards.length > 0
-          ? `不可迴避的阻力出在【${reversedCards.slice(0, 2).map((c) => `${c.positionLabel}・${c.name}逆`).join("、")}】（盲點：${reversedCards[0].keywords.slice(0, 2).join("、")}）。`
-          : `全盤正位看似順風，最大暗傷反而是低估執行細節或因過於樂觀而少了退路。`
+          ? pickT("hv-bad-rev", [
+              `不可迴避的阻力出在【${reversedPairText}】，核心卡點圍繞「${reversedCards[0].keywords.slice(0, 2).join("、")}」。`,
+              `眼前最容易拖慢進度的地方在【${reversedPairText}】，若不先鬆開「${reversedCards[0].keywords.slice(0, 2).join("、")}」，後面會反覆重演。`,
+              `盤面風險集中在【${reversedPairText}】，提醒你別對「${reversedCards[0].keywords.slice(0, 2).join("、")}」抱持僥倖心態。`,
+              `真正拉住後腿的是【${reversedPairText}】——先正視「${reversedCards[0].keywords.slice(0, 2).join("、")}」帶來的消耗，才能止損。`,
+            ])
+          : pickT("hv-bad-allup", [
+              `全盤正位看似順風，最大暗傷反而是低估執行細節或因過於樂觀而少了退路。`,
+              `雖然沒有明顯逆位硬傷，但順境最怕節奏鬆懈或忽略對方／環境的微細變化。`,
+              `表面條件一路開綠燈，反而要刻意幫自己多留一層確認機制，別因大意把優勢耗掉。`,
+            ])
       }${
         missingElementsReport.isSignificant && missingElementsReport.missingItems.length > 0
-          ? `且全陣缺席【${missingElementsReport.missingItems.map((m) => `${m.element}象`).join("、")}】——${missingElementsReport.missingItems[0].blindSpot} `
+          ? `另留意全陣缺席【${missingElementsReport.missingItems.map((m) => `${m.element}象`).join("、")}】——${missingElementsReport.missingItems[0].blindSpot}`
           : ""
-      }${pictorialInteraction.honestBad}`,
+      }${pictorialInteraction.honestBad}`
+    ),
     decisiveConclusion: cleanT(
       finalCard.isReversed
         ? pickT("hv-rev", [
-            `綜合【${yesNoSignal.verdict}】與終局逆位牌【${finalCard.name}】：現階段不宜憑一時衝動急著拍板，先拆解「${reversedCards[0]?.name || finalCard.name}」暴露的卡點，待條件補齊再出手。`,
-            `【${yesNoSignal.verdict}】疊加終局【${finalCard.name}逆位】，提醒你先把「${reversedCards[0]?.name || finalCard.name}」的隱性阻力排乾淨，晚一步出手反而少走彎路。`,
+            `綜合【${yesNoSignal.verdict}】與終局逆位牌【${finalCard.name}】：現階段不宜憑一時衝動急著拍板，先拆解「${primaryRev?.name || finalCard.name}」暴露的卡點，待條件補齊再出手。`,
+            `【${yesNoSignal.verdict}】疊加終局【${finalCard.name}逆位】，提醒你先把「${primaryRev?.name || finalCard.name}」的隱性阻力排乾淨，晚一步出手反而少走彎路。`,
+            `終局落在【${finalCard.name}逆位】且整體偏【${yesNoSignal.verdict}】：與其硬推換來內耗，不如先收縮防線、把「${finalCard.keywords[0]}」的癥結解決再重啟。`,
+            `這局的底線結論很明確——【${yesNoSignal.verdict}】。先修正「${primaryRev?.name || finalCard.name}」對應的習慣或條件，等局勢轉順再加碼才划算。`,
           ])
         : overallTendency === "順風顯化"
         ? pickT("hv-go", [
             `綜合【${yesNoSignal.verdict}】與終局正位牌【${finalCard.name}】：大方向站得住腳，把 48 小時內最該做的具體動作立刻落地，趁【${timingEstimate.windowLabel}】窗口拿結果。`,
             `【${yesNoSignal.verdict}】配合終局【${finalCard.name}正位】形成順風窗口，現在最忌拖延觀望——把握【${timingEstimate.windowLabel}】主動推進即可見效。`,
+            `結論偏正面（${yesNoSignal.verdict}）：終局【${finalCard.name}】給你足夠底氣，直接圍繞「${finalCard.keywords[0]}」跨出實質一步，別讓好時機空轉。`,
+            `順風條件已齊備（${yesNoSignal.verdict}），接下來拼的不是運氣而是執行力——在【${timingEstimate.pace}】節奏內把關鍵承諾兌現就對了。`,
           ])
         : pickT("hv-adj", [
             `綜合【${yesNoSignal.verdict}】與終局牌【${finalCard.name}】：成敗取決於你是否願意主動換法——用「${finalCard.keywords[0]}」取代舊慣性，局勢就會明顯打開。`,
             `【${yesNoSignal.verdict}】指向可控轉折：圍繞終局【${finalCard.name}】的「${finalCard.keywords[0]}」主動重新定調，比被動等待外界變化更有勝算。`,
+            `這組牌把主動權交回你手上（${yesNoSignal.verdict}）：只要先調整做法、鎖定【${finalCard.name}】提醒的「${finalCard.keywords[0]}」，後段走勢就會拉開差距。`,
+            `目前屬「做對關鍵一步就過關」的格局（${yesNoSignal.verdict}）：別急著全盤押注，先針對「${finalCard.keywords[0]}」做一次小步驗證再擴大投入。`,
           ])
     ),
   };
@@ -1411,15 +1510,83 @@ export function drawTarotSpread(input: DrawTarotInput): TarotSpreadResult {
   const auxiliaryRoleNote =
     "權重與白話說明：下方「牌底隱藏暗牌」與「靈數精髓牌」屬於現代直覺／心理塔羅的【低權重輔助參考（≤15%）】——就像藏在桌子底下的背景音樂或潛意識旁白，用來補充情境風味，絕不推翻上方主牌陣本身的好壞與勝負結論。";
 
-  const actionChecklist = [
-    `48 小時內落實「${finalCard.positionLabel}（${finalCard.name}${finalCard.isReversed ? "逆" : "正"}）」關鍵行動：聚焦「${finalCard.keywords.slice(0, 2).join("、")}」。`,
-    reversedCount > 0
-      ? `先拆除主牌陣逆位阻力（${cards.filter((c) => c.isReversed).map((c) => c.name).join("、")}）——列出 1 個最耗神的盲點並設好清楚界線。`
-      : "主牌陣全盤正位動能順暢，趁勢直接發出一則關鍵訊息、提案或啟動實作第一步。",
-    input.spreadId === "love_bond" ? finalCard.loveAdvice : finalCard.careerWealthAdvice,
-  ];
+  // Domain-Aware, Concrete, Non-Repetitive 48-Hour Action Checklist
+  const step1Action = cleanT(
+    finalCard.positionReading?.positionActionTip
+      ? `【48 小時核心行動】${finalCard.positionReading.positionActionTip}`
+      : pickT("act-1", [
+          `【48 小時核心行動】鎖定終局位【${finalCard.name}${finalCard.isReversed ? "逆" : "正"}】的「${finalCard.keywords.slice(0, 2).join("、")}」，挑一件 30 分鐘內能完成的小動作先落地。`,
+          `【48 小時核心行動】把【${finalCard.positionLabel}・${finalCard.name}】的提醒轉成具體進度：今天先圍繞「${finalCard.keywords[0]}」送出一個明確訊號或交付。`,
+        ])
+  );
 
-  const reflectionPrompt = `如果這組主牌陣只是你內心早已知道的答案的一面鏡子，面對終局核心「${finalCard.name}」，你本週最願意跨出哪一個最小卻最真實的改變？`;
+  const step2Action = cleanT(
+    primaryRev
+      ? primaryRev.remediationKey
+        ? pickT("act-2-rem", [
+            `【先拆卡點・${primaryRev.name}逆】${primaryRev.remediationKey}`,
+            `【逆位止損・${primaryRev.positionLabel}】優先處理【${primaryRev.name}逆】的阻塞：${primaryRev.remediationKey}`,
+            `【解除內耗・${primaryRev.name}逆】先別急著往下衝，照這一步鬆開卡點：${primaryRev.remediationKey}`,
+          ])
+        : `【先拆卡點】針對逆位牌【${reversedPairText}】，寫下 1 個最耗神的盲點並立刻設好界線。`
+      : missingElementsReport.isSignificant && missingElementsReport.missingItems.length > 0
+      ? `【補齊缺口・缺${missingElementsReport.missingItems[0].element}象】${missingElementsReport.missingItems[0].rebalanceAction}`
+      : pickT("act-2-up", [
+          `【趁勢推進】全盤正位沒有明顯內耗，趁現在直接發出一則關鍵訊息、邀約或啟動實作第一步。`,
+          `【鎖定優勢】盤面動能順暢，把原本猶豫中的提案或對話排進明天行事曆，別讓好時機放冷。`,
+          `【防範大意】雖然一路順風，動手前仍花 5 分鐘核對關鍵數字、時間或對方預期，避免小疏忽扣分。`,
+        ])
+  );
+
+  const step3Action = cleanT(
+    questionDomain === "love"
+      ? `【感情與關係實作】${finalCard.loveAdvice}`
+      : questionDomain === "career"
+      ? `【工作與現實推進】${finalCard.careerWealthAdvice}`
+      : questionDomain === "choice" && choiceComparison
+      ? `【選項驗證動作】${choiceComparison.tieBreakAdvice}`
+      : questionDomain === "inner"
+      ? `【內在覺察練習】${firstMajorMeta?.sharpPrompt || finalCard.visualSymbolism?.journalPrompt || finalCard.loveAdvice}`
+      : `【現實落地提醒】${finalCard.careerWealthAdvice}`
+  );
+
+  const extraStep4 =
+    primaryRev && missingElementsReport.isSignificant && missingElementsReport.missingItems.length > 0
+      ? cleanT(
+          `【元素平衡補強・缺${missingElementsReport.missingItems[0].element}象】${missingElementsReport.missingItems[0].rebalanceAction}`
+        )
+      : questionDomain === "choice" && choiceComparison
+      ? cleanT(`【落地參考】${finalCard.careerWealthAdvice}`)
+      : undefined;
+
+  const actionChecklist = [step1Action, step2Action, step3Action, ...(extraStep4 ? [extraStep4] : [])];
+
+  const reflectionPrompt = cleanT(
+    questionDomain === "love"
+      ? pickT("ref-love", [
+          `面對終局【${finalCard.name}】，在這段關係裡，有沒有一句你一直想說卻沒說出口的真心話或界線？`,
+          `如果先不猜對方怎麼想，只看【${finalCard.name}】映照出的自己，這週你最想如何照顧自己的感受？`,
+        ])
+      : questionDomain === "career"
+      ? pickT("ref-career", [
+          `對照終局【${finalCard.name}】，在目前的工作或計畫裡，哪一件事只要本週先做完，就能撬動最大進展？`,
+          `如果把【${finalCard.name}】當作資深顧問的提醒，你願意立刻停掉哪一件低報酬的消耗，把時間留給重點？`,
+        ])
+      : questionDomain === "choice"
+      ? pickT("ref-choice", [
+          `拿掉旁人眼光與短期焦慮後，面對【${finalCard.name}】的提示，哪一個選項讓你想到時身體反而更放鬆篤定？`,
+          `如果兩個選項都能先做一次低成本試水溫，這週你最想先驗證哪一個關鍵假設？`,
+        ])
+      : questionDomain === "inner"
+      ? pickT("ref-inner", [
+          `【${finalCard.name}】像一面鏡子照出此刻的內在狀態——你現在最需要允許自己放下哪一項過度苛責？`,
+          `如果把這副牌當成寫給自己的一封信，【${finalCard.name}】最想提醒你別再忽略哪個真實需求？`,
+        ])
+      : pickT("ref-gen", [
+          `如果這組牌陣只是你內心早已知道的答案的一面鏡子，面對終局【${finalCard.name}】，你本週最願意跨出哪一個最小卻最真實的改變？`,
+          `把整副牌串起來看，終局【${finalCard.name}】最觸動你的那個畫面細節，正在提醒你優先處理生活中的哪一件事？`,
+        ])
+  );
 
   const journalPrompts = [
     finalCard.visualSymbolism?.journalPrompt || reflectionPrompt,

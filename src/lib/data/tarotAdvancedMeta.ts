@@ -226,7 +226,8 @@ export function getCardPolarityProfile(
 
 export function evaluateYesNoPolarity(
   finalCard: DrawnTarotCard,
-  cards: DrawnTarotCard[]
+  cards: DrawnTarotCard[],
+  seed?: string
 ): TarotYesNoSignal {
   let score = 0;
   const scoreCard = (c: DrawnTarotCard, weight: number) => {
@@ -244,18 +245,47 @@ export function evaluateYesNoPolarity(
     for (const oc of others) scoreCard(oc, 0.4 / others.length);
   }
 
+  const pickYN = (salt: string, list: string[]) => {
+    const key = `${seed || finalCard.cardId}|${cards.map((c) => c.cardId).join(",")}|${salt}`;
+    let h = 0x811c9dc5;
+    for (let i = 0; i < key.length; i++) {
+      h ^= key.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return list[(h >>> 0) % list.length];
+  };
+
+  const kw1 = finalCard.keywords[0] || "核心重點";
+  const kw2 = finalCard.keywords.slice(0, 2).join("、") || kw1;
+
   let verdict: TarotYesNoSignal["verdict"] = "視條件而定（Maybe）";
-  let conditionNote = `目前訊號偏中性或仍在蘊釀，關鍵取決於你是否主動對齊【${finalCard.name}】的核心條件「${finalCard.keywords.slice(0, 2).join("、")}」。`;
+  let conditionNote = pickYN("maybe", [
+    `目前訊號偏中性、仍在蘊釀期，勝負取決於你能否主動做到【${finalCard.name}】提醒的「${kw2}」。`,
+    `牌面沒有把話說死——只要你先把「${kw1}」這項條件補齊，走向就會往有利方向傾斜。`,
+    `現在處於拉鋸觀察期，結果不會自動掉下來，關鍵看你接下來怎麼處理「${kw2}」。`,
+  ]);
 
   if (score >= 0.75) {
     verdict = "明確偏向「是」（Yes）";
-    conditionNote = `主牌陣與終局位【${finalCard.name}】動能暢通且顯化度高，順勢落實「${finalCard.keywords[0]}」勝率佳。`;
+    conditionNote = pickYN("yes", [
+      `主牌陣與終局【${finalCard.name}】順風明顯，趁勢把「${kw1}」付諸行動，成功率相當高。`,
+      `整體訊號相當正面，阻力小於推力；只要照著「${kw2}」的步調推進，很容易拿到預期成果。`,
+      `終局【${finalCard.name}】給出清楚的綠燈，現在最該做的是果斷落地「${kw1}」，別因猶豫拖過窗口。`,
+    ]);
   } else if (score >= 0.22) {
     verdict = "溫和偏向「是」（Leaning Yes）";
-    conditionNote = `大方向有利可推進，但需同步顧及細節節奏與「${finalCard.keywords[0]}」的執行品質。`;
+    conditionNote = pickYN("lean-yes", [
+      `大方向是有利的，但不能只靠運氣——把「${kw1}」的細節顧好，結果會比預期更穩。`,
+      `走勢溫和向上，適合邊做邊校準；只要守住「${kw2}」的品質，事情會逐步往好處發展。`,
+      `目前有過關條件，但仍帶有一點小考驗；主動溝通並落實「${kw1}」就能把優勢鎖下來。`,
+    ]);
   } else if (score <= -0.55) {
     verdict = "偏向「否／暫緩」（No / Pause）";
-    conditionNote = `盤面阻力或耗損訊號明顯，此刻硬推勝率偏低；建議先暫緩、修正條件或設好界線再重估。`;
+    conditionNote = pickYN("no", [
+      `目前阻力與耗損偏大，硬推容易事倍功半；先暫緩、修正條件或設好停損線再重新評估。`,
+      `牌面亮起煞車燈，不是永遠不行，而是現在的時機或做法還不對——先處理掉眼前卡點再出手。`,
+      `現階段勝率偏低且隱藏代價高，建議先保守觀望、保留資源，等關鍵條件鬆動後再決定。`,
+    ]);
   }
 
   return {
