@@ -213,6 +213,7 @@ import {
   ArrowUp,
   Briefcase,
   Coins,
+  ChevronDown,
   Compass,
   Home,
   Crown,
@@ -782,11 +783,24 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
       const routeMeta = getStudioRouteByTab(tab);
       document.title = tab === "overview" ? routeMeta.title : `${routeMeta.title}｜${SITE_BRAND}`;
     }
-    scrollPageToTop();
+  };
+
+  const [collapsedNavGroups, setCollapsedNavGroups] = useState<Record<string, boolean>>({});
+  const activeNavBtnRef = useRef<HTMLButtonElement | null>(null);
+  const toggleNavGroup = (groupName: string) => {
+    setCollapsedNavGroups((prev) => ({ ...prev, [groupName]: !prev[groupName] }));
   };
 
   const isInitialTabMount = useRef(true);
   useEffect(() => {
+    // Auto-expand active group and bring active sidebar item into view on desktop
+    const activeGroup = NAV_GROUPS.find((g) => g.items.some((i) => i.key === activeTab));
+    if (activeGroup) {
+      setCollapsedNavGroups((prev) => (prev[activeGroup.group] ? { ...prev, [activeGroup.group]: false } : prev));
+    }
+    window.requestAnimationFrame(() => {
+      activeNavBtnRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
     if (isInitialTabMount.current) {
       isInitialTabMount.current = false;
       return;
@@ -866,7 +880,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
           {/* Serene 2-Column Editorial Layout on Desktop (lg+) */}
           <div className="lg:grid lg:grid-cols-[252px_minmax(0,1fr)] lg:gap-9 items-start">
             {/* Minimalist Left Sticky Sidebar */}
-            <aside className="hidden lg:block sticky top-[72px] space-y-4 no-print">
+            <aside className="hidden lg:block sticky top-[76px] max-h-[calc(100dvh-5.75rem)] overflow-y-auto overscroll-contain pr-1.5 pb-6 desktop-sidebar-scroll space-y-3.5 no-print">
               {/* Upgraded Editorial Profile & Collection Switcher Card */}
               <div className="antique-frame rounded-xl p-3.5 space-y-2.5">
                 <div className="flex items-center gap-2.5 min-w-0">
@@ -972,12 +986,18 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                 </div>
                 {NAV_GROUPS.map((grp, gIdx) => {
                   const isGroupActive = grp.items.some((i) => i.key === activeTab);
+                  const isCollapsed = Boolean(collapsedNavGroups[grp.group]) && !isGroupActive;
                   return (
                     <div
                       key={grp.group}
                       className={`space-y-1 ${gIdx > 0 ? "pt-2.5 border-t border-[var(--border-subtle)]/75" : ""}`}
                     >
-                      <div className="px-2 pb-1 flex items-center justify-between gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => toggleNavGroup(grp.group)}
+                        aria-expanded={!isCollapsed}
+                        className="w-full px-2 py-1 rounded-md flex items-center justify-between gap-1.5 hover:bg-[var(--bg-card-elevated)]/70 transition-colors cursor-pointer"
+                      >
                         <div className="flex items-center gap-1.5 min-w-0">
                           <span
                             className={`text-[11px] font-display-latin font-bold tracking-[0.1em] shrink-0 tabular-nums ${
@@ -994,21 +1014,26 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                             {grp.group}
                           </span>
                         </div>
-                        <span className="text-[11.5px] font-mono tabular-nums text-[var(--text-muted)]/75 shrink-0">
-                          {grp.items.length}
+                        <span className="inline-flex items-center gap-1 text-[11px] font-mono tabular-nums text-[var(--text-muted)]/75 shrink-0">
+                          <span>{grp.items.length}</span>
+                          <ChevronDown
+                            className={`w-3 h-3 transition-transform duration-200 ${isCollapsed ? "-rotate-90" : ""}`}
+                          />
                         </span>
-                      </div>
+                      </button>
+                      {!isCollapsed && (
                       <div className="space-y-0.5">
                         {grp.items.map(({ key, label, desc, icon: Icon }) => {
                           const active = activeTab === key;
                           return (
                             <button
                               key={key}
+                              ref={active ? activeNavBtnRef : undefined}
                               type="button"
                               title={desc}
                               aria-current={active ? "page" : undefined}
                               onClick={() => handleNavigate(key)}
-                              className={`relative w-full text-left px-3 py-2 rounded-lg flex items-center gap-2.5 transition-colors duration-150 cursor-pointer ${
+                              className={`relative w-full text-left px-3 py-1.5 rounded-lg flex items-center gap-2.5 transition-colors duration-150 cursor-pointer ${
                                 active
                                   ? "tone-brand font-bold"
                                   : "hover:bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
@@ -1046,6 +1071,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                           );
                         })}
                       </div>
+                      )}
                     </div>
                   );
                 })}

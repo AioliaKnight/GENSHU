@@ -855,7 +855,7 @@ export function AppHomeClient() {
     <div className={isYin ? "theme-ink min-h-[100dvh]" : "min-h-[100dvh]"}>
       <div className="min-h-[100dvh] flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] relative overflow-x-clip pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-10">
         {/* Unified Sticky App & Studio Navigation Bar */}
-        <header className="sticky top-0 z-30 pt-[env(safe-area-inset-top)] border-b border-[var(--border-subtle)]/80 bg-[var(--bg-page)]/92 backdrop-blur-xl">
+        <header className="header-gallery sticky top-0 z-30 isolate pt-[env(safe-area-inset-top)] border-b border-[var(--border-subtle)]/80 bg-[var(--bg-page)]/92 backdrop-blur-xl">
           <div className="header-brand-hairline w-full" aria-hidden="true" />
           <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
             <Link href="/home" className="flex items-center min-w-0 shrink-0">

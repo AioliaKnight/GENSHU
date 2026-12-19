@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { BookMarked, HelpCircle, Home, LogIn, Search, Star } from "lucide-react";
 import type { GoogleUserProfile } from "@/lib/auth/sessionCrypto";
 import { BrandLockup } from "@/components/common/BrandEmblem";
@@ -47,13 +48,46 @@ export function StudioHeader({
   authUser,
   onToggleTheme,
 }: StudioHeaderProps) {
+  const pathname = usePathname();
   const [avatarBroken, setAvatarBroken] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
   useEffect(() => {
     setAvatarBroken(false);
   }, [authUser?.picture]);
 
+  useEffect(() => {
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const scrolled = window.scrollY > 12;
+        setIsScrolled((prev) => (prev === scrolled ? prev : scrolled));
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const DESKTOP_QUICK_LINKS = [
+    { href: "/overview", label: "總論" },
+    { href: "/bazi", label: "八字" },
+    { href: "/ziwei", label: "紫微" },
+    { href: "/natal", label: "星盤" },
+    { href: "/tarot", label: "塔羅" },
+    { href: "/compat", label: "合盤" },
+  ];
+
   return (
-    <header className="header-gallery sticky top-0 z-30 pt-[env(safe-area-inset-top)] backdrop-blur-xl [transform:translate3d(0,0,0)] border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/90 select-none no-print">
+    <header
+      data-scrolled={isScrolled ? "true" : undefined}
+      className="header-gallery sticky top-0 z-30 isolate pt-[env(safe-area-inset-top)] backdrop-blur-xl border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/92 select-none no-print"
+    >
       <div className="header-brand-hairline w-full" aria-hidden="true" />
       <div className="max-w-[1380px] mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
         <button
@@ -80,6 +114,30 @@ export function StudioHeader({
             </div>
           </div>
         </button>
+
+        {/* Desktop Quick-Jump Core Studios Bar (xl+ single-row ergonomics) */}
+        <nav
+          aria-label="桌機常用專館快速列"
+          className="hidden xl:flex items-center gap-0.5 px-1.5 py-1 rounded-xl surface-elevated border border-[var(--border-subtle)]/80 shrink-0"
+        >
+          {DESKTOP_QUICK_LINKS.map((item) => {
+            const isCurrent = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isCurrent ? "page" : undefined}
+                className={`px-2.5 py-1 rounded-lg text-xs font-serif-editorial font-semibold tracking-[0.04em] transition-colors whitespace-nowrap ${
+                  isCurrent
+                    ? "bg-[var(--accent-brand-bg)] tone-brand"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <Link

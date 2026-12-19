@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.96] — 2026-12-20
+
+### Fixed & Improved
+- **Desktop Sticky Sidebar Scroll & Collapsible Groups (`StudioAppClient.tsx`)**: Bounded the left desktop sidebar to `max-h-[calc(100dvh-5.75rem)] overflow-y-auto overscroll-contain` with hover-only thin scrollbar (`scrollbar-gutter: stable`), collapsible 6-layer directory groups, auto-scroll active item into view (`scrollIntoView`), and removed duplicate `scrollPageToTop()` calls on tab navigation.
+- **Desktop 60/120fps Scroll Performance (`globals.css`)**: Eliminated desktop `background-attachment: fixed` software repaint jank, optimized `body::before` fixed paper-grain compositor cost (`numOctaves='2'`, `contain: strict`), restored `overflow-anchor: auto` to prevent lazy-hydration scroll jumps, and aligned `scroll-padding-top: 5.5rem`.
+- **Desktop Top Navbar Polish (`StudioHeader.tsx`, `AppHomeClient.tsx`)**: Replaced `[transform:translate3d(0,0,0)]` with `isolate` to eliminate sticky backdrop-blur jitter, added scroll-aware hairline shadow elevation (`data-scrolled`), and added an `xl+` desktop quick-jump core studios pill bar (`總論・八字・紫微・星盤・塔羅・合盤`) with active route highlighting.
+
 ## [v12.95] — 2026-12-20
 
 ### Added
