@@ -5,6 +5,7 @@ import { CalendarClock, Sparkles } from "lucide-react";
 import type { LiuYaoResult } from "@/lib/types";
 import { calculateLiuYaoYingQi } from "@/lib/engines/liuyaoEngine";
 import { HUANGJINCE_6_DOMAINS_DB, lookupYilinTransitionImage } from "@/lib/data/ichingHuangjinceYilinDB";
+import { lookupMeihuaQianzaoduCanon } from "@/lib/data/ichingMeihuaQianzaoduCanonDB";
 
 export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
   const yingQi = useMemo(() => calculateLiuYaoYingQi(result), [result]);
@@ -106,6 +107,29 @@ export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
           </p>
         </div>
 
+        {(() => {
+          const tiEl = result.baseHexagram.palaceElement || "金";
+          const yongEl = result.changedHexagram?.palaceElement || tiEl;
+          const mhCanons = lookupMeihuaQianzaoduCanon(tiEl, yongEl);
+          return (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              {mhCanons.map((mh) => (
+                <div key={mh.ruleId} className="surface-elevated rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]/70">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <span className="font-serif-editorial font-bold text-[var(--text-main)]">
+                      {mh.sourceBook}・{mh.title}
+                    </span>
+                    <span className="text-[11px] font-mono pill-gold px-2 py-0.5 rounded-full font-bold">{mh.ruleId}</span>
+                  </div>
+                  <div className="text-[11.5px] tone-indigo italic">「{mh.classicalVerse}」</div>
+                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                    {mh.vernacularMeaning} {mh.modernGuidance}
+                  </p>
+                </div>
+              ))}
+            </div>
+          );
+        })()}
       </div>
       )}
 

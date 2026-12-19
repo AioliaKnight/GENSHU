@@ -79,6 +79,11 @@ import { BONATTI_6_CONSIDERATIONS_DB, DOROTHEUS_TRIPLICITY_4_DB, LILLY_HOUSE_RUL
 import { ATMAKARAKA_7_SOUL_LESSONS_DB, JAIMINI_7_KARAKA_ROLES_DB } from "./vedicJaiminiKarakasDB";
 import { HUANGJINCE_6_DOMAINS_DB, JIAOSHI_YILIN_16_IMAGES_DB } from "./ichingHuangjinceYilinDB";
 import { XIEJI_12_JIANCHU_DB, YANGZHAI_SANYAO_8_DB } from "./fengShuiXiejiSanyaoDB";
+import { QIANLI_10_TENGOD_CANONS, ZAOHUA_10_DAYMASTER_CANONS } from "./baziQianliZaohuaCanonDB";
+import { TAIWEI_GUSUI_20_CANONS } from "./ziweiTaiweiGusuiCanonDB";
+import { VALENS_BONATTI_18_CANONS } from "./astroValensBonattiCanonDB";
+import { THOTH_POLLACK_22_MAJORS } from "./tarotThothPollackCanonDB";
+import { MEIHUA_QIANZAODU_16_CANONS } from "./ichingMeihuaQianzaoduCanonDB";
 import { VEDIC_NAVAMSHA_12_DB, VEDIC_SADE_SATI_PHASES_DB, VEDIC_TITHI_30_DB, VEDIC_YOGA_27_DB } from "./vedicPanchangDB";
 import { TWELVE_LIFE_STAGES_DB } from "./baziTwelveStagesDB";
 import { ZIWEI_CLASSICS_36_DB } from "./ziweiClassicsCanonDB";
@@ -177,7 +182,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
     {
       key: "tarot_visual_jung",
       label: "78 張偉特圖像密碼・實圖三軸互動與榮格雙面原型庫",
-      count: Object.keys(TAROT_78_VISUAL_JUNG_DB).length + Object.keys(RWS_PICTORIAL_78_DB).length,
+      count: Object.keys(TAROT_78_VISUAL_JUNG_DB).length + Object.keys(RWS_PICTORIAL_78_DB).length + THOTH_POLLACK_22_MAJORS.length,
       domain: "塔羅榮格",
     },
     {
@@ -203,7 +208,8 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         HUANGJINCE_6_DOMAINS_DB.length +
         JIAOSHI_YILIN_16_IMAGES_DB.length +
         DALIUREN_12_GENERALS_DB.length +
-        DALIUREN_9_METHODS_DB.length,
+        DALIUREN_9_METHODS_DB.length +
+        MEIHUA_QIANZAODU_16_CANONS.length,
       domain: "易經六壬",
     },
     {
@@ -228,7 +234,9 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         ZIPING_ZHENQUAN_18_PATTERNS.length +
         SHENFENG_BINGYAO_10_SYNDROMES.length +
         MANGPAI_FIVE_ZUOGONG_DB.length +
-        YUANHAI_QIANLI_12_VERSES.length,
+        YUANHAI_QIANLI_12_VERSES.length +
+        QIANLI_10_TENGOD_CANONS.length +
+        ZAOHUA_10_DAYMASTER_CANONS.length,
       domain: "八字經典原典",
     },
     {
@@ -255,7 +263,8 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         ZIWEI_CLASSICS_36_DB.length +
         Object.keys(ZIWEI_SIHUA_48_DB).length +
         ZIWEI_DUAL_STAR_24_DB.length +
-        ZIWEI_SIXTY_STAR_SYSTEMS_DB.length,
+        ZIWEI_SIXTY_STAR_SYSTEMS_DB.length +
+        TAIWEI_GUSUI_20_CANONS.length,
       domain: "紫微古賦",
     },
     {
@@ -310,7 +319,8 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         ROYAL_AND_CLASSICAL_FIXED_STARS.length +
         DOROTHEUS_TRIPLICITY_4_DB.length +
         LILLY_HOUSE_RULER_12_DB.length +
-        BONATTI_6_CONSIDERATIONS_DB.length,
+        BONATTI_6_CONSIDERATIONS_DB.length +
+        VALENS_BONATTI_18_CANONS.length,
       domain: "星盤與人類圖",
     },
     {
@@ -1407,6 +1417,84 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         subtitle: sy.classicalVerdict,
         snippet: sy.remedyOrLayoutTip,
         targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const ql of QIANLI_10_TENGOD_CANONS) {
+    if (ql.ruleId.toLowerCase().includes(q) || ql.tenGod.includes(q) || ql.classicalQuote.includes(q) || q.includes("千里命稿")) {
+      hits.push({
+        id: `ql-${ql.ruleId}`,
+        source: `《千里命稿》${ql.ruleId}`,
+        title: `十神實斷：${ql.tenGod}`,
+        subtitle: ql.careerFit,
+        snippet: `${ql.classicalQuote} ${ql.modernDecisionAdvice}`,
+        targetTab: "jiazi",
+      });
+    }
+  }
+
+  for (const zh of ZAOHUA_10_DAYMASTER_CANONS) {
+    if (zh.ruleId.toLowerCase().includes(q) || zh.dayMaster.includes(q) || zh.classicalQuote.includes(q) || q.includes("造化元鑰")) {
+      hits.push({
+        id: `zh-${zh.ruleId}`,
+        source: `《造化元鑰評註》${zh.ruleId}`,
+        title: `${zh.dayMaster}日主調候樞紐`,
+        subtitle: zh.coreNeed,
+        snippet: `${zh.classicalQuote} ${zh.successKey}`,
+        targetTab: "jiazi",
+      });
+    }
+  }
+
+  for (const tw of TAIWEI_GUSUI_20_CANONS) {
+    if (tw.ruleId.toLowerCase().includes(q) || tw.patternName.includes(q) || tw.classicalVerse.includes(q) || tw.triggerStars.some((s) => s.includes(q)) || q.includes("太微賦") || q.includes("骨髓賦")) {
+      hits.push({
+        id: `tw-${tw.ruleId}`,
+        source: `${tw.sourceBook} ${tw.ruleId}`,
+        title: `${tw.patternName}（${tw.polarity}）`,
+        subtitle: tw.triggerStars.join("・"),
+        snippet: `${tw.classicalVerse} ${tw.modernStrategy}`,
+        targetTab: "ziwei",
+      });
+    }
+  }
+
+  for (const vb of VALENS_BONATTI_18_CANONS) {
+    if (vb.ruleId.toLowerCase().includes(q) || vb.title.toLowerCase().includes(q) || vb.author.toLowerCase().includes(q) || vb.category.includes(q) || vb.classicalPrinciple.includes(q) || q.includes("瓦倫斯") || q.includes("波納蒂") || q.includes("四書")) {
+      hits.push({
+        id: `vb-${vb.ruleId}`,
+        source: `${vb.author} ${vb.sourceWork} (${vb.ruleId})`,
+        title: `${vb.category}：${vb.title}`,
+        subtitle: vb.vernacularMeaning,
+        snippet: `${vb.classicalPrinciple} ${vb.modernAction}`,
+        targetTab: "numhd",
+      });
+    }
+  }
+
+  for (const tp of THOTH_POLLACK_22_MAJORS) {
+    if (tp.ruleId.toLowerCase().includes(q) || tp.waiteNameZh.includes(q) || tp.thothTitle.toLowerCase().includes(q) || tp.pollackArc.includes(q) || q.includes("托特") || q.includes("七十八度")) {
+      hits.push({
+        id: `tp-${tp.ruleId}`,
+        source: `《托特之書 × 七十八度智慧》${tp.ruleId}`,
+        title: `${tp.waiteNameZh} · ${tp.thothTitle}`,
+        subtitle: `${tp.hermeticAttribution} · ${tp.pollackArc}`,
+        snippet: `${tp.thothEssence} ${tp.pollackWisdom}`,
+        targetTab: "tarot78",
+      });
+    }
+  }
+
+  for (const mh of MEIHUA_QIANZAODU_16_CANONS) {
+    if (mh.ruleId.toLowerCase().includes(q) || mh.title.includes(q) || mh.classicalVerse.includes(q) || q.includes("梅花易數") || q.includes("乾鑿度")) {
+      hits.push({
+        id: `mh-${mh.ruleId}`,
+        source: `${mh.sourceBook} ${mh.ruleId}`,
+        title: `${mh.category}：${mh.title}`,
+        subtitle: mh.vernacularMeaning,
+        snippet: `${mh.classicalVerse} ${mh.modernGuidance}`,
+        targetTab: "iching",
       });
     }
   }

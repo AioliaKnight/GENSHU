@@ -7,6 +7,7 @@ import { createPortal } from "react-dom";
 import { toast } from "sonner";
 import { getTarotArtworkPath, TAROT_78_DECK } from "@/lib/data/tarot78DB";
 import { analyzeKabbalahSpread } from "@/lib/data/kabbalahTreeDB";
+import { lookupThothPollackMajor } from "@/lib/data/tarotThothPollackCanonDB";
 import { analyzePictorialInteractions } from "@/lib/data/tarotPictorialInteractionDB";
 import { TarotDeckPicker, type ShuffledDeckSlot } from "./TarotDeckPicker";
 import {
@@ -1200,6 +1201,40 @@ export function TarotPanel({
                       </button>
                     </div>
                   )}
+
+                  {/* Thoth Tarot × 78 Degrees of Wisdom Major Arcana Dual-Lineage Insight */}
+                  {(() => {
+                    const majorCanons = result.cards
+                      .map((dc) => lookupThothPollackMajor(dc.name))
+                      .filter((x): x is NonNullable<typeof x> => Boolean(x))
+                      .filter((v, i, arr) => arr.findIndex((a) => a.ruleId === v.ruleId) === i)
+                      .slice(0, 3);
+                    if (majorCanons.length === 0) return null;
+                    return (
+                      <div className="surface-elevated rounded-xl p-3.5 sm:p-4 border border-[var(--border-subtle)] space-y-2">
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <span className="text-xs font-serif-editorial font-bold tone-gold">
+                            《托特塔羅之書》×《七十八度的智慧》大阿爾克那深層對照（本陣出現 {majorCanons.length} 張）
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+                          {majorCanons.map((mc) => (
+                            <div key={mc.ruleId} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
+                              <div className="flex items-center justify-between gap-1.5 flex-wrap">
+                                <span className="font-bold text-[var(--text-main)]">{mc.waiteNameZh}</span>
+                                <span className="text-[11px] font-mono pill-gold px-1.5 py-0.5 rounded-md font-bold">{mc.pollackArc}</span>
+                              </div>
+                              <div className="text-[11px] tone-indigo font-medium">{mc.thothTitle} · {mc.hermeticAttribution}</div>
+                              <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{mc.pollackWisdom}</p>
+                              <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
+                                <strong className="tone-jade">轉化建議：</strong>{mc.modernAction}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })()}
 
                   {/* Compact Bridge to Dedicated Kabbalah Tree of Life Tab */}
                   {liveKabbalahReport && (

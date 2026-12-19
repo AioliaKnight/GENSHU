@@ -1,5 +1,15 @@
 # Changelog
 
+## [v12.92] (package 12.1.82) - 2026-12-20
+
+### 東西方五大核心原典資料庫擴充（86 → 91 部典籍模組・+96 條原典實斷）與五大專館分析輸出接入
+- **《千里命稿》×《造化元鑰評註》（`baziQianliZaohuaCanonDB.ts`，20 條）**：收錄民國八字雙璧十神實戰職涯決策 10 條與十天干四季調候成敗樞紐 10 條，接入 `BaziPanel.tsx`《子平真詮》格局審核區，同步呈現職涯適配、破局樞紐與風險提醒。
+- **《太微賦》×《骨髓賦》（`ziweiTaiweiGusuiCanonDB.ts`，20 條）**：收錄《紫微斗數全書》20 大經典吉格／變格／警訊格（紫府同宮、機月同梁、殺破狼、祿馬交馳、火貪鈴貪、羊陀夾忌、空劫夾命等），接入 `ZiWeiClassicsAndSiHuaSection.tsx` 自動比對命宮・官祿・財帛三方格局。
+- **Valens《選集》× Ptolemy《四書》× Bonatti《天文之書》（`astroValensBonattiCanonDB.ts`，18 條）**：涵蓋晝夜星盤主光（Sect）、行星實戰狀態（日心核／焦傷／隱曜／互容／逆行／受圍）、四氣質與黃道釋放（Zodiacal Releasing）法則，接入 `AstroPatternsAndProfectionCard.tsx` 實盤自動判讀。
+- **《托特塔羅之書》×《七十八度的智慧》（`tarotThothPollackCanonDB.ts`，22 條）**：完整建置 0–21 號大阿爾克那托特牌名、黃金黎明赫密斯占星對應與 Rachel Pollack 愚者之旅三層意識弧線，接入 `TarotPanel.tsx` 於本陣抽到大牌時自動輸出雙脈深度對照。
+- **《梅花易數・體用總訣》×《易緯・乾鑿度》（`ichingMeihuaQianzaoduCanonDB.ts`，16 條）**：收錄體用生剋 5 訣、八大分類實戰斷訣與易含三義（易簡・變易・不易），接入 `LiuYaoYingQiCard.tsx` 變卦典籍層自動比對本卦／變卦體用關係。
+- **全站索引與永久稽核**：96 條新原典全數索引至 `unifiedKnowledgeRegistry.ts`（⌘K 全站檢索）並於 `scripts/sync-knowledge-db.mjs` 新增永久筆數斷言與同步更新 `kbManifest.generated.ts`（91 部典籍、3,051.0 KB、46,565 行）。
+
 ## [v12.91] (package 12.1.81) - 2026-12-20
 
 ### APP 首頁 UI/UX 資訊架構與首屏動線重構

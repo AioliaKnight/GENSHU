@@ -9,6 +9,7 @@ import { MotionStaggerGrid, MotionStaggerItem } from "@/components/common/Motion
 import { matchZiWeiClassicalVerses } from "@/lib/data/ziweiClassicsCanonDB";
 import { auditZiweiDualStars } from "@/lib/data/ziweiDualStar24DB";
 import { auditZhongzhouSixtySystem } from "@/lib/data/ziweiSixtyStarSystemsDB";
+import { matchTaiweiGusuiCanons } from "@/lib/data/ziweiTaiweiGusuiCanonDB";
 import { computeZiWeiFlyingSiHua } from "@/lib/data/ziweiSiHuaFeiXingDB";
 import { buildZiWeiSixDomainsV2 } from "@/lib/data/ziweiSixDomainsDB";
 import {
@@ -912,6 +913,40 @@ export function ZiWeiClassicsAndSiHuaSection({
                   );
                 })}
               </div>
+              {(() => {
+                const mingP = ziwei.palaces.find((p) => p.name.includes("命宮"));
+                const careerP = ziwei.palaces.find((p) => p.name.includes("官祿"));
+                const wealthP = ziwei.palaces.find((p) => p.name.includes("財帛"));
+                const getNames = (p?: typeof mingP) =>
+                  p ? [...p.majorStars.map((s) => s.name), ...p.minorStars.map((s) => s.name)] : [];
+                const matchedTw = matchTaiweiGusuiCanons(getNames(mingP), getNames(careerP), getNames(wealthP));
+                return matchedTw.length > 0 ? (
+                  <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)]">
+                    <div className="text-xs font-serif-editorial font-bold tone-gold">
+                      《紫微斗數全書・太微賦 × 骨髓賦》本命三方格局原典印證（{matchedTw.length} 條）
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                      {matchedTw.map((tw) => (
+                        <div key={tw.ruleId} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
+                          <div className="flex items-center justify-between gap-2 flex-wrap">
+                            <span className="font-bold text-[var(--text-main)]">
+                              {tw.patternName}（{tw.sourceBook}）
+                            </span>
+                            <span className="text-[11px] font-mono pill-gold px-2 py-0.5 rounded-full font-bold">
+                              {tw.ruleId} · {tw.polarity}
+                            </span>
+                          </div>
+                          <div className="text-[11.5px] tone-indigo italic">「{tw.classicalVerse}」</div>
+                          <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{tw.vernacularMeaning}</p>
+                          <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
+                            <strong className="tone-jade">實戰策略：</strong>{tw.modernStrategy}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : null;
+              })()}
             </div>
           )}
         </div>

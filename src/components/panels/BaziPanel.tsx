@@ -7,6 +7,7 @@ import type { BaziResult, ElementName, NameologyResult } from "@/lib/types";
 import type { PlanTier } from "@/lib/entitlements";
 import { PILLAR_LIFE_STAGE } from "@/lib/plainGuides";
 import { analyzeWuXingTongGuan } from "@/lib/data/wuxingDeepDB";
+import { lookupQianliZaohuaCanon } from "@/lib/data/baziQianliZaohuaCanonDB";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { TermExplain } from "@/components/common/TermExplain";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
@@ -1065,6 +1066,31 @@ export function BaziPanel({
                           ▸ 破局／成格建議：{bazi.patternAudit.actionGuide}
                         </div>
                       </div>
+                      {(() => {
+                        const qlzh = lookupQianliZaohuaCanon(bazi.dayMaster.gan, bazi.patternAudit?.patternName);
+                        return (
+                          <div className="surface-elevated rounded-xl p-3 space-y-1.5 text-xs border border-[var(--border-subtle)]/70">
+                            <div className="flex items-center justify-between gap-2 flex-wrap">
+                              <span className="font-serif-editorial font-bold text-[var(--text-main)]">
+                                《千里命稿》×《造化元鑰》實戰雙斷（{qlzh.dayMasterCanon.dayMaster}日主・{qlzh.tenGodCanon.tenGod}）
+                              </span>
+                              <span className="text-[11px] font-mono pill-indigo px-2 py-0.5 rounded-full font-bold">
+                                {qlzh.dayMasterCanon.ruleId} · {qlzh.tenGodCanon.ruleId}
+                              </span>
+                            </div>
+                            <p className="text-[11.5px] text-[var(--text-muted)] italic leading-relaxed">
+                              「{qlzh.dayMasterCanon.classicalQuote}」
+                            </p>
+                            <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
+                              <strong className="tone-gold">職涯適配：</strong>{qlzh.tenGodCanon.careerFit}　
+                              <strong className="tone-jade">破局樞紐：</strong>{qlzh.dayMasterCanon.successKey}
+                            </p>
+                            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                              <strong className="tone-cinnabar">風險提醒：</strong>{qlzh.dayMasterCanon.pitfallGuard}
+                            </p>
+                          </div>
+                        );
+                      })()}
                     </div>
                   )}
 

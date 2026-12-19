@@ -9,6 +9,7 @@ import {
 } from "@/lib/engines/astroPatternsEngine";
 import { detectVedicYogas } from "@/lib/engines/vedicYogaAndCompatEngine";
 import { auditDorotheusLillyCanon } from "@/lib/data/astroDorotheusLillyCanonDB";
+import { matchValensBonattiCanons } from "@/lib/data/astroValensBonattiCanonDB";
 import { computeJaiminiCharaKarakas } from "@/lib/data/vedicJaiminiKarakasDB";
 
 type AstroClassicLens = "western_profection" | "dorotheus_lilly" | "vedic_jaimini";
@@ -253,6 +254,36 @@ export function AstroPatternsAndProfectionCard({
               </div>
             </div>
           )}
+
+          {(() => {
+            const sunP = chart.planets.find((p) => p.key === "sun");
+            const isDay = sunP ? sunP.house >= 7 && sunP.house <= 12 : true;
+            const hasRx = chart.planets.some((p) => p.plainMeaning.includes("逆"));
+            const vbList = matchValensBonattiCanons(isDay, chart.sunSign, hasRx);
+            return (
+              <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)]">
+                <div className="text-xs font-bold text-[var(--text-main)]">
+                  Valens《選集》× Ptolemy《四書》× Bonatti《天文之書》晝夜星盤與氣質實斷
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                  {vbList.map((vb) => (
+                    <div key={vb.ruleId} className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <span className="font-bold text-[var(--text-main)]">{vb.title}</span>
+                        <span className="text-[11px] font-mono pill-indigo px-2 py-0.5 rounded-full font-bold">
+                          {vb.ruleId} · {vb.category}
+                        </span>
+                      </div>
+                      <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{vb.classicalPrinciple}</p>
+                      <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
+                        <strong className="tone-jade">現代落地：</strong>{vb.modernAction}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
         </div>
       )}
 
