@@ -661,39 +661,55 @@ export function GlossaryCyclesAndSystemsTabs({
 
   if (libTab === "tarot78") {
     return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {filteredTarot.map((t) => {
           const vj = tarotData?.visualJung?.[t.id];
+          const artSrc = `/tarot/${t.id}.jpg`;
           return (
-            <div key={t.id} className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
-              <div className="flex items-center justify-between gap-2">
-                <strong className="font-serif-editorial text-sm tone-cinnabar">
-                  {t.roman}. {t.name} ({t.nameEn})
-                </strong>
-                <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
-                  {t.element}象 · {t.astro}
-                </span>
-              </div>
-              {vj && (
-                <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
-                  <span className="px-2 py-0.5 rounded-full pill-indigo font-semibold">
-                    {vj.jungianFamily}
-                  </span>
-                  <span className="font-bold tone-gold">{vj.jungianArchetype}</span>
+            <div key={t.id} className="surface-elevated rounded-xl p-3.5 text-xs space-y-2">
+              <div className="flex items-start gap-3">
+                <div className="w-[74px] sm:w-[82px] aspect-[2/3] rounded-lg overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-card)] shrink-0">
+                  <img
+                    src={artSrc}
+                    alt={`${t.roman}. ${t.name} (${t.nameEn})`}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-              )}
-              <div className="text-xs tone-jade font-semibold">
-                正位：{t.uprightKeywords.join("、")}
+                <div className="min-w-0 flex-1 space-y-1.5">
+                  <div className="flex items-start justify-between gap-2 flex-wrap">
+                    <strong className="font-serif-editorial text-sm tone-cinnabar leading-snug">
+                      {t.roman}. {t.name} ({t.nameEn})
+                    </strong>
+                    <span className="text-[11px] px-2 py-0.5 rounded-full pill-gold font-bold shrink-0">
+                      {t.element}象 · {t.astro}
+                    </span>
+                  </div>
+                  {vj && (
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                      <span className="px-2 py-0.5 rounded-full pill-indigo font-semibold">
+                        {vj.jungianFamily}
+                      </span>
+                      <span className="font-bold tone-gold">{vj.jungianArchetype}</span>
+                    </div>
+                  )}
+                  <div className="text-xs tone-jade font-semibold">
+                    正位：{t.uprightKeywords.join("、")}
+                  </div>
+                  <p className="text-[11px] text-[var(--text-main)]/90 leading-relaxed">
+                    {t.uprightMeaning}
+                  </p>
+                </div>
               </div>
-              <p className="text-[11px] text-[var(--text-main)]/90 leading-relaxed">{t.uprightMeaning}</p>
-              <div className="text-xs pt-1 border-t border-[var(--border-subtle)]/60 space-y-0.5">
+              <div className="text-xs pt-1.5 border-t border-[var(--border-subtle)]/60 space-y-0.5">
                 <div className="tone-cinnabar font-semibold">
                   逆位：{t.reversedKeywords.join("、")}
                 </div>
                 <p className="text-[var(--text-muted)] leading-relaxed">{t.reversedMeaning}</p>
               </div>
               {vj && (
-                <div className="text-xs pt-1 border-t border-[var(--border-subtle)]/60 space-y-0.5 text-[var(--text-muted)]">
+                <div className="text-xs pt-1.5 border-t border-[var(--border-subtle)]/60 space-y-0.5 text-[var(--text-muted)]">
                   <div>
                     <strong className="text-[var(--text-main)]">圖像密碼：</strong>
                     {vj.palette} · {vj.symbolicElements.map((s) => s.symbol).join("／")}

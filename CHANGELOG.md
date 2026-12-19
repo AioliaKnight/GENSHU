@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.132] — 2026-12-20
+### Added
+- **Tarot Major Arcana Complete (22/22, 23/78 Total)**: Remastered `public/tarot/major-21.jpg` (The World / 世界, `671×1000` progressive JPEG) in faithful 1-to-1 1909 Rider-Waite-Smith elements, colors, and antique watercolor linework matching `major-1`–`major-20`.
+- **Tarot Artwork in Classical Encyclopedia (`src/components/common/glossary/GlossaryCyclesAndSystemsTabs.tsx`)**: Added lazy-loaded 2:3 tarot card artwork thumbnails (`/tarot/{id}.jpg`) to all 78 cards in the `偉特塔羅 (78)` tab of 典籍百科 without adding client bundle weight.
+
 ## [v12.131] — 2026-12-20
 ### Fixed
 - **Verification Suite Alignment (`scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs`)**:
