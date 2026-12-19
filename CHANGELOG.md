@@ -1,5 +1,14 @@
 # Changelog
 
+## [v12.135] — 2026-12-20
+### Added
+- **Complete MCP Telemetry & Extreme-Imbalance Guard (`src/lib/mcp/manifest.ts`)**:
+  - Upgraded `mingli_bazi_sihe` with 8-cycle `daYun`, `pillars[].hiddenStems`, BaziQA SRP-graded `interactions` (`analyzeBaziBranchInteractions`), and `extremeImbalanceAlert` (陽刃／比劫奪財降階與火炎土燥調候警示).
+  - Upgraded `mingli_analyze_full` with `baziSummary` (`pillars`, `daYun`, `interactions`, `extremeImbalanceAlert`), full 12-palace `ziweiSummary.palaces` (including `decadalRange`, `isEmptyPalace`, `borrowedFrom`, `majorStars[].mutagen`), `westernBigThree.sunAltitudeDeg`, and plain-string `masterSynthesis.honestVerdictText`.
+- **ZiWei School SiHua True Differentiation (`src/lib/engines/ziweiHoroscopeEngine.ts`, `src/components/panels/ziwei/ZiWeiMonthlyHoroscopeCard.tsx`)**:
+  - Added `schoolMode: "zhongzhou" | "quanshu"` parameter to `calculateZiWeiMonthlyHoroscope` so all 12 lunar months compute with the selected school's SiHua table (`ZHONGZHOU_SIHUA` vs `QUANSHU_SIHUA`) instead of hardcoding Zhongzhou.
+  - Added per-month `kePalace`, `hasSchoolDiff`, `schoolDiffNote`, and `schoolComparison.monthlyDiffMonths` quick-jump badges + `派別差異` (`科·星曜`) tile indicators so toggling between「中州／三合派」and「全書古典派」visibly differentiates 戊／庚／壬干流月（如 2026 年正月、三月、九月、十一月）與宗派論法說明。
+
 ## [v12.134] — 2026-12-20
 ### Added
 - **Zero-Dependency BaZi Reverse Calendar Engine (`src/lib/engines/baziReverseLookupEngine.ts`)**: Inspired by `6tail/tyme4ts`, locates matching Gregorian dates (1900–2100) from Year/Month/Day (and optional Hour) GanZhi pillars in milliseconds via 60-Jiazi stepping and exact `lunar-typescript` solar-term verification.

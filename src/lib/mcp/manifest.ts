@@ -14,6 +14,8 @@ import { Solar } from "lunar-typescript";
 import { toTraditionalDaoistText } from "@/lib/data/daoistMetaphysicsDB";
 import { computeDailyAlmanacDeep } from "@/lib/engines/almanacDeepEngine";
 import { calculateBazi } from "@/lib/engines/baziEngine";
+import { analyzeBaziBranchInteractions } from "@/lib/engines/baziInteractionsEngine";
+import type { BaziResult } from "@/lib/types";
 import { reverseLookupBaziDates } from "@/lib/engines/baziReverseLookupEngine";
 import {
   calculateAuspiciousDays,
@@ -199,6 +201,75 @@ export const MCP_TOOLS_MANIFEST: McpToolDefinition[] = [
   },
 ];
 
+
+function buildExtremeImbalanceAlert(bazi: BaziResult) {
+  const pattern = bazi.dayMaster.patternName || "";
+  const strength = bazi.dayMaster.strengthLabel || "";
+  const biJieCluster = bazi.tenGodDistribution?.find((c) => c.key === "biJie");
+  const isYangRenExtreme =
+    (strength === "身極旺" || pattern.includes("刃")) &&
+    (biJieCluster ? biJieCluster.pct >= 32 : bazi.dayMaster.strengthScore >= 75);
+  const missingWaterDry =
+    (bazi.dayMaster.element === "火" || bazi.dayMaster.element === "土" || bazi.dayMaster.element === "木") &&
+    Boolean(bazi.classicalCanon?.missingStems?.some((st) => st === "壬" || st === "癸")) &&
+    bazi.dayMaster.jiShen.includes("火");
+
+  if (isYangRenExtreme) {
+    return {
+      triggered: true,
+      type: "比劫奪財／陽刃過旺降階警示",
+      note: `原局【${pattern || strength}】比劫過旺（日主強度 ${bazi.dayMaster.strengthScore}），若缺有力官殺制刃或食傷洩秀，易出現比劫奪財、學業或早運起伏與格局降階，解讀切忌單憑身強誤判為一路順遂。`,
+    };
+  }
+  if (missingWaterDry) {
+    return {
+      triggered: true,
+      type: "調候失衡／火炎土燥提醒",
+      note: "原局火土偏燥且調候水氣不足，解盤時須優先檢視濕土／水木大運是否到位，未得調候前不宜高估體制學歷或財庫穩定度。",
+    };
+  }
+  return {
+    triggered: false,
+    type: "格局中和無極端破格",
+    note: "原局五行未見極端陽刃奪財或嚴重偏枯，可依四合用神與大運節奏正常推演。",
+  };
+}
+
+function formatDaYunCompact(bazi: BaziResult) {
+  return (bazi.daYun || []).slice(0, 8).map((dy) => ({
+    startAge: dy.startAge,
+    endAge: dy.endAge,
+    startYear: dy.startYear,
+    endYear: dy.endYear,
+    ganZhi: dy.ganZhi,
+    ganTenGod: dy.ganTenGod,
+    favorability: dy.favorability,
+  }));
+}
+
+function formatInteractionsCompact(bazi: BaziResult) {
+  const report = analyzeBaziBranchInteractions(bazi.pillars.map((pl) => pl.zhi));
+  return {
+    severitySummary: report.severitySummary,
+    harmonies: report.harmonies.map((h) => ({
+      kind: h.kind,
+      title: h.title,
+      pillars: h.pillars,
+      branches: h.branches,
+      element: h.element,
+    })),
+    tensions: report.tensions.map((t) => ({
+      kind: t.kind,
+      title: t.title,
+      pillars: t.pillars,
+      branches: t.branches,
+      severityLevel: t.severityLevel,
+      severityLabel: t.severityLabel,
+      mitigatedBy: t.mitigatedBy,
+    })),
+  };
+}
+
 function normalizeBirthInput(raw: Record<string, unknown>): BirthInput {
   return {
     name: typeof raw.name === "string" ? raw.name : "緣主",
@@ -286,22 +357,55 @@ export function executeMcpTool(name: string, args: Record<string, unknown> = {})
     case "mingli_analyze_full": {
       const input = normalizeBirthInput(args);
       const result = runUnifiedAnalysis(input);
+      const hv = result.masterSynthesis.honestVerdict;
+      const honestVerdictText = hv
+        ? `${hv.stanceLabel}：${hv.decisiveConclusion}（優勢：${hv.brightSide}；風險：${hv.hardTruth}）`
+        : result.masterSynthesis.plainTextBrief || "";
       return {
         meta: result.meta,
         dayMaster: result.bazi.dayMaster,
         siheAudit: result.bazi.siheAudit,
+        baziSummary: {
+          pillars: result.bazi.pillars.map((p) => ({
+            label: p.label,
+            ganZhi: p.ganZhi,
+            tenGod: p.tenGod,
+            naYin: p.naYin,
+          })),
+          daYun: formatDaYunCompact(result.bazi),
+          interactions: formatInteractionsCompact(result.bazi),
+          extremeImbalanceAlert: buildExtremeImbalanceAlert(result.bazi),
+        },
         ziweiSummary: {
           fiveElementsClass: result.ziwei.fiveElementsClass,
+          shenPalaceName: result.ziwei.shenPalaceName,
           mingStars:
             result.ziwei.palaces
               .find((p) => p.name.includes("命"))
               ?.majorStars.map((s) => s.name)
               .join("・") || "空宮借星",
+          siHuaSummary: result.ziwei.siHuaSummary,
+          palaces: result.ziwei.palaces.map((p) => ({
+            name: p.name,
+            stem: p.heavenlyStem,
+            branch: p.earthlyBranch,
+            decadalRange: p.decadalRange,
+            isBodyPalace: p.isBodyPalace,
+            isEmptyPalace: p.isEmptyPalace,
+            borrowedFrom: p.borrowedFrom,
+            majorStars: p.majorStars.map((st) => ({
+              name: st.name,
+              brightness: st.brightness,
+              mutagen: st.mutagen,
+              borrowed: st.borrowed,
+            })),
+          })),
         },
         westernBigThree: {
           sun: result.natalChart.sunSign,
           moon: result.natalChart.moonSign,
           ascendant: result.natalChart.ascendantSign,
+          sunAltitudeDeg: result.natalChart.sunAltitudeDeg,
         },
         humanDesign: {
           type: result.humanDesign.type,
@@ -327,6 +431,7 @@ export function executeMcpTool(name: string, args: Record<string, unknown> = {})
           archetypeTitle: result.masterSynthesis.archetypeTitle,
           overallScore: result.masterSynthesis.overallScore,
           honestVerdict: result.masterSynthesis.honestVerdict,
+          honestVerdictText,
         },
       };
     }
@@ -343,9 +448,13 @@ export function executeMcpTool(name: string, args: Record<string, unknown> = {})
           ganZhi: p.ganZhi,
           tenGod: p.tenGod,
           naYin: p.naYin,
+          hiddenStems: p.hiddenStems.map((h) => h.gan),
         })),
         dayMaster: bazi.dayMaster,
         siheAudit: bazi.siheAudit,
+        daYun: formatDaYunCompact(bazi),
+        interactions: formatInteractionsCompact(bazi),
+        extremeImbalanceAlert: buildExtremeImbalanceAlert(bazi),
       };
     }
     case "mingli_compatibility": {

@@ -3,7 +3,10 @@
 import React, { useMemo, useState } from "react";
 import { Calendar, Compass, Layers, ShieldAlert, Sparkles } from "lucide-react";
 import type { ZiWeiResult } from "@/lib/types";
-import { calculateZiWeiMonthlyHoroscope } from "@/lib/engines/ziweiHoroscopeEngine";
+import {
+  calculateZiWeiMonthlyHoroscope,
+  type ZiWeiSiHuaSchool,
+} from "@/lib/engines/ziweiHoroscopeEngine";
 
 export function ZiWeiMonthlyHoroscopeCard({
   ziwei,
@@ -12,9 +15,14 @@ export function ZiWeiMonthlyHoroscopeCard({
   ziwei: ZiWeiResult;
   onSelectPalace?: (palaceIndex: number) => void;
 }) {
-  const horoscope = useMemo(() => calculateZiWeiMonthlyHoroscope(ziwei), [ziwei]);
-  const [selectedMonth, setSelectedMonth] = useState<number>(() => Math.min(12, Math.max(1, new Date().getMonth() + 1)));
-  const [schoolMode, setSchoolMode] = useState<"zhongzhou" | "quanshu">("zhongzhou");
+  const [schoolMode, setSchoolMode] = useState<ZiWeiSiHuaSchool>("zhongzhou");
+  const horoscope = useMemo(
+    () => calculateZiWeiMonthlyHoroscope(ziwei, "male", schoolMode),
+    [ziwei, schoolMode]
+  );
+  const [selectedMonth, setSelectedMonth] = useState<number>(() =>
+    Math.min(12, Math.max(1, new Date().getMonth() + 1))
+  );
 
   const activeSlot =
     horoscope.months.find((m) => m.month === selectedMonth) || horoscope.months[0];
@@ -67,24 +75,82 @@ export function ZiWeiMonthlyHoroscopeCard({
       </div>
 
       {/* School Comparison Banner */}
-      <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-        <div className="space-y-1 min-w-0">
-          <div className="font-bold tone-indigo flex items-center flex-wrap gap-1.5">
-            <Layers className="w-3.5 h-3.5 shrink-0" />
-            <span>
-              {horoscope.year} 年（{horoscope.yearlyStem}干）
-              {schoolMode === "zhongzhou" ? "中州／三合派" : "全書古典派"}四化：
-            </span>
-            <span className="font-mono text-[var(--text-main)]">
-              {activeSchoolMutagens
-                .map((st, idx) => `${st}化${["祿", "權", "科", "忌"][idx]}`)
-                .join(" · ")}
-            </span>
+      <div
+        className={`rounded-xl p-3.5 surface-elevated border text-xs space-y-2 transition-colors ${
+          schoolMode === "quanshu"
+            ? "border-[var(--accent-indigo)]/45"
+            : "border-[var(--accent-gold)]/45"
+        }`}
+      >
+        <div className="flex items-start justify-between gap-2 flex-wrap">
+          <div className="space-y-1 min-w-0">
+            <div className="font-bold flex items-center flex-wrap gap-1.5">
+              <Layers
+                className={`w-3.5 h-3.5 shrink-0 ${
+                  schoolMode === "quanshu" ? "tone-indigo" : "tone-gold"
+                }`}
+              />
+              <span
+                className={`px-1.5 py-0.5 rounded text-[11px] font-bold ${
+                  schoolMode === "quanshu" ? "pill-indigo" : "pill-gold"
+                }`}
+              >
+                {horoscope.schoolComparison.activeSchoolLabel}
+              </span>
+              <span className="text-[var(--text-main)]">
+                {horoscope.year} 年（{horoscope.yearlyStem}干）流年四化：
+              </span>
+              <span className="font-mono text-[var(--text-main)]">
+                {activeSchoolMutagens
+                  .map((st, idx) => `${st}化${["祿", "權", "科", "忌"][idx]}`)
+                  .join(" · ")}
+              </span>
+            </div>
+            <p className="text-[11px] text-[var(--text-main)]/85 leading-relaxed">
+              {horoscope.schoolComparison.schoolMethodology}
+            </p>
+            <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+              {horoscope.schoolComparison.note}
+            </p>
           </div>
-          <p className="text-[11px] text-[var(--text-muted)]">
-            {horoscope.schoolComparison.note}
-          </p>
         </div>
+
+        {horoscope.schoolComparison.monthlyDiffMonths.length > 0 && (
+          <div className="pt-2 border-t border-[var(--border-subtle)]/70 flex items-center gap-1.5 flex-wrap">
+            <span className="text-[11px] font-semibold text-[var(--text-muted)]">
+              本年流月四化分歧點（點擊跳轉）：
+            </span>
+            {horoscope.schoolComparison.monthlyDiffMonths.map((item) => {
+              const activeKe =
+                schoolMode === "zhongzhou" ? item.zhongzhouKe : item.quanshuKe;
+              const activeKePalace =
+                schoolMode === "zhongzhou"
+                  ? item.zhongzhouKePalace
+                  : item.quanshuKePalace;
+              const isCurrent = activeSlot.month === item.month;
+              return (
+                <button
+                  key={item.month}
+                  type="button"
+                  onClick={() => {
+                    setSelectedMonth(item.month);
+                    const slot = horoscope.months.find((m) => m.month === item.month);
+                    if (slot && onSelectPalace) onSelectPalace(slot.palaceIndex);
+                  }}
+                  className={`px-2 py-1 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer touch-manipulation ${
+                    isCurrent
+                      ? schoolMode === "quanshu"
+                        ? "pill-indigo border-[var(--accent-indigo)]"
+                        : "pill-gold border-[var(--accent-gold)]"
+                      : "surface-card border-[var(--border-subtle)] text-[var(--text-main)] hover:border-[var(--border-strong)]"
+                  }`}
+                >
+                  {item.monthLabel}（{item.stem}干）科：{activeKe}·{activeKePalace}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Yearly Dynamic Flow Stars (流祿 / 流羊 / 流陀 / 流馬) */}
@@ -135,9 +201,13 @@ export function ZiWeiMonthlyHoroscopeCard({
                 setSelectedMonth(m.month);
                 if (onSelectPalace) onSelectPalace(m.palaceIndex);
               }}
-              className={`min-h-[76px] rounded-xl p-2.5 text-left border transition-all cursor-pointer touch-manipulation active:scale-[0.98] ${
+              className={`min-h-[84px] rounded-xl p-2.5 text-left border transition-all cursor-pointer touch-manipulation active:scale-[0.98] ${
                 isSel
                   ? "surface-card border-[var(--accent-gold)] ring-1 ring-[var(--accent-gold)]/30"
+                  : m.hasSchoolDiff
+                  ? schoolMode === "quanshu"
+                    ? "surface-elevated border-[var(--accent-indigo)]/50 hover:border-[var(--accent-indigo)]"
+                    : "surface-elevated border-[var(--accent-gold)]/50 hover:border-[var(--accent-gold)]"
                   : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
               }`}
             >
@@ -152,7 +222,7 @@ export function ZiWeiMonthlyHoroscopeCard({
                 {m.palaceName}
               </div>
               <div className="mt-1 flex items-center gap-1 flex-wrap">
-                <span className={`px-1.5 py-0.5 rounded text-[11.5px] font-bold ${badgeTone}`}>
+                <span className={`px-1.5 py-0.5 rounded text-[11px] font-bold ${badgeTone}`}>
                   {m.hitsNatalLu && m.hitsNatalJi
                     ? "祿忌同動"
                     : m.hitsNatalLu
@@ -161,6 +231,15 @@ export function ZiWeiMonthlyHoroscopeCard({
                     ? "引本命忌"
                     : "平穩推進"}
                 </span>
+                {m.hasSchoolDiff && (
+                  <span
+                    className={`px-1.5 py-0.5 rounded text-[10.5px] font-bold ${
+                      schoolMode === "quanshu" ? "pill-indigo" : "pill-gold"
+                    }`}
+                  >
+                    科·{m.mutagens.ke}
+                  </span>
+                )}
               </div>
             </button>
           );
@@ -180,14 +259,23 @@ export function ZiWeiMonthlyHoroscopeCard({
         } space-y-2 text-xs`}
       >
         <div className="flex items-center justify-between flex-wrap gap-2">
-          <div className="font-bold flex items-center gap-1.5">
+          <div className="font-bold flex items-center gap-1.5 flex-wrap">
             {activeSlot.tone === "cinnabar" ? (
               <ShieldAlert className="w-3.5 h-3.5 tone-cinnabar" />
             ) : (
               <Sparkles className="w-3.5 h-3.5 tone-gold" />
             )}
-            {activeSlot.monthLabel}（{activeSlot.monthStem}
-            {activeSlot.monthBranch}）流月詳解・命宮落【{activeSlot.palaceName}】
+            <span>
+              {activeSlot.monthLabel}（{activeSlot.monthStem}
+              {activeSlot.monthBranch}）流月詳解・命宮落【{activeSlot.palaceName}】
+            </span>
+            <span
+              className={`px-1.5 py-0.5 rounded text-[11px] font-bold ${
+                schoolMode === "quanshu" ? "pill-indigo" : "pill-gold"
+              }`}
+            >
+              {horoscope.schoolComparison.activeSchoolLabel}
+            </span>
           </div>
           <div className="flex items-center gap-1.5 flex-wrap text-xs">
             <span className="px-2 py-0.5 rounded pill-jade font-bold">
@@ -197,7 +285,7 @@ export function ZiWeiMonthlyHoroscopeCard({
               權：{activeSlot.mutagens.quan}
             </span>
             <span className="px-2 py-0.5 rounded pill-indigo font-bold">
-              科：{activeSlot.mutagens.ke}
+              科：{activeSlot.mutagens.ke}（{activeSlot.kePalace}）
             </span>
             <span className="px-2 py-0.5 rounded pill-cinnabar font-bold">
               忌：{activeSlot.mutagens.ji}（{activeSlot.jiPalace}）
@@ -205,6 +293,12 @@ export function ZiWeiMonthlyHoroscopeCard({
           </div>
         </div>
         <p className="leading-relaxed text-[var(--text-main)]/92">{activeSlot.verdict}</p>
+        {activeSlot.schoolDiffNote && (
+          <p className="text-[11px] leading-relaxed text-[var(--text-main)]/85 pt-1 border-t border-[var(--border-subtle)]/70">
+            <span className="font-semibold tone-indigo">宗派四化差異：</span>
+            {activeSlot.schoolDiffNote}
+          </p>
+        )}
         {activeSlot.classicalNote && (
           <p className="text-[11px] leading-relaxed text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]/70">
             <span className="font-semibold tone-gold">典籍理法：</span>

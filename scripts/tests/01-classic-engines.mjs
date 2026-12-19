@@ -762,6 +762,20 @@ export async function run(ctx) {
       gender: "male",
     });
     assert.ok(Boolean(siheRes.siheAudit && siheRes.pillars.length === 4), "MCP mingli_bazi_sihe must return 4 pillars + siheAudit");
+    assert.ok(Array.isArray(siheRes.daYun) && siheRes.daYun.length >= 6, "MCP mingli_bazi_sihe must include multi-cycle daYun");
+    assert.ok(Boolean(siheRes.interactions && siheRes.interactions.severityLevel), "MCP mingli_bazi_sihe must include branch interactions & SRP severityLevel");
+    assert.ok(Array.isArray(siheRes.pillars[0].hiddenStems), "MCP mingli_bazi_sihe pillars must include hiddenStems");
+
+    const fullRes = executeMcpTool("mingli_analyze_full", {
+      date: "1992-08-18",
+      time: "09:30",
+      gender: "male",
+      targetYear: 2026,
+    });
+    assert.ok(Array.isArray(fullRes.baziSummary?.daYun) && fullRes.baziSummary.daYun.length >= 6, "MCP mingli_analyze_full must expose baziSummary.daYun");
+    assert.ok(Boolean(fullRes.baziSummary?.interactions?.severityLevel), "MCP mingli_analyze_full must expose baziSummary.interactions");
+    assert.equal(fullRes.ziweiSummary?.palaces?.length, 12, "MCP mingli_analyze_full must expose all 12 ZiWei palaces");
+    assert.ok(typeof fullRes.masterSynthesis?.honestVerdictText === "string" && fullRes.masterSynthesis.honestVerdictText.length > 10, "MCP mingli_analyze_full must expose plain-string honestVerdictText");
 
     // Late Zi-hour sect=1 vs sect=2 switch (23:30)
     const lateZiSect1 = executeMcpTool("mingli_bazi_sihe", {
@@ -1634,10 +1648,22 @@ export async function run(ctx) {
       timezoneOffset: 8,
       targetYear: 2026,
     });
-    const horo = calculateZiWeiMonthlyHoroscope(zw);
+    const horo = calculateZiWeiMonthlyHoroscope(zw, "male", "zhongzhou");
+    const horoQuanshu = calculateZiWeiMonthlyHoroscope(zw, "male", "quanshu");
     assert.equal(horo.months.length, 12, "Must compute all 12 lunar monthly horoscope slots");
     assert.equal(horo.flowStars.length, 4, "Must compute 4 dynamic yearly flow stars");
     assert.ok(horo.smallLimitPalace.length > 0 && horo.schoolComparison.zhongzhou.length === 4);
+    assert.equal(horo.schoolComparison.activeSchool, "zhongzhou");
+    assert.equal(horoQuanshu.schoolComparison.activeSchool, "quanshu");
+    assert.ok(horo.schoolComparison.monthlyDiffMonths.length >= 3, "2026 must flag >= 3 monthly stems with Zhongzhou vs Quanshu SiHua divergence");
+    const diffMonthIdx = horo.months.findIndex((m) => m.hasSchoolDiff);
+    assert.ok(diffMonthIdx >= 0, "At least one month must carry hasSchoolDiff=true");
+    assert.notEqual(
+      horo.months[diffMonthIdx].mutagens.ke,
+      horoQuanshu.months[diffMonthIdx].mutagens.ke,
+      "Zhongzhou and Quanshu must produce distinct monthly 化科 stars on differing stems"
+    );
+    assert.ok(Boolean(horoQuanshu.months[diffMonthIdx].kePalace), "Monthly horoscope must resolve kePalace");
   });
 
   await test("72. Fortune K-Line Quantitative Indicator Engine (MA5/MA10, Golden Cross & Max Drawdown)", async () => {

@@ -11,6 +11,18 @@ import { BRANCHES, STEMS } from "../utils/ganZhiCore";
  * Dynamic Flow Stars (流祿／流羊／流陀／流馬) & School SiHua Comparison (中州派 vs 全書派).
  */
 
+export type ZiWeiSiHuaSchool = "zhongzhou" | "quanshu";
+
+export interface ZiWeiMonthlyDiffItem {
+  month: number;
+  monthLabel: string;
+  stem: string;
+  zhongzhouKe: string;
+  quanshuKe: string;
+  zhongzhouKePalace: string;
+  quanshuKePalace: string;
+}
+
 export interface ZiWeiMonthlySlot {
   month: number; // 1..12
   monthLabel: string; // 正月..十二月
@@ -25,9 +37,12 @@ export interface ZiWeiMonthlySlot {
     ji: string;
   };
   luPalace: string;
+  kePalace: string;
   jiPalace: string;
   hitsNatalJi: boolean;
   hitsNatalLu: boolean;
+  hasSchoolDiff: boolean;
+  schoolDiffNote?: string;
   tone: "jade" | "gold" | "cinnabar" | "indigo";
   verdict: string;
   classicalNote?: string;
@@ -43,9 +58,13 @@ export interface ZiWeiFlowStarItem {
 
 export interface ZiWeiSchoolComparison {
   stem: string;
+  activeSchool: ZiWeiSiHuaSchool;
+  activeSchoolLabel: string;
+  schoolMethodology: string;
   hasDiff: boolean;
   zhongzhou: [string, string, string, string];
   quanshu: [string, string, string, string];
+  monthlyDiffMonths: ZiWeiMonthlyDiffItem[];
   note: string;
 }
 
@@ -113,7 +132,8 @@ const SMALL_LIMIT_START_BRANCH: Record<string, string> = {
 
 export function calculateZiWeiMonthlyHoroscope(
   ziwei: ZiWeiResult,
-  gender: "male" | "female" = "male"
+  gender: "male" | "female" = "male",
+  schoolMode: ZiWeiSiHuaSchool = "zhongzhou"
 ): ZiWeiMonthlyHoroscopeResult {
   const year = ziwei.targetYearInfo.year;
   const yearlyStem = ziwei.targetYearInfo.yearlyStem || STEMS[(((year - 4) % 10) + 10) % 10];
@@ -198,15 +218,43 @@ export function calculateZiWeiMonthlyHoroscope(
   const natalLuPalace = ziwei.siHuaSummary.find((s) => s.mutagen === "祿")?.palace;
   const natalJiPalace = ziwei.siHuaSummary.find((s) => s.mutagen === "忌")?.palace;
 
+  const activeSiHuaTable = schoolMode === "quanshu" ? QUANSHU_SIHUA : ZHONGZHOU_SIHUA;
+  const activeSchoolLabel = schoolMode === "quanshu" ? "《全書》古典派" : "中州／三合派";
+  const schoolMethodology =
+    schoolMode === "quanshu"
+      ? "依明代《紫微斗數全書》原典四化表：戊干太陽化科、庚干天府化科、壬干天府化科，偏重正曜威儀與宮位實象。"
+      : "依香港王亭之中州／三合派通行四化表：戊干右弼化科、庚干太陰化科、壬干左輔化科，偏重輔弼助力與三方星系結構。";
+
+  const monthlyDiffMonths: ZiWeiMonthlyDiffItem[] = [];
   const startStemIdx = FIVE_TIGER_START[yearlyStem] ?? 2;
   const months: ZiWeiMonthlySlot[] = Array.from({ length: 12 }, (_, mIdx) => {
     const monthStem = STEMS[(startStemIdx + mIdx) % 10];
     const monthBranch = BRANCHES[(2 + mIdx) % 12]; // 正月起寅
     const pIdx = (yearlyPalaceObj.index + mIdx) % 12;
     const palace = ziwei.palaces[pIdx] || ziwei.palaces[0];
-    const [lu, quan, ke, ji] = ZHONGZHOU_SIHUA[monthStem] || ZHONGZHOU_SIHUA["甲"];
+    const zzMonth = ZHONGZHOU_SIHUA[monthStem] || ZHONGZHOU_SIHUA["甲"];
+    const qsMonth = QUANSHU_SIHUA[monthStem] || QUANSHU_SIHUA["甲"];
+    const [lu, quan, ke, ji] = activeSiHuaTable[monthStem] || activeSiHuaTable["甲"];
     const luPalace = findStarPalaceName(ziwei.palaces, lu);
+    const kePalace = findStarPalaceName(ziwei.palaces, ke);
     const jiPalace = findStarPalaceName(ziwei.palaces, ji);
+    const hasSchoolDiff = zzMonth.some((st, i) => st !== qsMonth[i]);
+    const zzKePalace = findStarPalaceName(ziwei.palaces, zzMonth[2]);
+    const qsKePalace = findStarPalaceName(ziwei.palaces, qsMonth[2]);
+    const schoolDiffNote = hasSchoolDiff
+      ? `「${monthStem}」干屬兩大宗派化科分歧月：中州／三合派為【${zzMonth[2]}化科（入${zzKePalace}）】，全書古典派為【${qsMonth[2]}化科（入${qsKePalace}）】；目前依【${activeSchoolLabel}】以【${ke}化科（${kePalace}）】為名聲貴人與解厄焦點。`
+      : undefined;
+    if (hasSchoolDiff) {
+      monthlyDiffMonths.push({
+        month: mIdx + 1,
+        monthLabel: MONTH_LABELS[mIdx],
+        stem: monthStem,
+        zhongzhouKe: zzMonth[2],
+        quanshuKe: qsMonth[2],
+        zhongzhouKePalace: zzKePalace,
+        quanshuKePalace: qsKePalace,
+      });
+    }
 
     const hitsNatalJi = Boolean(natalJiPalace && (jiPalace === natalJiPalace || palace.name === natalJiPalace));
     const hitsNatalLu = Boolean(natalLuPalace && (luPalace === natalLuPalace || palace.name === natalLuPalace));
@@ -281,7 +329,11 @@ export function calculateZiWeiMonthlyHoroscope(
       ? `；依《紫微斗數全書・空宮借星法》借對宮【${oppPalace.name}】主星為用`
       : "";
     const luMaNote = hasLuMa ? "；並成《全書》「祿馬交馳」動中得財之象" : "";
-    const classicalNote = `《紫微斗數全書・流月五虎遁》：${year}年${yearlyStem}干起月得「${monthStem}${monthBranch}」，月干四化「${lu}祿・${quan}權・${ke}科・${ji}忌」${emptyRuleNote}${luMaNote}。`;
+    const schoolKeSuffix = hasSchoolDiff
+      ? `（${activeSchoolLabel}取${ke}化科照【${kePalace}】為貴人解厄點）`
+      : "";
+    verdict = `${verdict}${schoolKeSuffix}`;
+    const classicalNote = `《${schoolMode === "quanshu" ? "紫微斗數全書・古典派" : "中州三合派・流月五虎遁"}》：${year}年${yearlyStem}干起月得「${monthStem}${monthBranch}」，月干四化「${lu}祿・${quan}權・${ke}科（${kePalace}）・${ji}忌」${emptyRuleNote}${luMaNote}。`;
 
     return {
       month: mIdx + 1,
@@ -292,22 +344,28 @@ export function calculateZiWeiMonthlyHoroscope(
       palaceName: palace.name,
       mutagens: { lu, quan, ke, ji },
       luPalace,
+      kePalace,
       jiPalace,
       hitsNatalJi,
       hitsNatalLu,
+      hasSchoolDiff,
+      schoolDiffNote,
       tone,
       verdict,
       classicalNote,
     };
   });
 
-  // School comparison on yearlyStem (or natal stem if available)
+  // School comparison on yearlyStem + all 12 monthly stems
   const zz = ZHONGZHOU_SIHUA[yearlyStem] || ZHONGZHOU_SIHUA["甲"];
   const qs = QUANSHU_SIHUA[yearlyStem] || QUANSHU_SIHUA["甲"];
-  const hasDiff = zz.some((s, i) => s !== qs[i]);
+  const hasDiff = zz.some((st, i) => st !== qs[i]);
+  const diffMonthListText = monthlyDiffMonths
+    .map((m) => `${m.monthLabel}（${m.stem}干）`)
+    .join("、");
   const note = hasDiff
-    ? `「${yearlyStem}」干在兩大宗派存在四化差異：中州／三合派為【${zz.join("、")}】，全書派為【${qs.join("、")}】，解盤時可交叉參看兩者落宮。`
-    : `「${yearlyStem}」干在中州／三合派與全書派四化完全一致（${zz.join("、")}），無派別分歧。`;
+    ? `「${yearlyStem}」年干在兩大宗派存在四化差異：中州／三合派為【${zz.join("、")}】，全書古典派為【${qs.join("、")}】；本年另有 ${monthlyDiffMonths.length} 個分歧流月（${diffMonthListText}），切換上方宗派即同步重算全盤流月化科與落宮。`
+    : `「${yearlyStem}」年干兩派四化一致（${zz.join("、")}），但本年仍有 ${monthlyDiffMonths.length} 個流月（${diffMonthListText}）屬戊／庚／壬干分歧月，已依【${activeSchoolLabel}】同步重算下方月盤化科與詳解。`;
 
   return {
     year,
@@ -319,9 +377,13 @@ export function calculateZiWeiMonthlyHoroscope(
     months,
     schoolComparison: {
       stem: yearlyStem,
+      activeSchool: schoolMode,
+      activeSchoolLabel,
+      schoolMethodology,
       hasDiff,
       zhongzhou: zz,
       quanshu: qs,
+      monthlyDiffMonths,
       note,
     },
   };
