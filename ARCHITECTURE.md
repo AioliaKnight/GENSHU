@@ -14,7 +14,7 @@ flowchart TB
     Layer12["Layer 01–02 總論與論證\n全盤總覽 / 個人專論 / 十脈 6×10 驗證 / 45 年 K 線 / 三脈合盤 / 專屬擇吉 / 活盤實驗室"]
     Layer34["Layer 03–04 東西十脈專館\n八字 / 紫微 / 易經梅花河洛 / 奇門六壬 / 京房六爻 / 玄空風水\nNASA 星盤×七政×ACG / 人類圖×基因天命 / 78 實圖塔羅 / 3D 卡巴拉 / 古弗薩克盧恩×靈數"]
     Layer6["Layer 06 造物工坊與電商漏斗\n開運水晶手串 / Bindrune 合體符印×微刺青 / 康熙五格命名"]
-    Glossary["GlossaryModal (按需請求 /api/kb)\n69 座典籍與敘事百科 · 白話轉譯 · 本機命造金庫"]
+    Glossary["GlossaryModal (按需請求 /api/kb)\n71 座典籍與敘事百科 · 白話轉譯 · 本機命造金庫"]
     Vault["Hybrid Local Vault\nstorage.ts + vaultDB.ts\n(IndexedDB + localStorage + BroadcastChannel + JSON 校驗備份)"]
   end
 
@@ -30,7 +30,7 @@ flowchart TB
   subgraph Deterministic["Pure Deterministic Core (零外部 DB · 零 LLM · Test #66 強制單向依賴)"]
     Engines["Deterministic Engines (src/lib/engines/ + living-chart/)\n傳統十脈 + 河洛理數 + 敘事與派系仲裁 + 計算玄學活盤"]
     Utils["Pure Shared Cores (src/lib/utils/) & Renderers (src/lib/renderers/)\nmathCore.ts · astroCore.ts · ganZhiCore.ts · organicSvgStroke.ts"]
-    Data["67 Classical & Narrative DBs (+ Generated Manifest + index.ts Barrel)\nsrc/lib/data/*.ts (Live stats: kbManifest.generated.ts)"]
+    Data["71 Classical & Narrative DBs (+ Generated Manifest + index.ts Barrel)\nsrc/lib/data/*.ts (Live stats: kbManifest.generated.ts)"]
   end
 
   subgraph Assets["Static Curated Assets (public/)"]

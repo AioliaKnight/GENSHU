@@ -772,6 +772,74 @@ export function BaziPanel({
             transition={{ duration: 0.22, ease: "easeOut" }}
             className="space-y-6"
           >
+            {/* 3.0 Compact Vernacular Quick-Scan Strip for BaZi Beginners & Power Users */}
+            <section
+              aria-label="八字原局白話速覽"
+              className="surface-card rounded-xl p-3.5 sm:p-4 border border-[var(--border-subtle)] grid grid-cols-1 md:grid-cols-3 gap-3"
+            >
+              <div className="surface-elevated rounded-lg p-3 border border-[var(--border-subtle)] space-y-1">
+                <div className="text-[10.5px] font-bold uppercase tracking-wider tone-cinnabar">
+                  01 · 日主與格局畫像
+                </div>
+                <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                  {dayMaster.gan}{dayMaster.element}日主 · {dayMaster.strengthLabel}（{strengthScore}分）
+                </div>
+                <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                  {strengthScore >= 52
+                    ? `原局【${dayMaster.patternName}】底氣偏實，適合自主定調、主動開拓與承擔主責。`
+                    : `原局【${dayMaster.patternName}】細膩靈活，最擅長借力團隊、工具與制度放大產出。`}
+                </p>
+              </div>
+
+              <div className="surface-elevated rounded-lg p-3 border border-[var(--border-subtle)] flex flex-col justify-between gap-1.5">
+                <div className="space-y-1">
+                  <div className="text-[10.5px] font-bold uppercase tracking-wider tone-jade">
+                    02 · 喜用與通關日常錨點
+                  </div>
+                  <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                    補【{dayMaster.xiYong.join("・")}】 · 通關藥引【{activeBridgeEl}】
+                  </div>
+                  <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                    避開忌神【{dayMaster.jiShen.join("・")}】過載節奏，把環境與賽道對齊喜用五行最省力。
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setStudioTab("wuxing")}
+                  className="self-start text-[11px] font-semibold tone-brand hover:underline inline-flex items-center gap-1 cursor-pointer"
+                >
+                  看五行通關與養生羅盤
+                  <ArrowRight className="w-3 h-3" />
+                </button>
+              </div>
+
+              <div className="surface-elevated rounded-lg p-3 border border-[var(--border-subtle)] flex flex-col justify-between gap-1.5">
+                <div className="space-y-1">
+                  <div className="text-[10.5px] font-bold uppercase tracking-wider tone-gold">
+                    03 · {activeYear} 流年歲運脈動
+                  </div>
+                  <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                    {bazi.annualTransit
+                      ? `${bazi.annualTransit.ganZhi}（${bazi.annualTransit.ganTenGod}×${bazi.annualTransit.zhiTenGod}）· ${bazi.annualTransit.score}分`
+                      : `${activeYear} 流年推演就緒`}
+                  </div>
+                  <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                    {bazi.annualTransit
+                      ? `年度判定「${bazi.annualTransit.favorability}」，建議對照十二流月高峰與守成窗安排重事。`
+                      : "點開大運流年頁籤查看逐年與十二流月強弱節奏。"}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setStudioTab("classics_dayun")}
+                  className="self-start text-[11px] font-semibold tone-brand hover:underline inline-flex items-center gap-1 cursor-pointer"
+                >
+                  展開大運流年與原典批註
+                  <ArrowRight className="w-3 h-3" />
+                </button>
+              </div>
+            </section>
+
             {bazi.siheAudit && <BaziSiheAuditCard sihe={bazi.siheAudit} />}
             <BaziInteractionsCard bazi={bazi} />
             {/* 3A. Master Classical Four-Pillar Table (Default) ↔ Detailed Cards Toggle */}

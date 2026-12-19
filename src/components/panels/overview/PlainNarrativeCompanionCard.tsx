@@ -33,6 +33,7 @@ export function PlainNarrativeCompanionCard({
     digest.jargonTranslations.find((item) => item.key === activeJargonKey) ||
     digest.jargonTranslations[0];
   const displayName = userName?.trim() || "緣主";
+  const dampingPct = Math.max(15, Math.min(100, Math.round(digest.pacingCalibration.dampingFactor * 100)));
 
   return (
     <section
@@ -60,7 +61,7 @@ export function PlainNarrativeCompanionCard({
       </div>
 
       {/* 1. One-line Who You Are */}
-      <div className="reading-well rounded-xl p-3.5 sm:p-4 space-y-1.5 border border-[var(--border-subtle)]">
+      <div className="reading-well rounded-xl p-3.5 sm:p-4 space-y-1.5 border border-[var(--border-subtle)] border-l-3 border-l-[var(--accent-gold)]">
         <div className="text-[11px] font-bold tracking-wider uppercase tone-gold flex items-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5 shrink-0" />
           一句話看懂你的天生底色
@@ -72,7 +73,7 @@ export function PlainNarrativeCompanionCard({
 
       {/* 2. 3-Part Plain Narrative of Target Year */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
-        <article className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
+        <article className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-brand)] space-y-1.5">
           <div className="text-xs font-serif-editorial font-bold tone-brand flex items-center gap-1.5">
             <Compass className="w-3.5 h-3.5 shrink-0" />
             01 · 今年整體體感
@@ -82,7 +83,7 @@ export function PlainNarrativeCompanionCard({
           </p>
         </article>
 
-        <article className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
+        <article className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-cinnabar)] space-y-1.5">
           <div className="text-xs font-serif-editorial font-bold tone-cinnabar flex items-center gap-1.5">
             <Activity className="w-3.5 h-3.5 shrink-0" />
             02 · 最容易有感的轉折點
@@ -92,7 +93,7 @@ export function PlainNarrativeCompanionCard({
           </p>
         </article>
 
-        <article className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
+        <article className="surface-elevated rounded-xl p-3.5 border border-[var(--border-subtle)] border-t-2 border-t-[var(--accent-jade)] space-y-1.5">
           <div className="text-xs font-serif-editorial font-bold tone-jade flex items-center gap-1.5">
             <TrendingUp className="w-3.5 h-3.5 shrink-0" />
             03 · 今年最划算的一件事
@@ -105,7 +106,7 @@ export function PlainNarrativeCompanionCard({
 
       {/* 3. Pacing Calibration (Day-Master Pressure Damping in Plain Language) */}
       <div
-        className={`editorial-callout space-y-1.5 ${
+        className={`editorial-callout space-y-2 ${
           digest.pacingCalibration.isDamped ? "callout-gold" : "callout-jade"
         }`}
       >
@@ -118,6 +119,20 @@ export function PlainNarrativeCompanionCard({
             )}
             節奏校準：{digest.pacingCalibration.headline}
           </div>
+          <span className="font-mono text-[11px] font-bold tag-neutral">
+            承載係數 {dampingPct}%
+          </span>
+        </div>
+        <div className="h-1.5 rounded-full bar-track overflow-hidden">
+          <div
+            className="h-full rounded-full"
+            style={{
+              width: `${dampingPct}%`,
+              backgroundColor: digest.pacingCalibration.isDamped
+                ? "var(--accent-gold)"
+                : "var(--accent-jade)",
+            }}
+          />
         </div>
         <p className="text-[12.5px] sm:text-[13px] leading-[1.82] text-[var(--text-main)]/92">
           {digest.pacingCalibration.plainAdvice}
@@ -208,17 +223,29 @@ export function PlainNarrativeCompanionCard({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             {threeYearRoadmap.map((yr) => {
               const isPeak = digest.peakTransitionYear?.year === yr.year;
+              const isCurrent = yr.year === targetYear;
               const actScore = yr.eventActivationScore ?? yr.kClose;
               return (
                 <div
                   key={yr.year}
                   className={`surface-card rounded-xl p-3 border space-y-1.5 ${
-                    isPeak ? "border-[var(--accent-gold)]" : "border-[var(--border-subtle)]"
+                    isPeak
+                      ? "border-[var(--accent-gold)]"
+                      : isCurrent
+                      ? "border-[var(--accent-brand)]/50"
+                      : "border-[var(--border-subtle)]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1.5">
-                    <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
-                      {yr.year} {yr.ganZhi}
+                    <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)] flex items-center gap-1.5">
+                      <span>
+                        {yr.year} {yr.ganZhi}
+                      </span>
+                      {isCurrent && (
+                        <span className="text-[9.5px] px-1.5 py-0.2 rounded pill-jade font-sans font-bold">
+                          今年
+                        </span>
+                      )}
                     </span>
                     <span
                       className={`text-[10px] px-1.5 py-0.5 rounded font-mono font-bold ${

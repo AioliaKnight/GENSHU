@@ -133,6 +133,16 @@ function getScoreTag(score: number): string {
   return "宜守待時";
 }
 
+function pickPhrase(seed: string, variants: string[]): string {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  const idx = Math.abs(h >>> 0) % Math.max(1, variants.length);
+  return variants[idx].replace(/。。+/g, "。");
+}
+
 export function buildMasterSynthesis(params: {
   userName: string;
   targetYear: number;
@@ -280,6 +290,7 @@ export function buildMasterSynthesis(params: {
   const xiPrimaryEl = dm.xiYong[0] || dm.element;
   const xiCharge = ELEMENT_PLAIN_CHARGE[xiPrimaryEl];
   const annualPlainScene = TEN_GOD_PLAIN_SCENE[annualGanTenGod] || TEN_GOD_PLAIN_SCENE["正印"];
+  const synthSeed = `${bazi.pillars.map((p) => p.ganZhi).join("")}-${dm.gan}-${natalChart.sunSign}-${targetYear}-${annualGZ}`;
 
   const radarAxes: RadarAxisItem[] = [
     {
@@ -289,7 +300,11 @@ export function buildMasterSynthesis(params: {
       score: foundationScore,
       tag: getScoreTag(foundationScore),
       reason: `八字【${dm.patternName}】配紫微【${ziwei.patternBadges[0]}】${vedicNakshatra ? `與印度月宿【${vedicNakshatra.nameZh}】` : ""}，先天骨架清晰、辨識度高。`,
-      plainReason: `你的天生底牌屬於「${dm.strengthScore >= 50 ? "自帶推動力、敢自己扛事" : "細膩觀察、善於借力整合"}」型，只要待在能發揮「${xiCharge.metaphor}」的位置，專業辨識度就會自然浮現。`,
+      plainReason: pickPhrase(`${synthSeed}-ax-fnd`, [
+        `以 ${dm.gan}${dm.element}（${dm.patternName}）為核心，你的底牌屬於「${dm.strengthScore >= 50 ? "自帶推動力、敢自己扛事" : "細膩觀察、善於借力整合"}」型，只要站上能發揮「${xiCharge.metaphor}」的位置，專業辨識度就會自然浮現。`,
+        `命宮【${mingStarsText}】配 ${dm.gan}${dm.element}日主，決定了你最適合靠「${xiCharge.metaphor}」建立長期護城河；順著天賦位置走，表現遠比硬補短板省力。`,
+        `你的先天結構結合【${dm.patternName}】與人類圖【${humanDesign.type}】，核心優勢在於${dm.strengthScore >= 50 ? "主見清晰且能扛住關鍵場面" : "直覺靈敏且擅長整合資源"}，辨識度極高。`,
+      ]),
     },
     {
       key: "career",
@@ -299,8 +314,16 @@ export function buildMasterSynthesis(params: {
       tag: getScoreTag(careerScore),
       reason: `官祿宮坐【${careerStarsText}】，呼應星盤天頂【${natalChart.midheavenSign}】、人類圖【${humanDesign.type}】與今年流年【${annualGanTenGod}】推力。`,
       plainReason: dampingProfile.isDamped
-        ? `今年職場重心圍繞在「${annualPlainScene.scene}」，但因底盤正處於承壓校準期，最適合把力氣集中在核心主業與交付品質，先穩住現金流再談擴張。`
-        : `今年事業舞台聚焦於「${annualPlainScene.scene}」，順著「${humanDesign.strategy}」的步調推進，${annualPlainScene.advice}，最容易拿到實質突破。`,
+        ? pickPhrase(`${synthSeed}-ax-car-d`, [
+            `今年 ${annualGZ} 職場重心圍繞在「${annualPlainScene.scene}」，因底盤正處承壓校準期，搭配天頂【${natalChart.midheavenSign}】聚焦核心主業與交付品質，先穩住現金流再談擴張最划算。`,
+            `官祿宮【${careerStarsText}】今年遇「${annualGanTenGod}」考驗，建議把資源收束在最有把握的主力專案上，不盲目多線開戰。`,
+            `對 ${dm.gan}${dm.element}日主而言，今年事業重質不重量，守住專業口碑與穩定現金流就是最好的進攻。`,
+          ])
+        : pickPhrase(`${synthSeed}-ax-car-g`, [
+            `今年 ${annualGZ} 事業舞台聚焦於「${annualPlainScene.scene}」，順著「${humanDesign.strategy}」與天頂【${natalChart.midheavenSign}】的步調推進，${annualPlainScene.advice}，最容易拿到實質突破。`,
+            `官祿宮【${careerStarsText}】呼應流年「${annualGanTenGod}」，只要緊扣「${annualPlainScene.advice}」，今年特別容易交出被看見的代表作。`,
+            `今年職場動能落在「${annualPlainScene.scene}」，對 ${dm.gan}${dm.element}盤來說是主動擴大專業影響力的好窗口。`,
+          ]),
     },
     {
       key: "wealth",
@@ -309,7 +332,11 @@ export function buildMasterSynthesis(params: {
       score: wealthScore,
       tag: getScoreTag(wealthScore),
       reason: `財帛宮【${wealthStarsText}】配喜用【${dm.xiYong.join("、")}】與姓名總格【${nameology.fiveGrids.zongGe.num}畫】，重結構化累積與現金流節奏。`,
-      plainReason: `你的賺錢體質偏向「靠結構與專業口碑累積」，今年最怕臨時起意跟風或人情支出；把大筆資金留在核心賽道並定期落袋，財務安全感會明顯提升。`,
+      plainReason: pickPhrase(`${synthSeed}-ax-wea`, [
+        `財帛宮【${wealthStarsText}】搭喜用【${xiPrimaryEl}】，你的賺錢體質偏向靠結構與專業口碑累積；今年最怕臨時跟風或人情支出，大筆資金留在核心賽道最穩。`,
+        `對 ${dm.gan}${dm.element}日主而言，${targetYear} 年走「${annualZhiTenGod}」地支節奏，把盈餘定期落袋、避開看不懂的高報酬誘因，財務安全感會明顯墊高。`,
+        `今年財富關鍵在「先守底倉、再看放大」——配合姓名總格 ${nameology.fiveGrids.zongGe.num} 畫與喜用【${xiPrimaryEl}】步調，穩步提高本業單價比短線博弈更賺。`,
+      ]),
     },
     {
       key: "relationship",
@@ -326,10 +353,22 @@ export function buildMasterSynthesis(params: {
       }`,
       plainReason:
         dayHasTension || spouseSelfJi || spouseOverlay?.severity === "高壓疊忌"
-          ? `今年親密關係與核心合作容易因為生活步調或期待落差起摩擦，直接把需求與底線講開，比悶在心裡猜測省力得多。`
+          ? pickPhrase(`${synthSeed}-ax-rel-h`, [
+              `日支 ${bazi.pillars[2].zhi} 與夫妻宮【${spouseStarsText}】今年張力偏高，親密關係與核心合作容易因步調或期待落差起摩擦，直接把需求與底線講開最省力。`,
+              `配合月亮【${natalChart.moonSign}】的情緒敏感度，今年處理伴侶或夥伴分歧宜「先降溫、再對齊具體分工」，忌悶在心裡反覆猜測。`,
+              `今年人際與感情進入真實校準期，把金錢與生活邊界攤開商量，反而能篩出真正能長久同行的對象。`,
+            ])
           : dayHasHarmony || spouseOverlay?.severity === "雙祿共振"
-          ? `今年人際與感情互動相當順手，容易遇到頻率合拍的夥伴或讓既有關係更進一步，適合主動安排深度相處。`
-          : `今年感情與人際走穩健路線，沒有劇烈戲劇化波動，把日常承諾做穩、保留彼此空間就能維持長久默契。`,
+          ? pickPhrase(`${synthSeed}-ax-rel-g`, [
+              `日支 ${bazi.pillars[2].zhi} 與夫妻宮【${spouseStarsText}】今年互動順暢，容易遇到頻率合拍的夥伴或讓既有關係升溫，適合主動安排深度相處。`,
+              `今年人際磁場對月亮【${natalChart.moonSign}】相當友善，無論推進感情承諾或談長期合作都較容易達成雙贏。`,
+              `流年 ${annualGZ} 替你的親密與社交軸線帶來柔和助力，主動釋出善意與共同計畫特別容易獲得正面回應。`,
+            ])
+          : pickPhrase(`${synthSeed}-ax-rel-n`, [
+              `夫妻宮【${spouseStarsText}】搭月亮【${natalChart.moonSign}】，今年感情與人際走穩健路線，沒有劇烈戲劇化波動，把日常承諾做穩就能維持長久默契。`,
+              `日支 ${bazi.pillars[2].zhi} 今年少有外部硬沖，感情與合作偏向細水長流的日常經營，保留彼此呼吸空間最加分。`,
+              `今年關係軸線節奏平和，定期安排高品質對話與陪伴，就能讓核心人脈與感情穩定增值。`,
+            ]),
     },
     {
       key: "resilience",
@@ -340,8 +379,16 @@ export function buildMasterSynthesis(params: {
       reason: `原局沖刑【${branchReport.severitySummary.headline}】，${targetYear} 紫微流年壓力 ${pressureScore}/100、太歲【${bazi.daoistProfile?.taiSui.status || "平順安泰"}】，搭配【${humanDesign.authority.split("（")[0]}】可穩住節拍。`,
       plainReason:
         pressureScore >= 65
-          ? `今年外在待辦與情緒壓力偏高（壓力值 ${pressureScore}/100），別要求自己事事完美，把睡眠、運動與「${xiCharge.recharge}」當成每日底線，就能扛過高壓期。`
-          : `今年整體身心張力在可控範圍內（壓力值 ${pressureScore}/100），只要避開「${xiCharge.drain}」，節奏會比想像中從容許多。`,
+          ? pickPhrase(`${synthSeed}-ax-res-h`, [
+              `今年紫微流年壓力達 ${pressureScore}/100，待辦與情緒負荷偏高，別要求事事完美，把睡眠、運動與「${xiCharge.recharge}」設成每日不可妥協的底線。`,
+              `面對壓力值 ${pressureScore}/100 與【${humanDesign.authority.split("（")[0]}】節奏，主動刪減三成無效社交、提早休息，就能穩穩扛過高壓期。`,
+              `今年身心對熬夜與硬撐的耐受度下降，靠「${xiCharge.recharge}」定期釋壓，才能維持 ${dm.gan}${dm.element}盤的續航力。`,
+            ])
+          : pickPhrase(`${synthSeed}-ax-res-n`, [
+              `今年整體身心張力在可控範圍內（壓力值 ${pressureScore}/100），只要避開「${xiCharge.drain}」，生活與工作節奏會比想像中從容許多。`,
+              `在壓力值 ${pressureScore}/100 的穩健區間裡，順著【${humanDesign.authority.split("（")[0]}】步調安排作息，體力與專注度都能保持在線。`,
+              `今年抗壓底盤相對平穩，持續透過「${xiCharge.recharge}」幫自己微充電，能替後續衝刺預存滿滿能量。`,
+            ]),
     },
     {
       key: "timing",
@@ -354,8 +401,16 @@ export function buildMasterSynthesis(params: {
       }${topOverlay ? `；紫微${topOverlay.palaceName}${topOverlay.severity}` : ""}）。`,
       plainReason:
         annualCollision.severityLevel >= 2
-          ? `${targetYear} 年是容易出現「具體事件與轉折」的啟動年（碰撞強度 L${annualCollision.severityLevel}），與其被動等變化找上門，不如自己主動調整作息、職務或合作條件。`
-          : `${targetYear} 年屬於節奏平順、少有突發硬沖的累積年，最適合按部就班把重要計畫推進落地。`,
+          ? pickPhrase(`${synthSeed}-ax-tim-h`, [
+              `大運【${currentDaYun?.ganZhi || "本命"}】交會 ${targetYear}【${annualGZ}】（碰撞 L${annualCollision.severityLevel}），是容易出現具體事件與轉折的啟動年，主動調整職務、作息或合作條件最有利。`,
+              `今年流年【${annualGanTenGod}】直接觸動原局關鍵柱位，與其被動等變化上門，不如趁早預留緩衝、自己掌握換軌節奏。`,
+              `${targetYear} 年天時動能鮮明（L${annualCollision.severityLevel} 碰撞），變動背後藏著升級窗口，提前做好備案就能化阻力為推力。`,
+            ])
+          : pickPhrase(`${synthSeed}-ax-tim-n`, [
+              `大運【${currentDaYun?.ganZhi || "本命"}】配 ${targetYear}【${annualGZ}】屬於少有突發硬沖的累積年，最適合按部就班把重要計畫推進落地。`,
+              `今年流年【${annualGanTenGod}】節奏平順好掌握，外界雜訊低，正是替自己累積作品、存款與關鍵信任的黃金安靜期。`,
+              `${targetYear} 年沒有劇烈歲運硬沖，主動權完全在你手上，穩穩執行每季里程碑就能見效。`,
+            ]),
     },
   ];
 
@@ -846,13 +901,33 @@ export function buildMasterSynthesis(params: {
         ? "互動活躍年（多方牽動）"
         : "平穩累積年（節奏可控）";
     const yrPlainScene = TEN_GOD_PLAIN_SCENE[yrGanTg] || TEN_GOD_PLAIN_SCENE["正印"];
-    const plainYearStory = `${yr} 年的生活主旋律偏向「${yrPlainScene.scene}」。${
+    const yrSeed = `${synthSeed}-rm-${yr}-${gz}`;
+    const relCue =
+      dayRel.kind === "clash"
+        ? `日支見${dayRel.label}`
+        : monthRel.kind === "clash"
+        ? `月令見${monthRel.label}`
+        : dayRel.kind === "combo" || monthRel.kind === "combo"
+        ? `地支成${dayRel.kind === "combo" ? dayRel.label : monthRel.label}`
+        : `靈數${pYearNum}號「${pYearHint.theme}」`;
+    const plainYearStory =
       yrCol.severityLevel >= 3
-        ? `這一年是近三年最容易出現重大變動或身分轉換的節點，建議提前預留時間與現金緩衝，主動做出取捨。`
+        ? pickPhrase(`${yrSeed}-l3`, [
+            `${yr}（${gz}）主旋律落在「${yrPlainScene.scene}」並疊加${relCue}，是近三年最容易出現身分轉換或重大換軌的節點，務必提前預留現金與時間緩衝。關鍵做法：${yrPlainScene.advice}。`,
+            `這一年走「${yrGanTg}×${yrZhiTg}」高能碰撞窗（${relCue}），外在推力與選項同時湧現，主動斷捨離舊包袱遠比被動硬撐划算。建議：${yrPlainScene.advice}。`,
+            `${yr} 年是這輪大運【${dy?.ganZhi || "本命"}】裡特別有感的轉折年，圍繞「${yrPlainScene.scene}」的關鍵決定會定調後續兩年走勢。務必做到：${yrPlainScene.advice}。`,
+          ])
         : yrCol.severityLevel === 2
-        ? `今年在工作平台、人際或生活安排上會有明顯推力，順勢調整舊習慣比原地死守更有利。`
-        : `整體外部幹擾較少、節奏相對好掌握，非常適合把核心能力與儲蓄扎實做厚。`
-    } 關鍵做法：${yrPlainScene.advice}。`;
+        ? pickPhrase(`${yrSeed}-l2`, [
+            `${yr}（${gz}）重心聚焦在「${yrPlainScene.scene}」（${relCue}），工作平台、人際或生活安排會有明顯推力，順勢更新舊習慣最有利。關鍵做法：${yrPlainScene.advice}。`,
+            `步入「${yrGanTg}」流年與${relCue}，今年屬於動中有機會的調整期，把資源集中在單一主線最容易看到成果。建議：${yrPlainScene.advice}。`,
+            `${yr} 年對 ${dm.gan}${dm.element}盤帶有清晰的推進感，圍繞「${yrPlainScene.scene}」主動出擊、同時守住邊界即可穩步升級。核心提醒：${yrPlainScene.advice}。`,
+          ])
+        : pickPhrase(`${yrSeed}-l1`, [
+            `${yr}（${gz}）主軸偏向「${yrPlainScene.scene}」配${relCue}，外部干擾偏少、節奏好掌握，非常適合把核心專業與儲蓄扎實做厚。關鍵做法：${yrPlainScene.advice}。`,
+            `這一年走「${yrGanTg}×${yrZhiTg}」平穩累積段，沒有劇烈硬沖打亂步調，最適合深耕代表作與優化生活作息。建議：${yrPlainScene.advice}。`,
+            `${yr} 年在大運【${dy?.ganZhi || "本命"}】下走勢從容，把時間花在「${yrPlainScene.scene}」的長期複利最能拉開距離。實作重點：${yrPlainScene.advice}。`,
+          ]);
 
     return {
       year: yr,
@@ -1136,21 +1211,55 @@ export function buildMasterSynthesis(params: {
     oneLineWhoYouAre: `${userName}天生屬於「${dmStrong ? "內建主見、能量外放" : "心思細膩、善用策略與借力"}」的${dm.gan}${dm.element}底盤，外在做事帶著${mingStarsText}的風格，內心情緒像月亮${natalChart.moonSign}一樣重視安全感，最省力的啟動開關是「${humanDesign.strategy}」。`,
     thisYearFeeling:
       currentPhaseTag === "順風擴張期"
-        ? `${targetYear} 年整體像開在順風車道上：主軸圍繞「${annualPlainScene.scene}」，外在資源與貴人響應速度比平常快，只要不貪多分散，很容易交出漂亮成績單。`
+        ? pickPhrase(`${synthSeed}-dig-f1`, [
+            `${targetYear}（${annualGZ}）對 ${dm.gan}${dm.element}盤像開在順風車道上：主軸圍繞「${annualPlainScene.scene}」，資源與貴人響應比平常快，不貪多分散就很容易交出亮眼成績。`,
+            `今年在大運【${currentDaYun?.ganZhi || "本命"}】承托下順勢走高，圍繞「${annualPlainScene.scene}」的企劃推進特別順手，適合趁勢拿下關鍵里程碑。`,
+            `${targetYear} 年（${annualGanTenGod}）整體推力充沛，只要緊扣主戰場並記得獲利落袋，今年會是非常有成就感的一年。`,
+          ])
         : currentPhaseTag === "結構突破期"
-        ? `${targetYear} 年屬於「機會大、壓力也真實」的換檔年：事件主軸在「${annualPlainScene.scene}」，你會感覺推力與考驗同時上門，集中火力打贏最關鍵的一仗最划算。`
+        ? pickPhrase(`${synthSeed}-dig-f2`, [
+            `${targetYear}（${annualGZ}）是「機會大、壓力也真實」的換檔年：事件主軸落在「${annualPlainScene.scene}」，推力與考驗同步上門，集中火力打贏最關鍵的一仗最划算。`,
+            `今年流年【${annualGanTenGod}】把能量與張力同時拉高（壓力 ${pressureScore}/100），對 ${dm.gan}${dm.element}盤而言，砍掉無效雜務才能把突破口做大。`,
+            `${targetYear} 年屬於高張力升級期，你會明顯感覺舊做法需要翻新，只要不分散戰線，突破後的回報相當可觀。`,
+          ])
         : currentPhaseTag === "穩健築底期"
-        ? `${targetYear} 年是穩紮穩打的累積年：外部劇烈干擾不多，重心放在「${annualPlainScene.scene}」，把作品品質、健康與現金流做厚，未來兩年會非常感謝今年的自己。`
-        : `${targetYear} 年偏向「先顧好基本盤、少踩坑就贏」的修整年：主軸在「${annualPlainScene.scene}」，外在變數與壓力較高，守住本金、睡眠與核心人際就是最大勝利。`,
+        ? pickPhrase(`${synthSeed}-dig-f3`, [
+            `${targetYear}（${annualGZ}）是穩紮穩打的累積年：外部劇烈干擾不多，重心放在「${annualPlainScene.scene}」，把作品品質、健康與現金流做厚，未來兩年會感謝今年的自己。`,
+            `今年走「${annualGanTenGod}」中速換檔期，不靠運氣暴衝、而是靠 ${dm.patternName} 的穩定交付慢慢拉開身位。`,
+            `${targetYear} 年節奏從容可控，特別適合把過去累積的經驗整理成可複製的系統與穩定收入來源。`,
+          ])
+        : pickPhrase(`${synthSeed}-dig-f4`, [
+            `${targetYear}（${annualGZ}）偏向「先顧好基本盤、少踩坑就贏」的修整年：主軸在「${annualPlainScene.scene}」，外在變數與壓力偏高，守住本金、睡眠與核心人際就是最大勝利。`,
+            `今年逢流年【${annualGanTenGod}】考驗（壓力 ${pressureScore}/100），對 ${dm.gan}${dm.element}盤來說，降低槓桿、養精蓄銳比盲目求快更能保住勝果。`,
+            `${targetYear} 年適合採取防守反擊節奏：先穩住核心現金流與身心狀態，把這一年當成替下一輪衝刺打地基的整理期。`,
+          ]),
     thisYearTurningPoint:
       annualCollision.severityLevel >= 2
-        ? `今年流年直接引動原局關鍵柱位（${annualCollision.primaryTrigger}），${
-            dayHasTension ? "生活作息、居住環境或親密關係" : "職場角色、合作條件或人生規劃"
-          }特別容易出現「非調整不可」的轉折時刻；把這股動能當成主動換軌的契機，阻力會小很多。`
+        ? pickPhrase(`${synthSeed}-dig-t1`, [
+            `今年 ${annualGZ} 直接引動原局關鍵柱位（${annualCollision.primaryTrigger}），${
+              dayHasTension ? "生活作息、居住環境或親密關係" : "職場角色、合作條件或人生規劃"
+            }特別容易出現「非調整不可」的轉折時刻；主動換軌阻力會小很多。`,
+            `流年碰撞鎖定【${annualCollision.primaryTrigger}】（L${annualCollision.severityLevel}），代表 ${
+              dayHasTension ? "家庭與伴侶節奏" : "事業平台與外部合作"
+            }將在今年迎來清晰的分水嶺，提前留好備案最從容。`,
+            `對 ${dm.gan}${dm.element}盤而言，今年最關鍵的翻頁點就在「${annualCollision.primaryTrigger}」，順勢做出取捨比維持現狀更省力。`,
+          ])
         : topOverlay
-        ? `今年八字原局未見劇烈硬沖，主要波動集中在紫微「${topOverlay.palaceName}（${topOverlay.severity}）」，代表關鍵事件多半透過該生活領域的人際互動與選擇慢慢發酵。`
-        : `今年沒有突如其來的劇烈硬沖，真正的拉開差距點落在 ${peakMonthStr} 的主動推進，以及 ${cautionMonthStr} 是否穩得住節奏。`,
-    thisYearBestMove: `把最重要的提案、簽約或人生決定優先排在 ${peakMonthStr}，實作上緊扣「${annualPlainScene.advice}」；遇到 ${cautionMonthStr} 時改採保守檢核，不做衝動承諾。`,
+        ? pickPhrase(`${synthSeed}-dig-t2`, [
+            `今年八字原局未見劇烈硬沖，主要波動集中在紫微「${topOverlay.palaceName}（${topOverlay.severity}）」，代表關鍵事件多半透過該生活領域的人際互動與選擇慢慢發酵。`,
+            `流年張力相對溫和，真正的聚光燈落在「${topOverlay.palaceName}」，多花點心思經營這塊的關鍵決定，就能掌握全年主軸。`,
+            `今年少有突發硬沖，變化多由紫微「${topOverlay.palaceName}（${topOverlay.severity}）」逐步推進，很適合用冷靜步調提前佈局。`,
+          ])
+        : pickPhrase(`${synthSeed}-dig-t3`, [
+            `今年沒有突如其來的劇烈硬沖，真正拉開差距的節點落在 ${peakMonthStr} 的主動推進，以及 ${cautionMonthStr} 是否穩得住節奏。`,
+            `原局與 ${annualGZ} 互動平和，全年勝負不在突發大事，而在你能否抓住 ${peakMonthStr} 順風窗口交出代表作。`,
+            `今年屬於自主掌控度高的平順年，把關鍵行動排進 ${peakMonthStr}、守住 ${cautionMonthStr} 底線就能穩步超車。`,
+          ]),
+    thisYearBestMove: pickPhrase(`${synthSeed}-dig-m`, [
+      `把最重要的提案、簽約或人生決定優先排在 ${peakMonthStr}，實作上緊扣「${annualPlainScene.advice}」；遇到 ${cautionMonthStr} 時改採保守檢核，不做衝動承諾。`,
+      `善用 ${peakMonthStr} 放大「${xiCharge.metaphor}」優勢，並落實「${annualPlainScene.advice}」；逢 ${cautionMonthStr} 則減量降噪、先守現金流。`,
+      `今年最高勝率的節奏是：在 ${peakMonthStr} 主動出擊並貫徹「${annualPlainScene.advice}」，同時於 ${cautionMonthStr} 替重要決策留足 48 小時冷靜期。`,
+    ]),
     pacingCalibration: {
       isDamped: dampingProfile.isDamped,
       dampingFactor: dampingProfile.dampingFactor,
