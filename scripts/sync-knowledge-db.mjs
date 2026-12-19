@@ -601,6 +601,13 @@ async function auditLocalDatabases() {
     throw new Error(`Expected 20 Doushu Zhunsheng/Fawei ZiWei canons, found ${dzCount}`);
   }
 
+  const zwPalTxt = fs.readFileSync(path.join(DATA_DIR, "ziweiPalaceCanonDB.ts"), "utf8");
+  const zwPalCount = (zwPalTxt.match(/palaceName:\s*"[^"]+"/g) || []).length;
+  const zwStarBasisCount = (zwPalTxt.match(/starName:\s*"[^"]+"/g) || []).length;
+  if (zwPalCount !== 12 || zwStarBasisCount !== 14) {
+    throw new Error(`Expected 12 ZiWei palace canons & 14 star bases, found ${zwPalCount}/${zwStarBasisCount}`);
+  }
+
   const fmTxt = fs.readFileSync(path.join(DATA_DIR, "astroFirmicusManiliusCanonDB.ts"), "utf8");
   const fmCount = (fmTxt.match(/ruleId:\s*"FM-\d+"/g) || []).length;
   if (fmCount !== 18) {

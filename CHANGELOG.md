@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.142] — 2026-12-20 · ZiWei 12-Palace Classical Canons & Diversified Grounded Readings
+- **New ZiWei 12-Palace & 14-Star Classical Basis DB (`src/lib/data/ziweiPalaceCanonDB.ts`, 103 Audited Modules)**: Added authentic classical sources, verses, and structural heart-methods (`宮位心法`) for all 12 palaces (`《紫微斗數全書》《太微賦》《骨髓賦》《斗數準繩》《斗數發微論》` & 中州派講義), 3 deterministic phrasing variants per palace (`leadVariants` / `steadyActions` / `cautionActions`), and all 14 major stars' brightness (`廟旺 / 平得 / 不陷`), borrowed-star (`借星`), and natal SiHua (`祿權科忌`) classical modulation notes.
+- **Diversified Palace Synthesis (`src/lib/data/ziweiSynthesisDB.ts`)**: Replaced repetitive single-template `plainSummary` and `actionCue` boilerplate in `synthesizePalaceReading` with deterministic FNV-1a seeded multi-variant phrasing pools and attached `classicalBasis` to every palace synthesis report.
+- **Palace Inspector UI (`src/components/panels/ziwei/ZiWeiPalaceInspector.tsx`)**: Added a Song-edition `典籍依據` & `宮位心法` callout inside Section ① (`白話看懂【XX宮】`) and upgraded Section ② major star cards to display brightness/borrowed/SiHua classical calibration (`亮度與星情校準`) plus each star's verbatim classical verse (`原典`).
+- **Registry, Audit & Regression Test**: Indexed all 12 palace canons and 14 star bases in `unifiedKnowledgeRegistry.ts`, registered audit assertions in `scripts/sync-knowledge-db.mjs` (`kbManifest.generated.ts`), and added Test 87 in `scripts/tests/01-classic-engines.mjs`.
+
 ## [v12.141] — 2026-12-20 · UI/UX Tags, Badges & CJK Typography Polish
 - **Global Tag & CJK Typography Tokens (`src/app/globals.css`)**: Strengthened `.pill-*` light/dark pigment contrast (`8.5%` light / `13%` `.theme-ink` fill & sharper borders), enforced `white-space: nowrap` and optical vertical alignment across `.pill-*`, `.tag-verdict`, `.tag-slip`, and `.tag-metric`, normalized `.tag-slip` to crisp `0.75rem`, and added `text-wrap: balance` on display/section headings and `text-wrap: pretty` on CJK editorial prose.
 - **ZiWei Plate Switcher & Calibration Ribbon (`src/components/panels/ZiWeiGrid.tsx`)**: Eliminated the last sub-11px micro-tag (`text-[10px]` `推` badge → crisp `text-[11px]` pill), lifted segmented switchers and the Zhongzhou calibration ribbon to `text-xs` with `whitespace-nowrap` and `tag-slip` status chips.

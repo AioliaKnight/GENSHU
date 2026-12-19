@@ -2551,4 +2551,52 @@ export async function run(ctx) {
       }
     }
   });
+
+  await test("87. ZiWei 12-Palace Classical Canons, 14-Star Brightness/SiHua Modulation & Diversified Synthesis (v12.142)", async () => {
+    const {
+      ZIWEI_TWELVE_PALACE_CANONS,
+      ZIWEI_STAR_CLASSICAL_BASIS_DB,
+      composePalaceStarGroundedReading,
+    } = await import("@/lib/data/ziweiPalaceCanonDB");
+    const { synthesizePalaceReading } = await import("@/lib/data/ziweiSynthesisDB");
+    const { calculateZiWei } = await import("@/lib/engines/ziweiEngine");
+
+    assert.equal(Object.keys(ZIWEI_TWELVE_PALACE_CANONS).length, 12, "Must cover all 12 ZiWei palaces");
+    assert.equal(Object.keys(ZIWEI_STAR_CLASSICAL_BASIS_DB).length, 14, "Must cover all 14 ZiWei major stars");
+
+    for (const [k, c] of Object.entries(ZIWEI_TWELVE_PALACE_CANONS)) {
+      assert.ok(c.classicalSource.length >= 4 && c.classicalVerse.length >= 12 && c.palacePrinciple.length >= 15, `Palace canon ${k} incomplete`);
+      assert.equal(new Set(c.leadVariants).size, 3, `Palace ${k} must have 3 unique leadVariants`);
+      assert.equal(new Set(c.steadyActions).size, 3, `Palace ${k} must have 3 unique steadyActions`);
+      assert.equal(new Set(c.cautionActions).size, 3, `Palace ${k} must have 3 unique cautionActions`);
+    }
+
+    // Brightness modulation must differ between 廟 and 陷
+    const sunBright = composePalaceStarGroundedReading({
+      starName: "太陽",
+      palaceName: "官祿宮",
+      baseReading: "測試基底",
+      brightness: "廟",
+      mutagen: "祿",
+    });
+    const sunDim = composePalaceStarGroundedReading({
+      starName: "太陽",
+      palaceName: "官祿宮",
+      baseReading: "測試基底",
+      brightness: "陷",
+      mutagen: "忌",
+    });
+    assert.notEqual(sunBright.modulationNote, sunDim.modulationNote, "Brightness/mutagen modulation must differ");
+    assert.ok(sunBright.classicalSource.includes("紫微斗數全書"), "Must include classical source");
+
+    // All 12 palaces of a real chart must produce unique diversified plainSummary & classicalBasis
+    const zw = calculateZiWei(sampleInput);
+    const summaries = new Set();
+    for (let i = 0; i < 12; i++) {
+      const syn = synthesizePalaceReading(zw.palaces, i);
+      assert.ok(syn.classicalBasis && syn.classicalBasis.source.length > 0 && syn.classicalBasis.verse.length > 0, `Palace ${i} missing classicalBasis`);
+      summaries.add(syn.plainSummary);
+    }
+    assert.equal(summaries.size, 12, "All 12 palaces must produce 12 distinct plainSummary readings");
+  });
 }

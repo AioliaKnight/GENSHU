@@ -15,6 +15,13 @@
 
 import type { ZiWeiPalaceView, ZiWeiResult } from "../types";
 import { computeZiWeiFlyingSiHua } from "./ziweiSiHuaFeiXingDB";
+import {
+  ZIWEI_TWELVE_PALACE_CANONS,
+  buildDiversifiedAuxClause,
+  buildDiversifiedStarPlainClause,
+  getPalaceClassicalBasis,
+  pickDeterministicVariant,
+} from "./ziweiPalaceCanonDB";
 
 export type ZiWeiDomainKey = "self" | "career" | "wealth" | "relation" | "moveHealth";
 
@@ -332,6 +339,11 @@ export interface PalaceSynthesisReport {
   strengths: string[];
   watchouts: string[];
   actionCue: string;
+  classicalBasis: {
+    source: string;
+    verse: string;
+    palacePrinciple: string;
+  };
 }
 
 function describeAuxStarPlain(name: string, brightness?: string): string {
@@ -481,36 +493,45 @@ export function synthesizePalaceReading(
     (s) => s.mutagen === "祿"
   );
 
-  // Build Warm Plain-Language One-Paragraph Takeaway (12-palace tailored!)
-  const lead = PALACE_PLAIN_LEAD[palFull] || `就${palFull}的整體表現來看：`;
-  const starPlainClause = p.isEmptyPalace
-    ? `這宮沒有原生主星（俗稱空宮），會借對宮【${formatZiWeiPalaceName(p.borrowedFrom || "對宮")}】的「${majorNames.join("、")}」約七成特質來運作，最大特色是彈性極大、非常吃環境與同行夥伴。`
-    : brightStars.length > 0
-    ? `由【${majorNames.join("＋")}】坐鎮且主星落在廟旺好位置，代表你在這塊天生順手、底氣足。`
-    : dimStars.length > 0
-    ? `由【${majorNames.join("＋")}】坐鎮，主星亮度偏柔，屬於「前期多磨練、越熟練越能倒吃甘蔗」的成長型結構。`
-    : `由【${majorNames.join("＋")}】穩定坐鎮，整體表現紮實耐跑，只要方向對就能穩穩累積成果。`;
+  // Build Warm Plain-Language One-Paragraph Takeaway (12-palace tailored + deterministic phrasing diversity!)
+  const palCanon = ZIWEI_TWELVE_PALACE_CANONS[palFull];
+  const diversitySeed = `${palFull}:${p.heavenlyStem}${p.earthlyBranch}:${majorNames.join(",")}:${p.index}`;
+  const lead = palCanon
+    ? pickDeterministicVariant(`${diversitySeed}:lead`, palCanon.leadVariants)
+    : PALACE_PLAIN_LEAD[palFull] || `就${palFull}的整體表現來看：`;
+  const starPlainClause = buildDiversifiedStarPlainClause({
+    seed: `${diversitySeed}:star`,
+    isEmptyPalace: Boolean(p.isEmptyPalace),
+    borrowedFrom: formatZiWeiPalaceName(p.borrowedFrom || "對宮"),
+    majorNames,
+    hasBright: brightStars.length > 0,
+    hasDim: dimStars.length > 0,
+  });
 
   const auxClauses: string[] = [];
   if (nativeBenefics.length > 0) {
     auxClauses.push(
-      `本宮自帶【${nativeBenefics.map((b) => b.name).join("、")}】加分，關鍵時刻特別容易有貴人、好方法或資源幫襯`
+      buildDiversifiedAuxClause(diversitySeed, "benefic", nativeBenefics.map((b) => b.name).join("、"))
     );
   }
   if (brightMalefics.length > 0) {
     auxClauses.push(
-      `雖然見【${brightMalefics.map((m) => `${m.name}(${m.brightness})`).join("、")}】，但落在廟旺位反而能化阻力為魄力與抗壓狠勁`
+      buildDiversifiedAuxClause(
+        diversitySeed,
+        "brightMalefic",
+        brightMalefics.map((m) => `${m.name}(${m.brightness})`).join("、")
+      )
     );
   } else if (harshMalefics.length > 0) {
     auxClauses.push(
-      `本宮同見【${harshMalefics.map((m) => m.name).join("、")}】，白話提醒就是「這裡節奏容易起伏或暗耗，慢半拍確認細節比硬衝省事」`
+      buildDiversifiedAuxClause(diversitySeed, "harshMalefic", harshMalefics.map((m) => m.name).join("、"))
     );
   }
   if (nativeLu) {
-    auxClauses.push(`加上生年【${nativeLu.name}化祿】坐守，投入努力較容易看到正向回報`);
+    auxClauses.push(buildDiversifiedAuxClause(diversitySeed, "nativeLu", nativeLu.name));
   }
   if (nativeJi) {
-    auxClauses.push(`加上生年【${nativeJi.name}化忌】落在這宮，代表你對這件事特別上心放不下，學會適度鬆手反而更順`);
+    auxClauses.push(buildDiversifiedAuxClause(diversitySeed, "nativeJi", nativeJi.name));
   }
 
   const plainSummary = `${lead}${starPlainClause}${auxClauses.length > 0 ? auxClauses.join("；") + "。" : ""}`;
@@ -610,8 +631,17 @@ export function synthesizePalaceReading(
     tone = "gold";
   }
 
+  const isCautionState = negScore > posScore || Boolean(nativeJi) || harshMalefics.length > 0;
   const palActions = PALACE_ACTION_MATRIX[palFull] || PALACE_ACTION_MATRIX["命宮"];
-  const actionCue = negScore > posScore || nativeJi || harshMalefics.length > 0 ? palActions.caution : palActions.steady;
+  const actionCue = palCanon
+    ? pickDeterministicVariant(
+        `${diversitySeed}:act`,
+        isCautionState ? palCanon.cautionActions : palCanon.steadyActions
+      )
+    : isCautionState
+    ? palActions.caution
+    : palActions.steady;
+  const classicalBasis = getPalaceClassicalBasis(palFull, majorNames[0]);
 
   return {
     headline,
@@ -627,6 +657,7 @@ export function synthesizePalaceReading(
     strengths: strengths.slice(0, 3),
     watchouts: watchouts.slice(0, 3),
     actionCue,
+    classicalBasis,
   };
 }
 

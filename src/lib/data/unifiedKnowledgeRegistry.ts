@@ -92,6 +92,7 @@ import { HD_GENEKEYS_MODERN_18_DB } from "./humanDesignGeneKeysModernDB";
 import { FENGSHUI_TAKASHIMA_VEDIC_MODERN_18_DB } from "./fengShuiShenTakashimaVedicModernDB";
 import { BAZI_LANJIANG_YUZHAO_24_DB } from "./baziLanjiangYuzhaoCanonDB";
 import { ZIWEI_DOUSHU_GUJI_20_DB } from "./ziweiDoushuGujiCanonDB";
+import { ZIWEI_TWELVE_PALACE_CANONS, ZIWEI_STAR_CLASSICAL_BASIS_DB } from "./ziweiPalaceCanonDB";
 import { ASTRO_FIRMICUS_MANILIUS_18_DB } from "./astroFirmicusManiliusCanonDB";
 import { BAZI_TEMPORAL_HARD_RULES } from "./baziTemporalHardRulesDB";
 import { VEDIC_NAVAMSHA_12_DB, VEDIC_SADE_SATI_PHASES_DB, VEDIC_TITHI_30_DB, VEDIC_YOGA_27_DB } from "./vedicPanchangDB";
@@ -274,7 +275,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         Object.keys(ZIWEI_SIHUA_48_DB).length +
         ZIWEI_DUAL_STAR_24_DB.length +
         ZIWEI_SIXTY_STAR_SYSTEMS_DB.length +
-        TAIWEI_GUSUI_20_CANONS.length + ZIWEI_QINTIAN_ZIHUA_MODERN_20_DB.length + ZIWEI_DOUSHU_GUJI_20_DB.length,
+        TAIWEI_GUSUI_20_CANONS.length + ZIWEI_QINTIAN_ZIHUA_MODERN_20_DB.length + ZIWEI_DOUSHU_GUJI_20_DB.length + Object.keys(ZIWEI_TWELVE_PALACE_CANONS).length + Object.keys(ZIWEI_STAR_CLASSICAL_BASIS_DB).length,
       domain: "紫微古賦",
     },
     {
@@ -1604,6 +1605,41 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         subtitle: lj.originalVerse,
         snippet: `${lj.plainReadings[0]} 轉圜：${lj.mitigationCondition}`,
         targetTab: "jiazi",
+      });
+    }
+  }
+
+  for (const pc of Object.values(ZIWEI_TWELVE_PALACE_CANONS)) {
+    if (
+      pc.palaceName.includes(q) ||
+      pc.classicalSource.includes(q) ||
+      pc.classicalVerse.includes(q) ||
+      pc.palacePrinciple.includes(q)
+    ) {
+      hits.push({
+        id: `zw-palace-${pc.palaceName}`,
+        source: pc.classicalSource,
+        title: `紫微十二宮心法・${pc.palaceName}`,
+        subtitle: pc.classicalVerse,
+        snippet: pc.palacePrinciple,
+        targetTab: "ziwei",
+      });
+    }
+  }
+
+  for (const sb of Object.values(ZIWEI_STAR_CLASSICAL_BASIS_DB)) {
+    if (
+      sb.starName.includes(q) ||
+      sb.classicalSource.includes(q) ||
+      sb.classicalVerse.includes(q)
+    ) {
+      hits.push({
+        id: `zw-star-basis-${sb.starName}`,
+        source: sb.classicalSource,
+        title: `十四主星原典・${sb.starName}`,
+        subtitle: sb.classicalVerse,
+        snippet: `${sb.brightNote} ${sb.dimNote}`,
+        targetTab: "ziwei",
       });
     }
   }

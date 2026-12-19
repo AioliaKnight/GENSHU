@@ -17,6 +17,7 @@ import {
   getPalacePureStrengthWatchout,
   getPureStarInPalaceReading,
 } from "@/lib/data/ziweiTwelvePalacesDB";
+import { composePalaceStarGroundedReading } from "@/lib/data/ziweiPalaceCanonDB";
 import { buildZiWeiDirectRiskBrief } from "@/lib/data/baziZiweiDirectRiskDB";
 import { AlertTriangle, ChevronLeft, ChevronRight, MessageCircle, Scale, X } from "lucide-react";
 import {
@@ -267,18 +268,34 @@ export function ZiWeiPalaceInspector({
         })}
       </div>
 
-      {/* ① PLAIN-LANGUAGE ONE-GLANCE SUMMARY (白話秒懂這一宮) */}
-      <div className="editorial-callout callout-gold space-y-1.5 text-xs">
+      {/* ① PLAIN-LANGUAGE ONE-GLANCE SUMMARY (白話秒懂這一宮 × 原典依據) */}
+      <div className="editorial-callout callout-gold space-y-2 text-xs">
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <strong className="text-[11px] tone-gold flex items-center gap-1">
-            <MessageCircle className="w-3.5 h-3.5" />
+          <strong className="text-xs tone-gold flex items-center gap-1.5">
+            <MessageCircle className="w-3.5 h-3.5 shrink-0" />
             白話看懂【{normalizePalaceKey(activePalace.name)}】
           </strong>
-          <TermExplain term="廟旺落陷" className="text-[11.5px] tone-indigo font-semibold" />
+          <TermExplain term="廟旺落陷" className="text-xs tone-indigo font-semibold" />
         </div>
-        <p className="text-[12px] leading-[1.75] text-[var(--text-main)]/95">
+        <p className="text-[13px] leading-[1.75] text-[var(--text-main)]/95">
           {activeSynthesis.plainSummary}
         </p>
+        {activeSynthesis.classicalBasis && (
+          <div className="pt-2 border-t border-[var(--border-subtle)]/65 space-y-1 text-xs leading-[1.65]">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <span className="tag-slip pill-gold font-bold">典籍依據</span>
+              <span className="font-semibold text-[var(--text-muted)]">
+                {activeSynthesis.classicalBasis.source}
+              </span>
+            </div>
+            <p className="font-serif-editorial text-[var(--text-main)]/90">
+              「{activeSynthesis.classicalBasis.verse}」
+            </p>
+            <p className="text-[var(--text-muted)]">
+              宮位心法：{activeSynthesis.classicalBasis.palacePrinciple}
+            </p>
+          </div>
+        )}
       </div>
 
       {/* ①.5 DIRECT RISK & BLIND-SPOT BRIEFING (特別注意與避雷直斷) */}
@@ -338,7 +355,20 @@ export function ZiWeiPalaceInspector({
         <div className="space-y-2">
           {activePalace.majorStars.map((st) => {
             const starClassic = ZIWEI_STARS_DB[st.name];
-            const domainReading = getPureStarInPalaceReading(st.name, activePalace.name);
+            const baseReading =
+              getPureStarInPalaceReading(st.name, activePalace.name) ||
+              starClassic?.mingTrait ||
+              ZIWEI_STAR_PLAIN[st.name] ||
+              "核心主星能量進駐，主導本宮特質。";
+            const grounded = composePalaceStarGroundedReading({
+              starName: st.name,
+              palaceName: normalizePalaceKey(activePalace.name),
+              baseReading,
+              brightness: st.brightness,
+              borrowed: st.borrowed,
+              borrowedFrom: activePalace.borrowedFrom,
+              mutagen: st.mutagen,
+            });
             const brightInfo = explainBrightnessPlain(st.brightness);
             const brightCls =
               brightInfo?.tone === "jade"
@@ -349,7 +379,7 @@ export function ZiWeiPalaceInspector({
             return (
               <div
                 key={st.name}
-                className="text-xs leading-relaxed text-[var(--text-main)]/92 surface-elevated rounded-xl px-3 py-2.5 space-y-1.5 border border-[var(--border-subtle)]/70"
+                className="text-xs leading-[1.7] text-[var(--text-main)]/92 surface-elevated rounded-xl px-3.5 py-3 space-y-2 border border-[var(--border-subtle)]/70"
               >
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div className="flex items-center gap-1.5 flex-wrap">
@@ -360,7 +390,7 @@ export function ZiWeiPalaceInspector({
                     </strong>
                     {brightInfo && (
                       <span
-                        className={`text-xs px-1.5 py-0.5 rounded-full font-bold ${brightCls}`}
+                        className={`tag-slip font-bold ${brightCls}`}
                         title={brightInfo.plain}
                       >
                         {brightInfo.short}
@@ -368,7 +398,7 @@ export function ZiWeiPalaceInspector({
                     )}
                     {st.mutagen && (
                       <span
-                        className={`px-1.5 py-0.5 rounded text-xs font-bold ${
+                        className={`tag-slip font-bold ${
                           SIHUA_BADGE[st.mutagen] || "pill-cinnabar"
                         }`}
                       >
@@ -382,14 +412,22 @@ export function ZiWeiPalaceInspector({
                     </span>
                   )}
                 </div>
-                <p className="text-[11.5px] leading-[1.74]">
-                  {domainReading ||
-                    starClassic?.mingTrait ||
-                    ZIWEI_STAR_PLAIN[st.name] ||
-                    "核心主星能量進駐，主導本宮特質。"}
+                <p className="text-[13px] leading-[1.74] text-[var(--text-main)]/95">
+                  {grounded.reading}
                 </p>
+                {grounded.modulationNote && (
+                  <p className="text-xs leading-[1.68] text-[var(--text-secondary)] pt-1.5 border-t border-[var(--border-subtle)]/55">
+                    <strong className="tone-indigo">亮度與星情校準：</strong>
+                    {grounded.modulationNote}
+                  </p>
+                )}
+                {grounded.classicalVerse && (
+                  <p className="text-xs leading-[1.64] text-[var(--text-muted)] font-serif-editorial">
+                    原典（{grounded.classicalSource}）：「{grounded.classicalVerse}」
+                  </p>
+                )}
                 {st.mutagen && starClassic && (
-                  <div className="text-xs tone-indigo pt-1 border-t border-[var(--border-subtle)]/60">
+                  <div className="text-xs tone-indigo pt-1.5 border-t border-[var(--border-subtle)]/60 leading-[1.65]">
                     <strong>白話四化提醒：</strong>
                     {starClassic.siHuaNote}
                   </div>
