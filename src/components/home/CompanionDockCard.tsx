@@ -8,7 +8,6 @@ import {
   Check,
   ChevronRight,
   Flame,
-  Heart,
   MessageCircle,
   HelpCircle,
   Lock,
@@ -58,10 +57,20 @@ import {
   getEffectiveMaxDailyBondXp,
   getRemainingQuota,
   isFullDayRitualComplete,
+  resolveCompanionVitality,
+  resolveTrioResonance,
   type CalendarStampDay,
   type DailyCompanionQuota,
   type MascotBondXpMap,
 } from "@/lib/mascot/companionAchievements";
+import {
+  AnimatedHeartButtonIcon,
+  MascotHeartBurstLayer,
+  createActionSparkBurst,
+  createHeartBurst,
+  type BurstParticle,
+  type BurstRipple,
+} from "./HeartBurstStage";
 
 const SONG_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -77,6 +86,7 @@ export interface CompanionDockCardProps {
   sealedToday: boolean;
   dailyQuota: DailyCompanionQuota;
   onAttemptInteraction: (kind: CompanionInteractionKind) => boolean;
+  onClaimComboBonus?: () => number;
   onOpenSettlingRitual: () => void;
   onOpenAchievements: (tab?: "checkin" | "achievements") => void;
   recent7Days: CalendarStampDay[];
@@ -93,6 +103,7 @@ export function CompanionDockCard({
   sealedToday,
   dailyQuota,
   onAttemptInteraction,
+  onClaimComboBonus,
   onOpenSettlingRitual,
   onOpenAchievements,
   recent7Days,
@@ -109,6 +120,8 @@ export function CompanionDockCard({
   const { tier, progressPct, toNext } = resolveCompanionBondTier(activeMascotXp, activeMascot);
   const effectiveLimits = getEffectiveDailyLimits(tier.level);
   const effectiveMaxXp = getEffectiveMaxDailyBondXp(tier.level);
+  const trioResonance = resolveTrioResonance(mascotBondXp);
+  const vitality = resolveCompanionVitality(dailyQuota, sealedToday);
 
   const [poseKey, setPoseKey] = useState<MascotPoseKey>("idle");
   const [showDossier, setShowDossier] = useState(false);
@@ -125,8 +138,19 @@ export function CompanionDockCard({
   } | null>(null);
   const [activeSkit, setActiveSkit] = useState<TrioSkitDialogue | null>(null);
   const [activeTalisman, setActiveTalisman] = useState<MascotBlessingTalisman | null>(null);
-  const [floatingFeedback, setFloatingFeedback] = useState<{ id: number; text: string } | null>(null);
+  const [floatingBadges, setFloatingBadges] = useState<
+    Array<{ id: number; text: string; offsetX: number; tone: "cinnabar" | "gold" | "brand" }>
+  >([]);
   const [comboCount, setComboCount] = useState<number>(0);
+  const [heartPulseKey, setHeartPulseKey] = useState<number>(0);
+  const [burstParticles, setBurstParticles] = useState<BurstParticle[]>([]);
+  const [burstRipples, setBurstRipples] = useState<BurstRipple[]>([]);
+  const [levelUpBanner, setLevelUpBanner] = useState<{
+    mascotName: string;
+    level: number;
+    title: string;
+    unlockSummary: string;
+  } | null>(null);
 
   const petCursorRef = useRef<Record<MascotId, number>>({ xuanhu: 0, shuhe: 0, yaoni: 0 });
   const comboCursorRef = useRef<Record<MascotId, number>>({ xuanhu: 0, shuhe: 0, yaoni: 0 });
@@ -145,6 +169,10 @@ export function CompanionDockCard({
   const slipCursorRef = useRef<number>(Math.floor(Date.now() / 86_400_000) % STUDY_FORTUNE_SLIPS.length);
   const comboTimerRef = useRef<number | null>(null);
   const feedbackIdRef = useRef(0);
+  const prevTierRef = useRef<{ mascot: MascotId; level: number }>({
+    mascot: activeMascot,
+    level: tier.level,
+  });
   const spriteControls = useAnimationControls();
 
   // Cleanup timers on unmount
@@ -153,6 +181,36 @@ export function CompanionDockCard({
       if (comboTimerRef.current) window.clearTimeout(comboTimerRef.current);
     };
   }, []);
+
+  const spawnBurst = (particles: BurstParticle[], ripples: BurstRipple[]) => {
+    if (prefersReduced) return;
+    const pIds = new Set(particles.map((item) => item.id));
+    const rIds = new Set(ripples.map((item) => item.id));
+    setBurstParticles((prev) => [...prev.slice(-18), ...particles]);
+    setBurstRipples((prev) => [...prev.slice(-4), ...ripples]);
+    window.setTimeout(() => {
+      setBurstParticles((prev) => prev.filter((item) => !pIds.has(item.id)));
+      setBurstRipples((prev) => prev.filter((item) => !rIds.has(item.id)));
+    }, 980);
+  };
+
+  // Detect live level-up on the active mascot to show inline Song-kiln celebration banner
+  useEffect(() => {
+    const prev = prevTierRef.current;
+    if (prev.mascot === activeMascot && tier.level > prev.level) {
+      setLevelUpBanner({
+        mascotName: mascot.nameZh,
+        level: tier.level,
+        title: tier.title,
+        unlockSummary: tier.unlockSummary,
+      });
+      setPoseKey("celebrate");
+      const burst = createActionSparkBurst("levelup");
+      spawnBurst(burst.particles, burst.ripples);
+    }
+    prevTierRef.current = { mascot: activeMascot, level: tier.level };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeMascot, tier.level, tier.title, tier.unlockSummary, mascot.nameZh]);
 
   // Preload all 9 expressive poses (including snack & blush) for zero-flicker transitions
   useEffect(() => {
@@ -245,12 +303,14 @@ export function CompanionDockCard({
     }
   };
 
-  const showToastBadge = (text: string) => {
+  const showToastBadge = (text: string, tone: "cinnabar" | "gold" | "brand" = "cinnabar") => {
     const id = ++feedbackIdRef.current;
-    setFloatingFeedback({ id, text });
+    const offsets = [0, -14, 14];
+    const offsetX = offsets[id % offsets.length];
+    setFloatingBadges((prev) => [...prev.slice(-2), { id, text, offsetX, tone }]);
     window.setTimeout(() => {
-      setFloatingFeedback((cur) => (cur?.id === id ? null : cur));
-    }, 1350);
+      setFloatingBadges((cur) => cur.filter((item) => item.id !== id));
+    }, 1250);
   };
 
   const showQuotaFullFeedback = (kind: CompanionInteractionKind, label: string) => {
@@ -286,21 +346,34 @@ export function CompanionDockCard({
   const handlePet = () => {
     const nextCombo = comboCount + 1;
     setComboCount(nextCombo);
+    setHeartPulseKey((k) => k + 1);
     if (comboTimerRef.current) window.clearTimeout(comboTimerRef.current);
-    comboTimerRef.current = window.setTimeout(() => setComboCount(0), 3200);
+    comboTimerRef.current = window.setTimeout(() => setComboCount(0), 3400);
+
+    const burst = createHeartBurst(nextCombo);
+    spawnBurst(burst.particles, burst.ripples);
 
     const earnedXp = onAttemptInteraction("pet");
 
     // Combo x5 super blush or x3 blush trigger — works even after quota full for pure interactive fun!
     if (nextCombo >= 5 && nextCombo % 5 === 0) {
+      const comboBonus = onClaimComboBonus ? onClaimComboBonus() : 0;
+      const totalGain = (earnedXp ? DAILY_INTERACTION_XP.pet : 0) + comboBonus;
       const pool = MASCOT_COMBO_REACTIONS[activeMascot].x5;
       const idx = comboCursorRef.current[activeMascot] % pool.length;
       comboCursorRef.current[activeMascot] += 1;
       setPoseKey("blush");
-      setSpeechTag(`心動連擊 x${nextCombo} · 害羞暴擊`);
+      setSpeechTag(
+        comboBonus > 0
+          ? `心動連擊 x${nextCombo} · 每日首次暴擊 +${comboBonus} XP`
+          : `心動連擊 x${nextCombo} · 害羞暴擊`
+      );
       setSpeechLine(pool[idx]);
       triggerBounce("combo");
-      showToastBadge(earnedXp ? `Combo x${nextCombo} · +${DAILY_INTERACTION_XP.pet} XP` : `Combo x${nextCombo} 心動！`);
+      showToastBadge(
+        totalGain > 0 ? `暴擊 x${nextCombo} · +${totalGain} XP` : `心動暴擊 x${nextCombo}`,
+        comboBonus > 0 ? "gold" : "cinnabar"
+      );
       return;
     }
 
@@ -312,7 +385,7 @@ export function CompanionDockCard({
       setSpeechTag(`心動連擊 x3 · ${mascot.nameZh}`);
       setSpeechLine(pool[idx]);
       triggerBounce("combo");
-      showToastBadge(earnedXp ? `Combo x3 · +${DAILY_INTERACTION_XP.pet} XP` : "Combo x3 害羞！");
+      showToastBadge(earnedXp ? `心動 x3 · +${DAILY_INTERACTION_XP.pet} XP` : "心動 x3 害羞！");
       return;
     }
 
@@ -324,7 +397,7 @@ export function CompanionDockCard({
     const idx = petCursorRef.current[activeMascot] % pool.length;
     petCursorRef.current[activeMascot] += 1;
     setPoseKey("happy");
-    setSpeechTag(nextCombo >= 2 ? `摸摸頭 · Combo x${nextCombo}` : "摸摸頭");
+    setSpeechTag(nextCombo >= 2 ? `摸摸頭 · 心動 x${nextCombo}` : "摸摸頭");
     setSpeechLine(pool[idx]);
     triggerBounce("pet");
     showToastBadge(`${mascot.nameZh} +${DAILY_INTERACTION_XP.pet} XP`);
@@ -346,8 +419,10 @@ export function CompanionDockCard({
         : `餵點心 · ${favoriteSnack.name}`
     );
     setSpeechLine(pool[idx]);
+    const burst = createActionSparkBurst("snack");
+    spawnBurst(burst.particles, burst.ripples);
     triggerBounce("snack");
-    showToastBadge(`${favoriteSnack.name} +${DAILY_INTERACTION_XP.snack + bonus} XP`);
+    showToastBadge(`${favoriteSnack.name} +${DAILY_INTERACTION_XP.snack + bonus} XP`, "gold");
   };
 
   const handleJoke = () => {
@@ -389,8 +464,10 @@ export function CompanionDockCard({
         ? "嘎咕～銜來今日一言籤「"
         : "汪嗚！幫你叼出這支「";
     setSpeechLine(`${prefix}${slip.title}」：${slip.tip}`);
+    const burst = createActionSparkBurst("slip");
+    spawnBurst(burst.particles, burst.ripples);
     triggerBounce("slip");
-    showToastBadge(`抽籤 +${DAILY_INTERACTION_XP.slip} XP`);
+    showToastBadge(`抽籤 +${DAILY_INTERACTION_XP.slip} XP`, "brand");
   };
 
   const handleSelectMood = (moodId: CompanionMoodId) => {
@@ -479,8 +556,10 @@ export function CompanionDockCard({
     setPoseKey("celebrate");
     setSpeechTag(`Lv.4 御守錦囊 · ${talisman.title}`);
     setSpeechLine(talisman.guidance);
+    const burst = createActionSparkBurst("slip");
+    spawnBurst(burst.particles, burst.ripples);
     triggerBounce("talisman");
-    showToastBadge("親批御守");
+    showToastBadge("親批御守", "gold");
   };
 
   const handleReadLevelFiveWhisper = () => {
@@ -672,7 +751,7 @@ export function CompanionDockCard({
                     02 · 摸摸頭連擊 Combo（x3 / x5）
                   </p>
                   <p className="text-[10.5px] text-[var(--text-secondary)] leading-relaxed">
-                    3 秒內連續點擊靈獸本體或「摸摸頭」可堆疊心動連擊，第 3 次與第 5 次會觸發專屬害羞新動作圖與隱藏反應（今日額滿後仍可無限連擊解壓）。
+                    3.4 秒內連續點擊靈獸本體或「摸摸頭」可觸發宋窯硃砂心動連擊，第 3 次與第 5 次啟動害羞動作與滿天愛心粒子，每日首次達成 x5 暴擊再贈 +3 XP（額滿後仍可無限連擊解壓）。
                   </p>
                 </div>
                 <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5 space-y-1">
@@ -688,7 +767,7 @@ export function CompanionDockCard({
                     04 · 每日配額、定心印與 20 項成就
                   </p>
                   <p className="text-[10.5px] text-[var(--text-secondary)] leading-relaxed">
-                    各項互動默契配額於每日午夜重置；完成每日五項互動可累積「書房日課滿貫」，搭配定心呼吸或木魚敲擊可點亮 14 日硃砂印曆與 20 枚成就徽章。
+                    各項互動配額於午夜重置；完成每日五韻互動可即時領取 +5～+9 XP 全勤獎勵（隨三靈共鳴總階升級），搭配定心儀式點亮 14 日硃砂印曆與 20 枚成就徽章。
                   </p>
                 </div>
               </div>
@@ -708,6 +787,23 @@ export function CompanionDockCard({
             className="overflow-hidden"
           >
             <div className="rounded-xl surface-elevated border border-[var(--accent-brand)]/35 p-3.5 space-y-3 text-[11px]">
+              {/* Trio Resonance Summary Bar */}
+              <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--accent-gold)]/45 px-2.5 py-2 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <span className="px-1.5 py-0.5 rounded pill-gold text-[9.5px] font-mono font-bold shrink-0">
+                    三靈共鳴 Lv.{trioResonance.totalLevel}/{trioResonance.maxTotalLevel}
+                  </span>
+                  <span className="font-serif-editorial font-bold text-[11px] text-[var(--text-main)] truncate">
+                    {trioResonance.title} · {trioResonance.bonusDesc}
+                  </span>
+                </div>
+                {trioResonance.nextMilestoneHint && (
+                  <span className="text-[9.5px] text-[var(--text-muted)]">
+                    {trioResonance.nextMilestoneHint}
+                  </span>
+                )}
+              </div>
+
               {/* Side-by-side 3-Mascot Independent Level Comparison */}
               <div className="grid grid-cols-3 gap-1.5">
                 {MASCOT_ORDER.map((id) => {
@@ -918,7 +1014,45 @@ export function CompanionDockCard({
         )}
       </AnimatePresence>
 
-      {/* Mascot Multi-Pose Stage (9 Poses incl. Blush Combo + Lv.4 Orbital Aura) + Live Speech Bubble */}
+      {/* Inline Song-Kiln Level-Up Celebration Banner */}
+      <AnimatePresence>
+        {levelUpBanner && (
+          <m.div
+            key={`lvup-${levelUpBanner.mascotName}-${levelUpBanner.level}`}
+            initial={prefersReduced ? false : { opacity: 0, y: -6, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={prefersReduced ? undefined : { opacity: 0, y: -4, scale: 0.97 }}
+            transition={{ duration: 0.28, ease: SONG_EASE }}
+            className="rounded-xl pill-gold border border-[var(--accent-gold)]/65 px-3.5 py-2.5 flex items-start justify-between gap-2.5"
+          >
+            <div className="flex items-start gap-2.5 min-w-0">
+              <img
+                src="/mascot/emblems/level-up-halo.svg"
+                alt=""
+                aria-hidden="true"
+                className="w-6 h-6 object-contain shrink-0 mt-0.5 select-none"
+              />
+              <div className="min-w-0 space-y-0.5">
+                <p className="font-serif-editorial text-xs font-bold text-[var(--text-main)]">
+                  {levelUpBanner.mascotName}晉升 Lv.{levelUpBanner.level}「{levelUpBanner.title}」
+                </p>
+                <p className="text-[11px] text-[var(--text-secondary)] leading-snug">
+                  {levelUpBanner.unlockSummary}
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setLevelUpBanner(null)}
+              className="text-[10px] font-serif-editorial text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer shrink-0"
+            >
+              收下賀箋
+            </button>
+          </m.div>
+        )}
+      </AnimatePresence>
+
+      {/* Mascot Multi-Pose Stage (9 Poses incl. Blush Combo + Heart Burst Engine + Lv.4 Orbital Aura) + Live Speech Bubble */}
       <div className="flex items-start gap-3.5 rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5">
         <div className="relative shrink-0">
           {/* Lv.4+ Unlocked Song-Kiln Rotating Star-Orbit Aura Ring */}
@@ -954,55 +1088,75 @@ export function CompanionDockCard({
             </m.svg>
           )}
 
+          <MascotHeartBurstLayer
+            particles={burstParticles}
+            ripples={burstRipples}
+            comboCount={comboCount}
+            prefersReduced={Boolean(prefersReduced)}
+          />
+
           <button
             type="button"
             onClick={handlePet}
             aria-label={`摸摸${mascot.nameZh}（連點可觸發心動連擊）`}
-            className="relative w-16 h-16 sm:w-[76px] sm:h-[76px] flex items-center justify-center cursor-pointer select-none focus:outline-none"
+            className="relative z-10 w-16 h-16 sm:w-[76px] sm:h-[76px] flex items-center justify-center cursor-pointer select-none touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cinnabar)] rounded-2xl"
           >
             <m.img
               src={activeSpriteSrc}
               alt={`${mascot.nameZh}（${mascot.species}）`}
               animate={spriteControls}
-              className="w-full h-full object-contain pointer-events-none select-none"
+              className="w-full h-full object-contain pointer-events-none select-none will-change-transform"
             />
           </button>
 
-          {/* Live Petting Combo Indicator Pill */}
+          {/* Live Petting Combo Indicator Pill with Heartbeat Pop */}
           <AnimatePresence>
             {comboCount >= 2 && (
               <m.div
                 key={`combo-${comboCount}`}
-                initial={{ opacity: 0, scale: 0.7 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.7 }}
-                transition={{ duration: 0.22, ease: SONG_EASE }}
-                className="pointer-events-none absolute -bottom-1.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-[var(--bg-card)] border border-[var(--accent-cinnabar)]/55 text-[9.5px] font-mono font-bold tone-cinnabar whitespace-nowrap"
+                initial={prefersReduced ? false : { opacity: 0, scale: 0.65, y: 3 }}
+                animate={{ opacity: 1, scale: comboCount >= 5 ? [1.22, 1] : [1.14, 1], y: 0 }}
+                exit={prefersReduced ? undefined : { opacity: 0, scale: 0.7 }}
+                transition={{ duration: 0.26, ease: SONG_EASE }}
+                className={`pointer-events-none absolute z-20 -bottom-1.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full border text-[9.5px] font-mono font-bold whitespace-nowrap ${
+                  comboCount >= 5
+                    ? "pill-gold border-[var(--accent-gold)]/70"
+                    : "bg-[var(--bg-card)] border-[var(--accent-cinnabar)]/60 tone-cinnabar"
+                }`}
               >
                 <img
                   src="/mascot/emblems/combo-heart-seal.svg"
                   alt=""
                   aria-hidden="true"
-                  className="w-3 h-3 object-contain" loading="lazy" decoding="async" />
+                  className="w-3 h-3 object-contain"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <span>x{comboCount}</span>
               </m.div>
             )}
           </AnimatePresence>
 
-          {/* Floating +XP / Combo Micro Badge */}
+          {/* Stacked Floating +XP / Combo Micro Badges */}
           <AnimatePresence>
-            {floatingFeedback && (
+            {floatingBadges.map((badge) => (
               <m.span
-                key={floatingFeedback.id}
-                initial={{ opacity: 0, y: 4, scale: 0.85 }}
-                animate={{ opacity: 1, y: -16, scale: 1 }}
-                exit={{ opacity: 0, y: -26 }}
-                transition={{ duration: 0.55, ease: SONG_EASE }}
-                className="pointer-events-none absolute -top-1 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded-full pill-cinnabar text-[10px] font-mono font-bold"
+                key={badge.id}
+                initial={prefersReduced ? false : { opacity: 0, y: 4, x: badge.offsetX, scale: 0.82 }}
+                animate={{ opacity: [0, 1, 1, 0], y: -26, x: badge.offsetX, scale: [0.82, 1.04, 1] }}
+                exit={{ opacity: 0, y: -32 }}
+                transition={{ duration: 0.95, ease: SONG_EASE }}
+                className={`pointer-events-none absolute z-30 -top-1 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                  badge.tone === "gold"
+                    ? "pill-gold"
+                    : badge.tone === "brand"
+                    ? "pill-brand"
+                    : "pill-cinnabar"
+                }`}
               >
-                {floatingFeedback.text}
+                {badge.text}
               </m.span>
-            )}
+            ))}
           </AnimatePresence>
         </div>
 
@@ -1042,10 +1196,26 @@ export function CompanionDockCard({
             </m.p>
           </AnimatePresence>
 
-          <p className="text-[10px] text-[var(--text-muted)] truncate">
-            {activeName ? `${mascot.nameZh}正陪著${activeName} · ` : ""}
-            專屬被動：{mascot.passiveBonus.name}
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
+            <p className="text-[10px] text-[var(--text-muted)] truncate">
+              {activeName ? `${mascot.nameZh}正陪著${activeName} · ` : ""}
+              專屬被動：{mascot.passiveBonus.name}
+            </p>
+            <span
+              title={vitality.sub}
+              className={`px-1.5 py-0.5 rounded-md text-[9.5px] font-serif-editorial font-bold shrink-0 ${
+                vitality.tone === "gold"
+                  ? "pill-gold"
+                  : vitality.tone === "cinnabar"
+                  ? "pill-cinnabar"
+                  : vitality.tone === "brand"
+                  ? "pill-brand"
+                  : "bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)]"
+              }`}
+            >
+              {vitality.label}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -1053,20 +1223,36 @@ export function CompanionDockCard({
       <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
         <m.button
           type="button"
-          whileTap={prefersReduced ? undefined : { scale: 0.94 }}
+          whileTap={prefersReduced ? undefined : { scale: 0.92 }}
           onClick={handlePet}
-          className={`rounded-xl surface-elevated border py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer transition-colors ${
-            petLeft === 0
-              ? "border-[var(--border-subtle)] opacity-85"
-              : "border-[var(--border-subtle)] hover:border-[var(--accent-cinnabar)]/60"
+          className={`relative overflow-visible rounded-xl border py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer transition-all touch-manipulation [-webkit-tap-highlight-color:transparent] ${
+            comboCount >= 3
+              ? "pill-cinnabar border-[var(--accent-cinnabar)]/75 shadow-[0_0_12px_rgba(220,96,70,0.18)]"
+              : comboCount >= 1
+              ? "surface-elevated border-[var(--accent-cinnabar)]/60"
+              : petLeft === 0
+              ? "surface-elevated border-[var(--border-subtle)] opacity-90 hover:border-[var(--accent-cinnabar)]/55"
+              : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-cinnabar)]/65"
           }`}
         >
-          <Heart className="w-3.5 h-3.5 tone-cinnabar" />
+          <AnimatedHeartButtonIcon
+            pulseKey={heartPulseKey}
+            comboCount={comboCount}
+            prefersReduced={Boolean(prefersReduced)}
+          />
           <span className="text-[10.5px] sm:text-[11px] font-serif-editorial font-bold text-[var(--text-main)]">
             摸摸頭
           </span>
-          <span className="text-[9px] font-mono text-[var(--text-muted)] leading-none">
-            {petLeft > 0 ? `${petLeft}/${effectiveLimits.pet}` : "可連擊"}
+          <span
+            className={`text-[9px] font-mono leading-none ${
+              comboCount >= 2 ? "tone-cinnabar font-bold" : "text-[var(--text-muted)]"
+            }`}
+          >
+            {comboCount >= 2
+              ? `心動 x${comboCount}`
+              : petLeft > 0
+              ? `${petLeft}/${effectiveLimits.pet}`
+              : "可連擊"}
           </span>
         </m.button>
 
@@ -1452,15 +1638,46 @@ export function CompanionDockCard({
             )}
           </span>
         </div>
-        {fullDayDone ? (
-          <span className="px-2 py-0.5 rounded-md pill-gold text-[10px] font-serif-editorial font-bold shrink-0">
-            今日五韻全勤達成
-          </span>
-        ) : (
-          <span className="text-[10px] text-[var(--text-muted)] shrink-0">
-            完成五項互動解鎖「書房日課滿貫」
-          </span>
-        )}
+        <div className="flex items-center gap-1 flex-wrap shrink-0">
+          {(
+            [
+              { key: "pet", label: "摸", done: dailyQuota.pet >= 1, action: handlePet, title: "摸摸頭" },
+              { key: "snack", label: "點", done: dailyQuota.snack >= 1, action: handleFeedSnack, title: "餵點心" },
+              { key: "joke", label: "笑", done: dailyQuota.joke >= 1, action: handleJoke, title: "聽笑話" },
+              { key: "slip", label: "籤", done: dailyQuota.slip >= 1, action: handleDrawSlip, title: "書房一言籤" },
+              {
+                key: "ritual",
+                label: "印",
+                done: dailyQuota.ritualXp >= 1 || sealedToday,
+                action: onOpenSettlingRitual,
+                title: "定心儀式",
+              },
+            ] as const
+          ).map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              onClick={item.action}
+              title={item.done ? `${item.title}：今日已完成` : `點擊立即完成「${item.title}」`}
+              className={`w-5 h-5 rounded-md border text-[9.5px] font-serif-editorial font-bold inline-flex items-center justify-center transition-colors cursor-pointer ${
+                item.done
+                  ? "bg-[var(--accent-brand)] border-[var(--accent-brand)] text-white"
+                  : "bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[var(--accent-cinnabar)]/60 hover:text-[var(--text-main)]"
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+          {fullDayDone ? (
+            <span className="ml-1 px-2 py-0.5 rounded-md pill-gold text-[10px] font-serif-editorial font-bold">
+              五韻全勤 +{trioResonance.fullDayBonusXp} XP
+            </span>
+          ) : (
+            <span className="ml-1 text-[9.5px] font-mono text-[var(--text-muted)]">
+              全勤 +{trioResonance.fullDayBonusXp} XP
+            </span>
+          )}
+        </div>
       </div>
 
       {/* Compact 7-Day Cinnabar Check-in Strip + Achievements Launcher */}

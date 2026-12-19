@@ -45,6 +45,7 @@ export interface DailyCompanionQuota {
   ritualXp: number;
   xpEarnedToday: number;
   fullDayRecorded: boolean;
+  comboBonusClaimed: boolean;
 }
 
 export type MascotBondXpMap = Record<MascotId, number>;
@@ -119,6 +120,123 @@ export const MAX_DAILY_BOND_XP =
   DAILY_INTERACTION_LIMITS.mood * DAILY_INTERACTION_XP.mood +
   DAILY_INTERACTION_LIMITS.ritualXp * DAILY_INTERACTION_XP.ritual;
 
+export const FULL_DAY_BASE_BONUS_XP = 5;
+export const COMBO_X5_DAILY_BONUS_XP = 3;
+
+const MASCOT_TIER_MIN_XP = [0, 15, 45, 100, 220] as const;
+
+export function resolveMascotLevelFromXp(xp: number): number {
+  const safe = Math.max(0, Math.floor(xp));
+  let lv = 1;
+  for (let i = 0; i < MASCOT_TIER_MIN_XP.length; i += 1) {
+    if (safe >= MASCOT_TIER_MIN_XP[i]) lv = i + 1;
+  }
+  return lv;
+}
+
+export interface TrioResonanceStatus {
+  totalLevel: number;
+  maxTotalLevel: number;
+  minLevel: number;
+  maxMascotXp: number;
+  totalXp: number;
+  title: string;
+  bonusDesc: string;
+  fullDayBonusXp: number;
+  nextMilestoneHint: string | null;
+}
+
+export function resolveTrioResonance(map: MascotBondXpMap): TrioResonanceStatus {
+  const xuanhuLv = resolveMascotLevelFromXp(map.xuanhu ?? 0);
+  const shuheLv = resolveMascotLevelFromXp(map.shuhe ?? 0);
+  const yaoniLv = resolveMascotLevelFromXp(map.yaoni ?? 0);
+  const totalLevel = xuanhuLv + shuheLv + yaoniLv;
+  const minLevel = Math.min(xuanhuLv, shuheLv, yaoniLv);
+  const maxMascotXp = Math.max(map.xuanhu ?? 0, map.shuhe ?? 0, map.yaoni ?? 0);
+  const totalXp = (map.xuanhu ?? 0) + (map.shuhe ?? 0) + (map.yaoni ?? 0);
+
+  if (minLevel >= 4) {
+    return {
+      totalLevel,
+      maxTotalLevel: 15,
+      minLevel,
+      maxMascotXp,
+      totalXp,
+      title: "三靈玄契",
+      bonusDesc: "全勤獎勵 +9 XP",
+      fullDayBonusXp: FULL_DAY_BASE_BONUS_XP + 4,
+      nextMilestoneHint: minLevel >= 5 ? null : "三靈皆達 Lv.5 解鎖書房圓滿總階",
+    };
+  }
+  if (minLevel >= 3) {
+    return {
+      totalLevel,
+      maxTotalLevel: 15,
+      minLevel,
+      maxMascotXp,
+      totalXp,
+      title: "三靈同韻",
+      bonusDesc: "全勤獎勵 +8 XP",
+      fullDayBonusXp: FULL_DAY_BASE_BONUS_XP + 3,
+      nextMilestoneHint: "三靈皆達 Lv.4 升級「三靈玄契」（全勤 +9 XP）",
+    };
+  }
+  if (minLevel >= 2) {
+    return {
+      totalLevel,
+      maxTotalLevel: 15,
+      minLevel,
+      maxMascotXp,
+      totalXp,
+      title: "三靈齊心",
+      bonusDesc: "全勤獎勵 +6 XP",
+      fullDayBonusXp: FULL_DAY_BASE_BONUS_XP + 1,
+      nextMilestoneHint: "三靈皆達 Lv.3 升級「三靈同韻」（全勤 +8 XP）",
+    };
+  }
+  return {
+    totalLevel,
+    maxTotalLevel: 15,
+    minLevel,
+    maxMascotXp,
+    totalXp,
+    title: "初聚書齋",
+    bonusDesc: "全勤獎勵 +5 XP",
+    fullDayBonusXp: FULL_DAY_BASE_BONUS_XP,
+    nextMilestoneHint: "三靈皆達 Lv.2 開啟「三靈齊心」（全勤 +6 XP）",
+  };
+}
+
+export interface CompanionVitalityState {
+  label: string;
+  sub: string;
+  tone: "muted" | "brand" | "gold" | "cinnabar";
+  completedCount: number;
+}
+
+export function resolveCompanionVitality(
+  quota: DailyCompanionQuota,
+  sealedToday: boolean
+): CompanionVitalityState {
+  const completedCount =
+    (quota.pet >= 1 ? 1 : 0) +
+    (quota.snack >= 1 ? 1 : 0) +
+    (quota.joke >= 1 ? 1 : 0) +
+    (quota.slip >= 1 ? 1 : 0) +
+    (quota.ritualXp >= 1 || sealedToday ? 1 : 0);
+
+  if (completedCount >= 5) {
+    return { label: "五韻圓滿", sub: "今日全勤達成", tone: "gold", completedCount };
+  }
+  if (completedCount >= 3) {
+    return { label: "元氣飽滿", sub: `已完成 ${completedCount}/5 日課`, tone: "cinnabar", completedCount };
+  }
+  if (completedCount >= 1) {
+    return { label: "微醺愉悅", sub: `已完成 ${completedCount}/5 日課`, tone: "brand", completedCount };
+  }
+  return { label: "初醒待撫", sub: "點一下摸摸頭喚醒元氣", tone: "muted", completedCount };
+}
+
 export interface SettlingMetrics {
   totalSessions: number;
   uniqueDays: number;
@@ -142,6 +260,7 @@ export interface AchievementContext {
   metrics: SettlingMetrics;
   stats: CompanionInteractionStats;
   bondXp: number;
+  maxMascotXp?: number;
 }
 
 export interface CompanionAchievementDef {
@@ -196,6 +315,7 @@ export function createEmptyDailyQuota(dateKey: string): DailyCompanionQuota {
     ritualXp: 0,
     xpEarnedToday: 0,
     fullDayRecorded: false,
+    comboBonusClaimed: false,
   };
 }
 
@@ -459,24 +579,24 @@ export const COMPANION_ACHIEVEMENTS: readonly CompanionAchievementDef[] = [
   {
     id: "bond_lv3",
     title: "靈犀伴讀契",
-    desc: "靈獸默契值累積達 60（升級至 Lv.3 靈犀伴讀）。",
+    desc: "任一靈獸默契值達 45（晉升 Lv.3 靈犀伴讀，解鎖每日配額擴容）。",
     category: "milestone",
     categoryLabel: "養成里程碑",
-    target: 60,
+    target: 45,
     unit: "XP",
     emblemSrc: "/mascot/emblems/achievement-medallion.svg",
-    getProgress: ({ bondXp }) => bondXp,
+    getProgress: ({ bondXp, maxMascotXp }) => maxMascotXp ?? bondXp,
   },
   {
     id: "bond_lv5",
     title: "千年靈契成",
-    desc: "靈獸默契值累積達 300（晉升 Lv.5 千年靈契最高階）。",
+    desc: "任一靈獸默契值達 220（晉升 Lv.5 千年靈契最高階，解鎖私房長信）。",
     category: "milestone",
     categoryLabel: "養成里程碑",
-    target: 300,
+    target: 220,
     unit: "XP",
     emblemSrc: "/mascot/emblems/celestial-scroll-seal.svg",
-    getProgress: ({ bondXp }) => bondXp,
+    getProgress: ({ bondXp, maxMascotXp }) => maxMascotXp ?? bondXp,
   },
 ];
 
@@ -596,6 +716,7 @@ export function loadDailyCompanionQuota(todayKey: string): DailyCompanionQuota {
       ritualXp: Math.max(0, Number(parsed.ritualXp) || 0),
       xpEarnedToday: Math.max(0, Number(parsed.xpEarnedToday) || 0),
       fullDayRecorded: Boolean(parsed.fullDayRecorded),
+      comboBonusClaimed: Boolean(parsed.comboBonusClaimed),
     };
   } catch {
     return createEmptyDailyQuota(todayKey);

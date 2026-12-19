@@ -41,8 +41,10 @@ import { markAppHomeSession } from "@/lib/useIsStandalonePwa";
 import { DailyBriefingCard } from "@/components/home/DailyBriefingCard";
 import type { CompanionInteractionKind } from "@/components/home/CompanionDockCard";
 import {
+  COMBO_X5_DAILY_BONUS_XP,
   DAILY_INTERACTION_XP,
   getEffectiveDailyLimits,
+  resolveTrioResonance,
   DEFAULT_COMPANION_STATS,
   DEFAULT_MASCOT_BOND_XP,
   loadMascotBondXpMap,
@@ -516,14 +518,17 @@ export function AppHomeClient() {
     [settlingLog, dailyBriefing.dateKey]
   );
 
+  const trioResonance = useMemo(() => resolveTrioResonance(mascotBondXp), [mascotBondXp]);
+
   const evaluatedAchievements = useMemo(
     () =>
       evaluateAchievements({
         metrics: settlingMetrics,
         stats: companionStats,
         bondXp,
+        maxMascotXp: trioResonance.maxMascotXp,
       }),
-    [settlingMetrics, companionStats, bondXp]
+    [settlingMetrics, companionStats, bondXp, trioResonance.maxMascotXp]
   );
 
   const unlockedAchievementCount = useMemo(
@@ -612,14 +617,23 @@ export function AppHomeClient() {
         xpEarnedToday: curr.xpEarnedToday + xpDelta,
       };
       const justCompletedFullDay = !draftQuota.fullDayRecorded && isFullDayRitualComplete(draftQuota);
+      const fullDayBonus = justCompletedFullDay ? resolveTrioResonance(mascotBondXp).fullDayBonusXp : 0;
+      const totalXpDelta = xpDelta + fullDayBonus;
       const nextQuota: DailyCompanionQuota = justCompletedFullDay
-        ? { ...draftQuota, fullDayRecorded: true }
+        ? {
+            ...draftQuota,
+            fullDayRecorded: true,
+            xpEarnedToday: draftQuota.xpEarnedToday + fullDayBonus,
+          }
         : draftQuota;
 
       dailyQuotaRef.current = nextQuota;
       setDailyQuota(nextQuota);
       saveDailyCompanionQuota(nextQuota);
-      handleAddBondXp(xpDelta, activeMascot);
+      handleAddBondXp(totalXpDelta, activeMascot);
+      if (justCompletedFullDay) {
+        toast.success(`書房五韻全勤達成！額外獲贈 +${fullDayBonus} XP 默契獎勵`);
+      }
 
       setCompanionStats((prev) => {
         const visited = prev.mascotsVisited.includes(activeMascot)
@@ -642,6 +656,25 @@ export function AppHomeClient() {
     },
     [activeMascot, mascotBondXp, dailyBriefing.dateKey, handleAddBondXp]
   );
+
+  const handleClaimComboBonus = useCallback((): number => {
+    const curr =
+      dailyQuotaRef.current.dateKey === dailyBriefing.dateKey
+        ? dailyQuotaRef.current
+        : loadDailyCompanionQuota(dailyBriefing.dateKey);
+    if (curr.comboBonusClaimed) return 0;
+    const nextQuota: DailyCompanionQuota = {
+      ...curr,
+      dateKey: dailyBriefing.dateKey,
+      comboBonusClaimed: true,
+      xpEarnedToday: curr.xpEarnedToday + COMBO_X5_DAILY_BONUS_XP,
+    };
+    dailyQuotaRef.current = nextQuota;
+    setDailyQuota(nextQuota);
+    saveDailyCompanionQuota(nextQuota);
+    handleAddBondXp(COMBO_X5_DAILY_BONUS_XP, activeMascot);
+    return COMBO_X5_DAILY_BONUS_XP;
+  }, [activeMascot, dailyBriefing.dateKey, handleAddBondXp]);
 
   const handleCompleteSettlingRitual = useCallback(
     (modeLabel: string, modeId: SettlingModeId) => {
@@ -671,14 +704,22 @@ export function AppHomeClient() {
           xpEarnedToday: curr.xpEarnedToday + xpDelta,
         };
         justCompletedFullDay = !draftQuota.fullDayRecorded && isFullDayRitualComplete(draftQuota);
+        const fullDayBonus = justCompletedFullDay ? resolveTrioResonance(mascotBondXp).fullDayBonusXp : 0;
         const nextQuota: DailyCompanionQuota = justCompletedFullDay
-          ? { ...draftQuota, fullDayRecorded: true }
+          ? {
+              ...draftQuota,
+              fullDayRecorded: true,
+              xpEarnedToday: draftQuota.xpEarnedToday + fullDayBonus,
+            }
           : draftQuota;
         nextRitualXpCount = nextQuota.ritualXp;
         dailyQuotaRef.current = nextQuota;
         setDailyQuota(nextQuota);
         saveDailyCompanionQuota(nextQuota);
-        handleAddBondXp(xpDelta, activeMascot);
+        handleAddBondXp(xpDelta + fullDayBonus, activeMascot);
+        if (justCompletedFullDay) {
+          toast.success(`書房五韻全勤達成！額外獲贈 +${fullDayBonus} XP 默契獎勵`);
+        }
       }
 
       setSettlingLog((prev) =>
@@ -1099,6 +1140,7 @@ export function AppHomeClient() {
               onOpenSettlingRitual={() => setShowSettlingModal(true)}
               onOpenAchievements={handleOpenAchievements}
               onAttemptInteraction={handleAttemptCompanionInteraction}
+              onClaimComboBonus={handleClaimComboBonus}
               recent7Days={recent7Days}
               unlockedAchievementCount={unlockedAchievementCount}
               totalAchievementCount={evaluatedAchievements.length}
