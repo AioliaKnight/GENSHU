@@ -1,5 +1,9 @@
 # Changelog
 
+## [v12.125] - 2026-12-20
+### Parenthetical Clutter Removal & Editorial Copy Diversification
+- **Cleaned Repetitive Filler & Parenthetical Noise Across 16 Pages/Panels (`MasterOverviewPanel.tsx`, `PersonalDossierPanel.tsx`, `TarotPanel.tsx`, `PlainNarrativeCompanionCard.tsx`, `InfoExplainer.tsx`, `LivingChartExperimentalSections.tsx`, `RunesPanel.tsx`, `LiuYaoPanel.tsx`, `FortuneKLineChart.tsx`, `NatalChartPanel.tsx`, `OnboardingWelcomeBanner.tsx`, `OnboardingGuide.tsx`, `QuickBirthChartBar.tsx`, `PricingModal.tsx`, `LandingPageClient.tsx`, `AppHomeClient.tsx`, `/privacy`, `/terms`, `/support`)**: Removed bloated parenthetical explanations (`（零術語 30 秒看懂）`, `（真正好在哪裡）`, `（好在哪裡）`, `（必須正視的短板與代價）`, `（第 1 層 → 第 7 層）`, redundant English legal heading suffixes) and diversified repetitive `30 秒看懂`/`明牌優勢` headings into crisp, varied editorial labels (`核心優勢` / `需要留意的代價`, `順風亮點` / `潛在盲區`, `牌面助力` / `眼下阻力`, `白話速讀`, `核心摘要`).
+
 ## [v12.124] - 2026-12-20
 ### Bespoke Editorial Brand Photography Suite & Page Visual Integration
 - **3 New Song-Kiln Editorial Visual Assets (`public/brand/brand-east-west-nexus.jpg`, `public/brand/living-chart-atelier.jpg`, `public/brand/brand-study-ritual.jpg`)**: Designed and optimized three cohesive, zero-text architectural still-life visuals aligned with GENSHU's Ru-ware celadon, warm xuan paper, and brushed brass CIS palette (`1280×720` progressive JPEGs with automatic Yin-mode luminance balancing).

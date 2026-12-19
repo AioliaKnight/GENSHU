@@ -58,7 +58,7 @@ export function OnboardingWelcomeBanner({
                 <>
                   <span className="truncate font-serif-editorial">
                     <span className="sm:hidden">目前為範例盤 · 輸入生辰開始排盤</span>
-                    <span className="hidden sm:inline">初次造訪？30 秒翻開你的「天賦出廠手冊」</span>
+                    <span className="hidden sm:inline">初次造訪？輸入出生時間即可開始排盤</span>
                   </span>
                   <span className="hidden sm:inline tag-neutral text-xs px-1.5 py-0 rounded">範例盤瀏覽中</span>
                 </>

@@ -7,7 +7,7 @@ import { DATA_DELETION_STEPS, LEGAL_META, SUPPORT_FAQS } from "@/lib/legal";
 import { buildSupportJsonLd, SITE_URL } from "@/lib/seoRoutes";
 
 export const metadata: Metadata = {
-  title: "客服支援、常見問題與資料刪除中心（Support）",
+  title: "客服支援與資料刪除中心",
   description:
     "GENSHU · 玄樞 官方支援中心：iOS App Store 與 Google Play 訂閱管理、回復購買指南、常見問題解答、客服信箱與一鍵本機資料永久刪除工具。",
   alternates: {
@@ -92,7 +92,7 @@ export default function SupportPage() {
       >
         <div className="space-y-1">
           <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
-            帳號與個人資料刪除中心（Account &amp; Data Deletion）
+            帳號與個人資料刪除中心
           </h2>
           <p className="text-xs text-[var(--text-secondary)]">
             依 Apple App Store（Guideline 5.1.1(v)）與 Google Play 資料刪除規範，您可隨時透過以下三步驟完整刪除本機與任何客服／雲端聯繫紀錄：
@@ -122,7 +122,7 @@ export default function SupportPage() {
       {/* 3. Support FAQs */}
       <section className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4">
         <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
-          常見支援問題（FAQ）
+          常見支援問題
         </h2>
         <div className="space-y-3">
           {SUPPORT_FAQS.map((item, idx) => (

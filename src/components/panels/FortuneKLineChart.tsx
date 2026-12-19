@@ -155,7 +155,7 @@ export function FortuneKLineChart({
               <InfoExplainer
                 compact
                 label="K線要訣"
-                title="怎麼看懂「人生運勢 K 線圖」？"
+                title="如何閱讀人生運勢曲線"
                 summary="把大運與每年流年的喜忌互動轉成金融蠟燭圖：陽線順風擴張、陰線重防禦、長影線代表該年波動劇烈。"
                 details={[
                   "K 棒實體（開盤 → 收盤）：收盤高於開盤代表該年干支五行順應你的喜用神，資源與推進阻力較小。",

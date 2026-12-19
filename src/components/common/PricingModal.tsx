@@ -32,7 +32,7 @@ const COMPARE_ROWS: { label: string; free: string; pro: string; master: string }
   { label: "偉特塔羅・卡巴拉生命之樹・北歐 24 盧恩", free: "完整開放", pro: "完整開放", master: "完整開放＋顧問解析模式" },
   { label: "五行開運水晶・符印鎖屏・康熙命名工坊", free: "完整開放", pro: "完整開放", master: "完整開放＋高解析交付" },
   { label: "未來三年年度藍圖 × 四季攻守曆 × 財官節奏", free: "—", pro: "完整專卷", master: "完整專卷" },
-  { label: "六大人生專論（含財富風控與理想伴侶畫像）", free: "性格・事業・健康・貴人", pro: "六大專論全開", master: "六大專論全開" },
+  { label: "六大人生專論", free: "性格・事業・健康・貴人", pro: "六大專論全開", master: "六大專論全開" },
   { label: "八字經典原典詳批・45 年人生運勢曲線", free: "近 7 年預覽", pro: "45 年完整全圖", master: "45 年完整全圖" },
   { label: "紫微三代疊宮・雙人三脈合盤・7 日專屬擇吉", free: "基礎命盤", pro: "完整解鎖", master: "完整解鎖" },
   { label: "親友與客戶檔案庫・自訂署名命書匯出", free: "2 組檔案", pro: "無限親友檔案", master: "完整顧問工作台與署名命書" },
@@ -334,7 +334,7 @@ export function PricingModal({
             onClick={() => setShowCompare((v) => !v)}
             className="w-full py-2.5 px-3.5 rounded-xl reading-well hover:border-[var(--border-strong)] border border-[var(--border-subtle)] text-xs font-bold flex items-center justify-between cursor-pointer text-[var(--text-main)]"
           >
-            <span>查看完整方案權益對照表（Free / Pro / Master）</span>
+            <span>查看完整方案權益對照表</span>
             {showCompare ? (
               <ChevronUp className="w-4 h-4 tone-brand" />
             ) : (

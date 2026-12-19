@@ -980,7 +980,7 @@ export function TarotPanel({
                         <div className="editorial-callout callout-jade space-y-1.5">
                           <div className="font-bold tone-jade flex items-center gap-1.5 text-xs tracking-wide">
                             <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                            盤面利好優勢（好在哪裡）
+                            牌面助力
                           </div>
                           <p className="leading-[1.85] text-[var(--text-main)]/93">
                             {result.honestVerdict.brightSide}
@@ -989,7 +989,7 @@ export function TarotPanel({
                         <div className="editorial-callout callout-cinnabar space-y-1.5">
                           <div className="font-bold tone-cinnabar flex items-center gap-1.5 text-xs tracking-wide">
                             <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                            盤面阻力硬傷（必須正視的風險）
+                            眼下阻力
                           </div>
                           <p className="leading-[1.85] text-[var(--text-main)]/93">
                             {result.honestVerdict.hardTruth}

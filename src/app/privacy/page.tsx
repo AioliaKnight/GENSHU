@@ -11,7 +11,7 @@ import {
 import { SITE_URL } from "@/lib/seoRoutes";
 
 export const metadata: Metadata = {
-  title: "隱私權保護政策（Privacy Policy）",
+  title: "隱私權保護政策",
   description:
     "GENSHU · 玄樞 隱私權保護政策：本機優先零追蹤架構、Apple App Store 與 Google Play 資料安全揭露、裝置權限說明、兒童隱私保護與一鍵資料刪除機制。",
   alternates: { canonical: "/privacy" },
@@ -35,7 +35,7 @@ export default function PrivacyPolicyPage() {
       {/* 1. Core Privacy Highlights */}
       <section className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4">
         <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
-          一、核心隱私承諾（零追蹤・本機優先・絕不出售）
+          一、核心隱私承諾
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {[
@@ -69,7 +69,7 @@ export default function PrivacyPolicyPage() {
       <section className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4">
         <div className="space-y-1">
           <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
-            二、資料蒐集、處理與安全對照表（對齊雙平台商店規範）
+            二、資料蒐集、處理與安全對照表
           </h2>
           <p className="text-xs text-[var(--text-muted)]">
             以下分類完整對應 Apple App Store 隱私權營養標示（App Privacy）與 Google Play 資料安全聲明（Data Safety）：
@@ -116,7 +116,7 @@ export default function PrivacyPolicyPage() {
       {/* 3. Optional Device Permissions */}
       <section className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4">
         <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
-          三、裝置權限透明揭露（全為選用，不授權不影響核心功能）
+          三、裝置權限說明
         </h2>
         <div className="space-y-3">
           {PERMISSION_DISCLOSURES.map((item) => (
@@ -165,7 +165,7 @@ export default function PrivacyPolicyPage() {
       >
         <div className="space-y-1">
           <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
-            五、您的隱私權利與帳號／資料刪除指引（Data Deletion）
+            五、您的隱私權利與資料刪除指引
           </h2>
           <p className="text-xs text-[var(--text-secondary)]">
             依中華民國《個人資料保護法》、歐盟《一般資料保護規則》（GDPR）與美國《加州消費者隱私法案》（CCPA）精神，您隨時享有查閱、複製匯出、更正與刪除個人資料之權利：
@@ -195,7 +195,7 @@ export default function PrivacyPolicyPage() {
       {/* 6. Children's Privacy (COPPA / GDPR-K) */}
       <section className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-2.5">
         <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
-          六、兒童與青少年隱私保護（Children&apos;s Privacy）
+          六、兒童與青少年隱私保護
         </h2>
         <p>
           本服務並非針對未滿 {LEGAL_META.minimumAgeGlobal} 歲（歐盟與歐洲經濟區為未滿 {LEGAL_META.minimumAgeEea} 歲）之兒童設計，我們亦不會在知情情況下主動蒐集兒童之個人識別資料。若家長或法定監護人發現未成年人於未經同意情況下曾寄送資料予本服務，請隨時聯繫{" "}

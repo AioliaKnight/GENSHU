@@ -133,7 +133,7 @@ export function ExperimentalLabBadgeBanner({
           {
             id: "landing" as const,
             title: "認識活盤・有什麼不同？",
-            sub: "白話看懂為什麼需要「會成長的命盤」",
+            sub: "為什麼需要隨生活更新的命盤",
             icon: Sparkles,
           },
           {
@@ -298,7 +298,7 @@ export function LivingChartMarketingLanding({
                 }}
               >
                 <BookOpen className="h-4 w-4" />
-                <span>看懂活盤背後的設計理念</span>
+                <span>活盤的設計理念</span>
               </button>
             </div>
 
@@ -441,7 +441,7 @@ export function LivingChartMarketingLanding({
       <section className="rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-7 space-y-4">
         <div className="space-y-1">
           <span className="text-xs font-semibold text-[var(--accent-brand)]">
-            一眼看懂差別
+            靜態排盤與活盤的差別
           </span>
           <h3 className="font-serif text-xl font-bold text-[var(--text-main)]">
             傳統靜態算命 vs. GENSHU · 玄樞「會成長的活盤」
@@ -498,7 +498,7 @@ export function LivingChartMarketingLanding({
       <section className="space-y-3.5">
         <div className="space-y-1">
           <span className="text-xs font-semibold text-[var(--accent-gold)]">
-            八個最常被問到的日常問題・一次看懂活盤能幫你什麼
+            關於活盤的八個常見問題
           </span>
           <h3 className="font-serif text-xl font-bold text-[var(--text-main)]">
             把複雜的計算藏在背後，只給你最直白、用得上的生活答案
@@ -1685,7 +1685,7 @@ export function LivingChartTheoryWhitepaper({
       <section className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
         <div className="space-y-1">
           <span className="text-xs font-semibold text-[var(--accent-brand)]">
-            一張圖看懂運作流程（第 1 層 → 第 7 層）
+            活盤運作流程
           </span>
           <h3 className="font-serif text-lg font-bold text-[var(--text-main)]">
             以命理為主體、科學為觀測器：從五行十神出發，靠日常體感與氣色持續校準用神

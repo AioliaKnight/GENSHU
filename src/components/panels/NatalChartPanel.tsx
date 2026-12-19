@@ -423,7 +423,7 @@ export function NatalChartPanel({
 
             {/* Plain-Language One-Line Summary */}
             <div className="rounded-xl surface-elevated border border-[var(--accent-brand)]/35 px-3.5 py-2.5 space-y-1">
-              <div className="text-xs font-bold tone-brand tracking-wider">一句白話看懂</div>
+              <div className="text-xs font-bold tone-brand tracking-wider">核心摘要</div>
               <p className="text-xs sm:text-[13px] leading-[1.8] text-[var(--text-main)]">
                 {plainReading.oneLineVerdict}
               </p>

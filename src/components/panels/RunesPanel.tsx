@@ -528,7 +528,7 @@ export function RunesPanel({
             <InfoExplainer
               compact
               label="符文要訣"
-              title="新手看懂「北歐古弗薩克 24 盧恩符文（Elder Futhark）」"
+              title="認識北歐古弗薩克盧恩符文"
               summary="嚴格遵循北歐古弗薩克正統學術體系（Elder Futhark 24 符）：僅用歷史傳承之 24 古符、排除現代偽造空符，並精準區分「15 可逆符」與「9 對稱不可逆符」。"
               details={[
                 "24 枚古弗薩克符文分為三大群組（Aettir）：弗雷亞之組（物質財富與啟動）、海姆達爾之組（變局洗牌與守護）、提爾之組（策略行動與基業傳承）。",

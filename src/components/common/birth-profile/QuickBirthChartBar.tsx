@@ -385,7 +385,7 @@ export function QuickBirthChartBar({
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-xs font-mono tracking-[0.16em] uppercase tone-brand font-bold">
-                免註冊・30 秒建立你的個人命盤
+                免註冊・建立個人命盤
               </span>
               {hasSavedMemory && (
                 <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-jade font-semibold inline-flex items-center gap-1">

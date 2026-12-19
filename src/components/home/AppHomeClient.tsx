@@ -1109,7 +1109,7 @@ export function AppHomeClient() {
                         {activeName || "建立你的專屬命盤"}
                       </div>
                       <div className="text-[11px] font-mono text-[var(--text-muted)] truncate mt-0.5">
-                        {activeBirthSummary || "30 秒輸入生辰，同步開啟東西方十脈與每日運勢"}
+                        {activeBirthSummary || "輸入出生時間，同步開啟東西方十脈與每日運勢"}
                       </div>
                     </div>
                   </div>

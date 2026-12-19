@@ -64,7 +64,7 @@ export function PlainNarrativeCompanionCard({
           </div>
           <h3 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)] flex items-center gap-2">
             <BookOpenText className="w-4 h-4 tone-brand shrink-0" />
-            {displayName} 的 {targetYear} 白話總覽（零術語 30 秒看懂）
+            {displayName} 的 {targetYear} 白話摘要
           </h3>
         </div>
         <span
@@ -80,7 +80,7 @@ export function PlainNarrativeCompanionCard({
       <div className="reading-well rounded-xl p-3.5 sm:p-4 space-y-1.5 border border-[var(--border-subtle)] border-l-3 border-l-[var(--accent-gold)]">
         <div className="text-[11px] font-bold tracking-wider uppercase tone-gold flex items-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5 shrink-0" />
-          一句話看懂你的天生底色
+          天生底色
         </div>
         <p className="text-[13.5px] sm:text-[14px] leading-[1.88] text-[var(--text-main)]/95">
           {digest.oneLineWhoYouAre}

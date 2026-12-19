@@ -763,14 +763,14 @@ export function MasterOverviewPanel({
                   <div className="editorial-callout callout-jade space-y-1">
                     <div className="font-serif-editorial font-bold text-xs tone-jade flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                      明牌優勢（真正好在哪裡）
+                      核心優勢
                     </div>
                     <p className="editorial-prose-compact">{syn.honestVerdict.brightSide}</p>
                   </div>
                   <div className="editorial-callout callout-cinnabar space-y-1">
                     <div className="font-serif-editorial font-bold text-xs tone-cinnabar flex items-center gap-1.5">
                       <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                      結構硬傷（必須正視的短板與代價）
+                      需要留意的代價
                     </div>
                     <p className="editorial-prose-compact">{syn.honestVerdict.hardTruth}</p>
                   </div>

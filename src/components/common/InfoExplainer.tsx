@@ -87,7 +87,7 @@ export function InfoExplainer({
               </span>
             </div>
             <span className="text-[11px] font-semibold tone-brand inline-flex items-center gap-0.5 shrink-0">
-              <span className="hidden sm:inline">30 秒看懂</span>
+              <span className="hidden sm:inline">白話速讀</span>
               <span className="sm:hidden">詳解</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </span>
@@ -99,7 +99,7 @@ export function InfoExplainer({
         open={open}
         onOpenChange={setOpen}
         title={title}
-        description="典籍原義 × 30 秒現代白話解讀要訣"
+        description="典籍出處與現代解讀"
         icon={<Sparkles className="w-4 h-4" />}
         maxWidthClass="sm:max-w-xl"
       >

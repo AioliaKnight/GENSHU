@@ -1042,7 +1042,7 @@ export function LandingPageClient() {
                 準備好翻開你的個人使用說明書了嗎？
               </h2>
               <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-lg mx-auto leading-relaxed">
-                免註冊、零廣告、資料只留本機。30 秒就能開始看懂你的本命與今年節奏。
+                免註冊、無廣告、資料留存本機。輸入出生時間，即可對照你的本命與年度節奏。
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                 <Link

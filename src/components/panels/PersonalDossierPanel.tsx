@@ -1031,7 +1031,7 @@ function TopicReadingCard({
                 <div className="editorial-callout callout-jade space-y-1">
                   <div className="font-bold tone-jade flex items-center gap-1.5 text-xs tracking-wide">
                     <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                    明牌優勢（好在哪裡）
+                    順風亮點
                   </div>
                   <p className="leading-[1.82] text-[var(--text-main)]/92">{topic.pros}</p>
                 </div>
@@ -1040,7 +1040,7 @@ function TopicReadingCard({
                 <div className="editorial-callout callout-cinnabar space-y-1">
                   <div className="font-bold tone-cinnabar flex items-center gap-1.5 text-xs tracking-wide">
                     <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                    結構硬傷（壞在哪裡／真實盲區）
+                    潛在盲區
                   </div>
                   <p className="leading-[1.82] text-[var(--text-main)]/92">{topic.cons}</p>
                 </div>
@@ -1065,7 +1065,7 @@ function TopicReadingCard({
             <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)]">
               <div className="section-kicker tone-indigo">
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-indigo)]" />
-                結論推導脈絡（這個分數與判斷如何而來）
+                判斷依據
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
                 {topic.deepDossier.derivationSteps.map((ds) => (

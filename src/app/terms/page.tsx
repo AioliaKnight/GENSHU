@@ -9,7 +9,7 @@ import {
 import { SITE_URL } from "@/lib/seoRoutes";
 
 export const metadata: Metadata = {
-  title: "服務條款、訂閱規範與免責聲明（Terms of Service）",
+  title: "服務條款與訂閱規範",
   description:
     "GENSHU · 玄樞 服務條款、自動續訂與取消規範（符合 Apple App Store 3.1.2 與 Google Play 計費政策）、反宿命論免責聲明與智慧財產權條款。",
   alternates: { canonical: "/terms" },
@@ -56,7 +56,7 @@ export default function TermsOfServicePage() {
         className="scroll-mt-24 surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4"
       >
         <h2 className="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--text-main)]">
-          二、會員方案、自動續訂與取消規範（iOS / Android / Web）
+          二、會員方案、自動續訂與取消規範
         </h2>
         <div className="space-y-3">
           {SUBSCRIPTION_POLICY_ITEMS.map((item, idx) => (
