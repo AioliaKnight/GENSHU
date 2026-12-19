@@ -173,10 +173,10 @@ export function CommandPalette({
       {
         id: "action:mode",
         group: "快捷指令・工作台操作",
-        label: workspaceMode === "pro" ? "切換至「大眾白話探索模式」" : "切換至「專業命理師工作台」",
-        desc: workspaceMode === "pro" ? "精簡工具列，聚焦直覺閱讀體驗" : "開啟顧問報告匯出、自訂署名與論命備註",
+        label: workspaceMode === "pro" ? "收合「顧問報告工具列」" : "開啟「顧問報告工具列」",
+        desc: workspaceMode === "pro" ? "隱藏頂部顧問報告匯出、署名與備註列" : "顯示頂部顧問報告匯出、工作室署名與論命備註列",
         keywords: "模式 專業 命理師 白話 工作台 pro explorer".toLowerCase(),
-        badge: workspaceMode === "pro" ? "目前：專業" : "目前：白話",
+        badge: workspaceMode === "pro" ? "已開啟" : "已收合",
         icon: SlidersHorizontal,
         onSelect: () => {
           onToggleWorkspaceMode();

@@ -13,11 +13,9 @@ export interface OnboardingBannerProps {
   isDefaultDemo: boolean;
   hasSavedMemory: boolean;
   profileCount: number;
-  workspaceMode: "explorer" | "pro";
   onOpenBirthForm: () => void;
   onOpenTour: () => void;
   onJumpTab: (tab: TabKey) => void;
-  onSetWorkspaceMode: (mode: "explorer" | "pro") => void;
   onDismiss: () => void;
 }
 

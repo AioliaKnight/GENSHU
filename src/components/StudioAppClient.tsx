@@ -1053,38 +1053,25 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
 
               {/* Secondary Workspace Mode & Membership Utility Card */}
               <div className="surface-card rounded-xl p-3 space-y-2.5">
-                <div
-                  className="grid grid-cols-2 gap-1 p-1 rounded-lg surface-elevated border border-[var(--border-subtle)] text-[11px]"
-                  role="group"
-                  aria-label="介面視角切換"
+                <button
+                  type="button"
+                  onClick={() => handleSetWorkspaceMode(workspaceMode === "pro" ? "explorer" : "pro")}
+                  aria-pressed={workspaceMode === "pro"}
+                  className={`w-full py-1.5 px-2.5 rounded-lg border text-[11.5px] font-semibold flex items-center justify-between gap-1.5 cursor-pointer transition-colors ${
+                    workspaceMode === "pro"
+                      ? "bg-[var(--accent-brand-bg)] tone-brand border-[var(--accent-brand)]/40"
+                      : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[var(--text-main)]"
+                  }`}
+                  title="開啟或收合頂部顧問報告工具列（報告匯出、工作室署名與論命備註）"
                 >
-                  <button
-                    type="button"
-                    onClick={() => handleSetWorkspaceMode("explorer")}
-                    className={`py-1.5 px-1.5 rounded-md font-semibold inline-flex items-center justify-center gap-1 cursor-pointer transition-colors ${
-                      workspaceMode === "explorer"
-                        ? "surface-card text-[var(--text-main)] border border-[var(--border-strong)]/70"
-                        : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                    }`}
-                    title="大眾白話探索模式：直覺簡明閱讀"
-                  >
-                    <Sparkles className="w-3 h-3 tone-brand shrink-0" />
-                    白話探索
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleSetWorkspaceMode("pro")}
-                    className={`py-1.5 px-1.5 rounded-md font-semibold inline-flex items-center justify-center gap-1 cursor-pointer transition-colors ${
-                      workspaceMode === "pro"
-                        ? "bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/30"
-                        : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                    }`}
-                    title="專業命理師工作台：開啟報告匯出、工作室署名與論命備註"
-                  >
-                    <Briefcase className="w-3 h-3 shrink-0" />
-                    專業工作台
-                  </button>
-                </div>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Briefcase className="w-3.5 h-3.5 tone-brand shrink-0" />
+                    <span>顧問報告工具列</span>
+                  </span>
+                  <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                    {workspaceMode === "pro" ? "已開啟" : "收合"}
+                  </span>
+                </button>
 
                 <button
                   type="button"
@@ -1258,14 +1245,12 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   isDefaultDemo={isDefaultDemo}
                   hasSavedMemory={hasSavedMemory}
                   profileCount={savedProfiles.length}
-                  workspaceMode={workspaceMode}
                   onOpenBirthForm={() => openBirthStudio("create")}
                   onOpenTour={() => setShowOnboardingTour(true)}
                   onJumpTab={(t) => {
                     handleDismissOnboarding(true);
                     handleNavigate(t);
                   }}
-                  onSetWorkspaceMode={handleSetWorkspaceMode}
                   onDismiss={() => handleDismissOnboarding(false)}
                 />
               )}

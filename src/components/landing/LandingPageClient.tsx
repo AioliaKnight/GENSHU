@@ -436,13 +436,6 @@ export function LandingPageClient() {
                     <Home className="w-4 h-4 tone-brand" />
                     <span>進入 APP 首頁</span>
                   </Link>
-                  <Link
-                    href="/cross"
-                    className="hidden sm:inline-flex btn-secondary btn-tactile px-5 py-3.5 rounded-full text-sm font-semibold items-center gap-1.5"
-                  >
-                    <Scale className="w-4 h-4 tone-brand" />
-                    <span>先看東西方怎麼互看</span>
-                  </Link>
                 </div>
 
                 {/* Architectural 4-Metric Hairline Strip */}
@@ -1004,13 +997,6 @@ export function LandingPageClient() {
               >
                 <Home className="w-3.5 h-3.5 tone-brand" />
                 <span>APP 首頁</span>
-              </Link>
-              <Link
-                href="/tarot"
-                className="btn-secondary btn-tactile px-3 py-2.5 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1 shrink-0"
-              >
-                <Wand2 className="w-3.5 h-3.5 tone-gold" />
-                <span>塔羅</span>
               </Link>
             </div>
           </div>,

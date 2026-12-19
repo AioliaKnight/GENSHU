@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.81] - 2026-12-19 (`package.json` `12.1.71`)
+
+### Changed — Cross-Page Redundant Controls & Dead Code Consolidation
+- **Studio Sidebar & Command Palette (`StudioAppClient.tsx`, `CommandPalette.tsx`, `OnboardingWelcomeBanner.tsx`)**: Replaced the misleading 2-button `白話探索 / 專業工作台` mode toggle (which only toggled the top consultant export bar) with a single explicit `顧問報告工具列` toggle button (`已開啟` / `收合`), synchronized `⌘K` wording, and removed unused `workspaceMode` props from `OnboardingWelcomeBanner`.
+- **Product Intro Page (`LandingPageClient.tsx`)**: Streamlined Hero CTAs from 3 competing buttons to a focused 2-button pair (removing the duplicate `先看東西方怎麼互看` link already featured in Guided Scenario `04`) and decluttered the mobile floating CTA capsule from 3 cramped buttons to 2 clean actions (`開啟開卷儀式` + `APP 首頁`).
+- **Dead Code Cleanup**: Removed orphaned `src/components/common/ReadingLensToggle.tsx` after `v12.80` unified progressive disclosure.
+
 ## [v12.80] - 2026-12-19 (`package.json` `12.1.70`)
 
 ### Changed — Consolidated Redundant 3-Way Reading Lens into Unified Progressive Disclosure
