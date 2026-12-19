@@ -1,5 +1,14 @@
 # Changelog
 
+## [v12.107] - 2026-12-19 (`12.1.97`)
+### 商業藍圖三大外部威脅深度防禦方案、社群廣告安全詞庫白名單與全專案內部文件同步
+- **商業藍圖 v3.1（`docs/BUSINESS_BLUEPRINT.md`）**：新增 **Section 5.3《三大外部威脅深度拆解與可執行防禦解決方案》**，針對 SWOT 外部威脅逐項建立四層防禦策略、量化 KPI 與 Q1–Q4 落地對照表：
+  1. **通用大模型持續進化**：透過 `POST /api/mcp` 與 `/llms.txt` 轉化為大模型上游事實層、深化活盤 40 題心理校準與打卡個人狀態機切換成本、98 座原典證據鏈與 92%–96% Zero-Token 毛利優勢。
+  2. **App Store 4.2 與社群廣告審查**：落地 98 座離線原典庫斷網排盤＋Capacitor 原生 Widget/Haptics/推播核對表、Meta/TikTok/Google Ads 自我覺察語彙白名單、低敏感著陸頁分流與 `>= 65%` 有機流量防線。
+  3. **既有大廠跨界模仿（測測、Co-Star、Nebula）**：以宋瓷五窯高辨識度審美心智、東西方底層辯證融合、宋瓷四窯單品搶佔入口（Unbundle → Rebundle）與 B2P 創始導師聯盟構築代差護城河。
+- **商店與廣告合規指南升級（`docs/APP_STORE_COMPLIANCE.md`）**：更新 98 座離線原典庫與 `GENSHU · LIVING` 單品規劃，新增 **Section 3.5 Apple 4.2 原生功能核對表** 與 **Section 4 社群廣告紅綠燈語彙替換手冊（Safe-Copy Playbook）**。
+- **全專案內部文件統一同步（`v12.107` 基準）**：全面校正 `README.md`、`ARCHITECTURE.md`、`AGENTS.md`、`BRAND_CIS.md`、`docs/README.md`、`docs/AI_DEVELOPER_GUIDE.md`、`docs/PITCH_DECK_SCRIPT.md (v3.0)`、`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md` 與 `docs/LIVING_CHART_THEORY_AND_ARCHITECTURE.md`，統一對齊 96 座引擎、98 座原典詞庫（`3,166.7 KB`／`48,457 行`）、117 座面板、27 公開 SEO/GEO 路由與 16 支 API。
+
 ## [v12.106] - 2026-12-20
 ### 商業藍圖與全站架構文件全面延伸（Business Blueprint v3.0）
 - **完整專案架構與頁面全景盤點 (`docs/BUSINESS_BLUEPRINT.md`)**：由 v2.0（v12.77 / 76 座典籍庫）全面延伸升級為 v3.0（v12.106 / 96 座引擎 / 98 座原典白話庫 `3,166.7 KB`、`48,457` 行 / 117 座面板 / 27 個公開路由 / 16 個 API），新增第六層技術與體驗架構表與 27 路由轉換漏斗對映表。

@@ -12,7 +12,7 @@
 - **正式網域與多路由靜態 SEO 架構**：正式主網域已啟用 **`https://www.genshu.app/`**（`NEXT_PUBLIC_SITE_URL=https://www.genshu.app`；未來垂直子品預留 `tarot.genshu.app` / `bazi.genshu.app` / `ziwei.genshu.app`，OAuth Callback 統一掛載於 `https://www.genshu.app/auth/callback`）。6 層 × 19 個核心模組（含 `/` 共 20 條正式路由、53 條靜態/SSG 預渲染頁面）具備獨立 Metadata、Canonical、動態 OG 圖、JSON-LD（`WebPage` + `BreadcrumbList`）與舊版 `/?tab=` 自動升級相容。
 - **API 層統一安全防護（`src/lib/apiGuard.ts`）**：10 支 API 路由全面接上 IP 滑動視窗限流（`429` + `Retry-After`）、Payload 容量上限（`413`）、安全 JSON 解析（`400`）、統一 `validateBirthInput` 與錯誤遮蔽；`/api/mcp` 支援選用 `MCP_API_KEY` Bearer 認證，另提供 `/api/mcp-export` 結構化匯出。
 - **高純度核心資產與已完成之模組化瘦身（v9.86）**：
-  - `src/lib/engines/`（64 支確定性引擎）與 `src/lib/data/`（59 座古典原典與實戰敘事庫，即時統計見 `kbManifest.generated.ts`）皆為純 TypeScript、零瀏覽器 DOM 依賴（Test #66 強制零跨層違規），可直接抽離為跨平台共用核心。
+  - `src/lib/engines/`（96 支確定性引擎）與 `src/lib/data/`（98 座已稽核古典原典與實戰敘事庫，即時統計見 `kbManifest.generated.ts`）皆為純 TypeScript、零瀏覽器 DOM 依賴（Test #66 強制零跨層違規），可直接抽離為跨平台共用核心。
   - `src/lib/types.ts` 已拆分為 5 個領域模組（`src/lib/types/{core,eastern,western,tarotRunes,synthesis}.ts` + Barrel）；五大 2,000+ 行前端巨型面板（`TarotPanel`、`FengShuiLuopan`、`BaziPanel`、`GlossaryModal`、`BirthProfileForm`）已拆解為 20 個高內聚子元件。
   - 已建立 `npm run verify`（5 套模組化回歸／邊界／文件守衛／黃金基準與百盤壓測 + `tsc --noEmit`）與 `npm run test:e2e`（Playwright 20 路由 × Desktop/Mobile × Yang/Yin 實機瀏覽器煙霧測試）。
 
@@ -64,7 +64,7 @@
 
 - **技術路線選擇**：
   - **快速上架方案（Capacitor 混合架構）**：複用現有 Next.js 介面，搭配原生外掛串接 `@revenuecat/purchases-capacitor`、Sign in with Apple、原生推播與觸覺回饋。為符合 Apple 審核條款 4.2（拒絕純網頁套殼），上架前須加入「每日節氣／流日推播提醒」、「桌面今日吉時小工具（Widget）」等原生體驗。
-  - **中長期原生方案（Expo / React Native）**：直接引用 `packages/core`（十脈演算法與 55 座原典及實戰敘事庫零重寫），以原生元件重製介面與手勢體驗。
+  - **中長期原生方案（Expo / React Native）**：直接引用 `packages/core`（十脈演算法與 98 座已稽核原典及實戰敘事庫零重寫），以原生元件重製介面與手勢體驗。
 - **跨平台訂閱匯流（RevenueCat）**：
   - iOS（Apple IAP / StoreKit 2）與 Android（Google Play Billing）統一交由 **RevenueCat** 託管收據驗簽、續訂寬限期、退款與恢復購買。
   - 設定 RevenueCat Webhook 呼叫 `/api/webhooks/revenuecat`，寫入與 Web 金流**同一張 `user_entitlements` 表**，達成 Web / iOS / Android 三端權限即時同步。

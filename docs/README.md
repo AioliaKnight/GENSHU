@@ -23,6 +23,10 @@
 | **八字五派古法共識校驗與不確定度評估（v2.5 匯出）** | [`src/lib/engines/baziFiveSchoolReasoningEngine.ts`](../src/lib/engines/baziFiveSchoolReasoningEngine.ts) · [`src/components/panels/bazi/BaziFiveSchoolAuditCard.tsx`](../src/components/panels/bazi/BaziFiveSchoolAuditCard.tsx) · [`src/lib/engines/aiChartExportEngine.ts`](../src/lib/engines/aiChartExportEngine.ts) | `v12.74` 融合 BaziQA / MingLi-Bench / 真一 / mingyu 框架，零 LLM 並行校驗子平、窮通、滴天髓、神煞、盲派五派共識與信賴區間，並輸出 `genshu-ai-chart-pack/v2.5` |
 | **即時月相條、90 日天象 `.ics` 行事曆與 PWA 桌面角標** | [`src/lib/utils/celestialIcsExporter.ts`](../src/lib/utils/celestialIcsExporter.ts) · [`src/components/home/HomeLiveSkyStrip.tsx`](../src/components/home/HomeLiveSkyStrip.tsx) · [`public/sw.js`](../public/sw.js) | `v12.75` 即時月相倒數與 RFC 5545 未來 90 日新月／滿月／二十四節氣 `.ics` 訂閱匯出，搭配 App Badging（`setAppBadge`/`clearAppBadge`）實現免伺服器主動留存 |
 | **CIS v6.3 全站排版底線與零陰影規範** | [`src/app/globals.css`](../src/app/globals.css) · [`BRAND_CIS.md`](../BRAND_CIS.md) | `v12.76–v12.77` `.editorial-prose`／`.tabular-metrics`／`.meta-dot-strip`、`40px` 粗指標觸控保護、全站 `>= 11.5px` 微字級底線（紫微十二宮 `11px`）與零陰影純淨化 |
+| **活盤實驗室四柱重構與 40 題沉浸式心理儀式** | [`src/components/panels/living/LivingChartLabPanel.tsx`](../src/components/panels/living/LivingChartLabPanel.tsx) | `v12.98–v12.100` |
+| **全站統一頂部導覽 `SiteMasthead` 與宋瓷四窯旗艦矩陣** | [`src/components/layout/SiteMasthead.tsx`](../src/components/layout/SiteMasthead.tsx) · [`src/components/landing/LandingPageClient.tsx`](../src/components/landing/LandingPageClient.tsx) | `v12.101・v12.105` |
+| **第 98 座詞庫 `siteWideLexiconDB`、白話名詞包裝與 SEO×GEO 27 路由** | [`src/lib/data/siteWideLexiconDB.ts`](../src/lib/data/siteWideLexiconDB.ts) · [`src/app/llms.txt/route.ts`](../src/app/llms.txt/route.ts) | `v12.102–v12.104` |
+| **商業藍圖 v3.1 三大外部威脅防禦方案與社群廣告安全詞庫白名單** | [`docs/BUSINESS_BLUEPRINT.md`](./BUSINESS_BLUEPRINT.md) · [`docs/APP_STORE_COMPLIANCE.md`](./APP_STORE_COMPLIANCE.md) | `v12.106–v12.107` |
 | **離線 PWA 與 Service Worker 升級機制** | [`public/sw.js`](../public/sw.js) · [`src/components/layout/PwaInstallBanner.tsx`](../src/components/layout/PwaInstallBanner.tsx) · [`src/components/layout/PwaServiceWorkerRegistrar.tsx`](../src/components/layout/PwaServiceWorkerRegistrar.tsx) | `v10` 離線快取策略、`SKIP_WAITING` 即時接管與休眠重載保底 |
 
 ---
@@ -35,7 +39,7 @@
 | :--- | :--- |
 | [`.agent/CATALOG.md`](../.agent/CATALOG.md) · [`.agent/workflows/`](../.agent/workflows/) | **Google Antigravity 代理中樞**：12 套 Skill 角色套件包、`.agent/rules/genshu-core.md` 自動載入規則與 4 條可執行工作流（交付／演算法 TDD／單品拆包／資安稽核） |
 | [`AGENTS.md`](../AGENTS.md) | **AI 代理最高契約**：不可違反的工程不變量、CIS v6.2 規則、變更路由對照表與歷史踩坑速查 |
-| [`docs/AI_DEVELOPER_GUIDE.md`](./AI_DEVELOPER_GUIDE.md) | **完整程式碼圖譜與操作手冊**：5 層單向依賴、6 層 20 頁「UI ↔ Engine ↔ DB」對照矩陣、模組化 `types/` 與拆檔目錄、15 支 API 契約、Playbooks |
+| [`docs/AI_DEVELOPER_GUIDE.md`](./AI_DEVELOPER_GUIDE.md) | **完整程式碼圖譜與操作手冊**：5 層單向依賴、6 層 20 頁「UI ↔ Engine ↔ DB」對照矩陣、模組化 `types/` 與拆檔目錄、16 支 API 契約、Playbooks |
 | [`docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`](./NARRATIVE_AND_CONFLICT_ARCHITECTURE.md) | **敘事策展 × 跨派系衝突仲裁 × 三層時間縱深規格**：確定性四幕敘事、14 組具名派系衝突裁決協議與本命／大運／流年三層模型 |
 | [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) | **確定性演算法與公式規格圖譜**：端對端運算管線、東西十脈＋活盤核心公式、硬性數學／古法不變量，以及每項演算法對應的回歸測試編號 |
 | [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./MASCOT_COMPANION_AND_RITUAL_SYSTEM.md) | **書房三靈獸陪伴與定心打卡成就規格書**：三靈獸角色聖經、零跨物種錯亂鎖定表、51 款靈獸動作圖、18 組宋窯器物圖檔、五階默契解鎖表、480+ 語錄與劇場／等級擴容配額與 20 項本機成就 Schema |
@@ -66,8 +70,8 @@
 | [`BRAND_CIS.md`](../BRAND_CIS.md) | **CIS v6.2 品牌識別指南與設計系統**：MI/BI/VI/EI 規範、汝窯天青與宣紙松煙色票、宋五窯五行色、書腰聯名規範 |
 | [`docs/APP_STORE_COMPLIANCE.md`](./APP_STORE_COMPLIANCE.md) | **雙平台 App 上線合規規範書（Apple App Store × Google Play）**：`/privacy`、`/terms`、`/support` 網址總表、Apple Privacy Nutrition Labels、Google Play Data Safety 填報基準與 3.1.2 / 5.1.1(v) 檢查清單 |
 | [`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md) | **全平台帳號、金流、雙系統 App 與台灣營運落地規劃**：Supabase Auth Schema/RLS、藍新/綠界/Paddle/RevenueCat 匯流與台灣稅務主體評估 |
-| [`docs/BUSINESS_BLUEPRINT.md`](./BUSINESS_BLUEPRINT.md) | **完整商業藍圖與募資計畫書（v2.0）**：2025–2026 全球市場規模（TAM/SAM/SOM）、7 大具名競品深度基準比較、完整 SWOT × TOWS 戰略矩陣、五級變現與單品拆包匯流模型、三情境財務敏感度、階梯募資與 2026–2029 四軌路線圖 |
-| [`docs/PITCH_DECK_SCRIPT.md`](./PITCH_DECK_SCRIPT.md) | **12 頁投資人募資簡報講稿與 Top 10 Q&A 防線（v2.0）**：全面對齊 `BUSINESS_BLUEPRINT.md v2.0`（2026 市場數據、7 大競品矩陣、SWOT 優勢與 2026–2029 四階段路線圖），搭配 [`public/pitch/index.html`](../public/pitch/index.html) 使用 |
+| [`docs/BUSINESS_BLUEPRINT.md`](./BUSINESS_BLUEPRINT.md) | **完整商業藍圖與募資計畫書（v3.1）**：2025–2026 全球市場規模（TAM/SAM/SOM）、7 大具名競品深度基準比較、完整 SWOT × TOWS 戰略矩陣、五級變現與單品拆包匯流模型、三情境財務敏感度、階梯募資與 2026–2029 四軌路線圖 |
+| [`docs/PITCH_DECK_SCRIPT.md`](./PITCH_DECK_SCRIPT.md) | **12 頁投資人募資簡報講稿與 Top 10 Q&A 防線（v3.0）**：全面對齊 `BUSINESS_BLUEPRINT.md v2.0`（2026 市場數據、7 大競品矩陣、SWOT 優勢與 2026–2029 四階段路線圖），搭配 [`public/pitch/index.html`](../public/pitch/index.html) 使用 |
 | [`README.md`](../README.md) | **專案對外首頁總覽**：快速產品導覽、三層首頁分流（`/`・`/home`・`/brand`）＋6 層 20 專館／登入／法務頁與技術棧一覽、本機安裝與 Vercel 部署說明 |
 
 ---
