@@ -587,7 +587,7 @@ export function TarotPanel({
         eyebrow="11 · RIDER-WAITE-SMITH TAROT"
         sealLabel="卷十一・偉特塔羅"
         title="偉特塔羅親手抽牌 × 實圖三軸互動"
-        subtitle="1910 偉特原典 × 36 旬度 × 78 張原畫視線互動解碼。"
+        subtitle="靜心想好問題，親手抽牌看清現況與下一步方向。"
         backdropMotif="celestial"
       />
 
@@ -700,10 +700,10 @@ export function TarotPanel({
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-3 text-[11px]">
           {(
             [
-              [1, "靜心定題"],
-              [2, "扇形親抽"],
-              [3, "3D翻牌"],
-              [4, "牌陣總判"],
+              [1, "選牌陣"],
+              [2, "抽牌"],
+              [3, "翻牌"],
+              [4, "看解讀"],
             ] as const
           ).map(([num, lbl], idx) => {
             const done = currentStepNum > num;
@@ -747,19 +747,19 @@ export function TarotPanel({
               onClick={() => setStage("setup")}
               className="text-[11px] px-2.5 py-1.5 rounded-md btn-secondary font-semibold shrink-0 cursor-pointer active:scale-95"
             >
-              重新定題換陣
+              重新抽牌
             </button>
           )}
           <InfoExplainer
             compact
             label="解牌要訣"
-            title="偉特塔羅親手抽牌 × 四層不衝突流派分層指南"
-            summary="釐清古典與現代四層解牌架構、彼此互補不衝突：以 1910 偉特原典與黃金黎明單牌底色為根基，搭配 78 張實圖三軸牌面互動、《Book T》限定三元尊貴與現代心理統計；主牌陣佔 ≥85% 定調權重，隱藏暗牌 ≤15%，同局嚴格限補 1 張。"
+            title="塔羅抽牌與解讀怎麼看？"
+            summary="先看每張牌在該牌位的白話意思，再看全牌陣整合解盤與總斷；進階分頁另外提供牌面視線互動、元素平衡與卡巴拉補充。"
             details={[
-              "層次一（全 10 牌陣通用）｜1910 偉特原典 × 黃金黎明單牌底色：融合 A.E. Waite《塔羅圖鑰》純粹生活與心理牌義，以及黃金黎明占星、36 旬度（Decans）與卡巴拉生命之樹路徑。",
-              "層次二（多牌陣適用）｜1909 實圖三軸牌面互動解法：依 78 張原畫逐一校準視線方向、身體面向與關鍵物品延伸，辨識相鄰牌的相望共鳴、背道拉扯、身眼分離與逆位鏡像。",
-              "層次三（3 類幾何牌陣專用）｜黃金黎明《Book T》元素尊貴：僅於具備左右護衛結構的「聖三角（3張）、五張小十字雙路徑、二選一雙路徑」計算鄰牌友善／敵對夾擊，其餘獨立牌位不硬套。",
-              "層次四（整體心理平衡）｜現代全陣缺失元素 × 榮格原型 × 東西五行延伸：統計整副牌陣四元素盲點與榮格光明／陰影原型；東方八字五行僅作跨文化補充，絕不改寫主牌陣結論。",
+              "第一步・看單張牌位：每張牌會依它抽到的位置（例如阻力、助力或未來），直接告訴你它在這裡代表什麼、該怎麼做。",
+              "第二步・看全盤總結：下方會把整副牌陣串成完整解盤，並用「好壞明講」整理優勢、風險與 48 小時行動建議。",
+              "進階・牌面互動與元素：想看更深可切換「牌面互動」看人物視線因果，或到「元素尊貴」看四元素平衡與古典互動。",
+              "補牌規則：若對某個位置還有疑問，每局最多可從剩餘牌堆補抽 1 張說明牌，避免反覆抽牌干擾判斷。",
             ]}
           />
         </div>
@@ -883,8 +883,8 @@ export function TarotPanel({
                     <span>·</span>
                     <span>
                       {result.elementalDignityEligible
-                        ? "黃金黎明單牌底色 ＋《Book T》元素尊貴雙層解讀"
-                        : "黃金黎明單牌底色 ＋ 獨立牌位全陣解讀"}
+                        ? "含相鄰元素互動解讀"
+                        : "全牌位綜合解讀"}
                     </span>
                     {result.drawSource === "physical_deck" && (
                       <span className="text-[10px] px-2 py-0.5 rounded-full pill-indigo font-bold">

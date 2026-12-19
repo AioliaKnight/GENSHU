@@ -254,12 +254,12 @@ export function TarotDeckPicker({
                 {totalDeckCount} 張牌組洗牌中
               </div>
               <div className="font-serif-editorial font-bold text-base sm:text-lg tone-cinnabar tracking-[0.16em] mt-1">
-                凝神聚氣・洗牌定序
+                正在洗牌中…
               </div>
             </div>
           </div>
           <p className="text-xs text-[var(--text-muted)] max-w-md leading-relaxed">
-            心中默念問題：「<strong className="text-[var(--text-main)]">{question}</strong>」，即將進入三疊切牌…
+            心裡想著：「<strong className="text-[var(--text-main)]">{question}</strong>」，馬上進入切牌。
           </p>
         </div>
       </m.section>
@@ -269,9 +269,9 @@ export function TarotDeckPicker({
   // === PHASE 2B: INTERACTIVE 3-PILE CUT RITUAL ===
   if (stage === "cutting") {
     const piles: { id: 0 | 1 | 2; title: string; sub: string; range: string }[] = [
-      { id: 0, title: "左疊・溯源切牌", sub: "從前段切入・偏重因由與過去慣性", range: `第 1–${Math.floor(totalDeckCount / 3)} 張` },
-      { id: 1, title: "中疊・核心切牌", sub: "從中段切入・直指當下能量核心", range: `第 ${Math.floor(totalDeckCount / 3) + 1}–${Math.floor((totalDeckCount * 2) / 3)} 張` },
-      { id: 2, title: "右疊・開新切牌", sub: "從後段切入・呼應未來趨勢與轉折", range: `第 ${Math.floor((totalDeckCount * 2) / 3) + 1}–${totalDeckCount} 張` },
+      { id: 0, title: "左邊牌疊", sub: "從牌組前段切牌", range: `第 1–${Math.floor(totalDeckCount / 3)} 張` },
+      { id: 1, title: "中間牌疊", sub: "從牌組中段切牌", range: `第 ${Math.floor(totalDeckCount / 3) + 1}–${Math.floor((totalDeckCount * 2) / 3)} 張` },
+      { id: 2, title: "右邊牌疊", sub: "從牌組後段切牌", range: `第 ${Math.floor((totalDeckCount * 2) / 3) + 1}–${totalDeckCount} 張` },
     ];
 
     return (
@@ -294,10 +294,10 @@ export function TarotDeckPicker({
               </span>
             </div>
             <h3 className="font-serif-editorial text-lg font-bold">
-              憑直覺任選一疊完成切牌
+              選一疊切牌（也可直接跳過）
             </h3>
             <p className="text-xs text-[var(--text-muted)]">
-              點選的牌疊將置於牌組最上方，重排整副牌的抽牌順序。
+              選中的那一疊會移到最上方，重新排好抽牌順序。
             </p>
           </div>
           <button
