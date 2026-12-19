@@ -1226,15 +1226,39 @@ export function drawTarotSpread(input: DrawTarotInput): TarotSpreadResult {
   const yesNoSignal = evaluateYesNoPolarity(finalCard, cards);
   const timingEstimate = estimateTarotTiming(finalCard);
 
+  const tarotHash = (s: string) => {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return h >>> 0;
+  };
+  const pickT = <T,>(salt: string, pool: readonly T[]): T =>
+    pool[tarotHash(`${seed}|${spread.id}|${salt}`) % pool.length];
+  const cleanT = (s: string) =>
+    s.replace(/。{2,}/g, "。").replace(/，{2,}/g, "，").replace(/([！？])。/g, "$1").trim();
+
+  // Unified Spread Momentum Score: combines Reversal Ratio + Final Card + Pictorial Synergy/Tension + Golden Dawn Dignity
+  const picSynergy = pictorialInteraction.pairLinks.filter((l) => l.tone === "synergy").length;
+  const picTension = pictorialInteraction.pairLinks.filter((l) => l.tone === "tension").length;
+  const gdStrong = goldenDawnDignity.paths.filter((p) => p.dignityLevel.includes("極旺") || p.dignityLevel.includes("順遂")).length;
+  const gdWeak = goldenDawnDignity.paths.filter((p) => p.dignityLevel.includes("削弱") || p.dignityLevel.includes("受阻")).length;
+  const momentumScore =
+    (1 - reversedRatio) * 60 +
+    (finalCard.isReversed ? -14 : 14) +
+    (picSynergy - picTension) * 6 +
+    (gdStrong - gdWeak) * 5;
+
   let overallTendency: TarotSpreadResult["overallTendency"] = "轉折契機";
   let energyMotto = "順勢破局";
-  if (reversedRatio <= 0.25 && !finalCard.isReversed) {
+  if (momentumScore >= 58 && !finalCard.isReversed && reversedRatio <= 0.34) {
     overallTendency = "順風顯化";
     energyMotto = majorRatio >= 0.5 ? "天時開卷" : "乘風破浪";
-  } else if (reversedRatio >= 0.6) {
+  } else if (momentumScore <= 22 || reversedRatio >= 0.6) {
     overallTendency = "防風控險";
     energyMotto = "守穩止漏";
-  } else if (majorRatio >= 0.5) {
+  } else if (majorRatio >= 0.5 || picTension >= 2) {
     overallTendency = "轉折契機";
     energyMotto = "破舊立新";
   } else {
@@ -1250,18 +1274,48 @@ export function drawTarotSpread(input: DrawTarotInput): TarotSpreadResult {
     土: "土象（星幣／務實）偏旺：重在踏實耕耘、技能打磨與日常落地，防過度保守錯失改變契機。",
   };
 
-  // Five-Stage Narrative Arc (起點 -> 張力 -> 轉折 -> 出口 -> 回響)
+  // Five-Stage Narrative Arc (起點 -> 張力 -> 轉折 -> 出口 -> 回響) with FNV-1a Editorial Diversity
   const tensionRelation = relations.find((r) => r.dignity === "相克張力" || r.relationType === "轉折");
+  const revNames = cards.filter((c) => c.isReversed).map((c) => c.name).join("、");
   const narrativeArc: TarotNarrativeArc = {
-    origin: `從【${firstCard.positionLabel}：${firstCard.name}${firstCard.isReversed ? "逆位" : "正位"}】起步，反映現階段核心底色是「${firstCard.keywords.slice(0, 2).join("、")}」。`,
-    tension: tensionRelation
-      ? `牌陣最大張力來自【${tensionRelation.cardsLabel}（${tensionRelation.basis}）】：${tensionRelation.insight}`
-      : reversedCount > 0
-      ? `盤面出現 ${reversedCount} 張逆位牌（${cards.filter((c) => c.isReversed).map((c) => c.name).join("、")}），代表能量仍有內耗、延遲或未說出口的盲點需先鬆開。`
-      : `盤面能量流動順暢無劇烈內耗，最大風險反而是「想太多而錯失最佳出手窗口」。`,
-    turning: `中段焦點落在【${midCard.positionLabel}：${midCard.name}（${midCard.isReversed ? "逆位" : "正位"}）】，關鍵突破點在於能否圍繞「${midCard.keywords.slice(0, 2).join("、")}」主動調整節奏。`,
-    exit: `本週具體出口：圍繞終局主牌「${finalCard.name}」的核心關鍵（${finalCard.keywords.slice(0, 2).join("、")}），在 48 小時內完成一個可驗證的小步實測動作，不要停留在空想。`,
-    echo: `主牌陣終局指向【${finalCard.positionLabel}：${finalCard.name}${finalCard.isReversed ? "逆" : "正"}】——記住，塔羅是映照當下能量的鏡子而非宿命鐵律，你的每一次具體選擇都能改寫走向。`,
+    origin: cleanT(
+      pickT("arc-o", [
+        `從【${firstCard.positionLabel}：${firstCard.name}${firstCard.isReversed ? "逆位" : "正位"}】起步，現階段的核心底色落在「${firstCard.keywords.slice(0, 2).join("、")}」。`,
+        `開局由【${firstCard.positionLabel}・${firstCard.name}（${firstCard.isReversed ? "逆" : "正"}）】定錨，先把「${firstCard.keywords.slice(0, 2).join("、")}」擺上檯面成為後續推演的起點。`,
+        `整組局勢從【${firstCard.name}（${firstCard.positionLabel}）】展開，代表眼前一切變數都圍繞著「${firstCard.keywords.slice(0, 2).join("、")}」發酵。`,
+      ])
+    ),
+    tension: cleanT(
+      tensionRelation
+        ? `牌陣最大張力來自【${tensionRelation.cardsLabel}（${tensionRelation.basis}）】：${tensionRelation.insight}`
+        : reversedCount > 0
+        ? pickT("arc-t-rev", [
+            `盤面出現 ${reversedCount} 張逆位牌（${revNames}），代表能量仍有內耗、延遲或未說出口的盲點需先鬆開。`,
+            `阻力集中於逆位牌【${revNames}】（共 ${reversedCount} 張），說明外在推進卡關往往源於內在猶豫或條件尚未對齊。`,
+          ])
+        : pickT("arc-t-up", [
+            `盤面能量流動順暢無劇烈內耗，最大風險反而是「想太多而錯失最佳出手窗口」。`,
+            `全盤幾乎沒有逆位阻滯，反而要提防因順遂而鬆懈細節、錯過原本最有利的時效點。`,
+          ])
+    ),
+    turning: cleanT(
+      pickT("arc-turn", [
+        `中段焦點落在【${midCard.positionLabel}：${midCard.name}（${midCard.isReversed ? "逆位" : "正位"}）】，關鍵突破點在於能否圍繞「${midCard.keywords.slice(0, 2).join("、")}」主動調整節奏。`,
+        `局勢能否換檔的樞紐在【${midCard.positionLabel}・${midCard.name}】：只要把「${midCard.keywords.slice(0, 2).join("、")}」處理到位，後段走勢便會明顯拉開。`,
+      ])
+    ),
+    exit: cleanT(
+      pickT("arc-exit", [
+        `本週具體出口：圍繞終局主牌「${finalCard.name}」的核心關鍵（${finalCard.keywords.slice(0, 2).join("、")}），在 48 小時內完成一個可驗證的小步實測動作，不要停留在空想。`,
+        `行動落地點直指終局牌【${finalCard.name}】：先鎖定「${finalCard.keywords.slice(0, 2).join("、")}」做一次具體交付或表態，讓結果給你真實回饋。`,
+      ])
+    ),
+    echo: cleanT(
+      pickT("arc-echo", [
+        `主牌陣終局指向【${finalCard.positionLabel}：${finalCard.name}${finalCard.isReversed ? "逆" : "正"}】——塔羅映照的是當下慣性軌道，你的每一次清醒選擇都能改寫走向。`,
+        `最終畫面定格在【${finalCard.name}（${finalCard.positionLabel}）】：牌陣給出的是趨勢提醒而非宿命定案，主動微調做法就能放大勝率。`,
+      ])
+    ),
   };
 
   // Build comprehensive, multi-layered human editorial synthesis (zero AI buzzwords!)
@@ -1326,14 +1380,22 @@ export function drawTarotSpread(input: DrawTarotInput): TarotSpreadResult {
           ? `且全陣缺席【${missingElementsReport.missingItems.map((m) => `${m.element}象`).join("、")}】——${missingElementsReport.missingItems[0].blindSpot} `
           : ""
       }${pictorialInteraction.honestBad}`,
-    decisiveConclusion:
-      `綜合【${yesNoSignal.verdict}】與終局牌【${finalCard.name}（${finalCard.isReversed ? "逆位" : "正位"}）】：${
-        finalCard.isReversed
-          ? `現階段不建議憑一時衝動急著拍板，先處理「${reversedCards[0]?.name || finalCard.name}」暴露的卡點，等關鍵條件補齊再出手。`
-          : overallTendency === "順風顯化"
-          ? `大方向站得住腳，把 48 小時內最該做的具體動作立刻落地，趁【${timingEstimate.windowLabel}】窗口拿結果。`
-          : `這件事成不成取決於你是否願意主動調整作法——用「${finalCard.keywords[0]}」取代慣性應對，局勢就會明顯打開。`
-      }`,
+    decisiveConclusion: cleanT(
+      finalCard.isReversed
+        ? pickT("hv-rev", [
+            `綜合【${yesNoSignal.verdict}】與終局逆位牌【${finalCard.name}】：現階段不宜憑一時衝動急著拍板，先拆解「${reversedCards[0]?.name || finalCard.name}」暴露的卡點，待條件補齊再出手。`,
+            `【${yesNoSignal.verdict}】疊加終局【${finalCard.name}逆位】，提醒你先把「${reversedCards[0]?.name || finalCard.name}」的隱性阻力排乾淨，晚一步出手反而少走彎路。`,
+          ])
+        : overallTendency === "順風顯化"
+        ? pickT("hv-go", [
+            `綜合【${yesNoSignal.verdict}】與終局正位牌【${finalCard.name}】：大方向站得住腳，把 48 小時內最該做的具體動作立刻落地，趁【${timingEstimate.windowLabel}】窗口拿結果。`,
+            `【${yesNoSignal.verdict}】配合終局【${finalCard.name}正位】形成順風窗口，現在最忌拖延觀望——把握【${timingEstimate.windowLabel}】主動推進即可見效。`,
+          ])
+        : pickT("hv-adj", [
+            `綜合【${yesNoSignal.verdict}】與終局牌【${finalCard.name}】：成敗取決於你是否願意主動換法——用「${finalCard.keywords[0]}」取代舊慣性，局勢就會明顯打開。`,
+            `【${yesNoSignal.verdict}】指向可控轉折：圍繞終局【${finalCard.name}】的「${finalCard.keywords[0]}」主動重新定調，比被動等待外界變化更有勝算。`,
+          ])
+    ),
   };
 
   // Clearly distinguish Modern East-West Extension from Classical Golden Dawn!
