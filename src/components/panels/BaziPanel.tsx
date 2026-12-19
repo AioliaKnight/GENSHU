@@ -36,6 +36,7 @@ import { BaziPillarMatrixSection } from "@/components/panels/bazi/BaziPillarMatr
 import { BaziTenGodAndFacetsSection } from "@/components/panels/bazi/BaziTenGodAndFacetsSection";
 import { BaziClassicalBooksCard } from "@/components/panels/bazi/BaziClassicalBooksCard";
 import { BaziYongShenTreeCard } from "@/components/panels/bazi/BaziYongShenTreeCard";
+import { BaziFiveSchoolAuditCard } from "@/components/panels/bazi/BaziFiveSchoolAuditCard";
 import { BaziLuckDrilldownCard } from "@/components/panels/bazi/BaziLuckDrilldownCard";
 import { buildBaziAiMarkdownExport } from "@/lib/engines/baziLuckDrilldownEngine";
 import { toast } from "sonner";
@@ -914,6 +915,7 @@ export function BaziPanel({
 
             {/* 3B-1.5. 5-Step Auditable YongShen Arbitration Tree (R-01 ~ R-05) & WuXing Lifestyle Guide */}
             <BaziYongShenTreeCard bazi={bazi} bridgeElement={activeBridgeEl} />
+            <BaziFiveSchoolAuditCard bazi={bazi} />
 
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)] text-xs">
                   <span className="text-[var(--text-muted)]">

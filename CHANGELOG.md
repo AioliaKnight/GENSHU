@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.74] - 2026-12-19 — 整合 BaziQA × MingLi-Bench × 真一 ZHENYI × mingyu 五派對照與三層置信度引擎
+- **新增五派流派對照與空間拓撲核心引擎（`src/lib/engines/baziFiveSchoolReasoningEngine.ts`）**：吸收 `ZHENYI-ORG/Mingli-AI`（真一盲派做功 × 旺衰／格局／調候四派並置）、`DestinyLinker/MingLi-Bench`（Tianfu Agent 三層不確定性量化與防空間拓撲流失）及 `BaziQA (arXiv:2602.12889)`／`Brhiza/mingyu`（靜態原局符號層 vs. 歲運時間組合層分離），輸出純確定性五派喜用共識、明確流派衝突取捨、賓主位（年／月賓 → 日／時主）空間能量鏈與六大實務切面把握度分級。
+- **八字展館新增《五派流派對照 × 原局空間拓撲 × 三層置信度審核》卡片（`BaziFiveSchoolAuditCard.tsx`）**：掛載於 `BaziPanel.tsx` 用神決策樹下方，直覺顯示工具排盤確定度、靜態原局顯著度、五派共識度、賓主做功路徑與可展開的五派獨立明細及六大靜態／歲運切面。
+- **升級外部 AI 命盤匯出協議至 `v2.5`（`aiChartExportEngine.ts`）**：自動內嵌三層置信度護欄、原局空間拓撲鏈、盲派賓主做功摘要與五派衝突仲裁，同步寫入 `structuredJson.fiveSchoolReasoning`。
+
 ## [v12.73] - 2026-12-19 — 全倉核心內部文件同步校準（Zero Doc-Drift Alignment）
 - **統一典籍規模與 20 卷架構口徑**：同步修正 `README.md`、`AGENTS.md`、`ARCHITECTURE.md`、`docs/README.md` 與 `docs/AI_DEVELOPER_GUIDE.md` 內殘留的舊版典籍數（67／69／71 → 對齊實測 76 座並指向 `kbManifest.generated.ts`）與舊版 19 頁／19 卷口徑（統一對齊 20 卷架構）。
 - **修復內部工程契約矛盾**：修正 `AGENTS.md` 中與 `src/app/layout.tsx` 實作相反的中文字型載入規範（統一對齊 `next/font/google` 零阻塞自託管）、修復第 81–82 行重複編號 `7.` 筆誤，並修正 `docs/README.md` 靈獸圖檔數（48/12 → 51/18）自我矛盾。

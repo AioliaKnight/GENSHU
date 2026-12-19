@@ -20,6 +20,7 @@ import {
   type MultiYearEventReport,
 } from "./baziMultiYearEventEngine";
 import { buildRealLifeCalibrationReport } from "./baziRealLifeCalibrationEngine";
+import { computeBaziFiveSchoolReasoning } from "./baziFiveSchoolReasoningEngine";
 
 /**
  * AI-Ready Structured Chart Context Pack Exporter (MCP / LLM Zero-Hallucination Prompt Pack)
@@ -196,6 +197,7 @@ export function buildAiPromptBundle(
     annualZhiTenGod: computeTenGod(bazi.dayMaster.gan, branchMainStem[annualGz[1] || "子"] || "癸"),
     gender,
   });
+  const fiveSchoolReport = computeBaziFiveSchoolReasoning(bazi);
 
   // Optional Multi-Year Deterministic Pre-computation
   const multiYearReport: MultiYearEventReport | null =
@@ -370,6 +372,7 @@ export function buildAiPromptBundle(
           : ""
       }`,
       `- **日主阻尼校準**：${dampingProfile.antiOverfitAdvisory}`,
+      ...fiveSchoolReport.promptDigestLines,
       `- **刑沖合害定級（3 級制）**：${branchReport.severitySummary.headline}（明細：${highSeverityText}）`,
       ...(convVar && (convVar.hourPillarVaries || convVar.dayPillarVaries)
         ? [
@@ -444,12 +447,20 @@ export function buildAiPromptBundle(
   }
 
   mdLines.push(
-    "## 條件式三階段結構化推理協議（Conditional SRP × Tiered v2.4）",
+    "## 條件式三階段結構化推理協議（Conditional SRP × Tiered v2.5 · 五派置信度護欄）",
     "- **主從權重鐵律**：Tier 1（八字日主強弱、喜忌、+rel. 沖刑、紫微四化疊宮）佔 65%；Tier 2（西洋星盤緊密相位、人類圖）佔 25%；Tier 3（吠陀／奇門／河洛／七政／卡巴拉）總計上限 10%。當 Tier 1 顯示身弱逢官殺或財多身弱時，嚴禁因 Tier 3 出現多個強勢格局而高估創業或冒險衝動。",
     "1. **量化掃描（Quantitative Scan）**：先核對日主強弱、阻尼係數、喜用忌神與大運流年切入點，同時對照紫微核心六宮三方四正與生年四化。",
     "2. **衝突定級與多年份疊宮鎖定（Severity & Multi-Year Overlay）**：優先鎖定第 2／3 級緊貼沖刑、伏吟、天剋地沖與紫微三代疊忌／雙祿共振，直接引用上方預計算數據，勿自行心算歷史干支。",
     "3. **應象映射、雙盤互證與平淡現實基準線（Anti-Drama Guardrail）**：若某論斷僅出現在 Tier 3 輔助體系卻與 Tier 1 日主阻尼相左，一律以 Tier 1 為主；跨時辰邊界須同時核對「真太陽時」與「鐘錶時」兩組紫微命宮，切勿單邊鎖死；檢視健康／體質傾向時須並列「過旺主耗」與「偏枯受克」雙向五行軸，勿因單一平穩流年忽略原局長期失衡；若當年度無明顯 L2/L3 沖刑與高壓疊忌，優先採平淡寫實日常判斷，絕不因選項較長或故事戲劇化而過度腦補。",
   );
+
+    structuredJson.fiveSchoolReasoning = {
+    consensusElements: fiveSchoolReport.consensusElements,
+    schoolConflicts: fiveSchoolReport.schoolConflicts,
+    mangPaiSummary: fiveSchoolReport.mangPaiSummary,
+    spatialTopology: fiveSchoolReport.spatialTopology,
+    uncertainty: fiveSchoolReport.uncertainty,
+  };
 
   return {
     scope,

@@ -13,6 +13,7 @@ export * from "./birthInputResolver";
 // 2. Eastern Classical Metaphysics (BaZi, ZiWei, IChing, LiuYao, Qimen, FengShui, Nameology)
 export * from "./baziEngine";
 export * from "./baziSiheEngine";
+export * from "./baziFiveSchoolReasoningEngine";
 export * from "./baziInteractionsEngine";
 export * from "./baziClassicalMechanismEngine";
 export * from "./baziLuckDrilldownEngine";
