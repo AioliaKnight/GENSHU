@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.118] - 2026-12-20
+### Brand Voice v2.0 — CHANI × Co-Star Copywriting Strengths Integrated
+- **Brand Voice Playbook v2.0 (`docs/BRAND_VOICE_AND_TONE.md`, `BRAND_CIS.md`, `docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`)**: Upgraded GENSHU's official Main Track voice to **Version C+ (Monocle 35% × CHANI 25% × Aesop 15% × Co-Star 15% × O'right/Oringo 10%)** — combining Monocle/Aesop editorial restraint with **CHANI's compassionate somatic & boundary grounding** and **Co-Star's hyper-specific, deadpan modern one-liners**, while enriching the Spirit Companion Trio with Co-Star comedic timing and CHANI soft emotional landings.
+- **Live Daily Briefing & Moon Ritual Copy Upgrade (`src/lib/engines/dailyHoroscopeEngine.ts`, `src/components/panels/overview/DailySkyRitualCard.tsx`)**: Rewrote all 16 `FOCUS_THEMES` daily briefings (removing generic corporate phrasing in favor of razor-sharp, screenshot-worthy modern headlines + grounded boundary advice) and upgraded all 8 Moon Phase themes, journal prompts, and 4-4-4-4 somatic breath cues.
+
 ## [v12.117] - 2026-12-20
 ### Site-Wide Version C Copy Alignment & Remaining Internal Docs Synchronization
 - **Site-Wide Copy Polish (`src/app/layout.tsx`, `src/components/landing/LandingPageClient.tsx`, `src/components/common/PricingModal.tsx`, `src/components/common/PaywallGate.tsx`, `src/components/home/AppHomeClient.tsx`)**: Aligned global SEO metadata, landing Hero/CTA/4-metric strip/FAQ/pricing intro, subscription modal & paywall copy, and `/home` ritual toasts to GENSHU's Version C crisp editorial voice — removing internal question counts (`40 題`), daily quota fractions (`今日計分 X/Y`, `額度已滿`), and theatrical phrasing (`免費開啟開卷儀式`, `封緘專卷`).

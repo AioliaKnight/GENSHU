@@ -55,10 +55,10 @@ const MOOD_OPTIONS: { tag: MoodTag; tone: string }[] = [
 ];
 
 const BREATH_PHASES = [
-  { label: "緩緩吸氣", cue: "由鼻深吸 4 秒，讓肩膀自然下沉" },
-  { label: "溫柔屏息", cue: "輕輕停留 4 秒，感受胸腔打開" },
-  { label: "慢慢吐氣", cue: "勻速吐氣 4 秒，鬆開緊繃思緒" },
-  { label: "靜心停留", cue: "留白 4 秒，回到當下呼吸節奏" },
+  { label: "緩緩吸氣", cue: "用鼻子深吸 4 秒，感受肋骨向外展開" },
+  { label: "輕輕停留", cue: "停留 4 秒，鬆開下巴與眉心緊繃" },
+  { label: "慢慢吐氣", cue: "勻速吐氣 4 秒，讓肩膀自然垂落" },
+  { label: "留白停頓", cue: "靜止 4 秒，把注意力帶回此刻的身體" },
 ] as const;
 
 function computeLiveMoonSnapshot(date: Date) {
@@ -71,41 +71,41 @@ function computeLiveMoonSnapshot(date: Date) {
   const moonSign = ZODIAC_ZH[signIdx];
 
   let phaseName = "眉月";
-  let phaseTheme = "播下清晰念頭，從一件最小可行動作啟動";
-  let journalPrompt = "今天有哪一件小事，只要跨出第一步就能讓整週順起來？";
+  let phaseTheme = "保護剛冒芽的念頭，先做一件不費力的小動作";
+  let journalPrompt = "今天有哪一件小事，只要先跨出五分鐘，心裡就會鬆一口氣？";
 
   if (phaseDeg < 22.5 || phaseDeg >= 337.5) {
     phaseName = "新月";
-    phaseTheme = "清零歸位・設定新週期意圖的最佳起點";
-    journalPrompt = "這個新月週期，你最想把精力聚焦在哪一個核心目標上？";
+    phaseTheme = "安靜歸零・只挑一件真正想投入的事重新開始";
+    journalPrompt = "如果接下來這一個月只能顧好一件事，你願意把心力留給什麼？";
   } else if (phaseDeg < 67.5) {
     phaseName = "眉月";
-    phaseTheme = "萌芽蓄勢・收集資訊並保護剛起步的靈感";
-    journalPrompt = "最近剛浮現的靈感裡，哪一個最值得你保留並溫柔推進？";
+    phaseTheme = "低調試水・在還沒有掌聲的時候先替自己留位置";
+    journalPrompt = "最近剛冒出來的一個念頭裡，哪一個讓你覺得「不試一次會有點可惜」？";
   } else if (phaseDeg < 112.5) {
     phaseName = "上弦月";
-    phaseTheme = "行動破局・面對小阻力並做果斷微調";
-    journalPrompt = "眼前哪個小卡點，其實只要主動溝通或刪減選項就能化解？";
+    phaseTheme = "直面阻力・用具體選擇取代反覆猶豫";
+    journalPrompt = "眼前哪個拖著不決的卡點，其實你早就知道答案，只差把它說出口？";
   } else if (phaseDeg < 157.5) {
     phaseName = "盈凸月";
-    phaseTheme = "打磨收斂・修正細節並強化交付品質";
-    journalPrompt = "在成果揭曉前，哪個細節再打磨 10% 就能拉開差距？";
+    phaseTheme = "微調收斂・把多餘的雜訊拿掉，留下真正有力的部分";
+    journalPrompt = "在交付之前，哪個細節再補齊一點就能讓你安心，而哪個完美主義可以放手？";
   } else if (phaseDeg < 202.5) {
     phaseName = "滿月";
-    phaseTheme = "高光顯化・看見成果並釋放多餘情緒張力";
-    journalPrompt = "這段時間已經完成的進展有哪些？哪件消耗你的事可以就此放下？";
+    phaseTheme = "情緒顯影・承認自己已經走過來的路，放下多餘張力";
+    journalPrompt = "這段時間你撐過了什麼、完成了什麼？哪一份消耗你的期待可以到此為止？";
   } else if (phaseDeg < 247.5) {
     phaseName = "虧凸月";
-    phaseTheme = "分享回流・沉澱經驗並與信任的人交換觀點";
-    journalPrompt = "最近學到最重要的一個體悟是什麼？你可以怎麼應用在明天？";
+    phaseTheme = "消化回流・把經驗整理成下一次更省力的做法";
+    journalPrompt = "最近這段經歷教會你哪一條關於自己界線的實話？";
   } else if (phaseDeg < 292.5) {
     phaseName = "下弦月";
-    phaseTheme = "斷捨清理・為重要目標騰出時間與心理空間";
-    journalPrompt = "今天可以主動對哪一項低價值雜事說不，替自己留白？";
+    phaseTheme = "主動減法・對消耗精力的事禮貌退場";
+    journalPrompt = "今天你可以對哪一件其實沒那麼重要的事說「先不用」，把時間還給自己？";
   } else {
     phaseName = "殘月";
-    phaseTheme = "深層休養・降低節奏並聆聽內在直覺";
-    journalPrompt = "如果今天允許自己放慢半拍，你的身心最需要什麼樣的照顧？";
+    phaseTheme = "允許降速・神經系統需要安靜，不需要急著交成績單";
+    journalPrompt = "如果今天不用證明自己很有效率，你的身體現在最想得到什麼照顧？";
   }
 
   return {

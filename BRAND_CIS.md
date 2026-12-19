@@ -28,7 +28,7 @@
 - **對外命名紀律**：所有消費者介面、行銷素材、簡報與應用程式商店一律使用 `GENSHU · 玄樞` 或 `GENSHU`，不對外露出舊開發代號 `MingLi Studio`（僅保留於既有程式碼儲存庫名稱）。
 - **核心標語（Tagline）**：GENSHU｜準確的時間座標，決定你怎麼讀懂自己
 - **英文副標**：*Architecture of Self, Illuminated — East-West Dual-Mirror Synthesis*
-- **品牌原型（Brand Archetype）**：雙軌反差架構——主站與分析層採 **版本 C「見識廣博的國際專欄主編（Monocle 45% × Aesop 35% × 歐萊德／林果 10% × CHANI 10%）」**（克制、俐落、知性、有觀點）；書房三靈獸層採 **「可愛無厘頭搞笑 × 溫暖陪伴」** 形成反差萌。完整規範與場景範例見 [`docs/BRAND_VOICE_AND_TONE.md`](./docs/BRAND_VOICE_AND_TONE.md)。
+- **品牌原型（Brand Archetype）**：雙軌反差架構 v2.0——主站與分析層採 **版本 C+「銳利品味 × 現代心理直覺（Monocle 35% × CHANI 25% × Aesop 15% × Co-Star 15% × 歐萊德／林果 10%）」**（克制俐落、具 CHANI 的心理安全感與身體覺察，並融入 Co-Star 的具體生活金句）；書房三靈獸層採 **「可愛無厘頭搞笑 × 溫暖陪伴」** 形成反差萌。完整規範與場景範例見 [`docs/BRAND_VOICE_AND_TONE.md`](./docs/BRAND_VOICE_AND_TONE.md)。
 
 ### 1.2 品牌故事與核心隱喻
 > 每個人出生時，都帶著各自不同的性格質地與能量步調。當生活迎來轉職、感情、合作或低潮的轉折點，我們真正想找的，不是一句武斷的預言，而是一份能幫自己看清現況與方向的實用參照。
