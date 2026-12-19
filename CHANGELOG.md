@@ -1,5 +1,17 @@
 # Changelog
 
+## [v12.108] - 2026-12-20 (`12.1.98`)
+### 資料庫語料擴充與全站高頻引擎文字多樣性升級（`3,183.0 KB` / `48,723 行`）
+- **擴充 `src/lib/data/siteWideLexiconDB.ts`**：
+  - 新增 `DAILY_TAROT_MANTRA_FRAMES`（正位 10 組＋逆位 10 組宋風定調句框）、`DAILY_HOROSCOPE_EXTRA_THEMES`（火土風水四象各擴充 4 組共 16 組每日簡報主題）、`SONG_KILN_EXTRA_COLORS`（官窯粉青／哥窯米黃／建窯曜黑／龍泉梅子青，總計 12 色宋瓷幸運色）、`DAILY_RITUAL_CLOSING_WHISPERS`（12 組每日定心收尾語），以及 `EMA_SELECTION_REASON_POOLS`（12 組白話活盤打卡引導句）。
+  - 擴充 `PLAIN_TERM_GLOSSARY`（新增「天干地支、流年與大運、飛星四化、行星逆行、人類圖權威、神煞」6 條高頻術語，總計 14 條一鍵白話詞條）。
+- **擴充 `src/lib/data/actionAndNarrativePlaybookDB.ts`**：將 `DAILY_TAROT_PLAYBOOK_DB` 四元素 × 正逆位由各 4 組擴充至各 6 組（共 48 組每日實戰行動與溫和提醒變體）。
+- **應用至全站三大高頻引擎**：
+  - `src/lib/engines/dailyTarotEngine.ts`：以 20 組宋風語料句框取代原本 2 句固定模板。
+  - `src/lib/engines/dailyHoroscopeEngine.ts`：整合擴充主題（每象 8 組共 32 組每日主題）、12 色宋瓷幸運色與每日定心收尾語。
+  - `src/lib/engines/living-chart/dailyEmaPulseEngine.ts`：以 12 組白話活盤打卡引導句取代原本 2 句生硬 `IRT 演算法／資訊增益` 工程用語。
+- **知識庫清單與文件同步**：執行 `sync-knowledge-db.mjs --manifest-only` 更新 `kbManifest.generated.ts` 至 **98 座模組・3,183.0 KB・48,723 行**，並同步內部文件統計數據。
+
 ## [v12.107] - 2026-12-19 (`12.1.97`)
 ### 商業藍圖三大外部威脅深度防禦方案、社群廣告安全詞庫白名單與全專案內部文件同步
 - **商業藍圖 v3.1（`docs/BUSINESS_BLUEPRINT.md`）**：新增 **Section 5.3《三大外部威脅深度拆解與可執行防禦解決方案》**，針對 SWOT 外部威脅逐項建立四層防禦策略、量化 KPI 與 Q1–Q4 落地對照表：

@@ -2,6 +2,7 @@ import { Solar } from "lunar-typescript";
 import { computeDailyAlmanacDeep, type DailyAlmanacDeepInfo } from "./almanacDeepEngine";
 import { toTraditionalDaoistText } from "../data/daoistMetaphysicsDB";
 import { fnv1a32 } from "../utils/mathCore";
+import { DAILY_HOROSCOPE_EXTRA_THEMES, DAILY_RITUAL_CLOSING_WHISPERS, SONG_KILN_EXTRA_COLORS, pickSiteLexicon } from "../data/siteWideLexiconDB";
 
 /**
  * GENSHU · 玄樞 — Deterministic East × West Daily Briefing Engine (v11.52)
@@ -299,10 +300,12 @@ export function computeDailyBriefing(params: {
   const wellness = Math.min(96, 68 + (h3 % 23) + Math.floor(elementBonus / 2));
   const overall = Math.round(career * 0.36 + love * 0.32 + wellness * 0.32);
 
-  const themes = FOCUS_THEMES[sign.element];
+  const themes = [...FOCUS_THEMES[sign.element], ...DAILY_HOROSCOPE_EXTRA_THEMES[sign.element]];
   const theme = themes[(hMeta >>> 0) % themes.length] ?? themes[0];
+  const allKilnColors = [...SONG_LUCKY_COLORS, ...SONG_KILN_EXTRA_COLORS];
   const luckyColor =
-    SONG_LUCKY_COLORS[(hMeta >>> 4) % SONG_LUCKY_COLORS.length] ?? SONG_LUCKY_COLORS[0];
+    allKilnColors[(hMeta >>> 4) % allKilnColors.length] ?? allKilnColors[0];
+  const closingWhisper = pickSiteLexicon(DAILY_RITUAL_CLOSING_WHISPERS, `${dateKey}:${sign.id}:whisper`);
   const luckyNumber = ((hMeta >>> 8) % 9) + 1;
 
   // Compatible sign from harmonious element (prefer trine / sextile offset: +4, +8, +2)
@@ -328,7 +331,7 @@ export function computeDailyBriefing(params: {
     focusTag: theme.tag,
     headline: theme.headline,
     summary: theme.summary,
-    advice: theme.advice,
+    advice: `${theme.advice} ${closingWhisper}`,
     luckyColor,
     luckyNumber,
     compatibleSign,

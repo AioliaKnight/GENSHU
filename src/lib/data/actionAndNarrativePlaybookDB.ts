@@ -47,6 +47,16 @@ export const DAILY_TAROT_PLAYBOOK_DB: Record<TarotElement4, DailyTarotElementPoo
         microAction: "在今天的一場對話或選擇中，直接說出你真正的優先順序與立場，減少委婉猜測帶來的時間損耗。",
         gentleCaution: "果斷表態時語氣保持穩健溫和，讓對方感受到你的篤定與誠意，減少不必要的防衛反應。",
       },
+      {
+        focusArena: "熱度聚焦・俐落交付",
+        microAction: "選定今天最能創造價值的一項輸出，設定 60 分鐘倒數計時完成初版並立刻送出檢視。",
+        gentleCaution: "行動力滿檔時容易忽略收尾檢查，送出前花三分鐘核對日期、金額與對象就能零失誤。",
+      },
+      {
+        focusArena: "開局帶風・資源響應",
+        microAction: "主動替一個卡住多日的討論提出兩套具體選項，讓大家從空轉直接進入拍板。",
+        gentleCaution: "帶頭衝刺之餘留意夥伴節奏，留出確認共識的空檔會讓後續執行更省力。",
+      },
     ],
     reversed: [
       {
@@ -68,6 +78,16 @@ export const DAILY_TAROT_PLAYBOOK_DB: Record<TarotElement4, DailyTarotElementPoo
         focusArena: "微步收尾・穩住手感",
         microAction: "不急著開新坑，今天專心把一件已經完成八成的小任務收尾歸檔，找回踏實的掌控感。",
         gentleCaution: "別拿今天的低檔手感去否定長期的累積，允許能量有自然起伏，才能走得長遠。",
+      },
+      {
+        focusArena: "蓄力整隊・精簡支線",
+        microAction: "把本週待辦依重要性重排，暫停一項消耗大卻看不見回報的支線，替主力目標騰出氧氣。",
+        gentleCaution: "逆位火氣提醒你保存體力，晚上提早半小時遠離螢幕能讓隔日手感迅速回溫。",
+      },
+      {
+        focusArena: "沉著應對・以靜制動",
+        microAction: "面對催促或突發改動時，先問清楚底線與截止時間再回應，避免被他人焦慮牽著走。",
+        gentleCaution: "把力氣用在可控的步驟上，急躁只會放大摩擦，穩住氣息反而更早收工。",
       },
     ],
   },
@@ -93,6 +113,16 @@ export const DAILY_TAROT_PLAYBOOK_DB: Record<TarotElement4, DailyTarotElementPoo
         microAction: "若近期有略顯僵硬的溝通，今天適合用理解對方顧慮的語氣重新開啟對話，容易找到雙贏台階。",
         gentleCaution: "釋出善意之餘仍要清楚表達底線，溫柔與原則並行才是最長久的相處之道。",
       },
+      {
+        focusArena: "靈感沉澱・溫和表達",
+        microAction: "把心裡醞釀多日的一段想法寫成三行簡短筆記，今天特別適合用文字整理微妙的感受。",
+        gentleCaution: "感性流動順暢時別急著追求標準答案，讓思緒像茶湯一樣自然舒展，靈感自會浮現。",
+      },
+      {
+        focusArena: "柔中帶韌・關係升溫",
+        microAction: "對一位長期支持你的同事或親友說出一句具體的感謝，小小的真誠就能放大信任回流。",
+        gentleCaution: "關照他人情緒之餘，也留半小時給自己安靜獨處，維持內在水位充盈。",
+      },
     ],
     reversed: [
       {
@@ -114,6 +144,16 @@ export const DAILY_TAROT_PLAYBOOK_DB: Record<TarotElement4, DailyTarotElementPoo
         focusArena: "誠實自省・釋放執念",
         microAction: "問自己一個直接的問題：「這件事我最在意的是結果本身，還是別人的眼光？」寫下第一個直覺答案。",
         gentleCaution: "把注意力從外在評價收回到自身需求，步調自然會重新踏實起來。",
+      },
+      {
+        focusArena: "情緒濾網・抽離雜訊",
+        microAction: "若某段對話讓你感到疲憊，先禮貌告知稍晚回覆，去喝杯溫水或散步十分鐘再整理回應。",
+        gentleCaution: "水象逆位容易放大他人無心的語氣，把事實與猜測分開寫下來，心情立刻踏實許多。",
+      },
+      {
+        focusArena: "回歸日常・安定身心",
+        microAction: "今晚刻意簡化睡前行程，減少社群滑動，用熱水澡或閱讀十頁紙本書替神經降溫。",
+        gentleCaution: "不必勉強自己時刻保持高同理狀態，適度保留安靜空間才是長久的溫柔。",
       },
     ],
   },
@@ -139,6 +179,16 @@ export const DAILY_TAROT_PLAYBOOK_DB: Record<TarotElement4, DailyTarotElementPoo
         microAction: "替一項懸而未決的選擇設定明確的評估指標與截止時間，今天非常適合拍板結構性規則。",
         gentleCaution: "理性分析已足夠充分時，就勇敢往前跨出一步，別讓過度推演拖慢了原本的順風局。",
       },
+      {
+        focusArena: "思維串聯・精準破題",
+        microAction: "把今天最複雜的議題畫成一張三點結構清單，釐清因果後立刻就能找到最省力的切入點。",
+        gentleCaution: "想法源源不絕的日子記得及時收斂，挑出最可行的一案先落地，勝過同時推演五套方案。",
+      },
+      {
+        focusArena: "清澈對話・跨界共鳴",
+        microAction: "主動約一場 15 分鐘的快節奏交流或線上討論，交換彼此近況容易帶出意料之外的解法。",
+        gentleCaution: "保持邏輯清晰的同時加一點人情溫度，對方會更願意全力配合你的節奏。",
+      },
     ],
     reversed: [
       {
@@ -160,6 +210,16 @@ export const DAILY_TAROT_PLAYBOOK_DB: Record<TarotElement4, DailyTarotElementPoo
         focusArena: "校對細節・防微杜漸",
         microAction: "檢查今天的行程時間、附件連結與數字細節，多花三分鐘覆核能替你省下後續返工。",
         gentleCaution: "放慢切換任務的頻率，一次只處理一個視窗，心神會穩健得多。",
+      },
+      {
+        focusArena: "資訊減法・靜腦降噪",
+        microAction: "關掉非必要推播與多餘分頁兩小時，只留一個視窗專心處理當前最重要的文件或決策。",
+        gentleCaution: "思緒打結時越想越容易原地打轉，先動手做一件具體小事，反而能讓大腦重新通暢。",
+      },
+      {
+        focusArena: "慢寫核對・減少誤解",
+        microAction: "發送關鍵信件或合約回覆前，朗讀一遍確認語氣與數字無誤，能省下後續反覆溝通。",
+        gentleCaution: "今天別急著為所有未定案下結論，把待確認項目列成問題清單交給明天處理更穩妥。",
       },
     ],
   },
@@ -185,6 +245,16 @@ export const DAILY_TAROT_PLAYBOOK_DB: Record<TarotElement4, DailyTarotElementPoo
         microAction: "針對已談妥的合作或專案，今天主動確認合約、款項或交付節點，讓成果穩妥落袋。",
         gentleCaution: "重視安全感是好事，但在已驗證可行的機會面前，也別因為過度保守而錯失擴大格局的時機。",
       },
+      {
+        focusArena: "複利深耕・質感交付",
+        microAction: "挑出一件會影響未來三個月效率的基礎建設（範本、帳目、排程），今天花 30 分鐘一次理順。",
+        gentleCaution: "務實推進之餘別忘了抬頭看大方向，偶爾替既定流程做微幅升級能讓成果翻倍。",
+      },
+      {
+        focusArena: "資源盤點・穩健收成",
+        microAction: "檢視手邊進行中的專案進度與收款節點，主動推一把已經九成完工的項目完成交付。",
+        gentleCaution: "土象順行講求節奏穩定，維持規律用餐與補水，下午的判斷品質會明顯高人一等。",
+      },
     ],
     reversed: [
       {
@@ -206,6 +276,16 @@ export const DAILY_TAROT_PLAYBOOK_DB: Record<TarotElement4, DailyTarotElementPoo
         focusArena: "微調預算・守穩現金",
         microAction: "今天暫緩非必要的大額採購或高風險承諾，先核對現有資源水位再做下一步規劃。",
         gentleCaution: "節奏稍慢的時期正好用來檢查底層漏洞，穩住基本盤就能在下一波順風來臨時快速起跳。",
+      },
+      {
+        focusArena: "鬆綁完美・小步推進",
+        microAction: "對一件遲遲無法動工的任務設定「先做 60 分初稿」的門檻，先動起來再逐步微調。",
+        gentleCaution: "過度追求一次到位容易形成拖延，允許首版留有修訂空間，進度反而比預期更快。",
+      },
+      {
+        focusArena: "整理邊界・輕裝前行",
+        microAction: "花 15 分鐘清理桌面與手機相簿或待辦清單，外在秩序一清爽，內在壓力也跟著減半。",
+        gentleCaution: "別把所有責任都默默扛在肩上，適時提出分工或調整時程，合作才能走得長久。",
       },
     ],
   },

@@ -7,6 +7,7 @@
  */
 
 import type { BehaviorAxisId } from "./computationalMetaphysicsEngine";
+import { EMA_SELECTION_REASON_POOLS, pickSiteLexicon } from "../../data/siteWideLexiconDB";
 
 export interface DailyEmaQuestion {
   id: string;
@@ -425,8 +426,8 @@ export function selectAdaptiveEmaQuestion(
   const axisLabel = AXIS_LABELS_ZH[picked.q.axis];
   const selectionReason =
     picked.count === 0
-      ? `你的「${axisLabel}」尚無日常觀測樣本，IRT 演算法優先挑出這題以快速補齊盲區。`
-      : `「${axisLabel}」目前不確定度相對較高（已測 ${picked.count} 次），這題能帶來最高的資訊增益。`;
+      ? pickSiteLexicon(EMA_SELECTION_REASON_POOLS.coldStart, `${dateKey}|${picked.q.id}|cold`, practiceOffset)(axisLabel)
+      : pickSiteLexicon(EMA_SELECTION_REASON_POOLS.refining, `${dateKey}|${picked.q.id}|ref|${picked.count}`, practiceOffset)(axisLabel, picked.count);
 
   return {
     question: picked.q,

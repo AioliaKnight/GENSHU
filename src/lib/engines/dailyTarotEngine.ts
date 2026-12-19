@@ -5,6 +5,7 @@ import {
   type TarotElement4,
 } from "../data/actionAndNarrativePlaybookDB";
 import { fnv1a32 } from "../utils/mathCore";
+import { DAILY_TAROT_MANTRA_FRAMES, pickSiteLexicon } from "../data/siteWideLexiconDB";
 
 export interface DailyTarotReading {
   dateStr: string;
@@ -75,9 +76,12 @@ export function drawDailyTarotCard(dateStr: string, userSeed = "guest"): DailyTa
   const variant = pool[(h3 + cardIndex) % pool.length];
   const tierMeta = DAILY_ARCANA_TIER_META[resolveArcanaTier(card)];
 
-  const dailyMantra = isUpright
-    ? `今日順流關鍵字：${keywords}`
-    : `今日覺察關鍵字：先放慢半拍，重新校準「${activeKeywords[0] || card.name}」`;
+  const mantraFrame = pickSiteLexicon(
+    isUpright ? DAILY_TAROT_MANTRA_FRAMES.upright : DAILY_TAROT_MANTRA_FRAMES.reversed,
+    `${cleanDate}|${cleanSeed}|${card.name}|${orientation}`,
+    cardIndex
+  );
+  const dailyMantra = mantraFrame(isUpright ? keywords : activeKeywords[0] || card.name);
 
   const gentleCaution = variant.gentleCaution;
   const microAction = variant.microAction;
