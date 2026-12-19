@@ -20,7 +20,7 @@ Read this contract together with [`.agent/CATALOG.md`](./.agent/CATALOG.md) (Ant
 
 ## 2. Product Direction & Commercialization Invariants
 1. **Pure Deterministic Core — No New LLM / AI Chat Wrappers**:
-   - The product strategy explicitly **sunsets 「天機問事」 and external LLM API integration (`OPENAI_API_KEY`)** in favor of 100% deterministic astronomical calculations, 67 classical & narrative canon DBs (live stats in `src/lib/data/kbManifest.generated.ts`), and future human mentor handoffs.
+   - The product strategy explicitly **sunsets 「天機問事」 and external LLM API integration (`OPENAI_API_KEY`)** in favor of 100% deterministic astronomical calculations, 76 classical & narrative canon DBs (always verify live stats in `src/lib/data/kbManifest.generated.ts`), and future human mentor handoffs.
    - Do **not** introduce new LLM/chatbot dependencies or unverified generative copy into core reading flows.
 2. **Three-TA & Six-Scenario Product Fit**:
    - Every UI change must serve at least one of the 3 official TAs defined in `src/lib/brand.ts` & `BRAND_CIS.md`:
@@ -41,7 +41,7 @@ Read this contract together with [`.agent/CATALOG.md`](./.agent/CATALOG.md) (Ant
    - **Never** hardcode Tailwind rainbow palette classes (`bg-amber-*`, `text-emerald-*`, `border-rose-*`, etc.) or introduce heavy drop shadows (`--shadow-card: none`). Enforced by Test #35.
    - **Never** reintroduce stale brand strings (`MingLi Studio`, `AI 命理`, fatalistic/fear-mongering copy, or internal changelog/version wording inside user-facing UI). Enforced by Tests #23, #25, #35.
 2. **East × West Balanced Typography Stability**:
-   - Keep `Inter`, `Cormorant Garamond` (`--font-latin-serif`), and `Cinzel` (`--font-latin-display`) in `next/font/google`, and keep `Noto Sans TC` / `Noto Serif TC` loaded via Google Fonts CSS2 `<link>` in `src/app/layout.tsx` (do not move CJK fonts into `next/font/google`).
+   - Load all Latin and CJK webfonts (`Inter`, `Cormorant_Garamond`, `Cinzel`, `Noto_Sans_TC`, `Noto_Serif_TC`) through `next/font/google` in `src/app/layout.tsx` with `display: "swap"` (`preload: false` on CJK fonts) so Next.js self-hosts unicode slices with zero render-blocking external `<link>` tags.
 3. **Deterministic Calculation & Anti-Boilerplate**:
    - All logic in `src/lib/engines/` must be pure, deterministic, and offline-capable (no network calls or `Math.random()` inside chart synthesis).
    - Avoid emitting `。。` (Test #10) and ensure cross-chart outputs vary genuinely with birth inputs (Tests #16, #21, #23, #24, #29, #31, #36).
@@ -63,7 +63,7 @@ Read this contract together with [`.agent/CATALOG.md`](./.agent/CATALOG.md) (Ant
 | Expand classical canon / narrative DB | `src/lib/data/<domain>DB.ts` | Register in `unifiedKnowledgeRegistry.ts` + run `npm run kb:audit` |
 | Update brand, TA, CIS tokens or palette | `src/lib/brand.ts`, `src/lib/palette.ts`, `src/app/globals.css`, `BRAND_CIS.md` | Sync `layout.tsx`, `manifest.webmanifest`, `offline.html`, `opengraph-image.tsx` + verify Test #35 |
 | Add/modify UI panel or Layer 06 studio | `src/components/panels/` | Lazy-load via `next/dynamic`; use `SongFolioHero` + semantic tokens; verify Yang & Yin |
-| Update navigation / 6-layer IA | `src/components/layout/MobileBottomNav.tsx`, `src/app/page.tsx` | Keep 5-slot dock strictly disjoint across all 19 pages (Test #28) |
+| Update navigation / 6-layer IA | `src/components/layout/MobileBottomNav.tsx`, `src/app/page.tsx` | Keep 5-slot dock strictly disjoint across all 20 canonical studio pages (Test #28) |
 | Update entitlements / commercialization / store legal | `src/lib/entitlements.ts`, `src/lib/legal.ts`, `src/app/{privacy,terms,support}/page.tsx`, `src/app/api/checkout/route.ts` | Keep Free vs Pro vs Master boundaries & Apple/Google store compliance (`docs/APP_STORE_COMPLIANCE.md`) synced + verify Test #30 |
 | Update shared domain types | `src/lib/types/<domain>.ts` (`core`, `eastern`, `western`, `tarotRunes`, `synthesis`) | Re-exported via `src/lib/types.ts` barrel; run `npm run verify` |
 | Update docs or release notes | `README.md`, `BRAND_CIS.md`, `ARCHITECTURE.md`, `AGENTS.md`, `docs/AI_DEVELOPER_GUIDE.md`, `CHANGELOG.md` | Defer dynamic DB/test counts to `src/lib/data/kbManifest.generated.ts` & `npm run verify` (never duplicate stale counts) |
@@ -71,7 +71,7 @@ Read this contract together with [`.agent/CATALOG.md`](./.agent/CATALOG.md) (Ant
 ---
 
 ## 5. Hard-Won Domain & Localization Guardrails (Quick Reference)
-For the full 19-page ownership matrix, API contracts, and step-by-step task playbooks, consult [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELOPER_GUIDE.md).
+For the full 20-page ownership matrix, API contracts, and step-by-step task playbooks, consult [`docs/AI_DEVELOPER_GUIDE.md`](./docs/AI_DEVELOPER_GUIDE.md).
 1. **Traditional Chinese (`zh-TW`) Before Scoring**: Always wrap `lunar-typescript` outputs (`getMonthInChinese`, `getDayYi`, `getDayJi`, `getZhiXing`, `getPengZu*`, `getXiu`, `getDayPosition*`) with `toTraditionalDaoistText()` from `src/lib/data/daoistMetaphysicsDB.ts` **before** scoring or regex filtering.
 2. **LiChun-Anchored Zodiac**: Derive `bazi.zodiac` from the LiChun-anchored `yearZhi` Traditional mapping, never from `lunar.getYearShengXiao()`.
 3. **Zero Hardcoded Dates / Years**: Never hardcode calendar dates (`"2026-06-15"`), default months (`6`), or birth-date `max` years; derive dynamically from `new Date()`.
@@ -79,8 +79,9 @@ For the full 19-page ownership matrix, API contracts, and step-by-step task play
 5. **Anti-Template & Zero-Jargon Copy**: No pictorial emojis in `src/`, no internal version badges (`v9.xx`) or library/storage names in UI copy, and avoid repetitive `不是……而是……` / `並非……而是……` template loops in narrative modules.
 6. **Planet/Aspect Symbol Normalization (`☉` / `℞`)**: Always strip astronomical glyphs and retrograde markers (`℞`) before matching planet names across Natal Chart, Aspect Patterns, and Kabbalah Tree engines (`astroPatternsEngine.ts`, `natalKabbalahEngine.ts`).
 7. **Tiered Multi-Engine Weighting & Day-Master Pressure Damping (`v12.39`)**: Keep Tier 1 BaZi + ZiWei at `65%` chassis weight, Tier 2 Western tight hard aspects (`orb <= 2.5°`) + Human Design at `25%`, and Tier 3 auxiliary systems capped at `10%` (`baziMultiYearEventEngine.ts`); never let auxiliary patterns override a damped/weak BaZi Day Master in synthesis or `genshu-ai-chart-pack/v2.4` exports. Always surface plain-language explanations (`plainLanguageDigest`, `plainReason`, `plainYearStory`) ahead of raw jargon in overview and BaZi cards (`v12.40`). Keep real-life calibration (`baziRealLifeCalibrationEngine.ts`: event-given-year ranking, early-life DaYun 0–24, non-medical element stress alerts, and 4-quadrant marriage reality) grounded in causal 3-step plain copy (`v12.41`) and apply the Anti-Drama Guardrail (`isCalmBaselineYear`) plus East Asia 1941–1991 historical DST parity (`v12.42`), cross-shichen dual ZiWei MingGong comparison (Clock vs. True Solar) and dual-polarity Five-Element constitution alerts (`v12.43`).
-7. **Zero Hidden Horizontal-Scroll Feature Menus & Zero Nested Scroll Traps**: Never hide studio feature menus, tablists (`role="tablist"`), mobile layer sub-switchers, or filter toolbars behind `overflow-x-auto` / `no-scrollbar` (enforced by Test #70); always use responsive multi-column grids (`grid-cols-2/3/4/5`) or `flex-wrap` so 100% of features remain visible at a glance. On mobile (`< lg`), never trap users inside tall `max-h-[...] overflow-y-auto` multi-row grids, and size search `<input>` at `text-base` (16px) to prevent iOS Safari focus zoom.
-8. **Zero Cross-Species Mascot Swaps & Single-Source `mathCore`**: Never swap mascot species mid-ritual (I-Ching/Tarot strictly `xuanhu`, Onboarding strictly `shuhe`, Mind-Settling Ritual strictly follows active companion). Never re-declare `fnv1a32` or `mulberry32` inside `src/lib/engines/` — import from `src/lib/utils/mathCore.ts` (Test #71).
+8. **Zero Hidden Horizontal-Scroll Feature Menus & Zero Nested Scroll Traps**: Never hide studio feature menus, tablists (`role="tablist"`), mobile layer sub-switchers, or filter toolbars behind `overflow-x-auto` / `no-scrollbar` (enforced by Test #70); always use responsive multi-column grids (`grid-cols-2/3/4/5`) or `flex-wrap` so 100% of features remain visible at a glance. On mobile (`< lg`), never trap users inside tall `max-h-[...] overflow-y-auto` multi-row grids, and size search `<input>` at `text-base` (16px) to prevent iOS Safari focus zoom.
+9. **Zero Cross-Species Mascot Swaps & Single-Source `mathCore`**: Never swap mascot species mid-ritual (I-Ching/Tarot strictly `xuanhu`, Onboarding strictly `shuhe`, Mind-Settling Ritual strictly follows active companion). Never re-declare `fnv1a32` or `mulberry32` inside `src/lib/engines/` — import from `src/lib/utils/mathCore.ts` (Test #71).
+10. **Divination Geometry, BaziQA v2.3.0 & Daily Companion Guardrails (`v12.69–v12.72`)**: Keep Tarot Relationship Cross (6-card) and Jungian Psyche Quincunx (5-card, auto 22 Major Arcana) geometries aligned with spread rule strips (`TarotSpreadTable.tsx`); preserve Elder Futhark 24-rune authenticity (`15` reversible / `9` symmetric, zero blank rune), circular casting cloth, Old Norse Web Speech, and Bindrune Studio bridge (`RunesPanel.tsx`); keep BaziQA v2.3.0 `day_kept_at_23h` late-Zi dual day-pillar comparison, boundary-hour 3-shichen calibration, and Thin/Thick AI Markdown export (`BaziPanel.tsx` / `aiChartExportEngine.ts`); and compute live Moon phase/sign inside `useEffect` in `DailySkyRitualCard.tsx` (SSR hydration safe, reading `data.natalChart.liveTransits?.retrogradeRadar`).
 
 ---
 
@@ -97,7 +98,7 @@ packages/core/          <- src/lib/data/ + src/lib/utils/ (mathCore, astroCore, 
 packages/renderers/     <- src/lib/renderers/ (crystalBraceletRenderer, shareCardRenderer — Canvas/SVG visualizers)
 packages/ui/            <- src/components/common/ + CIS v6.2 tokens (globals.css, palette.ts, BrandEmblem, EditorialPrimitives)
 packages/entitlements/  <- src/lib/entitlements.ts (Multi-SKU matrix: product_id × tier + Flagship downward unlock)
-apps/web-flagship/      <- Current 6-layer 19-module GENSHU · 玄樞 web/PWA shell
+apps/web-flagship/      <- Current 6-layer 20-module GENSHU · 玄樞 web/PWA shell
 apps/app-tarot/         <- Vertical Tarot shell (TarotPanel + DailyTarotCard + i18n en/zh-TW)
 apps/app-bazi/          <- Vertical BaZi shell (BaziPanel + K-Line + Nameology)
 apps/app-ziwei/         <- Vertical ZiWei shell (ZiWeiGrid + SiHua + Horoscope)

@@ -2,7 +2,7 @@
 
 > **Purpose**: High-signal, zero-fluff engineering reference designed for AI coding agents (Antigravity, Gemini, Claude Code, Cursor) and human contributors to navigate, extend, and verify `mingli-studio` without guesswork or regressions.
 > **Companion Specs**: [`docs/README.md`](./README.md) (Master Doc Hub) ｜ [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) (Formulas, Invariants & Engine-to-Test Map) ｜ [`skills/metaphysics-algorithms/SKILL.md`](../skills/metaphysics-algorithms/SKILL.md) (Algorithm TDD Playbook).
-> **Live Baseline (v12.05)**: **3-Tier Top-Level Architecture (`/` Product Intro × `/home` APP Home × `/brand` Brand Story) + 6 Layers × 20 Canonical Studio Pages + `/login`, `/privacy`, `/terms`, `/support`** ｜ **15 Serverless API Routes** ｜ **69 Knowledge DBs (`kbManifest.generated.ts`, 2,524.6 KB / 36,843 lines, incl. 13,073 Kangxi chars, 13,040 Mandarin tones, `astroPlainReadingDB.ts` & `baziZiweiDirectRiskDB.ts`)** ｜ **Mascot Trio Companion (51 PNGs / 18 Song-Kiln SVGs / Independent 5-Tier Per-Mascot Levels / 45 Casual Chat Topics / 36 Lv.1 Categorized Trio Mini-Theaters / Petting Combo / 20 Achievements)** ｜ **BaZi 3-Level Luck Drilldown + `R-01`–`R-05` YongShen Tree + Direct-Risk Briefings + Compact Western-Year Switcher (`TargetYearSwitcher.tsx`)** ｜ **Async `LazyMotion (domMax, strict)` (`m.*` only) + Edge Asset Caching** ｜ **5 Modular Test Suites + Playwright Browser Smoke Suite (`npm run test:e2e`)**.
+> **Live Baseline (v12.73)**: **3-Tier Top-Level Architecture (`/` Product Intro × `/home` APP Home × `/brand` Brand Story) + 6 Layers × 20 Canonical Studio Pages + `/login`, `/privacy`, `/terms`, `/support`** ｜ **15 Serverless API Routes** ｜ **76 Knowledge DBs (live authoritative counts in `kbManifest.generated.ts`, 2,784.4 KB / 41,141 lines, incl. 13,073 Kangxi chars, 13,040 Mandarin tones, `astroPlainReadingDB.ts` & `baziZiweiDirectRiskDB.ts`)** ｜ **v12.69–v12.72 Upgrades**: Tarot Relationship Cross & Jungian Psyche Quincunx, Elder Futhark Runes P0–P2 (Casting Cloth / Old Norse Speech / Bindrune Bridge), BaziQA v2.3.0 (`day_kept_at_23h` Late-Zi / 3-Shichen Calibration / Thin-Thick Export), and CHANI-inspired `DailySkyRitualCard` (Live Moon Phase / 4-4-4-4 Breathing / 30-Day Journal)** ｜ **Mascot Trio Companion (51 PNGs / 18 Song-Kiln SVGs / Independent 5-Tier Per-Mascot Levels / 45 Casual Chat Topics / 36 Lv.1 Categorized Trio Mini-Theaters / Petting Combo / 20 Achievements)** ｜ **BaZi 3-Level Luck Drilldown + `R-01`–`R-05` YongShen Tree + Direct-Risk Briefings + Compact Western-Year Switcher (`TargetYearSwitcher.tsx`)** ｜ **Async `LazyMotion (domMax, strict)` (`m.*` only) + Edge Asset Caching** ｜ **5 Modular Test Suites + Playwright Browser Smoke Suite (`npm run test:e2e`)**.
 > **Single Source of Truth for Dynamic Counts**: Always check [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts) for live DB counts/sizes and run `npm run verify` for exact assertion counts rather than relying on static numbers in Markdown docs.
 
 ---
@@ -55,7 +55,7 @@ All 20 canonical studio modules render through `src/app/[module]/page.tsx` and `
 
 | Layer | Module Key (`/[module]`) | Primary UI Panel (`src/components/panels/`) | Core Engine(s) (`src/lib/engines/`) | Primary DB(s) (`src/lib/data/`) |
 | :--- | :--- | :--- | :--- | :--- |
-| **01 · 總論層** | `overview` | `MasterOverviewPanel.tsx`, `PlainNarrativeCompanionCard.tsx`, `RealLifeCalibrationCard.tsx`, `HumanManualCard.tsx` | `overallSynthesisEngine.ts`, `multiSystemEngine.ts`, `baziMultiYearEventEngine.ts`, `baziRealLifeCalibrationEngine.ts` | `vernacularNarrativeDB.ts`, `editorialCommentaryDB.ts`, `palaceAndTransitNarrativeDB.ts` |
+| **01 · 總論層** | `overview` | `MasterOverviewPanel.tsx`, `overview/DailySkyRitualCard.tsx`, `PlainNarrativeCompanionCard.tsx`, `RealLifeCalibrationCard.tsx`, `HumanManualCard.tsx` | `overallSynthesisEngine.ts`, `multiSystemEngine.ts`, `baziMultiYearEventEngine.ts`, `baziRealLifeCalibrationEngine.ts` | `vernacularNarrativeDB.ts`, `editorialCommentaryDB.ts`, `palaceAndTransitNarrativeDB.ts` |
 | **01 · 總論層** | `personal` | `PersonalProfilePanel.tsx` | `personalProfileEngine.ts`, `overallSynthesisEngine.ts` | `personalPlaybookDB.ts`, `vernacularNarrativeDB.ts` |
 | **02 · 論證層** | `cross` | `CrossVerificationPanel.tsx` | `crossVerificationEngine.ts` (6×10 weighted matrix), `multiSystemEngine.ts` | `annualNarrativeDB.ts`, `vernacularNarrativeDB.ts` |
 | **02 · 論證層** | `kline` | `FortuneKLineChart.tsx` | `baziEngine.ts`, `klineQuantEngine.ts` (MA5/MA10 + Regime/Volatility) | `baziSixtyJiazi.ts`, `annualNarrativeDB.ts`, `actionAndNarrativePlaybookDB.ts` |
@@ -71,7 +71,7 @@ All 20 canonical studio modules render through `src/app/[module]/page.tsx` and `
 | **04 · 西方五脈** | `hd` | `HumanDesignPanel.tsx`, `hd/HumanDesignTransitCard.tsx` | `humanDesignEngine.ts` | `humanDesignChannelsDB.ts`, `humanDesignBridgingDB.ts`, `geneKeys64DB.ts`, `palaceAndTransitNarrativeDB.ts` |
 | **04 · 西方五脈** | `tarot` | `TarotPanel.tsx`, `tarot/DailyTarotCard.tsx` | `tarotEngine.ts`, `tarotDecisionEngine.ts`, `dailyTarotEngine.ts`, `astroTarotBridgeEngine.ts` | `tarot78DB.ts`, `tarotVisualJungDB.ts`, `actionAndNarrativePlaybookDB.ts` |
 | **04 · 西方五脈** | `kabbalah` | `KabbalahStudioPage.tsx`, `KabbalahTreeVisualizer.tsx` | `natalKabbalahEngine.ts`, `kabbalahShem72Engine.ts`, `kabbalahGematriaEngine.ts` | `kabbalahTreeDB.ts`, `kabbalahGematriaLexiconDB.ts`, `kabbalahPlainGuideDB.ts` |
-| **04 · 西方五脈** | `runes` | `RunesAndNumerologyPanel.tsx` | `runesEngine.ts`, `fengShuiAndCyclesEngine.ts` (Numerology) | `runesElderFutharkDB.ts`, `fengShuiAndCyclesDB.ts` |
+| **04 · 西方五脈** | `runes` | `RunesPanel.tsx` | `runesEngine.ts`, `fengShuiAndCyclesEngine.ts` (Numerology) | `runesElderFutharkDB.ts`, `fengShuiAndCyclesDB.ts` |
 | **05 · 典籍檢索** | `tools` | `CrossAndToolsPanel.tsx`, `GlossaryModal.tsx` | `/api/kb`, `aiChartExportEngine.ts` | `unifiedKnowledgeRegistry.ts`, `kbManifest.generated.ts` |
 | **06 · 造物工坊** | `craft` / `naming` / `living` | `CrystalBraceletStudio.tsx`, `BindruneStudio.tsx`, `NameologyPanel.tsx`, `LivingChartLabPanel.tsx` | `crystalBraceletEngine.ts`, `bindruneEngine.ts`, `nameologyEngine.ts`, `namePhoneticsEngine.ts`, `livingChartFacade.ts` | `kangxiAnd81DB.ts`, `nameologyDeepDB.ts`, `anthropologyPsychMetaphysicsDb.ts` |
 
@@ -85,7 +85,7 @@ All endpoints are stateless, zero-LLM, and validated via `src/lib/apiGuard.ts`.
 | :--- | :--- | :--- |
 | `/api/analyze` | `POST` | Runs `runUnifiedAnalysis(input)` — full 10-system deterministic reading + 6×10 cross-verification + master synthesis. |
 | `/api/compat-timing` | `POST` | Dual mode (`action: "compat"` or `"timing"`): 3-lens East-West compatibility or 7/14/30-day personalized auspicious timing. |
-| `/api/kb` | `GET` | Server-side full-text search (`?q=`) and section browsing (`?section=`) across all 69 DBs (`kbManifest.generated.ts`) with SWR caching. |
+| `/api/kb` | `GET` | Server-side full-text search (`?q=`) and section browsing (`?section=`) across all classical & narrative DBs (`kbManifest.generated.ts`) with SWR caching. |
 | `/api/tarot` | `POST` | Deterministic / seeded 78-card Rider-Waite-Smith spreads + 3-axis pictorial interaction + Kabbalah projection. |
 | `/api/liuyao` | `POST` | Jingfang LiuYao NaJia hexagram casting, Six Relatives/Gods, YingQi timing, and Meihua Yishu. |
 | `/api/mcp` | `GET / POST` | Model Context Protocol (`2026-07-28`) JSON-RPC 2.0 tool discovery & deterministic execution endpoint. |
@@ -138,7 +138,7 @@ Run all engine/architecture/editorial assertions via `npm run verify` (Node >= 2
 | :--- | :--- |
 | `scripts/tests/01-classic-engines.mjs` | BaZi, True Solar Time, ZiWei, Natal Chart, Human Design, Qimen, LiuYao, Meihua, Heluo, Nameology, Tarot, Runes, FengShui, Kabbalah, Auspicious Timing, Compatibility. |
 | `scripts/tests/02-living-chart.mjs` | Computational Metaphysics Living-Chart v2.0, Active Inference, Adaptive Psychometrics, EMA Pulse, NS-CM v8/v9 engines, Local Vault backup/restore. |
-| `scripts/tests/03-api-and-routes.mjs` | API route schemas, `apiGuard.ts` validation, MCP 2026 manifest & export, 19-module SSG route & sitemap integrity, Client Bundle Decoupling (Test #32). |
+| `scripts/tests/03-api-and-routes.mjs` | API route schemas, `apiGuard.ts` validation, MCP 2026 manifest & export, 20-module SSG route & sitemap integrity, Client Bundle Decoupling (Test #32). |
 | `scripts/tests/04-editorial-guards.mjs` | CIS v6.2 palette/token purity, Zero-Emoji guard, 5-slot mobile dock partition (Test #28), Clean Layer Boundary import guard (Test #66), Zero-Jargon & anti-boilerplate checks, Inline `<script>` syntax & Doc-Drift Guard (Test #70). |
 | `scripts/tests/05-golden-and-fuzz.mjs` | 12-case Extreme Astronomical/Calendar Golden Benchmark (LiChun, China DST lat-box, Leap Lunar, HD 88° & Solar Return `< 0.001°`, ZiWei SiHua) + 100-chart cross-century (1930–2026) property/fuzz invariant audit (Tests #83–#84). |
 | `scripts/smoke-e2e.mjs` (`npm run test:e2e`) | Real Playwright Chromium suite: 20 canonical routes × Desktop/Mobile × Yang/Yin (47 checks) + 5 interactive user journeys (birth submit → `/api/analyze`, sidebar nav, ⌘K `/api/kb` search, `/tarot` draw ritual, Yang/Yin theme toggle). |
@@ -176,7 +176,7 @@ To support the **Unbundle (Vertical Subscription Apps) -> Rebundle (Flagship 10-
    - `packages/ui`: Extract `src/components/common/` (`BrandEmblem`, `EditorialPrimitives`, `AppDialog`, `PaywallGate`) + CIS v6.2 tokens (`palette.ts`, `globals.css`).
    - `packages/entitlements`: Evolve `src/lib/entitlements.ts` from a single-tier enum into a **Multi-SKU × Tier matrix** (`tarot`, `bazi`, `ziwei`, `flagship`) where `flagship` (`pro`/`master`) automatically grants downward access to all vertical apps.
    - `apps/app-tarot`, `apps/app-bazi`, `apps/app-ziwei`: Thin vertical shells mounting only their corresponding panel(s), vertical onboarding, daily retention widget, and RevenueCat/Auth SDKs.
-   - `apps/web-flagship`: Current 6-layer 19-page `GENSHU · 玄樞` Web/PWA flagship.
+   - `apps/web-flagship`: Current 6-layer 20-page `GENSHU · 玄樞` Web/PWA flagship.
 2. **i18n Internationalization Contract (`GENSHU`-First)**:
    - Keep `GENSHU` as the primary English display mark across all locales.
    - When internationalizing a vertical app (starting with `GENSHU · TAROT`), introduce typed locale dictionaries (`en`, `zh-TW`, `ja`) in `packages/core/i18n/` rather than hardcoding inline UI strings.
@@ -185,7 +185,7 @@ To support the **Unbundle (Vertical Subscription Apps) -> Rebundle (Flagship 10-
 
 ---
 
-## 8. Routing, Bundle Budgets & Frontend Performance Standards (`v12.15`)
+## 8. Routing, Bundle Budgets & Frontend Performance Standards (`v12.15`, verified `v12.73`)
 
 All 28 public page routes (8 core/legal routes + 20 module routes generated via `src/app/[module]/page.tsx` `generateStaticParams` with `dynamicParams = false`, plus 1 permanent `308` redirect `/hd -> /humandesign` and 16 `/api/*` routes) must stay pre-rendered (`x-nextjs-prerender: 1`) and adhere to the following engineering guardrails:
 

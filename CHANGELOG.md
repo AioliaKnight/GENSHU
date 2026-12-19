@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.73] - 2026-12-19 — 全倉核心內部文件同步校準（Zero Doc-Drift Alignment）
+- **統一典籍規模與 20 卷架構口徑**：同步修正 `README.md`、`AGENTS.md`、`ARCHITECTURE.md`、`docs/README.md` 與 `docs/AI_DEVELOPER_GUIDE.md` 內殘留的舊版典籍數（67／69／71 → 對齊實測 76 座並指向 `kbManifest.generated.ts`）與舊版 19 頁／19 卷口徑（統一對齊 20 卷架構）。
+- **修復內部工程契約矛盾**：修正 `AGENTS.md` 中與 `src/app/layout.tsx` 實作相反的中文字型載入規範（統一對齊 `next/font/google` 零阻塞自託管）、修復第 81–82 行重複編號 `7.` 筆誤，並修正 `docs/README.md` 靈獸圖檔數（48/12 → 51/18）自我矛盾。
+- **補齊 `v12.69–v12.72` 里程碑與模組索引**：於架構白皮書、文件中樞與 AI 開發者指南補登塔羅關係十字／榮格五點牌陣、盧恩九界與圓形擲石布、BaziQA v2.3.0 晚子時／三時辰校盤／薄厚匯出，以及 CHANI 式首頁《今日天象與定心儀軌》卡片。
+
 ## [v12.72] — 借鏡 CHANI App 首頁日常陪伴體驗：即時天象月相、1 分鐘定心呼吸與本機覺察手記 (`12.1.62`)
 
 - **首頁卷首新增「今日天象與定心儀軌」卡片（`DailySkyRitualCard.tsx`、`MasterOverviewPanel.tsx`）**：
