@@ -671,7 +671,10 @@ export function LivingChartMobileBottomNav({
   onSelectTab: (tab: UnifiedLabTab) => void;
 }) {
   return (
-    <div className="md:hidden fixed bottom-[calc(5.1rem+env(safe-area-inset-bottom))] left-2.5 right-2.5 z-30 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)]/95 backdrop-blur-md px-1.5 py-1.5">
+    <div
+      data-mobile-subdock="true"
+      className="md:hidden fixed bottom-[calc(5.15rem+env(safe-area-inset-bottom))] left-2.5 right-2.5 z-30 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)]/95 backdrop-blur-md px-1.5 py-1.5 shadow-sm select-none"
+    >
       <div className="grid grid-cols-4 gap-1">
         {PRIMARY_TABS.map((tab) => {
           const Icon = tab.icon;
@@ -680,8 +683,9 @@ export function LivingChartMobileBottomNav({
             <button
               key={tab.id}
               type="button"
+              aria-current={isActive ? "page" : undefined}
               onClick={() => onSelectTab(tab.id)}
-              className={`flex flex-col items-center justify-center gap-0.5 rounded-lg py-1.5 text-[11px] font-semibold transition-colors cursor-pointer ${
+              className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold transition-colors cursor-pointer touch-manipulation active:scale-95 ${
                 isActive
                   ? "btn-imperial"
                   : "text-[var(--text-secondary)] hover:bg-[var(--bg-card-elevated)]"

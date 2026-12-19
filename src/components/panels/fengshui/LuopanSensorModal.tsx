@@ -103,7 +103,7 @@ export function LuopanSensorModal({
         typeof document !== "undefined" &&
         createPortal(
           <div
-            className="fixed bottom-[76px] left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 sm:w-[356px] z-50 rounded-2xl p-2.5 border border-[var(--border-strong)] backdrop-blur-md flex items-center gap-2.5 animate-sheet-up"
+            className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 sm:w-[356px] z-50 rounded-2xl p-2.5 border border-[var(--border-strong)] backdrop-blur-md flex items-center gap-2.5 animate-sheet-up touch-manipulation"
             style={{ backgroundColor: "color-mix(in srgb, var(--bg-card) 94%, transparent)" }}
             role="region"
             aria-label="浮動即時羅盤快報"

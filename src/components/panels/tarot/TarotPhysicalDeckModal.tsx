@@ -46,7 +46,7 @@ export function TarotPhysicalDeckModal({
         <div className="surface-elevated rounded-xl px-3 py-2 text-[11px] text-[var(--text-muted)]">
           問事題目：<strong className="text-[var(--text-main)]">{questionDisplay}</strong>
         </div>
-        <div className="space-y-2 max-h-[50vh] overflow-y-auto pr-1">
+        <div className="space-y-2 max-h-[50dvh] overflow-y-auto pr-1">
           {positions.map((pos, idx) => {
             const slot = manualSlots[idx] || {
               cardId: TAROT_78_DECK[idx]?.id || "major-0",

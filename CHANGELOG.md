@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.111] - 2026-12-20
+### Mobile Browsing UX, Safe-Area Ergonomics & Viewport Optimization
+- **Zero Floating-Bar Overlap on `/living-chart` & Fengshui Luopan**: Marked `LivingChartMobileBottomNav` with `data-mobile-subdock="true"` and upgraded `MobileBackToTopButton` (`ScrollProgressChrome.tsx`) to dynamically elevate (`9.5rem + safe-area-inset-bottom`) whenever a secondary mobile sub-dock is present; expanded `LivingChartLabPanel.tsx` bottom clearance to `pb-[calc(9.5rem+env(safe-area-inset-bottom))]` so footer & Spirit Strip are never obscured; fixed `LuopanSensorModal.tsx` floating mini-compass capsule to respect `env(safe-area-inset-bottom)`.
+- **Complete `dvh` Modal Viewport Migration**: Upgraded all 6 remaining `vh`-based modal/drawer containers (`MotionPrimitives.tsx`, `ZiWeiGrid.tsx`, `IchingReadingModals.tsx`, `TarotDeckAtlasModal.tsx`, `TarotLineageDialog.tsx`, `TarotPhysicalDeckModal.tsx`) to dynamic viewport height (`dvh`), eliminating iOS Safari / Android Chrome address-bar jump and clipping.
+- **44px Touch Targets & 360px Narrow-Screen Ergonomics**: Upgraded mobile top-bar Search & Account buttons (`StudioHeader.tsx`) and `LivingChartMobileBottomNav` tabs to 44px Apple HIG / WCAG touch targets; refactored `MobileBottomNav.tsx` drawer thumb-zone row into a full-width search bar + balanced quick-link row so narrow 360px–375px screens never crush the search input.
+- **Global Mobile Rendering Polish (`globals.css`)**: Added `text-size-adjust: 100%` guard against iOS landscape text inflation, touch `scroll-snap-type: x proximity` on `.mobile-scroll-x` tracks, and `.mobile-cv-auto` (`content-visibility: auto`) utility for smooth mobile scrolling.
+
 ## [v12.110] - 2026-12-20 (`12.1.100`)
 ### 靈獸系統全域同步與跨頁面出現位置重新佈局
 - **消除 `/home` 靈獸視覺重複（`DailyBriefingCard.tsx` × `AppHomeClient.tsx`）**：

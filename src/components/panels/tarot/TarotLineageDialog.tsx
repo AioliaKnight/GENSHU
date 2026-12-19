@@ -18,7 +18,7 @@ export function TarotLineageDialog({ open, onOpenChange }: TarotLineageDialogPro
       description="釐清四層解牌邊界、決斷權重與占卜紀律，各層各司其職、互補絕不打架"
       icon={<Layers className="w-4 h-4" />}
       maxWidthClass="sm:max-w-2xl"
-      contentClassName="max-h-[90vh]"
+      contentClassName="max-h-[90dvh]"
       bodyClassName="overflow-y-auto overscroll-contain tarot-atlas-scroll"
     >
       <div className="p-4 sm:p-5 space-y-4 text-xs leading-relaxed">

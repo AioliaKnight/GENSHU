@@ -1200,7 +1200,7 @@ export function TenWingsReaderModal({
         </div>
 
         {query.trim() ? (
-          <div className="space-y-2.5 max-h-[60vh] overflow-y-auto pr-1">
+          <div className="space-y-2.5 max-h-[60dvh] overflow-y-auto pr-1">
             <div className="text-xs text-[var(--text-muted)]">
               檢索「{query.trim()}」共命中 {searchHits.length} 段：
             </div>
@@ -1225,7 +1225,7 @@ export function TenWingsReaderModal({
             )}
           </div>
         ) : activeKey === "wenyan" ? (
-          <div className="space-y-4 max-h-[60vh] overflow-y-auto pr-1">
+          <div className="space-y-4 max-h-[60dvh] overflow-y-auto pr-1">
             {([1, 2] as const).map((kw) => {
               const wy = WENYAN_QIAN_KUN_DB[kw];
               return (
@@ -1252,7 +1252,7 @@ export function TenWingsReaderModal({
           </div>
         ) : (
           activeTreatise && (
-            <div className="space-y-4 max-h-[60vh] overflow-y-auto pr-1">
+            <div className="space-y-4 max-h-[60dvh] overflow-y-auto pr-1">
               <div className="text-xs text-[var(--text-secondary)]">
                 {activeTreatise.description}
               </div>

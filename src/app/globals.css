@@ -3115,3 +3115,28 @@ body {
     animation: none !important;
   }
 }
+
+
+/* =========================================================================
+   GENSHU · 玄樞 v12.111 Mobile Browsing UX & Performance Optimization
+   - Prevent iOS landscape auto text-inflation
+   - Smooth x-scroll snap ergonomics on touch devices
+   - Off-screen rendering hint utility (.mobile-cv-auto)
+   ========================================================================= */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .mobile-scroll-x {
+    scroll-snap-type: x proximity;
+  }
+  .mobile-scroll-x > * {
+    scroll-snap-align: start;
+  }
+  .mobile-cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 320px;
+  }
+}

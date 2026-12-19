@@ -582,7 +582,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   ]);
 
   return (
-    <div className="living-lab-stage relative space-y-4 pb-20 md:pb-6 overflow-x-clip">
+    <div className="living-lab-stage relative space-y-4 pb-[calc(9.5rem+env(safe-area-inset-bottom))] md:pb-8 overflow-x-clip">
       <InteractiveCosmicField palette="auto" density={28} className="pointer-events-none absolute inset-0 w-full h-full opacity-45 z-0" />
       <input
         ref={backupInputRef}

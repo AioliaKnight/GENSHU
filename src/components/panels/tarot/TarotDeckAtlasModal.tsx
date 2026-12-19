@@ -103,7 +103,7 @@ export function TarotDeckAtlasModal({
       description="雙欄獨立順滑捲動｜支援鍵盤 ←/→ 翻頁、正逆位、榮格原型與生命之樹盧里亞修復"
       icon={<BookMarked className="w-4 h-4" />}
       maxWidthClass="sm:max-w-5xl"
-      contentClassName="h-[92vh] sm:h-[86vh]"
+      contentClassName="h-[92dvh] sm:h-[86dvh]"
       bodyClassName="flex-1 min-h-0 flex flex-col overflow-hidden"
     >
       <div className="flex-1 min-h-0 flex flex-col text-xs">

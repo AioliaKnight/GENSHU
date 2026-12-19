@@ -161,7 +161,7 @@ export function StudioHeader({
           <button
             type="button"
             onClick={onOpenCommandPalette}
-            className="min-h-[38px] sm:min-h-[36px] w-[38px] sm:w-auto text-xs sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation font-semibold btn-tactile"
+            className="min-h-[44px] sm:min-h-[36px] min-w-[44px] sm:min-w-0 sm:w-auto text-xs sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation font-semibold btn-tactile"
             aria-label="開啟全域快速跳轉面板"
             title={`快速跳轉 ${STUDIO_ROUTES.length} 專館與工作台指令（快捷鍵 ⌘K / Ctrl+K）`}
           >
@@ -188,7 +188,7 @@ export function StudioHeader({
 
           <Link
             href="/login?returnTo=/overview"
-            className={`min-h-[38px] sm:min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] inline-flex items-center justify-center gap-1.5 text-xs touch-manipulation font-semibold btn-tactile ${
+            className={`min-h-[44px] sm:min-h-[36px] min-w-[44px] sm:min-w-0 px-2.5 sm:px-3 py-1.5 rounded-xl surface-card hover:border-[var(--border-strong)] inline-flex items-center justify-center gap-1.5 text-xs touch-manipulation font-semibold btn-tactile ${
               authUser ? "border-[var(--accent-brand)]/45" : ""
             }`}
             aria-label={authUser ? `帳號與備份設定：${authUser.name}` : "帳號登入與資料備份"}
