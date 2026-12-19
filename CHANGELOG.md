@@ -1,5 +1,14 @@
 # Changelog
 
+## [v12.129] — 2026-12-20
+### Removed
+- **Decorative Brand Photos**: Deleted `public/brand/brand-east-west-nexus.jpg`, `public/brand/living-chart-atelier.jpg`, and `public/brand/brand-study-ritual.jpg` along with their DOM containers across `/` and `/brand`.
+
+### Changed
+- **Minimal, Clean UI Simplification (`LandingPageClient.tsx`, `BrandPageClient.tsx`, `AppHomeClient.tsx`)**:
+  - Replaced stacked boxes in `/`'s `#brand-story` with a single airy hairline `GENSHU` / `玄` / `樞` editorial strip (removing redundant 4-card repetition) and restored a clean header in `#modules`.
+  - Removed decorative gradient top accents, nested card boxes around the Daily One-Liner on `/home`, and heavy drop shadows across `/`, `/brand`, and `/home` for a calmer, paper-first layout.
+
 ## [v12.128] — 2026-12-20
 ### Changed
 - **Brand Voice Calibration (`docs/BRAND_VOICE_AND_TONE.md` v2.3, `BRAND_CIS.md` v6.4)**: Re-centered the primary brand voice to「安靜明鏡 × 溫潤清醒」(*The Quiet, Clear-Eyed Mirror*), restoring the warm, poetic, unhurried Taiwanese editorial resonance while preserving somatic boundary care, zero third-party brand names, and zero frontend meta-labels.

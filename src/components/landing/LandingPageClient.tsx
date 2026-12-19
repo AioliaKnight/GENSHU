@@ -115,33 +115,6 @@ const THREE_STEP_RITUAL = [
   },
 ] as const;
 
-const PHILOSOPHY_EXTENSIONS = [
-  {
-    code: "01",
-    title: "東西並看",
-    en: "East Meets West",
-    body: "東方看外在環境與時機風向，西方看內在性格與心理節奏，兩邊互補更完整。",
-  },
-  {
-    code: "02",
-    title: "精準一致",
-    en: "Accurate & Consistent",
-    body: "底層全由天文曆法直接計算，不用聊天機器人猜測，同樣的生日每次結果都一致。",
-  },
-  {
-    code: "03",
-    title: "白話好讀",
-    en: "Plain Language",
-    body: `把 ${KB_MANIFEST.dbFileCount} 本古今典籍翻成日常白話，直接告訴你優勢在哪、該注意什麼。`,
-  },
-  {
-    code: "04",
-    title: "私密純粹",
-    en: "Private by Design",
-    body: "免註冊即可使用，你的生辰與紀錄只留在這台裝置裡，不蒐集也不追蹤。",
-  },
-] as const;
-
 const FLAGSHIP_TRIO = [
   {
     code: "APP 01",
@@ -498,7 +471,7 @@ export function LandingPageClient() {
 
               {/* Right 5 Cols: Studio-Consistent Antique-Frame Armillary + Live Dossier Preview */}
               <div className="lg:col-span-5 order-1 lg:order-2">
-                <div className="antique-frame rounded-2xl overflow-hidden flex flex-col shadow-[0_20px_50px_-24px_rgba(24,36,34,0.22)] hover:border-[var(--accent-brand)]/45 transition-all duration-300">
+                <div className="antique-frame rounded-2xl overflow-hidden flex flex-col hover:border-[var(--accent-brand)]/45 transition-colors duration-200">
                   {/* Authentic Xuan-Paper / Pine-Soot Armillary Sphere Visual (Auto Yang/Yin Swap) */}
                   <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)]/80">
                     <img
@@ -697,57 +670,32 @@ export function LandingPageClient() {
               </Link>
             </div>
 
-            {/* Editorial Architectural Visual Plate */}
-            <figure className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[0_18px_44px_-24px_rgba(24,36,34,0.22)]">
-              <div className="aspect-[16/8] sm:aspect-[24/9] w-full overflow-hidden">
-                <img
-                  src="/brand/brand-east-west-nexus.jpg"
-                  alt="GENSHU 玄樞 — 汝窯天青瓷碗、黃銅渾天儀環與手工宣紙靜物"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover object-center dark:brightness-[0.82] dark:contrast-[1.06]"
-                />
-              </div>
-              <figcaption className="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/92 text-[11px] font-mono tracking-[0.12em] text-[var(--text-muted)]">
-                <span>GENSHU · 玄樞｜東西方曆法與現代白話百科</span>
-                <span className="hidden sm:inline">一陽一陰謂之道，去繁存真謂之樞</span>
-              </figcaption>
-            </figure>
-
-            {/* GEN / SHU / 玄樞 3-Column Etymology Strip */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              {BRAND_IDENTITY.brandEtymology.items.map((et) => (
+            {/* Clean Hairline GENSHU / 玄 / 樞 Etymology Strip */}
+            <div className="grid grid-cols-1 md:grid-cols-3 border-y border-[var(--border-subtle)] divide-y md:divide-y-0 md:divide-x divide-[var(--border-subtle)]">
+              {BRAND_IDENTITY.brandEtymology.items.map((et, idx) => (
                 <div
                   key={et.glyph}
-                  className="rounded-xl p-4 sm:p-5 surface-elevated border border-[var(--border-subtle)]/90 space-y-2"
+                  className={`py-6 sm:py-7 space-y-2 ${
+                    idx === 0 ? "md:pr-7" : idx === 1 ? "md:px-7" : "md:pl-7"
+                  }`}
                 >
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-display-latin text-lg font-bold tracking-[0.14em] tone-brand">
+                    <span
+                      className={
+                        et.glyph === "GENSHU"
+                          ? "font-display-latin text-xl font-bold tracking-[0.16em] text-[var(--text-main)]"
+                          : "font-serif-editorial text-2xl font-bold text-[var(--text-main)]"
+                      }
+                    >
                       {et.glyph}
                     </span>
                     <span className="text-[11px] font-serif-editorial font-semibold tone-gold">
                       {et.roman}
                     </span>
                   </div>
-                  <p className="text-xs leading-[1.75] text-[var(--text-secondary)]">
+                  <div className="text-[11.5px] font-medium tone-brand">{et.source}</div>
+                  <p className="text-xs leading-[1.85] text-[var(--text-secondary)]">
                     {et.meaning}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {PHILOSOPHY_EXTENSIONS.map((ext) => (
-                <div
-                  key={ext.code}
-                  className="rounded-xl p-4 surface-card border border-[var(--border-subtle)] space-y-1.5"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[var(--text-main)]">{ext.title}</span>
-                    <span className="font-mono text-[11.5px] tone-gold">{ext.code}</span>
-                  </div>
-                  <p className="text-[11.5px] leading-relaxed text-[var(--text-muted)]">
-                    {ext.body}
                   </p>
                 </div>
               ))}
@@ -760,31 +708,18 @@ export function LandingPageClient() {
           id="modules"
           className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 space-y-12"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
-            <div className="lg:col-span-7 space-y-2.5">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2 max-w-2xl">
               <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
                 03 · 全部功能一覽
               </div>
               <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
                 核心入口與完整功能
               </h2>
-              <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed max-w-xl">
-                可以從獨家「活盤實驗室」看未來 30 天節奏，或從最熟悉的八字、紫微與偉特塔羅出發，隨時切換全部東西方專館。
-              </p>
             </div>
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[0_14px_36px_-22px_rgba(24,36,34,0.2)]">
-                <div className="aspect-[16/8.5] w-full overflow-hidden">
-                  <img
-                    src="/brand/living-chart-atelier.jpg"
-                    alt="GENSHU 玄樞 — 壓紋幾何弧線棉紙、黃銅分規與青瓷墨碟靜物"
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover object-center dark:brightness-[0.82] dark:contrast-[1.06]"
-                  />
-                </div>
-              </div>
-            </div>
+            <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed max-w-md">
+              可以從獨家「活盤實驗室」看未來 30 天節奏，或從最熟悉的八字、紫微與偉特塔羅出發，隨時切換全部東西方專館。
+            </p>
           </div>
 
           {/* Flagship Quartet — Song Five-Kiln Same-Kiln Distinct-Glaze Family */}
@@ -793,7 +728,7 @@ export function LandingPageClient() {
               <Link
                 key={item.brand}
                 href={item.href}
-                className="group surface-card rounded-2xl p-6 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-18px_rgba(24,36,34,0.2)] transition-all duration-200 flex flex-col justify-between gap-5"
+                className="group surface-card rounded-2xl p-6 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors duration-200 flex flex-col justify-between gap-5"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-2.5">

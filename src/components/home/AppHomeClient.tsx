@@ -1080,12 +1080,8 @@ export function AppHomeClient() {
           {/* 1. Unified Celestial Shichen Hero & Active Profile Card */}
           <m.section
             {...fadeUp(0)}
-            className="relative antique-frame rounded-2xl p-5 sm:p-6 overflow-hidden shadow-[0_16px_40px_-24px_rgba(24,36,34,0.2)]"
+            className="relative antique-frame rounded-2xl p-5 sm:p-6 overflow-hidden"
           >
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[var(--accent-brand)]/75 via-[var(--accent-gold)]/65 to-transparent"
-            />
             <ShichenCelestialHalo />
 
             <div className="relative z-10 space-y-4">
@@ -1201,13 +1197,13 @@ export function AppHomeClient() {
                 )}
               </AnimatePresence>
 
-              {/* Live Daily One-Liner Editorial Anchor */}
+              {/* Quiet Daily One-Liner Divider */}
               {hydrated && dailyBriefing?.headline && (
-                <div className="rounded-xl px-3.5 py-2.5 bg-[var(--bg-card)]/75 border border-[var(--border-subtle)]/85 flex items-baseline gap-2.5">
-                  <span className="text-[10.5px] font-mono tracking-[0.14em] uppercase px-2 py-0.5 rounded-md pill-gold font-bold shrink-0">
+                <div className="pt-3 border-t border-[var(--border-subtle)]/70 flex items-baseline gap-2.5">
+                  <span className="text-[11px] font-mono tracking-[0.1em] tone-gold font-semibold shrink-0">
                     {dailyBriefing.focusTag || "今日一句"}
                   </span>
-                  <p className="text-xs sm:text-[13px] font-serif-editorial font-medium text-[var(--text-main)] leading-relaxed">
+                  <p className="text-xs sm:text-[13px] font-serif-editorial text-[var(--text-main)] leading-relaxed">
                     {dailyBriefing.headline}
                   </p>
                 </div>
@@ -1530,7 +1526,7 @@ export function AppHomeClient() {
                 >
                   <Link
                     href={tile.href}
-                    className="h-full surface-card rounded-2xl p-3.5 sm:p-4 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/55 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-18px_rgba(24,36,34,0.2)] transition-all duration-200 flex flex-col justify-between gap-3 group"
+                    className="h-full surface-card rounded-2xl p-3.5 sm:p-4 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/55 transition-all duration-200 flex flex-col justify-between gap-3 group"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <BrandEmblem size={32} kiln={tile.kiln} />
