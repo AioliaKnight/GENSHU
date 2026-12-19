@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import { ChevronDown, ChevronUp, Compass, Layers, ShieldCheck, AlertTriangle } from "lucide-react";
 import type { BaziResult } from "@/lib/types";
 import { computeBaziFiveSchoolReasoning, type ConfidenceTier } from "@/lib/engines/baziFiveSchoolReasoningEngine";
+import { auditZipingShenfengCanon } from "@/lib/data/baziZipingShenfengCanonDB";
 
 interface BaziFiveSchoolAuditCardProps {
   bazi: BaziResult;
@@ -19,6 +20,18 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
   const [expanded, setExpanded] = useState(false);
 
   const report = useMemo(() => computeBaziFiveSchoolReasoning(bazi), [bazi]);
+  const canonAudit = useMemo(
+    () =>
+      auditZipingShenfengCanon({
+        patternName: bazi.dayMaster.patternName,
+        dayMasterStrength: bazi.dayMaster.strengthLabel,
+        usefulGods: bazi.dayMaster.xiYong,
+        avoidGods: bazi.dayMaster.jiShen,
+        monthBranch: bazi.pillars[1]?.zhi || "寅",
+        tenGodSummary: bazi.pillars.map((p) => p.tenGod).join(" "),
+      }),
+    [bazi]
+  );
 
   return (
     <section className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
@@ -134,6 +147,54 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
           <div>
             <strong className="text-[var(--text-main)]">瓶頸檢核：</strong>
             {report.spatialTopology.bottlenecks.join(" ")}
+          </div>
+        </div>
+      </div>
+
+      {/* 《子平真詮》格局成敗救應 × 《神峰通考》病藥說原典核帳 (v12.82) */}
+      <div className="surface-elevated rounded-xl p-3.5 sm:p-4 space-y-2.5 border border-[var(--border-subtle)]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="text-xs font-serif-editorial font-bold tone-brand">
+            《子平真詮》格局成敗 × 《神峰通考》病藥處方
+          </div>
+          <div className="meta-dot-strip">
+            <span>{canonAudit.zipingPattern.ruleId} · {canonAudit.zipingPattern.patternName}</span>
+            <span>{canonAudit.shenfengPrescription.ruleId} · {canonAudit.shenfengPrescription.syndromeName.split("（")[0]}</span>
+          </div>
+        </div>
+        <p className="text-xs editorial-prose text-[var(--text-main)]/90">
+          {canonAudit.synthesisBrief}
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+          <div className="surface-card rounded-lg p-3 space-y-1.5 border border-[var(--border-subtle)]">
+            <div className="font-bold text-[var(--text-main)]">
+              《子平真詮》{canonAudit.zipingPattern.patternName}（{canonAudit.zipingPattern.chapter}）
+            </div>
+            <p className="text-[11.5px] italic text-[var(--text-muted)] leading-relaxed">
+              「{canonAudit.zipingPattern.classicalQuote}」
+            </p>
+            <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+              <strong className="text-[var(--text-main)]">救應解藥：</strong>
+              {canonAudit.zipingPattern.rescueMechanism}
+            </p>
+            <p className="text-[11.5px] text-[var(--text-main)]/90 leading-relaxed">
+              {canonAudit.zipingPattern.modernGuidance}
+            </p>
+          </div>
+          <div className="surface-card rounded-lg p-3 space-y-1.5 border border-[var(--border-subtle)]">
+            <div className="font-bold text-[var(--text-main)]">
+              《神峰通考》{canonAudit.shenfengPrescription.syndromeName}
+            </div>
+            <p className="text-[11.5px] italic text-[var(--text-muted)] leading-relaxed">
+              「{canonAudit.shenfengPrescription.classicalQuote}」
+            </p>
+            <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
+              <strong className="text-[var(--text-main)]">對症處方：</strong>
+              {canonAudit.shenfengPrescription.remedyPrescription}
+            </p>
+            <p className="text-[11.5px] text-[var(--text-main)]/90 leading-relaxed">
+              {canonAudit.shenfengPrescription.actionGuardrail}
+            </p>
           </div>
         </div>
       </div>

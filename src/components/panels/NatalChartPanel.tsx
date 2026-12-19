@@ -14,6 +14,7 @@ import { ASTRO_HOUSES_DB, ASTRO_SIGNS_DB } from "@/lib/data/astroAndHumanDesignD
 import { ASPECT_PLAIN_GUIDE, buildDynamicPlanetReading } from "@/lib/data/astroPlainReadingDB";
 import { analyzeAstroClassics } from "@/lib/data/astroClassicsCanonDB";
 import { evaluateClassicalAstroDignities } from "@/lib/data/astroDignitySectDB";
+import { auditHellenisticCanon } from "@/lib/data/astroHellenisticCanonDB";
 import { calculateVimshottariTimeline } from "@/lib/data/vedicDasha9DB";
 import {
   buildAstroDeepAnalysis,
@@ -835,6 +836,54 @@ export function NatalChartPanel({
                     </p>
                   </div>
                 </div>
+
+                {/* Classical Ptolemaic Essential Dignities (廟旺陷落) × Mutual Reception × Hellenistic Lots (福點/精神點) */}
+                {(() => {
+                  const hellenisticAudit = auditHellenisticCanon({
+                    planets: chart.planets,
+                    ascendantSign: chart.ascendantSign,
+                    ascendantDegree: chart.ascendantDegree,
+                  });
+                  return (
+                    <div className="surface-elevated rounded-xl p-4 sm:p-5 space-y-3 border border-[var(--border-subtle)]">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
+                          希臘化古典原典核帳（Ptolemy × Vettius Valens × William Lilly）
+                        </div>
+                        <div className="meta-dot-strip">
+                          {hellenisticAudit.lotOfFortuneSign && <span>福點：{hellenisticAudit.lotOfFortuneSign}</span>}
+                          {hellenisticAudit.lotOfSpiritSign && <span>靈點：{hellenisticAudit.lotOfSpiritSign}</span>}
+                        </div>
+                      </div>
+                      <p className="text-xs editorial-prose text-[var(--text-secondary)]">
+                        {hellenisticAudit.synthesisNote}
+                      </p>
+                      {(hellenisticAudit.mutualReceptions.length > 0 || hellenisticAudit.royalStarHits.length > 0) && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                          {hellenisticAudit.mutualReceptions.map((mr, i) => (
+                            <div key={`mr-${i}`} className="surface-card rounded-lg p-3 border border-[var(--border-subtle)] space-y-1">
+                              <div className="font-bold tone-jade">
+                                古典廟垣互容：{mr.planetA} × {mr.planetB}
+                              </div>
+                              <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">{mr.summary}</p>
+                            </div>
+                          ))}
+                          {hellenisticAudit.royalStarHits.map((hit, i) => (
+                            <div key={`star-${i}`} className="surface-card rounded-lg p-3 border border-[var(--border-subtle)] space-y-1">
+                              <div className="font-bold tone-gold">
+                                {hit.star.isRoyalWatcher ? "波斯皇家恆星" : "古典典籍恆星"}：{hit.star.nameZh}（{hit.planetName}合相 {hit.orbDeg}°）
+                              </div>
+                              <p className="text-[11.5px] text-[var(--text-main)]/90 leading-relaxed">{hit.star.gift}</p>
+                              <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                                原典試煉（{hit.star.sourceBook}）：{hit.star.ethicalTest}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
 
                 {/* Classical Ptolemaic Essential Dignities (廟旺陷落) × Mutual Reception × Hellenistic Lots (福點/精神點) */}
                 {(() => {

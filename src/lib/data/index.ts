@@ -10,6 +10,7 @@ export * as BaziClassicalDeepDB from "./baziClassicalDeepDB";
 export * as BaziShenShaCanonDB from "./baziShenShaCanonDB";
 export * as BaziSixtyJiazi from "./baziSixtyJiazi";
 export * as BaziTwelveStagesDB from "./baziTwelveStagesDB";
+export * as BaziZipingShenfengCanonDB from "./baziZipingShenfengCanonDB";
 
 // ==================== 紫微斗數典籍 (ZiWei DouShu) ====================
 export * as ZiweiStarsDB from "./ziweiStarsDB";
@@ -36,6 +37,7 @@ export * as KangxiAnd81DB from "./kangxiAnd81DB";
 // ==================== 西洋占星、印度吠陀與星宿 (Western & Vedic Astrology) ====================
 export * as AstroDignitySectDB from "./astroDignitySectDB";
 export * as AstroLotsAndHousesDB from "./astroLotsAndHousesDB";
+export * as AstroHellenisticCanonDB from "./astroHellenisticCanonDB";
 export * as VedicDasha9DB from "./vedicDasha9DB";
 export * as VedicPanchangDB from "./vedicPanchangDB";
 

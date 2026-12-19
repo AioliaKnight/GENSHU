@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.82] - 2026-12-19 (`package.json` `12.1.72`)
+
+### Added — 6 New Open-Source Research Projects & 2 Classical Canon DBs (76 -> 78 Modules)
+- **Eastern BaZi Classical Canon (`src/lib/data/baziZipingShenfengCanonDB.ts`)**: Added structured, rule-ID-indexed 《子平真詮》 10 monthly-command patterns (`ZPZQ-01`–`ZPZQ-10`: formation, breaker, rescue mechanism, modern guidance) and 《神峰通考》 6 Bing-Yao syndromes (`SFTK-01`–`SFTK-06`: root imbalance, remedy prescription, guardrail), with deterministic live audit `auditZipingShenfengCanon()` mounted inside `BaziFiveSchoolAuditCard.tsx`.
+- **Western Hellenistic & Royal Fixed Stars Canon (`src/lib/data/astroHellenisticCanonDB.ts`)**: Added Vettius Valens Seven Hermetic Lots (`LOT-01`–`LOT-07`), Ptolemy/Lilly Four Royal Stars of Persia + Spica & Algol (`STAR-01`–`STAR-06`), and deterministic live `auditHellenisticCanon()` computing Day/Night Sect, Final Dispositor, Mutual Receptions, Royal Star conjunctions (`orb <= 2.5°`), and Lot of Fortune/Spirit signs, mounted live inside `NatalChartPanel.tsx`.
+- **Knowledge Base & Research Catalog Sync (`scripts/sync-knowledge-db.mjs`, `src/lib/data/kbManifest.generated.ts`, `src/lib/data/index.ts`)**: Indexed 6 newly researched 2026 GitHub projects (`openfate-ai/bazi-engine`, `ai-freer/fortune-skill`, `22kk12/yunlv-shushu`, `ChiShengChen/bazaar-of-fates`, `katelouie/stellium`, `OpenGreekAndLatin/First1KGreek`) and regenerated `kbManifest.generated.ts` to **78 classical DB modules**.
+
 ## [v12.81] - 2026-12-19 (`package.json` `12.1.71`)
 
 ### Changed — Cross-Page Redundant Controls & Dead Code Consolidation
