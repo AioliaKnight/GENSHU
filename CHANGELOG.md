@@ -1,5 +1,18 @@
 # Changelog
 
+## [v12.70] — 盧恩符文全功能升級：幾何排陣、九界陣、拋擲符布、古北歐發音與綁定符文連動 (`12.1.60`)
+
+- **P0｜真實幾何排陣與實景／橫排切換（`RunesPanel.tsx`）**：
+  - 「盧恩五符十字陣（`cross`）」升級為標準 3×3 十字實景排盤；「二選一岔路陣（`choice_two`）」升級為開放式 V 字雙軌排盤並新增抽石前 A／B 選項鎖定與快捷組合；「諾恩三女神陣（`norns`）」補齊時間軸箭頭導引；全 6 套陣法底部新增精簡「解符要訣」規則條。
+- **P0｜多分類問題選單與一鍵複製完整神諭報告（`RunesPanel.tsx`、`runesEngine.ts`）**：
+  - 導入 5 分頁白話問題選單（此陣推薦、事業財運、感情人際、抉擇方向、內心覺察）降低提問門檻。
+  - 新增 `buildRuneReadingCopyText` 與「複製解盤報告」一鍵匯出功能，完整包含各符位正逆與古詩、三組 Ætt 分布、雙符組合神諭與行動清單。
+- **P1｜零依賴古北歐語音朗讀與綁定符文工坊連動（`runesEngine.ts`、`RunesPanel.tsx`、`BindruneStudio.tsx`、`StudioAppClient.tsx`）**：
+  - 借鏡 `evoluteur/rune-reading` 建立 24 符擬音發音與 IPA 音標表（`RUNE_PRONUNCIATION_MAP`），於占卜檢視器與 24 符圖鑑提供瀏覽器原生 Web Speech API 發音按鈕（免靜態音檔）。
+  - 打通「占卜 → 鑄造護符」閉環：抽石結果區新增「以本局關鍵符文鑄造專屬綁定符文」按鈕，自動篩選本局正位／對稱核心符文並無縫跳轉帶入 `BindruneStudio`。
+- **P2｜擴充「奧丁九界之陣（9 符）」與「北歐拋擲符布（5 符）」（`tarotRunes.ts`、`runesEngine.ts`、`RunesPanel.tsx`）**：
+  - 新增 3×3 九宮格 `nine_worlds`（過去／現在／未來 × 內在／現實／顯化）與圓形符布 `casting_cloth`（確定性防重疊極座標落點＋傾角＋內／中／外三環自動分層）。
+
 ## [v12.69] — 整合人際關係十字陣、榮格心靈牌陣（22大牌）與實戰解牌規則條 (`12.1.59`)
 
 - **升級「人際關係十字陣（6 張）」真實十字排盤與阻礙判讀（`tarotEngine.ts`、`tarotPositionReadingDB.ts`、`TarotSpreadTable.tsx`、`tarotHelpers.tsx`）**：

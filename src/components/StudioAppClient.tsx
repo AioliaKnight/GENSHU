@@ -1357,6 +1357,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                       : undefined
                   }
                   userName={form.name.trim() || undefined}
+                  onOpenBindrune={() => handleNavigate("bindrune")}
                 />
               ) : analysis ? (
                 <>

@@ -13,10 +13,12 @@ import type {
 } from "@/lib/types";
 import {
   buildChiseledRunePaths,
+  buildRuneReadingCopyText,
   castRunes,
   decodeRunesToLatin,
   ELDER_FUTHARK_24,
   evaluateManualRunes,
+  RUNE_PRONUNCIATION_MAP,
   RUNE_SPREAD_META,
   transliterateToRunes,
   type RunicDialect,
@@ -28,17 +30,23 @@ import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import {
   ArrowLeftRight,
   BookOpen,
+  Check,
   Compass,
+  Copy,
   Dices,
   Hand,
   Hash,
   History,
   Languages,
+  LayoutGrid,
   RotateCw,
+  Rows3,
   Scale,
   Search,
   ShieldCheck,
   Sparkles,
+  Volume2,
+  Wand2,
   X,
 } from "lucide-react";
 
@@ -49,6 +57,95 @@ const SAMPLE_RUNE_QUESTIONS = [
   "選項 A（穩守升級）vs 選項 B（跨界開新局），哪條路更順？",
   "此刻最需要我看清的核心盲點與行動密碼是什麼？",
 ];
+
+type RuneQuestionTabId = "recommended" | "career" | "love" | "choice" | "inner";
+
+const RUNE_SPREAD_RECOMMENDED_QUESTIONS: Record<RuneSpreadId, string[]> = {
+  single: [
+    "此刻最需要我看清的核心盲點與行動密碼是什麼？",
+    "今天這件事我該採取什麼心態與節奏最順？",
+    "目前卡住的關鍵，破局的第一步是什麼？",
+  ],
+  norns: [
+    "這個合作案或專案，接下來三個月該如何破局？",
+    "這件事從過去累積到現在，未來會走向哪裡？",
+    "我目前的財務與事業節奏，接下來一季的演變趨勢？",
+  ],
+  cross: [
+    "這個目標目前的阻力、助力、底層因果與最終落點？",
+    "這段合作或關係卡住的真正原因與破局關鍵？",
+    "我現在最想推進的計畫，整體成敗關鍵是什麼？",
+  ],
+  choice_two: [
+    "選項 A（穩守升級）與選項 B（跨界開新局）各自的過程與結果怎麼選？",
+    "選項 A（主動表態）與選項 B（先觀望蓄勢）哪條路更有利？",
+    "選項 A（接受邀約）與選項 B（婉拒保留餘裕）哪個發展更穩？",
+  ],
+  nine_worlds: [
+    "接下來半年我在事業、財務與內在成長的全景演變？",
+    "這個重要人生轉折，從過去根源到未來顯化的完整佈局？",
+    "這段長期關係或創業藍圖，內外九宮位的深層局勢？",
+  ],
+  casting_cloth: [
+    "請古弗薩克符布映照我近期最核心的機運與外緣變數？",
+    "目前圍繞在這件事周遭，什麼是真正核心、什麼只是外部雜訊？",
+    "我接下來一個月該守住哪個核心、避開哪個外圍干擾？",
+  ],
+};
+
+const RUNE_QUESTION_CATEGORIES: { id: Exclude<RuneQuestionTabId, "recommended">; label: string; questions: string[] }[] = [
+  {
+    id: "career",
+    label: "事業財運",
+    questions: [
+      "這個合作案或專案，接下來三個月該如何破局？",
+      "近期工作與收入的阻力在哪裡，該怎麼放大優勢？",
+      "我目前適合擴張進攻，還是先穩固基本盤？",
+    ],
+  },
+  {
+    id: "love",
+    label: "感情人際",
+    questions: [
+      "我與對方目前的互動張力與後續發展趨勢？",
+      "這段重要人際或夥伴關係裡，我忽略了什麼關鍵訊號？",
+      "該怎麼調整相處界線，讓彼此更有默契？",
+    ],
+  },
+  {
+    id: "choice",
+    label: "抉擇方向",
+    questions: [
+      "選項 A（穩守升級）與選項 B（跨界開新局）各自的過程與結果怎麼選？",
+      "現在該果斷止損轉向，還是再給這件事一次機會？",
+      "兩個機會同時出現時，哪一條更符合我的長線資源？",
+    ],
+  },
+  {
+    id: "inner",
+    label: "內心覺察",
+    questions: [
+      "此刻最需要我看清的核心盲點與行動密碼是什麼？",
+      "最近讓我猶豫或內耗的深層根源是什麼？",
+      "我身上有哪些還沒善用的天賦，可以幫我走出低潮？",
+    ],
+  },
+];
+
+const RUNE_CHOICE_PRESETS: { label: string; a: string; b: string }[] = [
+  { label: "穩守 vs 跨界", a: "穩守現況升級", b: "跨界開創新局" },
+  { label: "表態 vs 觀望", a: "主動溝通表態", b: "暫緩觀望蓄勢" },
+  { label: "接受 vs 婉拒", a: "接受此邀約", b: "婉拒另覓機會" },
+];
+
+const RUNE_SPREAD_RULE_NOTES: Record<RuneSpreadId, string> = {
+  single: "單符直指核心；24 符中僅 15 符具 Merkstave 逆位，其餘 9 枚對稱符永遠以正統能量顯化。",
+  norns: "由左至右依序讀：烏爾德（過去因）→ 薇兒丹蒂（現在軸）→ 詩蔻蒂（未來果）；可對照三組 Ætt 能量移轉。",
+  cross: "先讀中央 #1 現況核心，再對照左 #2 阻力與右 #3 助力，最後由下 #4 底層因果貫穿至頂 #5 最終走向。",
+  choice_two: "抽前先鎖定 A／B 選項：底中 #1 現狀分岔左翼 #2→#3（A 過程與結果）與右翼 #4→#5（B 過程與結果）。",
+  nine_worlds: "直欄看時間（過去／現在／未來），橫列看層次（內在／現實／顯化），正中 #5 為整局樞紐核心。",
+  casting_cloth: "依北歐傳統符布法則：越靠近圓心（內環核心）影響越直接，中環為近期運作，外環為環境氛圍與背景條件。",
+};
 
 const AETT_ORDER: { key: RuneAett; subtitle: string; tone: string }[] = [
   { key: "弗雷亞之組", subtitle: "第一組（1–8）· 財富・資源・開創顯化", tone: "tone-gold" },
@@ -179,12 +276,14 @@ export function RunesPanel({
   numerology,
   baziXiYong,
   userName,
+  onOpenBindrune,
 }: {
   birthRune?: BirthRuneProfile;
   numerology?: NumerologyProfile;
   baziXiYong?: ElementName[];
   baziWeakElements?: ElementName[];
   userName?: string;
+  onOpenBindrune?: () => void;
 }) {
   const [subTab, setSubTab] = useState<RunesSubTab>("oracle");
 
@@ -207,13 +306,105 @@ export function RunesPanel({
   const [selectedIdx, setSelectedIdx] = useState<number>(0);
   const [history, setHistory] = useState<RuneSpreadResult[]>([]);
 
-  // Manual Physical Stone Picking State
+  // Enhanced UI State: Layout toggle, question tabs, choice lock, copy & speech feedback
+  const [layoutMode, setLayoutMode] = useState<"authentic" | "linear">("authentic");
+  const [questionTab, setQuestionTab] = useState<RuneQuestionTabId>("recommended");
+  const [choiceOptA, setChoiceOptA] = useState("穩守現況升級");
+  const [choiceOptB, setChoiceOptB] = useState("跨界開創新局");
+  const [copiedReport, setCopiedReport] = useState(false);
+  const [speechSupported, setSpeechSupported] = useState(false);
+  const [speakingRuneId, setSpeakingRuneId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setSpeechSupported(typeof window !== "undefined" && "speechSynthesis" in window);
+  }, []);
+
+  const speakRuneName = (rune: RuneDefinition) => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const pron = RUNE_PRONUNCIATION_MAP[rune.id];
+      const utter = new SpeechSynthesisUtterance(pron?.speechText || rune.nameEn);
+      utter.lang = "en-US";
+      utter.rate = 0.85;
+      utter.onstart = () => setSpeakingRuneId(rune.id);
+      utter.onend = () => setSpeakingRuneId(null);
+      utter.onerror = () => setSpeakingRuneId(null);
+      window.speechSynthesis.speak(utter);
+    } catch {
+      setSpeakingRuneId(null);
+    }
+  };
+
+  const handleCopyReport = async () => {
+    if (!result) return;
+    const text = buildRuneReadingCopyText(result);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedReport(true);
+      window.setTimeout(() => setCopiedReport(false), 2600);
+    } catch {
+      // Fallback textarea copy
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      setCopiedReport(true);
+      window.setTimeout(() => setCopiedReport(false), 2600);
+    }
+  };
+
+  const handleCraftBindruneFromReading = () => {
+    if (!result) return;
+    // Pick up to 3 core upright / symmetrical runes (fallback to first 3 drawn if all reversed)
+    const preferred = result.drawn
+      .filter((d) => d.orientation !== "逆位")
+      .map((d) => d.rune.id);
+    const uniquePreferred = Array.from(new Set(preferred)).slice(0, 3);
+    const chosenIds =
+      uniquePreferred.length >= 2
+        ? uniquePreferred
+        : Array.from(new Set(result.drawn.map((d) => d.rune.id))).slice(0, 3);
+    const title = `${result.spreadName.split("（")[0]}・專屬守護符印`;
+
+    if (typeof window !== "undefined") {
+      try {
+        window.sessionStorage.setItem(
+          "mingli_bindrune_prefill_v1",
+          JSON.stringify({ runeIds: chosenIds, title })
+        );
+      } catch {
+        // Ignore storage errors
+      }
+    }
+    if (onOpenBindrune) {
+      onOpenBindrune();
+    } else if (typeof window !== "undefined") {
+      window.location.href = `/?tab=bindrune&runes=${encodeURIComponent(chosenIds.join(","))}`;
+    }
+  };
+
+  const syncChoiceQuestion = (nextA: string, nextB: string) => {
+    setChoiceOptA(nextA);
+    setChoiceOptB(nextB);
+    const aTxt = nextA.trim() || "方案 A";
+    const bTxt = nextB.trim() || "方案 B";
+    setQuestion(`選項 A（${aTxt}）與選項 B（${bTxt}）各自的過程與結果怎麼選？`);
+  };
+
+  // Manual Physical Stone Picking State (9 defaults to cover Odin's Nine)
   const [manualPicks, setManualPicks] = useState<Array<{ runeId: string; reversed: boolean }>>([
     { runeId: "fehu", reversed: false },
     { runeId: "ansuz", reversed: false },
     { runeId: "sowilo", reversed: false },
     { runeId: "raidho", reversed: false },
     { runeId: "othala", reversed: false },
+    { runeId: "algiz", reversed: false },
+    { runeId: "jera", reversed: false },
+    { runeId: "tiwaz", reversed: false },
+    { runeId: "dagaz", reversed: false },
   ]);
   const [activeManualSlot, setActiveManualSlot] = useState<number>(0);
 
@@ -458,8 +649,8 @@ export function RunesPanel({
               </div>
             </div>
 
-            {/* 4 Spread Buttons */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+            {/* 6 Spread Buttons (including Odin's Nine & Casting Cloth) */}
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
               {(
                 Object.entries(RUNE_SPREAD_META) as [
                   RuneSpreadId,
@@ -495,18 +686,94 @@ export function RunesPanel({
               ))}
             </div>
 
-            {/* Sample Question Chips */}
-            <div className="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
-              {SAMPLE_RUNE_QUESTIONS.map((q) => (
+            {/* Pre-Draw Option A / B Lock Panel for choice_two */}
+            {spreadId === "choice_two" && (
+              <div className="rounded-xl p-3 sm:p-3.5 surface-elevated border border-[var(--accent-gold)]/45 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-bold tone-gold flex items-center gap-1.5">
+                    <Scale className="w-3.5 h-3.5" />
+                    抽石前先鎖定選項 A / B（避免抽完心裡對調）
+                  </span>
+                  <div className="flex flex-wrap gap-1">
+                    {RUNE_CHOICE_PRESETS.map((p) => (
+                      <button
+                        key={p.label}
+                        type="button"
+                        onClick={() => syncChoiceQuestion(p.a, p.b)}
+                        className="text-[10.5px] px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] cursor-pointer"
+                      >
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <input
+                    type="text"
+                    value={choiceOptA}
+                    onChange={(e) => syncChoiceQuestion(e.target.value, choiceOptB)}
+                    placeholder="輸入選項 A（例如：留在原團隊）"
+                    className="rounded-lg px-3 py-1.5 text-xs mingli-field"
+                  />
+                  <input
+                    type="text"
+                    value={choiceOptB}
+                    onChange={(e) => syncChoiceQuestion(choiceOptA, e.target.value)}
+                    placeholder="輸入選項 B（例如：跨界接新案）"
+                    className="rounded-lg px-3 py-1.5 text-xs mingli-field"
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* Multi-Category Plain-Language Question Menu */}
+            <div className="space-y-2">
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                 <button
-                  key={q}
                   type="button"
-                  onClick={() => setQuestion(q)}
-                  className="text-[11px] px-2.5 py-1 rounded-full surface-elevated text-[var(--text-muted)] hover:text-[var(--accent-gold)] shrink-0 cursor-pointer"
+                  onClick={() => setQuestionTab("recommended")}
+                  className={`text-[11px] px-2.5 py-1 rounded-full font-semibold shrink-0 cursor-pointer border transition-colors ${
+                    questionTab === "recommended"
+                      ? "pill-gold border-[var(--accent-gold)]/50"
+                      : "surface-elevated border-transparent text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                  }`}
                 >
-                  範例：{q}
+                  此陣推薦
                 </button>
-              ))}
+                {RUNE_QUESTION_CATEGORIES.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setQuestionTab(cat.id)}
+                    className={`text-[11px] px-2.5 py-1 rounded-full font-semibold shrink-0 cursor-pointer border transition-colors ${
+                      questionTab === cat.id
+                        ? "pill-gold border-[var(--accent-gold)]/50"
+                        : "surface-elevated border-transparent text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {(questionTab === "recommended"
+                  ? RUNE_SPREAD_RECOMMENDED_QUESTIONS[spreadId]
+                  : RUNE_QUESTION_CATEGORIES.find((c) => c.id === questionTab)?.questions || []
+                ).map((q) => (
+                  <button
+                    key={q}
+                    type="button"
+                    onClick={() => setQuestion(q)}
+                    className={`text-[11px] px-2.5 py-1 rounded-full border cursor-pointer transition-colors text-left ${
+                      question.trim() === q
+                        ? "pill-cinnabar border-[var(--accent-cinnabar)]/50 font-semibold"
+                        : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    {q}
+                  </button>
+                ))}
+              </div>
             </div>
 
             {/* Mode A: Random CSPRNG Casting */}
@@ -682,10 +949,46 @@ export function RunesPanel({
                       {result.spreadName}
                     </h4>
                     <div className="text-[11px] text-[var(--text-muted)] font-mono mt-0.5">
-                      抽石編號：{result.seed} · {result.castTime} · 點擊任一符文石切換深度解碼
+                      抽石編號：{result.seed} · {result.castTime} · 點擊任一符石或按 ← / → 鍵切位
                     </div>
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
+                    {result.spreadId !== "single" && (
+                      <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-[11px]">
+                        <button
+                          type="button"
+                          onClick={() => setLayoutMode("authentic")}
+                          className={`inline-flex items-center gap-1 px-2 py-1 rounded-md font-semibold cursor-pointer ${
+                            layoutMode === "authentic" ? "btn-imperial" : "text-[var(--text-muted)]"
+                          }`}
+                        >
+                          <LayoutGrid className="w-3 h-3" />
+                          實景排陣
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setLayoutMode("linear")}
+                          className={`inline-flex items-center gap-1 px-2 py-1 rounded-md font-semibold cursor-pointer ${
+                            layoutMode === "linear" ? "btn-imperial" : "text-[var(--text-muted)]"
+                          }`}
+                        >
+                          <Rows3 className="w-3 h-3" />
+                          橫排檢視
+                        </button>
+                      </div>
+                    )}
+                    <button
+                      type="button"
+                      onClick={handleCopyReport}
+                      className={`inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg border font-semibold cursor-pointer transition-colors ${
+                        copiedReport
+                          ? "pill-jade border-[var(--accent-jade)]/50"
+                          : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
+                      }`}
+                    >
+                      {copiedReport ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedReport ? "已複製報告" : "複製解盤報告"}
+                    </button>
                     <span className="font-mono font-bold text-lg tone-gold">
                       {result.overallScore} 分
                     </span>
@@ -705,9 +1008,14 @@ export function RunesPanel({
                   </div>
                 </div>
 
-                {/* Single-Row Horizontal Stones Tray */}
-                <div className="flex flex-nowrap overflow-x-auto sm:justify-center gap-3 pb-2 px-1 no-scrollbar">
-                  {result.drawn.map((item, idx) => {
+                {/* Authentic Geometric Spread Formations & Linear Fallback */}
+                {(() => {
+                  const renderStoneCard = (
+                    idx: number,
+                    opts?: { compact?: boolean; tag?: { text: string; toneClass: string } }
+                  ) => {
+                    const item = result.drawn[idx];
+                    if (!item) return null;
                     const isSelected = idx === selectedIdx;
                     const oriClass =
                       item.orientation === "逆位"
@@ -720,34 +1028,247 @@ export function RunesPanel({
                         key={`${item.rune.id}-${idx}`}
                         type="button"
                         onClick={() => setSelectedIdx(idx)}
-                        className={`w-[128px] sm:w-[146px] shrink-0 rounded-2xl p-3 flex flex-col items-center gap-2 transition-all cursor-pointer border text-center ${
+                        className={`${
+                          opts?.compact
+                            ? "w-[104px] sm:w-[126px] p-2 gap-1.5"
+                            : "w-[122px] sm:w-[142px] p-2.5 sm:p-3 gap-1.5 sm:gap-2"
+                        } shrink-0 rounded-2xl flex flex-col items-center transition-all cursor-pointer border text-center ${
                           isSelected
                             ? "surface-card border-[var(--accent-cinnabar)] ring-2 ring-[var(--accent-cinnabar)]/25"
                             : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                         }`}
                       >
-                        <span className="text-[10.5px] font-bold text-[var(--text-muted)] line-clamp-1">
+                        {opts?.tag && (
+                          <span className={`text-[9.5px] px-2 py-0.5 rounded-full font-bold leading-none ${opts.tag.toneClass}`}>
+                            {opts.tag.text}
+                          </span>
+                        )}
+                        <span className="text-[10.5px] font-bold text-[var(--text-muted)] line-clamp-1 w-full">
                           {item.positionLabel}
                         </span>
                         <CarvedRuneStone
                           rune={item.rune}
                           orientation={item.orientation}
-                          size="md"
+                          size={opts?.compact ? "sm" : "md"}
                           selected={isSelected}
                         />
-                        <div className="space-y-1 w-full">
+                        <div className="space-y-0.5 w-full">
                           <div className="font-serif-editorial font-bold text-xs truncate">
                             {item.rune.nameZh.split("（")[0]}
                           </div>
                           <span
-                            className={`inline-block text-[10.5px] px-2 py-0.5 rounded-full font-bold ${oriClass}`}
+                            className={`inline-block text-[10px] px-2 py-0.5 rounded-full font-bold ${oriClass}`}
                           >
                             {item.orientation}
                           </span>
                         </div>
                       </button>
                     );
-                  })}
+                  };
+
+                  if (layoutMode === "authentic" && result.spreadId === "norns" && result.drawn.length >= 3) {
+                    return (
+                      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 py-1">
+                        {renderStoneCard(0, { tag: { text: "過去・烏爾德", toneClass: "pill-gold" } })}
+                        <span className="hidden sm:inline font-serif-editorial text-lg tone-gold opacity-70">→</span>
+                        {renderStoneCard(1, { tag: { text: "現在・薇兒丹蒂", toneClass: "pill-cinnabar" } })}
+                        <span className="hidden sm:inline font-serif-editorial text-lg tone-gold opacity-70">→</span>
+                        {renderStoneCard(2, { tag: { text: "未來・詩蔻蒂", toneClass: "pill-jade" } })}
+                      </div>
+                    );
+                  }
+
+                  if (layoutMode === "authentic" && result.spreadId === "cross" && result.drawn.length >= 5) {
+                    return (
+                      <div className="relative max-w-[560px] mx-auto py-2">
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute left-1/2 top-8 bottom-8 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-[var(--accent-gold)]/40 to-transparent"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute top-1/2 left-8 right-8 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-[var(--accent-gold)]/40 to-transparent"
+                        />
+                        <div className="relative grid grid-cols-3 gap-2 sm:gap-4 items-center justify-items-center">
+                          <div className="col-start-2 row-start-1">{renderStoneCard(4, { compact: true, tag: { text: "最終走向", toneClass: "pill-jade" } })}</div>
+                          <div className="col-start-1 row-start-2">{renderStoneCard(1, { compact: true, tag: { text: "外在阻力", toneClass: "pill-cinnabar" } })}</div>
+                          <div className="col-start-2 row-start-2">{renderStoneCard(0, { compact: true, tag: { text: "現狀核心", toneClass: "pill-gold" } })}</div>
+                          <div className="col-start-3 row-start-2">{renderStoneCard(2, { compact: true, tag: { text: "內在助力", toneClass: "pill-indigo" } })}</div>
+                          <div className="col-start-2 row-start-3">{renderStoneCard(3, { compact: true, tag: { text: "底層因果", toneClass: "surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)]" } })}</div>
+                        </div>
+                      </div>
+                    );
+                  }
+
+                  if (layoutMode === "authentic" && result.spreadId === "choice_two" && result.drawn.length >= 5) {
+                    const mA = result.question.match(/選項\s*A[（(「]([^）)」]+)[）)」]/);
+                    const mB = result.question.match(/選項\s*B[（(「]([^）)」]+)[）)」]/);
+                    const optATitle = mA?.[1] ? `選項 A：${mA[1]}` : "左翼・選項 A 路徑";
+                    const optBTitle = mB?.[1] ? `選項 B：${mB[1]}` : "右翼・選項 B 路徑";
+                    return (
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between gap-2 max-w-[700px] mx-auto px-2 text-[11px] font-bold">
+                          <span className="px-2.5 py-1 rounded-full pill-jade truncate max-w-[46%]">↖ {optATitle}</span>
+                          <span className="px-2.5 py-1 rounded-full pill-indigo truncate max-w-[46%]">{optBTitle} ↗</span>
+                        </div>
+                        <div className="hidden sm:block relative max-w-[720px] mx-auto py-1">
+                          <svg
+                            aria-hidden="true"
+                            viewBox="0 0 720 420"
+                            preserveAspectRatio="none"
+                            className="pointer-events-none absolute inset-0 w-full h-full opacity-45"
+                          >
+                            <polyline points="360,350 230,210 95,75" fill="none" stroke="var(--accent-jade)" strokeWidth="2" strokeDasharray="6 5" />
+                            <polyline points="360,350 490,210 625,75" fill="none" stroke="var(--accent-cyan)" strokeWidth="2" strokeDasharray="6 5" />
+                          </svg>
+                          <div className="relative space-y-3">
+                            <div className="flex items-start justify-between px-2">
+                              {renderStoneCard(2, { compact: true, tag: { text: "路徑 A・結果", toneClass: "pill-jade" } })}
+                              {renderStoneCard(4, { compact: true, tag: { text: "路徑 B・結果", toneClass: "pill-indigo" } })}
+                            </div>
+                            <div className="flex items-start justify-between px-16 md:px-24">
+                              {renderStoneCard(1, { compact: true, tag: { text: "路徑 A・過程", toneClass: "pill-jade" } })}
+                              {renderStoneCard(3, { compact: true, tag: { text: "路徑 B・過程", toneClass: "pill-indigo" } })}
+                            </div>
+                            <div className="flex justify-center">
+                              {renderStoneCard(0, { compact: true, tag: { text: "V 字起點・現況", toneClass: "pill-gold" } })}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="sm:hidden space-y-2.5 max-w-[340px] mx-auto">
+                          <div className="grid grid-cols-2 gap-2.5 justify-items-center">
+                            {renderStoneCard(2, { compact: true, tag: { text: "A 結果", toneClass: "pill-jade" } })}
+                            {renderStoneCard(4, { compact: true, tag: { text: "B 結果", toneClass: "pill-indigo" } })}
+                          </div>
+                          <div className="grid grid-cols-2 gap-2.5 justify-items-center px-3">
+                            {renderStoneCard(1, { compact: true, tag: { text: "A 過程", toneClass: "pill-jade" } })}
+                            {renderStoneCard(3, { compact: true, tag: { text: "B 過程", toneClass: "pill-indigo" } })}
+                          </div>
+                          <div className="flex justify-center">
+                            {renderStoneCard(0, { compact: true, tag: { text: "V 字起點", toneClass: "pill-gold" } })}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  }
+
+                  if (layoutMode === "authentic" && result.spreadId === "nine_worlds" && result.drawn.length >= 9) {
+                    return (
+                      <div className="max-w-[540px] mx-auto space-y-2 py-1">
+                        <div className="grid grid-cols-3 gap-2 text-center text-[11px] font-bold text-[var(--text-muted)]">
+                          <span>過去軸</span>
+                          <span className="tone-gold">現在軸</span>
+                          <span className="tone-jade">未來軸</span>
+                        </div>
+                        <div className="grid grid-cols-3 gap-2 sm:gap-3 justify-items-center">
+                          {result.drawn.slice(0, 9).map((_, i) =>
+                            renderStoneCard(i, {
+                              compact: true,
+                              tag:
+                                i === 4
+                                  ? { text: "九界樞紐", toneClass: "pill-cinnabar" }
+                                  : i === 8
+                                  ? { text: "最終顯化", toneClass: "pill-jade" }
+                                  : undefined,
+                            })
+                          )}
+                        </div>
+                      </div>
+                    );
+                  }
+
+                  if (layoutMode === "authentic" && result.spreadId === "casting_cloth" && result.drawn.length >= 5) {
+                    return (
+                      <div className="space-y-2.5">
+                        <div className="relative mx-auto w-[310px] h-[310px] sm:w-[400px] sm:h-[400px] rounded-full surface-elevated border-2 border-[var(--accent-gold)]/55 shadow-inner overflow-hidden">
+                          {/* Concentric Casting Cloth Rings */}
+                          <div className="pointer-events-none absolute inset-[14%] rounded-full border border-dashed border-[var(--accent-gold)]/40" />
+                          <div className="pointer-events-none absolute inset-[33%] rounded-full border border-dashed border-[var(--accent-cinnabar)]/45" />
+                          <div className="pointer-events-none absolute left-1/2 top-3 bottom-3 w-px -translate-x-1/2 bg-[var(--border-subtle)]/60" />
+                          <div className="pointer-events-none absolute top-1/2 left-3 right-3 h-px -translate-y-1/2 bg-[var(--border-subtle)]/60" />
+                          <span className="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 text-[9.5px] font-bold text-[var(--text-muted)] bg-[var(--bg-surface)]/80 px-1.5 rounded">
+                            外環環境
+                          </span>
+                          <span className="pointer-events-none absolute top-[17%] left-1/2 -translate-x-1/2 text-[9.5px] font-bold tone-gold bg-[var(--bg-surface)]/80 px-1.5 rounded">
+                            中環運作
+                          </span>
+                          <span className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[9.5px] font-bold tone-cinnabar opacity-65">
+                            內環核心
+                          </span>
+
+                          {result.drawn.map((item, idx) => {
+                            const isSelected = idx === selectedIdx;
+                            const x = item.clothX ?? 50;
+                            const y = item.clothY ?? 50;
+                            const angle = item.clothAngle ?? 0;
+                            return (
+                              <button
+                                key={`cloth-${item.rune.id}-${idx}`}
+                                type="button"
+                                onClick={() => setSelectedIdx(idx)}
+                                style={{
+                                  left: `${x}%`,
+                                  top: `${y}%`,
+                                  transform: `translate(-50%, -50%) rotate(${angle}deg)`,
+                                }}
+                                title={`${item.positionLabel}：${item.rune.nameZh}（${item.orientation}）`}
+                                className={`absolute cursor-pointer transition-transform duration-200 hover:scale-110 focus:outline-none ${
+                                  isSelected ? "z-30 scale-110" : "z-10"
+                                }`}
+                              >
+                                <div className="flex flex-col items-center gap-0.5">
+                                  <CarvedRuneStone
+                                    rune={item.rune}
+                                    orientation={item.orientation}
+                                    size="sm"
+                                    selected={isSelected}
+                                  />
+                                  <span
+                                    className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold whitespace-nowrap shadow ${
+                                      isSelected
+                                        ? "bg-[var(--accent-cinnabar)] text-white"
+                                        : "bg-[#181714]/88 text-[#ece7de]"
+                                    }`}
+                                  >
+                                    #{idx + 1} {item.rune.nameZh.split("（")[0]}
+                                  </span>
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        <div className="flex flex-wrap justify-center gap-1.5 text-[10.5px] text-[var(--text-muted)]">
+                          {result.drawn.map((item, idx) => (
+                            <button
+                              key={`cloth-chip-${idx}`}
+                              type="button"
+                              onClick={() => setSelectedIdx(idx)}
+                              className={`px-2 py-0.5 rounded-full cursor-pointer border ${
+                                idx === selectedIdx
+                                  ? "pill-cinnabar border-[var(--accent-cinnabar)]/50 font-bold"
+                                  : "surface-elevated border-[var(--border-subtle)]"
+                              }`}
+                            >
+                              #{idx + 1} {item.rune.glyph} {item.rune.nameZh.split("（")[0]}（{item.clothRing || "核心"}）
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  }
+
+                  // Default / Single / Linear Horizontal Tray
+                  return (
+                    <div className="flex flex-nowrap overflow-x-auto sm:justify-center gap-3 pb-2 px-1 no-scrollbar">
+                      {result.drawn.map((_, idx) => renderStoneCard(idx))}
+                    </div>
+                  );
+                })()}
+
+                {/* Spread Reading Rule Strip */}
+                <div className="surface-elevated rounded-xl px-3.5 py-2 border border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)] leading-relaxed flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center">
+                  <span className="font-bold tone-gold">解符要訣</span>
+                  <span>{RUNE_SPREAD_RULE_NOTES[result.spreadId]}</span>
                 </div>
 
                 {/* Two-Choice A vs B Live Showdown Bar */}
@@ -835,21 +1356,43 @@ export function RunesPanel({
                             {focusedItem.rune.aett} ｜ {focusedItem.rune.element}象
                           </div>
                         </div>
-                        <span
-                          className={`text-xs px-3 py-1 rounded-full font-bold ${
-                            focusedItem.orientation === "逆位"
-                              ? "pill-cinnabar"
-                              : focusedItem.orientation === "對稱不可逆"
-                              ? "pill-jade"
-                              : "pill-gold"
-                          }`}
-                        >
+                        <div className="flex items-center gap-2 flex-wrap">
+                          {speechSupported && (
+                            <button
+                              type="button"
+                              onClick={() => speakRuneName(focusedItem.rune)}
+                              className={`inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full border font-semibold cursor-pointer transition-colors ${
+                                speakingRuneId === focusedItem.rune.id
+                                  ? "pill-indigo border-[var(--accent-cyan)]/60"
+                                  : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
+                              }`}
+                              title={`朗讀古北歐發音 ${RUNE_PRONUNCIATION_MAP[focusedItem.rune.id]?.phonetic || ""}`}
+                            >
+                              <Volume2 className="w-3.5 h-3.5" />
+                              <span>
+                                {speakingRuneId === focusedItem.rune.id ? "朗讀中..." : "聽發音"}
+                                {RUNE_PRONUNCIATION_MAP[focusedItem.rune.id]?.phonetic
+                                  ? ` ${RUNE_PRONUNCIATION_MAP[focusedItem.rune.id].phonetic}`
+                                  : ""}
+                              </span>
+                            </button>
+                          )}
+                          <span
+                            className={`text-xs px-3 py-1 rounded-full font-bold ${
+                              focusedItem.orientation === "逆位"
+                                ? "pill-cinnabar"
+                                : focusedItem.orientation === "對稱不可逆"
+                                ? "pill-jade"
+                                : "pill-gold"
+                            }`}
+                          >
                           {focusedItem.orientation === "逆位"
                             ? "Merkstave 逆位"
                             : focusedItem.orientation === "對稱不可逆"
                             ? "對稱不可逆（9 符正統規則）"
                             : "正位顯化"}
-                        </span>
+                          </span>
+                        </div>
                       </div>
 
                       <div className="flex flex-wrap gap-1.5">
@@ -979,6 +1522,18 @@ export function RunesPanel({
                         </li>
                       ))}
                     </ul>
+                  </div>
+
+                  {/* Direct Bridge to Bindrune Studio */}
+                  <div className="pt-2 border-t border-[var(--border-subtle)]">
+                    <button
+                      type="button"
+                      onClick={handleCraftBindruneFromReading}
+                      className="w-full py-2.5 px-3.5 rounded-xl btn-imperial font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.99]"
+                    >
+                      <Wand2 className="w-3.5 h-3.5" />
+                      以本局關鍵符文鑄造專屬綁定符文（Bindrune）→
+                    </button>
                   </div>
                 </div>
               </section>
@@ -1111,11 +1666,24 @@ export function RunesPanel({
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                 <CarvedRuneStone rune={lexiconRune} size="md" selected />
                 <div className="space-y-1.5 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <h4 className="text-lg font-serif-editorial font-bold text-[var(--text-main)]">
                       #{String(lexiconRune.index).padStart(2, "0")} {lexiconRune.glyph}{" "}
                       {lexiconRune.nameEn} · {lexiconRune.nameZh}
                     </h4>
+                    {speechSupported && (
+                      <button
+                        type="button"
+                        onClick={() => speakRuneName(lexiconRune)}
+                        className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] font-semibold cursor-pointer"
+                      >
+                        <Volume2 className="w-3.5 h-3.5 tone-gold" />
+                        <span>
+                          {speakingRuneId === lexiconRune.id ? "朗讀中..." : "古北歐發音"}{" "}
+                          {RUNE_PRONUNCIATION_MAP[lexiconRune.id]?.phonetic || ""}
+                        </span>
+                      </button>
+                    )}
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
                     <span className="px-2 py-0.5 rounded-full pill-gold font-semibold">

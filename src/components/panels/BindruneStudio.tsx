@@ -225,6 +225,51 @@ export function BindruneStudio({
     if (clean) setLatinNameInput(clean);
   }, [englishName]);
 
+  // Hydrate runes passed from RunesPanel oracle reading ("以本局關鍵符文鑄造綁定符文")
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const validIds = new Set(ELDER_FUTHARK_24.map((r) => r.id));
+    let incomingIds: string[] = [];
+    let incomingTitle = "";
+
+    try {
+      const raw = window.sessionStorage.getItem("mingli_bindrune_prefill_v1");
+      if (raw) {
+        const parsed = JSON.parse(raw) as { runeIds?: string[]; title?: string };
+        if (Array.isArray(parsed.runeIds)) {
+          incomingIds = parsed.runeIds.filter((id) => validIds.has(id)).slice(0, 4);
+        }
+        if (typeof parsed.title === "string") {
+          incomingTitle = parsed.title.trim();
+        }
+        window.sessionStorage.removeItem("mingli_bindrune_prefill_v1");
+      }
+    } catch {
+      // Ignore storage errors
+    }
+
+    if (incomingIds.length === 0) {
+      const params = new URLSearchParams(window.location.search);
+      const qRunes = params.get("runes");
+      if (qRunes) {
+        incomingIds = qRunes
+          .split(",")
+          .map((x) => x.trim().toLowerCase())
+          .filter((id) => validIds.has(id))
+          .slice(0, 4);
+      }
+    }
+
+    if (incomingIds.length > 0) {
+      setSelectedRuneIds(incomingIds);
+      const nextTitle = incomingTitle || "盧恩神諭關鍵護符印";
+      setActiveTitle(nextTitle);
+      setSingleLineText(nextTitle);
+      setDownloadToast(`已載入占卜核心符文（${incomingIds.length} 枚），可直接微調並匯出護符`);
+      window.setTimeout(() => setDownloadToast(null), 4200);
+    }
+  }, []);
+
   const customEval = useMemo(() => evaluateCustomBindrune(selectedRuneIds), [selectedRuneIds]);
   const nameTranslit = useMemo(() => transliterateToElderFuthark(latinNameInput), [latinNameInput]);
 

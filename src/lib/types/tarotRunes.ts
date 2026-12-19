@@ -364,7 +364,7 @@ export interface TarotSpreadResult {
 
 export type RuneAett = "弗雷亞之組" | "海姆達爾之組" | "提爾之組";
 
-export type RuneSpreadId = "single" | "norns" | "cross" | "choice_two";
+export type RuneSpreadId = "single" | "norns" | "cross" | "choice_two" | "nine_worlds" | "casting_cloth";
 
 export interface RuneDefinition {
   index: number; // 1..24
@@ -407,6 +407,10 @@ export interface DrawnRuneItem {
   orientation: "正位" | "逆位" | "對稱不可逆";
   activeKeywords: string[];
   activePlain: string;
+  clothX?: number;
+  clothY?: number;
+  clothAngle?: number;
+  clothRing?: "內環核心" | "中環運作" | "外環環境";
 }
 
 export interface RuneChoiceComparison {

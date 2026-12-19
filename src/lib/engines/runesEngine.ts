@@ -128,6 +128,34 @@ export const RUNE_SPREAD_META: Record<
       { label: "⑤ 選項 B · 最終走向", desc: "選擇 B 的中長期結果" },
     ],
   },
+  nine_worlds: {
+    name: "奧丁九界之陣（9 符）",
+    count: 9,
+    subtitle: "3×3 九宮格全景掃描：過去・現在・未來 × 內在根源・現實運作・最終顯化",
+    slots: [
+      { label: "① 過去・內在根源", desc: "過往經驗留下的深層信念與慣性" },
+      { label: "② 現在・內在狀態", desc: "此刻你內心最真實的渴望與顧慮" },
+      { label: "③ 未來・內在蛻變", desc: "事件推進後你將獲得的心智成長" },
+      { label: "④ 過去・已積籌碼", desc: "過去已經累積完成的資源與條件" },
+      { label: "⑤ 現在・局勢核心", desc: "九宮格正中主軸，眼前最關鍵的能量點" },
+      { label: "⑥ 未來・外在轉機", desc: "接下來即將出現的關鍵變動或助力" },
+      { label: "⑦ 過去・外在遺緒", desc: "過去環境或他人留下的影響脈絡" },
+      { label: "⑧ 現在・現實行動", desc: "當下最值得立刻執行的務實動作" },
+      { label: "⑨ 未來・最終顯化", desc: "九界能量匯聚後最可能的階段成果" },
+    ],
+  },
+  casting_cloth: {
+    name: "北歐拋擲符布（5 符）",
+    count: 5,
+    subtitle: "模擬傳統圓形符布隨機拋擲：依落點距圓心遠近判讀核心、運作與外緣影響",
+    slots: [
+      { label: "第 1 落石", desc: "優先檢視其落點環層（內環最核心、外環偏環境背景）" },
+      { label: "第 2 落石", desc: "與相鄰落石對照元素共振與正逆位方向" },
+      { label: "第 3 落石", desc: "觀察落石傾角與中心距離，辨識能量主次" },
+      { label: "第 4 落石", desc: "檢視外部支援或潛在盲點所在位置" },
+      { label: "第 5 落石", desc: "作為整塊符布的收尾平衡與落地行動密碼" },
+    ],
+  },
 };
 
 function scoreRune(item: DrawnRuneItem): number {
@@ -361,6 +389,30 @@ export function castRunes(input: {
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
 
+  // Deterministic non-overlapping scatter positions for Casting Cloth mode
+  const placedPoints: Array<{ x: number; y: number }> = [];
+  const nextClothPlacement = (idx: number) => {
+    let bestX = 50;
+    let bestY = 50;
+    for (let attempt = 0; attempt < 28; attempt++) {
+      // Polar sampling inside radius 34% so stones stay well inside circular cloth
+      const r = idx === 0 && attempt < 6 ? 4 + rng() * 11 : 10 + Math.sqrt(rng()) * 25;
+      const theta = rng() * Math.PI * 2;
+      const cx = Math.round((50 + Math.cos(theta) * r) * 10) / 10;
+      const cy = Math.round((50 + Math.sin(theta) * r) * 10) / 10;
+      const tooClose = placedPoints.some((pt) => Math.hypot(pt.x - cx, pt.y - cy) < 17);
+      bestX = cx;
+      bestY = cy;
+      if (!tooClose) break;
+    }
+    placedPoints.push({ x: bestX, y: bestY });
+    const dist = Math.hypot(bestX - 50, bestY - 50);
+    const clothRing: DrawnRuneItem["clothRing"] =
+      dist <= 15 ? "內環核心" : dist <= 26 ? "中環運作" : "外環環境";
+    const clothAngle = Math.round((rng() - 0.5) * 44);
+    return { clothX: bestX, clothY: bestY, clothAngle, clothRing };
+  };
+
   const drawn: DrawnRuneItem[] = spread.slots.map((slot, idx) => {
     const rune = pool[idx];
     let orientation: DrawnRuneItem["orientation"] = "正位";
@@ -371,14 +423,22 @@ export function castRunes(input: {
     }
 
     const isRev = orientation === "逆位";
+    const clothMeta = input.spreadId === "casting_cloth" ? nextClothPlacement(idx) : undefined;
     return {
       positionIndex: idx + 1,
-      positionLabel: slot.label,
-      positionDesc: slot.desc,
+      positionLabel: clothMeta ? `${slot.label} · ${clothMeta.clothRing}` : slot.label,
+      positionDesc: clothMeta
+        ? clothMeta.clothRing === "內環核心"
+          ? "落於符布最中央內環，代表此刻最直接、不可迴避的核心主題"
+          : clothMeta.clothRing === "中環運作"
+          ? "落於符布中環，代表正在發酵的行動動能與近期互動過程"
+          : "落於符布外環，代表外在環境氛圍、遠期影響或背景條件"
+        : slot.desc,
       rune,
       orientation,
       activeKeywords: isRev ? rune.merkstaveKeywords : rune.uprightKeywords,
       activePlain: isRev ? rune.merkstavePlain : rune.uprightPlain,
+      ...(clothMeta || {}),
     };
   });
 
@@ -416,14 +476,23 @@ export function evaluateManualRunes(input: {
       ? "逆位"
       : "正位";
     const isRev = orientation === "逆位";
+    const presetCloth = [
+      { clothX: 50, clothY: 48, clothAngle: -6, clothRing: "內環核心" as const },
+      { clothX: 30, clothY: 34, clothAngle: 12, clothRing: "中環運作" as const },
+      { clothX: 70, clothY: 36, clothAngle: -10, clothRing: "中環運作" as const },
+      { clothX: 33, clothY: 69, clothAngle: 14, clothRing: "外環環境" as const },
+      { clothX: 69, clothY: 67, clothAngle: -12, clothRing: "外環環境" as const },
+    ][idx];
+    const clothMeta = input.spreadId === "casting_cloth" ? presetCloth : undefined;
     return {
       positionIndex: idx + 1,
-      positionLabel: slot.label,
+      positionLabel: clothMeta ? `${slot.label} · ${clothMeta.clothRing}` : slot.label,
       positionDesc: slot.desc,
       rune,
       orientation,
       activeKeywords: isRev ? rune.merkstaveKeywords : rune.uprightKeywords,
       activePlain: isRev ? rune.merkstavePlain : rune.uprightPlain,
+      ...(clothMeta || {}),
     };
   });
 
@@ -877,4 +946,101 @@ export function buildChiseledRunePaths(svgPaths: string[], baseWidth = 3.2): str
   });
 
   return out;
+}
+
+
+// =============================================================================
+// 5. Old Norse Phonetic Pronunciation Map (Web Speech API) & Oracle Report Builder
+// =============================================================================
+export const RUNE_PRONUNCIATION_MAP: Record<
+  string,
+  { speechText: string; phonetic: string }
+> = {
+  fehu: { speechText: "Fay-hoo", phonetic: "/ˈfe.hu/" },
+  uruz: { speechText: "Oo-rooz", phonetic: "/ˈuː.ruz/" },
+  thurisaz: { speechText: "Thoo-ree-sahs", phonetic: "/ˈθu.ri.saz/" },
+  ansuz: { speechText: "Ahn-sooz", phonetic: "/ˈan.suz/" },
+  raidho: { speechText: "Rye-thoh", phonetic: "/ˈrai.ðoː/" },
+  kenaz: { speechText: "Kay-nahz", phonetic: "/ˈke.naz/" },
+  gebo: { speechText: "Gay-boh", phonetic: "/ˈɡe.boː/" },
+  wunjo: { speechText: "Woon-yoh", phonetic: "/ˈwun.joː/" },
+  hagalaz: { speechText: "Hah-gah-lahz", phonetic: "/ˈha.ɡa.laz/" },
+  nauthiz: { speechText: "Now-theez", phonetic: "/ˈnau.θiz/" },
+  isa: { speechText: "Ee-sah", phonetic: "/ˈiː.sa/" },
+  jera: { speechText: "Yay-rah", phonetic: "/ˈjeː.ra/" },
+  eihwaz: { speechText: "Eye-wahz", phonetic: "/ˈei.waz/" },
+  perthro: { speechText: "Pair-throh", phonetic: "/ˈper.θroː/" },
+  algiz: { speechText: "Ahl-geez", phonetic: "/ˈal.ɡiz/" },
+  sowilo: { speechText: "Soh-wee-loh", phonetic: "/ˈsoː.wi.loː/" },
+  tiwaz: { speechText: "Tee-wahz", phonetic: "/ˈtiː.waz/" },
+  berkano: { speechText: "Bair-kah-noh", phonetic: "/ˈber.ka.noː/" },
+  ehwaz: { speechText: "Ay-wahz", phonetic: "/ˈe.waz/" },
+  mannaz: { speechText: "Mahn-nahz", phonetic: "/ˈman.naz/" },
+  laguz: { speechText: "Lah-gooz", phonetic: "/ˈla.ɡuz/" },
+  ingwaz: { speechText: "Ing-wahz", phonetic: "/ˈiŋ.ɡwaz/" },
+  dagaz: { speechText: "Dah-gahz", phonetic: "/ˈda.ɡaz/" },
+  othala: { speechText: "Oh-thah-lah", phonetic: "/ˈoː.θa.la/" },
+};
+
+export function buildRuneReadingCopyText(result: RuneSpreadResult): string {
+  const lines: string[] = [
+    `【GENSHU 玄樞・古弗薩克盧恩神諭報告】`,
+    `牌陣：${result.spreadName}`,
+    `占問：${result.question}`,
+    `抽石編號：${result.seed} ｜ 時間：${result.castTime}`,
+    `綜合能量：${result.overallScore} 分（${result.tendency}）｜ 主導符組：${result.dominantAett}`,
+    ``,
+    `一、各符位神諭解碼`,
+  ];
+
+  for (const item of result.drawn) {
+    lines.push(
+      `• ${item.positionLabel}：${item.rune.glyph} ${item.rune.nameEn} ${item.rune.nameZh}（${item.orientation}｜${item.rune.aett}・${item.rune.element}象）`
+    );
+    lines.push(`  關鍵詞：${item.activeKeywords.join("、")}`);
+    lines.push(`  解讀：${item.activePlain}`);
+    lines.push(`  古詩：「${item.rune.runePoem}」`);
+  }
+
+  if (result.choiceComparison) {
+    lines.push(``);
+    lines.push(`二、二選一能量對照`);
+    lines.push(
+      `結論：${result.choiceComparison.verdict}（選項 A ${result.choiceComparison.optionAScore} 分 vs 選項 B ${result.choiceComparison.optionBScore} 分，分差 ${result.choiceComparison.margin}）`
+    );
+    lines.push(`• ${result.choiceComparison.optionASummary}`);
+    lines.push(`• ${result.choiceComparison.optionBSummary}`);
+    lines.push(`• 定調建議：${result.choiceComparison.tieBreakAdvice}`);
+  }
+
+  lines.push(``);
+  lines.push(`三、全陣總論與三組 Ætt 分布`);
+  lines.push(result.synthesisVerdict);
+  lines.push(
+    `三組分布：弗雷亞 ${result.aettCounts["弗雷亞之組"]} ｜ 海姆達爾 ${result.aettCounts["海姆達爾之組"]} ｜ 提爾 ${result.aettCounts["提爾之組"]}`
+  );
+  lines.push(
+    `四象分布：火 ${result.elementCounts["火"]} ｜ 土 ${result.elementCounts["土"]} ｜ 風 ${result.elementCounts["風"]} ｜ 水 ${result.elementCounts["水"]}`
+  );
+
+  if (result.pairSynergies && result.pairSynergies.length > 0) {
+    lines.push(``);
+    lines.push(`四、雙符組合神諭`);
+    for (const syn of result.pairSynergies) {
+      lines.push(`• ${syn.pairLabel}（${syn.title}）：${syn.insight}`);
+    }
+  }
+
+  if (result.eastWestLinkNote) {
+    lines.push(``);
+    lines.push(`五、東西跨系統連動：${result.eastWestLinkNote}`);
+  }
+
+  lines.push(``);
+  lines.push(`六、可逆小步行動清單`);
+  result.actionChecklist.forEach((act, idx) => {
+    lines.push(`${idx + 1}. ${act}`);
+  });
+
+  return lines.join("\n");
 }
