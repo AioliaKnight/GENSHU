@@ -86,7 +86,7 @@ export function BaziPanel({
   const [natalStage, setNatalStage] = useState<"core" | "facets" | "deep">("core");
   const [expandAllPillarShenSha, setExpandAllPillarShenSha] = useState<boolean>(false);
   const [focusedPillarIdx, setFocusedPillarIdx] = useState<number>(2); // default 日柱
-  const [copiedAiPrompt, setCopiedAiPrompt] = useState<boolean>(false);
+  const [copiedAiMode, setCopiedAiMode] = useState<"thick" | "thin" | null>(null);
 
   const tongGuan = useMemo(() => analyzeWuXingTongGuan(bazi), [bazi]);
   const directRiskBrief = useMemo(() => buildBaziDirectRiskBrief(bazi), [bazi]);
@@ -103,8 +103,8 @@ export function BaziPanel({
   const stemArcs = detectStemArcs(activePillarsForArcs.map((p) => p.gan));
   const pillarArcs = detectPillarArcs(activePillarsForArcs.map((p) => p.zhi));
 
-  const handleCopyAiChart = async () => {
-    const md = buildBaziAiMarkdownExport(bazi, activeYear, activeBridgeEl);
+  const handleCopyAiChart = async (mode: "thick" | "thin" = "thick") => {
+    const md = buildBaziAiMarkdownExport(bazi, activeYear, activeBridgeEl, mode);
     let copied = false;
     try {
       if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
@@ -130,10 +130,14 @@ export function BaziPanel({
       }
     }
     if (copied) {
-      setCopiedAiPrompt(true);
-      toast.success("已複製確定性八字命盤（含五階用神仲裁與大運流年），可直接貼給 AI 深度解讀");
+      setCopiedAiMode(mode);
+      toast.success(
+        mode === "thin"
+          ? "已複製「精簡薄盤（BaziQA 防干擾版）」Markdown，適合直接交給 AI 做純四柱推論"
+          : "已複製「深度厚盤（含神煞、刑沖與五階用神仲裁）」Markdown，可直接貼給 AI 深度解讀"
+      );
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-      copyTimerRef.current = setTimeout(() => setCopiedAiPrompt(false), 2200);
+      copyTimerRef.current = setTimeout(() => setCopiedAiMode(null), 2200);
     } else {
       toast.error("瀏覽器不支援自動複製，請手動確認剪貼簿權限");
     }
@@ -155,16 +159,29 @@ export function BaziPanel({
           <div className="flex items-center gap-2 flex-wrap">
             <button
               type="button"
-              onClick={handleCopyAiChart}
+              onClick={() => handleCopyAiChart("thick")}
               className="btn-secondary text-xs px-2.5 py-1.5 rounded-lg font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-              title="複製確定性四柱、五階用神決策樹與大運流年 Markdown，貼給任何 AI 對話防幻覺重算"
+              title="複製完整厚盤（四柱、神煞、刑沖、五階用神仲裁與大運流年）Markdown"
             >
-              {copiedAiPrompt ? (
+              {copiedAiMode === "thick" ? (
                 <Check className="w-3.5 h-3.5 tone-jade" />
               ) : (
                 <Copy className="w-3.5 h-3.5 tone-gold" />
               )}
-              <span>{copiedAiPrompt ? "已複製 AI 命盤" : "複製命盤給 AI"}</span>
+              <span>{copiedAiMode === "thick" ? "已複製厚盤" : "複製厚盤 AI"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleCopyAiChart("thin")}
+              className="btn-secondary text-xs px-2.5 py-1.5 rounded-lg font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+              title="依 BaziQA v2.3.0 實證：僅輸出四柱、藏干、十神、喜忌與大運，減少神煞雜訊干擾 AI 推論"
+            >
+              {copiedAiMode === "thin" ? (
+                <Check className="w-3.5 h-3.5 tone-jade" />
+              ) : (
+                <Copy className="w-3.5 h-3.5 tone-indigo" />
+              )}
+              <span>{copiedAiMode === "thin" ? "已複製薄盤" : "複製薄盤 AI"}</span>
             </button>
             <InfoExplainer
               compact

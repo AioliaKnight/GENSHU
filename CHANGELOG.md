@@ -1,5 +1,14 @@
 # Changelog
 
+## [v12.71] — 深度整合 ChenJiangxi/BaziQA v2.3.0：晚子時雙派日柱、時辰邊界校驗與薄厚盤雙模 AI 匯出 (`12.1.61`)
+
+- **晚子時（23:00–23:59）雙派日柱對照 `alternatives.day_kept_at_23h`（`eastern.ts`、`baziEngine.ts`、`BaziPillarMatrixSection.tsx`）**：
+  - 延續 `BaziQA v2.3.0` 子初換日（Sect 1）主盤標準的同時，凡晚子時出生自動並算傳統夜子不換日（Sect 2）之日柱、日主五行與時柱，於四柱矩陣下方以對照卡片透明呈現並同步寫入 AI 匯出檔。
+- **時辰邊界敏感度演算法與鄰近三時辰校驗抽屜（`baziEngine.ts`、`BaziPillarMatrixSection.tsx`）**：
+  - 精算真太陽時距最近單數時辰交界之分鐘數（`minutesToBoundary`）與早／本／晚三時辰之時柱、天干十神與是否跨日換柱；當距交界 20 分鐘內、真太陽時偏移達 15 分鐘以上或未知出生時辰時自動展開校驗對照。
+- **落實 BaziQA v2.3.0「薄盤 vs. 厚盤」實證結論（`baziLuckDrilldownEngine.ts`、`BaziPanel.tsx`）**：
+  - `buildBaziAiMarkdownExport` 新增 `mode: "thick" | "thin"` 雙模式（預設保留厚盤完全相容），於八字卷首提供「複製厚盤 AI（完整神煞＋刑沖＋五階用神）」與「複製薄盤 AI（純四柱藏干十神喜忌大運，減少衍生雜訊干擾推論）」雙鍵切換。
+
 ## [v12.70] — 盧恩符文全功能升級：幾何排陣、九界陣、拋擲符布、古北歐發音與綁定符文連動 (`12.1.60`)
 
 - **P0｜真實幾何排陣與實景／橫排切換（`RunesPanel.tsx`）**：

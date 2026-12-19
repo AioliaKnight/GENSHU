@@ -402,6 +402,43 @@ export interface BaziResult {
     sanmingHourTitle?: string;
     sanmingHourVerse?: string;
   };
+  /** BaziQA v2.3.0 alternatives.day_kept_at_23h: Sect 2 (當日日柱) reference for 23:00–23:59 births */
+  lateZiAlternative?: {
+    dayGanZhi: string;
+    timeGanZhi: string;
+    dayMasterGan: string;
+    dayMasterElement: ElementName;
+    note: string;
+  };
+  /** BaziQA boundary-hour & reverse-hour calibration: prev (-2h) vs current vs next (+2h) shichen */
+  adjacentHourAudit?: {
+    isBoundarySensitive: boolean;
+    minutesToBoundary: number;
+    boundaryNote: string;
+    prev: {
+      label: string;
+      shichen: string;
+      dayGanZhi: string;
+      hourGanZhi: string;
+      hourTenGod: string;
+      dayChanged: boolean;
+    };
+    current: {
+      label: string;
+      shichen: string;
+      dayGanZhi: string;
+      hourGanZhi: string;
+      hourTenGod: string;
+    };
+    next: {
+      label: string;
+      shichen: string;
+      dayGanZhi: string;
+      hourGanZhi: string;
+      hourTenGod: string;
+      dayChanged: boolean;
+    };
+  };
 }
 
 export interface ZiWeiPalaceView {

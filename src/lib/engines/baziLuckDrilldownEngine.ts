@@ -643,7 +643,8 @@ export function buildYongShenArbitrationTree(
 export function buildBaziAiMarkdownExport(
   bazi: BaziResult,
   activeYear: number,
-  bridgeElement: ElementName
+  bridgeElement: ElementName,
+  mode: "thick" | "thin" = "thick"
 ): string {
   const { dayMaster, trueSolar } = bazi;
   const arbitration = buildYongShenArbitrationTree(bazi, bridgeElement);
@@ -652,6 +653,48 @@ export function buildBaziAiMarkdownExport(
     bazi.daYun[0];
   const drilldown = currentDaYun ? buildDaYunDrilldown(bazi, currentDaYun) : [];
   const activeYearItem = drilldown.find((y) => y.year === activeYear) || drilldown[0];
+
+  // BaziQA v2.3.0 Thin-Chart Export (純四柱、藏干、十神、大運流年，去除神煞與過度衍生標籤以減少模型雜訊)
+  if (mode === "thin") {
+    const thinLines: string[] = [
+      "【GENSHU 玄樞確定性精簡薄盤（BaziQA v2.3.0 Thin Chart）｜嚴禁重新推算干支】",
+      "",
+      "## 一、基礎時間與時區校驗",
+      `- 公曆：${bazi.solarText} ｜ 農曆：${bazi.lunarText}（${bazi.zodiac}）`,
+      `- 節氣：${bazi.jieQiContext}`,
+      `- 真太陽時：${trueSolar.trueSolarTime}（偏移 ${trueSolar.totalOffsetMin >= 0 ? "+" : ""}${trueSolar.totalOffsetMin}m）`,
+      bazi.lateZiAlternative
+        ? `- 晚子時對照（day_kept_at_23h）：主盤日柱 ${bazi.pillars[2]?.ganZhi}（子初換日）；夜子不換日對照為日柱 ${bazi.lateZiAlternative.dayGanZhi}、時柱 ${bazi.lateZiAlternative.timeGanZhi}。`
+        : "",
+      bazi.adjacentHourAudit?.isBoundarySensitive
+        ? `- 時辰邊界提示：${bazi.adjacentHourAudit.boundaryNote}（早一時辰 ${bazi.adjacentHourAudit.prev.hourGanZhi} / 晚一時辰 ${bazi.adjacentHourAudit.next.hourGanZhi}）`
+        : "",
+      "",
+      "## 二、四柱基本盤面",
+      "| 柱位 | 干支 | 天干十神 | 地支藏干（十神） | 納音 | 十二長生 | 旬空 |",
+      "| --- | --- | --- | --- | --- | --- | --- |",
+      ...bazi.pillars.map((p) => {
+        if (bazi.hourPillarExcluded && p.label === "時柱") {
+          return "| 時柱（未定） | — | — | — | — | — | — |";
+        }
+        const hidden = p.hiddenStems.map((h) => `${h.gan}(${h.tenGod})`).join("、");
+        return `| ${p.label} | **${p.ganZhi}** | ${p.tenGod} | ${hidden} | ${p.naYin} | ${p.lifeStage} | ${p.kongWang} |`;
+      }),
+      "",
+      "## 三、日主強弱與喜忌",
+      `- 日主：${dayMaster.gan}${dayMaster.element}（${dayMaster.polarity}）｜ ${dayMaster.strengthLabel}（${dayMaster.strengthScore}/100）｜ 格局：${dayMaster.patternName}`,
+      `- 喜用神：${dayMaster.xiYong.join("、")} ｜ 忌神：${dayMaster.jiShen.join("、")}`,
+      `- 五行權重：${(["木", "火", "土", "金", "水"] as ElementName[]).map((el) => `${el} ${bazi.elements[el]?.pct ?? 0}%`).join("｜")}`,
+      "",
+      "## 四、大運與當前年分",
+      `- 起運：${bazi.startLuckInfo ? `${bazi.startLuckInfo.direction} · ${bazi.startLuckInfo.startAgeText}` : "依節氣起運"}`,
+      `- 八步大運：${bazi.daYun.map((d) => `${d.ganZhi}(${d.startAge}-${d.endAge}歲/${d.startYear}-${d.endYear})`).join(" → ")}`,
+      activeYearItem
+        ? `- 當前檢視年分：${activeYearItem.year} ${activeYearItem.ganZhi}年（大運 ${currentDaYun?.ganZhi || "—"}）`
+        : "",
+    ].filter((line, idx, arr) => !(line === "" && (idx === 0 || arr[idx - 1] === "")));
+    return thinLines.join("\n");
+  }
 
   const lines: string[] = [
     "【GENSHU 玄樞確定性排盤基準｜請以此四柱、藏干、十神、大運與五階用神仲裁為唯一依據，嚴禁重新推算干支】",
@@ -662,6 +705,12 @@ export function buildBaziAiMarkdownExport(
     `- 節氣背景：${bazi.jieQiContext}`,
     `- 真太陽時校正：${trueSolar.trueSolarTime}（總偏差 ${trueSolar.totalOffsetMin >= 0 ? "+" : ""}${trueSolar.totalOffsetMin} 分鐘，經度差 ${trueSolar.longitudeOffsetMin} 分，均時差 ${trueSolar.equationOfTimeMin} 分）`,
     bazi.hourPillarExcluded ? "- 時柱說明：出生時辰未確定，時柱已標記降級排除。" : "- 時柱說明：四柱完整確定。",
+    ...(bazi.lateZiAlternative
+      ? [`- 晚子時雙派對照（BaziQA day_kept_at_23h）：主盤採子初換日（日柱 ${bazi.pillars[2]?.ganZhi}）；傳統夜子不換日為日柱 ${bazi.lateZiAlternative.dayGanZhi}、時柱 ${bazi.lateZiAlternative.timeGanZhi}。`]
+      : []),
+    ...(bazi.adjacentHourAudit?.isBoundarySensitive
+      ? [`- 時辰邊界校驗：${bazi.adjacentHourAudit.boundaryNote}（早一時辰 ${bazi.adjacentHourAudit.prev.hourGanZhi}｜晚一時辰 ${bazi.adjacentHourAudit.next.hourGanZhi}）`]
+      : []),
     "",
     "## 二、四柱命盤總表",
     "| 柱位 | 干支 | 天干十神 | 地支藏干（十神） | 納音 | 星運（十二長生） | 旬空 | 柱內神煞 |",

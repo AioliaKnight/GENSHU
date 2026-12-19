@@ -1219,5 +1219,83 @@ export function calculateBazi(input: BirthInput): BaziResult {
         sanmingHourVerse: sm?.classicalQuote,
       };
     })(),
+    lateZiAlternative:
+      hour === 23
+        ? (() => {
+            const altEc = Solar.fromYmdHms(year, month, day, hour, minute, 0)
+              .getLunar()
+              .getEightChar();
+            altEc.setSect(2);
+            const altDayGan = altEc.getDayGan();
+            const altDayZhi = altEc.getDayZhi();
+            const altTimeGan = altEc.getTimeGan();
+            const altTimeZhi = altEc.getTimeZhi();
+            return {
+              dayGanZhi: `${altDayGan}${altDayZhi}`,
+              timeGanZhi: `${altTimeGan}${altTimeZhi}`,
+              dayMasterGan: altDayGan,
+              dayMasterElement: GAN_ELEMENT[altDayGan],
+              note: `本盤依 BaziQA v2.3.0 與紫微斗數標準採「23:00 子初換日（日柱 ${dayGan}${dayZhi}）」；若採傳統夜子不換日派（day_kept_at_23h），日柱為「${altDayGan}${altDayZhi}（${altDayGan}${GAN_ELEMENT[altDayGan]}日主）」、時柱為「${altTimeGan}${altTimeZhi}」，建議搭配過往流年事件交互校驗。`,
+            };
+          })()
+        : undefined,
+    adjacentHourAudit: (() => {
+      const baseMs = Date.UTC(year, month - 1, day, hour, minute, 0);
+      const calcOffset = (deltaHours: number, label: string) => {
+        const d = new Date(baseMs + deltaHours * 3600 * 1000);
+        const sObj = Solar.fromYmdHms(
+          d.getUTCFullYear(),
+          d.getUTCMonth() + 1,
+          d.getUTCDate(),
+          d.getUTCHours(),
+          d.getUTCMinutes(),
+          0
+        );
+        const eObj = sObj.getLunar().getEightChar();
+        eObj.setSect(1);
+        const dGan = eObj.getDayGan();
+        const dZhi = eObj.getDayZhi();
+        const tGan = eObj.getTimeGan();
+        const tZhi = eObj.getTimeZhi();
+        return {
+          label,
+          shichen: `${tZhi}時`,
+          dayGanZhi: `${dGan}${dZhi}`,
+          hourGanZhi: `${tGan}${tZhi}`,
+          hourTenGod: getTenGod(dGan, tGan),
+          dayChanged: `${dGan}${dZhi}` !== `${dayGan}${dayZhi}`,
+        };
+      };
+      // Nearest odd-hour boundary (1, 3, 5, ..., 23:00)
+      const totalMins = hour * 60 + minute;
+      const offsetFromOdd = ((totalMins - 60) % 120 + 120) % 120;
+      const minutesToBoundary = Math.min(offsetFromOdd, 120 - offsetFromOdd);
+      const isBoundarySensitive =
+        minutesToBoundary <= 20 || Math.abs(trueSolar.totalOffsetMin) >= 15 || Boolean(isUnknownTime);
+      const boundaryNote = isUnknownTime
+        ? "出生時辰未確定，以下提供早／本／晚三時辰對照，可依自身晚年規劃、子女緣與個性細節反推校準。"
+        : minutesToBoundary <= 20
+        ? `真太陽時距相鄰時辰交界僅約 ${minutesToBoundary} 分鐘（屬時辰邊界敏感帶），建議同時檢視相鄰時柱與過往事件印證。`
+        : Math.abs(trueSolar.totalOffsetMin) >= 15
+        ? `出生地經度與均時差合計偏移 ${trueSolar.totalOffsetMin >= 0 ? "+" : ""}${trueSolar.totalOffsetMin} 分鐘，已依真太陽時自動歸位至「${timeZhi}時」。`
+        : `真太陽時落於「${timeZhi}時」中段（距交界 ${minutesToBoundary} 分鐘），時柱穩定度高。`;
+      const prev = calcOffset(-2, "早一時辰");
+      const current = calcOffset(0, "本盤時辰");
+      const next = calcOffset(2, "晚一時辰");
+      return {
+        isBoundarySensitive,
+        minutesToBoundary,
+        boundaryNote,
+        prev,
+        current: {
+          label: current.label,
+          shichen: current.shichen,
+          dayGanZhi: current.dayGanZhi,
+          hourGanZhi: current.hourGanZhi,
+          hourTenGod: current.hourTenGod,
+        },
+        next,
+      };
+    })(),
   };
 }

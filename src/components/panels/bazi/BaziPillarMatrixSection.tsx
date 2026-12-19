@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
-import { LayoutGrid, Layers, Sparkles, Table2 } from "lucide-react";
+import { ChevronDown, ChevronUp, Clock, LayoutGrid, Layers, Sparkles, Table2 } from "lucide-react";
 import type { BaziResult } from "@/lib/types";
 import { PILLAR_LIFE_STAGE, TEN_GOD_PLAIN } from "@/lib/plainGuides";
 import { TermExplain } from "@/components/common/TermExplain";
@@ -26,6 +26,9 @@ export function BaziPillarMatrixSection({
 }) {
   const { trueSolar } = bazi;
   const [pillarViewMode, setPillarViewMode] = useState<"classical" | "cards">("classical");
+  const [showHourCalibration, setShowHourCalibration] = useState<boolean>(
+    Boolean(bazi.adjacentHourAudit?.isBoundarySensitive || bazi.hourPillarExcluded)
+  );
   const sanYuanCols = (bazi.threePillarsExtra || []).filter((e) => e.label !== "胎息");
 
   return (
@@ -732,6 +735,117 @@ export function BaziPillarMatrixSection({
                   {bazi.mangPaiWork.chuanAlerts.join("；")}
                 </p>
               )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* BaziQA v2.3.0: Late-Zi (23:00-23:59) Dual Day-Pillar Transparency Card (alternatives.day_kept_at_23h) */}
+      {bazi.lateZiAlternative && (
+        <div className="rounded-xl p-3.5 sm:p-4 surface-card border border-[var(--accent-cinnabar)]/45 space-y-2 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-serif-editorial font-bold text-sm tone-cinnabar flex items-center gap-1.5">
+              <Clock className="w-4 h-4" />
+              晚子時（23:00–23:59）雙派日柱對照
+            </span>
+            <span className="text-[10.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
+              BaziQA v2.3.0 校驗標準
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="surface-elevated rounded-lg p-2.5 border border-[var(--accent-jade)]/40">
+              <div className="text-[10.5px] font-bold tone-jade">本盤採行・23:00 子初換日（Sect 1）</div>
+              <div className="font-serif-editorial font-bold text-sm mt-0.5">
+                日柱 {bazi.pillars[2]?.ganZhi}（{bazi.dayMaster.gan}{bazi.dayMaster.element}日主） · 時柱 {bazi.pillars[3]?.ganZhi}
+              </div>
+            </div>
+            <div className="surface-elevated rounded-lg p-2.5 border border-[var(--border-subtle)]">
+              <div className="text-[10.5px] font-bold tone-gold">對照參考・傳統夜子不換日（day_kept_at_23h）</div>
+              <div className="font-serif-editorial font-bold text-sm mt-0.5">
+                日柱 {bazi.lateZiAlternative.dayGanZhi}（{bazi.lateZiAlternative.dayMasterGan}{bazi.lateZiAlternative.dayMasterElement}日主） · 時柱 {bazi.lateZiAlternative.timeGanZhi}
+              </div>
+            </div>
+          </div>
+          <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+            {bazi.lateZiAlternative.note}
+          </p>
+        </div>
+      )}
+
+      {/* BaziQA Boundary-Hour & Adjacent 3-Shichen Calibration Drawer */}
+      {bazi.adjacentHourAudit && (
+        <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] overflow-hidden text-xs">
+          <button
+            type="button"
+            onClick={() => setShowHourCalibration((v) => !v)}
+            className="w-full px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 cursor-pointer hover:bg-[var(--bg-surface)]/50 transition-colors text-left"
+          >
+            <div className="flex items-center gap-2 flex-wrap">
+              <Clock className="w-3.5 h-3.5 tone-gold shrink-0" />
+              <span className="font-bold text-[var(--text-main)]">
+                時辰邊界校驗與鄰近三時辰對照
+              </span>
+              <span
+                className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                  bazi.adjacentHourAudit.isBoundarySensitive ? "pill-cinnabar" : "pill-jade"
+                }`}
+              >
+                {bazi.adjacentHourAudit.isBoundarySensitive
+                  ? `邊界敏感（距交界 ${bazi.adjacentHourAudit.minutesToBoundary} 分）`
+                  : `時柱穩定（距交界 ${bazi.adjacentHourAudit.minutesToBoundary} 分）`}
+              </span>
+            </div>
+            <span className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)]">
+              {showHourCalibration ? "收合對照" : "展開早／本／晚三時辰"}
+              {showHourCalibration ? (
+                <ChevronUp className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5" />
+              )}
+            </span>
+          </button>
+
+          {showHourCalibration && (
+            <div className="px-3.5 pb-3.5 pt-1 space-y-2.5 border-t border-[var(--border-subtle)]/70">
+              <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                {bazi.adjacentHourAudit.boundaryNote}
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {[
+                  { ...bazi.adjacentHourAudit.prev, active: false },
+                  { ...bazi.adjacentHourAudit.current, dayChanged: false, active: true },
+                  { ...bazi.adjacentHourAudit.next, active: false },
+                ].map((slot) => (
+                  <div
+                    key={slot.label}
+                    className={`rounded-lg p-2.5 border space-y-1 ${
+                      slot.active
+                        ? "surface-card border-[var(--accent-gold)]/70"
+                        : "surface-card/60 border-[var(--border-subtle)]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1 text-[10.5px]">
+                      <span className={slot.active ? "font-bold tone-gold" : "text-[var(--text-muted)] font-semibold"}>
+                        {slot.label}（{slot.shichen}）
+                      </span>
+                      {slot.dayChanged && (
+                        <span className="px-1.5 py-0.5 rounded pill-cinnabar text-[9.5px] font-bold">
+                          跨日換柱
+                        </span>
+                      )}
+                    </div>
+                    <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                      時柱 {slot.hourGanZhi}
+                      <span className="text-[11px] font-sans font-semibold text-[var(--text-muted)] ml-1.5">
+                        {slot.hourTenGod}
+                      </span>
+                    </div>
+                    <div className="text-[10.5px] text-[var(--text-muted)]">
+                      日柱：{slot.dayGanZhi}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
         </div>
