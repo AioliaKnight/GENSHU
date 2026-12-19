@@ -78,7 +78,6 @@ import {
   AlertTriangle,
   CheckCircle2,
   Compass,
-  Copy,
   Eye,
   Film,
   HelpCircle,
@@ -286,95 +285,6 @@ export function TarotPanel({
       writeStorage(STORAGE_KEYS.TAROT_HISTORY, next);
       return next;
     });
-  };
-
-  const handleCopyReadingReport = async () => {
-    if (!result) return;
-    const lines: string[] = [
-      `【GENSHU 玄樞・塔羅解盤報告】`,
-      `占卜時間：${result.castTime}`,
-      `使用牌陣：${result.spreadName}`,
-      `占卜問題：${result.question}`,
-      `牌局編號：${result.seed}`,
-      ``,
-      `一、全牌陣逐位解讀`,
-      ...result.cards.map((c, idx) => {
-        const pr = livePositionReadings[idx] || c.positionReading;
-        const posSummary = pr
-          ? `${pr.positionHeadline}｜${pr.contextualMeaning}${pr.positionActionTip ? `（建議：${pr.positionActionTip}）` : ""}`
-          : c.interpretation;
-        return `#${c.positionIndex} ${c.positionLabel}：【${c.name}${c.isReversed ? "（逆位）" : "（正位）"}】— ${posSummary}`;
-      }),
-    ];
-
-    if (drawnClarifiers.length > 0) {
-      lines.push(
-        ``,
-        `補牌指引：`,
-        ...drawnClarifiers.map(
-          (cl) =>
-            `・補牌 #${cl.clarifierIndex}【${cl.name}${cl.isReversed ? "（逆位）" : "（正位）"}】→ ${cl.clarifierInsight || cl.interpretation}`
-        )
-      );
-    }
-
-    if (liveFullSpreadReading) {
-      lines.push(
-        ``,
-        `二、全牌陣整合解盤（${liveFullSpreadReading.spreadArchitectureTitle}）`,
-        `${liveFullSpreadReading.openingOverview}`,
-        ...liveFullSpreadReading.structuralSections.map((sec) => `・${sec.title}：${sec.narrative}`),
-        `全局收束：${liveFullSpreadReading.closingSynthesis}`
-      );
-    }
-
-    if (result.honestVerdict) {
-      lines.push(
-        ``,
-        `三、好壞明講直斷（${result.honestVerdict.stanceLabel}）`,
-        `・優勢亮點：${result.honestVerdict.brightSide}`,
-        `・風險阻力：${result.honestVerdict.hardTruth}`,
-        `・直斷結論：${result.honestVerdict.decisiveConclusion}`
-      );
-    }
-
-    if (result.yesNoSignal || result.timingEstimate) {
-      lines.push(``);
-      if (result.yesNoSignal) {
-        lines.push(`是非傾向：${result.yesNoSignal.verdict} — ${result.yesNoSignal.conditionNote}`);
-      }
-      if (result.timingEstimate) {
-        lines.push(`參考流速：${result.timingEstimate.pace}（${result.timingEstimate.windowLabel}）`);
-      }
-    }
-
-    if (result.actionChecklist.length > 0) {
-      lines.push(
-        ``,
-        `四、48 小時實戰行動清單`,
-        ...result.actionChecklist.map((tip, i) => `${i + 1}. ${tip}`)
-      );
-    }
-
-    if (journalNote.trim()) {
-      lines.push(``, `五、占卜當下覺察筆記`, journalNote.trim());
-    }
-
-    const reportText = lines.join("\n");
-    try {
-      await navigator.clipboard.writeText(reportText);
-      toast.success(journalNote.trim() ? "已複製完整解盤報告（含覺察筆記）" : "已複製完整解盤報告");
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = reportText;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      toast.success(journalNote.trim() ? "已複製完整解盤報告（含覺察筆記）" : "已複製完整解盤報告");
-    }
   };
 
   const commitReading = (data: TarotSpreadResult, autoRevealAll = false) => {
@@ -831,17 +741,6 @@ export function TarotPanel({
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          {stage === "reading" && result && allFlipped && (
-            <button
-              type="button"
-              onClick={handleCopyReadingReport}
-              className="text-[11px] px-2.5 py-1.5 rounded-md btn-imperial font-semibold shrink-0 cursor-pointer active:scale-95 inline-flex items-center gap-1"
-              title="複製完整解盤報告與覺察筆記"
-            >
-              <Copy className="w-3 h-3" />
-              複製解盤
-            </button>
-          )}
           {stage !== "setup" && (
             <button
               type="button"
@@ -1281,16 +1180,8 @@ export function TarotPanel({
                       </div>
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="text-[11.5px] text-[var(--text-muted)]">
-                          自動保存在本機歷史紀錄，複製報告時會一併帶入
+                          自動保存在本機歷史紀錄，方便日後回顧對照
                         </span>
-                        <button
-                          type="button"
-                          onClick={handleCopyReadingReport}
-                          className="text-xs px-2.5 py-1 rounded-md btn-secondary font-semibold cursor-pointer inline-flex items-center gap-1"
-                        >
-                          <Copy className="w-3 h-3" />
-                          複製完整報告
-                        </button>
                       </div>
                     </div>
                     {(result.journalPrompts && result.journalPrompts.length > 0

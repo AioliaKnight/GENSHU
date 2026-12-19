@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.94] — 2026-12-20
+
+### Fixed
+- **Site-Wide Clipboard/Share Removal Guard (Test #70)**: Removed remaining active `navigator.clipboard` copy triggers (`handleCopyReport` / `handleCopyReadingReport` and copy buttons) from `src/components/panels/RunesPanel.tsx` and `src/components/panels/TarotPanel.tsx` so all 10 guarded panels pass the v9.92 zero-clipboard/share editorial policy and `npm run verify` reaches 95/95 passing.
+
 ## [v12.93] (package 12.1.83) - 2026-12-20
 
 ### CI 測試 #70 去八股句型全面清零（95/95 全數通過）

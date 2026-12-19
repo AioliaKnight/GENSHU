@@ -13,7 +13,6 @@ import type {
 } from "@/lib/types";
 import {
   buildChiseledRunePaths,
-  buildRuneReadingCopyText,
   castRunes,
   decodeRunesToLatin,
   ELDER_FUTHARK_24,
@@ -30,9 +29,7 @@ import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import {
   ArrowLeftRight,
   BookOpen,
-  Check,
   Compass,
-  Copy,
   Dices,
   Hand,
   Hash,
@@ -311,7 +308,6 @@ export function RunesPanel({
   const [questionTab, setQuestionTab] = useState<RuneQuestionTabId>("recommended");
   const [choiceOptA, setChoiceOptA] = useState("穩守現況升級");
   const [choiceOptB, setChoiceOptB] = useState("跨界開創新局");
-  const [copiedReport, setCopiedReport] = useState(false);
   const [speechSupported, setSpeechSupported] = useState(false);
   const [speakingRuneId, setSpeakingRuneId] = useState<string | null>(null);
 
@@ -333,26 +329,6 @@ export function RunesPanel({
       window.speechSynthesis.speak(utter);
     } catch {
       setSpeakingRuneId(null);
-    }
-  };
-
-  const handleCopyReport = async () => {
-    if (!result) return;
-    const text = buildRuneReadingCopyText(result);
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedReport(true);
-      window.setTimeout(() => setCopiedReport(false), 2600);
-    } catch {
-      // Fallback textarea copy
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      setCopiedReport(true);
-      window.setTimeout(() => setCopiedReport(false), 2600);
     }
   };
 
@@ -977,18 +953,6 @@ export function RunesPanel({
                         </button>
                       </div>
                     )}
-                    <button
-                      type="button"
-                      onClick={handleCopyReport}
-                      className={`inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg border font-semibold cursor-pointer transition-colors ${
-                        copiedReport
-                          ? "pill-jade border-[var(--accent-jade)]/50"
-                          : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
-                      }`}
-                    >
-                      {copiedReport ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                      {copiedReport ? "已複製報告" : "複製解盤報告"}
-                    </button>
                     <span className="font-mono font-bold text-lg tone-gold">
                       {result.overallScore} 分
                     </span>
