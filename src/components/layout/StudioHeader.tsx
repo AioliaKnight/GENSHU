@@ -80,7 +80,7 @@ export function StudioHeader({
               {BRAND_IDENTITY.shortSubtitle}
             </span>
             <span className="text-[10.5px] font-mono tracking-[0.06em] text-[var(--text-muted)] truncate leading-snug">
-              {KB_MANIFEST.dbFileCount} 座原典庫 · 天文實算校準
+              天文曆法實算 · 東西命理參照
             </span>
           </div>
         </button>

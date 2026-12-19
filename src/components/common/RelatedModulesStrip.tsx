@@ -78,7 +78,7 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
     ],
   },
   "living-chart": {
-    eyebrow: "活盤互參・由貝氏校準回到原典與時間軸",
+    eyebrow: "延伸閱讀・回到本命與年度節奏",
     comparisonTitle: "靜態先驗 × 動態活盤：校準完 6D 行為向量後，直接對照十脈原典與未來波段",
     comparisonNote:
       "活盤實驗室透過現代心理量表與里程碑日誌找出與你共振度最高的體系，並標記天性與後天落差；可點擊下方進入對應原典或檢視長期趨勢。",
@@ -136,7 +136,7 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
     eyebrow: "卡巴拉與東西星曆互參・十質點 × 塔羅 22 路徑",
     comparisonTitle: "生命之樹 vs 塔羅與星盤：星盤定「行星座標」、生命之樹顯「意識進化地圖」、塔羅映「當下路徑」",
     comparisonNote:
-      "卡巴拉生命之樹（Etz Chaim）以 10 質點與 22 條希伯來路徑貫通西洋星盤行星與 78 張偉特塔羅；可隨時切換至偉特塔羅抽新牌陣並即時投影回本頁 3D 星圖。",
+      "卡巴拉生命之樹串聯了西洋星盤與偉特塔羅，隨時抽組新牌陣，就能在這裡看見對應的能量星圖。",
     links: [
       { target: "tarot", title: "偉特塔羅", badge: "即時投影", reason: "抽出新塔羅牌陣並直接於生命之樹展開三柱四界解碼" },
       { target: "natal", title: "西洋星盤", badge: "行星同源", reason: "檢視映射至十質點的本命行星相位與宮位" },
@@ -161,7 +161,7 @@ export const MODULE_RELATIONS: Record<TabKey, ModuleRelationSpec> = {
       "抽完古弗薩克符文確認行動方向後，可前往「符印鎖屏」將守護符文製成專屬刺青線稿或手機鎖屏，或到「開運水晶」客製五行礦石手串。",
     links: [
       { target: "bindrune", title: "符印鎖屏", badge: "合體盧恩", reason: "將本命半月符與守護符文合成刺青線稿與高解析手機鎖屏" },
-      { target: "crystal", title: "開運水晶", badge: "五行手串", reason: "依八字喜用神與符文吊墜客製 15 種天然礦石開運手串" },
+      { target: "crystal", title: "開運水晶", badge: "五行手串", reason: "依你的五行喜忌，挑選適合日常配戴的天然水晶" },
       { target: "tarot", title: "偉特塔羅", badge: "細節脈絡", reason: "以 78 張牌陣與榮格原型展開更細膩的局勢分析" },
     ],
   },

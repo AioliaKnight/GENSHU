@@ -565,7 +565,7 @@ export function MobileBottomNav({
                     <div className="min-w-0">
                       <BrandLockup size="md" variant="seal" />
                       <p className="text-[11px] text-[var(--text-muted)] mt-1 truncate">
-                        {`六層 ${STUDIO_ROUTES.length} 卷典籍工坊・向下滑動可收合`}
+                        {"全站功能導覽"}
                       </p>
                     </div>
                   )}
@@ -593,7 +593,7 @@ export function MobileBottomNav({
                     className="w-full min-h-[44px] px-3.5 py-2 rounded-xl reading-well border border-[var(--border-subtle)] flex items-center gap-2 text-xs text-[var(--text-muted)] cursor-pointer touch-manipulation btn-tactile"
                   >
                     <Search className="w-4 h-4 tone-brand shrink-0" />
-                    <span className="truncate">搜尋 {STUDIO_ROUTES.length} 專館（八字、紫微、塔羅、活盤…）</span>
+                    <span className="truncate">搜尋功能（八字、紫微、塔羅、活盤…）</span>
                   </button>
                 )}
                 <div className="flex flex-wrap items-center gap-2">
@@ -653,7 +653,7 @@ export function MobileBottomNav({
                   >
                     <span className="inline-flex items-center gap-2">
                       <LayoutGrid className="w-3.5 h-3.5 tone-gold" />
-                      瀏覽全站六層二十卷完整索引
+                      瀏覽全部功能
                     </span>
                     <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                   </button>

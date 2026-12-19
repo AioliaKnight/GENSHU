@@ -901,8 +901,8 @@ export function AppHomeClient() {
                 whileTap={prefersReduced ? undefined : { scale: 0.94 }}
                 onClick={handleFocusStudioSearch}
                 className="hidden sm:inline-flex min-h-[38px] min-w-[38px] px-2.5 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-semibold items-center justify-center gap-1.5 cursor-pointer transition-colors"
-                aria-label="快速搜尋 20 座專館"
-                title="快速搜尋 20 座專館"
+                aria-label="快速搜尋功能"
+                title="快速搜尋功能"
               >
                 <Search className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
                 <span>專館快搜</span>
@@ -1645,8 +1645,8 @@ export function AppHomeClient() {
                 type="search"
                 value={studioQuery}
                 onChange={(e) => setStudioQuery(e.target.value)}
-                placeholder="快搜 20 座專館（例：八字、紫微、水逆、塔羅、合盤、命名…）"
-                aria-label="快搜 20 座專館"
+                placeholder="搜尋功能（八字、紫微、水逆、塔羅、合盤…）"
+                aria-label="搜尋功能"
                 className="w-full min-h-[40px] pl-9 pr-9 py-2 rounded-xl surface-card border border-[var(--border-subtle)] focus:border-[var(--accent-brand)] focus:outline-none text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)] transition-colors"
               />
               {studioQuery && (

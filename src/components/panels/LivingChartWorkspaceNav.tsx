@@ -141,7 +141,7 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
     pillarCode: "03",
     title: "準度校準",
     shortLabel: "校準",
-    subtitle: "40 題心理選擇題、生時穩健檢核與 30 秒狀態快篩",
+    subtitle: "透過情境問答與狀態快篩，讓盤面更貼近真實的你",
     modules: [
       {
         id: "psych-suite",
@@ -198,7 +198,7 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
         id: "worldline",
         anchorId: "lab-mod-worldline",
         shortLabel: "平行路線模擬",
-        title: "平行路線模擬器（3 種策略比較）",
+        title: "平行路線模擬器",
         badge: "模擬",
       },
       {
@@ -619,10 +619,10 @@ export function LabPillarFooterNav({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
         <div className="space-y-0.5">
           <div className="font-serif-editorial text-sm font-bold text-[var(--text-main)]">
-            {currentPillar.pillarCode} · {currentPillar.title} 已即時同步至本機活盤模型
+            {currentPillar.title}已自動儲存
           </div>
           <p className="text-xs text-[var(--text-muted)]">
-            所有打卡、問答與驗證權重皆保存在你的裝置中，切換階段不會遺失。
+            你的紀錄都安全留在裝置裡，隨時切換階段也不會遺失。
           </p>
         </div>
 

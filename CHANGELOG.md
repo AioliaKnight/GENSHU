@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.112] - 2026-12-20
+### Site-Wide Copy Declutter & Spirit Companion Dialogue Layout Polish
+- **Spirit Sanctuary (`CompanionDockCard.tsx`)**: Removed internal counts and game-spec clutter from user-facing buttons and cards (dropped `45 則` / `36 齣` badges on 閒聊話匣 & 三靈小劇場, removed `第 X/36 齣` counter from skit headers, removed mood quota fraction `(剩 X/Y)`, removed `(Lv.X 擴容)` and `專屬被動` jargon, and rewrote the expandable guide into 4 concise plain-language cards); upgraded main speech bubble (`text-[13px] sm:text-sm`) and trio skit dialogue bubbles (`text-xs sm:text-[13px]`, larger avatars & breathing room) for cleaner reading.
+- **Living-Chart & Navigation Declutter (`LivingChartWorkspaceNav.tsx`, `LivingChartLabPanel.tsx`, `ActiveInferenceCompassCard.tsx`, `MobileBottomNav.tsx`, `StudioHeader.tsx`, `AppHomeClient.tsx`, `StudioAppClient.tsx`, `RelatedModulesStrip.tsx`)**: Removed technical/internal jargon (`確定性引擎`, `貝氏校準`, `Confounder`, `本機活盤模型`, `參考權重`, `Etz Chaim`) and unnecessary catalog/question counts (`40 題`, `6 題`, `3 種策略`, `20 座專館`, `六層二十卷`, `向下滑動可收合`, `98 座原典庫` in header subtitle) in favor of warm, natural, immediately understandable Traditional Chinese copy.
+
 ## [v12.111] - 2026-12-20
 ### Mobile Browsing UX, Safe-Area Ergonomics & Viewport Optimization
 - **Zero Floating-Bar Overlap on `/living-chart` & Fengshui Luopan**: Marked `LivingChartMobileBottomNav` with `data-mobile-subdock="true"` and upgraded `MobileBackToTopButton` (`ScrollProgressChrome.tsx`) to dynamically elevate (`9.5rem + safe-area-inset-bottom`) whenever a secondary mobile sub-dock is present; expanded `LivingChartLabPanel.tsx` bottom clearance to `pb-[calc(9.5rem+env(safe-area-inset-bottom))]` so footer & Spirit Strip are never obscured; fixed `LuopanSensorModal.tsx` floating mini-compass capsule to respect `env(safe-area-inset-bottom)`.

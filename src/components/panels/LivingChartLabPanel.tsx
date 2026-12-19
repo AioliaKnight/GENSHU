@@ -740,7 +740,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                 03 · 準度校準與結構診斷
               </div>
               <p className="text-[11.5px] text-[var(--text-muted)]">
-                透過 40 題情境選擇題與本命結構檢核，讓六維活盤更貼近你的真實狀態。
+                透過情境問答與本命檢核，讓活盤更貼近你的真實狀態。
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl segmented-track">
@@ -1050,7 +1050,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                     特質校準已完成（共 {catSession.totalAnswered} 題）
                   </div>
                   <p className="text-[var(--text-muted)] leading-relaxed">
-                    系統已自動把你的 6 項真實特質更新到上方活盤雷達圖，並同步調整各項參考權重。
+                    已依你的回覆更新上方個人狀態圖。
                   </p>
                 </div>
               </div>
@@ -1090,7 +1090,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-[var(--text-main)] flex items-center gap-2">
               <HeartHandshake className="w-4 h-4 text-[var(--accent-gold)]" />
-              親密關係安全感快篩（6 題）
+              親密關係安全感快篩
             </h3>
             {attachmentResult && (
               <span className="rounded-full bg-[var(--accent-gold)]/15 text-[var(--accent-gold)] px-2.5 py-0.5 text-xs font-semibold">

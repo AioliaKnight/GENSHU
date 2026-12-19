@@ -811,7 +811,7 @@ export function CompanionDockCard({
                     aria-hidden="true"
                     className="w-5 h-5 object-contain shrink-0 select-none" loading="lazy" decoding="async" />
                   <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
-                    書房靈獸系統玩法與升級說明
+                    靈獸陪伴小指南
                   </span>
                 </div>
                 <button
@@ -822,37 +822,37 @@ export function CompanionDockCard({
                   收合
                 </button>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5 space-y-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1">
                   <p className="font-serif-editorial font-bold text-[var(--text-main)]">
-                    01 · 三靈獨立等級與專屬被動
+                    各自陪伴・獨立默契
                   </p>
                   <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                    玄小狐、樞小鶴、窯小猊各自獨立累積默契 XP 與 5 階稱號：玄小狐抽「一言籤」附帶毒舌解籤彩蛋、樞小鶴定心落印額外 +1 XP、窯小猊餵小麻糬額外 +1 XP。
+                    玄小狐、樞小鶴與窯小猊各自累積默契與稱號，也各有拿手的日常互動彩蛋。
                   </p>
                 </div>
-                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5 space-y-1">
+                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1">
                   <p className="font-serif-editorial font-bold text-[var(--text-main)]">
-                    02 · 摸摸頭連擊 Combo（x3 / x5）
+                    摸摸頭與日常互動
                   </p>
                   <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                    3.4 秒內連續點擊靈獸本體或「摸摸頭」可觸發宋窯硃砂心動連擊，第 3 次與第 5 次啟動害羞動作與滿天愛心粒子，每日首次達成 x5 暴擊再贈 +3 XP（額滿後仍可無限連擊解壓）。
+                    輕點靈獸或「摸摸頭」可觸發害羞反應；餵點心、聽笑話與抽一言籤都能陪你放鬆片刻。
                   </p>
                 </div>
-                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5 space-y-1">
+                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1">
                   <p className="font-serif-editorial font-bold text-[var(--text-main)]">
-                    03 · 閒聊話匣與 36 齣三靈小劇場
+                    閒聊話匣與三靈小劇場
                   </p>
                   <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                    Lv.1 即刻暢玩無門檻！點擊「閒聊話匣」可與當值靈獸無限暢聊 45 則專屬對話（日常吐槽／暖心拍拍／命理趣聞／深夜小聊）；點擊「三靈小劇場」可依分類切換欣賞 36 齣三隻靈獸的互嗆與暖心短劇。
+                    隨時打開「閒聊話匣」和當值靈獸說說話，或在「三靈小劇場」看牠們互相吐槽與暖心鬥嘴。
                   </p>
                 </div>
-                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5 space-y-1">
+                <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3 space-y-1">
                   <p className="font-serif-editorial font-bold text-[var(--text-main)]">
-                    04 · 每日配額、定心印與 20 項成就
+                    每日定心與默契成長
                   </p>
                   <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                    各項互動配額於午夜重置；完成每日五韻互動可即時領取 +5～+9 XP 全勤獎勵（隨三靈共鳴總階升級），搭配定心儀式點亮 14 日硃砂印曆與 20 枚成就徽章。
+                    每天完成互動與定心儀式即可累積默契，隨等級解鎖御守錦囊、私房話與成就紀錄。
                   </p>
                 </div>
               </div>
@@ -1275,7 +1275,7 @@ export function CompanionDockCard({
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReduced ? undefined : { opacity: 0, y: -2 }}
               transition={{ duration: 0.2 }}
-              className="text-xs sm:text-[12.5px] text-[var(--text-main)] leading-relaxed"
+              className="text-[13px] sm:text-sm text-[var(--text-main)] leading-relaxed"
             >
               {speechLine}
             </m.p>
@@ -1283,17 +1283,16 @@ export function CompanionDockCard({
 
           <div className="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
             <p className="text-[11.5px] text-[var(--text-muted)] truncate">
-              {activeName ? `${mascot.nameZh}正陪著${activeName} · ` : ""}
-              專屬被動：{mascot.passiveBonus.name}
+              {activeName ? `${mascot.nameZh}正陪著${activeName}` : `${mascot.nameZh}值守中`}
             </p>
             <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={handleCyclePose}
-                title={`切換${mascot.nameZh}十款動態姿態（含全新主題插畫）`}
+                title={`切換${mascot.nameZh}姿態`}
                 className="px-2 py-0.5 rounded-md surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11.5px] font-serif-editorial font-bold text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors cursor-pointer"
               >
-                換姿態 · {POSE_LABELS[poseKey]}
+                換姿態
               </button>
               <span
                 title={vitality.sub}
@@ -1438,16 +1437,11 @@ export function CompanionDockCard({
         <button
           type="button"
           onClick={handleCasualChat}
-          className="rounded-xl border px-2.5 py-1.5 flex items-center justify-between gap-1.5 text-left transition-colors cursor-pointer surface-elevated border-[var(--accent-gold)]/45 hover:border-[var(--accent-gold)]"
+          className="rounded-xl border px-3 py-2 flex items-center justify-center gap-1.5 transition-colors cursor-pointer surface-elevated border-[var(--accent-gold)]/45 hover:border-[var(--accent-gold)] touch-manipulation"
         >
-          <div className="flex items-center gap-1.5 min-w-0">
-            <MessageCircle className="w-3.5 h-3.5 tone-gold shrink-0" />
-            <span className="text-xs font-serif-editorial font-bold text-[var(--text-main)] truncate">
-              閒聊話匣
-            </span>
-          </div>
-          <span className="text-[11.5px] font-mono tone-gold shrink-0">
-            {MASCOT_CHAT_DIALOGUES[activeMascot].length} 則
+          <MessageCircle className="w-3.5 h-3.5 tone-gold shrink-0" />
+          <span className="text-xs font-serif-editorial font-bold text-[var(--text-main)] truncate">
+            閒聊話匣
           </span>
         </button>
 
@@ -1455,20 +1449,15 @@ export function CompanionDockCard({
           type="button"
           onClick={() => handlePlayTrioSkit()}
           aria-expanded={Boolean(activeSkit)}
-          className={`rounded-xl border px-2.5 py-1.5 flex items-center justify-between gap-1.5 text-left transition-colors cursor-pointer ${
+          className={`rounded-xl border px-3 py-2 flex items-center justify-center gap-1.5 transition-colors cursor-pointer touch-manipulation ${
             activeSkit
               ? "pill-brand border-[var(--accent-brand)]/70"
               : "surface-elevated border-[var(--accent-brand)]/40 hover:border-[var(--accent-brand)]"
           }`}
         >
-          <div className="flex items-center gap-1.5 min-w-0">
-            <MessageSquare className="w-3.5 h-3.5 tone-brand shrink-0" />
-            <span className="text-xs font-serif-editorial font-bold text-[var(--text-main)] truncate">
-              三靈小劇場
-            </span>
-          </div>
-          <span className="text-[11.5px] font-mono tone-brand shrink-0">
-            {TRIO_SKIT_DIALOGUES.length} 齣
+          <MessageSquare className="w-3.5 h-3.5 tone-brand shrink-0" />
+          <span className="text-xs font-serif-editorial font-bold text-[var(--text-main)] truncate">
+            三靈小劇場
           </span>
         </button>
 
@@ -1527,8 +1516,8 @@ export function CompanionDockCard({
             <div className="rounded-xl surface-elevated border border-[var(--accent-brand)]/45 p-3.5 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <span className="px-1.5 py-0.5 rounded pill-brand text-[11.5px] font-mono font-bold shrink-0">
-                    第 {activeSkit.id}/{TRIO_SKIT_DIALOGUES.length} 齣 · {activeSkit.category}
+                  <span className="px-2 py-0.5 rounded-md pill-brand text-[11.5px] font-serif-editorial font-bold shrink-0">
+                    {activeSkit.category}
                   </span>
                   <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)] truncate">
                     {activeSkit.title}
@@ -1574,7 +1563,7 @@ export function CompanionDockCard({
               </div>
 
               {/* Staggered Animated Dialogue Bubbles */}
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {activeSkit.lines.map((line, idx) => {
                   const sp = GENSHU_MASCOT_TRIO[line.speaker];
                   return (
@@ -1583,12 +1572,12 @@ export function CompanionDockCard({
                       initial={prefersReduced ? false : { opacity: 0, x: -6 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.22, delay: prefersReduced ? 0 : idx * 0.08, ease: SONG_EASE }}
-                      className="flex items-start gap-2 text-[11.5px] rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] px-2.5 py-2"
+                      className="flex items-start gap-2.5 text-xs sm:text-[13px] rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] px-3 py-2.5"
                     >
                       <img
                         src={sp.avatarSrc}
                         alt={sp.nameZh}
-                        className="w-6 h-6 rounded-full object-contain bg-[var(--bg-surface)] border border-[var(--border-subtle)] shrink-0 mt-0.5" loading="lazy" decoding="async" />
+                        className="w-7 h-7 rounded-full object-contain bg-[var(--bg-surface)] border border-[var(--border-subtle)] shrink-0 mt-0.5" loading="lazy" decoding="async" />
                       <div className="min-w-0 leading-relaxed text-[var(--text-secondary)]">
                         <strong className="font-serif-editorial text-[var(--text-main)] mr-1">
                           {sp.nameZh}：
@@ -1692,7 +1681,7 @@ export function CompanionDockCard({
       {/* Quick Daily Mood Empathy Strip */}
       <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
         <span className="text-xs text-[var(--text-muted)] shrink-0 mr-0.5">
-          此刻心情（剩 {moodLeft}/{effectiveLimits.mood}）：
+          此刻心情：
         </span>
         {COMPANION_MOOD_OPTIONS.map((moodOpt) => {
           const active = selectedMood === moodOpt.id;
@@ -1726,11 +1715,7 @@ export function CompanionDockCard({
             <strong className="font-mono text-[var(--text-main)]">
               {dailyQuota.xpEarnedToday} / {effectiveMaxXp}
             </strong>
-            {tier.level >= 3 && (
-              <span className="ml-1 text-[11.5px] tone-gold font-mono">
-                (Lv.{tier.level} 擴容)
-              </span>
-            )}
+
           </span>
         </div>
         <div className="flex items-center gap-1 flex-wrap shrink-0">

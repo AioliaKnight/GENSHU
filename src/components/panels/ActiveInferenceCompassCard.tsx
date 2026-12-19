@@ -138,7 +138,7 @@ export function ActiveInferenceCompassCard({
 
         <div className="grid grid-cols-2 gap-3 text-xs">
           <div className="rounded-xl bg-[var(--bg-reading-well)] px-3 py-2.5">
-            <div className="text-[11px] text-[var(--text-muted)]">流年大環境權重（Confounder）</div>
+            <div className="text-[11px] text-[var(--text-muted)]">今年大環境影響</div>
             <div className="font-mono text-lg font-bold text-[var(--text-main)]">
               {compass.causalDecomposition.environmentTailwindPct}%
             </div>

@@ -74,7 +74,7 @@ function PanelLoadingSkeleton() {
             正在校準真太陽時與典籍座標…
           </div>
           <div className="text-[11px] text-[var(--text-muted)]">
-            東方五脈 × 西方五脈確定性引擎同步運算中
+            正在為你推演命盤與節奏
           </div>
         </div>
       </div>
