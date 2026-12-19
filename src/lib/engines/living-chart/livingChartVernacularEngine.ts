@@ -1,9 +1,16 @@
+import {
+  LIVING_CEREMONIAL_OPENINGS,
+  LIVING_GUARDRAIL_NOTES,
+  LIVING_RHYTHM_SIGNALS,
+  pickSiteLexicon,
+} from "../../data/siteWideLexiconDB";
+
 /**
- * Living-Chart Converged Plain-Vernacular & Data-Maturity Engine (v12.97)
- * ---------------------------------------------------------------------
+ * Living-Chart Converged Plain-Vernacular & Data-Maturity Engine (v12.102)
+ * ----------------------------------------------------------------------
  * 收斂底層 16 個活盤演算法模組，統一輸出：
  * 1) 誠實的資料成熟度階段（先驗預覽 vs. 節律顯影 vs. 真實實測校準）
- * 2) 三張白話日常決策卡（零黑箱學術術語）
+ * 2) 三張白話日常決策卡（接入全站防重複詞庫，依命盤與日期確定性輪替）
  * 3) 可展開的底層方法論白話說明
  */
 
@@ -38,6 +45,8 @@ export interface LivingChartVernacularInput {
   topDimensionScore: number;
   yongShenModeLabel: string;
   activeTab: "radar" | "pulse" | "checkup" | "explore";
+  /** Optional deterministic seed (e.g. chart signature + date) for cross-chart & daily text diversity */
+  diversitySeed?: string;
 }
 
 export function buildLivingChartVernacularBrief(
@@ -53,10 +62,14 @@ export function buildLivingChartVernacularBrief(
     topDimensionScore,
     yongShenModeLabel,
     activeTab,
+    diversitySeed,
   } = input;
 
+  const effectiveSeed =
+    diversitySeed ||
+    `${activeTab}|${topDimensionLabel}|${Math.round(topDimensionScore)}|${yongShenModeLabel}|${checkinCount}|${psychAnsweredCount}`;
+
   const psychRatio = psychTotalCount > 0 ? psychAnsweredCount / psychTotalCount : 0;
-  const effectiveSignalScore = Math.min(100, Math.round(checkinCount * 9 + psychRatio * 45));
 
   let maturityStage: LivingDataMaturityStage = "cold-start";
   let maturityBadge = "階段一 · 先天先驗預覽";
@@ -79,22 +92,35 @@ export function buildLivingChartVernacularBrief(
     nextMilestoneLabel = `累積至 7 天實測打卡（尚差 ${Math.max(0, 7 - checkinCount)} 天）即可進入完整個人因果校準`;
   }
 
-  const ceremonialOpeningByTab: Record<LivingChartVernacularInput["activeTab"], string> = {
-    radar: "先靜心三秒，看看今天與未來三十天最值得留意的節奏重心。",
-    pulse: "用十五秒如實記錄此刻狀態，每一次誠實打卡都會讓明天的預測更貼近你。",
-    checkup: "透過真實情境的心理選擇題，讓演算法聽懂你在壓力、決策與關係裡的真實慣性。",
-    explore: "在真正出手之前，先在沙盤裡推演不同選擇帶來的能量流向與風險邊界。",
-  };
+  const effectiveSignalScore = Math.min(100, Math.round(checkinCount * 9 + psychRatio * 45));
+
+  const ceremonialOpening = pickSiteLexicon(
+    LIVING_CEREMONIAL_OPENINGS[activeTab],
+    `${effectiveSeed}|opening|${activeTab}`,
+    1
+  );
+
+  const rhythmBand: "high" | "balanced" | "restorative" =
+    topDimensionScore >= 72 ? "high" : topDimensionScore >= 58 ? "balanced" : "restorative";
+  const rhythmTemplate = pickSiteLexicon(
+    LIVING_RHYTHM_SIGNALS[rhythmBand],
+    `${effectiveSeed}|rhythm|${rhythmBand}`,
+    2
+  );
+  const rhythmBody = rhythmTemplate.replaceAll("{dim}", topDimensionLabel);
+
+  const guardrailBody = pickSiteLexicon(
+    LIVING_GUARDRAIL_NOTES[maturityStage],
+    `${effectiveSeed}|guardrail|${maturityStage}`,
+    3
+  );
 
   const signals: [VernacularSignalCard, VernacularSignalCard, VernacularSignalCard] = [
     {
       id: "rhythm",
       eyebrow: "今日節奏定錨",
       title: `${yongShenModeLabel || "穩中調衡"} · ${topDimensionLabel}能量最強（${Math.round(topDimensionScore)} 分）`,
-      body:
-        topDimensionScore >= 70
-          ? `你目前在「${topDimensionLabel}」動能最充沛，適合把最關鍵的推進與表態安排在今天精神最好的前兩個小時。`
-          : `目前整體能量偏向蓄勢整理，優先收斂手邊兩件最重要的事，保留餘裕比硬撐更能拉高長期勝率。`,
+      body: rhythmBody,
       tone: "brand",
     },
     {
@@ -114,10 +140,7 @@ export function buildLivingChartVernacularBrief(
       id: "guardrail",
       eyebrow: "模型誠實提醒",
       title: maturityStage === "calibrated" ? "已達個人化校準門檻" : "先驗參考期・決策保留主動權",
-      body:
-        maturityStage === "calibrated"
-          ? "目前趨勢已結合多筆個人實測回饋，重大決定仍建議對照現實財務與時間條件做最終拍板。"
-          : "低樣本階段的進階因果圖表屬先驗推演預覽，請把它當成覺察靈感來源，隨著累積打卡日數準度會持續收斂。",
+      body: guardrailBody,
       tone: "jade",
     },
   ];
@@ -143,7 +166,7 @@ export function buildLivingChartVernacularBrief(
     maturityProgressPct: effectiveSignalScore,
     maturityDescription,
     nextMilestoneLabel,
-    ceremonialOpening: ceremonialOpeningByTab[activeTab],
+    ceremonialOpening,
     signals,
     methodologyPlainList,
   };

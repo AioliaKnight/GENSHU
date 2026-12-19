@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.102] - 2026-12-20
+### Site-Wide Text Diversity & Song-Editorial Lexicon Upgrade (98 DB Modules)
+- **New `src/lib/data/siteWideLexiconDB.ts` (98th Audited DB Module)**: Added 113 curated, non-cliché Song-editorial Traditional Chinese phrase variants across 6 pools (`LIVING_CEREMONIAL_OPENINGS` 24, `LIVING_RHYTHM_SIGNALS` 24, `LIVING_GUARDRAIL_NOTES` 15, `TEMPORAL_ACTION_VERBS` 18, `ORACLE_SYNTHESIS_BRIDGES` 12, `ELEMENTAL_DAILY_CUES` 20) plus deterministic FNV-1a `pickSiteLexicon` and `pickAntiEchoLexicon` helpers.
+- **Living-Chart Vernacular Diversification**: Wired `siteWideLexiconDB.ts` into `livingChartVernacularEngine.ts` with chart+date `diversitySeed` from `LivingChartLabPanel.tsx`, replacing static single-line ceremonial openings, rhythm guidance, and guardrail notices with deterministic cross-chart and daily rotation.
+- **Expanded Classical & Elemental Narrative Banks**: Doubled `BAZI_MECHANISM_OPENINGS` (4→8), `BAZI_MECHANISM_CLOSINGS` (3→6), and `DUAL_ORACLE_VERDICT_OPENINGS` (3→6 each) in `narrativeDiversificationDB.ts` with symmetric 3–4 insights × 3 actions across all 7 classical BaZi mechanisms; expanded `narrativeVoiceAndMetaphorDB.ts` to 40 elemental annual letter headlines and 40 closing mottos across 木火土金水.
+
 ## [v12.101] - 2026-12-20
 ### Living-Chart Immersive Psychometric Auto-Popup & Completion Ceremony
 - **Auto-Surfacing Immersive Psychometric Modal (`LivingChartPsychModal.tsx`)**: Automatically opens after a calm 550ms entrance when users enter Living-Chart Lab with unanswered psychology items (`answeredTotal < 40`, session-snoozable via `genshu_psych_modal_snoozed_v1` and cleanly coordinated with onboarding). Resumes directly from the exact next unanswered item across OCEAN / Jung8 / Decision with keyboard shortcuts (`1–5`, `A/B`, `1–4`, `Esc`), live per-answer calibration feedback, and per-act milestone banners.

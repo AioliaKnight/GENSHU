@@ -80,6 +80,9 @@ export const NARRATIVE_VOICE_AND_METAPHOR_DB: Record<ElementName, ElementalVoice
       "{name}，你的 {year} 節奏指南：知道何時伸展、何時蓄根",
       "給 {name} 的一封慢讀信：在 {year} 年找到最省力的成長曲線",
       "{name} 的 {year} 生活備忘：剪去雜枝，把養分留給真正重要的事",
+      "{name} 的 {year} 拓土記：選對一塊沃土，讓時間替你複利",
+      "致 {name} 的 {year} 長線信：往陽光最足的方向安穩生長",
+      "{name}，{year} 年的關鍵字是「深根與延伸」",
     ],
     everydayPhaseLeads: {
       順風擴張期: [
@@ -128,6 +131,8 @@ export const NARRATIVE_VOICE_AND_METAPHOR_DB: Record<ElementName, ElementalVoice
       "先讓自己站進陽光夠足的位置，成長自然會水到渠成。",
       "把養分留給真正能長大的事，其餘的熱鬧笑著路過就好。",
       "今年不必急著開滿整樹花，先把最粗壯的那條主枝養起來。",
+      "替自己挑一片有光照的沃土，日復一日的累積終會長成森林。",
+      "懂得在對的季節修剪雜枝，才是讓主幹真正挺拔的祕訣。",
     ],
     metaphorBank: {
       growth: "把零散能力接枝成高複利主幹",
@@ -200,6 +205,9 @@ export const NARRATIVE_VOICE_AND_METAPHOR_DB: Record<ElementName, ElementalVoice
       "{name}，你的 {year} 節奏指南：懂得出場，也懂得適時降溫",
       "給 {name} 的一封慢讀信：在 {year} 年把實力轉成真實能見度",
       "{name} 的 {year} 生活備忘：聚焦亮點，讓每一次投入都有回音",
+      "{name} 的 {year} 亮相指南：把最拿手的強項做成鮮明招牌",
+      "寫給 {name} 的 {year} 控溫信：在對的舞台全速發光",
+      "{name}，{year} 年適合讓世界看清你的光芒與邊界",
     ],
     everydayPhaseLeads: {
       順風擴張期: [
@@ -248,6 +256,8 @@ export const NARRATIVE_VOICE_AND_METAPHOR_DB: Record<ElementName, ElementalVoice
       "不用照亮所有人，先穩穩點亮你最在意的那塊領域。",
       "熱情是你的引擎，留白是你的冷卻系統，兩者缺一不可。",
       "把話說在刀口上，把光留在代表作裡，今年會非常亮眼。",
+      "把熱度聚成一道清楚的光束，既照亮舞台也留得住餘溫。",
+      "控溫比衝刺更見功力，懂得分段發光就能走得比誰都遠。",
     ],
     metaphorBank: {
       growth: "將專業實力轉化為高辨識度舞台溢價",
@@ -320,6 +330,9 @@ export const NARRATIVE_VOICE_AND_METAPHOR_DB: Record<ElementName, ElementalVoice
       "{name}，你的 {year} 節奏指南：不求最快，只求每一步都算數",
       "給 {name} 的一封慢讀信：在 {year} 年卸下多餘包袱、守住核心資產",
       "{name} 的 {year} 生活備忘：把信任與現金流，存成往後幾年的底氣",
+      "{name} 的 {year} 厚積筆記：把日常秩序練成最穩的護城河",
+      "寫給 {name} 的 {year} 守成信：步步踩實，自然越走越寬",
+      "{name}，{year} 年的底氣來自每一個說話算話的累積",
     ],
     everydayPhaseLeads: {
       順風擴張期: [
@@ -368,6 +381,8 @@ export const NARRATIVE_VOICE_AND_METAPHOR_DB: Record<ElementName, ElementalVoice
       "卸下不屬於你的重擔，把力氣留給最值得守護的生活。",
       "把承諾留給值得的人，把餘裕留給自己的身體與荷包。",
       "慢一點沒關係，只要每一步都踩在實處，終究會走到高處。",
+      "把每天的小承諾做到位，時間會幫你築起最厚的信任護城河。",
+      "地基打得越平穩，往後承接大局時越能泰然自若。",
     ],
     metaphorBank: {
       growth: "把單次成交沉澱為跨週期資產底盤",
@@ -440,6 +455,9 @@ export const NARRATIVE_VOICE_AND_METAPHOR_DB: Record<ElementName, ElementalVoice
       "{name}，你的 {year} 節奏指南：俐落聚焦，把每分力氣用在刀口上",
       "給 {name} 的一封慢讀信：在 {year} 年替生活畫出清爽邊界",
       "{name} 的 {year} 生活備忘：先清雜音，再全速拿下核心目標",
+      "{name} 的 {year} 精準筆記：把力氣收束在最關鍵的一刀",
+      "寫給 {name} 的 {year} 決策信：立好界線，讓質感替你定價",
+      "{name}，{year} 年越懂得果斷取捨，局面越清朗俐落",
     ],
     everydayPhaseLeads: {
       順風擴張期: [
@@ -488,6 +506,8 @@ export const NARRATIVE_VOICE_AND_METAPHOR_DB: Record<ElementName, ElementalVoice
       "對事保持俐落精準，對人留三分溫潤餘地，今年會格外順手。",
       "清楚知道自己不要什麼，好機會才有空間走進來。",
       "把挑剔留給作品，把寬容留給自己，節奏自然游刃有餘。",
+      "敢於刪去次要選項，核心作品的鋒芒與定價自然浮現。",
+      "把標準立清楚、把語氣放柔和，專業說服力會成倍放大。",
     ],
     metaphorBank: {
       growth: "以高標準工藝建立高毛利專業壁壘",
@@ -560,6 +580,9 @@ export const NARRATIVE_VOICE_AND_METAPHOR_DB: Record<ElementName, ElementalVoice
       "{name}，你的 {year} 節奏指南：看清風向，輕盈借力往前走",
       "給 {name} 的一封慢讀信：在 {year} 年把洞察變成真實自由",
       "{name} 的 {year} 生活備忘：靜水蓄能、活水變現，從容掌握主導權",
+      "{name} 的 {year} 策局手札：以流動化解僵局，把靈感變現",
+      "寫給 {name} 的 {year} 活水信：看懂風向，輕盈跨界破局",
+      "{name}，{year} 年最迷人的力量在於從容轉身與深度洞察",
     ],
     everydayPhaseLeads: {
       順風擴張期: [
@@ -608,6 +631,8 @@ export const NARRATIVE_VOICE_AND_METAPHOR_DB: Record<ElementName, ElementalVoice
       "點子可以漫遊，出手要收束——把最亮的那一道水流引進自己的池子。",
       "留住選擇權與現金彈性，世界怎麼變你都能從容轉身。",
       "先聽懂風向再揚帆，省下的力氣都是留給未來的餘裕。",
+      "遇牆懂得繞行、遇海懂得蓄勢，柔軟之中藏著最強的穿透力。",
+      "把靈感收進具體的交付節拍裡，活水就能穩定化為實質回報。",
     ],
     metaphorBank: {
       growth: "以趨勢洞察與跨界連結放大輕資產槓桿",

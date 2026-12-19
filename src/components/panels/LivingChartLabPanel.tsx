@@ -567,6 +567,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       topDimensionScore: dims[0]?.score ?? 65,
       yongShenModeLabel: metaphysicalCore.activeYongShen?.label || "調衡護盤",
       activeTab: activeRitualTab,
+      diversitySeed: `${storageKey}|${getLocalDateKey()}|${activeRitualTab}`,
     });
   }, [
     activeTab,
