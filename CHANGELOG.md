@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.98] — 2026-12-20
+
+### Added & Updated
+- **Living-Chart Complete Theory & Model Architecture v2.0 (`LivingChartTheoryWhitepaper` & `docs/LIVING_CHART_THEORY_AND_ARCHITECTURE.md`)**: Upgraded the Living-Chart Lab whitepaper tab with a dual-depth view switcher (`白話生活導讀` vs. `完整理論與模型演算法架構 v2.0`), embedding the 4 NS-CM axioms, M1–M8 mathematical algorithm modules, 3-stage cold-start governance, 40-item IRT-EAP psychometric reference, and the 6-axis grand unified coupling blueprint with existing site engines, synchronized with `docs/LIVING_CHART_THEORY_AND_ARCHITECTURE.md`.
+
 ## [v12.97] — 2026-12-20
 
 ### Added & Improved
