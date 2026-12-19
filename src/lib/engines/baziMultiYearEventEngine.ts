@@ -80,7 +80,11 @@ export interface YearEventSignalRow {
   /** Unified deterministic event-trigger activation score (0-100) calibrated on BaZi +rel. severity, multi-pillar collision density & ZiWei 3-layer overlays. */
   eventActivationScore: number;
   domainScores: Record<EventDomainKey, number>;
+  /** Pure domain-specific differential score (removes baseline activation & cross-domain offset bias for Event-Given-Year ranking). */
+  domainSpecificityScores: Record<EventDomainKey, number>;
   domainEvidence: Record<EventDomainKey, string[]>;
+  /** Tier-2 Western outer-planet hard transits & Vedic Mahadasha transition flags for this year. */
+  westVedicTriggers: string[];
 }
 
 export interface MultiYearEventReport {
@@ -248,6 +252,65 @@ export function computeDayMasterDampingProfile(params: {
  * Evaluates every candidate year across BaZi +rel. collisions, ZiWei 3-layer SiHua overlays,
  * K-line trajectory, and Heluo LiuNian to score 7 concrete life-event domains.
  */
+
+const ZHI_SEQ = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+const STORAGE_BRANCHES = new Set(["辰", "戌", "丑", "未"]);
+const STORAGE_CLASH_PAIR: Record<string, string> = { 辰: "戌", 戌: "辰", 丑: "未", 未: "丑" };
+
+function getHongLuanTianXi(yearZhi: string): { hongLuan: string; tianXi: string } | null {
+  const idx = ZHI_SEQ.indexOf(yearZhi);
+  if (idx < 0) return null;
+  const hl = (3 - idx + 12) % 12;
+  const tx = (hl + 6) % 12;
+  return { hongLuan: ZHI_SEQ[hl], tianXi: ZHI_SEQ[tx] };
+}
+
+function getPeachBlossomBranch(zhi: string): string {
+  if ("申子辰".includes(zhi)) return "酉";
+  if ("寅午戌".includes(zhi)) return "卯";
+  if ("巳酉丑".includes(zhi)) return "午";
+  if ("亥卯未".includes(zhi)) return "子";
+  return "";
+}
+
+function getPostHorseBranch(zhi: string): string {
+  if ("申子辰".includes(zhi)) return "寅";
+  if ("寅午戌".includes(zhi)) return "申";
+  if ("巳酉丑".includes(zhi)) return "亥";
+  if ("亥卯未".includes(zhi)) return "巳";
+  return "";
+}
+
+/** Lightweight J2000 analytical ecliptic longitude (deg 0..360) for mid-year outer-planet transits (Tier 2). */
+function approxOuterPlanetLon(planet: "Jupiter" | "Saturn" | "Uranus" | "Pluto", year: number): number {
+  const dYears = year + 0.5 - 2000.0;
+  // J2000 mean longitudes & tropical periods (accurate to ~2-3 deg for annual aspect screening)
+  const params = {
+    Jupiter: { L0: 34.4, rate: 30.349057, eDeg: 5.5, peri: 14.3 },
+    Saturn: { L0: 49.9, rate: 12.221138, eDeg: 6.4, peri: 93.1 },
+    Uranus: { L0: 313.2, rate: 4.284677, eDeg: 5.3, peri: 173.0 },
+    Pluto: { L0: 238.9, rate: 1.4521, eDeg: 14.0, peri: 224.1 },
+  }[planet];
+  const M = (((params.L0 + params.rate * dYears - params.peri) % 360) + 360) % 360;
+  const lon = params.L0 + params.rate * dYears + params.eDeg * Math.sin((M * Math.PI) / 180);
+  return ((lon % 360) + 360) % 360;
+}
+
+function angularDiff(a: number, b: number): number {
+  const d = Math.abs((((a - b) % 360) + 360) % 360);
+  return d > 180 ? 360 - d : d;
+}
+
+function isHardAspect(a: number, b: number, orb = 5.5): boolean {
+  const d = angularDiff(a, b);
+  return d <= orb || Math.abs(d - 90) <= orb || Math.abs(d - 180) <= orb;
+}
+
+function isHarmoniousAspect(a: number, b: number, orb = 6.0): boolean {
+  const d = angularDiff(a, b);
+  return d <= orb || Math.abs(d - 120) <= orb;
+}
+
 export function evaluateMultiYearEventSignals(
   data: UnifiedAnalysisResponse,
   candidateYears: number[]
@@ -276,6 +339,27 @@ export function evaluateMultiYearEventSignals(
   );
   const xiSet = new Set(dm.xiYong);
   const jiSet = new Set(dm.jiShen);
+
+  // Natal Year/Day branches for HongLuan/TianXi/PeachBlossom/PostHorse
+  const natalYearZhi = bazi.pillars[0]?.zhi || "";
+  const natalDayZhi = bazi.pillars[2]?.zhi || "";
+  const hltx = getHongLuanTianXi(natalYearZhi);
+  const peachBranches = new Set([getPeachBlossomBranch(natalYearZhi), getPeachBlossomBranch(natalDayZhi)].filter(Boolean));
+  const horseBranches = new Set([getPostHorseBranch(natalYearZhi), getPostHorseBranch(natalDayZhi)].filter(Boolean));
+
+  // Tier-2 Western natal planet longitudes (Sun, Moon, Venus, Mars, Saturn)
+  const natalPlanetLon = new Map<string, number>();
+  for (const p of data.natalChart?.planets || []) {
+    if (typeof p.longitude === "number") natalPlanetLon.set(p.name, p.longitude);
+  }
+  // Tier-2 Vedic Mahadasha / Antardasha transition years
+  const vedicShiftYears = new Set<number>();
+  const mahaPeriod = data.vedicNakshatra?.vimshottari?.mahadashaPeriod || "";
+  const antaPeriod = data.vedicNakshatra?.vimshottari?.antardashaPeriod || "";
+  for (const periodStr of [mahaPeriod, antaPeriod]) {
+    const yrs = String(periodStr).match(/(19\d{2}|20\d{2})/g) || [];
+    for (const yStr of yrs) vedicShiftYears.add(Number(yStr));
+  }
 
   // K-line map
   const klineMap = new Map<number, number>();
@@ -363,7 +447,50 @@ export function evaluateMultiYearEventSignals(
     const zhiIsJi = jiSet.has(zhiElem);
     const ganTg = col.transitTenGod;
 
-    // Unified Event Activation Base (calibrated on empirical BaZi +rel. & ZiWei 3-layer findings: 無沖不動、疊忌引事)
+    // Classical Annual Multi-System Triggers (v12.45: BaZi ShenSha/Storage/DaYun + Tier-2 West/Vedic)
+    const isHongLuanTianXi = Boolean(hltx && (zhi === hltx.hongLuan || zhi === hltx.tianXi));
+    const isPeachBlossom = peachBranches.has(zhi);
+    const isPostHorse = horseBranches.has(zhi);
+    const isSuiYunBingLin = Boolean(daYunGz && daYunGz === gz);
+    const isDaYunShift = Boolean(daYun && Math.abs(yr - daYun.startYear) <= 1);
+    const clashesStorage =
+      STORAGE_BRANCHES.has(zhi) &&
+      natalPillars.some((p) => p.ganZhi[1] === STORAGE_CLASH_PAIR[zhi]);
+    const clashesYrMoStorage =
+      STORAGE_BRANCHES.has(zhi) &&
+      (natalPillars[0]?.ganZhi[1] === STORAGE_CLASH_PAIR[zhi] ||
+        natalPillars[1]?.ganZhi[1] === STORAGE_CLASH_PAIR[zhi]);
+
+    // Tier-2 Western Outer-Planet Hard Transits & Vedic Mahadasha shift
+    const westVedicTriggers: string[] = [];
+    const tSat = approxOuterPlanetLon("Saturn", yr);
+    const tJup = approxOuterPlanetLon("Jupiter", yr);
+    const tUra = approxOuterPlanetLon("Uranus", yr);
+    const tPlu = approxOuterPlanetLon("Pluto", yr);
+    const nSun = natalPlanetLon.get("太陽") ?? natalPlanetLon.get("Sun");
+    const nMoon = natalPlanetLon.get("月亮") ?? natalPlanetLon.get("Moon");
+    const nVen = natalPlanetLon.get("金星") ?? natalPlanetLon.get("Venus");
+    const nSat = natalPlanetLon.get("土星") ?? natalPlanetLon.get("Saturn");
+
+    const satHardSunMoon =
+      (nSun !== undefined && isHardAspect(tSat, nSun, 5.0)) ||
+      (nMoon !== undefined && isHardAspect(tSat, nMoon, 5.0));
+    const satReturn = nSat !== undefined && angularDiff(tSat, nSat) <= 6.5;
+    const jupHarmSunVen =
+      (nSun !== undefined && isHarmoniousAspect(tJup, nSun, 6.0)) ||
+      (nVen !== undefined && isHarmoniousAspect(tJup, nVen, 6.0));
+    const uraPluHardVenMoon =
+      (nVen !== undefined && (isHardAspect(tUra, nVen, 4.0) || isHardAspect(tPlu, nVen, 3.5))) ||
+      (nMoon !== undefined && (isHardAspect(tUra, nMoon, 4.0) || isHardAspect(tPlu, nMoon, 3.5)));
+    const isVedicShift = vedicShiftYears.has(yr) || vedicShiftYears.has(yr - 1);
+
+    if (satReturn) westVedicTriggers.push("土星回歸");
+    if (satHardSunMoon) westVedicTriggers.push("流年土星刑沖日月");
+    if (jupHarmSunVen) westVedicTriggers.push("流年木星拱合日金");
+    if (uraPluHardVenMoon) westVedicTriggers.push("流年天冥刑沖金月");
+    if (isVedicShift) westVedicTriggers.push("吠陀大運交接");
+
+    // Unified Event Activation Base (Tier 1 BaZi +rel. & ZiWei 3-layer + Tier 2 West/Vedic)
     const activeColCount = activeCollisions.length;
     const hasYrMoCol = hasRel("年柱", /沖|刑|害|破|合|伏吟/) || hasRel("月柱", /沖|刑|害|破|合|伏吟/);
     const hasDaYunCol = hasRel("當前大運", /沖|刑|害|破|合|伏吟/);
@@ -372,26 +499,30 @@ export function evaluateMultiYearEventSignals(
     const hasAnyDoubleLu = ziweiOverlays.some((o) => o.severity === "雙祿共振");
 
     const eventActivationScore = clamp(
-      20 +
+      18 +
         col.severityLevel * 12 +
         (col.severityLevel >= 3 ? 10 : 0) +
         Math.min(activeColCount, 5) * 5 +
-        (hasYrMoCol ? 8 : 0) +
-        (hasDaYunCol ? 7 : 0) +
+        (hasYrMoCol ? 7 : 0) +
+        (hasDaYunCol ? 6 : 0) +
+        (isSuiYunBingLin ? 9 : 0) +
+        (isDaYunShift ? 4 : 0) +
+        (clashesStorage ? 6 : 0) +
         (hasAnyHighJi ? 9 : 0) +
-        (hasAnyLuJi ? 6 : 0)
+        (hasAnyLuJi ? 6 : 0) +
+        (satReturn || satHardSunMoon ? 5 : 0) +
+        (isVedicShift ? 4 : 0)
     );
 
-    // 7 Domain-Specific Deterministic Scores (0-100) anchored on Event Activation + Domain-Specific Triggers
-    const baseAct = Math.round(eventActivationScore * 0.80);
-    const domainScores: Record<EventDomainKey, number> = {
-      marriage: baseAct,
-      divorceCrisis: baseAct,
-      careerBreakthrough: baseAct,
-      wealthLoss: baseAct,
-      healthLegalCrisis: baseAct,
-      parentsFamily: baseAct,
-      educationChildren: baseAct,
+    // 7 Domain-Specific Deterministic Delta Scores (pure domain evidence, zero constant offset)
+    const deltas: Record<EventDomainKey, number> = {
+      marriage: 0,
+      divorceCrisis: 0,
+      careerBreakthrough: 0,
+      wealthLoss: 0,
+      healthLegalCrisis: 0,
+      parentsFamily: 0,
+      educationChildren: 0,
     };
     const domainEvidence: Record<EventDomainKey, string[]> = {
       marriage: [],
@@ -403,39 +534,54 @@ export function evaluateMultiYearEventSignals(
       educationChildren: [],
     };
 
-    // 1. Marriage (引動日支/配偶星/夫妻田宅疊宮)
+    // 1. Marriage (引動日支/紅鸞天喜/配偶星/夫妻田宅疊宮/木星合日金)
     if (hasRel("日柱", /天干五合/)) {
-      domainScores.marriage += 9;
+      deltas.marriage += 11;
       domainEvidence.marriage.push("流年天干與日主五合");
     }
     if (hasRel("日柱", /六合|半合/)) {
-      domainScores.marriage += 8;
+      deltas.marriage += 10;
       domainEvidence.marriage.push("流年地支合入日支夫妻宮");
     }
-    if (hasRel("日柱", /伏吟|六沖/)) {
-      domainScores.marriage += 8;
+    if (hasRel("日柱", /伏吟|六沖/) && !hasOverlay("夫妻宮", "高壓疊忌")) {
+      deltas.marriage += 7;
       domainEvidence.marriage.push("流年沖動或伏吟日柱夫妻宮");
     }
+    if (isHongLuanTianXi) {
+      deltas.marriage += 10;
+      domainEvidence.marriage.push(`流年地支(${zhi})逢紅鸞／天喜`);
+    }
+    if (isPeachBlossom) {
+      deltas.marriage += 5;
+      domainEvidence.marriage.push(`流年地支(${zhi})逢咸池桃花`);
+    }
     if ((gender === "female" && (ganTg === "正官" || ganTg === "七殺")) || (gender === "male" && (ganTg === "正財" || ganTg === "偏財"))) {
-      domainScores.marriage += 7;
+      deltas.marriage += 8;
       domainEvidence.marriage.push(`流年透出配偶星（${ganTg}）`);
     }
     if (yearlyPalace === "夫妻宮" || yearlyPalace === "子女宮") {
-      domainScores.marriage += 6;
+      deltas.marriage += 7;
       domainEvidence.marriage.push(`紫微流年疊入${yearlyPalace}`);
     }
     if (hasOverlay("夫妻宮", "權科加權") || hasOverlay("夫妻宮", "雙祿共振") || hasOverlay("田宅宮", "雙祿共振")) {
-      domainScores.marriage += 6;
+      deltas.marriage += 8;
       domainEvidence.marriage.push("夫妻或田宅宮權科／雙祿共振");
+    }
+    if (jupHarmSunVen) {
+      deltas.marriage += 4;
+      domainEvidence.marriage.push("西占流年木星拱合日金");
+    }
+    if (hasOverlay("夫妻宮", "高壓疊忌")) {
+      deltas.marriage -= 5;
     }
 
     // 2. Divorce / Relationship Crisis
-    if (hasRel("日柱", /天剋地沖|六沖|相刑|伏吟/)) {
-      domainScores.divorceCrisis += 6;
-      domainEvidence.divorceCrisis.push(`流年沖刑伏吟日柱夫妻宮(${slot("日柱")?.relations.join("、")})`);
+    if (hasRel("日柱", /天剋地沖|六沖|相刑|六害|伏吟/)) {
+      deltas.divorceCrisis += 10;
+      domainEvidence.divorceCrisis.push(`流年沖刑害伏吟日柱夫妻宮(${slot("日柱")?.relations.join("、")})`);
     }
     if (natalDayHasL3Clash && hasRel("日柱", /六沖|相刑|伏吟/)) {
-      domainScores.divorceCrisis += 8;
+      deltas.divorceCrisis += 9;
       domainEvidence.divorceCrisis.push("引動原局日支第3級無解沖刑");
     }
     if (
@@ -443,52 +589,81 @@ export function evaluateMultiYearEventSignals(
       hasOverlay("夫妻宮", "祿忌交戰") ||
       hasOverlay("福德宮", "高壓疊忌")
     ) {
-      domainScores.divorceCrisis += 9;
+      deltas.divorceCrisis += 11;
       domainEvidence.divorceCrisis.push("紫微夫妻／福德宮疊忌拉扯");
     }
     if ((gender === "female" && ganTg === "傷官") || (gender === "male" && ganTg === "劫財")) {
-      domainScores.divorceCrisis += 6;
+      deltas.divorceCrisis += 8;
       domainEvidence.divorceCrisis.push(`流年透出${ganTg}剋耗配偶星`);
     }
+    if (isPeachBlossom && (hasOverlay("夫妻宮", "高壓疊忌") || hasRel("日柱", /六沖|相刑|六害/))) {
+      deltas.divorceCrisis += 5;
+      domainEvidence.divorceCrisis.push("桃花逢夫妻宮沖忌（桃花劫）");
+    }
+    if (uraPluHardVenMoon) {
+      deltas.divorceCrisis += 5;
+      domainEvidence.divorceCrisis.push("西占流年天冥刑沖金月");
+    }
 
-    // 3. Career / Life-Turning Breakthrough (事件引動為主 + 喜用/官祿/遷移加權)
-    if (ganIsXi) {
-      domainScores.careerBreakthrough += 5;
-      domainEvidence.careerBreakthrough.push(`流年天干${gan}(${ganElem})為喜用神`);
-    }
-    if (zhiIsXi) {
-      domainScores.careerBreakthrough += 8;
-      domainEvidence.careerBreakthrough.push(`流年地支${zhi}(${zhiElem})為喜用神`);
-    }
-    if (hasDaYunCol) {
-      domainScores.careerBreakthrough += 5;
-      domainEvidence.careerBreakthrough.push("歲運交戰引動階段轉折");
+    // 3. Career / Life-Turning Breakthrough (Polarity-Guarded: requires positive career/official/wealth triggers, damped under severe crisis)
+    if ((ganTg === "正官" || ganTg === "正財" || ganTg === "偏財" || ganTg === "食神") && ganIsXi) {
+      deltas.careerBreakthrough += 9;
+      domainEvidence.careerBreakthrough.push(`流年喜用${ganTg}(${gan})透出助事業財祿`);
+    } else if (ganIsXi && zhiIsXi) {
+      deltas.careerBreakthrough += 7;
+      domainEvidence.careerBreakthrough.push(`流年干支(${gz})雙喜用推進`);
     }
     if (
       hasOverlay("官祿宮", "雙祿共振") ||
       hasOverlay("財帛宮", "雙祿共振") ||
       hasOverlay("命宮", "雙祿共振") ||
-      hasOverlay("官祿宮", "祿忌交戰") ||
-      hasOverlay("遷移宮", "權科加權")
+      hasOverlay("遷移宮", "權科加權") ||
+      hasOverlay("官祿宮", "權科加權")
     ) {
-      domainScores.careerBreakthrough += 7;
-      domainEvidence.careerBreakthrough.push("紫微命／官／財／遷四化強引動");
+      deltas.careerBreakthrough += 10;
+      domainEvidence.careerBreakthrough.push("紫微命／官／財／遷雙祿或權科加權");
     }
-    if (hasAnyDoubleLu) {
-      domainScores.careerBreakthrough += 6;
+    if (isPostHorse && (ganIsXi || zhiIsXi)) {
+      deltas.careerBreakthrough += 6;
+      domainEvidence.careerBreakthrough.push(`喜用驛馬(${zhi})利升遷外派拓局`);
+    }
+    if (clashesStorage && (ganIsXi || zhiIsXi)) {
+      deltas.careerBreakthrough += 6;
+      domainEvidence.careerBreakthrough.push("喜用沖開墓庫（財官機遇）");
+    }
+    if (kDelta !== null && kDelta >= 5) {
+      deltas.careerBreakthrough += 6;
+      domainEvidence.careerBreakthrough.push(`K線顯著上揚(+${kDelta})`);
+    }
+    if (jupHarmSunVen) {
+      deltas.careerBreakthrough += 4;
+      domainEvidence.careerBreakthrough.push("西占木星拱合助擴張");
+    }
+    if (isSuiYunBingLin && ganIsXi && zhiIsXi) {
+      deltas.careerBreakthrough += 6;
+    }
+    // Crisis polarity guard: severe crisis years must NOT default to career breakthrough
+    if (col.severityLevel >= 3 && (ganIsJi || zhiIsJi)) {
+      deltas.careerBreakthrough -= 8;
+    }
+    if (hasOverlay("疾厄宮", "高壓疊忌") || hasOverlay("官祿宮", "高壓疊忌") || hasOverlay("財帛宮", "高壓疊忌")) {
+      deltas.careerBreakthrough -= 6;
+    }
+    if (kDelta !== null && kDelta <= -5) {
+      deltas.careerBreakthrough -= 5;
     }
 
     // 4. Wealth Loss / Fraud / Financial Pressure
-    if ((ganTg === "劫財" || ganTg === "比肩") && ganIsJi) {
-      domainScores.wealthLoss += 9;
-      domainEvidence.wealthLoss.push(`流年透出忌神${ganTg}奪財`);
+    if ((ganTg === "劫財" || ganTg === "比肩") && (ganIsJi || dm.strengthScore >= 50)) {
+      deltas.wealthLoss += 11;
+      domainEvidence.wealthLoss.push(`流年透出${ganTg}奪財風險`);
     }
     if (ganIsJi && zhiIsJi) {
-      domainScores.wealthLoss += 6;
+      deltas.wealthLoss += 8;
       domainEvidence.wealthLoss.push("干支雙忌耗損");
     }
     if (kDelta !== null && kDelta <= -5) {
-      domainScores.wealthLoss += 6;
+      deltas.wealthLoss += 8;
       domainEvidence.wealthLoss.push(`K線驟跌(${kDelta})`);
     }
     if (
@@ -498,84 +673,125 @@ export function evaluateMultiYearEventSignals(
       hasOverlay("兄弟宮", "祿忌交戰") ||
       hasOverlay("命宮", "祿忌交戰")
     ) {
-      domainScores.wealthLoss += 9;
+      deltas.wealthLoss += 11;
       domainEvidence.wealthLoss.push("紫微僕役／財帛／兄弟／命宮疊忌交戰");
     }
+    if (clashesStorage && (ganIsJi || zhiIsJi)) {
+      deltas.wealthLoss += 7;
+      domainEvidence.wealthLoss.push("忌神沖開墓庫防財務流失");
+    }
     if (col.severityLevel >= 2 && (hasRel("日柱", /六沖/) || hasRel("時柱", /六沖/))) {
-      domainScores.wealthLoss += 6;
+      deltas.wealthLoss += 6;
       domainEvidence.wealthLoss.push("流年沖動財庫或日／時柱");
     }
 
     // 5. Health / Accident / Legal Crisis
     if (col.severityLevel >= 3) {
-      domainScores.healthLegalCrisis += 6;
+      deltas.healthLegalCrisis += 10;
       domainEvidence.healthLegalCrisis.push("八字觸發第3級嚴重無解沖刑／伏吟／天剋地沖");
-    } else if (col.severityLevel === 2) {
-      domainScores.healthLegalCrisis += 5;
+    } else if (col.severityLevel === 2 && (ganIsJi || zhiIsJi)) {
+      deltas.healthLegalCrisis += 6;
     }
     if (ganTg === "七殺" && (dm.strengthScore < 48 || ganIsJi)) {
-      domainScores.healthLegalCrisis += 9;
+      deltas.healthLegalCrisis += 10;
       domainEvidence.healthLegalCrisis.push("七殺攻身壓力高峰");
+    }
+    if (ganTg === "偏印" && (ganIsJi || hasRel("時柱", /六沖|相刑/))) {
+      deltas.healthLegalCrisis += 7;
+      domainEvidence.healthLegalCrisis.push("梟神奪食／身心耗損訊號");
     }
     if (
       hasOverlay("疾厄宮", "高壓疊忌") ||
       hasOverlay("福德宮", "高壓疊忌") ||
       hasOverlay("遷移宮", "高壓疊忌")
     ) {
-      domainScores.healthLegalCrisis += 11;
+      deltas.healthLegalCrisis += 12;
       domainEvidence.healthLegalCrisis.push("紫微疾厄／福德／遷移見高壓疊忌");
     }
     if (hasOverlay("官祿宮", "高壓疊忌") || hasOverlay("官祿宮", "祿忌交戰")) {
-      domainScores.healthLegalCrisis += 6;
+      deltas.healthLegalCrisis += 7;
       domainEvidence.healthLegalCrisis.push("官祿宮疊忌交戰（體制／官非張力）");
+    }
+    if (isSuiYunBingLin && (ganIsJi || zhiIsJi)) {
+      deltas.healthLegalCrisis += 8;
+      domainEvidence.healthLegalCrisis.push("歲運並臨見忌神（重大身心防線）");
+    }
+    if (satHardSunMoon || satReturn) {
+      deltas.healthLegalCrisis += 5;
+      domainEvidence.healthLegalCrisis.push("西占流年土星回歸／刑沖日月");
     }
 
     // 6. Parents / Family Events
     if (hasRel("年柱", /天剋地沖|六沖|相刑|自刑/) || hasRel("月柱", /天剋地沖|六沖|相刑|伏吟/)) {
-      domainScores.parentsFamily += 11;
+      deltas.parentsFamily += 12;
       domainEvidence.parentsFamily.push("流年重沖／刑／伏吟年柱或月柱（父母祖業宮）");
     }
-    if (hasOverlay("父母宮", "高壓疊忌") || hasOverlay("田宅宮", "高壓疊忌")) {
-      domainScores.parentsFamily += 6;
-      domainEvidence.parentsFamily.push("紫微父母／田宅宮見高壓疊忌");
+    if (hasOverlay("父母宮", "高壓疊忌") || hasOverlay("田宅宮", "高壓疊忌") || hasOverlay("父母宮", "祿忌交戰")) {
+      deltas.parentsFamily += 11;
+      domainEvidence.parentsFamily.push("紫微父母／田宅宮見疊忌交戰");
     }
     if (decadalPalace === "田宅宮" && yearlyPalace === "田宅宮") {
-      domainScores.parentsFamily += 8;
+      deltas.parentsFamily += 8;
       domainEvidence.parentsFamily.push("歲限重疊田宅宮（家宅大事）");
     }
     if (yearlyPalace === "父母宮") {
-      domainScores.parentsFamily += 6;
+      deltas.parentsFamily += 7;
       domainEvidence.parentsFamily.push("流年疊入父母宮");
     }
-    if (ganTg === "偏財" || ganTg === "正印" || ganTg === "偏印") {
-      domainScores.parentsFamily += 8;
-      domainEvidence.parentsFamily.push(`流年引動六親星(${ganTg})`);
+    if (
+      (ganTg === "比肩" || ganTg === "劫財") && hasYrMoCol
+    ) {
+      deltas.parentsFamily += 7;
+      domainEvidence.parentsFamily.push("比劫剋財並引動年月父母宮（父星受壓）");
+    }
+    if (
+      (ganTg === "正財" || ganTg === "偏財") && hasYrMoCol
+    ) {
+      deltas.parentsFamily += 7;
+      domainEvidence.parentsFamily.push("財星壞印並引動年月父母宮（母星受壓）");
+    }
+    if (clashesYrMoStorage) {
+      deltas.parentsFamily += 6;
+      domainEvidence.parentsFamily.push("流年沖開年月墓庫（家族長輩變動）");
     }
 
     // 7. Education / Children
     if (yearlyPalace === "子女宮") {
-      domainScores.educationChildren += 7;
+      deltas.educationChildren += 8;
       domainEvidence.educationChildren.push("流年疊入子女宮");
     }
     if (hasRel("時柱", /六沖|相刑|伏吟|六合/)) {
-      domainScores.educationChildren += 8;
+      deltas.educationChildren += 9;
       domainEvidence.educationChildren.push("流年引動時柱（子女宮）");
     }
-    if (hasOverlay("父母宮", "權科加權") || hasOverlay("子女宮", "雙祿共振")) {
-      domainScores.educationChildren += 8;
-      domainEvidence.educationChildren.push("父母宮權科（考證升學）／子女宮雙祿");
+    if (hasOverlay("父母宮", "權科加權") || hasOverlay("子女宮", "雙祿共振") || hasOverlay("子女宮", "權科加權")) {
+      deltas.educationChildren += 10;
+      domainEvidence.educationChildren.push("父母宮權科（考證升學）／子女宮祿科");
     }
     if (gender === "female" && (ganTg === "食神" || ganTg === "傷官")) {
-      domainScores.educationChildren += 7;
+      deltas.educationChildren += 8;
       domainEvidence.educationChildren.push(`女命流年透出子女星(${ganTg})`);
     }
+    if (gender === "male" && (ganTg === "正官" || ganTg === "七殺")) {
+      deltas.educationChildren += 6;
+      domainEvidence.educationChildren.push(`男命流年透出子女星(${ganTg})`);
+    }
     if ((ganTg === "正印" || ganTg === "偏印") && ganIsXi) {
-      domainScores.educationChildren += 5;
+      deltas.educationChildren += 7;
       domainEvidence.educationChildren.push(`喜用印星(${ganTg})利學業文書`);
     }
+    if (isHongLuanTianXi) {
+      deltas.educationChildren += 5;
+      domainEvidence.educationChildren.push("紅鸞／天喜利添丁喜慶");
+    }
 
-    (Object.keys(domainScores) as EventDomainKey[]).forEach((k) => {
-      domainScores[k] = clamp(domainScores[k]);
+    const baseAct = Math.round(eventActivationScore * 0.72);
+    const domainScores = {} as Record<EventDomainKey, number>;
+    const domainSpecificityScores = {} as Record<EventDomainKey, number>;
+    const domainKeys = Object.keys(deltas) as EventDomainKey[];
+    domainKeys.forEach((k) => {
+      domainScores[k] = clamp(baseAct + deltas[k]);
+      domainSpecificityScores[k] = clamp(50 + Math.round(deltas[k] * 2));
     });
 
     rows.push({
@@ -595,7 +811,9 @@ export function evaluateMultiYearEventSignals(
       heluoHexagram,
       eventActivationScore,
       domainScores,
+      domainSpecificityScores,
       domainEvidence,
+      westVedicTriggers,
     });
   }
 
@@ -629,7 +847,8 @@ export function evaluateMultiYearEventSignals(
         : "四化平穩";
     const colStr = r.activeCollisions.length > 0 ? r.activeCollisions.join("；") : "無緊貼沖合";
     const kStr = r.kClose !== null ? `K線${r.kClose}${r.kDelta !== null ? `(${r.kDelta >= 0 ? "+" : ""}${r.kDelta})` : ""}` : "";
-    return `- **${r.year}（${r.ganZhi}・${r.ganTenGod}・虛歲${r.nominalAge}｜大運${r.daYunGanZhi}｜L${r.maxSeverity}・引動度${r.eventActivationScore}）**：${colStr}｜紫微大限【${r.decadalPalace}】流年【${r.yearlyPalace}】(${ovStr})${kStr ? `｜${kStr}` : ""}${r.heluoHexagram ? `｜河洛${r.heluoHexagram}` : ""}`;
+    const wvStr = r.westVedicTriggers.length > 0 ? `｜西占吠陀:${r.westVedicTriggers.join("、")}` : "";
+    return `- **${r.year}（${r.ganZhi}・${r.ganTenGod}・虛歲${r.nominalAge}｜大運${r.daYunGanZhi}｜L${r.maxSeverity}・引動度${r.eventActivationScore}）**：${colStr}｜紫微大限【${r.decadalPalace}】流年【${r.yearlyPalace}】(${ovStr})${kStr ? `｜${kStr}` : ""}${r.heluoHexagram ? `｜河洛${r.heluoHexagram}` : ""}${wvStr}`;
   });
 
   const topActRow = [...rows].sort((a, b) => b.eventActivationScore - a.eventActivationScore)[0];

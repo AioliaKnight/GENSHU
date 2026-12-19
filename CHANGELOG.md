@@ -1,5 +1,17 @@
 # Changelog
 
+## [v12.45] - 2026-12-19
+
+### 無 LLM 確定性多系統演算法升級（BaziQA 2022–2026 實測驅動）
+- **多年份事件激發引擎強化（`src/lib/engines/baziMultiYearEventEngine.ts`）**：
+  - 補齊古典流年神煞與關鍵節點：紅鸞／天喜（婚姻與添丁）、咸池桃花（感情與桃花劫）、驛馬（喜用升遷外派）、歲運並臨與交運轉折年、墓庫沖開（辰戌／丑未），以及比劫剋偏財／財星壞印對父母宮的專項引動。
+  - 新增「事業突破極性防線」：移除無條件喜用常數膨脹，高壓危機年（L3 忌神沖刑、命官財疾高壓疊忌、K 線驟跌）自動壓抑正向突破分，並輸出零基底偏差的 `domainSpecificityScores`。
+  - 納入 Tier 2 西占外行星流年硬相位（土星回歸、土星刑沖日月、木星拱合日金、天冥刑沖金月）與吠陀大運交接訊號（`westVedicTriggers`），同步寫入 AI 匯出摘要。
+- **五維度古典人生基準線分類器（`src/lib/engines/baziRealLifeCalibrationEngine.ts`、`src/lib/types/synthesis.ts`）**：
+  - 於 `RealLifeCalibrationReport` 新增確定性 `lifeBaselineProfile`（原生家境 `originTier`、財富體質 `wealthTier`、氣質性格 `temperamentAxis`、職涯原型 `careerArchetype`、學歷層級 `educationTierRank` 與前二大偏盛／偏枯體質軸 `topHealthElements`）。
+- **BaziQA 2022–2026 同口徑無 LLM 實測驗證**：
+  - 2022–2024 開發集總準確率 `25.8% -> 28.3%`（搭配 `lifeBaselineProfile` 達 `30.8%`），2025–2026 保留集「年份鎖定題」由 `33.3%` 提升至 `40.0%`（2026 單屆無 LLM 達 `40.0%`）。
+
 ## [v12.44] - 2026-12-19
 ### CI 95/95 引擎回歸測試全綠修補（Tests #10 / #43 / #77 / #81）
 - **Test #10（`multiSystemEngine.ts`）**：`radar_cross_sync` 一致性稽核改為納入 `v12.39` 日主承壓阻尼（`pacingCalibration.dampingFactor`）對事業雷達軸的預期調降係數，消除阻尼啟動時的誤報落差，恢復 8/8 零衝突通過。

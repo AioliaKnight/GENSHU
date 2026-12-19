@@ -2,6 +2,7 @@ import type {
   BaziResult,
   ElementName,
   RealLifeAnnualDomainItem,
+  RealLifeBaselineProfile,
   RealLifeCalibrationReport,
   RealLifeEarlyOriginProfile,
   RealLifeElementStressAlert,
@@ -528,6 +529,96 @@ export function buildRealLifeCalibrationReport(params: {
     ? `${targetYear}（${annualGanZhi}）屬於「平順日常基準年」——八字原局未見劇烈 L2/L3 硬沖、紫微三代亦無高壓疊忌，多數變化來自日常累積與自主選擇，不必為自己腦補戲劇化危機，專心顧好本業、現金流與作息就是最穩的贏法。`
     : `${targetYear}（${annualGanZhi}）確有明確歲運引動訊號（八字 L${annualCollision.severityLevel}${hasHighOverlay ? " × 紫微高壓疊忌" : ""}），上方排序最前的領域值得提前做現實預案，其餘未上榜領域則維持平常心即可。`;
 
+
+  // 5. Classical 5-Axis Life Baseline Profile (Zero-LLM Deterministic, v12.45)
+  const sealCnt = countGod(["正印", "偏印"]);
+  const wealthCnt = countGod(["正財", "偏財"]);
+  const officialCnt = countGod(["正官", "七殺"]);
+  const outputCnt = countGod(["食神", "傷官"]);
+  const peerCnt = countGod(["比肩", "劫財"]);
+
+  const mingPalace = ziwei.palaces.find((p) => p.name === "命宮");
+  const careerPalace = ziwei.palaces.find((p) => p.name === "官祿宮");
+  const wealthPalace = ziwei.palaces.find((p) => p.name === "財帛宮");
+  const mingStars = (mingPalace?.majorStars || []).map((s) => s.name);
+  const careerStars = (careerPalace?.majorStars || []).map((s) => s.name);
+  const wealthStars = (wealthPalace?.majorStars || []).map((s) => s.name);
+  const hasShaPoLang = mingStars.some((s) => ["七殺", "破軍", "貪狼"].includes(s));
+  const hasJiYueTongLiang = mingStars.some((s) => ["天機", "太陰", "天同", "天梁"].includes(s));
+  const hasZiFuWuXiang = mingStars.some((s) => ["紫微", "天府", "武曲", "天相"].includes(s));
+  const hasWenStars = [mingPalace, careerPalace, ziwei.palaces.find((p) => p.name === "父母宮")]
+    .flatMap((p) => [...(p?.minorStars || []), ...(p?.majorStars || [])])
+    .some((s) => ["文昌", "文曲", "天魁", "天鉞"].includes(s.name) || s.mutagen === "科");
+
+  const originTier: RealLifeBaselineProfile["originTier"] =
+    earlyOrigin.originSupportLevel === "穩定托底型"
+      ? "優渥資源"
+      : earlyOrigin.originSupportLevel === "早年自力型"
+        ? "自力辛苦"
+        : "小康平穩";
+
+  const wealthHasHuaLu = wealthPalace?.majorStars.some((s) => s.mutagen === "祿" || s.mutagen === "權") ?? false;
+  const wealthHasHuaJi = wealthPalace?.majorStars.some((s) => s.mutagen === "忌") ?? false;
+  const wealthTier: RealLifeBaselineProfile["wealthTier"] =
+    dm.strengthScore >= 50 && (wealthCnt >= 2 || wealthHasHuaLu) && !wealthHasHuaJi && peerCnt <= 3
+      ? "高資產／創業潛力"
+      : (peerCnt >= 3 && dm.strengthScore >= 52) || wealthHasHuaJi || dm.strengthScore < 38
+        ? "現金流波動／防負債"
+        : "穩健小康／受薪累積";
+
+  const temperamentAxis: RealLifeBaselineProfile["temperamentAxis"] =
+    hasShaPoLang || (dm.strengthScore >= 58 && (officialCnt >= 2 || peerCnt >= 2))
+      ? "外向果斷／強主見"
+      : outputCnt >= 2 && dm.strengthScore >= 44
+        ? "靈活交際／創意跳躍"
+        : dm.strengthScore < 44 || (sealCnt >= 2 && officialCnt >= 2)
+          ? "敏感細膩／內斂承壓"
+          : "溫和守成／謹慎務實";
+
+  const careerArchetype: RealLifeBaselineProfile["careerArchetype"] =
+    officialCnt >= 2 || hasZiFuWuXiang || careerStars.some((s) => ["紫微", "天相", "太陽", "廉貞"].includes(s))
+      ? "體制管理／專業法政"
+      : wealthCnt >= 2 || hasShaPoLang || wealthStars.some((s) => ["武曲", "天府", "太陰"].includes(s))
+        ? "商業營運／銷售創業"
+        : sealCnt >= 2 || hasJiYueTongLiang || hasWenStars
+          ? "技術研發／文教研究"
+          : "自由彈性／服務溝通";
+
+  const educationTierRank: RealLifeBaselineProfile["educationTierRank"] =
+    earlyOrigin.learningTag === "體系深耕型（利證照與進修）" && hasWenStars
+      ? 3
+      : earlyOrigin.learningTag === "體系深耕型（利證照與進修）" || earlyOrigin.learningTag === "均衡實務型"
+        ? 2
+        : earlyOrigin.learningTag === "聰敏實作型（不喜死背）"
+          ? 1
+          : 0;
+
+  const pctEntries = ELEMENTS.map((el) => ({
+    element: el,
+    percentage: bazi.elements[el]?.pct ?? 20,
+    organAxis: ELEMENT_STRESS_MAP[el].organAxis,
+  }));
+  const sortedByDev = [...pctEntries].sort(
+    (a, b) => Math.abs(b.percentage - 20) - Math.abs(a.percentage - 20)
+  );
+  const topHealthElements: RealLifeBaselineProfile["topHealthElements"] = sortedByDev
+    .slice(0, 2)
+    .map((x) => ({
+      element: x.element,
+      organAxis: x.organAxis,
+      polarity: x.percentage >= 20 ? "過旺" : "偏枯",
+      percentage: x.percentage,
+    }));
+
+  const lifeBaselineProfile: RealLifeBaselineProfile = {
+    originTier,
+    wealthTier,
+    temperamentAxis,
+    careerArchetype,
+    educationTierRank,
+    topHealthElements,
+  };
+
   return {
     targetYear,
     annualGanZhi,
@@ -538,5 +629,6 @@ export function buildRealLifeCalibrationReport(params: {
     earlyOrigin,
     elementStress,
     marriageReality,
+    lifeBaselineProfile,
   };
 }

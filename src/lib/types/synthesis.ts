@@ -598,6 +598,15 @@ export interface RealLifeMarriageQuadrantProfile {
   basisTags: string[];
 }
 
+export interface RealLifeBaselineProfile {
+  originTier: "優渥資源" | "小康平穩" | "自力辛苦";
+  wealthTier: "高資產／創業潛力" | "穩健小康／受薪累積" | "現金流波動／防負債";
+  temperamentAxis: "外向果斷／強主見" | "溫和守成／謹慎務實" | "敏感細膩／內斂承壓" | "靈活交際／創意跳躍";
+  careerArchetype: "體制管理／專業法政" | "商業營運／銷售創業" | "技術研發／文教研究" | "自由彈性／服務溝通";
+  educationTierRank: 0 | 1 | 2 | 3;
+  topHealthElements: Array<{ element: string; organAxis: string; polarity: "過旺" | "偏枯"; percentage: number }>;
+}
+
 export interface RealLifeCalibrationReport {
   targetYear: number;
   annualGanZhi: string;
@@ -608,4 +617,5 @@ export interface RealLifeCalibrationReport {
   earlyOrigin: RealLifeEarlyOriginProfile;
   elementStress: RealLifeElementStressAlert;
   marriageReality: RealLifeMarriageQuadrantProfile;
+  lifeBaselineProfile?: RealLifeBaselineProfile;
 }
