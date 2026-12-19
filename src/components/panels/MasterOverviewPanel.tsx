@@ -22,6 +22,7 @@ import type { PlanTier } from "@/lib/entitlements";
 import type { TabKey } from "@/components/layout/MobileBottomNav";
 import { PaywallGate } from "@/components/common/PaywallGate";
 import { TermExplain } from "@/components/common/TermExplain";
+import { DailySkyRitualCard } from "@/components/panels/overview/DailySkyRitualCard";
 import { AppDialog } from "@/components/common/AppDialog";
 import { MonthlyDetailModalBody } from "@/components/common/MonthlyDetailModalBody";
 import { AnimatedNumber } from "@/components/common/MotionPrimitives";
@@ -659,6 +660,13 @@ export function MasterOverviewPanel({
           )}
         </div>
       )}
+
+      {/* v12.72 CHANI-Inspired Daily Sky, Box Breathing & Local Grounding Journal */}
+      <DailySkyRitualCard
+        data={data}
+        onNavigate={onNavigate}
+        onOpenRunes={onOpenRunes}
+      />
 
       {/* v11.3 Unified 4-Tab Executive Reading Hub (Replaces 7 Stacked Vertical Sections!) */}
       <section className="surface-card rounded-xl p-4 sm:p-5 space-y-4 border border-[var(--border-strong)]/65">

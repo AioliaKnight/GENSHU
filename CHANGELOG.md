@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.72] — 借鏡 CHANI App 首頁日常陪伴體驗：即時天象月相、1 分鐘定心呼吸與本機覺察手記 (`12.1.62`)
+
+- **首頁卷首新增「今日天象與定心儀軌」卡片（`DailySkyRitualCard.tsx`、`MasterOverviewPanel.tsx`）**：
+  - 將原本位於卷尾的每日小六壬速占前移整合至首頁卷首，並透過 `astronomy-engine` 即時精算當日八階月相、照明度與月亮落座，同步帶出 `liveRetrogradeRadar` 當前逆行／停滯行星提醒與補益個人八字喜用神的「今日定心語」。
+- **內建「1 分鐘定心方塊呼吸（4-4-4-4）」與「本機今日覺察手記（含情緒打卡）」**：
+  - 參考 CHANI App 最受好評的「Ground into Each Day」每日儀軌與使用者許願清單，提供零音檔依賴的四拍呼吸計時器、依當日月相生成的專屬書寫提問、4 種情緒狀態標籤與純本機 `localStorage` 30 日手記回顧，並附上一鍵直達每日塔羅、盧恩神諭、即時行運與符印鎖屏的快捷入口。
+
 ## [v12.71] — 深度整合 ChenJiangxi/BaziQA v2.3.0：晚子時雙派日柱、時辰邊界校驗與薄厚盤雙模 AI 匯出 (`12.1.61`)
 
 - **晚子時（23:00–23:59）雙派日柱對照 `alternatives.day_kept_at_23h`（`eastern.ts`、`baziEngine.ts`、`BaziPillarMatrixSection.tsx`）**：
