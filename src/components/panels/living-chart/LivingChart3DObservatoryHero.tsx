@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowRight, CheckCircle2, Compass, Orbit, Sparkles } from "lucide-react";
+import { ArrowRight, Compass, Orbit, Sparkles } from "lucide-react";
 import { BEHAVIOR_AXES, type AxisVector } from "@/lib/engines/computationalMetaphysicsEngine";
 import type { UnifiedLabTab } from "@/components/panels/LivingChartWorkspaceNav";
 
@@ -14,6 +14,7 @@ interface LivingChart3DObservatoryHeroProps {
   precisionGainPct: number;
   answeredPsychCount: number;
   totalPsychCount: number;
+  checkinCount?: number;
   todayPulseDone: boolean;
   archetypeHeadline: string;
   statusLabel: string;
@@ -21,6 +22,7 @@ interface LivingChart3DObservatoryHeroProps {
   onSelectTab: (tab: UnifiedLabTab) => void;
   onJumpToPsychSuite: () => void;
   onJumpToPulse: () => void;
+  onOpenOnboarding?: () => void;
 }
 
 interface Vec3 {
@@ -163,7 +165,6 @@ function BrandForecastAstrolabe3D({
         };
       };
 
-      // Mineral radial aura
       const halo = ctx.createRadialGradient(cx, cy, 4, cx, cy, scale * 1.6);
       halo.addColorStop(0, `rgba(${celadonRgb}, ${(isYin ? 0.18 : 0.12) + pulseRef.current * 0.14})`);
       halo.addColorStop(0.6, `rgba(${goldRgb}, 0.04)`);
@@ -171,7 +172,6 @@ function BrandForecastAstrolabe3D({
       ctx.fillStyle = halo;
       ctx.fillRect(0, 0, w, h);
 
-      // Expanding pulse ring when calibrated
       if (pulseRef.current > 0.02) {
         const ringR = scale * (0.7 + (1 - pulseRef.current) * 0.95);
         ctx.beginPath();
@@ -235,7 +235,6 @@ function BrandForecastAstrolabe3D({
         });
       });
 
-      // Baseline wireframe
       ctx.beginPath();
       ctx.setLineDash([2, 3]);
       for (const [u, v] of edges) {
@@ -247,7 +246,6 @@ function BrandForecastAstrolabe3D({
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Translucent celadon-glaze 3D facets
       const faces: [number, number, number][] = [
         [0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 1],
         [5, 1, 2], [5, 2, 3], [5, 3, 4], [5, 4, 1],
@@ -270,7 +268,6 @@ function BrandForecastAstrolabe3D({
         ctx.fill();
       }
 
-      // Crisp crystal edges
       ctx.beginPath();
       for (const [u, v] of edges) {
         ctx.moveTo(postPts[u].x, postPts[u].y);
@@ -325,23 +322,21 @@ function BrandForecastAstrolabe3D({
           dragRef.current.active = false;
         }}
       />
-      <div className="pointer-events-none absolute bottom-1 inset-x-0 text-center text-[11.5px] font-mono text-[var(--text-muted)]">
+      <div className="pointer-events-none absolute bottom-1 inset-x-0 text-center text-[11px] font-mono text-[var(--text-muted)]">
         拖曳旋轉 3D 活盤晶體
       </div>
     </div>
   );
 }
 
-const JOURNEY_STEPS: Array<{
-  tab: UnifiedLabTab;
-  code: string;
-  label: string;
-}> = [
-  { tab: "radar", code: "01", label: "看 30 天預測" },
-  { tab: "pulse", code: "02", label: "15 秒驗證" },
-  { tab: "checkup", code: "03", label: "3D 準度校準" },
-  { tab: "explore", code: "04", label: "路線模擬" },
-];
+const TAB_TITLES: Record<UnifiedLabTab, string> = {
+  radar: "01 · 未來預測",
+  pulse: "02 · 每日驗證",
+  checkup: "03 · 準度校準",
+  explore: "04 · 路線模擬",
+  theory: "NS-CM v2.0 演算法白皮書",
+  landing: "活盤實驗室功能總覽",
+};
 
 export function LivingChart3DObservatoryHero({
   activeTab,
@@ -352,6 +347,7 @@ export function LivingChart3DObservatoryHero({
   precisionGainPct,
   answeredPsychCount,
   totalPsychCount,
+  checkinCount = 0,
   todayPulseDone,
   archetypeHeadline,
   statusLabel,
@@ -359,17 +355,14 @@ export function LivingChart3DObservatoryHero({
   onSelectTab,
   onJumpToPsychSuite,
   onJumpToPulse,
+  onOpenOnboarding,
 }: LivingChart3DObservatoryHeroProps) {
   const [localPulse, setLocalPulse] = useState(0);
   const effectivePulse = localPulse + pulseSignal;
   const effectivePrecision = Math.min(99, confidencePct + precisionGainPct);
 
-  // On secondary tabs (02/03/04/landing/theory), collapse to a crisp 1-line telemetry bar
-  // so users immediately interact with the active module above the fold.
+  // On secondary tabs, keep a sleek 1-line telemetry bar so users immediately reach the workspace tools.
   if (activeTab !== "radar") {
-    const activeLabel =
-      JOURNEY_STEPS.find((s) => s.tab === activeTab)?.label ??
-      (activeTab === "theory" ? "演算法白皮書" : "實驗室總覽");
     return (
       <section
         aria-label="活盤預測精準度狀態列"
@@ -378,14 +371,14 @@ export function LivingChart3DObservatoryHero({
         <div className="flex flex-wrap items-center gap-2 min-w-0">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-brand)]">
             <Orbit className="h-3 w-3" />
-            <span>{activeLabel}</span>
+            <span>{TAB_TITLES[activeTab]}</span>
           </span>
           <span className="text-xs font-serif-editorial font-bold text-[var(--text-main)] truncate">
             {archetypeHeadline}
           </span>
           <span className="text-[11px] font-mono text-[var(--text-muted)] hidden sm:inline">
-            · 預測準度 <strong className="text-[var(--text-main)]">{effectivePrecision}%</strong>
-            {precisionGainPct > 0 ? ` (+${precisionGainPct}%)` : ""}
+            · 準度 <strong className="text-[var(--text-main)]">{effectivePrecision}%</strong>
+            {precisionGainPct > 0 ? ` (+${precisionGainPct}%)` : ""} · 實測 {checkinCount} 天 · 心理 {answeredPsychCount}/{totalPsychCount} 題
           </span>
         </div>
 
@@ -394,18 +387,17 @@ export function LivingChart3DObservatoryHero({
           onClick={() => onSelectTab("radar")}
           className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-3 py-1 text-[11px] font-semibold text-[var(--text-main)] transition-colors cursor-pointer shrink-0"
         >
-          <span>返回 01 · 3D 預測主舞台</span>
+          <span>返回 01 · 3D 預測</span>
           <ArrowRight className="h-3 w-3 text-[var(--accent-brand)]" />
         </button>
       </section>
     );
   }
 
-  // Smart next-step recommendation
   const nextRecommendation = !todayPulseDone
     ? { label: "完成今日 15 秒驗證", action: onJumpToPulse }
     : answeredPsychCount < Math.min(6, totalPsychCount)
-      ? { label: "作答 3D 心理星圖提升準度", action: onJumpToPsychSuite }
+      ? { label: "作答心理選擇題提升準度", action: onJumpToPsychSuite }
       : { label: "進入 04 · 路線模擬", action: () => onSelectTab("explore") };
 
   return (
@@ -415,23 +407,17 @@ export function LivingChart3DObservatoryHero({
     >
       <div className="lab-holo-beam absolute inset-x-0 top-0 pointer-events-none" aria-hidden="true" />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-        {/* Left: Compact Command Identity + 4-Step Predictive Loop Rail */}
-        <div className="lg:col-span-8 space-y-3">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        {/* Left: Calm Editorial Identity + Live Telemetry + Single Focused CTA */}
+        <div className="lg:col-span-8 space-y-3.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-2.5 py-0.5 text-xs font-mono uppercase tracking-[0.14em] text-[var(--accent-brand)] font-semibold">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-2.5 py-0.5 text-[11px] font-mono uppercase tracking-[0.14em] text-[var(--accent-brand)] font-semibold">
               <Orbit className="h-3 w-3" />
-              GENSHU PREDICTIVE ENGINE
+              GENSHU LIVING-CHART LAB
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-2.5 py-0.5 text-xs font-medium text-[var(--text-secondary)]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
               <Sparkles className="h-3 w-3 text-[var(--accent-gold)]" />
               {statusLabel}
-            </span>
-            <span className="font-mono text-[11px] text-[var(--accent-brand)] font-semibold">
-              實測準度 {effectivePrecision}%
-              {precisionGainPct > 0 && (
-                <span className="text-[var(--accent-gold)] ml-1">+{precisionGainPct}%</span>
-              )}
             </span>
           </div>
 
@@ -439,54 +425,60 @@ export function LivingChart3DObservatoryHero({
             <h1 className="font-serif-editorial text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-main)] leading-snug">
               {archetypeHeadline}
             </h1>
-            <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed">
-              先看 30 天 3D 預測窗口，再用 3 秒直覺問答與實測反饋讓演算法持續對齊你的真實節奏。
+            <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed max-w-2xl">
+              以十脈先天命盤為起點，透過每日 15 秒實測與心理選擇題持續校準誤差，打造專屬於你的 30 天動態預測與決策護欄。
             </p>
           </div>
 
-          {/* Interactive 4-Step Guided Predictive Loop */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-            {JOURNEY_STEPS.map((step) => {
-              const isCurrent = step.tab === activeTab;
-              const isDone =
-                (step.tab === "pulse" && todayPulseDone) ||
-                (step.tab === "checkup" && answeredPsychCount >= 6);
-              return (
-                <button
-                  key={step.tab}
-                  type="button"
-                  onClick={() => {
-                    setLocalPulse((p) => p + 1);
-                    onSelectTab(step.tab);
-                  }}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
-                    isCurrent
-                      ? "border-[var(--accent-brand)] bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] font-semibold"
-                      : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent-brand)]/60 hover:text-[var(--text-main)]"
-                  }`}
-                >
-                  {isDone ? (
-                    <CheckCircle2 className="h-3 w-3 text-[var(--accent-brand)] shrink-0" />
-                  ) : (
-                    <span className="font-mono text-[11.5px] opacity-75">{step.code}</span>
-                  )}
-                  <span>{step.label}</span>
-                </button>
-              );
-            })}
+          {/* 3-Metric Live Telemetry Strip */}
+          <div className="grid grid-cols-3 gap-2 max-w-xl">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-3 py-2">
+              <div className="text-[10.5px] text-[var(--text-muted)]">模型實測準度</div>
+              <div className="font-mono text-sm sm:text-base font-bold text-[var(--accent-brand)] mt-0.5 tabular-nums">
+                {effectivePrecision}%
+                {precisionGainPct > 0 && (
+                  <span className="text-[11px] text-[var(--accent-gold)] ml-1">+{precisionGainPct}%</span>
+                )}
+              </div>
+            </div>
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-3 py-2">
+              <div className="text-[10.5px] text-[var(--text-muted)]">累積實測驗證</div>
+              <div className="font-mono text-sm sm:text-base font-bold text-[var(--text-main)] mt-0.5 tabular-nums">
+                {checkinCount} <span className="text-[11px] font-normal text-[var(--text-muted)]">天</span>
+              </div>
+            </div>
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-3 py-2">
+              <div className="text-[10.5px] text-[var(--text-muted)]">心理校準進度</div>
+              <div className="font-mono text-sm sm:text-base font-bold text-[var(--text-main)] mt-0.5 tabular-nums">
+                {answeredPsychCount}
+                <span className="text-[11px] font-normal text-[var(--text-muted)]">/{totalPsychCount} 題</span>
+              </div>
+            </div>
+          </div>
 
+          {/* Focused Primary Action + Quick Onboarding Trigger */}
+          <div className="flex flex-wrap items-center gap-2 pt-0.5">
             <button
               type="button"
               onClick={() => {
                 setLocalPulse((p) => p + 1);
                 nextRecommendation.action();
               }}
-              className="btn-imperial inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold cursor-pointer ml-auto"
+              className="btn-imperial inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold cursor-pointer"
             >
-              <Compass className="h-3 w-3" />
+              <Compass className="h-3.5 w-3.5" />
               <span>{nextRecommendation.label}</span>
-              <ArrowRight className="h-3 w-3" />
+              <ArrowRight className="h-3.5 w-3.5" />
             </button>
+            {onOpenOnboarding && (
+              <button
+                type="button"
+                onClick={onOpenOnboarding}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-3.5 py-2 text-xs font-medium text-[var(--text-main)] transition-colors cursor-pointer"
+              >
+                <span>2 分鐘新手導引</span>
+              </button>
+            )}
           </div>
         </div>
 

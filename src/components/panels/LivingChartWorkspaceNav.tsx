@@ -6,11 +6,17 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  CheckCircle2,
+  Compass,
+  Download,
   HeartPulse,
   LayoutGrid,
   Radar,
   Rocket,
+  RotateCcw,
+  ShieldCheck,
   Sparkles,
+  Upload,
   X,
 } from "lucide-react";
 import type { DailyEmaEntry } from "@/lib/engines/dailyEmaPulseEngine";
@@ -53,7 +59,7 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
     pillarCode: "01",
     title: "未來預測",
     shortLabel: "預測",
-    subtitle: "30 天 3D 互動趨勢曲線、3 秒直覺問答與即時自學習權重",
+    subtitle: "30 天 3D 互動趨勢曲線、命理本體活盤與決策風險護欄",
     modules: [
       {
         id: "metaphysical-core",
@@ -134,12 +140,12 @@ export const LAB_PILLAR_CATALOG: LabPillarCatalog[] = [
     pillarCode: "03",
     title: "準度校準",
     shortLabel: "校準",
-    subtitle: "3D 心理星圖互動測評、生時穩健檢核與 30 秒狀態快篩",
+    subtitle: "40 題心理選擇題、生時穩健檢核與 30 秒狀態快篩",
     modules: [
       {
         id: "psych-suite",
         anchorId: "lab-mod-psych-suite",
-        shortLabel: "3D 心理星圖",
+        shortLabel: "心理校準選擇題",
         title: "五大人格 × 榮格認知 × 決策風格互動測驗",
         badge: "測評",
       },
@@ -247,14 +253,31 @@ export function LivingChartWorkspaceNav({
   onSelectTab,
   onJumpToModule,
   metrics: _metrics,
+  psychAnsweredCount = 0,
+  showOnboarding = false,
+  onToggleOnboarding,
+  hasAnyCalibration = false,
+  backupNotice = null,
+  onExportBackup,
+  onTriggerImportBackup,
+  onResetAll,
 }: {
   activeTab: UnifiedLabTab;
   onSelectTab: (tab: UnifiedLabTab) => void;
   onJumpToModule: (tab: PrimaryLabPillar, anchorId: string) => void;
   metrics: LabCommandMetrics;
+  psychAnsweredCount?: number;
+  showOnboarding?: boolean;
+  onToggleOnboarding?: () => void;
+  hasAnyCalibration?: boolean;
+  backupNotice?: string | null;
+  onExportBackup?: () => void;
+  onTriggerImportBackup?: () => void;
+  onResetAll?: () => void;
 }) {
   const [todayDone, setTodayDone] = useState(false);
   const [showDirectory, setShowDirectory] = useState(false);
+  const [showBackupDrawer, setShowBackupDrawer] = useState(false);
 
   useEffect(() => {
     try {
@@ -275,36 +298,48 @@ export function LivingChartWorkspaceNav({
   return (
     <nav
       aria-label="活盤實驗室主導航"
-      className="sticky top-2 z-30 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)]/95 backdrop-blur-md px-3 py-2"
+      className="sticky top-2 z-30 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)]/95 backdrop-blur-md px-3 py-2 shadow-sm"
     >
       <div className="lab-holo-beam absolute inset-x-0 top-0 pointer-events-none" aria-hidden="true" />
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        {/* Primary 4-Step Predictive Loop */}
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+        {/* Authoritative 4-Step Predictive Loop */}
         <div className="grid grid-cols-4 sm:inline-flex items-center gap-1 p-1 rounded-xl segmented-track">
           {PRIMARY_TABS.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
+            const isDone =
+              (tab.id === "pulse" && todayDone) ||
+              (tab.id === "checkup" && psychAnsweredCount >= 6);
+
             return (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => {
                   setShowDirectory(false);
+                  setShowBackupDrawer(false);
                   onSelectTab(tab.id);
                 }}
-                className={`min-h-[36px] inline-flex items-center justify-center gap-1.5 rounded-lg px-2 sm:px-3.5 py-1.5 text-[11.5px] sm:text-xs font-semibold transition-colors cursor-pointer touch-manipulation ${
+                aria-current={isActive ? "page" : undefined}
+                className={`min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-lg px-2 sm:px-3.5 py-1.5 text-[11.5px] sm:text-xs font-semibold transition-colors cursor-pointer touch-manipulation ${
                   isActive
                     ? "btn-imperial"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
                 }`}
               >
-                <span className="hidden md:inline font-mono text-[11.5px] opacity-75">
+                <span className="hidden md:inline font-mono text-[11px] opacity-75">
                   {tab.code}
                 </span>
                 <Icon className="h-3.5 w-3.5 shrink-0 hidden sm:inline" />
                 <span className="truncate sm:hidden">{tab.shortLabel}</span>
                 <span className="hidden sm:inline">{tab.label}</span>
-                {tab.id === "pulse" && !todayDone && (
+                {isDone ? (
+                  <CheckCircle2
+                    className={`h-3 w-3 shrink-0 ${
+                      isActive ? "text-[var(--btn-primary-text)]" : "tone-jade"
+                    }`}
+                  />
+                ) : tab.id === "pulse" && !todayDone ? (
                   <span
                     className="h-1.5 w-1.5 rounded-full shrink-0"
                     style={{
@@ -314,17 +349,39 @@ export function LivingChartWorkspaceNav({
                     }}
                     title="今日尚未完成 15 秒驗證"
                   />
-                )}
+                ) : null}
               </button>
             );
           })}
         </div>
 
         {/* Streamlined Utility Controls */}
-        <div className="flex items-center justify-end gap-1.5 shrink-0">
+        <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+          {onToggleOnboarding && (
+            <button
+              type="button"
+              onClick={() => {
+                setShowDirectory(false);
+                setShowBackupDrawer(false);
+                onToggleOnboarding();
+              }}
+              className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11.5px] sm:text-xs font-semibold transition-colors cursor-pointer ${
+                showOnboarding
+                  ? "btn-imperial border-transparent"
+                  : "border-[var(--accent-gold)]/45 bg-[var(--bg-card-elevated)] text-[var(--text-main)] hover:border-[var(--accent-gold)]"
+              }`}
+            >
+              <Compass className={`h-3.5 w-3.5 shrink-0 ${showOnboarding ? "" : "tone-gold"}`} />
+              <span>新手導引</span>
+            </button>
+          )}
+
           <button
             type="button"
-            onClick={() => setShowDirectory((v) => !v)}
+            onClick={() => {
+              setShowBackupDrawer(false);
+              setShowDirectory((v) => !v);
+            }}
             className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11.5px] sm:text-xs font-semibold transition-colors cursor-pointer ${
               showDirectory
                 ? "btn-imperial border-transparent"
@@ -338,10 +395,12 @@ export function LivingChartWorkspaceNav({
             )}
             <span>功能地圖</span>
           </button>
+
           <button
             type="button"
             onClick={() => {
               setShowDirectory(false);
+              setShowBackupDrawer(false);
               onSelectTab("theory");
             }}
             className={`inline-flex items-center justify-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11.5px] sm:text-xs font-medium transition-colors cursor-pointer ${
@@ -353,8 +412,77 @@ export function LivingChartWorkspaceNav({
             <BookOpen className="h-3.5 w-3.5 shrink-0" />
             <span>白皮書</span>
           </button>
+
+          {onExportBackup && (
+            <button
+              type="button"
+              onClick={() => {
+                setShowDirectory(false);
+                setShowBackupDrawer((v) => !v);
+              }}
+              aria-label="本機隱私與資料備份"
+              className={`inline-flex items-center justify-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11.5px] sm:text-xs font-medium transition-colors cursor-pointer ${
+                showBackupDrawer
+                  ? "border-[var(--accent-brand)] bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] font-semibold"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)]"
+              }`}
+            >
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden sm:inline">本機備份</span>
+            </button>
+          )}
         </div>
       </div>
+
+      {/* Expandable Privacy & Backup Drawer (Accessible on Every Tab) */}
+      {showBackupDrawer && onExportBackup && (
+        <div className="mt-3 pt-3 border-t border-[var(--border-subtle)] space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-[var(--accent-brand)] shrink-0" />
+              <span>
+                <strong className="text-[var(--text-main)]">本機隱私保存：</strong>
+                所有打卡、心理作答與校準權重僅存於此裝置瀏覽器，支援隨時匯出 JSON 備份或還原。
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={onExportBackup}
+                className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
+              >
+                <Download className="w-3 h-3 text-[var(--accent-brand)]" />
+                匯出 JSON
+              </button>
+              {onTriggerImportBackup && (
+                <button
+                  type="button"
+                  onClick={onTriggerImportBackup}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
+                >
+                  <Upload className="w-3 h-3 text-[var(--accent-gold)]" />
+                  匯入還原
+                </button>
+              )}
+              {hasAnyCalibration && onResetAll && (
+                <button
+                  type="button"
+                  onClick={onResetAll}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  重設校準
+                </button>
+              )}
+            </div>
+          </div>
+          {backupNotice && (
+            <div className="rounded-lg border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-3 py-1.5 text-[11px] text-[var(--accent-brand)] font-medium">
+              {backupNotice}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Expandable 4-Step Panorama Directory */}
       {showDirectory && (
@@ -376,7 +504,7 @@ export function LivingChartWorkspaceNav({
                   <span className="text-xs font-bold text-[var(--accent-brand)] group-hover:underline">
                     {pillar.pillarCode} · {pillar.title}
                   </span>
-                  <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
+                  <span className="text-[11px] font-mono text-[var(--text-muted)]">
                     {pillar.modules.length} 模組 →
                   </span>
                 </button>
@@ -394,7 +522,7 @@ export function LivingChartWorkspaceNav({
                         <span className="text-[var(--text-main)] font-medium truncate">
                           {mod.title}
                         </span>
-                        <span className="font-mono text-[11.5px] text-[var(--accent-gold)] shrink-0">
+                        <span className="font-mono text-[11px] text-[var(--accent-gold)] shrink-0">
                           {mod.badge}
                         </span>
                       </button>
@@ -404,7 +532,7 @@ export function LivingChartWorkspaceNav({
               </div>
             ))}
           </div>
-          <div className="flex items-center justify-between text-[11px] pt-1 border-t border-[var(--border-subtle)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-1 border-t border-[var(--border-subtle)]">
             <span className="text-[var(--text-muted)]">
               想先看活盤實驗室完整功能總覽與設計理念？
             </span>

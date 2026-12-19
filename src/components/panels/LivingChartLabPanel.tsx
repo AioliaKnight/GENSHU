@@ -10,12 +10,7 @@ import {
   HeartHandshake,
   History,
   Plus,
-  ChevronDown,
-  Download,
-  RotateCcw,
   ShieldAlert,
-  ShieldCheck,
-  Upload,
   Sparkles,
   Trash2,
 } from "lucide-react";
@@ -25,6 +20,10 @@ import { PureWhite3DForecastStage } from "@/components/panels/living-chart/PureW
 import { InteractiveCosmicField } from "@/components/common/InteractiveCosmicField";
 import { LivingChartPsychSuiteCard } from "@/components/panels/living-chart/LivingChartPsychSuiteCard";
 import { LivingChartRitualBar } from "@/components/panels/living-chart/LivingChartRitualBar";
+import {
+  LIVING_ONBOARDING_STORAGE_KEY,
+  LivingChartOnboardingGuide,
+} from "@/components/panels/living-chart/LivingChartOnboardingGuide";
 import { buildLivingChartVernacularBrief } from "@/lib/engines/living-chart/livingChartVernacularEngine";
 import {
   PSYCH_SUITE_STORAGE_KEY,
@@ -63,7 +62,6 @@ import {
 import { getLocalDateKey, type DailyEmaEntry } from "@/lib/engines/dailyEmaPulseEngine";
 import {
   LabPillarFooterNav,
-  LabPillarJumpBar,
   LivingChartMobileBottomNav,
   LivingChartWorkspaceNav,
   type UnifiedLabTab,
@@ -138,11 +136,11 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   }, [analysis.bazi]);
 
   const [activeTab, setActiveTab] = useState<UnifiedLabTab>("radar");
-  const [showDeepForecastTools, setShowDeepForecastTools] = useState(false);
+  const [showOnboarding, setShowOnboarding] = useState(false);
   const [heroPulseSignal, setHeroPulseSignal] = useState(0);
+  const [pulseSubTab, setPulseSubTab] = useState<"daily" | "solar" | "ledger" | "all">("daily");
   const [checkupSubTab, setCheckupSubTab] = useState<"psych" | "structure" | "wellbeing" | "all">("psych");
-  const [radarSubView, setRadarSubView] = useState<"overview" | "decisions" | "rhythm">("overview");
-  const [showLegacyPsychLab, setShowLegacyPsychLab] = useState(false);
+  const [radarSubView, setRadarSubView] = useState<"forecast" | "overview" | "decisions" | "rhythm">("forecast");
   const [backupNotice, setBackupNotice] = useState<string | null>(null);
   const backupInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -204,14 +202,20 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       else if (anchorId === "lab-mod-psych-v4") setCheckupSubTab("wellbeing");
       else setCheckupSubTab("structure");
     }
+    if (tab === "pulse") {
+      if (anchorId === "lab-mod-solar-pixels") setPulseSubTab("solar");
+      else if (anchorId === "lab-mod-forecast-ledger") setPulseSubTab("ledger");
+      else setPulseSubTab("daily");
+    }
     if (tab === "radar") {
-      setShowDeepForecastTools(true);
       if (anchorId === "lab-mod-nscm-v8" || anchorId === "lab-mod-nscm-v9") {
         setRadarSubView("decisions");
       } else if (anchorId === "lab-mod-cosinor" || anchorId === "lab-mod-scm") {
         setRadarSubView("rhythm");
-      } else {
+      } else if (anchorId === "lab-mod-metaphysical-core" || anchorId === "lab-mod-radar-6d") {
         setRadarSubView("overview");
+      } else {
+        setRadarSubView("forecast");
       }
     }
     window.setTimeout(() => {
@@ -300,6 +304,24 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       }
     };
     syncSensors();
+    try {
+      const dismissed = window.localStorage.getItem(LIVING_ONBOARDING_STORAGE_KEY) === "dismissed";
+      const rawEma = window.localStorage.getItem("genshu_daily_ema_entries_v1");
+      const rawPsych = window.localStorage.getItem(PSYCH_SUITE_STORAGE_KEY);
+      const hasEma = Boolean(rawEma && JSON.parse(rawEma)?.length > 0);
+      const parsedPsych = rawPsych ? JSON.parse(rawPsych) : null;
+      const hasPsych = Boolean(
+        parsedPsych &&
+          (Object.keys(parsedPsych.ocean || {}).length > 0 ||
+            Object.keys(parsedPsych.jung8 || {}).length > 0 ||
+            Object.keys(parsedPsych.decision || {}).length > 0),
+      );
+      if (!dismissed && !hasEma && !hasPsych) {
+        setShowOnboarding(true);
+      }
+    } catch {
+      // Ignore storage read errors
+    }
     window.addEventListener("storage", syncSensors);
     window.addEventListener("genshu-sensor-updated", syncSensors);
     return () => {
@@ -459,6 +481,15 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
     setMicroEnergy(68);
   };
 
+  const handleDismissOnboardingPermanently = () => {
+    try {
+      window.localStorage.setItem(LIVING_ONBOARDING_STORAGE_KEY, "dismissed");
+    } catch {
+      // Ignore storage quota errors
+    }
+    setShowOnboarding(false);
+  };
+
   const hasAnyCalibration =
     catResponses.length > 0 ||
     Object.keys(manualPsyScores).length > 0 ||
@@ -518,6 +549,14 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
   return (
     <div className="living-lab-stage relative space-y-4 pb-20 md:pb-6 overflow-x-clip">
       <InteractiveCosmicField palette="auto" density={28} className="pointer-events-none absolute inset-0 w-full h-full opacity-45 z-0" />
+      <input
+        ref={backupInputRef}
+        type="file"
+        accept="application/json,.json"
+        onChange={handleImportBackupFile}
+        className="hidden"
+      />
+
       <LivingChart3DObservatoryHero
         activeTab={activeTab}
         priorVector={prior.vector}
@@ -527,6 +566,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         precisionGainPct={psychSuiteEval.irt.precisionGainPct}
         answeredPsychCount={psychSuiteEval.irt.answeredTotal}
         totalPsychCount={psychSuiteEval.irt.totalQuestions}
+        checkinCount={emaEntries.length}
         todayPulseDone={todayPulseDone}
         archetypeHeadline={psychSuiteEval.synthesisHeadline}
         statusLabel={statusLabel}
@@ -534,6 +574,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         onSelectTab={handleSelectTab}
         onJumpToPsychSuite={() => handleJumpToModule("checkup", "lab-mod-psych-suite")}
         onJumpToPulse={() => handleSelectTab("pulse")}
+        onOpenOnboarding={() => setShowOnboarding((v) => !v)}
       />
 
       <div ref={workspaceTopRef} className="scroll-mt-4" />
@@ -542,6 +583,14 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
         onJumpToModule={handleJumpToModule}
+        psychAnsweredCount={psychSuiteEval.irt.answeredTotal}
+        showOnboarding={showOnboarding}
+        onToggleOnboarding={() => setShowOnboarding((v) => !v)}
+        hasAnyCalibration={hasAnyCalibration}
+        backupNotice={backupNotice}
+        onExportBackup={handleExportBackup}
+        onTriggerImportBackup={() => backupInputRef.current?.click()}
+        onResetAll={handleResetAll}
         metrics={{
           confidencePct: living.overallConfidencePct,
           consensusScore: prior.consensusScore,
@@ -550,6 +599,20 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           conflictLabel: dsSummary.conflictMassK > 0.35 ? "高張力分歧期" : "跨脈訊號穩定",
         }}
       />
+
+      {showOnboarding && (
+        <LivingChartOnboardingGuide
+          checkinCount={emaEntries.length}
+          psychAnsweredCount={psychSuiteEval.irt.answeredTotal}
+          psychTotalCount={psychSuiteEval.irt.totalQuestions}
+          precisionPct={Math.min(99, living.overallConfidencePct + psychSuiteEval.irt.precisionGainPct)}
+          maturityBadge={vernacularBrief.maturityBadge}
+          onJumpToTab={(tab) => handleSelectTab(tab)}
+          onJumpToPsychSuite={() => handleJumpToModule("checkup", "lab-mod-psych-suite")}
+          onClose={() => setShowOnboarding(false)}
+          onDismissPermanently={handleDismissOnboardingPermanently}
+        />
+      )}
 
       {(activeTab === "radar" || activeTab === "pulse" || activeTab === "checkup" || activeTab === "explore") && (
         <LivingChartRitualBar
@@ -576,36 +639,81 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       )}
 
       {activeTab === "pulse" && (
-        <div className="space-y-5">
-          <LabPillarJumpBar tab="pulse" />
-          <div id="lab-mod-daily-ema" className="scroll-mt-24">
-            <DailyPulsePwaWidget />
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div className="space-y-0.5">
+              <div className="font-mono text-[11px] font-bold text-[var(--accent-brand)]">
+                02 · 每日驗證與對帳
+              </div>
+              <p className="text-[11.5px] text-[var(--text-muted)]">
+                每天 15 秒記錄真實體感，即時累積 28 天節氣能量牆與月度預測誤差對帳。
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl segmented-track">
+              {[
+                { id: "daily" as const, label: todayPulseDone ? "今日打卡（已完成）" : "今日 15 秒打卡" },
+                { id: "solar" as const, label: "28 天節氣牆" },
+                { id: "ledger" as const, label: "月度預測對帳" },
+                { id: "all" as const, label: "全部檢視" },
+              ].map((t) => {
+                const active = pulseSubTab === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setPulseSubTab(t.id)}
+                    className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                      active
+                        ? "btn-imperial"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-          <div id="lab-mod-solar-pixels" className="scroll-mt-24">
-            <SolarTermPixelAndInertiaCard />
-          </div>
-          <div id="lab-mod-forecast-ledger" className="scroll-mt-24">
-            <ForecastAuditLedgerCard
-              analysis={analysis}
-              livingVector={living.posteriorVector}
-            />
-          </div>
+
+          {(pulseSubTab === "daily" || pulseSubTab === "all") && (
+            <div id="lab-mod-daily-ema" className="scroll-mt-24">
+              <DailyPulsePwaWidget />
+            </div>
+          )}
+          {(pulseSubTab === "solar" || pulseSubTab === "all") && (
+            <div id="lab-mod-solar-pixels" className="scroll-mt-24">
+              <SolarTermPixelAndInertiaCard />
+            </div>
+          )}
+          {(pulseSubTab === "ledger" || pulseSubTab === "all") && (
+            <div id="lab-mod-forecast-ledger" className="scroll-mt-24">
+              <ForecastAuditLedgerCard
+                analysis={analysis}
+                livingVector={living.posteriorVector}
+              />
+            </div>
+          )}
           <LabPillarFooterNav currentTab="pulse" onSelectTab={handleSelectTab} />
         </div>
       )}
 
       {activeTab === "checkup" && (
         <div className="space-y-4">
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-[11px] font-bold text-[var(--accent-brand)]">
-              03 · 準度校準
-            </span>
-            <div className="flex flex-wrap items-center gap-1">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div className="space-y-0.5">
+              <div className="font-mono text-[11px] font-bold text-[var(--accent-brand)]">
+                03 · 準度校準與結構診斷
+              </div>
+              <p className="text-[11.5px] text-[var(--text-muted)]">
+                透過 40 題情境選擇題與本命結構檢核，拉高六維後驗模型精準度。
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl segmented-track">
               {[
-                { id: "psych" as const, label: "3D 心理星圖" },
+                { id: "psych" as const, label: `心理選擇題 (${psychSuiteEval.irt.answeredTotal}/${psychSuiteEval.irt.totalQuestions})` },
                 { id: "structure" as const, label: "生時 × 五行紫微" },
                 { id: "wellbeing" as const, label: "30 秒狀態快篩" },
-                { id: "all" as const, label: "全部展開" },
+                { id: "all" as const, label: "全部檢視" },
               ].map((t) => {
                 const active = checkupSubTab === t.id;
                 return (
@@ -670,129 +778,56 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       )}
 
       {activeTab === "radar" && (
-        <div className="space-y-5">
-      <PureWhite3DForecastStage
-        analysis={analysis}
-        living={living}
-        cosinor={cosinor}
-        onCalibrated={() => setHeroPulseSignal((n) => n + 1)}
-        onNextStep={() => handleSelectTab("pulse")}
-      />
-
-      {/* Progressive Disclosure Toggle: Keep primary view ultra-clean unless user requests deep cards */}
-      <div className="flex justify-center">
-        <button
-          type="button"
-          onClick={() => setShowDeepForecastTools((v) => !v)}
-          className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] px-4 py-1.5 text-xs font-medium text-[var(--text-main)] transition-colors cursor-pointer"
-        >
-          {showDeepForecastTools ? "收合進階深度分析" : "展開進階深度分析（6D 稜柱・七日波形・決策沙盤）"}
-        </button>
-      </div>
-
-      {showDeepForecastTools && (
-        <div className="space-y-6">
-      <LabPillarJumpBar tab="radar" />
-      {/* Privacy & Sub-View Focus Switcher */}
-      <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-3 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[var(--accent-brand)] shrink-0" />
-            <span>
-              <strong className="text-[var(--text-main)]">隱私優先・自我覺察聲明：</strong>
-              所有作答與紀錄皆只保存在你的本機瀏覽器，僅供個人自我覺察與生活規劃參考，不構成醫療診斷。
-            </span>
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div className="space-y-0.5">
+              <div className="font-mono text-[11px] font-bold text-[var(--accent-brand)]">
+                01 · 未來預測與活盤核心
+              </div>
+              <p className="text-[11.5px] text-[var(--text-muted)]">
+                單鍵切換 30 天 3D 預測曲線、命理本體活盤與 6D 雷達、風險護欄或決策沙盤。
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl segmented-track">
+              {[
+                { id: "forecast" as const, label: "30 天 3D 預測" },
+                { id: "overview" as const, label: "命理活盤與 6D 稜柱" },
+                { id: "decisions" as const, label: "安全誤差與因果" },
+                { id: "rhythm" as const, label: "七日節律與沙盤" },
+              ].map((viewOpt) => {
+                const active = radarSubView === viewOpt.id;
+                return (
+                  <button
+                    key={viewOpt.id}
+                    type="button"
+                    onClick={() => setRadarSubView(viewOpt.id)}
+                    className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                      active
+                        ? "btn-imperial"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
+                    }`}
+                  >
+                    {viewOpt.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={handleExportBackup}
-              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
-            >
-              <Download className="w-3 h-3 text-[var(--accent-brand)]" />
-              匯出備份
-            </button>
-            <button
-              type="button"
-              onClick={() => backupInputRef.current?.click()}
-              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
-            >
-              <Upload className="w-3 h-3 text-[var(--accent-gold)]" />
-              匯入還原
-            </button>
-            <input
-              ref={backupInputRef}
-              type="file"
-              accept="application/json,.json"
-              onChange={handleImportBackupFile}
-              className="hidden"
+
+          {radarSubView === "forecast" && (
+            <PureWhite3DForecastStage
+              analysis={analysis}
+              living={living}
+              cosinor={cosinor}
+              onCalibrated={() => setHeroPulseSignal((n) => n + 1)}
+              onNextStep={() => handleSelectTab("pulse")}
             />
-            {hasAnyCalibration && (
-              <button
-                type="button"
-                onClick={handleResetAll}
-                className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
-              >
-                <RotateCcw className="w-3 h-3" />
-                重設
-              </button>
-            )}
-          </div>
-        </div>
+          )}
 
-        {backupNotice && (
-          <div className="rounded-lg border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-3 py-1.5 text-[11px] text-[var(--accent-brand)] font-medium">
-            {backupNotice}
-          </div>
-        )}
-
-        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--border-subtle)]">
-          {[
-            { id: "overview" as const, label: "命理本體活盤" },
-            { id: "decisions" as const, label: "安全誤差與行動" },
-            { id: "rhythm" as const, label: "精力節律與模擬" },
-          ].map((viewOpt) => {
-            const active = radarSubView === viewOpt.id;
-            return (
-              <button
-                key={viewOpt.id}
-                type="button"
-                onClick={() => setRadarSubView(viewOpt.id)}
-                className="rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-colors cursor-pointer"
-                style={{
-                  borderColor: active ? "var(--accent-brand)" : "var(--border-strong)",
-                  backgroundColor: active ? "var(--accent-brand)" : "var(--bg-card-elevated)",
-                  color: active ? "var(--btn-primary-text)" : "var(--text-main)",
-                }}
-              >
-                {viewOpt.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {radarSubView === "overview" && (
-      <div className="space-y-6">
-      <MetaphysicalLivingCoreCard core={metaphysicalCore} />
-
-      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="text-xs text-[var(--text-muted)]">
-          <strong className="text-[var(--text-main)]">進階對照實驗區：</strong>
-          想看 6D 性格雙雷達與深度互動測評（輔助驗證用）可隨時展開。
-        </div>
-        <button
-          type="button"
-          onClick={() => setShowLegacyPsychLab((v) => !v)}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-brand)] px-3 py-1.5 text-xs font-semibold text-[var(--text-main)] transition-colors cursor-pointer"
-        >
-          <span>{showLegacyPsychLab ? "收合 6D 性格與測評" : "展開 6D 性格與測評"}</span>
-          <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showLegacyPsychLab ? "rotate-180" : ""}`} />
-        </button>
-      </div>
-
-      {showLegacyPsychLab && (
-      <div className="space-y-6">
+          {radarSubView === "overview" && (
+            <div className="space-y-6">
+              <MetaphysicalLivingCoreCard core={metaphysicalCore} />
+              <div className="space-y-6">
       {/* Section 1: 6D Unified Vector & Dual Radar */}
       <section id="lab-mod-radar-6d" className="scroll-mt-24 antique-frame rounded-2xl p-5 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -1061,7 +1096,6 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       </section>
 
       </div>
-      )}
       </div>
       )}
 
@@ -1421,9 +1455,6 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
       <NsCmV9FrontierCard analysis={analysis} living={living} />
 
       </div>
-      )}
-
-        </div>
       )}
 
           <LabPillarFooterNav currentTab="radar" onSelectTab={handleSelectTab} />

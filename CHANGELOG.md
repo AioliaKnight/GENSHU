@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.99] - 2026-12-20
+### Living-Chart Lab Full UI/UX Redesign & Interactive Beginner Onboarding
+- **New `LivingChartOnboardingGuide.tsx`**: Added a 4-step interactive walkthrough (認識活盤 → 每日 15 秒微驗證 → 40 題心理校準 → 路線模擬) paired with a live 2-minute quickstart checklist and progress bar. Auto-opens on first visit for brand-new users (`genshu_living_onboarding_v1`) and remains re-openable anytime from the top workspace nav.
+- **De-Duplicated Command Header & Navigation Hierarchy**: Removed triple-stacked 4-step nav rails across `LivingChart3DObservatoryHero`, `LivingChartWorkspaceNav`, and `LivingChartRitualBar`. Consolidated into one authoritative sticky 4-step progress nav (with live completion ticks, 新手導引 toggle, 功能地圖, 白皮書, and a cross-tab 本機備份 drawer), a calmer 3-telemetry-pill 3D observatory hero, and a collapsible contextual pulse ribbon.
+- **Unified Sub-Page Architecture Across All 4 Pillars**: Upgraded `01 未來預測` (flattened double-nested accordions into a clean 4-view segmented switcher), `02 每日驗證` (added 4-view segmented switcher for 今日打卡 / 28 天節氣牆 / 月度對帳 / 全部檢視), `03 準度校準` (live question progress badge), and `04 路線模擬` (dedicated 過往大事定盤 sub-view).
+
 ## [v12.98] — 2026-12-20
 
 ### Added & Updated

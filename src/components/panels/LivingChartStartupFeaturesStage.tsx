@@ -40,7 +40,7 @@ export function LivingChartStartupFeaturesStage({
   livingVector: AxisVector;
   onNextStage: () => void;
 }) {
-  type ExploreFocus = "compass_worldline" | "culture_rhythm" | "all";
+  type ExploreFocus = "compass_worldline" | "culture_rhythm" | "rectification" | "all";
   const [focus, setFocus] = useState<ExploreFocus>("compass_worldline");
   const [dilemma, setDilemma] = useState<WorldlineDilemmaId>("career_leap");
   const [cues, setCues] = useState<BirthRectificationCues>({
@@ -78,18 +78,25 @@ export function LivingChartStartupFeaturesStage({
   const showCurve = focus === "compass_worldline" || focus === "all";
   const showWorldline = focus === "compass_worldline" || focus === "all";
   const showCulture = focus === "culture_rhythm" || focus === "all";
+  const showRectification = focus === "rectification" || focus === "all";
 
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono text-[11px] font-bold text-[var(--accent-brand)]">
-          04 · 路線模擬
-        </span>
-        <div className="flex flex-wrap items-center gap-1">
+      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div className="space-y-0.5">
+          <div className="font-mono text-[11px] font-bold text-[var(--accent-brand)]">
+            04 · 路線模擬與決策推演
+          </div>
+          <p className="text-[11.5px] text-[var(--text-muted)]">
+            出手前先比對三條平行策略、宜居文化節奏，或以過往大事反推時辰。
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl segmented-track">
           {[
             { id: "compass_worldline" as ExploreFocus, label: "行動指南 × 平行路線" },
             { id: "culture_rhythm" as ExploreFocus, label: "宜居城市 × 五運六氣" },
-            { id: "all" as ExploreFocus, label: "全部展開（5）" },
+            { id: "rectification" as ExploreFocus, label: "過往大事定盤" },
+            { id: "all" as ExploreFocus, label: "全部檢視" },
           ].map((tab) => {
             const active = focus === tab.id;
             return (
@@ -377,6 +384,11 @@ export function LivingChartStartupFeaturesStage({
       </section>
 
       {/* 5. Bayesian Birth-Time Rectification */}
+        </div>
+      )}
+
+      {showRectification && (
+        <div className="space-y-5">
       <section id="lab-mod-rectification" className="scroll-mt-24 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 sm:p-6 space-y-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-brand)]">

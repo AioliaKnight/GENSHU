@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { BookOpen, CheckCircle2, ChevronDown, Compass, Sparkles, Wind } from "lucide-react";
+import { BookOpen, ChevronDown, Compass, Sparkles, Wind } from "lucide-react";
 import type { LivingChartVernacularBrief } from "@/lib/engines/living-chart/livingChartVernacularEngine";
 
 export type ActiveRitualTab = "radar" | "pulse" | "checkup" | "explore";
@@ -15,18 +15,6 @@ interface LivingChartRitualBarProps {
   onSelectTab: (tab: ActiveRitualTab) => void;
 }
 
-const RITUAL_STEPS: Array<{
-  tab: ActiveRitualTab;
-  stepNo: string;
-  label: string;
-  ritualVerb: string;
-}> = [
-  { tab: "radar", stepNo: "01", label: "定錨未來", ritualVerb: "看清三十日重心" },
-  { tab: "pulse", stepNo: "02", label: "每日靜心", ritualVerb: "十五秒如實紀錄" },
-  { tab: "checkup", stepNo: "03", label: "心理校準", ritualVerb: "情境選擇題調頻" },
-  { tab: "explore", stepNo: "04", label: "路線模擬", ritualVerb: "出手前沙盤推演" },
-];
-
 export function LivingChartRitualBar({
   activeTab,
   brief,
@@ -37,7 +25,13 @@ export function LivingChartRitualBar({
 }: LivingChartRitualBarProps) {
   const [breathingActive, setBreathingActive] = useState(false);
   const [breathPhase, setBreathPhase] = useState<"吸氣" | "停留" | "吐氣" | "完成">("吸氣");
+  const [showSignals, setShowSignals] = useState(activeTab === "radar");
   const [showMethodology, setShowMethodology] = useState(false);
+
+  // Auto-expand signals on 01 radar; keep compact on secondary tabs so tools appear immediately above the fold
+  useEffect(() => {
+    setShowSignals(activeTab === "radar");
+  }, [activeTab]);
 
   useEffect(() => {
     if (!breathingActive) return;
@@ -64,11 +58,11 @@ export function LivingChartRitualBar({
 
   return (
     <section
-      aria-label="活盤儀式導引與白話收斂摘要"
-      className="antique-frame rounded-2xl p-4 sm:p-5 space-y-4"
+      aria-label="活盤此刻脈象與靜心調息"
+      className="relative z-10 antique-frame rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 space-y-3"
     >
-      {/* Top Ceremonial Header + 6-Second Breathing Ritual Trigger */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      {/* Sleek Single-Row Ceremonial Header + Breathing Trigger + Expand Toggle */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
         <div className="space-y-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-bold ${maturityPillClass}`}>
@@ -78,36 +72,47 @@ export function LivingChartRitualBar({
               實測 {checkinCount} 天 · 心理校準 {psychAnsweredCount}/{psychTotalCount} 題
             </span>
           </div>
-          <p className="text-sm sm:text-[15px] font-serif-editorial font-semibold text-[var(--text-main)] leading-relaxed">
+          <p className="text-xs sm:text-sm font-serif-editorial font-semibold text-[var(--text-main)] leading-relaxed">
             {brief.ceremonialOpening}
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setBreathingActive((v) => !v)}
-          className={`shrink-0 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
-            breathingActive
-              ? "bg-[var(--accent-brand-bg)] tone-brand border-[var(--accent-brand)]/50"
-              : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-main)]"
-          }`}
-        >
-          <Wind className={`w-3.5 h-3.5 ${breathingActive ? "tone-brand animate-pulse" : "tone-gold"}`} />
-          <span>
-            {breathingActive
-              ? `靜心調息中：${breathPhase}…`
-              : breathPhase === "完成"
-              ? "已定心・再調息一次"
-              : "六秒靜心入局"}
-          </span>
-        </button>
+        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setBreathingActive((v) => !v)}
+            className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+              breathingActive
+                ? "bg-[var(--accent-brand-bg)] tone-brand border-[var(--accent-brand)]/50"
+                : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-main)]"
+            }`}
+          >
+            <Wind className={`w-3.5 h-3.5 ${breathingActive ? "tone-brand animate-pulse" : "tone-gold"}`} />
+            <span>
+              {breathingActive
+                ? `調息中：${breathPhase}…`
+                : breathPhase === "完成"
+                ? "再調息六秒"
+                : "六秒靜心入局"}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowSignals((v) => !v)}
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[11.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+          >
+            <span>{showSignals ? "收合脈象" : "展開脈象摘要"}</span>
+            <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showSignals ? "rotate-180" : ""}`} />
+          </button>
+        </div>
       </div>
 
       {/* Optional 6-Second Ceremonial Breathing Visual */}
       {breathingActive && (
         <div className="rounded-xl reading-well-accent px-4 py-3 flex items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-3">
-            <span className="w-8 h-8 rounded-full border-2 border-[var(--accent-brand)]/60 flex items-center justify-center font-serif-editorial font-bold tone-brand animate-pulse">
+            <span className="w-8 h-8 rounded-full border-2 border-[var(--accent-brand)]/60 flex items-center justify-center font-serif-editorial font-bold tone-brand animate-pulse shrink-0">
               {breathPhase.slice(0, 1)}
             </span>
             <div>
@@ -119,7 +124,7 @@ export function LivingChartRitualBar({
                   : "慢慢吐氣放鬆，帶著清明與誠實展開今日推演……"}
               </div>
               <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
-                儀式完成後將自動關閉，亦可隨時點擊右側按鈕略過
+                儀式完成後將自動關閉，亦可隨時點擊右側略過
               </div>
             </div>
           </div>
@@ -133,109 +138,78 @@ export function LivingChartRitualBar({
         </div>
       )}
 
-      {/* 4-Step Immersive Journey Progress Rail */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
-        {RITUAL_STEPS.map((st) => {
-          const isCurrent = activeTab === st.tab;
-          const isDone =
-            (st.tab === "pulse" && checkinCount > 0) ||
-            (st.tab === "checkup" && psychAnsweredCount >= 12);
-          return (
-            <button
-              key={st.tab}
-              type="button"
-              onClick={() => onSelectTab(st.tab)}
-              aria-current={isCurrent ? "step" : undefined}
-              className={`text-left rounded-xl px-3 py-2.5 border transition-colors cursor-pointer ${
-                isCurrent
-                  ? "bg-[var(--accent-brand-bg)] border-[var(--accent-brand)]/45"
-                  : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
-              }`}
-            >
-              <div className="flex items-center justify-between gap-1.5">
-                <span className={`text-[11px] font-mono font-bold ${isCurrent ? "tone-brand" : "tone-gold"}`}>
-                  STEP {st.stepNo}
-                </span>
-                {isDone && <CheckCircle2 className="w-3.5 h-3.5 tone-jade shrink-0" />}
-              </div>
-              <div className={`text-xs font-serif-editorial font-bold mt-0.5 ${isCurrent ? "tone-brand" : "text-[var(--text-main)]"}`}>
-                {st.label}
-              </div>
-              <div className="text-[11px] text-[var(--text-muted)] truncate mt-0.5">{st.ritualVerb}</div>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Converged 3-Card Plain-Vernacular Synthesis */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-        {brief.signals.map((sig) => (
-          <div
-            key={sig.id}
-            className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1"
-          >
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold">
-              <Sparkles
-                className={`w-3 h-3 shrink-0 ${
-                  sig.tone === "brand" ? "tone-brand" : sig.tone === "gold" ? "tone-gold" : "tone-jade"
-                }`}
-              />
-              <span
-                className={
-                  sig.tone === "brand" ? "tone-brand" : sig.tone === "gold" ? "tone-gold" : "tone-jade"
-                }
+      {/* Collapsible 3-Card Plain-Vernacular Synthesis + Next Milestone */}
+      {showSignals && (
+        <div className="space-y-3 pt-1">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            {brief.signals.map((sig) => (
+              <div
+                key={sig.id}
+                className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1"
               >
-                {sig.eyebrow}
-              </span>
-            </div>
-            <div className="text-xs font-serif-editorial font-bold text-[var(--text-main)]">{sig.title}</div>
-            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{sig.body}</p>
-          </div>
-        ))}
-      </div>
-
-      {/* Honest Data Maturity Meter & Expandable Plain Methodology */}
-      <div className="pt-2 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
-        <div className="flex items-center gap-2.5 min-w-0 flex-1">
-          <Compass className="w-3.5 h-3.5 tone-brand shrink-0" />
-          <span className="text-[11.5px] text-[var(--text-muted)] leading-snug">
-            <strong className="text-[var(--text-main)]">下一步建議：</strong>
-            {brief.nextMilestoneLabel}
-          </span>
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          {activeTab !== "checkup" && psychAnsweredCount < psychTotalCount && (
-            <button
-              type="button"
-              onClick={() => onSelectTab("checkup")}
-              className="text-[11px] px-2.5 py-1 rounded-lg btn-imperial font-semibold cursor-pointer"
-            >
-              去做心理選擇題（{psychAnsweredCount}/{psychTotalCount}）
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={() => setShowMethodology((v) => !v)}
-            className="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--text-main)] font-medium cursor-pointer"
-          >
-            <BookOpen className="w-3 h-3" />
-            <span>演算法白話原理</span>
-            <ChevronDown className={`w-3 h-3 transition-transform ${showMethodology ? "rotate-180" : ""}`} />
-          </button>
-        </div>
-      </div>
-
-      {showMethodology && (
-        <div className="rounded-xl reading-well p-3.5 space-y-2 text-xs">
-          <div className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{brief.maturityDescription}</div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-            {brief.methodologyPlainList.map((m) => (
-              <div key={m.label} className="surface-card rounded-lg p-2.5 border border-[var(--border-subtle)] space-y-0.5">
-                <div className="font-bold text-[var(--text-main)] text-[11.5px]">{m.label}</div>
-                <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{m.plain}</p>
+                <div className="flex items-center gap-1.5 text-[11px] font-semibold">
+                  <Sparkles
+                    className={`w-3 h-3 shrink-0 ${
+                      sig.tone === "brand" ? "tone-brand" : sig.tone === "gold" ? "tone-gold" : "tone-jade"
+                    }`}
+                  />
+                  <span
+                    className={
+                      sig.tone === "brand" ? "tone-brand" : sig.tone === "gold" ? "tone-gold" : "tone-jade"
+                    }
+                  >
+                    {sig.eyebrow}
+                  </span>
+                </div>
+                <div className="text-xs font-serif-editorial font-bold text-[var(--text-main)]">{sig.title}</div>
+                <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{sig.body}</p>
               </div>
             ))}
           </div>
+
+          <div className="pt-2 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2 min-w-0 flex-1">
+              <Compass className="w-3.5 h-3.5 tone-brand shrink-0" />
+              <span className="text-[11.5px] text-[var(--text-muted)] leading-snug">
+                <strong className="text-[var(--text-main)]">下一步建議：</strong>
+                {brief.nextMilestoneLabel}
+              </span>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              {activeTab !== "checkup" && psychAnsweredCount < psychTotalCount && (
+                <button
+                  type="button"
+                  onClick={() => onSelectTab("checkup")}
+                  className="text-[11px] px-2.5 py-1 rounded-lg btn-imperial font-semibold cursor-pointer"
+                >
+                  去做心理選擇題（{psychAnsweredCount}/{psychTotalCount}）
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setShowMethodology((v) => !v)}
+                className="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--text-main)] font-medium cursor-pointer"
+              >
+                <BookOpen className="w-3 h-3" />
+                <span>演算法白話原理</span>
+                <ChevronDown className={`w-3 h-3 transition-transform ${showMethodology ? "rotate-180" : ""}`} />
+              </button>
+            </div>
+          </div>
+
+          {showMethodology && (
+            <div className="rounded-xl reading-well p-3.5 space-y-2 text-xs">
+              <div className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{brief.maturityDescription}</div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                {brief.methodologyPlainList.map((m) => (
+                  <div key={m.label} className="surface-card rounded-lg p-2.5 border border-[var(--border-subtle)] space-y-0.5">
+                    <div className="font-bold text-[var(--text-main)] text-[11.5px]">{m.label}</div>
+                    <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">{m.plain}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </section>
