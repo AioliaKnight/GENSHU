@@ -42,7 +42,7 @@ export function CrystalAmuletPage({
         eyebrow="06 · FIVE-ELEMENT CRYSTAL ATELIER"
         sealLabel="卷十八・五行礦石"
         title="五行開運水晶手串工坊"
-        subtitle="自動同步你的八字四參合喜用神與五行偏弱元素，從 15 種天然礦石原礦客製手圍珠數、串珠版型、金屬隔珠與符文銀飾吊墜，並即時匯出高解析客製規格卡。"
+        subtitle="依本命八字喜用神客製天然礦石手串與珠數排版，匯出高解析規格卡。"
         icon={<Gem className="w-4 h-4 tone-gold" />}
         actions={
           <InfoExplainer

@@ -1,5 +1,16 @@
 # Changelog
 
+## [v12.56] — 全站跨頁面敘事多樣性擴充、冗餘說明瘦身與重複項目去重 (`12.1.46`)
+
+- **跨頁面敘事多樣性資料庫 (`multiPageNarrativeDB.ts`)**：
+  - 建立 FNV-1a 決定性多變體敘事模組與 `sanitizeMpZh` 標點淨化器，並導入三大原為單一固定模板的核心引擎：
+    - **西洋星盤 (`astroDeepAnalysisEngine.ts`)**：8 大本命月相洞見各擴充至 3 組編輯語體、日／夜生盤（Sect）摘要各 3 組、命主星（Chart Ruler）與行星互容（Mutual Reception）皆依命盤指紋動態選詞。
+    - **奇門遁甲 (`qimenLiveEngine.ts`)**：即時與自訂局數總結（`summaryNote`）改為 3 組多變體排盤語體。
+    - **姓名學 (`nameologyEngine.ts`)**：八字契合總評（喜用命中／未命中各 3 組）與延伸命名建議（3 組）依姓名與喜用指紋動態化，消除跨命盤重複套話。
+- **全站冗餘說明整合與重複項目去重（12 大主頁面板）**：
+  - **去重**：消除 `BaziPanel` 副標與標籤欄重複出現「生肖」、消除 `NatalChartPanel` 頁首副標與下方「星盤性格速讀」重複標題、消除 `CrossVerificationPanel` 副標與 `meta` 重複「東方 5 脈 × 西方 5 脈」，並確認 `LivingChartLabPanel` 與實驗區塊無重複掛載每日脈動元件。
+  - **說明瘦身與資訊階層優化**：將 `HumanDesignPanel` 頁首副標改為直顯本人真實參數（`人生角色 · 權威 · 策略`），並精簡 `NamingStudioPage`、`AuspiciousTimingPage`、`CompatTimingPage`、`BindruneAtelierPage`、`CrystalAmuletPage`、`TarotPanel`、`LiuYaoPanel`、`QimenStudioPanel` 等 8 頁與 `InfoExplainer` 重疊的冗長說明副標，讓首屏更俐落聚焦。
+
 ## [v12.55] — 總論 × 人生專論演算法統一校準、敘事多樣性與 UI/UX 導流升級 (`12.1.45`)
 
 - **總論與專論跨系統分數校準整合 (`overviewAndDossierNarrativeDB.ts`, `personalProfileEngine.ts`, `multiSystemEngine.ts`)**：

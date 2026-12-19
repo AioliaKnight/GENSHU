@@ -1263,7 +1263,7 @@ export function CrossVerificationPanel({
             ? `今年最適合你的生活步調：${cv.smartArbitration.overallActionPosture}`
             : "東西十脈交叉論證總覽"
         }
-        subtitle="完整並排呈現東方五脈（八字・紫微・姓名・奇門・風水）與西方五脈（星盤・人類圖・塔羅・月宿・靈數盧恩）的實盤依據、觀點差異與行動策略"
+        subtitle="東方五脈 × 西方五脈實盤並排，快速對照共識與行動步調。"
         actions={
           <button
             type="button"
@@ -1274,7 +1274,6 @@ export function CrossVerificationPanel({
             {canExport ? "匯出完整 JSON" : "升級匯出 JSON"}
           </button>
         }
-        meta={<span className="tier-meta-item">東方 5 脈 × 西方 5 脈交叉校驗</span>}
       >
         {data.meta.unknownTimeNotice && (
           <div className="editorial-callout callout-cinnabar text-xs flex items-start gap-2 leading-relaxed">

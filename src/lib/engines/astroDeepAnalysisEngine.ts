@@ -13,6 +13,12 @@ import { computeAngularSeparationDeg } from "@/lib/engines/classicalConstants";
 import type { NatalAspect, NatalChartResult, NatalPlanetPosition } from "../types";
 import { getZodiacEditorial } from "../data/editorialCommentaryDB";
 import {
+  composeAstroChartRulerSummary,
+  composeAstroLunarInsight,
+  composeAstroSectSummary,
+  composeMutualReceptionInsight,
+} from "../data/multiPageNarrativeDB";
+import {
   CHART_RULER_HOUSE_DESC,
   describeArabicLotDetailed,
   describeMidheavenCareerTrack,
@@ -315,63 +321,22 @@ const NIGHT_FIRDARIA: { planet: string; years: number }[] = [
 
 const CHALDEAN_SUB_ORDER = ["Sun", "Venus", "Mercury", "Moon", "Saturn", "Jupiter", "Mars"];
 
-function computeLunarPhase(sunLon: number, moonLon: number) {
+function computeLunarPhase(sunLon: number, moonLon: number, seed: string) {
   const angle = Math.round(norm360(moonLon - sunLon) * 10) / 10;
-  if (angle < 45)
-    return {
-      angle,
-      name: "新月相（New Moon）",
-      archetype: "原初開創者",
-      insight: "日月同頻直覺強大，天生帶著拓荒者視角，擅長從零開始點燃新想法，重點是把衝勁落實為長跑。",
-    };
-  if (angle < 90)
-    return {
-      angle,
-      name: "眉月相（Crescent）",
-      archetype: "破土建構者",
-      insight: "在舊框架與新願景間尋找突破口，面對早期阻力反而越挫越勇，適合持續迭代打磨代表作。",
-    };
-  if (angle < 135)
-    return {
-      angle,
-      name: "上弦月（First Quarter）",
-      archetype: "危機行動家",
-      insight: "天生具備「在壓力下做出果斷決策」的破局力，不怕衝突與轉折，越關鍵的時刻越能展現領導膽識。",
-    };
-  if (angle < 180)
-    return {
-      angle,
-      name: "盈凸月（Gibbous）",
-      archetype: "精煉分析師",
-      insight: "追求極致細節與意義感，擅長把半成品打磨至完美，但要避免過度完美主義而延誤上線時機。",
-    };
-  if (angle < 225)
-    return {
-      angle,
-      name: "滿月相（Full Moon）",
-      archetype: "關係與視野放大鏡",
-      insight: "日月對望帶來高度客觀視野與強烈人際共鳴，能同時看見事情正反兩面，在合作與公眾表達上極具魅力。",
-    };
-  if (angle < 270)
-    return {
-      angle,
-      name: "虧凸月（Disseminating）",
-      archetype: "智慧傳播者",
-      insight: "天生具備教學、分享與影響人群的天賦，擅長把複雜知識轉譯為啟發他人的洞見或內容品牌。",
-    };
-  if (angle < 315)
-    return {
-      angle,
-      name: "下弦月（Last Quarter）",
-      archetype: "體制革新者",
-      insight: "對過時規則極為敏銳，擅長拆解舊架構、提出反共識改革方案，是獨立思想者與策略重組專家。",
-    };
-  return {
+  const pick = (name: string, archetype: string) => ({
     angle,
-    name: "殘月相（Balsamic）",
-    archetype: "深層預見者",
-    insight: "直覺與靈性洞察力深厚，常比市場早一步嗅到週期轉折，適合策略幕僚、深層研究與跨時代遠見佈局。",
-  };
+    name,
+    archetype,
+    insight: composeAstroLunarInsight(seed, name),
+  });
+  if (angle < 45) return pick("新月相（New Moon）", "原初開創者");
+  if (angle < 90) return pick("眉月相（Crescent）", "破土建構者");
+  if (angle < 135) return pick("上弦月（First Quarter）", "危機行動家");
+  if (angle < 180) return pick("盈凸月（Gibbous）", "精煉分析師");
+  if (angle < 225) return pick("滿月相（Full Moon）", "關係與視野放大鏡");
+  if (angle < 270) return pick("虧凸月（Disseminating）", "智慧傳播者");
+  if (angle < 315) return pick("下弦月（Last Quarter）", "體制革新者");
+  return pick("殘月相（Balsamic）", "深層預見者");
 }
 
 export function buildAstroDeepAnalysis(
@@ -388,6 +353,8 @@ export function buildAstroDeepAnalysis(
   const moon = planetByKey.get("Moon") || chart.planets[1];
   const venus = planetByKey.get("Venus");
 
+  const astroSeed = `${chart.sunSign}|${chart.moonSign}|${chart.ascendantSign}|${Math.round(sun.longitude)}|${Math.round(moon.longitude)}`;
+
   // 1. Hellenistic Sect (Sun above horizon Houses 7-12 = Diurnal; below Houses 1-6 = Nocturnal)
   const isDiurnal = sun.house >= 7 && sun.house <= 12;
   const sect = isDiurnal
@@ -397,8 +364,13 @@ export function buildAstroDeepAnalysis(
         sectLight: "☉ 太陽（主導光體）",
         beneficOfSect: "♃ 木星（最順遂大吉星）",
         maleficContrary: "♂ 火星（較易過熱須疏導）",
-        summary:
-          "太陽落於上半球（第 7–12 宮），屬於「日生盤」。命盤偏好理性展開、宏觀佈局與木星帶來的正向貴人擴張；火星能量較顯性易衝動，遇事以紀律與冷靜降溫最能化險為夷。",
+        summary: composeAstroSectSummary({
+          seed: astroSeed,
+          isDiurnal: true,
+          sunSign: chart.sunSign,
+          sunHouse: sun.house,
+          moonSign: chart.moonSign,
+        }),
       }
     : {
         type: "nocturnal" as const,
@@ -406,8 +378,13 @@ export function buildAstroDeepAnalysis(
         sectLight: "☽ 月亮（主導光體）",
         beneficOfSect: "♀ 金星（最順遂和諧吉星）",
         maleficContrary: "♄ 土星（壓力考驗感較強）",
-        summary:
-          "太陽落於下半球（第 1–6 宮），屬於「夜生盤」。命盤以月亮直覺、情感洞察與金星的人際審美資源為最強護城河；土星壓力考驗感較為明顯，宜採分段達標、穩紮穩打化解焦慮。",
+        summary: composeAstroSectSummary({
+          seed: astroSeed,
+          isDiurnal: false,
+          sunSign: chart.sunSign,
+          sunHouse: sun.house,
+          moonSign: chart.moonSign,
+        }),
       };
 
   // 2. Essential Dignities, Sect Condition & Planetary Joys for 7 Traditional Planets
@@ -510,7 +487,7 @@ export function buildAstroDeepAnalysis(
           planetA: a.key,
           planetB: b.key,
           label: `${a.symbol}${a.name} ⇄ ${b.symbol}${b.name}（入廟互容）`,
-          insight: `${a.name}（第${a.house}宮）與${b.name}（第${b.house}宮）彼此互為主人，即使原落位有壓力也能「互相接應支援」，遇到卡關時常有峰迴路轉的貴人解套！`,
+          insight: composeMutualReceptionInsight({ seed: astroSeed, nameA: a.name, houseA: a.house, nameB: b.name, houseB: b.house }),
         });
       }
     }
@@ -534,7 +511,7 @@ export function buildAstroDeepAnalysis(
     sign: crRep?.sign || chart.ascendantSign,
     house: chartRulerHouse,
     dignityTag: crRep?.statusTag || "遊走",
-    summary: `你的上升落在${chart.ascendantSign}，整張星盤的掌舵主星是${PLANET_ZH_NAME[chartRulerKey]}，目前落在${crRep?.sign}、狀態為「${crRep?.statusTag}」（${crRep?.sectLabel}）。${CHART_RULER_HOUSE_DESC[chartRulerHouse] || ""}`,
+    summary: composeAstroChartRulerSummary({ seed: astroSeed, ascendantSign: chart.ascendantSign, rulerZh: PLANET_ZH_NAME[chartRulerKey], rulerSign: crRep?.sign || chart.ascendantSign, dignityTag: crRep?.statusTag || "遊走", sectLabel: crRep?.sectLabel || "中性", houseDesc: CHART_RULER_HOUSE_DESC[chartRulerHouse] || "" }),
   };
 
   // 5. Hellenistic Lots / Arabic Parts (mdnm/kaabalah lots.ts + stellium)
@@ -610,7 +587,7 @@ export function buildAstroDeepAnalysis(
   ];
 
   // 6. Lunar Phase & Hemisphere Emphasis (kerykeion)
-  const lunarPhase = computeLunarPhase(sun.longitude, moon.longitude);
+  const lunarPhase = computeLunarPhase(sun.longitude, moon.longitude, astroSeed);
 
   const core10 = chart.planets.slice(0, 10);
   const eastCount = core10.filter((p) => [10, 11, 12, 1, 2, 3].includes(p.house)).length;

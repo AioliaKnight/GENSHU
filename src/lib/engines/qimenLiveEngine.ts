@@ -6,6 +6,7 @@ import {
   evaluateQimenHostGuestRelation,
 } from "../data/qimenCanonDeepDB";
 import { lookupQimen81Pattern } from "../data/qimen81PatternsDB";
+import { composeQimenBoardSummary } from "../data/multiPageNarrativeDB";
 import { BRANCHES, STEMS } from "../utils/ganZhiCore";
 
 /**
@@ -535,7 +536,7 @@ export function calculateLiveQimenBoard(targetDate: Date = new Date()): LiveQime
     bestDoorSummary: `${bestPalace.door}・${bestPalace.deity}落${bestPalace.direction}（${bestPalace.palaceName}）`,
     palaces,
     byDirection,
-    summaryNote: `【${jieQi}${yuanName}・${cfg.dun}${juNumber}局・${timeGZ}時${boardFormation !== "常規活局" ? `・${boardFormation}` : ""}】值符${zhiFuStar}、值使${zhiShiDoor}落${PALACE_META[zhiShiDestPalace].direction}；主客呈「${hostGuestRelation.relationLabel}」，最優方位為【${bestPalace.direction}・${bestPalace.door}＋${bestPalace.deity}】。`,
+    summaryNote: composeQimenBoardSummary({ seed: `${year}-${month}-${day}-${timeGZ}-${juNumber}`, jieQi, yuanName, dunType: cfg.dun, juNumber, timeGZ, boardFormation, zhiFuStar, zhiShiDoor, zhiShiDir: PALACE_META[zhiShiDestPalace].direction, relationLabel: hostGuestRelation.relationLabel, bestDir: bestPalace.direction, bestDoor: bestPalace.door, bestDeity: bestPalace.deity }),
   };
 }
 

@@ -145,7 +145,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
         sealLabel="卷十七・奇門九宮"
         title={`時家轉盤奇門遁甲（${board.dunType}${board.juNumber}局）`}
         icon={<Compass className="w-4 h-4" />}
-        subtitle="以日干落宮看自身、時干落宮看所問之事，合參八門、九星、八神與 81 剋應。"
+        subtitle="日干為己、時干為事，合參八門九星與 81 剋應。"
         tags={
           <>
             <span className="tier-tag-static">{board.jieQi} {board.yuanName}</span>

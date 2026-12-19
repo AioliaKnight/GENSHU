@@ -205,7 +205,7 @@ export function NatalChartPanel({
         sealLabel="卷八・西洋星盤"
         title="西洋本命星盤"
         icon={<Orbit className="w-4 h-4" />}
-        subtitle={`掌舵命主星為${deep.chartRuler.planetName}（落第 ${deep.chartRuler.house} 宮・${deep.chartRuler.dignityTag}），本命月相屬於「${deep.lunarPhase.name.split("（")[0]} · ${deep.lunarPhase.archetype}」型`}
+        subtitle={`命主星 ${deep.chartRuler.planetName}（第 ${deep.chartRuler.house} 宮・${deep.chartRuler.dignityTag}）· ${deep.lunarPhase.name.split("（")[0]}`}
         actions={
           <>
             <InfoExplainer

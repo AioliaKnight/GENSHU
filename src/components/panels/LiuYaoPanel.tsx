@@ -180,7 +180,7 @@ export function LiuYaoPanel({
             sealLabel="卷十三・大六壬課"
             title="《大六壬指南》即時月將三傳起課"
             icon={<Shield className="w-4 h-4" />}
-            subtitle="結合當下節氣月將、占時與問事活時起課，自動定出九宗門課體與三傳十二將斷語。"
+            subtitle="節氣月將加臨占時，即刻排出九宗門課體與三傳十二天將。"
             actions={
               <InfoExplainer
                 compact

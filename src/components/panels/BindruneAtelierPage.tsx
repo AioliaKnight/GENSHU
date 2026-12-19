@@ -45,7 +45,7 @@ export function BindruneAtelierPage({
         eyebrow="06 · EAST × WEST SIGIL & LOCKSCREEN ATELIER"
         sealLabel="卷十九・符印工坊"
         title="東西合璧符印・刺青＆開運鎖屏工坊"
-        subtitle="融匯東方先天八卦、十二地支、宋版汝窯／故宮硃砂美學與西方北歐合體盧恩、黃道十二宮星盤，即時預覽 9:16 手機開運鎖屏與無損微刺青向量稿。"
+        subtitle="東西合璧符印設計，即時預覽 9:16 開運鎖屏與無損微刺青線稿。"
         icon={<Wand2 className="w-4 h-4 tone-brand" />}
         actions={
           <InfoExplainer

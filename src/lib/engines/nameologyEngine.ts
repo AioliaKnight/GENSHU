@@ -1,5 +1,6 @@
 import { Solar } from "lunar-typescript";
 import { toTraditionalDaoistText } from "../data/daoistMetaphysicsDB";
+import { composeNameologyAdvice, composeNameologyBaziSummary } from "../data/multiPageNarrativeDB";
 import type {
   DailyXiaoLiuRen,
   ElementName,
@@ -489,26 +490,30 @@ export function analyzeNameology(
       ? `（另含忌神【${hitsJiShen.join("、")}】，已於計分中綜合權衡）`
       : "";
 
-  const baziMatchSummary =
-    orderedHitsXiYong.length > 0
-      ? `姓名「${clean}」${isCompound ? "（複姓結構）" : ""}透過${sourceDetailParts.join("與")}，補強八字核心喜用【${orderedHitsXiYong.join("、")}】${jiNote}，搭配三才【${sanCai}・${sanCai125.luck}】與 81 數理綜合評定 ${totalScore} 分。${verifyNote}`
-      : `姓名「${clean}」${isCompound ? "（複姓結構）" : ""}三才為【${sanCai}・${sanCai125.luck}】，單字字義與五格數理未直接命中核心喜用【${xiYong.join("、")}】${jiNote}，建議透過字號、筆名或英文名補齊喜用氣場。${verifyNote}`;
+  const nameSeed = `${clean}|${sanCai}|${totalScore}|${xiYong.join(",")}`;
+  const baziMatchSummary = composeNameologyBaziSummary({
+    seed: nameSeed,
+    clean,
+    isCompound,
+    orderedHitsXiYong,
+    sourceDetailParts,
+    jiNote,
+    sanCai,
+    sanCaiLuck: sanCai125.luck,
+    xiYong,
+    totalScore,
+    verifyNote,
+  });
 
   const formerNote = formerName?.trim()
     ? ` 另偵測到曾用名／字號「${formerName.trim()}」，日常高頻被稱呼的名稱同樣參與能量共振。`
     : "";
 
-  const namingAdvice = `若未來取英文名、品牌暱稱或自媒體帳號名，建議優先選帶【${xiYong.join("、")}】意象或部首（${
-    xiYong[0] === "木"
-      ? "木、艹、竹字旁，色系偏松石翠綠"
-      : xiYong[0] === "火"
-      ? "日、火、光、明意象，色系偏暖紅琥珀"
-      : xiYong[0] === "土"
-      ? "土、山、玉、穩重意象，色系偏大地金黃"
-      : xiYong[0] === "金"
-      ? "金、釒、玉、果決意象，色系偏月白古金"
-      : "水、氵、海、流動智慧意象，色系偏靛藍墨黑"
-  }），並避開與生肖相沖的字根。${formerNote}`;
+  const namingAdvice = composeNameologyAdvice({
+    seed: nameSeed,
+    xiYong,
+    formerNote,
+  });
 
   const fitTag = (el: ElementName): NameGridDetail["baziFit"] =>
     xiYong.includes(el) ? "喜用加分" : jiShen.includes(el) ? "偏忌宜調" : "中性平穩";

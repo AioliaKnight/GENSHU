@@ -181,7 +181,7 @@ export function AuspiciousTimingPage({
         eyebrow="05 · PERSONALIZED AUSPICIOUS TIMING"
         sealLabel="卷十五・專屬擇吉"
         title="個人化專屬擇吉・黃曆喜用加權"
-        subtitle="以你的八字喜用神與忌神為權重，疊加老黃曆建除十二神、每日干支五行與傳統宜忌，精選出最適合簽約、上線、出行與重要決策的專屬吉日與吉時。"
+        subtitle="結合本命八字喜忌與老黃曆建除十二神，篩選專屬簽約、上線與出行吉日。"
         icon={<Calendar className="w-4 h-4 tone-gold" />}
         actions={
           <InfoExplainer

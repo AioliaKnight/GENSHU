@@ -550,7 +550,7 @@ export function TarotPanel({
         eyebrow="11 · RIDER-WAITE-SMITH TAROT"
         sealLabel="卷十一・偉特塔羅"
         title="偉特塔羅親手抽牌 × 實圖三軸互動"
-        subtitle="融合 1910 偉特原典、黃金黎明 36 旬度、78 張原畫視線與面向互動，以及榮格心理原型解碼。"
+        subtitle="1910 偉特原典 × 36 旬度 × 78 張原畫視線互動解碼。"
         backdropMotif="celestial"
       />
 

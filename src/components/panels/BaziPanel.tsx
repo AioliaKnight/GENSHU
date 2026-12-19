@@ -150,7 +150,7 @@ export function BaziPanel({
         eyebrow="02 · BAZI & NAMEOLOGY FOLIO"
         sealLabel="卷五・子平八字"
         title={`子平四柱原局 · ${dayMaster.patternName}`}
-        subtitle={`${bazi.lunarText}（生肖：${bazi.zodiac}）｜${bazi.jieQiContext}`}
+        subtitle={`${bazi.lunarText}｜${bazi.jieQiContext}`}
         actions={
           <div className="flex items-center gap-2 flex-wrap">
             <button
