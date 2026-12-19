@@ -173,31 +173,79 @@ export function TarotCardInspector({
               {cardInspectorTab === "meaning" && (
                 <div className="space-y-3 animate-tab-enter">
                   <div className="text-xs text-[var(--text-muted)]">
-                    <strong>牌位意義：</strong>
+                    <strong>牌位職責：</strong>
                     {activeCard.positionRole}
                   </div>
 
-                  <div className="rounded-xl px-3.5 py-3 surface-elevated border-l-2 border-[var(--accent-cinnabar)] space-y-1.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                      <span className="font-bold tone-cinnabar">
-                        ▸ {activeCard.isReversed ? "逆位直斷解讀" : "正位直斷解讀"}
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {activeCard.keywords.slice(0, 3).map((kw) => (
-                          <span key={kw} className="tag-slip text-[10.5px]">
-                            <span className="tone-gold font-bold">#</span>
-                            {kw}
-                          </span>
-                        ))}
+                  {/* Spread-Position Contextual Interpretation (Diverse & Position-Aware) */}
+                  {activeCard.positionReading && (
+                    <div className="rounded-xl px-3.5 py-3 surface-elevated border-l-3 border-[var(--accent-cinnabar)] space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                        <span className="font-bold tone-cinnabar">
+                          ▸ 當下牌位專屬解讀・{activeCard.positionLabel}
+                        </span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {activeCard.keywords.slice(0, 3).map((kw) => (
+                            <span key={kw} className="tag-slip text-[10.5px]">
+                              <span className="tone-gold font-bold">#</span>
+                              {kw}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)] leading-snug">
+                        {activeCard.positionReading.positionHeadline}
+                      </div>
+
+                      <p className="text-sm leading-[1.85] text-[var(--text-main)]/95">
+                        {activeCard.positionReading.contextualMeaning}
+                      </p>
+
+                      {activeCard.positionReading.axisContextNote && (
+                        <div className="rounded-lg px-2.5 py-1.5 surface-card border border-[var(--border-subtle)] text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                          <span className="font-bold tone-indigo">✦ 牌陣軸線對位：</span>
+                          {activeCard.positionReading.axisContextNote}
+                        </div>
+                      )}
+
+                      <div className="pt-1.5 border-t border-[var(--border-subtle)]/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-[11.5px] leading-relaxed">
+                        <span className="text-[var(--text-muted)]">
+                          <strong className="tone-gold">元素透鏡：</strong>
+                          {activeCard.positionReading.elementPositionCue}
+                        </span>
+                      </div>
+
+                      <div className="text-[11.5px] tone-jade font-semibold leading-relaxed">
+                        ▸ 本位行動建議：{activeCard.positionReading.positionActionTip}
                       </div>
                     </div>
-                    <p className="text-sm leading-[1.85] text-[var(--text-main)]/95">
+                  )}
+
+                  {/* Base Card Meaning & Waite Classical Essence */}
+                  <div className="rounded-xl px-3.5 py-2.5 surface-card border border-[var(--border-subtle)] space-y-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                      <span className="font-bold tone-gold">
+                        ✦ 牌面基礎原義（{activeCard.isReversed ? "逆位" : "正位"}）
+                      </span>
+                      {!activeCard.positionReading && (
+                        <div className="flex flex-wrap gap-1.5">
+                          {activeCard.keywords.slice(0, 3).map((kw) => (
+                            <span key={kw} className="tag-slip text-[10.5px]">
+                              <span className="tone-gold font-bold">#</span>
+                              {kw}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                    <p className="text-xs leading-[1.8] text-[var(--text-secondary)]">
                       {activeCard.interpretation}
                     </p>
                     {activeCard.classicalEssence && (
-                      <div className="pt-2 border-t border-[var(--border-subtle)]/70 text-[11.5px] leading-relaxed text-[var(--text-muted)]">
+                      <div className="pt-1.5 border-t border-[var(--border-subtle)]/70 text-[11px] leading-relaxed text-[var(--text-muted)]">
                         <span className="font-bold tone-indigo">
-                          ✦ 古典牌義原典（偉特《塔羅圖鑰》）：
+                          古典原典（偉特《塔羅圖鑰》）：
                         </span>
                         {activeCard.classicalEssence}
                       </div>

@@ -4,6 +4,7 @@ import {
   analyzePictorialInteractions,
   getCardPictorialMeta,
 } from "../data/tarotPictorialInteractionDB";
+import { buildSpreadPositionReadings } from "../data/tarotPositionReadingDB";
 import {
   analyzeNumerologyProgression,
   analyzeSpreadVisualAndArchetypes,
@@ -1191,6 +1192,10 @@ export function drawTarotSpread(input: DrawTarotInput): TarotSpreadResult {
   }
 
   const cards = drawnPairs.map((x) => x.card);
+  const positionReadings = buildSpreadPositionReadings(spread.id, cards, seed);
+  cards.forEach((c, idx) => {
+    c.positionReading = positionReadings[idx];
+  });
   const numerologyProgression = analyzeNumerologyProgression(cards);
   const visualArchetypeSynthesis = analyzeSpreadVisualAndArchetypes(cards);
   const pictorialInteraction = analyzePictorialInteractions(cards);

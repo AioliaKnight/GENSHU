@@ -95,6 +95,14 @@ export interface TarotPictorialInteractionReport {
   decisiveConclusion: string;
 }
 
+export interface TarotPositionReading {
+  positionHeadline: string;
+  contextualMeaning: string;
+  elementPositionCue: string;
+  positionActionTip: string;
+  axisContextNote?: string;
+}
+
 export interface DrawnTarotCard {
   positionIndex: number;
   positionLabel: string;
@@ -125,6 +133,7 @@ export interface DrawnTarotCard {
   visualSymbolism?: TarotVisualSymbolism;
   numerologyStage?: { stageNumber: number; stageTitle: string; lifecycleNote: string };
   pictorialMeta?: TarotPictorialCardMeta;
+  positionReading?: TarotPositionReading;
 }
 
 export interface TarotVisualSymbolism {
