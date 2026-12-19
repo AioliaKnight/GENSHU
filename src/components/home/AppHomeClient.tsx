@@ -140,14 +140,14 @@ const SHICHEN_GREETINGS: Array<{
   greeting: string;
   cue: string;
 }> = [
-  { start: 23, end: 24, shichen: "子時", greeting: "夜闌靜思", cue: "靜心收束今日，留白安神" },
-  { start: 0, end: 1, shichen: "子時", greeting: "夜闌靜思", cue: "靜心收束今日，留白安神" },
-  { start: 1, end: 5, shichen: "丑寅時", greeting: "黎明前夕", cue: "萬籟俱寂，宜養精蓄銳" },
-  { start: 5, end: 9, shichen: "卯辰時", greeting: "晨光初啟", cue: "觀今日吉時，定一天步調" },
-  { start: 9, end: 13, shichen: "巳午時", greeting: "日正當中", cue: "氣機正旺，宜推進要事" },
-  { start: 13, end: 17, shichen: "未申時", greeting: "午後從容", cue: "校準節奏，從容應對變化" },
-  { start: 17, end: 21, shichen: "酉戌時", greeting: "暮色歸心", cue: "收尾復盤，記錄今日脈搏" },
-  { start: 21, end: 23, shichen: "亥時", greeting: "靜夜安神", cue: "卸下緊繃，為明日靜心蓄能" },
+  { start: 23, end: 24, shichen: "子時", greeting: "夜深了", cue: "把白天的事放到明天，先讓神經系統靜下來" },
+  { start: 0, end: 1, shichen: "子時", greeting: "夜深了", cue: "把白天的事放到明天，先讓神經系統靜下來" },
+  { start: 1, end: 5, shichen: "丑寅時", greeting: "凌晨時分", cue: "天亮前最安靜，還醒著就先喝口溫水" },
+  { start: 5, end: 9, shichen: "卯辰時", greeting: "早安", cue: "看一眼今日節奏，替重要決定留好餘裕" },
+  { start: 9, end: 13, shichen: "巳午時", greeting: "午安", cue: "把力氣留給核心推進，別被零碎訊息切碎" },
+  { start: 13, end: 17, shichen: "未申時", greeting: "午後好", cue: "適合收口與微調步調，累了就離席走五分鐘" },
+  { start: 17, end: 21, shichen: "酉戌時", greeting: "傍晚好", cue: "把今天完成的事劃上句號，留一點時間給自己" },
+  { start: 21, end: 23, shichen: "亥時", greeting: "晚安前", cue: "鬆開肩膀，不必在今晚把所有答案都想透" },
 ];
 
 function computeLiveShichenMeta(): {
@@ -1402,7 +1402,7 @@ export function AppHomeClient() {
                 >
                   <Link
                     href={tile.href}
-                    className="h-full surface-card rounded-2xl p-3.5 sm:p-4 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-colors flex flex-col justify-between gap-3 group"
+                    className="h-full surface-card rounded-2xl p-3.5 sm:p-4 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/55 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-18px_rgba(24,36,34,0.2)] transition-all duration-200 flex flex-col justify-between gap-3 group"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <BrandEmblem size={32} kiln={tile.kiln} />
@@ -1426,7 +1426,7 @@ export function AppHomeClient() {
           {/* 4. Unified Personal Shelf (Animated Segmented Switcher: 收藏命造 | 近期日誌) */}
           <m.section
             {...fadeUp(0.16)}
-            className="lg:col-span-5 surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5"
+            className="lg:col-span-5 surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] shadow-[0_12px_32px_-22px_rgba(24,36,34,0.16)] space-y-3.5"
           >
             <div className="flex items-center justify-between gap-2">
               <div

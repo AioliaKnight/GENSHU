@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.126] - 2026-12-20
+### Brand Page (/brand) & APP Home (/home) Copy Tightening & Visual Polish
+- **Brand Page (`/brand`, `BrandPageClient.tsx`, `src/lib/brand.ts`)**: Removed the redundant 4-box Hero proof strip (eliminating duplication with the `#story` pillar cards) in favor of a serene editorial hairline motto frame, tightened the 3 brand story paragraphs, elevated the dual-mirror figure with exhibition shadow & Yin-mode luminance balance, and trimmed the closing CTA and footer text.
+- **APP Home (`/home`, `AppHomeClient.tsx`)**: Replaced archaic Shichen greetings (`夜闌靜思`, `氣機正旺`, `暮色歸心`) with natural, grounded contemporary cues aligned with GENSHU's brand voice, and elevated the 2×2 Flagship grid and Personal Shelf with refined shadows and tactile hover depth.
+
 ## [v12.125] - 2026-12-20
 ### Parenthetical Clutter Removal & Editorial Copy Diversification
 - **Cleaned Repetitive Filler & Parenthetical Noise Across 16 Pages/Panels (`MasterOverviewPanel.tsx`, `PersonalDossierPanel.tsx`, `TarotPanel.tsx`, `PlainNarrativeCompanionCard.tsx`, `InfoExplainer.tsx`, `LivingChartExperimentalSections.tsx`, `RunesPanel.tsx`, `LiuYaoPanel.tsx`, `FortuneKLineChart.tsx`, `NatalChartPanel.tsx`, `OnboardingWelcomeBanner.tsx`, `OnboardingGuide.tsx`, `QuickBirthChartBar.tsx`, `PricingModal.tsx`, `LandingPageClient.tsx`, `AppHomeClient.tsx`, `/privacy`, `/terms`, `/support`)**: Removed bloated parenthetical explanations (`（零術語 30 秒看懂）`, `（真正好在哪裡）`, `（好在哪裡）`, `（必須正視的短板與代價）`, `（第 1 層 → 第 7 層）`, redundant English legal heading suffixes) and diversified repetitive `30 秒看懂`/`明牌優勢` headings into crisp, varied editorial labels (`核心優勢` / `需要留意的代價`, `順風亮點` / `潛在盲區`, `牌面助力` / `眼下阻力`, `白話速讀`, `核心摘要`).

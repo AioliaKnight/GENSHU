@@ -192,28 +192,12 @@ export function BrandPageClient() {
               </p>
             </div>
 
-            <blockquote className="inline-block max-w-full reading-well rounded-xl px-5 sm:px-6 py-3 border border-[var(--border-subtle)] text-sm sm:text-base font-serif-editorial tracking-[0.1em] text-[var(--text-main)]">
-              「{BRAND_IDENTITY.cisMotto}」
-            </blockquote>
-
-            {/* Brand Architectural Proof Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto pt-1">
-              {[
-                { num: "天文實算", label: "依出生地自動校準真太陽時" },
-                { num: "東西十脈", label: "東方五派 × 西方五派並觀" },
-                { num: "白話原典", label: "古典脈絡轉譯為生活語言" },
-                { num: "本機私密", label: "免註冊體驗・資料留裝置" },
-              ].map((stat) => (
-                <div
-                  key={stat.num}
-                  className="surface-card rounded-xl px-3.5 py-3 border border-[var(--border-subtle)] text-center space-y-0.5"
-                >
-                  <div className="font-serif-editorial font-bold text-sm sm:text-base tone-brand">
-                    {stat.num}
-                  </div>
-                  <div className="text-[11px] text-[var(--text-muted)] leading-snug">{stat.label}</div>
-                </div>
-              ))}
+            <div className="flex items-center justify-center gap-3 max-w-xl mx-auto pt-1">
+              <span className="h-px flex-1 bg-[var(--border-subtle)]" aria-hidden="true" />
+              <blockquote className="px-4 py-2 text-sm sm:text-[15.5px] font-serif-editorial tracking-[0.12em] text-[var(--text-main)] whitespace-nowrap">
+                「{BRAND_IDENTITY.cisMotto}」
+              </blockquote>
+              <span className="h-px flex-1 bg-[var(--border-subtle)]" aria-hidden="true" />
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
@@ -307,11 +291,11 @@ export function BrandPageClient() {
               </div>
 
               <div className="lg:col-span-5 space-y-4">
-                <div className="rounded-2xl overflow-hidden border border-[var(--border-subtle)] surface-card">
+                <div className="rounded-2xl overflow-hidden border border-[var(--border-subtle)] surface-card shadow-[0_18px_44px_-24px_rgba(24,36,34,0.22)]">
                   <img
                     src="/brand/landing-dual-mirror.jpg"
                     alt="東方羅經與西洋星盤雙鏡映照概念視覺"
-                    className="w-full aspect-[4/3] object-cover"
+                    className="w-full aspect-[4/3] object-cover dark:brightness-[0.84] dark:contrast-[1.05]"
                     loading="lazy"
                     decoding="async"
                   />
@@ -668,10 +652,10 @@ export function BrandPageClient() {
                 <span>START HERE</span>
               </div>
               <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold">
-                打開屬於你的個人命理書房
+                打開你的玄樞書房
               </h2>
-              <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-lg mx-auto leading-[1.85]">
-                從 APP 首頁查看今日運勢與書房靈獸，或前往產品介紹快速起盤，探索完整的東西方命理對照。
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-md mx-auto leading-[1.85]">
+                從 APP 首頁檢視今日節奏，或直接開始排盤對照東西方十套體系。
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                 <Link
@@ -704,7 +688,7 @@ export function BrandPageClient() {
           <div className="flex items-center gap-2.5 flex-wrap justify-center sm:justify-start">
             <BrandLockup size="sm" variant="seal" />
             <span className="opacity-40">·</span>
-            <span>東西方命理與自我覺察書房（僅供文化與生活參考，非醫療、法律或投資建議）</span>
+            <span>東西方命理與自我覺察書房 · 僅供文化與生活參考</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link href="/home" className="hover:text-[var(--text-main)] font-medium">
