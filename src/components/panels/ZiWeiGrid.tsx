@@ -42,8 +42,10 @@ export function ZiWeiGrid({
   tier: PlanTier;
   onUpgradeClick: () => void;
 }) {
-  const [plateMode, setPlateMode] = useState<ZiWeiPlateType>("heaven");
   const zhongzhouPlates = heavenZiWei.zhongzhouPlates;
+  const recommendedPlate: ZiWeiPlateType = zhongzhouPlates?.recommendedPlate ?? "heaven";
+  const [plateMode, setPlateMode] = useState<ZiWeiPlateType>(recommendedPlate);
+  const [isAutoSelectedPlate, setIsAutoSelectedPlate] = useState<boolean>(recommendedPlate !== "heaven");
 
   const ziwei: ZiWeiResult = useMemo(() => {
     if (plateMode === "earth" && zhongzhouPlates?.earth) {
@@ -98,8 +100,26 @@ export function ZiWeiGrid({
     setInspectedAdjStar(null);
   }, [activeIdx]);
 
+  // Auto-sync to Zhongzhou quarter-hour recommended plate whenever birth chart changes
+  const chartIdentityKey = `${heavenZiWei.solarDate}|${heavenZiWei.chineseDate}|${heavenZiWei.mingPalaceBranch}|${recommendedPlate}`;
+  useEffect(() => {
+    setPlateMode(recommendedPlate);
+    setIsAutoSelectedPlate(recommendedPlate !== "heaven");
+    setSelectedPatternName(null);
+    const targetPalaces =
+      recommendedPlate === "earth" && zhongzhouPlates?.earth
+        ? zhongzhouPlates.earth.palaces
+        : recommendedPlate === "human" && zhongzhouPlates?.human
+        ? zhongzhouPlates.human.palaces
+        : heavenZiWei.palaces;
+    const nextMingIdx = targetPalaces.find((p) => normalizePalaceKey(p.name) === "命宮")?.index ?? 0;
+    setActiveIdx(nextMingIdx);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chartIdentityKey]);
+
   const handleSwitchPlate = (nextPlate: ZiWeiPlateType) => {
     setPlateMode(nextPlate);
+    setIsAutoSelectedPlate(false);
     setSelectedPatternName(null);
     const targetPalaces =
       nextPlate === "earth" && zhongzhouPlates?.earth
@@ -409,6 +429,11 @@ export function ZiWeiGrid({
                   ? "中州地盤 · 身宮立命"
                   : "中州人盤 · 福德立命"}
               </span>
+              {isAutoSelectedPlate && plateMode !== "heaven" && (
+                <span className="px-2 py-0.5 rounded pill-jade font-bold shrink-0">
+                  已依刻分自動定盤
+                </span>
+              )}
               {plateMode !== "heaven" && (
                 <span className="px-2 py-0.5 rounded surface-elevated border border-[var(--border-subtle)] font-semibold text-[var(--text-main)]">
                   命宮 {heavenZiWei.mingPalaceBranch} → {ziwei.mingPalaceBranch} · 五行局{" "}

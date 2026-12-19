@@ -1,5 +1,9 @@
 # Changelog
 
+## [v12.140] — 2026-12-20 · Zhongzhou Quarter-Hour Auto Plate Selection (預設自動依刻分定盤)
+- **Auto Quarter-Hour Plate Selection (`src/components/panels/ZiWeiGrid.tsx`)**: Defaults `plateMode` to `zhongzhouPlates.recommendedPlate` (automatically selecting 地盤 for first-15-min shichen births, 人盤 for last-15-min shichen births, and 天盤 for mid-shichen births) and auto-syncs whenever the user switches birth charts.
+- **Transparent UI Indicator**: Displays an `已依刻分自動定盤` badge alongside the structural diff (`命宮轉位` & `五行局變化`) and a one-click `切回天盤` button whenever auto-selection activates.
+
 ## [v12.139] — 2026-12-20 · ShenSha (68 BaZi Canons) & ZiWei Adjective Stars / 48 Twelve-Gods Deepening
 - **BaZi ShenSha Canon DB Expansion (`56 → 68`, `src/lib/data/baziShenShaCanonDB.ts`)**: Added 12 high-frequency classical ShenSha from《三命通會》《淵海子平》《星平會海》《協紀辨方書》（天官貴人、文譽貴人、進神、退神、日貴、滾浪桃花、六厄、隔角煞、官符、白虎煞、龍德貴人、暗祿）, diversified `composeShenShaContextualReading` with 3 deterministic phrasing variants per polarity tier, and expanded `detectAnnualDynamicShenSha` from 14 to 18 annual triggers.
 - **ZiWei Adjective Combos (`10 → 18`) & 48 Twelve-Gods Actionable Advice (`src/lib/data/ziweiAdjectiveStarsDB.ts` & `ZiWeiPalaceInspector.tsx`)**: Added 8 classical multi-star adjective synergies（天刑陰煞、天刑天姚、華蓋天巫、天才龍池、天壽天福、天傷天使、天空旬空、破碎蜚廉）, added concrete `actionTip` guidance to all 48 twelve-gods（長生/博士/將前/歲前十二神）with live UI display in the Palace Inspector, and diversified palace narrative synthesis with 將前／歲前氣機整合.
