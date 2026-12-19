@@ -51,7 +51,7 @@
 | 文件 | 職責與何時閱讀 |
 | :--- | :--- |
 | [`docs/COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md`](./COMPUTATIONAL_METAPHYSICS_ARCHITECTURE.md) | **計算命理 × 現代心理學系統架構規格（Living-Chart / NS-CM）**：貝氏活盤、IRT/CAT、Cosinor 節律、SCM 因果反駁、NS-CM v5–v10 與 Zero-Emoji 規範 |
-| [`docs/MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md`](./MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md) | **高維進化數學理論與演算法推導**：五行氣機微分方程、十神耦合張力、Kuramoto 相位觸發、超圖平衡與 CRPS+KOH 數學推導 |
+| [`docs/MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md`](./MODERN_METAPHYSICS_MATHEMATICAL_THEORY.md) | **高維進化數學理論與演算法推導（v2.2）**：五行氣機微分方程、十神耦合張力、Kuramoto 相位觸發、超圖平衡、CRPS+KOH、5 年局部 Z 分數與專案實作對應總表 |
 
 ### C. 品牌識別、商業化與全平台落地（Brand, Business & Scale）
 
