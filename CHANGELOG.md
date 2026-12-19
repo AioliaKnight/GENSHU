@@ -1,5 +1,16 @@
 # Changelog
 
+## [v12.65] — 塔羅開源資料庫整合、單一極性來源收斂與總評頁去冗優化 (`12.1.55`)
+
+- **整合熱門 GitHub 塔羅資料庫架構與知識庫清單 (`scripts/sync-knowledge-db.mjs`、`tarotAdvancedMeta.ts`)**：
+  - 納入 `skorykh-work/tarot-card-meanings`（Nightarot 78 牌扁平化結構與單句實戰建議）、`Tarotoo-com/tarotoo-tarot-dataset`（正逆位單牌是非極性）、`secondwindlimited/awesome-tarot-resources`、`krates98/tarotcardapi` 與 `LindseyB/tarot-api` 至知識庫追蹤與架構對標。
+- **消除跨檔案三份重複極性表，統一單一資料來源 (`tarotAdvancedMeta.ts`、`tarotEngine.ts`、`tarotPositionReadingDB.ts`)**：
+  - 將原本分散在 `tarotEngine.ts`、`tarotAdvancedMeta.ts`、`tarotPositionReadingDB.ts` 三處且略有分歧的顯化／阻力牌組 ID 集合，收斂為 `TAROT_STRONG_YES_IDS`、`TAROT_CLEAR_NO_IDS`、`TAROT_CHALLENGING_IDS` 與 `TAROT_MAYBE_WAIT_IDS`，並提供統一函式 `getCardPolarityProfile` 輸出單牌正逆位是非傾向（`偏是 Yes`／`偏否 No`／`視條件 Maybe`）與簡短判讀。
+  - 同步更新 `recommendTarotSpread` 全 9 組自動推薦牌陣名稱與說明，全面改回白話命名，消除舊版術語殘留。
+- **總評分頁與單牌檢視器去冗瘦身 (`TarotPanel.tsx`、`TarotCardInspector.tsx`)**：
+  - 移除「總評直斷」分頁中重複運算並重複渲染的「全陣視覺色調 × 榮格原型群像」卡片（保留於「敘事脈絡」分頁）、移除與全牌陣整合解盤重疊的舊版 `synthesisVerdict` 段落，並將過長的內嵌卡巴拉生命之樹大卡片精簡為單列快速導覽橋接列，大幅降低主頁資訊過載。
+  - 單牌檢視器新增「單牌傾向（偏是／偏否／視條件）」徽章，並改由 `activeCard.visualSymbolism` 直接讀取色票、原型家族與逆位覺察提問，移除重複的 `TAROT_78_VISUAL_JUNG_DB` 查詢。
+
 ## [v12.64] — 塔羅牌陣使用說明卡與多問題主題選單 UI 重構 (`12.1.54`)
 
 - **結構化「牌陣使用說明卡」(`tarotHelpers.tsx`、`TarotRitualStage.tsx`)**：

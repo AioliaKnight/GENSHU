@@ -4,7 +4,7 @@ import React from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { Compass, RotateCw, ZoomIn } from "lucide-react";
 import { getTarotArtworkPath } from "@/lib/data/tarot78DB";
-import { TAROT_78_VISUAL_JUNG_DB } from "@/lib/data/tarotVisualJungDB";
+import { getCardPolarityProfile } from "@/lib/data/tarotAdvancedMeta";
 import { getCardKabbalahProfile } from "@/lib/data/kabbalahTreeDB";
 import { getCardPictorialMeta } from "@/lib/data/tarotPictorialInteractionDB";
 import type { DrawnTarotCard, TarotClarifierCard } from "@/lib/types";
@@ -46,7 +46,7 @@ export function TarotCardInspector({
     element: activeCard.element,
     isReversed: activeCard.isReversed,
   });
-  const vj = TAROT_78_VISUAL_JUNG_DB[activeCard.cardId];
+  const polarity = getCardPolarityProfile(activeCard.cardId, activeCard.isReversed, activeCard.reversalLens);
 
   return (
     <section className="antique-frame rounded-xl p-4 sm:p-5 overflow-hidden space-y-3.5">
@@ -153,6 +153,18 @@ export function TarotCardInspector({
                   className={`px-2 py-0.5 rounded-full font-bold ${EL_PILL[activeCard.element]}`}
                 >
                   {activeCard.suitLabel}
+                </span>
+                <span
+                  className={`px-2 py-0.5 rounded-full font-bold ${
+                    polarity.polarityTone === "jade"
+                      ? "pill-jade"
+                      : polarity.polarityTone === "cinnabar"
+                      ? "pill-cinnabar"
+                      : "pill-gold"
+                  }`}
+                  title={polarity.briefNote}
+                >
+                  單牌傾向：{polarity.yesNo}
                 </span>
                 <span className="px-2 py-0.5 rounded-full pill-gold font-semibold">
                   占星：{activeCard.astro}
@@ -448,26 +460,28 @@ export function TarotCardInspector({
                         </div>
                       )}
 
-                      {vj && (
-                        <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)]/70">
-                          <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--text-secondary)]">
-                            <span className="px-2 py-0.5 rounded surface-card border border-[var(--border-subtle)] font-semibold">
-                              色票氣場：{vj.palette}
-                            </span>
+                      <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)]/70">
+                        <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--text-secondary)]">
+                          <span className="px-2 py-0.5 rounded surface-card border border-[var(--border-subtle)] font-semibold">
+                            色票氣場：{activeCard.visualSymbolism.palette}
+                          </span>
+                          {activeCard.visualSymbolism.jungianFamily && (
                             <span className="px-2 py-0.5 rounded surface-card border border-[var(--border-subtle)]">
-                              原型家族：{vj.jungianFamily}
+                              原型家族：{activeCard.visualSymbolism.jungianFamily}
                             </span>
-                          </div>
-                          <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
-                            <strong className="text-[var(--text-main)]">姿態與視線焦點：</strong>
-                            {vj.gazeAndPosture}
-                          </p>
-                          <div className="rounded-lg bg-[var(--bg-reading-well)] border border-[var(--accent-gold)]/35 px-3 py-2 text-[11.5px] leading-relaxed">
-                            <strong className="tone-gold block mb-0.5">榮格自我覺察提問</strong>
-                            <span className="text-[var(--text-main)]">{vj.journalPrompt}</span>
-                          </div>
+                          )}
                         </div>
-                      )}
+                        <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                          <strong className="text-[var(--text-main)]">姿態與視線焦點：</strong>
+                          {activeCard.visualSymbolism.gazeAndPosture}
+                        </p>
+                        <div className="rounded-lg bg-[var(--bg-reading-well)] border border-[var(--accent-gold)]/35 px-3 py-2 text-[11.5px] leading-relaxed">
+                          <strong className="tone-gold block mb-0.5">榮格自我覺察提問</strong>
+                          <span className="text-[var(--text-main)]">
+                            {activeCard.visualSymbolism.journalPrompt}
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   )}
                 </div>

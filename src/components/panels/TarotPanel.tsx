@@ -6,8 +6,7 @@ import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
 import { toast } from "sonner";
 import { getTarotArtworkPath, TAROT_78_DECK } from "@/lib/data/tarot78DB";
-import { analyzeSpreadVisualAndArchetypes } from "@/lib/data/tarotVisualJungDB";
-import { analyzeKabbalahSpread, SEPHIROTH_MAP, PATH_BY_NUMBER } from "@/lib/data/kabbalahTreeDB";
+import { analyzeKabbalahSpread } from "@/lib/data/kabbalahTreeDB";
 import { analyzePictorialInteractions } from "@/lib/data/tarotPictorialInteractionDB";
 import { TarotDeckPicker, type ShuffledDeckSlot } from "./TarotDeckPicker";
 import {
@@ -1014,54 +1013,11 @@ export function TarotPanel({
                     />
                   )}
 
-                  <div className="editorial-callout callout-gold editorial-prose">
-                    {result.synthesisVerdict}
-                  </div>
-
-                  {result.cards.length >= 2 && (() => {
-                    const spreadVis = analyzeSpreadVisualAndArchetypes(
-                      result.cards.map((c) => ({
-                        cardId: c.cardId,
-                        name: c.name,
-                        isReversed: c.isReversed,
-                      }))
-                    );
-                    return (
-                      <div className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2.5 text-xs">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-bold tone-gold">
-                            全陣視覺色調 × 榮格原型群像
-                          </span>
-                          <span className="px-2 py-0.5 rounded-full text-[10.5px] font-semibold surface-elevated border border-[var(--border-subtle)] text-[var(--text-main)]">
-                            {spreadVis.dominantColorAtmosphere}
-                          </span>
-                        </div>
-                        <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
-                          {spreadVis.colorAtmosphereNote}
-                        </p>
-                        <p className="text-[12px] text-[var(--text-main)] leading-relaxed">
-                          {spreadVis.archetypeDialogue}
-                        </p>
-                        {spreadVis.recurringMotifs.length > 0 && (
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                            {spreadVis.recurringMotifs.map((m) => (
-                              <div
-                                key={m.motif}
-                                className="rounded-lg surface-elevated border border-[var(--border-subtle)] px-2.5 py-2 space-y-0.5"
-                              >
-                                <div className="text-[11px] font-bold text-[var(--accent-brand)]">
-                                  重複母題：{m.motif}（{m.count} 張：{m.cards.join("、")}）
-                                </div>
-                                <div className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
-                                  {m.insight}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })()}
+                  {!liveFullSpreadReading && (
+                    <div className="editorial-callout callout-gold editorial-prose">
+                      {result.synthesisVerdict}
+                    </div>
+                  )}
 
                   {/* Practical Yes/No Polarity + Suit Timing Velocity */}
                   {(result.yesNoSignal || result.timingEstimate) && (
@@ -1144,68 +1100,36 @@ export function TarotPanel({
                     </div>
                   )}
 
-                  {/* Integrated Kabbalah Tree of Life Spread Decoder (Inline in Summary!) */}
+                  {/* Compact Bridge to Dedicated Kabbalah Tree of Life Tab */}
                   {liveKabbalahReport && (
-                    <div className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]/75">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <Compass className="w-4 h-4 tone-brand shrink-0" />
-                          <span className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
-                            卡巴拉生命之樹・本陣能量解碼
-                          </span>
-                          <span className="pill-brand text-[10.5px]">
+                    <div className="surface-elevated rounded-xl p-3.5 sm:p-4 border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="space-y-1 min-w-0">
+                        <div className="text-xs font-bold tone-brand flex items-center gap-1.5 flex-wrap">
+                          <Compass className="w-3.5 h-3.5 shrink-0" />
+                          <span>卡巴拉生命之樹進階對照</span>
+                          <span className="pill-brand text-[10px]">
                             {liveKabbalahReport.dominantWorld.zhName} · {liveKabbalahReport.flowRoute.label}
                           </span>
                         </div>
-                        <span className="text-[11px] font-mono text-[var(--text-muted)]">
-                          數秘總和 {liveKabbalahReport.gematriaSignature.pathLettersSum + liveKabbalahReport.gematriaSignature.activeSpheresSum} · 根數 {liveKabbalahReport.gematriaSignature.combinedRoot}
-                        </span>
-                      </div>
-
-                      <div className="reading-well rounded-lg px-3.5 py-2.5 text-[12.5px] sm:text-[13px] leading-[1.8] text-[var(--text-secondary)] space-y-1.5">
-                        <p>
-                          <strong className="text-[var(--text-main)]">三柱與流向：</strong>
-                          {liveKabbalahReport.dominantPillarVerdict}；{liveKabbalahReport.flowRoute.summary}
-                        </p>
-                        <p>
-                          <strong className="text-[var(--text-main)]">盧里亞修復階段（{liveKabbalahReport.lurianic.phaseTitle}）：</strong>
-                          {liveKabbalahReport.lurianic.actionGuide}
+                        <p className="text-xs leading-[1.7] text-[var(--text-secondary)]">
+                          {liveKabbalahReport.dominantPillarVerdict}；{liveKabbalahReport.lurianic.phaseTitle}。
                         </p>
                       </div>
-
-                      <div className="flex flex-wrap gap-1.5 text-[11px]">
-                        {liveKabbalahReport.activePaths.slice(0, 4).map((pNum) => {
-                          const pDef = PATH_BY_NUMBER[pNum];
-                          return pDef ? (
-                            <span key={pNum} className="pill-gold text-[10.5px]">
-                              路徑 {pNum}・{pDef.hebrewLetter} {pDef.tarotZhName}（{SEPHIROTH_MAP[pDef.from]?.zhName}↔{SEPHIROTH_MAP[pDef.to]?.zhName}）
-                            </span>
-                          ) : null;
-                        })}
-                        {(Object.entries(liveKabbalahReport.sphereCardMap) as [keyof typeof SEPHIROTH_MAP, string[]][])
-                          .slice(0, 4)
-                          .map(([sid, names]) => (
-                            <span key={sid} className="tag-neutral text-[10.5px] px-2 py-0.5 rounded">
-                              質點 {SEPHIROTH_MAP[sid]?.number}.{SEPHIROTH_MAP[sid]?.zhName}（{names.slice(0, 2).join("／")}）
-                            </span>
-                          ))}
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                      <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-center">
                         <button
                           type="button"
                           onClick={() => setReadingTab("kabbalah")}
-                          className="px-3 py-1.5 rounded-md btn-imperial text-xs font-semibold cursor-pointer"
+                          className="px-3 py-1.5 rounded-lg btn-imperial text-xs font-semibold cursor-pointer"
                         >
-                          展開本頁 3D／2D 生命之樹視圖
+                          查看生命之樹分頁 →
                         </button>
                         {onOpenKabbalah && (
                           <button
                             type="button"
                             onClick={onOpenKabbalah}
-                            className="px-3 py-1.5 rounded-md btn-secondary text-xs font-semibold cursor-pointer"
+                            className="px-2.5 py-1.5 rounded-lg btn-secondary text-xs font-semibold cursor-pointer"
                           >
-                            在「生命之樹」對照本命與 Liber 777 →
+                            對照本命 →
                           </button>
                         )}
                       </div>

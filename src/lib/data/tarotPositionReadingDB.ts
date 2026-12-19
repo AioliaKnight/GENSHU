@@ -1,3 +1,4 @@
+import { TAROT_CHALLENGING_IDS, TAROT_STRONG_YES_IDS } from "./tarotAdvancedMeta";
 import type {
   DrawnTarotCard,
   TarotFullSpreadReading,
@@ -35,43 +36,7 @@ export type SpreadPositionArchetype =
   | "conscious_goal"
   | "hopes_and_fears";
 
-const CHALLENGING_IDS = new Set([
-  "major-12",
-  "major-13",
-  "major-15",
-  "major-16",
-  "major-18",
-  "swords-3",
-  "swords-5",
-  "swords-7",
-  "swords-8",
-  "swords-9",
-  "swords-10",
-  "cups-5",
-  "cups-7",
-  "pentacles-5",
-  "wands-5",
-  "wands-10",
-]);
-
-const HIGH_MANIFEST_IDS = new Set([
-  "major-1",
-  "major-3",
-  "major-7",
-  "major-10",
-  "major-17",
-  "major-19",
-  "major-21",
-  "wands-1",
-  "wands-6",
-  "cups-1",
-  "cups-2",
-  "cups-9",
-  "cups-10",
-  "pentacles-1",
-  "pentacles-9",
-  "pentacles-10",
-]);
+// Polarity sets unified in tarotAdvancedMeta.ts (TAROT_CHALLENGING_IDS / TAROT_STRONG_YES_IDS)
 
 function cleanPunctuation(s: string): string {
   return s
@@ -1186,8 +1151,8 @@ function buildCardNatureModifier(
   archetype: SpreadPositionArchetype,
   seedKey: string
 ): string {
-  const challenging = CHALLENGING_IDS.has(card.cardId);
-  const strong = HIGH_MANIFEST_IDS.has(card.cardId);
+  const challenging = TAROT_CHALLENGING_IDS.has(card.cardId);
+  const strong = TAROT_STRONG_YES_IDS.has(card.cardId);
   const court = isCourtCard(card.cardId);
   const isFrictionSlot =
     archetype === "obstacle_resistance" ||

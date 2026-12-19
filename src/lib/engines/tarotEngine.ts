@@ -8,6 +8,8 @@ import { buildFullSpreadReading, buildSpreadPositionReadings } from "../data/tar
 import {
   analyzeNumerologyProgression,
   analyzeSpreadVisualAndArchetypes,
+  TAROT_CHALLENGING_IDS,
+  TAROT_STRONG_YES_IDS,
   estimateTarotTiming,
   evaluateYesNoPolarity,
   getCourtCardProfile,
@@ -722,17 +724,7 @@ function analyzeCardRelations(
   };
 }
 
-const CHALLENGING_OPTION_IDS = new Set([
-  "major-12", "major-13", "major-15", "major-16", "major-18",
-  "swords-3", "swords-5", "swords-7", "swords-8", "swords-9", "swords-10",
-  "cups-5", "cups-7", "pentacles-5", "wands-5", "wands-10",
-]);
-
-const HIGH_MANIFEST_OPTION_IDS = new Set([
-  "major-1", "major-3", "major-7", "major-10", "major-17", "major-19", "major-21",
-  "wands-1", "wands-6", "cups-1", "cups-2", "cups-9", "cups-10",
-  "pentacles-1", "pentacles-9", "pentacles-10",
-]);
+// Polarity sets unified in tarotAdvancedMeta.ts (TAROT_CHALLENGING_IDS / TAROT_STRONG_YES_IDS)
 
 function matchesUserXiYong(tarotEl: TarotElement, xiYong?: ElementName[]): boolean {
   if (!xiYong || xiYong.length === 0) return false;
@@ -812,8 +804,8 @@ export function evaluateChoiceComparison(
   ): { score: number; tags: string[]; summary: string } => {
     let score = 60;
     const tags: string[] = [];
-    const isChallenging = CHALLENGING_OPTION_IDS.has(opt.cardId);
-    const isStrong = HIGH_MANIFEST_OPTION_IDS.has(opt.cardId);
+    const isChallenging = TAROT_CHALLENGING_IDS.has(opt.cardId);
+    const isStrong = TAROT_STRONG_YES_IDS.has(opt.cardId);
     const isReliefRev = opt.isReversed && opt.reversalLens === "解脫翻轉";
 
     if (isChallenging) {
@@ -868,8 +860,8 @@ export function evaluateChoiceComparison(
     // Apply any Clarifier cards drawn specifically for this Option!
     const optClarifiers = clarifiers.filter((cl) => cl.targetPositionIndex === targetIdx);
     for (const cl of optClarifiers) {
-      const clChallenging = CHALLENGING_OPTION_IDS.has(cl.cardId);
-      const clStrong = HIGH_MANIFEST_OPTION_IDS.has(cl.cardId);
+      const clChallenging = TAROT_CHALLENGING_IDS.has(cl.cardId);
+      const clStrong = TAROT_STRONG_YES_IDS.has(cl.cardId);
       const clDig = evaluateElementalDignity(opt.element, cl.element);
       let delta = 0;
       if (clChallenging) delta += cl.isReversed ? 4 : -10;

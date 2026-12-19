@@ -17,16 +17,15 @@ import type {
 export { analyzeSpreadVisualAndArchetypes, TAROT_78_VISUAL_JUNG_DB };
 
 /**
- * Tarot Master v5.5 — Multi-Skill Advanced Metadata Module
- * Synthesizes 12+ GitHub open-source Tarot skills & engines:
+ * Tarot Master v6.0 — Unified Single-Source Tarot Metadata & Polarity Module
+ * Synthesizes verified open-source Tarot datasets & GitHub schemas:
+ * - skorykh-work/tarot-card-meanings (Nightarot 78 RWS flat schema & practical advice model)
+ * - Tarotoo-com/tarotoo-tarot-dataset (per-card upright/reversed Yes/No polarity anchored to Waite 1911 & Book T)
+ * - secondwindlimited/tarovia-tarot-card-meanings & dariusk/corpora (bilingual RWS & light/shadow polarity)
+ * - krates98/tarotcardapi & LindseyB/tarot-api (clean upright/reversed keyword separation)
  * - sidtheone/tarot-skills (22 Major Arcana Meta-Thinking cognitive bias breakers)
  * - gokimedia/claude-skill-tarot & @deckaura/tarot-mcp-server (Yes/No polarity + spread matching)
  * - ctrlaltjakub/Toth-Tarot-Handbook (Golden Dawn suit velocity & Decan timing windows)
- * - YuanZHAO321/tarot-waite.skill & daman-ovo-0404/tarot-skill (Gender-neutral 16 Court Card 4-tier decoder)
- * - SemantikosLab/semantikoslab-tarot & henryperkins/tarot (RWS Visual Iconography & Jungian Archetypes)
- * - King7D/Tarot & julianduque/tarot-arcana (Minor Arcana 1–10 Numerological Lifecycle Progression)
- * - alrex5401/claude-tarot (Physical-Deck Human-Drawn Intake workflow)
- * - trailofbits/skills & benbenzhangai/claude-tarot-skill (Guided Question Reframing & Tarot Journal Prompts)
  */
 
 // 1. 22 Major Arcana Meta-Thinking Bias Breakers (inspired by sidtheone/tarot-skills)
@@ -119,23 +118,111 @@ export function getCourtCardProfile(def: TarotCardDef): TarotCourtProfile | unde
   };
 }
 
-// 3. Modern Practical Yes/No Polarity Evaluator (inspired by @deckaura/tarot-mcp-server)
-const STRONG_YES_IDS = new Set([
+// 3. Single Source of Truth: Card Polarity & Yes/No Registry
+// Unified across tarotEngine.ts, tarotPositionReadingDB.ts, and TarotCardInspector.tsx
+// (inspired by Tarotoo-com/tarotoo-tarot-dataset & @deckaura/tarot-mcp-server)
+export const TAROT_STRONG_YES_IDS = new Set([
   "major-1", "major-3", "major-6", "major-7", "major-8", "major-10", "major-17", "major-19", "major-21",
   "wands-1", "wands-3", "wands-4", "wands-6", "cups-1", "cups-2", "cups-9", "cups-10",
   "pentacles-1", "pentacles-3", "pentacles-9", "pentacles-10", "swords-1",
 ]);
 
-const CLEAR_NO_IDS = new Set([
+export const TAROT_CLEAR_NO_IDS = new Set([
   "major-15", "major-16", "major-18",
   "swords-3", "swords-5", "swords-7", "swords-8", "swords-9", "swords-10",
   "cups-5", "pentacles-5", "wands-10",
 ]);
 
-const MAYBE_WAIT_IDS = new Set([
+export const TAROT_CHALLENGING_IDS = new Set([
+  ...TAROT_CLEAR_NO_IDS,
+  "major-12", "major-13", "cups-7", "wands-5",
+]);
+
+export const TAROT_MAYBE_WAIT_IDS = new Set([
   "major-2", "major-9", "major-11", "major-12", "major-14",
   "swords-2", "swords-4", "cups-4", "cups-7", "pentacles-2", "pentacles-7", "wands-2",
 ]);
+
+export interface TarotCardPolarityProfile {
+  yesNo: "偏是 Yes" | "偏否 No" | "視條件 Maybe";
+  polarityTone: "jade" | "cinnabar" | "gold";
+  isHighManifest: boolean;
+  isChallenging: boolean;
+  briefNote: string;
+}
+
+export function getCardPolarityProfile(
+  cardId: string,
+  isReversed: boolean,
+  reversalLens?: string
+): TarotCardPolarityProfile {
+  const isHighManifest = TAROT_STRONG_YES_IDS.has(cardId);
+  const isClearNo = TAROT_CLEAR_NO_IDS.has(cardId);
+  const isChallenging = TAROT_CHALLENGING_IDS.has(cardId);
+  const isMaybe = TAROT_MAYBE_WAIT_IDS.has(cardId);
+  const isReliefRev = isReversed && reversalLens === "解脫翻轉";
+
+  if (isHighManifest) {
+    return isReversed
+      ? {
+          yesNo: "視條件 Maybe",
+          polarityTone: "gold",
+          isHighManifest,
+          isChallenging,
+          briefNote: "底牌條件佳，但逆位代表進度延遲或需先補齊關鍵細節",
+        }
+      : {
+          yesNo: "偏是 Yes",
+          polarityTone: "jade",
+          isHighManifest,
+          isChallenging,
+          briefNote: "顯化度高、順勢推進勝率明確",
+        };
+  }
+  if (isClearNo) {
+    return isReliefRev
+      ? {
+          yesNo: "視條件 Maybe",
+          polarityTone: "gold",
+          isHighManifest,
+          isChallenging,
+          briefNote: "逆位觸底轉鬆，阻力正逐步解除，調整條件後可重估",
+        }
+      : {
+          yesNo: "偏否 No",
+          polarityTone: "cinnabar",
+          isHighManifest,
+          isChallenging,
+          briefNote: "阻力或耗損訊號偏強，建議先暫緩或設好停損邊界",
+        };
+  }
+  if (isMaybe) {
+    return {
+      yesNo: "視條件 Maybe",
+      polarityTone: "gold",
+      isHighManifest,
+      isChallenging,
+      briefNote: isReversed
+        ? "資訊未明或心態猶豫，不宜倉促拍板"
+        : "局勢仍在權衡醞釀，結果取決於後續主動動作",
+    };
+  }
+  return isReversed
+    ? {
+        yesNo: "偏否 No",
+        polarityTone: "cinnabar",
+        isHighManifest,
+        isChallenging,
+        briefNote: "能量受阻或節奏不順，宜先釐清卡點再推進",
+      }
+    : {
+        yesNo: "偏是 Yes",
+        polarityTone: "jade",
+        isHighManifest,
+        isChallenging,
+        briefNote: "走勢正向平穩，按節奏落實即可見進展",
+      };
+}
 
 export function evaluateYesNoPolarity(
   finalCard: DrawnTarotCard,
@@ -144,9 +231,9 @@ export function evaluateYesNoPolarity(
   let score = 0;
   const scoreCard = (c: DrawnTarotCard, weight: number) => {
     const isReliefRev = c.isReversed && c.reversalLens === "解脫翻轉";
-    if (STRONG_YES_IDS.has(c.cardId)) score += (c.isReversed ? -0.4 : 1.5) * weight;
-    else if (CLEAR_NO_IDS.has(c.cardId)) score += (isReliefRev ? 0.5 : -1.5) * weight;
-    else if (MAYBE_WAIT_IDS.has(c.cardId)) score += (c.isReversed ? -0.3 : 0.1) * weight;
+    if (TAROT_STRONG_YES_IDS.has(c.cardId)) score += (c.isReversed ? -0.4 : 1.5) * weight;
+    else if (TAROT_CLEAR_NO_IDS.has(c.cardId)) score += (isReliefRev ? 0.5 : -1.5) * weight;
+    else if (TAROT_MAYBE_WAIT_IDS.has(c.cardId)) score += (c.isReversed ? -0.3 : 0.1) * weight;
     else score += (c.isReversed ? -0.6 : 0.7) * weight;
   };
 
@@ -237,63 +324,63 @@ export function recommendTarotSpread(question: string): {
   if (/還是|或者|二選一|選項\s*[abAB]|留任|跳槽|哪個好|vs|VS|要.*不要/.test(q)) {
     return {
       spreadId: "choice_two",
-      spreadName: "二選一抉擇陣（5張・雙路徑元素尊貴）",
-      reason: "屬於兩難比較題型，最適合用 A/B 雙路徑量化對照",
+      spreadName: "二選一抉擇陣（5 張）",
+      reason: "適合兩個選項猶豫不決時，直接並排比較 A 與 B 的走勢",
     };
   }
   if (/阻力|助力|十字|全面|卡在哪|核心問題|怎麼破局/.test(q)) {
     return {
       spreadId: "simple_cross",
-      spreadName: "五張小十字陣（5張・雙路徑元素尊貴）",
-      reason: "屬於阻助與破局分析，契合黃金黎明橫縱雙路徑十字陣",
+      spreadName: "五牌十字陣（5 張）",
+      reason: "適合想找出真正卡點、看清誰能幫忙與怎麼破局",
     };
   }
   if (/感情|愛情|對象|伴侶|喜歡|復合|曖昧|婚姻|合夥人|關係/.test(q)) {
     return {
       spreadId: "love_bond",
-      spreadName: "關係合拍深度陣（5張）",
-      reason: "屬於雙向關係議題，可同時映照雙方狀態與核心課題",
+      spreadName: "感情與關係陣（5 張）",
+      reason: "適合同時看自己與對方的真實想法、相處互動與後續發展",
     };
   }
   if (/工作|事業|轉職|創業|升遷|財運|專案|業績|加薪|副業|學業|考試/.test(q)) {
     return {
       spreadId: "career_wealth",
-      spreadName: "事業與現實突破陣（5張）",
-      reason: "屬於工作、學業與現實規劃主題，精準拆解根基、阻力、資源與策略",
+      spreadName: "工作與事業陣（5 張）",
+      reason: "適合拆解目前條件、眼前阻力、可用資源與下一步具體做法",
     };
   }
   if (/內耗|焦慮|陰影|盲點|害怕|為什麼總是|卡關|療癒|自我/.test(q)) {
     return {
       spreadId: "shadow_work",
-      spreadName: "陰影療癒探索陣（4張）",
-      reason: "屬於內在覺察議題，適合從面具直探潛意識金礦",
+      spreadName: "內在盲點探索（4 張）",
+      reason: "適合在焦慮內耗時，看清外在表現背後的真實需求與解方",
     };
   }
   if (/長期|一年|全年|深度|全景|大局|未來一年|人生/.test(q)) {
     return {
       spreadId: "celtic_cross",
-      spreadName: "凱爾特十字全景陣（10張）",
-      reason: "屬於長線全景議題，建議展開十牌凱爾特完整格局",
+      spreadName: "凱爾特十字深度陣（10 張）",
+      reason: "適合人生轉折或長期大事，一次看清內外環境與最終走向",
     };
   }
   if (/滿月|新月|這個月|本月|週期|斷捨離/.test(q)) {
     return {
       spreadId: "moon_cycle",
-      spreadName: "月相週期陣（4張）",
-      reason: "屬於月度節奏議題，對應播種、推進、顯化與釋放",
+      spreadName: "本月節奏指引（4 張）",
+      reason: "適合規劃這個月的起步重點、收穫方向與該放下的消耗",
     };
   }
   if (/今天|今日|馬上|能不能|可不可以|會不會/.test(q)) {
     return {
       spreadId: "single",
-      spreadName: "單牌指引・當下速占",
-      reason: "屬於單一即時提問，抽 1 張核心牌即可俐落定調",
+      spreadName: "單牌速占（1 張）",
+      reason: "適合單一即時問題，抽 1 張牌快速抓出當下重點",
     };
   }
   return {
     spreadId: "three_time",
-    spreadName: "聖三角時間流（3張・元素尊貴）",
-    reason: "適合用經典過去→現在→未來三元組與黃金黎明元素尊貴判讀",
+    spreadName: "三牌時間流（3 張）",
+    reason: "適合用過去、現在、未來三張牌看清整件事的來龍去脈",
   };
 }
 
