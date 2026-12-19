@@ -801,7 +801,7 @@ export function RitualOnboardingClient() {
 
         {/* Minimal Sticky Top Bar with Four-Seal Progress Ribbon */}
         <header className="relative z-20 pt-[env(safe-area-inset-top)]">
-          <div className="max-w-lg mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          <div className="max-w-lg mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
             {phase === "wizard" && step > 0 ? (
               <button
                 type="button"

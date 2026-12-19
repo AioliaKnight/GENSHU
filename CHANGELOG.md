@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.100] - 2026-12-20
+### Cross-Page Top Navigation Unification & Brand Consistency (`SiteMasthead`)
+- **New `src/components/layout/SiteMasthead.tsx`**: Centralized Song-edition sticky gallery header shell standardizing height (`h-14 sm:h-16`), top `header-brand-hairline`, frosted backdrop (`bg-[var(--bg-page)]/92 backdrop-blur-xl`), scroll-aware `data-scrolled` elevation, unified `rounded-xl` action controls, segmented center nav track (`MASTHEAD_NAV_TRACK_CLASS`), and shared `CORE_STUDIO_QUICK_LINKS` (總論 / 八字 / 紫微 / 星盤 / 塔羅 / 合盤 / 活盤).
+- **Unified All 7 Route Headers**: Migrated `StudioHeader` (`/[module]`), `AppHomeClient` (`/home`), `LandingPageClient` (`/`), `BrandPageClient` (`/brand`), and `LegalPageShell` (`/privacy`, `/terms`, `/support`) onto `SiteMasthead` with `BrandLockup size="md"` and far-right anchored `TaijiThemeToggle`; aligned `LoginScreenClient` (`/login`) and `RitualOnboardingClient` (`/onboarding`) to matching height, brand hairline, and `rounded-xl` button geometry.
+
 ## [v12.99] - 2026-12-20
 ### Living-Chart Lab Full UI/UX Redesign & Interactive Beginner Onboarding
 - **New `LivingChartOnboardingGuide.tsx`**: Added a 4-step interactive walkthrough (認識活盤 → 每日 15 秒微驗證 → 40 題心理校準 → 路線模擬) paired with a live 2-minute quickstart checklist and progress bar. Auto-opens on first visit for brand-new users (`genshu_living_onboarding_v1`) and remains re-openable anytime from the top workspace nav.

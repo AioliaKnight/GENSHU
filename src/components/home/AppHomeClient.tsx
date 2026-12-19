@@ -26,6 +26,13 @@ import {
 } from "lucide-react";
 import { BrandEmblem, BrandLockup, SongColophonRule } from "@/components/common/BrandEmblem";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
+import {
+  CORE_STUDIO_QUICK_LINKS,
+  MASTHEAD_NAV_ITEM_BASE,
+  MASTHEAD_NAV_ITEM_IDLE,
+  MASTHEAD_NAV_TRACK_CLASS,
+  SiteMasthead,
+} from "@/components/layout/SiteMasthead";
 import { DESKTOP_TABS, MobileBottomNav, NAV_GROUPS, type TabKey } from "@/components/layout/MobileBottomNav";
 import { getPathForTab } from "@/lib/seoRoutes";
 import {
@@ -854,40 +861,40 @@ export function AppHomeClient() {
   return (
     <div className={isYin ? "theme-ink min-h-[100dvh]" : "min-h-[100dvh]"}>
       <div className="min-h-[100dvh] flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] relative overflow-x-clip pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-10">
-        {/* Unified Sticky App & Studio Navigation Bar */}
-        <header className="header-gallery sticky top-0 z-30 isolate pt-[env(safe-area-inset-top)] border-b border-[var(--border-subtle)]/80 bg-[var(--bg-page)]/92 backdrop-blur-xl">
-          <div className="header-brand-hairline w-full" aria-hidden="true" />
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
+        {/* Unified Song-Edition Brand Masthead */}
+        <SiteMasthead
+          maxWidthClass="max-w-5xl"
+          zIndexClass="z-30"
+          left={
             <Link href="/home" className="flex items-center min-w-0 shrink-0">
-              <BrandLockup size="sm" variant="seal" interactive />
+              <BrandLockup size="md" variant="seal" interactive />
             </Link>
-
-            {/* Desktop Unified Studio Quick Links (Bridges APP Home & Standard Web Version) */}
+          }
+          center={
             <nav
               aria-label="桌面精選專館導覽"
-              className="hidden lg:flex items-center gap-1 min-w-0"
+              className={`hidden lg:flex ${MASTHEAD_NAV_TRACK_CLASS}`}
             >
-              {[
-                { href: "/overview", label: "總論" },
-                { href: "/bazi", label: "八字" },
-                { href: "/ziwei", label: "紫微" },
-                { href: "/natal", label: "星盤" },
-                { href: "/tarot", label: "塔羅" },
-                { href: "/compat", label: "合盤" },
-                { href: "/", label: "產品介紹" },
-                { href: "/brand", label: "品牌介紹" },
-              ].map((navItem) => (
+              {CORE_STUDIO_QUICK_LINKS.map((navItem) => (
                 <Link
                   key={navItem.href}
                   href={navItem.href}
-                  className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] transition-colors whitespace-nowrap"
+                  className={`${MASTHEAD_NAV_ITEM_BASE} ${MASTHEAD_NAV_ITEM_IDLE}`}
                 >
                   {navItem.label}
                 </Link>
               ))}
+              <span className="h-3.5 w-px bg-[var(--border-subtle)] mx-0.5 shrink-0" aria-hidden="true" />
+              <Link
+                href="/brand"
+                className={`${MASTHEAD_NAV_ITEM_BASE} ${MASTHEAD_NAV_ITEM_IDLE}`}
+              >
+                品牌
+              </Link>
             </nav>
-
-            <div className="flex items-center gap-1.5 shrink-0">
+          }
+          right={
+            <>
               <m.button
                 type="button"
                 whileTap={prefersReduced ? undefined : { scale: 0.94 }}
@@ -933,9 +940,9 @@ export function AppHomeClient() {
               />
 
               <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
-            </div>
-          </div>
-        </header>
+            </>
+          }
+        />
 
         <main
           id="main-content"

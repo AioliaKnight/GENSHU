@@ -363,17 +363,20 @@ export function LoginScreenClient() {
         {/* Serene Ambient Ink Backdrop */}
         <CelestialArchivalBackdrop motif="sumi" className="opacity-28" />
 
-        {/* Whisper-Quiet Top Bar */}
-        <header className="relative z-20 pt-[max(1rem,env(safe-area-inset-top))] px-5 sm:px-8 flex items-center justify-between">
-          <Link
-            href={homeHref}
-            className="min-h-[38px] px-3 py-1.5 rounded-full surface-card/80 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center gap-1.5 transition-colors"
-          >
-            <Home className="w-3.5 h-3.5 tone-brand" />
-            <span>{isAppContext ? "APP 首頁" : "產品介紹"}</span>
-          </Link>
+        {/* Top Brand Hairline + Whisper-Quiet Masthead */}
+        <div className="header-brand-hairline w-full relative z-20" aria-hidden="true" />
+        <header className="relative z-20 pt-[env(safe-area-inset-top)]">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+            <Link
+              href={homeHref}
+              className="min-h-[36px] px-3 py-1.5 rounded-xl surface-card border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center gap-1.5 transition-colors btn-tactile"
+            >
+              <Home className="w-3.5 h-3.5 tone-gold" />
+              <span>{isAppContext ? "APP 首頁" : "產品介紹"}</span>
+            </Link>
 
-          <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
+            <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
+          </div>
         </header>
 
         {/* Centered Visual Stage */}

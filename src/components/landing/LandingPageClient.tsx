@@ -10,6 +10,13 @@ import {
   type QuickBirthPreviewSnapshot,
 } from "@/components/common/birth-profile/QuickBirthChartBar";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
+import {
+  MASTHEAD_NAV_ITEM_ACTIVE,
+  MASTHEAD_NAV_ITEM_BASE,
+  MASTHEAD_NAV_ITEM_IDLE,
+  MASTHEAD_NAV_TRACK_CLASS,
+  SiteMasthead,
+} from "@/components/layout/SiteMasthead";
 import { NAV_GROUPS } from "@/components/layout/MobileBottomNav";
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { SUB_BRAND_KILN_PALETTE } from "@/lib/palette";
@@ -311,17 +318,19 @@ export function LandingPageClient() {
 
   return (
     <div id="top" className="min-h-[100dvh] flex flex-col relative">
-      {/* 1. Minimal Architectural Gallery Header */}
-      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)]/80 bg-[var(--bg-page)]/88 backdrop-blur-xl">
-        <div className="header-brand-hairline w-full" aria-hidden="true" />
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3 xl:gap-4">
+      {/* 1. Unified Song-Edition Brand Masthead */}
+      <SiteMasthead
+        maxWidthClass="max-w-6xl"
+        zIndexClass="z-40"
+        left={
           <Link href="/" className="flex items-center shrink-0 group">
             <BrandLockup size="md" variant="seal" interactive />
           </Link>
-
+        }
+        center={
           <nav
             aria-label="首頁區塊導覽"
-            className="hidden lg:flex items-center gap-4 xl:gap-5 text-[12px] font-medium tracking-[0.04em] xl:tracking-[0.05em] text-[var(--text-muted)] shrink-0"
+            className={`hidden lg:flex ${MASTHEAD_NAV_TRACK_CLASS}`}
           >
             {(
               [
@@ -338,33 +347,32 @@ export function LandingPageClient() {
                   key={navItem.id}
                   href={`#${navItem.id}`}
                   aria-current={isActive ? "location" : undefined}
-                  className={`relative py-1 whitespace-nowrap shrink-0 transition-colors ${
-                    isActive
-                      ? "tone-brand font-semibold after:content-[''] after:absolute after:inset-x-0 after:-bottom-1 after:h-[1.5px] after:rounded-full after:bg-[var(--accent-brand)]"
-                      : "hover:text-[var(--text-main)]"
+                  className={`${MASTHEAD_NAV_ITEM_BASE} ${
+                    isActive ? MASTHEAD_NAV_ITEM_ACTIVE : MASTHEAD_NAV_ITEM_IDLE
                   }`}
                 >
                   {navItem.label}
                 </a>
               );
             })}
-            <span className="h-3.5 w-px bg-[var(--border-subtle)] shrink-0" aria-hidden="true" />
+            <span className="h-3.5 w-px bg-[var(--border-subtle)] mx-0.5 shrink-0" aria-hidden="true" />
             <Link
               href="/brand"
-              className="py-1 text-[var(--text-secondary)] hover:text-[var(--text-main)] font-semibold transition-colors whitespace-nowrap shrink-0"
+              className={`${MASTHEAD_NAV_ITEM_BASE} ${MASTHEAD_NAV_ITEM_IDLE}`}
             >
               品牌介紹
             </Link>
           </nav>
-
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        }
+        right={
+          <>
             <Link
               href="/home"
               aria-label="前往 APP 首頁"
               title="前往 APP 首頁"
-              className="inline-flex min-h-[36px] items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/80 xl:border-transparent transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[36px] items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/80 xl:border-transparent transition-colors btn-tactile whitespace-nowrap shrink-0"
             >
-              <Home className="w-3.5 h-3.5 tone-brand shrink-0" />
+              <Home className="w-3.5 h-3.5 tone-gold shrink-0" />
               <span className="xl:hidden">APP</span>
               <span className="hidden xl:inline">APP 首頁</span>
             </Link>
@@ -376,17 +384,17 @@ export function LandingPageClient() {
               variant="pill"
               compactNameBelowXl
             />
-            <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
             <Link
               href={hasSavedProfile ? "/overview" : "/onboarding"}
-              className="hidden sm:inline-flex btn-imperial btn-tactile px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold items-center gap-1.5 whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex min-h-[36px] btn-imperial btn-tactile px-3.5 sm:px-4 py-1.5 rounded-xl text-xs font-semibold items-center gap-1.5 whitespace-nowrap shrink-0"
             >
               <span>{hasSavedProfile ? "回到我的命盤" : "開始開卷"}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
-          </div>
-        </div>
-      </header>
+            <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
+          </>
+        }
+      />
 
       <main id="main-content" className="flex-1">
         {/* 2. Studio-Aligned Xuan-Paper & Armillary Hero */}

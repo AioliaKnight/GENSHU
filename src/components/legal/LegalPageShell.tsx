@@ -5,6 +5,13 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, FileText, HelpCircle, ShieldCheck } from "lucide-react";
 import { BrandEmblem, BrandLockup, SongColophonRule, SongHankoStamp } from "@/components/common/BrandEmblem";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
+import {
+  MASTHEAD_NAV_ITEM_ACTIVE,
+  MASTHEAD_NAV_ITEM_BASE,
+  MASTHEAD_NAV_ITEM_IDLE,
+  MASTHEAD_NAV_TRACK_CLASS,
+  SiteMasthead,
+} from "@/components/layout/SiteMasthead";
 import { LEGAL_META } from "@/lib/legal";
 import { STORAGE_KEYS } from "@/lib/storage";
 
@@ -57,26 +64,47 @@ export function LegalPageShell({
 
   return (
     <div className="min-h-[100dvh] flex flex-col relative">
-      {/* Top Song-Edition Architectural Header */}
-      <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/92 backdrop-blur-xl no-print">
-        <div className="header-brand-hairline w-full" aria-hidden="true" />
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+      {/* Unified Song-Edition Brand Masthead */}
+      <SiteMasthead
+        maxWidthClass="max-w-4xl"
+        zIndexClass="z-30"
+        left={
           <Link href="/" className="flex items-center min-w-0 group" title="返回 GENSHU · 玄樞產品介紹">
             <BrandLockup size="md" variant="seal" interactive />
           </Link>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
+        }
+        center={
+          <nav aria-label="法務與支援文件導覽" className={`hidden md:flex ${MASTHEAD_NAV_TRACK_CLASS}`}>
+            {LEGAL_NAV.map(({ key, href, label }) => {
+              const active = key === activePage;
+              return (
+                <Link
+                  key={key}
+                  href={href}
+                  aria-current={active ? "page" : undefined}
+                  className={`${MASTHEAD_NAV_ITEM_BASE} ${
+                    active ? MASTHEAD_NAV_ITEM_ACTIVE : MASTHEAD_NAV_ITEM_IDLE
+                  }`}
+                >
+                  {label}
+                </Link>
+              );
+            })}
+          </nav>
+        }
+        right={
+          <>
             <Link
               href="/home"
-              className="min-h-[40px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl btn-imperial btn-tactile text-xs font-semibold inline-flex items-center gap-1.5"
+              className="min-h-[36px] px-3.5 py-1.5 rounded-xl btn-imperial btn-tactile text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
             >
               <span>APP 首頁</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
-          </div>
-        </div>
-      </header>
+            <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
+          </>
+        }
+      />
 
       <main id="main-content" className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
         {/* Back link & Legal Sub-Navigation */}

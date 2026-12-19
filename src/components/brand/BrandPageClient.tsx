@@ -4,6 +4,13 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { BrandEmblem, BrandLockup, CelestialArchivalBackdrop, SongColophonRule } from "@/components/common/BrandEmblem";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
+import {
+  MASTHEAD_NAV_ITEM_ACTIVE,
+  MASTHEAD_NAV_ITEM_BASE,
+  MASTHEAD_NAV_ITEM_IDLE,
+  MASTHEAD_NAV_TRACK_CLASS,
+  SiteMasthead,
+} from "@/components/layout/SiteMasthead";
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { GENSHU_MASCOT_TRIO, type MascotId } from "@/lib/mascot/genshuTrioProfile";
@@ -103,22 +110,24 @@ export function BrandPageClient() {
 
   return (
     <div id="top" className="min-h-[100dvh] flex flex-col relative bg-[var(--bg-page)] text-[var(--text-main)]">
-      {/* 1. Dedicated Brand Page Header */}
-      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)]/80 bg-[var(--bg-page)]/92 backdrop-blur-xl">
-        <div className="header-brand-hairline w-full" aria-hidden="true" />
-        <div className="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
-          <div className="flex items-center gap-2.5 min-w-0 shrink-0">
+      {/* 1. Unified Song-Edition Brand Masthead */}
+      <SiteMasthead
+        maxWidthClass="max-w-6xl"
+        zIndexClass="z-40"
+        left={
+          <>
             <Link href="/" className="flex items-center shrink-0 group">
               <BrandLockup size="md" variant="seal" interactive />
             </Link>
-            <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold pill-gold whitespace-nowrap">
+            <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-bold pill-gold whitespace-nowrap">
               品牌介紹
             </span>
-          </div>
-
+          </>
+        }
+        center={
           <nav
             aria-label="品牌介紹章節導覽"
-            className="hidden lg:flex items-center gap-5 text-[12px] font-medium tracking-[0.06em] text-[var(--text-muted)]"
+            className={`hidden lg:flex ${MASTHEAD_NAV_TRACK_CLASS}`}
           >
             {BRAND_SECTIONS.map((sec) => {
               const isActive = activeSection === sec.id;
@@ -127,10 +136,8 @@ export function BrandPageClient() {
                   key={sec.id}
                   href={`#${sec.id}`}
                   aria-current={isActive ? "location" : undefined}
-                  className={`relative py-1 transition-colors whitespace-nowrap ${
-                    isActive
-                      ? "tone-brand font-semibold after:content-[''] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:rounded-full after:bg-[var(--accent-brand)]"
-                      : "hover:text-[var(--text-main)]"
+                  className={`${MASTHEAD_NAV_ITEM_BASE} ${
+                    isActive ? MASTHEAD_NAV_ITEM_ACTIVE : MASTHEAD_NAV_ITEM_IDLE
                   }`}
                 >
                   {sec.label}
@@ -138,11 +145,12 @@ export function BrandPageClient() {
               );
             })}
           </nav>
-
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        }
+        right={
+          <>
             <Link
               href="/"
-              className="hidden sm:inline-flex min-h-[36px] items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/80 transition-colors whitespace-nowrap"
+              className="hidden sm:inline-flex min-h-[36px] items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)]/80 transition-colors btn-tactile whitespace-nowrap"
             >
               <Layers className="w-3.5 h-3.5 tone-gold shrink-0" />
               <span>產品介紹</span>
@@ -151,16 +159,16 @@ export function BrandPageClient() {
               href="/home"
               aria-label="前往 APP 首頁"
               title="前往 APP 首頁"
-              className="inline-flex min-h-[36px] items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold btn-imperial whitespace-nowrap"
+              className="inline-flex min-h-[36px] items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold btn-imperial btn-tactile whitespace-nowrap"
             >
               <Home className="w-3.5 h-3.5 shrink-0" />
               <span className="sm:hidden">APP</span>
               <span className="hidden sm:inline">APP 首頁</span>
             </Link>
             <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
-          </div>
-        </div>
-      </header>
+          </>
+        }
+      />
 
       <main className="flex-1">
         {/* 2. Brand Manifesto Hero */}
