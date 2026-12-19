@@ -176,7 +176,7 @@ export function GlossaryVaultTab({
           </div>
           <div className="flex items-center gap-1.5 flex-wrap">
             <span
-              className={`text-[10.5px] px-2.5 py-0.5 rounded-full font-bold ${
+              className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${
                 vaultHealth?.idbAvailable ? "pill-jade" : "pill-gold"
               }`}
             >
@@ -226,7 +226,7 @@ export function GlossaryVaultTab({
             ["六爻紀錄", vaultStats?.liuyaoRecords ?? 0],
           ].map(([lbl, cnt]) => (
             <div key={lbl as string} className="surface-elevated rounded-xl p-2.5">
-              <div className="text-[10px] text-[var(--text-muted)]">{lbl}</div>
+              <div className="text-[11.5px] text-[var(--text-muted)]">{lbl}</div>
               <div className="font-mono text-base font-bold tone-gold mt-0.5">{cnt}</div>
             </div>
           ))}
@@ -253,7 +253,7 @@ export function GlossaryVaultTab({
             <button
               type="button"
               onClick={() => setImportMode("merge")}
-              className={`px-2 py-1 rounded-lg text-[10.5px] font-bold cursor-pointer ${
+              className={`px-2 py-1 rounded-lg text-xs font-bold cursor-pointer ${
                 importMode === "merge" ? "pill-jade" : "text-[var(--text-muted)]"
               }`}
             >
@@ -262,7 +262,7 @@ export function GlossaryVaultTab({
             <button
               type="button"
               onClick={() => setImportMode("overwrite")}
-              className={`px-2 py-1 rounded-lg text-[10.5px] font-bold cursor-pointer ${
+              className={`px-2 py-1 rounded-lg text-xs font-bold cursor-pointer ${
                 importMode === "overwrite" ? "pill-gold" : "text-[var(--text-muted)]"
               }`}
             >
@@ -318,7 +318,7 @@ export function GlossaryVaultTab({
                 key={k}
                 type="button"
                 onClick={() => setLogKindFilter(k)}
-                className={`px-2 py-1 rounded-lg text-[10.5px] font-bold cursor-pointer ${
+                className={`px-2 py-1 rounded-lg text-xs font-bold cursor-pointer ${
                   logKindFilter === k ? "btn-imperial" : "surface-card text-[var(--text-muted)]"
                 }`}
               >
@@ -369,13 +369,13 @@ export function GlossaryVaultTab({
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 min-w-0">
-                      <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold shrink-0 ${pill}`}>
+                      <span className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold shrink-0 ${pill}`}>
                         {badgeTxt}
                       </span>
                       <span className="font-bold truncate">{item.title}</span>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="text-[10px] font-mono text-[var(--text-muted)]">{item.createdAt}</span>
+                      <span className="text-[11.5px] font-mono text-[var(--text-muted)]">{item.createdAt}</span>
                       <button
                         type="button"
                         onClick={() => handleDeleteLogItem(item)}
@@ -390,12 +390,12 @@ export function GlossaryVaultTab({
                     問：{item.question}
                   </div>
                   {item.summary && (
-                    <div className="text-[10.5px] text-[var(--text-muted)] line-clamp-2">
+                    <div className="text-xs text-[var(--text-muted)] line-clamp-2">
                       {item.summary}
                     </div>
                   )}
                   {item.note && (
-                    <div className="text-[10.5px] px-2.5 py-1 rounded-lg surface-elevated tone-gold">
+                    <div className="text-xs px-2.5 py-1 rounded-lg surface-elevated tone-gold">
                       ✎ 覺察筆記：{item.note}
                     </div>
                   )}
@@ -412,7 +412,7 @@ export function GlossaryVaultTab({
           <span>
             內建 {tableCount} 座結構化典籍資料庫總覽（{totalRecordCount.toLocaleString()} 筆條目 ＋ {kangxiCharCount.toLocaleString()}+ 康熙實查字）
           </span>
-          <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+          <span className="text-xs font-mono text-[var(--text-muted)]">
             {KB_MANIFEST.dbFileCount} 模組 · {KB_MANIFEST.totalKb} KB · 同步 {(metaData?.catalogSyncedAt ?? KB_MANIFEST.syncedAt).slice(0, 10)}
           </span>
         </div>
@@ -425,7 +425,7 @@ export function GlossaryVaultTab({
                     key={dom}
                     type="button"
                     onClick={() => setKbDomainFilter(dom)}
-                    className={`px-2 py-0.5 rounded-full text-[10.5px] font-semibold cursor-pointer transition-colors ${
+                    className={`px-2 py-0.5 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
                       kbDomainFilter === dom
                         ? "pill-cinnabar font-bold"
                         : "surface-card text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -449,7 +449,7 @@ export function GlossaryVaultTab({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {filteredKbTables.map((tb) => (
                 <div key={tb.key} className="surface-card rounded-xl p-2.5 space-y-0.5 border border-[var(--border-subtle)]">
-                  <div className="text-[10px] text-[var(--text-muted)] truncate">{tb.domain}</div>
+                  <div className="text-[11.5px] text-[var(--text-muted)] truncate">{tb.domain}</div>
                   <div className="font-bold truncate" title={tb.label}>{tb.label}</div>
                   <div className="font-mono text-xs font-bold tone-cinnabar tabular-nums">{tb.count} 筆</div>
                 </div>
@@ -475,7 +475,7 @@ export function GlossaryVaultTab({
           <div className="font-serif-editorial font-bold text-sm tone-jade">
             GENSHU · 玄樞 典籍編纂與天文曆法校驗準則
           </div>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded-md pill-jade font-bold">
+          <span className="text-[11.5px] font-mono px-2 py-0.5 rounded-md pill-jade font-bold">
             確定性原典核對
           </span>
         </div>
@@ -515,7 +515,7 @@ export function GlossaryVaultTab({
                     <CheckCircle2 className="w-3 h-3 tone-jade shrink-0" />
                     {sk.domain}
                   </span>
-                  <span className="text-[10.5px] px-1.5 py-0.5 rounded surface-elevated text-[var(--text-muted)] shrink-0">
+                  <span className="text-xs px-1.5 py-0.5 rounded surface-elevated text-[var(--text-muted)] shrink-0">
                     {sk.camp}
                   </span>
                 </div>

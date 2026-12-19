@@ -148,7 +148,7 @@ export function ArchivalBreadcrumb({
               aria-label="切換全站六層卷目"
               className="absolute left-0 top-full mt-1.5 w-[272px] sm:w-[300px] rounded-xl bg-[var(--bg-card)] border border-[var(--border-strong)] p-1.5 space-y-0.5 z-40 animate-modal-fade"
             >
-              <div className="px-2.5 py-1 text-[10.5px] font-mono tracking-[0.12em] text-[var(--text-muted)] uppercase">
+              <div className="px-2.5 py-1 text-xs font-mono tracking-[0.12em] text-[var(--text-muted)] uppercase">
                 六層二十卷・快速跨層切換
               </div>
               {NAV_GROUPS.map((grp) => {
@@ -174,11 +174,11 @@ export function ArchivalBreadcrumb({
                           {grp.group}
                         </span>
                       </div>
-                      <div className="text-[10.5px] text-[var(--text-muted)] truncate mt-0.5">
+                      <div className="text-xs text-[var(--text-muted)] truncate mt-0.5">
                         {grp.items.map((i) => i.label).join(" · ")}
                       </div>
                     </div>
-                    <span className="text-[10px] font-mono tabular-nums text-[var(--text-muted)] shrink-0 mt-0.5">
+                    <span className="text-[11.5px] font-mono tabular-nums text-[var(--text-muted)] shrink-0 mt-0.5">
                       {grp.items.length} 卷
                     </span>
                   </button>
@@ -224,7 +224,7 @@ export function ArchivalBreadcrumb({
               aria-label={`切換「${activeGroup.group}」同層卷目`}
               className="absolute left-0 top-full mt-1.5 w-[232px] rounded-xl bg-[var(--bg-card)] border border-[var(--border-strong)] p-1.5 space-y-0.5 z-40 animate-modal-fade"
             >
-              <div className="px-2.5 py-1 text-[10.5px] font-mono text-[var(--text-muted)]">
+              <div className="px-2.5 py-1 text-xs font-mono text-[var(--text-muted)]">
                 {activeGroup.code} {activeGroup.group}
               </div>
               {activeGroup.items.map((sib) => {
@@ -281,7 +281,7 @@ export function ArchivalBreadcrumb({
             <span className="hidden xl:inline max-w-[56px] truncate">{prevTab?.shortLabel || ""}</span>
           </button>
           <span
-            className="text-[10.5px] font-mono tabular-nums text-[var(--text-muted)] px-1 select-none"
+            className="text-xs font-mono tabular-nums text-[var(--text-muted)] px-1 select-none"
             aria-label={`第 ${currentIdx + 1} 卷，共 ${DESKTOP_TABS.length} 卷`}
           >
             {String(currentIdx + 1).padStart(2, "0")}/{String(DESKTOP_TABS.length).padStart(2, "0")}

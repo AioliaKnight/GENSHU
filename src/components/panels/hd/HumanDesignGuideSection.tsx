@@ -161,19 +161,19 @@ export function HumanDesignGuideSection({
                     >
                       {item.type}
                     </span>
-                    <span className="text-[9.5px] font-mono text-[var(--text-muted)] shrink-0">
+                    <span className="text-[11.5px] font-mono text-[var(--text-muted)] shrink-0">
                       {item.populationShare}
                     </span>
                   </div>
-                  <div className="text-[10px] text-[var(--text-muted)] truncate mt-0.5">
+                  <div className="text-[11.5px] text-[var(--text-muted)] truncate mt-0.5">
                     {item.typeEn}
                   </div>
                   <div className="mt-1.5 flex items-center justify-between gap-1">
-                    <span className="text-[10px] text-[var(--text-secondary)] truncate">
+                    <span className="text-[11.5px] text-[var(--text-secondary)] truncate">
                       {item.strategy.split("（")[0]}
                     </span>
                     {isMine && (
-                      <span className="px-1.5 py-0.5 rounded pill-cinnabar text-[9px] font-bold shrink-0">
+                      <span className="px-1.5 py-0.5 rounded pill-cinnabar text-[11.5px] font-bold shrink-0">
                         你
                       </span>
                     )}
@@ -200,11 +200,11 @@ export function HumanDesignGuideSection({
                     <h5 className="font-serif-editorial font-bold text-base sm:text-lg tone-brand">
                       {activeTypeSpec.type}（{activeTypeSpec.typeEn}）
                     </h5>
-                    <span className="px-2 py-0.5 rounded-full pill-gold text-[10.5px] font-mono font-bold">
+                    <span className="px-2 py-0.5 rounded-full pill-gold text-xs font-mono font-bold">
                       人口佔比 {activeTypeSpec.populationShare}
                     </span>
                     {activeTypeSpec.type === hd.type && (
-                      <span className="px-2 py-0.5 rounded-full pill-cinnabar text-[10.5px] font-bold">
+                      <span className="px-2 py-0.5 rounded-full pill-cinnabar text-xs font-bold">
                         你的能量類型
                       </span>
                     )}
@@ -295,12 +295,12 @@ export function HumanDesignGuideSection({
               <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
                 五大能量類型速查對照表（點擊任一列切換上方詳解）
               </span>
-              <span className="text-[10px] text-[var(--text-muted)]">適合快速比對伴侶與團隊</span>
+              <span className="text-[11.5px] text-[var(--text-muted)]">適合快速比對伴侶與團隊</span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-[11.5px]">
                 <thead>
-                  <tr className="bg-[var(--bg-card)] border-b border-[var(--border-subtle)] text-[10.5px] text-[var(--text-muted)]">
+                  <tr className="bg-[var(--bg-card)] border-b border-[var(--border-subtle)] text-xs text-[var(--text-muted)]">
                     <th className="py-2 px-3 font-bold">類型</th>
                     <th className="py-2 px-2.5 font-bold">佔比</th>
                     <th className="py-2 px-2.5 font-bold">核心策略</th>
@@ -327,7 +327,7 @@ export function HumanDesignGuideSection({
                             {row.type}
                           </span>
                           {isMine && (
-                            <span className="ml-1.5 px-1.5 py-0.5 rounded pill-cinnabar text-[9px] font-sans">
+                            <span className="ml-1.5 px-1.5 py-0.5 rounded pill-cinnabar text-[11.5px] font-sans">
                               你的類型
                             </span>
                           )}
@@ -382,14 +382,14 @@ export function HumanDesignGuideSection({
                       <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                         {auth.name}
                       </span>
-                      <span className="text-[10px] text-[var(--text-muted)]">{auth.en}</span>
+                      <span className="text-[11.5px] text-[var(--text-muted)]">{auth.en}</span>
                     </div>
                     {isMine ? (
-                      <span className="px-2 py-0.5 rounded-full pill-cinnabar text-[10px] font-bold">
+                      <span className="px-2 py-0.5 rounded-full pill-cinnabar text-[11.5px] font-bold">
                         你的內在權威
                       </span>
                     ) : (
-                      <span className="text-[10px] text-[var(--text-muted)]">{auth.centerLabel}</span>
+                      <span className="text-[11.5px] text-[var(--text-muted)]">{auth.centerLabel}</span>
                     )}
                   </div>
                   <div className="text-[11px] font-bold tone-gold">
@@ -439,9 +439,9 @@ export function HumanDesignGuideSection({
                         {def.name}（{def.en}）
                       </span>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] font-mono text-[var(--text-muted)]">{def.share}</span>
+                        <span className="text-[11.5px] font-mono text-[var(--text-muted)]">{def.share}</span>
                         {isMine && (
-                          <span className="px-1.5 py-0.5 rounded pill-cinnabar text-[9.5px] font-bold">
+                          <span className="px-1.5 py-0.5 rounded pill-cinnabar text-[11.5px] font-bold">
                             你的定義
                           </span>
                         )}
@@ -466,7 +466,7 @@ export function HumanDesignGuideSection({
               <div className="font-serif-editorial font-bold text-xs sm:text-sm text-[var(--text-main)]">
                 九大能量中心總覽（已定義 {hd.definedCenters.length} 處 · 空白開放 {9 - hd.definedCenters.length} 處）
               </div>
-              <span className="text-[10.5px] text-[var(--text-muted)]">
+              <span className="text-xs text-[var(--text-muted)]">
                 有色＝穩定輸出 ｜ 空白＝高敏吸收智慧（點擊可同步定位人體圖）
               </span>
             </div>
@@ -497,7 +497,7 @@ export function HumanDesignGuideSection({
                         {c.name}
                       </span>
                       <span
-                        className={`text-[9.5px] px-1.5 py-0.5 rounded font-bold shrink-0 ${
+                        className={`text-[11.5px] px-1.5 py-0.5 rounded font-bold shrink-0 ${
                           isDef ? "pill-gold" : "pill-indigo"
                         }`}
                       >
@@ -544,16 +544,16 @@ export function HumanDesignGuideSection({
                       <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                         {item.title}
                       </span>
-                      <span className="text-[10px] text-[var(--text-muted)]">{item.en}</span>
+                      <span className="text-[11.5px] text-[var(--text-muted)]">{item.en}</span>
                     </div>
                     <div className="flex items-center gap-1">
                       {isConscious && (
-                        <span className="px-1.5 py-0.5 rounded pill-gold text-[9.5px] font-bold">
+                        <span className="px-1.5 py-0.5 rounded pill-gold text-[11.5px] font-bold">
                           你的前爻（意識）
                         </span>
                       )}
                       {isUnconscious && (
-                        <span className="px-1.5 py-0.5 rounded pill-cinnabar text-[9.5px] font-bold">
+                        <span className="px-1.5 py-0.5 rounded pill-cinnabar text-[11.5px] font-bold">
                           你的後爻（潛意識）
                         </span>
                       )}

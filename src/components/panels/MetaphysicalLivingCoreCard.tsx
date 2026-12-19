@@ -103,7 +103,7 @@ export function MetaphysicalLivingCoreCard({
                     }}
                   />
                 </div>
-                <div className="flex items-center justify-between text-[10.5px] text-[var(--text-muted)]">
+                <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
                   <span>先天 {row.classicalPct}%</span>
                   <span>
                     {row.deltaPct === 0
@@ -140,7 +140,7 @@ export function MetaphysicalLivingCoreCard({
                   <div className="font-mono text-xs font-bold text-[var(--accent-brand)] shrink-0">
                     {god.liveScore}
                     {god.delta !== 0 && (
-                      <span className="ml-1 text-[10.5px] text-[var(--accent-gold)]">
+                      <span className="ml-1 text-xs text-[var(--accent-gold)]">
                         ({god.delta > 0 ? `+${god.delta}` : god.delta})
                       </span>
                     )}
@@ -245,7 +245,7 @@ export function MetaphysicalLivingCoreCard({
               <span className="font-semibold text-[var(--text-main)]">
                 時間節奏狀態：{core.v2Dynamics.kuramoto.regime}
               </span>
-              <span className="text-[10.5px] text-[var(--text-muted)]">
+              <span className="text-xs text-[var(--text-muted)]">
                 臨界比 {core.v2Dynamics.kuramoto.couplingRatio}x
               </span>
             </div>
@@ -260,7 +260,7 @@ export function MetaphysicalLivingCoreCard({
                 <GitMerge className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
                 多宮共振與通關解藥
               </span>
-              <span className="text-[10.5px] font-semibold text-[var(--accent-gold)]">
+              <span className="text-xs font-semibold text-[var(--accent-gold)]">
                 建議通關：「{core.v2Dynamics.hypergraphBalance.optimalTongGuanElement}」
               </span>
             </div>
@@ -271,7 +271,7 @@ export function MetaphysicalLivingCoreCard({
               {core.v2Dynamics.hypergraphBalance.hyperedges.map((edge) => (
                 <span
                   key={edge.id}
-                  className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-2 py-0.5 text-[10.5px] text-[var(--text-main)]"
+                  className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-2 py-0.5 text-xs text-[var(--text-main)]"
                 >
                   <span>{edge.name}</span>
                   <span className="font-mono text-[var(--accent-brand)]">{edge.activationPct}%</span>
@@ -309,7 +309,7 @@ export function MetaphysicalLivingCoreCard({
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-[var(--text-main)]">{rule.ruleName}</span>
                   <span
-                    className="text-[10.5px] font-semibold"
+                    className="text-xs font-semibold"
                     style={{
                       color:
                         rule.direction === "承壓耗損"

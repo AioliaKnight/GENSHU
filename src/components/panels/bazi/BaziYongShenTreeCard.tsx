@@ -56,10 +56,10 @@ export function BaziYongShenTreeCard({
             }`}
           >
             <div className="flex items-center justify-between gap-1.5">
-              <span className="font-mono text-[10.5px] font-bold px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)]">
+              <span className="font-mono text-xs font-bold px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)]">
                 {step.ruleId}
               </span>
-              <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${STATUS_STYLE[step.status]}`}>
+              <span className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${STATUS_STYLE[step.status]}`}>
                 {step.status}
               </span>
             </div>
@@ -67,14 +67,14 @@ export function BaziYongShenTreeCard({
               <div className="text-xs font-bold text-[var(--text-main)] leading-snug">
                 {step.title}
               </div>
-              <div className="text-[10px] text-[var(--text-muted)] mt-0.5">
+              <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
                 {step.classicSource}
               </div>
             </div>
             <div className="text-[11px] font-semibold text-[var(--text-main)]/95 leading-relaxed pt-1 border-t border-[var(--border-subtle)]/60">
               {step.verdict}
             </div>
-            <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed">
+            <p className="text-xs text-[var(--text-muted)] leading-relaxed">
               {step.rationale}
             </p>
           </div>
@@ -96,7 +96,7 @@ export function BaziYongShenTreeCard({
               ）
             </span>
           </div>
-          <span className="text-[10px] px-2 py-0.5 rounded-full surface-card text-[var(--text-muted)] border border-[var(--border-subtle)]">
+          <span className="text-[11.5px] px-2 py-0.5 rounded-full surface-card text-[var(--text-muted)] border border-[var(--border-subtle)]">
             生活節奏參考・非醫囑
           </span>
         </div>

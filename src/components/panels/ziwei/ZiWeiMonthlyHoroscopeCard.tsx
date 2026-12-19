@@ -105,7 +105,7 @@ export function ZiWeiMonthlyHoroscopeCard({
                 <span className="font-serif-editorial font-bold text-[var(--text-main)]">
                   {fs.name}
                 </span>
-                <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${pillCls}`}>
+                <span className={`px-1.5 py-0.5 rounded text-[11.5px] font-bold ${pillCls}`}>
                   {fs.palaceName}（{fs.branch}）
                 </span>
               </div>
@@ -143,7 +143,7 @@ export function ZiWeiMonthlyHoroscopeCard({
             >
               <div className="flex items-center justify-between text-[11px]">
                 <span className="font-bold text-[var(--text-main)]">{m.monthLabel}</span>
-                <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
                   {m.monthStem}
                   {m.monthBranch}
                 </span>
@@ -152,7 +152,7 @@ export function ZiWeiMonthlyHoroscopeCard({
                 {m.palaceName}
               </div>
               <div className="mt-1 flex items-center gap-1 flex-wrap">
-                <span className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold ${badgeTone}`}>
+                <span className={`px-1.5 py-0.5 rounded text-[11.5px] font-bold ${badgeTone}`}>
                   {m.hitsNatalLu && m.hitsNatalJi
                     ? "祿忌同動"
                     : m.hitsNatalLu
@@ -189,7 +189,7 @@ export function ZiWeiMonthlyHoroscopeCard({
             {activeSlot.monthLabel}（{activeSlot.monthStem}
             {activeSlot.monthBranch}）流月詳解・命宮落【{activeSlot.palaceName}】
           </div>
-          <div className="flex items-center gap-1.5 flex-wrap text-[10.5px]">
+          <div className="flex items-center gap-1.5 flex-wrap text-xs">
             <span className="px-2 py-0.5 rounded pill-jade font-bold">
               祿：{activeSlot.mutagens.lu}（{activeSlot.luPalace}）
             </span>

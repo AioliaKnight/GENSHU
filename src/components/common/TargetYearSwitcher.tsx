@@ -90,7 +90,7 @@ export function TargetYearSwitcher({
   return (
     <div className="pt-2 border-t border-[var(--border-subtle)]/75 space-y-2">
       <div className="flex items-center justify-between gap-1.5">
-        <span className="text-[10.5px] font-bold tracking-[0.06em] text-[var(--text-muted)] inline-flex items-center gap-1">
+        <span className="text-xs font-bold tracking-[0.06em] text-[var(--text-muted)] inline-flex items-center gap-1">
           <CalendarDays className="w-3 h-3 tone-brand shrink-0" />
           <span>流年年份</span>
         </span>
@@ -99,7 +99,7 @@ export function TargetYearSwitcher({
             type="button"
             onClick={() => onChangeYear(currentYear)}
             disabled={loading}
-            className="text-[10px] font-semibold tone-brand hover:underline inline-flex items-center gap-0.5 cursor-pointer disabled:opacity-50"
+            className="text-[11.5px] font-semibold tone-brand hover:underline inline-flex items-center gap-0.5 cursor-pointer disabled:opacity-50"
             title={`回到今年 (${currentYear})`}
           >
             <RotateCcw className="w-2.5 h-2.5" />
@@ -167,7 +167,7 @@ export function TargetYearSwitcher({
               type="button"
               disabled={loading}
               onClick={() => onChangeYear(year)}
-              className={`py-1 px-1 rounded-md text-[10.5px] font-mono font-semibold tabular-nums transition-colors cursor-pointer disabled:opacity-50 ${
+              className={`py-1 px-1 rounded-md text-xs font-mono font-semibold tabular-nums transition-colors cursor-pointer disabled:opacity-50 ${
                 active
                   ? "bg-[var(--accent-brand)] text-white"
                   : "surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"

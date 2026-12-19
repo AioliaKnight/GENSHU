@@ -106,7 +106,7 @@ export function BrandShowcaseSection({
             <span className="text-[11px] font-bold tracking-[0.1em] tone-brand">
               無論你此刻帶著什麼問題而來
             </span>
-            <span className="font-display-latin text-[10.5px] tracking-[0.14em] text-[var(--text-muted)] uppercase hidden sm:inline">
+            <span className="font-display-latin text-xs tracking-[0.14em] text-[var(--text-muted)] uppercase hidden sm:inline">
               For Every Journey
             </span>
           </div>
@@ -123,7 +123,7 @@ export function BrandShowcaseSection({
                     : "pt-3.5 sm:pt-0 sm:pl-4"
                 }`}
               >
-                <div className="font-display-latin text-[10px] tracking-[0.14em] uppercase tone-gold">
+                <div className="font-display-latin text-[11.5px] tracking-[0.14em] uppercase tone-gold">
                   0{idx + 1} · {ta.english}
                 </div>
                 <div className="font-serif-editorial font-bold text-[13.5px] text-[var(--text-main)]">
@@ -136,7 +136,7 @@ export function BrandShowcaseSection({
                   {ta.primaryModules.slice(0, 3).map((mod) => (
                     <span
                       key={mod}
-                      className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)]"
+                      className="text-[11.5px] px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)]"
                     >
                       {mod}
                     </span>
@@ -159,7 +159,7 @@ export function BrandShowcaseSection({
               先以八字定命、紫微與星曆論運為主軸，再以風水與姓名作後天微調，終以積德、讀書與身心氣色掌握人生主導權。
             </p>
           </div>
-          <span className="font-display-latin text-[10px] tracking-[0.16em] text-[var(--text-muted)] uppercase hidden sm:inline">
+          <span className="font-display-latin text-[11.5px] tracking-[0.16em] text-[var(--text-muted)] uppercase hidden sm:inline">
             Seven Pillars of Agency
           </span>
         </div>
@@ -180,12 +180,12 @@ export function BrandShowcaseSection({
                 <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
                   {stage.label}
                 </span>
-                <span className="text-[9.5px] px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)] shrink-0">
+                <span className="text-[11.5px] px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)] shrink-0">
                   {stage.tier}
                 </span>
               </div>
-              <div className="text-[10px] font-semibold tone-gold">{stage.role}</div>
-              <p className="text-[10.5px] text-[var(--text-secondary)] leading-[1.6]">
+              <div className="text-[11.5px] font-semibold tone-gold">{stage.role}</div>
+              <p className="text-xs text-[var(--text-secondary)] leading-[1.6]">
                 {stage.meaning}
               </p>
             </div>
@@ -199,7 +199,7 @@ export function BrandShowcaseSection({
           <span className="text-[11px] font-bold tracking-[0.1em] tone-gold">
             在生活的這些時刻，打開GENSHU · 玄樞
           </span>
-          <span className="font-display-latin text-[10px] tracking-[0.16em] text-[var(--text-muted)] uppercase hidden sm:inline">
+          <span className="font-display-latin text-[11.5px] tracking-[0.16em] text-[var(--text-muted)] uppercase hidden sm:inline">
             Moments of Clarity
           </span>
         </div>

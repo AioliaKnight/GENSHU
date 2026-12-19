@@ -135,7 +135,7 @@ export function BirthProfileFormSteps({
             </h4>
           </div>
           {hasSavedMemory && (
-            <span className="text-[10.5px] px-2 py-0.5 rounded-full pill-jade font-semibold inline-flex items-center gap-1">
+            <span className="text-xs px-2 py-0.5 rounded-full pill-jade font-semibold inline-flex items-center gap-1">
               <ShieldCheck className="w-3 h-3" />
               100% 本機自動記憶
             </span>
@@ -146,7 +146,7 @@ export function BirthProfileFormSteps({
           <div className="sm:col-span-7 space-y-1">
             <label className="text-[11px] font-semibold text-[var(--text-muted)] flex items-center justify-between">
               <span>姓名 / 常用本名</span>
-              <span className="text-[10px]">連動五格姓名學</span>
+              <span className="text-[11.5px]">連動五格姓名學</span>
             </label>
             <input
               type="text"
@@ -197,11 +197,11 @@ export function BirthProfileFormSteps({
           >
             <span className="flex items-center gap-1.5 flex-wrap">
               <span>進階選項（關係標籤、曾用名／英文名、備註）</span>
-              <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${PROFILE_TAG_PILL[state.profileTag || "本人"]}`}>
+              <span className={`px-1.5 py-0.5 rounded text-[11.5px] font-bold ${PROFILE_TAG_PILL[state.profileTag || "本人"]}`}>
                 {state.profileTag || "本人"}
               </span>
               {state.formerName?.trim() && (
-                <span className="px-1.5 py-0.5 rounded surface-elevated text-[10px]">{state.formerName.trim()}</span>
+                <span className="px-1.5 py-0.5 rounded surface-elevated text-[11.5px]">{state.formerName.trim()}</span>
               )}
             </span>
             <ChevronDown className={`w-3.5 h-3.5 shrink-0 transition-transform ${showOptionalIdentity ? "rotate-180" : ""}`} />
@@ -232,7 +232,7 @@ export function BirthProfileFormSteps({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div className="space-y-1">
-                  <label className="text-[10.5px] font-semibold text-[var(--text-muted)] block">
+                  <label className="text-xs font-semibold text-[var(--text-muted)] block">
                     曾用名 / 英文名（選填）
                   </label>
                   <input
@@ -244,7 +244,7 @@ export function BirthProfileFormSteps({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[10.5px] font-semibold text-[var(--text-muted)] block">
+                  <label className="text-xs font-semibold text-[var(--text-muted)] block">
                     簡短備註（選填）
                   </label>
                   <input
@@ -348,7 +348,7 @@ export function BirthProfileFormSteps({
             />
 
             {/* Live ROC / Lunar + GanZhi Zodiac Reference Tag */}
-            <span className="hidden xs:inline-flex items-center px-2 py-0.5 rounded-md surface-card border border-[var(--border-subtle)] text-[10.5px] font-semibold tone-gold shrink-0">
+            <span className="hidden xs:inline-flex items-center px-2 py-0.5 rounded-md surface-card border border-[var(--border-subtle)] text-xs font-semibold tone-gold shrink-0">
               {state.calendarType === "lunar"
                 ? `${state.isLeapMonth ? "閏" : ""}${LUNAR_MONTH_NAMES[state.month - 1]}${safeDay}日 · ${birthYearGz.ganZhi}${birthYearGz.zodiac}`
                 : `民${state.year - 1911}年 · ${birthYearGz.ganZhi}${birthYearGz.zodiac}`}
@@ -411,7 +411,7 @@ export function BirthProfileFormSteps({
           {manualDateError ? (
             <p className="text-[11px] tone-cinnabar font-medium px-0.5">{manualDateError}</p>
           ) : (
-            <p className="text-[10.5px] text-[var(--text-muted)] px-0.5">
+            <p className="text-xs text-[var(--text-muted)] px-0.5">
               同欄支援鍵盤直打（如 <span className="font-mono">19920818</span>、<span className="font-mono">民81/8/18</span>）或點右側日曆／細選挑日。
             </p>
           )}
@@ -420,7 +420,7 @@ export function BirthProfileFormSteps({
           {(showDateDropdowns || state.calendarType === "lunar") && (
             <div className="grid grid-cols-3 gap-2 pt-1 animate-modal-fade">
               <div className="space-y-1">
-                <label className="text-[10.5px] font-semibold text-[var(--text-muted)]">
+                <label className="text-xs font-semibold text-[var(--text-muted)]">
                   {state.calendarType === "lunar" ? "農曆年份" : "西元 / 民國年"}
                 </label>
                 <select
@@ -437,7 +437,7 @@ export function BirthProfileFormSteps({
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10.5px] font-semibold text-[var(--text-muted)]">
+                <label className="text-xs font-semibold text-[var(--text-muted)]">
                   {state.calendarType === "lunar" ? "農曆月份" : "月份"}
                 </label>
                 <select
@@ -456,7 +456,7 @@ export function BirthProfileFormSteps({
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10.5px] font-semibold text-[var(--text-muted)]">
+                <label className="text-xs font-semibold text-[var(--text-muted)]">
                   {state.calendarType === "lunar" ? "農曆日" : "日期"}
                 </label>
                 <select
@@ -650,7 +650,7 @@ export function BirthProfileFormSteps({
               </div>
 
               <div className="sm:col-span-5 surface-elevated rounded-xl px-3.5 py-2 flex flex-col justify-center text-xs">
-                <span className="text-[10.5px] text-[var(--text-muted)]">對應傳統時辰（經度校正前）</span>
+                <span className="text-xs text-[var(--text-muted)]">對應傳統時辰（經度校正前）</span>
                 <span className="font-bold tone-gold mt-0.5">
                   {SHICHEN_BUTTONS[activeShichenIdx]?.label}（{SHICHEN_BUTTONS[activeShichenIdx]?.range}:00）
                 </span>
@@ -661,7 +661,7 @@ export function BirthProfileFormSteps({
             {showTimeDropdowns && (
               <div className="grid grid-cols-2 gap-2 pt-0.5 animate-modal-fade">
                 <div className="space-y-1">
-                  <label className="text-[10.5px] font-semibold text-[var(--text-muted)]">出生小時</label>
+                  <label className="text-xs font-semibold text-[var(--text-muted)]">出生小時</label>
                   <select
                     value={state.hour}
                     onChange={(e) => onChange({ hour: Number(e.target.value) })}
@@ -675,7 +675,7 @@ export function BirthProfileFormSteps({
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[10.5px] font-semibold text-[var(--text-muted)]">出生分鐘</label>
+                  <label className="text-xs font-semibold text-[var(--text-muted)]">出生分鐘</label>
                   <select
                     value={state.minute}
                     onChange={(e) => onChange({ minute: Number(e.target.value) })}
@@ -705,7 +705,7 @@ export function BirthProfileFormSteps({
                 }`}
               >
                 <div className="text-xs font-bold">{sc.label}</div>
-                <div className="text-[10px] font-mono opacity-80">{sc.range}</div>
+                <div className="text-[11.5px] font-mono opacity-80">{sc.range}</div>
               </button>
             ))}
           </div>
@@ -718,7 +718,7 @@ export function BirthProfileFormSteps({
               <MapPin className="w-3.5 h-3.5 tone-gold" />
               出生地（自動校準經度真太陽時與歷史夏令時）
             </label>
-            <span className="text-[10px] font-mono text-[var(--text-muted)]">
+            <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
               UTC{selectedCity.timezoneOffset >= 0 ? `+${selectedCity.timezoneOffset}` : selectedCity.timezoneOffset} · {selectedCity.longitude}°
             </span>
           </div>
@@ -780,11 +780,11 @@ export function BirthProfileFormSteps({
             <div>
               <h4 className="text-xs sm:text-[13px] font-bold flex items-center gap-1.5">
                 <span>推算流年焦點</span>
-                <span className="text-[10.5px] px-2 py-0.5 rounded-full pill-cinnabar font-mono font-bold">
+                <span className="text-xs px-2 py-0.5 rounded-full pill-cinnabar font-mono font-bold">
                   {state.targetYear} {targetYearGz.ganZhi}{targetYearGz.zodiac}年
                 </span>
               </h4>
-              <p className="text-[10.5px] text-[var(--text-muted)]">
+              <p className="text-xs text-[var(--text-muted)]">
                 排盤後亦可直接在主畫面流年列一鍵切換年份，無須重開表單
               </p>
             </div>
@@ -822,7 +822,7 @@ export function BirthProfileFormSteps({
                       : "surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
                   }`}
                 >
-                  {yr} <span className="font-sans text-[10px] opacity-85">{yrGz.ganZhi}·{tag}</span>
+                  {yr} <span className="font-sans text-[11.5px] opacity-85">{yrGz.ganZhi}·{tag}</span>
                 </button>
               );
             })}

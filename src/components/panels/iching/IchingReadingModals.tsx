@@ -173,7 +173,7 @@ export function HexagramDeepReadModal({
           <div className="flex items-center gap-4 min-w-0">
             <div className="surface-card rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] flex flex-col items-center gap-1.5 shrink-0">
               <ModalHexagramGlyph binary={hex.binary} movingMask={movingMask} />
-              <span className="text-[10px] font-mono text-[var(--text-muted)]">
+              <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
                 {hex.upperTrigram}上{hex.lowerTrigram}下
               </span>
             </div>
@@ -185,7 +185,7 @@ export function HexagramDeepReadModal({
                 <span className="text-xs font-mono text-[var(--text-muted)]">
                   {hex.pinyin}
                 </span>
-                <span className="pill-gold text-[10.5px] px-2 py-0.5 font-semibold">
+                <span className="pill-gold text-xs px-2 py-0.5 font-semibold">
                   {report.extended.archetypeTag}
                 </span>
               </div>
@@ -199,7 +199,7 @@ export function HexagramDeepReadModal({
               </div>
               <div className="flex flex-wrap gap-1.5 pt-0.5">
                 {hex.keywords.map((kw) => (
-                  <span key={kw} className="tag-slip text-[10.5px]">
+                  <span key={kw} className="tag-slip text-xs">
                     {kw}
                   </span>
                 ))}
@@ -213,7 +213,7 @@ export function HexagramDeepReadModal({
             className="surface-card rounded-xl px-3.5 py-2.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-left cursor-pointer transition-colors shrink-0 sm:min-w-[148px]"
             title="點擊切換檢視文王序對偶卦"
           >
-            <div className="text-[10px] tracking-wider text-[var(--text-muted)]">
+            <div className="text-[11.5px] tracking-wider text-[var(--text-muted)]">
               文王序對偶卦（{report.kingWenPairType}）
             </div>
             <div className="font-serif-editorial font-bold text-sm tone-gold mt-0.5 flex items-center justify-between gap-2">
@@ -305,7 +305,7 @@ export function HexagramDeepReadModal({
                 <span className="text-[11px] font-bold tracking-[0.1em] tone-brand">
                   本卦代表名爻原典
                 </span>
-                <span className="pill-gold text-[10.5px] px-2.5 py-0.5 font-semibold">
+                <span className="pill-gold text-xs px-2.5 py-0.5 font-semibold">
                   原型：{report.extended.archetypeTag}
                 </span>
               </div>
@@ -327,7 +327,7 @@ export function HexagramDeepReadModal({
                     <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                       《周易》全六爻原典爻辭（初爻～上爻{yong ? `・含${yong.title}` : ""}）
                     </div>
-                    <span className="text-[10.5px] text-[var(--text-muted)]">
+                    <span className="text-xs text-[var(--text-muted)]">
                       共 {allYao.length} 爻原典全文
                     </span>
                   </div>
@@ -344,10 +344,10 @@ export function HexagramDeepReadModal({
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2 mb-0.5">
-                            <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                            <span className="text-xs font-mono text-[var(--text-muted)]">
                               第 {y.line} 爻{isMov ? "・目前標記變爻" : ""}
                             </span>
-                            <span className="text-[10px] px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                            <span className="text-[11.5px] px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)]">
                               判詞傾向：{y.tendency}
                             </span>
                           </div>
@@ -362,7 +362,7 @@ export function HexagramDeepReadModal({
                     })}
                     {yong && (
                       <div className="rounded-lg px-3 py-2 text-xs surface-elevated border border-[var(--accent-gold)]/40 space-y-0.5">
-                        <div className="text-[10.5px] font-bold tone-gold">
+                        <div className="text-xs font-bold tone-gold">
                           {yong.title}（六爻全變特例）
                         </div>
                         <p className="font-serif-editorial text-[13px] text-[var(--text-main)]">
@@ -483,28 +483,28 @@ export function HexagramDeepReadModal({
                           {ln.zhouyiTitle}
                         </span>
                         {ln.isShi && (
-                          <span className="pill-cinnabar text-[10.5px] px-2 py-0.5 font-bold">
+                          <span className="pill-cinnabar text-xs px-2 py-0.5 font-bold">
                             世爻
                           </span>
                         )}
                         {ln.isYing && (
-                          <span className="pill-indigo text-[10.5px] px-2 py-0.5 font-bold">
+                          <span className="pill-indigo text-xs px-2 py-0.5 font-bold">
                             應爻
                           </span>
                         )}
                         {ln.isZhongZheng ? (
-                          <span className="pill-jade text-[10.5px] px-2 py-0.5 font-bold">
+                          <span className="pill-jade text-xs px-2 py-0.5 font-bold">
                             中正
                           </span>
                         ) : (
                           <>
                             {ln.isDeZhong && (
-                              <span className="pill-gold text-[10.5px] px-2 py-0.5 font-semibold">
+                              <span className="pill-gold text-xs px-2 py-0.5 font-semibold">
                                 得中
                               </span>
                             )}
                             <span
-                              className={`text-[10.5px] px-2 py-0.5 rounded font-semibold ${
+                              className={`text-xs px-2 py-0.5 rounded font-semibold ${
                                 ln.isDangWei ? "pill-jade" : "tag-neutral"
                               }`}
                             >
@@ -513,7 +513,7 @@ export function HexagramDeepReadModal({
                           </>
                         )}
                         <span
-                          className={`text-[10.5px] px-2 py-0.5 rounded font-semibold ${
+                          className={`text-xs px-2 py-0.5 rounded font-semibold ${
                             ln.hasZhengYing ? "pill-gold" : "tag-neutral"
                           }`}
                         >
@@ -702,7 +702,7 @@ export function TrigramEncyclopediaModal({
               key={k}
               className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)]"
             >
-              <div className="text-[10.5px] text-[var(--text-muted)]">{k}</div>
+              <div className="text-xs text-[var(--text-muted)]">{k}</div>
               <div className="font-bold text-[var(--text-main)] mt-1">{v}</div>
             </div>
           ))}
@@ -740,14 +740,14 @@ export function TrigramEncyclopediaModal({
                 }}
                 className="surface-elevated hover:border-[var(--accent-gold)] border border-[var(--border-subtle)] rounded-xl p-3 text-left cursor-pointer transition-colors"
               >
-                <div className="flex items-center justify-between text-[10.5px] text-[var(--text-muted)]">
+                <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
                   <span>{meta.rankName}</span>
                   <span className="font-mono">#{hex.kingWen}</span>
                 </div>
                 <div className="font-serif-editorial font-bold text-[15px] text-[var(--text-main)] mt-1">
                   {hex.unicode} {hex.name}
                 </div>
-                <div className="text-[10.5px] tone-gold mt-0.5">
+                <div className="text-xs tone-gold mt-0.5">
                   世{meta.shiLine}・應{meta.yingLine}
                 </div>
               </button>
@@ -1062,7 +1062,7 @@ export function MeihuaReportModal({
                   {st.stageLabel}
                 </span>
                 <span
-                  className={`text-[10.5px] px-2 py-0.5 rounded-full font-bold ${TONE_PILL[st.tone]}`}
+                  className={`text-xs px-2 py-0.5 rounded-full font-bold ${TONE_PILL[st.tone]}`}
                 >
                   {st.relationZh}
                 </span>
@@ -1102,7 +1102,7 @@ export function MeihuaReportModal({
                 }}
                 className="surface-elevated hover:border-[var(--accent-gold)] border border-[var(--border-subtle)] rounded-xl p-3 text-center cursor-pointer transition-colors"
               >
-                <div className="text-[10.5px] text-[var(--text-muted)]">{label}</div>
+                <div className="text-xs text-[var(--text-muted)]">{label}</div>
                 <div className="text-2xl tone-gold my-1">{h.unicode}</div>
                 <div className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
                   {h.name}

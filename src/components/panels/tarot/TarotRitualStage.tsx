@@ -332,7 +332,7 @@ export function TarotRitualStage({
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="px-2 py-0.5 rounded-full seal-stamp text-[10.5px] font-bold">
+            <span className="px-2 py-0.5 rounded-full seal-stamp text-xs font-bold">
               步驟 1
             </span>
             <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
@@ -390,7 +390,7 @@ export function TarotRitualStage({
                 <div className="flex items-center justify-between gap-1.5">
                   <SpreadMiniDiagram count={sp.cardCount} id={sp.id} active={active} />
                   <span
-                    className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded shrink-0 ${
+                    className={`text-[11.5px] font-mono font-bold px-1.5 py-0.5 rounded shrink-0 ${
                       active ? "bg-black/25 text-[#fbf9f4]" : "pill-gold"
                     }`}
                   >
@@ -423,12 +423,12 @@ export function TarotRitualStage({
                 {activeSpread.name.split("（")[0]}・使用說明
               </span>
               {activeGuide && (
-                <span className="text-[10px] px-2 py-0.5 rounded-full pill-gold font-bold">
+                <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
                   {activeGuide.layoutBadge} · 共 {activeSpread.cardCount} 張
                 </span>
               )}
               {activeSpread.id === "shadow_work" && deckMode === "major22" && (
-                <span className="text-[10px] px-2 py-0.5 rounded-full pill-indigo font-bold">
+                <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-bold">
                   已自動切換 22 張大阿爾克納
                 </span>
               )}
@@ -465,14 +465,14 @@ export function TarotRitualStage({
                 key={`${pos.label}-${idx}`}
                 className="flex items-start gap-2 rounded-lg px-2.5 py-1.5 surface-card border border-[var(--border-subtle)]/80"
               >
-                <span className="font-mono font-bold text-[10.5px] px-1.5 py-0.5 rounded pill-gold shrink-0 mt-0.5">
+                <span className="font-mono font-bold text-xs px-1.5 py-0.5 rounded pill-gold shrink-0 mt-0.5">
                   #{idx + 1}
                 </span>
                 <div className="min-w-0">
                   <div className="font-bold text-[11.5px] text-[var(--text-main)] truncate">
                     {pos.label}
                   </div>
-                  <div className="text-[10.5px] text-[var(--text-muted)] leading-snug">
+                  <div className="text-xs text-[var(--text-muted)] leading-snug">
                     {pos.role}
                   </div>
                 </div>
@@ -486,7 +486,7 @@ export function TarotRitualStage({
       <div className="space-y-3 pt-1 border-t border-[var(--border-subtle)]/75">
         <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="px-2 py-0.5 rounded-full seal-stamp text-[10.5px] font-bold">
+            <span className="px-2 py-0.5 rounded-full seal-stamp text-xs font-bold">
               步驟 2
             </span>
             <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)] flex items-center gap-1.5">
@@ -547,7 +547,7 @@ export function TarotRitualStage({
                     key={`${aPreset}-${bPreset}`}
                     type="button"
                     onClick={() => applyChoiceOptions(aPreset, bPreset)}
-                    className="text-[10.5px] px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-secondary)] cursor-pointer"
+                    className="text-xs px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-secondary)] cursor-pointer"
                   >
                     {aPreset} vs {bPreset}
                   </button>
@@ -670,7 +670,7 @@ export function TarotRitualStage({
               <div className="space-y-0.5 flex-1 min-w-[220px]">
                 <div className="font-bold tone-indigo">{questionReframe.issueTag}</div>
                 <div className="text-[var(--text-main)]/90">「{questionReframe.reframedQuestion}」</div>
-                <div className="text-[10.5px] text-[var(--text-muted)]">{questionReframe.whyBetter}</div>
+                <div className="text-xs text-[var(--text-muted)]">{questionReframe.whyBetter}</div>
               </div>
               <button
                 type="button"

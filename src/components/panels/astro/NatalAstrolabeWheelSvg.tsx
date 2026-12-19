@@ -293,7 +293,7 @@ export function NatalAstrolabeWheelSvg({
             <Wand2 className="w-3 h-3" />
             塔羅旬度環
             {tarotSpreadReport && (
-              <span className="font-mono text-[10px] opacity-90">
+              <span className="font-mono text-[11.5px] opacity-90">
                 ·{tarotSpreadReport.resonanceScore}%
               </span>
             )}
@@ -1004,13 +1004,13 @@ export function NatalAstrolabeWheelSvg({
                 <span className="text-[11px] font-bold text-[var(--text-main)]">
                   {activeDecanPreview.decan.signZh}第 {activeDecanPreview.decan.decanNum} 旬
                 </span>
-                <span className="tag-slip text-[10px] font-mono">
+                <span className="tag-slip text-[11.5px] font-mono">
                   {activeDecanPreview.decan.startLon % 30}°–
                   {((activeDecanPreview.decan.endLon - 1) % 30) + 1}° ·{" "}
                   {activeDecanPreview.decan.chaldeanRulerZh}主宰
                 </span>
                 {activeDecanPreview.tarotHit && (
-                  <span className="pill-cinnabar text-[10px] px-1.5 py-0 font-semibold">
+                  <span className="pill-cinnabar text-[11.5px] px-1.5 py-0 font-semibold">
                     近期牌陣命中：{activeDecanPreview.tarotHit.cardName}
                   </span>
                 )}
@@ -1018,7 +1018,7 @@ export function NatalAstrolabeWheelSvg({
               <div className="text-[11.5px] font-serif-editorial font-bold tone-gold truncate">
                 {activeDecanPreview.card.name}（{activeDecanPreview.decan.titleZh}）
               </div>
-              <div className="text-[10.5px] text-[var(--text-muted)] truncate">
+              <div className="text-xs text-[var(--text-muted)] truncate">
                 {activeDecanPreview.decan.classicalImagery}
               </div>
             </div>
@@ -1037,7 +1037,7 @@ export function NatalAstrolabeWheelSvg({
       )}
 
       {/* Compact Legend */}
-      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10.5px] text-[var(--text-muted)]">
+      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-[var(--text-muted)]">
         <span className="flex items-center gap-1">
           <span className="w-3 h-0.5 bg-[var(--accent-jade)] inline-block" />
           和諧拱／六分

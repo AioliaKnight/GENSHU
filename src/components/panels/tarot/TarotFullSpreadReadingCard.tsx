@@ -38,7 +38,7 @@ export function TarotFullSpreadReadingCard({
               {fullSpreadReading.spreadArchitectureTitle}
             </h3>
           </div>
-          <span className="text-[10.5px] px-2.5 py-0.5 rounded-full pill-gold font-bold">
+          <span className="text-xs px-2.5 py-0.5 rounded-full pill-gold font-bold">
             全陣 {cards.length} 牌整合解盤
           </span>
         </div>
@@ -63,7 +63,7 @@ export function TarotFullSpreadReadingCard({
                   <div className="font-bold text-xs sm:text-[13px] tone-cinnabar">
                     {sec.title}
                   </div>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full pill-indigo font-bold shrink-0">
+                  <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-bold shrink-0">
                     {sec.badge}
                   </span>
                 </div>
@@ -71,7 +71,7 @@ export function TarotFullSpreadReadingCard({
                   {sec.cardRefs.map((ref) => (
                     <span
                       key={ref}
-                      className="text-[10px] px-2 py-0.5 rounded surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)] font-medium"
+                      className="text-[11.5px] px-2 py-0.5 rounded surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)] font-medium"
                     >
                       {ref}
                     </span>
@@ -139,7 +139,7 @@ export function TarotFullSpreadReadingCard({
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex flex-wrap items-center justify-between gap-1.5">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="px-1.5 py-0.5 rounded seal-stamp font-mono text-[10px] font-bold">
+                        <span className="px-1.5 py-0.5 rounded seal-stamp font-mono text-[11.5px] font-bold">
                           #{card.positionIndex}
                         </span>
                         <span className="font-serif-editorial font-bold text-xs sm:text-sm text-[var(--text-main)]">
@@ -149,14 +149,14 @@ export function TarotFullSpreadReadingCard({
                       </div>
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span
-                          className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${EL_PILL[card.element]}`}
+                          className={`text-[11.5px] px-1.5 py-0.5 rounded-full font-bold ${EL_PILL[card.element]}`}
                         >
                           {card.element}象
                         </span>
                         <button
                           type="button"
                           onClick={() => onSelectCard(idx)}
-                          className={`text-[10.5px] px-2 py-0.5 rounded-md font-semibold cursor-pointer transition-colors ${
+                          className={`text-xs px-2 py-0.5 rounded-md font-semibold cursor-pointer transition-colors ${
                             isSelected
                               ? "pill-gold"
                               : "surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"

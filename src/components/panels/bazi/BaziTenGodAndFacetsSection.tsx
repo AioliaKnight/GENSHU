@@ -103,7 +103,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                       <span className="font-bold flex items-center gap-1.5">
                         <span>{cluster.label}</span>
                         <span
-                          className={`text-[10.5px] px-1.5 py-0.5 rounded font-bold ${
+                          className={`text-xs px-1.5 py-0.5 rounded font-bold ${
                             cluster.status === "旺相主導"
                               ? "pill-cinnabar"
                               : cluster.status === "中和適度"
@@ -181,7 +181,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                   <Sparkles className="w-4 h-4 tone-cinnabar" />
                   日支夫妻宮【{bazi.spousePalaceInsight.branch}】伴侶氣質 × 未來良緣窗口
                 </h3>
-                <span className="text-[10.5px] px-2.5 py-0.5 rounded-full pill-cinnabar font-bold">
+                <span className="text-xs px-2.5 py-0.5 rounded-full pill-cinnabar font-bold">
                   {bazi.spousePalaceInsight.archetype}
                 </span>
               </div>
@@ -218,11 +218,11 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                           <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
                             {w.year}（{w.ganZhi}）
                           </span>
-                          <span className={`text-[10.5px] px-1.5 py-0.5 rounded font-bold ${w.strength === "強良緣窗口" ? "pill-cinnabar" : "pill-gold"}`}>
+                          <span className={`text-xs px-1.5 py-0.5 rounded font-bold ${w.strength === "強良緣窗口" ? "pill-cinnabar" : "pill-gold"}`}>
                             {w.strength}
                           </span>
                         </div>
-                        <p className="text-[10.5px] text-[var(--text-muted)] leading-snug">
+                        <p className="text-xs text-[var(--text-muted)] leading-snug">
                           {w.reasons.join("；")}
                         </p>
                       </div>
@@ -241,7 +241,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                     <Flame className="w-4 h-4 tone-gold" />
                     十神生財賽道與專屬變現模型
                   </h3>
-                  <span className="text-[10.5px] px-2.5 py-0.5 rounded-full pill-gold font-bold">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full pill-gold font-bold">
                     主導十神：{bazi.wealthMonetization.primaryTenGod}
                   </span>
                 </div>
@@ -409,7 +409,7 @@ export function BaziTenGodAndFacetsSection({ bazi }: { bazi: BaziResult }) {
                       <strong>▸ 實戰建議：</strong>
                       {f.advice}
                     </div>
-                    <div className="text-[10.5px] text-[var(--text-muted)]">依據：{f.basis}</div>
+                    <div className="text-xs text-[var(--text-muted)]">依據：{f.basis}</div>
                   </div>
                 </m.article>
               ))}

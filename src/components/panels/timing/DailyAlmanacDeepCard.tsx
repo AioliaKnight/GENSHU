@@ -45,7 +45,7 @@ export function DailyAlmanacDeepCard({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
         <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-1">
-          <div className="text-[10.5px] text-[var(--text-muted)]">財神／喜神／福神方位</div>
+          <div className="text-xs text-[var(--text-muted)]">財神／喜神／福神方位</div>
           <div className="font-serif-editorial font-bold text-[var(--text-main)] space-y-0.5">
             <div>財神：{info.caiShenDir}</div>
             <div>喜神：{info.xiShenDir} · 福神：{info.fuShenDir}</div>
@@ -53,7 +53,7 @@ export function DailyAlmanacDeepCard({
         </div>
 
         <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-1">
-          <div className="text-[10.5px] text-[var(--text-muted)]">二十八宿值日星官</div>
+          <div className="text-xs text-[var(--text-muted)]">二十八宿值日星官</div>
           <div className="font-serif-editorial font-bold text-sm tone-indigo flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 tone-gold" />
             {info.xiu28}（{info.xiuLuck}）
@@ -64,14 +64,14 @@ export function DailyAlmanacDeepCard({
         </div>
 
         <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-1">
-          <div className="text-[10.5px] text-[var(--text-muted)]">彭祖百忌提醒</div>
+          <div className="text-xs text-[var(--text-muted)]">彭祖百忌提醒</div>
           <div className="text-[11.5px] text-[var(--text-main)]/90 leading-relaxed">
             {info.pengZuGan}；{info.pengZuZhi}
           </div>
         </div>
 
         <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-1">
-          <div className="text-[10.5px] text-[var(--text-muted)] flex items-center gap-1">
+          <div className="text-xs text-[var(--text-muted)] flex items-center gap-1">
             <ShieldAlert className="w-3 h-3 tone-cinnabar" />
             今日胎神占方
           </div>

@@ -421,7 +421,7 @@ export function NamingStudioPage({
             >
               <Building2 className="w-4 h-4 shrink-0" />
               <span>公司／品牌取名</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[var(--accent-gold)]/18 text-[var(--accent-gold)] font-bold">
+              <span className="text-[11.5px] px-1.5 py-0.5 rounded-full bg-[var(--accent-gold)]/18 text-[var(--accent-gold)] font-bold">
                 商號
               </span>
             </button>
@@ -657,7 +657,7 @@ export function NamingStudioPage({
                     title={item.zodiacGood ? `補${grp.element}且生肖屬${activeZodiac}亦大吉` : `補${grp.element}康熙實查吉字`}
                   >
                     {item.char}
-                    {item.zodiacGood && <span className="ml-0.5 text-[10px]">★</span>}
+                    {item.zodiacGood && <span className="ml-0.5 text-[11.5px]">★</span>}
                   </button>
                 ))}
               </div>
@@ -689,7 +689,7 @@ export function NamingStudioPage({
                   康熙正字：{analysis.normalizedTraditionalName}
                 </span>
               )}
-              <span className="px-2 py-0.5 rounded-md tag-neutral text-[10.5px] font-semibold">
+              <span className="px-2 py-0.5 rounded-md tag-neutral text-xs font-semibold">
                 {analysis.detectedScript === "simplified"
                   ? "簡體輸入"
                   : analysis.detectedScript === "mixed"
@@ -796,11 +796,11 @@ export function NamingStudioPage({
                     </span>
                   )}
                 </div>
-                <span className={`px-2 py-0.5 rounded-md text-[10.5px] font-bold shrink-0 ${EL_GLAZE_CLASS[c.element]}`}>
+                <span className={`px-2 py-0.5 rounded-md text-xs font-bold shrink-0 ${EL_GLAZE_CLASS[c.element]}`}>
                   {c.strokes}畫·{c.element}
                 </span>
               </div>
-              <div className="text-[10.5px] text-[var(--text-muted)]">
+              <div className="text-xs text-[var(--text-muted)]">
                 {c.elementBasis || "康熙部首字義實查"}
                 {c.strokeElement && c.strokeElement !== c.element
                   ? `（畫數尾數屬${c.strokeElement}）`
@@ -838,11 +838,11 @@ export function NamingStudioPage({
                     }`}
                   >
                     <div className="flex items-center justify-center gap-1">
-                      <span className={`px-1.5 py-0.5 rounded text-[10.5px] font-bold ${EL_GLAZE_CLASS[el]}`}>
+                      <span className={`px-1.5 py-0.5 rounded text-xs font-bold ${EL_GLAZE_CLASS[el]}`}>
                         {el}
                       </span>
-                      {isXi && <span className="text-[9.5px] font-bold tone-jade">喜</span>}
-                      {isJi && <span className="text-[9.5px] font-bold tone-cinnabar">忌</span>}
+                      {isXi && <span className="text-[11.5px] font-bold tone-jade">喜</span>}
+                      {isJi && <span className="text-[11.5px] font-bold tone-cinnabar">忌</span>}
                     </div>
                     <div className="font-mono font-bold text-xs text-[var(--text-main)]">{pct}%</div>
                     <div className="h-1.5 rounded-full bg-[var(--bg-elevated)] overflow-hidden">
@@ -904,7 +904,7 @@ export function NamingStudioPage({
                   <span className="font-bold text-[var(--text-main)]">
                     {g.label} {g.num}
                   </span>
-                  <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${getLuckPillClass(g.luck)}`}>
+                  <span className={`px-1.5 py-0.5 rounded text-[11.5px] font-bold ${getLuckPillClass(g.luck)}`}>
                     {g.luck.split("·")[0]}
                   </span>
                 </div>

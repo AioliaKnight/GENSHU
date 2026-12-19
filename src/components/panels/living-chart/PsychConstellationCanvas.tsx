@@ -216,7 +216,7 @@ export function PsychConstellationCanvas({
     <div className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] overflow-hidden select-none">
       <div className="flex items-center justify-between gap-2 px-4 pt-3 pb-2 border-b border-[var(--border-subtle)] bg-[var(--bg-card)]">
         <div className="min-w-0">
-          <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[var(--accent-brand)] font-semibold">
+          <div className="text-[11.5px] font-mono uppercase tracking-[0.18em] text-[var(--accent-brand)] font-semibold">
             3D FORECAST CALIBRATION ORB · 拖曳旋轉星球
           </div>
           <div className="font-serif-editorial text-sm font-bold text-[var(--text-main)] truncate mt-0.5">
@@ -225,7 +225,7 @@ export function PsychConstellationCanvas({
         </div>
         {activeNode && (
           <div className="shrink-0 text-right">
-            <div className="text-[10px] font-mono text-[var(--accent-gold)] font-semibold">{activeNode.label}</div>
+            <div className="text-[11.5px] font-mono text-[var(--accent-gold)] font-semibold">{activeNode.label}</div>
             <div className="text-sm font-mono font-bold text-[var(--text-main)]">
               {Math.round(activeNode.score)}
             </div>

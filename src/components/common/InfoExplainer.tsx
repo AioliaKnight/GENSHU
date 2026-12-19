@@ -78,7 +78,7 @@ export function InfoExplainer({
             title={title}
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="tag-slip wuxing-wood text-[10.5px] shrink-0">
+              <span className="tag-slip wuxing-wood text-xs shrink-0">
                 <BookOpen className="w-3 h-3" />
                 白話導覽
               </span>

@@ -325,7 +325,7 @@ function BrandForecastAstrolabe3D({
           dragRef.current.active = false;
         }}
       />
-      <div className="pointer-events-none absolute bottom-1 inset-x-0 text-center text-[10px] font-mono text-[var(--text-muted)]">
+      <div className="pointer-events-none absolute bottom-1 inset-x-0 text-center text-[11.5px] font-mono text-[var(--text-muted)]">
         拖曳旋轉 3D 活盤晶體
       </div>
     </div>
@@ -419,11 +419,11 @@ export function LivingChart3DObservatoryHero({
         {/* Left: Compact Command Identity + 4-Step Predictive Loop Rail */}
         <div className="lg:col-span-8 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-2.5 py-0.5 text-[10.5px] font-mono uppercase tracking-[0.14em] text-[var(--accent-brand)] font-semibold">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-brand)]/35 bg-[var(--accent-brand-bg)] px-2.5 py-0.5 text-xs font-mono uppercase tracking-[0.14em] text-[var(--accent-brand)] font-semibold">
               <Orbit className="h-3 w-3" />
               GENSHU PREDICTIVE ENGINE
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-2.5 py-0.5 text-[10.5px] font-medium text-[var(--text-secondary)]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-2.5 py-0.5 text-xs font-medium text-[var(--text-secondary)]">
               <Sparkles className="h-3 w-3 text-[var(--accent-gold)]" />
               {statusLabel}
             </span>
@@ -468,7 +468,7 @@ export function LivingChart3DObservatoryHero({
                   {isDone ? (
                     <CheckCircle2 className="h-3 w-3 text-[var(--accent-brand)] shrink-0" />
                   ) : (
-                    <span className="font-mono text-[10px] opacity-75">{step.code}</span>
+                    <span className="font-mono text-[11.5px] opacity-75">{step.code}</span>
                   )}
                   <span>{step.label}</span>
                 </button>

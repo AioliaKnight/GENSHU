@@ -430,7 +430,7 @@ export function MindSettlingRitualModal({
                     }`}
                   >
                     <div className="text-[11.5px] font-serif-editorial leading-tight">{item.label}</div>
-                    <div className={`text-[9.5px] mt-0.5 ${active ? "text-white/85" : "text-[var(--text-muted)]"}`}>
+                    <div className={`text-[11.5px] mt-0.5 ${active ? "text-white/85" : "text-[var(--text-muted)]"}`}>
                       {item.sub}
                     </div>
                   </button>
@@ -549,7 +549,7 @@ export function MindSettlingRitualModal({
                       src="/mascot/emblems/cinnabar-seal-hanko.svg"
                       alt="定心落印"
                       className="w-14 h-14 object-contain select-none" loading="lazy" decoding="async" />
-                    <span className="text-[10.5px] font-mono font-bold opacity-95 inline-flex items-center gap-0.5">
+                    <span className="text-xs font-mono font-bold opacity-95 inline-flex items-center gap-0.5">
                       <Check className="w-3 h-3" />
                       已落印
                     </span>
@@ -568,7 +568,7 @@ export function MindSettlingRitualModal({
                     <span className="text-[11px] font-mono tone-brand font-bold">
                       {tapCount} / {WOODEN_FISH_WORDS.length} 響
                     </span>
-                    <span className="text-[9.5px] text-[var(--text-muted)]">輕敲定心</span>
+                    <span className="text-[11.5px] text-[var(--text-muted)]">輕敲定心</span>
                   </m.button>
                 ) : phase === "idle" ? (
                   <m.button
@@ -581,7 +581,7 @@ export function MindSettlingRitualModal({
                     <span className="font-serif-editorial text-sm font-bold tracking-wider">
                       開始呼吸
                     </span>
-                    <span className="text-[10px] opacity-85">{breathCfg.sub}</span>
+                    <span className="text-[11.5px] opacity-85">{breathCfg.sub}</span>
                   </m.button>
                 ) : (
                   <div className="relative z-10 flex flex-col items-center justify-center text-center">
@@ -591,7 +591,7 @@ export function MindSettlingRitualModal({
                     <span className="font-mono text-3xl font-bold tone-brand mt-0.5">
                       {phaseSecondsLeft}
                     </span>
-                    <span className="text-[10.5px] font-mono text-[var(--text-muted)] mt-1">
+                    <span className="text-xs font-mono text-[var(--text-muted)] mt-1">
                       第 {cycleIndex + 1} / {breathCfg.cycles} 輪
                     </span>
                   </div>

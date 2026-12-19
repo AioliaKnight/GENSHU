@@ -511,13 +511,13 @@ export function NatalChartPanel({
                       alt={selectedPlanetTarot.decanCard.name}
                       className="w-8 h-12 rounded object-cover border border-[var(--border-strong)] shrink-0" loading="lazy" decoding="async" />
                     <div className="min-w-0">
-                      <div className="text-[9.5px] text-[var(--text-muted)]">
+                      <div className="text-[11.5px] text-[var(--text-muted)]">
                         {selectedPlanetTarot.decan.signZh}第{selectedPlanetTarot.decan.decanNum}旬 · {selectedPlanetTarot.decan.chaldeanRulerZh}
                       </div>
                       <div className="text-[11.5px] font-serif-editorial font-bold tone-cinnabar truncate">
                         {selectedPlanetTarot.decanCard.name}
                       </div>
-                      <div className="text-[9.5px] text-[var(--text-muted)] truncate">
+                      <div className="text-[11.5px] text-[var(--text-muted)] truncate">
                         {selectedPlanetTarot.decan.titleZh}
                       </div>
                     </div>
@@ -528,13 +528,13 @@ export function NatalChartPanel({
                       alt={selectedPlanetTarot.signMajorCard.name}
                       className="w-8 h-12 rounded object-cover border border-[var(--border-strong)] shrink-0" loading="lazy" decoding="async" />
                     <div className="min-w-0">
-                      <div className="text-[9.5px] text-[var(--text-muted)]">
+                      <div className="text-[11.5px] text-[var(--text-muted)]">
                         星座大牌{selectedPlanetTarot.planetMajorCard ? ` · 主星 ${selectedPlanetTarot.planetMajorCard.name}` : ""}
                       </div>
                       <div className="text-[11.5px] font-serif-editorial font-bold tone-gold truncate">
                         {selectedPlanetTarot.signMajorCard.roman}. {selectedPlanetTarot.signMajorCard.name}
                       </div>
-                      <div className="text-[9.5px] text-[var(--text-muted)] truncate">
+                      <div className="text-[11.5px] text-[var(--text-muted)] truncate">
                         {selectedPlanetTarot.signMajorCard.uprightKeywords[0]}
                       </div>
                     </div>
@@ -1080,7 +1080,7 @@ export function NatalChartPanel({
                 )}
 
                 {/* Classical Ptolemaic Triangular Aspect Matrix Grid */}
-                <div className="surface-elevated rounded-xl p-3.5 sm:p-4 space-y-2.5 overflow-x-auto overscroll-x-contain">
+                <div className="surface-elevated rounded-xl p-3.5 sm:p-4 space-y-2.5 overflow-x-auto mobile-scroll-x overscroll-x-contain">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <div className="font-serif-editorial font-bold text-sm flex items-center gap-1.5">
                       <Grid3X3 className="w-4 h-4 tone-indigo" />

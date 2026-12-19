@@ -125,7 +125,8 @@ export function BaziPillarMatrixSection({
             </div>
 
             {/* Fixed-Layout Zero-Warp Classical Four-Pillar Table */}
-            <div className="overflow-x-auto rounded-xl border border-[var(--border-subtle)] surface-card">
+            <div className="sm:hidden text-[11px] text-[var(--text-muted)] text-right mb-1">左右滑動檢視完整四柱矩陣</div>
+          <div className="overflow-x-auto mobile-scroll-x rounded-xl border border-[var(--border-subtle)] surface-card">
               <table className="w-full min-w-[740px] table-fixed text-center border-collapse text-xs">
                 <colgroup>
                   <col className="w-[86px]" />

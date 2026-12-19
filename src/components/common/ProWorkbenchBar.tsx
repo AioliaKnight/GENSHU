@@ -98,27 +98,27 @@ export function ProWorkbenchBar({
               <Briefcase className="w-3.5 h-3.5" />
               專業命理師工作台
             </span>
-            <span className="tag-neutral font-mono text-[10.5px] px-2 py-0.5 rounded">
+            <span className="tag-neutral font-mono text-xs px-2 py-0.5 rounded">
               日柱 {dayPillar} · {data.bazi.dayMaster.patternName}
             </span>
-            <span className="tag-neutral font-mono text-[10.5px] px-2 py-0.5 rounded">
+            <span className="tag-neutral font-mono text-xs px-2 py-0.5 rounded">
               真太陽時 {data.bazi.trueSolar.trueSolarTime.slice(11)}
             </span>
-            <span className="tag-neutral text-[10.5px] px-2 py-0.5 rounded">
+            <span className="tag-neutral text-xs px-2 py-0.5 rounded">
               {data.ziwei.fiveElementsClass}
             </span>
             {audit && (
-              <span className="tag-slip pill-jade text-[10.5px]">
+              <span className="tag-slip pill-jade text-xs">
                 <ShieldCheck className="w-3 h-3" />
                 {audit.passedCount}/{audit.totalChecks} 一致
               </span>
             )}
             {data.bazi.siheAudit && (
-              <span className="tag-neutral font-mono text-[10.5px] px-2 py-0.5 rounded">
+              <span className="tag-neutral font-mono text-xs px-2 py-0.5 rounded">
                 四參合 {data.bazi.siheAudit.consensusScore}%
               </span>
             )}
-            <span className="tag-neutral text-[10.5px] px-2 py-0.5 rounded hidden xl:inline-flex">
+            <span className="tag-neutral text-xs px-2 py-0.5 rounded hidden xl:inline-flex">
               {KB_MANIFEST.dbFileCount} 座原典庫
             </span>
           </div>
@@ -142,7 +142,7 @@ export function ProWorkbenchBar({
             >
               <FileCode2 className="w-3.5 h-3.5 text-[var(--text-muted)]" />
               JSON
-              {!canExportPro && <span className="text-[10px] tone-gold font-mono">Master</span>}
+              {!canExportPro && <span className="text-[11.5px] tone-gold font-mono">Master</span>}
             </button>
 
             <button
@@ -179,7 +179,7 @@ export function ProWorkbenchBar({
                   <button
                     type="button"
                     onClick={onUpgradeClick}
-                    className="text-[10px] tone-cinnabar underline cursor-pointer"
+                    className="text-[11.5px] tone-cinnabar underline cursor-pointer"
                   >
                     升級 Master 生效
                   </button>
@@ -192,7 +192,7 @@ export function ProWorkbenchBar({
                 placeholder="例如：澄明命理工作室 · 陳老師親批"
                 className="w-full rounded-xl px-3 py-2 text-xs surface-card border border-[var(--border-subtle)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
               />
-              <p className="text-[10.5px] text-[var(--text-muted)]">
+              <p className="text-xs text-[var(--text-muted)]">
                 設定後將自動帶入匯出的 Markdown 命書標題與列印 PDF 抬頭（僅存於本機瀏覽器）。
               </p>
             </div>
@@ -203,7 +203,7 @@ export function ProWorkbenchBar({
                   <Download className="w-3.5 h-3.5" />
                   「{userName}」專屬論命／覆盤備註（自動依生辰本機保存）
                 </span>
-                <span className="text-[10px] text-[var(--text-muted)] font-normal">
+                <span className="text-[11.5px] text-[var(--text-muted)] font-normal">
                   {clientNote.length} 字
                 </span>
               </label>

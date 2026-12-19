@@ -61,7 +61,7 @@ export function TarotPhysicalDeckModal({
                   <div className="font-bold tone-cinnabar">
                     第 {idx + 1} 位 · {pos.label}
                   </div>
-                  <div className="text-[10px] text-[var(--text-muted)] line-clamp-1">{pos.role}</div>
+                  <div className="text-[11.5px] text-[var(--text-muted)] line-clamp-1">{pos.role}</div>
                 </div>
                 <select
                   value={slot.cardId}

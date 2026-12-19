@@ -78,7 +78,7 @@ export function BaziDaoistLuckTab({
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div className="surface-card rounded-lg p-2.5">
-                  <div className="text-[10px] text-[var(--text-muted)]">
+                  <div className="text-[11.5px] text-[var(--text-muted)]">
                     本命太歲（{bazi.daoistProfile.taiSui.birthYearGanZhi}）
                   </div>
                   <div className="font-serif-editorial font-bold text-sm mt-0.5">
@@ -86,7 +86,7 @@ export function BaziDaoistLuckTab({
                   </div>
                 </div>
                 <div className="surface-card rounded-lg p-2.5">
-                  <div className="text-[10px] text-[var(--text-muted)]">
+                  <div className="text-[11.5px] text-[var(--text-muted)]">
                     {bazi.daoistProfile.taiSui.targetYear} 值年太歲（{bazi.daoistProfile.taiSui.targetYearGanZhi}）
                   </div>
                   <div className="font-serif-editorial font-bold text-sm mt-0.5">
@@ -97,7 +97,7 @@ export function BaziDaoistLuckTab({
               {bazi.daoistProfile.taiSui.fanTaiSuiTypes.length > 0 && (
                 <div className="flex flex-wrap gap-1.5">
                   {bazi.daoistProfile.taiSui.fanTaiSuiTypes.map((ft) => (
-                    <span key={ft} className="text-[10.5px] px-2 py-0.5 rounded pill-cinnabar font-bold">
+                    <span key={ft} className="text-xs px-2 py-0.5 rounded pill-cinnabar font-bold">
                       {ft}
                     </span>
                   ))}
@@ -260,7 +260,7 @@ export function BaziDaoistLuckTab({
                     onClick={() => setModalMonthIdx(idx)}
                     className="flex flex-col items-center gap-1 rounded-xl py-1.5 px-1 border border-transparent hover:surface-elevated hover:border-[var(--accent-gold)] transition-all cursor-pointer active:scale-95"
                   >
-                    <span className="text-[10.5px] font-mono font-bold text-[var(--text-muted)]">
+                    <span className="text-xs font-mono font-bold text-[var(--text-muted)]">
                       {m.score}
                     </span>
                     <div className="w-full h-16 flex items-end justify-center">
@@ -275,7 +275,7 @@ export function BaziDaoistLuckTab({
                     <span className="font-serif-editorial text-[11px] font-bold leading-none">
                       {m.ganZhi}
                     </span>
-                    <span className="text-[10.5px] text-[var(--text-muted)] leading-none">
+                    <span className="text-xs text-[var(--text-muted)] leading-none">
                       {m.monthName}
                     </span>
                   </button>
@@ -371,11 +371,11 @@ export function BaziDaoistLuckTab({
                   <div className="flex items-center gap-1.5">
                     <span className="font-serif-editorial text-lg font-bold group-hover:tone-cinnabar">{dy.ganZhi}</span>
                     {isCurrent && (
-                      <span className="text-[10.5px] px-1.5 py-0.5 rounded seal-stamp font-bold">現行</span>
+                      <span className="text-xs px-1.5 py-0.5 rounded seal-stamp font-bold">現行</span>
                     )}
                   </div>
                   <span
-                    className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
+                    className={`text-[11.5px] px-2 py-0.5 rounded-full font-semibold ${
                       dy.favorability === "喜用"
                         ? "pill-jade"
                         : dy.favorability === "忌神"
@@ -393,7 +393,7 @@ export function BaziDaoistLuckTab({
                   {dy.ganTenGod} · 地支{dy.element}
                 </div>
                 <p className="text-[11px] text-[var(--text-muted)] leading-snug line-clamp-2">{dy.summary}</p>
-                <div className="text-[10px] font-bold tone-cinnabar pt-0.5">點擊詳解 ↗</div>
+                <div className="text-[11.5px] font-bold tone-cinnabar pt-0.5">點擊詳解 ↗</div>
               </button>
             );
           })}

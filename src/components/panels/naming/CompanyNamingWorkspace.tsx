@@ -333,7 +333,7 @@ export function CompanyNamingWorkspace({
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="seal-stamp seal-stamp-hanko text-[10px]">商號診斷</span>
+              <span className="seal-stamp seal-stamp-hanko text-[11.5px]">商號診斷</span>
               <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${getScorePillClass(analysis.totalScore)}`}>
                 {analysis.grade}
               </span>
@@ -352,7 +352,7 @@ export function CompanyNamingWorkspace({
 
           <div className="flex items-center gap-3 shrink-0">
             <div className="text-right">
-              <div className="text-[10.5px] font-mono text-[var(--text-muted)]">商業契合總分</div>
+              <div className="text-xs font-mono text-[var(--text-muted)]">商業契合總分</div>
               <div className="font-display-latin text-3xl sm:text-4xl font-bold tone-brand tabular-nums leading-none mt-0.5">
                 {analysis.totalScore}
               </div>
@@ -426,17 +426,17 @@ export function CompanyNamingWorkspace({
                     {c.char}
                   </div>
                   <div className="flex items-center justify-center gap-1">
-                    <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                    <span className="text-xs font-mono text-[var(--text-muted)]">
                       {c.strokes} 畫
                     </span>
                     <span
-                      className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${EL_GLAZE_CLASS[c.element]}`}
+                      className={`text-[11.5px] px-1.5 py-0.5 rounded font-bold ${EL_GLAZE_CLASS[c.element]}`}
                     >
                       {c.element}
                     </span>
                   </div>
                   {c.meaning && (
-                    <div className="text-[10px] text-[var(--text-muted)] line-clamp-1">
+                    <div className="text-[11.5px] text-[var(--text-muted)] line-clamp-1">
                       {c.meaning}
                     </div>
                   )}
@@ -630,7 +630,7 @@ export function CompanyNamingWorkspace({
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-1.5 text-[10.5px]">
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs">
                     <span className={`px-2 py-0.5 rounded-full font-bold ${getLuckPillClass(item.num81Luck)}`}>
                       {item.coreStrokes} 畫・{item.num81Title}
                     </span>
@@ -703,12 +703,12 @@ export function CompanyNamingWorkspace({
                   className="min-w-0 flex-1 text-left cursor-pointer group"
                 >
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[10.5px] font-mono font-bold tone-gold">#{idx + 1}</span>
+                    <span className="text-xs font-mono font-bold tone-gold">#{idx + 1}</span>
                     <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate">
                       {c.fullName}
                     </span>
                   </div>
-                  <div className="text-[10.5px] text-[var(--text-muted)] truncate mt-0.5">
+                  <div className="text-xs text-[var(--text-muted)] truncate mt-0.5">
                     {c.industryLabel} · {c.coreStrokes} 畫 {c.num81Title} · {c.industryRelation}
                   </div>
                 </button>

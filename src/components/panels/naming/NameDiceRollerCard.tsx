@@ -232,7 +232,7 @@ export function NameDiceRollerCard({
             <h4 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
               命理骰子隨機取名機・古今詩詞命名大典
             </h4>
-            <span className="px-2 py-0.5 rounded-full pill-gold text-[10.5px] font-bold">
+            <span className="px-2 py-0.5 rounded-full pill-gold text-xs font-bold">
               {NAMING_CHAR_LEXICON.length} 精選吉字 × {CLASSICAL_NAME_PAIR_DB.length} 詩詞名典
             </span>
           </div>
@@ -276,7 +276,7 @@ export function NameDiceRollerCard({
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <span className="text-[11px] font-semibold text-[var(--text-muted)]">典籍來源快篩（連動擲骰與下方名典）</span>
           {corpus !== "all" && (
-            <span className="text-[10.5px] tone-gold font-semibold">
+            <span className="text-xs tone-gold font-semibold">
               已鎖定《{corpus}》典故優先出名
             </span>
           )}
@@ -441,7 +441,7 @@ export function NameDiceRollerCard({
                       {item.fullName}
                     </span>
                     {idx === 0 && (
-                      <span className="px-1.5 py-0.5 rounded pill-gold text-[10px] font-bold shrink-0">
+                      <span className="px-1.5 py-0.5 rounded pill-gold text-[11.5px] font-bold shrink-0">
                         本擲首選
                       </span>
                     )}
@@ -452,7 +452,7 @@ export function NameDiceRollerCard({
                 </div>
 
                 {/* Metrics Strip */}
-                <div className="flex flex-wrap items-center gap-1.5 text-[10.5px]">
+                <div className="flex flex-wrap items-center gap-1.5 text-xs">
                   <span className="px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)] font-semibold">
                     三才 {item.sanCai}（{item.sanCaiLuck}）
                   </span>
@@ -473,7 +473,7 @@ export function NameDiceRollerCard({
                 <div className="space-y-1">
                   {item.charNotes.map((cn, ci) => (
                     <div key={`${cn.char}-${ci}`} className="flex items-baseline gap-1.5 text-[11px]">
-                      <span className={`px-1.5 py-0.5 rounded font-bold text-[10px] shrink-0 ${EL_GLAZE_CLASS[cn.element]}`}>
+                      <span className={`px-1.5 py-0.5 rounded font-bold text-[11.5px] shrink-0 ${EL_GLAZE_CLASS[cn.element]}`}>
                         {cn.char}·{cn.element} {cn.strokes}畫
                       </span>
                       <span className="text-[var(--text-secondary)] truncate">{cn.meaning}</span>
@@ -483,7 +483,7 @@ export function NameDiceRollerCard({
 
                 {/* Classical Source / Verse when available */}
                 {(item.literarySource || item.pairMeaning) && (
-                  <div className="rounded-lg px-2.5 py-1.5 surface-card border border-[var(--border-subtle)]/80 text-[10.5px] space-y-0.5">
+                  <div className="rounded-lg px-2.5 py-1.5 surface-card border border-[var(--border-subtle)]/80 text-xs space-y-0.5">
                     {item.literarySource && (
                       <div className="font-semibold tone-gold">
                         出處：{item.literarySource}
@@ -592,18 +592,18 @@ export function NameDiceRollerCard({
                           {full}
                         </span>
                         <div className="flex items-center gap-1 shrink-0">
-                          <span className="px-1.5 py-0.5 rounded pill-gold text-[10px] font-semibold">
+                          <span className="px-1.5 py-0.5 rounded pill-gold text-[11.5px] font-semibold">
                             {pair.corpus}
                           </span>
-                          <span className="px-1.5 py-0.5 rounded pill-indigo text-[10px] font-semibold">
+                          <span className="px-1.5 py-0.5 rounded pill-indigo text-[11.5px] font-semibold">
                             {pair.style}
                           </span>
                         </div>
                       </div>
-                      <div className="text-[10.5px] font-semibold tone-indigo truncate">
+                      <div className="text-xs font-semibold tone-indigo truncate">
                         {pair.source}
                       </div>
-                      <div className="text-[10.5px] text-[var(--text-muted)] line-clamp-2 leading-snug">
+                      <div className="text-xs text-[var(--text-muted)] line-clamp-2 leading-snug">
                         「{pair.verse}」— {pair.meaning}
                       </div>
                     </button>

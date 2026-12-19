@@ -165,7 +165,7 @@ export function LivingChartPsychSuiteCard({
 
         <div className="flex items-center gap-2 shrink-0">
           <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-3 py-2 text-right">
-            <div className="text-[10px] font-mono text-[var(--text-muted)]">洞察清晰度</div>
+            <div className="text-[11.5px] font-mono text-[var(--text-muted)]">洞察清晰度</div>
             <div className="text-sm font-mono font-bold text-[var(--accent-brand)]">
               +{evalResult.irt.precisionGainPct}% · {evalResult.irt.answeredTotal}/{evalResult.irt.totalQuestions} 題
             </div>
@@ -280,7 +280,7 @@ export function LivingChartPsychSuiteCard({
                         }`}
                       >
                         <div className="text-sm font-mono font-bold">{opt.short}</div>
-                        <div className={`text-[10px] mt-0.5 ${selected ? "text-white/90" : "text-[var(--text-muted)]"}`}>
+                        <div className={`text-[11.5px] mt-0.5 ${selected ? "text-white/90" : "text-[var(--text-muted)]"}`}>
                           {opt.full}
                         </div>
                       </button>
@@ -300,7 +300,7 @@ export function LivingChartPsychSuiteCard({
                         key={item.id}
                         type="button"
                         onClick={() => setStepIndex((p) => ({ ...p, ocean: idx }))}
-                        className={`h-6 w-6 rounded-md text-[10px] font-mono font-semibold border transition-colors cursor-pointer ${
+                        className={`h-6 w-6 rounded-md text-[11.5px] font-mono font-semibold border transition-colors cursor-pointer ${
                           isCur
                             ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white"
                             : answered
@@ -320,7 +320,7 @@ export function LivingChartPsychSuiteCard({
             <div className="lg:col-span-6 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-3.5">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <div className="text-[10.5px] font-mono uppercase tracking-[0.12em] text-[var(--accent-gold)] font-bold">
+                  <div className="text-xs font-mono uppercase tracking-[0.12em] text-[var(--accent-gold)] font-bold">
                     五大人格即時側寫
                   </div>
                   <div className="font-serif-editorial text-base font-bold text-[var(--text-main)]">
@@ -417,7 +417,7 @@ export function LivingChartPsychSuiteCard({
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-xs sm:text-sm font-semibold">{opt.label}</span>
                           <span
-                            className={`shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                            className={`shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[11.5px] font-bold ${
                               selected ? "bg-white/20 text-white" : "bg-[var(--accent-brand-bg)] text-[var(--accent-brand)]"
                             }`}
                           >
@@ -442,7 +442,7 @@ export function LivingChartPsychSuiteCard({
                       key={item.id}
                       type="button"
                       onClick={() => setStepIndex((p) => ({ ...p, jung8: idx }))}
-                      className={`h-6 w-6 rounded-md text-[10px] font-mono font-semibold border transition-colors cursor-pointer ${
+                      className={`h-6 w-6 rounded-md text-[11.5px] font-mono font-semibold border transition-colors cursor-pointer ${
                         isCur
                           ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white"
                           : answered
@@ -458,7 +458,7 @@ export function LivingChartPsychSuiteCard({
             </div>
 
             <div className="lg:col-span-6 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-3.5">
-              <div className="text-[10.5px] font-mono uppercase tracking-[0.12em] text-[var(--accent-gold)] font-bold">
+              <div className="text-xs font-mono uppercase tracking-[0.12em] text-[var(--accent-gold)] font-bold">
                 最貼近你的三大思維原型
               </div>
 
@@ -477,7 +477,7 @@ export function LivingChartPsychSuiteCard({
                       <span>{m.similarityPct}%</span>
                     </div>
                     <div className="text-xs font-bold text-[var(--text-main)] mt-1">{m.title}</div>
-                    <div className="text-[10px] font-mono text-[var(--text-muted)] mt-1">
+                    <div className="text-[11.5px] font-mono text-[var(--text-muted)] mt-1">
                       {m.stack.join(" → ")}
                     </div>
                   </div>
@@ -560,7 +560,7 @@ export function LivingChartPsychSuiteCard({
                       key={item.id}
                       type="button"
                       onClick={() => setStepIndex((p) => ({ ...p, decision: idx }))}
-                      className={`h-6 w-6 rounded-md text-[10px] font-mono font-semibold border transition-colors cursor-pointer ${
+                      className={`h-6 w-6 rounded-md text-[11.5px] font-mono font-semibold border transition-colors cursor-pointer ${
                         isCur
                           ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white"
                           : answered
@@ -577,7 +577,7 @@ export function LivingChartPsychSuiteCard({
 
             <div className="lg:col-span-6 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-elevated)] p-4 sm:p-5 space-y-3.5">
               <div>
-                <div className="text-[10.5px] font-mono uppercase tracking-[0.12em] text-[var(--accent-gold)] font-bold">
+                <div className="text-xs font-mono uppercase tracking-[0.12em] text-[var(--accent-gold)] font-bold">
                   決策與修復原型結果
                 </div>
                 <div className="font-serif-editorial text-base font-bold text-[var(--text-main)]">

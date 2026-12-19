@@ -132,7 +132,7 @@ export function LuopanSensorModal({
                   {String(Math.round(heading)).padStart(3, "0")}° {facingMountain.dir}·{facingMountain.name}山
                 </span>
                 <span
-                  className={`text-[10.5px] px-1.5 py-0.5 rounded-full font-bold shrink-0 ${
+                  className={`text-xs px-1.5 py-0.5 rounded-full font-bold shrink-0 ${
                     plainVerdict.tone === "cinnabar"
                       ? "pill-cinnabar"
                       : plainVerdict.tone === "jade"
@@ -152,7 +152,7 @@ export function LuopanSensorModal({
               <button
                 type="button"
                 onClick={onOpenLockedDetailModal}
-                className="px-2.5 py-1.5 rounded-xl btn-imperial text-[10.5px] font-bold cursor-pointer active:scale-95"
+                className="px-2.5 py-1.5 rounded-xl btn-imperial text-xs font-bold cursor-pointer active:scale-95"
               >
                 詳解
               </button>
@@ -193,7 +193,7 @@ export function LuopanSensorModal({
             <div className="flex items-start justify-between gap-3 flex-wrap">
               <div className="space-y-1">
                 <span
-                  className={`inline-block text-[10.5px] px-2 py-0.5 rounded-full font-bold ${
+                  className={`inline-block text-xs px-2 py-0.5 rounded-full font-bold ${
                     plainVerdict.tone === "cinnabar"
                       ? "pill-cinnabar"
                       : plainVerdict.tone === "jade"
@@ -209,11 +209,11 @@ export function LuopanSensorModal({
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <div className="surface-card rounded-xl px-2.5 py-1.5 border border-[var(--border-subtle)] text-center min-w-[66px]">
-                  <div className="text-[10.5px] text-[var(--text-muted)]">長期空間</div>
+                  <div className="text-xs text-[var(--text-muted)]">長期空間</div>
                   <div className="font-mono font-bold text-sm tone-jade">{spatialScore}分</div>
                 </div>
                 <div className="surface-card rounded-xl px-2.5 py-1.5 border border-[var(--border-subtle)] text-center min-w-[66px]">
-                  <div className="text-[10.5px] text-[var(--text-muted)]">此刻奇門</div>
+                  <div className="text-xs text-[var(--text-muted)]">此刻奇門</div>
                   <div className="font-mono font-bold text-sm tone-indigo">{qimenScore}分</div>
                 </div>
               </div>
@@ -255,7 +255,7 @@ export function LuopanSensorModal({
               </div>
               <div className="font-bold text-[var(--text-main)]">{activeStarCombo.title}</div>
               <p className="text-[11px] leading-relaxed text-[var(--text-main)]/90">{activeStarCombo.plainAdvice}</p>
-              <p className="text-[10.5px] text-[var(--text-muted)] italic">{activeStarCombo.classicalHint}</p>
+              <p className="text-xs text-[var(--text-muted)] italic">{activeStarCombo.classicalHint}</p>
             </div>
 
             <div className="surface-elevated rounded-xl p-3 space-y-1.5 border border-[var(--border-subtle)]">
@@ -265,7 +265,7 @@ export function LuopanSensorModal({
               </div>
               <div className="font-bold text-[var(--text-main)]">{period9Mountain.period9Pattern}</div>
               <p className="text-[11px] leading-relaxed text-[var(--text-main)]/90">{period9Mountain.wealthActivation}</p>
-              <p className="text-[10.5px] text-[var(--text-muted)]">{degreePrecision.actionTip}</p>
+              <p className="text-xs text-[var(--text-muted)]">{degreePrecision.actionTip}</p>
             </div>
           </div>
 
@@ -274,7 +274,7 @@ export function LuopanSensorModal({
               <strong className="tone-indigo">
                 即時奇門（{activeSlot.label}・{activeQimenPalace.door}／{activeQimenPalace.deity}／{activeQimenPalace.star}）
               </strong>
-              <span className="font-mono text-[10.5px] text-[var(--text-muted)]">
+              <span className="font-mono text-xs text-[var(--text-muted)]">
                 天{activeQimenPalace.heavenStem} / 地{activeQimenPalace.earthStem} · 本命 {fengShui.kuaName}
               </span>
             </div>

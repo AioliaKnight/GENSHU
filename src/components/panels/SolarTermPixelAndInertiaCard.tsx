@@ -77,8 +77,8 @@ export function SolarTermPixelAndInertiaCard() {
                   color: cell.score && cell.score >= 4 ? "var(--btn-primary-text)" : "var(--text-main)",
                 }}
               >
-                <div className="text-[10px] font-mono leading-tight">{cell.dayLabel}</div>
-                <div className="text-[9px] font-semibold truncate h-3.5">
+                <div className="text-[11px] font-mono leading-tight">{cell.dayLabel}</div>
+                <div className="text-[11px] font-semibold truncate h-3.5">
                   {cell.solarTermTag ?? (cell.score ? `★${cell.score}` : "·")}
                 </div>
               </div>
@@ -86,7 +86,7 @@ export function SolarTermPixelAndInertiaCard() {
           })}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[10px] text-[var(--text-muted)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[var(--text-muted)]">
           <div className="flex flex-wrap gap-2">
             {[1, 2, 3, 4, 5].map((lv) => (
               <span key={lv} className="inline-flex items-center gap-1">

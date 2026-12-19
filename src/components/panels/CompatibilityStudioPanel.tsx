@@ -258,7 +258,7 @@ export function CompatibilityStudioPanel({
                     </span>
                   </div>
                   {isFocusPalace && (
-                    <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${activeLensMeta.badgeClass}`}>
+                    <span className={`px-1.5 py-0.5 rounded text-[11.5px] font-bold border ${activeLensMeta.badgeClass}`}>
                       {lens === "romance" ? "伴侶焦點宮" : "合夥焦點宮"}
                     </span>
                   )}
@@ -558,7 +558,7 @@ export function CompatibilityStudioPanel({
                             <span className="font-bold text-[var(--text-main)]">{dim.label}</span>
                             {isCoreForLens && (
                               <span
-                                className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${activeLensMeta.badgeClass}`}
+                                className={`px-1.5 py-0.5 rounded text-[11.5px] font-bold border ${activeLensMeta.badgeClass}`}
                               >
                                 核心權重
                               </span>
@@ -908,13 +908,13 @@ export function CompatibilityStudioPanel({
                             <div className="flex items-center gap-1.5">
                               {isLensSpotlight && (
                                 <span
-                                  className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${activeLensMeta.badgeClass}`}
+                                  className={`px-1.5 py-0.5 rounded text-[11.5px] font-bold border ${activeLensMeta.badgeClass}`}
                                 >
                                   {lens === "romance" ? "伴侶重點" : "合夥重點"}
                                 </span>
                               )}
                               <span
-                                className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${natureStyle}`}
+                                className={`px-2 py-0.5 rounded-md text-[11.5px] font-bold border ${natureStyle}`}
                               >
                                 {asp.nature}
                               </span>

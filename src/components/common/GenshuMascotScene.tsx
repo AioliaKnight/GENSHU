@@ -416,7 +416,7 @@ export function GenshuMascotScene({
           aria-hidden="true"
           animate={{ y: [2, -9], opacity: [0, 0.78, 0] }}
           transition={{ duration: 2.9, repeat: Infinity, ease: "easeOut" }}
-          className="pointer-events-none absolute -top-1 right-1 text-[9px] font-mono font-bold tone-brand"
+          className="pointer-events-none absolute -top-1 right-1 text-[11.5px] font-mono font-bold tone-brand"
         >
           z
         </m.span>
@@ -534,7 +534,7 @@ export function MascotTrioGalleryModal({
         <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-[var(--border-subtle)]">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="seal-stamp seal-stamp-hanko text-[9px]">靈獸</span>
+              <span className="seal-stamp seal-stamp-hanko text-[11.5px]">靈獸</span>
               <h2 className="font-serif-editorial text-sm sm:text-base font-bold text-[var(--text-main)] truncate">
                 玄樞書房三靈獸・動態場景圖鑑
               </h2>
@@ -609,7 +609,7 @@ export function MascotTrioGalleryModal({
                     <div className="text-xs font-serif-editorial font-bold text-[var(--text-main)]">
                       {item.title}
                     </div>
-                    <div className="text-[10px] font-mono text-[var(--text-muted)]">
+                    <div className="text-[11.5px] font-mono text-[var(--text-muted)]">
                       {char.nameZh} · {item.category}
                     </div>
                   </div>

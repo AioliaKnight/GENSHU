@@ -344,7 +344,7 @@ export function AccountCloudDialog({
                       <span className="font-bold text-sm text-[var(--text-main)] truncate">
                         {session.user.name}
                       </span>
-                      <span className="text-[10px] px-2 py-0.5 rounded-md pill-jade font-semibold">
+                      <span className="text-[11.5px] px-2 py-0.5 rounded-md pill-jade font-semibold">
                         已連結 Google
                       </span>
                     </div>
@@ -388,25 +388,25 @@ export function AccountCloudDialog({
                 ) : cloudMeta ? (
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
                     <div className="surface-card rounded-lg px-2.5 py-2 border border-[var(--border-subtle)]">
-                      <div className="text-[10px] text-[var(--text-muted)]">上次雲端備份</div>
+                      <div className="text-[11.5px] text-[var(--text-muted)]">上次雲端備份</div>
                       <div className="font-mono text-[11px] font-bold text-[var(--text-main)] mt-0.5">
                         {formatIsoTime(cloudMeta.modifiedTime)}
                       </div>
                     </div>
                     <div className="surface-card rounded-lg px-2.5 py-2 border border-[var(--border-subtle)]">
-                      <div className="text-[10px] text-[var(--text-muted)]">雲端命造數</div>
+                      <div className="text-[11.5px] text-[var(--text-muted)]">雲端命造數</div>
                       <div className="font-mono text-xs font-bold tone-brand mt-0.5">
                         {cloudMeta.profilesCount ?? "—"} 組
                       </div>
                     </div>
                     <div className="surface-card rounded-lg px-2.5 py-2 border border-[var(--border-subtle)]">
-                      <div className="text-[10px] text-[var(--text-muted)]">備份大小</div>
+                      <div className="text-[11.5px] text-[var(--text-muted)]">備份大小</div>
                       <div className="font-mono text-xs font-bold tone-gold mt-0.5">
                         {formatBytes(cloudMeta.sizeBytes)}
                       </div>
                     </div>
                     <div className="surface-card rounded-lg px-2.5 py-2 border border-[var(--border-subtle)]">
-                      <div className="text-[10px] text-[var(--text-muted)]">完整性校驗碼</div>
+                      <div className="text-[11.5px] text-[var(--text-muted)]">完整性校驗碼</div>
                       <div className="font-mono text-xs font-bold text-[var(--text-secondary)] mt-0.5">
                         {cloudMeta.checksum || "已驗證"}
                       </div>
@@ -595,7 +595,7 @@ export function AccountCloudDialog({
                 key={lbl}
                 className="surface-card rounded-xl px-2 py-2 border border-[var(--border-subtle)]/80"
               >
-                <div className="text-[10px] text-[var(--text-muted)]">{lbl}</div>
+                <div className="text-[11.5px] text-[var(--text-muted)]">{lbl}</div>
                 <div className="font-mono font-bold text-xs text-[var(--text-main)] mt-0.5">
                   {val}
                 </div>
@@ -613,7 +613,7 @@ export function AccountCloudDialog({
                 <Download className="w-3.5 h-3.5" />
               </div>
               <div className="font-bold text-xs text-[var(--text-main)]">下載完整備份 (.json)</div>
-              <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed">
+              <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                 打包所有命盤、占卜、命名與活盤資料，附完整性校驗碼。
               </p>
             </button>
@@ -623,7 +623,7 @@ export function AccountCloudDialog({
                 <div className="w-7 h-7 rounded-lg pill-jade flex items-center justify-center">
                   <Upload className="w-3.5 h-3.5" />
                 </div>
-                <div className="inline-flex rounded-lg p-0.5 bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[10px]">
+                <div className="inline-flex rounded-lg p-0.5 bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[11.5px]">
                   <button
                     type="button"
                     onClick={() => setLocalImportMode("merge")}
@@ -656,7 +656,7 @@ export function AccountCloudDialog({
                 <div className="font-bold text-xs text-[var(--text-main)] group-hover:underline">
                   匯入本機備份檔 (.json)
                 </div>
-                <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed mt-0.5">
+                <p className="text-xs text-[var(--text-muted)] leading-relaxed mt-0.5">
                   目前模式：{localImportMode === "merge" ? "智慧合併去重" : "完整覆蓋還原"}
                 </p>
               </button>
@@ -671,7 +671,7 @@ export function AccountCloudDialog({
                 <FileText className="w-3.5 h-3.5" />
               </div>
               <div className="font-bold text-xs text-[var(--text-main)]">匯出覺察日誌 (.md)</div>
-              <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed">
+              <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                 將塔羅、盧恩與六爻紀錄匯出為純文字 Markdown 保存。
               </p>
             </button>

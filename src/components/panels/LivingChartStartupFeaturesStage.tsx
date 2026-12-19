@@ -255,7 +255,7 @@ export function LivingChartStartupFeaturesStage({
           <div className="rounded-xl bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] p-3 space-y-1 text-[11px] text-[var(--text-muted)] leading-relaxed">
             <div className="flex items-center justify-between gap-2">
               <span className="font-semibold text-[var(--text-main)]">五運六氣古典口訣註解</span>
-              <span className="font-mono text-[10px] text-[var(--accent-brand)] font-semibold">
+              <span className="font-mono text-[11.5px] text-[var(--accent-brand)] font-semibold">
                 {wuyun.ruleProvenanceCode}
               </span>
             </div>
@@ -324,7 +324,7 @@ export function LivingChartStartupFeaturesStage({
                     {b.hexagramTransition}
                   </span>
                   {b.recommendedTag && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-brand)] text-[var(--btn-primary-text)] px-2 py-0.5 text-[10px] font-semibold">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-brand)] text-[var(--btn-primary-text)] px-2 py-0.5 text-[11.5px] font-semibold">
                       <Sparkles className="h-3 w-3" />
                       最平衡路線
                     </span>

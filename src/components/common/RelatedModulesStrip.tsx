@@ -339,7 +339,7 @@ export function RelatedModulesStrip({ activeTab, onNavigate }: RelatedModulesStr
                 </span>
                 <span className="inline-flex items-center gap-1 shrink-0">
                   <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded font-semibold ${
+                    className={`text-[11.5px] px-1.5 py-0.5 rounded font-semibold ${
                       isPrimaryNext
                         ? "bg-[var(--accent-brand)] text-[var(--btn-primary-text)]"
                         : "hidden sm:inline tier-tag-static"

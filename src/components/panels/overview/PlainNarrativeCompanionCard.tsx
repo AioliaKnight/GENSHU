@@ -59,7 +59,7 @@ export function PlainNarrativeCompanionCard({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
         <div className="space-y-1">
-          <div className="font-display-latin text-[10.5px] tracking-[0.18em] uppercase tone-brand">
+          <div className="font-display-latin text-xs tracking-[0.18em] uppercase tone-brand">
             PLAIN-LANGUAGE READING &amp; PACING GUIDE
           </div>
           <h3 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)] flex items-center gap-2">
@@ -220,11 +220,11 @@ export function PlainNarrativeCompanionCard({
               <span className="font-serif-editorial font-bold text-[var(--text-main)]">
                 近三年轉折高峰：{peakNode.year} {peakNode.ganZhi}
               </span>
-              <span className="text-[10.5px] px-1.5 py-0.5 rounded font-mono font-bold pill-gold">
+              <span className="text-xs px-1.5 py-0.5 rounded font-mono font-bold pill-gold">
                 動能 {peakNode.score} · {peakNode.badge}
               </span>
               {peakNode.year === targetYear && (
-                <span className="text-[10px] px-1.5 py-0.5 rounded pill-jade font-bold">
+                <span className="text-[11.5px] px-1.5 py-0.5 rounded pill-jade font-bold">
                   即為今年
                 </span>
               )}

@@ -253,18 +253,18 @@ function CarvedRuneStone({
         </g>
       </svg>
 
-      <span className="absolute top-1.5 left-2 text-[10px] font-mono text-[#cfc5a8]/65">
+      <span className="absolute top-1.5 left-2 text-[11px] font-mono text-[#cfc5a8]/65">
         {String(rune.index).padStart(2, "0")}
       </span>
       {isReversed && (
         <span
-          className="absolute top-1.5 right-1.5 text-[9px] font-bold px-1 rounded bg-[#a62c22]/85 text-[#f6eee0] leading-tight"
+          className="absolute top-1.5 right-1.5 text-[11px] font-bold px-1 rounded bg-[#a62c22]/85 text-[#f6eee0] leading-tight"
           title="Merkstave 逆位（符石翻轉 180°）"
         >
           逆
         </span>
       )}
-      <span className="absolute bottom-1.5 inset-x-1 text-center text-[10px] tracking-widest uppercase font-semibold text-[#cfc5a8]/85 truncate">
+      <span className="absolute bottom-1.5 inset-x-1 text-center text-[11px] tracking-widest uppercase font-semibold text-[#cfc5a8]/85 truncate">
         {rune.nameEn}
       </span>
     </div>
@@ -676,7 +676,7 @@ export function RunesPanel({
                 >
                   <div className="font-bold text-xs sm:text-sm">{meta.name}</div>
                   <div
-                    className={`text-[10.5px] mt-0.5 line-clamp-1 ${
+                    className={`text-[11px] mt-0.5 line-clamp-1 ${
                       spreadId === id ? "text-white/85" : "text-[var(--text-muted)]"
                     }`}
                   >
@@ -700,7 +700,7 @@ export function RunesPanel({
                         key={p.label}
                         type="button"
                         onClick={() => syncChoiceQuestion(p.a, p.b)}
-                        className="text-[10.5px] px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] cursor-pointer"
+                        className="text-[11px] px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] cursor-pointer"
                       >
                         {p.label}
                       </button>
@@ -847,7 +847,7 @@ export function RunesPanel({
                             : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
                         }`}
                       >
-                        <div className="text-[10.5px] font-bold text-[var(--text-muted)] truncate">
+                        <div className="text-[11px] font-bold text-[var(--text-muted)] truncate">
                           {slot.label}
                         </div>
                         <div className="flex items-center justify-between gap-1">
@@ -861,7 +861,7 @@ export function RunesPanel({
                                 e.stopPropagation();
                                 handleToggleManualReverse(idx);
                               }}
-                              className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold cursor-pointer ${
+                              className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-bold cursor-pointer ${
                                 pick.reversed ? "pill-cinnabar" : "pill-gold"
                               }`}
                               title="切換正位／逆位"
@@ -870,7 +870,7 @@ export function RunesPanel({
                               {pick.reversed ? "逆位" : "正位"}
                             </button>
                           ) : (
-                            <span className="px-1.5 py-0.5 rounded pill-jade text-[10px] font-semibold">
+                            <span className="px-1.5 py-0.5 rounded pill-jade text-[11px] font-semibold">
                               對稱
                             </span>
                           )}
@@ -898,7 +898,7 @@ export function RunesPanel({
                         title={`${r.nameEn} ${r.nameZh}`}
                       >
                         <span className="font-runic text-lg tone-gold leading-none">{r.glyph}</span>
-                        <span className="text-[9.5px] font-semibold truncate w-full text-center">
+                        <span className="text-[11px] font-semibold truncate w-full text-center">
                           {r.nameZh.split("（")[0]}
                         </span>
                       </button>
@@ -1039,11 +1039,11 @@ export function RunesPanel({
                         }`}
                       >
                         {opts?.tag && (
-                          <span className={`text-[9.5px] px-2 py-0.5 rounded-full font-bold leading-none ${opts.tag.toneClass}`}>
+                          <span className={`text-[11px] px-2 py-0.5 rounded-full font-bold leading-none ${opts.tag.toneClass}`}>
                             {opts.tag.text}
                           </span>
                         )}
-                        <span className="text-[10.5px] font-bold text-[var(--text-muted)] line-clamp-1 w-full">
+                        <span className="text-[11px] font-bold text-[var(--text-muted)] line-clamp-1 w-full">
                           {item.positionLabel}
                         </span>
                         <CarvedRuneStone
@@ -1057,7 +1057,7 @@ export function RunesPanel({
                             {item.rune.nameZh.split("（")[0]}
                           </div>
                           <span
-                            className={`inline-block text-[10px] px-2 py-0.5 rounded-full font-bold ${oriClass}`}
+                            className={`inline-block text-[11px] px-2 py-0.5 rounded-full font-bold ${oriClass}`}
                           >
                             {item.orientation}
                           </span>
@@ -1186,13 +1186,13 @@ export function RunesPanel({
                           <div className="pointer-events-none absolute inset-[33%] rounded-full border border-dashed border-[var(--accent-cinnabar)]/45" />
                           <div className="pointer-events-none absolute left-1/2 top-3 bottom-3 w-px -translate-x-1/2 bg-[var(--border-subtle)]/60" />
                           <div className="pointer-events-none absolute top-1/2 left-3 right-3 h-px -translate-y-1/2 bg-[var(--border-subtle)]/60" />
-                          <span className="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 text-[9.5px] font-bold text-[var(--text-muted)] bg-[var(--bg-surface)]/80 px-1.5 rounded">
+                          <span className="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 text-[11px] font-bold text-[var(--text-muted)] bg-[var(--bg-surface)]/80 px-1.5 rounded">
                             外環環境
                           </span>
-                          <span className="pointer-events-none absolute top-[17%] left-1/2 -translate-x-1/2 text-[9.5px] font-bold tone-gold bg-[var(--bg-surface)]/80 px-1.5 rounded">
+                          <span className="pointer-events-none absolute top-[17%] left-1/2 -translate-x-1/2 text-[11px] font-bold tone-gold bg-[var(--bg-surface)]/80 px-1.5 rounded">
                             中環運作
                           </span>
-                          <span className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[9.5px] font-bold tone-cinnabar opacity-65">
+                          <span className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[11px] font-bold tone-cinnabar opacity-65">
                             內環核心
                           </span>
 
@@ -1224,7 +1224,7 @@ export function RunesPanel({
                                     selected={isSelected}
                                   />
                                   <span
-                                    className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold whitespace-nowrap shadow ${
+                                    className={`text-[11px] px-1.5 py-0.5 rounded-full font-bold whitespace-nowrap shadow ${
                                       isSelected
                                         ? "bg-[var(--accent-cinnabar)] text-white"
                                         : "bg-[#181714]/88 text-[#ece7de]"
@@ -1237,7 +1237,7 @@ export function RunesPanel({
                             );
                           })}
                         </div>
-                        <div className="flex flex-wrap justify-center gap-1.5 text-[10.5px] text-[var(--text-muted)]">
+                        <div className="flex flex-wrap justify-center gap-1.5 text-[11px] text-[var(--text-muted)]">
                           {result.drawn.map((item, idx) => (
                             <button
                               key={`cloth-chip-${idx}`}
@@ -1484,11 +1484,11 @@ export function RunesPanel({
                   <div className="grid grid-cols-3 gap-2 text-center text-xs">
                     {(["弗雷亞之組", "海姆達爾之組", "提爾之組"] as RuneAett[]).map((aett) => (
                       <div key={aett} className="surface-elevated rounded-xl p-2.5 space-y-0.5">
-                        <div className="text-[10.5px] font-bold">{aett.replace("之組", "組")}</div>
+                        <div className="text-[11px] font-bold">{aett.replace("之組", "組")}</div>
                         <div className="text-lg font-mono font-bold tone-gold">
                           {result.aettCounts[aett]}
                         </div>
-                        <div className="text-[10px] text-[var(--text-muted)]">
+                        <div className="text-[11px] text-[var(--text-muted)]">
                           {aett === "弗雷亞之組"
                             ? "資源財富"
                             : aett === "海姆達爾之組"
@@ -1645,10 +1645,10 @@ export function RunesPanel({
                     }`}
                   >
                     <span className="font-runic text-2xl tone-gold leading-none">{r.glyph}</span>
-                    <span className="text-[10.5px] font-bold truncate w-full text-center">
+                    <span className="text-[11px] font-bold truncate w-full text-center">
                       {r.nameZh.split("（")[0]}
                     </span>
-                    <span className="text-[9.5px] text-[var(--text-muted)]">
+                    <span className="text-[11px] text-[var(--text-muted)]">
                       {r.element} · {r.reversible ? "可逆" : "對稱"}
                     </span>
                   </button>
@@ -1730,7 +1730,7 @@ export function RunesPanel({
                   <div className="font-bold tone-jade">正位顯化</div>
                   <div className="flex flex-wrap gap-1">
                     {lexiconRune.uprightKeywords.map((kw) => (
-                      <span key={kw} className="px-2 py-0.5 rounded surface-elevated text-[10.5px]">
+                      <span key={kw} className="px-2 py-0.5 rounded surface-elevated text-[11px]">
                         #{kw}
                       </span>
                     ))}
@@ -1746,7 +1746,7 @@ export function RunesPanel({
                   </div>
                   <div className="flex flex-wrap gap-1">
                     {lexiconRune.merkstaveKeywords.map((kw) => (
-                      <span key={kw} className="px-2 py-0.5 rounded surface-elevated text-[10.5px]">
+                      <span key={kw} className="px-2 py-0.5 rounded surface-elevated text-[11px]">
                         #{kw}
                       </span>
                     ))}
@@ -1984,7 +1984,7 @@ export function RunesPanel({
                       <div className="text-xs font-bold text-[var(--text-main)] truncate">
                         {r.nameEn} · {r.nameZh}
                       </div>
-                      <div className="text-[10.5px] text-[var(--text-muted)]">
+                      <div className="text-[11px] text-[var(--text-muted)]">
                         {r.element}象 · {r.uprightKeywords.slice(0, 2).join("、")}
                       </div>
                     </div>
@@ -2028,14 +2028,14 @@ export function RunesPanel({
             <div className="reading-well-accent p-3.5 sm:p-4 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-display-latin text-[10.5px] font-bold tracking-[0.18em] uppercase tone-gold">
+                  <span className="font-display-latin text-[11px] font-bold tracking-[0.18em] uppercase tone-gold">
                     PYTHAGOREAN NAME NUMEROLOGY
                   </span>
                   <span className="font-serif-editorial font-bold text-xs sm:text-sm text-[var(--text-main)]">
                     英文名「{numerology.englishNameNumerology.rawName}」三軸靈數共振
                   </span>
                 </div>
-                <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                <span className="text-[11px] font-mono text-[var(--text-muted)]">
                   {numerology.englishNameNumerology.normalizedLetters}
                 </span>
               </div>
@@ -2065,7 +2065,7 @@ export function RunesPanel({
                 ].map((card) => (
                   <div key={card.label} className="surface-card rounded-xl p-2.5 space-y-1">
                     <div className="flex items-center justify-between gap-1">
-                      <span className="text-[10.5px] text-[var(--text-muted)] font-semibold">
+                      <span className="text-[11px] text-[var(--text-muted)] font-semibold">
                         {card.label}
                       </span>
                       <span className={`px-1.5 py-0.5 rounded text-[11px] font-mono font-bold ${card.pill}`}>
@@ -2103,7 +2103,7 @@ export function RunesPanel({
                           第 {pin.stage} 高峰 · {pin.ageRange}
                         </span>
                         {pin.isCurrent && (
-                          <span className="px-1.5 py-0.5 rounded-full pill-gold text-[10px] font-bold">
+                          <span className="px-1.5 py-0.5 rounded-full pill-gold text-[11px] font-bold">
                             當前
                           </span>
                         )}

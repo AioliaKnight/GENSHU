@@ -114,7 +114,7 @@ export function TarotCardInspector({
                 <div className="font-serif-editorial font-bold text-sm sm:text-base text-[#ece7de]">
                   {activeCard.roman}. {activeCard.name}
                 </div>
-                <div className="text-[10px] text-[#e8d5b3]">
+                <div className="text-[11.5px] text-[#e8d5b3]">
                   {activeCard.isReversed ? "逆位 ↻" : "正位"} · {activeCard.astro}
                 </div>
               </div>
@@ -180,7 +180,7 @@ export function TarotCardInspector({
                     ✦ 補牌對位共振解讀（對象：{activeCard.targetLabel}）
                   </strong>
                   {activeCard.dignityWithTarget && (
-                    <span className="text-[10px] px-2 py-0.5 rounded-full pill-gold font-bold">
+                    <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
                       {activeCard.dignityWithTarget}
                     </span>
                   )}
@@ -234,7 +234,7 @@ export function TarotCardInspector({
                         </span>
                         <div className="flex flex-wrap gap-1.5">
                           {activeCard.keywords.slice(0, 3).map((kw) => (
-                            <span key={kw} className="tag-slip text-[10.5px]">
+                            <span key={kw} className="tag-slip text-xs">
                               <span className="tone-gold font-bold">#</span>
                               {kw}
                             </span>
@@ -279,7 +279,7 @@ export function TarotCardInspector({
                       {!activeCard.positionReading && (
                         <div className="flex flex-wrap gap-1.5">
                           {activeCard.keywords.slice(0, 3).map((kw) => (
-                            <span key={kw} className="tag-slip text-[10.5px]">
+                            <span key={kw} className="tag-slip text-xs">
                               <span className="tone-gold font-bold">#</span>
                               {kw}
                             </span>
@@ -310,7 +310,7 @@ export function TarotCardInspector({
                         </strong>
                         {activeCard.reversalLens && (
                           <span
-                            className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                            className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${
                               activeCard.reversalLens === "解脫翻轉"
                                 ? "pill-jade"
                                 : "pill-cinnabar"
@@ -354,17 +354,17 @@ export function TarotCardInspector({
                   <div className="rounded-xl p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-2.5 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="px-2 py-0.5 rounded-full pill-jade font-bold text-[10.5px]">
+                        <span className="px-2 py-0.5 rounded-full pill-jade font-bold text-xs">
                           視線：{pMeta.gazeLabel}
                         </span>
-                        <span className="px-2 py-0.5 rounded-full pill-indigo font-bold text-[10.5px]">
+                        <span className="px-2 py-0.5 rounded-full pill-indigo font-bold text-xs">
                           身向：{pMeta.bodyFacingLabel}
                         </span>
-                        <span className="px-2 py-0.5 rounded-full pill-gold font-bold text-[10.5px]">
+                        <span className="px-2 py-0.5 rounded-full pill-gold font-bold text-xs">
                           {pMeta.itemSideLabel}
                         </span>
                         {pMeta.isSplitVector && (
-                          <span className="px-2 py-0.5 rounded-full pill-cinnabar font-bold text-[10.5px]">
+                          <span className="px-2 py-0.5 rounded-full pill-cinnabar font-bold text-xs">
                             身眼分離
                           </span>
                         )}
@@ -410,7 +410,7 @@ export function TarotCardInspector({
                           <Compass className="w-3.5 h-3.5" />
                           偉特符號密碼 × 榮格原型
                         </strong>
-                        <span className="text-[10px] px-2 py-0.5 rounded-full pill-gold font-bold">
+                        <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
                           {activeCard.visualSymbolism.jungianArchetype}
                         </span>
                       </div>
@@ -423,10 +423,10 @@ export function TarotCardInspector({
                                 key={el.symbol}
                                 className="surface-card rounded-lg px-2.5 py-2 border border-[var(--border-subtle)] space-y-0.5"
                               >
-                                <div className="text-[10.5px] font-bold tone-cinnabar">
+                                <div className="text-xs font-bold tone-cinnabar">
                                   ✦ {el.symbol}
                                 </div>
-                                <div className="text-[10.5px] leading-snug text-[var(--text-muted)]">
+                                <div className="text-xs leading-snug text-[var(--text-muted)]">
                                   {el.meaning}
                                 </div>
                               </div>
@@ -496,7 +496,7 @@ export function TarotCardInspector({
                         ✦ {activeCard.kabbalahOrDecan || kb.title}
                       </span>
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-[10px] px-2 py-0.5 rounded-full pill-indigo font-semibold">
+                        <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-semibold">
                           {kb.world.zhName} · {kb.pillarLabel}
                         </span>
                         {activeCard.goldenDawnTitle && (
@@ -525,7 +525,7 @@ export function TarotCardInspector({
                         <strong className="tone-gold">
                           ♛ 宮廷牌四階角色解碼 · {activeCard.courtProfile.rankLabel}
                         </strong>
-                        <span className="text-[10px] px-2 py-0.5 rounded-full pill-gold font-semibold">
+                        <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-gold font-semibold">
                           {activeCard.courtProfile.elementCombo}
                         </span>
                       </div>
@@ -549,7 +549,7 @@ export function TarotCardInspector({
                         <strong className="tone-indigo">
                           ✦ 元思維視角：{activeCard.metaThinking.biasBroken}
                         </strong>
-                        <span className="text-[10px] px-2 py-0.5 rounded-full pill-indigo font-semibold">
+                        <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-semibold">
                           破除認知慣性
                         </span>
                       </div>

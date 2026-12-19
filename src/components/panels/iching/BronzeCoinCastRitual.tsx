@@ -244,11 +244,11 @@ export function BronzeCoinCastRitual({
     <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] p-3.5 sm:p-4 space-y-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="seal-stamp seal-stamp-hanko text-[9.5px]">銅錢</span>
+          <span className="seal-stamp seal-stamp-hanko text-[11.5px]">銅錢</span>
           <span className="font-serif-editorial text-xs sm:text-[13px] font-bold text-[var(--text-main)]">
             金錢課・三枚開元通寶搖卦台
           </span>
-          <span className="text-[10.5px] font-mono tone-gold font-bold">
+          <span className="text-xs font-mono tone-gold font-bold">
             {currentYaoLabel}
           </span>
         </div>
@@ -284,7 +284,7 @@ export function BronzeCoinCastRitual({
             {activeFaces.map((face, idx) => (
               <div key={idx} className="flex flex-col items-center gap-1">
                 <AntiqueBronzeCoinSvg face={face} spinning={spinning} delay={idx * 0.05} />
-                <span className="text-[10px] font-mono text-[var(--text-muted)]">
+                <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
                   {face === 3 ? "字・陽" : "背・陰"}
                 </span>
               </div>
@@ -322,7 +322,7 @@ export function BronzeCoinCastRitual({
 
         {/* Right 5 cols: Live Bottom-to-Top Ink Hexagram Canvas */}
         <div className="sm:col-span-5 rounded-xl bg-[var(--bg-card)]/70 border border-[var(--border-subtle)] p-3.5 space-y-2">
-          <div className="flex items-center justify-between text-[10.5px] font-mono text-[var(--text-muted)]">
+          <div className="flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
             <span>即時畫卦（由初至上）</span>
             <span className="inline-flex items-center gap-1">
               <Coins className="w-3 h-3 tone-gold" />
@@ -336,7 +336,7 @@ export function BronzeCoinCastRitual({
               const meta = rec ? describeCoinSum(rec.sum) : null;
               return (
                 <div key={pos} className="flex items-center gap-2 h-5">
-                  <span className="w-7 text-[10px] font-serif-editorial text-[var(--text-muted)] shrink-0">
+                  <span className="w-7 text-[11.5px] font-serif-editorial text-[var(--text-muted)] shrink-0">
                     {YAO_POSITIONS[pos]}
                   </span>
 
@@ -385,7 +385,7 @@ export function BronzeCoinCastRitual({
                   </div>
 
                   <span
-                    className={`w-12 text-right text-[10px] font-mono shrink-0 ${
+                    className={`w-12 text-right text-[11.5px] font-mono shrink-0 ${
                       meta?.isMoving ? "tone-cinnabar font-bold" : "text-[var(--text-muted)]"
                     }`}
                   >

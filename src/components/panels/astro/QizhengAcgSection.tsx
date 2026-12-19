@@ -72,7 +72,7 @@ export function QizhengAcgSection({
                       <span className="font-serif-editorial font-bold text-sm truncate">
                         {c.city}
                       </span>
-                      <span className="text-[10.5px] text-[var(--text-muted)]">{c.region}</span>
+                      <span className="text-xs text-[var(--text-muted)]">{c.region}</span>
                     </div>
                     <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full pill-gold shrink-0">
                       {c.score}分
@@ -83,7 +83,7 @@ export function QizhengAcgSection({
                       {c.planetZh} {c.angle} 線
                     </span>
                     <span className="tag-slip pill-jade font-semibold">{c.theme}</span>
-                    <span className="text-[10.5px] text-[var(--text-muted)] font-mono">
+                    <span className="text-xs text-[var(--text-muted)] font-mono">
                       容許度 {c.orbDeg}°
                     </span>
                   </div>
@@ -144,7 +144,7 @@ export function QizhengAcgSection({
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-xs font-bold text-[var(--text-main)] truncate">{b.name}</span>
                   <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded font-bold shrink-0 ${
+                    className={`text-[11.5px] px-1.5 py-0.5 rounded font-bold shrink-0 ${
                       b.category === "七政" ? "pill-gold" : "pill-indigo"
                     }`}
                   >
@@ -154,7 +154,7 @@ export function QizhengAcgSection({
                 <div className="text-[11px] font-semibold tone-cinnabar">
                   {b.palace} · {b.sign}
                 </div>
-                <div className="text-[10.5px] text-[var(--text-muted)]">
+                <div className="text-xs text-[var(--text-muted)]">
                   躔度：{b.mansion}（{b.longitude}°）
                 </div>
               </div>

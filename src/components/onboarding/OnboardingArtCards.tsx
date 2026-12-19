@@ -207,7 +207,7 @@ function HarmonicConstellationSvg({
                 delay: prefersReduced ? 0 : 0.2 + i * 0.05,
                 ease: SONG_EASE,
               }}
-              className="fill-[var(--text-main)] text-[10px] font-semibold"
+              className="fill-[var(--text-main)] text-[11.5px] font-semibold"
             >
               {d.shortLabel}
             </m.text>
@@ -263,7 +263,7 @@ export function OnboardingArtCards({
 
         <div className="relative z-10 p-5 sm:p-6 space-y-5">
           {/* Archival Issue Metadata Strip */}
-          <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)] text-[10px] font-mono tracking-[0.14em] text-[var(--text-muted)]">
+          <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)] text-[11.5px] font-mono tracking-[0.14em] text-[var(--text-muted)]">
             <span className="tone-gold font-bold">
               {variant === "origin"
                 ? "NO. 01 · ORIGIN SEAL"
@@ -288,7 +288,7 @@ export function OnboardingArtCards({
                     initial={prefersReduced ? false : { opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: 0.08, ease: SONG_EASE }}
-                    className="text-[10px] font-mono tracking-[0.22em] text-[var(--text-muted)] uppercase"
+                    className="text-[11.5px] font-mono tracking-[0.22em] text-[var(--text-muted)] uppercase"
                   >
                     {elMeta.latin}
                   </m.div>
@@ -364,13 +364,13 @@ export function OnboardingArtCards({
                     }}
                     className="px-1.5 space-y-1 min-w-0"
                   >
-                    <div className="text-[9.5px] font-mono tracking-[0.12em] tone-gold font-bold">
+                    <div className="text-[11.5px] font-mono tracking-[0.12em] tone-gold font-bold">
                       {col.label}
                     </div>
                     <div className="font-serif-editorial text-xs sm:text-sm font-bold text-[var(--text-main)] truncate">
                       {col.primary}
                     </div>
-                    <div className="text-[10px] text-[var(--text-muted)] truncate">
+                    <div className="text-[11.5px] text-[var(--text-muted)] truncate">
                       {col.sub}
                     </div>
                   </m.div>
@@ -387,7 +387,7 @@ export function OnboardingArtCards({
                   initial={prefersReduced ? false : { opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.35, ease: SONG_EASE }}
-                  className="text-[10.5px] font-mono tracking-[0.16em] tone-brand font-bold"
+                  className="text-xs font-mono tracking-[0.16em] tone-brand font-bold"
                 >
                   {userName} · {analysis.masterSynthesis.currentPhaseTag}
                 </m.div>
@@ -418,14 +418,14 @@ export function OnboardingArtCards({
                   transition={{ duration: 0.38, delay: 0.24, ease: SONG_EASE }}
                   className="pr-3 space-y-2"
                 >
-                  <div className="text-[10px] font-mono tracking-[0.16em] tone-brand font-bold">
+                  <div className="text-[11.5px] font-mono tracking-[0.16em] tone-brand font-bold">
                     宜 · DO
                   </div>
                   <ul className="space-y-1.5 text-xs text-[var(--text-secondary)] leading-snug">
                     {(doList.length > 0 ? doList : ["聚焦核心優勢", "保持固定節律", "留白深度思考"]).map(
                       (item, idx) => (
                         <li key={idx} className="flex items-start gap-1.5">
-                          <span className="tone-brand font-mono text-[10px] mt-0.5">·</span>
+                          <span className="tone-brand font-mono text-[11.5px] mt-0.5">·</span>
                           <span>{item}</span>
                         </li>
                       )
@@ -439,14 +439,14 @@ export function OnboardingArtCards({
                   transition={{ duration: 0.38, delay: 0.32, ease: SONG_EASE }}
                   className="pl-3.5 space-y-2"
                 >
-                  <div className="text-[10px] font-mono tracking-[0.16em] tone-cinnabar font-bold">
+                  <div className="text-[11.5px] font-mono tracking-[0.16em] tone-cinnabar font-bold">
                     忌 · DON&apos;T
                   </div>
                   <ul className="space-y-1.5 text-xs text-[var(--text-secondary)] leading-snug">
                     {(dontList.length > 0 ? dontList : ["多頭分散心力", "情緒化決策", "過度透支體力"]).map(
                       (item, idx) => (
                         <li key={idx} className="flex items-start gap-1.5">
-                          <span className="tone-cinnabar font-mono text-[10px] mt-0.5">·</span>
+                          <span className="tone-cinnabar font-mono text-[11.5px] mt-0.5">·</span>
                           <span>{item}</span>
                         </li>
                       )
@@ -475,7 +475,7 @@ export function OnboardingArtCards({
                 transition={{ duration: 0.4, delay: 0.24, ease: SONG_EASE }}
                 className="space-y-1"
               >
-                <div className="text-[10px] font-mono tracking-[0.18em] text-[var(--text-muted)]">
+                <div className="text-[11.5px] font-mono tracking-[0.18em] text-[var(--text-muted)]">
                   EAST × WEST RESONANCE
                 </div>
                 <div className="font-serif-editorial text-4xl font-bold text-[var(--text-main)] tabular-nums">
@@ -518,12 +518,12 @@ export function OnboardingArtCards({
                 <div className="font-serif-editorial text-xs font-bold text-[var(--text-main)] tracking-[0.06em]">
                   GENSHU · 玄樞
                 </div>
-                <div className="text-[10px] font-mono text-[var(--text-muted)] truncate">
+                <div className="text-[11.5px] font-mono text-[var(--text-muted)] truncate">
                   {userName} · {birthSummary}
                 </div>
               </div>
             </div>
-            <span className="text-[10px] font-mono tracking-[0.14em] tone-gold shrink-0">
+            <span className="text-[11.5px] font-mono tracking-[0.14em] tone-gold shrink-0">
               genshu.app
             </span>
           </div>

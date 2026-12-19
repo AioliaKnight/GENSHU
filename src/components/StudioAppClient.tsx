@@ -882,11 +882,11 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                       <span className="font-serif-editorial font-bold text-sm truncate">
                         {form.name || "緣主"}
                       </span>
-                      <span className={`text-[10.5px] px-1.5 py-0 rounded font-bold shrink-0 ${PROFILE_TAG_PILL[form.profileTag || "本人"]}`}>
+                      <span className={`text-xs px-1.5 py-0 rounded font-bold shrink-0 ${PROFILE_TAG_PILL[form.profileTag || "本人"]}`}>
                         {form.profileTag || "本人"}
                       </span>
                     </div>
-                    <div className="text-[10.5px] font-mono text-[var(--text-muted)] truncate mt-0.5">
+                    <div className="text-xs font-mono text-[var(--text-muted)] truncate mt-0.5">
                       {form.gender === "male" ? "乾造" : "坤造"} · {form.year}-{pad2(form.month)}-{pad2(form.day)} · {form.targetYear}
                     </div>
                   </div>
@@ -922,7 +922,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
 
                 {sidebarQuickProfiles.length >= 2 && (
                   <div className="pt-1.5 border-t border-[var(--border-subtle)]/70 space-y-1">
-                    <div className="text-[10.5px] font-bold tracking-[0.08em] text-[var(--text-muted)]">
+                    <div className="text-xs font-bold tracking-[0.08em] text-[var(--text-muted)]">
                       快速切換命造
                     </div>
                     <div className="flex flex-wrap gap-1">
@@ -933,7 +933,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                             key={p.id}
                             type="button"
                             onClick={() => handleLoadProfile(p)}
-                            className={`text-[10.5px] px-2 py-0.5 rounded-md font-semibold truncate max-w-[104px] cursor-pointer border transition-colors ${
+                            className={`text-xs px-2 py-0.5 rounded-md font-semibold truncate max-w-[104px] cursor-pointer border transition-colors ${
                               activeP
                                 ? "bg-[var(--accent-brand-bg)] tone-brand border-[var(--accent-brand)]/35"
                                 : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -954,10 +954,10 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
               <nav className="surface-card rounded-xl p-3 space-y-3" aria-label="典籍卷目側欄導覽">
                 <div className="flex items-center justify-between gap-2 px-1.5 pb-2.5 border-b border-[var(--border-subtle)]">
                   <div className="min-w-0">
-                    <div className="font-display-latin text-[10.5px] font-semibold tracking-[0.2em] uppercase tone-gold leading-none">
+                    <div className="font-display-latin text-xs font-semibold tracking-[0.2em] uppercase tone-gold leading-none">
                       全站卷目
                     </div>
-                    <div className="text-[10.5px] font-serif-editorial tracking-[0.12em] text-[var(--text-muted)] mt-1 leading-none">
+                    <div className="text-xs font-serif-editorial tracking-[0.12em] text-[var(--text-muted)] mt-1 leading-none">
                       六層二十卷
                     </div>
                   </div>
@@ -994,7 +994,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                             {grp.group}
                           </span>
                         </div>
-                        <span className="text-[10px] font-mono tabular-nums text-[var(--text-muted)]/75 shrink-0">
+                        <span className="text-[11.5px] font-mono tabular-nums text-[var(--text-muted)]/75 shrink-0">
                           {grp.items.length}
                         </span>
                       </div>
@@ -1105,7 +1105,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                     解鎖全卷會員
                   </button>
                 ) : (
-                  <div className="text-[10.5px] text-center py-1 rounded-lg pill-jade font-bold">
+                  <div className="text-xs text-center py-1 rounded-lg pill-jade font-bold">
                     ✦ {tierLabel} 尊榮權限啟用中
                   </div>
                 )}
@@ -1136,7 +1136,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                       <span className="font-serif-editorial text-[13px] font-bold text-[var(--text-main)] truncate leading-tight">
                         {form.name || "緣主"}
                       </span>
-                      <span className="hidden sm:inline text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] text-[var(--text-secondary)] shrink-0">
+                      <span className="hidden sm:inline text-[11.5px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] text-[var(--text-secondary)] shrink-0">
                         {form.gender === "male" ? "乾造" : "坤造"}
                       </span>
                     </div>
@@ -1280,7 +1280,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <button
                     type="button"
                     onClick={() => setFormExpanded(true)}
-                    className="tag-slip pill-gold text-[10.5px] font-bold cursor-pointer hover:opacity-90 shrink-0"
+                    className="tag-slip pill-gold text-xs font-bold cursor-pointer hover:opacity-90 shrink-0"
                   >
                     補填時辰提升精準度 →
                   </button>

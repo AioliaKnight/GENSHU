@@ -57,7 +57,7 @@ export function ProgressiveDrawer({
                 {title}
               </span>
               {badge && (
-                <span className="text-[10.5px] font-serif-editorial font-semibold tracking-[0.04em] px-2 py-0.5 rounded-[5px] surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)] whitespace-nowrap shrink-0 leading-snug">
+                <span className="text-xs font-serif-editorial font-semibold tracking-[0.04em] px-2 py-0.5 rounded-[5px] surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)] whitespace-nowrap shrink-0 leading-snug">
                   {badge}
                 </span>
               )}

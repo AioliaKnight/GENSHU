@@ -518,7 +518,7 @@ function Forecast30DayRibbon3DCanvas({
           hoverIdxRef.current = null;
         }}
       />
-      <div className="pointer-events-none absolute top-2.5 right-3 text-[10px] font-mono text-[var(--text-muted)]">
+      <div className="pointer-events-none absolute top-2.5 right-3 text-[11.5px] font-mono text-[var(--text-muted)]">
         滑動即時預覽 · 拖曳微調 3D 視角
       </div>
     </div>
@@ -680,7 +680,7 @@ export function PureWhite3DForecastStage({
           <div className="flex flex-wrap items-center gap-2">
             <span className="costar-kicker">30-DAY 3D FORECAST ENGINE</span>
             {feedbackNotice && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-[var(--accent-brand)]/40 bg-[var(--accent-brand-bg)] px-2.5 py-0.5 text-[10.5px] font-semibold text-[var(--accent-brand)]">
+              <span className="inline-flex items-center gap-1 rounded-full border border-[var(--accent-brand)]/40 bg-[var(--accent-brand-bg)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-brand)]">
                 <Check className="h-3 w-3" />
                 {feedbackNotice}
               </span>
@@ -793,11 +793,11 @@ export function PureWhite3DForecastStage({
               {activeDay.dateLabel}（{activeDay.weekdayLabel}）· {activeCategoryLabel}強度{" "}
               <strong className="text-[var(--text-main)]">{activeScore}%</strong>
             </span>
-            <span className="px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[10px] text-[var(--text-main)] font-semibold">
+            <span className="px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[11.5px] text-[var(--text-main)] font-semibold">
               流日 {activeDay.transitDayGanZhi}
             </span>
             {activeDay.transitSeverityLevel >= 2 && (
-              <span className="px-1.5 py-0.5 rounded border border-[var(--wuxing-fire)]/40 text-[10px] font-bold text-[var(--wuxing-fire)]">
+              <span className="px-1.5 py-0.5 rounded border border-[var(--wuxing-fire)]/40 text-[11.5px] font-bold text-[var(--wuxing-fire)]">
                 L{activeDay.transitSeverityLevel} 碰撞
               </span>
             )}
@@ -844,7 +844,7 @@ export function PureWhite3DForecastStage({
                   }`}
                 >
                   <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-[10.5px] font-mono">
+                    <div className="flex items-center justify-between text-xs font-mono">
                       <span className="text-[var(--accent-brand)] font-semibold">
                         {fc.categoryLabel}
                       </span>
@@ -898,7 +898,7 @@ export function PureWhite3DForecastStage({
         <div className="lg:col-span-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-4 flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-[var(--text-muted)]">
+              <div className="text-[11.5px] font-mono uppercase tracking-[0.14em] text-[var(--text-muted)]">
                 SELF-LEARNING WEIGHTS
               </div>
               <div className="text-sm font-serif-editorial font-bold text-[var(--text-main)]">
@@ -910,7 +910,7 @@ export function PureWhite3DForecastStage({
                 準度 {bundle.hedge.overallAccuracyPct}%
               </div>
               {bundle.hedge.verifiedCount >= 5 && (
-                <div className="font-mono text-[10px] text-[var(--text-muted)]">
+                <div className="font-mono text-[11.5px] text-[var(--text-muted)]">
                   穩定準度 {bundle.hedge.trimmedAccuracyPct}%
                 </div>
               )}
@@ -964,7 +964,7 @@ export function PureWhite3DForecastStage({
                 ? `已依 ${bundle.hedge.verifiedCount} 筆實測自動校準權重。`
                 : "點選左側「準 / 偏 / 無」觀察權重演進。"}
             </span>
-            <span className="font-mono text-[10.5px] text-[var(--text-secondary)]">
+            <span className="font-mono text-xs text-[var(--text-secondary)]">
               原局沖刑 L{bundle.natalConflictSeverity.maxLevel}
             </span>
           </div>

@@ -128,7 +128,7 @@ export function ZhuXiMovingFocusCard({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <span
-                    className={`px-1.5 py-0.5 rounded text-[10.5px] font-bold ${
+                    className={`px-1.5 py-0.5 rounded text-xs font-bold ${
                       ref.role === "主看"
                         ? "bg-[var(--accent-cinnabar-bg)] tone-cinnabar"
                         : "bg-[var(--accent-gold-bg)] tone-gold"
@@ -140,7 +140,7 @@ export function ZhuXiMovingFocusCard({
                 </div>
                 {ref.tendencyTag && (
                   <span
-                    className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${tendencyBadgeClass(
+                    className={`px-1.5 py-0.5 rounded text-[11.5px] font-semibold ${tendencyBadgeClass(
                       ref.tendencyTag
                     )}`}
                   >
@@ -184,7 +184,7 @@ export function ZhuXiMovingFocusCard({
           {zhuxiFocus.auxiliaryRef && (
             <div className="rounded-lg p-2.5 bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] space-y-1">
               <div className="flex items-center gap-1.5 flex-wrap text-[11.5px]">
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[var(--bg-card)] text-[var(--text-muted)] border border-[var(--border-subtle)]">
+                <span className="px-1.5 py-0.5 rounded text-[11.5px] font-semibold bg-[var(--bg-card)] text-[var(--text-muted)] border border-[var(--border-subtle)]">
                   輔助參考
                 </span>
                 <span className="font-semibold text-[var(--text-main)]">
@@ -223,11 +223,11 @@ export function ZhuXiMovingFocusCard({
               />
               <div className="min-w-0 space-y-0.5">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-[10.5px] font-bold px-1.5 py-0.5 rounded bg-[var(--accent-brand-bg)] text-[var(--accent-brand)]">
+                  <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-[var(--accent-brand-bg)] text-[var(--accent-brand)]">
                     本卦
                   </span>
                   {zhuxiFocus.protagonist !== "變卦" && (
-                    <span className="text-[10px] font-semibold text-[var(--accent-brand)]">
+                    <span className="text-[11.5px] font-semibold text-[var(--accent-brand)]">
                       本局重心
                     </span>
                   )}
@@ -294,22 +294,22 @@ export function ZhuXiMovingFocusCard({
                   >
                     <div className="flex items-center justify-between gap-2 mb-0.5">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                        <span className="text-xs font-mono text-[var(--text-muted)]">
                           第 {yao.line} 爻
                         </span>
                         {isMov && (
-                          <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--accent-cinnabar-bg)] tone-cinnabar">
+                          <span className="px-1.5 py-0.5 rounded text-[11.5px] font-bold bg-[var(--accent-cinnabar-bg)] tone-cinnabar">
                             變爻 {sym}
                           </span>
                         )}
                         {focusRole && (
-                          <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--accent-gold-bg)] tone-gold">
+                          <span className="px-1.5 py-0.5 rounded text-[11.5px] font-bold bg-[var(--accent-gold-bg)] tone-gold">
                             朱熹{focusRole}
                           </span>
                         )}
                       </div>
                       <span
-                        className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${tendencyBadgeClass(
+                        className={`px-1.5 py-0.5 rounded text-[11.5px] font-medium ${tendencyBadgeClass(
                           yao.tendency
                         )}`}
                       >
@@ -331,7 +331,7 @@ export function ZhuXiMovingFocusCard({
                   }`}
                 >
                   <div className="flex items-center gap-1.5 mb-0.5">
-                    <span className="text-[10.5px] font-bold tone-gold">{baseYong.title}（六爻全變特例）</span>
+                    <span className="text-xs font-bold tone-gold">{baseYong.title}（六爻全變特例）</span>
                   </div>
                   <p className="font-serif-editorial text-[12.5px] text-[var(--text-main)]">
                     {baseYong.text}
@@ -361,12 +361,12 @@ export function ZhuXiMovingFocusCard({
                 />
                 <div className="min-w-0 space-y-0.5">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-[10.5px] font-bold px-1.5 py-0.5 rounded bg-[var(--accent-gold-bg)] tone-gold inline-flex items-center gap-1">
+                    <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-[var(--accent-gold-bg)] tone-gold inline-flex items-center gap-1">
                       <ArrowRight className="w-3 h-3" />
                       變卦（之卦）
                     </span>
                     {zhuxiFocus.protagonist === "變卦" && (
-                      <span className="text-[10px] font-semibold tone-gold">本局重心</span>
+                      <span className="text-[11.5px] font-semibold tone-gold">本局重心</span>
                     )}
                   </div>
                   <div className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)] truncate">
@@ -431,22 +431,22 @@ export function ZhuXiMovingFocusCard({
                     >
                       <div className="flex items-center justify-between gap-2 mb-0.5">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                          <span className="text-xs font-mono text-[var(--text-muted)]">
                             第 {yao.line} 爻・{title}
                           </span>
                           {isStatic && (movingLines.length === 4 || movingLines.length === 5) && (
-                            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--accent-brand-bg)] text-[var(--accent-brand)]">
+                            <span className="px-1.5 py-0.5 rounded text-[11.5px] font-bold bg-[var(--accent-brand-bg)] text-[var(--accent-brand)]">
                               不變靜爻
                             </span>
                           )}
                           {focusRole && (
-                            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--accent-gold-bg)] tone-gold">
+                            <span className="px-1.5 py-0.5 rounded text-[11.5px] font-bold bg-[var(--accent-gold-bg)] tone-gold">
                               朱熹{focusRole}
                             </span>
                           )}
                         </div>
                         <span
-                          className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${tendencyBadgeClass(
+                          className={`px-1.5 py-0.5 rounded text-[11.5px] font-medium ${tendencyBadgeClass(
                             yao.tendency
                           )}`}
                         >

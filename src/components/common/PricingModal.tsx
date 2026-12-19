@@ -179,7 +179,7 @@ export function PricingModal({
             >
               <span>年繳方案</span>
               <span
-                className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
+                className={`text-[11.5px] px-1.5 py-0.5 rounded-full font-bold ${
                   billing === "yearly"
                     ? "bg-[#f7f3eb]/20 text-[#f7f3eb]"
                     : "bg-[var(--accent-brand-bg)] tone-brand"
@@ -246,7 +246,7 @@ export function PricingModal({
                     <div className="min-h-[24px] flex items-center justify-between gap-2">
                       {plan.badge ? (
                         <span
-                          className={`text-[10.5px] px-2.5 py-0.5 rounded-md font-bold whitespace-nowrap ${
+                          className={`text-xs px-2.5 py-0.5 rounded-md font-bold whitespace-nowrap ${
                             isPro
                               ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]"
                               : "pill-gold"
@@ -255,7 +255,7 @@ export function PricingModal({
                           {plan.badge}
                         </span>
                       ) : (
-                        <span className="tag-neutral text-[10.5px] px-2 py-0.5 rounded-md">
+                        <span className="tag-neutral text-xs px-2 py-0.5 rounded-md">
                           免費體驗
                         </span>
                       )}
@@ -343,7 +343,9 @@ export function PricingModal({
           </button>
 
           {showCompare && (
-            <div className="mt-3 overflow-x-auto rounded-xl border border-[var(--border-subtle)]">
+            <div className="mt-3 space-y-1.5">
+              <div className="sm:hidden text-[11px] text-[var(--text-muted)] text-right">左右滑動比較各方案權益</div>
+              <div className="overflow-x-auto mobile-scroll-x rounded-xl border border-[var(--border-subtle)]">
               <table className="w-full min-w-[480px] text-xs border-collapse bg-[var(--bg-card)]">
                 <thead>
                   <tr className="border-b border-[var(--border-strong)] text-left bg-[var(--bg-card-elevated)]">
@@ -365,6 +367,7 @@ export function PricingModal({
                 </tbody>
               </table>
             </div>
+          </div>
           )}
         </div>
 

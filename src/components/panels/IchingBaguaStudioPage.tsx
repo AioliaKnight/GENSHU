@@ -581,7 +581,7 @@ export function IchingBaguaStudioPage({
                   <span>{lbl}</span>
                 </span>
                 <span
-                  className={`text-[10.5px] leading-tight ${
+                  className={`text-xs leading-tight ${
                     active ? "opacity-85" : "text-[var(--text-muted)]"
                   }`}
                 >
@@ -613,7 +613,7 @@ export function IchingBaguaStudioPage({
                       {g.title}
                     </span>
                     {isCurrent && (
-                      <span className="text-[10px] font-semibold text-[var(--accent-brand)]">
+                      <span className="text-[11.5px] font-semibold text-[var(--accent-brand)]">
                         檢視中
                       </span>
                     )}
@@ -621,7 +621,7 @@ export function IchingBaguaStudioPage({
                   <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
                     {g.bestFor}
                   </p>
-                  <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed">
+                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                     {g.difference}
                   </p>
                 </button>

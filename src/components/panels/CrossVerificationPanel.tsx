@@ -1922,7 +1922,8 @@ export function CrossVerificationPanel({
               </div>
             </div>
 
-            <div className="overflow-x-auto -mx-2 px-2">
+            <div className="sm:hidden text-[11px] text-[var(--text-muted)] text-right mb-1">左右滑動檢視完整十脈矩陣</div>
+            <div className="overflow-x-auto mobile-scroll-x -mx-2 px-2">
               <table className="w-full min-w-[780px] border-separate border-spacing-1.5 text-xs">
                 <thead>
                   <tr>

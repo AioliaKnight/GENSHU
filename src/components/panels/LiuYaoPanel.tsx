@@ -161,7 +161,7 @@ export function LiuYaoPanel({
           <Shield className="w-4 h-4 shrink-0" />
           大六壬三傳十二將
           <span
-            className={`text-[10.5px] px-1.5 py-0.5 rounded border hidden lg:inline ${
+            className={`text-xs px-1.5 py-0.5 rounded border hidden lg:inline ${
               oracleMode === "daliuren"
                 ? "bg-white/20 text-[var(--btn-primary-text)] border-white/30"
                 : "tag-neutral"
@@ -266,7 +266,7 @@ export function LiuYaoPanel({
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[11px] font-bold tone-gold">{tr.stage}</span>
                         <span
-                          className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                          className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${
                             tr.general.auspiciousness === "大吉將"
                               ? "pill-jade"
                               : tr.general.auspiciousness === "中吉將"
@@ -317,7 +317,7 @@ export function LiuYaoPanel({
                       <div className="flex items-center justify-between gap-1">
                         <span className="font-bold text-[var(--text-main)]">{g.name}（{g.element}）</span>
                         <span
-                          className={`text-[10.5px] px-1.5 rounded font-bold ${
+                          className={`text-xs px-1.5 rounded font-bold ${
                             g.auspiciousness === "大吉將"
                               ? "pill-jade"
                               : g.auspiciousness === "中吉將"
@@ -330,7 +330,7 @@ export function LiuYaoPanel({
                           {g.auspiciousness.slice(0, 2)}
                         </span>
                       </div>
-                      <div className="text-[10px] text-[var(--text-muted)] line-clamp-1">{g.domain}</div>
+                      <div className="text-[11.5px] text-[var(--text-muted)] line-clamp-1">{g.domain}</div>
                     </div>
                   ))}
                 </div>
@@ -537,7 +537,7 @@ export function LiuYaoPanel({
                   <div className="col-span-3 font-bold">
                     {line.sixRelative} {line.branch}
                     <span className="opacity-75">({line.element})</span>
-                    {line.isKongWang && <span className="ml-0.5 text-[10px] tone-cinnabar">[空]</span>}
+                    {line.isKongWang && <span className="ml-0.5 text-[11.5px] tone-cinnabar">[空]</span>}
                   </div>
                   <div className="col-span-3 flex items-center justify-center gap-1">
                     {line.yinYang === "陽" ? (
@@ -633,7 +633,7 @@ export function LiuYaoPanel({
               </p>
             </div>
             <span
-              className={`text-[10.5px] px-2.5 py-0.5 rounded-full font-bold shrink-0 ${
+              className={`text-xs px-2.5 py-0.5 rounded-full font-bold shrink-0 ${
                 dualOracleCross.overallAlignment === "高共識同頻" ? "pill-jade" : "pill-gold"
               }`}
             >
@@ -652,7 +652,7 @@ export function LiuYaoPanel({
                     {dim.label}
                   </span>
                   <span
-                    className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                    className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${
                       dim.status === "雙盤一致"
                         ? "pill-jade"
                         : dim.status === "雙盤分歧"
@@ -690,7 +690,7 @@ export function LiuYaoPanel({
               <h4 className="font-serif-editorial font-bold text-sm sm:text-base tone-gold">
                 《周易・大象傳》第 {struct.number} 卦「{struct.name}」× 錯綜互卦多維透視
               </h4>
-              <span className="text-[10.5px] px-2.5 py-0.5 rounded-full pill-indigo font-bold">
+              <span className="text-xs px-2.5 py-0.5 rounded-full pill-indigo font-bold">
                 十翼象傳 × 《增刪卜易》
               </span>
             </div>
@@ -721,7 +721,7 @@ export function LiuYaoPanel({
                       <span className={`tag-slip font-bold ${rolePill}`}>
                         {hx.role} · {hx.roleTag}
                       </span>
-                      <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                      <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
                         第{hx.kingWen}卦
                       </span>
                     </div>
@@ -729,14 +729,14 @@ export function LiuYaoPanel({
                       <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                         {hx.name}
                       </span>
-                      <span className="text-[10.5px] text-[var(--text-muted)]">
+                      <span className="text-xs text-[var(--text-muted)]">
                         {hx.upperTrigram}/{hx.lowerTrigram}
                       </span>
                     </div>
                     <p className="text-[11px] text-[var(--text-main)]/90 leading-relaxed">
                       {hx.plainMeaning}
                     </p>
-                    <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]/60">
+                    <p className="text-xs text-[var(--text-muted)] leading-relaxed pt-1 border-t border-[var(--border-subtle)]/60">
                       {hx.perspectiveTip}
                     </p>
                   </div>

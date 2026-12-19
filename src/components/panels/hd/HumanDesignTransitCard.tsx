@@ -92,9 +92,9 @@ export function HumanDesignTransitCard({ hd }: { hd: HumanDesignResult }) {
                   </span>
                   <div className="flex items-center gap-1">
                     {item.channel.circuit && (
-                      <span className="tag-slip text-[10px]">{item.channel.circuit}</span>
+                      <span className="tag-slip text-[11.5px]">{item.channel.circuit}</span>
                     )}
-                    <span className="tag-slip text-[10px] tone-gold">
+                    <span className="tag-slip text-[11.5px] tone-gold">
                       本命 {item.natalGate} × 流日 {item.transitGate}（{item.transitPlanets.join("／")}）
                     </span>
                   </div>

@@ -327,7 +327,7 @@ export function OnboardingTourDialog({
                           </div>
                           <span
                             aria-hidden="true"
-                            className="absolute -top-1.5 -left-1.5 w-4 h-4 rounded-full bg-[var(--bg-card)] border border-[var(--border-strong)] font-serif-editorial text-[9px] font-bold tone-gold flex items-center justify-center"
+                            className="absolute -top-1.5 -left-1.5 w-4 h-4 rounded-full bg-[var(--bg-card)] border border-[var(--border-strong)] font-serif-editorial text-[11.5px] font-bold tone-gold flex items-center justify-center"
                           >
                             {item.numeral}
                           </span>
@@ -337,7 +337,7 @@ export function OnboardingTourDialog({
                             <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)] group-hover:text-[var(--accent-cinnabar)] transition-colors">
                               {item.question}
                             </span>
-                            <span className={`tag-slip text-[10px] ${item.pill}`}>{item.badge}</span>
+                            <span className={`tag-slip text-[11.5px] ${item.pill}`}>{item.badge}</span>
                           </div>
                           <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                             {item.plainDesc}
@@ -408,7 +408,7 @@ export function OnboardingTourDialog({
                     key={s.step}
                     type="button"
                     onClick={() => setStepIdx(idx)}
-                    className={`py-1.5 px-2 rounded-xl text-[10.5px] font-bold transition-all cursor-pointer border ${
+                    className={`py-1.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
                       idx === stepIdx
                         ? "pill-cinnabar border-[var(--accent-cinnabar)]/40"
                         : idx < stepIdx
@@ -443,8 +443,8 @@ export function OnboardingTourDialog({
                 >
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div className="inline-flex items-center gap-2">
-                      <span className="seal-stamp seal-stamp-hanko text-[9.5px]">{current.seal}</span>
-                      <span className="tag-slip pill-gold text-[10.5px] font-bold">{current.badge}</span>
+                      <span className="seal-stamp seal-stamp-hanko text-[11.5px]">{current.seal}</span>
+                      <span className="tag-slip pill-gold text-xs font-bold">{current.badge}</span>
                     </div>
                     <Icon className="w-4 h-4 tone-cinnabar" />
                   </div>

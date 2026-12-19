@@ -182,7 +182,7 @@ export function SegmentedTabs<T extends string>({
             <span>{item.label}</span>
             {item.badge !== undefined && (
               <span
-                className={`text-[10.5px] font-mono px-1.5 py-0.5 rounded ${
+                className={`text-xs font-mono px-1.5 py-0.5 rounded ${
                   active ? "bg-white/20 text-[var(--btn-primary-text)]" : "tag-neutral"
                 }`}
               >
@@ -222,7 +222,7 @@ export function MobileDisclosureSection({
         <span className="inline-flex items-center gap-2 min-w-0">
           <span className="truncate">{title}</span>
           {badge && (
-            <span className="px-1.5 py-0.5 rounded tier-tag-static text-[10px] font-mono shrink-0">
+            <span className="px-1.5 py-0.5 rounded tier-tag-static text-[11.5px] font-mono shrink-0">
               {badge}
             </span>
           )}

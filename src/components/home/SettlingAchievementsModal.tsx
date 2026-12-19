@@ -145,31 +145,31 @@ export function SettlingAchievementsModal({
             {/* 4-Tile KPI Summary Strip */}
             <div className="grid grid-cols-4 gap-2 px-5 pt-3.5 shrink-0">
               <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-2.5 py-2 text-center">
-                <div className="text-[10px] text-[var(--text-muted)]">目前連續</div>
+                <div className="text-[11px] text-[var(--text-muted)]">目前連續</div>
                 <div className="font-mono text-base font-bold tone-cinnabar leading-tight mt-0.5">
                   {metrics.currentStreak}
-                  <span className="text-[10px] font-normal ml-0.5">天</span>
+                  <span className="text-[11px] font-normal ml-0.5">天</span>
                 </div>
               </div>
               <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-2.5 py-2 text-center">
-                <div className="text-[10px] text-[var(--text-muted)]">最佳紀錄</div>
+                <div className="text-[11px] text-[var(--text-muted)]">最佳紀錄</div>
                 <div className="font-mono text-base font-bold tone-gold leading-tight mt-0.5">
                   {metrics.bestStreak}
-                  <span className="text-[10px] font-normal ml-0.5">天</span>
+                  <span className="text-[11px] font-normal ml-0.5">天</span>
                 </div>
               </div>
               <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-2.5 py-2 text-center">
-                <div className="text-[10px] text-[var(--text-muted)]">累計定心</div>
+                <div className="text-[11px] text-[var(--text-muted)]">累計定心</div>
                 <div className="font-mono text-base font-bold tone-brand leading-tight mt-0.5">
                   {metrics.totalSessions}
-                  <span className="text-[10px] font-normal ml-0.5">次</span>
+                  <span className="text-[11px] font-normal ml-0.5">次</span>
                 </div>
               </div>
               <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-2.5 py-2 text-center">
-                <div className="text-[10px] text-[var(--text-muted)]">解鎖成就</div>
+                <div className="text-[11px] text-[var(--text-muted)]">解鎖成就</div>
                 <div className="font-mono text-base font-bold text-[var(--text-main)] leading-tight mt-0.5">
                   {unlockedCount}
-                  <span className="text-[10px] font-normal text-[var(--text-muted)]">
+                  <span className="text-[11px] font-normal text-[var(--text-muted)]">
                     /{achievements.length}
                   </span>
                 </div>
@@ -225,12 +225,12 @@ export function SettlingAchievementsModal({
                           今日互動默契額度（午夜重置）
                         </span>
                       </div>
-                      <span className="text-[10.5px] font-mono tone-brand font-bold">
+                      <span className="text-[11px] font-mono tone-brand font-bold">
                         {dailyQuota.xpEarnedToday} / {effectiveMaxXp} XP
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-1.5 text-[10.5px]">
+                    <div className="grid grid-cols-3 gap-1.5 text-[11px]">
                       {(
                         [
                           { label: "摸摸頭", used: dailyQuota.pet, max: effectiveLimits.pet },
@@ -267,7 +267,7 @@ export function SettlingAchievementsModal({
                       <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)]">
                         近 14 日硃砂定心印曆
                       </span>
-                      <span className="text-[10.5px] text-[var(--text-muted)]">
+                      <span className="text-[11px] text-[var(--text-muted)]">
                         累計打卡 {metrics.uniqueDays} 天
                       </span>
                     </div>
@@ -291,7 +291,7 @@ export function SettlingAchievementsModal({
                                 : "bg-[var(--bg-card)] border-[var(--border-subtle)]"
                             }`}
                           >
-                            <span className="text-[9.5px] text-[var(--text-muted)] leading-none">
+                            <span className="text-[11px] text-[var(--text-muted)] leading-none">
                               {day.isToday ? "今日" : day.weekdayLabel}
                             </span>
                             {stamped ? (
@@ -300,11 +300,11 @@ export function SettlingAchievementsModal({
                                 alt="已落印"
                                 className="w-6 h-6 object-contain select-none" loading="lazy" decoding="async" />
                             ) : (
-                              <span className="w-6 h-6 rounded-md border border-[var(--border-subtle)]/80 flex items-center justify-center text-[10px] font-mono text-[var(--text-muted)]">
+                              <span className="w-6 h-6 rounded-md border border-[var(--border-subtle)]/80 flex items-center justify-center text-[11px] font-mono text-[var(--text-muted)]">
                                 {day.dayNum}
                               </span>
                             )}
-                            <span className="text-[9px] font-mono leading-none opacity-85">
+                            <span className="text-[11px] font-mono leading-none opacity-85">
                               {stamped ? `${day.count}次` : `${day.dayNum}日`}
                             </span>
                           </div>
@@ -319,7 +319,7 @@ export function SettlingAchievementsModal({
                       <h3 className="font-serif-editorial text-xs font-bold text-[var(--text-main)]">
                         最近定心留痕
                       </h3>
-                      <span className="text-[10.5px] text-[var(--text-muted)]">
+                      <span className="text-[11px] text-[var(--text-muted)]">
                         僅儲存在本機裝置
                       </span>
                     </div>
@@ -356,12 +356,12 @@ export function SettlingAchievementsModal({
                                   <div className="text-xs font-bold text-[var(--text-main)] truncate">
                                     {entry.modeLabel}
                                   </div>
-                                  <div className="text-[10.5px] text-[var(--text-muted)]">
+                                  <div className="text-[11px] text-[var(--text-muted)]">
                                     {mascot.nameZh}陪伴 · {entry.dateKey} {formatTimeShort(entry.timestamp)}
                                   </div>
                                 </div>
                               </div>
-                              <span className="px-2 py-0.5 rounded-md pill-cinnabar text-[10px] font-serif-editorial font-bold shrink-0">
+                              <span className="px-2 py-0.5 rounded-md pill-cinnabar text-[11px] font-serif-editorial font-bold shrink-0">
                                 已落印
                               </span>
                             </div>
@@ -433,17 +433,17 @@ export function SettlingAchievementsModal({
                               <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)] truncate">
                                 {item.def.title}
                               </span>
-                              <span className="text-[9.5px] px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)] shrink-0">
+                              <span className="text-[11px] px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)] shrink-0">
                                 {item.def.categoryLabel}
                               </span>
                             </div>
                             {item.unlocked ? (
-                              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md pill-gold text-[10px] font-bold shrink-0">
+                              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md pill-gold text-[11px] font-bold shrink-0">
                                 <Check className="w-2.5 h-2.5" />
                                 已解鎖
                               </span>
                             ) : (
-                              <span className="text-[10px] font-mono text-[var(--text-muted)] shrink-0">
+                              <span className="text-[11px] font-mono text-[var(--text-muted)] shrink-0">
                                 {item.progress}/{item.target} {item.def.unit}
                               </span>
                             )}

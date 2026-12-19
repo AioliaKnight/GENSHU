@@ -264,7 +264,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                   <button
                     type="button"
                     onClick={() => setSelectedPalaceNum(dayPalaceObj.palaceNum)}
-                    className="px-2 py-0.5 rounded-md pill-indigo text-[10px] font-bold cursor-pointer"
+                    className="px-2 py-0.5 rounded-md pill-indigo text-[11.5px] font-bold cursor-pointer"
                   >
                     日干(我)：{dayPalaceObj.palaceName}
                   </button>
@@ -273,7 +273,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                   <button
                     type="button"
                     onClick={() => setSelectedPalaceNum(timePalaceObj.palaceNum)}
-                    className="px-2 py-0.5 rounded-md pill-cinnabar text-[10px] font-bold cursor-pointer"
+                    className="px-2 py-0.5 rounded-md pill-cinnabar text-[11.5px] font-bold cursor-pointer"
                   >
                     時干(事)：{timePalaceObj.palaceName}
                   </button>
@@ -346,7 +346,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
               <button
                 type="button"
                 onClick={() => setSelectedPalaceNum(yongShen.primaryPalaceNum)}
-                className="px-2 py-0.5 rounded-md pill-gold text-[10.5px] font-bold cursor-pointer"
+                className="px-2 py-0.5 rounded-md pill-gold text-xs font-bold cursor-pointer"
               >
                 定位主用神：{yongShen.primaryPalaceName}
               </button>
@@ -354,7 +354,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                 <button
                   type="button"
                   onClick={() => setSelectedPalaceNum(yongShen.secondaryPalaceNum!)}
-                  className="px-2 py-0.5 rounded-md pill-indigo text-[10.5px] font-bold cursor-pointer"
+                  className="px-2 py-0.5 rounded-md pill-indigo text-xs font-bold cursor-pointer"
                 >
                   輔助：{yongShen.secondaryPalaceName}
                 </button>
@@ -367,7 +367,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
           {yongShen.warnings.length > 0 && (
             <div className="flex flex-wrap gap-1.5 pt-0.5">
               {yongShen.warnings.map((w) => (
-                <span key={w} className="px-2 py-0.5 rounded pill-cinnabar text-[10.5px] font-semibold">
+                <span key={w} className="px-2 py-0.5 rounded pill-cinnabar text-xs font-semibold">
                   {w}
                 </span>
               ))}
@@ -403,16 +403,16 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                         : "surface-elevated/85 border-[var(--border-strong)]/60 hover:border-[var(--accent-gold)]"
                     }`}
                   >
-                    <div className="text-[10px] font-bold tone-gold">中五宮（寄坤二）</div>
+                    <div className="text-[11.5px] font-bold tone-gold">中五宮（寄坤二）</div>
                     <div className="space-y-0.5">
                       <div className="font-serif-editorial font-bold text-sm sm:text-base tone-cinnabar">
                         {board.dunType} {board.juNumber} 局
                       </div>
-                      <div className="text-[10.5px] text-[var(--text-muted)]">
+                      <div className="text-xs text-[var(--text-muted)]">
                         天禽星 · 地盤 <strong className="text-[var(--text-main)]">{p.earthStem}</strong>
                       </div>
                     </div>
-                    <div className="text-[10px] text-[var(--text-muted)]">
+                    <div className="text-[11.5px] text-[var(--text-muted)]">
                       寄隨天芮飛行
                     </div>
                   </button>
@@ -435,36 +435,36 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                   }`}
                 >
                   {/* Row 1: Eight Deity + Status Markers */}
-                  <div className="flex items-center justify-between gap-1 text-[10px]">
+                  <div className="flex items-center justify-between gap-1 text-[11.5px]">
                     <span className="font-bold tone-indigo truncate">{p.deity}</span>
                     <div className="flex items-center gap-0.5 shrink-0">
                       {yongShen.primaryPalaceNum === p.palaceNum && (
-                        <span className="px-1 rounded pill-gold font-bold text-[10.5px]" title={`問事主用神：${yongShen.primarySymbol}`}>
+                        <span className="px-1 rounded pill-gold font-bold text-xs" title={`問事主用神：${yongShen.primarySymbol}`}>
                           用
                         </span>
                       )}
                       {p.isDayStemPalace && (
-                        <span className="px-1 rounded pill-indigo font-bold text-[10.5px]" title="日干落宮（自己）">
+                        <span className="px-1 rounded pill-indigo font-bold text-xs" title="日干落宮（自己）">
                           日
                         </span>
                       )}
                       {p.isTimeStemPalace && (
-                        <span className="px-1 rounded pill-cinnabar font-bold text-[10.5px]" title="時干落宮（所問事）">
+                        <span className="px-1 rounded pill-cinnabar font-bold text-xs" title="時干落宮（所問事）">
                           時
                         </span>
                       )}
                       {p.isZhiFu && (
-                        <span className="px-1 rounded pill-gold font-bold text-[10.5px]" title="值符星落宮">
+                        <span className="px-1 rounded pill-gold font-bold text-xs" title="值符星落宮">
                           符
                         </span>
                       )}
                       {p.isZhiShi && (
-                        <span className="px-1 rounded pill-jade font-bold text-[10.5px]" title="值使門落宮">
+                        <span className="px-1 rounded pill-jade font-bold text-xs" title="值使門落宮">
                           使
                         </span>
                       )}
                       {p.isHorse && (
-                        <span className="px-1 rounded pill-indigo font-bold text-[10.5px]" title="時支驛馬">
+                        <span className="px-1 rounded pill-indigo font-bold text-xs" title="時支驛馬">
                           馬
                         </span>
                       )}
@@ -482,7 +482,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                     <span className="font-mono font-bold text-xs text-[var(--text-main)] shrink-0">
                       {p.heavenStem}
                       {p.carriedStem && (
-                        <sup className="text-[10.5px] tone-gold ml-0.5" title={`天禽寄干：${p.carriedStem}`}>
+                        <sup className="text-xs tone-gold ml-0.5" title={`天禽寄干：${p.carriedStem}`}>
                           {p.carriedStem}
                         </sup>
                       )}
@@ -506,35 +506,35 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                   {/* Row 4: Pattern Name + Condition Micro-Badges (九遁 / 擊刑 / 門迫 / 入墓) + Palace Direction */}
                   <div className="pt-1.5 mt-1 border-t border-[var(--border-subtle)]/70 space-y-1">
                     <div className="flex items-center justify-between gap-1 min-h-[16px]">
-                      <span className="text-[10.5px] text-[var(--text-muted)] truncate">
+                      <span className="text-xs text-[var(--text-muted)] truncate">
                         {p.patternName || p.rating}
                       </span>
                       {(p.jiuDun?.length || p.jiXing || p.menPo || p.ruMu) && (
                         <div className="flex items-center gap-0.5 shrink-0">
                           {p.jiuDun?.slice(0, 2).map((d) => (
-                            <span key={d} className="text-[10px] px-1 py-[0.5px] rounded pill-jade font-bold leading-tight">
+                            <span key={d} className="text-[11.5px] px-1 py-[0.5px] rounded pill-jade font-bold leading-tight">
                               {d}
                             </span>
                           ))}
                           {p.jiXing && (
-                            <span className="text-[10px] px-1 py-[0.5px] rounded pill-cinnabar font-bold leading-tight">
+                            <span className="text-[11.5px] px-1 py-[0.5px] rounded pill-cinnabar font-bold leading-tight">
                               擊刑
                             </span>
                           )}
                           {p.menPo && (
-                            <span className="text-[10px] px-1 py-[0.5px] rounded pill-cinnabar font-bold leading-tight">
+                            <span className="text-[11.5px] px-1 py-[0.5px] rounded pill-cinnabar font-bold leading-tight">
                               門迫
                             </span>
                           )}
                           {p.ruMu && (
-                            <span className="text-[10px] px-1 py-[0.5px] rounded pill-gold font-bold leading-tight">
+                            <span className="text-[11.5px] px-1 py-[0.5px] rounded pill-gold font-bold leading-tight">
                               入墓
                             </span>
                           )}
                         </div>
                       )}
                     </div>
-                    <div className="flex items-center justify-between text-[10.5px] text-[var(--text-muted)]">
+                    <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
                       <span>{p.palaceName} · {p.direction}</span>
                       <span className="font-mono font-bold">{p.score}分</span>
                     </div>
@@ -578,7 +578,7 @@ export function QimenStudioPanel({ bazi }: { bazi: BaziResult }) {
                 <span className="font-serif-editorial font-bold tone-gold">
                   天盤【{activePalace.heavenStem}
                   {activePalace.carriedStem ? `/${activePalace.carriedStem}寄` : ""}】加地盤【{activePalace.earthStem}】
-                  <span className="ml-1.5 text-[10px] font-normal text-[var(--text-muted)]">《奇門遁甲統宗》</span>
+                  <span className="ml-1.5 text-[11.5px] font-normal text-[var(--text-muted)]">《奇門遁甲統宗》</span>
                 </span>
                 <span
                   className={`tag-slip font-bold ${

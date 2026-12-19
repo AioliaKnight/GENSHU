@@ -253,7 +253,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
             <span className="font-semibold text-[var(--accent-brand)]">
               今日專屬小題 #{activeQuestion.daySlot}・{activeQuestion.categoryLabel}
             </span>
-            <span className="rounded-md bg-[var(--accent-brand)]/10 text-[var(--accent-brand)] px-1.5 py-0.5 font-mono text-[10px] font-semibold">
+            <span className="rounded-md bg-[var(--accent-brand)]/10 text-[var(--accent-brand)] px-1.5 py-0.5 font-mono text-[11.5px] font-semibold">
               預估降低誤差 -{adaptiveSelection.uncertaintyReductionPct}%
             </span>
           </div>
@@ -302,7 +302,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
                 <span>{peakInsight.badge}：{peakInsight.headline}</span>
               </div>
-              <span className="tier-tag-static font-mono text-[10.5px]">
+              <span className="tier-tag-static font-mono text-xs">
                 誤差已降 {precision.errorReductionPct}%
               </span>
             </div>
@@ -369,7 +369,7 @@ export function DailyPulsePwaWidget({ compact = false }: { compact?: boolean }) 
                     玄樞每日通知・活盤脈搏與星座晨報同步
                   </span>
                   <span
-                    className={`text-[10px] font-bold px-1.5 py-0.5 rounded-[5px] whitespace-nowrap ${
+                    className={`text-[11.5px] font-bold px-1.5 py-0.5 rounded-[5px] whitespace-nowrap ${
                       reminder.enabled && permStatus === "granted" ? "pill-jade" : "pill-gold"
                     }`}
                   >

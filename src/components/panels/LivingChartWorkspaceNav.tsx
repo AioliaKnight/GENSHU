@@ -298,7 +298,7 @@ export function LivingChartWorkspaceNav({
                     : "text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]"
                 }`}
               >
-                <span className="hidden md:inline font-mono text-[10px] opacity-75">
+                <span className="hidden md:inline font-mono text-[11.5px] opacity-75">
                   {tab.code}
                 </span>
                 <Icon className="h-3.5 w-3.5 shrink-0 hidden sm:inline" />
@@ -376,7 +376,7 @@ export function LivingChartWorkspaceNav({
                   <span className="text-xs font-bold text-[var(--accent-brand)] group-hover:underline">
                     {pillar.pillarCode} · {pillar.title}
                   </span>
-                  <span className="text-[10px] font-mono text-[var(--text-muted)]">
+                  <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
                     {pillar.modules.length} 模組 →
                   </span>
                 </button>
@@ -394,7 +394,7 @@ export function LivingChartWorkspaceNav({
                         <span className="text-[var(--text-main)] font-medium truncate">
                           {mod.title}
                         </span>
-                        <span className="font-mono text-[9.5px] text-[var(--accent-gold)] shrink-0">
+                        <span className="font-mono text-[11.5px] text-[var(--accent-gold)] shrink-0">
                           {mod.badge}
                         </span>
                       </button>

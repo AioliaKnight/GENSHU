@@ -130,7 +130,7 @@ export function CommercialInfoModal({
                   <span className="font-serif-editorial font-bold text-xs tone-brand tracking-wider">
                     「{BRAND_IDENTITY.cisMotto}」
                   </span>
-                  <span className="text-[10.5px] text-[var(--text-muted)] tracking-wider">
+                  <span className="text-xs text-[var(--text-muted)] tracking-wider">
                     {BRAND_IDENTITY.themeNames.yang} ／ {BRAND_IDENTITY.themeNames.yin}
                   </span>
                 </div>
@@ -155,7 +155,7 @@ export function CommercialInfoModal({
                   <div className="text-[11px] font-bold tracking-[0.12em] tone-brand">
                     一命二運三風水，四積陰德五讀書，六名七相
                   </div>
-                  <span className="font-display-latin text-[10px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
+                  <span className="font-display-latin text-[11.5px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
                     Classical Hierarchy × Modern Agency
                   </span>
                 </div>
@@ -172,14 +172,14 @@ export function CommercialInfoModal({
                         <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
                           {stage.label} · <span className="tone-gold">{stage.role}</span>
                         </span>
-                        <span className="text-[10px] px-1.5 py-0.5 rounded surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)] shrink-0">
+                        <span className="text-[11.5px] px-1.5 py-0.5 rounded surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)] shrink-0">
                           {stage.tier}
                         </span>
                       </div>
                       <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
                         {stage.meaning}
                       </p>
-                      <div className="text-[10px] tone-brand font-medium">
+                      <div className="text-[11.5px] tone-brand font-medium">
                         對應模組：{stage.genshuMapping}
                       </div>
                     </div>
@@ -199,7 +199,7 @@ export function CommercialInfoModal({
                       key={ta.id}
                       className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]"
                     >
-                      <div className="font-display-latin text-[10px] tracking-[0.14em] uppercase tone-gold">
+                      <div className="font-display-latin text-[11.5px] tracking-[0.14em] uppercase tone-gold">
                         0{idx + 1} · {ta.english}
                       </div>
                       <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
@@ -210,7 +210,7 @@ export function CommercialInfoModal({
                         {ta.primaryModules.map((mod) => (
                           <span
                             key={mod}
-                            className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
+                            className="text-[11.5px] px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
                           >
                             {mod}
                           </span>
@@ -234,7 +234,7 @@ export function CommercialInfoModal({
                       className="rounded-lg bg-[var(--bg-card)] p-3 border border-[var(--border-subtle)] space-y-1"
                     >
                       <div className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
-                        <span className="font-mono text-[10px] tone-brand mr-1.5">
+                        <span className="font-mono text-[11.5px] tone-brand mr-1.5">
                           0{idx + 1}
                         </span>
                         {m.title}
@@ -254,7 +254,7 @@ export function CommercialInfoModal({
                     key={p.id}
                     className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]"
                   >
-                    <div className="text-[10px] font-mono tracking-wider text-[var(--text-muted)]">
+                    <div className="text-[11.5px] font-mono tracking-wider text-[var(--text-muted)]">
                       {p.code}
                     </div>
                     <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
@@ -285,7 +285,7 @@ export function CommercialInfoModal({
                       <div className="text-[11px] text-[var(--text-muted)]">
                         標準：{c.adoptedStandard}
                       </div>
-                      <div className="text-[10.5px] tone-jade">依據：{c.scientificBasis}</div>
+                      <div className="text-xs tone-jade">依據：{c.scientificBasis}</div>
                     </div>
                   ))}
                 </div>
@@ -321,7 +321,7 @@ export function CommercialInfoModal({
                 <h4 className="font-serif-editorial font-bold text-sm tone-gold">
                   隱私權保護政策（Privacy Policy · 雙平台合規摘要）
                 </h4>
-                <span className="text-[10.5px] font-mono tabular-nums text-[var(--text-muted)]">
+                <span className="text-xs font-mono tabular-nums text-[var(--text-muted)]">
                   更新：{LEGAL_META.lastUpdated}
                 </span>
               </div>
@@ -338,7 +338,7 @@ export function CommercialInfoModal({
                       <span className="font-bold text-[11.5px] text-[var(--text-main)]">
                         {row.category}
                       </span>
-                      <span className="text-[10px] tone-jade font-semibold">{row.sharedOrSold}</span>
+                      <span className="text-[11.5px] tone-jade font-semibold">{row.sharedOrSold}</span>
                     </div>
                     <div className="text-[11px] text-[var(--text-secondary)]">
                       {row.storageAndRetention}
@@ -387,7 +387,7 @@ export function CommercialInfoModal({
                 <h4 className="font-serif-editorial font-bold text-sm tone-gold">
                   服務條款、訂閱規範與免責聲明（Terms of Service）
                 </h4>
-                <span className="text-[10.5px] font-mono tabular-nums text-[var(--text-muted)]">
+                <span className="text-xs font-mono tabular-nums text-[var(--text-muted)]">
                   生效：{LEGAL_META.effectiveDate}
                 </span>
               </div>

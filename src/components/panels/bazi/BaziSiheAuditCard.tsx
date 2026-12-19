@@ -32,7 +32,7 @@ export function BaziSiheAuditCard({ sihe }: BaziSiheAuditCardProps) {
                 （旺衰 × 格局 × 調候 × 流通）
               </span>
             </h4>
-            <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-bold ${confStyle}`}>
+            <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${confStyle}`}>
               共識 {sihe.consensusScore}% · 置信度{sihe.confidence}
             </span>
           </div>
@@ -70,7 +70,7 @@ export function BaziSiheAuditCard({ sihe }: BaziSiheAuditCardProps) {
               </span>
             </div>
             <p className="text-xs text-[var(--text-main)]/88 leading-relaxed">{f.verdict}</p>
-            <div className="text-[10.5px] text-[var(--text-muted)]">依據：{f.basis}</div>
+            <div className="text-xs text-[var(--text-muted)]">依據：{f.basis}</div>
           </div>
         ))}
       </div>

@@ -333,7 +333,7 @@ export function BirthProfileForm({
             <Star className="w-3.5 h-3.5 shrink-0" />
             <span>收藏命造庫</span>
             <span
-              className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
+              className={`text-[11.5px] font-mono px-1.5 py-0.5 rounded-full ${
                 studioTab === "saved"
                   ? "bg-white/20 text-[var(--btn-primary-text)]"
                   : "pill-gold"
@@ -381,19 +381,19 @@ export function BirthProfileForm({
                     <span className="font-serif-editorial font-bold text-base truncate">
                       {state.name.trim() || "未命名緣主"}
                     </span>
-                    <span className="tag-slip text-[10px]">
+                    <span className="tag-slip text-[11.5px]">
                       {state.gender === "male" ? "乾造・男" : "坤造・女"}
                     </span>
-                    <span className={`tag-slip text-[10px] ${PROFILE_TAG_PILL[state.profileTag || "本人"]}`}>
+                    <span className={`tag-slip text-[11.5px] ${PROFILE_TAG_PILL[state.profileTag || "本人"]}`}>
                       {state.profileTag || "本人"}
                     </span>
                     {matchingSavedProfile ? (
-                      <span className="tag-slip pill-jade text-[10px]">
+                      <span className="tag-slip pill-jade text-[11.5px]">
                         <BookmarkCheck className="w-3 h-3" />
                         已收錄
                       </span>
                     ) : (
-                      <span className="tag-slip pill-gold text-[10px]">新命造草稿</span>
+                      <span className="tag-slip pill-gold text-[11.5px]">新命造草稿</span>
                     )}
                   </div>
                   <div className="text-[11px] font-mono text-[var(--text-muted)] mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
@@ -486,12 +486,12 @@ export function BirthProfileForm({
             <div className="flex items-center gap-2 flex-wrap">
               <span className="font-serif-editorial font-bold text-sm">我的命造收藏庫</span>
               {isUnlimitedProfiles ? (
-                <span className="tag-slip pill-jade text-[10.5px]">
+                <span className="tag-slip pill-jade text-xs">
                   <Crown className="w-3 h-3" />
                   尊榮無限收藏（{savedProfiles.length} 組）
                 </span>
               ) : (
-                <span className="tag-slip pill-gold text-[10.5px]">
+                <span className="tag-slip pill-gold text-xs">
                   免費額度 {savedProfiles.length} / {maxProfilesCap} 組
                 </span>
               )}
@@ -499,7 +499,7 @@ export function BirthProfileForm({
                 <button
                   type="button"
                   onClick={onUpgradeClick}
-                  className="text-[10.5px] font-bold tone-cinnabar hover:underline cursor-pointer"
+                  className="text-xs font-bold tone-cinnabar hover:underline cursor-pointer"
                 >
                   解鎖 30 組親友／客戶庫 →
                 </button>
@@ -661,11 +661,11 @@ export function BirthProfileForm({
                             <span className="font-serif-editorial font-bold text-sm truncate">
                               {p.name}
                             </span>
-                            <span className="text-[10px] text-[var(--text-muted)] font-semibold">
+                            <span className="text-[11.5px] text-[var(--text-muted)] font-semibold">
                               {p.gender === "male" ? "乾造" : "坤造"}
                             </span>
                             {isCurrent && (
-                              <span className="text-[10.5px] px-1.5 py-0.5 rounded-full pill-cinnabar font-bold inline-flex items-center gap-0.5">
+                              <span className="text-xs px-1.5 py-0.5 rounded-full pill-cinnabar font-bold inline-flex items-center gap-0.5">
                                 <Check className="w-2.5 h-2.5" />
                                 檢視中
                               </span>
@@ -677,17 +677,17 @@ export function BirthProfileForm({
                               type="button"
                               onClick={() => handleCycleTag(p)}
                               title={onUpdateProfile ? "點擊快速切換關係分類" : undefined}
-                              className={`text-[10px] px-2 py-0.5 rounded-md font-bold ${PROFILE_TAG_PILL[pTag]} ${
+                              className={`text-[11.5px] px-2 py-0.5 rounded-md font-bold ${PROFILE_TAG_PILL[pTag]} ${
                                 onUpdateProfile ? "cursor-pointer hover:opacity-85" : ""
                               }`}
                             >
                               {pTag}
                             </button>
-                            <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                            <span className="text-xs font-mono text-[var(--text-muted)]">
                               {formatShortCity(p.cityIdx)}
                             </span>
                             {p.updatedAt && (
-                              <span className="text-[10px] font-mono text-[var(--text-muted)]/75">
+                              <span className="text-[11.5px] font-mono text-[var(--text-muted)]/75">
                                 · {p.updatedAt}
                               </span>
                             )}
@@ -752,7 +752,7 @@ export function BirthProfileForm({
                               <button
                                 type="button"
                                 onClick={() => startQuickEditProfile(p)}
-                                className="px-1.5 py-0.5 rounded-md surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[10px] font-sans font-semibold tone-gold cursor-pointer"
+                                className="px-1.5 py-0.5 rounded-md surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[11.5px] font-sans font-semibold tone-gold cursor-pointer"
                                 title="直接在卡片手動修改生日與出生時間"
                               >
                                 快改
@@ -761,7 +761,7 @@ export function BirthProfileForm({
                           </div>
                         </div>
                         {p.note && (
-                          <div className="text-[10.5px] tone-gold truncate">✎ {p.note}</div>
+                          <div className="text-xs tone-gold truncate">✎ {p.note}</div>
                         )}
                       </div>
                     )}
@@ -807,7 +807,7 @@ export function BirthProfileForm({
                             onDeleteProfile(p.id);
                             setConfirmDeleteId(null);
                           }}
-                          className="px-2 py-1.5 rounded-xl pill-cinnabar text-[10.5px] font-bold cursor-pointer shrink-0"
+                          className="px-2 py-1.5 rounded-xl pill-cinnabar text-xs font-bold cursor-pointer shrink-0"
                         >
                           確認刪除
                         </button>

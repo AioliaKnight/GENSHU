@@ -113,17 +113,17 @@ export function XuanKongBaZhaiCard() {
                 key={cell.palaceNum}
                 className={`rounded-xl p-2 sm:p-3 surface-elevated border ${borderCls} space-y-1.5 text-xs min-w-0 flex flex-col justify-between`}
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[10px] sm:text-[10.5px] min-w-0">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11.5px] sm:text-xs min-w-0">
                   <span className="font-bold text-[var(--text-muted)] truncate">{cell.direction}</span>
                   {(cell.isSitting || cell.isFacing) && (
                     <div className="flex items-center gap-1 shrink-0">
                       {cell.isSitting && (
-                        <span className="px-1.5 py-0.5 rounded pill-indigo font-bold text-[9.5px] leading-none">
+                        <span className="px-1.5 py-0.5 rounded pill-indigo font-bold text-[11.5px] leading-none">
                           坐山
                         </span>
                       )}
                       {cell.isFacing && (
-                        <span className="px-1.5 py-0.5 rounded pill-gold font-bold text-[9.5px] leading-none">
+                        <span className="px-1.5 py-0.5 rounded pill-gold font-bold text-[11.5px] leading-none">
                           朝向
                         </span>
                       )}
@@ -143,7 +143,7 @@ export function XuanKongBaZhaiCard() {
                   </span>
                 </div>
 
-                <p className="text-[10.5px] sm:text-[11px] text-[var(--text-muted)] leading-snug break-words">{cell.verdict}</p>
+                <p className="text-xs sm:text-[11px] text-[var(--text-muted)] leading-snug break-words">{cell.verdict}</p>
               </div>
             );
           })}
@@ -159,7 +159,7 @@ export function XuanKongBaZhaiCard() {
               <h4 className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
                 八宅明鏡・遊年九星室別配對
               </h4>
-              <span className="px-2 py-0.5 rounded-full pill-indigo text-[10.5px] font-bold">
+              <span className="px-2 py-0.5 rounded-full pill-indigo text-xs font-bold">
                 {baZhai.houseGroup}
               </span>
             </div>
@@ -196,7 +196,7 @@ export function XuanKongBaZhaiCard() {
                   {sec.direction}（{sec.trigram}）
                 </span>
                 <span
-                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                  className={`px-2 py-0.5 rounded-full text-[11.5px] font-bold ${
                     sec.isAuspicious ? "pill-jade" : "pill-cinnabar"
                   }`}
                 >

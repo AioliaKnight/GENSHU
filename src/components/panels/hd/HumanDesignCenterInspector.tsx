@@ -243,7 +243,7 @@ export function HumanDesignCenterInspector({
                 {focusedCenter.en}
               </span>
             </div>
-            <div className="flex flex-wrap items-center gap-1.5 text-[10.5px]">
+            <div className="flex flex-wrap items-center gap-1.5 text-xs">
               <span className={`px-2 py-0.5 rounded-full font-bold ${centerRole.pill}`}>
                 {centerRole.role}
               </span>
@@ -264,7 +264,7 @@ export function HumanDesignCenterInspector({
             >
               {isFocusedDefined ? "● 有色（穩定定義）" : "○ 空白（開放智慧）"}
             </span>
-            <span className="text-[10px] font-mono text-[var(--text-muted)]">
+            <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
               {centerGatesDetail.length} 啟動閘門 · {channelsTouchingCenter.length} 接通通道
             </span>
           </div>
@@ -278,7 +278,7 @@ export function HumanDesignCenterInspector({
         {/* Channels directly powering this Center */}
         {channelsTouchingCenter.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-            <span className="text-[10.5px] font-bold text-[var(--text-muted)]">接通此中心的通道：</span>
+            <span className="text-xs font-bold text-[var(--text-muted)]">接通此中心的通道：</span>
             {channelsTouchingCenter.map((ch) => {
               const canon = canonicalChannelId(ch.gates[0], ch.gates[1]);
               const isFocus = focusedChannelId === canon;
@@ -287,7 +287,7 @@ export function HumanDesignCenterInspector({
                   key={`c-ch-${ch.id}`}
                   type="button"
                   onClick={() => onFocusChannel(isFocus ? null : canon)}
-                  className={`text-[10.5px] px-2 py-0.5 rounded-full font-bold border transition-all cursor-pointer inline-flex items-center gap-1 active:scale-95 ${
+                  className={`text-xs px-2 py-0.5 rounded-full font-bold border transition-all cursor-pointer inline-flex items-center gap-1 active:scale-95 ${
                     isFocus
                       ? "btn-imperial border-transparent"
                       : "pill-gold border-transparent hover:border-[var(--accent-gold)]"
@@ -311,7 +311,7 @@ export function HumanDesignCenterInspector({
             <button
               type="button"
               onClick={onJumpToCenterGuide}
-              className="text-[10.5px] font-semibold tone-indigo hover:underline inline-flex items-center gap-0.5 cursor-pointer"
+              className="text-xs font-semibold tone-indigo hover:underline inline-flex items-center gap-0.5 cursor-pointer"
             >
               九中心全解
               <ArrowRight className="w-3 h-3" />
@@ -341,7 +341,7 @@ export function HumanDesignCenterInspector({
                       <span className="font-mono">{gate}</span>
                       <span>{meta?.theme.slice(0, 4)}</span>
                       <span
-                        className={`text-[9px] px-1 rounded ${
+                        className={`text-[11.5px] px-1 rounded ${
                           isSelG
                             ? "bg-white/20 text-white"
                             : isConnected
@@ -367,14 +367,14 @@ export function HumanDesignCenterInspector({
                       <span>
                         {inlineGatePreview.ichingUnicode} 第 {inlineGatePreview.gate} 號閘門 · {inlineGatePreview.theme}
                       </span>
-                      <span className="font-sans text-[10px] px-1.5 py-0.5 rounded pill-gold font-bold">
+                      <span className="font-sans text-[11.5px] px-1.5 py-0.5 rounded pill-gold font-bold">
                         《周易・{inlineGatePreview.ichingName}》
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={() => onJumpToGatesTab(inlineGatePreview.gate)}
-                      className="text-[10.5px] font-bold tone-brand hover:underline inline-flex items-center gap-0.5 cursor-pointer shrink-0"
+                      className="text-xs font-bold tone-brand hover:underline inline-flex items-center gap-0.5 cursor-pointer shrink-0"
                     >
                       完整周易×基因天命
                       <ArrowRight className="w-3 h-3" />
@@ -387,7 +387,7 @@ export function HumanDesignCenterInspector({
                       {inlineGatePreview.activations.map((act, idx) => (
                         <span
                           key={`${act.side}-${act.planet}-${idx}`}
-                          className={`text-[10px] px-2 py-0.5 rounded-md font-semibold ${
+                          className={`text-[11.5px] px-2 py-0.5 rounded-md font-semibold ${
                             act.side === "設計紅星" ? "pill-cinnabar" : "pill-gold"
                           }`}
                         >
@@ -411,7 +411,7 @@ export function HumanDesignCenterInspector({
 
                   {/* Belonging Channel Status */}
                   {inlineGatePreview.channels[0] && (
-                    <div className="text-[10.5px] text-[var(--text-muted)] flex flex-wrap items-center justify-between gap-1 pt-0.5">
+                    <div className="text-xs text-[var(--text-muted)] flex flex-wrap items-center justify-between gap-1 pt-0.5">
                       <span>
                         所屬通道：<strong className="text-[var(--text-main)]">{inlineGatePreview.channels[0].channelId} {inlineGatePreview.channels[0].channelName}</strong>
                       </span>
@@ -472,7 +472,7 @@ export function HumanDesignCenterInspector({
         {channelViewTab === "connected" && (
           <>
             {hd.channels.length >= 3 && (
-              <div className="flex flex-wrap items-center gap-1.5 text-[10.5px]">
+              <div className="flex flex-wrap items-center gap-1.5 text-xs">
                 <span className="text-[var(--text-muted)] font-semibold">迴路篩選：</span>
                 {(["all", "個體", "家族", "集體", "整合"] as const).map((ck) => {
                   const count =
@@ -535,7 +535,7 @@ export function HumanDesignCenterInspector({
                       </div>
 
                       {/* Visual Gate-to-Gate & Center-to-Center Flow Strip */}
-                      <div className="flex items-center justify-between gap-1 text-[10px] surface-card rounded-lg px-2 py-1 border border-[var(--border-subtle)]/70">
+                      <div className="flex items-center justify-between gap-1 text-[11.5px] surface-card rounded-lg px-2 py-1 border border-[var(--border-subtle)]/70">
                         <span className="inline-flex items-center gap-1 font-semibold">
                           <span
                             className="w-2 h-2 rounded-full inline-block"
@@ -556,7 +556,7 @@ export function HumanDesignCenterInspector({
                       </div>
 
                       {(ch.circuit || ch.channelType || dbMeta) && (
-                        <div className="flex items-center gap-1.5 flex-wrap text-[10px]">
+                        <div className="flex items-center gap-1.5 flex-wrap text-[11.5px]">
                           {(ch.circuit || dbMeta?.circuit) && (
                             <span className="px-1.5 py-0.5 rounded pill-indigo font-bold">
                               {ch.circuit || dbMeta?.circuit}
@@ -570,7 +570,7 @@ export function HumanDesignCenterInspector({
                         </div>
                       )}
                       {ch.keynote && (
-                        <div className="text-[10.5px] font-medium text-[var(--text-main)]/88 leading-snug">
+                        <div className="text-xs font-medium text-[var(--text-main)]/88 leading-snug">
                           {ch.keynote}
                         </div>
                       )}
@@ -624,23 +624,23 @@ export function HumanDesignCenterInspector({
                         </span>
                         <div className="flex items-center gap-1">
                           {item.isBridging && (
-                            <span className="text-[9.5px] px-1.5 py-0.5 rounded-full pill-indigo font-bold">
+                            <span className="text-[11.5px] px-1.5 py-0.5 rounded-full pill-indigo font-bold">
                               分定義橋接
                             </span>
                           )}
-                          <span className={`text-[9.5px] px-1.5 py-0.5 rounded-full font-bold ${mb.cls}`}>
+                          <span className={`text-[11.5px] px-1.5 py-0.5 rounded-full font-bold ${mb.cls}`}>
                             {mb.text}
                           </span>
                         </div>
                       </div>
-                      <div className="text-[10.5px] text-[var(--text-muted)] flex items-center justify-between gap-1">
+                      <div className="text-xs text-[var(--text-muted)] flex items-center justify-between gap-1">
                         <span>
                           {CENTER_SHORT_MAP[item.centerKey]} → 待接對岸{" "}
                           <strong className="font-mono text-[var(--text-main)]">{item.partnerGate}</strong>（{pMeta?.iching}）
                         </span>
-                        <span className="font-mono text-[10px] tone-gold">{item.channel.id}</span>
+                        <span className="font-mono text-[11.5px] tone-gold">{item.channel.id}</span>
                       </div>
-                      <div className="text-[10.5px] text-[var(--text-secondary)] truncate">
+                      <div className="text-xs text-[var(--text-secondary)] truncate">
                         接通後成【{item.channel.name}】：{item.channel.theme}
                       </div>
                     </button>

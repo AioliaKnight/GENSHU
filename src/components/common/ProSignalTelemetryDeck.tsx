@@ -193,7 +193,7 @@ export function ProSignalTelemetryDeck({
                     className="flex items-center justify-between gap-2 text-[11px] bg-[var(--bg-elevated)] rounded-md px-2.5 py-1 border border-[var(--border-subtle)]"
                   >
                     <span className="truncate font-medium text-[var(--text-main)]">
-                      <span className="font-mono text-[10px] text-[var(--text-muted)] mr-1.5">
+                      <span className="font-mono text-[11.5px] text-[var(--text-muted)] mr-1.5">
                         [{c.category}]
                       </span>
                       {c.title}
@@ -217,9 +217,10 @@ export function ProSignalTelemetryDeck({
         icon={<ShieldCheck className="w-4 h-4 tone-jade" />}
         syncOpen={isProFocus}
       >
-        <div className="overflow-x-auto rounded-xl border border-[var(--border-subtle)] surface-card">
+        <div className="sm:hidden text-[11px] text-[var(--text-muted)] text-right mb-1">左右滑動檢視完整訊號表</div>
+        <div className="overflow-x-auto mobile-scroll-x rounded-xl border border-[var(--border-subtle)] surface-card">
           <table className="w-full text-left text-[11.5px] min-w-[600px]">
-            <thead className="border-b border-[var(--border-subtle)] text-[10.5px] text-[var(--text-muted)] font-mono">
+            <thead className="border-b border-[var(--border-subtle)] text-xs text-[var(--text-muted)] font-mono">
               <tr>
                 <th className="py-2 px-3">維度</th>
                 <th className="py-2 px-2.5">加權分</th>
@@ -266,7 +267,7 @@ export function ProSignalTelemetryDeck({
                     </td>
                     <td className="py-2 px-2.5 whitespace-nowrap">
                       <span
-                        className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                        className={`px-1.5 py-0.5 rounded text-[11.5px] font-bold ${
                           dim.signalType === "強共識信號"
                             ? "pill-jade"
                             : dim.signalType === "矛盾信號"

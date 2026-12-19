@@ -2212,6 +2212,7 @@ div[id] {
 }
 
 .mobile-scroll-x {
+  touch-action: pan-x pan-y;
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x proximity;
   overscroll-behavior-x: contain;
@@ -3015,5 +3016,18 @@ body {
 @media (pointer: coarse) {
   main button:not([data-compact-dot="true"]):not([role="switch"]):not([aria-label*="關閉"]) {
     min-height: 40px;
+  }
+}
+
+/* v12.79 Mobile-First Dock Scroll-Padding & Compact Reading-Well Ergonomics */
+@media (max-width: 1023px) {
+  html {
+    scroll-padding-bottom: var(--mobile-dock-clearance);
+  }
+}
+@media (max-width: 639px) {
+  .reading-well {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 }

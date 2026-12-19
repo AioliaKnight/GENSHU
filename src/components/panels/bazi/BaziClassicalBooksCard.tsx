@@ -90,7 +90,7 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
                 <span className="text-xs sm:text-sm font-serif-editorial font-bold tone-cinnabar tracking-wide">
                   《窮通寶鑑（欄江網）》· {qtAudit.entry.dayMaster}{qtAudit.ditiansui.element}日主生於{qtAudit.entry.monthBranch}月（{qtAudit.entry.season}令）
                 </span>
-                <div className="flex items-center gap-1 text-[10.5px]">
+                <div className="flex items-center gap-1 text-xs">
                   <span className="text-[var(--text-muted)]">優先調候：</span>
                   {qtAudit.entry.priorityStems.map((st) => {
                     const hasIt = qtAudit.presentStems.includes(st);
@@ -135,7 +135,7 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
                   明・萬民英《三命通會》· {smEntry.dayStem}日{smEntry.hourBranch}時「{smEntry.classicalPattern}」
                 </span>
                 <span
-                  className={`text-[10.5px] px-2.5 py-0.5 rounded-full font-bold ${
+                  className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${
                     smEntry.tier === "上吉成格"
                       ? "pill-jade"
                       : smEntry.tier === "中吉穩健"
@@ -170,7 +170,7 @@ export function BaziClassicalBooksCard({ bazi }: { bazi: BaziResult }) {
                 <span className="text-xs sm:text-sm font-serif-editorial font-bold tone-indigo tracking-wide">
                   {qtAudit.ditiansui.sourceBook} · {qtAudit.ditiansui.stem}{qtAudit.ditiansui.element}日主「{qtAudit.ditiansui.title}」
                 </span>
-                <span className="text-[10.5px] px-2 py-0.5 rounded-full surface-elevated font-semibold text-[var(--text-muted)]">
+                <span className="text-xs px-2 py-0.5 rounded-full surface-elevated font-semibold text-[var(--text-muted)]">
                   {qtAudit.ditiansui.yinYang}{qtAudit.ditiansui.element}
                 </span>
               </div>

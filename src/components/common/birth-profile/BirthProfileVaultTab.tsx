@@ -96,7 +96,7 @@ export function BirthProfileVaultTab({
               ["本機容量", `${vaultStats.totalKB} KB`],
             ].map(([lbl, val]) => (
               <div key={lbl} className="surface-elevated rounded-xl px-2 py-2 border border-[var(--border-subtle)]/70">
-                <div className="text-[10px] text-[var(--text-muted)]">{lbl}</div>
+                <div className="text-[11.5px] text-[var(--text-muted)]">{lbl}</div>
                 <div className="font-mono font-bold text-[12px] tone-gold mt-0.5">{val}</div>
               </div>
             ))}
@@ -112,7 +112,7 @@ export function BirthProfileVaultTab({
               <Cloud className="w-4 h-4 tone-brand shrink-0" />
               <span>Google 帳號雲端備份與跨裝置還原（選用）</span>
             </div>
-            <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed">
+            <p className="text-xs text-[var(--text-muted)] leading-relaxed">
               登入 Google 帳號將所有命盤、占卜與活盤備份至個人 Google Drive 隱藏空間，換裝置隨時一鍵還原。
             </p>
           </div>
@@ -138,7 +138,7 @@ export function BirthProfileVaultTab({
             <Download className="w-4 h-4" />
           </div>
           <div className="font-bold text-xs">匯出完整備份 (.json)</div>
-          <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed">
+          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
             打包所有收藏命造、備註與占卜紀錄，附 FNV-1a 完整性校驗碼。
           </p>
         </button>
@@ -152,7 +152,7 @@ export function BirthProfileVaultTab({
             <Upload className="w-4 h-4" />
           </div>
           <div className="font-bold text-xs">跨裝置合併匯入</div>
-          <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed">
+          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
             選擇先前匯出的 `.json` 備份檔，安全合併還原至本機。
           </p>
         </button>
@@ -166,7 +166,7 @@ export function BirthProfileVaultTab({
             <FileText className="w-4 h-4" />
           </div>
           <div className="font-bold text-xs">匯出覺察日誌 (.md)</div>
-          <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed">
+          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
             將塔羅、盧恩、六爻與問事紀錄整理為 Markdown 收藏於 Notion。
           </p>
         </button>
@@ -185,7 +185,7 @@ export function BirthProfileVaultTab({
         <div className="rounded-2xl p-3.5 border border-[var(--accent-cinnabar)]/28 bg-[var(--accent-cinnabar-bg)] flex flex-wrap items-center justify-between gap-2.5">
           <div>
             <div className="font-bold tone-cinnabar text-xs">重設並清除本機所有記憶</div>
-            <p className="text-[10.5px] text-[var(--text-muted)] mt-0.5">
+            <p className="text-xs text-[var(--text-muted)] mt-0.5">
               將清空此瀏覽器內的收藏命造與歷史紀錄（建議先下載備份檔）。
             </p>
           </div>

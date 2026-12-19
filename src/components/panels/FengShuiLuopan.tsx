@@ -845,7 +845,7 @@ export function FengShuiLuopan({
               {liveQimen.dunType}{liveQimen.juNumber}局 · {activeSlot.label}
             </span>
             {mounted && isLiveNow && (
-              <span className="inline-flex items-center gap-1.5 text-[10.5px] px-2 py-0.5 rounded-full pill-jade font-bold">
+              <span className="inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-full pill-jade font-bold">
                 <span className="relative flex h-2 w-2">
                   <span className="live-beacon-ring absolute inline-flex h-full w-full rounded-full bg-[var(--accent-jade)] opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--accent-jade)]" />
@@ -1004,11 +1004,11 @@ export function FengShuiLuopan({
                     <Icon className="w-3.5 h-3.5 shrink-0 opacity-80" />
                     {sc.title}
                   </span>
-                  <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-bold shrink-0 ${pillCls}`}>
+                  <span className={`text-[11.5px] px-1.5 py-0.5 rounded-md font-bold shrink-0 ${pillCls}`}>
                     {sc.dir}
                   </span>
                 </div>
-                <div className="flex items-center justify-between gap-1 text-[10.5px] text-[var(--text-muted)]">
+                <div className="flex items-center justify-between gap-1 text-xs text-[var(--text-muted)]">
                   <span className="truncate">{sc.subtitle}</span>
                   <span className="font-semibold shrink-0 opacity-90">{sc.badge}</span>
                 </div>

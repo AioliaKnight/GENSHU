@@ -323,7 +323,7 @@ export function Radar3DHologramCanvas({
           if (best) onSelectAxis(best);
         }}
       />
-      <div className="pointer-events-none absolute bottom-2 inset-x-0 flex items-center justify-center gap-4 text-[10px] font-mono text-[var(--text-muted)]">
+      <div className="pointer-events-none absolute bottom-2 inset-x-0 flex items-center justify-center gap-4 text-[11.5px] font-mono text-[var(--text-muted)]">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-1.5 w-3 rounded-full bg-[var(--accent-gold)]" />
           天生底色基準

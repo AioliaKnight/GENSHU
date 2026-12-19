@@ -144,10 +144,10 @@ function DiurnalHorizonArc({ hour, minute }: { hour: number; minute: number }) {
         strokeWidth="1.15"
       />
       {/* East / West Horizon Ticks */}
-      <text x="50" y="61" textAnchor="end" className="fill-[var(--text-muted)] text-[8px] font-mono">
+      <text x="50" y="61" textAnchor="end" className="fill-[var(--text-muted)] text-[11.5px] font-mono">
         {isDay ? "卯" : "酉"}
       </text>
-      <text x="170" y="61" textAnchor="start" className="fill-[var(--text-muted)] text-[8px] font-mono">
+      <text x="170" y="61" textAnchor="start" className="fill-[var(--text-muted)] text-[11.5px] font-mono">
         {isDay ? "酉" : "卯"}
       </text>
       {/* Orbiting Solar or Lunar Celestial Node */}
@@ -376,8 +376,8 @@ function CelestialCalibrationStage({
             className="space-y-1.5"
           >
             <div className="inline-flex items-center gap-2">
-              <span className="seal-stamp seal-stamp-hanko text-[9.5px]">{stage.seal}</span>
-              <span className="text-[10.5px] font-mono tracking-[0.22em] tone-gold font-bold">
+              <span className="seal-stamp seal-stamp-hanko text-[11.5px]">{stage.seal}</span>
+              <span className="text-xs font-mono tracking-[0.22em] tone-gold font-bold">
                 CALIBRATING · {stage.code} / 04
               </span>
             </div>
@@ -436,7 +436,7 @@ function CelestialCalibrationStage({
       </div>
 
       {/* Live Inscribed Coordinates Ledger */}
-      <div className="px-3.5 py-1.5 rounded-full surface-card border border-[var(--border-subtle)] text-[10.5px] font-mono text-[var(--text-muted)] tracking-[0.06em]">
+      <div className="px-3.5 py-1.5 rounded-full surface-card border border-[var(--border-subtle)] text-xs font-mono text-[var(--text-muted)] tracking-[0.06em]">
         {inscribedSummary}
       </div>
 
@@ -863,7 +863,7 @@ export function RitualOnboardingClient() {
                 })}
               </div>
             ) : (
-              <span className="text-[10.5px] font-mono tracking-[0.2em] text-[var(--text-muted)]">
+              <span className="text-xs font-mono tracking-[0.2em] text-[var(--text-muted)]">
                 GENSHU · 玄樞
               </span>
             )}
@@ -918,7 +918,7 @@ export function RitualOnboardingClient() {
                           </m.div>
 
                           <div className="space-y-2">
-                            <div className="inline-flex items-center gap-2 text-[10.5px] font-mono tracking-[0.22em] tone-gold font-bold">
+                            <div className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.22em] tone-gold font-bold">
                               <span>01 / 04 · 立名定儀</span>
                             </div>
                             <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.04em] text-[var(--text-main)] leading-snug">
@@ -944,7 +944,7 @@ export function RitualOnboardingClient() {
                               autoFocus
                               className="w-full bg-transparent border-b border-[var(--border-strong)] focus:border-[var(--accent-brand)] focus:outline-none py-3 text-center font-serif-editorial text-2xl text-[var(--text-main)] placeholder:text-[var(--text-muted)]/55 transition-colors"
                             />
-                            <div className="min-h-[20px] text-[10.5px] font-mono tracking-[0.12em] text-[var(--text-muted)]">
+                            <div className="min-h-[20px] text-xs font-mono tracking-[0.12em] text-[var(--text-muted)]">
                               {name.trim()
                                 ? `典藏字卡署名：${name.trim()} · ${gender === "female" ? "坤造" : "乾造"}`
                                 : "留白將以「緣主」落款"}
@@ -998,7 +998,7 @@ export function RitualOnboardingClient() {
                         className="space-y-6 text-center"
                       >
                         <div className="space-y-2.5">
-                          <div className="text-[10.5px] font-mono tracking-[0.22em] tone-gold font-bold">
+                          <div className="text-xs font-mono tracking-[0.22em] tone-gold font-bold">
                             02 / 04 · 定日紀年
                           </div>
                           <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.04em] text-[var(--text-main)] leading-snug">
@@ -1070,7 +1070,7 @@ export function RitualOnboardingClient() {
                         {/* Crisp 3-Column Selectors */}
                         <div className="grid grid-cols-3 gap-2.5 text-left">
                           <label className="space-y-1">
-                            <span className="block text-[10px] font-mono tracking-[0.14em] text-[var(--text-muted)]">
+                            <span className="block text-[11.5px] font-mono tracking-[0.14em] text-[var(--text-muted)]">
                               年份
                             </span>
                             <select
@@ -1087,7 +1087,7 @@ export function RitualOnboardingClient() {
                           </label>
 
                           <label className="space-y-1">
-                            <span className="block text-[10px] font-mono tracking-[0.14em] text-[var(--text-muted)]">
+                            <span className="block text-[11.5px] font-mono tracking-[0.14em] text-[var(--text-muted)]">
                               月份
                             </span>
                             <select
@@ -1104,7 +1104,7 @@ export function RitualOnboardingClient() {
                           </label>
 
                           <label className="space-y-1">
-                            <span className="block text-[10px] font-mono tracking-[0.14em] text-[var(--text-muted)]">
+                            <span className="block text-[11.5px] font-mono tracking-[0.14em] text-[var(--text-muted)]">
                               日期
                             </span>
                             <select
@@ -1136,7 +1136,7 @@ export function RitualOnboardingClient() {
                         className="space-y-5 text-center"
                       >
                         <div className="space-y-2">
-                          <div className="text-[10.5px] font-mono tracking-[0.22em] tone-gold font-bold">
+                          <div className="text-xs font-mono tracking-[0.22em] tone-gold font-bold">
                             03 / 04 · 刻時定宮
                           </div>
                           <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.04em] text-[var(--text-main)] leading-snug">
@@ -1175,7 +1175,7 @@ export function RitualOnboardingClient() {
 
                             <div className="grid grid-cols-2 gap-3 max-w-[260px] mx-auto text-left">
                               <label className="space-y-1">
-                                <span className="block text-[10px] font-mono tracking-[0.14em] text-[var(--text-muted)]">
+                                <span className="block text-[11.5px] font-mono tracking-[0.14em] text-[var(--text-muted)]">
                                   時（24H）
                                 </span>
                                 <select
@@ -1192,7 +1192,7 @@ export function RitualOnboardingClient() {
                               </label>
 
                               <label className="space-y-1">
-                                <span className="block text-[10px] font-mono tracking-[0.14em] text-[var(--text-muted)]">
+                                <span className="block text-[11.5px] font-mono tracking-[0.14em] text-[var(--text-muted)]">
                                   分
                                 </span>
                                 <select
@@ -1265,7 +1265,7 @@ export function RitualOnboardingClient() {
                         className="space-y-5 text-center"
                       >
                         <div className="space-y-2.5">
-                          <div className="text-[10.5px] font-mono tracking-[0.22em] tone-gold font-bold">
+                          <div className="text-xs font-mono tracking-[0.22em] tone-gold font-bold">
                             04 / 04 · 尋地校經
                           </div>
                           <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-[0.04em] text-[var(--text-main)] leading-snug">
@@ -1435,7 +1435,7 @@ export function RitualOnboardingClient() {
                         <div className="text-xs font-serif-editorial font-bold text-[var(--text-main)] truncate">
                           專屬天賦字卡已鐫刻完成
                         </div>
-                        <div className="text-[10.5px] text-[var(--text-muted)] truncate">
+                        <div className="text-xs text-[var(--text-muted)] truncate">
                           可切換三幅典藏字卡樣式，或直接存成 9:16 高解析圖卡
                         </div>
                       </div>

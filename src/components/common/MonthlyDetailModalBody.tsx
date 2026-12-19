@@ -87,7 +87,7 @@ export function MonthlyDetailModalBody({ item }: { item: MonthlyDetailData }) {
           )}
         </div>
         <div className="surface-card rounded-xl px-4 py-2 text-left sm:text-center shrink-0 border border-[var(--border-subtle)]">
-          <div className="text-[10px] text-[var(--text-muted)]">月度綜合指數</div>
+          <div className="text-[11.5px] text-[var(--text-muted)]">月度綜合指數</div>
           <div className="text-2xl font-mono font-bold tone-cinnabar leading-none mt-0.5">
             {item.score}
             <span className="text-xs font-normal text-[var(--text-muted)]">/100</span>

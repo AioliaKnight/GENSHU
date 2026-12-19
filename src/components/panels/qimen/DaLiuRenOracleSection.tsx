@@ -89,19 +89,19 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
       {/* Telemetry Strip: 月將 / 占時 / 課體 */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
         <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)]">
-          <div className="text-[10.5px] text-[var(--text-muted)]">月將（太陽過宮）</div>
+          <div className="text-xs text-[var(--text-muted)]">月將（太陽過宮）</div>
           <div className="font-serif-editorial font-bold text-sm tone-gold mt-0.5">
             {oracle.monthGeneral}
           </div>
         </div>
         <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)]">
-          <div className="text-[10.5px] text-[var(--text-muted)]">占時與晝夜貴人</div>
+          <div className="text-xs text-[var(--text-muted)]">占時與晝夜貴人</div>
           <div className="font-serif-editorial font-bold text-sm tone-indigo mt-0.5">
             {oracle.hourBranch}
           </div>
         </div>
         <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)]">
-          <div className="text-[10.5px] text-[var(--text-muted)]">九宗門課體</div>
+          <div className="text-xs text-[var(--text-muted)]">九宗門課體</div>
           <div className="font-serif-editorial font-bold text-sm tone-cinnabar mt-0.5">
             {oracle.method.name}
           </div>
@@ -122,7 +122,7 @@ export function DaLiuRenOracleSection({ activeDate }: { activeDate: Date }) {
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-bold text-[var(--text-muted)]">{tr.stage}</span>
                 <span
-                  className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                  className={`px-2 py-0.5 rounded text-[11.5px] font-bold ${
                     isGood ? "pill-jade" : isWarn ? "pill-cinnabar" : "pill-indigo"
                   }`}
                 >

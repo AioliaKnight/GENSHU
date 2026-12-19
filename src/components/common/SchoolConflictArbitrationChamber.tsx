@@ -54,7 +54,7 @@ export function SchoolConflictArbitrationChamber({
           </p>
         </div>
         <div className="surface-elevated rounded-xl px-3.5 py-2 border border-[var(--border-subtle)] text-right shrink-0">
-          <div className="text-[10px] text-[var(--text-muted)]">全盤派系張力指數</div>
+          <div className="text-[11.5px] text-[var(--text-muted)]">全盤派系張力指數</div>
           <div className="font-mono font-bold text-base tone-cinnabar leading-tight">
             {report.overallTensionIndex} / 100
           </div>
@@ -87,7 +87,7 @@ export function SchoolConflictArbitrationChamber({
                     : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45"
                 }`}
               >
-                <div className="flex items-center justify-between gap-1.5 text-[10.5px]">
+                <div className="flex items-center justify-between gap-1.5 text-xs">
                   <span className={isSel ? "opacity-90 font-semibold" : "text-[var(--text-muted)] font-semibold"}>
                     {item.category}
                   </span>

@@ -249,7 +249,7 @@ export function LuopanCompassDial({
             />
           </div>
           <span
-            className={`text-[10.5px] font-semibold ${
+            className={`text-[11px] font-semibold ${
               sensorMode === "live" && hasLiveSignal
                 ? "tone-jade"
                 : sensorMode === "needs_permission"
@@ -274,11 +274,11 @@ export function LuopanCompassDial({
               <Smartphone className="w-3.5 h-3.5 shrink-0" />
               iPhone 實景感測已就緒（需點此授權）
             </div>
-            <p className="text-[10.5px] text-[var(--text-muted)]">
+            <p className="text-[11px] text-[var(--text-muted)]">
               受限於 iOS 系統安全規範，輕觸一次允許方向感測器即自動隨身測向
             </p>
           </div>
-          <span className="px-2.5 py-1 rounded-lg btn-imperial text-[10.5px] font-bold shrink-0">
+          <span className="px-2.5 py-1 rounded-lg btn-imperial text-[11px] font-bold shrink-0">
             立即開啟
           </span>
         </button>
@@ -291,7 +291,7 @@ export function LuopanCompassDial({
           <button
             type="button"
             onClick={onRequestMobileCompass}
-            className="text-[10.5px] font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] underline underline-offset-2 shrink-0 cursor-pointer"
+            className="text-[11px] font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] underline underline-offset-2 shrink-0 cursor-pointer"
           >
             暫停改手動
           </button>
@@ -305,14 +305,14 @@ export function LuopanCompassDial({
           <button
             type="button"
             onClick={onRequestMobileCompass}
-            className="text-[10.5px] font-bold tone-jade hover:underline underline-offset-2 shrink-0 cursor-pointer"
+            className="text-[11px] font-bold tone-jade hover:underline underline-offset-2 shrink-0 cursor-pointer"
           >
             恢復實景感測
           </button>
         </div>
       )}
       {mounted && sensorMode === "unsupported" && (
-        <div className="w-full rounded-xl px-3 py-1.5 surface-card/75 border border-[var(--border-subtle)] text-[10.5px] text-[var(--text-muted)] flex items-center justify-between gap-2 z-10">
+        <div className="w-full rounded-xl px-3 py-1.5 surface-card/75 border border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)] flex items-center justify-between gap-2 z-10">
           <span>預設開啟手機感測｜偵測為桌機環境，已自動切為互動模擬轉盤</span>
           <button
             type="button"
@@ -823,7 +823,7 @@ export function LuopanCompassDial({
               key={sec.dir}
               type="button"
               onClick={() => onAimAtDirection(sec.dir)}
-              className={`min-h-[34px] rounded-lg text-[10.5px] font-bold cursor-pointer transition-all active:scale-95 ${
+              className={`min-h-[34px] rounded-lg text-[11px] font-bold cursor-pointer transition-all active:scale-95 ${
                 isAimed
                   ? "btn-imperial "
                   : "surface-card/90 text-[var(--text-muted)] border border-[var(--border-subtle)] hover:text-[var(--text-main)]"
@@ -849,7 +849,7 @@ export function LuopanCompassDial({
             aria-label="精調羅盤方位角度"
             className="luopan-slider disabled:opacity-45 cursor-pointer"
           />
-          <div className="flex justify-between text-[10.5px] font-mono text-[var(--text-muted)] px-0.5">
+          <div className="flex justify-between text-[11px] font-mono text-[var(--text-muted)] px-0.5">
             <span>0° 北</span>
             <span>90° 東</span>
             <span>180° 南</span>
@@ -872,7 +872,7 @@ export function LuopanCompassDial({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 flex-wrap min-w-0">
               <span
-                className={`text-[10px] px-2 py-0.5 rounded-full font-bold shrink-0 ${
+                className={`text-[11px] px-2 py-0.5 rounded-full font-bold shrink-0 ${
                   plainVerdict.tone === "cinnabar"
                     ? "pill-cinnabar"
                     : plainVerdict.tone === "jade"
@@ -889,7 +889,7 @@ export function LuopanCompassDial({
             <button
               type="button"
               onClick={onOpenLockedDetailModal}
-              className="px-2.5 py-1 rounded-lg btn-imperial text-[10.5px] font-bold inline-flex items-center gap-1 cursor-pointer shrink-0 active:scale-[0.97]"
+              className="px-2.5 py-1 rounded-lg btn-imperial text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer shrink-0 active:scale-[0.97]"
             >
               <Maximize2 className="w-3 h-3" />
               詳解彈窗
@@ -898,13 +898,13 @@ export function LuopanCompassDial({
           <p className="text-xs font-bold leading-snug text-[var(--text-main)]">
             {plainVerdict.hudOneLiner}
           </p>
-          <div className="flex items-center gap-1.5 flex-wrap text-[10.5px]">
+          <div className="flex items-center gap-1.5 flex-wrap text-[11px]">
             <span className="px-2 py-0.5 rounded-md pill-jade font-semibold">{plainVerdict.hudDoTag}</span>
             <span className="px-2 py-0.5 rounded-md pill-cinnabar font-semibold">{plainVerdict.hudAvoidTag}</span>
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-1.5 flex-wrap text-[10.5px]">
+        <div className="flex items-center justify-between gap-1.5 flex-wrap text-[11px]">
           <span
             className={`tag-slip ${
               degreePrecision.tone === "jade"

@@ -80,7 +80,7 @@ export function BaziBoneWeightCard({
                     style={{ backgroundColor: idx === 2 || idx === 3 ? "var(--accent-cinnabar)" : "var(--accent-gold)" }}
                   />
                 </div>
-                <div className="text-[10px] text-[var(--text-muted)] text-right font-mono">
+                <div className="text-[11.5px] text-[var(--text-muted)] text-right font-mono">
                   佔總重 {sharePct}%
                 </div>
               </div>
@@ -113,7 +113,7 @@ export function BaziBoneWeightCard({
             transition={{ type: "spring", stiffness: 120, damping: 18 }}
           />
         </div>
-        <div className="flex justify-between text-[10.5px] text-[var(--text-muted)]">
+        <div className="flex justify-between text-xs text-[var(--text-muted)]">
           <span>2.1 兩（白手起步）</span>
           <span>3.9 兩（均值中線）</span>
           <span>5.0 兩（厚福分水嶺）</span>
@@ -164,7 +164,7 @@ export function BaziBoneWeightCard({
             {boneWeight.leapMonthNote}
           </div>
         )}
-        <div className="text-[10.5px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]/60">
+        <div className="text-xs text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]/60">
           備註：稱骨算命屬道家民俗精簡參考模型，核心人生格局與流年進退仍須以「子平四柱格局 × 五行喜用 × 十年大運」為主軸合參。
         </div>
       </div>

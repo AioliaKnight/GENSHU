@@ -74,7 +74,7 @@ export function StudioHeader({
               <span className="text-[11.5px] tracking-[0.09em] text-[var(--text-secondary)] font-medium truncate leading-snug">
                 {BRAND_IDENTITY.shortSubtitle}
               </span>
-              <span className="text-[10px] font-mono tracking-[0.08em] text-[var(--text-muted)] truncate leading-snug">
+              <span className="text-[11.5px] font-mono tracking-[0.08em] text-[var(--text-muted)] truncate leading-snug">
                 {KB_MANIFEST.dbFileCount} 座古典原典庫 · 天文星曆雙重校準
               </span>
             </div>
@@ -101,7 +101,7 @@ export function StudioHeader({
               title="生成或編輯目前生辰命造"
             >
               <span
-                className={`w-5 h-5 rounded-md flex items-center justify-center font-serif-editorial text-[10px] font-bold shrink-0 ${
+                className={`w-5 h-5 rounded-md flex items-center justify-center font-serif-editorial text-[11.5px] font-bold shrink-0 ${
                   formGender === "male" ? "monogram-seal-male" : "monogram-seal-female"
                 }`}
               >
@@ -140,7 +140,7 @@ export function StudioHeader({
           >
             <Search className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[var(--text-secondary)]" />
             <span className="hidden md:inline">快速跳轉</span>
-            <kbd className="hidden lg:inline-block text-[10.5px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
+            <kbd className="hidden lg:inline-block text-xs font-mono px-1.5 py-0.5 rounded bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
               ⌘K
             </kbd>
           </button>
@@ -154,7 +154,7 @@ export function StudioHeader({
           >
             <BookMarked className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[var(--text-secondary)]" />
             <span className="hidden sm:inline">典籍百科</span>
-            <kbd className="hidden xl:inline-block text-[10.5px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
+            <kbd className="hidden xl:inline-block text-xs font-mono px-1.5 py-0.5 rounded bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
               ⌘/
             </kbd>
           </button>
@@ -176,7 +176,7 @@ export function StudioHeader({
                 onError={() => setAvatarBroken(true)}
                 className="w-5 h-5 rounded-full object-cover border border-[var(--border-strong)] shrink-0" loading="lazy" decoding="async" />
             ) : authUser ? (
-              <span className="w-5 h-5 rounded-full bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/35 font-serif-editorial text-[10px] font-bold leading-none flex items-center justify-center shrink-0">
+              <span className="w-5 h-5 rounded-full bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/35 font-serif-editorial text-[11.5px] font-bold leading-none flex items-center justify-center shrink-0">
                 {(authUser.name?.trim() || authUser.email?.trim() || "G").slice(0, 1).toUpperCase()}
               </span>
             ) : (

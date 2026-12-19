@@ -88,7 +88,7 @@ export function VedicAndHdCompatSection({
                 <div className="flex items-center justify-between gap-1">
                   <span className="font-bold text-[var(--text-main)]">
                     {k.nameZh}
-                    <span className="text-[10.5px] text-[var(--text-muted)] ml-1">{k.sanskrit}</span>
+                    <span className="text-xs text-[var(--text-muted)] ml-1">{k.sanskrit}</span>
                   </span>
                   <span className="font-mono font-bold tone-gold">
                     {k.score}/{k.maxScore}
@@ -146,7 +146,7 @@ export function VedicAndHdCompatSection({
                 className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-1"
               >
                 <div className="flex items-center justify-between">
-                  <span className={`px-2 py-0.5 rounded text-[10.5px] font-bold ${cls}`}>{dyn}</span>
+                  <span className={`px-2 py-0.5 rounded text-xs font-bold ${cls}`}>{dyn}</span>
                   <span className="font-mono font-bold text-sm text-[var(--text-main)]">
                     {count} 條
                   </span>
@@ -171,7 +171,7 @@ export function VedicAndHdCompatSection({
                     <span className="font-mono text-[11px] text-[var(--text-muted)]">({ch.channel.id})</span>
                   </span>
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[10.5px] font-bold ${dynamicBadge(
+                    className={`px-2 py-0.5 rounded-full text-xs font-bold ${dynamicBadge(
                       ch.dynamic
                     )}`}
                   >

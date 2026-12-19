@@ -126,13 +126,13 @@ export function WuXingBalanceRibbon({
                   {el}
                 </span>
                 {isXi && (
-                  <span className="text-[10px] font-semibold opacity-85 leading-none">喜</span>
+                  <span className="text-[11.5px] font-semibold opacity-85 leading-none">喜</span>
                 )}
               </div>
-              <div className="font-mono text-[10.5px] font-semibold mt-0.5 tabular-nums opacity-85">
+              <div className="font-mono text-xs font-semibold mt-0.5 tabular-nums opacity-85">
                 {pct}%
               </div>
-              <div className="hidden sm:block text-[10px] text-[var(--text-muted)] truncate leading-tight mt-0.5">
+              <div className="hidden sm:block text-[11.5px] text-[var(--text-muted)] truncate leading-tight mt-0.5">
                 {spec.glazeName}
               </div>
             </Tag>

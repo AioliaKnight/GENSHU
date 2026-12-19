@@ -951,7 +951,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                       className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand)]/10 px-2 py-2.5 text-center transition-colors"
                     >
                       <div className="text-sm font-mono font-bold text-[var(--accent-brand)]">{opt.val}</div>
-                      <div className="text-[10px] text-[var(--text-muted)] mt-0.5">{opt.label}</div>
+                      <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5">{opt.label}</div>
                     </button>
                   ))}
                 </div>
@@ -1105,7 +1105,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
               尚未記錄人生里程碑；新增 1–3 筆重要年份事件後，系統將自動為你對齊大運節奏。
             </div>
           ) : (
-            <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+            <div className="space-y-2 lg:max-h-56 lg:overflow-y-auto lg:pr-1">
               {events.map((ev) => (
                 <div
                   key={ev.id}
@@ -1152,7 +1152,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                 <div className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`inline-flex w-5 h-5 items-center justify-center rounded-full text-[10px] font-bold ${
+                      className={`inline-flex w-5 h-5 items-center justify-center rounded-full text-[11.5px] font-bold ${
                         idx < 2
                           ? "bg-[var(--accent-brand)] text-white"
                           : "bg-[var(--bg-card)] text-[var(--text-muted)]"
@@ -1174,7 +1174,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                       style={{ width: `${Math.min(100, sw.resonancePct)}%` }}
                     />
                   </div>
-                  <span className="text-[10px] text-[var(--text-muted)] shrink-0">
+                  <span className="text-[11.5px] text-[var(--text-muted)] shrink-0">
                     共振 {sw.resonancePct}%
                   </span>
                 </div>

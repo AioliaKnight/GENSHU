@@ -32,7 +32,7 @@ export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
                   {w.dateStr} {w.weekday}
                 </span>
                 <span
-                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                  className={`px-2 py-0.5 rounded-full text-[11.5px] font-bold ${
                     w.priority === "高" ? "pill-gold" : "pill-indigo"
                   }`}
                 >

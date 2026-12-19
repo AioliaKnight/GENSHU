@@ -498,12 +498,12 @@ export function MobileBottomNav({
               {item.label}
             </span>
             {active && (
-              <span className="text-[9.5px] px-1.5 py-0.5 rounded pill-brand font-bold shrink-0">
+              <span className="text-[11px] px-1.5 py-0.5 rounded pill-brand font-bold shrink-0">
                 閱覽中
               </span>
             )}
           </div>
-          <div className="text-[10.5px] text-[var(--text-muted)] leading-snug line-clamp-1 mt-0.5">
+          <div className="text-[11px] text-[var(--text-muted)] leading-snug line-clamp-1 mt-0.5">
             {item.desc}
           </div>
         </div>
@@ -634,7 +634,7 @@ export function MobileBottomNav({
                             {sec.title}
                           </span>
                         </div>
-                        <span className="text-[10.5px] text-[var(--text-muted)] truncate">
+                        <span className="text-[11px] text-[var(--text-muted)] truncate">
                           {sec.subtitle}
                         </span>
                       </div>
@@ -709,7 +709,7 @@ export function MobileBottomNav({
                             {grp.group}
                           </span>
                         </div>
-                        <span className="text-[10.5px] text-[var(--text-muted)] truncate">
+                        <span className="text-[11px] text-[var(--text-muted)] truncate">
                           {grp.subtitle}
                         </span>
                       </div>

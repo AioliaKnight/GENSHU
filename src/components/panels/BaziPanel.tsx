@@ -648,7 +648,7 @@ export function BaziPanel({
                       字義 {c.element}
                     </span>
                     {c.strokeElement && (
-                      <div className="text-[9.5px] text-[var(--text-muted)] mt-1 leading-tight">
+                      <div className="text-[11.5px] text-[var(--text-muted)] mt-1 leading-tight">
                         數理 {c.strokeElement}
                       </div>
                     )}
@@ -664,7 +664,7 @@ export function BaziPanel({
                     key={g.label}
                     className="surface-card rounded-lg py-1.5 px-1 text-center border border-[var(--border-subtle)]"
                   >
-                    <div className="text-[9.5px] text-[var(--text-muted)] leading-none">{g.label}</div>
+                    <div className="text-[11.5px] text-[var(--text-muted)] leading-none">{g.label}</div>
                     <div className="text-[11px] font-mono font-bold text-[var(--text-main)] mt-1 leading-none">
                       {g.num}
                       <span className="ml-0.5 text-[11.5px] font-sans font-semibold opacity-85">{g.element}</span>
@@ -1268,8 +1268,8 @@ export function BaziPanel({
                               <span className={`px-1.5 py-0.5 rounded text-[11.5px] font-bold leading-none ${EL_COLOR[el]}`}>
                                 {el}
                               </span>
-                              {isXi && <span className="text-[9.5px] font-bold tone-jade">喜</span>}
-                              {isJi && <span className="text-[9.5px] font-bold tone-cinnabar">忌</span>}
+                              {isXi && <span className="text-[11.5px] font-bold tone-jade">喜</span>}
+                              {isJi && <span className="text-[11.5px] font-bold tone-cinnabar">忌</span>}
                             </div>
                             <div className="font-mono font-bold text-xs text-[var(--text-main)] leading-none">
                               {item.pct}%
@@ -1283,7 +1283,7 @@ export function BaziPanel({
                                 }}
                               />
                             </div>
-                            <div className="text-[9.5px] text-[var(--text-muted)] font-mono leading-none">
+                            <div className="text-[11.5px] text-[var(--text-muted)] font-mono leading-none">
                               {item.count}字
                             </div>
                           </button>

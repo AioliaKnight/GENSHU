@@ -279,13 +279,13 @@ export function BrandLockup({
             玄樞
           </span>
           {badge && (
-            <span className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded text-[9.5px] font-serif-editorial tracking-[0.12em] bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/25 leading-none self-center shrink-0">
+            <span className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded text-[11.5px] font-serif-editorial tracking-[0.12em] bg-[var(--accent-brand-bg)] tone-brand border border-[var(--accent-brand)]/25 leading-none self-center shrink-0">
               {badge}
             </span>
           )}
         </span>
         {subtitle && (
-          <span className="text-[9.5px] sm:text-[10px] text-[var(--text-muted)] tracking-[0.08em] truncate mt-1 leading-none md:hidden">
+          <span className="text-[11.5px] sm:text-[11.5px] text-[var(--text-muted)] tracking-[0.08em] truncate mt-1 leading-none md:hidden">
             {subtitle}
           </span>
         )}
@@ -385,7 +385,7 @@ export function SongHankoStamp({
 
   return (
     <span
-      className={`song-hanko-stamp px-2 py-0.5 text-[10px] font-semibold border ${toneClass} ${className}`}
+      className={`song-hanko-stamp px-2 py-0.5 text-[11.5px] font-semibold border ${toneClass} ${className}`}
     >
       {label}
     </span>
@@ -419,7 +419,7 @@ export function SongColophonRule({
           className="rounded-[5px] border-[var(--accent-gold)]/35"
         />
         {caption && (
-          <span className="text-[10.5px] sm:text-[11px] font-serif-editorial tracking-[0.12em] text-[var(--text-muted)]">
+          <span className="text-xs sm:text-[11px] font-serif-editorial tracking-[0.12em] text-[var(--text-muted)]">
             {caption}
           </span>
         )}

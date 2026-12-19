@@ -419,7 +419,7 @@ export function LivingChartMarketingLanding({
                 <span className="font-mono text-[11px] font-bold text-[var(--accent-brand)]">
                   PILLAR {pillar.code}
                 </span>
-                <span className="tier-tag-static text-[10px] font-medium">
+                <span className="tier-tag-static text-[11.5px] font-medium">
                   {pillar.count} 模組
                 </span>
               </div>
@@ -613,7 +613,7 @@ export function LabStageSubNav({
             }}
           >
             <div
-              className="text-[10px] font-bold tracking-wider uppercase"
+              className="text-[11.5px] font-bold tracking-wider uppercase"
               style={{ color: active ? "rgba(248,245,238,0.8)" : "var(--accent-gold)" }}
             >
               {tab.step}
@@ -1532,7 +1532,7 @@ export function LivingChartTheoryWhitepaper({
                 </span>
                 <div className="flex flex-wrap gap-1 justify-end">
                   {layer.tags.map((t) => (
-                    <span key={t} className="tier-tag-static text-[10px]">
+                    <span key={t} className="tier-tag-static text-[11.5px]">
                       {t}
                     </span>
                   ))}

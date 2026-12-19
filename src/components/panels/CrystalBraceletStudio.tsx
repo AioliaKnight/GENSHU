@@ -297,7 +297,7 @@ export function CrystalBraceletStudio({
                 />
                 補{el}
                 {isBaZiNeed && (
-                  <span className="text-[10.5px] px-1 rounded bg-[var(--accent-cinnabar)]/15 tone-cinnabar">
+                  <span className="text-xs px-1 rounded bg-[var(--accent-cinnabar)]/15 tone-cinnabar">
                     命盤喜補
                   </span>
                 )}
@@ -316,7 +316,7 @@ export function CrystalBraceletStudio({
               ✦ 點選任一水晶珠即時微調（{beads.length} 顆 · {beadMm}mm）
             </span>
             <div className="flex items-center gap-1.5">
-              <div className="flex items-center gap-0.5 p-0.5 rounded-lg surface-elevated text-[10.5px]">
+              <div className="flex items-center gap-0.5 p-0.5 rounded-lg surface-elevated text-xs">
                 <button
                   type="button"
                   onClick={() => setTrayTheme("travertine")}
@@ -420,7 +420,7 @@ export function CrystalBraceletStudio({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div className="space-y-1">
-                <div className="text-[10.5px] font-bold text-[var(--text-muted)] flex items-center gap-1">
+                <div className="text-xs font-bold text-[var(--text-muted)] flex items-center gap-1">
                   <Layers className="w-3 h-3 tone-gold" /> 排列樣式
                 </div>
                 <div className="grid grid-cols-2 gap-1">
@@ -432,7 +432,7 @@ export function CrystalBraceletStudio({
                         setPattern(p.id);
                         regenerate(targetElements, wristCm, beadMm, p.id);
                       }}
-                      className={`py-1.5 rounded-lg text-[10.5px] font-bold cursor-pointer border ${
+                      className={`py-1.5 rounded-lg text-xs font-bold cursor-pointer border ${
                         pattern === p.id
                           ? "pill-gold border-[var(--accent-gold)]"
                           : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)]"
@@ -445,7 +445,7 @@ export function CrystalBraceletStudio({
               </div>
 
               <div className="space-y-1">
-                <div className="text-[10.5px] font-bold text-[var(--text-muted)]">金屬隔珠材質</div>
+                <div className="text-xs font-bold text-[var(--text-muted)]">金屬隔珠材質</div>
                 <div className="grid grid-cols-3 gap-1">
                   {(
                     [
@@ -458,7 +458,7 @@ export function CrystalBraceletStudio({
                       key={id}
                       type="button"
                       onClick={() => setSpacerMetal(id)}
-                      className={`py-1.5 rounded-lg text-[10.5px] font-bold cursor-pointer border ${
+                      className={`py-1.5 rounded-lg text-xs font-bold cursor-pointer border ${
                         spacerMetal === id
                           ? "pill-indigo border-[var(--accent-indigo)]"
                           : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)]"
@@ -473,7 +473,7 @@ export function CrystalBraceletStudio({
 
             {/* Nordic Rune Charm Selector */}
             <div className="space-y-1">
-              <div className="text-[10.5px] font-bold text-[var(--text-muted)]">
+              <div className="text-xs font-bold text-[var(--text-muted)]">
                 中西融合・搭配北歐盧恩吊墜（可選）
               </div>
               <div className="flex flex-wrap gap-1">
@@ -482,7 +482,7 @@ export function CrystalBraceletStudio({
                     key={ch.id ?? "none"}
                     type="button"
                     onClick={() => setCharmRuneId(ch.id)}
-                    className={`px-2 py-1 rounded-lg text-[10.5px] font-bold cursor-pointer border ${
+                    className={`px-2 py-1 rounded-lg text-xs font-bold cursor-pointer border ${
                       charmRuneId === ch.id
                         ? "pill-jade border-[var(--accent-jade)]"
                         : "surface-elevated border-[var(--border-subtle)] text-[var(--text-muted)]"
@@ -533,15 +533,15 @@ export function CrystalBraceletStudio({
                           {crystal.nameZh}
                         </span>
                         <span
-                          className={`text-[10.5px] px-1.5 py-0.5 rounded-md font-semibold ${WUXING_SONG_GLAZE[crystal.wuxing].pillClass}`}
+                          className={`text-xs px-1.5 py-0.5 rounded-md font-semibold ${WUXING_SONG_GLAZE[crystal.wuxing].pillClass}`}
                         >
                           補{crystal.wuxing}
                         </span>
-                        <span className="text-[10px] tone-indigo font-semibold truncate">
+                        <span className="text-[11.5px] tone-indigo font-semibold truncate">
                           {crystal.kabbalahLink}
                         </span>
                       </div>
-                      <p className="text-[10.5px] text-[var(--text-muted)] truncate">
+                      <p className="text-xs text-[var(--text-muted)] truncate">
                         {crystal.blessing}
                       </p>
                     </div>
@@ -564,7 +564,7 @@ export function CrystalBraceletStudio({
               <div className="font-serif-editorial font-bold text-xs sm:text-sm">
                 點擊替換第 #{selectedBeadIdx + 1} 顆水晶（15 種五行 × Liber 777 聖石）
               </div>
-              <div className="flex flex-wrap items-center gap-1 text-[10px]">
+              <div className="flex flex-wrap items-center gap-1 text-[11.5px]">
                 {(["全部", "木", "火", "土", "金", "水"] as const).map((f) => (
                   <button
                     key={f}
@@ -602,7 +602,7 @@ export function CrystalBraceletStudio({
                         {c.nameZh}
                       </div>
                       <div
-                        className="text-[10.5px] font-semibold"
+                        className="text-xs font-semibold"
                         style={{ color: WUXING_SONG_GLAZE[c.wuxing].cssVar }}
                       >
                         補{c.wuxing} · {c.blessing.split("、")[0]}

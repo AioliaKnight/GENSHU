@@ -72,7 +72,7 @@ export class PanelErrorBoundary extends React.Component<
           </div>
           <div className="min-w-0 flex-1 space-y-2">
             <div>
-              <span className="pill-brand text-[10px] mb-1.5 inline-flex">
+              <span className="pill-brand text-[11.5px] mb-1.5 inline-flex">
                 單頁容錯隔離
               </span>
               <h3 className="font-serif-editorial font-bold text-base text-[var(--text-main)]">

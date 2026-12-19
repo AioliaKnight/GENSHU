@@ -1209,7 +1209,7 @@ export function KabbalahTree3DCanvas({
               ref={(el) => {
                 veilLabelRefs.current[v.id] = el;
               }}
-              className="absolute top-0 left-0 px-2 py-0.5 rounded-full text-[10.5px] font-bold backdrop-blur-md border whitespace-nowrap transition-opacity"
+              className="absolute top-0 left-0 px-2 py-0.5 rounded-full text-xs font-bold backdrop-blur-md border whitespace-nowrap transition-opacity"
               style={{
                 backgroundColor: "rgba(10, 8, 24, 0.75)",
                 borderColor: `${v.strokeColor}88`,
@@ -1242,7 +1242,7 @@ export function KabbalahTree3DCanvas({
               }}
               onClick={() => onSelectPath(p.pathNumber)}
               title={`路徑 ${p.pathNumber} · ${p.hebrewLetter} ${p.letterName} ↔ #${p.majorNumber} ${p.tarotZhName}`}
-              className={`absolute top-0 left-0 px-1.5 py-[1px] rounded-full text-[10px] font-semibold font-mono leading-tight border cursor-pointer transition-colors hover:scale-110 ${
+              className={`absolute top-0 left-0 px-1.5 py-[1px] rounded-full text-[11.5px] font-semibold font-mono leading-tight border cursor-pointer transition-colors hover:scale-110 ${
                 isSelected
                   ? "bg-[#c4aa80] text-[#141311] border-[#fbf9f4]"
                   : isActive
@@ -1284,15 +1284,15 @@ export function KabbalahTree3DCanvas({
               }`}
               style={{ opacity: 0 }}
             >
-              <span className="text-[10px] font-mono font-semibold opacity-80">
+              <span className="text-[11.5px] font-mono font-semibold opacity-80">
                 {node.isHidden ? "✦" : node.number}
               </span>
               <span className="text-[11px] font-serif-editorial font-bold">
                 {node.zhName}
               </span>
-              <span className="text-[10px] font-medium opacity-85">{node.name}</span>
+              <span className="text-[11.5px] font-medium opacity-85">{node.name}</span>
               {hitCount > 0 && (
-                <span className="ml-0.5 inline-flex items-center justify-center min-w-[15px] h-[15px] px-1 rounded-full bg-[#9c3d32] text-[#fbf9f4] text-[10.5px] font-bold">
+                <span className="ml-0.5 inline-flex items-center justify-center min-w-[15px] h-[15px] px-1 rounded-full bg-[#9c3d32] text-[#fbf9f4] text-xs font-bold">
                   {hitCount}
                 </span>
               )}
@@ -1359,7 +1359,7 @@ export function KabbalahTree3DCanvas({
               ? "閃電之徑（1→10）：拖曳旋轉 3D 聖殿，點擊任一質點／路徑展開 Liber 777 詳解"
               : "智慧之蛇（32→30→27→24→22→19→16→14→12）：沿真實希伯來路徑蜿蜒覺醒")}
         </div>
-        <div className="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#141311]/78 backdrop-blur-md border border-white/12 text-[10.5px] text-[#95a1ae] shrink-0">
+        <div className="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#141311]/78 backdrop-blur-md border border-white/12 text-xs text-[#95a1ae] shrink-0">
           <span className="flex items-center gap-1">
             <span className="w-2 h-2 rounded-full bg-[#cf6f62]" /> 嚴厲左柱
           </span>

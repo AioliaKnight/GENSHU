@@ -45,7 +45,7 @@ export function SavedProfileQuickEditBox({
     <div className="surface-elevated rounded-xl p-2.5 space-y-2 border border-[var(--accent-gold)]/55 text-[11px]">
       <div className="flex items-center justify-between">
         <span className="font-bold tone-gold">手動快改生辰</span>
-        <span className="text-[10px] text-[var(--text-muted)]">
+        <span className="text-[11.5px] text-[var(--text-muted)]">
           {profile.calendarType === "lunar" ? "農曆" : "陽曆"}
         </span>
       </div>
@@ -110,7 +110,7 @@ export function SavedProfileQuickEditBox({
         </div>
       </div>
       <div className="flex items-center justify-between gap-2">
-        <label className="inline-flex items-center gap-1.5 text-[10.5px] text-[var(--text-muted)] cursor-pointer">
+        <label className="inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)] cursor-pointer">
           <input
             type="checkbox"
             checked={quickEditUnknownTime}
@@ -123,21 +123,21 @@ export function SavedProfileQuickEditBox({
           <button
             type="button"
             onClick={onCancel}
-            className="px-2 py-1 rounded-lg surface-card text-[10.5px] font-semibold text-[var(--text-muted)] cursor-pointer"
+            className="px-2 py-1 rounded-lg surface-card text-xs font-semibold text-[var(--text-muted)] cursor-pointer"
           >
             取消
           </button>
           <button
             type="button"
             onClick={() => onSave(profile, isCurrent)}
-            className="px-2.5 py-1 rounded-lg btn-imperial text-[10.5px] font-bold cursor-pointer"
+            className="px-2.5 py-1 rounded-lg btn-imperial text-xs font-bold cursor-pointer"
           >
             儲存
           </button>
         </div>
       </div>
       {quickEditError && (
-        <p className="text-[10px] tone-cinnabar font-medium">{quickEditError}</p>
+        <p className="text-[11.5px] tone-cinnabar font-medium">{quickEditError}</p>
       )}
     </div>
   );

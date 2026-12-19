@@ -59,11 +59,11 @@ export function DailyTarotCard({ userSeed }: DailyTarotCardProps) {
           <span className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
             今日一牌・每日定心指引
           </span>
-          <span className="font-mono text-[10.5px] px-2 py-0.5 rounded bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
+          <span className="font-mono text-xs px-2 py-0.5 rounded bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
             {reading.dateStr}
           </span>
         </div>
-        <span className="font-display-latin text-[10px] tracking-[0.16em] uppercase text-[var(--text-muted)]">
+        <span className="font-display-latin text-[11.5px] tracking-[0.16em] uppercase text-[var(--text-muted)]">
           Daily Arcana · 每日一啟
         </span>
       </div>
@@ -119,17 +119,17 @@ export function DailyTarotCard({ userSeed }: DailyTarotCardProps) {
                   {reading.card.nameEn}
                 </span>
                 <span
-                  className={`tag-slip text-[10.5px] font-bold ${
+                  className={`tag-slip text-xs font-bold ${
                     isReversed ? "pill-cinnabar" : "pill-jade"
                   }`}
                 >
                   {reading.orientationLabel}
                 </span>
-                <span className="tag-neutral text-[10px]">
+                <span className="tag-neutral text-[11.5px]">
                   {reading.card.element}元素
                 </span>
                 {reading.focusArena && (
-                  <span className="tag-slip pill-gold text-[10px] font-bold">
+                  <span className="tag-slip pill-gold text-[11.5px] font-bold">
                     {reading.focusArena}
                   </span>
                 )}
@@ -140,7 +140,7 @@ export function DailyTarotCard({ userSeed }: DailyTarotCardProps) {
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="font-semibold tone-brand">{reading.dailyMantra}</span>
               {reading.energyPhase && (
-                <span className="text-[10.5px] px-2 py-0.5 rounded bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
+                <span className="text-xs px-2 py-0.5 rounded bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
                   {reading.energyPhase}
                 </span>
               )}
@@ -157,13 +157,13 @@ export function DailyTarotCard({ userSeed }: DailyTarotCardProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
               <div className="rounded-lg bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-2.5 space-y-0.5">
-                <div className="text-[10.5px] font-bold tone-jade">今日一步小行動</div>
+                <div className="text-xs font-bold tone-jade">今日一步小行動</div>
                 <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
                   {reading.microAction}
                 </p>
               </div>
               <div className="rounded-lg bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] p-2.5 space-y-0.5">
-                <div className="text-[10.5px] font-bold tone-gold">溫柔提醒</div>
+                <div className="text-xs font-bold tone-gold">溫柔提醒</div>
                 <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
                   {reading.gentleCaution}
                 </p>

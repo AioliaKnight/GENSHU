@@ -439,7 +439,7 @@ export function LoginScreenClient() {
                         <div className="text-xs font-bold text-[var(--text-main)] truncate">
                           {user.name}
                         </div>
-                        <div className="text-[10.5px] font-mono text-[var(--text-muted)] truncate">
+                        <div className="text-xs font-mono text-[var(--text-muted)] truncate">
                           {cloudMeta?.modifiedTime
                             ? `雲端同步 ${formatShortTime(cloudMeta.modifiedTime)}`
                             : user.email}
@@ -473,7 +473,7 @@ export function LoginScreenClient() {
                         <HardDrive className="w-3.5 h-3.5 tone-brand" />
                         <span>資料備份與還原</span>
                       </span>
-                      <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                      <span className="text-xs font-mono text-[var(--text-muted)]">
                         本機 {localProfileCount} 筆命造
                       </span>
                     </div>
@@ -547,7 +547,7 @@ export function LoginScreenClient() {
                         <HardDrive className="w-3.5 h-3.5 tone-gold" />
                         <span>本機資料備份</span>
                       </span>
-                      <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                      <span className="text-xs font-mono text-[var(--text-muted)]">
                         本機 {localProfileCount} 筆命造
                       </span>
                     </div>

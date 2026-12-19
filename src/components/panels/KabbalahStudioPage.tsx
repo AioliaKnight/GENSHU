@@ -257,7 +257,7 @@ export function KabbalahStudioPage({
             }}
             className="text-left surface-elevated card-interactive rounded-xl p-3 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] space-y-1 cursor-pointer animate-scroll-reveal stagger-1"
           >
-            <div className="text-[10.5px] font-mono text-[var(--text-muted)]">本命主導質點</div>
+            <div className="text-xs font-mono text-[var(--text-muted)]">本命主導質點</div>
             <div className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
               {natalProfile.dominantSephirah.sephirah.number}. {natalProfile.dominantSephirah.sephirah.zhName}
             </div>
@@ -275,7 +275,7 @@ export function KabbalahStudioPage({
             }}
             className="text-left surface-elevated card-interactive rounded-xl p-3 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] space-y-1 cursor-pointer animate-scroll-reveal stagger-2"
           >
-            <div className="text-[10.5px] font-mono text-[var(--text-muted)]">本命靈魂路徑</div>
+            <div className="text-xs font-mono text-[var(--text-muted)]">本命靈魂路徑</div>
             <div className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
               第 {natalProfile.soulPath.pathNumber} 路徑 · {natalProfile.soulPath.tarotZhName}
             </div>
@@ -285,7 +285,7 @@ export function KabbalahStudioPage({
           </button>
 
           <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1 animate-scroll-reveal stagger-3">
-            <div className="text-[10.5px] font-mono text-[var(--text-muted)]">主導支柱 × 四界</div>
+            <div className="text-xs font-mono text-[var(--text-muted)]">主導支柱 × 四界</div>
             <div className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
               {natalProfile.dominantPillar.labelZh.split("（")[0]}
             </div>
@@ -295,7 +295,7 @@ export function KabbalahStudioPage({
           </div>
 
           <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1 animate-scroll-reveal stagger-4">
-            <div className="text-[10.5px] font-mono text-[var(--text-muted)]">五重聖面原型</div>
+            <div className="text-xs font-mono text-[var(--text-muted)]">五重聖面原型</div>
             <div className="font-serif-editorial font-bold text-sm sm:text-base text-[var(--text-main)]">
               {natalProfile.partzuf.nameZh.split("（")[0]}
             </div>
@@ -417,7 +417,7 @@ export function KabbalahStudioPage({
               </div>
 
               {/* Row 2: Classical Flow Overlay + Authentic Liber 777 Four Color Scale Switcher */}
-              <div className="px-3.5 py-2 border-b border-[var(--border-subtle)]/65 bg-[var(--bg-card-elevated)]/65 flex flex-wrap items-center justify-between gap-2 text-[10.5px]">
+              <div className="px-3.5 py-2 border-b border-[var(--border-subtle)]/65 bg-[var(--bg-card-elevated)]/65 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div className="inline-flex items-center gap-1 flex-wrap">
                   {(
                     [
@@ -540,10 +540,10 @@ export function KabbalahStudioPage({
                             第 {selectedPath.pathNumber} 路徑 · {selectedPath.tarotZhName}
                           </h3>
                           {selectedPath.pathNumber === natalProfile.soulPath.pathNumber && (
-                            <span className="pill-gold text-[10.5px]">本命靈魂路徑</span>
+                            <span className="pill-gold text-xs">本命靈魂路徑</span>
                           )}
                           {selectedPath.pathNumber === natalProfile.yearPath.pathNumber && (
-                            <span className="pill-brand text-[10.5px]">今年流年路徑</span>
+                            <span className="pill-brand text-xs">今年流年路徑</span>
                           )}
                         </div>
                         <div className="text-[11.5px] text-[var(--text-muted)]">
@@ -609,7 +609,7 @@ export function KabbalahStudioPage({
                           </h3>
                           {selectedActivation && (
                             <span
-                              className={`text-[10.5px] font-bold px-2 py-0.5 rounded-md ${
+                              className={`text-xs font-bold px-2 py-0.5 rounded-md ${
                                 selectedActivation.statusTag === "核心顯化"
                                   ? "pill-brand"
                                   : selectedActivation.statusTag === "穩定支撐"
@@ -731,7 +731,7 @@ export function KabbalahStudioPage({
                           style={{ backgroundColor: sw.hex }}
                         />
                         <div className="min-w-0">
-                          <div className="text-[9.5px] font-mono text-[var(--text-muted)] truncate">{label}</div>
+                          <div className="text-[11.5px] font-mono text-[var(--text-muted)] truncate">{label}</div>
                           <div className="font-semibold text-[var(--text-main)] truncate">{sw.label}</div>
                         </div>
                       </button>
@@ -758,7 +758,7 @@ export function KabbalahStudioPage({
                       <Wand2 className="w-4 h-4 tone-gold" />
                       塔羅牌陣投影解碼（{latestTarot.cards.length} 張牌）
                     </h3>
-                    <span className="pill-gold text-[10.5px]">
+                    <span className="pill-gold text-xs">
                       {spreadReport.dominantWorld.zhName} · {spreadReport.flowRoute.label}
                     </span>
                   </div>
@@ -785,7 +785,7 @@ export function KabbalahStudioPage({
                           key={pNum}
                           type="button"
                           onClick={() => handleSelectPath(pDef)}
-                          className="pill-gold text-[10.5px] cursor-pointer hover:opacity-85"
+                          className="pill-gold text-xs cursor-pointer hover:opacity-85"
                         >
                           路徑 {pNum}・{pDef.hebrewLetter} {pDef.tarotZhName}
                         </button>
@@ -803,7 +803,7 @@ export function KabbalahStudioPage({
                     <button
                       type="button"
                       onClick={() => handleSelectSephirah(natalProfile.quietestSephirah.sephirah.id)}
-                      className="pill-gold text-[10.5px] cursor-pointer hover:opacity-85 transition-opacity"
+                      className="pill-gold text-xs cursor-pointer hover:opacity-85 transition-opacity"
                     >
                       點看修復焦點：{natalProfile.quietestSephirah.sephirah.zhName}
                     </button>
@@ -822,7 +822,7 @@ export function KabbalahStudioPage({
                         key={step.stage}
                         className={`surface-elevated rounded-xl p-3 border border-[var(--border-subtle)] space-y-1 animate-scroll-reveal stagger-${idx + 1}`}
                       >
-                        <div className="text-[10.5px] font-mono font-bold tone-gold">{step.stage}</div>
+                        <div className="text-xs font-mono font-bold tone-gold">{step.stage}</div>
                         <div className="text-xs font-bold text-[var(--text-main)]">{step.sephirahLabel}</div>
                         <p className="text-[12px] leading-[1.75] text-[var(--text-secondary)]">{step.prompt}</p>
                       </div>
@@ -937,7 +937,7 @@ export function KabbalahStudioPage({
                         </div>
                       </div>
                       <span
-                        className={`text-[10.5px] font-bold px-2 py-0.5 rounded-md shrink-0 ${
+                        className={`text-xs font-bold px-2 py-0.5 rounded-md shrink-0 ${
                           act.statusTag === "核心顯化"
                             ? "pill-brand"
                             : act.statusTag === "穩定支撐"
@@ -1005,21 +1005,21 @@ export function KabbalahStudioPage({
             {gematriaResult.standard > 0 && (
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)]">
-                  <div className="text-[10.5px] text-[var(--text-muted)]">標準數值（Hechrechi）</div>
+                  <div className="text-xs text-[var(--text-muted)]">標準數值（Hechrechi）</div>
                   <div className="font-mono font-bold text-xl tone-brand mt-0.5">{gematriaResult.standard}</div>
                 </div>
                 <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)]">
-                  <div className="text-[10.5px] text-[var(--text-muted)]">約減值（Katan / 根數）</div>
+                  <div className="text-xs text-[var(--text-muted)]">約減值（Katan / 根數）</div>
                   <div className="font-mono font-bold text-xl tone-gold mt-0.5">
                     {gematriaResult.katan} / {gematriaResult.digitalRoot}
                   </div>
                 </div>
                 <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)]">
-                  <div className="text-[10.5px] text-[var(--text-muted)]">序數值（Siduri）</div>
+                  <div className="text-xs text-[var(--text-muted)]">序數值（Siduri）</div>
                   <div className="font-mono font-bold text-xl text-[var(--text-main)] mt-0.5">{gematriaResult.siduri}</div>
                 </div>
                 <div className="surface-elevated rounded-xl p-3 border border-[var(--border-subtle)]">
-                  <div className="text-[10.5px] text-[var(--text-muted)]">阿特巴希密文（Atbash）</div>
+                  <div className="text-xs text-[var(--text-muted)]">阿特巴希密文（Atbash）</div>
                   <div className="font-serif-editorial font-bold text-lg text-[var(--text-main)] mt-0.5">
                     {gematriaResult.atbash || "—"}（{gematriaResult.atbashStandard}）
                   </div>
@@ -1107,7 +1107,7 @@ export function KabbalahStudioPage({
                         />
                         {s.isHidden ? "✦" : `${s.number}.`} {s.zhName} · {s.name}（{s.hebrew} · {s.hebrewGematria}）
                       </span>
-                      <span className="tag-neutral text-[10.5px] px-2 py-0.5 rounded">{s.planetOrElement}</span>
+                      <span className="tag-neutral text-xs px-2 py-0.5 rounded">{s.planetOrElement}</span>
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       神名：{s.divineName} ｜ 大天使：{s.archangel} ｜ 塔羅：{s.tarotGroup}
@@ -1134,7 +1134,7 @@ export function KabbalahStudioPage({
                       <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                         路徑 {p.pathNumber} · {p.hebrewLetter} {p.letterName}（{p.gematria}）
                       </span>
-                      <span className="pill-gold text-[10.5px]">{p.tarotZhName}</span>
+                      <span className="pill-gold text-xs">{p.tarotZhName}</span>
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       連結：{SEPHIROTH_MAP[p.from]?.zhName} ↔ {SEPHIROTH_MAP[p.to]?.zhName} ｜ 占星：{p.astroAttribution}（{p.letterType}）
@@ -1262,7 +1262,7 @@ export function KabbalahStudioPage({
                         />
                         {node.isHidden ? "✦" : `${node.number}.`} {node.zhName}（{node.name}）
                       </span>
-                      <span className="pill-gold text-[10.5px]">{dec.plainRole.split("（")[0]}</span>
+                      <span className="pill-gold text-xs">{dec.plainRole.split("（")[0]}</span>
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       掌管領域：{dec.lifeDomain} · 數秘 {node.hebrewGematria}

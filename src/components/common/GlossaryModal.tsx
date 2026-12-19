@@ -393,7 +393,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
               <X className="w-3.5 h-3.5" />
             </button>
           ) : (
-            <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-mono text-[var(--text-muted)] border border-[var(--border-subtle)] bg-[var(--bg-card)] absolute right-2.5 top-1/2 -translate-y-1/2">
+            <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md text-[11.5px] font-mono text-[var(--text-muted)] border border-[var(--border-subtle)] bg-[var(--bg-card)] absolute right-2.5 top-1/2 -translate-y-1/2">
               ESC
             </kbd>
           )}
@@ -406,13 +406,13 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         {/* 1-Tap Popular Encyclopedia Search Chips (Full Wrap, Zero Horizontal Scroll) */}
         {!query && libTab !== "vault" && (
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[10.5px] text-[var(--text-muted)] shrink-0">熱門檢索：</span>
+            <span className="text-xs text-[var(--text-muted)] shrink-0">熱門檢索：</span>
             {["天乙貴人", "調候用神", "欽天四化", "元堂爻", "三奇貴人", "生命之樹", "十二分度", "九運", "門迫"].map((kw) => (
               <button
                 key={kw}
                 type="button"
                 onClick={() => setQuery(kw)}
-                className="text-[10.5px] px-2 py-0.5 rounded-full surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-muted)] hover:text-[var(--text-main)] shrink-0 cursor-pointer transition-colors"
+                className="text-xs px-2 py-0.5 rounded-full surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-muted)] hover:text-[var(--text-main)] shrink-0 cursor-pointer transition-colors"
               >
                 {kw}
               </button>
@@ -423,7 +423,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
         {/* Cross-Database Clickable Quick Hits Strip when typing >= 2 chars */}
         {(globalHits.length > 0 || searchingGlobal) && libTab !== "vault" && (
           <div className="rounded-xl p-2.5 surface-elevated border border-[var(--accent-gold)]/45 space-y-1.5">
-            <div className="text-[10.5px] font-bold tone-gold flex items-center justify-between">
+            <div className="text-xs font-bold tone-gold flex items-center justify-between">
               <span>
                 {searchingGlobal
                   ? `✦ 正在跨 ${tableCount} 座典籍資料庫即時檢索…`
@@ -438,7 +438,7 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                     key={g.tab}
                     type="button"
                     onClick={() => setLibTab(g.tab)}
-                    className="text-[10.5px] px-2 py-0.5 rounded-full pill-gold font-bold cursor-pointer hover:opacity-90 transition-opacity"
+                    className="text-xs px-2 py-0.5 rounded-full pill-gold font-bold cursor-pointer hover:opacity-90 transition-opacity"
                   >
                     {g.label} ({g.count})
                   </button>
@@ -454,9 +454,9 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                     onClick={() => setLibTab(hit.targetTab)}
                     className="w-full text-left surface-card rounded-lg p-2 text-[11px] space-y-0.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition-colors cursor-pointer"
                   >
-                    <div className="text-[10.5px] font-bold tone-indigo truncate">{hit.source}</div>
+                    <div className="text-xs font-bold tone-indigo truncate">{hit.source}</div>
                     <div className="font-bold truncate">{hit.title}</div>
-                    <p className="text-[10.5px] text-[var(--text-muted)] line-clamp-2 leading-snug">
+                    <p className="text-xs text-[var(--text-muted)] line-clamp-2 leading-snug">
                       {hit.snippet}
                     </p>
                   </button>
@@ -652,11 +652,11 @@ export function GlossaryModal({ open, onClose }: { open: boolean; onClose: () =>
                   </h4>
                   <div className="flex items-center gap-1.5">
                     {item.sourceBook && (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full pill-gold font-medium">
+                      <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-gold font-medium">
                         {item.sourceBook}
                       </span>
                     )}
-                    <span className="text-[10px] px-2 py-0.5 rounded-full surface-card text-[var(--text-muted)]">
+                    <span className="text-[11.5px] px-2 py-0.5 rounded-full surface-card text-[var(--text-muted)]">
                       {item.category}
                     </span>
                   </div>

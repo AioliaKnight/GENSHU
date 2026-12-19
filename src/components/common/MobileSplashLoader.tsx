@@ -187,7 +187,7 @@ export function MobileSplashLoader() {
                   玄樞
                 </span>
                 <span
-                  className="seal-stamp seal-stamp-hanko text-[9.5px] genshu-seal-stamp"
+                  className="seal-stamp seal-stamp-hanko text-[11.5px] genshu-seal-stamp"
                   style={{ animationDelay: "260ms" }}
                 >
                   開卷

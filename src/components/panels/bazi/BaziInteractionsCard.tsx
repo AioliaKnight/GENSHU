@@ -48,7 +48,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
       {/* Header + 3-Tab Segmented Toggle */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3.5 border-b border-[var(--border-subtle)]">
         <div className="space-y-1">
-          <div className="font-display-latin text-[10.5px] tracking-[0.18em] uppercase tone-gold">
+          <div className="font-display-latin text-xs tracking-[0.18em] uppercase tone-gold">
             BRANCH DYNAMICS, TRANSIT COLLISIONS & SHICHEN CHECK
           </div>
           <h3 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)] flex items-center gap-2">
@@ -121,7 +121,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                   3 級衝突定級總覽
                 </span>
                 <span
-                  className={`tag-slip text-[10px] font-bold ${
+                  className={`tag-slip text-[11.5px] font-bold ${
                     report.severitySummary.maxLevel === 3
                       ? "pill-cinnabar"
                       : report.severitySummary.maxLevel === 2
@@ -177,7 +177,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                   <Sparkles className="w-3.5 h-3.5" />
                   相合助力（三會・三合・六合・暗合）
                 </span>
-                <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                <span className="text-xs font-mono text-[var(--text-muted)]">
                   {report.harmonies.length} 組
                 </span>
               </div>
@@ -197,7 +197,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                         <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
                           {item.title}
                         </span>
-                        <span className="tag-slip pill-jade text-[10px]">{item.kind}</span>
+                        <span className="tag-slip pill-jade text-[11.5px]">{item.kind}</span>
                       </div>
                       <div className="text-[11px] font-medium tone-gold">{item.lifeDomain}</div>
                       <p className="text-[11.5px] text-[var(--text-secondary)] leading-[1.72]">
@@ -216,7 +216,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                   <Scale className="w-3.5 h-3.5" />
                   張力修煉（六沖・相刑・六害・相破）
                 </span>
-                <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                <span className="text-xs font-mono text-[var(--text-muted)]">
                   {report.tensions.length} 組
                 </span>
               </div>
@@ -237,10 +237,10 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                           {item.title}
                         </span>
                         <div className="flex items-center gap-1.5">
-                          <span className="tag-slip pill-cinnabar text-[10px]">{item.kind}</span>
+                          <span className="tag-slip pill-cinnabar text-[11.5px]">{item.kind}</span>
                           {item.severityLevel && (
                             <span
-                              className={`tag-slip text-[10px] font-mono font-bold ${
+                              className={`tag-slip text-[11.5px] font-mono font-bold ${
                                 item.severityLevel === 3
                                   ? "pill-cinnabar"
                                   : item.severityLevel === 2
@@ -258,7 +258,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                         {item.plainInsight}
                       </p>
                       {item.mitigatedBy && item.mitigatedBy.length > 0 && (
-                        <div className="text-[10.5px] tone-jade font-medium pt-0.5">
+                        <div className="text-xs tone-jade font-medium pt-0.5">
                           合解緩衝：{item.mitigatedBy.join("、")}
                         </div>
                       )}
@@ -280,11 +280,11 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                 <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                   {selectedYear} 流年（{transitReport.transitGanZhi}）× 原局逐柱碰撞矩陣
                 </span>
-                <span className="tag-slip pill-gold text-[10.5px] font-bold">
+                <span className="tag-slip pill-gold text-xs font-bold">
                   流年十神・{transitReport.transitTenGod}
                 </span>
                 <span
-                  className={`tag-slip text-[10.5px] font-mono font-bold ${
+                  className={`tag-slip text-xs font-mono font-bold ${
                     transitReport.severityLevel === 3
                       ? "pill-cinnabar"
                       : transitReport.severityLevel === 2
@@ -347,7 +347,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                         {slot.relations.map((rel) => (
                           <span
                             key={rel}
-                            className={`tag-slip text-[10px] font-bold ${
+                            className={`tag-slip text-[11.5px] font-bold ${
                               ["天剋地沖", "伏吟", "六沖", "相刑", "自刑", "六害", "相破", "天干相沖"].includes(
                                 rel
                               )
@@ -393,7 +393,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`text-[10.5px] font-bold px-2 py-0.5 rounded-md ${
+                      className={`text-xs font-bold px-2 py-0.5 rounded-md ${
                         isCurrent
                           ? "bg-[var(--accent-brand)] text-[#fcf8ef]"
                           : "bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)]"
@@ -410,7 +410,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                     <div className="font-serif-editorial text-xl font-bold text-[var(--text-main)] tracking-widest">
                       {item.hourPillar}
                     </div>
-                    <span className="tag-slip pill-gold text-[10.5px] font-bold">
+                    <span className="tag-slip pill-gold text-xs font-bold">
                       時干・{item.hourTenGod}
                     </span>
                   </div>
@@ -420,14 +420,14 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                   </p>
 
                   <div className="pt-2 border-t border-[var(--border-subtle)] space-y-1">
-                    <div className="text-[10px] font-bold text-[var(--text-muted)] tracking-wider">
+                    <div className="text-[11.5px] font-bold text-[var(--text-muted)] tracking-wider">
                       與年／月／日三柱互動：
                     </div>
                     <div className="flex flex-wrap gap-1">
                       {item.hourInteractionsWithNatal.map((rel, rIdx) => (
                         <span
                           key={rIdx}
-                          className="text-[10.5px] px-2 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
+                          className="text-xs px-2 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
                         >
                           {rel}
                         </span>

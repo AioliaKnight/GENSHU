@@ -300,7 +300,7 @@ export function QuickBirthChartBar({
                   <span className="font-serif-editorial text-sm font-bold text-[var(--text-main)] truncate">
                     {form.name.trim() || "已保存個人命盤"}
                   </span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full pill-jade font-semibold inline-flex items-center gap-1 shrink-0">
+                  <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-jade font-semibold inline-flex items-center gap-1 shrink-0">
                     <ShieldCheck className="w-3 h-3" />
                     本機已記憶
                   </span>
@@ -347,7 +347,7 @@ export function QuickBirthChartBar({
         ) : (
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="seal-stamp seal-stamp-hanko text-[9.5px] shrink-0">速算</span>
+              <span className="seal-stamp seal-stamp-hanko text-[11.5px] shrink-0">速算</span>
               <p className="text-xs text-[var(--text-secondary)] truncate">
                 想略過開卷儀式，直接在此一頁快速填寫生辰排盤？
               </p>
@@ -384,11 +384,11 @@ export function QuickBirthChartBar({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-[10.5px] font-mono tracking-[0.16em] uppercase tone-brand font-bold">
+              <span className="text-xs font-mono tracking-[0.16em] uppercase tone-brand font-bold">
                 免註冊・30 秒建立你的個人命盤
               </span>
               {hasSavedMemory && (
-                <span className="text-[10px] px-2 py-0.5 rounded-full pill-jade font-semibold inline-flex items-center gap-1">
+                <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-jade font-semibold inline-flex items-center gap-1">
                   <ShieldCheck className="w-3 h-3" />
                   已載入上次資料
                 </span>
@@ -468,7 +468,7 @@ export function QuickBirthChartBar({
               <User className="w-3 h-3 tone-gold" />
               姓名／稱呼
             </span>
-            <span className="text-[10px]">選填・同步看姓名解析</span>
+            <span className="text-[11.5px]">選填・同步看姓名解析</span>
           </label>
           <input
             id="qs-name"
@@ -524,7 +524,7 @@ export function QuickBirthChartBar({
               <Calendar className="w-3 h-3 tone-gold" />
               {form.calendarType === "lunar" ? "農曆出生日期" : "陽曆出生日期"}
             </span>
-            <span className="text-[10px] font-mono tone-gold">
+            <span className="text-[11.5px] font-mono tone-gold">
               {form.calendarType === "lunar"
                 ? `${form.isLeapMonth ? "閏" : ""}${LUNAR_MONTH_NAMES[form.month - 1]}${safeDay}日`
                 : `民${form.year - 1911}年`}
@@ -586,7 +586,7 @@ export function QuickBirthChartBar({
             )}
           </div>
           {manualDateError && (
-            <p className="text-[10.5px] tone-cinnabar font-medium">{manualDateError}</p>
+            <p className="text-xs tone-cinnabar font-medium">{manualDateError}</p>
           )}
         </div>
 
@@ -600,7 +600,7 @@ export function QuickBirthChartBar({
             <button
               type="button"
               onClick={() => patchForm({ unknownTime: !form.unknownTime })}
-              className={`text-[10px] px-1.5 py-0.5 rounded-md font-bold cursor-pointer transition-colors ${
+              className={`text-[11.5px] px-1.5 py-0.5 rounded-md font-bold cursor-pointer transition-colors ${
                 form.unknownTime
                   ? "pill-ochre"
                   : "text-[var(--text-muted)] hover:text-[var(--text-main)] underline decoration-dotted"
@@ -644,7 +644,7 @@ export function QuickBirthChartBar({
                 placeholder="09:30 或 0930"
                 className="flex-1 min-w-0 bg-transparent text-base sm:text-sm font-mono font-bold text-[var(--text-main)] focus:outline-none"
               />
-              <span className="text-[10px] font-semibold tone-gold shrink-0">
+              <span className="text-[11.5px] font-semibold tone-gold shrink-0">
                 {SHICHEN_BUTTONS[activeShichenIdx]?.label}
               </span>
               <div className="relative shrink-0">
@@ -677,7 +677,7 @@ export function QuickBirthChartBar({
             </div>
           )}
           {manualTimeError && (
-            <p className="text-[10.5px] tone-cinnabar font-medium">{manualTimeError}</p>
+            <p className="text-xs tone-cinnabar font-medium">{manualTimeError}</p>
           )}
         </div>
       </div>
@@ -693,7 +693,7 @@ export function QuickBirthChartBar({
           >
             <MapPin className="w-3.5 h-3.5 tone-gold shrink-0" />
             <span>出生地：{shortCity}</span>
-            <span className="font-mono text-[10.5px] text-[var(--text-muted)]">
+            <span className="font-mono text-xs text-[var(--text-muted)]">
               ({selectedCity.longitude}°)
             </span>
             <ChevronDown

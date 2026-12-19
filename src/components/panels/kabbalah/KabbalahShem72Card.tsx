@@ -79,25 +79,25 @@ export function KabbalahShem72Card({
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
           <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)]">
-            <div className="text-[10.5px] text-[var(--text-muted)]">序數總值 / 希伯來值</div>
+            <div className="text-xs text-[var(--text-muted)]">序數總值 / 希伯來值</div>
             <div className="font-mono font-bold text-base tone-gold mt-0.5">
               {gematria.hebrewStandard > 0 ? gematria.hebrewStandard : gematria.englishOrdinal}
             </div>
           </div>
           <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)]">
-            <div className="text-[10.5px] text-[var(--text-muted)]">畢氏縮減靈數</div>
+            <div className="text-xs text-[var(--text-muted)]">畢氏縮減靈數</div>
             <div className="font-mono font-bold text-base tone-jade mt-0.5">
               {gematria.pythagoreanReduced}
             </div>
           </div>
           <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)]">
-            <div className="text-[10.5px] text-[var(--text-muted)]">共振生命之樹原質</div>
+            <div className="text-xs text-[var(--text-muted)]">共振生命之樹原質</div>
             <div className="font-serif-editorial font-bold text-xs tone-indigo mt-1">
               {gematria.sephirahName}
             </div>
           </div>
           <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)]">
-            <div className="text-[10.5px] text-[var(--text-muted)]">共振塔羅大阿爾克那</div>
+            <div className="text-xs text-[var(--text-muted)]">共振塔羅大阿爾克那</div>
             <div className="font-serif-editorial font-bold text-xs tone-cinnabar mt-1">
               {gematria.majorArcanaIndex}. {gematria.majorArcanaName}
             </div>

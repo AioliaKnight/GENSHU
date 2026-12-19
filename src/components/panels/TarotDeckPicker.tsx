@@ -348,7 +348,7 @@ export function TarotDeckPicker({
                       draggable={false}
                       className="w-full h-full object-cover"
                     />
-                    <span className="absolute inset-x-0 bottom-0 bg-black/70 text-[#ede8df] text-[10px] font-mono py-0.5 text-center">
+                    <span className="absolute inset-x-0 bottom-0 bg-black/70 text-[#ede8df] text-[11.5px] font-mono py-0.5 text-center">
                       {pile.range}
                     </span>
                   </div>
@@ -381,7 +381,7 @@ export function TarotDeckPicker({
 
     return (
       <div className="space-y-1">
-        <div className="flex items-center justify-between px-2 text-[10px] font-mono text-[var(--text-muted)]">
+        <div className="flex items-center justify-between px-2 text-[11.5px] font-mono text-[var(--text-muted)]">
           <span>{rowLabel}</span>
           <span>
             #{String(rowSlots[0].slotIndex + 1).padStart(2, "0")} — #
@@ -446,7 +446,7 @@ export function TarotDeckPicker({
                       className="w-full h-full object-cover"
                     />
                     {isHovered && !isPicked && (
-                      <span className="absolute inset-x-0 bottom-0 bg-[#181714]/90 text-[#ede8df] text-[10.5px] font-mono font-bold py-0.5 text-center">
+                      <span className="absolute inset-x-0 bottom-0 bg-[#181714]/90 text-[#ede8df] text-xs font-mono font-bold py-0.5 text-center">
                         #{String(slot.slotIndex + 1).padStart(2, "0")}
                       </span>
                     )}
@@ -584,7 +584,7 @@ export function TarotDeckPicker({
       {/* CONTINUOUS 78-CARD SILK RIBBON (Always on Mobile < sm, or Desktop when "ribbon" selected) */}
       <div className={`${layoutMode === "ribbon" ? "block" : "sm:hidden"} space-y-2.5`}>
         {isFull78 && (
-          <div className="flex items-center justify-center gap-1.5 text-[10.5px]">
+          <div className="flex items-center justify-center gap-1.5 text-xs">
             {(
               [
                 [0, "前段 #01–26"],
@@ -659,7 +659,7 @@ export function TarotDeckPicker({
                       draggable={false}
                       className="w-full h-full object-cover"
                     />
-                    <span className="absolute bottom-1 right-1 text-[10px] font-mono font-bold px-1 rounded bg-black/72 text-[#ede8df]">
+                    <span className="absolute bottom-1 right-1 text-[11.5px] font-mono font-bold px-1 rounded bg-black/72 text-[#ede8df]">
                       {slot.slotIndex + 1}
                     </span>
                   </div>
@@ -668,7 +668,7 @@ export function TarotDeckPicker({
             })}
           </div>
         </div>
-        <div className="text-[10.5px] text-center text-[var(--text-muted)]">
+        <div className="text-xs text-center text-[var(--text-muted)]">
           ← 左右滑動牌卷，憑直覺輕點選牌 →
         </div>
       </div>
@@ -730,7 +730,7 @@ export function TarotDeckPicker({
                           draggable={false}
                           className="w-full h-full object-cover"
                         />
-                        <span className="absolute top-1 right-1 text-[10.5px] font-mono font-bold px-1.5 py-0.5 rounded bg-black/75 text-[#ede8df]">
+                        <span className="absolute top-1 right-1 text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-black/75 text-[#ede8df]">
                           #{String(pickedSlotNum).padStart(2, "0")}
                         </span>
                       </m.div>
@@ -738,7 +738,7 @@ export function TarotDeckPicker({
                   </AnimatePresence>
                 </div>
                 <div
-                  className={`text-[10px] font-bold truncate ${
+                  className={`text-[11.5px] font-bold truncate ${
                     isNext ? "tone-cinnabar" : "text-[var(--text-muted)]"
                   }`}
                 >

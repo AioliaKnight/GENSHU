@@ -69,7 +69,7 @@ export function PaywallGate({
           }}
         />
         {/* Subtle Song-edition corner seal tag */}
-        <div className="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--bg-card)]/92 border border-[var(--border-strong)] text-[10.5px] font-semibold text-[var(--text-secondary)]">
+        <div className="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--bg-card)]/92 border border-[var(--border-strong)] text-xs font-semibold text-[var(--text-secondary)]">
           {isMasterOnly ? (
             <Crown className="w-3 h-3 tone-gold" />
           ) : (
@@ -127,7 +127,7 @@ export function PaywallGate({
                     / 月起
                   </span>
                 </div>
-                <div className="text-[10.5px] text-[var(--text-muted)]">
+                <div className="text-xs text-[var(--text-muted)]">
                   年繳 NT$ {targetPlan.yearlyPriceTwd.toLocaleString()} / 年 · 最高省 30%
                 </div>
               </div>

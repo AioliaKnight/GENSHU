@@ -29,7 +29,7 @@ export function TarotLineageDialog({ open, onOpenChange }: TarotLineageDialogPro
               <Scale className="w-4 h-4" />
               決斷權重紅線（誰說了算？）
             </div>
-            <span className="tag-slip pill-gold text-[10px] font-bold">
+            <span className="tag-slip pill-gold text-[11.5px] font-bold">
               主從分明・絕不以輔助推翻主陣
             </span>
           </div>
@@ -48,19 +48,19 @@ export function TarotLineageDialog({ open, onOpenChange }: TarotLineageDialogPro
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
             <div className="surface-card rounded-xl px-2.5 py-2 border border-[var(--border-subtle)]">
               <div className="font-bold tone-cinnabar">主牌陣核心定調（≥85%）</div>
-              <p className="text-[var(--text-muted)] text-[10.5px] mt-0.5">
+              <p className="text-[var(--text-muted)] text-xs mt-0.5">
                 牌位正逆位、終局主牌與是非傾向皆以主牌陣本身為唯一主軸。
               </p>
             </div>
             <div className="surface-card rounded-xl px-2.5 py-2 border border-[var(--border-subtle)]">
               <div className="font-bold tone-gold">隱藏暗牌與靈數（≤15%）</div>
-              <p className="text-[var(--text-muted)] text-[10.5px] mt-0.5">
+              <p className="text-[var(--text-muted)] text-xs mt-0.5">
                 如同背景配樂，僅補充潛意識氛圍，絕不翻轉主牌陣吉凶結論。
               </p>
             </div>
             <div className="surface-card rounded-xl px-2.5 py-2 border border-[var(--border-subtle)]">
               <div className="font-bold tone-indigo">補牌紀律（嚴格 ≤1 張）</div>
-              <p className="text-[var(--text-muted)] text-[10.5px] mt-0.5">
+              <p className="text-[var(--text-muted)] text-xs mt-0.5">
                 從同一副剩餘牌堆最多補抽 1 張，杜絕反覆重抽的確認偏誤。
               </p>
             </div>
@@ -76,7 +76,7 @@ export function TarotLineageDialog({ open, onOpenChange }: TarotLineageDialogPro
           <div className="editorial-callout callout-gold space-y-1.5">
             <div className="flex flex-wrap items-center justify-between gap-1.5">
               <div className="font-bold tone-gold">層次一｜1910 偉特原典 × 黃金黎明單牌底色</div>
-              <span className="tag-slip pill-gold text-[10px] font-bold">全 10 牌陣適用・單牌根基</span>
+              <span className="tag-slip pill-gold text-[11.5px] font-bold">全 10 牌陣適用・單牌根基</span>
             </div>
             <p className="text-[var(--text-main)]/92">
               完整承襲 A.E. Waite《塔羅圖鑰（The Pictorial Key to the Tarot）》純粹心理與生活原型牌義，並結合黃金黎明協會為 78 張牌確立的四元素、占星行星星座、36 旬度（Decans）與卡巴拉生命之樹（10 質點＋22 路徑）對應；所有牌義均嚴格回歸塔羅本質，不混雜財經投資術語。
@@ -86,7 +86,7 @@ export function TarotLineageDialog({ open, onOpenChange }: TarotLineageDialogPro
           <div className="editorial-callout callout-cinnabar space-y-1.5">
             <div className="flex flex-wrap items-center justify-between gap-1.5">
               <div className="font-bold tone-cinnabar">層次二｜1909 實圖三軸「牌面互動解法」</div>
-              <span className="tag-slip pill-cinnabar text-[10px] font-bold">多牌陣適用・圖像敘事層</span>
+              <span className="tag-slip pill-cinnabar text-[11.5px] font-bold">多牌陣適用・圖像敘事層</span>
             </div>
             <p className="text-[var(--text-main)]/92">
               依 78 張 Pamela Colman Smith 1909 原畫逐張實圖校準<strong>視線方向 × 身體面向 × 關鍵物品舉向</strong>三軸向量，解讀相鄰牌之間的「相望共鳴、背道拉扯、身眼分離、物品交接與逆位 180° 鏡像反轉」，呈現純文字牌義看不見的事件流動與人際姿態。
@@ -96,7 +96,7 @@ export function TarotLineageDialog({ open, onOpenChange }: TarotLineageDialogPro
           <div className="editorial-callout callout-indigo space-y-1.5">
             <div className="flex flex-wrap items-center justify-between gap-1.5">
               <div className="font-bold tone-indigo">層次三｜黃金黎明《Book T》元素尊貴鄰牌法</div>
-              <span className="tag-slip pill-indigo text-[10px] font-bold">僅 3 類幾何牌陣啟用</span>
+              <span className="tag-slip pill-indigo text-[11.5px] font-bold">僅 3 類幾何牌陣啟用</span>
             </div>
             <p className="text-[var(--text-main)]/92">
               「元素尊貴（Elemental Dignities）」專用於計算<strong>左護衛 ↔ 中央主牌 ↔ 右護衛</strong>三元夾擊互動（火風／水土友善強化；火水／風土敵對削弱）。因須具備明確對稱護衛幾何，本站嚴格限定於<strong>聖三角（3張）、五張小十字雙路徑、二選一雙路徑</strong>啟用，單張與其餘獨立牌位牌陣不強行硬套。
@@ -106,7 +106,7 @@ export function TarotLineageDialog({ open, onOpenChange }: TarotLineageDialogPro
           <div className="editorial-callout callout-jade space-y-1.5">
             <div className="flex flex-wrap items-center justify-between gap-1.5">
               <div className="font-bold tone-jade">層次四｜現代心理全陣統計 × 榮格原型 × 東西五行延伸</div>
-              <span className="tag-slip pill-jade text-[10px] font-bold">整體校準・獨立不混流</span>
+              <span className="tag-slip pill-jade text-[11.5px] font-bold">整體校準・獨立不混流</span>
             </div>
             <p className="text-[var(--text-main)]/92">
               整合現代心理塔羅（Rachel Pollack / Mary K. Greer / Benebell Wen）的「全陣缺失元素盲點」、榮格光明／陰影雙面原型與小牌 1–10 數字生命週期；東西五行對照（聯動八字喜用神）僅作為跨文化補充參考，與西方古典計分完全隔離、互不干擾。

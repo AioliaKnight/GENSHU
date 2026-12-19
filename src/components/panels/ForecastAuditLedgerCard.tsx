@@ -130,13 +130,13 @@ export function ForecastAuditLedgerCard({
         </div>
         <div className="flex items-center gap-3 shrink-0 font-mono">
           <div className="text-right">
-            <div className="text-[10px] text-[var(--text-muted)]">預測誤差值</div>
+            <div className="text-[11.5px] text-[var(--text-muted)]">預測誤差值</div>
             <div className="text-sm font-bold text-[var(--accent-brand)]">
               {calibration.brierScore !== null ? calibration.brierScore.toFixed(3) : "—"}
             </div>
           </div>
           <div className="text-right">
-            <div className="text-[10px] text-[var(--text-muted)]">勝過隨機增益</div>
+            <div className="text-[11.5px] text-[var(--text-muted)]">勝過隨機增益</div>
             <div className="text-sm font-bold text-[var(--text-main)]">
               {calibration.brierSkillScorePct !== null
                 ? `${calibration.brierSkillScorePct >= 0 ? "+" : ""}${calibration.brierSkillScorePct}%`

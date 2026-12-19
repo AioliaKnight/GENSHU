@@ -536,7 +536,7 @@ export function NsCmV9FrontierCard({
             <p className="text-xs leading-relaxed text-[var(--text-muted)]">
               {causalGraph.plainSummary}
             </p>
-            <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+            <div className="space-y-2 lg:max-h-56 lg:overflow-y-auto lg:pr-1">
               {causalGraph.edges.slice(0, 5).map((edge) => (
                 <div
                   key={`${edge.source}-${edge.target}`}
@@ -695,7 +695,7 @@ export function NsCmV9FrontierCard({
             <p className="text-xs leading-relaxed text-[var(--text-main)]">
               {paretoResult.plainExplanation}
             </p>
-            <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
+            <div className="space-y-2 lg:max-h-60 lg:overflow-y-auto lg:pr-1">
               {paretoResult.portfolios.map((pt) => (
                 <div
                   key={pt.id}
@@ -708,12 +708,12 @@ export function NsCmV9FrontierCard({
                     <div className="flex items-center gap-2">
                       <span className="font-semibold text-[var(--text-main)]">{pt.label}</span>
                       {pt.isKneePick && (
-                        <span className="tier-tag-static pill-brand text-[10px]">
+                        <span className="tier-tag-static pill-brand text-[11.5px]">
                           最穩健平衡點
                         </span>
                       )}
                       {!pt.isKneePick && pt.isParetoOptimal && (
-                        <span className="tier-tag-static pill-gold text-[10px]">
+                        <span className="tier-tag-static pill-gold text-[11.5px]">
                           優質平衡解
                         </span>
                       )}

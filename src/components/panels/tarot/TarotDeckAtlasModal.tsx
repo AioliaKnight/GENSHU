@@ -210,7 +210,7 @@ export function TarotDeckAtlasModal({
                       <div className="font-bold truncate text-[12px]">
                         {c.roman}. {c.name}
                       </div>
-                      <div className={`text-[10px] truncate ${active ? "opacity-90" : "text-[var(--text-muted)]"}`}>
+                      <div className={`text-[11.5px] truncate ${active ? "opacity-90" : "text-[var(--text-muted)]"}`}>
                         {c.element}象 · {c.astro}
                       </div>
                     </div>
@@ -313,13 +313,13 @@ export function TarotDeckAtlasModal({
                         </span>
                       </div>
                       <div className="flex flex-wrap gap-1.5">
-                        <span className={`tag-slip text-[10.5px] font-bold ${EL_PILL[selectedAtlasCard.element]}`}>
+                        <span className={`tag-slip text-xs font-bold ${EL_PILL[selectedAtlasCard.element]}`}>
                           {selectedAtlasCard.suitLabel}
                         </span>
-                        <span className="tag-slip pill-gold text-[10.5px] font-semibold">
+                        <span className="tag-slip pill-gold text-xs font-semibold">
                           {selectedAtlasCard.astro}
                         </span>
-                        <span className="tag-slip pill-indigo text-[10.5px] font-semibold">
+                        <span className="tag-slip pill-indigo text-xs font-semibold">
                           {kb.world.zhName} · {kb.pillarLabel}
                         </span>
                       </div>
@@ -372,7 +372,7 @@ export function TarotDeckAtlasModal({
                         <Compass className="w-3.5 h-3.5" />
                         卡巴拉生命之樹 × 盧里亞修復（Lurianic Kabbalah）
                       </div>
-                      <span className="tag-slip pill-gold text-[10px] font-mono font-bold">
+                      <span className="tag-slip pill-gold text-[11.5px] font-mono font-bold">
                         {kb.hebrewTag}
                       </span>
                     </div>
@@ -390,7 +390,7 @@ export function TarotDeckAtlasModal({
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <div className="font-bold tone-gold">1910 圖像符號與榮格原型 · {vis.jungianArchetype}</div>
                       {vis.jungianFamily && (
-                        <span className="tag-slip pill-indigo text-[10px] font-semibold">
+                        <span className="tag-slip pill-indigo text-[11.5px] font-semibold">
                           {vis.jungianFamily}
                         </span>
                       )}
@@ -405,7 +405,7 @@ export function TarotDeckAtlasModal({
                         {vis.symbolicElements.map((s) => (
                           <div key={s.symbol} className="surface-card rounded-lg p-2.5 space-y-1">
                             <div className="text-[11px] font-bold tone-cinnabar">✦ {s.symbol}</div>
-                            <div className="text-[10.5px] text-[var(--text-muted)] leading-relaxed">{s.meaning}</div>
+                            <div className="text-xs text-[var(--text-muted)] leading-relaxed">{s.meaning}</div>
                           </div>
                         ))}
                       </div>

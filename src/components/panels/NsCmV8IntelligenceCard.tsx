@@ -489,7 +489,7 @@ export function NsCmV8IntelligenceCard({
                 <div className="space-y-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
-                      className="inline-flex w-5 h-5 items-center justify-center rounded-full text-[10px] font-bold"
+                      className="inline-flex w-5 h-5 items-center justify-center rounded-full text-[11.5px] font-bold"
                       style={{
                         backgroundColor: arm.isTopPick ? "var(--accent-brand)" : "var(--bg-card)",
                         color: arm.isTopPick ? "var(--btn-primary-text)" : "var(--text-muted)",
@@ -501,7 +501,7 @@ export function NsCmV8IntelligenceCard({
                       {arm.title}
                     </span>
                     {arm.isTopPick && (
-                      <span className="tier-tag-static pill-brand text-[10px] font-semibold">
+                      <span className="tier-tag-static pill-brand text-[11.5px] font-semibold">
                         今日首選推薦
                       </span>
                     )}

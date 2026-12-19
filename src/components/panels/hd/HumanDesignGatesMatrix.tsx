@@ -92,7 +92,7 @@ export function HumanDesignGatesMatrix({
           </p>
         </div>
 
-        <div className="inline-flex p-0.5 rounded-lg segmented-track text-[10.5px] flex-wrap">
+        <div className="inline-flex p-0.5 rounded-lg segmented-track text-xs flex-wrap">
           {(
             [
               ["all", "全部 26 星"],
@@ -131,11 +131,11 @@ export function HumanDesignGatesMatrix({
               <button
                 type="button"
                 onClick={() => onSelectCenter(insp.centerKey)}
-                className="text-[10.5px] px-2 py-0.5 rounded-full pill-indigo font-bold cursor-pointer hover:opacity-85"
+                className="text-xs px-2 py-0.5 rounded-full pill-indigo font-bold cursor-pointer hover:opacity-85"
               >
                 {insp.centerName}
               </button>
-              <span className="text-[10.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
+              <span className="text-xs px-2 py-0.5 rounded-full pill-gold font-bold">
                 《周易・{insp.ichingName}》
               </span>
             </div>
@@ -156,7 +156,7 @@ export function HumanDesignGatesMatrix({
                     >
                       {act.side} · {act.symbol} {act.planet}（{insp.gate}.{act.line}）
                     </span>
-                    <span className="text-[10.5px] text-[var(--text-muted)] font-medium">
+                    <span className="text-xs text-[var(--text-muted)] font-medium">
                       {act.lineTitle}
                     </span>
                   </div>
@@ -199,7 +199,7 @@ export function HumanDesignGatesMatrix({
                         所屬通道：{ch.channelId} {ch.channelName}（{ch.circuit}・{ch.channelType}）
                       </button>
                       <span
-                        className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                        className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${
                           ch.isComplete ? "pill-jade" : "pill-neutral"
                         }`}
                       >
@@ -218,7 +218,7 @@ export function HumanDesignGatesMatrix({
           {insp.geneKey && (
             <div className="rounded-lg px-3 py-2 surface-card border border-[var(--border-subtle)] space-y-1 text-[11px]">
               <div className="flex flex-wrap items-center gap-1.5 font-serif-editorial font-bold">
-                <span className="text-[var(--text-muted)] font-sans text-[10.5px]">基因天命光譜：</span>
+                <span className="text-[var(--text-muted)] font-sans text-xs">基因天命光譜：</span>
                 <span className="tone-cinnabar">{insp.geneKey.shadowZh.split("（")[0]}</span>
                 <span className="opacity-50">→</span>
                 <span className="tone-jade">{insp.geneKey.giftZh.split("（")[0]}</span>
@@ -229,7 +229,7 @@ export function HumanDesignGatesMatrix({
             </div>
           )}
 
-          <div className="pt-1.5 border-t border-[var(--border-subtle)]/80 space-y-0.5 text-[10.5px] leading-relaxed text-[var(--text-muted)]">
+          <div className="pt-1.5 border-t border-[var(--border-subtle)]/80 space-y-0.5 text-xs leading-relaxed text-[var(--text-muted)]">
             <p>
               <span className="font-semibold tone-gold">周易原典：</span>
               卦辭「{insp.ichingGuaCi}」｜大象「{insp.ichingXiangZhuan}」
@@ -248,7 +248,7 @@ export function HumanDesignGatesMatrix({
         <div className="space-y-2">
           <div className="flex items-center justify-between text-xs font-bold tone-cinnabar">
             <span>設計 Design（紅 · 出生前 88° 潛意識身體）</span>
-            <span className="text-[10px] font-mono text-[var(--text-muted)]">13 星</span>
+            <span className="text-[11.5px] font-mono text-[var(--text-muted)]">13 星</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
             {hd.design.map((a) => {
@@ -278,7 +278,7 @@ export function HumanDesignGatesMatrix({
                       {a.gate}.{a.line}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between gap-1 text-[10px]">
+                  <div className="flex items-center justify-between gap-1 text-[11.5px]">
                     <span className="text-[var(--text-main)]/85 truncate">
                       {meta?.theme.slice(0, 6)} · {meta ? CENTER_SHORT_ZH[meta.center] : ""}
                     </span>
@@ -299,7 +299,7 @@ export function HumanDesignGatesMatrix({
         <div className="space-y-2">
           <div className="flex items-center justify-between text-xs font-bold tone-gold">
             <span>個性 Personality（黑 · 出生當下意識心智）</span>
-            <span className="text-[10px] font-mono text-[var(--text-muted)]">13 星</span>
+            <span className="text-[11.5px] font-mono text-[var(--text-muted)]">13 星</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
             {hd.personality.map((a) => {
@@ -329,7 +329,7 @@ export function HumanDesignGatesMatrix({
                       {a.gate}.{a.line}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between gap-1 text-[10px]">
+                  <div className="flex items-center justify-between gap-1 text-[11.5px]">
                     <span className="text-[var(--text-main)]/85 truncate">
                       {meta?.theme.slice(0, 6)} · {meta ? CENTER_SHORT_ZH[meta.center] : ""}
                     </span>

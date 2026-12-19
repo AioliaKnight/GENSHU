@@ -117,8 +117,8 @@ export function CompatAndTimingPanel({
                   原局出生時家奇門：{data.qimen.dunType}{data.qimen.juNumber}局 · 值使{data.qimen.zhiShiDoor.split("（")[0]} · 本命利方 {data.qimen.auspiciousDirection}
                 </span>
               </span>
-              <span className="text-[10.5px] tone-gold shrink-0 group-open:hidden">詳解</span>
-              <span className="text-[10.5px] tone-gold shrink-0 hidden group-open:inline">收合</span>
+              <span className="text-xs tone-gold shrink-0 group-open:hidden">詳解</span>
+              <span className="text-xs tone-gold shrink-0 hidden group-open:inline">收合</span>
             </summary>
             <div className="mt-2.5 pt-2.5 border-t border-[var(--border-subtle)] space-y-2">
               <p className="text-xs leading-relaxed text-[var(--text-main)]/90">

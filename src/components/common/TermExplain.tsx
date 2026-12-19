@@ -73,7 +73,7 @@ export function TermExplain({
 
           <div className="px-4 py-3 border-b border-[var(--border-subtle)] flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="tag-slip pill-cinnabar text-[10px] font-bold shrink-0">
+              <span className="tag-slip pill-cinnabar text-[11.5px] font-bold shrink-0">
                 {entry.category}
               </span>
               <h4 className="font-serif-editorial font-bold text-sm truncate">{entry.term}</h4>
@@ -91,7 +91,7 @@ export function TermExplain({
 
           <div className="p-4 space-y-2.5 text-xs leading-relaxed flex-1 min-h-0 overflow-y-auto overscroll-contain">
             <div className="editorial-callout callout-gold !p-3 space-y-0.5">
-              <div className="text-[10.5px] font-bold tone-gold flex items-center gap-1">
+              <div className="text-xs font-bold tone-gold flex items-center gap-1">
                 <BookOpen className="w-3 h-3" />
                 01 典籍原義
               </div>
@@ -101,7 +101,7 @@ export function TermExplain({
             </div>
 
             <div className="studio-step-card rounded-xl p-3 space-y-0.5">
-              <div className="text-[10.5px] font-bold tone-cinnabar flex items-center gap-1">
+              <div className="text-xs font-bold tone-cinnabar flex items-center gap-1">
                 <Sparkles className="w-3 h-3" />
                 02 一句話白話翻譯
               </div>
@@ -111,7 +111,7 @@ export function TermExplain({
             </div>
 
             <div className="editorial-callout callout-jade !p-3 space-y-0.5">
-              <div className="text-[10.5px] font-bold tone-jade flex items-center gap-1">
+              <div className="text-xs font-bold tone-jade flex items-center gap-1">
                 <Lightbulb className="w-3 h-3" />
                 03 生活實戰怎麼用
               </div>
@@ -121,7 +121,7 @@ export function TermExplain({
             </div>
           </div>
 
-          <div className="px-4 py-2 border-t border-[var(--border-subtle)]/70 surface-elevated/60 flex items-center justify-between text-[10px] text-[var(--text-muted)] shrink-0">
+          <div className="px-4 py-2 border-t border-[var(--border-subtle)]/70 surface-elevated/60 flex items-center justify-between text-[11.5px] text-[var(--text-muted)] shrink-0">
             <span>典籍考證 × 現代白話即時對照</span>
             <span>點擊外部或 ESC 關閉</span>
           </div>

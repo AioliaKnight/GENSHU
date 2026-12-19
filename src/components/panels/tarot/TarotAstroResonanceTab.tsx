@@ -223,7 +223,7 @@ export function TarotAstroResonanceTab({
                 本次點亮宮位：
               </span>
               {report.activatedHouses.slice(0, 4).map((h) => (
-                <span key={h.house} className="pill-gold text-[10.5px] font-semibold px-2 py-0.5">
+                <span key={h.house} className="pill-gold text-xs font-semibold px-2 py-0.5">
                   第 {h.house} 宮 {h.signZh}（{h.topic}）
                 </span>
               ))}
@@ -259,7 +259,7 @@ export function TarotAstroResonanceTab({
                         {hit.positionTitle} · {hit.card.name}
                         {hit.isReversed ? "（逆位）" : ""}
                       </span>
-                      <span className="pill-cinnabar text-[10px] font-mono px-1.5 py-0">
+                      <span className="pill-cinnabar text-[11.5px] font-mono px-1.5 py-0">
                         共振 {hit.resonanceWeight}%
                       </span>
                     </div>
@@ -269,7 +269,7 @@ export function TarotAstroResonanceTab({
                     {hit.matchedNatalPlanets.length > 0 && (
                       <div className="flex flex-wrap gap-1">
                         {hit.matchedNatalPlanets.map((mp) => (
-                          <span key={mp.key} className="tag-slip text-[10px] font-semibold">
+                          <span key={mp.key} className="tag-slip text-[11.5px] font-semibold">
                             {mp.symbol}
                             {mp.name} {mp.sign.slice(0, 2)} {mp.degree}°（{mp.matchLabel}）
                           </span>

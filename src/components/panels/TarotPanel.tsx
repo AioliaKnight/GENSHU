@@ -704,7 +704,7 @@ export function TarotPanel({
                 <ZoomIn className="w-3 h-3" />
               </div>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-1 py-1 text-center">
-                <div className="text-[10.5px] font-serif-editorial text-[#f8ecd4] font-bold">
+                <div className="text-xs font-serif-editorial text-[#f8ecd4] font-bold">
                   {natalTarot.soulCard.roman}. {natalTarot.soulCard.name}
                 </div>
               </div>
@@ -715,7 +715,7 @@ export function TarotPanel({
                 <span className="text-[11px] font-bold tone-cinnabar tracking-wider">
                   本命靈魂牌（Soul Card）
                 </span>
-                <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${EL_PILL[natalTarot.soulCard.element]}`}>
+                <span className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${EL_PILL[natalTarot.soulCard.element]}`}>
                   {natalTarot.soulCard.element}象 · {natalTarot.soulCard.astro}
                 </span>
               </div>
@@ -752,7 +752,7 @@ export function TarotPanel({
                 <ZoomIn className="w-3 h-3" />
               </div>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-1 py-1 text-center">
-                <div className="text-[10.5px] font-serif-editorial text-[#f8ecd4] font-bold">
+                <div className="text-xs font-serif-editorial text-[#f8ecd4] font-bold">
                   {natalTarot.yearCard.roman}. {natalTarot.yearCard.name}
                 </div>
               </div>
@@ -763,7 +763,7 @@ export function TarotPanel({
                 <span className="text-[11px] font-bold tone-indigo tracking-wider">
                   {targetYear || new Date().getFullYear()} 流年年度牌（Year Card）
                 </span>
-                <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${EL_PILL[natalTarot.yearCard.element]}`}>
+                <span className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${EL_PILL[natalTarot.yearCard.element]}`}>
                   {natalTarot.yearCard.element}象 · {natalTarot.yearCard.astro}
                 </span>
               </div>
@@ -773,7 +773,7 @@ export function TarotPanel({
               <p className="text-xs leading-relaxed text-[var(--text-main)]/90 line-clamp-2">
                 {natalTarot.yearCard.meaning}
               </p>
-              <div className="text-[10.5px] px-2 py-1 rounded-lg pill-gold font-medium truncate">
+              <div className="text-xs px-2 py-1 rounded-lg pill-gold font-medium truncate">
                 ✦ {natalTarot.tarotElementAdvice}
               </div>
             </div>
@@ -801,7 +801,7 @@ export function TarotPanel({
               <React.Fragment key={num}>
                 <div className="flex items-center gap-1.5">
                   <span
-                    className={`w-5 h-5 rounded-full font-mono text-[10px] font-bold flex items-center justify-center ${
+                    className={`w-5 h-5 rounded-full font-mono text-[11.5px] font-bold flex items-center justify-center ${
                       active
                         ? "btn-imperial"
                         : done
@@ -987,11 +987,11 @@ export function TarotPanel({
                         : "全牌位綜合解讀"}
                     </span>
                     {result.drawSource === "physical_deck" && (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full pill-indigo font-bold">
+                      <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-bold">
                         實體牌入陣
                       </span>
                     )}
-                    <span className="font-mono text-[10px] opacity-75">#{result.seed}</span>
+                    <span className="font-mono text-[11.5px] opacity-75">#{result.seed}</span>
                   </div>
                 </div>
 
@@ -1128,7 +1128,7 @@ export function TarotPanel({
                           <div className="flex items-center justify-between gap-2 flex-wrap">
                             <span className="font-bold text-[var(--text-muted)]">是非傾向參考</span>
                             <span
-                              className={`text-[10.5px] px-2.5 py-0.5 rounded-full font-bold ${
+                              className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${
                                 result.yesNoSignal.verdict.includes("是")
                                   ? "pill-jade"
                                   : result.yesNoSignal.verdict.includes("否")
@@ -1149,7 +1149,7 @@ export function TarotPanel({
                         <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
                           <div className="flex items-center justify-between gap-2 flex-wrap">
                             <span className="font-bold text-[var(--text-muted)]">牌組流速與應期參考</span>
-                            <span className="text-[10.5px] px-2.5 py-0.5 rounded-full pill-gold font-bold">
+                            <span className="text-xs px-2.5 py-0.5 rounded-full pill-gold font-bold">
                               {result.timingEstimate.pace}
                             </span>
                           </div>
@@ -1208,7 +1208,7 @@ export function TarotPanel({
                         <div className="text-xs font-bold tone-brand flex items-center gap-1.5 flex-wrap">
                           <Compass className="w-3.5 h-3.5 shrink-0" />
                           <span>卡巴拉生命之樹進階對照</span>
-                          <span className="pill-brand text-[10px]">
+                          <span className="pill-brand text-[11.5px]">
                             {liveKabbalahReport.dominantWorld.zhName} · {liveKabbalahReport.flowRoute.label}
                           </span>
                         </div>
@@ -1245,13 +1245,13 @@ export function TarotPanel({
                         歸還主權・占卜當下覺察筆記
                       </div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-[10px] text-[var(--text-muted)]">
+                        <span className="text-[11.5px] text-[var(--text-muted)]">
                           自動保存在本機歷史紀錄，複製報告時會一併帶入
                         </span>
                         <button
                           type="button"
                           onClick={handleCopyReadingReport}
-                          className="text-[10.5px] px-2.5 py-1 rounded-md btn-secondary font-semibold cursor-pointer inline-flex items-center gap-1"
+                          className="text-xs px-2.5 py-1 rounded-md btn-secondary font-semibold cursor-pointer inline-flex items-center gap-1"
                         >
                           <Copy className="w-3 h-3" />
                           複製完整報告

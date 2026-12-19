@@ -394,7 +394,7 @@ export function CommandPalette({
           ) : (
             groupedSections.map(([groupTitle, entries]) => (
               <div key={groupTitle} className="space-y-1">
-                <div className="px-2.5 py-1 text-[10.5px] font-bold tracking-[0.08em] text-[var(--text-muted)] uppercase">
+                <div className="px-2.5 py-1 text-xs font-bold tracking-[0.08em] text-[var(--text-muted)] uppercase">
                   {groupTitle}
                 </div>
                 {entries.map(({ item, flatIndex }) => {
@@ -436,7 +436,7 @@ export function CommandPalette({
                       <div className="flex items-center gap-1.5 shrink-0">
                         {item.badge && (
                           <span
-                            className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold ${
+                            className={`px-1.5 py-0.5 rounded text-[11.5px] font-mono font-semibold ${
                               item.isCurrent ? "pill-jade" : "surface-card border border-[var(--border-subtle)] text-[var(--text-muted)]"
                             }`}
                           >
@@ -457,21 +457,21 @@ export function CommandPalette({
         <div className="hidden sm:flex items-center justify-between px-4 py-2 border-t border-[var(--border-subtle)] surface-elevated/60 text-[11px] text-[var(--text-muted)] shrink-0">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] font-mono text-[10px]">↑↓</kbd>
+              <kbd className="px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] font-mono text-[11.5px]">↑↓</kbd>
               移動
             </span>
             <span className="inline-flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] font-mono text-[10px]">
+              <kbd className="px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] font-mono text-[11.5px]">
                 <CornerDownLeft className="w-2.5 h-2.5 inline" />
               </kbd>
               跳轉／執行
             </span>
             <span className="inline-flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] font-mono text-[10px]">⌘/</kbd>
+              <kbd className="px-1.5 py-0.5 rounded surface-card border border-[var(--border-subtle)] font-mono text-[11.5px]">⌘/</kbd>
               典籍百科
             </span>
           </div>
-          <span className="inline-flex items-center gap-1 font-mono text-[10.5px]">
+          <span className="inline-flex items-center gap-1 font-mono text-xs">
             <Command className="w-3 h-3" />
             共 {filteredItems.length} 項
           </span>

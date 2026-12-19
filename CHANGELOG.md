@@ -1,5 +1,13 @@
 # Changelog
 
+## [v12.79] - 2026-12-19 (`package.json` `12.1.69`)
+
+### Changed — Full-Site Mobile Browsing & Touch Ergonomics Optimization
+- **Global Mobile Dock & Swipe Ergonomics (`src/app/globals.css`, `LandingPageClient.tsx`)**: Added `@media (max-width: 1023px)` `scroll-padding-bottom: var(--mobile-dock-clearance)` so anchored headings and focused fields never hide beneath floating mobile docks, added `touch-action: pan-x pan-y` to `.mobile-scroll-x`, refined `.reading-well` horizontal padding on `< 640px` phones, and added `pb-20 md:pb-0` mobile bottom clearance on `/` for the floating CTA capsule.
+- **Eliminated All 4 Non-Modal Mobile Nested Scroll Traps**: Scoped `max-h-* overflow-y-auto` containers in `FortuneKLineChart.tsx`, `LivingChartLabPanel.tsx`, and `NsCmV9FrontierCard.tsx` (×2) to `lg:` desktop breakpoints so mobile finger scrolling flows naturally down the page.
+- **Wide Matrix & Table Swipe Affordances**: Applied `.mobile-scroll-x` momentum containers and `sm:hidden` horizontal-swipe cues across `BaziPillarMatrixSection`, `CrossVerificationPanel`, `FortuneKLineChart` (decade table), `ProSignalTelemetryDeck`, `PricingModal`, and `NatalChartPanel` (aspect matrix).
+- **100% Site-Wide Mobile Typography Floor Completion**: Eliminated all remaining 1075 sub-11px (`8px–10.5px`) text classes across 129 component and route files (preserving `11px` compact geometry inside 5–8 column mobile docks, wheels, and 12-palace grids, and lifting standard cards/modals/onboarding/forms to `11.5px–12px`).
+
 ## [v12.78] - 2026-12-19 (`package.json` `12.1.68`)
 
 ### Docs — Full-Repository Zero Doc-Drift Synchronization (`v12.74–v12.77` & `76` DB Baseline)

@@ -790,7 +790,7 @@ export function CompanionDockCard({
               {/* Trio Resonance Summary Bar */}
               <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--accent-gold)]/45 px-2.5 py-2 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <span className="px-1.5 py-0.5 rounded pill-gold text-[9.5px] font-mono font-bold shrink-0">
+                  <span className="px-1.5 py-0.5 rounded pill-gold text-[11.5px] font-mono font-bold shrink-0">
                     三靈共鳴 Lv.{trioResonance.totalLevel}/{trioResonance.maxTotalLevel}
                   </span>
                   <span className="font-serif-editorial font-bold text-[11px] text-[var(--text-main)] truncate">
@@ -798,7 +798,7 @@ export function CompanionDockCard({
                   </span>
                 </div>
                 {trioResonance.nextMilestoneHint && (
-                  <span className="text-[9.5px] text-[var(--text-muted)]">
+                  <span className="text-[11.5px] text-[var(--text-muted)]">
                     {trioResonance.nextMilestoneHint}
                   </span>
                 )}
@@ -826,11 +826,11 @@ export function CompanionDockCard({
                         <span className="font-serif-editorial font-bold text-[11px] text-[var(--text-main)] truncate">
                           {spec.nameZh}
                         </span>
-                        <span className="text-[9.5px] font-mono tone-brand font-bold">
+                        <span className="text-[11.5px] font-mono tone-brand font-bold">
                           Lv.{info.tier.level}
                         </span>
                       </div>
-                      <p className="text-[9.5px] text-[var(--text-muted)] truncate mt-0.5">
+                      <p className="text-[11.5px] text-[var(--text-muted)] truncate mt-0.5">
                         {info.tier.title} · {xpVal} XP
                       </p>
                       <div className="mt-1 h-1 rounded-full bg-[var(--border-subtle)] overflow-hidden">
@@ -884,12 +884,12 @@ export function CompanionDockCard({
                           <span className="font-serif-editorial font-bold text-[var(--text-main)]">
                             Lv.{t.level} {t.title}
                           </span>
-                          <span className="text-[9.5px] font-mono text-[var(--text-muted)]">
+                          <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
                             ({t.minXp} XP)
                           </span>
                         </div>
                         <span
-                          className={`text-[9.5px] font-mono px-1.5 py-0.5 rounded ${
+                          className={`text-[11.5px] font-mono px-1.5 py-0.5 rounded ${
                             unlocked ? "pill-jade" : "surface-elevated text-[var(--text-muted)]"
                           }`}
                         >
@@ -1118,7 +1118,7 @@ export function CompanionDockCard({
                 animate={{ opacity: 1, scale: comboCount >= 5 ? [1.22, 1] : [1.14, 1], y: 0 }}
                 exit={prefersReduced ? undefined : { opacity: 0, scale: 0.7 }}
                 transition={{ duration: 0.26, ease: SONG_EASE }}
-                className={`pointer-events-none absolute z-20 -bottom-1.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full border text-[9.5px] font-mono font-bold whitespace-nowrap ${
+                className={`pointer-events-none absolute z-20 -bottom-1.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full border text-[11.5px] font-mono font-bold whitespace-nowrap ${
                   comboCount >= 5
                     ? "pill-gold border-[var(--accent-gold)]/70"
                     : "bg-[var(--bg-card)] border-[var(--accent-cinnabar)]/60 tone-cinnabar"
@@ -1177,7 +1177,7 @@ export function CompanionDockCard({
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
-              <span className="text-[9.5px] font-mono text-[var(--text-muted)]">
+              <span className="text-[11.5px] font-mono text-[var(--text-muted)]">
                 {activeMascotXp} XP
               </span>
             </button>
@@ -1203,7 +1203,7 @@ export function CompanionDockCard({
             </p>
             <span
               title={vitality.sub}
-              className={`px-1.5 py-0.5 rounded-md text-[9.5px] font-serif-editorial font-bold shrink-0 ${
+              className={`px-1.5 py-0.5 rounded-md text-[11.5px] font-serif-editorial font-bold shrink-0 ${
                 vitality.tone === "gold"
                   ? "pill-gold"
                   : vitality.tone === "cinnabar"
@@ -1432,7 +1432,7 @@ export function CompanionDockCard({
             <div className="rounded-xl surface-elevated border border-[var(--accent-brand)]/45 p-3.5 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <span className="px-1.5 py-0.5 rounded pill-brand text-[9.5px] font-mono font-bold shrink-0">
+                  <span className="px-1.5 py-0.5 rounded pill-brand text-[11.5px] font-mono font-bold shrink-0">
                     第 {activeSkit.id}/{TRIO_SKIT_DIALOGUES.length} 齣 · {activeSkit.category}
                   </span>
                   <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)] truncate">
@@ -1531,7 +1531,7 @@ export function CompanionDockCard({
                   <span className="font-serif-editorial text-xs font-bold tone-cinnabar">
                     {mascot.nameZh}親批 · {activeTalisman.title}
                   </span>
-                  <span className="px-1.5 py-0.5 rounded pill-gold text-[9.5px] font-mono">
+                  <span className="px-1.5 py-0.5 rounded pill-gold text-[11.5px] font-mono">
                     Lv.4 御守
                   </span>
                 </div>
@@ -1632,7 +1632,7 @@ export function CompanionDockCard({
               {dailyQuota.xpEarnedToday} / {effectiveMaxXp}
             </strong>
             {tier.level >= 3 && (
-              <span className="ml-1 text-[9.5px] tone-gold font-mono">
+              <span className="ml-1 text-[11.5px] tone-gold font-mono">
                 (Lv.{tier.level} 擴容)
               </span>
             )}
@@ -1659,7 +1659,7 @@ export function CompanionDockCard({
               type="button"
               onClick={item.action}
               title={item.done ? `${item.title}：今日已完成` : `點擊立即完成「${item.title}」`}
-              className={`w-5 h-5 rounded-md border text-[9.5px] font-serif-editorial font-bold inline-flex items-center justify-center transition-colors cursor-pointer ${
+              className={`w-5 h-5 rounded-md border text-[11.5px] font-serif-editorial font-bold inline-flex items-center justify-center transition-colors cursor-pointer ${
                 item.done
                   ? "bg-[var(--accent-brand)] border-[var(--accent-brand)] text-white"
                   : "bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[var(--accent-cinnabar)]/60 hover:text-[var(--text-main)]"
@@ -1673,7 +1673,7 @@ export function CompanionDockCard({
               五韻全勤 +{trioResonance.fullDayBonusXp} XP
             </span>
           ) : (
-            <span className="ml-1 text-[9.5px] font-mono text-[var(--text-muted)]">
+            <span className="ml-1 text-[11.5px] font-mono text-[var(--text-muted)]">
               全勤 +{trioResonance.fullDayBonusXp} XP
             </span>
           )}

@@ -48,7 +48,7 @@ export function NamePhoneticsAndRecCard({
             <span className="font-serif-editorial font-bold text-base text-[var(--text-main)]">
               {c.char}
             </span>
-            <div className="text-[10.5px] leading-tight">
+            <div className="text-xs leading-tight">
               <div className="font-bold tone-indigo">{c.pingZe}聲</div>
               <div className="text-[var(--text-muted)]">
                 第 {c.toneNum} 聲{!c.verified ? "（估）" : ""}
@@ -95,18 +95,18 @@ export function NamePhoneticsAndRecCard({
                           <span>{item.char}</span>
                           {item.zodiacGood && (
                             <span
-                              className="text-[9.5px] px-1 py-0.5 rounded pill-jade font-bold leading-none"
+                              className="text-[11.5px] px-1 py-0.5 rounded pill-jade font-bold leading-none"
                               title={`生肖屬${result.zodiacFiltered}喜用字根`}
                             >
                               合
                             </span>
                           )}
                         </span>
-                        <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                        <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
                           {item.strokes} 畫
                         </span>
                       </div>
-                      <div className="text-[10.5px] text-[var(--text-muted)] leading-snug text-left">
+                      <div className="text-xs text-[var(--text-muted)] leading-snug text-left">
                         {item.nuance}
                       </div>
                     </>

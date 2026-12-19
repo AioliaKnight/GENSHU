@@ -344,7 +344,7 @@ export function AuspiciousTimingPage({
                     </p>
                   </div>
                   <div className="text-right">
-                    <div className="text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
+                    <div className="text-[11.5px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
                       個人契合分
                     </div>
                     <div className="font-serif-editorial text-2xl sm:text-3xl font-bold tone-jade leading-none mt-0.5">
@@ -489,7 +489,7 @@ export function AuspiciousTimingPage({
                             <span>{d.date}</span>
                             <span className="text-xs font-normal text-[var(--text-muted)]">({d.weekday})</span>
                             {isBest && (
-                              <span className="tag-slip text-[10px] px-1.5 py-0.5 rounded font-semibold">
+                              <span className="tag-slip text-[11.5px] px-1.5 py-0.5 rounded font-semibold">
                                 期間首選
                               </span>
                             )}
@@ -499,7 +499,7 @@ export function AuspiciousTimingPage({
                           </div>
                         </div>
                         <span
-                          className={`px-2 py-0.5 rounded-md font-bold text-[10.5px] shrink-0 ${getTagBadgeClass(
+                          className={`px-2 py-0.5 rounded-md font-bold text-xs shrink-0 ${getTagBadgeClass(
                             d.personalTag
                           )}`}
                         >
@@ -532,7 +532,7 @@ export function AuspiciousTimingPage({
 
                     <div className="pt-2.5 border-t border-[var(--border-subtle)] space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
-                        <div className="text-[10.5px] font-semibold tone-gold flex items-center gap-1">
+                        <div className="text-xs font-semibold tone-gold flex items-center gap-1">
                           <Clock className="w-3 h-3" />
                           個人吉時
                         </div>
@@ -542,7 +542,7 @@ export function AuspiciousTimingPage({
                             e.stopPropagation();
                             handleInspectAlmanacDay(d.date, true);
                           }}
-                          className={`text-[10.5px] font-semibold px-2 py-0.5 rounded-md transition-colors cursor-pointer ${
+                          className={`text-xs font-semibold px-2 py-0.5 rounded-md transition-colors cursor-pointer ${
                             isSelectedAlmanac
                               ? "pill-gold"
                               : "text-[var(--text-muted)] hover:tone-gold"
@@ -555,7 +555,7 @@ export function AuspiciousTimingPage({
                         {d.bestHours.map((hr) => (
                           <span
                             key={hr}
-                            className="px-2 py-0.5 rounded-md surface-elevated text-[10.5px] font-medium text-[var(--text-secondary)]"
+                            className="px-2 py-0.5 rounded-md surface-elevated text-xs font-medium text-[var(--text-secondary)]"
                           >
                             {hr}
                           </span>

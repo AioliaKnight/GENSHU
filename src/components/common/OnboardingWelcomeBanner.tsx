@@ -62,14 +62,14 @@ export function OnboardingWelcomeBanner({
                     <span className="sm:hidden">範例盤預覽中 · 開啟你的天賦開卷儀式</span>
                     <span className="hidden sm:inline">初次造訪？30 秒翻開你的「天賦出廠手冊」</span>
                   </span>
-                  <span className="hidden sm:inline tag-neutral text-[10.5px] px-1.5 py-0 rounded">範例盤瀏覽中</span>
+                  <span className="hidden sm:inline tag-neutral text-xs px-1.5 py-0 rounded">範例盤瀏覽中</span>
                 </>
               ) : (
                 <>
                   <span className="tone-brand truncate font-serif-editorial">
                     已私密收藏 {Math.max(1, profileCount)} 組命盤
                   </span>
-                  <span className="hidden sm:inline tag-neutral text-[10.5px] px-1.5 py-0 rounded">僅留存於本機</span>
+                  <span className="hidden sm:inline tag-neutral text-xs px-1.5 py-0 rounded">僅留存於本機</span>
                 </>
               )}
             </div>

@@ -164,7 +164,7 @@ export function AstroTarotBridgeSection({
                 <span className="text-xs font-bold text-[var(--text-main)]">
                   {pillar.axisLabel}
                 </span>
-                <span className="tag-slip text-[10px] font-mono">{pillar.coord}</span>
+                <span className="tag-slip text-[11.5px] font-mono">{pillar.coord}</span>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
@@ -175,11 +175,11 @@ export function AstroTarotBridgeSection({
                     alt={pillar.majorCard.name}
                     className="w-10 h-16 rounded object-cover border border-[var(--border-strong)] shrink-0" loading="lazy" decoding="async" />
                   <div className="min-w-0 space-y-0.5">
-                    <div className="text-[10px] text-[var(--text-muted)]">星座大牌</div>
+                    <div className="text-[11.5px] text-[var(--text-muted)]">星座大牌</div>
                     <div className="text-xs font-serif-editorial font-bold tone-gold truncate">
                       {pillar.majorCard.roman}. {pillar.majorCard.name}
                     </div>
-                    <div className="text-[10px] text-[var(--text-secondary)] truncate">
+                    <div className="text-[11.5px] text-[var(--text-secondary)] truncate">
                       {pillar.majorCard.uprightKeywords[0]}
                     </div>
                   </div>
@@ -192,18 +192,18 @@ export function AstroTarotBridgeSection({
                     alt={pillar.decanCard.name}
                     className="w-10 h-16 rounded object-cover border border-[var(--border-strong)] shrink-0" loading="lazy" decoding="async" />
                   <div className="min-w-0 space-y-0.5">
-                    <div className="text-[10px] text-[var(--text-muted)]">10° 旬度小牌</div>
+                    <div className="text-[11.5px] text-[var(--text-muted)]">10° 旬度小牌</div>
                     <div className="text-xs font-serif-editorial font-bold tone-cinnabar truncate">
                       {pillar.decanCard.name}
                     </div>
-                    <div className="text-[10px] text-[var(--text-secondary)] truncate">
+                    <div className="text-[11.5px] text-[var(--text-secondary)] truncate">
                       {pillar.titleZh}
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="text-[10.5px] text-[var(--text-muted)] flex items-center justify-between gap-2">
+              <div className="text-xs text-[var(--text-muted)] flex items-center justify-between gap-2">
                 <span>{pillar.decanLabel}</span>
                 {pillar.planetKey && (
                   <button
@@ -212,7 +212,7 @@ export function AstroTarotBridgeSection({
                       const found = planets.find((p) => p.key === pillar.planetKey);
                       if (found) onSelectPlanet(found);
                     }}
-                    className="text-[10.5px] font-semibold tone-gold hover:underline cursor-pointer"
+                    className="text-xs font-semibold tone-gold hover:underline cursor-pointer"
                   >
                     於星盤聚焦 ↗
                   </button>
@@ -231,7 +231,7 @@ export function AstroTarotBridgeSection({
             近期塔羅抽牌 × 本命星盤即時共振投影
           </div>
           {tarotSpreadReport && (
-            <span className="pill-cinnabar text-[10.5px] font-semibold px-2 py-0.5">
+            <span className="pill-cinnabar text-xs font-semibold px-2 py-0.5">
               {tarotSpreadReport.resonanceLabel} · {tarotSpreadReport.resonanceScore}%
             </span>
           )}
@@ -254,7 +254,7 @@ export function AstroTarotBridgeSection({
                 {tarotSpreadReport.activatedHouses.slice(0, 4).map((h) => (
                   <span
                     key={h.house}
-                    className="tag-slip text-[10.5px] font-semibold"
+                    className="tag-slip text-xs font-semibold"
                   >
                     第 {h.house} 宮・{h.signZh}（{h.topic}）×{h.count}
                   </span>
@@ -280,11 +280,11 @@ export function AstroTarotBridgeSection({
                         {hit.positionTitle} · {hit.card.name}
                         {hit.isReversed ? "（逆位）" : ""}
                       </span>
-                      <span className="pill-gold text-[10px] font-mono px-1.5 py-0">
+                      <span className="pill-gold text-[11.5px] font-mono px-1.5 py-0">
                         {hit.resonanceWeight}%
                       </span>
                     </div>
-                    <div className="text-[10.5px] tone-gold font-semibold">
+                    <div className="text-xs tone-gold font-semibold">
                       {hit.attribution.astroLabel}
                     </div>
                     <p className="text-[11px] leading-[1.68] text-[var(--text-secondary)]">
@@ -345,7 +345,7 @@ export function AstroTarotBridgeSection({
                     <div className="text-xs font-bold text-[var(--text-main)] truncate">
                       {item.planetName} · {item.sign} {item.degree}°（第{item.house}宮）
                     </div>
-                    <div className="text-[10.5px] text-[var(--text-muted)] truncate">
+                    <div className="text-xs text-[var(--text-muted)] truncate">
                       大牌：{item.signMajorCard.name} ｜ 旬度：{item.decanCard.name}（{item.decan.chaldeanRulerZh}）
                     </div>
                   </div>
@@ -381,7 +381,7 @@ export function AstroTarotBridgeSection({
                 style={{ width: `${Math.max(8, es.natalPct)}%` }}
               />
             </div>
-            <div className="text-[10px] text-[var(--text-muted)] leading-snug">
+            <div className="text-[11.5px] text-[var(--text-muted)] leading-snug">
               {es.houseTriadLabel}
             </div>
           </div>

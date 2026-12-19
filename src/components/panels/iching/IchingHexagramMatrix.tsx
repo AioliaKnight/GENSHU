@@ -71,7 +71,7 @@ export function IchingHexagramMatrix({
         </span>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-[10.5px]">
+          <div className="inline-flex p-0.5 rounded-lg segmented-track gap-0.5 text-xs">
             <button
               type="button"
               onClick={() => setMatrixOrder("kingwen")}
@@ -142,7 +142,7 @@ export function IchingHexagramMatrix({
           <span className="font-serif-editorial font-bold text-[13px] text-[var(--text-main)] truncate">
             #{String(activeHex.kingWen).padStart(2, "0")} {activeHex.name}
           </span>
-          <span className="text-[10.5px] text-[var(--text-muted)] shrink-0 hidden sm:inline">
+          <span className="text-xs text-[var(--text-muted)] shrink-0 hidden sm:inline">
             上{activeHex.upperTrigram}下{activeHex.lowerTrigram}
           </span>
         </div>
@@ -162,7 +162,7 @@ export function IchingHexagramMatrix({
           <button
             type="button"
             onClick={() => setMobileExpanded((v) => !v)}
-            className="lg:hidden inline-flex items-center gap-0.5 px-2 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-[10.5px] font-bold text-[var(--text-main)] cursor-pointer shrink-0"
+            className="lg:hidden inline-flex items-center gap-0.5 px-2 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-xs font-bold text-[var(--text-main)] cursor-pointer shrink-0"
           >
             <span>{mobileExpanded ? "收合" : "全表"}</span>
             <ChevronDown
@@ -219,7 +219,7 @@ export function IchingHexagramMatrix({
                         #{String(h.kingWen).padStart(2, "0")} {h.name}
                       </span>
                     </div>
-                    <span className="text-[10.5px] text-[var(--text-muted)] shrink-0">
+                    <span className="text-xs text-[var(--text-muted)] shrink-0">
                       {h.upperTrigram}上{h.lowerTrigram}下 · {h.palace}宮
                     </span>
                   </div>
@@ -231,13 +231,13 @@ export function IchingHexagramMatrix({
                           className="text-[11.5px] font-serif-editorial leading-relaxed bg-[var(--bg-surface)]/70 px-2 py-1 rounded-md space-y-0.5"
                         >
                           <div className="tone-gold">{yh.text}</div>
-                          <div className="text-[10.5px] text-[var(--text-muted)]">
+                          <div className="text-xs text-[var(--text-muted)]">
                             《小象》：{yh.xiaoXiang}
                           </div>
                         </div>
                       ))}
                       {yaoHits.length > 2 && (
-                        <div className="text-[10px] text-[var(--text-muted)] pl-1">
+                        <div className="text-[11.5px] text-[var(--text-muted)] pl-1">
                           另有 {yaoHits.length - 2} 條符合爻辭⋯
                         </div>
                       )}
@@ -260,7 +260,7 @@ export function IchingHexagramMatrix({
                 }`}
                 title={`點擊選取第 ${h.kingWen} 卦 ${h.name}`}
               >
-                <div className="flex items-center justify-between text-[9.5px] sm:text-[10px] font-mono text-[var(--text-muted)]">
+                <div className="flex items-center justify-between text-[11.5px] sm:text-[11.5px] font-mono text-[var(--text-muted)]">
                   <span>#{String(h.kingWen).padStart(2, "0")}</span>
                   <span className="truncate">
                     {matrixOrder === "bagong"
@@ -274,7 +274,7 @@ export function IchingHexagramMatrix({
                 <div className="text-[11.5px] sm:text-[12.5px] font-serif-editorial font-bold text-[var(--text-main)] truncate">
                   {h.name}
                 </div>
-                <div className="text-[9.5px] sm:text-[10px] text-[var(--text-muted)] truncate hidden sm:block">
+                <div className="text-[11.5px] sm:text-[11.5px] text-[var(--text-muted)] truncate hidden sm:block">
                   {h.upperTrigram}上{h.lowerTrigram}下
                 </div>
               </button>

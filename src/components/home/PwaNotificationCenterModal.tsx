@@ -296,7 +296,7 @@ export function PwaNotificationCenterModal({
                 {isActive ? "每日推播已啟用" : "每日推播尚未開啟"}
               </span>
               <span
-                className={`text-[10px] font-bold px-2 py-0.5 rounded-[5px] whitespace-nowrap ${
+                className={`text-[11.5px] font-bold px-2 py-0.5 rounded-[5px] whitespace-nowrap ${
                   isActive
                     ? "pill-jade"
                     : permStatus === "denied"
@@ -351,7 +351,7 @@ export function PwaNotificationCenterModal({
           <span className="text-[11px] font-serif-editorial font-bold tracking-[0.06em] text-[var(--text-secondary)]">
             今日通知樣式預覽
           </span>
-          <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+          <span className="text-xs font-mono text-[var(--text-muted)]">
             即時依所選頻道生成
           </span>
         </div>
@@ -365,7 +365,7 @@ export function PwaNotificationCenterModal({
                 <span className="text-[12px] font-serif-editorial font-bold text-[var(--text-main)] truncate">
                   {preview.title}
                 </span>
-                <span className="text-[10px] font-mono text-[var(--text-muted)] shrink-0">
+                <span className="text-[11.5px] font-mono text-[var(--text-muted)] shrink-0">
                   {settings.morningTime || "08:00"}
                 </span>
               </div>
@@ -408,7 +408,7 @@ export function PwaNotificationCenterModal({
                       <span className="font-serif-editorial font-bold text-[13px] text-[var(--text-main)]">
                         {item.title}
                       </span>
-                      <span className="text-[10px] font-serif-editorial px-1.5 py-0.5 rounded-[4px] surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)] whitespace-nowrap">
+                      <span className="text-[11.5px] font-serif-editorial px-1.5 py-0.5 rounded-[4px] surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)] whitespace-nowrap">
                         {item.badge}
                       </span>
                     </div>

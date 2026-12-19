@@ -34,7 +34,7 @@ function MiniHexagramBars({
         const barColor = isYt ? "var(--accent-gold)" : "var(--accent-brand)";
         return (
           <div key={idx} className="flex items-center gap-1.5">
-            <span className="w-7 text-[10px] font-mono text-right text-[var(--text-muted)]">
+            <span className="w-7 text-[11.5px] font-mono text-right text-[var(--text-muted)]">
               {isYt ? activeLabel : `${idx + 1}爻`}
             </span>
             {isYang ? (
@@ -200,7 +200,7 @@ export function HeluoLishuStudioTab({
                 <span className="font-bold tone-gold">
                   先天元堂爻辭（{heluo.yuanTangLabel}）
                 </span>
-                <span className="px-1.5 py-0.5 rounded bg-[var(--bg-card)] text-[10px] font-semibold text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                <span className="px-1.5 py-0.5 rounded bg-[var(--bg-card)] text-[11.5px] font-semibold text-[var(--text-secondary)] border border-[var(--border-subtle)]">
                   判詞傾向：{heluo.xiantianYuanTangYaoCi.tendency}
                 </span>
               </div>
@@ -262,7 +262,7 @@ export function HeluoLishuStudioTab({
                 <span className="font-bold text-[var(--accent-brand)]">
                   後天起運元堂爻辭（{heluo.houtianYuanTangLabel}）
                 </span>
-                <span className="px-1.5 py-0.5 rounded bg-[var(--bg-card)] text-[10px] font-semibold text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                <span className="px-1.5 py-0.5 rounded bg-[var(--bg-card)] text-[11.5px] font-semibold text-[var(--text-secondary)] border border-[var(--border-subtle)]">
                   判詞傾向：{heluo.houtianYuanTangYaoCi.tendency}
                 </span>
               </div>
@@ -379,7 +379,7 @@ export function HeluoLishuStudioTab({
                 <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] p-2.5 space-y-1">
                   <div className="flex items-center justify-between gap-2 text-[11px]">
                     <span className="font-bold tone-gold">流年當值爻辭</span>
-                    <span className="text-[10px] font-semibold text-[var(--text-muted)]">
+                    <span className="text-[11.5px] font-semibold text-[var(--text-muted)]">
                       傾向：{activeLiuNian.activeYaoCi.tendency}
                     </span>
                   </div>
@@ -451,13 +451,13 @@ export function HeluoLishuStudioTab({
                           : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--border-strong)]"
                       }`}
                     >
-                      <div className="text-[10px] font-mono text-[var(--text-muted)]">
+                      <div className="text-[11.5px] font-mono text-[var(--text-muted)]">
                         {m.monthName}·{m.monthBranch}
                       </div>
                       <div className="text-[11px] font-bold text-[var(--text-main)] truncate">
                         {m.hexagram.name}
                       </div>
-                      <div className="text-[9.5px] text-[var(--text-secondary)]">
+                      <div className="text-[11.5px] text-[var(--text-secondary)]">
                         {m.activeLineLabel} · {m.guaQiState}
                       </div>
                     </button>
@@ -512,7 +512,7 @@ export function HeluoLishuStudioTab({
                   : "border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] hover:border-[var(--border-strong)]"
               }`}
             >
-              <div className="flex items-center justify-between gap-1 text-[10px]">
+              <div className="flex items-center justify-between gap-1 text-[11.5px]">
                 <span
                   className={
                     step.phase === "xiantian"
@@ -530,13 +530,13 @@ export function HeluoLishuStudioTab({
               <div className="font-bold text-xs text-[var(--text-main)]">
                 {step.hexagramName} · {step.lineLabel}
               </div>
-              <div className="text-[10.5px] font-mono text-[var(--text-secondary)]">
+              <div className="text-xs font-mono text-[var(--text-secondary)]">
                 {step.startAge}–{step.endAge} 歲
               </div>
-              <div className="text-[10px] font-mono text-[var(--text-muted)]">
+              <div className="text-[11.5px] font-mono text-[var(--text-muted)]">
                 {step.startYear}–{step.endYear}
               </div>
-              <div className="text-[10px] text-[var(--text-secondary)] line-clamp-2 pt-0.5 border-t border-[var(--border-subtle)]/60">
+              <div className="text-[11.5px] text-[var(--text-secondary)] line-clamp-2 pt-0.5 border-t border-[var(--border-subtle)]/60">
                 {step.yaoCi.text}
               </div>
             </button>
@@ -571,15 +571,15 @@ export function HeluoLishuStudioTab({
                     key={p.pillarLabel}
                     className="rounded-lg bg-[var(--bg-card-elevated)] p-2.5 text-center space-y-1"
                   >
-                    <div className="text-[10.5px] text-[var(--text-muted)]">{p.pillarLabel}</div>
+                    <div className="text-xs text-[var(--text-muted)]">{p.pillarLabel}</div>
                     <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                       {p.stem}
                       {p.branch}
                     </div>
-                    <div className="text-[10.5px] font-mono text-[var(--text-secondary)]">
+                    <div className="text-xs font-mono text-[var(--text-secondary)]">
                       干：{p.stemNum}（{p.stemPolarity === "odd" ? "天" : "地"}）
                     </div>
-                    <div className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                    <div className="text-xs font-mono text-[var(--text-muted)]">
                       支：奇{p.branchOdd} / 偶{p.branchEven}
                     </div>
                   </div>
@@ -627,7 +627,7 @@ export function HeluoLishuStudioTab({
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-bold text-[var(--text-main)]">{rule.title}</span>
-                    <span className="text-[10.5px] text-[var(--text-muted)]">{rule.chapter}</span>
+                    <span className="text-xs text-[var(--text-muted)]">{rule.chapter}</span>
                   </div>
                   <p className="font-serif-editorial text-[11.5px] text-[var(--accent-brand)]">
                     「{rule.classicalQuote}」

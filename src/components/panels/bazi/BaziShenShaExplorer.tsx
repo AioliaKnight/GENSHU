@@ -363,7 +363,7 @@ export function BaziShenShaExplorer({
                 {activeTargetYear} {annualInfo.ganZhi}年・流年動態神煞引動
               </span>
             </div>
-            <span className="text-[10.5px] text-[var(--text-muted)]">
+            <span className="text-xs text-[var(--text-muted)]">
               以流年支「{annualInfo.zhi}」對照本命即時檢索・點擊查看年度詳解
             </span>
           </div>
@@ -384,7 +384,7 @@ export function BaziShenShaExplorer({
                 >
                   <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${getCategoryDot(hit.category)}`} />
                   <span className="text-[var(--text-main)]">{hit.name}</span>
-                  <span className="text-[10px] font-normal text-[var(--text-muted)] hidden sm:inline">
+                  <span className="text-[11.5px] font-normal text-[var(--text-muted)] hidden sm:inline">
                     · {hit.triggerBasis}
                   </span>
                 </button>
@@ -419,7 +419,7 @@ export function BaziShenShaExplorer({
                 }`}
               >
                 <span>{f.key === "all" && viewMode === "canon56" ? `全部 ${TOTAL_SHENSHA_COUNT} 典籍` : f.label}</span>
-                <span className="font-mono text-[10px] opacity-80">({count})</span>
+                <span className="font-mono text-[11.5px] opacity-80">({count})</span>
               </button>
             );
           })}
@@ -473,10 +473,10 @@ export function BaziShenShaExplorer({
                           {col.ganZhi ? `・${col.ganZhi}` : ""}
                         </span>
                         {meta && (
-                          <span className="block text-[10px] text-[var(--text-muted)]">{meta.role}</span>
+                          <span className="block text-[11.5px] text-[var(--text-muted)]">{meta.role}</span>
                         )}
                       </div>
-                      <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--bg-muted)] text-[var(--text-muted)] shrink-0">
+                      <span className="font-mono text-[11.5px] px-1.5 py-0.5 rounded bg-[var(--bg-muted)] text-[var(--text-muted)] shrink-0">
                         {col.stars.length} 顆
                       </span>
                     </div>
@@ -505,7 +505,7 @@ export function BaziShenShaExplorer({
                         })}
                       </div>
                     ) : (
-                      <div className="text-[10.5px] text-[var(--text-muted)] py-1">
+                      <div className="text-xs text-[var(--text-muted)] py-1">
                         {normalizedQuery || domainFilter !== "all" ? "此篩選條件下無命中" : "清純無雜煞"}
                       </div>
                     )}
@@ -533,11 +533,11 @@ export function BaziShenShaExplorer({
                     <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${getCategoryDot(item.canon?.category)}`} />
                     <span className="text-[var(--text-main)]">{item.name}</span>
                     {item.pillars.length > 0 ? (
-                      <span className="text-[10px] font-mono px-1 py-0.5 rounded bg-[var(--bg-muted)] text-[var(--text-muted)]">
+                      <span className="text-[11.5px] font-mono px-1 py-0.5 rounded bg-[var(--bg-muted)] text-[var(--text-muted)]">
                         {item.pillars.map(shortPillar).join("·")}
                       </span>
                     ) : (
-                      <span className="text-[10px] text-[var(--text-muted)]">典籍</span>
+                      <span className="text-[11.5px] text-[var(--text-muted)]">典籍</span>
                     )}
                   </button>
                 );
@@ -552,7 +552,7 @@ export function BaziShenShaExplorer({
           )}
 
           {/* Compact Legend Strip */}
-          <div className="flex items-center gap-3 flex-wrap pt-1 text-[10.5px] text-[var(--text-muted)]">
+          <div className="flex items-center gap-3 flex-wrap pt-1 text-xs text-[var(--text-muted)]">
             <span className="inline-flex items-center gap-1">
               <span className="w-2 h-2 rounded-full bg-[var(--accent-jade)]" />
               吉神護佑
@@ -631,14 +631,14 @@ export function BaziShenShaExplorer({
                           <div className="text-[11.5px] font-bold tone-gold">
                             ▸ {m.pillar}實盤意涵：{m.meaning}
                           </div>
-                          <span className={`tag-slip text-[10px] font-bold ${tagClass}`}>
+                          <span className={`tag-slip text-[11.5px] font-bold ${tagClass}`}>
                             {contextual.verdictTag}
                           </span>
                         </div>
                         <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
                           {contextual.body}
                         </p>
-                        <p className="text-[10.5px] text-[var(--text-muted)] leading-relaxed">
+                        <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                           {getShenShaPillarGuidance(m.pillar)}
                         </p>
                       </div>
@@ -663,7 +663,7 @@ export function BaziShenShaExplorer({
               {/* Exact Deterministic Rule & Classical Verse */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div className="rounded-xl px-3 py-2.5 surface-card border border-[var(--border-subtle)]/80 space-y-1">
-                  <div className="text-[10.5px] font-bold tone-indigo flex items-center gap-1">
+                  <div className="text-xs font-bold tone-indigo flex items-center gap-1">
                     <Compass className="w-3 h-3" />
                     正統起例查法
                   </div>

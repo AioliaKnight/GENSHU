@@ -84,7 +84,7 @@ export function AstroPatternsAndProfectionCard({
                     <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                       {pt.type}（{pt.enName}）
                     </span>
-                    <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-bold ${pillCls}`}>
+                    <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${pillCls}`}>
                       {pt.planets.join(" · ")}
                     </span>
                   </div>
@@ -128,7 +128,7 @@ export function AstroPatternsAndProfectionCard({
                   <span className="font-serif-editorial font-bold text-sm tone-indigo">
                     {yg.nameZh}
                   </span>
-                  <span className="px-2 py-0.5 rounded-full pill-gold text-[10.5px] font-bold">
+                  <span className="px-2 py-0.5 rounded-full pill-gold text-xs font-bold">
                     {yg.category}
                   </span>
                 </div>
@@ -168,12 +168,12 @@ export function AstroPatternsAndProfectionCard({
             >
               <div className="flex items-center justify-between text-[11px]">
                 <span className="font-mono font-bold text-[var(--text-main)]">{item.year}</span>
-                <span className="text-[10.5px] text-[var(--text-muted)]">{item.age} 歲</span>
+                <span className="text-xs text-[var(--text-muted)]">{item.age} 歲</span>
               </div>
               <div className="font-serif-editorial font-bold text-xs tone-gold mt-1">
                 第 {item.house} 宮・{item.sign}
               </div>
-              <div className="text-[10.5px] text-[var(--text-muted)] mt-0.5">
+              <div className="text-xs text-[var(--text-muted)] mt-0.5">
                 年主星：{item.timeLord}
               </div>
             </button>
