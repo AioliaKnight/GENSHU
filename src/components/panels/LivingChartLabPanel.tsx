@@ -740,7 +740,7 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                 03 · 準度校準與結構診斷
               </div>
               <p className="text-[11.5px] text-[var(--text-muted)]">
-                透過 40 題情境選擇題與本命結構檢核，拉高六維後驗模型精準度。
+                透過 40 題情境選擇題與本命結構檢核，讓六維活盤更貼近你的真實狀態。
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl segmented-track">

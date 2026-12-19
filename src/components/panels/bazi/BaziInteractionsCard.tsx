@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import type { BaziResult } from "@/lib/types";
+import { getTransitTensionProfile } from "@/lib/data/siteWideLexiconDB";
 import {
   analyzeBaziBranchInteractions,
   buildAdjacentShichenPreviews,
@@ -42,7 +43,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
 
   return (
     <section
-      aria-label="四柱地支刑沖會合、流年逐柱碰撞與相鄰時辰對照"
+      aria-label="四柱地支互動強弱、流年生活引動與相鄰時辰對照"
       className="surface-card rounded-xl p-5 sm:p-6 space-y-4"
     >
       {/* Header + 3-Tab Segmented Toggle */}
@@ -53,7 +54,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
           </div>
           <h3 className="font-serif-editorial font-bold text-base sm:text-lg text-[var(--text-main)] flex items-center gap-2">
             <GitCompare className="w-4 h-4 tone-brand shrink-0" />
-            四柱刑沖定級 × 流年逐柱碰撞 × 相鄰時辰對照
+            四柱互動強弱 × 流年生活引動 × 相鄰時辰對照
           </h3>
         </div>
 
@@ -80,7 +81,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
             }`}
           >
             <Calendar className="w-3.5 h-3.5" />
-            流年逐柱碰撞
+            流年生活引動
           </button>
           <button
             type="button"
@@ -103,7 +104,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
           白話怎麼看：
         </strong>
         {view === "interactions"
-          ? "「合」代表容易串聯與緩衝，「沖、刑」代表生活裡容易反覆拉扯或推著你改變的地方。L1 屬於有緩衝的小摩擦、L2 代表有感調整、L3 則是需要提前留備案的核心課題。"
+          ? "「合」代表容易串聯與緩衝，「沖、刑」代表生活裡容易反覆拉扯或推著你改變的地方。「微幅波動」是有緩衝的小插曲，「變動提醒」代表有感調整、預留彈性即可，「轉折高峰」則是值得提前備案的關鍵分水嶺。"
           : view === "transit"
           ? "這裡把「今年流年」和「你的本命四柱」分開比對，只抓真正被今年點燃的柱位——年柱看大環境長輩、月柱看職場事業、日柱看親密關係與住居、時柱看作品與後輩。"
           : "若出生時間剛好落在兩小時交界（或跨真太陽時邊界），切換相鄰時辰可直接確認命盤核心性格與晚年走勢是否跟著改道。"}
@@ -118,7 +119,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-[11px] font-bold tone-brand inline-flex items-center gap-1">
                   <ShieldAlert className="w-3.5 h-3.5" />
-                  3 級衝突定級總覽
+                  原局互動強度總覽
                 </span>
                 <span
                   className={`tag-slip text-[11.5px] font-bold ${
@@ -129,7 +130,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                         : "pill-jade"
                   }`}
                 >
-                  最高第 {report.severitySummary.maxLevel} 級
+                  {getTransitTensionProfile(report.severitySummary.maxLevel).badgeLabel} · {getTransitTensionProfile(report.severitySummary.maxLevel).shortLabel}
                 </span>
               </div>
               <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
@@ -137,14 +138,23 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
               </p>
             </div>
             <div className="flex items-center gap-2 text-[11px] font-mono shrink-0">
-              <span className="px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
-                L1 輕微 {report.severitySummary.level1Count}
+              <span
+                title="輕微摩擦・有緩衝，日常多半只是小插曲"
+                className="px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
+              >
+                微幅波動 {report.severitySummary.level1Count}
               </span>
-              <span className="px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
-                L2 中度 {report.severitySummary.level2Count}
+              <span
+                title="中度變動・留好緩衝，生活裡會有感需要微調"
+                className="px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
+              >
+                變動提醒 {report.severitySummary.level2Count}
               </span>
-              <span className="px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-main)] font-bold">
-                L3 嚴重 {report.severitySummary.level3Count}
+              <span
+                title="高度變動・提前備案，適合主動取捨的關鍵課題"
+                className="px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-main)] font-bold"
+              >
+                轉折高峰 {report.severitySummary.level3Count}
               </span>
             </div>
           </div>
@@ -278,7 +288,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
             <div className="space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
-                  {selectedYear} 流年（{transitReport.transitGanZhi}）× 原局逐柱碰撞矩陣
+                  {selectedYear} 流年（{transitReport.transitGanZhi}）× 本命四柱感應矩陣
                 </span>
                 <span className="tag-slip pill-gold text-xs font-bold">
                   流年十神・{transitReport.transitTenGod}
@@ -292,11 +302,11 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                         : "pill-jade"
                   }`}
                 >
-                  L{transitReport.severityLevel} {transitReport.severityLabel}
+                  {getTransitTensionProfile(transitReport.severityLevel).badgeLabel} · {getTransitTensionProfile(transitReport.severityLevel).shortLabel}
                 </span>
               </div>
               <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                核心引動：{transitReport.primaryTrigger}。此表嚴格隔離原局自沖，僅呈現該流年對各柱的直接干支碰撞，避免跨柱誤判。
+                核心引動：{transitReport.primaryTrigger}。{getTransitTensionProfile(transitReport.severityLevel).plainExplain}
               </p>
             </div>
 
@@ -361,7 +371,7 @@ export function BaziInteractionsCard({ bazi, targetYear }: BaziInteractionsCardP
                       </div>
                     ) : (
                       <span className="text-[11px] font-mono text-[var(--text-muted)]">
-                        無直接碰撞
+                        平順無干擾
                       </span>
                     )}
                   </div>

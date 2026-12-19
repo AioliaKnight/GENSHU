@@ -1,4 +1,5 @@
 import { fnv1a32 } from "../utils/mathCore";
+import { getTransitTensionProfile } from "../data/siteWideLexiconDB";
 import { SIXTY_JIAZI_DB } from "../data/baziSixtyJiazi";
 import {
   buildAnnualTakeawayVernacular,
@@ -411,9 +412,9 @@ export function buildMasterSynthesis(params: {
       plainReason:
         annualCollision.severityLevel >= 2
           ? pickPhrase(`${synthSeed}-ax-tim-h`, [
-              `大運【${currentDaYun?.ganZhi || "本命"}】交會 ${targetYear}【${annualGZ}】（碰撞 L${annualCollision.severityLevel}），是容易出現具體事件與轉折的啟動年，主動調整職務、作息或合作條件最有利。`,
+              `大運【${currentDaYun?.ganZhi || "本命"}】交會 ${targetYear}【${annualGZ}】（${getTransitTensionProfile(annualCollision.severityLevel).badgeLabel}），是容易出現具體事件與轉折的啟動年，主動調整職務、作息或合作條件最有利。`,
               `今年流年【${annualGanTenGod}】直接觸動原局關鍵柱位，與其被動等變化上門，不如趁早預留緩衝、自己掌握換軌節奏。`,
-              `${targetYear} 年天時動能鮮明（L${annualCollision.severityLevel} 碰撞），變動背後藏著升級窗口，提前做好備案就能化阻力為推力。`,
+              `${targetYear} 年天時動能鮮明（${getTransitTensionProfile(annualCollision.severityLevel).plainTitle}），變動背後藏著升級窗口，提前做好備案就能化阻力為推力。`,
             ])
           : pickPhrase(`${synthSeed}-ax-tim-n`, [
               `大運【${currentDaYun?.ganZhi || "本命"}】配 ${targetYear}【${annualGZ}】屬於少有突發硬沖的累積年，最適合按部就班把重要計畫推進落地。`,
@@ -497,7 +498,7 @@ export function buildMasterSynthesis(params: {
       : `值年【${taiSuiGeneral}】太歲平順無沖`,
     `紫微流年命宮行至【${ziwei.targetYearInfo.yearlyPalace}】（壓力 ${pressureScore}/100${ziwei.targetYearInfo.yearlyMutagens.length ? `・${ziwei.targetYearInfo.yearlyMutagens.slice(0, 2).join("／")}` : ""}${topOverlay ? `・三代疊宮【${topOverlay.palaceName}${topOverlay.severity}】` : ""}）`,
     ...(annualCollision.severityLevel >= 2
-      ? [`八字流年逐柱碰撞鎖定【${annualCollision.primaryTrigger}】（L${annualCollision.severityLevel} ${annualCollision.severityLabel}）`]
+      ? [`八字流年感應鎖定【${annualCollision.primaryTrigger}】（${getTransitTensionProfile(annualCollision.severityLevel).plainTitle}）`]
       : []),
   ];
   if (annualProfection) {
@@ -1341,7 +1342,7 @@ export function buildMasterSynthesis(params: {
             `今年 ${annualGZ} 直接引動原局關鍵柱位（${annualCollision.primaryTrigger}），${
               dayHasTension ? "生活作息、居住環境或親密關係" : "職場角色、合作條件或人生規劃"
             }特別容易出現「非調整不可」的轉折時刻；主動換軌阻力會小很多。`,
-            `流年碰撞鎖定【${annualCollision.primaryTrigger}】（L${annualCollision.severityLevel}），代表 ${
+            `今年歲運感應鎖定【${annualCollision.primaryTrigger}】（${getTransitTensionProfile(annualCollision.severityLevel).badgeLabel}），代表 ${
               dayHasTension ? "家庭與伴侶節奏" : "事業平台與外部合作"
             }將在今年迎來清晰的分水嶺，提前留好備案最從容。`,
             `對 ${dm.gan}${dm.element}盤而言，今年最關鍵的翻頁點就在「${annualCollision.primaryTrigger}」，順勢做出取捨比維持現狀更省力。`,
@@ -1395,15 +1396,15 @@ export function buildMasterSynthesis(params: {
       },
       {
         key: "annualCollision",
-        label: "流年碰撞（今年哪裡最有感）",
+        label: "流年變動（今年哪裡最有感）",
         yourChartValue:
           annualCollision.severityLevel >= 2
-            ? `${targetYear} ${annualGZ}・L${annualCollision.severityLevel}（${annualCollision.primaryTrigger}）`
+            ? `${targetYear} ${annualGZ}・${getTransitTensionProfile(annualCollision.severityLevel).badgeLabel}（${annualCollision.primaryTrigger}）`
             : `${targetYear} ${annualGZ}・${annualGanTenGod}平順推進`,
         plainMeaning:
           annualCollision.severityLevel >= 2
-            ? "所謂「沖、刑、伏吟」白話就是外部時間把原本靜止的結構推了一把，讓原本藏著的議題浮上檯面，是變化與重組的催化劑。"
-            : "今年流年對原局沒有劇烈硬沖，代表外界較少突發變數逼你改道，主動權掌握在自己手裡。",
+            ? `「${getTransitTensionProfile(annualCollision.severityLevel).badgeLabel}」白話就是外部時間把原本靜止的生活節奏推了一把（古稱沖、刑、伏吟），讓原本藏著的議題浮上檯面，是提醒你順勢調整與重組的催化劑，並非壞事。`
+            : "今年流年對本命盤互動溫和，代表外界較少突發變數逼你改道，主動權掌握在自己手裡。",
         dailyTip: `今年核心課題在「${annualPlainScene.scene}」，記得落實：${annualPlainScene.advice}。`,
       },
       {

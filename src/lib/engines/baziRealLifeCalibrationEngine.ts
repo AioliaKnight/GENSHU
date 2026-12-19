@@ -1,4 +1,5 @@
 import { fnv1a32 } from "../utils/mathCore";
+import { getTransitTensionProfile } from "../data/siteWideLexiconDB";
 import type {
   BaziResult,
   ElementName,
@@ -539,7 +540,7 @@ export function buildRealLifeCalibrationReport(params: {
   if (minPct <= 6) triggerReasons.push(`${minEl}氣極弱（${Math.round(minPct)}%）`);
   if (owlStealsFood) triggerReasons.push("流年見偏印逢食神，易思慮過重");
   if (annualCollision.severityLevel >= 2) {
-    triggerReasons.push(`流年觸發 L${annualCollision.severityLevel} 碰撞（${annualCollision.primaryTrigger}）`);
+    triggerReasons.push(`流年觸發${getTransitTensionProfile(annualCollision.severityLevel).badgeLabel}（${annualCollision.primaryTrigger}）`);
   }
   if (ziwei.targetYearInfo.pressureScore >= 65) {
     triggerReasons.push(`紫微流年壓力偏高（${ziwei.targetYearInfo.pressureScore}/100）`);
@@ -653,7 +654,7 @@ export function buildRealLifeCalibrationReport(params: {
     keyPitfall = pickEditorial(`${chartSeed}-mp-2`, [
       `${dmTag}最容易踩的坑是「覺得對方應該要懂我，不講明白卻默默累積不滿」。`,
       `日支 ${dayP.zhi} 在工作忙碌時易把情緒帶回家，需提防為了省事直接替對方做決定而引發隱性反彈。`,
-      `夫妻宮【${spouseStarLabel}】最常起摩擦的地方往往不是原則大事，而是生活細節與消費習慣長期沒對齊。`,
+      `夫妻宮【${spouseStarLabel}】最常起摩擦的地方往往落在生活細節與消費習慣長期沒對齊，反倒少在原則大事。`,
     ]);
     bestAction = pickEditorial(`${chartSeed}-ma-2`, [
       `針對日柱 ${dayP.ganZhi} 的磨合步調，每季找一次平靜的時間盤點彼此需求與共同開銷，用具體協調取代暗中猜測。`,
@@ -698,13 +699,13 @@ export function buildRealLifeCalibrationReport(params: {
   const dyTag = currentDaYun ? `大運【${currentDaYun.ganZhi}】` : "現行大運";
   const antiDramaNote = isCalmBaselineYear
     ? pickEditorial(`${chartSeed}-ad-calm`, [
-        `${targetYear}（${annualGanZhi}）在 ${dyTag} 下屬於「平順日常基準年」——八字未見劇烈 L2/L3 硬沖、紫微三代亦無高壓疊忌，變化多來自日常累積與自主選擇，專心顧好本業、現金流與作息就是最穩的贏法。`,
+        `${targetYear}（${annualGanZhi}）在 ${dyTag} 下屬於「平順日常基準年」——八字未見明顯變動或劇烈沖擊、紫微亦無高壓疊宮，變化多來自日常累積與自主選擇，專心顧好本業、現金流與作息就是最穩的贏法。`,
         `對 ${dmTag} 而言，${targetYear} 年沒有突發硬沖干擾，整體屬可控的常態推進期；不必替自己腦補戲劇化危機，把注意力放在「${topDomLabel}」的穩健優化最划算。`,
         `${targetYear}（${annualGanZhi}・${annualGanTenGod}）外部噪音偏低，主動權掌握在你手裡，按部就班守住健康節律與核心產出就能穩步拉開差距。`,
       ])
     : pickEditorial(`${chartSeed}-ad-act`, [
-        `${targetYear}（${annualGanZhi}）在 ${dyTag} 交會處確有明確歲運引動（八字 L${annualCollision.severityLevel}${hasHighOverlay ? " × 紫微高壓疊忌" : ""}），建議優先針對「${topDomLabel}」提前做現實預案，其餘未上榜領域維持平常心即可。`,
-        `今年對 ${dmTag} 並非純然平淡之年（碰撞 L${annualCollision.severityLevel}），能量最集中在「${topDomLabel}」；提前留好時間與財務緩衝，就能把外在變動轉成主動換軌的契機。`,
+        `${targetYear}（${annualGanZhi}）在 ${dyTag} 交會處確有明確歲運引動（八字${getTransitTensionProfile(annualCollision.severityLevel).badgeLabel}${hasHighOverlay ? " × 紫微高壓疊忌" : ""}），建議優先針對「${topDomLabel}」提前做現實預案，其餘未上榜領域維持平常心即可。`,
+        `今年對 ${dmTag} 屬於有感調整之年（${getTransitTensionProfile(annualCollision.severityLevel).plainTitle}），能量最集中在「${topDomLabel}」；提前留好時間與財務緩衝，就能把外在變動轉成主動換軌的契機。`,
         `${targetYear}（${annualGanZhi}）觸發明確現實事件訊號，重點聚焦在排名前列的「${topDomLabel}」，把關鍵決定做在前頭，其餘雜訊不必過度放大。`,
       ]);
 

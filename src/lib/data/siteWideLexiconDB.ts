@@ -62,7 +62,7 @@ export const LIVING_CEREMONIAL_OPENINGS: Record<LivingLabTabKey, readonly string
     "把焦點從眼前的瑣事抽離片刻，對照本命底色與近期節氣的真實交會點。",
     "今日開盤前先問自己一件事：接下來一週，你最想把主力押在哪個目標上？",
     "順著三十天預測窗口往遠處看，把力氣留在勝率最高的那幾個轉折日。",
-    "以十脈先驗作底圖、以你的實測體感為校準尺，讀懂當下最省力的步調。",
+    "以十脈本命作底圖、以你的實測體感為校準尺，讀懂當下最省力的步調。",
   ],
   pulse: [
     "用十五秒如實記錄此刻狀態，每一次誠實打卡都會讓明天的預測更貼近你。",
@@ -125,10 +125,10 @@ export const LIVING_RHYTHM_SIGNALS = {
 
 export const LIVING_GUARDRAIL_NOTES = {
   "cold-start": [
-    "低樣本階段的進階因果圖表屬先驗推演預覽，請把它當成覺察靈感來源，隨著累積打卡日數準度會持續收斂。",
+    "初建檔階段的進階圖表屬於本命底圖預覽，請先當成生活覺察參考，隨著每日打卡累積，個人準度會持續提升。",
     "目前尚未累積足夠的個人實測點，盤面呈現的是十脈先天基準線；完成心理選擇題與前三天打卡後會顯著貼近你。",
-    "冷啟動期間系統嚴格限制過度外推，重大決定請以自身現實條件為主，並透過每日 15 秒打卡協助模型對焦。",
-    "此刻處於基準建檔期，所有趨勢線皆誠實標示為先驗估算，待樣本進入暖身期後將逐步解鎖個人化誤差護欄。",
+    "初建檔期間系統刻意保持保守推估，重大決定請以自身現實條件為主，透過每日 15 秒打卡就能幫模型快速對焦。",
+    "此刻處於基準建檔期，所有趨勢線皆誠實標示為先天推估，待累積 3 天實測後將逐步解鎖個人化提醒。",
     "先將今日結果視為一張初版草圖，你每次真實的體感回饋都會把這張地圖修得更精細。",
   ],
   warming: [
@@ -221,3 +221,113 @@ export const ELEMENTAL_DAILY_CUES: Record<ElementName, readonly string[]> = {
     "遇到僵局時不必硬撞正門，先觀察局勢縫隙再以小步試探打開新局面。",
   ],
 };
+
+// ═══════════════════════════════════════════════════════════════════════════
+// 7. 白話互動強度分級（包裝原本的 L1 / L2 / L3 碰撞術語，附帶白話解釋與行動提示）
+// ═══════════════════════════════════════════════════════════════════════════
+
+export interface TransitTensionProfile {
+  level: 1 | 2 | 3;
+  /** 簡短膠囊標籤（取代 L1/L2/L3 碰撞） */
+  badgeLabel: string;
+  /** 兩字至四字輕量標籤 */
+  shortLabel: string;
+  /** 完整定級副標 */
+  plainTitle: string;
+  /** 一般人秒懂的白話說明 */
+  plainExplain: string;
+  /** 具體可執行的生活應對提示 */
+  actionHint: string;
+}
+
+export const TRANSIT_TENSION_PROFILES: Record<1 | 2 | 3, TransitTensionProfile> = {
+  1: {
+    level: 1,
+    badgeLabel: "微幅波動",
+    shortLabel: "輕微提醒",
+    plainTitle: "輕微摩擦・有緩衝",
+    plainExplain:
+      "這段時間的干支互動幅度很小，生活裡頂多出現些許行程微調或小插曲，照原定步調推進即可。",
+    actionHint: "維持日常節奏，不必過度解讀。",
+  },
+  2: {
+    level: 2,
+    badgeLabel: "變動提醒",
+    shortLabel: "有感調整",
+    plainTitle: "中度變動・留好緩衝",
+    plainExplain:
+      "流日或流年的干支正好觸動你的本命柱位，容易出現計畫改期、溝通預期落差，或內心想主動調整現況的感覺；這是提醒你順勢微調的訊號，並非壞事。",
+    actionHint: "重要決定預留緩衝時間，遇到臨時改動先冷靜評估再回應。",
+  },
+  3: {
+    level: 3,
+    badgeLabel: "轉折高峰",
+    shortLabel: "核心轉折",
+    plainTitle: "高度變動・提前備案",
+    plainExplain:
+      "外在時間節點強力引動原局核心柱位，容易讓累積已久的議題浮上檯面，是適合主動取捨、重組規則的關鍵分水嶺。",
+    actionHint: "提前備妥時間、財務與溝通備案，主動調整比被動硬撐省力許多。",
+  },
+};
+
+export function getTransitTensionProfile(level: number): TransitTensionProfile {
+  if (level >= 3) return TRANSIT_TENSION_PROFILES[3];
+  if (level >= 2) return TRANSIT_TENSION_PROFILES[2];
+  return TRANSIT_TENSION_PROFILES[1];
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// 8. 全站白話名詞小字典（活盤與命盤常見術語一鍵釋義）
+// ═══════════════════════════════════════════════════════════════════════════
+
+export interface PlainTermEntry {
+  key: string;
+  term: string;
+  shortTag: string;
+  plainExplain: string;
+}
+
+export const PLAIN_TERM_GLOSSARY: readonly PlainTermEntry[] = [
+  {
+    key: "change-alert",
+    term: "變動提醒（中度感應）",
+    shortTag: "流日／流年節奏",
+    plainExplain:
+      "代表這天或這年的時間干支正好碰觸到你的命盤柱位，容易有行程改動、想法翻新或溝通磨合，提醒你預留緩衝即可，無須緊張。",
+  },
+  {
+    key: "turning-peak",
+    term: "轉折高峰（高度感應）",
+    shortTag: "關鍵分水嶺",
+    plainExplain:
+      "代表時間能量集中引動核心宮位，適合把拖延已久的選擇攤開處理；提前做好備案就能把阻力轉成升級推力。",
+  },
+  {
+    key: "daily-ganzhi",
+    term: "流日干支",
+    shortTag: "當日時間座標",
+    plainExplain:
+      "每天對應一組天干地支（例如甲午日），就像當天的天氣氣壓，與你的本命盤交互作用後決定今日順風或需要留白。",
+  },
+  {
+    key: "multi-resonance",
+    term: "多維同步率",
+    shortTag: "跨體系共識",
+    plainExplain:
+      "代表八字、紫微、西洋占星與個人實測節律在同一天指向相同趨勢的程度；數值越高，代表當天體感越明確。",
+  },
+  {
+    key: "natal-baseline",
+    term: "本命底圖 vs 測後校準",
+    shortTag: "靜態到動態",
+    plainExplain:
+      "「本命底圖」是依出生時間推算的先天傾向；「測後校準」則是融入你的心理作答與每日打卡後，真正貼近你現況的動態修正結果。",
+  },
+  {
+    key: "xiyong-jishen",
+    term: "喜用神與忌神",
+    shortTag: "充電座與耗電區",
+    plainExplain:
+      "「喜用」是讓你越做越順手、能幫你回血的五行環境與行事方式；「忌神」則是容易讓你內耗卡關的場景，避開或降噪即可。",
+  },
+] as const;

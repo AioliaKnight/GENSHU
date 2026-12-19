@@ -74,7 +74,7 @@ export function LivingChartPsychSuiteCard({
     {
       id: "ocean",
       title: "IPIP 五大人格",
-      subtitle: "15 題行為傾向・拉高貝氏後驗準度",
+      subtitle: "15 題行為傾向・讓活盤更貼近真實性格",
       done: evalResult.ocean.completedCount,
       total: evalResult.ocean.totalCount,
       icon: Sparkles,

@@ -746,11 +746,11 @@ export function evaluatePsychometricSuite(
     },
     synthesisHeadline:
       answeredTotal === 0
-        ? "尚未啟動心理測評校準（目前使用先天十脈先驗基準）"
+        ? "尚未啟動心理測評校準（目前使用本命十脈底圖）"
         : `${oceanArchetype.title} × ${topJung.code} ${topJung.title} × ${decArchetype.title}`,
     synthesisBody:
       answeredTotal === 0
-        ? "透過下方三套情境問答（免拖拉滑桿），系統將以 IRT 貝氏後驗估計自動把你的心理特質融合進活盤 3D 軌道模型。"
-        : `已完成 ${answeredTotal}/${totalQuestions} 題校準（Fisher 資訊增益 ${fisherInformationTotal.toFixed(1)}，精度提升 +${precisionGainPct}%），你的心理特質向量已自動同步至活盤貝氏後驗引擎。`,
+        ? "透過下方三套情境問答（免拖拉滑桿），系統會把你的真實性格與決策習慣融合進活盤 3D 軌道模型。"
+        : `已完成 ${answeredTotal}/${totalQuestions} 題校準（辨識度增益 ${fisherInformationTotal.toFixed(1)}，個人精準度提升 +${precisionGainPct}%），你的心理特質已自動同步至活盤模型。`,
   };
 }

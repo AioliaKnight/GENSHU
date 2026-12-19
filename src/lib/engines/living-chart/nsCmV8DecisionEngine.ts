@@ -125,8 +125,8 @@ export function computeConformalForecastBand(
       empiricalCoveragePct: null,
       calibrationCount: residuals.length,
       exchangeabilityStatus: "cold_start",
-      statusLabel: "先驗寬區間（待累積 ≥4 筆實測）",
-      plainSummary: `目前累積 ${residuals.length} 筆實測殘差，先以六維後驗離散度推算 ${targetCoveragePct}% 保守信賴帶 [${lowerBound}, ${upperBound}]；累積 4 筆以上每日脈搏或凍結預言回填後，將自動切換為無分佈假設之自適應保形區間（ACI）。`,
+      statusLabel: "本命保守區間（待累積 ≥4 筆實測）",
+      plainSummary: `目前累積 ${residuals.length} 筆實測紀錄，先依你的六維能量波動推算 ${targetCoveragePct}% 安全參考區間 [${lowerBound}, ${upperBound}]；累積 4 筆以上每日打卡或預測回饋後，區間會自動收斂得更精準。`,
     };
   }
 
@@ -531,8 +531,8 @@ export function recommendContextualBanditAction(
 
   const plainExplanation =
     totalFeedbackCount === 0
-      ? `系統依今日「${label}」與你的六維活盤先驗，以 Contextual UCB1 推薦「${scored[0].title}」作為首選微行動；每次點選「有效／無感」都會即時更新本機 Beta 後驗，讓推薦越用越貼合你的真實體質。`
-      : `已在「${label}」下累積 ${totalFeedbackCount} 次個人回饋；綜合後驗有效率與探索加權（UCB1），當前最值得優先執行的是「${scored[0].title}」（估計有效率 ${scored[0].posteriorSuccessPct}%）。`;
+      ? `系統依今日「${label}」與你的六維活盤底圖，優先推薦「${scored[0].title}」作為首選微行動；每次點選「有效／無感」都會即時在本機學習，讓推薦越用越貼合你的真實體質。`
+      : `已在「${label}」下累積 ${totalFeedbackCount} 次個人回饋；綜合你的實測有效率與新嘗試平衡，當前最值得優先執行的是「${scored[0].title}」（估計有效率 ${scored[0].posteriorSuccessPct}%）。`;
 
   return {
     ruleCode: "MAB-UCB-03",

@@ -72,7 +72,7 @@ export function buildLivingChartVernacularBrief(
   const psychRatio = psychTotalCount > 0 ? psychAnsweredCount / psychTotalCount : 0;
 
   let maturityStage: LivingDataMaturityStage = "cold-start";
-  let maturityBadge = "階段一 · 先天先驗預覽";
+  let maturityBadge = "階段一 · 本命底圖預覽";
   let maturityDescription =
     "目前以你的十脈本命盤作為起點推演；先完成心理選擇題與每日 15 秒打卡，系統便會逐步把通用命盤校準成只屬於你的個人節律模型。";
   let nextMilestoneLabel =
@@ -139,7 +139,7 @@ export function buildLivingChartVernacularBrief(
     {
       id: "guardrail",
       eyebrow: "模型誠實提醒",
-      title: maturityStage === "calibrated" ? "已達個人化校準門檻" : "先驗參考期・決策保留主動權",
+      title: maturityStage === "calibrated" ? "已達個人化校準門檻" : "本命參考期・決策保留主動權",
       body: guardrailBody,
       tone: "jade",
     },
@@ -147,16 +147,16 @@ export function buildLivingChartVernacularBrief(
 
   const methodologyPlainList = [
     {
-      label: "貝氏活盤更新",
-      plain: "以你的東西方本命盤為起點，每次打卡與測驗都像新增一條真實證據，溫和修正模型對你的理解。",
+      label: "實測動態校準",
+      plain: "以你的東西方本命盤作底圖，每次打卡與心理作答都像新增一條真實證據，溫和修正模型對你的理解。",
     },
     {
-      label: "自適應心理計量（IRT）",
-      plain: "40 題情境選擇題涵蓋五大人格、榮格八維與決策抗壓，每多答一題就縮小一分推估誤差。",
+      label: "情境心理量表",
+      plain: "40 題情境選擇題涵蓋五大人格、榮格認知與決策抗壓，每多答一題就更貼近你當下的真實性格。",
     },
     {
-      label: "可驗證預測帳本（Brier）",
-      plain: "系統會提前封存預測指紋，待月底由你親自核對準不準，並自動調高對你最準確的命理權重。",
+      label: "預測準度記分本",
+      plain: "系統會提前封存本月預測，待月底由你親自核對準不準，並自動調高對你最準確的命理權重。",
     },
   ];
 

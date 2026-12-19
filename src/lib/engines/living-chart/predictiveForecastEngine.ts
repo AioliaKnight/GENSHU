@@ -10,6 +10,7 @@
 
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import { clamp, fnv1a32 } from "../../utils/mathCore";
+import { getTransitTensionProfile } from "../../data/siteWideLexiconDB";
 import {
   analyzeBaziBranchInteractions,
   computeSexagenaryDayPillar,
@@ -484,7 +485,7 @@ export function buildPredictiveForecastBundle(params: {
       dateLabel: `${peakFriction.dateLabel}（${peakFriction.weekdayLabel}）`,
       dayOffset: peakFriction.dayOffset,
       probabilityPct: peakFriction.frictionPct,
-      statement: `預計在 ${peakFriction.dateLabel}（流日${peakFriction.transitDayGanZhi}${peakFriction.transitSeverityLevel >= 2 ? `・L${peakFriction.transitSeverityLevel} 歲運碰撞` : ""}）前後溝通張力升高，容易出現預期落差或節奏拉扯。`,
+      statement: `預計在 ${peakFriction.dateLabel}（流日${peakFriction.transitDayGanZhi}${peakFriction.transitSeverityLevel >= 2 ? `・${getTransitTensionProfile(peakFriction.transitSeverityLevel).badgeLabel}` : ""}）前後溝通張力升高，容易出現計畫微調、預期落差或節奏拉扯。`,
       actionTip: "當天遇到分歧或臨時變動先延後 2 小時再拍板，能避開多數內耗。",
       trackProbs: {
         bazi: peakFriction.trackFriction.bazi / 100,

@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, Check, Eye, Layers, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Eye, HelpCircle, Info, Layers, Sparkles } from "lucide-react";
+import { getTransitTensionProfile } from "@/lib/data/siteWideLexiconDB";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import type {
   CosinorRhythmResult,
@@ -544,6 +545,7 @@ export function PureWhite3DForecastStage({
 }) {
   const [category, setCategory] = useState<ForecastCategoryId>("breakthrough");
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>("perspective");
+  const [showPlainGuide, setShowPlainGuide] = useState(false);
   const [selectedIdx, setSelectedIdx] = useState<number>(3);
   const [verifications, setVerifications] = useState<StoredVerificationMap>({});
   const [qa, setQa] = useState<QuickForecastQaState>({});
@@ -785,36 +787,96 @@ export function PureWhite3DForecastStage({
         cameraPreset={cameraPreset}
       />
 
-      {/* Crisp Single-Line Personalized Day Forecast Cue */}
-      <div className="costar-quote-bar rounded-r-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <div className="space-y-0.5">
-          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-[var(--text-muted)]">
-            <span>
-              {activeDay.dateLabel}（{activeDay.weekdayLabel}）· {activeCategoryLabel}強度{" "}
-              <strong className="text-[var(--text-main)]">{activeScore}%</strong>
-            </span>
-            <span className="px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[11.5px] text-[var(--text-main)] font-semibold">
-              流日 {activeDay.transitDayGanZhi}
-            </span>
-            {activeDay.transitSeverityLevel >= 2 && (
-              <span className="px-1.5 py-0.5 rounded border border-[var(--wuxing-fire)]/40 text-[11.5px] font-bold text-[var(--wuxing-fire)]">
-                L{activeDay.transitSeverityLevel} 碰撞
-              </span>
+      {/* Crisp Single-Line Personalized Day Forecast Cue + Plain-Language Term Helper */}
+      {(() => {
+        const tensionProfile = getTransitTensionProfile(activeDay.transitSeverityLevel);
+        return (
+          <div className="space-y-2">
+            <div className="costar-quote-bar rounded-r-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div className="space-y-0.5">
+                <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-[var(--text-muted)]">
+                  <span>
+                    {activeDay.dateLabel}（{activeDay.weekdayLabel}）· {activeCategoryLabel}強度{" "}
+                    <strong className="text-[var(--text-main)]">{activeScore}%</strong>
+                  </span>
+                  <span
+                    title="當天的干支時間座標，代表今日外在氣場與你本命盤互動的底色。"
+                    className="px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[11.5px] text-[var(--text-main)] font-semibold"
+                  >
+                    流日 {activeDay.transitDayGanZhi}
+                  </span>
+                  {activeDay.transitSeverityLevel >= 2 && (
+                    <button
+                      type="button"
+                      onClick={() => setShowPlainGuide((v) => !v)}
+                      title={`${tensionProfile.plainTitle}：${tensionProfile.plainExplain}`}
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[var(--wuxing-fire)]/40 bg-[var(--wuxing-fire)]/5 text-[11.5px] font-bold text-[var(--wuxing-fire)] hover:bg-[var(--wuxing-fire)]/10 transition-colors cursor-pointer"
+                    >
+                      <Info className="w-3 h-3 shrink-0" />
+                      {tensionProfile.badgeLabel}
+                    </button>
+                  )}
+                </div>
+                <p className="font-serif-editorial text-sm font-bold text-[var(--text-main)] leading-relaxed">
+                  {activeDay.cues[category]}
+                  {qaSuffix && (
+                    <span className="font-normal text-xs text-[var(--text-secondary)] ml-1">
+                      {qaSuffix}
+                    </span>
+                  )}
+                </p>
+              </div>
+              <div className="shrink-0 flex items-center gap-2">
+                <span
+                  title="八字、紫微、西洋占星與個人實測節律在同一天指向相同趨勢的共識程度。"
+                  className="font-mono text-[11px] text-[var(--accent-brand)] font-semibold"
+                >
+                  多維同步 {activeDay.resonanceIndex}%
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowPlainGuide((v) => !v)}
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--accent-brand)]/40 transition-colors cursor-pointer"
+                >
+                  <HelpCircle className="w-3 h-3" />
+                  {showPlainGuide ? "收合白話說明" : "白話解說"}
+                </button>
+              </div>
+            </div>
+
+            {showPlainGuide && (
+              <div className="reading-well rounded-xl px-4 py-3 border border-[var(--border-subtle)] grid grid-cols-1 md:grid-cols-3 gap-3 text-xs leading-relaxed text-[var(--text-secondary)]">
+                <div className="space-y-1">
+                  <div className="font-semibold text-[var(--text-main)]">
+                    {activeDay.transitSeverityLevel >= 2
+                      ? `什麼是「${tensionProfile.badgeLabel}」？（${tensionProfile.plainTitle}）`
+                      : "今日互動節奏：微幅波動"}
+                  </div>
+                  <p>
+                    {tensionProfile.plainExplain} {tensionProfile.actionHint}
+                  </p>
+                </div>
+                <div className="space-y-1">
+                  <div className="font-semibold text-[var(--text-main)]">
+                    什麼是「流日 {activeDay.transitDayGanZhi}」？
+                  </div>
+                  <p>
+                    每天都有一組對應的天干地支，像當日的天氣氣壓。系統會把今日干支和你的本命盤對照，判斷今天適合推進、溝通或留白休養。
+                  </p>
+                </div>
+                <div className="space-y-1">
+                  <div className="font-semibold text-[var(--text-main)]">
+                    什麼是「多維同步 {activeDay.resonanceIndex}%」？
+                  </div>
+                  <p>
+                    代表八字、紫微、星盤與你的日常實測在同一天指向相同訊號的程度；數值越高，表示當天的體感與轉折越容易明顯察覺。
+                  </p>
+                </div>
+              </div>
             )}
           </div>
-          <p className="font-serif-editorial text-sm font-bold text-[var(--text-main)] leading-relaxed">
-            {activeDay.cues[category]}
-            {qaSuffix && (
-              <span className="font-normal text-xs text-[var(--text-secondary)] ml-1">
-                {qaSuffix}
-              </span>
-            )}
-          </p>
-        </div>
-        <span className="shrink-0 font-mono text-[11px] text-[var(--accent-brand)] font-semibold">
-          多維同步 {activeDay.resonanceIndex}%
-        </span>
-      </div>
+        );
+      })()}
 
       {/* Streamlined 2-Column Strip: 3 One-Tap Predictions + Live Self-Learning Weights */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1">

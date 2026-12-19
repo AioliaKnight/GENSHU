@@ -223,7 +223,7 @@ export function LivingChartPsychCompletionCeremony({
         <div className="rounded-xl reading-well p-4 space-y-2.5">
           <div className="flex items-center justify-between text-xs">
             <span className="font-semibold text-[var(--text-main)]">
-              本次心理校準對六維活盤的最大修正幅度（先天先驗 → 實測後驗）
+              本次心理校準對六維活盤的最大修正幅度（本命底圖 → 測後校準）
             </span>
             <span className="font-mono text-[11px] text-[var(--text-muted)]">Top 3 修正維度</span>
           </div>
@@ -244,7 +244,7 @@ export function LivingChartPsychCompletionCeremony({
                   </span>
                 </div>
                 <div className="text-[11px] font-mono text-[var(--text-muted)]">
-                  先驗 {d.before} → 校準後 <strong className="text-[var(--text-main)]">{d.after}</strong>
+                  原本底色 {d.before} → 測後 <strong className="text-[var(--text-main)]">{d.after}</strong>
                 </div>
                 <div className="h-1.5 rounded-full bg-[var(--border-subtle)] overflow-hidden">
                   <div

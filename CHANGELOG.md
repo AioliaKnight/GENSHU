@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.103] - 2026-12-20
+### 全站艱澀術語白話包裝與即時解說升級
+- **白話互動強度分級與名詞字典 (`siteWideLexiconDB.ts`)**：新增 `TRANSIT_TENSION_PROFILES`（`getTransitTensionProfile`）與 `PLAIN_TERM_GLOSSARY`，將原本難懂的 `L1 / L2 / L3 碰撞` 包裝為「微幅波動」「變動提醒」「轉折高峰」，並內建一般人秒懂的成因解說與具體行動提示。
+- **3D 活盤預測白話解說抽屜 (`PureWhite3DForecastStage.tsx`)**：將 `L2 碰撞` 標籤升級為可點擊的「變動提醒／轉折高峰」提示膠囊，並新增一鍵展開「白話解說」面板，即時說明當日互動強度、流日干支與多維同步率。
+- **八字四柱與總評白話轉譯 (`BaziInteractionsCard.tsx`、`predictiveForecastEngine.ts`、`overallSynthesisEngine.ts`、`baziRealLifeCalibrationEngine.ts`)**：全面汰換介面與報告中的 `L1/L2/L3 碰撞`、`原局逐柱碰撞`、`無直接碰撞`，改以「流年生活引動」「感應矩陣」「平順無干擾」與白話生活情境呈現。
+- **活盤實驗室演算法名詞親民化 (`livingChartVernacularEngine.ts`、`psychometricLabSuiteEngine.ts`、`nsCmV8DecisionEngine.ts`、`LivingChartPsychCompletionCeremony.tsx`、`LivingChartPsychSuiteCard.tsx`、`LivingChartPsychModal.tsx`、`LivingChartOnboardingGuide.tsx`、`LivingChartLabPanel.tsx`)**：將「先天先驗／實測後驗」「冷啟動」「IRT 貝氏後驗」「Fisher 資訊增益」「Contextual UCB1」等學術術語包裝為「本命底圖／測後校準」「初建檔階段」「情境心理量表」「辨識度增益」「個人化微行動推薦」。
+
 ## [v12.102] - 2026-12-20
 ### Site-Wide Text Diversity & Song-Editorial Lexicon Upgrade (98 DB Modules)
 - **New `src/lib/data/siteWideLexiconDB.ts` (98th Audited DB Module)**: Added 113 curated, non-cliché Song-editorial Traditional Chinese phrase variants across 6 pools (`LIVING_CEREMONIAL_OPENINGS` 24, `LIVING_RHYTHM_SIGNALS` 24, `LIVING_GUARDRAIL_NOTES` 15, `TEMPORAL_ACTION_VERBS` 18, `ORACLE_SYNTHESIS_BRIDGES` 12, `ELEMENTAL_DAILY_CUES` 20) plus deterministic FNV-1a `pickSiteLexicon` and `pickAntiEchoLexicon` helpers.
