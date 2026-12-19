@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.141] — 2026-12-20 · UI/UX Tags, Badges & CJK Typography Polish
+- **Global Tag & CJK Typography Tokens (`src/app/globals.css`)**: Strengthened `.pill-*` light/dark pigment contrast (`8.5%` light / `13%` `.theme-ink` fill & sharper borders), enforced `white-space: nowrap` and optical vertical alignment across `.pill-*`, `.tag-verdict`, `.tag-slip`, and `.tag-metric`, normalized `.tag-slip` to crisp `0.75rem`, and added `text-wrap: balance` on display/section headings and `text-wrap: pretty` on CJK editorial prose.
+- **ZiWei Plate Switcher & Calibration Ribbon (`src/components/panels/ZiWeiGrid.tsx`)**: Eliminated the last sub-11px micro-tag (`text-[10px]` `推` badge → crisp `text-[11px]` pill), lifted segmented switchers and the Zhongzhou calibration ribbon to `text-xs` with `whitespace-nowrap` and `tag-slip` status chips.
+- **ZiWei Palace Inspector & BaZi ShenSha Explorer (`ZiWeiPalaceInspector.tsx`, `BaziShenShaExplorer.tsx`)**: Unified inconsistent `text-[11px]`/`text-[11.5px]`/`text-xs` micro-text jitter into a consistent readable CJK hierarchy (`text-xs` / `text-[13px]` with `leading-[1.68..1.72]`), upgraded the 4 Twelve-Gods strip to responsive `grid-cols-1 sm:grid-cols-2` with separated `實戰` directives, and aligned all BaZi ShenSha filter/matrix chips with `whitespace-nowrap`.
+
 ## [v12.140] — 2026-12-20 · Zhongzhou Quarter-Hour Auto Plate Selection (預設自動依刻分定盤)
 - **Auto Quarter-Hour Plate Selection (`src/components/panels/ZiWeiGrid.tsx`)**: Defaults `plateMode` to `zhongzhouPlates.recommendedPlate` (automatically selecting 地盤 for first-15-min shichen births, 人盤 for last-15-min shichen births, and 天盤 for mid-shichen births) and auto-syncs whenever the user switches birth charts.
 - **Transparent UI Indicator**: Displays an `已依刻分自動定盤` badge alongside the structural diff (`命宮轉位` & `五行局變化`) and a one-click `切回天盤` button whenever auto-selection activates.

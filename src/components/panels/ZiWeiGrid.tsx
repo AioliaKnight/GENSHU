@@ -335,7 +335,7 @@ export function ZiWeiGrid({
             {/* Zhongzhou School Heaven / Earth / Human Plate Switcher */}
             {zhongzhouPlates && (
               <div
-                className="inline-flex rounded-lg p-0.5 segmented-track text-[11px]"
+                className="inline-flex rounded-lg p-0.5 segmented-track text-xs"
                 role="group"
                 aria-label="中州派天地人盤切換"
               >
@@ -353,7 +353,7 @@ export function ZiWeiGrid({
                       type="button"
                       title={`中州派${lbl}（${tip}）`}
                       onClick={() => handleSwitchPlate(k)}
-                      className={`px-2.5 py-1 rounded-md font-semibold transition-colors cursor-pointer active:scale-95 flex items-center gap-1 ${
+                      className={`px-2.5 py-1 rounded-md font-semibold whitespace-nowrap transition-colors cursor-pointer active:scale-95 flex items-center gap-1 ${
                         plateMode === k
                           ? "btn-imperial"
                           : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -361,7 +361,7 @@ export function ZiWeiGrid({
                     >
                       <span>{lbl}</span>
                       {isRec && (
-                        <span className="px-1 rounded text-[10px] leading-tight pill-gold font-bold">
+                        <span className="px-1.5 py-0.5 rounded text-[11px] leading-none pill-gold font-bold whitespace-nowrap">
                           推
                         </span>
                       )}
@@ -371,7 +371,7 @@ export function ZiWeiGrid({
               </div>
             )}
             {/* 3-Generation Layer Switcher */}
-            <div className="inline-flex rounded-lg p-0.5 segmented-track text-[11px]">
+            <div className="inline-flex rounded-lg p-0.5 segmented-track text-xs">
               {(
                 [
                   ["natal", "本命原局"],
@@ -388,7 +388,7 @@ export function ZiWeiGrid({
                     else if (k === "yearly") setActiveIdx(yearlyMingIdx);
                     else setActiveIdx(mingIdx);
                   }}
-                  className={`px-2.5 py-1 rounded-md font-semibold transition-colors cursor-pointer active:scale-95 ${
+                  className={`px-2.5 py-1 rounded-md font-semibold whitespace-nowrap transition-colors cursor-pointer active:scale-95 ${
                     layerMode === k ? "btn-imperial" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                   }`}
                 >
@@ -412,10 +412,10 @@ export function ZiWeiGrid({
       >
         {/* Zhongzhou Heaven/Earth/Human Calibration Ribbon */}
         {zhongzhouPlates && (
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[var(--border-subtle)]/75 text-[11px]">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2.5 border-t border-[var(--border-subtle)]/75 text-xs">
             <div className="flex flex-wrap items-center gap-1.5 min-w-0">
               <span
-                className={`px-2 py-0.5 rounded font-bold shrink-0 ${
+                className={`tag-slip font-bold shrink-0 ${
                   plateMode === "heaven"
                     ? "pill-indigo"
                     : plateMode === "earth"
@@ -430,17 +430,17 @@ export function ZiWeiGrid({
                   : "中州人盤 · 福德立命"}
               </span>
               {isAutoSelectedPlate && plateMode !== "heaven" && (
-                <span className="px-2 py-0.5 rounded pill-jade font-bold shrink-0">
+                <span className="tag-slip pill-jade font-bold shrink-0">
                   已依刻分自動定盤
                 </span>
               )}
               {plateMode !== "heaven" && (
-                <span className="px-2 py-0.5 rounded surface-elevated border border-[var(--border-subtle)] font-semibold text-[var(--text-main)]">
+                <span className="tag-slip surface-elevated font-semibold text-[var(--text-main)] shrink-0">
                   命宮 {heavenZiWei.mingPalaceBranch} → {ziwei.mingPalaceBranch} · 五行局{" "}
                   {heavenZiWei.fiveElementsClass} → {ziwei.fiveElementsClass}
                 </span>
               )}
-              <span className="text-[var(--text-muted)] leading-snug">
+              <span className="text-[var(--text-muted)] leading-relaxed">
                 {zhongzhouPlates.recommendationReason}（{zhongzhouPlates.yuanEraNote}）
               </span>
             </div>
@@ -448,7 +448,7 @@ export function ZiWeiGrid({
               <button
                 type="button"
                 onClick={() => handleSwitchPlate("heaven")}
-                className="px-2 py-0.5 rounded-md btn-secondary font-semibold cursor-pointer shrink-0 active:scale-95"
+                className="px-2.5 py-1 rounded-md btn-secondary text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0 active:scale-95"
               >
                 切回天盤
               </button>

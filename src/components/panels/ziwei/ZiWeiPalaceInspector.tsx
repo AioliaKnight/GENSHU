@@ -513,20 +513,21 @@ export function ZiWeiPalaceInspector({
               </div>
 
               {activeAdjDetail && !showAllAdjectives && (
-                <div className="rounded-lg px-3 py-2.5 surface-card border border-[var(--accent-gold)]/45 text-[11px] leading-relaxed space-y-1 animate-scroll-reveal">
+                <div className="rounded-lg px-3.5 py-3 surface-card border border-[var(--accent-gold)]/45 text-xs leading-[1.68] space-y-1.5 animate-scroll-reveal">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <div className="flex items-center gap-1.5">
-                      <strong className={getAdjectiveToneTextClass(activeAdjDetail.entry.tone)}>
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <strong className={`text-[13px] ${getAdjectiveToneTextClass(activeAdjDetail.entry.tone)}`}>
                         {activeAdjDetail.entry.name}
                       </strong>
-                      <span className={`tag-slip text-[11.5px] font-bold ${getAdjectivePillClass(activeAdjDetail.entry.tone)}`}>
+                      <span className={`tag-slip font-bold ${getAdjectivePillClass(activeAdjDetail.entry.tone)}`}>
                         {activeAdjDetail.entry.category} · {activeAdjDetail.entry.shortTag}
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={() => onInspectAdjStar(null)}
-                      className="text-[11.5px] text-[var(--text-muted)] cursor-pointer"
+                      aria-label="收合雜曜解讀"
+                      className="text-xs px-1.5 py-0.5 rounded text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-muted)] cursor-pointer transition-colors"
                     >
                       ✕
                     </button>
@@ -535,11 +536,11 @@ export function ZiWeiPalaceInspector({
                     <strong>落入{activeAdjGods.palaceKey}解讀：</strong>
                     {activeAdjDetail.contextualReading}
                   </p>
-                  <p className="text-xs text-[var(--text-muted)]">
+                  <p className="text-[var(--text-muted)]">
                     <strong>古法原義：</strong>
                     {activeAdjDetail.entry.classicalEssence}
                   </p>
-                  <p className="text-xs tone-jade">
+                  <p className="pt-1 border-t border-[var(--border-subtle)]/60 tone-jade">
                     <strong>▸ 實戰建議：</strong>
                     {activeAdjDetail.entry.actionTip}
                   </p>
@@ -547,20 +548,22 @@ export function ZiWeiPalaceInspector({
               )}
 
               {showAllAdjectives && (
-                <div className="grid grid-cols-1 gap-1.5 pt-0.5">
+                <div className="grid grid-cols-1 gap-2 pt-0.5">
                   {activeAdjGods.stars.map(({ entry, contextualReading }) => (
                     <div
                       key={entry.name}
-                      className="text-xs surface-card rounded-lg px-2.5 py-2 border border-[var(--border-subtle)]/70 leading-relaxed space-y-0.5"
+                      className="text-xs surface-card rounded-lg px-3 py-2.5 border border-[var(--border-subtle)]/70 leading-[1.68] space-y-1"
                     >
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
                         <strong className={getAdjectiveToneTextClass(entry.tone)}>
                           {entry.name}（{entry.shortTag}）
                         </strong>
-                        <span className="text-[11.5px] text-[var(--text-muted)]">{entry.category}</span>
+                        <span className="tag-slip text-[var(--text-muted)]">{entry.category}</span>
                       </div>
                       <p className="text-[var(--text-main)]/92">{contextualReading}</p>
-                      <p className="text-[11.5px] text-[var(--text-muted)]">▸ {entry.actionTip}</p>
+                      <p className="pt-1 border-t border-[var(--border-subtle)]/50 tone-jade/95">
+                        ▸ {entry.actionTip}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -573,11 +576,11 @@ export function ZiWeiPalaceInspector({
             activeAdjGods.gods.boshi ||
             activeAdjGods.gods.jiangqian ||
             activeAdjGods.gods.suiqian) && (
-            <div className="pt-1.5 border-t border-[var(--border-subtle)]/60 space-y-1.5">
-              <span className="text-[11.5px] font-bold text-[var(--text-muted)]">
+            <div className="pt-2 border-t border-[var(--border-subtle)]/60 space-y-2">
+              <span className="block text-xs font-bold text-[var(--text-muted)]">
                 本宮四組十二神煞氣機（長生 · 博士 · 將前 · 歲前）
               </span>
-              <div className="grid grid-cols-2 gap-1.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {[
                   activeAdjGods.gods.changsheng,
                   activeAdjGods.gods.boshi,
@@ -588,19 +591,22 @@ export function ZiWeiPalaceInspector({
                   .map((g) => (
                     <div
                       key={`${g.group}-${g.name}`}
-                      className="surface-card rounded-lg px-2 py-1.5 border border-[var(--border-subtle)]/70 space-y-0.5"
+                      className="surface-card rounded-lg px-2.5 py-2 border border-[var(--border-subtle)]/70 space-y-1"
                     >
-                      <div className="flex items-center justify-between gap-1 text-[11.5px]">
-                        <span className="text-[var(--text-muted)]">{g.group.replace("十二神", "")}</span>
-                        <strong className={getAdjectiveToneTextClass(g.tone)}>
+                      <div className="flex items-center justify-between gap-1.5 text-xs">
+                        <span className="text-[var(--text-muted)] font-medium whitespace-nowrap">
+                          {g.group.replace("十二神", "")}
+                        </span>
+                        <strong className={`${getAdjectiveToneTextClass(g.tone)} whitespace-nowrap`}>
                           {g.name} · {g.shortTag}
                         </strong>
                       </div>
-                      <p className="text-[11.5px] leading-snug text-[var(--text-secondary)]">
+                      <p className="text-xs leading-[1.6] text-[var(--text-secondary)]">
                         {g.plainMeaning}
                       </p>
-                      <p className="text-[11px] leading-snug text-[var(--text-muted)]">
-                        實戰：{g.actionTip}
+                      <p className="pt-1 border-t border-[var(--border-subtle)]/50 text-xs leading-[1.58] text-[var(--text-main)]/88">
+                        <span className="font-bold tone-jade">實戰：</span>
+                        {g.actionTip}
                       </p>
                     </div>
                   ))}
@@ -611,18 +617,18 @@ export function ZiWeiPalaceInspector({
       )}
 
       {/* ④ Evidence-Weighted Balanced Synthesis (優勢 vs 提醒 + 夾宮 + 白話行動建議) */}
-      <div className="rounded-xl p-3 surface-elevated border border-[var(--border-subtle)] space-y-2 text-xs">
+      <div className="rounded-xl p-3.5 surface-elevated border border-[var(--border-subtle)] space-y-2.5 text-xs leading-[1.68]">
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <span className="font-bold text-[11px] tone-gold flex items-center gap-1">
+          <span className="font-bold text-xs tone-gold flex items-center gap-1.5">
             <Scale className="w-3.5 h-3.5" />
             三方四正 × 夾宮平衡檢核
           </span>
           {activeSynthesis.clamps.length > 0 && (
-            <div className="flex flex-wrap gap-1">
+            <div className="flex flex-wrap gap-1.5">
               {activeSynthesis.clamps.map((cl) => (
                 <span
                   key={cl.label}
-                  className={`text-xs px-1.5 py-0.5 rounded font-bold ${
+                  className={`tag-slip font-bold ${
                     cl.isPositive ? "pill-jade" : "pill-cinnabar"
                   }`}
                 >
