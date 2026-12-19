@@ -1,7 +1,15 @@
-# GENSHU · 玄樞 — 品牌口吻與調性手冊（Brand Voice & Tone System v2.1）
+# GENSHU · 玄樞 — 品牌口吻與調性手冊（Brand Voice & Tone System v2.2）
 
 > **適用範圍**：全站產品介面文案（`/`、`/home`、`/brand`、20 大專館）、命盤與合盤解讀引擎、每日運勢與月相靜心、書房三靈獸互動、訂閱轉換頁、App Store 商店頁、社群貼文與對外媒體溝通。  
 > **關聯文件**：[`BRAND_CIS.md`](../BRAND_CIS.md) ｜ [`src/lib/brand.ts`](../src/lib/brand.ts) ｜ [`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`](./MASCOT_COMPANION_AND_RITUAL_SYSTEM.md)
+
+---
+
+## 0. 品牌理念源點（Brand Origin & Mission）
+
+- **品牌格言**：**「一陽一陰謂之道，去繁存真謂之樞。」**
+- **字義核心**：**`GEN`** 取自「產生、出生、世代（Generation）」之意，指向每個人的生命時間原點與命理新世代的開端；**`SHU`** 音同「書」（東西方活體百科）、字落「樞」（負責統籌與串聯的中樞）。
+- **長期願景**：以東西方命理學的**交互驗證**為起點，串連命理的新世代；並透過天文確定性事實層與活盤長期回饋，持續演化、研發出**屬於 AI 世代的全新現代命理學**。所有文案與介面語氣皆須服務於這份清醒、前瞻且以人為本的品牌高度。
 
 ---
 

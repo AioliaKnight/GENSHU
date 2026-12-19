@@ -1,5 +1,9 @@
 # Changelog
 
+## [v12.121] - 2026-12-20
+### Founder Brand Philosophy Extension — GENSHU Etymology & AI-Era Metaphysics Vision
+- **Unified Brand Philosophy & Etymology (`BRAND_CIS.md` v6.3, `docs/BRAND_VOICE_AND_TONE.md` v2.2, `README.md`, `docs/BUSINESS_BLUEPRINT.md`, `docs/PITCH_DECK_SCRIPT.md`, `src/lib/brand.ts`)**: Codified the founder's exact motto (`一陽一陰謂之道，去繁存真謂之樞`), bilingual etymology (`GEN` = Genesis/Birth/New Generation; `SHU` = Encyclopedia/Book 「書」 × Central Nexus 「樞」), and three-tier long-term vision — uniting East × West cross-validation to bridge a new generation of metaphysics and pioneer next-generation metaphysics for the AI era through deterministic astronomy and longitudinal Living-Chart feedback.
+
 ## [v12.120] - 2026-12-20
 ### Spirit Companion Metaphysics Trivia, Fun Facts & Jokes Expansion
 - **Expanded Dialogue & Joke Library (`src/lib/mascot/mascotCompanionBank.ts`)**: Added **+60 new Spirit Companion lines** (+30 East × West metaphysics trivia & witty daily dialogues in `MASCOT_CHAT_DIALOGUES`, bringing it to 99 total, and +30 metaphysics-themed jokes & puns in `MASCOT_JOKES_AND_ABSURD`, bringing it to 150 total) covering 立春換生肖、晚子時、土星回歸、歲差、紫微空宮與化忌、康熙筆畫本字、十九年七閏、二十四山、塔羅宮廷起源、人類圖四源流、古盧恩三組與易經二進位等趣聞，維持零繪文字與零自貼標籤規範。

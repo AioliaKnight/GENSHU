@@ -4,7 +4,7 @@
 *The Human Operating Manual — East-West Scientific & Classical Synthesis*  
 **正式官網**：[https://www.genshu.app/](https://www.genshu.app/)
 
-> **品牌核心宗旨**：**Architecture of Self, Illuminated.** **GENSHU（玄樞）**站在 AI 時代新命理學的交會點——以**「零 AI 幻覺」的秒級真太陽時與天文星曆實算**立骨，結合 **AI 時代跨體系知識工程**與 **98 座東西方古典原典**（即時規模見 `kbManifest.generated.ts`），讓東方五脈（四柱八字、紫微飛星、五行氣場與流年風向）與西方五脈（西洋星盤行運、人類圖內在權威與能量潮汐）展開十脈合參，並透過**活盤覺察（Living-Chart）**與 **MCP AI 就緒事實層**，打造兼顧零誤差精準、生活溫度與美術館質感的自我覺察展館。
+> **品牌核心宗旨**：**「一陽一陰謂之道，去繁存真謂之樞。」** **`GEN`** 代表出生原點與命理新世代（Generation），**`SHU`** 音同「書」（東西方活體百科）而字落「樞」（統籌串聯的核心中樞）。**GENSHU · 玄樞**以零誤差真太陽時與天文星曆實算立骨，整合 **98 座東西方古典原典**（即時規模見 `kbManifest.generated.ts`），讓東方五脈與西方五脈展開**跨文明交互驗證**；並透過**活盤實驗室長期回饋**與 **MCP AI 就緒事實層**，串連命理新世代，持續研發屬於 **AI 世代的新一代現代命理學**。
 
 > **文件與規範中心**：[全倉文件總索引 (`docs/README.md`)](./docs/README.md) ｜ [AI 代理契約 (`AGENTS.md`)](./AGENTS.md) ｜ [AI 開發者全庫導覽 (`docs/AI_DEVELOPER_GUIDE.md`)](./docs/AI_DEVELOPER_GUIDE.md) ｜ [系統架構白皮書 (`ARCHITECTURE.md`)](./ARCHITECTURE.md) ｜ [品牌識別指南 (`BRAND_CIS.md`)](./BRAND_CIS.md) ｜ [商業藍圖 (`docs/BUSINESS_BLUEPRINT.md`)](./docs/BUSINESS_BLUEPRINT.md) ｜ [12 頁募資簡報講稿 (`docs/PITCH_DECK_SCRIPT.md`)](./docs/PITCH_DECK_SCRIPT.md) ｜ [全平台演進規劃 (`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md) ｜ [協作規範 (`CONTRIBUTING.md`)](./CONTRIBUTING.md) ｜ [更新日誌 (`CHANGELOG.md`)](./CHANGELOG.md)
 
