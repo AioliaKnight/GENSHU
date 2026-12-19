@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.114] - 2026-12-20
+### Brand Page User-Value Content Upgrade
+- **Replaced Aesthetics Section with Practical Value (`src/components/brand/BrandPageClient.tsx`)**: Replaced Section 05 (`設計語言`) with `05 · 實際用途` showcasing 5 concrete everyday scenarios (`BRAND_IDENTITY.lifestyleMoments`: career crossroads, understanding partners/colleagues, evening reflection, learning metaphysics, daily rituals) plus a clear side-by-side breakdown of what Eastern 5 systems (timing, life cycles, spatial context) vs. Western 5 systems (inner motivation, energy cadence, emotional clarity) actually answer for users.
+- **More Practical Brand FAQs**: Added direct answers on how Living-Chart Lab evolves beyond static natal charts and how personal/family birth data stays private on-device.
+
 ## [v12.113] - 2026-12-20
 ### Brand Introduction Page Editorial Rewrite
 - **Editorial Copy & Tone Rewrite (`src/lib/brand.ts`, `src/components/brand/BrandPageClient.tsx`)**: Replaced awkward/repetitive phrasing (including 「為什麼這裡的介面這麼安靜？」, repeated 「安靜 / 不嚇唬人」 refrains, and investor/engineering jargon like 「技術護城河 / MOAT / 40 題活盤 / MCP / NASA 等級」) with poised, natural Taiwanese editorial Traditional Chinese.

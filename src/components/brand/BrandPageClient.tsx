@@ -34,7 +34,7 @@ const BRAND_SECTIONS = [
   { id: "story", label: "品牌故事" },
   { id: "philosophy", label: "命理觀點" },
   { id: "vows", label: "五大原則" },
-  { id: "aesthetics", label: "設計語言" },
+  { id: "how-it-helps", label: "實際用途" },
   { id: "companions", label: "書房靈獸" },
   { id: "faq", label: "常見問答" },
 ] as const;
@@ -61,8 +61,12 @@ const BRAND_FAQS = [
     a: "可以。排盤時只要勾選「不確定時辰」，系統會自動把分析重心移往不受時辰影響的年、月、日柱與行星位置，並清楚提示目前的參考範圍，不必為了猜時辰而困擾。",
   },
   {
-    q: "書房裡的三隻靈獸和專業排盤是什麼關係？",
-    a: "排盤與典籍專館維持清楚、理性的閱讀步調；而 APP 首頁書房裡的玄小狐、樞小鶴與窯小猊，則負責溫潤的日常陪伴、抽籤與定心儀式，讓自我覺察既有深度，也多一點生活溫度。",
+    q: "「活盤實驗室」和一般靜態命盤有什麼差別？",
+    a: "傳統命盤只看你出生那一刻的先天底色，但每個人後天的經歷與習慣都會改變狀態。活盤實驗室透過簡單的情境問答與日常紀錄，幫你把後天狀態疊加回盤面，讓運勢提醒越用越貼近現在的你。",
+  },
+  {
+    q: "我的生日與親友檔案會被上傳或外流嗎？",
+    a: "不會。免註冊就能直接使用，所有生辰資料、收藏檔案與日常打卡預設都只儲存在你自己的手機或電腦瀏覽器裡，我們不販售個資，也不做廣告追蹤。",
   },
 ] as const;
 
@@ -441,38 +445,67 @@ export function BrandPageClient() {
           </div>
         </section>
 
-        {/* 7. Section 05: Design Language & Song-Kiln Aesthetics */}
-        <section id="aesthetics" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-8">
+        {/* 7. Section 05: Real-Life Scenarios & How East × West Systems Help */}
+        <section id="how-it-helps" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
-                05 · {BRAND_IDENTITY.aestheticCharter.eyebrow}
+                05 · 實際用途
               </div>
               <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug">
-                {BRAND_IDENTITY.aestheticCharter.title}
+                什麼時候打開玄樞，最能幫上你的忙？
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-md leading-[1.85]">
-              {BRAND_IDENTITY.aestheticCharter.subtitle}
+              不用等大事發生，也不必懂命理名詞——從生涯轉折、感情相處到日常決策，都有對應的工具能直接查出方向。
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {BRAND_IDENTITY.aestheticCharter.principles.map((pr) => (
+          {/* 5 Everyday Moments */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            {BRAND_IDENTITY.lifestyleMoments.map((moment, idx) => (
               <div
-                key={pr.code}
-                className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-2.5"
+                key={moment.id}
+                className="surface-card rounded-2xl p-5 border border-[var(--border-subtle)] space-y-2.5"
               >
-                <div className="flex items-center justify-between text-[11px] font-mono">
-                  <span className="tone-brand font-bold">{pr.code}</span>
-                  <span className="text-[var(--text-muted)]">{pr.en}</span>
+                <div className="text-xs font-mono font-bold tone-brand">
+                  0{idx + 1}
                 </div>
-                <h3 className="text-base font-bold text-[var(--text-main)]">{pr.title}</h3>
-                <p className="text-xs sm:text-[13px] leading-[1.85] text-[var(--text-secondary)]">
-                  {pr.detail}
+                <h3 className="text-sm font-bold text-[var(--text-main)] leading-snug">
+                  {moment.title}
+                </h3>
+                <p className="text-xs leading-[1.85] text-[var(--text-secondary)]">
+                  {moment.description}
                 </p>
               </div>
             ))}
+          </div>
+
+          {/* Concrete East vs West Division of Insight */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="surface-card rounded-2xl p-6 border border-[var(--border-subtle)] space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-mono font-bold tone-cinnabar tracking-[0.12em]">
+                  東方五脈・看外在時機與格局
+                </span>
+                <span className="text-[11px] text-[var(--text-muted)]">八字・紫微・易經・奇門・大六壬</span>
+              </div>
+              <p className="text-xs sm:text-[13.5px] leading-[1.9] text-[var(--text-secondary)]">
+                擅長描繪大環境的順逆起伏與時間節點：今年適合主動爭取還是保守蓄力、哪個階段容易遇到貴人或變動、居家與工作空間怎麼調整比較順手，以及眼前這件事該進還是該退。
+              </p>
+            </div>
+
+            <div className="surface-card rounded-2xl p-6 border border-[var(--border-subtle)] space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-mono font-bold tone-brand tracking-[0.12em]">
+                  西方五脈・看內在動機與節奏
+                </span>
+                <span className="text-[11px] text-[var(--text-muted)]">星盤・人類圖・基因天命・卡巴拉・塔羅盧恩</span>
+              </div>
+              <p className="text-xs sm:text-[13.5px] leading-[1.9] text-[var(--text-secondary)]">
+                擅長照見你的內在需求、情緒盲點與能量運作方式：為什麼某種工作特別耗神、在感情裡真正需要什麼安全感、做決定時該聽直覺還是等情緒沉澱，並透過抽牌替當下困惑理出線索。
+              </p>
+            </div>
           </div>
         </section>
 
