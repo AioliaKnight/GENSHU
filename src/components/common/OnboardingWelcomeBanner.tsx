@@ -57,7 +57,7 @@ export function OnboardingWelcomeBanner({
               {isDefaultDemo ? (
                 <>
                   <span className="truncate font-serif-editorial">
-                    <span className="sm:hidden">範例盤預覽中 · 開啟你的天賦開卷儀式</span>
+                    <span className="sm:hidden">目前為範例盤 · 輸入生辰開始排盤</span>
                     <span className="hidden sm:inline">初次造訪？30 秒翻開你的「天賦出廠手冊」</span>
                   </span>
                   <span className="hidden sm:inline tag-neutral text-xs px-1.5 py-0 rounded">範例盤瀏覽中</span>
@@ -73,7 +73,7 @@ export function OnboardingWelcomeBanner({
             </div>
             <p className="hidden sm:block text-[11px] text-[var(--text-muted)] leading-snug mt-0.5 truncate">
               {isDefaultDemo
-                ? "無須註冊、隱私絕不外流——透過開卷儀式輸入生辰，讓東西十脈為你鐫刻天賦字卡"
+                ? "免註冊、資料留存本機。輸入出生時間，即可對照東西方十套體系。"
                 : "點選「使用導覽」可依當下需求快速切入，或點擊任何虛線術語即刻查看白話對照"}
             </p>
           </div>
@@ -86,7 +86,7 @@ export function OnboardingWelcomeBanner({
               className="min-h-[34px] px-2.5 sm:px-3 py-1 rounded-lg btn-imperial text-[11.5px] sm:text-xs font-semibold inline-flex items-center gap-1 cursor-pointer touch-manipulation btn-tactile"
             >
               <Sparkles className="w-3.5 h-3.5 shrink-0" />
-              <span>開卷儀式</span>
+              <span>開始排盤</span>
             </Link>
           )}
           <button
@@ -131,7 +131,7 @@ export function OnboardingWelcomeBanner({
           }`}
         >
           <span className="font-mono">01</span>
-          <span>{isDefaultDemo ? "立名定時・開卷儀式" : "已建立命盤"}</span>
+          <span>{isDefaultDemo ? "建立我的命盤" : "已建立命盤"}</span>
         </Link>
         <span className="text-[var(--text-muted)]/50">→</span>
         <button

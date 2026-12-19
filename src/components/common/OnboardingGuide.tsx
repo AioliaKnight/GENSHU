@@ -275,7 +275,7 @@ export function OnboardingTourDialog({
               <div className="editorial-callout callout-gold !py-2.5 !px-3.5 flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs text-[var(--text-main)]/92">
                   <strong className="tone-gold">第一次造訪？</strong>
-                  可體驗 30 秒「開卷儀式」鐫刻專屬天賦字卡，或依心境直達白話專館。
+                  輸入出生時間即可開始排盤，或直接挑一個想看的主題進入。
                 </p>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <Link
@@ -287,7 +287,7 @@ export function OnboardingTourDialog({
                     className="tag-slip pill-brand font-bold cursor-pointer hover:opacity-90"
                   >
                     <Sparkles className="w-3 h-3" />
-                    開卷儀式
+                    開始排盤
                   </Link>
                   <button
                     type="button"

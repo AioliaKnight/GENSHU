@@ -349,7 +349,7 @@ export function QuickBirthChartBar({
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="seal-stamp seal-stamp-hanko text-[11.5px] shrink-0">速算</span>
               <p className="text-xs text-[var(--text-secondary)] truncate">
-                想略過開卷儀式，直接在此一頁快速填寫生辰排盤？
+                想直接在此頁快速填寫生辰排盤？
               </p>
             </div>
             <button

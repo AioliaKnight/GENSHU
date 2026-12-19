@@ -4,7 +4,7 @@ import { LoginScreenClient } from "@/components/auth/LoginScreenClient";
 export const metadata: Metadata = {
   title: "帳號登入與雲端同步",
   description:
-    "登入 GENSHU · 玄樞 Google 帳號，透過個人 Google Drive 隱藏空間跨裝置同步備份命造檔案、占卜日誌與活盤紀錄，或免註冊直接進入 APP。",
+    "登入 Google 帳號，透過個人 Google Drive 跨裝置同步命盤檔案、占卜日誌與活盤紀錄；也可以免註冊直接使用。",
   alternates: { canonical: "/login" },
   robots: { index: false, follow: true },
 };

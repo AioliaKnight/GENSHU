@@ -1510,7 +1510,7 @@ export function AppHomeClient() {
                         className="flex items-center justify-between gap-3 rounded-xl reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3.5 py-3 transition-colors group"
                       >
                         <span className="text-xs text-[var(--text-muted)]">
-                          尚未釘選親友命造，可透過開卷儀式新增
+                          尚未釘選親友檔案，可隨時新增
                         </span>
                         <span className="text-xs font-bold tone-brand inline-flex items-center gap-0.5 shrink-0">
                           新增
@@ -1520,7 +1520,7 @@ export function AppHomeClient() {
                     ) : (
                       <div className="flex items-center gap-3 rounded-xl reading-well border border-[var(--border-subtle)] px-3.5 py-2.5 text-xs text-[var(--text-muted)]">
                         <GenshuMascotScene scene="home-empty-shelf" size={46} bubbleAlign="left" />
-                        <span>完成上方開卷儀式後，你的個人與親友命造將自動收錄於此。</span>
+                        <span>建立個人或親友檔案後，會自動收錄於此，方便隨時切換對照。</span>
                       </div>
                     )
                   ) : (

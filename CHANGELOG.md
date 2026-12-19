@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.122] - 2026-12-20
+### Site-Wide Onboarding, Page Metadata, GEO & Agent Guidelines Voice Alignment
+- **Onboarding & Page Copy Polish (`OnboardingWelcomeBanner.tsx`, `OnboardingGuide.tsx`, `QuickBirthChartBar.tsx`, `LivingChartOnboardingGuide.tsx`, `AppHomeClient.tsx`, `src/app/home/page.tsx`, `src/app/login/page.tsx`)**: Replaced remaining theatrical phrasing (`開卷儀式`, `鐫刻天賦字卡`) and leaked calibration counts (`6 題`/`40 題`, `第一階段準度增益`) with GENSHU's crisp, grounded editorial copy across onboarding banners, quick-chart bar, living-chart guide, `/home`, and `/login`.
+- **AI Discovery & Contributor Guardrails (`src/app/llms.txt/route.ts`, `AGENTS.md`)**: Embedded the founder's exact motto (`一陽一陰謂之道，去繁存真謂之樞`), `GEN` + `SHU` etymology, and AI-era metaphysics positioning into `/llms.txt`, and updated `AGENTS.md` to enforce `docs/BRAND_VOICE_AND_TONE.md` v2.2 rules across all future changes.
+
 ## [v12.121] - 2026-12-20
 ### Founder Brand Philosophy Extension — GENSHU Etymology & AI-Era Metaphysics Vision
 - **Unified Brand Philosophy & Etymology (`BRAND_CIS.md` v6.3, `docs/BRAND_VOICE_AND_TONE.md` v2.2, `README.md`, `docs/BUSINESS_BLUEPRINT.md`, `docs/PITCH_DECK_SCRIPT.md`, `src/lib/brand.ts`)**: Codified the founder's exact motto (`一陽一陰謂之道，去繁存真謂之樞`), bilingual etymology (`GEN` = Genesis/Birth/New Generation; `SHU` = Encyclopedia/Book 「書」 × Central Nexus 「樞」), and three-tier long-term vision — uniting East × West cross-validation to bridge a new generation of metaphysics and pioneer next-generation metaphysics for the AI era through deterministic astronomy and longitudinal Living-Chart feedback.
