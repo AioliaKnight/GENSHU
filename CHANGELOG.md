@@ -1,5 +1,13 @@
 # Changelog
 
+## [v12.57] — 塔羅牌面互動解法升級：連貫因果鏈、牌義橋接與元素化學反應 (`12.1.47`)
+
+- **牌義關聯與因果推演引擎 (`tarotPictorialInteractionDB.ts`, `tarotRunes.ts`)**：
+  - 新增 `evaluatePairElementalChemistry`（火／水／風／土 10 種元素組合與實際牌義聯動）、`evaluatePolarityAndArcanaShift`（正逆位流動方向與大小阿爾克那權重升格／落地解析）與 `buildMeaningBridge`（FNV-1a 多變體因果推演，將前牌牌位與核心牌義透過視線構圖自然銜接至後牌）。
+  - 新增 `buildCausalChain` 與重構 `storyboardNarrative`，依牌序輸出「起勢 ➔ 承接 ➔ 轉折 ➔ 收束」完整邏輯推演脈絡，告別只談幾何方向卻與牌義脫節的碎片化描述。
+- **牌面互動 UI/UX 升級 (`TarotPictorialInteractionDeck.tsx`)**：
+  - 升級為三視角閱讀切換：「連貫因果鏈（預設總覽起承轉合，可一鍵展開任意組鄰牌詳解）」、「逐對牌義互動（新增牌義因果關聯區塊、元素化學反應、正逆大小牌轉折、單牌元素與核心關鍵詞標籤，以及底部上一組／下一組導覽）」、「氛圍與總斷」。
+
 ## [v12.56] — 全站跨頁面敘事多樣性擴充、冗餘說明瘦身與重複項目去重 (`12.1.46`)
 
 - **跨頁面敘事多樣性資料庫 (`multiPageNarrativeDB.ts`)**：

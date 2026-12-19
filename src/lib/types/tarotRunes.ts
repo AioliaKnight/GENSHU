@@ -61,11 +61,31 @@ export interface TarotPictorialPairLink {
   itemInteractionNote?: string;
   splitVectorAlert?: string;
   atmosphereShift?: string;
+  meaningBridge?: string;
+  elementalChemistry?: {
+    label: string;
+    detail: string;
+    tone: "synergy" | "tension" | "neutral";
+  };
+  polarityShift?: string;
   practicalTakeaway: string;
+}
+
+export interface TarotPictorialCausalStep {
+  step: number;
+  phase: "起勢" | "承接" | "轉折" | "收束";
+  cardName: string;
+  positionLabel: string;
+  element: "火" | "水" | "風" | "土";
+  isReversed: boolean;
+  isMajor: boolean;
+  coreMeaning: string;
+  logicalConnector: string;
 }
 
 export interface TarotPictorialInteractionReport {
   pairLinks: TarotPictorialPairLink[];
+  causalChain?: TarotPictorialCausalStep[];
   sharedMotifBridges: { motif: string; cards: string[]; meaning: string }[];
   atmosphereArc: string;
   populationRhythm: string;

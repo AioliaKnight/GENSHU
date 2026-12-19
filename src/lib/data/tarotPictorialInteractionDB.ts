@@ -1,6 +1,7 @@
 import type {
   DrawnTarotCard,
   TarotPictorialCardMeta,
+  TarotPictorialCausalStep,
   TarotPictorialGaze,
   TarotPictorialInteractionReport,
   TarotPictorialItemSide,
@@ -974,6 +975,247 @@ export function getCardPictorialMeta(cardId: string, isReversed: boolean): Tarot
   };
 }
 
+
+function picHash(seed: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+
+function pickPicVariant<T>(seed: string, pool: readonly T[]): T {
+  return pool[picHash(seed) % pool.length];
+}
+
+function sanitizePicZh(text: string): string {
+  return text
+    .replace(/。{2,}/g, "。")
+    .replace(/，{2,}/g, "，")
+    .replace(/([！？])。/g, "$1")
+    .trim();
+}
+
+function cardCorePhrase(c: DrawnTarotCard): string {
+  const kws = (c.keywords || []).filter(Boolean).slice(0, 2);
+  return kws.length > 0 ? kws.join("・") : c.name;
+}
+
+function evaluatePairElementalChemistry(
+  a: DrawnTarotCard,
+  b: DrawnTarotCard
+): NonNullable<TarotPictorialPairLink["elementalChemistry"]> {
+  const eA = a.element;
+  const eB = b.element;
+  const kwA = cardCorePhrase(a);
+  const kwB = cardCorePhrase(b);
+
+  if (eA === eB) {
+    const sameLabel: Record<DrawnTarotCard["element"], string> = {
+      火: "雙火疊燃・行動加速",
+      水: "雙水共振・情感深化",
+      風: "雙風交鋒・思辨銳化",
+      土: "雙土築實・資源固化",
+    };
+    return {
+      label: sameLabel[eA],
+      tone: "synergy",
+      detail: sanitizePicZh(
+        `兩張皆屬「${eA}」元素，【${a.name}（${kwA}）】的能量無耗損直接放大至【${b.name}（${kwB}）】，同質推進最快，但也要留意單一元素過旺而忽略另一面平衡。`
+      ),
+    };
+  }
+
+  const pair = [eA, eB].sort().join("+");
+  if (pair === "火+風") {
+    return {
+      label: "風助火勢・觀念引爆行動",
+      tone: "synergy",
+      detail: sanitizePicZh(
+        `${eA === "風" ? "風象思維" : "火象衝勁"}與${eB === "火" ? "火象執行" : "風象策略"}高度互補：【${a.name}（${kwA}）】替【${b.name}（${kwB}）】點火擴散，想法能迅速落地成可見行動。`
+      ),
+    };
+  }
+  if (pair === "土+水") {
+    return {
+      label: "水潤沃土・感性化為實質收成",
+      tone: "synergy",
+      detail: sanitizePicZh(
+        `${eA === "水" ? "水象共情" : "土象根基"}滋養${eB === "土" ? "土象實務" : "水象關係"}：【${a.name}（${kwA}）】能穩步沉澱為【${b.name}（${kwB}）】的長期信任與具體資產。`
+      ),
+    };
+  }
+  if (pair === "火+水") {
+    return {
+      label: "水火激盪・直覺衝動與情緒拉扯",
+      tone: "tension",
+      detail: sanitizePicZh(
+        `火象追求快進、水象重視感受，【${a.name}（${kwA}）】遇上【${b.name}（${kwB}）】容易出現「想衝卻心軟」或「情緒澆熄熱情」的內在蒸騰，須先安撫感受再定行動節奏。`
+      ),
+    };
+  }
+  if (pair === "土+風") {
+    return {
+      label: "風土磨合・理想藍圖與現實條件校準",
+      tone: "tension",
+      detail: sanitizePicZh(
+        `風象重邏輯變通、土象重成本與穩定，【${a.name}（${kwA}）】轉入【${b.name}（${kwB}）】時會遇上「想法很好但執行門檻高」的實務檢驗，把規格拆小分批落地最能過關。`
+      ),
+    };
+  }
+  if (pair === "火+土") {
+    return {
+      label: "火煉成器・熱情轉化為可持續結構",
+      tone: "neutral",
+      detail: sanitizePicZh(
+        `【${a.name}（${kwA}）】與【${b.name}（${kwB}）】構成火土接力：短線熱度必須經過耐心與制度打磨，才能從一時火花變成能長久運轉的成果。`
+      ),
+    };
+  }
+  // 水 + 風
+  return {
+    label: "風水流動・理性釐清情緒迷霧",
+    tone: "neutral",
+    detail: sanitizePicZh(
+      `【${a.name}（${kwA}）】與【${b.name}（${kwB}）】在理性與感受之間切換，適合把難以言說的直覺寫成清楚條件，既保留溫度又不失客觀判斷。`
+    ),
+  };
+}
+
+function evaluatePolarityAndArcanaShift(a: DrawnTarotCard, b: DrawnTarotCard): string {
+  const polPart =
+    !a.isReversed && !b.isReversed
+      ? "正位 ➔ 正位（動能暢通，前牌狀態順勢顯化為後牌結果）"
+      : !a.isReversed && b.isReversed
+      ? "正位 ➔ 逆位（外部推進遇阻力，後段能量轉向內縮、延遲或過度用力）"
+      : a.isReversed && !b.isReversed
+      ? "逆位 ➔ 正位（破繭轉折，原本壓抑卡頓的議題在後段找到出口並明朗化）"
+      : "逆位 ➔ 逆位（雙重內耗警示，兩階段皆有未釋放的阻滯，須先處理內在卡點再行動）";
+
+  const arcanaPart =
+    !a.isMajor && b.isMajor
+      ? "；由小牌升格為大阿爾克那，代表眼前的日常選擇將觸發關鍵人生轉折。"
+      : a.isMajor && !b.isMajor
+      ? "；由大阿爾克那落地為小牌，代表宏大命題正轉化為具體可執行的日常步驟。"
+      : a.isMajor && b.isMajor
+      ? "；雙大阿爾克那連發，屬於影響深遠的宿命級主軸節點。"
+      : "；雙小牌相連，成敗高度取決於當下的日常操作與細節微調。";
+
+  return sanitizePicZh(`${polPart}${arcanaPart}`);
+}
+
+function buildMeaningBridge(
+  a: DrawnTarotCard,
+  b: DrawnTarotCard,
+  interactionType: TarotPictorialPairLink["interactionType"],
+  elemChem: NonNullable<TarotPictorialPairLink["elementalChemistry"]>
+): string {
+  const kwA = cardCorePhrase(a);
+  const kwB = cardCorePhrase(b);
+  const stateA = a.isReversed ? "逆位卡頓／內化" : "正位展開";
+  const stateB = b.isReversed ? "逆位受阻／轉向內省" : "正位落實";
+  const seed = `${a.cardId}|${a.isReversed}|${b.cardId}|${b.isReversed}|${interactionType}`;
+
+  if (interactionType === "mutual_gaze") {
+    return sanitizePicZh(
+      pickPicVariant(seed, [
+        `因果推演：在「${a.positionLabel}」位置上，【${a.name}】以${stateA}呈現「${kwA}」，視線正面鎖定「${b.positionLabel}」的【${b.name}（${kwB}・${stateB}）】——兩組牌義互為鏡像與前提，唯有同時回應「${kwA}」與「${kwB}」，核心僵局才會一次打通（${elemChem.label}）。`,
+        `牌義對話：【${a.name}】所代表的「${kwA}」並沒有獨自結束，而是直接與【${b.name}】的「${kwB}」正面對質；配合「${elemChem.label}」的能量互動，這兩張牌共同決定了整件事的真實平衡點。`,
+      ])
+    );
+  }
+  if (interactionType === "forward_flow") {
+    return sanitizePicZh(
+      pickPicVariant(seed, [
+        `因果推演：因為在「${a.positionLabel}」先經歷了【${a.name}】的「${kwA}（${stateA}）」，同向朝右的視線把這股慣性直接推送進「${b.positionLabel}」，自然催生出【${b.name}】的「${kwB}（${stateB}）」；在「${elemChem.label}」加持下，前因與後果高度連貫。`,
+        `順流邏輯：【${a.name}（${kwA}）】是發動機、【${b.name}（${kwB}）】是承接果實的下一站，兩者同向推進且呈現「${elemChem.label}」，只要把前牌功課做足，後牌局面便會水到渠成。`,
+      ])
+    );
+  }
+  if (interactionType === "back_to_back") {
+    return sanitizePicZh(
+      pickPicVariant(seed, [
+        `斷裂推演：「${a.positionLabel}」的【${a.name}（${kwA}）】仍把重心往舊處拉，但「${b.positionLabel}」的【${b.name}（${kwB}）】已轉向另一側展開——這說明兩階段的目標出現結構性脫鉤（${elemChem.label}），不能再用舊牌的慣性去經營新局。`,
+        `分歧邏輯：【${a.name}】所執著的「${kwA}」與【${b.name}】所指向的「${kwB}」正背道而馳；若試圖兩邊兼顧只會互相消耗，必須明確切割舊模式才能進入下一段牌義。`,
+      ])
+    );
+  }
+  if (interactionType === "backward_look") {
+    return sanitizePicZh(
+      pickPicVariant(seed, [
+        `回望推演：雖然時間已從「${a.positionLabel}」推進到「${b.positionLabel}」，但【${a.name}（${kwA}）】與【${b.name}（${kwB}）】雙雙朝左回看，代表後段牌義之所以受牽制，根源正是前段未結案的情緒或舊習慣仍在反覆回放（${elemChem.label}）。`,
+        `因果卡點：【${b.name}】的「${kwB}」無法順利往前展開，是因為當事人仍停在【${a.name}】的「${kwA}」裡反覆驗證過去；先替前牌畫上句點，後牌才轉得動。`,
+      ])
+    );
+  }
+  if (interactionType === "exit_turn") {
+    return sanitizePicZh(
+      pickPicVariant(seed, [
+        `換場推演：從「${a.positionLabel}」的【${a.name}（${kwA}）】轉向「${b.positionLabel}」的【${b.name}（${kwB}）】時，畫面出現轉身抽離——意味舊階段的運作方式已到盡頭，透過「${elemChem.label}」的張力迫使你換一條更清醒的路。`,
+        `斷捨邏輯：背身姿態把【${a.name}（${kwA}）】與【${b.name}（${kwB}）】切出明顯分水嶺，提醒你不再戀棧無效消耗，主動切換心態與場域。`,
+      ])
+    );
+  }
+  if (interactionType === "direct_confront") {
+    return sanitizePicZh(
+      pickPicVariant(seed, [
+        `主導推演：從【${a.name}（${kwA}）】過渡到【${b.name}（${kwB}）】的關鍵並不在外人，而在於直視觀者的牌面直接點名你本人——唯有你主動承接「${elemChem.label}」帶來的決策權，前後兩張牌義才會朝有利方向收斂。`,
+        `點醒邏輯：【${a.name}（${kwA}）】鋪墊出的局勢正等待你表態，直視姿態要求你正面回應【${b.name}（${kwB}）】的核心課題，拖延觀望只會讓主導權流失。`,
+      ])
+    );
+  }
+  return sanitizePicZh(
+    pickPicVariant(seed, [
+      `換檔推演：「${a.positionLabel}」的【${a.name}（${kwA}・${stateA}）】先替局勢定下基調，再經由視線高低轉換與「${elemChem.label}」的節奏切換，將焦點平滑導入「${b.positionLabel}」的【${b.name}（${kwB}・${stateB}）】。`,
+      `牌義轉承：前牌【${a.name}】負責展開「${kwA}」，後牌【${b.name}】負責收攏「${kwB}」，兩者透過「${elemChem.label}」形成明確的階段遞進。`,
+    ])
+  );
+}
+
+function buildCausalChain(
+  cards: DrawnTarotCard[],
+  metas: TarotPictorialCardMeta[],
+  pairLinks: TarotPictorialPairLink[]
+): TarotPictorialCausalStep[] {
+  return cards.map((card, idx) => {
+    const phase: TarotPictorialCausalStep["phase"] =
+      idx === 0
+        ? "起勢"
+        : idx === cards.length - 1
+        ? "收束"
+        : idx === Math.floor(cards.length / 2)
+        ? "轉折"
+        : "承接";
+    const coreMeaning = cardCorePhrase(card);
+    const nextLink = pairLinks[idx];
+    const prevLink = idx > 0 ? pairLinks[idx - 1] : null;
+
+    let logicalConnector = "";
+    if (cards.length === 1) {
+      logicalConnector = `單牌核心聚焦於「${coreMeaning}」，畫面呈「${metas[0].gazeLabel.split("（")[0]}」，直接指明當下最該面對的實質重點。`;
+    } else if (idx === 0 && nextLink) {
+      logicalConnector = `以此為起點，透過「${nextLink.badge.split("・")[0]}」與「${nextLink.elementalChemistry?.label.split("・")[0] || "能量轉承"}」，把「${coreMeaning}」推進至下一張【${cards[1].name}】。`;
+    } else if (idx === cards.length - 1 && prevLink) {
+      logicalConnector = `承接前段【${cards[idx - 1].name}】的「${prevLink.badge.split("・")[0]}」，最終把整組牌義收斂為「${coreMeaning}（${card.isReversed ? "逆位需內調" : "正位落實"}）」。`;
+    } else if (nextLink && prevLink) {
+      logicalConnector = `先承接前牌的「${prevLink.badge.split("・")[0]}」，再經由「${nextLink.badge.split("・")[0]}（${nextLink.elementalChemistry?.label.split("・")[0] || "牌義銜接"}）」將局勢轉入【${cards[idx + 1].name}】。`;
+    }
+
+    return {
+      step: card.positionIndex,
+      phase,
+      cardName: `${card.name}${card.isReversed ? "（逆位）" : "（正位）"}`,
+      positionLabel: card.positionLabel,
+      element: card.element,
+      isReversed: card.isReversed,
+      isMajor: card.isMajor,
+      coreMeaning,
+      logicalConnector: sanitizePicZh(logicalConnector),
+    };
+  });
+}
+
 function classifyPairInteraction(
   a: DrawnTarotCard,
   b: DrawnTarotCard,
@@ -1093,6 +1335,10 @@ function classifyPairInteraction(
     atmosphereShift = "破框釋放（嚴謹秩序 ➔ 活力展開）";
   }
 
+  const elementalChemistry = evaluatePairElementalChemistry(a, b);
+  const polarityShift = evaluatePolarityAndArcanaShift(a, b);
+  const meaningBridge = buildMeaningBridge(a, b, interactionType, elementalChemistry);
+
   return {
     fromIndex: a.positionIndex,
     toIndex: b.positionIndex,
@@ -1105,12 +1351,15 @@ function classifyPairInteraction(
     arrowGlyph,
     tone,
     headline,
-    narrative,
+    narrative: sanitizePicZh(narrative),
     itemInteractionBadge,
-    itemInteractionNote,
-    splitVectorAlert,
+    itemInteractionNote: itemInteractionNote ? sanitizePicZh(itemInteractionNote) : undefined,
+    splitVectorAlert: splitVectorAlert ? sanitizePicZh(splitVectorAlert) : undefined,
     atmosphereShift,
-    practicalTakeaway,
+    meaningBridge,
+    elementalChemistry,
+    polarityShift,
+    practicalTakeaway: sanitizePicZh(practicalTakeaway),
   };
 }
 
@@ -1174,15 +1423,28 @@ export function analyzePictorialInteractions(cards: DrawnTarotCard[]): TarotPict
   const itemHandoffLinks = pairLinks.filter((l) => Boolean(l.itemInteractionBadge));
   const splitCards = cards.filter((_, idx) => metas[idx].isSplitVector);
 
+  const causalChain = buildCausalChain(cards, metas, pairLinks);
+  const firstCard = cards[0];
+  const lastCard = cards[cards.length - 1];
+  const middleLink = pairLinks[0];
   const storyboardNarrative =
     cards.length === 1
-      ? `單牌定格聚焦於【${cards[0].name}（${cards[0].isReversed ? "逆位" : "正位"}）】：視線呈「${metas[0].gazeLabel}」、核心物件為「${metas[0].keyItems.slice(0, 2).join("、")}（${metas[0].itemSideLabel}）」，${metas[0].actionVector}。`
-      : `若依 1909 偉特原畫把整組牌當成連環分鏡來讀：開場由【${cards[0].name}】以「${metas[0].gazeLabel.split("（")[0]}・${metas[0].keyItems[0]}」起勢，經由${pairLinks
-          .slice(0, 2)
-          .map((l) => `「${l.fromCardName} ${l.arrowGlyph} ${l.toCardName}（${l.badge.split("・")[0]}）」`)
-          .join("、")}串接推進${
-          itemHandoffLinks.length > 0 ? `，並出現「${itemHandoffLinks[0].itemInteractionBadge}」跨牌物品聯動` : ""
-        }，最終定格於【${cards[cards.length - 1].name}（${metas[cards.length - 1].gazeLabel.split("（")[0]}）】。`;
+      ? sanitizePicZh(
+          `單牌定格聚焦於【${firstCard.name}（${firstCard.isReversed ? "逆位" : "正位"}・${firstCard.element}象）】，核心牌義落在「${cardCorePhrase(firstCard)}」；畫面視線呈「${metas[0].gazeLabel}」、核心物件為「${metas[0].keyItems.slice(0, 2).join("、")}」，${metas[0].actionVector}。`
+        )
+      : sanitizePicZh(
+          `整組牌面的邏輯主線由「${firstCard.positionLabel}」的【${firstCard.name}（${cardCorePhrase(firstCard)}）】起勢，透過${
+            middleLink
+              ? `「${middleLink.badge.split("・")[0]} × ${middleLink.elementalChemistry?.label.split("・")[0] || "能量轉換"}」`
+              : "相鄰視線銜接"
+          }推動中段演變${
+            pairLinks.length >= 2
+              ? `，再經由【${pairLinks[pairLinks.length - 1].fromCardName} ${pairLinks[pairLinks.length - 1].arrowGlyph} ${pairLinks[pairLinks.length - 1].toCardName}】的「${pairLinks[pairLinks.length - 1].badge.split("・")[0]}」完成轉折`
+              : ""
+          }${
+            itemHandoffLinks.length > 0 ? `（伴隨「${itemHandoffLinks[0].itemInteractionBadge}」實質聯動）` : ""
+          }，最終在「${lastCard.positionLabel}」收束於【${lastCard.name}（${cardCorePhrase(lastCard)}・${lastCard.isReversed ? "逆位收斂" : "正位定案"}）】。`
+        );
 
   const synergyLinks = pairLinks.filter((l) => l.tone === "synergy");
   const tensionLinks = pairLinks.filter((l) => l.tone === "tension");
@@ -1222,6 +1484,7 @@ export function analyzePictorialInteractions(cards: DrawnTarotCard[]): TarotPict
 
   return {
     pairLinks,
+    causalChain,
     sharedMotifBridges,
     atmosphereArc,
     populationRhythm,
