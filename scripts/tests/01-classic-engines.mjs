@@ -1708,7 +1708,7 @@ export async function run(ctx) {
     assert.equal(bundle.markdownPrompt.includes("[object Object]"), false, "AI Export Markdown must never emit [object Object]");
 
     // v12.39: Verify deterministic Zero-LLM multi-year event activation & Day-Master pressure damping
-    const { computeDayMasterDampingProfile, evaluateMultiYearEventSignals } = await import("@/lib/engines/baziMultiYearEventEngine");
+    const { computeDayMasterDampingProfile, evaluateMultiYearEventSignals, evaluateEventGivenYearZScores } = await import("@/lib/engines/baziMultiYearEventEngine");
     const damping = computeDayMasterDampingProfile(res);
     assert.ok(damping.dampingFactor >= 0.72 && damping.dampingFactor <= 1.0, "dampingFactor must stay in [0.72, 1.00]");
     assert.equal(damping.tierWeights.tier1Chassis, 0.65, "Tier 1 chassis weight must be 0.65");
@@ -1745,6 +1745,11 @@ export async function run(ctx) {
     assert.ok(["務實互助型", "獨立晚婚型", "現實磨合型", "高張力分合防線"].includes(rlc.marriageReality.quadrant), "Invalid marriage quadrant");
     assert.ok(["高", "中", "低"].includes(rlc.elementStress.stressLevel), "Invalid element stress level");
     assert.ok(rlc.earlyOrigin.learningPlainSummary.length > 20, "earlyOrigin learning summary must be substantive");
+    // v12.47: Verify Earthly-Branch zhiMainTenGod, chart-specific domainZScores & 12D lifeEvidenceScores
+    assert.ok(Boolean(multiYear.rows[0].zhiMainTenGod && typeof multiYear.rows[0].domainZScores.marriage === "number"), "Multi-year rows must include zhiMainTenGod and domainZScores");
+    const egyRow = evaluateEventGivenYearZScores(res, 2026);
+    assert.ok(Boolean(egyRow && typeof egyRow.domainZScores.healthLegalCrisis === "number"), "evaluateEventGivenYearZScores must return chart-normalized domainZScores");
+    assert.ok(Boolean(rlc.lifeBaselineProfile?.lifeEvidenceScores && typeof rlc.lifeBaselineProfile.lifeEvidenceScores.wealthCapacity === "number"), "realLifeCalibration must expose 12D lifeEvidenceScores");
 
     // v12.42: Verify Anti-Drama baseline flag, Tier 1 十二長生/旬空 export, and HK 1941–1945 wartime DST
     assert.equal(typeof rlc.isCalmBaselineYear, "boolean", "realLifeCalibration must expose isCalmBaselineYear");

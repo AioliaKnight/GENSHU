@@ -610,6 +610,93 @@ export function buildRealLifeCalibrationReport(params: {
       percentage: x.percentage,
     }));
 
+  const parentPalace = ziwei.palaces.find((p) => p.name === "父母宮");
+  const propPalace = ziwei.palaces.find((p) => p.name === "田宅宮");
+  const spousePal = ziwei.palaces.find((p) => p.name === "夫妻宮");
+  const hasMalefic = (pal: typeof mingPalace) =>
+    (pal?.minorStars || []).filter((st) => ["擎羊", "陀羅", "火星", "鈴星", "地空", "地劫"].includes(st.name)).length;
+  const hasAuspicious = (pal: typeof mingPalace) =>
+    (pal?.minorStars || []).filter((st) => ["左輔", "右弼", "文昌", "文曲", "天魁", "天鉞", "祿存"].includes(st.name)).length;
+
+  const lifeEvidenceScores = {
+    originSupport: clamp(
+      50 +
+        (earlyOrigin.originSupportLevel === "穩定托底型" ? 22 : earlyOrigin.originSupportLevel === "早年自力型" ? -22 : 0) +
+        hasAuspicious(parentPalace) * 5 -
+        hasMalefic(parentPalace) * 6 +
+        (propPalace?.majorStars.some((st) => st.mutagen === "祿" || st.mutagen === "科") ? 10 : 0) -
+        (propPalace?.majorStars.some((st) => st.mutagen === "忌") ? 10 : 0)
+    ),
+    educationAptitude: clamp(
+      45 +
+        educationTierRank * 12 +
+        (hasWenStars ? 12 : 0) +
+        Math.min(sealCnt, 3) * 5 -
+        (wealthCnt >= 3 && sealCnt >= 1 ? 10 : 0)
+    ),
+    wealthCapacity: clamp(
+      45 +
+        (dm.strengthScore >= 50 ? 12 : -8) +
+        Math.min(wealthCnt, 3) * 8 +
+        (wealthHasHuaLu ? 14 : 0) +
+        hasAuspicious(wealthPalace) * 4 -
+        (wealthHasHuaJi ? 14 : 0) -
+        (peerCnt >= 3 ? 10 : 0)
+    ),
+    debtRisk: clamp(
+      35 +
+        (peerCnt >= 3 ? 16 : 0) +
+        (wealthHasHuaJi ? 18 : 0) +
+        hasMalefic(wealthPalace) * 7 +
+        (dm.strengthScore < 40 ? 10 : 0) -
+        (wealthHasHuaLu ? 10 : 0)
+    ),
+    authorityCareer: clamp(
+      42 +
+        Math.min(officialCnt, 3) * 10 +
+        (hasZiFuWuXiang ? 14 : 0) +
+        (careerPalace?.majorStars.some((st) => st.mutagen === "權" || st.mutagen === "科") ? 12 : 0) +
+        hasAuspicious(careerPalace) * 4
+    ),
+    entrepreneurship: clamp(
+      40 +
+        (hasShaPoLang ? 18 : 0) +
+        Math.min(outputCnt, 3) * 8 +
+        (dm.strengthScore >= 54 ? 10 : -8) +
+        (wealthCnt >= 2 ? 8 : 0)
+    ),
+    marriageStability: clamp(
+      68 -
+        tensionScore * 10 +
+        hasAuspicious(spousePal) * 5 -
+        hasMalefic(spousePal) * 6
+    ),
+    marriageDelayOrSingle: clamp(
+      35 +
+        (spouseStarCount === 0 ? 28 : 0) +
+        (spousePal && spousePal.majorStars.length === 0 ? 16 : 0) +
+        (quadrant === "獨立晚婚型" ? 15 : 0)
+    ),
+    divorceRisk: clamp(
+      25 +
+        tensionScore * 12 +
+        hasMalefic(spousePal) * 7 +
+        (spouseSelfJi ? 14 : 0)
+    ),
+    extroversionAssertiveness: clamp(
+      42 +
+        (dm.strengthScore >= 54 ? 14 : -10) +
+        (hasShaPoLang ? 16 : 0) +
+        Math.min(peerCnt + outputCnt, 4) * 5
+    ),
+    introversionCaution: clamp(
+      42 +
+        (dm.strengthScore < 46 ? 14 : -8) +
+        (hasJiYueTongLiang ? 16 : 0) +
+        Math.min(sealCnt, 3) * 7
+    ),
+  };
+
   const lifeBaselineProfile: RealLifeBaselineProfile = {
     originTier,
     wealthTier,
@@ -617,6 +704,7 @@ export function buildRealLifeCalibrationReport(params: {
     careerArchetype,
     educationTierRank,
     topHealthElements,
+    lifeEvidenceScores,
   };
 
   return {

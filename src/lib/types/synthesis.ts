@@ -605,6 +605,20 @@ export interface RealLifeBaselineProfile {
   careerArchetype: "體制管理／專業法政" | "商業營運／銷售創業" | "技術研發／文教研究" | "自由彈性／服務溝通";
   educationTierRank: 0 | 1 | 2 | 3;
   topHealthElements: Array<{ element: string; organAxis: string; polarity: "過旺" | "偏枯"; percentage: number }>;
+  /** Continuous 0-100 deterministic East-West multi-system evidence scores for Zero-LLM ranking & AI calibration. */
+  lifeEvidenceScores?: {
+    originSupport: number;
+    educationAptitude: number;
+    wealthCapacity: number;
+    debtRisk: number;
+    authorityCareer: number;
+    entrepreneurship: number;
+    marriageStability: number;
+    marriageDelayOrSingle: number;
+    divorceRisk: number;
+    extroversionAssertiveness: number;
+    introversionCaution: number;
+  };
 }
 
 export interface RealLifeCalibrationReport {

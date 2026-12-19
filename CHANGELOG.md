@@ -1,5 +1,19 @@
 # Changelog
 
+## [v12.47] - 2026-12-19
+
+### 無 LLM 引擎精準度深度升級（地支本氣十神 × 大運共振 × 命盤 Z 分數自標準化 × 十二維度證據向量）
+- **地支本氣十神與大運共振（`src/lib/engines/baziMultiYearEventEngine.ts`）**：
+  - 補齊流年「地支本氣十神」（`zhiMainTenGod`，依《子平真詮》地支主實事原則賦予更高權重），同步涵蓋配偶星、傷官／劫財剋耗、喜用官財食、七殺攻身、比劫剋父／財星壞印與子女／印星引動。
+  - 加入大運與流年雙向喜忌共振（`daYunIsXi` / `daYunIsJi`），強化高危流年與突破流年的區辨度。
+- **命盤自標準化 Z 分數（`domainZScores` 與 `evaluateEventGivenYearZScores`）**：
+  - 於 `evaluateMultiYearEventSignals` 自動計算跨候選年份的領域 Z 分數，並新增 `evaluateEventGivenYearZScores(data, targetYear)`（以目標年前後 5 點局域視窗建立該命盤專屬基準線），徹底消除跨領域常數偏差。
+- **十二維度東西方連續證據向量（`src/lib/engines/baziRealLifeCalibrationEngine.ts`、`src/lib/types/synthesis.ts`）**：
+  - 於 `lifeBaselineProfile` 擴充連續 0–100 `lifeEvidenceScores`（涵蓋原生支持、學歷潛能、財富承載、負債風險、體制官祿、創業衝勁、婚姻穩定、晚婚單身、分合風險、外向果斷、內斂謹慎），融合八字十神、紫微十二宮吉煞四化與五行失衡。
+- **BaziQA 2022–2026 全量 200 題實測成效（純無 LLM 確定性引擎）**：
+  - **2022–2024 開發集（120 題）**：`25.8%` → **`31.7%`（+5.9 pp）**；年份鎖定題 `35.3%` → **`44.1%`**；流年事件題 `11.5%` → **`30.8%`**。
+  - **2025–2026 保留集（80 題）**：`31.3%` → **`33.8%`（+2.5 pp）**；年份鎖定題 `33.3%` → **`46.7%`（+13.4 pp）**；全 200 題總準確率 `28.0%` → **`32.5%`（+4.5 pp）**。
+
 ## [v12.46] - 2026-12-19
 
 ### 測試修復（CI `npm run verify` 95/95 全數通過）

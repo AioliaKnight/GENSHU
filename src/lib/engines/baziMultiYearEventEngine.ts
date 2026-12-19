@@ -63,6 +63,7 @@ export interface YearEventSignalRow {
   nominalAge: number;
   ganZhi: string;
   ganTenGod: string;
+  zhiMainTenGod: string;
   daYunGanZhi: string;
   maxSeverity: number;
   severityLabel: string;
@@ -82,6 +83,8 @@ export interface YearEventSignalRow {
   domainScores: Record<EventDomainKey, number>;
   /** Pure domain-specific differential score (removes baseline activation & cross-domain offset bias for Event-Given-Year ranking). */
   domainSpecificityScores: Record<EventDomainKey, number>;
+  /** Chart-specific Z-score normalized domain lift (mean=50, std=15 across the chart's own multi-year baseline). */
+  domainZScores: Record<EventDomainKey, number>;
   domainEvidence: Record<EventDomainKey, string[]>;
   /** Tier-2 Western outer-planet hard transits & Vedic Mahadasha transition flags for this year. */
   westVedicTriggers: string[];
@@ -254,6 +257,21 @@ export function computeDayMasterDampingProfile(params: {
  */
 
 const ZHI_SEQ = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+const ZHI_MAIN_GAN: Record<string, string> = {
+  子: "癸", 丑: "己", 寅: "甲", 卯: "乙", 辰: "戊", 巳: "丙",
+  午: "丁", 未: "己", 申: "庚", 酉: "辛", 戌: "戊", 亥: "壬",
+};
+const GAN_YANG = new Set(["甲", "丙", "戊", "庚", "壬"]);
+function getTenGodSimple(dmGan: string, targetGan: string): string {
+  const dmEl = GAN_ELEMENT[dmGan] || "土";
+  const tgEl = GAN_ELEMENT[targetGan] || "土";
+  const samePol = GAN_YANG.has(dmGan) === GAN_YANG.has(targetGan);
+  if (dmEl === tgEl) return samePol ? "比肩" : "劫財";
+  if (PRODUCES[dmEl] === tgEl) return samePol ? "食神" : "傷官";
+  if (CONTROLS[dmEl] === tgEl) return samePol ? "偏財" : "正財";
+  if (CONTROLLED_BY[dmEl] === tgEl) return samePol ? "七殺" : "正官";
+  return samePol ? "偏印" : "正印";
+}
 const STORAGE_BRANCHES = new Set(["辰", "戌", "丑", "未"]);
 const STORAGE_CLASH_PAIR: Record<string, string> = { 辰: "戌", 戌: "辰", 丑: "未", 未: "丑" };
 
@@ -446,6 +464,10 @@ export function evaluateMultiYearEventSignals(
     const ganIsJi = jiSet.has(ganElem);
     const zhiIsJi = jiSet.has(zhiElem);
     const ganTg = col.transitTenGod;
+    const zhiMainTenGod = getTenGodSimple(dm.gan, ZHI_MAIN_GAN[zhi] || "戊");
+    const daYunZhiElem = daYunGz.length >= 2 ? (ZHI_MAIN_ELEMENT[daYunGz[1]] || "土") : null;
+    const daYunIsXi = Boolean(daYunZhiElem && xiSet.has(daYunZhiElem));
+    const daYunIsJi = Boolean(daYunZhiElem && jiSet.has(daYunZhiElem));
 
     // Classical Annual Multi-System Triggers (v12.45: BaZi ShenSha/Storage/DaYun + Tier-2 West/Vedic)
     const isHongLuanTianXi = Boolean(hltx && (zhi === hltx.hongLuan || zhi === hltx.tianXi));
@@ -559,6 +581,10 @@ export function evaluateMultiYearEventSignals(
       deltas.marriage += 8;
       domainEvidence.marriage.push(`流年透出配偶星（${ganTg}）`);
     }
+    if ((gender === "female" && (zhiMainTenGod === "正官" || zhiMainTenGod === "七殺")) || (gender === "male" && (zhiMainTenGod === "正財" || zhiMainTenGod === "偏財"))) {
+      deltas.marriage += 10;
+      domainEvidence.marriage.push(`流年地支本氣為配偶星（${zhiMainTenGod}）`);
+    }
     if (yearlyPalace === "夫妻宮" || yearlyPalace === "子女宮") {
       deltas.marriage += 7;
       domainEvidence.marriage.push(`紫微流年疊入${yearlyPalace}`);
@@ -595,6 +621,13 @@ export function evaluateMultiYearEventSignals(
     if ((gender === "female" && ganTg === "傷官") || (gender === "male" && ganTg === "劫財")) {
       deltas.divorceCrisis += 8;
       domainEvidence.divorceCrisis.push(`流年透出${ganTg}剋耗配偶星`);
+    }
+    if ((gender === "female" && zhiMainTenGod === "傷官") || (gender === "male" && zhiMainTenGod === "劫財")) {
+      deltas.divorceCrisis += 9;
+      domainEvidence.divorceCrisis.push(`流年地支本氣${zhiMainTenGod}剋耗配偶星`);
+    }
+    if (daYunIsJi && hasRel("日柱", /六沖|相刑|六害|伏吟/)) {
+      deltas.divorceCrisis += 5;
     }
     if (isPeachBlossom && (hasOverlay("夫妻宮", "高壓疊忌") || hasRel("日柱", /六沖|相刑|六害/))) {
       deltas.divorceCrisis += 5;
@@ -639,6 +672,17 @@ export function evaluateMultiYearEventSignals(
       deltas.careerBreakthrough += 4;
       domainEvidence.careerBreakthrough.push("西占木星拱合助擴張");
     }
+    if ((zhiMainTenGod === "正官" || zhiMainTenGod === "正財" || zhiMainTenGod === "偏財" || zhiMainTenGod === "食神") && zhiIsXi) {
+      deltas.careerBreakthrough += 10;
+      domainEvidence.careerBreakthrough.push(`流年地支喜用${zhiMainTenGod}(${zhi})落實事業財祿`);
+    }
+    if (daYunIsXi && (ganIsXi || zhiIsXi)) {
+      deltas.careerBreakthrough += 5;
+      domainEvidence.careerBreakthrough.push("大運與流年雙喜用共振");
+    }
+    if (daYunIsJi && (ganIsJi || zhiIsJi)) {
+      deltas.careerBreakthrough -= 5;
+    }
     if (isSuiYunBingLin && ganIsXi && zhiIsXi) {
       deltas.careerBreakthrough += 6;
     }
@@ -655,8 +699,15 @@ export function evaluateMultiYearEventSignals(
 
     // 4. Wealth Loss / Fraud / Financial Pressure
     if ((ganTg === "劫財" || ganTg === "比肩") && (ganIsJi || dm.strengthScore >= 50)) {
-      deltas.wealthLoss += 11;
+      deltas.wealthLoss += 10;
       domainEvidence.wealthLoss.push(`流年透出${ganTg}奪財風險`);
+    }
+    if ((zhiMainTenGod === "劫財" || zhiMainTenGod === "比肩") && (zhiIsJi || dm.strengthScore >= 50)) {
+      deltas.wealthLoss += 11;
+      domainEvidence.wealthLoss.push(`流年地支本氣${zhiMainTenGod}奪財壓力`);
+    }
+    if (daYunIsJi && (ganIsJi || zhiIsJi)) {
+      deltas.wealthLoss += 5;
     }
     if (ganIsJi && zhiIsJi) {
       deltas.wealthLoss += 8;
@@ -693,8 +744,15 @@ export function evaluateMultiYearEventSignals(
       deltas.healthLegalCrisis += 6;
     }
     if (ganTg === "七殺" && (dm.strengthScore < 48 || ganIsJi)) {
-      deltas.healthLegalCrisis += 10;
-      domainEvidence.healthLegalCrisis.push("七殺攻身壓力高峰");
+      deltas.healthLegalCrisis += 9;
+      domainEvidence.healthLegalCrisis.push("流年天干七殺攻身壓力高峰");
+    }
+    if (zhiMainTenGod === "七殺" && (dm.strengthScore < 48 || zhiIsJi)) {
+      deltas.healthLegalCrisis += 11;
+      domainEvidence.healthLegalCrisis.push("流年地支本氣七殺攻身實質壓力");
+    }
+    if (daYunIsJi && col.severityLevel >= 2) {
+      deltas.healthLegalCrisis += 6;
     }
     if (ganTg === "偏印" && (ganIsJi || hasRel("時柱", /六沖|相刑/))) {
       deltas.healthLegalCrisis += 7;
@@ -745,10 +803,16 @@ export function evaluateMultiYearEventSignals(
       domainEvidence.parentsFamily.push("比劫剋財並引動年月父母宮（父星受壓）");
     }
     if (
-      (ganTg === "正財" || ganTg === "偏財") && hasYrMoCol
+      (ganTg === "正財" || ganTg === "偏財" || zhiMainTenGod === "正財" || zhiMainTenGod === "偏財") && hasYrMoCol
     ) {
-      deltas.parentsFamily += 7;
+      deltas.parentsFamily += 9;
       domainEvidence.parentsFamily.push("財星壞印並引動年月父母宮（母星受壓）");
+    }
+    if (
+      (zhiMainTenGod === "比肩" || zhiMainTenGod === "劫財") && hasYrMoCol
+    ) {
+      deltas.parentsFamily += 8;
+      domainEvidence.parentsFamily.push("地支比劫剋財並引動年月父母宮（父星受壓）");
     }
     if (clashesYrMoStorage) {
       deltas.parentsFamily += 6;
@@ -780,6 +844,14 @@ export function evaluateMultiYearEventSignals(
       deltas.educationChildren += 7;
       domainEvidence.educationChildren.push(`喜用印星(${ganTg})利學業文書`);
     }
+    if ((zhiMainTenGod === "正印" || zhiMainTenGod === "偏印") && zhiIsXi) {
+      deltas.educationChildren += 8;
+      domainEvidence.educationChildren.push(`流年地支喜用印星(${zhiMainTenGod})利升學考證`);
+    }
+    if ((gender === "female" && (zhiMainTenGod === "食神" || zhiMainTenGod === "傷官")) || (gender === "male" && (zhiMainTenGod === "正官" || zhiMainTenGod === "七殺"))) {
+      deltas.educationChildren += 8;
+      domainEvidence.educationChildren.push(`流年地支本氣子女星(${zhiMainTenGod})引動`);
+    }
     if (isHongLuanTianXi) {
       deltas.educationChildren += 5;
       domainEvidence.educationChildren.push("紅鸞／天喜利添丁喜慶");
@@ -799,6 +871,7 @@ export function evaluateMultiYearEventSignals(
       nominalAge: yr - birthYear + 1,
       ganZhi: gz,
       ganTenGod: ganTg,
+      zhiMainTenGod,
       daYunGanZhi: daYunGz,
       maxSeverity: col.severityLevel,
       severityLabel: col.severityLabel,
@@ -812,6 +885,7 @@ export function evaluateMultiYearEventSignals(
       eventActivationScore,
       domainScores,
       domainSpecificityScores,
+      domainZScores: { ...domainSpecificityScores },
       domainEvidence,
       westVedicTriggers,
     });
@@ -826,6 +900,19 @@ export function evaluateMultiYearEventSignals(
     "parentsFamily",
     "educationChildren",
   ];
+
+  // Chart-specific per-domain Z-score normalization across candidateYears (eliminates domain-frequency bias)
+  if (rows.length >= 2) {
+    for (const d of domains) {
+      const vals = rows.map((r) => r.domainSpecificityScores[d]);
+      const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+      const variance = vals.reduce((a, b) => a + (b - mean) * (b - mean), 0) / vals.length;
+      const std = Math.max(Math.sqrt(variance), 5);
+      for (const r of rows) {
+        r.domainZScores[d] = clamp(50 + Math.round(((r.domainSpecificityScores[d] - mean) / std) * 15));
+      }
+    }
+  }
   const topYearByDomain = {} as MultiYearEventReport["topYearByDomain"];
   for (const d of domains) {
     const sorted = [...rows].sort((a, b) => b.domainScores[d] - a.domainScores[d]);
@@ -869,4 +956,24 @@ export function evaluateMultiYearEventSignals(
     topYearByDomain,
     promptSummaryLines,
   };
+}
+
+/**
+ * Evaluates a single targetYear against a 5-year local chart-specific baseline
+ * ([yr-4, yr-2, yr, yr+2, yr+4]) so domainZScores reflects true domain anomaly
+ * relative to this exact chart's own surrounding decade (zero magic constants).
+ */
+export function evaluateEventGivenYearZScores(
+  data: UnifiedAnalysisResponse,
+  targetYear: number
+): YearEventSignalRow | null {
+  const windowYears = [
+    targetYear - 4,
+    targetYear - 2,
+    targetYear,
+    targetYear + 2,
+    targetYear + 4,
+  ];
+  const rep = evaluateMultiYearEventSignals(data, windowYears);
+  return rep.rows.find((r) => r.year === targetYear) || null;
 }
