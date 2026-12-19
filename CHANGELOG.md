@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.113] - 2026-12-20
+### Brand Introduction Page Editorial Rewrite
+- **Editorial Copy & Tone Rewrite (`src/lib/brand.ts`, `src/components/brand/BrandPageClient.tsx`)**: Replaced awkward/repetitive phrasing (including 「為什麼這裡的介面這麼安靜？」, repeated 「安靜 / 不嚇唬人」 refrains, and investor/engineering jargon like 「技術護城河 / MOAT / 40 題活盤 / MCP / NASA 等級」) with poised, natural Taiwanese editorial Traditional Chinese.
+- **Cleaner Page Architecture (`BrandPageClient.tsx`)**: Consolidated the redundant 5+5 commitments/moats double grid into a single 5-card 「五大原則」 section paired with 「三項基本準則」, tightened Hero proof cards, streamlined 「設計語言：為長文閱讀而生的宋瓷介面」, and rewrote the Brand FAQ into 5 concise, user-relevant questions with 44px touch ergonomics.
+
 ## [v12.112] - 2026-12-20
 ### Site-Wide Copy Declutter & Spirit Companion Dialogue Layout Polish
 - **Spirit Sanctuary (`CompanionDockCard.tsx`)**: Removed internal counts and game-spec clutter from user-facing buttons and cards (dropped `45 則` / `36 齣` badges on 閒聊話匣 & 三靈小劇場, removed `第 X/36 齣` counter from skit headers, removed mood quota fraction `(剩 X/Y)`, removed `(Lv.X 擴容)` and `專屬被動` jargon, and rewrote the expandable guide into 4 concise plain-language cards); upgraded main speech bubble (`text-[13px] sm:text-sm`) and trio skit dialogue bubbles (`text-xs sm:text-[13px]`, larger avatars & breathing room) for cleaner reading.
