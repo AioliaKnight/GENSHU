@@ -697,6 +697,23 @@ export function LandingPageClient() {
               </Link>
             </div>
 
+            {/* Editorial Architectural Visual Plate */}
+            <figure className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[0_18px_44px_-24px_rgba(24,36,34,0.22)]">
+              <div className="aspect-[16/8] sm:aspect-[24/9] w-full overflow-hidden">
+                <img
+                  src="/brand/brand-east-west-nexus.jpg"
+                  alt="GENSHU 玄樞 — 汝窯天青瓷碗、黃銅渾天儀環與手工宣紙靜物"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-center dark:brightness-[0.82] dark:contrast-[1.06]"
+                />
+              </div>
+              <figcaption className="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/92 text-[11px] font-mono tracking-[0.12em] text-[var(--text-muted)]">
+                <span>GENSHU · 玄樞｜東西方曆法與現代白話百科</span>
+                <span className="hidden sm:inline">一陽一陰謂之道，去繁存真謂之樞</span>
+              </figcaption>
+            </figure>
+
             {/* GEN / SHU / 玄樞 3-Column Etymology Strip */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               {BRAND_IDENTITY.brandEtymology.items.map((et) => (
@@ -743,16 +760,31 @@ export function LandingPageClient() {
           id="modules"
           className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 space-y-12"
         >
-          <div className="space-y-2 max-w-2xl">
-            <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
-              03 · 全部功能一覽
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
+            <div className="lg:col-span-7 space-y-2.5">
+              <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-brand font-bold">
+                03 · 全部功能一覽
+              </div>
+              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
+                核心入口與完整功能
+              </h2>
+              <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed max-w-xl">
+                可以從獨家「活盤實驗室」看未來 30 天節奏，或從最熟悉的八字、紫微與偉特塔羅出發，隨時切換全部東西方專館。
+              </p>
             </div>
-            <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
-              核心入口與完整功能
-            </h2>
-            <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-              可以從獨家「活盤實驗室」看未來 30 天節奏，或從最熟悉的八字、紫微與偉特塔羅出發，隨時切換全部東西方專館。
-            </p>
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[0_14px_36px_-22px_rgba(24,36,34,0.2)]">
+                <div className="aspect-[16/8.5] w-full overflow-hidden">
+                  <img
+                    src="/brand/living-chart-atelier.jpg"
+                    alt="GENSHU 玄樞 — 壓紋幾何弧線棉紙、黃銅分規與青瓷墨碟靜物"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-center dark:brightness-[0.82] dark:contrast-[1.06]"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Flagship Quartet — Song Five-Kiln Same-Kiln Distinct-Glaze Family */}

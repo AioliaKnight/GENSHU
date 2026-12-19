@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.124] - 2026-12-20
+### Bespoke Editorial Brand Photography Suite & Page Visual Integration
+- **3 New Song-Kiln Editorial Visual Assets (`public/brand/brand-east-west-nexus.jpg`, `public/brand/living-chart-atelier.jpg`, `public/brand/brand-study-ritual.jpg`)**: Designed and optimized three cohesive, zero-text architectural still-life visuals aligned with GENSHU's Ru-ware celadon, warm xuan paper, and brushed brass CIS palette (`1280×720` progressive JPEGs with automatic Yin-mode luminance balancing).
+- **Page Visual Integration (`src/components/landing/LandingPageClient.tsx`, `src/components/brand/BrandPageClient.tsx`)**: Resolved long text-only stretches on `/` and `/brand` by placing `brand-east-west-nexus.jpg` in `#brand-story`, `living-chart-atelier.jpg` in the `#modules` studio header spread, and `brand-study-ritual.jpg` in `/brand` Section `05 · 實際用途`.
+
 ## [v12.123] - 2026-12-20
 ### Homepage (/), Product Introduction & APP Home (/home) Design & UX Polish
 - **Product Intro & Homepage (`src/components/landing/LandingPageClient.tsx`)**: Added a quiet 3-point trust hairline beneath Hero CTAs, elevated the Live Dossier Specimen plate and Flagship cards with refined exhibition shadows & hover micro-motion, eliminated Hero/Section-02 headline duplication by introducing the 3-column `GEN` / `SHU` / `玄樞` etymology strip & AI-era vision in `#brand-story`, updated header CTA to `開始排盤`, and upgraded layer tabs to `44px` touch targets.

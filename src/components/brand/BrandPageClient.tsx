@@ -461,6 +461,23 @@ export function BrandPageClient() {
             </p>
           </div>
 
+          {/* Editorial Study Desk Atmosphere Plate */}
+          <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[0_18px_44px_-24px_rgba(24,36,34,0.22)]">
+            <div className="aspect-[16/8.5] sm:aspect-[24/9] w-full overflow-hidden">
+              <img
+                src="/brand/brand-study-ritual.jpg"
+                alt="GENSHU 玄樞 — 晨光中的青瓷茶盞、亞麻筆記本與黃銅羅盤書桌"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-center dark:brightness-[0.82] dark:contrast-[1.06]"
+              />
+            </div>
+            <figcaption className="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-[var(--border-subtle)]/80 bg-[var(--bg-card)]/92 text-[11px] font-mono tracking-[0.12em] text-[var(--text-muted)]">
+              <span>日常書房參照｜把東西方曆法融入真實生活節奏</span>
+              <span className="hidden sm:inline">GENSHU · 玄樞</span>
+            </figcaption>
+          </figure>
+
           {/* 5 Everyday Moments */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
             {BRAND_IDENTITY.lifestyleMoments.map((moment, idx) => (
