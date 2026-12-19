@@ -414,7 +414,8 @@ export async function run(ctx) {
     assert.equal(baziMeta.alternates?.canonical, "/bazi");
     assert.ok(String(baziMeta.title).includes("八字"), "BaZi route title must mention 八字");
     const baziJsonLd = buildRouteJsonLd("bazi");
-    assert.ok(Array.isArray(baziJsonLd["@graph"]) && baziJsonLd["@graph"].length === 2, "JSON-LD must include WebPage + BreadcrumbList");
+    const graphTypes = Array.isArray(baziJsonLd["@graph"]) ? baziJsonLd["@graph"].map((n) => n["@type"]) : [];
+    assert.ok(graphTypes.includes("WebPage") && graphTypes.includes("BreadcrumbList"), "JSON-LD must include WebPage + BreadcrumbList");
 
     // 4) Dynamic [module]/page.tsx uses generateStaticParams + dynamicParams = false
     const modPageSrc = fs.readFileSync(path.join(process.cwd(), "src/app/[module]/page.tsx"), "utf8");

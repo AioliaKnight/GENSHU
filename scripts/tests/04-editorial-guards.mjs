@@ -32,8 +32,9 @@ export async function run(ctx) {
     const { KB_MANIFEST } = await import("@/lib/data/kbManifest.generated");
 
     assert.equal(BRAND_IDENTITY.pillars.length, 4, "Brand identity must define all 4 foundational pillars");
-    assert.ok(BRAND_IDENTITY.manifestoLead.includes("人類出廠使用說明書"), "Brand manifesto must anchor Human Operating Manual concept");
-    assert.ok(BRAND_IDENTITY.manifestoBody.includes("共通之處") && BRAND_IDENTITY.manifestoBody.includes("矛盾"), "Manifesto must articulate East-West convergence and contradiction");
+    const storyCorpus = [BRAND_IDENTITY.manifestoLead, BRAND_IDENTITY.manifestoBody, ...BRAND_IDENTITY.brandStory.paragraphs].join("\n");
+    assert.ok(BRAND_IDENTITY.manifestoLead.includes("安靜明鏡") || BRAND_IDENTITY.manifestoLead.includes("讀懂自己"), "Brand manifesto must anchor quiet-mirror self-understanding positioning");
+    assert.ok(storyCorpus.includes("交互驗證") && (storyCorpus.includes("分歧") || storyCorpus.includes("差異")), "Brand story must articulate East-West cross-verification and divergence");
     assert.equal(PRICING_PLANS.length, 3, "Commercial architecture must define 3 tiers (Free/Pro/Master)");
     const pricingCorpus = JSON.stringify(PRICING_PLANS);
     assert.equal(pricingCorpus.includes("29 座"), false, "Pricing plans must not contain stale 29-DB copy");

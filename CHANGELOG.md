@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.131] — 2026-12-20
+### Fixed
+- **Verification Suite Alignment (`scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs`)**:
+  - Updated Test 47 to assert `@type` presence (`WebPage` + `BreadcrumbList`) in `buildRouteJsonLd` `@graph` alongside `WebApplication`.
+  - Updated Test 25 to validate the current「安靜明鏡」brand manifesto and East × West cross-verification narrative in `BRAND_IDENTITY` instead of retired pre-v12.113 phrasing, bringing `npm run verify` to 95/95 passing.
+
 ## [v12.130] — 2026-12-20
 ### Changed
 - **Extended Brand Story (`src/lib/brand.ts`, `src/components/brand/BrandPageClient.tsx`)**: Rewrote and expanded `brandStory.paragraphs` into a 4-part cohesive narrative (起心動念 → 天文實算去繁存真 → 東西交互驗證與 GEN/SHU 初衷 → AI 世代動態活盤命理學) with a quiet editorial pull-quote accent for `manifestoBody`.
