@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
   BookMarked,
+  BookOpen,
   Check,
   ChevronDown,
   ChevronUp,
@@ -11,6 +12,8 @@ import {
   History,
   KeyRound,
   Layers,
+  ListChecks,
+  PencilLine,
   Shuffle,
   SlidersHorizontal,
   Wand2,
@@ -21,7 +24,13 @@ import {
 } from "@/lib/data/tarotAdvancedMeta";
 import { TAROT_SPREADS } from "@/lib/engines/tarotEngine";
 import type { TarotSpreadId, TarotSpreadResult } from "@/lib/types";
-import { SAMPLE_TAROT_QUESTIONS, SpreadMiniDiagram } from "./tarotHelpers";
+import {
+  SPREAD_RECOMMENDED_QUESTIONS,
+  SPREAD_USAGE_GUIDES,
+  SpreadMiniDiagram,
+  TAROT_QUESTION_CATEGORIES,
+  type TarotQuestionCategoryId,
+} from "./tarotHelpers";
 import { GenshuMascotScene } from "@/components/common/GenshuMascotScene";
 
 type SpreadCategory = "popular" | "life" | "deep" | "all";
@@ -91,6 +100,9 @@ export function TarotRitualStage({
     SPREAD_CATEGORY_MAP[spreadId] || "popular"
   );
   const [showAdvanced, setShowAdvanced] = useState(false);
+  const [showAllSlots, setShowAllSlots] = useState(false);
+  const [questionTab, setQuestionTab] = useState<TarotQuestionCategoryId>("recommended");
+  const [isCustomEditing, setIsCustomEditing] = useState(false);
 
   const smartSpreadRec = useMemo(() => recommendTarotSpread(question), [question]);
   const questionReframe = useMemo(() => reframeTarotQuestion(question), [question]);
@@ -100,13 +112,49 @@ export function TarotRitualStage({
     [spreadId]
   );
 
+  const activeGuide = SPREAD_USAGE_GUIDES[activeSpread.id];
+
   const visibleSpreads = useMemo(() => {
     if (spreadCategory === "all") return TAROT_SPREADS;
     return TAROT_SPREADS.filter((sp) => SPREAD_CATEGORY_MAP[sp.id] === spreadCategory);
   }, [spreadCategory]);
 
+  const activeQuestionList = useMemo(() => {
+    if (questionTab === "recommended") {
+      return SPREAD_RECOMMENDED_QUESTIONS[activeSpread.id] || [];
+    }
+    return (
+      TAROT_QUESTION_CATEGORIES.find((c) => c.id === questionTab)?.questions || []
+    );
+  }, [questionTab, activeSpread.id]);
+
+  const isPresetQuestion = useMemo(() => {
+    const trimmed = question.trim();
+    if (!trimmed) return false;
+    const allPresets = [
+      ...Object.values(SPREAD_RECOMMENDED_QUESTIONS).flat(),
+      ...TAROT_QUESTION_CATEGORIES.flatMap((c) => c.questions),
+    ];
+    return allPresets.includes(trimmed);
+  }, [question]);
+
+  const handleSelectSpread = (nextId: TarotSpreadId) => {
+    onChangeSpreadId(nextId);
+    setShowAllSlots(false);
+    // If user hasn't typed a custom question (or is on recommended tab), auto-sync first recommended question
+    const nextRecs = SPREAD_RECOMMENDED_QUESTIONS[nextId];
+    if (nextRecs && nextRecs.length > 0 && (!question.trim() || isPresetQuestion)) {
+      onChangeQuestion(nextRecs[0]);
+    }
+  };
+
+  const displayedPositions =
+    showAllSlots || activeSpread.positions.length <= 5
+      ? activeSpread.positions
+      : activeSpread.positions.slice(0, 5);
+
   return (
-    <section className="antique-frame archival-corner-frame tarot-altar-glow rounded-2xl p-4 sm:p-6 space-y-4 sm:space-y-5 animate-scroll-reveal">
+    <section className="antique-frame archival-corner-frame tarot-altar-glow rounded-2xl p-4 sm:p-6 space-y-5 animate-scroll-reveal">
       {/* 1. Clean Masthead + Collapsible Advanced Settings Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
@@ -114,10 +162,10 @@ export function TarotRitualStage({
           <div className="space-y-0.5 min-w-0">
             <h3 className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2">
               <Wand2 className="w-4 h-4 tone-brand shrink-0" />
-              <span>選個牌陣，寫下你想問的事</span>
+              <span>選牌陣・點選想問的問題</span>
             </h3>
             <p className="text-xs text-[var(--text-muted)]">
-              選好牌陣後輸入問題即可洗牌；問題越具體，解讀越貼近現況。
+              兩步驟開抽：先挑合適的牌陣，再從下方選題（或自行修改）即可開始洗牌。
             </p>
           </div>
         </div>
@@ -139,7 +187,7 @@ export function TarotRitualStage({
         </button>
       </div>
 
-      {/* 2. Collapsible Advanced Drawer (Keeps Primary Draw Screen Super Clean) */}
+      {/* 2. Collapsible Advanced Drawer */}
       {showAdvanced && (
         <div className="surface-elevated rounded-xl px-3.5 py-3 border border-[var(--border-subtle)] space-y-3 text-xs animate-tab-enter">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
@@ -263,9 +311,18 @@ export function TarotRitualStage({
         </div>
       )}
 
-      {/* 3. Simple Spread Selector (Defaults to 4 Popular Spreads) */}
+      {/* 3. Step 1: Spread Selector + Clear Spread Usage Guide Card */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="px-2 py-0.5 rounded-full seal-stamp text-[10.5px] font-bold">
+              步驟 1
+            </span>
+            <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+              選擇牌陣
+            </span>
+          </div>
+
           <div className="inline-flex flex-wrap items-center gap-1 p-0.5 rounded-xl segmented-track text-xs">
             {CATEGORY_TABS.map((cat) => {
               const isCatActive = spreadCategory === cat.id;
@@ -285,9 +342,6 @@ export function TarotRitualStage({
               );
             })}
           </div>
-          <span className="text-[11px] text-[var(--text-muted)]">
-            已選：<strong className="text-[var(--text-main)]">{activeSpread.name.split("（")[0]}</strong>（{activeSpread.cardCount} 張）
-          </span>
         </div>
 
         <div
@@ -309,8 +363,8 @@ export function TarotRitualStage({
                 type="button"
                 role="radio"
                 aria-checked={active}
-                onClick={() => onChangeSpreadId(sp.id)}
-                className={`rounded-xl p-3 text-left transition-all cursor-pointer border flex flex-col justify-between gap-2 focus:outline-none active:scale-[0.98] min-h-[104px] ${
+                onClick={() => handleSelectSpread(sp.id)}
+                className={`rounded-xl p-3 text-left transition-all cursor-pointer border flex flex-col justify-between gap-2 focus:outline-none active:scale-[0.98] min-h-[100px] ${
                   active
                     ? "btn-imperial border-transparent"
                     : "surface-card border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/50"
@@ -343,104 +397,241 @@ export function TarotRitualStage({
           })}
         </div>
 
-        {/* Compact Active Spread Slots Preview */}
-        <div className="flex flex-wrap items-center gap-1.5 text-[11px] px-3 py-2 rounded-xl surface-elevated border border-[var(--border-subtle)]">
-          <span className="font-semibold text-[var(--text-muted)] shrink-0">
-            牌位順序：
-          </span>
-          {activeSpread.positions.map((pos, idx) => (
-            <span
-              key={`${pos.label}-${idx}`}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md surface-card border border-[var(--border-subtle)] text-[var(--text-secondary)]"
-            >
-              <span className="font-mono font-bold tone-gold">{idx + 1}.</span>
-              <span>{pos.label}</span>
-            </span>
-          ))}
+        {/* Structured Active Spread Usage Guide Card */}
+        <div className="rounded-xl p-3.5 sm:p-4 surface-elevated border border-[var(--border-subtle)] space-y-2.5 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]/75">
+            <div className="flex items-center gap-2 flex-wrap">
+              <BookOpen className="w-3.5 h-3.5 tone-gold shrink-0" />
+              <span className="font-serif-editorial font-bold text-[13px] text-[var(--text-main)]">
+                {activeSpread.name.split("（")[0]}・使用說明
+              </span>
+              {activeGuide && (
+                <span className="text-[10px] px-2 py-0.5 rounded-full pill-gold font-bold">
+                  {activeGuide.layoutBadge} · 共 {activeSpread.cardCount} 張
+                </span>
+              )}
+            </div>
+            {activeSpread.positions.length > 5 && (
+              <button
+                type="button"
+                onClick={() => setShowAllSlots((v) => !v)}
+                className="text-[11px] font-semibold tone-indigo hover:underline cursor-pointer"
+              >
+                {showAllSlots
+                  ? "收合部分牌位"
+                  : `展開全部 ${activeSpread.positions.length} 個牌位說明`}
+              </button>
+            )}
+          </div>
+
+          {activeGuide && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11.5px] leading-relaxed">
+              <div className="rounded-lg px-2.5 py-1.5 surface-card border border-[var(--border-subtle)]">
+                <strong className="tone-cinnabar mr-1">什麼時候用：</strong>
+                <span className="text-[var(--text-main)]/90">{activeGuide.bestFor}</span>
+              </div>
+              <div className="rounded-lg px-2.5 py-1.5 surface-card border border-[var(--border-subtle)]">
+                <strong className="tone-indigo mr-1">怎麼看結果：</strong>
+                <span className="text-[var(--text-main)]/90">{activeGuide.readOrderTip}</span>
+              </div>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
+            {displayedPositions.map((pos, idx) => (
+              <div
+                key={`${pos.label}-${idx}`}
+                className="flex items-start gap-2 rounded-lg px-2.5 py-1.5 surface-card border border-[var(--border-subtle)]/80"
+              >
+                <span className="font-mono font-bold text-[10.5px] px-1.5 py-0.5 rounded pill-gold shrink-0 mt-0.5">
+                  #{idx + 1}
+                </span>
+                <div className="min-w-0">
+                  <div className="font-bold text-[11.5px] text-[var(--text-main)] truncate">
+                    {pos.label}
+                  </div>
+                  <div className="text-[10.5px] text-[var(--text-muted)] leading-snug">
+                    {pos.role}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* 4. Quick Question Chips + Input + Primary CTA */}
-      <div className="space-y-2.5">
-        <div className="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
-          {SAMPLE_TAROT_QUESTIONS.map((q) => (
+      {/* 4. Step 2: Multi-Question Selector Menu (Replaces Bare Input-First Row) */}
+      <div className="space-y-3 pt-1 border-t border-[var(--border-subtle)]/75">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="px-2 py-0.5 rounded-full seal-stamp text-[10.5px] font-bold">
+              步驟 2
+            </span>
+            <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)] flex items-center gap-1.5">
+              <ListChecks className="w-4 h-4 tone-gold shrink-0" />
+              點選占卜問題
+            </span>
+          </div>
+
+          {/* Question Topic Tabs */}
+          <div className="flex flex-wrap items-center gap-1 p-0.5 rounded-xl segmented-track text-[11.5px]">
             <button
-              key={q}
               type="button"
-              onClick={() => onChangeQuestion(q)}
-              className={`text-[11px] px-2.5 py-1 rounded-full shrink-0 cursor-pointer border transition-colors ${
-                question === q
-                  ? "pill-cinnabar font-bold"
-                  : "surface-elevated border-transparent text-[var(--text-muted)] hover:text-[var(--accent-gold)]"
+              onClick={() => setQuestionTab("recommended")}
+              className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-colors ${
+                questionTab === "recommended"
+                  ? "btn-imperial"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
               }`}
             >
-              {q}
+              本陣推薦
             </button>
-          ))}
+            {TAROT_QUESTION_CATEGORIES.map((cat) => {
+              const active = questionTab === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setQuestionTab(cat.id)}
+                  className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-colors ${
+                    active
+                      ? "btn-imperial"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-2.5">
-          <input
-            type="text"
-            value={question}
-            onChange={(e) => onChangeQuestion(e.target.value)}
-            placeholder="輸入想問的事，例如：這個合作值得投入嗎？"
-            className="flex-1 rounded-xl px-4 py-3 text-sm surface-card border border-[var(--border-strong)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]/50"
-          />
-          <button
-            type="button"
-            onClick={onStartShuffle}
-            className="px-6 py-3 rounded-xl btn-imperial font-bold text-sm flex items-center justify-center gap-2 cursor-pointer shrink-0 active:scale-[0.98]"
-          >
-            <Shuffle className="w-4 h-4" />
-            開始洗牌（抽 {activeSpread.cardCount} 張）
-          </button>
+        {/* Clickable Multi-Question Menu Grid */}
+        <div
+          role="radiogroup"
+          aria-label="占卜問題選單"
+          className="grid grid-cols-1 md:grid-cols-2 gap-2"
+        >
+          {activeQuestionList.map((q) => {
+            const selected = question.trim() === q;
+            return (
+              <button
+                key={q}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                onClick={() => {
+                  onChangeQuestion(q);
+                  setIsCustomEditing(false);
+                }}
+                className={`rounded-xl px-3.5 py-2.5 text-left text-xs sm:text-[13px] leading-snug border transition-all cursor-pointer flex items-center justify-between gap-2.5 active:scale-[0.99] ${
+                  selected
+                    ? "surface-elevated border-[var(--accent-cinnabar)] ring-1 ring-[var(--accent-cinnabar)]/35 font-semibold text-[var(--text-main)]"
+                    : "surface-card border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]/70 hover:text-[var(--text-main)]"
+                }`}
+              >
+                <span className="min-w-0 flex-1">{q}</span>
+                <span
+                  className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 border ${
+                    selected
+                      ? "bg-[var(--accent-cinnabar)] border-[var(--accent-cinnabar)] text-white"
+                      : "border-[var(--border-strong)]/60"
+                  }`}
+                >
+                  {selected && <Check className="w-2.5 h-2.5" />}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Guided Question Reframer */}
-        {questionReframe && (
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs px-3 py-2 rounded-xl surface-elevated border border-[var(--accent-cyan)]/45">
-            <div className="space-y-0.5 flex-1 min-w-[220px]">
-              <div className="font-bold tone-indigo">{questionReframe.issueTag}</div>
-              <div className="text-[var(--text-main)]/90">「{questionReframe.reframedQuestion}」</div>
-              <div className="text-[10.5px] text-[var(--text-muted)]">{questionReframe.whyBetter}</div>
+        {/* Selected Question Confirmation + Optional Custom Edit + Primary Draw CTA */}
+        <div className="rounded-xl p-3 surface-elevated border border-[var(--border-strong)]/50 space-y-2.5">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
+            <div className="flex-1 min-w-0 space-y-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-bold tone-gold">目前占卜題目</span>
+                <button
+                  type="button"
+                  onClick={() => setIsCustomEditing((v) => !v)}
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold tone-indigo hover:underline cursor-pointer"
+                >
+                  <PencilLine className="w-3 h-3" />
+                  {isCustomEditing ? "收合編輯" : "自訂或微調題目"}
+                </button>
+              </div>
+
+              {isCustomEditing ? (
+                <input
+                  type="text"
+                  value={question}
+                  onChange={(e) => onChangeQuestion(e.target.value)}
+                  placeholder="輸入你想問的具體問題，例如：這個合作值得投入嗎？"
+                  className="w-full rounded-lg px-3 py-2 text-sm surface-card border border-[var(--accent-gold)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]/45"
+                  autoFocus
+                />
+              ) : (
+                <div className="text-sm font-semibold text-[var(--text-main)] leading-snug">
+                  {question.trim() || activeQuestionList[0] || "請從上方點選一個想問的問題"}
+                </div>
+              )}
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                onChangeQuestion(questionReframe.reframedQuestion);
-                toast.success("已換成更具體的問法");
-              }}
-              className="text-[11px] px-2.5 py-1 rounded-lg pill-indigo font-bold cursor-pointer hover:opacity-90 shrink-0"
-            >
-              改用這句 →
-            </button>
-          </div>
-        )}
 
-        {/* Question-to-Spread Fit Suggestion */}
-        {smartSpreadRec && smartSpreadRec.spreadId !== spreadId && (
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs px-3 py-2 rounded-xl surface-elevated border border-[var(--accent-gold)]/45">
-            <span className="text-[var(--text-muted)]">
-              <strong className="tone-gold">推薦牌陣：</strong>
-              {smartSpreadRec.reason}，建議改用{" "}
-              <strong className="text-[var(--text-main)]">
-                {smartSpreadRec.spreadName.split("（")[0]}
-              </strong>
-            </span>
             <button
               type="button"
-              onClick={() => {
-                onChangeSpreadId(smartSpreadRec.spreadId);
-                setSpreadCategory(SPREAD_CATEGORY_MAP[smartSpreadRec.spreadId] || "all");
-                toast.success(`已切換至「${smartSpreadRec.spreadName.split("（")[0]}」`);
-              }}
-              className="text-[11px] px-2.5 py-1 rounded-lg pill-cinnabar font-bold cursor-pointer hover:opacity-90 shrink-0"
+              onClick={onStartShuffle}
+              className="px-6 py-3 rounded-xl btn-imperial font-bold text-sm flex items-center justify-center gap-2 cursor-pointer shrink-0 active:scale-[0.98]"
             >
-              切換牌陣 →
+              <Shuffle className="w-4 h-4" />
+              開始洗牌（抽 {activeSpread.cardCount} 張）
             </button>
           </div>
-        )}
+
+          {/* Guided Question Reframer (Only shown when user types a custom question that needs focus) */}
+          {isCustomEditing && !isPresetQuestion && questionReframe && (
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs px-3 py-2 rounded-lg surface-card border border-[var(--accent-cyan)]/45">
+              <div className="space-y-0.5 flex-1 min-w-[220px]">
+                <div className="font-bold tone-indigo">{questionReframe.issueTag}</div>
+                <div className="text-[var(--text-main)]/90">「{questionReframe.reframedQuestion}」</div>
+                <div className="text-[10.5px] text-[var(--text-muted)]">{questionReframe.whyBetter}</div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  onChangeQuestion(questionReframe.reframedQuestion);
+                  toast.success("已換成更具體的問法");
+                }}
+                className="text-[11px] px-2.5 py-1 rounded-lg pill-indigo font-bold cursor-pointer hover:opacity-90 shrink-0"
+              >
+                改用這句 →
+              </button>
+            </div>
+          )}
+
+          {/* Question-to-Spread Fit Suggestion */}
+          {smartSpreadRec && smartSpreadRec.spreadId !== spreadId && (
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs px-3 py-2 rounded-lg surface-card border border-[var(--accent-gold)]/45">
+              <span className="text-[var(--text-muted)]">
+                <strong className="tone-gold">牌陣建議：</strong>
+                {smartSpreadRec.reason}，建議改用{" "}
+                <strong className="text-[var(--text-main)]">
+                  {smartSpreadRec.spreadName.split("（")[0]}
+                </strong>
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  onChangeSpreadId(smartSpreadRec.spreadId);
+                  setSpreadCategory(SPREAD_CATEGORY_MAP[smartSpreadRec.spreadId] || "all");
+                  toast.success(`已切換至「${smartSpreadRec.spreadName.split("（")[0]}」`);
+                }}
+                className="text-[11px] px-2.5 py-1 rounded-lg pill-cinnabar font-bold cursor-pointer hover:opacity-90 shrink-0"
+              >
+                切換牌陣 →
+              </button>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* 5. Recent Saved Tarot History Pills */}
