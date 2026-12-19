@@ -10,6 +10,7 @@
  */
 
 import type { ZiWeiPalaceView } from "../types";
+import { pickDiversifiedVariant } from "./narrativeDiversificationDB";
 
 export type ZiWeiAdjectiveCategory = "桃花人緣" | "貴人科名" | "才藝靈性" | "煞耗空曜";
 export type ZiWeiStarPolarity = "吉" | "中" | "煞";
@@ -44,6 +45,7 @@ export interface ZiWeiTwelveGodEntry {
   shortTag: string;
   classicalEssence: string;
   plainMeaning: string;
+  actionTip: string;
 }
 
 function normPalace(raw: string): string {
@@ -595,78 +597,142 @@ export const ZIWEI_ADJECTIVE_COMBOS_DB: ZiWeiAdjectiveCombo[] = [
     summary: "精神獨立、不隨波逐流，在獨立研究、策略思考與高專注創作上定力極強，人際走重質不重量路線。",
     advice: "珍惜獨處產出的深度成果，同時在重要關係中主動釋出善意與對話窗口。",
   },
+  {
+    id: "adj-tianxing-yinsha",
+    name: "天刑陰煞・法度警覺與暗處風控",
+    stars: ["天刑", "陰煞"],
+    tone: "indigo",
+    summary: "同時開啟高度紀律感與隱微風險直覺，擅長抓出合約、流程與人際中的隱性破綻，適合稽核、法務與安全決策。",
+    advice: "把警覺度轉為書面檢核清單與制度防呆，避免過度多疑造成無謂心理內耗。",
+  },
+  {
+    id: "adj-tianxing-tianyao",
+    name: "天刑天姚・紀律邊界與感性魅力並存",
+    stars: ["天刑", "天姚"],
+    tone: "cinnabar",
+    summary: "外在或作品帶有高張力魅力與審美吸引力，內在卻同時保有嚴謹自律與高標準，呈現獨特的反差專業感。",
+    advice: "用專業制度與清晰界線承接高人氣，特別適合美學策展、高端顧問與品牌操盤。",
+  },
+  {
+    id: "adj-huagai-tianwu",
+    name: "華蓋天巫・哲思直覺與跨界傳承",
+    stars: ["華蓋", "天巫"],
+    tone: "gold",
+    summary: "深度哲思、直覺洞察與技藝傳承能量並見，對文化、心理、命理、身心療癒或高門檻專精領域有天然天賦。",
+    advice: "將深層領悟整理成系統化教材、作品或顧問方法論，讓靈感具備可複利傳承的價值。",
+  },
+  {
+    id: "adj-tiancai-longchi",
+    name: "天才龍池・原創巧思與工藝精度",
+    stars: ["天才", "龍池"],
+    tone: "gold",
+    summary: "原創發想力與精細實作力同步到位，能把天馬行空的構想雕琢成高完成度的代表作。",
+    advice: "鎖定重視原創性與細節品質的細分市場，用作品質感拉開不可替代的定價空間。",
+  },
+  {
+    id: "adj-tianshou-tianfu",
+    name: "天壽天福・長線福澤與續航護盾",
+    stars: ["天壽", "天福"],
+    tone: "jade",
+    summary: "兼具溫厚福氣與穩健續航力，屬於越走越順、時間複利極強的長青配置，關鍵時刻常逢善緣緩衝。",
+    advice: "堅持長期主義與規律健康管理，用時間複利勝過短期高風險衝刺。",
+  },
+  {
+    id: "adj-tianshang-tianshi",
+    name: "天傷天使・交友疾厄雙關檢核",
+    stars: ["天傷", "天使"],
+    tone: "indigo",
+    summary: "提醒定期盤點人脈品質、精力邊界與身心承載量，在關鍵轉折年份守住健康與信用底盤即可平穩過關。",
+    advice: "篩除單向消耗型社交，建立固定健檢與財務安全墊，遇變動先守後攻。",
+  },
+  {
+    id: "adj-tiankong-xunkong",
+    name: "天空旬空・空曜破框與務實收口",
+    stars: ["天空", "旬空"],
+    tone: "indigo",
+    summary: "空曜疊見能徹底跳脫舊框架與執念，催生極具前瞻性的創意與策略，但須防止構想過多卻遲遲未落地。",
+    advice: "為每個靈感設定明確交付日期與最小驗證版本，讓破框思維確實轉化為成果。",
+  },
+  {
+    id: "adj-posui-feilian",
+    name: "破碎蜚廉・雜音隔離與節奏整合",
+    stars: ["破碎", "蜚廉"],
+    tone: "indigo",
+    summary: "容易受突發訊息、零碎干擾或中途改動打斷專注度，考驗專案切分與資訊降噪能力。",
+    advice: "改採單一窗口書面確認與固定深度工作時段，主動過濾無關雜音與臨時插單。",
+  },
 ];
 
 /**
  * 12 ChangSheng Life-Stage Gods (長生十二神)
  */
 export const ZIWEI_CHANGSHENG_12_DB: Record<string, ZiWeiTwelveGodEntry> = {
-  長生: { name: "長生", group: "長生十二神", polarity: "吉", tone: "jade", shortTag: "萌芽生發", classicalEssence: "如草木初生，生機勃勃、延展力強。", plainMeaning: "此宮能量處於向上萌芽期，學習力與開拓潛力高，適合播種長期計畫。" },
-  沐浴: { name: "沐浴", group: "長生十二神", polarity: "中", tone: "cinnabar", shortTag: "蛻變桃花", classicalEssence: "如新生洗滌，帶感性、審美與不穩定波動。", plainMeaning: "重視美感與體驗更新，容易吸引目光，同時需防情緒起伏或半途分心。" },
-  冠帶: { name: "冠帶", group: "長生十二神", polarity: "吉", tone: "jade", shortTag: "成型立名", classicalEssence: "如成人加冠，氣勢日盛、漸露頭角。", plainMeaning: "專業形象與實力逐步成型，適合發表作品、建立標準並承擔更重要角色。" },
-  臨官: { name: "臨官", group: "長生十二神", polarity: "吉", tone: "jade", shortTag: "獨當一面", classicalEssence: "如出仕任官，能量充沛、自主獨立。", plainMeaning: "執行力與掌控感在線，能靠真本事立業掌舵，適合主動擴大戰果。" },
-  帝旺: { name: "帝旺", group: "長生十二神", polarity: "吉", tone: "gold", shortTag: "巔峰盛極", classicalEssence: "氣勢到達頂點，聲勢最旺，宜防盛極而驕。", plainMeaning: "此宮氣場極強、影響力最明顯，適合推進大事，同時預留收斂與傳承餘地。" },
-  衰: { name: "衰", group: "長生十二神", polarity: "中", tone: "indigo", shortTag: "轉守精修", classicalEssence: "盛極轉緩，由外張轉入穩守與經驗沉澱。", plainMeaning: "適合靠既有經驗與穩健流程取勝，減少盲目擴張，把重點放在提質增效。" },
-  病: { name: "病", group: "長生十二神", polarity: "煞", tone: "indigo", shortTag: "檢修減壓", classicalEssence: "氣勢偏弱、敏銳易疲，重在對症調理。", plainMeaning: "此領域對細節缺陷特別敏感，宜先修補既有痛點並避免過度透支心力。" },
-  死: { name: "死", group: "長生十二神", polarity: "煞", tone: "indigo", shortTag: "歸零沉靜", classicalEssence: "舊動能收束靜止，利深度鑽研與斷捨離。", plainMeaning: "不適合走浮華熱鬧路線，反而在專注研究、汰除無效耗損後能重新輕裝上陣。" },
-  墓: { name: "墓", group: "長生十二神", polarity: "中", tone: "gold", shortTag: "儲藏累積", classicalEssence: "如庫藏歸納，主收藏、沉潛與厚積薄發。", plainMeaning: "善於把資源、經驗或資產收攏沉澱，表面低調但內裡有料，忌過度保守錯失開倉良機。" },
-  絕: { name: "絕", group: "長生十二神", polarity: "中", tone: "indigo", shortTag: "破舊轉折", classicalEssence: "舊局告終、新氣將孕，絕處逢生之象。", plainMeaning: "代表在這個領域特別適合打破舊框架徹底換檔，果斷放下不合時宜的做法就能開創新局。" },
-  胎: { name: "胎", group: "長生十二神", polarity: "中", tone: "gold", shortTag: "孕育構想", classicalEssence: "萬物受氣初孕，充滿想像力與新企劃可能。", plainMeaning: "點子與願景源源不絕，適合做前期策劃與原型驗證，搭配務實執行表即可開花結果。" },
-  養: { name: "養", group: "長生十二神", polarity: "吉", tone: "jade", shortTag: "蓄能滋養", classicalEssence: "靜心蓄勢待發，如胎兒成形、穩步滋長。", plainMeaning: "處於穩定蓄力與打底階段，持續累積人脈、技術與健康，待時機成熟自然順勢起飛。" },
+  長生: { name: "長生", group: "長生十二神", polarity: "吉", tone: "jade", shortTag: "萌芽生發", classicalEssence: "如草木初生，生機勃勃、延展力強。", plainMeaning: "此宮能量處於向上萌芽期，學習力與開拓潛力高，適合播種長期計畫。", actionTip: "把握早期學習曲線，主動播種可累積三至五年的核心技能與專案。" },
+  沐浴: { name: "沐浴", group: "長生十二神", polarity: "中", tone: "cinnabar", shortTag: "蛻變桃花", classicalEssence: "如新生洗滌，帶感性、審美與不穩定波動。", plainMeaning: "重視美感與體驗更新，容易吸引目光，同時需防情緒起伏或半途分心。", actionTip: "善用審美與新鮮感打造亮點，重大承諾前先冷卻檢核避免一時衝動。" },
+  冠帶: { name: "冠帶", group: "長生十二神", polarity: "吉", tone: "jade", shortTag: "成型立名", classicalEssence: "如成人加冠，氣勢日盛、漸露頭角。", plainMeaning: "專業形象與實力逐步成型，適合發表作品、建立標準並承擔更重要角色。", actionTip: "主動發表階段代表作與專業頭銜，讓市場清楚記住你的定位。" },
+  臨官: { name: "臨官", group: "長生十二神", polarity: "吉", tone: "jade", shortTag: "獨當一面", classicalEssence: "如出仕任官，能量充沛、自主獨立。", plainMeaning: "執行力與掌控感在線，能靠真本事立業掌舵，適合主動擴大戰果。", actionTip: "大膽承接主導權與關鍵指標，把實力轉化為實質職權與報價能力。" },
+  帝旺: { name: "帝旺", group: "長生十二神", polarity: "吉", tone: "gold", shortTag: "巔峰盛極", classicalEssence: "氣勢到達頂點，聲勢最旺，宜防盛極而驕。", plainMeaning: "此宮氣場極強、影響力最明顯，適合推進大事，同時預留收斂與傳承餘地。", actionTip: "順勢推進最重要目標，同時建立授權與風險備案以防過猶不及。" },
+  衰: { name: "衰", group: "長生十二神", polarity: "中", tone: "indigo", shortTag: "轉守精修", classicalEssence: "盛極轉緩，由外張轉入穩守與經驗沉澱。", plainMeaning: "適合靠既有經驗與穩健流程取勝，減少盲目擴張，把重點放在提質增效。", actionTip: "從盲目擴張轉向流程優化與利潤率提升，靠經驗複利穩健取勝。" },
+  病: { name: "病", group: "長生十二神", polarity: "煞", tone: "indigo", shortTag: "檢修減壓", classicalEssence: "氣勢偏弱、敏銳易疲，重在對症調理。", plainMeaning: "此領域對細節缺陷特別敏感，宜先修補既有痛點並避免過度透支心力。", actionTip: "先修補既有痛點與作息耗損，減法聚焦比硬塞新任務更有效。" },
+  死: { name: "死", group: "長生十二神", polarity: "煞", tone: "indigo", shortTag: "歸零沉靜", classicalEssence: "舊動能收束靜止，利深度鑽研與斷捨離。", plainMeaning: "不適合走浮華熱鬧路線，反而在專注研究、汰除無效耗損後能重新輕裝上陣。", actionTip: "果斷汰除無效專案與消耗型關係，騰出專注度深耕單一核心。" },
+  墓: { name: "墓", group: "長生十二神", polarity: "中", tone: "gold", shortTag: "儲藏累積", classicalEssence: "如庫藏歸納，主收藏、沉潛與厚積薄發。", plainMeaning: "善於把資源、經驗或資產收攏沉澱，表面低調但內裡有料，忌過度保守錯失開倉良機。", actionTip: "建立資產、案例與知識庫的系統化儲藏，並設定明確啟用時機。" },
+  絕: { name: "絕", group: "長生十二神", polarity: "中", tone: "indigo", shortTag: "破舊轉折", classicalEssence: "舊局告終、新氣將孕，絕處逢生之象。", plainMeaning: "代表在這個領域特別適合打破舊框架徹底換檔，果斷放下不合時宜的做法就能開創新局。", actionTip: "不戀棧過時舊做法，趁勢重設規則或切換賽道反而能開出新局。" },
+  胎: { name: "胎", group: "長生十二神", polarity: "中", tone: "gold", shortTag: "孕育構想", classicalEssence: "萬物受氣初孕，充滿想像力與新企劃可能。", plainMeaning: "點子與願景源源不絕，適合做前期策劃與原型驗證，搭配務實執行表即可開花結果。", actionTip: "先用低成本原型快速驗證新構想，搭配明確時程避免只停留在發想。" },
+  養: { name: "養", group: "長生十二神", polarity: "吉", tone: "jade", shortTag: "蓄能滋養", classicalEssence: "靜心蓄勢待發，如胎兒成形、穩步滋長。", plainMeaning: "處於穩定蓄力與打底階段，持續累積人脈、技術與健康，待時機成熟自然順勢起飛。", actionTip: "穩步累積專業、現金流與身心狀態，耐心等待順風年份放大發力。" },
 };
 
 /**
  * 12 Boshi Gods (博士十二神)
  */
 export const ZIWEI_BOSHI_12_DB: Record<string, ZiWeiTwelveGodEntry> = {
-  博士: { name: "博士", group: "博士十二神", polarity: "吉", tone: "jade", shortTag: "聰敏博學", classicalEssence: "主才智博學、分析條理與化解僵局。", plainMeaning: "遇到問題懂得靠知識、方法論與冷靜研究拆解，學習與顧問表達能力突出。" },
-  力士: { name: "力士", group: "博士十二神", polarity: "吉", tone: "gold", shortTag: "權力承擔", classicalEssence: "主執行衝勁、掌權擔責，遇煞則防剛硬爭執。", plainMeaning: "爆發力與扛責度高，關鍵時刻推得動事情，注意保留彈性避免硬碰硬。" },
-  青龍: { name: "青龍", group: "博士十二神", polarity: "吉", tone: "jade", shortTag: "喜訊動能", classicalEssence: "主喜慶吉動、貴人助力與正向上揚。", plainMeaning: "帶來流暢推進感與好消息，適合啟動重要計畫、簽約合作或公開發聲。" },
-  小耗: { name: "小耗", group: "博士十二神", polarity: "煞", tone: "indigo", shortTag: "零星支出", classicalEssence: "主小額耗損、零散開銷與心力分散。", plainMeaning: "提醒控管瑣碎支出與時間碎片化，花在自我升級或必備工具上即可化解破耗。" },
-  將軍: { name: "將軍", group: "博士十二神", polarity: "吉", tone: "gold", shortTag: "威勢領軍", classicalEssence: "主威儀魄力、領軍攻堅，忌自負急躁。", plainMeaning: "自帶主導氣場與決斷力，適合帶隊攻克硬仗，多聽取團隊反饋更能服眾。" },
-  奏書: { name: "奏書", group: "博士十二神", polarity: "吉", tone: "jade", shortTag: "文書契約", classicalEssence: "主公文著作、考試證書、合約提案順暢。", plainMeaning: "有利文字創作、簡報提案、考試認證與正式文件往來，寫作與結構表達加分。" },
-  飛廉: { name: "飛廉", group: "博士十二神", polarity: "煞", tone: "indigo", shortTag: "流言速動", classicalEssence: "主消息突發、口舌風聲與節奏驟變。", plainMeaning: "留意傳聞誤解與溝通落差，用透明紀錄與冷靜查證穩住節奏。" },
-  喜神: { name: "喜神", group: "博士十二神", polarity: "吉", tone: "cinnabar", shortTag: "延宕轉喜", classicalEssence: "主喜氣人緣，亦提醒重要事項提早起步防拖延。", plainMeaning: "氛圍友善討喜、易遇樂事，唯獨關鍵截止日要提前預留緩衝，別拖到最後一刻。" },
-  病符: { name: "病符", group: "博士十二神", polarity: "煞", tone: "indigo", shortTag: "疲勞預警", classicalEssence: "主體力消耗、舊疾微恙或系統待檢修。", plainMeaning: "提醒關注作息疲勞與流程漏洞，提早保養與例行檢查就能把風險降到最低。" },
-  大耗: { name: "大耗", group: "博士十二神", polarity: "煞", tone: "cinnabar", shortTag: "大額規劃", classicalEssence: "主大筆進出、資產重整或高成本投入。", plainMeaning: "提醒審慎評估大額消費與高風險投資，改以有計劃的長期資產配置取代衝動支出。" },
-  伏兵: { name: "伏兵", group: "博士十二神", polarity: "煞", tone: "indigo", shortTag: "暗藏變數", classicalEssence: "主潛在盲點、未明條款或意外插曲。", plainMeaning: "重要決定前多做一層盡職調查與風險演練，把隱藏假設提前攤開檢視。" },
-  官府: { name: "官府", group: "博士十二神", polarity: "煞", tone: "indigo", shortTag: "法規合規", classicalEssence: "主公門法規、契約訴訟與制度檢核。", plainMeaning: "凡涉稅務、法務、授權與合約務必按規矩留證，合規守法反能成為最強保護傘。" },
+  博士: { name: "博士", group: "博士十二神", polarity: "吉", tone: "jade", shortTag: "聰敏博學", classicalEssence: "主才智博學、分析條理與化解僵局。", plainMeaning: "遇到問題懂得靠知識、方法論與冷靜研究拆解，學習與顧問表達能力突出。", actionTip: "用數據、框架與研究報告建立說服力，以專業深度贏得信任。" },
+  力士: { name: "力士", group: "博士十二神", polarity: "吉", tone: "gold", shortTag: "權力承擔", classicalEssence: "主執行衝勁、掌權擔責，遇煞則防剛硬爭執。", plainMeaning: "爆發力與扛責度高，關鍵時刻推得動事情，注意保留彈性避免硬碰硬。", actionTip: "將充沛執行力聚焦於高難度核心任務，溝通時保留協商彈性。" },
+  青龍: { name: "青龍", group: "博士十二神", polarity: "吉", tone: "jade", shortTag: "喜訊動能", classicalEssence: "主喜慶吉動、貴人助力與正向上揚。", plainMeaning: "帶來流暢推進感與好消息，適合啟動重要計畫、簽約合作或公開發聲。", actionTip: "趁勢啟動關鍵提案、合作簽約或公開發表，把握順風推進窗口。" },
+  小耗: { name: "小耗", group: "博士十二神", polarity: "煞", tone: "indigo", shortTag: "零星支出", classicalEssence: "主小額耗損、零散開銷與心力分散。", plainMeaning: "提醒控管瑣碎支出與時間碎片化，花在自我升級或必備工具上即可化解破耗。", actionTip: "定期清理零碎訂閱與無效時間支出，把預算集中投入自我升級。" },
+  將軍: { name: "將軍", group: "博士十二神", polarity: "吉", tone: "gold", shortTag: "威勢領軍", classicalEssence: "主威儀魄力、領軍攻堅，忌自負急躁。", plainMeaning: "自帶主導氣場與決斷力，適合帶隊攻克硬仗，多聽取團隊反饋更能服眾。", actionTip: "展現明確決斷並主動整合團隊分工，同步傾聽一線執行反饋。" },
+  奏書: { name: "奏書", group: "博士十二神", polarity: "吉", tone: "jade", shortTag: "文書契約", classicalEssence: "主公文著作、考試證書、合約提案順暢。", plainMeaning: "有利文字創作、簡報提案、考試認證與正式文件往來，寫作與結構表達加分。", actionTip: "多以結構化文件、簡報、合約或考證作品放大個人專業影響力。" },
+  飛廉: { name: "飛廉", group: "博士十二神", polarity: "煞", tone: "indigo", shortTag: "流言速動", classicalEssence: "主消息突發、口舌風聲與節奏驟變。", plainMeaning: "留意傳聞誤解與溝通落差，用透明紀錄與冷靜查證穩住節奏。", actionTip: "遇突發風聲先核對一手事實並保留書面紀錄，不隨情緒起舞。" },
+  喜神: { name: "喜神", group: "博士十二神", polarity: "吉", tone: "cinnabar", shortTag: "延宕轉喜", classicalEssence: "主喜氣人緣，亦提醒重要事項提早起步防拖延。", plainMeaning: "氛圍友善討喜、易遇樂事，唯獨關鍵截止日要提前預留緩衝，別拖到最後一刻。", actionTip: "善用友善人緣推進合作，關鍵交付日務必提早 20% 啟動防拖延。" },
+  病符: { name: "病符", group: "博士十二神", polarity: "煞", tone: "indigo", shortTag: "疲勞預警", classicalEssence: "主體力消耗、舊疾微恙或系統待檢修。", plainMeaning: "提醒關注作息疲勞與流程漏洞，提早保養與例行檢查就能把風險降到最低。", actionTip: "排入例行健檢與流程除錯，把小疲勞與小漏洞提早化解在萌芽期。" },
+  大耗: { name: "大耗", group: "博士十二神", polarity: "煞", tone: "cinnabar", shortTag: "大額規劃", classicalEssence: "主大筆進出、資產重整或高成本投入。", plainMeaning: "提醒審慎評估大額消費與高風險投資，改以有計劃的長期資產配置取代衝動支出。", actionTip: "大額支出或投資改採分批驗證與預算上限，避開高槓桿衝動決策。" },
+  伏兵: { name: "伏兵", group: "博士十二神", polarity: "煞", tone: "indigo", shortTag: "暗藏變數", classicalEssence: "主潛在盲點、未明條款或意外插曲。", plainMeaning: "重要決定前多做一層盡職調查與風險演練，把隱藏假設提前攤開檢視。", actionTip: "簽約與合夥前做足盡職調查，將隱藏前提與停損條款攤開寫明。" },
+  官府: { name: "官府", group: "博士十二神", polarity: "煞", tone: "indigo", shortTag: "法規合規", classicalEssence: "主公門法規、契約訴訟與制度檢核。", plainMeaning: "凡涉稅務、法務、授權與合約務必按規矩留證，合規守法反能成為最強保護傘。", actionTip: "凡涉稅務、授權與法務嚴格按規留證，讓合規成為最強護城河。" },
 };
 
 /**
  * 12 JiangQian Gods (將前十二神)
  */
 export const ZIWEI_JIANGQIAN_12_DB: Record<string, ZiWeiTwelveGodEntry> = {
-  將星: { name: "將星", group: "將前十二神", polarity: "吉", tone: "gold", shortTag: "統帥領導", classicalEssence: "主號召領導、核心擔當與組織穩定力。", plainMeaning: "關鍵時刻能穩住大局、凝聚人心，適合掌舵專案或建立權威角色。" },
-  攀鞍: { name: "攀鞍", group: "將前十二神", polarity: "吉", tone: "jade", shortTag: "功名躍升", classicalEssence: "主功名進階、跨域上馬與聲譽提振。", plainMeaning: "有利考取進階資格、跨區發展或憑代表作往上躍升一階。" },
-  歲驛: { name: "歲驛", group: "將前十二神", polarity: "中", tone: "gold", shortTag: "驛動遠行", classicalEssence: "主奔波遷徙、出差遠行與變中求財。", plainMeaning: "動能偏高，適合透過出差、跨界交流、海外市場或轉型拓展新機會。" },
-  息神: { name: "息神", group: "將前十二神", polarity: "中", tone: "indigo", shortTag: "休養蓄力", classicalEssence: "主收斂歇息、放慢節奏與避免盲動。", plainMeaning: "適合階段性休整、複盤與整理內部流程，蓄滿電再開啟下一輪衝刺。" },
-  華蓋: { name: "華蓋", group: "將前十二神", polarity: "中", tone: "gold", shortTag: "孤高才藝", classicalEssence: "流年或宮位帶獨立審美、哲思研究與清靜心境。", plainMeaning: "偏向獨立沉思與深度創作，適合專攻研究、設計、寫作或靜心進修。" },
-  劫煞: { name: "劫煞", group: "將前十二神", polarity: "煞", tone: "cinnabar", shortTag: "突發守險", classicalEssence: "主突發干擾、節奏被打亂與財物守成提醒。", plainMeaning: "事前留好安全邊際與備援方案，避免臨時借貸或倉促押注。" },
-  災煞: { name: "災煞", group: "將前十二神", polarity: "煞", tone: "cinnabar", shortTag: "安全防護", classicalEssence: "主外在衝擊與環境變數提醒，宜謹慎行止。", plainMeaning: "遠行交通、高強度運動與高風險決策多一分檢查，穩健優先於冒險。" },
-  天煞: { name: "天煞", group: "將前十二神", polarity: "煞", tone: "indigo", shortTag: "外部變數", classicalEssence: "主不可控之大環境波動，重在順勢應變。", plainMeaning: "面對政策或市場外部變化保持靈活，把焦點放在自己能掌控的核心能力。" },
-  指背: { name: "指背", group: "將前十二神", polarity: "煞", tone: "indigo", shortTag: "防議清正", classicalEssence: "主背後議論或功勞易被忽略，宜留存紀錄。", plainMeaning: "合作成果要適度對外彙報與書面留痕，做好本分不陷入無謂口水戰。" },
-  咸池: { name: "咸池", group: "將前十二神", polarity: "中", tone: "cinnabar", shortTag: "人氣桃花", classicalEssence: "主魅力吸引與社交活絡，亦防感性分心。", plainMeaning: "人際與展示場合吸睛力上升，把關注度導入正當合作與作品推廣。" },
-  月煞: { name: "月煞", group: "將前十二神", polarity: "煞", tone: "indigo", shortTag: "細節防漏", classicalEssence: "主隱性干擾與細微阻滯，重在耐心排查。", plainMeaning: "推進事項容易在溝通細節卡住，提早對齊窗口與時間表即可順暢。" },
-  亡神: { name: "亡神", group: "將前十二神", polarity: "煞", tone: "indigo", shortTag: "深謀防耗", classicalEssence: "主城府深思、心力內耗或遺失疏漏，見吉反主策略周密。", plainMeaning: "思考深度夠但別鑽牛角尖，重要證件、資料與財務務必做好備份防遺漏。" },
+  將星: { name: "將星", group: "將前十二神", polarity: "吉", tone: "gold", shortTag: "統帥領導", classicalEssence: "主號召領導、核心擔當與組織穩定力。", plainMeaning: "關鍵時刻能穩住大局、凝聚人心，適合掌舵專案或建立權威角色。", actionTip: "主動承擔團隊定調與統籌責任，以穩定判斷力凝聚夥伴信任。" },
+  攀鞍: { name: "攀鞍", group: "將前十二神", polarity: "吉", tone: "jade", shortTag: "功名躍升", classicalEssence: "主功名進階、跨域上馬與聲譽提振。", plainMeaning: "有利考取進階資格、跨區發展或憑代表作往上躍升一階。", actionTip: "積極爭取進階認證、跨域合作或公開獎項，順勢抬升個人位階。" },
+  歲驛: { name: "歲驛", group: "將前十二神", polarity: "中", tone: "gold", shortTag: "驛動遠行", classicalEssence: "主奔波遷徙、出差遠行與變中求財。", plainMeaning: "動能偏高，適合透過出差、跨界交流、海外市場或轉型拓展新機會。", actionTip: "善用出差、跨區拓展或線上跨界把機會帶進門，動中求進。" },
+  息神: { name: "息神", group: "將前十二神", polarity: "中", tone: "indigo", shortTag: "休養蓄力", classicalEssence: "主收斂歇息、放慢節奏與避免盲動。", plainMeaning: "適合階段性休整、複盤與整理內部流程，蓄滿電再開啟下一輪衝刺。", actionTip: "安排階段性復盤與節奏降速，先補齊內功再發起下一輪攻堅。" },
+  華蓋: { name: "華蓋", group: "將前十二神", polarity: "中", tone: "gold", shortTag: "孤高才藝", classicalEssence: "流年或宮位帶獨立審美、哲思研究與清靜心境。", plainMeaning: "偏向獨立沉思與深度創作，適合專攻研究、設計、寫作或靜心進修。", actionTip: "保留固定獨處創作與研究時段，把高專注力化為高門檻代表作。" },
+  劫煞: { name: "劫煞", group: "將前十二神", polarity: "煞", tone: "cinnabar", shortTag: "突發守險", classicalEssence: "主突發干擾、節奏被打亂與財物守成提醒。", plainMeaning: "事前留好安全邊際與備援方案，避免臨時借貸或倉促押注。", actionTip: "事前預留現金安全墊與備援方案，謝絕臨時擔保或倉促押注。" },
+  災煞: { name: "災煞", group: "將前十二神", polarity: "煞", tone: "cinnabar", shortTag: "安全防護", classicalEssence: "主外在衝擊與環境變數提醒，宜謹慎行止。", plainMeaning: "遠行交通、高強度運動與高風險決策多一分檢查，穩健優先於冒險。", actionTip: "高強度行程、交通與高風險操作一律多做一層安全檢查。" },
+  天煞: { name: "天煞", group: "將前十二神", polarity: "煞", tone: "indigo", shortTag: "外部變數", classicalEssence: "主不可控之大環境波動，重在順勢應變。", plainMeaning: "面對政策或市場外部變化保持靈活，把焦點放在自己能掌控的核心能力。", actionTip: "緊盯大環境變化並保持策略彈性，把心力放在可控的核心競爭力。" },
+  指背: { name: "指背", group: "將前十二神", polarity: "煞", tone: "indigo", shortTag: "防議清正", classicalEssence: "主背後議論或功勞易被忽略，宜留存紀錄。", plainMeaning: "合作成果要適度對外彙報與書面留痕，做好本分不陷入無謂口水戰。", actionTip: "重要貢獻適度公開彙報並留存紀錄，專注交付遠離無謂口水。" },
+  咸池: { name: "咸池", group: "將前十二神", polarity: "中", tone: "cinnabar", shortTag: "人氣桃花", classicalEssence: "主魅力吸引與社交活絡，亦防感性分心。", plainMeaning: "人際與展示場合吸睛力上升，把關注度導入正當合作與作品推廣。", actionTip: "將社交與曝光熱度導向專業口碑與品牌資產，感情界線清楚。" },
+  月煞: { name: "月煞", group: "將前十二神", polarity: "煞", tone: "indigo", shortTag: "細節防漏", classicalEssence: "主隱性干擾與細微阻滯，重在耐心排查。", plainMeaning: "推進事項容易在溝通細節卡住，提早對齊窗口與時間表即可順暢。", actionTip: "推進協作時提早對齊窗口、規格與截止日，防範細節卡關。" },
+  亡神: { name: "亡神", group: "將前十二神", polarity: "煞", tone: "indigo", shortTag: "深謀防耗", classicalEssence: "主城府深思、心力內耗或遺失疏漏，見吉反主策略周密。", plainMeaning: "思考深度夠但別鑽牛角尖，重要證件、資料與財務務必做好備份防遺漏。", actionTip: "善用深謀遠慮做風險推演，重要證件、密碼與檔案落實雙重備份。" },
 };
 
 /**
  * 12 SuiQian Gods (歲前十二神)
  */
 export const ZIWEI_SUIQIAN_12_DB: Record<string, ZiWeiTwelveGodEntry> = {
-  歲建: { name: "歲建", group: "歲前十二神", polarity: "中", tone: "gold", shortTag: "年度主軸", classicalEssence: "太歲當值之位，主該宮能量聚焦、起伏直面核心。", plainMeaning: "此宮主題直接站上舞台中央，好壞反應都更直接，適合正面迎戰與主動定調。" },
-  晦氣: { name: "晦氣", group: "歲前十二神", polarity: "煞", tone: "indigo", shortTag: "低調濾噪", classicalEssence: "主短暫不順、溝通誤會與節奏微滯。", plainMeaning: "遇到瑣事卡關別急躁放大，保持低調整理環境與作息，晦氣自然散去。" },
-  喪門: { name: "喪門", group: "歲前十二神", polarity: "煞", tone: "indigo", shortTag: "關懷家安", classicalEssence: "主情緒感懷與關懷長輩健康之提醒。", plainMeaning: "多花時間關心家人長輩與居家安全，調整情緒遠離負面消耗場域。" },
-  貫索: { name: "貫索", group: "歲前十二神", polarity: "煞", tone: "indigo", shortTag: "解綁束縛", classicalEssence: "主牽絆束縛、合約綁定或一時進退兩難。", plainMeaning: "簽署長期綁約前看清解約條款，遇到人情或舊事羈絆時果斷釐清界線。" },
-  官符: { name: "官符", group: "歲前十二神", polarity: "煞", tone: "indigo", shortTag: "文書法規", classicalEssence: "主文書爭議、法規審查或是非口舌。", plainMeaning: "合約、帳務、版權與對外聲明務必嚴謹合規，留存證據即可安然無虞。" },
-  小耗: { name: "小耗", group: "歲前十二神", polarity: "煞", tone: "indigo", shortTag: "節流整頓", classicalEssence: "主零散開支與小幅資源外流。", plainMeaning: "定期檢視訂閱制與零碎花費，主動做小額公益或學習投資可轉耗為得。" },
-  大耗: { name: "大耗", group: "歲前十二神", polarity: "煞", tone: "cinnabar", shortTag: "資產重配", classicalEssence: "主歲破大耗，變動幅度大，宜守不宜躁進。", plainMeaning: "重大財務與轉職決定宜分批試探、保留現金安全墊，忌孤注一擲。" },
-  龍德: { name: "龍德", group: "歲前十二神", polarity: "吉", tone: "jade", shortTag: "貴人化吉", classicalEssence: "主大貴人護持、逢凶化吉與德望增益。", plainMeaning: "相當強力的吉星緩衝，關鍵時刻易遇明師或貴人指路，把危機化成升級契機。" },
-  白虎: { name: "白虎", group: "歲前十二神", polarity: "煞", tone: "cinnabar", shortTag: "銳氣防傷", classicalEssence: "主剛猛衝勁、決斷果敢，亦提醒防外傷血光與急躁衝突。", plainMeaning: "行動果決有魄力，但要控管脾氣與急躁風險，留意交通安全與定期健檢。" },
-  天德: { name: "天德", group: "歲前十二神", polarity: "吉", tone: "jade", shortTag: "德星佑護", classicalEssence: "主清吉安泰、仁德感召與消災解厄。", plainMeaning: "帶來溫和而穩定的順流氣場，與人為善、走正道特別容易累積好運。" },
-  弔客: { name: "弔客", group: "歲前十二神", polarity: "煞", tone: "indigo", shortTag: "遠行保重", classicalEssence: "主遠方牽掛、情緒波動與外出行安提醒。", plainMeaning: "出差旅行注意平安與行程保險，多留意身邊親友與自身的身心安頓。" },
-  病符: { name: "病符", group: "歲前十二神", polarity: "煞", tone: "indigo", shortTag: "作息調理", classicalEssence: "主精力滑坡與作息失衡提醒。", plainMeaning: "提醒別把日程塞到爆滿，維持規律睡眠、飲食清淡與適度運動最能穩住戰力。" },
+  歲建: { name: "歲建", group: "歲前十二神", polarity: "中", tone: "gold", shortTag: "年度主軸", classicalEssence: "太歲當值之位，主該宮能量聚焦、起伏直面核心。", plainMeaning: "此宮主題直接站上舞台中央，好壞反應都更直接，適合正面迎戰與主動定調。", actionTip: "正面定調本宮核心目標，以主動規劃駕馭高能見度的年度主軸。" },
+  晦氣: { name: "晦氣", group: "歲前十二神", polarity: "煞", tone: "indigo", shortTag: "低調濾噪", classicalEssence: "主短暫不順、溝通誤會與節奏微滯。", plainMeaning: "遇到瑣事卡關別急躁放大，保持低調整理環境與作息，晦氣自然散去。", actionTip: "遇瑣事阻滯先降噪整理作息與優先序，低調穩紮穩打最易過關。" },
+  喪門: { name: "喪門", group: "歲前十二神", polarity: "煞", tone: "indigo", shortTag: "關懷家安", classicalEssence: "主情緒感懷與關懷長輩健康之提醒。", plainMeaning: "多花時間關心家人長輩與居家安全，調整情緒遠離負面消耗場域。", actionTip: "主動安排陪伴長輩與家庭健檢，遠離負面情緒與高壓消耗場域。" },
+  貫索: { name: "貫索", group: "歲前十二神", polarity: "煞", tone: "indigo", shortTag: "解綁束縛", classicalEssence: "主牽絆束縛、合約綁定或一時進退兩難。", plainMeaning: "簽署長期綁約前看清解約條款，遇到人情或舊事羈絆時果斷釐清界線。", actionTip: "簽署長期綁約前細讀退出條款，及時清理拖累效率的人情舊債。" },
+  官符: { name: "官符", group: "歲前十二神", polarity: "煞", tone: "indigo", shortTag: "文書法規", classicalEssence: "主文書爭議、法規審查或是非口舌。", plainMeaning: "合約、帳務、版權與對外聲明務必嚴謹合規，留存證據即可安然無虞。", actionTip: "合約、帳務與公開聲明全面合規留證，以透明制度杜絕爭議。" },
+  小耗: { name: "小耗", group: "歲前十二神", polarity: "煞", tone: "indigo", shortTag: "節流整頓", classicalEssence: "主零散開支與小幅資源外流。", plainMeaning: "定期檢視訂閱制與零碎花費，主動做小額公益或學習投資可轉耗為得。", actionTip: "盤點非必要零散開銷，將小額預算轉投學習工具或公益積福。" },
+  大耗: { name: "大耗", group: "歲前十二神", polarity: "煞", tone: "cinnabar", shortTag: "資產重配", classicalEssence: "主歲破大耗，變動幅度大，宜守不宜躁進。", plainMeaning: "重大財務與轉職決定宜分批試探、保留現金安全墊，忌孤注一擲。", actionTip: "重大資產或職涯調整採分批試探與現金緩衝，守住底盤為先。" },
+  龍德: { name: "龍德", group: "歲前十二神", polarity: "吉", tone: "jade", shortTag: "貴人化吉", classicalEssence: "主大貴人護持、逢凶化吉與德望增益。", plainMeaning: "相當強力的吉星緩衝，關鍵時刻易遇明師或貴人指路，把危機化成升級契機。", actionTip: "遇棘手難題主動請益高段位前輩與專業顧問，順勢化阻礙為助力。" },
+  白虎: { name: "白虎", group: "歲前十二神", polarity: "煞", tone: "cinnabar", shortTag: "銳氣防傷", classicalEssence: "主剛猛衝勁、決斷果敢，亦提醒防外傷血光與急躁衝突。", plainMeaning: "行動果決有魄力，但要控管脾氣與急躁風險，留意交通安全與定期健檢。", actionTip: "把果斷魄力用在關鍵攻堅，日常留意行車安全、定期健檢與降火氣。" },
+  天德: { name: "天德", group: "歲前十二神", polarity: "吉", tone: "jade", shortTag: "德星佑護", classicalEssence: "主清吉安泰、仁德感召與消災解厄。", plainMeaning: "帶來溫和而穩定的順流氣場，與人為善、走正道特別容易累積好運。", actionTip: "堅守誠信厚道與透明合作，長期累積的善緣會在關鍵時點回流。" },
+  弔客: { name: "弔客", group: "歲前十二神", polarity: "煞", tone: "indigo", shortTag: "遠行保重", classicalEssence: "主遠方牽掛、情緒波動與外出行安提醒。", plainMeaning: "出差旅行注意平安與行程保險，多留意身邊親友與自身的身心安頓。", actionTip: "出差遠行備妥保險與備案，同時照顧自身情緒節律與親友安頓。" },
+  病符: { name: "病符", group: "歲前十二神", polarity: "煞", tone: "indigo", shortTag: "作息調理", classicalEssence: "主精力滑坡與作息失衡提醒。", plainMeaning: "提醒別把日程塞到爆滿，維持規律睡眠、飲食清淡與適度運動最能穩住戰力。", actionTip: "拒絕超負荷排程，優先守住睡眠品質、飲食節制與每週運動量。" },
 };
 
 export interface PalaceAdjectiveDetail {
@@ -765,18 +831,31 @@ export function synthesizePalaceAdjectiveAndGods(
     const names = byCategory["煞耗空曜"].map((x) => x.entry.name).join("、");
     parts.push(`同宮含磨練提醒曜【${names}】，提醒先立好邊界、控管耗損與預留緩衝`);
   }
+  const narrSeed = `${palaceKey}|${palace.heavenlyStem}${palace.earthlyBranch}|${(palace.adjectiveStars || []).join(",")}`;
   if (changsheng && boshi) {
     parts.push(
-      `十二神煞落「${changsheng.name}（${changsheng.shortTag}）」配「${boshi.name}（${boshi.shortTag}）」，整體氣機偏向${changsheng.shortTag}並著重${boshi.shortTag}`
+      pickDiversifiedVariant(narrSeed, [
+        `十二神煞落「${changsheng.name}（${changsheng.shortTag}）」配「${boshi.name}（${boshi.shortTag}）」，整體氣機偏向${changsheng.shortTag}並著重${boshi.shortTag}`,
+        `長生階段行至「${changsheng.name}」而博士神逢「${boshi.name}」，顯示本宮宜順著${changsheng.shortTag}的節奏，並善用${boshi.shortTag}定調`,
+        `宮內氣運由「${changsheng.name}（${changsheng.shortTag}）」與「${boshi.name}（${boshi.shortTag}）」共同定錨，實務上建議${boshi.actionTip.replace(/。$/, "")}`,
+      ])
     );
   } else if (changsheng) {
     parts.push(`長生十二神行至「${changsheng.name}（${changsheng.shortTag}）」階段`);
+  }
+  if (jiangqian && suiqian) {
+    parts.push(
+      `歲將神煞疊見「${jiangqian.name}（${jiangqian.shortTag}）」與「${suiqian.name}（${suiqian.shortTag}）」，引動年份宜留意${suiqian.shortTag}`
+    );
   }
 
   const richNarrative =
     parts.length > 0
       ? `${parts.join("；")}。`
-      : `${palaceKey}雜曜清簡，氣場純粹聚焦於主星與六吉六煞之核心互動。`;
+      : pickDiversifiedVariant(narrSeed, [
+          `${palaceKey}雜曜清簡，氣場純粹聚焦於主星與六吉六煞之核心互動。`,
+          `${palaceKey}無雜曜干擾，格局訊號乾淨直白，直接以主星廟旺與三方四化定勝負即可。`,
+        ]);
 
   return {
     palaceKey,

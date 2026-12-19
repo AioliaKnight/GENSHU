@@ -1344,7 +1344,7 @@ export async function run(ctx) {
     } = await import("@/lib/data/baziShenShaCanonDB");
     const { calculateBazi } = await import("@/lib/engines/baziEngine");
 
-    assert.equal(Object.keys(BAZI_SHENSHA_56_DB).length, 56, "BAZI_SHENSHA_56_DB must contain 56 classical ShenSha");
+    assert.equal(Object.keys(BAZI_SHENSHA_56_DB).length, 68, "BAZI_SHENSHA_68_DB (alias 56) must contain 68 classical ShenSha");
     assert.equal(lookupBaziShenShaCanon("大耗")?.name, "元辰", "Alias 大耗 must resolve to 元辰");
     assert.equal(lookupBaziShenShaCanon("吊客")?.name, "弔客", "Alias 吊客 must resolve to 弔客");
     assert.equal(lookupBaziShenShaCanon("三奇")?.name, "三奇貴人", "Alias 三奇 must resolve to 三奇貴人");
@@ -2502,5 +2502,53 @@ export async function run(ctx) {
       targetYear: 2026,
     });
     assert.equal(late.zhongzhouPlates.recommendedPlate, "human", "Last-15-min shichen birth must recommend human plate");
+  });
+
+  await test("86. Expanded ShenSha (68 BaZi Canons + 18 Annual Triggers) & ZiWei 18 Adjective Combos / 48 Twelve-Gods ActionTips", async () => {
+    const {
+      BAZI_SHENSHA_68_DB,
+      lookupBaziShenShaCanon,
+      composeShenShaContextualReading,
+      detectAnnualDynamicShenSha,
+    } = await import("@/lib/data/baziShenShaCanonDB");
+    const {
+      ZIWEI_ADJECTIVE_COMBOS_DB,
+      ZIWEI_CHANGSHENG_12_DB,
+      ZIWEI_BOSHI_12_DB,
+      ZIWEI_JIANGQIAN_12_DB,
+      ZIWEI_SUIQIAN_12_DB,
+    } = await import("@/lib/data/ziweiAdjectiveStarsDB");
+
+    assert.equal(Object.keys(BAZI_SHENSHA_68_DB).length, 68, "BAZI_SHENSHA_68_DB must contain 68 classical ShenSha");
+    for (const nm of ["天官貴人", "文譽貴人", "進神", "退神", "日貴", "滾浪桃花", "六厄", "隔角煞", "官符", "白虎煞", "龍德貴人", "暗祿"]) {
+      const entry = lookupBaziShenShaCanon(nm);
+      assert.ok(Boolean(entry && entry.whenFavorable.length > 10 && entry.whenUnfavorable.length > 10 && entry.modernRemedy.length > 10), `New ShenSha ${nm} must have full favorable/unfavorable/remedy canon`);
+    }
+
+    // Diversified contextual readings across pillars/elements
+    const r1 = composeShenShaContextualReading({ name: "龍德貴人", pillar: "年柱", pillarElement: "木", xiYong: ["木"], jiShen: ["金"] });
+    const r2 = composeShenShaContextualReading({ name: "暗祿", pillar: "月柱", pillarElement: "火", xiYong: ["火"], jiShen: ["水"] });
+    const r3 = composeShenShaContextualReading({ name: "天官貴人", pillar: "時柱", pillarElement: "土", xiYong: ["土"], jiShen: ["木"] });
+    assert.ok(new Set([r1.headline, r2.headline, r3.headline]).size === 3, "Diversified contextual headlines must vary");
+
+    // Annual dynamic ShenSha new triggers (甲日主逢亥 -> 暗祿; 子年支逢未 -> 龍德貴人, 逢辰 -> 官符, 逢申 -> 白虎煞)
+    const anLuHits = detectAnnualDynamicShenSha({ yearZhi: "子", dayGan: "甲", dayZhi: "寅", targetYearZhi: "亥" });
+    assert.ok(anLuHits.some((h) => h.name === "暗祿"), "甲日主逢亥年 must trigger 暗祿");
+    const longDeHits = detectAnnualDynamicShenSha({ yearZhi: "子", dayGan: "甲", dayZhi: "寅", targetYearZhi: "未" });
+    assert.ok(longDeHits.some((h) => h.name === "龍德貴人"), "子年支逢未年 must trigger 龍德貴人");
+    const guanFuHits = detectAnnualDynamicShenSha({ yearZhi: "子", dayGan: "甲", dayZhi: "寅", targetYearZhi: "辰" });
+    assert.ok(guanFuHits.some((h) => h.name === "官符"), "子年支逢辰年 must trigger 官符");
+    const baiHuHits = detectAnnualDynamicShenSha({ yearZhi: "子", dayGan: "甲", dayZhi: "寅", targetYearZhi: "申" });
+    assert.ok(baiHuHits.some((h) => h.name === "白虎煞"), "子年支逢申年 must trigger 白虎煞");
+
+    // ZiWei 18 adjective combos & 100% actionTip coverage on all 48 twelve-gods
+    assert.equal(ZIWEI_ADJECTIVE_COMBOS_DB.length, 18, "ZIWEI_ADJECTIVE_COMBOS_DB must contain 18 classical synergies");
+    for (const db of [ZIWEI_CHANGSHENG_12_DB, ZIWEI_BOSHI_12_DB, ZIWEI_JIANGQIAN_12_DB, ZIWEI_SUIQIAN_12_DB]) {
+      const entries = Object.values(db);
+      assert.equal(entries.length, 12);
+      for (const e of entries) {
+        assert.ok(Boolean(e.actionTip && e.actionTip.length >= 10), `Twelve-god ${e.group}/${e.name} must have concrete actionTip`);
+      }
+    }
   });
 }

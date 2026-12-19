@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.139] — 2026-12-20 · ShenSha (68 BaZi Canons) & ZiWei Adjective Stars / 48 Twelve-Gods Deepening
+- **BaZi ShenSha Canon DB Expansion (`56 → 68`, `src/lib/data/baziShenShaCanonDB.ts`)**: Added 12 high-frequency classical ShenSha from《三命通會》《淵海子平》《星平會海》《協紀辨方書》（天官貴人、文譽貴人、進神、退神、日貴、滾浪桃花、六厄、隔角煞、官符、白虎煞、龍德貴人、暗祿）, diversified `composeShenShaContextualReading` with 3 deterministic phrasing variants per polarity tier, and expanded `detectAnnualDynamicShenSha` from 14 to 18 annual triggers.
+- **ZiWei Adjective Combos (`10 → 18`) & 48 Twelve-Gods Actionable Advice (`src/lib/data/ziweiAdjectiveStarsDB.ts` & `ZiWeiPalaceInspector.tsx`)**: Added 8 classical multi-star adjective synergies（天刑陰煞、天刑天姚、華蓋天巫、天才龍池、天壽天福、天傷天使、天空旬空、破碎蜚廉）, added concrete `actionTip` guidance to all 48 twelve-gods（長生/博士/將前/歲前十二神）with live UI display in the Palace Inspector, and diversified palace narrative synthesis with 將前／歲前氣機整合.
+- **Audit & Tests**: Updated `scripts/sync-knowledge-db.mjs` + `kbManifest.generated.ts` (68 verified BaZi ShenSha), updated Test 44, and added Test 86 in `scripts/tests/01-classic-engines.mjs`.
+
 ## [v12.138] — 2026-12-20 · Zhongzhou School Heaven / Earth / Human Plates (天盤・地盤・人盤) UI & Engine
 - **Authentic Zhongzhou School 3-Plate Engine (`src/lib/engines/ziweiEngine.ts`)**: Computes Heaven Plate (天盤・本命原局), Earth Plate (地盤・身宮立命，重起五行局與十四主星), and Human Plate (人盤・福德立命，重起五行局與十四主星) via `iztro` `astro.withOptions({ astroType: "earth" | "human", config: { algorithm: "zhongzhou" } })`, alongside Wang Tingzhi's 15-minute shichen quarter-hour recommendation (初刻參地盤 / 末刻參人盤) and Three-Yuan era basis (上中下元根基).
 - **Instant 0ms UI Switcher (`src/components/panels/ZiWeiGrid.tsx`)**: Added a dedicated「天盤｜地盤｜人盤」segmented switcher inside the ZiWei Hero actions bar (with automatic `推` indicator for boundary births), a live structural diff & calibration ribbon (`命宮轉位`、`五行局變化`、one-click「切回天盤」), and full synchronous updates across the 12-palace grid, center gauge, Palace Inspector, Flying Stars, Monthly Horoscope, and Classics workbench.

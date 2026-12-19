@@ -1,4 +1,5 @@
 import type { ElementName } from "@/lib/types";
+import { pickDiversifiedVariant } from "./narrativeDiversificationDB";
 
 /**
  * BaZi 56 Core Classical ShenSha Canon Database (《淵海子平 × 三命通會 × 星平會海》56 大完整神煞原典喜忌庫)
@@ -723,9 +724,154 @@ const RAW_56_SHENSHA: [
     "若長期壓抑情緒或急於求成，容易在壓力臨界點出現過度反應或節奏失衡。",
     "建立穩定的日常作息與情緒出口，遇到環境變動時先穩住核心基本盤，再分段推進調整。",
   ],
+  // ==================== 五、三命通會 × 星平會海 進階十二神煞（12） ====================
+  [
+    "天官貴人",
+    ["天官"],
+    "吉神",
+    "貴人福德",
+    "以年干、日干查四柱地支：甲未、乙辰、丙巳、丁寅、戊卯、己酉、庚亥、辛申、壬戌、癸午。",
+    "《三命通會》",
+    "天官貴人主清貴顯達，利於仕途評鑑、組織晉升與名望累積。",
+    "在正式組織、評審認證、專業職稱與公部門往來中特別容易獲得權威認可，適合長線經營職涯口碑。",
+    "若落空亡或受刑沖破害，升遷評等容易延宕或流於虛名，宜以實質績效佐證專業。",
+    "將工作成果文件化與數據化，主動參與跨部門核心專案與制度評鑑。",
+  ],
+  [
+    "文譽貴人",
+    ["文星貴人"],
+    "吉神",
+    "文昌才權",
+    "以年干、日干查四柱地支：甲午、乙巳、丙申、丁酉、戊申、己酉、庚亥、辛子、壬寅、癸卯。",
+    "《神峰通考》",
+    "文星貴人主詞華俊雅、邏輯條理分明，利於著作發表、演說影響與學術聲望。",
+    "表達精煉具說服力，極利於寫作出版、簡報提案、顧問諮詢、教學研發與內容品牌經營。",
+    "若逢梟印奪食或過多雜訊干擾，容易曲高和寡或停留在紙上談兵。",
+    "把抽象專業翻譯成大眾與客戶一眼看懂的案例、白皮書或公開分享，放大影響力。",
+  ],
+  [
+    "進神",
+    ["陽進神", "陰進神"],
+    "中性動能",
+    "文昌才權",
+    "以日柱查四柱：甲子、甲午（陽進神）；己卯、己酉（陰進神）。",
+    "《三命通會》",
+    "進神者，氣機向前不息之象；主志向遠大、破框推進、愈挫愈勇。",
+    "天生具備極強的自我迭代與開拓動能，不滿足於停滯現狀，適合領銜新業務、產品升級與創業賽道。",
+    "若原局比劫過旺或逢刑沖，推進過猛易忽略團隊承載力與現金流節奏。",
+    "設定階段性里程碑與檢核點，讓高速推進建立在穩固的資源底盤之上。",
+  ],
+  [
+    "退神",
+    ["退氣神"],
+    "煞星磨練",
+    "煞星警醒",
+    "以日柱查四柱：丁丑、丁未、壬辰、壬戌。",
+    "《淵海子平》",
+    "退神主氣機收斂內省，不宜冒進爭鋒，反利於深耕專業、厚積薄發。",
+    "逢喜用旺相時懂得審時度勢、以退為進，在市場過熱時能冷靜避開泡沫、守住長線籌碼。",
+    "若逢身弱無助或忌神壓制，容易在關鍵臨門一腳自我退縮，錯失本該爭取的舞台。",
+    "遇重大機會先寫下客觀評估清單，用外部同行回饋取代主觀猶豫，該出手時果斷拍板。",
+  ],
+  [
+    "日貴",
+    ["日貴格"],
+    "吉神",
+    "貴人福德",
+    "以日柱自坐天乙貴人：丁酉、丁亥、癸卯、癸巳四日。",
+    "《淵海子平》",
+    "日貴者，日主自坐天乙貴人，主儀態溫潤、舉止有度，一生逢難常有暗助。",
+    "自帶體面氣場與高信賴感，待人接物進退得宜，特別容易在關鍵合作與人際斡旋中贏得高層信任。",
+    "若日支遭鄰支劇烈刑沖，容易因顧全體面而承受過多隱性壓力，宜適時劃清底線。",
+    "善用自身優雅溝通力與公信力，在需要高度信任的顧問、談判或高端服務領域深耕。",
+  ],
+  [
+    "滾浪桃花",
+    ["滾浪"],
+    "煞星磨練",
+    "桃花人緣",
+    "以日柱與時柱（或年日）干五合且地支相刑（如丙子見辛卯、辛卯見丙子等）入格。",
+    "《星平會海》",
+    "干合支刑成滾浪，感性張力極盛，見清純制化則化為藝術號召，見混雜則易生情感風波。",
+    "感官感受力與舞台渲染力極強，若投入藝術創作、演藝企劃、美學品牌或社群經營，能創造極高記憶點。",
+    "情感界線若模糊不清，容易陷入反覆拉扯的曖昧消耗，甚至波及個人口碑與財務專注度。",
+    "把澎湃的情感能量導入作品創作與生活美學，在親密關係中落實透明誠實與清楚界線。",
+  ],
+  [
+    "六厄",
+    ["六厄煞"],
+    "煞星磨練",
+    "煞星警醒",
+    "以年支三合死絕位查四柱地支：申子辰見卯、寅午戌見酉、巳酉丑見子、亥卯未見午。",
+    "《三命通會》",
+    "六厄為三合之死地，主階段性壓力測試與環境阻滯，然逢喜用或貴人反主磨礪成器。",
+    "逢喜用旺相或天月二德護持時，能培養出極強的抗壓韌性與危機拆彈力，逆風期反成彎道超車契機。",
+    "若疊加忌神大運與流年刑沖，容易感到事倍功半或身心透支，切忌硬撐與高槓桿冒進。",
+    "把高壓期視為底盤重整與降本增效的窗口，專注打磨核心護城河並預留充足備用金。",
+  ],
+  [
+    "隔角煞",
+    ["隔角"],
+    "煞星磨練",
+    "煞星警醒",
+    "以日支與時支相隔一位查之（如子見寅、丑見卯、寅見辰，依十二支類推）。",
+    "《星平會海》",
+    "隔角主見解獨立、與舊框架不易同頻，宜走獨立專業或跨界創新之路。",
+    "思維不落俗套、善於跳出既有圈層看問題，特別適合獨立顧問、跨域創業、海外發展或前瞻研究。",
+    "在高度強調輩分與一致性的傳統環境裡，容易產生溝通隔閡或被誤解為難以配合。",
+    "多用結構化書面溝通對齊共識，優先選擇尊重專業自主權與結果導向的合作團隊。",
+  ],
+  [
+    "官符",
+    ["五鬼官符", "飛符"],
+    "煞星磨練",
+    "煞星警醒",
+    "以年支順數第五位查四柱地支：子見辰、丑見巳、寅見午、卯見未、辰見申、巳見酉、午見戌、未見亥、申見子、酉見丑、戌見寅、亥見卯。",
+    "《協紀辨方書》",
+    "官符主公門法規、契約文書與合規審查，行正道守章法則反得制度護佑。",
+    "逢喜用且原局官印相生時，對法規細節、稽核風控與制度設計特別敏銳，適合法務、合規、審計與治理角色。",
+    "若逢忌神刑沖或傷官見官，須高度留意合約漏洞、稅務申報、版權授權與口舌官非。",
+    "凡涉金錢往來、合夥股權與對外承諾一律白紙黑字留證，定期檢視合規細節即可安然無虞。",
+  ],
+  [
+    "白虎煞",
+    ["白虎"],
+    "煞星磨練",
+    "煞星警醒",
+    "以年支順數第九位查四柱地支：子見申、丑見酉、寅見戌、卯見亥、辰見子、巳見丑、午見寅、未見卯、申見辰、酉見巳、戌見午、亥見未。",
+    "《三命通會》",
+    "白虎主剛猛魄力與危機果斷，逢旺制化則成大將之風，逢沖無制則防血光外傷與急躁衝突。",
+    "遇突發變故能迅速冷靜拍板、魄力十足，適合醫療外科、危機公關、安全風控或高強度商業攻堅。",
+    "若與羊刃、七殺同逢忌神，容易因脾氣急躁、疲勞駕駛或運動過度引發外傷與人際硬碰硬。",
+    "安排規律體檢與適度運動釋放剛猛能量，高壓期刻意放慢語速與車速，守住身心安全底線。",
+  ],
+  [
+    "龍德貴人",
+    ["龍德"],
+    "吉神",
+    "貴人福德",
+    "以年支順數第八位查四柱地支：子見未、丑見申、寅見酉、卯見戌、辰見亥、巳見子、午見丑、未見寅、申見卯、酉見辰、戌見巳、亥見午。",
+    "《協紀辨方書》",
+    "龍德乃貴神之尊，主德望化煞、逢凶轉吉，尤能壓制小人口舌與突發阻礙。",
+    "關鍵轉折常有德高望重者出面協調背書，能將原本棘手的僵局或負面輿情轉化為加分契機。",
+    "若落空亡或自身急功近利背離誠信，則德星護力減弱，仍須靠扎實基本功穩住局面。",
+    "秉持公開透明與長期主義行事，善用行業前輩與高信譽平台放大合作槓桿。",
+  ],
+  [
+    "暗祿",
+    ["暗祿貴人"],
+    "吉神",
+    "貴人福德",
+    "取日干祿神之六合地支：甲見亥、乙見戌、丙戊見申、丁己見未、庚見巳、辛見辰、壬見寅、癸見丑。",
+    "《三命通會》",
+    "明祿不如暗祿，暗祿者乃祿神暗合之氣，主隱性貴人資助、意外財源與幕後紅利。",
+    "除了本業明面收入外，常有非公開管道的合作分潤、長輩暗助、投資紅利或低調累積的副業現金流。",
+    "若暗祿地支遭鄰支重沖或合化為忌神，則隱性資源易波動難久留，宜及時落袋為安。",
+    "低調經營高信任度的小圈子合作與多元被動資產，不張揚反而最能保住暗祿福力。",
+  ],
 ];
 
-export const BAZI_SHENSHA_56_DB: Record<string, BaziShenShaCanonEntry> = Object.fromEntries(
+export const BAZI_SHENSHA_68_DB: Record<string, BaziShenShaCanonEntry> = Object.fromEntries(
   RAW_56_SHENSHA.map(
     ([
       name,
@@ -757,9 +903,10 @@ export const BAZI_SHENSHA_56_DB: Record<string, BaziShenShaCanonEntry> = Object.
   )
 );
 
-/** Backwards-compatible aliases pointing to the expanded 56-star canon DB */
-export const BAZI_SHENSHA_40_DB = BAZI_SHENSHA_56_DB;
-export const BAZI_SHENSHA_24_DB = BAZI_SHENSHA_56_DB;
+/** Backwards-compatible aliases pointing to the expanded 68-star canon DB */
+export const BAZI_SHENSHA_56_DB = BAZI_SHENSHA_68_DB;
+export const BAZI_SHENSHA_40_DB = BAZI_SHENSHA_68_DB;
+export const BAZI_SHENSHA_24_DB = BAZI_SHENSHA_68_DB;
 
 const PILLAR_CONTEXT_LABEL: Record<string, string> = {
   年柱: "落於年柱（早年根基・祖蔭長輩・1–16歲底色）：主原生家庭氛圍、早年印象與長輩前輩緣分。",
@@ -850,24 +997,62 @@ export function composeShenShaContextualReading(params: {
   const domain: ShenShaDomain = canon?.domain || "貴人福德";
   const elTag = el ? `（${params.pillar}坐${el}行）` : `（${params.pillar}）`;
 
+  const seed = `${params.name}|${params.pillar}|${el || ""}|${params.dayMasterStrength || ""}`;
+
   if (verdictTag === "喜用共振") {
+    const headline = pickDiversifiedVariant(seed, [
+      `${params.pillar}${params.name}${elTag}與本盤喜用同頻，吉力可主動放大`,
+      `${params.pillar}見${params.name}${elTag}：喜用順勢托底，適合積極落子`,
+      `${params.name}坐${params.pillar}${elTag}得喜用護持，屬於高回報槓桿位`,
+    ]);
+    const body = pickDiversifiedVariant(
+      seed,
+      [
+        `此星落在你的「${stageInfo.arena}」，且所載${el}行正好呼應喜用神。${DOMAIN_FAVORABLE_ANGLE[domain]}${
+          canon ? `在${stageInfo.actors}的互動裡，特別容易展現「${canon.whenFavorable}」的正向效應。` : ""
+        }`,
+        `放在${stageInfo.stage}來看，${params.pillar}所帶${el}行正合本盤喜用，讓${params.name}成為可直接調度的順風籌碼。${DOMAIN_FAVORABLE_ANGLE[domain]}${
+          canon ? `實務上常體現於${stageInfo.actors}：${canon.whenFavorable}` : ""
+        }`,
+        `因為${params.pillar}五行（${el}）與喜用同聲相應，${params.name}在「${stageInfo.arena}」的發力阻力明顯偏低。${DOMAIN_FAVORABLE_ANGLE[domain]}${
+          canon ? `尤其面對${stageInfo.actors}時，${canon.whenFavorable}` : ""
+        }`,
+      ],
+      2
+    );
     return {
       verdictTag,
-      headline: `${params.pillar}${params.name}${elTag}與本盤喜用同頻，吉力可主動放大`,
-      body: `此星落在你的「${stageInfo.arena}」，且所載${el}行正好呼應喜用神。${DOMAIN_FAVORABLE_ANGLE[domain]}${
-        canon ? `在${stageInfo.actors}的互動裡，特別容易展現「${canon.whenFavorable}」的正向效應。` : ""
-      }`,
+      headline,
+      body,
       actionTip: canon?.modernRemedy || `多在${stageInfo.arena}主動佈局，把握流年引動期放大成果。`,
     };
   }
 
   if (verdictTag === "忌神警醒") {
+    const headline = pickDiversifiedVariant(seed, [
+      `${params.pillar}${params.name}${elTag}逢忌神五行，貴在「有節度地轉化」`,
+      `${params.pillar}見${params.name}${elTag}：忌神偏旺，宜以制度與邊界收斂張力`,
+      `${params.name}臨${params.pillar}${elTag}屬高張力位，先立護欄再求突破`,
+    ]);
+    const body = pickDiversifiedVariant(
+      seed,
+      [
+        `此星作用於「${stageInfo.arena}」，因${el}行偏屬本盤忌神，能量容易過旺或失衡。${DOMAIN_UNFAVORABLE_ANGLE[domain]}${
+          canon ? `在${stageInfo.actors}面向需留意：${canon.whenUnfavorable}` : ""
+        }`,
+        `對應到${stageInfo.stage}，由於${el}行為本盤忌神，${params.name}的雙面性會更明顯。${DOMAIN_UNFAVORABLE_ANGLE[domain]}${
+          canon ? `處理${stageInfo.actors}相關事宜時務必防範：${canon.whenUnfavorable}` : ""
+        }`,
+        `古法強調「喜用為體、神煞為用」——此處${el}行偏忌，代表在「${stageInfo.arena}」不可盲目重押。${DOMAIN_UNFAVORABLE_ANGLE[domain]}${
+          canon ? `特別在${stageInfo.actors}上：${canon.whenUnfavorable}` : ""
+        }`,
+      ],
+      2
+    );
     return {
       verdictTag,
-      headline: `${params.pillar}${params.name}${elTag}逢忌神五行，貴在「有節度地轉化」`,
-      body: `此星作用於「${stageInfo.arena}」，因${el}行偏屬本盤忌神，能量容易過旺或失衡。${DOMAIN_UNFAVORABLE_ANGLE[domain]}${
-        canon ? `在${stageInfo.actors}面向需留意：${canon.whenUnfavorable}` : ""
-      }`,
+      headline,
+      body,
       actionTip: canon?.modernRemedy || `涉及${stageInfo.arena}的重大決定時，預留緩衝與第二方案即可化險為夷。`,
     };
   }
@@ -875,12 +1060,30 @@ export function composeShenShaContextualReading(params: {
   const strengthNote = params.dayMasterStrength
     ? `配合本盤「${params.dayMasterStrength}」格局來看，`
     : "";
+  const headline = pickDiversifiedVariant(seed, [
+    `${params.pillar}${params.name}${elTag}屬中性調頻，隨大運流年消長顯化`,
+    `${params.pillar}見${params.name}${elTag}：平時呈溫和底色，逢歲運引動方顯力道`,
+    `${params.name}駐${params.pillar}${elTag}為動態槓桿，視流年合沖決定強弱`,
+  ]);
+  const body = pickDiversifiedVariant(
+    seed,
+    [
+      `${strengthNote}此星主要映照於「${stageInfo.arena}」與${stageInfo.actors}。平常呈現溫和底色，逢流年干支與${params.pillar}形成合、沖、刑、填實時才會明顯啟動。${
+        canon ? canon.whenFavorable : ""
+      }`,
+      `${strengthNote}${params.name}落在${stageInfo.stage}，本身不帶極端偏性，關鍵在於大運流年何時觸動${params.pillar}地支。${
+        canon ? `順風引動時：${canon.whenFavorable}` : ""
+      }`,
+      `${strengthNote}在「${stageInfo.arena}」裡，此星屬於蓄勢待發的調節因子，日常可當作觀察${stageInfo.actors}節奏的輔助指標。${
+        canon ? canon.whenFavorable : ""
+      }`,
+    ],
+    2
+  );
   return {
     verdictTag,
-    headline: `${params.pillar}${params.name}${elTag}屬中性調頻，隨大運流年消長顯化`,
-    body: `${strengthNote}此星主要映照於「${stageInfo.arena}」與${stageInfo.actors}。平常呈現溫和底色，逢流年干支與${params.pillar}形成合、沖、刑、填實時才會明顯啟動。${
-      canon ? canon.whenFavorable : ""
-    }`,
+    headline,
+    body,
     actionTip: canon?.modernRemedy || `順應流年節奏靈活運用，既不過度依賴，也無需預先擔憂。`,
   };
 }
@@ -934,6 +1137,22 @@ const ANNUAL_SANG_MEN: Record<string, string> = {
 const ANNUAL_DIAO_KE: Record<string, string> = {
   子: "戌", 丑: "亥", 寅: "子", 卯: "丑", 辰: "寅", 巳: "卯",
   午: "辰", 未: "巳", 申: "午", 酉: "未", 戌: "申", 亥: "酉",
+};
+const ANNUAL_LONG_DE: Record<string, string> = {
+  子: "未", 丑: "申", 寅: "酉", 卯: "戌", 辰: "亥", 巳: "子",
+  午: "丑", 未: "寅", 申: "卯", 酉: "辰", 戌: "巳", 亥: "午",
+};
+const ANNUAL_GUAN_FU: Record<string, string> = {
+  子: "辰", 丑: "巳", 寅: "午", 卯: "未", 辰: "申", 巳: "酉",
+  午: "戌", 未: "亥", 申: "子", 酉: "丑", 戌: "寅", 亥: "卯",
+};
+const ANNUAL_BAI_HU: Record<string, string> = {
+  子: "申", 丑: "酉", 寅: "戌", 卯: "亥", 辰: "子", 巳: "丑",
+  午: "寅", 未: "卯", 申: "辰", 酉: "巳", 戌: "午", 亥: "未",
+};
+const ANNUAL_AN_LU: Record<string, string> = {
+  甲: "亥", 乙: "戌", 丙: "申", 丁: "未", 戊: "申",
+  己: "未", 庚: "巳", 辛: "辰", 壬: "寅", 癸: "丑",
 };
 
 function annualTriadTarget(zhi: string, map: Record<string, string>): string {
@@ -1013,6 +1232,18 @@ export function detectAnnualDynamicShenSha(params: {
   }
   if (ANNUAL_DIAO_KE[yearZhi] === targetYearZhi) {
     pushHit("弔客", `年支${yearZhi}逢弔客${targetYearZhi}`, "遠行與高壓期留意情緒邊界與行程備案，多親近正向圈層與戶外陽光。");
+  }
+  if (ANNUAL_LONG_DE[yearZhi] === targetYearZhi) {
+    pushHit("龍德貴人", `年支${yearZhi}逢龍德${targetYearZhi}`, "年度德星高照，遇阻滯常有高層或明師協調化解，利建立長期口碑與合作。");
+  }
+  if (ANNUAL_AN_LU[dayGan] === targetYearZhi) {
+    pushHit("暗祿", `日干${dayGan}暗合祿於${targetYearZhi}`, "隱性資源與幕後財路活躍，適合低調拓展副業、分潤合作或長線資產布局。");
+  }
+  if (ANNUAL_GUAN_FU[yearZhi] === targetYearZhi) {
+    pushHit("官符", `年支${yearZhi}逢官符${targetYearZhi}`, "年度合規與契約審查重點期，合約條款、帳務稅務與版權授權務必白紙黑字留證。");
+  }
+  if (ANNUAL_BAI_HU[yearZhi] === targetYearZhi) {
+    pushHit("白虎煞", `年支${yearZhi}逢白虎${targetYearZhi}`, "決斷魄力強但易急躁耗損，務必落實定期體檢、行車安全與情緒降溫。");
   }
 
   return hits;

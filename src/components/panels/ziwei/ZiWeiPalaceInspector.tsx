@@ -599,6 +599,9 @@ export function ZiWeiPalaceInspector({
                       <p className="text-[11.5px] leading-snug text-[var(--text-secondary)]">
                         {g.plainMeaning}
                       </p>
+                      <p className="text-[11px] leading-snug text-[var(--text-muted)]">
+                        實戰：{g.actionTip}
+                      </p>
                     </div>
                   ))}
               </div>
