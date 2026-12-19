@@ -2444,4 +2444,63 @@ export async function run(ctx) {
     assert.ok(searchUnifiedKnowledge("Mathesis", 10).some((h) => h.id.startsWith("fm-")), "KB search must index Mathesis");
     assert.ok(searchUnifiedKnowledge("BaziQA", 10).some((h) => h.id.startsWith("bq-")), "KB search must index BaziQA temporal rules");
   });
+
+  await test("85. Zhongzhou School Heaven/Earth/Human Plates (天盤/地盤/人盤) & Shichen Quarter-Hour Recommendation", async () => {
+    const { calculateZiWei } = await import("@/lib/engines/ziweiEngine");
+
+    // 1. Mid-shichen birth (10:00 at 120E) -> recommends heaven plate, earth Ming == heaven Body, human Ming == heaven Fude
+    const mid = calculateZiWei({
+      name: "中州三盤測試",
+      date: "1990-05-15",
+      time: "10:00",
+      gender: "male",
+      longitude: 120.0,
+      timezoneOffset: 8,
+      targetYear: 2026,
+    });
+    assert.ok(Boolean(mid.zhongzhouPlates), "ZiWeiResult must populate zhongzhouPlates");
+    assert.equal(mid.zhongzhouPlates.recommendedPlate, "heaven", "Mid-shichen birth must recommend heaven plate");
+    assert.ok(mid.zhongzhouPlates.yuanEraNote.includes("下元生人"), "1990 birth must map to Lower Yuan (下元生人)");
+
+    const heavenBody = mid.palaces.find((p) => p.isBodyPalace);
+    const heavenFude = mid.palaces.find((p) => p.name === "福德");
+    assert.ok(Boolean(heavenBody && heavenFude), "Heaven plate must identify Body & Fude palaces");
+    assert.equal(mid.zhongzhouPlates.earth.palaces.length, 12, "Earth plate must have 12 palaces");
+    assert.equal(mid.zhongzhouPlates.human.palaces.length, 12, "Human plate must have 12 palaces");
+    assert.equal(
+      mid.zhongzhouPlates.earth.mingPalaceBranch,
+      heavenBody.earthlyBranch,
+      "Earth plate Ming branch must equal Heaven plate Body branch (身宮立命)"
+    );
+    assert.equal(
+      mid.zhongzhouPlates.human.mingPalaceBranch,
+      heavenFude.earthlyBranch,
+      "Human plate Ming branch must equal Heaven plate Fude branch (福德立命)"
+    );
+
+    // 2. First-15-min shichen birth (09:05 at 120E) -> recommends earth plate
+    const early = calculateZiWei({
+      name: "初刻地盤測試",
+      date: "1975-05-15",
+      time: "09:05",
+      gender: "female",
+      longitude: 120.0,
+      timezoneOffset: 8,
+      targetYear: 2026,
+    });
+    assert.equal(early.zhongzhouPlates.recommendedPlate, "earth", "First-15-min shichen birth must recommend earth plate");
+    assert.ok(early.zhongzhouPlates.yuanEraNote.includes("中元生人"), "1975 birth must map to Middle Yuan (中元生人)");
+
+    // 3. Last-15-min shichen birth (10:52 at 120E) -> recommends human plate
+    const late = calculateZiWei({
+      name: "末刻人盤測試",
+      date: "1990-05-15",
+      time: "10:52",
+      gender: "male",
+      longitude: 120.0,
+      timezoneOffset: 8,
+      targetYear: 2026,
+    });
+    assert.equal(late.zhongzhouPlates.recommendedPlate, "human", "Last-15-min shichen birth must recommend human plate");
+  });
 }

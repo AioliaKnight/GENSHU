@@ -2,26 +2,30 @@ import { astro } from "iztro";
 import { toTraditionalDaoistText } from "../data/daoistMetaphysicsDB";
 import { computeZiWeiFlyingSiHua } from "../data/ziweiSiHuaFeiXingDB";
 import { formatZiWeiPalaceName } from "../data/ziweiSynthesisDB";
-import type { BirthInput, ZiWeiPalaceView, ZiWeiResult } from "../types";
+import type {
+  BirthInput,
+  ZiWeiPalaceView,
+  ZiWeiPlateSnapshot,
+  ZiWeiPlateType,
+  ZiWeiResult,
+} from "../types";
 import { computeTrueSolarTime } from "./trueSolarTime";
 
 import { ZIWEI_SIHUA_ZHONGZHOU as TEN_STEM_SIHUA } from "@/lib/engines/classicalConstants";
 import { lookupDoushuGujiCanons } from "../data/ziweiDoushuGujiCanonDB";
 
-export function calculateZiWei(input: BirthInput): ZiWeiResult {
-  const trueSolar = computeTrueSolarTime(
-    input.date,
-    input.time,
-    input.longitude ?? 120.0,
-    input.timezoneOffset ?? 8,
-    input.latitude,
-    input.timeConvention ?? "true_solar"
-  );
-  const { year, month, day } = trueSolar.solarDate;
-  const solarStr = `${year}-${month}-${day}`;
-  const genderLabel = input.gender === "male" ? "男" : "女";
+const PLATE_LABELS: Record<ZiWeiPlateType, string> = {
+  heaven: "天盤（本命原局）",
+  earth: "地盤（身宮立命）",
+  human: "人盤（福德立命）",
+};
 
-  const astrolabe = astro.bySolar(solarStr, trueSolar.shichenIndex, genderLabel, true, "zh-TW");
+function buildZiWeiPlateSnapshot(
+  astrolabe: ReturnType<typeof astro.bySolar>,
+  plateType: ZiWeiPlateType,
+  targetYear: number,
+  shichenIndex: number
+): ZiWeiPlateSnapshot {
   const rawPalaces = astrolabe.palaces;
 
   const emptyPalaces: ZiWeiResult["emptyPalaces"] = [];
@@ -65,8 +69,7 @@ export function calculateZiWei(input: BirthInput): ZiWeiResult {
       mutagen: s.mutagen || undefined,
     }));
 
-    // FIX: Collect natal Si Hua (祿權科忌) from ALL native major & minor stars
-    // (including 文昌/文曲/左輔/右弼 sitting inside empty palaces!), never borrowed stars.
+    // Collect natal Si Hua (祿權科忌) from ALL native major & minor stars
     for (const s of [...nativeMajorStars, ...minorStars]) {
       if (s.mutagen && ["祿", "權", "科", "忌"].includes(s.mutagen)) {
         siHuaSummary.push({
@@ -103,9 +106,7 @@ export function calculateZiWei(input: BirthInput): ZiWeiResult {
   const siHuaOrder: Record<string, number> = { 祿: 0, 權: 1, 科: 2, 忌: 3 };
   siHuaSummary.sort((a, b) => (siHuaOrder[a.mutagen] ?? 9) - (siHuaOrder[b.mutagen] ?? 9));
 
-  // Target year horoscope & full Triple-Level Hua Ji / Hua Lu detection (learnwithu/mingli-master V2)
-  const targetYear = input.targetYear || new Date().getFullYear();
-  const scope = astrolabe.horoscope(`${targetYear}-06-15`, trueSolar.shichenIndex);
+  const scope = astrolabe.horoscope(`${targetYear}-06-15`, shichenIndex);
   const yearlyIndex = scope.yearly.index;
   const decadalIndex = scope.decadal.index;
   const yearlyPalace = palaces[yearlyIndex]?.name || "命宮";
@@ -154,7 +155,6 @@ export function calculateZiWei(input: BirthInput): ZiWeiResult {
       });
     }
 
-    // 本命忌 × 大限忌 同宮或對宮疊沖檢測
     if (decadalJiPalace && natalJiPalaceObj) {
       const sameOrOpp =
         decadalJiPalace.index === natalJiPalaceObj.index ||
@@ -195,7 +195,6 @@ export function calculateZiWei(input: BirthInput): ZiWeiResult {
     });
   }
 
-  // Positive Buffer: 流年化祿照會流年命宮三方四正
   const yearlySanFang = palaces[yearlyIndex]?.sanFangIndices || [];
   if (yearlyLuPalace && yearlySanFang.includes(yearlyLuPalace.index)) {
     pressureScore -= 10;
@@ -330,12 +329,9 @@ export function calculateZiWei(input: BirthInput): ZiWeiResult {
   );
 
   return {
-    solarDate: astrolabe.solarDate,
-    lunarDate: astrolabe.lunarDate,
-    chineseDate: astrolabe.chineseDate,
+    plateType,
+    label: PLATE_LABELS[plateType],
     fiveElementsClass: astrolabe.fiveElementsClass,
-    soulMaster: astrolabe.soul,
-    bodyMaster: astrolabe.body,
     mingPalaceBranch: mingPalace.earthlyBranch,
     shenPalaceName: shenPalace?.name || "命宮",
     palaces,
@@ -357,8 +353,111 @@ export function calculateZiWei(input: BirthInput): ZiWeiResult {
     patternBadges: patternBadges.slice(0, 4),
     doushuGujiCitations: lookupDoushuGujiCanons(
       mingPalace.majorStars.map((s) => s.name),
-      `${astrolabe.chineseDate}|${mingPalace.earthlyBranch}|${astrolabe.fiveElementsClass}`,
+      `${astrolabe.chineseDate}|${plateType}|${mingPalace.earthlyBranch}|${astrolabe.fiveElementsClass}`,
       2
     ),
+  };
+}
+
+export function calculateZiWei(input: BirthInput): ZiWeiResult {
+  const trueSolar = computeTrueSolarTime(
+    input.date,
+    input.time,
+    input.longitude ?? 120.0,
+    input.timezoneOffset ?? 8,
+    input.latitude,
+    input.timeConvention ?? "true_solar"
+  );
+  const { year, month, day, hour, minute } = trueSolar.solarDate;
+  const solarStr = `${year}-${month}-${day}`;
+  const genderLabel = input.gender === "male" ? "男" : "女";
+  const targetYear = input.targetYear || new Date().getFullYear();
+
+  const heavenAstrolabe = astro.bySolar(solarStr, trueSolar.shichenIndex, genderLabel, true, "zh-TW");
+  const heavenSnap = buildZiWeiPlateSnapshot(
+    heavenAstrolabe,
+    "heaven",
+    targetYear,
+    trueSolar.shichenIndex
+  );
+
+  // Authentic Zhongzhou School Earth Plate (地盤：身宮立命) & Human Plate (人盤：福德宮立命)
+  const earthAstrolabe = astro.withOptions({
+    type: "solar",
+    dateStr: solarStr,
+    timeIndex: trueSolar.shichenIndex,
+    gender: genderLabel,
+    fixLeap: true,
+    language: "zh-TW",
+    astroType: "earth",
+    config: { algorithm: "zhongzhou" },
+  });
+  const humanAstrolabe = astro.withOptions({
+    type: "solar",
+    dateStr: solarStr,
+    timeIndex: trueSolar.shichenIndex,
+    gender: genderLabel,
+    fixLeap: true,
+    language: "zh-TW",
+    astroType: "human",
+    config: { algorithm: "zhongzhou" },
+  });
+
+  const earthSnap = buildZiWeiPlateSnapshot(
+    earthAstrolabe,
+    "earth",
+    targetYear,
+    trueSolar.shichenIndex
+  );
+  const humanSnap = buildZiWeiPlateSnapshot(
+    humanAstrolabe,
+    "human",
+    targetYear,
+    trueSolar.shichenIndex
+  );
+
+  // Zhongzhou School 刻分法 (first 15 min -> 地盤, last 15 min -> 人盤, middle -> 天盤)
+  const offsetWithinShichen = (hour % 2 === 1 ? 0 : 60) + minute;
+  let recommendedPlate: ZiWeiPlateType = "heaven";
+  let recommendationReason = `真太陽時（${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}）落於【${trueSolar.shichenName}】中段，依中州派以「天盤」為主盤；可切「地盤」參看後天身宮作為、「人盤」參看精神福德底色。`;
+  if (offsetWithinShichen < 15) {
+    recommendedPlate = "earth";
+    recommendationReason = `真太陽時（${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}）落於【${trueSolar.shichenName}】前 15 分鐘初刻，依王亭之中州派法建議優先與「地盤（身宮立命）」互參定盤。`;
+  } else if (offsetWithinShichen >= 105) {
+    recommendedPlate = "human";
+    recommendationReason = `真太陽時（${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}）落於【${trueSolar.shichenName}】後 15 分鐘末刻，依王亭之中州派法建議優先與「人盤（福德立命）」互參定盤。`;
+  }
+
+  const yuanEraNote =
+    year < 1924
+      ? "上元生人（1864–1923）：中州派元運根基兼參「地盤」"
+      : year < 1984
+      ? "中元生人（1924–1983）：中州派元運根基主「天盤」"
+      : "下元生人（1984–2043）：中州派元運根基兼參「人盤」";
+
+  return {
+    solarDate: heavenAstrolabe.solarDate,
+    lunarDate: heavenAstrolabe.lunarDate,
+    chineseDate: heavenAstrolabe.chineseDate,
+    fiveElementsClass: heavenSnap.fiveElementsClass,
+    soulMaster: heavenAstrolabe.soul,
+    bodyMaster: heavenAstrolabe.body,
+    mingPalaceBranch: heavenSnap.mingPalaceBranch,
+    shenPalaceName: heavenSnap.shenPalaceName,
+    palaces: heavenSnap.palaces,
+    emptyPalaces: heavenSnap.emptyPalaces,
+    siHuaSummary: heavenSnap.siHuaSummary,
+    huaJiAlerts: heavenSnap.huaJiAlerts,
+    flyingSiHua: heavenSnap.flyingSiHua,
+    targetYearInfo: heavenSnap.targetYearInfo,
+    patternBadges: heavenSnap.patternBadges,
+    doushuGujiCitations: heavenSnap.doushuGujiCitations,
+    zhongzhouPlates: {
+      recommendedPlate,
+      recommendationReason,
+      yuanEraNote,
+      earth: earthSnap,
+      human: humanSnap,
+    },
   };
 }

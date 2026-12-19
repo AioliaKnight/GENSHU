@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import type { ZiWeiPalaceView, ZiWeiResult } from "@/lib/types";
+import type { ZiWeiPalaceView, ZiWeiPlateType, ZiWeiResult } from "@/lib/types";
 import type { PlanTier } from "@/lib/entitlements";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
@@ -34,7 +34,7 @@ import {
 } from "lucide-react";
 
 export function ZiWeiGrid({
-  ziwei,
+  ziwei: heavenZiWei,
   tier,
   onUpgradeClick,
 }: {
@@ -42,6 +42,45 @@ export function ZiWeiGrid({
   tier: PlanTier;
   onUpgradeClick: () => void;
 }) {
+  const [plateMode, setPlateMode] = useState<ZiWeiPlateType>("heaven");
+  const zhongzhouPlates = heavenZiWei.zhongzhouPlates;
+
+  const ziwei: ZiWeiResult = useMemo(() => {
+    if (plateMode === "earth" && zhongzhouPlates?.earth) {
+      return {
+        ...heavenZiWei,
+        fiveElementsClass: zhongzhouPlates.earth.fiveElementsClass,
+        mingPalaceBranch: zhongzhouPlates.earth.mingPalaceBranch,
+        shenPalaceName: zhongzhouPlates.earth.shenPalaceName,
+        palaces: zhongzhouPlates.earth.palaces,
+        emptyPalaces: zhongzhouPlates.earth.emptyPalaces,
+        siHuaSummary: zhongzhouPlates.earth.siHuaSummary,
+        huaJiAlerts: zhongzhouPlates.earth.huaJiAlerts,
+        flyingSiHua: zhongzhouPlates.earth.flyingSiHua,
+        targetYearInfo: zhongzhouPlates.earth.targetYearInfo,
+        patternBadges: zhongzhouPlates.earth.patternBadges,
+        doushuGujiCitations: zhongzhouPlates.earth.doushuGujiCitations ?? heavenZiWei.doushuGujiCitations,
+      };
+    }
+    if (plateMode === "human" && zhongzhouPlates?.human) {
+      return {
+        ...heavenZiWei,
+        fiveElementsClass: zhongzhouPlates.human.fiveElementsClass,
+        mingPalaceBranch: zhongzhouPlates.human.mingPalaceBranch,
+        shenPalaceName: zhongzhouPlates.human.shenPalaceName,
+        palaces: zhongzhouPlates.human.palaces,
+        emptyPalaces: zhongzhouPlates.human.emptyPalaces,
+        siHuaSummary: zhongzhouPlates.human.siHuaSummary,
+        huaJiAlerts: zhongzhouPlates.human.huaJiAlerts,
+        flyingSiHua: zhongzhouPlates.human.flyingSiHua,
+        targetYearInfo: zhongzhouPlates.human.targetYearInfo,
+        patternBadges: zhongzhouPlates.human.patternBadges,
+        doushuGujiCitations: zhongzhouPlates.human.doushuGujiCitations ?? heavenZiWei.doushuGujiCitations,
+      };
+    }
+    return heavenZiWei;
+  }, [heavenZiWei, plateMode, zhongzhouPlates]);
+
   const mingIdx = ziwei.palaces.find((p) => normalizePalaceKey(p.name) === "命宮")?.index ?? 0;
   const [activeIdx, setActiveIdx] = useState<number>(mingIdx);
   const [mobileView, setMobileView] = useState<"grid" | "cards">("grid");
@@ -58,6 +97,19 @@ export function ZiWeiGrid({
   useEffect(() => {
     setInspectedAdjStar(null);
   }, [activeIdx]);
+
+  const handleSwitchPlate = (nextPlate: ZiWeiPlateType) => {
+    setPlateMode(nextPlate);
+    setSelectedPatternName(null);
+    const targetPalaces =
+      nextPlate === "earth" && zhongzhouPlates?.earth
+        ? zhongzhouPlates.earth.palaces
+        : nextPlate === "human" && zhongzhouPlates?.human
+        ? zhongzhouPlates.human.palaces
+        : heavenZiWei.palaces;
+    const nextMingIdx = targetPalaces.find((p) => normalizePalaceKey(p.name) === "命宮")?.index ?? 0;
+    setActiveIdx(nextMingIdx);
+  };
 
   useEffect(() => {
     setMounted(true);
@@ -248,12 +300,56 @@ export function ZiWeiGrid({
         backdropMotif="celestial"
         eyebrow="02 · ZIWEI ASTROLABE FOLIO"
         sealLabel="卷六・紫微斗數"
-        title={`紫微十二宮星儀（${ziwei.fiveElementsClass}）`}
+        title={
+          plateMode === "earth"
+            ? `中州地盤・身宮立命（${ziwei.fiveElementsClass}）`
+            : plateMode === "human"
+            ? `中州人盤・福德立命（${ziwei.fiveElementsClass}）`
+            : `紫微十二宮星儀（${ziwei.fiveElementsClass}）`
+        }
         icon={<Layers className="w-4 h-4" />}
-        subtitle={`命主${ziwei.soulMaster} · 身主${ziwei.bodyMaster} · 身宮${ziwei.shenPalaceName}`}
+        subtitle={`命主${ziwei.soulMaster} · 身主${ziwei.bodyMaster} · 命宮${ziwei.mingPalaceBranch} · 身宮${ziwei.shenPalaceName}`}
         className="!p-4 sm:!p-5"
         actions={
           <div className="flex flex-wrap items-center gap-2">
+            {/* Zhongzhou School Heaven / Earth / Human Plate Switcher */}
+            {zhongzhouPlates && (
+              <div
+                className="inline-flex rounded-lg p-0.5 segmented-track text-[11px]"
+                role="group"
+                aria-label="中州派天地人盤切換"
+              >
+                {(
+                  [
+                    ["heaven", "天盤", "本命原局"],
+                    ["earth", "地盤", "身宮立命"],
+                    ["human", "人盤", "福德立命"],
+                  ] as const
+                ).map(([k, lbl, tip]) => {
+                  const isRec = zhongzhouPlates.recommendedPlate === k && k !== "heaven";
+                  return (
+                    <button
+                      key={k}
+                      type="button"
+                      title={`中州派${lbl}（${tip}）`}
+                      onClick={() => handleSwitchPlate(k)}
+                      className={`px-2.5 py-1 rounded-md font-semibold transition-colors cursor-pointer active:scale-95 flex items-center gap-1 ${
+                        plateMode === k
+                          ? "btn-imperial"
+                          : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      <span>{lbl}</span>
+                      {isRec && (
+                        <span className="px-1 rounded text-[10px] leading-tight pill-gold font-bold">
+                          推
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
             {/* 3-Generation Layer Switcher */}
             <div className="inline-flex rounded-lg p-0.5 segmented-track text-[11px]">
               {(
@@ -294,6 +390,47 @@ export function ZiWeiGrid({
           </div>
         }
       >
+        {/* Zhongzhou Heaven/Earth/Human Calibration Ribbon */}
+        {zhongzhouPlates && (
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[var(--border-subtle)]/75 text-[11px]">
+            <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+              <span
+                className={`px-2 py-0.5 rounded font-bold shrink-0 ${
+                  plateMode === "heaven"
+                    ? "pill-indigo"
+                    : plateMode === "earth"
+                    ? "pill-gold"
+                    : "pill-cinnabar"
+                }`}
+              >
+                {plateMode === "heaven"
+                  ? "中州天盤 · 本命原局"
+                  : plateMode === "earth"
+                  ? "中州地盤 · 身宮立命"
+                  : "中州人盤 · 福德立命"}
+              </span>
+              {plateMode !== "heaven" && (
+                <span className="px-2 py-0.5 rounded surface-elevated border border-[var(--border-subtle)] font-semibold text-[var(--text-main)]">
+                  命宮 {heavenZiWei.mingPalaceBranch} → {ziwei.mingPalaceBranch} · 五行局{" "}
+                  {heavenZiWei.fiveElementsClass} → {ziwei.fiveElementsClass}
+                </span>
+              )}
+              <span className="text-[var(--text-muted)] leading-snug">
+                {zhongzhouPlates.recommendationReason}（{zhongzhouPlates.yuanEraNote}）
+              </span>
+            </div>
+            {plateMode !== "heaven" && (
+              <button
+                type="button"
+                onClick={() => handleSwitchPlate("heaven")}
+                className="px-2 py-0.5 rounded-md btn-secondary font-semibold cursor-pointer shrink-0 active:scale-95"
+              >
+                切回天盤
+              </button>
+            )}
+          </div>
+        )}
+
         {/* Unified Row: Pattern Badges + Natal SiHua 4-Chip Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[var(--border-subtle)]/75">
           <div className="flex flex-wrap items-center gap-1.5">
@@ -627,7 +764,7 @@ export function ZiWeiGrid({
                       <div className="text-[11px] sm:text-xs tone-gold font-bold flex items-center gap-1">
                         <Compass className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
                         <span className="truncate">
-                          中宮 · {layerMode === "natal" ? "本命原局" : layerMode === "decadal" ? "大限疊宮" : `${ziwei.targetYearInfo.year}流年`}
+                          {plateMode === "earth" ? "地盤" : plateMode === "human" ? "人盤" : "天盤"} · {layerMode === "natal" ? "本命原局" : layerMode === "decadal" ? "大限疊宮" : `${ziwei.targetYearInfo.year}流年`}
                         </span>
                       </div>
                       <div className="text-[11px] sm:text-[11px] text-[var(--text-muted)] truncate">

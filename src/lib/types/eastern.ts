@@ -462,6 +462,40 @@ export interface ZiWeiPalaceView {
   sanFangIndices: number[]; // [本宮, 對宮, 三合1, 三合2]
 }
 
+export type ZiWeiPlateType = "heaven" | "earth" | "human";
+
+export interface ZiWeiPlateSnapshot {
+  plateType: ZiWeiPlateType;
+  label: string;
+  fiveElementsClass: string;
+  mingPalaceBranch: string;
+  shenPalaceName: string;
+  palaces: ZiWeiPalaceView[];
+  emptyPalaces: { palace: string; borrowedFrom: string; stars: string[] }[];
+  siHuaSummary: { mutagen: "祿" | "權" | "科" | "忌"; star: string; palace: string }[];
+  huaJiAlerts: { level: "高壓" | "留意"; description: string; basis: string }[];
+  flyingSiHua?: ZiWeiResult["flyingSiHua"];
+  targetYearInfo: {
+    year: number;
+    yearlyPalace: string;
+    yearlyStem: string;
+    yearlyMutagens: string[];
+    decadalPalace: string;
+    pressureScore: number;
+  };
+  patternBadges: string[];
+  doushuGujiCitations?: {
+    ruleId: string;
+    sourceBook: string;
+    title: string;
+    originalVerse: string;
+    precedenceTier: string;
+    mitigationCondition: string;
+    plainReading: string;
+    modernAction: string;
+  }[];
+}
+
 export interface ZiWeiResult {
   solarDate: string;
   lunarDate: string;
@@ -531,6 +565,14 @@ export interface ZiWeiResult {
     plainReading: string;
     modernAction: string;
   }[];
+  /** 中州派「天盤・地盤・人盤」三盤校盤套件（v12.138） */
+  zhongzhouPlates?: {
+    recommendedPlate: ZiWeiPlateType;
+    recommendationReason: string;
+    yuanEraNote: string;
+    earth: ZiWeiPlateSnapshot;
+    human: ZiWeiPlateSnapshot;
+  };
 }
 
 export interface LiuYaoLine {

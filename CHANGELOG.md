@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.138] — 2026-12-20 · Zhongzhou School Heaven / Earth / Human Plates (天盤・地盤・人盤) UI & Engine
+- **Authentic Zhongzhou School 3-Plate Engine (`src/lib/engines/ziweiEngine.ts`)**: Computes Heaven Plate (天盤・本命原局), Earth Plate (地盤・身宮立命，重起五行局與十四主星), and Human Plate (人盤・福德立命，重起五行局與十四主星) via `iztro` `astro.withOptions({ astroType: "earth" | "human", config: { algorithm: "zhongzhou" } })`, alongside Wang Tingzhi's 15-minute shichen quarter-hour recommendation (初刻參地盤 / 末刻參人盤) and Three-Yuan era basis (上中下元根基).
+- **Instant 0ms UI Switcher (`src/components/panels/ZiWeiGrid.tsx`)**: Added a dedicated「天盤｜地盤｜人盤」segmented switcher inside the ZiWei Hero actions bar (with automatic `推` indicator for boundary births), a live structural diff & calibration ribbon (`命宮轉位`、`五行局變化`、one-click「切回天盤」), and full synchronous updates across the 12-palace grid, center gauge, Palace Inspector, Flying Stars, Monthly Horoscope, and Classics workbench.
+- **Regression Coverage**: Added Test 85 in `scripts/tests/01-classic-engines.mjs` verifying Earth/Human Ming branch alignment (`身宮立命`/`福德立命`), shichen quarter-hour recommendations, and Three-Yuan era classification.
+
 ## [v12.137] — 2026-12-19 · Classical Canons Expansion (62 New Canons) & Narrative Diversity Upgrade
 - **3 New Classical Canon Databases (+62 Canons, 102 Audited Modules Total)**:
   - `src/lib/data/baziLanjiangYuzhaoCanonDB.ts`: 24 canons from 《攔江網》(`LJ-01..12`) & 《玉照定真經》(`YZ-01..12`), each with 3 diversified plain-language variants, BaziQA `precedenceTier`, and `mitigationCondition`.
