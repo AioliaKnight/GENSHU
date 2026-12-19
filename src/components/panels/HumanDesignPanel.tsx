@@ -16,6 +16,7 @@ import {
 import { HumanDesignCenterInspector } from "@/components/panels/hd/HumanDesignCenterInspector";
 import { HumanDesignGatesMatrix } from "@/components/panels/hd/HumanDesignGatesMatrix";
 import { HD_TYPE_GUIDES } from "@/lib/data/humanDesignGuideDB";
+import { findHdGeneKeysModernInsights } from "@/lib/data/humanDesignGeneKeysModernDB";
 import { MotionStaggerGrid, MotionStaggerItem } from "@/components/common/MotionPrimitives";
 import { Compass, Fingerprint, Hash, Layers, Pause, Play, Sparkles, X, Zap } from "lucide-react";
 
@@ -1751,6 +1752,31 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
                       );
                     })}
                   </MotionStaggerGrid>
+                  {(() => {
+                    const openCenterKeys = CENTERS_META.filter((c) => !hd.definedCenters.includes(c.key)).map((c) => c.key);
+                    const modernHd = findHdGeneKeysModernInsights(hd.type, hd.authority, openCenterKeys, 3);
+                    return (
+                      <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2">
+                        <div className="text-xs font-serif-editorial font-bold tone-gold">
+                          《區分的科學》×《基因天命黃金路徑》當代去制約與落地練習
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+                          {modernHd.map((mh) => (
+                            <div key={mh.id} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
+                              <div className="flex items-center justify-between gap-1.5 flex-wrap">
+                                <span className="font-bold text-[var(--text-main)]">{mh.title}</span>
+                                <span className="text-[11px] font-mono pill-indigo px-1.5 py-0.5 rounded-md font-bold">{mh.category}</span>
+                              </div>
+                              <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{mh.authenticWisdom}</p>
+                              <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
+                                <strong className="tone-jade">日常練習：</strong>{mh.dailyPractice}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })()}
                 </div>
               );
             })()}

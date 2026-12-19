@@ -84,6 +84,12 @@ import { TAIWEI_GUSUI_20_CANONS } from "./ziweiTaiweiGusuiCanonDB";
 import { VALENS_BONATTI_18_CANONS } from "./astroValensBonattiCanonDB";
 import { THOTH_POLLACK_22_MAJORS } from "./tarotThothPollackCanonDB";
 import { MEIHUA_QIANZAODU_16_CANONS } from "./ichingMeihuaQianzaoduCanonDB";
+import { BAZI_LIANG_MANGPAI_MODERN_20_DB } from "./baziLiangMangpaiModernDB";
+import { ZIWEI_QINTIAN_ZIHUA_MODERN_20_DB } from "./ziweiQintianZihuaModernDB";
+import { ASTRO_MODERN_PSYCH_TRANSIT_20_DB } from "./astroModernPsychTransitDB";
+import { TAROT_MODERN_GREER_WEN_20_DB } from "./tarotModernGreerWenDB";
+import { HD_GENEKEYS_MODERN_18_DB } from "./humanDesignGeneKeysModernDB";
+import { FENGSHUI_TAKASHIMA_VEDIC_MODERN_18_DB } from "./fengShuiShenTakashimaVedicModernDB";
 import { VEDIC_NAVAMSHA_12_DB, VEDIC_SADE_SATI_PHASES_DB, VEDIC_TITHI_30_DB, VEDIC_YOGA_27_DB } from "./vedicPanchangDB";
 import { TWELVE_LIFE_STAGES_DB } from "./baziTwelveStagesDB";
 import { ZIWEI_CLASSICS_36_DB } from "./ziweiClassicsCanonDB";
@@ -182,7 +188,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
     {
       key: "tarot_visual_jung",
       label: "78 張偉特圖像密碼・實圖三軸互動與榮格雙面原型庫",
-      count: Object.keys(TAROT_78_VISUAL_JUNG_DB).length + Object.keys(RWS_PICTORIAL_78_DB).length + THOTH_POLLACK_22_MAJORS.length,
+      count: Object.keys(TAROT_78_VISUAL_JUNG_DB).length + Object.keys(RWS_PICTORIAL_78_DB).length + THOTH_POLLACK_22_MAJORS.length + TAROT_MODERN_GREER_WEN_20_DB.length,
       domain: "塔羅榮格",
     },
     {
@@ -209,7 +215,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         JIAOSHI_YILIN_16_IMAGES_DB.length +
         DALIUREN_12_GENERALS_DB.length +
         DALIUREN_9_METHODS_DB.length +
-        MEIHUA_QIANZAODU_16_CANONS.length,
+        MEIHUA_QIANZAODU_16_CANONS.length + FENGSHUI_TAKASHIMA_VEDIC_MODERN_18_DB.length,
       domain: "易經六壬",
     },
     {
@@ -236,7 +242,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         MANGPAI_FIVE_ZUOGONG_DB.length +
         YUANHAI_QIANLI_12_VERSES.length +
         QIANLI_10_TENGOD_CANONS.length +
-        ZAOHUA_10_DAYMASTER_CANONS.length,
+        ZAOHUA_10_DAYMASTER_CANONS.length + BAZI_LIANG_MANGPAI_MODERN_20_DB.length,
       domain: "八字經典原典",
     },
     {
@@ -264,7 +270,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         Object.keys(ZIWEI_SIHUA_48_DB).length +
         ZIWEI_DUAL_STAR_24_DB.length +
         ZIWEI_SIXTY_STAR_SYSTEMS_DB.length +
-        TAIWEI_GUSUI_20_CANONS.length,
+        TAIWEI_GUSUI_20_CANONS.length + ZIWEI_QINTIAN_ZIHUA_MODERN_20_DB.length,
       domain: "紫微古賦",
     },
     {
@@ -320,7 +326,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         DOROTHEUS_TRIPLICITY_4_DB.length +
         LILLY_HOUSE_RULER_12_DB.length +
         BONATTI_6_CONSIDERATIONS_DB.length +
-        VALENS_BONATTI_18_CANONS.length,
+        VALENS_BONATTI_18_CANONS.length + ASTRO_MODERN_PSYCH_TRANSIT_20_DB.length + HD_GENEKEYS_MODERN_18_DB.length,
       domain: "星盤與人類圖",
     },
     {
@@ -1495,6 +1501,84 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         subtitle: mh.vernacularMeaning,
         snippet: `${mh.classicalVerse} ${mh.modernGuidance}`,
         targetTab: "iching",
+      });
+    }
+  }
+
+  for (const lm of BAZI_LIANG_MANGPAI_MODERN_20_DB) {
+    if (lm.title.includes(q) || lm.sourceBook.includes(q) || lm.corePrinciple.includes(q) || lm.keywords.some((k) => k.includes(q)) || q.includes("梁湘潤") || q.includes("開庫") || q.includes("賓主")) {
+      hits.push({
+        id: lm.id,
+        source: lm.sourceBook,
+        title: `${lm.category}：${lm.title}`,
+        subtitle: lm.modernCareerAndWealth,
+        snippet: `${lm.corePrinciple} ${lm.actionDirective}`,
+        targetTab: "jiazi",
+      });
+    }
+  }
+
+  for (const qt of ZIWEI_QINTIAN_ZIHUA_MODERN_20_DB) {
+    if (qt.title.includes(q) || qt.sourceBook.includes(q) || qt.coreMechanism.includes(q) || qt.triggerTags.some((k) => k.includes(q)) || q.includes("欽天") || q.includes("來因宮") || q.includes("自化")) {
+      hits.push({
+        id: qt.id,
+        source: qt.sourceBook,
+        title: `${qt.category}：${qt.title}`,
+        subtitle: qt.modernLifeManifestation,
+        snippet: `${qt.coreMechanism} ${qt.practicalStrategy}`,
+        targetTab: "ziwei",
+      });
+    }
+  }
+
+  for (const ap of ASTRO_MODERN_PSYCH_TRANSIT_20_DB) {
+    if (ap.title.toLowerCase().includes(q) || ap.sourceBook.toLowerCase().includes(q) || ap.psychMechanism.includes(q) || ap.matchKeys.some((k) => k.toLowerCase().includes(q)) || q.includes("心理占星") || q.includes("行運")) {
+      hits.push({
+        id: ap.id,
+        source: ap.sourceBook,
+        title: `${ap.category}：${ap.title}`,
+        subtitle: ap.modernManifestation,
+        snippet: `${ap.psychMechanism} ${ap.growthAction}`,
+        targetTab: "numhd",
+      });
+    }
+  }
+
+  for (const tgw of TAROT_MODERN_GREER_WEN_20_DB) {
+    if (tgw.title.includes(q) || tgw.sourceBook.toLowerCase().includes(q) || tgw.analyticFramework.includes(q) || tgw.matchTokens.some((k) => k.includes(q)) || q.includes("現代塔羅") || q.includes("宮廷牌")) {
+      hits.push({
+        id: tgw.id,
+        source: tgw.sourceBook,
+        title: `${tgw.category}：${tgw.title}`,
+        subtitle: tgw.modernDecisionCue,
+        snippet: `${tgw.analyticFramework} ${tgw.actionPrompt}`,
+        targetTab: "tarot78",
+      });
+    }
+  }
+
+  for (const hdg of HD_GENEKEYS_MODERN_18_DB) {
+    if (hdg.title.includes(q) || hdg.sourceBook.toLowerCase().includes(q) || hdg.conditioningTrap.includes(q) || hdg.matchKeys.some((k) => k.toLowerCase().includes(q)) || q.includes("區分的科學") || q.includes("黃金路徑")) {
+      hits.push({
+        id: hdg.id,
+        source: hdg.sourceBook,
+        title: `${hdg.category}：${hdg.title}`,
+        subtitle: hdg.authenticWisdom,
+        snippet: `${hdg.conditioningTrap} ${hdg.dailyPractice}`,
+        targetTab: "numhd",
+      });
+    }
+  }
+
+  for (const ftv of FENGSHUI_TAKASHIMA_VEDIC_MODERN_18_DB) {
+    if (ftv.title.includes(q) || ftv.sourceBook.toLowerCase().includes(q) || ftv.corePrinciple.includes(q) || ftv.matchKeys.some((k) => k.toLowerCase().includes(q)) || q.includes("沈氏") || q.includes("高島") || q.includes("生命之光")) {
+      hits.push({
+        id: ftv.id,
+        source: ftv.sourceBook,
+        title: `${ftv.domain}：${ftv.title}`,
+        subtitle: ftv.modernApplication,
+        snippet: `${ftv.corePrinciple} ${ftv.practicalStep}`,
+        targetTab: ftv.domain === "高島商戰易斷" ? "iching" : ftv.domain === "白話吠陀大運" ? "numhd" : "iching",
       });
     }
   }

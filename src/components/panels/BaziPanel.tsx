@@ -8,6 +8,7 @@ import type { PlanTier } from "@/lib/entitlements";
 import { PILLAR_LIFE_STAGE } from "@/lib/plainGuides";
 import { analyzeWuXingTongGuan } from "@/lib/data/wuxingDeepDB";
 import { lookupQianliZaohuaCanon } from "@/lib/data/baziQianliZaohuaCanonDB";
+import { findBaziModernPracticeInsights } from "@/lib/data/baziLiangMangpaiModernDB";
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { TermExplain } from "@/components/common/TermExplain";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
@@ -1088,6 +1089,30 @@ export function BaziPanel({
                             <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                               <strong className="tone-cinnabar">風險提醒：</strong>{qlzh.dayMasterCanon.pitfallGuard}
                             </p>
+                          </div>
+                        );
+                      })()}
+                      {(() => {
+                        const modernInsights = findBaziModernPracticeInsights(
+                          bazi.dayMaster.gan,
+                          [bazi.patternAudit?.patternName || "", ...bazi.pillars.map((pl) => pl.tenGod || "")],
+                          bazi.pillars.map((pl) => pl.zhi),
+                          2
+                        );
+                        return (
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                            {modernInsights.map((mi) => (
+                              <div key={mi.id} className="surface-elevated rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]/70">
+                                <div className="flex items-center justify-between gap-2 flex-wrap">
+                                  <span className="font-serif-editorial font-bold text-[var(--text-main)]">{mi.title}</span>
+                                  <span className="text-[11px] font-mono pill-gold px-2 py-0.5 rounded-full font-bold">{mi.sourceBook}</span>
+                                </div>
+                                <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{mi.corePrinciple}</p>
+                                <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
+                                  <strong className="tone-jade">實務行動：</strong>{mi.actionDirective}
+                                </p>
+                              </div>
+                            ))}
                           </div>
                         );
                       })()}

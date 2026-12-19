@@ -10,6 +10,8 @@ import {
 import { detectVedicYogas } from "@/lib/engines/vedicYogaAndCompatEngine";
 import { auditDorotheusLillyCanon } from "@/lib/data/astroDorotheusLillyCanonDB";
 import { matchValensBonattiCanons } from "@/lib/data/astroValensBonattiCanonDB";
+import { findAstroModernPsychInsights } from "@/lib/data/astroModernPsychTransitDB";
+import { findModernFengShuiTakashimaVedicInsights } from "@/lib/data/fengShuiShenTakashimaVedicModernDB";
 import { computeJaiminiCharaKarakas } from "@/lib/data/vedicJaiminiKarakasDB";
 
 type AstroClassicLens = "western_profection" | "dorotheus_lilly" | "vedic_jaimini";
@@ -280,6 +282,44 @@ export function AstroPatternsAndProfectionCard({
                       </p>
                     </div>
                   ))}
+                </div>
+              </div>
+            );
+          })()}
+
+          {(() => {
+            const psychList = findAstroModernPsychInsights(chart.sunSign, chart.moonSign, ["土星", "行運", "合盤"], 2);
+            const vedicModern = findModernFengShuiTakashimaVedicInsights("白話吠陀大運", [chart.sunSign, "大運"], 1)[0];
+            return (
+              <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)]">
+                <div className="text-xs font-bold text-[var(--text-main)]">
+                  當代心理占星 × 行運實戰（Liz Greene · Robert Hand · Arroyo）與《生命之光》白話吠陀
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+                  {psychList.map((ps) => (
+                    <div key={ps.id} className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
+                      <div className="flex items-center justify-between gap-1.5 flex-wrap">
+                        <span className="font-bold text-[var(--text-main)]">{ps.title}</span>
+                        <span className="text-[11px] font-mono pill-gold px-2 py-0.5 rounded-full font-bold">{ps.category}</span>
+                      </div>
+                      <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{ps.psychMechanism}</p>
+                      <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
+                        <strong className="tone-jade">成長練習：</strong>{ps.growthAction}
+                      </p>
+                    </div>
+                  ))}
+                  {vedicModern && (
+                    <div className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
+                      <div className="flex items-center justify-between gap-1.5 flex-wrap">
+                        <span className="font-bold text-[var(--text-main)]">{vedicModern.title}</span>
+                        <span className="text-[11px] font-mono pill-indigo px-2 py-0.5 rounded-full font-bold">{vedicModern.sourceBook}</span>
+                      </div>
+                      <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{vedicModern.modernApplication}</p>
+                      <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
+                        <strong className="tone-jade">當代步調：</strong>{vedicModern.practicalStep}
+                      </p>
+                    </div>
+                  )}
                 </div>
               </div>
             );

@@ -6,6 +6,7 @@ import type { LiuYaoResult } from "@/lib/types";
 import { calculateLiuYaoYingQi } from "@/lib/engines/liuyaoEngine";
 import { HUANGJINCE_6_DOMAINS_DB, lookupYilinTransitionImage } from "@/lib/data/ichingHuangjinceYilinDB";
 import { lookupMeihuaQianzaoduCanon } from "@/lib/data/ichingMeihuaQianzaoduCanonDB";
+import { findModernFengShuiTakashimaVedicInsights } from "@/lib/data/fengShuiShenTakashimaVedicModernDB";
 
 export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
   const yingQi = useMemo(() => calculateLiuYaoYingQi(result), [result]);
@@ -124,6 +125,30 @@ export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
                   <div className="text-[11.5px] tone-indigo italic">「{mh.classicalVerse}」</div>
                   <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                     {mh.vernacularMeaning} {mh.modernGuidance}
+                  </p>
+                </div>
+              ))}
+            </div>
+          );
+        })()}
+
+        {(() => {
+          const tkList = findModernFengShuiTakashimaVedicInsights(
+            "高島商戰易斷",
+            [result.baseHexagram.name, result.changedHexagram?.name || ""],
+            2
+          );
+          return (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              {tkList.map((tk) => (
+                <div key={tk.id} className="surface-elevated rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]/70">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <span className="font-serif-editorial font-bold text-[var(--text-main)]">{tk.title}</span>
+                    <span className="text-[11px] font-mono pill-indigo px-2 py-0.5 rounded-full font-bold">{tk.sourceBook}</span>
+                  </div>
+                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{tk.modernApplication}</p>
+                  <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
+                    <strong className="tone-jade">決策落地：</strong>{tk.practicalStep}
                   </p>
                 </div>
               ))}

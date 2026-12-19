@@ -1,5 +1,17 @@
 # Changelog
 
+## [v12.95] — 2026-12-20
+
+### Added
+- **6 Modern Practical Metaphysics Canon DBs (91 -> 97 DBs, +116 records)**:
+  - `baziLiangMangpaiModernDB.ts` (20): 梁湘潤《流年法典／子平教材》× 段建業《盲派賓主開庫》歲運細批、開庫/壞庫、賊捕與現代十神心理，接入 `BaziPanel.tsx`。
+  - `ziweiQintianZihuaModernDB.ts` (20): 欽天四化（十二宮來因宮、向心/離心自化）× 王亭之《中州深造講義》過宮劇本，接入 `ZiWeiClassicsAndSiHuaSection.tsx`。
+  - `astroModernPsychTransitDB.ts` (20): Liz Greene《土星與人際占星》× Robert Hand《行運中的行星》× Stephen Arroyo《四元素心理》，接入 `AstroPatternsAndProfectionCard.tsx`。
+  - `tarotModernGreerWenDB.ts` (20): Mary K. Greer《為自己占卜塔羅》× Benebell Wen《全方位塔羅》逆位非宿命解法、宮廷牌現代職場原型與元素尊貴診斷，接入 `TarotPanel.tsx`。
+  - `humanDesignGeneKeysModernDB.ts` (18): Ra Uru Hu《區分的科學》九大中心空白制約與智慧 × Richard Rudd《基因天命黃金路徑》三序列實踐，接入 `HumanDesignPanel.tsx`。
+  - `fengShuiShenTakashimaVedicModernDB.ts` (18): 沈竹礽《沈氏玄空學》現代六空間與下元九運佈局 × 高島吞象《高島易斷》商戰決策 × Hart de Fouw《生命之光》白話吠陀大運，分別接入 `XuanKongBaZhaiCard.tsx`、`LiuYaoYingQiCard.tsx` 與 `AstroPatternsAndProfectionCard.tsx`。
+- **Unified Registry & Audit Sync**: Registered all 6 modules in `unifiedKnowledgeRegistry.ts` (full-text search & stats), `scripts/sync-knowledge-db.mjs` (`kb:audit`), and `kbManifest.generated.ts`.
+
 ## [v12.94] — 2026-12-20
 
 ### Fixed

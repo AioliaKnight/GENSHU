@@ -10,6 +10,7 @@ import { matchZiWeiClassicalVerses } from "@/lib/data/ziweiClassicsCanonDB";
 import { auditZiweiDualStars } from "@/lib/data/ziweiDualStar24DB";
 import { auditZhongzhouSixtySystem } from "@/lib/data/ziweiSixtyStarSystemsDB";
 import { matchTaiweiGusuiCanons } from "@/lib/data/ziweiTaiweiGusuiCanonDB";
+import { findZiweiQintianInsights } from "@/lib/data/ziweiQintianZihuaModernDB";
 import { computeZiWeiFlyingSiHua } from "@/lib/data/ziweiSiHuaFeiXingDB";
 import { buildZiWeiSixDomainsV2 } from "@/lib/data/ziweiSixDomainsDB";
 import {
@@ -946,6 +947,33 @@ export function ZiWeiClassicsAndSiHuaSection({
                     </div>
                   </div>
                 ) : null;
+              })()}
+              {(() => {
+                const mingP = ziwei.palaces.find((pl) => pl.name.includes("命宮"));
+                const mingStarNames = mingP ? mingP.majorStars.map((s) => s.name) : [];
+                const sihuaNames = ziwei.palaces.flatMap((pl) => pl.majorStars.map((s) => s.mutagen || "").filter(Boolean));
+                const qtList = findZiweiQintianInsights(mingStarNames, sihuaNames, ["命宮", "官祿", "財帛"], 2);
+                return (
+                  <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)]">
+                    <div className="text-xs font-serif-editorial font-bold tone-indigo">
+                      當代實戰派：欽天四化（來因與自化）× 中州深造過宮指引
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                      {qtList.map((qt) => (
+                        <div key={qt.id} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
+                          <div className="flex items-center justify-between gap-2 flex-wrap">
+                            <span className="font-bold text-[var(--text-main)]">{qt.title}</span>
+                            <span className="text-[11px] font-mono pill-indigo px-2 py-0.5 rounded-full font-bold">{qt.sourceBook}</span>
+                          </div>
+                          <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{qt.modernLifeManifestation}</p>
+                          <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
+                            <strong className="tone-jade">策略落點：</strong>{qt.practicalStrategy}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
               })()}
             </div>
           )}

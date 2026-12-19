@@ -1,5 +1,6 @@
 "use client";
 
+import { findModernFengShuiTakashimaVedicInsights } from "@/lib/data/fengShuiShenTakashimaVedicModernDB";
 import React, { useMemo, useState } from "react";
 import { Compass, Home, Layers } from "lucide-react";
 import { auditYangzhaiSanyao, computeDailyJianchuOfficer } from "@/lib/data/fengShuiXiejiSanyaoDB";
@@ -246,6 +247,26 @@ export function XuanKongBaZhaiCard() {
             </div>
           </div>
         </div>
+
+        {(() => {
+          const shenList = findModernFengShuiTakashimaVedicInsights("現代風水宅局", ["九運", "玄關", "書房", "客廳"], 2);
+          return (
+            <div className="pt-3 border-t border-[var(--border-subtle)] grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              {shenList.map((sh) => (
+                <div key={sh.id} className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <span className="font-serif-editorial font-bold text-[var(--text-main)]">{sh.title}</span>
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold pill-gold">{sh.sourceBook}</span>
+                  </div>
+                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{sh.modernApplication}</p>
+                  <div className="text-[11.5px] text-[var(--text-main)]/90">
+                    <strong className="tone-jade">▸ 現代調整：</strong>{sh.practicalStep}
+                  </div>
+                </div>
+              ))}
+            </div>
+          );
+        })()}
       </div>
     </section>
   );

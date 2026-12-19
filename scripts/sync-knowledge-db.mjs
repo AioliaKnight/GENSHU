@@ -553,6 +553,42 @@ async function auditLocalDatabases() {
     throw new Error(`Expected 16 Meihua/Qianzaodu canons, found ${mhCount}`);
   }
 
+  const lmTxt = fs.readFileSync(path.join(DATA_DIR, "baziLiangMangpaiModernDB.ts"), "utf8");
+  const lmCount = (lmTxt.match(/id:\s*"lm-\d+"/g) || []).length;
+  if (lmCount !== 20) {
+    throw new Error(`Expected 20 Liang/Mangpai modern BaZi canons, found ${lmCount}`);
+  }
+
+  const qintianTxt = fs.readFileSync(path.join(DATA_DIR, "ziweiQintianZihuaModernDB.ts"), "utf8");
+  const qintianCount = (qintianTxt.match(/id:\s*"qt-\d+"/g) || []).length;
+  if (qintianCount !== 20) {
+    throw new Error(`Expected 20 Qintian/Zhongzhou modern ZiWei canons, found ${qintianCount}`);
+  }
+
+  const apTxt = fs.readFileSync(path.join(DATA_DIR, "astroModernPsychTransitDB.ts"), "utf8");
+  const apCount = (apTxt.match(/id:\s*"ap-\d+"/g) || []).length;
+  if (apCount !== 20) {
+    throw new Error(`Expected 20 Modern Psych/Transit Astro canons, found ${apCount}`);
+  }
+
+  const tgwTxt = fs.readFileSync(path.join(DATA_DIR, "tarotModernGreerWenDB.ts"), "utf8");
+  const tgwCount = (tgwTxt.match(/id:\s*"tgw-\d+"/g) || []).length;
+  if (tgwCount !== 20) {
+    throw new Error(`Expected 20 Modern Greer/Wen Tarot canons, found ${tgwCount}`);
+  }
+
+  const hdgTxt = fs.readFileSync(path.join(DATA_DIR, "humanDesignGeneKeysModernDB.ts"), "utf8");
+  const hdgCount = (hdgTxt.match(/id:\s*"hdg-\d+"/g) || []).length;
+  if (hdgCount !== 18) {
+    throw new Error(`Expected 18 Modern HD/GeneKeys canons, found ${hdgCount}`);
+  }
+
+  const ftvTxt = fs.readFileSync(path.join(DATA_DIR, "fengShuiShenTakashimaVedicModernDB.ts"), "utf8");
+  const ftvCount = (ftvTxt.match(/id:\s*"ftv-\d+"/g) || []).length;
+  if (ftvCount !== 18) {
+    throw new Error(`Expected 18 Modern Shen/Takashima/Vedic canons, found ${ftvCount}`);
+  }
+
   const totalBytes = fileStats.reduce((s, f) => s + f.bytes, 0);
   const totalLines = fileStats.reduce((s, f) => s + f.lines, 0);
 
@@ -597,6 +633,12 @@ async function auditLocalDatabases() {
       valensBonatti18: vbCount,
       thothPollack22: tpCount,
       meihuaQianzaodu16: mhCount,
+      liangMangpaiModern20: lmCount,
+      qintianZihuaModern20: qintianCount,
+      astroPsychModern20: apCount,
+      tarotGreerWenModern20: tgwCount,
+      hdGeneKeysModern18: hdgCount,
+      shenTakashimaVedicModern18: ftvCount,
     },
     files: fileStats,
   };
@@ -616,7 +658,7 @@ async function main() {
     `✓ Audited ${audit.dbFileCount} classical DB modules (${(audit.totalBytes / 1024).toFixed(1)} KB, ${audit.totalLines.toLocaleString()} lines).`,
   );
   console.log(
-    `✓ Verified classical book counts: 窮通=${audit.verifiedCanons.qiongtong120}, 三命日時=${audit.verifiedCanons.sanmingRishi120}, 滴天髓=${audit.verifiedCanons.ditiansui10}, 八字神煞=${audit.verifiedCanons.baziShenSha24}, 紫微古賦=${audit.verifiedCanons.ziweiClassics}, 紫微飛星四化=${audit.verifiedCanons.ziweiFlyingSiHua48}, 奇門81格=${audit.verifiedCanons.qimen81Patterns}, 大六壬=${audit.verifiedCanons.daliurenGenerals12}+${audit.verifiedCanons.daliurenMethods9}, 周易大象=${audit.verifiedCanons.zhouyiDaxiang64}, 增刪=${audit.verifiedCanons.zengshanRules16}, 黃道旬度=${audit.verifiedCanons.zodiacDecans}, 貝赫尼亞恆星=${audit.verifiedCanons.behenianFixedStars}, 吠陀大運=${audit.verifiedCanons.vedicDasha9}, 基因天命=${audit.verifiedCanons.geneKeys64}, 偉特塔羅=${audit.verifiedCanons.tarot78Cards}, 子平神峰=${audit.verifiedCanons.zipingShenfeng28}, 希臘化點星=${audit.verifiedCanons.hellenisticLotsStars24}, 紫微雙星=${audit.verifiedCanons.ziweiDualStars24}, 吠陀瑜伽=${audit.verifiedCanons.vedicYogas22}, 中州星系=${audit.verifiedCanons.zhongzhouSystems72}, 盲派淵海=${audit.verifiedCanons.mangpaiYuanhai17}, 占星五書飛宮=${audit.verifiedCanons.dorotheusLillyBonatti22}, 傑米尼=${audit.verifiedCanons.jaiminiKarakas14}, 黃金策易林=${audit.verifiedCanons.huangjinceYilin22}, 協紀三要=${audit.verifiedCanons.xiejiSanyao20}, 千里造化=${audit.verifiedCanons.qianliZaohua20}, 太微骨髓=${audit.verifiedCanons.taiweiGusui20}, 瓦倫斯波納蒂=${audit.verifiedCanons.valensBonatti18}, 托特七十八度=${audit.verifiedCanons.thothPollack22}, 梅花乾鑿度=${audit.verifiedCanons.meihuaQianzaodu16}`,
+    `✓ Verified classical book counts: 窮通=${audit.verifiedCanons.qiongtong120}, 三命日時=${audit.verifiedCanons.sanmingRishi120}, 滴天髓=${audit.verifiedCanons.ditiansui10}, 八字神煞=${audit.verifiedCanons.baziShenSha24}, 紫微古賦=${audit.verifiedCanons.ziweiClassics}, 紫微飛星四化=${audit.verifiedCanons.ziweiFlyingSiHua48}, 奇門81格=${audit.verifiedCanons.qimen81Patterns}, 大六壬=${audit.verifiedCanons.daliurenGenerals12}+${audit.verifiedCanons.daliurenMethods9}, 周易大象=${audit.verifiedCanons.zhouyiDaxiang64}, 增刪=${audit.verifiedCanons.zengshanRules16}, 黃道旬度=${audit.verifiedCanons.zodiacDecans}, 貝赫尼亞恆星=${audit.verifiedCanons.behenianFixedStars}, 吠陀大運=${audit.verifiedCanons.vedicDasha9}, 基因天命=${audit.verifiedCanons.geneKeys64}, 偉特塔羅=${audit.verifiedCanons.tarot78Cards}, 子平神峰=${audit.verifiedCanons.zipingShenfeng28}, 希臘化點星=${audit.verifiedCanons.hellenisticLotsStars24}, 紫微雙星=${audit.verifiedCanons.ziweiDualStars24}, 吠陀瑜伽=${audit.verifiedCanons.vedicYogas22}, 中州星系=${audit.verifiedCanons.zhongzhouSystems72}, 盲派淵海=${audit.verifiedCanons.mangpaiYuanhai17}, 占星五書飛宮=${audit.verifiedCanons.dorotheusLillyBonatti22}, 傑米尼=${audit.verifiedCanons.jaiminiKarakas14}, 黃金策易林=${audit.verifiedCanons.huangjinceYilin22}, 協紀三要=${audit.verifiedCanons.xiejiSanyao20}, 千里造化=${audit.verifiedCanons.qianliZaohua20}, 太微骨髓=${audit.verifiedCanons.taiweiGusui20}, 瓦倫斯波納蒂=${audit.verifiedCanons.valensBonatti18}, 托特七十八度=${audit.verifiedCanons.thothPollack22}, 梅花乾鑿度=${audit.verifiedCanons.meihuaQianzaodu16}, 梁氏盲派=${audit.verifiedCanons.liangMangpaiModern20}, 欽天中州=${audit.verifiedCanons.qintianZihuaModern20}, 心理行運=${audit.verifiedCanons.astroPsychModern20}, 現代塔羅=${audit.verifiedCanons.tarotGreerWenModern20}, 人類圖黃金路徑=${audit.verifiedCanons.hdGeneKeysModern18}, 沈氏高島吠陀=${audit.verifiedCanons.shenTakashimaVedicModern18}`,
   );
 
   if (MODE === "audit") {

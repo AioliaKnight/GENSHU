@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { getTarotArtworkPath, TAROT_78_DECK } from "@/lib/data/tarot78DB";
 import { analyzeKabbalahSpread } from "@/lib/data/kabbalahTreeDB";
 import { lookupThothPollackMajor } from "@/lib/data/tarotThothPollackCanonDB";
+import { findTarotModernInsights } from "@/lib/data/tarotModernGreerWenDB";
 import { analyzePictorialInteractions } from "@/lib/data/tarotPictorialInteractionDB";
 import { TarotDeckPicker, type ShuffledDeckSlot } from "./TarotDeckPicker";
 import {
@@ -1127,6 +1128,36 @@ export function TarotPanel({
                               <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{mc.pollackWisdom}</p>
                               <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
                                 <strong className="tone-jade">轉化建議：</strong>{mc.modernAction}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })()}
+
+                  {/* Modern Analytical Tarot (Mary K. Greer × Benebell Wen) */}
+                  {(() => {
+                    const modernTarot = findTarotModernInsights(
+                      result.cards.map((c) => c.name),
+                      result.cards.some((c) => c.isReversed),
+                      2
+                    );
+                    return (
+                      <div className="surface-elevated rounded-xl p-3.5 sm:p-4 border border-[var(--border-subtle)] space-y-2">
+                        <div className="text-xs font-serif-editorial font-bold tone-indigo">
+                          當代分析式塔羅（Mary K. Greer × Benebell Wen）實戰視角
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                          {modernTarot.map((mt) => (
+                            <div key={mt.id} className="surface-card rounded-xl p-3 border border-[var(--border-subtle)] space-y-1">
+                              <div className="flex items-center justify-between gap-1.5 flex-wrap">
+                                <span className="font-bold text-[var(--text-main)]">{mt.title}</span>
+                                <span className="text-[11px] font-mono pill-indigo px-1.5 py-0.5 rounded-md font-bold">{mt.category}</span>
+                              </div>
+                              <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{mt.analyticFramework}</p>
+                              <p className="text-[11.5px] text-[var(--text-main)]/92 leading-relaxed">
+                                <strong className="tone-jade">行動提示：</strong>{mt.actionPrompt}
                               </p>
                             </div>
                           ))}
