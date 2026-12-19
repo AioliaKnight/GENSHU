@@ -39,6 +39,7 @@ import { AccountStatusPill } from "@/components/common/AccountStatusPill";
 import { useAuthSession } from "@/lib/useAuthSession";
 import { markAppHomeSession } from "@/lib/useIsStandalonePwa";
 import { DailyBriefingCard } from "@/components/home/DailyBriefingCard";
+import { HomeLiveSkyStrip } from "@/components/home/HomeLiveSkyStrip";
 import type { CompanionInteractionKind } from "@/components/home/CompanionDockCard";
 import {
   COMBO_X5_DAILY_BONUS_XP,
@@ -422,6 +423,9 @@ export function AppHomeClient() {
       // ignore
     }
     setHydrated(true);
+    if (typeof navigator !== "undefined" && "clearAppBadge" in navigator) {
+      (navigator as Navigator & { clearAppBadge?: () => Promise<void> }).clearAppBadge?.().catch(() => {});
+    }
   }, [refreshLocalState, refreshAuthSession]);
 
   const handleToggleTheme = () => {
@@ -1146,6 +1150,11 @@ export function AppHomeClient() {
               totalAchievementCount={evaluatedAchievements.length}
               activeName={activeName || undefined}
             />
+          </m.div>
+
+          {/* 1.5 Live Sky Moon Countdown, 90-Day .ics Calendar Export & Studio Quick Links */}
+          <m.div {...fadeUp(0.05)}>
+            <HomeLiveSkyStrip />
           </m.div>
 
           {/* 2-4. Responsive Desktop 2-Column Utility Pairing (Single Column on Mobile) */}

@@ -7,6 +7,7 @@ import {
   BellOff,
   BellRing,
   Calendar,
+  CalendarPlus,
   CheckCircle2,
   Clock,
   Send,
@@ -16,6 +17,7 @@ import {
 import { toast } from "sonner";
 import { AppDialog } from "@/components/common/AppDialog";
 import { BrandEmblem } from "@/components/common/BrandEmblem";
+import { buildCelestial90DayIcs } from "@/lib/utils/celestialIcsExporter";
 import {
   buildDailyNotificationCopy,
   type DailyHoroscopeBriefing,
@@ -86,6 +88,25 @@ export function PwaNotificationCenterModal({
     setSettings(next);
     saveDailyReminderSettings(next);
     onSettingsChange?.(next, nextPerm);
+  };
+
+  const handleExportCelestialIcs = () => {
+    try {
+      const { icsContent, eventCount, filename } = buildCelestial90DayIcs(new Date());
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast.success(`已匯出 90 天新滿月與節氣行事曆（${eventCount} 筆提醒）`);
+      setFeedback(`已下載 ${filename}（含 ${eventCount} 筆新滿月與節氣交接系統鬧鐘），點開即可匯入手機原生行事曆。`);
+    } catch {
+      toast.error("行事曆檔案產生失敗，請稍後再試");
+    }
   };
 
   const handleToggleMaster = async () => {
@@ -497,15 +518,25 @@ export function PwaNotificationCenterModal({
             ? "Android 若未跳出通知橫幅，請確認「系統設定 → 應用程式通知」與 Chrome 網站通知皆已允許，並關閉省電限制。"
             : "iPhone 請於 Safari 點「分享 → 加入主畫面」後開啟 APP 接收推播。"}
         </p>
-        <button
-          type="button"
-          disabled={busy}
-          onClick={handleSendTest}
-          className="min-h-[38px] px-3.5 py-1.5 rounded-xl surface-card border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center gap-1.5 cursor-pointer transition-colors btn-tactile"
-        >
-          <Send className="w-3.5 h-3.5 tone-brand" />
-          <span>發送今日實測通知</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleExportCelestialIcs}
+            className="min-h-[38px] px-3 py-1.5 rounded-xl pill-gold border border-[var(--accent-gold)]/45 hover:opacity-90 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-opacity"
+          >
+            <CalendarPlus className="w-3.5 h-3.5" />
+            <span>匯出 90 天天象 .ics</span>
+          </button>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={handleSendTest}
+            className="min-h-[38px] px-3.5 py-1.5 rounded-xl surface-card border border-[var(--border-strong)] hover:border-[var(--accent-brand)] text-xs font-semibold text-[var(--text-main)] inline-flex items-center gap-1.5 cursor-pointer transition-colors btn-tactile"
+          >
+            <Send className="w-3.5 h-3.5 tone-brand" />
+            <span>發送今日實測通知</span>
+          </button>
+        </div>
       </div>
     </AppDialog>
   );

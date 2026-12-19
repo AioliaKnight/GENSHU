@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.75] - 2026-12-19 — APP 首頁即時月相倒數、90 天天象與節氣 .ics 行事曆匯出及 PWA App Badging
+- **新增 90 天天象與節氣 RFC 5545 行事曆生成器（`src/lib/utils/celestialIcsExporter.ts`）**：純前端以 `astronomy-engine` 與 `lunar-typescript` 實算即時月相、照度、月亮落座、下回新滿月倒數，並一鍵匯出未來 90 天所有新月、滿月與二十四節氣交接 `.ics` 檔（含系統原生提前提醒鬧鐘），零後端成本補齊 iOS Safari／未開推播使用者的主動觸達。
+- **升級 APP 首頁（`/home` · `AppHomeClient.tsx` + `HomeLiveSkyStrip.tsx`）**：新增《即時月相與天象節拍》卡片，直觀呈現月相、新滿月倒數與一鍵 `.ics` 匯出，並補上直達「今日定心儀軌」、「八字五派審核」、「塔羅實證牌陣」與「北歐古盧恩」的四格快速入口。
+- **強化 PWA 主動通知閉環（`PwaNotificationCenterModal.tsx` + `public/sw.js`）**：通知中心新增「匯出 90 天天象 `.ics`」按鈕；Service Worker 收到 `push` 時自動點亮 App Badging 桌面紅點，於點擊通知或進入 `/home` 時自動清除。
+
 ## [v12.74] - 2026-12-19 — 整合 BaziQA × MingLi-Bench × 真一 ZHENYI × mingyu 五派對照與三層置信度引擎
 - **新增五派流派對照與空間拓撲核心引擎（`src/lib/engines/baziFiveSchoolReasoningEngine.ts`）**：吸收 `ZHENYI-ORG/Mingli-AI`（真一盲派做功 × 旺衰／格局／調候四派並置）、`DestinyLinker/MingLi-Bench`（Tianfu Agent 三層不確定性量化與防空間拓撲流失）及 `BaziQA (arXiv:2602.12889)`／`Brhiza/mingyu`（靜態原局符號層 vs. 歲運時間組合層分離），輸出純確定性五派喜用共識、明確流派衝突取捨、賓主位（年／月賓 → 日／時主）空間能量鏈與六大實務切面把握度分級。
 - **八字展館新增《五派流派對照 × 原局空間拓撲 × 三層置信度審核》卡片（`BaziFiveSchoolAuditCard.tsx`）**：掛載於 `BaziPanel.tsx` 用神決策樹下方，直覺顯示工具排盤確定度、靜態原局顯著度、五派共識度、賓主做功路徑與可展開的五派獨立明細及六大靜態／歲運切面。

@@ -334,7 +334,11 @@ self.addEventListener("push", (event) => {
     }
   }
   event.waitUntil(
-    self.registration.showNotification(data.title, {
+    Promise.all([
+      self.navigator && typeof self.navigator.setAppBadge === "function"
+        ? self.navigator.setAppBadge(1).catch(() => {})
+        : Promise.resolve(),
+      self.registration.showNotification(data.title, {
       body: data.body,
       icon: "/icon-192.png",
       badge: "/notification-badge.png",
@@ -344,7 +348,8 @@ self.addEventListener("push", (event) => {
       vibrate: [120, 60, 120],
       timestamp: Date.now(),
       data: { url: data.url || "/home#daily-briefing" },
-    })
+      }),
+    ])
   );
 });
 
@@ -370,6 +375,9 @@ self.addEventListener("periodicsync", (event) => {
 // Handle PWA daily living-chart check-in notification clicks (reuse open app window before spawning a new one)
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
+  if (self.navigator && typeof self.navigator.clearAppBadge === "function") {
+    self.navigator.clearAppBadge().catch(() => {});
+  }
   const targetPath = (event.notification.data && event.notification.data.url) || "/living-chart";
   const targetFullUrl = new URL(targetPath, self.location.origin).href;
   event.waitUntil(
