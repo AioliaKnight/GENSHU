@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.130] — 2026-12-20
+### Changed
+- **Extended Brand Story (`src/lib/brand.ts`, `src/components/brand/BrandPageClient.tsx`)**: Rewrote and expanded `brandStory.paragraphs` into a 4-part cohesive narrative (起心動念 → 天文實算去繁存真 → 東西交互驗證與 GEN/SHU 初衷 → AI 世代動態活盤命理學) with a quiet editorial pull-quote accent for `manifestoBody`.
+- **Deepened Metaphysics Perspectives (`src/lib/brand.ts`, `src/components/brand/BrandPageClient.tsx`)**: Added a clean 3-column hairline `philosophyPerspectives` strip（「命盤是氣候與地形，不是劇本」「單一門派各有視角，東西並觀才見立體」「命理隨人成長，走向 AI 世代新實證」）above the classical 7-stage `sevenPillarsOfDestiny` grid, removing the outer heavy card wrapper for an airier layout.
+
 ## [v12.129] — 2026-12-20
 ### Removed
 - **Decorative Brand Photos**: Deleted `public/brand/brand-east-west-nexus.jpg`, `public/brand/living-chart-atelier.jpg`, and `public/brand/brand-study-ritual.jpg` along with their DOM containers across `/` and `/brand`.

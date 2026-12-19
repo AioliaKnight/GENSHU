@@ -282,7 +282,9 @@ export function BrandPageClient() {
                   {BRAND_IDENTITY.brandStory.paragraphs.map((para, i) => (
                     <p key={i}>{para}</p>
                   ))}
-                  <p>{BRAND_IDENTITY.manifestoBody}</p>
+                  <p className="pt-2 pl-4 border-l-2 border-[var(--accent-brand)]/60 font-serif-editorial text-[var(--text-main)] leading-[1.95]">
+                    {BRAND_IDENTITY.manifestoBody}
+                  </p>
                 </div>
               </div>
 
@@ -319,20 +321,57 @@ export function BrandPageClient() {
           </div>
         </section>
 
-        {/* 5. Section 03: Seven Pillars of Destiny */}
-        <section id="philosophy" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-          <div className="surface-card rounded-2xl p-6 sm:p-8 border border-[var(--border-subtle)] space-y-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[var(--border-subtle)]/80">
-              <div className="space-y-2">
-                <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
-                  03 · {BRAND_IDENTITY.coreMetaphor.label}
-                </div>
-                <h2 className="font-serif-editorial text-xl sm:text-[28px] font-bold tracking-[0.04em] leading-snug">
-                  {BRAND_IDENTITY.coreMetaphor.title}
-                </h2>
+        {/* 5. Section 03: Metaphysics Perspectives & Seven Pillars of Destiny */}
+        <section id="philosophy" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2 max-w-2xl">
+              <div className="text-[11px] font-mono tracking-[0.2em] uppercase tone-gold font-bold">
+                03 · {BRAND_IDENTITY.coreMetaphor.label}
               </div>
-              <p className="text-xs sm:text-[13.5px] text-[var(--text-muted)] max-w-md leading-[1.85]">
-                {BRAND_IDENTITY.coreMetaphor.description}
+              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug">
+                {BRAND_IDENTITY.coreMetaphor.title}
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md leading-[1.85]">
+              {BRAND_IDENTITY.coreMetaphor.description}
+            </p>
+          </div>
+
+          {/* 3 Core Editorial Perspectives — Clean Hairline Dividers */}
+          <div className="grid grid-cols-1 md:grid-cols-3 border-y border-[var(--border-subtle)] divide-y md:divide-y-0 md:divide-x divide-[var(--border-subtle)]">
+            {BRAND_IDENTITY.philosophyPerspectives.map((item, idx) => (
+              <article
+                key={item.code}
+                className={`py-7 sm:py-8 space-y-3 ${
+                  idx === 0 ? "md:pr-8" : idx === 1 ? "md:px-8" : "md:pl-8"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-mono tracking-[0.14em] tone-gold font-bold">
+                    {item.code}
+                  </span>
+                  <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                    {item.en}
+                  </span>
+                </div>
+                <h3 className="font-serif-editorial text-base sm:text-[17px] font-bold text-[var(--text-main)] leading-snug">
+                  {item.title}
+                </h3>
+                <p className="text-xs sm:text-[13.5px] leading-[1.9] text-[var(--text-secondary)]">
+                  {item.body}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          {/* Classical Seven Pillars of Destiny */}
+          <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <div className="font-serif-editorial text-base sm:text-lg font-bold text-[var(--text-main)]">
+                「一命二運三風水，四積陰德五讀書，六名七相」
+              </div>
+              <p className="text-xs text-[var(--text-muted)]">
+                看清先天格局與後天自主的分層，把力氣放在真正能掌握的地方
               </p>
             </div>
 
