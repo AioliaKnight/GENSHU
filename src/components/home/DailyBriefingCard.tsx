@@ -193,7 +193,7 @@ export function DailyBriefingCard({
           <span aria-hidden="true">·</span>
           <span>{briefing.almanac.dayGanZhi}日</span>
           {briefing.solarTerm && (
-            <span className="px-1.5 py-0.5 rounded-[4px] pill-gold font-serif-editorial text-[10px] font-bold">
+            <span className="px-1.5 py-0.5 rounded-[4px] pill-gold font-serif-editorial text-[11.5px] font-bold">
               {briefing.solarTerm}
             </span>
           )}
@@ -280,7 +280,7 @@ export function DailyBriefingCard({
                     <span className="font-mono text-lg font-bold text-[var(--text-main)] tabular-nums">
                       {briefing.overallScore}
                     </span>
-                    <span className="text-[9px] font-serif-editorial text-[var(--text-muted)] mt-0.5">
+                    <span className="text-[11.5px] font-serif-editorial text-[var(--text-muted)] mt-0.5">
                       綜合分
                     </span>
                   </div>
@@ -300,7 +300,7 @@ export function DailyBriefingCard({
                         <ZodiacGlyphIcon signId={safeSign.id} className="w-3.5 h-3.5 tone-brand shrink-0" />
                         <span>{safeSign.name}</span>
                       </Link>
-                      <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                      <span className="text-xs font-mono text-[var(--text-muted)]">
                         {safeSign.elementLabel} · {safeSign.ruler}
                       </span>
                     </div>
@@ -454,7 +454,7 @@ export function DailyBriefingCard({
                       </div>
                       <div className="min-w-0 flex-1 space-y-0.5">
                         <div className="flex items-center gap-1.5">
-                          <span className="seal-stamp seal-stamp-hanko text-[9px]">定心</span>
+                          <span className="seal-stamp seal-stamp-hanko text-[11.5px]">定心</span>
                           <span className="font-serif-editorial text-xs font-bold text-[var(--text-main)]">
                             今日定心落印完成
                           </span>
@@ -472,7 +472,7 @@ export function DailyBriefingCard({
             {/* 4-Cell Tactile Lucky Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2">
-                <div className="text-[10px] text-[var(--text-muted)]">幸運釉色</div>
+                <div className="text-[11.5px] text-[var(--text-muted)]">幸運釉色</div>
                 <div className="mt-0.5 flex items-center gap-1.5 text-xs font-serif-editorial font-bold text-[var(--text-main)]">
                   <span
                     aria-hidden="true"
@@ -483,7 +483,7 @@ export function DailyBriefingCard({
                 </div>
               </div>
               <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2">
-                <div className="text-[10px] text-[var(--text-muted)]">幸運數字</div>
+                <div className="text-[11.5px] text-[var(--text-muted)]">幸運數字</div>
                 <div className="mt-0.5 text-xs font-mono font-bold text-[var(--text-main)] tabular-nums">
                   {briefing.luckyNumber}
                 </div>
@@ -493,7 +493,7 @@ export function DailyBriefingCard({
                 title={`前往西洋本命星盤檢視貴人星座 ${safeCompatSign.name} 相位`}
                 className="group rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--border-strong)] px-3 py-2 transition-colors block"
               >
-                <div className="flex items-center justify-between text-[10px] text-[var(--text-muted)]">
+                <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)]">
                   <span>貴人星座</span>
                   <ChevronRight className="w-3 h-3 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
                 </div>
@@ -503,7 +503,7 @@ export function DailyBriefingCard({
                 </div>
               </Link>
               <div className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2">
-                <div className="text-[10px] text-[var(--text-muted)]">今日財神方</div>
+                <div className="text-[11.5px] text-[var(--text-muted)]">今日財神方</div>
                 <div className="mt-0.5 text-xs font-serif-editorial font-bold tone-gold truncate">
                   {briefing.almanac.caiShenDir}
                 </div>
@@ -526,7 +526,7 @@ export function DailyBriefingCard({
                   <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
                     {briefing.lunarDateLabel} · {briefing.almanac.dayGanZhi}日
                   </span>
-                  <span className={`text-[10.5px] font-bold px-2 py-0.5 rounded-[5px] ${relationToneClass}`}>
+                  <span className={`text-xs font-bold px-2 py-0.5 rounded-[5px] ${relationToneClass}`}>
                     屬{briefing.almanac.personalZodiacRelation.userZodiac} · {briefing.almanac.personalZodiacRelation.status}
                   </span>
                 </div>
@@ -584,7 +584,7 @@ export function DailyBriefingCard({
                   key={dir.label}
                   className="rounded-xl surface-elevated border border-[var(--border-subtle)] px-3 py-2 text-center"
                 >
-                  <div className="text-[10px] text-[var(--text-muted)] inline-flex items-center gap-1">
+                  <div className="text-[11.5px] text-[var(--text-muted)] inline-flex items-center gap-1">
                     <Compass className="w-3 h-3" />
                     <span>{dir.label}</span>
                   </div>

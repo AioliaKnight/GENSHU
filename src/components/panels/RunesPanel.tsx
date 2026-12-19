@@ -1180,7 +1180,7 @@ export function RunesPanel({
                   if (layoutMode === "authentic" && result.spreadId === "casting_cloth" && result.drawn.length >= 5) {
                     return (
                       <div className="space-y-2.5">
-                        <div className="relative mx-auto w-[310px] h-[310px] sm:w-[400px] sm:h-[400px] rounded-full surface-elevated border-2 border-[var(--accent-gold)]/55 shadow-inner overflow-hidden">
+                        <div className="relative mx-auto w-[310px] h-[310px] sm:w-[400px] sm:h-[400px] rounded-full surface-elevated border-2 border-[var(--accent-gold)]/55 overflow-hidden">
                           {/* Concentric Casting Cloth Rings */}
                           <div className="pointer-events-none absolute inset-[14%] rounded-full border border-dashed border-[var(--accent-gold)]/40" />
                           <div className="pointer-events-none absolute inset-[33%] rounded-full border border-dashed border-[var(--accent-cinnabar)]/45" />

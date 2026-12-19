@@ -935,7 +935,7 @@ export function AppHomeClient() {
 
         <main
           id="main-content"
-          className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-7 space-y-5 sm:space-y-6"
+          className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6 sm:space-y-7"
         >
           <PwaInstallBanner />
 
@@ -955,7 +955,7 @@ export function AppHomeClient() {
                   </span>
                   {timeMeta.dateLabel && <span className="truncate">{timeMeta.dateLabel}</span>}
                   {hydrated && (
-                    <span className="hidden sm:inline-flex items-center gap-1 text-[10.5px] font-serif-editorial text-[var(--text-secondary)] shrink-0">
+                    <span className="hidden sm:inline-flex items-center gap-1 text-xs font-serif-editorial text-[var(--text-secondary)] shrink-0">
                       <span>·</span>
                       <span>{dailyBriefing.lunarDateLabel}</span>
                       <span>·</span>
@@ -967,7 +967,7 @@ export function AppHomeClient() {
                 <button
                   type="button"
                   onClick={() => setShowCloudDialog(true)}
-                  className="inline-flex items-center gap-1 text-[10.5px] text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors cursor-pointer shrink-0"
+                  className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors cursor-pointer shrink-0"
                 >
                   {authSession.authenticated ? (
                     <>
@@ -1100,12 +1100,12 @@ export function AppHomeClient() {
           <m.div {...fadeUp(0.04)} className="space-y-2">
             <div className="flex items-center justify-between px-0.5">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-[10.5px] font-bold tone-gold tracking-[0.12em]">01</span>
+                <span className="font-mono text-xs font-bold tone-gold tracking-[0.12em]">01</span>
                 <h2 className="font-serif-editorial text-[14.5px] font-bold text-[var(--text-main)] tracking-[0.04em]">
                   今日氣運與星象摘要
                 </h2>
               </div>
-              <span className="text-[10.5px] text-[var(--text-muted)]">每日自動更新</span>
+              <span className="text-xs text-[var(--text-muted)]">每日自動更新</span>
             </div>
             <DailyBriefingCard
               briefing={dailyBriefing}
@@ -1127,12 +1127,12 @@ export function AppHomeClient() {
           <m.div {...fadeUp(0.05)} className="space-y-2">
             <div className="flex items-center justify-between px-0.5">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-[10.5px] font-bold tone-gold tracking-[0.12em]">02</span>
+                <span className="font-mono text-xs font-bold tone-gold tracking-[0.12em]">02</span>
                 <h2 className="font-serif-editorial text-[14.5px] font-bold text-[var(--text-main)] tracking-[0.04em]">
                   書房靈獸陪伴與定心儀式
                 </h2>
               </div>
-              <span className="text-[10.5px] text-[var(--text-muted)]">玄小狐・樞小鶴・窯小猊</span>
+              <span className="text-xs text-[var(--text-muted)]">玄小狐・樞小鶴・窯小猊</span>
             </div>
             <CompanionDockCard
               activeMascot={activeMascot}
@@ -1203,7 +1203,7 @@ export function AppHomeClient() {
                       <div className="font-serif-editorial font-bold text-[13px] sm:text-sm text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors">
                         {item.title}
                       </div>
-                      <div className="text-[10.5px] text-[var(--text-muted)] truncate">
+                      <div className="text-xs text-[var(--text-muted)] truncate">
                         {item.sub}
                       </div>
                     </div>
@@ -1307,7 +1307,7 @@ export function AppHomeClient() {
                         <Icon className="w-3.5 h-3.5 tone-brand" />
                         <span>{tab.label}</span>
                         {tab.count > 0 && (
-                          <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                          <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
                             {tab.count}
                           </span>
                         )}
@@ -1397,7 +1397,7 @@ export function AppHomeClient() {
                             <div className="text-xs font-bold text-[var(--text-main)] truncate">
                               {p.name}
                             </div>
-                            <div className="text-[10.5px] font-mono text-[var(--text-muted)] truncate">
+                            <div className="text-xs font-mono text-[var(--text-muted)] truncate">
                               {p.date} · {p.tag || "本人"}
                             </div>
                           </div>
@@ -1452,7 +1452,7 @@ export function AppHomeClient() {
                               {log.question || log.summary}
                             </div>
                           </div>
-                          <span className="text-[10px] font-mono text-[var(--text-muted)] shrink-0">
+                          <span className="text-[11.5px] font-mono text-[var(--text-muted)] shrink-0">
                             {log.createdAt}
                           </span>
                         </Link>
@@ -1470,7 +1470,7 @@ export function AppHomeClient() {
           <m.section ref={studioSectionRef} {...fadeUp(0.21)} className="space-y-3 scroll-mt-20">
             <div className="flex items-center justify-between px-0.5">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-[10.5px] font-bold tone-gold tracking-[0.12em]">03</span>
+                <span className="font-mono text-xs font-bold tone-gold tracking-[0.12em]">03</span>
                 <h2 className="font-serif-editorial text-[14.5px] font-bold text-[var(--text-main)] tracking-[0.04em]">
                   二十專館直達
                 </h2>
@@ -1581,7 +1581,7 @@ export function AppHomeClient() {
                           />
                         )}
                         <span className="relative z-10 inline-flex items-center justify-center gap-1">
-                          <span className="font-mono text-[10px] tone-gold">{group.code}</span>
+                          <span className="font-mono text-[11.5px] tone-gold">{group.code}</span>
                           <span>{LAYER_SHORT_LABELS[group.code] ?? group.group.slice(0, 2)}</span>
                         </span>
                       </button>
@@ -1639,7 +1639,7 @@ export function AppHomeClient() {
                     className="surface-card rounded-2xl p-3.5 border border-[var(--border-subtle)] space-y-2"
                   >
                     <div className="flex items-center gap-2 pb-1.5 border-b border-[var(--border-subtle)]/70">
-                      <span className="font-mono text-[10px] font-bold tone-gold">
+                      <span className="font-mono text-[11.5px] font-bold tone-gold">
                         {group.code}
                       </span>
                       <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">

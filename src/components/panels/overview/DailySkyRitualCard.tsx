@@ -224,7 +224,7 @@ export function DailySkyRitualCard({
   const todaySaved = sky ? entries.some((e) => e.dateKey === sky.dateKey) : false;
 
   return (
-    <section className="surface-card rounded-xl p-4 sm:p-5 border border-[var(--accent-gold)]/45 space-y-3.5">
+    <section className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--accent-gold)]/40 space-y-4">
       {/* Top Strip: Live Sky + Moon Phase + XiaoLiuRen + Expand Rituals */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="space-y-1.5 min-w-0 flex-1">
@@ -234,33 +234,21 @@ export function DailySkyRitualCard({
               今日天象與定心儀軌
             </span>
             {sky && (
-              <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-indigo font-bold">
-                即時月相：{sky.phaseName}（{sky.illumPct}%）· 月亮在{sky.moonSign}
+              <span className="text-xs px-2.5 py-0.5 rounded-lg pill-indigo font-bold tabular-metrics">
+                {sky.phaseName} {sky.illumPct}% · 月亮在{sky.moonSign}
               </span>
             )}
-            <span
-              className={`text-[11px] px-2.5 py-0.5 rounded-full font-bold ${
-                data.dailyFortune.score >= 80
-                  ? "pill-jade"
-                  : data.dailyFortune.score >= 60
-                  ? "pill-gold"
-                  : "pill-cinnabar"
-              }`}
-            >
-              小六壬 {data.dailyFortune.palace}（{data.dailyFortune.score}分）
+            <span className="meta-dot-strip">
+              <span>小六壬 {data.dailyFortune.palace}（{data.dailyFortune.score} 分）</span>
+              <span>
+                {liveRetroPlanets.length > 0
+                  ? `逆行／停滯：${liveRetroPlanets.map((p) => `${p.symbol}${p.name}`).join("、")}`
+                  : "行星順行窗口"}
+              </span>
             </span>
-            {liveRetroPlanets.length > 0 ? (
-              <span className="text-[11px] px-2 py-0.5 rounded-full pill-cinnabar font-semibold">
-                天象逆行／停滯：{liveRetroPlanets.map((p) => `${p.symbol}${p.name}`).join("、")}
-              </span>
-            ) : (
-              <span className="text-[11px] px-2 py-0.5 rounded-full surface-elevated text-[var(--text-muted)] font-semibold">
-                行星順行窗口
-              </span>
-            )}
           </div>
 
-          <p className="text-xs sm:text-[13px] leading-relaxed text-[var(--text-main)]/92">
+          <p className="text-sm editorial-prose text-[var(--text-main)]/92">
             <strong className="tone-gold">今日定心語（補益喜用{primaryXiYong}）：</strong>
             {groundingLine}
             {sky ? ` ${sky.phaseTheme}。` : ""}
@@ -391,7 +379,7 @@ export function DailySkyRitualCard({
                   今日覺察手記（僅存於本機瀏覽器）
                 </span>
                 {sky && (
-                  <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                  <span className="text-xs font-mono text-[var(--text-muted)]">
                     {sky.dateKey} · {data.dailyFortune.lunarDateText}
                   </span>
                 )}
@@ -439,7 +427,7 @@ export function DailySkyRitualCard({
                       setActiveMood(en.mood);
                       setNoteInput(en.note);
                     }}
-                    className="text-[10.5px] px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)] shrink-0 cursor-pointer"
+                    className="text-xs px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)] shrink-0 cursor-pointer"
                     title={`${en.dateKey}（${en.mood}）：${en.note || "無文字紀錄"}`}
                   >
                     {en.dateKey.slice(5)} · {en.mood}

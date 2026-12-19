@@ -352,7 +352,7 @@ export function CrystalBraceletStudio({
           </div>
 
           <div
-            className={`rounded-2xl overflow-hidden border border-[var(--accent-gold)]/35 shadow-inner flex items-center justify-center transition-colors ${
+            className={`rounded-2xl overflow-hidden border border-[var(--accent-gold)]/35 flex items-center justify-center transition-colors ${
               trayTheme === "velvet" ? "bg-[#07070c]" : "bg-[#dfd2be]"
             }`}
           >

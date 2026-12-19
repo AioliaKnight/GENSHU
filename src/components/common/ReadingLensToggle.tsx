@@ -97,7 +97,7 @@ export function ReadingLensToggle({
               compact ? "min-h-[38px] sm:min-h-0 px-2.5 py-1.5 sm:py-1 text-[11px]" : "min-h-[42px] sm:min-h-0 px-3 py-2 sm:py-1.5 text-xs"
             } ${
               active
-                ? "surface-card text-[var(--text-main)] shadow-xs border border-[var(--accent-brand)]/35"
+                ? "surface-card text-[var(--text-main)] border border-[var(--accent-brand)]/35"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)] border border-transparent"
             }`}
           >

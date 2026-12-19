@@ -294,12 +294,12 @@ export function BaziPanel({
                             : "surface-elevated border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                         }`}
                       >
-                        <div className="text-[10px] text-[var(--text-muted)] flex items-center justify-center gap-0.5 leading-none">
+                        <div className="text-[11.5px] text-[var(--text-muted)] flex items-center justify-center gap-0.5 leading-none">
                           <span>{p.label}</span>
                           {isDay && <span className="tone-cinnabar font-bold">★</span>}
                         </div>
                         <span
-                          className={`text-[10.5px] sm:text-[10px] px-1.5 py-[1px] rounded font-bold leading-tight ${
+                          className={`text-xs sm:text-[11.5px] px-1.5 py-[1px] rounded font-bold leading-tight ${
                             isDay ? "pill-cinnabar" : "pill-gold"
                           }`}
                         >
@@ -317,7 +317,7 @@ export function BaziPanel({
                             {p.zhi}
                           </span>
                         </div>
-                        <div className="text-[10.5px] sm:text-[10px] text-[var(--text-muted)] font-medium leading-none truncate w-full">
+                        <div className="text-xs sm:text-[11.5px] text-[var(--text-muted)] font-medium leading-none truncate w-full">
                           {p.naYin}
                         </div>
                         {/* Direct Per-Pillar ShenSha Preview Tags inside Hero Four Pillars */}
@@ -326,16 +326,16 @@ export function BaziPanel({
                             pStars.slice(0, 2).map((ss) => (
                               <span
                                 key={ss}
-                                className={`text-[10px] sm:text-[10.5px] px-1 py-[0.5px] rounded font-bold leading-tight truncate max-w-full ${getShenShaToneClass(ss)}`}
+                                className={`text-[11.5px] sm:text-xs px-1 py-[0.5px] rounded font-bold leading-tight truncate max-w-full ${getShenShaToneClass(ss)}`}
                               >
                                 {ss.replace("貴人", "")}
                               </span>
                             ))
                           ) : (
-                            <span className="text-[10px] text-[var(--text-muted)]/75">清純</span>
+                            <span className="text-[11.5px] text-[var(--text-muted)]/75">清純</span>
                           )}
                           {pStars.length > 2 && (
-                            <span className="text-[10px] font-mono tone-gold font-bold">
+                            <span className="text-[11.5px] font-mono tone-gold font-bold">
                               +{pStars.length - 2}
                             </span>
                           )}
@@ -431,7 +431,7 @@ export function BaziPanel({
                         </span>
                       </div>
                       <div className="flex items-center gap-1 flex-wrap">
-                        <span className="text-[10px] text-[var(--text-muted)]">藏干：</span>
+                        <span className="text-[11.5px] text-[var(--text-muted)]">藏干：</span>
                         {focusedPillar.hiddenStems.map((h, hIdx) => {
                           const pctLabel = h.weightPct
                             ? `${h.weightPct}%`
@@ -449,7 +449,7 @@ export function BaziPanel({
                           return (
                             <span
                               key={`${h.gan}-${hIdx}`}
-                              className="text-[10px] px-1.5 py-0.5 rounded surface-card font-semibold"
+                              className="text-[11.5px] px-1.5 py-0.5 rounded surface-card font-semibold"
                             >
                               {h.gan}({h.tenGod}) <span className="font-mono tone-gold">{pctLabel}</span>
                             </span>
@@ -458,7 +458,7 @@ export function BaziPanel({
                       </div>
                     </div>
                     <div className="flex items-center gap-1.5 flex-wrap pt-1.5 border-t border-[var(--border-subtle)]/60">
-                      <span className="text-[10px] font-bold tone-gold shrink-0">
+                      <span className="text-[11.5px] font-bold tone-gold shrink-0">
                         本柱神煞（{focusedPillarShenSha.length}）：
                       </span>
                       {focusedPillarShenSha.length > 0 ? (
@@ -469,7 +469,7 @@ export function BaziPanel({
                           ).map((ss) => (
                             <span
                               key={ss}
-                              className={`tag-slip whitespace-nowrap text-[10px] font-bold ${getShenShaToneClass(ss)}`}
+                              className={`tag-slip whitespace-nowrap text-[11.5px] font-bold ${getShenShaToneClass(ss)}`}
                             >
                               <TermExplain term={ss} label={ss} className="font-bold" />
                             </span>
@@ -478,7 +478,7 @@ export function BaziPanel({
                             <button
                               type="button"
                               onClick={() => setExpandAllPillarShenSha((v) => !v)}
-                              className="text-[10px] px-2 py-0.5 rounded-full surface-card border border-[var(--border-strong)]/70 font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer whitespace-nowrap"
+                              className="text-[11.5px] px-2 py-0.5 rounded-full surface-card border border-[var(--border-strong)]/70 font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer whitespace-nowrap"
                             >
                               {expandAllPillarShenSha
                                 ? "收合"
@@ -487,7 +487,7 @@ export function BaziPanel({
                           )}
                         </>
                       ) : (
-                        <span className="text-[10px] text-[var(--text-muted)]">
+                        <span className="text-[11.5px] text-[var(--text-muted)]">
                           此柱清純無雜煞，以正格十神為主
                         </span>
                       )}
@@ -513,7 +513,7 @@ export function BaziPanel({
                     transition={{ type: "spring", stiffness: 120, damping: 18 }}
                   />
                 </div>
-                <div className="flex justify-between text-[10.5px] text-[var(--text-muted)]">
+                <div className="flex justify-between text-xs text-[var(--text-muted)]">
                   <span>極弱（從勢）</span>
                   <span>身弱（喜生扶）</span>
                   <span className="tone-jade font-bold">中和</span>
@@ -530,7 +530,7 @@ export function BaziPanel({
                       日柱精批：{bazi.pillars[2].ganZhi}（{bazi.dayPillarHighlight.archetype}）
                     </strong>
                     {bazi.dayPillarHighlight.specialTags.map((t) => (
-                      <span key={t} className="tag-slip pill-gold text-[10px] font-semibold">
+                      <span key={t} className="tag-slip pill-gold text-[11.5px] font-semibold">
                         {t}
                       </span>
                     ))}
@@ -623,7 +623,7 @@ export function BaziPanel({
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-[10px] text-[var(--text-muted)]">名×命契合度</div>
+                  <div className="text-[11.5px] text-[var(--text-muted)]">名×命契合度</div>
                   <div className="text-xl font-mono font-bold tone-cinnabar leading-none">
                     {nameology.baziMatchScore}
                     <span className="text-[11px] font-normal opacity-75">/100</span>
@@ -641,10 +641,10 @@ export function BaziPanel({
                     <div className="font-serif-editorial text-2xl font-bold text-[var(--text-main)] leading-none">
                       {c.char}
                     </div>
-                    <div className="text-[10px] font-mono text-[var(--text-muted)] mt-1.5">
+                    <div className="text-[11.5px] font-mono text-[var(--text-muted)] mt-1.5">
                       {c.strokes} 畫
                     </div>
-                    <span className={`inline-block mt-1 text-[10px] px-2 py-0.5 rounded-full font-bold ${EL_COLOR[c.element]}`}>
+                    <span className={`inline-block mt-1 text-[11.5px] px-2 py-0.5 rounded-full font-bold ${EL_COLOR[c.element]}`}>
                       字義 {c.element}
                     </span>
                     {c.strokeElement && (
@@ -667,7 +667,7 @@ export function BaziPanel({
                     <div className="text-[9.5px] text-[var(--text-muted)] leading-none">{g.label}</div>
                     <div className="text-[11px] font-mono font-bold text-[var(--text-main)] mt-1 leading-none">
                       {g.num}
-                      <span className="ml-0.5 text-[10px] font-sans font-semibold opacity-85">{g.element}</span>
+                      <span className="ml-0.5 text-[11.5px] font-sans font-semibold opacity-85">{g.element}</span>
                     </div>
                   </div>
                 ))}
@@ -680,7 +680,7 @@ export function BaziPanel({
                   <span className="font-semibold text-[var(--text-muted)]">姓名 × 八字綜合契合度</span>
                   {nameology.sanCaiFlow && (
                     <span
-                      className={`tag-verdict text-[10.5px] py-0.5 px-2 ${
+                      className={`tag-verdict text-xs py-0.5 px-2 ${
                         nameology.sanCaiFlow.grade === "上吉連生"
                           ? "pill-jade"
                           : nameology.sanCaiFlow.grade === "磨練相克"
@@ -774,7 +774,7 @@ export function BaziPanel({
                   <span className="block font-serif-editorial text-xs sm:text-sm font-bold leading-tight truncate">
                     {t.label}
                   </span>
-                  <span className="block text-[10px] opacity-75 truncate mt-0.5">{t.sub}</span>
+                  <span className="block text-[11.5px] opacity-75 truncate mt-0.5">{t.sub}</span>
                 </span>
               </span>
             </button>
@@ -836,7 +836,7 @@ export function BaziPanel({
                       {st.label}
                     </span>
                     <span
-                      className={`block text-[10px] mt-0.5 truncate ${
+                      className={`block text-[11.5px] mt-0.5 truncate ${
                         isActive ? "opacity-90" : "opacity-75"
                       }`}
                     >
@@ -872,7 +872,7 @@ export function BaziPanel({
                       {directRiskBrief.opening}
                     </p>
                   </div>
-                  <span className="text-[10.5px] px-2.5 py-0.5 rounded-full pill-cinnabar font-bold shrink-0">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full pill-cinnabar font-bold shrink-0">
                     實話實說 · {directRiskBrief.items.length} 項提醒
                   </span>
                 </div>
@@ -887,11 +887,11 @@ export function BaziPanel({
                           {item.title}
                         </span>
                         <div className="flex items-center gap-1.5 shrink-0">
-                          <span className="text-[10px] px-2 py-0.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-muted)] font-semibold">
+                          <span className="text-[11.5px] px-2 py-0.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-muted)] font-semibold">
                             {item.badge}
                           </span>
                           <span
-                            className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                            className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${
                               item.severity === "高警戒" ? "pill-cinnabar" : "pill-gold"
                             }`}
                           >
@@ -950,7 +950,7 @@ export function BaziPanel({
                           <Compass className="w-4 h-4 tone-gold" />
                           《淵海子平》人元司令分野
                         </h3>
-                        <span className="text-[10.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
+                        <span className="text-xs px-2 py-0.5 rounded-full pill-gold font-bold">
                           {bazi.monthCommander.jieName}後第 {bazi.monthCommander.daysAfterJie} 日
                         </span>
                       </div>
@@ -962,11 +962,11 @@ export function BaziPanel({
                               {bazi.monthCommander.commanderStem}{bazi.monthCommander.commanderElement}（{bazi.monthCommander.commanderTenGod}）
                             </span>
                           </span>
-                          <span className="text-[10.5px] text-[var(--text-muted)] font-semibold">
+                          <span className="text-xs text-[var(--text-muted)] font-semibold">
                             {bazi.monthCommander.commanderRole}司權
                           </span>
                         </div>
-                        <div className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                        <div className="text-xs font-mono text-[var(--text-muted)]">
                           {bazi.monthCommander.monthBranch}月分野：{bazi.monthCommander.scheduleSummary}
                         </div>
                         <p className="text-xs leading-relaxed text-[var(--text-main)]/90">
@@ -982,7 +982,7 @@ export function BaziPanel({
                         <strong className="font-serif-editorial text-sm tone-gold">
                           日柱納音精義：{bazi.dayNaYinDetail.name}
                         </strong>
-                        <span className={`text-[10px] px-2 py-0.5 rounded font-bold ${EL_COLOR[bazi.dayNaYinDetail.element]}`}>
+                        <span className={`text-[11.5px] px-2 py-0.5 rounded font-bold ${EL_COLOR[bazi.dayNaYinDetail.element]}`}>
                           {bazi.dayNaYinDetail.imagery}
                         </span>
                       </div>
@@ -1041,7 +1041,7 @@ export function BaziPanel({
                                 {cb.name}
                               </span>
                               <span
-                                className={`text-[10.5px] px-1.5 py-0.5 rounded font-bold ${
+                                className={`text-xs px-1.5 py-0.5 rounded font-bold ${
                                   cb.polarity === "上吉格局"
                                     ? "pill-jade"
                                     : cb.polarity === "雙面張力"
@@ -1053,7 +1053,7 @@ export function BaziPanel({
                               </span>
                             </div>
                             <p className="text-[11px] text-[var(--text-main)]/90 leading-relaxed">{cb.modernInsight}</p>
-                            <div className="text-[10.5px] text-[var(--text-muted)]">實戰：{cb.remedy}</div>
+                            <div className="text-xs text-[var(--text-muted)]">實戰：{cb.remedy}</div>
                           </div>
                         ))}
                       </div>
@@ -1094,7 +1094,7 @@ export function BaziPanel({
                       {classicalMechanisms.opening}
                     </p>
                   </div>
-                  <span className="text-[10.5px] px-2.5 py-0.5 rounded-full pill-gold font-bold shrink-0">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full pill-gold font-bold shrink-0">
                     原典實算 · {classicalMechanisms.mechanisms.length} 組結構
                   </span>
                 </div>
@@ -1111,11 +1111,11 @@ export function BaziPanel({
                             {m.name}
                           </span>
                           <div className="flex items-center gap-1.5 shrink-0">
-                            <span className="text-[10px] px-2 py-0.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-muted)] font-semibold">
+                            <span className="text-[11.5px] px-2 py-0.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-muted)] font-semibold">
                               {m.sourceBook}
                             </span>
                             <span
-                              className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                              className={`text-[11.5px] px-2 py-0.5 rounded-full font-bold ${
                                 m.polarity === "助力結構"
                                   ? "pill-jade"
                                   : m.polarity === "轉化樞紐"
@@ -1157,7 +1157,7 @@ export function BaziPanel({
                             天干五合：{sc.pairLabel}
                           </span>
                           <span
-                            className={`text-[10px] px-2 py-0.5 rounded font-bold ${
+                            className={`text-[11.5px] px-2 py-0.5 rounded font-bold ${
                               sc.status === "合化得令"
                                 ? "pill-jade"
                                 : sc.status === "爭合妬合"
@@ -1182,11 +1182,11 @@ export function BaziPanel({
                           <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)]">
                             貪合忘沖・合能解沖
                           </span>
-                          <span className="text-[10px] px-2 py-0.5 rounded pill-jade font-bold">
+                          <span className="text-[11.5px] px-2 py-0.5 rounded pill-jade font-bold">
                             {bc.harmonyLabel}
                           </span>
                         </div>
-                        <div className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                        <div className="text-xs font-mono text-[var(--text-muted)]">
                           化解對象：{bc.clashLabel}
                         </div>
                         <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
@@ -1243,7 +1243,7 @@ export function BaziPanel({
 
                   {/* Compact Natal 5-Element Weighted Breakdown Ribbon (Synced 100% with Tab 2 WuXing Wheel) */}
                   <div className="surface-elevated rounded-xl p-3 space-y-2 border border-[var(--border-subtle)]/75">
-                    <div className="flex items-center justify-between gap-2 text-[10.5px] text-[var(--text-muted)]">
+                    <div className="flex items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
                       <span className="font-semibold text-[var(--text-main)]">
                         原局五行藏干加權分佈（合計 100%）
                       </span>
@@ -1265,7 +1265,7 @@ export function BaziPanel({
                             title={`查看【${el}】行通關與養生詳解（明字 ${item.count} 個・加權 ${item.weight}）`}
                           >
                             <div className="flex items-center justify-center gap-0.5">
-                              <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold leading-none ${EL_COLOR[el]}`}>
+                              <span className={`px-1.5 py-0.5 rounded text-[11.5px] font-bold leading-none ${EL_COLOR[el]}`}>
                                 {el}
                               </span>
                               {isXi && <span className="text-[9.5px] font-bold tone-jade">喜</span>}
@@ -1294,7 +1294,7 @@ export function BaziPanel({
 
                   <div className="grid grid-cols-3 gap-2 text-center">
                     <div className="surface-elevated rounded-xl p-2.5 space-y-1">
-                      <div className="text-[10px] text-[var(--text-muted)] font-semibold">扶抑喜用</div>
+                      <div className="text-[11.5px] text-[var(--text-muted)] font-semibold">扶抑喜用</div>
                       <div className="flex items-center justify-center gap-1 flex-wrap">
                         {dayMaster.xiYong.map((el) => (
                           <span key={el} className={`text-xs px-2 py-0.5 rounded font-bold ${EL_COLOR[el]}`}>
@@ -1304,7 +1304,7 @@ export function BaziPanel({
                       </div>
                     </div>
                     <div className="surface-elevated rounded-xl p-2.5 space-y-1">
-                      <div className="text-[10px] text-[var(--text-muted)] font-semibold">通關藥引</div>
+                      <div className="text-[11.5px] text-[var(--text-muted)] font-semibold">通關藥引</div>
                       <div className="flex items-center justify-center">
                         <span className={`text-xs px-2.5 py-0.5 rounded font-bold ${EL_COLOR[activeBridgeEl]}`}>
                           {activeBridgeEl}
@@ -1312,7 +1312,7 @@ export function BaziPanel({
                       </div>
                     </div>
                     <div className="surface-elevated rounded-xl p-2.5 space-y-1">
-                      <div className="text-[10px] text-[var(--text-muted)] font-semibold">原局忌神</div>
+                      <div className="text-[11.5px] text-[var(--text-muted)] font-semibold">原局忌神</div>
                       <div className="flex items-center justify-center gap-1 flex-wrap">
                         {dayMaster.jiShen.map((el) => (
                           <span key={el} className="text-xs px-2 py-0.5 rounded surface-card font-semibold opacity-85">
@@ -1397,7 +1397,7 @@ export function BaziPanel({
                             <Sparkles className="w-3.5 h-3.5 tone-gold" />
                             原局神煞氣場結構（共 {bazi.shenSha.length} 柱次）
                           </span>
-                          <span className="text-[10.5px] text-[var(--text-muted)]">
+                          <span className="text-xs text-[var(--text-muted)]">
                             喜用 {dayMaster.xiYong.join("・") || "中和"}
                           </span>
                         </div>
@@ -1421,15 +1421,15 @@ export function BaziPanel({
                         <div className="grid grid-cols-3 gap-2 text-center text-[11px]">
                           <div className="rounded-lg py-1.5 px-2 surface-elevated border border-[var(--border-subtle)]/80">
                             <div className="font-mono font-bold tone-jade text-sm">{ji}</div>
-                            <div className="text-[10px] text-[var(--text-muted)]">吉神護佑</div>
+                            <div className="text-[11.5px] text-[var(--text-muted)]">吉神護佑</div>
                           </div>
                           <div className="rounded-lg py-1.5 px-2 surface-elevated border border-[var(--border-subtle)]/80">
                             <div className="font-mono font-bold tone-indigo text-sm">{mid}</div>
-                            <div className="text-[10px] text-[var(--text-muted)]">中性動能</div>
+                            <div className="text-[11.5px] text-[var(--text-muted)]">中性動能</div>
                           </div>
                           <div className="rounded-lg py-1.5 px-2 surface-elevated border border-[var(--border-subtle)]/80">
                             <div className="font-mono font-bold tone-cinnabar text-sm">{sha}</div>
-                            <div className="text-[10px] text-[var(--text-muted)]">煞星磨練</div>
+                            <div className="text-[11.5px] text-[var(--text-muted)]">煞星磨練</div>
                           </div>
                         </div>
                       </div>

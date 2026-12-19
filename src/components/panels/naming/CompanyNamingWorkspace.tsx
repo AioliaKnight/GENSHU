@@ -578,7 +578,7 @@ export function CompanyNamingWorkspace({
                 onClick={() => setBrandLength(len)}
                 className={`px-2.5 py-1 rounded-md text-xs font-semibold cursor-pointer transition-colors ${
                   brandLength === len
-                    ? "bg-[var(--bg-card)] text-[var(--text-main)] shadow-2xs"
+                    ? "bg-[var(--bg-card)] text-[var(--text-main)]"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                 }`}
               >

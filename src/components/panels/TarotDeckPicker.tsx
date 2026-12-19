@@ -433,7 +433,7 @@ export function TarotDeckPicker({
                       isPicked
                         ? "opacity-0 border-transparent"
                         : isHovered
-                        ? "border-2 border-[var(--accent-cinnabar)] shadow-[0_14px_28px_rgba(166,44,34,0.34)] ring-2 ring-[var(--accent-gold)]/75"
+                        ? "border-2 border-[var(--accent-cinnabar)] ring-2 ring-[var(--accent-gold)]/75"
                         : "border-[var(--accent-gold)]/75"
                     }`}
                   >

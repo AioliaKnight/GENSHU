@@ -38,7 +38,7 @@ export function HomeLiveSkyStrip() {
   return (
     <section
       aria-label="即時天象與 90 天節氣行事曆"
-      className="surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-3.5"
+      className="surface-card rounded-2xl p-5 sm:p-6 border border-[var(--border-subtle)] space-y-4"
     >
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="space-y-1.5 min-w-0">
@@ -49,14 +49,12 @@ export function HomeLiveSkyStrip() {
             </span>
             {sky ? (
               <>
-                <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-indigo font-bold">
-                  {sky.phaseName}（{sky.illumPct}%）· 月亮在{sky.moonSign}
+                <span className="text-xs px-2.5 py-0.5 rounded-lg pill-indigo font-bold tabular-metrics">
+                  {sky.phaseName} {sky.illumPct}% · 月亮在{sky.moonSign}
                 </span>
-                <span className="text-[11px] px-2 py-0.5 rounded-full surface-elevated text-[var(--text-secondary)] font-semibold">
-                  距下回新月 {sky.nextNewMoon.daysUntil} 天（{sky.nextNewMoon.dateLabel}）
-                </span>
-                <span className="text-[11px] px-2 py-0.5 rounded-full surface-elevated text-[var(--text-secondary)] font-semibold">
-                  距下回滿月 {sky.nextFullMoon.daysUntil} 天（{sky.nextFullMoon.dateLabel}）
+                <span className="meta-dot-strip">
+                  <span>新月倒數 {sky.nextNewMoon.daysUntil} 天（{sky.nextNewMoon.dateLabel}）</span>
+                  <span>滿月倒數 {sky.nextFullMoon.daysUntil} 天（{sky.nextFullMoon.dateLabel}）</span>
                 </span>
               </>
             ) : (
@@ -71,7 +69,7 @@ export function HomeLiveSkyStrip() {
         <button
           type="button"
           onClick={handleDownloadIcs}
-          className="min-h-[38px] px-3.5 py-1.5 rounded-xl pill-gold border border-[var(--accent-gold)]/45 hover:opacity-90 text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer self-start md:self-center transition-opacity"
+          className="min-h-[40px] px-3.5 py-1.5 rounded-xl pill-gold border border-[var(--accent-gold)]/45 hover:opacity-90 text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer self-start md:self-center transition-opacity"
         >
           <CalendarPlus className="w-3.5 h-3.5" />
           <span>匯出 90 天天象 .ics</span>
@@ -122,7 +120,7 @@ export function HomeLiveSkyStrip() {
                 <div className="text-xs font-serif-editorial font-bold text-[var(--text-main)] truncate">
                   {item.label}
                 </div>
-                <div className="text-[10.5px] text-[var(--text-muted)] truncate">{item.sub}</div>
+                <div className="text-xs text-[var(--text-muted)] truncate">{item.sub}</div>
               </div>
             </Link>
           );

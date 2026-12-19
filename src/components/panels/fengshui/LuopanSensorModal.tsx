@@ -103,7 +103,7 @@ export function LuopanSensorModal({
         typeof document !== "undefined" &&
         createPortal(
           <div
-            className="fixed bottom-[76px] left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 sm:w-[356px] z-50 rounded-2xl p-2.5 shadow-[0_14px_34px_-10px_rgba(24,18,12,0.42)] border border-[var(--border-strong)] backdrop-blur-md flex items-center gap-2.5 animate-sheet-up"
+            className="fixed bottom-[76px] left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 sm:w-[356px] z-50 rounded-2xl p-2.5 border border-[var(--border-strong)] backdrop-blur-md flex items-center gap-2.5 animate-sheet-up"
             style={{ backgroundColor: "color-mix(in srgb, var(--bg-card) 94%, transparent)" }}
             role="region"
             aria-label="浮動即時羅盤快報"
@@ -112,7 +112,7 @@ export function LuopanSensorModal({
             <button
               type="button"
               onClick={onScrollToStage}
-              className="relative w-11 h-11 rounded-full shrink-0 bg-[#1b140e] border-2 border-[#c4aa80] flex items-center justify-center cursor-pointer shadow-inner"
+              className="relative w-11 h-11 rounded-full shrink-0 bg-[#1b140e] border-2 border-[#c4aa80] flex items-center justify-center cursor-pointer"
               title="點擊平滑捲回完整羅盤"
             >
               <svg viewBox="0 0 40 40" className="w-9 h-9">

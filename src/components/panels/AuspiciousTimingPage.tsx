@@ -237,7 +237,7 @@ export function AuspiciousTimingPage({
                     onClick={() => setDaysCount(n)}
                     className={`px-3 py-1 rounded-md font-semibold transition-colors cursor-pointer ${
                       daysCount === n
-                        ? "surface-card text-[var(--text-main)] shadow-xs"
+                        ? "surface-card text-[var(--text-main)]"
                         : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                     }`}
                   >

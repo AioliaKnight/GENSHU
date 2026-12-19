@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.76] - 2026-12-19 — 全站 UI/UX 平面設計系統打磨（CIS v6.3 字階底線、徽章降噪、零投影純淨化與觸控人體工學）
+- **落地 CIS v6.3 編輯排版與行動觸控護欄（`src/app/globals.css`）**：新增 `.editorial-prose`（`65ch` 黃金閱讀行寬與 `1.78` 行高）、`.tabular-metrics`（等寬數字對齊）、`.meta-dot-strip`（純文字中點分隔屬性列，取代過密彩色膠囊）及 `@media (pointer: coarse)` 行動端 `40px` 最小點擊熱區保護。
+- **拉升 9 支高頻頁面微字級底線**：針對 `AppHomeClient.tsx`、`HomeLiveSkyStrip.tsx`、`DailyBriefingCard.tsx`、`CompanionDockCard.tsx`、`MasterOverviewPanel.tsx`、`DailySkyRitualCard.tsx`、`BaziPanel.tsx`、`BaziFiveSchoolAuditCard.tsx` 與 `NatalChartPanel.tsx`，全面消除 `9px–10.5px` 糊字微字級，提升繁體中文行動端閱讀清晰度。
+- **首頁與核心卡片降噪留白重排**：收斂 `HomeLiveSkyStrip`、`DailySkyRitualCard` 與 `BaziFiveSchoolAuditCard` 頂部徽章為「單一主徽章 ＋ 中點屬性列」，主卡片內距升級至 `p-5 sm:p-6`、APP 首頁區段留白拉開至 `space-y-6 sm:space-y-7`。
+- **清零全站 11 支檔案殘留投影（Zero Drop-Shadow Purity）**：移除 `ReadingLensToggle`、`PersonalDossierPanel`、`MasterOverviewPanel`、`AuspiciousTimingPage`、`CompanyNamingWorkspace`、`RunesPanel`、`TarotSpreadTable`、`CrystalBraceletStudio`、`LuopanSensorModal`、`TarotDeckPicker` 與 `CompanionDockCard` 殘留陰影，全面回歸宋式純平宣紙明度美學。
+
 ## [v12.75] - 2026-12-19 — APP 首頁即時月相倒數、90 天天象與節氣 .ics 行事曆匯出及 PWA App Badging
 - **新增 90 天天象與節氣 RFC 5545 行事曆生成器（`src/lib/utils/celestialIcsExporter.ts`）**：純前端以 `astronomy-engine` 與 `lunar-typescript` 實算即時月相、照度、月亮落座、下回新滿月倒數，並一鍵匯出未來 90 天所有新月、滿月與二十四節氣交接 `.ics` 檔（含系統原生提前提醒鬧鐘），零後端成本補齊 iOS Safari／未開推播使用者的主動觸達。
 - **升級 APP 首頁（`/home` · `AppHomeClient.tsx` + `HomeLiveSkyStrip.tsx`）**：新增《即時月相與天象節拍》卡片，直觀呈現月相、新滿月倒數與一鍵 `.ics` 匯出，並補上直達「今日定心儀軌」、「八字五派審核」、「塔羅實證牌陣」與「北歐古盧恩」的四格快速入口。

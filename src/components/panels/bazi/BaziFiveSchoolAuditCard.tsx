@@ -21,7 +21,7 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
   const report = useMemo(() => computeBaziFiveSchoolReasoning(bazi), [bazi]);
 
   return (
-    <section className="surface-card rounded-xl p-4 sm:p-5 space-y-4">
+    <section className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div className="space-y-1">
@@ -30,11 +30,11 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
               <Layers className="w-4 h-4" />
               五派流派對照 × 原局空間拓撲 × 三層置信度審核
             </span>
-            <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-bold ${tierPillClass(report.uncertainty.overallTier)}`}>
+            <span className={`text-xs px-2.5 py-0.5 rounded-lg font-bold ${tierPillClass(report.uncertainty.overallTier)}`}>
               綜合置信度：{report.uncertainty.overallTier}
             </span>
-            <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-indigo font-bold">
-              五派共識：{report.consensusElements.join("、")}
+            <span className="meta-dot-strip">
+              <span>五派共識：{report.consensusElements.join("、")}</span>
             </span>
           </div>
           <p className="text-xs text-[var(--text-muted)] leading-relaxed">
@@ -45,7 +45,7 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="text-xs px-3 py-1.5 rounded-lg pill-gold font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer self-start sm:self-center"
+          className="min-h-[40px] text-xs px-3.5 py-1.5 rounded-lg pill-gold font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer self-start sm:self-center"
         >
           {expanded ? "收合完整六維切面" : "展開五派詳解與六維切面"}
           {expanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -71,7 +71,7 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
           <div key={item.title} className="surface-elevated rounded-lg p-3 space-y-1.5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-[var(--text-main)]">{item.title}</span>
-              <span className={`text-[11px] px-2 py-0.5 rounded-full font-bold ${tierPillClass(item.data.tier)}`}>
+              <span className={`text-[11px] px-2 py-0.5 rounded-lg font-bold tabular-metrics ${tierPillClass(item.data.tier)}`}>
                 {item.data.score} 分・{item.data.tier}
               </span>
             </div>
@@ -94,7 +94,7 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
             <Compass className="w-3.5 h-3.5" />
             原局空間拓撲能量鏈（賓位年／月 → 主位日／時）
           </span>
-          <span className={`text-[11px] px-2 py-0.5 rounded-full font-bold ${tierPillClass(report.mangPaiSummary.efficiency)}`}>
+          <span className={`text-[11px] px-2 py-0.5 rounded-lg font-bold tabular-metrics ${tierPillClass(report.mangPaiSummary.efficiency)}`}>
             盲派做功效率：{report.mangPaiSummary.efficiency}
           </span>
         </div>
@@ -167,7 +167,7 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
                   </div>
                   <div className="text-[11px] tone-indigo font-semibold">{s.roleTag}</div>
                   <p className="text-[11px] leading-relaxed text-[var(--text-main)]/90">{s.verdict}</p>
-                  <div className="text-[10px] text-[var(--text-muted)]">依據：{s.basis}</div>
+                  <div className="text-[11.5px] text-[var(--text-muted)]">依據：{s.basis}</div>
                 </div>
               ))}
             </div>
@@ -183,16 +183,16 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-bold text-[var(--text-main)]">{d.domain}</span>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[10px] px-2 py-0.5 rounded-full pill-indigo font-semibold">
+                      <span className="text-[11.5px] px-2 py-0.5 rounded-full pill-indigo font-semibold">
                         {d.layer}
                       </span>
-                      <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${tierPillClass(d.confidence)}`}>
+                      <span className={`text-[11.5px] px-2 py-0.5 rounded-lg font-bold tabular-metrics ${tierPillClass(d.confidence)}`}>
                         把握度：{d.confidence}
                       </span>
                     </div>
                   </div>
                   <p className="text-xs leading-relaxed text-[var(--text-main)]/90">{d.verdict}</p>
-                  <div className="text-[10px] text-[var(--text-muted)]">推演依據：{d.evidence}</div>
+                  <div className="text-[11.5px] text-[var(--text-muted)]">推演依據：{d.evidence}</div>
                 </div>
               ))}
             </div>

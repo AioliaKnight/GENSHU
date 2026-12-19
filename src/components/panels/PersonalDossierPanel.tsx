@@ -438,7 +438,7 @@ export function PersonalDossierPanel({
                   onClick={() => setRhythmTab(tab.id)}
                   className={`px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
                     active
-                      ? "btn-imperial shadow-xs"
+                      ? "btn-imperial"
                       : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                   }`}
                 >
@@ -1018,7 +1018,7 @@ function TopicReadingCard({
                 onClick={() => setSubTab(t.id)}
                 className={`min-h-[38px] sm:min-h-0 px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer touch-manipulation ${
                   active
-                    ? "btn-imperial shadow-xs"
+                    ? "btn-imperial"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                 }`}
               >
