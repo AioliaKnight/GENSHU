@@ -4,7 +4,6 @@ import React from "react";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
 import { auditQiongtongAndDitiansui } from "@/lib/data/baziQiongtongDitiansuiDB";
 import { ProgressiveDrawer } from "@/components/common/ProgressiveDrawer";
-import { useReadingLens } from "@/components/common/ReadingLensToggle";
 import { Activity, AlertTriangle, Crosshair, Radio, ShieldCheck } from "lucide-react";
 
 /**
@@ -17,12 +16,13 @@ import { Activity, AlertTriangle, Crosshair, Radio, ShieldCheck } from "lucide-r
 export function ProSignalTelemetryDeck({
   data,
   title = "專業核帳總表",
+  forceOpen = false,
 }: {
   data: UnifiedAnalysisResponse;
   title?: string;
+  forceOpen?: boolean;
 }) {
   const { bazi, ziwei, natalChart, humanDesign, crossVerification, masterSynthesis, qimen, fengShui, annualProfection } = data;
-  const { isProFocus } = useReadingLens("both");
   const dm = bazi.dayMaster;
   const ap = masterSynthesis.annualPanorama;
   const conflict = masterSynthesis.schoolConflictReport;
@@ -149,7 +149,7 @@ export function ProSignalTelemetryDeck({
           subtitle={`太歲 ${ap?.taiSuiStatus || "平穩"} · 觸發 ${ap?.natalTriggers?.length || 0} 條 · 派系張力佇列 ${conflict?.conflicts?.length || 0} 筆`}
           badge={`${triggerCount} 筆訊號`}
           icon={<AlertTriangle className="w-4 h-4 tone-gold" />}
-          syncOpen={isProFocus}
+          syncOpen={forceOpen}
         >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
             <div className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-2">
@@ -215,7 +215,7 @@ export function ProSignalTelemetryDeck({
         subtitle={`東西綜合共振 ${crossVerification.overallResonanceScore}% · 展開檢視六大領域東均／西均、Δ 落差、σ 離散度與最強反證`}
         badge={`${crossVerification.dimensions.length} 維度明細`}
         icon={<ShieldCheck className="w-4 h-4 tone-jade" />}
-        syncOpen={isProFocus}
+        syncOpen={forceOpen}
       >
         <div className="sm:hidden text-[11px] text-[var(--text-muted)] text-right mb-1">左右滑動檢視完整訊號表</div>
         <div className="overflow-x-auto mobile-scroll-x rounded-xl border border-[var(--border-subtle)] surface-card">

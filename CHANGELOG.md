@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.80] - 2026-12-19 (`package.json` `12.1.70`)
+
+### Changed — Consolidated Redundant 3-Way Reading Lens into Unified Progressive Disclosure
+- **Overview (`MasterOverviewPanel.tsx`)**: Removed the redundant top 3-way `ReadingLensToggle` (`生活敘事 / 雙軌全覽 / 專業核帳`) that duplicated the `01 → 05` executive hub tabs; unified `01 · 白話總覽` into a single always-complete plain narrative + evidence flow and added a focused local `展開全部原典抽屜` / `收合全部原典抽屜` toggle inside `05 · 十脈訊號`.
+- **Personal Dossier, Cross-Verification & Command Palette (`PersonalDossierPanel.tsx`, `CrossVerificationPanel.tsx`, `ProSignalTelemetryDeck.tsx`, `SchoolConflictArbitrationChamber.tsx`, `CommandPalette.tsx`)**: Removed redundant 3-way lens toolbars and command items so hero headers and mobile tab toolbars stay decluttered with zero duplicate view-switching controls.
+
 ## [v12.79] - 2026-12-19 (`package.json` `12.1.69`)
 
 ### Changed — Full-Site Mobile Browsing & Touch Ergonomics Optimization

@@ -14,7 +14,6 @@ import { PaywallGate } from "@/components/common/PaywallGate";
 import { AppDialog } from "@/components/common/AppDialog";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import { SchoolConflictArbitrationChamber } from "@/components/common/SchoolConflictArbitrationChamber";
-import { ReadingLensToggle, useReadingLens } from "@/components/common/ReadingLensToggle";
 import { ProSignalTelemetryDeck } from "@/components/common/ProSignalTelemetryDeck";
 import {
   AlertTriangle,
@@ -1145,7 +1144,6 @@ export function CrossVerificationPanel({
   const [lifeBookExpanded, setLifeBookExpanded] = useState<boolean>(false);
   const [signalFilter, setSignalFilter] = useState<"all" | "strong" | "divergent">("all");
   const [auditExpanded, setAuditExpanded] = useState(false);
-  const { lens, setLens, showProSignals } = useReadingLens("both");
   const [selectedCell, setSelectedCell] = useState<{
     dimension: string;
     vote: CrossSystemVote;
@@ -1570,17 +1568,7 @@ export function CrossVerificationPanel({
               );
             })}
           </div>
-
-          <ReadingLensToggle
-            lens={lens}
-            onChange={(next) => {
-              setLens(next);
-              if (next === "pro") setDeskTab("conflicts");
-            }}
-            compact
-          />
-
-          {deskTab === "dimensions" && (
+{deskTab === "dimensions" && (
             <div className="flex items-center gap-1.5 flex-wrap">
               {(
                 [
@@ -1896,7 +1884,7 @@ export function CrossVerificationPanel({
             {data.masterSynthesis.schoolConflictReport && (
               <SchoolConflictArbitrationChamber report={data.masterSynthesis.schoolConflictReport} />
             )}
-            {showProSignals && (
+            {true && (
               <ProSignalTelemetryDeck
                 data={data}
                 title="東西十脈交叉驗證・專業訊號核帳總表"

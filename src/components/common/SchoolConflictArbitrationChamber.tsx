@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import type { SchoolConflictReport } from "@/lib/engines/schoolConflictGraphEngine";
 import { Scale, ShieldAlert, Sparkles, GitCompareArrows } from "lucide-react";
-import { useReadingLens } from "@/components/common/ReadingLensToggle";
 import { ProgressiveDrawer } from "@/components/common/ProgressiveDrawer";
 
 /**
@@ -20,7 +19,6 @@ export function SchoolConflictArbitrationChamber({
   compact?: boolean;
 }) {
   const [selectedId, setSelectedId] = useState<string>(report.conflicts[0]?.id || "");
-  const { showProSignals, isProFocus } = useReadingLens("both");
   const active =
     report.conflicts.find((c) => c.id === selectedId) || report.conflicts[0];
 
@@ -128,7 +126,7 @@ export function SchoolConflictArbitrationChamber({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[12.5px]">
           <div className="surface-elevated rounded-xl p-3.5 border-l-2 border-[var(--accent-jade)] space-y-2">
             <div className="font-bold tone-jade text-xs">{active.schoolAName}</div>
-            {showProSignals && (
+            {true && (
               <div className="text-[11px] px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-[var(--text-main)] font-medium">
                 實算依據：{active.evidenceA}
               </div>
@@ -138,7 +136,7 @@ export function SchoolConflictArbitrationChamber({
 
           <div className="surface-elevated rounded-xl p-3.5 border-l-2 border-[var(--accent-cinnabar)] space-y-2">
             <div className="font-bold tone-cinnabar text-xs">{active.schoolBName}</div>
-            {showProSignals && (
+            {true && (
               <div className="text-[11px] px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] text-[var(--text-main)] font-medium">
                 實算依據：{active.evidenceB}
               </div>
@@ -178,9 +176,9 @@ export function SchoolConflictArbitrationChamber({
             subtitle={active.realLifeFeeling}
             badge="方法論 × 體感"
             icon={<Scale className="w-4 h-4 tone-indigo" />}
-            syncOpen={isProFocus}
+            syncOpen={false}
           >
-            {!showProSignals && (
+            {false && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[11.5px]">
                 <div className="surface-card rounded-lg px-3 py-2 border border-[var(--border-subtle)] text-[var(--text-secondary)]">
                   <strong className="tone-jade mr-1">{active.schoolAName}實算：</strong>

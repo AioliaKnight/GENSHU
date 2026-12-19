@@ -18,7 +18,6 @@ import {
 import { NAV_GROUPS, type TabKey } from "@/components/layout/MobileBottomNav";
 import { BrandEmblem } from "@/components/common/BrandEmblem";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
-import { useReadingLens, type ReadingLensMode } from "@/components/common/ReadingLensToggle";
 
 interface CommandPaletteProps {
   open: boolean;
@@ -93,7 +92,6 @@ export function CommandPalette({
 }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
-  const { lens: readingLens, setLens: setReadingLens } = useReadingLens("both");
   const inputRef = useRef<HTMLInputElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -173,31 +171,6 @@ export function CommandPalette({
         },
       },
       {
-        id: "action:reading-lens",
-        group: "快捷指令・工作台操作",
-        label:
-          readingLens === "narrative"
-            ? "閱讀視角：切換至「專業訊號視角」"
-            : readingLens === "pro"
-            ? "閱讀視角：切換至「雙軌完整視角」"
-            : "閱讀視角：切換至「大眾白話故事視角」",
-        desc: "即時切換跨頁雙軌閱讀模式（白話故事／專業訊號遙測／雙軌完整）",
-        keywords: "視角 白話 故事 專業 訊號 雙軌 閱讀 lens narrative pro".toLowerCase(),
-        badge:
-          readingLens === "narrative"
-            ? "目前：白話"
-            : readingLens === "pro"
-            ? "目前：訊號"
-            : "目前：雙軌",
-        icon: Sparkles,
-        onSelect: () => {
-          const next: ReadingLensMode =
-            readingLens === "both" ? "narrative" : readingLens === "narrative" ? "pro" : "both";
-          setReadingLens(next);
-          onClose();
-        },
-      },
-      {
         id: "action:mode",
         group: "快捷指令・工作台操作",
         label: workspaceMode === "pro" ? "切換至「大眾白話探索模式」" : "切換至「專業命理師工作台」",
@@ -229,8 +202,6 @@ export function CommandPalette({
     activeTab,
     inkNightMode,
     workspaceMode,
-    readingLens,
-    setReadingLens,
     onSelectTab,
     onToggleTheme,
     onToggleWorkspaceMode,

@@ -39,7 +39,6 @@ import { HumanManualCard } from "@/components/panels/overview/HumanManualCard";
 import { PlainNarrativeCompanionCard } from "@/components/panels/overview/PlainNarrativeCompanionCard";
 import { RealLifeCalibrationCard } from "@/components/panels/overview/RealLifeCalibrationCard";
 import { SchoolConflictArbitrationChamber } from "@/components/common/SchoolConflictArbitrationChamber";
-import { ReadingLensToggle, useReadingLens } from "@/components/common/ReadingLensToggle";
 import { ProSignalTelemetryDeck } from "@/components/common/ProSignalTelemetryDeck";
 import { ProgressiveDrawer } from "@/components/common/ProgressiveDrawer";
 import { WuXingBadge, WuXingBalanceRibbon } from "@/components/common/WuXingGlazePrimitives";
@@ -181,13 +180,8 @@ export function MasterOverviewPanel({
   const syn = data.masterSynthesis;
   const ap = syn.annualPanorama;
   const [overviewTab, setOverviewTab] = useState<OverviewTabKey>("annual");
-  const { lens, setLens, showNarrative, showProSignals, isProFocus } = useReadingLens("both");
   const [execHubTab, setExecHubTab] = useState<"narrative" | "calibration" | "temporal" | "conflict" | "telemetry">("narrative");
-  const handleLensChange = (next: "narrative" | "both" | "pro") => {
-    setLens(next);
-    if (next === "pro") setExecHubTab("telemetry");
-    else if (next === "narrative") setExecHubTab("narrative");
-  };
+  const [expandAllAudit, setExpandAllAudit] = useState(false);
   const [selectedAxisKey, setSelectedAxisKey] = useState<RadarAxisItem["key"]>("timing");
   const [modalChapterIdx, setModalChapterIdx] = useState<number | null>(null);
   const [modalMonthIdx, setModalMonthIdx] = useState<number | null>(null);
@@ -346,7 +340,6 @@ export function MasterOverviewPanel({
           <EditorialTierRail
             actions={
               <>
-                <ReadingLensToggle lens={lens} onChange={handleLensChange} compact />
                 {overviewGuide}
                 {audit && (
                   <button
@@ -606,7 +599,7 @@ export function MasterOverviewPanel({
                     {activeAxis.plainReason}
                   </p>
                 )}
-                {(showProSignals || !activeAxis.plainReason) && (
+                {(activeAxis.reason || !activeAxis.plainReason) && (
                   <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
                     {activeAxis.plainReason ? `推演依據：${activeAxis.reason}` : activeAxis.reason}
                   </p>
@@ -732,16 +725,14 @@ export function MasterOverviewPanel({
             })}
           </div>
           <span className="text-[11px] text-[var(--text-muted)]">
-            {isProFocus
-              ? "專業訊號視角已啟用：優先聚焦盤面參數與離散核帳"
-              : "依 01 → 05 閱讀路徑逐步展開，單一視角零重複堆疊"}
+            {"依 01 → 05 閱讀路徑逐步展開，白話與原典分層呈現"}
           </span>
         </div>
 
         {/* HUB TAB 1: Focused 30-Second Plain Overview & Honest Verdict */}
         {execHubTab === "narrative" && (
           <div className="space-y-4">
-            {syn.plainLanguageDigest && showNarrative && (
+            {syn.plainLanguageDigest && (
               <PlainNarrativeCompanionCard
                 digest={syn.plainLanguageDigest}
                 threeYearRoadmap={syn.proStrategicDossier?.threeYearRoadmap}
@@ -916,7 +907,7 @@ export function MasterOverviewPanel({
               </div>
             )}
 
-            {syn.fourActNarrative?.everydayStory && showNarrative && (
+            {syn.fourActNarrative?.everydayStory && (
               <div className="editorial-callout callout-gold space-y-2">
                 <div className="font-serif-editorial text-sm font-bold tone-gold">
                   {syn.fourActNarrative.everydayStory.headline}
@@ -968,9 +959,22 @@ export function MasterOverviewPanel({
         {/* HUB TAB 4: Pro Signal Telemetry Deck + Ten-System Panorama Matrix & Classics */}
         {execHubTab === "telemetry" && (
           <div className="space-y-4">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <span className="text-xs text-[var(--text-muted)]">
+                彙整十脈核心訊號、流年觸發佇列與七大古籍原典核帳
+              </span>
+              <button
+                type="button"
+                onClick={() => setExpandAllAudit((v) => !v)}
+                className="text-xs px-3 py-1.5 rounded-md btn-secondary font-semibold cursor-pointer touch-manipulation"
+              >
+                {expandAllAudit ? "收合全部原典抽屜" : "展開全部原典抽屜"}
+              </button>
+            </div>
             <ProSignalTelemetryDeck
               data={data}
-              title={isProFocus ? "專業工作者訊號總控台（精準核帳模式）" : "專業核帳總表"}
+              title="十脈訊號與原典核帳總表"
+              forceOpen={expandAllAudit}
             />
       {/* 1.5 Progressive Drawer: Ten-System Panorama Matrix & Classical Books Synthesis */}
       <ProgressiveDrawer
@@ -978,7 +982,7 @@ export function MasterOverviewPanel({
         subtitle="東方五脈（八字・紫微・奇門・飛星・易經）× 西方五脈（占星・人類圖・塔羅・靈數・盧恩）與七大古籍原典直達"
         badge="10 脈 × 古籍原典"
         icon={<Layers className="w-4 h-4 tone-brand" />}
-        syncOpen={isProFocus}
+        syncOpen={expandAllAudit}
       >
       <div className="space-y-5">
         {/* 10-System Interactive Panorama Dock (East 5 × West 5) */}

@@ -7,7 +7,6 @@ import { PaywallGate } from "@/components/common/PaywallGate";
 import { AppDialog } from "@/components/common/AppDialog";
 import { MonthlyDetailModalBody } from "@/components/common/MonthlyDetailModalBody";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
-import { ReadingLensToggle, useReadingLens } from "@/components/common/ReadingLensToggle";
 import {
   Activity,
   AlertTriangle,
@@ -209,7 +208,6 @@ export function PersonalDossierPanel({
 }) {
   const prof = data.personalProfile;
   const [activeTopicKey, setActiveTopicKey] = useState<PersonalTopicReading["key"]>("personality");
-  const { lens, setLens, showNarrative, showProSignals } = useReadingLens("both");
   const [modalMonthIdx, setModalMonthIdx] = useState<number | null>(null);
   const [modalDecadeIdx, setModalDecadeIdx] = useState<number | null>(null);
   const [rhythmTab, setRhythmTab] = useState<"playbook" | "months" | "decades">("playbook");
@@ -256,7 +254,6 @@ export function PersonalDossierPanel({
         subtitle={`${userName} 的專屬個人命運深度卷宗`}
         actions={
           <div className="flex flex-wrap items-center gap-2">
-            <ReadingLensToggle lens={lens} onChange={setLens} compact />
             <button
             type="button"
             onClick={() => generateAntiqueShareCardPng(data, userName)}
@@ -392,8 +389,6 @@ export function PersonalDossierPanel({
           >
             <TopicReadingCard
               topic={activeTopic}
-              showNarrative={showNarrative}
-              showProSignals={showProSignals}
               crossAxisScore={topicCrossScore(activeTopic.key)}
               prevTopic={prevTopicItem ? { key: prevTopicItem.key, label: TOPIC_SHORT_LABELS[prevTopicItem.key] } : null}
               nextTopic={nextTopicItem ? { key: nextTopicItem.key, label: TOPIC_SHORT_LABELS[nextTopicItem.key] } : null}
@@ -404,8 +399,6 @@ export function PersonalDossierPanel({
         ) : (
           <TopicReadingCard
             topic={activeTopic}
-            showNarrative={showNarrative}
-            showProSignals={showProSignals}
             crossAxisScore={topicCrossScore(activeTopic.key)}
             prevTopic={prevTopicItem ? { key: prevTopicItem.key, label: TOPIC_SHORT_LABELS[prevTopicItem.key] } : null}
             nextTopic={nextTopicItem ? { key: nextTopicItem.key, label: TOPIC_SHORT_LABELS[nextTopicItem.key] } : null}
