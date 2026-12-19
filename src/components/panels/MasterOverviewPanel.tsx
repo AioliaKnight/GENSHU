@@ -181,7 +181,7 @@ export function MasterOverviewPanel({
   const ap = syn.annualPanorama;
   const [overviewTab, setOverviewTab] = useState<OverviewTabKey>("annual");
   const { lens, setLens, showNarrative, showProSignals, isProFocus } = useReadingLens("both");
-  const [execHubTab, setExecHubTab] = useState<"narrative" | "temporal" | "conflict" | "telemetry">("narrative");
+  const [execHubTab, setExecHubTab] = useState<"narrative" | "calibration" | "temporal" | "conflict" | "telemetry">("narrative");
   const handleLensChange = (next: "narrative" | "both" | "pro") => {
     setLens(next);
     if (next === "pro") setExecHubTab("telemetry");
@@ -645,22 +645,27 @@ export function MasterOverviewPanel({
             {([
               {
                 id: "narrative",
-                label: "敘事總斷",
+                label: "01 · 白話總覽",
                 badge: syn.fourActNarrative ? `喜用${syn.fourActNarrative.voiceElement}` : undefined,
               },
               {
+                id: "calibration",
+                label: "02 · 寫實校準",
+                badge: syn.realLifeCalibration?.lifeBaselineProfile ? "5軸" : "事件",
+              },
+              {
                 id: "temporal",
-                label: "時間縱深",
+                label: "03 · 時間縱深",
                 badge: syn.temporalLayerNarrative?.arcTag?.split(" × ")[0],
               },
               {
                 id: "conflict",
-                label: "派系仲裁",
+                label: "04 · 派系仲裁",
                 badge: syn.schoolConflictReport ? `張力 ${syn.schoolConflictReport.overallTensionIndex}` : undefined,
               },
               {
                 id: "telemetry",
-                label: "專業訊號與十脈",
+                label: "05 · 十脈訊號",
                 badge: "10脈",
               },
             ] as const).map((tab) => {
@@ -695,11 +700,11 @@ export function MasterOverviewPanel({
           <span className="text-[11px] text-[var(--text-muted)]">
             {isProFocus
               ? "專業訊號視角已啟用：優先聚焦盤面參數與離散核帳"
-              : "點選上方四個視角，依序閱讀白話敘事、時間縱深、派系仲裁與專業訊號"}
+              : "依 01 → 05 閱讀路徑逐步展開，單一視角零重複堆疊"}
           </span>
         </div>
 
-        {/* HUB TAB 1: Narrative & Honest Verdict */}
+        {/* HUB TAB 1: Focused 30-Second Plain Overview & Honest Verdict */}
         {execHubTab === "narrative" && (
           <div className="space-y-4">
             {syn.plainLanguageDigest && showNarrative && (
@@ -711,23 +716,13 @@ export function MasterOverviewPanel({
                 onJumpStrategy={() => {
                   setOverviewTab("strategy");
                   setStrategySubTab("roadmap");
+                  setTimeout(() => {
+                    document
+                      .getElementById("overview-deep-tabs")
+                      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }, 60);
                 }}
               />
-            )}
-            {syn.realLifeCalibration && showNarrative && (
-              <RealLifeCalibrationCard report={syn.realLifeCalibration} />
-            )}
-            {syn.fourActNarrative?.everydayStory && showNarrative && (
-              <div className="editorial-callout callout-gold space-y-2">
-                <div className="font-serif-editorial text-sm font-bold tone-gold">
-                  {syn.fourActNarrative.everydayStory.headline}
-                </div>
-                <div className="space-y-2 text-[13.5px] leading-[1.88] text-[var(--text-main)]/94">
-                  {syn.fourActNarrative.everydayStory.paragraphs.map((p, idx) => (
-                    <p key={idx}>{p}</p>
-                  ))}
-                </div>
-              </div>
             )}
 
             {syn.honestVerdict && (
@@ -762,33 +757,27 @@ export function MasterOverviewPanel({
               </div>
             )}
 
-            {syn.fourActNarrative && (
-              <ProgressiveDrawer
-                title={`四幕深度敘事卷宗・${syn.fourActNarrative.voiceTitle}`}
-                subtitle={`「${syn.fourActNarrative.closingMotto}」`}
-                badge={syn.fourActNarrative.architectureVariant}
-                icon={<BookOpen className="w-4 h-4 tone-brand" />}
-                defaultOpen={false}
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)] text-xs">
+              <span className="text-[var(--text-muted)]">
+                想看今年最有感的現實事件領域、人生底盤五軸與個人使用說明書？
+              </span>
+              <button
+                type="button"
+                onClick={() => setExecHubTab("calibration")}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg btn-secondary font-semibold cursor-pointer touch-manipulation"
               >
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                  {syn.fourActNarrative.acts.map((act) => (
-                    <article key={act.actNumber} className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
-                      <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded pill-brand">{act.actNumber}</span>
-                          <h4 className="font-serif-editorial text-[13px] font-bold text-[var(--text-main)]">{act.actTitle}</h4>
-                        </div>
-                        <span className="text-[10.5px] text-[var(--text-muted)]">{act.subtitle}</span>
-                      </div>
-                      <p className="text-[12.5px] leading-[1.82] text-[var(--text-main)]/92">{act.body}</p>
-                    </article>
-                  ))}
-                </div>
-                <div className="antique-frame rounded-xl px-4 py-2.5 text-[13px] font-serif-editorial font-semibold text-[var(--text-main)]">
-                  <span className="tone-brand mr-1.5">▸ 卷宗收束金句：</span>
-                  「{syn.fourActNarrative.closingMotto}」
-                </div>
-              </ProgressiveDrawer>
+                下一步：02 · 寫實校準與人生底盤
+                <ArrowRight className="w-3.5 h-3.5 tone-brand" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* HUB TAB 2: Dedicated Real-Life Calibration & Personal Manual */}
+        {execHubTab === "calibration" && (
+          <div className="space-y-4">
+            {syn.realLifeCalibration && (
+              <RealLifeCalibrationCard report={syn.realLifeCalibration} />
             )}
 
             <ProgressiveDrawer
@@ -800,6 +789,20 @@ export function MasterOverviewPanel({
             >
               <HumanManualCard data={data} userName={userName} onJumpTab={onNavigate} />
             </ProgressiveDrawer>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)] text-xs">
+              <span className="text-[var(--text-muted)]">
+                接著從「本命 × 十年大運 × 流年」三層時間縱深看長期走勢與四幕敘事
+              </span>
+              <button
+                type="button"
+                onClick={() => setExecHubTab("temporal")}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg btn-secondary font-semibold cursor-pointer touch-manipulation"
+              >
+                下一步：03 · 時間縱深與四幕敘事
+                <ArrowRight className="w-3.5 h-3.5 tone-brand" />
+              </button>
+            </div>
           </div>
         )}
 
@@ -877,6 +880,48 @@ export function MasterOverviewPanel({
                   </div>
                 </div>
               </div>
+            )}
+
+            {syn.fourActNarrative?.everydayStory && showNarrative && (
+              <div className="editorial-callout callout-gold space-y-2">
+                <div className="font-serif-editorial text-sm font-bold tone-gold">
+                  {syn.fourActNarrative.everydayStory.headline}
+                </div>
+                <div className="space-y-2 text-[13.5px] leading-[1.88] text-[var(--text-main)]/94">
+                  {syn.fourActNarrative.everydayStory.paragraphs.map((p, idx) => (
+                    <p key={idx}>{p}</p>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {syn.fourActNarrative && (
+              <ProgressiveDrawer
+                title={`四幕深度敘事卷宗・${syn.fourActNarrative.voiceTitle}`}
+                subtitle={`「${syn.fourActNarrative.closingMotto}」`}
+                badge={syn.fourActNarrative.architectureVariant}
+                icon={<BookOpen className="w-4 h-4 tone-brand" />}
+                defaultOpen={false}
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                  {syn.fourActNarrative.acts.map((act) => (
+                    <article key={act.actNumber} className="surface-card rounded-xl p-3.5 border border-[var(--border-subtle)] space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded pill-brand">{act.actNumber}</span>
+                          <h4 className="font-serif-editorial text-[13px] font-bold text-[var(--text-main)]">{act.actTitle}</h4>
+                        </div>
+                        <span className="text-[10.5px] text-[var(--text-muted)]">{act.subtitle}</span>
+                      </div>
+                      <p className="text-[12.5px] leading-[1.82] text-[var(--text-main)]/92">{act.body}</p>
+                    </article>
+                  ))}
+                </div>
+                <div className="antique-frame rounded-xl px-4 py-2.5 text-[13px] font-serif-editorial font-semibold text-[var(--text-main)]">
+                  <span className="tone-brand mr-1.5">▸ 卷宗收束金句：</span>
+                  「{syn.fourActNarrative.closingMotto}」
+                </div>
+              </ProgressiveDrawer>
             )}
           </div>
         )}
@@ -1067,8 +1112,9 @@ export function MasterOverviewPanel({
 
       {/* 2. Overview 4-Tab Master Command Bar with Framer Motion Sliding Pill */}
       <nav
+        id="overview-deep-tabs"
         aria-label="全盤總論四大視角切換"
-        className="segmented-track rounded-lg p-1 grid grid-cols-2 lg:grid-cols-4 gap-1"
+        className="segmented-track rounded-lg p-1 grid grid-cols-2 lg:grid-cols-4 gap-1 scroll-mt-20"
       >
         {OVERVIEW_TABS.map((t) => {
           const isActive = overviewTab === t.key;

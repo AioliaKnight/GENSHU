@@ -34,6 +34,22 @@ export function PlainNarrativeCompanionCard({
     digest.jargonTranslations[0];
   const displayName = userName?.trim() || "緣主";
   const dampingPct = Math.max(15, Math.min(100, Math.round(digest.pacingCalibration.dampingFactor * 100)));
+  const peakNode =
+    digest.peakTransitionYear ||
+    (threeYearRoadmap.length > 0
+      ? (() => {
+          const top = [...threeYearRoadmap].sort(
+            (a, b) => (b.eventActivationScore ?? b.kClose) - (a.eventActivationScore ?? a.kClose)
+          )[0];
+          return {
+            year: top.year,
+            ganZhi: top.ganZhi,
+            score: top.eventActivationScore ?? top.kClose,
+            badge: top.collisionBadge || top.posture,
+            plainSummary: top.plainYearStory || top.actionFocus,
+          };
+        })()
+      : undefined);
 
   return (
     <section
@@ -196,84 +212,37 @@ export function PlainNarrativeCompanionCard({
         </div>
       )}
 
-      {/* 5. Compact 3-Year Turning Point Radar Strip */}
-      {threeYearRoadmap.length > 0 && (
-        <div className="surface-elevated rounded-xl p-3.5 sm:p-4 border border-[var(--border-subtle)] space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div className="text-xs font-serif-editorial font-bold text-[var(--text-main)]">
-                近三年轉折強度雷達（哪一年最容易有大事／換軌）
-              </div>
-              <p className="text-[11px] text-[var(--text-muted)]">
-                依流年與原局逐柱碰撞強度排序，分數越高代表事件動能越明顯
-              </p>
+      {/* 5. Consolidated Peak Transition Year Spotlight (No duplicate 3-year grid; deep link to Strategy Roadmap) */}
+      {peakNode && (
+        <div className="surface-elevated rounded-xl px-3.5 py-3 border border-[var(--accent-gold)]/55 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="space-y-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="font-serif-editorial font-bold text-[var(--text-main)]">
+                近三年轉折高峰：{peakNode.year} {peakNode.ganZhi}
+              </span>
+              <span className="text-[10.5px] px-1.5 py-0.5 rounded font-mono font-bold pill-gold">
+                動能 {peakNode.score} · {peakNode.badge}
+              </span>
+              {peakNode.year === targetYear && (
+                <span className="text-[10px] px-1.5 py-0.5 rounded pill-jade font-bold">
+                  即為今年
+                </span>
+              )}
             </div>
-            {onJumpStrategy && (
-              <button
-                type="button"
-                onClick={onJumpStrategy}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg btn-secondary text-[11px] font-semibold cursor-pointer touch-manipulation"
-              >
-                看完整三年藍圖
-                <ArrowRight className="w-3 h-3" />
-              </button>
-            )}
+            <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+              {peakNode.plainSummary}
+            </p>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            {threeYearRoadmap.map((yr) => {
-              const isPeak = digest.peakTransitionYear?.year === yr.year;
-              const isCurrent = yr.year === targetYear;
-              const actScore = yr.eventActivationScore ?? yr.kClose;
-              return (
-                <div
-                  key={yr.year}
-                  className={`surface-card rounded-xl p-3 border space-y-1.5 ${
-                    isPeak
-                      ? "border-[var(--accent-gold)]"
-                      : isCurrent
-                      ? "border-[var(--accent-brand)]/50"
-                      : "border-[var(--border-subtle)]"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-1.5">
-                    <span className="font-serif-editorial font-bold text-xs text-[var(--text-main)] flex items-center gap-1.5">
-                      <span>
-                        {yr.year} {yr.ganZhi}
-                      </span>
-                      {isCurrent && (
-                        <span className="text-[9.5px] px-1.5 py-0.2 rounded pill-jade font-sans font-bold">
-                          今年
-                        </span>
-                      )}
-                    </span>
-                    <span
-                      className={`text-[10px] px-1.5 py-0.5 rounded font-mono font-bold ${
-                        isPeak ? "pill-gold" : "tag-neutral"
-                      }`}
-                    >
-                      {isPeak ? `轉折高峰 ${actScore}` : `動能 ${actScore}`}
-                    </span>
-                  </div>
-                  <div className="h-1.5 rounded-full bar-track overflow-hidden">
-                    <div
-                      className="h-full rounded-full"
-                      style={{
-                        width: `${actScore}%`,
-                        backgroundColor: isPeak ? "var(--accent-gold)" : "var(--accent-brand)",
-                      }}
-                    />
-                  </div>
-                  <div className="text-[10.5px] font-semibold tone-brand">
-                    {yr.collisionBadge || yr.posture}
-                  </div>
-                  <p className="text-[11.5px] leading-[1.7] text-[var(--text-secondary)]">
-                    {yr.plainYearStory || yr.actionFocus}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+          {onJumpStrategy && (
+            <button
+              type="button"
+              onClick={onJumpStrategy}
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg btn-secondary text-[11px] font-semibold cursor-pointer touch-manipulation shrink-0 self-start sm:self-center"
+            >
+              展開完整三年藍圖
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          )}
         </div>
       )}
     </section>

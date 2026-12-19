@@ -83,6 +83,7 @@ export function BaziPanel({
   const { dayMaster, trueSolar } = bazi;
   const activeYear = targetYear || new Date().getFullYear();
   const [studioTab, setStudioTab] = useState<StudioTabKey>("natal");
+  const [natalStage, setNatalStage] = useState<"core" | "facets" | "deep">("core");
   const [expandAllPillarShenSha, setExpandAllPillarShenSha] = useState<boolean>(false);
   const [focusedPillarIdx, setFocusedPillarIdx] = useState<number>(2); // default 日柱
   const [copiedAiPrompt, setCopiedAiPrompt] = useState<boolean>(false);
@@ -556,7 +557,9 @@ export function BaziPanel({
                   title="點擊展開大運 → 流年 → 流月三層互動推演器"
                 >
                   <GitBranch className="w-3 h-3 tone-cinnabar" />
-                  三層歲運穿透
+                  {bazi.annualTransit
+                    ? `${activeYear} ${bazi.annualTransit.ganZhi}（${bazi.annualTransit.ganTenGod}×${bazi.annualTransit.zhiTenGod} ${bazi.annualTransit.score}分）`
+                    : "三層歲運穿透"}
                 </button>
                 {bazi.daoistProfile?.boneWeight && (
                   <button
@@ -772,74 +775,62 @@ export function BaziPanel({
             transition={{ duration: 0.22, ease: "easeOut" }}
             className="space-y-6"
           >
-            {/* 3.0 Compact Vernacular Quick-Scan Strip for BaZi Beginners & Power Users */}
-            <section
-              aria-label="八字原局白話速覽"
-              className="surface-card rounded-xl p-3.5 sm:p-4 border border-[var(--border-subtle)] grid grid-cols-1 md:grid-cols-3 gap-3"
+            {/* 3.0 Guided 3-Stage Natal Sub-Navigator (Eliminates 10-Section Vertical Overload) */}
+            <div
+              role="tablist"
+              aria-label="本命原局三階段閱讀路徑"
+              className="segmented-track rounded-xl p-1 grid grid-cols-1 sm:grid-cols-3 gap-1 text-xs"
             >
-              <div className="surface-elevated rounded-lg p-3 border border-[var(--border-subtle)] space-y-1">
-                <div className="text-[10.5px] font-bold uppercase tracking-wider tone-cinnabar">
-                  01 · 日主與格局畫像
-                </div>
-                <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
-                  {dayMaster.gan}{dayMaster.element}日主 · {dayMaster.strengthLabel}（{strengthScore}分）
-                </div>
-                <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
-                  {strengthScore >= 52
-                    ? `原局【${dayMaster.patternName}】底氣偏實，適合自主定調、主動開拓與承擔主責。`
-                    : `原局【${dayMaster.patternName}】細膩靈活，最擅長借力團隊、工具與制度放大產出。`}
-                </p>
-              </div>
+              {(
+                [
+                  {
+                    key: "core",
+                    label: "01 · 四柱排盤與用神總覽",
+                    sub: "原局四柱・合沖刑害・五階用神・直斷避雷",
+                  },
+                  {
+                    key: "facets",
+                    label: "02 · 十神・感情・六大面向",
+                    sub: "心神能量・夫妻良緣・生財模型・六面向評析",
+                  },
+                  {
+                    key: "deep",
+                    label: "03 · 古法機制・神煞・三典原典",
+                    sub: "流派機制・56神煞・窮通／三命／滴天髓",
+                  },
+                ] as const
+              ).map((st) => {
+                const isActive = natalStage === st.key;
+                return (
+                  <button
+                    key={st.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setNatalStage(st.key)}
+                    className={`rounded-lg px-3 py-2 text-left transition-colors cursor-pointer touch-manipulation ${
+                      isActive
+                        ? "btn-imperial"
+                        : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    <span className="block font-serif-editorial font-bold text-xs leading-tight">
+                      {st.label}
+                    </span>
+                    <span
+                      className={`block text-[10px] mt-0.5 truncate ${
+                        isActive ? "opacity-90" : "opacity-75"
+                      }`}
+                    >
+                      {st.sub}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
 
-              <div className="surface-elevated rounded-lg p-3 border border-[var(--border-subtle)] flex flex-col justify-between gap-1.5">
-                <div className="space-y-1">
-                  <div className="text-[10.5px] font-bold uppercase tracking-wider tone-jade">
-                    02 · 喜用與通關日常錨點
-                  </div>
-                  <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
-                    補【{dayMaster.xiYong.join("・")}】 · 通關藥引【{activeBridgeEl}】
-                  </div>
-                  <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
-                    避開忌神【{dayMaster.jiShen.join("・")}】過載節奏，把環境與賽道對齊喜用五行最省力。
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setStudioTab("wuxing")}
-                  className="self-start text-[11px] font-semibold tone-brand hover:underline inline-flex items-center gap-1 cursor-pointer"
-                >
-                  看五行通關與養生羅盤
-                  <ArrowRight className="w-3 h-3" />
-                </button>
-              </div>
-
-              <div className="surface-elevated rounded-lg p-3 border border-[var(--border-subtle)] flex flex-col justify-between gap-1.5">
-                <div className="space-y-1">
-                  <div className="text-[10.5px] font-bold uppercase tracking-wider tone-gold">
-                    03 · {activeYear} 流年歲運脈動
-                  </div>
-                  <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
-                    {bazi.annualTransit
-                      ? `${bazi.annualTransit.ganZhi}（${bazi.annualTransit.ganTenGod}×${bazi.annualTransit.zhiTenGod}）· ${bazi.annualTransit.score}分`
-                      : `${activeYear} 流年推演就緒`}
-                  </div>
-                  <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
-                    {bazi.annualTransit
-                      ? `年度判定「${bazi.annualTransit.favorability}」，建議對照十二流月高峰與守成窗安排重事。`
-                      : "點開大運流年頁籤查看逐年與十二流月強弱節奏。"}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setStudioTab("classics_dayun")}
-                  className="self-start text-[11px] font-semibold tone-brand hover:underline inline-flex items-center gap-1 cursor-pointer"
-                >
-                  展開大運流年與原典批註
-                  <ArrowRight className="w-3 h-3" />
-                </button>
-              </div>
-            </section>
-
+            {natalStage === "core" && (
+              <div className="space-y-6">
             {bazi.siheAudit && <BaziSiheAuditCard sihe={bazi.siheAudit} />}
             <BaziInteractionsCard bazi={bazi} />
             {/* 3A. Master Classical Four-Pillar Table (Default) ↔ Detailed Cards Toggle */}
@@ -904,6 +895,173 @@ export function BaziPanel({
               </section>
             )}
 
+            {/* 3B-1.5. 5-Step Auditable YongShen Arbitration Tree (R-01 ~ R-05) & WuXing Lifestyle Guide */}
+            <BaziYongShenTreeCard bazi={bazi} bridgeElement={activeBridgeEl} />
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)] text-xs">
+                  <span className="text-[var(--text-muted)]">
+                    看完四柱結構與用神決策後，接著檢視十神心性、伴侶氣質、生財模型與六大面向評析
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setNatalStage("facets")}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg btn-secondary font-semibold cursor-pointer touch-manipulation"
+                  >
+                    下一步：02 · 十神・感情・六大面向
+                    <ArrowRight className="w-3.5 h-3.5 tone-brand" />
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {natalStage === "facets" && (
+              <div className="space-y-6">
+            {/* 3C + 3C.2 + 3D: Five Ten-God Cluster, Spouse Palace & Monetization, Six-Facet Deep Commentary */}
+            <BaziTenGodAndFacetsSection bazi={bazi} />
+
+            {/* 3B.0 Month Commander (人元司令分野) × Pattern Integrity & Classical Combinations */}
+            {(bazi.monthCommander || bazi.patternAudit || (bazi.classicalCombos && bazi.classicalCombos.length > 0)) && (
+              <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                {/* Left: Month Commander + Day Pillar NaYin Essence */}
+                <div className="lg:col-span-5 surface-card rounded-xl p-4 sm:p-5 space-y-3.5 border border-[var(--border-subtle)]">
+                  {bazi.monthCommander && (
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
+                          <Compass className="w-4 h-4 tone-gold" />
+                          《淵海子平》人元司令分野
+                        </h3>
+                        <span className="text-[10.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
+                          {bazi.monthCommander.jieName}後第 {bazi.monthCommander.daysAfterJie} 日
+                        </span>
+                      </div>
+                      <div className="surface-elevated rounded-xl p-3 space-y-1.5 border border-[var(--border-subtle)]/80">
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <span className="text-xs font-bold text-[var(--text-main)]">
+                            當令用事人元：
+                            <span className={`ml-1 px-2 py-0.5 rounded font-bold ${EL_COLOR[bazi.monthCommander.commanderElement]}`}>
+                              {bazi.monthCommander.commanderStem}{bazi.monthCommander.commanderElement}（{bazi.monthCommander.commanderTenGod}）
+                            </span>
+                          </span>
+                          <span className="text-[10.5px] text-[var(--text-muted)] font-semibold">
+                            {bazi.monthCommander.commanderRole}司權
+                          </span>
+                        </div>
+                        <div className="text-[10.5px] font-mono text-[var(--text-muted)]">
+                          {bazi.monthCommander.monthBranch}月分野：{bazi.monthCommander.scheduleSummary}
+                        </div>
+                        <p className="text-xs leading-relaxed text-[var(--text-main)]/90">
+                          {bazi.monthCommander.note}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
+                  {bazi.dayNaYinDetail && (
+                    <div className="surface-elevated rounded-xl p-3 space-y-1 border-l-2 border-[var(--accent-gold)] text-xs">
+                      <div className="flex items-center justify-between gap-2">
+                        <strong className="font-serif-editorial text-sm tone-gold">
+                          日柱納音精義：{bazi.dayNaYinDetail.name}
+                        </strong>
+                        <span className={`text-[10px] px-2 py-0.5 rounded font-bold ${EL_COLOR[bazi.dayNaYinDetail.element]}`}>
+                          {bazi.dayNaYinDetail.imagery}
+                        </span>
+                      </div>
+                      <p className="text-[var(--text-main)]/90 leading-relaxed">{bazi.dayNaYinDetail.trait}</p>
+                    </div>
+                  )}
+                </div>
+
+                {/* Right: Pattern Integrity Audit + Classical Ten-God Combinations */}
+                <div className="lg:col-span-7 surface-card rounded-xl p-4 sm:p-5 space-y-3.5 border border-[var(--border-subtle)]">
+                  {bazi.patternAudit && (
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
+                          <BookOpen className="w-4 h-4 tone-cinnabar" />
+                          《子平真詮》格局成敗與相神救應（{bazi.patternAudit.patternName}）
+                        </h3>
+                        <span
+                          className={`text-[11px] px-2.5 py-0.5 rounded-full font-bold ${
+                            bazi.patternAudit.grade === "清純成格"
+                              ? "pill-jade"
+                              : bazi.patternAudit.grade === "成格帶救"
+                              ? "pill-gold"
+                              : "pill-cinnabar"
+                          }`}
+                        >
+                          {bazi.patternAudit.grade}
+                        </span>
+                      </div>
+                      <div className="surface-elevated rounded-xl p-3 space-y-1.5 text-xs">
+                        <div className="text-[11px] text-[var(--text-muted)] italic">
+                          {bazi.patternAudit.classicalQuote}
+                        </div>
+                        <p className="leading-relaxed text-[var(--text-main)]/92">
+                          <strong className="tone-gold">核心相神【{bazi.patternAudit.xiangShen}】：</strong>
+                          {bazi.patternAudit.verdict}
+                        </p>
+                        <div className="text-[11px] px-2.5 py-1.5 rounded-lg pill-jade font-medium">
+                          ▸ 破局／成格建議：{bazi.patternAudit.actionGuide}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {bazi.classicalCombos && bazi.classicalCombos.length > 0 && (
+                    <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)]">
+                      <div className="text-xs font-bold text-[var(--text-muted)] flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5 tone-gold" />
+                        原局檢出經典十神與氣象組合（共 {bazi.classicalCombos.length} 項）
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                        {bazi.classicalCombos.map((cb) => (
+                          <div key={cb.name} className="surface-elevated rounded-xl p-3 space-y-1 text-xs border border-[var(--border-subtle)]/70">
+                            <div className="flex items-center justify-between gap-1.5 flex-wrap">
+                              <span className="font-serif-editorial font-bold text-[13px] text-[var(--text-main)]">
+                                {cb.name}
+                              </span>
+                              <span
+                                className={`text-[10.5px] px-1.5 py-0.5 rounded font-bold ${
+                                  cb.polarity === "上吉格局"
+                                    ? "pill-jade"
+                                    : cb.polarity === "雙面張力"
+                                    ? "pill-gold"
+                                    : "pill-cinnabar"
+                                }`}
+                              >
+                                {cb.polarity}
+                              </span>
+                            </div>
+                            <p className="text-[11px] text-[var(--text-main)]/90 leading-relaxed">{cb.modernInsight}</p>
+                            <div className="text-[10.5px] text-[var(--text-muted)]">實戰：{cb.remedy}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </section>
+            )}
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)] text-xs">
+                  <span className="text-[var(--text-muted)]">
+                    想進一步查閱古法結構機制、56 神煞全典與《窮通／三命／滴天髓》原典？
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setNatalStage("deep")}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg btn-secondary font-semibold cursor-pointer touch-manipulation"
+                  >
+                    下一步：03 · 古法機制・神煞・三典原典
+                    <ArrowRight className="w-3.5 h-3.5 tone-brand" />
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {natalStage === "deep" && (
+              <div className="space-y-6">
             {/* 3A.6 Classical Structural Mechanisms & School-Divergence Transparency */}
             {(classicalMechanisms.mechanisms.length > 0 || classicalMechanisms.boundaryAdvisories.length > 0 || classicalMechanisms.stemCombineAudits.length > 0 || classicalMechanisms.branchClashMitigations.length > 0) && (
               <section className="surface-card rounded-xl p-4 sm:p-5 space-y-3.5 border border-[var(--accent-gold)]/28">
@@ -1045,131 +1203,6 @@ export function BaziPanel({
                 <p className="text-[11.5px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]/70">
                   {classicalMechanisms.closing}
                 </p>
-              </section>
-            )}
-
-            {/* 3B.0 Month Commander (人元司令分野) × Pattern Integrity & Classical Combinations */}
-            {(bazi.monthCommander || bazi.patternAudit || (bazi.classicalCombos && bazi.classicalCombos.length > 0)) && (
-              <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-                {/* Left: Month Commander + Day Pillar NaYin Essence */}
-                <div className="lg:col-span-5 surface-card rounded-xl p-4 sm:p-5 space-y-3.5 border border-[var(--border-subtle)]">
-                  {bazi.monthCommander && (
-                    <div className="space-y-2.5">
-                      <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
-                          <Compass className="w-4 h-4 tone-gold" />
-                          《淵海子平》人元司令分野
-                        </h3>
-                        <span className="text-[10.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
-                          {bazi.monthCommander.jieName}後第 {bazi.monthCommander.daysAfterJie} 日
-                        </span>
-                      </div>
-                      <div className="surface-elevated rounded-xl p-3 space-y-1.5 border border-[var(--border-subtle)]/80">
-                        <div className="flex items-center justify-between gap-2 flex-wrap">
-                          <span className="text-xs font-bold text-[var(--text-main)]">
-                            當令用事人元：
-                            <span className={`ml-1 px-2 py-0.5 rounded font-bold ${EL_COLOR[bazi.monthCommander.commanderElement]}`}>
-                              {bazi.monthCommander.commanderStem}{bazi.monthCommander.commanderElement}（{bazi.monthCommander.commanderTenGod}）
-                            </span>
-                          </span>
-                          <span className="text-[10.5px] text-[var(--text-muted)] font-semibold">
-                            {bazi.monthCommander.commanderRole}司權
-                          </span>
-                        </div>
-                        <div className="text-[10.5px] font-mono text-[var(--text-muted)]">
-                          {bazi.monthCommander.monthBranch}月分野：{bazi.monthCommander.scheduleSummary}
-                        </div>
-                        <p className="text-xs leading-relaxed text-[var(--text-main)]/90">
-                          {bazi.monthCommander.note}
-                        </p>
-                      </div>
-                    </div>
-                  )}
-
-                  {bazi.dayNaYinDetail && (
-                    <div className="surface-elevated rounded-xl p-3 space-y-1 border-l-2 border-[var(--accent-gold)] text-xs">
-                      <div className="flex items-center justify-between gap-2">
-                        <strong className="font-serif-editorial text-sm tone-gold">
-                          日柱納音精義：{bazi.dayNaYinDetail.name}
-                        </strong>
-                        <span className={`text-[10px] px-2 py-0.5 rounded font-bold ${EL_COLOR[bazi.dayNaYinDetail.element]}`}>
-                          {bazi.dayNaYinDetail.imagery}
-                        </span>
-                      </div>
-                      <p className="text-[var(--text-main)]/90 leading-relaxed">{bazi.dayNaYinDetail.trait}</p>
-                    </div>
-                  )}
-                </div>
-
-                {/* Right: Pattern Integrity Audit + Classical Ten-God Combinations */}
-                <div className="lg:col-span-7 surface-card rounded-xl p-4 sm:p-5 space-y-3.5 border border-[var(--border-subtle)]">
-                  {bazi.patternAudit && (
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <h3 className="font-serif-editorial font-bold text-sm sm:text-base flex items-center gap-2">
-                          <BookOpen className="w-4 h-4 tone-cinnabar" />
-                          《子平真詮》格局成敗與相神救應（{bazi.patternAudit.patternName}）
-                        </h3>
-                        <span
-                          className={`text-[11px] px-2.5 py-0.5 rounded-full font-bold ${
-                            bazi.patternAudit.grade === "清純成格"
-                              ? "pill-jade"
-                              : bazi.patternAudit.grade === "成格帶救"
-                              ? "pill-gold"
-                              : "pill-cinnabar"
-                          }`}
-                        >
-                          {bazi.patternAudit.grade}
-                        </span>
-                      </div>
-                      <div className="surface-elevated rounded-xl p-3 space-y-1.5 text-xs">
-                        <div className="text-[11px] text-[var(--text-muted)] italic">
-                          {bazi.patternAudit.classicalQuote}
-                        </div>
-                        <p className="leading-relaxed text-[var(--text-main)]/92">
-                          <strong className="tone-gold">核心相神【{bazi.patternAudit.xiangShen}】：</strong>
-                          {bazi.patternAudit.verdict}
-                        </p>
-                        <div className="text-[11px] px-2.5 py-1.5 rounded-lg pill-jade font-medium">
-                          ▸ 破局／成格建議：{bazi.patternAudit.actionGuide}
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {bazi.classicalCombos && bazi.classicalCombos.length > 0 && (
-                    <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)]">
-                      <div className="text-xs font-bold text-[var(--text-muted)] flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 tone-gold" />
-                        原局檢出經典十神與氣象組合（共 {bazi.classicalCombos.length} 項）
-                      </div>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                        {bazi.classicalCombos.map((cb) => (
-                          <div key={cb.name} className="surface-elevated rounded-xl p-3 space-y-1 text-xs border border-[var(--border-subtle)]/70">
-                            <div className="flex items-center justify-between gap-1.5 flex-wrap">
-                              <span className="font-serif-editorial font-bold text-[13px] text-[var(--text-main)]">
-                                {cb.name}
-                              </span>
-                              <span
-                                className={`text-[10.5px] px-1.5 py-0.5 rounded font-bold ${
-                                  cb.polarity === "上吉格局"
-                                    ? "pill-jade"
-                                    : cb.polarity === "雙面張力"
-                                    ? "pill-gold"
-                                    : "pill-cinnabar"
-                                }`}
-                              >
-                                {cb.polarity}
-                              </span>
-                            </div>
-                            <p className="text-[11px] text-[var(--text-main)]/90 leading-relaxed">{cb.modernInsight}</p>
-                            <div className="text-[10.5px] text-[var(--text-muted)]">實戰：{cb.remedy}</div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
               </section>
             )}
 
@@ -1396,9 +1429,6 @@ export function BaziPanel({
               </div>
             </section>
 
-            {/* 3B-1.5. 5-Step Auditable YongShen Arbitration Tree (R-01 ~ R-05) & WuXing Lifestyle Guide */}
-            <BaziYongShenTreeCard bazi={bazi} bridgeElement={activeBridgeEl} />
-
             {/* 3B-2. Interactive 56-Star BaZi ShenSha Encyclopedia & Dialectical Canon Decoder */}
             <div id="bazi-shensha-encyclopedia" className="scroll-mt-20">
               <BaziShenShaExplorer
@@ -1411,11 +1441,10 @@ export function BaziPanel({
               />
             </div>
 
-            {/* 3C + 3C.2 + 3D: Five Ten-God Cluster, Spouse Palace & Monetization, Six-Facet Deep Commentary */}
-            <BaziTenGodAndFacetsSection bazi={bazi} />
-
             {/* Classical Books 3-Tab Interactive Reader: 《窮通寶鑑》120 調候 × 《三命通會》120 論日時 × 《滴天髓》十干真義 */}
             <BaziClassicalBooksCard bazi={bazi} />
+              </div>
+            )}
           </m.div>
         )}
 
