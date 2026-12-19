@@ -101,8 +101,7 @@ export function resolvePositionArchetype(
   if (spreadId === "choice_two") {
     if (positionIndex === 1) return "present_core";
     if (positionIndex === 2 || positionIndex === 3) return "option_path";
-    if (positionIndex === 4) return "hidden_variable";
-    return "final_advice";
+    return "future_trend";
   }
 
   if (spreadId === "career_wealth") {
@@ -1262,12 +1261,18 @@ function buildAxisContextNote(
   }
 
   if (spreadId === "choice_two" && allCards.length >= 5) {
-    const core = allCards[0];
+    const [core, aProc, bProc, aOut, bOut] = allCards;
     if (card.positionIndex === 2) {
-      return `路徑 A 對照：從核心現況【${core.name}】出發，可與選項 B【${allCards[2].name}】直接比較投入產出與順手度。`;
+      return `V 字左軌中段：由起點現況【${core.name}】往選項 A 結果【${aOut.name}】推進的必經過程，可與選項 B 過程【${bProc.name}】並排比較體感與代價。`;
     }
     if (card.positionIndex === 3) {
-      return `路徑 B 對照：從核心現況【${core.name}】出發，與選項 A【${allCards[1].name}】形成雙軌對照。`;
+      return `V 字右軌中段：由起點現況【${core.name}】往選項 B 結果【${bOut.name}】推進的必經過程，與選項 A 過程【${aProc.name}】形成雙軌對照。`;
+    }
+    if (card.positionIndex === 4) {
+      return `V 字左軌頂端：承接選項 A 過程【${aProc.name}】後的最終落點，直接與右翼選項 B 結果【${bOut.name}】比對長期收穫。`;
+    }
+    if (card.positionIndex === 5) {
+      return `V 字右軌頂端：承接選項 B 過程【${bProc.name}】後的最終落點，直接與左翼選項 A 結果【${aOut.name}】比對長期收穫。`;
     }
   }
 
@@ -1507,23 +1512,23 @@ export function buildFullSpreadReading(
       }
     );
   } else if (spreadId === "choice_two" && cards.length >= 5) {
-    spreadArchitectureTitle = "二選一抉擇陣・雙路徑權衡與定調解盤";
-    const [core, optA, optB, hidden, advice] = cards;
+    spreadArchitectureTitle = "二選一 V 字雙軌陣・過程與結果完整對照解盤";
+    const [core, aProc, bProc, aOut, bOut] = cards;
     structuralSections.push(
       {
-        title: "起點立場與 A / B 雙路徑對照",
-        badge: "雙軌比較",
-        cardRefs: [cardTag(core), cardTag(optA), cardTag(optB)],
+        title: "左軌・選項 A 完整走勢（#1 現況 → #2 過程 → #4 結果）",
+        badge: "選項 A 路徑",
+        cardRefs: [cardTag(core), cardTag(aProc), cardTag(aOut)],
         narrative: cleanPunctuation(
-          `站在核心現況${cardPhrase(core)}（${kwBrief(core)}）的起點向外看：選項 A 呈現${cardPhrase(optA)}（${kwBrief(optA)}），選項 B 則展開為${cardPhrase(optB)}（${kwBrief(optB)}）。兩條路的氣質與代價截然不同，先對照哪一邊更貼合你現階段的真實籌碼。`
+          `從底部現況${cardPhrase(core)}（${kwBrief(core)}）出發走進選項 A：過程位呈現${cardPhrase(aProc)}（${kwBrief(aProc)}），代表你將先面對這樣的節奏與考驗；走到底端後，選項 A 結果落在${cardPhrase(aOut)}（${kwBrief(aOut)}）。`
         ),
       },
       {
-        title: "隱藏變數校驗與最終決策錨點",
-        badge: "拍板準則",
-        cardRefs: [cardTag(hidden), cardTag(advice)],
+        title: "右軌・選項 B 完整走勢（#1 現況 → #3 過程 → #5 結果）",
+        badge: "選項 B 路徑",
+        cardRefs: [cardTag(core), cardTag(bProc), cardTag(bOut)],
         narrative: cleanPunctuation(
-          `拍板前務必把盲點位${cardPhrase(hidden)}（${kwBrief(hidden)}）納入計算，避免漏算檯面下的關鍵變數；最終建議位${cardPhrase(advice)}給出定調原則——以「${kwBrief(advice)}」作為篩選標準，就能在兩難中做出最不後悔的決定。`
+          `同樣從現況${cardPhrase(core)}改走選項 B：過程位呈現${cardPhrase(bProc)}（${kwBrief(bProc)}），與選項 A 的體感明顯不同；最終選項 B 結果指向${cardPhrase(bOut)}（${kwBrief(bOut)}）。並排比較兩邊的「過程代價」與「結果收穫」，就能清楚看出哪條路更符合你此刻要的目標。`
         ),
       }
     );

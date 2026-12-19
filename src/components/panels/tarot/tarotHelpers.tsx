@@ -211,8 +211,8 @@ export const SPREAD_USAGE_GUIDES: Record<TarotSpreadId, SpreadUsageGuide> = {
   },
   choice_two: {
     bestFor: "在兩件事之間猶豫不決（例如留任或轉職、做或不做）時專用。",
-    readOrderTip: "先在心裡定好哪個是 A、哪個是 B，抽完系統會自動幫兩邊評分對照。",
-    layoutBadge: "雙路徑對照",
+    readOrderTip: "抽牌前先鎖定選項 A 與 B，抽完會排成經典 V 字：底中 #1 現況，左翼 #2 A過程 → #4 A結果，右翼 #3 B過程 → #5 B結果。",
+    layoutBadge: "V 字型雙軌",
   },
   love_bond: {
     bestFor: "專門用來檢視曖昧、交往、婚姻或重要夥伴之間的雙向互動。",
@@ -302,10 +302,12 @@ export function SpreadMiniDiagram({
   }
   if (id === "choice_two") {
     return (
-      <div className="flex items-end justify-center gap-1 h-6">
-        <span className={`w-2.5 h-4 -rotate-12 ${cardCls}`} />
-        <span className={`w-2.5 h-4 -translate-y-1 ${cardCls}`} />
-        <span className={`w-2.5 h-4 rotate-12 ${cardCls}`} />
+      <div className="relative w-8 h-6 flex items-end justify-center">
+        <span className={`w-1.5 h-2.5 absolute left-0 top-0 ${cardCls}`} />
+        <span className={`w-1.5 h-2.5 absolute left-1.5 top-2 ${cardCls}`} />
+        <span className={`w-1.5 h-2.5 ${cardCls}`} />
+        <span className={`w-1.5 h-2.5 absolute right-1.5 top-2 ${cardCls}`} />
+        <span className={`w-1.5 h-2.5 absolute right-0 top-0 ${cardCls}`} />
       </div>
     );
   }

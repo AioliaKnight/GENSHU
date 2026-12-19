@@ -410,89 +410,97 @@ export function TarotSpreadTable({
   const renderAuthenticSpreadStage = () => {
     const smCardW = "w-[104px] sm:w-[140px] md:w-[152px]";
 
-    // 1. Two-Choice Spread (5 cards) — Authentic V-Fork Dual-Path Formation
-    // Top: #5 最終建議 | Middle: #2 選項 A (left) · #4 隱藏變數 (center) · #3 選項 B (right) | Bottom: #1 核心現況
+    // 1. Two-Choice Spread (5 cards) — Authentic Open V-Shape Formation (經典 V 字型雙軌)
+    // Top outer tips: #4 選項 A 結果 (left) & #5 選項 B 結果 (right)
+    // Mid inner arms: #2 選項 A 過程 (left) & #3 選項 B 過程 (right)
+    // Bottom center apex: #1 現況核心
     if (result.spreadId === "choice_two" && result.cards.length >= 5) {
+      const mA = result.question.match(/選項\s*A[（(「]([^）)」]+)[）)」]/);
+      const mB = result.question.match(/選項\s*B[（(「]([^）)」]+)[）)」]/);
+      const optATitle = mA?.[1] ? `選項 A：${mA[1]}` : "左翼・選項 A 路徑";
+      const optBTitle = mB?.[1] ? `選項 B：${mB[1]}` : "右翼・選項 B 路徑";
+      const vCardW = "w-[116px] sm:w-[132px] md:w-[144px]";
+
       return (
         <div className="space-y-4">
-          <div className="relative max-w-[660px] mx-auto py-2">
-            {/* Subtle V-Fork & Convergence SVG Lines */}
+          <div className="flex items-center justify-between gap-2 max-w-[760px] mx-auto px-2 text-[11px] font-bold">
+            <span className="px-2.5 py-1 rounded-full pill-cinnabar truncate max-w-[46%]">
+              ↖ {optATitle}
+            </span>
+            <span className="px-2.5 py-1 rounded-full pill-indigo truncate max-w-[46%]">
+              {optBTitle} ↗
+            </span>
+          </div>
+
+          <div className="hidden sm:block relative max-w-[780px] mx-auto py-1">
             <svg
               aria-hidden="true"
-              viewBox="0 0 600 420"
+              viewBox="0 0 760 460"
               preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-0 w-full h-full opacity-40"
+              className="pointer-events-none absolute inset-0 w-full h-full opacity-45"
             >
-              <line
-                x1="300"
-                y1="340"
-                x2="115"
-                y2="210"
+              <polyline
+                points="380,385 240,235 90,85"
+                fill="none"
                 stroke="var(--accent-cinnabar)"
-                strokeWidth="1.5"
-                strokeDasharray="5 5"
+                strokeWidth="2"
+                strokeDasharray="6 5"
               />
-              <line
-                x1="300"
-                y1="340"
-                x2="485"
-                y2="210"
+              <polyline
+                points="380,385 520,235 670,85"
+                fill="none"
                 stroke="var(--accent-indigo)"
-                strokeWidth="1.5"
-                strokeDasharray="5 5"
-              />
-              <line
-                x1="115"
-                y1="210"
-                x2="300"
-                y2="80"
-                stroke="var(--accent-gold)"
-                strokeWidth="1.2"
-                strokeDasharray="4 4"
-              />
-              <line
-                x1="485"
-                y1="210"
-                x2="300"
-                y2="80"
-                stroke="var(--accent-gold)"
-                strokeWidth="1.2"
-                strokeDasharray="4 4"
+                strokeWidth="2"
+                strokeDasharray="6 5"
               />
             </svg>
-            <div className="relative grid grid-cols-3 gap-2 sm:gap-4 items-start justify-items-center">
-              <div className="col-start-2 row-start-1 flex justify-center">
-                {renderMainCard(4, smCardW, {
-                  text: "最終定調",
-                  toneClass: "pill-gold",
-                })}
-              </div>
-              <div className="col-start-1 row-start-2 flex justify-center">
-                {renderMainCard(1, smCardW, {
-                  text: "路徑 A",
+
+            <div className="relative space-y-3">
+              <div className="flex items-start justify-between px-2">
+                {renderMainCard(3, vCardW, {
+                  text: "路徑 A・結果",
                   toneClass: "pill-cinnabar",
                 })}
-              </div>
-              <div className="col-start-2 row-start-2 flex justify-center">
-                {renderMainCard(3, smCardW, {
-                  text: "中軸盲點",
-                  toneClass: "surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)]",
-                })}
-              </div>
-              <div className="col-start-3 row-start-2 flex justify-center">
-                {renderMainCard(2, smCardW, {
-                  text: "路徑 B",
+                {renderMainCard(4, vCardW, {
+                  text: "路徑 B・結果",
                   toneClass: "pill-indigo",
                 })}
               </div>
-              <div className="col-start-2 row-start-3 flex justify-center">
-                {renderMainCard(0, smCardW, {
-                  text: "分岔起點",
+
+              <div className="flex items-start justify-between px-14 md:px-24">
+                {renderMainCard(1, vCardW, {
+                  text: "路徑 A・過程",
+                  toneClass: "pill-cinnabar",
+                })}
+                {renderMainCard(2, vCardW, {
+                  text: "路徑 B・過程",
+                  toneClass: "pill-indigo",
+                })}
+              </div>
+
+              <div className="flex justify-center">
+                {renderMainCard(0, vCardW, {
+                  text: "V 字起點・現況",
                   toneClass: "pill-jade",
                 })}
               </div>
             </div>
           </div>
+
+          <div className="sm:hidden space-y-3 max-w-[360px] mx-auto">
+            <div className="grid grid-cols-2 gap-3 justify-items-center">
+              {renderMainCard(3, "w-[132px]", { text: "路徑 A・結果", toneClass: "pill-cinnabar" })}
+              {renderMainCard(4, "w-[132px]", { text: "路徑 B・結果", toneClass: "pill-indigo" })}
+            </div>
+            <div className="grid grid-cols-2 gap-3 justify-items-center px-4">
+              {renderMainCard(1, "w-[126px]", { text: "路徑 A・過程", toneClass: "pill-cinnabar" })}
+              {renderMainCard(2, "w-[126px]", { text: "路徑 B・過程", toneClass: "pill-indigo" })}
+            </div>
+            <div className="flex justify-center">
+              {renderMainCard(0, "w-[132px]", { text: "V 字起點・現況", toneClass: "pill-jade" })}
+            </div>
+          </div>
+
           {renderClarifierCardsAndSlot(false)}
         </div>
       );

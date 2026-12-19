@@ -103,6 +103,16 @@ export function TarotRitualStage({
   const [showAllSlots, setShowAllSlots] = useState(false);
   const [questionTab, setQuestionTab] = useState<TarotQuestionCategoryId>("recommended");
   const [isCustomEditing, setIsCustomEditing] = useState(false);
+  const [choiceOptA, setChoiceOptA] = useState("留在現狀穩健發展");
+  const [choiceOptB, setChoiceOptB] = useState("跳槽轉型迎接新機會");
+
+  const applyChoiceOptions = (nextA: string, nextB: string) => {
+    setChoiceOptA(nextA);
+    setChoiceOptB(nextB);
+    const aTxt = nextA.trim() || "方案 A";
+    const bTxt = nextB.trim() || "方案 B";
+    onChangeQuestion(`選項 A（${aTxt}）與選項 B（${bTxt}）各自的過程與結果怎麼選？`);
+  };
 
   const smartSpreadRec = useMemo(() => recommendTarotSpread(question), [question]);
   const questionReframe = useMemo(() => reframeTarotQuestion(question), [question]);
@@ -505,6 +515,61 @@ export function TarotRitualStage({
             })}
           </div>
         </div>
+
+        {/* Pre-Draw Option A / Option B Lock Box (Authentic Two-Choice Practice!) */}
+        {spreadId === "choice_two" && (
+          <div className="rounded-xl p-3.5 surface-elevated border border-[var(--accent-gold)]/45 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-bold tone-gold">
+                抽牌前先鎖定選項 A 與選項 B（避免抽完反悔對調）
+              </span>
+              <div className="flex flex-wrap gap-1">
+                {(
+                  [
+                    ["留在現職", "跳槽轉型"],
+                    ["主動表態", "先觀望等待"],
+                    ["接受邀約", "婉拒另尋"],
+                  ] as const
+                ).map(([aPreset, bPreset]) => (
+                  <button
+                    key={`${aPreset}-${bPreset}`}
+                    type="button"
+                    onClick={() => applyChoiceOptions(aPreset, bPreset)}
+                    className="text-[10.5px] px-2 py-0.5 rounded-full surface-card border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-secondary)] cursor-pointer"
+                  >
+                    {aPreset} vs {bPreset}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label className="space-y-1">
+                <span className="text-[11px] font-bold tone-cinnabar block">
+                  左翼・選項 A（#2 過程 → #4 結果）
+                </span>
+                <input
+                  type="text"
+                  value={choiceOptA}
+                  onChange={(e) => applyChoiceOptions(e.target.value, choiceOptB)}
+                  placeholder="例如：留在現職爭取內部升遷"
+                  className="w-full rounded-lg px-3 py-1.5 text-xs surface-card border border-[var(--accent-cinnabar)]/40 focus:outline-none focus:ring-1 focus:ring-[var(--accent-cinnabar)]"
+                />
+              </label>
+              <label className="space-y-1">
+                <span className="text-[11px] font-bold tone-indigo block">
+                  右翼・選項 B（#3 過程 → #5 結果）
+                </span>
+                <input
+                  type="text"
+                  value={choiceOptB}
+                  onChange={(e) => applyChoiceOptions(choiceOptA, e.target.value)}
+                  placeholder="例如：接受新公司 offer 轉職"
+                  className="w-full rounded-lg px-3 py-1.5 text-xs surface-card border border-[var(--accent-indigo)]/40 focus:outline-none focus:ring-1 focus:ring-[var(--accent-indigo)]"
+                />
+              </label>
+            </div>
+          </div>
+        )}
 
         {/* Clickable Multi-Question Menu Grid */}
         <div

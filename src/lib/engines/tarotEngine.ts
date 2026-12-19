@@ -124,15 +124,15 @@ export const TAROT_SPREADS: SpreadDefinition[] = [
   },
   {
     id: "choice_two",
-    name: "二選一抉擇（5張）",
-    subtitle: "猶豫 A 或 B 時，幫你比較兩條路的好壞",
+    name: "二選一抉擇（5張・V字雙軌）",
+    subtitle: "先定好 A 與 B，用經典 V 字牌陣並排比較兩條路的過程與結果",
     cardCount: 5,
     positions: [
-      { label: "核心現況", role: "你現在的處境、籌碼與心態", lens: "鏡子・現況", keyPosition: true },
-      { label: "選項 A 走向", role: "選方案 A 後的過程與可能收穫", lens: "門・行動" },
-      { label: "選項 B 走向", role: "選方案 B 後的過程與可能收穫", lens: "門・行動" },
-      { label: "隱藏變數", role: "還沒注意到、可能影響結果的盲點", lens: "窗戶・盲點" },
-      { label: "最終建議", role: "綜合比較後最適合你的決定方向", lens: "錨・根基", keyPosition: true, uprightBias: true },
+      { label: "現況核心", role: "你目前的處境、籌碼與做決定的出發點（V 字起點）", lens: "鏡子・現況", keyPosition: true },
+      { label: "選項 A 過程", role: "選擇方案 A 後會先經歷的過程、節奏與考驗（左翼中段）", lens: "門・行動" },
+      { label: "選項 B 過程", role: "選擇方案 B 後會先經歷的過程、節奏與考驗（右翼中段）", lens: "門・行動" },
+      { label: "選項 A 結果", role: "走方案 A 下去最可能的階段結果與收穫（左翼頂端）", lens: "錨・根基", keyPosition: true, uprightBias: true },
+      { label: "選項 B 結果", role: "走方案 B 下去最可能的階段結果與收穫（右翼頂端）", lens: "錨・根基", keyPosition: true, uprightBias: true },
     ],
   },
   {
@@ -484,16 +484,16 @@ function buildGoldenDawnDignityPaths(
   if (spreadId === "choice_two" && cards.length >= 5) {
     return {
       eligible: true,
-      note: "黃金黎明《Book T》二選一雙路徑法：將選項 A 與選項 B 拆為兩條獨立三元路徑，各自檢驗「核心現況」與「最終建議」對選項主牌的友善護持或敵對拉扯。",
+      note: "經典 V 字二選一雙路徑法：將左翼選項 A（#1 現況 → #2 過程 → #4 結果）與右翼選項 B（#1 現況 → #3 過程 → #5 結果）拆為兩條獨立三元路徑，檢驗兩條路從出發、過程到結果的元素順暢度。",
       paths: [
         evaluateGoldenDawnTriad(
-          "路徑 A（核心現況 ↔ 選項 A 走向 ↔ 最終建議）",
+          "路徑 A（#1 現況核心 → #2 選項 A 過程 → #4 選項 A 結果）",
           cards[0],
           cards[1],
-          cards[4]
+          cards[3]
         ),
         evaluateGoldenDawnTriad(
-          "路徑 B（核心現況 ↔ 選項 B 走向 ↔ 最終建議）",
+          "路徑 B（#1 現況核心 → #3 選項 B 過程 → #5 選項 B 結果）",
           cards[0],
           cards[2],
           cards[4]
@@ -846,120 +846,111 @@ export function evaluateChoiceComparison(
 ): TarotChoiceComparison | undefined {
   if (cards.length < 5) return undefined;
   const coreCard = cards[0];
-  const optA = cards[1];
-  const optB = cards[2];
-  const adviceCard = cards[4];
+  const optAProc = cards[1];
+  const optBProc = cards[2];
+  const optAOut = cards[3];
+  const optBOut = cards[4];
 
-  const scoreOption = (
-    opt: DrawnTarotCard,
-    targetIdx: number
+  const cardDelta = (c: DrawnTarotCard): number => {
+    const isChallenging = TAROT_CHALLENGING_IDS.has(c.cardId);
+    const isStrong = TAROT_STRONG_YES_IDS.has(c.cardId);
+    if (isChallenging) return c.isReversed ? 4 : -15;
+    if (isStrong) return c.isReversed ? -6 : 17;
+    return c.isReversed ? -9 : 8;
+  };
+
+  const scorePath = (
+    proc: DrawnTarotCard,
+    out: DrawnTarotCard,
+    targetIndices: number[]
   ): { score: number; tags: string[]; summary: string } => {
-    let score = 60;
+    const pDelta = cardDelta(proc);
+    const oDelta = cardDelta(out);
+    // Outcome weighs 60%, Process weighs 40%
+    let score = 60 + pDelta * 0.45 + oDelta * 0.65;
     const tags: string[] = [];
-    const isChallenging = TAROT_CHALLENGING_IDS.has(opt.cardId);
-    const isStrong = TAROT_STRONG_YES_IDS.has(opt.cardId);
-    const isReliefRev = opt.isReversed && opt.reversalLens === "解脫翻轉";
 
-    if (isChallenging) {
-      if (opt.isReversed) {
-        score += 6;
-        tags.push("逆位解脫・觸底回升");
-      } else {
-        score -= 16;
-        tags.push("壓力摩擦・須設界線");
-      }
-    } else if (isStrong) {
-      if (!opt.isReversed) {
-        score += 18;
-        tags.push("高顯化動能");
-      } else {
-        score -= 7;
-        tags.push("顯化延遲・先調校");
-      }
-    } else if (!opt.isReversed) {
-      score += 8;
-      tags.push("正位穩健推進");
+    if (pDelta < 0 && oDelta >= 6) {
+      tags.push("先苦後甘・結果收斂佳");
+    } else if (pDelta >= 6 && oDelta < 0) {
+      tags.push("開局順但後段須防反轉");
+    } else if (pDelta >= 6 && oDelta >= 6) {
+      tags.push("過程與結果同步順暢");
+    } else if (pDelta < 0 && oDelta < 0) {
+      tags.push("過程與結果皆有明顯代價");
     } else {
-      score -= 10;
-      tags.push("能量內耗・須釐清");
+      tags.push("節奏平穩・看執行力");
     }
 
-    if (opt.isMajor && !opt.isReversed && !isChallenging) {
+    if (out.isMajor && !out.isReversed && !TAROT_CHALLENGING_IDS.has(out.cardId)) {
       score += 5;
-      tags.push("大牌長期紅利");
+      tags.push("結果大牌長期紅利");
     }
 
-    const coreDig = evaluateElementalDignity(coreCard.element, opt.element);
+    const coreDig = evaluateElementalDignity(coreCard.element, proc.element);
     if (coreDig.dignity === "相生助力") {
-      score += 9;
-      tags.push(`與現況${coreDig.label.split("（")[0]}`);
-    } else if (coreDig.dignity === "同象強化") {
-      score += 5;
-      tags.push(`與現況同象共鳴`);
+      score += 6;
+      tags.push("與現況順勢銜接");
     } else if (coreDig.dignity === "相克張力") {
-      score -= 8;
-      tags.push(`與現況${coreDig.label.split("（")[0]}`);
+      score -= 6;
+      tags.push("起步切換成本較高");
     }
 
-    const advDig = evaluateElementalDignity(opt.element, adviceCard.element);
-    if (advDig.dignity === "相生助力") score += 6;
-    else if (advDig.dignity === "相克張力") score -= 5;
+    const pathDig = evaluateElementalDignity(proc.element, out.element);
+    if (pathDig.dignity === "相生助力" || pathDig.dignity === "同象強化") {
+      score += 5;
+    } else if (pathDig.dignity === "相克張力") {
+      score -= 5;
+    }
 
-    // 註：二選一勝率評分嚴格採「純粹偉特塔羅＋黃金黎明元素尊貴」計算，
-    // 不將東方八字五行混入古典塔羅評分；東西方對照另於下方「現代流行跨系統延伸參考」獨立呈現！
     void userXiYong;
 
-    // Apply any Clarifier cards drawn specifically for this Option!
-    const optClarifiers = clarifiers.filter((cl) => cl.targetPositionIndex === targetIdx);
-    for (const cl of optClarifiers) {
-      const clChallenging = TAROT_CHALLENGING_IDS.has(cl.cardId);
-      const clStrong = TAROT_STRONG_YES_IDS.has(cl.cardId);
-      const clDig = evaluateElementalDignity(opt.element, cl.element);
-      let delta = 0;
-      if (clChallenging) delta += cl.isReversed ? 4 : -10;
-      else if (clStrong) delta += cl.isReversed ? -3 : 11;
-      else delta += cl.isReversed ? -5 : 5;
-      if (clDig.dignity === "相生助力") delta += 4;
-      else if (clDig.dignity === "相克張力") delta -= 4;
-      score += delta;
-      tags.push(`補牌「${cl.name}${cl.isReversed ? "逆" : "正"}」${delta >= 0 ? "加分" : "示警"}`);
+    const pathClarifiers = clarifiers.filter((cl) =>
+      cl.targetPositionIndex !== undefined && targetIndices.includes(cl.targetPositionIndex)
+    );
+    for (const cl of pathClarifiers) {
+      const clDelta = Math.round(cardDelta(cl) * 0.55);
+      score += clDelta;
+      tags.push(`補牌「${cl.name}${cl.isReversed ? "逆" : "正"}」${clDelta >= 0 ? "加分" : "示警"}`);
     }
 
     const clamped = Math.max(18, Math.min(96, Math.round(score)));
-    const summary = `以【${opt.roman}. ${opt.name}（${opt.isReversed ? "逆位" : "正位"}）】主導，核心關鍵在「${opt.keywords.slice(0, 2).join("、")}」；${
-      optClarifiers.length > 0
-        ? `經補牌【${optClarifiers.map((c) => c.name).join("、")}】細探後，方向輪廓更清晰。`
+    const summary = `過程經歷【${proc.name}${proc.isReversed ? "（逆）" : ""}】（${proc.keywords.slice(0, 2).join("、")}），最終走向【${out.name}${out.isReversed ? "（逆）" : ""}】（${out.keywords.slice(0, 2).join("、")}）。${
+      pathClarifiers.length > 0
+        ? `經補牌【${pathClarifiers.map((c) => c.name).join("、")}】細探後，路徑輪廓更明確。`
+        : pDelta < 0 && oDelta >= 6
+        ? "前期雖有磨合或陣痛，但撐過後能拿到理想成果。"
+        : pDelta >= 6 && oDelta < 0
+        ? "初期看似輕鬆順手，但務必提前檢視後續隱性代價與收尾風險。"
         : coreDig.dignity === "相生助力"
-        ? `與你當前處境形成「${coreDig.label.split("（")[0]}」，啟動順手。`
-        : coreDig.dignity === "相克張力"
-        ? `與你當前處境存在「${coreDig.label.split("（")[0]}」，切換成本較高。`
-        : `走勢可控，關鍵在執行節奏與心態紀律。`
+        ? "與你目前手上的條件契合度高，啟動門檻低。"
+        : "整體可控，關鍵看你是否願意承擔這條路的節奏與投入。"
     }`;
 
     return { score: clamped, tags: tags.slice(0, 3), summary };
   };
 
-  const aRes = scoreOption(optA, 2);
-  const bRes = scoreOption(optB, 3);
+  const aRes = scorePath(optAProc, optAOut, [2, 4]);
+  const bRes = scorePath(optBProc, optBOut, [3, 5]);
   const margin = Math.abs(aRes.score - bRes.score);
 
   let verdict: TarotChoiceComparison["verdict"] = "勢均力敵・建議補牌定調";
   let tieBreakAdvice =
-    "選項 A 與選項 B 能量勢均力敵（分差小於 8 分），兩者各有利弊——依嚴格算牌規則，最多可從剩餘牌堆補抽 1 張「破局補牌」（選定最終建議或猶豫選項），找出決定性砝碼。";
+    "選項 A 與選項 B 綜合評估勢均力敵（分差小於 8 分），兩條路各有代價與收穫——建議比較「哪一邊的過程（#2 vs #3）你更願意承擔」，或針對猶豫的那條路補抽 1 張確認。";
 
   if (margin >= 8) {
     if (aRes.score > bRes.score) {
       verdict = "偏向選項 A";
-      tieBreakAdvice = `目前「選項 A（${optA.name}）」領先 ${margin} 分，整體阻力較低且黃金黎明路徑較貼合現況與終局建議；若仍需確認執行細節，依規則最多可補抽 1 張牌驗證。`;
+      tieBreakAdvice = `目前「選項 A（過程：${optAProc.name} → 結果：${optAOut.name}）」綜合領先 ${margin} 分，從現況銜接到最終結果的順暢度較佔優勢；拍板前仍可留意過程位【${optAProc.name}】提醒的執行重點。`;
     } else {
       verdict = "偏向選項 B";
-      tieBreakAdvice = `目前「選項 B（${optB.name}）」領先 ${margin} 分，長期顯化動能與黃金黎明路徑尊貴度更佔優勢；拍板前可留意第 4 位隱藏變數【${cards[3].name}】，必要時最多補抽 1 張確認第一步。`;
+      tieBreakAdvice = `目前「選項 B（過程：${optBProc.name} → 結果：${optBOut.name}）」綜合領先 ${margin} 分，整體收穫與落地條件較佳；執行時留意過程位【${optBProc.name}】的節奏調整即可。`;
     }
   }
 
   return {
-    optionALabel: `選項 A · ${optA.name}${optA.isReversed ? "（逆）" : ""}`,
-    optionBLabel: `選項 B · ${optB.name}${optB.isReversed ? "（逆）" : ""}`,
+    optionALabel: `選項 A · ${optAProc.name} → ${optAOut.name}`,
+    optionBLabel: `選項 B · ${optBProc.name} → ${optBOut.name}`,
     optionAScore: aRes.score,
     optionBScore: bRes.score,
     margin,
