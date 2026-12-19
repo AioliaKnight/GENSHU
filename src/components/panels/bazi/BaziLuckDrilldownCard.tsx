@@ -259,6 +259,13 @@ export function BaziLuckDrilldownCard({
             </span>
           </div>
 
+          {activeLiuNian.temporalCompositionSummary && (
+            <div className="rounded-lg px-3 py-2 surface-card border border-[var(--border-subtle)] text-[11.5px] leading-relaxed text-[var(--text-main)]/90">
+              <span className="font-bold tone-gold">時間組合主軸：</span>
+              {activeLiuNian.temporalCompositionSummary}
+            </div>
+          )}
+
           {/* Alerts for Selected LiuNian */}
           {activeLiuNian.alerts.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
@@ -295,7 +302,7 @@ export function BaziLuckDrilldownCard({
                           : "pill-jade"
                       }`}
                     >
-                      {al.level}
+                      {al.severityTier ?? al.level}
                     </span>
                   </div>
                   <p className="text-[11px] text-[var(--text-main)]/90 leading-relaxed">

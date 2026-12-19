@@ -777,6 +777,71 @@ export async function run(ctx) {
     assert.equal(fullRes.ziweiSummary?.palaces?.length, 12, "MCP mingli_analyze_full must expose all 12 ZiWei palaces");
     assert.ok(typeof fullRes.masterSynthesis?.honestVerdictText === "string" && fullRes.masterSynthesis.honestVerdictText.length > 10, "MCP mingli_analyze_full must expose plain-string honestVerdictText");
 
+    // BaziQA v2.3.0 upgrades: 3-convention time mode, thin/focused MCP modes, and temporal priority ranking
+    const thinRes = executeMcpTool("mingli_analyze_full", {
+      date: "1992-08-18",
+      time: "09:30",
+      gender: "male",
+      targetYear: 2026,
+      detailLevel: "thin",
+      focusDomain: "annual",
+      timeConvention: "stated",
+    });
+    assert.equal(thinRes.detailLevel, "thin");
+    assert.equal(thinRes.timeConventionMeta?.activeConvention, "stated");
+    assert.ok(Boolean(thinRes.domainFocusBrief && thinRes.annualDominantTrigger), "Thin + focusDomain MCP must return domainFocusBrief & annualDominantTrigger");
+    assert.equal(thinRes.westernBigThree, undefined, "Thin MCP mode must prune unrelated westernBigThree payload");
+
+    const focusedRes = executeMcpTool("mingli_analyze_full", {
+      date: "1992-08-18",
+      time: "09:30",
+      gender: "male",
+      targetYear: 2026,
+      detailLevel: "focused",
+      focusDomain: "marriage",
+    });
+    assert.equal(focusedRes.ziweiSummary?.palaces?.length, 1, "Focused MCP mode must prune ZiWei palaces to the target domain palace");
+    assert.equal(focusedRes.westernBigThree, undefined, "Focused MCP mode must prune unrelated system blocks");
+
+    // Kuala Lumpur longitude (~ -73 min) differentiates stated vs true_solar hour pillar
+    const klStated = executeMcpTool("mingli_bazi_sihe", {
+      date: "1988-01-10",
+      time: "09:30",
+      gender: "male",
+      longitude: 101.69,
+      timezoneOffset: 8,
+      timeConvention: "stated",
+    });
+    const klTrueSolar = executeMcpTool("mingli_bazi_sihe", {
+      date: "1988-01-10",
+      time: "09:30",
+      gender: "male",
+      longitude: 101.69,
+      timezoneOffset: 8,
+      timeConvention: "true_solar",
+    });
+    assert.notEqual(
+      klStated.pillars[3].ganZhi,
+      klTrueSolar.pillars[3].ganZhi,
+      "stated vs true_solar must differentiate Kuala Lumpur (-73m) hour pillar"
+    );
+    assert.equal(klTrueSolar.timeConventionMeta?.conventionVariance?.hourPillarVaries, true);
+
+    // BaziQA temporal hard rules DB & ranked DaYun drilldown
+    const { BAZI_TEMPORAL_HARD_RULES } = await import("@/lib/data/baziTemporalHardRulesDB");
+    const { buildDaYunDrilldown } = await import("@/lib/engines/baziLuckDrilldownEngine");
+    assert.equal(BAZI_TEMPORAL_HARD_RULES.length, 12, "BAZI_TEMPORAL_HARD_RULES must contain 12 verified rules");
+    const dyDrill = buildDaYunDrilldown(bz, bz.daYun[0]);
+    assert.ok(dyDrill.length >= 1 && typeof dyDrill[0].temporalCompositionSummary === "string");
+    for (const ln of dyDrill) {
+      for (let i = 1; i < ln.alerts.length; i += 1) {
+        assert.ok(
+          (ln.alerts[i - 1].priorityScore ?? 0) >= (ln.alerts[i].priorityScore ?? 0),
+          "LiuNian alerts must be sorted strictly descending by priorityScore"
+        );
+      }
+    }
+
     // Late Zi-hour sect=1 vs sect=2 switch (23:30)
     const lateZiSect1 = executeMcpTool("mingli_bazi_sihe", {
       date: "1992-08-18",

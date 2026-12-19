@@ -10,11 +10,14 @@ import {
   ZHI_ELEMENT,
 } from "./baziClassicsAndRules";
 
+export type TemporalSeverityTier = "L3 主導覆寫" | "L2 顯著變動" | "L1 輔助背景";
+
 export interface LuckInteractionAlert {
   id: string;
   level: "高壓警訊" | "重要變動" | "吉兆契機";
   label: string;
   scope:
+    | "三層交會引動"
     | "歲運並臨"
     | "伏吟"
     | "反吟・天克地沖"
@@ -24,8 +27,21 @@ export interface LuckInteractionAlert {
     | "沖月令提綱"
     | "夫妻宮感應"
     | "地支六合";
+  /** BaziQA Temporal Composition Priority (1..100, higher overrides lower) */
+  priorityScore?: number;
+  severityTier?: TemporalSeverityTier;
   detail: string;
   advice: string;
+}
+
+export interface DominantTemporalTrigger {
+  label: string;
+  scope: LuckInteractionAlert["scope"];
+  priorityScore: number;
+  severityTier: TemporalSeverityTier;
+  mitigatedBy?: string;
+  resolution: string;
+  overriddenCount: number;
 }
 
 export interface LiuYueDrilldownItem {
@@ -58,6 +74,10 @@ export interface LiuNianDrilldownItem {
   score: number;
   favorability: "喜用順勢" | "平穩蓄能" | "承壓修煉";
   alerts: LuckInteractionAlert[];
+  /** Highest-priority DaYun × LiuNian × Natal dominant trigger (BaziQA Temporal Composition) */
+  dominantTrigger?: DominantTemporalTrigger;
+  /** Concise 1-line summary of the year's temporal hierarchy to prevent equal-weight noise */
+  temporalCompositionSummary?: string;
   months: LiuYueDrilldownItem[];
 }
 
@@ -282,6 +302,57 @@ function buildTenGodMonthFocus(
   return base;
 }
 
+const SAN_HE_GROUPS: Array<{ branches: [string, string, string]; label: string; element: ElementName }> = [
+  { branches: ["申", "子", "辰"], label: "申子辰三合水局", element: "水" },
+  { branches: ["亥", "卯", "未"], label: "亥卯未三合木局", element: "木" },
+  { branches: ["寅", "午", "戌"], label: "寅午戌三合火局", element: "火" },
+  { branches: ["巳", "酉", "丑"], label: "巳酉丑三合金局", element: "金" },
+];
+
+const SAN_XING_GROUPS: Array<{ branches: [string, string, string]; label: string }> = [
+  { branches: ["寅", "巳", "申"], label: "寅巳申三刑（恃勢之刑成局）" },
+  { branches: ["丑", "戌", "未"], label: "丑戌未三刑（無恩之刑成局）" },
+];
+
+function scoreAlertPriority(alert: LuckInteractionAlert): { score: number; tier: TemporalSeverityTier } {
+  let score = 60;
+  switch (alert.scope) {
+    case "三層交會引動":
+      score = 96;
+      break;
+    case "歲運並臨":
+      score = 95;
+      break;
+    case "反吟・天克地沖":
+      score = alert.label.includes("日柱") || alert.label.includes("月柱") || alert.label.includes("歲運") ? 91 : 84;
+      break;
+    case "一字雙沖":
+      score = 86;
+      break;
+    case "伏吟":
+      score = alert.label.includes("日柱") || alert.label.includes("月柱") ? 82 : 72;
+      break;
+    case "沖月令提綱":
+      score = 79;
+      break;
+    case "夫妻宮感應":
+      score = alert.level === "吉兆契機" ? 74 : 78;
+      break;
+    case "流年自刑":
+      score = 73;
+      break;
+    case "流年相刑":
+      score = 68;
+      break;
+    case "地支六合":
+      score = 64;
+      break;
+  }
+  const tier: TemporalSeverityTier =
+    score >= 88 ? "L3 主導覆寫" : score >= 75 ? "L2 顯著變動" : "L1 輔助背景";
+  return { score, tier };
+}
+
 export function buildDaYunDrilldown(
   bazi: BaziResult,
   daYun: DaYunItem
@@ -443,8 +514,94 @@ export function buildDaYunDrilldown(
       }
     }
 
+    // BaziQA Temporal Composition: Detect DaYun × LiuNian × Natal 3-layer convergence
+    if (dyZhi) {
+      const natalBranches = new Set(activePillars.map((p) => p.zhi));
+      const allThreeSet = new Set([...natalBranches, dyZhi, zhi]);
+      // 1) Three-Punishment full formation activated by DaYun + LiuNian + Natal
+      for (const sx of SAN_XING_GROUPS) {
+        const presentInNatalOnly = sx.branches.every((b) => natalBranches.has(b));
+        const formedNow = sx.branches.every((b) => allThreeSet.has(b));
+        if (formedNow && !presentInNatalOnly && sx.branches.includes(zhi) && sx.branches.includes(dyZhi)) {
+          alerts.push({
+            id: `tri-xing-${year}`,
+            level: "高壓警訊",
+            label: `三層交會・${sx.label}`,
+            scope: "三層交會引動",
+            detail: `原局、大運（${dyZhi}）與流年（${zhi}）三層湊齊「${sx.label}」，在 BaziQA 時間組合實證中屬最高權重年度覆寫訊號，壓力與變動易集中爆發。`,
+            advice: "該年務必優先執行減法防禦：簽約合規留痕、避開高槓桿與情緒衝突，並將健康與現金流列為第一紅線。",
+          });
+        }
+      }
+      // 2) Three-Harmony full formation activated by DaYun + LiuNian + Natal
+      for (const sh of SAN_HE_GROUPS) {
+        const presentInNatalOnly = sh.branches.every((b) => natalBranches.has(b));
+        const formedNow = sh.branches.every((b) => allThreeSet.has(b));
+        if (formedNow && !presentInNatalOnly && sh.branches.includes(zhi) && sh.branches.includes(dyZhi)) {
+          const isFavorableTri = xiYong.includes(sh.element);
+          alerts.push({
+            id: `tri-he-${year}`,
+            level: isFavorableTri ? "吉兆契機" : "重要變動",
+            label: `三層交會・${sh.label}（${isFavorableTri ? "喜用成局" : "五行偏旺"}）`,
+            scope: "三層交會引動",
+            detail: `原局、大運（${dyZhi}）與流年（${zhi}）三層合化「${sh.label}」，單一「${sh.element}」行能量高度聚攏，成為全年核心推手。`,
+            advice: isFavorableTri
+              ? `喜用「${sh.element}」成局放大舞台與貴人資源，適合在當年推動關鍵里程碑或重大合作。`
+              : `成局五行「${sh.element}」非喜用，易因單一領域過度投入失衡，宜主動控管節奏與資金曝險。`,
+          });
+        }
+      }
+      // 3) DaYun + LiuNian both clashing the same Natal pillar
+      for (const p of activePillars) {
+        if (isBranchClash(zhi, p.zhi) && isBranchClash(dyZhi, p.zhi) && zhi === dyZhi) {
+          alerts.push({
+            id: `tri-clash-${p.label}-${year}`,
+            level: "高壓警訊",
+            label: `三層交會・歲運並沖${p.label}（${zhi}沖${p.zhi}）`,
+            scope: "三層交會引動",
+            detail: `大運與流年雙「${zhi}」同時沖擊原局${p.label}「${p.zhi}」，屬高顯著度的時間組合覆寫事件。`,
+            advice: "該宮位對應領域將迎來不可迴避的結構重整，提前準備備案與資金緩衝最為穩妥。",
+          });
+        }
+      }
+    }
+
+    // Score, grade & sort all alerts strictly descending by priorityScore (BaziQA SRP Severity Grading)
+    for (const a of alerts) {
+      const { score, tier } = scoreAlertPriority(a);
+      a.priorityScore = score;
+      a.severityTier = tier;
+    }
+    alerts.sort((a, b) => (b.priorityScore ?? 0) - (a.priorityScore ?? 0));
+
+    // Check TongGuan / Six-Harmony mitigation (BQA-T05)
+    const mitigatingCombine = alerts.find((a) => a.level === "吉兆契機" && (a.scope === "地支六合" || a.scope === "夫妻宮感應" || a.label.includes("喜用成局")));
+    const topAlert = alerts[0];
+    const dominantTrigger: DominantTemporalTrigger | undefined = topAlert
+      ? {
+          label: topAlert.label,
+          scope: topAlert.scope,
+          priorityScore: topAlert.priorityScore ?? 60,
+          severityTier: topAlert.severityTier ?? "L1 輔助背景",
+          mitigatedBy:
+            topAlert.level !== "吉兆契機" && mitigatingCombine ? mitigatingCombine.label : undefined,
+          resolution:
+            topAlert.level !== "吉兆契機" && mitigatingCombine
+              ? `主導訊號為【${topAlert.label}】，但同年見【${mitigatingCombine.label}】通關緩衝，實務衝擊降一階。`
+              : `全年以【${topAlert.label}】為最高優先主軸，其餘 ${Math.max(0, alerts.length - 1)} 項次要互動列為背景參考。`,
+          overriddenCount: Math.max(0, alerts.length - 1),
+        }
+      : undefined;
+
+    const temporalCompositionSummary = dominantTrigger
+      ? `${year}（${gz}）大運 ${daYun.ganZhi} × 流年 ${gz}：主導級別【${dominantTrigger.severityTier}·${dominantTrigger.priorityScore}分】${dominantTrigger.label}${
+          dominantTrigger.mitigatedBy ? `（有 ${dominantTrigger.mitigatedBy} 緩衝）` : ""
+        }${dominantTrigger.overriddenCount > 0 ? `，優先於其餘 ${dominantTrigger.overriddenCount} 項次要訊號` : ""}。`
+      : `${year}（${gz}）大運 ${daYun.ganZhi} × 流年 ${gz}：無高壓刑沖覆寫，屬平穩蓄能微調年（防過度戲劇化解讀）。`;
+
     const highRiskCount = alerts.filter((a) => a.level === "高壓警訊").length;
-    const adjustedScore = Math.max(28, Math.min(96, baseScore - highRiskCount * 6));
+    const mitigationBonus = mitigatingCombine && highRiskCount > 0 ? 3 : 0;
+    const adjustedScore = Math.max(28, Math.min(96, baseScore - highRiskCount * 6 + mitigationBonus));
     const favorability: LiuNianDrilldownItem["favorability"] =
       adjustedScore >= 68 ? "喜用順勢" : adjustedScore >= 52 ? "平穩蓄能" : "承壓修煉";
 
@@ -501,6 +658,8 @@ export function buildDaYunDrilldown(
       score: adjustedScore,
       favorability,
       alerts,
+      dominantTrigger,
+      temporalCompositionSummary,
       months,
     });
   }

@@ -91,7 +91,8 @@ export function calculateBazi(input: BirthInput): BaziResult {
     input.time,
     input.longitude ?? 120.0,
     input.timezoneOffset ?? 8,
-    input.latitude
+    input.latitude,
+    input.timeConvention ?? "true_solar"
   );
   const { year, month, day, hour, minute } = trueSolar.solarDate;
 

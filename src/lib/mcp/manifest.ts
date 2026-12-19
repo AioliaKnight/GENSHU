@@ -15,6 +15,7 @@ import { toTraditionalDaoistText } from "@/lib/data/daoistMetaphysicsDB";
 import { computeDailyAlmanacDeep } from "@/lib/engines/almanacDeepEngine";
 import { calculateBazi } from "@/lib/engines/baziEngine";
 import { analyzeBaziBranchInteractions } from "@/lib/engines/baziInteractionsEngine";
+import { buildDaYunDrilldown } from "@/lib/engines/baziLuckDrilldownEngine";
 import type { BaziResult } from "@/lib/types";
 import { reverseLookupBaziDates } from "@/lib/engines/baziReverseLookupEngine";
 import {
@@ -22,7 +23,7 @@ import {
   calculateCompatibility,
   runUnifiedAnalysis,
 } from "@/lib/engines/multiSystemEngine";
-import type { BirthInput, ElementName } from "@/lib/types";
+import type { BirthInput, BirthTimeConvention, ElementName } from "@/lib/types";
 
 export const MCP_PROTOCOL_VERSION = "2026-07-28";
 
@@ -70,6 +71,24 @@ export const MCP_TOOLS_MANIFEST: McpToolDefinition[] = [
         timezoneOffset: { type: "number", default: 8 },
         targetYear: { type: "number", description: "Optional target annual transit year" },
         unknownTime: { type: "boolean", default: false },
+        timeConvention: {
+          type: "string",
+          enum: ["true_solar", "stated", "clock"],
+          default: "true_solar",
+          description: "Birth time convention (BaziQA v2.3.0): true_solar (default), stated (historical DST-adjusted standard time), or clock (raw civil time)",
+        },
+        detailLevel: {
+          type: "string",
+          enum: ["thin", "focused", "full"],
+          default: "full",
+          description: "Payload density (BaziQA v2.3.0 anti-noise): thin (core pillars + dominant annual trigger), focused (domain-pruned), or full (10-system synthesis)",
+        },
+        focusDomain: {
+          type: "string",
+          enum: ["all", "career", "wealth", "marriage", "health", "annual", "personality"],
+          default: "all",
+          description: "Optional domain focus to extract targeted ZiWei palace, ranked DaYun × LiuNian trigger, and counterfactual guard",
+        },
       },
     },
   },
@@ -93,6 +112,19 @@ export const MCP_TOOLS_MANIFEST: McpToolDefinition[] = [
           enum: [1, 2],
           default: 1,
           description: "Late Zi-hour sect: 1 = roll day pillar at 23:00 (default), 2 = keep day pillar until 00:00",
+        },
+        timeConvention: {
+          type: "string",
+          enum: ["true_solar", "stated", "clock"],
+          default: "true_solar",
+          description: "Birth time convention: true_solar (default), stated (DST-adjusted standard time), or clock (raw civil)",
+        },
+        targetYear: { type: "number", description: "Optional target year for ranked DaYun × LiuNian temporal trigger" },
+        detailLevel: {
+          type: "string",
+          enum: ["thin", "focused", "full"],
+          default: "full",
+          description: "Payload density: thin (lean pillars + Day Master + dominant annual trigger) or full",
         },
       },
     },
@@ -282,8 +314,45 @@ function normalizeBirthInput(raw: Record<string, unknown>): BirthInput {
     targetYear: typeof raw.targetYear === "number" ? raw.targetYear : new Date().getFullYear(),
     unknownTime: Boolean(raw.unknownTime),
     baziSect: raw.sect === 2 || raw.baziSect === 2 ? 2 : 1,
+    timeConvention:
+      raw.timeConvention === "stated" || raw.timeConvention === "clock"
+        ? (raw.timeConvention as BirthTimeConvention)
+        : "true_solar",
   };
 }
+
+function resolveTargetYearDominantTrigger(bazi: BaziResult, targetYear: number) {
+  const activeDy = (bazi.daYun || []).find((dy) => targetYear >= dy.startYear && targetYear <= dy.endYear);
+  if (!activeDy) return null;
+  const drilldown = buildDaYunDrilldown(bazi, activeDy);
+  const slot = drilldown.find((ln) => ln.year === targetYear);
+  if (!slot) return null;
+  return {
+    year: slot.year,
+    age: slot.age,
+    daYunGanZhi: activeDy.ganZhi,
+    annualGanZhi: slot.ganZhi,
+    favorability: slot.favorability,
+    score: slot.score,
+    dominantTrigger: slot.dominantTrigger || null,
+    temporalCompositionSummary: slot.temporalCompositionSummary || "",
+    topAlerts: slot.alerts.slice(0, 3).map((a) => ({
+      label: a.label,
+      scope: a.scope,
+      priorityScore: a.priorityScore,
+      severityTier: a.severityTier,
+    })),
+  };
+}
+
+const DOMAIN_ZIWEI_PALACE_KEY: Record<string, string> = {
+  career: "官祿",
+  wealth: "財帛",
+  marriage: "夫妻",
+  health: "疾厄",
+  personality: "命宮",
+  annual: "遷移",
+};
 
 function routeMetaphysicsIntent(questionRaw: string) {
   const q = questionRaw.trim();
@@ -356,15 +425,80 @@ export function executeMcpTool(name: string, args: Record<string, unknown> = {})
   switch (name) {
     case "mingli_analyze_full": {
       const input = normalizeBirthInput(args);
+      const detailLevel =
+        args.detailLevel === "thin" || args.detailLevel === "focused" ? args.detailLevel : "full";
+      const focusDomain = typeof args.focusDomain === "string" ? args.focusDomain : "all";
       const result = runUnifiedAnalysis(input);
       const hv = result.masterSynthesis.honestVerdict;
       const honestVerdictText = hv
         ? `${hv.stanceLabel}：${hv.decisiveConclusion}（優勢：${hv.brightSide}；風險：${hv.hardTruth}）`
         : result.masterSynthesis.plainTextBrief || "";
-      return {
+      const targetYear = input.targetYear ?? new Date().getFullYear();
+      const annualDominantTrigger = resolveTargetYearDominantTrigger(result.bazi, targetYear);
+      const timeConventionMeta = {
+        activeConvention: result.bazi.trueSolar?.activeConvention ?? input.timeConvention ?? "true_solar",
+        dstApplied: result.bazi.trueSolar?.dstApplied,
+        conventionVariance: result.bazi.trueSolar?.conventionVariance,
+      };
+      const palaceKey = DOMAIN_ZIWEI_PALACE_KEY[focusDomain];
+      const focusedPalace = palaceKey
+        ? result.ziwei.palaces.find((p) => p.name.includes(palaceKey))
+        : undefined;
+      const domainFocusBrief =
+        focusDomain !== "all"
+          ? {
+              focusDomain,
+              targetYear,
+              annualDominantTrigger,
+              focusedZiWeiPalace: focusedPalace
+                ? {
+                    name: focusedPalace.name,
+                    stem: focusedPalace.heavenlyStem,
+                    branch: focusedPalace.earthlyBranch,
+                    majorStars: focusedPalace.majorStars.map((s) => `${s.name}${s.mutagen ? `(化${s.mutagen})` : ""}`),
+                  }
+                : null,
+              counterfactualGuard: timeConventionMeta.conventionVariance?.hourPillarVaries
+                ? "時柱跨口徑交界（hourPillarVaries=true），本域推論信心上限封頂為「中」，建議同步對照相鄰時辰。"
+                : "時柱三口徑一致；若現實已有通關緩衝資源，動態波動依 BQA-T05 降一階判讀。",
+            }
+          : undefined;
+
+      if (detailLevel === "thin") {
+        return {
+          detailLevel,
+          timeConventionMeta,
+          dayMaster: result.bazi.dayMaster,
+          baziPillars: result.bazi.pillars.map((p) => ({
+            label: p.label,
+            ganZhi: p.ganZhi,
+            tenGod: p.tenGod,
+          })),
+          daYun: formatDaYunCompact(result.bazi),
+          annualDominantTrigger,
+          extremeImbalanceAlert: buildExtremeImbalanceAlert(result.bazi),
+          ziweiCore: {
+            fiveElementsClass: result.ziwei.fiveElementsClass,
+            mingStars:
+              result.ziwei.palaces
+                .find((p) => p.name.includes("命"))
+                ?.majorStars.map((s) => s.name)
+                .join("・") || "空宮借星",
+            siHuaSummary: result.ziwei.siHuaSummary,
+          },
+          domainFocusBrief,
+          honestVerdictText,
+        };
+      }
+
+      const fullPayload = {
+        detailLevel,
         meta: result.meta,
+        timeConventionMeta,
         dayMaster: result.bazi.dayMaster,
         siheAudit: result.bazi.siheAudit,
+        annualDominantTrigger,
+        domainFocusBrief,
         baziSummary: {
           pillars: result.bazi.pillars.map((p) => ({
             label: p.label,
@@ -385,48 +519,69 @@ export function executeMcpTool(name: string, args: Record<string, unknown> = {})
               ?.majorStars.map((s) => s.name)
               .join("・") || "空宮借星",
           siHuaSummary: result.ziwei.siHuaSummary,
-          palaces: result.ziwei.palaces.map((p) => ({
-            name: p.name,
-            stem: p.heavenlyStem,
-            branch: p.earthlyBranch,
-            decadalRange: p.decadalRange,
-            isBodyPalace: p.isBodyPalace,
-            isEmptyPalace: p.isEmptyPalace,
-            borrowedFrom: p.borrowedFrom,
-            majorStars: p.majorStars.map((st) => ({
-              name: st.name,
-              brightness: st.brightness,
-              mutagen: st.mutagen,
-              borrowed: st.borrowed,
-            })),
-          })),
+          palaces:
+            detailLevel === "focused" && focusedPalace
+              ? [focusedPalace].map((p) => ({
+                  name: p.name,
+                  stem: p.heavenlyStem,
+                  branch: p.earthlyBranch,
+                  decadalRange: p.decadalRange,
+                  isBodyPalace: p.isBodyPalace,
+                  isEmptyPalace: p.isEmptyPalace,
+                  borrowedFrom: p.borrowedFrom,
+                  majorStars: p.majorStars.map((st) => ({
+                    name: st.name,
+                    brightness: st.brightness,
+                    mutagen: st.mutagen,
+                    borrowed: st.borrowed,
+                  })),
+                }))
+              : result.ziwei.palaces.map((p) => ({
+                  name: p.name,
+                  stem: p.heavenlyStem,
+                  branch: p.earthlyBranch,
+                  decadalRange: p.decadalRange,
+                  isBodyPalace: p.isBodyPalace,
+                  isEmptyPalace: p.isEmptyPalace,
+                  borrowedFrom: p.borrowedFrom,
+                  majorStars: p.majorStars.map((st) => ({
+                    name: st.name,
+                    brightness: st.brightness,
+                    mutagen: st.mutagen,
+                    borrowed: st.borrowed,
+                  })),
+                })),
         },
-        westernBigThree: {
-          sun: result.natalChart.sunSign,
-          moon: result.natalChart.moonSign,
-          ascendant: result.natalChart.ascendantSign,
-          sunAltitudeDeg: result.natalChart.sunAltitudeDeg,
-        },
-        humanDesign: {
-          type: result.humanDesign.type,
-          profile: result.humanDesign.profile,
-          strategy: result.humanDesign.strategy,
-          authority: result.humanDesign.authority,
-          notSelf: result.humanDesign.notSelf,
-        },
-        crossVerification: {
-          overallResonanceScore: result.crossVerification.overallResonanceScore,
-          eastWestDimSyncScore: result.crossVerification.eastWestDimSyncScore,
-          executiveSummary: result.crossVerification.executiveSummary,
-          dimensions: result.crossVerification.dimensions.map((d) => ({
-            dimension: d.dimension,
-            signalType: d.signalType,
-            eastAvg: d.eastAvg,
-            westAvg: d.westAvg,
-            eastWestStatus: d.eastWestStatus,
-            consensusVerdict: d.consensusVerdict,
-          })),
-        },
+        ...(detailLevel === "focused"
+          ? {}
+          : {
+              westernBigThree: {
+                sun: result.natalChart.sunSign,
+                moon: result.natalChart.moonSign,
+                ascendant: result.natalChart.ascendantSign,
+                sunAltitudeDeg: result.natalChart.sunAltitudeDeg,
+              },
+              humanDesign: {
+                type: result.humanDesign.type,
+                profile: result.humanDesign.profile,
+                strategy: result.humanDesign.strategy,
+                authority: result.humanDesign.authority,
+                notSelf: result.humanDesign.notSelf,
+              },
+              crossVerification: {
+                overallResonanceScore: result.crossVerification.overallResonanceScore,
+                eastWestDimSyncScore: result.crossVerification.eastWestDimSyncScore,
+                executiveSummary: result.crossVerification.executiveSummary,
+                dimensions: result.crossVerification.dimensions.map((d) => ({
+                  dimension: d.dimension,
+                  signalType: d.signalType,
+                  eastAvg: d.eastAvg,
+                  westAvg: d.westAvg,
+                  eastWestStatus: d.eastWestStatus,
+                  consensusVerdict: d.consensusVerdict,
+                })),
+              },
+            }),
         masterSynthesis: {
           archetypeTitle: result.masterSynthesis.archetypeTitle,
           overallScore: result.masterSynthesis.overallScore,
@@ -434,12 +589,40 @@ export function executeMcpTool(name: string, args: Record<string, unknown> = {})
           honestVerdictText,
         },
       };
+      return fullPayload;
     }
     case "mingli_bazi_sihe": {
       const input = normalizeBirthInput(args);
+      const detailLevel =
+        args.detailLevel === "thin" || args.detailLevel === "focused" ? args.detailLevel : "full";
       const bazi = calculateBazi(input);
+      const targetYear = input.targetYear ?? new Date().getFullYear();
+      const annualDominantTrigger = resolveTargetYearDominantTrigger(bazi, targetYear);
+      const timeConventionMeta = {
+        activeConvention: bazi.trueSolar?.activeConvention ?? input.timeConvention ?? "true_solar",
+        dstApplied: bazi.trueSolar?.dstApplied,
+        conventionVariance: bazi.trueSolar?.conventionVariance,
+      };
+      if (detailLevel === "thin") {
+        return {
+          detailLevel,
+          sect: input.baziSect ?? 1,
+          timeConventionMeta,
+          pillars: bazi.pillars.map((p) => ({
+            label: p.label,
+            ganZhi: p.ganZhi,
+            tenGod: p.tenGod,
+          })),
+          dayMaster: bazi.dayMaster,
+          daYun: formatDaYunCompact(bazi),
+          annualDominantTrigger,
+          extremeImbalanceAlert: buildExtremeImbalanceAlert(bazi),
+        };
+      }
       return {
+        detailLevel,
         sect: input.baziSect ?? 1,
+        timeConventionMeta,
         solarText: bazi.solarText,
         lunarText: bazi.lunarText,
         trueSolar: bazi.trueSolar,
@@ -454,6 +637,7 @@ export function executeMcpTool(name: string, args: Record<string, unknown> = {})
         siheAudit: bazi.siheAudit,
         daYun: formatDaYunCompact(bazi),
         interactions: formatInteractionsCompact(bazi),
+        annualDominantTrigger,
         extremeImbalanceAlert: buildExtremeImbalanceAlert(bazi),
       };
     }

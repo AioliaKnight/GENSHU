@@ -4,6 +4,8 @@ export type Gender = "male" | "female";
 
 export type ElementName = "木" | "火" | "土" | "金" | "水";
 
+export type BirthTimeConvention = "true_solar" | "stated" | "clock";
+
 export interface BirthInput {
   name?: string;
   formerName?: string;
@@ -19,6 +21,8 @@ export interface BirthInput {
   timezoneOffset?: number; // Hours, default 8
   targetYear?: number;
   baziSect?: 1 | 2; // 1 = 子初換日 (23:00 換日柱，預設), 2 = 晚子時日柱不換 (00:00 換日柱)
+  /** Birth time convention aligned with BaziQA v2.3.0: true_solar (default), stated (DST-adjusted local standard), or clock (raw civil) */
+  timeConvention?: BirthTimeConvention;
 }
 
 export interface TrueSolarTimeResult {
@@ -30,6 +34,7 @@ export interface TrueSolarTimeResult {
   shichenIndex: number; // 0..12 for iztro / 0..11 for traditional
   shichenName: string;
   solarDate: { year: number; month: number; day: number; hour: number; minute: number };
+  activeConvention?: BirthTimeConvention;
   dstApplied?: {
     active: boolean;
     offsetMin: number;

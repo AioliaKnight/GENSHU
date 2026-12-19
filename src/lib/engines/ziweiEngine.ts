@@ -13,7 +13,8 @@ export function calculateZiWei(input: BirthInput): ZiWeiResult {
     input.time,
     input.longitude ?? 120.0,
     input.timezoneOffset ?? 8,
-    input.latitude
+    input.latitude,
+    input.timeConvention ?? "true_solar"
   );
   const { year, month, day } = trueSolar.solarDate;
   const solarStr = `${year}-${month}-${day}`;

@@ -1,5 +1,5 @@
 import * as Astronomy from "astronomy-engine";
-import type { TrueSolarTimeResult } from "../types";
+import type { BirthTimeConvention, TrueSolarTimeResult } from "../types";
 
 export interface CityPreset {
   name: string;
@@ -232,7 +232,8 @@ export function computeTrueSolarTime(
   timeStr: string,
   longitude = 120.0,
   timezoneOffset = 8,
-  latitude?: number
+  latitude?: number,
+  timeConvention: BirthTimeConvention = "true_solar"
 ): TrueSolarTimeResult {
   const [y, m, d] = dateStr.split("-").map(Number);
   const [hh, mm] = timeStr.split(":").map(Number);
@@ -253,8 +254,18 @@ export function computeTrueSolarTime(
   const totalOffsetMin = dstApplied.offsetMin + longitudeOffsetMin + eotMin;
 
   // Apply offset in UTC milliseconds to avoid host TZ interference
-  const adjustedUtc = civilAsUtcMs + Math.round(totalOffsetMin * 60 * 1000);
-  const adj = new Date(adjustedUtc);
+  const trueSolarUtcMs = civilAsUtcMs + Math.round(totalOffsetMin * 60 * 1000);
+  const trueSolarAdj = new Date(trueSolarUtcMs);
+  const trueSolarShichenIdx = hourToShichenIndex(trueSolarAdj.getUTCHours());
+
+  // Select active effective timestamp per BirthTimeConvention (BaziQA v2.3.0: true_solar | stated | clock)
+  const effectiveMs =
+    timeConvention === "clock"
+      ? civilAsUtcMs
+      : timeConvention === "stated"
+      ? dstAdjustedMs
+      : trueSolarUtcMs;
+  const adj = new Date(effectiveMs);
 
   const sy = adj.getUTCFullYear();
   const sm = adj.getUTCMonth() + 1;
@@ -272,24 +283,30 @@ export function computeTrueSolarTime(
   const dstShichenIdx = hourToShichenIndex(dstAdjDate.getUTCHours());
   const toBranchIdx = (idx: number) => (idx === 12 ? 0 : idx);
   const hourPillarVaries =
-    new Set([toBranchIdx(clockShichenIdx), toBranchIdx(dstShichenIdx), toBranchIdx(shichenIndex)]).size > 1;
+    new Set([toBranchIdx(clockShichenIdx), toBranchIdx(dstShichenIdx), toBranchIdx(trueSolarShichenIdx)]).size > 1;
   const dayPillarVaries =
     new Set([
       effectiveSect1DayKey(civilAsUtcMs),
       effectiveSect1DayKey(dstAdjustedMs),
-      effectiveSect1DayKey(adjustedUtc),
+      effectiveSect1DayKey(trueSolarUtcMs),
     ]).size > 1;
+  const activeConvLabel =
+    timeConvention === "clock"
+      ? "原樣鐘錶時（clock）"
+      : timeConvention === "stated"
+      ? "扣除歷史夏令時標準時（stated）"
+      : "真太陽時（true_solar）";
   const conventionVariance = {
     hourPillarVaries,
     dayPillarVaries,
     clockShichenName: SHICHEN_NAMES[clockShichenIdx],
     dstAdjustedShichenName: SHICHEN_NAMES[dstShichenIdx],
-    trueSolarShichenName: SHICHEN_NAMES[shichenIndex],
+    trueSolarShichenName: SHICHEN_NAMES[trueSolarShichenIdx],
     note:
       hourPillarVaries || dayPillarVaries
-        ? `表定鐘錶時間（${SHICHEN_NAMES[clockShichenIdx]}）與真太陽時（${SHICHEN_NAMES[shichenIndex]}）跨越${
+        ? `表定鐘錶時間（${SHICHEN_NAMES[clockShichenIdx]}）、標準去夏令時（${SHICHEN_NAMES[dstShichenIdx]}）與真太陽時（${SHICHEN_NAMES[trueSolarShichenIdx]}）跨越${
             dayPillarVaries ? "日柱與時柱交界" : "時柱交界"
-          }，目前以真太陽時排盤；若流派或個人經驗偏向鐘錶時，建議同步對照相鄰時辰。`
+          }，目前以「${activeConvLabel}」排盤；依 BaziQA 實證建議同步對照相鄰時辰以反事實校驗。`
         : undefined,
   };
 
@@ -330,6 +347,7 @@ export function computeTrueSolarTime(
     shichenIndex,
     shichenName: SHICHEN_NAMES[shichenIndex],
     solarDate: { year: sy, month: sm, day: sd, hour: sh, minute: smin },
+    activeConvention: timeConvention,
     dstApplied,
     boundaryGuard,
     conventionVariance,

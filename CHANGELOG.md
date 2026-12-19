@@ -1,5 +1,16 @@
 # Changelog
 
+## [v12.136] — 2026-12-20
+### Added
+- **BaziQA v2.3.0 Three-Convention Time Engine (`src/lib/types/core.ts`, `src/lib/engines/trueSolarTime.ts`, `src/lib/engines/baziEngine.ts`, `src/lib/engines/ziweiEngine.ts`)**:
+  - Added selectable `BirthInput.timeConvention` (`"true_solar" | "stated" | "clock"`) propagated identically to both BaZi and ZiWei engines so overseas and historical-DST birthplaces (e.g., pre-1945 Taiwan UTC+9, pre-1982 SG/MY UTC+7:30, Kuala Lumpur −73 min longitude shift) can toggle between True Solar Time, BaziQA `stated` (historical DST-adjusted standard time), and raw `clock` time with live `conventionVariance` cross-boundary flags.
+- **Temporal Composition Priority & 3-Layer Convergence Engine (`src/lib/engines/baziLuckDrilldownEngine.ts`, `src/components/panels/bazi/BaziLuckDrilldownCard.tsx`)**:
+  - Added DaYun × LiuNian × Natal 3-layer convergence detection (`三層交會引動` for Three-Harmony/Three-Punishment completion and dual-layer pillar clash), deterministic `priorityScore` (1–100), `severityTier` (`L3 主導覆寫` / `L2 顯著變動` / `L1 輔助背景`), TongGuan mitigation bonus, strictly descending alert sorting, `dominantTrigger`, and `temporalCompositionSummary`.
+- **BaziQA Hard-Item & Counterfactual Calibration DB (`src/lib/data/baziTemporalHardRulesDB.ts`, `src/lib/engines/baziBenchmarkDomainEngine.ts`)**:
+  - Added 12 verified temporal-composition & anti-bias rules (`BQA-T01`–`BQA-T12`) and wired `counterfactualDowngrade` + `hourPillarVaries` confidence ceiling (`中`) + ranked `dominantTransitTrigger` into the 4-domain benchmark ledger.
+- **MCP Domain-Focused & Thin Payload Modes (`src/lib/mcp/manifest.ts`)**:
+  - Added `timeConvention`, `detailLevel: "thin" | "focused" | "full"`, and `focusDomain` to `mingli_analyze_full` and `mingli_bazi_sihe`, pruning unrelated system noise in `thin`/`focused` modes while surfacing `annualDominantTrigger`, `timeConventionMeta`, and `domainFocusBrief`.
+
 ## [v12.135] — 2026-12-20
 ### Added
 - **Complete MCP Telemetry & Extreme-Imbalance Guard (`src/lib/mcp/manifest.ts`)**:

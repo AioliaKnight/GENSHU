@@ -15,6 +15,8 @@ import type { BaziResult, NatalChartResult, ElementName } from "@/lib/types";
 import { auditZipingShenfengCanon } from "@/lib/data/baziZipingShenfengCanonDB";
 import { auditHellenisticCanon } from "@/lib/data/astroHellenisticCanonDB";
 import { computeBaziFiveSchoolReasoning, type ConfidenceTier } from "@/lib/engines/baziFiveSchoolReasoningEngine";
+import { buildDaYunDrilldown } from "@/lib/engines/baziLuckDrilldownEngine";
+import { auditTemporalHardRules } from "@/lib/data/baziTemporalHardRulesDB";
 
 export type BenchmarkDomainKey = "career" | "wealth" | "marriage" | "health";
 
@@ -33,6 +35,10 @@ export interface BenchmarkDomainEntry {
   actionGuardrail: string;
   /** Falsifiable real-life calibration check (BaziQA empirical humility) */
   falsifiableCheck: string;
+  /** Counterfactual downgrade guard (BaziQA v2.3.0: time convention shift / mitigation / anti-verbosity) */
+  counterfactualDowngrade?: string;
+  /** Ranked dominant DaYun × LiuNian × Natal trigger for this year */
+  dominantTransitTrigger?: string;
 }
 
 export interface BenchmarkDomainLedgerReport {
@@ -84,9 +90,15 @@ function clamp(v: number, lo: number, hi: number): number {
   return Math.max(lo, Math.min(hi, Math.round(v)));
 }
 
-function deriveTier(consensusTier: ConfidenceTier, hasClash: boolean, agreementBonus: boolean): ConfidenceTier {
-  if (consensusTier === "高" && agreementBonus && !hasClash) return "高";
+function deriveTier(
+  consensusTier: ConfidenceTier,
+  hasClash: boolean,
+  agreementBonus: boolean,
+  hourPillarVaries = false
+): ConfidenceTier {
   if (consensusTier === "低" && hasClash) return "低";
+  if (hourPillarVaries) return "中"; // BQA-T06: cap confidence at 中 when time convention flips hour pillar
+  if (consensusTier === "高" && agreementBonus && !hasClash) return "高";
   return "中";
 }
 
@@ -126,8 +138,35 @@ export function computeBenchmarkDomainLedger(params: {
 
   const candidateYears = [targetYear - 2, targetYear - 1, targetYear, targetYear + 1, targetYear + 2];
   const entriesByYear: Record<number, BenchmarkDomainEntry[]> = {};
+  const hourPillarVaries = Boolean(bazi.trueSolar?.conventionVariance?.hourPillarVaries);
+
+  // Pre-index ranked dominant temporal triggers from DaYun × LiuNian drilldown
+  const dominantByYear = new Map<number, string>();
+  const hasL3ByYear = new Map<number, boolean>();
+  for (const dy of bazi.daYun || []) {
+    if (dy.endYear < candidateYears[0] || dy.startYear > candidateYears[candidateYears.length - 1]) continue;
+    for (const ln of buildDaYunDrilldown(bazi, dy)) {
+      if (ln.dominantTrigger) {
+        dominantByYear.set(ln.year, `${ln.dominantTrigger.severityTier}·${ln.dominantTrigger.label}`);
+        hasL3ByYear.set(ln.year, ln.dominantTrigger.severityTier === "L3 主導覆寫");
+      }
+    }
+  }
 
   for (const yr of candidateYears) {
+    const dominantTransitTrigger = dominantByYear.get(yr);
+    const hardRules = auditTemporalHardRules({
+      hasThreeLayerConvergence: Boolean(dominantTransitTrigger?.includes("三層交會")),
+      hasExtremeImbalance: bazi.dayMaster.strengthScore >= 76 || bazi.dayMaster.strengthScore <= 24,
+      hourPillarVaries,
+      hasDominantL3: Boolean(hasL3ByYear.get(yr)),
+      isLateZi: bazi.trueSolar?.shichenIndex === 12,
+    });
+    const baseCounterfactual = hourPillarVaries
+      ? "反事實降階（BQA-T06）：表定鐘錶時與真太陽時跨越時柱交界，本域信心已強制封頂為「中」；若實際人生事件較貼合相鄰時辰，應切換口徑重驗。"
+      : dominantTransitTrigger
+      ? `反事實降階（BQA-T01/T05）：主導觸發為「${dominantTransitTrigger}」；若當年現實已有穩固緩衝或通關資源，實際波動將比純干支推演降一階。`
+      : "反事實降階（BQA-T09）：當年未見 L3 主導覆寫，維持平實基線判讀，避免過度戲劇化推論。";
     const { gan, zhi, gz } = yearToGanZhi(yr);
     const ganEl = STEM_ELEMENT[gan] || "木";
     const zhiEl = BRANCH_ELEMENT[zhi] || "木";
@@ -191,6 +230,7 @@ export function computeBenchmarkDomainLedger(params: {
 
     const sharedRuleIds = [
       ...zipingAudit.traceableRuleIds,
+      ...hardRules.slice(0, 2).map((r) => r.ruleId),
       ...(hellenistic?.royalStarHits[0] ? [hellenistic.royalStarHits[0].star.code] : []),
     ];
 
@@ -201,7 +241,7 @@ export function computeBenchmarkDomainLedger(params: {
         year: yr,
         annualGanZhi: gz,
         score: careerScore,
-        confidenceTier: deriveTier(fiveSchool.uncertainty.overallTier, hitsMonth, isXiYear && careerHit),
+        confidenceTier: deriveTier(fiveSchool.uncertainty.overallTier, hitsMonth, isXiYear && careerHit, hourPillarVaries),
         factSignals: careerFacts,
         traceableRuleIds: sharedRuleIds,
         verdict:
@@ -214,6 +254,8 @@ export function computeBenchmarkDomainLedger(params: {
         falsifiableCheck: hitsMonth
           ? `核驗點：若 ${yr} 年出現部門改組、角色調整或主動轉職契機，即印證月令沖動訊號；否則以既有團隊深耕為準。`
           : `核驗點：若 ${yr} 年核心交付與考核回饋穩步推進，即印證格局順行；若感到明顯阻滯，優先檢核是否偏離喜用（${bazi.dayMaster.xiYong.join("、")}）。`,
+        counterfactualDowngrade: baseCounterfactual,
+        dominantTransitTrigger,
       },
       {
         domain: "wealth",
@@ -221,7 +263,7 @@ export function computeBenchmarkDomainLedger(params: {
         year: yr,
         annualGanZhi: gz,
         score: wealthScore,
-        confidenceTier: deriveTier(fiveSchool.uncertainty.overallTier, isJiYear, isXiYear && wealthHit),
+        confidenceTier: deriveTier(fiveSchool.uncertainty.overallTier, isJiYear, isXiYear && wealthHit, hourPillarVaries),
         factSignals: wealthFacts,
         traceableRuleIds: sharedRuleIds,
         verdict:
@@ -232,6 +274,8 @@ export function computeBenchmarkDomainLedger(params: {
             : `${yr}（${gz}）易見非計畫性支出或合夥分利爭議，務必降槓桿並留足半年防禦現金。`,
         actionGuardrail: zipingAudit.shenfengPrescription.actionGuardrail,
         falsifiableCheck: `核驗點：檢視 ${yr} 年儲蓄率與主動收入增幅；若未見明顯進帳波段，切勿硬追高風險標的。`,
+        counterfactualDowngrade: baseCounterfactual,
+        dominantTransitTrigger,
       },
       {
         domain: "marriage",
@@ -239,7 +283,7 @@ export function computeBenchmarkDomainLedger(params: {
         year: yr,
         annualGanZhi: gz,
         score: marriageScore,
-        confidenceTier: deriveTier(fiveSchool.uncertainty.overallTier, hitsSpouse, !hitsSpouse && isXiYear),
+        confidenceTier: deriveTier(fiveSchool.uncertainty.overallTier, hitsSpouse, !hitsSpouse && isXiYear, hourPillarVaries),
         factSignals: marriageFacts,
         traceableRuleIds: sharedRuleIds,
         verdict:
@@ -252,6 +296,8 @@ export function computeBenchmarkDomainLedger(params: {
         falsifiableCheck: hitsSpouse
           ? `核驗點：若 ${yr} 年在居住安排、財務共識或溝通頻率上出現關鍵談判，即印證日支動象。`
           : `核驗點：若 ${yr} 年與伴侶或核心盟友維持低摩擦協作，即符合平穩基線。`,
+        counterfactualDowngrade: baseCounterfactual,
+        dominantTransitTrigger,
       },
       {
         domain: "health",
@@ -259,7 +305,7 @@ export function computeBenchmarkDomainLedger(params: {
         year: yr,
         annualGanZhi: gz,
         score: healthScore,
-        confidenceTier: deriveTier(fiveSchool.uncertainty.overallTier, hitsMonth || hitsSpouse, isXiYear),
+        confidenceTier: deriveTier(fiveSchool.uncertainty.overallTier, hitsMonth || hitsSpouse, isXiYear, hourPillarVaries),
         factSignals: healthFacts,
         traceableRuleIds: sharedRuleIds,
         verdict:
@@ -270,6 +316,8 @@ export function computeBenchmarkDomainLedger(params: {
             : `${yr}（${gz}）長期高壓或作息失衡容易直接反映在體力與睡眠品質上，今年應把「降載復原」排在首位。`,
         actionGuardrail: "非醫療建議：以固定睡眠節律、適度伸展與定期健康檢查守住長期續航底線。",
         falsifiableCheck: `核驗點：觀察 ${yr} 年連續高壓兩週後的睡眠與專注度回彈速度，作為調整工作負載的即時儀表。`,
+        counterfactualDowngrade: baseCounterfactual,
+        dominantTransitTrigger,
       },
     ];
   }
