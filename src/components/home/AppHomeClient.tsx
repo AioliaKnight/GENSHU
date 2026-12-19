@@ -14,10 +14,12 @@ import {
   BookOpen,
   Calendar,
   ChevronRight,
+  Columns2,
   Grid2x2,
   HardDrive,
   Search,
   ShieldCheck,
+  Sparkles,
   Star,
   Wand2,
   X,
@@ -70,7 +72,7 @@ import {
   type SettlingCheckinEntry,
   type SettlingModeId,
 } from "@/lib/mascot/companionAchievements";
-import type { MascotId } from "@/lib/mascot/genshuTrioProfile";
+import { GENSHU_MASCOT_TRIO, type MascotId } from "@/lib/mascot/genshuTrioProfile";
 import { MASCOT_LEVEL_UP_QUOTES, resolveCompanionBondTier } from "@/lib/mascot/mascotCompanionBank";
 import { GenshuMascotScene, type MascotBubblePayload } from "@/components/common/GenshuMascotScene";
 import {
@@ -277,6 +279,8 @@ export function AppHomeClient() {
   const [recentLogs, setRecentLogs] = useState<UnifiedDivinationLog[]>([]);
   const [emaDaysCount, setEmaDaysCount] = useState(0);
 
+  const [dailyHubTab, setDailyHubTab] = useState<"briefing" | "companion">("briefing");
+  const [showBothDaily, setShowBothDaily] = useState(false);
   const [shelfTab, setShelfTab] = useState<"profiles" | "logs">("profiles");
   const [activeLayerCode, setActiveLayerCode] = useState<string>(NAV_GROUPS[0]?.code ?? "01");
   const [showAllLayers, setShowAllLayers] = useState(false);
@@ -1093,132 +1097,264 @@ export function AppHomeClient() {
                   </span>
                 </Link>
               </m.div>
+
+              {/* Above-the-Fold 4-Tile Daily Quick-Action Strip */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-0.5">
+                <button
+                  type="button"
+                  onClick={() => setShowSettlingModal(true)}
+                  className={`rounded-xl px-3 py-2.5 border text-left transition-colors flex items-center gap-2.5 cursor-pointer group ${
+                    sealedToday
+                      ? "pill-jade border-[var(--accent-jade)]/45 hover:opacity-90"
+                      : "surface-elevated border-[var(--accent-cinnabar)]/40 hover:border-[var(--accent-cinnabar)]"
+                  }`}
+                >
+                  <span className="w-8 h-8 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
+                    <Sparkles className={`w-4 h-4 ${sealedToday ? "tone-jade" : "tone-cinnabar"}`} />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="font-serif-editorial font-bold text-xs text-[var(--text-main)] truncate">
+                      {sealedToday ? "今日已定心" : "今日定心"}
+                    </div>
+                    <div className="text-[11px] text-[var(--text-muted)] truncate">
+                      {hydrated && settlingMetrics.currentStreak > 0
+                        ? `連續 ${settlingMetrics.currentStreak} 天`
+                        : "1 分鐘落印"}
+                    </div>
+                  </div>
+                </button>
+
+                {[
+                  {
+                    href: "/tarot",
+                    icon: Wand2,
+                    title: "今日塔羅",
+                    sub: "靜心抽一牌",
+                    tone: "tone-gold",
+                  },
+                  {
+                    href: "/timing",
+                    icon: Calendar,
+                    title: "今日吉時",
+                    sub: "時辰與方位",
+                    tone: "tone-brand",
+                  },
+                  {
+                    href: "/living-chart",
+                    icon: Activity,
+                    title: "活盤脈搏",
+                    sub: hydrated && emaDaysCount > 0 ? `已記 ${emaDaysCount} 天` : "15 秒打卡",
+                    tone: "tone-jade",
+                  },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="rounded-xl surface-elevated px-3 py-2.5 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex items-center gap-2.5 group min-w-0"
+                    >
+                      <span className="w-8 h-8 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
+                        <Icon className={`w-4 h-4 ${item.tone}`} />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="font-serif-editorial font-bold text-xs text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors truncate">
+                          {item.title}
+                        </div>
+                        <div className="text-[11px] text-[var(--text-muted)] truncate">
+                          {item.sub}
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
           </m.section>
 
-          {/* 1.5. East × West Daily Briefing (12-Zodiac Horoscope + Classical Almanac) */}
-          <m.div {...fadeUp(0.04)} className="space-y-2">
-            <div className="flex items-center justify-between px-0.5">
+          {/* 01. Unified Progressive-Disclosure Daily Hub (Briefing | Mascot Companion + Live Sky Strip) */}
+          <m.section {...fadeUp(0.04)} aria-label="今日中樞" className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
               <div className="flex items-center gap-2">
                 <span className="font-mono text-xs font-bold tone-gold tracking-[0.12em]">01</span>
                 <h2 className="font-serif-editorial text-[14.5px] font-bold text-[var(--text-main)] tracking-[0.04em]">
-                  今日氣運與星象摘要
+                  今日中樞
                 </h2>
               </div>
-              <span className="text-xs text-[var(--text-muted)]">每日自動更新</span>
-            </div>
-            <DailyBriefingCard
-              briefing={dailyBriefing}
-              selectedSignId={selectedSignId}
-              natalSignId={natalSignId}
-              onSelectSign={(id) => {
-                setSelectedSignId(id);
-                setHasCustomSign(true);
-              }}
-              notificationEnabled={isNotifActive}
-              morningTime={notifSettings.morningTime || "08:00"}
-              onOpenNotifications={() => setShowNotifModal(true)}
-              sealedTodayOverride={sealedToday}
-              onOpenSettlingRitual={() => setShowSettlingModal(true)}
-            />
-          </m.div>
 
-          {/* 1.8. Interactive Mascot Trio Companion Dock (Pet, Jokes, Fortune Slip, Mood Empathy) */}
-          <m.div {...fadeUp(0.05)} className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                {!showBothDaily && (
+                  <div
+                    role="tablist"
+                    aria-label="今日中樞切換"
+                    className="inline-flex flex-wrap items-center gap-1 p-0.5 rounded-xl surface-elevated border border-[var(--border-subtle)]"
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={dailyHubTab === "briefing"}
+                      onClick={() => setDailyHubTab("briefing")}
+                      className={`relative px-2.5 py-1 rounded-[10px] text-xs font-serif-editorial font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                        dailyHubTab === "briefing"
+                          ? "text-[var(--text-main)]"
+                          : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      {dailyHubTab === "briefing" && (
+                        <m.span
+                          layoutId="home-daily-hub-pill"
+                          transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                          className="absolute inset-0 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-subtle)]"
+                        />
+                      )}
+                      <span className="relative z-10 inline-flex items-center gap-1.5">
+                        <span>氣運與黃曆</span>
+                        {hydrated && (
+                          <span className="text-[11px] font-mono tone-gold">
+                            {dailyBriefing.almanac.dayGanZhi}日
+                          </span>
+                        )}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={dailyHubTab === "companion"}
+                      onClick={() => setDailyHubTab("companion")}
+                      className={`relative px-2.5 py-1 rounded-[10px] text-xs font-serif-editorial font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                        dailyHubTab === "companion"
+                          ? "text-[var(--text-main)]"
+                          : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                      }`}
+                    >
+                      {dailyHubTab === "companion" && (
+                        <m.span
+                          layoutId="home-daily-hub-pill"
+                          transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                          className="absolute inset-0 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-subtle)]"
+                        />
+                      )}
+                      <span className="relative z-10 inline-flex items-center gap-1.5">
+                        <span>靈獸陪伴閣</span>
+                        <span className="text-[11px] font-mono tone-brand">
+                          {GENSHU_MASCOT_TRIO[activeMascot].nameZh}
+                        </span>
+                      </span>
+                    </button>
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => setShowBothDaily((v) => !v)}
+                  className="text-[11.5px] font-semibold text-[var(--text-muted)] hover:text-[var(--accent-brand)] inline-flex items-center gap-1 px-2 py-1 rounded-lg surface-card border border-[var(--border-subtle)] cursor-pointer transition-colors"
+                >
+                  <Columns2 className="w-3.5 h-3.5" />
+                  <span>{showBothDaily ? "單區聚焦" : "雙區展開"}</span>
+                </button>
+              </div>
+            </div>
+
+            {showBothDaily ? (
+              <div className="space-y-4">
+                <DailyBriefingCard
+                  briefing={dailyBriefing}
+                  selectedSignId={selectedSignId}
+                  natalSignId={natalSignId}
+                  onSelectSign={(id) => {
+                    setSelectedSignId(id);
+                    setHasCustomSign(true);
+                  }}
+                  notificationEnabled={isNotifActive}
+                  morningTime={notifSettings.morningTime || "08:00"}
+                  onOpenNotifications={() => setShowNotifModal(true)}
+                  sealedTodayOverride={sealedToday}
+                  onOpenSettlingRitual={() => setShowSettlingModal(true)}
+                />
+                <CompanionDockCard
+                  activeMascot={activeMascot}
+                  onSelectMascot={handleSelectMascot}
+                  mascotBondXp={mascotBondXp}
+                  dailyQuota={dailyQuota}
+                  streakCount={settlingMetrics.currentStreak}
+                  sealedToday={sealedToday}
+                  onOpenSettlingRitual={() => setShowSettlingModal(true)}
+                  onOpenAchievements={handleOpenAchievements}
+                  onAttemptInteraction={handleAttemptCompanionInteraction}
+                  onClaimComboBonus={handleClaimComboBonus}
+                  recent7Days={recent7Days}
+                  unlockedAchievementCount={unlockedAchievementCount}
+                  totalAchievementCount={evaluatedAchievements.length}
+                  activeName={activeName || undefined}
+                />
+              </div>
+            ) : (
+              <AnimatePresence mode="wait">
+                {dailyHubTab === "briefing" ? (
+                  <m.div
+                    key="daily-briefing-pane"
+                    initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
+                    transition={{ duration: 0.2, ease: SONG_EASE }}
+                  >
+                    <DailyBriefingCard
+                      briefing={dailyBriefing}
+                      selectedSignId={selectedSignId}
+                      natalSignId={natalSignId}
+                      onSelectSign={(id) => {
+                        setSelectedSignId(id);
+                        setHasCustomSign(true);
+                      }}
+                      notificationEnabled={isNotifActive}
+                      morningTime={notifSettings.morningTime || "08:00"}
+                      onOpenNotifications={() => setShowNotifModal(true)}
+                      sealedTodayOverride={sealedToday}
+                      onOpenSettlingRitual={() => setShowSettlingModal(true)}
+                    />
+                  </m.div>
+                ) : (
+                  <m.div
+                    key="daily-companion-pane"
+                    initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
+                    transition={{ duration: 0.2, ease: SONG_EASE }}
+                  >
+                    <CompanionDockCard
+                      activeMascot={activeMascot}
+                      onSelectMascot={handleSelectMascot}
+                      mascotBondXp={mascotBondXp}
+                      dailyQuota={dailyQuota}
+                      streakCount={settlingMetrics.currentStreak}
+                      sealedToday={sealedToday}
+                      onOpenSettlingRitual={() => setShowSettlingModal(true)}
+                      onOpenAchievements={handleOpenAchievements}
+                      onAttemptInteraction={handleAttemptCompanionInteraction}
+                      onClaimComboBonus={handleClaimComboBonus}
+                      recent7Days={recent7Days}
+                      unlockedAchievementCount={unlockedAchievementCount}
+                      totalAchievementCount={evaluatedAchievements.length}
+                      activeName={activeName || undefined}
+                    />
+                  </m.div>
+                )}
+              </AnimatePresence>
+            )}
+
+            <HomeLiveSkyStrip />
+          </m.section>
+
+          {/* 02. Core Flagship Studios & Personal Shelf (Responsive 2-Column Pairing) */}
+          <div className="space-y-3">
             <div className="flex items-center justify-between px-0.5">
               <div className="flex items-center gap-2">
                 <span className="font-mono text-xs font-bold tone-gold tracking-[0.12em]">02</span>
                 <h2 className="font-serif-editorial text-[14.5px] font-bold text-[var(--text-main)] tracking-[0.04em]">
-                  書房靈獸陪伴與定心儀式
+                  核心專館與書房紀錄
                 </h2>
               </div>
-              <span className="text-xs text-[var(--text-muted)]">玄小狐・樞小鶴・窯小猊</span>
-            </div>
-            <CompanionDockCard
-              activeMascot={activeMascot}
-              onSelectMascot={handleSelectMascot}
-              mascotBondXp={mascotBondXp}
-              dailyQuota={dailyQuota}
-              streakCount={settlingMetrics.currentStreak}
-              sealedToday={sealedToday}
-              onOpenSettlingRitual={() => setShowSettlingModal(true)}
-              onOpenAchievements={handleOpenAchievements}
-              onAttemptInteraction={handleAttemptCompanionInteraction}
-              onClaimComboBonus={handleClaimComboBonus}
-              recent7Days={recent7Days}
-              unlockedAchievementCount={unlockedAchievementCount}
-              totalAchievementCount={evaluatedAchievements.length}
-              activeName={activeName || undefined}
-            />
-          </m.div>
-
-          {/* 1.5 Live Sky Moon Countdown, 90-Day .ics Calendar Export & Studio Quick Links */}
-          <m.div {...fadeUp(0.05)}>
-            <HomeLiveSkyStrip />
-          </m.div>
-
-          {/* 2-4. Responsive Desktop 2-Column Utility Pairing (Single Column on Mobile) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
-            <div className="lg:col-span-7 space-y-5 sm:space-y-6">
-          {/* 2. Today's 3-Column Tactile Ritual Dock (Zero Prose Bloat) */}
-          <m.section {...fadeUp(0.06)} aria-label="今日三韻" className="grid grid-cols-3 gap-2.5 sm:gap-3">
-            {[
-              {
-                href: "/tarot",
-                icon: Wand2,
-                title: "今日塔羅",
-                sub: "靜心抽一牌",
-                tone: "tone-gold",
-              },
-              {
-                href: "/timing",
-                icon: Calendar,
-                title: "今日吉時",
-                sub: "時辰與方位",
-                tone: "tone-brand",
-              },
-              {
-                href: "/living-chart",
-                icon: Activity,
-                title: "活盤脈搏",
-                sub: hydrated && emaDaysCount > 0 ? `已記 ${emaDaysCount} 天` : "15 秒打卡",
-                tone: "tone-jade",
-              },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <m.div
-                  key={item.href}
-                  whileTap={prefersReduced ? undefined : { scale: 0.95 }}
-                  transition={{ type: "spring", stiffness: 420, damping: 28 }}
-                >
-                  <Link
-                    href={item.href}
-                    className="h-full surface-card rounded-2xl px-3 py-3.5 sm:p-4 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex flex-col items-center text-center gap-2 group"
-                  >
-                    <span className="w-9 h-9 rounded-xl surface-elevated border border-[var(--border-subtle)] flex items-center justify-center group-hover:border-[var(--border-strong)] transition-colors">
-                      <Icon className={`w-4 h-4 ${item.tone}`} />
-                    </span>
-                    <div className="space-y-0.5 min-w-0">
-                      <div className="font-serif-editorial font-bold text-[13px] sm:text-sm text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors">
-                        {item.title}
-                      </div>
-                      <div className="text-xs text-[var(--text-muted)] truncate">
-                        {item.sub}
-                      </div>
-                    </div>
-                  </Link>
-                </m.div>
-              );
-            })}
-          </m.section>
-
-          {/* 3. Four-Kiln Signature Grid (2×2 Mobile / 4-Col Desktop) */}
-          <m.section {...fadeUp(0.11)} className="space-y-2.5">
-            <div className="flex items-center justify-between px-0.5">
-              <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
-                四大專館
-              </h2>
               <Link
                 href="/cross"
                 className="text-[11.5px] font-semibold tone-brand hover:underline inline-flex items-center gap-0.5"
@@ -1228,7 +1364,11 @@ export function AppHomeClient() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+            <div className="lg:col-span-7 space-y-5 sm:space-y-6">
+          {/* 3. Four-Kiln Signature Grid (2×2 Balanced Flagship Cards) */}
+          <m.section {...fadeUp(0.08)} aria-label="四大專館">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
               {FLAGSHIP_TILES.map((tile) => (
                 <m.div
                   key={tile.href}
@@ -1464,6 +1604,7 @@ export function AppHomeClient() {
             </AnimatePresence>
           </m.section>
 
+          </div>
           </div>
 
           {/* 5. Interactive 6-Layer Studio Index + Instant 20-Studio Filter (Zero Scroll Wall) */}
