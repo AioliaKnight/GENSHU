@@ -14,6 +14,7 @@ import { HD_GATES_DB } from "@/lib/data/astroAndHumanDesignDB";
 import { GENE_KEYS_64_DB, HD_LINE_ARCHETYPES } from "@/lib/data/geneKeys64DB";
 import { getHexagramByKingWen } from "@/lib/data/iching64Hexagrams";
 import { ALL_CHANNELS } from "./humanDesignChannelsDB";
+import { composeCrossAngleGuide, composeDefinitionPlainGuide } from "./humanDesignNarrativeDB";
 
 export interface EnergyIsland {
   id: number;
@@ -693,15 +694,24 @@ export function analyzeHumanDesignStructure(hd: HumanDesignResult): HumanDesignS
   ];
 
   const crossName = hd.incarnationCross || "";
-  const crossAngleGuide = crossName.includes("左角度")
-    ? "左角度交叉（Left Angle Cross，對應 5/1、5/2、6/2、6/3）：依《The Incarnation Crosses by Profile》理則，屬跨人際業力軌跡，你的人生主線會在與重要夥伴、群眾或客戶的真實交會中不斷被推進。"
-    : crossName.includes("並列")
-    ? "並列交叉（Juxtaposition Cross，對應 4/1）：依《The Incarnation Crosses by Profile》理則，屬高度專一的固定軌跡，把核心天賦深耕成獨門軌道最能發揮長期複利。"
-    : "右角度交叉（Right Angle Cross，對應 1/3–4/6）：依《The Incarnation Crosses by Profile》理則，屬個人宿命軌跡，先忠實活出自己的好奇與內在權威，生命主題便會水到渠成。";
+  const crossAngleGuide = composeCrossAngleGuide({
+    incarnationCross: crossName,
+    profile: hd.profile,
+    pSunGate: crossPillars[0]?.gate ?? 1,
+    pSunTheme: crossPillars[0]?.theme ?? "核心天賦",
+    dSunGate: crossPillars[2]?.gate ?? 1,
+    dSunTheme: crossPillars[2]?.theme ?? "內在光輝",
+  });
+  const definitionPlainGuide = composeDefinitionPlainGuide({
+    definition: hd.definition,
+    islandCount,
+    islandLabels: islands.map((is) => is.label),
+    pSunGate: crossPillars[0]?.gate ?? 1,
+  });
 
   return {
     definition: hd.definition,
-    definitionPlainGuide: DEFINITION_GUIDE[hd.definition] || DEFINITION_GUIDE["單一定義"],
+    definitionPlainGuide: definitionPlainGuide || DEFINITION_GUIDE[hd.definition] || DEFINITION_GUIDE["單一定義"],
     islandCount,
     islands,
     splitMode,

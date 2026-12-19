@@ -3,6 +3,17 @@ import {
   HD_GATE_TRANSIT_ACTION_DB,
   HD_TRANSIENT_CENTER_ALERTS,
 } from "../data/palaceAndTransitNarrativeDB";
+import {
+  composeAuthorityExplain,
+  composeCircuitryPlainGuide,
+  composeConnectionChannelAdvice,
+  composeConnectionSummaryVerdict,
+  composeDailyTransitTheme,
+  composeProfileExplain,
+  composeSplitBridgeGuide,
+  composeTypePlainGuide,
+  composeVariablesSummary,
+} from "../data/humanDesignNarrativeDB";
 import type {
   BirthInput,
   HDActivation,
@@ -128,12 +139,14 @@ function computeHDVariables(birthUtc: Date, designUtc: Date): HumanDesignResult[
 
   const code = `P${pSun.arrow}${pNode.arrow} D${dSun.arrow}${dNode.arrow}`;
   const leftCount = [pSun.arrow, pNode.arrow, dSun.arrow, dNode.arrow].filter((a) => a === "L").length;
-  const summary =
-    leftCount >= 3
-      ? `你的四箭頭組合為 ${code}（偏左箭頭主動策略型）：天生擅長拆解目標、建立固定流程與刻意精進，用清晰結構掌控節奏會讓你事半功倍。`
-      : leftCount <= 1
-      ? `你的四箭頭組合為 ${code}（偏右箭頭全景感受型）：你的大腦像高解析度廣角海綿，越放鬆、越不硬逼自己死背硬規劃，越能在關鍵時刻湧現神來一筆的洞察。`
-      : `你的四箭頭組合為 ${code}（左右平衡雙軌型）：兼具左腦策略執行與右腦全景感知，可依任務性質在「聚焦攻堅」與「彈性感受」之間自由切換。`;
+  const summary = composeVariablesSummary({
+    code,
+    leftCount,
+    digestionName: dig.name,
+    environmentName: env.name,
+    perspectiveName: per.name,
+    motivationName: mot.name,
+  });
 
   return {
     code,
@@ -307,7 +320,7 @@ export function computeSplitBridge(
       componentCount: 0,
       splitType: "無定義反映者",
       bridgeGates: [],
-      plainGuide: "九大能量中心全數開放，無固定能量斷層；你透過環境與月相週期自然體會不同人群的節奏。",
+      plainGuide: composeSplitBridgeGuide({ componentCount: 0, definedCenters, bridgeGates: [] }),
     };
   }
   if (count === 1) {
@@ -316,7 +329,7 @@ export function computeSplitBridge(
       componentCount: 1,
       splitType: "單一定義無斷層",
       bridgeGates: [],
-      plainGuide: "所有已定義中心彼此串聯為單一完整能量迴路，內在決策與行動能自給自足，無須仰賴他人橋接。",
+      plainGuide: composeSplitBridgeGuide({ componentCount: 1, definedCenters, bridgeGates: [] }),
     };
   }
 
@@ -351,13 +364,12 @@ export function computeSplitBridge(
   }
 
   if (bridgeGates.length > 0) {
-    const gateListStr = bridgeGates.map((b) => `${b.missingGate}號（${b.ichingName}）`).join("、");
     return {
       isSplit: true,
       componentCount: count,
       splitType: "單閘門直連橋接",
       bridgeGates,
-      plainGuide: `你的能量中心分為 ${count} 塊獨立島嶼，最關鍵的直連橋接閘門為 ${gateListStr}。遇到帶有這些閘門的夥伴或流日過境時，容易立刻產生「豁然貫通、特別合拍」的強烈吸引感；辨識這份機制即可避免過度依賴他人補位。`,
+      plainGuide: composeSplitBridgeGuide({ componentCount: count, definedCenters, bridgeGates }),
     };
   }
 
@@ -366,7 +378,7 @@ export function computeSplitBridge(
     componentCount: count,
     splitType: "遠距多閘門橋接",
     bridgeGates: [],
-    plainGuide: `你的能量中心分為 ${count} 塊遠距區域（需透過多個閘門或公共場合氣場自然串聯）。適度到咖啡館、圖書館或多元團隊空間工作，往往能讓思緒與行動自然流動起來。`,
+    plainGuide: composeSplitBridgeGuide({ componentCount: count, definedCenters, bridgeGates: [] }),
   };
 }
 
@@ -401,18 +413,10 @@ export function computeCircuitrySummary(
   ].sort((a, b) => b.val - a.val);
 
   const dominant = ranked[0].key;
-  const guideMap: Record<typeof dominant, string> = {
-    "個體迴路": "以原創突破、反共識洞見與個人獨特風格為核心動能，越堅持真誠差異化越能啟發他人。",
-    "家族迴路": "重視信任契約、核心圈資源互助與實際落地成果，最適合深耕長期夥伴與高黏著社群。",
-    "集體迴路": "擅長提煉可複製的系統邏輯或敘事經驗並分享給大眾，天然具備策略顧問與公共影響力。",
-    "整合迴路": "高度聚焦當下自我存活直覺與高速執行，先把自己活出最佳狀態就能自然帶動周圍。",
-    "無固定通道（反映者）": "無固定接通通道，隨環境與月相週期自然映射群體氣場。",
-  };
-
   return {
     dominant,
     counts,
-    plainGuide: guideMap[dominant],
+    plainGuide: composeCircuitryPlainGuide({ dominant, counts, channels }),
   };
 }
 
@@ -535,13 +539,44 @@ export function calculateHumanDesign(input: BirthInput): HumanDesignResult {
     comps === 0 ? "無定義" : comps === 1 ? "單一定義" : comps === 2 ? "二分人" : comps === 3 ? "三分人" : "四分人";
 
   const pSunGateInfo = HD_GATES_DB[pSun.gate];
+  const dSunGateInfo = HD_GATES_DB[dSun.gate];
   const sunGateLabel = pSunGateInfo
     ? `${pSunGateInfo.iching}・${pSunGateInfo.theme}`
     : GATE_ICHING_NAME[pSun.gate] || `第${pSun.gate}閘門`;
   const incarnationCross = `${profMeta.angle}之【${pSun.gate}號・${sunGateLabel}】（${pSun.gate}/${personality[1].gate} ｜ ${dSun.gate}/${design[1].gate}）`;
-  const enrichedTypeGuide = pSunGateInfo
-    ? `${typePlainGuide} 本命個性太陽落第 ${pSun.gate} 閘門（${pSunGateInfo.iching}）：高頻天賦為「${pSunGateInfo.gift}」，低頻須防「${pSunGateInfo.shadow}」。`
-    : typePlainGuide;
+  const enrichedTypeGuide = composeTypePlainGuide({
+    type,
+    profile,
+    profileName: profMeta.name,
+    definition,
+    definedCount: definedCenters.length,
+    topChannel: channels[0],
+    dominantCircuit: circuitrySummary.dominant,
+    pSunGate: pSun.gate,
+    pSunIching: pSunGateInfo?.iching,
+    pSunTheme: pSunGateInfo?.theme,
+    pSunGift: pSunGateInfo?.gift,
+    pSunShadow: pSunGateInfo?.shadow,
+  });
+  const enrichedAuthorityExplain = composeAuthorityExplain({
+    authority,
+    type,
+    definition,
+    definedCount: definedCenters.length,
+    pSunGate: pSun.gate,
+  });
+  const enrichedProfileExplain = composeProfileExplain({
+    profile,
+    profileName: profMeta.name,
+    angle: profMeta.angle,
+    type,
+    pSunGate: pSun.gate,
+    pSunTheme: pSunGateInfo?.theme,
+    dSunGate: dSun.gate,
+    dSunTheme: dSunGateInfo?.theme,
+  });
+  void typePlainGuide;
+  void authorityExplain;
 
   return {
     type,
@@ -550,10 +585,10 @@ export function calculateHumanDesign(input: BirthInput): HumanDesignResult {
     signature,
     notSelf,
     authority,
-    authorityExplain,
+    authorityExplain: enrichedAuthorityExplain,
     profile,
     profileName: profMeta.name,
-    profileExplain: profMeta.explain,
+    profileExplain: enrichedProfileExplain,
     definition,
     incarnationCross,
     designDateUtc: designUtc.toISOString().slice(0, 16).replace("T", " ") + " UTC",
@@ -647,13 +682,16 @@ export function calculateHumanDesignTransits(
   const transientAlert = priorityCenter ? `；${HD_TRANSIENT_CENTER_ALERTS[priorityCenter]}` : "";
   const shortAuth = natal.authority.split("（")[0];
 
-  let dailyTheme = `今日流日太陽行經${sunGateBrief}，回到你的【${shortAuth}】拿捏節奏即可${transientAlert}。`;
-  if (ephemeralChannels.length > 0) {
-    const top = ephemeralChannels[0];
-    dailyTheme = `今日流日（${top.transitPlanets.join("／")}）精準接通你的第 ${top.natalGate} 懸掛閘門，暫時啟動「${top.channel.id} ${top.channel.name}」（${top.channel.theme}），配合太陽${sunGateBrief}最能借力發揮${transientAlert}。`;
-  } else if (transitOnlyChannels.length > 0) {
-    dailyTheme = `今日天象自成「${transitOnlyChannels[0].id} ${transitOnlyChannels[0].name}」集體能量，並由太陽${sunGateBrief}定調；外界節奏容易放大，守住你的【${shortAuth}】就不易被帶偏${transientAlert}。`;
-  }
+  const dailyTheme = composeDailyTransitTheme({
+    dateText,
+    sunGate: sunTransit.gate,
+    sunLine: sunTransit.line,
+    sunGateBrief,
+    shortAuth,
+    transientAlert,
+    ephemeralChannels,
+    transitOnlyChannels,
+  });
 
   return {
     dateText,
@@ -705,53 +743,61 @@ export function calculateHumanDesignConnection(
     const bHalf = (b1 || b2) && !bFull;
 
     if (aFull && bFull) {
-      counts["陪伴共鳴"]++;
+      const idx = counts["陪伴共鳴"]++;
       channels.push({
         channel: ch,
         dynamic: "陪伴共鳴",
         ownerNote: "雙方皆完整擁有此通道",
-        plainAdvice: `兩人在「${ch.name}」上頻率高度同步，極容易互相理解並肩作戰。`,
+        plainAdvice: composeConnectionChannelAdvice({ dynamic: "陪伴共鳴", channel: ch, index: idx }),
       });
     } else if (aFull && bHalf) {
-      counts["妥協張力"]++;
+      const idx = counts["妥協張力"]++;
       channels.push({
         channel: ch,
         dynamic: "妥協張力",
         ownerNote: "甲方完整通道 × 乙方單閘門",
-        plainAdvice: `在「${ch.name}」議題上多由甲方主導節奏，乙方宜覺察不必壓抑自身觀點。`,
+        plainAdvice: composeConnectionChannelAdvice({ dynamic: "妥協張力", channel: ch, dominantSide: "A", index: idx }),
       });
     } else if (bFull && aHalf) {
-      counts["妥協張力"]++;
+      const idx = counts["妥協張力"]++;
       channels.push({
         channel: ch,
         dynamic: "妥協張力",
         ownerNote: "乙方完整通道 × 甲方單閘門",
-        plainAdvice: `在「${ch.name}」議題上多由乙方定調，雙方提前講明邊界可化解無形拉鋸。`,
+        plainAdvice: composeConnectionChannelAdvice({ dynamic: "妥協張力", channel: ch, dominantSide: "B", index: idx }),
       });
     } else if (aFull && !b1 && !b2) {
-      counts["主導引領"]++;
+      const idx = counts["主導引領"]++;
       channels.push({
         channel: ch,
         dynamic: "主導引領",
         ownerNote: "甲方完整通道（乙方未啟動）",
-        plainAdvice: `甲方自然在此領域為乙方帶來穩定影響力，適合分工由甲方負責「${ch.name}」相關決策。`,
+        plainAdvice: composeConnectionChannelAdvice({ dynamic: "主導引領", channel: ch, dominantSide: "A", index: idx }),
       });
     } else if (bFull && !a1 && !a2) {
-      counts["主導引領"]++;
+      const idx = counts["主導引領"]++;
       channels.push({
         channel: ch,
         dynamic: "主導引領",
         ownerNote: "乙方完整通道（甲方未啟動）",
-        plainAdvice: `乙方自然在此領域引領節奏，尊重對方專長能讓合作省力許多。`,
+        plainAdvice: composeConnectionChannelAdvice({ dynamic: "主導引領", channel: ch, dominantSide: "B", index: idx }),
       });
     } else if ((a1 && !a2 && b2 && !b1) || (a2 && !a1 && b1 && !b2)) {
-      counts["電磁吸引"]++;
+      const idx = counts["電磁吸引"]++;
+      const gateA = a1 ? g1 : g2;
+      const gateB = b1 ? g1 : g2;
       ch.centers.forEach((c) => compositeCenterSet.add(c));
       channels.push({
         channel: ch,
         dynamic: "電磁吸引",
-        ownerNote: `甲方第 ${a1 ? g1 : g2} 閘門 × 乙方第 ${b1 ? g1 : g2} 閘門互補接通`,
-        plainAdvice: `強烈火花與互補化學反應！兩人一相遇就共同點亮「${ch.name}」（${ch.theme}）。`,
+        ownerNote: `甲方第 ${gateA} 閘門 × 乙方第 ${gateB} 閘門互補接通`,
+        plainAdvice: composeConnectionChannelAdvice({
+          dynamic: "電磁吸引",
+          channel: ch,
+          gateA,
+          gateB,
+          index: idx,
+        }),
       });
     }
   }
@@ -775,12 +821,11 @@ export function calculateHumanDesignConnection(
     "雙方保有大量開放彈性，適合各自獨立發展、在特定主題上彼此啟發。",
   ];
 
-  const summaryVerdict =
-    counts["電磁吸引"] >= 2
-      ? `雙人合圖呈現「${definitionFormula}」，激發 ${counts["電磁吸引"]} 條電磁吸引通道，互動火花與互補動能極強${counts["妥協張力"] > 0 ? `；留意 ${counts["妥協張力"]} 條妥協通道的溝通邊界即可長久雙贏` : ""}。`
-      : counts["陪伴共鳴"] >= 2
-      ? `雙人合圖呈現「${definitionFormula}」，共有 ${counts["陪伴共鳴"]} 條陪伴共鳴通道，彼此步調高度一致、相處安心省力。`
-      : `雙人合圖呈現「${definitionFormula}」（電磁 ${counts["電磁吸引"]} · 陪伴 ${counts["陪伴共鳴"]} · 主導 ${counts["主導引領"]} · 妥協 ${counts["妥協張力"]}），善用各自優勢中心分工最能發揮 1+1>2 效應。`;
+  const summaryVerdict = composeConnectionSummaryVerdict({
+    definitionFormula,
+    counts,
+    channels,
+  });
 
   return {
     compositeDefinedCenters,

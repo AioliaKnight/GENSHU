@@ -14,6 +14,7 @@
 import type { HDCenterKey, HumanDesignResult } from "@/lib/types";
 import { HD_GATES_DB } from "./astroAndHumanDesignDB";
 import { ALL_CHANNELS } from "./humanDesignChannelsDB";
+import { pickHdVariant, sanitizeHdZh } from "./humanDesignNarrativeDB";
 
 export type HDConnectionChannelKind =
   | "electromagnetic"
@@ -181,15 +182,23 @@ export function analyzeHumanDesignComposite(
     compositeDefinedCenters.add(ch.centers[1]);
 
     if (aComplete && bComplete) {
+      const idx = companionship.length;
       companionship.push({
         kind: "companionship",
         kindLabel: "夥伴通道",
         channelId: ch.id,
         channelName: ch.name,
         circuit: ch.circuit || "集體邏輯迴路",
-        detail: `雙方原本都擁有 ${ch.id} ${ch.name}，在「${ch.theme}」上幾乎不用解釋就能彼此懂對方。`,
+        detail: sanitizeHdZh(
+          pickHdVariant(`comp|p|${ch.id}|${idx}`, [
+            `雙方原本都擁有 ${ch.id} ${ch.name}，在「${ch.theme}」上幾乎不用解釋就能彼此懂對方。`,
+            `同具 ${ch.id} ${ch.name} 讓你們在「${ch.theme}」領域節奏一致，討論決策時特別省力默契。`,
+            `這條共享的 ${ch.id} ${ch.name} 是彼此最穩的同頻底盤，遇事往往能不約而同想到一塊。`,
+          ])
+        ),
       });
     } else if (!aComplete && !bComplete) {
+      const idx = electromagnetic.length;
       const aGate = a1 ? g1 : g2;
       const bGate = b1 ? g1 : g2;
       const gAMeta = HD_GATES_DB[aGate];
@@ -200,9 +209,16 @@ export function analyzeHumanDesignComposite(
         channelId: ch.id,
         channelName: ch.name,
         circuit: ch.circuit || "集體邏輯迴路",
-        detail: `甲方持 ${aGate} 號（${gAMeta?.iching || ""}）× 乙方持 ${bGate} 號（${gBMeta?.iching || ""}）一碰即接通 ${ch.id} ${ch.name}，激發出「${ch.theme}」的強烈火花。`,
+        detail: sanitizeHdZh(
+          pickHdVariant(`comp|e|${ch.id}|${idx}`, [
+            `甲方持 ${aGate} 號（${gAMeta?.iching || ""}）× 乙方持 ${bGate} 號（${gBMeta?.iching || ""}）一碰即接通 ${ch.id} ${ch.name}，激發出「${ch.theme}」的強烈火花。`,
+            `${aGate} 號與 ${bGate} 號互補接通 ${ch.id} ${ch.name}，兩人合體時能瞬間點亮「${ch.theme}」的嶄新動能，磁吸感鮮明。`,
+            `各持半邊閘門（甲 ${aGate} 號／乙 ${bGate} 號）共構 ${ch.id} ${ch.name}，在「${ch.theme}」上能創造出單獨一人難以激發的化學綜效。`,
+          ])
+        ),
       });
     } else if (aComplete && !b1 && !b2) {
+      const idx = dominance.length;
       dominance.push({
         kind: "dominance",
         kindLabel: "主導通道",
@@ -210,9 +226,16 @@ export function analyzeHumanDesignComposite(
         channelName: ch.name,
         circuit: ch.circuit || "集體邏輯迴路",
         dominantSide: "A",
-        detail: `甲方自帶完整 ${ch.id} ${ch.name}，能自然帶領乙方體驗「${ch.theme}」的節奏。`,
+        detail: sanitizeHdZh(
+          pickHdVariant(`comp|dA|${ch.id}|${idx}`, [
+            `甲方自帶完整 ${ch.id} ${ch.name}，能自然帶領乙方體驗「${ch.theme}」的節奏。`,
+            `在 ${ch.id} ${ch.name} 的議題上，甲方具備穩定主場優勢，交由甲方掌舵「${ch.theme}」最能事半功倍。`,
+            `甲方完整的 ${ch.id} ${ch.name} 會成為乙方的學習窗口，只要保持平等尊重，能替關係注入清晰方向。`,
+          ])
+        ),
       });
     } else if (bComplete && !a1 && !a2) {
+      const idx = dominance.length;
       dominance.push({
         kind: "dominance",
         kindLabel: "主導通道",
@@ -220,9 +243,16 @@ export function analyzeHumanDesignComposite(
         channelName: ch.name,
         circuit: ch.circuit || "集體邏輯迴路",
         dominantSide: "B",
-        detail: `乙方自帶完整 ${ch.id} ${ch.name}，能自然引導甲方打開「${ch.theme}」的新視野。`,
+        detail: sanitizeHdZh(
+          pickHdVariant(`comp|dB|${ch.id}|${idx}`, [
+            `乙方自帶完整 ${ch.id} ${ch.name}，能自然引導甲方打開「${ch.theme}」的新視野。`,
+            `在 ${ch.id} ${ch.name} 領域由乙方天然領航，分工上讓乙方主導「${ch.theme}」相關判斷最為流暢。`,
+            `乙方完整的 ${ch.id} ${ch.name} 替兩人補上穩健定力，甲方樂於借力時最能發揮互補效益。`,
+          ])
+        ),
       });
     } else if (aComplete && bPartial) {
+      const idx = compromise.length;
       const bGate = b1 ? g1 : g2;
       compromise.push({
         kind: "compromise",
@@ -231,9 +261,16 @@ export function analyzeHumanDesignComposite(
         channelName: ch.name,
         circuit: ch.circuit || "集體邏輯迴路",
         dominantSide: "A",
-        detail: `甲方握有完整 ${ch.id} ${ch.name}、乙方僅持 ${bGate} 號單端；討論「${ch.theme}」時乙方容易覺得自己必須配合甲方步調，宜多留表達空間。`,
+        detail: sanitizeHdZh(
+          pickHdVariant(`comp|cA|${ch.id}|${idx}`, [
+            `甲方握有完整 ${ch.id} ${ch.name}、乙方僅持 ${bGate} 號單端；討論「${ch.theme}」時乙方容易覺得自己必須配合甲方步調，宜多留表達空間。`,
+            `${ch.id} ${ch.name} 屬甲方主導的結構張力點（乙方持 ${bGate} 號）；涉及「${ch.theme}」時事前對齊期待，可避免乙方累積無聲委屈。`,
+            `面對「${ch.theme}」議題，甲方節奏較強勢而乙方易感被牽動；把 ${ch.id} ${ch.name} 的決策規則講明，就能化解結構性拉鋸。`,
+          ])
+        ),
       });
     } else if (bComplete && aPartial) {
+      const idx = compromise.length;
       const aGate = a1 ? g1 : g2;
       compromise.push({
         kind: "compromise",
@@ -242,7 +279,13 @@ export function analyzeHumanDesignComposite(
         channelName: ch.name,
         circuit: ch.circuit || "集體邏輯迴路",
         dominantSide: "B",
-        detail: `乙方握有完整 ${ch.id} ${ch.name}、甲方僅持 ${aGate} 號單端；面對「${ch.theme}」議題時甲方較易感到遷就，事前說清期待最能減少內耗。`,
+        detail: sanitizeHdZh(
+          pickHdVariant(`comp|cB|${ch.id}|${idx}`, [
+            `乙方握有完整 ${ch.id} ${ch.name}、甲方僅持 ${aGate} 號單端；面對「${ch.theme}」議題時甲方較易感到遷就，事前說清期待最能減少內耗。`,
+            `${ch.id} ${ch.name} 由乙方握有完整通道、甲方僅持 ${aGate} 號；處理「${ch.theme}」時宜多聽甲方心聲，讓雙方步調都能被妥善照顧。`,
+            `在「${ch.theme}」上乙方天然氣場較強，甲方容易不知不覺配合；把 ${ch.id} ${ch.name} 相關界線先談好最能長久和諧。`,
+          ])
+        ),
       });
     }
   }
