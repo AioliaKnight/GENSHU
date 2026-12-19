@@ -251,15 +251,15 @@ export function TarotDeckPicker({
             <div className="text-left">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full pill-gold">
                 <Shuffle className="w-3 h-3" />
-                完整 {totalDeckCount} 張牌組洗牌中
+                {totalDeckCount} 張牌組洗牌中
               </div>
               <div className="font-serif-editorial font-bold text-base sm:text-lg tone-cinnabar tracking-[0.16em] mt-1">
-                凝神聚氣・雙疊交錯洗牌
+                凝神聚氣・洗牌定序
               </div>
             </div>
           </div>
           <p className="text-xs text-[var(--text-muted)] max-w-md leading-relaxed">
-            請在心中默念您的問題：「<strong className="text-[var(--text-main)]">{question}</strong>」，即將進入三疊切牌定氣儀式…
+            心中默念問題：「<strong className="text-[var(--text-main)]">{question}</strong>」，即將進入三疊切牌…
           </p>
         </div>
       </m.section>
@@ -287,17 +287,17 @@ export function TarotDeckPicker({
             <div className="flex items-center gap-2 flex-wrap">
               <span className="px-2.5 py-0.5 rounded-full seal-stamp text-[11px] font-bold inline-flex items-center gap-1">
                 <Scissors className="w-3 h-3" />
-                儀式步驟：三疊切牌定氣
+                三疊切牌
               </span>
               <span className="text-xs font-mono px-2 py-0.5 rounded-full pill-gold font-bold">
-                完整 {totalDeckCount} 張牌組
+                {totalDeckCount} 張牌組
               </span>
             </div>
             <h3 className="font-serif-editorial text-lg font-bold">
-              憑直覺任選一疊完成切牌，接著展開全部 {totalDeckCount} 張牌組
+              憑直覺任選一疊完成切牌
             </h3>
             <p className="text-xs text-[var(--text-muted)]">
-              模擬真實塔羅桌「三疊切牌重整順序」儀式——您選擇的切牌位置會真實重排整副 {totalDeckCount} 張牌的順序。
+              點選的牌疊將置於牌組最上方，重排整副牌的抽牌順序。
             </p>
           </div>
           <button
@@ -306,7 +306,7 @@ export function TarotDeckPicker({
             onClick={onSkipCut}
             className="text-xs px-3 py-1.5 rounded-xl surface-elevated hover:border-[var(--accent-gold)] font-semibold tone-gold cursor-pointer active:scale-95 disabled:opacity-50"
           >
-            跳過切牌，直接展開 {totalDeckCount} 張 ▸
+            跳過切牌，直接抽牌 ▸
           </button>
         </div>
 
@@ -474,29 +474,31 @@ export function TarotDeckPicker({
           <div className="flex items-center gap-2 flex-wrap">
             <span className="px-2.5 py-0.5 rounded-full seal-stamp text-[11px] font-bold inline-flex items-center gap-1">
               <Hand className="w-3 h-3" />
-              親手抽牌（{pickedSlotIndices.length} / {positions.length}）
+              抽牌進度 {pickedSlotIndices.length} / {positions.length}
             </span>
             <span className="px-2.5 py-0.5 rounded-full pill-gold text-[11px] font-mono font-bold">
-              完整牌組 {totalDeckCount} 張・剩餘 {remainingCount} 張
+              剩餘 {remainingCount} 張
             </span>
             <h3 className="font-serif-editorial font-bold text-base sm:text-lg">
               {spreadName.split("（")[0]}
             </h3>
           </div>
           {nextPosition ? (
-            <p className="text-xs text-[var(--text-muted)]">
-              請靜心凝視下方完整 {totalDeckCount} 張牌陣，憑第一直覺點選一張作為{" "}
-              <strong className="tone-cinnabar">
-                第 {pickedSlotIndices.length + 1} 位【{nextPosition.label}】
+            <div className="inline-flex flex-wrap items-center gap-1.5 px-3 py-1.5 rounded-xl surface-elevated border border-[var(--accent-gold)]/45 text-xs">
+              <span className="text-[var(--text-muted)] font-medium">正在抽取第 {pickedSlotIndices.length + 1} 張：</span>
+              <strong className="tone-cinnabar font-serif-editorial">
+                {nextPosition.label}
               </strong>
-              （{nextPosition.role}）
-            </p>
+              <span className="text-[11px] text-[var(--text-muted)]">
+                — {nextPosition.role}
+              </span>
+            </div>
           ) : (
             <div className="flex items-center gap-2 pt-0.5">
               <GenshuMascotScene scene="tarot-drawn" size={38} interactive={false} active />
               <p className="text-xs tone-jade font-bold inline-flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 animate-pulse" />
-                全數 {positions.length} 個牌位已親選完成，正在凝聚牌面互動與解讀…
+                已選滿 {positions.length} 張牌，正在展開牌桌與互動解析…
               </p>
             </div>
           )}
@@ -562,11 +564,11 @@ export function TarotDeckPicker({
       {/* Live Hover Telemetry Bar (Desktop) */}
       <div className="hidden sm:flex items-center justify-between px-3.5 py-1.5 rounded-xl surface-elevated border border-[var(--border-subtle)] text-[11px]">
         <span className="text-[var(--text-muted)]">
-          ✦ 滑鼠輕滑牌背感受能量浮動，每張編號真實對應您洗牌切牌後的第 1–{totalDeckCount} 張實體牌位
+          滑鼠移過牌背預覽編號，點選任意一張入陣（共 {totalDeckCount} 張）
         </span>
         <span className="font-mono font-bold tone-cinnabar tabular-nums">
           {hoveredSlot !== null
-            ? `正感應第 #${String(hoveredSlot + 1).padStart(2, "0")} 張牌`
+            ? `目前指向 #${String(hoveredSlot + 1).padStart(2, "0")}`
             : `待選第 ${Math.min(positions.length, pickedSlotIndices.length + 1)} / ${positions.length} 張`}
         </span>
       </div>
@@ -667,14 +669,14 @@ export function TarotDeckPicker({
           </div>
         </div>
         <div className="text-[10.5px] text-center text-[var(--text-muted)]">
-          ← 左右流暢滑動完整 {totalDeckCount} 張絲綢牌卷，憑直覺輕點選牌 →
+          ← 左右滑動牌卷，憑直覺輕點選牌 →
         </div>
       </div>
 
       {/* Live Target Spread Slots beneath Deck (Fixed-size slots prevent height-jump flicker) */}
       <div className="pt-3.5 border-t border-[var(--border-subtle)] space-y-2.5">
         <div className="text-[11px] font-bold text-[var(--text-muted)] text-center">
-          已入陣牌位（依序抽滿 {positions.length} 張即刻展開 3D 翻牌與牌面互動解析）
+          已入陣牌位（{pickedSlotIndices.length} / {positions.length}）
         </div>
         <div
           ref={slotRailRef}

@@ -73,6 +73,10 @@ export function TarotSpreadTable({
       ? "w-[148px] sm:w-[174px] md:w-[188px]"
       : "w-[142px] sm:w-[158px] md:w-[166px]";
 
+  const isSimpleCross = result.spreadId === "simple_cross" && result.cards.length >= 5;
+  const isCelticCross = result.spreadId === "celtic_cross" && result.cards.length >= 10;
+  const isCrossLayout = isSimpleCross || isCelticCross;
+
   const currentTargetName =
     clarifierTargetIdx === 0
       ? result.spreadId === "choice_two"
@@ -80,6 +84,118 @@ export function TarotSpreadTable({
         : "全陣破局建議"
       : result.cards.find((c) => c.positionIndex === clarifierTargetIdx)?.positionLabel ||
         "指定牌位";
+
+  const renderMainCard = (idx: number, customWidth?: string) => {
+    const c = result.cards[idx];
+    if (!c) return null;
+    const isFlipped = flippedIndices.includes(idx);
+    const selected = selectedClarifierIdx === null && isFlipped && idx === selectedCardIdx;
+    const artSrc = getTarotArtworkPath(c.cardId);
+
+    return (
+      <div
+        key={`${c.cardId}-${idx}`}
+        ref={(el) => {
+          cardElRefs.current[idx] = el;
+        }}
+        className={`${customWidth || cardWidthClass} shrink-0 space-y-1.5 text-center animate-tarot-deal stagger-${Math.min(6, idx + 1)}`}
+      >
+        <div className="space-y-0.5">
+          <div className="text-[11px] sm:text-xs font-bold tone-gold tracking-wider truncate">
+            {c.positionIndex}. {c.positionLabel}
+          </div>
+          <div className="text-[10px] text-[var(--text-muted)] truncate">
+            {c.readingLens || "牌位"}
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => onCardClick(idx)}
+          className="w-full tarot-perspective cursor-pointer group focus:outline-none"
+          aria-label={isFlipped ? `查看 ${c.name}` : `翻開第 ${c.positionIndex} 張牌`}
+        >
+          <div
+            className={`tarot-flip-inner ${isFlipped ? "is-flipped" : ""} ${
+              selected
+                ? "ring-2 ring-[var(--accent-cinnabar)] rounded-[1rem] tarot-selected-aura"
+                : ""
+            }`}
+          >
+            {/* BACK FACE */}
+            <div className="tarot-face tarot-shimmer border-2 border-[var(--accent-gold)]/75 group-hover:scale-[1.02] transition-transform">
+              <img
+                src={TAROT_CARD_BACK_IMG}
+                alt="塔羅牌背"
+                loading="eager"
+                decoding="async"
+                draggable={false}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-x-0 bottom-2.5 flex justify-center px-1">
+                <span className="text-[10px] sm:text-[11px] font-serif-editorial font-bold px-2.5 py-0.5 sm:py-1 rounded-full bg-[#181714]/88 text-[#dfd5c3] border border-[#c4aa80]/60 shadow">
+                  輕點翻牌
+                </span>
+              </div>
+            </div>
+
+            {/* FRONT FACE */}
+            <div className="tarot-face tarot-face-front border-2 border-[var(--border-strong)] bg-[#fbf9f4]">
+              <img
+                src={artSrc}
+                alt={c.name}
+                loading="eager"
+                decoding="async"
+                draggable={false}
+                className={`w-full h-full object-cover transition-transform duration-500 ${
+                  c.isReversed ? "rotate-180" : ""
+                }`}
+              />
+
+              <div className="absolute top-1.5 sm:top-2 inset-x-1.5 sm:inset-x-2 flex items-center justify-between gap-1">
+                <span className="text-[10px] font-serif-editorial font-bold px-1.5 py-0.5 rounded-md bg-[#181714]/84 text-[#dfd5c3] border border-[#c4aa80]/50">
+                  {c.roman}
+                </span>
+                <span
+                  className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow ${
+                    c.isReversed
+                      ? "bg-[var(--accent-cinnabar)]/92 text-[#fbf9f4]"
+                      : "bg-[var(--accent-jade)]/92 text-[#fbf9f4]"
+                  }`}
+                >
+                  {c.isReversed ? "逆↻" : "正位"}
+                </span>
+              </div>
+
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#181714]/96 via-[#181714]/78 to-transparent pt-7 pb-2 px-1.5 text-center">
+                <div className="font-serif-editorial font-bold text-xs sm:text-sm text-[#ece7de] tracking-wider leading-tight truncate">
+                  {c.name}
+                </div>
+                <div className="text-[10px] text-[#e8d5b3] truncate mt-0.5">
+                  {c.element}象 · {c.astro}
+                </div>
+              </div>
+            </div>
+          </div>
+        </button>
+
+        {isFlipped ? (
+          <div className="flex flex-wrap justify-center gap-1">
+            {c.keywords.slice(0, 2).map((kw) => (
+              <span
+                key={kw}
+                className="text-[10px] px-1.5 py-0.5 rounded pill-gold font-medium"
+              >
+                {kw}
+              </span>
+            ))}
+          </div>
+        ) : (
+          <div className="text-[10px] text-[var(--text-muted)]">點擊揭曉</div>
+        )}
+      </div>
+    );
+  };
 
   return (
     <>
@@ -89,6 +205,11 @@ export function TarotSpreadTable({
           <div className="min-w-0">
             <h4 className="font-serif-editorial font-bold text-base sm:text-lg flex items-center gap-2 flex-wrap">
               <span>{result.spreadName}</span>
+              {isCrossLayout && (
+                <span className="text-[10.5px] font-sans px-2 py-0.5 rounded-full pill-indigo font-bold">
+                  {isCelticCross ? "凱爾特十字排盤" : "十字實景排盤"}
+                </span>
+              )}
               {allFlipped && (
                 <>
                   <span
@@ -180,7 +301,7 @@ export function TarotSpreadTable({
               })}
             </div>
 
-            {result.cards.length + drawnClarifiers.length >= 3 && (
+            {!isCrossLayout && result.cards.length + drawnClarifiers.length >= 3 && (
               <div className="hidden sm:flex items-center gap-1 shrink-0">
                 <button
                   type="button"
@@ -203,131 +324,40 @@ export function TarotSpreadTable({
           </div>
         )}
 
-        {/* Strictly Horizontal Single-Row 3D Flip Card Rail + Inline Clarifiers (NEVER stacks vertically!) */}
-        <div className="space-y-2.5">
-          <div
-            ref={tableRailRef}
-            className={`flex flex-nowrap overflow-x-auto overscroll-x-contain touch-pan-x gap-3.5 sm:gap-4 pt-1 pb-3 px-1 no-scrollbar ${
-              totalRailItems <= 2
-                ? "justify-center"
-                : totalRailItems <= 3
-                ? "sm:justify-center"
-                : totalRailItems <= 5
-                ? "xl:justify-center"
-                : ""
-            }`}
-          >
-            {result.cards.map((c, idx) => {
-              const isFlipped = flippedIndices.includes(idx);
-              const selected =
-                selectedClarifierIdx === null && isFlipped && idx === selectedCardIdx;
-              const artSrc = getTarotArtworkPath(c.cardId);
-
-              return (
+        {/* Spread Table Stage: Authentic Cross Formation for simple_cross / celtic_cross, Horizontal Rail for others */}
+        <div className="space-y-3">
+          {isSimpleCross ? (
+            <div className="space-y-4">
+              <div className="relative max-w-[600px] mx-auto py-2">
+                {/* Subtle Cross Axis Hairlines */}
                 <div
-                  key={`${c.cardId}-${idx}`}
-                  ref={(el) => {
-                    cardElRefs.current[idx] = el;
-                  }}
-                  className={`${cardWidthClass} shrink-0 space-y-2 text-center animate-tarot-deal stagger-${Math.min(6, idx + 1)}`}
-                >
-                  <div className="space-y-0.5">
-                    <div className="text-[11px] sm:text-xs font-bold tone-gold tracking-wider truncate">
-                      {c.positionIndex}. {c.positionLabel}
-                    </div>
-                    <div className="text-[10.5px] text-[var(--text-muted)] truncate">
-                      {c.readingLens || "牌位"}
-                    </div>
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-1/2 top-10 bottom-10 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-[var(--accent-gold)]/35 to-transparent"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 left-8 right-8 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-[var(--accent-gold)]/35 to-transparent"
+                />
+                <div className="relative grid grid-cols-3 gap-2.5 sm:gap-4 items-start justify-items-center">
+                  <div className="col-start-2 row-start-1 flex justify-center">
+                    {renderMainCard(4, "w-[106px] sm:w-[144px] md:w-[156px]")}
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => onCardClick(idx)}
-                    className="w-full tarot-perspective cursor-pointer group focus:outline-none"
-                    aria-label={isFlipped ? `查看 ${c.name}` : `翻開第 ${c.positionIndex} 張牌`}
-                  >
-                    <div
-                      className={`tarot-flip-inner ${isFlipped ? "is-flipped" : ""} ${
-                        selected
-                          ? "ring-2 ring-[var(--accent-cinnabar)] rounded-[1rem] tarot-selected-aura"
-                          : ""
-                      }`}
-                    >
-                      {/* BACK FACE */}
-                      <div className="tarot-face tarot-shimmer border-2 border-[var(--accent-gold)]/75 group-hover:scale-[1.02] transition-transform">
-                        <img
-                          src={TAROT_CARD_BACK_IMG}
-                          alt="塔羅牌背"
-                          loading="eager"
-                          decoding="async"
-                          draggable={false}
-                          className="w-full h-full object-cover"
-                        />
-                        <div className="absolute inset-x-0 bottom-2.5 flex justify-center px-1">
-                          <span className="text-[10px] sm:text-[11px] font-serif-editorial font-bold px-2.5 py-0.5 sm:py-1 rounded-full bg-[#181714]/88 text-[#dfd5c3] border border-[#c4aa80]/60 shadow">
-                            輕點翻牌 ✦
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* FRONT FACE */}
-                      <div className="tarot-face tarot-face-front border-2 border-[var(--border-strong)] bg-[#fbf9f4] ">
-                        <img
-                          src={artSrc}
-                          alt={c.name}
-                          loading="eager"
-                          decoding="async"
-                          draggable={false}
-                          className={`w-full h-full object-cover transition-transform duration-500 ${
-                            c.isReversed ? "rotate-180" : ""
-                          }`}
-                        />
-
-                        <div className="absolute top-1.5 sm:top-2 inset-x-1.5 sm:inset-x-2 flex items-center justify-between gap-1">
-                          <span className="text-[10.5px] sm:text-[10px] font-serif-editorial font-bold px-1.5 py-0.5 rounded-md bg-[#181714]/84 text-[#dfd5c3] border border-[#c4aa80]/50">
-                            {c.roman}
-                          </span>
-                          <span
-                            className={`text-[10.5px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow ${
-                              c.isReversed
-                                ? "bg-[var(--accent-cinnabar)]/92 text-[#fbf9f4]"
-                                : "bg-[var(--accent-jade)]/92 text-[#fbf9f4]"
-                            }`}
-                          >
-                            {c.isReversed ? "逆↻" : "正位"}
-                          </span>
-                        </div>
-
-                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#181714]/96 via-[#181714]/78 to-transparent pt-7 pb-2 px-1.5 text-center">
-                          <div className="font-serif-editorial font-bold text-xs sm:text-sm text-[#ece7de] tracking-wider leading-tight truncate">
-                            {c.name}
-                          </div>
-                          <div className="text-[10.5px] sm:text-[10px] text-[#e8d5b3] truncate mt-0.5">
-                            {c.element}象 · {c.astro}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </button>
-
-                  {isFlipped ? (
-                    <div className="flex flex-wrap justify-center gap-1">
-                      {c.keywords.slice(0, 2).map((kw) => (
-                        <span
-                          key={kw}
-                          className="text-[10.5px] sm:text-[10px] px-1.5 py-0.5 rounded pill-gold font-medium"
-                        >
-                          {kw}
-                        </span>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="text-[10px] text-[var(--text-muted)]">點擊揭曉</div>
-                  )}
+                  <div className="col-start-1 row-start-2 flex justify-center">
+                    {renderMainCard(1, "w-[106px] sm:w-[144px] md:w-[156px]")}
+                  </div>
+                  <div className="col-start-2 row-start-2 flex justify-center">
+                    {renderMainCard(0, "w-[106px] sm:w-[144px] md:w-[156px]")}
+                  </div>
+                  <div className="col-start-3 row-start-2 flex justify-center">
+                    {renderMainCard(2, "w-[106px] sm:w-[144px] md:w-[156px]")}
+                  </div>
+                  <div className="col-start-2 row-start-3 flex justify-center">
+                    {renderMainCard(3, "w-[106px] sm:w-[144px] md:w-[156px]")}
+                  </div>
                 </div>
-              );
-            })}
-
+              </div>
+              {(drawnClarifiers.length > 0 || showAddClarifierSlot) && (
+                <div className="pt-3 border-t border-[var(--border-subtle)]/70 flex flex-wrap items-start justify-center gap-3.5">
             {/* Inline Drawn Clarifier Cards on the EXACT SAME horizontal row */}
             {drawnClarifiers.map((cl, cIdx) => {
               const selected = selectedClarifierIdx === cIdx;
@@ -451,9 +481,329 @@ export function TarotSpreadTable({
                 </div>
               </div>
             )}
-          </div>
+                </div>
+              )}
+            </div>
+          ) : isCelticCross ? (
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                {/* Left: 6-Card Celtic Cross Nexus (#1-#6) */}
+                <div className="lg:col-span-8 space-y-2">
+                  <div className="text-[11px] font-bold text-[var(--text-muted)] text-center">
+                    左側・凱爾特核心十字（#1–#6）
+                  </div>
+                  <div className="relative max-w-[660px] mx-auto py-1">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-1/2 top-8 bottom-8 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-[var(--accent-gold)]/35 to-transparent"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-1/2 left-6 right-6 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-[var(--accent-gold)]/35 to-transparent"
+                    />
+                    <div className="relative grid grid-cols-3 gap-2 sm:gap-3 items-start justify-items-center">
+                      <div className="col-start-2 row-start-1 flex justify-center">
+                        {renderMainCard(2, "w-[102px] sm:w-[128px]")}
+                      </div>
+                      <div className="col-start-1 row-start-2 flex justify-center">
+                        {renderMainCard(4, "w-[102px] sm:w-[128px]")}
+                      </div>
+                      <div className="col-start-2 row-start-2 flex flex-col sm:flex-row items-center justify-center gap-2 p-1.5 rounded-xl surface-elevated/70 border border-[var(--accent-gold)]/35">
+                        {renderMainCard(0, "w-[96px] sm:w-[112px]")}
+                        {renderMainCard(1, "w-[96px] sm:w-[112px]")}
+                      </div>
+                      <div className="col-start-3 row-start-2 flex justify-center">
+                        {renderMainCard(5, "w-[102px] sm:w-[128px]")}
+                      </div>
+                      <div className="col-start-2 row-start-3 flex justify-center">
+                        {renderMainCard(3, "w-[102px] sm:w-[128px]")}
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
-          {totalRailItems >= 3 && (
+                {/* Right: 4-Card Vertical Staff (#10 top -> #7 bottom) */}
+                <div className="lg:col-span-4 space-y-2 lg:border-l lg:border-[var(--border-subtle)]/70 lg:pl-4">
+                  <div className="text-[11px] font-bold text-[var(--text-muted)] text-center">
+                    右側・權杖縱軸（由下而上 #7 ➔ #10）
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 justify-items-center">
+                    {renderMainCard(9, "w-[106px] sm:w-[122px]")}
+                    {renderMainCard(8, "w-[106px] sm:w-[122px]")}
+                    {renderMainCard(7, "w-[106px] sm:w-[122px]")}
+                    {renderMainCard(6, "w-[106px] sm:w-[122px]")}
+                  </div>
+                </div>
+              </div>
+              {(drawnClarifiers.length > 0 || showAddClarifierSlot) && (
+                <div className="pt-3 border-t border-[var(--border-subtle)]/70 flex flex-wrap items-start justify-center gap-3.5">
+            {/* Inline Drawn Clarifier Cards on the EXACT SAME horizontal row */}
+            {drawnClarifiers.map((cl, cIdx) => {
+              const selected = selectedClarifierIdx === cIdx;
+              const artSrc = getTarotArtworkPath(cl.cardId);
+
+              return (
+                <div
+                  key={`clarifier-${cl.cardId}-${cIdx}`}
+                  ref={(el) => {
+                    clarifierElRefs.current[cIdx] = el;
+                  }}
+                  className={`${cardWidthClass} shrink-0 snap-center space-y-2 text-center animate-tarot-deal`}
+                >
+                  <div className="space-y-0.5">
+                    <div className="text-[11px] sm:text-xs font-bold tone-cinnabar tracking-wider truncate">
+                      ✦ 補牌 #{cl.clarifierIndex}
+                    </div>
+                    <div className="text-[10.5px] text-[var(--text-muted)] truncate">
+                      針對：{cl.positionLabel.split(" · ")[1] || "破局建議"}
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onFocusClarifier(cIdx)}
+                    className="w-full tarot-perspective cursor-pointer group focus:outline-none"
+                    aria-label={`查看補牌 ${cl.name}`}
+                  >
+                    <div
+                      className={`tarot-flip-inner is-flipped ${
+                        selected
+                          ? "ring-2 ring-[var(--accent-cinnabar)] rounded-[1rem] palace-active-glow"
+                          : "ring-1 ring-[var(--accent-cinnabar)]/55 rounded-[1rem]"
+                      }`}
+                    >
+                      <div className="tarot-face tarot-face-front border-2 border-[var(--accent-cinnabar)]/80 bg-[#fbf9f4] ">
+                        <img
+                          src={artSrc}
+                          alt={cl.name}
+                          className={`w-full h-full object-cover transition-transform duration-500 ${
+                            cl.isReversed ? "rotate-180" : ""
+                          }`} loading="lazy" decoding="async" />
+                        <div className="absolute top-1.5 sm:top-2 inset-x-1.5 sm:inset-x-2 flex items-center justify-between gap-1">
+                          <span className="text-[10px] sm:text-[10.5px] font-bold px-1.5 py-0.5 rounded-md bg-[#8e241b]/92 text-[#ece7de] border border-[#f2d08b]/60">
+                            補牌 · {cl.roman}
+                          </span>
+                          <span
+                            className={`text-[10.5px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow ${
+                              cl.isReversed
+                                ? "bg-[var(--accent-cinnabar)]/92 text-[#fbf9f4]"
+                                : "bg-[var(--accent-jade)]/92 text-[#fbf9f4]"
+                            }`}
+                          >
+                            {cl.isReversed ? "逆↻" : "正位"}
+                          </span>
+                        </div>
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#181714]/96 via-[#181714]/78 to-transparent pt-7 pb-2 px-1.5 text-center">
+                          <div className="font-serif-editorial font-bold text-xs sm:text-sm text-[#ece7de] tracking-wider leading-tight truncate">
+                            {cl.name}
+                          </div>
+                          <div className="text-[10.5px] sm:text-[10px] text-[#e8d5b3] truncate mt-0.5">
+                            {cl.element}象 · {cl.astro}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </button>
+
+                  <div className="flex flex-wrap justify-center gap-1">
+                    {cl.keywords.slice(0, 2).map((kw) => (
+                      <span
+                        key={kw}
+                        className="text-[10.5px] sm:text-[10px] px-1.5 py-0.5 rounded pill-cinnabar font-medium"
+                      >
+                        {kw}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* Inline Interactive "+ Clarifier Suggestion Slot" on the EXACT SAME horizontal row! */}
+            {showAddClarifierSlot && (
+              <div
+                className={`${cardWidthClass} shrink-0 snap-center space-y-2 text-center animate-tarot-deal`}
+              >
+                <div className="space-y-0.5">
+                  <div className="text-[11px] sm:text-xs font-bold tone-cinnabar tracking-wider truncate">
+                    ＋ 補牌建議位
+                  </div>
+                  <div className="text-[10.5px] text-[var(--text-muted)] truncate">
+                    剩餘 {remainingClarifiers} 張可補
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => onDrawClarifier()}
+                  aria-label="從剩餘牌堆抽補牌"
+                  className="w-full aspect-[2/3] rounded-2xl border-2 border-dashed border-[var(--accent-gold)]/85 hover:border-[var(--accent-cinnabar)] bg-[var(--accent-gold-bg)]/45 hover:bg-[var(--accent-gold-bg)]/80 transition-all flex flex-col items-center justify-center gap-2 px-2.5 py-4 cursor-pointer group active:scale-[0.97] shadow-inner"
+                >
+                  <div className="w-10 h-10 rounded-full seal-stamp flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <Plus className="w-5 h-5" />
+                  </div>
+                  <div className="space-y-1">
+                    <div className="font-serif-editorial font-bold text-xs sm:text-[13px] tone-cinnabar">
+                      抽一張補牌
+                    </div>
+                    <div className="text-[10px] text-[var(--text-muted)] leading-snug">
+                      目標：{currentTargetName}
+                    </div>
+                  </div>
+                  <span className="text-[10.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
+                    剩餘牌堆直抽 ✦
+                  </span>
+                </button>
+
+                <div className="text-[10.5px] text-[var(--text-muted)] truncate">
+                  {result.clarifierRecommendation?.recommended ? "建議抽牌破僵局" : "可選細探指引"}
+                </div>
+              </div>
+            )}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div
+              ref={tableRailRef}
+              className={`flex flex-nowrap overflow-x-auto overscroll-x-contain touch-pan-x gap-3.5 sm:gap-4 pt-1 pb-3 px-1 no-scrollbar ${
+                totalRailItems <= 2
+                  ? "justify-center"
+                  : totalRailItems <= 3
+                  ? "sm:justify-center"
+                  : totalRailItems <= 5
+                  ? "xl:justify-center"
+                  : ""
+              }`}
+            >
+              {result.cards.map((_, idx) => renderMainCard(idx))}
+            {/* Inline Drawn Clarifier Cards on the EXACT SAME horizontal row */}
+            {drawnClarifiers.map((cl, cIdx) => {
+              const selected = selectedClarifierIdx === cIdx;
+              const artSrc = getTarotArtworkPath(cl.cardId);
+
+              return (
+                <div
+                  key={`clarifier-${cl.cardId}-${cIdx}`}
+                  ref={(el) => {
+                    clarifierElRefs.current[cIdx] = el;
+                  }}
+                  className={`${cardWidthClass} shrink-0 snap-center space-y-2 text-center animate-tarot-deal`}
+                >
+                  <div className="space-y-0.5">
+                    <div className="text-[11px] sm:text-xs font-bold tone-cinnabar tracking-wider truncate">
+                      ✦ 補牌 #{cl.clarifierIndex}
+                    </div>
+                    <div className="text-[10.5px] text-[var(--text-muted)] truncate">
+                      針對：{cl.positionLabel.split(" · ")[1] || "破局建議"}
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onFocusClarifier(cIdx)}
+                    className="w-full tarot-perspective cursor-pointer group focus:outline-none"
+                    aria-label={`查看補牌 ${cl.name}`}
+                  >
+                    <div
+                      className={`tarot-flip-inner is-flipped ${
+                        selected
+                          ? "ring-2 ring-[var(--accent-cinnabar)] rounded-[1rem] palace-active-glow"
+                          : "ring-1 ring-[var(--accent-cinnabar)]/55 rounded-[1rem]"
+                      }`}
+                    >
+                      <div className="tarot-face tarot-face-front border-2 border-[var(--accent-cinnabar)]/80 bg-[#fbf9f4] ">
+                        <img
+                          src={artSrc}
+                          alt={cl.name}
+                          className={`w-full h-full object-cover transition-transform duration-500 ${
+                            cl.isReversed ? "rotate-180" : ""
+                          }`} loading="lazy" decoding="async" />
+                        <div className="absolute top-1.5 sm:top-2 inset-x-1.5 sm:inset-x-2 flex items-center justify-between gap-1">
+                          <span className="text-[10px] sm:text-[10.5px] font-bold px-1.5 py-0.5 rounded-md bg-[#8e241b]/92 text-[#ece7de] border border-[#f2d08b]/60">
+                            補牌 · {cl.roman}
+                          </span>
+                          <span
+                            className={`text-[10.5px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow ${
+                              cl.isReversed
+                                ? "bg-[var(--accent-cinnabar)]/92 text-[#fbf9f4]"
+                                : "bg-[var(--accent-jade)]/92 text-[#fbf9f4]"
+                            }`}
+                          >
+                            {cl.isReversed ? "逆↻" : "正位"}
+                          </span>
+                        </div>
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#181714]/96 via-[#181714]/78 to-transparent pt-7 pb-2 px-1.5 text-center">
+                          <div className="font-serif-editorial font-bold text-xs sm:text-sm text-[#ece7de] tracking-wider leading-tight truncate">
+                            {cl.name}
+                          </div>
+                          <div className="text-[10.5px] sm:text-[10px] text-[#e8d5b3] truncate mt-0.5">
+                            {cl.element}象 · {cl.astro}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </button>
+
+                  <div className="flex flex-wrap justify-center gap-1">
+                    {cl.keywords.slice(0, 2).map((kw) => (
+                      <span
+                        key={kw}
+                        className="text-[10.5px] sm:text-[10px] px-1.5 py-0.5 rounded pill-cinnabar font-medium"
+                      >
+                        {kw}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* Inline Interactive "+ Clarifier Suggestion Slot" on the EXACT SAME horizontal row! */}
+            {showAddClarifierSlot && (
+              <div
+                className={`${cardWidthClass} shrink-0 snap-center space-y-2 text-center animate-tarot-deal`}
+              >
+                <div className="space-y-0.5">
+                  <div className="text-[11px] sm:text-xs font-bold tone-cinnabar tracking-wider truncate">
+                    ＋ 補牌建議位
+                  </div>
+                  <div className="text-[10.5px] text-[var(--text-muted)] truncate">
+                    剩餘 {remainingClarifiers} 張可補
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => onDrawClarifier()}
+                  aria-label="從剩餘牌堆抽補牌"
+                  className="w-full aspect-[2/3] rounded-2xl border-2 border-dashed border-[var(--accent-gold)]/85 hover:border-[var(--accent-cinnabar)] bg-[var(--accent-gold-bg)]/45 hover:bg-[var(--accent-gold-bg)]/80 transition-all flex flex-col items-center justify-center gap-2 px-2.5 py-4 cursor-pointer group active:scale-[0.97] shadow-inner"
+                >
+                  <div className="w-10 h-10 rounded-full seal-stamp flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <Plus className="w-5 h-5" />
+                  </div>
+                  <div className="space-y-1">
+                    <div className="font-serif-editorial font-bold text-xs sm:text-[13px] tone-cinnabar">
+                      抽一張補牌
+                    </div>
+                    <div className="text-[10px] text-[var(--text-muted)] leading-snug">
+                      目標：{currentTargetName}
+                    </div>
+                  </div>
+                  <span className="text-[10.5px] px-2 py-0.5 rounded-full pill-gold font-bold">
+                    剩餘牌堆直抽 ✦
+                  </span>
+                </button>
+
+                <div className="text-[10.5px] text-[var(--text-muted)] truncate">
+                  {result.clarifierRecommendation?.recommended ? "建議抽牌破僵局" : "可選細探指引"}
+                </div>
+              </div>
+            )}
+            </div>
+          )}
+
+          {!isCrossLayout && totalRailItems >= 3 && (
             <div className="text-[10.5px] text-center text-[var(--text-muted)] xl:hidden">
               ← 左右橫向滑動檢視全部 {result.cards.length} 張主牌
               {drawnClarifiers.length > 0 ? `＋${drawnClarifiers.length} 張補牌` : ""}
