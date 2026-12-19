@@ -215,9 +215,9 @@ export const SPREAD_USAGE_GUIDES: Record<TarotSpreadId, SpreadUsageGuide> = {
     layoutBadge: "V 字型雙軌",
   },
   love_bond: {
-    bestFor: "專門用來檢視曖昧、交往、婚姻或重要夥伴之間的雙向互動。",
-    readOrderTip: "先對照第 1 張（你）與第 2 張（對方），再看關係現況與未來建議。",
-    layoutBadge: "五張關係流",
+    bestFor: "專門用來檢視曖昧、交往、伴侶或重要人際之間的雙向心態、阻礙與外界影響。",
+    readOrderTip: "抽完排成 6 張人際十字：下 #1 我的心態、上 #2 對方心態、左 #3 現在、中 #4 阻礙（配 #6 外界環境／建議）、右 #5 未來。",
+    layoutBadge: "六張關係十字",
   },
   career_wealth: {
     bestFor: "適合求職轉職、專案卡關、創業合作或財務規劃的實務分析。",
@@ -230,9 +230,9 @@ export const SPREAD_USAGE_GUIDES: Record<TarotSpreadId, SpreadUsageGuide> = {
     layoutBadge: "四張月相流",
   },
   shadow_work: {
-    bestFor: "心情卡住、容易內耗或想更了解自己真實想法時的心理自我對話。",
-    readOrderTip: "對照第 1 張表面想法與第 2 張內心顧慮，再用第 3 張優勢完成療癒。",
-    layoutBadge: "四張覺察陣",
+    bestFor: "純粹探索內心世界與深層自我對話（自動切換 22 張大阿爾克納）。",
+    readOrderTip: "四角對應 #1 人格面具、#2 陰影、#3 阿尼瑪／阿尼姆斯、#4 智慧老人指引，共同收束至中央 #5 現階段心靈目標。",
+    layoutBadge: "五張榮格大牌",
   },
   horseshoe: {
     bestFor: "比三牌陣更細膩，適合同時想看清「自身行動」與「外在環境」的影響。",
@@ -308,6 +308,29 @@ export function SpreadMiniDiagram({
         <span className={`w-1.5 h-2.5 ${cardCls}`} />
         <span className={`w-1.5 h-2.5 absolute right-1.5 top-2 ${cardCls}`} />
         <span className={`w-1.5 h-2.5 absolute right-0 top-0 ${cardCls}`} />
+      </div>
+    );
+  }
+  if (id === "love_bond") {
+    return (
+      <div className="relative w-8 h-6 flex items-center justify-center">
+        <span className={`w-1.5 h-2 absolute top-0 ${cardCls}`} />
+        <span className={`w-1.5 h-2.5 absolute left-0.5 ${cardCls}`} />
+        <span className={`w-1.5 h-2.5 ${cardCls}`} />
+        <span className={`w-1.5 h-2.5 absolute translate-x-1 rotate-12 opacity-85 ${cardCls}`} />
+        <span className={`w-1.5 h-2.5 absolute right-0.5 ${cardCls}`} />
+        <span className={`w-1.5 h-2 absolute bottom-0 ${cardCls}`} />
+      </div>
+    );
+  }
+  if (id === "shadow_work") {
+    return (
+      <div className="relative w-8 h-6 flex items-center justify-center">
+        <span className={`w-1.5 h-2.5 absolute left-0.5 top-0 ${cardCls}`} />
+        <span className={`w-1.5 h-2.5 absolute right-0.5 top-0 ${cardCls}`} />
+        <span className={`w-1.5 h-2.5 ${cardCls}`} />
+        <span className={`w-1.5 h-2.5 absolute left-0.5 bottom-0 ${cardCls}`} />
+        <span className={`w-1.5 h-2.5 absolute right-0.5 bottom-0 ${cardCls}`} />
       </div>
     );
   }

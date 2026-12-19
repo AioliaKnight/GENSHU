@@ -94,8 +94,9 @@ export function resolvePositionArchetype(
   if (spreadId === "shadow_work") {
     if (positionIndex === 1) return "surface_persona";
     if (positionIndex === 2) return "inner_shadow";
-    if (positionIndex === 3) return "support_resource";
-    return "action_breakthrough";
+    if (positionIndex === 3) return "core_lesson";
+    if (positionIndex === 4) return "final_advice";
+    return "conscious_goal";
   }
 
   if (spreadId === "choice_two") {
@@ -116,8 +117,9 @@ export function resolvePositionArchetype(
     if (positionIndex === 1) return "self_stance";
     if (positionIndex === 2) return "other_party";
     if (positionIndex === 3) return "relationship_dynamic";
-    if (positionIndex === 4) return "core_lesson";
-    return "future_trend";
+    if (positionIndex === 4) return "obstacle_resistance";
+    if (positionIndex === 5) return "future_trend";
+    return "external_environment";
   }
 
   if (spreadId === "horseshoe") {
@@ -1532,6 +1534,43 @@ export function buildFullSpreadReading(
         ),
       }
     );
+  } else if (spreadId === "love_bond" && cards.length >= 6) {
+    spreadArchitectureTitle = "人際關係十字陣・雙向心態 × 阻礙與環境建議解盤";
+    const [selfC, otherC, nowC, obsC, futC, envC] = cards;
+    const isExplicitPractical =
+      obsC.cardId === "major-10" ||
+      obsC.cardId === "major-16" ||
+      obsC.element === "土";
+    const isExplicitInner =
+      obsC.cardId === "major-18" ||
+      (obsC.cardId === "major-6" && obsC.isReversed) ||
+      obsC.element === "水" ||
+      obsC.element === "風";
+    const innerBiasCount = cards.filter((c) => c.element === "水" || c.element === "風").length;
+    const isInnerObstacle = isExplicitPractical
+      ? false
+      : isExplicitInner || innerBiasCount >= 4;
+    const obstacleLeanNote = isInnerObstacle
+      ? `第 4 號阻礙位落於${cardPhrase(obsC)}，偏向「雙方內心恐懼、防備或心態落差」的心理層面阻礙，無須過度放大外部困難，先處理內在不安最有效。`
+      : `第 4 號阻礙位落於${cardPhrase(obsC)}，偏向「具體現實條件、節奏落差或外在局勢」的實務阻礙，宜透過務實協商與現實調整化解。`;
+    structuralSections.push(
+      {
+        title: "縱軸雙方心態（#1 我的心態 ↔ #2 對方的心態）",
+        badge: "雙向心態",
+        cardRefs: [cardTag(selfC), cardTag(otherC)],
+        narrative: cleanPunctuation(
+          `下方我的心態由${cardPhrase(selfC)}（${kwBrief(selfC)}）定調，上方對方的心態則呈現${cardPhrase(otherC)}（${kwBrief(otherC)}）。${selfC.isReversed !== otherC.isReversed ? "一正一逆顯示雙方當下的敞開度與推進節奏有明顯落差，先校準彼此期待再推進更穩。" : "雙方正逆步調相近，能較直接地讀懂彼此的真實反應。"}`
+        ),
+      },
+      {
+        title: "橫軸演變與中央阻礙（#3 現在 → #4 阻礙 → #5 未來｜#6 環境建議）",
+        badge: "核心十字",
+        cardRefs: [cardTag(nowC), cardTag(obsC), cardTag(futC), cardTag(envC)],
+        narrative: cleanPunctuation(
+          `橫軸從現在的${cardPhrase(nowC)}（${kwBrief(nowC)}）走向未來的${cardPhrase(futC)}（${kwBrief(futC)}）。${obstacleLeanNote} 疊於中央的第 6 號外界環境／建議位為${cardPhrase(envC)}（${kwBrief(envC)}），點出不屬於兩人的外在氛圍或關鍵切入建議。`
+        ),
+      }
+    );
   } else if (spreadId === "love_bond" && cards.length >= 5) {
     spreadArchitectureTitle = "關係合拍深度陣・雙向狀態 × 課題與走向解盤";
     const [selfC, otherC, bondC, lessonC, futC] = cards;
@@ -1541,7 +1580,7 @@ export function buildFullSpreadReading(
         badge: "雙方頻道",
         cardRefs: [cardTag(selfC), cardTag(otherC)],
         narrative: cleanPunctuation(
-          `你在這段互動裡帶著${cardPhrase(selfC)}（${kwBrief(selfC)}）的期待進場，而對方目前落在${cardPhrase(otherC)}（${kwBrief(otherC)}）的節奏裡。${selfC.isReversed !== otherC.isReversed ? "一正一逆顯示雙方當下的敞開度與推進步調略有落差，溝通時宜先對齊彼此的真實顧慮。" : "雙方正逆步調相近，較容易讀懂彼此當下的真實反應。"}`
+          `你在這段互動裡帶著${cardPhrase(selfC)}（${kwBrief(selfC)}）的期待進場，而對方目前落在${cardPhrase(otherC)}（${kwBrief(otherC)}）的節奏裡。`
         ),
       },
       {
@@ -1549,7 +1588,7 @@ export function buildFullSpreadReading(
         badge: "關係演化",
         cardRefs: [cardTag(bondC), cardTag(lessonC), cardTag(futC)],
         narrative: cleanPunctuation(
-          `兩人交會出的當下張力為${cardPhrase(bondC)}（${kwBrief(bondC)}），能否再往深處推進取決於核心課題${cardPhrase(lessonC)}（${kwBrief(lessonC)}）是否修通；順著這條軸線發展，近期走向指向${cardPhrase(futC)}（${kwBrief(futC)}）。`
+          `兩人交會出的當下張力為${cardPhrase(bondC)}（${kwBrief(bondC)}），關鍵課題在${cardPhrase(lessonC)}（${kwBrief(lessonC)}），近期走向指向${cardPhrase(futC)}（${kwBrief(futC)}）。`
         ),
       }
     );
@@ -1595,6 +1634,27 @@ export function buildFullSpreadReading(
         ),
       }
     );
+  } else if (spreadId === "shadow_work" && cards.length >= 5) {
+    spreadArchitectureTitle = "榮格心靈牌陣・四大原型 × 現階段心靈目標解盤";
+    const [persona, shadow, anima, sage, goal] = cards;
+    structuralSections.push(
+      {
+        title: "上層表裡張力（#1 人格面具 × #2 陰影）",
+        badge: "意識與陰影",
+        cardRefs: [cardTag(persona), cardTag(shadow)],
+        narrative: cleanPunctuation(
+          `左上人格面具由${cardPhrase(persona)}（${kwBrief(persona)}）構成你對外的習慣姿態，而右上陰影位${cardPhrase(shadow)}（${kwBrief(shadow)}）則映照出你心底尚未完全接納的情緒或盲點——先承認兩者並存，內在耗損就會鬆開。`
+        ),
+      },
+      {
+        title: "深層原型與核心目標（#3 阿尼瑪／阿尼姆斯 × #4 智慧老人 → #5 心靈目標）",
+        badge: "原型整合",
+        cardRefs: [cardTag(anima), cardTag(sage), cardTag(goal)],
+        narrative: cleanPunctuation(
+          `右下阿尼瑪／阿尼姆斯位${cardPhrase(anima)}（${kwBrief(anima)}）映照內在互補渴望，左下智慧老人指引${cardPhrase(sage)}（${kwBrief(sage)}）提供成熟解方；四股內在力量最終匯聚於正中第 5 位心靈目標${cardPhrase(goal)}（${kwBrief(goal)}），作為你現階段純粹探索內心世界的主軸。`
+        ),
+      }
+    );
   } else if (spreadId === "shadow_work" && cards.length >= 4) {
     spreadArchitectureTitle = "陰影療癒探索陣・面具 × 陰影 → 金礦 × 整合解盤";
     const [s1, s2, s3, s4] = cards;
@@ -1604,7 +1664,7 @@ export function buildFullSpreadReading(
         badge: "深層對照",
         cardRefs: [cardTag(s1), cardTag(s2)],
         narrative: cleanPunctuation(
-          `你在表層習慣以${cardPhrase(s1)}（${kwBrief(s1)}）應對世界，但在意識死角裡，真正悄悄拉扯情緒的是${cardPhrase(s2)}（${kwBrief(s2)}）。看見表層姿態與深層恐懼之間的張力，療癒就已經開始。`
+          `你在表層習慣以${cardPhrase(s1)}（${kwBrief(s1)}）應對世界，但在意識死角裡，真正悄悄拉扯情緒的是${cardPhrase(s2)}（${kwBrief(s2)}）。`
         ),
       },
       {
@@ -1612,7 +1672,7 @@ export function buildFullSpreadReading(
         badge: "轉化整合",
         cardRefs: [cardTag(s3), cardTag(s4)],
         narrative: cleanPunctuation(
-          `藏在陰影背後的內在金礦是${cardPhrase(s3)}（${kwBrief(s3)}），只要透過整合位${cardPhrase(s4)}（${kwBrief(s4)}）跨出具體一步，就能把原本耗損的能量轉化成真實底氣。`
+          `藏在陰影背後的內在金礦是${cardPhrase(s3)}（${kwBrief(s3)}），透過整合位${cardPhrase(s4)}（${kwBrief(s4)}）跨出具體一步即可轉化為底氣。`
         ),
       }
     );

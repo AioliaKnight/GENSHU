@@ -149,8 +149,15 @@ export function TarotRitualStage({
   }, [question]);
 
   const handleSelectSpread = (nextId: TarotSpreadId) => {
+    const prevId = spreadId;
     onChangeSpreadId(nextId);
     setShowAllSlots(false);
+    // 榮格心靈牌陣依規範使用 22 張大阿爾克納；切回其他牌陣時自動復原完整 78 張
+    if (nextId === "shadow_work" && deckMode !== "major22") {
+      onChangeDeckMode("major22");
+    } else if (prevId === "shadow_work" && nextId !== "shadow_work" && deckMode === "major22") {
+      onChangeDeckMode("full78");
+    }
     // If user hasn't typed a custom question (or is on recommended tab), auto-sync first recommended question
     const nextRecs = SPREAD_RECOMMENDED_QUESTIONS[nextId];
     if (nextRecs && nextRecs.length > 0 && (!question.trim() || isPresetQuestion)) {
@@ -418,6 +425,11 @@ export function TarotRitualStage({
               {activeGuide && (
                 <span className="text-[10px] px-2 py-0.5 rounded-full pill-gold font-bold">
                   {activeGuide.layoutBadge} · 共 {activeSpread.cardCount} 張
+                </span>
+              )}
+              {activeSpread.id === "shadow_work" && deckMode === "major22" && (
+                <span className="text-[10px] px-2 py-0.5 rounded-full pill-indigo font-bold">
+                  已自動切換 22 張大阿爾克納
                 </span>
               )}
             </div>

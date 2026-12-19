@@ -47,10 +47,10 @@ const SPREAD_FORMATION_BADGE: Partial<Record<TarotSpreadId, string>> = {
   three_time: "時間軸排盤",
   simple_cross: "十字實景排盤",
   choice_two: "二選一 V 字分岔排盤",
-  love_bond: "雙人鏡像橋接排盤",
+  love_bond: "人際關係十字排盤",
   career_wealth: "築基破局金字塔排盤",
   moon_cycle: "四象限月相循環排盤",
-  shadow_work: "潛意識冰山鏡像排盤",
+  shadow_work: "榮格五點心靈矩陣",
   horseshoe: "馬蹄形 U 字弧線排盤",
   celtic_cross: "凱爾特十字＋權杖縱軸",
 };
@@ -136,7 +136,7 @@ export function TarotSpreadTable({
   const currentTargetName =
     clarifierTargetIdx === 0
       ? result.spreadId === "choice_two"
-        ? "最終破局建議"
+        ? "#6 外界影響／環境建議"
         : "全陣破局建議"
       : result.cards.find((c) => c.positionIndex === clarifierTargetIdx)?.positionLabel ||
         "指定牌位";
@@ -501,6 +501,12 @@ export function TarotSpreadTable({
             </div>
           </div>
 
+          <div className="max-w-[760px] mx-auto surface-elevated rounded-xl px-3.5 py-2 border border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)] leading-relaxed flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span className="font-bold tone-gold">解牌規則</span>
+            <span>分正逆位 · 正逆位／大小牌配比／靈數流動／牌面相似與互動皆「分兩路」各自檢視</span>
+            <span>補牌（#6 建議位）代表不屬於兩邊的外界影響或環境氛圍</span>
+          </div>
+
           {renderClarifierCardsAndSlot(false)}
         </div>
       );
@@ -542,48 +548,93 @@ export function TarotSpreadTable({
       );
     }
 
-    // 3. Love Bond (5 cards) — Authentic Mirror-Bridge Formation
-    // Top: #1 你方 (left) <-> #3 關係現況 (center bridge) <-> #2 對方 (right)
-    // Bottom: #4 核心課題 (left-center) & #5 未來走向 (right-center)
-    if (result.spreadId === "love_bond" && result.cards.length >= 5) {
+    // 3. Love Bond — Authentic 6-Card Relationship Cross (人際關係十字陣) + 5-card legacy fallback
+    // Top: #2 對方的心態 | Left: #3 現在 | Center: #4 阻礙 + tilted #6 環境／建議 | Right: #5 未來 | Bottom: #1 我的心態
+    if (result.spreadId === "love_bond" && result.cards.length >= 6) {
+      const crossW = "w-[104px] sm:w-[134px] md:w-[146px]";
       return (
         <div className="space-y-4">
-          <div className="relative max-w-[640px] mx-auto py-2 space-y-5">
-            <div className="relative">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-10 right-10 h-px -translate-y-1/2 bg-gradient-to-r from-[var(--accent-cinnabar)]/40 via-[var(--accent-gold)]/50 to-[var(--accent-indigo)]/40"
-              />
-              <div className="relative grid grid-cols-3 gap-2 sm:gap-4 items-start justify-items-center">
-                <div className="flex justify-center">
-                  {renderMainCard(0, smCardW, {
-                    text: "你的視角",
+          {/* Desktop / Tablet: Authentic 6-Card Relationship Cross */}
+          <div className="hidden sm:block relative max-w-[840px] mx-auto py-2">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-10 bottom-10 w-px -translate-x-1/2 bg-gradient-to-b from-[var(--accent-indigo)]/40 via-[var(--accent-gold)]/45 to-[var(--accent-cinnabar)]/40"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-10 right-10 h-px -translate-y-1/2 bg-gradient-to-r from-[var(--border-strong)]/45 via-[var(--accent-gold)]/45 to-[var(--accent-jade)]/40"
+            />
+            <div className="relative grid grid-cols-[1fr_auto_1fr] gap-3 md:gap-6 items-center justify-items-center">
+              <div className="col-start-2 row-start-1 flex justify-center">
+                {renderMainCard(1, crossW, { text: "對方視角", toneClass: "pill-indigo" })}
+              </div>
+              <div className="col-start-1 row-start-2 flex justify-center">
+                {renderMainCard(2, crossW, { text: "相處現況", toneClass: "pill-gold" })}
+              </div>
+              <div className="col-start-2 row-start-2 flex items-start justify-center gap-2 md:gap-3">
+                <div className="relative z-10">
+                  {renderMainCard(3, "w-[116px] md:w-[132px]", {
+                    text: "核心阻礙",
                     toneClass: "pill-cinnabar",
                   })}
                 </div>
-                <div className="flex justify-center">
-                  {renderMainCard(2, smCardW, {
-                    text: "互動橋樑",
-                    toneClass: "pill-gold",
-                  })}
-                </div>
-                <div className="flex justify-center">
-                  {renderMainCard(1, smCardW, {
-                    text: "對方視角",
-                    toneClass: "pill-indigo",
+                <div className="relative z-20 -ml-3 md:-ml-4 mt-3 rotate-6 hover:rotate-0 transition-transform duration-300">
+                  {renderMainCard(5, "w-[112px] md:w-[126px]", {
+                    text: "外界／建議",
+                    toneClass: "pill-jade",
                   })}
                 </div>
               </div>
+              <div className="col-start-3 row-start-2 flex justify-center">
+                {renderMainCard(4, crossW, { text: "關係未來", toneClass: "pill-jade" })}
+              </div>
+              <div className="col-start-2 row-start-3 flex justify-center">
+                {renderMainCard(0, crossW, { text: "我的視角", toneClass: "pill-cinnabar" })}
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile: Compact 6-Card Cross Flow */}
+          <div className="sm:hidden space-y-3 max-w-[360px] mx-auto">
+            <div className="flex justify-center">
+              {renderMainCard(1, "w-[128px]", { text: "對方視角", toneClass: "pill-indigo" })}
+            </div>
+            <div className="grid grid-cols-2 gap-3 justify-items-center">
+              {renderMainCard(2, "w-[128px]", { text: "相處現況", toneClass: "pill-gold" })}
+              {renderMainCard(4, "w-[128px]", { text: "關係未來", toneClass: "pill-jade" })}
+            </div>
+            <div className="grid grid-cols-2 gap-3 justify-items-center px-1">
+              {renderMainCard(3, "w-[128px]", { text: "核心阻礙", toneClass: "pill-cinnabar" })}
+              {renderMainCard(5, "w-[128px]", { text: "外界／建議", toneClass: "pill-jade" })}
+            </div>
+            <div className="flex justify-center">
+              {renderMainCard(0, "w-[128px]", { text: "我的視角", toneClass: "pill-cinnabar" })}
+            </div>
+          </div>
+
+          <div className="max-w-[760px] mx-auto surface-elevated rounded-xl px-3.5 py-2 border border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)] leading-relaxed flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span className="font-bold tone-gold">解牌規則</span>
+            <span>分正逆位 · 正逆位／大小牌配比簡看 · 靈數不看 · 牌面相似與互動可看</span>
+            <span>#4 阻礙依全陣判斷偏內心恐懼或現實阻礙 · #6 代表外界環境氛圍或建議</span>
+          </div>
+
+          {renderClarifierCardsAndSlot(false)}
+        </div>
+      );
+    }
+
+    if (result.spreadId === "love_bond" && result.cards.length === 5) {
+      return (
+        <div className="space-y-4">
+          <div className="relative max-w-[640px] mx-auto py-2 space-y-5">
+            <div className="relative grid grid-cols-3 gap-2 sm:gap-4 items-start justify-items-center">
+              {renderMainCard(0, smCardW, { text: "你的視角", toneClass: "pill-cinnabar" })}
+              {renderMainCard(2, smCardW, { text: "互動橋樑", toneClass: "pill-gold" })}
+              {renderMainCard(1, smCardW, { text: "對方視角", toneClass: "pill-indigo" })}
             </div>
             <div className="flex flex-wrap items-start justify-center gap-4 sm:gap-8">
-              {renderMainCard(3, smCardW, {
-                text: "深層課題",
-                toneClass: "surface-elevated border border-[var(--border-subtle)] text-[var(--text-muted)]",
-              })}
-              {renderMainCard(4, smCardW, {
-                text: "後續發展",
-                toneClass: "pill-jade",
-              })}
+              {renderMainCard(3, smCardW, { text: "深層課題", toneClass: "pill-cinnabar" })}
+              {renderMainCard(4, smCardW, { text: "後續發展", toneClass: "pill-jade" })}
             </div>
           </div>
           {renderClarifierCardsAndSlot(false)}
@@ -665,19 +716,91 @@ export function TarotSpreadTable({
       );
     }
 
-    // 6. Shadow Work (4 cards) — Iceberg Depth Mirror
-    // Top: #1 表層面具 | Waterline | Mid: #2 潛意識陰影 & #3 隱藏金礦 | Bottom: #4 整合療癒
-    if (result.spreadId === "shadow_work" && result.cards.length >= 4) {
+    // 6. Shadow Work — Authentic 5-Card Jungian Psyche Quincunx (榮格心靈牌陣・22大牌) + 4-card legacy fallback
+    // Top-left: #1 人格面具 | Top-right: #2 陰影 | Dead center: #5 現階段心靈目標
+    // Bottom-left: #4 智慧老人指引 | Bottom-right: #3 阿尼瑪／阿尼姆斯
+    if (result.spreadId === "shadow_work" && result.cards.length >= 5) {
+      const jungW = "w-[118px] sm:w-[138px] md:w-[150px]";
+      return (
+        <div className="space-y-4">
+          {/* Desktop / Tablet: 4-Corner + Dead-Center Quincunx */}
+          <div className="hidden sm:block relative max-w-[680px] mx-auto py-2">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 640 440"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-0 w-full h-full opacity-35"
+            >
+              <line
+                x1="120"
+                y1="95"
+                x2="520"
+                y2="345"
+                stroke="var(--accent-gold)"
+                strokeWidth="1.8"
+                strokeDasharray="6 6"
+              />
+              <line
+                x1="520"
+                y1="95"
+                x2="120"
+                y2="345"
+                stroke="var(--accent-indigo)"
+                strokeWidth="1.8"
+                strokeDasharray="6 6"
+              />
+            </svg>
+            <div className="relative grid grid-cols-3 grid-rows-2 gap-x-4 gap-y-5 items-center justify-items-center">
+              <div className="col-start-1 row-start-1 flex justify-center">
+                {renderMainCard(0, jungW, { text: "表層面具", toneClass: "pill-gold" })}
+              </div>
+              <div className="col-start-3 row-start-1 flex justify-center">
+                {renderMainCard(1, jungW, { text: "壓抑陰影", toneClass: "pill-cinnabar" })}
+              </div>
+              <div className="col-start-2 row-start-1 row-span-2 flex justify-center self-center">
+                {renderMainCard(4, jungW, { text: "核心目標", toneClass: "pill-jade" })}
+              </div>
+              <div className="col-start-1 row-start-2 flex justify-center">
+                {renderMainCard(3, jungW, { text: "智慧指引", toneClass: "pill-gold" })}
+              </div>
+              <div className="col-start-3 row-start-2 flex justify-center">
+                {renderMainCard(2, jungW, { text: "內在原型", toneClass: "pill-indigo" })}
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile: Symmetrical 2-1-2 Quincunx */}
+          <div className="sm:hidden space-y-3 max-w-[360px] mx-auto">
+            <div className="grid grid-cols-2 gap-3 justify-items-center">
+              {renderMainCard(0, "w-[130px]", { text: "表層面具", toneClass: "pill-gold" })}
+              {renderMainCard(1, "w-[130px]", { text: "壓抑陰影", toneClass: "pill-cinnabar" })}
+            </div>
+            <div className="flex justify-center">
+              {renderMainCard(4, "w-[136px]", { text: "核心目標", toneClass: "pill-jade" })}
+            </div>
+            <div className="grid grid-cols-2 gap-3 justify-items-center">
+              {renderMainCard(3, "w-[130px]", { text: "智慧指引", toneClass: "pill-gold" })}
+              {renderMainCard(2, "w-[130px]", { text: "內在原型", toneClass: "pill-indigo" })}
+            </div>
+          </div>
+
+          <div className="max-w-[740px] mx-auto surface-elevated rounded-xl px-3.5 py-2 border border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)] leading-relaxed flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span className="font-bold tone-gold">解牌規則</span>
+            <span>22 張大阿爾克納・分正逆位 · 正逆位／大小牌配比／靈數／牌面互動皆不看 · 牌面相似點可看</span>
+            <span>完全聚焦探索內心世界</span>
+          </div>
+
+          {renderClarifierCardsAndSlot(false)}
+        </div>
+      );
+    }
+
+    if (result.spreadId === "shadow_work" && result.cards.length === 4) {
       return (
         <div className="space-y-4">
           <div className="max-w-[560px] mx-auto py-2 space-y-4">
             <div className="flex justify-center">
               {renderMainCard(0, smCardW, { text: "表層意識", toneClass: "pill-gold" })}
-            </div>
-            <div className="flex items-center gap-3 text-[10.5px] text-[var(--text-muted)] px-2">
-              <div className="flex-1 h-px bg-[var(--border-strong)]/60 border-t border-dashed border-[var(--accent-indigo)]/50" />
-              <span className="font-semibold tracking-wider shrink-0">潛意識水平線</span>
-              <div className="flex-1 h-px bg-[var(--border-strong)]/60 border-t border-dashed border-[var(--accent-indigo)]/50" />
             </div>
             <div className="flex flex-wrap items-start justify-center gap-4 sm:gap-10">
               {renderMainCard(1, smCardW, { text: "內在陰影", toneClass: "pill-cinnabar" })}

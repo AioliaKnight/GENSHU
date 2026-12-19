@@ -368,7 +368,7 @@ export function recommendTarotSpread(question: string): {
   if (/感情|愛情|對象|伴侶|喜歡|復合|曖昧|婚姻|合夥人|關係/.test(q)) {
     return {
       spreadId: "love_bond",
-      spreadName: "感情與關係陣（5 張）",
+      spreadName: "人際關係十字陣（6 張）",
       reason: "適合同時看自己與對方的真實想法、相處互動與後續發展",
     };
   }
@@ -382,7 +382,7 @@ export function recommendTarotSpread(question: string): {
   if (/內耗|焦慮|陰影|盲點|害怕|為什麼總是|卡關|療癒|自我/.test(q)) {
     return {
       spreadId: "shadow_work",
-      spreadName: "內在盲點探索（4 張）",
+      spreadName: "榮格心靈牌陣（5 張・22 大牌）",
       reason: "適合在焦慮內耗時，看清外在表現背後的真實需求與解方",
     };
   }
