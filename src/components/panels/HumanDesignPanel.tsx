@@ -9,6 +9,11 @@ import { composeCrossGeneKeyReading, lookupGeneKey } from "@/lib/data/geneKeys64
 import { InfoExplainer } from "@/components/common/InfoExplainer";
 import { SongFolioHero } from "@/components/common/EditorialPrimitives";
 import { HumanDesignTransitCard } from "@/components/panels/hd/HumanDesignTransitCard";
+import {
+  HumanDesignGuideSection,
+  type HDGuideSubTab,
+} from "@/components/panels/hd/HumanDesignGuideSection";
+import { HD_TYPE_GUIDES } from "@/lib/data/humanDesignGuideDB";
 import { MotionStaggerGrid, MotionStaggerItem } from "@/components/common/MotionPrimitives";
 import { Activity, Compass, Fingerprint, Layers, Pause, Play, Sparkles, X, Zap } from "lucide-react";
 
@@ -238,7 +243,23 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
   const [focusedChannelId, setFocusedChannelId] = useState<string | null>(null);
   const [hoveredChannelId, setHoveredChannelId] = useState<string | null>(null);
   const [hoveredCenter, setHoveredCenter] = useState<HDCenterKey | null>(null);
-  const [deepTab, setDeepTab] = useState<"profile" | "transits" | "genekeys" | "gates">("profile");
+  const [deepTab, setDeepTab] = useState<"guide" | "profile" | "transits" | "genekeys" | "gates">("guide");
+  const [requestedGuideTab, setRequestedGuideTab] = useState<HDGuideSubTab | null>(null);
+  const [requestedGuideSeq, setRequestedGuideSeq] = useState<number>(0);
+
+  const userTypeGuide = useMemo(
+    () => HD_TYPE_GUIDES.find((t) => t.type === hd.type) ?? HD_TYPE_GUIDES[0],
+    [hd.type]
+  );
+
+  const jumpToGuide = (sub: HDGuideSubTab) => {
+    setDeepTab("guide");
+    setRequestedGuideTab(sub);
+    setRequestedGuideSeq((s) => s + 1);
+    if (typeof document !== "undefined") {
+      document.getElementById("hd-deep-workbench")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   const hdStructure = useMemo(() => analyzeHumanDesignStructure(hd), [hd]);
   const bridgingChannelIds = useMemo(
@@ -616,32 +637,60 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
         }
       >
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5">
-          <div className="surface-elevated rounded-xl p-3 space-y-0.5 border border-[var(--border-subtle)] card-interactive animate-scroll-reveal stagger-1">
-            <div className="text-[10.5px] text-[var(--text-muted)]">能量類型 Type</div>
+          <button
+            type="button"
+            onClick={() => jumpToGuide("types")}
+            className="text-left surface-elevated rounded-xl p-3 space-y-0.5 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/65 card-interactive cursor-pointer animate-scroll-reveal stagger-1"
+          >
+            <div className="flex items-center justify-between gap-1 text-[10.5px] text-[var(--text-muted)]">
+              <span>能量類型 Type</span>
+              <span className="font-mono text-[9.5px] tone-brand">{userTypeGuide.populationShare}</span>
+            </div>
             <div className="text-base font-serif-editorial font-bold tone-brand">{hd.type}</div>
             <div className="text-[11px] text-[var(--text-muted)] truncate">
-              {hd.typeEn} · {hd.definition}
+              {hd.typeEn} · {hd.definition} · 點看全解
             </div>
-          </div>
-          <div className="surface-elevated rounded-xl p-3 space-y-0.5 border border-[var(--border-subtle)] card-interactive animate-scroll-reveal stagger-2">
-            <div className="text-[10.5px] text-[var(--text-muted)]">人生策略 Strategy</div>
+          </button>
+          <button
+            type="button"
+            onClick={() => jumpToGuide("types")}
+            className="text-left surface-elevated rounded-xl p-3 space-y-0.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/65 card-interactive cursor-pointer animate-scroll-reveal stagger-2"
+          >
+            <div className="flex items-center justify-between gap-1 text-[10.5px] text-[var(--text-muted)]">
+              <span>人生策略 Strategy</span>
+              <span className="text-[9.5px] text-[var(--text-muted)]">點看詳解</span>
+            </div>
             <div className="text-sm font-bold">{hd.strategy}</div>
             <div className="text-[11px] tone-jade font-semibold">滿足訊號：{hd.signature}</div>
-          </div>
-          <div className="surface-elevated rounded-xl p-3 space-y-0.5 border border-[var(--border-subtle)] card-interactive animate-scroll-reveal stagger-3">
-            <div className="text-[10.5px] text-[var(--text-muted)]">內在權威 Authority</div>
+          </button>
+          <button
+            type="button"
+            onClick={() => jumpToGuide("authorities")}
+            className="text-left surface-elevated rounded-xl p-3 space-y-0.5 border border-[var(--border-subtle)] hover:border-[var(--accent-indigo)]/65 card-interactive cursor-pointer animate-scroll-reveal stagger-3"
+          >
+            <div className="flex items-center justify-between gap-1 text-[10.5px] text-[var(--text-muted)]">
+              <span>內在權威 Authority</span>
+              <span className="text-[9.5px] tone-indigo">七權威對照</span>
+            </div>
             <div className="text-sm font-bold tone-indigo">{hd.authority}</div>
             <div className="text-[11px] tone-cinnabar font-semibold">非我警示：{hd.notSelf}</div>
-          </div>
-          <div className="surface-elevated rounded-xl p-3 space-y-0.5 border border-[var(--border-subtle)] card-interactive animate-scroll-reveal stagger-4">
-            <div className="text-[10.5px] text-[var(--text-muted)]">人生角色 Profile</div>
+          </button>
+          <button
+            type="button"
+            onClick={() => jumpToGuide("lines")}
+            className="text-left surface-elevated rounded-xl p-3 space-y-0.5 border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/65 card-interactive cursor-pointer animate-scroll-reveal stagger-4"
+          >
+            <div className="flex items-center justify-between gap-1 text-[10.5px] text-[var(--text-muted)]">
+              <span>人生角色 Profile</span>
+              <span className="text-[9.5px] tone-gold">六爻詳解</span>
+            </div>
             <div className="text-base font-serif-editorial font-bold tone-gold">
               {hd.profile} {hd.profileName}
             </div>
             <div className="text-[11px] text-[var(--text-muted)]">
               已定義 {hd.definedCenters.length}/9 中心 · {hd.channels.length} 條通道
             </div>
-          </div>
+          </button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
@@ -657,7 +706,7 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
       </SongFolioHero>
 
       {/* Main Interactive BodyGraph + Center & Channel Inspector */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div id="hd-bodygraph-stage" className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start scroll-mt-20">
         {/* Left: Museum-Grade 2D Living Anatomical SVG BodyGraph */}
         <div
           className={`lg:col-span-5 surface-card rounded-xl p-3.5 sm:p-4 flex flex-col items-center space-y-3 ${
@@ -1161,8 +1210,43 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
           </div>
         </div>
 
-        {/* Right: Center Detail + Active Gates in Center + Profile + Interactive Channels */}
+        {/* Right: 9-Center Quick Selector + Center Detail + Active Gates + Interactive Channels */}
         <div className="lg:col-span-7 space-y-4">
+          {/* Desktop 9-Center Quick Selector Rail (complements SVG click) */}
+          <div className="hidden lg:flex flex-wrap items-center gap-1.5 surface-card rounded-xl p-2.5 border border-[var(--border-subtle)]">
+            <span className="text-[10.5px] font-bold text-[var(--text-muted)] px-1 mr-0.5">
+              九大中心速切：
+            </span>
+            {CENTERS_META.map((c) => {
+              const isDef = definedSet.has(c.key);
+              const isSel = selectedCenter === c.key;
+              return (
+                <button
+                  key={`desk-${c.key}`}
+                  type="button"
+                  onClick={() => {
+                    setSelectedCenter(c.key);
+                    setFocusedChannelId(null);
+                  }}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer inline-flex items-center gap-1 active:scale-95 ${
+                    isSel
+                      ? "btn-imperial border-transparent"
+                      : "surface-elevated border-[var(--border-subtle)] text-[var(--text-main)] hover:border-[var(--border-strong)]"
+                  }`}
+                >
+                  <span
+                    className="w-2 h-2 rounded-full inline-block"
+                    style={{
+                      backgroundColor: isDef ? c.definedColor : "transparent",
+                      border: `1.5px solid ${isSel ? "#fdf8ee" : isDef ? c.definedColor : "var(--text-muted)"}`,
+                    }}
+                  />
+                  <span>{c.short}</span>
+                </button>
+              );
+            })}
+          </div>
+
           {/* Selected Center Plain Explainer + Active Gates in this Center */}
           <div
             key={focusedCenter.key}
@@ -1308,15 +1392,16 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
         </div>
       </div>
 
-      {/* Unified 4-Tab Deep Human Design Workbench (Eliminates Vertical Wall) */}
-      <section className="space-y-4">
+      {/* Unified 5-Tab Deep Human Design Workbench (Encyclopedia + Profile + Transits + Gene Keys + Gates) */}
+      <section id="hd-deep-workbench" className="space-y-4 scroll-mt-20">
         <div
           role="tablist"
           aria-label="人類圖深度工作台分頁"
-          className="segmented-track rounded-xl p-1 grid grid-cols-2 sm:grid-cols-4 gap-1 text-xs"
+          className="segmented-track rounded-xl p-1 grid grid-cols-2 sm:grid-cols-5 gap-1 text-xs"
         >
           {(
             [
+              ["guide", "類型與全書圖鑑"],
               ["profile", "人生角色與四箭頭"],
               ["transits", "流日過境（即時）"],
               ["genekeys", "64 基因天命頻譜"],
@@ -1342,6 +1427,26 @@ export function HumanDesignPanel({ hd }: { hd: HumanDesignResult }) {
             );
           })}
         </div>
+
+        {deepTab === "guide" && (
+          <HumanDesignGuideSection
+            hd={hd}
+            centersMeta={CENTERS_META}
+            definedSet={definedSet}
+            selectedCenter={selectedCenter}
+            onFocusCenter={(key) => {
+              setSelectedCenter(key);
+              setFocusedChannelId(null);
+              if (typeof document !== "undefined") {
+                document
+                  .getElementById("hd-bodygraph-stage")
+                  ?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            }}
+            requestedSubTab={requestedGuideTab}
+            requestedSubTabSeq={requestedGuideSeq}
+          />
+        )}
 
         {deepTab === "profile" && (
           <div className="surface-card rounded-xl p-4 sm:p-5 space-y-2.5">
