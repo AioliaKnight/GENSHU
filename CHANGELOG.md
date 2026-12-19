@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.101] - 2026-12-20
+### Living-Chart Immersive Psychometric Auto-Popup & Completion Ceremony
+- **Auto-Surfacing Immersive Psychometric Modal (`LivingChartPsychModal.tsx`)**: Automatically opens after a calm 550ms entrance when users enter Living-Chart Lab with unanswered psychology items (`answeredTotal < 40`, session-snoozable via `genshu_psych_modal_snoozed_v1` and cleanly coordinated with onboarding). Resumes directly from the exact next unanswered item across OCEAN / Jung8 / Decision with keyboard shortcuts (`1–5`, `A/B`, `1–4`, `Esc`), live per-answer calibration feedback, and per-act milestone banners.
+- **Interactive Completion Ceremony (`LivingChartPsychCompletionCeremony.tsx`)**: Unfolds on 40/40 completion inside both the immersive modal and `LivingChartPsychSuiteCard`, featuring a dual-theme celadon-gold celestial seal, 3-archetype triad reveal, Top-3 prior-to-posterior calibration delta bars, 3 interactive flip/save reflection lenses (`行動節奏籤`, `盲點護欄籤`, `決策停損籤`), and a live `寫入今日活盤印記` astrolabe pulse trigger.
+- **Upgraded `LivingChartPsychSuiteCard.tsx` & `LivingChartLabPanel.tsx`**: Added 1-click `沉浸式單題續答 / 重溫封緘儀式` launcher and single-act completion banners (`第一幕 / 第二幕 / 第三幕`) guiding seamless progression.
+
 ## [v12.100] - 2026-12-20
 ### Cross-Page Top Navigation Unification & Brand Consistency (`SiteMasthead`)
 - **New `src/components/layout/SiteMasthead.tsx`**: Centralized Song-edition sticky gallery header shell standardizing height (`h-14 sm:h-16`), top `header-brand-hairline`, frosted backdrop (`bg-[var(--bg-page)]/92 backdrop-blur-xl`), scroll-aware `data-scrolled` elevation, unified `rounded-xl` action controls, segmented center nav track (`MASTHEAD_NAV_TRACK_CLASS`), and shared `CORE_STUDIO_QUICK_LINKS` (總論 / 八字 / 紫微 / 星盤 / 塔羅 / 合盤 / 活盤).

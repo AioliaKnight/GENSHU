@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Brain, CheckCircle2, RotateCcw, Sparkles, Target } from "lucide-react";
+import { ArrowRight, Brain, CheckCircle2, RotateCcw, Sparkles, Target, Wind } from "lucide-react";
 import { Pillar3DOrbBadge, Tilt3DGlassCard } from "./LivingChart3DPrimitives";
 import { PsychConstellationCanvas, type PsychConstellationNode } from "./PsychConstellationCanvas";
 import type { UnifiedAnalysisResponse } from "@/lib/types";
+import type { AxisVector } from "@/lib/engines/computationalMetaphysicsEngine";
+import { LivingChartPsychCompletionCeremony } from "./LivingChartPsychCompletionCeremony";
 import {
   DECISION_ITEMS,
   JUNG8_ITEMS,
@@ -20,6 +22,12 @@ interface LivingChartPsychSuiteCardProps {
   answers: PsychSuiteAnswers;
   onChangeAnswers: (next: PsychSuiteAnswers) => void;
   evaluation?: PsychSuiteEvaluation;
+  priorVector?: AxisVector;
+  posteriorVector?: AxisVector;
+  onOpenImmersiveModal?: () => void;
+  onPulseAstrolabe?: () => void;
+  onGoForecast?: () => void;
+  onGoExplore?: () => void;
 }
 
 const LIKERT_PILLS: Array<{ val: 1 | 2 | 3 | 4 | 5; short: string; full: string }> = [
@@ -35,6 +43,12 @@ export function LivingChartPsychSuiteCard({
   answers,
   onChangeAnswers,
   evaluation,
+  priorVector,
+  posteriorVector,
+  onOpenImmersiveModal,
+  onPulseAstrolabe,
+  onGoForecast,
+  onGoExplore,
 }: LivingChartPsychSuiteCardProps) {
   const [activeTest, setActiveTest] = useState<PsychTestId>("ocean");
   const [pulseKey, setPulseKey] = useState(0);
@@ -163,9 +177,23 @@ export function LivingChartPsychSuiteCard({
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {onOpenImmersiveModal && (
+            <button
+              type="button"
+              onClick={onOpenImmersiveModal}
+              className="btn-imperial btn-tactile inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold cursor-pointer"
+            >
+              <Wind className="w-3.5 h-3.5" />
+              <span>
+                {evalResult.irt.answeredTotal >= evalResult.irt.totalQuestions
+                  ? "重溫封緘儀式"
+                  : "沉浸式單題續答"}
+              </span>
+            </button>
+          )}
           <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-3 py-2 text-right">
-            <div className="text-[11.5px] font-mono text-[var(--text-muted)]">洞察清晰度</div>
+            <div className="text-[11px] font-mono text-[var(--text-muted)]">洞察清晰度</div>
             <div className="text-sm font-mono font-bold text-[var(--accent-brand)]">
               +{evalResult.irt.precisionGainPct}% · {evalResult.irt.answeredTotal}/{evalResult.irt.totalQuestions} 題
             </div>
@@ -228,6 +256,58 @@ export function LivingChartPsychSuiteCard({
             {evalResult.synthesisHeadline} — {constellationSubline}
           </p>
         </div>
+
+        {/* Full 40/40 Interactive Completion Ceremony */}
+        {evalResult.irt.answeredTotal >= evalResult.irt.totalQuestions && (
+          <LivingChartPsychCompletionCeremony
+            evaluation={evalResult}
+            priorVector={priorVector}
+            posteriorVector={posteriorVector}
+            onPulseAstrolabe={onPulseAstrolabe}
+            onGoForecast={onGoForecast}
+            onGoExplore={onGoExplore}
+          />
+        )}
+
+        {/* Single-Act Milestone Celebration Banner (when current act is 100% done, but total < 40) */}
+        {evalResult.irt.answeredTotal < evalResult.irt.totalQuestions &&
+          ((activeTest === "ocean" && evalResult.ocean.isComplete) ||
+            (activeTest === "jung8" && evalResult.jung8.isComplete) ||
+            (activeTest === "decision" && evalResult.decision.isComplete)) && (
+            <div className="rounded-2xl border border-[var(--accent-jade)]/45 bg-[var(--accent-brand-bg)] px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 tone-jade shrink-0 mt-0.5" />
+                <div className="space-y-0.5">
+                  <div className="text-xs sm:text-sm font-serif-editorial font-bold text-[var(--text-main)]">
+                    {activeTest === "ocean"
+                      ? `第一幕完成・五大人格鎖定為「${evalResult.ocean.archetypeTitle}」`
+                      : activeTest === "jung8"
+                      ? `第二幕完成・榮格核心鎖定為「${evalResult.jung8.topMatches[0]?.code} · ${evalResult.jung8.topMatches[0]?.title}」`
+                      : `第三幕完成・決策原型鎖定為「${evalResult.decision.archetypeTitle}」`}
+                  </div>
+                  <p className="text-[11.5px] text-[var(--text-secondary)]">
+                    繼續完成其餘幕次即可解鎖完整 40 題校準封緘儀式與三張專屬行動籤卡。
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveTest(
+                    !evalResult.ocean.isComplete
+                      ? "ocean"
+                      : !evalResult.jung8.isComplete
+                      ? "jung8"
+                      : "decision",
+                  )
+                }
+                className="btn-imperial inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold cursor-pointer shrink-0"
+              >
+                <span>前往下一幕</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
 
         {/* TEST 1: IPIP-OCEAN */}
         {activeTest === "ocean" && (

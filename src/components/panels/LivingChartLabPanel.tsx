@@ -24,6 +24,10 @@ import {
   LIVING_ONBOARDING_STORAGE_KEY,
   LivingChartOnboardingGuide,
 } from "@/components/panels/living-chart/LivingChartOnboardingGuide";
+import {
+  LivingChartPsychModal,
+  PSYCH_MODAL_SNOOZE_SESSION_KEY,
+} from "@/components/panels/living-chart/LivingChartPsychModal";
 import { buildLivingChartVernacularBrief } from "@/lib/engines/living-chart/livingChartVernacularEngine";
 import {
   PSYCH_SUITE_STORAGE_KEY,
@@ -137,6 +141,8 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
 
   const [activeTab, setActiveTab] = useState<UnifiedLabTab>("radar");
   const [showOnboarding, setShowOnboarding] = useState(false);
+  const [showPsychModal, setShowPsychModal] = useState(false);
+  const psychAutoTriggeredRef = useRef(false);
   const [heroPulseSignal, setHeroPulseSignal] = useState(0);
   const [pulseSubTab, setPulseSubTab] = useState<"daily" | "solar" | "ledger" | "all">("daily");
   const [checkupSubTab, setCheckupSubTab] = useState<"psych" | "structure" | "wellbeing" | "all">("psych");
@@ -366,6 +372,34 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
     () => evaluatePsychometricSuite(psychSuiteAnswers, analysis),
     [psychSuiteAnswers, analysis]
   );
+
+  // Auto-surface immersive psychometric ritual modal when quiz is incomplete (once per session, never colliding with onboarding)
+  useEffect(() => {
+    if (hydratedKey !== storageKey) return;
+    if (psychAutoTriggeredRef.current) return;
+    if (showOnboarding) return;
+    if (psychSuiteEval.irt.answeredTotal >= psychSuiteEval.irt.totalQuestions) return;
+
+    let snoozed = false;
+    try {
+      snoozed = window.sessionStorage.getItem(PSYCH_MODAL_SNOOZE_SESSION_KEY) === "1";
+    } catch {
+      snoozed = false;
+    }
+    if (snoozed) return;
+
+    psychAutoTriggeredRef.current = true;
+    const timer = window.setTimeout(() => {
+      setShowPsychModal(true);
+    }, 550);
+    return () => window.clearTimeout(timer);
+  }, [
+    hydratedKey,
+    storageKey,
+    showOnboarding,
+    psychSuiteEval.irt.answeredTotal,
+    psychSuiteEval.irt.totalQuestions,
+  ]);
 
   const effectivePsyScores = useMemo<Partial<AxisVector>>(() => {
     const merged: Partial<AxisVector> = { ...manualPsyScores };
@@ -743,6 +777,15 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
                 setHeroPulseSignal((n) => n + 1);
               }}
               evaluation={psychSuiteEval}
+              priorVector={prior.vector}
+              posteriorVector={living.posteriorVector}
+              onOpenImmersiveModal={() => setShowPsychModal(true)}
+              onPulseAstrolabe={() => setHeroPulseSignal((n) => n + 1)}
+              onGoForecast={() => {
+                setRadarSubView("forecast");
+                handleSelectTab("radar");
+              }}
+              onGoExplore={() => handleSelectTab("explore")}
             />
           )}
 
@@ -1460,6 +1503,34 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           <LabPillarFooterNav currentTab="radar" onSelectTab={handleSelectTab} />
         </div>
       )}
+
+      <LivingChartPsychModal
+        open={showPsychModal}
+        answers={psychSuiteAnswers}
+        evaluation={psychSuiteEval}
+        priorVector={prior.vector}
+        posteriorVector={living.posteriorVector}
+        onChangeAnswers={(next) => {
+          handleChangePsychSuite(next);
+          setHeroPulseSignal((n) => n + 1);
+        }}
+        onClose={() => setShowPsychModal(false)}
+        onSnoozeSession={() => {
+          try {
+            window.sessionStorage.setItem(PSYCH_MODAL_SNOOZE_SESSION_KEY, "1");
+          } catch {
+            // Ignore storage errors
+          }
+          setShowPsychModal(false);
+        }}
+        onOpenFullSuite={() => handleJumpToModule("checkup", "lab-mod-psych-suite")}
+        onGoForecast={() => {
+          setRadarSubView("forecast");
+          handleSelectTab("radar");
+        }}
+        onGoExplore={() => handleSelectTab("explore")}
+        onPulseAstrolabe={() => setHeroPulseSignal((n) => n + 1)}
+      />
 
       <LivingChartMobileBottomNav activeTab={activeTab} onSelectTab={handleSelectTab} />
     </div>
