@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.97] — 2026-12-20
+
+### Added & Improved
+- **Ceremonial Immersive Living-Chart Ritual & Converged Plain-Vernacular Engine**: Added `livingChartVernacularEngine.ts` (re-exported via `livingChartFacade.ts`) and `LivingChartRitualBar.tsx`, introducing an optional 6-second mindful breathing ritual, 4-step immersive journey progress rail, honest data-maturity stage pill (`先天先驗預覽` / `個人節律顯影中` / `真實實測校準`), 3-card plain-vernacular daily synthesis, and expandable plain-language methodology disclosure across all 4 active workspace tabs (`radar`, `pulse`, `checkup`, `explore`).
+- **Expanded 40-Item Psychology Multiple-Choice Battery (`psychometricLabSuiteEngine.ts`)**: Expanded the 3-in-1 psychology suite from 24 to 40 validated items (IPIP OCEAN 10 -> 15, Jungian Cognitive Scenarios 8 -> 12, Decision & Stress Recovery 4-choice scenarios 6 -> 13) covering sunk-cost detachment, deep-work boundaries, cognitive reappraisal, and long-term compounding to sharpen IRT-EAP precision and 6D Bayesian Living-Chart calibration.
+
 ## [v12.96] — 2026-12-20
 
 ### Fixed & Improved

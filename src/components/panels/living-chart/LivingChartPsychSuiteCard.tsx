@@ -60,7 +60,7 @@ export function LivingChartPsychSuiteCard({
     {
       id: "ocean",
       title: "IPIP 五大人格",
-      subtitle: "五大人格底色與天賦光譜",
+      subtitle: "15 題行為傾向・拉高貝氏後驗準度",
       done: evalResult.ocean.completedCount,
       total: evalResult.ocean.totalCount,
       icon: Sparkles,
@@ -68,7 +68,7 @@ export function LivingChartPsychSuiteCard({
     {
       id: "jung8",
       title: "榮格八維認知",
-      subtitle: "思維習慣與壓力反噬盲點",
+      subtitle: "12 題二選一情境・鎖定核心認知軸",
       done: evalResult.jung8.completedCount,
       total: evalResult.jung8.totalCount,
       icon: Brain,
@@ -76,7 +76,7 @@ export function LivingChartPsychSuiteCard({
     {
       id: "decision",
       title: "決策與修復原型",
-      subtitle: "面對抉擇與低潮的真實反應",
+      subtitle: "13 題真實職場／財務／修復情境選擇",
       done: evalResult.decision.completedCount,
       total: evalResult.decision.totalCount,
       icon: Target,

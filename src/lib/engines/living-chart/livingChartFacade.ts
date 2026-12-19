@@ -67,3 +67,11 @@ export {
   type PsychSuiteEvaluation,
   type PsychTestId,
 } from "./psychometricLabSuiteEngine";
+
+export {
+  buildLivingChartVernacularBrief,
+  type LivingChartVernacularBrief,
+  type LivingChartVernacularInput,
+  type LivingDataMaturityStage,
+  type VernacularSignalCard,
+} from "./livingChartVernacularEngine";

@@ -24,6 +24,8 @@ import { Radar3DHologramCanvas, QuantumWave3DCanvas } from "@/components/panels/
 import { PureWhite3DForecastStage } from "@/components/panels/living-chart/PureWhite3DForecastStage";
 import { InteractiveCosmicField } from "@/components/common/InteractiveCosmicField";
 import { LivingChartPsychSuiteCard } from "@/components/panels/living-chart/LivingChartPsychSuiteCard";
+import { LivingChartRitualBar } from "@/components/panels/living-chart/LivingChartRitualBar";
+import { buildLivingChartVernacularBrief } from "@/lib/engines/living-chart/livingChartVernacularEngine";
 import {
   PSYCH_SUITE_STORAGE_KEY,
   evaluatePsychometricSuite,
@@ -480,6 +482,39 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
     return emaEntries.some((e) => e.dateKey === today);
   }, [emaEntries]);
 
+  const vernacularBrief = useMemo(() => {
+    const dims = (Object.keys(living.posteriorVector) as Array<keyof typeof living.posteriorVector>).map((k) => ({
+      label: ({ agency: "行動推進", ambition: "事業推進", wealth: "財富資源", relation: "關係共鳴", cognition: "理性洞見", vitality: "身心修復", resilience: "抗壓韌性", creativity: "創意破局", stability: "穩健秩序" } as Record<string, string>)[String(k)] || String(k),
+      score: living.posteriorVector[k],
+    }));
+    dims.sort((a, b) => b.score - a.score);
+    const activeRitualTab =
+      activeTab === "radar" || activeTab === "pulse" || activeTab === "checkup" || activeTab === "explore"
+        ? activeTab
+        : "radar";
+    return buildLivingChartVernacularBrief({
+      checkinCount: emaEntries.length,
+      psychAnsweredCount: psychSuiteEval.irt.answeredTotal,
+      psychTotalCount: psychSuiteEval.irt.totalQuestions,
+      precisionGainPct: psychSuiteEval.irt.precisionGainPct,
+      synthesisHeadline: psychSuiteEval.synthesisHeadline,
+      topDimensionLabel: dims[0]?.label || "核心推進",
+      topDimensionScore: dims[0]?.score ?? 65,
+      yongShenModeLabel: metaphysicalCore.activeYongShen?.label || "調衡護盤",
+      activeTab: activeRitualTab,
+    });
+  }, [
+    activeTab,
+    emaEntries.length,
+    living.posteriorVector,
+    metaphysicalCore.activeYongShen?.label,
+    prior.axes,
+    psychSuiteEval.irt.answeredTotal,
+    psychSuiteEval.irt.precisionGainPct,
+    psychSuiteEval.irt.totalQuestions,
+    psychSuiteEval.synthesisHeadline,
+  ]);
+
   return (
     <div className="living-lab-stage relative space-y-4 pb-20 md:pb-6 overflow-x-clip">
       <InteractiveCosmicField palette="auto" density={28} className="pointer-events-none absolute inset-0 w-full h-full opacity-45 z-0" />
@@ -515,6 +550,17 @@ export function LivingChartLabPanel({ analysis }: LivingChartLabPanelProps) {
           conflictLabel: dsSummary.conflictMassK > 0.35 ? "高張力分歧期" : "跨脈訊號穩定",
         }}
       />
+
+      {(activeTab === "radar" || activeTab === "pulse" || activeTab === "checkup" || activeTab === "explore") && (
+        <LivingChartRitualBar
+          activeTab={activeTab}
+          brief={vernacularBrief}
+          psychAnsweredCount={psychSuiteEval.irt.answeredTotal}
+          psychTotalCount={psychSuiteEval.irt.totalQuestions}
+          checkinCount={emaEntries.length}
+          onSelectTab={(tab) => handleSelectTab(tab)}
+        />
+      )}
 
       {activeTab === "landing" && (
         <LivingChartMarketingLanding

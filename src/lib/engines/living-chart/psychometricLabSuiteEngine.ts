@@ -138,6 +138,11 @@ export const OCEAN_ITEMS: readonly OceanItem[] = [
   { id: "a2", domain: "A", reverse: true, prompt: "為了效率與原則底線，我寧可直接指出問題，也不願為了和氣而妥協。", discriminationA: 1.45, difficultyB: 0.25 },
   { id: "n1", domain: "N", reverse: false, prompt: "當未來充滿不確定性或出現突發變故時，我容易反覆推演最壞情境而緊繃。", discriminationA: 1.5, difficultyB: 0.1 },
   { id: "n2", domain: "N", reverse: true, prompt: "即便面對突如其來的壓力與變動，我通常能很快穩住呼吸並冷靜拆解。", discriminationA: 1.6, difficultyB: -0.15 },
+  { id: "o3", domain: "O", reverse: false, prompt: "我經常把不同領域的書籍、概念或日常觀察串聯起來，提煉出自己的新觀點。", discriminationA: 1.48, difficultyB: 0.05 },
+  { id: "c3", domain: "C", reverse: false, prompt: "面對枯燥但必要的細節收尾與核對工作，我依然能保持紀律把品質顧到底。", discriminationA: 1.52, difficultyB: 0.1 },
+  { id: "e3", domain: "E", reverse: false, prompt: "遇到值得推廣的想法或合作機會時，我願意主動站到台前發聲並串聯人脈。", discriminationA: 1.42, difficultyB: 0.15 },
+  { id: "a3", domain: "A", reverse: false, prompt: "察覺身邊夥伴情緒低落或壓力過載時，我通常會主動釋出善意與實際協助。", discriminationA: 1.38, difficultyB: -0.1 },
+  { id: "n3", domain: "N", reverse: false, prompt: "收到模糊評價或重要訊息久未回覆時，我心裡容易反覆猜測是否哪裡出了錯。", discriminationA: 1.46, difficultyB: 0.0 },
 ];
 
 /** 8-item Jungian Cognitive Function forced-choice scenarios */
@@ -189,6 +194,30 @@ export const JUNG8_ITEMS: readonly JungScenarioItem[] = [
     prompt: "當你對某件事感到抗拒時，通常是因為它踩到了哪條線？",
     optionA: { label: "邏輯說不通、規則雙標或設計缺乏精確度", fn: "Ti", sub: "理性結構底線" },
     optionB: { label: "違背良心原則、讓人覺得虛偽或失去自我真實感", fn: "Fi", sub: "內在真實底線" },
+  },
+  {
+    id: "j9",
+    prompt: "在資訊嚴重不足的關鍵時刻必須做方向判斷，你更仰賴什麼？",
+    optionA: { label: "抽離細節，憑長期趨勢直覺抓出最關鍵的轉折點", fn: "Ni", sub: "遠景格局預判" },
+    optionB: { label: "同時列出三條平行路徑，保留彈性邊走邊看回饋", fn: "Ne", sub: "多線創意佈局" },
+  },
+  {
+    id: "j10",
+    prompt: "當團隊陷入突發危機、時間只剩兩小時，你最自然接手的角色是？",
+    optionA: { label: "迅速盤點過往 SOP 與檢查清單，穩住不出低級失誤", fn: "Si", sub: "穩健經驗護欄" },
+    optionB: { label: "直接跳進第一線處理最燙手的現場狀況，當場止血", fn: "Se", sub: "臨場危機反應" },
+  },
+  {
+    id: "j11",
+    prompt: "回顧一個失敗的專案，你第一時間最想弄清楚的是？",
+    optionA: { label: "核心假設與推理邏輯究竟在哪個節點出現盲區", fn: "Ti", sub: "原理根因剖析" },
+    optionB: { label: "資源配置、時程控管或執行指標哪一環沒落實到位", fn: "Te", sub: "流程績效復盤" },
+  },
+  {
+    id: "j12",
+    prompt: "面對一段讓你開始覺得勉強的人際或合作關係，你如何決定去留？",
+    optionA: { label: "安靜傾聽內心真實感受，若已偏離自我初心便果斷淡出", fn: "Fi", sub: "自我真誠校準" },
+    optionB: { label: "先考量雙方長期默契與共同體影響，積極溝通修復橋樑", fn: "Fe", sub: "關係整體維繫" },
   },
 ];
 
@@ -258,6 +287,83 @@ export const DECISION_ITEMS: readonly DecisionScenarioItem[] = [
       { value: 2, label: "私下溫和溝通，逐步微調期待", detail: "重視長期關係穩定" },
       { value: 3, label: "攤開數據與權責，對事不對人", detail: "理性校準彼此節奏" },
       { value: 4, label: "果斷切割不合拍項目，保留心力", detail: "高界線感、低沉沒成本" },
+    ],
+  },
+  {
+    id: "d7",
+    dimension: "risk",
+    prompt: "投入三個月的專案數據始終不如預期，你面對「沉沒成本」的反應通常是？",
+    options: [
+      { value: 1, label: "捨不得前期心血，傾向再苦撐一陣", detail: "情感投入深、轉向較謹慎" },
+      { value: 2, label: "設最後一個月觀察期，未達標才退場", detail: "給足驗證空間再收斂" },
+      { value: 3, label: "立刻盤點可複用資產，迅速轉軌升級", detail: "善於把試錯轉為養分" },
+      { value: 4, label: "當天果斷止損清空，全力轉投新機會", detail: "極低沉沒成本執念" },
+    ],
+  },
+  {
+    id: "d8",
+    dimension: "horizon",
+    prompt: "如果現在有一筆額外預算或一週完整空檔，你最想優先投資在？",
+    options: [
+      { value: 1, label: "立刻改善當下生活舒適度與短期痛點", detail: "重視當下體感回饋" },
+      { value: 2, label: "補足本季最急需的一項實用工作技能", detail: "對準近期產出效率" },
+      { value: 3, label: "建立可持續變現的系統、作品集或資產池", detail: "累積中期複利槓桿" },
+      { value: 4, label: "深耕跨領域底層能力與長線個人品牌", detail: "押注五年後格局躍升" },
+    ],
+  },
+  {
+    id: "d9",
+    dimension: "autonomy",
+    prompt: "當外界對你的選擇出現質疑或不同意見時，你的內在定力偏向？",
+    options: [
+      { value: 1, label: "容易反覆動搖，需要多方確認才安心", detail: "重視外部共識與背書" },
+      { value: 2, label: "會仔細參考信任導師的建議後微調", detail: "兼顧外部視角與自我判斷" },
+      { value: 3, label: "只採納有數據根據的反饋，其餘照計畫走", detail: "內控主軸明確" },
+      { value: 4, label: "愈是主流不看好的方向，愈能堅定獨行", detail: "高度獨立逆向思維" },
+    ],
+  },
+  {
+    id: "d10",
+    dimension: "recovery",
+    prompt: "忙碌一整天後，哪一種修復方式最能讓你真正找回內在平靜？",
+    options: [
+      { value: 1, label: "容易滑手機放空到深夜，反而更疲憊", detail: "需建立晚間溫和斷網儀式" },
+      { value: 2, label: "找信任的朋友聊天吐苦水、獲得同理", detail: "透過安全連結釋放壓力" },
+      { value: 3, label: "運動流汗、散步或整理環境切換頻道", detail: "以身體節律重置神經系統" },
+      { value: 4, label: "完全獨處靜思、閱讀或寫下今日復盤", detail: "深度內省即可迅速回充" },
+    ],
+  },
+  {
+    id: "d11",
+    dimension: "horizon",
+    prompt: "遇到「短期高薪但成長有限」vs.「前期略低但前景龐大」兩個機會，你偏向？",
+    options: [
+      { value: 1, label: "優先穩住眼前高現金流與確定保障", detail: "落袋為安、防禦優先" },
+      { value: 2, label: "選穩定主業，利用業餘時間低風險試錯", detail: "雙軌並進平衡安全與成長" },
+      { value: 3, label: "若安全準備金足夠，果斷選高成長賽道", detail: "以中期空間換取位階升級" },
+      { value: 4, label: "直接押注能帶來十倍成長曲線的舞台", detail: "極度重視長期天花板" },
+    ],
+  },
+  {
+    id: "d12",
+    dimension: "autonomy",
+    prompt: "安排每日深度工作時段時，面對臨時插入的訊息與會議請求，你通常會？",
+    options: [
+      { value: 1, label: "幾乎立刻回覆配合，很難對人說不", detail: "高回應度但易切碎專注力" },
+      { value: 2, label: "先看發訊對象重要度，偶爾延後處理", detail: "依關係彈性調整優先序" },
+      { value: 3, label: "固定封鎖專注時段，集中於特定窗口回覆", detail: "具備清晰的注意力護欄" },
+      { value: 4, label: "嚴格依核心目標篩選，非關鍵請求一律婉拒", detail: "極致守護個人時間主權" },
+    ],
+  },
+  {
+    id: "d13",
+    dimension: "recovery",
+    prompt: "收到來自重要客戶或伴侶的尖銳批評時，你的情緒消化速度與反應是？",
+    options: [
+      { value: 1, label: "會反覆在腦中重播好幾天，容易自我懷疑", detail: "對負面評價高度敏感" },
+      { value: 2, label: "當下有點刺痛，但睡一覺後能慢慢看開", detail: "需要短暫情緒沉澱緩衝" },
+      { value: 3, label: "先區分對方情緒與客觀事實，只吸收有用建議", detail: "具備成熟認知重評能力" },
+      { value: 4, label: "幾乎不受情緒干擾，直接追問具體改善標準", detail: "高度課題分離與韌性" },
     ],
   },
 ];
