@@ -181,7 +181,7 @@ export function composeOverviewPhaseSummary(params: {
   return sanitizeOdZh(
     pickOdVariant(`${seed}|ph-def`, [
       `${targetYear} 年（${annualGZ}・${yearTag}）定性為【防禦蓄能期】：八字流年逢【${annualGanTenGod}】考驗（${annualScore}分）疊加紫微流年壓力 ${pressureScore}/100${colNote}，${cautionPlay}`,
-      `今年進入重風控的【防禦蓄能期】（${targetYear} ${annualGZ}）：外在變數與負荷偏高（壓力 ${pressureScore}/100），贏家策略不是硬拚速度而是守住底牌——${cautionPlay}`,
+      `今年進入重風控的【防禦蓄能期】（${targetYear} ${annualGZ}）：外在變數與負荷偏高（壓力 ${pressureScore}/100），贏家策略在於守住底牌、拒絕盲目硬拚速度——${cautionPlay}`,
       `${targetYear} 年（${annualGZ}・${yearTag}）宜採【防禦蓄能期】打法：流年【${annualGanTenGod}】考驗耐力與邊界感，先把現金流、睡眠與核心關係護好，${cautionPlay}`,
     ])
   );

@@ -95,7 +95,7 @@ export const HD_TYPE_GUIDES: readonly HDTypeGuideItem[] = [
     signature: "成功（Success）",
     notSelf: "苦澀（Bitterness）",
     energyPattern:
-      "薦骨中心空白，你天生不是來拼工時與體力消耗戰的，而是靠「精準度、洞察力與系統槓桿」取勝。每天高專注輸出 3–5 小時往往就能抵別人一整天。",
+      "薦骨中心空白，你的優勢不在拼工時與體力消耗戰，靠的是「精準度、洞察力與系統槓桿」。每天高專注輸出 3–5 小時往往就能抵別人一整天。",
     careerStrengths:
       "天生是頂級顧問、策略師、管理者、教練、架構師與分析師。最擅長看懂人與系統如何運作，並用一句點破核心的提問替團隊省下大量彎路。",
     relationshipTip:
@@ -112,10 +112,10 @@ export const HD_TYPE_GUIDES: readonly HDTypeGuideItem[] = [
     archetypeTitle: "天選開創先鋒・點火啟動者",
     auraType: "封閉且具衝擊力的氣場（Closed & Repelling）",
     auraMechanics:
-      "你的氣場自帶防護罩與王者距離感，並非冷漠，而是保護你不受外界雜訊干擾、能獨立從零點火。這也讓周圍的人常猜不透你下一步要做什麼。",
+      "你的氣場自帶防護罩與王者距離感，這份邊界用來保護你不受外界雜訊干擾、能獨立從零點火；也常讓周圍的人猜不透你下一步要做什麼。",
     strategy: "行動前告知（Inform Before Acting）",
     strategyAction:
-      "「告知」不是請求批准，而是禮貌通知受影響的人你要起飛了。只要提前說一聲，原本擋路的阻力與控制慾就會神奇地讓開。",
+      "「告知」無須請求批准，只需禮貌通知受影響的人你要起飛了。只要提前說一聲，原本擋路的阻力與控制慾就會神奇地讓開。",
     signature: "平靜（Peace）",
     notSelf: "憤怒（Anger）",
     energyPattern:

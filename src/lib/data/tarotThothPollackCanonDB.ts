@@ -30,7 +30,7 @@ export const THOTH_POLLACK_22_MAJORS: readonly ThothPollackMajorCanon[] = [
     hermeticAttribution: "風元素 · 希伯來字母 Aleph",
     pollackArc: "起點・無限潛能",
     thothEssence: "超越既有框架的純粹創造衝動，代表一切尚未被經驗定型的活水與可能。",
-    pollackWisdom: "愚者不是魯莽，而是願意在還沒拿齊全部保證前，依然保持敞開與好奇的勇氣。",
+    pollackWisdom: "愚者象徵在還沒拿齊全部保證前，依然保持敞開與好奇的純粹勇氣，與魯莽截然不同。",
     modernAction: "為當前議題騰出一段無預設立場的實驗空間，先邁出低成本的第一步。",
   },
   {
@@ -41,7 +41,7 @@ export const THOTH_POLLACK_22_MAJORS: readonly ThothPollackMajorCanon[] = [
     hermeticAttribution: "水星 · 希伯來字母 Beth",
     pollackArc: "第一弧・外在世界",
     thothEssence: "意志、語言與工具的高度合一，將抽象靈感精準落實為可運作的現實形式。",
-    pollackWisdom: "你手上早已握齊火水風土四元素工具，此刻缺的不是更多條件，而是專注啟動。",
+    pollackWisdom: "你手上早已握齊火水風土四元素工具，此刻真正關鍵在於專注啟動，無須再等更多條件。",
     modernAction: "把模糊想法寫成具體步驟與時程，今天就把第一個原型交出來。",
   },
   {
@@ -63,7 +63,7 @@ export const THOTH_POLLACK_22_MAJORS: readonly ThothPollackMajorCanon[] = [
     hermeticAttribution: "金星 · 希伯來字母 Daleth",
     pollackArc: "第一弧・外在世界",
     thothEssence: "以愛、美感與滋養力孕育萬物，展現毫不費力的豐盛磁場與感官生命力。",
-    pollackWisdom: "真正的成長不是靠緊繃壓榨，而是先把自己與環境照顧得豐沛舒適。",
+    pollackWisdom: "真正的成長始於把自己與環境照顧得豐沛舒適，遠勝過緊繃壓榨。",
     modernAction: "把重心放在品質感、美學體驗與長期培育，給好點子足夠的熟成時間。",
   },
   {
@@ -74,7 +74,7 @@ export const THOTH_POLLACK_22_MAJORS: readonly ThothPollackMajorCanon[] = [
     hermeticAttribution: "牡羊座 · 希伯來字母 Tzaddi / Heh",
     pollackArc: "第一弧・外在世界",
     thothEssence: "以明確邊界、責任承擔與結構化治理，將混沌轉化為穩固可依靠的版圖。",
-    pollackWisdom: "建立規則不是為了束縛自己，而是為了讓重要目標有足夠的保護傘去實現。",
+    pollackWisdom: "建立規則的初衷在於替重要目標撐起足夠的保護傘，讓藍圖得以穩妥實現。",
     modernAction: "訂下清楚的優先順序、預算上限與分工界線，用結構終結反覆內耗。",
   },
   {
@@ -129,7 +129,7 @@ export const THOTH_POLLACK_22_MAJORS: readonly ThothPollackMajorCanon[] = [
     hermeticAttribution: "處女座 · 希伯來字母 Yod",
     pollackArc: "第二弧・內在探索",
     thothEssence: "從外界喧囂退回內在燈火，透過深度獨處與精準思辨孕育下一階段的種子。",
-    pollackWisdom: "暫時放慢腳步不是孤立，而是為了聽清自己真正想走的路而非別人的期待。",
+    pollackWisdom: "暫時放慢腳步是為了聽清自己真正想走的路，遠離外界期待的雜訊，絕非自我孤立。",
     modernAction: "安排一段不被打擾的獨處覆盤時間，把雜訊關掉再做關鍵決定。",
   },
   {
@@ -173,7 +173,7 @@ export const THOTH_POLLACK_22_MAJORS: readonly ThothPollackMajorCanon[] = [
     hermeticAttribution: "天蠍座 · 希伯來字母 Nun",
     pollackArc: "第二弧・內在探索",
     thothEssence: "如水波蒸騰化羽的自然蛻變，徹底清理已失去生命力的舊形式以迎接新生。",
-    pollackWisdom: "結束從來不是懲罰，而是騰出空間讓更適合現階段的你得以生長。",
+    pollackWisdom: "階段結束的真正意義在於騰出空間，讓更適合現階段的你得以自由生長。",
     modernAction: "果斷收尾一項長期消耗能量的舊習慣或無效合作，為新局清出跑道。",
   },
   {

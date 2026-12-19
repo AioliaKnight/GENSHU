@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.93] (package 12.1.83) - 2026-12-20
+
+### CI 測試 #70 去八股句型全面清零（95/95 全數通過）
+- 改寫 `humanDesignGuideDB.ts`（3 處）、`humanDesignNarrativeDB.ts`（7 處）、`overviewAndDossierNarrativeDB.ts`（1 處）、`tarotAdvancedMeta.ts`（1 處）、`tarotPositionReadingDB.ts`（11 處）與 `tarotThothPollackCanonDB.ts`（6 處）共 29 處重複「不是／並非…而是」模板句型，使敘事更直白自然並全面通過 `04-editorial-guards.mjs` Test #70。
+
 ## [v12.92] (package 12.1.82) - 2026-12-20
 
 ### 東西方五大核心原典資料庫擴充（86 → 91 部典籍模組・+96 條原典實斷）與五大專館分析輸出接入
