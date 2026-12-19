@@ -648,7 +648,7 @@ export function AppHomeClient() {
       saveDailyCompanionQuota(nextQuota);
       handleAddBondXp(totalXpDelta, activeMascot);
       if (justCompletedFullDay) {
-        toast.success(`書房五韻全勤達成！額外獲贈 +${fullDayBonus} XP 默契獎勵`);
+        toast.success(`今日五項靜心都完成了，書房默契 +${fullDayBonus} XP。`);
       }
 
       setCompanionStats((prev) => {
@@ -734,7 +734,7 @@ export function AppHomeClient() {
         saveDailyCompanionQuota(nextQuota);
         handleAddBondXp(xpDelta + fullDayBonus, activeMascot);
         if (justCompletedFullDay) {
-          toast.success(`書房五韻全勤達成！額外獲贈 +${fullDayBonus} XP 默契獎勵`);
+          toast.success(`今日五項靜心都完成了，書房默契 +${fullDayBonus} XP。`);
         }
       }
 
@@ -780,11 +780,9 @@ export function AppHomeClient() {
         // ignore
       }
       if (canEarnRitualXp) {
-        toast.success(
-          `已完成「${modeLabel}」定心落印，打卡已記錄 · 默契 +${xpDelta}（今日計分 ${nextRitualXpCount}/${effectiveLimits.ritualXp}）`
-        );
+        toast.success(`已完成「${modeLabel}」定心記錄 · 默契 +${xpDelta}`);
       } else {
-        toast.success(`已完成「${modeLabel}」定心落印，打卡已記錄（今日定心默契額度已滿，隨時歡迎回來靜心）`);
+        toast.success(`已完成「${modeLabel}」定心記錄，隨時歡迎回來靜心。`);
       }
     },
     [activeMascot, mascotBondXp, dailyBriefing.dateKey, handleAddBondXp, sealedToday]

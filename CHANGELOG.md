@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.117] - 2026-12-20
+### Site-Wide Version C Copy Alignment & Remaining Internal Docs Synchronization
+- **Site-Wide Copy Polish (`src/app/layout.tsx`, `src/components/landing/LandingPageClient.tsx`, `src/components/common/PricingModal.tsx`, `src/components/common/PaywallGate.tsx`, `src/components/home/AppHomeClient.tsx`)**: Aligned global SEO metadata, landing Hero/CTA/4-metric strip/FAQ/pricing intro, subscription modal & paywall copy, and `/home` ritual toasts to GENSHU's Version C crisp editorial voice — removing internal question counts (`40 題`), daily quota fractions (`今日計分 X/Y`, `額度已滿`), and theatrical phrasing (`免費開啟開卷儀式`, `封緘專卷`).
+- **Remaining Internal Docs Sync (`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`, `docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`, `docs/BUSINESS_BLUEPRINT.md`, `docs/AI_DEVELOPER_GUIDE.md`)**: Synchronized baseline versions and verified metrics (`v12.117` / `12.1.107`, 96 engines, 98 audited DBs / `3,183.0 KB` / `48,723` lines, 118 panels, 27 public routes, 16 APIs) and linked `docs/BRAND_VOICE_AND_TONE.md` across all remaining architecture and strategy guides.
+
 ## [v12.116] - 2026-12-20
 ### Official GENSHU Dual-Track Brand Voice System (Version C Core × Whimsical Warm Companions)
 - **Brand Voice Playbook (`docs/BRAND_VOICE_AND_TONE.md`, `BRAND_CIS.md`, `docs/README.md`, `docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`)**: Established GENSHU's official Dual-Track Voice Architecture — **Version C (Monocle 45% × Aesop 35% × O'right/Oringo 10% × CHANI 10%)** for brand, charts, living-chart analysis, subscriptions, and external media, paired with **Cute, Whimsical-Funny & Warm Companionship** for the Bookroom Spirit Trio.

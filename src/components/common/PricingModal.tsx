@@ -60,7 +60,7 @@ export function PricingModal({
   const handleRestorePurchases = () => {
     if (currentTier !== "free") {
       setNotice(
-        `已確認您目前的「${currentTier === "master" ? "顧問旗艦版 Master" : "深度覺察版 Pro"}」方案權益有效。若更換裝置，請於原訂購平台登入同一帳號回復購買。`
+        `已確認「${currentTier === "master" ? "顧問旗艦版 Master" : "深度覺察版 Pro"}」方案生效中。更換裝置時，於原訂購平台登入同一帳號即可同步權益。`
       );
       return;
     }
@@ -117,7 +117,7 @@ export function PricingModal({
         if (!next) onClose();
       }}
       title="GENSHU · 玄樞｜會員與顧問方案"
-      description="解鎖屬於你的完整天賦出廠手冊——從個人深度覺察，到專業命理顧問工作台"
+      description="基礎功能免費開放。需要更長遠的時間軸推演、深度合盤與顧問工具時，再依需求升級。"
       icon={<BrandEmblem size={22} variant="seal" />}
       maxWidthClass="sm:max-w-4xl"
       contentClassName="max-h-[92dvh]"
@@ -154,7 +154,7 @@ export function PricingModal({
 
         {showSandboxHint && !enforced && (
           <div className="text-xs text-[var(--text-secondary)] surface-elevated rounded-xl p-3.5 leading-relaxed border border-[var(--accent-brand)]/35">
-            目前為開放體驗期間：點擊任一方案即可即時預覽 Pro／Master 完整深度專卷與顧問工作台功能，不會產生任何扣款，您也可隨時切換回免費版。
+            開放預覽期間，點擊任一方案即可體驗完整 Pro／Master 功能，不會產生扣款，也可隨時切回免費版。
           </div>
         )}
 

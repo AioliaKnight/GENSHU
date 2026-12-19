@@ -110,8 +110,8 @@ const THREE_STEP_RITUAL = [
   {
     step: "03",
     en: "活盤校準",
-    title: "用心理選擇題與 15 秒打卡升級成專屬活盤",
-    desc: `想深入 20 座東西方專館隨時切換，還能進入活盤實驗室完成 40 題情境心理校準，讓未來 30 天預測越用越貼近你的真實步調。`,
+    title: "隨日常回饋持續校準",
+    desc: `依需求切換東西方各套系統，或在活盤實驗室透過日常回饋微調個人狀態，讓接下來的趨勢預測更貼近真實步調。`,
   },
 ] as const;
 
@@ -136,9 +136,9 @@ const PHILOSOPHY_EXTENSIONS = [
   },
   {
     code: "04",
-    title: "安靜私密",
-    en: "Private & Calm",
-    body: "白天素宣、夜晚墨硯雙模式；免註冊就能用，你的生日與紀錄只存在自己裝置裡。",
+    title: "私密純粹",
+    en: "Private by Design",
+    body: "免註冊即可使用，你的生辰與紀錄只留在這台裝置裡，不蒐集也不追蹤。",
   },
 ] as const;
 
@@ -152,7 +152,7 @@ const FLAGSHIP_TRIO = [
     pillClass: "pill-jade",
     toneClass: "tone-brand",
     title: "活盤實驗室・30 天預測",
-    desc: "融合十脈本命底圖、40 題心理量表與每日 15 秒體感驗證，打造越用越懂你的 3D 動態節律曲線。",
+    desc: "結合十脈本命底圖與日常回饋校準，呈現隨時間演化的 3D 節律曲線。",
     href: "/living-chart",
     tag: "獨家動態活盤",
   },
@@ -200,7 +200,7 @@ const FLAGSHIP_TRIO = [
 const LANDING_FAQS = [
   {
     q: "什麼是「活盤實驗室」？跟一般靜態命盤差在哪裡？",
-    a: "一般排盤只停留在出生當下的靜態結論；活盤實驗室先以你的十脈本命作底圖，再結合 40 題五大人格、榮格認知與決策情境測驗，加上每日 15 秒體感驗證，動態校準未來 30 天的 3D 順風、溝通與休養曲線，並由你親自核對預測準確率。",
+    a: "一般排盤只停留在出生當下的靜態結論；活盤實驗室先以你的十脈本命為底圖，結合五大人格、認知風格與決策情境校準，再加上每日 15 秒體感記錄，動態推演未來 30 天的行動、溝通與休養節奏。",
   },
   {
     q: "不知道自己幾點出生，也能看盤嗎？",
@@ -434,14 +434,14 @@ export function LandingPageClient() {
 
                 <div className="space-y-5">
                   <h1 className="font-serif-editorial text-[34px] sm:text-[48px] lg:text-[54px] font-bold tracking-[0.03em] leading-[1.2] text-[var(--text-main)] text-balance">
-                    看懂自己的天賦與步調
+                    準確的時間座標
                     <span className="block mt-2 font-serif-editorial font-medium tone-brand text-[24px] sm:text-[34px] lg:text-[38px] tracking-[0.06em] leading-[1.3]">
-                      讓每一個選擇，都更有底氣
+                      決定你怎麼讀懂自己
                     </span>
                   </h1>
 
                   <p className="editorial-prose text-[14.5px] sm:text-[15.5px] text-[var(--text-secondary)] max-w-[54ch]">
-                    輸入一次生日，即刻展開八字、紫微、西洋星盤、人類圖與塔羅十脈並觀；再透過 40 題情境心理校準與 30 天 3D 預測曲線，把靜態命盤升級成越用越懂你的個人活盤。
+                    輸入一次出生時間，同步對照八字、紫微、西洋星盤、人類圖與塔羅十套體系；結合活盤日常校準與趨勢曲線，整理成一份克制、可查證的人生參照。
                   </p>
                 </div>
 
@@ -451,7 +451,7 @@ export function LandingPageClient() {
                     href={hasSavedProfile ? "/overview" : "/onboarding"}
                     className="btn-imperial btn-tactile px-6 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2"
                   >
-                    <span>{hasSavedProfile ? "回到我的命盤" : "免費開啟開卷儀式"}</span>
+                    <span>{hasSavedProfile ? "回到我的命盤" : "開始排盤"}</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
@@ -468,7 +468,7 @@ export function LandingPageClient() {
                   {[
                     { value: `${KB_MANIFEST.dbFileCount}`, unit: "座", label: "古今原典白話轉譯" },
                     { value: "10", unit: "脈", label: "東西方體系同頁對照" },
-                    { value: "40", unit: "題", label: "情境心理動態活盤校準" },
+                    { value: "30", unit: "日", label: "動態活盤節奏預測" },
                     { value: "100", unit: "%", label: "天文實算・資料留存本機" },
                   ].map((m, idx) => (
                     <div
@@ -717,7 +717,7 @@ export function LandingPageClient() {
               03 · 全部功能一覽
             </div>
             <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
-              四大旗艦入口 × 20 項深度功能
+              核心入口與完整功能
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
               可以從獨家「活盤實驗室」看未來 30 天節奏，或從最熟悉的八字、紫微與偉特塔羅出發，隨時切換全部東西方專館。
@@ -828,7 +828,7 @@ export function LandingPageClient() {
                 免費就能體驗核心功能，有需要再升級
               </h2>
               <p className="text-xs sm:text-sm text-[var(--text-muted)]">
-                免費版就能體驗個人總覽、基礎排盤、塔羅易經與 {KB_MANIFEST.dbFileCount} 本白話百科。
+                免費版即可使用個人總覽、基礎排盤、塔羅易經與典籍百科；想把時間軸看長一點，再考慮升級。
               </p>
             </div>
 
@@ -986,7 +986,7 @@ export function LandingPageClient() {
                   href={hasSavedProfile ? "/overview" : "/onboarding"}
                   className="btn-imperial btn-tactile px-6 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2"
                 >
-                  <span>{hasSavedProfile ? "回到我的命盤" : "免費開啟開卷儀式"}</span>
+                  <span>{hasSavedProfile ? "回到我的命盤" : "開始排盤"}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
@@ -1013,7 +1013,7 @@ export function LandingPageClient() {
                 href={hasSavedProfile ? "/overview" : "/onboarding"}
                 className="flex-1 btn-imperial btn-tactile py-2.5 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1.5"
               >
-                <span>{hasSavedProfile ? "回到我的命盤" : "免費開啟開卷儀式"}</span>
+                <span>{hasSavedProfile ? "回到我的命盤" : "開始排盤"}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link

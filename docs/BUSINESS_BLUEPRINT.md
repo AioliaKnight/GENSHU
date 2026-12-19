@@ -1,8 +1,8 @@
 # GENSHU · 玄樞｜完整商業藍圖、全站架構盤點、市場競品與募資計畫書（Business Blueprint v3.0）
 
 > **文件定位**：面向創辦人戰略決策、策略合作夥伴與早期投資人（Angel / Pre-Seed / Seed）之機構級商業營運、產品架構與募資計畫書  
-> **對應基準**：GENSHU · 玄樞 `v12.115`（`package.json 12.1.105`｜Next.js 16.5.1 × React 19.1 × TypeScript 5.8 × Tailwind CSS 4.3｜**96 座確定性推演引擎**｜**98 座已稽核古典與白話詞庫模組 3,183.0 KB / 48,723 行**｜**117 座介面面板元件**｜**27 個公開 SEO/GEO 路由 × 16 個 API 端點**｜**活盤實驗室 40 題沉浸式心理校準儀式**｜**全站宋瓷四窯旗艦包裝與白話術語轉譯系統**）  
-> **關聯文件**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌識別指南 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [活盤理論與模型架構 (`LIVING_CHART_THEORY_AND_ARCHITECTURE.md`)](./LIVING_CHART_THEORY_AND_ARCHITECTURE.md) ｜ [12 頁募資簡報講稿 (`PITCH_DECK_SCRIPT.md`)](./PITCH_DECK_SCRIPT.md) ｜ [技術架構總覽 (`ARCHITECTURE.md`)](../ARCHITECTURE.md) ｜ [全平台登入・金流・App 落地規劃 (`PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)
+> **對應基準**：GENSHU · 玄樞 `v12.117`（`package.json 12.1.107`｜Next.js 16.5.1 × React 19.1 × TypeScript 5.8 × Tailwind CSS 4.3｜**96 座確定性推演引擎**｜**98 座已稽核古典與白話詞庫模組 3,183.0 KB / 48,723 行**｜**118 座介面面板元件**｜**27 個公開 SEO/GEO 路由 × 16 個 API 端點**｜**活盤實驗室動態心理校準儀式**｜**版本 C 核心 × 可愛無厘頭靈獸雙軌品牌口吻系統**）  
+> **關聯文件**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌口吻與調性準則 (`BRAND_VOICE_AND_TONE.md`)](./BRAND_VOICE_AND_TONE.md) ｜ [品牌識別指南 (`BRAND_CIS.md`)](../BRAND_CIS.md) ｜ [活盤理論與模型架構 (`LIVING_CHART_THEORY_AND_ARCHITECTURE.md`)](./LIVING_CHART_THEORY_AND_ARCHITECTURE.md) ｜ [12 頁募資簡報講稿 (`PITCH_DECK_SCRIPT.md`)](./PITCH_DECK_SCRIPT.md) ｜ [技術架構總覽 (`ARCHITECTURE.md`)](../ARCHITECTURE.md) ｜ [全平台登入・金流・App 落地規劃 (`PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md)
 
 ---
 

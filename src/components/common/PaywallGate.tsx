@@ -75,7 +75,7 @@ export function PaywallGate({
           ) : (
             <Lock className="w-3 h-3 tone-brand" />
           )}
-          <span>{isMasterOnly ? "封緘專卷 · Master" : "封緘專卷 · Pro"}</span>
+          <span>{isMasterOnly ? "Master 進階功能" : "Pro 進階功能"}</span>
         </div>
       </div>
 
@@ -112,7 +112,7 @@ export function PaywallGate({
                       <span className="tier-tag-static">開放體驗期・免費預覽</span>
                     )}
                     <span className="tier-tag-static">
-                      已建命造與免費卷永久保留，不升級也不會遺失
+                      既有檔案與免費功能永久保留，不升級也不會遺失。
                     </span>
                   </div>
                 </div>

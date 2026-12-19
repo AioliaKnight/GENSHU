@@ -43,8 +43,8 @@ const notoSerifTc = Noto_Serif_TC({
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.genshu.app";
-const SITE_TITLE = "GENSHU · 玄樞｜你的天賦出廠手冊・天文實算 × 東西十脈自我覺察平台";
-const SITE_DESCRIPTION = `結合天文曆法實算與千年典籍智慧的「天賦出廠手冊」：整合真太陽時子平八字、紫微斗數、易經梅花、高精度天文星曆西洋星盤、人類圖、78 張實圖塔羅、卡巴拉、奇門六爻與 ${KB_MANIFEST.dbFileCount} 座原典資料庫，透過東西十脈 6×10 共通與矛盾交叉論證，帶你看懂出生時的原廠設定與人生節奏。`;
+const SITE_TITLE = "GENSHU · 玄樞｜準確的時間座標，決定你怎麼讀懂自己";
+const SITE_DESCRIPTION = `GENSHU（玄樞）以真太陽時與天文星曆實算為底，整合子平八字、紫微斗數、易經、西洋星盤、人類圖、偉特塔羅、卡巴拉與奇門六爻十套東西方體系，並結合活盤日常校準，整理成一份克制、可查證的人生參照。`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
