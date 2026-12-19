@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.123] - 2026-12-20
+### Homepage (/), Product Introduction & APP Home (/home) Design & UX Polish
+- **Product Intro & Homepage (`src/components/landing/LandingPageClient.tsx`)**: Added a quiet 3-point trust hairline beneath Hero CTAs, elevated the Live Dossier Specimen plate and Flagship cards with refined exhibition shadows & hover micro-motion, eliminated Hero/Section-02 headline duplication by introducing the 3-column `GEN` / `SHU` / `玄樞` etymology strip & AI-era vision in `#brand-story`, updated header CTA to `開始排盤`, and upgraded layer tabs to `44px` touch targets.
+- **APP Home (`src/components/home/AppHomeClient.tsx`)**: Added a Song-kiln top accent hairline and a live **Daily One-Liner Anchor** (`dailyBriefing.focusTag` + `dailyBriefing.headline`) inside the Hero card, replaced remaining `啟盤儀式`/`落印` phrasing with `建立你的專屬命盤`/`開始排盤`/`1 分鐘靜心`, and elevated the 4-tile quick-action strip with `56px` touch targets and tactile hover lift.
+
 ## [v12.122] - 2026-12-20
 ### Site-Wide Onboarding, Page Metadata, GEO & Agent Guidelines Voice Alignment
 - **Onboarding & Page Copy Polish (`OnboardingWelcomeBanner.tsx`, `OnboardingGuide.tsx`, `QuickBirthChartBar.tsx`, `LivingChartOnboardingGuide.tsx`, `AppHomeClient.tsx`, `src/app/home/page.tsx`, `src/app/login/page.tsx`)**: Replaced remaining theatrical phrasing (`開卷儀式`, `鐫刻天賦字卡`) and leaked calibration counts (`6 題`/`40 題`, `第一階段準度增益`) with GENSHU's crisp, grounded editorial copy across onboarding banners, quick-chart bar, living-chart guide, `/home`, and `/login`.

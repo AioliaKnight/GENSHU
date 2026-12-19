@@ -952,8 +952,12 @@ export function AppHomeClient() {
           {/* 1. Unified Celestial Shichen Hero & Active Profile Card */}
           <m.section
             {...fadeUp(0)}
-            className="relative antique-frame rounded-2xl p-5 sm:p-6 overflow-hidden"
+            className="relative antique-frame rounded-2xl p-5 sm:p-6 overflow-hidden shadow-[0_16px_40px_-24px_rgba(24,36,34,0.2)]"
           >
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[var(--accent-brand)]/75 via-[var(--accent-gold)]/65 to-transparent"
+            />
             <ShichenCelestialHalo />
 
             <div className="relative z-10 space-y-4">
@@ -1069,6 +1073,18 @@ export function AppHomeClient() {
                 )}
               </AnimatePresence>
 
+              {/* Live Daily One-Liner Editorial Anchor */}
+              {hydrated && dailyBriefing?.headline && (
+                <div className="rounded-xl px-3.5 py-2.5 bg-[var(--bg-card)]/75 border border-[var(--border-subtle)]/85 flex items-baseline gap-2.5">
+                  <span className="text-[10.5px] font-mono tracking-[0.14em] uppercase px-2 py-0.5 rounded-md pill-gold font-bold shrink-0">
+                    {dailyBriefing.focusTag || "今日一句"}
+                  </span>
+                  <p className="text-xs sm:text-[13px] font-serif-editorial font-medium text-[var(--text-main)] leading-relaxed">
+                    {dailyBriefing.headline}
+                  </p>
+                </div>
+              )}
+
               {/* Compact Embedded Active Profile & Primary Action */}
               <m.div
                 whileTap={prefersReduced ? undefined : { scale: 0.985 }}
@@ -1090,16 +1106,16 @@ export function AppHomeClient() {
                     </span>
                     <div className="min-w-0">
                       <div className="font-bold text-[13.5px] text-[var(--text-main)] truncate">
-                        {activeName || "四步啟盤儀式"}
+                        {activeName || "建立你的專屬命盤"}
                       </div>
                       <div className="text-[11px] font-mono text-[var(--text-muted)] truncate mt-0.5">
-                        {activeBirthSummary || "30 秒輸入生辰，開啟專屬十脈命盤與每日運勢"}
+                        {activeBirthSummary || "30 秒輸入生辰，同步開啟東西方十脈與每日運勢"}
                       </div>
                     </div>
                   </div>
 
                   <span className="min-h-[36px] px-3.5 py-1.5 rounded-lg btn-imperial text-xs font-bold inline-flex items-center gap-1 shrink-0">
-                    <span>{activeForm ? "十脈總論" : "開啟儀式"}</span>
+                    <span>{activeForm ? "十脈總論" : "開始排盤"}</span>
                     <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </Link>
@@ -1110,7 +1126,7 @@ export function AppHomeClient() {
                 <button
                   type="button"
                   onClick={() => setShowSettlingModal(true)}
-                  className={`rounded-xl px-3 py-2.5 border text-left transition-colors flex items-center gap-2.5 cursor-pointer group ${
+                  className={`min-h-[56px] rounded-xl px-3 py-2.5 border text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm flex items-center gap-2.5 cursor-pointer group ${
                     sealedToday
                       ? "pill-jade border-[var(--accent-jade)]/45 hover:opacity-90"
                       : "surface-elevated border-[var(--accent-cinnabar)]/40 hover:border-[var(--accent-cinnabar)]"
@@ -1126,7 +1142,7 @@ export function AppHomeClient() {
                     <div className="text-[11px] text-[var(--text-muted)] truncate">
                       {hydrated && settlingMetrics.currentStreak > 0
                         ? `連續 ${settlingMetrics.currentStreak} 天`
-                        : "1 分鐘落印"}
+                        : "1 分鐘靜心"}
                     </div>
                   </div>
                 </button>

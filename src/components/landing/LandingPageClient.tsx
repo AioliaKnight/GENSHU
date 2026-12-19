@@ -405,7 +405,7 @@ export function LandingPageClient() {
               href={hasSavedProfile ? "/overview" : "/onboarding"}
               className="hidden sm:inline-flex min-h-[36px] btn-imperial btn-tactile px-3.5 sm:px-4 py-1.5 rounded-xl text-xs font-semibold items-center gap-1.5 whitespace-nowrap shrink-0"
             >
-              <span>{hasSavedProfile ? "回到我的命盤" : "開始開卷"}</span>
+              <span>{hasSavedProfile ? "回到我的命盤" : "開始排盤"}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
             <TaijiThemeToggle isYin={isYin} onToggle={handleToggleTheme} />
@@ -463,6 +463,15 @@ export function LandingPageClient() {
                   </Link>
                 </div>
 
+                {/* Quiet Trust Hairline */}
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11.5px] text-[var(--text-muted)]">
+                  <span>免註冊即可使用</span>
+                  <span className="opacity-35" aria-hidden="true">·</span>
+                  <span>依出生地校準真太陽時</span>
+                  <span className="opacity-35" aria-hidden="true">·</span>
+                  <span>資料預設留存本機</span>
+                </div>
+
                 {/* Architectural 4-Metric Hairline Strip */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 pt-6 border-t border-[var(--border-subtle)]/80">
                   {[
@@ -489,7 +498,7 @@ export function LandingPageClient() {
 
               {/* Right 5 Cols: Studio-Consistent Antique-Frame Armillary + Live Dossier Preview */}
               <div className="lg:col-span-5 order-1 lg:order-2">
-                <div className="antique-frame rounded-2xl overflow-hidden flex flex-col">
+                <div className="antique-frame rounded-2xl overflow-hidden flex flex-col shadow-[0_20px_50px_-24px_rgba(24,36,34,0.22)] hover:border-[var(--accent-brand)]/45 transition-all duration-300">
                   {/* Authentic Xuan-Paper / Pine-Soot Armillary Sphere Visual (Auto Yang/Yin Swap) */}
                   <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)]/80">
                     <img
@@ -612,7 +621,7 @@ export function LandingPageClient() {
                       className="text-xs sm:text-[13px] font-bold tone-brand hover:underline underline-offset-4 inline-flex items-center gap-1"
                     >
                       <span>{sc.primaryLabel}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </Link>
                     <Link
                       href={sc.secondaryHref}
@@ -673,10 +682,10 @@ export function LandingPageClient() {
                   </span>
                 </div>
                 <h2 className="font-serif-editorial text-xl sm:text-[28px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
-                  {BRAND_IDENTITY.brandStory.headline}
+                  串連命理新世代，讓東西方智慧交互驗證
                 </h2>
                 <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-[1.85]">
-                  {BRAND_IDENTITY.brandStory.subheadline}
+                  GEN 指向出生原點與新世代，SHU 音同「書」而字落「樞」——把東西方古典脈絡整理成現代百科，並在長期真實回饋上，持續探索屬於 AI 世代的現代命理學。
                 </p>
               </div>
               <Link
@@ -686,6 +695,28 @@ export function LandingPageClient() {
                 <span>走進完整品牌故事與命理觀</span>
                 <ArrowRight className="w-3.5 h-3.5 tone-brand" />
               </Link>
+            </div>
+
+            {/* GEN / SHU / 玄樞 3-Column Etymology Strip */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {BRAND_IDENTITY.brandEtymology.items.map((et) => (
+                <div
+                  key={et.glyph}
+                  className="rounded-xl p-4 sm:p-5 surface-elevated border border-[var(--border-subtle)]/90 space-y-2"
+                >
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-display-latin text-lg font-bold tracking-[0.14em] tone-brand">
+                      {et.glyph}
+                    </span>
+                    <span className="text-[11px] font-serif-editorial font-semibold tone-gold">
+                      {et.roman}
+                    </span>
+                  </div>
+                  <p className="text-xs leading-[1.75] text-[var(--text-secondary)]">
+                    {et.meaning}
+                  </p>
+                </div>
+              ))}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -730,7 +761,7 @@ export function LandingPageClient() {
               <Link
                 key={item.brand}
                 href={item.href}
-                className="group surface-card rounded-2xl p-6 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex flex-col justify-between gap-5"
+                className="group surface-card rounded-2xl p-6 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-18px_rgba(24,36,34,0.2)] transition-all duration-200 flex flex-col justify-between gap-5"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-2.5">
@@ -780,7 +811,7 @@ export function LandingPageClient() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveLayerIdx(idx)}
-                    className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer touch-manipulation btn-tactile ${
+                    className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer touch-manipulation btn-tactile ${
                       active
                         ? "btn-imperial"
                         : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
