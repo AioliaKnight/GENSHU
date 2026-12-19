@@ -44,6 +44,7 @@ export function ZiWeiClassicsAndSiHuaSection({
   const [studioTab, setStudioTab] = useState<DeepStudioTab>("six_domains");
   const [flyingScope, setFlyingScope] = useState<FlyingScope>("ming");
   const [classicFilter, setClassicFilter] = useState<string>("全部");
+  const [classicLens, setClassicLens] = useState<"verses" | "dual24" | "zhongzhou">("verses");
 
   // Six-Domain Life Synthesis Dossier (事業/財富/感情/遷移/福德/田宅 — Topic-Pure V2)
   const sixDomains = useMemo(() => buildZiWeiSixDomainsV2(ziwei), [ziwei]);
@@ -668,9 +669,58 @@ export function ZiWeiClassicsAndSiHuaSection({
         </div>
       )}
 
-      {/* STUDIO TAB 4: Classical Verses (《全書・骨髓賦／太微賦》× 倪海廈《天紀》) */}
+      {/* STUDIO TAB 4: Classical Verses (3-Lens Progressive Switcher: 古賦原典 / 24雙星同宮 / 中州派六十星系) */}
       {studioTab === "classics" && (
-        <div className="space-y-3">
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]">
+            <span className="text-xs text-[var(--text-muted)]">
+              依典籍視角切換檢視，每次聚焦單一原典體系：
+            </span>
+            <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="紫微原典分層切換">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={classicLens === "verses"}
+                onClick={() => setClassicLens("verses")}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
+                  classicLens === "verses"
+                    ? "btn-imperial"
+                    : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                骨髓／太微古賦（{canonMatch.matched.length}）
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={classicLens === "dual24"}
+                onClick={() => setClassicLens("dual24")}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
+                  classicLens === "dual24"
+                    ? "btn-imperial"
+                    : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                諸星問答雙星（{dualStarAudit.totalHits}宮）
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={classicLens === "zhongzhou"}
+                onClick={() => setClassicLens("zhongzhou")}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
+                  classicLens === "zhongzhou"
+                    ? "btn-imperial"
+                    : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                中州派六十星系（三階段）
+              </button>
+            </div>
+          </div>
+
+          {classicLens === "verses" && (
+          <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="text-[var(--text-muted)]">
               依據命宮主星（{canonMatch.mingStars.join("、") || "空宮借星"}）與三方四正星群，自 36 條《骨髓賦／太微賦／天紀》精準檢索：
@@ -743,9 +793,13 @@ export function ZiWeiClassicsAndSiHuaSection({
             </p>
           )}
 
+          </div>
+          )}
+
           {/* Full-Chart 24 Classical Dual-Star Conjunction Audit (《諸星問答論》) */}
-          {dualStarAudit.allHits.length > 0 && (
-            <div className="pt-3 space-y-3 border-t border-[var(--border-subtle)]">
+          {classicLens === "dual24" && (
+            dualStarAudit.allHits.length > 0 ? (
+            <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h4 className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
@@ -801,11 +855,17 @@ export function ZiWeiClassicsAndSiHuaSection({
                 ))}
               </div>
             </div>
+
+            ) : (
+              <p className="text-xs text-[var(--text-muted)] py-4 text-center">
+                {dualStarAudit.summary}
+              </p>
+            )
           )}
 
           {/* Zhongzhou 60-Star System 3-Stage Evolution Audit (王亭之《中州派六十星系》) */}
-          {zhongzhouAudit.lifeSystem && (
-            <div className="pt-3 space-y-3 border-t border-[var(--border-subtle)]">
+          {classicLens === "zhongzhou" && zhongzhouAudit.lifeSystem && (
+            <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h4 className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">

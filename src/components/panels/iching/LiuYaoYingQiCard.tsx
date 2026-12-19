@@ -9,6 +9,7 @@ import { HUANGJINCE_6_DOMAINS_DB, lookupYilinTransitionImage } from "@/lib/data/
 export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
   const yingQi = useMemo(() => calculateLiuYaoYingQi(result), [result]);
   const [hjcDomainIdx, setHjcDomainIdx] = useState(0);
+  const [activeLayer, setActiveLayer] = useState<"yingqi" | "yilin" | "huangjince">("yingqi");
   const activeHjc = HUANGJINCE_6_DOMAINS_DB[hjcDomainIdx] || HUANGJINCE_6_DOMAINS_DB[0];
   const yilinImage = useMemo(() => {
     const mainCode = parseInt(result.baseHexagram.binary || "1", 2) || 1;
@@ -22,13 +23,48 @@ export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
         <div className="space-y-0.5">
           <h4 className="text-xs sm:text-sm font-serif-editorial font-bold text-[var(--text-main)] flex items-center gap-1.5">
             <CalendarClock className="w-4 h-4 tone-gold" />
-            《增刪卜易》未來 30 日應期公曆推演
+            六爻實戰斷事分層（應期・易林・黃金策）
           </h4>
           <p className="text-[11.5px] text-[var(--text-muted)]">{yingQi.summary}</p>
         </div>
+        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="六爻斷事分層">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeLayer === "yingqi"}
+            onClick={() => setActiveLayer("yingqi")}
+            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-colors ${
+              activeLayer === "yingqi" ? "btn-imperial" : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+            }`}
+          >
+            30日應期
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeLayer === "yilin"}
+            onClick={() => setActiveLayer("yilin")}
+            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-colors ${
+              activeLayer === "yilin" ? "btn-imperial" : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+            }`}
+          >
+            焦氏易林
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeLayer === "huangjince"}
+            onClick={() => setActiveLayer("huangjince")}
+            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-colors ${
+              activeLayer === "huangjince" ? "btn-imperial" : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+            }`}
+          >
+            黃金策六科
+          </button>
+        </div>
       </div>
 
-      {yingQi.windows.length > 0 && (
+      {activeLayer === "yingqi" && yingQi.windows.length > 0 && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
           {yingQi.windows.map((w) => (
             <div
@@ -57,7 +93,8 @@ export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
         </div>
       )}
 
-      <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2.5 text-xs">
+      {activeLayer === "yilin" && (
+      <div className="space-y-2.5 text-xs">
         <div className="surface-elevated rounded-xl p-3 space-y-1">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <span className="font-serif-editorial font-bold text-[var(--text-main)]">{yilinImage.title}</span>
@@ -69,7 +106,11 @@ export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
           </p>
         </div>
 
-        <div className="space-y-2">
+      </div>
+      )}
+
+      {activeLayer === "huangjince" && (
+        <div className="space-y-2 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-bold text-[var(--text-main)]">《卜筮正宗・黃金策》六大分科占斷總綱</span>
             <div className="flex flex-wrap gap-1.5">
@@ -99,7 +140,7 @@ export function LiuYaoYingQiCard({ result }: { result: LiuYaoResult }) {
             </p>
           </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

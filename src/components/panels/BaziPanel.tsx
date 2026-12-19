@@ -85,6 +85,7 @@ export function BaziPanel({
   const { dayMaster, trueSolar } = bazi;
   const activeYear = targetYear || new Date().getFullYear();
   const [studioTab, setStudioTab] = useState<StudioTabKey>("natal");
+  const [auditLens, setAuditLens] = useState<"schools" | "benchmark">("schools");
   const [natalStage, setNatalStage] = useState<"core" | "facets" | "deep">("core");
   const [expandAllPillarShenSha, setExpandAllPillarShenSha] = useState<boolean>(false);
   const [focusedPillarIdx, setFocusedPillarIdx] = useState<number>(2); // default 日柱
@@ -916,8 +917,46 @@ export function BaziPanel({
 
             {/* 3B-1.5. 5-Step Auditable YongShen Arbitration Tree (R-01 ~ R-05) & WuXing Lifestyle Guide */}
             <BaziYongShenTreeCard bazi={bazi} bridgeElement={activeBridgeEl} />
-            <BaziFiveSchoolAuditCard bazi={bazi} />
-            <BaziBenchmarkDomainLedgerCard bazi={bazi} targetYear={targetYear || new Date().getFullYear()} />
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+                <span className="text-xs font-serif-editorial font-bold text-[var(--text-main)]">
+                  進階原典與年度實證核帳
+                </span>
+                <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="八字進階核帳切換">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={auditLens === "schools"}
+                    onClick={() => setAuditLens("schools")}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
+                      auditLens === "schools"
+                        ? "btn-imperial"
+                        : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    五派原典與盲派做功
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={auditLens === "benchmark"}
+                    onClick={() => setAuditLens("benchmark")}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
+                      auditLens === "benchmark"
+                        ? "btn-imperial"
+                        : "surface-elevated text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    五年四域實證推演
+                  </button>
+                </div>
+              </div>
+              {auditLens === "schools" ? (
+                <BaziFiveSchoolAuditCard bazi={bazi} />
+              ) : (
+                <BaziBenchmarkDomainLedgerCard bazi={bazi} targetYear={targetYear || new Date().getFullYear()} />
+              )}
+            </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)] text-xs">
                   <span className="text-[var(--text-muted)]">
