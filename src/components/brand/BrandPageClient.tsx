@@ -46,7 +46,7 @@ const MASCOT_IDS: MascotId[] = ["xuanhu", "shuhe", "yaoni"];
 const BRAND_FAQS = [
   {
     q: "GENSHU · 玄樞和傳統算命網站有什麼不同？",
-    a: "玄樞不靠恐嚇話術或隨機套語吸睛。底層全由天文曆法公式即時計算，把東西方十套古典體系整理成清晰的現代白話百科，讓你能像查閱地圖一樣，自己核對脈絡並做出決定。",
+    a: "玄樞拿掉傳統命理網站的雜亂感與恐嚇話術，像一座安靜的隨身自我覺察書房。底層全由天文曆法公式即時計算，把東西方十套古典體系翻成聽得懂的生活白話，陪你看清方向、把決定權留在自己手裡。",
   },
   {
     q: "為什麼需要同時讓東方與西方命理交互驗證？",
@@ -192,13 +192,9 @@ export function BrandPageClient() {
               </p>
             </div>
 
-            <div className="flex items-center justify-center gap-3 max-w-xl mx-auto pt-1">
-              <span className="h-px flex-1 bg-[var(--border-subtle)]" aria-hidden="true" />
-              <blockquote className="px-4 py-2 text-sm sm:text-[15.5px] font-serif-editorial tracking-[0.12em] text-[var(--text-main)] whitespace-nowrap">
-                「{BRAND_IDENTITY.cisMotto}」
-              </blockquote>
-              <span className="h-px flex-1 bg-[var(--border-subtle)]" aria-hidden="true" />
-            </div>
+            <blockquote className="inline-block max-w-full reading-well rounded-2xl px-6 sm:px-7 py-3 border border-[var(--border-subtle)] text-sm sm:text-base font-serif-editorial tracking-[0.12em] text-[var(--text-main)]">
+              「{BRAND_IDENTITY.cisMotto}」
+            </blockquote>
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
               <Link
@@ -652,10 +648,10 @@ export function BrandPageClient() {
                 <span>START HERE</span>
               </div>
               <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold">
-                打開你的玄樞書房
+                走進你的隨身自我覺察書房
               </h2>
               <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-md mx-auto leading-[1.85]">
-                從 APP 首頁檢視今日節奏，或直接開始排盤對照東西方十套體系。
+                在喧囂的日常裡替自己留一點安靜片刻——從 APP 首頁查看今日節奏，或直接排盤對照東西方十套體系。
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                 <Link

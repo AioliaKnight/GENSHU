@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.128] — 2026-12-20
+### Changed
+- **Brand Voice Calibration (`docs/BRAND_VOICE_AND_TONE.md` v2.3, `BRAND_CIS.md` v6.4)**: Re-centered the primary brand voice to「安靜明鏡 × 溫潤清醒」(*The Quiet, Clear-Eyed Mirror*), restoring the warm, poetic, unhurried Taiwanese editorial resonance while preserving somatic boundary care, zero third-party brand names, and zero frontend meta-labels.
+- **Brand Storytelling & Etymology (`src/lib/brand.ts`, `src/components/brand/BrandPageClient.tsx`)**: Restored the flagship Hero manifesto（「在喧囂的日常裡，留一面真正懂你的安靜明鏡。」）, the rounded motto frame（「一陽一陰謂之道，去繁存真謂之樞。」）, and the `GENSHU` / `玄`（《道德經》） / `樞`（《說文解字》· 北斗天樞）etymology structure—seamlessly integrating `GEN`/`SHU` dual-etymology, East × West cross-validation, and the AI-era metaphysics vision.
+- **Landing & Metadata Alignment (`src/components/landing/LandingPageClient.tsx`, `src/app/layout.tsx`)**: Harmonized the `/` Hero headline, subtitle, `#brand-story` bridge, and global SEO metadata to match the restored warm-mirror voice.
+
 ## [v12.127] - 2026-12-20
 ### Fresh Brand Perspectives Rewrite & 60 Daily-Rotating Shichen Greetings
 - **Brand Perspectives & Sections Rewrite (`src/lib/brand.ts`, `src/components/brand/BrandPageClient.tsx`)**: Refreshed `coreMetaphor` (`命盤畫出地形圖，怎麼走始終由你決定`), all 7 `sevenPillarsOfDestiny` stages, all 5 `brandVows`, all 5 `lifestyleMoments`, all 3 `targetAudiences`, and all 6 `BRAND_FAQS` with sharper, fresher contemporary perspectives aligned to GENSHU's native voice and AI-era metaphysics vision.

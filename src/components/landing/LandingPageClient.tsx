@@ -434,14 +434,14 @@ export function LandingPageClient() {
 
                 <div className="space-y-5">
                   <h1 className="font-serif-editorial text-[34px] sm:text-[48px] lg:text-[54px] font-bold tracking-[0.03em] leading-[1.2] text-[var(--text-main)] text-balance">
-                    準確的時間座標
+                    在喧囂的日常裡
                     <span className="block mt-2 font-serif-editorial font-medium tone-brand text-[24px] sm:text-[34px] lg:text-[38px] tracking-[0.06em] leading-[1.3]">
-                      決定你怎麼讀懂自己
+                      留一面真正懂你的安靜明鏡
                     </span>
                   </h1>
 
                   <p className="editorial-prose text-[14.5px] sm:text-[15.5px] text-[var(--text-secondary)] max-w-[54ch]">
-                    輸入一次出生時間，同步對照八字、紫微、西洋星盤、人類圖與塔羅十套體系；結合活盤日常校準與趨勢曲線，整理成一份克制、可查證的人生參照。
+                    從真太陽時十脈命盤到會隨你演化的「活盤實驗室」，GENSHU 把艱澀古籍翻成聽得懂的生活白話，陪你看清何時順勢衝刺、何時留白蓄力。
                   </p>
                 </div>
 
@@ -558,7 +558,7 @@ export function LandingPageClient() {
                     </div>
 
                     <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
-                      今年重心：把力氣放在最擅長的主戰場；提醒：簽約與重大決定前多留一步緩衝。
+                      今年重心：把力氣留在最能發揮的舞台；提醒：簽約與重大決定前替自己多留一步緩衝。
                     </p>
                   </div>
                 </div>
@@ -682,10 +682,10 @@ export function LandingPageClient() {
                   </span>
                 </div>
                 <h2 className="font-serif-editorial text-xl sm:text-[28px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
-                  串連命理新世代，讓東西方智慧交互驗證
+                  為什麼取名為「玄樞」？
                 </h2>
                 <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-[1.85]">
-                  GEN 指向出生原點與新世代，SHU 音同「書」而字落「樞」——把東西方古典脈絡整理成現代百科，並在長期真實回饋上，持續探索屬於 AI 世代的現代命理學。
+                  把古老的智慧凝練成現代人看得懂、用得上的生活參考，幫你在變動裡找到屬於自己的中心點——串連東西方十套系統交互驗證，也一步步探索屬於 AI 世代的現代命理學。
                 </p>
               </div>
               <Link

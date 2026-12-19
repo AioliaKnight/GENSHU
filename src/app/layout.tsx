@@ -43,8 +43,8 @@ const notoSerifTc = Noto_Serif_TC({
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.genshu.app";
-const SITE_TITLE = "GENSHU · 玄樞｜準確的時間座標，決定你怎麼讀懂自己";
-const SITE_DESCRIPTION = `GENSHU（玄樞）以真太陽時與天文星曆實算為底，整合子平八字、紫微斗數、易經、西洋星盤、人類圖、偉特塔羅、卡巴拉與奇門六爻十套東西方體系，並結合活盤日常校準，整理成一份克制、可查證的人生參照。`;
+const SITE_TITLE = "GENSHU · 玄樞｜在喧囂的日常裡，留一面真正懂你的安靜明鏡";
+const SITE_DESCRIPTION = `從真太陽時十脈命盤到會隨你演化的「活盤實驗室」，GENSHU（玄樞）整合子平八字、紫微斗數、易經、西洋星盤、人類圖、偉特塔羅與卡巴拉十套東西方體系，把艱澀古籍翻成聽得懂的生活白話，陪你看清何時順勢衝刺、何時留白蓄力。`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

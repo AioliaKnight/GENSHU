@@ -1,4 +1,4 @@
-# GENSHU · 玄樞 — 品牌識別指南與設計系統（CIS v6.3）
+# GENSHU · 玄樞 — 品牌識別指南與設計系統（CIS v6.4）
 
 > **「一陽一陰謂之道，去繁存真謂之樞。」**  
 > **GENSHU · 玄樞** — *The Human Operating Manual · Song Ru-Ware Celadon × Japanese Wabi-Sabi × Classical Latin Typography*
@@ -26,9 +26,9 @@
 - **主從結構（左右並排式）**：英文 `GENSHU` 為主（全大寫 `Cinzel` 碑銘體）、中文 `玄樞` 為輔（`Noto Serif TC` 宋版明朝體），中間以茶金細點 `·` 銜接；歷史名稱 `天機玄樞` 僅保留於檢索別名與歷史紀錄。
 - **正式品牌網域（Official Domain）**：`https://www.genshu.app/`（旗艦完整版主站；單品垂直應用預留子網域 `tarot.genshu.app`、`bazi.genshu.app`、`ziwei.genshu.app`）。
 - **對外命名紀律**：所有消費者介面、行銷素材、簡報與應用程式商店一律使用 `GENSHU · 玄樞` 或 `GENSHU`，不對外露出舊開發代號 `MingLi Studio`（僅保留於既有程式碼儲存庫名稱）。
-- **核心標語（Tagline）**：GENSHU｜準確的時間座標，決定你怎麼讀懂自己
+- **核心標語（Tagline）**：GENSHU｜在喧囂的日常裡，留一面真正懂你的安靜明鏡
 - **英文副標**：*Architecture of Self, Illuminated — East-West Dual-Mirror Synthesis*
-- **品牌原型（Brand Archetype）**：玄樞雙軌語氣架構——主站與分析層採 **「銳利品味 × 現代心理直覺」**（當代國際編輯感 35% × 心理安全與身體覺察 25% × 感官克制留白 15% × 具體生活洞察短句 15% × 工藝誠實透明 10%）；書房三靈獸層則以**可愛機智、零壓力的溫暖日常陪伴**自然呈現（前台不自貼人設標籤）。完整規範與場景範例見 [`docs/BRAND_VOICE_AND_TONE.md`](./docs/BRAND_VOICE_AND_TONE.md)。
+- **品牌原型（Brand Archetype）**：玄樞雙軌語氣架構——主站與分析層採 **「安靜明鏡 × 溫潤清醒」**（溫潤沉靜的當代白話 35% × 心理安全與身體覺察 25% × 古典底蘊自然入文 15% × 具體生活洞察短句 15% × 工藝誠實透明 10%）；書房三靈獸層則以**可愛機智、零壓力的溫暖日常陪伴**自然呈現（前台不自貼人設標籤）。完整規範與場景範例見 [`docs/BRAND_VOICE_AND_TONE.md`](./docs/BRAND_VOICE_AND_TONE.md)。
 
 ### 1.1.1 品牌字義與雙語結構（`GEN` + `SHU` × `玄` + `樞`）
 - **`GEN`（產生・出生・世代・種類）**：取自英文詞根 *gen-*（Genesis / Generate）與 *Generation*（世代）的雙重意涵。一方面指向每個人出生當下的「時間與生命原點」，另一方面代表**串連並開啟命理新世代**的起點——讓千年智慧跳脫陳舊框架，與當代生活節奏接軌。

@@ -2,7 +2,8 @@
  * GENSHU · 玄樞 — Brand Storytelling, Philosophy, Commitments & Audience Copy Single Source of Truth
  *
  * Contemporary Taiwanese editorial voice:
- * poised, clear, unhurried Traditional Chinese with authentic East-West metaphysical depth.
+ * quiet, warm, unhurried Traditional Chinese ("安靜明鏡 × 溫潤清醒")
+ * with authentic East-West metaphysical depth and AI-era forward vision.
  */
 
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
@@ -82,7 +83,7 @@ export const BRAND_IDENTITY = {
   enName: "GENSHU",
   legacyEnName: "MingLi Studio",
   fullName: "GENSHU · 玄樞",
-  tagline: "GENSHU｜準確的時間座標，決定你怎麼讀懂自己",
+  tagline: "GENSHU｜在喧囂的日常裡，留一面真正懂你的安靜明鏡",
   shortSubtitle: "天文曆法實算 × 東西十脈並觀 × 自我覺察書房",
   englishTagline: "GENSHU — Architecture of Self, Illuminated · East-West Dual-Mirror Synthesis",
   cisMotto: "一陽一陰謂之道，去繁存真謂之樞。",
@@ -92,34 +93,34 @@ export const BRAND_IDENTITY = {
   },
   brandStory: {
     eyebrow: "關於 GENSHU · 玄樞",
-    headline: "準確的時間座標，決定你怎麼讀懂自己。",
+    headline: "在喧囂的日常裡，留一面真正懂你的安靜明鏡。",
     subheadline:
-      "GENSHU（玄樞）以真太陽時與東西方十套古典體系為底，把複雜命盤整理成一份克制、可查證的人生參照。",
+      "從真太陽時十脈命盤到會隨你演化的「活盤實驗室」，GENSHU 把艱澀古籍翻成聽得懂的生活白話，陪你看清何時順勢衝刺、何時留白蓄力。",
     paragraphs: [
-      "每個人出生時，都帶著各自的性格質地與步調。面臨轉職、關係、合作或低潮時，你真正需要的是一份冷靜、可查證的現況參照，而非武斷預言。",
-      "玄樞從底層做起：以真太陽時與天文星曆公式直接排盤，確保相同生辰每次重算皆完全一致，並把東西方古典文獻轉寫成清晰白話，讓外在時機與內在心理在同一畫面交互驗證。",
-      "透過活盤實驗室的日常回饋，命盤不再停留在出生那一天。我們期待以此串連命理新世代，逐步探索屬於 AI 世代的現代命理學——看清起點與風向，把選擇權留在你手裡。",
+      "每個人出生時，都帶著各自不同的性格質地與能量步調。當生活來到轉職、感情、合作或低潮的轉折點，我們真正想找的，往往不是一句武斷的預言，而是一面能幫自己看清現況與方向的安靜明鏡。",
+      "過去查命盤總得在多個網站與艱澀術語之間來回切換，直接問聊天機器人又常排錯干支、前後矛盾。玄樞從底層做起：所有排盤皆以真太陽時與天文星曆公式直接運算，並把橫跨東西方的古典典籍轉寫成清晰好讀的生活白話，讓東西方命理學在同一畫面彼此對話、交互驗證。",
+      "透過「活盤實驗室」的日常回饋，命盤不再只停留在出生那一天，而是隨你的真實生活持續校準。我們期待以此串連起命理的新世代，並一步步探索屬於 AI 世代的現代命理學——命盤能幫你看清起點與風向，而走哪一條路，選擇權始終在你手裡。",
     ],
     closingMotto: "一陽一陰謂之道，去繁存真謂之樞。",
   } as BrandStory,
   manifestoLead:
-    "命理不該是含糊的預言，而是能反覆驗證的自我座標。",
+    "命理不該是令人不安的預言，而是幫你讀懂自己的安靜明鏡。",
   manifestoBody:
     "當東方命理與西方占星在同一畫面並排呈現，共通處能幫你確認與生俱來的優勢；彼此的差異，則如實映照外在時機與內心步調的落差，讓每一次決定都有所依據。",
   coreMetaphor: {
     label: "命理觀點",
-    title: "命盤畫出地形圖，怎麼走始終由你決定",
+    title: "命盤畫出人生地形，怎麼走始終由你決定",
     description:
-      "古人說「一命二運三風水，四積陰德五讀書，六名七相」——先天底色與階段氣候決定眼前的路況，空間與名字提供細微調節；真正拉開人生差距的，始終是長期的待人、認知更新與對自己的照顧。",
+      "古人說「一命二運三風水，四積陰德五讀書，六名七相」——先天底色與階段氣候勾勒出起點和風景，空間與名字是後天的細微調適；而真正決定人生厚度的，始終是長期的待人、學習與對自己的溫柔照顧。",
   },
   sevenPillarsOfDestiny: [
     {
       order: "一",
       label: "一命",
-      role: "原廠結構",
+      role: "先天底色",
       tier: "先天主軸",
       genshuMapping: "八字・西洋星盤・人類圖",
-      meaning: "你處理壓力、累積成就與恢復電量的自然方式。辨認出來，就不用勉強套進別人的模板。",
+      meaning: "你與生俱來的性格質地、天賦傾向與恢復能量的方式。認出自己的模樣，就不用勉強活成別人的樣子。",
     },
     {
       order: "二",
@@ -127,116 +128,116 @@ export const BRAND_IDENTITY = {
       role: "階段氣候",
       tier: "先天主軸",
       genshuMapping: "紫微流年・運勢曲線・行運",
-      meaning: "每個階段有適合擴張的順風期，也有適合修整的蓄力期。看清氣候，少打無謂的逆風仗。",
+      meaning: "每個年份與階段都有順風推進與沉澱蓄力的節奏。看清眼前的氣候，懂得順勢而為，也懂得適時留白。",
     },
     {
       order: "三",
       label: "三風水",
-      role: "環境秩序",
+      role: "生活空間",
       tier: "後天調適",
       genshuMapping: "居家方位・玄空風水・吉方參考",
-      meaning: "光線、動線與空間秩序會悄悄影響專注力與情緒底噪，整理好每天待最久的地方，思緒自然清朗。",
+      meaning: "光線、動線與居住秩序會悄悄影響專注力與心境。把每天待最久的空間整理順手，思緒自然清明。",
     },
     {
       order: "四",
       label: "四積陰德",
-      role: "長期信用",
+      role: "待人與信用",
       tier: "修身自主",
       genshuMapping: "雙人合盤・人際邊界・日常復盤",
-      meaning: "順境留餘地、關鍵時刻守承諾。你對待世界的方式會沉澱成口碑，成為最穩固的長期支持。",
+      meaning: "在順境留有餘地、重諾守信並善待他人。長期累積下來的善意與口碑，就是人生最穩固的支持。",
     },
     {
       order: "五",
       label: "五讀書",
-      role: "認知更新",
+      role: "持續成長",
       tier: "修身自主",
       genshuMapping: "白話典籍百科・術語速查",
-      meaning: "持續閱讀與反思，把命盤提醒轉成獨立判斷力，不再輕易被焦慮或旁人的聲音牽著走。",
+      meaning: "透過閱讀與反思打開視野，把命盤上的提醒化作清醒獨立的判斷力，不再輕易被焦慮牽著走。",
     },
     {
       order: "六",
       label: "六名",
-      role: "對外識別",
+      role: "名字韻律",
       tier: "後天調適",
       genshuMapping: "康熙五格姓名解析",
-      meaning: "名字是別人認識你的第一道聲音與印象，作為後天五行與氣場的溫和輔助，點到為止即可。",
+      meaning: "名字是他人認識你的第一道聲音與印象，作為後天五行與格局的溫和輔助，點到為止、不喧賓奪主。",
     },
     {
       order: "七",
       label: "七相",
-      role: "身心餘裕",
+      role: "身心氣色",
       tier: "修身自主",
       genshuMapping: "五行作息調養・生活狀態復盤",
-      meaning: "神態與氣色藏不住你的作息與內在界線。睡夠、吃好、把心安頓穩，就是最實在的好氣色。",
+      meaning: "神態與氣色映照著日常作息與內在安定。把睡眠、身體與心情安頓好，就是最實在的好氣色。",
     },
   ] as SevenDestinyStage[],
   targetAudiences: [
     {
       id: "explorers",
-      label: "想更認識自己的現代讀者",
+      label: "想更了解自己的日常讀者",
       english: "For Everyday Explorers",
       promise:
-        "不需要任何背景知識。打開就能看見自己的性格優勢、近期順逆節奏、關係步調差與具體行動提醒。",
-      primaryModules: ["十脈總論", "活盤實驗室", "人生專論", "雙人合盤"],
+        "不需要任何命理背景，一頁就能讀懂自己的性格優勢、近期生活節奏、感情互動步調與年度重心。",
+      primaryModules: ["個人總覽", "活盤實驗室", "人生專論", "雙人合盤"],
     },
     {
       id: "learners",
       label: "喜歡交叉對照的命理學習者",
       english: "For Curious Learners",
       promise:
-        "每個專有名詞都附有白話轉譯與原典出處，讓你在同一頁面並排比較八字、紫微、西洋星盤與人類圖。",
+        "每個專有名詞都附有白話解釋與原典脈絡，能直接並排對照八字、紫微、西洋星盤與人類圖的觀點。",
       primaryModules: ["東西方十套系統", "典籍百科", "術語速查", "白話導覽"],
     },
     {
       id: "practitioners",
-      label: "命理顧問與生涯諮詢師",
+      label: "專業命理師與生涯諮詢顧問",
       english: "For Practitioners & Advisors",
       promise:
-        "把繁瑣的真太陽時換算、排盤核對與跨派整理交給系統即時完成，也能快速匯出命書，把時間留給對話。",
-      primaryModules: ["顧問工作台", "親友檔案庫", "命書匯出", "深度合盤"],
+        "把繁複的真太陽時換算、排盤與跨派對照交給系統即時完成，也能快速匯出命書，把心力留給深度對話。",
+      primaryModules: ["顧問工作台", "親友檔案庫", "命書匯出", "深度雙人合盤"],
     },
   ] as AudienceStoryCard[],
   lifestyleMoments: [
     {
       id: "crossroads",
-      title: "卡在轉職或合作的十字路口",
+      title: "面臨重要選擇的十字路口",
       english: "At Key Turning Points",
       description:
-        "決定下一步之前，先對照流年節奏與活盤曲線，分清現在適合主動出擊，還是先守住籌碼。",
+        "正在猶豫轉職、合作或人生下一步時，打開流年節奏與活盤曲線，看清此刻適合順勢推進，還是先留白蓄力。",
     },
     {
       id: "gathering",
-      title: "想看懂伴侶或搭檔的步調差",
+      title: "想更懂身邊重要的人",
       english: "With Partners & Friends",
       description:
-        "用雙人合盤攤開彼此的溝通習慣與盲點，把「為什麼你都不懂我」轉成具體的分工與理解。",
+        "透過雙人合盤對照伴侶、朋友或工作夥伴的性格與溝通步調，把日常摩擦轉成彼此體諒的理解。",
     },
     {
       id: "reflection",
-      title: "深夜腦袋停不下來的十分鐘",
+      title: "深夜想安靜整理思緒的片刻",
       english: "In Evening Reflection",
       description:
-        "切到低眩光夜間墨硯模式，抽一張偉特塔羅或起一卦易經，替腦中打轉的念頭拉出一條清楚界線。",
+        "切換到柔和的夜間墨硯主題，抽一張偉特塔羅、占一卦易經或翻開盧恩符文，替眼前打轉的困惑理出頭緒。",
     },
     {
       id: "study",
-      title: "想把零散的命理知識系統讀懂",
+      title: "有空想認識東西方命理文化",
       english: "In Leisurely Study",
       description:
-        "隨時翻開東西方典籍百科與術語速查，不用在十個網站之間切換，就能比較各門派的底層邏輯。",
+        "隨時翻閱白話典籍百科與術語解說，不用在多個網站間切換，就能輕鬆讀懂東西方各派背後的邏輯。",
     },
     {
       id: "ritual",
       title: "替重要日子與日常挑個順心節奏",
       english: "For Daily Rituals",
       description:
-        "依五行喜忌挑選天然水晶配色、參考康熙命名韻律，或為簽約、搬家與旅行挑個從容的好時機。",
+        "依自己的五行喜忌挑選天然水晶配色、參考康熙命名韻律，或為簽約、搬家與旅行挑個從容順心的好日子。",
     },
   ] as LifestyleMoment[],
   usageScenarios: [
-    "面臨人生選擇時：對照年度順逆節奏，冷靜做出有把握的決定",
+    "面臨人生選擇時：對照年度順逆節奏，從容做出有把握的決定",
     "經營感情與合作時：透過雙人合盤看清彼此互補點與溝通邊界",
-    "深夜整理思緒時：用塔羅、易經或盧恩快速釐清下一步方向",
+    "深夜整理思緒時：用塔羅、易經或盧恩安靜釐清下一步方向",
     "想認識命理文化時：以現代白話對照東西方經典，讀懂各派邏輯",
     "日常質感儀式：五行水晶配色、姓名解析、挑好日子與完整命書匯出",
   ],
@@ -265,7 +266,7 @@ export const BRAND_IDENTITY = {
       english: "East Meets West",
       summary:
         "不必在八字與星座之間二選一。把東方命理的外在時機視角，與西方占星、人類圖的內在心理視角並排呈現，一次看清全貌。",
-      evidence: "東方五派 × 西方五派交叉映照",
+      evidence: "東方五派 × 西方五派交互驗證",
     },
     {
       id: "manual",
@@ -315,60 +316,60 @@ export const BRAND_IDENTITY = {
     "尊重自由意志：不靠恐嚇話術推銷，也不替你做決定；只提供清楚的節奏分析與風險提醒，選擇權永遠在你手上。",
   ],
   brandEtymology: {
-    eyebrow: "命名與起源",
-    title: "GENSHU · 玄樞的字義與願景",
-    lead: "「一陽一陰謂之道，去繁存真謂之樞」——串連東西方交互驗證，開啟屬於 AI 世代的新命理學。",
+    eyebrow: "關於 GENSHU · 玄樞",
+    title: "為什麼取名為「玄樞」？",
+    lead: "把古老的智慧凝練成現代人看得懂、用得上的生活參考，幫你在變動裡找到屬於自己的中心點。",
     items: [
       {
-        glyph: "GEN",
-        roman: "出生原點・命理新世代",
-        source: "詞根 gen-（產生、出生、種類）× Generation（世代）",
-        meaning: "既指向每個人出生當下的時間座標，也代表串連命理新世代的起點——讓千年智慧走出陳舊框架，與當代生活和 AI 世代接軌。",
+        glyph: "GENSHU",
+        roman: "品牌字標",
+        source: "GEN（出生原點・新世代）× SHU（百科之書・統籌中樞）",
+        meaning: "代表這座隨身自我覺察書房——拿掉傳統命理網站的雜亂感，用安靜好讀的版面串起東西方十套系統，連結命理新世代與 AI 時代的新可能。",
       },
       {
-        glyph: "SHU",
-        roman: "百科之書・統籌中樞",
-        source: "音同「書」（百科）× 字落「樞」（中樞）",
-        meaning: "音同「書」，匯聚東西方經典與現代白話百科；字落「樞」，是最關鍵的統籌與串聯中樞，讓原本各自為政的門派彼此對話、交互驗證。",
+        glyph: "玄",
+        roman: "向內看清自己",
+        source: "《道德經》「玄之又玄，眾妙之門」",
+        meaning: "象徵尚未被忙碌日常看見的深層特質與天賦，提醒我們在奔波之餘，偶爾停下來聽見自己內在的聲音。",
       },
       {
-        glyph: "玄樞",
-        roman: "去繁存真・演化未來",
-        source: "「一陽一陰謂之道，去繁存真謂之樞」",
-        meaning: "以「玄」向內看清表象之下的性格紋理，以「樞」穩住人生軸心；在東西交互驗證與長期真實回饋之上，持續研發屬於 AI 世代的新命理學。",
+        glyph: "樞",
+        roman: "穩住人生支點",
+        source: "《說文解字》「樞，戶樞也」· 北斗天樞",
+        meaning: "象徵轉動門扉的軸心。無論外在環境與流年怎麼變化，看懂自己的結構與節奏，就能穩穩掌握方向。",
       },
     ] as BrandEtymologyItem[],
   },
   brandVows: [
     {
       code: "01",
-      title: "不靠猜測，只用天文實算",
-      en: "Astronomical Precision",
-      promise: "干支、節氣、宮位與行星度數全由天文星曆直接運算，不交給語言模型憑印象拼湊，重算永遠一致。",
+      title: "曆法實算，拒絕臆測",
+      en: "Zero Guesswork",
+      promise: "干支、節氣、宮位與行星度數全由天文星曆直接運算，不交給語言模型憑印象猜測，每次重算永遠一致。",
     },
     {
       code: "02",
-      title: "每句話都找得到出處",
-      en: "Traceable References",
-      promise: "所有分析都對應實際盤面與東西方典籍脈絡，說得清楚、查得到根據，不寫模稜兩可的套話。",
+      title: "每段解讀都有依據",
+      en: "Grounded in Classics",
+      promise: "所有解析皆對應實際盤面與東西方經典脈絡，說得清楚、查得到出處，不寫模稜兩可的套話。",
     },
     {
       code: "03",
-      title: "不迴避東西方觀點的分歧",
-      en: "Cross-System Honesty",
-      promise: "東方與西方重疊處確認你的主場優勢；出現分歧時直接拆解外境與內心的落差，讓你看得更立體。",
+      title: "誠實呈現東西方視角",
+      en: "Honest Perspectives",
+      promise: "東方與西方一致處幫你確認優勢；出現不同切角時也如實說明外境與內心的落差，讓你看得更立體。",
     },
     {
       code: "04",
-      title: "把壓力說清楚，但不製造恐慌",
+      title: "說清節奏，不製造焦慮",
       en: "Grounded Clarity",
-      promise: "遇到化忌、刑沖或低潮期，不靠宿命恐嚇吸睛，只提供清楚的風險邊界與具體的緩衝節奏。",
+      promise: "面對化忌、刑沖或低潮期，不靠宿命恐嚇吸睛，而是溫和給出清楚的風險邊界與蓄力提醒。",
     },
     {
       code: "05",
-      title: "你的檔案，永遠只屬於你",
-      en: "Private by Default",
-      promise: "免註冊即可排盤，零廣告追蹤，所有生辰與日誌預設只留存於你的個人裝置，隨時可帶走或清空。",
+      title: "把隱私與主導權還給你",
+      en: "Private & Autonomous",
+      promise: "免註冊即可體驗，無干擾彈窗，所有生辰與日誌預設只留存在你的個人裝置裡，隨時可帶走或清空。",
     },
   ] as BrandVowItem[],
   aestheticCharter: {
