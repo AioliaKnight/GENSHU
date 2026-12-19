@@ -73,6 +73,12 @@ import {
 import { VIMSHOTTARI_9_DASHAS_DB } from "./vedicDasha9DB";
 import { VEDIC_CLASSICAL_YOGAS_22_DB } from "./vedicClassicalYogasDB";
 import { ZIWEI_DUAL_STAR_24_DB } from "./ziweiDualStar24DB";
+import { ZIWEI_SIXTY_STAR_SYSTEMS_DB } from "./ziweiSixtyStarSystemsDB";
+import { MANGPAI_FIVE_ZUOGONG_DB, YUANHAI_QIANLI_12_VERSES } from "./baziMangpaiZuogongCanonDB";
+import { BONATTI_6_CONSIDERATIONS_DB, DOROTHEUS_TRIPLICITY_4_DB, LILLY_HOUSE_RULER_12_DB } from "./astroDorotheusLillyCanonDB";
+import { ATMAKARAKA_7_SOUL_LESSONS_DB, JAIMINI_7_KARAKA_ROLES_DB } from "./vedicJaiminiKarakasDB";
+import { HUANGJINCE_6_DOMAINS_DB, JIAOSHI_YILIN_16_IMAGES_DB } from "./ichingHuangjinceYilinDB";
+import { XIEJI_12_JIANCHU_DB, YANGZHAI_SANYAO_8_DB } from "./fengShuiXiejiSanyaoDB";
 import { VEDIC_NAVAMSHA_12_DB, VEDIC_SADE_SATI_PHASES_DB, VEDIC_TITHI_30_DB, VEDIC_YOGA_27_DB } from "./vedicPanchangDB";
 import { TWELVE_LIFE_STAGES_DB } from "./baziTwelveStagesDB";
 import { ZIWEI_CLASSICS_36_DB } from "./ziweiClassicsCanonDB";
@@ -218,7 +224,9 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         Object.keys(SANMING_RISHI_120_DB).length +
         Object.keys(DITIANSUI_10_STEMS_DB).length +
         ZIPING_ZHENQUAN_18_PATTERNS.length +
-        SHENFENG_BINGYAO_10_SYNDROMES.length,
+        SHENFENG_BINGYAO_10_SYNDROMES.length +
+        MANGPAI_FIVE_ZUOGONG_DB.length +
+        YUANHAI_QIANLI_12_VERSES.length,
       domain: "八字經典原典",
     },
     {
@@ -244,7 +252,8 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         ZIWEI_PATTERNS_DB.length +
         ZIWEI_CLASSICS_36_DB.length +
         Object.keys(ZIWEI_SIHUA_48_DB).length +
-        ZIWEI_DUAL_STAR_24_DB.length,
+        ZIWEI_DUAL_STAR_24_DB.length +
+        ZIWEI_SIXTY_STAR_SYSTEMS_DB.length,
       domain: "紫微古賦",
     },
     {
@@ -255,13 +264,15 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         Object.keys(PERIOD9_24_MOUNTAIN_DB).length +
         Object.keys(FLYING_STARS_9_DB).length +
         Object.keys(BAZHAI_KUA_8_DB).length +
-        Object.keys(QIMEN_81_PATTERNS_DB).length,
+        Object.keys(QIMEN_81_PATTERNS_DB).length +
+        XIEJI_12_JIANCHU_DB.length +
+        YANGZHAI_SANYAO_8_DB.length,
       domain: "風水奇門",
     },
     {
       key: "nakshatra27",
       label: "印度吠陀占星 27 月宿 Nakshatra × 9 星大運 × 《BPHS》22 古典瑜伽格局",
-      count: VEDIC_NAKSHATRAS_27_DB.length + VIMSHOTTARI_9_DASHAS_DB.length + VEDIC_CLASSICAL_YOGAS_22_DB.length,
+      count: VEDIC_NAKSHATRAS_27_DB.length + VIMSHOTTARI_9_DASHAS_DB.length + VEDIC_CLASSICAL_YOGAS_22_DB.length + JAIMINI_7_KARAKA_ROLES_DB.length + ATMAKARAKA_7_SOUL_LESSONS_DB.length,
       domain: "印度占星",
     },
     {
@@ -294,7 +305,10 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         ZODIAC_DECANS_36_DB.length +
         BEHENIAN_FIXED_STARS_15_DB.length +
         HELLENISTIC_12_HERMETIC_LOTS.length +
-        ROYAL_AND_CLASSICAL_FIXED_STARS.length,
+        ROYAL_AND_CLASSICAL_FIXED_STARS.length +
+        DOROTHEUS_TRIPLICITY_4_DB.length +
+        LILLY_HOUSE_RULER_12_DB.length +
+        BONATTI_6_CONSIDERATIONS_DB.length,
       domain: "星盤與人類圖",
     },
     {
@@ -1227,6 +1241,169 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         title: `${vy.nameZh} · ${vy.category}`,
         subtitle: vy.formationFormula,
         snippet: `${vy.classicalQuote} ${vy.modernGuidance}`,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const zz of ZIWEI_SIXTY_STAR_SYSTEMS_DB) {
+    if (
+      zz.ruleId.toLowerCase().includes(q) ||
+      zz.systemTitle.includes(q) ||
+      zz.starAxis.includes(q) ||
+      zz.classicalEssence.includes(q) ||
+      q.includes("中州") ||
+      q.includes("六十星系")
+    ) {
+      hits.push({
+        id: `zz60-${zz.ruleId}`,
+        source: `《中州派六十星系》${zz.ruleId}`,
+        title: zz.systemTitle,
+        subtitle: `喜：${zz.favoredStars}`,
+        snippet: `${zz.classicalEssence} ${zz.modernAction}`,
+        targetTab: "ziwei",
+      });
+    }
+  }
+
+  for (const mp of MANGPAI_FIVE_ZUOGONG_DB) {
+    if (mp.ruleId.toLowerCase().includes(q) || mp.modeName.includes(q) || mp.mechanismLabel.includes(q) || q.includes("盲派") || q.includes("做功")) {
+      hits.push({
+        id: `mpzg-${mp.ruleId}`,
+        source: `盲派做功法 ${mp.ruleId}`,
+        title: mp.modeName,
+        subtitle: `${mp.mechanismLabel} · ${mp.efficiencyTier}`,
+        snippet: `${mp.classicalPrinciple} ${mp.wealthCareerPath}`,
+        targetTab: "jiazi",
+      });
+    }
+  }
+
+  for (const yh of YUANHAI_QIANLI_12_VERSES) {
+    if (yh.ruleId.toLowerCase().includes(q) || yh.title.includes(q) || yh.originalQuote.includes(q) || q.includes("淵海子平") || q.includes("千里命稿")) {
+      hits.push({
+        id: `yhzp-${yh.ruleId}`,
+        source: `${yh.sourceBook} ${yh.ruleId}`,
+        title: yh.title,
+        subtitle: yh.originalQuote,
+        snippet: `${yh.modernTranslation} ${yh.actionTip}`,
+        targetTab: "jiazi",
+      });
+    }
+  }
+
+  for (const d of DOROTHEUS_TRIPLICITY_4_DB) {
+    if (d.ruleId.toLowerCase().includes(q) || d.element.includes(q) || q.includes("三分性") || q.includes("占星五書")) {
+      hits.push({
+        id: `doro-${d.ruleId}`,
+        source: `Dorotheus《占星五書》${d.ruleId}`,
+        title: `${d.element}三分性三時期主星`,
+        subtitle: `晝：${d.dayRulers.join("→")} ｜ 夜：${d.nightRulers.join("→")}`,
+        snippet: d.classicalMeaning,
+        targetTab: "numhd",
+      });
+    }
+  }
+
+  for (const li of LILLY_HOUSE_RULER_12_DB) {
+    if (li.ruleId.toLowerCase().includes(q) || li.title.includes(q) || li.classicalVerdict.includes(q) || q.includes("飛宮") || q.includes("lilly")) {
+      hits.push({
+        id: `lilly-${li.ruleId}`,
+        source: `William Lilly《Christian Astrology》${li.ruleId}`,
+        title: li.title,
+        subtitle: li.classicalVerdict,
+        snippet: li.modernGuidance,
+        targetTab: "numhd",
+      });
+    }
+  }
+
+  for (const bn of BONATTI_6_CONSIDERATIONS_DB) {
+    if (bn.ruleId.toLowerCase().includes(q) || bn.titleZh.includes(q) || bn.latinTitle.toLowerCase().includes(q) || q.includes("bonatti")) {
+      hits.push({
+        id: `bonatti-${bn.ruleId}`,
+        source: `Guido Bonatti《Liber Astronomiae》${bn.ruleId}`,
+        title: `${bn.titleZh} (${bn.latinTitle})`,
+        subtitle: bn.principle,
+        snippet: bn.modernApplication,
+        targetTab: "numhd",
+      });
+    }
+  }
+
+  for (const jk of JAIMINI_7_KARAKA_ROLES_DB) {
+    if (jk.ruleId.toLowerCase().includes(q) || jk.nameZh.toLowerCase().includes(q) || jk.code.toLowerCase() === q || q.includes("傑米尼") || q.includes("角色星") || q.includes("jaimini")) {
+      hits.push({
+        id: `jaimini-${jk.ruleId}`,
+        source: `印度吠陀《Jaimini Sutras》${jk.ruleId}`,
+        title: `${jk.code} · ${jk.nameZh}`,
+        subtitle: jk.domain,
+        snippet: jk.classicalEssence,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const ak of ATMAKARAKA_7_SOUL_LESSONS_DB) {
+    if (ak.ruleId.toLowerCase().includes(q) || ak.archetypeTitle.includes(q) || ak.planetZh.includes(q) || q.includes("靈魂星") || q.includes("atmakaraka")) {
+      hits.push({
+        id: `ak-${ak.ruleId}`,
+        source: `《Jaimini Sutras》靈魂核心星 ${ak.ruleId}`,
+        title: `AK ${ak.planetZh} · ${ak.archetypeTitle}`,
+        subtitle: ak.soulLesson,
+        snippet: `${ak.careerSynergy} ${ak.modernPractice}`,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const h of HUANGJINCE_6_DOMAINS_DB) {
+    if (h.ruleId.toLowerCase().includes(q) || h.domain.includes(q) || h.classicalVerse.includes(q) || q.includes("黃金策") || q.includes("卜筮正宗")) {
+      hits.push({
+        id: `hjc-${h.ruleId}`,
+        source: `《卜筮正宗・黃金策》${h.ruleId}`,
+        title: `分科占斷：${h.domain}`,
+        subtitle: `用神：${h.yongShen}`,
+        snippet: `${h.classicalVerse} ${h.modernGuidance}`,
+        targetTab: "iching",
+      });
+    }
+  }
+
+  for (const yl of JIAOSHI_YILIN_16_IMAGES_DB) {
+    if (yl.ruleId.toLowerCase().includes(q) || yl.title.includes(q) || yl.yilinVerse.includes(q) || q.includes("易林") || q.includes("焦氏")) {
+      hits.push({
+        id: `yilin-${yl.ruleId}`,
+        source: `《焦氏易林》${yl.ruleId}`,
+        title: yl.title,
+        subtitle: yl.yilinVerse,
+        snippet: `${yl.symbolicImage} ${yl.strategicTakeaway}`,
+        targetTab: "iching",
+      });
+    }
+  }
+
+  for (const xj of XIEJI_12_JIANCHU_DB) {
+    if (xj.ruleId.toLowerCase().includes(q) || xj.name.includes(q) || xj.classicalQuote.includes(q) || q.includes("協紀") || q.includes("建除")) {
+      hits.push({
+        id: `xieji-${xj.ruleId}`,
+        source: `《協紀辨方書》${xj.ruleId}`,
+        title: `建除十二神：${xj.name}（${xj.tier}）`,
+        subtitle: `宜：${xj.auspiciousFor}`,
+        snippet: `${xj.classicalQuote} ${xj.modernDailyTip}`,
+        targetTab: "cycles",
+      });
+    }
+  }
+
+  for (const sy of YANGZHAI_SANYAO_8_DB) {
+    if (sy.ruleId.toLowerCase().includes(q) || sy.comboName.includes(q) || sy.classicalVerdict.includes(q) || q.includes("陽宅三要") || q.includes("門主灶")) {
+      hits.push({
+        id: `sanyao-${sy.ruleId}`,
+        source: `《陽宅三要》${sy.ruleId}`,
+        title: `${sy.comboName}（${sy.starType}）`,
+        subtitle: sy.classicalVerdict,
+        snippet: sy.remedyOrLayoutTip,
         targetTab: "cycles",
       });
     }

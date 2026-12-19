@@ -8,6 +8,7 @@ import { PaywallGate } from "@/components/common/PaywallGate";
 import { MotionStaggerGrid, MotionStaggerItem } from "@/components/common/MotionPrimitives";
 import { matchZiWeiClassicalVerses } from "@/lib/data/ziweiClassicsCanonDB";
 import { auditZiweiDualStars } from "@/lib/data/ziweiDualStar24DB";
+import { auditZhongzhouSixtySystem } from "@/lib/data/ziweiSixtyStarSystemsDB";
 import { computeZiWeiFlyingSiHua } from "@/lib/data/ziweiSiHuaFeiXingDB";
 import { buildZiWeiSixDomainsV2 } from "@/lib/data/ziweiSixDomainsDB";
 import {
@@ -52,6 +53,9 @@ export function ZiWeiClassicsAndSiHuaSection({
 
   // Full-Chart 24 Classical Dual-Star Conjunction Audit (《紫微斗數全書・諸星問答論》)
   const dualStarAudit = useMemo(() => auditZiweiDualStars(ziwei.palaces), [ziwei.palaces]);
+
+  // Zhongzhou 60-Star System 3-Stage Evolution Audit (王亭之《中州派六十星系》)
+  const zhongzhouAudit = useMemo(() => auditZhongzhouSixtySystem(ziwei.palaces), [ziwei.palaces]);
 
   // Full-Chart 38 Adjective Stars & Original Palace Atlas
   const chartAdjOverview = useMemo(
@@ -795,6 +799,58 @@ export function ZiWeiClassicsAndSiHuaSection({
                     </div>
                   </article>
                 ))}
+              </div>
+            </div>
+          )}
+
+          {/* Zhongzhou 60-Star System 3-Stage Evolution Audit (王亭之《中州派六十星系》) */}
+          {zhongzhouAudit.lifeSystem && (
+            <div className="pt-3 space-y-3 border-t border-[var(--border-subtle)]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                    王亭之《中州派六十星系》本命 × 官祿三階段演化
+                  </h4>
+                  <p className="text-xs text-[var(--text-muted)] mt-0.5 leading-relaxed">
+                    {zhongzhouAudit.summary}
+                  </p>
+                </div>
+                <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full pill-gold font-bold">
+                  {zhongzhouAudit.lifeSystem.entry.ruleId} · {zhongzhouAudit.lifeSystem.entry.polarity}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {[zhongzhouAudit.lifeSystem, zhongzhouAudit.careerSystem].filter(Boolean).map((item) => {
+                  const hit = item!;
+                  return (
+                    <article
+                      key={`${hit.palaceName}-${hit.entry.ruleId}`}
+                      className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2 text-xs"
+                    >
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                          {hit.palaceName}（{hit.stem}{hit.branch}）· {hit.entry.systemTitle}
+                        </span>
+                        <span className="text-[11px] font-mono px-2 py-0.5 rounded-full pill-indigo font-bold">
+                          {hit.entry.ruleId}
+                        </span>
+                      </div>
+                      <p className="text-[var(--text-muted)] leading-relaxed">{hit.entry.classicalEssence}</p>
+                      <div className="grid grid-cols-1 gap-1.5 surface-elevated rounded-lg p-2.5">
+                        <div><strong className="tone-gold">早期涉世：</strong>{hit.entry.earlyStage}</div>
+                        <div><strong className="tone-indigo">中年轉折：</strong>{hit.entry.midStage}</div>
+                        <div><strong className="tone-jade">晚年歸宿：</strong>{hit.entry.lateStage}</div>
+                      </div>
+                      <div className="text-[11.5px] text-[var(--text-muted)]">
+                        <strong className="tone-jade">喜見輔星：</strong>{hit.entry.favoredStars}　｜　
+                        <strong className="tone-cinnabar">忌見煞忌：</strong>{hit.entry.cautionStars}
+                      </div>
+                      <div className="text-[11.5px] px-3 py-2 rounded-lg surface-elevated leading-relaxed">
+                        <strong className="tone-jade">▸ 中州實戰建議：</strong>{hit.entry.modernAction}
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </div>
           )}

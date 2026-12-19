@@ -5,6 +5,7 @@ import { ChevronDown, ChevronUp, Compass, Layers, ShieldCheck, AlertTriangle } f
 import type { BaziResult } from "@/lib/types";
 import { computeBaziFiveSchoolReasoning, type ConfidenceTier } from "@/lib/engines/baziFiveSchoolReasoningEngine";
 import { auditZipingShenfengCanon } from "@/lib/data/baziZipingShenfengCanonDB";
+import { auditBaziMangpaiZuogong } from "@/lib/data/baziMangpaiZuogongCanonDB";
 
 interface BaziFiveSchoolAuditCardProps {
   bazi: BaziResult;
@@ -29,6 +30,15 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
         avoidGods: bazi.dayMaster.jiShen,
         monthBranch: bazi.pillars[1]?.zhi || "寅",
         tenGodSummary: bazi.pillars.map((p) => p.tenGod).join(" "),
+      }),
+    [bazi]
+  );
+  const mangpaiAudit = useMemo(
+    () =>
+      auditBaziMangpaiZuogong({
+        tenGodSummary: bazi.pillars.map((p) => p.tenGod).join(" "),
+        branches: bazi.pillars.map((p) => p.zhi),
+        dayMasterStrength: bazi.dayMaster.strengthLabel,
       }),
     [bazi]
   );
@@ -254,6 +264,41 @@ export function BaziFiveSchoolAuditCard({ bazi }: BaziFiveSchoolAuditCardProps) 
                   </div>
                   <p className="text-xs leading-relaxed text-[var(--text-main)]/90">{d.verdict}</p>
                   <div className="text-[11.5px] text-[var(--text-muted)]">推演依據：{d.evidence}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-2.5 pt-2 border-t border-[var(--border-subtle)]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h4 className="text-xs font-bold text-[var(--text-main)]">
+                《淵海子平》×《千里命稿》× 盲派「五種做功法」變現稽核
+              </h4>
+              <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full pill-gold font-bold">
+                {mangpaiAudit.primaryZuogong.ruleId} · {mangpaiAudit.primaryZuogong.efficiencyTier}
+              </span>
+            </div>
+            <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 text-xs">
+              <div className="font-serif-editorial font-bold text-[var(--text-main)]">
+                主做功模式：{mangpaiAudit.primaryZuogong.modeName}（{mangpaiAudit.primaryZuogong.mechanismLabel}）
+              </div>
+              <p className="text-[var(--text-muted)] leading-relaxed">{mangpaiAudit.primaryZuogong.classicalPrinciple}</p>
+              <p className="text-[var(--text-main)]/90 leading-relaxed">
+                <strong className="tone-jade">財官變現路徑：</strong>{mangpaiAudit.primaryZuogong.wealthCareerPath}
+              </p>
+              <p className="text-[var(--text-muted)] leading-relaxed">
+                <strong className="tone-cinnabar">盲派護欄：</strong>{mangpaiAudit.primaryZuogong.pitfallGuardrail}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+              {mangpaiAudit.matchedVerses.map((v) => (
+                <div key={v.ruleId} className="surface-elevated rounded-lg p-3 space-y-1">
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="font-bold text-[var(--text-main)]">{v.sourceBook}</span>
+                    <span className="text-[11px] font-mono tone-indigo">{v.ruleId}</span>
+                  </div>
+                  <div className="text-[11.5px] tone-gold font-medium">「{v.originalQuote}」</div>
+                  <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{v.actionTip}</p>
                 </div>
               ))}
             </div>

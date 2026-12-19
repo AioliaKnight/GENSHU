@@ -8,6 +8,8 @@ import {
   detectChartAspectPatterns,
 } from "@/lib/engines/astroPatternsEngine";
 import { detectVedicYogas } from "@/lib/engines/vedicYogaAndCompatEngine";
+import { auditDorotheusLillyCanon } from "@/lib/data/astroDorotheusLillyCanonDB";
+import { computeJaiminiCharaKarakas } from "@/lib/data/vedicJaiminiKarakasDB";
 
 export function AstroPatternsAndProfectionCard({
   chart,
@@ -30,6 +32,8 @@ export function AstroPatternsAndProfectionCard({
   );
 
   const vedicAudit = useMemo(() => detectVedicYogas(chart), [chart]);
+  const dorotheusAudit = useMemo(() => auditDorotheusLillyCanon(chart), [chart]);
+  const jaiminiAudit = useMemo(() => computeJaiminiCharaKarakas(chart), [chart]);
 
   const profectionOverview = useMemo(
     () => calculateAnnualProfection(birthDateEstimate, chart.ascendantSign, selectedYear),
@@ -185,6 +189,83 @@ export function AstroPatternsAndProfectionCard({
             {profectionOverview.current.year} 年度核心場域（第 {profectionOverview.current.house} 宮・{profectionOverview.current.sign}）：
           </strong>
           {profectionOverview.current.theme}。該年由「{profectionOverview.current.timeLord}」掌管流年節奏，可重點觀察本命與流年{profectionOverview.current.timeLord}的相位啟動時機。
+        </div>
+      </div>
+
+      {/* Dorotheus Triplicity 3-Stage Rulers + William Lilly Flying House Chains */}
+      <div className="pt-4 border-t border-[var(--border-subtle)] space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h4 className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+              《占星五書》三分性三時期主星 × William Lilly 宮主飛宮鏈
+            </h4>
+            <p className="text-xs text-[var(--text-muted)] mt-0.5 leading-relaxed">
+              {dorotheusAudit.summary}
+            </p>
+          </div>
+          <span className="text-[11px] px-2.5 py-0.5 rounded-full pill-gold font-bold">
+            {dorotheusAudit.sectLightLabel}
+          </span>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+          {dorotheusAudit.stages.map((st) => (
+            <div key={st.stageLabel} className="surface-elevated rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
+              <div className="flex items-center justify-between">
+                <span className="font-bold tone-gold">{st.stageLabel}</span>
+                <span className="text-[11px] font-mono text-[var(--text-muted)]">{st.ageRange}</span>
+              </div>
+              <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                主星：{st.rulerZh}
+              </div>
+              <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{st.note}</p>
+            </div>
+          ))}
+        </div>
+        {dorotheusAudit.flyingChains.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+            {dorotheusAudit.flyingChains.map((fc) => (
+              <div key={fc.ruleId} className="surface-card rounded-xl p-3 space-y-1 border border-[var(--border-subtle)]">
+                <div className="font-bold text-[var(--text-main)]">{fc.title}</div>
+                <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{fc.classicalVerdict}</p>
+                <p className="text-[11.5px] text-[var(--text-main)]/90 leading-relaxed">{fc.modernGuidance}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Jaimini Sutras 7 Chara Karakas (AK / AmK / DK) */}
+      <div className="pt-4 border-t border-[var(--border-subtle)] space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h4 className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+              印度吠陀《Jaimini Sutras》七大角色星（Chara Karakas）
+            </h4>
+            <p className="text-xs text-[var(--text-muted)] mt-0.5 leading-relaxed">
+              {jaiminiAudit.summary}
+            </p>
+          </div>
+          <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full pill-indigo font-bold">
+            AK 靈魂星：{jaiminiAudit.atmakaraka.planetZh} {jaiminiAudit.atmakaraka.siderealDegreeInSign}°
+          </span>
+        </div>
+        <div className="editorial-callout callout-jade text-xs leading-relaxed">
+          <strong className="tone-jade">
+            靈魂核心星（{jaiminiAudit.akLesson.planetZh} · {jaiminiAudit.akLesson.archetypeTitle}）：
+          </strong>
+          {jaiminiAudit.akLesson.soulLesson} {jaiminiAudit.akLesson.modernPractice}
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-xs">
+          {jaiminiAudit.karakas.map((k) => (
+            <div key={k.role.code} className="surface-elevated rounded-lg p-2.5 border border-[var(--border-subtle)] space-y-0.5">
+              <div className="flex items-center justify-between">
+                <span className="font-mono font-bold tone-gold">{k.role.code}</span>
+                <span className="text-[11px] font-mono text-[var(--text-muted)]">{k.siderealDegreeInSign}°</span>
+              </div>
+              <div className="font-bold text-[var(--text-main)]">{k.planetZh}</div>
+              <div className="text-[11px] text-[var(--text-muted)] truncate">{k.role.nameZh.split("（")[0]}</div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

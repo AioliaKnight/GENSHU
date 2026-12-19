@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { Compass, Home, Layers } from "lucide-react";
+import { auditYangzhaiSanyao, computeDailyJianchuOfficer } from "@/lib/data/fengShuiXiejiSanyaoDB";
 import {
   calculateBaZhaiMansions,
   calculateXuanKongHouseChart,
@@ -34,6 +35,8 @@ export function XuanKongBaZhaiCard() {
     () => calculateBaZhaiMansions(sittingTrigram),
     [sittingTrigram]
   );
+  const todayOfficer = useMemo(() => computeDailyJianchuOfficer(), []);
+  const sanyaoAudit = useMemo(() => auditYangzhaiSanyao(sittingTrigram), [sittingTrigram]);
 
   const formPill =
     xuanKong.formationTone === "jade"
@@ -207,6 +210,41 @@ export function XuanKongBaZhaiCard() {
               <p className="text-[11px] text-[var(--text-muted)] leading-snug">{sec.roomAdvice}</p>
             </div>
           ))}
+        </div>
+
+        <div className="pt-3 border-t border-[var(--border-subtle)] grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-serif-editorial font-bold text-[var(--text-main)]">
+                《協紀辨方書》今日建除值神：{todayOfficer.name}
+              </span>
+              <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${todayOfficer.tier === "黃道吉日" ? "pill-jade" : todayOfficer.tier === "平和可用" ? "pill-gold" : "pill-cinnabar"}`}>
+                {todayOfficer.tier}
+              </span>
+            </div>
+            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{todayOfficer.classicalQuote}</p>
+            <div className="text-[11.5px] text-[var(--text-main)]/90">
+              <strong className="tone-jade">宜：</strong>{todayOfficer.auspiciousFor}
+            </div>
+            <div className="text-[11.5px] text-[var(--text-muted)]">
+              <strong className="tone-cinnabar">忌：</strong>{todayOfficer.avoidFor}
+            </div>
+          </div>
+          <div className="surface-elevated rounded-xl p-3.5 space-y-1.5 border border-[var(--border-subtle)]">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-serif-editorial font-bold text-[var(--text-main)]">
+                《陽宅三要》門主灶配卦：{sanyaoAudit.starType}
+              </span>
+              <span className="px-2 py-0.5 rounded-full text-[11px] font-bold pill-indigo">
+                {sanyaoAudit.group}
+              </span>
+            </div>
+            <div className="text-[11.5px] font-medium tone-gold">{sanyaoAudit.comboName}</div>
+            <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">{sanyaoAudit.classicalVerdict}</p>
+            <div className="text-[11.5px] text-[var(--text-main)]/90">
+              <strong className="tone-jade">▸ 空間佈局：</strong>{sanyaoAudit.remedyOrLayoutTip}
+            </div>
+          </div>
         </div>
       </div>
     </section>

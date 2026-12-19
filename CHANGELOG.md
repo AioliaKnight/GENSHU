@@ -1,5 +1,15 @@
 # Changelog
 
+## [v12.86] - 2026-12-19 (`package.json` `12.1.76`)
+### Added — 六大東西方經典原典全面建庫（80 → 86 套資料庫）並實戰接入全站面板與四幕敘事
+- **王亭之《中州派六十星系》（`ziweiSixtyStarSystemsDB.ts`）**：完整 60 組星系（`ZZ60-01`–`ZZ60-60`）三階段演化劇本與喜忌輔星矩陣，實戰接入 `ZiWeiClassicsAndSiHuaSection.tsx` 與四幕合參敘事。
+- **《淵海子平》×《千里命稿》× 盲派五做功法（`baziMangpaiZuogongCanonDB.ts`）**：5 種做功變現模式（`MPZG-01`–`MPZG-05`）＋ 12 條原典斷訣（`YHZP-01`–`YHZP-12`），實戰接入 `BaziFiveSchoolAuditCard.tsx` 與四幕敘事。
+- **Dorotheus《占星五書》× William Lilly《Christian Astrology》× Bonatti（`astroDorotheusLillyCanonDB.ts`）**：三分性三時期早／中／晚主星 ＋ 12 條宮主星飛宮鏈 ＋ 6 條格言，實戰接入 `AstroPatternsAndProfectionCard.tsx` 與四幕敘事。
+- **印度吠陀《Jaimini Sutras》七大角色星（`vedicJaiminiKarakasDB.ts`）**：決定性計算 AK 靈魂核心星、AmK 事業推手星與 DK 伴侶合作星（含 7 大 AK 靈魂功課），實戰接入 `AstroPatternsAndProfectionCard.tsx` 與四幕敘事。
+- **《卜筮正宗・黃金策》×《焦氏易林》（`ichingHuangjinceYilinDB.ts`）**：六大分科占斷總綱（互動切換）＋ 16 核心變卦意象詩訣，實戰接入 `LiuYaoYingQiCard.tsx`。
+- **《協紀辨方書》×《陽宅三要》（`fengShuiXiejiSanyaoDB.ts`）**：建除十二神每日值神推算 ＋ 門主灶配卦診斷，實戰接入 `XuanKongBaZhaiCard.tsx`。
+- **全域索引同步**：新增 **135 條**原典至 `unifiedKnowledgeRegistry.ts`（`⌘K`／百科統一搜尋），總知識庫擴充至 **86 套古典資料庫**。
+
 ## [v12.85] - 2026-12-19 (`package.json` `12.1.75`)
 ### Added — 紫微 24 雙星同宮原典庫 × 印度吠陀 22 大《BPHS》古典格局庫與全專案實戰接入
 - **新增 `src/lib/data/ziweiDualStar24DB.ts`（第 79 套古典資料庫）**：完整建置《紫微斗數全書・諸星問答論》全部 **24 組固定雙星同宮配對**（`ZWDS-01`–`ZWDS-24`，涵蓋紫微／天機／太陽／武曲／天同／廉貞六大星系），並提供決定性全盤稽核函式 `auditZiweiDualStars()`，自動掃描十二宮雙星並於 `ZiWeiClassicsAndSiHuaSection.tsx` 推出「全盤雙星同宮專席」（含一鍵定位宮位、原典口訣、雙星化學與四化引動）。

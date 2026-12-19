@@ -119,6 +119,21 @@ export function composeFourActNarrative(params: {
     topYogaNames: string[];
     highlightGuidance: string | null;
   } | null;
+  zhongzhouSixtySummary?: {
+    ruleId: string;
+    systemTitle: string;
+    midStage: string;
+  } | null;
+  mangpaiZuogongSummary?: {
+    modeName: string;
+    wealthCareerPath: string;
+  } | null;
+  dorotheusJaiminiSummary?: {
+    triplicitySummary: string;
+    akArchetype: string;
+    akPlanetZh: string;
+    amkPlanetZh: string;
+  } | null;
 }): FourActNarrativeDossier {
   const seed = computeChartNarrativeSeed(params.chartSignature);
   const tracker = createMotifTracker();
@@ -238,6 +253,24 @@ export function composeFourActNarrative(params: {
     const vy = params.vedicYogaSummary;
     dynamicCanonFragments.push(
       `印度吠陀《BPHS》恆星制格局印證：本命觸發「${vy.topYogaNames.slice(0, 2).join("、")}」${vy.highlightGuidance ? `，${vy.highlightGuidance}` : "。"}`
+    );
+  }
+  if (params.zhongzhouSixtySummary) {
+    const zz = params.zhongzhouSixtySummary;
+    dynamicCanonFragments.push(
+      `王亭之《中州派六十星系》〔${zz.ruleId}〕定錨「${zz.systemTitle}」：${zz.midStage}`
+    );
+  }
+  if (params.mangpaiZuogongSummary) {
+    const mp = params.mangpaiZuogongSummary;
+    dynamicCanonFragments.push(
+      `盲派做功與《千里命稿》變現路徑：主採「${mp.modeName.split("（")[0]}」，${mp.wealthCareerPath}`
+    );
+  }
+  if (params.dorotheusJaiminiSummary) {
+    const dj = params.dorotheusJaiminiSummary;
+    dynamicCanonFragments.push(
+      `古典三分性與傑米尼靈魂星互證：${dj.triplicitySummary} 靈魂核心星（AK）為${dj.akPlanetZh}「${dj.akArchetype}」，事業推手星（AmK）落${dj.amkPlanetZh}。`
     );
   }
   const enrichedFootnote =

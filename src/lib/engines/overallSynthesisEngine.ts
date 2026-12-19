@@ -21,6 +21,10 @@ import { composeFourActNarrative } from "./narrativeComposerEngine";
 import { auditZipingShenfengCanon } from "../data/baziZipingShenfengCanonDB";
 import { auditHellenisticCanon } from "../data/astroHellenisticCanonDB";
 import { auditZiweiDualStars } from "../data/ziweiDualStar24DB";
+import { auditZhongzhouSixtySystem } from "../data/ziweiSixtyStarSystemsDB";
+import { auditBaziMangpaiZuogong } from "../data/baziMangpaiZuogongCanonDB";
+import { auditDorotheusLillyCanon } from "../data/astroDorotheusLillyCanonDB";
+import { computeJaiminiCharaKarakas } from "../data/vedicJaiminiKarakasDB";
 import { detectVedicYogas } from "./vedicYogaAndCompatEngine";
 import {
   analyzeBaziBranchInteractions,
@@ -1198,9 +1202,34 @@ export function buildMasterSynthesis(params: {
   const ziweiDualAudit = auditZiweiDualStars(ziwei.palaces);
   const leadDualHit = ziweiDualAudit.lifePalaceDual ?? ziweiDualAudit.careerOrWealthDual;
   const vedicYogaAudit = detectVedicYogas(natalChart);
+  const zhongzhouAudit = auditZhongzhouSixtySystem(ziwei.palaces);
+  const mangpaiAudit = auditBaziMangpaiZuogong({
+    tenGodSummary: bazi.pillars.map((p) => p.tenGod).join(" "),
+    branches: bazi.pillars.map((p) => p.zhi),
+    dayMasterStrength: dm.strengthLabel,
+  });
+  const dorotheusAudit = auditDorotheusLillyCanon(natalChart);
+  const jaiminiAudit = computeJaiminiCharaKarakas(natalChart);
 
-  // v11.0 Phase 2 + v12.85 Canon-Enriched Diversity: Deterministic 5-Voice Four-Act Narrative Dossier
+  // v11.0 Phase 2 + v12.86 Full-Canon Diversity: Deterministic 5-Voice Four-Act Narrative Dossier
   const fourActNarrative = composeFourActNarrative({
+    zhongzhouSixtySummary: zhongzhouAudit.lifeSystem
+      ? {
+          ruleId: zhongzhouAudit.lifeSystem.entry.ruleId,
+          systemTitle: zhongzhouAudit.lifeSystem.entry.systemTitle,
+          midStage: zhongzhouAudit.lifeSystem.entry.midStage,
+        }
+      : null,
+    mangpaiZuogongSummary: {
+      modeName: mangpaiAudit.primaryZuogong.modeName,
+      wealthCareerPath: mangpaiAudit.primaryZuogong.wealthCareerPath,
+    },
+    dorotheusJaiminiSummary: {
+      triplicitySummary: dorotheusAudit.summary,
+      akArchetype: jaiminiAudit.akLesson.archetypeTitle,
+      akPlanetZh: jaiminiAudit.atmakaraka.planetZh,
+      amkPlanetZh: jaiminiAudit.amatyakaraka.planetZh,
+    },
     ziweiDualSummary: leadDualHit
       ? {
           palaceName: leadDualHit.palaceName,
