@@ -96,6 +96,19 @@ export function composeFourActNarrative(params: {
   cautionMonthsText: string;
   conflictReport: SchoolConflictReport;
   temporalNarrative: TemporalLayerNarrative;
+  zipingShenfengSummary?: {
+    ruleIds: string[];
+    patternName: string;
+    rescueMechanism: string;
+    syndromeName: string;
+    actionGuardrail: string;
+  };
+  hellenisticSummary?: {
+    sectLabel: string;
+    mutualReceptionSummary: string | null;
+    royalStarNote: string | null;
+    lotPairLabel: string | null;
+  };
 }): FourActNarrativeDossier {
   const seed = computeChartNarrativeSeed(params.chartSignature);
   const tracker = createMotifTracker();
@@ -189,7 +202,27 @@ export function composeFourActNarrative(params: {
     ],
   };
   const classicalFootnote = pickBySeed(classicalAnchorsByElement[params.primaryXi] || classicalAnchorsByElement["土"], seed, 4);
-  act2Body = `${act2Body} ${classicalFootnote}`;
+  const dynamicCanonFragments: string[] = [];
+  if (params.zipingShenfengSummary) {
+    const z = params.zipingShenfengSummary;
+    const zVariants = [
+      `依《子平真詮》「${z.patternName}」理法，${z.rescueMechanism}；並輔以《神峰通考》「${z.syndromeName.split("（")[0]}」對症護欄：${z.actionGuardrail}`,
+      `若由《神峰通考》病藥觀切入，「${z.syndromeName.split("（")[0]}」提醒你：${z.actionGuardrail}；同時對照《子平真詮》「${z.patternName}」，${z.rescueMechanism}`,
+    ];
+    dynamicCanonFragments.push(pickBySeed(zVariants, seed, 6));
+  }
+  if (params.hellenisticSummary) {
+    const h = params.hellenisticSummary;
+    const westBits = [h.royalStarNote, h.mutualReceptionSummary, h.lotPairLabel].filter(Boolean);
+    if (westBits.length > 0) {
+      dynamicCanonFragments.push(`西方希臘化原典印證：${westBits.slice(0, 2).join("；")}。`);
+    }
+  }
+  const enrichedFootnote =
+    dynamicCanonFragments.length > 0
+      ? `${classicalFootnote} ${dynamicCanonFragments.join(" ")}`
+      : classicalFootnote;
+  act2Body = `${act2Body} ${enrichedFootnote}`;
 
   // Act 3: 3 Distinct Narrative Angles for School Conflict Dialogue (Natural, zero audit-log tone)
   const act3Variant = (seed >> 2) % 3;

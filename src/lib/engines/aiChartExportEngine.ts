@@ -21,6 +21,7 @@ import {
 } from "./baziMultiYearEventEngine";
 import { buildRealLifeCalibrationReport } from "./baziRealLifeCalibrationEngine";
 import { computeBaziFiveSchoolReasoning } from "./baziFiveSchoolReasoningEngine";
+import { computeBenchmarkDomainLedger } from "./baziBenchmarkDomainEngine";
 
 /**
  * AI-Ready Structured Chart Context Pack Exporter (MCP / LLM Zero-Hallucination Prompt Pack)
@@ -198,6 +199,7 @@ export function buildAiPromptBundle(
     gender,
   });
   const fiveSchoolReport = computeBaziFiveSchoolReasoning(bazi);
+  const benchmarkLedger = computeBenchmarkDomainLedger({ bazi, natalChart: data.natalChart, targetYear: currentYear });
 
   // Optional Multi-Year Deterministic Pre-computation
   const multiYearReport: MultiYearEventReport | null =
@@ -373,6 +375,7 @@ export function buildAiPromptBundle(
       }`,
       `- **日主阻尼校準**：${dampingProfile.antiOverfitAdvisory}`,
       ...fiveSchoolReport.promptDigestLines,
+      ...benchmarkLedger.promptDigestLines,
       `- **刑沖合害定級（3 級制）**：${branchReport.severitySummary.headline}（明細：${highSeverityText}）`,
       ...(convVar && (convVar.hourPillarVaries || convVar.dayPillarVaries)
         ? [
@@ -447,7 +450,7 @@ export function buildAiPromptBundle(
   }
 
   mdLines.push(
-    "## 條件式三階段結構化推理協議（Conditional SRP × Tiered v2.5 · 五派置信度護欄）",
+    "## 條件式三階段結構化推理協議（Conditional SRP × Tiered v2.6 · 五派置信度護欄）",
     "- **主從權重鐵律**：Tier 1（八字日主強弱、喜忌、+rel. 沖刑、紫微四化疊宮）佔 65%；Tier 2（西洋星盤緊密相位、人類圖）佔 25%；Tier 3（吠陀／奇門／河洛／七政／卡巴拉）總計上限 10%。當 Tier 1 顯示身弱逢官殺或財多身弱時，嚴禁因 Tier 3 出現多個強勢格局而高估創業或冒險衝動。",
     "1. **量化掃描（Quantitative Scan）**：先核對日主強弱、阻尼係數、喜用忌神與大運流年切入點，同時對照紫微核心六宮三方四正與生年四化。",
     "2. **衝突定級與多年份疊宮鎖定（Severity & Multi-Year Overlay）**：優先鎖定第 2／3 級緊貼沖刑、伏吟、天剋地沖與紫微三代疊忌／雙祿共振，直接引用上方預計算數據，勿自行心算歷史干支。",

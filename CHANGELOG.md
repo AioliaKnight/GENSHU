@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.83] - 2026-12-19 (`package.json` `12.1.73`)
+
+### Added — Canon-Enriched Narrative Diversity & 5-Year 4-Domain Falsifiable Benchmark Engine (`v2.6` Export)
+- **Narrative Output Diversity (`narrativeComposerEngine.ts`, `overallSynthesisEngine.ts`)**: Wired live `auditZipingShenfengCanon()` (《子平真詮》格局救應 × 《神峰通考》病藥護欄) and `auditHellenisticCanon()` (Ptolemy/Lilly Mutual Receptions, Four Royal Stars ethical tests, Vettius Valens Hermetic Lot of Fortune/Spirit) directly into `composeFourActNarrative()` so every chart's Master Overview 4-Act Narrative dynamically weaves chart-specific East × West classical anchors.
+- **Benchmark-Driven 4-Domain Falsifiable Engine (`baziBenchmarkDomainEngine.ts`, `BaziBenchmarkDomainLedgerCard.tsx`, `BaziPanel.tsx`)**: Synthesized BaziQA (`arXiv:2602.12889`), MingLi-Bench (160 MCQ 4-domain Fact-vs-Reasoning decoupling), mingli-benchmark, Mingli AI 真一 ZHENYI (evidence-first chains), and mingyu (5-year × category filterable ledger) into an interactive 5-year × 4-domain (`事業 / 財運 / 婚姻 / 身心`) ledger with traceable rule IDs (`ZPZQ` / `SFTK` / `STAR`), calibrated confidence tiers, and falsifiable real-life verification checks.
+- **AI Chart Export `v2.6` (`aiChartExportEngine.ts`)**: Upgraded `genshu-ai-chart-pack/v2.6` to embed traceable 《子平真詮》/《神峰通考》/希臘化典籍核帳摘要與四領域基準分數。
+
 ## [v12.82] - 2026-12-19 (`package.json` `12.1.72`)
 
 ### Added — 6 New Open-Source Research Projects & 2 Classical Canon DBs (76 -> 78 Modules)

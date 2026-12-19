@@ -18,6 +18,8 @@ import {
 import { composeOverviewPhaseDeepDossier } from "../data/studioDeepNarrativeDB";
 import { buildSchoolConflictReport } from "./schoolConflictGraphEngine";
 import { composeFourActNarrative } from "./narrativeComposerEngine";
+import { auditZipingShenfengCanon } from "../data/baziZipingShenfengCanonDB";
+import { auditHellenisticCanon } from "../data/astroHellenisticCanonDB";
 import {
   analyzeBaziBranchInteractions,
   computeTransitNatalCollisions,
@@ -1178,8 +1180,38 @@ export function buildMasterSynthesis(params: {
     primaryXi: dm.xiYong[0] || dm.element,
   });
 
-  // v11.0 Phase 2: Deterministic 5-Voice Four-Act Narrative Dossier
+  const zipingShenfengCanon = auditZipingShenfengCanon({
+    patternName: dm.patternName,
+    dayMasterStrength: dm.strengthLabel,
+    usefulGods: dm.xiYong,
+    avoidGods: dm.jiShen,
+    monthBranch: bazi.pillars[1]?.zhi || "寅",
+    tenGodSummary: bazi.pillars.map((p) => p.tenGod).join(" "),
+  });
+  const hellenisticCanon = auditHellenisticCanon({
+    planets: natalChart.planets,
+    ascendantSign: natalChart.ascendantSign,
+    ascendantDegree: natalChart.ascendantDegree,
+  });
+
+  // v11.0 Phase 2 + v12.83 Canon-Enriched Diversity: Deterministic 5-Voice Four-Act Narrative Dossier
   const fourActNarrative = composeFourActNarrative({
+    zipingShenfengSummary: {
+      ruleIds: zipingShenfengCanon.traceableRuleIds,
+      patternName: zipingShenfengCanon.zipingPattern.patternName,
+      rescueMechanism: zipingShenfengCanon.zipingPattern.rescueMechanism,
+      syndromeName: zipingShenfengCanon.shenfengPrescription.syndromeName,
+      actionGuardrail: zipingShenfengCanon.shenfengPrescription.actionGuardrail,
+    },
+    hellenisticSummary: {
+      sectLabel: hellenisticCanon.sectLabel,
+      mutualReceptionSummary: hellenisticCanon.mutualReceptions[0]?.summary ?? null,
+      royalStarNote: hellenisticCanon.royalStarHits[0]?.summary ?? null,
+      lotPairLabel:
+        hellenisticCanon.lotOfFortuneSign && hellenisticCanon.lotOfSpiritSign
+          ? `福點落${hellenisticCanon.lotOfFortuneSign}（外在資源軸）、靈點落${hellenisticCanon.lotOfSpiritSign}（志業主導軸）`
+          : null,
+    },
     userName,
     chartSignature: `${bazi.pillars[2].ganZhi}-${bazi.pillars[1].zhi}-${natalChart.sunSign}-${humanDesign.type}-${annualGZ}`,
     primaryXi: dm.xiYong[0] || dm.element,
