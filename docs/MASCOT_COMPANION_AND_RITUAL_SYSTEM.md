@@ -75,7 +75,7 @@
 | `study-tea-cup.svg` | 汝窯清茶盞 | 成就「心緒紀錄官」、「揉毛大宗師」 |
 
 ### 3.2 語錄、笑話、時辰問候與一言籤資料庫（`src/lib/mascot/mascotCompanionBank.ts`）
-- **無厘頭冷笑話（`MASCOT_JOKES_AND_ABSURD`）**：共 **120 則**（每隻靈獸 40 則），100% 帶物種語助詞。
+- **命理冷知識與輕鬆笑話（`MASCOT_JOKES_AND_ABSURD`）**：共 **150 則**（每隻靈獸 50 則），融合東西方命理雙關與日常冷笑話，100% 帶物種語助詞。
 - **摸摸頭反應（`MASCOT_PET_REACTIONS`）**：共 **54 句**（每隻靈獸 18 句）。
 - **餵點心反應（`MASCOT_SNACK_REACTIONS`）**：共 **60 句**（每隻靈獸 20 句），對應專屬茶點名稱。
 - **每日額滿溫柔反應（`MASCOT_QUOTA_FULL_LINES`）**：共 **30 句**（3 靈獸 × 5 種互動 × 2 句），額度滿時以可愛語氣相約明日再續。

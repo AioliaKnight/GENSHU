@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.120] - 2026-12-20
+### Spirit Companion Metaphysics Trivia, Fun Facts & Jokes Expansion
+- **Expanded Dialogue & Joke Library (`src/lib/mascot/mascotCompanionBank.ts`)**: Added **+60 new Spirit Companion lines** (+30 East × West metaphysics trivia & witty daily dialogues in `MASCOT_CHAT_DIALOGUES`, bringing it to 99 total, and +30 metaphysics-themed jokes & puns in `MASCOT_JOKES_AND_ABSURD`, bringing it to 150 total) covering 立春換生肖、晚子時、土星回歸、歲差、紫微空宮與化忌、康熙筆畫本字、十九年七閏、二十四山、塔羅宮廷起源、人類圖四源流、古盧恩三組與易經二進位等趣聞，維持零繪文字與零自貼標籤規範。
+- **Docs Sync (`docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`)**: Updated internal spirit dialogue bank counts to `v12.120` (`12.1.110`).
+
 ## [v12.119] - 2026-12-20
 ### Brand Voice Independence & Frontend Meta-Label Cleanup
 - **Original Brand Voice Definitions (`docs/BRAND_VOICE_AND_TONE.md` v2.1, `BRAND_CIS.md`, `docs/MASCOT_COMPANION_AND_RITUAL_SYSTEM.md`, `docs/AI_DEVELOPER_GUIDE.md`, `docs/README.md`, `docs/BUSINESS_BLUEPRINT.md`, `docs/NARRATIVE_AND_CONFLICT_ARCHITECTURE.md`)**: Removed all third-party brand names from GENSHU's own brand voice and positioning specifications, expressing GENSHU's five-dimension tone and companion system purely in native GENSHU language and codifying the frontend "Show, Don't Tell" no-self-labeling rule.
