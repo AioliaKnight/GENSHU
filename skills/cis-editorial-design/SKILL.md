@@ -22,7 +22,7 @@ Never generate generic SaaS gradients, purple-pink neon cards, glassmorphism dro
 - **Dual Polarity Canvas**:
   - **Yang (宣紙古韻, `:root`)**: `#e3dcd0` canvas (`--bg-page`), `#f7f2e8` card (`--bg-card`), `#211e1b` pine-soot ink (`--text-main`), `#3c6e67` Ru-Ware Celadon accent (`--accent-brand`), `color-scheme: light`.
   - **Yin (松煙墨硯, `.theme-ink`)**: `#11100e` canvas, `#1b1916` card, `#f0ebe2` moonlit ivory text, `#87bcb2` mist celadon accent, `color-scheme: dark`.
-- **Flat Wabi-Sabi Depth**: `--shadow-card: none`. Express elevation exclusively via tonal paper wells (`--bg-card`, `--bg-card-elevated`, `--bg-reading-well`) and hairline borders (`--border-subtle`, `--border-strong`).
+- **Flat Wabi-Sabi Depth (CIS v6.3)**: `--shadow-card: none` and zero residual Tailwind `shadow-*` classes. Express elevation exclusively via tonal paper wells (`--bg-card`, `--bg-card-elevated`, `--bg-reading-well`) and hairline borders (`--border-subtle`, `--border-strong`).
 - **Semantic Tokens Only (Test #35)**: Never hardcode Tailwind rainbow classes (`bg-amber-*`, `text-emerald-*`, `border-rose-*`, `text-violet-*`, etc.). Use `--wuxing-*`, `tone-*`, `pill-*`, and `editorial-callout` utilities.
 - **Zero-Emoji & Zero-Jargon Copy (Tests #23, #25, #62)**:
   - Zero pictorial emojis anywhere in `src/` (astronomical symbols like `☉ ☽ ♃` and Lucide icons are permitted).
@@ -41,7 +41,7 @@ Never generate generic SaaS gradients, purple-pink neon cards, glassmorphism dro
    - All numeric readouts (scores, dates, degrees, K-line metrics) must use `tabular-nums` (`.tag-metric` or `tabular-nums`).
    - Respect `prefers-reduced-motion` (`MotionConfig reducedMotion="user"`).
    - **Zero Hidden Horizontal-Scroll Feature Menus (Test #70)**: Never hide studio menus, `role="tablist"`, or filter toolbars behind `overflow-x-auto` / `no-scrollbar`; use responsive multi-column grids (`grid-cols-2/3/4/5`) or `flex-wrap`.
-   - **CJK Classical Typography Rhythm (`sivan/heti` inspired)**: Preserve generous line-height (`leading-[1.82]`–`leading-[1.9]`), subtle letter-spacing (`tracking-[0.02em]`), and clean Song-edition reading wells for classical prose & Ten Wings passages.
+   - **CJK Classical Typography Rhythm & Floor (CIS v6.3, `sivan/heti` inspired)**: Enforce `>= 11.5px–12px` floor across all consumer pages and panels (`11px` max compact exception inside 12-palace `ZiWeiPalaceCells.tsx`); use `.editorial-prose`, `.tabular-metrics`, `.meta-dot-strip`, and `@media (pointer: coarse)` 40px touch protection from `src/app/globals.css`.
    - Zero horizontal viewport overflow on `390×844` mobile and `1440×900` desktop across all 20 canonical routes.
 
 ---

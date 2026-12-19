@@ -17,3 +17,4 @@ description: Guidelines for maintaining GENSHU's GEO AI discovery endpoints (/ll
 - Keep `src/app/manifest.ts` colors locked to `GENSHU_PALETTE.yang.canvas` and `GENSHU_PALETTE.yang.brand`.
 - Preserve `display: "standalone"` and high-frequency shortcuts (`/overview`, `/bazi`, `/ziwei`, `/tarot`, `/timing`).
 - When expanding local storage beyond `localStorage` limits (e.g. multi-year Living-Chart logs or large multi-profile archives), migrate cleanly to versioned IndexedDB (`Dexie.js`) with JSON export/import checksums.
+- **Proactive Zero-Server Retention (`v12.75`)**: Pair RFC 5545 90-day New/Full Moon & Solar Term `.ics` export (`src/lib/utils/celestialIcsExporter.ts`, surfaced in `HomeLiveSkyStrip.tsx` & `PwaNotificationCenterModal.tsx`) with PWA App Badging (`navigator.setAppBadge` / `clearAppBadge` in `public/sw.js` and `AppHomeClient.tsx`) so iOS/Android standalone users receive timely celestial nudges without server push infrastructure.

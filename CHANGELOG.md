@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.78] - 2026-12-19 (`package.json` `12.1.68`)
+
+### Docs — Full-Repository Zero Doc-Drift Synchronization (`v12.74–v12.77` & `76` DB Baseline)
+- **Evergreen Brand & Business Docs (`BRAND_CIS.md`, `docs/BUSINESS_BLUEPRINT.md`, `docs/PITCH_DECK_SCRIPT.md`, `public/pitch/index.html`)**: Eliminated all 30+ stale `69 座` / `2.52 MB / 36,843 行` / `69/69` count references across brand, business, and investor pitch materials, synchronizing them to the verified `76 座` (`2.78 MB / 41,141 行`) classical knowledge base baseline and adding the CIS v6.3 typography floor & zero-shadow addendum to `BRAND_CIS.md` (preserving all CIS v6.2 test-guarded invariants).
+- **Engineering & AI Contract Docs (`AGENTS.md`, `ARCHITECTURE.md`, `docs/README.md`, `docs/AI_DEVELOPER_GUIDE.md`)**: Logged `v12.74–v12.77` architecture milestones and single-source-of-truth entries covering `baziFiveSchoolReasoningEngine.ts` (`v2.5` export), `celestialIcsExporter.ts` (90-day `.ics` calendar), `HomeLiveSkyStrip.tsx`, PWA App Badging (`public/sw.js`), Hero LCP `loading="eager" fetchPriority="high"`, and CIS v6.3 editorial typography/touch rules.
+- **Agent Skills (`skills/cis-editorial-design/SKILL.md`, `skills/geo-mcp-and-pwa/SKILL.md`)**: Updated CIS v6.3 utility/floor specs and zero-server PWA proactive retention patterns (`.ics` + App Badging).
+
 ## [v12.77] - 2026-12-19 (`package.json` `12.1.67`)
 
 ### Changed — Product Intro, Brand Story, Privacy & Remaining 12 Studio Panels UI/UX Polish

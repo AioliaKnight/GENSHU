@@ -185,7 +185,7 @@ To support the **Unbundle (Vertical Subscription Apps) -> Rebundle (Flagship 10-
 
 ---
 
-## 8. Routing, Bundle Budgets & Frontend Performance Standards (`v12.15`, verified `v12.73`)
+## 8. Routing, Bundle Budgets & Frontend Performance Standards (`v12.15`, verified `v12.77`)
 
 All 28 public page routes (8 core/legal routes + 20 module routes generated via `src/app/[module]/page.tsx` `generateStaticParams` with `dynamicParams = false`, plus 1 permanent `308` redirect `/hd -> /humandesign` and 16 `/api/*` routes) must stay pre-rendered (`x-nextjs-prerender: 1`) and adhere to the following engineering guardrails:
 
@@ -204,8 +204,12 @@ All 28 public page routes (8 core/legal routes + 20 module routes generated via 
 
 ### D. Image & Asset Hygiene
 - **Prefer `next/image`** for new high-resolution artwork (`next.config.ts` already enables `["image/avif", "image/webp"]`).
-- **Mandatory `loading="lazy" decoding="async"`**: Every non-hero `<img>` tag across `src/components/` MUST include `loading="lazy"` and `decoding="async"` so large Tarot JPGs (`260–407 KB`) and mascot sprites never contend with initial paint. Keep new static assets under `120 KB` (WebP/AVIF preferred).
+- **Mandatory `loading="lazy" decoding="async"`**: Above-the-fold Hero `<img>` visuals (such as `/` armillary day/night art) should use `loading="eager" fetchPriority="high" decoding="async"` for LCP, while every non-hero `<img>` tag across `src/components/` MUST include `loading="lazy"` and `decoding="async"` so large Tarot JPGs (`260–407 KB`) and mascot sprites never contend with initial paint. Keep new static assets under `120 KB` (WebP/AVIF preferred).
 
 ### E. Perceived Speed & iOS 26 Safari Fixed-Dock Discipline
 - **Opening Ritual Cap**: `MobileSplashLoader` first-session animation must stay `<= 500ms` before fade-out (`<= 800ms` total) and remain strictly non-blocking for SSR and repeat pageviews.
 - **iOS 26 Safari Liquid Glass Compatibility**: Mobile bottom navigation docks (`MobileBottomNav`, `LandingPageClient` CTA bar) must render as `document.body`-portaled CIS v6.2 floating Song capsules (`rounded-2xl`, `inset-x-2.5/3`) without `backdrop-blur-xl` or `transition-transform` compositing locks, and `html` must never carry `overflow-x: clip` (keep `overflow-x: clip` on `body` only).
+
+### F. CIS v6.3 Typography Floor, Editorial Primitives & Zero-Shadow Hygiene (`v12.76–v12.77`)
+- **Typography Floor**: Do not introduce `text-[8px]`–`text-[10.5px]` in consumer pages or panels; keep labels/captions at `>= 11.5px` (`text-[11.5px]` / `text-xs`), with `11px` allowed strictly inside the compact 12-palace grid (`ZiWeiPalaceCells.tsx`).
+- **Shared Utilities (`src/app/globals.css`)**: Use `.editorial-prose` for long-form copy, `.tabular-metrics` for numeric readouts, `.meta-dot-strip` for dot-separated metadata, and rely on `@media (pointer: coarse)` 40px touch ergonomics without adding residual `shadow-*` utility classes.
