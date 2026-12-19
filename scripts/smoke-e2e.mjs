@@ -316,7 +316,7 @@ async function runInteractiveFlows(browser, baseUrl) {
     for (const [labelRe, expectedPath] of [
       [/八字/, "/bazi"],
       [/紫微/, "/ziwei"],
-      [/合盤/, "/compat"],
+      [/雙人合盤/, "/compat"],
     ]) {
       await nav.getByRole("button", { name: labelRe }).first().click();
       await page.waitForTimeout(450);
@@ -349,7 +349,7 @@ async function runInteractiveFlows(browser, baseUrl) {
   // Flow 4: Tarot Interactive Ritual Launch on /tarot
   await runFlow("Flow 4: Tarot Interactive Draw Ritual (/tarot)", async (page) => {
     await page.goto(`${baseUrl}/tarot`, { waitUntil: "networkidle", timeout: 30000 });
-    const drawBtn = page.getByRole("button", { name: /洗牌・展開扇形牌陣/ }).first();
+    const drawBtn = page.getByRole("button", { name: /開始洗牌|洗牌・展開扇形牌陣/ }).first();
     await drawBtn.waitFor({ state: "visible", timeout: 8000 });
     await drawBtn.click();
     await page.waitForTimeout(500);

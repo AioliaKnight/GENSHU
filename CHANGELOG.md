@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.133] — 2026-12-20
+### Fixed
+- **Playwright E2E Smoke Suite (`scripts/smoke-e2e.mjs`)**:
+  - **Flow 2**: Targeted `/雙人合盤/` instead of broad `/合盤/` so Playwright clicks the `/compat` navigation item instead of the collapsible `運勢曲線・合盤與空間` group header.
+  - **Flow 4**: Updated the Tarot ritual button matcher to `/開始洗牌|洗牌・展開扇形牌陣/` to match the simplified `開始洗牌（抽 N 張）` CTA, bringing `npm run test:e2e` to 71/71 passing.
+
 ## [v12.132] — 2026-12-20
 ### Added
 - **Tarot Major Arcana Complete (22/22, 23/78 Total)**: Remastered `public/tarot/major-21.jpg` (The World / 世界, `671×1000` progressive JPEG) in faithful 1-to-1 1909 Rider-Waite-Smith elements, colors, and antique watercolor linework matching `major-1`–`major-20`.
