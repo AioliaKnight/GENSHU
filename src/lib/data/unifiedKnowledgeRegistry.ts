@@ -71,6 +71,8 @@ import {
   DALIUREN_9_METHODS_DB,
 } from "./daliurenCanonDB";
 import { VIMSHOTTARI_9_DASHAS_DB } from "./vedicDasha9DB";
+import { VEDIC_CLASSICAL_YOGAS_22_DB } from "./vedicClassicalYogasDB";
+import { ZIWEI_DUAL_STAR_24_DB } from "./ziweiDualStar24DB";
 import { VEDIC_NAVAMSHA_12_DB, VEDIC_SADE_SATI_PHASES_DB, VEDIC_TITHI_30_DB, VEDIC_YOGA_27_DB } from "./vedicPanchangDB";
 import { TWELVE_LIFE_STAGES_DB } from "./baziTwelveStagesDB";
 import { ZIWEI_CLASSICS_36_DB } from "./ziweiClassicsCanonDB";
@@ -231,7 +233,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
     },
     {
       key: "ziwei",
-      label: "紫微星曜・38 雜曜 × 48 十二神煞・《骨髓賦／天紀》36條原典 × 北派飛星四化48條",
+      label: "紫微星曜・38 雜曜 × 48 十二神煞・《骨髓賦／天紀》36條 × 《諸星問答論》24雙星 × 飛星四化48條",
       count:
         Object.keys(ZIWEI_STARS_DB).length +
         Object.keys(ZIWEI_ADJECTIVE_STARS_38_DB).length +
@@ -241,7 +243,8 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         Object.keys(ZIWEI_SUIQIAN_12_DB).length +
         ZIWEI_PATTERNS_DB.length +
         ZIWEI_CLASSICS_36_DB.length +
-        Object.keys(ZIWEI_SIHUA_48_DB).length,
+        Object.keys(ZIWEI_SIHUA_48_DB).length +
+        ZIWEI_DUAL_STAR_24_DB.length,
       domain: "紫微古賦",
     },
     {
@@ -257,8 +260,8 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
     },
     {
       key: "nakshatra27",
-      label: "印度吠陀占星 27 月宿 Nakshatra × 9 星 120 年維姆肖塔里大運",
-      count: VEDIC_NAKSHATRAS_27_DB.length + VIMSHOTTARI_9_DASHAS_DB.length,
+      label: "印度吠陀占星 27 月宿 Nakshatra × 9 星大運 × 《BPHS》22 古典瑜伽格局",
+      count: VEDIC_NAKSHATRAS_27_DB.length + VIMSHOTTARI_9_DASHAS_DB.length + VEDIC_CLASSICAL_YOGAS_22_DB.length,
       domain: "印度占星",
     },
     {
@@ -1182,6 +1185,49 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         subtitle: `${star.signLabel} · ${star.planetaryNature}`,
         snippet: `${star.gift} ${star.ethicalTest}`,
         targetTab: "numhd",
+      });
+    }
+  }
+
+  for (const ds of ZIWEI_DUAL_STAR_24_DB) {
+    if (
+      ds.ruleId.toLowerCase().includes(q) ||
+      ds.pairKey.includes(q) ||
+      ds.patternName.includes(q) ||
+      ds.classicalQuote.includes(q) ||
+      ds.chemistry.includes(q) ||
+      q.includes("雙星") ||
+      q.includes("諸星問答")
+    ) {
+      hits.push({
+        id: `zwds-${ds.ruleId}`,
+        source: `《紫微全書・諸星問答論》${ds.ruleId}`,
+        title: `${ds.pairKey}（${ds.palaceBranches}宮）· ${ds.patternName}`,
+        subtitle: ds.classicalQuote,
+        snippet: `${ds.chemistry} ${ds.modernGuidance}`,
+        targetTab: "ziwei",
+      });
+    }
+  }
+
+  for (const vy of VEDIC_CLASSICAL_YOGAS_22_DB) {
+    if (
+      vy.ruleId.toLowerCase().includes(q) ||
+      vy.nameZh.toLowerCase().includes(q) ||
+      vy.nameEn.toLowerCase().includes(q) ||
+      vy.classicalQuote.includes(q) ||
+      vy.formationFormula.includes(q) ||
+      q.includes("吠陀") ||
+      q.includes("瑜伽格") ||
+      q.includes("bphs")
+    ) {
+      hits.push({
+        id: `jyoga-${vy.ruleId}`,
+        source: `印度吠陀《BPHS》${vy.ruleId}`,
+        title: `${vy.nameZh} · ${vy.category}`,
+        subtitle: vy.formationFormula,
+        snippet: `${vy.classicalQuote} ${vy.modernGuidance}`,
+        targetTab: "cycles",
       });
     }
   }

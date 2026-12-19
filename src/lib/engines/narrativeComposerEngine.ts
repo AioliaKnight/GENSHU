@@ -109,6 +109,16 @@ export function composeFourActNarrative(params: {
     royalStarNote: string | null;
     lotPairLabel: string | null;
   };
+  ziweiDualSummary?: {
+    palaceName: string;
+    pairKey: string;
+    patternName: string;
+    modernGuidance: string;
+  } | null;
+  vedicYogaSummary?: {
+    topYogaNames: string[];
+    highlightGuidance: string | null;
+  } | null;
 }): FourActNarrativeDossier {
   const seed = computeChartNarrativeSeed(params.chartSignature);
   const tracker = createMotifTracker();
@@ -217,6 +227,18 @@ export function composeFourActNarrative(params: {
     if (westBits.length > 0) {
       dynamicCanonFragments.push(`西方希臘化原典印證：${westBits.slice(0, 2).join("；")}。`);
     }
+  }
+  if (params.ziweiDualSummary) {
+    const zd = params.ziweiDualSummary;
+    dynamicCanonFragments.push(
+      `《紫微全書・諸星問答論》雙星對帳：${zd.palaceName}見「${zd.pairKey}（${zd.patternName}）」，${zd.modernGuidance}`
+    );
+  }
+  if (params.vedicYogaSummary && params.vedicYogaSummary.topYogaNames.length > 0) {
+    const vy = params.vedicYogaSummary;
+    dynamicCanonFragments.push(
+      `印度吠陀《BPHS》恆星制格局印證：本命觸發「${vy.topYogaNames.slice(0, 2).join("、")}」${vy.highlightGuidance ? `，${vy.highlightGuidance}` : "。"}`
+    );
   }
   const enrichedFootnote =
     dynamicCanonFragments.length > 0

@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.85] - 2026-12-19 (`package.json` `12.1.75`)
+### Added — 紫微 24 雙星同宮原典庫 × 印度吠陀 22 大《BPHS》古典格局庫與全專案實戰接入
+- **新增 `src/lib/data/ziweiDualStar24DB.ts`（第 79 套古典資料庫）**：完整建置《紫微斗數全書・諸星問答論》全部 **24 組固定雙星同宮配對**（`ZWDS-01`–`ZWDS-24`，涵蓋紫微／天機／太陽／武曲／天同／廉貞六大星系），並提供決定性全盤稽核函式 `auditZiweiDualStars()`，自動掃描十二宮雙星並於 `ZiWeiClassicsAndSiHuaSection.tsx` 推出「全盤雙星同宮專席」（含一鍵定位宮位、原典口訣、雙星化學與四化引動）。
+- **新增 `src/lib/data/vedicClassicalYogasDB.ts`（第 80 套古典資料庫）**：依據《Brihat Parashara Hora Shastra (BPHS)》與《Phaladeepika》建置 **22 大古典吠陀瑜伽格局**（`JYOGA-01`–`JYOGA-22`），全面升級 `vedicYogaAndCompatEngine.ts`（補齊落陷翻轉王格 `Neecha Bhanga`、逆轉勝三格 `Harsha/Sarala/Vimala`、月輪四格 `Sunapha/Anapha/Durudhara/Kemadruma`、`Adhi`、`Amala`、`Parivartana`、`Saraswati`），即時同步至占星面板與 AI 命盤匯出包。
+- **敘事多樣性與全域檢索同步**：將紫微雙星同宮與吠陀《BPHS》格局接入 `narrativeComposerEngine.ts` 與 `overallSynthesisEngine.ts` 四幕合參敘事，並於 `unifiedKnowledgeRegistry.ts` 新增全數 **46 條**可搜尋條目（總庫擴增至 **80 套古典資料庫**）。
+
 ## [v12.84] - 2026-12-19 (`package.json` `12.1.74`)
 
 ### Added — Full Classical Completeness Expansion & Global Glossary Search Indexing (+52 Canons)

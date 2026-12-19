@@ -20,6 +20,8 @@ import { buildSchoolConflictReport } from "./schoolConflictGraphEngine";
 import { composeFourActNarrative } from "./narrativeComposerEngine";
 import { auditZipingShenfengCanon } from "../data/baziZipingShenfengCanonDB";
 import { auditHellenisticCanon } from "../data/astroHellenisticCanonDB";
+import { auditZiweiDualStars } from "../data/ziweiDualStar24DB";
+import { detectVedicYogas } from "./vedicYogaAndCompatEngine";
 import {
   analyzeBaziBranchInteractions,
   computeTransitNatalCollisions,
@@ -1193,9 +1195,27 @@ export function buildMasterSynthesis(params: {
     ascendantSign: natalChart.ascendantSign,
     ascendantDegree: natalChart.ascendantDegree,
   });
+  const ziweiDualAudit = auditZiweiDualStars(ziwei.palaces);
+  const leadDualHit = ziweiDualAudit.lifePalaceDual ?? ziweiDualAudit.careerOrWealthDual;
+  const vedicYogaAudit = detectVedicYogas(natalChart);
 
-  // v11.0 Phase 2 + v12.83 Canon-Enriched Diversity: Deterministic 5-Voice Four-Act Narrative Dossier
+  // v11.0 Phase 2 + v12.85 Canon-Enriched Diversity: Deterministic 5-Voice Four-Act Narrative Dossier
   const fourActNarrative = composeFourActNarrative({
+    ziweiDualSummary: leadDualHit
+      ? {
+          palaceName: leadDualHit.palaceName,
+          pairKey: leadDualHit.canon.pairKey,
+          patternName: leadDualHit.canon.patternName,
+          modernGuidance: leadDualHit.canon.modernGuidance,
+        }
+      : null,
+    vedicYogaSummary:
+      vedicYogaAudit.yogas.length > 0
+        ? {
+            topYogaNames: vedicYogaAudit.yogas.slice(0, 3).map((y) => y.nameZh.split("（")[0]),
+            highlightGuidance: vedicYogaAudit.yogas[0]?.modernInterpretation ?? null,
+          }
+        : null,
     zipingShenfengSummary: {
       ruleIds: zipingShenfengCanon.traceableRuleIds,
       patternName: zipingShenfengCanon.zipingPattern.patternName,

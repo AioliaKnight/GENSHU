@@ -7,6 +7,7 @@ import type { PlanTier } from "@/lib/entitlements";
 import { PaywallGate } from "@/components/common/PaywallGate";
 import { MotionStaggerGrid, MotionStaggerItem } from "@/components/common/MotionPrimitives";
 import { matchZiWeiClassicalVerses } from "@/lib/data/ziweiClassicsCanonDB";
+import { auditZiweiDualStars } from "@/lib/data/ziweiDualStar24DB";
 import { computeZiWeiFlyingSiHua } from "@/lib/data/ziweiSiHuaFeiXingDB";
 import { buildZiWeiSixDomainsV2 } from "@/lib/data/ziweiSixDomainsDB";
 import {
@@ -48,6 +49,9 @@ export function ZiWeiClassicsAndSiHuaSection({
 
   // Matched Classical Verses (《全書・骨髓賦／太微賦》× 倪海廈《天紀》)
   const canonMatch = useMemo(() => matchZiWeiClassicalVerses(ziwei.palaces), [ziwei.palaces]);
+
+  // Full-Chart 24 Classical Dual-Star Conjunction Audit (《紫微斗數全書・諸星問答論》)
+  const dualStarAudit = useMemo(() => auditZiweiDualStars(ziwei.palaces), [ziwei.palaces]);
 
   // Full-Chart 38 Adjective Stars & Original Palace Atlas
   const chartAdjOverview = useMemo(
@@ -733,6 +737,66 @@ export function ZiWeiClassicsAndSiHuaSection({
             <p className="text-xs text-[var(--text-muted)] py-4 text-center">
               此分類暫無命中原典，請切換「全部」檢視完整命中古賦。
             </p>
+          )}
+
+          {/* Full-Chart 24 Classical Dual-Star Conjunction Audit (《諸星問答論》) */}
+          {dualStarAudit.allHits.length > 0 && (
+            <div className="pt-3 space-y-3 border-t border-[var(--border-subtle)]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                    《紫微斗數全書・諸星問答論》全盤雙星同宮專席
+                  </h4>
+                  <p className="text-xs text-[var(--text-muted)] mt-0.5 leading-relaxed">
+                    {dualStarAudit.summary}
+                  </p>
+                </div>
+                <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full pill-indigo font-bold">
+                  命中 {dualStarAudit.totalHits} 組雙星（核心六宮 {dualStarAudit.coreHits.length} 組）
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {dualStarAudit.allHits.map((hit) => (
+                  <article
+                    key={`${hit.palaceIdx}-${hit.canon.ruleId}`}
+                    className="surface-card rounded-xl p-4 border border-[var(--border-subtle)] space-y-2"
+                  >
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-serif-editorial font-bold text-sm text-[var(--text-main)]">
+                          {hit.palaceName}（{hit.palaceStem}{hit.palaceBranch}）· {hit.canon.pairKey}
+                        </span>
+                        <span className="text-[11px] px-2 py-0.5 rounded-full pill-gold font-bold">
+                          {hit.canon.patternName}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onJumpToPalaceAndFocus(hit.palaceIdx)}
+                        className="text-[11px] px-2 py-0.5 rounded-md border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer transition-colors"
+                      >
+                        定位宮位
+                      </button>
+                    </div>
+                    <blockquote className="text-xs px-3 py-1.5 rounded-lg surface-elevated border-l-3 border-[var(--accent-gold)] text-[var(--text-main)]/95">
+                      「{hit.canon.classicalQuote}」
+                    </blockquote>
+                    <p className="text-xs leading-relaxed text-[var(--text-main)]/90">
+                      <strong className="tone-indigo">雙星化學：</strong>
+                      {hit.canon.chemistry}
+                    </p>
+                    <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                      <strong className="tone-gold">四化引動：</strong>
+                      {hit.canon.sihuaTrigger}
+                    </p>
+                    <div className="text-[11.5px] px-3 py-2 rounded-lg surface-elevated leading-relaxed">
+                      <strong className="tone-jade">▸ 現代落地：</strong>
+                      {hit.canon.modernGuidance}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
           )}
         </div>
       )}

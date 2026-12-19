@@ -84,3 +84,5 @@ export * as SanmingRishi120DB from "./sanmingRishi120DB";
 export * as WuxingDeepDB from "./wuxingDeepDB";
 export * as ZiweiClassicsCanonDB from "./ziweiClassicsCanonDB";
 export * as ZiweiSiHuaFeiXingDB from "./ziweiSiHuaFeiXingDB";
+export * from "./ziweiDualStar24DB";
+export * from "./vedicClassicalYogasDB";

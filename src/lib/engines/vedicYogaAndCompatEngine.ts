@@ -1,6 +1,7 @@
 import * as Astronomy from "astronomy-engine";
 import type { NatalChartResult } from "../types";
 import { norm360 } from "../utils/astroCore";
+import { VEDIC_YOGA_BY_ID, type VedicYogaCategory } from "../data/vedicClassicalYogasDB";
 
 /**
  * Vedic Jyotish Classical Yogas & 36-Point Ashtakoota Guna Milan Engine
@@ -11,7 +12,7 @@ export interface VedicYogaMatch {
   id: string;
   nameZh: string;
   sanskrit: string;
-  category: "王者權勢" | "財富豐饒" | "偉人格局" | "智慧名望";
+  category: VedicYogaCategory;
   involvedPlanets: string[];
   classicalRule: string;
   modernInterpretation: string;
@@ -65,6 +66,26 @@ const OWN_SIGNS: Record<string, number[]> = {
   jupiter: [8, 11],
   venus: [1, 6],
   saturn: [9, 10],
+};
+
+const DEBIL_SIGN: Record<string, number> = {
+  sun: 6,
+  moon: 7,
+  mars: 3,
+  mercury: 11,
+  jupiter: 9,
+  venus: 5,
+  saturn: 0,
+};
+
+const PLANET_ZH_MAP: Record<string, string> = {
+  sun: "太陽",
+  moon: "月亮",
+  mars: "火星",
+  mercury: "水星",
+  jupiter: "木星",
+  venus: "金星",
+  saturn: "土星",
 };
 
 const EXALT_SIGN: Record<string, number> = {
@@ -322,6 +343,207 @@ export function detectVedicYogas(
         break;
       }
     }
+  }
+
+  // 7. Neecha Bhanga Rajayoga (落陷翻轉王格)
+  const sevenClassic = ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn"] as const;
+  for (const pKey of sevenClassic) {
+    const sIdx = planetSign[pKey];
+    if (sIdx !== undefined && DEBIL_SIGN[pKey] === sIdx) {
+      const dispositor = RASHI_LORD[sIdx];
+      const exaltLordInThatSign = Object.entries(EXALT_SIGN).find(([, sign]) => sign === sIdx)?.[0];
+      const dispFromLagna = planetHouse[dispositor];
+      const dispFromMoon =
+        planetSign.moon !== undefined && planetSign[dispositor] !== undefined
+          ? houseOffset(planetSign.moon, planetSign[dispositor])
+          : undefined;
+      const exFromLagna = exaltLordInThatSign ? planetHouse[exaltLordInThatSign] : undefined;
+      if (
+        (dispFromLagna !== undefined && isKendra(dispFromLagna)) ||
+        (dispFromMoon !== undefined && isKendra(dispFromMoon)) ||
+        (exFromLagna !== undefined && isKendra(exFromLagna))
+      ) {
+        const canon = VEDIC_YOGA_BY_ID["neecha-bhanga"];
+        yogas.push({
+          id: `neecha-bhanga-${pKey}`,
+          nameZh: canon.nameZh,
+          sanskrit: canon.sanskrit,
+          category: canon.category,
+          involvedPlanets: [PLANET_ZH_MAP[pKey], PLANET_ZH_MAP[dispositor] || dispositor],
+          classicalRule: `${PLANET_ZH_MAP[pKey]}落失勢${RASHI_NAMES[sIdx]}，但其救應主星居角宮（Kendra）解陷翻轉。`,
+          modernInterpretation: canon.modernGuidance,
+        });
+        break;
+      }
+    }
+  }
+
+  // 8. Vipareeta Rajayogas: Harsha (6th), Sarala (8th), Vimala (12th)
+  const dusthanaHouses = new Set([6, 8, 12]);
+  const vipChecks: Array<{ house: number; id: string; label: string }> = [
+    { house: 6, id: "vipareeta-harsha", label: "第 6 宮主" },
+    { house: 8, id: "vipareeta-sarala", label: "第 8 宮主" },
+    { house: 12, id: "vipareeta-vimala", label: "第 12 宮主" },
+  ];
+  for (const vc of vipChecks) {
+    const lord = RASHI_LORD[(lagnaSign + vc.house - 1) % 12];
+    const lordHouse = planetHouse[lord];
+    if (lordHouse !== undefined && dusthanaHouses.has(lordHouse)) {
+      const canon = VEDIC_YOGA_BY_ID[vc.id];
+      yogas.push({
+        id: vc.id,
+        nameZh: canon.nameZh,
+        sanskrit: canon.sanskrit,
+        category: canon.category,
+        involvedPlanets: [PLANET_ZH_MAP[lord] || lord],
+        classicalRule: `${vc.label}（${PLANET_ZH_MAP[lord] || lord}）落於上升起算第 ${lordHouse} 宮，成凶宮反轉王格。`,
+        modernInterpretation: canon.modernGuidance,
+      });
+    }
+  }
+
+  // 9. Lunar Flanking Yogas: Durudhara / Sunapha / Anapha / Kemadruma
+  if (planetSign.moon !== undefined) {
+    const nonSunLunar = ["mars", "mercury", "jupiter", "venus", "saturn"] as const;
+    const in2ndFromMoon = nonSunLunar.filter(
+      (k) => planetSign[k] !== undefined && houseOffset(planetSign.moon, planetSign[k]) === 2
+    );
+    const in12thFromMoon = nonSunLunar.filter(
+      (k) => planetSign[k] !== undefined && houseOffset(planetSign.moon, planetSign[k]) === 12
+    );
+    if (in2ndFromMoon.length > 0 && in12thFromMoon.length > 0) {
+      const canon = VEDIC_YOGA_BY_ID["durudhara"];
+      yogas.push({
+        id: "durudhara",
+        nameZh: canon.nameZh,
+        sanskrit: canon.sanskrit,
+        category: canon.category,
+        involvedPlanets: ["月亮", ...[...in2ndFromMoon, ...in12thFromMoon].map((k) => PLANET_ZH_MAP[k])],
+        classicalRule: `月亮第 2 宮有${in2ndFromMoon.map((k) => PLANET_ZH_MAP[k]).join("、")}，第 12 宮有${in12thFromMoon.map((k) => PLANET_ZH_MAP[k]).join("、")}雙翼夾護。`,
+        modernInterpretation: canon.modernGuidance,
+      });
+    } else if (in2ndFromMoon.length > 0) {
+      const canon = VEDIC_YOGA_BY_ID["sunapha"];
+      yogas.push({
+        id: "sunapha",
+        nameZh: canon.nameZh,
+        sanskrit: canon.sanskrit,
+        category: canon.category,
+        involvedPlanets: ["月亮", ...in2ndFromMoon.map((k) => PLANET_ZH_MAP[k])],
+        classicalRule: `月亮起算第 2 財宮有${in2ndFromMoon.map((k) => PLANET_ZH_MAP[k]).join("、")}駐守。`,
+        modernInterpretation: canon.modernGuidance,
+      });
+    } else if (in12thFromMoon.length > 0) {
+      const canon = VEDIC_YOGA_BY_ID["anapha"];
+      yogas.push({
+        id: "anapha",
+        nameZh: canon.nameZh,
+        sanskrit: canon.sanskrit,
+        category: canon.category,
+        involvedPlanets: ["月亮", ...in12thFromMoon.map((k) => PLANET_ZH_MAP[k])],
+        classicalRule: `月亮起算第 12 宮有${in12thFromMoon.map((k) => PLANET_ZH_MAP[k]).join("、")}前衛護持。`,
+        modernInterpretation: canon.modernGuidance,
+      });
+    } else {
+      const canon = VEDIC_YOGA_BY_ID["kemadruma"];
+      const hasKendraRescue = nonSunLunar.some(
+        (k) => planetHouse[k] !== undefined && isKendra(planetHouse[k])
+      );
+      yogas.push({
+        id: "kemadruma",
+        nameZh: hasKendraRescue ? "孤月獨立格（角宮得救）" : canon.nameZh,
+        sanskrit: canon.sanskrit,
+        category: canon.category,
+        involvedPlanets: ["月亮"],
+        classicalRule: hasKendraRescue
+          ? "月亮前後兩宮無實體行星，但上升角宮有行星形成 Kemadruma Bhanga 解救。"
+          : "月亮起算第 2 與第 12 宮皆無非太陽實體行星駐守。",
+        modernInterpretation: canon.modernGuidance,
+      });
+    }
+
+    // 10. Adhi Yoga (Benefics Jupiter/Venus/Mercury in 6, 7, 8 from Moon)
+    const adhiBenefics = (["jupiter", "venus", "mercury"] as const).filter((k) => {
+      if (planetSign[k] === undefined) return false;
+      const h = houseOffset(planetSign.moon, planetSign[k]);
+      return h === 6 || h === 7 || h === 8;
+    });
+    if (adhiBenefics.length >= 2) {
+      const canon = VEDIC_YOGA_BY_ID["adhi-yoga"];
+      yogas.push({
+        id: "adhi-yoga",
+        nameZh: canon.nameZh,
+        sanskrit: canon.sanskrit,
+        category: canon.category,
+        involvedPlanets: ["月亮", ...adhiBenefics.map((k) => PLANET_ZH_MAP[k])],
+        classicalRule: `天然吉星（${adhiBenefics.map((k) => PLANET_ZH_MAP[k]).join("、")}）群聚於月亮起算第 6/7/8 宮。`,
+        modernInterpretation: canon.modernGuidance,
+      });
+    }
+  }
+
+  // 11. Amala Yoga (Pure natural benefic in 10th from Lagna)
+  const benefics = ["jupiter", "venus", "mercury"] as const;
+  const malefics = ["mars", "saturn", "sun"] as const;
+  const tenthBenefics = benefics.filter((k) => planetHouse[k] === 10);
+  const tenthMalefics = malefics.filter((k) => planetHouse[k] === 10);
+  if (tenthBenefics.length > 0 && tenthMalefics.length === 0) {
+    const canon = VEDIC_YOGA_BY_ID["amala-yoga"];
+    yogas.push({
+      id: "amala-yoga",
+      nameZh: canon.nameZh,
+      sanskrit: canon.sanskrit,
+      category: canon.category,
+      involvedPlanets: tenthBenefics.map((k) => PLANET_ZH_MAP[k]),
+      classicalRule: `上升第 10 官祿宮僅見天然吉星（${tenthBenefics.map((k) => PLANET_ZH_MAP[k]).join("、")}）純淨駐守。`,
+      modernInterpretation: canon.modernGuidance,
+    });
+  }
+
+  // 12. Parivartana Yoga (Mutual Sign Exchange between two classical planets)
+  let parivartanaFound = false;
+  for (let i = 0; i < sevenClassic.length && !parivartanaFound; i++) {
+    for (let j = i + 1; j < sevenClassic.length && !parivartanaFound; j++) {
+      const a = sevenClassic[i];
+      const b = sevenClassic[j];
+      const sa = planetSign[a];
+      const sb = planetSign[b];
+      if (sa !== undefined && sb !== undefined && sa !== sb && RASHI_LORD[sa] === b && RASHI_LORD[sb] === a) {
+        const canon = VEDIC_YOGA_BY_ID["parivartana"];
+        yogas.push({
+          id: `parivartana-${a}-${b}`,
+          nameZh: canon.nameZh,
+          sanskrit: canon.sanskrit,
+          category: canon.category,
+          involvedPlanets: [PLANET_ZH_MAP[a], PLANET_ZH_MAP[b]],
+          classicalRule: `${PLANET_ZH_MAP[a]}（落${RASHI_NAMES[sa]}）與${PLANET_ZH_MAP[b]}（落${RASHI_NAMES[sb]}）形成恆星制宮主互容共振。`,
+          modernInterpretation: canon.modernGuidance,
+        });
+        parivartanaFound = true;
+      }
+    }
+  }
+
+  // 13. Saraswati Yoga (Jupiter, Venus, Mercury all in 1/2/4/5/7/9/10)
+  const saraswatiHouses = new Set([1, 2, 4, 5, 7, 9, 10]);
+  if (
+    planetHouse.jupiter !== undefined &&
+    planetHouse.venus !== undefined &&
+    planetHouse.mercury !== undefined &&
+    saraswatiHouses.has(planetHouse.jupiter) &&
+    saraswatiHouses.has(planetHouse.venus) &&
+    saraswatiHouses.has(planetHouse.mercury)
+  ) {
+    const canon = VEDIC_YOGA_BY_ID["saraswati"];
+    yogas.push({
+      id: "saraswati",
+      nameZh: canon.nameZh,
+      sanskrit: canon.sanskrit,
+      category: canon.category,
+      involvedPlanets: ["木星", "金星", "水星"],
+      classicalRule: `木星（${planetHouse.jupiter}宮）、金星（${planetHouse.venus}宮）、水星（${planetHouse.mercury}宮）全數落入角宮、三方或言辭財帛宮。`,
+      modernInterpretation: canon.modernGuidance,
+    });
   }
 
   const siderealLagnaSign = RASHI_NAMES[lagnaSign];
