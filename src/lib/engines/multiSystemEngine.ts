@@ -198,7 +198,8 @@ export function runUnifiedAnalysis(input: BirthInput): UnifiedAnalysisResponse {
     const match = baziMonthScoreMap.get(mf.ganZhi);
     return match === undefined || match === mf.score;
   });
-  // Verify Master Radar axes stay aligned with Cross-Verification weightedScore (<= 2 pt tolerance)
+  // Verify Master Radar axes stay aligned with Cross-Verification weightedScore (accounting for v12.39 Day-Master damping on career axis)
+  const pacingCal = masterSynthesis.plainLanguageDigest?.pacingCalibration;
   const radarSynced = masterSynthesis.radarAxes.every((ax) => {
     const dimMap: Record<string, CrossVerificationItem["dimension"]> = {
       foundation: "天賦決策",
@@ -209,7 +210,13 @@ export function runUnifiedAnalysis(input: BirthInput): UnifiedAnalysisResponse {
       timing: "流年轉折",
     };
     const matchedDim = crossVerification.dimensions.find((d) => d.dimension === dimMap[ax.key]);
-    return !matchedDim || Math.abs(ax.score - (matchedDim.weightedScore ?? ax.score)) <= 2;
+    if (!matchedDim) return true;
+    const baseScore = matchedDim.weightedScore ?? ax.score;
+    const expectedScore =
+      ax.key === "career" && pacingCal?.isDamped
+        ? Math.round(baseScore * (0.55 + 0.45 * pacingCal.dampingFactor))
+        : baseScore;
+    return Math.abs(ax.score - expectedScore) <= 2;
   });
 
   // Verify Nameology scoreBreakdown sums transparently to baziMatchScore (within clamp bounds 30..98)

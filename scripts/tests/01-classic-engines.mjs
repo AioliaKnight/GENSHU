@@ -1148,11 +1148,11 @@ export async function run(ctx) {
     // BaziQA SRP 3-Tier Conflict Severity Grading assertions
     const mitigatedClash = dualReport.tensions.find((t) => t.kind === "六沖");
     assert.ok(mitigatedClash && mitigatedClash.severityLevel <= 2, "Harmony-mitigated clash must not escalate to Level 3 when mitigated");
-    const severeReport = analyzeBaziBranchInteractions(["子", "午", "寅", "辰"]); // adjacent unmitigated 子午六沖
+    const severeReport = analyzeBaziBranchInteractions(["巳", "亥", "子", "辰"]); // adjacent unmitigated 巳亥六沖 (zero 巳/亥 harmonies or extra tensions)
     const severeClash = severeReport.tensions.find((t) => t.kind === "六沖");
     assert.equal(severeClash?.severityLevel, 3, "Adjacent unmitigated 六沖 must grade as Level 3 (嚴重無解)");
     assert.equal(severeReport.severitySummary.maxLevel, 3);
-    const distantReport = analyzeBaziBranchInteractions(["子", "寅", "午", "辰"]); // non-adjacent unmitigated 子午遙沖
+    const distantReport = analyzeBaziBranchInteractions(["巳", "子", "亥", "辰"]); // non-adjacent unmitigated 巳亥遙沖 (zero 巳/亥 harmonies or extra tensions)
     const distantClash = distantReport.tensions.find((t) => t.kind === "六沖");
     assert.equal(distantClash?.severityLevel, 2, "Non-adjacent unmitigated 六沖 (遙沖) must grade as Level 2 (中度半損)");
     // arXiv:2611.13597v2 Sexagenary Day Pillar anchors & BaziQA 2026 Transit×Natal collision verification
@@ -2039,11 +2039,11 @@ export async function run(ctx) {
     assert.deepEqual(unkNoon.elements, unkMidnight.elements, "Placeholder time must not affect unknownTime WuXing");
     assert.equal(unkNoon.dayMaster.strengthScore, unkMidnight.dayMaster.strengthScore, "Placeholder time must not affect unknownTime strengthScore");
 
-    // 4. Winter-born strong Metal prioritizes Fire (climate warm-up) over already-abundant Water
+    // 4. Winter-born strong Metal prioritizes Fire (climate warm-up) over already-abundant Water (22:20 Hai-hour stays on 1995-01-10 Xin-Chou under Sect 1 late-Zi)
     const winterMetal = calculateBazi({
       name: "水冷金寒",
       date: "1995-01-10",
-      time: "23:20",
+      time: "22:20",
       gender: "male",
       longitude: 121.5,
       timezoneOffset: 8,
