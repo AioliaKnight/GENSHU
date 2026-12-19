@@ -3064,3 +3064,54 @@ body {
     padding-right: 1rem;
   }
 }
+
+/* v12.109 Song-Kiln Five-Element Kinetic Observatory Animations */
+@keyframes wuxing-orbit-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes wuxing-orbit-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+@keyframes wuxing-dash-flow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes wuxing-glaze-sheen {
+  0% { transform: translateX(-110%); opacity: 0; }
+  35% { opacity: 0.42; }
+  100% { transform: translateX(130%); opacity: 0; }
+}
+@keyframes wuxing-dot-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.38); opacity: 1; }
+}
+.wuxing-orbit-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wuxing-orbit-slow 72s linear infinite;
+}
+.wuxing-orbit-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wuxing-orbit-reverse 96s linear infinite;
+}
+.wuxing-dash-flow {
+  animation: wuxing-dash-flow 1.8s linear infinite;
+}
+.wuxing-glaze-sheen {
+  animation: wuxing-glaze-sheen 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.wuxing-dot-breathe {
+  animation: wuxing-dot-breathe 2.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wuxing-orbit-slow,
+  .wuxing-orbit-reverse,
+  .wuxing-dash-flow,
+  .wuxing-glaze-sheen,
+  .wuxing-dot-breathe {
+    animation: none !important;
+  }
+}

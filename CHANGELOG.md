@@ -1,5 +1,15 @@
 # Changelog
 
+## [v12.109] - 2026-12-20 (`12.1.99`)
+### 宋瓷動態五行流轉儀 UI 重新設計與微動效視覺升級
+- **五行生克總控台重構（`src/components/panels/WuXingSynergyWheel.tsx`）**：
+  - 升級為 **宋瓷動態五行流轉儀（340×340 SVG）**：新增外環 60 刻度星晷慢速順時針旋轉與內環子午虛線逆時針微旋，並嚴格支援 `prefers-reduced-motion`。
+  - 將外圈相生五邊形升級為向外舒展的貝茲弧線，並在當前聚焦元素與通關橋樑上加入**流動氣脈光點（`<animateMotion>`）**；內圈相克五芒星則於聚焦時啟動方向性流動虛線（`wuxing-dash-flow`）。
+  - 新增「全覽流轉／相生氣脈／相克制衡」三段切換列與「生我 → 本元 → 我生／我克」即時互動導航條；五顆五行圓印新增**先天佔比動態環形進度軌**、聚焦與喜用神雙層呼吸光環，以及中央「名命合參」動態分數環。
+- **全站五行氣場條升級（`src/components/common/WuXingGlazePrimitives.tsx`）**：
+  - `WuXingBalanceRibbon` 導入 Framer Motion 彈簧比例展開、氣場條與五窯卡片雙向懸停聯動淡化聚焦、喜用神釉色光澤掃描（`wuxing-glaze-sheen`）與呼吸光點，並在每張五行卡片底部新增動態比例髮絲線。
+- **全域 GPU 動效關鍵幀（`src/app/globals.css`）**：新增 `wuxing-orbit-slow`、`wuxing-orbit-reverse`、`wuxing-dash-flow`、`wuxing-glaze-sheen` 與 `wuxing-dot-breathe`。
+
 ## [v12.108] - 2026-12-20 (`12.1.98`)
 ### 資料庫語料擴充與全站高頻引擎文字多樣性升級（`3,183.0 KB` / `48,723 行`）
 - **擴充 `src/lib/data/siteWideLexiconDB.ts`**：

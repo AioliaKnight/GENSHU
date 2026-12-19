@@ -108,6 +108,7 @@ export function WuXingSynergyWheel({
   const xiYong = bazi.dayMaster.xiYong;
   const jiShen = bazi.dayMaster.jiShen;
   const [activeEl, setActiveEl] = useState<ElementName>(xiYong[0] || "木");
+  const [flowMode, setFlowMode] = useState<"all" | "generate" | "control">("all");
   const [subTab, setSubTab] = useState<WuXingSubTab>("synergy");
 
   const tongGuan = useMemo(() => analyzeWuXingTongGuan(bazi), [bazi]);
@@ -225,27 +226,64 @@ export function WuXingSynergyWheel({
     };
   };
 
-  // Pentagon SVG Geometry (320 x 320)
-  const size = 320;
+  // Pentagon SVG Geometry (340 x 340 Song-Kiln Kinetic Observatory)
+  const size = 340;
   const cx = size / 2;
-  const cy = size / 2 + 4;
-  const ringR = 108;
+  const cy = size / 2 + 2;
+  const ringR = 112;
+  const outerTickR = 148;
+  const meridianR = 136;
 
   const coords = ELEMENTS_ORDER.map((el, i) => {
     const angle = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
     return {
       el,
+      angle,
       x: cx + ringR * Math.cos(angle),
       y: cy + ringR * Math.sin(angle),
     };
   });
   const coordMap = Object.fromEntries(coords.map((c) => [c.el, c])) as Record<
     ElementName,
-    { el: ElementName; x: number; y: number }
+    { el: ElementName; angle: number; x: number; y: number }
   >;
+
+  // Build graceful outward-bowed quadratic arc between adjacent generative elements
+  const buildGenArcPath = (fromEl: ElementName, toEl: ElementName): string => {
+    const a = coordMap[fromEl];
+    const b = coordMap[toEl];
+    const mx = (a.x + b.x) / 2;
+    const my = (a.y + b.y) / 2;
+    const vx = mx - cx;
+    const vy = my - cy;
+    const len = Math.hypot(vx, vy) || 1;
+    const bow = 22;
+    const ctrlX = mx + (vx / len) * bow;
+    const ctrlY = my + (vy / len) * bow;
+    return `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+  };
+
+  // Celestial 60-tick compass marks
+  const compassTicks = Array.from({ length: 60 }, (_, idx) => {
+    const theta = (idx * 2 * Math.PI) / 60;
+    const isMajor = idx % 5 === 0;
+    const r1 = outerTickR - (isMajor ? 6 : 3);
+    const r2 = outerTickR;
+    return {
+      idx,
+      isMajor,
+      x1: cx + r1 * Math.cos(theta),
+      y1: cy + r1 * Math.sin(theta),
+      x2: cx + r2 * Math.cos(theta),
+      y2: cy + r2 * Math.sin(theta),
+    };
+  });
 
   const activeMeta = EL_META[activeEl];
   const activeVerdict = getSynergyVerdict(activeEl);
+  const centerCircumference = 2 * Math.PI * 30;
+  const centerDashOffset =
+    centerCircumference * (1 - Math.min(100, Math.max(0, nameology.baziMatchScore)) / 100);
 
   // Quick Overall WuXing Synergy Diagnosis
   const boostedXi = xiYong.filter((el) => nameUnits[el] > 0);
@@ -265,7 +303,7 @@ export function WuXingSynergyWheel({
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 text-[11px]">
+        <div className="flex flex-wrap gap-1.5 text-[11.5px]">
           {bazi.hourPillarExcluded && (
             <span className="px-2.5 py-1 rounded-full pill-gold font-bold">
               三柱六字計權（時辰待定）
@@ -304,31 +342,106 @@ export function WuXingSynergyWheel({
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-center">
-        {/* Left: Interactive Animated SVG WuXing Pentagram Wheel */}
-        <div className="xl:col-span-5 surface-elevated rounded-xl p-4 flex flex-col items-center justify-center space-y-2 border border-[var(--border-subtle)]">
+        {/* Left: Song-Kiln Kinetic Five-Element Observatory SVG */}
+        <div className="xl:col-span-5 surface-elevated rounded-xl p-4 flex flex-col items-center justify-center space-y-3 border border-[var(--border-subtle)]">
+          {/* Interactive Flow Mode Filter Pills */}
+          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] text-[11.5px]">
+            {(
+              [
+                { id: "all", label: "全覽流轉" },
+                { id: "generate", label: "相生氣脈" },
+                { id: "control", label: "相克制衡" },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setFlowMode(opt.id)}
+                className={`px-2.5 py-1 rounded-full font-semibold transition-all cursor-pointer ${
+                  flowMode === opt.id
+                    ? "bg-[var(--bg-card)] text-[var(--text-main)] border border-[var(--border-strong)]"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-main)] border border-transparent"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
           <svg
             viewBox={`0 0 ${size} ${size}`}
-            className="w-full max-w-[300px] h-auto select-none"
+            className="w-full max-w-[320px] h-auto select-none overflow-visible"
             role="img"
-            aria-label="八字與姓名五行生克共鳴輪盤"
+            aria-label="八字與姓名五行生克共鳴動態輪盤"
           >
-            {/* Outer Reference Circle */}
+            {/* Subtle Ambient Radial Aura Behind Active Element */}
+            <defs>
+              <radialGradient id="wuxing-center-aura" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor={activeMeta.color} stopOpacity="0.16" />
+                <stop offset="70%" stopColor={activeMeta.color} stopOpacity="0.03" />
+                <stop offset="100%" stopColor={activeMeta.color} stopOpacity="0" />
+              </radialGradient>
+            </defs>
+
+            <circle cx={cx} cy={cy} r={ringR + 18} fill="url(#wuxing-center-aura)" />
+
+            {/* Outer Slowly Rotating 60-Tick Song Celestial Compass Ring */}
+            <g className="wuxing-orbit-slow" opacity={0.48}>
+              <circle
+                cx={cx}
+                cy={cy}
+                r={outerTickR}
+                fill="none"
+                stroke="var(--border-strong)"
+                strokeWidth={0.75}
+                strokeOpacity={0.35}
+              />
+              {compassTicks.map((t) => (
+                <line
+                  key={t.idx}
+                  x1={t.x1}
+                  y1={t.y1}
+                  x2={t.x2}
+                  y2={t.y2}
+                  stroke={t.isMajor ? "var(--accent-gold)" : "var(--border-strong)"}
+                  strokeWidth={t.isMajor ? 1.2 : 0.7}
+                  strokeOpacity={t.isMajor ? 0.65 : 0.3}
+                />
+              ))}
+            </g>
+
+            {/* Counter-Rotating Hairline Meridian Ring */}
+            <circle
+              cx={cx}
+              cy={cy}
+              r={meridianR}
+              fill="none"
+              stroke="var(--border-strong)"
+              strokeOpacity={0.28}
+              strokeWidth={0.9}
+              strokeDasharray="2 7"
+              className="wuxing-orbit-reverse"
+            />
+
+            {/* Inner Reference Ring */}
             <circle
               cx={cx}
               cy={cy}
               r={ringR}
               fill="none"
               stroke="var(--border-strong)"
-              strokeOpacity={0.35}
-              strokeWidth={1}
+              strokeOpacity={0.22}
+              strokeWidth={0.9}
               strokeDasharray="3 5"
             />
 
-            {/* Inner Controlling Star (相克五芒星: 木->土->水->火->金->木) */}
+            {/* Inner Controlling Star (相克五芒星: 木->土->水->火->金->木) with Animated Dash Flow */}
             {ELEMENTS_ORDER.map((el) => {
               const from = coordMap[el];
               const to = coordMap[EL_META[el].controls];
               const isHighlighted = el === activeEl || EL_META[el].controls === activeEl;
+              const dimmed = flowMode === "generate";
+              const emphasized = flowMode === "control" ? isHighlighted : isHighlighted;
               return (
                 <line
                   key={`ctrl-${el}`}
@@ -336,19 +449,19 @@ export function WuXingSynergyWheel({
                   y1={from.y}
                   x2={to.x}
                   y2={to.y}
-                  stroke={isHighlighted ? "var(--accent-cinnabar)" : "var(--border-strong)"}
-                  strokeOpacity={isHighlighted ? 0.65 : 0.25}
-                  strokeWidth={isHighlighted ? 1.8 : 1}
-                  strokeDasharray="3 4"
+                  stroke={emphasized ? "var(--accent-cinnabar)" : "var(--border-strong)"}
+                  strokeOpacity={dimmed ? 0.08 : emphasized ? 0.78 : flowMode === "control" ? 0.36 : 0.22}
+                  strokeWidth={emphasized && !dimmed ? 1.9 : 1}
+                  strokeDasharray={emphasized && !dimmed ? "5 5" : "3 4"}
+                  className={emphasized && !dimmed ? "wuxing-dash-flow" : undefined}
                 />
               );
             })}
 
-            {/* Outer Generative Pentagon (Framer Motion Animated Path-Drawing + TongGuan Bridge Glow) */}
+            {/* Outer Curved Generative Arcs (相生外環) + Traveling Qi Light Orbs */}
             {ELEMENTS_ORDER.map((el, idx) => {
-              const from = coordMap[el];
               const nextEl = EL_META[el].produces;
-              const to = coordMap[nextEl];
+              const arcPath = buildGenArcPath(el, nextEl);
               const isBridgeEdge =
                 tongGuan.hasClash &&
                 tongGuan.clashPair &&
@@ -356,56 +469,97 @@ export function WuXingSynergyWheel({
                 ((el === tongGuan.clashPair[0] && nextEl === tongGuan.bridgeElement) ||
                   (el === tongGuan.bridgeElement && nextEl === tongGuan.clashPair[1]));
               const isHighlighted = el === activeEl || nextEl === activeEl || Boolean(isBridgeEdge);
+              const dimmed = flowMode === "control";
+              const showPulse = !dimmed && isHighlighted;
+
               return (
-                <m.line
-                  key={`gen-${el}`}
-                  x1={from.x}
-                  y1={from.y}
-                  x2={to.x}
-                  y2={to.y}
-                  stroke={isBridgeEdge ? "var(--accent-jade)" : isHighlighted ? "var(--accent-jade)" : "var(--accent-gold)"}
-                  strokeOpacity={isBridgeEdge ? 0.98 : isHighlighted ? 0.9 : 0.45}
-                  strokeWidth={isBridgeEdge ? 3.2 : isHighlighted ? 2.6 : 1.6}
-                  initial={{ pathLength: 0, opacity: 0.25 }}
-                  animate={{ pathLength: 1, opacity: isBridgeEdge ? 0.98 : isHighlighted ? 0.9 : 0.45 }}
-                  transition={{ duration: 0.75, delay: idx * 0.08, ease: "easeOut" }}
-                  className="wuxing-flow-line"
-                />
+                <g key={`gen-${el}`}>
+                  <m.path
+                    d={arcPath}
+                    fill="none"
+                    stroke={
+                      isBridgeEdge
+                        ? "var(--accent-jade)"
+                        : isHighlighted
+                          ? EL_META[el].color
+                          : "var(--accent-gold)"
+                    }
+                    strokeOpacity={dimmed ? 0.12 : isBridgeEdge ? 0.95 : isHighlighted ? 0.88 : 0.38}
+                    strokeWidth={dimmed ? 1.1 : isBridgeEdge ? 3 : isHighlighted ? 2.4 : 1.4}
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0, opacity: 0.2 }}
+                    animate={{
+                      pathLength: 1,
+                      opacity: dimmed ? 0.12 : isBridgeEdge ? 0.95 : isHighlighted ? 0.88 : 0.38,
+                    }}
+                    transition={{ duration: 0.75, delay: idx * 0.08, ease: "easeOut" }}
+                  />
+                  {/* Traveling Qi Energy Pulse along Active Generative Arc */}
+                  {showPulse && (
+                    <circle
+                      r={isBridgeEdge ? 3.8 : 3.2}
+                      fill={isBridgeEdge ? "var(--accent-jade)" : EL_META[el].color}
+                      opacity={0.92}
+                    >
+                      <animateMotion
+                        dur={isBridgeEdge ? "2.1s" : "2.8s"}
+                        repeatCount="indefinite"
+                        path={arcPath}
+                      />
+                    </circle>
+                  )}
+                </g>
               );
             })}
 
-            {/* Center Emblem */}
-            <circle
-              cx={cx}
-              cy={cy}
-              r={28}
-              fill="var(--bg-card)"
-              stroke="var(--border-strong)"
-              strokeWidth={1.2}
-            />
-            <text
-              x={cx}
-              y={cy - 3}
-              textAnchor="middle"
-              fontSize="11"
-              fontWeight="bold"
-              fill="var(--accent-cinnabar)"
-            >
-              名命合參
-            </text>
-            <text
-              x={cx}
-              y={cy + 12}
-              textAnchor="middle"
-              fontSize="10"
-              fontFamily="monospace"
-              fontWeight="bold"
-              fill="var(--accent-gold)"
-            >
-              {nameology.baziMatchScore}分
-            </text>
+            {/* Center Seal Emblem with Animated Match-Score Ring */}
+            <g>
+              <circle
+                cx={cx}
+                cy={cy}
+                r={30}
+                fill="var(--bg-card)"
+                stroke="var(--border-subtle)"
+                strokeWidth={2.5}
+              />
+              <m.circle
+                cx={cx}
+                cy={cy}
+                r={30}
+                fill="none"
+                stroke={activeMeta.color}
+                strokeWidth={2.5}
+                strokeLinecap="round"
+                strokeDasharray={centerCircumference}
+                initial={{ strokeDashoffset: centerCircumference }}
+                animate={{ strokeDashoffset: centerDashOffset }}
+                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                transform={`rotate(-90 ${cx} ${cy})`}
+              />
+              <text
+                x={cx}
+                y={cy - 4}
+                textAnchor="middle"
+                fontSize="10.5"
+                fontWeight="bold"
+                fill="var(--text-main)"
+              >
+                名命合參
+              </text>
+              <text
+                x={cx}
+                y={cy + 12}
+                textAnchor="middle"
+                fontSize="11"
+                fontFamily="monospace"
+                fontWeight="bold"
+                fill={activeMeta.color}
+              >
+                {nameology.baziMatchScore}分
+              </text>
+            </g>
 
-            {/* 5 Interactive Element Orbs */}
+            {/* 5 Interactive Song-Kiln Element Orbs with Radial Percentage Arcs */}
             {coords.map(({ el, x, y }) => {
               const meta = EL_META[el];
               const isSelected = el === activeEl;
@@ -413,46 +567,78 @@ export function WuXingSynergyWheel({
               const bPct = bazi.elements[el].pct;
               const units = nameUnits[el];
               const baseR = isSelected ? 27 : 23;
+              const meterR = baseR + 4.5;
+              const meterCirc = 2 * Math.PI * meterR;
+              const meterOffset = meterCirc * (1 - Math.min(100, Math.max(4, bPct)) / 100);
 
               return (
-                <g
+                <m.g
                   key={el}
                   className="cursor-pointer"
                   onClick={() => setActiveEl(el)}
                   onMouseEnter={() => setActiveEl(el)}
+                  whileHover={{ scale: 1.07 }}
+                  whileTap={{ scale: 0.96 }}
+                  style={{ transformOrigin: `${x}px ${y}px` }}
                 >
-                  {/* Enlarged Invisible Touch Target for Mobile Thumbs */}
-                  <circle cx={x} cy={y} r={34} fill="transparent" />
-                  {/* Animated Breathing Halo for XiYong Elements */}
-                  {isXi && (
-                    <circle
+                  {/* Enlarged Invisible Touch Target */}
+                  <circle cx={x} cy={y} r={36} fill="transparent" />
+
+                  {/* Breathing Concentric Halo for Selected or XiYong Elements */}
+                  {(isSelected || isXi) && (
+                    <m.circle
                       cx={x}
                       cy={y}
-                      r={baseR + 7}
-                      fill={meta.color}
-                      className="wuxing-xi-halo"
-                    />
-                  )}
-                  {/* Outer Name-Boost Ring */}
-                  {units > 0 && (
-                    <circle
-                      cx={x}
-                      cy={y}
-                      r={baseR + 3.5}
+                      r={baseR + 8}
                       fill="none"
                       stroke={meta.color}
-                      strokeWidth={2}
-                      strokeOpacity={0.75}
+                      strokeWidth={isSelected ? 1.6 : 1.1}
+                      initial={{ opacity: 0.25, scale: 0.94 }}
+                      animate={{
+                        opacity: isSelected ? [0.18, 0.52, 0.18] : [0.12, 0.34, 0.12],
+                        scale: isSelected ? [0.96, 1.08, 0.96] : [0.97, 1.05, 0.97],
+                      }}
+                      transition={{ duration: isSelected ? 2.4 : 3.4, repeat: Infinity, ease: "easeInOut" }}
+                      style={{ transformOrigin: `${x}px ${y}px` }}
                     />
                   )}
+
+                  {/* Radial Natal Percentage Progress Track & Fill */}
+                  <circle
+                    cx={x}
+                    cy={y}
+                    r={meterR}
+                    fill="none"
+                    stroke="var(--border-subtle)"
+                    strokeWidth={2}
+                    strokeOpacity={0.55}
+                  />
+                  <m.circle
+                    cx={x}
+                    cy={y}
+                    r={meterR}
+                    fill="none"
+                    stroke={meta.color}
+                    strokeWidth={units > 0 ? 2.6 : 2}
+                    strokeLinecap="round"
+                    strokeDasharray={meterCirc}
+                    initial={{ strokeDashoffset: meterCirc }}
+                    animate={{ strokeDashoffset: meterOffset }}
+                    transition={{ duration: 0.85, ease: "easeOut" }}
+                    transform={`rotate(-90 ${x} ${y})`}
+                  />
+
+                  {/* Main Ceramic Orb */}
                   <circle
                     cx={x}
                     cy={y}
                     r={baseR}
                     fill={isSelected ? meta.color : "var(--bg-card)"}
                     stroke={meta.color}
-                    strokeWidth={isSelected ? 2.5 : 1.8}
+                    strokeWidth={isSelected ? 2.2 : 1.5}
                   />
+
+                  {/* Element Glyph */}
                   <text
                     x={x}
                     y={y - 1}
@@ -467,17 +653,57 @@ export function WuXingSynergyWheel({
                     x={x}
                     y={y + 13}
                     textAnchor="middle"
-                    fontSize="9"
+                    fontSize="9.5"
                     fontFamily="monospace"
                     fontWeight="bold"
                     fill={isSelected ? "#f6e7c8" : "var(--text-muted)"}
                   >
                     {bPct}%{units > 0 ? `+${units}` : ""}
                   </text>
-                </g>
+                </m.g>
               );
             })}
           </svg>
+
+          {/* Interactive Relation Navigator Strip (生克即時導航) */}
+          <div className="w-full flex flex-wrap items-center justify-center gap-1.5 pt-1 text-[11.5px]">
+            <button
+              type="button"
+              onClick={() => setActiveEl(activeMeta.producedBy)}
+              className="px-2 py-1 rounded-md bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+            >
+              <span className="text-[var(--text-muted)]">生我</span>{" "}
+              <strong style={{ color: EL_META[activeMeta.producedBy].color }}>{activeMeta.producedBy}</strong>
+            </button>
+            <ArrowRight className="w-3 h-3 text-[var(--text-muted)]" />
+            <span
+              className="px-2.5 py-1 rounded-md font-bold border"
+              style={{
+                borderColor: activeMeta.color,
+                color: activeMeta.color,
+                backgroundColor: "var(--bg-card)",
+              }}
+            >
+              本元 {activeEl}
+            </span>
+            <ArrowRight className="w-3 h-3 text-[var(--text-muted)]" />
+            <button
+              type="button"
+              onClick={() => setActiveEl(activeMeta.produces)}
+              className="px-2 py-1 rounded-md bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+            >
+              <span className="text-[var(--text-muted)]">我生</span>{" "}
+              <strong style={{ color: EL_META[activeMeta.produces].color }}>{activeMeta.produces}</strong>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveEl(activeMeta.controls)}
+              className="px-2 py-1 rounded-md bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+            >
+              <span className="text-[var(--text-muted)]">我克</span>{" "}
+              <strong style={{ color: EL_META[activeMeta.controls].color }}>{activeMeta.controls}</strong>
+            </button>
+          </div>
 
           {/* Mobile 5-Element Quick-Tap Thumb Bar */}
           <div className="grid grid-cols-5 gap-1.5 w-full pt-1 sm:hidden">

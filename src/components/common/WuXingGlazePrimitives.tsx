@@ -1,6 +1,7 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import { m } from "framer-motion";
 import type { ElementName } from "@/lib/types";
 import { WUXING_ORDER, WUXING_SONG_GLAZE } from "@/lib/palette";
 
@@ -27,13 +28,14 @@ export function WuXingBadge({
   className = "",
 }: WuXingBadgeProps) {
   const spec = WUXING_SONG_GLAZE[element];
+  const isAccent = prefix.includes("喜") || prefix.includes("補");
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[6px] text-[11.5px] font-semibold leading-snug tracking-[0.03em] ${spec.pillClass} ${className}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[6px] text-[11.5px] font-semibold leading-snug tracking-[0.03em] transition-colors ${spec.pillClass} ${className}`}
       title={`${element}行 · ${spec.glazeName}（${spec.kilnOrigin}）— ${spec.essence}`}
     >
       <span
-        className="w-2 h-2 rounded-full shrink-0"
+        className={`w-2 h-2 rounded-full shrink-0 ${isAccent ? "wuxing-dot-breathe" : ""}`}
         style={{ backgroundColor: spec.cssVar }}
         aria-hidden="true"
       />
@@ -58,9 +60,9 @@ interface WuXingBalanceRibbonProps {
 }
 
 /**
- * Song-Edition Five-Element Ceramic Glaze Proportion Ribbon (宋瓷五行氣場條)
- * Renders all five elements (木・火・土・金・水) in one unified low-chroma Song kiln palette
- * with clear perceptual balance and zero visual noise.
+ * Song-Edition Kinetic Five-Element Ceramic Glaze Proportion Ribbon (宋瓷動態五行氣場條)
+ * Renders all five elements (木・火・土・金・水) with smooth spring width expansion,
+ * synchronized hover focus across bar & kiln tiles, and quiet mineral glaze sheen on XiYong.
  */
 export function WuXingBalanceRibbon({
   elements,
@@ -68,40 +70,59 @@ export function WuXingBalanceRibbon({
   onSelectElement,
   className = "",
 }: WuXingBalanceRibbonProps) {
+  const [hoveredEl, setHoveredEl] = useState<ElementName | null>(null);
   const totalPct = WUXING_ORDER.reduce((sum, el) => sum + (elements[el]?.pct || 0), 0) || 100;
 
   return (
-    <div className={`space-y-2 ${className}`}>
-      {/* Proportional 5-Glaze Horizontal Hairline Bar */}
+    <div className={`space-y-2.5 ${className}`}>
+      {/* Animated Proportional 5-Glaze Horizontal Hairline Bar */}
       <div
-        className="h-2 w-full rounded-full overflow-hidden flex gap-[2px] bg-[var(--bg-track)]"
+        className="h-2.5 w-full rounded-full overflow-hidden flex gap-[2px] bg-[var(--bg-track)] p-[1px]"
         role="img"
         aria-label={`五行分佈：${WUXING_ORDER.map((el) => `${el}${Math.round(elements[el]?.pct || 0)}%`).join("、")}`}
       >
-        {WUXING_ORDER.map((el) => {
+        {WUXING_ORDER.map((el, idx) => {
           const pct = Math.max(0, elements[el]?.pct || 0);
           if (pct <= 0) return null;
           const spec = WUXING_SONG_GLAZE[el];
+          const isXi = xiYong.includes(el);
+          const isDimmed = hoveredEl !== null && hoveredEl !== el;
+          const widthPct = `${(pct / totalPct) * 100}%`;
+
           return (
-            <div
+            <m.div
               key={el}
-              style={{
-                width: `${(pct / totalPct) * 100}%`,
-                backgroundColor: spec.cssVar,
-              }}
-              className="h-full first:rounded-l-full last:rounded-r-full transition-all duration-500"
+              initial={{ width: 0, opacity: 0.4 }}
+              animate={{ width: widthPct, opacity: isDimmed ? 0.35 : 1 }}
+              transition={{ duration: 0.65, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+              onMouseEnter={() => setHoveredEl(el)}
+              onMouseLeave={() => setHoveredEl(null)}
+              onClick={onSelectElement ? () => onSelectElement(el) : undefined}
+              style={{ backgroundColor: spec.cssVar }}
+              className={`relative h-full first:rounded-l-full last:rounded-r-full overflow-hidden ${
+                onSelectElement ? "cursor-pointer" : ""
+              }`}
               title={`${el}（${spec.glazeName}）：${Math.round(pct)}%`}
-            />
+            >
+              {isXi && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/55 to-transparent wuxing-glaze-sheen"
+                />
+              )}
+            </m.div>
           );
         })}
       </div>
 
-      {/* Calm 5-Column Song Kiln Glaze Legend */}
+      {/* Interactive 5-Column Song Kiln Glaze Legend Cards */}
       <div className="grid grid-cols-5 gap-1.5">
-        {WUXING_ORDER.map((el) => {
+        {WUXING_ORDER.map((el, idx) => {
           const spec = WUXING_SONG_GLAZE[el];
           const pct = Math.round(elements[el]?.pct || 0);
           const isXi = xiYong.includes(el);
+          const isFocused = hoveredEl === el;
+          const isDimmed = hoveredEl !== null && hoveredEl !== el;
           const Tag = onSelectElement ? "button" : "div";
 
           return (
@@ -110,30 +131,48 @@ export function WuXingBalanceRibbon({
               {...(onSelectElement
                 ? { type: "button" as const, onClick: () => onSelectElement(el) }
                 : {})}
-              className={`rounded-md px-1.5 py-1.5 text-center border transition-colors ${
+              onMouseEnter={() => setHoveredEl(el)}
+              onMouseLeave={() => setHoveredEl(null)}
+              className={`relative overflow-hidden rounded-lg px-1.5 py-2 text-center border transition-all duration-200 ${
                 isXi
                   ? `${spec.pillClass}`
                   : "bg-[var(--bg-reading-well)] border-[var(--border-subtle)] text-[var(--text-main)]"
-              } ${onSelectElement ? "cursor-pointer hover:border-[var(--border-strong)]" : ""}`}
+              } ${
+                isFocused
+                  ? "-translate-y-0.5 border-[var(--border-strong)]"
+                  : isDimmed
+                    ? "opacity-65"
+                    : ""
+              } ${onSelectElement ? "cursor-pointer" : ""}`}
               title={`${el}行 · ${spec.glazeName}（${spec.kilnOrigin}）`}
             >
               <div className="flex items-center justify-center gap-1">
                 <span
-                  className="w-1.5 h-1.5 rounded-full shrink-0"
+                  className={`w-1.5 h-1.5 rounded-full shrink-0 ${isXi ? "wuxing-dot-breathe" : ""}`}
                   style={{ backgroundColor: spec.cssVar }}
                 />
                 <span className="font-serif-editorial text-xs font-bold leading-none">
                   {el}
                 </span>
                 {isXi && (
-                  <span className="text-[11.5px] font-semibold opacity-85 leading-none">喜</span>
+                  <span className="text-[11.5px] font-semibold opacity-90 leading-none">喜</span>
                 )}
               </div>
-              <div className="font-mono text-xs font-semibold mt-0.5 tabular-nums opacity-85">
+              <div className="font-mono text-xs font-semibold mt-1 tabular-nums opacity-90">
                 {pct}%
               </div>
               <div className="hidden sm:block text-[11.5px] text-[var(--text-muted)] truncate leading-tight mt-0.5">
                 {spec.glazeName}
+              </div>
+              {/* Subtle Animated Bottom Glaze Meter */}
+              <div className="mt-1.5 h-[2px] w-full rounded-full bg-[var(--border-subtle)]/60 overflow-hidden">
+                <m.div
+                  initial={{ width: 0 }}
+                  animate={{ width: `${Math.min(100, Math.max(pct > 0 ? 8 : 0, pct * 1.6))}%` }}
+                  transition={{ duration: 0.65, delay: 0.1 + idx * 0.05, ease: "easeOut" }}
+                  style={{ backgroundColor: spec.cssVar }}
+                  className="h-full rounded-full"
+                />
               </div>
             </Tag>
           );
