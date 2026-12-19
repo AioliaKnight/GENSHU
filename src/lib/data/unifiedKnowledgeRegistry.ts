@@ -59,6 +59,14 @@ import {
 } from "./baziQiongtongDitiansuiDB";
 import { SANMING_RISHI_120_DB } from "./sanmingRishi120DB";
 import {
+  ZIPING_ZHENQUAN_18_PATTERNS,
+  SHENFENG_BINGYAO_10_SYNDROMES,
+} from "./baziZipingShenfengCanonDB";
+import {
+  HELLENISTIC_12_HERMETIC_LOTS,
+  ROYAL_AND_CLASSICAL_FIXED_STARS,
+} from "./astroHellenisticCanonDB";
+import {
   DALIUREN_12_GENERALS_DB,
   DALIUREN_9_METHODS_DB,
 } from "./daliurenCanonDB";
@@ -202,11 +210,13 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
     },
     {
       key: "qiongtong_ditiansui",
-      label: "《窮通寶鑑》120調候 × 《三命通會》120論日時 × 《滴天髓》十干全篇",
+      label: "《窮通寶鑑》120調候 × 《三命通會》120論日時 × 《滴天髓》十干 × 《子平真詮》18格 × 《神峰通考》10病藥",
       count:
         Object.keys(QIONGTONG_120_DB).length +
         Object.keys(SANMING_RISHI_120_DB).length +
-        Object.keys(DITIANSUI_10_STEMS_DB).length,
+        Object.keys(DITIANSUI_10_STEMS_DB).length +
+        ZIPING_ZHENQUAN_18_PATTERNS.length +
+        SHENFENG_BINGYAO_10_SYNDROMES.length,
       domain: "八字經典原典",
     },
     {
@@ -271,7 +281,7 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
     },
     {
       key: "hd_astro",
-      label: "人類圖 64 閘門/36 通道・基因天命 64 頻譜・占星 36 旬度・15 貝赫尼亞恆星",
+      label: "人類圖 64 閘門/36 通道・基因天命 64 頻譜・占星 36 旬度・15 貝赫尼亞恆星・希臘化 12 赫密斯點・12 古典恆星",
       count:
         Object.keys(HD_GATES_DB).length +
         HD_CHANNELS_DB.length +
@@ -279,7 +289,9 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
         Object.keys(ASTRO_SIGNS_DB).length +
         Object.keys(ASTRO_HOUSES_DB).length +
         ZODIAC_DECANS_36_DB.length +
-        BEHENIAN_FIXED_STARS_15_DB.length,
+        BEHENIAN_FIXED_STARS_15_DB.length +
+        HELLENISTIC_12_HERMETIC_LOTS.length +
+        ROYAL_AND_CLASSICAL_FIXED_STARS.length,
       domain: "星盤與人類圖",
     },
     {
@@ -1090,6 +1102,87 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
           });
         }
       }
+    }
+  }
+
+  for (const zp of ZIPING_ZHENQUAN_18_PATTERNS) {
+    if (
+      zp.ruleId.toLowerCase().includes(q) ||
+      zp.patternName.toLowerCase().includes(q) ||
+      zp.chapter.toLowerCase().includes(q) ||
+      zp.classicalQuote.includes(q) ||
+      zp.modernGuidance.includes(q) ||
+      q.includes("子平真詮")
+    ) {
+      hits.push({
+        id: `zpzq-${zp.ruleId}`,
+        source: `《子平真詮》${zp.ruleId}`,
+        title: `${zp.patternName} · ${zp.chapter}`,
+        subtitle: zp.classicalQuote,
+        snippet: `${zp.rescueMechanism} ${zp.modernGuidance}`,
+        targetTab: "jiazi",
+      });
+    }
+  }
+
+  for (const sf of SHENFENG_BINGYAO_10_SYNDROMES) {
+    if (
+      sf.ruleId.toLowerCase().includes(q) ||
+      sf.syndromeName.toLowerCase().includes(q) ||
+      sf.classicalQuote.includes(q) ||
+      sf.remedyPrescription.includes(q) ||
+      q.includes("神峰通考") ||
+      q.includes("病藥")
+    ) {
+      hits.push({
+        id: `sftk-${sf.ruleId}`,
+        source: `《神峰通考》${sf.ruleId}`,
+        title: sf.syndromeName,
+        subtitle: sf.classicalQuote,
+        snippet: `${sf.remedyPrescription} ${sf.actionGuardrail}`,
+        targetTab: "jiazi",
+      });
+    }
+  }
+
+  for (const lot of HELLENISTIC_12_HERMETIC_LOTS) {
+    if (
+      lot.code.toLowerCase().includes(q) ||
+      lot.nameZh.toLowerCase().includes(q) ||
+      lot.nameEn.toLowerCase().includes(q) ||
+      lot.greekName.toLowerCase().includes(q) ||
+      lot.classicalTheme.includes(q) ||
+      q.includes("赫密斯") ||
+      q.includes("阿拉伯點")
+    ) {
+      hits.push({
+        id: `hel-lot-${lot.code}`,
+        source: `希臘化占星 · ${lot.sourceBook}`,
+        title: `${lot.nameZh} (${lot.nameEn})`,
+        subtitle: `晝：${lot.dayFormula} ｜ 夜：${lot.nightFormula}`,
+        snippet: `${lot.classicalTheme} ${lot.modernGuidance}`,
+        targetTab: "numhd",
+      });
+    }
+  }
+
+  for (const star of ROYAL_AND_CLASSICAL_FIXED_STARS) {
+    if (
+      star.code.toLowerCase().includes(q) ||
+      star.nameZh.toLowerCase().includes(q) ||
+      star.nameEn.toLowerCase().includes(q) ||
+      star.gift.includes(q) ||
+      q.includes("皇家恆星") ||
+      q.includes("恆星")
+    ) {
+      hits.push({
+        id: `hel-star-${star.code}`,
+        source: `古典恆星 · ${star.sourceBook}`,
+        title: `${star.nameZh} (${star.nameEn})`,
+        subtitle: `${star.signLabel} · ${star.planetaryNature}`,
+        snippet: `${star.gift} ${star.ethicalTest}`,
+        targetTab: "numhd",
+      });
     }
   }
 

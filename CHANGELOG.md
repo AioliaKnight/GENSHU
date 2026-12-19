@@ -1,5 +1,12 @@
 # Changelog
 
+## [v12.84] - 2026-12-19 (`package.json` `12.1.74`)
+
+### Added — Full Classical Completeness Expansion & Global Glossary Search Indexing (+52 Canons)
+- **《子平真詮》×《神峰通考》擴充至完整格局與病藥體系（`baziZipingShenfengCanonDB.ts`）**：補齊外格與變格八法（從旺、從強、從財、從殺、從兒、化氣、專旺、兩神成象，`ZPZQ-01`–`ZPZQ-18` 共 18 格）與張楠四訣（蓋頭截腳、覆載失衡、動靜失節、真神得用，`SFTK-01`–`SFTK-10` 共 10 證）。
+- **希臘化與中世紀古典占星擴充（`astroHellenisticCanonDB.ts`）**：阿拉伯點擴充至 12 點（補齊婚姻點、高升點、根基點、子嗣創作點、疾厄覺察點，`LOT-01`–`LOT-12`），古典恆星擴充至 12 顆（補齊天狼星、織女星、大角星、五車二、南河三、昴宿星團，`STAR-01`–`STAR-12`），全數即時參與本命星盤合相檢核。
+- **全域 `⌘K` 與白話百科檢索掛載（`unifiedKnowledgeRegistry.ts`）**：將新增的 52 條東西方原典條目全面接入 `searchUnifiedKnowledge()`，支援以書名、規則編號（`ZPZQ` / `SFTK` / `LOT` / `STAR`）、星名或白話關鍵字秒查。
+
 ## [v12.83] - 2026-12-19 (`package.json` `12.1.73`)
 
 ### Added — Canon-Enriched Narrative Diversity & 5-Year 4-Domain Falsifiable Benchmark Engine (`v2.6` Export)
