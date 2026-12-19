@@ -1,3 +1,4 @@
+import { fnv1a32 } from "../utils/mathCore";
 import { SIXTY_JIAZI_DB } from "../data/baziSixtyJiazi";
 import {
   buildAnnualTakeawayVernacular,
@@ -147,12 +148,7 @@ function getScoreTag(score: number): string {
 }
 
 function pickPhrase(seed: string, variants: string[]): string {
-  let h = 2166136261;
-  for (let i = 0; i < seed.length; i++) {
-    h ^= seed.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  const idx = Math.abs(h >>> 0) % Math.max(1, variants.length);
+  const idx = fnv1a32(seed) % Math.max(1, variants.length);
   return variants[idx].replace(/。。+/g, "。");
 }
 

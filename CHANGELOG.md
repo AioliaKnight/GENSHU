@@ -1,5 +1,11 @@
 # Changelog
 
+## [v12.88] - 2026-12-20 (`package.json` `12.1.78`)
+### Fixed — 修復 CI `npm run verify` 3 項回歸測試（95/95 全面通過）
+- **Test #39（`TarotPanel.tsx`）**：還原塔羅牌陣摘要內聯「卡巴拉生命之樹・本陣能量解碼」標準標題。
+- **Test #70（`baziEngine.ts`）**：精簡型別匯入行數使 `baziEngine.ts` 保持於 `<= 1300` 行模組化上限（1289 行）。
+- **Test #71（Single-Source Core Hygiene）**：移除 `baziRealLifeCalibrationEngine.ts`、`overallSynthesisEngine.ts` 與 `tarotEngine.ts` 中重複內嵌的 FNV-1a 雜湊實作，全數改由 `src/lib/utils/mathCore.ts` 的 `fnv1a32()` 單一來源匯入。
+
 ## [v12.87] - 2026-12-20 (`package.json` `12.1.77`)
 ### Fixed & Verified — 全庫 86 套資料庫完整度稽核補齊與 `kb:audit` 永久護欄升級
 - **補齊易經摘要計數（`unifiedKnowledgeRegistry.ts`）**：將《卜筮正宗・黃金策》6 分科與《焦氏易林》16 意象（+22 條）正式計入 `getUnifiedKnowledgeSummary()` 之 `iching64` 總表，確保全數 18 組新擴充資料表 100% 納入統計與 `⌘K` 檢索。

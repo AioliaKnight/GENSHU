@@ -2,20 +2,7 @@ import { evaluateBaziSihe } from "./baziSiheEngine";
 import { auditQiongtongAndDitiansui } from "../data/baziQiongtongDitiansuiDB";
 import { lookupSanmingRishi } from "../data/sanmingRishi120DB";
 import { Solar } from "lunar-typescript";
-import type {
-  AnnualTransitProfile,
-  BaziFacetItem,
-  BaziResult,
-  BirthInput,
-  ClassicalCitation,
-  DaYunItem,
-  ElementName,
-  FortuneKLinePoint,
-  MonthlyTransitItem,
-  PillarDetail,
-  StartLuckInfo,
-  TenGodClusterItem,
-} from "../types";
+import type { AnnualTransitProfile, BaziFacetItem, BaziResult, BirthInput, ClassicalCitation, DaYunItem, ElementName, FortuneKLinePoint, MonthlyTransitItem, PillarDetail, StartLuckInfo, TenGodClusterItem } from "../types";
 import { SIXTY_JIAZI_DB } from "../data/baziSixtyJiazi";
 import { lookupLifeStageCanon } from "../data/baziTwelveStagesDB";
 import {

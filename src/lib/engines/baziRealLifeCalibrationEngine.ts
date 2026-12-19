@@ -1,3 +1,4 @@
+import { fnv1a32 } from "../utils/mathCore";
 import type {
   BaziResult,
   ElementName,
@@ -78,12 +79,7 @@ function clamp(n: number, min = 0, max = 100): number {
 }
 
 function hashVariantIndex(seed: string, length: number): number {
-  let h = 2166136261;
-  for (let i = 0; i < seed.length; i++) {
-    h ^= seed.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return Math.abs(h >>> 0) % Math.max(1, length);
+  return fnv1a32(seed) % Math.max(1, length);
 }
 
 function pickEditorial(seed: string, variants: string[]): string {

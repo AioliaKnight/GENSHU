@@ -1207,7 +1207,7 @@ export function TarotPanel({
                       <div className="space-y-1 min-w-0">
                         <div className="text-xs font-bold tone-brand flex items-center gap-1.5 flex-wrap">
                           <Compass className="w-3.5 h-3.5 shrink-0" />
-                          <span>卡巴拉生命之樹進階對照</span>
+                          <span>卡巴拉生命之樹・本陣能量解碼</span>
                           <span className="pill-brand text-[11.5px]">
                             {liveKabbalahReport.dominantWorld.zhName} · {liveKabbalahReport.flowRoute.label}
                           </span>

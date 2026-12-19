@@ -773,12 +773,7 @@ export function buildClarifierInsight(
 
   const pickC = (salt: string, list: string[]) => {
     const key = `${clarifier.cardId}|${targetCard?.cardId || "none"}|${salt}`;
-    let h = 0x811c9dc5;
-    for (let i = 0; i < key.length; i++) {
-      h ^= key.charCodeAt(i);
-      h = Math.imul(h, 0x01000193);
-    }
-    return list[(h >>> 0) % list.length];
+    return list[fnv1a32(key) % list.length];
   };
 
   const kw1 = clarifier.keywords[0] || "核心關鍵";
@@ -1276,14 +1271,7 @@ export function drawTarotSpread(input: DrawTarotInput): TarotSpreadResult {
   const yesNoSignal = evaluateYesNoPolarity(finalCard, cards, seed);
   const timingEstimate = estimateTarotTiming(finalCard);
 
-  const tarotHash = (s: string) => {
-    let h = 0x811c9dc5;
-    for (let i = 0; i < s.length; i++) {
-      h ^= s.charCodeAt(i);
-      h = Math.imul(h, 0x01000193);
-    }
-    return h >>> 0;
-  };
+  const tarotHash = (s: string) => fnv1a32(s);
   const pickT = <T,>(salt: string, pool: readonly T[]): T =>
     pool[tarotHash(`${seed}|${spread.id}|${salt}`) % pool.length];
   const cleanT = (s: string) =>
