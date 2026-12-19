@@ -18,6 +18,7 @@ export interface BirthInput {
   latitude?: number; // North positive, default 25.03
   timezoneOffset?: number; // Hours, default 8
   targetYear?: number;
+  baziSect?: 1 | 2; // 1 = 子初換日 (23:00 換日柱，預設), 2 = 晚子時日柱不換 (00:00 換日柱)
 }
 
 export interface TrueSolarTimeResult {

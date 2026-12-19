@@ -104,6 +104,23 @@ export interface NatalLiveTransitSnapshot {
   retrogradeRadar?: LiveRetrogradeRadar;
 }
 
+export interface HouseSystemMeta {
+  primary: "Whole Sign";
+  polarGuardTriggered: boolean;
+  latitude: number;
+  porphyryCusps?: number[];
+  fallbackNote?: string;
+}
+
+export interface AntisciaPair {
+  planetA: string;
+  planetB: string;
+  type: "映點（Antiscia）" | "反映點（Contra-Antiscia）";
+  antiscionDeg: number;
+  orb: number;
+  note: string;
+}
+
 export interface NatalChartResult {
   sunSign: string;
   moonSign: string;
@@ -111,6 +128,9 @@ export interface NatalChartResult {
   ascendantDegree: number;
   midheavenSign: string;
   midheavenDegree: number;
+  sunAltitudeDeg?: number;
+  houseSystemMeta?: HouseSystemMeta;
+  antiscia?: AntisciaPair[];
   planets: NatalPlanetPosition[];
   aspects: NatalAspect[];
   elementsBalance: Record<"火" | "土" | "風" | "水", number>;

@@ -10,7 +10,7 @@ import { computeAngularSeparationDeg } from "@/lib/engines/classicalConstants";
  * - 0xStarcat/circular-natal-horoscope-js & AstroChart (Aspect Matrix & Stellium/Pattern detection)
  */
 
-import type { NatalAspect, NatalChartResult, NatalPlanetPosition } from "../types";
+import type { AntisciaPair, HouseSystemMeta, NatalAspect, NatalChartResult, NatalPlanetPosition } from "../types";
 import { getZodiacEditorial } from "../data/editorialCommentaryDB";
 import {
   composeAstroChartRulerSummary,
@@ -238,8 +238,12 @@ export interface AstroDeepAnalysis {
     sectLight: string;
     beneficOfSect: string;
     maleficContrary: string;
+    sunAltitudeDeg?: number;
+    sectSource: "astronomical_altitude" | "house_fallback";
     summary: string;
   };
+  antiscia?: AntisciaPair[];
+  houseSystemMeta?: HouseSystemMeta;
   chartRuler: {
     planetKey: TraditionalPlanetKey;
     planetName: string;
@@ -355,8 +359,15 @@ export function buildAstroDeepAnalysis(
 
   const astroSeed = `${chart.sunSign}|${chart.moonSign}|${chart.ascendantSign}|${Math.round(sun.longitude)}|${Math.round(moon.longitude)}`;
 
-  // 1. Hellenistic Sect (Sun above horizon Houses 7-12 = Diurnal; below Houses 1-6 = Nocturnal)
-  const isDiurnal = sun.house >= 7 && sun.house <= 12;
+  // 1. Hellenistic Sect — True Astronomical Sun Altitude (>= 0° above horizon)
+  // prevents polar/high-latitude misclassification; falls back to Whole-Sign houses 7-12 if unavailable.
+  const hasAltitude = typeof chart.sunAltitudeDeg === "number" && Number.isFinite(chart.sunAltitudeDeg);
+  const isDiurnal = hasAltitude
+    ? (chart.sunAltitudeDeg as number) >= 0
+    : sun.house >= 7 && sun.house <= 12;
+  const sectSource: "astronomical_altitude" | "house_fallback" = hasAltitude
+    ? "astronomical_altitude"
+    : "house_fallback";
   const sect = isDiurnal
     ? {
         type: "diurnal" as const,
@@ -364,6 +375,8 @@ export function buildAstroDeepAnalysis(
         sectLight: "☉ 太陽（主導光體）",
         beneficOfSect: "♃ 木星（最順遂大吉星）",
         maleficContrary: "♂ 火星（較易過熱須疏導）",
+        sunAltitudeDeg: chart.sunAltitudeDeg,
+        sectSource,
         summary: composeAstroSectSummary({
           seed: astroSeed,
           isDiurnal: true,
@@ -378,6 +391,8 @@ export function buildAstroDeepAnalysis(
         sectLight: "☽ 月亮（主導光體）",
         beneficOfSect: "♀ 金星（最順遂和諧吉星）",
         maleficContrary: "♄ 土星（壓力考驗感較強）",
+        sunAltitudeDeg: chart.sunAltitudeDeg,
+        sectSource,
         summary: composeAstroSectSummary({
           seed: astroSeed,
           isDiurnal: false,
@@ -848,6 +863,8 @@ export function buildAstroDeepAnalysis(
 
   return {
     sect,
+    antiscia: chart.antiscia || [],
+    houseSystemMeta: chart.houseSystemMeta,
     chartRuler,
     lunarPhase,
     hemispheres,

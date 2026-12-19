@@ -1,5 +1,17 @@
 # Changelog
 
+## [v12.134] — 2026-12-20
+### Added
+- **Zero-Dependency BaZi Reverse Calendar Engine (`src/lib/engines/baziReverseLookupEngine.ts`)**: Inspired by `6tail/tyme4ts`, locates matching Gregorian dates (1900–2100) from Year/Month/Day (and optional Hour) GanZhi pillars in milliseconds via 60-Jiazi stepping and exact `lunar-typescript` solar-term verification.
+- **Standard MCP Auto-Discovery & Expanded 9-Tool Server (`src/app/.well-known/mcp.json/route.ts`, `src/lib/mcp/manifest.ts`, `src/app/api/mcp/route.ts`)**:
+  - Added `GET /.well-known/mcp.json` discovery endpoint for AI clients and agents.
+  - Added 3 deterministic read-only tools (`mingli_huangli_daily`, `mingli_bazi_reverse_date`, `mingli_intent_router`) bringing the MCP server (`v2.1.0`) to 9 canonical tools, plus `sect: 1 | 2` late-Zi-hour day-pillar rollover switch on `mingli_bazi_sihe` and `BirthInput.baziSect`.
+- **Western Astrology Astronomical Boundary & Classical Upgrades (`src/lib/types/western.ts`, `src/lib/engines/natalChartEngine.ts`, `src/lib/engines/astroDeepAnalysisEngine.ts`)**:
+  - **True Astronomical Solar Altitude Sect (`sunAltitudeDeg`)**: Computes exact local solar elevation via `astronomy-engine` (`Observer` + `Equator` + `Horizon`) so diurnal/nocturnal sect classification remains accurate even inside the Polar Circles.
+  - **Polar-Circle House Guard (`houseSystemMeta`)**: Automatically flags `|latitude| >= 66.5°` and supplies 12 quadrant-trisected Porphyry reference cusps alongside the Whole-Sign primary chart without AGPL dependencies.
+  - **Classical Antiscia & Contra-Antiscia (`antiscia`)**: Detects solstitial (`0° Cancer–0° Capricorn`) and equinoctial (`0° Aries–0° Libra`) mirror pairs across the 7 traditional planets (`orb <= 2.0°`).
+- **PWA Tiered Offline Tarot Cache (`public/sw.js` v11)**: Added dedicated `TAROT_CACHE` (Cache-First + background revalidate, max 90 entries) so all 78 Rider-Waite tarot artworks load instantaneously offline without evicting general UI media.
+
 ## [v12.133] — 2026-12-20
 ### Fixed
 - **Playwright E2E Smoke Suite (`scripts/smoke-e2e.mjs`)**:

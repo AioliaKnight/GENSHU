@@ -32,7 +32,7 @@ export async function GET(request: Request) {
       serverInfo: {
         name: "mingli-studio-mcp",
         title: BRAND_IDENTITY.fullName,
-        version: "2.0.0",
+        version: "2.1.0",
         description: BRAND_IDENTITY.tagline,
       },
       capabilities: {
@@ -111,7 +111,7 @@ export async function POST(req: Request) {
             protocolVersion: MCP_PROTOCOL_VERSION,
             serverInfo: {
               name: "mingli-studio-mcp",
-              version: "2.0.0",
+              version: "2.1.0",
             },
             capabilities: { tools: {} },
           },

@@ -2,7 +2,9 @@ import { calculateAstrocartography, calculateQizhengSiyu } from "./qizhengAndAcg
 import * as Astronomy from "astronomy-engine";
 import { describeAspectPair, describePlanetPlacement } from "../data/astroLotsAndHousesDB";
 import type {
+  AntisciaPair,
   BirthInput,
+  HouseSystemMeta,
   LiveRetrogradePlanet,
   LiveRetrogradeRadar,
   MercuryRetrogradeStatus,
@@ -360,6 +362,93 @@ function computeAngles(date: Date, latDeg: number, lonDeg: number): { asc: numbe
   return { asc, mc };
 }
 
+/**
+ * Exact astronomical Sun altitude above the local horizon (degrees).
+ * Fixes Diurnal vs. Nocturnal Sect classification at polar and high latitudes
+ * where Whole-Sign house approximation can diverge from true solar elevation.
+ */
+function computeSunAltitudeDeg(date: Date, latDeg: number, lonDeg: number): number {
+  const time = Astronomy.MakeTime(date);
+  const observer = new Astronomy.Observer(latDeg, lonDeg, 0);
+  const eq = Astronomy.Equator(Astronomy.Body.Sun, time, observer, true, true);
+  const hor = Astronomy.Horizon(time, observer, eq.ra, eq.dec, "normal");
+  return Math.round(hor.altitude * 100) / 100;
+}
+
+/**
+ * Classical Porphyry quadrant trisection cusps (12 values, index 0 = House 1 / ASC).
+ * Remains mathematically well-defined even inside the Polar Circles (|lat| >= 66.5°).
+ */
+function computePorphyryCusps(asc: number, mc: number): number[] {
+  const ic = normalizeDeg(mc + 180);
+  const dsc = normalizeDeg(asc + 180);
+  const arcMcToAsc = normalizeDeg(asc - mc);
+  const arcAscToIc = normalizeDeg(ic - asc);
+  const c11 = normalizeDeg(mc + arcMcToAsc / 3);
+  const c12 = normalizeDeg(mc + (2 * arcMcToAsc) / 3);
+  const c2 = normalizeDeg(asc + arcAscToIc / 3);
+  const c3 = normalizeDeg(asc + (2 * arcAscToIc) / 3);
+  return [
+    asc,
+    c2,
+    c3,
+    ic,
+    normalizeDeg(c11 + 180),
+    normalizeDeg(c12 + 180),
+    dsc,
+    normalizeDeg(c2 + 180),
+    normalizeDeg(c3 + 180),
+    mc,
+    c11,
+    c12,
+  ].map((v) => Math.round(v * 100) / 100);
+}
+
+/**
+ * Classical Antiscia (Solstitial 0° Cancer–0° Capricorn mirror) &
+ * Contra-Antiscia (Equinoctial 0° Aries–0° Libra mirror) among the 7 traditional planets.
+ */
+function computeClassicalAntiscia(planets: NatalPlanetPosition[]): AntisciaPair[] {
+  const traditional = planets.slice(0, 7);
+  const pairs: AntisciaPair[] = [];
+  for (let i = 0; i < traditional.length; i++) {
+    for (let j = i + 1; j < traditional.length; j++) {
+      const pA = traditional[i];
+      const pB = traditional[j];
+      const antiscionLon = normalizeDeg(180 - pA.longitude);
+      const contraLon = normalizeDeg(antiscionLon + 180);
+
+      let diffAnt = Math.abs(antiscionLon - pB.longitude);
+      if (diffAnt > 180) diffAnt = 360 - diffAnt;
+
+      let diffContra = Math.abs(contraLon - pB.longitude);
+      if (diffContra > 180) diffContra = 360 - diffContra;
+
+      if (diffAnt <= 2.0) {
+        pairs.push({
+          planetA: `${pA.symbol}${pA.name}`,
+          planetB: `${pB.symbol}${pB.name}`,
+          type: "映點（Antiscia）",
+          antiscionDeg: Math.round(antiscionLon * 10) / 10,
+          orb: Math.round(diffAnt * 100) / 100,
+          note: "沿夏至／冬至軸線（0°巨蟹－0°摩羯）對稱等長日照，形成隱性合相共振與幕後呼應。",
+        });
+      } else if (diffContra <= 2.0) {
+        pairs.push({
+          planetA: `${pA.symbol}${pA.name}`,
+          planetB: `${pB.symbol}${pB.name}`,
+          type: "反映點（Contra-Antiscia）",
+          antiscionDeg: Math.round(contraLon * 10) / 10,
+          orb: Math.round(diffContra * 100) / 100,
+          note: "沿春分／秋分軸線（0°牡羊－0°天秤）對稱映射，形成隱性對分張力與互補平衡。",
+        });
+      }
+    }
+  }
+  pairs.sort((a, b) => a.orb - b.orb);
+  return pairs.slice(0, 8);
+}
+
 function lonToSign(lon: number) {
   const norm = normalizeDeg(lon);
   const idx = Math.floor(norm / 30);
@@ -578,6 +667,22 @@ export function calculateNatalChart(input: BirthInput): NatalChartResult {
     retrogradeRadar,
   };
 
+  const sunAltitudeDeg = computeSunAltitudeDeg(utcDate, lat, lon);
+  const polarGuardTriggered = Math.abs(lat) >= 66.5;
+  const houseSystemMeta: HouseSystemMeta = {
+    primary: "Whole Sign",
+    polarGuardTriggered,
+    latitude: Math.round(lat * 100) / 100,
+    ...(polarGuardTriggered
+      ? {
+          porphyryCusps: computePorphyryCusps(asc, mc),
+          fallbackNote:
+            "出生地位於極圈高緯度（|緯度| ≥ 66.5°），已自動啟用整宮制（Whole Sign）主盤與波菲利（Porphyry）象限參考宮頭，避免高緯度分宮制失真。",
+        }
+      : {}),
+  };
+  const antiscia = computeClassicalAntiscia(planets);
+
   const baseChart: NatalChartResult = {
     sunSign: sun.sign,
     moonSign: moon.sign,
@@ -585,6 +690,9 @@ export function calculateNatalChart(input: BirthInput): NatalChartResult {
     ascendantDegree: ascSignObj.degreeInSign,
     midheavenSign: mcSignObj.name,
     midheavenDegree: mcSignObj.degreeInSign,
+    sunAltitudeDeg,
+    houseSystemMeta,
+    antiscia,
     planets,
     aspects: aspects.slice(0, 12),
     elementsBalance,

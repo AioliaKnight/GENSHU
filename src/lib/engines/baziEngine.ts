@@ -100,7 +100,7 @@ export function calculateBazi(input: BirthInput): BaziResult {
   const ec = lunar.getEightChar();
   // BaziQA v2.3.0 & iztro alignment: Sect 1 rolls day pillar over at 23:00 (子初換日)
   // preventing day-pillar / hour-stem misalignment on late-Zi (23:00-23:59) charts.
-  ec.setSect(1);
+  ec.setSect(input.baziSect === 2 ? 2 : 1);
 
   const yearGan = ec.getYearGan();
   const yearZhi = ec.getYearZhi();

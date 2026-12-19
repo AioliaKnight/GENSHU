@@ -1,10 +1,11 @@
-const CACHE_VERSION = "v10";
+const CACHE_VERSION = "v11";
 const SHELL_CACHE = `mingli-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `mingli-static-${CACHE_VERSION}`;
+const TAROT_CACHE = `mingli-tarot-${CACHE_VERSION}`;
 const MEDIA_CACHE = `mingli-media-${CACHE_VERSION}`;
 const FONTS_CACHE = `mingli-fonts-${CACHE_VERSION}`;
 const KB_API_CACHE = `mingli-kb-${CACHE_VERSION}`;
-const ACTIVE_CACHES = [SHELL_CACHE, STATIC_CACHE, MEDIA_CACHE, FONTS_CACHE, KB_API_CACHE];
+const ACTIVE_CACHES = [SHELL_CACHE, STATIC_CACHE, TAROT_CACHE, MEDIA_CACHE, FONTS_CACHE, KB_API_CACHE];
 
 // Auth/sign-in HTML must never be cached in SHELL_CACHE so OAuth state & session status stay fresh.
 const NO_CACHE_NAV_PATHS = new Set(["/login"]);
@@ -228,11 +229,33 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 2. Tarot / Static Images & Icons -> Stale-While-Revalidate (fast + bounded)
-  if (
-    url.pathname.startsWith("/tarot/") ||
-    /\.(?:png|jpg|jpeg|webp|avif|svg|ico|woff2)$/i.test(url.pathname)
-  ) {
+  // 2a. Tarot Card Artwork (/tarot/*) -> Dedicated Cache-First + background revalidate
+  //     (bounded to 90 entries so all 78 Rider-Waite cards + card backs load instantaneously offline)
+  if (url.pathname.startsWith("/tarot/")) {
+    event.respondWith(
+      caches.open(TAROT_CACHE).then(async (cache) => {
+        const cached = await cache.match(request);
+        const revalidate = fetch(request)
+          .then((fresh) => {
+            if (fresh.ok) {
+              cache.put(request, fresh.clone()).catch(() => {});
+              trimCache(TAROT_CACHE, 90).catch(() => {});
+            }
+            return fresh;
+          })
+          .catch(() => cached || new Response("", { status: 504 }));
+        if (cached) {
+          event.waitUntil(revalidate);
+          return cached;
+        }
+        return revalidate;
+      })
+    );
+    return;
+  }
+
+  // 2b. Static Images & Icons -> Stale-While-Revalidate (fast + bounded)
+  if (/\.(?:png|jpg|jpeg|webp|avif|svg|ico|woff2)$/i.test(url.pathname)) {
     event.respondWith(
       caches.open(MEDIA_CACHE).then(async (cache) => {
         const cached = await cache.match(request);
@@ -240,7 +263,7 @@ self.addEventListener("fetch", (event) => {
           .then((fresh) => {
             if (fresh.ok) {
               cache.put(request, fresh.clone()).catch(() => {});
-              trimCache(MEDIA_CACHE, 160).catch(() => {});
+              trimCache(MEDIA_CACHE, 120).catch(() => {});
             }
             return fresh;
           })

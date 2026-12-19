@@ -10,7 +10,11 @@ import { BRAND_IDENTITY } from "@/lib/brand";
 import { CALCULATION_CONVENTIONS } from "@/lib/conventions";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { searchUnifiedKnowledge } from "@/lib/data/unifiedKnowledgeRegistry";
+import { Solar } from "lunar-typescript";
+import { toTraditionalDaoistText } from "@/lib/data/daoistMetaphysicsDB";
+import { computeDailyAlmanacDeep } from "@/lib/engines/almanacDeepEngine";
 import { calculateBazi } from "@/lib/engines/baziEngine";
+import { reverseLookupBaziDates } from "@/lib/engines/baziReverseLookupEngine";
 import {
   calculateAuspiciousDays,
   calculateCompatibility,
@@ -82,6 +86,12 @@ export const MCP_TOOLS_MANIFEST: McpToolDefinition[] = [
         gender: { type: "string", enum: ["male", "female"] },
         longitude: { type: "number", default: 121.56 },
         timezoneOffset: { type: "number", default: 8 },
+        sect: {
+          type: "number",
+          enum: [1, 2],
+          default: 1,
+          description: "Late Zi-hour sect: 1 = roll day pillar at 23:00 (default), 2 = keep day pillar until 00:00",
+        },
       },
     },
   },
@@ -139,6 +149,54 @@ export const MCP_TOOLS_MANIFEST: McpToolDefinition[] = [
       "Return the transparent astronomical, calendrical, and school conventions plus brand methodology adopted by GENSHU · 玄樞 for reproducible verification.",
     inputSchema: { type: "object", properties: {} },
   },
+  {
+    name: "mingli_huangli_daily",
+    title: "Traditional Chinese Daily Almanac (Huangli)",
+    annotations: READ_ONLY_DETERMINISTIC("Traditional Chinese Daily Almanac (Huangli)"),
+    description:
+      "Return deterministic Traditional Chinese Almanac (Huangli) telemetry for any Gregorian date: Lunar date, GanZhi pillars, solar term, Yi/Ji activities, PengZu taboos, 28 Mansions, wealth/joy/blessing directions, and personal zodiac clash check.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        date: { type: "string", description: "Gregorian date YYYY-MM-DD (defaults to today)" },
+        zodiac: { type: "string", description: "Optional user Chinese zodiac (鼠/牛/虎/兔/龍/蛇/馬/羊/猴/雞/狗/豬)" },
+      },
+    },
+  },
+  {
+    name: "mingli_bazi_reverse_date",
+    title: "BaZi Pillars to Gregorian Date Reverse Lookup",
+    annotations: READ_ONLY_DETERMINISTIC("BaZi Pillars to Gregorian Date Reverse Lookup"),
+    description:
+      "Reverse-lookup matching Gregorian calendar dates (1900–2100) from Chinese BaZi Year, Month, Day (and optional Hour) GanZhi pillars.",
+    inputSchema: {
+      type: "object",
+      required: ["yearPillar", "monthPillar", "dayPillar"],
+      properties: {
+        yearPillar: { type: "string", description: "2-char GanZhi year pillar, e.g. 壬申" },
+        monthPillar: { type: "string", description: "2-char GanZhi month pillar, e.g. 戊申" },
+        dayPillar: { type: "string", description: "2-char GanZhi day pillar, e.g. 癸亥" },
+        hourPillar: { type: "string", description: "Optional 2-char GanZhi hour pillar, e.g. 丁巳" },
+        startYear: { type: "number", default: 1900 },
+        endYear: { type: "number", default: 2100 },
+        limit: { type: "number", default: 12 },
+      },
+    },
+  },
+  {
+    name: "mingli_intent_router",
+    title: "Metaphysics Question Intent Router",
+    annotations: READ_ONLY_DETERMINISTIC("Metaphysics Question Intent Router"),
+    description:
+      "Deterministically classify a user's question into the most appropriate GENSHU metaphysics system, web route, and MCP tool (Qimen for single tactical decisions, LiuYao for binary divination, Compatibility for relationships, Huangli for date selection, BaZi/ZiWei for life blueprint, Tarot/Runes for present-moment reflection, KB for classical lookup).",
+    inputSchema: {
+      type: "object",
+      required: ["question"],
+      properties: {
+        question: { type: "string", description: "User question in Traditional Chinese or English" },
+      },
+    },
+  },
 ];
 
 function normalizeBirthInput(raw: Record<string, unknown>): BirthInput {
@@ -152,6 +210,74 @@ function normalizeBirthInput(raw: Record<string, unknown>): BirthInput {
     timezoneOffset: typeof raw.timezoneOffset === "number" ? raw.timezoneOffset : 8,
     targetYear: typeof raw.targetYear === "number" ? raw.targetYear : new Date().getFullYear(),
     unknownTime: Boolean(raw.unknownTime),
+    baziSect: raw.sect === 2 || raw.baziSect === 2 ? 2 : 1,
+  };
+}
+
+function routeMetaphysicsIntent(questionRaw: string) {
+  const q = questionRaw.trim();
+  const lower = q.toLowerCase();
+
+  if (/(合盤|配對|伴侶|曖昧|合夥|結婚對象|compatibility|synastry|partner)/i.test(lower)) {
+    return {
+      intent: "relationship_compatibility",
+      primarySystem: "雙人三系統合盤（八字 × 紫微飛星 × 西洋合盤）",
+      recommendedTool: "mingli_compatibility",
+      recommendedRoute: "/compat",
+      rationale: "涉及兩人互動、情感或合夥配對，適合使用三系統合盤檢視互補與張力。",
+    };
+  }
+  if (/(擇日|黃曆|宜忌|動土|搬家|開業|簽約日|良辰|吉日|huangli|almanac|auspicious)/i.test(lower)) {
+    return {
+      intent: "timing_almanac",
+      primarySystem: "個人擇日與傳統黃曆",
+      recommendedTool: "mingli_huangli_daily",
+      recommendedRoute: "/timing",
+      rationale: "聚焦特定日期宜忌、神煞方位或擇日行動窗口。",
+    };
+  }
+  if (/(反推|哪一天|公曆|西元幾年|幾月幾號).*(八字|四柱|干支)|(八字|四柱|干支).*(反推|公曆|西元)/i.test(lower)) {
+    return {
+      intent: "bazi_reverse_lookup",
+      primarySystem: "八字四柱反推公曆引擎",
+      recommendedTool: "mingli_bazi_reverse_date",
+      recommendedRoute: "/tools",
+      rationale: "由已知年月日時干支反查對應西元日期與節氣區間。",
+    };
+  }
+  if (/(奇門|談判|面試|這件事|這次|該不該|能不能成|失物|方位|qimen|decision)/i.test(lower)) {
+    return {
+      intent: "tactical_decision",
+      primarySystem: "奇門遁甲（拆補轉盤）與六爻起卦",
+      recommendedTool: "mingli_auspicious_days",
+      recommendedRoute: "/liuyao",
+      rationale: "針對單一具體事件的勝負、時機與行動策略，優先採用奇門或六爻占斷。",
+    };
+  }
+  if (/(塔羅|抽牌|盧恩|符文|心境|現在狀態|tarot|rune)/i.test(lower)) {
+    return {
+      intent: "reflective_divination",
+      primarySystem: "偉特塔羅 78 張 × 古北歐盧恩符文",
+      recommendedTool: "mingli_kb_search",
+      recommendedRoute: "/tarot",
+      rationale: "著重當下心理投射、關係氛圍與直覺梳理，適合塔羅或盧恩牌陣。",
+    };
+  }
+  if (/(典籍|古籍|什麼意思|格局|名詞|神煞|窮通|滴天髓|紫微賦|wiki|glossary)/i.test(lower)) {
+    return {
+      intent: "classical_knowledge",
+      primarySystem: "典籍百科全文檢索（98 模組）",
+      recommendedTool: "mingli_kb_search",
+      recommendedRoute: "/tools",
+      rationale: "查詢傳統命理術語、格局定義或經典出處。",
+    };
+  }
+  return {
+    intent: "natal_life_blueprint",
+    primarySystem: "十系統東西方整合本命與流年分析",
+    recommendedTool: "mingli_analyze_full",
+    recommendedRoute: "/overview",
+    rationale: "屬於個人天賦、職涯路線、長期流年或全局命盤探索，建議啟動十系統交叉驗證。",
   };
 }
 
@@ -208,6 +334,7 @@ export function executeMcpTool(name: string, args: Record<string, unknown> = {})
       const input = normalizeBirthInput(args);
       const bazi = calculateBazi(input);
       return {
+        sect: input.baziSect ?? 1,
         solarText: bazi.solarText,
         lunarText: bazi.lunarText,
         trueSolar: bazi.trueSolar,
@@ -259,6 +386,44 @@ export function executeMcpTool(name: string, args: Record<string, unknown> = {})
         protocolVersion: MCP_PROTOCOL_VERSION,
         dbFileCount: KB_MANIFEST.dbFileCount,
         conventions: CALCULATION_CONVENTIONS,
+      };
+    }
+    case "mingli_huangli_daily": {
+      const dateStr =
+        typeof args.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(args.date.trim())
+          ? args.date.trim()
+          : new Date().toISOString().slice(0, 10);
+      const userZodiac = typeof args.zodiac === "string" && args.zodiac.trim() ? args.zodiac.trim() : "龍";
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const solar = Solar.fromYmdHms(y, m, d, 12, 0, 0);
+      const lunar = solar.getLunar();
+      const prevJie = lunar.getPrevJieQi(true);
+      const deep = computeDailyAlmanacDeep(dateStr, userZodiac);
+      return {
+        date: dateStr,
+        lunarDate: `農曆${lunar.getYearInChinese()}年${lunar.getMonthInChinese()}月${lunar.getDayInChinese()}`,
+        solarTerm: prevJie ? prevJie.getName() : "",
+        yi: (lunar.getDayYi() || []).slice(0, 8).map((item) => toTraditionalDaoistText(item)),
+        ji: (lunar.getDayJi() || []).slice(0, 8).map((item) => toTraditionalDaoistText(item)),
+        ...deep,
+      };
+    }
+    case "mingli_bazi_reverse_date": {
+      return reverseLookupBaziDates({
+        yearPillar: String(args.yearPillar || ""),
+        monthPillar: String(args.monthPillar || ""),
+        dayPillar: String(args.dayPillar || ""),
+        hourPillar: typeof args.hourPillar === "string" ? args.hourPillar : undefined,
+        startYear: typeof args.startYear === "number" ? args.startYear : 1900,
+        endYear: typeof args.endYear === "number" ? args.endYear : 2100,
+        limit: typeof args.limit === "number" ? args.limit : 12,
+      });
+    }
+    case "mingli_intent_router": {
+      const question = String(args.question || "").trim();
+      return {
+        question,
+        ...routeMetaphysicsIntent(question),
       };
     }
     default: {

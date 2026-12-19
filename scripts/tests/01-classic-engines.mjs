@@ -752,8 +752,8 @@ export async function run(ctx) {
       "BAZI_SIHE must provide constructive reframing guidance"
     );
 
-    // Verify MCP 2026 unified manifest & live deterministic tool execution
-    assert.equal(MCP_TOOLS_MANIFEST.length, 6, "MCP manifest must expose all 6 canonical tools");
+    // Verify MCP 2026 unified manifest & live deterministic tool execution (v12.134: 9 canonical tools)
+    assert.equal(MCP_TOOLS_MANIFEST.length, 9, "MCP manifest must expose all 9 canonical tools");
     const convRes = executeMcpTool("mingli_conventions", {});
     assert.equal(convRes.conventions.length, CALCULATION_CONVENTIONS.length);
     const siheRes = executeMcpTool("mingli_bazi_sihe", {
@@ -762,8 +762,71 @@ export async function run(ctx) {
       gender: "male",
     });
     assert.ok(Boolean(siheRes.siheAudit && siheRes.pillars.length === 4), "MCP mingli_bazi_sihe must return 4 pillars + siheAudit");
+
+    // Late Zi-hour sect=1 vs sect=2 switch (23:30)
+    const lateZiSect1 = executeMcpTool("mingli_bazi_sihe", {
+      date: "1992-08-18",
+      time: "23:30",
+      gender: "male",
+      sect: 1,
+    });
+    const lateZiSect2 = executeMcpTool("mingli_bazi_sihe", {
+      date: "1992-08-18",
+      time: "23:30",
+      gender: "male",
+      sect: 2,
+    });
+    assert.notEqual(
+      lateZiSect1.pillars[2].ganZhi,
+      lateZiSect2.pillars[2].ganZhi,
+      "sect=1 (23:00 rollover) and sect=2 (00:00 rollover) must differentiate late Zi-hour day pillar"
+    );
+
     const kbRes = executeMcpTool("mingli_kb_search", { query: "紫微", limit: 5 });
     assert.ok(kbRes.totalDbModules >= 44, "MCP KB search must report 44+ DB modules");
+
+    // Daily Huangli MCP tool
+    const huangliRes = executeMcpTool("mingli_huangli_daily", { date: "2026-08-18", zodiac: "猴" });
+    assert.ok(Boolean(huangliRes.dayGanZhi && huangliRes.lunarDate && Array.isArray(huangliRes.yi)), "MCP mingli_huangli_daily must return full almanac telemetry");
+
+    // BaZi reverse Gregorian date lookup MCP tool
+    const revRes = executeMcpTool("mingli_bazi_reverse_date", {
+      yearPillar: siheRes.pillars[0].ganZhi,
+      monthPillar: siheRes.pillars[1].ganZhi,
+      dayPillar: siheRes.pillars[2].ganZhi,
+      startYear: 1990,
+      endYear: 1995,
+    });
+    assert.ok(revRes.count >= 1 && revRes.matches.some((m) => m.date === "1992-08-18"), "MCP mingli_bazi_reverse_date must recover 1992-08-18 from its pillars");
+
+    // Intent router MCP tool
+    const routeCompat = executeMcpTool("mingli_intent_router", { question: "我想看我跟伴侶的雙人合盤適不適合結婚" });
+    assert.equal(routeCompat.recommendedTool, "mingli_compatibility", "Intent router must route relationship queries to mingli_compatibility");
+    const routeHuangli = executeMcpTool("mingli_intent_router", { question: "明天黃曆宜忌與財神方位" });
+    assert.equal(routeHuangli.recommendedTool, "mingli_huangli_daily", "Intent router must route almanac queries to mingli_huangli_daily");
+
+    // Western Astrology astronomical upgrades: True Solar Altitude Sect, Polar-Circle Porphyry Guard & Classical Antiscia
+    const { calculateNatalChart } = await import("@/lib/engines/natalChartEngine");
+    const { buildAstroDeepAnalysis } = await import("@/lib/engines/astroDeepAnalysisEngine");
+    const polarChart = calculateNatalChart({
+      ...sampleInput,
+      date: "1992-06-21",
+      time: "23:30",
+      latitude: 69.65,
+      longitude: 18.96,
+      timezoneOffset: 2,
+    });
+    assert.equal(typeof polarChart.sunAltitudeDeg, "number", "Natal chart must compute exact astronomical sunAltitudeDeg");
+    assert.equal(polarChart.houseSystemMeta?.polarGuardTriggered, true, "Polar latitude (>=66.5°) must trigger polarGuardTriggered");
+    assert.equal(polarChart.houseSystemMeta?.porphyryCusps?.length, 12, "Polar guard must provide 12 Porphyry fallback cusps");
+    assert.ok(Array.isArray(polarChart.antiscia), "Natal chart must compute classical Antiscia array");
+    const polarDeep = buildAstroDeepAnalysis(polarChart, 30);
+    assert.equal(polarDeep.sect.sectSource, "astronomical_altitude", "AstroDeepAnalysis must prefer true astronomical solar altitude for Sect");
+
+    // Standard /.well-known/mcp.json & tiered PWA TAROT_CACHE
+    assert.ok(fs.existsSync(path.join(process.cwd(), "src/app/.well-known/mcp.json/route.ts")), "/.well-known/mcp.json route must exist");
+    const swContent = fs.readFileSync(path.join(process.cwd(), "public/sw.js"), "utf8");
+    assert.ok(swContent.includes("TAROT_CACHE") && swContent.includes("mingli-tarot-"), "sw.js must isolate /tarot/ artwork in dedicated TAROT_CACHE");
   });
   await test("29. Compatibility 3-Lens Differentiation (All vs Romance vs Business), 10-Stem & East-West Dialectics", async () => {
     const { calculateCompatibility } = await import("@/lib/engines/multiSystemEngine");
